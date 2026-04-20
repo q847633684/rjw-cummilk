@@ -3,6 +3,7 @@ using HarmonyLib;
 using MilkCum.Core;
 using MilkCum.Core.Settings;
 using MilkCum.Fluids.Lactation.Helpers;
+using MilkCum.RJW;
 using RimWorld;
 using Verse;
 
@@ -19,6 +20,7 @@ public static class Hediff_Pregnant_Patch
         {
             mother.health.GetOrAddHediff(HediffDefOf.Lactating, mother.GetBreastOrChestPart());
             PoolModelBirthHelper.ApplyBirthPoolValues(mother);
+            RjwExtendedCouplings.TryPostBirthInflowBurst(mother);
             MilkCumSettings.LactationLog($"Birth lactation (animal): {mother.Name}");
             return;
         }
@@ -30,6 +32,7 @@ public static class Hediff_Pregnant_Patch
         if (mother.RaceProps?.Humanlike == true)
         {
             PoolModelBirthHelper.ApplyBirthPoolValues(mother);
+            RjwExtendedCouplings.TryPostBirthInflowBurst(mother);
             MilkCumSettings.LactationLog($"Birth lactation (humanlike): {mother.Name}");
         }
         MilkPermissionExtensions.TryGiveFirstLactationBirthMemory(mother);

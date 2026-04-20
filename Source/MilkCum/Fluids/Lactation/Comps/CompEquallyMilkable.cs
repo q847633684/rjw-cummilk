@@ -126,10 +126,18 @@ public partial class CompEquallyMilkable : CompMilkable
     internal float CachedPressureForDisplay, CachedLetdownForDisplay, CachedConditionsForDisplay;
     /// <summary>每 60 tick 在 CompTick 中刷新，供 IsCachedFlowValid 使用，避免每次调用 Find.TickManager.TicksGame。</summary>
     private int cachedTicksGameForFlow = -1;
-    /// <summary>兼容桥接：记录最近一次由 <see cref="SyncBaseFullness"/> 写入基类 <c>fullness</c> 的值（调试用）。</summary>
+    /// <summary>兼容桥接：记录最近一次由 <see cref="SyncBaseFullness"/> 写入基类 <c>fullness</c> 的值（0..1 归一化，调试用）。</summary>
     private float lastSyncedBaseFullness = -1f;
     /// <summary>外部改写 <c>fullness</c> 的检测阈值，避免浮点抖动。</summary>
     private const float ExternalFullnessWriteEpsilon = 0.0005f;
+
+    /// <summary>原版 <see cref="CompMilkable"/> / 月经奶条期望的满度分母：与 <see cref="CompTick"/> 中 stretchTotal 一致（有条目时为各侧撑大之和，否则为 <c>maxFullness</c>）。</summary>
+    internal float GetCompMilkableDisplayFullnessDenominator()
+    {
+        var entries = GetCachedEntries();
+        float d = entries.Count > 0 ? SumStretchCapsForEntries(entries) : maxFullness;
+        return Mathf.Max(PoolModelConstants.FloatDustEpsilon, d);
+    }
 
     /// <summary>缓存是否在 60 tick 内有效。</summary>
     internal bool IsCachedFlowValid() => CachedFlowTick >= 0 && cachedTicksGameForFlow >= 0 && (cachedTicksGameForFlow - CachedFlowTick) <= 60;
@@ -340,7 +348,10 @@ public partial class CompEquallyMilkable : CompMilkable
             if (inflowEventBurstTicksRemaining > 0)
                 inflowEventBurstTicksRemaining = Mathf.Max(0, inflowEventBurstTicksRemaining - 60);
             if (Pawn != null && Pawn.IsInLactatingState())
+            {
                 RJWLactatingBreastSizeGameComponent.SyncRJWBreastSeverityFromPool(Pawn);
+                RjwExtendedCouplings.ApplyHighPoolThoughtIfNeeded(Pawn, this);
+            }
         }
         if (parent.IsHashIntervalTick(2000) && rjw)
         {
@@ -399,8 +410,16 @@ public partial class CompEquallyMilkable : CompMilkable
     private void TryBridgeExternalWrites(float stretchTotal)
     {
         float pool = Fullness;
-        if (MilkCumSettings.bridgeExternalCompMilkableFullness && Mathf.Abs(fullness - pool) > ExternalFullnessWriteEpsilon)
-            ApplyExternalTotalTarget(Mathf.Clamp(fullness, 0f, stretchTotal), stretchTotal, "CompMilkable.fullness bridge");
+        float denom = Mathf.Max(PoolModelConstants.FloatDustEpsilon, stretchTotal);
+        float normalizedFromPool = Mathf.Clamp01(pool / denom);
+        // 基类 fullness 现为 0..1；与池归一化一致则不桥接。>1 仍按「旧式绝对量」解释以兼容外部 mod。
+        if (MilkCumSettings.bridgeExternalCompMilkableFullness && Mathf.Abs(fullness - normalizedFromPool) > ExternalFullnessWriteEpsilon)
+        {
+            float targetAbs = fullness > 1.0001f
+                ? Mathf.Clamp(fullness, 0f, stretchTotal)
+                : Mathf.Clamp(fullness * denom, 0f, stretchTotal);
+            ApplyExternalTotalTarget(targetAbs, stretchTotal, "CompMilkable.fullness bridge");
+        }
         if (MilkCumSettings.bridgeExternalLactatingCharge && Pawn?.LactatingHediffComp() is { } lact
             && Mathf.Abs(lact.Charge - pool) > ExternalFullnessWriteEpsilon)
             ApplyExternalTotalTarget(Mathf.Clamp(lact.Charge, 0f, stretchTotal), stretchTotal, "HediffComp_Lactating.Charge bridge");

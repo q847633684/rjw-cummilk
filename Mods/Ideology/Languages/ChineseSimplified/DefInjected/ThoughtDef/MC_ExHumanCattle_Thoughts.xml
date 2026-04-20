@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <MC_ExHumanCattle_Expectation.stages.0.label>泌乳者不足</MC_ExHumanCattle_Expectation.stages.0.label>
+    <MC_ExHumanCattle_Expectation.stages.0.description>我们应当培育更多泌乳者与「前人类畜」以供养牧群。</MC_ExHumanCattle_Expectation.stages.0.description>
+    <MC_ExHumanCattle_Expectation.stages.1.label>泌乳已足</MC_ExHumanCattle_Expectation.stages.1.label>
+    <MC_ExHumanCattle_Expectation.stages.1.description>泌乳者够了，但还需要更多自愿成为「前人类畜」的成员。</MC_ExHumanCattle_Expectation.stages.1.description>
+    <MC_ExHumanCattle_Expectation.stages.2.label>牧群已足</MC_ExHumanCattle_Expectation.stages.2.label>
+    <MC_ExHumanCattle_Expectation.stages.2.description>我们的泌乳者在供养社群。</MC_ExHumanCattle_Expectation.stages.2.description>
+
+    <MC_IsLactator.stages.0.label>尚未泌乳</MC_IsLactator.stages.0.label>
+    <MC_IsLactator.stages.0.description>泌乳者仍不够，我应当承担这份职责。</MC_IsLactator.stages.0.description>
+    <MC_IsLactator.stages.1.label>尚未泌乳</MC_IsLactator.stages.1.label>
+    <MC_IsLactator.stages.1.description>泌乳者已够，我不必强行泌乳。</MC_IsLactator.stages.1.description>
+    <MC_IsLactator.stages.2.label>泌乳者</MC_IsLactator.stages.2.label>
+    <MC_IsLactator.stages.2.description>能供养社群是一种荣誉。</MC_IsLactator.stages.2.description>
+    <MC_IsLactator.stages.3.label>前人类畜</MC_IsLactator.stages.3.label>
+    <MC_IsLactator.stages.3.description>高产奶且仍能劳作，是更大的荣誉。</MC_IsLactator.stages.3.description>
+</LanguageData>

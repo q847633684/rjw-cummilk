@@ -4,6 +4,126 @@
         <name>MilkCum</name>
     </assembly>
     <members>
+        <member name="T:MilkCum.CattleConditioning.CattleConditioningUtility">
+            <summary>Optional cattle-conditioning overlay: apparel checks and small severity bumps from milking pool drain.</summary>
+        </member>
+        <member name="M:MilkCum.CattleConditioning.CattleConditioningUtility.NotifyPoolDrained(Verse.Pawn,System.Single)">
+            <summary>After milking removes pool units, optionally advance conditioning (tuned sub-linearly).</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.Harmony.Patch_NeedFood_MC_CattleRoleHunger">
+            <summary>HC <c>Need_Food_FoodFallPerTickAssumingCategory_Patch</c> 等价：专员 <see cref="T:MilkCum.CattleConditioning.Ideo.RoleEffect_MC_CattleHungerRateFactor"/> 乘算饥饿下降。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.Harmony.Patch_Pawn_NeedsTracker_ShouldHaveNeed_MC">
+            <summary>对齐 HC <c>Pawn_NeedsTracker_ShouldHaveNeed_Patch</c>：仅在戒律匹配时启用人奶/哺乳安抚条。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.Harmony.Patch_StatPart_FertilityByHediffs_MC">
+            <summary>Human Cattle 同源 Transpiler：<see cref="T:RimWorld.StatPart_FertilityByHediffs"/> 按 <see cref="T:MilkCum.CattleConditioning.MC_LactationFertilityFactorMax"/> 钳制泌乳 fertility 因子；无畜化时返回原值（修正 HC 原版对无畜化返回 0 的副作用）。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.Harmony.Patch_ThingComp_PostIngested_MC_HumanMilkIdeoHistory">
+            <summary>经 <see cref="M:Verse.ThingComp.PostIngested(Verse.Pawn)"/> 挂钩进食（<c>Thing.PostIngested</c> 非 public）；同物同帧多 Comp 时由 <see cref="T:MilkCum.CattleConditioning.Ideo.McHumanMilkIngestHistory"/> 去重。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.Harmony.Patch_ThoughtUtility_MC_DisableAtHediffStage">
+            <summary>Human Cattle 同源：<see cref="M:RimWorld.ThoughtUtility.CanGetThought(Verse.Pawn,RimWorld.ThoughtDef,System.Boolean)"/> + <see cref="T:MilkCum.CattleConditioning.MC_DisableAtHediffStage"/>。</summary>
+        </member>
+        <member name="F:MilkCum.CattleConditioning.HediffCompProperties_MC_CattleConditioningTick.stopDecayFromSeverity">
+            <summary>≥ 该严重度时不再自然衰减（对齐 HC 畜化 0.8+）。0 = 关闭。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.HediffCompProperties_MC_LimitHediffStage">
+            <summary>HC <c>HediffComp_LimitHediffStage</c> 等价：将目标 Hediff 的阶段上限钳在 <see cref="F:MilkCum.CattleConditioning.HediffCompProperties_MC_LimitHediffStage.maxStageIndex"/>。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.Ideo.McCattleRitualEligibility">
+            <summary>HC ExCattleUtils 中与仪式/Meme 相关的判定，改为乳池 + <see cref="F:MilkCum.Core.MilkCumDefOf.MC_CattleConditioning"/>。</summary>
+        </member>
+        <member name="M:MilkCum.CattleConditioning.Ideo.McCattleRitualEligibility.IsSociallyAcceptableLactating(Verse.Pawn)">
+            <summary>与 HC ExCattleUtils.IsSociallyAcceptableLactating 同意图，戒律 thought 改为 MC_*。</summary>
+        </member>
+        <member name="M:MilkCum.CattleConditioning.Ideo.McCattleRitualEligibility.QualifiesAsRehabilitatee(Verse.Pawn)">
+            <summary>与 HC RitualRoleIdeoRehabilitatee 同意图：高泌乳 + 畜化阶段 ≥ accepting（阶段索引 ≥ <see cref="F:MilkCum.CattleConditioning.Ideo.McCattleRitualEligibility.CattleStageIndex"/>）。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.Ideo.McHumanMilkIngestHistory">
+            <summary>进食 EM 人奶 / 带产主人奶制品，以及 EM 人乳哺喂完成（约一瓶量）时记录 Ideology 用 <see cref="T:RimWorld.HistoryEvent"/>（与 HC ConsumedHumanProduce 同意图）。</summary>
+        </member>
+        <member name="M:MilkCum.CattleConditioning.Ideo.McHumanMilkIngestHistory.TryNotifyBreastfed(Verse.Pawn,Verse.Pawn)">
+            <summary>原版/EM 哺乳 Job 不经 <see cref="M:Verse.ThingComp.PostIngested(Verse.Pawn)"/>；在哺喂完成（约一瓶量）时补记与直饮相同的历史事件。</summary>
+        </member>
+        <member name="M:MilkCum.CattleConditioning.Ideo.McHumanMilkIngestHistory.IsTracedHumanMilkFood(Verse.Thing)">
+            <summary>带产主标记的人奶制品（含 EM 瓶/半瓶、食谱继承 CompShowProducer 的制品）。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.Ideo.McHumanMilkNursingHistory">
+            <summary>哺乳完成时的扩展历史（动物/跨物种），对齐 HC <c>JobDriver_DoBoobfeed.CalculatePostBoobfeed</c> 分支意图。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.Ideo.McHumanMilkProvisionHistory">
+            <summary>人乳哺喂时供乳方记录 <see cref="T:RimWorld.HistoryEvent"/>（与 HC <c>ProvidedHumanProduce</c> 同意图）。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.Ideo.McIdeoLactationUtility">
+            <summary>与 HC ModStuff.IsChildbearer 同意图：有阴道则视为可妊娠侧；异常时回退性别女。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.Ideo.McIdeologyHumanMilkNeedUtility">
+            <summary>人奶/哺乳安抚需求条在摄入或哺乳完成时填满（对齐 HC 在进食与 <c>CalculatePostBoobfeed</c> 中拉满条）。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+            <summary>HC <c>PreceptComp_HandmilkedMemoryThought</c> 等价：按 <see cref="F:MilkCum.Core.MilkCumDefOf.MC_CattleConditioning"/> 阶段选心情阶段。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.Ideo.PreceptComp_MC_MemorySocialThought">
+            <summary>HC <c>PreceptComp_MemorySocialThought</c>：在 <see cref="F:RimWorld.HistoryEventArgsNames.Victim"/> 存在且与 Doer 不同时，为进食者记录对产主的社交记忆。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.Ideo.ThoughtMemorySpawnTick">
+            <summary>读取 <see cref="T:RimWorld.Thought_Memory"/> 的生成时刻；兼容不同 Rim 版本字段名/可见性。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.Ideo.ThoughtWorker_MC_NoConsumedHumanMilk_Desired">
+            <summary>「崇人奶」戒律：优先按 <see cref="F:MilkCum.Core.MilkCumDefOf.MC_Need_HumanMilkProduct"/> 条（对齐 HC）；无条时回退到近两日记忆。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.Ideo.ThoughtWorker_MC_NoNursingComfort_Desired">
+            <summary>对齐 HC <c>ThoughtWorker_Precept_NoConsumedBoobfeeding_Desired</c>。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.Ideo.ThoughtWorker_MC_UnweanedNursingDiscomfort">
+            <summary>对齐 HC <c>NoConsumedBoobfeeding_Unweaned</c>：有 <see cref="F:MilkCum.Core.MilkCumDefOf.MC_Need_NursingComfort"/> 时按条；否则未断奶 + 饥饿近似。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.IngestionOutcomeDoer_MC_GiveHediffAtStage">
+            <summary>Human Cattle 同源：双 Hediff 门控 + 调用 <see cref="M:MilkCum.CattleConditioning.MC_MilkingSeverityUtility.IncreaseSeverity(Verse.Hediff,Verse.Hediff,System.Single,System.Boolean)"/>。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.Jobs.JobDriver_MC_HandMilkHuman">
+            <summary>畜化总闸下的人类手挤：等待后一次性按乳池流速排空整瓶量，并写社交/历史；不经 HC HediffComp_MilkedTracker。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.McHandMilkingDispatch">
+            <summary>畜化「HC 式手挤」派发条件与乳池排空（不经原版 Milk Job 的逐 tick 条）。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.McHandMilkingPoolSession">
+            <summary>手挤结算：按与 <see cref="T:MilkCum.Fluids.Lactation.Jobs.JobDriver_MilkCumMilk"/> 手挤分支相同的流速逻辑排空整瓶量，再 SpawnBottles。</summary>
+        </member>
+        <member name="M:MilkCum.CattleConditioning.McHandMilkingPoolSession.DrainHandMilkPoolBurst(Verse.Pawn,Verse.Pawn,System.Collections.Generic.List{System.String},System.Collections.Generic.HashSet{System.String})">
+            <returns>实际排空池单位数；0 表示未挤出。</returns>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.McHandMilkingSocial">
+            <summary>HC 式社交/历史/无文化心情（与 Human Cattle 的 DoPostHandmilking 同思路，Def 为本 mod 自有）。</summary>
+        </member>
+        <member name="M:MilkCum.CattleConditioning.McHandMilkingSocial.NotifyAfterMachineMilkingIfApplicable(Verse.Pawn,Verse.Pawn,MilkCum.Core.Building_Milking,System.Single)">
+            <summary>机挤台完成一批乳池产出后的社交/历史（对齐 HC <c>DoPostMachinemilking</c>；无文化时一条记忆）。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.MC_SeverityIncreaseRestrictions">
+            <summary>Human Cattle 同源：畜化/泌乳严重度上限与「崩溃阶段」联动表（数据在 Def XML）。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.MC_LactationFertilityFactorMax">
+            <summary>Human Cattle 同源：按畜化阶段限制泌乳 Hediff 的 fertilityFactor 下限。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.MC_LactationSeverityPerDayMinimum">
+            <summary>牛铃：与 HC LactationSeverityPerDayMinimum 相同用途（MilkingSeverity 检测 def 上是否有本扩展）。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.MC_DisableAtHediffStage">
+            <summary>Human Cattle 同源：高畜化阶段禁用部分 Thought（由 ThoughtUtility Postfix 读取）。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.MC_MilkingSeverityUtility">
+            <summary>Human Cattle <c>MilkingSeverityUtility</c> 移植。单阶段 <c>Lactating</c>（MilkCum）走简化加严重度；畜化仍走门控。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.Needs.Need_MC_HumanMilkProduct">
+            <summary>对齐 Human Cattle 的 Need_HumanProduce：人奶制品/人乳摄入需求条。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.Needs.Need_MC_NursingComfort">
+            <summary>对齐 Human Cattle 的 Need_Boobfeeding：哺乳安抚需求条。</summary>
+        </member>
+        <member name="T:MilkCum.CattleConditioning.RecipeWorker_MC_DecattleStabilize">
+            <summary>Clamp MC cattle conditioning to 0.3 severity; consumes listed medicine.</summary>
+        </member>
         <member name="T:MilkCum.Core.Constants.PoolModelConstants">
             <summary>水池模型常量：规格第七节、第一节、十四节已定。详见 记忆库/domain/代码常量与公式对应。</summary>
         </member>
@@ -109,6 +229,39 @@
         <member name="F:MilkCum.Core.MilkCumDefOf.Sex">
             <summary>RJW 性需求；用于穿戴式阴茎挤奶的刺激结算。</summary>
         </member>
+        <member name="F:MilkCum.Core.MilkCumDefOf.EM_Milk_Amount_Factor">
+            <summary>泌乳池进水倍率；基础 1，Hediff statOffsets 累加（Petification pet_cow 等第三方联动）。</summary>
+        </member>
+        <member name="F:MilkCum.Core.MilkCumDefOf.MC_CattleConditioning">
+            <summary>可选「畜化调教」第二系统（与 Human Cattle mod 无关；勿与其同开）。</summary>
+        </member>
+        <member name="F:MilkCum.Core.MilkCumDefOf.MC_HandMilkHuman">
+            <summary>畜化手挤 Job（乳池结算 + MC 社交 Def）；需与 Defs/MC_HandMilking.xml 同步。</summary>
+        </member>
+        <member name="F:MilkCum.Core.MilkCumDefOf.MC_CattleBlessing">
+            <summary>Ideology 子包：畜化仪式 / Meme；与 Mods/Ideology/Defs 中 defName 一致。</summary>
+        </member>
+        <member name="F:MilkCum.Core.MilkCumDefOf.MC_HistoryConsumedHumanMilk">
+            <summary>Ideology：人奶进食历史事件与心情；与 Mods/Ideology/Defs/MC_CattleIdeology_Consumption.xml 同步。</summary>
+        </member>
+        <member name="F:MilkCum.Core.MilkCumDefOf.MC_HistoryProvidedHumanMilk">
+            <summary>Ideology：人乳供乳方历史与心情；与 Mods/Ideology/Defs/MC_CattleIdeology_Provision.xml 同步。</summary>
+        </member>
+        <member name="F:MilkCum.Core.MilkCumDefOf.MC_UnweanedNursingDiscomfort">
+            <summary>未断奶哺乳不适；与 Mods/Ideology/Defs/MC_CattleIdeology_Consumption.xml 同步。</summary>
+        </member>
+        <member name="F:MilkCum.Core.MilkCumDefOf.MC_HistoryProvidedHumanMilk_Animal">
+            <summary>扩展哺乳历史；与 Mods/Ideology/Defs/MC_CattleIdeology_NursingHistory.xml 同步。</summary>
+        </member>
+        <member name="F:MilkCum.Core.MilkCumDefOf.MC_Issue_AdultNursingSocial">
+            <summary>成人哺乳社交议题；与 Mods/Ideology/Defs/MC_CattleIdeology_AdultNursingSocial.xml 同步。</summary>
+        </member>
+        <member name="F:MilkCum.Core.MilkCumDefOf.MC_Need_HumanMilkProduct">
+            <summary>Ideology 需求条与哺乳安抚议题；与 Mods/Ideology/Defs/MC_CattleIdeology_Needs.xml 等同步。</summary>
+        </member>
+        <member name="F:MilkCum.Core.MilkCumDefOf.MC_Issue_NursingMilkSource">
+            <summary>跨物种哺乳议题；与 Mods/Ideology/Defs/MC_CattleIdeology_NursingMilkSource.xml 同步。</summary>
+        </member>
         <member name="T:MilkCum.Core.Settings.MilkCumSettings">
             <summary>`MilkCumSettings` 的查询/计算型访问器分块。</summary>
             <summary>与 RJW Balls &amp; Ovaries（性腺模组）联动开关；默认全开，仅在检测到该模组时生效。</summary>
@@ -136,6 +289,21 @@
         </member>
         <member name="F:MilkCum.Core.Settings.MilkCumSettings.milkingWorkTotalBase">
             <summary>挤奶流速基准：baseFlowPerSecond = 60/基准值（池单位/秒）。默认 60 → 满池约 1 瓶/秒（现实时间）；调大则变慢。</summary>
+        </member>
+        <member name="F:MilkCum.Core.Settings.MilkCumSettings.cattleConditioningSystemEnabled">
+            <summary>总闸：畜化调教第二系统（MC_* Hediff/药品/牛铃/手术）。关时畜化 Hediff 会在 tick 中自删；泌乳药仍可调原版泌乳。</summary>
+        </member>
+        <member name="F:MilkCum.Core.Settings.MilkCumSettings.cattleConditioningLiteMode">
+            <summary>对齐 HC「lite mode」：畜化仍靠挤奶/药上涨的上限阶段更早（见 <see cref="T:MilkCum.CattleConditioning.MC_MilkingSeverityUtility"/>）。</summary>
+        </member>
+        <member name="F:MilkCum.Core.Settings.MilkCumSettings.cattleConditioningHandMilkHcStyleJob">
+            <summary>畜化总闸开启时：对人类派发 <c>MC_HandMilkHuman</c>（乳池手挤 + MC 社交），而非原版 <c>Milk</c> Job。</summary>
+        </member>
+        <member name="F:MilkCum.Core.Settings.MilkCumSettings.cattleConditioningHandMilkDurationFactor">
+            <summary>手挤等待时长倍率（相对约 2500 tick 基准）；与 HC handmilkDurationFactor 同量级。</summary>
+        </member>
+        <member name="F:MilkCum.Core.Settings.MilkCumSettings.cattleConditioningMachineMilkSocial">
+            <summary>畜化总闸开启时：人类在挤奶台上完成乳池机挤后写入 Interaction/History（对齐 HC 机挤后社交层）。</summary>
         </member>
         <member name="F:MilkCum.Core.Settings.MilkCumSettings.defaultSucklerIncludeChildren">
             <summary>默认允许用奶规则（名单为空时）：是否把「子女」算入默认允许。</summary>
@@ -179,11 +347,11 @@
         <member name="M:MilkCum.Core.Settings.MilkCumSettings.MilkingActionLogMessage(System.String)">
             <summary>仅当 DevMode 且 <see cref="F:MilkCum.Core.Settings.MilkCumSettings.milkingActionLog"/> 为 true 时输出；与 <see cref="F:MilkCum.Core.Settings.MilkCumSettings.lactationLog"/> 无关。</summary>
         </member>
-        <member name="F:MilkCum.Core.Settings.MilkCumSettings.rjwBreastCapacityCoefficient">
-            <summary>RJW 胸围容量系数：单侧基容量 =（由 <see cref="F:MilkCum.Core.Settings.MilkCumSettings.rjwBreastPoolCapacityMode"/> 选定的严重度/体积/重量等基值）× 本系数，默认 2。仅当 RJW（rim.job.world）在 mod 列表中时乳房池才使用 RJW 数据。</summary>
+        <member name="M:MilkCum.Core.Settings.MilkCumSettings.EnsureBreastfeedSettingsObjects">
+            <summary>哺乳三类设置：Scribe 或加载顺序异常后可能为 null；UI 与存档后统一由此补全。</summary>
         </member>
-        <member name="F:MilkCum.Core.Settings.MilkCumSettings.rjwBreastPoolCapacityMode">
-            <summary>乳池单侧基容量来源：默认 <see cref="F:MilkCum.Core.Settings.RjwBreastPoolCapacityMode.RjwBreastVolume"/>（体积/重量无有效 RJW 尺寸则为 0）；流速仍独立走 <c>GetFluidMultiplier</c>。</summary>
+        <member name="F:MilkCum.Core.Settings.MilkCumSettings.rjwBreastCapacityCoefficient">
+            <summary>RJW 胸围容量系数：单侧基容量 = RJW <c>BreastSize.volume</c>（升）× 本系数（再裁剪上限）；无有效体积则为 0、不进池。默认 2。仅当 RJW（rim.job.world）在列表中时乳房池使用 RJW 数据。流速仍独立走 <c>GetFluidMultiplier</c>。</summary>
         </member>
         <member name="F:MilkCum.Core.Settings.MilkCumSettings.rjwNippleStageFlowBonusPercent">
             <summary>RJW 乳房阶段标签含 “Nipple” 时，对进水/高潮产液流速倍率施加的百分比修正（0=关闭）；限制在约 ±15% 内。</summary>
@@ -221,17 +389,35 @@
         <member name="F:MilkCum.Core.Settings.MilkCumSettings.logExternalFullnessBridge">
             <summary>DevMode：在吸收外部 <c>fullness</c> / <c>Charge</c> 镜像时输出简短日志。</summary>
         </member>
+        <member name="F:MilkCum.Core.Settings.MilkCumSettings.logRjwCouplingFallback">
+            <summary>DevMode：当 RJW 扩展耦合使用启发式兜底（无 <c>HediffComp_Menstruation</c> / 无 <c>milkType_</c> 基因时）按小人+类别每日至多一条日志。</summary>
+        </member>
         <member name="F:MilkCum.Core.Settings.MilkCumSettings.rjwSexAddsLactationBoost">
             <summary>性交结束后是否对泌乳者施加「房事奶劲」进水（<see cref="F:MilkCum.Core.Settings.MilkCumSettings.rjwSexLactationBoostDeltaS"/>；旧版默认关，现默认开以贴近近年无总闸行为）。</summary>
         </member>
         <member name="F:MilkCum.Core.Settings.MilkCumSettings.rjwSexLactationBoostDeltaS">
             <summary>房事奶劲强度（池逻辑 Δs）；需 <see cref="F:MilkCum.Core.Settings.MilkCumSettings.rjwSexAddsLactationBoost"/> 且 &gt;0；可与总闸配合关死本项。</summary>
         </member>
+        <member name="F:MilkCum.Core.Settings.MilkCumSettings.rjwCouplingInflowMasterEnabled">
+            <summary>总闸：为 false 时下列进水乘数与分娩突发、高池心情耦合一律不生效（性需求/房事奶劲等仍走原设置）。</summary>
+        </member>
+        <member name="F:MilkCum.Core.Settings.MilkCumSettings.rjwCouplingPregnancyInflowExtent">
+            <summary>妊娠严重度 0→1 映射到进水倍率时的最大偏离（约 ± 本值）。</summary>
+        </member>
+        <member name="F:MilkCum.Core.Settings.MilkCumSettings.rjwCouplingMenstruationInflowEnabled">
+            <summary>需列表中存在 rjw.menstruation；按 Hediff 名称/包 id 启发式调进水，默认关。</summary>
+        </member>
+        <member name="F:MilkCum.Core.Settings.MilkCumSettings.rjwCouplingHediffFlowBoostDefNames">
+            <summary>逗号/分号分隔的 HediffDef.defName；每项匹配叠加进水（上限 3 层）。</summary>
+        </member>
         <member name="F:MilkCum.Core.Settings.MilkCumSettings.lactationLevelCap">
             <summary>泌乳水平上限（L_cap）：&gt;0 时，吃药超过此值的部分不再增加进水量 L，只增加 Severity（延长泌乳时间），流速由 min(L, cap) 决定，更符合生理（身体需更长时间消耗药效）。0 = 关闭。</summary>
         </member>
         <member name="F:MilkCum.Core.Settings.MilkCumSettings.lactationLevelCapDurationMultiplier">
             <summary>上限溢出转时间时的倍数：超出 cap 的 ΔL 转为 Severity 时乘以该系数，使「只延长时间」的收益更大（&gt;1 则延长更多天），补偿不提高流速。默认 1.5。</summary>
+        </member>
+        <member name="M:MilkCum.Core.Settings.MilkCumSettings.ExposeData">
+            <summary>Mod 设置序列化键前缀 <c>MC2.EM.*</c>；与旧版 <c>EM.*</c> 不兼容，升级后配置重置为默认。</summary>
         </member>
         <member name="F:MilkCum.Core.Settings.MilkCumSettings.Cum_EnableVirtualSemenPool">
             <summary>启用左/右虚拟睾丸精液池：全身射精器官汇入两侧，射精量受池存量限制并在游戏日内回充。</summary>
@@ -316,20 +502,8 @@
         <member name="F:MilkCum.Core.Settings.MilkCumSettings.realismEstablishmentMinMult">
             <summary>第 0 日进水相对满倍率的下限（与 1 之间线性插值）。</summary>
         </member>
-        <member name="T:MilkCum.Core.Settings.RjwBreastPoolCapacityMode">
-            <summary>乳池单侧基容量如何从 RJW 乳房 Hediff 推导（再乘 <see cref="F:MilkCum.Core.Settings.MilkCumSettings.rjwBreastCapacityCoefficient"/> 的语义见各模式说明）。仅存三档：纯严重度 / 纯重量 / 纯体积。</summary>
-        </member>
-        <member name="F:MilkCum.Core.Settings.RjwBreastPoolCapacityMode.Severity">
-            <summary>严重度×系数。</summary>
-        </member>
-        <member name="F:MilkCum.Core.Settings.RjwBreastPoolCapacityMode.RjwBreastWeight">
-            <summary>RJW PartSize 估算乳房重量（kg）×系数；无有效重量数据时为 0（不进池）。</summary>
-        </member>
-        <member name="F:MilkCum.Core.Settings.RjwBreastPoolCapacityMode.RjwBreastVolume">
-            <summary>RJW <c>BreastSize.volume</c>（升）×系数；无有效体积数据时为 0（不进池）。新安装默认。</summary>
-        </member>
         <member name="T:MilkCum.Core.Settings.MainTabIndex">
-            <summary>专业级 UI：按系统类型分层。核心机制 / 健康风险 / 权限规则 / 数值平衡 / 模组联动 / 数据种族 / 调试工具（仅 DevMode）。</summary>
+            <summary>设置主 Tab：按体液子系统 + 横切分层。泌乳 / 精液 / 妹汁(占位) / 权限 / 数据映射 / 联动 / 调试(仅 DevMode)。</summary>
         </member>
         <member name="T:MilkCum.Core.Settings.MilkRiskSettings">
             <summary>乳腺炎与耐受相关的设置分组。</summary>
@@ -405,8 +579,7 @@
         </member>
         <member name="T:MilkCum.Fluids.Cum.Common.FluidUtility">
             <summary>
-            Menstruation Fluids 程序集联动：从 MF 内部精液列表读取/扣除，供桶泄、脏泄、手术提取使用（与 CumpilationLite 同源逻辑）。
-            硬前置 RJW Menstruation + Menstruation Fluids（见 About.xml / MilkCum.csproj）。
+            Menstruation Fluids：MF 程序集仅运行时反射加载（见 <see cref="T:MilkCum.Fluids.Cum.Common.MenstruationFluidsReflection"/>），无 MF 时仍可加载 MilkCum.dll。
             </summary>
         </member>
         <member name="M:MilkCum.Fluids.Cum.Common.FluidUtility.StoreFluidSource(Verse.Hediff,Verse.Pawn,rjw.SexFluidDef,System.Single)">
@@ -427,6 +600,9 @@
             </summary>
             <param name="inflated">The pawn that maybe likes cumflation</param>
             <returns>True, if the pawn likes cumflation from traits, quirks or zoophile.</returns>
+        </member>
+        <member name="T:MilkCum.Fluids.Cum.Common.FluidsCumWithHediff">
+            <summary>与 MF 肛门列表项对应的池内视图；<see cref="F:MilkCum.Fluids.Cum.Common.FluidsCumWithHediff.MfAnalCumEntry"/> 为 MF 侧对象句柄（反射修改体积）。</summary>
         </member>
         <member name="F:MilkCum.Fluids.Cum.Common.HediffCompProperties_RandomlySpawnFilth.chanceBasedOnSeverity">
             <summary>
@@ -467,6 +643,15 @@
             <param name="pawn">The pawn for which to check map-presence.</param>
             <returns>True if the pawn is on the home-map, False otherwise.</returns>
         </member>
+        <member name="T:MilkCum.Fluids.Cum.Common.MenstruationFluidsReflection">
+            <summary>
+            运行时反射访问 RJW Menstruation Fluids（<c>RJW_Menstruation_Fluids.dll</c>），避免 MilkCum 对该程序集产生编译期 typeref，
+            从而在 MF 未启用或版本不一致时仍能完成本程序集类型加载。
+            </summary>
+        </member>
+        <member name="M:MilkCum.Fluids.Cum.Common.MenstruationFluidsReflection.InvokeSetVaginalCumflatedStage(RJW_Menstruation.HediffComp_Menstruation)">
+            <summary>MF 中 <c>CumflationHelper.SetVaginalCumflatedStage</c>；无 MF 或未解析时返回 null。</summary>
+        </member>
         <member name="M:MilkCum.Fluids.Cum.Common.PartUtility.FindFittingSexParts(Verse.Pawn,System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.Boolean)">
             <summary>
             This method finds all relevant, targetted parts as specified. 
@@ -495,6 +680,12 @@
             <param name="blockingHediffs">Return an empty list if any of the HediffDefs is present at a severity other than 0.</param>
             <param name="blockingTraits"></param>
             <returns>True if the pawn is a valid target, false if it cannot be targeted</returns>
+        </member>
+        <member name="T:MilkCum.Fluids.Cum.Common.Patch_TransferFluids_Dispatch">
+            <summary>
+            Centralized TransferFluids extension point:
+            keep one Harmony postfix and delegate to feature handlers in fixed order.
+            </summary>
         </member>
         <member name="M:MilkCum.Fluids.Cum.Common.PawnSemenPoolExtensions.ConsumeSemenForEjection(Verse.Pawn,rjw.ISexPartHediff,System.Single)">
             <summary>按虚拟睾丸池扣减并返回实际射精量（不登记口交记录）。</summary>
@@ -905,7 +1096,7 @@
         <member name="T:MilkCum.Fluids.Cum.MenstruationFluidsCompat">
             <summary>
             与 RJW Menstruation Fluids 的 Def 级逻辑：判断是否跳过 TransferFluids 充盈、泄殖作业使用哪类充盈 Hediff。
-            程序集级联动见 <see cref="T:MilkCum.Fluids.Cum.Common.CreateFluidList"/> 等（硬前置 MF）。
+            程序集级 API 通过 <see cref="T:MilkCum.Fluids.Cum.Common.MenstruationFluidsReflection"/> 运行时解析；无 MF 时肛门列表路径不生效。
             </summary>
         </member>
         <member name="P:MilkCum.Fluids.Cum.MenstruationFluidsCompat.MenstruationFluidsCumflationDefsPresent">
@@ -1093,10 +1284,13 @@
             <summary>每 60 tick 在 CompTick 中刷新，供 IsCachedFlowValid 使用，避免每次调用 Find.TickManager.TicksGame。</summary>
         </member>
         <member name="F:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.lastSyncedBaseFullness">
-            <summary>兼容桥接：记录最近一次由 <see cref="M:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.SyncBaseFullness"/> 写入基类 <c>fullness</c> 的值（调试用）。</summary>
+            <summary>兼容桥接：记录最近一次由 <see cref="M:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.SyncBaseFullness"/> 写入基类 <c>fullness</c> 的值（0..1 归一化，调试用）。</summary>
         </member>
         <member name="F:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.ExternalFullnessWriteEpsilon">
             <summary>外部改写 <c>fullness</c> 的检测阈值，避免浮点抖动。</summary>
+        </member>
+        <member name="M:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.GetCompMilkableDisplayFullnessDenominator">
+            <summary>原版 <see cref="T:RimWorld.CompMilkable"/> / 月经奶条期望的满度分母：与 <see cref="M:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.CompTick"/> 中 stretchTotal 一致（有条目时为各侧撑大之和，否则为 <c>maxFullness</c>）。</summary>
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.IsCachedFlowValid">
             <summary>缓存是否在 60 tick 内有效。</summary>
@@ -1326,7 +1520,7 @@
             <summary>吸奶/单侧扣量：在所有池条目中选<strong>单 key 满度最大</strong>的一条。顺序规则与手挤排序共用 <see cref="M:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.CompareDrainEntryOrder(System.Int32,System.Int32,System.Collections.Generic.List{MilkCum.Fluids.Shared.Data.FluidPoolEntry})"/>。</summary>
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.SyncBaseFullness">
-            <summary>将总池量同步到基类 fullness，供可能读取基类字段的代码使用。</summary>
+            <summary>将乳池总量归一化后写入基类 <c>fullness</c>（0..1），供原版 <see cref="T:RimWorld.CompMilkable"/> 与 RJW Menstruation 奶条等读取；绝对量仍以 <see cref="F:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.breastFullness"/> 与 <see cref="P:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.Fullness"/> 属性为准。</summary>
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.ClearPools">
             <summary>泌乳结束时清空乳池（由 HediffComp_EqualMilkingLactating 调用）</summary>
@@ -1902,15 +2096,14 @@
         <member name="M:MilkCum.Fluids.Lactation.Helpers.RjwBreastPoolEconomy.GetNippleStageFlowDecorMultiplier(Verse.Hediff)">
             <summary>验收阶段 4：RJW 乳房 Hediff 当前阶段标签含 “Nipple” 时，对进水/产液倍率施加小幅修饰（默认关闭，百分比为 0 时不生效）。</summary>
         </member>
-        <member name="M:MilkCum.Fluids.Lactation.Helpers.RjwBreastPoolEconomy.ComputeBaseCapacityPerSide(Verse.Hediff,System.Single,System.Single,System.Boolean)">
+        <member name="M:MilkCum.Fluids.Lactation.Helpers.RjwBreastPoolEconomy.ComputeBaseCapacityPerSide(Verse.Hediff,System.Single,System.Boolean)">
             <summary>
-            单侧虚拟池基容量（组织适应前）：由 <see cref="F:MilkCum.Core.Settings.MilkCumSettings.rjwBreastPoolCapacityMode"/> 在「纯严重度 / 纯 RJW 重量 / 纯 RJW 体积」三选一。
-            泌乳流速仍由 <see cref="M:MilkCum.Fluids.Lactation.Helpers.RjwBreastPoolEconomy.GetBreastHediffFlowMultiplier(Verse.Hediff)"/>（GetFluidMultiplier）单独决定。
-            体积/重量档在无法得到有效 RJW 尺寸时结果为 0、不进池。
+            单侧虚拟池基容量（组织适应前）：RJW <c>BreastSize.volume</c>（升）× <see cref="F:MilkCum.Core.Settings.MilkCumSettings.rjwBreastCapacityCoefficient"/>，裁剪到 [0.01, 10]；无有效体积为 0、不进池。
+            泌乳流速仍由 <see cref="M:MilkCum.Fluids.Lactation.Helpers.RjwBreastPoolEconomy.GetBreastHediffFlowMultiplier(Verse.Hediff)"/> 单独决定。
             </summary>
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Helpers.RjwBreastPoolEconomy.ComputeBaseCapacityPerSide(Verse.Hediff)">
-            <summary>兼容入口：内部调用 <see cref="M:rjw.PartSizeCalculator.TryGetBreastSize(Verse.Hediff,rjw.BreastSize@)"/> 一次。</summary>
+            <summary>内部调用 <see cref="M:rjw.PartSizeCalculator.TryGetBreastSize(Verse.Hediff,rjw.BreastSize@)"/>，仅按体积推导基容量。</summary>
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Helpers.RjwBreastPoolEconomy.GetBreastPoolSnapshots(Verse.Pawn)">
             <summary>当前小人、在启用 RJW 胸池时的乳房快照（虚拟左·右）。</summary>
@@ -2357,6 +2550,9 @@
             乳房虚拟乳池与 RJW 胸形经济：<see cref="F:MilkCum.Integration.ModIntegrationGates.RjwModActive"/> 为 false 时相关系统明确不运行（与 About 中 RJW 依赖一致）。
             </summary>
         </member>
+        <member name="F:MilkCum.Integration.ModIntegrationGates.RjwMenstruationPackActive">
+            <summary>列表中存在 RJW Menstruation（rjw.menstruation）时 true；用于启发式周期类 Hediff 联动，不保证 API 稳定。</summary>
+        </member>
         <member name="T:MilkCum.Integration.RjwBallsOvaries.RjwBallsOvariesIntegration">
             <summary>
             与 TeheeItsMe525.RJWGenderOrgansMod 联动，按可辩护的生理方向简化：有机睾丸体量略影响储精上限；睾酮仅在有活体睾丸组织时调节生精/回充；去势与去势环按缺血坏死逻辑；装备只体现压迫与机械梗阻，不奖励「情趣增产量」；雌激素对泌乳仅作极小的背景修饰（泌乳主因仍为本 mod 催乳素/泌乳轴）。
@@ -2395,14 +2591,51 @@
             </summary>
             <param name="__result"></param>
         </member>
-        <member name="M:MilkCum.RJW.Hediff_BasePregnancy_Patch.PostBirth_Prefix(Verse.Pawn,Verse.Pawn)">
-            <summary>RJW 分娩：与原版 DoBirthSpawn 一致，为母亲加 Lactating 并统一调用 ApplyBirthPoolValues（设计原则 2：分娩入口统一）。</summary>
+        <member name="M:MilkCum.RJW.Hediff_BasePregnancy_Patch.PostBirth_Postfix(Verse.Pawn,Verse.Pawn)">
+            <summary>RJW 分娩后追加：优先尊重 RJW/原版已完成的分娩与泌乳状态，再执行本 mod 的乳池初始化与附加效果。</summary>
         </member>
         <member name="T:MilkCum.RJW.JobDriver_Sex_OrgasmMilk_Patch">
             <summary>RJW 高潮产液（produceFluidOnOrgasm）：高潮时若该角色泌乳且乳房 Def 标记 produceFluidOnOrgasm，则向对应乳池追加少量奶量（AddMilkToKeys）。房事奶劲见 <see cref="M:MilkCum.RJW.RJWSexAndFertility.ApplyPostSexLactationBoost(Verse.Pawn)"/>（总闸、Δs、RJW 已加载）。</summary>
         </member>
         <member name="F:MilkCum.RJW.JobDriver_Sex_OrgasmMilk_Patch.PoolUnitsPerOrgasmPerBreastSide">
             <summary>每条虚拟储奶格（<c>_L</c>/<c>_R</c>）各追加的池单位基数；多解剖行共一颗乳房时按行数摊薄 <c>perRow</c>，每行仍对左右各加一整份 <c>perRow</c>。</summary>
+        </member>
+        <member name="T:MilkCum.RJW.RjwAdditionalInflowFactors">
+            <summary>RJW 扩展耦合进水各子乘数与合成值（供调试分解日志使用）。</summary>
+        </member>
+        <member name="T:MilkCum.RJW.RjwCouplingFallbackLog">
+            <summary>
+            Throttled DevMode logging when RJW 扩展耦合走「启发式兜底」而非显式机制（避免刷屏）。
+            </summary>
+        </member>
+        <member name="M:MilkCum.RJW.RjwCouplingFallbackLog.InflowMultiplierBreakdown(Verse.Pawn,MilkCum.RJW.RjwAdditionalInflowFactors@,System.Single)">
+            <summary>各子乘数与 clamp 后结果；与启发式命中日志独立节流（同开关）。</summary>
+        </member>
+        <member name="T:MilkCum.RJW.RjwCouplingInflowHeuristics">
+            <summary>
+            RJW 扩展耦合中与「猜测 defName / 包名」相关的纯判定与计数，便于单点维护与测试。
+            </summary>
+        </member>
+        <member name="T:MilkCum.RJW.RjwExtendedCouplings">
+            <summary>
+            额外 RJW 生态耦合：妊娠严重度、月经类 Hediff 启发式、Biotech/基因 defName、乳房部位健康、可选催乳类 Hediff 白名单、高池心情。
+            进水乘数在 <see cref="M:MilkCum.Fluids.Lactation.Helpers.MilkPoolInflowSimulator.ApplyPawnWideInflowMultipliers(Verse.Pawn,System.Single,System.Single)"/> 中应用；心情在奶 Comp 的 Tick 中间隔触发。
+            </summary>
+        </member>
+        <member name="M:MilkCum.RJW.RjwExtendedCouplings.GetAdditionalInflowDebugSnapshot(Verse.Pawn,MilkCum.RJW.RjwAdditionalInflowFactors@,System.Single@,System.Boolean@,System.Boolean@)">
+            <summary>Dev/UI：当前设置下各子乘数与「总闸开启时」的 clamp 结果；不写入 fallback 日志。</summary>
+        </member>
+        <member name="M:MilkCum.RJW.RjwExtendedCouplings.TryGetLastInflowSnapshotFromTick(Verse.Pawn,MilkCum.RJW.RjwAdditionalInflowFactors@,System.Single@,System.Int32@)">
+            <summary>最近一次在进水子步中为本小人计算的 RJW 扩展乘数（无记录时 tick 为 -1）。</summary>
+        </member>
+        <member name="M:MilkCum.RJW.RjwExtendedCouplings.GetAdditionalLactationInflowMultiplier(Verse.Pawn)">
+            <summary>泌乳进水在昼夜/代谢等之后的额外乘数（1 = 不变）。</summary>
+        </member>
+        <member name="M:MilkCum.RJW.RjwExtendedCouplings.TryPostBirthInflowBurst(Verse.Pawn)">
+            <summary>RJW 分娩后触发与房事突发同机制的进水子步窗口（设置项）。</summary>
+        </member>
+        <member name="M:MilkCum.RJW.RjwExtendedCouplings.ApplyHighPoolThoughtIfNeeded(Verse.Pawn,MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable)">
+            <summary>极高池满度时偶尔施加 <see cref="F:MilkCum.Core.MilkCumDefOf.EM_MilkPoolFull"/>（若 Def 存在），避免每 tick 刷记忆。</summary>
         </member>
         <member name="T:MilkCum.RJW.RJWLactatingBreastSizeGameComponent">
             <summary>泌乳期临时增大 RJW 乳房 Severity，离乳后恢复。基准 Severity 存静态字典；随游戏存档为键值对列表（<see cref="T:MilkCum.RJW.RJWLactatingBreastSizeGameComponent.BreastBaseSeveritySavePair"/>），读入时一次性灌回字典。</summary>
@@ -2421,9 +2654,6 @@
         </member>
         <member name="F:MilkCum.RJW.RJWLustIntegration.LastNursedTick">
             <summary>刚哺乳/吸奶的 tick 记录，用于性行为结束时额外满足 Need_Sex。</summary>
-        </member>
-        <member name="M:MilkCum.RJW.RJWLustIntegration.ApplyLactatingSexNeedBonus(Verse.Pawn,RimWorld.Need)">
-            <summary>泌乳期时每 NeedInterval 给性需求加一点（减缓衰减/略提升）。</summary>
         </member>
         <member name="T:MilkCum.RJW.RJWSexAndFertility">
             <summary>哺乳后性行为额外满足 Need_Sex；泌乳期怀孕概率乘数；性互动中泌乳状态（Thought）。3.2：性行为后可选增加少量泌乳池进水。</summary>
@@ -2469,13 +2699,16 @@
             <summary>与 RJW / 原版习惯一致：每子区段在视口高度之上额外需要的高度（上一帧由 Listing 测量）。</summary>
         </member>
         <member name="M:MilkCum.UI.Widget_AdvancedSettings.DrawSection(UnityEngine.Rect,System.Int32,System.Int32)">
-            <summary>专业级 7 主 Tab：按 mainTab 分发到健康/权限/数值/联动等区块。</summary>
+            <summary>按 mainTab 分发到泌乳子页、权限菜单、精液 Ballz、联动等（泌乳哺乳子 Tab 由 UI 直接绘制）。</summary>
         </member>
         <member name="M:MilkCum.UI.Widget_AdvancedSettings.DrawDevModeSection(UnityEngine.Rect)">
             <summary>DevMode: selected pawn lactation debug. Only when playing and map active; avoids InvalidCastException in Mod settings.</summary>
         </member>
         <member name="M:MilkCum.UI.Widget_AdvancedSettings.DrawOptionalModsDevBlock(Verse.Listing_Standard)">
             <summary>与 RJW「Supported mods」类似：左列名称，右列已检测/未找到。</summary>
+        </member>
+        <member name="M:MilkCum.UI.Widget_AdvancedSettings.DrawDevRjwCouplingInflowBlock(Verse.Listing_Standard,Verse.Pawn)">
+            <summary>Dev：RJW 扩展进水乘数「即时分解」+ 最近一次进水子步缓存。</summary>
         </member>
         <member name="M:MilkCum.UI.Widget_AdvancedSettings.DrawDevBreastPoolTopologyBlock(Verse.Listing_Standard,Verse.Pawn)">
             <summary>Dev：当前选中小人的全局拓扑模式 + 各池条目 Key/Site 缩写，便于与日志自检对照。</summary>

@@ -6,10 +6,6 @@ using Verse;
 using Verse.AI;
 using RimWorld;
 using rjw;
-using HarmonyLib;
-using RJW_Menstruation;
-using RJW_Menstruation_Fluids;
-using RwMenstruationCum = RJW_Menstruation.Cum;
 using MilkCum.Fluids.Cum;
 using MilkCum.Fluids.Cum.Common;
 using MilkCum.Fluids.Cum.Gathering;
@@ -18,87 +14,101 @@ namespace MilkCum.Fluids.Cum.Leaking;
 
 class JobDriver_DeflateBucket : JobDriver_DeflateClean
 {
-	float amountDeflated;
+    float amountDeflated;
 
-	public override void DoDeflate()
-	{
-		base.DoDeflate();
-		IEnumerable<FluidsCumWithHediff> sources = CreateFluidList.GetSources(cumflationHediff);
-		if (sources.TryRandomElementByWeight(source => source.fluidVolume, out FluidsCumWithHediff chosenFluid))
-			SpawnCum(chosenFluid.sexFluid, chosenFluid);
-		else
-			SpawnCum(DefOfs.Cum);
-	}
+    public override void DoDeflate()
+    {
+        base.DoDeflate();
+        IEnumerable<FluidsCumWithHediff> sources = CreateFluidList.GetSources(cumflationHediff);
+        if (sources.TryRandomElementByWeight(source => source.fluidVolume, out FluidsCumWithHediff chosenFluid))
+            SpawnCum(chosenFluid.sexFluid, chosenFluid);
+        else
+            SpawnCum(DefOfs.Cum);
+    }
 
-	void SpawnCum(SexFluidDef sexfluid, FluidsCumWithHediff fluid = null)
-	{
-		if (fluid == null)
-		{
-			ModLog.Debug("Creating placeholder fluid hediff");
-			fluid = new FluidsCumWithHediff
-			{
-				sourcePawn = pawn,
-				sexFluid = sexfluid,
-				fluidVolume = 1f,
-				fluidColor = new Color(1f, 1f, 1f),
-				container = null
-			};
-		}
+    void SpawnCum(SexFluidDef sexfluid, FluidsCumWithHediff fluid = null)
+    {
+        sexfluid ??= DefOfs.Cum;
+        if (fluid == null)
+        {
+            ModLog.Debug("Creating placeholder fluid hediff");
+            fluid = new FluidsCumWithHediff
+            {
+                sourcePawn = pawn,
+                sexFluid = sexfluid,
+                fluidVolume = 1f,
+                fluidColor = new Color(1f, 1f, 1f),
+                container = null,
+                MfAnalCumEntry = null
+            };
+        }
 
-		float deflateMult = TargetA.Thing?.TryGetComp<Comp_DeflateBucket>()?.deflateMult ?? 1f;
-		float newamountDeflated = Math.Max((fluid.fluidVolume - FluidUtility.GetCumflationFluidCapacity(fluid)) / 10f, 1f) * 5f * deflateMult * Settings.DeflateMult;
-		amountDeflated += newamountDeflated;
-		FluidGatheringDef fgDef = GatheringUtility.LookupFluidGatheringDef(sexfluid);
-		ModLog.Debug($"deflating {amountDeflated}, new: {newamountDeflated}, capacity: {FluidUtility.GetCumflationFluidCapacity(fluid)}, mult {deflateMult}, per item {fgDef.fluidRequiredForOneUnit}");
+        float deflateMult = TargetA.Thing?.TryGetComp<Comp_DeflateBucket>()?.deflateMult ?? 1f;
+        float newamountDeflated = Math.Max((fluid.fluidVolume - FluidUtility.GetCumflationFluidCapacity(fluid)) / 10f, 1f) * 5f * deflateMult * Settings.DeflateMult;
+        amountDeflated += newamountDeflated;
+        FluidGatheringDef fgDef = GatheringUtility.LookupFluidGatheringDef(sexfluid);
+        if (fgDef == null)
+        {
+            Log.Warning($"[MilkCum] No FluidGatheringDef for fluid '{sexfluid?.defName ?? "null"}' in DeflateBucket, skipping spawn.");
+            return;
+        }
+        ModLog.Debug($"deflating {amountDeflated}, new: {newamountDeflated}, capacity: {FluidUtility.GetCumflationFluidCapacity(fluid)}, mult {deflateMult}, per item {fgDef.fluidRequiredForOneUnit}");
 
-		if (fluid.container != null)
-		{
-			ModLog.Debug("removing from cum lists");
-			Hediff containinghediff = fluid.container;
-			if (containinghediff.TryGetComp<HediffComp_FluidsCumComp>() != null)
-			{
-				HediffComp_FluidsCumComp fluidInCumhold = containinghediff.TryGetComp<HediffComp_FluidsCumComp>();
-				FluidsCum fluidReference = fluidInCumhold.cumListAnal
-					.Where(f => f.sourcePawn == fluid.sourcePawn)
-					.OrderByDescending(f => f.fluidVolume)
-					.FirstOrDefault();
-				if (fluidReference == null)
-					Log.Error("Couldn't find fluid in anal list");
-				else
-					ModLog.Debug($"Remove successful, now at {fluidReference.fluidVolume}");
-				cumflationHediff = fluidInCumhold.SetAnalCumflatedStage();
-			}
-			else if (containinghediff.def is HediffDef_SexPart sexPart && sexPart.genitalFamily == GenitalFamily.Vagina)
-			{
-				HediffComp_Menstruation vaginalCumhold = containinghediff.TryGetComp<HediffComp_Menstruation>();
-				var field = AccessTools.Field(typeof(HediffComp_Menstruation), "cums");
-				var cumList = (List<RwMenstruationCum>)field.GetValue(vaginalCumhold);
-				RwMenstruationCum fluidReference = cumList
-					.Where(f => f.pawn == fluid.sourcePawn)
-					.OrderByDescending(f => f.Volume)
-					.FirstOrDefault();
-				if (fluidReference == null)
-					Log.Error("Couldn't find fluid in vaginal list");
-				else
-				{
-					MenstruationCumExtensions.ReduceVolume(fluidReference, newamountDeflated);
-					if (fluidReference.Volume == 0f)
-						Log.Warning($"[MilkCum] deflated too much: {newamountDeflated} now at {fluidReference.Volume}");
-					else
-						ModLog.Debug($"Remove successful, now at {fluidReference.Volume}");
-					cumflationHediff = CumflationHelper.SetVaginalCumflatedStage(vaginalCumhold);
-				}
-			}
-			else
-				Log.Error("[MilkCum] Did not find valid heddiff to remove cum from");
-		}
+        if (fluid.container != null)
+        {
+            ModLog.Debug("removing from cum lists");
+            Hediff containinghediff = fluid.container;
+            if (MenstruationFluidsReflection.TryGetFluidsCumComp(containinghediff, out var fluidInCumhold))
+            {
+                object fluidReference = fluid.MfAnalCumEntry
+                    ?? MenstruationFluidsReflection.FindAnalEntryBySourcePawn(fluidInCumhold, fluid.sourcePawn, highestVolume: true);
+                if (fluidReference == null)
+                    Log.Error("Couldn't find fluid in anal list");
+                else
+                {
+                    MenstruationFluidsReflection.ReadFluidsCumEntry(fluidReference, out _, out _, out float curVol, out _);
+                    float newVol = curVol - newamountDeflated;
+                    if (newVol <= 0f)
+                    {
+                        Log.Warning($"[MilkCum] deflated too much: {newamountDeflated} now at {newVol}");
+                        newVol = 0f;
+                    }
 
-		while (amountDeflated >= fgDef.fluidRequiredForOneUnit)
-		{
-			Thing thing = ThingMaker.MakeThing(fgDef.thingDef);
-			GenPlace.TryPlaceThing(thing, job.GetTarget(TargetIndex.A).Cell, pawn.Map, ThingPlaceMode.Near);
-			pawn.Reserve(thing, job, 1, -1, null);
-			amountDeflated -= fgDef.fluidRequiredForOneUnit;
-		}
-	}
+                    MenstruationFluidsReflection.SetFluidVolume(fluidReference, newVol);
+                    MenstruationFluidsReflection.AddToTotalCumVolumeAnal(fluidInCumhold, newVol - curVol);
+                    ModLog.Debug($"Remove successful, now at {newVol}");
+                }
+
+                var next = MenstruationFluidsReflection.InvokeSetAnalCumflatedStage(fluidInCumhold);
+                if (next != null) cumflationHediff = next;
+            }
+            else if (containinghediff.def is HediffDef_SexPart sexPart && sexPart.genitalFamily == GenitalFamily.Vagina)
+            {
+                HediffComp vaginalCumhold = RjwMenstruationCoreReflection.TryGetMenstruationComp(containinghediff);
+                object fluidReference = MenstruationFluidsReflection.FindVaginalEntryBySourcePawn(vaginalCumhold, fluid.sourcePawn, highestVolume: true);
+                if (fluidReference == null)
+                    Log.Error("Couldn't find fluid in vaginal list");
+                else
+                {
+                    MenstruationFluidsReflection.ReduceVaginalCumVolume(fluidReference, newamountDeflated);
+                    float volAfter = RjwMenstruationCoreReflection.GetCumVolume(fluidReference);
+                    if (volAfter == 0f)
+                        Log.Warning($"[MilkCum] deflated too much: {newamountDeflated} now at {volAfter}");
+                    else
+                        ModLog.Debug($"Remove successful, now at {volAfter}");
+                    cumflationHediff = MenstruationFluidsReflection.InvokeSetVaginalCumflatedStage(vaginalCumhold);
+                }
+            }
+            else
+                Log.Error("[MilkCum] Did not find valid heddiff to remove cum from");
+        }
+
+        while (amountDeflated >= fgDef.fluidRequiredForOneUnit)
+        {
+            Thing thing = ThingMaker.MakeThing(fgDef.thingDef);
+            GenPlace.TryPlaceThing(thing, job.GetTarget(TargetIndex.A).Cell, pawn.Map, ThingPlaceMode.Near);
+            pawn.Reserve(thing, job, 1, -1, null);
+            amountDeflated -= fgDef.fluidRequiredForOneUnit;
+        }
+    }
 }

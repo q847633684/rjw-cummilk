@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <!-- 对齐 HC Need_HumanProduce / Need_Boobfeeding：戒律通过 Harmony ShouldHaveNeed 绑定出现条件。 -->
+
+    <NeedDef>
+        <defName>MC_Need_HumanMilkProduct</defName>
+        <needClass>MilkCum.CattleConditioning.Needs.Need_MC_HumanMilkProduct</needClass>
+        <label>MC human milk</label>
+        <description>Ideologies that desire human milk expect members to consume it regularly; the bar falls over time and is refilled by eating traced human milk or nursing from human milk.</description>
+        <listPriority>10</listPriority>
+        <developmentalStageFilter>Child, Adult</developmentalStageFilter>
+        <showUnitTicks>true</showUnitTicks>
+        <freezeWhileSleeping>false</freezeWhileSleeping>
+        <colonistAndPrisonersOnly>true</colonistAndPrisonersOnly>
+        <minIntelligence>Humanlike</minIntelligence>
+    </NeedDef>
+
+    <NeedDef>
+        <defName>MC_Need_NursingComfort</defName>
+        <needClass>MilkCum.CattleConditioning.Needs.Need_MC_NursingComfort</needClass>
+        <label>MC nursing comfort</label>
+        <description>Unweaned children seek nursing for comfort. Some ideologies also expect adults to nurse periodically.</description>
+        <listPriority>11</listPriority>
+        <developmentalStageFilter>Child, Adult</developmentalStageFilter>
+        <showUnitTicks>true</showUnitTicks>
+        <freezeWhileSleeping>false</freezeWhileSleeping>
+        <neverOnPrisoner>true</neverOnPrisoner>
+        <colonistAndPrisonersOnly>true</colonistAndPrisonersOnly>
+        <minIntelligence>Humanlike</minIntelligence>
+    </NeedDef>
+</Defs>

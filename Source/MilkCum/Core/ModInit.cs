@@ -4,6 +4,7 @@ using HarmonyLib;
 using Verse;
 using RimWorld;
 using MilkCum.Core.Utils;
+using MilkCum.Fluids.Cum.Leaking.Patch;
 using MilkCum.Harmony;
 using MilkCum.Harmony.Compatibility;
 
@@ -66,6 +67,7 @@ public static class ModInit
         HealthCardUtility_GetTooltip_BreastPool_Patch.ApplyIfPossible(MilkCumMod.Harmony);
         CumpilationIntegration.ApplyPatches(MilkCumMod.Harmony);
         RjwMilkHumanWorkGiverPatch.ApplyPatches(MilkCumMod.Harmony);
+        Patch_SealCum_StopLeaking_MenstruationFluids.ApplyIfPossible(MilkCumMod.Harmony);
     }
 
     public static void Init()

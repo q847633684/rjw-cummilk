@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <MC_HumanMilkConsumption_DesiredStrict.label>desired (direct only)</MC_HumanMilkConsumption_DesiredStrict.label>
+    <MC_HumanMilkConsumption_DesiredStrict.description>Bottled EM human milk or partial bottles are ideal: this precept's self-took and social memories only listen to the strict history event. Traced human-milk foods still fire the general history event for the broader desired precept.</MC_HumanMilkConsumption_DesiredStrict.description>
+    <MC_HumanMilkConsumption_Desired.label>desired</MC_HumanMilkConsumption_Desired.label>
+    <MC_HumanMilkConsumption_Desired.description>Human milk and traced human-milk foods are pleasing.</MC_HumanMilkConsumption_Desired.description>
+    <MC_HumanMilkConsumption_Abhorrent.label>abhorrent</MC_HumanMilkConsumption_Abhorrent.label>
+    <MC_HumanMilkConsumption_Abhorrent.description>Human milk and traced human-milk foods are disgusting.</MC_HumanMilkConsumption_Abhorrent.description>
+    <MC_HumanMilkConsumption_AbhorrentStrict.label>abhorrent (direct only)</MC_HumanMilkConsumption_AbhorrentStrict.label>
+    <MC_HumanMilkConsumption_AbhorrentStrict.description>Direct bottled or partial human milk is especially revolting.</MC_HumanMilkConsumption_AbhorrentStrict.description>
+</LanguageData>

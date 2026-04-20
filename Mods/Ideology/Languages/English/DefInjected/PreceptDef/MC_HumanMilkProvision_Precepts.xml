@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <MC_HumanMilkProvision_RespectedStrict.label>respected (direct nursing only)</MC_HumanMilkProvision_RespectedStrict.label>
+    <MC_HumanMilkProvision_RespectedStrict.description>Letting someone nurse human milk directly from you is a sacred act of care.</MC_HumanMilkProvision_RespectedStrict.description>
+    <MC_HumanMilkProvision_Respected.label>respected</MC_HumanMilkProvision_Respected.label>
+    <MC_HumanMilkProvision_Respected.description>Sharing human milk by nursing is a generous act toward those who need it.</MC_HumanMilkProvision_Respected.description>
+    <MC_HumanMilkProvision_Hated.label>abhorrent</MC_HumanMilkProvision_Hated.label>
+    <MC_HumanMilkProvision_Hated.description>Letting others nurse human milk from you violates bodily autonomy.</MC_HumanMilkProvision_Hated.description>
+    <MC_HumanMilkProvision_HatedStrict.label>abhorrent (direct nursing only)</MC_HumanMilkProvision_HatedStrict.label>
+    <MC_HumanMilkProvision_HatedStrict.description>Direct nursing is especially violating; other sharing may be tolerable.</MC_HumanMilkProvision_HatedStrict.description>
+</LanguageData>

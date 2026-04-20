@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <!-- 对齐 HC：BoobfeedingConsumption 与 HumanProduceConsumption_Abhorrent 的 exclusionTags 互斥；此处用轻量议题做「哺乳社交」立场，便于与「厌恶人奶制品」交叉。 -->
+
+    <IssueDef>
+        <defName>MC_Issue_AdultNursingSocial</defName>
+        <label>MC adult nursing</label>
+        <iconPath>UI/Issues/DrugUse</iconPath>
+    </IssueDef>
+
+    <PreceptDef>
+        <defName>MC_AdultNursingSocial_Positive</defName>
+        <issue>MC_Issue_AdultNursingSocial</issue>
+        <label>welcomed</label>
+        <description>Letting adults nurse for comfort or nutrition is socially acceptable in our culture.</description>
+        <impact>Low</impact>
+        <displayOrderInIssue>20</displayOrderInIssue>
+        <exclusionTags>
+            <li>MC_AdultNursingSocialPositive</li>
+            <li>MC_FriendlyNursingProvision</li>
+        </exclusionTags>
+    </PreceptDef>
+    <PreceptDef>
+        <defName>MC_AdultNursingSocial_Negative</defName>
+        <issue>MC_Issue_AdultNursingSocial</issue>
+        <label>shunned</label>
+        <description>Adult nursing is shameful or private; we do not celebrate it as public culture.</description>
+        <impact>Low</impact>
+        <displayOrderInIssue>10</displayOrderInIssue>
+        <exclusionTags>
+            <li>MC_AdultNursingSocialNegative</li>
+        </exclusionTags>
+    </PreceptDef>
+</Defs>

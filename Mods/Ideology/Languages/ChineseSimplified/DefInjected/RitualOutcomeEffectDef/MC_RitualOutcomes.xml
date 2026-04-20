@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <MC_RitualOutcome_Rehabilitation.description>畜群专员将为受礼者降低畜化严重度。</MC_RitualOutcome_Rehabilitation.description>
+    <MC_RitualOutcome_Rehabilitation.extraPredictedOutcomeDescriptions.0>必须有足够数量的观众到场，仪式效果才会生效。</MC_RitualOutcome_Rehabilitation.extraPredictedOutcomeDescriptions.0>
+    <MC_RitualOutcome_Rehabilitation.comps.0.label>所需观众人数</MC_RitualOutcome_Rehabilitation.comps.0.label>
+    <MC_RitualOutcome_Rehabilitation.outcomeChances.0.label>失败</MC_RitualOutcome_Rehabilitation.outcomeChances.0.label>
+    <MC_RitualOutcome_Rehabilitation.outcomeChances.0.description>到场信众不足，康复仪式未能生效。</MC_RitualOutcome_Rehabilitation.outcomeChances.0.description>
+    <MC_RitualOutcome_Rehabilitation.outcomeChances.1.label>成功</MC_RitualOutcome_Rehabilitation.outcomeChances.1.label>
+    <MC_RitualOutcome_Rehabilitation.outcomeChances.1.description>康复仪式已完成。</MC_RitualOutcome_Rehabilitation.outcomeChances.1.description>
+
+    <MC_RitualOutcome_CattleBlessing.description>畜群专员为受礼者施洗祝福，奶池将被消耗。</MC_RitualOutcome_CattleBlessing.description>
+    <MC_RitualOutcome_CattleBlessing.extraPredictedOutcomeDescriptions.0>必须有足够数量的观众到场，仪式效果才会生效。</MC_RitualOutcome_CattleBlessing.extraPredictedOutcomeDescriptions.0>
+    <MC_RitualOutcome_CattleBlessing.comps.0.label>所需观众人数</MC_RitualOutcome_CattleBlessing.comps.0.label>
+    <MC_RitualOutcome_CattleBlessing.outcomeChances.0.label>失败</MC_RitualOutcome_CattleBlessing.outcomeChances.0.label>
+    <MC_RitualOutcome_CattleBlessing.outcomeChances.0.description>到场信众不足，祝福未能生效。</MC_RitualOutcome_CattleBlessing.outcomeChances.0.description>
+    <MC_RitualOutcome_CattleBlessing.outcomeChances.1.label>成功</MC_RitualOutcome_CattleBlessing.outcomeChances.1.label>
+    <MC_RitualOutcome_CattleBlessing.outcomeChances.1.description>祝福仪式已完成。</MC_RitualOutcome_CattleBlessing.outcomeChances.1.description>
+</LanguageData>

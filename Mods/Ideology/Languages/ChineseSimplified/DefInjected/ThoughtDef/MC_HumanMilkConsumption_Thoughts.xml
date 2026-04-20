@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <MC_ConsumedHumanMilk_Desired.stages.0.label>喝到人奶</MC_ConsumedHumanMilk_Desired.stages.0.label>
+    <MC_ConsumedHumanMilk_Desired.stages.0.description>温润满足。</MC_ConsumedHumanMilk_Desired.stages.0.description>
+    <MC_ConsumedHumanMilkSocial_Desired.stages.0.label>喂我人奶</MC_ConsumedHumanMilkSocial_Desired.stages.0.label>
+    <MC_NoConsumedHumanMilk_Desired.stages.0.label>想念人奶</MC_NoConsumedHumanMilk_Desired.stages.0.label>
+    <MC_NoConsumedHumanMilk_Desired.stages.0.description>好久没喝到真正的人奶了。</MC_NoConsumedHumanMilk_Desired.stages.0.description>
+    <MC_UnweanedNursingDiscomfort.stages.0.label>未断奶</MC_UnweanedNursingDiscomfort.stages.0.label>
+    <MC_UnweanedNursingDiscomfort.stages.0.description>想要安抚和奶水……</MC_UnweanedNursingDiscomfort.stages.0.description>
+    <MC_NoNursingComfort_Desired.stages.0.label>想哺乳</MC_NoNursingComfort_Desired.stages.0.label>
+    <MC_NoNursingComfort_Desired.stages.0.description>好想念吸吮哺乳的安抚感……</MC_NoNursingComfort_Desired.stages.0.description>
+    <MC_ConsumedNursingComfort_Desired.stages.0.label>哺乳安抚</MC_ConsumedNursingComfort_Desired.stages.0.label>
+    <MC_ConsumedNursingComfort_Desired.stages.0.description>吸吮哺乳好安心……</MC_ConsumedNursingComfort_Desired.stages.0.description>
+    <MC_ConsumedNursingComfortSocial_Desired.stages.0.label>哺乳安抚我</MC_ConsumedNursingComfortSocial_Desired.stages.0.label>
+    <MC_NursedFromNonHuman_Disapproved.stages.0.label>从非人处哺乳</MC_NursedFromNonHuman_Disapproved.stages.0.label>
+    <MC_NursedFromNonHuman_Disapproved.stages.0.description>我需要奶水，但不该是这样来的。</MC_NursedFromNonHuman_Disapproved.stages.0.description>
+    <MC_ProvidedHumanMilkToAnimal_Disapproved.stages.0.label>让人乳被动物吸食</MC_ProvidedHumanMilkToAnimal_Disapproved.stages.0.label>
+    <MC_ProvidedHumanMilkToAnimal_Disapproved.stages.0.description>这本该只发生在人与人之间。</MC_ProvidedHumanMilkToAnimal_Disapproved.stages.0.description>
+    <MC_ConsumedHumanMilk_Abhorrent.stages.0.label>喝到人奶</MC_ConsumedHumanMilk_Abhorrent.stages.0.label>
+    <MC_ConsumedHumanMilk_Abhorrent.stages.0.description>不该喝这个……</MC_ConsumedHumanMilk_Abhorrent.stages.0.description>
+    <MC_ConsumedHumanMilkSocial_Abhorrent.stages.0.label>喂我人奶</MC_ConsumedHumanMilkSocial_Abhorrent.stages.0.label>
+</LanguageData>

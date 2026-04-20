@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <MC_Precept_Rehabilitation.label>human cattle rehabilitation</MC_Precept_Rehabilitation.label>
+    <MC_Precept_Rehabilitation.description>When lactation is very high and cattle conditioning is advanced, a rite can pull a pawn back to a lower conditioning stage while keeping lactation high, so they work more like a normal colonist again.\n\nSlow re-conditioning with a cow bell or by avoiding milking.</MC_Precept_Rehabilitation.description>
+
+    <MC_Precept_CattleBlessing.label>ex-human cattle blessing</MC_Precept_CattleBlessing.label>
+    <MC_Precept_CattleBlessing.description>Baptize an ex-human cattle in a ritual milk pool. On success, grants a blessing with very low hunger and caps how far MC cattle conditioning can rise again.</MC_Precept_CattleBlessing.description>
+
+    <MC_ExHumanCattleExalted.label>exalted lactation</MC_ExHumanCattleExalted.label>
+    <MC_ExHumanCattleExalted.description>Heavy lactation that feeds the community is pious; ex-human cattle who still work are especially valued.</MC_ExHumanCattleExalted.description>
+
+    <MC_IdeoRole_CattleSpecialist.label>cattle specialist</MC_IdeoRole_CattleSpecialist.label>
+    <MC_IdeoRole_CattleSpecialist.description>Leads cattle-conditioning rites: blesses ex-human cattle and performs rehabilitation. Expect very low hunger while in this role.</MC_IdeoRole_CattleSpecialist.description>
+</LanguageData>

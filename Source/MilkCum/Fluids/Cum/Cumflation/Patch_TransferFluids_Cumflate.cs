@@ -9,26 +9,17 @@ using System.Threading.Tasks;
 
 namespace MilkCum.Fluids.Cum.Cumflation
 {
-    [HarmonyPatch(typeof(SexUtility), nameof(SexUtility.TransferFluids))]
-    public static class Patch_TransferFluids_Cumflate
+    public static class TransferFluidsCumflateHandler
     {
-        public static void Postfix(SexProps props)
+        public static void TryHandle(SexProps props)
         {
             if (MenstruationFluidsCompat.MenstruationFluidsCumflationDefsPresent)
                 return;
-            if (Settings.EnableCumflation) {
-                // DevNote: See Patch_TransferFluids_Stuff at the Bottom for how to figure out the cases.
-                if (!props.isReceiver && !props.isRevese)
-                {
-                    // Case A: The pawn fucks the partner, and shoots.
-                    CumflationUtility.CumflatePawn(props.pawn, props.partner, props);
-                }
-                if (props.isReceiver && props.isRevese)
-                {
-                    // Case B: The pawn reverse-fucks the partner, and the partner shoots.
-                    CumflationUtility.CumflatePawn(props.pawn, props.partner, props);
-                }
-            }
+            if (!Settings.EnableCumflation) return;
+            if (props == null) return;
+            // Case A: pawn fucks partner and shoots; Case B: reverse-fuck and partner shoots.
+            if ((!props.isReceiver && !props.isRevese) || (props.isReceiver && props.isRevese))
+                CumflationUtility.CumflatePawn(props.pawn, props.partner, props);
         }
 
     }

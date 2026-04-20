@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <MC_NoConsumedHumanMilk_Desired.stages.0.label>missing human milk</MC_NoConsumedHumanMilk_Desired.stages.0.label>
+    <MC_NoConsumedHumanMilk_Desired.stages.0.description>I haven't had real human milk in my diet lately.</MC_NoConsumedHumanMilk_Desired.stages.0.description>
+    <MC_UnweanedNursingDiscomfort.stages.0.label>unweaned</MC_UnweanedNursingDiscomfort.stages.0.label>
+    <MC_UnweanedNursingDiscomfort.stages.0.description>I need comfort and milk.</MC_UnweanedNursingDiscomfort.stages.0.description>
+    <MC_NoNursingComfort_Desired.stages.0.label>want to nurse</MC_NoNursingComfort_Desired.stages.0.label>
+    <MC_NoNursingComfort_Desired.stages.0.description>I miss the comfort of nursing.</MC_NoNursingComfort_Desired.stages.0.description>
+    <MC_ConsumedNursingComfort_Desired.stages.0.label>nursed for comfort</MC_ConsumedNursingComfort_Desired.stages.0.label>
+    <MC_ConsumedNursingComfort_Desired.stages.0.description>Suckling is so comforting...</MC_ConsumedNursingComfort_Desired.stages.0.description>
+    <MC_ConsumedNursingComfortSocial_Desired.stages.0.label>nursed me</MC_ConsumedNursingComfortSocial_Desired.stages.0.label>
+    <MC_NursedFromNonHuman_Disapproved.stages.0.label>nursed from non-human</MC_NursedFromNonHuman_Disapproved.stages.0.label>
+    <MC_NursedFromNonHuman_Disapproved.stages.0.description>I needed milk, but that wasn't how I wanted to get it.</MC_NursedFromNonHuman_Disapproved.stages.0.description>
+    <MC_ProvidedHumanMilkToAnimal_Disapproved.stages.0.label>let animal nurse my milk</MC_ProvidedHumanMilkToAnimal_Disapproved.stages.0.label>
+    <MC_ProvidedHumanMilkToAnimal_Disapproved.stages.0.description>That should have stayed between people.</MC_ProvidedHumanMilkToAnimal_Disapproved.stages.0.description>
+</LanguageData>

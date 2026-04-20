@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <!-- 对齐 HC BoobfeedingConsumption：与 MC_Need_NursingComfort 绑定。 -->
+
+    <IssueDef>
+        <defName>MC_Issue_NursingComfort</defName>
+        <label>MC nursing comfort</label>
+        <iconPath>UI/Issues/DrugUse</iconPath>
+    </IssueDef>
+
+    <ThoughtDef>
+        <defName>MC_NoNursingComfort_Desired</defName>
+        <workerClass>MilkCum.CattleConditioning.Ideo.ThoughtWorker_MC_NoNursingComfort_Desired</workerClass>
+        <doNotApplyToQuestLodgers>true</doNotApplyToQuestLodgers>
+        <stages>
+            <li>
+                <label>want to nurse</label>
+                <description>I miss the comfort of nursing.</description>
+                <baseMoodEffect>-7</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+
+    <ThoughtDef>
+        <defName>MC_ConsumedNursingComfort_Desired</defName>
+        <durationDays>1</durationDays>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li>
+                <label>nursed for comfort</label>
+                <description>Suckling is so comforting...</description>
+                <baseMoodEffect>7</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MC_ConsumedNursingComfortSocial_Desired</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>15</durationDays>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stackLimit>3</stackLimit>
+        <stages>
+            <li>
+                <label>nursed me</label>
+                <baseOpinionOffset>11</baseOpinionOffset>
+            </li>
+        </stages>
+    </ThoughtDef>
+
+    <PreceptDef>
+        <defName>MC_NursingComfort_Desired</defName>
+        <issue>MC_Issue_NursingComfort</issue>
+        <label>desired</label>
+        <description>We should nurse for comfort or nutrition when the need calls for it.</description>
+        <impact>Medium</impact>
+        <displayOrderInIssue>20</displayOrderInIssue>
+        <exclusionTags>
+            <li>MC_NursingComfortDesired</li>
+        </exclusionTags>
+        <comps>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_NoNursingComfort_Desired</thought>
+            </li>
+            <li Class="PreceptComp_SelfTookMemoryThought">
+                <eventDef>MC_HistoryNursingComfortHuman</eventDef>
+                <thought>MC_ConsumedNursingComfort_Desired</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_MemorySocialThought">
+                <eventDef>MC_HistoryNursingComfortHuman</eventDef>
+                <thought>MC_ConsumedNursingComfortSocial_Desired</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+</Defs>

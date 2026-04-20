@@ -22,6 +22,16 @@ internal partial class MilkCumSettings : ModSettings
 {
 	/// <summary>挤奶流速基准：baseFlowPerSecond = 60/基准值（池单位/秒）。默认 60 → 满池约 1 瓶/秒（现实时间）；调大则变慢。</summary>
 	public static float milkingWorkTotalBase = 60f;
+	/// <summary>总闸：畜化调教第二系统（MC_* Hediff/药品/牛铃/手术）。关时畜化 Hediff 会在 tick 中自删；泌乳药仍可调原版泌乳。</summary>
+	public static bool cattleConditioningSystemEnabled = false;
+	/// <summary>对齐 HC「lite mode」：畜化仍靠挤奶/药上涨的上限阶段更早（见 <see cref="MilkCum.CattleConditioning.MC_MilkingSeverityUtility"/>）。</summary>
+	public static bool cattleConditioningLiteMode = false;
+	/// <summary>畜化总闸开启时：对人类派发 <c>MC_HandMilkHuman</c>（乳池手挤 + MC 社交），而非原版 <c>Milk</c> Job。</summary>
+	public static bool cattleConditioningHandMilkHcStyleJob = true;
+	/// <summary>手挤等待时长倍率（相对约 2500 tick 基准）；与 HC handmilkDurationFactor 同量级。</summary>
+	public static float cattleConditioningHandMilkDurationFactor = 1f;
+	/// <summary>畜化总闸开启时：人类在挤奶台上完成乳池机挤后写入 Interaction/History（对齐 HC 机挤后社交层）。</summary>
+	public static bool cattleConditioningMachineMilkSocial = true;
 	public static bool femaleAnimalAdultAlwaysLactating = false;
 	public static bool showMechOptions = true;
 	public static bool showColonistOptions = true;
@@ -74,6 +84,14 @@ internal partial class MilkCumSettings : ModSettings
 	public static HumanlikeBreastfeed humanlikeBreastfeed = new();
 	public static AnimalBreastfeed animalBreastfeed = new();
 	public static MechanoidBreastfeed mechanoidBreastfeed = new();
+
+	/// <summary>哺乳三类设置：Scribe 或加载顺序异常后可能为 null；UI 与存档后统一由此补全。</summary>
+	internal static void EnsureBreastfeedSettingsObjects()
+	{
+		humanlikeBreastfeed ??= new();
+		animalBreastfeed ??= new();
+		mechanoidBreastfeed ??= new();
+	}
 	// 泌乳期意义/操纵/移动收益：开关与百分比(0~0.20 = 0%~20%)
 	public static bool lactatingGainEnabled = true;
 	public static float lactatingGainCapModPercent = 0.10f;
@@ -103,10 +121,33 @@ internal partial class MilkCumSettings : ModSettings
 	public static bool bridgeExternalLactatingCharge = true;
 	/// <summary>DevMode：在吸收外部 <c>fullness</c> / <c>Charge</c> 镜像时输出简短日志。</summary>
 	public static bool logExternalFullnessBridge = false;
+	/// <summary>DevMode：当 RJW 扩展耦合使用启发式兜底（无 <c>HediffComp_Menstruation</c> / 无 <c>milkType_</c> 基因时）按小人+类别每日至多一条日志。</summary>
+	public static bool logRjwCouplingFallback = false;
 	/// <summary>性交结束后是否对泌乳者施加「房事奶劲」进水（<see cref="rjwSexLactationBoostDeltaS"/>；旧版默认关，现默认开以贴近近年无总闸行为）。</summary>
 	public static bool rjwSexAddsLactationBoost = true;
 	/// <summary>房事奶劲强度（池逻辑 Δs）；需 <see cref="rjwSexAddsLactationBoost"/> 且 &gt;0；可与总闸配合关死本项。</summary>
 	public static float rjwSexLactationBoostDeltaS = 0.15f;
+	// —— RJW 扩展耦合（妊娠/月经启发式/基因关键词/乳房伤/催乳 Hediff 白名单/分娩突发/高池心情），见 RjwExtendedCouplings。
+	/// <summary>总闸：为 false 时下列进水乘数与分娩突发、高池心情耦合一律不生效（性需求/房事奶劲等仍走原设置）。</summary>
+	public static bool rjwCouplingInflowMasterEnabled = true;
+	public static bool rjwCouplingPregnancyInflowEnabled = true;
+	/// <summary>妊娠严重度 0→1 映射到进水倍率时的最大偏离（约 ± 本值）。</summary>
+	public static float rjwCouplingPregnancyInflowExtent = 0.12f;
+	/// <summary>需列表中存在 rjw.menstruation；按 Hediff 名称/包 id 启发式调进水，默认关。</summary>
+	public static bool rjwCouplingMenstruationInflowEnabled = false;
+	public static float rjwCouplingMenstruationInflowExtent = 0.06f;
+	public static bool rjwCouplingGeneMilkInflowEnabled = true;
+	public static float rjwCouplingGeneMilkPerGenePct = 0.02f;
+	public static bool rjwCouplingBreastDamageInflowEnabled = true;
+	public static float rjwCouplingBreastDamageMinInflowMult = 0.78f;
+	public static bool rjwCouplingHediffFlowBoostEnabled = false;
+	/// <summary>逗号/分号分隔的 HediffDef.defName；每项匹配叠加进水（上限 3 层）。</summary>
+	public static string rjwCouplingHediffFlowBoostDefNames = "";
+	public static float rjwCouplingHediffFlowBoostPerMatch = 0.08f;
+	public static bool rjwPostBirthInflowBurstEnabled = true;
+	public static bool rjwCouplingHighPoolThoughtEnabled = true;
+	public static float rjwCouplingHighPoolThoughtThreshold = 0.92f;
+	public static int rjwCouplingHighPoolThoughtMinIntervalTicks = 2500;
 	// 乳腺炎/卫生等相关配置已拆分到 MilkCumSettings.Risk.cs。
 	// 满池溢出地面污物：Def 名称，空或无效时回退 Filth_Vomit
 	public static string overflowFilthDefName = "Filth_Vomit";
@@ -138,6 +179,11 @@ internal partial class MilkCumSettings : ModSettings
 	{
 		base.ExposeData();
 		Scribe_Values.Look(ref milkingWorkTotalBase, "MC2.EM.MilkingWorkTotalBase", 60f);
+		Scribe_Values.Look(ref cattleConditioningSystemEnabled, "MC2.EM.CattleConditioningEnabled", false);
+		Scribe_Values.Look(ref cattleConditioningLiteMode, "MC2.EM.CattleConditioningLiteMode", false);
+		Scribe_Values.Look(ref cattleConditioningHandMilkHcStyleJob, "MC2.EM.CattleHandMilkHcStyleJob", true);
+		Scribe_Values.Look(ref cattleConditioningHandMilkDurationFactor, "MC2.EM.CattleHandMilkDurationFactor", 1f);
+		Scribe_Values.Look(ref cattleConditioningMachineMilkSocial, "MC2.EM.CattleMachineMilkSocial", true);
 		Scribe_Values.Look(ref femaleAnimalAdultAlwaysLactating, "MC2.EM.FemaleAnimalAdultAlwaysLactating", false);
 		Scribe_Values.Look(ref showMechOptions, "MC2.EM.ShowMechOptions", true);
 		Scribe_Values.Look(ref showColonistOptions, "MC2.EM.ShowColonistOptions", true);
@@ -168,8 +214,25 @@ internal partial class MilkCumSettings : ModSettings
 		Scribe_Values.Look(ref bridgeExternalCompMilkableFullness, "MC2.EM.BridgeExternalCompMilkableFullness", true);
 		Scribe_Values.Look(ref bridgeExternalLactatingCharge, "MC2.EM.BridgeExternalLactatingCharge", true);
 		Scribe_Values.Look(ref logExternalFullnessBridge, "MC2.EM.LogExternalFullnessBridge", false);
+		Scribe_Values.Look(ref logRjwCouplingFallback, "MC2.EM.LogRjwCouplingFallback", false);
 		Scribe_Values.Look(ref rjwSexAddsLactationBoost, "MC2.EM.RjwSexAddsLactationBoost", true);
 		Scribe_Values.Look(ref rjwSexLactationBoostDeltaS, "MC2.EM.RjwSexLactationBoostDeltaS", 0.15f);
+		Scribe_Values.Look(ref rjwCouplingInflowMasterEnabled, "MC2.EM.RjwCouplingInflowMaster", true);
+		Scribe_Values.Look(ref rjwCouplingPregnancyInflowEnabled, "MC2.EM.RjwCouplingPregnancyInflow", true);
+		Scribe_Values.Look(ref rjwCouplingPregnancyInflowExtent, "MC2.EM.RjwCouplingPregnancyExtent", 0.12f);
+		Scribe_Values.Look(ref rjwCouplingMenstruationInflowEnabled, "MC2.EM.RjwCouplingMenstruationInflow", false);
+		Scribe_Values.Look(ref rjwCouplingMenstruationInflowExtent, "MC2.EM.RjwCouplingMenstruationExtent", 0.06f);
+		Scribe_Values.Look(ref rjwCouplingGeneMilkInflowEnabled, "MC2.EM.RjwCouplingGeneMilkInflow", true);
+		Scribe_Values.Look(ref rjwCouplingGeneMilkPerGenePct, "MC2.EM.RjwCouplingGeneMilkPerGenePct", 0.02f);
+		Scribe_Values.Look(ref rjwCouplingBreastDamageInflowEnabled, "MC2.EM.RjwCouplingBreastDamageInflow", true);
+		Scribe_Values.Look(ref rjwCouplingBreastDamageMinInflowMult, "MC2.EM.RjwCouplingBreastDamageMinMult", 0.78f);
+		Scribe_Values.Look(ref rjwCouplingHediffFlowBoostEnabled, "MC2.EM.RjwCouplingHediffFlowBoost", false);
+		Scribe_Values.Look(ref rjwCouplingHediffFlowBoostDefNames, "MC2.EM.RjwCouplingHediffBoostNames", "");
+		Scribe_Values.Look(ref rjwCouplingHediffFlowBoostPerMatch, "MC2.EM.RjwCouplingHediffBoostPer", 0.08f);
+		Scribe_Values.Look(ref rjwPostBirthInflowBurstEnabled, "MC2.EM.RjwPostBirthInflowBurst", true);
+		Scribe_Values.Look(ref rjwCouplingHighPoolThoughtEnabled, "MC2.EM.RjwCouplingHighPoolThought", true);
+		Scribe_Values.Look(ref rjwCouplingHighPoolThoughtThreshold, "MC2.EM.RjwCouplingHighPoolThresh", 0.92f);
+		Scribe_Values.Look(ref rjwCouplingHighPoolThoughtMinIntervalTicks, "MC2.EM.RjwCouplingHighPoolInterval", 2500);
 		ExposeRiskData();
 		Scribe_Values.Look(ref overflowFilthDefName, "MC2.EM.OverflowFilthDefName", "Filth_Vomit");
 		Scribe_Values.Look(ref lactationLevelCap, "MC2.EM.LactationLevelCap", 0f);
@@ -188,6 +251,12 @@ internal partial class MilkCumSettings : ModSettings
 		Scribe_Deep.Look(ref humanlikeBreastfeed, "MC2.EM.HumanlikeBreastfeed");
 		Scribe_Deep.Look(ref animalBreastfeed, "MC2.EM.AnimalBreastfeed");
 		Scribe_Deep.Look(ref mechanoidBreastfeed, "MC2.EM.MechanoidBreastfeed");
+		if (humanlikeBreastfeed == null || animalBreastfeed == null || mechanoidBreastfeed == null)
+		{
+			Log.Warning("[MilkCum] Breastfeed settings object was null after Scribe (corrupt or legacy config); resetting to defaults.");
+			breastfeedSettings = null;
+		}
+		EnsureBreastfeedSettingsObjects();
 		ExposeDataMappings();
 		Scribe_Deep.Look(ref colonistSetting, "MC2.EM.ColonistSetting");
 		Scribe_Deep.Look(ref slaveSetting, "MC2.EM.SlaveSetting");

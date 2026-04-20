@@ -7,6 +7,7 @@ using Verse.AI;
 using RimWorld;
 using UnityEngine;
 using RimWorld.Planet;
+using MilkCum.CattleConditioning.Ideo;
 using MilkCum.Core;
 using MilkCum.Core.Settings;
 using MilkCum.Fluids.Lactation.Hediffs;
@@ -165,6 +166,11 @@ public static class ChildcareHelper
                     baby.needs?.mood?.thoughts.memories.TryGainMemory(MilkCumDefOf.EM_NursedBy, pawn, null);
                 if (MilkCumDefOf.EM_NursedSomeone != null)
                     pawn.needs?.mood?.thoughts.memories.TryGainMemory(MilkCumDefOf.EM_NursedSomeone, baby, null);
+                McHumanMilkIngestHistory.TryNotifyBreastfed(baby, pawn);
+                McHumanMilkProvisionHistory.TryNotify(pawn, baby);
+                McHumanMilkNursingHistory.TryNotifyAfterBreastfeed(baby, pawn);
+                McIdeologyHumanMilkNeedUtility.TrySatisfyHumanMilkProductNeed(baby);
+                McIdeologyHumanMilkNeedUtility.TrySatisfyNursingComfortNeed(baby);
                 ThingDef milkDef = pawn.MilkDef();
                 if (milkDef.ingestible.outcomeDoers != null)
                 {

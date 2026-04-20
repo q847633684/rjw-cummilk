@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!--
+		Petification 的 pet_cow 阶段里 EM_Milk_Amount_Factor 带 MayRequire akaster.equalmilking；
+		未装该包时整段在解析期被剔除，AttributeSet 无法命中。
+		在已加载 Petification 时向对应阶段的 statOffsets 注入 MayRequire TianTian.MilkCum 的节点（与原版数值一致）。
+		勿与 akaster.equalmilking 同开（本 mod About 已 incompatibleWith）。
+	-->
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>castle.petification</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/HediffDef[defName="pet_cow"]/stages/li[minSeverity=0.5]/statOffsets</xpath>
+					<value>
+						<EM_Milk_Amount_Factor MayRequire="TianTian.MilkCum">0.2</EM_Milk_Amount_Factor>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/HediffDef[defName="pet_cow"]/stages/li[minSeverity=0.6]/statOffsets</xpath>
+					<value>
+						<EM_Milk_Amount_Factor MayRequire="TianTian.MilkCum">0.5</EM_Milk_Amount_Factor>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/HediffDef[defName="pet_cow"]/stages/li[minSeverity=0.8]/statOffsets</xpath>
+					<value>
+						<EM_Milk_Amount_Factor MayRequire="TianTian.MilkCum">1</EM_Milk_Amount_Factor>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/HediffDef[defName="pet_cow"]/stages/li[minSeverity=1]/statOffsets</xpath>
+					<value>
+						<EM_Milk_Amount_Factor MayRequire="TianTian.MilkCum">2</EM_Milk_Amount_Factor>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+</Patch>

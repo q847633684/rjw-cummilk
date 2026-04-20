@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <MC_ExHumanCattle.label>ex-human cattle (MC)</MC_ExHumanCattle.label>
+    <MC_ExHumanCattle.description>Members who lactate as human cattle are central to our culture; we rehabilitate and bless them through ritual.\n\n(At moderate expectations or higher, colonists with the exalted precept demand enough ex-human cattle and lactators relative to ideo members.)</MC_ExHumanCattle.description>
+    <MC_ExHumanCattle.symbolPacks.0.ideoName>milk cult</MC_ExHumanCattle.symbolPacks.0.ideoName>
+    <MC_ExHumanCattle.symbolPacks.0.theme>lactose</MC_ExHumanCattle.symbolPacks.0.theme>
+    <MC_ExHumanCattle.symbolPacks.0.adjective>lacteous</MC_ExHumanCattle.symbolPacks.0.adjective>
+    <MC_ExHumanCattle.symbolPacks.0.member>milker</MC_ExHumanCattle.symbolPacks.0.member>
+    <MC_ExHumanCattle.symbolPacks.1.ideoName>dairy way</MC_ExHumanCattle.symbolPacks.1.ideoName>
+    <MC_ExHumanCattle.symbolPacks.1.theme>milking</MC_ExHumanCattle.symbolPacks.1.theme>
+    <MC_ExHumanCattle.symbolPacks.1.adjective>creamy</MC_ExHumanCattle.symbolPacks.1.adjective>
+    <MC_ExHumanCattle.symbolPacks.1.member>herd hand</MC_ExHumanCattle.symbolPacks.1.member>
+    <MC_ExHumanCattle.symbolPacks.2.ideoName>bovine creed</MC_ExHumanCattle.symbolPacks.2.ideoName>
+    <MC_ExHumanCattle.symbolPacks.2.theme>cattle</MC_ExHumanCattle.symbolPacks.2.theme>
+    <MC_ExHumanCattle.symbolPacks.2.adjective>bovine</MC_ExHumanCattle.symbolPacks.2.adjective>
+    <MC_ExHumanCattle.symbolPacks.2.member>rancher</MC_ExHumanCattle.symbolPacks.2.member>
+</LanguageData>

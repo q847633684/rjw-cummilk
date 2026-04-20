@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using MilkCum.CattleConditioning;
 using MilkCum.Core;
 using RimWorld;
 using RimWorld.Planet;
@@ -45,6 +46,16 @@ public class WorkGiver_MilkCumMilk : WorkGiver_Milk
             return pawn.CanReserve(target, 1, -1, null, forced);
         }
         return false;
+    }
+
+    public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
+    {
+        if (!HasJobOnThing(pawn, t, forced))
+            return null;
+        Pawn target = t as Pawn ?? t?.TryGetComp<CompEntityHolder>()?.HeldPawn;
+        if (McHandMilkingDispatch.ShouldUseMcHandMilkHumanJob(pawn, target))
+            return JobMaker.MakeJob(MilkCumDefOf.MC_HandMilkHuman, target);
+        return base.JobOnThing(pawn, t, forced);
     }
 
     public override bool ShouldSkip(Pawn pawn, bool forced = false)

@@ -7,8 +7,10 @@ using MilkCum.Fluids.Lactation.Comps;
 using MilkCum.Fluids.Lactation.Helpers;
 using MilkCum.Fluids.Shared.Data;
 using MilkCum.Core.Utils;
+using MilkCum.Integration;
 using MilkCum.Integration.DubsBadHygiene;
 using MilkCum.Integration.RjwBallsOvaries;
+using MilkCum.RJW;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -108,6 +110,8 @@ public class Widget_AdvancedSettings
 				return DrawBreastPoolMain(content, SubTabBalance_AdvancedModel);
 			if (subTab == 6)
 				return DrawBreastPoolMain(content, SubTabBalance_ColonistExtras);
+			if (subTab == 7)
+				return DrawCattleConditioningSection(content);
 			return content.height;
 		}
 		if (mainTab == (int)MainTabIndex.Semen && subTab == 1)
@@ -129,6 +133,36 @@ public class Widget_AdvancedSettings
 		return list.MaxColumnHeightSeen;
 	}
 
+	private static float DrawCattleConditioningSection(Rect content)
+	{
+		var list = new Listing_Standard { maxOneColumn = true, ColumnWidth = content.width - 20f };
+		list.Begin(content);
+		list.Gap(6f);
+		DrawEmUISectionHeading(list, "EM.Cattle.SectionTitle", "EM.Cattle.SectionDesc");
+		bool prev = MilkCumSettings.cattleConditioningSystemEnabled;
+		Widgets.CheckboxLabeled(list.GetRect(UNIT_SIZE), "EM.Cattle.SystemEnabled".Translate(), ref MilkCumSettings.cattleConditioningSystemEnabled);
+		if (prev != MilkCumSettings.cattleConditioningSystemEnabled)
+		{
+			MilkCumMod.Settings?.UpdateMilkCumSettings();
+			EventHelper.TriggerSettingsChanged();
+		}
+		Widgets.CheckboxLabeled(list.GetRect(UNIT_SIZE), "EM.Cattle.LiteMode".Translate(), ref MilkCumSettings.cattleConditioningLiteMode);
+		if (MilkCumSettings.cattleConditioningSystemEnabled)
+		{
+			Widgets.CheckboxLabeled(list.GetRect(UNIT_SIZE), "EM.Cattle.HandMilkHcStyle".Translate(), ref MilkCumSettings.cattleConditioningHandMilkHcStyleJob);
+			var durRect = list.GetRect(UNIT_SIZE);
+			Widgets.Label(durRect.LeftPart(0.55f), "EM.Cattle.HandMilkDurationFactor".Translate(MilkCumSettings.cattleConditioningHandMilkDurationFactor.ToString("0.##")));
+			MilkCumSettings.cattleConditioningHandMilkDurationFactor = Widgets.HorizontalSlider(durRect.RightPart(0.42f), MilkCumSettings.cattleConditioningHandMilkDurationFactor, 0.25f, 2.5f);
+			Widgets.CheckboxLabeled(list.GetRect(UNIT_SIZE), "EM.Cattle.MachineMilkSocial".Translate(), ref MilkCumSettings.cattleConditioningMachineMilkSocial);
+		}
+		list.Gap(8f);
+		GUI.color = Color.gray;
+		list.Label("EM.Cattle.ContentHint".Translate());
+		GUI.color = Color.white;
+		list.End();
+		return list.MaxColumnHeightSeen;
+	}
+
 	/// <summary>DevMode: selected pawn lactation debug. Only when playing and map active; avoids InvalidCastException in Mod settings.</summary>
 	public void DrawDevModeSection(Rect inRect)
 	{
@@ -143,6 +177,7 @@ public class Widget_AdvancedSettings
 		Widgets.CheckboxLabeled(list.GetRect(UNIT_SIZE), "EM.MilkingActionLog".Translate(), ref MilkCumSettings.milkingActionLog);
 		Widgets.CheckboxLabeled(list.GetRect(UNIT_SIZE), "EM.LogExternalFullnessBridge".Translate(), ref MilkCumSettings.logExternalFullnessBridge);
 		Widgets.CheckboxLabeled(list.GetRect(UNIT_SIZE), "EM.LactationDrugIntakeLog".Translate(), ref MilkCumSettings.lactationDrugIntakeLog);
+		Widgets.CheckboxLabeled(list.GetRect(UNIT_SIZE), "EM.LogRjwCouplingFallback".Translate(), ref MilkCumSettings.logRjwCouplingFallback);
 		list.Gap(4f);
 		DrawOptionalModsDevBlock(list);
 		list.Gap(6f);
@@ -158,6 +193,7 @@ public class Widget_AdvancedSettings
 		else
 		{
 			DrawDevBreastPoolTopologyBlock(list, sel);
+			DrawDevRjwCouplingInflowBlock(list, sel);
 			list.Gap(4f);
 			var hediff = sel.LactatingHediffWithComps();
 			var comp = hediff?.comps?.OfType<HediffComp_EqualMilkingLactating>().FirstOrDefault();
@@ -209,6 +245,7 @@ public class Widget_AdvancedSettings
 		yield return ("EM.OptionalMod_DBH", DubsBadHygieneIntegration.IsDubsBadHygieneActive());
 		yield return ("EM.OptionalMod_VEFCore", ModLister.GetModWithIdentifier("oskarpotocki.vanillafactionsexpanded.core") != null);
 		yield return ("EM.OptionalMod_RJWGenes", ModLister.GetModWithIdentifier("vegapnk.rjw.genes") != null);
+		yield return ("EM.OptionalMod_RJWMenstruation", ModIntegrationGates.RjwMenstruationPackActive);
 		yield return ("EM.OptionalMod_BallzGonads", RjwBallsOvariesIntegration.IsModActive);
 	}
 
@@ -217,6 +254,51 @@ public class Widget_AdvancedSettings
 		if (string.IsNullOrEmpty(key)) return "∅";
 		if (key.Length <= 32) return key;
 		return key.Substring(0, 18) + "…" + key.Substring(key.Length - 12);
+	}
+
+	/// <summary>Dev：RJW 扩展进水乘数「即时分解」+ 最近一次进水子步缓存。</summary>
+	private static void DrawDevRjwCouplingInflowBlock(Listing_Standard list, Pawn pawn)
+	{
+		list.Gap(4f);
+		GUI.color = Color.gray;
+		list.Label("EM.DevRjwCouplingInflowTitle".Translate());
+		GUI.color = Color.white;
+		if (!ModIntegrationGates.RjwModActive)
+		{
+			list.Label("EM.DevRjwCouplingInflowNoRjw".Translate());
+			return;
+		}
+
+		RjwExtendedCouplings.GetAdditionalInflowDebugSnapshot(pawn, out var f, out float clampIfOn, out bool rjw, out bool master);
+		string Yn(bool b) => b ? "EM.BoolYes".Translate() : "EM.BoolNo".Translate();
+		float effectiveNow = rjw && master ? clampIfOn : 1f;
+		string liveBody = "EM.DevRjwCouplingInflowLiveBody".Translate(
+			Yn(rjw),
+			Yn(master),
+			effectiveNow.ToString("F3"),
+			f.Pregnancy.ToString("F3"),
+			f.Menstruation.ToString("F3"),
+			f.Gene.ToString("F3"),
+			f.BreastDamage.ToString("F3"),
+			f.HediffBoost.ToString("F3"),
+			f.Product.ToString("F3"),
+			clampIfOn.ToString("F3"));
+		float liveH = Text.CalcHeight(liveBody, list.ColumnWidth);
+		Rect liveR = list.GetRect(Mathf.Min(liveH + 4f, 140f));
+		Widgets.Label(liveR, liveBody);
+
+		if (RjwExtendedCouplings.TryGetLastInflowSnapshotFromTick(pawn, out _, out float snapC, out int snapT))
+		{
+			int now = Find.TickManager?.TicksGame ?? 0;
+			int age = snapT >= 0 ? Mathf.Max(0, now - snapT) : -1;
+			list.Gap(2f);
+			list.Label("EM.DevRjwCouplingInflowTickSnapshot".Translate(age, snapC.ToString("F3")));
+		}
+		else
+		{
+			list.Gap(2f);
+			list.Label("EM.DevRjwCouplingInflowNoTickSnapshot".Translate());
+		}
 	}
 
 	/// <summary>Dev：当前选中小人的全局拓扑模式 + 各池条目 Key/Site 缩写，便于与日志自检对照。</summary>
@@ -847,6 +929,89 @@ public class Widget_AdvancedSettings
 			Widgets.Label(rDeltaS.LeftHalf(), "EM.RjwSexLactationBoostDeltaS".Translate(MilkCumSettings.rjwSexLactationBoostDeltaS.ToString("F2")));
 			MilkCumSettings.rjwSexLactationBoostDeltaS = Widgets.HorizontalSlider(rDeltaS.RightHalf(), MilkCumSettings.rjwSexLactationBoostDeltaS, 0f, 0.5f, true);
 			TooltipHandler.TipRegion(rDeltaS, "EM.RjwSexLactationBoostDeltaSDesc".Translate());
+		}
+		list.Gap(8f);
+		DrawEmUISectionHeading(list, "EM.UISection.RjwExtendedCouplings", "EM.UISection.RjwExtendedCouplingsDesc", 0f);
+		Rect rCouplingMaster = list.GetRect(UNIT_SIZE);
+		Widgets.CheckboxLabeled(rCouplingMaster, "EM.RjwCouplingInflowMaster".Translate(), ref MilkCumSettings.rjwCouplingInflowMasterEnabled, false);
+		TooltipHandler.TipRegion(rCouplingMaster, "EM.RjwCouplingInflowMasterDesc".Translate());
+		if (MilkCumSettings.rjwCouplingInflowMasterEnabled)
+		{
+			bool couplingGui = GUI.enabled;
+			GUI.enabled = ModIntegrationGates.RjwModActive;
+			Rect rPrg = list.GetRect(UNIT_SIZE);
+			Widgets.CheckboxLabeled(rPrg, "EM.RjwCouplingPregnancyInflow".Translate(), ref MilkCumSettings.rjwCouplingPregnancyInflowEnabled, false);
+			if (MilkCumSettings.rjwCouplingPregnancyInflowEnabled)
+			{
+				float pExt = MilkCumSettings.rjwCouplingPregnancyInflowExtent;
+				Rect rPExt = list.GetRect(UNIT_SIZE);
+				Widgets.HorizontalSlider(rPExt, ref pExt, new FloatRange(0f, 0.3f), "EM.RjwCouplingPregnancyExtent".Translate(pExt.ToStringPercent()), 0.01f);
+				MilkCumSettings.rjwCouplingPregnancyInflowExtent = pExt;
+			}
+			Rect rMen = list.GetRect(UNIT_SIZE);
+			Widgets.CheckboxLabeled(rMen, "EM.RjwCouplingMenstruationInflow".Translate(), ref MilkCumSettings.rjwCouplingMenstruationInflowEnabled, false);
+			TooltipHandler.TipRegion(rMen, "EM.RjwCouplingMenstruationInflowDesc".Translate());
+			if (MilkCumSettings.rjwCouplingMenstruationInflowEnabled)
+			{
+				float mExt = MilkCumSettings.rjwCouplingMenstruationInflowExtent;
+				Rect rMExt = list.GetRect(UNIT_SIZE);
+				Widgets.HorizontalSlider(rMExt, ref mExt, new FloatRange(0f, 0.2f), "EM.RjwCouplingMenstruationExtent".Translate(mExt.ToStringPercent()), 0.01f);
+				MilkCumSettings.rjwCouplingMenstruationInflowExtent = mExt;
+			}
+			Rect rGene = list.GetRect(UNIT_SIZE);
+			Widgets.CheckboxLabeled(rGene, "EM.RjwCouplingGeneMilkInflow".Translate(), ref MilkCumSettings.rjwCouplingGeneMilkInflowEnabled, false);
+			if (MilkCumSettings.rjwCouplingGeneMilkInflowEnabled)
+			{
+				float gPct = MilkCumSettings.rjwCouplingGeneMilkPerGenePct;
+				Rect rGPct = list.GetRect(UNIT_SIZE);
+				Widgets.HorizontalSlider(rGPct, ref gPct, new FloatRange(0f, 0.12f), "EM.RjwCouplingGeneMilkPerGene".Translate(gPct.ToStringPercent()), 0.005f);
+				MilkCumSettings.rjwCouplingGeneMilkPerGenePct = gPct;
+			}
+			Rect rBrDmg = list.GetRect(UNIT_SIZE);
+			Widgets.CheckboxLabeled(rBrDmg, "EM.RjwCouplingBreastDamageInflow".Translate(), ref MilkCumSettings.rjwCouplingBreastDamageInflowEnabled, false);
+			if (MilkCumSettings.rjwCouplingBreastDamageInflowEnabled)
+			{
+				float bMin = MilkCumSettings.rjwCouplingBreastDamageMinInflowMult;
+				Rect rBMin = list.GetRect(UNIT_SIZE);
+				Widgets.HorizontalSlider(rBMin, ref bMin, new FloatRange(0.4f, 1f), "EM.RjwCouplingBreastDamageMinMult".Translate(bMin.ToStringPercent()), 0.02f);
+				MilkCumSettings.rjwCouplingBreastDamageMinInflowMult = bMin;
+			}
+			Rect rHed = list.GetRect(UNIT_SIZE);
+			Widgets.CheckboxLabeled(rHed, "EM.RjwCouplingHediffFlowBoost".Translate(), ref MilkCumSettings.rjwCouplingHediffFlowBoostEnabled, false);
+			TooltipHandler.TipRegion(rHed, "EM.RjwCouplingHediffFlowBoostDesc".Translate());
+			if (MilkCumSettings.rjwCouplingHediffFlowBoostEnabled)
+			{
+				Rect rHedNames = list.GetRect(UNIT_SIZE * 1.5f);
+				MilkCumSettings.rjwCouplingHediffFlowBoostDefNames = Widgets.TextField(rHedNames, MilkCumSettings.rjwCouplingHediffFlowBoostDefNames ?? "");
+				TooltipHandler.TipRegion(rHedNames, "EM.RjwCouplingHediffNamesDesc".Translate());
+				float hPer = MilkCumSettings.rjwCouplingHediffFlowBoostPerMatch;
+				Rect rHPer = list.GetRect(UNIT_SIZE);
+				Widgets.HorizontalSlider(rHPer, ref hPer, new FloatRange(0f, 0.25f), "EM.RjwCouplingHediffBoostPer".Translate(hPer.ToStringPercent()), 0.01f);
+				MilkCumSettings.rjwCouplingHediffFlowBoostPerMatch = hPer;
+			}
+			Rect rBirthBurst = list.GetRect(UNIT_SIZE);
+			Widgets.CheckboxLabeled(rBirthBurst, "EM.RjwPostBirthInflowBurst".Translate(), ref MilkCumSettings.rjwPostBirthInflowBurstEnabled, false);
+			TooltipHandler.TipRegion(rBirthBurst, "EM.RjwPostBirthInflowBurstDesc".Translate());
+			Rect rHiPool = list.GetRect(UNIT_SIZE);
+			Widgets.CheckboxLabeled(rHiPool, "EM.RjwCouplingHighPoolThought".Translate(), ref MilkCumSettings.rjwCouplingHighPoolThoughtEnabled, false);
+			if (MilkCumSettings.rjwCouplingHighPoolThoughtEnabled)
+			{
+				float hiTh = MilkCumSettings.rjwCouplingHighPoolThoughtThreshold;
+				Rect rHiTh = list.GetRect(UNIT_SIZE);
+				Widgets.HorizontalSlider(rHiTh, ref hiTh, new FloatRange(0.75f, 0.99f), "EM.RjwCouplingHighPoolThreshold".Translate(hiTh.ToStringPercent()), 0.01f);
+				MilkCumSettings.rjwCouplingHighPoolThoughtThreshold = hiTh;
+				float hiDays = MilkCumSettings.rjwCouplingHighPoolThoughtMinIntervalTicks / (float)GenDate.TicksPerDay;
+				Rect rHiIv = list.GetRect(UNIT_SIZE);
+				Widgets.HorizontalSlider(rHiIv, ref hiDays, new FloatRange(0.05f, 2f), "EM.RjwCouplingHighPoolIntervalDays".Translate(hiDays.ToString("F2")), 0.05f);
+				MilkCumSettings.rjwCouplingHighPoolThoughtMinIntervalTicks = Mathf.RoundToInt(hiDays * GenDate.TicksPerDay);
+			}
+			GUI.enabled = couplingGui;
+		}
+		else
+		{
+			GUI.color = Color.gray;
+			list.Label("EM.RjwCouplingInflowMasterOffHint".Translate());
+			GUI.color = Color.white;
 		}
 		list.Gap(6f);
 		DrawEmUISectionHeading(list, "EM.RjwPermanentBreastGainSection", "EM.RjwPermanentBreastGainDesc", 0f);

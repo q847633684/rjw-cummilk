@@ -1,9 +1,11 @@
 using System.Collections.Generic;
+using MilkCum.Core;
 using MilkCum.Core.Constants;
 using MilkCum.Core.Settings;
 using MilkCum.Fluids.Lactation.Hediffs;
 using MilkCum.Fluids.Shared.Data;
 using MilkCum.Integration.RjwBallsOvaries;
+using MilkCum.RJW;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -66,7 +68,9 @@ public static class MilkPoolInflowSimulator
         s *= MilkRealismHelper.GetCircadianInflowMultiplier(pawn);
         s *= MilkRealismHelper.GetMetabolicInflowMultiplier(pawn);
         s *= RjwBallsOvariesIntegration.GetLactationInflowMultiplier(pawn);
+        s *= RjwExtendedCouplings.GetAdditionalLactationInflowMultiplier(pawn);
         s *= drainReliefBoost;
+        s *= Mathf.Max(0.01f, pawn.GetStatValue(MilkCumDefOf.EM_Milk_Amount_Factor));
         return s;
     }
 

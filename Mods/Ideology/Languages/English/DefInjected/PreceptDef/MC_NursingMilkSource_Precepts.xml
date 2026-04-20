@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <MC_NursingMilkSource_HumansOnly.label>humans only</MC_NursingMilkSource_HumansOnly.label>
+    <MC_NursingMilkSource_HumansOnly.description>When nursing for comfort or nutrition, we only suckle from fellow humans; letting animals nurse human milk is shameful in our culture.</MC_NursingMilkSource_HumansOnly.description>
+    <MC_NursingMilkSource_Any.label>any source</MC_NursingMilkSource_Any.label>
+    <MC_NursingMilkSource_Any.description>We do not hold taboos about who may nurse whom across species.</MC_NursingMilkSource_Any.description>
+</LanguageData>

@@ -12,9 +12,12 @@ namespace MilkCum.Integration;
 internal static class ModIntegrationGates
 {
     public static readonly bool RjwModActive;
+    /// <summary>列表中存在 RJW Menstruation（rjw.menstruation）时 true；用于启发式周期类 Hediff 联动，不保证 API 稳定。</summary>
+    public static readonly bool RjwMenstruationPackActive;
 
     static ModIntegrationGates()
     {
         RjwModActive = ModLister.GetModWithIdentifier("rim.job.world") != null;
+        RjwMenstruationPackActive = ModLister.GetModWithIdentifier("rjw.menstruation") != null;
     }
 }

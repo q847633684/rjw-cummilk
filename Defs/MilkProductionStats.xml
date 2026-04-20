@@ -1,5 +1,16 @@
 <Defs>
     <StatDef>
+        <defName>EM_Milk_Amount_Factor</defName>
+        <label>milk production factor</label>
+        <description>Multiplier for lactation pool inflow (Equal Milking compatibility; Petification pet_cow stages add offsets).</description>
+        <category>PawnGeneral</category>
+        <defaultBaseValue>1</defaultBaseValue>
+        <hideAtValue>1</hideAtValue>
+        <minValue>0.01</minValue>
+        <toStringStyle>PercentZero</toStringStyle>
+        <workerClass>MilkCum.Core.Stats.StatWorker_PawnOnlySafe</workerClass>
+    </StatDef>
+    <StatDef>
         <defName>DrugDurationMultiplier</defName>
         <label>drug duration multiplier</label>
         <category>PawnGeneral</category>

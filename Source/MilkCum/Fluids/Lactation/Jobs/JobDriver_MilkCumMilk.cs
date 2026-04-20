@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MilkCum.CattleConditioning;
 using MilkCum.Core;
 using MilkCum.Fluids.Lactation.Helpers;
 using RimWorld;
@@ -122,7 +123,10 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
             {
                 if (totalDrained > 0f)
                 {
-                    comp.SpawnBottlesForDrainedAmount(totalDrained, actor, MilkBuilding, sessionDrainedKeys);
+                    float batch = totalDrained;
+                    CattleConditioningUtility.NotifyPoolDrained(Target, batch);
+                    comp.SpawnBottlesForDrainedAmount(batch, actor, MilkBuilding, sessionDrainedKeys);
+                    McHandMilkingSocial.NotifyAfterMachineMilkingIfApplicable(actor, Target, MilkBuilding, batch);
                     totalDrained = 0f;
                 }
                 actor.jobs.EndCurrentJob(JobCondition.Succeeded);
@@ -150,7 +154,10 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
                 {
                     if (totalDrained > 0f)
                     {
-                        comp.SpawnBottlesForDrainedAmount(totalDrained, actor, MilkBuilding, sessionDrainedKeys);
+                        float batch = totalDrained;
+                        CattleConditioningUtility.NotifyPoolDrained(Target, batch);
+                        comp.SpawnBottlesForDrainedAmount(batch, actor, MilkBuilding, sessionDrainedKeys);
+                        McHandMilkingSocial.NotifyAfterMachineMilkingIfApplicable(actor, Target, MilkBuilding, batch);
                         totalDrained = 0f;
                     }
                     this.milkSustainer?.End();
@@ -175,7 +182,10 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
             {
                 if (totalDrained > 0f)
                 {
-                    comp.SpawnBottlesForDrainedAmount(totalDrained, actor, MilkBuilding, sessionDrainedKeys);
+                    float batch = totalDrained;
+                    CattleConditioningUtility.NotifyPoolDrained(Target, batch);
+                    comp.SpawnBottlesForDrainedAmount(batch, actor, MilkBuilding, sessionDrainedKeys);
+                    McHandMilkingSocial.NotifyAfterMachineMilkingIfApplicable(actor, Target, MilkBuilding, batch);
                     totalDrained = 0f;
                 }
                 this.milkSustainer?.End();
@@ -187,7 +197,12 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
             this.milkSustainer?.End();
             // 挤奶被打断时，已扣的池量仍产瓶，不丢失
             if (totalDrained > 0f && Target?.CompEquallyMilkable() is CompEquallyMilkable comp)
-                comp.SpawnBottlesForDrainedAmount(totalDrained, pawn, MilkBuilding, sessionDrainedKeys);
+            {
+                float batch = totalDrained;
+                CattleConditioningUtility.NotifyPoolDrained(Target, batch);
+                comp.SpawnBottlesForDrainedAmount(batch, pawn, MilkBuilding, sessionDrainedKeys);
+                McHandMilkingSocial.NotifyAfterMachineMilkingIfApplicable(pawn, Target, MilkBuilding, batch);
+            }
             if (Target?.CurJobDef == JobDefOf.Wait_MaintainPosture)
             {
                 Target.jobs.EndCurrentJob(JobCondition.InterruptForced);

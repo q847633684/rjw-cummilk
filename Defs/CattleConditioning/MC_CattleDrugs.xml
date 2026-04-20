@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="MakeableDrugBase">
+    <defName>MC_MilkLily</defName>
+    <label>MC milk lily</label>
+    <description>Herbal preparation that encourages lactation. When the optional cattle-conditioning system is enabled, it also nudges conditioning severity.</description>
+    <possessionCount>1</possessionCount>
+    <graphicData>
+      <texPath>Things/Item/Drug/Tea</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <drawSize>0.88</drawSize>
+    </graphicData>
+    <socialPropernessMatters>false</socialPropernessMatters>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToMake>600</WorkToMake>
+      <MarketValue>26</MarketValue>
+      <Mass>0.05</Mass>
+      <Flammability>0.7</Flammability>
+    </statBases>
+    <techLevel>Neolithic</techLevel>
+    <ingestible>
+      <foodType>Fluid, Processed</foodType>
+      <baseIngestTicks>210</baseIngestTicks>
+      <nurseable>true</nurseable>
+      <drugCategory>Medical</drugCategory>
+      <ingestSound>Ingest_Drink</ingestSound>
+      <ingestHoldUsesTable>false</ingestHoldUsesTable>
+      <ingestCommandString>Drink {0}</ingestCommandString>
+      <ingestReportString>Drinking {0}.</ingestReportString>
+      <outcomeDoers>
+        <li Class="MilkCum.CattleConditioning.IngestionOutcomeDoer_MC_GiveHediffAtStage">
+          <hediffDef>Lactating</hediffDef>
+          <severity>0.001</severity>
+          <divideByBodySize>false</divideByBodySize>
+          <isDrug>false</isDrug>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <recipeMaker>
+      <researchPrerequisite>PsychoidBrewing</researchPrerequisite>
+      <recipeUsers>
+        <li>DrugLab</li>
+        <li>CraftingSpot</li>
+      </recipeUsers>
+      <displayPriority>3110</displayPriority>
+    </recipeMaker>
+    <costList>
+      <MedicineHerbal>2</MedicineHerbal>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>2501</listOrder>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="MakeableDrugPillBase">
+    <defName>MC_Lacton</defName>
+    <label>MC lacton</label>
+    <description>Hormone pill that pushes lactation and, when the cattle-conditioning system is on, advances conditioning. Ignores the stabilizing cow bell for conditioning (still obeys MilkCum lactation rules).</description>
+    <possessionCount>10</possessionCount>
+    <graphicData>
+      <texPath>Things/Item/Drug/Penoxycyline</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <socialPropernessMatters>false</socialPropernessMatters>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToMake>600</WorkToMake>
+      <MarketValue>18</MarketValue>
+      <Mass>0.005</Mass>
+      <Flammability>0.7</Flammability>
+    </statBases>
+    <techLevel>Industrial</techLevel>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>MC_Lacton_Tolerance</hediffDef>
+          <severity>1.0</severity>
+          <divideByBodySize>false</divideByBodySize>
+          <multiplyByGeneToleranceFactors>true</multiplyByGeneToleranceFactors>
+        </li>
+        <li Class="MilkCum.CattleConditioning.IngestionOutcomeDoer_MC_GiveHediffAtStage">
+          <hediffDef>Lactating</hediffDef>
+          <affectingHediffDef>MC_CattleConditioning</affectingHediffDef>
+          <severity>0.08</severity>
+          <toleranceChemical>MC_Lacton</toleranceChemical>
+          <divideByBodySize>false</divideByBodySize>
+          <multiplyByGeneToleranceFactors>true</multiplyByGeneToleranceFactors>
+          <isDrug>true</isDrug>
+        </li>
+        <li Class="MilkCum.CattleConditioning.IngestionOutcomeDoer_MC_GiveHediffAtStage">
+          <hediffDef>MC_CattleConditioning</hediffDef>
+          <affectingHediffDef>Lactating</affectingHediffDef>
+          <severity>0.08</severity>
+          <toleranceChemical>MC_Lacton</toleranceChemical>
+          <divideByBodySize>false</divideByBodySize>
+          <multiplyByGeneToleranceFactors>true</multiplyByGeneToleranceFactors>
+          <isDrug>true</isDrug>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <chemical>MC_Lacton</chemical>
+        <listOrder>3501</listOrder>
+      </li>
+    </comps>
+    <recipeMaker>
+      <researchPrerequisite>PenoxycylineProduction</researchPrerequisite>
+      <recipeUsers>
+        <li>DrugLab</li>
+      </recipeUsers>
+      <displayPriority>3112</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Neutroamine>2</Neutroamine>
+    </costList>
+  </ThingDef>
+</Defs>

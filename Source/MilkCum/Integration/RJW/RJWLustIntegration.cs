@@ -4,6 +4,7 @@ using RimWorld;
 using Verse;
 using UnityEngine;
 using MilkCum.Core;
+using MilkCum.Fluids.Lactation.Comps;
 
 namespace MilkCum.RJW;
 
@@ -12,7 +13,6 @@ public static class RJWLustIntegration
 {
     private const float SexNeedPerSuckleTick = 0.006f;
     private const float SexNeedPerBreastfeedComplete = 0.08f;
-    private const float SexNeedLactatingBonusPerInterval = 0.004f;
 
     /// <summary>他人吸奶/被哺乳：每次 SuckleFromLactatingPawn 成功时给母亲与婴儿增加一点性需求。</summary>
     public static void OnSuckleFromLactatingPawn(Pawn feeder, Pawn baby)
@@ -21,6 +21,9 @@ public static class RJWLustIntegration
         AddSexNeed(feeder, SexNeedPerSuckleTick);
         if (baby != null)
             AddSexNeed(baby, SexNeedPerSuckleTick);
+        int now = Find.TickManager.TicksGame;
+        LastNursedTick[feeder] = now;
+        if (baby != null) LastNursedTick[baby] = now;
     }
 
     /// <summary>一次完整哺乳结束时增加性需求，并记录“刚哺乳”用于性行为额外满足。</summary>
@@ -28,6 +31,8 @@ public static class RJWLustIntegration
     {
         if (mother == null) return;
         if (!ModIntegrationGates.RjwModActive) return;
+        // Only award "completion" bonus after a real nursing event happened recently.
+        if (!WasRecentlyNursed(mother) && (baby == null || !WasRecentlyNursed(baby))) return;
         AddSexNeed(mother, SexNeedPerBreastfeedComplete);
         if (baby != null) AddSexNeed(baby, SexNeedPerBreastfeedComplete);
         int now = Find.TickManager.TicksGame;
@@ -55,14 +60,6 @@ public static class RJWLustIntegration
         float cur = need.CurLevel;
         need.CurLevel = Mathf.Clamp01(cur + amount);
     }
-
-    /// <summary>泌乳期时每 NeedInterval 给性需求加一点（减缓衰减/略提升）。</summary>
-    public static void ApplyLactatingSexNeedBonus(Pawn pawn, Need need)
-    {
-        if (pawn == null || need == null || !ModIntegrationGates.RjwModActive || !pawn.IsInLactatingState()) return;
-        float cur = need.CurLevel;
-        need.CurLevel = Mathf.Clamp01(cur + SexNeedLactatingBonusPerInterval);
-    }
 }
 
 [HarmonyPatch]
@@ -73,10 +70,19 @@ public static class ChildcareHelper_SuckleFromLactatingPawn_Patch
         return AccessTools.Method(AccessTools.TypeByName("MilkCum.Fluids.Lactation.Helpers.ChildcareHelper"), "SuckleFromLactatingPawn");
     }
 
-    [HarmonyPostfix]
-    static void Postfix(bool __result, Pawn baby, Pawn feeder)
+    [HarmonyPrefix]
+    static void Prefix(Pawn feeder, out float __state)
     {
-        if (!__result || feeder == null) return;
+        __state = feeder?.CompEquallyMilkable()?.breastfedAmount ?? -1f;
+    }
+
+    [HarmonyPostfix]
+    static void Postfix(Pawn baby, Pawn feeder, float __state)
+    {
+        if (feeder == null) return;
+        CompEquallyMilkable comp = feeder.CompEquallyMilkable();
+        if (comp == null) return;
+        if (__state >= 0f && comp.breastfedAmount <= __state + 0.0001f) return;
         RJWLustIntegration.OnSuckleFromLactatingPawn(feeder, baby);
     }
 }
@@ -97,18 +103,3 @@ public static class ChildcareHelper_Breastfeed_Patch
     }
 }
 
-[HarmonyPatch]
-public static class Need_Sex_NeedInterval_Patch
-{
-    static System.Reflection.MethodBase TargetMethod()
-    {
-        return AccessTools.Method(AccessTools.TypeByName("rjw.Need_Sex"), "NeedInterval");
-    }
-
-    [HarmonyPostfix]
-    static void Postfix(Need __instance)
-    {
-        if (__instance?.pawn == null) return;
-        RJWLustIntegration.ApplyLactatingSexNeedBonus(__instance.pawn, __instance);
-    }
-}

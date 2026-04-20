@@ -5,7 +5,7 @@ namespace MilkCum.Fluids.Cum;
 
 /// <summary>
 /// 与 RJW Menstruation Fluids 的 Def 级逻辑：判断是否跳过 TransferFluids 充盈、泄殖作业使用哪类充盈 Hediff。
-/// 程序集级联动见 <see cref="MilkCum.Fluids.Cum.Common.CreateFluidList"/> 等（硬前置 MF）。
+/// 程序集级 API 通过 <see cref="MilkCum.Fluids.Cum.Common.MenstruationFluidsReflection"/> 运行时解析；无 MF 时肛门列表路径不生效。
 /// </summary>
 [StaticConstructorOnStartup]
 public static class MenstruationFluidsCompat

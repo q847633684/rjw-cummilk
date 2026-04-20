@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <!-- 人奶/带产主人奶制品：HistoryEvent + 戒律；进食由 C# 对 ThingComp.PostIngested 的 Harmony  postfix 记录事件。 -->
+
+    <HistoryEventDef>
+        <defName>MC_HistoryConsumedHumanMilkStrict</defName>
+        <label>consumed human milk (direct)</label>
+    </HistoryEventDef>
+    <HistoryEventDef>
+        <defName>MC_HistoryConsumedHumanMilk</defName>
+        <label>consumed human milk (direct or traced product)</label>
+    </HistoryEventDef>
+
+    <IssueDef>
+        <defName>MC_Issue_HumanMilkConsumption</defName>
+        <label>MC human milk consumption</label>
+        <iconPath>UI/Issues/DrugUse</iconPath>
+    </IssueDef>
+
+    <ThoughtDef>
+        <defName>MC_ConsumedHumanMilk_Desired</defName>
+        <durationDays>3</durationDays>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li>
+                <label>consumed human milk</label>
+                <description>Warm and satisfying.</description>
+                <baseMoodEffect>7</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MC_ConsumedHumanMilkSocial_Desired</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>7</durationDays>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stackLimit>3</stackLimit>
+        <stages>
+            <li>
+                <label>fed me human milk</label>
+                <baseOpinionOffset>7</baseOpinionOffset>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MC_NoConsumedHumanMilk_Desired</defName>
+        <workerClass>MilkCum.CattleConditioning.Ideo.ThoughtWorker_MC_NoConsumedHumanMilk_Desired</workerClass>
+        <doNotApplyToQuestLodgers>true</doNotApplyToQuestLodgers>
+        <stages>
+            <li>
+                <label>want human milk</label>
+                <description>I miss real human milk in my diet.</description>
+                <baseMoodEffect>-7</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MC_UnweanedNursingDiscomfort</defName>
+        <workerClass>MilkCum.CattleConditioning.Ideo.ThoughtWorker_MC_UnweanedNursingDiscomfort</workerClass>
+        <doNotApplyToQuestLodgers>true</doNotApplyToQuestLodgers>
+        <stages>
+            <li>
+                <label>unweaned</label>
+                <description>I need comfort and milk.</description>
+                <baseMoodEffect>-3</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+
+    <ThoughtDef>
+        <defName>MC_ConsumedHumanMilk_Abhorrent</defName>
+        <durationDays>3</durationDays>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stackLimit>1</stackLimit>
+        <nullifyingTraits>
+            <li>Masochist</li>
+            <li>Kind</li>
+        </nullifyingTraits>
+        <nullifyingHediffs>
+            <li>Unweaned</li>
+        </nullifyingHediffs>
+        <stages>
+            <li>
+                <label>consumed human milk</label>
+                <description>That was wrong.</description>
+                <baseMoodEffect>-7</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MC_ConsumedHumanMilkSocial_Abhorrent</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>7</durationDays>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stackLimit>3</stackLimit>
+        <nullifyingTraits>
+            <li>Masochist</li>
+            <li>Kind</li>
+        </nullifyingTraits>
+        <nullifyingHediffs>
+            <li>Unweaned</li>
+        </nullifyingHediffs>
+        <stages>
+            <li>
+                <label>fed me human milk</label>
+                <baseOpinionOffset>-5</baseOpinionOffset>
+            </li>
+        </stages>
+    </ThoughtDef>
+
+    <PreceptDef>
+        <defName>MC_HumanMilkConsumption_DesiredStrict</defName>
+        <issue>MC_Issue_HumanMilkConsumption</issue>
+        <label>desired (direct only)</label>
+        <description>Drinking bottled EM human milk or partial bottles is ideal for this precept: self-took and social memories only listen to the strict history event. Traced human-milk foods still fire the general history event for the broader desired precept.</description>
+        <impact>High</impact>
+        <displayOrderInIssue>40</displayOrderInIssue>
+        <comps>
+            <li Class="PreceptComp_SelfTookMemoryThought">
+                <eventDef>MC_HistoryConsumedHumanMilkStrict</eventDef>
+                <thought>MC_ConsumedHumanMilk_Desired</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_MemorySocialThought">
+                <eventDef>MC_HistoryConsumedHumanMilkStrict</eventDef>
+                <thought>MC_ConsumedHumanMilkSocial_Desired</thought>
+            </li>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_NoConsumedHumanMilk_Desired</thought>
+            </li>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_UnweanedNursingDiscomfort</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+    <PreceptDef>
+        <defName>MC_HumanMilkConsumption_Desired</defName>
+        <issue>MC_Issue_HumanMilkConsumption</issue>
+        <label>desired</label>
+        <description>Consuming human milk or foods traced to a human milk producer is pleasing.</description>
+        <impact>Medium</impact>
+        <displayOrderInIssue>30</displayOrderInIssue>
+        <comps>
+            <li Class="PreceptComp_SelfTookMemoryThought">
+                <eventDef>MC_HistoryConsumedHumanMilk</eventDef>
+                <thought>MC_ConsumedHumanMilk_Desired</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_MemorySocialThought">
+                <eventDef>MC_HistoryConsumedHumanMilk</eventDef>
+                <thought>MC_ConsumedHumanMilkSocial_Desired</thought>
+            </li>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_NoConsumedHumanMilk_Desired</thought>
+            </li>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_UnweanedNursingDiscomfort</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+    <PreceptDef>
+        <defName>MC_HumanMilkConsumption_Abhorrent</defName>
+        <issue>MC_Issue_HumanMilkConsumption</issue>
+        <label>abhorrent</label>
+        <description>Human milk and traced human-milk foods are disgusting.</description>
+        <impact>Medium</impact>
+        <displayOrderInIssue>20</displayOrderInIssue>
+        <exclusionTags>
+            <li>MC_AdultNursingSocialPositive</li>
+            <li>MC_NursingComfortDesired</li>
+        </exclusionTags>
+        <comps>
+            <li Class="PreceptComp_SelfTookMemoryThought">
+                <eventDef>MC_HistoryConsumedHumanMilk</eventDef>
+                <thought>MC_ConsumedHumanMilk_Abhorrent</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_MemorySocialThought">
+                <eventDef>MC_HistoryConsumedHumanMilk</eventDef>
+                <thought>MC_ConsumedHumanMilkSocial_Abhorrent</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+    <PreceptDef>
+        <defName>MC_HumanMilkConsumption_AbhorrentStrict</defName>
+        <issue>MC_Issue_HumanMilkConsumption</issue>
+        <label>abhorrent (direct only)</label>
+        <description>Bottled or partial human milk is disgusting; processed meals without direct milk may be tolerable depending on ingredients.</description>
+        <impact>Low</impact>
+        <displayOrderInIssue>10</displayOrderInIssue>
+        <exclusionTags>
+            <li>MC_AdultNursingSocialPositive</li>
+            <li>MC_NursingComfortDesired</li>
+        </exclusionTags>
+        <comps>
+            <li Class="PreceptComp_SelfTookMemoryThought">
+                <eventDef>MC_HistoryConsumedHumanMilkStrict</eventDef>
+                <thought>MC_ConsumedHumanMilk_Abhorrent</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_MemorySocialThought">
+                <eventDef>MC_HistoryConsumedHumanMilkStrict</eventDef>
+                <thought>MC_ConsumedHumanMilkSocial_Abhorrent</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+</Defs>

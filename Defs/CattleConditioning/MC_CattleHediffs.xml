@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Optional second system: cattle-style conditioning (not Human Cattle mod). Stages loosely mirror HC tradeoffs: hunger down, work down at high severity. -->
+  <HediffDef>
+    <defName>MC_CattleConditioning</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>MC cattle conditioning</label>
+    <description>Metabolic and behavioral adaptation from repeated milking and hormone exposure. Higher stages reduce hunger and general productivity. Disable the system in mod settings to strip this over time.</description>
+    <defaultLabelColor>(1, 0.64, 0.35)</defaultLabelColor>
+    <maxSeverity>1</maxSeverity>
+    <initialSeverity>0.001</initialSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
+    <comps>
+      <li Class="MilkCum.CattleConditioning.HediffCompProperties_MC_CattleConditioningTick">
+        <decayPerDay>-0.1</decayPerDay>
+        <cowBellFreeze>true</cowBellFreeze>
+        <stopDecayFromSeverity>0.8</stopDecayFromSeverity>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>initial</label>
+      </li>
+      <li>
+        <label>reluctant</label>
+        <minSeverity>0.075</minSeverity>
+      </li>
+      <li>
+        <label>self-aware</label>
+        <minSeverity>0.15</minSeverity>
+      </li>
+      <li>
+        <label>accepting</label>
+        <minSeverity>0.5</minSeverity>
+        <statFactors>
+          <WorkSpeedGlobal>0.7</WorkSpeedGlobal>
+          <MoveSpeed>0.9</MoveSpeed>
+          <CertaintyLossFactor>1.5</CertaintyLossFactor>
+          <HumanProduceNutritionFactor>0.65</HumanProduceNutritionFactor>
+        </statFactors>
+        <hungerRateFactor>0.7</hungerRateFactor>
+      </li>
+      <li>
+        <label>needy</label>
+        <minSeverity>0.8</minSeverity>
+        <statFactors>
+          <WorkSpeedGlobal>0.3</WorkSpeedGlobal>
+          <MoveSpeed>0.8</MoveSpeed>
+          <CertaintyLossFactor>2.0</CertaintyLossFactor>
+          <HumanProduceNutritionFactor>0.45</HumanProduceNutritionFactor>
+          <MaxNutrition>1.35</MaxNutrition>
+        </statFactors>
+        <disablesNeeds>
+          <li>Beauty</li>
+        </disablesNeeds>
+        <disabledWorkTags>
+          <li>Intellectual</li>
+          <li>Artistic</li>
+        </disabledWorkTags>
+        <hungerRateFactor>0.3</hungerRateFactor>
+      </li>
+      <li>
+        <label>craving</label>
+        <minSeverity>0.9</minSeverity>
+        <statOffsets>
+          <EM_Milk_Amount_Factor>0.1</EM_Milk_Amount_Factor>
+        </statOffsets>
+        <statFactors>
+          <WorkSpeedGlobal>0.2</WorkSpeedGlobal>
+          <MoveSpeed>0.7</MoveSpeed>
+          <CertaintyLossFactor>3.0</CertaintyLossFactor>
+          <HumanProduceNutritionFactor>0.4</HumanProduceNutritionFactor>
+          <MaxNutrition>1.7</MaxNutrition>
+        </statFactors>
+        <disablesNeeds>
+          <li>Beauty</li>
+          <li>Joy</li>
+        </disablesNeeds>
+        <disabledWorkTags>
+          <li>Intellectual</li>
+          <li>Artistic</li>
+          <li>Animals</li>
+          <li>ManualSkilled</li>
+        </disabledWorkTags>
+        <hungerRateFactor>0.2</hungerRateFactor>
+      </li>
+      <li>
+        <label>cattle minded</label>
+        <minSeverity>1.0</minSeverity>
+        <statOffsets>
+          <EM_Milk_Amount_Factor>0.15</EM_Milk_Amount_Factor>
+        </statOffsets>
+        <statFactors>
+          <WorkSpeedGlobal>0.1</WorkSpeedGlobal>
+          <MoveSpeed>0.7</MoveSpeed>
+          <CertaintyLossFactor>0.0</CertaintyLossFactor>
+          <HumanProduceNutritionFactor>0.33</HumanProduceNutritionFactor>
+          <MaxNutrition>2</MaxNutrition>
+        </statFactors>
+        <capMods>
+          <li>
+            <capacity>Talking</capacity>
+            <setMax>0.0</setMax>
+          </li>
+        </capMods>
+        <disablesNeeds>
+          <li>Beauty</li>
+          <li>Joy</li>
+        </disablesNeeds>
+        <disabledWorkTags>
+          <li>Intellectual</li>
+          <li>Artistic</li>
+          <li>Animals</li>
+          <li>ManualSkilled</li>
+          <li>Firefighting</li>
+          <li>ManualDumb</li>
+          <li>Caring</li>
+          <li>Social</li>
+          <li>Violent</li>
+        </disabledWorkTags>
+        <hungerRateFactor>0.1</hungerRateFactor>
+      </li>
+    </stages>
+    <modExtensions>
+      <li Class="MilkCum.CattleConditioning.MC_SeverityIncreaseRestrictions">
+        <limitBreaks>
+          <li Class="MilkCum.CattleConditioning.MC_LimitBreak">
+            <limit>1</limit>
+            <breaker>1</breaker>
+          </li>
+          <li Class="MilkCum.CattleConditioning.MC_LimitBreak">
+            <limit>2</limit>
+            <breaker>3</breaker>
+          </li>
+          <li Class="MilkCum.CattleConditioning.MC_LimitBreak">
+            <limit>4</limit>
+            <breaker>4</breaker>
+          </li>
+          <li Class="MilkCum.CattleConditioning.MC_LimitBreak">
+            <limit>6</limit>
+            <breaker>5</breaker>
+          </li>
+          <li Class="MilkCum.CattleConditioning.MC_LimitBreak">
+            <limit>7</limit>
+            <breaker>6</breaker>
+          </li>
+        </limitBreaks>
+      </li>
+      <li Class="MilkCum.CattleConditioning.MC_LactationFertilityFactorMax">
+        <stages>
+          <li Class="MilkCum.CattleConditioning.MC_FertilityFactorMaxStage">
+            <stage>1</stage>
+            <max>0.0</max>
+          </li>
+          <li Class="MilkCum.CattleConditioning.MC_FertilityFactorMaxStage">
+            <stage>2</stage>
+            <max>0.8</max>
+          </li>
+          <li Class="MilkCum.CattleConditioning.MC_FertilityFactorMaxStage">
+            <stage>3</stage>
+            <max>1.0</max>
+          </li>
+        </stages>
+      </li>
+    </modExtensions>
+  </HediffDef>
+
+  <HediffDef ParentName="DrugToleranceBase">
+    <defName>MC_Lacton_Tolerance</defName>
+    <label>MC lacton tolerance</label>
+    <description>Built-up tolerance to MC lacton; higher severity weakens the drug until it fades.</description>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.0</severityPerDay>
+      </li>
+    </comps>
+  </HediffDef>
+</Defs>

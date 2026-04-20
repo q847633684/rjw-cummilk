@@ -81,26 +81,25 @@ public static class CompAssignableToPawn_Box_Patch
 [HarmonyPatch(typeof(Hediff_BasePregnancy))]
 public static class Hediff_BasePregnancy_Patch
 {
-    /// <summary>RJW 分娩：与原版 DoBirthSpawn 一致，为母亲加 Lactating 并统一调用 ApplyBirthPoolValues（设计原则 2：分娩入口统一）。</summary>
-    [HarmonyPrefix]
+    /// <summary>RJW 分娩后追加：优先尊重 RJW/原版已完成的分娩与泌乳状态，再执行本 mod 的乳池初始化与附加效果。</summary>
+    [HarmonyPostfix]
     [HarmonyPatch(nameof(Hediff_BasePregnancy.PostBirth))]
-    public static void PostBirth_Prefix(Pawn mother, Pawn baby)
+    public static void PostBirth_Postfix(Pawn mother, Pawn baby)
     {
-        if (mother.IsMilkable())
+        if (mother == null || !mother.IsMilkable()) return;
+        Hediff lactating = mother.health?.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Lactating);
+        if (lactating == null)
         {
-            Hediff lactating = mother.health.GetOrAddHediff(HediffDefOf.Lactating, mother.GetBreastOrChestPart());
-            if (lactating != null)
-            {
-                lactating.Severity = Mathf.Max(lactating.Severity, 0.9999f);
-            }
-            PoolModelBirthHelper.ApplyBirthPoolValues(mother);
-            MilkCumSettings.LactationLog($"RJW PostBirth lactation: {mother.Name}");
-            MilkPermissionExtensions.TryGiveFirstLactationBirthMemory(mother);
+            // Prefer RJW/original flow; only use this as a compatibility fallback.
+            lactating = mother.health?.GetOrAddHediff(HediffDefOf.Lactating, mother.GetBreastOrChestPart());
+            if (lactating == null) return;
         }
-        if (mother.IsInLactatingState() && mother.CompEquallyMilkable() is CompEquallyMilkable comp && mother.CanBreastfeedEver(baby))
-        {
-            // 谁可以使用我的奶：名单默认预填子女+伴侣
-        }
+
+        lactating.Severity = Mathf.Max(lactating.Severity, 0.9999f);
+        PoolModelBirthHelper.ApplyBirthPoolValues(mother);
+        RjwExtendedCouplings.TryPostBirthInflowBurst(mother);
+        MilkCumSettings.LactationLog($"RJW PostBirth lactation: {mother.Name}");
+        MilkPermissionExtensions.TryGiveFirstLactationBirthMemory(mother);
     }
 }
 

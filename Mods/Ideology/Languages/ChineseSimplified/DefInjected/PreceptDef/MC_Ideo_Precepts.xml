@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <MC_Precept_Rehabilitation.label>畜化康复仪式</MC_Precept_Rehabilitation.label>
+    <MC_Precept_Rehabilitation.description>在泌乳乳池极高且畜化已较深时，将受礼者「拉回」较低畜化阶段，仍保持高产奶能力，更接近普通殖民者劳作。\n\n可佩戴牛铃或减少挤奶以减缓再次畜化。</MC_Precept_Rehabilitation.description>
+
+    <MC_Precept_CattleBlessing.label>前人类畜祝福</MC_Precept_CattleBlessing.label>
+    <MC_Precept_CattleBlessing.description>在仪式奶池中为「前人类畜」施洗。成功时赋予祝福：极低饥饿，并限制 MC 畜化调教严重度上限。</MC_Precept_CattleBlessing.description>
+
+    <MC_ExHumanCattleExalted.label>崇乳</MC_ExHumanCattleExalted.label>
+    <MC_ExHumanCattleExalted.description>大量泌乳、供养社群是虔诚；仍具劳动能力的前人类畜尤为可贵。</MC_ExHumanCattleExalted.description>
+
+    <MC_IdeoRole_CattleSpecialist.label>畜群专员</MC_IdeoRole_CattleSpecialist.label>
+    <MC_IdeoRole_CattleSpecialist.description>执掌畜化仪式：可为前人类畜祝福，并主持康复礼。任此职时期望饥饿极低。</MC_IdeoRole_CattleSpecialist.description>
+</LanguageData>

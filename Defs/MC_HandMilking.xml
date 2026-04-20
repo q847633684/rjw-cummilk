@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <!-- 畜化总闸开启时：人类手挤走 MC 乳池 + 社交记录，不经 HC / RJW 旧 Charge 链。 -->
+    <JobDef>
+        <defName>MC_HandMilkHuman</defName>
+        <driverClass>MilkCum.CattleConditioning.Jobs.JobDriver_MC_HandMilkHuman</driverClass>
+        <reportString>hand-milking TargetA.</reportString>
+        <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+    </JobDef>
+
+    <InteractionDef>
+        <defName>MC_Interaction_HandMilked</defName>
+        <label>hand-milked</label>
+        <workerClass>InteractionWorker</workerClass>
+        <ignoreTimeSinceLastInteraction>true</ignoreTimeSinceLastInteraction>
+        <symbol>Things/Mote/SpeechSymbols/DeepTalk</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry->[RECIPIENT_nameDef] hand-milked [INITIATOR_nameDef].</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+
+    <HistoryEventDef>
+        <defName>MC_HandMilkedHistory</defName>
+        <label>hand-milked (pool)</label>
+    </HistoryEventDef>
+
+    <ThoughtDef>
+        <defName>MC_HandMilkedMemory</defName>
+        <thoughtClass>Thought_Memory</thoughtClass>
+        <durationDays>1.5</durationDays>
+        <stackLimit>5</stackLimit>
+        <stages>
+            <li>
+                <label>was hand-milked</label>
+                <description>I was milked by hand. It's… a lot to process.</description>
+                <baseMoodEffect>-2</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+
+    <!-- 机挤（Building_Milking）结束后社交/历史，对齐 HC DoPostMachinemilking；戒律仍走 HistoryEvent。 -->
+    <InteractionDef>
+        <defName>MC_Interaction_MachineMilked</defName>
+        <label>machine-milked</label>
+        <workerClass>InteractionWorker</workerClass>
+        <ignoreTimeSinceLastInteraction>true</ignoreTimeSinceLastInteraction>
+        <symbol>Things/Mote/SpeechSymbols/DeepTalk</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry->[RECIPIENT_nameDef] machine-milked [INITIATOR_nameDef].</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+
+    <HistoryEventDef>
+        <defName>MC_MachineMilkedHistory</defName>
+        <label>machine-milked (pool)</label>
+    </HistoryEventDef>
+
+    <ThoughtDef>
+        <defName>MC_MachineMilkedMemory</defName>
+        <thoughtClass>Thought_Memory</thoughtClass>
+        <durationDays>1.2</durationDays>
+        <stackLimit>5</stackLimit>
+        <stages>
+            <li>
+                <label>was machine-milked</label>
+                <description>I was hooked to a milker. I feel oddly exposed.</description>
+                <baseMoodEffect>-2</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+</Defs>

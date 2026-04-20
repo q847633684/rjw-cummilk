@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <!-- 需 Ideology DLC（LoadFolders IfModActive）。戒律 + 心情与 HC 同结构；事件名接主 mod 的 MC_HandMilkedHistory / MC_MachineMilkedHistory；畜化 Hediff 为 MC_CattleConditioning。 -->
+
+    <IssueDef>
+        <defName>MC_Issue_Milking</defName>
+        <label>MC getting milked</label>
+        <iconPath>UI/Issues/DrugUse</iconPath>
+    </IssueDef>
+
+    <ThoughtDef>
+        <defName>MC_MilkedSocial_Desired</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>7</durationDays>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stackLimit>1</stackLimit>
+        <nullifyingTraits>
+            <li>Masochist</li>
+        </nullifyingTraits>
+        <stages>
+            <li><label>milked me</label><baseOpinionOffset>7</baseOpinionOffset></li>
+            <li><label>milked me</label><baseOpinionOffset>7</baseOpinionOffset></li>
+            <li><label>milked me</label><baseOpinionOffset>7</baseOpinionOffset></li>
+            <li><label>milked me</label><baseOpinionOffset>7</baseOpinionOffset></li>
+            <li><label>milked me</label><baseOpinionOffset>7</baseOpinionOffset></li>
+            <li><label>milked me</label><baseOpinionOffset>7</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MC_MilkedSocial_DontCare</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>7</durationDays>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stackLimit>1</stackLimit>
+        <nullifyingTraits>
+            <li>Masochist</li>
+        </nullifyingTraits>
+        <stages>
+            <li><label>milked me</label><baseOpinionOffset>0</baseOpinionOffset></li>
+            <li><label>milked me</label><baseOpinionOffset>0</baseOpinionOffset></li>
+            <li><label>milked me</label><baseOpinionOffset>0</baseOpinionOffset></li>
+            <li><label>milked me</label><baseOpinionOffset>7</baseOpinionOffset></li>
+            <li><label>milked me</label><baseOpinionOffset>7</baseOpinionOffset></li>
+            <li><label>milked me</label><baseOpinionOffset>7</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MC_MilkedSocial_Masochist</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>7</durationDays>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stackLimit>1</stackLimit>
+        <requiredTraits>
+            <li>Masochist</li>
+        </requiredTraits>
+        <stages>
+            <li><label>milked me</label><baseOpinionOffset>7</baseOpinionOffset></li>
+            <li><label>milked me</label><baseOpinionOffset>7</baseOpinionOffset></li>
+            <li><label>milked me</label><baseOpinionOffset>7</baseOpinionOffset></li>
+            <li><label>milked me</label><baseOpinionOffset>7</baseOpinionOffset></li>
+            <li><label>milked me</label><baseOpinionOffset>7</baseOpinionOffset></li>
+            <li><label>milked me</label><baseOpinionOffset>7</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+
+    <ThoughtDef>
+        <defName>MC_Handmilked_Desired</defName>
+        <durationDays>1.1</durationDays>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stackLimit>1</stackLimit>
+        <nullifyingTraits>
+            <li>Masochist</li>
+        </nullifyingTraits>
+        <stages>
+            <li><label>hand-milked (desired)</label><description>I was milked by hand. It felt a little nice.</description><baseMoodEffect>3</baseMoodEffect></li>
+            <li><label>hand-milked (desired)</label><description>I was milked by hand. It felt a little nice.</description><baseMoodEffect>3</baseMoodEffect></li>
+            <li><label>hand-milked (desired)</label><description>I was milked by hand. It felt a little nice.</description><baseMoodEffect>3</baseMoodEffect></li>
+            <li><label>hand-milked (accepting)</label><description>I was milked by hand. It felt a little nice.</description><baseMoodEffect>3</baseMoodEffect></li>
+            <li><label>hand-milked (needy)</label><description>I enjoy getting milked by hand. I wish it lasted longer... Moo...~</description><baseMoodEffect>8</baseMoodEffect></li>
+            <li><label>hand-milked (craving)</label><description>Mooo...~! (I love getting milked by hand!)</description><baseMoodEffect>15</baseMoodEffect></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MC_Machinemilked_Desired</defName>
+        <durationDays>1.1</durationDays>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stackLimit>1</stackLimit>
+        <nullifyingTraits>
+            <li>Masochist</li>
+        </nullifyingTraits>
+        <stages>
+            <li><label>machine-milked (desired)</label><description>I was milked by an industrial machine. It felt a little nice.</description><baseMoodEffect>3</baseMoodEffect></li>
+            <li><label>machine-milked (desired)</label><description>I was milked by an industrial machine. It felt a little nice.</description><baseMoodEffect>3</baseMoodEffect></li>
+            <li><label>machine-milked (desired)</label><description>I was milked by an industrial machine. It felt a little nice.</description><baseMoodEffect>3</baseMoodEffect></li>
+            <li><label>machine-milked (accepting)</label><description>I was milked by an industrial machine. It felt a little nice.</description><baseMoodEffect>3</baseMoodEffect></li>
+            <li><label>machine-milked (needy)</label><description>I enjoy getting milked by an industrial machine. I wish it lasted longer... Moo...~</description><baseMoodEffect>5</baseMoodEffect></li>
+            <li><label>machine-milked (craving)</label><description>Mooo...~! (I love getting milked!)</description><baseMoodEffect>10</baseMoodEffect></li>
+        </stages>
+    </ThoughtDef>
+
+    <ThoughtDef>
+        <defName>MC_Handmilked_DontCare</defName>
+        <durationDays>1.1</durationDays>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stackLimit>1</stackLimit>
+        <nullifyingTraits>
+            <li>Masochist</li>
+        </nullifyingTraits>
+        <stages>
+            <li><label>hand-milked (don't care)</label><description>I had to get milked by hand, but I am producing milk anyone can use. At least it wasn't a milking machine.</description><baseMoodEffect>0</baseMoodEffect><visible>true</visible></li>
+            <li><label>hand-milked (don't care)</label><description>I had to get milked by hand, but I am producing milk anyone can use. At least it wasn't a milking machine.</description><baseMoodEffect>0</baseMoodEffect><visible>true</visible></li>
+            <li><label>hand-milked (self-aware)</label><description>I had to get milked by hand, but I am producing milk anyone can use. At least it wasn't a milking machine.</description><baseMoodEffect>0</baseMoodEffect><visible>true</visible></li>
+            <li><label>hand-milked (accepting)</label><description>I was milked by hand. It felt a little nice.</description><baseMoodEffect>3</baseMoodEffect></li>
+            <li><label>hand-milked (needy)</label><description>I enjoy getting milked by hand. I wish it lasted longer... Moo...~</description><baseMoodEffect>8</baseMoodEffect></li>
+            <li><label>hand-milked (craving)</label><description>Mooo...~! (I love getting milked by hand!)</description><baseMoodEffect>15</baseMoodEffect></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MC_Machinemilked_DontCare</defName>
+        <durationDays>1.1</durationDays>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stackLimit>1</stackLimit>
+        <nullifyingTraits>
+            <li>Masochist</li>
+        </nullifyingTraits>
+        <stages>
+            <li><label>machine-milked (don't care)</label><description>I had to get milked by an industrial machine. I prefer being treated with the dignity of a human.</description><baseMoodEffect>-3</baseMoodEffect></li>
+            <li><label>machine-milked (don't care)</label><description>I had to get milked by an industrial machine. I prefer being treated with the dignity of a human.</description><baseMoodEffect>-3</baseMoodEffect></li>
+            <li><label>machine-milked (self-aware)</label><description>I had to get milked by an industrial machine. I prefer being treated with the dignity of a human.</description><baseMoodEffect>-3</baseMoodEffect></li>
+            <li><label>machine-milked (accepting)</label><description>I was milked by an industrial machine. It felt a little nice.</description><baseMoodEffect>3</baseMoodEffect></li>
+            <li><label>machine-milked (needy)</label><description>I enjoy getting milked by an industrial machine. I wish it lasted longer... Moo...~</description><baseMoodEffect>5</baseMoodEffect></li>
+            <li><label>machine-milked (craving)</label><description>Mooo...~! (I love getting milked!)</description><baseMoodEffect>10</baseMoodEffect></li>
+        </stages>
+    </ThoughtDef>
+
+    <ThoughtDef>
+        <defName>MC_MilkedSocial_Classic</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>7</durationDays>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stackLimit>1</stackLimit>
+        <nullifyingTraits>
+            <li>Masochist</li>
+        </nullifyingTraits>
+        <stages>
+            <li><label>milked me</label><baseOpinionOffset>-5</baseOpinionOffset></li>
+            <li><label>milked me</label><baseOpinionOffset>-5</baseOpinionOffset></li>
+            <li><label>milked me</label><baseOpinionOffset>0</baseOpinionOffset></li>
+            <li><label>milked me</label><baseOpinionOffset>7</baseOpinionOffset></li>
+            <li><label>milked me</label><baseOpinionOffset>7</baseOpinionOffset></li>
+            <li><label>milked me</label><baseOpinionOffset>7</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MC_Handmilked_Classic</defName>
+        <durationDays>1.1</durationDays>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stackLimit>1</stackLimit>
+        <nullifyingTraits>
+            <li>Masochist</li>
+        </nullifyingTraits>
+        <stages>
+            <li><label>hand-milked (disrespected)</label><description>I had to get milked by hand. Why can't I just breastfeed like normal?</description><baseMoodEffect>-5</baseMoodEffect></li>
+            <li><label>hand-milked (reluctant)</label><description>I had to get milked by hand. Why can't I just breastfeed like normal?</description><baseMoodEffect>-3</baseMoodEffect></li>
+            <li><label>hand-milked (self-aware)</label><description>I had to get milked by hand, but I am producing milk anyone can use.</description><baseMoodEffect>0</baseMoodEffect><visible>true</visible></li>
+            <li><label>hand-milked (accepting)</label><description>I was milked by hand. It felt a little nice.</description><baseMoodEffect>3</baseMoodEffect></li>
+            <li><label>hand-milked (needy)</label><description>I enjoy getting milked by hand. I wish it lasted longer... Moo...~</description><baseMoodEffect>8</baseMoodEffect></li>
+            <li><label>hand-milked (craving)</label><description>Mooo...~! (I love getting milked by hand!)</description><baseMoodEffect>15</baseMoodEffect></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MC_Machinemilked_Classic</defName>
+        <durationDays>1.1</durationDays>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stackLimit>1</stackLimit>
+        <nullifyingTraits>
+            <li>Masochist</li>
+        </nullifyingTraits>
+        <stages>
+            <li><label>machine-milked (disrespected)</label><description>I had to get milked by an industrial machine! I hate being treated like a cow!</description><baseMoodEffect>-20</baseMoodEffect></li>
+            <li><label>machine-milked (reluctant)</label><description>I had to get milked by an industrial machine! Please stop treating me like a cow!</description><baseMoodEffect>-8</baseMoodEffect></li>
+            <li><label>machine-milked (self-aware)</label><description>I had to get milked by an industrial machine. I prefer being treated with the dignity of a human.</description><baseMoodEffect>-3</baseMoodEffect></li>
+            <li><label>machine-milked (accepting)</label><description>I was milked by an industrial machine. It felt a little nice.</description><baseMoodEffect>3</baseMoodEffect></li>
+            <li><label>machine-milked (needy)</label><description>I enjoy getting milked by an industrial machine. I wish it lasted longer... Moo...~</description><baseMoodEffect>5</baseMoodEffect></li>
+            <li><label>machine-milked (craving)</label><description>Mooo...~! (I love getting milked!)</description><baseMoodEffect>10</baseMoodEffect></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MC_Handmilked_Masochist</defName>
+        <durationDays>1.1</durationDays>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stackLimit>1</stackLimit>
+        <requiredTraits>
+            <li>Masochist</li>
+        </requiredTraits>
+        <stages>
+            <li><label>hand-milked (masochist)</label><description>I was milked by hand. It felt a little nice.</description><baseMoodEffect>3</baseMoodEffect></li>
+            <li><label>hand-milked (masochist)</label><description>I was milked by hand. It felt a little nice.</description><baseMoodEffect>3</baseMoodEffect></li>
+            <li><label>hand-milked (masochist)</label><description>I was milked by hand. It felt a little nice.</description><baseMoodEffect>3</baseMoodEffect></li>
+            <li><label>hand-milked (accepting)</label><description>I was milked by hand. It felt a little nice.</description><baseMoodEffect>3</baseMoodEffect></li>
+            <li><label>hand-milked (needy)</label><description>I enjoy getting milked by hand. I wish it lasted longer... Moo...~</description><baseMoodEffect>8</baseMoodEffect></li>
+            <li><label>hand-milked (craving)</label><description>Mooo...~! (I love getting milked by hand!)</description><baseMoodEffect>15</baseMoodEffect></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MC_Machinemilked_Masochist</defName>
+        <durationDays>1.1</durationDays>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stackLimit>1</stackLimit>
+        <requiredTraits>
+            <li>Masochist</li>
+        </requiredTraits>
+        <stages>
+            <li><label>machine-milked (masochist)</label><description>I was milked by an industrial machine. It felt a little nice.</description><baseMoodEffect>3</baseMoodEffect></li>
+            <li><label>machine-milked (masochist)</label><description>I was milked by an industrial machine. It felt a little nice.</description><baseMoodEffect>3</baseMoodEffect></li>
+            <li><label>machine-milked (masochist)</label><description>I was milked by an industrial machine. It felt a little nice.</description><baseMoodEffect>3</baseMoodEffect></li>
+            <li><label>machine-milked (accepting)</label><description>I was milked by an industrial machine. It felt a little nice.</description><baseMoodEffect>3</baseMoodEffect></li>
+            <li><label>machine-milked (needy)</label><description>I enjoy getting milked by an industrial machine. I wish it lasted longer... Moo...~</description><baseMoodEffect>5</baseMoodEffect></li>
+            <li><label>machine-milked (craving)</label><description>Mooo...~! (I love getting milked!)</description><baseMoodEffect>10</baseMoodEffect></li>
+        </stages>
+    </ThoughtDef>
+
+    <PreceptDef>
+        <defName>MC_Milking_Desired</defName>
+        <issue>MC_Issue_Milking</issue>
+        <label>desired</label>
+        <description>Getting milked is a wonderful act of providence towards the community.</description>
+        <impact>Medium</impact>
+        <displayOrderInIssue>30</displayOrderInIssue>
+        <classic>true</classic>
+        <comps>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_HandMilkedHistory</eventDef>
+                <thought>MC_Handmilked_Desired</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_HandMilkedHistory</eventDef>
+                <thought>MC_Handmilked_Masochist</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_MachineMilkedHistory</eventDef>
+                <thought>MC_Machinemilked_Desired</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_MachineMilkedHistory</eventDef>
+                <thought>MC_Machinemilked_Masochist</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_HandMilkedHistory</eventDef>
+                <thought>MC_MilkedSocial_Desired</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_MachineMilkedHistory</eventDef>
+                <thought>MC_MilkedSocial_Desired</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_HandMilkedHistory</eventDef>
+                <thought>MC_MilkedSocial_Masochist</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_MachineMilkedHistory</eventDef>
+                <thought>MC_MilkedSocial_Masochist</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+
+    <PreceptDef>
+        <defName>MC_Milking_DontCare</defName>
+        <issue>MC_Issue_Milking</issue>
+        <label>don't care</label>
+        <description>Getting hand-milked is not something worth a fuss over. Milked by a machine is still a little too demeaning, though.</description>
+        <impact>Low</impact>
+        <displayOrderInIssue>20</displayOrderInIssue>
+        <classic>true</classic>
+        <comps>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_HandMilkedHistory</eventDef>
+                <thought>MC_Handmilked_DontCare</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_HandMilkedHistory</eventDef>
+                <thought>MC_Handmilked_Masochist</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_MachineMilkedHistory</eventDef>
+                <thought>MC_Machinemilked_DontCare</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_MachineMilkedHistory</eventDef>
+                <thought>MC_Machinemilked_Masochist</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_HandMilkedHistory</eventDef>
+                <thought>MC_MilkedSocial_DontCare</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_MachineMilkedHistory</eventDef>
+                <thought>MC_MilkedSocial_DontCare</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_HandMilkedHistory</eventDef>
+                <thought>MC_MilkedSocial_Masochist</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_MachineMilkedHistory</eventDef>
+                <thought>MC_MilkedSocial_Masochist</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+
+    <PreceptDef>
+        <defName>MC_Milking_Classic</defName>
+        <issue>MC_Issue_Milking</issue>
+        <label>demoralizing</label>
+        <description>Getting milked is demeaning and places one in the same level of cattle.</description>
+        <defaultSelectionWeight>1</defaultSelectionWeight>
+        <impact>Low</impact>
+        <displayOrderInIssue>10</displayOrderInIssue>
+        <classic>true</classic>
+        <comps>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_HandMilkedHistory</eventDef>
+                <thought>MC_Handmilked_Classic</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_HandMilkedHistory</eventDef>
+                <thought>MC_Handmilked_Masochist</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_MachineMilkedHistory</eventDef>
+                <thought>MC_Machinemilked_Classic</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_MachineMilkedHistory</eventDef>
+                <thought>MC_Machinemilked_Masochist</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_HandMilkedHistory</eventDef>
+                <thought>MC_MilkedSocial_Classic</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_MachineMilkedHistory</eventDef>
+                <thought>MC_MilkedSocial_Classic</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_HandMilkedHistory</eventDef>
+                <thought>MC_MilkedSocial_Masochist</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_HandmilkedMemoryThought">
+                <eventDef>MC_MachineMilkedHistory</eventDef>
+                <thought>MC_MilkedSocial_Masochist</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+
+    <IssueDef>
+        <defName>MC_Issue_LactatingSocial</defName>
+        <label>MC lactating</label>
+        <iconPath>UI/Issues/DrugUse</iconPath>
+    </IssueDef>
+
+    <ThoughtDef>
+        <defName>MC_Lactating_Unacceptable_NotChildbearer</defName>
+        <workerClass>MilkCum.CattleConditioning.Ideo.ThoughtWorker_MC_Precept_Lactating_NotChildbearer</workerClass>
+        <doNotApplyToQuestLodgers>true</doNotApplyToQuestLodgers>
+        <validWhileDespawned>true</validWhileDespawned>
+        <nullifyingTraits>
+            <li>Masochist</li>
+        </nullifyingTraits>
+        <stages>
+            <li>
+                <label>lactating</label>
+                <description>I shouldn't be lactating! It's unnatural!</description>
+                <baseMoodEffect>-15</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MC_Lactating_Unacceptable_Childbearer</defName>
+        <workerClass>MilkCum.CattleConditioning.Ideo.ThoughtWorker_MC_Precept_Lactating_Childbearer</workerClass>
+        <doNotApplyToQuestLodgers>true</doNotApplyToQuestLodgers>
+        <validWhileDespawned>true</validWhileDespawned>
+        <nullifyingTraits>
+            <li>Masochist</li>
+        </nullifyingTraits>
+        <stages>
+            <li>
+                <label>lactating</label>
+                <description>I shouldn't be lactating! Natural birth is backwards!</description>
+                <baseMoodEffect>-15</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+
+    <PreceptDef>
+        <defName>MC_LactatingNone</defName>
+        <issue>MC_Issue_LactatingSocial</issue>
+        <label>nobody</label>
+        <description>Nobody should be giving birth and lactating.</description>
+        <impact>Medium</impact>
+        <displayOrderInIssue>40</displayOrderInIssue>
+        <comps>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_Lactating_Unacceptable_Childbearer</thought>
+            </li>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_Lactating_Unacceptable_NotChildbearer</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+    <PreceptDef>
+        <defName>MC_LactatingNotChildbearer</defName>
+        <issue>MC_Issue_LactatingSocial</issue>
+        <label>non-childbearer only</label>
+        <description>Lactating is only socially acceptable for those who can't bear a child.</description>
+        <impact>Medium</impact>
+        <displayOrderInIssue>30</displayOrderInIssue>
+        <comps>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_Lactating_Unacceptable_Childbearer</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+    <PreceptDef>
+        <defName>MC_LactatingChildbearer</defName>
+        <issue>MC_Issue_LactatingSocial</issue>
+        <label>childbearer only</label>
+        <description>Lactating is only socially acceptable for those who can bear a child.</description>
+        <defaultSelectionWeight>1</defaultSelectionWeight>
+        <impact>Low</impact>
+        <displayOrderInIssue>20</displayOrderInIssue>
+        <classic>true</classic>
+        <comps>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_Lactating_Unacceptable_NotChildbearer</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+    <PreceptDef>
+        <defName>MC_LactatingAnyone</defName>
+        <issue>MC_Issue_LactatingSocial</issue>
+        <label>anyone</label>
+        <description>Lactating is socially acceptable for anyone.</description>
+        <impact>Low</impact>
+        <displayOrderInIssue>10</displayOrderInIssue>
+        <comps>
+        </comps>
+    </PreceptDef>
+</Defs>

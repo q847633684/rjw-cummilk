@@ -1,12 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
 using HarmonyLib;
 using rjw;
-using RJW_Menstruation;
-using RJW_Menstruation_Fluids;
-using RwMenstruationCum = RJW_Menstruation.Cum;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -14,130 +9,124 @@ using Verse;
 namespace MilkCum.Fluids.Cum.Common;
 
 /// <summary>
-/// Menstruation Fluids 程序集联动：从 MF 内部精液列表读取/扣除，供桶泄、脏泄、手术提取使用（与 CumpilationLite 同源逻辑）。
-/// 硬前置 RJW Menstruation + Menstruation Fluids（见 About.xml / MilkCum.csproj）。
+/// Menstruation Fluids：MF 程序集仅运行时反射加载（见 <see cref="MenstruationFluidsReflection"/>），无 MF 时仍可加载 MilkCum.dll。
 /// </summary>
 public partial class FluidUtility
 {
-	public static float GetCumflationFluidCapacity(FluidsCumWithHediff fluidscum)
-	{
-		if (fluidscum == null)
-			return 1f;
-		Hediff cumholdheddif = fluidscum.container;
-		HediffComp_FluidsCumComp fluidInCumhold = cumholdheddif.TryGetComp<HediffComp_FluidsCumComp>();
-		if (fluidInCumhold == null)
-		{
-			if (cumholdheddif.def is not HediffDef_SexPart sexPart || sexPart.genitalFamily != GenitalFamily.Vagina)
-				return 1f;
-			HediffComp_Menstruation vaginalCumhold = cumholdheddif.TryGetComp<HediffComp_Menstruation>();
-			if (vaginalCumhold == null)
-				return 1f;
-			return vaginalCumhold.Props.maxCumCapacity * vaginalCumhold.Pawn.BodySize;
-		}
-		return RJW_Menstruation_Fluids.Settings.L1AnalCumCapacity * fluidInCumhold.Pawn.BodySize;
-	}
+    public static float GetCumflationFluidCapacity(FluidsCumWithHediff fluidscum)
+    {
+        if (fluidscum == null)
+            return 1f;
+        Hediff cumholdheddif = fluidscum.container;
+        if (MenstruationFluidsReflection.TryGetFluidsCumComp(cumholdheddif, out var fluidInCumhold))
+        {
+            float l1 = MenstruationFluidsReflection.TryGetL1AnalCumCapacityOrDefault(1f);
+            return l1 * fluidInCumhold.Pawn.BodySize;
+        }
+
+        if (cumholdheddif.def is not HediffDef_SexPart sexPart || sexPart.genitalFamily != GenitalFamily.Vagina)
+            return 1f;
+        HediffComp vaginalCumhold = RjwMenstruationCoreReflection.TryGetMenstruationComp(cumholdheddif);
+        if (vaginalCumhold == null)
+            return 1f;
+        if (!RjwMenstruationCoreReflection.TryGetMaxCumCapacityMl(vaginalCumhold, out float maxCap))
+            return 1f;
+        return maxCap * vaginalCumhold.Pawn.BodySize;
+    }
 }
 
-public class FluidsCumWithHediff : FluidsCum
+/// <summary>与 MF 肛门列表项对应的池内视图；<see cref="MfAnalCumEntry"/> 为 MF 侧对象句柄（反射修改体积）。</summary>
+public class FluidsCumWithHediff
 {
-	public Hediff container;
+    public Pawn sourcePawn;
+    public SexFluidDef sexFluid;
+    public float fluidVolume;
+    public Color fluidColor;
+    public Hediff container;
+    public object MfAnalCumEntry;
 }
 
 public static class CreateFluidList
 {
-	public static List<FluidsCumWithHediff> GetSources(Hediff cumflationHediff)
-	{
-		Pawn pawn = cumflationHediff.pawn;
-		var list = new List<FluidsCumWithHediff>();
-		List<Hediff> cumholder;
-		if (cumflationHediff.def == global::MilkCum.Fluids.Cum.MenstruationFluidsCompat.MenstruationCumflationAnal)
-			cumholder = Genital_Helper.get_PartsHediffList(pawn, Genital_Helper.get_anusBPR(pawn));
-		else
-			cumholder = Genital_Helper.get_PartsHediffList(pawn, Genital_Helper.get_genitalsBPR(pawn));
+    public static List<FluidsCumWithHediff> GetSources(Hediff cumflationHediff)
+    {
+        Pawn pawn = cumflationHediff.pawn;
+        var list = new List<FluidsCumWithHediff>();
+        List<Hediff> cumholder;
+        if (cumflationHediff.def == global::MilkCum.Fluids.Cum.MenstruationFluidsCompat.MenstruationCumflationAnal)
+            cumholder = Genital_Helper.get_PartsHediffList(pawn, Genital_Helper.get_anusBPR(pawn));
+        else
+            cumholder = Genital_Helper.get_PartsHediffList(pawn, Genital_Helper.get_genitalsBPR(pawn));
 
-		foreach (Hediff cumholdheddif in cumholder)
-		{
-			HediffComp_FluidsCumComp fluidInCumhold = cumholdheddif.TryGetComp<HediffComp_FluidsCumComp>();
-			if (fluidInCumhold == null)
-			{
-				if (cumholdheddif.def is not HediffDef_SexPart sexPart || sexPart.genitalFamily != GenitalFamily.Vagina)
-					continue;
-				HediffComp_Menstruation vaginalCumhold = cumholdheddif.TryGetComp<HediffComp_Menstruation>();
-				var field = AccessTools.Field(typeof(HediffComp_Menstruation), "cums");
-				var cumList = (List<RwMenstruationCum>)field.GetValue(vaginalCumhold);
-				foreach (RwMenstruationCum element in cumList)
-				{
-					if (element.CumThing == null && element.FilthDef == null)
-						continue;
-					List<SexFluidDef> allFluids = DefDatabase<SexFluidDef>.AllDefsListForReading;
-					SexFluidDef correctSexFluid = null;
-					foreach (SexFluidDef fluid in allFluids)
-					{
-						if ((fluid.consumable == element.CumThing?.def && fluid.consumable != null)
-						    || (fluid.filth == element.FilthDef && fluid.filth != null))
-						{
-							correctSexFluid = fluid;
-							break;
-						}
-					}
+        foreach (Hediff cumholdheddif in cumholder)
+        {
+            if (MenstruationFluidsReflection.TryGetFluidsCumComp(cumholdheddif, out var fluidInCumhold))
+            {
+                foreach (object c in MenstruationFluidsReflection.EnumerateAnalCumEntries(fluidInCumhold))
+                {
+                    MenstruationFluidsReflection.ReadFluidsCumEntry(c, out var sp, out var sf, out var vol, out var col);
+                    if (vol <= 0f) continue;
+                    list.Add(new FluidsCumWithHediff
+                    {
+                        sourcePawn = sp,
+                        sexFluid = sf ?? DefOfs.Cum,
+                        fluidVolume = vol,
+                        fluidColor = col,
+                        container = cumholdheddif,
+                        MfAnalCumEntry = c
+                    });
+                }
+            }
+            else
+            {
+                if (cumholdheddif.def is not HediffDef_SexPart sexPart || sexPart.genitalFamily != GenitalFamily.Vagina)
+                    continue;
+                HediffComp vaginalCumhold = RjwMenstruationCoreReflection.TryGetMenstruationComp(cumholdheddif);
+                if (vaginalCumhold == null) continue;
+                foreach (object element in MenstruationFluidsReflection.EnumerateVaginalCumEntries(vaginalCumhold))
+                {
+                    Thing cumThing = RjwMenstruationCoreReflection.GetCumThing(element);
+                    ThingDef filthDef = RjwMenstruationCoreReflection.GetCumFilthDef(element);
+                    if (cumThing == null && filthDef == null)
+                        continue;
+                    List<SexFluidDef> allFluids = DefDatabase<SexFluidDef>.AllDefsListForReading;
+                    SexFluidDef correctSexFluid = null;
+                    foreach (SexFluidDef fluid in allFluids)
+                    {
+                        if ((fluid.consumable == cumThing?.def && fluid.consumable != null)
+                            || (fluid.filth == filthDef && fluid.filth != null))
+                        {
+                            correctSexFluid = fluid;
+                            break;
+                        }
+                    }
 
-					list.Add(new FluidsCumWithHediff
-					{
-						sourcePawn = element.pawn,
-						sexFluid = correctSexFluid,
-						fluidVolume = element.Volume,
-						fluidColor = new Color(1f, 1f, 1f),
-						container = cumholdheddif
-					});
-				}
-			}
-			else
-			{
-				list.AddRange(
-					fluidInCumhold.cumListAnal.Select(c => new FluidsCumWithHediff
-					{
-						sourcePawn = c.sourcePawn,
-						sexFluid = c.sexFluid,
-						fluidVolume = c.fluidVolume,
-						fluidColor = c.fluidColor,
-						container = cumholdheddif
-					}));
-			}
-		}
+                    list.Add(new FluidsCumWithHediff
+                    {
+                        sourcePawn = RjwMenstruationCoreReflection.GetCumPawn(element),
+                        sexFluid = correctSexFluid ?? DefOfs.Cum,
+                        fluidVolume = RjwMenstruationCoreReflection.GetCumVolume(element),
+                        fluidColor = new Color(1f, 1f, 1f),
+                        container = cumholdheddif,
+                        MfAnalCumEntry = null
+                    });
+                }
+            }
+        }
 
-		if (list.Count == 0)
-		{
-			list.Add(new FluidsCumWithHediff
-			{
-				sourcePawn = pawn,
-				sexFluid = DefDatabase<SexFluidDef>.GetNamed("Cum"),
-				fluidVolume = 10f,
-				fluidColor = new Color(1f, 1f, 1f),
-				container = null
-			});
-		}
+        if (list.Count == 0)
+        {
+            list.Add(new FluidsCumWithHediff
+            {
+                sourcePawn = pawn,
+                sexFluid = DefDatabase<SexFluidDef>.GetNamed("Cum"),
+                fluidVolume = 10f,
+                fluidColor = new Color(1f, 1f, 1f),
+                container = null,
+                MfAnalCumEntry = null
+            });
+        }
 
-		return list;
-	}
-}
-
-public static class MenstruationCumExtensions
-{
-	static readonly FieldInfo VolumeField = typeof(RwMenstruationCum).GetField("volume", BindingFlags.Instance | BindingFlags.NonPublic);
-
-	public static void ReduceVolume(this RwMenstruationCum cum, float amount)
-	{
-		if (cum == null || VolumeField == null)
-			return;
-		float currentVolume = (float)VolumeField.GetValue(cum);
-		currentVolume = Math.Max(0f, currentVolume - amount);
-		VolumeField.SetValue(cum, currentVolume);
-	}
-
-	public static void SetVolumeZero(this RwMenstruationCum cum)
-	{
-		if (cum == null || VolumeField == null)
-			return;
-		VolumeField.SetValue(cum, 0f);
-	}
+        return list;
+    }
 }

@@ -384,7 +384,7 @@ public partial class CompEquallyMilkable
         return bestIdx >= 0 ? bestIdx : 0;
     }
 
-    /// <summary>将总池量同步到基类 fullness，供可能读取基类字段的代码使用。</summary>
+    /// <summary>将乳池总量归一化后写入基类 <c>fullness</c>（0..1），供原版 <see cref="CompMilkable"/> 与 RJW Menstruation 奶条等读取；绝对量仍以 <see cref="breastFullness"/> 与 <see cref="Fullness"/> 属性为准。</summary>
     private void SyncBaseFullness()
     {
         float total = 0f;
@@ -392,8 +392,8 @@ public partial class CompEquallyMilkable
         {
             foreach (var v in breastFullness.Values) total += v;
         }
-        float stretchMirrorCap = PoolModelConstants.CapacityStretchCap(Mathf.Max(0.01f, maxFullness));
-        fullness = Mathf.Clamp(total, 0f, stretchMirrorCap);
+        float denom = GetCompMilkableDisplayFullnessDenominator();
+        fullness = Mathf.Clamp01(total / denom);
         lastSyncedBaseFullness = fullness;
     }
 

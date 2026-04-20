@@ -74,7 +74,7 @@ internal partial class MilkCumSettings
 		switch (mainTabIndex)
 		{
 			case (int)MainTabIndex.Lactation:
-				breastfeedSettings ??= new Widget_BreastfeedSettings(humanlikeBreastfeed, animalBreastfeed, mechanoidBreastfeed);
+				breastfeedSettings ??= new Widget_BreastfeedSettings();
 				if (subTabIndex == 0)
 					breastfeedSettings.DrawBreastfeedSystemFull(contentRect);
 				else
@@ -142,7 +142,8 @@ internal partial class MilkCumSettings
 					new("EM.SubTab.OverflowPollution".Translate(), () => subTabIndex = 3, subTabIndex == 3),
 					new("EM.SubTab.BalanceRealism".Translate(), () => subTabIndex = 4, subTabIndex == 4),
 					new("EM.SubTab.BalanceAdvancedModel".Translate(), () => subTabIndex = 5, subTabIndex == 5),
-					new("EM.SubTab.BalanceColonistExtras".Translate(), () => subTabIndex = 6, subTabIndex == 6)
+					new("EM.SubTab.BalanceColonistExtras".Translate(), () => subTabIndex = 6, subTabIndex == 6),
+					new("EM.SubTab.CattleConditioning".Translate(), () => subTabIndex = 7, subTabIndex == 7)
 				};
 			case (int)MainTabIndex.Semen:
 				return new List<TabRecord>

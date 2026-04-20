@@ -8,19 +8,9 @@ namespace MilkCum.UI;
 
 public class Widget_BreastfeedSettings
 {
-	private readonly HumanlikeBreastfeed humanlikeBreastfeed;
-	private readonly AnimalBreastfeed animalBreastfeed;
-	private readonly MechanoidBreastfeed mechanoidBreastfeed;
 	private Vector2 _scrollBreastfeedSystem = Vector2.zero;
 	private const float BreastfeedScrollBottomPad = 32f;
 	private float _bfSystemScrollExtra;
-
-	public Widget_BreastfeedSettings(HumanlikeBreastfeed humanlikeBreastfeed, AnimalBreastfeed animalBreastfeed, MechanoidBreastfeed mechanoidBreastfeed)
-	{
-		this.humanlikeBreastfeed = humanlikeBreastfeed;
-		this.animalBreastfeed = animalBreastfeed;
-		this.mechanoidBreastfeed = mechanoidBreastfeed;
-	}
 
 	/// <summary>主/子 Tab 结构下：仅绘制总览（营养→能量、回缩吸收）。</summary>
 	public void DrawOverview(Rect inRect)
@@ -59,6 +49,7 @@ public class Widget_BreastfeedSettings
 	/// <summary>专业级「哺乳系统」一页：总览说明 + 营养→能量/回缩 + 人形/动物/机械三类设置（可滚动）。</summary>
 	public void DrawBreastfeedSystemFull(Rect inRect)
 	{
+		MilkCumSettings.EnsureBreastfeedSettingsObjects();
 		inRect = inRect.ContractedBy(UNIT_SIZE / 2);
 		float viewH = inRect.height;
 		Rect scrollViewRect = new Rect(inRect.x, inRect.y, inRect.width, viewH);
@@ -101,19 +92,19 @@ public class Widget_BreastfeedSettings
 		Widgets.Label(new Rect(0f, y, contentWidth, UNIT_SIZE), Lang.Colonist.CapitalizeFirst());
 		GUI.color = Color.white;
 		y += UNIT_SIZE;
-		SetupHumanlike(contentRect, ref y, humanlikeBreastfeed);
+		SetupHumanlike(contentRect, ref y, MilkCumSettings.humanlikeBreastfeed);
 		y += UNIT_SIZE * 2;
 		GUI.color = Color.gray;
 		Widgets.Label(new Rect(0f, y, contentWidth, UNIT_SIZE), Lang.Animal.CapitalizeFirst());
 		GUI.color = Color.white;
 		y += UNIT_SIZE;
-		SetupAnimal(contentRect, ref y, animalBreastfeed);
+		SetupAnimal(contentRect, ref y, MilkCumSettings.animalBreastfeed);
 		y += UNIT_SIZE * 2;
 		GUI.color = Color.gray;
 		Widgets.Label(new Rect(0f, y, contentWidth, UNIT_SIZE), Lang.Mechanoid.CapitalizeFirst());
 		GUI.color = Color.white;
 		y += UNIT_SIZE;
-		SetupMechanoid(contentRect, ref y, mechanoidBreastfeed);
+		SetupMechanoid(contentRect, ref y, MilkCumSettings.mechanoidBreastfeed);
 		return y;
 	}
 

@@ -8,7 +8,7 @@
     <li>1.6</li>
   </supportedVersions>
 
-  <!-- 前置依赖：缺一不可，未安装则无法启用本 mod -->
+  <!-- 硬前置仅保留 Harmony / Biotech / RJW。月经周期与 MF 不在此列：官方 rjw.menstruation 的 About 含 loadAfter TianTian.MilkCum（须在 MilkCum 之后加载），若此处再 modDependencies+loadAfter 指向月经 mod，会与上述规则形成排序环并导致启动排序崩溃。 -->
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>
@@ -25,26 +25,14 @@
       <displayName>RimJobWorld（RJW）</displayName>
       <downloadUrl>https://gitgud.io/Ed86/rjw</downloadUrl>
     </li>
-    <li>
-      <packageId>rjw.menstruation</packageId>
-      <displayName>RJW Menstruation Cycle</displayName>
-      <downloadUrl>https://gitgud.io/lutepickle/rjw_menstruation</downloadUrl>
-    </li>
-    <li>
-      <packageId>eltoro.rjw.menstruation.fluids</packageId>
-      <displayName>RJW Menstruation - Fluids</displayName>
-      <downloadUrl>https://gitgud.io/ElToro/rjw-menstruation-fluids</downloadUrl>
-    </li>
   </modDependencies>
 
-  <!-- 加载顺序：本 mod 在这些 mod 之后加载（可选 mod 也会参与排序） -->
+  <!-- 勿在此加入 rjw.menstruation / eltoro：与月经 mod「loadAfter MilkCum」冲突。精液-MF 联动需另装月经周期 + Menstruation Fluids，并把本 mod 排在它们之上（满足月经 mod 顺序）。 -->
   <loadAfter>
     <li>Ludeon.RimWorld.Core</li>
     <li>brrainz.harmony</li>
     <li>Ludeon.RimWorld.Biotech</li>
     <li>rim.job.world</li>
-    <li>rjw.menstruation</li>
-    <li>eltoro.rjw.menstruation.fluids</li>
     <li>oskarpotocki.vanillafactionsexpanded.core</li>
     <li>c0ffee.rimworld.animations</li>
     <li>TeheeItsMe525.RJWGenderOrgansMod</li>
@@ -65,15 +53,17 @@
     <li>parciwal.cumpliationlite</li>
     <li>vegapnk.cumpilation</li>
     <li>bipassed.milkingmachine</li>
+    <li>Doop.HumanCattle</li>
   </incompatibleWith>
 
   <description>
 泌乳与精液系统。牛奶和精液合二为一的模组。
+  - 可选第二系统「畜化调教」：设置 → 泌乳 →「畜化调教」子页总闸；含 MC 药品/牛铃/手术（与 Steam 上 Human Cattle 模组勿同开，见 incompatibleWith）。安装 Ideology DLC 时另加载「挤奶观感 / 泌乳社会接受度」、Meme「前人类畜」、祝福池仪式与畜群专员、以及「饮用人奶 / 供给人乳（哺乳）/ 哺乳安抚 / 哺乳乳源（仅限人类或不限）」戒律与人奶、哺乳安抚两条 Ideology 需求条（戒律通过 ShouldHaveNeed 控制是否出现；进食与哺喂完成时拉满对应条；崇尚哺乳安抚且完成人乳哺喂时另记安抚专用历史事件）等（Mods/Ideology），与乳池手挤/机挤历史事件 MC_HandMilkedHistory、MC_MachineMilkedHistory 联动；哺乳仍仅走本 mod EM 线。
   - 牛奶：泌乳、泵送、可食用者（允许的消费者）。
   - 精液：精液膨胀、放气（桶/泵）、手术；生产者/消费者规则相同。
   - 药物：进入泌乳期使用 EM_Prolactin 或 EM_Lucilactin；泌乳期增加产奶量使用催乳剂（Cumpilation_Galactogogues）。
   - RJW 流体力学、群交、填充、生物雕塑循环、Slug（Biotech）、非精液处理器（Samenstein/Spermatuch）。
-  - 硬前置：RJW Menstruation Cycle（rjw.menstruation）与 RJW Menstruation - Fluids（eltoro）。充盈由 MF 负责；桶泄/脏泄/手术等与 MF 内部精液列表联动，编译需能在 Directory.Build.props 配置路径下找到 RJW_Menstruation 与 RJW_Menstruation_Fluids 程序集。
+  - 推荐（精液与 MF 联动）：RJW Menstruation Cycle（rjw.menstruation）与 RJW Menstruation - Fluids（eltoro.rjw.menstruation.fluids）。因月经 mod 声明 loadAfter TianTian.MilkCum，列表中请把本 mod 放在月经周期与 MF 之上。编译工程仍可在 Directory.Build.props 中引用 RJW_Menstruation / RJW_Menstruation_Fluids 程序集。
   - 可选：RJW Balls &amp; Ovaries（TeheeItsMe525.RJWGenderOrgansMod）— 检测到后默认开启性腺与虚拟精池/泌乳进水的数值联动，可在「联动 → RJW」中分项关闭。
   </description>
 </ModMetaData>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <!-- 对齐 HC BreastfeedFromAnimal：跨物种哺乳事件见 McHumanMilkNursingHistory；戒律绑定 MC_HistoryConsumedHumanMilk_NonHumanNursing / MC_HistoryProvidedHumanMilk_Animal。 -->
+
+    <IssueDef>
+        <defName>MC_Issue_NursingMilkSource</defName>
+        <label>MC nursing milk source</label>
+        <iconPath>UI/Issues/DrugUse</iconPath>
+    </IssueDef>
+
+    <ThoughtDef>
+        <defName>MC_NursedFromNonHuman_Disapproved</defName>
+        <durationDays>3</durationDays>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stackLimit>2</stackLimit>
+        <stages>
+            <li>
+                <label>nursed from non-human</label>
+                <description>I needed milk, but that wasn't how I wanted to get it.</description>
+                <baseMoodEffect>-5</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MC_ProvidedHumanMilkToAnimal_Disapproved</defName>
+        <durationDays>3</durationDays>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stackLimit>2</stackLimit>
+        <stages>
+            <li>
+                <label>let animal nurse my milk</label>
+                <description>That should have stayed between people.</description>
+                <baseMoodEffect>-5</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+
+    <PreceptDef>
+        <defName>MC_NursingMilkSource_HumansOnly</defName>
+        <issue>MC_Issue_NursingMilkSource</issue>
+        <label>humans only</label>
+        <description>When nursing for comfort or nutrition, we only suckle from fellow humans; letting animals nurse human milk is shameful in our culture.</description>
+        <impact>Low</impact>
+        <displayOrderInIssue>30</displayOrderInIssue>
+        <exclusionTags>
+            <li>MC_NursingMilkSourceHumansOnly</li>
+            <li>MC_NursingMilkSourceChoice</li>
+        </exclusionTags>
+        <comps>
+            <li Class="PreceptComp_SelfTookMemoryThought">
+                <eventDef>MC_HistoryConsumedHumanMilk_NonHumanNursing</eventDef>
+                <thought>MC_NursedFromNonHuman_Disapproved</thought>
+            </li>
+            <li Class="PreceptComp_SelfTookMemoryThought">
+                <eventDef>MC_HistoryProvidedHumanMilk_Animal</eventDef>
+                <thought>MC_ProvidedHumanMilkToAnimal_Disapproved</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+    <PreceptDef>
+        <defName>MC_NursingMilkSource_Any</defName>
+        <issue>MC_Issue_NursingMilkSource</issue>
+        <label>any source</label>
+        <description>We do not hold taboos about who may nurse whom across species.</description>
+        <impact>Low</impact>
+        <displayOrderInIssue>10</displayOrderInIssue>
+        <exclusionTags>
+            <li>MC_NursingMilkSourceChoice</li>
+        </exclusionTags>
+    </PreceptDef>
+</Defs>

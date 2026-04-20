@@ -13,14 +13,8 @@
       <HintPath>$(RJWPath)</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="RJW_Menstruation">
-      <HintPath>$(RJWMenstruationPath)</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="RJW_Menstruation_Fluids">
-      <HintPath>$(RJWMenstruationFluidsPath)</HintPath>
-      <Private>False</Private>
-    </Reference>
+    <!-- RJW_Menstruation：仅运行时反射（RjwMenstruationCoreReflection / MenstruationFluidsReflection），不编译引用；官方 rjw.menstruation 声明 loadAfter TianTian.MilkCum，编译期 typeref 会导致 Assembly.GetTypes 失败 -->
+    <!-- RJW_Menstruation_Fluids：同上，仅运行时反射 -->
     <!-- Vanilla Expanded Framework，奶管道联动；仅当 PipeSystemPath 存在时引用 -->
     <Reference Include="PipeSystem" Condition="Exists('$(PipeSystemPath)')">
       <HintPath>$(PipeSystemPath)</HintPath>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>MC_DecattleStabilize</defName>
+    <label>MC stabilize cattle conditioning</label>
+    <description>Use glitterworld medicine to clamp MC cattle conditioning severity to a lower plateau (0.3). Does not remove the hediff.</description>
+    <workerClass>MilkCum.CattleConditioning.RecipeWorker_MC_DecattleStabilize</workerClass>
+    <jobString>Stabilizing cattle conditioning.</jobString>
+    <workAmount>2000</workAmount>
+    <hideBodyPartNames>true</hideBodyPartNames>
+    <isViolation>false</isViolation>
+    <targetsBodyPart>false</targetsBodyPart>
+    <skillRequirements>
+      <Medicine>5</Medicine>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>MedicineUltratech</li>
+          </thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>Medicine</li>
+      </categories>
+    </fixedIngredientFilter>
+  </RecipeDef>
+</Defs>

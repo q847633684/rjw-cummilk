@@ -46,6 +46,30 @@
     <EM.RjwBreastSizeSectionHint>Dual-pool data source:</EM.RjwBreastSizeSectionHint>
     <EM.RjwBreastPoolAutoLinked>RJW detected: breast pool capacity and flow are linked to RJW breasts automatically.</EM.RjwBreastPoolAutoLinked>
     <EM.RjwIntegrationFeaturesAutoOn>RJW detected: nursing/lust, sex-need bonus, post-nursing sex satisfaction, lactating sex thought, and post-sex pool boost (when Δs &gt; 0) are enabled automatically.</EM.RjwIntegrationFeaturesAutoOn>
+    <EM.OptionalMod_RJWMenstruation>RJW Menstruation Cycle</EM.OptionalMod_RJWMenstruation>
+    <EM.UISection.RjwExtendedCouplings>Extended RJW physiology coupling</EM.UISection.RjwExtendedCouplings>
+    <EM.UISection.RjwExtendedCouplingsDesc>Pregnancy severity, optional menstrual hediff heuristics, gene defName keywords, breast part HP, optional prolactin-like hediff list, post-birth inflow burst, high-pool thought. Inflow multiplier stacks after circadian/metabolism/Ballz.</EM.UISection.RjwExtendedCouplingsDesc>
+    <EM.RjwCouplingInflowMaster>Enable extended lactation inflow coupling</EM.RjwCouplingInflowMaster>
+    <EM.RjwCouplingInflowMasterDesc>Master switch for the block below. Sex-need / post-sex Δs use their own toggles above.</EM.RjwCouplingInflowMasterDesc>
+    <EM.RjwCouplingInflowMasterOffHint>Extended inflow coupling off: pregnancy / cycle / genes / injury factors are not applied.</EM.RjwCouplingInflowMasterOffHint>
+    <EM.RjwCouplingPregnancyInflow>Scale inflow by RJW pregnancy severity</EM.RjwCouplingPregnancyInflow>
+    <EM.RjwCouplingPregnancyExtent>Max deviation from 1×: {0}</EM.RjwCouplingPregnancyExtent>
+    <EM.RjwCouplingMenstruationInflow>Menstrual-cycle hediff inflow tweak (heuristic)</EM.RjwCouplingMenstruationInflow>
+    <EM.RjwCouplingMenstruationInflowDesc>Only when RJW Menstruation (rjw.menstruation) is loaded. Uses hediff defName/package hints; disable if another cycle mod conflicts.</EM.RjwCouplingMenstruationInflowDesc>
+    <EM.RjwCouplingMenstruationExtent>Cycle band strength: {0}</EM.RjwCouplingMenstruationExtent>
+    <EM.RjwCouplingGeneMilkInflow>Boost inflow from milk/lactation/breast gene defNames</EM.RjwCouplingGeneMilkInflow>
+    <EM.RjwCouplingGeneMilkPerGene>Per matching gene: {0} (stack cap 5)</EM.RjwCouplingGeneMilkPerGene>
+    <EM.RjwCouplingBreastDamageInflow>Reduce inflow when RJW breast parts are injured</EM.RjwCouplingBreastDamageInflow>
+    <EM.RjwCouplingBreastDamageMinMult>Minimum multiplier at heavy injury: {0}</EM.RjwCouplingBreastDamageMinMult>
+    <EM.RjwCouplingHediffFlowBoost>Extra inflow from listed HediffDef names</EM.RjwCouplingHediffFlowBoost>
+    <EM.RjwCouplingHediffFlowBoostDesc>Comma/semicolon-separated defName list; each match adds a stack (max 3).</EM.RjwCouplingHediffFlowBoostDesc>
+    <EM.RjwCouplingHediffNamesDesc>Example: MyMod_ProlactinHigh,AnotherDrugHediff</EM.RjwCouplingHediffNamesDesc>
+    <EM.RjwCouplingHediffBoostPer>Per matching hediff: {0}</EM.RjwCouplingHediffBoostPer>
+    <EM.RjwPostBirthInflowBurst>Post-birth inflow event burst</EM.RjwPostBirthInflowBurst>
+    <EM.RjwPostBirthInflowBurstDesc>After birth (vanilla or RJW pregnancy), trigger the same short high-frequency inflow window as orgasm burst.</EM.RjwPostBirthInflowBurstDesc>
+    <EM.RjwCouplingHighPoolThought>High-pool thought (EM_MilkPoolFull)</EM.RjwCouplingHighPoolThought>
+    <EM.RjwCouplingHighPoolThreshold>Trigger when pool / stretch ≥ {0}</EM.RjwCouplingHighPoolThreshold>
+    <EM.RjwCouplingHighPoolIntervalDays>Minimum days between thoughts: {0}</EM.RjwCouplingHighPoolIntervalDays>
     <EM.DbhMastitisHygieneAuto>DBH detected: mastitis/clog hygiene risk uses the Hygiene need when available.</EM.DbhMastitisHygieneAuto>
     <!-- 设置页二级分组标题（数值平衡 / 健康 / 权限 / 联动） -->
     <EM.UISection.BalanceBreastPoolPage>Breast &amp; pool (balance)</EM.UISection.BalanceBreastPoolPage>
@@ -96,6 +120,7 @@
     <EM.BridgeExternalLactatingCharge>Absorb external Lactating Hediff Charge</EM.BridgeExternalLactatingCharge>
     <EM.BridgeExternalLactatingChargeDesc>When another mod only changes <c>HediffComp_Lactating.Charge</c>, the hediff tick would normally overwrite it from the pool. With this on, a stable pool + mismatched Charge is preserved until the milk comp (60 ticks) maps Charge back into the keyed pool with the same side effects as the fullness bridge. Turn off if you see double application.</EM.BridgeExternalLactatingChargeDesc>
     <EM.LogExternalFullnessBridge>Log external pool mirrors (fullness / Charge, DevMode)</EM.LogExternalFullnessBridge>
+    <EM.LogRjwCouplingFallback>Log RJW coupling heuristic fallbacks (DevMode, throttled per pawn/day)</EM.LogRjwCouplingFallback>
     <EM.SubTab.GenesAndAdvanced>Genes &amp; advanced</EM.SubTab.GenesAndAdvanced>
     <!-- 专业级子 Tab -->
     <EM.SubTab.BreastfeedSystem>Breastfeed system</EM.SubTab.BreastfeedSystem>
@@ -110,6 +135,17 @@
     <EM.SubTab.BalanceColonistExtras>Colonist bonuses</EM.SubTab.BalanceColonistExtras>
     <EM.SubTab.RJWIntegration>RJW</EM.SubTab.RJWIntegration>
     <EM.SubTab.NutritionSystem>Nutrition</EM.SubTab.NutritionSystem>
+    <EM.SubTab.CattleConditioning>Cattle conditioning</EM.SubTab.CattleConditioning>
+    <EM.Cattle.SectionTitle>Optional cattle conditioning</EM.Cattle.SectionTitle>
+    <EM.Cattle.SectionDesc>Second gameplay layer inspired by “human cattle” style mods: separate Hediffs, drugs, collar, and surgery. Does not replace MilkCum lactation pools; do not run alongside Human Cattle (Doop.HumanCattle).</EM.Cattle.SectionDesc>
+    <EM.Cattle.SystemEnabled>Enable cattle conditioning system</EM.Cattle.SystemEnabled>
+    <EM.Cattle.ContentHint>Content: MC cattle conditioning Hediff, MC milk lily &amp; MC lacton, MC cow bell (freezes decay), surgery MC stabilize cattle conditioning, and small conditioning gain when pool milk is drained by milking.</EM.Cattle.ContentHint>
+    <EM.Cattle.LiteMode>HC-style lite mode (earlier cattle stage cap for non-drug increases)</EM.Cattle.LiteMode>
+    <EM.Cattle.HandMilkHcStyle>HC-style hand milking job for humanlikes (pool drain + MC social; uses wait then burst drain)</EM.Cattle.HandMilkHcStyle>
+    <EM.Cattle.HandMilkDurationFactor>Hand milk wait length factor: {0} (× ~2500 ticks)</EM.Cattle.HandMilkDurationFactor>
+    <EM.Cattle.MachineMilkSocial>Machine milking social (human on milking spot): interaction + history after pool drain</EM.Cattle.MachineMilkSocial>
+    <MC.DecattleStabilizeSelf>{0}'s cattle conditioning was stabilized.</MC.DecattleStabilizeSelf>
+    <MC.DecattleStabilizeOther>{0} stabilized {1}'s cattle conditioning.</MC.DecattleStabilizeOther>
     <EM.SectionDesc_NutritionIntegration>Food ↔ milk pool: mechanoid nutrition→energy factor; lactation extra hunger; reabsorb on shrink. Same logic as in Core → Breastfeed.</EM.SectionDesc_NutritionIntegration>
     <EM.BreastfeedOverviewDesc>Who can feed whom is set below by humanlike / animal / mechanoid. Single feeding duration and mechanoid nutrition→energy here.</EM.BreastfeedOverviewDesc>
     <EM.LactationExtraNutritionFactor>Lactation extra hunger: {0} (0=off, 150=1:1, 300=double)</EM.LactationExtraNutritionFactor>
@@ -262,6 +298,13 @@
     <EM.LactationLevelCapDurationMultiplier>Cap overflow → duration multiplier: {0}</EM.LactationLevelCapDurationMultiplier>
     <EM.LactationLevelCapDurationMultiplierDesc>When L is capped, the overflow is converted to Severity (duration) times this factor. &gt;1 = longer duration to compensate for no flow increase. Default 1.5.</EM.LactationLevelCapDurationMultiplierDesc>
     <EM.DevModeLactationPanel>Lactation status (DevMode, selected pawn)</EM.DevModeLactationPanel>
+    <EM.DevRjwCouplingInflowTitle>RJW extended lactation inflow (debug)</EM.DevRjwCouplingInflowTitle>
+    <EM.DevRjwCouplingInflowNoRjw>RJW (rim.job.world) not detected.</EM.DevRjwCouplingInflowNoRjw>
+    <EM.BoolYes>Yes</EM.BoolYes>
+    <EM.BoolNo>No</EM.BoolNo>
+    <EM.DevRjwCouplingInflowLiveBody>RJW: {0}, coupling master: {1}, effective multiplier in-game now: {2}\npreg={3} men={4} gene={5} breast={6} hediff={7}\nproduct={8}, clamped (if master on): {9}</EM.DevRjwCouplingInflowLiveBody>
+    <EM.DevRjwCouplingInflowTickSnapshot>Last inflow tick snapshot: age {0} ticks, clamped {1}</EM.DevRjwCouplingInflowTickSnapshot>
+    <EM.DevRjwCouplingInflowNoTickSnapshot>No tick snapshot yet (master off or no inflow step this session for this pawn).</EM.DevRjwCouplingInflowNoTickSnapshot>
     <EM.DevModeBreastPoolTopology>Breast pool topology (debug)</EM.DevModeBreastPoolTopology>
     <EM.DevModeBreastPoolTopologyDisabled>Breast pool topology from RJW is only available when RJW (rim.job.world) is in the mod list.</EM.DevModeBreastPoolTopologyDisabled>
     <EM.DevModeBreastPoolTopologyNoEntries>No pool entries (no lactatable breast hediffs or body).</EM.DevModeBreastPoolTopologyNoEntries>
@@ -416,4 +459,12 @@
     <EM.Realism.CircadianAmplitude>Circadian amplitude: {0}</EM.Realism.CircadianAmplitude>
     <EM.MilkPoolFull>milk pool is full.</EM.MilkPoolFull>
     <EM.SettingsLoadError>failed to load settings, using defaults.</EM.SettingsLoadError>
+    <MC.RitualRole.NotColonist>Must be a player colony pawn.</MC.RitualRole.NotColonist>
+    <MC.RitualRole.NotExCattle>Not an ex-human cattle (high lactation pool, conditioning below accepting stage).</MC.RitualRole.NotExCattle>
+    <MC.RitualRole.AlreadyBlessed>Already has the MC cattle blessing.</MC.RitualRole.AlreadyBlessed>
+    <MC.RitualRole.NotMaxLactation>Lactation pool is not high enough for this rite.</MC.RitualRole.NotMaxLactation>
+    <MC.RitualRole.NotHighCattleConditioning>MC cattle conditioning is not high enough (need accepting stage or higher).</MC.RitualRole.NotHighCattleConditioning>
+    <MC.RitualRole.NotCattleSpecialist>Must hold the MC cattle specialist role.</MC.RitualRole.NotCattleSpecialist>
+    <MC.RitualRole.NoIdeo>Must have an ideoligion.</MC.RitualRole.NoIdeo>
+    <MC.RoleRequirement.MaxLactationPool>Requires very high breast milk pool (lactation).</MC.RoleRequirement.MaxLactationPool>
 </LanguageData>

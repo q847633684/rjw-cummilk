@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <MC_AdultNursingSocial_Positive.label>welcomed</MC_AdultNursingSocial_Positive.label>
+    <MC_AdultNursingSocial_Positive.description>Letting adults nurse for comfort or nutrition is socially acceptable in our culture.</MC_AdultNursingSocial_Positive.description>
+    <MC_AdultNursingSocial_Negative.label>shunned</MC_AdultNursingSocial_Negative.label>
+    <MC_AdultNursingSocial_Negative.description>Adult nursing is shameful or private; we do not celebrate it as public culture.</MC_AdultNursingSocial_Negative.description>
+</LanguageData>

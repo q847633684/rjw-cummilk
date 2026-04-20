@@ -12,11 +12,9 @@ using Verse;
 
 namespace MilkCum.Fluids.Cum.Reactions
 {
-    [HarmonyPatch(typeof(SexUtility), nameof(SexUtility.TransferFluids))]
-    [HarmonyPriority(Priority.First)]
-    public static class Patch_TransferFluid_UpdateRecordAndGiveThoughts
+    public static class TransferFluidsReactionHandler
     {
-        public static void Postfix(SexProps props) {
+        public static void TryHandle(SexProps props) {
             if (props == null || props.pawn == null || props.partner == null || props.partner.IsAnimal() || props.partner.IsColonyMech) return;
             Pawn pawn = props.pawn;
             Pawn partner = props.partner;

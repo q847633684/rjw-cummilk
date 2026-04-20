@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  <MC_DecattleStabilize.label>稳定畜化程度</MC_DecattleStabilize.label>
+  <MC_DecattleStabilize.description>使用超凡药物将 MC 畜化严重度上限钳制到较低平台（0.3），不直接移除该症。</MC_DecattleStabilize.description>
+  <MC_DecattleStabilize.jobString>正在稳定畜化程度。</MC_DecattleStabilize.jobString>
+</LanguageData>

@@ -9,24 +9,14 @@ using System.Threading.Tasks;
 
 namespace MilkCum.Fluids.Cum.Bukkake
 {
-    [HarmonyPatch(typeof(SexUtility), nameof(SexUtility.TransferFluids))]
-    public static class Patch_TransferFluids_ApplyBukkake
+    public static class TransferFluidsBukkakeHandler
     {
-        public static void Postfix(SexProps props)
+        public static void TryHandle(SexProps props)
         {
-            if (Settings.EnableBukkake)
-            {
-                if (!props.isReceiver && !props.isRevese)
-                {
-                    // Case A: The pawn fucks the partner, and shoots.
-                    BukkakeUtility.CalculateAndApplyCum(props.pawn, props.partner, props);
-                }
-                if (props.isReceiver && props.isRevese)
-                {
-                    // Case B: The pawn reverse-fucks the partner, and the partner shoots.
-                    BukkakeUtility.CalculateAndApplyCum(props.pawn, props.partner, props);
-                }
-            }
+            if (!Settings.EnableBukkake || props == null) return;
+            // Case A: pawn fucks partner and shoots; Case B: reverse-fuck and partner shoots.
+            if ((!props.isReceiver && !props.isRevese) || (props.isReceiver && props.isRevese))
+                BukkakeUtility.CalculateAndApplyCum(props.pawn, props.partner, props);
         }
     }
 }

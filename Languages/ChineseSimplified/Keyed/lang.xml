@@ -45,6 +45,30 @@
     <EM.RjwBreastSizeSectionHint>双池数据来源：</EM.RjwBreastSizeSectionHint>
     <EM.RjwBreastPoolAutoLinked>已检测到 RJW：乳房乳池容量与流速已自动与 RJW 胸形联动。</EM.RjwBreastPoolAutoLinked>
     <EM.RjwIntegrationFeaturesAutoOn>已检测到 RJW：哺乳/性需求相关联动（含房事记忆、房事奶劲在 Δs&gt;0 时）已自动开启。</EM.RjwIntegrationFeaturesAutoOn>
+    <EM.OptionalMod_RJWMenstruation>RJW 月经周期</EM.OptionalMod_RJWMenstruation>
+    <EM.UISection.RjwExtendedCouplings>RJW 扩展生理耦合</EM.UISection.RjwExtendedCouplings>
+    <EM.UISection.RjwExtendedCouplingsDesc>妊娠严重度、可选月经类 Hediff 启发式、基因 defName 关键词、乳房部位血量、可选催乳类 Hediff 白名单、分娩后进水突发、极高池心情。进水乘数叠在昼夜/代谢/Ballz 之后。</EM.UISection.RjwExtendedCouplingsDesc>
+    <EM.RjwCouplingInflowMaster>启用扩展泌乳进水耦合</EM.RjwCouplingInflowMaster>
+    <EM.RjwCouplingInflowMasterDesc>本组总闸。性需求/房事 Δs 仍用上方独立开关。</EM.RjwCouplingInflowMasterDesc>
+    <EM.RjwCouplingInflowMasterOffHint>已关闭扩展进水耦合：妊娠/周期/基因/受伤折损等不会参与乘数。</EM.RjwCouplingInflowMasterOffHint>
+    <EM.RjwCouplingPregnancyInflow>按 RJW 妊娠严重度缩放进水</EM.RjwCouplingPregnancyInflow>
+    <EM.RjwCouplingPregnancyExtent>相对 1× 的最大偏离：{0}</EM.RjwCouplingPregnancyExtent>
+    <EM.RjwCouplingMenstruationInflow>月经周期类 Hediff 进水微调（启发式）</EM.RjwCouplingMenstruationInflow>
+    <EM.RjwCouplingMenstruationInflowDesc>需列表中存在 rjw.menstruation。按 Hediff 包名/defName 猜测；与其它周期 mod 冲突时请关。</EM.RjwCouplingMenstruationInflowDesc>
+    <EM.RjwCouplingMenstruationExtent>周期带强度：{0}</EM.RjwCouplingMenstruationExtent>
+    <EM.RjwCouplingGeneMilkInflow>基因 defName 含奶/泌乳/乳房时加成进水</EM.RjwCouplingGeneMilkInflow>
+    <EM.RjwCouplingGeneMilkPerGene>每个匹配基因：{0}（最多叠 5 个）</EM.RjwCouplingGeneMilkPerGene>
+    <EM.RjwCouplingBreastDamageInflow>RJW 乳房部位受伤时降低进水</EM.RjwCouplingBreastDamageInflow>
+    <EM.RjwCouplingBreastDamageMinMult>重伤时最低乘数：{0}</EM.RjwCouplingBreastDamageMinMult>
+    <EM.RjwCouplingHediffFlowBoost>白名单 Hediff 额外进水</EM.RjwCouplingHediffFlowBoost>
+    <EM.RjwCouplingHediffFlowBoostDesc>逗号/分号分隔的 HediffDef.defName；每种匹配叠一层（最多 3）。</EM.RjwCouplingHediffFlowBoostDesc>
+    <EM.RjwCouplingHediffNamesDesc>例：MyMod_ProlactinHigh,AnotherDrugHediff</EM.RjwCouplingHediffNamesDesc>
+    <EM.RjwCouplingHediffBoostPer>每种匹配 Hediff：{0}</EM.RjwCouplingHediffBoostPer>
+    <EM.RjwPostBirthInflowBurst>分娩后进水事件突发</EM.RjwPostBirthInflowBurst>
+    <EM.RjwPostBirthInflowBurstDesc>原版或 RJW 分娩后，触发与高潮产奶相同的高频进水子步窗口。</EM.RjwPostBirthInflowBurstDesc>
+    <EM.RjwCouplingHighPoolThought>极高乳池心情（EM_MilkPoolFull）</EM.RjwCouplingHighPoolThought>
+    <EM.RjwCouplingHighPoolThreshold>池量/撑大容量 ≥ {0} 时尝试施加</EM.RjwCouplingHighPoolThreshold>
+    <EM.RjwCouplingHighPoolIntervalDays>两次心情最小间隔（日）：{0}</EM.RjwCouplingHighPoolIntervalDays>
     <EM.DbhMastitisHygieneAuto>已检测到 DBH：乳腺炎/堵塞的卫生风险在可用时自动使用卫生（Hygiene）需求。</EM.DbhMastitisHygieneAuto>
     <!-- 设置页二级分组标题 -->
     <EM.UISection.BalanceBreastPoolPage>乳房与乳池（数值平衡）</EM.UISection.BalanceBreastPoolPage>
@@ -95,6 +119,7 @@
     <EM.BridgeExternalLactatingCharge>吸收外部泌乳 Hediff 的 Charge</EM.BridgeExternalLactatingCharge>
     <EM.BridgeExternalLactatingChargeDesc>若他模组只改 <c>HediffComp_Lactating.Charge</c>，原版式每 tick 会把 Charge 强行拉回乳池总量。开启本项后：在乳池总量未变而 Charge 与池不一致时，先保留差异，再由奶 Comp 每 60 tick 把 Charge 当作目标总量写回按 key 乳池（副作用与 fullness 桥接一致）。重复结算时可关。</EM.BridgeExternalLactatingChargeDesc>
     <EM.LogExternalFullnessBridge>记录外部镜像桥接（fullness / Charge，DevMode）</EM.LogExternalFullnessBridge>
+    <EM.LogRjwCouplingFallback>记录 RJW 扩展耦合启发式兜底（DevMode，按小人/类别每日至多一条）</EM.LogRjwCouplingFallback>
     <EM.SubTab.GenesAndAdvanced>基因与高级</EM.SubTab.GenesAndAdvanced>
     <!-- 专业级子 Tab -->
     <EM.SubTab.BreastfeedSystem>哺乳系统</EM.SubTab.BreastfeedSystem>
@@ -109,6 +134,17 @@
     <EM.SubTab.BalanceColonistExtras>殖民者加成</EM.SubTab.BalanceColonistExtras>
     <EM.SubTab.RJWIntegration>RJW 联动</EM.SubTab.RJWIntegration>
     <EM.SubTab.NutritionSystem>营养系统</EM.SubTab.NutritionSystem>
+    <EM.SubTab.CattleConditioning>畜化调教</EM.SubTab.CattleConditioning>
+    <EM.Cattle.SectionTitle>可选畜化调教（第二系统）</EM.Cattle.SectionTitle>
+    <EM.Cattle.SectionDesc>独立于乳池的玩法层：畜化 Hediff、草药与激素药、牛铃（冻结自然消退）、超凡药稳定手术；挤奶排空池时微量推高畜化。与 Human Cattle（Doop.HumanCattle）勿同开。</EM.Cattle.SectionDesc>
+    <EM.Cattle.SystemEnabled>启用畜化调教系统</EM.Cattle.SystemEnabled>
+    <EM.Cattle.ContentHint>说明：关闭总闸后，畜化 Hediff 会在小人 tick 时自动移除；泌乳仍走本 mod 乳池与原版泌乳条。</EM.Cattle.ContentHint>
+    <EM.Cattle.LiteMode>HC 式轻量模式（非药物推畜化/泌乳的上限阶段更早）</EM.Cattle.LiteMode>
+    <EM.Cattle.HandMilkHcStyle>人类手挤走 HC 式流程（乳池结算 + 本 mod 社交/历史；先等待再一次性按流速排空）</EM.Cattle.HandMilkHcStyle>
+    <EM.Cattle.HandMilkDurationFactor>手挤等待时长倍率：{0}（× 约 2500 tick 基准）</EM.Cattle.HandMilkDurationFactor>
+    <EM.Cattle.MachineMilkSocial>机挤社交（人类在挤奶台上）：乳池结算后写入互动与历史事件</EM.Cattle.MachineMilkSocial>
+    <MC.DecattleStabilizeSelf>{0} 的畜化程度已被稳定。</MC.DecattleStabilizeSelf>
+    <MC.DecattleStabilizeOther>{0} 为 {1} 稳定了畜化程度。</MC.DecattleStabilizeOther>
     <EM.SectionDesc_NutritionIntegration>吃进去的东西与乳房里的奶怎么互相拆借：机械族把营养换成电、泌乳让人更容易饿、涨满的奶回缩时能不能填一点肚子。和「核心机制 → 哺乳」里是同一套说法。</EM.SectionDesc_NutritionIntegration>
     <EM.BreastfeedOverviewDesc>谁准喂谁、喂多久，在下方按人形、畜生、机械分开定。这里只管一次叼住多久、机械喝奶怎么换算成能量。</EM.BreastfeedOverviewDesc>
     <EM.LactationExtraNutritionFactor>泌乳额外饥饿：{0}（0=关闭，150=1:1，300=双倍）</EM.LactationExtraNutritionFactor>
@@ -261,6 +297,13 @@
     <EM.LactationLevelCapDurationMultiplier>上限溢出→时间倍数：{0}</EM.LactationLevelCapDurationMultiplier>
     <EM.LactationLevelCapDurationMultiplierDesc>达到上限时，超出部分转为「持续时间」时乘以该倍数。&gt;1 则延长更多天，补偿不提高流速。默认 1.5。</EM.LactationLevelCapDurationMultiplierDesc>
     <EM.DevModeLactationPanel>泌乳状态（开发模式，选中小人）</EM.DevModeLactationPanel>
+    <EM.DevRjwCouplingInflowTitle>RJW 扩展泌乳进水倍率（调试）</EM.DevRjwCouplingInflowTitle>
+    <EM.DevRjwCouplingInflowNoRjw>未检测到 RJW（rim.job.world）。</EM.DevRjwCouplingInflowNoRjw>
+    <EM.BoolYes>是</EM.BoolYes>
+    <EM.BoolNo>否</EM.BoolNo>
+    <EM.DevRjwCouplingInflowLiveBody>RJW：{0}，扩展耦合总闸：{1}，当前实际生效倍率：{2}\npreg={3} men={4} gene={5} breast={6} hediff={7}\n合成={8}，总闸开启时 clamp={9}</EM.DevRjwCouplingInflowLiveBody>
+    <EM.DevRjwCouplingInflowTickSnapshot>上次进水子步缓存：距今 {0} tick，clamp={1}</EM.DevRjwCouplingInflowTickSnapshot>
+    <EM.DevRjwCouplingInflowNoTickSnapshot>尚无进水子步缓存（总闸关闭或本会话未对该小人跑过进水子步）。</EM.DevRjwCouplingInflowNoTickSnapshot>
     <EM.DevModeBreastPoolTopology>乳池拓扑（调试）</EM.DevModeBreastPoolTopology>
     <EM.DevModeBreastPoolTopologyDisabled>仅当 mod 列表中启用 RJW（rim.job.world）时，才显示基于 RJW 的乳池拓扑调试信息。</EM.DevModeBreastPoolTopologyDisabled>
     <EM.DevModeBreastPoolTopologyNoEntries>当前无乳池条目（无可泌乳胸叶或身体部位）。</EM.DevModeBreastPoolTopologyNoEntries>
@@ -414,4 +457,12 @@
     <EM.Realism.CircadianAmplitude>昼夜振幅：{0}</EM.Realism.CircadianAmplitude>
     <EM.MilkPoolFull>奶池已满。</EM.MilkPoolFull>
     <EM.SettingsLoadError>设置加载失败，已使用默认值。</EM.SettingsLoadError>
+    <MC.RitualRole.NotColonist>必须是玩家殖民地的可控成员。</MC.RitualRole.NotColonist>
+    <MC.RitualRole.NotExCattle>不符合「前人类畜」资格（乳池很高且畜化阶段尚未到「接受」以上）。</MC.RitualRole.NotExCattle>
+    <MC.RitualRole.AlreadyBlessed>已有 MC 畜化祝福。</MC.RitualRole.AlreadyBlessed>
+    <MC.RitualRole.NotMaxLactation>泌乳乳池不够高，无法担任该仪式角色。</MC.RitualRole.NotMaxLactation>
+    <MC.RitualRole.NotHighCattleConditioning>MC 畜化阶段不够高（需要「接受」阶段或以上）。</MC.RitualRole.NotHighCattleConditioning>
+    <MC.RitualRole.NotCattleSpecialist>必须担任 MC 畜群专员意识形态职位。</MC.RitualRole.NotCattleSpecialist>
+    <MC.RitualRole.NoIdeo>必须有文化形态。</MC.RitualRole.NoIdeo>
+    <MC.RoleRequirement.MaxLactationPool>需要泌乳乳池极高（接近满池）。</MC.RoleRequirement.MaxLactationPool>
 </LanguageData>
