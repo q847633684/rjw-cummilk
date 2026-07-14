@@ -19,10 +19,10 @@
 | 与游戏本体及RJW的冲突与优化总结 | [docs/与游戏本体及RJW的冲突与优化总结](docs/与游戏本体及RJW的冲突与优化总结.md) | 冲突与优化 |
 | 与游戏机制对齐清单（泌乳与药品） | [docs/与游戏机制对齐清单-泌乳与药品](docs/与游戏机制对齐清单-泌乳与药品.md) | 已用/未用原版机制对照（SeverityPerDay、剩余时间、药品配置），对齐 RJW Humpshroom 建议 |
 | UI 文案前后对照 | [docs/UI文案前后对照](docs/UI文案前后对照.md) | 术语统一、健康页悬停、硬编码冒号、改文建议与实施顺序 |
-| Integrations 索引 | [docs/Integrations索引](docs/Integrations索引.md) | RJW、PipeSystem、Dubs 路径/命名空间/Harmony ID 收口 |
+| Integrations 索引 | [docs/Integrations索引](docs/Integrations索引.md) | C# `Integration/` 与根 `Integrations/` 职责；RJW/Pipe/Dubs/Onahole/VNPE/Ballz |
 | Harmony Patch 主题清单 | [docs/HarmonyPatch主题清单](docs/HarmonyPatch主题清单.md) | 主 mod / RJW / Pipe 的 Patch 按主题分类与注册顺序 |
 | 冲突矩阵与载入策略 | [docs/冲突矩阵与载入策略](docs/冲突矩阵与载入策略.md) | 互斥、排序、可选联动的 packageId 级矩阵与维护准则 |
-| 其它 | 见 [docs/README](docs/README.md) | 待办、建议评估、模拟、设置UI、脚本、报错记录、Integrations 等 |
+| 其它 | 见 [docs/README](docs/README.md) | 待办、建议评估、模拟、设置UI、脚本、报错记录、Integrations、泌乳池优化实现方案等 |
 
 ---
 
@@ -60,7 +60,14 @@
 | 乳汁系统内子系统划分与目录建议 | [design/乳汁系统内子系统划分与目录建议](design/乳汁系统内子系统划分与目录建议.md) | #乳汁 #泌乳 #池系统 #挤奶吸奶 #目录 |
 | 系统结构总览 | [design/系统结构总览](design/系统结构总览.md) | #系统结构 #母乳 #精液 #妹汁 #UI #建筑物品 |
 | 列表滚动与固定 contentHeight | [design/列表滚动与固定contentHeight](design/列表滚动与固定contentHeight.md) | #UI #滚动 #BeginScrollView #contentHeight |
-| 代码审阅：泌乳系统核心逻辑 | [design/代码审阅-泌乳系统核心逻辑](design/代码审阅-泌乳系统核心逻辑.md) | #审阅 #泌乳 #双池 #UpdateMilkPools #CompEquallyMilkable |
+| 代码审阅：泌乳系统核心逻辑 (已过时) | [design/代码审阅-泌乳系统核心逻辑](design/代码审阅-泌乳系统核心逻辑.md) | #审阅 #泌乳 — 由 2026-07 条目替代 |
+| **代码审阅：泌乳系统核心逻辑 2026-07** | [design/代码审阅-泌乳系统核心逻辑-2026-07](design/代码审阅-泌乳系统核心逻辑-2026-07.md) | #审阅 #泌乳 #PoolIndex #品质双轨 |
+| **代码审阅：畜化调教 2026-07** | [design/代码审阅-畜化调教-2026-07](design/代码审阅-畜化调教-2026-07.md) | #审阅 #畜化 |
+| **代码审阅：集成模块 2026-07** | [design/代码审阅-集成模块-2026-07](design/代码审阅-集成模块-2026-07.md) | #审阅 #集成 |
+| CattleConditioning 子系统 | [design/CattleConditioning子系统](design/CattleConditioning子系统.md) | #畜化 #CattleConditioning |
+| MilkingApparel 穿戴挤奶 | [design/MilkingApparel穿戴挤奶](design/MilkingApparel穿戴挤奶.md) | #穿戴挤奶 |
+| 流体与分侧架构方案整理 | [design/流体与分侧架构-方案整理](design/流体与分侧架构-方案整理.md) | #架构 #虚拟分侧 #RJW |
+| 审阅：药物数值 | [design/审阅-药物数值](design/审阅-药物数值.md) | #审阅 #药物 #常量 |
 | 代码审阅：药物系统实现确认 | [design/代码审阅-药物系统实现确认](design/代码审阅-药物系统实现确认.md) | #审阅 #药物 #吸收延迟 #耐受公式 #WorldComponent_MilkCumAbsorptionDelay |
 | 奶与奶制品权限开放接口 | [design/奶与奶制品权限开放接口](design/奶与奶制品权限开放接口.md) | #权限 #开放接口 #AllowSucklerHandlers #CanConsumeMilkProductHandlers #扩展 |
 | 拟真子系统开关清单与优先级 | [design/拟真子系统开关清单与优先级](design/拟真子系统开关清单与优先级.md) | #拟真 #顺应性 #代谢门控 #漏奶 #RJW形变 #优先级 #P0P1P2 |
@@ -141,4 +148,4 @@
 
 ---
 
-**最后整理**：2026-03-14（新增代码审阅文档）
+**最后整理**：2026-07-14（全量回顾：目录同步、Docs 收口、待办核对、三模块审阅）

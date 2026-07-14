@@ -5,6 +5,7 @@ using Verse;
 using UnityEngine;
 using MilkCum.Core;
 using MilkCum.Fluids.Lactation.Comps;
+using MilkCum.Fluids.Lactation.Helpers;
 
 namespace MilkCum.RJW;
 
@@ -65,9 +66,11 @@ public static class RJWLustIntegration
 [HarmonyPatch]
 public static class ChildcareHelper_SuckleFromLactatingPawn_Patch
 {
+    static bool Prepare() => TargetMethod() != null;
+
     static System.Reflection.MethodBase TargetMethod()
     {
-        return AccessTools.Method(AccessTools.TypeByName("MilkCum.Fluids.Lactation.Helpers.ChildcareHelper"), "SuckleFromLactatingPawn");
+        return AccessTools.Method(typeof(ChildcareHelper), nameof(ChildcareHelper.SuckleFromLactatingPawn));
     }
 
     [HarmonyPrefix]
@@ -90,9 +93,11 @@ public static class ChildcareHelper_SuckleFromLactatingPawn_Patch
 [HarmonyPatch]
 public static class ChildcareHelper_Breastfeed_Patch
 {
+    static bool Prepare() => TargetMethod() != null;
+
     static System.Reflection.MethodBase TargetMethod()
     {
-        return AccessTools.Method(AccessTools.TypeByName("MilkCum.Fluids.Lactation.Helpers.ChildcareHelper"), "Breastfeed");
+        return AccessTools.Method(typeof(ChildcareHelper), nameof(ChildcareHelper.Breastfeed));
     }
 
     [HarmonyPostfix]

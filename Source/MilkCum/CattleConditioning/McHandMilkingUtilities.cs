@@ -81,7 +81,8 @@ public static class McHandMilkingPoolSession
         if (totalDrained > 0f)
         {
             CattleConditioningUtility.NotifyPoolDrained(target, totalDrained);
-            comp.SpawnBottlesForDrainedAmount(totalDrained, doer, null, sessionKeys);
+            // 本路径仅用于畜化 HC 手挤；跳过 EM_* 挤奶记忆，改由 NotifyAfterHandMilking 写 MC_*。
+            comp.SpawnBottlesForDrainedAmount(totalDrained, doer, null, sessionKeys, skipMilkingMoodMemories: true);
         }
         return totalDrained;
     }
@@ -90,6 +91,14 @@ public static class McHandMilkingPoolSession
 /// <summary>HC 式社交/历史/无文化心情（与 Human Cattle 的 DoPostHandmilking 同思路，Def 为本 mod 自有）。</summary>
 public static class McHandMilkingSocial
 {
+    /// <summary>机挤是否由畜化层接管心情（为 true 时跳过 EM_Allowed/ForcedMilking，改写 MC_MachineMilkedMemory）。</summary>
+    public static bool OwnsMachineMilkingMoodLayer(Pawn milked, Building_Milking building)
+    {
+        if (milked == null || building == null || !milked.RaceProps.Humanlike)
+            return false;
+        return MilkCumSettings.cattleConditioningSystemEnabled && MilkCumSettings.cattleConditioningMachineMilkSocial;
+    }
+
     public static void NotifyAfterHandMilking(Pawn doer, Pawn milked)
     {
         if (milked == null)

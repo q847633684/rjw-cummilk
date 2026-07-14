@@ -125,7 +125,7 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
                 {
                     float batch = totalDrained;
                     CattleConditioningUtility.NotifyPoolDrained(Target, batch);
-                    comp.SpawnBottlesForDrainedAmount(batch, actor, MilkBuilding, sessionDrainedKeys);
+                    comp.SpawnBottlesForDrainedAmount(batch, actor, MilkBuilding, sessionDrainedKeys, skipMilkingMoodMemories: McHandMilkingSocial.OwnsMachineMilkingMoodLayer(Target, MilkBuilding));
                     McHandMilkingSocial.NotifyAfterMachineMilkingIfApplicable(actor, Target, MilkBuilding, batch);
                     totalDrained = 0f;
                 }
@@ -156,7 +156,7 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
                     {
                         float batch = totalDrained;
                         CattleConditioningUtility.NotifyPoolDrained(Target, batch);
-                        comp.SpawnBottlesForDrainedAmount(batch, actor, MilkBuilding, sessionDrainedKeys);
+                        comp.SpawnBottlesForDrainedAmount(batch, actor, MilkBuilding, sessionDrainedKeys, skipMilkingMoodMemories: McHandMilkingSocial.OwnsMachineMilkingMoodLayer(Target, MilkBuilding));
                         McHandMilkingSocial.NotifyAfterMachineMilkingIfApplicable(actor, Target, MilkBuilding, batch);
                         totalDrained = 0f;
                     }
@@ -184,7 +184,7 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
                 {
                     float batch = totalDrained;
                     CattleConditioningUtility.NotifyPoolDrained(Target, batch);
-                    comp.SpawnBottlesForDrainedAmount(batch, actor, MilkBuilding, sessionDrainedKeys);
+                    comp.SpawnBottlesForDrainedAmount(batch, actor, MilkBuilding, sessionDrainedKeys, skipMilkingMoodMemories: McHandMilkingSocial.OwnsMachineMilkingMoodLayer(Target, MilkBuilding));
                     McHandMilkingSocial.NotifyAfterMachineMilkingIfApplicable(actor, Target, MilkBuilding, batch);
                     totalDrained = 0f;
                 }
@@ -200,7 +200,7 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
             {
                 float batch = totalDrained;
                 CattleConditioningUtility.NotifyPoolDrained(Target, batch);
-                comp.SpawnBottlesForDrainedAmount(batch, pawn, MilkBuilding, sessionDrainedKeys);
+                comp.SpawnBottlesForDrainedAmount(batch, pawn, MilkBuilding, sessionDrainedKeys, skipMilkingMoodMemories: McHandMilkingSocial.OwnsMachineMilkingMoodLayer(Target, MilkBuilding));
                 McHandMilkingSocial.NotifyAfterMachineMilkingIfApplicable(pawn, Target, MilkBuilding, batch);
             }
             if (Target?.CurJobDef == JobDefOf.Wait_MaintainPosture)

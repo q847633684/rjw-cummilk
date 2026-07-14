@@ -45,6 +45,8 @@ public static class JobDriver_Sex_End_Patch
 {
     private static MethodBase cachedSexBaseInitiatorEnd;
 
+    static bool Prepare() => TargetMethod() != null;
+
     static MethodBase TargetMethod()
     {
         if (cachedSexBaseInitiatorEnd != null)
@@ -78,9 +80,12 @@ public static class JobDriver_Sex_End_Patch
 [HarmonyPatch]
 public static class PawnCapacityWorker_Fertility_Lactating_Patch
 {
+    static bool Prepare() => TargetMethod() != null;
+
     static System.Reflection.MethodBase TargetMethod()
     {
-        return AccessTools.Method(AccessTools.TypeByName("rjw.PawnCapacityWorker_Fertility"), "CalculateCapacityLevel");
+        var t = AccessTools.TypeByName("rjw.PawnCapacityWorker_Fertility");
+        return t == null ? null : AccessTools.Method(t, "CalculateCapacityLevel");
     }
 
     [HarmonyPostfix]

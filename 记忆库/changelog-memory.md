@@ -4,6 +4,17 @@
 
 ---
 
+## 2026-07-14
+
+- **P0 落地**：Lust typeof(ChildcareHelper) + Prepare；畜化手挤/机挤 skipMilkingMoodMemories；逻辑图文首摘要与总图对齐 SeverityPerDay/60tick/全局 Drain。
+
+- **全量整理**：对照代码同步目录与 Integration 路径；清理 `Source/MilkCum/Build`、`Build/MilkCum.Tests` 残留与空 `VanillaExpanded/`。
+- **Docs 收口**：`泌乳系统-全部说明` → 重定向逻辑图；`流体与分侧架构`、`审阅-药物数值`、`待办-泌乳池优化全部实现方案` 迁入记忆库，Docs 仅留重定向；保留 `ENCODING.md` + `README.md`。
+- **新增 design**：`CattleConditioning子系统`、`MilkingApparel穿戴挤奶`、`代码审阅-*-2026-07`（泌乳/畜化/集成）；迁入 `流体与分侧架构-方案整理`、`审阅-药物数值`。
+- **更新**：`Source目录结构梳理`、`Integrations索引`、`待办清单`（勾选已实现项、测试项目改回未完成）、`Source/索引.md` 目录树、`index.md`；旧泌乳审阅标「已过时」。
+
+---
+
 ## 2026-04-09
 
 - **新增**：`docs/RJW数据对齐清单与第三方集成.md` — RJW 与本 mod 的数据边界、维护检查清单、第三方 API/桥接推荐、基因·药与 `rjwBreastPoolCapacityMode` 对照、精液侧说明与代码锚点。
