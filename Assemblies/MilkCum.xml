@@ -969,6 +969,16 @@
             <param name="def">The incoming fluid</param>
             <returns>The severity of a stuffing-hediff given bodysize and fluid-amount.</returns>
         </member>
+        <member name="T:MilkCum.Fluids.Cum.Fluids.CompProperties_BiosculpterPod_ReduceSeverityCycle">
+            <summary>
+            Biosculpter cycle config: clamp target hediff severity down to reduceTo.
+            </summary>
+        </member>
+        <member name="T:MilkCum.Fluids.Cum.Fluids.Comp_BiosculpterPod_ReduceSeverityCycle">
+            <summary>
+            Reduce one target hediff to a stable threshold after biosculpter completion.
+            </summary>
+        </member>
         <member name="T:MilkCum.Fluids.Cum.Fluids.Cum.SpecialThingFilterWorker_CumBase">
             <summary>
             (Simple) Filters for Food to include or non-include cum. 
@@ -2565,6 +2575,14 @@
         <member name="F:MilkCum.Integration.ModIntegrationGates.RjwMenstruationPackActive">
             <summary>列表中存在 RJW Menstruation（rjw.menstruation）时 true；用于启发式周期类 Hediff 联动，不保证 API 稳定。</summary>
         </member>
+        <member name="T:MilkCum.Integration.Onahole.OnaholeMilkingCompat">
+            <summary>
+            Optional compatibility for RimJobWorld Onahole Extension:
+            - keep Lactating charge synced after machine tick
+            - mark produced milk with producer metadata
+            - emit MC machine-milking social/history hook on stored human milk
+            </summary>
+        </member>
         <member name="T:MilkCum.Integration.RjwBallsOvaries.RjwBallsOvariesIntegration">
             <summary>
             与 TeheeItsMe525.RJWGenderOrgansMod 联动，按可辩护的生理方向简化：有机睾丸体量略影响储精上限；睾酮仅在有活体睾丸组织时调节生精/回充；去势与去势环按缺血坏死逻辑；装备只体现压迫与机械梗阻，不奖励「情趣增产量」；雌激素对泌乳仅作极小的背景修饰（泌乳主因仍为本 mod 催乳素/泌乳轴）。
@@ -2588,6 +2606,12 @@
         </member>
         <member name="M:MilkCum.Integration.RjwBallsOvaries.RjwBallsOvariesIntegration.EstrogenLactationFactor(Verse.Pawn)">
             <summary>雌激素与乳腺发育相关，但不驱动泌乳主流量；仅作极小背景修饰（泌乳仍主要由催乳素/泌乳 Hediff 与设置决定）。</summary>
+        </member>
+        <member name="T:MilkCum.Integration.VNPE.VnpeNutrientPasteCompat">
+            <summary>
+            Optional compatibility for VNPE nutrient tap conversion:
+            when output is dispensed from EM_HumanMilkNet, mark the item as human-sourced.
+            </summary>
         </member>
         <member name="M:MilkCum.PipeSystem.ApplyPatches.Building_Milking_PlaceMilkThing_Patch.Prefix(MilkCum.Core.Building_Milking,Verse.Thing@)">
             <summary>人奶（有 producer 且为人形）不进管道/大桶，直接放置；仅动物奶进入管道。</summary>

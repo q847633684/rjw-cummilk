@@ -7,6 +7,8 @@ using MilkCum.Core.Utils;
 using MilkCum.Fluids.Cum.Leaking.Patch;
 using MilkCum.Harmony;
 using MilkCum.Harmony.Compatibility;
+using MilkCum.Integration.Onahole;
+using MilkCum.Integration.VNPE;
 
 namespace MilkCum.Core;
 
@@ -68,6 +70,8 @@ public static class ModInit
         CumpilationIntegration.ApplyPatches(MilkCumMod.Harmony);
         RjwMilkHumanWorkGiverPatch.ApplyPatches(MilkCumMod.Harmony);
         Patch_SealCum_StopLeaking_MenstruationFluids.ApplyIfPossible(MilkCumMod.Harmony);
+        OnaholeMilkingCompat.ApplyIfPossible(MilkCumMod.Harmony);
+        VnpeNutrientPasteCompat.ApplyIfPossible(MilkCumMod.Harmony);
     }
 
     public static void Init()

@@ -23,6 +23,33 @@
         <durationDays>1.2</durationDays>
         <operatingColor>(1.000,0.918,0.000)</operatingColor>
       </li>
+      <!-- HC style recovery loops for optional cattle-conditioning workflow. -->
+      <li Class="MilkCum.Fluids.Cum.Fluids.CompProperties_BiosculpterPod_ReduceSeverityCycle">
+        <key>decattle</key>
+        <label>de-cattle</label>
+        <description>Stabilize cattle conditioning by reducing adaptation severity to a recoverable threshold.</description>
+        <iconPath>UI/Gizmos/BiosculpterCycleDeCattle</iconPath>
+        <durationDays>3</durationDays>
+        <operatingColor>(0.554,0.887,1.000)</operatingColor>
+        <extraRequiredIngredients>
+          <MedicineUltratech>1</MedicineUltratech>
+        </extraRequiredIngredients>
+        <hediffDef>MC_CattleConditioning</hediffDef>
+        <reduceTo>0.3</reduceTo>
+      </li>
+      <li Class="MilkCum.Fluids.Cum.Fluids.CompProperties_BiosculpterPod_ReduceSeverityCycle">
+        <key>delactate</key>
+        <label>de-lactate</label>
+        <description>Stabilize lactation by reducing Lactating severity to a recoverable threshold.</description>
+        <iconPath>UI/Gizmos/BiosculpterCycleDeLactate</iconPath>
+        <durationDays>3</durationDays>
+        <operatingColor>(0.554,0.887,1.000)</operatingColor>
+        <extraRequiredIngredients>
+          <MC_MilkLily>10</MC_MilkLily>
+        </extraRequiredIngredients>
+        <hediffDef>Lactating</hediffDef>
+        <reduceTo>0.3</reduceTo>
+      </li>
     </value>
   </Operation>
 
