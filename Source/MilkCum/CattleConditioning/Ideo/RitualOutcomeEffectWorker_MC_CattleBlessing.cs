@@ -1,11 +1,13 @@
 using System.Collections.Generic;
 using System.Linq;
 using MilkCum.Core;
+using MilkCum.Core.Settings;
 using RimWorld;
 using Verse;
 
 namespace MilkCum.CattleConditioning.Ideo;
 
+/// <summary>总闸关闭时早退（不销毁目标物、不授予 <see cref="MilkCumDefOf.MC_CattleBlessing"/>）。</summary>
 public class RitualOutcomeEffectWorker_MC_CattleBlessing : RitualOutcomeEffectWorker
 {
 	public RitualOutcomeEffectWorker_MC_CattleBlessing()
@@ -20,6 +22,8 @@ public class RitualOutcomeEffectWorker_MC_CattleBlessing : RitualOutcomeEffectWo
 
 	public override void Apply(float progress, Dictionary<Pawn, int> totalPresence, LordJob_Ritual jobRitual)
 	{
+		if (!MilkCumSettings.cattleConditioningSystemEnabled)
+			return;
 		if (!jobRitual.selectedTarget.HasThing || MilkCumDefOf.MC_CattleBlessing == null)
 			return;
 

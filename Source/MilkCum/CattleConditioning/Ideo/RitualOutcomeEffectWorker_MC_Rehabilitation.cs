@@ -1,11 +1,13 @@
 using System.Collections.Generic;
 using System.Linq;
 using MilkCum.Core;
+using MilkCum.Core.Settings;
 using RimWorld;
 using Verse;
 
 namespace MilkCum.CattleConditioning.Ideo;
 
+/// <summary>总闸关闭时早退（不结算畜化 Hediff 严重度）。</summary>
 public class RitualOutcomeEffectWorker_MC_Rehabilitation : RitualOutcomeEffectWorker
 {
 	public RitualOutcomeEffectWorker_MC_Rehabilitation()
@@ -20,6 +22,8 @@ public class RitualOutcomeEffectWorker_MC_Rehabilitation : RitualOutcomeEffectWo
 
 	public override void Apply(float progress, Dictionary<Pawn, int> totalPresence, LordJob_Ritual jobRitual)
 	{
+		if (!MilkCumSettings.cattleConditioningSystemEnabled)
+			return;
 		RitualOutcomeComp ritualOutcomeComp = def.comps?.FirstOrDefault();
 		float num = ritualOutcomeComp?.QualityOffset(jobRitual, DataForComp(ritualOutcomeComp)) ?? 0f;
 		bool success = num > 0.5f;

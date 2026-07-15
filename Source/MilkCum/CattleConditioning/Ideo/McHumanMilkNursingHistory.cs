@@ -1,10 +1,11 @@
 using MilkCum.Core;
+using MilkCum.Core.Settings;
 using RimWorld;
 using Verse;
 
 namespace MilkCum.CattleConditioning.Ideo;
 
-/// <summary>哺乳完成时的扩展历史（动物/跨物种），对齐 HC <c>JobDriver_DoBoobfeed.CalculatePostBoobfeed</c> 分支意图。</summary>
+/// <summary>哺乳完成时的扩展历史（动物/跨物种），对齐 HC <c>JobDriver_DoBoobfeed.CalculatePostBoobfeed</c> 分支意图。总闸关闭时早退。</summary>
 public static class McHumanMilkNursingHistory
 {
 	private static int lastTick = -1;
@@ -12,6 +13,8 @@ public static class McHumanMilkNursingHistory
 
 	public static void TryNotifyAfterBreastfeed(Pawn baby, Pawn feeder)
 	{
+		if (!MilkCumSettings.cattleConditioningSystemEnabled)
+			return;
 		if (baby == null || feeder == null)
 			return;
 		bool babyHuman = baby.RaceProps.Humanlike;

@@ -94,7 +94,9 @@ public partial class CompEquallyMilkable
             GenPlace.TryPlaceThing(thing, doer.Position, doer.Map, ThingPlaceMode.Near);
     }
 
-    /// <summary>根据泌乳者状态计算奶瓶品质（0~1）：有乳腺炎偏低，L 高偏高。</summary>
+    /// <summary>瓶品质权威路径（见 记忆库/design/代码审阅-泌乳系统核心逻辑-2026-07 品质双轨）：急性病灶（乳腺炎/脓肿/淤积）硬覆盖为低值；
+    /// 否则若四层模型 <see cref="MilkCumSettings.enableMilkQuality"/> 开启，直接采用 <see cref="HediffComp_EqualMilkingLactating.GetMilkQuality"/>（饱食度×炎症）；
+    /// 未开启时回退到旧的 L 高低二档启发式。<see cref="HediffComp_EqualMilkingLactating.GetMilkQuality"/> 不再被其他产瓶路径单独调用。</summary>
     private static float GetMilkQualityForProducer(Pawn producer)
     {
         if (producer?.health?.hediffSet == null) return 0.7f;
@@ -105,6 +107,8 @@ public partial class CompEquallyMilkable
         if (MilkCumDefOf.EM_LactationalMilkStasis != null && producer.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.EM_LactationalMilkStasis) != null)
             return 0.48f;
         var lactating = producer.LactatingHediffComp();
+        if (MilkCumSettings.enableMilkQuality && lactating != null)
+            return lactating.GetMilkQuality();
         float effectiveL = lactating?.EffectiveLactationAmountForFlow ?? 0f;
         return effectiveL >= 0.5f ? 0.9f : 0.6f;
     }

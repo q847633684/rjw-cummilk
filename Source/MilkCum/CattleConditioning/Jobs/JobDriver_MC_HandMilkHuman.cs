@@ -65,6 +65,12 @@ public class JobDriver_MC_HandMilkHuman : JobDriver
 
         yield return Toils_General.Do(delegate
         {
+            if (!MilkCumSettings.cattleConditioningSystemEnabled)
+            {
+                // 结算前总闸复核：等待期间被关闭时不再排空/写 MC_* 记忆（见 记忆库/design/代码审阅-畜化调教-2026-07）。
+                pawn.jobs.EndCurrentJob(JobCondition.Incompletable);
+                return;
+            }
             if (target.CompEquallyMilkable() is not { ActiveAndFull: true })
             {
                 pawn.jobs.EndCurrentJob(JobCondition.Incompletable);

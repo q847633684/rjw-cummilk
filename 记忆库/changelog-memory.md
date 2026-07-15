@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-07-15
+
+- **P0 落地（畜化 Ideology 总闸漏检）**：`Source/MilkCum/CattleConditioning/` 下 7 个 `ThoughtWorker_MC_*`、`Patch_Pawn_NeedsTracker_ShouldHaveNeed_MC`、进食/哺乳/供乳 History（`McHumanMilkIngestHistory`/`McHumanMilkNursingHistory`/`McHumanMilkProvisionHistory`）、仪式 Outcome（`RitualOutcomeEffectWorker_MC_CattleBlessing`/`Rehabilitation`）、`HediffComp_MC_LimitHediffStage`、`JobDriver_MC_HandMilkHuman` 结算前统一补 `cattleConditioningSystemEnabled` 早退。见 `design/代码审阅-畜化调教-2026-07.md` 落地记录。
+- **P1 落地（品质双轨合流）**：`CompEquallyMilkable.GetMilkQualityForProducer` 成为瓶品质唯一权威路径；`enableMilkQuality` 开启时直接取 `HediffComp_EqualMilkingLactating.GetMilkQuality()`，关闭时回退旧 L 二档启发式；急性病灶硬覆盖不变。同时修复该文件内两处乱码注释。见 `design/代码审阅-泌乳系统核心逻辑-2026-07.md`。
+- **自检（Menstruation 显示）**：静态复核 `SyncBaseFullness`/`TryBridgeExternalWrites`，未发现明显逻辑 bug；RJW_Menstruation 月经 Gizmo 显示条件与本 mod `fullness` 字段无直接依赖，结论写入待办清单，保持「需实机」未勾选。
+- **确认（单元测试）**：仓库内确认无 `MilkCum.Tests` 源码/项目，待办保持未勾选、未凭空重建。
+- **更新**：`docs/待办清单.md`（品质双轨、Ideology 总闸、Menstruation 自检结论）。
+
+---
+
 ## 2026-07-14
 
 - **P0 落地**：Lust typeof(ChildcareHelper) + Prepare；畜化手挤/机挤 skipMilkingMoodMemories；逻辑图文首摘要与总图对齐 SeverityPerDay/60tick/全局 Drain。

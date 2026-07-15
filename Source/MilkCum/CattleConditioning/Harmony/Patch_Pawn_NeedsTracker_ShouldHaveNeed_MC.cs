@@ -1,11 +1,12 @@
 using HarmonyLib;
 using MilkCum.Core;
+using MilkCum.Core.Settings;
 using RimWorld;
 using Verse;
 
 namespace MilkCum.CattleConditioning.Harmony;
 
-/// <summary>对齐 HC <c>Pawn_NeedsTracker_ShouldHaveNeed_Patch</c>：仅在戒律匹配时启用人奶/哺乳安抚条。</summary>
+/// <summary>对齐 HC <c>Pawn_NeedsTracker_ShouldHaveNeed_Patch</c>：仅在戒律匹配时启用人奶/哺乳安抚条。总闸关闭时强制 false（见 记忆库/design/代码审阅-畜化调教-2026-07）。</summary>
 [HarmonyPatch(typeof(Pawn_NeedsTracker), "ShouldHaveNeed")]
 internal static class Patch_Pawn_NeedsTracker_ShouldHaveNeed_MC
 {
@@ -27,6 +28,11 @@ internal static class Patch_Pawn_NeedsTracker_ShouldHaveNeed_MC
 			return;
 		if (nd != MilkCumDefOf.MC_Need_HumanMilkProduct && nd != MilkCumDefOf.MC_Need_NursingComfort)
 			return;
+		if (!MilkCumSettings.cattleConditioningSystemEnabled)
+		{
+			__result = false;
+			return;
+		}
 
 		Pawn pawn = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
 		if (pawn == null)

@@ -1,11 +1,12 @@
 using MilkCum.Core;
+using MilkCum.Core.Settings;
 using MilkCum.CattleConditioning.Needs;
 using RimWorld;
 using Verse;
 
 namespace MilkCum.CattleConditioning.Ideo;
 
-/// <summary>对齐 HC <c>NoConsumedBoobfeeding_Unweaned</c>：有 <see cref="MilkCumDefOf.MC_Need_NursingComfort"/> 时按条；否则未断奶 + 饥饿近似。</summary>
+/// <summary>对齐 HC <c>NoConsumedBoobfeeding_Unweaned</c>：有 <see cref="MilkCumDefOf.MC_Need_NursingComfort"/> 时按条；否则未断奶 + 饥饿近似。总闸关闭时早退。</summary>
 public class ThoughtWorker_MC_UnweanedNursingDiscomfort : ThoughtWorker_Precept
 {
 	private static HediffDef UnweanedCached;
@@ -21,6 +22,8 @@ public class ThoughtWorker_MC_UnweanedNursingDiscomfort : ThoughtWorker_Precept
 
 	protected override ThoughtState ShouldHaveThought(Pawn p)
 	{
+		if (!MilkCumSettings.cattleConditioningSystemEnabled)
+			return false;
 		if (p?.health?.hediffSet == null)
 			return false;
 		HediffDef unweaned = UnweanedDef;

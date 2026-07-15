@@ -17,6 +17,8 @@ public static class McHumanMilkIngestHistory
 
 	public static void TryNotify(Thing ingested, Pawn ingester)
 	{
+		if (!MilkCumSettings.cattleConditioningSystemEnabled)
+			return;
 		if (ingested == null || ingester == null)
 			return;
 		if (MilkCumDefOf.MC_HistoryConsumedHumanMilk == null || MilkCumDefOf.MC_HistoryConsumedHumanMilkStrict == null)
@@ -44,6 +46,8 @@ public static class McHumanMilkIngestHistory
 	/// <summary>原版/EM 哺乳 Job 不经 <see cref="ThingComp.PostIngested"/>；在哺喂完成（约一瓶量）时补记与直饮相同的历史事件。</summary>
 	public static void TryNotifyBreastfed(Pawn baby, Pawn feeder)
 	{
+		if (!MilkCumSettings.cattleConditioningSystemEnabled)
+			return;
 		if (baby == null || feeder == null)
 			return;
 		if (MilkCumDefOf.MC_HistoryConsumedHumanMilk == null || MilkCumDefOf.MC_HistoryConsumedHumanMilkStrict == null)

@@ -218,7 +218,7 @@ public partial class HediffComp_EqualMilkingLactating
         }
     }
 
-    /// <summary>四层模型：若 I>I_crit 且允许乳腺炎，则�?EM_Mastitis（与现有 MTB 判定并存）。启用质量时有效 I_crit �?MilkQuality 提高</summary>
+    /// <summary>四层模型：若 I&gt;I_crit 且允许乳腺炎，则给 EM_Mastitis（与现有 MTB 判定并存）。启用质量时有效 I_crit 随 MilkQuality 提高。</summary>
     public void TryTriggerMastitisFromInflammation()
     {
         if (!MilkCumSettings.enableInflammationModel || !MilkCumSettings.allowMastitis) return;
@@ -247,7 +247,9 @@ public partial class HediffComp_EqualMilkingLactating
         }
     }
 
-    /// <summary>四层模型（阶�?.3）：MilkQuality = f(Hunger, I) �?[0,1]。饱食度高、炎症低则质量高；未启用质量时返�?1</summary>
+    /// <summary>四层模型（阶段0.3）：MilkQuality = f(Hunger, I) ∈ [0,1]。饱食度高、炎症低则质量高；未启用质量时返回 1。
+    /// 品质双轨已合流：启用 <see cref="MilkCumSettings.enableMilkQuality"/> 时，本方法也是瓶品质（<c>CompMilkQuality.quality</c>，见
+    /// <c>CompEquallyMilkable.GetMilkQualityForProducer</c>）的唯一权威来源，见 记忆库/design/代码审阅-泌乳系统核心逻辑-2026-07。</summary>
     public float GetMilkQuality()
     {
         if (!MilkCumSettings.enableMilkQuality || Pawn == null) return 1f;

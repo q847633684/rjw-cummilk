@@ -1,3 +1,4 @@
+using MilkCum.Core.Settings;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -20,6 +21,8 @@ public class HediffComp_MC_LimitHediffStage : HediffComp
 	public override void CompPostTick(ref float severityAdjustment)
 	{
 		base.CompPostTick(ref severityAdjustment);
+		if (!MilkCumSettings.cattleConditioningSystemEnabled)
+			return;
 		if (!Pawn.IsHashIntervalTick(120))
 			return;
 		if (PropsTyped?.hediff == null)
