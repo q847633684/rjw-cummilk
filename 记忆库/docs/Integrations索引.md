@@ -26,7 +26,7 @@
 | **VNPE** | `Integration/VNPE/` | `MilkCum.Integration.VNPE` | `ModInit` → `ApplyIfPossible` | 营养膏管网产主回溯；反射 + 启发式 |
 | **RjwBallsOvaries (Ballz)** | `Integration/RjwBallsOvaries/` | `MilkCum.Integration.RjwBallsOvaries` | 设置总闸 + SilentFail Def | 精池容量/回充；泌乳进水弱乘子 |
 | **公开 API** | `EqualMilkLactationApi.cs` | `MilkCum.Integration` | — | 第三方读写乳池（优先导管排空） |
-| **Gates** | `ModIntegrationGates.cs` | `MilkCum.Integration` | — | 运行时检测 RJW / RJW Menstruation 等是否激活 |
+| **Gates** | `ModIntegrationGates.cs` | `MilkCum.Integration` | — | 统一 packageId 闸：RJW / Menstruation / Genes / Ballz / DBH / Onahole / VNPE / VEF；业务与调试列表同源 |
 
 ---
 

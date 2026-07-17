@@ -1,4 +1,5 @@
 using System.Linq;
+using MilkCum.Integration;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -70,15 +71,8 @@ namespace MilkCum.Integration.DubsBadHygiene;
             return true;
         }
 
-        private static bool IsDubsBadHygieneModPresent()
-        {
-            if (ModLister.GetModWithIdentifier("dubwise.dubsbadhygiene") != null)
-                return true;
-            return ModLister.AllInstalledMods.Any(m =>
-                m.Active && m.PackageIdPlayerFacing != null
-                && m.PackageIdPlayerFacing.IndexOf("dubs", System.StringComparison.OrdinalIgnoreCase) >= 0
-                && m.PackageIdPlayerFacing.IndexOf("hygiene", System.StringComparison.OrdinalIgnoreCase) >= 0);
-        }
+        private static bool IsDubsBadHygieneModPresent() =>
+            ModIntegrationGates.DubsBadHygieneActive;
 
         /// <summary>卫生风险系数 0~1（1=最易诱发乳腺炎）。当启用 DBH 联动时用 Hygiene 需求等级（低=高风险）；否则用当前房间清洁度（脏=高风险）。</summary>
         public static float GetHygieneRiskFactorForMastitis(Pawn pawn)

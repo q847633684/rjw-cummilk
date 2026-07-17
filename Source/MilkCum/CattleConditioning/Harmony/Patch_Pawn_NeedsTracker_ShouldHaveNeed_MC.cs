@@ -10,17 +10,6 @@ namespace MilkCum.CattleConditioning.Harmony;
 [HarmonyPatch(typeof(Pawn_NeedsTracker), "ShouldHaveNeed")]
 internal static class Patch_Pawn_NeedsTracker_ShouldHaveNeed_MC
 {
-	private static HediffDef unweanedCached;
-
-	private static HediffDef UnweanedDef
-	{
-		get
-		{
-			unweanedCached ??= DefDatabase<HediffDef>.GetNamedSilentFail("Unweaned");
-			return unweanedCached;
-		}
-	}
-
 	[HarmonyPostfix]
 	public static void Postfix(ref bool __result, Pawn_NeedsTracker __instance, NeedDef nd)
 	{
@@ -71,15 +60,20 @@ internal static class Patch_Pawn_NeedsTracker_ShouldHaveNeed_MC
 
 	private static bool ShouldHaveNursingComfortNeed(Pawn pawn)
 	{
-		HediffDef uw = UnweanedDef;
-		if (uw != null && pawn.health?.hediffSet != null && pawn.health.hediffSet.HasHediff(uw))
+		if (MilkCumDefOf.Unweaned != null && pawn.health?.hediffSet != null && pawn.health.hediffSet.HasHediff(MilkCumDefOf.Unweaned))
 			return true;
 		RimWorld.Ideo ideo = pawn.Ideo;
 		if (ideo == null || MilkCumDefOf.MC_NursingComfort_Desired == null)
 			return false;
 		if (!ideo.HasPrecept(MilkCumDefOf.MC_NursingComfort_Desired))
 			return false;
-		if (pawn.health?.hediffSet != null && pawn.health.hediffSet.HasHediff(HediffDefOf.Lactating))
+		// 成人：须同时有「成人哺乳正面」戒律，否则有 Need 无自主满足手段（JobGiver/菜单仍可用，但不强制挂条）。
+		if (pawn.DevelopmentalStage == DevelopmentalStage.Adult)
+		{
+			if (MilkCumDefOf.MC_AdultNursingSocial_Positive == null || !ideo.HasPrecept(MilkCumDefOf.MC_AdultNursingSocial_Positive))
+				return false;
+		}
+		else if (pawn.health?.hediffSet != null && pawn.health.hediffSet.HasHediff(HediffDefOf.Lactating))
 		{
 			if (MilkCumDefOf.MC_AdultNursingSocial_Positive != null && !ideo.HasPrecept(MilkCumDefOf.MC_AdultNursingSocial_Positive))
 				return false;

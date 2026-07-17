@@ -62,6 +62,21 @@ public static class MenuHelper
                 }
             }, MilkCumDefOf.EM_Lucilactin);
         }
+        Thing firstAntilactinInStorage = MilkCumDefOf.EM_Antilactin != null
+            ? listerThings.ThingsOfDef(MilkCumDefOf.EM_Antilactin).FirstOrDefault(t => t.IsInAnyStorage())
+            : null;
+        if (firstAntilactinInStorage != null && pawn.health?.hediffSet?.HasHediff(HediffDefOf.Lactating) == true)
+        {
+            yield return new FloatMenuOption(Lang.GiveTo(MilkCumDefOf.EM_Antilactin.label, thing.LabelShort), delegate
+            {
+                Thing target = listerThings.ThingsOfDef(MilkCumDefOf.EM_Antilactin).FirstOrDefault(t => t.IsInAnyStorage());
+                if (target != null)
+                {
+                    Job job = new Job(MilkCumDefOf.EM_InjectLactatingDrug, target, pawn) { count = 1 };
+                    actor.jobs.TryTakeOrderedJob(job);
+                }
+            }, MilkCumDefOf.EM_Antilactin);
+        }
     }
     internal static IEnumerable<FloatMenuOption> BreastfeedMenuOptions(this Thing thing, Pawn actor)
     {

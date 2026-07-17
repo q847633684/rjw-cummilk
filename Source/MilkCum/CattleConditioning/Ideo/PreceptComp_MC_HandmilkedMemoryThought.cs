@@ -1,4 +1,5 @@
 using MilkCum.Core;
+using MilkCum.Core.Settings;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -10,6 +11,8 @@ public class PreceptComp_MC_HandmilkedMemoryThought : PreceptComp_SelfTookMemory
 {
     public override void Notify_MemberTookAction(HistoryEvent ev, Precept precept, bool canApplySelfTookThoughts)
     {
+        if (!MilkCumSettings.cattleConditioningSystemEnabled)
+            return;
         if (ev.def != eventDef || !canApplySelfTookThoughts)
             return;
         Pawn milked = ev.args.GetArg<Pawn>(HistoryEventArgsNames.Victim);

@@ -202,7 +202,8 @@ public class RJWLactatingBreastSizeGameComponent : Verse.GameComponent
                     float vanillaStretch = PoolModelConstants.CapacityStretchCap(baseSide);
                     float stretchSide = MilkRealismHelper.GetPerSideStretchCapFromBase(baseSide, vanillaStretch);
                     string b = s.PoolKey;
-                    float fulSide = milkComp.GetFullnessForKey(RjwBreastPoolEconomy.AppendVirtualBreastStorageSuffix(b, true))
+                    float fulSide = milkComp.GetFullnessForKey(b)
+                        + milkComp.GetFullnessForKey(RjwBreastPoolEconomy.AppendVirtualBreastStorageSuffix(b, true))
                         + milkComp.GetFullnessForKey(RjwBreastPoolEconomy.AppendVirtualBreastStorageSuffix(b, false));
                     float tSide = 0f;
                     if (stretchSide > baseSide && fulSide > baseSide)

@@ -42,6 +42,7 @@ public class RitualOutcomeEffectWorker_MC_Rehabilitation : RitualOutcomeEffectWo
 		if (hediff != null)
 		{
 			hediff.Severity = 0.3f;
+			hediff.TryGetComp<HediffComp_MC_CattleMoodFactorTracker>()?.ClearPlacation();
 			pawn.health.Notify_HediffChanged(hediff);
 		}
 

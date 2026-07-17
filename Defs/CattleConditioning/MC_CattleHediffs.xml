@@ -17,6 +17,7 @@
         <cowBellFreeze>true</cowBellFreeze>
         <stopDecayFromSeverity>0.8</stopDecayFromSeverity>
       </li>
+      <li Class="MilkCum.CattleConditioning.HediffCompProperties_MC_CattleMoodFactorTracker"/>
     </comps>
     <stages>
       <li>
@@ -175,5 +176,45 @@
         <severityPerDay>-1.0</severityPerDay>
       </li>
     </comps>
+  </HediffDef>
+
+  <!-- 对齐 HC Unweaned：吸奶后挂上；断奶约 10 日（severityPerDay -0.1）。enablesNeeds 用人奶安抚条。 -->
+  <HediffDef>
+    <defName>Unweaned</defName>
+    <label>unweaned</label>
+    <description>This person has not been weaned and will desire nursing comfort. Weaning takes about 10 days and resets if they nurse again before fully weaned.\n\nPrimarily relevant after a baby or child nurses; adults who nurse may also retain this state.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <maxSeverity>1</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.1</severityPerDay>
+        <showDaysToRecover>true</showDaysToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>almost clean</label>
+        <enablesNeeds>
+          <li>MC_Need_NursingComfort</li>
+        </enablesNeeds>
+      </li>
+      <li>
+        <label>needy</label>
+        <minSeverity>0.3</minSeverity>
+        <enablesNeeds>
+          <li>MC_Need_NursingComfort</li>
+        </enablesNeeds>
+      </li>
+      <li>
+        <label>craving</label>
+        <minSeverity>0.7</minSeverity>
+        <enablesNeeds>
+          <li>MC_Need_NursingComfort</li>
+        </enablesNeeds>
+      </li>
+    </stages>
   </HediffDef>
 </Defs>

@@ -143,6 +143,9 @@
     <EM.Cattle.HandMilkHcStyle>人类手挤走 HC 式流程（乳池结算 + 本 mod 社交/历史；先等待再一次性按流速排空）</EM.Cattle.HandMilkHcStyle>
     <EM.Cattle.HandMilkDurationFactor>手挤等待时长倍率：{0}（× 约 2500 tick 基准）</EM.Cattle.HandMilkDurationFactor>
     <EM.Cattle.MachineMilkSocial>机挤社交（人类在挤奶台上）：乳池结算后写入互动与历史事件</EM.Cattle.MachineMilkSocial>
+    <EM.Cattle.MoodyChance>满畜化挤奶后开启「心情产奶」(Moody) 的概率：{0}</EM.Cattle.MoodyChance>
+    <EM.Cattle.MoodyLetterLabel>心情产奶调教</EM.Cattle.MoodyLetterLabel>
+    <EM.Cattle.MoodyLetterText>因长期在高心情下被挤奶，{0} 已被调教为按心情调节产奶速度。\n\n高心情时进水更快且不额外耗粮，低心情则会变慢。</EM.Cattle.MoodyLetterText>
     <MC.DecattleStabilizeSelf>{0} 的畜化程度已被稳定。</MC.DecattleStabilizeSelf>
     <MC.DecattleStabilizeOther>{0} 为 {1} 稳定了畜化程度。</MC.DecattleStabilizeOther>
     <EM.SectionDesc_NutritionIntegration>吃进去的东西与乳房里的奶怎么互相拆借：机械族把营养换成电、泌乳让人更容易饿、涨满的奶回缩时能不能填一点肚子。和「核心机制 → 哺乳」里是同一套说法。</EM.SectionDesc_NutritionIntegration>
@@ -222,6 +225,15 @@
     <EM.MenuProlactinShow>菜单：催乳素→{0}</EM.MenuProlactinShow>
     <EM.BreastPoolBaseCapacityRjwVolumeOnly>乳池单侧基容量固定为：RJW BreastSize.volume（升）× 下方容量系数（无有效体积则该叶不进池）。</EM.BreastPoolBaseCapacityRjwVolumeOnly>
     <EM.BreastPoolLayoutVirtualLRFixed>乳池布局：虚拟左/右（固定）</EM.BreastPoolLayoutVirtualLRFixed>
+    <EM.BreastVirtualSideSplit>虚拟左右分侧（拟真）</EM.BreastVirtualSideSplit>
+    <EM.BreastVirtualSideSplitDesc>开启后，每个乳组用虚拟左/右储奶格（不是 RJW 身体部位）。关闭则每条 RJW 乳房 Hediff 对应一个池。</EM.BreastVirtualSideSplitDesc>
+    <EM.BreastVirtualSideSplitMultiPair>多乳种族也分左右</EM.BreastVirtualSideSplitMultiPair>
+    <EM.BreastVirtualSideSplitMultiPairDesc>关闭（默认）时：多条乳房 Hediff 的种族每组单池，避免左右再翻倍。开启则每组都拆左右。</EM.BreastVirtualSideSplitMultiPairDesc>
+    <EM.BreastPoolLayoutVirtualLROptional>布局：每组虚拟左右（含多对）</EM.BreastPoolLayoutVirtualLROptional>
+    <EM.BreastPoolLayoutVirtualLRHumanLike>布局：单组虚拟左右；多组=每组单池</EM.BreastPoolLayoutVirtualLRHumanLike>
+    <EM.BreastPoolLayoutGroupOnly>布局：每乳组单池（无左右）</EM.BreastPoolLayoutGroupOnly>
+    <EM.PoolBreastTooltipVirtualSideHint>虚拟分侧储奶（本 mod 拟真）— 并非 RJW 左右身体部位。</EM.PoolBreastTooltipVirtualSideHint>
+    <EM.PoolBreastTooltipGroupOnlyHint>乳组单池（每条 RJW 乳房 Hediff 一罐）。</EM.PoolBreastTooltipGroupOnlyHint>
     <EM.RjwNippleStageFlowBonusPct>乳头阶段流速修正 %：{0}</EM.RjwNippleStageFlowBonusPct>
     <EM.RjwNippleStageFlowBonusPctDesc>RJW 乳房当前阶段标签含 “Nipple” 时，泌乳进水与高潮产液倍率乘以 (1+本值/100)。0 为关闭；约 ±15% 内裁剪。</EM.RjwNippleStageFlowBonusPctDesc>
     <EM.RjwBreastCapacityCoefficient>乳房容量系数：{0}</EM.RjwBreastCapacityCoefficient>
@@ -247,6 +259,21 @@
     <EM.AllowMastitisDesc>关闭后，满池、卫生或受伤不再触发乳腺炎。</EM.AllowMastitisDesc>
     <EM.EnableInflammationModel>按左/右乳追踪瘀肿火气</EM.EnableInflammationModel>
     <EM.EnableInflammationModelDesc>关上：不再给每侧乳房单独记瘀火，挤奶也不按侧泄火，瘀火涨到临界点也不会硬拽出乳腺炎。久涨、脏乱、带伤那条「日子到了就倒霉」的规矩仍听总闸的。</EM.EnableInflammationModelDesc>
+    <EM.UISection.FourLayerToggles>四层模型开关</EM.UISection.FourLayerToggles>
+    <EM.UISection.FourLayerTogglesDesc>压力、喷乳反射、激素饱和、组织适应与瓶奶品质。前四项默认开；瓶奶品质默认关。</EM.UISection.FourLayerTogglesDesc>
+    <EM.EnablePressureFactor>启用压力软抑制（P）</EM.EnablePressureFactor>
+    <EM.EnablePressureFactorDesc>开启后高满度通过压力因子降低进水。</EM.EnablePressureFactorDesc>
+    <EM.EnableLetdownReflex>启用喷乳反射（R）</EM.EnableLetdownReflex>
+    <EM.EnableLetdownReflexDesc>挤奶/吸奶抬高按侧 R，短时提高进水。</EM.EnableLetdownReflexDesc>
+    <EM.EnableHormoneSaturation>启用激素饱和驱动</EM.EnableHormoneSaturation>
+    <EM.EnableHormoneSaturationDesc>进水用饱和曲线映射 L，而非直接用原始 L。</EM.EnableHormoneSaturationDesc>
+    <EM.EnableTissueAdaptation>启用组织适应</EM.EnableTissueAdaptation>
+    <EM.EnableTissueAdaptationDesc>长期撑大与排空缓慢改变容量（θ/ω）。</EM.EnableTissueAdaptationDesc>
+    <EM.EnableMilkQuality>启用瓶奶品质</EM.EnableMilkQuality>
+    <EM.EnableMilkQualityDesc>产瓶写入 CompMilkQuality；检查面板显示品质、影响市价，且高品质会抬高炎症触发阈。</EM.EnableMilkQualityDesc>
+    <EM.MilkQuality.Inspect>奶品质：{0}</EM.MilkQuality.Inspect>
+    <EM.MilkQuality.StatLabel>奶品质</EM.MilkQuality.StatLabel>
+    <EM.MilkQuality.StatDesc>装瓶时由产主泌乳状态（L、炎症）写入。开启品质开关后影响市价。</EM.MilkQuality.StatDesc>
     <EM.InflammationModelSection>—— 瘀肿火气（分左乳、右乳记）——</EM.InflammationModelSection>
     <EM.InflammationAlpha>瘀积有多猛：{0}</EM.InflammationAlpha>
     <EM.InflammationAlphaDesc>奶水涨过「起算线」之后，多出来的那截越鼓，瘀火叠得越快；前面这个数就是那股劲头有多大。满度是这一侧奶量占撑大上限的几成。</EM.InflammationAlphaDesc>
@@ -326,6 +353,8 @@
     <EM.OptionalMod_VEFCore>Vanilla Expanded Framework（核心，管道等）</EM.OptionalMod_VEFCore>
     <EM.OptionalMod_RJWGenes>RJW Genes</EM.OptionalMod_RJWGenes>
     <EM.OptionalMod_BallzGonads>RJW 睾丸与卵巢（性腺）</EM.OptionalMod_BallzGonads>
+    <EM.OptionalMod_Onahole>RJW Onahole 扩展</EM.OptionalMod_Onahole>
+    <EM.OptionalMod_VNPE>原版营养膏扩展（VNPE）</EM.OptionalMod_VNPE>
     <EM.MilkOverflowMote>奶水溢出</EM.MilkOverflowMote>
     <EM.FullPoolLetterTitle>需要挤奶</EM.FullPoolLetterTitle>
     <EM.FullPoolLetterText>{0} 的奶池已满超过一天，建议挤奶以免不适或溢出。</EM.FullPoolLetterText>
@@ -434,6 +463,7 @@
     <EM.DuctConductanceMaxDesc>导通/扣量因子的上限，避免排空速度失控。</EM.DuctConductanceMaxDesc>
     <EM.Realism.Section>生理拟真（可选）</EM.Realism.Section>
     <EM.Realism.SectionDesc>SYS-01～10 与 SYS-02c 独立开关；多数项新安装默认全开；已在 Mod 设置里保存的值会保留。SYS-10 泌乳建立默认关闭。导管脉冲长度、导通、组织 θ/ω 等在「数值平衡」→「导管与模型」，不在本页。详见模组记忆库设计文档。</EM.Realism.SectionDesc>
+    <EM.Realism.TopologyElsewhereHint>虚拟左右乳池（ADR-007）在「泌乳 → 数值平衡·核心」，不在本页。</EM.Realism.TopologyElsewhereHint>
     <EM.Realism.ComplianceInflow>SYS-01 非线性顺应性进水</EM.Realism.ComplianceInflow>
     <EM.Realism.StretchBuffer>SYS-02a 形变缓冲（单侧额外可蓄比例）</EM.Realism.StretchBuffer>
     <EM.Realism.RjwStretchMilestone>SYS-02b RJW 撑大阶梯里程碑</EM.Realism.RjwStretchMilestone>
@@ -464,5 +494,7 @@
     <MC.RitualRole.NotHighCattleConditioning>MC 畜化阶段不够高（需要「接受」阶段或以上）。</MC.RitualRole.NotHighCattleConditioning>
     <MC.RitualRole.NotCattleSpecialist>必须担任 MC 畜群专员意识形态职位。</MC.RitualRole.NotCattleSpecialist>
     <MC.RitualRole.NoIdeo>必须有文化形态。</MC.RitualRole.NoIdeo>
+    <MC.RitualRole.SystemDisabled>模组设置中已关闭畜化调教系统。</MC.RitualRole.SystemDisabled>
+    <MC.RitualRole.AlreadyPlacated>已永久安抚（心情产奶）。</MC.RitualRole.AlreadyPlacated>
     <MC.RoleRequirement.MaxLactationPool>需要泌乳乳池极高（接近满池）。</MC.RoleRequirement.MaxLactationPool>
 </LanguageData>

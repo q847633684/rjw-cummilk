@@ -36,6 +36,8 @@ public class RecipeWorker_MC_DecattleStabilize : Recipe_Surgery
 		Hediff hd = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MC_CattleConditioning);
 		if (hd != null && hd.Severity > TargetClamp)
 			hd.Severity = TargetClamp;
+		// 去畜化后清 Placation/Moody，避免 joyous 心情进水因子在低严重度下仍生效。
+		hd?.TryGetComp<HediffComp_MC_CattleMoodFactorTracker>()?.ClearPlacation();
 		billDoer.skills?.Learn(SkillDefOf.Medicine, 250f);
 		if (pawn == billDoer)
 			Messages.Message("MC.DecattleStabilizeSelf".Translate(pawn.LabelShort), pawn, MessageTypeDefOf.PositiveEvent);

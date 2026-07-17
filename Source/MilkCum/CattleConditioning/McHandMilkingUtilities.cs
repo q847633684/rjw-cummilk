@@ -112,7 +112,8 @@ public static class McHandMilkingSocial
         }
         if (milked.Ideo != null || milked.needs?.mood?.thoughts?.memories == null || MilkCumDefOf.MC_HandMilkedMemory == null)
             return;
-        var mem = ThoughtMaker.MakeThought(MilkCumDefOf.MC_HandMilkedMemory, 0);
+        int stage = CattleConditioningUtility.FallbackMilkedMemoryStage(milked, MilkCumDefOf.MC_HandMilkedMemory);
+        var mem = ThoughtMaker.MakeThought(MilkCumDefOf.MC_HandMilkedMemory, stage);
         milked.needs.mood.thoughts.memories.TryGainMemory(mem);
     }
 
@@ -139,7 +140,8 @@ public static class McHandMilkingSocial
         }
         if (milked.Ideo != null || milked.needs?.mood?.thoughts?.memories == null || MilkCumDefOf.MC_MachineMilkedMemory == null)
             return;
-        var mem = ThoughtMaker.MakeThought(MilkCumDefOf.MC_MachineMilkedMemory, 0);
+        int stage = CattleConditioningUtility.FallbackMilkedMemoryStage(milked, MilkCumDefOf.MC_MachineMilkedMemory);
+        var mem = ThoughtMaker.MakeThought(MilkCumDefOf.MC_MachineMilkedMemory, stage);
         milked.needs.mood.thoughts.memories.TryGainMemory(mem);
     }
 }

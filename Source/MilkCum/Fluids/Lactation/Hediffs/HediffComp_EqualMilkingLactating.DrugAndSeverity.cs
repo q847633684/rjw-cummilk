@@ -19,12 +19,6 @@ namespace MilkCum.Fluids.Lactation.Hediffs;
 public partial class HediffComp_EqualMilkingLactating
 {
 
-    /// <summary>归一化基准量 = 总容量（规格与水池模型一致），当前实现恒为 1。</summary>
-    public static float GetBaseValueNormalized(Pawn pawn = null) => 1f;
-
-    /// <summary>泌乳药效对水池的额外倍率；耐受已由原版/XML 体现在合并 severity，此处恒为 1。</summary>
-    public float GetEffectiveDrugFactor() => 1f;
-
     /// <summary>流速因子显示用：整数显示为 "1"，否则保留 1～2 位小数。</summary>
     private static string FormatFlowFactor(float v)
     {
@@ -55,10 +49,10 @@ public partial class HediffComp_EqualMilkingLactating
         }
     }
 
-    /// <summary>分娩时累加：L 与 Severity 均加上基础值（不乘有效药效系数），原版 SeverityPerDay 对总 severity 生效。</summary>
+    /// <summary>分娩时累加：L 与 Severity 均加上 <see cref="PoolModelConstants.BaseValueTBirth"/>，原版 SeverityPerDay 对总 severity 生效。</summary>
     public void AddFromBirth()
     {
-        float baseVal = GetBaseValueNormalized(Pawn);
+        float baseVal = PoolModelConstants.BaseValueTBirth;
         lactationAmountFromBirth += baseVal;
         if (Parent != null)
             Parent.Severity = Mathf.Min(Parent.def.maxSeverity, Parent.Severity + baseVal);

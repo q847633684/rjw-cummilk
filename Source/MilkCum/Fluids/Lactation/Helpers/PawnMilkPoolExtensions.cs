@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using MilkCum.CattleConditioning;
 using MilkCum.Core;
 using MilkCum.Core.Constants;
 using MilkCum.Core.Settings;
@@ -17,7 +18,8 @@ namespace MilkCum.Fluids.Lactation.Helpers;
 
 /// <summary>
 /// 乳池与流速：池条目、容量、MilkDef、泌乳 Hediff 访问、流速倍率（RJW/基因/乳腺炎）、压奶满度、身体部位、距离等。
-/// 设计：RJW 解剖行见 <see cref="RjwBreastPoolEconomy.GetBreastPoolSideRows"/>；每叶每条乳房 Hediff 两格储奶 <c>稳定基键_L/_R</c>。<see cref="FluidSiteKind.BreastLeft"/>/<see cref="FluidSiteKind.BreastRight"/> 表虚拟左右池汇总。乳房快照基键见 <see cref="RjwBreastPoolSnapshot.PoolKey"/>。不乘 BodySize。
+/// 设计：RJW 解剖行见 <see cref="RjwBreastPoolEconomy.GetBreastPoolSideRows"/>；每乳组按 ADR-007 生成单池或虚拟 <c>_L/_R</c>。
+/// <see cref="FluidSiteKind.BreastLeft"/>/<see cref="FluidSiteKind.BreastRight"/> 表虚拟左右；单池为 <see cref="FluidSiteKind.None"/>。
 /// </summary>
 public static class PawnMilkPoolExtensions
 {
@@ -116,7 +118,7 @@ public static class PawnMilkPoolExtensions
     public static Hediff LactatingHediff(this Pawn pawn) => pawn.health.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Lactating);
     public static HediffWithComps_MilkCumLactating LactatingHediffWithComps(this Pawn pawn) => pawn.LactatingHediff() as HediffWithComps_MilkCumLactating;
 
-    /// <summary>乳腺炎/瘀积等对流速的惩罚：返回 1 减去有关 Def 的 severity×权重，有下限。part 非空时仅匹配该部位。</summary>
+    /// <summary>乳腺炎/瘀积等对流速的惩罚：返回 1 减去有关 Def 的 severity×权重，有下限。part 非空时仅匹配该部位。畜化 Placation 心情因子叠乘于此。</summary>
     public static float GetMilkFlowMultiplierFromConditions(this Pawn pawn, BodyPartRecord part = null)
     {
         if (pawn?.health?.hediffSet == null) return 1f;
@@ -132,8 +134,8 @@ public static class PawnMilkPoolExtensions
         Acc(MilkCumDefOf.EM_LactationalMilkStasis, 0.32f);
         Acc(MilkCumDefOf.EM_Mastitis, 0.5f);
         Acc(MilkCumDefOf.EM_BreastAbscess, 0.62f);
-        if (eff <= 0f) return 1f;
-        return Mathf.Clamp(1f - eff, 0.35f, 1f);
+        float baseMul = eff <= 0f ? 1f : Mathf.Clamp(1f - eff, 0.35f, 1f);
+        return Mathf.Clamp(baseMul * CattleMoodInflowUtility.MoodFactor(pawn), 0.25f, 2f);
     }
 
     /// <summary>储奶键或稳定基键（无 <c>_L/_R</c>）解析 <see cref="Hediff.Part"/>（乳腺炎等部位倍率）。</summary>
@@ -250,7 +252,7 @@ public static class PawnMilkPoolExtensions
                 if (p == null || p.parent != clusterParent) continue;
                 if (!RjwBreastPoolEconomy.IsLateralBreastLeafPart(p)) continue;
                 clusterLateralRows++;
-                RjwBreastPoolEconomy.AddVirtualBreastStorageKeysForSideRow(r, keys);
+                RjwBreastPoolEconomy.AddStorageKeysForSideRow(r, rows.Count, keys);
             }
         }
 
@@ -260,7 +262,7 @@ public static class PawnMilkPoolExtensions
             {
                 var r = rows[i];
                 if (!BreastSideRowMatchesHoveredHediff(r, breastHediff)) continue;
-                RjwBreastPoolEconomy.AddVirtualBreastStorageKeysForSideRow(r, keys);
+                RjwBreastPoolEconomy.AddStorageKeysForSideRow(r, rows.Count, keys);
             }
         }
 
@@ -269,6 +271,7 @@ public static class PawnMilkPoolExtensions
         foreach (string vk in keys.OrderBy(k => k))
         {
             float cap = RjwBreastPoolEconomy.CapacityForPoolKey(entries, vk);
+            if (cap <= PoolModelConstants.Epsilon) continue;
             float f = comp.GetFullnessForKey(vk);
             bool isLeft = TryIsLeftBreastPoolKey(entries, vk);
             list.Add((vk, f, cap, isLeft));

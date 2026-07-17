@@ -1,29 +1,28 @@
-# [design] 双池结构与 PairIndex、选侧规则
+# [design] 双池结构与 PoolIndex、选侧规则
 
-- **type**: design
-- **date**: 2025-03（根据当前代码）
-- **tags**: #双池 #PairIndex #选侧 #GetBreastPoolEntries #DrainForConsume
-- **related_docs**: [泌乳系统逻辑图](../docs/泌乳系统逻辑图.md) 第一、三、五节
-- **最后与代码核对**: 2025-03
+- **type**: design  
+- **date**: 2026-07-15  
+- **tags**: #双池 #PoolIndex #选侧 #GetBreastPoolEntries #DrainForConsume #拟真  
+- **related_docs**: [泌乳系统逻辑图](../docs/泌乳系统逻辑图.md) 文首；[ADR-007](../decisions/ADR-007-可选拟真分侧与乳组.md)；[流体与分侧架构](流体与分侧架构-方案整理.md)  
+- **最后与代码核对**: 2026-07-15
 
 ## Context
 
-需要支持「多对乳房」且每对独立左右池：容量、流速、撑大、挤奶/吸奶取奶顺序都按「对」组织。**设计前提**：泌乳逻辑仅在「胸部部位有乳房」时进行（见 [泌乳前提-仅在有乳房时](泌乳前提-仅在有乳房时.md)）；无乳房 hediff 时不创建乳池。
+RJW 无真实左右乳房 BodyPart；多乳 = 同 Chest 多条 Hediff。需要「乳组」与可选「虚拟左右」两层，避免多乳叙事加倍。
 
 ## Conclusion
 
-- **结构**：`ExtensionHelper.GetBreastPoolEntries(pawn)` 按「每个 RJW 乳房 hediff = 一对」生成 `BreastPoolEntry` 列表；每对产生 key_L、key_R 两条，同一对共享 **PairIndex**（从 0 递增）。无 RJW 乳房 hediff 或空列表时返回空，不创建默认乳池，容量与流速为 0。
-- **进水**：`CompEquallyMilkable` 内 `entries.GroupBy(e => e.PairIndex).OrderBy(g => g.Key)` 按对分组，每对用 `LactationPoolState.TickGrowth(flowLeft, flowRight, ...)` 进水；撑大仅当该对两侧都达基础容量后才允许向 1.2× 撑大。
-- **取奶**：`DrainForConsume(amount)` 按 `byPair` 总满度从高到低排序，每对内比较左右水位，**先取较满一侧**；**两侧相同时先左**（`preferLeft = true`），与性别/种族无关。
-
-## Rationale
-
-- PairIndex 保证「一对」在进水与取奶时一致，避免左右错配；撑大按对判定与规格「仅当该对两侧都达基础容量」一致。
-- 选侧「相同时先左」在代码中固定为 `preferLeft = true`（`CompEquallyMilkable` 约 544 行），便于行为可预测与测试。
+- **组层**：每条可泌乳 RJW 乳房 Hediff → 一个乳组；稳定基键 = 部位路径 + `#listIndex`（防同 Chest 碰撞）。  
+- **分侧（可选拟真）**：`breastVirtualSideSplitEnabled`（默认 true）。  
+  - 开且（单组 **或** `breastVirtualSideSplitMultiPair`）→ `_L/_R`，各侧容量=基容，流速=该 Hediff 倍率。  
+  - 否则 → 单键基键，容量/流速 = 原两侧之和（×2）。  
+- **进水**：60 tick 按侧/按条 `SingleBreastTickGrowth`。  
+- **取奶**：全局单 key 满度降序；平局先左（ADR-003）。  
+- **呈现**：悬停标明虚拟分侧或乳组单池；健康树仍无左右叶。  
+- **迁移**：键变时 `MigrateBreastFullnessForNewEntryKeys` 守恒重分。
 
 ## Related files
 
-- `Source/MilkCum/Milk/Helpers/ExtensionHelper.cs`：`GetBreastPoolEntries`
-- `Source/MilkCum/Milk/Data/BreastPoolEntry.cs`：Key, Capacity, FlowMultiplier, IsLeft, PairIndex
-- `Source/MilkCum/Milk/Data/LactationPoolState.cs`：`TickGrowth`
-- `Source/MilkCum/Milk/Comps/CompEquallyMilkable.cs`：`UpdateMilkPools`（byPair + TickGrowth）、`DrainForConsume`（preferLeft）
+- `RjwBreastPoolEconomy.BuildBreastPoolEntriesFromSideRows` / `ShouldSplitVirtualSidesForPawn`  
+- 设置：`MilkCumSettings.breastVirtualSideSplit*`  
+- 悬停：`BreastPoolTooltipHelper`

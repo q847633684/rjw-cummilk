@@ -1,4 +1,5 @@
 using MilkCum.Core;
+using MilkCum.Core.Settings;
 using RimWorld;
 using Verse;
 
@@ -8,26 +9,28 @@ public class RitualRoleIdeo_MC_Rehabilitatee : RitualRole
 {
 	public override bool AppliesToPawn(Pawn p, out string reason, TargetInfo selectedTarget, LordJob_Ritual ritual = null, RitualRoleAssignments assignments = null, Precept_Ritual precept = null, bool skipReason = false)
 	{
+		if (!MilkCumSettings.cattleConditioningSystemEnabled)
+		{
+			reason = skipReason ? null : "MC.RitualRole.SystemDisabled".Translate();
+			return false;
+		}
 		if (!AppliesIfChild(p, out reason, skipReason))
 			return false;
 		if (!McCattleRitualEligibility.ColonyCanMilk(p))
 		{
-			if (!skipReason)
-				reason = "MC.RitualRole.NotColonist".Translate();
+			reason = skipReason ? null : "MC.RitualRole.NotColonist".Translate();
 			return false;
 		}
 
 		if (!McCattleRitualEligibility.IsMaxLactatorForRitual(p))
 		{
-			if (!skipReason)
-				reason = "MC.RitualRole.NotMaxLactation".Translate();
+			reason = skipReason ? null : "MC.RitualRole.NotMaxLactation".Translate();
 			return false;
 		}
 
 		if (!McCattleRitualEligibility.QualifiesAsRehabilitatee(p))
 		{
-			if (!skipReason)
-				reason = "MC.RitualRole.NotHighCattleConditioning".Translate();
+			reason = skipReason ? null : "MC.RitualRole.NotHighCattleConditioning".Translate();
 			return false;
 		}
 

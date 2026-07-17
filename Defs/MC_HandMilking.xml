@@ -26,6 +26,7 @@
         <label>hand-milked (pool)</label>
     </HistoryEventDef>
 
+    <!-- 无 Ideo 兜底：阶段对齐 MC_CattleConditioning（7 档），低阶段偏负面、高阶段转正面。 -->
     <ThoughtDef>
         <defName>MC_HandMilkedMemory</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
@@ -36,6 +37,36 @@
                 <label>was hand-milked</label>
                 <description>I was milked by hand. It's… a lot to process.</description>
                 <baseMoodEffect>-2</baseMoodEffect>
+            </li>
+            <li>
+                <label>was hand-milked</label>
+                <description>I was milked by hand. Still awkward, but less sharp than before.</description>
+                <baseMoodEffect>-1</baseMoodEffect>
+            </li>
+            <li>
+                <label>hand-milked (aware)</label>
+                <description>Hand-milking feels familiar now. Embarrassing, but manageable.</description>
+                <baseMoodEffect>0</baseMoodEffect>
+            </li>
+            <li>
+                <label>hand-milked (accepting)</label>
+                <description>I was milked by hand. It felt a little nice.</description>
+                <baseMoodEffect>2</baseMoodEffect>
+            </li>
+            <li>
+                <label>hand-milked (needy)</label>
+                <description>I enjoy getting milked by hand. Relief settles in quickly.</description>
+                <baseMoodEffect>5</baseMoodEffect>
+            </li>
+            <li>
+                <label>hand-milked (craving)</label>
+                <description>Hand-milking soothed me deeply. I want that again soon.</description>
+                <baseMoodEffect>8</baseMoodEffect>
+            </li>
+            <li>
+                <label>hand-milked (cattle minded)</label>
+                <description>Being milked by hand feels right. Calm fills me afterward.</description>
+                <baseMoodEffect>10</baseMoodEffect>
             </li>
         </stages>
     </ThoughtDef>
@@ -68,7 +99,37 @@
             <li>
                 <label>was machine-milked</label>
                 <description>I was hooked to a milker. I feel oddly exposed.</description>
+                <baseMoodEffect>-3</baseMoodEffect>
+            </li>
+            <li>
+                <label>was machine-milked</label>
+                <description>Machine milking still feels undignified, but less shocking.</description>
                 <baseMoodEffect>-2</baseMoodEffect>
+            </li>
+            <li>
+                <label>machine-milked (aware)</label>
+                <description>Being milked by a machine is embarrassing, yet familiar.</description>
+                <baseMoodEffect>-1</baseMoodEffect>
+            </li>
+            <li>
+                <label>machine-milked (accepting)</label>
+                <description>I was milked by a machine. It felt a little nice.</description>
+                <baseMoodEffect>2</baseMoodEffect>
+            </li>
+            <li>
+                <label>machine-milked (needy)</label>
+                <description>I enjoy machine milking more than I expected.</description>
+                <baseMoodEffect>4</baseMoodEffect>
+            </li>
+            <li>
+                <label>machine-milked (craving)</label>
+                <description>The milker emptied me thoroughly. I want that relief again.</description>
+                <baseMoodEffect>6</baseMoodEffect>
+            </li>
+            <li>
+                <label>machine-milked (cattle minded)</label>
+                <description>Hooked up and emptied. This feels like where I belong.</description>
+                <baseMoodEffect>8</baseMoodEffect>
             </li>
         </stages>
     </ThoughtDef>

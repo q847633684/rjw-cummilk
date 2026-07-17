@@ -51,10 +51,13 @@ public static class RjwBreastPoolEconomy
         return false;
     }
 
-    /// <summary><see cref="RjwBreastPoolSnapshot.PoolKey"/> 等基键对应的两侧容量之和（<c>base_L</c>+<c>base_R</c>）。</summary>
+    /// <summary><see cref="RjwBreastPoolSnapshot.PoolKey"/> 等基键对应的组容量：优先单池基键，否则 <c>base_L</c>+<c>base_R</c>。</summary>
     public static float CapacitySumForStableBreastBaseKey(List<FluidPoolEntry> ent, string baseStableKey)
     {
         if (ent == null || string.IsNullOrEmpty(baseStableKey)) return 0f;
+        float unified = CapacityForPoolKey(ent, baseStableKey);
+        if (unified > PoolModelConstants.Epsilon)
+            return unified;
         return CapacityForPoolKey(ent, AppendVirtualBreastStorageSuffix(baseStableKey, true))
             + CapacityForPoolKey(ent, AppendVirtualBreastStorageSuffix(baseStableKey, false));
     }
@@ -101,14 +104,14 @@ public static class RjwBreastPoolEconomy
     }
 
     /// <summary>
-    /// 乳池字典的稳定键：自根到 <see cref="Hediff.Part"/> 的 <c>BodyPartDef.defName</c> 路径（<c>/</c> 分隔）。
-    /// 叶部位含 <see cref="BodyPartRecord.customLabel"/> 时拼入，避免左右同 Def（如双 Breast）键冲突。
-    /// 无 Part 时退化为 <c>hediffDef#index</c>。
+    /// 乳池字典的稳定键：自根到 <see cref="Hediff.Part"/> 的路径，并始终附 <c>#listIndex</c>，
+    /// 避免同 Chest 多条乳房 Hediff 键碰撞（ADR-007）。
     /// </summary>
     public static string MakeStablePoolKey(Hediff h, int listIndex)
     {
         if (h?.def == null) return "";
         BodyPartRecord p = h.Part;
+        string basePath;
         if (p != null)
         {
             var segments = new List<string>(8);
@@ -116,18 +119,31 @@ public static class RjwBreastPoolEconomy
             {
                 string seg = cur.def?.defName ?? "?";
                 if (cur == p && !string.IsNullOrEmpty(cur.customLabel))
-                {
                     seg = seg + "_" + cur.customLabel.Replace(" ", "_").Replace("/", "_");
-                }
-
                 segments.Add(seg);
             }
-
             segments.Reverse();
-            return string.Join("/", segments);
+            basePath = string.Join("/", segments);
         }
-        return $"{h.def.defName}#{listIndex}";
+        else
+            basePath = h.def.defName;
+        return basePath + "#" + listIndex;
     }
+
+    /// <summary>当前是否应对乳组做虚拟左右拆分（见 ADR-007）。</summary>
+    public static bool ShouldSplitVirtualSidesForPawn(Pawn pawn, int groupCount)
+    {
+        if (!MilkCumSettings.breastVirtualSideSplitEnabled)
+            return false;
+        if (groupCount <= 1)
+            return true;
+        return MilkCumSettings.breastVirtualSideSplitMultiPair;
+    }
+
+    /// <summary>拓扑签名片段，供条目缓存失效。</summary>
+    public static string BreastTopologySignature() =>
+        (MilkCumSettings.breastVirtualSideSplitEnabled ? "1" : "0")
+        + (MilkCumSettings.breastVirtualSideSplitMultiPair ? "M" : "S");
 
     /// <summary>侧行对应乳池键：有 RJW 乳房列表下标时用稳定路径键。</summary>
     public static string TryStablePoolKeyForSideRow(RjwBreastPoolSideRow row)
@@ -137,11 +153,12 @@ public static class RjwBreastPoolEconomy
         return null;
     }
 
-    /// <summary>当前泌乳乳房列表的稳定键签名（条数不变时 Part/路径变化也会变），供条目缓存失效检测。</summary>
+    /// <summary>当前泌乳乳房列表的稳定键签名（含拓扑设置），供条目缓存失效检测。</summary>
     public static string BuildBreastListPoolKeySignature(Pawn pawn)
     {
         if (pawn == null) return "";
         var sb = new StringBuilder();
+        sb.Append(BreastTopologySignature()).Append(';');
         var list = pawn.GetBreastListOrEmpty();
         if (list.Count == 0) return sb.ToString();
         for (int i = 0; i < list.Count; i++)
@@ -324,36 +341,52 @@ public static class RjwBreastPoolEconomy
     internal static List<FluidPoolEntry> BuildVirtualLeftRightBreastPoolEntries(Pawn pawn) =>
         BuildBreastPoolEntriesFromSideRows(pawn, GetBreastPoolSideRows(pawn));
 
-    /// <summary>由解剖侧行生成 <c>基键_L/_R</c> 条目并摊入组织适应。</summary>
+    /// <summary>由解剖侧行生成池条目：可选虚拟左右或每组单池（ADR-007）；并摊入组织适应。</summary>
     internal static List<FluidPoolEntry> BuildBreastPoolEntriesFromSideRows(Pawn pawn, List<RjwBreastPoolSideRow> rows)
     {
         var result = new List<FluidPoolEntry>();
         if (pawn == null || rows == null || rows.Count == 0) return result;
         try
         {
+            bool split = ShouldSplitVirtualSidesForPawn(pawn, rows.Count);
             for (int i = 0; i < rows.Count; i++)
             {
                 var r = rows[i];
                 if (r.BreastHediff == null || r.SourceBreastListIndex < 0) continue;
                 string baseKey = MakeStablePoolKey(r.BreastHediff, r.SourceBreastListIndex);
                 BodyPartRecord part = r.BreastHediff.Part;
-                int pi = r.PoolIndex * 2;
-                result.Add(new FluidPoolEntry(
-                    AppendVirtualBreastStorageSuffix(baseKey, true),
-                    FluidSiteKind.BreastLeft,
-                    r.BaseCapacity,
-                    r.FlowMultiplier,
-                    true,
-                    pi,
-                    part));
-                result.Add(new FluidPoolEntry(
-                    AppendVirtualBreastStorageSuffix(baseKey, false),
-                    FluidSiteKind.BreastRight,
-                    r.BaseCapacity,
-                    r.FlowMultiplier,
-                    false,
-                    pi + 1,
-                    part));
+                if (split)
+                {
+                    int pi = r.PoolIndex * 2;
+                    result.Add(new FluidPoolEntry(
+                        AppendVirtualBreastStorageSuffix(baseKey, true),
+                        FluidSiteKind.BreastLeft,
+                        r.BaseCapacity,
+                        r.FlowMultiplier,
+                        true,
+                        pi,
+                        part));
+                    result.Add(new FluidPoolEntry(
+                        AppendVirtualBreastStorageSuffix(baseKey, false),
+                        FluidSiteKind.BreastRight,
+                        r.BaseCapacity,
+                        r.FlowMultiplier,
+                        false,
+                        pi + 1,
+                        part));
+                }
+                else
+                {
+                    // 单池 = 原两侧之和，保持总容量与总进水倍率。
+                    result.Add(new FluidPoolEntry(
+                        baseKey,
+                        FluidSiteKind.None,
+                        r.BaseCapacity * 2f,
+                        r.FlowMultiplier * 2f,
+                        true,
+                        r.PoolIndex,
+                        part));
+                }
             }
 
             PawnMilkPoolExtensions.ApplyCapacityAdaptationToBreastEntries(pawn, result);
@@ -414,21 +447,30 @@ public static class RjwBreastPoolEconomy
     private static void AppendNaturalSide(List<RjwBreastPoolSideRow> result, int poolIdx, Cand c, bool isLeft) =>
         result.Add(new RjwBreastPoolSideRow(poolIdx, c.H, c.BaseCap, c.Flow, isLeft, c.ListIndex));
 
-    /// <summary>该解剖行涉及的储奶键：<c>稳定基键_L</c> 与 <c>_R</c>。</summary>
-    public static void AddVirtualBreastStorageKeysForSideRow(RjwBreastPoolSideRow row, HashSet<string> dest)
+    /// <summary>该解剖行涉及的储奶键（兼容旧名）：请优先用 <see cref="AddStorageKeysForSideRow"/>。</summary>
+    public static void AddVirtualBreastStorageKeysForSideRow(RjwBreastPoolSideRow row, HashSet<string> dest) =>
+        AddStorageKeysForSideRow(row, groupCount: 1, dest);
+
+    /// <summary>按当前拓扑写入该行储奶键。</summary>
+    public static void AddStorageKeysForSideRow(RjwBreastPoolSideRow row, int groupCount, HashSet<string> dest)
     {
         if (dest == null) return;
         string stable = TryStablePoolKeyForSideRow(row);
         if (string.IsNullOrEmpty(stable)) return;
-        dest.Add(AppendVirtualBreastStorageSuffix(stable, true));
-        dest.Add(AppendVirtualBreastStorageSuffix(stable, false));
+        if (ShouldSplitVirtualSidesForPawn(null, groupCount))
+        {
+            dest.Add(AppendVirtualBreastStorageSuffix(stable, true));
+            dest.Add(AppendVirtualBreastStorageSuffix(stable, false));
+        }
+        else
+            dest.Add(stable);
     }
 
     /// <summary>单解剖行对应的稳定基键（无 <c>_L/_R</c>）；存奶子键为 <see cref="AppendVirtualBreastStorageSuffix"/>。</summary>
     public static string GetVirtualBreastStorageKeyForSideRow(RjwBreastPoolSideRow row) =>
         TryStablePoolKeyForSideRow(row);
 
-    /// <summary>高潮产液：<c>base_L</c> 与 <c>base_R</c> 各追加一整份 <paramref name="fullUnit"/>（与 96607df 及 RJW 侧「每侧各一份」手感一致；总行液量约为各半方案的两倍）。</summary>
+    /// <summary>高潮产液：分侧时左右各一份；单池时基键一份×2（与两侧各一份总量一致）。</summary>
     public static void AppendOrgasmMilkTargetsForSideRow(
         RjwBreastPoolSideRow row,
         float fullUnit,
@@ -438,6 +480,12 @@ public static class RjwBreastPoolEconomy
         if (entries == null || toAdd == null || fullUnit <= 0f) return;
         string stable = TryStablePoolKeyForSideRow(row);
         if (string.IsNullOrEmpty(stable)) return;
+        float cUnified = CapacityForPoolKey(entries, stable);
+        if (cUnified > PoolModelConstants.Epsilon)
+        {
+            toAdd.Add((stable, fullUnit * 2f, cUnified));
+            return;
+        }
         string kL = AppendVirtualBreastStorageSuffix(stable, true);
         string kR = AppendVirtualBreastStorageSuffix(stable, false);
         float cL = CapacityForPoolKey(entries, kL);

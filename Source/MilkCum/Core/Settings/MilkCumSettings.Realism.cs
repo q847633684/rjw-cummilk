@@ -88,7 +88,7 @@ internal partial class MilkCumSettings
         Scribe_Values.Look(ref realismComplianceFloor, "MC2.EM.Realism.ComplianceFloor", 0.08f);
         Scribe_Values.Look(ref realismStretchBuffer, "MC2.EM.Realism.StretchBuffer", true);
         Scribe_Values.Look(ref realismStretchExtraFraction, "MC2.EM.Realism.StretchExtraFraction", 0.2f);
-        Scribe_Values.Look(ref realismRjwStretchMilestone, "MC2.EM.Realism.RjwStretchMilestone", false);
+        Scribe_Values.Look(ref realismRjwStretchMilestone, "MC2.EM.Realism.RjwStretchMilestone", true);
         Scribe_Values.Look(ref realismRjwStretchMilestoneSteps, "MC2.EM.Realism.RjwStretchMilestoneSteps", 4f);
         Scribe_Values.Look(ref realismRjwStretchPerSideSync, "MC2.EM.Realism.RjwStretchPerSideSync", true);
         Scribe_Values.Look(ref realismMetabolicGate, "MC2.EM.Realism.MetabolicGate", true);
@@ -116,7 +116,7 @@ internal partial class MilkCumSettings
         Scribe_Values.Look(ref realismStressPainMaxDrop, "MC2.EM.Realism.StressPainMaxDrop", 0.55f);
         Scribe_Values.Look(ref realismStressMoodThreshold, "MC2.EM.Realism.StressMoodThresh", 0.2f);
         Scribe_Values.Look(ref realismStressMoodMaxDrop, "MC2.EM.Realism.StressMoodMaxDrop", 0.35f);
-        Scribe_Values.Look(ref realismWeaningCurve, "MC2.EM.Realism.WeaningCurve", true);
+        Scribe_Values.Look(ref realismWeaningCurve, "MC2.EM.Realism.WeaningCurve", false);
         Scribe_Values.Look(ref realismWeaningHalfLifeDays, "MC2.EM.Realism.WeaningHalfLifeDays", 1.5f);
         Scribe_Values.Look(ref realismCircadian, "MC2.EM.Realism.Circadian", true);
         Scribe_Values.Look(ref realismCircadianAmplitude, "MC2.EM.Realism.CircadianAmplitude", 0.08f);

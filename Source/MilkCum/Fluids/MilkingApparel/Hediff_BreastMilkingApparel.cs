@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MilkCum.CattleConditioning;
 using MilkCum.Fluids.Lactation.Comps;
 using MilkCum.Fluids.Lactation.Helpers;
 using RimWorld;
@@ -32,6 +33,9 @@ public class Hediff_BreastMilkingApparel : HediffWithComps
         var drainedKeys = new List<string>();
         float drained = comp.DrainForConsume(take, drainedKeys);
         if (drained > 0f)
+        {
+            CattleConditioningUtility.NotifyPoolDrained(p, drained);
             comp.SpawnBottlesForDrainedAmount(drained, p, null, drainedKeys, skipMilkingMoodMemories: true);
+        }
     }
 }

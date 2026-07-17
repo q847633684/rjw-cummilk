@@ -7,7 +7,10 @@ using Verse;
 
 namespace MilkCum.CattleConditioning.Ideo;
 
-/// <summary>进食 EM 人奶 / 带产主人奶制品，以及 EM 人乳哺喂完成（约一瓶量）时记录 Ideology 用 <see cref="HistoryEvent"/>（与 HC ConsumedHumanProduce 同意图）。</summary>
+/// <summary>
+/// 进食 EM 人奶 / 带产主人奶制品，以及 EM 人乳哺喂完成（约一瓶量）时记录 Ideology 用 <see cref="HistoryEvent"/>（与 HC ConsumedHumanProduce 同意图）。
+/// 瓶饮/制品<strong>不</strong>记 Provided（见 记忆库/decisions/ADR-005）；供乳方由 <see cref="McHumanMilkProvisionHistory"/> 仅在直接哺乳时写入。
+/// </summary>
 public static class McHumanMilkIngestHistory
 {
 	private static int lastDedupeTick = -1;

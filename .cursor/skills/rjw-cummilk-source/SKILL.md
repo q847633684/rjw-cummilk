@@ -51,7 +51,7 @@ description: Apply rjw-cummilk (Equal Milking) C# source conventions when editin
 
 ## 6. 与记忆库/docs 的对应
 
-- 规格权威：`记忆库/docs/泌乳系统逻辑图.md`（注意：前半可能落后于 SeverityPerDay/60tick 实现，改公式前先对代码与 2026-07 审阅）。
+- 规格权威：`记忆库/docs/泌乳系统逻辑图.md`（文首摘要：SeverityPerDay / 60tick / PoolIndex；改公式前先对代码与 2026-07 审阅）。
 - 参数：`参数联动表.md`；已接管机制清单；Integrations索引。
 - 设计摘要：`记忆库/design/`；目录约定见 Source目录结构梳理。
 

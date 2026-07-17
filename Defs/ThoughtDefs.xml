@@ -117,6 +117,35 @@
             </li>
         </stages>
     </ThoughtDef>
+    <!-- 对齐 HC MilkSore：池近满即胀痛（不要求久未挤） -->
+    <ThoughtDef>
+        <defName>EM_MilkSore</defName>
+        <workerClass>MilkCum.Fluids.Lactation.Thoughts.ThoughtWorker_MilkSore</workerClass>
+        <nullifyingTraits>
+            <li>Masochist</li>
+        </nullifyingTraits>
+        <stages>
+            <li>
+                <label>满胀不适</label>
+                <description>乳房几乎胀满，很不舒服。</description>
+                <baseMoodEffect>-3</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>EM_MilkSore_Masochist</defName>
+        <workerClass>MilkCum.Fluids.Lactation.Thoughts.ThoughtWorker_MilkSore</workerClass>
+        <requiredTraits>
+            <li>Masochist</li>
+        </requiredTraits>
+        <stages>
+            <li>
+                <label>满胀快感</label>
+                <description>乳房几乎胀满……感觉不错。</description>
+                <baseMoodEffect>2</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
     <!-- 规格：乳腺炎/堵塞时负面心情 -->
     <ThoughtDef>
         <defName>EM_Mastitis_Thought</defName>

@@ -4,8 +4,24 @@
 
 ---
 
+## 2026-07-17
+
+- **离线测试基建**：Ideology/Pipe/RJW `Sex` DefOf 补 `[MayRequire]`/`[MayRequireIdeology]`；重建 `Source/MilkCum.Tests`（11 测通过：`FluidPoolState` + 压力/激素）；三份 `*_simulate.py` 重写为 ΔL=raw、SeverityPerDay=0.10；修订 ADR-006（Tests 恢复、妹汁仍延后）。
+- **离线体检**：Release 编译 0 警告；DefOf/Keyed/ADR 抽样通过；domain 常量表去掉已删 B_T/k/E_min。
+
 ## 2026-07-15
 
+- **死代码清理与接线**：删 Shared/Models 三空壳；删恒 1 耐受桩与未用 B_T/k/E_min；分娩 `AddFromBirth` 改用 `BaseValueTBirth`；`CompMilkQuality` 检查信息+市价因子；四层五开关上「导管与模型」UI+Keyed；`Unweaned` 所需 Need 迁常驻 `MC_CattleNeeds.xml`；`EM_MilkSore`/`_Masochist`；Quirk 反射接线；解开 VFEM 工业压酪；realism 里程碑/断奶曲线 Scribe 与字段默认对齐；一张图注明无 Ideo 时 Blessing 门控空。
+- **系统文档收口**：新建 [docs/一张图读懂-泌乳与设置](docs/一张图读懂-泌乳与设置.md) 并 README/index 置顶；逻辑图正文一～六对齐 ADR-007/60tick/全局 Drain；domain/design/缺口矩阵/流体架构术语收口；设置 UI 框架文首改为现行 7 Tab 地图；生理拟真页交叉 hint（Keyed）；过时文档灰条（代码审计/四层待办/吃药模拟）；`Source/索引.md` 池类型/Drain/可选分侧害人细表修正。
+- **可选拟真分侧（ADR-007）**：乳组=每条 RJW 乳房 Hediff；`breastVirtualSideSplitEnabled`（默认 true）+ `breastVirtualSideSplitMultiPair`（默认 false，多对不拆左右）；稳定键附 `#listIndex`；悬停标明虚拟/组池；改设置脏化全图条目缓存。
+- **系统体检 P2**：规格 scrub（双池 PoolIndex、domain、ADR-001/003、逻辑图审计过时标记）；`ModIntegrationGates` 统一 packageId（含 Genes/Onahole 正式 Id、DBH 收紧）；ADR-006 妹汁与 Tests 正式延后。
+- **系统体检 P0/P1**：去畜化手术与 biosculpter de-cattle 调用 `ClearPlacation`；满畜化挤奶 Moody（`cattleConditioningMoodyChance`）；NotMilked leeway 改为 3 日；冲突矩阵月经/MF 改为可选联动。
+- **双源对照**：新增 `design/双源功能缺口矩阵.md`（EM/HC/MilkCum 三列对照；Antilactin、Blessing/Specialist、Unweaned **已补**）；`docs/冲突矩阵与载入策略.md` 确认 `Doop.HumanCattle` + `akaster.equalmilking` 互斥；`index.md` design 节登记。
+- **双源对照落地（代码侧）**：`IsBlessed`/`IsSpecialist` 真门控；`EM_Antilactin`；`Unweaned` + 吸奶挂钩；`ModIntegrationGates` 扩展；死代码清单刷新；Menstruation 实机清单。
+- **Ideo/挤奶门控收口**：`NotifyPoolDrained`→`IncreaseSeverity`；穿戴/Onahole 补钩；成人安抚 Need+Suckle；仪式 Role/PreceptComp/专员饥饿总闸；无 Ideo 挤奶记忆多阶段；子系统摘要与缺口矩阵同步。
+- **P2 文档收口**：ADR-005（瓶饮 Consumed / 哺乳 Provided）；缺口矩阵补 YAMM 延后清单（Placation/Captives/Rearing/NotMilked）；子系统写明心情双轨与 History 边界。
+- **YAMM Ideo 扩展移植**：Placation（心情进水因子挂双池 conditions）+ Rearing meme；Captives 九戒（读 L）；NotMilked_Respected（抑制 EM 久未挤叠乘）；SeekBoobfeed 整套不移植。
+- **文档**：`docs/Menstruation实机核对清单.md`；畜化审阅落地记录更新。
 - **P0 落地（畜化 Ideology 总闸漏检）**：`Source/MilkCum/CattleConditioning/` 下 7 个 `ThoughtWorker_MC_*`、`Patch_Pawn_NeedsTracker_ShouldHaveNeed_MC`、进食/哺乳/供乳 History（`McHumanMilkIngestHistory`/`McHumanMilkNursingHistory`/`McHumanMilkProvisionHistory`）、仪式 Outcome（`RitualOutcomeEffectWorker_MC_CattleBlessing`/`Rehabilitation`）、`HediffComp_MC_LimitHediffStage`、`JobDriver_MC_HandMilkHuman` 结算前统一补 `cattleConditioningSystemEnabled` 早退。见 `design/代码审阅-畜化调教-2026-07.md` 落地记录。
 - **P1 落地（品质双轨合流）**：`CompEquallyMilkable.GetMilkQualityForProducer` 成为瓶品质唯一权威路径；`enableMilkQuality` 开启时直接取 `HediffComp_EqualMilkingLactating.GetMilkQuality()`，关闭时回退旧 L 二档启发式；急性病灶硬覆盖不变。同时修复该文件内两处乱码注释。见 `design/代码审阅-泌乳系统核心逻辑-2026-07.md`。
 - **自检（Menstruation 显示）**：静态复核 `SyncBaseFullness`/`TryBridgeExternalWrites`，未发现明显逻辑 bug；RJW_Menstruation 月经 Gizmo 显示条件与本 mod `fullness` 字段无直接依赖，结论写入待办清单，保持「需实机」未勾选。

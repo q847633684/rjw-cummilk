@@ -35,15 +35,11 @@ namespace MilkCum.Fluids.Cum.Reactions
             if (ReactionUtility.PawnHasFittingTrait(pawn, traitsThatDislike) && !ReactionUtility.PawnHasFittingTrait(pawn, traitsThatLike))
                 return 0;
 
-            // Then we do the same for Quirks. But Traits > Quirks
-            // TODO
-            // 1.6 quirks now in a seperate mod, notalways ran.
-            /*
+            // Then we do the same for Quirks. But Traits > Quirks（Quirk API 可选，无子 mod 时恒 false）
             if (ReactionUtility.PawnHasFittingQuirk(pawn, quirksThatLike) && !ReactionUtility.PawnHasFittingQuirk(pawn, quirksThatDislike))
                 return LastStage();
             if (ReactionUtility.PawnHasFittingQuirk(pawn, quirksThatDislike) && !ReactionUtility.PawnHasFittingQuirk(pawn, quirksThatLike))
                 return 0;
-            */
 
             // Otherwise, if there are draws or nothing else happening, we look up the thresholds of the record.
             for (int i = minimumValueforStage.Count - 1; i > 0; i--)

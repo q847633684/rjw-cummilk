@@ -33,6 +33,12 @@
         <!-- Custom Macros -->
         <OutDirBase>../../Versions/$(Configuration)</OutDirBase>
     </PropertyGroup>
+    <!-- 测试工程不写 Versions/，也不生成 XML 文档 -->
+    <PropertyGroup Condition="'$(MSBuildProjectName)' == 'MilkCum.Tests'">
+        <OutDir>bin\$(Configuration)\</OutDir>
+        <GenerateDocumentationFile>false</GenerateDocumentationFile>
+        <IsPackable>false</IsPackable>
+    </PropertyGroup>
     <PropertyGroup Condition="'$(Configuration)' == '1.6'">
         <DefineConstants>$(DefineConstants);v1_6</DefineConstants>
     </PropertyGroup>

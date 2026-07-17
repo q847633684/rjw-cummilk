@@ -83,6 +83,14 @@ public static class ChildcareHelper
 
         DubsBadHygieneIntegration.SatisfyThirst(baby, actualDrained);
 
+        // 畜化开启时：吸奶成功则挂/刷新未断奶（对齐 HC Suckle Postfix）
+        if (actualDrained > 0f && MilkCumSettings.cattleConditioningSystemEnabled && MilkCumDefOf.Unweaned != null && baby.health != null)
+        {
+            Hediff uw = baby.health.GetOrAddHediff(MilkCumDefOf.Unweaned);
+            if (uw != null)
+                uw.Severity = 1f;
+        }
+
         Caravan caravan = baby.GetCaravan();
         if (caravan != null && feeder.GetCaravan() == caravan)
             feeder.mindState.BreastfeedCaravan(baby, nutritionEquivalent / maxLevel);

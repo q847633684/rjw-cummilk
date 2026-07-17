@@ -1,7 +1,7 @@
 # CattleConditioning 子系统
 
 - **type**: design  
-- **date**: 2026-07-14  
+- **date**: 2026-07-15  
 - **tags**: #畜化 #CattleConditioning #Ideo  
 - **路径**: `Source/MilkCum/CattleConditioning/`（约 39 个 `.cs`）
 
@@ -19,16 +19,16 @@
 
 | 子目录/文件 | 职责 |
 |-------------|------|
-| `CattleConditioningUtility` | 牛铃检测、挤奶扣池后 severity |
+| `CattleConditioningUtility` | 牛铃；扣池后经 `MC_MilkingSeverityUtility` 推畜化 |
 | `HediffComp_MC_*` | 日衰减、阶段限制 |
 | `Jobs/JobDriver_MC_HandMilkHuman` | 人类手挤（乳池 + 社交） |
 | `Needs/` | `Need_MC_HumanMilkProduct`、`Need_MC_NursingComfort` |
-| `Ideo/` | Precept、仪式、ThoughtWorker、人奶需求 |
-| `Harmony/` | 饥饿/生育/进食历史等 Patch |
+| `Ideo/` | Precept、仪式、ThoughtWorker、人奶需求；角色/PreceptComp 均早退总闸 |
+| `Harmony/` | 饥饿/生育/进食历史等 Patch（专员饥饿乘算总闸关→1） |
 | `McHandMilkingUtilities` | 手挤/机挤社交与历史钩子 |
 | `RecipeWorker_MC_DecattleStabilize` | 去畜化稳定手术 |
 
-与穿戴挤奶、Onahole 机挤的交叉：机挤社交经 `OnaholeMilkingCompat` → `McHandMilkingSocial`；穿戴采集路径可 `skipMilkingMoodMemories`。
+与穿戴挤奶、Onahole 机挤的交叉：扣池成功后均 `NotifyPoolDrained`；机挤社交经 `OnaholeMilkingCompat` → `McHandMilkingSocial`；穿戴采集 `skipMilkingMoodMemories`。
 
 ---
 
@@ -36,7 +36,13 @@
 
 - **可读/可钩**：`CompEquallyMilkable` 扣池、产瓶、设置总闸。
 - **不应**：重写 `UpdateMilkPools` / L 衰减公式。
-- **心情**：可能与 `EM_AllowedMilking` 等叠加，见 [代码审阅-畜化调教-2026-07](代码审阅-畜化调教-2026-07.md)。
+- **挤奶不推 Lactating Severity**：有意架构差；Ideo 仪式资格读 **L**（`CurrentLactationAmount`），药/进水仍管 Lactating。
+- **畜化 bump**：`NotifyPoolDrained` → `IncreaseSeverity(cattle, lactating, bump)`（祝福/专员/阶段门控生效）。
+- **心情双轨**：畜化手/机挤 `skipMilkingMoodMemories: true`，跳过 `EM_Allowed/ForcedMilking`，改写 `MC_*History` + Ideo PreceptComp 或无 Ideo 多阶段 `MC_*MilkedMemory`（按畜化阶段）。
+- **History**：瓶饮只 Consumed（见 [ADR-005](../decisions/ADR-005-瓶饮Consumed与哺乳Provided.md)）；Provided / 安抚仅直接哺乳。
+- **成人安抚 Need**：须 `NursingComfort_Desired` + `AdultNursingSocial_Positive`；`JobGiver_ActiveSuckle` 在安抚条低时也会找乳源。
+- **Placation / Moody**：`HediffComp_MC_CattleMoodFactorTracker` → 进水 conditions×心情。Placation 仪式永久；满畜化挤奶有概率 Moody（设置 `cattleConditioningMoodyChance`）。康复仪式 / 去畜化手术 / biosculpter de-cattle 均 `ClearPlacation`。
+- **Captives / NotMilked / Rearing**：见 `Mods/Ideology/Defs/MC_CattleIdeology_Captives.xml`、`…_Placation.xml`、Provision 挂 NotMilked。NotMilked：满池 + 距上次挤 ≥3 日（对齐 HC leeway）。
 
 ---
 
@@ -44,6 +50,7 @@
 
 - [系统结构总览](系统结构总览.md)
 - [Source目录结构梳理](Source目录结构梳理.md)
+- [双源功能缺口矩阵](双源功能缺口矩阵.md)
 - [Integrations索引](../docs/Integrations索引.md)（Onahole）
 
-**最后与代码核对**：2026-07-14
+**最后与代码核对**：2026-07-15

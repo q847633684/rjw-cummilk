@@ -183,4 +183,11 @@
   <Cumpilation_SlugStuffed.stages.1.label>鼓胀</Cumpilation_SlugStuffed.stages.1.label>
   <Cumpilation_SlugStuffed.stages.2.label>满</Cumpilation_SlugStuffed.stages.2.label>
   <Cumpilation_SlugStuffed.stages.3.label>过度饱腹</Cumpilation_SlugStuffed.stages.3.label>
+
+  <!-- Unweaned（畜化：吸奶后挂上） -->
+  <Unweaned.label>未断奶</Unweaned.label>
+  <Unweaned.description>尚未断奶，会渴望哺乳安抚。大约十日可自然消退；若在完全断奶前再次吸到奶，会重新计时。\n\n主要出现在婴儿/儿童哺乳之后；成年后若仍哺乳，也可能保留此状态。</Unweaned.description>
+  <Unweaned.stages.0.label>将近干净</Unweaned.stages.0.label>
+  <Unweaned.stages.1.label>仍需安抚</Unweaned.stages.1.label>
+  <Unweaned.stages.2.label>强烈渴求</Unweaned.stages.2.label>
 </LanguageData>

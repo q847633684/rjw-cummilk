@@ -1,3 +1,4 @@
+using MilkCum.Core.Settings;
 using RimWorld;
 using Verse;
 
@@ -8,6 +9,8 @@ public class PreceptComp_MC_MemorySocialThought : PreceptComp_SelfTookMemoryThou
 {
 	public override void Notify_MemberTookAction(HistoryEvent ev, Precept precept, bool canApplySelfTookThoughts)
 	{
+		if (!MilkCumSettings.cattleConditioningSystemEnabled)
+			return;
 		if (ev.def != eventDef || !canApplySelfTookThoughts)
 			return;
 		Pawn doer = ev.args.GetArg<Pawn>(HistoryEventArgsNames.Doer);

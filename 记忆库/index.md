@@ -2,17 +2,23 @@
 
 按类型与标签聚合的记忆条目目录。新增条目后请在本页对应类型下补充链接与简短说明。
 
+> **先读**：[一张图读懂-泌乳与设置](docs/一张图读懂-泌乳与设置.md)（权威入口与设置导航）。
+
 ---
 
 ## docs（规格文档，由原 Docs/ 迁移）
 
 | 标题 | 路径 | 说明 |
 |------|------|------|
+| **一张图读懂（置顶）** | [docs/一张图读懂-泌乳与设置](docs/一张图读懂-泌乳与设置.md) | 3 分钟：权威优先级、拓扑、设置地图、勿读清单 |
 | 规格文档索引 | [docs/README](docs/README.md) | 泌乳逻辑图、参数表、清单、模拟与脚本的入口 |
-| 泌乳系统逻辑图 | [docs/泌乳系统逻辑图](docs/泌乳系统逻辑图.md) | 端到端流程、公式与常数、双池/进水/挤奶（权威规格） |
+| 泌乳系统逻辑图 | [docs/泌乳系统逻辑图](docs/泌乳系统逻辑图.md) | 端到端流程；**以文首摘要为准**，正文已与 ADR-007 对齐 |
+| 泌乳系统逻辑图-代码审计 (已废弃) | [docs/泌乳系统逻辑图-代码审计](docs/泌乳系统逻辑图-代码审计.md) | 2025-03；勿当现行规格 |
+| 四层模型升级-代码待办 (已废弃作权威) | [docs/四层模型升级-代码待办](docs/四层模型升级-代码待办.md) | 历史分阶段勾选 |
+| 吃药泌乳模拟 (已废弃) | [docs/吃药泌乳模拟](docs/吃药泌乳模拟.md) | 仍写 30tick/PairIndex |
 | 参数联动表 | [docs/参数联动表](docs/参数联动表.md) | 设置参数—影响逻辑—建议联动 |
 | 游戏已接管变量与机制清单 | [docs/游戏已接管变量与机制清单](docs/游戏已接管变量与机制清单.md) | 原版/RJW 已接管项，本 mod 只读不重写 |
-| 药品Def变量参考 | [docs/药品Def变量参考](docs/药品Def变量参考.md) | 药品 ThingDef/ingestible 与本 mod 三种药品 |
+| 药品Def变量参考 | [docs/药品Def变量参考](docs/药品Def变量参考.md) | 药品 ThingDef/ingestible 与本 mod 催乳/抑乳药品 |
 | RJW 乳房定义参数与使用说明 | [docs/RJW乳房定义与rjw-cummilk使用说明](docs/RJW乳房定义与rjw-cummilk使用说明.md) | RJW 乳房 Def/API 参数与本 mod 的读写边界、代码映射 |
 | RJW 数据对齐与第三方集成 | [docs/RJW数据对齐清单与第三方集成](docs/RJW数据对齐清单与第三方集成.md) | 跟 RJW 走的范围、本 mod 自有边界、基因/药与容量档、API 与桥接 |
 | 耐受系统重构设计 | [docs/耐受系统重构设计](docs/耐受系统重构设计.md) | E_tol、进水/衰减公式、落地修改清单 |
@@ -22,6 +28,7 @@
 | Integrations 索引 | [docs/Integrations索引](docs/Integrations索引.md) | C# `Integration/` 与根 `Integrations/` 职责；RJW/Pipe/Dubs/Onahole/VNPE/Ballz |
 | Harmony Patch 主题清单 | [docs/HarmonyPatch主题清单](docs/HarmonyPatch主题清单.md) | 主 mod / RJW / Pipe 的 Patch 按主题分类与注册顺序 |
 | 冲突矩阵与载入策略 | [docs/冲突矩阵与载入策略](docs/冲突矩阵与载入策略.md) | 互斥、排序、可选联动的 packageId 级矩阵与维护准则 |
+| Menstruation 实机核对清单 | [docs/Menstruation实机核对清单](docs/Menstruation实机核对清单.md) | RJW 月经 Gizmo「不显示」实机步骤（待跑） |
 | 其它 | 见 [docs/README](docs/README.md) | 待办、建议评估、模拟、设置UI、脚本、报错记录、Integrations、泌乳池优化实现方案等 |
 
 ---
@@ -43,7 +50,7 @@
 |------|------|-----------|
 | 设计决策概览 | [design/00-概览](design/00-概览.md) | 设计决策概览与撰写指引 |
 | 泌乳逻辑前提：仅在有乳房时进行 | [design/泌乳前提-仅在有乳房时](design/泌乳前提-仅在有乳房时.md) | #双池 #泌乳前提 #乳房 #GetBreastPoolEntries |
-| 双池结构与 PairIndex、选侧规则 | [design/双池与PairIndex](design/双池与PairIndex.md) | #双池 #PairIndex #选侧 #GetBreastPoolEntries #DrainForConsume |
+| 双池结构与 PairIndex、选侧规则 | [design/双池与PairIndex](design/双池与PairIndex.md) | #双池 #PoolIndex #选侧（文件名含旧称 PairIndex） |
 | 泌乳刷新策略与性能 | [design/泌乳刷新策略与性能](design/泌乳刷新策略与性能.md) | #tick #性能 #CompTick #LOD |
 | 泌乳与胀满因果顺序 | [design/泌乳与胀满因果顺序](design/泌乳与胀满因果顺序.md) | #双池 #胀满 #泌乳 #逻辑 |
 | 快满时：停产、回缩、溢出与补营养 | [design/快满-停产-回缩-溢出](design/快满-停产-回缩-溢出.md) | #双池 #回缩 #溢出 #压力 |
@@ -71,6 +78,7 @@
 | 代码审阅：药物系统实现确认 | [design/代码审阅-药物系统实现确认](design/代码审阅-药物系统实现确认.md) | #审阅 #药物 #吸收延迟 #耐受公式 #WorldComponent_MilkCumAbsorptionDelay |
 | 奶与奶制品权限开放接口 | [design/奶与奶制品权限开放接口](design/奶与奶制品权限开放接口.md) | #权限 #开放接口 #AllowSucklerHandlers #CanConsumeMilkProductHandlers #扩展 |
 | 拟真子系统开关清单与优先级 | [design/拟真子系统开关清单与优先级](design/拟真子系统开关清单与优先级.md) | #拟真 #顺应性 #代谢门控 #漏奶 #RJW形变 #优先级 #P0P1P2 |
+| 双源功能缺口矩阵 | [design/双源功能缺口矩阵](design/双源功能缺口矩阵.md) | #对照 #EqualMilking #HumanCattle #Antilactin #Unweaned #缺口 |
 
 ---
 
@@ -99,10 +107,13 @@
 | 标题 | 路径 | 摘要/标签 |
 |------|------|-----------|
 | 关键决策概览 | [decisions/00-概览](decisions/00-概览.md) | 关键决策概览与 ADR 模板 |
-| ADR-001：进水 60 tick、L 衰减 200 tick | [decisions/ADR-001-进水与衰减周期](decisions/ADR-001-进水与衰减周期.md) | #tick #进水 #衰减 |
+| ADR-001：进水 60 tick、L↔SeverityPerDay | [decisions/ADR-001-进水与衰减周期](decisions/ADR-001-进水与衰减周期.md) | #tick #进水 #衰减 |
 | ADR-002：吸收延迟基准 15000 tick | [decisions/ADR-002-吸收延迟基准](decisions/ADR-002-吸收延迟基准.md) | #吸收延迟 |
-| ADR-003：选侧「相同时先左」 | [decisions/ADR-003-选侧先左](decisions/ADR-003-选侧先左.md) | #选侧 #DrainForConsume |
+| ADR-003：选侧「满度相同时先左」 | [decisions/ADR-003-选侧先左](decisions/ADR-003-选侧先左.md) | #选侧 #DrainForConsume |
 | ADR-004：信息卡统计补丁移除 | [decisions/ADR-004-信息卡统计补丁移除](decisions/ADR-004-信息卡统计补丁移除.md) | #信息卡 #SpecialDisplayStats #RaceProperties |
+| ADR-005：瓶饮 Consumed / 哺乳 Provided | [decisions/ADR-005-瓶饮Consumed与哺乳Provided](decisions/ADR-005-瓶饮Consumed与哺乳Provided.md) | #Ideo #History #人奶 |
+| ADR-006：妹汁延后；Tests 已恢复 | [decisions/ADR-006-妹汁与单元测试延后](decisions/ADR-006-妹汁与单元测试延后.md) | #妹汁 #测试（Tests 2026-07-17 恢复） |
+| ADR-007：可选拟真分侧与乳组 | [decisions/ADR-007-可选拟真分侧与乳组](decisions/ADR-007-可选拟真分侧与乳组.md) | #双池 #拟真 #多种族 |
 
 ---
 
@@ -129,12 +140,12 @@
 
 | 标签 | 含义 | 典型条目 |
 |------|------|----------|
-| #双池 | 左右池、多对、容量/流速/进水 | design/双池与PairIndex、domain/00-概览 |
-| #PairIndex | 按对分组、同一对左右 | design/双池与PairIndex |
-| #选侧 | 挤奶/吸奶先取哪一侧、preferLeft | design/双池与PairIndex、ADR-003 |
+| #双池 | 乳组、可选虚拟左右、容量/流速/进水 | design/双池与PairIndex、ADR-007、一张图读懂 |
+| #PoolIndex | 乳组/侧拓扑序号（旧称 PairIndex） | design/双池与PairIndex、ADR-007 |
+| #选侧 | 挤奶/吸奶先取哪一侧、满度平局先左 | design/双池与PairIndex、ADR-003 |
 | #耐受 | E_tol、药物效果、GetProlactinToleranceFactor | domain/代码常量与公式对应、Docs 泌乳逻辑图 |
 | #EMDefOf | 本 mod Def 引用方式 | conventions/EMDefOf与代码位置 |
-| #tick | 30/200/2000 tick 周期 | ADR-001、domain/代码常量与公式对应 |
+| #tick | 60/200/2000 tick 周期 | ADR-001、domain/代码常量与公式对应 |
 | #吸收延迟 | 服药后延迟生效、BaseAbsorptionDelayTicks | ADR-002、domain/代码常量与公式对应 |
 | #信息卡 | Dialog_InfoCard、SpecialDisplayStats、不再注入统计 | decisions/ADR-004-信息卡统计补丁移除 |
 | #参数 | 设置参数与行为联动 | domain/快速参考、[docs/参数联动表](docs/参数联动表.md) |

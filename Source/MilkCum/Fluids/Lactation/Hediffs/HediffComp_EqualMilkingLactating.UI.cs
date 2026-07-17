@@ -152,7 +152,6 @@ public partial class HediffComp_EqualMilkingLactating
         {
             stringBuilder.AppendLine("remainingDays(computed): " + RemainingDays.ToString("F2"));
             stringBuilder.AppendLine("currentLactationAmount(L): " + currentLactationAmount.ToString("F3"));
-            stringBuilder.AppendLine("effectiveDrugFactor(E): " + GetEffectiveDrugFactor().ToString("F3"));
             if (CompEquallyMilkable != null)
             {
                 stringBuilder.AppendLine("pool L: " + CompEquallyMilkable.LeftFullness.ToString("F3") + " R: " + CompEquallyMilkable.RightFullness.ToString("F3"));

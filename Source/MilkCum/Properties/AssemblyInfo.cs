@@ -1,4 +1,7 @@
 using System.Reflection;
+using System.Runtime.CompilerServices;
+
+[assembly: InternalsVisibleTo("MilkCum.Tests")]
 
 [assembly: AssemblyTitle("MilkCum")]
 [assembly: AssemblyDescription("rjw-cummilk (Equal Milking)")]

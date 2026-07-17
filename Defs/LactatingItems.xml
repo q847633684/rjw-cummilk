@@ -166,4 +166,27 @@
             </li>
         </comps>
     </ThingDef>
+
+    <!-- Equal Milking 停泌乳药：降低 Lactating Severity；见 IngestionOutcomeDoer_ReduceLactation -->
+    <ThingDef ParentName="EM_DrugBase">
+        <defName>EM_Antilactin</defName>
+        <label>Antilactin</label>
+        <techLevel>Medieval</techLevel>
+        <graphicData>
+            <texPath>Things/Item/Ingestible/Antilactin</texPath>
+        </graphicData>
+        <statBases>
+            <MarketValue>20</MarketValue>
+        </statBases>
+        <ingestible>
+            <outcomeDoers>
+                <li Class="MilkCum.Fluids.Lactation.IngestionOutcomeDoer_ReduceLactation">
+                    <severityReduction>1</severityReduction>
+                </li>
+            </outcomeDoers>
+        </ingestible>
+        <costList>
+            <MedicineHerbal>1</MedicineHerbal>
+        </costList>
+    </ThingDef>
 </Defs>

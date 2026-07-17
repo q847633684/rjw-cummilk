@@ -113,6 +113,11 @@ internal static class BreastPoolTooltipHelper
         var sb = new StringBuilder();
         sb.AppendLine("EM.PoolBreastSectionHeader".Translate(sectionLabel));
         sb.AppendLine();
+        if (MilkCumSettings.breastVirtualSideSplitEnabled)
+            sb.AppendLine("EM.PoolBreastTooltipVirtualSideHint".Translate());
+        else
+            sb.AppendLine("EM.PoolBreastTooltipGroupOnlyHint".Translate());
+        sb.AppendLine();
         if (showSiblingPairHint)
         {
             sb.AppendLine("EM.PoolBreastTooltipSiblingPairHint".Translate());

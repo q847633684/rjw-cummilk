@@ -5,6 +5,7 @@ using Verse;
 using RimWorld;
 using MilkCum.Core.Utils;
 using MilkCum.Fluids.Cum.Leaking.Patch;
+using MilkCum.Fluids.Lactation.Helpers;
 using MilkCum.Harmony;
 using MilkCum.Harmony.Compatibility;
 using MilkCum.Integration.Onahole;
@@ -23,6 +24,7 @@ public static class ModInit
         EventHelper.OnPostNewGame += MilkCumMod.Settings.UpdateMilkCumSettings;
         EventHelper.OnPostLoadGame += MilkCumMod.Settings.UpdateMilkCumSettings;
         EventHelper.OnSettingsChanged += GeneHelper.ReloadImpliedGenes;
+        EventHelper.OnSettingsChanged += DirtyAllBreastPoolEntryCaches;
         EventHelper.OnPostLoadLong += Init;
 
         HarmonyLib.Harmony Harmony = MilkCumMod.Harmony;
@@ -72,6 +74,21 @@ public static class ModInit
         Patch_SealCum_StopLeaking_MenstruationFluids.ApplyIfPossible(MilkCumMod.Harmony);
         OnaholeMilkingCompat.ApplyIfPossible(MilkCumMod.Harmony);
         VnpeNutrientPasteCompat.ApplyIfPossible(MilkCumMod.Harmony);
+    }
+
+    /// <summary>改拓扑设置后脏化全图乳池条目缓存，触发键迁移（ADR-007）。</summary>
+    static void DirtyAllBreastPoolEntryCaches()
+    {
+        if (Current.ProgramState != ProgramState.Playing || Find.Maps == null)
+            return;
+        for (int m = 0; m < Find.Maps.Count; m++)
+        {
+            Map map = Find.Maps[m];
+            if (map?.mapPawns?.AllPawnsSpawned == null) continue;
+            var pawns = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < pawns.Count; i++)
+                pawns[i]?.CompEquallyMilkable()?.SetEntriesCacheDirty();
+        }
     }
 
     public static void Init()

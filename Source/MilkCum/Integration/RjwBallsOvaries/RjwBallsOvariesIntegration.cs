@@ -1,5 +1,6 @@
 using System;
 using MilkCum.Core.Settings;
+using MilkCum.Integration;
 using RimWorld;
 using rjw;
 using UnityEngine;
@@ -18,7 +19,8 @@ public static class RjwBallsOvariesIntegration
 
     static RjwBallsOvariesIntegration()
     {
-        IsModActive = ModLister.GetModWithIdentifier("TeheeItsMe525.RJWGenderOrgansMod") != null
+        // 正式闸：Gates packageId。Def 兜底仅防「已装器官 Def、列表检测失败」的边缘存档，不算半开许可。
+        IsModActive = ModIntegrationGates.RjwBallsOvariesActive
             || DefDatabase<HediffDef>.GetNamedSilentFail("GenericTesticles") != null;
     }
 

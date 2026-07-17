@@ -118,10 +118,4 @@ internal partial class MilkCumSettings
 
 	internal static float GetProlactinTolerance(Pawn pawn)
 		=> pawn?.health?.hediffSet?.GetFirstHediffOfDef(MilkCumDefOf.EM_Prolactin_Tolerance)?.Severity ?? 0f;
-
-	/// <summary>水池进水与泌乳流速不再乘本 mod 自算耐受系数；给药合并与 Hediff severity 以原版/XML 为准。</summary>
-	internal static float GetProlactinToleranceFactor(Pawn pawn) => 1f;
-
-	/// <summary>兼容旧调用；恒为 1，耐受不再用作泌乳倍率。</summary>
-	internal static float GetProlactinToleranceFactor(float toleranceSeverity) => 1f;
 }

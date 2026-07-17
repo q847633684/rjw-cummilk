@@ -1,3 +1,5 @@
+using MilkCum.CattleConditioning;
+using MilkCum.Core;
 using RimWorld;
 using Verse;
 
@@ -37,6 +39,12 @@ namespace MilkCum.Fluids.Cum.Fluids
             if (hediff.Severity > target)
             {
                 hediff.Severity = target;
+            }
+
+            // de-cattle：清 Placation/Moody（joyous 为永久开关，仅降 Severity 不够）。
+            if (Props.hediffDef == MilkCumDefOf.MC_CattleConditioning)
+            {
+                hediff.TryGetComp<HediffComp_MC_CattleMoodFactorTracker>()?.ClearPlacation();
             }
         }
     }

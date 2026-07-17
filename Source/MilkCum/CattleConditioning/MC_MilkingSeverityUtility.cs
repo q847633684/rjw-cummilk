@@ -140,16 +140,28 @@ public static class MC_MilkingSeverityUtility
 		return limitBreaks?.Where(lb => curStageIndex >= lb.limit - 1).LastOrDefault();
 	}
 
-	private static bool IsBlessed(Pawn pawn) => false;
+	private static bool IsBlessed(Pawn pawn) =>
+		pawn?.health?.hediffSet != null
+		&& MilkCumDefOf.MC_CattleBlessing != null
+		&& pawn.health.hediffSet.HasHediff(MilkCumDefOf.MC_CattleBlessing);
 
 	private static bool BlessedCanIncreaseSeverity(Hediff hediff, Pawn pawn) =>
 		hediff.def == HediffDefOf.Lactating && IsBlessed(pawn);
 
-	private static bool IsSpecialist(Pawn pawn) => false;
+	private static bool IsSpecialist(Pawn pawn) =>
+		pawn?.Ideo != null
+		&& MilkCumDefOf.MC_IdeoRole_CattleSpecialist != null
+		&& pawn.Ideo.GetRole(pawn)?.def == MilkCumDefOf.MC_IdeoRole_CattleSpecialist;
 
-	private static bool SpecialistIsOverCattle(Hediff hediff, Pawn pawn) => false;
+	private static bool SpecialistIsOverCattle(Hediff hediff, Pawn pawn) =>
+		IsSpecialist(pawn)
+		&& hediff.def == MilkCumDefOf.MC_CattleConditioning
+		&& hediff.CurStageIndex > CattleMaxStageForSpecialist;
 
-	private static bool SpecialistCanStillIncreaseSeverity(Hediff hediff, Pawn pawn) => false;
+	private static bool SpecialistCanStillIncreaseSeverity(Hediff hediff, Pawn pawn) =>
+		IsSpecialist(pawn)
+		&& hediff.def == MilkCumDefOf.MC_CattleConditioning
+		&& hediff.CurStageIndex < CattleMaxStageForSpecialist;
 
 	private static bool CanIncreaseWithoutDrug(Hediff hediff)
 	{

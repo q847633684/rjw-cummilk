@@ -32,6 +32,18 @@
     </ThoughtDef>
 
     <ThoughtDef>
+        <defName>MC_NotMilked_Respected</defName>
+        <workerClass>MilkCum.CattleConditioning.Ideo.ThoughtWorker_MC_NotMilkedSociallyAcceptable</workerClass>
+        <stages>
+            <li>
+                <label>not getting milked</label>
+                <description>I haven't been milked while I'm supposed to be providing milk to my community. This is disgraceful.</description>
+                <baseMoodEffect>-10</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+
+    <ThoughtDef>
         <defName>MC_ProvidedHumanMilk_Hated</defName>
         <durationDays>3</durationDays>
         <validWhileDespawned>true</validWhileDespawned>
@@ -78,6 +90,9 @@
                 <eventDef>MC_HistoryProvidedHumanMilkStrict</eventDef>
                 <thought>MC_ProvidedHumanMilkSocial_Respected</thought>
             </li>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_NotMilked_Respected</thought>
+            </li>
         </comps>
     </PreceptDef>
     <PreceptDef>
@@ -91,6 +106,9 @@
             <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_MemorySocialThought">
                 <eventDef>MC_HistoryProvidedHumanMilk</eventDef>
                 <thought>MC_ProvidedHumanMilkSocial_Respected</thought>
+            </li>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_NotMilked_Respected</thought>
             </li>
         </comps>
     </PreceptDef>

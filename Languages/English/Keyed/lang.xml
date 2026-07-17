@@ -144,6 +144,9 @@
     <EM.Cattle.HandMilkHcStyle>HC-style hand milking job for humanlikes (pool drain + MC social; uses wait then burst drain)</EM.Cattle.HandMilkHcStyle>
     <EM.Cattle.HandMilkDurationFactor>Hand milk wait length factor: {0} (× ~2500 ticks)</EM.Cattle.HandMilkDurationFactor>
     <EM.Cattle.MachineMilkSocial>Machine milking social (human on milking spot): interaction + history after pool drain</EM.Cattle.MachineMilkSocial>
+    <EM.Cattle.MoodyChance>Moody chance after max-cattle milking: {0}</EM.Cattle.MoodyChance>
+    <EM.Cattle.MoodyLetterLabel>Moody human cattle</EM.Cattle.MoodyLetterLabel>
+    <EM.Cattle.MoodyLetterText>Due to regular milking with high mood, {0} has been conditioned to produce milk faster according to their mood.\n\nMilk inflow is faster with high mood without costing extra food, but it will slow down with low mood.</EM.Cattle.MoodyLetterText>
     <MC.DecattleStabilizeSelf>{0}'s cattle conditioning was stabilized.</MC.DecattleStabilizeSelf>
     <MC.DecattleStabilizeOther>{0} stabilized {1}'s cattle conditioning.</MC.DecattleStabilizeOther>
     <EM.SectionDesc_NutritionIntegration>Food ↔ milk pool: mechanoid nutrition→energy factor; lactation extra hunger; reabsorb on shrink. Same logic as in Core → Breastfeed.</EM.SectionDesc_NutritionIntegration>
@@ -223,6 +226,15 @@
     <EM.MenuProlactinShow>Menu: show give prolactin to {0}</EM.MenuProlactinShow>
     <EM.BreastPoolBaseCapacityRjwVolumeOnly>Per-side base capacity is always RJW BreastSize.volume (L) × the coefficient below (no pool entry if volume is invalid).</EM.BreastPoolBaseCapacityRjwVolumeOnly>
     <EM.BreastPoolLayoutVirtualLRFixed>Breast pool layout: virtual left / right (fixed)</EM.BreastPoolLayoutVirtualLRFixed>
+    <EM.BreastVirtualSideSplit>Virtual left/right split (realism)</EM.BreastVirtualSideSplit>
+    <EM.BreastVirtualSideSplitDesc>When on, each breast group stores milk in virtual left and right slots (not RJW body parts). When off, each RJW breast hediff is one pool.</EM.BreastVirtualSideSplitDesc>
+    <EM.BreastVirtualSideSplitMultiPair>Also split multi-breast races</EM.BreastVirtualSideSplitMultiPair>
+    <EM.BreastVirtualSideSplitMultiPairDesc>When off (default), races with multiple breast hediffs keep one pool per group to avoid doubling sides. When on, every group splits L/R.</EM.BreastVirtualSideSplitMultiPairDesc>
+    <EM.BreastPoolLayoutVirtualLROptional>Layout: virtual L/R per group (multi-pair also split)</EM.BreastPoolLayoutVirtualLROptional>
+    <EM.BreastPoolLayoutVirtualLRHumanLike>Layout: virtual L/R for single-group; multi-group = one pool each</EM.BreastPoolLayoutVirtualLRHumanLike>
+    <EM.BreastPoolLayoutGroupOnly>Layout: one pool per breast group (no L/R)</EM.BreastPoolLayoutGroupOnly>
+    <EM.PoolBreastTooltipVirtualSideHint>Virtual side slots (mod realism)—not separate RJW body parts.</EM.PoolBreastTooltipVirtualSideHint>
+    <EM.PoolBreastTooltipGroupOnlyHint>Group pool (one tank per RJW breast hediff).</EM.PoolBreastTooltipGroupOnlyHint>
     <EM.RjwNippleStageFlowBonusPct>Nipple-stage flow bonus %: {0}</EM.RjwNippleStageFlowBonusPct>
     <EM.RjwNippleStageFlowBonusPctDesc>When RJW breast stage label contains “Nipple”, multiply lactation inflow / orgasm milk fluid bonus by (1 + this%/100). 0 = off. Clamped to about ±15%.</EM.RjwNippleStageFlowBonusPctDesc>
     <EM.RjwBreastCapacityCoefficient>Breast capacity coefficient: {0}</EM.RjwBreastCapacityCoefficient>
@@ -248,6 +260,21 @@
     <EM.AllowMastitisDesc>When disabled, mastitis will not be triggered by full pool, hygiene or injury.</EM.AllowMastitisDesc>
     <EM.EnableInflammationModel>Enable lactation inflammation model (per-side I)</EM.EnableInflammationModel>
     <EM.EnableInflammationModelDesc>When off, per-side inflammation I, drain relief, and mastitis-from-I are skipped. MTB mastitis (full pool, hygiene, injury) still follows Allow mastitis.</EM.EnableInflammationModelDesc>
+    <EM.UISection.FourLayerToggles>Four-layer model toggles</EM.UISection.FourLayerToggles>
+    <EM.UISection.FourLayerTogglesDesc>Pressure, letdown reflex, hormone saturation, tissue adaptation, and bottle milk quality. Most default on; milk quality defaults off.</EM.UISection.FourLayerTogglesDesc>
+    <EM.EnablePressureFactor>Enable pressure soft-stop (P)</EM.EnablePressureFactor>
+    <EM.EnablePressureFactorDesc>When on, high fullness reduces inflow via pressure factor.</EM.EnablePressureFactorDesc>
+    <EM.EnableLetdownReflex>Enable letdown reflex (R)</EM.EnableLetdownReflex>
+    <EM.EnableLetdownReflexDesc>Milking/suckling raises per-side R, temporarily boosting inflow.</EM.EnableLetdownReflexDesc>
+    <EM.EnableHormoneSaturation>Enable hormone saturation drive</EM.EnableHormoneSaturation>
+    <EM.EnableHormoneSaturationDesc>Maps L through a saturating drive curve instead of raw L for inflow.</EM.EnableHormoneSaturationDesc>
+    <EM.EnableTissueAdaptation>Enable tissue adaptation</EM.EnableTissueAdaptation>
+    <EM.EnableTissueAdaptationDesc>Slow capacity adaptation (theta/omega) from long-term stretch and drain.</EM.EnableTissueAdaptationDesc>
+    <EM.EnableMilkQuality>Enable bottle milk quality</EM.EnableMilkQuality>
+    <EM.EnableMilkQualityDesc>Writes CompMilkQuality on bottles; shows quality in inspect, scales market value, and raises inflammation crit when quality is high.</EM.EnableMilkQualityDesc>
+    <EM.MilkQuality.Inspect>Milk quality: {0}</EM.MilkQuality.Inspect>
+    <EM.MilkQuality.StatLabel>Milk quality</EM.MilkQuality.StatLabel>
+    <EM.MilkQuality.StatDesc>Set at bottling from the producer's lactation state (L, inflammation). Affects market value when the quality toggle is on.</EM.MilkQuality.StatDesc>
     <EM.InflammationModelSection>--- Inflammation I (per breast side) ---</EM.InflammationModelSection>
     <EM.InflammationAlpha>Stasis strength (alpha): {0}</EM.InflammationAlpha>
     <EM.InflammationAlphaDesc>Multiplier for stasis term: alpha times (excess above threshold) to the exponent; excess is side fullness P minus stasis threshold (vs stretch cap).</EM.InflammationAlphaDesc>
@@ -327,6 +354,8 @@
     <EM.OptionalMod_VEFCore>Vanilla Expanded Framework (core)</EM.OptionalMod_VEFCore>
     <EM.OptionalMod_RJWGenes>RJW Genes</EM.OptionalMod_RJWGenes>
     <EM.OptionalMod_BallzGonads>RJW Balls &amp; Ovaries (gonads)</EM.OptionalMod_BallzGonads>
+    <EM.OptionalMod_Onahole>RJW Onahole Extension</EM.OptionalMod_Onahole>
+    <EM.OptionalMod_VNPE>Vanilla Nutrient Paste Expanded</EM.OptionalMod_VNPE>
     <EM.MilkOverflowMote>Milk overflow</EM.MilkOverflowMote>
     <EM.FullPoolLetterTitle>Needs milking</EM.FullPoolLetterTitle>
     <EM.FullPoolLetterText>{0} has been at full milk pool for over a day; consider milking to avoid discomfort or overflow.</EM.FullPoolLetterText>
@@ -436,6 +465,7 @@
     <!-- Realism SYS-01..09 (optional; default off) -->
     <EM.Realism.Section>Physiological realism (optional)</EM.Realism.Section>
     <EM.Realism.SectionDesc>Independent toggles SYS-01–10 and SYS-02c. Most default on for new installs; values already saved in mod settings are kept. SYS-10 lactation establishment defaults off. Duct burst length, conductance, and tissue θ/ω are on Balance → Duct &amp; model, not here. See mod memory design doc.</EM.Realism.SectionDesc>
+    <EM.Realism.TopologyElsewhereHint>Virtual left/right breast pools (ADR-007) are on Lactation → Balance · Core — not this page.</EM.Realism.TopologyElsewhereHint>
     <EM.Realism.ComplianceInflow>SYS-01 Nonlinear compliance inflow</EM.Realism.ComplianceInflow>
     <EM.Realism.StretchBuffer>SYS-02a Stretch cap (per-side extra fraction)</EM.Realism.StretchBuffer>
     <EM.Realism.RjwStretchMilestone>SYS-02b RJW stretch severity milestones</EM.Realism.RjwStretchMilestone>
@@ -466,5 +496,7 @@
     <MC.RitualRole.NotHighCattleConditioning>MC cattle conditioning is not high enough (need accepting stage or higher).</MC.RitualRole.NotHighCattleConditioning>
     <MC.RitualRole.NotCattleSpecialist>Must hold the MC cattle specialist role.</MC.RitualRole.NotCattleSpecialist>
     <MC.RitualRole.NoIdeo>Must have an ideoligion.</MC.RitualRole.NoIdeo>
+    <MC.RitualRole.SystemDisabled>Cattle conditioning is disabled in mod settings.</MC.RitualRole.SystemDisabled>
+    <MC.RitualRole.AlreadyPlacated>Already permanently placated (joyous milk production).</MC.RitualRole.AlreadyPlacated>
     <MC.RoleRequirement.MaxLactationPool>Requires very high breast milk pool (lactation).</MC.RoleRequirement.MaxLactationPool>
 </LanguageData>

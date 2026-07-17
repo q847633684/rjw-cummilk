@@ -10,6 +10,8 @@ public static class MilkCumDefOf
     public static EffecterDef EM_Milk;
     public static ThingDef EM_Prolactin;
     public static ThingDef EM_Lucilactin;
+    /// <summary>停泌乳药（Equal Milking Antilactin）：降低/清除 Lactating。</summary>
+    public static ThingDef EM_Antilactin;
     public static ThingDef EM_HumanMilk;
     public static ThingDef EM_HumanMilkPartial;
     public static ThingDef EM_MilkingPump;
@@ -44,6 +46,8 @@ public static class MilkCumDefOf
     public static ThoughtDef EM_AllowedMilking;
     public static ThoughtDef EM_MilkPoolFull;
     public static ThoughtDef EM_LongTimeNotMilked;
+    public static ThoughtDef EM_MilkSore;
+    public static ThoughtDef EM_MilkSore_Masochist;
     public static HediffDef EM_Mastitis;
     public static HediffDef EM_LactationalMilkStasis;
     public static HediffDef EM_BreastAbscess;
@@ -66,12 +70,19 @@ public static class MilkCumDefOf
     public static HediffDef EM_AbsorptionDelay;
 
     // 管道系统（VE Framework 可选）：仅主 mod 可解析的 Def 类型；DesignatorDropdownGroupDef/PipeNetDef 在 PipeSystem 项目中用 GetNamed
+    [MayRequire("oskarpotocki.vanillafactionsexpanded.core")]
     public static DesignationCategoryDef EM_PipeNetworks;
+    [MayRequire("oskarpotocki.vanillafactionsexpanded.core")]
     public static ThingDef EM_MilkTap;
+    [MayRequire("oskarpotocki.vanillafactionsexpanded.core")]
     public static ThingDef EM_HumanMilkTap;
+    [MayRequire("oskarpotocki.vanillafactionsexpanded.core")]
     public static ThingDef EM_MilkPipe;
+    [MayRequire("oskarpotocki.vanillafactionsexpanded.core")]
     public static ThingDef EM_UndergroundMilkPipe;
+    [MayRequire("oskarpotocki.vanillafactionsexpanded.core")]
     public static ThingDef EM_MilkValve;
+    [MayRequire("oskarpotocki.vanillafactionsexpanded.core")]
     public static ThingDef EM_MilkContainer;
 
     /// <summary>可穿戴阴茎挤奶装置（原 Milking Machine mod 迁入）。</summary>
@@ -81,6 +92,7 @@ public static class MilkCumDefOf
     public static HediffDef EM_Hediff_PenisMilkingApparel;
     public static HediffDef EM_Hediff_BreastMilkingApparel;
     /// <summary>RJW 性需求；用于穿戴式阴茎挤奶的刺激结算。</summary>
+    [MayRequire("rim.job.world")]
     public static NeedDef Sex;
 
     /// <summary>泌乳池进水倍率；基础 1，Hediff statOffsets 累加（Petification pet_cow 等第三方联动）。</summary>
@@ -103,55 +115,97 @@ public static class MilkCumDefOf
     public static ThoughtDef MC_MachineMilkedMemory;
 
     /// <summary>Ideology 子包：畜化仪式 / Meme；与 Mods/Ideology/Defs 中 defName 一致。</summary>
+    [MayRequireIdeology]
     public static HediffDef MC_CattleBlessing;
+    [MayRequireIdeology]
     public static PreceptDef MC_IdeoRole_CattleSpecialist;
+    [MayRequireIdeology]
     public static PreceptDef MC_ExHumanCattleExalted;
+    [MayRequireIdeology]
     public static ThoughtDef MC_ExHumanCattle_Expectation;
+    [MayRequireIdeology]
     public static ThoughtDef MC_IsLactator;
+    [MayRequireIdeology]
     public static ThoughtDef MC_Lactating_Unacceptable_Childbearer;
+    [MayRequireIdeology]
     public static ThoughtDef MC_Lactating_Unacceptable_NotChildbearer;
 
     /// <summary>Ideology：人奶进食历史事件与心情；与 Mods/Ideology/Defs/MC_CattleIdeology_Consumption.xml 同步。</summary>
+    [MayRequireIdeology]
     public static HistoryEventDef MC_HistoryConsumedHumanMilk;
+    [MayRequireIdeology]
     public static HistoryEventDef MC_HistoryConsumedHumanMilkStrict;
+    [MayRequireIdeology]
     public static ThoughtDef MC_ConsumedHumanMilk_Desired;
+    [MayRequireIdeology]
     public static ThoughtDef MC_NoConsumedHumanMilk_Desired;
+    [MayRequireIdeology]
     public static PreceptDef MC_HumanMilkConsumption_Desired;
+    [MayRequireIdeology]
     public static PreceptDef MC_HumanMilkConsumption_DesiredStrict;
 
     /// <summary>Ideology：人乳供乳方历史与心情；与 Mods/Ideology/Defs/MC_CattleIdeology_Provision.xml 同步。</summary>
+    [MayRequireIdeology]
     public static HistoryEventDef MC_HistoryProvidedHumanMilk;
+    [MayRequireIdeology]
     public static HistoryEventDef MC_HistoryProvidedHumanMilkStrict;
+    [MayRequireIdeology]
     public static ThoughtDef MC_ProvidedHumanMilkSocial_Respected;
+    [MayRequireIdeology]
     public static ThoughtDef MC_ProvidedHumanMilk_Hated;
+    [MayRequireIdeology]
     public static ThoughtDef MC_ProvidedHumanMilkSocial_Hated;
+    [MayRequireIdeology]
+    public static PreceptDef MC_HumanMilkProvision_Respected;
+    [MayRequireIdeology]
+    public static PreceptDef MC_HumanMilkProvision_RespectedStrict;
 
     /// <summary>未断奶哺乳不适；与 Mods/Ideology/Defs/MC_CattleIdeology_Consumption.xml 同步。</summary>
+    [MayRequireIdeology]
     public static ThoughtDef MC_UnweanedNursingDiscomfort;
+    /// <summary>未断奶状态（吸奶后挂上，约 10 日 SeverityPerDay 消退；对齐 HC Unweaned）。常驻 Def。</summary>
+    public static HediffDef Unweaned;
 
     /// <summary>扩展哺乳历史；与 Mods/Ideology/Defs/MC_CattleIdeology_NursingHistory.xml 同步。</summary>
+    [MayRequireIdeology]
     public static HistoryEventDef MC_HistoryProvidedHumanMilk_Animal;
+    [MayRequireIdeology]
     public static HistoryEventDef MC_HistoryConsumedHumanMilk_NonHumanNursing;
+    [MayRequireIdeology]
     public static HistoryEventDef MC_HistoryNursingComfortHuman;
 
     /// <summary>成人哺乳社交议题；与 Mods/Ideology/Defs/MC_CattleIdeology_AdultNursingSocial.xml 同步。</summary>
+    [MayRequireIdeology]
     public static IssueDef MC_Issue_AdultNursingSocial;
+    [MayRequireIdeology]
     public static PreceptDef MC_AdultNursingSocial_Positive;
+    [MayRequireIdeology]
     public static PreceptDef MC_AdultNursingSocial_Negative;
 
-    /// <summary>Ideology 需求条与哺乳安抚议题；与 Mods/Ideology/Defs/MC_CattleIdeology_Needs.xml 等同步。</summary>
+    /// <summary>人奶摄入 / 哺乳安抚 Need（常驻 Defs/CattleConditioning/MC_CattleNeeds.xml）。</summary>
     public static NeedDef MC_Need_HumanMilkProduct;
     public static NeedDef MC_Need_NursingComfort;
+    /// <summary>Ideology 哺乳安抚议题；与 Mods/Ideology/Defs 同步。</summary>
+    [MayRequireIdeology]
     public static IssueDef MC_Issue_NursingComfort;
+    [MayRequireIdeology]
     public static PreceptDef MC_NursingComfort_Desired;
+    [MayRequireIdeology]
     public static ThoughtDef MC_NoNursingComfort_Desired;
+    [MayRequireIdeology]
     public static ThoughtDef MC_ConsumedNursingComfort_Desired;
+    [MayRequireIdeology]
     public static ThoughtDef MC_ConsumedNursingComfortSocial_Desired;
 
     /// <summary>跨物种哺乳议题；与 Mods/Ideology/Defs/MC_CattleIdeology_NursingMilkSource.xml 同步。</summary>
+    [MayRequireIdeology]
     public static IssueDef MC_Issue_NursingMilkSource;
+    [MayRequireIdeology]
     public static PreceptDef MC_NursingMilkSource_HumansOnly;
+    [MayRequireIdeology]
     public static PreceptDef MC_NursingMilkSource_Any;
+    [MayRequireIdeology]
     public static ThoughtDef MC_NursedFromNonHuman_Disapproved;
+    [MayRequireIdeology]
     public static ThoughtDef MC_ProvidedHumanMilkToAnimal_Disapproved;
 }

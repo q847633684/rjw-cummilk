@@ -154,6 +154,9 @@ public class Widget_AdvancedSettings
 			Widgets.Label(durRect.LeftPart(0.55f), "EM.Cattle.HandMilkDurationFactor".Translate(MilkCumSettings.cattleConditioningHandMilkDurationFactor.ToString("0.##")));
 			MilkCumSettings.cattleConditioningHandMilkDurationFactor = Widgets.HorizontalSlider(durRect.RightPart(0.42f), MilkCumSettings.cattleConditioningHandMilkDurationFactor, 0.25f, 2.5f);
 			Widgets.CheckboxLabeled(list.GetRect(UNIT_SIZE), "EM.Cattle.MachineMilkSocial".Translate(), ref MilkCumSettings.cattleConditioningMachineMilkSocial);
+			var moodyRect = list.GetRect(UNIT_SIZE);
+			Widgets.Label(moodyRect.LeftPart(0.55f), "EM.Cattle.MoodyChance".Translate(MilkCumSettings.cattleConditioningMoodyChance.ToStringPercent()));
+			MilkCumSettings.cattleConditioningMoodyChance = Widgets.HorizontalSlider(moodyRect.RightPart(0.42f), MilkCumSettings.cattleConditioningMoodyChance, 0f, 1f);
 		}
 		list.Gap(8f);
 		GUI.color = Color.gray;
@@ -242,11 +245,13 @@ public class Widget_AdvancedSettings
 	private static IEnumerable<(string LabelKey, bool Active)> OptionalModDevRows()
 	{
 		yield return ("EM.OptionalMod_RJW", ModIntegrationGates.RjwModActive);
-		yield return ("EM.OptionalMod_DBH", DubsBadHygieneIntegration.IsDubsBadHygieneActive());
-		yield return ("EM.OptionalMod_VEFCore", ModLister.GetModWithIdentifier("oskarpotocki.vanillafactionsexpanded.core") != null);
-		yield return ("EM.OptionalMod_RJWGenes", ModLister.GetModWithIdentifier("vegapnk.rjw.genes") != null);
+		yield return ("EM.OptionalMod_DBH", ModIntegrationGates.DubsBadHygieneActive);
+		yield return ("EM.OptionalMod_VEFCore", ModIntegrationGates.PipeSystemActive);
+		yield return ("EM.OptionalMod_RJWGenes", ModIntegrationGates.RjwGenesActive);
 		yield return ("EM.OptionalMod_RJWMenstruation", ModIntegrationGates.RjwMenstruationPackActive);
-		yield return ("EM.OptionalMod_BallzGonads", RjwBallsOvariesIntegration.IsModActive);
+		yield return ("EM.OptionalMod_BallzGonads", ModIntegrationGates.RjwBallsOvariesActive);
+		yield return ("EM.OptionalMod_Onahole", ModIntegrationGates.OnaholeActive);
+		yield return ("EM.OptionalMod_VNPE", ModIntegrationGates.VnpeActive);
 	}
 
 	private static string AbbrevPoolKeyForDev(string key)
@@ -313,7 +318,11 @@ public class Widget_AdvancedSettings
 			return;
 		}
 
-		list.Label("EM.BreastPoolLayoutVirtualLRFixed".Translate());
+		list.Label(MilkCumSettings.breastVirtualSideSplitEnabled
+			? (MilkCumSettings.breastVirtualSideSplitMultiPair
+				? "EM.BreastPoolLayoutVirtualLROptional".Translate()
+				: "EM.BreastPoolLayoutVirtualLRHumanLike".Translate())
+			: "EM.BreastPoolLayoutGroupOnly".Translate());
 		var entries = pawn.GetResolvedBreastPoolEntries();
 		if (entries == null || entries.Count == 0)
 		{
@@ -631,6 +640,7 @@ public class Widget_AdvancedSettings
 		GUI.color = Color.gray;
 		list.Label("EM.Realism.Section".Translate());
 		list.Label("EM.Realism.SectionDesc".Translate());
+		list.Label("EM.Realism.TopologyElsewhereHint".Translate());
 		GUI.color = Color.white;
 		list.Gap(4f);
 		void Toggle(string key, ref bool v)
@@ -706,7 +716,25 @@ public class Widget_AdvancedSettings
 		list.Label("EM.BreastPoolBaseCapacityRjwVolumeOnly".Translate());
 		GUI.color = Color.white;
 		list.Gap(4f);
-		list.Label("EM.BreastPoolLayoutVirtualLRFixed".Translate());
+		bool prevSplit = MilkCumSettings.breastVirtualSideSplitEnabled;
+		bool prevMulti = MilkCumSettings.breastVirtualSideSplitMultiPair;
+		Rect rSplit = list.GetRect(UNIT_SIZE);
+		Widgets.CheckboxLabeled(rSplit, "EM.BreastVirtualSideSplit".Translate(), ref MilkCumSettings.breastVirtualSideSplitEnabled);
+		TooltipHandler.TipRegion(rSplit, "EM.BreastVirtualSideSplitDesc".Translate());
+		if (MilkCumSettings.breastVirtualSideSplitEnabled)
+		{
+			Rect rMulti = list.GetRect(UNIT_SIZE);
+			Widgets.CheckboxLabeled(rMulti, "EM.BreastVirtualSideSplitMultiPair".Translate(), ref MilkCumSettings.breastVirtualSideSplitMultiPair);
+			TooltipHandler.TipRegion(rMulti, "EM.BreastVirtualSideSplitMultiPairDesc".Translate());
+		}
+		if (prevSplit != MilkCumSettings.breastVirtualSideSplitEnabled || prevMulti != MilkCumSettings.breastVirtualSideSplitMultiPair)
+			EventHelper.TriggerSettingsChanged();
+		list.Gap(4f);
+		GUI.color = Color.gray;
+		list.Label(MilkCumSettings.breastVirtualSideSplitEnabled
+			? "EM.BreastPoolLayoutVirtualLROptional".Translate()
+			: "EM.BreastPoolLayoutGroupOnly".Translate());
+		GUI.color = Color.white;
 		list.Gap(4f);
 		Rect rCapCoeff = list.GetRect(UNIT_SIZE);
 		float capCoeff = MilkCumSettings.rjwBreastCapacityCoefficient;
@@ -799,6 +827,38 @@ public class Widget_AdvancedSettings
 		DrawEmUISectionHeading(list, "EM.UISection.PoolSchematicPreview", "EM.UISection.PoolSchematicPreviewDesc", 0f);
 		Rect rSchematic = list.GetRect(298f);
 		LactationPoolSchematicGraph.DrawInRect(rSchematic);
+		list.Gap(6f);
+
+		DrawEmUISectionHeading(list, "EM.UISection.FourLayerToggles", "EM.UISection.FourLayerTogglesDesc", 0f);
+		Rect rPressure = list.GetRect(UNIT_SIZE);
+		bool enablePressure = MilkCumSettings.enablePressureFactor;
+		Widgets.CheckboxLabeled(rPressure, "EM.EnablePressureFactor".Translate(), ref enablePressure, false);
+		MilkCumSettings.enablePressureFactor = enablePressure;
+		TooltipHandler.TipRegion(rPressure, "EM.EnablePressureFactorDesc".Translate());
+		list.Gap(2f);
+		Rect rLetdown = list.GetRect(UNIT_SIZE);
+		bool enableLetdown = MilkCumSettings.enableLetdownReflex;
+		Widgets.CheckboxLabeled(rLetdown, "EM.EnableLetdownReflex".Translate(), ref enableLetdown, false);
+		MilkCumSettings.enableLetdownReflex = enableLetdown;
+		TooltipHandler.TipRegion(rLetdown, "EM.EnableLetdownReflexDesc".Translate());
+		list.Gap(2f);
+		Rect rHormone = list.GetRect(UNIT_SIZE);
+		bool enableHormone = MilkCumSettings.enableHormoneSaturation;
+		Widgets.CheckboxLabeled(rHormone, "EM.EnableHormoneSaturation".Translate(), ref enableHormone, false);
+		MilkCumSettings.enableHormoneSaturation = enableHormone;
+		TooltipHandler.TipRegion(rHormone, "EM.EnableHormoneSaturationDesc".Translate());
+		list.Gap(2f);
+		Rect rTissue = list.GetRect(UNIT_SIZE);
+		bool enableTissue = MilkCumSettings.enableTissueAdaptation;
+		Widgets.CheckboxLabeled(rTissue, "EM.EnableTissueAdaptation".Translate(), ref enableTissue, false);
+		MilkCumSettings.enableTissueAdaptation = enableTissue;
+		TooltipHandler.TipRegion(rTissue, "EM.EnableTissueAdaptationDesc".Translate());
+		list.Gap(2f);
+		Rect rMilkQ = list.GetRect(UNIT_SIZE);
+		bool enableMilkQ = MilkCumSettings.enableMilkQuality;
+		Widgets.CheckboxLabeled(rMilkQ, "EM.EnableMilkQuality".Translate(), ref enableMilkQ, false);
+		MilkCumSettings.enableMilkQuality = enableMilkQ;
+		TooltipHandler.TipRegion(rMilkQ, "EM.EnableMilkQualityDesc".Translate());
 		list.Gap(6f);
 
 		DrawEmUISectionHeading(list, "EM.UISection.TissueAdaptation", "EM.UISection.TissueAdaptationDesc", 0f);

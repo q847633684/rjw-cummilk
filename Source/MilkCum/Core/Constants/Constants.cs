@@ -8,17 +8,11 @@ public static class Constants
     public const float UNIT_SIZE = 32f;
 }
 
-/// <summary>水池模型常量：规格第七节、第一节、十四节已定。详见 记忆库/domain/代码常量与公式对应。</summary>
+/// <summary>水池模型常量。详见 记忆库/domain/代码常量与公式对应。旧 B_T/k/E_min 自算衰减已废弃（L 走 SeverityPerDay）。</summary>
 public static class PoolModelConstants
 {
-    /// <summary>基础值_T（B_T）：每日基础衰减 = 1/(B_T×有效药效系数)。</summary>
-    public const float BaseValueT = 3f;
-    /// <summary>分娩时 L 增量（不乘有效药效系数），单位与 L 一致（归一化容量）。</summary>
+    /// <summary>分娩时 L 增量（不乘有效药效系数），单位与 L 一致。</summary>
     public const float BaseValueTBirth = 10f;
-    /// <summary>有效药效系数下限：max(1−耐受, 0.05)。</summary>
-    public const float EffectiveDrugFactorMin = 0.05f;
-    /// <summary>负反馈系数 k：每日衰减 = 1/(B_T×E) + k×L。τ≈1/k 游戏日。建议 [0.002, 0.05]。</summary>
-    public const float NegativeFeedbackK = 0.01f;
     /// <summary>L 下限：L 小于此值时视为 0，泌乳结束。避免浮点长期接近 0 不结束。</summary>
     public const float LactationEndEpsilon = 1E-5f;
 

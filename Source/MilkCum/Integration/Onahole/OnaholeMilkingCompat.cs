@@ -4,7 +4,9 @@ using HarmonyLib;
 using MilkCum.CattleConditioning;
 using MilkCum.Core.Settings;
 using MilkCum.Fluids.Shared.Comps;
+using MilkCum.Integration;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace MilkCum.Integration.Onahole;
@@ -19,7 +21,7 @@ internal static class OnaholeMilkingCompat
 {
     public static void ApplyIfPossible(HarmonyLib.Harmony harmony)
     {
-        if (harmony == null || ModLister.GetModWithIdentifier("rim.job.world.onahole.ext") == null)
+        if (harmony == null || !ModIntegrationGates.OnaholeActive)
         {
             Log.Message("[MilkCum][OnaholeCompat] Skipped: Onahole mod not active.");
             return;
@@ -89,6 +91,8 @@ internal static class OnaholeMilkingCompat
 
         if (MilkCumSettings.cattleConditioningSystemEnabled && MilkCumSettings.cattleConditioningMachineMilkSocial)
         {
+            // 池单位≈瓶数；Onahole 扣池在外部，此处按产出量推进畜化。
+            CattleConditioningUtility.NotifyPoolDrained(pawn, Mathf.Max(1f, thing.stackCount));
             McHandMilkingSocial.NotifyAfterMachineMilking(null, pawn);
         }
     }

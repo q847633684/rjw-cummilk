@@ -32,6 +32,8 @@ internal partial class MilkCumSettings : ModSettings
 	public static float cattleConditioningHandMilkDurationFactor = 1f;
 	/// <summary>畜化总闸开启时：人类在挤奶台上完成乳池机挤后写入 Interaction/History（对齐 HC 机挤后社交层）。</summary>
 	public static bool cattleConditioningMachineMilkSocial = true;
+	/// <summary>满畜化挤奶时开启 Moody（心情进水因子）的概率；对齐 HC <c>moodyCattleChance</c> 默认 0.03。</summary>
+	public static float cattleConditioningMoodyChance = 0.03f;
 	public static bool femaleAnimalAdultAlwaysLactating = false;
 	public static bool showMechOptions = true;
 	public static bool showColonistOptions = true;
@@ -97,6 +99,10 @@ internal partial class MilkCumSettings : ModSettings
 	public static float lactatingGainCapModPercent = 0.10f;
 	/// <summary>RJW 胸围容量系数：单侧基容量 = RJW <c>BreastSize.volume</c>（升）× 本系数（再裁剪上限）；无有效体积则为 0、不进池。默认 2。仅当 RJW（rim.job.world）在列表中时乳房池使用 RJW 数据。流速仍独立走 <c>GetFluidMultiplier</c>。</summary>
 	public static float rjwBreastCapacityCoefficient = 2f;
+	/// <summary>拟真：每乳组拆虚拟左/右储奶格（ADR-007）。默认 true 保持既有双池；关则每组单池。</summary>
+	public static bool breastVirtualSideSplitEnabled = true;
+	/// <summary>拟真分侧开启时：多乳组（多条乳房 Hediff）是否也拆左右。默认 false，多对种族每组单池。</summary>
+	public static bool breastVirtualSideSplitMultiPair = false;
 	/// <summary>RJW 乳房阶段标签含 “Nipple” 时，对进水/高潮产液流速倍率施加的百分比修正（0=关闭）；限制在约 ±15% 内。</summary>
 	public static float rjwNippleStageFlowBonusPercent = 0f;
 	/// <summary>泌乳期临时体型增益（0~1 段）：RJW Severity 增量，满 L 时生效；默认 0.15。</summary>
@@ -184,6 +190,7 @@ internal partial class MilkCumSettings : ModSettings
 		Scribe_Values.Look(ref cattleConditioningHandMilkHcStyleJob, "MC2.EM.CattleHandMilkHcStyleJob", true);
 		Scribe_Values.Look(ref cattleConditioningHandMilkDurationFactor, "MC2.EM.CattleHandMilkDurationFactor", 1f);
 		Scribe_Values.Look(ref cattleConditioningMachineMilkSocial, "MC2.EM.CattleMachineMilkSocial", true);
+		Scribe_Values.Look(ref cattleConditioningMoodyChance, "MC2.EM.CattleMoodyChance", 0.03f);
 		Scribe_Values.Look(ref femaleAnimalAdultAlwaysLactating, "MC2.EM.FemaleAnimalAdultAlwaysLactating", false);
 		Scribe_Values.Look(ref showMechOptions, "MC2.EM.ShowMechOptions", true);
 		Scribe_Values.Look(ref showColonistOptions, "MC2.EM.ShowColonistOptions", true);
@@ -202,6 +209,8 @@ internal partial class MilkCumSettings : ModSettings
 		Scribe_Values.Look(ref lactatingGainEnabled, "MC2.EM.LactatingGainEnabled", true);
 		Scribe_Values.Look(ref lactatingGainCapModPercent, "MC2.EM.LactatingGainCapModPercent", 0.10f);
 		Scribe_Values.Look(ref rjwBreastCapacityCoefficient, "MC2.EM.RjwBreastCapacityCoefficient", 2f);
+		Scribe_Values.Look(ref breastVirtualSideSplitEnabled, "MC2.EM.BreastVirtualSideSplit", true);
+		Scribe_Values.Look(ref breastVirtualSideSplitMultiPair, "MC2.EM.BreastVirtualSideSplitMultiPair", false);
 		Scribe_Values.Look(ref rjwNippleStageFlowBonusPercent, "MC2.EM.RjwNippleStageFlowBonusPct", 0f);
 		Scribe_Values.Look(ref rjwLactatingSeverityBonus, "MC2.EM.RjwLactatingSeverityBonus", 0.15f);
 		Scribe_Values.Look(ref rjwLactatingStretchSeverityBonus, "MC2.EM.RjwLactatingStretchSeverityBonus", 0.05f);
