@@ -10,7 +10,14 @@ public static class ExtensionHelper
 {
     public static void Set(this CompProperties_Milkable comp, RaceMilkType value)
     {
-        comp.milkDef = DefDatabase<ThingDef>.GetNamed(value.milkTypeDefName, true);
+        if (comp == null || value == null) return;
+        // 不可挤或未配产物时 milkTypeDefName 常为 null；勿用 GetNamed(..., errorOnFail:true)
+        ThingDef milkDef = null;
+        if (!string.IsNullOrEmpty(value.milkTypeDefName))
+            milkDef = DefDatabase<ThingDef>.GetNamedSilentFail(value.milkTypeDefName);
+        milkDef ??= DefDatabase<ThingDef>.GetNamedSilentFail("Milk") ?? MilkCumDefOf.EM_HumanMilk;
+        if (milkDef != null)
+            comp.milkDef = milkDef;
         comp.milkIntervalDays = 1;
         comp.milkFemaleOnly = false;
     }
@@ -27,7 +34,9 @@ public static class ExtensionHelper
                 props = pawn.def.GetCompProperties<CompProperties_Milkable>() ??
                     new CompProperties_Milkable()
                     {
-                        milkDef = pawn.MilkDef() ?? DefDatabase<ThingDef>.GetNamed("Milk", true),
+                        milkDef = pawn.MilkDef()
+							?? DefDatabase<ThingDef>.GetNamedSilentFail("Milk")
+							?? MilkCumDefOf.EM_HumanMilk,
                         milkAmount = (int)pawn.MilkAmount(),
                         milkIntervalDays = 1,
                         milkFemaleOnly = false

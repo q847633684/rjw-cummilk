@@ -20,6 +20,7 @@ internal static class ModIntegrationGates
 	public const string PackageIdOnaholeExt = "rim.job.world.onahole.ext";
 	public const string PackageIdVnpe = "VanillaExpanded.VNutrientE";
 	public const string PackageIdVefCore = "OskarPotocki.VanillaFactionsExpanded.Core";
+	public const string PackageIdUnleashedGastronomy = "rjw.unleashed.gastronomy";
 
 	public static readonly bool RjwModActive;
 	/// <summary>列表中存在 RJW Menstruation（rjw.menstruation）时 true；用于启发式周期类 Hediff 联动，不保证 API 稳定。</summary>
@@ -31,6 +32,8 @@ internal static class ModIntegrationGates
 	public static readonly bool OnaholeActive;
 	public static readonly bool VnpeActive;
 	public static readonly bool PipeSystemActive;
+	/// <summary>RJW Unleashed Gastronomy；人奶分类/粉末炼乳由 XML LoadFolders 联动，无专用 C# Harmony。</summary>
+	public static readonly bool UnleashedGastronomyActive;
 
 	static ModIntegrationGates()
 	{
@@ -42,6 +45,7 @@ internal static class ModIntegrationGates
 		OnaholeActive = IsActive(PackageIdOnaholeExt);
 		VnpeActive = IsActive(PackageIdVnpe) || IsActive("vanillaexpanded.vnutriente");
 		PipeSystemActive = IsActive(PackageIdVefCore) || IsActive("oskarpotocki.vanillafactionsexpanded.core");
+		UnleashedGastronomyActive = IsActive(PackageIdUnleashedGastronomy);
 	}
 
 	/// <summary>ModLister 对 packageId 大小写不敏感；统一经此入口便于审计。</summary>

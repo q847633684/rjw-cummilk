@@ -12,7 +12,7 @@
     <!-- 主 Tab / 子 Tab：按体液 + 横切分层 -->
     <EM.Tab.Lactation>泌乳</EM.Tab.Lactation>
     <EM.Tab.Semen>精液与泄漏</EM.Tab.Semen>
-    <EM.Tab.Nectar>妹汁（规划中）</EM.Tab.Nectar>
+    <EM.Tab.Nectar>妹汁</EM.Tab.Nectar>
     <EM.Tab.Permissions>权限规则</EM.Tab.Permissions>
     <EM.Tab.Data>数据与映射</EM.Tab.Data>
     <EM.Tab.Integrations>外来工具</EM.Tab.Integrations>
@@ -31,11 +31,14 @@
     <EM.MenuSuckleFrom>吸 {0} 的奶</EM.MenuSuckleFrom>
     <EM.JobReportBreastfeed>母乳喂养 TargetA。</EM.JobReportBreastfeed>
     <EM.JobReportSuckleFrom>吸 TargetA 的奶。</EM.JobReportSuckleFrom>
+    <EM.JobReportSeekBoobfeed>寻找 TargetA 的乳源。</EM.JobReportSeekBoobfeed>
+    <EM.SeekBoobfeedEnabled>SeekBoobfeed：安抚找乳源</EM.SeekBoobfeedEnabled>
+    <EM.SeekBoobfeedEnabledDesc>开启后（默认关），哺乳安抚条过低的殖民者会寻找允许的泌乳者并 ActiveSuckle。需开启畜化系统。本 mod 自研路径，不依赖 Human Cattle；与 HC 互斥不变。</EM.SeekBoobfeedEnabledDesc>
     <EM.SubTab.Milk>产奶表</EM.SubTab.Milk>
     <EM.SubTab.MilkTags>奶标签</EM.SubTab.MilkTags>
     <EM.SubTab.RaceOverrides>种族覆盖</EM.SubTab.RaceOverrides>
     <EM.SectionDesc_Mastitis>管乳房红肿、堵奶这类祸事会不会找上门、又多容易找上门。总闸一关，久涨、脏乱、带伤也不再惹出乳腺炎。下面的滑条调「平均隔多少天出事」「涨太久有多险」「人脏屋脏有多险」，人与畜生还能分开算。若装着 Dubs Bad Hygiene 且能读到卫生需求，乳腺炎的「脏」自动按小人身上泥垢条算；否则按屋子洁净度。</EM.SectionDesc_Mastitis>
-    <EM.SectionDesc_DBH>营地里若激活了 Dubs Bad Hygiene，且存在卫生（Hygiene）需求，乳腺炎/堵奶的卫生风险会自动用小人泥垢条；否则仍按房间洁净度。</EM.SectionDesc_DBH>
+    <EM.SectionDesc_DBH>营地里若激活了 Dubs Bad Hygiene，且存在卫生（Hygiene）需求，乳腺炎/堵奶的卫生风险会自动用小人泥垢条；否则仍按房间洁净度。瓶装人奶另挂适度 WaterExt 解渴（XML）；吸奶/按池体积解渴仍走既有 C# Thirst。</EM.SectionDesc_DBH>
     <EM.ToleranceVanillaOnlyBody>催乳素耐受、泌乳 Hediff 合并等由原版与你的 Def 驱动。本 mod 不再单独用「催乳素耐受」去乘水池进水或泌乳流速。若 XML 仍挂 EM 催乳素耐受 Hediff，它主要影响心情/界面提示，不再在这里二次打折产量。</EM.ToleranceVanillaOnlyBody>
     <EM.SectionDesc_IdentityAndMenu>右键某人时要不要冒出「喂催乳素」「哺乳/吸奶」之类条目。按身份（机械体、自己人、奴隶、囚犯、畜生、别的）分开勾，免得菜单又长又杂。</EM.SectionDesc_IdentityAndMenu>
     <EM.SectionDesc_DefaultByRole>这里是各路人马新来的默认脾气：殖民者、奴隶、囚犯、畜生、机械、怪东西各一套。没单独改过的人用这里的规矩；在奶表上还能逐个覆盖。</EM.SectionDesc_DefaultByRole>
@@ -150,7 +153,9 @@
     <MC.DecattleStabilizeOther>{0} 为 {1} 稳定了畜化程度。</MC.DecattleStabilizeOther>
     <EM.SectionDesc_NutritionIntegration>吃进去的东西与乳房里的奶怎么互相拆借：机械族把营养换成电、泌乳让人更容易饿、涨满的奶回缩时能不能填一点肚子。和「核心机制 → 哺乳」里是同一套说法。</EM.SectionDesc_NutritionIntegration>
     <EM.BreastfeedOverviewDesc>谁准喂谁、喂多久，在下方按人形、畜生、机械分开定。这里只管一次叼住多久、机械喝奶怎么换算成能量。</EM.BreastfeedOverviewDesc>
-    <EM.LactationExtraNutritionFactor>泌乳额外饥饿：{0}（0=关闭，150=1:1，300=双倍）</EM.LactationExtraNutritionFactor>
+    <EM.MilkNutritionPerPoolUnit>每池单位乳汁营养：{0}（1 池体积占饱食条比例）</EM.MilkNutritionPerPoolUnit>
+    <EM.LactationCostEfficiency>产奶合成效率：{0}（食物消耗 = 乳汁营养 ÷ 本值）</EM.LactationCostEfficiency>
+    <EM.LactationExtraNutritionFactor>泌乳代谢成本倍率：{0}（0=关闭，150=100%，300=双倍）</EM.LactationExtraNutritionFactor>
     <EM.MilkingWorkTotalBase>挤奶工作量基准：{0}</EM.MilkingWorkTotalBase>
     <EM.MilkingWorkTotalBaseDesc>数值越大挤奶越慢（每挤出一点奶要更多“工作量刻度”）。默认 60 约等于满流速时现实时间每秒一瓶的量级；调小会加快挤奶工的速度。</EM.MilkingWorkTotalBaseDesc>
     <EM.RjwPermanentBreastGainSection>泌乳导致的永久乳房成长（RJW）</EM.RjwPermanentBreastGainSection>
@@ -202,6 +207,16 @@
     <EM.DefaultSucklerIncludeSpouseDesc>勾选时，配偶默认允许。</EM.DefaultSucklerIncludeSpouseDesc>
     <EM.DefaultSucklerExcludeParents>排除父母（母亲/父亲）</EM.DefaultSucklerExcludeParents>
     <EM.DefaultSucklerExcludeParentsDesc>勾选时，产奶者的父母默认不允许使用奶。</EM.DefaultSucklerExcludeParentsDesc>
+    <EM.UISection.EthicsNursing>伦理与哺乳</EM.UISection.EthicsNursing>
+    <EM.UISection.EthicsNursingDesc>他婴紧急吸、湿妈代哺、哺乳/挤奶旁观心情。</EM.UISection.EthicsNursingDesc>
+    <EM.EnableEmergencyOtherInfantNursing>他婴紧急吸吮（ADR-009）</EM.EnableEmergencyOtherInfantNursing>
+    <EM.EnableEmergencyOtherInfantNursingDesc>殖民地婴儿挨饿、同地图无合法直接乳源且无可用婴儿食品时，任何允许「哺乳婴儿」的自由殖民泌乳者可临时直接吸一次（仅直接吸，有冷却）。</EM.EnableEmergencyOtherInfantNursingDesc>
+    <EM.EnableWetNurseSurrogacy>湿妈 / 代哺（与配偶日常分开）</EM.EnableWetNurseSurrogacy>
+    <EM.EnableWetNurseSurrogacyDesc>默认关。开启后，自由殖民地婴儿可吸任何勾选「哺乳婴儿」的自由殖民者，不限家庭名单。不同于畜化成人安抚。</EM.EnableWetNurseSurrogacyDesc>
+    <EM.EnableNursingPrivacyMood>哺乳旁观心情（公开 vs 私密）</EM.EnableNursingPrivacyMood>
+    <EM.EnableNursingPrivacyMoodDesc>哺乳结束后若附近有成人能看见产主，施加短时心情（羞耻；天体/受虐等特性则为无所谓）。</EM.EnableNursingPrivacyMoodDesc>
+    <EM.EnableMilkingPrivacyMood>挤奶旁观心情（公开 vs 私密）</EM.EnableMilkingPrivacyMood>
+    <EM.EnableMilkingPrivacyMoodDesc>挤奶结束后若附近有成人能看见产主，施加短时心情（羞耻；天体/受虐等特性则为无所谓）。</EM.EnableMilkingPrivacyMoodDesc>
     <EM.RestrictionsTableHeaderName>姓名</EM.RestrictionsTableHeaderName>
     <EM.RestrictionsTableHeaderRelation>关系</EM.RestrictionsTableHeaderRelation>
     <EM.RestrictionsTableHeaderBreastfeed>吸奶</EM.RestrictionsTableHeaderBreastfeed>
@@ -271,6 +286,10 @@
     <EM.EnableTissueAdaptationDesc>长期撑大与排空缓慢改变容量（θ/ω）。</EM.EnableTissueAdaptationDesc>
     <EM.EnableMilkQuality>启用瓶奶品质</EM.EnableMilkQuality>
     <EM.EnableMilkQualityDesc>产瓶写入 CompMilkQuality；检查面板显示品质、影响市价，且高品质会抬高炎症触发阈。</EM.EnableMilkQualityDesc>
+    <EM.MilkQualityAffectsNutrition>品质影响营养</EM.MilkQualityAffectsNutrition>
+    <EM.MilkQualityAffectsNutritionDesc>营养 = 池体积 × 密度 × 品质因子。乳腺炎/淤积奶更稀，初乳（品质加成）更浓。0.7 品质为基准（因子 1.0），范围 0.5～1.2。</EM.MilkQualityAffectsNutritionDesc>
+    <EM.MapBottleQualityToVanilla>将瓶品质映射到原版 QualityCategory</EM.MapBottleQualityToVanilla>
+    <EM.MapBottleQualityToVanillaDesc>开启后（默认关），产瓶时按内部 0..1 品质写入 CompQuality（可怕～传说）。映射表见记忆库 design。关闭时保持旧行为。</EM.MapBottleQualityToVanillaDesc>
     <EM.MilkQuality.Inspect>奶品质：{0}</EM.MilkQuality.Inspect>
     <EM.MilkQuality.StatLabel>奶品质</EM.MilkQuality.StatLabel>
     <EM.MilkQuality.StatDesc>装瓶时由产主泌乳状态（L、炎症）写入。开启品质开关后影响市价。</EM.MilkQuality.StatDesc>
@@ -355,6 +374,7 @@
     <EM.OptionalMod_BallzGonads>RJW 睾丸与卵巢（性腺）</EM.OptionalMod_BallzGonads>
     <EM.OptionalMod_Onahole>RJW Onahole 扩展</EM.OptionalMod_Onahole>
     <EM.OptionalMod_VNPE>原版营养膏扩展（VNPE）</EM.OptionalMod_VNPE>
+    <EM.OptionalMod_UnleashedGastronomy>RJW Unleashed Gastronomy（美食）</EM.OptionalMod_UnleashedGastronomy>
     <EM.MilkOverflowMote>奶水溢出</EM.MilkOverflowMote>
     <EM.FullPoolLetterTitle>需要挤奶</EM.FullPoolLetterTitle>
     <EM.FullPoolLetterText>{0} 的奶池已满超过一天，建议挤奶以免不适或溢出。</EM.FullPoolLetterText>

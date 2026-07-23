@@ -49,13 +49,27 @@ public partial class HediffComp_EqualMilkingLactating
         }
     }
 
-    /// <summary>分娩时累加：L 与 Severity 均加上 <see cref="PoolModelConstants.BaseValueTBirth"/>，原版 SeverityPerDay 对总 severity 生效。</summary>
+    /// <summary>分娩时累加：L 与 Severity 均加上 <see cref="PoolModelConstants.BaseValueTBirth"/>，原版 SeverityPerDay 对总 severity 生效；并挂初乳短窗。</summary>
     public void AddFromBirth()
     {
         float baseVal = PoolModelConstants.BaseValueTBirth;
         lactationAmountFromBirth += baseVal;
         if (Parent != null)
             Parent.Severity = Mathf.Min(Parent.def.maxSeverity, Parent.Severity + baseVal);
+        TryApplyColostrumWindow();
+    }
+
+    /// <summary>产后初乳 Hediff；时长由 <see cref="MilkCumSettings.colostrumDurationDays"/> 决定。</summary>
+    private void TryApplyColostrumWindow()
+    {
+        Pawn pawn = Pawn;
+        if (pawn?.health?.hediffSet == null || MilkCumDefOf.EM_Colostrum == null) return;
+        float days = Mathf.Clamp(MilkCumSettings.colostrumDurationDays, 0.25f, 5f);
+        Hediff h = pawn.health.GetOrAddHediff(MilkCumDefOf.EM_Colostrum);
+        h.Severity = 1f;
+        var disappears = h.TryGetComp<HediffComp_Disappears>();
+        if (disappears != null)
+            disappears.ticksToDisappear = Mathf.Max(2500, Mathf.RoundToInt(days * GenDate.TicksPerDay));
     }
 
     /// <summary>一次吸奶或挤奶增加若干天泌乳时间：仅当 Def 含负的 severityPerDay 时，按 days×|severityPerDay| 增加 L 与 Severity（与原版 RemainingDays 一致）。无该 comp 时不做任何事。</summary>

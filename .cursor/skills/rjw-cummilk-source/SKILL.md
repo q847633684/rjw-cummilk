@@ -21,6 +21,7 @@ description: Apply rjw-cummilk (Equal Milking) C# source conventions when editin
   - `Source/MilkCum/Integration/RJW` → **`MilkCum.RJW`**（历史命名空间，目录在 Integration）
   - `Source/MilkCum/Integration/PipeSystem` → **`MilkCum.PipeSystem`**
   - 其它 Integration 子目录 → `MilkCum.Integration.*`
+  - **勿按目录猜 namespace**：RJW/Pipe 是例外；对照 `记忆库/docs/Integrations索引.md`
 - 目录结构权威摘要：`记忆库/design/Source目录结构梳理.md`、`Source/索引.md`。
 - 仓库根 **`Integrations/`**（复数）是 LoadFolders 资源包，不是 C# 源码目录。
 

@@ -169,13 +169,16 @@ public static class RjwExtendedCouplings
         float per = Mathf.Clamp(MilkCumSettings.rjwCouplingGeneMilkPerGenePct, 0f, 0.15f);
         if (per <= 0f) return 1f;
 
-        RjwCouplingInflowHeuristics.CountMilkRelatedActiveGenes(pawn, out int explicitHits, out int fallbackHits);
+        RjwCouplingInflowHeuristics.CountMilkRelatedActiveGenes(
+            pawn, out int milkTypeHits, out int rjwGenesHits, out int fallbackHits);
 
-        int hits = explicitHits > 0 ? explicitHits : fallbackHits;
+        // milkType_* 与 rjw-genes 白名单可叠加；仅当两者皆无时才用关键词兜底
+        int hits = milkTypeHits + rjwGenesHits;
+        if (hits <= 0) hits = fallbackHits;
         if (hits <= 0) return 1f;
-        if (logFallbackHeuristicHits && explicitHits <= 0 && fallbackHits > 0)
+        if (logFallbackHeuristicHits && milkTypeHits <= 0 && rjwGenesHits <= 0 && fallbackHits > 0)
             RjwCouplingFallbackLog.GeneKeyword(pawn, fallbackHits);
-        return Mathf.Pow(1f + per, hits);
+        return Mathf.Pow(1f + per, Mathf.Min(hits, 5));
     }
 
     private static float GetBreastPartHealthInflowFactor(Pawn pawn)

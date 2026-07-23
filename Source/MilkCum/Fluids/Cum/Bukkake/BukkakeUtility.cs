@@ -56,8 +56,16 @@ namespace MilkCum.Fluids.Cum.Bukkake
 
                 // Keep behavior aligned with Cumflation/Stuffing: higher global modifier => needs more fluid.
                 float bukkakeModifier = Math.Max(0.01f, Settings.GlobaleBukkakeModifier);
-                float totalSeverityToSpawn = sexPartComp.FluidAmount / spawnProps.fluidRequiredForSeverityOne / receiver.BodySize / bukkakeModifier;
-                if (totalSeverityToSpawn <= 0.1) continue;
+                float fluidPerSev = spawnProps.fluidRequiredForSeverityOne;
+                float bodySize = Math.Max(0.01f, receiver.BodySize);
+                // fluidRequiredForSeverityOne==0 / BodySize==0 → Infinity/NaN splash Severity (CleanSelfWithSink hang).
+                if (fluidPerSev <= 0f || float.IsNaN(fluidPerSev) || float.IsInfinity(fluidPerSev))
+                {
+                    ModLog.Warning($"Bukkake splash {splashDef.defName} has invalid fluidRequiredForSeverityOne={fluidPerSev}; skip.");
+                    continue;
+                }
+                float totalSeverityToSpawn = sexPartComp.FluidAmount / fluidPerSev / bodySize / bukkakeModifier;
+                if (float.IsNaN(totalSeverityToSpawn) || float.IsInfinity(totalSeverityToSpawn) || totalSeverityToSpawn <= 0.1f) continue;
 
                 var targets =
                     PartitionSeverity(totalSeverityToSpawn)
@@ -76,6 +84,7 @@ namespace MilkCum.Fluids.Cum.Bukkake
 
         public static void CumOn(Pawn receiver, HediffDef splashDef, BodyPartRecord bodyPart, float severity, Pawn giver)
         {
+            if (float.IsNaN(severity) || float.IsInfinity(severity) || severity <= 0f) return;
             Hediff splash = HediffMaker.MakeHediff(splashDef, receiver, bodyPart);
             splash.Severity = Math.Min(severity, 1.0f);
             receiver.health.AddHediff(splash);
@@ -293,7 +302,11 @@ namespace MilkCum.Fluids.Cum.Bukkake
             var fluid = SplashToFluidAmount(splash.def, 1, 1).Item1;
             if (fluid == null || fluid.filth == null) return 240;
 
-            return (int) (fluid.filth.filth.cleaningWorkToReduceThickness * splash.Severity * globalFactor);
+            float sev = splash.Severity;
+            if (float.IsNaN(sev) || float.IsInfinity(sev) || sev <= 0f)
+                sev = 0.1f;
+            int ticks = (int)(fluid.filth.filth.cleaningWorkToReduceThickness * sev * globalFactor);
+            return ticks > 0 ? ticks : 240;
         }
     }
 }

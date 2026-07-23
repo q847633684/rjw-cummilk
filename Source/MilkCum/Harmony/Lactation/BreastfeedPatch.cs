@@ -120,32 +120,29 @@ public static class Pawn_MindState_Patch
         return true;
     }
     /// <summary>
-    /// Allow assigning childcare to Pawns that can't do childcare
-    /// TODO Clean up logic
+    /// Allow assigning childcare to Pawns that can't do childcare work type but can breastfeed.
+    /// Animals / no-workSettings：只写 autofeed 映射并跳过原版（避免 NRE）；有 workSettings 时再放行原版。
     /// </summary>
     [HarmonyPrefix]
     [HarmonyPatch(nameof(Pawn_MindState.SetAutofeeder))]
     public static bool SetAutofeeder_Prefix(Pawn_MindState __instance, Pawn feeder, AutofeedMode setting)
     {
+        // 机械体：跳过原版「不允许 Childcare」提示
+        if (feeder.IsColonyMech)
+            return false;
+
         if (feeder.AllowedToAutoBreastFeed(__instance.pawn))
         {
             if (setting == AutofeedMode.Childcare)
-            {
                 __instance.autoFeeders.Remove(feeder);
-            }
             else
-            {
                 __instance.autoFeeders.SetOrAdd(feeder, setting);
-            }
         }
-        if (feeder.workSettings == null) // Prevent null reference exception, and try to be compatible with other mods that makes animal working
-        {
+
+        // 无 workSettings（动物等）：已写完映射，跳过原版以免 NRE
+        if (feeder.workSettings == null)
             return false;
-        }
-        if (feeder.IsColonyMech) // Prevent messaging mech is not allowed to childcare
-        {
-            return false;
-        }
+
         return true;
     }
 
@@ -243,10 +240,19 @@ public static class ChildcareUtility_Patch
         }
         return codes.AsEnumerable();
     }
+    /// <summary>
+    /// 权限门控；若婴儿正在自行进食（固体/瓶装等 Ingest），跳过哺乳指派，避免与进食叠喂。
+    /// </summary>
     [HarmonyPrefix]
-    [HarmonyPatch(nameof(ChildcareUtility.CanFeedBaby))] //TODO Skip if fed by food
+    [HarmonyPatch(nameof(ChildcareUtility.CanFeedBaby))]
     public static bool CanFeedBaby_Prefix(ref bool __result, Pawn feeder, Pawn baby, ref ChildcareUtility.BreastfeedFailReason? reason)
     {
+        if (baby?.CurJobDef == JobDefOf.Ingest)
+        {
+            reason = ChildcareUtility.BreastfeedFailReason.BabyNotHungry;
+            __result = false;
+            return false;
+        }
         if (!feeder.AllowedToBreastFeed(baby))
         {
             reason = ChildcareUtility.BreastfeedFailReason.BabyForbiddenToMom;
@@ -355,7 +361,7 @@ public static class HediffComp_Chargeable_Patch
     {
         if (__instance is HediffComp_EqualMilkingLactating lactating && __instance.Pawn.IsMilkable())
         {
-            // 乳池→营养 1:1：desiredCharge 与池单位同尺度，扣多少池即消耗多少营养
+            // 池单位 = 储奶体积；GreedyConsume 按池体积扣，营养由消费者侧按密度折算
             float num;
             var comp = __instance.Pawn.CompEquallyMilkable();
             if (comp != null)

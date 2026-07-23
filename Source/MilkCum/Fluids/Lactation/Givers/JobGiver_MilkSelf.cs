@@ -1,15 +1,25 @@
+using System.Linq;
+using MilkCum.Core;
+using RimWorld;
+using UnityEngine;
 using Verse;
 using Verse.AI;
-using RimWorld;
-using MilkCum.Core;
-using System.Linq;
 
 namespace MilkCum.Fluids.Lactation.Givers;
-/// <summary>
-/// Allow non-humanlike to breastfeed
-/// </summary>
+
+/// <summary>自挤：满度越高优先级越高（P1-3 想被挤 / 自我排空）。</summary>
 public class JobGiver_MilkSelf : ThinkNode_JobGiver
 {
+	public override float GetPriority(Pawn pawn)
+	{
+		if (pawn.GetDefaultMilkSetting() == null) return 0f;
+		if (!pawn.AllowMilkingSelf() || !pawn.IsLactating()) return 0f;
+		var comp = pawn.CompEquallyMilkable();
+		if (comp == null || !comp.ActiveAndFull) return 0f;
+		float f = Mathf.Clamp01(comp.Fullness);
+		return 6f + 3f * f;
+	}
+
 	protected override Job TryGiveJob(Pawn pawn)
 	{
 		if (pawn.GetDefaultMilkSetting() == null) { return null; }

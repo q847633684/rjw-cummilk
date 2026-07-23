@@ -235,8 +235,9 @@ public partial class CompEquallyMilkable : CompMilkable
         SanitizeAllowedRef(ref allowedConsumers);
         if (parent is Pawn p)
         {
-            TryFillAllowedListFromDefaults(p, allowedBreastfeeders);
-            TryFillAllowedListFromDefaults(p, allowedMilkers);
+            TryFillAllowedListFromDefaults(p, allowedBreastfeeders, MilkPermissionExtensions.GetDefaultSucklers);
+            TryFillAllowedListFromDefaults(p, allowedMilkers, MilkPermissionExtensions.GetDefaultMilkers);
+            // 制品名单故意不预填：空=运行时回落（ADR-008/010）
         }
     }
 
@@ -246,13 +247,14 @@ public partial class CompEquallyMilkable : CompMilkable
         list.RemoveAll(p => p == null || p.Destroyed);
     }
 
-    /// <summary>名单为空时从默认吸奶对象预填（同地图）。</summary>
-    private static void TryFillAllowedListFromDefaults(Pawn owner, List<Pawn> list)
+    /// <summary>名单为空时从默认集合预填（同地图）。吸奶用家庭圈；挤奶用 ADR-010（奴囚产主→殖民者）。</summary>
+    private static void TryFillAllowedListFromDefaults(Pawn owner, List<Pawn> list, System.Func<Pawn, List<Pawn>> defaults)
     {
-        if (list.Count != 0) return;
-        foreach (Pawn pawn in MilkPermissionExtensions.GetDefaultSucklers(owner))
+        if (list.Count != 0 || defaults == null) return;
+        foreach (Pawn pawn in defaults(owner))
         {
             if (pawn == null || pawn.Destroyed || list.Contains(pawn)) continue;
+            if (pawn.IsUnfreeColonyHuman()) continue;
             if (owner.MapHeld != null && pawn.MapHeld != null && pawn.MapHeld != owner.MapHeld) continue;
             list.Add(pawn);
         }
@@ -406,7 +408,10 @@ public partial class CompEquallyMilkable : CompMilkable
     /// <summary>当前是否处于事件驱动进水子步长突发窗口。</summary>
     internal bool IsInflowEventBurstActive() => inflowEventBurstTicksRemaining > 0;
 
-    /// <summary>基类 <c>fullness</c> 与泌乳 <c>Charge</c> 的外部改写桥接回乳池（设置项）；在池顶格校正之后调用。</summary>
+    /// <summary>
+    /// 基类 <c>fullness</c> 与泌乳 <c>Charge</c> 的外部改写桥接回乳池（设置项）；在池顶格校正之后调用。
+    /// 回写经 <see cref="ApplyExternalTotalTarget"/> → <see cref="SetFullness"/>，按 key/侧比例保留虚拟左右，而非均分打乱分布。
+    /// </summary>
     private void TryBridgeExternalWrites(float stretchTotal)
     {
         float pool = Fullness;

@@ -12,7 +12,7 @@
     <!-- Main / Sub tab labels: fluid-first IA + cross-cutting tabs -->
     <EM.Tab.Lactation>Lactation</EM.Tab.Lactation>
     <EM.Tab.Semen>Semen &amp; leak</EM.Tab.Semen>
-    <EM.Tab.Nectar>Nectar (planned)</EM.Tab.Nectar>
+    <EM.Tab.Nectar>Nectar</EM.Tab.Nectar>
     <EM.Tab.Permissions>Permissions &amp; rules</EM.Tab.Permissions>
     <EM.Tab.Data>Data &amp; mapping</EM.Tab.Data>
     <EM.Tab.Integrations>Integrations</EM.Tab.Integrations>
@@ -32,11 +32,14 @@
     <EM.MenuSuckleFrom>Suck {0}'s milk</EM.MenuSuckleFrom>
     <EM.JobReportBreastfeed>breastfeeding TargetA.</EM.JobReportBreastfeed>
     <EM.JobReportSuckleFrom>sucking TargetA's milk.</EM.JobReportSuckleFrom>
+    <EM.JobReportSeekBoobfeed>seeking milk from TargetA.</EM.JobReportSeekBoobfeed>
+    <EM.SeekBoobfeedEnabled>SeekBoobfeed: seek milk for nursing comfort</EM.SeekBoobfeedEnabled>
+    <EM.SeekBoobfeedEnabledDesc>When on (default off), colonists with a low NursingComfort need will seek an allowed lactating pawn and ActiveSuckle. Requires Cattle Conditioning system. Does not copy Human Cattle; incompatibleWith HC unchanged.</EM.SeekBoobfeedEnabledDesc>
     <EM.SubTab.Milk>Milk table</EM.SubTab.Milk>
     <EM.SubTab.MilkTags>Milk tags</EM.SubTab.MilkTags>
     <EM.SubTab.RaceOverrides>Race overrides</EM.SubTab.RaceOverrides>
     <EM.SectionDesc_Mastitis>Mastitis/clog: master switch enables the mechanic; sliders set base MTB, over-fullness and hygiene risk multipliers, and humanlike/animal multipliers. Hygiene source: when Dubs Bad Hygiene is active and a Hygiene need exists, that need is used automatically; otherwise room cleanliness.</EM.SectionDesc_Mastitis>
-    <EM.SectionDesc_DBH>When Dubs Bad Hygiene is active, mastitis/clog hygiene risk automatically uses DBH's Hygiene need when available; otherwise room cleanliness is used.</EM.SectionDesc_DBH>
+    <EM.SectionDesc_DBH>When Dubs Bad Hygiene is active, mastitis/clog hygiene risk automatically uses DBH's Hygiene need when available; otherwise room cleanliness is used. Bottled human milk also gets a modest WaterExt thirst bonus (XML); nursing/bottle pool quench still uses the existing C# Thirst hook.</EM.SectionDesc_DBH>
     <EM.ToleranceVanillaOnlyBody>Drug tolerance and lactating hediff merge are handled by vanilla and your defs. This mod no longer multiplies pool inflow or milk flow by a separate prolactin-tolerance factor. If EM prolactin tolerance hediff still exists from XML, it can affect thoughts or UI only—not a second penalty on output here.</EM.ToleranceVanillaOnlyBody>
     <EM.SectionDesc_IdentityAndMenu>Controls whether right-clicking a pawn of each type shows "Give prolactin", "Breastfeed/suckle", etc. in the float menu. Check by target identity (mechanoid/colonist/slave/prisoner/animal/misc) to reduce clutter.</EM.SectionDesc_IdentityAndMenu>
     <EM.SectionDesc_DefaultByRole>These are the defaults for this role (colonist/slave/prisoner/animal/mechanoid/entity). New or unset pawns use these; you can override per pawn in the Milk main table.</EM.SectionDesc_DefaultByRole>
@@ -151,7 +154,9 @@
     <MC.DecattleStabilizeOther>{0} stabilized {1}'s cattle conditioning.</MC.DecattleStabilizeOther>
     <EM.SectionDesc_NutritionIntegration>Food ↔ milk pool: mechanoid nutrition→energy factor; lactation extra hunger; reabsorb on shrink. Same logic as in Core → Breastfeed.</EM.SectionDesc_NutritionIntegration>
     <EM.BreastfeedOverviewDesc>Who can feed whom is set below by humanlike / animal / mechanoid. Single feeding duration and mechanoid nutrition→energy here.</EM.BreastfeedOverviewDesc>
-    <EM.LactationExtraNutritionFactor>Lactation extra hunger: {0} (0=off, 150=1:1, 300=double)</EM.LactationExtraNutritionFactor>
+    <EM.MilkNutritionPerPoolUnit>Milk nutrition per pool unit: {0} of hunger bar per 1 pool volume</EM.MilkNutritionPerPoolUnit>
+    <EM.LactationCostEfficiency>Lactation synthesis efficiency: {0} (food cost = milk nutrition ÷ this)</EM.LactationCostEfficiency>
+    <EM.LactationExtraNutritionFactor>Metabolic cost multiplier: {0} (0=off, 150=100%, 300=double)</EM.LactationExtraNutritionFactor>
     <EM.MilkingWorkTotalBase>Milking work total base: {0}</EM.MilkingWorkTotalBase>
     <EM.MilkingWorkTotalBaseDesc>Higher = slower milking (more “work ticks” per pool unit drained). Default 60 ≈ about one bottle per real-time second at full flow. Lower values speed up milking jobs.</EM.MilkingWorkTotalBaseDesc>
     <EM.RjwPermanentBreastGainSection>Permanent breast growth from lactation (RJW)</EM.RjwPermanentBreastGainSection>
@@ -203,6 +208,16 @@
     <EM.DefaultSucklerIncludeSpouseDesc>When checked, spouses are allowed by default.</EM.DefaultSucklerIncludeSpouseDesc>
     <EM.DefaultSucklerExcludeParents>Exclude parents (mother/father)</EM.DefaultSucklerExcludeParents>
     <EM.DefaultSucklerExcludeParentsDesc>When checked, the producer's parents are not allowed by default.</EM.DefaultSucklerExcludeParentsDesc>
+    <EM.UISection.EthicsNursing>Ethics &amp; nursing</EM.UISection.EthicsNursing>
+    <EM.UISection.EthicsNursingDesc>Emergency other-infant suckling, wet-nurse, privacy moods (nursing/milking).</EM.UISection.EthicsNursingDesc>
+    <EM.EnableEmergencyOtherInfantNursing>Emergency other-infant nursing (ADR-009)</EM.EnableEmergencyOtherInfantNursing>
+    <EM.EnableEmergencyOtherInfantNursingDesc>When a colony baby is urgently hungry, has no legal nursing source and no usable baby food on the map, any free lactating colonist who allows nursing babies may feed them once (direct only; cooldown applies).</EM.EnableEmergencyOtherInfantNursingDesc>
+    <EM.EnableWetNurseSurrogacy>Wet-nurse / surrogacy (separate from spouse ethics)</EM.EnableWetNurseSurrogacy>
+    <EM.EnableWetNurseSurrogacyDesc>Off by default. When on, free colonist babies may nurse from any free colonist who allows "Nurse babies", ignoring the family list. Not the same as cattle adult nursing.</EM.EnableWetNurseSurrogacyDesc>
+    <EM.EnableNursingPrivacyMood>Nursing privacy mood (observed by adults)</EM.EnableNursingPrivacyMood>
+    <EM.EnableNursingPrivacyMoodDesc>After nursing, if another adult can see the feeder nearby, apply a short mood (shame, or neutral for nudist/masochist/etc.).</EM.EnableNursingPrivacyMoodDesc>
+    <EM.EnableMilkingPrivacyMood>Milking privacy mood (observed by adults)</EM.EnableMilkingPrivacyMood>
+    <EM.EnableMilkingPrivacyMoodDesc>After milking, if another adult can see the milked pawn nearby, apply a short mood (shame, or neutral for nudist/masochist/etc.).</EM.EnableMilkingPrivacyMoodDesc>
     <EM.RestrictionsTableHeaderName>Name</EM.RestrictionsTableHeaderName>
     <EM.RestrictionsTableHeaderRelation>Relation</EM.RestrictionsTableHeaderRelation>
     <EM.RestrictionsTableHeaderBreastfeed>Breastfeed</EM.RestrictionsTableHeaderBreastfeed>
@@ -272,6 +287,10 @@
     <EM.EnableTissueAdaptationDesc>Slow capacity adaptation (theta/omega) from long-term stretch and drain.</EM.EnableTissueAdaptationDesc>
     <EM.EnableMilkQuality>Enable bottle milk quality</EM.EnableMilkQuality>
     <EM.EnableMilkQualityDesc>Writes CompMilkQuality on bottles; shows quality in inspect, scales market value, and raises inflammation crit when quality is high.</EM.EnableMilkQualityDesc>
+    <EM.MilkQualityAffectsNutrition>Milk quality affects nutrition</EM.MilkQualityAffectsNutrition>
+    <EM.MilkQualityAffectsNutritionDesc>Nutrition = pool volume × density × quality factor. Mastitis/engorged milk is thinner; colostrum (quality bonus) is richer. 0.7 quality = baseline (factor 1.0), clamped to 0.5–1.2.</EM.MilkQualityAffectsNutritionDesc>
+    <EM.MapBottleQualityToVanilla>Map bottle quality to vanilla QualityCategory</EM.MapBottleQualityToVanilla>
+    <EM.MapBottleQualityToVanillaDesc>When on (default off), bottling writes CompQuality (Awful–Legendary) from the internal 0..1 milk quality. Mapping table is in memory-bank design doc. Leaves old behaviour when off.</EM.MapBottleQualityToVanillaDesc>
     <EM.MilkQuality.Inspect>Milk quality: {0}</EM.MilkQuality.Inspect>
     <EM.MilkQuality.StatLabel>Milk quality</EM.MilkQuality.StatLabel>
     <EM.MilkQuality.StatDesc>Set at bottling from the producer's lactation state (L, inflammation). Affects market value when the quality toggle is on.</EM.MilkQuality.StatDesc>
@@ -356,6 +375,7 @@
     <EM.OptionalMod_BallzGonads>RJW Balls &amp; Ovaries (gonads)</EM.OptionalMod_BallzGonads>
     <EM.OptionalMod_Onahole>RJW Onahole Extension</EM.OptionalMod_Onahole>
     <EM.OptionalMod_VNPE>Vanilla Nutrient Paste Expanded</EM.OptionalMod_VNPE>
+    <EM.OptionalMod_UnleashedGastronomy>RJW Unleashed Gastronomy</EM.OptionalMod_UnleashedGastronomy>
     <EM.MilkOverflowMote>Milk overflow</EM.MilkOverflowMote>
     <EM.FullPoolLetterTitle>Needs milking</EM.FullPoolLetterTitle>
     <EM.FullPoolLetterText>{0} has been at full milk pool for over a day; consider milking to avoid discomfort or overflow.</EM.FullPoolLetterText>

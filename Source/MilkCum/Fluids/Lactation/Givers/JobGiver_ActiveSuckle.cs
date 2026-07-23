@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using MilkCum.Core;
-using MilkCum.Core.Settings;
-using MilkCum.CattleConditioning.Needs;
+using MilkCum.Fluids.Lactation.Hediffs;
 using MilkCum.Fluids.Lactation.Helpers;
 using RimWorld;
 using Verse;
@@ -10,31 +9,31 @@ using Verse.AI;
 namespace MilkCum.Fluids.Lactation.Givers;
 
 /// <summary>
-/// 主动吸奶：饥饿或（畜化开启时）哺乳安抚条过低时寻找乳源。
+/// 主动吸奶：饥饿时寻找允许的乳源。
+/// 安抚 Need 找奶改由 <see cref="JobGiver_SeekBoobfeed"/>（默认关，见 记忆库/design/SeekBoobfeed精简找奶.md）。
 /// </summary>
 public class JobGiver_ActiveSuckle : JobGiver_GetFood
 {
     private readonly List<Pawn> tmpPawns = new();
     public override float GetPriority(Pawn pawn)
     {
-        if (!pawn.IsColonyPawn()) { return 0f; }
+        if (pawn == null || !pawn.IsColonyPawn()) { return 0f; }
         if (pawn.IsHungryOrLowEnergy() && !FoodUtility.ShouldBeFedBySomeone(pawn)) { return 9.8f; }
-        if (NeedsNursingComfortSuckle(pawn)) { return 9.5f; }
         return 0f;
     }
     protected override Job TryGiveJob(Pawn pawn)
     {
-		if (pawn.GetDefaultMilkSetting() == null) { return null; }
+		if (pawn?.Map == null || pawn.GetDefaultMilkSetting() == null) { return null; }
         bool hungry = pawn.IsHungryOrLowEnergy() && !FoodUtility.ShouldBeFedBySomeone(pawn);
-        bool nursing = NeedsNursingComfortSuckle(pawn);
-        if (!pawn.IsColonyPawn() || (!hungry && !nursing) || !pawn.CanReserve(pawn, 1, -1, null, false)) { return null; }
+        if (!pawn.IsColonyPawn() || !hungry || !pawn.CanReserve(pawn, 1, -1, null, false)) { return null; }
+        if (MilkCumDefOf.EM_ActiveSuckle == null) { return null; }
         tmpPawns.Clear();
         foreach (Pawn colonyPawn in pawn.Map.AllColonyPawns())
         {
-            if (!colonyPawn.AllowedToAutoBreastFeed(pawn))
-            {
+            if (colonyPawn == null || colonyPawn == pawn)
                 continue;
-            }
+            if (!colonyPawn.AllowedToAutoBreastFeed(pawn))
+                continue;
             if (colonyPawn.LactatingHediffComp() is HediffComp_EqualMilkingLactating lactatingHediff)
             {
                 if (lactatingHediff.CanActivate
@@ -46,19 +45,11 @@ public class JobGiver_ActiveSuckle : JobGiver_GetFood
                 }
             }
         }
-        if (tmpPawns.Count > 0 && MilkCumDefOf.EM_ActiveSuckle != null)
+        if (tmpPawns.Count > 0)
         {
             tmpPawns.SortBy(x => x.PositionHeld.DistanceToSquared(pawn.PositionHeld));
             return JobMaker.MakeJob(MilkCumDefOf.EM_ActiveSuckle, tmpPawns[0]);
         }
         return null;
-    }
-
-    private static bool NeedsNursingComfortSuckle(Pawn pawn)
-    {
-        if (!MilkCumSettings.cattleConditioningSystemEnabled || MilkCumDefOf.MC_Need_NursingComfort == null)
-            return false;
-        Need need = pawn.needs?.TryGetNeed(MilkCumDefOf.MC_Need_NursingComfort);
-        return need != null && need.CurLevelPercentage < Need_MC_NursingComfort.OneDayThresholdPity;
     }
 }

@@ -5,7 +5,7 @@ using Verse;
 
 namespace MilkCum.Core.Settings;
 
-/// <summary>设置主 Tab：按体液子系统 + 横切分层。泌乳 / 精液 / 妹汁(占位) / 权限 / 数据映射 / 联动 / 调试(仅 DevMode)。</summary>
+/// <summary>设置主 Tab：按体液子系统 + 横切分层。默认简易模式仅显示泌乳/权限/联动；专业模式显示全部（含精液/妹汁/数据）。调试仅 DevMode。</summary>
 public enum MainTabIndex
 {
 	Lactation = 0,
@@ -50,12 +50,18 @@ internal partial class MilkCumSettings : ModSettings
 	/// <summary>默认允许用奶规则：是否排除「父母」（母亲/父亲）。</summary>
 	public static bool defaultSucklerExcludeParents = true;
 	public static float nutritionToEnergyFactor = 100f;
-	/// <summary>泌乳额外营养基准：以 150 为 1:1，将每日泌乳进水量折算成额外营养（用于进食上限校正）。</summary>
+	/// <summary>每 1 池单位乳汁含多少营养（饱食条单位）。乳房容量≠营养；默认 0.15 ≈ 满 1 池单位提供 15% 饱食条。</summary>
+	public static float milkNutritionPerPoolUnit = 0.15f;
+	/// <summary>产奶能量效率：合成 1 营养乳汁需消耗 1/本值 营养食物；&lt;1 有代谢损耗。见 ADR-014。</summary>
+	public static float lactationCostEfficiency = 0.7f;
+	/// <summary>泌乳代谢成本倍率基准：以 150 为 100%，作用于产奶扣费与回缩加回（非营养密度本身）。</summary>
 	public static int lactationExtraNutritionBasis = 150;
 	/// <summary>回缩吸收开关：开启时，池内剩余奶量会按下方效率转成营养；关闭时，未被吸奶消耗的部分全部作废。</summary>
 	public static bool reabsorbNutritionEnabled = true;
 	/// <summary>回缩吸收效率，0~1：吸收的池单位折成营养的比例，默认 0.5 避免满池挂机过强。</summary>
 	public static float reabsorbNutritionEfficiency = 0.5f;
+	/// <summary>专业设置模式：显示精液/妹汁/数据及泌乳专家子页；关=简易（泌乳日常+权限+联动）。见 UI审阅结论 §9。</summary>
+	public static bool settingsAdvancedMode = false;
 	/// <summary>DevMode 且勾选时，每 60 tick 输出泌乳小人的营养/奶池/回缩/吸奶明细到日志。</summary>
 	public static bool lactationPoolTickLog = false;
 	/// <summary>DevMode 下输出挤奶扣池明细；不依赖 <see cref="lactationLog"/>。已存档，「调试工具」可勾选。</summary>
@@ -86,6 +92,12 @@ internal partial class MilkCumSettings : ModSettings
 	public static HumanlikeBreastfeed humanlikeBreastfeed = new();
 	public static AnimalBreastfeed animalBreastfeed = new();
 	public static MechanoidBreastfeed mechanoidBreastfeed = new();
+
+	/// <summary>
+	/// SeekBoobfeed：安抚 Need 过低时自动找允许的乳源并 ActiveSuckle。默认关（更安全）。
+	/// 见 记忆库/design/SeekBoobfeed精简找奶.md；禁止依赖 HC。
+	/// </summary>
+	public static bool seekBoobfeedEnabled = false;
 
 	/// <summary>哺乳三类设置：Scribe 或加载顺序异常后可能为 null；UI 与存档后统一由此补全。</summary>
 	internal static void EnsureBreastfeedSettingsObjects()
@@ -133,6 +145,20 @@ internal partial class MilkCumSettings : ModSettings
 	public static bool rjwSexAddsLactationBoost = true;
 	/// <summary>房事奶劲强度（池逻辑 Δs）；需 <see cref="rjwSexAddsLactationBoost"/> 且 &gt;0；可与总闸配合关死本项。</summary>
 	public static float rjwSexLactationBoostDeltaS = 0.15f;
+	/// <summary>性交过程中吸奶总闸（SexTick 节流；默认关，避免无感排空）。见 RJWSexSuckling。</summary>
+	public static bool rjwSexSucklingEnabled = false;
+	/// <summary>性交吸奶间隔（tick）；约 60≈1 秒一次尝试。</summary>
+	public static int rjwSexSucklingIntervalTicks = 60;
+	/// <summary>性交吸奶相对正常吮吸流速的倍率。</summary>
+	public static float rjwSexSucklingAmountScale = 0.35f;
+	/// <summary>是否要求 <c>AllowedToBreastFeed</c>（建议开）。</summary>
+	public static bool rjwSexSucklingRequirePermission = true;
+	/// <summary>真实高潮时额外吸一口。</summary>
+	public static bool rjwSexSucklingOnOrgasmBonus = true;
+	/// <summary>高潮突发相对过程吸奶的倍率。</summary>
+	public static float rjwSexSucklingOrgasmScale = 1.5f;
+	/// <summary>仅 Boobjob/口部相关体位才吸（默认关=任意体位）。</summary>
+	public static bool rjwSexSucklingOnlyBreastRelated = false;
 	// —— RJW 扩展耦合（妊娠/月经启发式/基因关键词/乳房伤/催乳 Hediff 白名单/分娩突发/高池心情），见 RjwExtendedCouplings。
 	/// <summary>总闸：为 false 时下列进水乘数与分娩突发、高池心情耦合一律不生效（性需求/房事奶劲等仍走原设置）。</summary>
 	public static bool rjwCouplingInflowMasterEnabled = true;
@@ -192,6 +218,7 @@ internal partial class MilkCumSettings : ModSettings
 		Scribe_Values.Look(ref cattleConditioningMachineMilkSocial, "MC2.EM.CattleMachineMilkSocial", true);
 		Scribe_Values.Look(ref cattleConditioningMoodyChance, "MC2.EM.CattleMoodyChance", 0.03f);
 		Scribe_Values.Look(ref femaleAnimalAdultAlwaysLactating, "MC2.EM.FemaleAnimalAdultAlwaysLactating", false);
+		Scribe_Values.Look(ref seekBoobfeedEnabled, "MC2.EM.SeekBoobfeedEnabled", false);
 		Scribe_Values.Look(ref showMechOptions, "MC2.EM.ShowMechOptions", true);
 		Scribe_Values.Look(ref showColonistOptions, "MC2.EM.ShowColonistOptions", true);
 		Scribe_Values.Look(ref showSlaveOptions, "MC2.EM.ShowSlaveOptions", true);
@@ -203,6 +230,8 @@ internal partial class MilkCumSettings : ModSettings
 		Scribe_Values.Look(ref defaultSucklerIncludeSpouse, "MC2.EM.DefaultSucklerIncludeSpouse", true);
 		Scribe_Values.Look(ref defaultSucklerExcludeParents, "MC2.EM.DefaultSucklerExcludeParents", true);
 		Scribe_Values.Look(ref nutritionToEnergyFactor, "MC2.EM.NutritionToEnergyFactor", 100f);
+		Scribe_Values.Look(ref milkNutritionPerPoolUnit, "MC2.EM.MilkNutritionPerPoolUnit", 0.15f);
+		Scribe_Values.Look(ref lactationCostEfficiency, "MC2.EM.LactationCostEfficiency", 0.7f);
 		Scribe_Values.Look(ref lactationExtraNutritionBasis, "MC2.EM.LactationExtraNutritionFactor", 150);
 		Scribe_Values.Look(ref reabsorbNutritionEnabled, "MC2.EM.ReabsorbNutritionEnabled", true);
 		Scribe_Values.Look(ref reabsorbNutritionEfficiency, "MC2.EM.ReabsorbNutritionEfficiency", 0.5f);
@@ -226,6 +255,13 @@ internal partial class MilkCumSettings : ModSettings
 		Scribe_Values.Look(ref logRjwCouplingFallback, "MC2.EM.LogRjwCouplingFallback", false);
 		Scribe_Values.Look(ref rjwSexAddsLactationBoost, "MC2.EM.RjwSexAddsLactationBoost", true);
 		Scribe_Values.Look(ref rjwSexLactationBoostDeltaS, "MC2.EM.RjwSexLactationBoostDeltaS", 0.15f);
+		Scribe_Values.Look(ref rjwSexSucklingEnabled, "MC2.EM.RjwSexSucklingEnabled", false);
+		Scribe_Values.Look(ref rjwSexSucklingIntervalTicks, "MC2.EM.RjwSexSucklingIntervalTicks", 60);
+		Scribe_Values.Look(ref rjwSexSucklingAmountScale, "MC2.EM.RjwSexSucklingAmountScale", 0.35f);
+		Scribe_Values.Look(ref rjwSexSucklingRequirePermission, "MC2.EM.RjwSexSucklingRequirePermission", true);
+		Scribe_Values.Look(ref rjwSexSucklingOnOrgasmBonus, "MC2.EM.RjwSexSucklingOnOrgasmBonus", true);
+		Scribe_Values.Look(ref rjwSexSucklingOrgasmScale, "MC2.EM.RjwSexSucklingOrgasmScale", 1.5f);
+		Scribe_Values.Look(ref rjwSexSucklingOnlyBreastRelated, "MC2.EM.RjwSexSucklingOnlyBreastRelated", false);
 		Scribe_Values.Look(ref rjwCouplingInflowMasterEnabled, "MC2.EM.RjwCouplingInflowMaster", true);
 		Scribe_Values.Look(ref rjwCouplingPregnancyInflowEnabled, "MC2.EM.RjwCouplingPregnancyInflow", true);
 		Scribe_Values.Look(ref rjwCouplingPregnancyInflowExtent, "MC2.EM.RjwCouplingPregnancyExtent", 0.12f);
@@ -251,11 +287,14 @@ internal partial class MilkCumSettings : ModSettings
 		Scribe_Collections.Look(ref raceCannotLactate, "MC2.EM.RaceCannotLactate", LookMode.Value);
 		Scribe_Values.Look(ref defaultFlowMultiplierForHumanlike, "MC2.EM.DefaultFlowMultiplierForHumanlike", 2f);
 		ExposeModelData();
+		ExposeEthicsData();
+		Scribe_Values.Look(ref settingsAdvancedMode, "MC2.EM.SettingsAdvancedMode", false);
 		Scribe_Values.Look(ref lactationPoolTickLog, "MC2.EM.LactationPoolTickLog", false);
 		Scribe_Values.Look(ref milkingActionLog, "MC2.EM.MilkingActionLog", false);
 		Scribe_Values.Look(ref lactationLog, "MC2.EM.LactationLog", true);
 		Scribe_Values.Look(ref lactationDrugIntakeLog, "MC2.EM.LactationDrugIntakeLog", false);
 		ExposeCumData();
+		ExposeNectarData();
 		ExposeBallzIntegrationData();
 		Scribe_Deep.Look(ref humanlikeBreastfeed, "MC2.EM.HumanlikeBreastfeed");
 		Scribe_Deep.Look(ref animalBreastfeed, "MC2.EM.AnimalBreastfeed");
@@ -273,6 +312,12 @@ internal partial class MilkCumSettings : ModSettings
 		Scribe_Deep.Look(ref animalSetting, "MC2.EM.AnimalSetting");
 		Scribe_Deep.Look(ref mechSetting, "MC2.EM.MechSetting");
 		Scribe_Deep.Look(ref entitySetting, "MC2.EM.EntitySetting");
+		colonistSetting ??= new MilkSettings();
+		slaveSetting ??= new MilkSettings();
+		prisonerSetting ??= new MilkSettings();
+		animalSetting ??= new MilkSettings();
+		mechSetting ??= new MilkSettings();
+		entitySetting ??= new MilkSettings();
 		ExposeRealismData();
 	}
 
@@ -291,7 +336,14 @@ internal partial class MilkCumSettings : ModSettings
 		}
 		foreach (ThingDef pawnDef in pawnDefs)
 		{
-			UpdateEqualMilkableComp(pawnDef);
+			try
+			{
+				UpdateEqualMilkableComp(pawnDef);
+			}
+			catch (System.Exception e)
+			{
+				Log.Warning($"[MilkCum] UpdateEqualMilkableComp failed for {pawnDef?.defName}: {e.Message}");
+			}
 		}
 		productDefs = GetProductDefs();
 		foreach (ThingDef milkDef in productDefs)

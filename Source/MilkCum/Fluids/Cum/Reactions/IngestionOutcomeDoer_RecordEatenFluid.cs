@@ -22,10 +22,14 @@ namespace MilkCum.Fluids.Cum.Reactions
         protected override void DoIngestionOutcomeSpecial(Pawn pawn, Thing ingested, int ingestedCount)
         {
             if (pawn == null || pawn.IsAnimal()) return;
-            if (ingested == null || ingestedCount == 0) return;
-            
-            int amount = ingested.stackCount * (int)unitAmount;
-            ModLog.Debug($"{pawn} ingested {ingested}, updating records for {fluid} by {amount} ml");
+            if (ingested == null || ingestedCount <= 0) return;
+
+            // Use ingestedCount (items eaten this ingest), not stackCount (remaining stack / meal size) —
+            // stackCount made AmountEaten wrong for partial stacks and meal-ingredient patches.
+            float amount = ingestedCount * unitAmount;
+            if (amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount)) return;
+
+            ModLog.Debug($"{pawn} ingested {ingested} x{ingestedCount}, updating records for {fluid} by {amount} ml");
             var Mapping = ReactionUtility.LookupFluid(fluid);
 
             if (Mapping == null) {

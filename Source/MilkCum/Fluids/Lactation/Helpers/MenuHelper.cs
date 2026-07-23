@@ -86,16 +86,16 @@ public static class MenuHelper
         if (actor.workSettings != null
             && (actor.WorkTypeIsDisabled(WorkTypeDefOf.Childcare) || actor.IsWorkTypeDisabledByAge(WorkTypeDefOf.Childcare, out _)))
         { yield break; }
-        // 产奶者（actor）去喂 吸奶者（pawn）：须在产奶者的「谁可以用我的奶」中允许 pawn
-        if (actor.CanBreastfeedNow(pawn, out _) && MilkPermissionExtensions.IsAllowedBreastfeed(actor, pawn))
+        // 产奶者（actor）去喂 吸奶者（pawn）：名单 + 年龄/畜化门控（ADR-008）
+        if (actor.CanBreastfeedNow(pawn, out _) && actor.AllowedToBreastFeed(pawn))
         {
             yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(Lang.Join(Lang.Breastfeed, pawn.LabelShort), delegate
                 {
                     actor.jobs.TryTakeOrderedJob(new Job(MilkCumDefOf.EM_ForcedBreastfeed, pawn) { count = 1 });
                 }, actor.MilkDef()), actor, pawn);
         }
-        // 吸奶者（actor）去吸 产奶者（pawn）的奶：须在产奶者（pawn）的「谁可以用我的奶」中允许 actor
-        if (pawn.CanBreastfeedNow(actor, out _) && MilkPermissionExtensions.IsAllowedBreastfeed(pawn, actor))
+        // 吸奶者（actor）去吸 产奶者（pawn）的奶：名单 + 年龄/畜化门控（ADR-008）
+        if (pawn.CanBreastfeedNow(actor, out _) && pawn.AllowedToBreastFeed(actor))
         {
             string suckleLabel = "EM.MenuSuckleFrom".Translate(pawn.LabelShort);
             yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(suckleLabel, delegate

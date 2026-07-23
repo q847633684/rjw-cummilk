@@ -73,8 +73,12 @@ internal partial class MilkCumSettings
 
 	// 品质与提醒
 	public static bool enableMilkQuality = false;
+	/// <summary>品质影响营养：开启时乳汁营养 = 池体积 × 密度 × 品质因子（病奶更稀、初乳更浓）。默认开。见 ADR-015。</summary>
+	public static bool milkQualityAffectsNutrition = true;
 	public static float milkQualityInflammationWeight = 0.5f;
 	public static float milkQualityProtectionFactor = 0.5f;
+	/// <summary>产瓶时将内部 0..1 品质写入原版 CompQuality（Awful～Legendary）。默认关，保持旧行为。见 记忆库/design/奶瓶品质与QualityCategory.md</summary>
+	public static bool mapBottleQualityToVanilla = false;
 	public static bool enableFullPoolLetter = true;
 	public static float fullPoolLetterCooldownDays = 2f;
 
@@ -176,8 +180,10 @@ internal partial class MilkCumSettings
 		Scribe_Values.Look(ref ductConductanceMin, "MC2.EM.DuctConductanceMin", 0.05f);
 		Scribe_Values.Look(ref ductConductanceMax, "MC2.EM.DuctConductanceMax", 1.5f);
 		Scribe_Values.Look(ref enableMilkQuality, "MC2.EM.EnableMilkQuality", false);
+		Scribe_Values.Look(ref milkQualityAffectsNutrition, "MC2.EM.MilkQualityAffectsNutrition", true);
 		Scribe_Values.Look(ref milkQualityInflammationWeight, "MC2.EM.MilkQualityInflammationWeight", 0.5f);
 		Scribe_Values.Look(ref milkQualityProtectionFactor, "MC2.EM.MilkQualityProtectionFactor", 0.5f);
+		Scribe_Values.Look(ref mapBottleQualityToVanilla, "MC2.EM.MapBottleQualityToVanilla", false);
 		Scribe_Values.Look(ref enableFullPoolLetter, "MC2.EM.EnableFullPoolLetter", true);
 		Scribe_Values.Look(ref fullPoolLetterCooldownDays, "MC2.EM.FullPoolLetterCooldownDays", 2f);
 	}

@@ -74,14 +74,14 @@ public static class McHandMilkingPoolSession
                 break;
             for (int i = 0; i < drainScratch.Count; i++)
                 sessionKeys.Add(drainScratch[i]);
-            target.LactatingHediffWithComps()?.OnGatheredLetdownByKeys(drainScratch, MilkingStimulusSource.Generic);
+            target.LactatingHediffWithComps()?.OnGatheredLetdownByKeys(drainScratch, MilkingStimulusSource.Hand);
             target.LactatingHediffComp()?.SyncChargeFromPool();
             totalDrained += got;
         }
         if (totalDrained > 0f)
         {
             CattleConditioningUtility.NotifyPoolDrained(target, totalDrained);
-            // 本路径仅用于畜化 HC 手挤；跳过 EM_* 挤奶记忆，改由 NotifyAfterHandMilking 写 MC_*。
+            // 本路径仅用于畜化 HC 手挤；跳过 EM_* 被挤者记忆，改由 NotifyAfterHandMilking 写 MC_*，并补挤奶者/旁观。
             comp.SpawnBottlesForDrainedAmount(totalDrained, doer, null, sessionKeys, skipMilkingMoodMemories: true);
         }
         return totalDrained;
@@ -91,7 +91,7 @@ public static class McHandMilkingPoolSession
 /// <summary>HC 式社交/历史/无文化心情（与 Human Cattle 的 DoPostHandmilking 同思路，Def 为本 mod 自有）。</summary>
 public static class McHandMilkingSocial
 {
-    /// <summary>机挤是否由畜化层接管心情（为 true 时跳过 EM_Allowed/ForcedMilking，改写 MC_MachineMilkedMemory）。</summary>
+    /// <summary>机挤是否由畜化层接管被挤者心情（为 true 时跳过 EM_Allowed/ForcedMilking，改写 MC_MachineMilkedMemory）。</summary>
     public static bool OwnsMachineMilkingMoodLayer(Pawn milked, Building_Milking building)
     {
         if (milked == null || building == null || !milked.RaceProps.Humanlike)
@@ -110,11 +110,10 @@ public static class McHandMilkingSocial
             Pawn doerForLog = doer ?? milked;
             Find.HistoryEventsManager.RecordEvent(new HistoryEvent(MilkCumDefOf.MC_HandMilkedHistory, milked.Named(HistoryEventArgsNames.Victim), doerForLog.Named(HistoryEventArgsNames.Doer)));
         }
-        if (milked.Ideo != null || milked.needs?.mood?.thoughts?.memories == null || MilkCumDefOf.MC_HandMilkedMemory == null)
-            return;
-        int stage = CattleConditioningUtility.FallbackMilkedMemoryStage(milked, MilkCumDefOf.MC_HandMilkedMemory);
-        var mem = ThoughtMaker.MakeThought(MilkCumDefOf.MC_HandMilkedMemory, stage);
-        milked.needs.mood.thoughts.memories.TryGainMemory(mem);
+        TryGainCattleMilkedFallbackMemory(milked, MilkCumDefOf.MC_HandMilkedMemory, MilkCumDefOf.MC_HandMilkedHistory);
+        // 畜化轨仍写挤奶者 EM 心情与旁观（被挤者走 MC_* / Ideo）。
+        MilkingMoodHelper.ApplyEmMilkerMoods(milked, doer);
+        MilkingMoodHelper.TryApplyMilkingObserved(milked, doer);
     }
 
     /// <summary>机挤台完成一批乳池产出后的社交/历史（对齐 HC <c>DoPostMachinemilking</c>；无文化时一条记忆）。</summary>
@@ -138,10 +137,45 @@ public static class McHandMilkingSocial
             Pawn doerForLog = doer ?? milked;
             Find.HistoryEventsManager.RecordEvent(new HistoryEvent(MilkCumDefOf.MC_MachineMilkedHistory, milked.Named(HistoryEventArgsNames.Victim), doerForLog.Named(HistoryEventArgsNames.Doer)));
         }
-        if (milked.Ideo != null || milked.needs?.mood?.thoughts?.memories == null || MilkCumDefOf.MC_MachineMilkedMemory == null)
+        TryGainCattleMilkedFallbackMemory(milked, MilkCumDefOf.MC_MachineMilkedMemory, MilkCumDefOf.MC_MachineMilkedHistory);
+        MilkingMoodHelper.ApplyEmMilkerMoods(milked, doer);
+        MilkingMoodHelper.TryApplyMilkingObserved(milked, doer);
+    }
+
+    /// <summary>
+    /// 无 Ideo，或有 Ideo 但没有任何戒律监听该 HistoryEvent 时，写 MC_* 多阶段兜底。
+    /// 有对应 PreceptComp 时交给 Ideo，避免双写。
+    /// </summary>
+    private static void TryGainCattleMilkedFallbackMemory(Pawn milked, ThoughtDef memoryDef, HistoryEventDef historyDef)
+    {
+        if (milked?.needs?.mood?.thoughts?.memories == null || memoryDef == null)
             return;
-        int stage = CattleConditioningUtility.FallbackMilkedMemoryStage(milked, MilkCumDefOf.MC_MachineMilkedMemory);
-        var mem = ThoughtMaker.MakeThought(MilkCumDefOf.MC_MachineMilkedMemory, stage);
+        if (IdeoAppliesSelfThoughtForHistory(milked.Ideo, historyDef))
+            return;
+        int stage = CattleConditioningUtility.FallbackMilkedMemoryStage(milked, memoryDef);
+        var mem = ThoughtMaker.MakeThought(memoryDef, stage);
         milked.needs.mood.thoughts.memories.TryGainMemory(mem);
+    }
+
+    private static bool IdeoAppliesSelfThoughtForHistory(RimWorld.Ideo ideo, HistoryEventDef historyDef)
+    {
+        if (ideo == null || historyDef == null)
+            return false;
+        var precepts = ideo.PreceptsListForReading;
+        if (precepts == null)
+            return false;
+        for (int i = 0; i < precepts.Count; i++)
+        {
+            Precept precept = precepts[i];
+            var comps = precept?.def?.comps;
+            if (comps == null)
+                continue;
+            for (int j = 0; j < comps.Count; j++)
+            {
+                if (comps[j] is PreceptComp_SelfTookMemoryThought self && self.eventDef == historyDef)
+                    return true;
+            }
+        }
+        return false;
     }
 }

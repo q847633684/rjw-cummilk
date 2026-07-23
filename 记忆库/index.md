@@ -29,7 +29,8 @@
 | Harmony Patch 主题清单 | [docs/HarmonyPatch主题清单](docs/HarmonyPatch主题清单.md) | 主 mod / RJW / Pipe 的 Patch 按主题分类与注册顺序 |
 | 冲突矩阵与载入策略 | [docs/冲突矩阵与载入策略](docs/冲突矩阵与载入策略.md) | 互斥、排序、可选联动的 packageId 级矩阵与维护准则 |
 | Menstruation 实机核对清单 | [docs/Menstruation实机核对清单](docs/Menstruation实机核对清单.md) | RJW 月经 Gizmo「不显示」实机步骤（待跑） |
-| 其它 | 见 [docs/README](docs/README.md) | 待办、建议评估、模拟、设置UI、脚本、报错记录、Integrations、泌乳池优化实现方案等 |
+| **待办清单（缺陷/缺口/债务）** | [docs/待办清单](docs/待办清单.md) | P0/P1/P2 可勾选；含 SeekBoobfeed/QualityCategory/穿戴/性交心情已落地；有意不做保留 EM/HC 同开互斥（2026-07-17） |
+| 其它 | 见 [docs/README](docs/README.md) | 建议评估、模拟、设置UI、脚本、报错记录、Integrations、泌乳池优化实现方案等 |
 
 ---
 
@@ -62,6 +63,7 @@
 | 吸奶时间模拟 | [design/吸奶时间模拟](design/吸奶时间模拟.md) | #吸奶 #时间 #公式 #模拟 |
 | 挤奶时间模拟 | [design/挤奶时间模拟](design/挤奶时间模拟.md) | #挤奶 #时间 #公式 #模拟 #流速 |
 | UI 审阅结论 | [design/UI审阅结论](design/UI审阅结论.md) | #UI #审阅 #设置 #翻译 |
+| **设置 UI 审阅 2026-07-23** | [design/设置UI审阅-2026-07-23](design/设置UI审阅-2026-07-23.md) | #UI #设置 #默认行为 #奶标签 #内部参数 |
 | 激素模型：催乳素维持与泌乳抑制 | [design/激素模型-催乳素与排乳反馈](design/激素模型-催乳素与排乳反馈.md) | #激素 #催乳素 #排乳反馈 #泌乳抑制 |
 | 排乳反馈与原有系统不兼容说明 | [design/排乳反馈与原有系统不兼容说明](design/排乳反馈与原有系统不兼容说明.md) | #排乳反馈 #兼容 #原有系统 #L衰减 |
 | 乳汁系统内子系统划分与目录建议 | [design/乳汁系统内子系统划分与目录建议](design/乳汁系统内子系统划分与目录建议.md) | #乳汁 #泌乳 #池系统 #挤奶吸奶 #目录 |
@@ -77,8 +79,15 @@
 | 审阅：药物数值 | [design/审阅-药物数值](design/审阅-药物数值.md) | #审阅 #药物 #常量 |
 | 代码审阅：药物系统实现确认 | [design/代码审阅-药物系统实现确认](design/代码审阅-药物系统实现确认.md) | #审阅 #药物 #吸收延迟 #耐受公式 #WorldComponent_MilkCumAbsorptionDelay |
 | 奶与奶制品权限开放接口 | [design/奶与奶制品权限开放接口](design/奶与奶制品权限开放接口.md) | #权限 #开放接口 #AllowSucklerHandlers #CanConsumeMilkProductHandlers #扩展 |
+| **谁能喝-权限规格** | [design/谁能喝-权限规格](design/谁能喝-权限规格.md) | #权限 #断奶 #制品 #紧急例外 #总表 |
+| **生物学手感 P1/P2** | [design/生物学手感-P1P2路线图](design/生物学手感-P1P2路线图.md) | #拟真 #刺激 #胀满 #初乳 #断奶 |
+| 性交时吸奶 | [design/性交时吸奶](design/性交时吸奶.md) | #RJW #吸奶 #SexTick |
+| **挤奶/吸奶心情矩阵** | [design/挤奶吸奶心情矩阵](design/挤奶吸奶心情矩阵.md) | #心情 #挤奶 #吸奶 #旁观 #自挤 |
+| RJW Genes 与月经深集成 | [design/RJW-Genes与月经深集成](design/RJW-Genes与月经深集成.md) | #RJW #genes #Menstruation #进水 |
 | 拟真子系统开关清单与优先级 | [design/拟真子系统开关清单与优先级](design/拟真子系统开关清单与优先级.md) | #拟真 #顺应性 #代谢门控 #漏奶 #RJW形变 #优先级 #P0P1P2 |
 | 双源功能缺口矩阵 | [design/双源功能缺口矩阵](design/双源功能缺口矩阵.md) | #对照 #EqualMilking #HumanCattle #Antilactin #Unweaned #缺口 |
+| **SeekBoobfeed 精简找奶** | [design/SeekBoobfeed精简找奶](design/SeekBoobfeed精简找奶.md) | #SeekBoobfeed #ActiveSuckle #NursingComfort |
+| **奶瓶品质与 QualityCategory** | [design/奶瓶品质与QualityCategory](design/奶瓶品质与QualityCategory.md) | #品质 #QualityCategory #CompMilkQuality |
 
 ---
 
@@ -112,8 +121,16 @@
 | ADR-003：选侧「满度相同时先左」 | [decisions/ADR-003-选侧先左](decisions/ADR-003-选侧先左.md) | #选侧 #DrainForConsume |
 | ADR-004：信息卡统计补丁移除 | [decisions/ADR-004-信息卡统计补丁移除](decisions/ADR-004-信息卡统计补丁移除.md) | #信息卡 #SpecialDisplayStats #RaceProperties |
 | ADR-005：瓶饮 Consumed / 哺乳 Provided | [decisions/ADR-005-瓶饮Consumed与哺乳Provided](decisions/ADR-005-瓶饮Consumed与哺乳Provided.md) | #Ideo #History #人奶 |
-| ADR-006：妹汁延后；Tests 已恢复 | [decisions/ADR-006-妹汁与单元测试延后](decisions/ADR-006-妹汁与单元测试延后.md) | #妹汁 #测试（Tests 2026-07-17 恢复） |
+| ADR-006：妹汁延后；Tests 已恢复 | [decisions/ADR-006-妹汁与单元测试延后](decisions/ADR-006-妹汁与单元测试延后.md) | #妹汁 #测试（妹汁条款由 ADR-011 取代） |
+| ADR-011：妹汁兴奋薄层 P0 | [decisions/ADR-011-妹汁兴奋薄层P0](decisions/ADR-011-妹汁兴奋薄层P0.md) | #妹汁 #Nectar #薄层 |
+| ADR-012：妹汁 P1 Thought 与渗漏 | [decisions/ADR-012-妹汁P1Thought与渗漏](decisions/ADR-012-妹汁P1Thought与渗漏.md) | #妹汁 #Thought #渗漏 |
+| ADR-013：妹汁 P2 缓冲与月经基线 | [decisions/ADR-013-妹汁P2缓冲与月经基线](decisions/ADR-013-妹汁P2缓冲与月经基线.md) | #妹汁 #缓冲 #月经 |
 | ADR-007：可选拟真分侧与乳组 | [decisions/ADR-007-可选拟真分侧与乳组](decisions/ADR-007-可选拟真分侧与乳组.md) | #双池 #拟真 #多种族 |
+| ADR-008：家庭伦理默认与断奶年龄 | [decisions/ADR-008-家庭伦理默认与断奶年龄](decisions/ADR-008-家庭伦理默认与断奶年龄.md) | #权限 #断奶 #畜化 #制品 |
+| ADR-009：他婴紧急哺乳例外 | [decisions/ADR-009-他婴紧急哺乳例外](decisions/ADR-009-他婴紧急哺乳例外.md) | #权限 #紧急例外（已实现） |
+| ADR-010：产主同意与身份分流 | [decisions/ADR-010-产主同意与身份分流](decisions/ADR-010-产主同意与身份分流.md) | #权限 #伦理 #奴隶 #囚犯 |
+| ADR-014：乳池容量与营养密度分离 | [decisions/ADR-014-乳池容量与营养密度分离](decisions/ADR-014-乳池容量与营养密度分离.md) | #营养 #乳池 #密度 #代谢 |
+| ADR-015：品质影响营养密度 | [decisions/ADR-015-品质影响营养密度](decisions/ADR-015-品质影响营养密度.md) | #营养 #品质 #初乳 #生理 |
 
 ---
 
@@ -159,4 +176,4 @@
 
 ---
 
-**最后整理**：2026-07-15（整理债落地：畜化 Ideology 总闸漏检、品质双轨合流、Menstruation 自检、待办/changelog 收尾）
+**最后整理**：2026-07-17（待办清单重编为缺陷/缺口/债务 P0–P2；index 登记）

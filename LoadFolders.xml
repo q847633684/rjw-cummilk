@@ -8,5 +8,7 @@
 		<li IfModNotActive="winderig.processor">Mods/Not-Semen-Processor</li>
 		<li IfModActive="rim.job.world">Integrations/RJW</li>
 		<li IfModActive="oskarpotocki.vanillafactionsexpanded.core">Integrations/PipeSystem</li>
+		<!-- Unleashed Gastronomy：对方 Humilk 物品/配方 MayRequire Milkable Colonists；本包在 gastronomy 激活时补粉末/炼乳与复水→EM_HumanMilk -->
+		<li IfModActive="rjw.unleashed.gastronomy">Integrations/UnleashedGastronomy</li>
 	</v1.6>
 </loadFolders>

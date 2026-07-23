@@ -4,8 +4,37 @@
 
 ---
 
+## 2026-07-23
+
+- **MF × LikesCumflation 心情**：`Patches/MenstruationFluids_LikesCumflation.xml`（MayRequire MF）给三则负面胀精/塞满 Thought 挂 `Cumpilation_LikesCumflation` nullifyingTraits，对齐 Lite；原版 Cumpilation 的 MayRequire 条目在本模互斥下不生效。
+
+- **可选联动：Unleashed Gastronomy + DBH 瓶装解渴**：`EM_HumanMilk` → `RJW_Gastronomy_Humilk`；`Integrations/UnleashedGastronomy` 补粉末/炼乳/复水；`Mods/DBH` WaterExt；Gates 登记。
+
+- **联动文档收口**：冲突矩阵登记 Onahole（`rim.job.world.onahole.ext`）可选联动非互斥、建议 RJW→MilkCum→Onahole；`Integrations索引` 补 EqualMilkLactationApi 读/排池、Onahole「扣池归对方、本模同步/记账」、Pipe/VNPE/DBH 对齐（Gastronomy 本树无）；genes 深集成补容量档/白名单维护一句；待办勾选 Integration 命名空间债（Menstruation 仍未勾）；skill 短注勿猜 namespace。
+
 ## 2026-07-17
 
+- **P1 泌乳核心**：外写桥接按 key/侧比例保留虚拟左右（`ScaleToTotalPreservingProportions` + 单测）；WorkGiver 连续 Job 改 `casualInterruptible`/joy/workGiver 判定；BreastfeedPatch 清理 SetAutofeeder + CanFeedBaby 进食中跳过；瓶饮 vs 吸奶代码侧已由 PartialMilk Nutrition 补丁 × `MilkNutritionEconomy` 对齐（实机体感仍可抽检）。
+- **P2 落地：SeekBoobfeed 精简找奶**：`JobGiver_SeekBoobfeed` + `MC_SeekBoobfeed`；总闸 `seekBoobfeedEnabled` 默认关；挂 NursingComfort / 权限 / ActiveSuckle；设计见 `design/SeekBoobfeed精简找奶.md`；**仍互斥 HC**。
+- **P2 落地：瓶品质 → QualityCategory**：`mapBottleQualityToVanilla` 默认关；`MilkQualityCategoryUtility` 映射 Awful～Legendary；见 `design/奶瓶品质与QualityCategory.md`。
+- **P1 集成/精液/Decattle**：PipeSystem 硬 `GetNamed`→SilentFail+缺 Def Warning 早退；精液餐食 `AmountEaten` 改 `ingestedCount×unitAmount`；对照 HC Decattle/biosculpter 记入缺口矩阵并补 needs/工种刷新与材料说明（仍互斥 HC）；顺带修 CleanSelfWithSink NaN 根因（除零）。Compatibility transpile TODO 评估后保留。
+- **事件心情节流落地**：穿戴挤奶 `TryApplyApparelMilkingMood`（日冷却 + EM_Allowed）；性交吸奶 `EM_SexSuckledBy` / `EM_SexNursedSomeone`（0.25 日冷却）；矩阵与待办勾选。
+- **文档债**：拟真 SYS 表加状态列（已落地/默认开|关，SYS-10 默认关）；逻辑图/四层待办 QualityCategory 改为「内部双轨；对接原版 P2」。
+- **待办升格**：SeekBoobfeed 精简 Job 树、原版 QualityCategory 可选对接从「有意不做」迁入 P2；**HC（Doop.HumanCattle）互斥不变**（自研路径、禁止同开）；缺口矩阵同步。
+- **待办升格**：穿戴挤奶 / 性交吸奶事件心情从「有意不做」迁入 P2（防刷策略待定）；`design/挤奶吸奶心情矩阵.md` 改为待办引用。
+- **待办清单重编**：`docs/待办清单.md` 改为「当前已知缺陷/缺口/债务」P0–P2 可勾选清单（设置 UI 重启验证、Menstruation 实机、外写桥接、Pipe GetNamed、文档拟真状态等）；明确有意不做（SeekBoobfeed/妹汁大池/同开/QualityCategory）；`index.md` / `docs/README` 同步登记。
+- **妹汁 P0～P2**：ADR-011 兴奋薄层；ADR-012 Thought/渗漏/摄取；ADR-013 可选小缓冲 + `Cumpilation_GirlCum` 收集 + 月经 `CurrentVisibleStage` 湿润地板（反射，失败 skip）。
+- **妹汁 P0/P1**（同日早些）：ADR-011/012 初版落地。
+- **设置 NRE 修复**：`CompProperties_Milkable.Set` 在 milkTypeDefName 为空时不再 GetNamed(error)；`comps`/`Risk`/角色 MilkSettings 存档空引用兜底；可挤奶表 DisplayText/产物按钮空安全。
+- **Genes/月经深集成**：进水优先月经可见阶段；rjw-genes 白名单+门控+denylist（补 much_fluid 漏计）；月经 Gizmo 静态确认无抑制补丁，实机清单加固；挤奶心情文档确认已完成。
+- **性交时吸奶**：SexTick 节流 + 可选高潮突发；`TrySuckleDuringSex`；设置默认关；复用哺乳权限与 Lust。
+- **ADR-014 乳池容量与营养密度分离**：`MilkNutritionEconomy`；`milkNutritionPerPoolUnit`（默认 0.15）、`lactationCostEfficiency`（默认 0.7）；池单位仅容量，吸奶/奶瓶/产奶扣费/回缩统一换算。
+- **ADR-015 品质影响营养密度**：营养 = 池体积 × 密度 × 品质因子（`Clamp(0.3+q,0.5,1.2)`，0.7=基准）；病奶更稀、初乳因品质加成更浓；开关 `milkQualityAffectsNutrition`（默认开）；吸奶/奶瓶/婴儿统计同源品质；顺带修整瓶 `EM_HumanMilk` 无 CompPartialMilk 导致的不补水。
+- **伦理+P1/P2 全量落地**：ADR-009 紧急他婴；湿妈开关；旁观心情；刺激主路径 UI + Hand 阶梯；胀满喂/自挤优先级；初乳 Hediff；断奶曲线默认开。
+- **ADR-010 身份分流**：产主同意优先；奴囚产主瓶/挤=殖民者可；奴囚默认不能喝/吸殖民者奶（有配偶也不默认）；湿妈/旁观心情记规格待做；`IsDefaultAllowedConsumer/Milker/BreastfeedTarget` 已接线。
+- **配偶日常可直接吸**：纠正 ADR-008——Lover/Spouse 喝与吸均为日常伦理（`allowBreastFeeding`）；畜化例外仅针对非配偶成人；`AllowBreastFeedByAge` / `JobGiver_BreastFeedAdult` / 谁能喝总表已对齐。
+- **谁能喝总表 + ADR-009 + P1/P2**：新建 `design/谁能喝-权限规格.md`（直接吸/瓶/料理 × 角色）；ADR-009 锁定他婴紧急例外触发（濒饿 + 无合法乳源且无瓶粮 + 同地图，仅直接吸）；`design/生物学手感-P1P2路线图.md`（刺激主路径、阶梯、胀满、初乳/断奶/昼夜）。
+- **ADR-008 家庭伦理 / 断奶**：制品空名单回落子女+Lover/Spouse（与吸奶同集）；`AllowedToBreastFeed` 接线年龄门控；成人哺乳需畜化总闸 + `allowBreastFeedingAdult`；`JobGiver_BreastFeedAdult` / 右键菜单对齐；权限开放接口文档同步。
 - **离线测试基建**：Ideology/Pipe/RJW `Sex` DefOf 补 `[MayRequire]`/`[MayRequireIdeology]`；重建 `Source/MilkCum.Tests`（11 测通过：`FluidPoolState` + 压力/激素）；三份 `*_simulate.py` 重写为 ΔL=raw、SeverityPerDay=0.10；修订 ADR-006（Tests 恢复、妹汁仍延后）。
 - **离线体检**：Release 编译 0 警告；DefOf/Keyed/ADR 抽样通过；domain 常量表去掉已删 B_T/k/E_min。
 

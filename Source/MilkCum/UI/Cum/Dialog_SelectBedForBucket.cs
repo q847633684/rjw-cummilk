@@ -5,7 +5,7 @@ using UnityEngine;
 using Verse;
 using MilkCum.Fluids.Cum.Comps;
 
-namespace MilkCum.UI.Cum;
+namespace MilkCum.UI;
 
 public class Dialog_SelectBedForBucket : Window
 {

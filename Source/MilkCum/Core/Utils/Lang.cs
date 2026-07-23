@@ -37,6 +37,8 @@ public static class Lang
         }
         if (MilkCumDefOf.EM_ActiveSuckle != null)
             MilkCumDefOf.EM_ActiveSuckle.reportString = "EM.JobReportSuckleFrom".Translate();
+        if (MilkCumDefOf.MC_SeekBoobfeed != null)
+            MilkCumDefOf.MC_SeekBoobfeed.reportString = "EM.JobReportSeekBoobfeed".Translate();
         if (MilkCumDefOf.EM_ForcedBreastfeed != null)
             MilkCumDefOf.EM_ForcedBreastfeed.reportString = "EM.JobReportBreastfeed".Translate();
 
@@ -255,7 +257,11 @@ public static class Lang
     }
     public static string DisplayText(this ThingDef def)
     {
-        return def.label.CapitalizeFirst() + " (" + def.defName + ")";
+        if (def == null) return "?";
+        string label = def.label;
+        if (string.IsNullOrEmpty(label))
+            label = def.defName ?? "?";
+        return label.CapitalizeFirst() + " (" + def.defName + ")";
     }
     public static string RemoveTailingLines(this string str, int lines)
     {

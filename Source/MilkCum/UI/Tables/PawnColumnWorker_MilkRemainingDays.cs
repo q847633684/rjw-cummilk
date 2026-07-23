@@ -14,7 +14,7 @@ public class PawnColumnWorker_MilkRemainingDays : PawnColumnWorker_Text
 		if (comp == null || comp.RemainingDays <= 0f) return "-";
 		if (comp.IsPermanentLactation || float.IsPositiveInfinity(comp.RemainingDays))
 			return Lang.Permanent;
-		return comp.RemainingDays.ToString("F1") + "d";
+		return "EM.DaysShort".Translate(comp.RemainingDays.ToString("F1"));
 	}
 	protected override string GetHeaderTip(PawnTable table)
 	{

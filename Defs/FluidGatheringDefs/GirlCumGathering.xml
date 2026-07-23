@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ADR-013：GirlCum → Cumpilation_GirlCum -->
+<Defs>
+	<MilkCum.Fluids.Cum.Gathering.FluidGatheringDef>
+		<defName>Cumpilation_Basic_GirlCum_Gathering</defName>
+		<fluidDef>GirlCum</fluidDef>
+		<thingDef>Cumpilation_GirlCum</thingDef>
+		<canProduceMoreThanOne>true</canProduceMoreThanOne>
+		<roundUp>true</roundUp>
+		<fluidRequiredForOneUnit>20</fluidRequiredForOneUnit>
+		<canBeRetrievedFromFilth>true</canBeRetrievedFromFilth>
+		<filthNecessaryForOneUnit>8</filthNecessaryForOneUnit>
+	</MilkCum.Fluids.Cum.Gathering.FluidGatheringDef>
+</Defs>

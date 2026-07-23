@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Dubs Bad Hygiene：瓶装人奶 WaterExt（与 Milkable Colonists / Gastronomy HumilkPatch 惯例一致）。
+	     吸奶/半瓶的池体积解渴仍由 C# DubsBadHygieneIntegration.SatisfyThirst 负责；此处仅补 DBH 原生 modExtension，
+	     water 适度（整瓶 0.08），SeekForThirst=false 避免把奶当饮水目标。LoadFolders 已门控 Mods/DBH。 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="EM_HumanMilk"]/modExtensions</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="EM_HumanMilk"]</xpath>
+			<value>
+				<modExtensions>
+					<li Class="DubsBadHygiene.WaterExt">
+						<water>0.08</water>
+						<UseForWashing>false</UseForWashing>
+						<SeekForThirst>false</SeekForThirst>
+					</li>
+				</modExtensions>
+			</value>
+		</nomatch>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="EM_HumanMilk"]/modExtensions</xpath>
+			<value>
+				<li Class="DubsBadHygiene.WaterExt">
+					<water>0.08</water>
+					<UseForWashing>false</UseForWashing>
+					<SeekForThirst>false</SeekForThirst>
+				</li>
+			</value>
+		</match>
+	</Operation>
+
+	<!-- 半瓶：同样挂 WaterExt；实际解渴量以 C# fillAmount 为主，WaterExt 仅作 DBH 识别。 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="EM_HumanMilkPartial"]/modExtensions</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="EM_HumanMilkPartial"]</xpath>
+			<value>
+				<modExtensions>
+					<li Class="DubsBadHygiene.WaterExt">
+						<water>0.04</water>
+						<UseForWashing>false</UseForWashing>
+						<SeekForThirst>false</SeekForThirst>
+					</li>
+				</modExtensions>
+			</value>
+		</nomatch>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="EM_HumanMilkPartial"]/modExtensions</xpath>
+			<value>
+				<li Class="DubsBadHygiene.WaterExt">
+					<water>0.04</water>
+					<UseForWashing>false</UseForWashing>
+					<SeekForThirst>false</SeekForThirst>
+				</li>
+			</value>
+		</match>
+	</Operation>
+</Patch>

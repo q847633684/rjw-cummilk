@@ -11,6 +11,7 @@
                         <subNodes>
                             <li Class="MilkCum.Fluids.Lactation.Givers.JobGiver_BreastFeedAdult"></li>
                             <li Class="MilkCum.Fluids.Lactation.Givers.JobGiver_MilkSelf"></li>
+                            <li Class="MilkCum.Fluids.Lactation.Givers.JobGiver_SeekBoobfeed"></li>
                             <li Class="MilkCum.Fluids.Lactation.Givers.JobGiver_ActiveSuckle"></li>
                         </subNodes>
                     </li>
@@ -30,6 +31,7 @@
             <li Class="MilkCum.Fluids.Lactation.Givers.JobGiver_MilkCumBreastfeed"></li>
             <li Class="MilkCum.Fluids.Lactation.Givers.JobGiver_BreastFeedAdult"></li>
             <li Class="MilkCum.Fluids.Lactation.Givers.JobGiver_MilkSelf"></li>
+            <li Class="MilkCum.Fluids.Lactation.Givers.JobGiver_SeekBoobfeed"></li>
             <li Class="MilkCum.Fluids.Lactation.Givers.JobGiver_ActiveSuckle"></li>
         </value>
     </Operation>
@@ -42,6 +44,7 @@
             <li Class="MilkCum.Fluids.Lactation.Givers.JobGiver_MilkCumBreastfeed"></li>
             <li Class="MilkCum.Fluids.Lactation.Givers.JobGiver_BreastFeedAdult"></li>
             <li Class="MilkCum.Fluids.Lactation.Givers.JobGiver_MilkSelf"></li>
+            <li Class="MilkCum.Fluids.Lactation.Givers.JobGiver_SeekBoobfeed"></li>
             <li Class="MilkCum.Fluids.Lactation.Givers.JobGiver_ActiveSuckle"></li>
         </value>
     </Operation>

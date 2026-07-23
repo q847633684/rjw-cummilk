@@ -38,9 +38,9 @@
 - **不应**：重写 `UpdateMilkPools` / L 衰减公式。
 - **挤奶不推 Lactating Severity**：有意架构差；Ideo 仪式资格读 **L**（`CurrentLactationAmount`），药/进水仍管 Lactating。
 - **畜化 bump**：`NotifyPoolDrained` → `IncreaseSeverity(cattle, lactating, bump)`（祝福/专员/阶段门控生效）。
-- **心情双轨**：畜化手/机挤 `skipMilkingMoodMemories: true`，跳过 `EM_Allowed/ForcedMilking`，改写 `MC_*History` + Ideo PreceptComp 或无 Ideo 多阶段 `MC_*MilkedMemory`（按畜化阶段）。
+- **心情双轨**：畜化手/机挤 `skipMilkingMoodMemories: true`，跳过 `EM_Allowed/ForcedMilking`，改写 `MC_*History` + Ideo PreceptComp 或无 Ideo / **无监听戒律** 时多阶段 `MC_*MilkedMemory`；挤奶者与旁观仍走 `MilkingMoodHelper`（见 [挤奶吸奶心情矩阵](挤奶吸奶心情矩阵.md)）。
 - **History**：瓶饮只 Consumed（见 [ADR-005](../decisions/ADR-005-瓶饮Consumed与哺乳Provided.md)）；Provided / 安抚仅直接哺乳。
-- **成人安抚 Need**：须 `NursingComfort_Desired` + `AdultNursingSocial_Positive`；`JobGiver_ActiveSuckle` 在安抚条低时也会找乳源。
+- **成人安抚 Need**：须 `NursingComfort_Desired` + `AdultNursingSocial_Positive`；安抚条低时由 **`JobGiver_SeekBoobfeed`**（`seekBoobfeedEnabled`，默认关）找乳源；饥饿找奶仍走 `JobGiver_ActiveSuckle`。
 - **Placation / Moody**：`HediffComp_MC_CattleMoodFactorTracker` → 进水 conditions×心情。Placation 仪式永久；满畜化挤奶有概率 Moody（设置 `cattleConditioningMoodyChance`）。康复仪式 / 去畜化手术 / biosculpter de-cattle 均 `ClearPlacation`。
 - **Captives / NotMilked / Rearing**：见 `Mods/Ideology/Defs/MC_CattleIdeology_Captives.xml`、`…_Placation.xml`、Provision 挂 NotMilked。NotMilked：满池 + 距上次挤 ≥3 日（对齐 HC leeway）。
 

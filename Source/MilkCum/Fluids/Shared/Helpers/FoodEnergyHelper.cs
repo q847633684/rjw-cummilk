@@ -1,4 +1,5 @@
-using MilkCum.Core;
+using MilkCum.Core.Settings;
+using MilkCum.Fluids.Lactation.Helpers;
 using RimWorld;
 using Verse;
 
@@ -33,24 +34,27 @@ public static class FoodEnergyHelper
             return pawn.IsSlightlyHungryOrLowEnergy();
         }
     }
-    public static float TryConsumeBreastMilk(this Pawn baby, HediffComp_Chargeable hediffComp, float amount)
+    public static float TryConsumeBreastMilk(this Pawn baby, HediffComp_Chargeable hediffComp, float amountNutritionWanted)
     {
-        float consumed;
+        float milkQuality = hediffComp?.Pawn?.CompEquallyMilkable()?.CurrentMilkQuality() ?? MilkNutritionEconomy.NeutralQuality;
+        float poolWanted = MilkNutritionEconomy.NutritionToPoolVolume(amountNutritionWanted, milkQuality);
+        float drainedPool;
         if (baby.needs.food != null)
         {
-            consumed = hediffComp.GreedyConsume(amount);
-            baby.needs.food.CurLevel += consumed;
+            drainedPool = hediffComp.GreedyConsume(poolWanted);
+            baby.needs.food.CurLevel += MilkNutritionEconomy.PoolVolumeToNutrition(drainedPool, milkQuality);
         }
         else if (baby.needs.energy != null)
         {
-            consumed = hediffComp.GreedyConsume(amount / MilkCumSettings.nutritionToEnergyFactor) * MilkCumSettings.nutritionToEnergyFactor;
-            baby.needs.energy.CurLevel += consumed;
+            drainedPool = hediffComp.GreedyConsume(poolWanted);
+            float nutrition = MilkNutritionEconomy.PoolVolumeToNutrition(drainedPool, milkQuality);
+            baby.needs.energy.CurLevel += nutrition / MilkCumSettings.nutritionToEnergyFactor;
         }
         else
         {
-            consumed = 0f;
+            drainedPool = 0f;
         }
-        return consumed;
+        return MilkNutritionEconomy.PoolVolumeToNutrition(drainedPool, milkQuality);
     }
     public static bool TryGetFoodOrEnergyNeed(this Pawn pawn, out float wanted, out float maxLevel)
     {

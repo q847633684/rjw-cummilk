@@ -17,6 +17,14 @@
         <reportString>feeding from TargetA.</reportString>
         <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
     </JobDef>
+    <!-- SeekBoobfeed：安抚找乳源（设置总闸默认关）；结算同 ActiveSuckle -->
+    <JobDef>
+        <defName>MC_SeekBoobfeed</defName>
+        <driverClass>MilkCum.Fluids.Lactation.Jobs.JobDriver_SeekBoobfeed</driverClass>
+        <label>seek boobfeed</label>
+        <reportString>seeking milk from TargetA.</reportString>
+        <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+    </JobDef>
 
     <WorkGiverDef>
         <defName>EM_MilkEntity</defName>

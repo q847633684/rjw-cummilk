@@ -70,8 +70,13 @@ namespace MilkCum.Fluids.Cum.Bukkake
             {
                 progress = 0f;
                 severitycache = hediffcache.Severity;
-                if (float.IsNaN(severitycache)) //TODO: Figure out WHY NaN is here
+                // Root cause: BukkakeUtility.CalculateAndApplyCum division by fluidRequiredForSeverityOne/BodySize==0.
+                // Upstream now guards; keep clamp so corrupt save hediffs cannot hang CleaningTime (NaN compare).
+                if (float.IsNaN(severitycache) || float.IsInfinity(severitycache) || severitycache <= 0f)
+                {
                     severitycache = 0.1f;
+                    hediffcache.Severity = 0.1f;
+                }
             }
         }
 

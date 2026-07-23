@@ -23,7 +23,7 @@
 
 ## 约定
 
-- 乳池扣量走现有 `CompEquallyMilkable` API；产瓶可跳过主挤奶心情（`skipMilkingMoodMemories`），避免与手挤/机挤记忆叠乘。
+- 乳池扣量走现有 `CompEquallyMilkable` API；产瓶仍 `skipMilkingMoodMemories`（防脉冲刷全套）；事件心情经 `MilkingMoodHelper.TryApplyApparelMilkingMood` **每游戏日写一次** `EM_AllowedMilking`（自穿戴视为允许）+ 旁观。
 - Defs/贴图在模组资源侧；C# 仅在本目录。
 
-**最后与代码核对**：2026-07-14
+**最后与代码核对**：2026-07-17

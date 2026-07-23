@@ -9,22 +9,21 @@
         <scenario>
             <summary>The classic RimWorld start with one ex-human cattle colonist.</summary>
             <parts>
-                <li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
-                    <def>ConfigureStartingPawns</def>
+                <!-- RW 1.6：按 PawnKind 开局须用 KindDefs 场景部件（基类无 leftBehind/kindCounts） -->
+                <li Class="ScenPart_ConfigPage_ConfigureStartingPawns_KindDefs">
+                    <def>ConfigurePawnsKindDefs</def>
                     <pawnChoiceCount>8</pawnChoiceCount>
                     <leftBehindPawnKind>Colonist</leftBehindPawnKind>
                     <kindCounts>
+                        <!-- RW 1.6 PawnKindCount 仅有 kindDef/count/requiredAtStart -->
                         <li>
                             <kindDef>MC_ExCattleColonist</kindDef>
                             <count>1</count>
-                            <description>adult ex-human cattle colonist</description>
                             <requiredAtStart>true</requiredAtStart>
-                            <allowedDevelopmentalStages>Adult</allowedDevelopmentalStages>
                         </li>
                         <li>
                             <kindDef>Colonist</kindDef>
                             <count>2</count>
-                            <description>colonist</description>
                             <requiredAtStart>false</requiredAtStart>
                         </li>
                     </kindCounts>

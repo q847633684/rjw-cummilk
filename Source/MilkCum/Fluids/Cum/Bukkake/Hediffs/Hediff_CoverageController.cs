@@ -39,9 +39,16 @@ namespace MilkCum.Fluids.Cum.Bukkake
                 return;
             }
 
-            float totalSplashSeverity = FindHediffsThatSpawnController(this.def, pawn).Sum(hed => hed.Severity);
-
-            this.Severity = totalSplashSeverity / spawnProps.summedSeverityRequiredForFullController;
+            float totalSplashSeverity = FindHediffsThatSpawnController(this.def, pawn)
+                .Sum(hed => float.IsNaN(hed.Severity) || float.IsInfinity(hed.Severity) ? 0f : hed.Severity);
+            float denom = spawnProps.summedSeverityRequiredForFullController;
+            if (denom <= 0f || float.IsNaN(denom) || float.IsInfinity(denom))
+            {
+                ModLog.Warning($"Coverage controller {def.defName} has invalid summedSeverityRequiredForFullController={denom}; severity left unchanged.");
+                return;
+            }
+            float next = totalSplashSeverity / denom;
+            this.Severity = float.IsNaN(next) || float.IsInfinity(next) ? 0f : next;
         }
 
         public static List<HediffDef> FindHediffDefsThatSpawnController(HediffDef controller)

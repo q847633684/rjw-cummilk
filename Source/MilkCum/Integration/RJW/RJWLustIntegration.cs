@@ -27,6 +27,15 @@ public static class RJWLustIntegration
         if (baby != null) LastNursedTick[baby] = now;
     }
 
+    /// <summary>性交过程中吸奶：只加 Need_Sex，<b>不</b>写 LastNursedTick（避免房事结束再叠「哺乳后性满足」）。</summary>
+    public static void OnSexSuckle(Pawn feeder, Pawn suckler)
+    {
+        if (feeder == null || !ModIntegrationGates.RjwModActive) return;
+        AddSexNeed(feeder, SexNeedPerSuckleTick);
+        if (suckler != null)
+            AddSexNeed(suckler, SexNeedPerSuckleTick);
+    }
+
     /// <summary>一次完整哺乳结束时增加性需求，并记录“刚哺乳”用于性行为额外满足。</summary>
     public static void OnBreastfeedComplete(Pawn mother, Pawn baby)
     {

@@ -1,3 +1,4 @@
+using System.Linq;
 using MilkCum.CattleConditioning;
 using MilkCum.Core;
 using RimWorld;
@@ -7,11 +8,23 @@ namespace MilkCum.Fluids.Cum.Fluids
 {
     /// <summary>
     /// Reduce one target hediff to a stable threshold after biosculpter completion.
+    /// Aligned with HC CompBiosculpterPod_ReduceSeverityCycle (severity clamp + mood clear + refresh), without HC dependency.
     /// </summary>
     public class Comp_BiosculpterPod_ReduceSeverityCycle : CompBiosculpterPod_Cycle
     {
         public new CompProperties_BiosculpterPod_ReduceSeverityCycle Props =>
             (CompProperties_BiosculpterPod_ReduceSeverityCycle)props;
+
+        public override string Description(Pawn tunedFor)
+        {
+            string text = base.Description(tunedFor);
+            if (!Props.extraRequiredIngredients.NullOrEmpty())
+            {
+                text += "\n\n" + "BiosculpterRequiresIngredients".Translate() + ":\n"
+                    + Props.extraRequiredIngredients.Select(x => x.Summary).ToLineList("  - ", capitalizeItems: true);
+            }
+            return text;
+        }
 
         public override void CycleCompleted(Pawn occupant)
         {
@@ -46,6 +59,11 @@ namespace MilkCum.Fluids.Cum.Fluids
             {
                 hediff.TryGetComp<HediffComp_MC_CattleMoodFactorTracker>()?.ClearPlacation();
             }
+
+            // 对齐 HC：严重度/能力门控变化后刷新 needs 与工种禁用。
+            occupant.health.Notify_HediffChanged(hediff);
+            occupant.needs?.AddOrRemoveNeedsAsAppropriate();
+            occupant.Notify_DisabledWorkTypesChanged();
         }
     }
 }

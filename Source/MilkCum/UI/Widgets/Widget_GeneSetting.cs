@@ -22,8 +22,14 @@ public class Widget_GeneSetting
         float rowWidth = scrollViewRect.width - 16f;
         Rect viewRect = new(0f, 0f, rowWidth, Mathf.Max(contentH, 1f));
         Widgets.BeginScrollView(scrollViewRect, ref scrollPosition, viewRect);
-        DrawGeneRows(rowWidth);
-        Widgets.EndScrollView();
+        try
+        {
+            DrawGeneRows(rowWidth);
+        }
+        finally
+        {
+            Widgets.EndScrollView();
+        }
 
         // Add new entry button
         Rect addButtonRect = new(inRect.x, inRect.yMax - ELEMENT_HEIGHT, inRect.width, ELEMENT_HEIGHT);
@@ -45,8 +51,13 @@ public class Widget_GeneSetting
             Rect defNameRect = new(rowRect.x, rowRect.y, 200f, LINE_HEIGHT);
             Widgets.DrawTextureFitted(defNameRect.LeftPartPixels(LINE_HEIGHT), TextureHelper.XenoBG, 1f);
             Widgets.DrawTextureFitted(defNameRect.LeftPartPixels(LINE_HEIGHT), TextureHelper.milkBG, 1f);
-            Widgets.ThingIcon(defNameRect.LeftPartPixels(LINE_HEIGHT).ContractedBy(LINE_HEIGHT / 4f), geneData.ThingDef);
-            Widgets.Label(defNameRect.RightPartPixels(defNameRect.width - LINE_HEIGHT), geneData.ThingDef?.LabelCap ?? "???" + "(" + geneData.thingDefName + ")");
+            Rect iconRect = defNameRect.LeftPartPixels(LINE_HEIGHT).ContractedBy(LINE_HEIGHT / 4f);
+            if (geneData.ThingDef != null)
+                Widgets.ThingIcon(iconRect, geneData.ThingDef);
+            string label = geneData.ThingDef != null
+                ? geneData.ThingDef.LabelCap
+                : "EM.GeneMissingDef".Translate(geneData.thingDefName);
+            Widgets.Label(defNameRect.RightPartPixels(defNameRect.width - LINE_HEIGHT), label);
 
             //Complexity
             rowRect.x += 200f;

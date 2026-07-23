@@ -28,14 +28,32 @@ internal static class ApplyPatches
         EventHelper.OnPostLoadLong += ResolveLang;
         EventHelper.OnPostLoadGame += AdjustContainerSize;
         EventHelper.OnPostNewGame += AdjustContainerSize;
-        Harmony.PatchAll();
+        // 勿 Harmony.PatchAll()：会把整个 MilkCum 程序集再打一遍（含 PostIngested 等），导致双重 postfix / 启动失败
+        new PatchClassProcessor(Harmony, typeof(Building_Milking_PlaceMilkThing_Patch)).Patch();
+        new PatchClassProcessor(Harmony, typeof(ThingWithComps_DrawAt_Patch)).Patch();
+        new PatchClassProcessor(Harmony, typeof(Alert_NoStorage_Patch)).Patch();
     }
+
+    /// <summary>PipeNetDef / DesignatorDropdownGroupDef 不进主程序集 DefOf；缺 Def 时 Warning 早退，勿硬 GetNamed 炸启动。</summary>
+    private static T GetOptionalDef<T>(string defName) where T : Def
+    {
+        T def = DefDatabase<T>.GetNamedSilentFail(defName);
+        if (def == null)
+            Log.Warning($"[MilkCum] PipeSystem: missing {typeof(T).Name} '{defName}'; related pipe setup skipped.");
+        return def;
+    }
+
     public static void ResolveLang()
     {
         if (MilkCumDefOf.EM_PipeNetworks != null)
             MilkCumDefOf.EM_PipeNetworks.label = Lang.Join(Lang.Milk, Pipe);
-        DefDatabase<DesignatorDropdownGroupDef>.GetNamed("EM_MilkTaps").label = Lang.Join(Lang.Milk, Tap);
-        DefDatabase<DesignatorDropdownGroupDef>.GetNamed("EM_MilkPipes").label = Lang.Join(Lang.Milk, Pipe);
+
+        DesignatorDropdownGroupDef taps = GetOptionalDef<DesignatorDropdownGroupDef>("EM_MilkTaps");
+        if (taps != null)
+            taps.label = Lang.Join(Lang.Milk, Tap);
+        DesignatorDropdownGroupDef pipes = GetOptionalDef<DesignatorDropdownGroupDef>("EM_MilkPipes");
+        if (pipes != null)
+            pipes.label = Lang.Join(Lang.Milk, Pipe);
 
         if (MilkCumDefOf.EM_MilkTap != null) MilkCumDefOf.EM_MilkTap.label = Lang.Join(Lang.Milk, Tap);
         if (MilkCumDefOf.EM_HumanMilkTap != null) MilkCumDefOf.EM_HumanMilkTap.label = Lang.Join(Lang.Human, Lang.Milk, Tap);
@@ -44,17 +62,24 @@ internal static class ApplyPatches
         if (MilkCumDefOf.EM_MilkValve != null) MilkCumDefOf.EM_MilkValve.label = Lang.Join(Lang.Milk, Valve);
         if (MilkCumDefOf.EM_MilkContainer != null) MilkCumDefOf.EM_MilkContainer.label = Lang.Join(Lang.Milk, Lang.Container);
 
-        DefDatabase<PipeNetDef>.GetNamed("EM_MilkNet").resource.name = Lang.Milk;
-        DefDatabase<PipeNetDef>.GetNamed("EM_HumanMilkNet").resource.name = Lang.Join(Lang.Human, Lang.Milk);
+        PipeNetDef milkNet = GetOptionalDef<PipeNetDef>("EM_MilkNet");
+        if (milkNet?.resource != null)
+            milkNet.resource.name = Lang.Milk;
+        PipeNetDef humanMilkNet = GetOptionalDef<PipeNetDef>("EM_HumanMilkNet");
+        if (humanMilkNet?.resource != null)
+            humanMilkNet.resource.name = Lang.Join(Lang.Human, Lang.Milk);
     }
     public static void RegisterPipeNets()
     {
+        // SilentFail：缺管网 Def 时跳过「排除自身」逻辑即可，勿硬 GetNamed。
+        PipeNetDef ourMilkNet = DefDatabase<PipeNetDef>.GetNamedSilentFail("EM_MilkNet");
+        PipeNetDef ourHumanMilkNet = DefDatabase<PipeNetDef>.GetNamedSilentFail("EM_HumanMilkNet");
         List<ThingDef> milkingBuilding = DefDatabase<ThingDef>.AllDefs.Where(x => x.thingClass == typeof(Building_Milking)).ToList();
         foreach (PipeNetDef def in DefDatabase<PipeNetDef>.AllDefs)
         {
             foreach (ThingDef thingDef in milkingBuilding)
             {
-                if (def.defName == "EM_MilkNet" || def.defName == "EM_HumanMilkNet") { continue; }
+                if (def == ourMilkNet || def == ourHumanMilkNet) { continue; }
                 thingDef.comps.Add(new CompProperties_Resource { pipeNet = def });
             }
         }
@@ -89,9 +114,20 @@ internal static class ApplyPatches
     public static void AddResourceConversions()
     {
         // 7.6：仅动物产出的原版 Milk 进入管道；人奶 EM_HumanMilk 与精液 Cumpilation_Cum 不进入管道，直接落格。
-        ThingDef milkDef = DefDatabase<ThingDef>.GetNamed("Milk");
-        MilkCumDefOf.EM_MilkingPump.comps.Add(new CompProperties_ConvertThingToResource { thing = milkDef, pipeNet = DefDatabase<PipeNetDef>.GetNamed("EM_MilkNet") });
-        MilkCumDefOf.EM_MilkingElectric.comps.Add(new CompProperties_ConvertThingToResource { thing = milkDef, pipeNet = DefDatabase<PipeNetDef>.GetNamed("EM_MilkNet") });
+        ThingDef milkDef = DefDatabase<ThingDef>.GetNamedSilentFail("Milk");
+        PipeNetDef milkNet = GetOptionalDef<PipeNetDef>("EM_MilkNet");
+        if (milkDef == null || milkNet == null)
+        {
+            Log.Warning("[MilkCum] PipeSystem: missing Milk ThingDef and/or EM_MilkNet; skip milking pump resource conversion.");
+            return;
+        }
+        if (MilkCumDefOf.EM_MilkingPump == null || MilkCumDefOf.EM_MilkingElectric == null)
+        {
+            Log.Warning("[MilkCum] PipeSystem: missing EM_MilkingPump / EM_MilkingElectric; skip milking pump resource conversion.");
+            return;
+        }
+        MilkCumDefOf.EM_MilkingPump.comps.Add(new CompProperties_ConvertThingToResource { thing = milkDef, pipeNet = milkNet });
+        MilkCumDefOf.EM_MilkingElectric.comps.Add(new CompProperties_ConvertThingToResource { thing = milkDef, pipeNet = milkNet });
     }
     public static bool IsConnectedToPipeNetStorage(this ThingWithComps thing, PipeNetDef def)
     {

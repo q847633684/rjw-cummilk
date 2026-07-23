@@ -5,7 +5,7 @@ using UnityEngine;
 using Verse;
 
 namespace MilkCum.Integration.DubsBadHygiene;
-    /// <summary>可选联动：Dubs Bad Hygiene。当 DBH 已加载且存在 Hygiene 需求时，乳腺炎/堵塞的卫生风险始终基于 Hygiene；否则使用房间清洁度。喝奶（吸奶或食用奶瓶）时满足 DBH 的饮水(Thirst)需求。</summary>
+    /// <summary>可选联动：Dubs Bad Hygiene。有 Hygiene 时乳腺炎/堵塞风险跟卫生；吸奶与瓶饮由 SatisfyThirst 解 Thirst。瓶装 WaterExt 见 Mods/DBH/Patches/HumanMilk_WaterExt.xml（与本类并存，勿重复改闸）。</summary>
     public static class DubsBadHygieneIntegration
     {
         private static NeedDef _cachedHygieneNeedDef;
@@ -13,7 +13,7 @@ namespace MilkCum.Integration.DubsBadHygiene;
         private static NeedDef _cachedThirstNeedDef;
         private static bool _cachedThirstNeedChecked;
 
-        /// <summary>Dubs Bad Hygiene 是否已加载（存在 Hygiene NeedDef 或检测到 DBH 模组）。</summary>
+        /// <summary>Dubs Bad Hygiene 是否已加载（存在 Hygiene NeedDef 或检测到 DBH 模组）。 瓶装另见 Mods/DBH WaterExt XML（与本类 SatisfyThirst 并存，勿重复改闸）。</summary>
         public static bool IsDubsBadHygieneActive()
         {
             if (_cachedHygieneNeedChecked)

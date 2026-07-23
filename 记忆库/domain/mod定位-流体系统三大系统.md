@@ -16,7 +16,7 @@
 |------|------|---------------------------|
 | **精液** | 精液相关逻辑（Cumflation、Gathering、Leaking、Bukkake 等） | `Source/MilkCum/Fluids/Cum/` |
 | **乳汁**（母乳/奶） | 泌乳、双池、挤奶/吸奶、耐受、喷乳反射等 | `Source/MilkCum/Fluids/Lactation/` |
-| **妹汁** | 阴道分泌液（具体范围与命名待定，可能为独立 mod） | 待定：`Fluids/妹汁` 或独立仓库 |
+| **妹汁** | 阴道分泌液；兴奋薄层（ADR-011），非大池 | `Source/MilkCum/Fluids/Nectar/` → `MilkCum.Fluids.Nectar.*` |
 
 **约定**：框架上**一个系统对应一个目录**；共享的池模型、营养/能量等放在 `Fluids/Shared/`，不属于单独某一系统。
 
@@ -26,7 +26,7 @@
 
 - **乳汁**（母乳/奶）系统内再分三个逻辑子系统：**泌乳系统**（L、衰减、hediff、吸收延迟、耐受、炎症）、**池系统**（双池状态、进水、容量、压力）、**挤奶/吸奶系统**（取奶、选侧、Job、WorkGiver、哺乳）；目录划分建议见 [design/乳汁系统内子系统划分与目录建议](../design/乳汁系统内子系统划分与目录建议.md)。
 - 精液系统见 `Fluids/Cum/` 及 Cumpilation 相关设置与 UI。
-- **妹汁**（阴道分泌液）系统若在本仓库内落地，应在 `Fluids/` 下新增对应目录并在本表与 [Source 目录结构梳理](../design/Source目录结构梳理.md) 中登记。
+- **妹汁**（阴道分泌液）已登记为 `Fluids/Nectar/`；规格见 [ADR-011](../decisions/ADR-011-妹汁兴奋薄层P0.md)。
 
 ---
 

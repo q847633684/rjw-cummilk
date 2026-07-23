@@ -19,6 +19,8 @@ public static class MilkCumDefOf
     public static JobDef EM_InjectLactatingDrug;
     public static JobDef EM_ForcedBreastfeed;
     public static JobDef EM_ActiveSuckle;
+    /// <summary>SeekBoobfeed 找乳源 Job（默认关；同 ActiveSuckle 结算）。</summary>
+    public static JobDef MC_SeekBoobfeed;
     public static GeneDef EM_Lactation_Enhanced;
     public static GeneDef EM_Lactation_Poor;
     public static GeneDef EM_Permanent_Lactation;
@@ -46,6 +48,12 @@ public static class MilkCumDefOf
     public static ThoughtDef EM_AllowedMilking;
     public static ThoughtDef EM_MilkPoolFull;
     public static ThoughtDef EM_LongTimeNotMilked;
+    /// <summary>妹汁性交干/湿心情（ADR-012；由 ThoughtWorker 驱动，DefOf 登记）。</summary>
+    public static ThoughtDef EM_NectarComfort;
+    /// <summary>摄取 GirlCum 记录型心情（ADR-012；ReactionUtility 按 recordDef 查找，DefOf 登记）。</summary>
+    public static ThoughtDef Cumpilation_ConsumedGirlCum;
+    /// <summary>妹汁收集物（ADR-013）。</summary>
+    public static ThingDef Cumpilation_GirlCum;
     public static ThoughtDef EM_MilkSore;
     public static ThoughtDef EM_MilkSore_Masochist;
     public static HediffDef EM_Mastitis;
@@ -53,6 +61,20 @@ public static class MilkCumDefOf
     public static HediffDef EM_BreastAbscess;
     public static ThoughtDef EM_Mastitis_Thought;
     public static HediffDef EM_BreastsEngorged;
+    /// <summary>产后初乳短窗（P2-1）。</summary>
+    public static HediffDef EM_Colostrum;
+    /// <summary>哺乳时被旁观成人注视（羞耻）。</summary>
+    public static ThoughtDef EM_NursingObserved;
+    /// <summary>哺乳时被旁观；厚颜/无所畏惧类可走另一阶段或 nullify。</summary>
+    public static ThoughtDef EM_NursingObserved_Shameless;
+    /// <summary>挤奶者：帮允许的人挤奶。</summary>
+    public static ThoughtDef EM_DidAllowedMilking;
+    /// <summary>挤奶者：在未允许情况下挤奶。</summary>
+    public static ThoughtDef EM_DidForcedMilking;
+    /// <summary>挤奶时被旁观成人注视（羞耻）。</summary>
+    public static ThoughtDef EM_MilkingObserved;
+    /// <summary>挤奶时被旁观（厚颜等）。</summary>
+    public static ThoughtDef EM_MilkingObserved_Shameless;
     public static ThoughtDef EM_MilkOverflow;
     public static ThoughtDef EM_HighToleranceLowMilk;
     /// <summary>首次药物诱发泌乳成就类记忆。</summary>
@@ -65,11 +87,15 @@ public static class MilkCumDefOf
     public static ThoughtDef EM_NursedBy;
     /// <summary>3.1：哺乳者获得「哺乳了某人」记忆，用于社交/关系。</summary>
     public static ThoughtDef EM_NursedSomeone;
+    /// <summary>性交吸奶：吸吮方短记忆（节流；见 MilkingMoodHelper.TryApplySexSucklingMood）。</summary>
+    public static ThoughtDef EM_SexSuckledBy;
+    /// <summary>性交吸奶：哺方短记忆（节流）。</summary>
+    public static ThoughtDef EM_SexNursedSomeone;
     public static HediffDef EM_DrugLactationBurden;
     public static HediffDef EM_LactatingGain;
     public static HediffDef EM_AbsorptionDelay;
 
-    // 管道系统（VE Framework 可选）：仅主 mod 可解析的 Def 类型；DesignatorDropdownGroupDef/PipeNetDef 在 PipeSystem 项目中用 GetNamed
+    // 管道系统（VEF 可选）：ThingDef/DesignationCategory 可 DefOf；PipeNetDef/DesignatorDropdownGroupDef 在 PipeSystem 内 GetNamedSilentFail（缺 Def Warning 早退）
     [MayRequire("oskarpotocki.vanillafactionsexpanded.core")]
     public static DesignationCategoryDef EM_PipeNetworks;
     [MayRequire("oskarpotocki.vanillafactionsexpanded.core")]

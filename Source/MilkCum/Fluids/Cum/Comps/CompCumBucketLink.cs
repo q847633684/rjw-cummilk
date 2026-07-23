@@ -4,7 +4,7 @@ using RimWorld;
 using Verse;
 using MilkCum.Core;
 using MilkCum.Fluids.Shared.Comps;
-using MilkCum.UI.Cum;
+using MilkCum.UI;
 
 namespace MilkCum.Fluids.Cum.Comps;
 

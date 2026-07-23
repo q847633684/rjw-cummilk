@@ -27,7 +27,8 @@ public static class PoolModelConstants
     public const float ShrinkPerStep = 0.009f;
     /// <summary>剂量转 L 系数 C_dose：ΔL = Δs × C_dose × E_tol(t_before)。默认 1。</summary>
     public const float DoseToLFactor = 1f;
-    /// <summary>1 池单位 = 1 营养（设计对等）：产奶花 1 营养得 1 池、喝奶花 1 池得 1 营养。ExtraNutritionPerDay = flow×本值；Need_Food 补丁按此扣饱食度，CompPartialMilk 食用时 fillAmount 直接作营养。原版饱食条 0..MaxLevel(≈1)，泌乳时额外掉条属设计。</summary>
+    /// <summary>池单位 = 乳房储奶体积（容量），不再等同营养。营养密度见 <see cref="MilkCumSettings.milkNutritionPerPoolUnit"/>；产奶代谢见 <see cref="MilkNutritionEconomy"/>。</summary>
+    [System.Obsolete("Use MilkNutritionEconomy.PoolVolumeToNutrition and MilkCumSettings.milkNutritionPerPoolUnit (ADR-014).")]
     public const float NutritionPerPoolUnit = 1f;
     /// <summary>泌乳额外营养折算分母：lactationExtraNutritionBasis(0~300) / 本值 = 营养系数，150 = 100% 基准（1:1）。</summary>
     public const float NutritionBasisDenominator = 150f;

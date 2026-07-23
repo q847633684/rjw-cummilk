@@ -168,6 +168,7 @@
     </ThingDef>
 
     <!-- Equal Milking 停泌乳药：降低 Lactating Severity；见 IngestionOutcomeDoer_ReduceLactation -->
+    <!-- 必须有 CompProperties_Drug：父级 drugCategory=Social → IsDrug；缺 Comp 时 DrugPolicy.InitializeIfNeeded 排序 NRE，开局/加地图失败 -->
     <ThingDef ParentName="EM_DrugBase">
         <defName>EM_Antilactin</defName>
         <label>Antilactin</label>
@@ -179,6 +180,7 @@
             <MarketValue>20</MarketValue>
         </statBases>
         <ingestible>
+            <drugCategory>Medical</drugCategory>
             <outcomeDoers>
                 <li Class="MilkCum.Fluids.Lactation.IngestionOutcomeDoer_ReduceLactation">
                     <severityReduction>1</severityReduction>
@@ -188,5 +190,11 @@
         <costList>
             <MedicineHerbal>1</MedicineHerbal>
         </costList>
+        <comps>
+            <li Class="CompProperties_Drug">
+                <addictiveness>0</addictiveness>
+                <listOrder>31</listOrder>
+            </li>
+        </comps>
     </ThingDef>
 </Defs>

@@ -1,112 +1,139 @@
 # UI 审阅结论
 
-对 rjw-cummilk 的 UI 层（Widgets、Windows、Dialogs、Tables、FloatMenu）的代码审阅摘要。对照：记忆库/docs/UI文案前后对照、EM.Keyed 翻译键、Lang 用法。
+对 rjw-cummilk 的 UI 层（Widgets、Windows、Dialogs、Tables、FloatMenu、设置入口、健康页悬停、精液 Gizmo）的代码审阅摘要。
+
+**最近审阅**：2026-07-17（覆盖 `Source/MilkCum/UI/` 全部 26 个文件及相关设置/Harmony）。对照：`记忆库/docs/UI文案前后对照`、`列表滚动与固定contentHeight`、`一张图读懂-泌乳与设置`。
 
 ---
 
-## 1. 结构概览
+## 1. 结构概览（现行）
 
 | 类型 | 位置 | 说明 |
 |------|------|------|
-| 主设置入口 | `MilkCumSettings.DoWindowContents` | 4 个主 Tab（方案 B：精液 / 母乳 / 基因与种族 / 权限与默认），子 Tab 随主 Tab 变化；内容由各 Widget 的 Draw/DrawSection 提供 |
-| 主 Tab 列表 | 精液 / 母乳 / 基因与种族 / 权限与默认 |
-| 高级设置块 | `Widget_AdvancedSettings` | 通过 `DrawSection(inRect, mainTab, subTab)` 按 MainTabIndex 与子 Tab 常量分发 |
-| 产奶者表格 | `MainTabWindow` + `Milk_PawnTable` | 主界面按钮筛选（全部/殖民者/囚犯等），表格列由 PawnColumnWorker_* 提供 |
-| 弹窗 | `Window_Search`、`Window_ProducerRestrictions`、`Dialog_GeneConfig`、`Dialog_SelectBedForBucket` |
-| 浮动菜单 | `FloatMenuOptionProvider_InjectLactationDrug`、`FloatMenuOptionProvider_Breastfeed` |
+| 主设置入口 | `MilkCumMod.DoSettingsWindowContents` → `MilkCumSettings.DoWindowContents` | **简易/专业**：默认简易仅 泌乳/权限/联动；专业补 精液/妹汁/数据及泌乳专家子页 |
+| 高级设置块 | `Widget_AdvancedSettings.DrawSection` | 按 MainTabIndex + 子 Tab 常量分发；滚动高度已改为按内容动态测量 |
+| 产奶者表格 | `MainTabWindow` + `Milk_PawnTable` + `PawnColumnWorker_*` | 主界面筛选按钮 + 列 |
+| 弹窗 | `Window_Search`、`Window_ProducerRestrictions`、`Dialog_GeneConfig`、`Dialog_SelectBedForBucket` | |
+| 浮动菜单 | `FloatMenuOptionProvider_InjectLactationDrug`、`FloatMenuOptionProvider_Breastfeed` | |
+| 健康页悬停 | `MilkingPatch.Tooltips`、`HediffComp_EqualMilkingLactating.UI` | 乳房/哺乳期/虚拟精池 |
+| 精液 Gizmo | `CompCumBucketLink`、`Comp_SealCum`、`Comp_DeflateClean`、`Comp_DeflateBucket` | |
+
+旧「4 主 Tab」描述已过时；以本表与「一张图读懂」为准。
 
 ---
 
 ## 2. 已做得好的点
 
-- **翻译键**：设置页、区块标题、提示均使用 `EM.xxx`.Translate()，无大段硬编码文案。
-- **Tooltip 回退**：`string.IsNullOrEmpty(t) ? "EM.xxx" : t` 在翻译缺失时回退为 key，避免空白。
-- **Lang 与 EM 分工**：通用词（Cancel、Confirm、Colonist、Animal 等）用 Lang；本 mod 专属用 EM.*，一致。
-- **子 Tab 文案**：主 Tab 用 EM.Tab.*，子 Tab 用 EM.SubTab.* 或 Lang.Colonist 等，统一。
-- **Window_ProducerRestrictions**：标题与说明均用 EM.*，且使用 Lang.Allow/Forbid 等，风格统一。
+- 主体 file-scoped `MilkCum.UI`；设置文案多用 Keyed，Tooltip 缺失时有 key 回退。
+- 7 Tab 导航基本对齐「一张图读懂」。
+- `Widget_AdvancedSettings` 已用动态 contentHeight（旧固定 2400f 截断风险已消）。
+- `Window_Search` / 奶表首行裁切、ProducerRestrictions 窄窗宽度、列 GetHeaderTip、窗口 optionalTitle 等历史修复仍有效。
+- 主设置引用的主要 `EM.*` 键在 English / ChineseSimplified 双侧存在。
 
 ---
 
-## 3. 问题与建议
+## 3. Important（未修 / 新发现）
 
-### 3.1 死代码：Widget_AdvancedSettings.Draw()（已修复）
+> **2026-07-17 修复批次**：§3.1～3.7 中下列项已落地——精液/妹汁/默认页滚动（`SettingsScrollHelper`）、Cumpilation Desc Tooltip、Deflate/冒号/天数/上限关闭走 Keyed、伪禁用复选框、MilkableTable 写回、过期翻译三处、Gene 失效占位、MainTab 换图、ProducerRestrictions 去重标题。悬停隐式创建精池组件仍未改（业务侧另议）。
 
-- **现象**：`Widget_AdvancedSettings` 内约 130 行的 `Draw(Rect inRect)` 方法从未被调用；`MilkCumSettings.DoWindowContents` 只调用 `DrawSection(contentRect, mainTab, subTab)`。
-- **已做**：已删除 `Draw()` 方法，仅保留注释说明改用 DrawSection。
+### 3.1 设置页无滚动 → 底部控件可能不可达 — **已修**
 
-### 3.2 未使用变量
+- `Widget_CumpilationSettings`、`Widget_NectarSettings`、`Widget_DefaultSetting` 已用 `SettingsScrollHelper.DrawScrollable`。
 
-- **位置**：`Widget_AdvancedSettings.cs` 约 339 行（Draw 内）`string prolactinLabel = MilkCumDefOf.EM_Prolactin?.label ?? "Prolactin";`
-- **说明**：`prolactinLabel` 赋值后未使用；且该段处于已不使用的 `Draw()` 内，删除 Draw 时一并消失。若保留 Draw，建议删除该行。
+### 3.2 精液设置有 Desc 键但不显示 Tooltip — **已修**
 
-### 3.3 硬编码回退文案
+- `CheckboxLabeledWithTip` / `LabelValueWithTip` 已接 `*_desc`。
 
-- **Widget_MilkableTable.cs**：表头回退已改为 `HediffDefOf.Lactating?.label ?? "EM.Lactating".Translate()`，并增加 Keyed `EM.Lactating`。（**已修复**）
-- **Widget_MilkableTable**：`DefDatabase<ThingDef>.GetNamedSilentFail("Milk")` — 原版 defName 回退，合理。
+### 3.3 硬编码文案 / 冒号 — **已修（本批范围）**
 
-### 3.4 窗口标题（已修复）
+- `Comp_DeflateClean` / `Comp_DeflateBucket` → `EM.DeflateInto*`
+- 设置标签冒号 → `EM.LabelValue`
+- 剩余天数 → `EM.DaysShort`；泌乳上限关闭 → `EM.LactationLevelCapOff`
 
-- **Window_Search**、**Dialog_GeneConfig**、**Window_ProducerRestrictions**：已设置 `optionalTitle`，并增加/使用 Keyed（EM.WindowSearchTitle、EM.GeneConfigTitle、EM.ProducerRestrictionsTitle）。
+### 3.4 过期/误导翻译 — **已修**
 
-### 3.5 魔术数字与字符串（已修复）
+- `EM.RestrictionsFilterEmptyHint`、`EM.BreastfeedOverviewDesc`、虚拟精池 desc 已改写。
 
-- **主 Tab**：已引入 `MainTabIndex` 枚举，`DoWindowContents` 与 `GetSubTabs()` 使用 `(int)MainTabIndex.xxx`；`DrawSection` 传参同。
-- **子 Tab**：`Widget_AdvancedSettings` 内已用命名常量（SubTabHealth_*、SubTabEfficiency_*、SubTabIntegration_*）替代 0、1、2、3。
-- **效率区高度**：`IdentitySectionHeight = 280f` 已提为局部常量。
-- **Widget_MilkableTable**：`ProductButtonPadding` 常量已存在。
+### 3.5 伪禁用复选框仍可点击 — **已修**
 
-### 3.6 空引用与健壮性
+- `PawnColumnWorker_MilkProducer`：disabled 时仅展示，去掉 `ButtonInvisible`。
 
-- **PawnColumnWorker_MilkFullness**：已先取 hediff 再 `hediff?.TryGetComp<>()`，null 时返回 "-"；并已添加 GetHeaderTip。其他列（MilkRemainingDays、MilkEquivalentDose、Lactating）已补 GetHeaderTip，表头悬停一致。
+### 3.6 奶种族表首次改「可挤奶」可能丢失 — **已修**
 
-### 3.7 文案与文档
+- `TryGetValue` 缺失时 `GetDefaultMilkProduct` 并写回字典。
 
-- 记忆库 **docs/UI文案前后对照** 中术语（流速/奶量/容量）与 Keyed 已对齐部分无需在 UI 审阅中重复修改；若后续在 UI 中新增「效率」等词，建议继续与文档保持一致。
+### 3.7 其它健壮性 — **部分已修**
 
----
-
-## 4. 可选改进（已实施部分）
-
-- **Window_Search**：已增加 `EM.SearchItemsPlaceholder` Keyed，并在搜索框上方显示灰字占位提示。（**已做**）
-- **Dialog_GeneConfig**：已加类注释：若后续加项可改为可滚动或按内容计算高度。
-- **Widget_BreastfeedSettings.Draw()**：已删除未使用的 `Draw(Rect)` 及 `tabIndex` 字段；主设置仅用 `DrawOverview` 与 `DrawTab`。
-- **Widget_AdvancedSettings**：已删除未使用的 `_advancedScrollPosition` 字段。
-- **奶标签表头**：已为表头区域绑定 `EM.MilkTagsTableHeaderDesc` Tooltip。
-- **RJW 空子 Tab**：未安装 RJW 时联动子 Tab「RJW」显示「需要 RJW 模组」灰字。
-- **列表滚动**：设置区唯一固定高度在 `Widget_AdvancedSettings`，已改为命名常量 `SectionScrollContentHeight = 2400f`（原 1200f），并加注释说明：若遇极高分辨率或内容截断反馈，可考虑按内容计算高度或 ListView/虚拟滚动（见 记忆库/design/列表滚动与固定contentHeight.md）。其余列表已按条目数×行高计算，无固定截断风险。
+- Gene 失效：`EM.GeneMissingDef` + 跳过 null ThingIcon；MainTab `PostOpen` 重取列表 + 无图保护。
+- ProducerRestrictions：去掉内容区重复 Medium 标题。
+- 健康页悬停隐式加精池组件：**仍未改**。
 
 ---
 
-## 5. 逐像素布局审查（已修复）
+## 4. Suggestion
 
-对 Rect、滚动区、间距与裁切做逐像素核对后的结论与修改。
-
-### 5.1 Window_Search
-
-- **问题**：列表绘制起点为 `inRect.y + UNIT_SIZE*2 + Text.LineHeight`，而 `BeginScrollView` 的可见区（outRect）从 `inRect.y + UNIT_SIZE*3 + Text.LineHeight` 开始，导致首行落在可见区上方，滚动为 0 时**第一行被裁掉**。
-- **修复**：统一「列表顶」为 `listTop = inRect.y + Text.LineHeight + UNIT_SIZE`；outRect 与 contentRect 均从 `listTop` 起算，listingRect 也从 `listTop` 起绘，首行与滚动区顶部对齐；content 高度用 `Mathf.Max(1f, searchResults.Count * Text.LineHeight)` 避免空列表时 0 高。
-
-### 5.2 Widget_MilkableTable
-
-- **问题**：`scrollRect` 的 y 设为 `tableRect.y + UNIT_SIZE`，内容整体比 view（tableRect）下移一行；view 顶部空一行，**第一条数据行在初始滚动时被裁掉**。
-- **修复**：`scrollRect.y = tableRect.y`，内容高度仍为 `pawnDefs.Count() * UNIT_SIZE`；循环内 `y_Offset` 改为从 `tableRect.y - UNIT_SIZE` 起，先 `y_Offset += UNIT_SIZE` 再绘制，使首行落在 `tableRect.y`，与 view 顶部对齐。
-
-### 5.3 Window_ProducerRestrictions
-
-- **问题**：行内标签宽度为 `row.width - h - ButtonWidth - 12f`（约 width - 164）；窗口很窄（如 &lt;164）时可能 ≤0，引发异常或裁切异常。
-- **修复**：标签宽度改为 `Mathf.Max(0f, row.width - h - ButtonWidth - 12f)`，两处列表（assigned / unassigned）均已应用。
-
-### 5.4 其他结论（未改代码）
-
-- **Dialog_GeneConfig**：InitialSize 280×450，iconRect 128²、ButtonSize (120,32)、lineRect 与 cancel/confirm 的 y 计算一致；内容区与底部按钮间有留白，当前尺寸下无重叠。
-- **MilkCumSettings**：主/子 Tab、contentRect、IdentitySectionHeight、belowRect/geneRect/devRect 的 y 递进正确。
-- **常量**：`Constants.UNIT_SIZE = 32f`，与 RimWorld 常用 24f 不同；各 UI 已统一使用该常量。
+- 设置 Tab 列表每帧重建；示意曲线每帧分配列表/StringBuilder。
+- `Widget_MilkableTable` 未使用的 `itemDefs` 查询；空列表 contentHeight=0。
+- 部分 ScrollView 缺 `try/finally`（奶表已有）。
+- `Dialog_SelectBedForBucket` 命名空间 `MilkCum.UI.Cum` 与其余不一致。
+- Cum Comp 仍用 block-scoped namespace。
 
 ---
 
-## 6. 审阅范围说明
+## 5. 与历史审阅差异
 
-- **已看**：MilkCumSettings 设置入口、Widget_AdvancedSettings、Widget_MilkableTable、Window_Search、Window_ProducerRestrictions、Dialog_GeneConfig、PawnTable_Main、Milk_PawnTable、PawnColumnWorker_MilkFullness/MilkType/Lactating、FloatMenuOptionProvider_InjectLactationDrug、记忆库 UI 文案文档与 EM Keyed 使用情况。
-- **未做**：无障碍/色盲、与 RimWorld 各分辨率下的截图对比。**已做**：逐像素布局审查（见 §5），并已修复 Window_Search / Widget_MilkableTable / Window_ProducerRestrictions 三处裁切与窄窗问题。
+| 项 | 旧结论 | 现行 |
+|----|--------|------|
+| 主 Tab 数 | 4 | **7** |
+| AdvancedSettings 高度 | 固定 2400f | **动态测量** |
+| 搜索/奶表首行裁切 | 已修 | 仍有效 |
+| 妹汁/精液泄漏 UI | 未覆盖 | 本次重点问题来源 |
+| `EM.PoolBreastLabelSuffix` | 文档称已加 | 实际多用完整行 Keyed；文档描述需校正 |
 
-更新：主/子 Tab 已用 MainTabIndex 与子 Tab 常量；RJW 空 Tab 提示、ProducerRestrictions 标题、奶标签表头 Tooltip、哺乳 DrawNutritionEnergyBlock 复用、IdentitySectionHeight、四列 GetHeaderTip、EM.Lactating 表头回退、SearchItemsPlaceholder、删除 BreastfeedSettings.Draw 与 _advancedScrollPosition、Dialog_GeneConfig 注释已实施。若再改 Tab 结构请同步本条目与 Source/索引.md。
+---
+
+## 6. 建议修复优先级
+
+1. ~~精液 / 妹汁 / 默认行为页补滚动~~ **已做**
+2. ~~`Comp_Deflate*` 与硬编码冒号/单位走 Keyed~~ **已做**
+3. ~~伪禁用复选框~~ **已做**
+4. ~~`Widget_MilkableTable` 首次映射写回~~ **已做**
+5. ~~清理误导翻译 + Desc Tooltip~~ **已做**
+6. ~~Gene 失效 / MainTab 换图~~ **已做**
+7. （可选）健康页悬停勿隐式创建精池组件
+8. （可选）Tab 列表每帧重建 / 示意曲线每帧分配
+
+---
+
+**最近审阅**：2026-07-17；**优化落地**：同日（权限窗/营养单入口/ScrollHelper 统一/父子灰显/搜索/AdvancedSettings partial 拆分）。
+
+---
+
+## 8. 2026-07-17 优化落地摘要
+
+| 项 | 状态 |
+|----|------|
+| 权限窗规则摘要 + 继承/显式 + 恢复默认 | 已做 |
+| 营养双入口 → 哺乳页唯一编辑；联动页删营养子 Tab（仅一行提示） | 已做 |
+| 死 UI：`DrawOverview`、`PawnColumnWorker_MilkProducer`、普通页 Debug Logging | 已删 / 迁 Dev Debug |
+| 权限子页改名「全局规则与菜单」；初乳迁生理拟真 | 已做 |
+| 数据子页：种族可挤奶与奶型 / 基因奶类型 | 已做 |
+| `SettingsWidgets` + 全设置滚动统一 | 已做 |
+| Tab 元数据 `SettingsTabDefs` + scratch 列表 | 已做 |
+| 生理拟真父子灰显 + 本页默认 | 已做 |
+| 数据表搜索 / 仅覆盖 | 已做 |
+| AdvancedSettings partial 拆分 | 已做 |
+| 示意图点列缓存 + Dialog 命名空间统一 | 已做 |
+| 健康页悬停隐式创建精池 | **未做**（业务侧） |
+
+---
+
+## 9. 设置繁琐：精简方向（已落地）
+
+| 方向 | 状态 |
+|------|------|
+| 简易/专业模式（`settingsAdvancedMode`，默认简易） | **已做** |
+| 乳腺炎 + 溢出 →「健康与风险」 | **已做** |
+| Ballz 折叠进精液页 | **已做** |
+| 数据 Tab 仅专业模式 | **已做** |
+| 删营养子 Tab / 死 UI / Debug Logging 迁 Dev | **已做** |)

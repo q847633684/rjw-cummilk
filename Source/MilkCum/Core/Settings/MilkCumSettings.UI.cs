@@ -6,7 +6,7 @@ using Verse;
 
 namespace MilkCum.Core.Settings;
 
-/// <summary>`MilkCumSettings` 的设置窗口状态与 UI 渲染分块。</summary>
+/// <summary>`MilkCumSettings` 的设置窗口状态与 UI 渲染分块。主/子 Tab 元数据见 SettingsTabDefs。</summary>
 internal partial class MilkCumSettings
 {
 	private int mainTabIndex = 0;
@@ -20,12 +20,18 @@ internal partial class MilkCumSettings
 	private static Widget_GeneSetting geneSetting;
 	private static Widget_DefaultSetting defaultSettingWidget;
 	private static Widget_CumpilationSettings cumpilationSettings;
+	private static Widget_NectarSettings nectarSettings;
 	private static Widget_RaceOverrides raceOverridesWidget;
 	private int _prevMainTabForPawnCache = int.MinValue;
 
+	private readonly List<TabRecord> _mainTabsScratch = new();
+	private readonly List<TabRecord> _subTabsScratch = new();
+
 	public void DoWindowContents(Rect inRect)
 	{
-		inRect.yMin += unitSize;
+		// TabDrawer 标签画在 rect.y 之上（高度 TabHeight），开关与 Tab 行之间必须预留该高度，否则会叠在一起。
+		DrawAdvancedModeToggle(ref inRect);
+		EnsureTabVisible();
 
 		bool needPawnCache = pawnDefs == null
 			|| (mainTabIndex == (int)MainTabIndex.Data && _prevMainTabForPawnCache != (int)MainTabIndex.Data);
@@ -36,27 +42,16 @@ internal partial class MilkCumSettings
 		}
 		_prevMainTabForPawnCache = mainTabIndex;
 
-		List<TabRecord> mainTabs = new()
-		{
-			new("EM.Tab.Lactation".Translate(), () => { mainTabIndex = (int)MainTabIndex.Lactation; subTabIndex = 0; }, mainTabIndex == (int)MainTabIndex.Lactation),
-			new("EM.Tab.Semen".Translate(), () => { mainTabIndex = (int)MainTabIndex.Semen; subTabIndex = 0; }, mainTabIndex == (int)MainTabIndex.Semen),
-			new("EM.Tab.Nectar".Translate(), () => { mainTabIndex = (int)MainTabIndex.Nectar; subTabIndex = 0; }, mainTabIndex == (int)MainTabIndex.Nectar),
-			new("EM.Tab.Permissions".Translate(), () => { mainTabIndex = (int)MainTabIndex.Permissions; subTabIndex = 0; }, mainTabIndex == (int)MainTabIndex.Permissions),
-			new("EM.Tab.Data".Translate(), () => { mainTabIndex = (int)MainTabIndex.Data; subTabIndex = 0; }, mainTabIndex == (int)MainTabIndex.Data),
-			new("EM.Tab.Integrations".Translate(), () => { mainTabIndex = (int)MainTabIndex.Integrations; subTabIndex = 0; }, mainTabIndex == (int)MainTabIndex.Integrations)
-		};
-		if (Prefs.DevMode)
-			mainTabs.Add(new TabRecord("EM.Tab.Debug".Translate(), () => { mainTabIndex = (int)MainTabIndex.Debug; subTabIndex = 0; }, mainTabIndex == (int)MainTabIndex.Debug));
-		if (mainTabIndex >= mainTabs.Count) mainTabIndex = 0;
-		TabDrawer.DrawTabs(inRect, mainTabs);
-		inRect.yMin += unitSize;
+		float tabH = TabDrawer.TabHeight;
+		BuildMainTabs(_mainTabsScratch);
+		inRect.yMin += tabH;
+		TabDrawer.DrawTabs(inRect, _mainTabsScratch);
 
-		List<TabRecord> subTabs = GetSubTabs();
-		if (subTabIndex >= subTabs.Count) subTabIndex = 0;
-		if (subTabs.Count > 0)
+		BuildSubTabs(_subTabsScratch);
+		if (_subTabsScratch.Count > 0)
 		{
-			TabDrawer.DrawTabs(inRect, subTabs);
-			inRect.yMin += unitSize;
+			inRect.yMin += tabH;
+			TabDrawer.DrawTabs(inRect, _subTabsScratch);
 		}
 
 		Widgets.DrawMenuSection(inRect);
@@ -64,7 +59,6 @@ internal partial class MilkCumSettings
 
 		bool useAdvancedSettings =
 			(mainTabIndex == (int)MainTabIndex.Lactation && subTabIndex > 0)
-			|| (mainTabIndex == (int)MainTabIndex.Semen && subTabIndex == 1)
 			|| (mainTabIndex == (int)MainTabIndex.Permissions && subTabIndex == 0)
 			|| mainTabIndex == (int)MainTabIndex.Integrations
 			|| mainTabIndex == (int)MainTabIndex.Debug;
@@ -75,20 +69,18 @@ internal partial class MilkCumSettings
 		{
 			case (int)MainTabIndex.Lactation:
 				breastfeedSettings ??= new Widget_BreastfeedSettings();
-				if (subTabIndex == 0)
+				if (subTabIndex == SettingsTabDefs.LactationSub.Breastfeed)
 					breastfeedSettings.DrawBreastfeedSystemFull(contentRect);
 				else
 					advancedSettings.DrawSection(contentRect, (int)MainTabIndex.Lactation, subTabIndex);
 				break;
 			case (int)MainTabIndex.Semen:
 				cumpilationSettings ??= new Widget_CumpilationSettings();
-				if (subTabIndex == 0)
-					cumpilationSettings.Draw(contentRect);
-				else
-					advancedSettings.DrawSection(contentRect, (int)MainTabIndex.Semen, subTabIndex);
+				cumpilationSettings.Draw(contentRect);
 				break;
 			case (int)MainTabIndex.Nectar:
-				DrawNectarPlaceholder(contentRect);
+				nectarSettings ??= new Widget_NectarSettings();
+				nectarSettings.Draw(contentRect);
 				break;
 			case (int)MainTabIndex.Permissions:
 				defaultSettingWidget ??= new Widget_DefaultSetting(colonistSetting, slaveSetting, prisonerSetting, animalSetting, mechSetting, entitySetting);
@@ -116,65 +108,64 @@ internal partial class MilkCumSettings
 		}
 	}
 
-	private static void DrawNectarPlaceholder(Rect contentRect)
+	private void DrawAdvancedModeToggle(ref Rect inRect)
 	{
-		var list = new Listing_Standard { maxOneColumn = true, ColumnWidth = contentRect.width - 20f };
-		list.Begin(contentRect);
-		list.Gap(8f);
-		GUI.color = Color.gray;
-		list.Label("EM.Nectar.PlaceholderTitle".Translate());
-		list.Gap(6f);
-		GUI.color = Color.white;
-		list.Label("EM.Nectar.PlaceholderDesc".Translate());
-		list.End();
+		const float modeRowH = 28f;
+		Rect row = new Rect(inRect.x, inRect.y, inRect.width, modeRowH);
+		bool adv = settingsAdvancedMode;
+		Widgets.CheckboxLabeled(row, "EM.SettingsAdvancedMode".Translate(), ref adv);
+		TooltipHandler.TipRegion(row, "EM.SettingsAdvancedModeDesc".Translate());
+		if (adv != settingsAdvancedMode)
+		{
+			settingsAdvancedMode = adv;
+			EnsureTabVisible();
+		}
+		// 下一行 Tab 会画在 yMin 上方 TabHeight，这里只推进开关自身高度；Tab 行间距在 DoWindowContents 里用 TabHeight 预留。
+		inRect.yMin = row.yMax + 4f;
 	}
 
-	private List<TabRecord> GetSubTabs()
+	/// <summary>简易模式下隐藏的主/子 Tab 被选中时，钳回可见项（mainTabIndex 为枚举值，不能用列表 Count 比较）。</summary>
+	private void EnsureTabVisible()
 	{
-		switch (mainTabIndex)
+		if (!SettingsTabDefs.IsMainTabVisible(mainTabIndex, settingsAdvancedMode))
 		{
-			case (int)MainTabIndex.Lactation:
-				return new List<TabRecord>
-				{
-					new("EM.SubTab.BreastfeedSystem".Translate(), () => subTabIndex = 0, subTabIndex == 0),
-					new("EM.SubTab.BalanceCore".Translate(), () => subTabIndex = 1, subTabIndex == 1),
-					new("EM.SubTab.MastitisSystem".Translate(), () => subTabIndex = 2, subTabIndex == 2),
-					new("EM.SubTab.OverflowPollution".Translate(), () => subTabIndex = 3, subTabIndex == 3),
-					new("EM.SubTab.BalanceRealism".Translate(), () => subTabIndex = 4, subTabIndex == 4),
-					new("EM.SubTab.BalanceAdvancedModel".Translate(), () => subTabIndex = 5, subTabIndex == 5),
-					new("EM.SubTab.BalanceColonistExtras".Translate(), () => subTabIndex = 6, subTabIndex == 6),
-					new("EM.SubTab.CattleConditioning".Translate(), () => subTabIndex = 7, subTabIndex == 7)
-				};
-			case (int)MainTabIndex.Semen:
-				return new List<TabRecord>
-				{
-					new("EM.SubTab.CumSystem".Translate(), () => subTabIndex = 0, subTabIndex == 0),
-					new("EM.SubTab.BallzIntegration".Translate(), () => subTabIndex = 1, subTabIndex == 1)
-				};
-			case (int)MainTabIndex.Permissions:
-				return new List<TabRecord>
-				{
-					new("EM.SubTab.MenuVisibility".Translate(), () => subTabIndex = 0, subTabIndex == 0),
-					new("EM.SubTab.DefaultBehavior".Translate(), () => subTabIndex = 1, subTabIndex == 1)
-				};
-			case (int)MainTabIndex.Data:
-				return new List<TabRecord>
-				{
-					new("EM.SubTab.Milk".Translate(), () => subTabIndex = 0, subTabIndex == 0),
-					new("EM.SubTab.MilkTags".Translate(), () => subTabIndex = 1, subTabIndex == 1),
-					new("EM.SubTab.RaceOverrides".Translate(), () => subTabIndex = 2, subTabIndex == 2),
-					new("EM.SubTab.GenesAndAdvanced".Translate(), () => subTabIndex = 3, subTabIndex == 3)
-				};
-			case (int)MainTabIndex.Integrations:
-				return new List<TabRecord>
-				{
-					new("EM.SubTab.RJWIntegration".Translate(), () => subTabIndex = 0, subTabIndex == 0),
-					new("EM.SubTab.NutritionSystem".Translate(), () => subTabIndex = 1, subTabIndex == 1)
-				};
-			case (int)MainTabIndex.Nectar:
-			case (int)MainTabIndex.Debug:
-			default:
-				return new List<TabRecord>();
+			mainTabIndex = (int)MainTabIndex.Lactation;
+			subTabIndex = 0;
+			return;
+		}
+		string[] keys = SettingsTabDefs.GetSubTabKeys(mainTabIndex, settingsAdvancedMode);
+		if (keys.Length == 0 || subTabIndex >= keys.Length || subTabIndex < 0)
+			subTabIndex = 0;
+	}
+
+	private void BuildMainTabs(List<TabRecord> into)
+	{
+		into.Clear();
+		void Add(MainTabIndex tab, string key)
+		{
+			int idx = (int)tab;
+			if (!SettingsTabDefs.IsMainTabVisible(idx, settingsAdvancedMode))
+				return;
+			into.Add(new TabRecord(key.Translate(), () => { mainTabIndex = idx; subTabIndex = 0; }, mainTabIndex == idx));
+		}
+
+		Add(MainTabIndex.Lactation, "EM.Tab.Lactation");
+		Add(MainTabIndex.Semen, "EM.Tab.Semen");
+		Add(MainTabIndex.Nectar, "EM.Tab.Nectar");
+		Add(MainTabIndex.Permissions, "EM.Tab.Permissions");
+		Add(MainTabIndex.Data, "EM.Tab.Data");
+		Add(MainTabIndex.Integrations, "EM.Tab.Integrations");
+		Add(MainTabIndex.Debug, "EM.Tab.Debug");
+	}
+
+	private void BuildSubTabs(List<TabRecord> into)
+	{
+		into.Clear();
+		string[] keys = SettingsTabDefs.GetSubTabKeys(mainTabIndex, settingsAdvancedMode);
+		for (int i = 0; i < keys.Length; i++)
+		{
+			int captured = i;
+			into.Add(new TabRecord(keys[i].Translate(), () => subTabIndex = captured, subTabIndex == captured));
 		}
 	}
 }

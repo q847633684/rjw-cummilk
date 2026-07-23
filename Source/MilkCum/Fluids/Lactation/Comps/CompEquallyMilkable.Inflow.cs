@@ -38,13 +38,6 @@ public partial class CompEquallyMilkable
         sharedChannelWeight = Mathf.Max(0f, MilkPoolInflowSimulator.BreastSideCoreRate(e, chan) * compliance);
     }
 
-    /// <summary>营养折算系数（泌乳消耗/回缩加回）。lactationExtraNutritionBasis 以 NutritionBasisDenominator 为 100% 基准。</summary>
-    private float GetNutritionFactorForExtra()
-    {
-        int basis = Mathf.Clamp(MilkCumSettings.lactationExtraNutritionBasis, 0, 300);
-        return basis / PoolModelConstants.NutritionBasisDenominator;
-    }
-
     /// <summary>回缩吸收：仅当本步有回缩时返回 UpdateMilkPools 中缓存的「每日补充营养」；无回缩或未开启时返回 0。避免 UI/Needs 每次读取时遍历 entries。</summary>
     public float GetReabsorbedNutritionPerDay()
     {
@@ -106,20 +99,7 @@ public partial class CompEquallyMilkable
         float residualL = lactatingComp.CurrentLactationAmount;
         float extraFall60 = 0f;
         float pendingNeedDelta = 0f;
-        float baseMax = Mathf.Max(0.01f, maxFullness - CapacityAdaptation);
-        if (Fullness < baseMax && Pawn != null)
-        {
-            float factor = GetNutritionFactorForExtra();
-            float interval60PerDay = PoolModelConstants.Interval60PerDay;
-            extraFall60 = lactatingComp.ExtraNutritionPerDay() * factor * interval60PerDay;
-            if (Pawn.needs?.food != null)
-                pendingNeedDelta -= extraFall60;
-            else if (Pawn.needs?.energy != null)
-            {
-                float extraFallEnergy60 = lactatingComp.ExtraEnergyPerDay() * factor * interval60PerDay;
-                pendingNeedDelta -= extraFallEnergy60;
-            }
-        }
+        // 营养扣费改到本步进水之后：按实际合成预算 totalFlowThisStep 计费（含撑大/溢出路径），见逻辑审阅营养一致性。
         float fullnessBefore = Fullness;
         float stretchTotal = SumStretchCapsForEntries(entries);
         var network = FluidPoolNetwork.Build(entries, breastFullness);
@@ -252,17 +232,34 @@ public partial class CompEquallyMilkable
         CachedLetdownForDisplay = totalFlowThisStep >= PoolModelConstants.DisplayEpsilon ? letdownWeightedSum / denom : 1f;
         CachedConditionsForDisplay = totalFlowThisStep >= PoolModelConstants.DisplayEpsilon ? conditionsWeightedSum / denom : (Pawn != null ? Pawn.GetMilkFlowMultiplierFromConditions() : 1f);
 
+        // 本步合成预算 → 扣营养/能量（池体积 × 营养密度 / 产奶效率 × 代谢倍率）
+        if (Pawn != null && totalFlowThisStep > PoolModelConstants.Epsilon)
+        {
+            float extraCost = MilkNutritionEconomy.PoolVolumeToProductionFoodCost(totalFlowThisStep);
+            if (extraCost > 0f)
+            {
+                if (Pawn.needs?.food != null)
+                {
+                    extraFall60 = extraCost;
+                    pendingNeedDelta -= extraFall60;
+                }
+                else if (Pawn.needs?.energy != null)
+                {
+                    float extraFallEnergy60 = extraCost * MilkCumSettings.nutritionToEnergyFactor;
+                    pendingNeedDelta -= extraFallEnergy60;
+                    extraFall60 = extraFallEnergy60;
+                }
+            }
+        }
+
         hadShrinkLastStep = reabsorbedPoolThisStep > 0f;
         cachedReabsorbedNutritionPerDay = hadShrinkLastStep
-            ? reabsorbedPoolThisStep / PoolModelConstants.Interval60PerDay * PoolModelConstants.NutritionPerPoolUnit
-                * Mathf.Clamp01(MilkCumSettings.reabsorbNutritionEfficiency)
+            ? MilkNutritionEconomy.PoolVolumeToReabsorbNutrition(reabsorbedPoolThisStep / PoolModelConstants.Interval60PerDay)
             : 0f;
         float addBack = 0f;
         if (reabsorbedPoolThisStep > 0f && MilkCumSettings.reabsorbNutritionEnabled && Pawn != null)
         {
-            float factor = GetNutritionFactorForExtra();
-            addBack = reabsorbedPoolThisStep * PoolModelConstants.NutritionPerPoolUnit
-                * Mathf.Clamp01(MilkCumSettings.reabsorbNutritionEfficiency) * factor;
+            addBack = MilkNutritionEconomy.PoolVolumeToReabsorbNutrition(reabsorbedPoolThisStep);
             if (Pawn.needs?.food != null)
                 pendingNeedDelta += addBack;
             else if (Pawn.needs?.energy != null)
@@ -324,14 +321,16 @@ public partial class CompEquallyMilkable
         if (capTake <= PoolModelConstants.Epsilon) return;
         if (Pawn.needs?.food == null) return;
         float deficit = Mathf.Max(0f, MilkCumSettings.realismPoolFedSelfFoodTarget - Pawn.needs.food.CurLevel);
-        float take = Mathf.Min(deficit, capTake);
+        float take = Mathf.Min(MilkNutritionEconomy.NutritionToPoolVolume(deficit), capTake);
         if (take <= PoolModelConstants.Epsilon) return;
         float drained = DrainForConsume(take, null);
         if (drained <= PoolModelConstants.Epsilon) return;
+        float addNut = MilkNutritionEconomy.PoolVolumeToReabsorbNutrition(drained);
         Pawn.needs.food.CurLevel = Mathf.Clamp(
-            Pawn.needs.food.CurLevel + drained * PoolModelConstants.NutritionPerPoolUnit,
+            Pawn.needs.food.CurLevel + addNut,
             0f, Pawn.needs.food.MaxLevel);
-        DubsBadHygieneIntegration.SatisfyThirst(Pawn, drained);
+        float thirstFrac = Mathf.Clamp01(MilkCumSettings.reabsorbNutritionEfficiency);
+        DubsBadHygieneIntegration.SatisfyThirst(Pawn, drained * thirstFrac);
     }
 
     /// <summary>3.3 满池事件：满池超过约 1 天且开启设置时，每 Pawn 每日最多一封，且受 fullPoolLetterCooldownDays 冷却。见 记忆库/docs/泌乳系统逻辑图</summary>

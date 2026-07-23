@@ -14,9 +14,11 @@ namespace MilkCum.Fluids.Lactation.Helpers;
 /// <summary>婴儿吮吸 vs 机械挤奶等对泌乳素微刺激的区分。</summary>
 public enum MilkingStimulusSource : byte
 {
+    /// <summary>未分类；按手挤倍率。</summary>
     Generic = 0,
     Baby = 1,
     Machine = 2,
+    Hand = 3,
 }
 
 /// <summary>拟真子系统 Helpers：SYS-01～09 与 UpdateMilkPools/炎症/RJW 共用。</summary>
@@ -131,7 +133,8 @@ public static class MilkRealismHelper
         {
             MilkingStimulusSource.Baby => Mathf.Max(0.05f, MilkCumSettings.realismBabyStimulusMult),
             MilkingStimulusSource.Machine => Mathf.Max(0.05f, MilkCumSettings.realismMachineStimulusMult),
-            _ => 1f
+            MilkingStimulusSource.Hand => Mathf.Max(0.05f, MilkCumSettings.realismHandStimulusMult),
+            _ => Mathf.Max(0.05f, MilkCumSettings.realismHandStimulusMult),
         };
     }
 

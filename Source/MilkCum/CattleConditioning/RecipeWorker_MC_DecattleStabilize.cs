@@ -38,6 +38,13 @@ public class RecipeWorker_MC_DecattleStabilize : Recipe_Surgery
 			hd.Severity = TargetClamp;
 		// 去畜化后清 Placation/Moody，避免 joyous 心情进水因子在低严重度下仍生效。
 		hd?.TryGetComp<HediffComp_MC_CattleMoodFactorTracker>()?.ClearPlacation();
+		// 对齐 HC Recipe_ReduceHediff：严重度/能力门控变化后刷新 needs 与工种禁用。
+		if (hd != null)
+		{
+			pawn.health.Notify_HediffChanged(hd);
+			pawn.needs?.AddOrRemoveNeedsAsAppropriate();
+			pawn.Notify_DisabledWorkTypesChanged();
+		}
 		billDoer.skills?.Learn(SkillDefOf.Medicine, 250f);
 		if (pawn == billDoer)
 			Messages.Message("MC.DecattleStabilizeSelf".Translate(pawn.LabelShort), pawn, MessageTypeDefOf.PositiveEvent);

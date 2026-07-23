@@ -103,9 +103,9 @@ public static class ModInit
         if (MilkCumDefOf.EM_LactatingGain != null)
             MilkCumDefOf.EM_LactatingGain.hediffClass = typeof(Hediff_LactatingGain);
 
-        if (DefDatabase<ThingDef>.GetNamedSilentFail("VCE_Cheese") is ThingDef cheese)
+        if (DefDatabase<ThingDef>.GetNamedSilentFail("VCE_Cheese") is ThingDef cheese
+			&& DefDatabase<ThingDef>.GetNamedSilentFail("VCE_HumanMilkCheese") is ThingDef humanMilkCheese)
         {
-            ThingDef humanMilkCheese = DefDatabase<ThingDef>.GetNamed("VCE_HumanMilkCheese");
             humanMilkCheese.label = Lang.Join(Lang.Human, Lang.Milk, cheese.label);
             humanMilkCheese.description = cheese.description;
         }

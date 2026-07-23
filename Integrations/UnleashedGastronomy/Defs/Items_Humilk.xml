@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Unleashed Gastronomy Humilk 物品：对方 Items_Humilk 带 MayRequire="rjw.milk.humanoid"（Milkable Colonists），
+  与本模 incompatibleWith，故在 gastronomy 激活时由本包提供同名 Def（贴图仍用对方 texPath）。
+  见 记忆库/docs/Integrations索引.md
+-->
+<Defs>
+
+	<ThingDef ParentName="OrganicProductBase">
+		<defName>RJW_Gastronomy_Humilk_Powdered</defName>
+		<label>powdered human milk</label>
+		<description>Powdered human milk. Dried thoroughly and can last a long long time.</description>
+		<graphicData>
+			<texPath>Things/Foods/RjwCE_PowderedHumanMilk</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<thingCategories>
+			<li>AnimalProductRaw</li>
+			<li>RJW_Gastronomy_Humilk</li>
+		</thingCategories>
+		<socialPropernessMatters>true</socialPropernessMatters>
+		<stackLimit>150</stackLimit>
+		<statBases>
+			<MarketValue>0.1</MarketValue>
+			<Mass>0.01</Mass>
+			<MaxHitPoints>20</MaxHitPoints>
+			<Flammability>1.0</Flammability>
+			<DeteriorationRate>0.5</DeteriorationRate>
+			<Nutrition>0.05</Nutrition>
+		</statBases>
+		<comps>
+			<li Class="CompProperties_Rottable">
+				<daysToRotStart>90</daysToRotStart>
+				<rotDestroys>true</rotDestroys>
+			</li>
+		</comps>
+		<ingestible>
+			<preferability>DesperateOnly</preferability>
+			<foodType>AnimalProduct</foodType>
+			<ingestSound>Ingest_Snort</ingestSound>
+			<babiesCanIngest>true</babiesCanIngest>
+		</ingestible>
+	</ThingDef>
+
+	<ThingDef ParentName="OrganicProductBase">
+		<defName>RJW_Gastronomy_Humilk_Condensed</defName>
+		<label>condensed human milk</label>
+		<description>Condensed human milk. With added sugar and water removed this milk can last forever.</description>
+		<graphicData>
+			<texPath>Things/Foods/RjwCE_CondensedHumanMilk</texPath>
+			<graphicClass>Graphic_StackCount</graphicClass>
+		</graphicData>
+		<thingCategories>
+			<li>AnimalProductRaw</li>
+			<li>RJW_Gastronomy_Humilk</li>
+		</thingCategories>
+		<socialPropernessMatters>true</socialPropernessMatters>
+		<statBases>
+			<MarketValue>0.5</MarketValue>
+			<Mass>0.05</Mass>
+			<MaxHitPoints>50</MaxHitPoints>
+			<Flammability>0.05</Flammability>
+			<DeteriorationRate>0.05</DeteriorationRate>
+			<Nutrition>0.75</Nutrition>
+		</statBases>
+		<ingestible>
+			<preferability>RawTasty</preferability>
+			<foodType>AnimalProduct, Fluid</foodType>
+			<ingestSound>Ingest_Drink</ingestSound>
+			<babiesCanIngest>true</babiesCanIngest>
+		</ingestible>
+		<modExtensions>
+			<li Class="DubsBadHygiene.WaterExt" MayRequireAnyOf="Dubwise.DubsBadHygiene,Dubwise.DubsBadHygiene.Lite">
+				<water>0.03</water>
+				<UseForWashing>false</UseForWashing>
+				<SeekForThirst>false</SeekForThirst>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+</Defs>

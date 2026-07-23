@@ -120,14 +120,14 @@ public partial class HediffComp_EqualMilkingLactating
         CompEquallyMilkable?.ClearPools();
         Pawn.health.RemoveHediff(parent);
     }
-    /// <summary>灌满期间额外营养/天：与产奶流速平衡，flow（池单位/天）× NutritionPerPoolUnit；满池后不额外消耗</summary>
+    /// <summary>UI：产奶额外食物消耗/天 ≈ 缓存流速按营养密度与产奶效率折算。实际扣费在 UpdateMilkPools。</summary>
     public float ExtraNutritionPerDay()
     {
         if (Pawn.needs?.food == null) return 0f;
         float flow = GetFlowPerDay();
-        return flow * PoolModelConstants.NutritionPerPoolUnit;
+        return MilkNutritionEconomy.PoolVolumeToProductionFoodCost(flow);
     }
-    /// <summary>机械体灌满期间额外能�?天：与产奶流�?1:1 平衡，flowPerDay（池单位/天）× nutritionToEnergyFactor；满池后不额外消耗</summary>
+    /// <summary>UI：机械额外能量/天 ≈ 缓存流速 × nutritionToEnergyFactor。实际扣费在 UpdateMilkPools。</summary>
     public float ExtraEnergyPerDay()
     {
         if (Pawn.needs?.energy == null) return 0f;

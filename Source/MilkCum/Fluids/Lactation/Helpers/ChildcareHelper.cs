@@ -54,13 +54,13 @@ public static class ChildcareHelper
         float flowPerSecond = comp.GetMilkingFlowRateForSingleSide();
         float ratePerTick = flowPerSecond / 60f * (float)delta;
 
-        // 营养→乳池 / 乳池→营养 统一 1:1：1 池单位 = 1 营养，吸出多少池就加多少饱食度（与 Need_Food 补丁一致）
-        const float nutritionPerPoolUnit = 1f;
+        // 池体积与营养分离：抽走 pool 单位，消费者获得 pool × 营养密度 × 品质因子（病奶更稀、初乳更浓）
+        float milkQuality = comp.CurrentMilkQuality();
         float toDrainPool = Mathf.Min(ratePerTick, comp.Fullness);
         if (baby.needs?.food != null)
-            toDrainPool = Mathf.Min(toDrainPool, wanted / nutritionPerPoolUnit);
+            toDrainPool = Mathf.Min(toDrainPool, MilkNutritionEconomy.NutritionToPoolVolume(wanted, milkQuality));
         else if (baby.needs?.energy != null)
-            toDrainPool = Mathf.Min(toDrainPool, (wanted * MilkCumSettings.nutritionToEnergyFactor) / nutritionPerPoolUnit);
+            toDrainPool = Mathf.Min(toDrainPool, MilkNutritionEconomy.NutritionToPoolVolume(wanted * MilkCumSettings.nutritionToEnergyFactor, milkQuality));
 
         var drainedKeys = new List<string>();
         float actualDrained = comp.DrainForConsume(toDrainPool, drainedKeys, singleSideOnly: true);
@@ -69,7 +69,7 @@ public static class ChildcareHelper
 
         comp.breastfedAmount += actualDrained;
 
-        float nutritionEquivalent = actualDrained * nutritionPerPoolUnit;
+        float nutritionEquivalent = MilkNutritionEconomy.PoolVolumeToNutrition(actualDrained, milkQuality);
         if (actualDrained > 0f)
             MilkCumSettings.PoolTickLog($"吸奶 {feeder.Name} -> {baby.Name} 池-{actualDrained:F4} 营养+{nutritionEquivalent:F4}");
         if (baby.needs.food != null)
@@ -99,6 +99,61 @@ public static class ChildcareHelper
         bool stillWant = (baby.needs.food != null ? baby.needs.food.CurLevel < maxLevel - 0.01f : (baby.needs.energy?.CurLevel ?? 0f) < maxLevel - 0.01f) && comp.Fullness > 0f;
         return stillWant;
     }
+
+    /// <summary>
+    /// 性交过程中吸奶：可在饱食时微量扣池（刺激/喷乳），营养仍按空位封顶；
+    /// <b>不</b>累加 <c>breastfedAmount</c>（避免污染下次哺乳结算）；Lust 由调用方显式通知。
+    /// </summary>
+    public static bool TrySuckleDuringSex(Pawn suckler, Pawn feeder, int delta, float amountScale)
+    {
+        if (suckler == null || feeder == null || delta <= 0) return false;
+        if (!suckler.TryGetFoodOrEnergyNeed(out float wanted, out float maxLevel)) return false;
+
+        var comp = feeder.CompEquallyMilkable();
+        var lactatingHediff = feeder.LactatingHediffWithComps();
+        var lactatingComp = lactatingHediff?.TryGetComp<HediffComp_EqualMilkingLactating>();
+        if (comp == null || lactatingComp == null) return false;
+
+        float scale = Mathf.Clamp(amountScale, 0.05f, 1f);
+        float flowPerSecond = comp.GetMilkingFlowRateForSingleSide();
+        float ratePerTick = flowPerSecond / 60f * delta * scale;
+
+        float milkQuality = comp.CurrentMilkQuality();
+        float toDrainPool = Mathf.Min(ratePerTick, comp.Fullness);
+        if (toDrainPool <= PoolModelConstants.Epsilon) return false;
+
+        if (wanted > PoolModelConstants.Epsilon)
+        {
+            if (suckler.needs?.food != null)
+                toDrainPool = Mathf.Min(toDrainPool, MilkNutritionEconomy.NutritionToPoolVolume(wanted, milkQuality));
+            else if (suckler.needs?.energy != null)
+                toDrainPool = Mathf.Min(toDrainPool, MilkNutritionEconomy.NutritionToPoolVolume(wanted * MilkCumSettings.nutritionToEnergyFactor, milkQuality));
+        }
+        else
+            toDrainPool = Mathf.Min(toDrainPool, ratePerTick * 0.35f);
+
+        if (toDrainPool <= PoolModelConstants.Epsilon) return false;
+
+        var drainedKeys = new List<string>();
+        float actualDrained = comp.DrainForConsume(toDrainPool, drainedKeys, singleSideOnly: true);
+        if (actualDrained <= PoolModelConstants.Epsilon) return false;
+
+        lactatingHediff.OnGatheredLetdownByKeys(drainedKeys, MilkingStimulusSource.Baby);
+        lactatingComp.SyncChargeFromPool();
+
+        float nutritionEquivalent = MilkNutritionEconomy.PoolVolumeToNutrition(actualDrained, milkQuality);
+        if (suckler.needs.food != null)
+            suckler.needs.food.CurLevel = Mathf.Min(suckler.needs.food.CurLevel + nutritionEquivalent, suckler.needs.food.MaxLevel);
+        else if (suckler.needs.energy != null)
+            suckler.needs.energy.CurLevel = Mathf.Min(
+                suckler.needs.energy.CurLevel + nutritionEquivalent / MilkCumSettings.nutritionToEnergyFactor,
+                suckler.needs.energy.MaxLevel);
+
+        DubsBadHygieneIntegration.SatisfyThirst(suckler, actualDrained);
+        MilkCumSettings.PoolTickLog($"性交吸奶 {feeder.Name} -> {suckler.Name} 池-{actualDrained:F4}");
+        return true;
+    }
+
     internal static Toil Breastfeed(Pawn pawn, Pawn baby, Action readyForNextToil)
     {
         Toil toil = ToilMaker.MakeToil("Breastfeed");
@@ -174,6 +229,11 @@ public static class ChildcareHelper
                     baby.needs?.mood?.thoughts.memories.TryGainMemory(MilkCumDefOf.EM_NursedBy, pawn, null);
                 if (MilkCumDefOf.EM_NursedSomeone != null)
                     pawn.needs?.mood?.thoughts.memories.TryGainMemory(MilkCumDefOf.EM_NursedSomeone, baby, null);
+                // 非名单且非湿妈 → 记紧急冷却（ADR-009）
+                if (!MilkPermissionExtensions.IsAllowedBreastfeed(pawn, baby)
+                    && !EmergencyNursingHelper.AllowsWetNurse(pawn, baby))
+                    EmergencyNursingHelper.NotifyEmergencyNursingSucceeded(baby);
+                NursingPrivacyHelper.TryApplyAfterBreastfeed(pawn, baby);
                 McHumanMilkIngestHistory.TryNotifyBreastfed(baby, pawn);
                 McHumanMilkProvisionHistory.TryNotify(pawn, baby);
                 McHumanMilkNursingHistory.TryNotifyAfterBreastfeed(baby, pawn);

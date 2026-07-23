@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <!-- UI keys added/restored for settings tabs, data tables, nectar, permissions. -->
+    <EM.SettingsAdvancedMode>Show advanced settings</EM.SettingsAdvancedMode>
+    <EM.SettingsAdvancedModeDesc>Simple: Lactation (breastfeed + core), Permissions, Integrations. Advanced adds Semen, Nectar, Data, and expert lactation pages.</EM.SettingsAdvancedModeDesc>
+    <EM.SubTab.RaceMilkMapping>Race milk mapping</EM.SubTab.RaceMilkMapping>
+    <EM.SubTab.GeneMilkTypes>Gene milk types</EM.SubTab.GeneMilkTypes>
+    <EM.SubTab.HealthRisk>Health &amp; risk</EM.SubTab.HealthRisk>
+    <EM.SubTab.GlobalRulesAndMenu>Global rules &amp; menu</EM.SubTab.GlobalRulesAndMenu>
+    <EM.SearchFilter>Search</EM.SearchFilter>
+    <EM.FilterOnlyOverrides>Overrides only</EM.FilterOnlyOverrides>
+    <EM.RaceOverridesFilterHint>Filter "{0}" — edit the comma lists below; matching is visual only.</EM.RaceOverridesFilterHint>
+    <EM.ResetPageDefaults>Reset this page to defaults</EM.ResetPageDefaults>
+    <EM.GeneMissingDef>Missing Def: {0}</EM.GeneMissingDef>
+    <EM.NutritionNavHint>Open {0} → {1} to edit nutrition→energy, lactation hunger, and reabsorb.</EM.NutritionNavHint>
+    <EM.DefaultSucklerRulesSectionDesc>Who is in the empty-list default for nursing / milking / products on free colonist producers.</EM.DefaultSucklerRulesSectionDesc>
+    <EM.LabelValue>{0}: {1}</EM.LabelValue>
+    <EM.DaysShort>{0} d</EM.DaysShort>
+    <EM.LactationLevelCapOff>Off</EM.LactationLevelCapOff>
+    <EM.DeflateInto>Deflate into {0}</EM.DeflateInto>
+    <EM.DeflateIntoNotInflated>Not inflated</EM.DeflateIntoNotInflated>
+    <EM.GatherCountLifetime>Gathered {0}</EM.GatherCountLifetime>
+    <EM.InflammationDoesNotGateStimulusHint>Inflammation does not gate stimulus by itself; it mainly affects risk and comfort.</EM.InflammationDoesNotGateStimulusHint>
+    <EM.ColostrumDurationDays>Colostrum window (days): {0}</EM.ColostrumDurationDays>
+    <EM.ColostrumQualityBonus>Colostrum quality bonus: {0}</EM.ColostrumQualityBonus>
+    <EM.UISection.Colostrum>Colostrum window</EM.UISection.Colostrum>
+    <EM.UISection.ColostrumDesc>Early-lactation bottle quality bonus (physiology realism).</EM.UISection.ColostrumDesc>
+    <EM.StimulusLetdownSection>Stimulus &amp; letdown</EM.StimulusLetdownSection>
+    <EM.StimulusLetdownSectionDesc>How milking / nursing stimulus feeds letdown and short-term production.</EM.StimulusLetdownSectionDesc>
+    <EM.Realism.BabyStimulusMult>Baby nursing stimulus ×{0}</EM.Realism.BabyStimulusMult>
+    <EM.Realism.HandStimulusMult>Hand milking stimulus ×{0}</EM.Realism.HandStimulusMult>
+    <EM.Realism.MachineStimulusMult>Machine milking stimulus ×{0}</EM.Realism.MachineStimulusMult>
+    <EM.RestrictionsRuleSummaryColonist>{0} is a free colonist producer: empty lists default to children + Lover/Spouse for direct nursing; products match that family circle.</EM.RestrictionsRuleSummaryColonist>
+    <EM.RestrictionsRuleSummarySlavePrisoner>{0} is a slave/prisoner producer (colony resource): free colonists may bottle/milk by default; direct nursing stays narrow.</EM.RestrictionsRuleSummarySlavePrisoner>
+    <EM.RestrictionsListModeInherited>Inherit defaults</EM.RestrictionsListModeInherited>
+    <EM.RestrictionsListModeExplicit>Explicit ({0})</EM.RestrictionsListModeExplicit>
+    <EM.RestrictionsRestoreDefaults>Restore default rules</EM.RestrictionsRestoreDefaults>
+    <EM.RestrictionsInheritCellTip>Showing inherited defaults. Changing a check makes this channel an explicit list.</EM.RestrictionsInheritCellTip>
+    <EM.RestrictionsChannelBreastfeed>Direct nursing</EM.RestrictionsChannelBreastfeed>
+    <EM.RestrictionsChannelMilking>Milking</EM.RestrictionsChannelMilking>
+    <EM.RestrictionsChannelConsume>Products</EM.RestrictionsChannelConsume>
+    <EM.RestrictionsAllowOthers_Breastfeed>Also allow other adults to nurse babies from me</EM.RestrictionsAllowOthers_Breastfeed>
+    <EM.RestrictionsAllowOthers_BreastfeedTip>When on, free colonist babies may nurse from this producer beyond the family list (wet-nurse path).</EM.RestrictionsAllowOthers_BreastfeedTip>
+    <EM.RestrictionsAllowOthers_BreastfeedAdult>Allow adult nursing (cattle)</EM.RestrictionsAllowOthers_BreastfeedAdult>
+    <EM.RestrictionsAllowOthers_BreastfeedAdultTip>Requires cattle conditioning. Adults may nurse when this producer allows it.</EM.RestrictionsAllowOthers_BreastfeedAdultTip>
+    <EM.UISection.RjwSexSuckling>Sex suckling</EM.UISection.RjwSexSuckling>
+    <EM.UISection.RjwSexSucklingDesc>Optional: during sex, partner may drain milk from the pool on a timer (permission-aware).</EM.UISection.RjwSexSucklingDesc>
+    <EM.RjwSexSucklingEnabled>Enable sex suckling</EM.RjwSexSucklingEnabled>
+    <EM.RjwSexSucklingEnabledDesc>During sex, periodically drain milk from the feeder's pool into the partner when rules allow.</EM.RjwSexSucklingEnabledDesc>
+    <EM.RjwSexSucklingRequirePermission>Require nursing permission</EM.RjwSexSucklingRequirePermission>
+    <EM.RjwSexSucklingRequirePermissionDesc>Partner must be allowed to nurse/suckle this producer.</EM.RjwSexSucklingRequirePermissionDesc>
+    <EM.RjwSexSucklingOnlyBreastRelated>Only breast-related sex</EM.RjwSexSucklingOnlyBreastRelated>
+    <EM.RjwSexSucklingOnlyBreastRelatedDesc>Only apply when the sex interaction involves breasts.</EM.RjwSexSucklingOnlyBreastRelatedDesc>
+    <EM.RjwSexSucklingOnOrgasmBonus>Orgasm suckling bonus</EM.RjwSexSucklingOnOrgasmBonus>
+    <EM.RjwSexSucklingOnOrgasmBonusDesc>Extra drain scale on orgasm.</EM.RjwSexSucklingOnOrgasmBonusDesc>
+    <EM.RjwSexSucklingIntervalTicks>Suckling interval (ticks): {0}</EM.RjwSexSucklingIntervalTicks>
+    <EM.RjwSexSucklingIntervalTicksDesc>Ticks between sex-suckling pulses.</EM.RjwSexSucklingIntervalTicksDesc>
+    <EM.RjwSexSucklingAmountScale>Suckling amount scale: {0}</EM.RjwSexSucklingAmountScale>
+    <EM.RjwSexSucklingAmountScaleDesc>Fraction of a normal nursing pulse per tick pulse.</EM.RjwSexSucklingAmountScaleDesc>
+    <EM.RjwSexSucklingOrgasmScale>Orgasm suckling scale: {0}</EM.RjwSexSucklingOrgasmScale>
+    <EM.RjwSexSucklingOrgasmScaleDesc>Multiplier applied on orgasm when bonus is on.</EM.RjwSexSucklingOrgasmScaleDesc>
+    <EM.MilkableBulkAllowVisible>Allow visible ({0})</EM.MilkableBulkAllowVisible>
+    <EM.MilkableBulkForbidVisible>Forbid visible ({0})</EM.MilkableBulkForbidVisible>
+    <EM.MilkableBulkResetVisible>Reset visible ({0})</EM.MilkableBulkResetVisible>
+    <EM.MilkableBulkTip>Bulk actions only affect rows currently shown by search / overrides filter — not the whole race list.</EM.MilkableBulkTip>
+    <EM.MilkableBulkNoneVisible>No visible rows to change.</EM.MilkableBulkNoneVisible>
+    <EM.Nectar.SectionTitle>Nectar (arousal thin layer)</EM.Nectar.SectionTitle>
+    <EM.Nectar.SectionDesc>Tracks wetness (0–1) from sex and arousal; scales GirlCum fluid/filth and moods. Not a breast-style storage pool.</EM.Nectar.SectionDesc>
+    <EM.Nectar.Enabled>Enable nectar thin layer</EM.Nectar.Enabled>
+    <EM.Nectar.ArousalDriven>Arousal-driven baseline (Need_Sex Horny/Frustrated)</EM.Nectar.ArousalDriven>
+    <EM.Nectar.EnableFluidScaling>Scale GirlCum FluidAmount / ingest by wetness</EM.Nectar.EnableFluidScaling>
+    <EM.Nectar.EnableFilthScaling>Scale GirlCum filth by wetness</EM.Nectar.EnableFilthScaling>
+    <EM.Nectar.DecayPerDay>Daily wetness decay: {0}</EM.Nectar.DecayPerDay>
+    <EM.Nectar.SexRisePerTick>Wetness rise per sex tick: {0}</EM.Nectar.SexRisePerTick>
+    <EM.Nectar.OrgasmBurst>Wetness burst on orgasm: {0}</EM.Nectar.OrgasmBurst>
+    <EM.Nectar.ArousalRisePerDay>Arousal rise per day: {0}</EM.Nectar.ArousalRisePerDay>
+    <EM.Nectar.ArousalCap>Arousal wetness cap: {0}</EM.Nectar.ArousalCap>
+    <EM.Nectar.DryFluidMult>Fluid multiplier when dry: {0}</EM.Nectar.DryFluidMult>
+    <EM.Nectar.WetFluidMult>Fluid multiplier when wet: {0}</EM.Nectar.WetFluidMult>
+    <EM.Nectar.EnableThoughts>Sex dry/wet mood thoughts</EM.Nectar.EnableThoughts>
+    <EM.Nectar.DryThoughtThreshold>Dry thought threshold: {0}</EM.Nectar.DryThoughtThreshold>
+    <EM.Nectar.WetThoughtThreshold>Wet thought threshold: {0}</EM.Nectar.WetThoughtThreshold>
+    <EM.Nectar.EnableSeepage>Enable seepage</EM.Nectar.EnableSeepage>
+    <EM.Nectar.SeepMinWetness>Seepage min wetness: {0}</EM.Nectar.SeepMinWetness>
+    <EM.Nectar.SeepChance>Seepage chance: {0}</EM.Nectar.SeepChance>
+    <EM.Nectar.SeepWetnessCost>Seepage wetness cost: {0}</EM.Nectar.SeepWetnessCost>
+    <EM.Nectar.SeepCheckTicks>Seepage check interval (ticks): {0}</EM.Nectar.SeepCheckTicks>
+    <EM.Nectar.EnableBuffer>Enable small buffer</EM.Nectar.EnableBuffer>
+    <EM.Nectar.BufferCap>Buffer capacity: {0}</EM.Nectar.BufferCap>
+    <EM.Nectar.BufferMl>Buffer (ml): {0}</EM.Nectar.BufferMl>
+    <EM.Nectar.BufferSexRisePerTick>Buffer rise per sex tick: {0}</EM.Nectar.BufferSexRisePerTick>
+    <EM.Nectar.BufferOrgasmFraction>Buffer orgasm fraction: {0}</EM.Nectar.BufferOrgasmFraction>
+    <EM.Nectar.BufferTip>Optional temporary buffer for gathering; not a breast pool.</EM.Nectar.BufferTip>
+    <EM.Nectar.EnableGathering>Enable buffer gathering</EM.Nectar.EnableGathering>
+    <EM.Nectar.EnableCycleBaseline>Menstruation cycle baseline</EM.Nectar.EnableCycleBaseline>
+    <EM.Nectar.CycleBaselineMult>Cycle baseline multiplier: {0}</EM.Nectar.CycleBaselineMult>
+    <EM.Nectar.CycleFloorTip>When Menstruation is present, cycle phase can raise a wetness floor.</EM.Nectar.CycleFloorTip>
+    <EM.Nectar.EnableDebugLogging>Nectar debug logging (DevMode)</EM.Nectar.EnableDebugLogging>
+    <EM.Nectar.P1SectionTitle>Core wetness</EM.Nectar.P1SectionTitle>
+    <EM.Nectar.P2SectionTitle>Buffer / seepage / cycle</EM.Nectar.P2SectionTitle>
+    <EM.Nectar.Wetness01>Wetness: {0}</EM.Nectar.Wetness01>
+    <EM.Nectar.WetnessTip>Current nectar wetness (0–1).</EM.Nectar.WetnessTip>
+</LanguageData>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- 对齐 CumpilationLite（parciwal.cumpliationlite）Menstruation_fluids_likes_cumflation.xml：
+	     MF 负面胀精/塞满心情已有 MayRequire=vegapnk.cumpilation 的 Cumpilation_LikesCumflation；
+	     本模接管该特质且与原版 Cumpilation 互斥，故在 MF 激活时无条件挂上同一 nullifyingTraits。
+	     特质 defName：Cumpilation_LikesCumflation（Defs/TraitDefs/Likes_Cumflation_Trait.xml）。 -->
+	<Operation Class="PatchOperationAdd" MayRequire="eltoro.rjw.menstruation.fluids">
+		<xpath>Defs/ThoughtDef[defName="MenstruationFluids_Cumflated_Vaginal_Negative"]/nullifyingTraits</xpath>
+		<value>
+			<li>Cumpilation_LikesCumflation</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd" MayRequire="eltoro.rjw.menstruation.fluids">
+		<xpath>Defs/ThoughtDef[defName="MenstruationFluids_Cumflated_Anal_Negative"]/nullifyingTraits</xpath>
+		<value>
+			<li>Cumpilation_LikesCumflation</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd" MayRequire="eltoro.rjw.menstruation.fluids">
+		<xpath>Defs/ThoughtDef[defName="MenstruationFluids_CumstuffedNegative"]/nullifyingTraits</xpath>
+		<value>
+			<li>Cumpilation_LikesCumflation</li>
+		</value>
+	</Operation>
+</Patch>

@@ -20,6 +20,8 @@ internal static class RjwMenstruationCoreReflection
     private static PropertyInfo _piCumThing;
     private static PropertyInfo _piCumFilthDef;
     private static PropertyInfo _piMenstruationProps;
+    private static PropertyInfo _piCurrentVisibleStage;
+    private static FieldInfo _fiCurStage;
 
     internal static Type HediffCompMenstruationType { get; private set; }
     internal static Type CumType { get; private set; }
@@ -55,9 +57,10 @@ internal static class RjwMenstruationCoreReflection
 
             if (HediffCompMenstruationType != null)
             {
-                _piMenstruationProps = HediffCompMenstruationType.GetProperty(
-                    "Props",
-                    BindingFlags.Instance | BindingFlags.Public);
+                const BindingFlags inst = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+                _piMenstruationProps = HediffCompMenstruationType.GetProperty("Props", BindingFlags.Instance | BindingFlags.Public);
+                _piCurrentVisibleStage = HediffCompMenstruationType.GetProperty("CurrentVisibleStage", inst);
+                _fiCurStage = HediffCompMenstruationType.GetField("curStage", inst);
             }
         }
         catch
@@ -148,6 +151,38 @@ internal static class RjwMenstruationCoreReflection
         {
             return null;
         }
+    }
+
+    /// <summary>
+    /// 读月经 Comp 的可见阶段名（如 Ovulatory / Bleeding）；失败返回 false。
+    /// 用于妹汁周期基线（ADR-013）；无编译期引用月经程序集。
+    /// </summary>
+    internal static bool TryGetVisibleStageName(Pawn pawn, out string stageName)
+    {
+        stageName = null;
+        if (pawn?.health?.hediffSet?.hediffs == null) return false;
+        TryResolve();
+        if (HediffCompMenstruationType == null) return false;
+        if (_piCurrentVisibleStage == null && _fiCurStage == null) return false;
+
+        foreach (Hediff h in pawn.health.hediffSet.hediffs)
+        {
+            HediffComp comp = TryGetMenstruationComp(h);
+            if (comp == null) continue;
+            try
+            {
+                object stage = _piCurrentVisibleStage?.GetValue(comp) ?? _fiCurStage?.GetValue(comp);
+                if (stage == null) continue;
+                stageName = stage.ToString();
+                return !string.IsNullOrEmpty(stageName);
+            }
+            catch
+            {
+                /* try next hediff */
+            }
+        }
+
+        return false;
     }
 
     /// <summary>对应 <c>CompProperties_Menstruation.maxCumCapacity</c>（毫升基准）。</summary>

@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Text;
 using MilkCum.Core.Settings;
 using UnityEngine;
@@ -78,8 +77,6 @@ public static class LactationPoolSchematicGraph
 				* Mathf.Clamp(60f / Mathf.Max(15f, MilkCumSettings.milkingWorkTotalBase), 0.35f, 2.2f);
 
 			const int segments = 80;
-			var ptsFull = new List<Vector2>(segments + 1);
-			var ptsL = new List<Vector2>(segments + 1);
 			for (int i = 0; i <= segments; i++)
 			{
 				float t = i / (float)segments;
@@ -104,8 +101,8 @@ public static class LactationPoolSchematicGraph
 					fullness = Mathf.Max(0f, fullness - milkingDrain * u * u);
 				}
 
-				ptsL.Add(ToScreen(plot, t, nLeff));
-				ptsFull.Add(ToScreen(plot, t, fullness));
+				PtsL[i] = ToScreen(plot, t, nLeff);
+				PtsFull[i] = ToScreen(plot, t, fullness);
 			}
 
 			DashLine(ToScreen(plot, 0f, 1f), ToScreen(plot, 1f, 1f), CapacityColor, 2f, 5f, 4f);
@@ -121,8 +118,8 @@ public static class LactationPoolSchematicGraph
 				Text.Font = GameFont.Small;
 			}
 
-			DrawPolyline(ptsL, LeffColor, 2f);
-			DrawPolyline(ptsFull, FullnessColor, 2.2f);
+			DrawPolyline(PtsL, LeffColor, 2f);
+			DrawPolyline(PtsFull, FullnessColor, 2.2f);
 
 			float legendY = plotOuter.y + CurveBlockH + 4f;
 			float lx = plot.x + 2f;
@@ -157,8 +154,14 @@ public static class LactationPoolSchematicGraph
 		}
 	}
 
+	private static readonly Vector2[] PtsFull = new Vector2[81];
+	private static readonly Vector2[] PtsL = new Vector2[81];
+	private static string _cachedTooltip;
+
 	private static string BuildSchematicTooltip()
 	{
+		if (_cachedTooltip != null)
+			return _cachedTooltip;
 		var sb = new StringBuilder();
 		sb.Append("EM.PoolSchematicTip".Translate());
 		sb.Append("\n\n");
@@ -169,15 +172,16 @@ public static class LactationPoolSchematicGraph
 		sb.Append("EM.PoolSchematicExcludedTitle".Translate());
 		sb.Append('\n');
 		sb.Append("EM.PoolSchematicExcludedBullets".Translate());
-		return sb.ToString();
+		_cachedTooltip = sb.ToString();
+		return _cachedTooltip;
 	}
 
 	private static Vector2 ToScreen(Rect plot, float nx, float ny)
 		=> new(plot.x + nx * plot.width, plot.yMax - ny * plot.height);
 
-	private static void DrawPolyline(List<Vector2> pts, Color color, float width)
+	private static void DrawPolyline(Vector2[] pts, Color color, float width)
 	{
-		for (int i = 1; i < pts.Count; i++)
+		for (int i = 1; i < pts.Length; i++)
 			Widgets.DrawLine(pts[i - 1], pts[i], color, width);
 	}
 

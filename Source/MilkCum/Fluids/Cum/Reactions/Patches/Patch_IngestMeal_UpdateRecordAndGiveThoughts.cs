@@ -1,11 +1,8 @@
 using HarmonyLib;
 using RimWorld;
 using rjw;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Verse;
 
 namespace MilkCum.Fluids.Cum.Reactions.Patches
@@ -15,8 +12,8 @@ namespace MilkCum.Fluids.Cum.Reactions.Patches
     /// This triggers all (relevant) ingredients to give their thoughts. 
     /// This also means that if a meal is made of cum and insect jelly, the eater will get two thoughts. 
     /// 
-    /// TODO: Right now, the "NumEaten" is updated, but the "AmountEaten" is buggy. 
-    /// But as it gives the right thoughts, I am decently happy for now. 
+    /// AmountEaten uses ingestedCount×unitAmount (see <see cref="IngestionOutcomeDoer_RecordEatenFluid"/>).
+    /// Meals pass ingestedCount=1: one dining event worth <c>unitAmount</c> ml per fluid ingredient (exact recipe mass is unknown).
     /// </summary>
     [HarmonyPatch(typeof(ThingComp), nameof(ThingComp.PostIngested))]
     public class Patch_IngestMeal_UpdateRecordAndGiveThoughts
@@ -40,7 +37,8 @@ namespace MilkCum.Fluids.Cum.Reactions.Patches
                     foreach (IngestionOutcomeDoer_RecordEatenFluid fluidIngestionDoer in eatenFluidsOutcomeDoers)
                     {
                         ModLog.Debug($"{ingester} ate {meal.parent} with ingredient {ingredient}");
-                        fluidIngestionDoer.DoIngestionOutcome(ingester, meal.parent, 10);
+                        // One meal dining → one unit of fluid-record amount (unitAmount from the ingredient Def).
+                        fluidIngestionDoer.DoIngestionOutcome(ingester, meal.parent, 1);
                     }
                 }
             }

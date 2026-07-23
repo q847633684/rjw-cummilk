@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ADR-013：妹汁收集物 -->
+<Defs>
+	<ThingDef ParentName="OrganicProductBase">
+		<defName>Cumpilation_GirlCum</defName>
+		<label>girlcum</label>
+		<description>Gathered girlcum.</description>
+		<thingCategories>
+			<li>AnimalProductRaw</li>
+		</thingCategories>
+		<graphicData>
+			<texPath>Things/Item/GatheredCum</texPath>
+			<drawSize>1</drawSize>
+			<graphicClass>Graphic_StackCount</graphicClass>
+			<color>(255,220,230)</color>
+		</graphicData>
+		<stackLimit>250</stackLimit>
+		<socialPropernessMatters>true</socialPropernessMatters>
+		<statBases>
+			<MarketValue>0.08</MarketValue>
+			<Mass>0.08</Mass>
+			<Nutrition>0.015</Nutrition>
+			<Beauty>-3</Beauty>
+			<FoodPoisonChanceFixedHuman>0.00</FoodPoisonChanceFixedHuman>
+			<DeteriorationRate>30</DeteriorationRate>
+			<Flammability>0.1</Flammability>
+		</statBases>
+		<ingestible>
+			<foodType>Fluid, AnimalProduct</foodType>
+			<preferability>DesperateOnlyForHumanlikes</preferability>
+			<baseIngestTicks>250</baseIngestTicks>
+			<optimalityOffsetHumanlikes>-10</optimalityOffsetHumanlikes>
+			<optimalityOffsetFeedingAnimals>-10</optimalityOffsetFeedingAnimals>
+			<outcomeDoers>
+				<li Class="MilkCum.Fluids.Cum.Reactions.IngestionOutcomeDoer_RecordEatenFluid">
+					<fluid>GirlCum</fluid>
+					<unitAmount>1</unitAmount>
+				</li>
+			</outcomeDoers>
+		</ingestible>
+	</ThingDef>
+</Defs>

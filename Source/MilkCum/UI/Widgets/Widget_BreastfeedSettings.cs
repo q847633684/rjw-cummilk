@@ -1,4 +1,5 @@
 using MilkCum.Core;
+using MilkCum.Core.Settings;
 using UnityEngine;
 using Verse;
 
@@ -9,30 +10,26 @@ namespace MilkCum.UI;
 public class Widget_BreastfeedSettings
 {
 	private Vector2 _scrollBreastfeedSystem = Vector2.zero;
-	private const float BreastfeedScrollBottomPad = 32f;
 	private float _bfSystemScrollExtra;
 
-	/// <summary>主/子 Tab 结构下：仅绘制总览（营养→能量、回缩吸收）。</summary>
-	public void DrawOverview(Rect inRect)
-	{
-		inRect = inRect.ContractedBy(UNIT_SIZE / 2);
-		string overviewDesc = "EM.BreastfeedOverviewDesc".Translate();
-		if (!string.IsNullOrEmpty(overviewDesc))
-		{
-			GUI.color = Color.gray;
-			Widgets.Label(inRect, overviewDesc);
-			GUI.color = Color.white;
-			inRect.y += UNIT_SIZE * 2;
-		}
-		DrawNutritionEnergyBlock(ref inRect);
-		inRect.y += UNIT_SIZE * 2;
-	}
-
-	/// <summary>营养→能量、额外饥饿、回缩吸收：Draw 与 DrawOverview 共用。</summary>
+	/// <summary>营养→能量、额外饥饿、回缩吸收：本页为唯一编辑入口。</summary>
 	private static void DrawNutritionEnergyBlock(ref Rect inRect)
 	{
+		if (Widgets.ButtonText(new Rect(inRect.x, inRect.y, Mathf.Min(220f, inRect.width), 28f), "EM.ResetPageDefaults".Translate()))
+			SettingsPageDefaults.ResetNutrition();
+		inRect.y += 32f;
 		string buffer = MilkCumSettings.nutritionToEnergyFactor.ToString();
 		Widgets.TextFieldNumericLabeled(new Rect(inRect.x, inRect.y, inRect.width, UNIT_SIZE), "(" + Lang.Join(Lang.Breastfeed, Lang.Mechanoid) + ")" + Lang.Join(Lang.Nutrition, "=>", Lang.Energy, Lang.StatFactor), ref MilkCumSettings.nutritionToEnergyFactor, ref buffer, 1f);
+		inRect.y += UNIT_SIZE;
+		float densityF = MilkCumSettings.milkNutritionPerPoolUnit;
+		Widgets.HorizontalSlider(new Rect(inRect.x, inRect.y, inRect.width, UNIT_SIZE), ref densityF, new FloatRange(0.02f, 1f),
+			"EM.MilkNutritionPerPoolUnit".Translate((MilkCumSettings.milkNutritionPerPoolUnit * 100f).ToString("F0") + "%"), 0.01f);
+		MilkCumSettings.milkNutritionPerPoolUnit = Mathf.Clamp(densityF, 0.02f, 1f);
+		inRect.y += UNIT_SIZE;
+		float costEffF = MilkCumSettings.lactationCostEfficiency;
+		Widgets.HorizontalSlider(new Rect(inRect.x, inRect.y, inRect.width, UNIT_SIZE), ref costEffF, new FloatRange(0.3f, 1.5f),
+			"EM.LactationCostEfficiency".Translate((MilkCumSettings.lactationCostEfficiency * 100f).ToString("F0") + "%"), 0.05f);
+		MilkCumSettings.lactationCostEfficiency = Mathf.Clamp(costEffF, 0.3f, 1.5f);
 		inRect.y += UNIT_SIZE;
 		float basisF = MilkCumSettings.lactationExtraNutritionBasis;
 		Widgets.HorizontalSlider(new Rect(inRect.x, inRect.y, inRect.width, UNIT_SIZE), ref basisF, new FloatRange(0f, 300f), "EM.LactationExtraNutritionFactor".Translate(MilkCumSettings.lactationExtraNutritionBasis.ToString()), 5f);
@@ -51,26 +48,8 @@ public class Widget_BreastfeedSettings
 	{
 		MilkCumSettings.EnsureBreastfeedSettingsObjects();
 		inRect = inRect.ContractedBy(UNIT_SIZE / 2);
-		float viewH = inRect.height;
-		Rect scrollViewRect = new Rect(inRect.x, inRect.y, inRect.width, viewH);
-		float contentH = viewH + _bfSystemScrollExtra;
-		float wScroll = scrollViewRect.width - 16f;
-		Rect scrollContent = new Rect(0f, 0f, wScroll, contentH);
-		float measured;
-		Widgets.BeginScrollView(scrollViewRect, ref _scrollBreastfeedSystem, scrollContent);
-		try
-		{
-			measured = DrawBreastfeedSystemFullInner(scrollContent.width, contentH);
-		}
-		finally
-		{
-			Widgets.EndScrollView();
-		}
-
-		_bfSystemScrollExtra = Mathf.Max(0f, measured + BreastfeedScrollBottomPad - viewH);
-		float maxScroll = Mathf.Max(0f, _bfSystemScrollExtra);
-		if (_scrollBreastfeedSystem.y > maxScroll)
-			_scrollBreastfeedSystem.y = maxScroll;
+		SettingsWidgets.DrawScrollable(inRect, ref _scrollBreastfeedSystem, ref _bfSystemScrollExtra,
+			c => DrawBreastfeedSystemFullInner(c.width, c.height));
 	}
 
 	private float DrawBreastfeedSystemFullInner(float contentWidth, float contentHeightBudget)
@@ -85,6 +64,9 @@ public class Widget_BreastfeedSettings
 			GUI.color = Color.white;
 			y += UNIT_SIZE * 2;
 		}
+		Widgets.CheckboxLabeled(new Rect(0f, y, contentWidth, UNIT_SIZE), "EM.SeekBoobfeedEnabled".Translate(), ref MilkCumSettings.seekBoobfeedEnabled);
+		TooltipHandler.TipRegion(new Rect(0f, y, contentWidth, UNIT_SIZE), "EM.SeekBoobfeedEnabledDesc".Translate());
+		y += UNIT_SIZE;
 		Rect nutritionRect = new Rect(0f, y, contentWidth, 300f);
 		DrawNutritionEnergyBlock(ref nutritionRect);
 		y = nutritionRect.y + UNIT_SIZE * 2;
@@ -120,12 +102,15 @@ public class Widget_BreastfeedSettings
 		Widgets.CheckboxLabeled(new Rect(inRect.x + UNIT_SIZE, y_Offset, inRect.width, UNIT_SIZE), Lang.Join(Lang.Breastfeed, Lang.Mechanoid), ref breastfeed.BreastfeedMechanoid);
 		y_Offset += UNIT_SIZE;
 	}
+
 	private void SetupHumanlike(Rect inRect, ref float y_Offset, HumanlikeBreastfeed breastfeed)
 	{
 		SetupBreastfeed(inRect, ref y_Offset, breastfeed);
+		if (!breastfeed.AllowBreastfeeding) return;
 		Widgets.CheckboxLabeled(new Rect(inRect.x + UNIT_SIZE, y_Offset, inRect.width, UNIT_SIZE), Lang.Join(Lang.Overseer, Lang.Breastfeed, Lang.Mechanoid), ref breastfeed.OverseerBreastfeed);
 		y_Offset += UNIT_SIZE;
 	}
+
 	private void SetupAnimal(Rect inRect, ref float y_Offset, AnimalBreastfeed breastfeed)
 	{
 		SetupBreastfeed(inRect, ref y_Offset, breastfeed);
@@ -135,6 +120,7 @@ public class Widget_BreastfeedSettings
 		Widgets.CheckboxLabeled(new Rect(inRect.x, y_Offset, inRect.width, UNIT_SIZE), "EM.AnimalAdultFemaleAlwaysLactating".Translate(), ref MilkCumSettings.femaleAnimalAdultAlwaysLactating);
 		y_Offset += UNIT_SIZE;
 	}
+
 	private void SetupMechanoid(Rect inRect, ref float y_Offset, MechanoidBreastfeed breastfeed)
 	{
 		SetupBreastfeed(inRect, ref y_Offset, breastfeed);

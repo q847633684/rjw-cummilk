@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ADR-012：妹汁性交干/湿心情 -->
+<Defs>
+    <ThoughtDef>
+        <defName>EM_NectarComfort</defName>
+        <workerClass>MilkCum.Fluids.Nectar.Thoughts.ThoughtWorker_NectarComfort</workerClass>
+        <stages>
+            <li>
+                <label>dry discomfort</label>
+                <description>Too dry during sex; uncomfortable.</description>
+                <baseMoodEffect>-2</baseMoodEffect>
+            </li>
+            <li>
+                <label>wet comfort</label>
+                <description>Well lubricated; sex feels easier.</description>
+                <baseMoodEffect>1</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+</Defs>

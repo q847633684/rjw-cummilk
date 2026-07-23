@@ -53,9 +53,10 @@ internal partial class MilkCumSettings
     public static int realismDrainReliefWindowTicks = 18000;
     public static float realismDrainReliefInflowBoost = 1.07f;
 
-    /// <summary>SYS-06：刺激源 — 婴儿亲喂 vs 机械挤奶对泌乳素微刺激的倍率。</summary>
+    /// <summary>SYS-06：刺激源 — 婴儿吮 &gt; 手挤 &gt; 机挤。</summary>
     public static bool realismStimulusSource = true;
     public static float realismBabyStimulusMult = 1.25f;
+    public static float realismHandStimulusMult = 1.0f;
     public static float realismMachineStimulusMult = 0.85f;
 
     /// <summary>SYS-07：疼痛/心情抑制喷乳效率。</summary>
@@ -65,8 +66,8 @@ internal partial class MilkCumSettings
     public static float realismStressMoodThreshold = 0.2f;
     public static float realismStressMoodMaxDrop = 0.35f;
 
-    /// <summary>SYS-08：断奶慢变 — L 向 Severity 下落时平滑（上冲仍即时）。实验性，与封顶/药品交互复杂。</summary>
-    public static bool realismWeaningCurve;
+    /// <summary>SYS-08：断奶慢变 — L 向 Severity 下落时平滑（上冲仍即时）。拟真默认开。</summary>
+    public static bool realismWeaningCurve = true;
     public static float realismWeaningHalfLifeDays = 1.5f;
 
     /// <summary>SYS-09：昼夜节律对进水的弱正弦修正。</summary>
@@ -110,13 +111,14 @@ internal partial class MilkCumSettings
         Scribe_Values.Look(ref realismDrainReliefInflowBoost, "MC2.EM.Realism.DrainReliefInflowBoost", 1.07f);
         Scribe_Values.Look(ref realismStimulusSource, "MC2.EM.Realism.StimulusSource", true);
         Scribe_Values.Look(ref realismBabyStimulusMult, "MC2.EM.Realism.BabyStimulusMult", 1.25f);
+        Scribe_Values.Look(ref realismHandStimulusMult, "MC2.EM.Realism.HandStimulusMult", 1.0f);
         Scribe_Values.Look(ref realismMachineStimulusMult, "MC2.EM.Realism.MachineStimulusMult", 0.85f);
         Scribe_Values.Look(ref realismStressLetdown, "MC2.EM.Realism.StressLetdown", true);
         Scribe_Values.Look(ref realismStressPainStart, "MC2.EM.Realism.StressPainStart", 0.08f);
         Scribe_Values.Look(ref realismStressPainMaxDrop, "MC2.EM.Realism.StressPainMaxDrop", 0.55f);
         Scribe_Values.Look(ref realismStressMoodThreshold, "MC2.EM.Realism.StressMoodThresh", 0.2f);
         Scribe_Values.Look(ref realismStressMoodMaxDrop, "MC2.EM.Realism.StressMoodMaxDrop", 0.35f);
-        Scribe_Values.Look(ref realismWeaningCurve, "MC2.EM.Realism.WeaningCurve", false);
+        Scribe_Values.Look(ref realismWeaningCurve, "MC2.EM.Realism.WeaningCurve", true);
         Scribe_Values.Look(ref realismWeaningHalfLifeDays, "MC2.EM.Realism.WeaningHalfLifeDays", 1.5f);
         Scribe_Values.Look(ref realismCircadian, "MC2.EM.Realism.Circadian", true);
         Scribe_Values.Look(ref realismCircadianAmplitude, "MC2.EM.Realism.CircadianAmplitude", 0.08f);

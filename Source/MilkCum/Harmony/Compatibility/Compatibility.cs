@@ -41,7 +41,7 @@ public static class WorkGiverPatches
             return false;
         }
         // Prevent null reference and feeding random things. While leave as much room for other mods to add bottle feeding mechanisms as possible
-        // TODO remove this and transpile/finalizer memory gain
+        // TODO remove this and transpile/finalizer memory gain（2026-07-17：评估后非快速收口——同时挡 NRE 与 Autofeed Never；保留 Prefix）
         if (t is Pawn baby && (baby.needs?.mood?.thoughts?.memories == null
             || pawn.needs?.mood?.thoughts?.memories == null
             || baby.mindState.AutofeedSetting(pawn) == AutofeedMode.Never))

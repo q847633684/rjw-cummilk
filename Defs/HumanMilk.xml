@@ -21,6 +21,10 @@
                 <daysToRotStart>14</daysToRotStart>
                 <rotDestroys>true</rotDestroys>
             </li>
+            <!-- RW 1.6：品质用 compClass=CompQuality，无 CompProperties_Quality -->
+            <li>
+                <compClass>CompQuality</compClass>
+            </li>
             <li Class="MilkCum.Fluids.Shared.Comps.CompProperties_MilkQuality" />
             <li Class="MilkCum.Fluids.Shared.Comps.CompProperties_ShowProducer" />
         </comps>
@@ -62,6 +66,10 @@
             </li>
             <li Class="MilkCum.Fluids.Lactation.Comps.CompProperties_PartialMilk">
                 <fillAmount>0.5</fillAmount>
+            </li>
+            <!-- RW 1.6：品质用 compClass=CompQuality，无 CompProperties_Quality -->
+            <li>
+                <compClass>CompQuality</compClass>
             </li>
             <li Class="MilkCum.Fluids.Shared.Comps.CompProperties_MilkQuality" />
             <li Class="MilkCum.Fluids.Shared.Comps.CompProperties_ShowProducer" />

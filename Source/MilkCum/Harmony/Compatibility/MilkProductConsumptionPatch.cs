@@ -71,7 +71,8 @@ public static class JobDriver_Ingest_MilkProductCheck
     }
 }
 
-/// <summary>7.5：食用者吃完带产主的奶/精液制品后，若食用者是产主的伴侣，给产主轻微正面记忆。喝奶（带 CompPartialMilk 的奶瓶）时满足 Dubs Bad Hygiene 的饮水需求。</summary>
+/// <summary>7.5：食用者吃完带产主的奶/精液制品后，若食用者是产主的伴侣，给产主轻微正面记忆。喝奶（带 CompPartialMilk 的奶瓶）时满足 Dubs Bad Hygiene 的饮水需求。
+/// RW 1.6：<see cref="ThingComp.PostIngested"/> 仅保留 <c>Pawn ingester</c>（已无 numTaken）。</summary>
 [HarmonyPatch(typeof(ThingComp), nameof(ThingComp.PostIngested))]
 public static class Patch_PostIngested_PartnerAteMyProduct
 {
@@ -81,6 +82,11 @@ public static class Patch_PostIngested_PartnerAteMyProduct
         if (ingester == null || __instance?.parent == null) return;
         if (__instance is CompPartialMilk partial && partial.fillAmount > 0f)
             DubsBadHygieneIntegration.SatisfyThirst(ingester, partial.fillAmount);
+        // 整瓶人奶（EM_HumanMilk）无 CompPartialMilk：按 1 池体积/瓶补水，与半瓶路径一致，避免整瓶喝奶不解渴
+        else if (__instance is CompShowProducer
+            && __instance.parent.def == MilkCumDefOf.EM_HumanMilk
+            && __instance.parent.TryGetComp<CompPartialMilk>() == null)
+            DubsBadHygieneIntegration.SatisfyThirst(ingester, 1f);
         var comp = __instance.parent.TryGetComp<CompShowProducer>();
         if (comp?.producer == null || comp.producer == ingester) return;
         if (!comp.producer.relations?.DirectRelationExists(PawnRelationDefOf.Lover, ingester) ?? true) return;

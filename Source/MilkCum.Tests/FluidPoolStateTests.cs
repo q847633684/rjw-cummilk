@@ -60,4 +60,38 @@ public class FluidPoolStateTests
         float stretch = PoolModelConstants.CapacityStretchCap(baseCap);
         Assert.That(stretch, Is.EqualTo(baseCap * PoolModelConstants.StretchCapFactor).Within(Eps));
     }
+
+    [Test]
+    public void ScaleToTotal_PreservesAsymmetricLeftRightRatio()
+    {
+        // 虚拟左右 9:1，缩到总量 0.5 仍保持比例
+        float[] cur = { 0.9f, 0.1f };
+        float[] stretch = { 1.2f, 1.2f };
+        FluidPoolState.ScaleToTotalPreservingProportions(cur, stretch, 0.5f);
+        Assert.That(cur[0] + cur[1], Is.EqualTo(0.5f).Within(1e-4f));
+        Assert.That(cur[0] / cur[1], Is.EqualTo(9f).Within(1e-3f));
+    }
+
+    [Test]
+    public void ScaleToTotal_WhenLeftAtStretch_RemainderGoesToEmptyRight()
+    {
+        // 左侧已顶格、右侧空：外写抬总量时不得把奶继续堆过左侧 stretch，应灌入右侧
+        float[] cur = { 1.2f, 0f };
+        float[] stretch = { 1.2f, 1.2f };
+        FluidPoolState.ScaleToTotalPreservingProportions(cur, stretch, 2.0f);
+        Assert.That(cur[0], Is.EqualTo(1.2f).Within(1e-4f));
+        Assert.That(cur[1], Is.EqualTo(0.8f).Within(1e-4f));
+        Assert.That(cur[0] + cur[1], Is.EqualTo(2.0f).Within(1e-4f));
+    }
+
+    [Test]
+    public void ScaleToTotal_ZeroCurrent_DoesNotRedistribute()
+    {
+        // 空池由调用方走容量权重路径；本函数应原样返回
+        float[] cur = { 0f, 0f };
+        float[] stretch = { 1.2f, 1.2f };
+        FluidPoolState.ScaleToTotalPreservingProportions(cur, stretch, 1.0f);
+        Assert.That(cur[0], Is.EqualTo(0f).Within(Eps));
+        Assert.That(cur[1], Is.EqualTo(0f).Within(Eps));
+    }
 }

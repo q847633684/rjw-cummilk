@@ -204,24 +204,27 @@ public static class HealthCardUtility_GetTooltip_BreastPool_Patch
 {
     public static void ApplyIfPossible(HarmonyLib.Harmony harmony)
     {
-        MethodBase m = AccessTools.Method(typeof(HealthCardUtility), "GetTooltip", new[] { typeof(IEnumerable<Hediff>), typeof(Pawn), typeof(BodyPartRecord) });
+        // RW 1.6：GetTooltip(Pawn, BodyPartRecord)；旧三参数重载已移除
+        MethodBase m = AccessTools.Method(typeof(HealthCardUtility), "GetTooltip", new[] { typeof(Pawn), typeof(BodyPartRecord) });
         if (m == null)
         {
-            Log.Message("[MilkCum] HealthCardUtility.GetTooltip(hediffs,pawn,part) not found; breast pool tooltip append skipped.");
+            Log.Message("[MilkCum] HealthCardUtility.GetTooltip(pawn,part) not found; breast pool tooltip append skipped.");
             return;
         }
         harmony.Patch(m, postfix: new HarmonyMethod(typeof(HealthCardUtility_GetTooltip_BreastPool_Patch), nameof(Postfix)));
     }
 
-    public static void Postfix(IEnumerable<Hediff> diffs, Pawn pawn, BodyPartRecord part, ref string __result)
+    public static void Postfix(Pawn pawn, BodyPartRecord part, ref string __result)
     {
-        if (pawn == null || diffs == null) return;
+        if (pawn?.health?.hediffSet == null || part == null) return;
         if (pawn.CompEquallyMilkable() == null || !pawn.IsLactating()) return;
         try
         {
-            foreach (Hediff h in diffs)
+            List<Hediff> diffs = pawn.health.hediffSet.hediffs;
+            for (int i = 0; i < diffs.Count; i++)
             {
-                if (h == null || h is HediffWithComps_MilkCumLactating) continue;
+                Hediff h = diffs[i];
+                if (h == null || h.Part != part || h is HediffWithComps_MilkCumLactating) continue;
                 if (!IsBreastLikeHediffForPoolAppend(h)) continue;
                 string sectionLabel = h.LabelCap;
                 string blockHeader = "EM.PoolBreastSectionHeader".Translate(sectionLabel);
@@ -360,9 +363,18 @@ public static class Thing_GetStatValue_PartialMilkNutrition_Patch
     public static bool Prefix(Thing __instance, StatDef stat, ref float __result)
     {
         if (stat != StatDefOf.Nutrition) return true;
+        float quality = __instance.TryGetComp<Fluids.Shared.Comps.CompMilkQuality>()?.quality ?? MilkNutritionEconomy.NeutralQuality;
         var comp = __instance.TryGetComp<Fluids.Lactation.Comps.CompPartialMilk>();
-        if (comp == null || comp.fillAmount <= 0f) return true;
-        __result = comp.fillAmount;
-        return false;
+        if (comp != null && comp.fillAmount > 0f)
+        {
+            __result = MilkNutritionEconomy.PoolVolumeToNutrition(comp.fillAmount, quality);
+            return false;
+        }
+        if (__instance.def == MilkCumDefOf.EM_HumanMilk)
+        {
+            __result = MilkNutritionEconomy.PoolVolumeToNutrition(1f, quality);
+            return false;
+        }
+        return true;
     }
 }

@@ -1,6 +1,7 @@
 using HarmonyLib;
 using MilkCum.Core;
 using MilkCum.Fluids.Lactation.Comps;
+using MilkCum.Fluids.Lactation.Helpers;
 using RimWorld;
 using Verse;
 
@@ -70,7 +71,8 @@ public static class ResourceCounter_TotalHumanBabyEdibleNutrition_Postfix
 
                 if (inner.TryGetComp<CompPartialMilk>() is CompPartialMilk pm && pm.fillAmount > 0.0001f)
                 {
-                    sum += pm.fillAmount * inner.stackCount;
+                    float q = inner.TryGetComp<Fluids.Shared.Comps.CompMilkQuality>()?.quality ?? MilkNutritionEconomy.NeutralQuality;
+                    sum += MilkNutritionEconomy.PoolVolumeToNutrition(pm.fillAmount, q) * inner.stackCount;
                 }
             }
         }

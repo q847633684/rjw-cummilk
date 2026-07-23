@@ -422,12 +422,19 @@ public partial class CompEquallyMilkable
         SyncBaseFullness();
     }
 
-    /// <summary>设置总奶量（0～上限）。按 key 比例缩放到目标总水量，唯一写入口之一。</summary>
+    /// <summary>
+    /// 设置总奶量（0～上限）。非空时按 key 比例缩放并尊重单侧 stretch（见 <see cref="FluidPoolState.ScaleToTotalPreservingProportions"/>）；
+    /// 空池时按容量权重灌入。外写桥接勿只改总量而打乱虚拟左右——见 记忆库/design/代码审阅-泌乳系统核心逻辑-2026-07.md。
+    /// </summary>
     public void SetFullness(float value, float? cap = null)
     {
         float capResolved = cap ?? maxFullness;
         float target = Mathf.Clamp(value, 0f, capResolved);
         breastFullness ??= new Dictionary<string, float>();
+        var entries = GetCachedEntries();
+        // 以条目表为权威 key 集，避免缺 key 的侧在缩放时被静默丢掉、破坏虚拟左右。
+        EnsureBreastFullnessKeysFromEntries(entries);
+
         float total = 0f;
         foreach (var v in breastFullness.Values) total += v;
         if (total <= PoolModelConstants.Epsilon)
@@ -437,7 +444,6 @@ public partial class CompEquallyMilkable
                 SyncBaseFullness();
                 return;
             }
-            var entries = GetCachedEntries();
             if (entries.Count == 0)
             {
                 SyncBaseFullness();
@@ -485,18 +491,52 @@ public partial class CompEquallyMilkable
             SyncBaseFullness();
             return;
         }
-        float factor = target / total;
-        var keys = new List<string>(breastFullness.Keys);
-        for (int i = 0; i < keys.Count; i++)
+
+        // 非空：按当前比例缩放；单侧顶格后余量分给仍有空位的侧（保留虚拟左右，而非均分打乱）。
+        int count = 0;
+        for (int i = 0; i < entries.Count; i++)
         {
-            string k = keys[i];
-            breastFullness[k] = Mathf.Max(0f, breastFullness[k] * factor);
+            if (!string.IsNullOrEmpty(entries[i].Key)) count++;
         }
+        if (count <= 0)
+        {
+            SyncBaseFullness();
+            return;
+        }
+        var keys = new string[count];
+        var cur = new float[count];
+        var stretch = new float[count];
+        int wi = 0;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var e = entries[i];
+            if (string.IsNullOrEmpty(e.Key)) continue;
+            keys[wi] = e.Key;
+            cur[wi] = GetFullnessForKey(e.Key);
+            stretch[wi] = PoolModelConstants.CapacityStretchCap(e.Capacity);
+            wi++;
+        }
+        FluidPoolState.ScaleToTotalPreservingProportions(cur, stretch, target);
+        for (int i = 0; i < count; i++)
+            breastFullness[keys[i]] = cur[i];
         SyncBaseFullness();
     }
 
+    /// <summary>确保 <see cref="breastFullness"/> 含有条目表全部 key（缺则 0），以便外写缩放保留虚拟左右槽位。</summary>
+    private void EnsureBreastFullnessKeysFromEntries(List<FluidPoolEntry> entries)
+    {
+        if (entries == null || breastFullness == null) return;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            string k = entries[i].Key;
+            if (string.IsNullOrEmpty(k)) continue;
+            if (!breastFullness.ContainsKey(k))
+                breastFullness[k] = 0f;
+        }
+    }
+
     /// <summary>
-    /// 将乳池总目标设为 <paramref name="targetTotal"/>（池单位），按比例缩放各 key；并联动排空炎症缓解、短时进水突发、泌乳 Hediff Charge。
+    /// 将乳池总目标设为 <paramref name="targetTotal"/>（池单位），按侧/key 比例缩放（保留虚拟左右）；并联动排空炎症缓解、短时进水突发、泌乳 Hediff Charge。
     /// 供外部模组 API 与 <c>CompMilkable.fullness</c> 桥接共用。
     /// </summary>
     public void ApplyExternalTotalTarget(float targetTotal, float stretchCap, string logContext = null)

@@ -56,7 +56,12 @@ public class CompShowProducer : ThingComp
         var producerComp = producer.CompEquallyMilkable();
         string allowedLine;
         if (producerComp?.allowedConsumers == null || producerComp.allowedConsumers.Count == 0)
-            allowedLine = "EM.ItemAllowedConsumersOwnerOnly".Translate();
+        {
+            var defaults = MilkPermissionExtensions.GetDefaultSucklers(producer);
+            allowedLine = defaults.Count == 0
+                ? "EM.ItemAllowedConsumersOwnerOnly".Translate()
+                : "EM.ItemAllowedConsumers".Translate(string.Join(", ", defaults.Where(p => p != null && !p.Destroyed).Select(p => p.LabelShort)));
+        }
         else
             allowedLine = "EM.ItemAllowedConsumers".Translate(string.Join(", ", producerComp.allowedConsumers.Where(p => p != null && !p.Destroyed).Select(p => p.LabelShort)));
         return producerLine + "\n" + allowedLine;

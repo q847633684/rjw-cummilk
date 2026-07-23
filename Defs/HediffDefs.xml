@@ -400,4 +400,27 @@
             <li><minSeverity>0</minSeverity><label>Producing milk</label></li>
         </stages>
     </HediffDef>
+    <!-- 产后初乳短窗：Disappears 时长由代码按设置写入；品质加成在 GetMilkQualityForProducer -->
+    <HediffDef>
+        <defName>EM_Colostrum</defName>
+        <hediffClass>HediffWithComps</hediffClass>
+        <label>Colostrum</label>
+        <description>Early postpartum milk is richer and short-lived; bottle quality is slightly higher during this window.</description>
+        <defaultLabelColor>(1, 0.85, 0.55)</defaultLabelColor>
+        <isBad>false</isBad>
+        <initialSeverity>1</initialSeverity>
+        <maxSeverity>1</maxSeverity>
+        <comps>
+            <li Class="HediffCompProperties_Disappears">
+                <disappearsAfterTicks>90000</disappearsAfterTicks>
+                <showRemainingTime>true</showRemainingTime>
+            </li>
+        </comps>
+        <stages>
+            <li>
+                <minSeverity>0</minSeverity>
+                <label>colostrum</label>
+            </li>
+        </stages>
+    </HediffDef>
 </Defs>

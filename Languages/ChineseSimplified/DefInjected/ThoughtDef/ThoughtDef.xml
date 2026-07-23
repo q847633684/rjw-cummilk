@@ -115,4 +115,8 @@
   <EM_NursedBy.stages.0.description>刚被哺乳过，感到安心。</EM_NursedBy.stages.0.description>
   <EM_NursedSomeone.stages.0.label>哺乳了他人</EM_NursedSomeone.stages.0.label>
   <EM_NursedSomeone.stages.0.description>刚哺乳了对方，有种被需要的感觉。</EM_NursedSomeone.stages.0.description>
+  <EM_SexSuckledBy.stages.0.label>性交中吸吮</EM_SexSuckledBy.stages.0.label>
+  <EM_SexSuckledBy.stages.0.description>刚才在亲密时吸吮了对方的奶，感到亲近。</EM_SexSuckledBy.stages.0.description>
+  <EM_SexNursedSomeone.stages.0.label>性交中被吸吮</EM_SexNursedSomeone.stages.0.label>
+  <EM_SexNursedSomeone.stages.0.description>刚才在亲密时被对方吸吮了奶，有种被需要的感觉。</EM_SexNursedSomeone.stages.0.description>
 </LanguageData>

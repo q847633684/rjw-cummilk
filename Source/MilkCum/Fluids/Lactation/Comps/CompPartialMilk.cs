@@ -13,7 +13,7 @@ public class CompProperties_PartialMilk : CompProperties
     }
 }
 
-/// <summary>未满一瓶的人奶 Comp：fillAmount 为已取池单位（&lt;1），用于营养计算与存档。</summary>
+/// <summary>未满一瓶的人奶 Comp：fillAmount 为已取池体积（&lt;1 池单位），营养 = fillAmount × 营养密度。</summary>
 public class CompPartialMilk : ThingComp
 {
     public float fillAmount = 0.5f;

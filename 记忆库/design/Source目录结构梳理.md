@@ -3,7 +3,7 @@
 以 **Source/索引.md** 为基准，对项目目录层级与代码结构做系统对照后的结论与约定。  
 **框架原则**：本 mod 为**流体系统**，包含**精液、乳汁**（母乳/奶）、**妹汁**（阴道分泌液）三大系统；**一个系统对应一个目录**（见 [domain/mod定位-流体系统三大系统](../domain/mod定位-流体系统三大系统.md)）。
 
-**当前实现**：Fluids 下 Lactation、Cum、MilkingApparel、Shared；另有独立玩法子系统 **CattleConditioning**；Core / Integration / Harmony / UI。
+**当前实现**：Fluids 下 Lactation、Cum、Nectar、MilkingApparel、Shared；另有独立玩法子系统 **CattleConditioning**；Core / Integration / Harmony / UI。
 
 ---
 
@@ -13,7 +13,7 @@
 |------|------|----------------|
 | **乳汁**（母乳/奶） | `MilkCum/Fluids/Lactation/` | 泌乳、双池、挤奶/吸奶、耐受、喷乳反射 |
 | **精液** | `MilkCum/Fluids/Cum/` | Cumflation、Gathering、Leaking、Bukkake、SemenPool 等 |
-| **妹汁**（阴道分泌液） | 待定 | 第三大系统；架构讨论见 [流体与分侧架构-方案整理](流体与分侧架构-方案整理.md) |
+| **妹汁**（阴道分泌液） | `MilkCum/Fluids/Nectar/` | 兴奋薄层 P0（ADR-011）；非大池 |
 | **共享** | `MilkCum/Fluids/Shared/` | FluidPoolState/Entry/FluidTag、流速/压力/营养模型占位、Helper |
 | **穿戴挤奶** | `MilkCum/Fluids/MilkingApparel/` | 乳房/阴茎穿戴式定时采集（跨乳汁与精液） |
 | **畜化调教** | `MilkCum/CattleConditioning/` | 独立玩法层（Hediff/Ideo/手挤/需求），挂接乳池扣量 |
@@ -32,6 +32,7 @@
 | `MilkCum/Fluids/Lactation/` | Comps、Hediffs、Data、Helpers、Jobs、Givers、Thoughts、World | `MilkCum.Fluids.Lactation.*` |
 | `MilkCum/Fluids/Shared/` | Data（FluidPool*）、Models、Helpers、Comps | `MilkCum.Fluids.Shared.*` |
 | `MilkCum/Fluids/Cum/` | Bukkake、Cumflation、Leaking、SemenPool 等 | 多为 `Cumpilation.*` / `MilkCum.Fluids.Cum.*` |
+| `MilkCum/Fluids/Nectar/` | 妹汁兴奋薄层（Comps/Common/Harmony） | `MilkCum.Fluids.Nectar.*` |
 | `MilkCum/Fluids/MilkingApparel/` | 穿戴挤奶装备 | `MilkCum.Fluids.MilkingApparel` |
 | `MilkCum/CattleConditioning/` | Harmony、Ideo、Jobs、Needs | `MilkCum.CattleConditioning.*` |
 | `MilkCum/Harmony/Lactation/` | 乳汁相关补丁 | `MilkCum.Harmony` |
@@ -57,6 +58,7 @@
 | Core/ | ✅ |
 | Fluids/Lactation/ | ✅ |
 | Fluids/Cum/ | ✅（子目录更细） |
+| Fluids/Nectar/ | ✅ P0 兴奋薄层（ADR-011） |
 | Fluids/Shared/ | ✅ Data、Models、Helpers、Comps |
 | Fluids/MilkingApparel/ | ✅（2026-04 新增） |
 | CattleConditioning/ | ✅（2026-04 新增） |

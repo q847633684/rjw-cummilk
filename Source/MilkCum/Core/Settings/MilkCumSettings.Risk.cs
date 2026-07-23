@@ -7,7 +7,7 @@ internal partial class MilkCumSettings
 {
 	// Mastitis / hygiene risk grouped settings.
 	private static MilkRiskSettings _risk = new MilkRiskSettings();
-	private static MilkRiskSettings Risk => _risk;
+	private static MilkRiskSettings Risk => _risk ??= new MilkRiskSettings();
 
 	public static bool allowMastitis { get => Risk.allowMastitis; set => Risk.allowMastitis = value; }
 	public static float mastitisBaseMtbDays { get => Risk.mastitisBaseMtbDays; set => Risk.mastitisBaseMtbDays = value; }
@@ -20,5 +20,7 @@ internal partial class MilkCumSettings
 	private static void ExposeRiskData()
 	{
 		Scribe_Deep.Look(ref _risk, "MC2.EM.MilkRiskSettings");
+		if (_risk == null)
+			_risk = new MilkRiskSettings();
 	}
 }
