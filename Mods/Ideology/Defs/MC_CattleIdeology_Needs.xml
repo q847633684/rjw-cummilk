@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- NeedDef 已迁至常驻 Defs/CattleConditioning/MC_CattleNeeds.xml（Unweaned 跨 DLC 引用）。
+       本文件保留为空壳，避免旧路径断链；勿在此重复定义同名 Need。 -->
+</Defs>

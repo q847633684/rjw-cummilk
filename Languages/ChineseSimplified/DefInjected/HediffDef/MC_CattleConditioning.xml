@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  <MC_CattleConditioning.label>畜化调教</MC_CattleConditioning.label>
+  <MC_CattleConditioning.description>因规律挤奶与激素干预，代谢与行为逐渐向「畜养产奶」偏移；高阶段饥饿减慢但工作与部分能力严重受限。关闭 mod 设置中的总闸后，本症会随 tick 自行消失。</MC_CattleConditioning.description>
+  <MC_CattleConditioning.stages.0.label>初期</MC_CattleConditioning.stages.0.label>
+  <MC_CattleConditioning.stages.1.label>勉强</MC_CattleConditioning.stages.1.label>
+  <MC_CattleConditioning.stages.2.label>自知</MC_CattleConditioning.stages.2.label>
+  <MC_CattleConditioning.stages.3.label>顺从</MC_CattleConditioning.stages.3.label>
+  <MC_CattleConditioning.stages.4.label>渴求</MC_CattleConditioning.stages.4.label>
+  <MC_CattleConditioning.stages.5.label>难耐</MC_CattleConditioning.stages.5.label>
+  <MC_CattleConditioning.stages.6.label>畜心定型</MC_CattleConditioning.stages.6.label>
+
+  <MC_Lacton_Tolerance.label>MC 泌乳素耐受</MC_Lacton_Tolerance.label>
+  <MC_Lacton_Tolerance.description>对 MC 泌乳素药片的耐受；越高则单次药效越弱，随时间自然下降。</MC_Lacton_Tolerance.description>
+</LanguageData>

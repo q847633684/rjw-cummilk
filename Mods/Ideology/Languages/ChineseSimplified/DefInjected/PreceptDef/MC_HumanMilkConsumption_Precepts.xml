@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <MC_HumanMilkConsumption_DesiredStrict.label>崇尚（仅直饮）</MC_HumanMilkConsumption_DesiredStrict.label>
+    <MC_HumanMilkConsumption_DesiredStrict.description>直接饮用 EM 人奶瓶或半瓶最理想：本戒律的自用记忆与社交记忆仅响应「直饮」历史事件。可溯源人奶制品仍会触发「宽泛」历史事件，供另一条「崇尚」戒律使用。</MC_HumanMilkConsumption_DesiredStrict.description>
+    <MC_HumanMilkConsumption_Desired.label>崇尚</MC_HumanMilkConsumption_Desired.label>
+    <MC_HumanMilkConsumption_Desired.description>食用人奶或可溯源到人奶产主的制品令人愉悦。</MC_HumanMilkConsumption_Desired.description>
+    <MC_HumanMilkConsumption_Abhorrent.label>厌恶</MC_HumanMilkConsumption_Abhorrent.label>
+    <MC_HumanMilkConsumption_Abhorrent.description>人奶及可溯源人奶制品令人作呕。</MC_HumanMilkConsumption_Abhorrent.description>
+    <MC_HumanMilkConsumption_AbhorrentStrict.label>厌恶（仅直饮）</MC_HumanMilkConsumption_AbhorrentStrict.label>
+    <MC_HumanMilkConsumption_AbhorrentStrict.description>直饮瓶装/半瓶人奶尤其可憎；经加工的餐食若无直饮成分则较可容忍。</MC_HumanMilkConsumption_AbhorrentStrict.description>
+</LanguageData>

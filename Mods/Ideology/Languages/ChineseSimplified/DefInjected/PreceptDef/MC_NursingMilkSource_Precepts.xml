@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <MC_NursingMilkSource_HumansOnly.label>仅限人类</MC_NursingMilkSource_HumansOnly.label>
+    <MC_NursingMilkSource_HumansOnly.description>为安抚或营养而哺乳时，只应向人类吸吮；让人类之乳被动物吸食，在本文化中可耻。</MC_NursingMilkSource_HumansOnly.description>
+    <MC_NursingMilkSource_Any.label>不限乳源</MC_NursingMilkSource_Any.label>
+    <MC_NursingMilkSource_Any.description>不因物种而禁忌谁向谁哺乳。</MC_NursingMilkSource_Any.description>
+</LanguageData>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  <MC_MilkLily.label>MC 催乳草饮</MC_MilkLily.label>
+  <MC_MilkLily.description>草药煎剂，促进泌乳。若开启畜化调教总闸，也会略微推高畜化严重度。</MC_MilkLily.description>
+
+  <MC_Lacton.label>MC 泌乳素片</MC_Lacton.label>
+  <MC_Lacton.description>激素药片，推高泌乳与（在总闸开启时）畜化严重度；不受牛铃对「自然消退」的冻结影响。</MC_Lacton.description>
+
+  <MC_CowBell.label>MC 牛铃项圈</MC_CowBell.label>
+  <MC_CowBell.description>带铃项圈：佩戴时冻结畜化严重度的自然消退（不阻止 MC 泌乳素片推进畜化）。</MC_CowBell.description>
+</LanguageData>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <MC_RitualBehavior_Rehabilitation.spectatorsLabel>spectators</MC_RitualBehavior_Rehabilitation.spectatorsLabel>
+    <MC_RitualBehavior_Rehabilitation.spectatorGerund>spectating</MC_RitualBehavior_Rehabilitation.spectatorGerund>
+    <MC_RitualBehavior_Rehabilitation.roles.0.label>specialist</MC_RitualBehavior_Rehabilitation.roles.0.label>
+    <MC_RitualBehavior_Rehabilitation.roles.0.missingDesc>requires a cattle specialist</MC_RitualBehavior_Rehabilitation.roles.0.missingDesc>
+    <MC_RitualBehavior_Rehabilitation.roles.1.label>rehabilitatee</MC_RitualBehavior_Rehabilitation.roles.1.label>
+    <MC_RitualBehavior_Rehabilitation.roles.1.missingDesc>requires an eligible recipient</MC_RitualBehavior_Rehabilitation.roles.1.missingDesc>
+    <MC_RitualBehavior_Rehabilitation.stages.0.failTriggers.0.desc>Target is not reachable.</MC_RitualBehavior_Rehabilitation.stages.0.failTriggers.0.desc>
+    <MC_RitualBehavior_Rehabilitation.stages.0.failTriggers.1.desc>Escort fell asleep.</MC_RitualBehavior_Rehabilitation.stages.0.failTriggers.1.desc>
+
+    <MC_RitualBehavior_CattleBlessing.spectatorsLabel>spectators</MC_RitualBehavior_CattleBlessing.spectatorsLabel>
+    <MC_RitualBehavior_CattleBlessing.spectatorGerund>spectating</MC_RitualBehavior_CattleBlessing.spectatorGerund>
+    <MC_RitualBehavior_CattleBlessing.roles.0.label>specialist</MC_RitualBehavior_CattleBlessing.roles.0.label>
+    <MC_RitualBehavior_CattleBlessing.roles.0.missingDesc>requires a cattle specialist</MC_RitualBehavior_CattleBlessing.roles.0.missingDesc>
+    <MC_RitualBehavior_CattleBlessing.roles.1.label>initiate</MC_RitualBehavior_CattleBlessing.roles.1.label>
+    <MC_RitualBehavior_CattleBlessing.roles.1.missingDesc>requires an ex-human cattle recipient</MC_RitualBehavior_CattleBlessing.roles.1.missingDesc>
+    <MC_RitualBehavior_CattleBlessing.stages.0.failTriggers.0.desc>Target is not reachable.</MC_RitualBehavior_CattleBlessing.stages.0.failTriggers.0.desc>
+    <MC_RitualBehavior_CattleBlessing.stages.0.failTriggers.1.desc>Escort fell asleep.</MC_RitualBehavior_CattleBlessing.stages.0.failTriggers.1.desc>
+</LanguageData>

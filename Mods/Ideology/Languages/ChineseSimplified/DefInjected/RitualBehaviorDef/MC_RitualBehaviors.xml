@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <MC_RitualBehavior_Rehabilitation.spectatorsLabel>观众</MC_RitualBehavior_Rehabilitation.spectatorsLabel>
+    <MC_RitualBehavior_Rehabilitation.spectatorGerund>观礼</MC_RitualBehavior_Rehabilitation.spectatorGerund>
+    <MC_RitualBehavior_Rehabilitation.roles.0.label>专员</MC_RitualBehavior_Rehabilitation.roles.0.label>
+    <MC_RitualBehavior_Rehabilitation.roles.0.missingDesc>需要一名畜群专员</MC_RitualBehavior_Rehabilitation.roles.0.missingDesc>
+    <MC_RitualBehavior_Rehabilitation.roles.1.label>受康复者</MC_RitualBehavior_Rehabilitation.roles.1.label>
+    <MC_RitualBehavior_Rehabilitation.roles.1.missingDesc>需要一名符合条件的受礼者</MC_RitualBehavior_Rehabilitation.roles.1.missingDesc>
+    <MC_RitualBehavior_Rehabilitation.stages.0.failTriggers.0.desc>目标无法抵达。</MC_RitualBehavior_Rehabilitation.stages.0.failTriggers.0.desc>
+    <MC_RitualBehavior_Rehabilitation.stages.0.failTriggers.1.desc>护送者睡着了。</MC_RitualBehavior_Rehabilitation.stages.0.failTriggers.1.desc>
+
+    <MC_RitualBehavior_CattleBlessing.spectatorsLabel>观众</MC_RitualBehavior_CattleBlessing.spectatorsLabel>
+    <MC_RitualBehavior_CattleBlessing.spectatorGerund>观礼</MC_RitualBehavior_CattleBlessing.spectatorGerund>
+    <MC_RitualBehavior_CattleBlessing.roles.0.label>专员</MC_RitualBehavior_CattleBlessing.roles.0.label>
+    <MC_RitualBehavior_CattleBlessing.roles.0.missingDesc>需要一名畜群专员</MC_RitualBehavior_CattleBlessing.roles.0.missingDesc>
+    <MC_RitualBehavior_CattleBlessing.roles.1.label>受洗者</MC_RitualBehavior_CattleBlessing.roles.1.label>
+    <MC_RitualBehavior_CattleBlessing.roles.1.missingDesc>需要一名「前人类畜」受礼者</MC_RitualBehavior_CattleBlessing.roles.1.missingDesc>
+    <MC_RitualBehavior_CattleBlessing.stages.0.failTriggers.0.desc>目标无法抵达。</MC_RitualBehavior_CattleBlessing.stages.0.failTriggers.0.desc>
+    <MC_RitualBehavior_CattleBlessing.stages.0.failTriggers.1.desc>护送者睡着了。</MC_RitualBehavior_CattleBlessing.stages.0.failTriggers.1.desc>
+</LanguageData>

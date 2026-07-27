@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Pemmican 的 fixed/default 过滤靠 thingDefs 挂 Condensed；对方原 li 带 MayRequire milkable 会被剥掉。 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/RecipeDef[@Name="RJW_Gastronomy_PemmicanBase"]/fixedIngredientFilter/thingDefs</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/RecipeDef[@Name="RJW_Gastronomy_PemmicanBase"]/fixedIngredientFilter</xpath>
+			<value>
+				<thingDefs>
+					<li>RJW_Gastronomy_Humilk_Condensed</li>
+				</thingDefs>
+			</value>
+		</nomatch>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/RecipeDef[@Name="RJW_Gastronomy_PemmicanBase"]/fixedIngredientFilter/thingDefs</xpath>
+			<value>
+				<li>RJW_Gastronomy_Humilk_Condensed</li>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/RecipeDef[@Name="RJW_Gastronomy_PemmicanBase"]/defaultIngredientFilter/thingDefs</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/RecipeDef[@Name="RJW_Gastronomy_PemmicanBase"]/defaultIngredientFilter</xpath>
+			<value>
+				<thingDefs>
+					<li>RJW_Gastronomy_Humilk_Condensed</li>
+				</thingDefs>
+			</value>
+		</nomatch>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/RecipeDef[@Name="RJW_Gastronomy_PemmicanBase"]/defaultIngredientFilter/thingDefs</xpath>
+			<value>
+				<li>RJW_Gastronomy_Humilk_Condensed</li>
+			</value>
+		</match>
+	</Operation>
+</Patch>

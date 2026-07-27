@@ -6,8 +6,10 @@
     <EM_PartnerAteMyProduct.stages.0.description>My partner ate my milk or cum product; I feel a bit pleased.</EM_PartnerAteMyProduct.stages.0.description>
     <EM_AllowedMilking.stages.0.label>Milked by allowed person</EM_AllowedMilking.stages.0.label>
     <EM_AllowedMilking.stages.0.description>Someone I allowed helped milk me; I feel at ease.</EM_AllowedMilking.stages.0.description>
-    <EM_AddictionSatisfied.stages.0.label>Prolactin satisfied</EM_AddictionSatisfied.stages.0.label>
-    <EM_AddictionSatisfied.stages.0.description>My body has enough prolactin; feeling steady.</EM_AddictionSatisfied.stages.0.description>
+    <EM_ProlactinAddictionThought.stages.0.label>Prolactin satisfied</EM_ProlactinAddictionThought.stages.0.label>
+    <EM_ProlactinAddictionThought.stages.0.description>My body has enough prolactin; feeling steady.</EM_ProlactinAddictionThought.stages.0.description>
+    <EM_ProlactinAddictionThought.stages.1.label>Prolactin withdrawal</EM_ProlactinAddictionThought.stages.1.label>
+    <EM_ProlactinAddictionThought.stages.1.description>I really need another dose. Without it my body feels incomplete.</EM_ProlactinAddictionThought.stages.1.description>
     <EM_MilkPoolFull.stages.0.label>Milk pool too full</EM_MilkPoolFull.stages.0.label>
     <EM_MilkPoolFull.stages.0.description>My breasts are uncomfortably full; I need to be milked.</EM_MilkPoolFull.stages.0.description>
     <EM_LongTimeNotMilked.stages.0.label>Long time not milked</EM_LongTimeNotMilked.stages.0.label>
@@ -19,4 +21,16 @@
     <EM_NursedBy.stages.0.description>I was just nursed; feeling at ease.</EM_NursedBy.stages.0.description>
     <EM_NursedSomeone.stages.0.label>Nursed someone</EM_NursedSomeone.stages.0.label>
     <EM_NursedSomeone.stages.0.description>I just nursed them; feels good to be needed.</EM_NursedSomeone.stages.0.description>
+    <EM_DidAllowedMilking.stages.0.label>Milked someone (allowed)</EM_DidAllowedMilking.stages.0.label>
+    <EM_DidAllowedMilking.stages.0.description>I milked them; they had allowed it.</EM_DidAllowedMilking.stages.0.description>
+    <EM_DidForcedMilking.stages.0.label>Milked someone (forced)</EM_DidForcedMilking.stages.0.label>
+    <EM_DidForcedMilking.stages.0.description>I milked them without their consent.</EM_DidForcedMilking.stages.0.description>
+    <EM_MilkingObserved.stages.0.label>Milked while observed</EM_MilkingObserved.stages.0.label>
+    <EM_MilkingObserved.stages.0.description>Someone was watching me get milked; it feels awkward.</EM_MilkingObserved.stages.0.description>
+    <EM_MilkingObserved_Shameless.stages.0.label>Milked while observed (unfazed)</EM_MilkingObserved_Shameless.stages.0.label>
+    <EM_MilkingObserved_Shameless.stages.0.description>Someone watched me get milked — whatever.</EM_MilkingObserved_Shameless.stages.0.description>
+    <EM_SexSuckledBy.stages.0.label>Suckled during sex</EM_SexSuckledBy.stages.0.label>
+    <EM_SexSuckledBy.stages.0.description>I suckled their milk during intimacy; feeling close.</EM_SexSuckledBy.stages.0.description>
+    <EM_SexNursedSomeone.stages.0.label>Nursed during sex</EM_SexNursedSomeone.stages.0.label>
+    <EM_SexNursedSomeone.stages.0.description>They suckled my milk during intimacy; feels good to be needed.</EM_SexNursedSomeone.stages.0.description>
 </LanguageData>

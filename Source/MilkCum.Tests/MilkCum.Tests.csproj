@@ -1,0 +1,69 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <RootNamespace>MilkCum.Tests</RootNamespace>
+    <AssemblyName>MilkCum.Tests</AssemblyName>
+    <!-- 覆盖 Directory.Build.props：测试输出不进 Versions/ -->
+    <Configurations>Debug;Release;1.6</Configurations>
+    <OutDir>bin\$(Configuration)\</OutDir>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MilkCum\MilkCum.csproj" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.5.0" />
+  </ItemGroup>
+
+  <!-- 主工程 Reference Private=False；测试运行需本地拷贝 Unity / Assembly-CSharp -->
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(RimWorldManaged)\Assembly-CSharp.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(RimWorldManaged)\UnityEngine.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(RimWorldManaged)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(RimWorldManaged)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(RimWorldManaged)\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(HarmonyPath)</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RJW">
+      <HintPath>$(RJWPath)</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="netstandard">
+      <HintPath>$(RimWorldManaged)\netstandard.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- RimWorld Managed 下 Unity 还依赖一批 facade；整目录拷贝关键 DLL 到测试输出 -->
+  <Target Name="CopyRimWorldManagedFacades" AfterTargets="Build">
+    <ItemGroup>
+      <_RwCopy Include="$(RimWorldManaged)\UnityEngine*.dll" />
+      <_RwCopy Include="$(RimWorldManaged)\netstandard.dll" />
+      <_RwCopy Include="$(RimWorldManaged)\Assembly-CSharp.dll" />
+      <_RwCopy Include="$(RimWorldManaged)\System.Runtime.CompilerServices.Unsafe.dll" Condition="Exists('$(RimWorldManaged)\System.Runtime.CompilerServices.Unsafe.dll')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_RwCopy)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

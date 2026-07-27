@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <!-- 对齐 YAMM HumanCattleCaptives*：战俘/奴隶须达 Lactator；Thought worker 见 MilkCum.CattleConditioning.Ideo。 -->
+
+    <IssueDef>
+        <defName>MC_Issue_HumanCattleCaptives</defName>
+        <label>MC human cattle captives</label>
+        <iconPath>UI/Icons/Prisoner</iconPath>
+    </IssueDef>
+
+    <!-- Prisoners Both -->
+    <PreceptDef>
+        <defName>MC_HumanCattleCaptivesPrisonersBothGenders</defName>
+        <issue>MC_Issue_HumanCattleCaptives</issue>
+        <label>all prisoners required</label>
+        <description>Prisoners that we keep must be put in place and be used as a source of milk.</description>
+        <impact>High</impact>
+        <displayOrderInIssue>20</displayOrderInIssue>
+        <comps>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_HumanCattleCaptivesPrisonersBothGenders</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+    <ThoughtDef>
+        <defName>MC_HumanCattleCaptivesPrisonersBothGenders</defName>
+        <workerClass>MilkCum.CattleConditioning.Ideo.ThoughtWorker_MC_CaptivesPrisoners</workerClass>
+        <stages>
+            <li>
+                <label>prisoner not lactating</label>
+                <description>One of our prisoners is not lactating at all. We're supposed to put them in place by milking them!</description>
+                <baseMoodEffect>-15</baseMoodEffect>
+            </li>
+            <li>
+                <label>prisoner not lactating enough</label>
+                <description>One of our prisoners is not lactating enough. We need to make their lactation progress further to make more milk.</description>
+                <baseMoodEffect>-5</baseMoodEffect>
+            </li>
+            <li>
+                <label>all prisoners lactating</label>
+                <description>Serves them right.</description>
+                <baseMoodEffect>5</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+
+    <!-- Prisoners Male -->
+    <PreceptDef>
+        <defName>MC_HumanCattleCaptivesPrisonersMaleOnly</defName>
+        <issue>MC_Issue_HumanCattleCaptives</issue>
+        <label>male prisoners required</label>
+        <description>Male prisoners that we keep must be put in place and be used as a source of milk.</description>
+        <impact>High</impact>
+        <displayOrderInIssue>30</displayOrderInIssue>
+        <comps>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_HumanCattleCaptivesPrisonersMaleOnly</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+    <ThoughtDef>
+        <defName>MC_HumanCattleCaptivesPrisonersMaleOnly</defName>
+        <workerClass>MilkCum.CattleConditioning.Ideo.ThoughtWorker_MC_CaptivesPrisoners_MaleOnly</workerClass>
+        <stages>
+            <li>
+                <label>prisoner not lactating</label>
+                <description>One of our male prisoners is not lactating at all. We're supposed to put them in place by milking them!</description>
+                <baseMoodEffect>-15</baseMoodEffect>
+            </li>
+            <li>
+                <label>prisoner not lactating enough</label>
+                <description>One of our male prisoners is not lactating enough. We need to make their lactation progress further to make more milk.</description>
+                <baseMoodEffect>-5</baseMoodEffect>
+            </li>
+            <li>
+                <label>all prisoners lactating</label>
+                <description>Serves them right.</description>
+                <baseMoodEffect>5</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+
+    <!-- Prisoners Female -->
+    <PreceptDef>
+        <defName>MC_HumanCattleCaptivesPrisonersFemaleOnly</defName>
+        <issue>MC_Issue_HumanCattleCaptives</issue>
+        <label>female prisoners required</label>
+        <description>Female prisoners that we keep must be put in place and be used as a source of milk.</description>
+        <impact>High</impact>
+        <displayOrderInIssue>40</displayOrderInIssue>
+        <comps>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_HumanCattleCaptivesPrisonersFemaleOnly</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+    <ThoughtDef>
+        <defName>MC_HumanCattleCaptivesPrisonersFemaleOnly</defName>
+        <workerClass>MilkCum.CattleConditioning.Ideo.ThoughtWorker_MC_CaptivesPrisoners_FemaleOnly</workerClass>
+        <stages>
+            <li>
+                <label>prisoner not lactating</label>
+                <description>One of our female prisoners is not lactating at all. We're supposed to put them in place by milking them!</description>
+                <baseMoodEffect>-15</baseMoodEffect>
+            </li>
+            <li>
+                <label>prisoner not lactating enough</label>
+                <description>One of our female prisoners is not lactating enough. We need to make their lactation progress further to make more milk.</description>
+                <baseMoodEffect>-5</baseMoodEffect>
+            </li>
+            <li>
+                <label>all prisoners lactating</label>
+                <description>Serves them right.</description>
+                <baseMoodEffect>5</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+
+    <!-- Slaves Both -->
+    <PreceptDef>
+        <defName>MC_HumanCattleCaptivesSlavesBothGenders</defName>
+        <issue>MC_Issue_HumanCattleCaptives</issue>
+        <label>all slaves required</label>
+        <description>Slaves that we keep must be put in place and be used as a source of milk.</description>
+        <impact>High</impact>
+        <displayOrderInIssue>50</displayOrderInIssue>
+        <comps>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_HumanCattleCaptivesSlavesBothGenders</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+    <ThoughtDef>
+        <defName>MC_HumanCattleCaptivesSlavesBothGenders</defName>
+        <workerClass>MilkCum.CattleConditioning.Ideo.ThoughtWorker_MC_CaptivesSlaves</workerClass>
+        <stages>
+            <li>
+                <label>slave not lactating</label>
+                <description>One of our slaves is not lactating at all. We're supposed to put them in place by milking them!</description>
+                <baseMoodEffect>-15</baseMoodEffect>
+            </li>
+            <li>
+                <label>slave not lactating enough</label>
+                <description>One of our slaves is not lactating enough. We need to make their lactation progress further to make more milk.</description>
+                <baseMoodEffect>-5</baseMoodEffect>
+            </li>
+            <li>
+                <label>all slaves lactating</label>
+                <description>Serves them right.</description>
+                <baseMoodEffect>5</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+
+    <!-- Slaves Male -->
+    <PreceptDef>
+        <defName>MC_HumanCattleCaptivesSlavesMaleOnly</defName>
+        <issue>MC_Issue_HumanCattleCaptives</issue>
+        <label>male slaves required</label>
+        <description>Male slaves that we keep must be put in place and be used as a source of milk.</description>
+        <impact>High</impact>
+        <displayOrderInIssue>60</displayOrderInIssue>
+        <comps>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_HumanCattleCaptivesSlavesMaleOnly</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+    <ThoughtDef>
+        <defName>MC_HumanCattleCaptivesSlavesMaleOnly</defName>
+        <workerClass>MilkCum.CattleConditioning.Ideo.ThoughtWorker_MC_CaptivesSlaves_MaleOnly</workerClass>
+        <stages>
+            <li>
+                <label>slave not lactating</label>
+                <description>One of our male slaves is not lactating at all. We're supposed to put them in place by milking them!</description>
+                <baseMoodEffect>-15</baseMoodEffect>
+            </li>
+            <li>
+                <label>slave not lactating enough</label>
+                <description>One of our male slaves is not lactating enough. We need to make their lactation progress further to make more milk.</description>
+                <baseMoodEffect>-5</baseMoodEffect>
+            </li>
+            <li>
+                <label>all slaves lactating</label>
+                <description>Serves them right.</description>
+                <baseMoodEffect>5</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+
+    <!-- Slaves Female -->
+    <PreceptDef>
+        <defName>MC_HumanCattleCaptivesSlavesFemaleOnly</defName>
+        <issue>MC_Issue_HumanCattleCaptives</issue>
+        <label>female slaves required</label>
+        <description>Female slaves that we keep must be put in place and be used as a source of milk.</description>
+        <impact>High</impact>
+        <displayOrderInIssue>70</displayOrderInIssue>
+        <comps>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_HumanCattleCaptivesSlavesFemaleOnly</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+    <ThoughtDef>
+        <defName>MC_HumanCattleCaptivesSlavesFemaleOnly</defName>
+        <workerClass>MilkCum.CattleConditioning.Ideo.ThoughtWorker_MC_CaptivesSlaves_FemaleOnly</workerClass>
+        <stages>
+            <li>
+                <label>slave not lactating</label>
+                <description>One of our female slaves is not lactating at all. We're supposed to put them in place by milking them!</description>
+                <baseMoodEffect>-15</baseMoodEffect>
+            </li>
+            <li>
+                <label>slave not lactating enough</label>
+                <description>One of our female slaves is not lactating enough. We need to make their lactation progress further to make more milk.</description>
+                <baseMoodEffect>-5</baseMoodEffect>
+            </li>
+            <li>
+                <label>all slaves lactating</label>
+                <description>Serves them right.</description>
+                <baseMoodEffect>5</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+
+    <!-- PrisonersAndSlaves Both -->
+    <PreceptDef>
+        <defName>MC_HumanCattleCaptivesPrisonersAndSlavesBothGenders</defName>
+        <issue>MC_Issue_HumanCattleCaptives</issue>
+        <label>all prisoners and slaves required</label>
+        <description>Prisoners and slaves that we keep must be put in place and be used as a source of milk.</description>
+        <impact>High</impact>
+        <displayOrderInIssue>80</displayOrderInIssue>
+        <comps>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_HumanCattleCaptivesPrisonersAndSlavesBothGenders</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+    <ThoughtDef>
+        <defName>MC_HumanCattleCaptivesPrisonersAndSlavesBothGenders</defName>
+        <workerClass>MilkCum.CattleConditioning.Ideo.ThoughtWorker_MC_CaptivesPrisonersAndSlaves</workerClass>
+        <stages>
+            <li>
+                <label>prisoner or slave not lactating</label>
+                <description>One of our prisoners or slaves is not lactating at all. We're supposed to put them in place by milking them!</description>
+                <baseMoodEffect>-15</baseMoodEffect>
+            </li>
+            <li>
+                <label>prisoners or slave not lactating enough</label>
+                <description>One of our prisoners or slaves is not lactating enough. We need to make their lactation progress further to make more milk.</description>
+                <baseMoodEffect>-5</baseMoodEffect>
+            </li>
+            <li>
+                <label>all prisoners and slaves lactating</label>
+                <description>Serves them right.</description>
+                <baseMoodEffect>5</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+
+    <!-- PrisonersAndSlaves Male -->
+    <PreceptDef>
+        <defName>MC_HumanCattleCaptivesPrisonersAndSlavesMaleOnly</defName>
+        <issue>MC_Issue_HumanCattleCaptives</issue>
+        <label>male prisoners and slaves required</label>
+        <description>Male prisoners and slaves that we keep must be put in place and be used as a source of milk.</description>
+        <impact>High</impact>
+        <displayOrderInIssue>90</displayOrderInIssue>
+        <comps>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_HumanCattleCaptivesPrisonersAndSlavesMaleOnly</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+    <ThoughtDef>
+        <defName>MC_HumanCattleCaptivesPrisonersAndSlavesMaleOnly</defName>
+        <workerClass>MilkCum.CattleConditioning.Ideo.ThoughtWorker_MC_CaptivesPrisonersAndSlaves_MaleOnly</workerClass>
+        <stages>
+            <li>
+                <label>prisoner or slave not lactating</label>
+                <description>One of our male prisoners or slaves is not lactating at all. We're supposed to put them in place by milking them!</description>
+                <baseMoodEffect>-15</baseMoodEffect>
+            </li>
+            <li>
+                <label>prisoner or slave not lactating enough</label>
+                <description>One of our male prisoners or slaves is not lactating enough. We need to make their lactation progress further to make more milk.</description>
+                <baseMoodEffect>-5</baseMoodEffect>
+            </li>
+            <li>
+                <label>all prisoners and slaves lactating</label>
+                <description>Serves them right.</description>
+                <baseMoodEffect>5</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+
+    <!-- PrisonersAndSlaves Female -->
+    <PreceptDef>
+        <defName>MC_HumanCattleCaptivesPrisonersAndSlavesFemaleOnly</defName>
+        <issue>MC_Issue_HumanCattleCaptives</issue>
+        <label>female prisoners and slaves required</label>
+        <description>Female prisoners and slaves that we keep must be put in place and be used as a source of milk.</description>
+        <impact>High</impact>
+        <displayOrderInIssue>100</displayOrderInIssue>
+        <comps>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_HumanCattleCaptivesPrisonersAndSlavesFemaleOnly</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+    <ThoughtDef>
+        <defName>MC_HumanCattleCaptivesPrisonersAndSlavesFemaleOnly</defName>
+        <workerClass>MilkCum.CattleConditioning.Ideo.ThoughtWorker_MC_CaptivesPrisonersAndSlaves_FemaleOnly</workerClass>
+        <stages>
+            <li>
+                <label>prisoner or slave not lactating</label>
+                <description>One of our female prisoners or slaves is not lactating at all. We're supposed to put them in place by milking them!</description>
+                <baseMoodEffect>-15</baseMoodEffect>
+            </li>
+            <li>
+                <label>prisoner or slave not lactating enough</label>
+                <description>One of our female prisoners or slaves is not lactating enough. We need to make their lactation progress further to make more milk.</description>
+                <baseMoodEffect>-5</baseMoodEffect>
+            </li>
+            <li>
+                <label>all prisoners and slaves lactating</label>
+                <description>Serves them right.</description>
+                <baseMoodEffect>5</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+</Defs>

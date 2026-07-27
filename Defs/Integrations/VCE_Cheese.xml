@@ -86,7 +86,8 @@
 		<allowExtractAtCurrentQuality>true</allowExtractAtCurrentQuality>
 		<autoExtract>false</autoExtract>
 	</PipeSystem.ProcessDef>
-	<!-- <ItemProcessor.CombinationDef MayRequire="vanillaexpanded.vcooke,oskarpotocki.vfe.mechanoid">
+	<!-- VFE Mechanoids 工业压酪机；无 VFEM 时 MayRequire 跳过。 -->
+	<ItemProcessor.CombinationDef MayRequire="vanillaexpanded.vcooke,oskarpotocki.vfe.mechanoid">
 		<defName>VFEM_IndustrialCheesePress_HumanMilkCheese</defName>
 		<building>VFEM_IndustrialCheesePress</building>
 		<items>
@@ -107,5 +108,5 @@
 		<excellentQualityAgeDaysThreshold>20</excellentQualityAgeDaysThreshold>
 		<masterworkQualityAgeDaysThreshold>22</masterworkQualityAgeDaysThreshold>
 		<legendaryQualityAgeDaysThreshold>38</legendaryQualityAgeDaysThreshold>
-	</ItemProcessor.CombinationDef> -->
+	</ItemProcessor.CombinationDef>
 </Defs>

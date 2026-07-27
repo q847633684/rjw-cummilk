@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Human Cattle 同源：泌乳条上的 limitBreak（与畜化阶段联动）；MilkCum 单阶段泌乳由 C# 简化处理。 -->
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="Lactating"]</xpath>
+    <value>
+      <modExtensions>
+        <li Class="MilkCum.CattleConditioning.MC_SeverityIncreaseRestrictions">
+          <limitBreaks>
+            <li Class="MilkCum.CattleConditioning.MC_LimitBreak">
+              <limit>4</limit>
+              <breaker>3</breaker>
+            </li>
+            <li Class="MilkCum.CattleConditioning.MC_LimitBreak">
+              <limit>5</limit>
+              <breaker>4</breaker>
+            </li>
+            <li Class="MilkCum.CattleConditioning.MC_LimitBreak">
+              <limit>6</limit>
+              <breaker>5</breaker>
+            </li>
+            <li Class="MilkCum.CattleConditioning.MC_LimitBreak">
+              <limit>7</limit>
+              <breaker>6</breaker>
+            </li>
+          </limitBreaks>
+        </li>
+      </modExtensions>
+    </value>
+  </Operation>
+</Patch>

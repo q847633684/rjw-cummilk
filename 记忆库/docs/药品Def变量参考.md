@@ -78,7 +78,7 @@
 
 ---
 
-## 四、本 mod 三种药品用到的变量汇总
+## 四、本 mod 催乳/抑乳药品用到的变量汇总
 
 ### EM_Prolactin（LactatingItems.xml）
 
@@ -97,6 +97,13 @@
   - OffsetNeed(Joy)：offset 1.2，toleranceChemical EM_Prolactin_Chemical  
 - **comps.CompProperties_Drug**：chemical, addictiveness 1, minToleranceToAddict 0, existingAddictionSeverityOffset 1, needLevelOffset 1, overdoseSeverityOffset, largeOverdoseChance  
 - **baseIngestTicks**：90  
+
+### EM_Antilactin（LactatingItems.xml，2026-07-15 自 Equal Milking 补齐）
+
+- **ingestible.outcomeDoers**  
+  - `IngestionOutcomeDoer_ReduceLactation`：severityReduction **1**（每剂减一层 Lactating Severity；≤0 移除）  
+- **无** CompProperties_Drug / 耐受化学（纯抑乳，不成瘾）  
+- 注入菜单：`MenuHelper.InjectMenuOptions`（有 Lactating 时）  
 
 ### Cumpilation_Galactogogues（Drug_FluidBuff.xml）
 

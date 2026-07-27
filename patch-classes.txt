@@ -1,0 +1,155 @@
+﻿Source\MilkCum\CattleConditioning\Harmony\Patch_ThoughtUtility_MC_DisableAtHediffStage.cs:9:[HarmonyPatch(typeof(ThoughtUtility), nameof(ThoughtUtility.CanGetThought))]
+Source\MilkCum\CattleConditioning\Harmony\Patch_ThoughtUtility_MC_DisableAtHediffStage.cs-10-internal static class Patch_ThoughtUtility_MC_DisableAtHediffStage
+Source\MilkCum\CattleConditioning\Harmony\Patch_ThingComp_PostIngested_MC_HumanMilkIdeoHistory.cs:8:[HarmonyPatch(typeof(ThingComp), nameof(ThingComp.PostIngested))]
+Source\MilkCum\CattleConditioning\Harmony\Patch_ThingComp_PostIngested_MC_HumanMilkIdeoHistory.cs-9-internal static class Patch_ThingComp_PostIngested_MC_HumanMilkIdeoHistory
+Source\MilkCum\CattleConditioning\Harmony\Patch_StatPart_FertilityByHediffs_MC.cs:15:[HarmonyPatch(typeof(StatPart_FertilityByHediffs), "Factor")]
+Source\MilkCum\CattleConditioning\Harmony\Patch_StatPart_FertilityByHediffs_MC.cs-16-internal static class Patch_StatPart_FertilityByHediffs_MC
+Source\MilkCum\CattleConditioning\Harmony\Patch_Pawn_NeedsTracker_ShouldHaveNeed_MC.cs:10:[HarmonyPatch(typeof(Pawn_NeedsTracker), "ShouldHaveNeed")]
+Source\MilkCum\CattleConditioning\Harmony\Patch_Pawn_NeedsTracker_ShouldHaveNeed_MC.cs-11-internal static class Patch_Pawn_NeedsTracker_ShouldHaveNeed_MC
+Source\MilkCum\CattleConditioning\Harmony\Patch_NeedFood_MC_CattleRoleHunger.cs:12:[HarmonyPatch(typeof(Need_Food), "FoodFallPerTickAssumingCategory")]
+Source\MilkCum\CattleConditioning\Harmony\Patch_NeedFood_MC_CattleRoleHunger.cs-13-internal static class Patch_NeedFood_MC_CattleRoleHunger
+Source\MilkCum\Harmony\Lactation\RecipeProductProducerPatch.cs:11:[HarmonyPatch(typeof(Bill_Production), nameof(Bill_Production.Notify_IterationCompleted))]
+Source\MilkCum\Harmony\Lactation\RecipeProductProducerPatch.cs-12-public static class Bill_Production_Notify_IterationCompleted_Patch
+Source\MilkCum\Harmony\Lactation\MilkingPatch.Tooltips.cs:253:[HarmonyPatch(typeof(HediffComp_SexPart), "get_CompTipStringExtra")]
+Source\MilkCum\Harmony\Lactation\MilkingPatch.Tooltips.cs-254-public static class HediffComp_SexPart_CompTipStringExtra_Patch
+Source\MilkCum\Harmony\Lactation\MilkingPatch.Tooltips.cs:315:[HarmonyPatch(typeof(HediffWithComps), "get_TipStringExtra")]
+Source\MilkCum\Harmony\Lactation\MilkingPatch.Tooltips.cs-316-public static class HediffWithComps_TipStringExtra_BreastPoolAppend_Patch
+Source\MilkCum\Harmony\Lactation\MilkingPatch.Lifecycle.cs:12:[HarmonyPatch(typeof(Hediff_Pregnant))]
+Source\MilkCum\Harmony\Lactation\MilkingPatch.Lifecycle.cs-13-public static class Hediff_Pregnant_Patch
+Source\MilkCum\Harmony\Lactation\MilkingPatch.Lifecycle.cs:16:    [HarmonyPatch(nameof(Hediff_Pregnant.DoBirthSpawn))]
+Source\MilkCum\Harmony\Lactation\MilkingPatch.Lifecycle.cs:42:[HarmonyPatch(typeof(Need_Food))]
+Source\MilkCum\Harmony\Lactation\MilkingPatch.Lifecycle.cs-43-public static class Need_Food_Patch
+Source\MilkCum\Harmony\Lactation\MilkingPatch.Lifecycle.cs:46:    [HarmonyPatch(nameof(Need_Food.GetTipString))]
+Source\MilkCum\Harmony\Lactation\MilkingPatch.Lifecycle.cs:91:[HarmonyPatch(typeof(Pawn_HealthTracker))]
+Source\MilkCum\Harmony\Lactation\MilkingPatch.Lifecycle.cs:92:[HarmonyPatch(nameof(Pawn_HealthTracker.RemoveHediff))]
+Source\MilkCum\Harmony\Lactation\MilkingPatch.Lifecycle.cs-93-public static class HediffSet_Remove_Patch
+Source\MilkCum\Harmony\Lactation\MilkingPatch.CompSwap.cs:9:[HarmonyPatch(typeof(CompMilkable))]
+Source\MilkCum\Harmony\Lactation\MilkingPatch.CompSwap.cs-10-public static class CompMilkable_Patch
+Source\MilkCum\Harmony\Lactation\MilkingPatch.CompSwap.cs:13:    [HarmonyPatch("Active", MethodType.Getter)]
+Source\MilkCum\Harmony\Lactation\MilkingPatch.CompSwap.cs:22:[HarmonyPatch(typeof(CompProperties_Milkable))]
+Source\MilkCum\Harmony\Lactation\MilkingPatch.CompSwap.cs:23:[HarmonyPatch(MethodType.Constructor)]
+Source\MilkCum\Harmony\Lactation\MilkingPatch.CompSwap.cs-24-public static class CompProperties_Milkable_Patch
+Source\MilkCum\Harmony\Lactation\MilkingPatch.CompSwap.cs:33:[HarmonyPatch(typeof(ThingWithComps))]
+Source\MilkCum\Harmony\Lactation\MilkingPatch.CompSwap.cs-34-public static class ThingWithComps_Patch
+Source\MilkCum\Harmony\Lactation\MilkingPatch.CompSwap.cs:41:    [HarmonyPatch(nameof(ThingWithComps.InitializeComps))]
+Source\MilkCum\Harmony\Lactation\MapBabyFoodNutritionPatch.cs:17:[HarmonyPatch(typeof(ResourceCounter), nameof(ResourceCounter.TotalHumanBabyEdibleNutrition), MethodType.Getter)]
+Source\MilkCum\Harmony\Lactation\MapBabyFoodNutritionPatch.cs-18-public static class ResourceCounter_TotalHumanBabyEdibleNutrition_Postfix
+Source\MilkCum\Harmony\Lactation\CaravanBabyFoodAlertPatch.cs:18:[HarmonyPatch(typeof(Alert_NoBabyFoodCaravan), nameof(Alert_NoBabyFoodCaravan.GetReport))]
+Source\MilkCum\Harmony\Lactation\CaravanBabyFoodAlertPatch.cs-19-public static class Alert_NoBabyFoodCaravan_GetReport_Postfix
+Source\MilkCum\Harmony\EventTrigger.cs:6:[HarmonyPatch(typeof(Game))]
+Source\MilkCum\Harmony\EventTrigger.cs-7-public static class Game_Patch
+Source\MilkCum\Harmony\EventTrigger.cs:11:    [HarmonyPatch(nameof(Game.InitNewGame))]
+Source\MilkCum\Harmony\EventTrigger.cs:18:    [HarmonyPatch(nameof(Game.LoadGame))]
+Source\MilkCum\Harmony\EventTrigger.cs:24:[HarmonyPatch(typeof(DefGenerator))]
+Source\MilkCum\Harmony\EventTrigger.cs-25-public static class DefGenerator_Patch
+Source\MilkCum\Harmony\EventTrigger.cs:28:    [HarmonyPatch(nameof(DefGenerator.GenerateImpliedDefs_PreResolve))]
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs:34:[HarmonyPatch]
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs-35-public static class FillTabPatch
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs:80:[HarmonyPatch(typeof(ITab_Pawn_Feeding))]
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs-81-public static class ITab_Pawn_Feeding_Patch
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs:88:    [HarmonyPatch(nameof(ITab_Pawn_Feeding.GenerateFloatMenuOption))]
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs:111:    [HarmonyPatch(nameof(Pawn_MindState.AutofeedSetting))]
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs:127:    [HarmonyPatch(nameof(Pawn_MindState.SetAutofeeder))]
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs:151:[HarmonyPatch(typeof(ChildcareUtility))]
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs-152-public static class ChildcareUtility_Patch
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs:155:    [HarmonyPatch(nameof(ChildcareUtility.CanFeed))]
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs:184:    [HarmonyPatch(nameof(ChildcareUtility.CanSuckle))]
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs:221:    [HarmonyPatch(nameof(ChildcareUtility.FindAutofeedBaby))]
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs:247:    [HarmonyPatch(nameof(ChildcareUtility.CanFeedBaby))]
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs:272:    [HarmonyPatch(nameof(ChildcareUtility.SuckleFromLactatingPawn))]
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs:291:    [HarmonyPatch(nameof(ChildcareUtility.Translate))]
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs:301:    [HarmonyPatch(typeof(TargetingParameters))]
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs-302-    public static class TargetingParameters_Patch
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs:305:        [HarmonyPatch(nameof(TargetingParameters.ForBabyCare))]
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs:326:[HarmonyPatch(typeof(JobDriver_Breastfeed))]
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs-327-public static class JobDriver_Breastfeed_Patch
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs:330:    [HarmonyPatch(nameof(JobDriver_Breastfeed.Breastfeed))]
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs:337:[HarmonyPatch(typeof(WorkGiver_Breastfeed))]
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs-338-public static class WorkGiver_Breastfeed_Patch
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs:342:    [HarmonyPatch(nameof(WorkGiver_Breastfeed.PotentialWorkThingsGlobal))]
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs:354:[HarmonyPatch(typeof(HediffComp_Chargeable))]
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs-355-public static class HediffComp_Chargeable_Patch
+Source\MilkCum\Harmony\Lactation\BreastfeedPatch.cs:359:    [HarmonyPatch(nameof(HediffComp_Chargeable.GreedyConsume))]
+Source\MilkCum\Integration\RJW\RJW.cs:38:[HarmonyPatch(typeof(PawnMilkPoolExtensions))]
+Source\MilkCum\Integration\RJW\RJW.cs-39-public static class CompAssignableToPawn_Box_Patch
+Source\MilkCum\Integration\RJW\RJW.cs:42:    [HarmonyPatch(nameof(PawnMilkPoolExtensions.MilkAmount))]
+Source\MilkCum\Integration\RJW\RJW.cs:62:    [HarmonyPatch(nameof(PawnMilkPoolExtensions.MilkDef))]
+Source\MilkCum\Integration\RJW\RJW.cs:81:[HarmonyPatch(typeof(Hediff_BasePregnancy))]
+Source\MilkCum\Integration\RJW\RJW.cs-82-public static class Hediff_BasePregnancy_Patch
+Source\MilkCum\Integration\RJW\RJW.cs:86:    [HarmonyPatch(nameof(Hediff_BasePregnancy.PostBirth))]
+Source\MilkCum\Integration\RJW\RJW.cs:107:[HarmonyPatch(typeof(JobDriver_Sex), nameof(JobDriver_Sex.Orgasm))]
+Source\MilkCum\Integration\RJW\RJW.cs-108-public static class JobDriver_Sex_OrgasmMilk_Patch
+Source\MilkCum\Integration\RJW\RJWSexSuckling.cs:80:[HarmonyPatch(typeof(JobDriver_Sex), nameof(JobDriver_Sex.SexTick))]
+Source\MilkCum\Integration\RJW\RJWSexSuckling.cs-81-public static class Patch_JobDriver_Sex_SexTick_SexSuckling
+Source\MilkCum\Integration\RJW\RJWSexSuckling.cs:95:[HarmonyPatch(typeof(JobDriver_Sex), nameof(JobDriver_Sex.Orgasm))]
+Source\MilkCum\Integration\RJW\RJWSexSuckling.cs-96-public static class Patch_JobDriver_Sex_Orgasm_SexSuckling
+Source\MilkCum\Harmony\Compatibility\StatWorker_ShouldShowFor_Patch.cs:15:[HarmonyPatch(typeof(StatWorker))]
+Source\MilkCum\Harmony\Compatibility\StatWorker_ShouldShowFor_Patch.cs:16:[HarmonyPatch(nameof(StatWorker.ShouldShowFor))]
+Source\MilkCum\Harmony\Compatibility\StatWorker_ShouldShowFor_Patch.cs-17-public static class StatWorker_ShouldShowFor_Patch
+Source\MilkCum\Integration\RJW\RJWSexAndFertility.cs:44:[HarmonyPatch]
+Source\MilkCum\Integration\RJW\RJWSexAndFertility.cs-45-public static class JobDriver_Sex_End_Patch
+Source\MilkCum\Integration\RJW\RJWSexAndFertility.cs:80:[HarmonyPatch]
+Source\MilkCum\Integration\RJW\RJWSexAndFertility.cs-81-public static class PawnCapacityWorker_Fertility_Lactating_Patch
+Source\MilkCum\Integration\RJW\RJWLustIntegration.cs:75:[HarmonyPatch]
+Source\MilkCum\Integration\RJW\RJWLustIntegration.cs-76-public static class ChildcareHelper_SuckleFromLactatingPawn_Patch
+Source\MilkCum\Integration\RJW\RJWLustIntegration.cs:102:[HarmonyPatch]
+Source\MilkCum\Integration\RJW\RJWLustIntegration.cs-103-public static class ChildcareHelper_Breastfeed_Patch
+Source\MilkCum\Integration\RJW\RJWLactatingBreastSize.cs:280:[HarmonyPatch(typeof(Verse.Game))]
+Source\MilkCum\Integration\RJW\RJWLactatingBreastSize.cs-281-public static class Game_FinalizeInit_Patch
+Source\MilkCum\Integration\RJW\RJWLactatingBreastSize.cs:284:    [HarmonyPatch("FinalizeInit")]
+Source\MilkCum\Integration\PipeSystem\PipeSystem.cs:149:    [HarmonyPatch(typeof(Building_Milking), nameof(Building_Milking.PlaceMilkThing))]
+Source\MilkCum\Integration\PipeSystem\PipeSystem.cs-150-    public static class Building_Milking_PlaceMilkThing_Patch
+Source\MilkCum\Integration\PipeSystem\PipeSystem.cs:169:    [HarmonyPatch(typeof(ThingWithComps), "DrawAt")]
+Source\MilkCum\Integration\PipeSystem\PipeSystem.cs-170-    public static class ThingWithComps_DrawAt_Patch
+Source\MilkCum\Integration\PipeSystem\PipeSystem.cs:193:[HarmonyPatch(typeof(Alert_NoStorage))]
+Source\MilkCum\Integration\PipeSystem\PipeSystem.cs-194-public static class Alert_NoStorage_Patch
+Source\MilkCum\Integration\PipeSystem\PipeSystem.cs:201:    [HarmonyPatch(nameof(Alert_NoStorage.ThingsList))]
+Source\MilkCum\Harmony\Compatibility\MilkProductConsumptionPatch.cs:76:[HarmonyPatch(typeof(ThingComp), nameof(ThingComp.PostIngested))]
+Source\MilkCum\Harmony\Compatibility\MilkProductConsumptionPatch.cs-77-public static class Patch_PostIngested_PartnerAteMyProduct
+Source\MilkCum\Harmony\Compatibility\Fixes.cs:9:[HarmonyPatch(typeof(HaulAIUtility))]
+Source\MilkCum\Harmony\Compatibility\Fixes.cs-10-public static class HaulAIUtility_Patch
+Source\MilkCum\Harmony\Compatibility\Fixes.cs:17:    [HarmonyPatch(nameof(HaulAIUtility.HaulToCellStorageJob))]
+Source\MilkCum\Harmony\Compatibility\Compatibility.cs:7:[HarmonyPatch]
+Source\MilkCum\Harmony\Compatibility\Compatibility.cs-8-public static class WorkGiverPatches
+Source\MilkCum\Harmony\Compatibility\Compatibility.cs:14:    [HarmonyPatch(typeof(WorkGiver_PlayWithBaby), nameof(WorkGiver_PlayWithBaby.JobOnThing))]
+Source\MilkCum\Harmony\Compatibility\Compatibility.cs:33:    [HarmonyPatch(typeof(WorkGiver_FeedBabyManually), nameof(WorkGiver_FeedBabyManually.CanCreateManualFeedingJob))]
+Source\MilkCum\Harmony\Compatibility\Compatibility.cs:54:    [HarmonyPatch(typeof(ChildcareUtility), nameof(ChildcareUtility.SafePlaceForBaby))]
+Source\MilkCum\Harmony\Compatibility\Compatibility.cs:71:    [HarmonyPatch(typeof(StorageSettings), nameof(StorageSettings.CopyFrom))]
+Source\MilkCum\Fluids\Nectar\Harmony\Patch_Nectar_SexAndFluidScale.cs:10:[HarmonyPatch(typeof(JobDriver_Sex), nameof(JobDriver_Sex.SexTick))]
+Source\MilkCum\Fluids\Nectar\Harmony\Patch_Nectar_SexAndFluidScale.cs-11-public static class Patch_JobDriver_Sex_SexTick_Nectar
+Source\MilkCum\Fluids\Nectar\Harmony\Patch_Nectar_SexAndFluidScale.cs:22:[HarmonyPatch(typeof(JobDriver_Sex), nameof(JobDriver_Sex.Orgasm))]
+Source\MilkCum\Fluids\Nectar\Harmony\Patch_Nectar_SexAndFluidScale.cs-23-public static class Patch_JobDriver_Sex_Orgasm_Nectar
+Source\MilkCum\Fluids\Nectar\Harmony\Patch_Nectar_SexAndFluidScale.cs:34:[HarmonyPatch(typeof(HediffComp_SexPart), nameof(HediffComp_SexPart.GetFluidAmount))]
+Source\MilkCum\Fluids\Nectar\Harmony\Patch_Nectar_SexAndFluidScale.cs-35-public static class Patch_GetFluidAmount_NectarScale
+Source\MilkCum\Fluids\Nectar\Harmony\Patch_Nectar_SexAndFluidScale.cs:46:[HarmonyPatch(typeof(SexUtility), nameof(SexUtility.GetPartFilthAmount))]
+Source\MilkCum\Fluids\Nectar\Harmony\Patch_Nectar_SexAndFluidScale.cs-47-public static class Patch_GetPartFilthAmount_NectarScale
+Source\MilkCum\Fluids\Nectar\Harmony\Patch_Nectar_SexAndFluidScale.cs:58:[HarmonyPatch(typeof(HediffComp_SexPart), "get_CompTipStringExtra")]
+Source\MilkCum\Fluids\Nectar\Harmony\Patch_Nectar_SexAndFluidScale.cs-59-public static class Patch_HediffComp_SexPart_Tip_Nectar
+Source\MilkCum\Core\ModInit.cs:60:                Log.Warning($"[MilkCum] Type {type.FullName} has multiple [HarmonyPatch] attributes; PatchClassProcessor does not support that. Skipping auto patch for this type.");
+Source\MilkCum\Fluids\Cum\Fluids\Slug\Patch_OnDeath_TriggerSlugExplosions.cs:12:    [HarmonyPatch(typeof(Pawn), nameof(Pawn.Kill))]
+Source\MilkCum\Fluids\Cum\Fluids\Slug\Patch_OnDeath_TriggerSlugExplosions.cs-13-    public static class Patch_OnDeath_TriggerSlugExplosions
+Source\MilkCum\Fluids\Cum\Gathering\Patches\Patch_SatisfyPersonal_FillFluidGatherers.cs:11:    [HarmonyPatch(typeof(SexUtility), nameof(SexUtility.SatisfyPersonal))] // Actual on orgasm method
+Source\MilkCum\Fluids\Cum\Gathering\Patches\Patch_SatisfyPersonal_FillFluidGatherers.cs-12-    public static class Patch_SatisfyPersonal_FillFluidGatherers
+Source\MilkCum\Fluids\Cum\Gathering\Patches\Patch_JobDriverCleaning_TrySpawnItem.cs:11:    [HarmonyPatch(typeof(JobDriver), nameof(JobDriver.Cleanup))] 
+Source\MilkCum\Fluids\Cum\Gathering\Patches\Patch_JobDriverCleaning_TrySpawnItem.cs-12-    public class Patch_JobDriverCleaning_TrySpawnItem
+Source\MilkCum\Fluids\Cum\Gathering\Patches\Patch_CasualSexHelper_FindNearbyBucketToMasturbate.cs:20:    [HarmonyPatch(typeof(CasualSex_Helper), nameof(CasualSex_Helper.FindSexLocation))]
+Source\MilkCum\Fluids\Cum\Gathering\Patches\Patch_CasualSexHelper_FindNearbyBucketToMasturbate.cs-21-    public static class Patch_CasualSexHelper_FindNearbyBucketToMasturbate
+Source\MilkCum\Fluids\Cum\SemenPool\Patches\Patch_VirtualSemenPool_TransferAndIngest.cs:9:[HarmonyPatch(typeof(SexUtility), nameof(SexUtility.TransferFluids))]
+Source\MilkCum\Fluids\Cum\SemenPool\Patches\Patch_VirtualSemenPool_TransferAndIngest.cs-11-public static class Patch_TransferFluids_VirtualSemenLedgerBegin
+Source\MilkCum\Fluids\Cum\SemenPool\Patches\Patch_VirtualSemenPool_TransferAndIngest.cs:16:[HarmonyPatch(typeof(SexUtility), nameof(SexUtility.TransferFluids))]
+Source\MilkCum\Fluids\Cum\SemenPool\Patches\Patch_VirtualSemenPool_TransferAndIngest.cs-18-public static class Patch_TransferFluids_VirtualSemenLedgerCleanup
+Source\MilkCum\Fluids\Cum\SemenPool\Patches\Patch_VirtualSemenPool_TransferAndIngest.cs:23:[HarmonyPatch(typeof(SexUtility), nameof(SexUtility.IngestFluids))]
+Source\MilkCum\Fluids\Cum\SemenPool\Patches\Patch_VirtualSemenPool_TransferAndIngest.cs-24-public static class Patch_IngestFluids_VirtualSemenPool
+Source\MilkCum\Fluids\Cum\SemenPool\Patches\Patch_VirtualSemenPool_TransferAndIngest.cs:42:[HarmonyPatch(typeof(HediffComp_SexPart), nameof(HediffComp_SexPart.GetFluidAmount))]
+Source\MilkCum\Fluids\Cum\SemenPool\Patches\Patch_VirtualSemenPool_TransferAndIngest.cs-43-public static class Patch_HediffComp_SexPart_GetFluidAmount_VirtualSemenGate
+Source\MilkCum\Fluids\Cum\Common\Patch_TransferFluids_Dispatch.cs:14:[HarmonyPatch(typeof(SexUtility), nameof(SexUtility.TransferFluids))]
+Source\MilkCum\Fluids\Cum\Common\Patch_TransferFluids_Dispatch.cs-15-public static class Patch_TransferFluids_Dispatch
+Source\MilkCum\Fluids\Cum\SemenPool\Patches\Patch_ITab_Pawn_Health_DrawVirtualSemenPool.cs:5:[HarmonyPatch(typeof(ITab_Pawn_Health), "FillTab")]
+Source\MilkCum\Fluids\Cum\SemenPool\Patches\Patch_ITab_Pawn_Health_DrawVirtualSemenPool.cs-6-public static class Patch_ITab_Pawn_Health_DrawVirtualSemenPool
+Source\MilkCum\Fluids\Cum\Common\Patch_AllowedStuffsFor_noCumRuins.cs:13:    [HarmonyPatch(typeof(GenStuff))]
+Source\MilkCum\Fluids\Cum\Common\Patch_AllowedStuffsFor_noCumRuins.cs:14:    [HarmonyPatch(nameof(GenStuff.AllowedStuffsFor))]
+Source\MilkCum\Fluids\Cum\Common\Patch_AllowedStuffsFor_noCumRuins.cs-15-    internal class Patch_AllowedStuffsFor_noCumRuins
+Source\MilkCum\Fluids\Cum\Oscillation\Patch_OnOrgasm_SpawnHediffs_And_ChangeSeverityOfHediffs.cs:12:    [HarmonyPatch(typeof(SexUtility), nameof(SexUtility.SatisfyPersonal))] // Actual on orgasm method
+Source\MilkCum\Fluids\Cum\Oscillation\Patch_OnOrgasm_SpawnHediffs_And_ChangeSeverityOfHediffs.cs-13-    public static class Patch_OnOrgasm_SpawnHediffs_And_ChangeSeverityOfHediffs
+Source\MilkCum\Fluids\Cum\Reactions\Patches\Patch_IngestMeal_UpdateRecordAndGiveThoughts.cs:18:    [HarmonyPatch(typeof(ThingComp), nameof(ThingComp.PostIngested))]
+Source\MilkCum\Fluids\Cum\Reactions\Patches\Patch_IngestMeal_UpdateRecordAndGiveThoughts.cs-19-    public class Patch_IngestMeal_UpdateRecordAndGiveThoughts

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <MC_ExHumanCattle.label>前人类畜（MC）</MC_ExHumanCattle.label>
+    <MC_ExHumanCattle.description>泌乳如畜、以乳奉社群是文化核心；通过仪式为「前人类畜」祝福，并在过度畜化后为其「康复」心智。\n\n（期望等级达「中等」或更高时，持有「崇乳」戒律的成员会按人数比例要求足够的泌乳者与「前人类畜」。）</MC_ExHumanCattle.description>
+    <MC_ExHumanCattle.symbolPacks.0.ideoName>乳神教</MC_ExHumanCattle.symbolPacks.0.ideoName>
+    <MC_ExHumanCattle.symbolPacks.0.theme>乳糖</MC_ExHumanCattle.symbolPacks.0.theme>
+    <MC_ExHumanCattle.symbolPacks.0.adjective>乳化的</MC_ExHumanCattle.symbolPacks.0.adjective>
+    <MC_ExHumanCattle.symbolPacks.0.member>泌乳者</MC_ExHumanCattle.symbolPacks.0.member>
+    <MC_ExHumanCattle.symbolPacks.1.ideoName>酪牧道</MC_ExHumanCattle.symbolPacks.1.ideoName>
+    <MC_ExHumanCattle.symbolPacks.1.theme>挤奶</MC_ExHumanCattle.symbolPacks.1.theme>
+    <MC_ExHumanCattle.symbolPacks.1.adjective>奶香的</MC_ExHumanCattle.symbolPacks.1.adjective>
+    <MC_ExHumanCattle.symbolPacks.1.member>奶户</MC_ExHumanCattle.symbolPacks.1.member>
+    <MC_ExHumanCattle.symbolPacks.2.ideoName>牧牛主义</MC_ExHumanCattle.symbolPacks.2.ideoName>
+    <MC_ExHumanCattle.symbolPacks.2.theme>牛畜</MC_ExHumanCattle.symbolPacks.2.theme>
+    <MC_ExHumanCattle.symbolPacks.2.adjective>牛性的</MC_ExHumanCattle.symbolPacks.2.adjective>
+    <MC_ExHumanCattle.symbolPacks.2.member>牧乳徒</MC_ExHumanCattle.symbolPacks.2.member>
+</LanguageData>

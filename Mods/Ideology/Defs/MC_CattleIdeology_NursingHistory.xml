@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <!-- 与 HC 动物/跨物种哺乳历史对应；戒律见 MC_CattleIdeology_NursingMilkSource.xml。 -->
+
+    <HistoryEventDef>
+        <defName>MC_HistoryProvidedHumanMilk_Animal</defName>
+        <label>provided human milk (animal nursed)</label>
+    </HistoryEventDef>
+    <HistoryEventDef>
+        <defName>MC_HistoryConsumedHumanMilk_NonHumanNursing</defName>
+        <label>consumed milk (nursed from non-human)</label>
+    </HistoryEventDef>
+    <HistoryEventDef>
+        <defName>MC_HistoryNursingComfortHuman</defName>
+        <label>nursed for comfort (human)</label>
+    </HistoryEventDef>
+</Defs>

@@ -13,6 +13,8 @@
       <HintPath>$(RJWPath)</HintPath>
       <Private>False</Private>
     </Reference>
+    <!-- RJW_Menstruation：仅运行时反射（RjwMenstruationCoreReflection / MenstruationFluidsReflection），不编译引用；官方 rjw.menstruation 声明 loadAfter TianTian.MilkCum，编译期 typeref 会导致 Assembly.GetTypes 失败 -->
+    <!-- RJW_Menstruation_Fluids：同上，仅运行时反射 -->
     <!-- Vanilla Expanded Framework，奶管道联动；仅当 PipeSystemPath 存在时引用 -->
     <Reference Include="PipeSystem" Condition="Exists('$(PipeSystemPath)')">
       <HintPath>$(PipeSystemPath)</HintPath>
@@ -20,11 +22,11 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <!-- 排除 Cumpilation 自带的 AssemblyInfo，避免与 SDK 自动生成的重复 -->
-    <Compile Remove="Cumpilation\Properties\AssemblyInfo.cs" />
-    <!-- 合并 RJW、PipeSystem 联动源码到本程序集，不再产出独立 DLL -->
-    <Compile Include="..\RJW\**\*.cs" />
-    <Compile Include="..\PipeSystem\**\*.cs" Condition="Exists('$(PipeSystemPath)')" />
+    <!-- 排除 Build 下旧 obj 中的自动生成文件，避免 CS0579 重复特性 -->
+    <Compile Remove="Build\**\*.cs" />
+    <!-- 无 PipeSystem 引用时不编译奶管道联动，避免 CS0246 -->
+    <Compile Remove="Integration\PipeSystem\PipeSystem.cs" Condition="!Exists('$(PipeSystemPath)')" />
+    <!-- RJW、PipeSystem 联动源码已移入 MilkCum/Integration/，由 SDK 默认包含 -->
   </ItemGroup>
   
   <ItemGroup>

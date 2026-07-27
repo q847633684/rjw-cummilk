@@ -1,0 +1,631 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <!-- HC Ideology 仪式链迁入：defName 全 MC_ 前缀；祝福池材料为 MC_MilkLily / MC_Lacton / EM_HumanMilk；需 Ideology DLC。 -->
+
+    <PreceptDef>
+        <defName>MC_Precept_Rehabilitation</defName>
+        <label>MC human cattle rehabilitation</label>
+        <description>Rehabilitate a pawn back to lower cattle conditioning after lactation is very high and conditioning is advanced. Lactation stays high while they can work more like a normal colonist again.\n\nYou may slow re-conditioning with a cow bell or by avoiding milking.</description>
+        <issue>Ritual</issue>
+        <impact>Medium</impact>
+        <preceptClass>Precept_Ritual</preceptClass>
+        <ritualPatternBase>MC_RitualPattern_Rehabilitation</ritualPatternBase>
+        <iconPath>UI/Icons/Rituals/WildCelebration</iconPath>
+        <visible>true</visible>
+        <countsTowardsPreceptLimit>true</countsTowardsPreceptLimit>
+        <selectionWeight>1.0</selectionWeight>
+        <requiredMemes>
+            <li>MC_ExHumanCattle</li>
+        </requiredMemes>
+        <useRepeatPenalty>false</useRepeatPenalty>
+    </PreceptDef>
+
+    <RitualPatternDef>
+        <defName>MC_RitualPattern_Rehabilitation</defName>
+        <canStartAnytime>true</canStartAnytime>
+        <ritualObligationTargetFilter>RitualSpotOrAltar</ritualObligationTargetFilter>
+        <ritualTargetFilter>AltarOrRitualSpot</ritualTargetFilter>
+        <ritualBehavior>MC_RitualBehavior_Rehabilitation</ritualBehavior>
+        <alwaysStartAnytime>true</alwaysStartAnytime>
+        <nameMaker>MC_Namer_Rehabilitation</nameMaker>
+        <ritualOnlyForIdeoMembers>false</ritualOnlyForIdeoMembers>
+        <ritualOutcomeEffect>MC_RitualOutcome_Rehabilitation</ritualOutcomeEffect>
+    </RitualPatternDef>
+    <RulePackDef>
+        <defName>MC_Namer_Rehabilitation</defName>
+        <rulePack>
+            <rulesStrings>
+                <li>r_ritualName->[ritNoun] of [keyDeity]</li>
+                <li>r_ritualName->[ritNoun] of [chosenTheme]</li>
+                <li>r_ritualName->[ritNoun] of [memeConcept]</li>
+                <li>r_ritualName->[memeAdjective] [ritNoun]</li>
+                <li>ritNoun->return</li>
+                <li>ritNoun->humanizing</li>
+                <li>ritNoun->rehabilitation</li>
+                <li>ritNoun->salvation</li>
+                <li>ritNoun->renewal</li>
+            </rulesStrings>
+        </rulePack>
+    </RulePackDef>
+
+    <RitualOutcomeEffectDef>
+        <defName>MC_RitualOutcome_Rehabilitation</defName>
+        <description>The cattle specialist will rehabilitate a conditioned lactator.</description>
+        <workerClass>MilkCum.CattleConditioning.Ideo.RitualOutcomeEffectWorker_MC_Rehabilitation</workerClass>
+        <extraPredictedOutcomeDescriptions>
+            <li>The required number of spectators must attend for the ritual to apply.</li>
+        </extraPredictedOutcomeDescriptions>
+        <comps>
+            <li Class="RitualOutcomeComp_RoleChangeParticipants">
+                <label>required spectator count</label>
+            </li>
+        </comps>
+        <outcomeChances>
+            <li>
+                <label>Failed</label>
+                <chance>0.5</chance>
+                <description>The rehabilitation was not attended by enough {IDEO_memberNamePlural}.</description>
+                <positivityIndex>-1</positivityIndex>
+            </li>
+            <li>
+                <label>Successful</label>
+                <chance>0.5</chance>
+                <description>The rehabilitation ritual was completed.</description>
+                <positivityIndex>1</positivityIndex>
+            </li>
+        </outcomeChances>
+    </RitualOutcomeEffectDef>
+
+    <RitualBehaviorDef>
+        <defName>MC_RitualBehavior_Rehabilitation</defName>
+        <durationTicks>4500</durationTicks>
+        <spectatorsLabel>Spectators</spectatorsLabel>
+        <spectatorGerund>spectate</spectatorGerund>
+        <roles>
+            <li Class="MilkCum.CattleConditioning.Ideo.RitualRoleIdeo_MC_CattleSpecialist">
+                <label>specialist</label>
+                <missingDesc>a cattle specialist</missingDesc>
+                <id>specialist</id>
+                <maxCount>1</maxCount>
+                <required>True</required>
+                <countsAsParticipant>False</countsAsParticipant>
+                <mustBeAbleToReachTarget>True</mustBeAbleToReachTarget>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.RitualRoleIdeo_MC_Rehabilitatee">
+                <label>rehabilitatee</label>
+                <missingDesc>a conditioned lactator</missingDesc>
+                <id>rehabilitatee</id>
+                <maxCount>1</maxCount>
+                <required>True</required>
+                <countsAsParticipant>False</countsAsParticipant>
+                <mustBeAbleToReachTarget>True</mustBeAbleToReachTarget>
+            </li>
+        </roles>
+        <stages>
+            <li Class="RitualStage_InteractWithRole">
+                <defaultDuty>Spectate</defaultDuty>
+                <targetId>rehabilitatee</targetId>
+                <endTriggers>
+                    <li Class="StageEndTrigger_PawnDeliveredOrNotValid"/>
+                </endTriggers>
+                <failTriggers>
+                    <li Class="StageFailTrigger_TargetPawnUnreachable">
+                        <takerId>specialist</takerId>
+                        <takeeId>rehabilitatee</takeeId>
+                        <desc>Target is not reachable.</desc>
+                    </li>
+                    <li Class="StageFailTrigger_PawnAsleep">
+                        <desc>escort asleep</desc>
+                        <pawnId>specialist</pawnId>
+                    </li>
+                </failTriggers>
+                <roleBehaviors>
+                    <li>
+                        <roleId>specialist</roleId>
+                        <dutyDef>DeliverPawnToAltar</dutyDef>
+                    </li>
+                    <li>
+                        <roleId>rehabilitatee</roleId>
+                        <dutyDef>ArriveToCell</dutyDef>
+                        <customPositions>
+                            <li Class="RitualPosition_InFrontThingCenter"/>
+                        </customPositions>
+                    </li>
+                </roleBehaviors>
+            </li>
+            <li>
+                <defaultDuty>Spectate</defaultDuty>
+                <endTriggers>
+                    <li Class="StageEndTrigger_DurationPercentage">
+                        <percentage>1</percentage>
+                    </li>
+                </endTriggers>
+                <roleBehaviors>
+                    <li>
+                        <roleId>specialist</roleId>
+                        <dutyDef>SpeakOnCellFacingSpectators</dutyDef>
+                        <speakerInteraction>Speech_Conversion</speakerInteraction>
+                        <customPositions>
+                            <li Class="RitualPosition_Lectern">
+                                <maxDistanceToFocus>5</maxDistanceToFocus>
+                            </li>
+                            <li Class="RitualPosition_OnInteractionCell" />
+                        </customPositions>
+                    </li>
+                    <li>
+                        <roleId>rehabilitatee</roleId>
+                        <dutyDef>LayDownAwake</dutyDef>
+                    </li>
+                </roleBehaviors>
+            </li>
+        </stages>
+    </RitualBehaviorDef>
+
+    <ThingDef ParentName="IdeoBuildingConsumableBase">
+        <defName>MC_BlessingPool</defName>
+        <label>MC hormonized milk pool</label>
+        <description>A ritual pool built from milk-culture reagents for baptizing ex-human cattle (MilkCum ideology pack).</description>
+        <ideoBuildingNamerBase>MC_NamerBlessingPool</ideoBuildingNamerBase>
+        <graphicData>
+            <texPath>Things/Building/Misc/RitualSpot</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <drawSize>(3,3)</drawSize>
+            <drawRotated>false</drawRotated>
+        </graphicData>
+        <size>(3,3)</size>
+        <costList>
+            <MC_MilkLily>5</MC_MilkLily>
+            <MC_Lacton>5</MC_Lacton>
+            <EM_HumanMilk>10</EM_HumanMilk>
+        </costList>
+        <killedLeavings>
+            <MC_MilkLily>2</MC_MilkLily>
+            <MC_Lacton>2</MC_Lacton>
+            <EM_HumanMilk>4</EM_HumanMilk>
+        </killedLeavings>
+        <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+        <minifiedDef Inherit="False" />
+        <thingCategories Inherit="False" />
+        <statBases>
+            <MaxHitPoints>50</MaxHitPoints>
+            <WorkToBuild>10000</WorkToBuild>
+            <Mass>25</Mass>
+        </statBases>
+        <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+        <passability>PassThroughOnly</passability>
+        <hasInteractionCell>True</hasInteractionCell>
+        <interactionCellOffset>(0,0,-2)</interactionCellOffset>
+        <placeWorkers Inherit="False">
+            <li>PlaceWorker_RitualFocusNoArrow</li>
+            <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+        </placeWorkers>
+    </ThingDef>
+    <RulePackDef>
+        <defName>MC_NamerBlessingPool</defName>
+        <rulePack>
+            <rulesStrings>
+                <li>buildingName->pool</li>
+                <li>buildingName->puddle</li>
+                <li>buildingName->tub</li>
+                <li>buildingName->cowbath</li>
+            </rulesStrings>
+        </rulePack>
+    </RulePackDef>
+
+    <PreceptDef>
+        <defName>MC_Precept_CattleBlessing</defName>
+        <label>MC ex-human cattle blessing</label>
+        <description>Baptize an ex-human cattle in a ritual milk pool. On success, applies a blessing that greatly lowers hunger and caps how far MC cattle conditioning can rise again.</description>
+        <issue>Ritual</issue>
+        <impact>Medium</impact>
+        <preceptClass>Precept_Ritual</preceptClass>
+        <ritualPatternBase>MC_RitualPattern_CattleBlessing</ritualPatternBase>
+        <iconPath>UI/Icons/Rituals/SacrificialAnimal</iconPath>
+        <visible>true</visible>
+        <countsTowardsPreceptLimit>false</countsTowardsPreceptLimit>
+        <selectionWeight>1.0</selectionWeight>
+        <requiredMemes>
+            <li>MC_ExHumanCattle</li>
+        </requiredMemes>
+        <useRepeatPenalty>false</useRepeatPenalty>
+    </PreceptDef>
+
+    <RitualPatternDef>
+        <defName>MC_RitualPattern_CattleBlessing</defName>
+        <canStartAnytime>true</canStartAnytime>
+        <ritualObligationTargetFilter>MC_BlessingPoolTarget</ritualObligationTargetFilter>
+        <ritualTargetFilter>AltarOrRitualSpot</ritualTargetFilter>
+        <ritualBehavior>MC_RitualBehavior_CattleBlessing</ritualBehavior>
+        <alwaysStartAnytime>true</alwaysStartAnytime>
+        <nameMaker>MC_Namer_CattleBlessing</nameMaker>
+        <ritualOutcomeEffect>MC_RitualOutcome_CattleBlessing</ritualOutcomeEffect>
+    </RitualPatternDef>
+    <RulePackDef>
+        <defName>MC_Namer_CattleBlessing</defName>
+        <rulePack>
+            <rulesStrings>
+                <li>r_ritualName->[ritNoun] of [keyDeity]</li>
+                <li>r_ritualName->[ritNoun] of [chosenTheme]</li>
+                <li>r_ritualName->[ritNoun] of [memeConcept]</li>
+                <li>r_ritualName->[memeAdjective] [ritNoun]</li>
+                <li>ritNoun->baptism</li>
+                <li>ritNoun->blessing</li>
+                <li>ritNoun->granting</li>
+                <li>ritNoun->vow</li>
+                <li>ritNoun->ascension</li>
+            </rulesStrings>
+        </rulePack>
+    </RulePackDef>
+
+    <RitualObligationTargetFilterDef>
+        <defName>MC_BlessingPoolTarget</defName>
+        <workerClass>RitualObligationTargetWorker_ConsumableBuilding</workerClass>
+        <thingDefs>
+            <li>MC_BlessingPool</li>
+        </thingDefs>
+    </RitualObligationTargetFilterDef>
+
+    <RitualOutcomeEffectDef>
+        <defName>MC_RitualOutcome_CattleBlessing</defName>
+        <description>The cattle specialist blesses an ex-human cattle. The pool is consumed.</description>
+        <workerClass>MilkCum.CattleConditioning.Ideo.RitualOutcomeEffectWorker_MC_CattleBlessing</workerClass>
+        <extraPredictedOutcomeDescriptions>
+            <li>The required number of spectators must attend for the ritual to apply.</li>
+        </extraPredictedOutcomeDescriptions>
+        <comps>
+            <li Class="RitualOutcomeComp_RoleChangeParticipants">
+                <label>required spectator count</label>
+            </li>
+        </comps>
+        <outcomeChances>
+            <li>
+                <label>Failed</label>
+                <chance>0.5</chance>
+                <description>The blessing was not attended by enough {IDEO_memberNamePlural}.</description>
+                <positivityIndex>-1</positivityIndex>
+            </li>
+            <li>
+                <label>Successful</label>
+                <chance>0.5</chance>
+                <description>The blessing ritual was completed.</description>
+                <positivityIndex>1</positivityIndex>
+            </li>
+        </outcomeChances>
+    </RitualOutcomeEffectDef>
+
+    <RitualBehaviorDef>
+        <defName>MC_RitualBehavior_CattleBlessing</defName>
+        <durationTicks>4500</durationTicks>
+        <spectatorsLabel>Spectators</spectatorsLabel>
+        <spectatorGerund>spectate</spectatorGerund>
+        <roles>
+            <li Class="MilkCum.CattleConditioning.Ideo.RitualRoleIdeo_MC_CattleSpecialist">
+                <label>specialist</label>
+                <missingDesc>a cattle specialist</missingDesc>
+                <id>specialist</id>
+                <maxCount>1</maxCount>
+                <required>True</required>
+                <countsAsParticipant>False</countsAsParticipant>
+                <mustBeAbleToReachTarget>True</mustBeAbleToReachTarget>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.RitualRoleIdeo_MC_Blessee">
+                <label>blessee</label>
+                <missingDesc>an ex-human cattle</missingDesc>
+                <id>blessee</id>
+                <maxCount>1</maxCount>
+                <required>True</required>
+                <countsAsParticipant>False</countsAsParticipant>
+                <mustBeAbleToReachTarget>True</mustBeAbleToReachTarget>
+            </li>
+        </roles>
+        <stages>
+            <li Class="RitualStage_InteractWithRole">
+                <defaultDuty>Spectate</defaultDuty>
+                <targetId>blessee</targetId>
+                <endTriggers>
+                    <li Class="StageEndTrigger_PawnDeliveredOrNotValid"/>
+                </endTriggers>
+                <failTriggers>
+                    <li Class="StageFailTrigger_TargetPawnUnreachable">
+                        <takerId>specialist</takerId>
+                        <takeeId>blessee</takeeId>
+                        <desc>Target is not reachable.</desc>
+                    </li>
+                    <li Class="StageFailTrigger_PawnAsleep">
+                        <desc>escort asleep</desc>
+                        <pawnId>specialist</pawnId>
+                    </li>
+                </failTriggers>
+                <roleBehaviors>
+                    <li>
+                        <roleId>specialist</roleId>
+                        <dutyDef>DeliverPawnToAltar</dutyDef>
+                    </li>
+                    <li>
+                        <roleId>blessee</roleId>
+                        <dutyDef>ArriveToCell</dutyDef>
+                        <customPositions>
+                            <li Class="RitualPosition_InFrontThingCenter"/>
+                        </customPositions>
+                    </li>
+                </roleBehaviors>
+            </li>
+            <li>
+                <defaultDuty>Spectate</defaultDuty>
+                <endTriggers>
+                    <li Class="StageEndTrigger_DurationPercentage">
+                        <percentage>1</percentage>
+                    </li>
+                </endTriggers>
+                <roleBehaviors>
+                    <li>
+                        <roleId>specialist</roleId>
+                        <dutyDef>SpeakOnCellFacingSpectators</dutyDef>
+                        <speakerInteraction>Speech_Conversion</speakerInteraction>
+                        <customPositions>
+                            <li Class="RitualPosition_Lectern">
+                                <maxDistanceToFocus>5</maxDistanceToFocus>
+                            </li>
+                            <li Class="RitualPosition_OnInteractionCell" />
+                        </customPositions>
+                    </li>
+                    <li>
+                        <roleId>blessee</roleId>
+                        <dutyDef>LayDownAwake</dutyDef>
+                    </li>
+                </roleBehaviors>
+            </li>
+        </stages>
+    </RitualBehaviorDef>
+
+    <IssueDef>
+        <defName>MC_Issue_ExHumanCattle</defName>
+        <label>MC ex-human cattle</label>
+        <iconPath>UI/Issues/DrugUse</iconPath>
+    </IssueDef>
+
+    <PreceptDef>
+        <defName>MC_ExHumanCattleExalted</defName>
+        <issue>MC_Issue_ExHumanCattle</issue>
+        <label>exalted lactation</label>
+        <description>Heavy lactation that feeds the community is pious; ex-human cattle who still work are especially valued.</description>
+        <impact>High</impact>
+        <displayOrderInIssue>20</displayOrderInIssue>
+        <comps>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_ExHumanCattle_Expectation</thought>
+            </li>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_IsLactator</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+
+    <ThoughtDef>
+        <defName>MC_ExHumanCattle_Expectation</defName>
+        <workerClass>MilkCum.CattleConditioning.Ideo.ThoughtWorker_MC_Precept_ExHumanCattle_Expectation</workerClass>
+        <doNotApplyToQuestLodgers>true</doNotApplyToQuestLodgers>
+        <stages>
+            <li>
+                <label>not enough lactators</label>
+                <description>We should rear more ex-human cattle and lactators for our herd.</description>
+                <baseMoodEffect>-15</baseMoodEffect>
+            </li>
+            <li>
+                <label>lactators fulfilled</label>
+                <description>We have enough lactators, but we need more ex-human cattle.</description>
+                <baseMoodEffect>5</baseMoodEffect>
+            </li>
+            <li>
+                <label>ex-human cattle fulfilled</label>
+                <description>Our lactators provide.</description>
+                <baseMoodEffect>10</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MC_IsLactator</defName>
+        <workerClass>MilkCum.CattleConditioning.Ideo.ThoughtWorker_MC_Precept_IsLactator</workerClass>
+        <doNotApplyToQuestLodgers>true</doNotApplyToQuestLodgers>
+        <stages>
+            <li>
+                <label>not a lactator</label>
+                <description>We need more lactators; I should step up.</description>
+                <baseMoodEffect>-5</baseMoodEffect>
+            </li>
+            <li>
+                <label>not a lactator</label>
+                <description>We have enough lactators; I need not lactate.</description>
+                <baseMoodEffect>0</baseMoodEffect>
+            </li>
+            <li>
+                <label>lactator</label>
+                <description>It is an honor to provide for my community.</description>
+                <baseMoodEffect>5</baseMoodEffect>
+            </li>
+            <li>
+                <label>ex-human cattle</label>
+                <description>It is an honor to provide while still able to work.</description>
+                <baseMoodEffect>8</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+
+    <PreceptDef ParentName="PreceptRoleMultiBase">
+        <defName>MC_IdeoRole_CattleSpecialist</defName>
+        <label>MC cattle specialist</label>
+        <description>A ritual role focused on cattle conditioning: blesses ex-human cattle and performs rehabilitation rites. Expect very low hunger while in this role.</description>
+        <iconPath>UI/Roles/Moralist</iconPath>
+        <nameMaker>MC_NamerRole_CattleSpecialist</nameMaker>
+        <roleRequirements>
+            <li Class="MilkCum.CattleConditioning.Ideo.RoleRequirement_MC_Cattle">
+                <labelKey>MC.RoleRequirement.MaxLactationPool</labelKey>
+            </li>
+        </roleRequirements>
+        <roleRequiredWorkTagAny>
+            <li>Caring</li>
+        </roleRequiredWorkTagAny>
+        <roleTags>
+            <li>MC_CattleSpecialist</li>
+        </roleTags>
+        <requiredMemes>
+            <li>MC_ExHumanCattle</li>
+        </requiredMemes>
+        <roleEffects>
+            <li Class="MilkCum.CattleConditioning.Ideo.RoleEffect_MC_CattleHungerRateFactor">
+                <factor>0.1</factor>
+            </li>
+            <li Class="RoleEffect_PawnStatFactor">
+                <statDef>MaxNutrition</statDef>
+                <modifier>2</modifier>
+            </li>
+        </roleEffects>
+        <displayOrderInImpact>2</displayOrderInImpact>
+    </PreceptDef>
+    <RulePackDef>
+        <defName>MC_NamerRole_CattleSpecialist</defName>
+        <include><li>NamerRoleSpecialistUtility</li></include>
+        <rulePack>
+            <rulesStrings>
+                <li>r_roleName->bodivine</li>
+                <li>r_roleName->cattleguide</li>
+                <li>r_roleName->milktap</li>
+                <li>firstPart->cow</li>
+                <li>firstPart->cattle</li>
+                <li>firstPart->bovine</li>
+                <li>firstPart->dairy</li>
+                <li>firstPart->lact</li>
+                <li>secondPart(p=4)->milker</li>
+                <li>secondPart(p=4)->giver</li>
+                <li>secondPart(p=4)->provider</li>
+            </rulesStrings>
+        </rulePack>
+    </RulePackDef>
+
+    <MemeDef>
+        <defName>MC_ExHumanCattle</defName>
+        <label>MC ex-human cattle</label>
+        <description>Members who lactate as human cattle are central to our culture; we rehabilitate and bless them through ritual.\n\n(At moderate expectations or higher, colonists with the exalted precept demand enough ex-human cattle and lactators relative to ideo members.)</description>
+        <iconPath>UI/Memes/AnimalPersonhood</iconPath>
+        <groupDef>Misc</groupDef>
+        <impact>3</impact>
+        <renderOrder>1500</renderOrder>
+        <requireOne>
+            <li>
+                <li>MC_Milking_Desired</li>
+                <li>MC_Milking_DontCare</li>
+                <li>MC_Milking_Classic</li>
+            </li>
+            <li>
+                <li>MC_ExHumanCattleExalted</li>
+            </li>
+            <li>
+                <li>MC_LactatingNotChildbearer</li>
+                <li>MC_LactatingChildbearer</li>
+                <li>MC_LactatingAnyone</li>
+            </li>
+        </requireOne>
+        <consumableBuildings>
+            <li>MC_BlessingPool</li>
+        </consumableBuildings>
+        <requiredRituals>
+            <li>
+                <precept>MC_Precept_CattleBlessing</precept>
+                <pattern>MC_RitualPattern_CattleBlessing</pattern>
+                <building>MC_BlessingPool</building>
+            </li>
+        </requiredRituals>
+        <generalRules>
+            <rulesStrings>
+                <li>memeAdjective->cattle</li>
+                <li>memeAdjective->bovine</li>
+                <li>memeAdjective->milky</li>
+                <li>memeAdjective->lactose</li>
+                <li>memeCreed->ranch</li>
+                <li>memeCreed->herd</li>
+                <li>memeCreed->farm</li>
+                <li>memeCreed->barn</li>
+                <li>memeConcept->cow</li>
+                <li>memeConcept->milk</li>
+                <li>memeConcept->dairy</li>
+                <li>memeLeaderNoun->farmer</li>
+                <li>memeLeaderNoun->rancher</li>
+                <li>memeLeaderAdjective->cow</li>
+                <li>memeMoralist->milker</li>
+                <li>memeMoralist->herder</li>
+                <li>memeMoralist->shepherd</li>
+            </rulesStrings>
+        </generalRules>
+        <descriptionMaker>
+            <rules>
+                <rulesStrings>
+                    <li>creation(tag=meme_MC_ExHumanCattle)        ->[deity0_name] created cows on the [place_summary] [place_name] as examples for humans.</li>
+                    <li>episode(uses=1,tag=meme_MC_ExHumanCattle)  ->[deity0_name] brought the cows and the humans of the [place_summary] [place_name] together in a great conference.</li>
+                    <li>intro(tag=meme_MC_ExHumanCattle)           ->[deity0_name] blessed the [place_summary] [place_name] with cows, and taught the people there to live as cows.</li>
+                    <li>conflict(tag=meme_MC_ExHumanCattle)        ->A misguided [foeLeader] refused to accept [deity0_name]'s teachings. [foeLeader]'s [foeSoldiers] hunted [memberNamePlural] with cruel [place_personalWeapon]s.</li>
+                    <li>founderJoin(tag=meme_MC_ExHumanCattle)     ->A [place_job] named [founderName] freed many cows that were enslaved by cruel masters, and took them to sanctuary in the [altarRoomLabel] of [deity0_name].</li>
+                    <li>victory(tag=meme_MC_ExHumanCattle)         ->[founderName] called to the [memberNamePlural] with [deity0_name]'s voice, and in a great flood of milk, washed the [foeLeader] and [foeLeader_possessive] [foeSoldiers] clean.</li>
+                    <li>setup(tag=meme_MC_ExHumanCattle)           ->[founderName] milked dairy cows for twenty years, studying the herd and connecting with them. [founder_pronoun] came to understand their true morality and founded our movement.</li>
+                    <li>story(uses=1,tag=meme_MC_ExHumanCattle)    ->[founderName] went to commune with cows in the fields, and connected with them as milk producers.</li>
+                    <li>lessonIntro(tag=meme_MC_ExHumanCattle)         ->In my daily visitations with the cows I learned to truly listen to them. Over and over, in their own way, they repeated their message to me:</li>
+                    <li>lesson(tag=meme_MC_ExHumanCattle)              ->the cows are our guides in this world, and it's wrong to ignore their teachings</li>
+                    <li>lessonReinforcement(tag=meme_MC_ExHumanCattle) ->I didn't believe it myself until a cow whispered it to me.</li>
+                    <li>archistBasis(tag=meme_MC_ExHumanCattle)    ->Since archotechs awoke, they have obviously made no moral distinction between humans and cows.</li>
+                    <li>archistFact(tag=meme_MC_ExHumanCattle)     ->Archotechs are on a higher plane of morality than ours. Their superiority is so great that humans are on the same plane of morality as cows.</li>
+                    <li>archistProphecy(tag=meme_MC_ExHumanCattle) ->[inTheEnd], archotechs will raise humans as equals only if humans learn from the cows.</li>
+                    <li>animistBasis(tag=meme_MC_ExHumanCattle)    ->The spirits of thought and consciousness live within animals, humans, and cows alike.</li>
+                    <li>animistFact(tag=meme_MC_ExHumanCattle)     ->The spirits of nature's animals are the same spirits residing within humans and cows.</li>
+                </rulesStrings>
+            </rules>
+        </descriptionMaker>
+        <symbolPacks>
+            <li>
+                <ideoName>Lactosism</ideoName>
+                <theme>lactose</theme>
+                <adjective>lactic</adjective>
+                <member>lactor</member>
+            </li>
+            <li>
+                <ideoName>Dairy</ideoName>
+                <theme>milking</theme>
+                <adjective>milky</adjective>
+                <member>milkie</member>
+            </li>
+            <li>
+                <ideoName>Bovinism</ideoName>
+                <theme>bovine</theme>
+                <adjective>bovid</adjective>
+                <member>bovid</member>
+            </li>
+        </symbolPacks>
+    </MemeDef>
+
+    <HediffDef>
+        <defName>MC_CattleBlessing</defName>
+        <label>MC cattle blessing</label>
+        <description>This person was blessed in a milk pool rite: very low hunger, and MC cattle conditioning is capped.</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <maxSeverity>1</maxSeverity>
+        <initialSeverity>1.0</initialSeverity>
+        <defaultLabelColor>(1, 0.95, 0.5)</defaultLabelColor>
+        <everCurableByItem>false</everCurableByItem>
+        <keepOnBodyPartRestoration>True</keepOnBodyPartRestoration>
+        <comps>
+            <li Class="MilkCum.CattleConditioning.HediffCompProperties_MC_LimitHediffStage">
+                <hediff>MC_CattleConditioning</hediff>
+                <maxStageIndex>2</maxStageIndex>
+            </li>
+        </comps>
+        <stages>
+            <li>
+                <hungerRateFactor>0.1</hungerRateFactor>
+                <statOffsets>
+                    <MarketValue>800</MarketValue>
+                </statOffsets>
+                <statFactors>
+                    <MaxNutrition>2</MaxNutrition>
+                </statFactors>
+            </li>
+        </stages>
+    </HediffDef>
+</Defs>

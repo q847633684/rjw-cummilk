@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <!-- 供乳方：哺乳完成时由 C# 记 HistoryEvent（见 McHumanMilkProvisionHistory）；戒律结构对齐 HC HumanProduceProvision。 -->
+
+    <HistoryEventDef>
+        <defName>MC_HistoryProvidedHumanMilkStrict</defName>
+        <label>provided human milk (direct nursing)</label>
+    </HistoryEventDef>
+    <HistoryEventDef>
+        <defName>MC_HistoryProvidedHumanMilk</defName>
+        <label>provided human milk (nursing)</label>
+    </HistoryEventDef>
+
+    <IssueDef>
+        <defName>MC_Issue_HumanMilkProvision</defName>
+        <label>MC providing human milk</label>
+        <iconPath>UI/Issues/DrugUse</iconPath>
+    </IssueDef>
+
+    <ThoughtDef>
+        <defName>MC_ProvidedHumanMilkSocial_Respected</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>7</durationDays>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stackLimit>3</stackLimit>
+        <stages>
+            <li>
+                <label>nursed from me</label>
+                <baseOpinionOffset>7</baseOpinionOffset>
+            </li>
+        </stages>
+    </ThoughtDef>
+
+    <ThoughtDef>
+        <defName>MC_NotMilked_Respected</defName>
+        <workerClass>MilkCum.CattleConditioning.Ideo.ThoughtWorker_MC_NotMilkedSociallyAcceptable</workerClass>
+        <stages>
+            <li>
+                <label>not getting milked</label>
+                <description>I haven't been milked while I'm supposed to be providing milk to my community. This is disgraceful.</description>
+                <baseMoodEffect>-10</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+
+    <ThoughtDef>
+        <defName>MC_ProvidedHumanMilk_Hated</defName>
+        <durationDays>3</durationDays>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stackLimit>1</stackLimit>
+        <nullifyingTraits>
+            <li>Masochist</li>
+            <li>Kind</li>
+        </nullifyingTraits>
+        <stages>
+            <li>
+                <label>let someone nurse</label>
+                <description>That crossed a line I did not want crossed.</description>
+                <baseMoodEffect>-7</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MC_ProvidedHumanMilkSocial_Hated</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>7</durationDays>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stackLimit>3</stackLimit>
+        <nullifyingTraits>
+            <li>Masochist</li>
+            <li>Kind</li>
+        </nullifyingTraits>
+        <stages>
+            <li>
+                <label>nursed from me</label>
+                <baseOpinionOffset>-5</baseOpinionOffset>
+            </li>
+        </stages>
+    </ThoughtDef>
+
+    <PreceptDef>
+        <defName>MC_HumanMilkProvision_RespectedStrict</defName>
+        <issue>MC_Issue_HumanMilkProvision</issue>
+        <label>respected (direct nursing only)</label>
+        <description>Letting someone nurse human milk directly from you is a sacred act of care.</description>
+        <impact>High</impact>
+        <displayOrderInIssue>40</displayOrderInIssue>
+        <comps>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_MemorySocialThought">
+                <eventDef>MC_HistoryProvidedHumanMilkStrict</eventDef>
+                <thought>MC_ProvidedHumanMilkSocial_Respected</thought>
+            </li>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_NotMilked_Respected</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+    <PreceptDef>
+        <defName>MC_HumanMilkProvision_Respected</defName>
+        <issue>MC_Issue_HumanMilkProvision</issue>
+        <label>respected</label>
+        <description>Sharing human milk by nursing is a generous act toward those who need it.</description>
+        <impact>Medium</impact>
+        <displayOrderInIssue>30</displayOrderInIssue>
+        <comps>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_MemorySocialThought">
+                <eventDef>MC_HistoryProvidedHumanMilk</eventDef>
+                <thought>MC_ProvidedHumanMilkSocial_Respected</thought>
+            </li>
+            <li Class="PreceptComp_SituationalThought">
+                <thought>MC_NotMilked_Respected</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+    <PreceptDef>
+        <defName>MC_HumanMilkProvision_Hated</defName>
+        <issue>MC_Issue_HumanMilkProvision</issue>
+        <label>abhorrent</label>
+        <description>Letting others nurse human milk from you violates bodily autonomy.</description>
+        <impact>Medium</impact>
+        <displayOrderInIssue>20</displayOrderInIssue>
+        <exclusionTags>
+            <li>MC_FriendlyNursingProvision</li>
+        </exclusionTags>
+        <conflictingMemes>
+            <li>MC_ExHumanCattle</li>
+        </conflictingMemes>
+        <comps>
+            <li Class="PreceptComp_SelfTookMemoryThought">
+                <eventDef>MC_HistoryProvidedHumanMilk</eventDef>
+                <thought>MC_ProvidedHumanMilk_Hated</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_MemorySocialThought">
+                <eventDef>MC_HistoryProvidedHumanMilk</eventDef>
+                <thought>MC_ProvidedHumanMilkSocial_Hated</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+    <PreceptDef>
+        <defName>MC_HumanMilkProvision_HatedStrict</defName>
+        <issue>MC_Issue_HumanMilkProvision</issue>
+        <label>abhorrent (direct nursing only)</label>
+        <description>Direct nursing is especially violating; other sharing may be tolerable.</description>
+        <impact>Low</impact>
+        <displayOrderInIssue>10</displayOrderInIssue>
+        <exclusionTags>
+            <li>MC_FriendlyNursingProvision</li>
+        </exclusionTags>
+        <conflictingMemes>
+            <li>MC_ExHumanCattle</li>
+        </conflictingMemes>
+        <comps>
+            <li Class="PreceptComp_SelfTookMemoryThought">
+                <eventDef>MC_HistoryProvidedHumanMilkStrict</eventDef>
+                <thought>MC_ProvidedHumanMilk_Hated</thought>
+            </li>
+            <li Class="MilkCum.CattleConditioning.Ideo.PreceptComp_MC_MemorySocialThought">
+                <eventDef>MC_HistoryProvidedHumanMilkStrict</eventDef>
+                <thought>MC_ProvidedHumanMilkSocial_Hated</thought>
+            </li>
+        </comps>
+    </PreceptDef>
+</Defs>

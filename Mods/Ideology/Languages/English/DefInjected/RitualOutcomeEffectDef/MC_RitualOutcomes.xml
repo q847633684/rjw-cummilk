@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <MC_RitualOutcome_Rehabilitation.description>The cattle specialist will lower the recipient's cattle conditioning severity.</MC_RitualOutcome_Rehabilitation.description>
+    <MC_RitualOutcome_Rehabilitation.extraPredictedOutcomeDescriptions.0>The required number of spectators must attend for the ritual to apply.</MC_RitualOutcome_Rehabilitation.extraPredictedOutcomeDescriptions.0>
+    <MC_RitualOutcome_Rehabilitation.comps.0.label>required spectator count</MC_RitualOutcome_Rehabilitation.comps.0.label>
+    <MC_RitualOutcome_Rehabilitation.outcomeChances.0.label>failed</MC_RitualOutcome_Rehabilitation.outcomeChances.0.label>
+    <MC_RitualOutcome_Rehabilitation.outcomeChances.0.description>Not enough ideo members attended; the rehabilitation had no effect.</MC_RitualOutcome_Rehabilitation.outcomeChances.0.description>
+    <MC_RitualOutcome_Rehabilitation.outcomeChances.1.label>successful</MC_RitualOutcome_Rehabilitation.outcomeChances.1.label>
+    <MC_RitualOutcome_Rehabilitation.outcomeChances.1.description>The rehabilitation ritual was completed.</MC_RitualOutcome_Rehabilitation.outcomeChances.1.description>
+
+    <MC_RitualOutcome_CattleBlessing.description>The cattle specialist blesses the recipient in the milk pool, consuming the pool.</MC_RitualOutcome_CattleBlessing.description>
+    <MC_RitualOutcome_CattleBlessing.extraPredictedOutcomeDescriptions.0>The required number of spectators must attend for the ritual to apply.</MC_RitualOutcome_CattleBlessing.extraPredictedOutcomeDescriptions.0>
+    <MC_RitualOutcome_CattleBlessing.comps.0.label>required spectator count</MC_RitualOutcome_CattleBlessing.comps.0.label>
+    <MC_RitualOutcome_CattleBlessing.outcomeChances.0.label>failed</MC_RitualOutcome_CattleBlessing.outcomeChances.0.label>
+    <MC_RitualOutcome_CattleBlessing.outcomeChances.0.description>Not enough ideo members attended; the blessing had no effect.</MC_RitualOutcome_CattleBlessing.outcomeChances.0.description>
+    <MC_RitualOutcome_CattleBlessing.outcomeChances.1.label>successful</MC_RitualOutcome_CattleBlessing.outcomeChances.1.label>
+    <MC_RitualOutcome_CattleBlessing.outcomeChances.1.description>The blessing ritual was completed.</MC_RitualOutcome_CattleBlessing.outcomeChances.1.description>
+</LanguageData>

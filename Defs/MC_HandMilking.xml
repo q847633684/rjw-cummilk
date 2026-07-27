@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <!-- 畜化总闸开启时：人类手挤走 MC 乳池 + 社交记录，不经 HC / RJW 旧 Charge 链。 -->
+    <JobDef>
+        <defName>MC_HandMilkHuman</defName>
+        <driverClass>MilkCum.CattleConditioning.Jobs.JobDriver_MC_HandMilkHuman</driverClass>
+        <reportString>hand-milking TargetA.</reportString>
+        <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+    </JobDef>
+
+    <InteractionDef>
+        <defName>MC_Interaction_HandMilked</defName>
+        <label>hand-milked</label>
+        <workerClass>InteractionWorker</workerClass>
+        <ignoreTimeSinceLastInteraction>true</ignoreTimeSinceLastInteraction>
+        <symbol>Things/Mote/SpeechSymbols/DeepTalk</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry->[RECIPIENT_nameDef] hand-milked [INITIATOR_nameDef].</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+
+    <HistoryEventDef>
+        <defName>MC_HandMilkedHistory</defName>
+        <label>hand-milked (pool)</label>
+    </HistoryEventDef>
+
+    <!-- 无 Ideo 兜底：阶段对齐 MC_CattleConditioning（7 档），低阶段偏负面、高阶段转正面。 -->
+    <ThoughtDef>
+        <defName>MC_HandMilkedMemory</defName>
+        <thoughtClass>Thought_Memory</thoughtClass>
+        <durationDays>1.5</durationDays>
+        <stackLimit>5</stackLimit>
+        <stages>
+            <li>
+                <label>was hand-milked</label>
+                <description>I was milked by hand. It's… a lot to process.</description>
+                <baseMoodEffect>-2</baseMoodEffect>
+            </li>
+            <li>
+                <label>was hand-milked</label>
+                <description>I was milked by hand. Still awkward, but less sharp than before.</description>
+                <baseMoodEffect>-1</baseMoodEffect>
+            </li>
+            <li>
+                <label>hand-milked (aware)</label>
+                <description>Hand-milking feels familiar now. Embarrassing, but manageable.</description>
+                <baseMoodEffect>0</baseMoodEffect>
+            </li>
+            <li>
+                <label>hand-milked (accepting)</label>
+                <description>I was milked by hand. It felt a little nice.</description>
+                <baseMoodEffect>2</baseMoodEffect>
+            </li>
+            <li>
+                <label>hand-milked (needy)</label>
+                <description>I enjoy getting milked by hand. Relief settles in quickly.</description>
+                <baseMoodEffect>5</baseMoodEffect>
+            </li>
+            <li>
+                <label>hand-milked (craving)</label>
+                <description>Hand-milking soothed me deeply. I want that again soon.</description>
+                <baseMoodEffect>8</baseMoodEffect>
+            </li>
+            <li>
+                <label>hand-milked (cattle minded)</label>
+                <description>Being milked by hand feels right. Calm fills me afterward.</description>
+                <baseMoodEffect>10</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+
+    <!-- 机挤（Building_Milking）结束后社交/历史，对齐 HC DoPostMachinemilking；戒律仍走 HistoryEvent。 -->
+    <InteractionDef>
+        <defName>MC_Interaction_MachineMilked</defName>
+        <label>machine-milked</label>
+        <workerClass>InteractionWorker</workerClass>
+        <ignoreTimeSinceLastInteraction>true</ignoreTimeSinceLastInteraction>
+        <symbol>Things/Mote/SpeechSymbols/DeepTalk</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry->[RECIPIENT_nameDef] machine-milked [INITIATOR_nameDef].</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+
+    <HistoryEventDef>
+        <defName>MC_MachineMilkedHistory</defName>
+        <label>machine-milked (pool)</label>
+    </HistoryEventDef>
+
+    <ThoughtDef>
+        <defName>MC_MachineMilkedMemory</defName>
+        <thoughtClass>Thought_Memory</thoughtClass>
+        <durationDays>1.2</durationDays>
+        <stackLimit>5</stackLimit>
+        <stages>
+            <li>
+                <label>was machine-milked</label>
+                <description>I was hooked to a milker. I feel oddly exposed.</description>
+                <baseMoodEffect>-3</baseMoodEffect>
+            </li>
+            <li>
+                <label>was machine-milked</label>
+                <description>Machine milking still feels undignified, but less shocking.</description>
+                <baseMoodEffect>-2</baseMoodEffect>
+            </li>
+            <li>
+                <label>machine-milked (aware)</label>
+                <description>Being milked by a machine is embarrassing, yet familiar.</description>
+                <baseMoodEffect>-1</baseMoodEffect>
+            </li>
+            <li>
+                <label>machine-milked (accepting)</label>
+                <description>I was milked by a machine. It felt a little nice.</description>
+                <baseMoodEffect>2</baseMoodEffect>
+            </li>
+            <li>
+                <label>machine-milked (needy)</label>
+                <description>I enjoy machine milking more than I expected.</description>
+                <baseMoodEffect>4</baseMoodEffect>
+            </li>
+            <li>
+                <label>machine-milked (craving)</label>
+                <description>The milker emptied me thoroughly. I want that relief again.</description>
+                <baseMoodEffect>6</baseMoodEffect>
+            </li>
+            <li>
+                <label>machine-milked (cattle minded)</label>
+                <description>Hooked up and emptied. This feels like where I belong.</description>
+                <baseMoodEffect>8</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+</Defs>

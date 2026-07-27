@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <MC_HumanCattleCaptivesPrisonersBothGenders.label>all prisoners required</MC_HumanCattleCaptivesPrisonersBothGenders.label>
+    <MC_HumanCattleCaptivesPrisonersMaleOnly.label>male prisoners required</MC_HumanCattleCaptivesPrisonersMaleOnly.label>
+    <MC_HumanCattleCaptivesPrisonersFemaleOnly.label>female prisoners required</MC_HumanCattleCaptivesPrisonersFemaleOnly.label>
+    <MC_HumanCattleCaptivesSlavesBothGenders.label>all slaves required</MC_HumanCattleCaptivesSlavesBothGenders.label>
+    <MC_HumanCattleCaptivesSlavesMaleOnly.label>male slaves required</MC_HumanCattleCaptivesSlavesMaleOnly.label>
+    <MC_HumanCattleCaptivesSlavesFemaleOnly.label>female slaves required</MC_HumanCattleCaptivesSlavesFemaleOnly.label>
+    <MC_HumanCattleCaptivesPrisonersAndSlavesBothGenders.label>all prisoners and slaves required</MC_HumanCattleCaptivesPrisonersAndSlavesBothGenders.label>
+    <MC_HumanCattleCaptivesPrisonersAndSlavesMaleOnly.label>male prisoners and slaves required</MC_HumanCattleCaptivesPrisonersAndSlavesMaleOnly.label>
+    <MC_HumanCattleCaptivesPrisonersAndSlavesFemaleOnly.label>female prisoners and slaves required</MC_HumanCattleCaptivesPrisonersAndSlavesFemaleOnly.label>
+    <MC_Precept_CattlePlacation.label>human cattle placation</MC_Precept_CattlePlacation.label>
+</LanguageData>

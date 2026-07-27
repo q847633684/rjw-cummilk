@@ -4,7 +4,7 @@
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/ThingDef[defName="BiosculpterPod"]/comps</xpath>
     <value>
-      <li Class="Cumpilation.Fluids.CompProperties_BiosculpterPod_FluidIncreaseCycle">
+      <li Class="MilkCum.Fluids.Cum.Fluids.CompProperties_BiosculpterPod_FluidIncreaseCycle">
         <key>fluidincrease</key>
         <increaseFactor>1.3</increaseFactor>
         <label>fluid increase</label>
@@ -15,13 +15,40 @@
         <durationDays>2.25</durationDays>
         <operatingColor>(1.000,0.918,0.000)</operatingColor>
       </li>
-      <li Class="Cumpilation.Fluids.CompProperties_BiosculpterPod_ResetFluidAmountCycle">
+      <li Class="MilkCum.Fluids.Cum.Fluids.CompProperties_BiosculpterPod_ResetFluidAmountCycle">
         <key>fluidreset</key>
         <label>fluid reset</label>
         <description>Resets the fluid-type and output to un-modified amount.</description>
         <iconPath>UI/Gizmos/BiosculpterCyclePleasure</iconPath>
         <durationDays>1.2</durationDays>
         <operatingColor>(1.000,0.918,0.000)</operatingColor>
+      </li>
+      <!-- HC style recovery loops for optional cattle-conditioning workflow. -->
+      <li Class="MilkCum.Fluids.Cum.Fluids.CompProperties_BiosculpterPod_ReduceSeverityCycle">
+        <key>decattle</key>
+        <label>de-cattle</label>
+        <description>Stabilize cattle conditioning by reducing adaptation severity to a recoverable threshold.</description>
+        <iconPath>UI/Gizmos/BiosculpterCycleDeCattle</iconPath>
+        <durationDays>3</durationDays>
+        <operatingColor>(0.554,0.887,1.000)</operatingColor>
+        <extraRequiredIngredients>
+          <MedicineUltratech>1</MedicineUltratech>
+        </extraRequiredIngredients>
+        <hediffDef>MC_CattleConditioning</hediffDef>
+        <reduceTo>0.3</reduceTo>
+      </li>
+      <li Class="MilkCum.Fluids.Cum.Fluids.CompProperties_BiosculpterPod_ReduceSeverityCycle">
+        <key>delactate</key>
+        <label>de-lactate</label>
+        <description>Stabilize lactation by reducing Lactating severity to a recoverable threshold.</description>
+        <iconPath>UI/Gizmos/BiosculpterCycleDeLactate</iconPath>
+        <durationDays>3</durationDays>
+        <operatingColor>(0.554,0.887,1.000)</operatingColor>
+        <extraRequiredIngredients>
+          <MC_MilkLily>10</MC_MilkLily>
+        </extraRequiredIngredients>
+        <hediffDef>Lactating</hediffDef>
+        <reduceTo>0.3</reduceTo>
       </li>
     </value>
   </Operation>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <!-- UI keys added/restored for settings tabs, data tables, nectar, permissions. -->
+    <EM.SettingsAdvancedMode>显示专业设置</EM.SettingsAdvancedMode>
+    <EM.SettingsAdvancedModeDesc>简易：仅泌乳（哺乳+核心倍率）、权限、联动。专业额外显示精液、妹汁、数据，以及泌乳专家页。</EM.SettingsAdvancedModeDesc>
+    <EM.SubTab.RaceMilkMapping>种族可挤奶与奶型</EM.SubTab.RaceMilkMapping>
+    <EM.SubTab.GeneMilkTypes>基因奶类型</EM.SubTab.GeneMilkTypes>
+    <EM.SubTab.HealthRisk>健康与风险</EM.SubTab.HealthRisk>
+    <EM.SearchFilter>搜索</EM.SearchFilter>
+    <EM.FilterOnlyOverrides>仅已覆盖</EM.FilterOnlyOverrides>
+    <EM.RaceOverridesFilterHint>筛选「{0}」— 请在下方逗号列表中编辑；此处仅提示。</EM.RaceOverridesFilterHint>
+    <EM.ResetPageDefaults>恢复本页默认</EM.ResetPageDefaults>
+    <EM.GeneMissingDef>缺失 Def：{0}</EM.GeneMissingDef>
+    <EM.NutritionNavHint>请打开 {0} → {1} 编辑：机械营养→能量、泌乳额外饥饿、回缩吸收。</EM.NutritionNavHint>
+    <EM.LabelValue>{0}：{1}</EM.LabelValue>
+    <EM.DaysShort>{0} 天</EM.DaysShort>
+    <EM.LactationLevelCapOff>关闭</EM.LactationLevelCapOff>
+    <EM.DeflateInto>排空到 {0}</EM.DeflateInto>
+    <EM.DeflateIntoNotInflated>未充盈</EM.DeflateIntoNotInflated>
+    <EM.GatherCountLifetime>已收集 {0}</EM.GatherCountLifetime>
+    <EM.InflammationDoesNotGateStimulusHint>炎症本身不单独切断刺激；主要影响风险与不适。</EM.InflammationDoesNotGateStimulusHint>
+    <EM.ColostrumDurationDays>初乳窗口（天）：{0}</EM.ColostrumDurationDays>
+    <EM.ColostrumQualityBonus>初乳品质加成：{0}</EM.ColostrumQualityBonus>
+    <EM.UISection.Colostrum>初乳窗口</EM.UISection.Colostrum>
+    <EM.UISection.ColostrumDesc>泌乳早期瓶品质加成（生理拟真）。</EM.UISection.ColostrumDesc>
+    <EM.StimulusLetdownSection>刺激与放乳</EM.StimulusLetdownSection>
+    <EM.StimulusLetdownSectionDesc>挤奶/哺乳刺激如何推动放乳与短时产量。</EM.StimulusLetdownSectionDesc>
+    <EM.Realism.BabyStimulusMult>婴儿吸吮刺激 ×{0}</EM.Realism.BabyStimulusMult>
+    <EM.Realism.HandStimulusMult>手挤刺激 ×{0}</EM.Realism.HandStimulusMult>
+    <EM.Realism.MachineStimulusMult>机挤刺激 ×{0}</EM.Realism.MachineStimulusMult>
+    <EM.RestrictionsRestoreDefaults>恢复默认规则</EM.RestrictionsRestoreDefaults>
+    <EM.UISection.RjwSexSuckling>性交吸吮</EM.UISection.RjwSexSuckling>
+    <EM.UISection.RjwSexSucklingDesc>可选：性交中按间隔从乳池抽奶（受权限约束）。</EM.UISection.RjwSexSucklingDesc>
+    <EM.RjwSexSucklingEnabled>启用性交吸吮</EM.RjwSexSucklingEnabled>
+    <EM.RjwSexSucklingEnabledDesc>性交中按规则从产主乳池间歇抽奶。</EM.RjwSexSucklingEnabledDesc>
+    <EM.RjwSexSucklingRequirePermission>需要哺乳权限</EM.RjwSexSucklingRequirePermission>
+    <EM.RjwSexSucklingRequirePermissionDesc>对方必须被允许吸/哺乳本产主。</EM.RjwSexSucklingRequirePermissionDesc>
+    <EM.RjwSexSucklingOnlyBreastRelated>仅乳房相关性行为</EM.RjwSexSucklingOnlyBreastRelated>
+    <EM.RjwSexSucklingOnlyBreastRelatedDesc>仅当性行为涉及乳房时生效。</EM.RjwSexSucklingOnlyBreastRelatedDesc>
+    <EM.RjwSexSucklingOnOrgasmBonus>高潮吸吮加成</EM.RjwSexSucklingOnOrgasmBonus>
+    <EM.RjwSexSucklingOnOrgasmBonusDesc>高潮时额外抽取倍率。</EM.RjwSexSucklingOnOrgasmBonusDesc>
+    <EM.RjwSexSucklingIntervalTicks>吸吮间隔（tick）：{0}</EM.RjwSexSucklingIntervalTicks>
+    <EM.RjwSexSucklingIntervalTicksDesc>两次性交吸吮脉冲之间的 tick。</EM.RjwSexSucklingIntervalTicksDesc>
+    <EM.RjwSexSucklingAmountScale>吸吮量倍率：{0}</EM.RjwSexSucklingAmountScale>
+    <EM.RjwSexSucklingAmountScaleDesc>相对一次普通哺乳脉冲的比例。</EM.RjwSexSucklingAmountScaleDesc>
+    <EM.RjwSexSucklingOrgasmScale>高潮吸吮倍率：{0}</EM.RjwSexSucklingOrgasmScale>
+    <EM.RjwSexSucklingOrgasmScaleDesc>开启高潮加成时的乘数。</EM.RjwSexSucklingOrgasmScaleDesc>
+    <EM.MilkableBulkAllowVisible>允许可见 ({0})</EM.MilkableBulkAllowVisible>
+    <EM.MilkableBulkForbidVisible>禁止可见 ({0})</EM.MilkableBulkForbidVisible>
+    <EM.MilkableBulkResetVisible>重置可见 ({0})</EM.MilkableBulkResetVisible>
+    <EM.MilkableBulkTip>批量操作只作用于当前搜索/「仅已覆盖」筛出的行，不会改整张种族表。</EM.MilkableBulkTip>
+    <EM.MilkableBulkNoneVisible>当前没有可改的可见行。</EM.MilkableBulkNoneVisible>
+    <EM.Nectar.SectionTitle>妹汁（兴奋薄层）</EM.Nectar.SectionTitle>
+    <EM.Nectar.SectionDesc>用湿润度（0–1）记录性交与兴奋，缩放 GirlCum 产液/污物与心情。不是乳汁式蓄水池。</EM.Nectar.SectionDesc>
+    <EM.Nectar.Enabled>启用妹汁薄层</EM.Nectar.Enabled>
+    <EM.Nectar.ArousalDriven>兴奋驱动基线（Need_Sex 饥渴/沮丧）</EM.Nectar.ArousalDriven>
+    <EM.Nectar.EnableFluidScaling>按湿润缩放 GirlCum 产液/摄取</EM.Nectar.EnableFluidScaling>
+    <EM.Nectar.EnableFilthScaling>按湿润缩放 GirlCum 污物</EM.Nectar.EnableFilthScaling>
+    <EM.Nectar.DecayPerDay>每日湿润衰减：{0}</EM.Nectar.DecayPerDay>
+    <EM.Nectar.SexRisePerTick>每次性交 tick 湿润上升：{0}</EM.Nectar.SexRisePerTick>
+    <EM.Nectar.OrgasmBurst>高潮湿润爆发：{0}</EM.Nectar.OrgasmBurst>
+    <EM.Nectar.ArousalRisePerDay>兴奋每日上升：{0}</EM.Nectar.ArousalRisePerDay>
+    <EM.Nectar.ArousalCap>兴奋湿润上限：{0}</EM.Nectar.ArousalCap>
+    <EM.Nectar.DryFluidMult>干燥时产液倍率：{0}</EM.Nectar.DryFluidMult>
+    <EM.Nectar.WetFluidMult>湿润时产液倍率：{0}</EM.Nectar.WetFluidMult>
+    <EM.Nectar.EnableThoughts>性交干湿心情</EM.Nectar.EnableThoughts>
+    <EM.Nectar.DryThoughtThreshold>干燥心情阈值：{0}</EM.Nectar.DryThoughtThreshold>
+    <EM.Nectar.WetThoughtThreshold>湿润心情阈值：{0}</EM.Nectar.WetThoughtThreshold>
+    <EM.Nectar.EnableSeepage>启用渗漏</EM.Nectar.EnableSeepage>
+    <EM.Nectar.SeepMinWetness>渗漏最低湿润：{0}</EM.Nectar.SeepMinWetness>
+    <EM.Nectar.SeepChance>渗漏概率：{0}</EM.Nectar.SeepChance>
+    <EM.Nectar.SeepWetnessCost>渗漏湿润消耗：{0}</EM.Nectar.SeepWetnessCost>
+    <EM.Nectar.SeepCheckTicks>渗漏检查间隔（tick）：{0}</EM.Nectar.SeepCheckTicks>
+    <EM.Nectar.EnableBuffer>启用小缓冲</EM.Nectar.EnableBuffer>
+    <EM.Nectar.BufferCap>缓冲容量：{0}</EM.Nectar.BufferCap>
+    <EM.Nectar.BufferMl>缓冲（ml）：{0}</EM.Nectar.BufferMl>
+    <EM.Nectar.BufferSexRisePerTick>性交 tick 缓冲上升：{0}</EM.Nectar.BufferSexRisePerTick>
+    <EM.Nectar.BufferOrgasmFraction>高潮转入缓冲比例：{0}</EM.Nectar.BufferOrgasmFraction>
+    <EM.Nectar.BufferTip>可选临时缓冲，用于收集；不是乳池。</EM.Nectar.BufferTip>
+    <EM.Nectar.EnableGathering>启用缓冲收集</EM.Nectar.EnableGathering>
+    <EM.Nectar.EnableCycleBaseline>月经周期基线</EM.Nectar.EnableCycleBaseline>
+    <EM.Nectar.CycleBaselineMult>周期基线倍率：{0}</EM.Nectar.CycleBaselineMult>
+    <EM.Nectar.CycleFloorTip>有月经 mod 时，周期可抬高湿润下限。</EM.Nectar.CycleFloorTip>
+    <EM.Nectar.EnableDebugLogging>妹汁调试日志（DevMode）</EM.Nectar.EnableDebugLogging>
+    <EM.Nectar.P1SectionTitle>核心湿润</EM.Nectar.P1SectionTitle>
+    <EM.Nectar.P2SectionTitle>缓冲 / 渗漏 / 周期</EM.Nectar.P2SectionTitle>
+    <EM.Nectar.Wetness01>湿润度：{0}</EM.Nectar.Wetness01>
+    <EM.Nectar.WetnessTip>当前妹汁湿润度（0–1）。</EM.Nectar.WetnessTip>
+
+    <EM.RestrictionsEmergencyNursing>紧急代哺（他婴）</EM.RestrictionsEmergencyNursing>
+    <EM.RestrictionsAllowAdultNonRelativeSuckle>允许成年非亲属吸奶</EM.RestrictionsAllowAdultNonRelativeSuckle>
+    <EM.RestrictionsOneClickColonistMilk>一键：自由殖民者手挤/机挤/喝瓶</EM.RestrictionsOneClickColonistMilk>
+    <EM.RestrictionsFilter>筛选</EM.RestrictionsFilter>
+    <EM.FilterColonist>殖民者</EM.FilterColonist>
+    <EM.FilterPrisoner>囚犯</EM.FilterPrisoner>
+    <EM.FilterSlave>奴隶</EM.FilterSlave>
+    <EM.FilterAnimal>动物</EM.FilterAnimal>
+    <EM.FilterMechanoid>机械族</EM.FilterMechanoid>
+    <EM.RestrictionsColName>姓名</EM.RestrictionsColName>
+    <EM.RestrictionsColRelation>关系</EM.RestrictionsColRelation>
+    <EM.RestrictionsColSuckle>吸奶</EM.RestrictionsColSuckle>
+    <EM.RestrictionsColHandMilk>手挤奶</EM.RestrictionsColHandMilk>
+    <EM.RestrictionsColMachineMilk>机器挤奶</EM.RestrictionsColMachineMilk>
+    <EM.RestrictionsColMilkProduct>使用奶制品</EM.RestrictionsColMilkProduct>
+    <EM.RestrictionsColCumProduct>使用精液制品</EM.RestrictionsColCumProduct>
+    <EM.RestrictionsSelf>本人</EM.RestrictionsSelf>
+    <EM.RestrictionsSealCumHint>泄精/塞住请用角色自身控件（Gizmo/服装）。</EM.RestrictionsSealCumHint>
+    <EM.SubTab.BreastfeedNutrition>哺乳与营养</EM.SubTab.BreastfeedNutrition>
+    <EM.BreastfeedNutritionOnlyDesc>谁能用奶只在产主「指定」窗口设置。本页仅营养相关。</EM.BreastfeedNutritionOnlyDesc>
+    <EM.UISection.PrivacyAndMenu>隐私心情与催乳素菜单</EM.UISection.PrivacyAndMenu>
+    <EM.UISection.PrivacyAndMenuDesc>旁观心情；催乳素药品菜单对哪些身份显示。</EM.UISection.PrivacyAndMenuDesc>
+</LanguageData>

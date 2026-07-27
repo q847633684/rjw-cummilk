@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <MC_HistoryProvidedHumanMilk_Animal.label>provided human milk (animal nursed)</MC_HistoryProvidedHumanMilk_Animal.label>
+    <MC_HistoryConsumedHumanMilk_NonHumanNursing.label>consumed milk (nursed from non-human)</MC_HistoryConsumedHumanMilk_NonHumanNursing.label>
+    <MC_HistoryNursingComfortHuman.label>nursed for comfort (human)</MC_HistoryNursingComfortHuman.label>
+</LanguageData>

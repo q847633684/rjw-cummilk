@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <MC_ExHumanCattle_Expectation.stages.0.label>not enough lactators</MC_ExHumanCattle_Expectation.stages.0.label>
+    <MC_ExHumanCattle_Expectation.stages.0.description>We should rear more ex-human cattle and lactators for our herd.</MC_ExHumanCattle_Expectation.stages.0.description>
+    <MC_ExHumanCattle_Expectation.stages.1.label>lactators fulfilled</MC_ExHumanCattle_Expectation.stages.1.label>
+    <MC_ExHumanCattle_Expectation.stages.1.description>We have enough lactators, but we need more ex-human cattle.</MC_ExHumanCattle_Expectation.stages.1.description>
+    <MC_ExHumanCattle_Expectation.stages.2.label>ex-human cattle fulfilled</MC_ExHumanCattle_Expectation.stages.2.label>
+    <MC_ExHumanCattle_Expectation.stages.2.description>Our lactators provide.</MC_ExHumanCattle_Expectation.stages.2.description>
+
+    <MC_IsLactator.stages.0.label>not a lactator</MC_IsLactator.stages.0.label>
+    <MC_IsLactator.stages.0.description>We need more lactators; I should step up.</MC_IsLactator.stages.0.description>
+    <MC_IsLactator.stages.1.label>not a lactator</MC_IsLactator.stages.1.label>
+    <MC_IsLactator.stages.1.description>We have enough lactators; I need not lactate.</MC_IsLactator.stages.1.description>
+    <MC_IsLactator.stages.2.label>lactator</MC_IsLactator.stages.2.label>
+    <MC_IsLactator.stages.2.description>Feeding the community is an honor.</MC_IsLactator.stages.2.description>
+    <MC_IsLactator.stages.3.label>ex-human cattle</MC_IsLactator.stages.3.label>
+    <MC_IsLactator.stages.3.description>High milk yield while still able to work is a greater honor.</MC_IsLactator.stages.3.description>
+</LanguageData>

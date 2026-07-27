@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ChemicalDef>
+    <defName>MC_Lacton</defName>
+    <label>MC lacton</label>
+    <canBinge>false</canBinge>
+    <toleranceHediff>MC_Lacton_Tolerance</toleranceHediff>
+    <generateAddictionGenes>false</generateAddictionGenes>
+    <canBeAddicted>false</canBeAddicted>
+  </ChemicalDef>
+</Defs>
