@@ -41,28 +41,16 @@ public static class EmergencyNursingHelper
 		LastEmergencyTickByBabyId[baby.thingIDNumber] = Find.TickManager.TicksGame;
 	}
 
-	/// <summary>湿妈：自由产主 + 自由/奴隶殖民婴 + 产主允许哺乳婴儿 + Baby。</summary>
-	public static bool AllowsWetNurse(Pawn feeder, Pawn baby)
-	{
-		if (!MilkCumSettings.enableWetNurseSurrogacy) return false;
-		if (feeder == null || baby == null || feeder == baby) return false;
-		if (baby.IsAdult() || !feeder.AllowBreastFeeding()) return false;
-		if (!feeder.IsFreeColonistHuman()) return false;
-		if (!IsColonyRelatedBaby(baby)) return false;
-		if (feeder.IsColonyResourceMilkProducer()) return false;
-		return true;
-	}
-
-	/// <summary>紧急例外：绕过名单，不绕过 canBeFed / 年龄 / 产主 allowBreastFeeding。</summary>
+	/// <summary>湿妈已删除。</summary>
+	/// <summary>紧急例外：产主指定总闸；绕过名单，不绕过 canBeFed / 年龄 / allowBreastFeeding。</summary>
 	public static bool AllowsEmergency(Pawn feeder, Pawn baby)
 	{
-		if (!MilkCumSettings.enableEmergencyOtherInfantNursing) return false;
+		if (feeder?.CompEquallyMilkable()?.MilkSettings?.enableEmergencyOtherInfantNursing != true) return false;
 		if (feeder == null || baby == null || feeder == baby) return false;
 		if (!IsColonyRelatedBaby(baby) || !IsCriticallyHungry(baby)) return false;
 		if (IsOnCooldown(baby)) return false;
 		if (feeder.MapHeld == null || baby.MapHeld == null || feeder.MapHeld != baby.MapHeld) return false;
 		if (!feeder.AllowBreastFeeding()) return false;
-		if (feeder.IsColonyResourceMilkProducer()) return false; // 初版：囚犯产主不作紧急乳源
 		if (feeder.LactatingHediffComp()?.CanActivate != true) return false;
 		var comp = feeder.CompEquallyMilkable();
 		if (comp == null || comp.Fullness < 0.05f) return false;

@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using MilkCum.Core;
 using MilkCum.Core.Settings;
+using MilkCum.Fluids.Lactation.Comps;
+using MilkCum.Fluids.Lactation.Data;
 using MilkCum.Fluids.Shared.Comps;
 using RimWorld;
 using Verse;
@@ -33,14 +35,6 @@ public static class MilkPermissionExtensions
     public static readonly List<Func<Pawn, Pawn, Thing, bool?>> CanConsumeMilkProductHandlers = new List<Func<Pawn, Pawn, Thing, bool?>>();
 
     #endregion
-    public static bool AllowMilking(this Pawn pawn) => pawn.CompEquallyMilkable()?.MilkSettings?.allowMilking ?? false;
-    public static bool SetAllowMilking(this Pawn pawn, bool allow)
-    {
-        MilkSettings milkSettings = pawn.CompEquallyMilkable()?.MilkSettings;
-        if (milkSettings == null) return false;
-        milkSettings.allowMilking = allow;
-        return true;
-    }
     public static bool AllowToBeFed(this Pawn pawn) => pawn.CompEquallyMilkable()?.MilkSettings?.canBeFed ?? false;
     public static bool SetAllowToBeFed(this Pawn pawn, bool allow)
     {
@@ -84,19 +78,18 @@ public static class MilkPermissionExtensions
         return true;
     }
     /// <summary>
-    /// 按年龄/关系门控哺乳（ADR-008）：
-    /// Baby → 日常 <see cref="AllowBreastFeeding"/>；
-    /// Lover/Spouse（成人）→ 日常伦理，同走 <see cref="AllowBreastFeeding"/>；
-    /// 其他 Child/Adult → 畜化例外：总闸 + <see cref="AllowBreastFeedingAdult"/>。
+    /// 按年龄/关系门控哺乳：
+    /// Baby → <see cref="AllowBreastFeeding"/>；
+    /// Lover/Spouse → <see cref="AllowBreastFeeding"/>；
+    /// 其他成人 → <see cref="AllowBreastFeedingAdult"/>（指定「允许成年非亲属吸」）。
     /// </summary>
     public static bool AllowBreastFeedByAge(this Pawn pawn, Pawn baby)
     {
         if (pawn == null || baby == null || pawn == baby) return false;
         if (!baby.IsAdult()) return pawn.AllowBreastFeeding();
-        // 情侣/配偶且为自由身份：日常可直接吸。奴囚配偶不默认（ADR-010，须显式名单）。
-        if (pawn.IsLoverOrSpouseOf(baby) && !baby.IsUnfreeColonyHuman())
+        if (pawn.IsLoverOrSpouseOf(baby))
             return pawn.AllowBreastFeeding();
-        return MilkCumSettings.cattleConditioningSystemEnabled && pawn.AllowBreastFeedingAdult();
+        return pawn.AllowBreastFeedingAdult();
     }
 
     /// <summary>doer 是否为 producer 的 Lover 或 Spouse。</summary>
@@ -107,7 +100,7 @@ public static class MilkPermissionExtensions
             || producer.relations.DirectRelationExists(PawnRelationDefOf.Spouse, doer);
     }
 
-    /// <summary>殖民地奴隶或囚犯（非自愿劳动力）。见 ADR-010。</summary>
+    /// <summary>殖民地奴隶或囚犯。</summary>
     public static bool IsUnfreeColonyHuman(this Pawn pawn) =>
         pawn != null && (pawn.IsPrisonerOfColony || pawn.IsSlaveOfColony);
 
@@ -115,7 +108,7 @@ public static class MilkPermissionExtensions
     public static bool IsFreeColonistHuman(this Pawn pawn) =>
         pawn != null && Categories.GetPawnCategory(pawn) == Categories.PawnCategory.Colonist;
 
-    /// <summary>奴/囚产主：奶按殖民地资源默认，而非家庭伦理。ADR-010。</summary>
+    /// <summary>奴/囚产主（一键开放殖民者挤/喝用）。家庭圈默认与自由产主相同。</summary>
     public static bool IsColonyResourceMilkProducer(this Pawn pawn)
     {
         if (pawn == null) return false;
@@ -123,75 +116,142 @@ public static class MilkPermissionExtensions
         return c == Categories.PawnCategory.Prisoner || c == Categories.PawnCategory.Slave;
     }
 
-    /// <summary>空名单默认：谁可直接吸。奴囚喝者永不默认；其余回落家庭圈（ADR-008/010）。</summary>
+    /// <summary>女类人产主：配偶+子女家庭默认；男类人：默认全关；动物/机械：默认自由殖民者可挤/喝。</summary>
+    public static bool UsesFemaleFamilyMilkDefaults(Pawn producer) =>
+        producer != null && producer.RaceProps != null && producer.RaceProps.Humanlike && producer.gender == Gender.Female;
+
+    public static bool UsesMaleRestrictiveMilkDefaults(Pawn producer) =>
+        producer != null && producer.RaceProps != null && producer.RaceProps.Humanlike && producer.gender != Gender.Female;
+
+    /// <summary>空名单默认：谁可直接吸。仅女家庭圈：配偶 + 未断奶子女。</summary>
     public static bool IsDefaultAllowedBreastfeedTarget(Pawn producer, Pawn doer)
     {
-        if (producer == null || doer == null) return false;
-        if (doer.IsUnfreeColonyHuman()) return false;
-        return IsDefaultAllowedSuckler(producer, doer);
+        if (producer == null || doer == null || doer.IsUnfreeColonyHuman()) return false;
+        if (!UsesFemaleFamilyMilkDefaults(producer)) return false;
+        if (producer.IsLoverOrSpouseOf(doer)) return true;
+        if (IsChildOf(producer, doer) && !doer.IsAdult()) return true;
+        return false;
     }
 
-    /// <summary>空名单默认：谁可挤该产主。奴囚产主 → 自由殖民者；殖民者产主 → 家庭圈且挤奶者非奴囚。</summary>
+    /// <summary>空名单默认：手挤/机挤。女：配偶+子女（含已断奶）；动物：自由殖民者；男：无。</summary>
     public static bool IsDefaultAllowedMilker(Pawn producer, Pawn doer)
     {
         if (producer == null || doer == null) return false;
-        if (producer.IsColonyResourceMilkProducer())
-            return doer.IsFreeColonistHuman();
-        if (doer.IsUnfreeColonyHuman()) return false;
-        return IsDefaultAllowedSuckler(producer, doer);
+        if (UsesMaleRestrictiveMilkDefaults(producer)) return false;
+        if (UsesFemaleFamilyMilkDefaults(producer))
+        {
+            if (doer.IsUnfreeColonyHuman()) return false;
+            if (producer.IsLoverOrSpouseOf(doer)) return true;
+            return IsChildOf(producer, doer);
+        }
+        // 动物/机械等：默认自由殖民者可挤
+        return doer.IsFreeColonistHuman();
     }
 
-    /// <summary>空名单默认：谁可喝制品。奴囚产主 → 自由殖民者；殖民者产主 → 家庭圈且喝者非奴囚（奴囚默认不能喝殖民者奶）。</summary>
-    public static bool IsDefaultAllowedConsumer(Pawn producer, Pawn consumer)
+    /// <summary>空名单默认：奶制品。规则同挤奶。</summary>
+    public static bool IsDefaultAllowedConsumer(Pawn producer, Pawn consumer) =>
+        IsDefaultAllowedMilker(producer, consumer);
+
+    /// <summary>空名单默认：精液制品。男产主默认全关；女不产精时不用。</summary>
+    public static bool IsDefaultAllowedCumConsumer(Pawn producer, Pawn consumer) => false;
+
+    public static bool IsChildOf(Pawn parent, Pawn child)
     {
-        if (producer == null || consumer == null) return false;
-        if (consumer.IsUnfreeColonyHuman()) return false;
-        if (producer.IsColonyResourceMilkProducer())
-            return consumer.IsFreeColonistHuman();
-        return IsDefaultAllowedSuckler(producer, consumer);
+        if (parent?.relations?.Children == null || child == null) return false;
+        return parent.relations.Children.Contains(child);
     }
 
-    /// <summary>UI/预填：默认制品消费者（奴囚产主=同地图自由殖民者）。</summary>
+    /// <summary>UI：默认奶制品消费者。</summary>
     public static List<Pawn> GetDefaultConsumers(Pawn producer)
     {
-        var seen = new HashSet<Pawn>();
         var list = new List<Pawn>();
-        if (producer == null) return list;
-        if (producer.IsColonyResourceMilkProducer())
-        {
-            Map map = producer.MapHeld;
-            if (map?.mapPawns?.FreeColonistsSpawned == null) return list;
-            foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
-            {
-                if (p == null || p.Destroyed || !p.IsFreeColonistHuman()) continue;
-                if (seen.Add(p)) list.Add(p);
-            }
-            return list;
-        }
-        foreach (Pawn p in YieldDefaultSucklers(producer))
-        {
-            if (p.IsUnfreeColonyHuman()) continue;
+        var seen = new HashSet<Pawn>();
+        foreach (Pawn p in YieldDefaultMilkersOrConsumers(producer))
             if (seen.Add(p)) list.Add(p);
-        }
         return list;
     }
 
-    /// <summary>UI/预填：默认挤奶者（奴囚产主=同地图自由殖民者）。</summary>
-    public static List<Pawn> GetDefaultMilkers(Pawn producer)
+    /// <summary>UI：默认手挤者。</summary>
+    public static List<Pawn> GetDefaultMilkers(Pawn producer) => GetDefaultConsumers(producer);
+
+    /// <summary>UI：默认机挤者。</summary>
+    public static List<Pawn> GetDefaultMachineMilkers(Pawn producer) => GetDefaultConsumers(producer);
+
+    /// <summary>UI：默认精液制品消费者（默认空）。</summary>
+    public static List<Pawn> GetDefaultCumConsumers(Pawn producer) => new List<Pawn>();
+
+    /// <summary>UI：默认可吸者（配偶+未断奶子女）。</summary>
+    public static List<Pawn> GetDefaultSucklers(Pawn producer)
     {
-        if (producer != null && producer.IsColonyResourceMilkProducer())
-            return GetDefaultConsumers(producer);
-        var seen = new HashSet<Pawn>();
         var list = new List<Pawn>();
-        foreach (Pawn p in YieldDefaultSucklers(producer))
-        {
-            if (p.IsUnfreeColonyHuman()) continue;
+        var seen = new HashSet<Pawn>();
+        foreach (Pawn p in YieldDefaultBreastfeeders(producer))
             if (seen.Add(p)) list.Add(p);
-        }
         return list;
     }
 
-    /// <summary>指定“谁可以使用我的奶”：产奶者名单，默认预填子女+伴侣；吸奶与挤奶均按此名单。含年龄/畜化门控（ADR-008）。</summary>
+    public static IEnumerable<Pawn> YieldDefaultBreastfeeders(Pawn producer)
+    {
+        if (!UsesFemaleFamilyMilkDefaults(producer) || producer.relations == null) yield break;
+        if (producer.relations.Children != null)
+        {
+            foreach (Pawn p in producer.relations.Children)
+                if (p != null && !p.Destroyed && !p.IsAdult() && !p.IsUnfreeColonyHuman())
+                    yield return p;
+        }
+        foreach (Pawn p in YieldLoverSpouse(producer))
+            yield return p;
+    }
+
+    public static IEnumerable<Pawn> YieldDefaultMilkersOrConsumers(Pawn producer)
+    {
+        if (UsesMaleRestrictiveMilkDefaults(producer)) yield break;
+        if (UsesFemaleFamilyMilkDefaults(producer))
+        {
+            if (producer.relations?.Children != null)
+            {
+                foreach (Pawn p in producer.relations.Children)
+                    if (p != null && !p.Destroyed && !p.IsUnfreeColonyHuman())
+                        yield return p;
+            }
+            foreach (Pawn p in YieldLoverSpouse(producer))
+                yield return p;
+            yield break;
+        }
+        Map map = producer?.MapHeld;
+        if (map?.mapPawns?.FreeColonistsSpawned == null) yield break;
+        foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+            if (p != null && !p.Destroyed && p.IsFreeColonistHuman())
+                yield return p;
+    }
+
+    static IEnumerable<Pawn> YieldLoverSpouse(Pawn producer)
+    {
+        if (producer?.relations?.DirectRelations == null) yield break;
+        foreach (DirectPawnRelation r in producer.relations.DirectRelations)
+        {
+            if (r.otherPawn == null || r.otherPawn.Destroyed) continue;
+            if (r.def != PawnRelationDefOf.Lover && r.def != PawnRelationDefOf.Spouse) continue;
+            if (r.otherPawn.IsUnfreeColonyHuman()) continue;
+            yield return r.otherPawn;
+        }
+    }
+
+    /// <summary>产主的「父母」之一是否为 doer。</summary>
+    public static bool IsParentOf(this Pawn producer, Pawn doer)
+    {
+        if (producer?.relations?.DirectRelations == null || doer == null) return false;
+        return producer.relations.DirectRelations.Any(r => r.def == PawnRelationDefOf.Parent && r.otherPawn == doer);
+    }
+
+    /// <summary>兼容旧名：默认吸奶集合。</summary>
+    public static IEnumerable<Pawn> YieldDefaultSucklers(Pawn producer) => YieldDefaultBreastfeeders(producer);
+
+    /// <summary>兼容旧名。</summary>
+    public static bool IsDefaultAllowedSuckler(Pawn producer, Pawn doer) =>
+        IsDefaultAllowedBreastfeedTarget(producer, doer) || IsDefaultAllowedMilker(producer, doer);
+
+    /// <summary>产主是否允许 baby 直接吸。紧急代哺可绕过名单；已删除湿妈。</summary>
     public static bool AllowedToBreastFeed(this Pawn pawn, Pawn baby)
     {
         if (baby?.MapHeld == null || pawn?.MapHeld == null || baby.MapHeld != pawn.MapHeld) { return false; }
@@ -207,71 +267,14 @@ public static class MilkPermissionExtensions
         if (!pawn.AllowBreastFeedByAge(baby)) { return false; }
         if (!pawn.CanBreastfeedEver(baby)) { return false; }
         bool listed = IsAllowedBreastfeed(pawn, baby);
-        bool wet = EmergencyNursingHelper.AllowsWetNurse(pawn, baby);
-        bool emergency = !listed && !wet && EmergencyNursingHelper.AllowsEmergency(pawn, baby);
-        if (!listed && !wet && !emergency) { return false; }
+        bool emergency = !listed && EmergencyNursingHelper.AllowsEmergency(pawn, baby);
+        if (!listed && !emergency) { return false; }
         var babyComp = baby.CompEquallyMilkable();
         if (babyComp != null && !babyComp.AllowedToBeAutoFedBy(pawn)) { return false; }
         return true;
     }
 
-    /// <summary>产主 producer 的“父母”之一是否为 doer（用于默认名单排除父母，只保留子女+伴侣）。</summary>
-    public static bool IsParentOf(this Pawn producer, Pawn doer)
-    {
-        if (producer?.relations?.DirectRelations == null || doer == null) return false;
-        return producer.relations.DirectRelations.Any(r => r.def == PawnRelationDefOf.Parent && r.otherPawn == doer);
-    }
-
-    /// <summary>仅根据关系与设置生成默认允许集合（不查 comp）。供 GetDefaultSucklers 与 IsDefaultAllowedSuckler 共用。</summary>
-    public static IEnumerable<Pawn> YieldDefaultSucklers(Pawn producer)
-    {
-        if (producer?.relations == null) yield break;
-        bool incChild = MilkCumSettings.defaultSucklerIncludeChildren;
-        bool incLover = MilkCumSettings.defaultSucklerIncludeLover;
-        bool incSpouse = MilkCumSettings.defaultSucklerIncludeSpouse;
-        bool exclParent = MilkCumSettings.defaultSucklerExcludeParents;
-        if (incChild && producer.relations.Children != null)
-        {
-            foreach (Pawn p in producer.relations.Children)
-                if (p != null && !p.Destroyed)
-                    yield return p;
-        }
-        if ((incLover || incSpouse) && producer.relations.DirectRelations != null)
-        {
-            foreach (DirectPawnRelation r in producer.relations.DirectRelations)
-            {
-                if (r.otherPawn == null || r.otherPawn.Destroyed) continue;
-                if (r.def == PawnRelationDefOf.Lover && !incLover) continue;
-                if (r.def == PawnRelationDefOf.Spouse && !incSpouse) continue;
-                if (r.def != PawnRelationDefOf.Lover && r.def != PawnRelationDefOf.Spouse) continue;
-                if (exclParent && producer.IsParentOf(r.otherPawn)) continue;
-                yield return r.otherPawn;
-            }
-        }
-    }
-
-    /// <summary>默认允许集合的单人判断：doer 是否在 YieldDefaultSucklers 中。不分配 List。</summary>
-    public static bool IsDefaultAllowedSuckler(Pawn producer, Pawn doer)
-    {
-        if (producer == null || doer == null) return false;
-        foreach (Pawn p in YieldDefaultSucklers(producer))
-            if (p == doer) return true;
-        return false;
-    }
-
-    /// <summary>获取默认“可使用我的奶”名单（用于预填/UI）；逻辑与 YieldDefaultSucklers 一致，去重后返回 List。</summary>
-    public static List<Pawn> GetDefaultSucklers(Pawn producer)
-    {
-        var seen = new HashSet<Pawn>();
-        var list = new List<Pawn>();
-        foreach (Pawn p in YieldDefaultSucklers(producer))
-        {
-            if (seen.Add(p)) list.Add(p);
-        }
-        return list;
-    }
-
-    /// <summary>吸奶时是否“自愿”：产主允许 doer 直接吸奶/哺乳。优先走 AllowSucklerHandlers 开放接口；当显式名单为空时回落到默认子女+伴侣规则。</summary>
+    /// <summary>吸奶名单判定。</summary>
     public static bool IsAllowedBreastfeed(Pawn producer, Pawn doer)
     {
         if (producer != null && doer != null && AllowSucklerHandlers.Count > 0)
@@ -283,10 +286,7 @@ public static class MilkPermissionExtensions
                     bool? result = handler(producer, doer);
                     if (result.HasValue) return result.Value;
                 }
-                catch (Exception)
-                {
-                    // 单 handler 异常不阻断其他 handler 与内置逻辑
-                }
+                catch (Exception) { }
             }
         }
         var comp = producer?.CompEquallyMilkable();
@@ -297,13 +297,57 @@ public static class MilkPermissionExtensions
         return comp.allowedBreastfeeders.Contains(doer);
     }
 
-    /// <summary>挤奶时是否“自愿”：产主允许 doer 对该产主挤奶。本人看 <see cref="AllowMilkingSelf"/>；优先走 AllowSucklerHandlers；空名单见 ADR-010。</summary>
-    public static bool IsAllowedMilking(Pawn producer, Pawn doer)
+    public static bool AllowMachineMilkingSelf(this Pawn pawn) =>
+        pawn.CompEquallyMilkable()?.MilkSettings?.allowMachineMilkingSelf ?? false;
+
+    public static bool SetAllowMachineMilkingSelf(this Pawn pawn, bool allow)
+    {
+        MilkSettings milkSettings = pawn.CompEquallyMilkable()?.MilkSettings;
+        if (milkSettings == null) return false;
+        milkSettings.allowMachineMilkingSelf = allow;
+        return true;
+    }
+
+    /// <summary>手挤权限。本人看 allowMilkingSelf。</summary>
+    public static bool IsAllowedHandMilking(Pawn producer, Pawn doer)
     {
         if (producer == null || doer == null) return false;
-        // 自挤：与 JobGiver_MilkSelf / 权限窗「允许自挤」对齐，避免写成 Forced。
-        if (producer == doer)
-            return producer.AllowMilkingSelf();
+        if (producer == doer) return producer.AllowMilkingSelf();
+        return IsAllowedOnList(producer, doer, c => c.allowedMilkers, IsDefaultAllowedMilker);
+    }
+
+    /// <summary>机器挤权限。本人看 allowMachineMilkingSelf；doer 为 null 时见 <see cref="IsAllowedUnattendedMachineMilking"/>。</summary>
+    public static bool IsAllowedMachineMilking(Pawn producer, Pawn doer)
+    {
+        if (producer == null) return false;
+        if (doer == null) return IsAllowedUnattendedMachineMilking(producer);
+        if (producer == doer) return producer.AllowMachineMilkingSelf();
+        return IsAllowedOnList(producer, doer, c => c.allowedMachineMilkers, IsDefaultAllowedMilker);
+    }
+
+    /// <summary>Onahole 等无人 doer 的机挤：允许自机挤，或图上任一名单/默认可通过的自由殖民者。</summary>
+    public static bool IsAllowedUnattendedMachineMilking(Pawn producer)
+    {
+        if (producer == null) return false;
+        if (producer.AllowMachineMilkingSelf()) return true;
+        Map map = producer.MapHeld;
+        if (map?.mapPawns?.FreeColonistsSpawned == null) return false;
+        foreach (Pawn c in map.mapPawns.FreeColonistsSpawned)
+        {
+            if (c == null || c.Destroyed || c == producer) continue;
+            if (!c.IsFreeColonistHuman()) continue;
+            if (IsAllowedOnList(producer, c, x => x.allowedMachineMilkers, IsDefaultAllowedMilker))
+                return true;
+        }
+        return false;
+    }
+
+    /// <summary>手挤或机挤任一允许（心情等聚合）。</summary>
+    public static bool IsAllowedMilking(Pawn producer, Pawn doer) =>
+        IsAllowedHandMilking(producer, doer) || IsAllowedMachineMilking(producer, doer);
+
+    static bool IsAllowedOnList(Pawn producer, Pawn doer, Func<CompEquallyMilkable, List<Pawn>> listGetter, Func<Pawn, Pawn, bool> defaultFn)
+    {
         if (AllowSucklerHandlers.Count > 0)
         {
             foreach (var handler in AllowSucklerHandlers)
@@ -313,28 +357,22 @@ public static class MilkPermissionExtensions
                     bool? result = handler(producer, doer);
                     if (result.HasValue) return result.Value;
                 }
-                catch (Exception)
-                {
-                    // 单 handler 异常不阻断其他 handler 与内置逻辑
-                }
+                catch (Exception) { }
             }
         }
         var comp = producer.CompEquallyMilkable();
         if (comp == null) return true;
-        if (comp.allowedMilkers == null) return false;
-        if (comp.allowedMilkers.Count == 0)
-            return IsDefaultAllowedMilker(producer, doer);
-        return comp.allowedMilkers.Contains(doer);
+        List<Pawn> list = listGetter(comp);
+        if (list == null) return false;
+        if (list.Count == 0) return defaultFn(producer, doer);
+        return list.Contains(doer);
     }
 
-    /// <summary>返回吸奶或挤奶任一允许（聚合判断）。</summary>
-    public static bool IsAllowedSuckler(Pawn producer, Pawn doer) => IsAllowedBreastfeed(producer, doer) || IsAllowedMilking(producer, doer);
+    /// <summary>返回吸奶或挤奶任一允许。</summary>
+    public static bool IsAllowedSuckler(Pawn producer, Pawn doer) =>
+        IsAllowedBreastfeed(producer, doer) || IsAllowedMilking(producer, doer);
 
-    /// <summary>
-    /// 指定谁可以使用产出的奶/精液制品：无 producer 允许；本人看 allowSelfConsumeProducts；
-    /// 否则看产主 allowedConsumers；空名单见 ADR-008/010（殖民者家庭圈 / 奴囚→殖民者资源；奴囚永不默认喝殖民者奶）。
-    /// 优先走 CanConsumeMilkProductHandlers 开放接口。
-    /// </summary>
+    /// <summary>奶/精液制品食用。精液制品走 allowedCumConsumers。</summary>
     public static bool CanConsumeMilkProduct(this Pawn consumer, Thing food)
     {
         if (consumer == null || food == null) return true;
@@ -351,16 +389,28 @@ public static class MilkPermissionExtensions
                     bool? result = handler(producer, consumer, food);
                     if (result.HasValue) return result.Value;
                 }
-                catch (Exception)
-                {
-                    // 单 handler 异常不阻断其他 handler 与内置逻辑
-                }
+                catch (Exception) { }
             }
         }
+        bool cumProduct = IsCumProductDef(food.def);
         var producerComp = producer.CompEquallyMilkable();
+        if (cumProduct)
+        {
+            if (producerComp?.allowedCumConsumers == null || producerComp.allowedCumConsumers.Count == 0)
+                return IsDefaultAllowedCumConsumer(producer, consumer);
+            return producerComp.allowedCumConsumers.Contains(consumer);
+        }
         if (producerComp?.allowedConsumers == null || producerComp.allowedConsumers.Count == 0)
             return IsDefaultAllowedConsumer(producer, consumer);
         return producerComp.allowedConsumers.Contains(consumer);
+    }
+
+    static bool IsCumProductDef(ThingDef def)
+    {
+        if (def == null) return false;
+        string n = def.defName ?? "";
+        return n.IndexOf("Cum", StringComparison.OrdinalIgnoreCase) >= 0
+            || n.IndexOf("Semen", StringComparison.OrdinalIgnoreCase) >= 0;
     }
 
     /// <summary>床的分配对象（床主）。兼容无 AssigningPawn �?RimWorld 版本，通过 CompAssignableToPawn 获取</summary>
@@ -399,12 +449,12 @@ public static class MilkPermissionExtensions
         if (pawn.IsNormalAnimal())
         {
             return (pawn.ageTracker.CurLifeStage?.developmentalStage ?? DevelopmentalStage.Adult) > DevelopmentalStage.Baby
-                && pawn.ageTracker.AgeBiologicalYearsFloat > MilkCumSettings.animalBreastfeed.BabyAge;
+                && pawn.ageTracker.AgeBiologicalYearsFloat > MilkCumSettings.AnimalBabyAgeYears;
         }
         if (pawn.RaceProps.IsMechanoid)
         {
             return (pawn.ageTracker.CurLifeStage?.developmentalStage ?? DevelopmentalStage.Adult) > DevelopmentalStage.Baby
-                && pawn.ageTracker.AgeBiologicalYearsFloat > MilkCumSettings.mechanoidBreastfeed.BabyAge;
+                && pawn.ageTracker.AgeBiologicalYearsFloat > MilkCumSettings.MechanoidBabyAgeYears;
         }
         return true;
     }

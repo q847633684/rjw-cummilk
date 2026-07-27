@@ -1,25 +1,45 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using MilkCum.Fluids.Cum;
 using HarmonyLib;
 using RimWorld;
 using Verse;
 
-namespace MilkCum.Fluids.Cum.Leaking
+namespace MilkCum.Fluids.Cum.Leaking;
+
+/// <summary>
+/// 泄精中隐藏衣物渲染（PawnRenderer.GetDrawParms）。
+/// 默认不挂补丁：进图硬崩日志常停在 SetAllGraphicsDirty / GetDrawParms 窗口，
+/// try/catch 挡不住 ntdll ACCESS_VIOLATION；功能可忽略，优先避热路径。
+/// 若需恢复：在 ModInit 中调用 <see cref="ApplyIfPossible"/>。
+/// </summary>
+public static class Patch_GetDrawParms
 {
-	[HarmonyPatch(typeof(PawnRenderer), "GetDrawParms")]
-	public class Patch_GetDrawParms
+	static readonly AccessTools.FieldRef<PawnRenderer, Pawn> PawnField =
+		AccessTools.FieldRefAccess<PawnRenderer, Pawn>("pawn");
+
+	static bool applied;
+
+	public static void ApplyIfPossible(HarmonyLib.Harmony harmony)
 	{
-		public static void Postfix(PawnRenderer __instance, ref PawnDrawParms __result)
+		if (applied || harmony == null) return;
+		harmony.Patch(
+			AccessTools.Method(typeof(PawnRenderer), "GetDrawParms"),
+			postfix: new HarmonyMethod(typeof(Patch_GetDrawParms), nameof(Postfix)));
+		applied = true;
+	}
+
+	public static void Postfix(PawnRenderer __instance, ref PawnDrawParms __result)
+	{
+		try
 		{
-			var pawn = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
-			if (pawn != null && pawn.health?.hediffSet != null && pawn.health.hediffSet.HasHediff(DefOfs.Deflating))
-			{
-				__result.flags &= ~PawnRenderFlags.Clothes;
-			}
+			if (DefOfs.Deflating == null || __instance == null) return;
+			Pawn pawn = PawnField != null ? PawnField(__instance) : null;
+			if (pawn?.health?.hediffSet == null) return;
+			if (!pawn.health.hediffSet.HasHediff(DefOfs.Deflating)) return;
+			__result.flags &= ~PawnRenderFlags.Clothes;
+		}
+		catch (Exception)
+		{
+			// 渲染路径绝不抛
 		}
 	}
 }

@@ -4,6 +4,7 @@ using RimWorld;
 using Verse;
 using UnityEngine;
 using MilkCum.Core;
+using rjw;
 
 namespace MilkCum.RJW;
 
@@ -51,17 +52,16 @@ public static class JobDriver_Sex_End_Patch
     {
         if (cachedSexBaseInitiatorEnd != null)
             return cachedSexBaseInitiatorEnd;
-        var t = AccessTools.TypeByName("rjw.JobDriver_SexBaseInitiator");
-        if (t == null) return null;
-        cachedSexBaseInitiatorEnd = AccessTools.Method(t, "End");
+        // csproj 已硬引用 RJW.dll；End 在 JobDriver_SexBaseInitiator 上可编译定位
+        cachedSexBaseInitiatorEnd = AccessTools.Method(typeof(JobDriver_SexBaseInitiator), nameof(JobDriver_SexBaseInitiator.End));
         return cachedSexBaseInitiatorEnd;
     }
 
     [HarmonyPostfix]
-    static void Postfix(Verse.AI.JobDriver __instance)
+    static void Postfix(JobDriver_SexBaseInitiator __instance)
     {
         Pawn initiator = __instance.pawn;
-        Pawn partner = (Pawn)AccessTools.Property(__instance.GetType(), "Partner")?.GetValue(__instance);
+        Pawn partner = __instance.Partner;
         RJWSexAndFertility.GiveSexSatisfactionAfterNursing(initiator);
         if (partner != null) RJWSexAndFertility.GiveSexSatisfactionAfterNursing(partner);
         RJWSexAndFertility.ApplyPostSexLactationBoost(initiator);
@@ -82,10 +82,10 @@ public static class PawnCapacityWorker_Fertility_Lactating_Patch
 {
     static bool Prepare() => TargetMethod() != null;
 
-    static System.Reflection.MethodBase TargetMethod()
+    static MethodBase TargetMethod()
     {
-        var t = AccessTools.TypeByName("rjw.PawnCapacityWorker_Fertility");
-        return t == null ? null : AccessTools.Method(t, "CalculateCapacityLevel");
+        // csproj 已硬引用 RJW.dll；CalculateCapacityLevel 可编译定位
+        return AccessTools.Method(typeof(PawnCapacityWorker_Fertility), nameof(PawnCapacityWorker_Fertility.CalculateCapacityLevel));
     }
 
     [HarmonyPostfix]

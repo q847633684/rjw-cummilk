@@ -20,7 +20,10 @@
 | 游戏已接管变量与机制清单 | [docs/游戏已接管变量与机制清单](docs/游戏已接管变量与机制清单.md) | 原版/RJW 已接管项，本 mod 只读不重写 |
 | 药品Def变量参考 | [docs/药品Def变量参考](docs/药品Def变量参考.md) | 药品 ThingDef/ingestible 与本 mod 催乳/抑乳药品 |
 | RJW 乳房定义参数与使用说明 | [docs/RJW乳房定义与rjw-cummilk使用说明](docs/RJW乳房定义与rjw-cummilk使用说明.md) | RJW 乳房 Def/API 参数与本 mod 的读写边界、代码映射 |
-| RJW 数据对齐与第三方集成 | [docs/RJW数据对齐清单与第三方集成](docs/RJW数据对齐清单与第三方集成.md) | 跟 RJW 走的范围、本 mod 自有边界、基因/药与容量档、API 与桥接 |
+| RJW 数据对齐与第三方集成 | [docs/RJW数据对齐清单与第三方集成](docs/RJW数据对齐清单与第三方集成.md) | 跟 RJW 走的范围、本 mod 自有边界；**无 RJW=不支持**；基因/药与容量档、API 与桥接 |
+| **RJW 热点补丁登记** | [docs/RJW热点补丁登记](docs/RJW热点补丁登记.md) | TransferFluids / SatisfyPersonal / IngestFluids / SexTick / Orgasm / GetFluidAmount；勿双重结算 |
+| **RJW 写面清单** | [docs/RJW写面清单](docs/RJW写面清单.md) | Severity / Need_Sex / partFluidMultiplier / AddFromDrug 等写入点与总闸 |
+| **RJW 版本冒烟清单** | [docs/RJW版本冒烟清单](docs/RJW版本冒烟清单.md) | GetLewdParts / SexUtility / SexTick / Orgasm 等升级抽检勾选 |
 | 耐受系统重构设计 | [docs/耐受系统重构设计](docs/耐受系统重构设计.md) | E_tol、进水/衰减公式、落地修改清单 |
 | 与游戏本体及RJW的冲突与优化总结 | [docs/与游戏本体及RJW的冲突与优化总结](docs/与游戏本体及RJW的冲突与优化总结.md) | 冲突与优化 |
 | 与游戏机制对齐清单（泌乳与药品） | [docs/与游戏机制对齐清单-泌乳与药品](docs/与游戏机制对齐清单-泌乳与药品.md) | 已用/未用原版机制对照（SeverityPerDay、剩余时间、药品配置），对齐 RJW Humpshroom 建议 |
@@ -46,6 +49,7 @@
 ---
 
 ## design（设计决策）
+- [设置UI-RJW风格](design/设置UI-RJW风格.md) — 2026-07-24：对齐 RJW 黄标题/双栏/BeginSection，保留 TabDrawer
 
 | 标题 | 路径 | 摘要/标签 |
 |------|------|-----------|
@@ -80,14 +84,17 @@
 | 代码审阅：药物系统实现确认 | [design/代码审阅-药物系统实现确认](design/代码审阅-药物系统实现确认.md) | #审阅 #药物 #吸收延迟 #耐受公式 #WorldComponent_MilkCumAbsorptionDelay |
 | 奶与奶制品权限开放接口 | [design/奶与奶制品权限开放接口](design/奶与奶制品权限开放接口.md) | #权限 #开放接口 #AllowSucklerHandlers #CanConsumeMilkProductHandlers #扩展 |
 | **谁能喝-权限规格** | [design/谁能喝-权限规格](design/谁能喝-权限规格.md) | #权限 #断奶 #制品 #紧急例外 #总表 |
+| **权限系统收敛方案** | [design/权限系统收敛方案](design/权限系统收敛方案.md) | #权限 #UI #名单预填 #断奶 #提案 |
 | **生物学手感 P1/P2** | [design/生物学手感-P1P2路线图](design/生物学手感-P1P2路线图.md) | #拟真 #刺激 #胀满 #初乳 #断奶 |
 | 性交时吸奶 | [design/性交时吸奶](design/性交时吸奶.md) | #RJW #吸奶 #SexTick |
 | **挤奶/吸奶心情矩阵** | [design/挤奶吸奶心情矩阵](design/挤奶吸奶心情矩阵.md) | #心情 #挤奶 #吸奶 #旁观 #自挤 |
-| RJW Genes 与月经深集成 | [design/RJW-Genes与月经深集成](design/RJW-Genes与月经深集成.md) | #RJW #genes #Menstruation #进水 |
+| RJW Genes 与月经深集成 | [design/RJW-Genes与月经深集成](design/RJW-Genes与月经深集成.md) | #RJW #genes #Menstruation #进水；新 gene 默认 denylist、进水才白名单；月经只反射 |
 | 拟真子系统开关清单与优先级 | [design/拟真子系统开关清单与优先级](design/拟真子系统开关清单与优先级.md) | #拟真 #顺应性 #代谢门控 #漏奶 #RJW形变 #优先级 #P0P1P2 |
 | 双源功能缺口矩阵 | [design/双源功能缺口矩阵](design/双源功能缺口矩阵.md) | #对照 #EqualMilking #HumanCattle #Antilactin #Unweaned #缺口 |
 | **SeekBoobfeed 精简找奶** | [design/SeekBoobfeed精简找奶](design/SeekBoobfeed精简找奶.md) | #SeekBoobfeed #ActiveSuckle #NursingComfort |
 | **奶瓶品质与 QualityCategory** | [design/奶瓶品质与QualityCategory](design/奶瓶品质与QualityCategory.md) | #品质 #QualityCategory #CompMilkQuality |
+| **启动期 Milkable 扫描收窄** | [design/启动期Milkable扫描收窄](design/启动期Milkable扫描收窄.md) | #性能 #启动 #Milkable |
+| **启动优化：显式 Harmony 与 PostLoadLong** | [design/启动优化-显式Harmony与PostLoadLong](design/启动优化-显式Harmony与PostLoadLong.md) | #性能 #启动 #Harmony #PostLoadLong |
 
 ---
 
@@ -97,6 +104,7 @@
 |------|------|-----------|
 | 约定概览 | [conventions/00-概览](conventions/00-概览.md) | 约定概览与与 skills 的对应 |
 | EMDefOf 与核心代码位置 | [conventions/EMDefOf与代码位置](conventions/EMDefOf与代码位置.md) | #EMDefOf #命名空间 #代码结构 |
+| 纹理资源 | [conventions/纹理资源](conventions/纹理资源.md) | #纹理 #dds |
 
 ---
 
@@ -176,4 +184,4 @@
 
 ---
 
-**最后整理**：2026-07-17（待办清单重编为缺陷/缺口/债务 P0–P2；index 登记）
+**最后整理**：2026-07-24（P1 启动：显式 Harmony 54 + PostLoadLong Def 扫描；RJW 耦合审阅登记）

@@ -61,12 +61,16 @@ public partial class CompEquallyMilkable : CompMilkable
             return milkSettings;
         }
     }
-    /// <summary>谁可以对我进行「吸奶/哺乳」（直接吸奶）。名单为空时会预填子女/伴侣。</summary>
+    /// <summary>谁可以对我进行「吸奶/哺乳」（直接吸奶）。空=动态默认。</summary>
     internal List<Pawn> allowedBreastfeeders = new();
-    /// <summary>谁可以对我进行「挤奶」（使用挤奶器/机器挤奶）。名单为空时会预填子女/伴侣。</summary>
+    /// <summary>谁可以对我「手挤」。空=动态默认。Scribe 键仍为 AllowedMilkers。</summary>
     internal List<Pawn> allowedMilkers = new();
-    /// <summary>谁可以使用我产出的奶/精液制品（不含自己，自己始终允许）。空列表 = 仅自己；非空 = 自己+列表中人。囚犯/奴隶产主时亦不默认允许殖民者（7.4）</summary>
+    /// <summary>谁可以对我「机器挤」（台/管道等）。空=动态默认。</summary>
+    internal List<Pawn> allowedMachineMilkers = new();
+    /// <summary>谁可以使用我产出的奶制品。空=动态默认。</summary>
     internal List<Pawn> allowedConsumers = new();
+    /// <summary>谁可以使用我产出的精液制品。空=动态默认。</summary>
+    internal List<Pawn> allowedCumConsumers = new();
     private int updateTick = 0;
     private bool cachedActive = false;
     /// <summary>满池溢出：累计溢出量，达到阈值时生成地面污物（不扣水位）</summary>
@@ -109,6 +113,8 @@ public partial class CompEquallyMilkable : CompMilkable
     private string[] inflowSharedRowKeyArr;
     private MilkPoolInflowSimulator.SideChannelFactors[] inflowSharedRowChanArr;
     private float[] inflowSharedRowWArr;
+    /// <summary>UpdateMilkPools 复用的导管网络，避免每 60tick new + LINQ 排序。</summary>
+    private FluidPoolNetwork cachedInflowNetwork;
     /// <summary>统计：累计产奶量（池单位），用于成就/UI</summary>
     private float totalDrainedLifetime;
     /// <summary>统计：被挤奶/吸奶次数（每次 SpawnBottles 或等效产出计 1）</summary>
@@ -204,7 +210,9 @@ public partial class CompEquallyMilkable : CompMilkable
         Scribe_Deep.Look(ref milkSettings, "MilkSettings");
         Scribe_Collections.Look(ref allowedBreastfeeders, "AllowedBreastfeeders", LookMode.Reference);
         Scribe_Collections.Look(ref allowedMilkers, "AllowedMilkers", LookMode.Reference);
+        Scribe_Collections.Look(ref allowedMachineMilkers, "AllowedMachineMilkers", LookMode.Reference);
         Scribe_Collections.Look(ref allowedConsumers, "AllowedConsumers", LookMode.Reference);
+        Scribe_Collections.Look(ref allowedCumConsumers, "AllowedCumConsumers", LookMode.Reference);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             ticksFullPoolByKey ??= new Dictionary<string, int>();
@@ -227,37 +235,20 @@ public partial class CompEquallyMilkable : CompMilkable
     /// <summary>10.8-6：最近一次被挤奶的游戏 tick；供 ThoughtWorker_LongTimeNotMilked 使用</summary>
     public int LastGatheredTick => lastGatheredTick;
 
-    /// <summary>读档时调用（PostLoadInit）：确保列表非 null、移除无效引用；名单为空时预填子女/伴侣（仅同地图）。</summary>
+    /// <summary>确保列表非 null、移除无效引用。空名单=动态默认，不再预填。</summary>
     public void EnsureAllowedLists()
     {
         SanitizeAllowedRef(ref allowedBreastfeeders);
         SanitizeAllowedRef(ref allowedMilkers);
+        SanitizeAllowedRef(ref allowedMachineMilkers);
         SanitizeAllowedRef(ref allowedConsumers);
-        if (parent is Pawn p)
-        {
-            TryFillAllowedListFromDefaults(p, allowedBreastfeeders, MilkPermissionExtensions.GetDefaultSucklers);
-            TryFillAllowedListFromDefaults(p, allowedMilkers, MilkPermissionExtensions.GetDefaultMilkers);
-            // 制品名单故意不预填：空=运行时回落（ADR-008/010）
-        }
+        SanitizeAllowedRef(ref allowedCumConsumers);
     }
 
     private static void SanitizeAllowedRef(ref List<Pawn> list)
     {
         list ??= new List<Pawn>();
         list.RemoveAll(p => p == null || p.Destroyed);
-    }
-
-    /// <summary>名单为空时从默认集合预填（同地图）。吸奶用家庭圈；挤奶用 ADR-010（奴囚产主→殖民者）。</summary>
-    private static void TryFillAllowedListFromDefaults(Pawn owner, List<Pawn> list, System.Func<Pawn, List<Pawn>> defaults)
-    {
-        if (list.Count != 0 || defaults == null) return;
-        foreach (Pawn pawn in defaults(owner))
-        {
-            if (pawn == null || pawn.Destroyed || list.Contains(pawn)) continue;
-            if (pawn.IsUnfreeColonyHuman()) continue;
-            if (owner.MapHeld != null && pawn.MapHeld != null && pawn.MapHeld != owner.MapHeld) continue;
-            list.Add(pawn);
-        }
     }
 
     /// <summary>仅做纯判断，不修改健康系统。无乳房（无乳池）时不执行泌乳逻辑。Hediff 的增删在 CompTick 的 EnsureLactatingHediffFromConditions 中执行。getter 无副作用，仅返回最近一次 RefreshActive 的结果。</summary>
@@ -272,8 +263,14 @@ public partial class CompEquallyMilkable : CompMilkable
             cachedActive = false;
             return false;
         }
+        // 先做廉价判断，避免非泌乳者每秒 GetCachedEntries。
+        if (!pawn.IsLactating() || !pawn.IsMilkable())
+        {
+            cachedActive = false;
+            return false;
+        }
         int n = pawn == Pawn ? GetCachedEntries().Count : pawn.GetResolvedBreastPoolEntries().Count;
-        cachedActive = pawn.IsLactating() && pawn.IsMilkable() && n > 0;
+        cachedActive = n > 0;
         return cachedActive;
     }
 
@@ -284,63 +281,79 @@ public partial class CompEquallyMilkable : CompMilkable
         cachedTicksGameForFlow = now;
         updateTick = now + 120;
         bool rjw = ModIntegrationGates.RjwModActive;
-        IsActiveNow();
-        if (parent is Pawn p)
+
+        // 120tick：慢变健康维护（含可能「从不泌乳→泌乳」）；须在 Active 早退之前。
+        if (parent.IsHashIntervalTick(120))
         {
-            if (!rjw)
+            EnsureEntriesCacheDirtyIfBreastCountChanged();
+            if (rjw && Pawn != null)
+            {
+                MilkRelatedHealthHelper.EnsureLactatingHediffFromConditions(Pawn);
+                ApplyDrugInducedLactationEffects();
+            }
+        }
+
+        IsActiveNow();
+
+        // 非活动：跳过容量/组织适应/进水；胀满/瘀积仅在有奶量时偶尔更新。
+        if (!cachedActive)
+        {
+            if (parent.IsHashIntervalTick(120) && rjw && Pawn != null && Fullness > 0.001f)
+            {
+                MilkRelatedHealthHelper.UpdateBreastsEngorged(Pawn, this);
+                MilkRelatedHealthHelper.UpdateLactationalMilkStasis(Pawn, this);
+            }
+            if (!rjw && parent is Pawn)
             {
                 cachedBaseMaxFullness = 0f;
                 maxFullness = 0f;
                 lastBaseCapacityTick = now;
                 if (Fullness > 0f) SetFullness(0f, 0f);
             }
-            else
-            {
-                bool tissue = MilkCumSettings.enableTissueAdaptation;
-                if (cachedEntries == null || (now - lastBaseCapacityTick) > BaseCapacityCacheInterval)
-                {
-                    float dualBase = RjwBreastPoolEconomy.GetTotalDualPoolBaseCapacityBeforeAdaptation(p);
-                    cachedBaseMaxFullness = dualBase >= 0.01f
-                        ? dualBase
-                        : Mathf.Max(0.01f, p.GetLeftBreastCapacityFactor() + p.GetRightBreastCapacityFactor());
-                    lastBaseCapacityTick = now;
-                }
-                float baseMax = cachedBaseMaxFullness;
-                if (tissue)
-                {
-                    float effectiveMax = baseMax + CapacityAdaptation;
-                    float P = effectiveMax > 0f ? Mathf.Clamp01(Fullness / effectiveMax) : 0f;
-                    float daysPassed = 60f / GenDate.TicksPerDay;
-                    float theta = Mathf.Max(0f, MilkCumSettings.adaptationTheta);
-                    float omega = Mathf.Max(0f, MilkCumSettings.adaptationOmega);
-                    capacityAdaptationFast += daysPassed * (theta * Mathf.Max(P - 0.80f, 0f) - omega * (1f - P));
-                    capacityRemodelSlow += daysPassed * (
-                        Mathf.Max(0f, MilkCumSettings.adaptationSlowTheta) * Mathf.Max(P - 0.90f, 0f)
-                        - Mathf.Max(0f, MilkCumSettings.adaptationSlowOmega) * Mathf.Max(0f, 0.95f - P));
-                    float capMax = baseMax * Mathf.Clamp(MilkCumSettings.adaptationCapMaxRatio, 0f, 1f);
-                    capacityAdaptationFast = Mathf.Clamp(capacityAdaptationFast, 0f, capMax);
-                    capacityRemodelSlow = Mathf.Clamp(capacityRemodelSlow, 0f, capMax);
-                }
-                maxFullness = baseMax + CapacityAdaptation;
-                if (tissue) SetEntriesCacheDirty();
-                var entriesForCap = GetCachedEntries();
-                float stretchTotal = entriesForCap.Count > 0 ? SumStretchCapsForEntries(entriesForCap) : maxFullness;
-                if (Fullness > stretchTotal) SetFullness(stretchTotal, stretchTotal);
-                TryBridgeExternalWrites(stretchTotal);
-            }
+            return;
         }
-        if (parent.IsHashIntervalTick(120))
+
+        if (parent is Pawn p && rjw)
         {
-            EnsureEntriesCacheDirtyIfBreastCountChanged();
-            if (rjw)
+            bool tissue = MilkCumSettings.enableTissueAdaptation;
+            if (cachedEntries == null || (now - lastBaseCapacityTick) > BaseCapacityCacheInterval)
             {
-                MilkRelatedHealthHelper.EnsureLactatingHediffFromConditions(Pawn);
-                ApplyDrugInducedLactationEffects();
-                MilkRelatedHealthHelper.UpdateBreastsEngorged(Pawn, this);
-                MilkRelatedHealthHelper.UpdateLactationalMilkStasis(Pawn, this);
+                float dualBase = RjwBreastPoolEconomy.GetTotalDualPoolBaseCapacityBeforeAdaptation(p);
+                cachedBaseMaxFullness = dualBase >= 0.01f
+                    ? dualBase
+                    : Mathf.Max(0.01f, p.GetLeftBreastCapacityFactor() + p.GetRightBreastCapacityFactor());
+                lastBaseCapacityTick = now;
             }
+            float baseMax = cachedBaseMaxFullness;
+            if (tissue)
+            {
+                float effectiveMax = baseMax + CapacityAdaptation;
+                float P = effectiveMax > 0f ? Mathf.Clamp01(Fullness / effectiveMax) : 0f;
+                float daysPassed = 60f / GenDate.TicksPerDay;
+                float theta = Mathf.Max(0f, MilkCumSettings.adaptationTheta);
+                float omega = Mathf.Max(0f, MilkCumSettings.adaptationOmega);
+                capacityAdaptationFast += daysPassed * (theta * Mathf.Max(P - 0.80f, 0f) - omega * (1f - P));
+                capacityRemodelSlow += daysPassed * (
+                    Mathf.Max(0f, MilkCumSettings.adaptationSlowTheta) * Mathf.Max(P - 0.90f, 0f)
+                    - Mathf.Max(0f, MilkCumSettings.adaptationSlowOmega) * Mathf.Max(0f, 0.95f - P));
+                float capMax = baseMax * Mathf.Clamp(MilkCumSettings.adaptationCapMaxRatio, 0f, 1f);
+                capacityAdaptationFast = Mathf.Clamp(capacityAdaptationFast, 0f, capMax);
+                capacityRemodelSlow = Mathf.Clamp(capacityRemodelSlow, 0f, capMax);
+            }
+            maxFullness = baseMax + CapacityAdaptation;
+            if (tissue) SetEntriesCacheDirty();
+            var entriesForCap = GetCachedEntries();
+            float stretchTotal = entriesForCap.Count > 0 ? SumStretchCapsForEntries(entriesForCap) : maxFullness;
+            if (Fullness > stretchTotal) SetFullness(stretchTotal, stretchTotal);
+            TryBridgeExternalWrites(stretchTotal);
         }
-        if (!cachedActive) return;
+
+        if (parent.IsHashIntervalTick(120) && rjw && Pawn != null)
+        {
+            MilkRelatedHealthHelper.UpdateBreastsEngorged(Pawn, this);
+            MilkRelatedHealthHelper.UpdateLactationalMilkStasis(Pawn, this);
+        }
+
         var map = Pawn?.MapHeld;
         bool onCurrentMap = map != null && map == Find.CurrentMap;
         int interval = onCurrentMap ? 60 : (map == null ? PoolModelConstants.LODIntervalNotOnMapTicks : 300);
@@ -351,6 +364,9 @@ public partial class CompEquallyMilkable : CompMilkable
                 inflowEventBurstTicksRemaining = Mathf.Max(0, inflowEventBurstTicksRemaining - 60);
             if (Pawn != null && Pawn.IsInLactatingState())
             {
+                if (Pawn.LactatingHediffComp() is { } lactatingComp
+                    && lactatingComp.TryConsumeNextPermanentGainMilestone())
+                    RJWLactatingBreastSizeGameComponent.ApplyPermanentBreastGain(Pawn);
                 RJWLactatingBreastSizeGameComponent.SyncRJWBreastSeverityFromPool(Pawn);
                 RjwExtendedCouplings.ApplyHighPoolThoughtIfNeeded(Pawn, this);
             }
@@ -367,7 +383,9 @@ public partial class CompEquallyMilkable : CompMilkable
     {
         allowedBreastfeeders?.RemoveAll(p => p == null || p.Destroyed);
         allowedMilkers?.RemoveAll(p => p == null || p.Destroyed);
+        allowedMachineMilkers?.RemoveAll(p => p == null || p.Destroyed);
         allowedConsumers?.RemoveAll(p => p == null || p.Destroyed);
+        allowedCumConsumers?.RemoveAll(p => p == null || p.Destroyed);
     }
 
     /// <summary>药物诱发泌乳时仅添加 EM_LactatingGain。每 120 tick 检查一次，状态变化时才增删（有缓存，减少重复查找）</summary>

@@ -5,14 +5,8 @@ namespace MilkCum.UI;
 /// <summary>各设置子页「恢复本页默认」——与字段初始值 / Scribe 默认一致。</summary>
 public static class SettingsPageDefaults
 {
-	public static void ResetPermissionsGlobal()
+	public static void ResetPrivacyAndMenu()
 	{
-		MilkCumSettings.defaultSucklerIncludeChildren = true;
-		MilkCumSettings.defaultSucklerIncludeLover = true;
-		MilkCumSettings.defaultSucklerIncludeSpouse = true;
-		MilkCumSettings.defaultSucklerExcludeParents = true;
-		MilkCumSettings.enableEmergencyOtherInfantNursing = true;
-		MilkCumSettings.enableWetNurseSurrogacy = false;
 		MilkCumSettings.enableNursingPrivacyMood = true;
 		MilkCumSettings.enableMilkingPrivacyMood = true;
 		MilkCumSettings.emergencyNursingCooldownHours = 6;

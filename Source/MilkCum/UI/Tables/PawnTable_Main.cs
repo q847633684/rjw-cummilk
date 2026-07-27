@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using MilkCum.Core;
+using MilkCum.Core.Settings;
+using MilkCum.Fluids.Lactation.Helpers;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -71,52 +73,69 @@ public class MainTabWindow : MainTabWindow_PawnTable
     }
     private static Map MapOrNull => Find.CurrentMap;
 
+    /// <summary>
+    /// 奶表格行：需有 Equally Comp 与 MilkSettings。
+    /// Comp 收窄后异种族可能缺 props——打开表格时对候选 Pawn 惰性补 props/Comp，避免空表。
+    /// </summary>
+    private static bool AppearsInMilkTable(Pawn p)
+    {
+        if (p?.def == null) return false;
+        if (p.CompEquallyMilkable()?.MilkSettings != null) return true;
+        // 惰性：Humanlike，或已有 Milkable / 设置可挤时补 Def props 再取 Comp
+        if (!p.RaceProps.Humanlike
+            && p.def.GetCompProperties<CompProperties_Milkable>() == null
+            && !MilkCumSettings.IsMilkable(p))
+            return false;
+        MilkCumSettings.EnsureEqualMilkableCompOnDef(p.def);
+        return p.CompEquallyMilkable()?.MilkSettings != null;
+    }
+
     private Func<IEnumerable<Pawn>> AllPawnsOption() => () =>
     {
         Map map = MapOrNull;
         if (map?.mapPawns == null) return Enumerable.Empty<Pawn>();
-        return map.mapPawns.AllPawns.Where(p => (p.Faction == Faction.OfPlayer || p.IsPrisonerOfColony || p.IsSlaveOfColony || p.IsEntity || p.IsOnHoldingPlatform) && p.CompEquallyMilkable()?.MilkSettings != null == true);
+        return map.mapPawns.AllPawns.Where(p => (p.Faction == Faction.OfPlayer || p.IsPrisonerOfColony || p.IsSlaveOfColony || p.IsEntity || p.IsOnHoldingPlatform) && AppearsInMilkTable(p));
     };
     private Func<IEnumerable<Pawn>> HumanPawnsOption() => () =>
     {
         Map map = MapOrNull;
         if (map?.mapPawns == null) return Enumerable.Empty<Pawn>();
-        return map.mapPawns.AllPawns.Where(p => p.RaceProps.Humanlike && (p.Faction == Faction.OfPlayer || p.IsPrisonerOfColony || p.IsSlaveOfColony) && p.CompEquallyMilkable()?.MilkSettings != null == true);
+        return map.mapPawns.AllPawns.Where(p => p.RaceProps.Humanlike && (p.Faction == Faction.OfPlayer || p.IsPrisonerOfColony || p.IsSlaveOfColony) && AppearsInMilkTable(p));
     };
     private Func<IEnumerable<Pawn>> ColonistPawnsOption() => () =>
     {
         Map map = MapOrNull;
         if (map?.mapPawns == null) return Enumerable.Empty<Pawn>();
-        return map.mapPawns.AllPawns.Where(p => p.IsColonist && !p.IsPrisonerOfColony && !p.IsSlaveOfColony && p.CompEquallyMilkable()?.MilkSettings != null == true);
+        return map.mapPawns.AllPawns.Where(p => p.IsColonist && !p.IsPrisonerOfColony && !p.IsSlaveOfColony && AppearsInMilkTable(p));
     };
     private Func<IEnumerable<Pawn>> PrisonerPawnsOption() => () =>
     {
         Map map = MapOrNull;
         if (map?.mapPawns == null) return Enumerable.Empty<Pawn>();
-        return map.mapPawns.AllPawns.Where(p => p.IsPrisonerOfColony && p.CompEquallyMilkable()?.MilkSettings != null == true);
+        return map.mapPawns.AllPawns.Where(p => p.IsPrisonerOfColony && AppearsInMilkTable(p));
     };
     private Func<IEnumerable<Pawn>> SlavePawnsOption() => () =>
     {
         Map map = MapOrNull;
         if (map?.mapPawns == null) return Enumerable.Empty<Pawn>();
-        return map.mapPawns.AllPawns.Where(p => p.IsSlaveOfColony && p.CompEquallyMilkable()?.MilkSettings != null == true);
+        return map.mapPawns.AllPawns.Where(p => p.IsSlaveOfColony && AppearsInMilkTable(p));
     };
     private Func<IEnumerable<Pawn>> AnimalPawnsOption() => () =>
     {
         Map map = MapOrNull;
         if (map?.mapPawns == null) return Enumerable.Empty<Pawn>();
-        return map.mapPawns.AllPawns.Where(p => p.RaceProps.Animal && p.Faction == Faction.OfPlayer && p.CompEquallyMilkable()?.MilkSettings != null == true);
+        return map.mapPawns.AllPawns.Where(p => p.RaceProps.Animal && p.Faction == Faction.OfPlayer && AppearsInMilkTable(p));
     };
     private Func<IEnumerable<Pawn>> MechanoidPawnsOption() => () =>
     {
         Map map = MapOrNull;
         if (map?.mapPawns == null) return Enumerable.Empty<Pawn>();
-        return map.mapPawns.AllPawns.Where(p => p.IsColonyMech && p.CompEquallyMilkable()?.MilkSettings != null == true);
+        return map.mapPawns.AllPawns.Where(p => p.IsColonyMech && AppearsInMilkTable(p));
     };
     private Func<IEnumerable<Pawn>> EntityPawnsOption() => () =>
     {
         Map map = MapOrNull;
         if (map?.mapPawns == null) return Enumerable.Empty<Pawn>();
-        return map.mapPawns.AllPawns.Where(p => (p.IsEntity || p.IsOnHoldingPlatform) && p.CompEquallyMilkable()?.MilkSettings != null == true);
+        return map.mapPawns.AllPawns.Where(p => (p.IsEntity || p.IsOnHoldingPlatform) && AppearsInMilkTable(p));
     };
 }

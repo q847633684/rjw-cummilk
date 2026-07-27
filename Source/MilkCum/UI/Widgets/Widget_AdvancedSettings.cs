@@ -20,22 +20,9 @@ using static MilkCum.Core.Constants.Constants;
 namespace MilkCum.UI;
 public partial class Widget_AdvancedSettings
 {
-	/// <summary>泌乳相关设置页内二级标题：灰标题 + 可选说明，与下方控件成组。</summary>
+	/// <summary>泌乳相关设置页内二级标题：对齐 RJW 黄 Medium + 可选灰说明。</summary>
 	private static void DrawEmUISectionHeading(Listing_Standard list, string titleKey, string descKey = null, float gapBefore = 10f)
-	{
-		if (gapBefore > 0f)
-			list.Gap(gapBefore);
-		GUI.color = Color.gray;
-		list.Label(titleKey.Translate());
-		if (descKey != null)
-		{
-			string d = descKey.Translate();
-			if (!string.IsNullOrEmpty(d))
-				list.Label(d);
-		}
-		GUI.color = Color.white;
-		list.Gap(4f);
-	}
+		=> SettingsWidgets.SectionHeading(list, titleKey, descKey, gapBefore);
 
 	/// <summary>与 RJW / 原版习惯一致：每子区段在视口高度之上额外需要的高度（上一帧由 Listing 测量）。</summary>
 	private readonly Dictionary<int, float> _advancedSectionScrollExtras = new();
@@ -88,8 +75,6 @@ public partial class Widget_AdvancedSettings
 				return DrawCattleConditioningSection(content);
 			return content.height;
 		}
-		if (mainTab == (int)MainTabIndex.Permissions && subTab == 0)
-			return DrawPermissionsMenuSection(content);
 		if (mainTab == (int)MainTabIndex.Integrations)
 			return DrawIntegrationSectionExtended(content);
 		return content.height;

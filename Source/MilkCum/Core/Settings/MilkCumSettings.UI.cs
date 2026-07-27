@@ -18,18 +18,19 @@ internal partial class MilkCumSettings
 	private static Widget_AdvancedSettings advancedSettings;
 	private static Widget_BreastfeedSettings breastfeedSettings;
 	private static Widget_GeneSetting geneSetting;
-	private static Widget_DefaultSetting defaultSettingWidget;
 	private static Widget_CumpilationSettings cumpilationSettings;
 	private static Widget_NectarSettings nectarSettings;
 	private static Widget_RaceOverrides raceOverridesWidget;
 	private int _prevMainTabForPawnCache = int.MinValue;
 
-	private readonly List<TabRecord> _mainTabsScratch = new();
-	private readonly List<TabRecord> _subTabsScratch = new();
+	/// <summary>每个主 Tab 记住上次子页，切换回来时还原。</summary>
+	private readonly Dictionary<int, int> _lastSubByMain = new();
+
+	private readonly List<(int index, string label)> _mainTabsScratch = new();
+	private readonly List<string> _subLabelsScratch = new();
 
 	public void DoWindowContents(Rect inRect)
 	{
-		// TabDrawer 标签画在 rect.y 之上（高度 TabHeight），开关与 Tab 行之间必须预留该高度，否则会叠在一起。
 		DrawAdvancedModeToggle(ref inRect);
 		EnsureTabVisible();
 
@@ -42,16 +43,26 @@ internal partial class MilkCumSettings
 		}
 		_prevMainTabForPawnCache = mainTabIndex;
 
-		float tabH = TabDrawer.TabHeight;
-		BuildMainTabs(_mainTabsScratch);
-		inRect.yMin += tabH;
-		TabDrawer.DrawTabs(inRect, _mainTabsScratch);
-
-		BuildSubTabs(_subTabsScratch);
-		if (_subTabsScratch.Count > 0)
+		BuildMainTabList(_mainTabsScratch);
+		float mainH = SettingsTabChrome.DrawMainTabs(inRect, _mainTabsScratch, mainTabIndex, idx =>
 		{
-			inRect.yMin += tabH;
-			TabDrawer.DrawTabs(inRect, _subTabsScratch);
+			if (idx == mainTabIndex) return;
+			_lastSubByMain[mainTabIndex] = subTabIndex;
+			mainTabIndex = idx;
+			subTabIndex = _lastSubByMain.TryGetValue(idx, out int remembered) ? remembered : 0;
+			EnsureTabVisible();
+		});
+		inRect.yMin += mainH;
+
+		BuildSubLabelList(_subLabelsScratch);
+		if (_subLabelsScratch.Count > 0)
+		{
+			float subH = SettingsTabChrome.DrawSubChips(inRect, _subLabelsScratch, subTabIndex, i =>
+			{
+				subTabIndex = i;
+				_lastSubByMain[mainTabIndex] = i;
+			});
+			inRect.yMin += subH;
 		}
 
 		Widgets.DrawMenuSection(inRect);
@@ -59,7 +70,6 @@ internal partial class MilkCumSettings
 
 		bool useAdvancedSettings =
 			(mainTabIndex == (int)MainTabIndex.Lactation && subTabIndex > 0)
-			|| (mainTabIndex == (int)MainTabIndex.Permissions && subTabIndex == 0)
 			|| mainTabIndex == (int)MainTabIndex.Integrations
 			|| mainTabIndex == (int)MainTabIndex.Debug;
 		if (useAdvancedSettings)
@@ -81,13 +91,6 @@ internal partial class MilkCumSettings
 			case (int)MainTabIndex.Nectar:
 				nectarSettings ??= new Widget_NectarSettings();
 				nectarSettings.Draw(contentRect);
-				break;
-			case (int)MainTabIndex.Permissions:
-				defaultSettingWidget ??= new Widget_DefaultSetting(colonistSetting, slaveSetting, prisonerSetting, animalSetting, mechSetting, entitySetting);
-				if (subTabIndex == 0)
-					advancedSettings.DrawSection(contentRect, (int)MainTabIndex.Permissions, 0);
-				else
-					defaultSettingWidget.Draw(contentRect);
 				break;
 			case (int)MainTabIndex.Integrations:
 				advancedSettings.DrawSection(contentRect, (int)MainTabIndex.Integrations, subTabIndex);
@@ -120,7 +123,6 @@ internal partial class MilkCumSettings
 			settingsAdvancedMode = adv;
 			EnsureTabVisible();
 		}
-		// 下一行 Tab 会画在 yMin 上方 TabHeight，这里只推进开关自身高度；Tab 行间距在 DoWindowContents 里用 TabHeight 预留。
 		inRect.yMin = row.yMax + 4f;
 	}
 
@@ -138,7 +140,7 @@ internal partial class MilkCumSettings
 			subTabIndex = 0;
 	}
 
-	private void BuildMainTabs(List<TabRecord> into)
+	private void BuildMainTabList(List<(int index, string label)> into)
 	{
 		into.Clear();
 		void Add(MainTabIndex tab, string key)
@@ -146,26 +148,22 @@ internal partial class MilkCumSettings
 			int idx = (int)tab;
 			if (!SettingsTabDefs.IsMainTabVisible(idx, settingsAdvancedMode))
 				return;
-			into.Add(new TabRecord(key.Translate(), () => { mainTabIndex = idx; subTabIndex = 0; }, mainTabIndex == idx));
+			into.Add((idx, key.Translate()));
 		}
 
 		Add(MainTabIndex.Lactation, "EM.Tab.Lactation");
 		Add(MainTabIndex.Semen, "EM.Tab.Semen");
 		Add(MainTabIndex.Nectar, "EM.Tab.Nectar");
-		Add(MainTabIndex.Permissions, "EM.Tab.Permissions");
 		Add(MainTabIndex.Data, "EM.Tab.Data");
 		Add(MainTabIndex.Integrations, "EM.Tab.Integrations");
 		Add(MainTabIndex.Debug, "EM.Tab.Debug");
 	}
 
-	private void BuildSubTabs(List<TabRecord> into)
+	private void BuildSubLabelList(List<string> into)
 	{
 		into.Clear();
 		string[] keys = SettingsTabDefs.GetSubTabKeys(mainTabIndex, settingsAdvancedMode);
 		for (int i = 0; i < keys.Length; i++)
-		{
-			int captured = i;
-			into.Add(new TabRecord(keys[i].Translate(), () => subTabIndex = captured, subTabIndex == captured));
-		}
+			into.Add(keys[i].Translate());
 	}
 }

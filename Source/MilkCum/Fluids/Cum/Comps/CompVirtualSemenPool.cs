@@ -17,15 +17,43 @@ namespace MilkCum.Fluids.Cum.Comps;
 public class CompVirtualSemenPool : ThingComp
 {
     private const string ObsoletePerPartSemenPrefix = "Semen_";
+    /// <summary>累计 deltaDays，按 RefillIntervalTicks 批量写入，避免每 tick Build+Refill。</summary>
+    private const int RefillIntervalTicks = 250;
+    private const int EntriesCacheTicks = 600;
 
     private Dictionary<string, float> fullnessByKey = new Dictionary<string, float>();
+    private float pendingRefillDays;
+    private List<FluidPoolEntry> cachedEntries;
+    private int cachedEntriesTick = -1;
+    private readonly HashSet<string> pruneValidScratch = new();
+    private readonly List<string> pruneRemoveScratch = new();
 
     public override void CompTickInterval(int delta)
     {
         if (!MilkCumSettings.Cum_EnableVirtualSemenPool) return;
         if (parent is not Pawn pawn) return;
-        float days = delta / (float)GenDate.TicksPerDay;
-        Refill(pawn, days);
+        pendingRefillDays += delta / (float)GenDate.TicksPerDay;
+        if (!pawn.IsHashIntervalTick(RefillIntervalTicks)) return;
+        float days = pendingRefillDays;
+        pendingRefillDays = 0f;
+        if (days > 0f)
+            Refill(pawn, days);
+    }
+
+    private List<FluidPoolEntry> GetCachedEntries(Pawn pawn, bool forceRebuild = false)
+    {
+        int now = Find.TickManager.TicksGame;
+        if (!forceRebuild && cachedEntries != null && cachedEntriesTick >= 0 && (now - cachedEntriesTick) < EntriesCacheTicks)
+            return cachedEntries;
+        cachedEntries = RjwSemenPoolEconomy.BuildSemenPoolEntries(pawn);
+        cachedEntriesTick = now;
+        return cachedEntries;
+    }
+
+    private void InvalidateEntriesCache()
+    {
+        cachedEntries = null;
+        cachedEntriesTick = -1;
     }
 
     public override void PostExposeData()
@@ -33,6 +61,8 @@ public class CompVirtualSemenPool : ThingComp
         base.PostExposeData();
         Scribe_Collections.Look(ref fullnessByKey, "EM.FluidSitesSemen", LookMode.Value, LookMode.Value);
         fullnessByKey ??= new Dictionary<string, float>();
+        if (Scribe.mode == LoadSaveMode.LoadingVars)
+            InvalidateEntriesCache();
     }
 
     /// <summary>扣减虚拟池并返回实际可供射精的体量；<paramref name="registerForFluidRecords"/> 为口交记录补丁提供登记。</summary>
@@ -42,7 +72,7 @@ public class CompVirtualSemenPool : ThingComp
         if (!MilkCumSettings.Cum_EnableVirtualSemenPool || nominal <= 0f) return nominal;
         if (!RjwSemenPoolEconomy.IsPenisLikeSemenPart(part)) return nominal;
 
-        List<FluidPoolEntry> entries = RjwSemenPoolEconomy.BuildSemenPoolEntries(pawn);
+        List<FluidPoolEntry> entries = GetCachedEntries(pawn);
         if (entries.Count == 0) return nominal;
 
         PreparePoolState(entries);
@@ -241,7 +271,7 @@ public class CompVirtualSemenPool : ThingComp
 
     private void Refill(Pawn pawn, float deltaDays)
     {
-        List<FluidPoolEntry> entries = RjwSemenPoolEconomy.BuildSemenPoolEntries(pawn);
+        List<FluidPoolEntry> entries = GetCachedEntries(pawn);
         if (entries.Count == 0)
         {
             fullnessByKey.Clear();
@@ -269,14 +299,14 @@ public class CompVirtualSemenPool : ThingComp
 
     private void PruneOrphanKeys(List<FluidPoolEntry> entries)
     {
-        var valid = new HashSet<string>();
+        pruneValidScratch.Clear();
         for (int i = 0; i < entries.Count; i++)
-            if (!string.IsNullOrEmpty(entries[i].Key)) valid.Add(entries[i].Key);
-        var toRemove = new List<string>();
+            if (!string.IsNullOrEmpty(entries[i].Key)) pruneValidScratch.Add(entries[i].Key);
+        pruneRemoveScratch.Clear();
         foreach (string k in fullnessByKey.Keys)
-            if (!valid.Contains(k)) toRemove.Add(k);
-        for (int i = 0; i < toRemove.Count; i++)
-            fullnessByKey.Remove(toRemove[i]);
+            if (!pruneValidScratch.Contains(k)) pruneRemoveScratch.Add(k);
+        for (int i = 0; i < pruneRemoveScratch.Count; i++)
+            fullnessByKey.Remove(pruneRemoveScratch[i]);
     }
 
     /// <summary>健康页：左/右虚拟睾丸槽当前量与容量。</summary>
@@ -285,7 +315,7 @@ public class CompVirtualSemenPool : ThingComp
         var result = new List<(FluidSiteKind, float, float)>();
         if (pawn == null || parent != pawn) return result;
         if (!MilkCumSettings.Cum_EnableVirtualSemenPool) return result;
-        List<FluidPoolEntry> entries = RjwSemenPoolEconomy.BuildSemenPoolEntries(pawn);
+        List<FluidPoolEntry> entries = GetCachedEntries(pawn);
         if (entries.Count == 0) return result;
         PreparePoolState(entries);
         for (int i = 0; i < entries.Count; i++)

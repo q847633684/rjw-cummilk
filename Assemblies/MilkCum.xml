@@ -176,6 +176,16 @@
         <member name="T:MilkCum.CattleConditioning.MC_DisableAtHediffStage">
             <summary>Human Cattle 同源：高畜化阶段禁用部分 Thought（由 ThoughtUtility Postfix 读取）。</summary>
         </member>
+        <member name="T:MilkCum.CattleConditioning.MC_DisableAtHediffStageThoughtInjector">
+            <summary>
+            启动时向目标 ThoughtDef 注入 <see cref="T:MilkCum.CattleConditioning.MC_DisableAtHediffStage"/>，替代原巨型 XML
+            <c>Patches/MC_Cattle_ThoughtDefPatches.xml</c>（见记忆库 design/CattleConditioning子系统）。
+            参数与原补丁一致：hediffDef=MC_CattleConditioning、minStageIndex=6；幂等、缺失 Def 静默跳过。
+            </summary>
+        </member>
+        <member name="F:MilkCum.CattleConditioning.MC_DisableAtHediffStageThoughtInjector.TargetThoughtDefNames">
+            <summary>原 XML 中全部目标 ThoughtDef defName（289）。</summary>
+        </member>
         <member name="T:MilkCum.CattleConditioning.MC_MilkingSeverityUtility">
             <summary>Human Cattle <c>MilkingSeverityUtility</c> 移植。单阶段 <c>Lactating</c>（MilkCum）走简化加严重度；畜化仍走门控。</summary>
         </member>
@@ -365,15 +375,40 @@
         <member name="F:MilkCum.Core.MilkCumDefOf.MC_Issue_NursingMilkSource">
             <summary>跨物种哺乳议题；与 Mods/Ideology/Defs/MC_CattleIdeology_NursingMilkSource.xml 同步。</summary>
         </member>
+        <member name="T:MilkCum.Core.MilkCumSafeBoot">
+            <summary>
+            进图硬崩二分用：模组根目录存在文件 <c>SAFEBOOT</c>（无扩展名）时，跳过全部 Harmony / Comp 替换 / 启动注入。
+            Defs 与贴图仍加载。验证完后删除该文件并重启。
+            </summary>
+        </member>
+        <member name="F:MilkCum.Core.ModInit.MainHarmonyPatchTypes">
+             <summary>
+             主 Harmony 实例显式 Patch 类型表。新增带 <see cref="T:HarmonyLib.HarmonyPatch"/> 的类必须登记到此列表
+            （RJW/Pipe 独立实例与 ApplyIfPossible/Gates 可选补丁除外）。禁止对本 DLL 再 GetTypes 全扫 / PatchAll。
+             分类见 记忆库/docs/HarmonyPatch主题清单.md。
+             </summary>
+        </member>
+        <member name="M:MilkCum.Core.ModInit.BootstrapDeferredDefScans">
+            <summary>
+            AllDefs 扫描类启动工作：从 StaticConstructorOnStartup 挪到 PostLoadLong，减轻 CallAll。
+            Job/菜单依赖这些列表时通常已过 PostLoadLong，幂等可重复调用。
+            </summary>
+        </member>
         <member name="M:MilkCum.Core.ModInit.DirtyAllBreastPoolEntryCaches">
             <summary>改拓扑设置后脏化全图乳池条目缓存，触发键迁移（ADR-007）。</summary>
+        </member>
+        <member name="M:MilkCum.Core.ModInit.ApplyDefClassSwapsEarly">
+            <summary>
+            与 <c>Patches/LactatingPatch.xml</c>（已替换 Lactating 的 Comp）必须同帧就绪。
+            CallAll 时立刻执行，避免地图生成早于 PostLoadLong。
+            </summary>
         </member>
         <member name="T:MilkCum.Core.Settings.MilkCumSettings">
             <summary>`MilkCumSettings` 的查询/计算型访问器分块。</summary>
             <summary>与 RJW Balls &amp; Ovaries（性腺模组）联动开关；默认全开，仅在检测到该模组时生效。</summary>
             <summary>`MilkCumSettings` 的 Cum/Leak 配置分块与序列化。</summary>
             <summary>`MilkCumSettings` 的数据映射、默认产物与相关序列化分块。</summary>
-            <summary>伦理/代哺/初乳等设置（ADR-009/010）。</summary>
+            <summary>伦理/初乳等（紧急代哺总闸在产主 MilkSettings；湿妈已删除）。</summary>
             <summary>`MilkCumSettings` 的流体模型参数、公式方法与序列化分块。</summary>
             <summary>`MilkCumSettings` 妹汁配置。见 ADR-011 / ADR-012 / ADR-013。</summary>
             <summary>拟真子系统 SYS-01～10：默认全开（新安装或设置中无存档键时），SYS-10 泌乳建立除外；已写入 Mod 设置的键仍按保存值读取。见 记忆库/design/拟真子系统开关清单与优先级.md。</summary>
@@ -410,18 +445,6 @@
         <member name="F:MilkCum.Core.Settings.MilkCumSettings.cattleConditioningMoodyChance">
             <summary>满畜化挤奶时开启 Moody（心情进水因子）的概率；对齐 HC <c>moodyCattleChance</c> 默认 0.03。</summary>
         </member>
-        <member name="F:MilkCum.Core.Settings.MilkCumSettings.defaultSucklerIncludeChildren">
-            <summary>默认允许用奶规则（名单为空时）：是否把「子女」算入默认允许。</summary>
-        </member>
-        <member name="F:MilkCum.Core.Settings.MilkCumSettings.defaultSucklerIncludeLover">
-            <summary>默认允许用奶规则：是否把「恋人」算入默认允许。</summary>
-        </member>
-        <member name="F:MilkCum.Core.Settings.MilkCumSettings.defaultSucklerIncludeSpouse">
-            <summary>默认允许用奶规则：是否把「配偶」算入默认允许。</summary>
-        </member>
-        <member name="F:MilkCum.Core.Settings.MilkCumSettings.defaultSucklerExcludeParents">
-            <summary>默认允许用奶规则：是否排除「父母」（母亲/父亲）。</summary>
-        </member>
         <member name="F:MilkCum.Core.Settings.MilkCumSettings.milkNutritionPerPoolUnit">
             <summary>每 1 池单位乳汁含多少营养（饱食条单位）。乳房容量≠营养；默认 0.15 ≈ 满 1 池单位提供 15% 饱食条。</summary>
         </member>
@@ -438,7 +461,7 @@
             <summary>回缩吸收效率，0~1：吸收的池单位折成营养的比例，默认 0.5 避免满池挂机过强。</summary>
         </member>
         <member name="F:MilkCum.Core.Settings.MilkCumSettings.settingsAdvancedMode">
-            <summary>专业设置模式：显示精液/妹汁/数据及泌乳专家子页；关=简易（泌乳日常+权限+联动）。见 UI审阅结论 §9。</summary>
+            <summary>专业设置模式：显示精液/妹汁/数据及泌乳专家子页；关=简易（泌乳日常+联动）。</summary>
         </member>
         <member name="F:MilkCum.Core.Settings.MilkCumSettings.lactationPoolTickLog">
             <summary>DevMode 且勾选时，每 60 tick 输出泌乳小人的营养/奶池/回缩/吸奶明细到日志。</summary>
@@ -467,8 +490,11 @@
             见 记忆库/design/SeekBoobfeed精简找奶.md；禁止依赖 HC。
             </summary>
         </member>
-        <member name="M:MilkCum.Core.Settings.MilkCumSettings.EnsureBreastfeedSettingsObjects">
-            <summary>哺乳三类设置：Scribe 或加载顺序异常后可能为 null；UI 与存档后统一由此补全。</summary>
+        <member name="F:MilkCum.Core.Settings.MilkCumSettings.AnimalBabyAgeYears">
+            <summary>动物断奶年龄（生物年）；大于此且非 Baby 阶段视为成人。</summary>
+        </member>
+        <member name="F:MilkCum.Core.Settings.MilkCumSettings.MechanoidBabyAgeYears">
+            <summary>机械断奶年龄（生物年）；默认极大，几乎仅看 life stage。</summary>
         </member>
         <member name="F:MilkCum.Core.Settings.MilkCumSettings.rjwBreastCapacityCoefficient">
             <summary>RJW 胸围容量系数：单侧基容量 = RJW <c>BreastSize.volume</c>（升）× 本系数（再裁剪上限）；无有效体积则为 0、不进池。默认 2。仅当 RJW（rim.job.world）在列表中时乳房池使用 RJW 数据。流速仍独立走 <c>GetFluidMultiplier</c>。</summary>
@@ -572,26 +598,42 @@
         <member name="F:MilkCum.Core.Settings.MilkCumSettings.Cum_SemenPoolDaysForFullRefill">
             <summary>自空槽回满至容量所需的「游戏内日」时间（流速与 RJW 部位倍率相乘）。</summary>
         </member>
-        <member name="F:MilkCum.Core.Settings.MilkCumSettings.enableEmergencyOtherInfantNursing">
-            <summary>他婴紧急直接吸（ADR-009）。默认开。</summary>
+        <member name="M:MilkCum.Core.Settings.MilkCumSettings.GetMilkablePawns">
+            <summary>
+            设置页可配置种族列表（排序仅服务 UI）。
+            含 Humanlike/Animal/Mechanoid、已有 Milkable、设置/覆盖表已有条目；不含无关 race Def。
+            见 记忆库/design/启动期Milkable扫描收窄.md。
+            </summary>
+        </member>
+        <member name="M:MilkCum.Core.Settings.MilkCumSettings.GetPawnDefsNeedingMilkableCompEnsure">
+            <summary>启动/写设置时需保证/同步 <see cref="T:RimWorld.CompProperties_Milkable"/> 的种族（比 UI 列表更窄）。</summary>
+        </member>
+        <member name="M:MilkCum.Core.Settings.MilkCumSettings.IsMilkSettingsListCandidate(Verse.ThingDef)">
+            <summary>UI 列表候选：常见 pawn 类别 + 已配置/已有 Milkable。</summary>
+        </member>
+        <member name="M:MilkCum.Core.Settings.MilkCumSettings.NeedsEqualMilkableCompEnsure(Verse.ThingDef)">
+            <summary>
+            启动期 Comp 物化：已有 Milkable、设置映射/覆盖、AlwaysLactate，或 **全部 Humanlike**（奶表格/权限 UI 需要；
+            仅 Human 会导致异种族殖民者列表为空）。动物/机械体仍仅在已有 Milkable 或设置键时物化。
+            </summary>
+        </member>
+        <member name="M:MilkCum.Core.Settings.MilkCumSettings.EnsureEqualMilkableCompOnDef(Verse.ThingDef)">
+            <summary>奶表格等 UI 惰性物化种族 Milkable props（幂等）。</summary>
         </member>
         <member name="F:MilkCum.Core.Settings.MilkCumSettings.emergencyNursingCooldownHours">
             <summary>紧急吸成功后冷却（游戏小时）。</summary>
         </member>
-        <member name="F:MilkCum.Core.Settings.MilkCumSettings.enableWetNurseSurrogacy">
-            <summary>湿妈/代哺：自由殖民者婴可吸任意自由殖民者产主（须产主允许哺乳婴儿）。默认关。</summary>
-        </member>
         <member name="F:MilkCum.Core.Settings.MilkCumSettings.enableNursingPrivacyMood">
-            <summary>哺乳时旁观成人 → 产主心情（公开 vs 私密）。默认开。</summary>
+            <summary>哺乳时旁观成人 → 产主心情。</summary>
         </member>
         <member name="F:MilkCum.Core.Settings.MilkCumSettings.enableMilkingPrivacyMood">
-            <summary>挤奶时旁观成人 → 产主心情（公开 vs 私密）。默认开。</summary>
+            <summary>挤奶时旁观成人 → 产主心情。</summary>
         </member>
         <member name="F:MilkCum.Core.Settings.MilkCumSettings.colostrumDurationDays">
             <summary>初乳窗口（游戏日）。</summary>
         </member>
         <member name="F:MilkCum.Core.Settings.MilkCumSettings.colostrumQualityBonus">
-            <summary>初乳期瓶品质加成（加到 0～1 品质上后钳制）。</summary>
+            <summary>初乳期瓶品质加成。</summary>
         </member>
         <member name="F:MilkCum.Core.Settings.MilkCumSettings.overflowResidualFlowFactor">
             <summary>近满/顶满撑大时（≥满池阈值×撑大容量）压力系数下限抬升倍率（0~1）。</summary>
@@ -688,11 +730,14 @@
         <member name="F:MilkCum.Core.Settings.MilkCumSettings.realismEstablishmentMinMult">
             <summary>第 0 日进水相对满倍率的下限（与 1 之间线性插值）。</summary>
         </member>
+        <member name="F:MilkCum.Core.Settings.MilkCumSettings._lastSubByMain">
+            <summary>每个主 Tab 记住上次子页，切换回来时还原。</summary>
+        </member>
         <member name="M:MilkCum.Core.Settings.MilkCumSettings.EnsureTabVisible">
             <summary>简易模式下隐藏的主/子 Tab 被选中时，钳回可见项（mainTabIndex 为枚举值，不能用列表 Count 比较）。</summary>
         </member>
         <member name="T:MilkCum.Core.Settings.MainTabIndex">
-            <summary>设置主 Tab：按体液子系统 + 横切分层。默认简易模式仅显示泌乳/权限/联动；专业模式显示全部（含精液/妹汁/数据）。调试仅 DevMode。</summary>
+            <summary>设置主 Tab。简易默认泌乳+联动；专业含精液/妹汁/数据。调试仅 DevMode。</summary>
         </member>
         <member name="T:MilkCum.Core.Settings.MilkRiskSettings">
             <summary>乳腺炎与耐受相关的设置分组。</summary>
@@ -717,6 +762,9 @@
             泌乳子 Tab 在专业模式下的逻辑下标（与 <see cref="F:MilkCum.Core.Settings.SettingsTabDefs.LactationSubsAdvanced"/> 对齐）。
             简易模式仅 0/1；分发时用同一套常量，简易下不会出现 ≥2。
             </summary>
+        </member>
+        <member name="M:MilkCum.Core.Settings.SettingsTabDefs.IsMainTabVisible(System.Int32,System.Boolean)">
+            <summary>权限主 Tab 已删除。</summary>
         </member>
         <member name="T:MilkCum.Core.Stats.StatWorker_PawnOnlySafe">
             <summary>
@@ -989,6 +1037,9 @@
         </member>
         <member name="T:MilkCum.Fluids.Cum.Comps.CompVirtualSemenPool">
             <summary>左/右虚拟睾丸精池：每个 <see cref="T:Verse.Pawn"/> 一份 <c>fullnessByKey</c>；该小人身上可射精器官汇入两侧；存档键 TesticleLeft/TesticleRight。</summary>
+        </member>
+        <member name="F:MilkCum.Fluids.Cum.Comps.CompVirtualSemenPool.RefillIntervalTicks">
+            <summary>累计 deltaDays，按 RefillIntervalTicks 批量写入，避免每 tick Build+Refill。</summary>
         </member>
         <member name="M:MilkCum.Fluids.Cum.Comps.CompVirtualSemenPool.ConsumeForEjaculation(rjw.ISexPartHediff,System.Single,System.Boolean)">
             <summary>扣减虚拟池并返回实际可供射精的体量；<paramref name="registerForFluidRecords"/> 为口交记录补丁提供登记。</summary>
@@ -1314,6 +1365,27 @@
         <member name="M:MilkCum.Fluids.Cum.Leaking.LeakingUtility.GetAverageVaginalLooseness(Verse.Pawn)">
             <summary>获取目标 pawn 阴道部位平均松弛度（无阴道时返回 0）。</summary>
         </member>
+        <member name="T:MilkCum.Fluids.Cum.Leaking.AddComp">
+            <summary>
+            为人形种族注入密封精液 Comp。扫描挪到 <see cref="T:MilkCum.Core.ModInit"/> PostLoadLong，减轻 CallAll。
+            </summary>
+        </member>
+        <member name="T:MilkCum.Fluids.Cum.Leaking.ThingDefsDeflate">
+            <summary>
+            Deflate 桶/清洁物 Def 缓存。扫描挪到 <see cref="T:MilkCum.Core.ModInit"/> PostLoadLong；JobGiver 仅在进图后使用。
+            </summary>
+        </member>
+        <member name="M:MilkCum.Fluids.Cum.Leaking.ThingDefsDeflate.Refresh">
+            <summary>幂等：清空后按当前 AllDefs 重建。</summary>
+        </member>
+        <member name="T:MilkCum.Fluids.Cum.Leaking.Patch_GetDrawParms">
+            <summary>
+            泄精中隐藏衣物渲染（PawnRenderer.GetDrawParms）。
+            默认不挂补丁：进图硬崩日志常停在 SetAllGraphicsDirty / GetDrawParms 窗口，
+            try/catch 挡不住 ntdll ACCESS_VIOLATION；功能可忽略，优先避热路径。
+            若需恢复：在 ModInit 中调用 <see cref="M:MilkCum.Fluids.Cum.Leaking.Patch_GetDrawParms.ApplyIfPossible(HarmonyLib.Harmony)"/>。
+            </summary>
+        </member>
         <member name="T:MilkCum.Fluids.Cum.Leaking.Patch.Patch_SealCum_StopLeaking_MenstruationFluids">
             <summary>
             月经周期模组中子宫内 <c>RJW_Menstruation.Cum</c> 的自然衰减：密封时不应按泄漏系数衰减。
@@ -1321,7 +1393,10 @@
             </summary>
         </member>
         <member name="T:MilkCum.Fluids.Cum.Leaking.AnimalExtractCumRecipeInjector">
-            <summary>与 CumpilationLite 一致：为 ExtractCum 手术补充动物 recipeUsers。</summary>
+            <summary>
+            与 CumpilationLite 一致：为 ExtractCum 手术补充动物 recipeUsers。
+            扫描挪到 <see cref="T:MilkCum.Core.ModInit"/> PostLoadLong（幂等），减轻 CallAll。
+            </summary>
         </member>
         <member name="T:MilkCum.Fluids.Cum.Leaking.Settings">
             <summary>数据已统一到 MilkCumSettings；此类仅作代理，供 Cumpilation 旧代码读取。</summary>
@@ -1433,13 +1508,19 @@
             <summary>虚拟右槽（<see cref="F:MilkCum.Fluids.Shared.Data.FluidSiteKind.BreastRight"/>）水位。</summary>
         </member>
         <member name="F:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.allowedBreastfeeders">
-            <summary>谁可以对我进行「吸奶/哺乳」（直接吸奶）。名单为空时会预填子女/伴侣。</summary>
+            <summary>谁可以对我进行「吸奶/哺乳」（直接吸奶）。空=动态默认。</summary>
         </member>
         <member name="F:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.allowedMilkers">
-            <summary>谁可以对我进行「挤奶」（使用挤奶器/机器挤奶）。名单为空时会预填子女/伴侣。</summary>
+            <summary>谁可以对我「手挤」。空=动态默认。Scribe 键仍为 AllowedMilkers。</summary>
+        </member>
+        <member name="F:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.allowedMachineMilkers">
+            <summary>谁可以对我「机器挤」（台/管道等）。空=动态默认。</summary>
         </member>
         <member name="F:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.allowedConsumers">
-            <summary>谁可以使用我产出的奶/精液制品（不含自己，自己始终允许）。空列表 = 仅自己；非空 = 自己+列表中人。囚犯/奴隶产主时亦不默认允许殖民者（7.4）</summary>
+            <summary>谁可以使用我产出的奶制品。空=动态默认。</summary>
+        </member>
+        <member name="F:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.allowedCumConsumers">
+            <summary>谁可以使用我产出的精液制品。空=动态默认。</summary>
         </member>
         <member name="F:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.overflowAccumulator">
             <summary>满池溢出：累计溢出量，达到阈值时生成地面污物（不扣水位）</summary>
@@ -1488,6 +1569,9 @@
         </member>
         <member name="F:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.inflowSharedRowEArr">
             <summary>单一泌乳轴进水：复用 substep 行缓冲，避免 substeps×每步分配数组。</summary>
+        </member>
+        <member name="F:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.cachedInflowNetwork">
+            <summary>UpdateMilkPools 复用的导管网络，避免每 60tick new + LINQ 排序。</summary>
         </member>
         <member name="F:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.totalDrainedLifetime">
             <summary>统计：累计产奶量（池单位），用于成就/UI</summary>
@@ -1562,10 +1646,7 @@
             <summary>10.8-6：最近一次被挤奶的游戏 tick；供 ThoughtWorker_LongTimeNotMilked 使用</summary>
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.EnsureAllowedLists">
-            <summary>读档时调用（PostLoadInit）：确保列表非 null、移除无效引用；名单为空时预填子女/伴侣（仅同地图）。</summary>
-        </member>
-        <member name="M:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.TryFillAllowedListFromDefaults(Verse.Pawn,System.Collections.Generic.List{Verse.Pawn},System.Func{Verse.Pawn,System.Collections.Generic.List{Verse.Pawn}})">
-            <summary>名单为空时从默认集合预填（同地图）。吸奶用家庭圈；挤奶用 ADR-010（奴囚产主→殖民者）。</summary>
+            <summary>确保列表非 null、移除无效引用。空名单=动态默认，不再预填。</summary>
         </member>
         <member name="P:MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable.Active">
             <summary>仅做纯判断，不修改健康系统。无乳房（无乳池）时不执行泌乳逻辑。Hediff 的增删在 CompTick 的 EnsureLactatingHediffFromConditions 中执行。getter 无副作用，仅返回最近一次 RefreshActive 的结果。</summary>
@@ -1788,34 +1869,29 @@
         <member name="T:MilkCum.Fluids.Lactation.Comps.CompPartialMilk">
             <summary>未满一瓶的人奶 Comp：fillAmount 为已取池体积（&lt;1 池单位），营养 = fillAmount × 营养密度。</summary>
         </member>
-        <member name="F:MilkCum.Fluids.Lactation.Data.MilkSettings.allowMilking">
-            <summary>
-            允许挤奶。默认开。
-            </summary>
+        <member name="T:MilkCum.Fluids.Lactation.Data.MilkSettings">
+            <summary>产主通道总闸（存于 Comp）。名单与默认见指定窗 / MilkPermissionExtensions。见 记忆库/design/权限系统收敛方案.md</summary>
         </member>
         <member name="F:MilkCum.Fluids.Lactation.Data.MilkSettings.allowMilkingSelf">
-            <summary>
-            允许自己挤奶。默认开。
-            </summary>
+            <summary>允许自己手挤。</summary>
+        </member>
+        <member name="F:MilkCum.Fluids.Lactation.Data.MilkSettings.allowMachineMilkingSelf">
+            <summary>允许自己机器挤（台/管道等）。</summary>
         </member>
         <member name="F:MilkCum.Fluids.Lactation.Data.MilkSettings.allowSelfConsumeProducts">
-            <summary>允许自己食用产出的奶/精液制品。默认开。</summary>
+            <summary>允许自己食用产出的奶/精液制品。</summary>
         </member>
         <member name="F:MilkCum.Fluids.Lactation.Data.MilkSettings.allowBreastFeeding">
-            <summary>
-            允许自己哺乳。默认关。
-            哺乳：殖民者哺乳，动物哺乳，机械哺乳
-            </summary>
+            <summary>允许对 Baby / 配偶直接吸（通道总闸）。</summary>
         </member>
         <member name="F:MilkCum.Fluids.Lactation.Data.MilkSettings.allowBreastFeedingAdult">
-            <summary>
-            允许成年殖民者哺乳。默认关。
-            </summary>
+            <summary>允许成年非亲属直接吸。</summary>
         </member>
         <member name="F:MilkCum.Fluids.Lactation.Data.MilkSettings.canBeFed">
-            <summary>
-            允许被哺乳。默认开。
-            </summary>
+            <summary>允许被哺乳。</summary>
+        </member>
+        <member name="F:MilkCum.Fluids.Lactation.Data.MilkSettings.enableEmergencyOtherInfantNursing">
+            <summary>本产主是否允许他婴紧急代哺（指定总闸，默认关）。</summary>
         </member>
         <member name="T:MilkCum.Fluids.Lactation.Givers.JobGiver_ActiveSuckle">
             <summary>
@@ -1901,6 +1977,9 @@
         </member>
         <member name="F:MilkCum.Fluids.Lactation.Hediffs.HediffComp_EqualMilkingLactating.SuppressDrugIntakeLog">
             <summary>抑制本 tick 内 AddFromDrug 的「吃药进水」调试日志，用于在上层聚合为「每次吃药一条」。不存档。</summary>
+        </member>
+        <member name="P:MilkCum.Fluids.Lactation.Hediffs.HediffComp_EqualMilkingLactating.Parent">
+            <summary>父 hediff；须为 <see cref="T:MilkCum.Fluids.Lactation.Hediffs.HediffWithComps_MilkCumLactating"/>（与 LactatingPatch + early hediffClass 一致）。错配时返回 null，避免强转崩。</summary>
         </member>
         <member name="P:MilkCum.Fluids.Lactation.Hediffs.HediffComp_EqualMilkingLactating.RemainingDays">
             <summary>剩余天数（游戏日）：仅按原版 <see cref="T:Verse.HediffCompProperties_SeverityPerDay"/>（&lt;0）→ Severity÷|severityPerDay|；与原版日衰减一致。无该 comp 时返回 0。永久泌乳→正无穷（表格列单独显示「永久」）。</summary>
@@ -2104,18 +2183,25 @@
         <member name="T:MilkCum.Fluids.Lactation.Helpers.EmergencyNursingHelper">
             <summary>ADR-009 他婴紧急直接吸；ADR-010 湿妈档。不改制品名单。</summary>
         </member>
-        <member name="M:MilkCum.Fluids.Lactation.Helpers.EmergencyNursingHelper.AllowsWetNurse(Verse.Pawn,Verse.Pawn)">
-            <summary>湿妈：自由产主 + 自由/奴隶殖民婴 + 产主允许哺乳婴儿 + Baby。</summary>
-        </member>
         <member name="M:MilkCum.Fluids.Lactation.Helpers.EmergencyNursingHelper.AllowsEmergency(Verse.Pawn,Verse.Pawn)">
-            <summary>紧急例外：绕过名单，不绕过 canBeFed / 年龄 / 产主 allowBreastFeeding。</summary>
+            <summary>湿妈已删除。</summary>
+            <summary>紧急例外：产主指定总闸；绕过名单，不绕过 canBeFed / 年龄 / allowBreastFeeding。</summary>
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Helpers.EmergencyNursingHelper.WouldNormallyBreastFeed(Verse.Pawn,Verse.Pawn)">
             <summary>日常权限（不含湿妈/紧急），用于「是否已有合法乳源」探测。</summary>
         </member>
         <member name="T:MilkCum.Fluids.Lactation.Helpers.ExtensionHelper">
             <summary>
-            仅保留非 Pawn 的扩展入口：CompEquallyMilkable（ThingWithComps）、Set（CompProperties_Milkable）�?/// �?Pawn 相关扩展已拆�?PawnMilkStateExtensions、MilkPermissionExtensions、PawnMilkPoolExtensions，见 记忆�?design/架构原则与重组建议�?/// </summary>
+            仅保留非 Pawn 的扩展入口：CompEquallyMilkable（ThingWithComps）、Set（CompProperties_Milkable）。
+            与 Pawn 相关扩展已拆到 PawnMilkStateExtensions、MilkPermissionExtensions、PawnMilkPoolExtensions，见 记忆库/design。
+            </summary>
+        </member>
+        <member name="M:MilkCum.Fluids.Lactation.Helpers.ExtensionHelper.CompEquallyMilkable(Verse.ThingWithComps)">
+            <summary>
+            取得乳池 Comp。仅当种族已有 <see cref="T:RimWorld.CompProperties_Milkable"/> 时才惰性补建；
+            禁止向无 Milkable 的 Pawn 强塞 Comp（进图全员注入曾与原生硬崩同窗，见 记忆库/docs/报错修复记录）。
+            补建走 <see cref="M:MilkCum.Harmony.ThingWithComps_Patch.EnsureSingleEqualMilkableComp(Verse.Pawn,RimWorld.CompProperties_Milkable)"/>，避免未 Initialize 的双 Comp。
+            </summary>
         </member>
         <member name="T:MilkCum.Fluids.Lactation.Helpers.MilkingMoodHelper">
             <summary>
@@ -2212,69 +2298,86 @@
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.AllowBreastFeedByAge(Verse.Pawn,Verse.Pawn)">
             <summary>
-            按年龄/关系门控哺乳（ADR-008）：
-            Baby → 日常 <see cref="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.AllowBreastFeeding(Verse.Pawn)"/>；
-            Lover/Spouse（成人）→ 日常伦理，同走 <see cref="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.AllowBreastFeeding(Verse.Pawn)"/>；
-            其他 Child/Adult → 畜化例外：总闸 + <see cref="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.AllowBreastFeedingAdult(Verse.Pawn)"/>。
+            按年龄/关系门控哺乳：
+            Baby → <see cref="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.AllowBreastFeeding(Verse.Pawn)"/>；
+            Lover/Spouse → <see cref="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.AllowBreastFeeding(Verse.Pawn)"/>；
+            其他成人 → <see cref="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.AllowBreastFeedingAdult(Verse.Pawn)"/>（指定「允许成年非亲属吸」）。
             </summary>
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.IsLoverOrSpouseOf(Verse.Pawn,Verse.Pawn)">
             <summary>doer 是否为 producer 的 Lover 或 Spouse。</summary>
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.IsUnfreeColonyHuman(Verse.Pawn)">
-            <summary>殖民地奴隶或囚犯（非自愿劳动力）。见 ADR-010。</summary>
+            <summary>殖民地奴隶或囚犯。</summary>
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.IsFreeColonistHuman(Verse.Pawn)">
             <summary>自由殖民者（非囚非奴）。</summary>
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.IsColonyResourceMilkProducer(Verse.Pawn)">
-            <summary>奴/囚产主：奶按殖民地资源默认，而非家庭伦理。ADR-010。</summary>
+            <summary>奴/囚产主（一键开放殖民者挤/喝用）。家庭圈默认与自由产主相同。</summary>
+        </member>
+        <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.UsesFemaleFamilyMilkDefaults(Verse.Pawn)">
+            <summary>女类人产主：配偶+子女家庭默认；男类人：默认全关；动物/机械：默认自由殖民者可挤/喝。</summary>
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.IsDefaultAllowedBreastfeedTarget(Verse.Pawn,Verse.Pawn)">
-            <summary>空名单默认：谁可直接吸。奴囚喝者永不默认；其余回落家庭圈（ADR-008/010）。</summary>
+            <summary>空名单默认：谁可直接吸。仅女家庭圈：配偶 + 未断奶子女。</summary>
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.IsDefaultAllowedMilker(Verse.Pawn,Verse.Pawn)">
-            <summary>空名单默认：谁可挤该产主。奴囚产主 → 自由殖民者；殖民者产主 → 家庭圈且挤奶者非奴囚。</summary>
+            <summary>空名单默认：手挤/机挤。女：配偶+子女（含已断奶）；动物：自由殖民者；男：无。</summary>
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.IsDefaultAllowedConsumer(Verse.Pawn,Verse.Pawn)">
-            <summary>空名单默认：谁可喝制品。奴囚产主 → 自由殖民者；殖民者产主 → 家庭圈且喝者非奴囚（奴囚默认不能喝殖民者奶）。</summary>
+            <summary>空名单默认：奶制品。规则同挤奶。</summary>
+        </member>
+        <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.IsDefaultAllowedCumConsumer(Verse.Pawn,Verse.Pawn)">
+            <summary>空名单默认：精液制品。男产主默认全关；女不产精时不用。</summary>
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.GetDefaultConsumers(Verse.Pawn)">
-            <summary>UI/预填：默认制品消费者（奴囚产主=同地图自由殖民者）。</summary>
+            <summary>UI：默认奶制品消费者。</summary>
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.GetDefaultMilkers(Verse.Pawn)">
-            <summary>UI/预填：默认挤奶者（奴囚产主=同地图自由殖民者）。</summary>
+            <summary>UI：默认手挤者。</summary>
         </member>
-        <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.AllowedToBreastFeed(Verse.Pawn,Verse.Pawn)">
-            <summary>指定“谁可以使用我的奶”：产奶者名单，默认预填子女+伴侣；吸奶与挤奶均按此名单。含年龄/畜化门控（ADR-008）。</summary>
+        <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.GetDefaultMachineMilkers(Verse.Pawn)">
+            <summary>UI：默认机挤者。</summary>
         </member>
-        <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.IsParentOf(Verse.Pawn,Verse.Pawn)">
-            <summary>产主 producer 的“父母”之一是否为 doer（用于默认名单排除父母，只保留子女+伴侣）。</summary>
-        </member>
-        <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.YieldDefaultSucklers(Verse.Pawn)">
-            <summary>仅根据关系与设置生成默认允许集合（不查 comp）。供 GetDefaultSucklers 与 IsDefaultAllowedSuckler 共用。</summary>
-        </member>
-        <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.IsDefaultAllowedSuckler(Verse.Pawn,Verse.Pawn)">
-            <summary>默认允许集合的单人判断：doer 是否在 YieldDefaultSucklers 中。不分配 List。</summary>
+        <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.GetDefaultCumConsumers(Verse.Pawn)">
+            <summary>UI：默认精液制品消费者（默认空）。</summary>
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.GetDefaultSucklers(Verse.Pawn)">
-            <summary>获取默认“可使用我的奶”名单（用于预填/UI）；逻辑与 YieldDefaultSucklers 一致，去重后返回 List。</summary>
+            <summary>UI：默认可吸者（配偶+未断奶子女）。</summary>
+        </member>
+        <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.IsParentOf(Verse.Pawn,Verse.Pawn)">
+            <summary>产主的「父母」之一是否为 doer。</summary>
+        </member>
+        <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.YieldDefaultSucklers(Verse.Pawn)">
+            <summary>兼容旧名：默认吸奶集合。</summary>
+        </member>
+        <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.IsDefaultAllowedSuckler(Verse.Pawn,Verse.Pawn)">
+            <summary>兼容旧名。</summary>
+        </member>
+        <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.AllowedToBreastFeed(Verse.Pawn,Verse.Pawn)">
+            <summary>产主是否允许 baby 直接吸。紧急代哺可绕过名单；已删除湿妈。</summary>
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.IsAllowedBreastfeed(Verse.Pawn,Verse.Pawn)">
-            <summary>吸奶时是否“自愿”：产主允许 doer 直接吸奶/哺乳。优先走 AllowSucklerHandlers 开放接口；当显式名单为空时回落到默认子女+伴侣规则。</summary>
+            <summary>吸奶名单判定。</summary>
+        </member>
+        <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.IsAllowedHandMilking(Verse.Pawn,Verse.Pawn)">
+            <summary>手挤权限。本人看 allowMilkingSelf。</summary>
+        </member>
+        <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.IsAllowedMachineMilking(Verse.Pawn,Verse.Pawn)">
+            <summary>机器挤权限。本人看 allowMachineMilkingSelf；doer 为 null 时见 <see cref="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.IsAllowedUnattendedMachineMilking(Verse.Pawn)"/>。</summary>
+        </member>
+        <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.IsAllowedUnattendedMachineMilking(Verse.Pawn)">
+            <summary>Onahole 等无人 doer 的机挤：允许自机挤，或图上任一名单/默认可通过的自由殖民者。</summary>
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.IsAllowedMilking(Verse.Pawn,Verse.Pawn)">
-            <summary>挤奶时是否“自愿”：产主允许 doer 对该产主挤奶。本人看 <see cref="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.AllowMilkingSelf(Verse.Pawn)"/>；优先走 AllowSucklerHandlers；空名单见 ADR-010。</summary>
+            <summary>手挤或机挤任一允许（心情等聚合）。</summary>
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.IsAllowedSuckler(Verse.Pawn,Verse.Pawn)">
-            <summary>返回吸奶或挤奶任一允许（聚合判断）。</summary>
+            <summary>返回吸奶或挤奶任一允许。</summary>
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.CanConsumeMilkProduct(Verse.Pawn,Verse.Thing)">
-            <summary>
-            指定谁可以使用产出的奶/精液制品：无 producer 允许；本人看 allowSelfConsumeProducts；
-            否则看产主 allowedConsumers；空名单见 ADR-008/010（殖民者家庭圈 / 奴囚→殖民者资源；奴囚永不默认喝殖民者奶）。
-            优先走 CanConsumeMilkProductHandlers 开放接口。
-            </summary>
+            <summary>奶/精液制品食用。精液制品走 allowedCumConsumers。</summary>
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Helpers.MilkPermissionExtensions.GetBedOwner(RimWorld.Building_Bed)">
             <summary>床的分配对象（床主）。兼容无 AssigningPawn �?RimWorld 版本，通过 CompAssignableToPawn 获取</summary>
@@ -2425,6 +2528,9 @@
             <summary>
             泌乳状态与分类：是否可产奶、是否泌乳、泌乳状态缓存、默认奶设置。由 ExtensionHelper 拆出，见 记忆库/design/架构原则与重组建议。
             </summary>
+        </member>
+        <member name="M:MilkCum.Fluids.Lactation.Helpers.PawnMilkStateExtensions.ApplyFactoryAccessDefaults(Verse.Pawn,MilkCum.Fluids.Lactation.Data.MilkSettings)">
+            <summary>女：自挤/自用默认开；男：默认关。紧急代哺默认关。</summary>
         </member>
         <member name="M:MilkCum.Fluids.Lactation.Helpers.PawnMilkStateExtensions.HasDrugInducedLactation(Verse.Pawn)">
             <summary>是否有药物诱发的泌乳（催乳素耐受或成瘾）；用于 UI 与添加 EM_DrugLactationBurden 等。</summary>
@@ -2752,6 +2858,12 @@
         <member name="T:MilkCum.Fluids.Shared.Data.FluidPoolNetwork">
             <summary>N 池器官网络：将多个独立池抽象为节点图，供进水/导管阻力/扣量统一使用。</summary>
         </member>
+        <member name="F:MilkCum.Fluids.Shared.Data.FluidPoolNetwork.sortScratch">
+            <summary>Rebuild 排序缓冲，避免每次 LINQ OrderBy/ToList。</summary>
+        </member>
+        <member name="M:MilkCum.Fluids.Shared.Data.FluidPoolNetwork.Rebuild(System.Collections.Generic.IReadOnlyList{MilkCum.Fluids.Shared.Data.FluidPoolEntry},System.Collections.Generic.IReadOnlyDictionary{System.String,System.Single})">
+            <summary>清空并按当前 entries/满度重建；可复用同一实例以减少分配。</summary>
+        </member>
         <member name="T:MilkCum.Fluids.Shared.Data.FluidPoolState">
             <summary>
             体液池状态（乳汁/精液共享）：单池进水与外写总量缩放等纯计算工具。
@@ -2967,6 +3079,19 @@
         <member name="M:MilkCum.Harmony.ResourceCounter_TotalHumanBabyEdibleNutrition_Postfix.ResourceCounterShouldCount(Verse.Thing)">
             <summary>与 <c>ResourceCounter.ShouldCount</c> 一致，避免计入腐烂/黑雾内物品。</summary>
         </member>
+        <member name="M:MilkCum.Harmony.CompProperties_Milkable_Patch.ForceAllMilkablePropsToEqualComp">
+            <summary>
+            XML/Def 在 StaticConstructorOnStartup 之前就构造好了 CompProperties，Constructor 补丁赶不上。
+            必须在 CallAll 里把已有 props.compClass 改成 CompEquallyMilkable，否则 InitializeComps 仍造出原版 CompMilkable，
+            再惰性 AllComps.Add 第二份 CompEquallyMilkable（未完整 Initialize）——与进图原生硬崩同窗。
+            </summary>
+        </member>
+        <member name="M:MilkCum.Harmony.ThingWithComps_Patch.InitializeComps_Post(Verse.ThingWithComps)">
+            <summary>
+            仅对已声明 CompProperties_Milkable 的 Pawn 确保唯一的 CompEquallyMilkable。
+            去掉误建的原版 CompMilkable，避免双 Comp。
+            </summary>
+        </member>
         <member name="T:MilkCum.Harmony.ProlactinAddictionPatch">
             <summary>设计原则 1：耐受/成瘾交给原版。本补丁仅挂接服用催乳剂后的「水池模型」逻辑。</summary>
         </member>
@@ -2996,8 +3121,17 @@
         </member>
         <member name="T:MilkCum.Integration.EqualMilkLactationApi">
             <summary>
-            第三方模组接入 TianTian.MilkCum 乳池的推荐入口：比直接写 <c>CompMilkable.fullness</c> 或 <c>HediffComp_Lactating.Charge</c> 更完整
-            （设置里可开启对二者的自动桥接；仍建议优先调用本 API，并优先用 <see cref="M:MilkCum.Integration.EqualMilkLactationApi.TryDrainPoolForConsume(Verse.Pawn,System.Single)"/> 走导管逻辑）。
+            第三方模组接入 TianTian.MilkCum 乳池的推荐入口。
+            <para>
+            RJW 前提：完整乳池能力依赖 RJW（解剖部件 / 乳房列表等）。本 API 以
+            <see cref="F:MilkCum.Integration.ModIntegrationGates.RjwModActive"/> 为安全闸——闸为 false 时方法直接失败/空操作；
+            这不是「无 RJW 也可运行」模式，而是避免缺依赖时误写状态。
+            </para>
+            <para>
+            请经本 API 读写乳池（优先 <see cref="M:MilkCum.Integration.EqualMilkLactationApi.TryDrainPoolForConsume(Verse.Pawn,System.Single)"/>），勿直接写
+            <c>CompMilkable.fullness</c> 或 <c>HediffComp_Lactating.Charge</c>
+            （设置里虽可开启对二者的自动桥接，仍建议优先走本入口）。
+            </para>
             </summary>
         </member>
         <member name="M:MilkCum.Integration.EqualMilkLactationApi.TryGetMilkPoolComp(Verse.Pawn)">
@@ -3006,16 +3140,23 @@
         <member name="M:MilkCum.Integration.EqualMilkLactationApi.SyncLactatingChargeFromPool(Verse.Pawn)">
             <summary>将当前泌乳 Hediff 的 Charge 与乳池总满度对齐，并视降幅调用 <c>OnGathered</c>。</summary>
         </member>
+        <member name="M:MilkCum.Integration.EqualMilkLactationApi.TryGetPoolCompIfRjw(Verse.Pawn,MilkCum.Fluids.Lactation.Comps.CompEquallyMilkable@)">
+            <summary>
+            需 RJW 已激活；<see cref="F:MilkCum.Integration.ModIntegrationGates.RjwModActive"/> 仅为安全闸，非无 RJW 支持。
+            </summary>
+        </member>
         <member name="M:MilkCum.Integration.EqualMilkLactationApi.TryApplyTotalPoolTarget(Verse.Pawn,System.Single)">
             <summary>
             将乳池总目标设为 <paramref name="targetPoolUnits"/>（池单位，与 UI/Charge 同单位），按比例分摊到各乳池 key；
             联动排空炎症缓解、短时进水突发、<see cref="M:MilkCum.Integration.EqualMilkLactationApi.SyncLactatingChargeFromPool(Verse.Pawn)"/>。
+            要求 RJW 激活，否则返回 false。
             </summary>
         </member>
         <member name="M:MilkCum.Integration.EqualMilkLactationApi.TryDrainPoolForConsume(Verse.Pawn,System.Single)">
             <summary>
             按游戏内「手挤」规则从乳池扣量（导管压力/炎症阻力等）：与玩家挤奶一致；扣后同步 Charge。
             若需无视导管、纯比例改变总量，请用 <see cref="M:MilkCum.Integration.EqualMilkLactationApi.TryApplyTotalPoolTarget(Verse.Pawn,System.Single)"/>。
+            要求 RJW 激活，否则返回 0。
             </summary>
             <returns>实际扣掉的池单位量。</returns>
         </member>
@@ -3188,6 +3329,12 @@
         <member name="F:MilkCum.RJW.RJWLactatingBreastSizeGameComponent.BreastBaseSeverity">
             <summary>key = "{Pawn.GetUniqueLoadID()}:{breastListIndex}" → 施加临时胀大前的基准 Severity。</summary>
         </member>
+        <member name="F:MilkCum.RJW.RJWLactatingBreastSizeGameComponent.LoadIdsWithBreastBase">
+            <summary>有基准 Severity 记录的 pawn loadId，避免每 250 tick 对全图做 StartsWith 扫描。</summary>
+        </member>
+        <member name="M:MilkCum.RJW.RJWLactatingBreastSizeGameComponent.ApplyPermanentBreastGain(Verse.Pawn)">
+            <summary>泌乳里程碑触发的永久乳房 Severity 增益；由 CompTick 在 Active 路径调用。</summary>
+        </member>
         <member name="T:MilkCum.RJW.RJWLustIntegration">
             <summary>哺乳/吸奶时增加 RJW 性需求 (Need_Sex.CurLevel)；泌乳期对性需求有持续小幅正向影响。</summary>
         </member>
@@ -3237,11 +3384,54 @@
         <member name="T:MilkCum.UI.SettingsPageDefaults">
             <summary>各设置子页「恢复本页默认」——与字段初始值 / Scribe 默认一致。</summary>
         </member>
+        <member name="T:MilkCum.UI.SettingsTabChrome">
+            <summary>
+            设置导航外壳：主 Tab 对齐 RJW（等宽 DrawOptionBackground + 图标）；
+            子 Tab 用次级芯片条（无图标、可换行），避免多层 TabDrawer 叠压与过挤。
+            见 记忆库/design/设置UI-RJW风格.md。
+            </summary>
+        </member>
+        <member name="M:MilkCum.UI.SettingsTabChrome.DrawMainTabs(UnityEngine.Rect,System.Collections.Generic.IReadOnlyList{System.ValueTuple{System.Int32,System.String}},System.Int32,System.Action{System.Int32})">
+            <summary>
+            绘制 RJW 式主 Tab 行。返回占用高度（含上下边距）。
+            <paramref name="tabs"/> 为 (枚举下标, 已翻译标签)。
+            </summary>
+        </member>
+        <member name="M:MilkCum.UI.SettingsTabChrome.DrawSubChips(UnityEngine.Rect,System.Collections.Generic.IReadOnlyList{System.String},System.Int32,System.Action{System.Int32})">
+            <summary>
+            子 Tab 芯片条：等分一行；过窄时 LabelFit。返回占用高度。
+            多于 6 个时自动略缩间距，仍保持单行（泌乳专业最多 7）。
+            </summary>
+        </member>
         <member name="T:MilkCum.UI.SettingsWidgets">
             <summary>
-            设置页共用：滚动测量、区块标题、带 tip 控件、父子灰显。
-            见 记忆库/design/列表滚动与固定contentHeight.md。
+            设置页共用：滚动测量、RJW 风格标题/滑条/嵌套区、带 tip 控件。
+            见 记忆库/design/列表滚动与固定contentHeight.md、记忆库/design/设置UI-RJW风格.md。
             </summary>
+        </member>
+        <member name="F:MilkCum.UI.SettingsWidgets.TwoColumnWidthFactor">
+            <summary>RJW 常用双栏列宽系数（相对内容宽）。</summary>
+        </member>
+        <member name="M:MilkCum.UI.SettingsWidgets.BeginListing(UnityEngine.Rect,System.Boolean)">
+            <summary>创建 Listing：可选 RJW 式双栏。</summary>
+        </member>
+        <member name="M:MilkCum.UI.SettingsWidgets.SectionHeading(Verse.Listing_Standard,System.String,System.String,System.Single)">
+            <summary>RJW 黄 Medium 分区标题；desc 用灰色小字（非标题色）。</summary>
+        </member>
+        <member name="M:MilkCum.UI.SettingsWidgets.SectionHeadingText(Verse.Listing_Standard,System.String,System.String,System.Single)">
+            <summary>已翻译字符串版标题（哺乳页等用 Lang 拼句时）。</summary>
+        </member>
+        <member name="M:MilkCum.UI.SettingsWidgets.CheckboxLabeledWithTip(Verse.Listing_Standard,System.String,System.String,System.Boolean@)">
+            <summary>对齐 RJW：CheckboxLabeled(label, ref, tip)。</summary>
+        </member>
+        <member name="M:MilkCum.UI.SettingsWidgets.SliderLabeled(Verse.Listing_Standard,System.String,System.Single,System.Single,System.Single,System.String)">
+            <summary>RJW 式：先 Label（含当前值）再 Slider；tip 可选。</summary>
+        </member>
+        <member name="M:MilkCum.UI.SettingsWidgets.SliderKeyed(Verse.Listing_Standard,System.String,System.String,System.Single,System.Single,System.Single,System.String)">
+            <summary>Keyed 标签 + 数值格式；tip 用 descKey。</summary>
+        </member>
+        <member name="M:MilkCum.UI.SettingsWidgets.BeginNested(Verse.Listing_Standard,System.Single)">
+            <summary>父开关下的嵌套区（RJW BeginSection）；返回后调用方须 EndNested。</summary>
         </member>
         <member name="M:MilkCum.UI.SettingsWidgets.BeginDisabled(System.Boolean)">
             <summary>父开关关闭时灰显后续控件；返回后调用方须 EndDisabled。</summary>
@@ -3277,20 +3467,22 @@
         <member name="M:MilkCum.UI.PawnColumnWorker_ProducerRestrictions.ShouldShowFor(Verse.Pawn)">
             <summary>只要该 Pawn 有泌乳/等量挤奶组件就显示入口按钮：女性忽略当前是否泌乳，以便提前配置权限。</summary>
         </member>
-        <member name="M:MilkCum.UI.Widget_AdvancedSettings.DrawBreastPoolTabRealism(Verse.Listing_Standard)">
-            <summary>数值平衡 · 生理拟真：SYS 开关与配套滑条（与导管/组织适应数值分栏）。</summary>
+        <member name="M:MilkCum.UI.MainTabWindow.AppearsInMilkTable(Verse.Pawn)">
+            <summary>
+            奶表格行：需有 Equally Comp 与 MilkSettings。
+            Comp 收窄后异种族可能缺 props——打开表格时对候选 Pawn 惰性补 props/Comp，避免空表。
+            </summary>
         </member>
-        <member name="M:MilkCum.UI.Widget_AdvancedSettings.DrawBreastPoolTabCore(Verse.Listing_Standard)">
-            <summary>数值平衡 · 核心：容量拓扑、RJW 胸形/阶段、挤奶、满池渗漏、L 上限。</summary>
+        <member name="T:MilkCum.UI.UiScope">
+            <summary>
+            保存/恢复 GUI 状态；风格对齐 RJW <c>rjw.UiScope</c>（黄 Medium 分区标题）。
+            </summary>
         </member>
-        <member name="M:MilkCum.UI.Widget_AdvancedSettings.DrawBreastPoolTabAdvancedModel(Verse.Listing_Standard)">
-            <summary>数值平衡 · 导管与模型：示意图、组织适应、导管进出与压力/导通（强度与节奏类滑条）。</summary>
-        </member>
-        <member name="M:MilkCum.UI.Widget_AdvancedSettings.DrawBreastPoolTabColonistExtras(Verse.Listing_Standard)">
-            <summary>数值平衡 · 殖民者加成：泌乳属性增益与参数提示。</summary>
+        <member name="P:MilkCum.UI.UiScope.title">
+            <summary>RJW 分区标题：Medium + 左对齐 + 黄色。</summary>
         </member>
         <member name="M:MilkCum.UI.Widget_AdvancedSettings.DrawEmUISectionHeading(Verse.Listing_Standard,System.String,System.String,System.Single)">
-            <summary>泌乳相关设置页内二级标题：灰标题 + 可选说明，与下方控件成组。</summary>
+            <summary>泌乳相关设置页内二级标题：对齐 RJW 黄 Medium + 可选灰说明。</summary>
         </member>
         <member name="F:MilkCum.UI.Widget_AdvancedSettings._advancedSectionScrollExtras">
             <summary>与 RJW / 原版习惯一致：每子区段在视口高度之上额外需要的高度（上一帧由 Listing 测量）。</summary>
@@ -3316,32 +3508,28 @@
         <member name="M:MilkCum.UI.Widget_AdvancedSettings.DrawBallzGonadsIntegrationBlock(Verse.Listing_Standard)">
             <summary>精液页折叠区与旧 Ballz 子 Tab 共用：RJW Balls &amp; Ovaries 性腺联动。</summary>
         </member>
-        <member name="M:MilkCum.UI.Widget_AdvancedSettings.DrawPermissionsMenuSection(UnityEngine.Rect)">
-            <summary>权限 → 全局规则与菜单：家庭圈默认、伦理哺乳、催乳素菜单可见性。初乳在「生理拟真」。</summary>
-        </member>
-        <member name="M:MilkCum.UI.Widget_BreastfeedSettings.DrawNutritionEnergyBlock(UnityEngine.Rect@)">
-            <summary>营养→能量、额外饥饿、回缩吸收：本页为唯一编辑入口。</summary>
-        </member>
-        <member name="M:MilkCum.UI.Widget_BreastfeedSettings.DrawBreastfeedSystemFull(UnityEngine.Rect)">
-            <summary>专业级「哺乳系统」一页：总览说明 + 营养→能量/回缩 + 人形/动物/机械三类设置（可滚动）。</summary>
+        <member name="T:MilkCum.UI.Widget_BreastfeedSettings">
+            <summary>哺乳营养设置（种族互哺矩阵已删，who-gate 见产主指定）。</summary>
         </member>
         <member name="T:MilkCum.UI.Widget_CumpilationSettings">
-            <summary>Cumpilation 系列选项：充盈、填充、覆盖、收集、泄漏等，合并到本 mod 主设置的一个 Tab。</summary>
+            <summary>Cumpilation 系列选项：充盈、填充、覆盖、收集、泄漏等；布局对齐 RJW（双栏 + 黄标题 + BeginSection）。</summary>
         </member>
         <member name="F:MilkCum.UI.Widget_MilkTagsTable.FixedProductTagKeys">
             <summary>奶标签里固定保留的人奶/动物奶/精液条目，不随 namesToProducts 删除；并与“谁可食用”联动。</summary>
         </member>
         <member name="T:MilkCum.UI.Widget_NectarSettings">
-            <summary>妹汁（Nectar）设置。见 ADR-011 / ADR-012 / ADR-013。</summary>
+            <summary>妹汁（Nectar）设置；布局对齐 RJW（双栏 + 黄标题 + BeginSection）。见 ADR-011 / ADR-012 / ADR-013。</summary>
         </member>
         <member name="T:MilkCum.UI.Widget_RaceOverrides">
             <summary>种族覆盖子 Tab：白名单、黑名单。流速倍率已移至设置「RJW」区块与乳房容量一起。</summary>
         </member>
         <member name="T:MilkCum.UI.Window_ProducerRestrictions">
             <summary>
-            产奶者指定：直接吸 / 挤奶 / 制品三条通道（ADR-008/010）。
-            空名单=继承默认；非空=显式名单。见 记忆库/design/谁能喝-权限规格.md。
+            产主指定：唯一 who-gate。见 记忆库/design/权限系统收敛方案.md
             </summary>
+        </member>
+        <member name="M:MilkCum.UI.Window_ProducerRestrictions.DrawModCheckbox(UnityEngine.Rect,System.Boolean@,System.Boolean)">
+            <summary>已改=亮勾；默认=灰勾。</summary>
         </member>
         <member name="F:MilkCum.UI.Window_Search.listScrollExtra">
             <summary>与 RJW 一致：内容超过列表视口时累加的纵向增量。</summary>

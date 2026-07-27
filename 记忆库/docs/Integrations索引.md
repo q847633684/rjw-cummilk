@@ -13,6 +13,8 @@
 
 **架构层面（哪些数据跟 RJW、第三方怎么接）**：见 [RJW数据对齐清单与第三方集成.md](RJW数据对齐清单与第三方集成.md)。
 
+**产品边界（写死）**：**无 RJW = 不支持**；`About` 硬依赖 `rim.job.world` 有意保持。`ModIntegrationGates.RjwModActive` 仅安全闸/列表检测，不是无 RJW 产品模式。热点补丁 / 写面 / 冒烟：[RJW热点补丁登记.md](RJW热点补丁登记.md)、[RJW写面清单.md](RJW写面清单.md)、[RJW版本冒烟清单.md](RJW版本冒烟清单.md)。有意保持：不做 PartFluidState 大一统；妹汁薄层；畜化可选。
+
 **第三方读/排池**：请用 `MilkCum.Integration.EqualMilkLactationApi`（读 Comp、设总量、导管式 `TryDrainPoolForConsume`）；勿直接写 `fullness`/`Charge`（除非依赖 Legacy 桥接）。
 
 ---
@@ -74,4 +76,4 @@ RJW / PipeSystem 各自持有独立 Harmony 实例，在各自 `[StaticConstruct
 - [design/代码审阅-集成模块-2026-07.md](../design/代码审阅-集成模块-2026-07.md)
 - [design/Source目录结构梳理.md](../design/Source目录结构梳理.md)
 
-**最后与代码核对**：2026-07-23：API/Onahole 抽乳边界、VNPE/Pipe SilentFail、Gastronomy 分类+LoadFolders Humilk、DBH 瓶装 WaterExt、MF×LikesCumflation 心情 nullify 补丁。
+**最后与代码核对**：2026-07-24：补「无 RJW=不支持」与热点/写面/冒烟文档链；2026-07-23：API/Onahole、VNPE/Pipe、Gastronomy、DBH、MF×LikesCumflation。

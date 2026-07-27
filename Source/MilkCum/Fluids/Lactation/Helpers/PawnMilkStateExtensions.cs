@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using MilkCum.Core;
+using MilkCum.Core.Settings;
+using MilkCum.Fluids.Lactation.Data;
 using RimWorld;
 using Verse;
 
@@ -18,16 +20,37 @@ public static class PawnMilkStateExtensions
     public static MilkSettings GetDefaultMilkSetting(this Pawn pawn)
     {
         if (pawn == null) { return null; }
-        return GetPawnCategory(pawn) switch
+        if (GetPawnCategory(pawn) == PawnCategory.None) return null;
+        var s = new MilkSettings();
+        ApplyFactoryAccessDefaults(pawn, s);
+        return s;
+    }
+
+    /// <summary>女：自挤/自用默认开；男：默认关。紧急代哺默认关。</summary>
+    public static void ApplyFactoryAccessDefaults(this Pawn pawn, MilkSettings s)
+    {
+        if (pawn == null || s == null) return;
+        bool female = pawn.gender == Gender.Female;
+        bool animalOrMech = pawn.RaceProps != null && (pawn.RaceProps.Animal || pawn.RaceProps.IsMechanoid);
+        // 动物/机械：自挤无意义，保持可被殖民者挤的通道总闸开；紧急关
+        if (animalOrMech)
         {
-            PawnCategory.Colonist => MilkCumSettings.colonistSetting.Copy(),
-            PawnCategory.Prisoner => MilkCumSettings.prisonerSetting.Copy(),
-            PawnCategory.Slave => MilkCumSettings.slaveSetting.Copy(),
-            PawnCategory.Animal => MilkCumSettings.animalSetting.Copy(),
-            PawnCategory.Mechanoid => MilkCumSettings.mechSetting.Copy(),
-            PawnCategory.Entity => MilkCumSettings.entitySetting.Copy(),
-            _ => null,
-        };
+            s.allowMilkingSelf = false;
+            s.allowMachineMilkingSelf = false;
+            s.allowSelfConsumeProducts = false;
+            s.allowBreastFeeding = true;
+            s.allowBreastFeedingAdult = false;
+            s.enableEmergencyOtherInfantNursing = false;
+            s.canBeFed = true;
+            return;
+        }
+        s.allowMilkingSelf = female;
+        s.allowMachineMilkingSelf = female;
+        s.allowSelfConsumeProducts = female;
+        s.allowBreastFeeding = true;
+        s.allowBreastFeedingAdult = false;
+        s.enableEmergencyOtherInfantNursing = false;
+        s.canBeFed = true;
     }
 
     public static bool IsMilkable(this Pawn pawn) => MilkCumSettings.IsMilkable(pawn);

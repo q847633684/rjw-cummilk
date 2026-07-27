@@ -10,7 +10,16 @@ public static class TextureHelper
         public static readonly Texture2D complexity = ContentFinder<Texture2D>.Get("ui/icons/biostats/complexity", true);
         public static readonly Texture2D metabolism = ContentFinder<Texture2D>.Get("ui/icons/biostats/metabolism", true);
         public static readonly Texture2D archite = ContentFinder<Texture2D>.Get("ui/icons/biostats/architecapsulerequired", true);
-		public static readonly Texture2D milkBG = ContentFinder<Texture2D>.Get("UI/Icons/MilkGeneBG", true).Readable();
+		public static readonly Texture2D milkBG = LoadMilkBg();
+
+		static Texture2D LoadMilkBg()
+		{
+			Texture2D raw = ContentFinder<Texture2D>.Get("UI/Icons/MilkGeneBG", true);
+			// SafeBoot / 启动期避免 Graphics.Blit 读回，减少与进图 UnloadUnusedUnityAssets 同窗的原生风险
+			if (MilkCum.Core.MilkCumSafeBoot.Enabled) return raw;
+			try { return raw.Readable(); }
+			catch { return raw; }
+		}
 		public static Texture2D GenMilkGeneIcon(ThingDef thingDef)
 		{
 			Texture2D thingIcon = Widgets.GetIconFor(thingDef).Readable();

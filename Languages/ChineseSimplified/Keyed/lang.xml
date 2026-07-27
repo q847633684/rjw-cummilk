@@ -13,7 +13,6 @@
     <EM.Tab.Lactation>泌乳</EM.Tab.Lactation>
     <EM.Tab.Semen>精液与泄漏</EM.Tab.Semen>
     <EM.Tab.Nectar>妹汁</EM.Tab.Nectar>
-    <EM.Tab.Permissions>权限规则</EM.Tab.Permissions>
     <EM.Tab.Data>数据与映射</EM.Tab.Data>
     <EM.Tab.Integrations>外来工具</EM.Tab.Integrations>
     <EM.Tab.Debug>调试工具</EM.Tab.Debug>
@@ -40,8 +39,6 @@
     <EM.SectionDesc_Mastitis>管乳房红肿、堵奶这类祸事会不会找上门、又多容易找上门。总闸一关，久涨、脏乱、带伤也不再惹出乳腺炎。下面的滑条调「平均隔多少天出事」「涨太久有多险」「人脏屋脏有多险」，人与畜生还能分开算。若装着 Dubs Bad Hygiene 且能读到卫生需求，乳腺炎的「脏」自动按小人身上泥垢条算；否则按屋子洁净度。</EM.SectionDesc_Mastitis>
     <EM.SectionDesc_DBH>营地里若激活了 Dubs Bad Hygiene，且存在卫生（Hygiene）需求，乳腺炎/堵奶的卫生风险会自动用小人泥垢条；否则仍按房间洁净度。瓶装人奶另挂适度 WaterExt 解渴（XML）；吸奶/按池体积解渴仍走既有 C# Thirst。</EM.SectionDesc_DBH>
     <EM.ToleranceVanillaOnlyBody>催乳素耐受、泌乳 Hediff 合并等由原版与你的 Def 驱动。本 mod 不再单独用「催乳素耐受」去乘水池进水或泌乳流速。若 XML 仍挂 EM 催乳素耐受 Hediff，它主要影响心情/界面提示，不再在这里二次打折产量。</EM.ToleranceVanillaOnlyBody>
-    <EM.SectionDesc_IdentityAndMenu>右键某人时要不要冒出「喂催乳素」「哺乳/吸奶」之类条目。按身份（机械体、自己人、奴隶、囚犯、畜生、别的）分开勾，免得菜单又长又杂。</EM.SectionDesc_IdentityAndMenu>
-    <EM.SectionDesc_DefaultByRole>这里是各路人马新来的默认脾气：殖民者、奴隶、囚犯、畜生、机械、怪东西各一套。没单独改过的人用这里的规矩；在奶表上还能逐个覆盖。</EM.SectionDesc_DefaultByRole>
     <EM.SectionDesc_RJW>若 mod 列表里有 RJW（rim.job.world）：哺乳/性需求、泌乳期性需求加成、哺乳后房事餍足、房事记忆、高潮产奶、房事奶劲（下方 Δs 滑条）等联动一律自动开启。本页：怀孕率滑条、房事奶劲强弱、可选「永久胀杯里程碑」。性腺/激素与虚拟精池等：在启用 RJW 性腺模组时，请至「精液与泄漏」→「性腺联动 (Ballz)」。虚拟乳池容量与拓扑：「泌乳」→「核心倍率」。生理拟真（SYS 开关）：「泌乳」→「生理拟真」。导管脉冲、组织适应 θ/ω 等：「泌乳」→「导管与模型」。</EM.SectionDesc_RJW>
     <EM.RjwIntegrationBreastPoolNavHint>乳池与 RJW 胸形联动：主 Tab「{0}」→ 子 Tab「{1}」（容量、拓扑、流速等）。</EM.RjwIntegrationBreastPoolNavHint>
     <EM.SectionDesc_BreastPool>当 RJW（rim.job.world）在模组列表中激活时，左右乳池容量与流速与 RJW 胸形数据挂钩。未激活 RJW 时，平等挤奶的乳房乳池系统不运行（见 About.xml 的 modDependencies）。下面可调容量来源、拓扑、系数、流速、能泌几天、挤奶效率与劲头。</EM.SectionDesc_BreastPool>
@@ -108,8 +105,6 @@
     <EM.UISection.DrugTimingReference>药物/分娩基准天数</EM.UISection.DrugTimingReference>
     <EM.UISection.MilkingAiPreference>挤奶 AI 选侧</EM.UISection.MilkingAiPreference>
     <EM.UISection.MilkingAiPreferenceDesc>是否优先挤更涨的一侧。</EM.UISection.MilkingAiPreferenceDesc>
-    <EM.UISection.PermProducerNote>产奶标签与限制说明</EM.UISection.PermProducerNote>
-    <EM.UISection.PermDrugRoles>药物分工（提示）</EM.UISection.PermDrugRoles>
     <EM.UISection.PermProlactinMenu>右键菜单：催乳与泌乳相关</EM.UISection.PermProlactinMenu>
     <EM.UISection.PermProlactinMenuDesc>按身份开关「喂催乳素」等条目，减轻菜单噪音。</EM.UISection.PermProlactinMenuDesc>
     <EM.UISection.NutritionBasics>营养与泌乳代谢</EM.UISection.NutritionBasics>
@@ -125,12 +120,10 @@
     <EM.LogRjwCouplingFallback>记录 RJW 扩展耦合启发式兜底（DevMode，按小人/类别每日至多一条）</EM.LogRjwCouplingFallback>
     <EM.SubTab.GenesAndAdvanced>基因与高级</EM.SubTab.GenesAndAdvanced>
     <!-- 专业级子 Tab -->
-    <EM.SubTab.BreastfeedSystem>哺乳系统</EM.SubTab.BreastfeedSystem>
     <EM.SubTab.CumSystem>精液系统</EM.SubTab.CumSystem>
     <EM.SubTab.MastitisSystem>乳腺炎</EM.SubTab.MastitisSystem>
     <EM.SubTab.OverflowPollution>溢出与污染</EM.SubTab.OverflowPollution>
     <EM.SubTab.MenuVisibility>菜单显示</EM.SubTab.MenuVisibility>
-    <EM.SubTab.DefaultBehavior>默认行为</EM.SubTab.DefaultBehavior>
     <EM.SubTab.BalanceCore>核心倍率</EM.SubTab.BalanceCore>
     <EM.SubTab.BalanceRealism>生理拟真</EM.SubTab.BalanceRealism>
     <EM.SubTab.BalanceAdvancedModel>导管与模型</EM.SubTab.BalanceAdvancedModel>
@@ -152,7 +145,6 @@
     <MC.DecattleStabilizeSelf>{0} 的畜化程度已被稳定。</MC.DecattleStabilizeSelf>
     <MC.DecattleStabilizeOther>{0} 为 {1} 稳定了畜化程度。</MC.DecattleStabilizeOther>
     <EM.SectionDesc_NutritionIntegration>吃进去的东西与乳房里的奶怎么互相拆借：机械族把营养换成电、泌乳让人更容易饿、涨满的奶回缩时能不能填一点肚子。和「核心机制 → 哺乳」里是同一套说法。</EM.SectionDesc_NutritionIntegration>
-    <EM.BreastfeedOverviewDesc>谁准喂谁、喂多久，在下方按人形、畜生、机械分开定。这里只管一次叼住多久、机械喝奶怎么换算成能量。</EM.BreastfeedOverviewDesc>
     <EM.MilkNutritionPerPoolUnit>每池单位乳汁营养：{0}（1 池体积占饱食条比例）</EM.MilkNutritionPerPoolUnit>
     <EM.LactationCostEfficiency>产奶合成效率：{0}（食物消耗 = 乳汁营养 ÷ 本值）</EM.LactationCostEfficiency>
     <EM.LactationExtraNutritionFactor>泌乳代谢成本倍率：{0}（0=关闭，150=100%，300=双倍）</EM.LactationExtraNutritionFactor>
@@ -197,22 +189,6 @@
     <EM.MilkEquivalentDoseColumnTip>把现在的奶劲折成「相当于嗑了几剂催乳药」（只读）。约莫一剂药 ≈ 半分奶劲。</EM.MilkEquivalentDoseColumnTip>
     <EM.LactatingColumnTip>是否处于泌乳状态。蓝色=临时，红色=永久（层数）。</EM.LactatingColumnTip>
     <EM.GeneConfigTitle>奶类型基因配置</EM.GeneConfigTitle>
-    <EM.ProducerRestrictionsHint>女性：谁可以使用我的奶、谁可以吃奶制品。男性：谁可以吃精液制品。在奶表格中点击对应行的「指定」列，按产奶者/产精者分别设置。</EM.ProducerRestrictionsHint>
-    <EM.DefaultSucklerRulesSection>默认「谁可以使用我的奶」（名单为空时）</EM.DefaultSucklerRulesSection>
-    <EM.DefaultSucklerIncludeChildren>包含子女</EM.DefaultSucklerIncludeChildren>
-    <EM.DefaultSucklerIncludeChildrenDesc>勾选时，产奶者的子女默认允许使用奶。</EM.DefaultSucklerIncludeChildrenDesc>
-    <EM.DefaultSucklerIncludeLover>包含恋人</EM.DefaultSucklerIncludeLover>
-    <EM.DefaultSucklerIncludeLoverDesc>勾选时，恋人默认允许。</EM.DefaultSucklerIncludeLoverDesc>
-    <EM.DefaultSucklerIncludeSpouse>包含配偶</EM.DefaultSucklerIncludeSpouse>
-    <EM.DefaultSucklerIncludeSpouseDesc>勾选时，配偶默认允许。</EM.DefaultSucklerIncludeSpouseDesc>
-    <EM.DefaultSucklerExcludeParents>排除父母（母亲/父亲）</EM.DefaultSucklerExcludeParents>
-    <EM.DefaultSucklerExcludeParentsDesc>勾选时，产奶者的父母默认不允许使用奶。</EM.DefaultSucklerExcludeParentsDesc>
-    <EM.UISection.EthicsNursing>伦理与哺乳</EM.UISection.EthicsNursing>
-    <EM.UISection.EthicsNursingDesc>他婴紧急吸、湿妈代哺、哺乳/挤奶旁观心情。</EM.UISection.EthicsNursingDesc>
-    <EM.EnableEmergencyOtherInfantNursing>他婴紧急吸吮（ADR-009）</EM.EnableEmergencyOtherInfantNursing>
-    <EM.EnableEmergencyOtherInfantNursingDesc>殖民地婴儿挨饿、同地图无合法直接乳源且无可用婴儿食品时，任何允许「哺乳婴儿」的自由殖民泌乳者可临时直接吸一次（仅直接吸，有冷却）。</EM.EnableEmergencyOtherInfantNursingDesc>
-    <EM.EnableWetNurseSurrogacy>湿妈 / 代哺（与配偶日常分开）</EM.EnableWetNurseSurrogacy>
-    <EM.EnableWetNurseSurrogacyDesc>默认关。开启后，自由殖民地婴儿可吸任何勾选「哺乳婴儿」的自由殖民者，不限家庭名单。不同于畜化成人安抚。</EM.EnableWetNurseSurrogacyDesc>
     <EM.EnableNursingPrivacyMood>哺乳旁观心情（公开 vs 私密）</EM.EnableNursingPrivacyMood>
     <EM.EnableNursingPrivacyMoodDesc>哺乳结束后若附近有成人能看见产主，施加短时心情（羞耻；天体/受虐等特性则为无所谓）。</EM.EnableNursingPrivacyMoodDesc>
     <EM.EnableMilkingPrivacyMood>挤奶旁观心情（公开 vs 私密）</EM.EnableMilkingPrivacyMood>
@@ -233,9 +209,6 @@
     <EM.RestrictionsAllowSelf_MilkingTip>允许自己使用挤奶器或接「自己挤奶」工作。</EM.RestrictionsAllowSelf_MilkingTip>
     <EM.RestrictionsAllowSelf_Consume>吃奶</EM.RestrictionsAllowSelf_Consume>
     <EM.RestrictionsAllowSelf_ConsumeTip>允许自己食用产出的奶/精液制品（含加工食物）。关则自己也不能吃自己的制品。</EM.RestrictionsAllowSelf_ConsumeTip>
-    <EM.RestrictionsAllowOthers_Milking>被他人挤奶</EM.RestrictionsAllowOthers_Milking>
-    <EM.RestrictionsAllowOthers_MilkingTip>允许其他殖民者/对应工作来对该角色使用挤奶器或接「挤奶」工作。关则仅自定「自己挤奶」仍可能生效（若下方允许）。</EM.RestrictionsAllowOthers_MilkingTip>
-    <EM.DrugRoleHint>要催出泌乳：催乳素、露西催乳那一类。已经在泌了想再猛一点：用催奶散之类。</EM.DrugRoleHint>
     <EM.AnimalAdultFemaleAlwaysLactating>动物：成年雌性常乳</EM.AnimalAdultFemaleAlwaysLactating>
     <EM.MenuProlactinShow>菜单：催乳素→{0}</EM.MenuProlactinShow>
     <EM.BreastPoolBaseCapacityRjwVolumeOnly>乳池单侧基容量固定为：RJW BreastSize.volume（升）× 下方容量系数（无有效体积则该叶不进池）。</EM.BreastPoolBaseCapacityRjwVolumeOnly>
@@ -451,8 +424,6 @@
     <EM.Milk_SealCumTip>是否塞住，防止精液自然泄漏。仅人形成人且有阴道时显示。</EM.Milk_SealCumTip>
     <EM.Milk_AllowDeflate>允许泄精</EM.Milk_AllowDeflate>
     <EM.Milk_AllowDeflateTip>准不准这人自己去找桶、找扫帚或就地泄掉胀住的精。关则不会自动去泄。</EM.Milk_AllowDeflateTip>
-    <EM.DefaultSetting_CanBeFed>允许被自动喂食</EM.DefaultSetting_CanBeFed>
-    <EM.DefaultSetting_CanBeFedTip>作为婴儿/幼体时，是否允许保育员自动来哺乳我。关则不会成为自动哺乳的对象。</EM.DefaultSetting_CanBeFedTip>
     <EM.AdaptationSlowTheta>慢重塑增长 theta：{0}</EM.AdaptationSlowTheta>
     <EM.AdaptationSlowOmega>慢重塑衰减 omega：{0}</EM.AdaptationSlowOmega>
     <EM.InflowEventSubsteps>事件进水亚步长：{0}</EM.InflowEventSubsteps>

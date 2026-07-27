@@ -21,8 +21,33 @@ namespace MilkCum.Harmony;
 internal static class BreastPoolTooltipHelper
 {
     private const string Tab = "  ";
+    private static int cacheTick = -1;
+    private static int cachePawnId = -1;
+    private static string cacheSectionLabel;
+    private static bool cacheSiblingHint;
+    private static string cacheBlock;
 
     public static string BuildBreastPoolBlock(string sectionLabel, List<(string key, float fullness, float capacity, bool isLeft)> entries, Pawn pawn, bool showSiblingPairHint = false)
+    {
+        if ((entries?.Count ?? 0) == 0 || pawn == null) return "";
+        int tick = Find.TickManager?.TicksGame ?? -1;
+        if (tick == cacheTick
+            && pawn.thingIDNumber == cachePawnId
+            && cacheSectionLabel == sectionLabel
+            && cacheSiblingHint == showSiblingPairHint
+            && cacheBlock != null)
+            return cacheBlock;
+
+        string built = BuildBreastPoolBlockUncached(sectionLabel, entries, pawn, showSiblingPairHint);
+        cacheTick = tick;
+        cachePawnId = pawn.thingIDNumber;
+        cacheSectionLabel = sectionLabel;
+        cacheSiblingHint = showSiblingPairHint;
+        cacheBlock = built;
+        return built;
+    }
+
+    private static string BuildBreastPoolBlockUncached(string sectionLabel, List<(string key, float fullness, float capacity, bool isLeft)> entries, Pawn pawn, bool showSiblingPairHint)
     {
         if ((entries?.Count ?? 0) == 0 || pawn == null) return "";
         var lactComp = pawn.LactatingHediffComp();

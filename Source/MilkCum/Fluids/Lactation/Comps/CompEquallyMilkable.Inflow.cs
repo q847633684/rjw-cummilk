@@ -102,7 +102,9 @@ public partial class CompEquallyMilkable
         // 营养扣费改到本步进水之后：按实际合成预算 totalFlowThisStep 计费（含撑大/溢出路径），见逻辑审阅营养一致性。
         float fullnessBefore = Fullness;
         float stretchTotal = SumStretchCapsForEntries(entries);
-        var network = FluidPoolNetwork.Build(entries, breastFullness);
+        cachedInflowNetwork ??= new FluidPoolNetwork();
+        cachedInflowNetwork.Rebuild(entries, breastFullness);
+        var network = cachedInflowNetwork;
         fullnessBeforePerKeyCache.Clear();
         if (MilkCumSettings.lactationPoolTickLog && Pawn != null)
         {

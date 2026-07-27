@@ -3,6 +3,7 @@ using System.Reflection;
 using HarmonyLib;
 using MilkCum.CattleConditioning;
 using MilkCum.Core.Settings;
+using MilkCum.Fluids.Lactation.Helpers;
 using MilkCum.Fluids.Shared.Comps;
 using MilkCum.Integration;
 using RimWorld;
@@ -101,6 +102,12 @@ internal static class OnaholeMilkingCompat
 
 		Pawn pawn = Traverse.Create(__instance).Property("Pawn").GetValue<Pawn>();
 		if (pawn == null || !pawn.RaceProps.Humanlike)
+		{
+			return;
+		}
+
+		// 扣池主权仍归 Onahole；无机器挤权限时不写社交/心情（无法在此后缀拦停对方 Drain）。
+		if (!MilkPermissionExtensions.IsAllowedUnattendedMachineMilking(pawn))
 		{
 			return;
 		}

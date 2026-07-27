@@ -21,6 +21,8 @@ public class RJWLactatingBreastSizeGameComponent : Verse.GameComponent
 
     /// <summary>key = "{Pawn.GetUniqueLoadID()}:{breastListIndex}" → 施加临时胀大前的基准 Severity。</summary>
     private static readonly Dictionary<string, float> BreastBaseSeverity = new();
+    /// <summary>有基准 Severity 记录的 pawn loadId，避免每 250 tick 对全图做 StartsWith 扫描。</summary>
+    private static readonly HashSet<string> LoadIdsWithBreastBase = new();
 
     private sealed class BreastBaseSeveritySavePair : IExposable
     {
@@ -54,12 +56,40 @@ public class RJWLactatingBreastSizeGameComponent : Verse.GameComponent
         if (Scribe.mode == LoadSaveMode.LoadingVars)
         {
             BreastBaseSeverity.Clear();
+            LoadIdsWithBreastBase.Clear();
             foreach (var e in _breastBaseSaveScratch)
             {
                 if (e != null && !string.IsNullOrEmpty(e.Key))
+                {
                     BreastBaseSeverity[e.Key] = e.Value;
+                    var (loadId, _) = ParseKey(e.Key);
+                    if (!string.IsNullOrEmpty(loadId))
+                        LoadIdsWithBreastBase.Add(loadId);
+                }
             }
         }
+    }
+
+    private static void TrackBaseKey(string key)
+    {
+        if (string.IsNullOrEmpty(key)) return;
+        var (loadId, _) = ParseKey(key);
+        if (!string.IsNullOrEmpty(loadId))
+            LoadIdsWithBreastBase.Add(loadId);
+    }
+
+    private static void UntrackBaseKey(string key)
+    {
+        if (string.IsNullOrEmpty(key)) return;
+        var (loadId, _) = ParseKey(key);
+        if (string.IsNullOrEmpty(loadId)) return;
+        string prefix = loadId + ":";
+        foreach (string k in BreastBaseSeverity.Keys)
+        {
+            if (k != null && k.StartsWith(prefix) && k != key)
+                return;
+        }
+        LoadIdsWithBreastBase.Remove(loadId);
     }
 
     private static string KeyFor(Pawn pawn, int breastIndex)
@@ -82,39 +112,52 @@ public class RJWLactatingBreastSizeGameComponent : Verse.GameComponent
     {
         int ticks = Find.TickManager.TicksGame;
         if (ticks % AllowedListsCleanupInterval == 0)
-        {
-            foreach (Map map in Find.Maps)
-            {
-                if (map?.mapPawns?.AllPawnsSpawned == null) continue;
-                foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
-                {
-                    var comp = pawn?.CompEquallyMilkable();
-                    if (comp != null)
-                        comp.CleanupAllowedLists();
-                }
-            }
-        }
+            CleanupAllowedListsOnMaps();
+
+        // 永久胸增益已迁到 CompEquallyMilkable.CompTick；此处仅恢复「已离乳但仍有基准记录」的 Severity。
         if (!ModIntegrationGates.RjwModActive || ticks % TickInterval != 0) return;
+        if (LoadIdsWithBreastBase.Count == 0) return;
+
+        Map map = Find.CurrentMap;
+        if (map?.mapPawns?.AllPawnsSpawned != null)
+            RestoreSeverityOnMap(map);
+
+        // 其它地图降频：每 10 个 TickInterval（~2500 tick）扫一次。
+        if ((ticks / TickInterval) % 10 == 0)
+        {
+            foreach (Map m in Find.Maps)
+            {
+                if (m == null || m == map) continue;
+                RestoreSeverityOnMap(m);
+            }
+            CleanupDeadPawns();
+        }
+    }
+
+    private static void CleanupAllowedListsOnMaps()
+    {
         foreach (Map map in Find.Maps)
         {
             if (map?.mapPawns?.AllPawnsSpawned == null) continue;
             foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
             {
-                if (pawn?.health?.hediffSet == null) continue;
-                if (pawn.IsInLactatingState())
-                {
-                    if (pawn.LactatingHediffComp() is { } lactatingComp && lactatingComp.TryConsumeNextPermanentGainMilestone())
-                        ApplyPermanentBreastGain(pawn);
-                }
-                else
-                {
-                    if (!HasAnyKeyForPawn(pawn)) continue;
-                    ApplyOrRestoreBreastSeverity(pawn);
-                }
+                // TryGetComp 不强制创建；无 Comp 则跳过。
+                var comp = pawn?.TryGetComp<CompEquallyMilkable>();
+                comp?.CleanupAllowedLists();
             }
         }
-        if ((Find.TickManager.TicksGame / TickInterval) % 10 == 0)
-            CleanupDeadPawns();
+    }
+
+    private static void RestoreSeverityOnMap(Map map)
+    {
+        if (map?.mapPawns?.AllPawnsSpawned == null) return;
+        foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
+        {
+            if (pawn?.health?.hediffSet == null) continue;
+            if (!HasAnyKeyForPawn(pawn)) continue;
+            if (pawn.IsInLactatingState()) continue;
+            ApplyOrRestoreBreastSeverity(pawn);
+        }
     }
 
     private static float BreastPartSeverityCap(Hediff hediff)
@@ -126,14 +169,13 @@ public class RJWLactatingBreastSizeGameComponent : Verse.GameComponent
 
     private static bool HasAnyKeyForPawn(Pawn pawn)
     {
-        if (pawn == null) return false;
+        if (pawn == null || LoadIdsWithBreastBase.Count == 0) return false;
         string loadId = pawn.GetUniqueLoadID();
-        if (string.IsNullOrEmpty(loadId)) return false;
-        string prefix = loadId + ":";
-        return BreastBaseSeverity.Keys.Any(k => k != null && k.StartsWith(prefix));
+        return !string.IsNullOrEmpty(loadId) && LoadIdsWithBreastBase.Contains(loadId);
     }
 
-    private static void ApplyPermanentBreastGain(Pawn pawn)
+    /// <summary>泌乳里程碑触发的永久乳房 Severity 增益；由 CompTick 在 Active 路径调用。</summary>
+    public static void ApplyPermanentBreastGain(Pawn pawn)
     {
         if (!ModIntegrationGates.RjwModActive || !MilkCumSettings.rjwPermanentBreastGainFromLactationEnabled) return;
         float delta = Mathf.Max(0f, MilkCumSettings.rjwPermanentBreastGainSeverityDelta);
@@ -147,6 +189,7 @@ public class RJWLactatingBreastSizeGameComponent : Verse.GameComponent
             float cap = BreastPartSeverityCap(h);
             float newBase = Mathf.Min(cap, baseSev + delta);
             BreastBaseSeverity[key] = newBase;
+            TrackBaseKey(key);
         }
         SyncRJWBreastSeverityFromPool(pawn);
     }
@@ -190,6 +233,7 @@ public class RJWLactatingBreastSizeGameComponent : Verse.GameComponent
             {
                 float origSev = comp.GetSeverity();
                 BreastBaseSeverity[key] = origSev;
+                TrackBaseKey(key);
             }
             if (BreastBaseSeverity.TryGetValue(key, out float baseSev))
             {
@@ -236,6 +280,7 @@ public class RJWLactatingBreastSizeGameComponent : Verse.GameComponent
             if (comp != null)
                 comp.SetSeverity(baseSev);
             BreastBaseSeverity.Remove(key);
+            UntrackBaseKey(key);
         }
     }
 
@@ -272,7 +317,18 @@ public class RJWLactatingBreastSizeGameComponent : Verse.GameComponent
         if (toRemove != null)
         {
             foreach (string k in toRemove)
+            {
                 BreastBaseSeverity.Remove(k);
+                UntrackBaseKey(k);
+            }
+        }
+        // 重建 loadId 集，避免 Untrack 漏边。
+        LoadIdsWithBreastBase.Clear();
+        foreach (string key in BreastBaseSeverity.Keys)
+        {
+            var (loadId, _) = ParseKey(key);
+            if (!string.IsNullOrEmpty(loadId))
+                LoadIdsWithBreastBase.Add(loadId);
         }
     }
 }

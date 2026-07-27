@@ -1,45 +1,44 @@
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using MilkCum.Core;
 using MilkCum.Core.Settings;
-using MilkCum.Fluids.Lactation.Comps;
-using MilkCum.Fluids.Lactation.Helpers;
-using MilkCum.Fluids.Shared.Data;
 using MilkCum.Core.Utils;
 using MilkCum.Integration;
-using MilkCum.Integration.DubsBadHygiene;
 using MilkCum.Integration.RjwBallsOvaries;
-using MilkCum.RJW;
 using RimWorld;
 using UnityEngine;
 using Verse;
 
-using static MilkCum.Core.Constants.Constants;
-
 namespace MilkCum.UI;
+
 public partial class Widget_AdvancedSettings
 {
-
 	/// <summary>外来工具：第三方桥接 + RJW；营养参数见泌乳→哺乳页。</summary>
 	private float DrawIntegrationSectionExtended(Rect content)
 	{
-		var list = new Listing_Standard();
-		list.Begin(content);
-		DrawEmUISectionHeading(list, "EM.UISection.ThirdPartyLactationBridge", "EM.UISection.ThirdPartyLactationBridgeDesc", 0f);
-		Rect rBridge = list.GetRect(UNIT_SIZE);
-		Widgets.CheckboxLabeled(rBridge, "EM.BridgeExternalCompMilkableFullness".Translate(), ref MilkCumSettings.bridgeExternalCompMilkableFullness, false);
-		TooltipHandler.TipRegion(rBridge, "EM.BridgeExternalCompMilkableFullnessDesc".Translate());
-		Rect rCh = list.GetRect(UNIT_SIZE);
-		Widgets.CheckboxLabeled(rCh, "EM.BridgeExternalLactatingCharge".Translate(), ref MilkCumSettings.bridgeExternalLactatingCharge, false);
-		TooltipHandler.TipRegion(rCh, "EM.BridgeExternalLactatingChargeDesc".Translate());
+		var list = SettingsWidgets.BeginListing(content, twoColumn: true);
+		SettingsWidgets.SectionHeading(list, "EM.UISection.ThirdPartyLactationBridge", "EM.UISection.ThirdPartyLactationBridgeDesc", 0f);
+		SettingsWidgets.CheckboxLabeledWithTip(list, "EM.BridgeExternalCompMilkableFullness", "EM.BridgeExternalCompMilkableFullnessDesc", ref MilkCumSettings.bridgeExternalCompMilkableFullness);
+		SettingsWidgets.CheckboxLabeledWithTip(list, "EM.BridgeExternalLactatingCharge", "EM.BridgeExternalLactatingChargeDesc", ref MilkCumSettings.bridgeExternalLactatingCharge);
 		list.Gap(6f);
 		GUI.color = Color.gray;
-		list.Label("EM.NutritionNavHint".Translate("EM.Tab.Lactation".Translate(), "EM.SubTab.BreastfeedSystem".Translate()));
+		list.Label("EM.NutritionNavHint".Translate("EM.Tab.Lactation".Translate(), "EM.SubTab.BreastfeedNutrition".Translate()));
 		GUI.color = Color.white;
+		list.Gap(6f);
+		SettingsWidgets.SectionHeading(list, "EM.UISection.PrivacyAndMenu", "EM.UISection.PrivacyAndMenuDesc");
+		SettingsWidgets.ResetPageButton(list, SettingsPageDefaults.ResetPrivacyAndMenu);
+		SettingsWidgets.CheckboxLabeledWithTip(list, "EM.EnableNursingPrivacyMood", "EM.EnableNursingPrivacyMoodDesc", ref MilkCumSettings.enableNursingPrivacyMood);
+		SettingsWidgets.CheckboxLabeledWithTip(list, "EM.EnableMilkingPrivacyMood", "EM.EnableMilkingPrivacyMoodDesc", ref MilkCumSettings.enableMilkingPrivacyMood);
+		SettingsWidgets.SectionHeading(list, "EM.UISection.PermProlactinMenu", "EM.UISection.PermProlactinMenuDesc");
+		SettingsWidgets.CheckboxLabeledText(list, "EM.MenuProlactinShow".Translate(Lang.Mechanoid), ref MilkCumSettings.showMechOptions);
+		SettingsWidgets.CheckboxLabeledText(list, "EM.MenuProlactinShow".Translate(Lang.Colonist), ref MilkCumSettings.showColonistOptions);
+		SettingsWidgets.CheckboxLabeledText(list, "EM.MenuProlactinShow".Translate(Lang.Slave), ref MilkCumSettings.showSlaveOptions);
+		SettingsWidgets.CheckboxLabeledText(list, "EM.MenuProlactinShow".Translate(Lang.Prisoner), ref MilkCumSettings.showPrisonerOptions);
+		SettingsWidgets.CheckboxLabeledText(list, "EM.MenuProlactinShow".Translate(Lang.Animal), ref MilkCumSettings.showAnimalOptions);
+		SettingsWidgets.CheckboxLabeledText(list, "EM.MenuProlactinShow".Translate(Lang.Misc), ref MilkCumSettings.showMiscOptions);
 		list.Gap(6f);
 		if (ModIntegrationGates.RjwModActive)
 		{
+			list.NewColumn();
+			list.Gap(12f);
 			GUI.color = Color.gray;
 			list.Label("EM.SectionDesc_RJW".Translate());
 			GUI.color = Color.white;
@@ -63,147 +62,144 @@ public partial class Widget_AdvancedSettings
 		list.Label("EM.RjwIntegrationFeaturesAutoOn".Translate());
 		GUI.color = Color.white;
 		list.Gap(6f);
-		DrawEmUISectionHeading(list, "EM.UISection.RjwFertilityAndSexBoost", "EM.UISection.RjwFertilityAndSexBoostDesc", 0f);
-		float fert = MilkCumSettings.rjwLactationFertilityFactor;
-		Rect rFert = list.GetRect(UNIT_SIZE);
-		Widgets.HorizontalSlider(rFert, ref fert, new FloatRange(0f, 1f), "EM.RjwLactationFertility".Translate(fert.ToStringPercent()), 0.05f);
-		MilkCumSettings.rjwLactationFertilityFactor = fert;
-		list.Gap(6f);
-		Rect rSat = list.GetRect(UNIT_SIZE);
-		Widgets.CheckboxLabeled(rSat, "EM.RjwSexSatisfactionAfterNursing".Translate(), ref MilkCumSettings.rjwSexSatisfactionAfterNursingEnabled, false);
-		TooltipHandler.TipRegion(rSat, "EM.RjwSexSatisfactionAfterNursingDesc".Translate());
-		list.Gap(4f);
-		Rect rInSex = list.GetRect(UNIT_SIZE);
-		Widgets.CheckboxLabeled(rInSex, "EM.RjwLactatingInSexDesc".Translate(), ref MilkCumSettings.rjwLactatingInSexDescriptionEnabled, false);
-		TooltipHandler.TipRegion(rInSex, "EM.RjwLactatingInSexDescDesc".Translate());
-		list.Gap(4f);
-		Rect rSexBoost = list.GetRect(UNIT_SIZE);
-		Widgets.CheckboxLabeled(rSexBoost, "EM.RjwSexAddsLactationBoost".Translate(), ref MilkCumSettings.rjwSexAddsLactationBoost, false);
-		TooltipHandler.TipRegion(rSexBoost, "EM.RjwSexAddsLactationBoostDesc".Translate());
-		list.Gap(4f);
+
+		SettingsWidgets.SectionHeading(list, "EM.UISection.RjwFertilityAndSexBoost", "EM.UISection.RjwFertilityAndSexBoostDesc", 0f);
+		MilkCumSettings.rjwLactationFertilityFactor = SettingsWidgets.SliderLabeled(
+			list,
+			"EM.RjwLactationFertility".Translate(MilkCumSettings.rjwLactationFertilityFactor.ToStringPercent()),
+			MilkCumSettings.rjwLactationFertilityFactor, 0f, 1f);
+		SettingsWidgets.CheckboxLabeledWithTip(list, "EM.RjwSexSatisfactionAfterNursing", "EM.RjwSexSatisfactionAfterNursingDesc",
+			ref MilkCumSettings.rjwSexSatisfactionAfterNursingEnabled);
+		SettingsWidgets.CheckboxLabeledWithTip(list, "EM.RjwLactatingInSexDesc", "EM.RjwLactatingInSexDescDesc",
+			ref MilkCumSettings.rjwLactatingInSexDescriptionEnabled);
+		SettingsWidgets.CheckboxLabeledWithTip(list, "EM.RjwSexAddsLactationBoost", "EM.RjwSexAddsLactationBoostDesc",
+			ref MilkCumSettings.rjwSexAddsLactationBoost);
 		if (MilkCumSettings.rjwSexAddsLactationBoost)
 		{
-			Rect rDeltaS = list.GetRect(UNIT_SIZE);
-			Widgets.Label(rDeltaS.LeftHalf(), "EM.RjwSexLactationBoostDeltaS".Translate(MilkCumSettings.rjwSexLactationBoostDeltaS.ToString("F2")));
-			MilkCumSettings.rjwSexLactationBoostDeltaS = Widgets.HorizontalSlider(rDeltaS.RightHalf(), MilkCumSettings.rjwSexLactationBoostDeltaS, 0f, 0.5f, true);
-			TooltipHandler.TipRegion(rDeltaS, "EM.RjwSexLactationBoostDeltaSDesc".Translate());
+			Listing_Standard sec = SettingsWidgets.BeginNested(list, Text.LineHeight * 3f);
+			MilkCumSettings.rjwSexLactationBoostDeltaS = SettingsWidgets.SliderLabeled(
+				sec,
+				"EM.RjwSexLactationBoostDeltaS".Translate(MilkCumSettings.rjwSexLactationBoostDeltaS.ToString("F2")),
+				MilkCumSettings.rjwSexLactationBoostDeltaS, 0f, 0.5f,
+				"EM.RjwSexLactationBoostDeltaSDesc".Translate());
+			SettingsWidgets.EndNested(list, sec);
 		}
-		list.Gap(8f);
-		DrawEmUISectionHeading(list, "EM.UISection.RjwSexSuckling", "EM.UISection.RjwSexSucklingDesc", 0f);
-		Rect rSexSuck = list.GetRect(UNIT_SIZE);
-		Widgets.CheckboxLabeled(rSexSuck, "EM.RjwSexSucklingEnabled".Translate(), ref MilkCumSettings.rjwSexSucklingEnabled, false);
-		TooltipHandler.TipRegion(rSexSuck, "EM.RjwSexSucklingEnabledDesc".Translate());
+
+		SettingsWidgets.SectionHeading(list, "EM.UISection.RjwSexSuckling", "EM.UISection.RjwSexSucklingDesc");
+		SettingsWidgets.CheckboxLabeledWithTip(list, "EM.RjwSexSucklingEnabled", "EM.RjwSexSucklingEnabledDesc",
+			ref MilkCumSettings.rjwSexSucklingEnabled);
 		if (MilkCumSettings.rjwSexSucklingEnabled)
 		{
-			list.Gap(4f);
-			Rect rSexPerm = list.GetRect(UNIT_SIZE);
-			Widgets.CheckboxLabeled(rSexPerm, "EM.RjwSexSucklingRequirePermission".Translate(), ref MilkCumSettings.rjwSexSucklingRequirePermission, false);
-			TooltipHandler.TipRegion(rSexPerm, "EM.RjwSexSucklingRequirePermissionDesc".Translate());
-			list.Gap(4f);
-			Rect rBreastOnly = list.GetRect(UNIT_SIZE);
-			Widgets.CheckboxLabeled(rBreastOnly, "EM.RjwSexSucklingOnlyBreastRelated".Translate(), ref MilkCumSettings.rjwSexSucklingOnlyBreastRelated, false);
-			TooltipHandler.TipRegion(rBreastOnly, "EM.RjwSexSucklingOnlyBreastRelatedDesc".Translate());
-			list.Gap(4f);
-			Rect rOrgBonus = list.GetRect(UNIT_SIZE);
-			Widgets.CheckboxLabeled(rOrgBonus, "EM.RjwSexSucklingOnOrgasmBonus".Translate(), ref MilkCumSettings.rjwSexSucklingOnOrgasmBonus, false);
-			TooltipHandler.TipRegion(rOrgBonus, "EM.RjwSexSucklingOnOrgasmBonusDesc".Translate());
-			list.Gap(4f);
-			int interval = MilkCumSettings.rjwSexSucklingIntervalTicks;
-			Rect rInterval = list.GetRect(UNIT_SIZE);
-			Widgets.Label(rInterval.LeftHalf(), "EM.RjwSexSucklingIntervalTicks".Translate(interval));
-			MilkCumSettings.rjwSexSucklingIntervalTicks = (int)Widgets.HorizontalSlider(rInterval.RightHalf(), interval, 10f, 300f, true);
-			TooltipHandler.TipRegion(rInterval, "EM.RjwSexSucklingIntervalTicksDesc".Translate());
-			list.Gap(4f);
-			float scale = MilkCumSettings.rjwSexSucklingAmountScale;
-			Rect rScale = list.GetRect(UNIT_SIZE);
-			Widgets.HorizontalSlider(rScale, ref scale, new FloatRange(0.05f, 1f), "EM.RjwSexSucklingAmountScale".Translate(scale.ToStringPercent()), 0.05f);
-			MilkCumSettings.rjwSexSucklingAmountScale = scale;
-			TooltipHandler.TipRegion(rScale, "EM.RjwSexSucklingAmountScaleDesc".Translate());
+			Listing_Standard sec = SettingsWidgets.BeginNested(list, Text.LineHeight * 16f);
+			SettingsWidgets.CheckboxLabeledWithTip(sec, "EM.RjwSexSucklingRequirePermission", "EM.RjwSexSucklingRequirePermissionDesc",
+				ref MilkCumSettings.rjwSexSucklingRequirePermission);
+			SettingsWidgets.CheckboxLabeledWithTip(sec, "EM.RjwSexSucklingOnlyBreastRelated", "EM.RjwSexSucklingOnlyBreastRelatedDesc",
+				ref MilkCumSettings.rjwSexSucklingOnlyBreastRelated);
+			SettingsWidgets.CheckboxLabeledWithTip(sec, "EM.RjwSexSucklingOnOrgasmBonus", "EM.RjwSexSucklingOnOrgasmBonusDesc",
+				ref MilkCumSettings.rjwSexSucklingOnOrgasmBonus);
+			float interval = SettingsWidgets.SliderLabeled(
+				sec,
+				"EM.RjwSexSucklingIntervalTicks".Translate(MilkCumSettings.rjwSexSucklingIntervalTicks),
+				MilkCumSettings.rjwSexSucklingIntervalTicks, 10f, 300f,
+				"EM.RjwSexSucklingIntervalTicksDesc".Translate());
+			MilkCumSettings.rjwSexSucklingIntervalTicks = Mathf.RoundToInt(interval);
+			MilkCumSettings.rjwSexSucklingAmountScale = SettingsWidgets.SliderLabeled(
+				sec,
+				"EM.RjwSexSucklingAmountScale".Translate(MilkCumSettings.rjwSexSucklingAmountScale.ToStringPercent()),
+				MilkCumSettings.rjwSexSucklingAmountScale, 0.05f, 1f,
+				"EM.RjwSexSucklingAmountScaleDesc".Translate());
 			if (MilkCumSettings.rjwSexSucklingOnOrgasmBonus)
 			{
-				list.Gap(4f);
-				float oScale = MilkCumSettings.rjwSexSucklingOrgasmScale;
-				Rect rOScale = list.GetRect(UNIT_SIZE);
-				Widgets.HorizontalSlider(rOScale, ref oScale, new FloatRange(0.5f, 3f), "EM.RjwSexSucklingOrgasmScale".Translate(oScale.ToString("F1")), 0.1f);
-				MilkCumSettings.rjwSexSucklingOrgasmScale = oScale;
-				TooltipHandler.TipRegion(rOScale, "EM.RjwSexSucklingOrgasmScaleDesc".Translate());
+				MilkCumSettings.rjwSexSucklingOrgasmScale = SettingsWidgets.SliderLabeled(
+					sec,
+					"EM.RjwSexSucklingOrgasmScale".Translate(MilkCumSettings.rjwSexSucklingOrgasmScale.ToString("F1")),
+					MilkCumSettings.rjwSexSucklingOrgasmScale, 0.5f, 3f,
+					"EM.RjwSexSucklingOrgasmScaleDesc".Translate());
 			}
+			SettingsWidgets.EndNested(list, sec);
 		}
-		list.Gap(8f);
-		DrawEmUISectionHeading(list, "EM.UISection.RjwExtendedCouplings", "EM.UISection.RjwExtendedCouplingsDesc", 0f);
-		Rect rCouplingMaster = list.GetRect(UNIT_SIZE);
-		Widgets.CheckboxLabeled(rCouplingMaster, "EM.RjwCouplingInflowMaster".Translate(), ref MilkCumSettings.rjwCouplingInflowMasterEnabled, false);
-		TooltipHandler.TipRegion(rCouplingMaster, "EM.RjwCouplingInflowMasterDesc".Translate());
+
+		SettingsWidgets.SectionHeading(list, "EM.UISection.RjwExtendedCouplings", "EM.UISection.RjwExtendedCouplingsDesc");
+		SettingsWidgets.CheckboxLabeledWithTip(list, "EM.RjwCouplingInflowMaster", "EM.RjwCouplingInflowMasterDesc",
+			ref MilkCumSettings.rjwCouplingInflowMasterEnabled);
 		if (MilkCumSettings.rjwCouplingInflowMasterEnabled)
 		{
 			bool couplingGui = GUI.enabled;
 			GUI.enabled = ModIntegrationGates.RjwModActive;
-			Rect rPrg = list.GetRect(UNIT_SIZE);
-			Widgets.CheckboxLabeled(rPrg, "EM.RjwCouplingPregnancyInflow".Translate(), ref MilkCumSettings.rjwCouplingPregnancyInflowEnabled, false);
+			Listing_Standard sec = SettingsWidgets.BeginNested(list, Text.LineHeight * 28f);
+
+			SettingsWidgets.CheckboxLabeledText(sec, "EM.RjwCouplingPregnancyInflow".Translate(),
+				ref MilkCumSettings.rjwCouplingPregnancyInflowEnabled);
 			if (MilkCumSettings.rjwCouplingPregnancyInflowEnabled)
 			{
-				float pExt = MilkCumSettings.rjwCouplingPregnancyInflowExtent;
-				Rect rPExt = list.GetRect(UNIT_SIZE);
-				Widgets.HorizontalSlider(rPExt, ref pExt, new FloatRange(0f, 0.3f), "EM.RjwCouplingPregnancyExtent".Translate(pExt.ToStringPercent()), 0.01f);
-				MilkCumSettings.rjwCouplingPregnancyInflowExtent = pExt;
+				MilkCumSettings.rjwCouplingPregnancyInflowExtent = SettingsWidgets.SliderLabeled(
+					sec,
+					"EM.RjwCouplingPregnancyExtent".Translate(MilkCumSettings.rjwCouplingPregnancyInflowExtent.ToStringPercent()),
+					MilkCumSettings.rjwCouplingPregnancyInflowExtent, 0f, 0.3f);
 			}
-			Rect rMen = list.GetRect(UNIT_SIZE);
-			Widgets.CheckboxLabeled(rMen, "EM.RjwCouplingMenstruationInflow".Translate(), ref MilkCumSettings.rjwCouplingMenstruationInflowEnabled, false);
-			TooltipHandler.TipRegion(rMen, "EM.RjwCouplingMenstruationInflowDesc".Translate());
+
+			SettingsWidgets.CheckboxLabeledWithTip(sec, "EM.RjwCouplingMenstruationInflow", "EM.RjwCouplingMenstruationInflowDesc",
+				ref MilkCumSettings.rjwCouplingMenstruationInflowEnabled);
 			if (MilkCumSettings.rjwCouplingMenstruationInflowEnabled)
 			{
-				float mExt = MilkCumSettings.rjwCouplingMenstruationInflowExtent;
-				Rect rMExt = list.GetRect(UNIT_SIZE);
-				Widgets.HorizontalSlider(rMExt, ref mExt, new FloatRange(0f, 0.2f), "EM.RjwCouplingMenstruationExtent".Translate(mExt.ToStringPercent()), 0.01f);
-				MilkCumSettings.rjwCouplingMenstruationInflowExtent = mExt;
+				MilkCumSettings.rjwCouplingMenstruationInflowExtent = SettingsWidgets.SliderLabeled(
+					sec,
+					"EM.RjwCouplingMenstruationExtent".Translate(MilkCumSettings.rjwCouplingMenstruationInflowExtent.ToStringPercent()),
+					MilkCumSettings.rjwCouplingMenstruationInflowExtent, 0f, 0.2f);
 			}
-			Rect rGene = list.GetRect(UNIT_SIZE);
-			Widgets.CheckboxLabeled(rGene, "EM.RjwCouplingGeneMilkInflow".Translate(), ref MilkCumSettings.rjwCouplingGeneMilkInflowEnabled, false);
+
+			SettingsWidgets.CheckboxLabeledText(sec, "EM.RjwCouplingGeneMilkInflow".Translate(),
+				ref MilkCumSettings.rjwCouplingGeneMilkInflowEnabled);
 			if (MilkCumSettings.rjwCouplingGeneMilkInflowEnabled)
 			{
-				float gPct = MilkCumSettings.rjwCouplingGeneMilkPerGenePct;
-				Rect rGPct = list.GetRect(UNIT_SIZE);
-				Widgets.HorizontalSlider(rGPct, ref gPct, new FloatRange(0f, 0.12f), "EM.RjwCouplingGeneMilkPerGene".Translate(gPct.ToStringPercent()), 0.005f);
-				MilkCumSettings.rjwCouplingGeneMilkPerGenePct = gPct;
+				MilkCumSettings.rjwCouplingGeneMilkPerGenePct = SettingsWidgets.SliderLabeled(
+					sec,
+					"EM.RjwCouplingGeneMilkPerGene".Translate(MilkCumSettings.rjwCouplingGeneMilkPerGenePct.ToStringPercent()),
+					MilkCumSettings.rjwCouplingGeneMilkPerGenePct, 0f, 0.12f);
 			}
-			Rect rBrDmg = list.GetRect(UNIT_SIZE);
-			Widgets.CheckboxLabeled(rBrDmg, "EM.RjwCouplingBreastDamageInflow".Translate(), ref MilkCumSettings.rjwCouplingBreastDamageInflowEnabled, false);
+
+			SettingsWidgets.CheckboxLabeledText(sec, "EM.RjwCouplingBreastDamageInflow".Translate(),
+				ref MilkCumSettings.rjwCouplingBreastDamageInflowEnabled);
 			if (MilkCumSettings.rjwCouplingBreastDamageInflowEnabled)
 			{
-				float bMin = MilkCumSettings.rjwCouplingBreastDamageMinInflowMult;
-				Rect rBMin = list.GetRect(UNIT_SIZE);
-				Widgets.HorizontalSlider(rBMin, ref bMin, new FloatRange(0.4f, 1f), "EM.RjwCouplingBreastDamageMinMult".Translate(bMin.ToStringPercent()), 0.02f);
-				MilkCumSettings.rjwCouplingBreastDamageMinInflowMult = bMin;
+				MilkCumSettings.rjwCouplingBreastDamageMinInflowMult = SettingsWidgets.SliderLabeled(
+					sec,
+					"EM.RjwCouplingBreastDamageMinMult".Translate(MilkCumSettings.rjwCouplingBreastDamageMinInflowMult.ToStringPercent()),
+					MilkCumSettings.rjwCouplingBreastDamageMinInflowMult, 0.4f, 1f);
 			}
-			Rect rHed = list.GetRect(UNIT_SIZE);
-			Widgets.CheckboxLabeled(rHed, "EM.RjwCouplingHediffFlowBoost".Translate(), ref MilkCumSettings.rjwCouplingHediffFlowBoostEnabled, false);
-			TooltipHandler.TipRegion(rHed, "EM.RjwCouplingHediffFlowBoostDesc".Translate());
+
+			SettingsWidgets.CheckboxLabeledWithTip(sec, "EM.RjwCouplingHediffFlowBoost", "EM.RjwCouplingHediffFlowBoostDesc",
+				ref MilkCumSettings.rjwCouplingHediffFlowBoostEnabled);
 			if (MilkCumSettings.rjwCouplingHediffFlowBoostEnabled)
 			{
-				Rect rHedNames = list.GetRect(UNIT_SIZE * 1.5f);
+				Rect rHedNames = sec.GetRect(Text.LineHeight * 1.5f);
 				MilkCumSettings.rjwCouplingHediffFlowBoostDefNames = Widgets.TextField(rHedNames, MilkCumSettings.rjwCouplingHediffFlowBoostDefNames ?? "");
 				TooltipHandler.TipRegion(rHedNames, "EM.RjwCouplingHediffNamesDesc".Translate());
-				float hPer = MilkCumSettings.rjwCouplingHediffFlowBoostPerMatch;
-				Rect rHPer = list.GetRect(UNIT_SIZE);
-				Widgets.HorizontalSlider(rHPer, ref hPer, new FloatRange(0f, 0.25f), "EM.RjwCouplingHediffBoostPer".Translate(hPer.ToStringPercent()), 0.01f);
-				MilkCumSettings.rjwCouplingHediffFlowBoostPerMatch = hPer;
+				MilkCumSettings.rjwCouplingHediffFlowBoostPerMatch = SettingsWidgets.SliderLabeled(
+					sec,
+					"EM.RjwCouplingHediffBoostPer".Translate(MilkCumSettings.rjwCouplingHediffFlowBoostPerMatch.ToStringPercent()),
+					MilkCumSettings.rjwCouplingHediffFlowBoostPerMatch, 0f, 0.25f);
 			}
-			Rect rBirthBurst = list.GetRect(UNIT_SIZE);
-			Widgets.CheckboxLabeled(rBirthBurst, "EM.RjwPostBirthInflowBurst".Translate(), ref MilkCumSettings.rjwPostBirthInflowBurstEnabled, false);
-			TooltipHandler.TipRegion(rBirthBurst, "EM.RjwPostBirthInflowBurstDesc".Translate());
-			Rect rHiPool = list.GetRect(UNIT_SIZE);
-			Widgets.CheckboxLabeled(rHiPool, "EM.RjwCouplingHighPoolThought".Translate(), ref MilkCumSettings.rjwCouplingHighPoolThoughtEnabled, false);
+
+			SettingsWidgets.CheckboxLabeledWithTip(sec, "EM.RjwPostBirthInflowBurst", "EM.RjwPostBirthInflowBurstDesc",
+				ref MilkCumSettings.rjwPostBirthInflowBurstEnabled);
+			SettingsWidgets.CheckboxLabeledText(sec, "EM.RjwCouplingHighPoolThought".Translate(),
+				ref MilkCumSettings.rjwCouplingHighPoolThoughtEnabled);
 			if (MilkCumSettings.rjwCouplingHighPoolThoughtEnabled)
 			{
-				float hiTh = MilkCumSettings.rjwCouplingHighPoolThoughtThreshold;
-				Rect rHiTh = list.GetRect(UNIT_SIZE);
-				Widgets.HorizontalSlider(rHiTh, ref hiTh, new FloatRange(0.75f, 0.99f), "EM.RjwCouplingHighPoolThreshold".Translate(hiTh.ToStringPercent()), 0.01f);
-				MilkCumSettings.rjwCouplingHighPoolThoughtThreshold = hiTh;
+				MilkCumSettings.rjwCouplingHighPoolThoughtThreshold = SettingsWidgets.SliderLabeled(
+					sec,
+					"EM.RjwCouplingHighPoolThreshold".Translate(MilkCumSettings.rjwCouplingHighPoolThoughtThreshold.ToStringPercent()),
+					MilkCumSettings.rjwCouplingHighPoolThoughtThreshold, 0.75f, 0.99f);
 				float hiDays = MilkCumSettings.rjwCouplingHighPoolThoughtMinIntervalTicks / (float)GenDate.TicksPerDay;
-				Rect rHiIv = list.GetRect(UNIT_SIZE);
-				Widgets.HorizontalSlider(rHiIv, ref hiDays, new FloatRange(0.05f, 2f), "EM.RjwCouplingHighPoolIntervalDays".Translate(hiDays.ToString("F2")), 0.05f);
+				hiDays = SettingsWidgets.SliderLabeled(
+					sec,
+					"EM.RjwCouplingHighPoolIntervalDays".Translate(hiDays.ToString("F2")),
+					hiDays, 0.05f, 2f);
 				MilkCumSettings.rjwCouplingHighPoolThoughtMinIntervalTicks = Mathf.RoundToInt(hiDays * GenDate.TicksPerDay);
 			}
+
+			SettingsWidgets.EndNested(list, sec);
 			GUI.enabled = couplingGui;
 		}
 		else
@@ -212,29 +208,28 @@ public partial class Widget_AdvancedSettings
 			list.Label("EM.RjwCouplingInflowMasterOffHint".Translate());
 			GUI.color = Color.white;
 		}
-		list.Gap(6f);
-		DrawEmUISectionHeading(list, "EM.RjwPermanentBreastGainSection", "EM.RjwPermanentBreastGainDesc", 0f);
+
+		SettingsWidgets.SectionHeading(list, "EM.RjwPermanentBreastGainSection", "EM.RjwPermanentBreastGainDesc");
 		bool rjwBreastGui = GUI.enabled;
 		GUI.enabled = ModIntegrationGates.RjwModActive;
-		Rect rPerm = list.GetRect(UNIT_SIZE);
-		bool permanentBreastGain = MilkCumSettings.rjwPermanentBreastGainFromLactationEnabled;
-		Widgets.CheckboxLabeled(rPerm, "EM.RjwPermanentBreastGain".Translate(), ref permanentBreastGain, false);
-		MilkCumSettings.rjwPermanentBreastGainFromLactationEnabled = permanentBreastGain;
-		TooltipHandler.TipRegion(rPerm, "EM.RjwPermanentBreastGainDesc".Translate());
+		SettingsWidgets.CheckboxLabeledWithTip(list, "EM.RjwPermanentBreastGain", "EM.RjwPermanentBreastGainDesc",
+			ref MilkCumSettings.rjwPermanentBreastGainFromLactationEnabled);
 		if (MilkCumSettings.rjwPermanentBreastGainFromLactationEnabled)
 		{
-			list.Gap(4f);
-			Rect rDaysM = list.GetRect(UNIT_SIZE);
-			float daysPerMilestone = MilkCumSettings.rjwPermanentBreastGainDaysPerMilestone;
-			Widgets.HorizontalSlider(rDaysM, ref daysPerMilestone, new FloatRange(1f, 60f), "EM.RjwPermanentBreastGainDays".Translate(daysPerMilestone.ToString("F1")), 0.5f);
+			Listing_Standard sec = SettingsWidgets.BeginNested(list, Text.LineHeight * 6f);
+			float daysPerMilestone = SettingsWidgets.SliderLabeled(
+				sec,
+				"EM.RjwPermanentBreastGainDays".Translate(MilkCumSettings.rjwPermanentBreastGainDaysPerMilestone.ToString("F1")),
+				MilkCumSettings.rjwPermanentBreastGainDaysPerMilestone, 1f, 60f,
+				"EM.RjwPermanentBreastGainDaysDesc".Translate());
 			MilkCumSettings.rjwPermanentBreastGainDaysPerMilestone = Mathf.Max(0.1f, daysPerMilestone);
-			TooltipHandler.TipRegion(rDaysM, "EM.RjwPermanentBreastGainDaysDesc".Translate());
-			list.Gap(4f);
-			Rect rSevDelta = list.GetRect(UNIT_SIZE);
-			float sevDelta = MilkCumSettings.rjwPermanentBreastGainSeverityDelta;
-			Widgets.HorizontalSlider(rSevDelta, ref sevDelta, new FloatRange(0.01f, 0.15f), "EM.RjwPermanentBreastGainDelta".Translate(sevDelta.ToString("F3")), 0.005f);
+			float sevDelta = SettingsWidgets.SliderLabeled(
+				sec,
+				"EM.RjwPermanentBreastGainDelta".Translate(MilkCumSettings.rjwPermanentBreastGainSeverityDelta.ToString("F3")),
+				MilkCumSettings.rjwPermanentBreastGainSeverityDelta, 0.01f, 0.15f,
+				"EM.RjwPermanentBreastGainDeltaDesc".Translate());
 			MilkCumSettings.rjwPermanentBreastGainSeverityDelta = Mathf.Clamp(sevDelta, 0.001f, 1f);
-			TooltipHandler.TipRegion(rSevDelta, "EM.RjwPermanentBreastGainDeltaDesc".Translate());
+			SettingsWidgets.EndNested(list, sec);
 		}
 		GUI.enabled = rjwBreastGui;
 	}
@@ -251,35 +246,30 @@ public partial class Widget_AdvancedSettings
 			return;
 		}
 
-		DrawEmUISectionHeading(list, "EM.UISection.BallzGonads", "EM.UISection.BallzGonadsDesc", 0f);
-		Rect rEn = list.GetRect(UNIT_SIZE);
-		Widgets.CheckboxLabeled(rEn, "EM.Ballz.Enable".Translate(), ref MilkCumSettings.Integration_Ballz_Enable, false);
-		TooltipHandler.TipRegion(rEn, "EM.Ballz.EnableDesc".Translate());
+		SettingsWidgets.SectionHeading(list, "EM.UISection.BallzGonads", "EM.UISection.BallzGonadsDesc", 0f);
+		SettingsWidgets.CheckboxLabeledWithTip(list, "EM.Ballz.Enable", "EM.Ballz.EnableDesc",
+			ref MilkCumSettings.Integration_Ballz_Enable);
 		if (!MilkCumSettings.Integration_Ballz_Enable)
 			return;
-		Rect rCap = list.GetRect(UNIT_SIZE);
-		Widgets.CheckboxLabeled(rCap, "EM.Ballz.GonadSemenCapacity".Translate(), ref MilkCumSettings.Integration_Ballz_GonadSemenCapacity, false);
-		TooltipHandler.TipRegion(rCap, "EM.Ballz.GonadSemenCapacityDesc".Translate());
-		Rect rT = list.GetRect(UNIT_SIZE);
-		Widgets.CheckboxLabeled(rT, "EM.Ballz.TestosteroneRefill".Translate(), ref MilkCumSettings.Integration_Ballz_TestosteroneRefill, false);
-		TooltipHandler.TipRegion(rT, "EM.Ballz.TestosteroneRefillDesc".Translate());
+
+		Listing_Standard sec = SettingsWidgets.BeginNested(list, Text.LineHeight * 10f);
+		SettingsWidgets.CheckboxLabeledWithTip(sec, "EM.Ballz.GonadSemenCapacity", "EM.Ballz.GonadSemenCapacityDesc",
+			ref MilkCumSettings.Integration_Ballz_GonadSemenCapacity);
+		SettingsWidgets.CheckboxLabeledWithTip(sec, "EM.Ballz.TestosteroneRefill", "EM.Ballz.TestosteroneRefillDesc",
+			ref MilkCumSettings.Integration_Ballz_TestosteroneRefill);
 		if (MilkCumSettings.Integration_Ballz_TestosteroneRefill)
 		{
-			Rect rTp = list.GetRect(UNIT_SIZE);
-			Widgets.CheckboxLabeled(rTp, "EM.Ballz.TestosteroneRequiresPenisPool".Translate(), ref MilkCumSettings.Integration_Ballz_TestosteroneRequiresPenisPool, false);
-			TooltipHandler.TipRegion(rTp, "EM.Ballz.TestosteroneRequiresPenisPoolDesc".Translate());
+			SettingsWidgets.CheckboxLabeledWithTip(sec, "EM.Ballz.TestosteroneRequiresPenisPool", "EM.Ballz.TestosteroneRequiresPenisPoolDesc",
+				ref MilkCumSettings.Integration_Ballz_TestosteroneRequiresPenisPool);
 		}
-		Rect rN = list.GetRect(UNIT_SIZE);
-		Widgets.CheckboxLabeled(rN, "EM.Ballz.NeuteredNoSemen".Translate(), ref MilkCumSettings.Integration_Ballz_NeuteredNoSemen, false);
-		TooltipHandler.TipRegion(rN, "EM.Ballz.NeuteredNoSemenDesc".Translate());
-		Rect rE = list.GetRect(UNIT_SIZE);
-		Widgets.CheckboxLabeled(rE, "EM.Ballz.ElastrationPenalty".Translate(), ref MilkCumSettings.Integration_Ballz_ElastrationPenalty, false);
-		TooltipHandler.TipRegion(rE, "EM.Ballz.ElastrationPenaltyDesc".Translate());
-		Rect rG = list.GetRect(UNIT_SIZE);
-		Widgets.CheckboxLabeled(rG, "EM.Ballz.TesticleGear".Translate(), ref MilkCumSettings.Integration_Ballz_TesticleGear, false);
-		TooltipHandler.TipRegion(rG, "EM.Ballz.TesticleGearDesc".Translate());
-		Rect rL = list.GetRect(UNIT_SIZE);
-		Widgets.CheckboxLabeled(rL, "EM.Ballz.EstrogenLactation".Translate(), ref MilkCumSettings.Integration_Ballz_EstrogenLactation, false);
-		TooltipHandler.TipRegion(rL, "EM.Ballz.EstrogenLactationDesc".Translate());
+		SettingsWidgets.CheckboxLabeledWithTip(sec, "EM.Ballz.NeuteredNoSemen", "EM.Ballz.NeuteredNoSemenDesc",
+			ref MilkCumSettings.Integration_Ballz_NeuteredNoSemen);
+		SettingsWidgets.CheckboxLabeledWithTip(sec, "EM.Ballz.ElastrationPenalty", "EM.Ballz.ElastrationPenaltyDesc",
+			ref MilkCumSettings.Integration_Ballz_ElastrationPenalty);
+		SettingsWidgets.CheckboxLabeledWithTip(sec, "EM.Ballz.TesticleGear", "EM.Ballz.TesticleGearDesc",
+			ref MilkCumSettings.Integration_Ballz_TesticleGear);
+		SettingsWidgets.CheckboxLabeledWithTip(sec, "EM.Ballz.EstrogenLactation", "EM.Ballz.EstrogenLactationDesc",
+			ref MilkCumSettings.Integration_Ballz_EstrogenLactation);
+		SettingsWidgets.EndNested(list, sec);
 	}
 }

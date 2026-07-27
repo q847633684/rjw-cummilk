@@ -13,6 +13,8 @@ public static class RjwMilkHumanWorkGiverPatch
 {
     public static void ApplyPatches(HarmonyLib.Harmony harmony)
     {
+        // 保留 TypeByName：WorkGiver_MilkHuman / WorkGiver_GatherHumanBodyResources 仅见于旧版 RJW Milking 模块
+        //（约 1.1–1.2），当前硬引用的 RJW 1.6 程序集中无这些类型，typeof 无法编译；缺类型时静默跳过补丁。
         var gatherType = AccessTools.TypeByName("rjw.WorkGiver_GatherHumanBodyResources");
         var milkHumanType = AccessTools.TypeByName("rjw.WorkGiver_MilkHuman");
         if (gatherType == null || milkHumanType == null)

@@ -56,6 +56,14 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
     protected override IEnumerable<Toil> MakeNewToils()
     {
         bool isEntity = (this.job.GetTarget(TargetIndex.A).Thing as Pawn).IsEntity;
+        bool isMilkingSelf = this.pawn == Target;
+        this.FailOn(() =>
+        {
+            if (Target == null) return true;
+            if (MilkBuilding != null)
+                return !MilkPermissionExtensions.IsAllowedMachineMilking(Target, pawn);
+            return !MilkPermissionExtensions.IsAllowedHandMilking(Target, pawn);
+        });
         if (isEntity)
         {
             this.AddFailCondition(() => !Target.IsOnHoldingPlatform);
@@ -64,7 +72,6 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
         {
             this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
         }
-        bool isMilkingSelf = this.pawn == Target;
         Toil wait = new();
         if (!isMilkingSelf)
         {

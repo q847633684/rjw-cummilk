@@ -4,6 +4,23 @@
 
 ---
 
+## 2026-07-27
+
+- **权限收敛落地**：指定窗唯一 who-gate（吸/手挤/机挤/奶制品/精液制品）；删设置「权限」Tab 与互哺矩阵 UI；删湿妈；紧急代哺改产主指定总闸；旧名单 `EM.PermListsVer`<2 清空。见 `design/权限系统收敛方案.md`。
+
+- **权限收敛提案**：新增 `design/权限系统收敛方案.md`（三层 UI 澄清、停吸/挤名单预填、吸奶默认年龄感知、成人子女瓶/挤待拍板）；链到 `谁能喝-权限规格`。
+
+## 2026-07-24
+
+- **P1 启动优化**：主 Harmony 改 `ModInit.MainHarmonyPatchTypes` 显式列表（54 类，禁止 GetTypes/PatchAll）；`AddComp` / `AnimalExtractCumRecipeInjector` / `ThingDefsDeflate` 挪到 OnPostLoadLong；见 `design/启动优化-显式Harmony与PostLoadLong.md`，同步 `docs/HarmonyPatch主题清单.md`。
+- **启动优化**：`Textures/` 删除 26 个与 dds 成对的冗余 png（约定见 `conventions/纹理资源.md`）；`MilkPipes_Atlas*` 640² 暂缓改 2ⁿ。收窄 `UpdateEqualMilkableComp` 目标集（已有 Milkable / 设置已配置 / Human），UI 列表仍覆盖 Humanlike/Animal/Mechanoid；见 `design/启动期Milkable扫描收窄.md`。
+- **RJW 耦合审阅 P0/P1（不大解耦，加固收口）**：
+  - 新建 `docs/RJW热点补丁登记.md`（TransferFluids / SatisfyPersonal / IngestFluids / SexTick / Orgasm / GetFluidAmount 等，对照代码）。
+  - 新建 `docs/RJW写面清单.md`、`docs/RJW版本冒烟清单.md`。
+  - 更新 `docs/RJW数据对齐清单与第三方集成.md`、`docs/Integrations索引.md`：**无 RJW=不支持**；`RjwModActive` 仅安全闸；About 硬依赖有意保持；有意不做 PartFluidState 大一统 / 妹汁薄层 / 畜化可选。
+  - 更新 `design/RJW-Genes与月经深集成.md`：新 gene 默认 denylist、进水加权才白名单；月经继续反射不硬引用 DLL。
+  - `index.md` / `docs/README` 登记。
+
 ## 2026-07-23
 
 - **MF × LikesCumflation 心情**：`Patches/MenstruationFluids_LikesCumflation.xml`（MayRequire MF）给三则负面胀精/塞满 Thought 挂 `Cumpilation_LikesCumflation` nullifyingTraits，对齐 Lite；原版 Cumpilation 的 MayRequire 条目在本模互斥下不生效。

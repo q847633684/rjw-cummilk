@@ -102,6 +102,7 @@ public static class ITab_Pawn_Feeding_Patch
     }
 }
 /// <summary>DrawRow 在 1.6 为 6 参数，不再 patch；若保留 TargetMethod 返回 null 会导致 Harmony 报 unexpected result，故整类移除。</summary>
+[HarmonyPatch(typeof(Pawn_MindState))]
 public static class Pawn_MindState_Patch
 {
     /// <summary>
@@ -313,9 +314,9 @@ public static class ChildcareUtility_Patch
                 canTargetFires = false,
                 canTargetBuildings = false,
                 canTargetItems = false,
-                canTargetAnimals = MilkCumSettings.animalBreastfeed.AllowBreastfeeding,
-                canTargetHumans = MilkCumSettings.humanlikeBreastfeed.AllowBreastfeeding,
-                canTargetMechs = MilkCumSettings.mechanoidBreastfeed.AllowBreastfeeding,
+                canTargetAnimals = true,
+                canTargetHumans = true,
+                canTargetMechs = true,
                 canTargetPlants = false
             };
             return false;
@@ -342,13 +343,9 @@ public static class WorkGiver_Breastfeed_Patch
     [HarmonyPatch(nameof(WorkGiver_Breastfeed.PotentialWorkThingsGlobal))]
     public static void PotentialWorkThingsGlobal_Postfix(ref IEnumerable<Thing> __result, Pawn pawn)
     {
-        if (MilkCumSettings.humanlikeBreastfeed.BreastfeedMechanoid
-        || MilkCumSettings.humanlikeBreastfeed.OverseerBreastfeed
-        || MilkCumSettings.animalBreastfeed.BreastfeedMechanoid
-        || MilkCumSettings.mechanoidBreastfeed.BreastfeedMechanoid)
-        {
-            __result = __result.Concat(pawn.Map.mapPawns.SpawnedColonyMechs.Where(x => x.needs?.energy?.CurLevelPercentage < 0.2f));
-        }
+        // 互哺矩阵 UI 已删；机械是否可被哺由指定窗 who-gate 决定，此处开放候选。
+        if (pawn?.Map?.mapPawns?.SpawnedColonyMechs == null) return;
+        __result = __result.Concat(pawn.Map.mapPawns.SpawnedColonyMechs.Where(x => x.needs?.energy?.CurLevelPercentage < 0.2f));
     }
 }
 [HarmonyPatch(typeof(HediffComp_Chargeable))]

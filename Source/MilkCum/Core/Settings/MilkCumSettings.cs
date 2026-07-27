@@ -5,16 +5,15 @@ using Verse;
 
 namespace MilkCum.Core.Settings;
 
-/// <summary>设置主 Tab：按体液子系统 + 横切分层。默认简易模式仅显示泌乳/权限/联动；专业模式显示全部（含精液/妹汁/数据）。调试仅 DevMode。</summary>
+/// <summary>设置主 Tab。简易默认泌乳+联动；专业含精液/妹汁/数据。调试仅 DevMode。</summary>
 public enum MainTabIndex
 {
 	Lactation = 0,
 	Semen = 1,
 	Nectar = 2,
-	Permissions = 3,
-	Data = 4,
-	Integrations = 5,
-	Debug = 6
+	Data = 3,
+	Integrations = 4,
+	Debug = 5
 }
 
 [StaticConstructorOnStartup]
@@ -41,14 +40,6 @@ internal partial class MilkCumSettings : ModSettings
 	public static bool showPrisonerOptions = true;
 	public static bool showAnimalOptions = true;
 	public static bool showMiscOptions = true;
-	/// <summary>默认允许用奶规则（名单为空时）：是否把「子女」算入默认允许。</summary>
-	public static bool defaultSucklerIncludeChildren = true;
-	/// <summary>默认允许用奶规则：是否把「恋人」算入默认允许。</summary>
-	public static bool defaultSucklerIncludeLover = true;
-	/// <summary>默认允许用奶规则：是否把「配偶」算入默认允许。</summary>
-	public static bool defaultSucklerIncludeSpouse = true;
-	/// <summary>默认允许用奶规则：是否排除「父母」（母亲/父亲）。</summary>
-	public static bool defaultSucklerExcludeParents = true;
 	public static float nutritionToEnergyFactor = 100f;
 	/// <summary>每 1 池单位乳汁含多少营养（饱食条单位）。乳房容量≠营养；默认 0.15 ≈ 满 1 池单位提供 15% 饱食条。</summary>
 	public static float milkNutritionPerPoolUnit = 0.15f;
@@ -60,7 +51,7 @@ internal partial class MilkCumSettings : ModSettings
 	public static bool reabsorbNutritionEnabled = true;
 	/// <summary>回缩吸收效率，0~1：吸收的池单位折成营养的比例，默认 0.5 避免满池挂机过强。</summary>
 	public static float reabsorbNutritionEfficiency = 0.5f;
-	/// <summary>专业设置模式：显示精液/妹汁/数据及泌乳专家子页；关=简易（泌乳日常+权限+联动）。见 UI审阅结论 §9。</summary>
+	/// <summary>专业设置模式：显示精液/妹汁/数据及泌乳专家子页；关=简易（泌乳日常+联动）。</summary>
 	public static bool settingsAdvancedMode = false;
 	/// <summary>DevMode 且勾选时，每 60 tick 输出泌乳小人的营养/奶池/回缩/吸奶明细到日志。</summary>
 	public static bool lactationPoolTickLog = false;
@@ -89,9 +80,6 @@ internal partial class MilkCumSettings : ModSettings
 		if (Verse.Prefs.DevMode && milkingActionLog && !string.IsNullOrEmpty(message))
 			Verse.Log.Message("[MilkCum.Milking] " + message);
 	}
-	public static HumanlikeBreastfeed humanlikeBreastfeed = new();
-	public static AnimalBreastfeed animalBreastfeed = new();
-	public static MechanoidBreastfeed mechanoidBreastfeed = new();
 
 	/// <summary>
 	/// SeekBoobfeed：安抚 Need 过低时自动找允许的乳源并 ActiveSuckle。默认关（更安全）。
@@ -99,13 +87,11 @@ internal partial class MilkCumSettings : ModSettings
 	/// </summary>
 	public static bool seekBoobfeedEnabled = false;
 
-	/// <summary>哺乳三类设置：Scribe 或加载顺序异常后可能为 null；UI 与存档后统一由此补全。</summary>
-	internal static void EnsureBreastfeedSettingsObjects()
-	{
-		humanlikeBreastfeed ??= new();
-		animalBreastfeed ??= new();
-		mechanoidBreastfeed ??= new();
-	}
+	/// <summary>动物断奶年龄（生物年）；大于此且非 Baby 阶段视为成人。</summary>
+	public const float AnimalBabyAgeYears = 0.2f;
+	/// <summary>机械断奶年龄（生物年）；默认极大，几乎仅看 life stage。</summary>
+	public const float MechanoidBabyAgeYears = 99999f;
+
 	// 泌乳期意义/操纵/移动收益：开关与百分比(0~0.20 = 0%~20%)
 	public static bool lactatingGainEnabled = true;
 	public static float lactatingGainCapModPercent = 0.10f;
@@ -196,12 +182,6 @@ internal partial class MilkCumSettings : ModSettings
 	// 人形种族默认流速倍率：2 = 在标准体型、乳量等级 1 时约等于一次就能挤空；与 RJW/其他泌乳类 mod 联动时也可调。
 	public static float defaultFlowMultiplierForHumanlike = 2f;
 	// 压力/炎症/组织适应/品质/提醒等模型参数已拆分到 MilkCumSettings.Model.cs。
-	public static MilkSettings colonistSetting = new();
-	public static MilkSettings slaveSetting = new();
-	public static MilkSettings prisonerSetting = new();
-	public static MilkSettings animalSetting = new();
-	public static MilkSettings mechSetting = new();
-	public static MilkSettings entitySetting = new();
 	public static IEnumerable<ThingDef> pawnDefs;
 	public static IEnumerable<ThingDef> productDefs;
 	public static Dictionary<ThingDef, RaceMilkType> defaultMilkProducts;
@@ -225,10 +205,6 @@ internal partial class MilkCumSettings : ModSettings
 		Scribe_Values.Look(ref showPrisonerOptions, "MC2.EM.ShowPrisonerOptions", true);
 		Scribe_Values.Look(ref showAnimalOptions, "MC2.EM.ShowAnimalOptions", true);
 		Scribe_Values.Look(ref showMiscOptions, "MC2.EM.ShowMiscOptions", true);
-		Scribe_Values.Look(ref defaultSucklerIncludeChildren, "MC2.EM.DefaultSucklerIncludeChildren", true);
-		Scribe_Values.Look(ref defaultSucklerIncludeLover, "MC2.EM.DefaultSucklerIncludeLover", true);
-		Scribe_Values.Look(ref defaultSucklerIncludeSpouse, "MC2.EM.DefaultSucklerIncludeSpouse", true);
-		Scribe_Values.Look(ref defaultSucklerExcludeParents, "MC2.EM.DefaultSucklerExcludeParents", true);
 		Scribe_Values.Look(ref nutritionToEnergyFactor, "MC2.EM.NutritionToEnergyFactor", 100f);
 		Scribe_Values.Look(ref milkNutritionPerPoolUnit, "MC2.EM.MilkNutritionPerPoolUnit", 0.15f);
 		Scribe_Values.Look(ref lactationCostEfficiency, "MC2.EM.LactationCostEfficiency", 0.7f);
@@ -296,28 +272,7 @@ internal partial class MilkCumSettings : ModSettings
 		ExposeCumData();
 		ExposeNectarData();
 		ExposeBallzIntegrationData();
-		Scribe_Deep.Look(ref humanlikeBreastfeed, "MC2.EM.HumanlikeBreastfeed");
-		Scribe_Deep.Look(ref animalBreastfeed, "MC2.EM.AnimalBreastfeed");
-		Scribe_Deep.Look(ref mechanoidBreastfeed, "MC2.EM.MechanoidBreastfeed");
-		if (humanlikeBreastfeed == null || animalBreastfeed == null || mechanoidBreastfeed == null)
-		{
-			Log.Warning("[MilkCum] Breastfeed settings object was null after Scribe (corrupt or legacy config); resetting to defaults.");
-			breastfeedSettings = null;
-		}
-		EnsureBreastfeedSettingsObjects();
 		ExposeDataMappings();
-		Scribe_Deep.Look(ref colonistSetting, "MC2.EM.ColonistSetting");
-		Scribe_Deep.Look(ref slaveSetting, "MC2.EM.SlaveSetting");
-		Scribe_Deep.Look(ref prisonerSetting, "MC2.EM.PrisonerSetting");
-		Scribe_Deep.Look(ref animalSetting, "MC2.EM.AnimalSetting");
-		Scribe_Deep.Look(ref mechSetting, "MC2.EM.MechSetting");
-		Scribe_Deep.Look(ref entitySetting, "MC2.EM.EntitySetting");
-		colonistSetting ??= new MilkSettings();
-		slaveSetting ??= new MilkSettings();
-		prisonerSetting ??= new MilkSettings();
-		animalSetting ??= new MilkSettings();
-		mechSetting ??= new MilkSettings();
-		entitySetting ??= new MilkSettings();
 		ExposeRealismData();
 	}
 
@@ -334,7 +289,8 @@ internal partial class MilkCumSettings : ModSettings
 		{
 			Log.Warning("[MilkCum] HediffDefOf.Lactating is null, skip maxSeverity patch.");
 		}
-		foreach (ThingDef pawnDef in pawnDefs)
+		// 仅对「已有 Milkable / 设置已配置 / Human」物化 Comp；UI 列表见 GetMilkablePawns（更宽）。
+		foreach (ThingDef pawnDef in GetPawnDefsNeedingMilkableCompEnsure())
 		{
 			try
 			{

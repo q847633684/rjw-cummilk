@@ -6,14 +6,12 @@
     <EM.SubTab.RaceMilkMapping>Race milk mapping</EM.SubTab.RaceMilkMapping>
     <EM.SubTab.GeneMilkTypes>Gene milk types</EM.SubTab.GeneMilkTypes>
     <EM.SubTab.HealthRisk>Health &amp; risk</EM.SubTab.HealthRisk>
-    <EM.SubTab.GlobalRulesAndMenu>Global rules &amp; menu</EM.SubTab.GlobalRulesAndMenu>
     <EM.SearchFilter>Search</EM.SearchFilter>
     <EM.FilterOnlyOverrides>Overrides only</EM.FilterOnlyOverrides>
     <EM.RaceOverridesFilterHint>Filter "{0}" — edit the comma lists below; matching is visual only.</EM.RaceOverridesFilterHint>
     <EM.ResetPageDefaults>Reset this page to defaults</EM.ResetPageDefaults>
     <EM.GeneMissingDef>Missing Def: {0}</EM.GeneMissingDef>
     <EM.NutritionNavHint>Open {0} → {1} to edit nutrition→energy, lactation hunger, and reabsorb.</EM.NutritionNavHint>
-    <EM.DefaultSucklerRulesSectionDesc>Who is in the empty-list default for nursing / milking / products on free colonist producers.</EM.DefaultSucklerRulesSectionDesc>
     <EM.LabelValue>{0}: {1}</EM.LabelValue>
     <EM.DaysShort>{0} d</EM.DaysShort>
     <EM.LactationLevelCapOff>Off</EM.LactationLevelCapOff>
@@ -30,19 +28,7 @@
     <EM.Realism.BabyStimulusMult>Baby nursing stimulus ×{0}</EM.Realism.BabyStimulusMult>
     <EM.Realism.HandStimulusMult>Hand milking stimulus ×{0}</EM.Realism.HandStimulusMult>
     <EM.Realism.MachineStimulusMult>Machine milking stimulus ×{0}</EM.Realism.MachineStimulusMult>
-    <EM.RestrictionsRuleSummaryColonist>{0} is a free colonist producer: empty lists default to children + Lover/Spouse for direct nursing; products match that family circle.</EM.RestrictionsRuleSummaryColonist>
-    <EM.RestrictionsRuleSummarySlavePrisoner>{0} is a slave/prisoner producer (colony resource): free colonists may bottle/milk by default; direct nursing stays narrow.</EM.RestrictionsRuleSummarySlavePrisoner>
-    <EM.RestrictionsListModeInherited>Inherit defaults</EM.RestrictionsListModeInherited>
-    <EM.RestrictionsListModeExplicit>Explicit ({0})</EM.RestrictionsListModeExplicit>
     <EM.RestrictionsRestoreDefaults>Restore default rules</EM.RestrictionsRestoreDefaults>
-    <EM.RestrictionsInheritCellTip>Showing inherited defaults. Changing a check makes this channel an explicit list.</EM.RestrictionsInheritCellTip>
-    <EM.RestrictionsChannelBreastfeed>Direct nursing</EM.RestrictionsChannelBreastfeed>
-    <EM.RestrictionsChannelMilking>Milking</EM.RestrictionsChannelMilking>
-    <EM.RestrictionsChannelConsume>Products</EM.RestrictionsChannelConsume>
-    <EM.RestrictionsAllowOthers_Breastfeed>Also allow other adults to nurse babies from me</EM.RestrictionsAllowOthers_Breastfeed>
-    <EM.RestrictionsAllowOthers_BreastfeedTip>When on, free colonist babies may nurse from this producer beyond the family list (wet-nurse path).</EM.RestrictionsAllowOthers_BreastfeedTip>
-    <EM.RestrictionsAllowOthers_BreastfeedAdult>Allow adult nursing (cattle)</EM.RestrictionsAllowOthers_BreastfeedAdult>
-    <EM.RestrictionsAllowOthers_BreastfeedAdultTip>Requires cattle conditioning. Adults may nurse when this producer allows it.</EM.RestrictionsAllowOthers_BreastfeedAdultTip>
     <EM.UISection.RjwSexSuckling>Sex suckling</EM.UISection.RjwSexSuckling>
     <EM.UISection.RjwSexSucklingDesc>Optional: during sex, partner may drain milk from the pool on a timer (permission-aware).</EM.UISection.RjwSexSucklingDesc>
     <EM.RjwSexSucklingEnabled>Enable sex suckling</EM.RjwSexSucklingEnabled>
@@ -100,4 +86,27 @@
     <EM.Nectar.P2SectionTitle>Buffer / seepage / cycle</EM.Nectar.P2SectionTitle>
     <EM.Nectar.Wetness01>Wetness: {0}</EM.Nectar.Wetness01>
     <EM.Nectar.WetnessTip>Current nectar wetness (0–1).</EM.Nectar.WetnessTip>
+
+    <EM.RestrictionsEmergencyNursing>Emergency other-infant nursing</EM.RestrictionsEmergencyNursing>
+    <EM.RestrictionsAllowAdultNonRelativeSuckle>Allow adult non-relative suckling</EM.RestrictionsAllowAdultNonRelativeSuckle>
+    <EM.RestrictionsOneClickColonistMilk>Allow all free colonists: hand / machine / milk products</EM.RestrictionsOneClickColonistMilk>
+    <EM.RestrictionsFilter>Filter</EM.RestrictionsFilter>
+    <EM.FilterColonist>Colonist</EM.FilterColonist>
+    <EM.FilterPrisoner>Prisoner</EM.FilterPrisoner>
+    <EM.FilterSlave>Slave</EM.FilterSlave>
+    <EM.FilterAnimal>Animal</EM.FilterAnimal>
+    <EM.FilterMechanoid>Mechanoid</EM.FilterMechanoid>
+    <EM.RestrictionsColName>Name</EM.RestrictionsColName>
+    <EM.RestrictionsColRelation>Relation</EM.RestrictionsColRelation>
+    <EM.RestrictionsColSuckle>Suckle</EM.RestrictionsColSuckle>
+    <EM.RestrictionsColHandMilk>Hand milk</EM.RestrictionsColHandMilk>
+    <EM.RestrictionsColMachineMilk>Machine milk</EM.RestrictionsColMachineMilk>
+    <EM.RestrictionsColMilkProduct>Milk products</EM.RestrictionsColMilkProduct>
+    <EM.RestrictionsColCumProduct>Cum products</EM.RestrictionsColCumProduct>
+    <EM.RestrictionsSelf>Self</EM.RestrictionsSelf>
+    <EM.RestrictionsSealCumHint>Seal / leak controls are on the pawn (gizmo / apparel).</EM.RestrictionsSealCumHint>
+    <EM.SubTab.BreastfeedNutrition>Nursing nutrition</EM.SubTab.BreastfeedNutrition>
+    <EM.BreastfeedNutritionOnlyDesc>Who can use milk is set only on each producer's designation window. This page is nutrition only.</EM.BreastfeedNutritionOnlyDesc>
+    <EM.UISection.PrivacyAndMenu>Privacy &amp; prolactin menu</EM.UISection.PrivacyAndMenu>
+    <EM.UISection.PrivacyAndMenuDesc>Mood when observed; who sees prolactin drug options.</EM.UISection.PrivacyAndMenuDesc>
 </LanguageData>

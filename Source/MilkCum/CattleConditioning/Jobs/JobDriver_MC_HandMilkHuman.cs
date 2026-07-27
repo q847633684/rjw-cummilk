@@ -36,14 +36,14 @@ public class JobDriver_MC_HandMilkHuman : JobDriver
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch)
                 .FailOnDespawnedOrNull(TargetIndex.A)
                 .FailOn(() => target.Drafted)
-                .FailOn(() => !MilkPermissionExtensions.IsAllowedMilking(target, pawn));
+                .FailOn(() => !MilkPermissionExtensions.IsAllowedHandMilking(target, pawn));
 
             var waitToil = Toils_General.Wait(MilkingTicks, TargetIndex.A)
                 .WithProgressBarToilDelay(TargetIndex.A)
                 .FailOnDespawnedOrNull(TargetIndex.A)
                 .FailOnCannotTouch(TargetIndex.A, PathEndMode.Touch)
                 .FailOn(() => target.Drafted)
-                .FailOn(() => !MilkPermissionExtensions.IsAllowedMilking(target, pawn));
+                .FailOn(() => !MilkPermissionExtensions.IsAllowedHandMilking(target, pawn));
             waitToil.initAction = delegate
             {
                 pawn.pather.StopDead();

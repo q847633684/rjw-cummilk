@@ -3,7 +3,7 @@
 - **type**: design  
 - **date**: 2026-07-15  
 - **tags**: #畜化 #CattleConditioning #Ideo  
-- **路径**: `Source/MilkCum/CattleConditioning/`（约 39 个 `.cs`）
+- **路径**: `Source/MilkCum/CattleConditioning/`（约 40 个 `.cs`）
 
 ---
 
@@ -24,7 +24,8 @@
 | `Jobs/JobDriver_MC_HandMilkHuman` | 人类手挤（乳池 + 社交） |
 | `Needs/` | `Need_MC_HumanMilkProduct`、`Need_MC_NursingComfort` |
 | `Ideo/` | Precept、仪式、ThoughtWorker、人奶需求；角色/PreceptComp 均早退总闸 |
-| `Harmony/` | 饥饿/生育/进食历史等 Patch（专员饥饿乘算总闸关→1） |
+| `Harmony/` | 饥饿/生育/进食历史等 Patch（专员饥饿乘算总闸关→1）；`Patch_ThoughtUtility_MC_DisableAtHediffStage` 读 Extension |
+| `MC_DisableAtHediffStageThoughtInjector` | 启动时向 289 个 ThoughtDef 注入 `MC_DisableAtHediffStage`（hediff=`MC_CattleConditioning`，`minStageIndex=6`）；替代已删的巨型 XML `Patches/MC_Cattle_ThoughtDefPatches.xml`；幂等；原 XML 无 mayRequire，故始终注入，运行时仍受总闸 |
 | `McHandMilkingUtilities` | 手挤/机挤社交与历史钩子 |
 | `RecipeWorker_MC_DecattleStabilize` | 去畜化稳定手术 |
 
@@ -53,4 +54,4 @@
 - [双源功能缺口矩阵](双源功能缺口矩阵.md)
 - [Integrations索引](../docs/Integrations索引.md)（Onahole）
 
-**最后与代码核对**：2026-07-15
+**最后与代码核对**：2026-07-24（ThoughtDef Extension 改由 C# 注入）

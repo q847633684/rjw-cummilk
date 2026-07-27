@@ -13,7 +13,6 @@
     <EM.Tab.Lactation>Lactation</EM.Tab.Lactation>
     <EM.Tab.Semen>Semen &amp; leak</EM.Tab.Semen>
     <EM.Tab.Nectar>Nectar</EM.Tab.Nectar>
-    <EM.Tab.Permissions>Permissions &amp; rules</EM.Tab.Permissions>
     <EM.Tab.Data>Data &amp; mapping</EM.Tab.Data>
     <EM.Tab.Integrations>Integrations</EM.Tab.Integrations>
     <EM.Tab.Debug>Dev &amp; diagnostics</EM.Tab.Debug>
@@ -41,8 +40,6 @@
     <EM.SectionDesc_Mastitis>Mastitis/clog: master switch enables the mechanic; sliders set base MTB, over-fullness and hygiene risk multipliers, and humanlike/animal multipliers. Hygiene source: when Dubs Bad Hygiene is active and a Hygiene need exists, that need is used automatically; otherwise room cleanliness.</EM.SectionDesc_Mastitis>
     <EM.SectionDesc_DBH>When Dubs Bad Hygiene is active, mastitis/clog hygiene risk automatically uses DBH's Hygiene need when available; otherwise room cleanliness is used. Bottled human milk also gets a modest WaterExt thirst bonus (XML); nursing/bottle pool quench still uses the existing C# Thirst hook.</EM.SectionDesc_DBH>
     <EM.ToleranceVanillaOnlyBody>Drug tolerance and lactating hediff merge are handled by vanilla and your defs. This mod no longer multiplies pool inflow or milk flow by a separate prolactin-tolerance factor. If EM prolactin tolerance hediff still exists from XML, it can affect thoughts or UI only—not a second penalty on output here.</EM.ToleranceVanillaOnlyBody>
-    <EM.SectionDesc_IdentityAndMenu>Controls whether right-clicking a pawn of each type shows "Give prolactin", "Breastfeed/suckle", etc. in the float menu. Check by target identity (mechanoid/colonist/slave/prisoner/animal/misc) to reduce clutter.</EM.SectionDesc_IdentityAndMenu>
-    <EM.SectionDesc_DefaultByRole>These are the defaults for this role (colonist/slave/prisoner/animal/mechanoid/entity). New or unset pawns use these; you can override per pawn in the Milk main table.</EM.SectionDesc_DefaultByRole>
     <EM.SectionDesc_RJW>When RJW (rim.job.world) is in the mod list, nursing/lust/sex-need hooks, fertility factor, post-sex pool boost (Δs slider), sex thought, and orgasm milk are all active automatically. This tab: fertility and Δs sliders, plus optional permanent breast milestones. Gonad/hormone links to virtual semen pools: Semen → Gonads (Ballz) when RJW Balls &amp; Ovaries is active. Breast pool capacity and topology: Lactation → Core scaling. Optional physiology realism (SYS toggles): Lactation → Physiology realism. Duct timing and adaptation sliders: Lactation → Duct &amp; model.</EM.SectionDesc_RJW>
     <EM.RjwIntegrationBreastPoolNavHint>RJW breast pool &amp; size (capacity, topology, flow): main tab {0} → sub-tab {1}.</EM.RjwIntegrationBreastPoolNavHint>
     <EM.SectionDesc_BreastPool>With RJW (rim.job.world) active in the mod list, left/right pool capacity and flow use RJW breast data. Without RJW active, the equal-milking breast pool does not run (see About.xml modDependencies). Below: capacity mode, topology, coefficient, flow multiplier, remaining days, lactation efficiency and gain.</EM.SectionDesc_BreastPool>
@@ -109,8 +106,6 @@
     <EM.UISection.DrugTimingReference>Drug / birth baseline days</EM.UISection.DrugTimingReference>
     <EM.UISection.MilkingAiPreference>Milking AI target choice</EM.UISection.MilkingAiPreference>
     <EM.UISection.MilkingAiPreferenceDesc>Whether milk jobs prefer the fuller breast side first.</EM.UISection.MilkingAiPreferenceDesc>
-    <EM.UISection.PermProducerNote>Producer display &amp; restrictions</EM.UISection.PermProducerNote>
-    <EM.UISection.PermDrugRoles>Drug roles (reminder)</EM.UISection.PermDrugRoles>
     <EM.UISection.PermProlactinMenu>Float menu: prolactin &amp; lactation actions</EM.UISection.PermProlactinMenu>
     <EM.UISection.PermProlactinMenuDesc>Per identity type, show or hide “give prolactin” and related entries.</EM.UISection.PermProlactinMenuDesc>
     <EM.UISection.NutritionBasics>Nutrition &amp; lactation metabolism</EM.UISection.NutritionBasics>
@@ -126,12 +121,10 @@
     <EM.LogRjwCouplingFallback>Log RJW coupling heuristic fallbacks (DevMode, throttled per pawn/day)</EM.LogRjwCouplingFallback>
     <EM.SubTab.GenesAndAdvanced>Genes &amp; advanced</EM.SubTab.GenesAndAdvanced>
     <!-- 专业级子 Tab -->
-    <EM.SubTab.BreastfeedSystem>Breastfeed system</EM.SubTab.BreastfeedSystem>
     <EM.SubTab.CumSystem>Cum system</EM.SubTab.CumSystem>
     <EM.SubTab.MastitisSystem>Mastitis</EM.SubTab.MastitisSystem>
     <EM.SubTab.OverflowPollution>Overflow &amp; pollution</EM.SubTab.OverflowPollution>
     <EM.SubTab.MenuVisibility>Menu visibility</EM.SubTab.MenuVisibility>
-    <EM.SubTab.DefaultBehavior>Default behavior</EM.SubTab.DefaultBehavior>
     <EM.SubTab.BalanceCore>Core scaling</EM.SubTab.BalanceCore>
     <EM.SubTab.BalanceRealism>Physiology realism</EM.SubTab.BalanceRealism>
     <EM.SubTab.BalanceAdvancedModel>Duct &amp; model</EM.SubTab.BalanceAdvancedModel>
@@ -153,7 +146,6 @@
     <MC.DecattleStabilizeSelf>{0}'s cattle conditioning was stabilized.</MC.DecattleStabilizeSelf>
     <MC.DecattleStabilizeOther>{0} stabilized {1}'s cattle conditioning.</MC.DecattleStabilizeOther>
     <EM.SectionDesc_NutritionIntegration>Food ↔ milk pool: mechanoid nutrition→energy factor; lactation extra hunger; reabsorb on shrink. Same logic as in Core → Breastfeed.</EM.SectionDesc_NutritionIntegration>
-    <EM.BreastfeedOverviewDesc>Who can feed whom is set below by humanlike / animal / mechanoid. Single feeding duration and mechanoid nutrition→energy here.</EM.BreastfeedOverviewDesc>
     <EM.MilkNutritionPerPoolUnit>Milk nutrition per pool unit: {0} of hunger bar per 1 pool volume</EM.MilkNutritionPerPoolUnit>
     <EM.LactationCostEfficiency>Lactation synthesis efficiency: {0} (food cost = milk nutrition ÷ this)</EM.LactationCostEfficiency>
     <EM.LactationExtraNutritionFactor>Metabolic cost multiplier: {0} (0=off, 150=100%, 300=double)</EM.LactationExtraNutritionFactor>
@@ -198,22 +190,6 @@
     <EM.MilkEquivalentDoseColumnTip>Current L expressed as equivalent prolactin doses (read-only). One dose ≈ 0.5 L.</EM.MilkEquivalentDoseColumnTip>
     <EM.LactatingColumnTip>Whether the pawn is lactating. Blue = temporary, red = permanent (stack count).</EM.LactatingColumnTip>
     <EM.GeneConfigTitle>Milk type gene config</EM.GeneConfigTitle>
-    <EM.ProducerRestrictionsHint>Female: who can use my milk, who can eat my milk products. Male: who can eat my cum products. Set per producer in the Milk table — click "Specify" (…) on the row.</EM.ProducerRestrictionsHint>
-    <EM.DefaultSucklerRulesSection>Default "who can use my milk" (when list is empty)</EM.DefaultSucklerRulesSection>
-    <EM.DefaultSucklerIncludeChildren>Include children</EM.DefaultSucklerIncludeChildren>
-    <EM.DefaultSucklerIncludeChildrenDesc>When checked, children of the producer are allowed by default.</EM.DefaultSucklerIncludeChildrenDesc>
-    <EM.DefaultSucklerIncludeLover>Include lover</EM.DefaultSucklerIncludeLover>
-    <EM.DefaultSucklerIncludeLoverDesc>When checked, lovers are allowed by default.</EM.DefaultSucklerIncludeLoverDesc>
-    <EM.DefaultSucklerIncludeSpouse>Include spouse</EM.DefaultSucklerIncludeSpouse>
-    <EM.DefaultSucklerIncludeSpouseDesc>When checked, spouses are allowed by default.</EM.DefaultSucklerIncludeSpouseDesc>
-    <EM.DefaultSucklerExcludeParents>Exclude parents (mother/father)</EM.DefaultSucklerExcludeParents>
-    <EM.DefaultSucklerExcludeParentsDesc>When checked, the producer's parents are not allowed by default.</EM.DefaultSucklerExcludeParentsDesc>
-    <EM.UISection.EthicsNursing>Ethics &amp; nursing</EM.UISection.EthicsNursing>
-    <EM.UISection.EthicsNursingDesc>Emergency other-infant suckling, wet-nurse, privacy moods (nursing/milking).</EM.UISection.EthicsNursingDesc>
-    <EM.EnableEmergencyOtherInfantNursing>Emergency other-infant nursing (ADR-009)</EM.EnableEmergencyOtherInfantNursing>
-    <EM.EnableEmergencyOtherInfantNursingDesc>When a colony baby is urgently hungry, has no legal nursing source and no usable baby food on the map, any free lactating colonist who allows nursing babies may feed them once (direct only; cooldown applies).</EM.EnableEmergencyOtherInfantNursingDesc>
-    <EM.EnableWetNurseSurrogacy>Wet-nurse / surrogacy (separate from spouse ethics)</EM.EnableWetNurseSurrogacy>
-    <EM.EnableWetNurseSurrogacyDesc>Off by default. When on, free colonist babies may nurse from any free colonist who allows "Nurse babies", ignoring the family list. Not the same as cattle adult nursing.</EM.EnableWetNurseSurrogacyDesc>
     <EM.EnableNursingPrivacyMood>Nursing privacy mood (observed by adults)</EM.EnableNursingPrivacyMood>
     <EM.EnableNursingPrivacyMoodDesc>After nursing, if another adult can see the feeder nearby, apply a short mood (shame, or neutral for nudist/masochist/etc.).</EM.EnableNursingPrivacyMoodDesc>
     <EM.EnableMilkingPrivacyMood>Milking privacy mood (observed by adults)</EM.EnableMilkingPrivacyMood>
@@ -234,9 +210,6 @@
     <EM.RestrictionsAllowSelf_MilkingTip>Allow self to use a milker or take the self-milking job.</EM.RestrictionsAllowSelf_MilkingTip>
     <EM.RestrictionsAllowSelf_Consume>Consume</EM.RestrictionsAllowSelf_Consume>
     <EM.RestrictionsAllowSelf_ConsumeTip>Allow self to consume your milk/cum products (including cooked food). Off = you cannot eat your own products.</EM.RestrictionsAllowSelf_ConsumeTip>
-    <EM.RestrictionsAllowOthers_Milking>Milking (by others)</EM.RestrictionsAllowOthers_Milking>
-    <EM.RestrictionsAllowOthers_MilkingTip>Allow other colonists/work types to milk this pawn with a milker or milk job. Off = only self-milking can apply (if allowed below).</EM.RestrictionsAllowOthers_MilkingTip>
-    <EM.DrugRoleHint>To enter lactation: Prolactin or Lucilactin. To boost milk output when already lactating: Galactogogues.</EM.DrugRoleHint>
     <EM.AnimalAdultFemaleAlwaysLactating>Animals: adult females always lactating</EM.AnimalAdultFemaleAlwaysLactating>
     <EM.MenuProlactinShow>Menu: show give prolactin to {0}</EM.MenuProlactinShow>
     <EM.BreastPoolBaseCapacityRjwVolumeOnly>Per-side base capacity is always RJW BreastSize.volume (L) × the coefficient below (no pool entry if volume is invalid).</EM.BreastPoolBaseCapacityRjwVolumeOnly>
@@ -452,8 +425,6 @@
     <EM.Milk_SealCumTip>Whether to seal and prevent natural cum leakage. Only for humanlike pawns with vagina.</EM.Milk_SealCumTip>
     <EM.Milk_AllowDeflate>Allow deflate</EM.Milk_AllowDeflate>
     <EM.Milk_AllowDeflateTip>Whether this pawn may take deflate jobs (to bucket / clean / ground). Off = no auto deflate.</EM.Milk_AllowDeflateTip>
-    <EM.DefaultSetting_CanBeFed>Allow auto-fed (nursing)</EM.DefaultSetting_CanBeFed>
-    <EM.DefaultSetting_CanBeFedTip>When this pawn is a baby/child: allow caregivers to auto breastfeed them. Off = they won't be chosen as nursing targets.</EM.DefaultSetting_CanBeFedTip>
     <EM.AdaptationSlowTheta>Slow remodel grow theta: {0}</EM.AdaptationSlowTheta>
     <EM.AdaptationSlowOmega>Slow remodel decay omega: {0}</EM.AdaptationSlowOmega>
     <EM.InflowEventSubsteps>Event inflow substeps: {0}</EM.InflowEventSubsteps>

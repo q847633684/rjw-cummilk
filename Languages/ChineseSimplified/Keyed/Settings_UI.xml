@@ -6,14 +6,12 @@
     <EM.SubTab.RaceMilkMapping>种族可挤奶与奶型</EM.SubTab.RaceMilkMapping>
     <EM.SubTab.GeneMilkTypes>基因奶类型</EM.SubTab.GeneMilkTypes>
     <EM.SubTab.HealthRisk>健康与风险</EM.SubTab.HealthRisk>
-    <EM.SubTab.GlobalRulesAndMenu>全局规则与菜单</EM.SubTab.GlobalRulesAndMenu>
     <EM.SearchFilter>搜索</EM.SearchFilter>
     <EM.FilterOnlyOverrides>仅已覆盖</EM.FilterOnlyOverrides>
     <EM.RaceOverridesFilterHint>筛选「{0}」— 请在下方逗号列表中编辑；此处仅提示。</EM.RaceOverridesFilterHint>
     <EM.ResetPageDefaults>恢复本页默认</EM.ResetPageDefaults>
     <EM.GeneMissingDef>缺失 Def：{0}</EM.GeneMissingDef>
     <EM.NutritionNavHint>请打开 {0} → {1} 编辑：机械营养→能量、泌乳额外饥饿、回缩吸收。</EM.NutritionNavHint>
-    <EM.DefaultSucklerRulesSectionDesc>殖民者产主空名单时，谁进入默认吸/挤/制品圈。</EM.DefaultSucklerRulesSectionDesc>
     <EM.LabelValue>{0}：{1}</EM.LabelValue>
     <EM.DaysShort>{0} 天</EM.DaysShort>
     <EM.LactationLevelCapOff>关闭</EM.LactationLevelCapOff>
@@ -30,19 +28,7 @@
     <EM.Realism.BabyStimulusMult>婴儿吸吮刺激 ×{0}</EM.Realism.BabyStimulusMult>
     <EM.Realism.HandStimulusMult>手挤刺激 ×{0}</EM.Realism.HandStimulusMult>
     <EM.Realism.MachineStimulusMult>机挤刺激 ×{0}</EM.Realism.MachineStimulusMult>
-    <EM.RestrictionsRuleSummaryColonist>{0} 为自由殖民者产主：空名单默认子女+Lover/Spouse 可直接吸；制品同家庭圈。</EM.RestrictionsRuleSummaryColonist>
-    <EM.RestrictionsRuleSummarySlavePrisoner>{0} 为奴隶/囚犯产主（殖民地资源）：自由殖民者默认可瓶/挤；直接吸仍窄。</EM.RestrictionsRuleSummarySlavePrisoner>
-    <EM.RestrictionsListModeInherited>继承默认</EM.RestrictionsListModeInherited>
-    <EM.RestrictionsListModeExplicit>显式（{0}）</EM.RestrictionsListModeExplicit>
     <EM.RestrictionsRestoreDefaults>恢复默认规则</EM.RestrictionsRestoreDefaults>
-    <EM.RestrictionsInheritCellTip>当前显示继承默认。改动勾选后该通道会变为显式名单。</EM.RestrictionsInheritCellTip>
-    <EM.RestrictionsChannelBreastfeed>直接吸</EM.RestrictionsChannelBreastfeed>
-    <EM.RestrictionsChannelMilking>挤奶</EM.RestrictionsChannelMilking>
-    <EM.RestrictionsChannelConsume>制品</EM.RestrictionsChannelConsume>
-    <EM.RestrictionsAllowOthers_Breastfeed>也允许其他成人代哺婴儿</EM.RestrictionsAllowOthers_Breastfeed>
-    <EM.RestrictionsAllowOthers_BreastfeedTip>开启后，自由殖民者婴儿可在家庭圈外由本产主代哺。</EM.RestrictionsAllowOthers_BreastfeedTip>
-    <EM.RestrictionsAllowOthers_BreastfeedAdult>允许成人哺乳（畜化）</EM.RestrictionsAllowOthers_BreastfeedAdult>
-    <EM.RestrictionsAllowOthers_BreastfeedAdultTip>需开启畜化。产主允许时成人可吸。</EM.RestrictionsAllowOthers_BreastfeedAdultTip>
     <EM.UISection.RjwSexSuckling>性交吸吮</EM.UISection.RjwSexSuckling>
     <EM.UISection.RjwSexSucklingDesc>可选：性交中按间隔从乳池抽奶（受权限约束）。</EM.UISection.RjwSexSucklingDesc>
     <EM.RjwSexSucklingEnabled>启用性交吸吮</EM.RjwSexSucklingEnabled>
@@ -100,4 +86,27 @@
     <EM.Nectar.P2SectionTitle>缓冲 / 渗漏 / 周期</EM.Nectar.P2SectionTitle>
     <EM.Nectar.Wetness01>湿润度：{0}</EM.Nectar.Wetness01>
     <EM.Nectar.WetnessTip>当前妹汁湿润度（0–1）。</EM.Nectar.WetnessTip>
+
+    <EM.RestrictionsEmergencyNursing>紧急代哺（他婴）</EM.RestrictionsEmergencyNursing>
+    <EM.RestrictionsAllowAdultNonRelativeSuckle>允许成年非亲属吸奶</EM.RestrictionsAllowAdultNonRelativeSuckle>
+    <EM.RestrictionsOneClickColonistMilk>一键：自由殖民者手挤/机挤/喝瓶</EM.RestrictionsOneClickColonistMilk>
+    <EM.RestrictionsFilter>筛选</EM.RestrictionsFilter>
+    <EM.FilterColonist>殖民者</EM.FilterColonist>
+    <EM.FilterPrisoner>囚犯</EM.FilterPrisoner>
+    <EM.FilterSlave>奴隶</EM.FilterSlave>
+    <EM.FilterAnimal>动物</EM.FilterAnimal>
+    <EM.FilterMechanoid>机械族</EM.FilterMechanoid>
+    <EM.RestrictionsColName>姓名</EM.RestrictionsColName>
+    <EM.RestrictionsColRelation>关系</EM.RestrictionsColRelation>
+    <EM.RestrictionsColSuckle>吸奶</EM.RestrictionsColSuckle>
+    <EM.RestrictionsColHandMilk>手挤奶</EM.RestrictionsColHandMilk>
+    <EM.RestrictionsColMachineMilk>机器挤奶</EM.RestrictionsColMachineMilk>
+    <EM.RestrictionsColMilkProduct>使用奶制品</EM.RestrictionsColMilkProduct>
+    <EM.RestrictionsColCumProduct>使用精液制品</EM.RestrictionsColCumProduct>
+    <EM.RestrictionsSelf>本人</EM.RestrictionsSelf>
+    <EM.RestrictionsSealCumHint>泄精/塞住请用角色自身控件（Gizmo/服装）。</EM.RestrictionsSealCumHint>
+    <EM.SubTab.BreastfeedNutrition>哺乳与营养</EM.SubTab.BreastfeedNutrition>
+    <EM.BreastfeedNutritionOnlyDesc>谁能用奶只在产主「指定」窗口设置。本页仅营养相关。</EM.BreastfeedNutritionOnlyDesc>
+    <EM.UISection.PrivacyAndMenu>隐私心情与催乳素菜单</EM.UISection.PrivacyAndMenu>
+    <EM.UISection.PrivacyAndMenuDesc>旁观心情；催乳素药品菜单对哪些身份显示。</EM.UISection.PrivacyAndMenuDesc>
 </LanguageData>

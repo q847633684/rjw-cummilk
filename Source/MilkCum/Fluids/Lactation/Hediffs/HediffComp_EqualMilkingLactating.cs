@@ -44,8 +44,9 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     /// <summary>抑制本 tick 内 AddFromDrug 的「吃药进水」调试日志，用于在上层聚合为「每次吃药一条」。不存档。</summary>
     internal bool SuppressDrugIntakeLog;
 
-    public CompEquallyMilkable CompEquallyMilkable => this.Pawn.CompEquallyMilkable();
-    public HediffWithComps_MilkCumLactating Parent => (HediffWithComps_MilkCumLactating)this.parent;
+    public CompEquallyMilkable CompEquallyMilkable => this.Pawn?.CompEquallyMilkable();
+    /// <summary>父 hediff；须为 <see cref="HediffWithComps_MilkCumLactating"/>（与 LactatingPatch + early hediffClass 一致）。错配时返回 null，避免强转崩。</summary>
+    public HediffWithComps_MilkCumLactating Parent => this.parent as HediffWithComps_MilkCumLactating;
 
     /// <summary>剩余天数（游戏日）：仅按原版 <see cref="HediffCompProperties_SeverityPerDay"/>（&lt;0）→ Severity÷|severityPerDay|；与原版日衰减一致。无该 comp 时返回 0。永久泌乳→正无穷（表格列单独显示「永久」）。</summary>
     public float RemainingDays

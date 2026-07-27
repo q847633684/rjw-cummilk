@@ -1,70 +1,94 @@
 # Harmony Patch 主题清单
 
-主 mod 与各集成 mod 的 Harmony Patch 按**主题**分类，便于维护与「按主题合并」时参考。  
-主 mod 通过程序集扫描应用所有 `[HarmonyPatch]` 类型；本清单仅作主题分类文档，代码中无 Registry。
+主 mod 与各集成 mod 的 Harmony Patch 按**主题**分类，便于维护与「按主题合并」时参考。
+
+**注册方式（2026-07-24）**：主实例用 `ModInit.MainHarmonyPatchTypes` **显式类型列表**（当前 **54** 类）+ `PatchClassProcessor`；**禁止**对本 DLL `GetTypes` 全扫 / `PatchAll`。新增带 `[HarmonyPatch]` 的类必须登记到该列表（RJW/Pipe 独立实例与 `ApplyIfPossible`/Gates 除外）。
+
+**RJW 热点（性行为/流体）权威细表**：见 [RJW热点补丁登记.md](RJW热点补丁登记.md)（含勿双重结算）。写面见 [RJW写面清单.md](RJW写面清单.md)。
 
 ---
 
-## 一、主 mod（EqualMilkingMod.Harmony）
+## 一、主 mod（`MilkCumMod.Harmony` / `ModInit.MainHarmonyPatchTypes`）
 
-### 1. Milking（挤奶 / 双池 / 原版替换）
+### 1. Event / Def 生成
 
-| 类型 | 文件 | 目标 |
-|------|------|------|
-| `CompMilkable_Patch` | Milking.cs | CompMilkable.Active → 禁用原版 |
-| `CompProperties_Milkable_Patch` | Milking.cs | 构造 → compClass 改为 CompEquallyMilkable |
-| `ThingWithComps_Patch` | Milking.cs | InitializeComps → 确保 CompEquallyMilkable |
-| `Hediff_Pregnant_Patch` | Milking.cs | DoBirthSpawn → 分娩加 Lactating、ApplyBirthPoolValues |
-| `Need_Food_Patch` | Milking.cs | 进食相关 |
-| `Need_Food_LactatingNutrition_Patch` | Milking.cs | NeedInterval → 泌乳营养 |
-| `HediffSet_Remove_Patch` | Milking.cs | RemoveHediff → 清理池缓存等 |
-| `FloatMenuMakerMap_Patch` | Milking.cs | 挤奶/吸奶浮窗 |
-| `HediffComp_SexPart_CompTipStringExtra_Patch` | Milking.cs | 乳房 tip 显示 |
-| `ProlactinAddictionPatch` | Milking.cs | 手动 ApplyIfPossible |
+| 类型 | 文件 |
+|------|------|
+| `Game_Patch` | EventTrigger.cs |
+| `DefGenerator_Patch` | EventTrigger.cs |
 
-### 2. Breastfeed（哺乳 / 育儿）
+### 2. Milking（挤奶 / 双池 / 原版替换）
 
-| 类型 | 文件 | 目标 |
-|------|------|------|
-| `FillTabPatch` | Breastfeed.cs | ITab_Pawn_Feeding.FillTab（Transpiler） |
-| `ITab_Pawn_Feeding_Patch` | Breastfeed.cs | 自动喂奶选项等 |
-| `Pawn_MindState_Patch` | Breastfeed.cs | AutofeedSetting / SetAutofeeder |
-| `ChildcareUtility_Patch` | Breastfeed.cs | 哺乳逻辑 |
-| `JobDriver_Breastfeed_Patch` | Breastfeed.cs | 哺乳 Job |
-| `WorkGiver_Breastfeed_Patch` | Breastfeed.cs | 哺乳 WorkGiver |
-| `HediffComp_Chargeable_Patch` | Breastfeed.cs | 充能式吸奶 |
+| 类型 | 文件 |
+|------|------|
+| `CompMilkable_Patch` | MilkingPatch.CompSwap.cs |
+| `CompProperties_Milkable_Patch` | MilkingPatch.CompSwap.cs |
+| `ThingWithComps_Patch` | MilkingPatch.CompSwap.cs |
+| `Hediff_Pregnant_Patch` | MilkingPatch.Lifecycle.cs |
+| `Need_Food_Patch` | MilkingPatch.Lifecycle.cs |
+| `HediffSet_Remove_Patch` | MilkingPatch.Lifecycle.cs |
+| `HediffComp_SexPart_CompTipStringExtra_Patch` | MilkingPatch.Tooltips.cs |
+| `HediffWithComps_TipStringExtra_BreastPoolAppend_Patch` | MilkingPatch.Tooltips.cs |
+| `Bill_Production_Notify_IterationCompleted_Patch` | RecipeProductProducerPatch.cs |
+| `ResourceCounter_TotalHumanBabyEdibleNutrition_Postfix` | MapBabyFoodNutritionPatch.cs |
+| `Alert_NoBabyFoodCaravan_GetReport_Postfix` | CaravanBabyFoodAlertPatch.cs |
+| `ProlactinAddictionPatch` 等 | **手动** `ApplyIfPossible`（不入主列表） |
 
-### 3. Compatibility / UI / 其它
+### 3. Breastfeed（哺乳 / 育儿）
 
-| 类型 | 文件 | 目标 |
-|------|------|------|
-| `StatWorker_ShouldShowFor_Patch` | StatWorker_ShouldShowFor_Patch.cs | StatWorker.ShouldShowFor |
-| （手动 Apply） | MilkProductConsumptionPatch.cs | 进食校验 CompShowProducer |
-| （手动 Apply） | RecipeProductProducerPatch.cs | 配方产物产主 |
-| （手动 Apply） | CumpilationIntegration.cs | 精液桶、Gathering、MakeThing 等 |
-| Fixes / EventTrigger / Compatibility | Fixes.cs, EventTrigger.cs, Compatibility.cs | 各兼容与修复 |
+| 类型 | 文件 |
+|------|------|
+| `FillTabPatch` | BreastfeedPatch.cs |
+| `ITab_Pawn_Feeding_Patch` | BreastfeedPatch.cs |
+| `Pawn_MindState_Patch` | BreastfeedPatch.cs |
+| `ChildcareUtility_Patch` | BreastfeedPatch.cs |
+| `JobDriver_Breastfeed_Patch` | BreastfeedPatch.cs |
+| `WorkGiver_Breastfeed_Patch` | BreastfeedPatch.cs |
+| `HediffComp_Chargeable_Patch` | BreastfeedPatch.cs |
+| `TargetingParameters_Patch` | BreastfeedPatch.cs（仅 `#if v1_5`，1.6 不注册） |
 
----
+### 4. Compatibility / Cattle / Cum / Nectar / 主实例 RJW 扩展
 
-## 二、RJW（独立 Harmony：com.akaster.rimworld.mod.equalmilking.rjw）
+见 `ModInit.MainHarmonyPatchTypes` 源码分区注释（WorkGiverPatches、HaulAIUtility、CattleConditioning×5、TransferFluids/Gathering/SemenPool/Nectar、SexSuckling/Sex_End/Fertility/Lust/FinalizeInit 等）。完整枚举以代码列表为准。
 
-仅显式 Patch 以下两类，不 PatchAll：
+### 5. 手动 Apply（不入主列表）
 
-| 类型 | 文件 | 目标 |
-|------|------|------|
-| `CompAssignableToPawn_Box_Patch` | RJW.cs | PawnMilkPoolExtensions.MilkAmount / MilkDef（奶量、奶 Def） |
-| `Hediff_BasePregnancy_Patch` | RJW.cs | Hediff_BasePregnancy.PostBirth（RJW 分娩） |
-
-同程序集内其它 RJW 相关 Patch（如 JobDriver_Sex_End_Patch、Game_FinalizeInit_Patch 等）由**主 mod 程序集扫描**应用至主 Harmony，未用 RJW 独立 Harmony。
-
----
-
-## 三、PipeSystem（独立 Harmony：com.akaster.rimworld.mod.equalmilking.pipe）
-
-通过 `Harmony.PatchAll()` 应用本程序集中该命名空间下所有带 `[HarmonyPatch]` 的类（若有）；主要逻辑为管道/龙头注册与事件，非 Patch 类数量少。
+| 入口 | 说明 |
+|------|------|
+| `WorkGiver_Ingest_MilkProductFilter` / `JobDriver_Ingest_MilkProductCheck` | 可选进食过滤 |
+| `ProlactinAddictionPatch` / `Thing_GetStatValue_*` / `HealthCardUtility_GetTooltip_*` | ApplyIfPossible |
+| `CumpilationIntegration` / `RjwMilkHumanWorkGiverPatch` | ApplyPatches |
+| `Patch_SealCum_StopLeaking_MenstruationFluids` / Onahole / VNPE | ApplyIfPossible + Gates |
+| `Patch_GetDrawParms` | **有意不做**（勿恢复） |
 
 ---
 
-## 四、统一注册入口（可选实现）
+## 二、RJW（独立 Harmony：`com.akaster.rimworld.mod.equalmilking.rjw`）
 
-（代码侧未使用 Registry，仅文档按主题分类。）
+仅显式 Patch 以下三类（`ApplyPatches` 内 `PatchClassProcessor`），不 PatchAll：
+
+| 类型 | 文件 | 目标 |
+|------|------|------|
+| `CompAssignableToPawn_Box_Patch` | RJW.cs | MilkAmount / MilkDef |
+| `Hediff_BasePregnancy_Patch` | RJW.cs | PostBirth |
+| `JobDriver_Sex_OrgasmMilk_Patch` | RJW.cs | Orgasm → 乳池 |
+
+同程序集内其它 RJW 相关 Patch（SexTick 吸奶、Sex_End、生育力、妹汁/虚精池等）由**主列表**应用到主 Harmony。细表见热点补丁登记。
+
+---
+
+## 三、PipeSystem（独立 Harmony：`com.akaster.rimworld.mod.equalmilking.pipe`）
+
+显式三类（勿 PatchAll）：
+
+| 类型 | 目标 |
+|------|------|
+| `Building_Milking_PlaceMilkThing_Patch` | PlaceMilkThing |
+| `ThingWithComps_DrawAt_Patch` | DrawAt |
+| `Alert_NoStorage_Patch` | ThingsList |
+
+---
+
+## 四、PostLoadLong Def 扫描（非 Harmony）
+
+减轻 `StaticConstructorOnStartup` / CallAll：`AddComp`、`AnimalExtractCumRecipeInjector`、`ThingDefsDeflate` 挂 `ModInit.BootstrapDeferredDefScans`（OnPostLoadLong）。见 [启动优化-显式Harmony与PostLoadLong](../design/启动优化-显式Harmony与PostLoadLong.md)。

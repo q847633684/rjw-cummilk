@@ -2,7 +2,21 @@
 
 本文档约定：**哪些逻辑应以 RJW 运行时数据为输入（只读或受控写回）**，**哪些属于本 mod 水池模型自有**，以及**其它模组如何安全接入**。与 [RJW乳房定义与rjw-cummilk使用说明.md](RJW乳房定义与rjw-cummilk使用说明.md) 互补：前者偏 Def/API 字段映射，本文偏架构边界与集成策略。
 
-**最后整理**：2026-04-09
+**最后整理**：2026-07-24
+
+---
+
+## 〇、产品边界（写死）
+
+| 结论 | 说明 |
+|------|------|
+| **无 RJW = 不支持** | 本模不是「无 RJW 也能完整游玩」的产品模式。乳房池拓扑、流体、性钩子均以 RJW 为前提。 |
+| **About 硬依赖** | `About.xml` 的 `modDependencies` / `loadAfter` 含 **`rim.job.world`**——**有意保持**，不改为可选依赖。 |
+| **`RjwModActive`** | `ModIntegrationGates.RjwModActive` 仅作 **安全闸**（当前列表是否真加载了 RJW）及与调试「可选模组」列表同源；用于早退、避免空引用。**不是**「无 RJW 降级产品模式」开关。 |
+| **耦合策略** | 审阅结论：不大解耦，加固收口。热点补丁见 [RJW热点补丁登记.md](RJW热点补丁登记.md)；写面见 [RJW写面清单.md](RJW写面清单.md)。 |
+| **有意保持** | 不做 `PartFluidState` 大一统；妹汁保持兴奋薄层；畜化保持可选总闸。 |
+
+代码里若仍出现「无 RJW 时对称双池」等分支，视为防御性早退/历史路径，**不得**宣传为支持无 RJW。
 
 ---
 
@@ -64,6 +78,9 @@
 
 ## 六、相关文档
 
+- [RJW热点补丁登记.md](RJW热点补丁登记.md) — TransferFluids / SatisfyPersonal / SexTick / Orgasm / GetFluidAmount 等热点  
+- [RJW写面清单.md](RJW写面清单.md) — Severity / Need_Sex / partFluidMultiplier / AddFromDrug 等写入点  
+- [RJW版本冒烟清单.md](RJW版本冒烟清单.md) — 升级抽检勾选表  
 - [RJW乳房定义与rjw-cummilk使用说明.md](RJW乳房定义与rjw-cummilk使用说明.md) — Def 字段与代码映射  
 - [游戏已接管变量与机制清单.md](游戏已接管变量与机制清单.md) — 原版/RJW 已接管、本 mod 只读  
 - [Integrations索引.md](Integrations索引.md) — RJW 代码目录与 Harmony  
@@ -95,7 +112,7 @@
 | **泌乳期生育力** | RJW 怀孕相关 | `RJWSexAndFertility.cs` | `rjwLactationFertilityFactor` 等；不重复实现完整妊娠树 |
 | **欲望 / 吸奶类工作** | RJW Job、Need | `RJWLustIntegration.cs` | 在 RJW 工作链上增量挂接 |
 | **流体倍率警报** | 健康/流体展示 | `Alert_FluidMultiplier.cs` | 与 RJW 倍率展示一致化（若版本差异见 `RJWVersionDiffHelper`） |
-| **无 RJW mod** | — | `ModIntegrationGates.RjwModActive` | `false` 时乳房池不读 RJW 列表/体积；走对称双池等非 RJW 路径（见 `PawnMilkPoolExtensions`） |
+| **无 RJW mod** | — | `ModIntegrationGates.RjwModActive` | **产品不支持无 RJW**（见文首「〇」）。闸为 `false` 时相关路径早退/防御；About 硬依赖保持；**勿**当作正式无 RJW 模式 |
 | **药品 / 泌乳 Hediff 日衰减** | 原版 `SeverityPerDay`、化学耐受 | 见 [游戏已接管变量与机制清单.md](游戏已接管变量与机制清单.md) | 本 mod **不重写**耐受与日衰减公式；水池 L 与 Severity 同步策略见 [泌乳系统逻辑图.md](泌乳系统逻辑图.md) |
 | **乳腺炎卫生** | （非 RJW）DBH Hygiene | `Source/MilkCum/Integration/DubsBadHygiene/DubsBadHygieneIntegration.cs` | 与 RJW 并行：卫生系数进炎症模型，不冒充 RJW API |
 

@@ -59,36 +59,9 @@ internal partial class MilkCumSettings
 
 	internal static bool CanBreastfeedEver(Pawn mom, Pawn baby)
 	{
-		if (mom == baby) return false;
-		if (mom.RaceProps.Humanlike && humanlikeBreastfeed.AllowBreastfeeding)
-		{
-			if (baby.RaceProps.Humanlike && humanlikeBreastfeed.BreastfeedHumanlike) return true;
-			if (baby.RaceProps.Animal && humanlikeBreastfeed.BreastfeedAnimal) return true;
-			if (baby.RaceProps.IsMechanoid)
-			{
-				if (humanlikeBreastfeed.BreastfeedMechanoid) return true;
-				if (MechanitorUtility.IsMechanitor(mom) && MechanitorUtility.GetOverseer(baby) == mom && humanlikeBreastfeed.OverseerBreastfeed) return true;
-			}
-			return false;
-		}
-
-		if (mom.RaceProps.Animal && animalBreastfeed.AllowBreastfeeding)
-		{
-			if (baby.RaceProps.Humanlike && animalBreastfeed.BreastfeedHumanlike) return true;
-			if (baby.RaceProps.Animal && animalBreastfeed.BreastfeedAnimal) return true;
-			if (baby.RaceProps.IsMechanoid && animalBreastfeed.BreastfeedMechanoid) return true;
-			return false;
-		}
-
-		if (mom.RaceProps.IsMechanoid && mechanoidBreastfeed.AllowBreastfeeding)
-		{
-			if (baby.RaceProps.Humanlike && mechanoidBreastfeed.BreastfeedHumanlike) return true;
-			if (baby.RaceProps.Animal && mechanoidBreastfeed.BreastfeedAnimal) return true;
-			if (baby.RaceProps.IsMechanoid && mechanoidBreastfeed.BreastfeedMechanoid) return true;
-			return false;
-		}
-
-		return false;
+		// 种族互哺矩阵 UI 已删；指定窗为唯一 who-gate。此处仅挡自哺。
+		if (mom == null || baby == null || mom == baby) return false;
+		return true;
 	}
 
 	internal static List<Pawn> GetAutoBreastfeedablePawnsList(Pawn mom)

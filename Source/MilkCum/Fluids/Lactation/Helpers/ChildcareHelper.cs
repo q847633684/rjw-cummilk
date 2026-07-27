@@ -230,8 +230,7 @@ public static class ChildcareHelper
                 if (MilkCumDefOf.EM_NursedSomeone != null)
                     pawn.needs?.mood?.thoughts.memories.TryGainMemory(MilkCumDefOf.EM_NursedSomeone, baby, null);
                 // 非名单且非湿妈 → 记紧急冷却（ADR-009）
-                if (!MilkPermissionExtensions.IsAllowedBreastfeed(pawn, baby)
-                    && !EmergencyNursingHelper.AllowsWetNurse(pawn, baby))
+                if (!MilkPermissionExtensions.IsAllowedBreastfeed(pawn, baby))
                     EmergencyNursingHelper.NotifyEmergencyNursingSucceeded(baby);
                 NursingPrivacyHelper.TryApplyAfterBreastfeed(pawn, baby);
                 McHumanMilkIngestHistory.TryNotifyBreastfed(baby, pawn);

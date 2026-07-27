@@ -12,29 +12,32 @@ using MilkCum.Fluids.Cum.Gathering;
 
 namespace MilkCum.Fluids.Cum.Leaking;
 
-/// <summary>与 CumpilationLite 一致：为 ExtractCum 手术补充动物 recipeUsers。</summary>
-[StaticConstructorOnStartup]
+/// <summary>
+/// 与 CumpilationLite 一致：为 ExtractCum 手术补充动物 recipeUsers。
+/// 扫描挪到 <see cref="Core.ModInit"/> PostLoadLong（幂等），减轻 CallAll。
+/// </summary>
 public static class AnimalExtractCumRecipeInjector
 {
-    static AnimalExtractCumRecipeInjector()
-    {
-        const string recipeDefName = "ExtractCum";
-        RecipeDef recipe = DefDatabase<RecipeDef>.GetNamedSilentFail(recipeDefName);
-        if (recipe == null)
-        {
-            ModLog.Warning($"Recipe '{recipeDefName}' not found.");
-            return;
-        }
+	public static void Inject()
+	{
+		const string recipeDefName = "ExtractCum";
+		RecipeDef recipe = DefDatabase<RecipeDef>.GetNamedSilentFail(recipeDefName);
+		if (recipe == null)
+		{
+			ModLog.Warning($"Recipe '{recipeDefName}' not found.");
+			return;
+		}
 
-        foreach (ThingDef td in DefDatabase<ThingDef>.AllDefs.Where(d => d.race != null && d.race.Animal))
-        {
-            if (!recipe.recipeUsers.Contains(td))
-            {
-                recipe.recipeUsers.Add(td);
-                ModLog.Debug($"Added {td.defName} to recipe '{recipeDefName}'");
-            }
-        }
-    }
+		recipe.recipeUsers ??= new List<ThingDef>();
+		foreach (ThingDef td in DefDatabase<ThingDef>.AllDefs.Where(d => d.race != null && d.race.Animal))
+		{
+			if (!recipe.recipeUsers.Contains(td))
+			{
+				recipe.recipeUsers.Add(td);
+				ModLog.Debug($"Added {td.defName} to recipe '{recipeDefName}'");
+			}
+		}
+	}
 }
 
 public class Recipe_ExtractCum : Recipe_Surgery

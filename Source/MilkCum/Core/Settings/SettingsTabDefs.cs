@@ -8,26 +8,20 @@ internal static class SettingsTabDefs
 	/// <summary>简易模式：日常用的泌乳子页。</summary>
 	private static readonly string[] LactationSubsSimple =
 	{
-		"EM.SubTab.BreastfeedSystem",
+		"EM.SubTab.BreastfeedNutrition",
 		"EM.SubTab.BalanceCore"
 	};
 
 	/// <summary>专业模式：含健康与风险、拟真、导管模型、殖民者加成、畜化。</summary>
 	private static readonly string[] LactationSubsAdvanced =
 	{
-		"EM.SubTab.BreastfeedSystem",
+		"EM.SubTab.BreastfeedNutrition",
 		"EM.SubTab.BalanceCore",
 		"EM.SubTab.HealthRisk",
 		"EM.SubTab.BalanceRealism",
 		"EM.SubTab.BalanceAdvancedModel",
 		"EM.SubTab.BalanceColonistExtras",
 		"EM.SubTab.CattleConditioning"
-	};
-
-	private static readonly string[] PermissionsSubs =
-	{
-		"EM.SubTab.GlobalRulesAndMenu",
-		"EM.SubTab.DefaultBehavior"
 	};
 
 	private static readonly string[] DataSubs =
@@ -56,11 +50,11 @@ internal static class SettingsTabDefs
 	public static string[] GetSubTabKeys(int mainTabIndex, bool advancedMode) => mainTabIndex switch
 	{
 		(int)MainTabIndex.Lactation => advancedMode ? LactationSubsAdvanced : LactationSubsSimple,
-		(int)MainTabIndex.Permissions => PermissionsSubs,
 		(int)MainTabIndex.Data => advancedMode ? DataSubs : Empty,
-		_ => Empty // 精液（Ballz 折叠进本页）/ 妹汁 / 联动 / 调试：无子 Tab
+		_ => Empty
 	};
 
+	/// <summary>权限主 Tab 已删除。</summary>
 	public static bool IsMainTabVisible(int mainTabIndex, bool advancedMode)
 	{
 		if (mainTabIndex == (int)MainTabIndex.Debug)
@@ -68,7 +62,6 @@ internal static class SettingsTabDefs
 		if (!advancedMode)
 		{
 			return mainTabIndex == (int)MainTabIndex.Lactation
-				|| mainTabIndex == (int)MainTabIndex.Permissions
 				|| mainTabIndex == (int)MainTabIndex.Integrations;
 		}
 		return mainTabIndex != (int)MainTabIndex.Debug || Verse.Prefs.DevMode;

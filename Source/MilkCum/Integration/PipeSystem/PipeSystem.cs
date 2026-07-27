@@ -1,9 +1,10 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using HarmonyLib;
 using Verse;
-using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
-using System.Linq;
 using MilkCum.Core;
 using MilkCum.Fluids.Shared.Comps;
 using PipeSystem;
@@ -21,6 +22,11 @@ internal static class ApplyPatches
 
     static ApplyPatches()
     {
+        if (MilkCumSafeBoot.Enabled)
+        {
+            Harmony = null;
+            return;
+        }
         Harmony = new HarmonyLib.Harmony("com.akaster.rimworld.mod.equalmilking.pipe");
         Log.Message("[MilkCum]: Vanilla Expanded Framework Loaded, Adding Pipe Systems...");
         AddResourceConversions();
@@ -30,7 +36,8 @@ internal static class ApplyPatches
         EventHelper.OnPostNewGame += AdjustContainerSize;
         // 勿 Harmony.PatchAll()：会把整个 MilkCum 程序集再打一遍（含 PostIngested 等），导致双重 postfix / 启动失败
         new PatchClassProcessor(Harmony, typeof(Building_Milking_PlaceMilkThing_Patch)).Patch();
-        new PatchClassProcessor(Harmony, typeof(ThingWithComps_DrawAt_Patch)).Patch();
+        // DrawAt 与进图 SetAllGraphicsDirty 同窗；硬崩排查期默认不挂（功能仅附件绘制）。
+        // new PatchClassProcessor(Harmony, typeof(ThingWithComps_DrawAt_Patch)).Patch();
         new PatchClassProcessor(Harmony, typeof(Alert_NoStorage_Patch)).Patch();
     }
 
@@ -170,12 +177,21 @@ internal static class ApplyPatches
     {
         public static void Postfix(ThingWithComps __instance, Vector3 drawLoc, bool flip)
         {
-            if (__instance.def.modContentPack?.Name == MilkCumMod.milkCumMod.Name && __instance.def.graphicData?.attachments != null)
+            try
             {
-                foreach (GraphicData attachment in __instance.def.graphicData.attachments)
+                if (MilkCumMod.milkCumMod == null || __instance?.def == null) return;
+                if (__instance.def.modContentPack?.Name != MilkCumMod.milkCumMod.Name) return;
+                var attachments = __instance.def.graphicData?.attachments;
+                if (attachments == null) return;
+                foreach (GraphicData attachment in attachments)
                 {
+                    if (attachment?.Graphic == null) continue;
                     attachment.Graphic.Draw(drawLoc, flip ? __instance.Rotation.Opposite : __instance.Rotation, __instance);
                 }
+            }
+            catch (Exception ex)
+            {
+                Log.WarningOnce($"[MilkCum] DrawAt attachment failed: {ex.Message}", __instance?.thingIDNumber ?? 0);
             }
         }
     }

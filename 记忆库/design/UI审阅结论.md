@@ -4,6 +4,8 @@
 
 **最近审阅**：2026-07-17（覆盖 `Source/MilkCum/UI/` 全部 26 个文件及相关设置/Harmony）。对照：`记忆库/docs/UI文案前后对照`、`列表滚动与固定contentHeight`、`一张图读懂-泌乳与设置`。
 
+**2026-07-24**：设置页观感对齐 RJW（黄 Medium 标题、双栏 Listing、`BeginSection`、Label+Slider）。见 `记忆库/design/设置UI-RJW风格.md`。主/子 Tab 仍用 `TabDrawer` + 简易/专业。
+
 ---
 
 ## 1. 结构概览（现行）

@@ -22,6 +22,11 @@ internal static class ApplyPatches
 
     static ApplyPatches()
     {
+        if (MilkCum.Core.MilkCumSafeBoot.Enabled)
+        {
+            Harmony = null;
+            return;
+        }
         Harmony = new HarmonyLib.Harmony("com.akaster.rimworld.mod.equalmilking.rjw");
         Log.Message("[MilkCum]: RJW Loaded, Patching...");
         if (AccessTools.TypeByName("SexFluidDef") == null)

@@ -24,7 +24,10 @@
 | [参数联动表.md](参数联动表.md) | 设置参数—影响逻辑—建议联动、默认值参考。 |
 | [药品Def变量参考.md](药品Def变量参考.md) | 药品 ThingDef、ingestible/outcomeDoers/comps 变量与本 mod 催乳/抑乳药品汇总。 |
 | [RJW乳房定义与rjw-cummilk使用说明.md](RJW乳房定义与rjw-cummilk使用说明.md) | RJW 乳房 Def/API 与本 mod 使用映射，包含读写边界与关键代码入口。 |
-| [RJW数据对齐清单与第三方集成.md](RJW数据对齐清单与第三方集成.md) | **架构边界**：哪些跟 RJW 数据走、哪些本 mod 自有；基因/药与容量三档；第三方 API 与桥接推荐顺序。 |
+| [RJW数据对齐清单与第三方集成.md](RJW数据对齐清单与第三方集成.md) | **架构边界**：哪些跟 RJW 数据走；**无 RJW=不支持**；基因/药与容量三档；第三方 API 与桥接。 |
+| [RJW热点补丁登记.md](RJW热点补丁登记.md) | RJW 热点 Harmony（TransferFluids / SexTick / Orgasm / GetFluidAmount 等）与勿双重结算。 |
+| [RJW写面清单.md](RJW写面清单.md) | 本模写入 RJW/Lactating/Need_Sex/partFluidMultiplier 等点与总闸。 |
+| [RJW版本冒烟清单.md](RJW版本冒烟清单.md) | RJW 升级抽检勾选表。 |
 | [游戏已接管变量与机制清单.md](游戏已接管变量与机制清单.md) | 原版/RJW 已接管的变量与机制，本 mod 只读不重写。 |
 | [HarmonyPatch主题清单.md](HarmonyPatch主题清单.md) | 主 mod / RJW / Pipe 的 Patch 按主题分类与注册顺序。 |
 | [Integrations索引.md](Integrations索引.md) | RJW、PipeSystem、Dubs 路径/命名空间/Harmony ID 收口。 |
@@ -77,7 +80,9 @@
 - **查设置参数含义** → [参数联动表.md](参数联动表.md)
 - **查药品 Def 字段** → [药品Def变量参考.md](药品Def变量参考.md)
 - **修错前先查** → [报错修复记录.md](报错修复记录.md)
-- **Patch/集成收口** → [HarmonyPatch主题清单.md](HarmonyPatch主题清单.md)、[Integrations索引.md](Integrations索引.md)
+- **Patch/集成收口** → [HarmonyPatch主题清单.md](HarmonyPatch主题清单.md)、[Integrations索引.md](Integrations索引.md)、[RJW热点补丁登记.md](RJW热点补丁登记.md)
+- **RJW 写面 / 冒烟** → [RJW写面清单.md](RJW写面清单.md)、[RJW版本冒烟清单.md](RJW版本冒烟清单.md)
+- **无 RJW / 硬依赖** → [RJW数据对齐清单与第三方集成.md](RJW数据对齐清单与第三方集成.md) 文首「〇」
 - **RJW 对齐与第三方接入** → [RJW数据对齐清单与第三方集成.md](RJW数据对齐清单与第三方集成.md)
 
 ---

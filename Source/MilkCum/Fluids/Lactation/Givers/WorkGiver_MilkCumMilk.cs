@@ -28,7 +28,7 @@ public class WorkGiver_MilkCumMilk : WorkGiver_Milk
         || !target.CanCasuallyInteractNow(false, true) //Allow sleeping pawns to be milked
         || ShouldDeferMilkingForCurrentJob(target, forced)
         || !target.IsLactating()
-        || !MilkPermissionExtensions.IsAllowedMilking(target, pawn)
+        || !MilkPermissionExtensions.IsAllowedHandMilking(target, pawn)
         || target.GetDefaultMilkSetting() == null)
         {
             return false;

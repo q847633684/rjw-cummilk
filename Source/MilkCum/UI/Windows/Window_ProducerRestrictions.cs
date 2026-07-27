@@ -1,19 +1,19 @@
 using System.Collections.Generic;
 using System.Linq;
 using Verse.Sound;
-using MilkCum.Core.Settings;
-using MilkCum.Core.Utils;
 using MilkCum.Fluids.Cum.Leaking;
+using MilkCum.Fluids.Lactation.Comps;
 using MilkCum.Fluids.Lactation.Helpers;
 using RimWorld;
 using UnityEngine;
 using Verse;
 
+using static MilkCum.Fluids.Lactation.Helpers.Categories;
+
 namespace MilkCum.UI;
 
 /// <summary>
-/// 产奶者指定：直接吸 / 挤奶 / 制品三条通道（ADR-008/010）。
-/// 空名单=继承默认；非空=显式名单。见 记忆库/design/谁能喝-权限规格.md。
+/// 产主指定：唯一 who-gate。见 记忆库/design/权限系统收敛方案.md
 /// </summary>
 public class Window_ProducerRestrictions : Window
 {
@@ -21,13 +21,14 @@ public class Window_ProducerRestrictions : Window
 	private readonly CompEquallyMilkable comp;
 	private const float EntryHeight = 28f;
 	private const float HeaderHeight = 24f;
-	private const float CheckboxColWidth = 28f;
+	private const float CheckboxColWidth = 36f;
 	private const float IconSize = 24f;
-	private const float ScrollGap = 16f;
-	private const float AllowSelfNarrowThreshold = 520f;
 
 	private Vector2 tableScrollPosition;
 	private static readonly List<Pawn> tmpFiltered = new();
+
+	private enum FilterKind { Colonist, Prisoner, Slave, Animal, Mechanoid }
+	private FilterKind filterKind;
 
 	public Window_ProducerRestrictions(Pawn pawn)
 	{
@@ -37,29 +38,44 @@ public class Window_ProducerRestrictions : Window
 		draggable = true;
 		optionalTitle = "EM.ProducerRestrictionsTitle".Translate(producer?.LabelShort ?? "");
 		absorbInputAroundWindow = true;
+		filterKind = DefaultFilterFor(producer);
 	}
 
-	private void FillFilteredPawns(List<Pawn> outList)
+	static FilterKind DefaultFilterFor(Pawn p)
+	{
+		if (p == null) return FilterKind.Colonist;
+		if (p.RaceProps?.IsMechanoid == true) return FilterKind.Mechanoid;
+		if (p.RaceProps?.Animal == true) return FilterKind.Animal;
+		if (p.IsPrisonerOfColony) return FilterKind.Prisoner;
+		if (p.IsSlaveOfColony) return FilterKind.Slave;
+		return FilterKind.Colonist;
+	}
+
+	bool MatchesFilter(Pawn p)
+	{
+		if (p == null || p.Destroyed) return false;
+		return filterKind switch
+		{
+			FilterKind.Prisoner => p.IsPrisonerOfColony,
+			FilterKind.Slave => p.IsSlaveOfColony,
+			FilterKind.Animal => p.RaceProps?.Animal == true,
+			FilterKind.Mechanoid => p.RaceProps?.IsMechanoid == true,
+			_ => GetPawnCategory(p) == PawnCategory.Colonist
+		};
+	}
+
+	void FillFilteredPawns(List<Pawn> outList)
 	{
 		if (producer?.Map == null || outList == null) return;
-		List<Pawn> source = producer.Map.mapPawns.FreeColonistsAndPrisoners;
-		for (int i = 0; i < source.Count; i++)
+		foreach (Pawn p in producer.Map.mapPawns.AllPawnsSpawned)
 		{
-			Pawn p = source[i];
-			if (p != producer && p != null && !p.Destroyed)
-				outList.Add(p);
+			if (p == null || p == producer || p.Destroyed) continue;
+			if (!MatchesFilter(p)) continue;
+			outList.Add(p);
 		}
 	}
 
-	private List<Pawn> GetFilteredPawnsSorted()
-	{
-		tmpFiltered.Clear();
-		FillFilteredPawns(tmpFiltered);
-		tmpFiltered.SortBy(x => x.LabelShort);
-		return tmpFiltered;
-	}
-
-	private static string GetRelationLabel(Pawn producer, Pawn other)
+	static string GetRelationLabel(Pawn producer, Pawn other)
 	{
 		if (producer == null || other == null) return "—";
 		var rel = PawnRelationUtility.GetMostImportantRelation(producer, other);
@@ -68,375 +84,308 @@ public class Window_ProducerRestrictions : Window
 		catch { return rel.label ?? "—"; }
 	}
 
-	private bool IsAllowedBreastfeed(Pawn p, ISet<Pawn> defaultBreastfeedersWhenEmpty)
+	bool IsExplicit(List<Pawn> list) => list != null && list.Count > 0;
+
+	bool GetChannel(Pawn p, List<Pawn> list, System.Func<Pawn, Pawn, bool> defaultFn)
 	{
-		if (comp?.allowedBreastfeeders == null) return false;
-		if (comp.allowedBreastfeeders.Count > 0) return comp.allowedBreastfeeders.Contains(p);
-		if (defaultBreastfeedersWhenEmpty != null) return defaultBreastfeedersWhenEmpty.Contains(p);
-		return MilkPermissionExtensions.GetDefaultSucklers(producer).Contains(p);
+		if (list == null) return false;
+		if (list.Count == 0) return defaultFn(producer, p);
+		return list.Contains(p);
 	}
 
-	private void SetAllowedBreastfeed(Pawn p, bool allow)
+	void SetChannel(List<Pawn> list, Pawn p, bool allow, System.Func<Pawn, List<Pawn>> defaults)
 	{
-		if (comp == null) return;
-		SetAllowedWithDefaults(comp.allowedBreastfeeders, p, allow, MilkPermissionExtensions.GetDefaultSucklers(producer));
-	}
-
-	private bool IsAllowedMilking(Pawn p, ISet<Pawn> defaultMilkersWhenEmpty)
-	{
-		if (comp?.allowedMilkers == null) return false;
-		if (comp.allowedMilkers.Count > 0) return comp.allowedMilkers.Contains(p);
-		if (defaultMilkersWhenEmpty != null) return defaultMilkersWhenEmpty.Contains(p);
-		return MilkPermissionExtensions.GetDefaultMilkers(producer).Contains(p);
-	}
-
-	private void SetAllowedMilking(Pawn p, bool allow)
-	{
-		if (comp == null) return;
-		SetAllowedWithDefaults(comp.allowedMilkers, p, allow, MilkPermissionExtensions.GetDefaultMilkers(producer));
-	}
-
-	private void SetAllowedWithDefaults(List<Pawn> allowedList, Pawn p, bool allow, IEnumerable<Pawn> defaults)
-	{
-		if (comp == null || allowedList == null || p == null) return;
+		if (comp == null || list == null || p == null) return;
 		comp.EnsureAllowedLists();
-
 		if (allow)
 		{
-			if (!allowedList.Contains(p))
+			if (list.Count == 0)
 			{
-				allowedList.Add(p);
+				foreach (Pawn x in defaults(producer))
+				{
+					if (x == null || x.Destroyed) continue;
+					if (!list.Contains(x)) list.Add(x);
+				}
+			}
+			if (!list.Contains(p))
+			{
+				list.Add(p);
 				SoundDefOf.Click.PlayOneShotOnCamera();
 			}
 			return;
 		}
-
-		if (allowedList.Count == 0)
+		if (list.Count == 0)
 		{
-			foreach (Pawn x in defaults)
+			foreach (Pawn x in defaults(producer))
 			{
 				if (x == null || x.Destroyed) continue;
-				if (!(producer.MapHeld == null || x.MapHeld == null || x.MapHeld == producer.MapHeld)) continue;
-				if (!allowedList.Contains(x))
-					allowedList.Add(x);
+				if (!list.Contains(x)) list.Add(x);
 			}
 		}
-
-		if (allowedList.Remove(p))
+		if (list.Remove(p))
 			SoundDefOf.Click.PlayOneShotOnCamera();
 	}
 
-	private bool IsAllowedConsumer(Pawn p, ISet<Pawn> defaultConsumersWhenEmpty)
-	{
-		if (comp?.allowedConsumers == null) return false;
-		if (comp.allowedConsumers.Count > 0) return comp.allowedConsumers.Contains(p);
-		if (defaultConsumersWhenEmpty != null) return defaultConsumersWhenEmpty.Contains(p);
-		return MilkPermissionExtensions.GetDefaultConsumers(producer).Contains(p);
-	}
-
-	private void SetAllowedConsumer(Pawn p, bool allow)
-	{
-		if (comp == null) return;
-		SetAllowedWithDefaults(comp.allowedConsumers, p, allow, MilkPermissionExtensions.GetDefaultConsumers(producer));
-	}
-
-	private void RestoreAllListDefaults()
+	void RestoreAllDefaults()
 	{
 		if (comp == null) return;
 		comp.EnsureAllowedLists();
 		comp.allowedBreastfeeders?.Clear();
 		comp.allowedMilkers?.Clear();
+		comp.allowedMachineMilkers?.Clear();
 		comp.allowedConsumers?.Clear();
+		comp.allowedCumConsumers?.Clear();
+		if (comp.MilkSettings != null)
+			producer.ApplyFactoryAccessDefaults(comp.MilkSettings);
 		SoundDefOf.Click.PlayOneShotOnCamera();
 	}
 
-	private string BuildRuleSummary()
+	void OneClickFreeColonistsMilkAccess()
 	{
-		if (producer == null) return "";
-		if (producer.IsColonyResourceMilkProducer())
-			return "EM.RestrictionsRuleSummarySlavePrisoner".Translate(producer.LabelShort);
-		return "EM.RestrictionsRuleSummaryColonist".Translate(producer.LabelShort);
+		if (comp == null || producer?.Map == null) return;
+		comp.EnsureAllowedLists();
+		void Ensure(List<Pawn> list)
+		{
+			if (list.Count == 0)
+			{
+				foreach (Pawn x in MilkPermissionExtensions.GetDefaultMilkers(producer))
+					if (x != null && !list.Contains(x)) list.Add(x);
+			}
+			foreach (Pawn p in producer.Map.mapPawns.FreeColonistsSpawned)
+			{
+				if (p == null || p.Destroyed || p == producer) continue;
+				if (!p.IsFreeColonistHuman()) continue;
+				if (!list.Contains(p)) list.Add(p);
+			}
+		}
+		Ensure(comp.allowedMilkers);
+		Ensure(comp.allowedMachineMilkers);
+		Ensure(comp.allowedConsumers);
+		SoundDefOf.Click.PlayOneShotOnCamera();
 	}
 
-	private static string ListModeLabel(List<Pawn> list)
-	{
-		if (list == null || list.Count == 0)
-			return "EM.RestrictionsListModeInherited".Translate();
-		return "EM.RestrictionsListModeExplicit".Translate(list.Count);
-	}
+	bool ShowBreastfeed => producer != null && (producer.gender == Gender.Female || producer.IsInLactatingState());
+	bool ShowCumColumn => producer != null && producer.gender == Gender.Male;
+	bool ShowMilkProductColumn => true;
+
+	public override Vector2 InitialSize => new(920f, 640f);
 
 	public override void DoWindowContents(Rect inRect)
 	{
-		if (comp == null) return;
+		if (comp?.MilkSettings == null) return;
 		Text.Font = GameFont.Small;
 		float y = inRect.y;
+		var ms = comp.MilkSettings;
 
-		DrawAllowSelfSection(inRect.x, ref y, inRect.width);
+		// 泄精 / 塞住
+		DrawSealCumRow(inRect.x, ref y, inRect.width);
 
-		if (comp?.MilkSettings != null && producer.gender == Gender.Female)
-			DrawBreastfeedGates(inRect.x, ref y, inRect.width);
+		if (ShowBreastfeed)
+		{
+			Rect er = new(inRect.x, y, inRect.width, 28f);
+			bool em = ms.enableEmergencyOtherInfantNursing;
+			Widgets.CheckboxLabeled(er, "EM.RestrictionsEmergencyNursing".Translate(), ref em);
+			ms.enableEmergencyOtherInfantNursing = em;
+			y += 30f;
 
-		// 规则摘要（谁能喝）
-		GUI.color = new Color(0.85f, 0.85f, 0.55f);
-		Rect summaryRect = new(inRect.x, y, inRect.width, Text.CalcHeight(BuildRuleSummary(), inRect.width));
-		Widgets.Label(summaryRect, BuildRuleSummary());
-		GUI.color = Color.white;
-		y = summaryRect.yMax + 4f;
+			Rect ar = new(inRect.x, y, inRect.width, 28f);
+			bool adult = ms.allowBreastFeedingAdult;
+			Widgets.CheckboxLabeled(ar, "EM.RestrictionsAllowAdultNonRelativeSuckle".Translate(), ref adult);
+			ms.allowBreastFeedingAdult = adult;
+			y += 30f;
+		}
 
+		if (producer.IsColonyResourceMilkProducer())
+		{
+			if (Widgets.ButtonText(new Rect(inRect.x, y, Mathf.Min(420f, inRect.width), 28f),
+				"EM.RestrictionsOneClickColonistMilk".Translate()))
+				OneClickFreeColonistsMilkAccess();
+			y += 32f;
+		}
+
+		if (Widgets.ButtonText(new Rect(inRect.xMax - 160f, y - (producer.IsColonyResourceMilkProducer() ? 32f : 0f), 152f, 28f),
+			"EM.RestrictionsRestoreDefaults".Translate()))
+			RestoreAllDefaults();
+
+		// 筛选
 		GUI.color = Color.gray;
-		Widgets.Label(new Rect(inRect.x, y, inRect.width, HeaderHeight), "EM.RestrictionsAllowOthersSection".Translate());
+		Widgets.Label(new Rect(inRect.x, y, 80f, 28f), "EM.RestrictionsFilter".Translate());
 		GUI.color = Color.white;
-		y += HeaderHeight + 2f;
-
-		bool showBreastfeedColumn = producer.gender == Gender.Female;
-		bool showMilkingColumn = showBreastfeedColumn;
-		bool forCumProducts = producer.gender == Gender.Male && !producer.IsLactating();
-		bool showConsumersColumn = forCumProducts
-			? MilkCumSettings.IsProducerRestrictionConsumersEffectiveForCumProducts()
-			: MilkCumSettings.IsProducerRestrictionConsumersEffectiveForMilkProducts();
+		float fx = inRect.x + 80f;
+		fx = DrawFilterChip(fx, y, FilterKind.Colonist, "EM.FilterColonist");
+		fx = DrawFilterChip(fx, y, FilterKind.Prisoner, "EM.FilterPrisoner");
+		fx = DrawFilterChip(fx, y, FilterKind.Slave, "EM.FilterSlave");
+		fx = DrawFilterChip(fx, y, FilterKind.Animal, "EM.FilterAnimal");
+		DrawFilterChip(fx, y, FilterKind.Mechanoid, "EM.FilterMechanoid");
+		y += 34f;
 
 		comp.EnsureAllowedLists();
 
-		// 名单模式行 + 恢复默认
-		string modeParts = "";
-		if (showBreastfeedColumn)
-			modeParts += "EM.RestrictionsChannelBreastfeed".Translate() + ": " + ListModeLabel(comp.allowedBreastfeeders) + "  ";
-		if (showMilkingColumn)
-			modeParts += "EM.RestrictionsChannelMilking".Translate() + ": " + ListModeLabel(comp.allowedMilkers) + "  ";
-		if (showConsumersColumn)
-			modeParts += "EM.RestrictionsChannelConsume".Translate() + ": " + ListModeLabel(comp.allowedConsumers);
-		GUI.color = Color.gray;
-		float modeH = Text.CalcHeight(modeParts, inRect.width - 140f);
-		Widgets.Label(new Rect(inRect.x, y, inRect.width - 140f, modeH), modeParts);
-		GUI.color = Color.white;
-		if (Widgets.ButtonText(new Rect(inRect.xMax - 136f, y, 132f, 28f), "EM.RestrictionsRestoreDefaults".Translate()))
-			RestoreAllListDefaults();
-		y += Mathf.Max(modeH, 28f) + 6f;
+		bool showBf = ShowBreastfeed;
+		bool showCum = ShowCumColumn;
+		int cols = 2 + (showBf ? 1 : 0) + 2 + (ShowMilkProductColumn ? 1 : 0) + (showCum ? 1 : 0);
+		// name + rel + channels
+		float nameW = 120f;
+		float relW = 90f;
+		float checkW = CheckboxColWidth;
+		float tableW = inRect.width;
 
-		ISet<Pawn> cachedDefaultBreastfeeders = null;
-		ISet<Pawn> cachedDefaultMilkers = null;
-		ISet<Pawn> cachedDefaultConsumers = null;
-		bool inheritBreast = showBreastfeedColumn && comp.allowedBreastfeeders.Count == 0;
-		bool inheritMilk = showMilkingColumn && comp.allowedMilkers.Count == 0;
-		bool inheritConsume = showConsumersColumn && comp.allowedConsumers.Count == 0;
-		if (inheritBreast)
-			cachedDefaultBreastfeeders = MilkPermissionExtensions.GetDefaultSucklers(producer).Where(x => !x.IsUnfreeColonyHuman()).ToHashSet();
-		if (inheritMilk)
-			cachedDefaultMilkers = MilkPermissionExtensions.GetDefaultMilkers(producer).ToHashSet();
-		if (inheritConsume)
-			cachedDefaultConsumers = MilkPermissionExtensions.GetDefaultConsumers(producer).ToHashSet();
+		// header
+		float hx = inRect.x;
+		Widgets.Label(new Rect(hx, y, nameW, HeaderHeight), "EM.RestrictionsColName".Translate());
+		hx += nameW;
+		Widgets.Label(new Rect(hx, y, relW, HeaderHeight), "EM.RestrictionsColRelation".Translate());
+		hx += relW;
+		if (showBf) { Widgets.Label(new Rect(hx, y, checkW + 8f, HeaderHeight), "EM.RestrictionsColSuckle".Translate()); hx += checkW + 8f; }
+		Widgets.Label(new Rect(hx, y, checkW + 8f, HeaderHeight), "EM.RestrictionsColHandMilk".Translate()); hx += checkW + 8f;
+		Widgets.Label(new Rect(hx, y, checkW + 8f, HeaderHeight), "EM.RestrictionsColMachineMilk".Translate()); hx += checkW + 8f;
+		if (ShowMilkProductColumn) { Widgets.Label(new Rect(hx, y, checkW + 8f, HeaderHeight), "EM.RestrictionsColMilkProduct".Translate()); hx += checkW + 8f; }
+		if (showCum) Widgets.Label(new Rect(hx, y, checkW + 8f, HeaderHeight), "EM.RestrictionsColCumProduct".Translate());
+		y += HeaderHeight + 4f;
 
-		float nameW = Mathf.Max(80f, inRect.width * 0.35f);
-		float relW = Mathf.Min(80f, inRect.width * 0.2f);
-		float breastfeedW = showBreastfeedColumn ? CheckboxColWidth + 4f : 0f;
-		float milkingW = showMilkingColumn ? CheckboxColWidth + 4f : 0f;
-		float consumeW = showConsumersColumn ? CheckboxColWidth + 4f : 0f;
-		float rest = inRect.width - nameW - relW - breastfeedW - milkingW - consumeW;
-		if (rest < 0f) { relW += rest; rest = 0f; }
-		else { relW += rest; }
+		// self row
+		DrawSelfRow(inRect.x, ref y, nameW, relW, checkW, showBf, showCum, ms);
 
-		GUI.color = Color.gray;
-		Rect hName = new(inRect.x, y, nameW, HeaderHeight);
-		Widgets.Label(hName, "EM.RestrictionsTableHeaderName".Translate());
-		Rect hRel = new(hName.xMax, y, relW, HeaderHeight);
-		Widgets.Label(hRel, "EM.RestrictionsTableHeaderRelation".Translate());
-		float cx = hRel.xMax;
-		if (showBreastfeedColumn)
+		tmpFiltered.Clear();
+		FillFilteredPawns(tmpFiltered);
+		tmpFiltered.SortBy(p => p.LabelShort);
+
+		Rect viewOut = new(inRect.x, y, tableW, inRect.yMax - y - 8f);
+		float viewH = Mathf.Max(viewOut.height, tmpFiltered.Count * EntryHeight + 8f);
+		Rect viewIn = new(0, 0, tableW - 16f, viewH);
+		Widgets.BeginScrollView(viewOut, ref tableScrollPosition, viewIn);
+		float rowY = 0f;
+		foreach (Pawn p in tmpFiltered)
 		{
-			Rect hBreastfeed = new(cx, y, breastfeedW, HeaderHeight);
-			Widgets.Label(hBreastfeed, "EM.RestrictionsTableHeaderBreastfeed".Translate());
-			TooltipHandler.TipRegion(hBreastfeed, "EM.RestrictionsTableHeaderBreastfeedTip".Translate());
-			cx = hBreastfeed.xMax;
+			DrawOtherRow(0f, rowY, nameW, relW, checkW, showBf, showCum, p);
+			rowY += EntryHeight;
 		}
-		if (showMilkingColumn)
-		{
-			Rect hMilking = new(cx, y, milkingW, HeaderHeight);
-			Widgets.Label(hMilking, "EM.RestrictionsTableHeaderMilking".Translate());
-			TooltipHandler.TipRegion(hMilking, "EM.RestrictionsTableHeaderMilkingTip".Translate());
-			cx = hMilking.xMax;
-		}
-		if (showConsumersColumn)
-		{
-			Rect hConsume = new(cx, y, consumeW, HeaderHeight);
-			Widgets.Label(hConsume, "EM.RestrictionsTableHeaderConsume".Translate());
-			TooltipHandler.TipRegion(hConsume, "EM.RestrictionsTableHeaderConsumeTip".Translate());
-		}
-		GUI.color = Color.white;
-		y += HeaderHeight + 2f;
+		Widgets.EndScrollView();
+	}
 
-		Widgets.DrawLineHorizontal(inRect.x, y, inRect.width);
-		y += 4f;
-
-		List<Pawn> pawns = GetFilteredPawnsSorted();
-		if (pawns.Count == 0)
+	float DrawFilterChip(float x, float y, FilterKind kind, string key)
+	{
+		bool on = filterKind == kind;
+		Rect r = new(x, y, 72f, 26f);
+		if (Widgets.ButtonText(r, key.Translate(), true, true, true))
+			filterKind = kind;
+		if (on)
 		{
-			GUI.color = Color.gray;
-			Widgets.Label(new Rect(inRect.x, y, inRect.width, EntryHeight), "EM.RestrictionsFilterEmpty".Translate());
-			Widgets.Label(new Rect(inRect.x, y + EntryHeight, inRect.width, EntryHeight), "EM.RestrictionsFilterEmptyHint".Translate());
+			GUI.color = new Color(1f, 1f, 0.4f, 0.35f);
+			Widgets.DrawBox(r, 2);
 			GUI.color = Color.white;
-			return;
 		}
+		return x + 76f;
+	}
 
-		float bodyWidth = inRect.width - ScrollGap;
-		float nW = Mathf.Max(80f, bodyWidth * 0.35f);
-		float rW = Mathf.Min(80f, bodyWidth * 0.2f);
-		float bW = showBreastfeedColumn ? CheckboxColWidth + 4f : 0f;
-		float mW = showMilkingColumn ? CheckboxColWidth + 4f : 0f;
-		float cW = showConsumersColumn ? CheckboxColWidth + 4f : 0f;
-		float remainder = bodyWidth - nW - rW - bW - mW - cW;
-		if (remainder < 0f) rW += remainder;
-		else rW += remainder;
-
-		float contentHeight = pawns.Count * EntryHeight;
-		float availableHeight = Mathf.Max(0f, inRect.yMax - y);
-		float maxVisibleRows = Mathf.Floor(availableHeight / EntryHeight);
-		float viewportRowsHeight = Mathf.Max(EntryHeight, maxVisibleRows * EntryHeight);
-		float scrollOutHeight = contentHeight <= viewportRowsHeight ? contentHeight : viewportRowsHeight;
-		scrollOutHeight = Mathf.Max(EntryHeight, scrollOutHeight);
-		Rect scrollOutRect = new(inRect.x, y, inRect.width, scrollOutHeight);
-		Rect scrollViewRect = new(0f, 0f, bodyWidth, contentHeight);
-		Widgets.BeginScrollView(scrollOutRect, ref tableScrollPosition, scrollViewRect);
+	void DrawSealCumRow(float x, ref float y, float width)
+	{
+		// 与旧窗一致：有泄精/塞住时显示（若类型存在）
 		try
 		{
-			for (int i = 0; i < pawns.Count; i++)
-			{
-				Pawn p = pawns[i];
-				float rowY = i * EntryHeight;
-				Rect row = new(0f, rowY, bodyWidth, EntryHeight);
-				if (Mouse.IsOver(row))
-					Widgets.DrawHighlight(row);
-				Rect rName = new(0f, rowY, nW, EntryHeight);
-				Rect rRel = new(nW, rowY, rW, EntryHeight);
-				Widgets.ThingIcon(new Rect(rName.x, rName.y + (rName.height - IconSize) / 2f, IconSize, IconSize), p);
-				Widgets.Label(new Rect(rName.x + IconSize + 4f, rName.y, rName.width - IconSize - 4f, rName.height), p.LabelCap);
-				Widgets.Label(rRel, GetRelationLabel(producer, p));
-
-				float checkX = rRel.xMax;
-				if (showBreastfeedColumn)
-				{
-					Rect rBreastfeed = new(checkX, rowY + (EntryHeight - CheckboxColWidth) / 2f, CheckboxColWidth, CheckboxColWidth);
-					bool breastfeedChecked = IsAllowedBreastfeed(p, cachedDefaultBreastfeeders);
-					bool oldBreastfeed = breastfeedChecked;
-					Widgets.Checkbox(rBreastfeed.position, ref breastfeedChecked, CheckboxColWidth);
-					if (inheritBreast)
-						TooltipHandler.TipRegion(rBreastfeed, "EM.RestrictionsInheritCellTip".Translate());
-					if (breastfeedChecked != oldBreastfeed)
-						SetAllowedBreastfeed(p, breastfeedChecked);
-					checkX = rBreastfeed.xMax;
-				}
-				if (showMilkingColumn)
-				{
-					Rect rMilking = new(checkX, rowY + (EntryHeight - CheckboxColWidth) / 2f, CheckboxColWidth, CheckboxColWidth);
-					bool milkingChecked = IsAllowedMilking(p, cachedDefaultMilkers);
-					bool oldMilking = milkingChecked;
-					Widgets.Checkbox(rMilking.position, ref milkingChecked, CheckboxColWidth);
-					if (inheritMilk)
-						TooltipHandler.TipRegion(rMilking, "EM.RestrictionsInheritCellTip".Translate());
-					if (milkingChecked != oldMilking)
-						SetAllowedMilking(p, milkingChecked);
-					checkX = rMilking.xMax;
-				}
-				if (showConsumersColumn)
-				{
-					Rect rConsume = new(checkX, rowY + (EntryHeight - CheckboxColWidth) / 2f, CheckboxColWidth, CheckboxColWidth);
-					bool consumeChecked = IsAllowedConsumer(p, cachedDefaultConsumers);
-					bool oldConsume = consumeChecked;
-					Widgets.Checkbox(rConsume.position, ref consumeChecked, CheckboxColWidth);
-					if (inheritConsume)
-						TooltipHandler.TipRegion(rConsume, "EM.RestrictionsInheritCellTip".Translate());
-					if (consumeChecked != oldConsume)
-						SetAllowedConsumer(p, consumeChecked);
-				}
-			}
+			var seal = producer?.GetComp<Comp_SealCum>();
+			if (seal == null) return;
+			Rect r = new(x, y, width, 28f);
+			Widgets.Label(r, "EM.RestrictionsSealCumHint".Translate());
+			y += 30f;
 		}
-		finally
-		{
-			Widgets.EndScrollView();
-		}
+		catch { /* Comp 可选 */ }
 	}
 
-	private void DrawBreastfeedGates(float x, ref float y, float width)
+	void DrawSelfRow(float x, ref float y, float nameW, float relW, float checkW, bool showBf, bool showCum, MilkCum.Fluids.Lactation.Data.MilkSettings ms)
 	{
-		float rowH = 24f;
-		float half = (width - 12f) / 2f;
-		bool baby = producer.AllowBreastFeeding();
-		bool oldBaby = baby;
-		Rect rBaby = new(x, y, half, rowH);
-		Widgets.CheckboxLabeled(rBaby, "EM.RestrictionsAllowOthers_Breastfeed".Translate(), ref baby);
-		TooltipHandler.TipRegion(rBaby, "EM.RestrictionsAllowOthers_BreastfeedTip".Translate());
-		if (baby != oldBaby) producer.SetAllowBreastFeeding(baby);
-
-		bool adult = producer.AllowBreastFeedingAdult();
-		bool oldAdult = adult;
-		Rect rAdult = new(x + half + 12f, y, half, rowH);
-		Widgets.CheckboxLabeled(rAdult, "EM.RestrictionsAllowOthers_BreastfeedAdult".Translate(), ref adult);
-		TooltipHandler.TipRegion(rAdult, "EM.RestrictionsAllowOthers_BreastfeedAdultTip".Translate());
-		if (adult != oldAdult) producer.SetAllowBreastFeedingAdult(adult);
-
-		y += rowH + 6f;
-		Widgets.DrawLineHorizontal(x, y, width);
-		y += 6f;
-	}
-
-	private void DrawAllowSelfSection(float x, ref float y, float width)
-	{
-		Widgets.Label(new Rect(x, y, width, HeaderHeight), "EM.RestrictionsAllowSelfSection".Translate());
-		y += HeaderHeight + 2f;
-
-		float rowHeight = 24f;
-		float gap = 12f;
-		var sealComp = producer?.TryGetComp<Comp_SealCum>();
-
-		bool narrow = width < AllowSelfNarrowThreshold;
-		float rowY = y;
 		float cx = x;
-		float maxX = x + width;
-
-		void EnsureRowStartIfNarrow(bool condition)
+		Widgets.Label(new Rect(cx, y, nameW, EntryHeight), producer.LabelShort);
+		cx += nameW;
+		Widgets.Label(new Rect(cx, y, relW, EntryHeight), "EM.RestrictionsSelf".Translate());
+		cx += relW;
+		if (showBf)
 		{
-			if (!condition) return;
-			rowY += rowHeight + 4f;
-			cx = x;
+			Widgets.Label(new Rect(cx, y, checkW + 8f, EntryHeight), "—");
+			cx += checkW + 8f;
+		}
+		bool hand = ms.allowMilkingSelf;
+		DrawModCheckbox(new Rect(cx + 4f, y + 2f, checkW, checkW), ref hand, explicitMod: true);
+		ms.allowMilkingSelf = hand;
+		cx += checkW + 8f;
+		bool mach = ms.allowMachineMilkingSelf;
+		DrawModCheckbox(new Rect(cx + 4f, y + 2f, checkW, checkW), ref mach, explicitMod: true);
+		ms.allowMachineMilkingSelf = mach;
+		cx += checkW + 8f;
+		bool consume = ms.allowSelfConsumeProducts;
+		DrawModCheckbox(new Rect(cx + 4f, y + 2f, checkW, checkW), ref consume, explicitMod: true);
+		ms.allowSelfConsumeProducts = consume;
+		cx += checkW + 8f;
+		if (showCum)
+		{
+			bool cumSelf = ms.allowSelfConsumeProducts;
+			DrawModCheckbox(new Rect(cx + 4f, y + 2f, checkW, checkW), ref cumSelf, explicitMod: true);
+			ms.allowSelfConsumeProducts = cumSelf;
+		}
+		y += EntryHeight + 4f;
+	}
+
+	void DrawOtherRow(float x, float y, float nameW, float relW, float checkW, bool showBf, bool showCum, Pawn p)
+	{
+		float cx = x;
+		if (p.RaceProps?.Humanlike == true)
+			Widgets.ThingIcon(new Rect(cx, y + 2f, IconSize, IconSize), p);
+		Widgets.Label(new Rect(cx + IconSize + 2f, y, nameW - IconSize - 2f, EntryHeight), p.LabelShort);
+		cx += nameW;
+		Widgets.Label(new Rect(cx, y, relW, EntryHeight), GetRelationLabel(producer, p));
+		cx += relW;
+
+		if (showBf)
+		{
+			bool bf = GetChannel(p, comp.allowedBreastfeeders, MilkPermissionExtensions.IsDefaultAllowedBreastfeedTarget);
+			bool bfEx = IsExplicit(comp.allowedBreastfeeders);
+			bool bfBefore = bf;
+			DrawModCheckbox(new Rect(cx + 4f, y + 2f, checkW, checkW), ref bf, bfEx);
+			if (bf != bfBefore)
+				SetChannel(comp.allowedBreastfeeders, p, bf, MilkPermissionExtensions.GetDefaultSucklers);
+			cx += checkW + 8f;
 		}
 
-		void DrawCheckbox(string labelKey, string tipKey, float desiredWidth, System.Func<bool> getter, System.Action<bool> setter)
+		bool hand = GetChannel(p, comp.allowedMilkers, MilkPermissionExtensions.IsDefaultAllowedMilker);
+		bool handEx = IsExplicit(comp.allowedMilkers);
+		bool handBefore = hand;
+		DrawModCheckbox(new Rect(cx + 4f, y + 2f, checkW, checkW), ref hand, handEx);
+		if (hand != handBefore)
+			SetChannel(comp.allowedMilkers, p, hand, MilkPermissionExtensions.GetDefaultMilkers);
+		cx += checkW + 8f;
+
+		bool mach = GetChannel(p, comp.allowedMachineMilkers, MilkPermissionExtensions.IsDefaultAllowedMilker);
+		bool machEx = IsExplicit(comp.allowedMachineMilkers);
+		bool machBefore = mach;
+		DrawModCheckbox(new Rect(cx + 4f, y + 2f, checkW, checkW), ref mach, machEx);
+		if (mach != machBefore)
+			SetChannel(comp.allowedMachineMilkers, p, mach, MilkPermissionExtensions.GetDefaultMachineMilkers);
+		cx += checkW + 8f;
+
+		bool milkP = GetChannel(p, comp.allowedConsumers, MilkPermissionExtensions.IsDefaultAllowedConsumer);
+		bool milkEx = IsExplicit(comp.allowedConsumers);
+		bool milkBefore = milkP;
+		DrawModCheckbox(new Rect(cx + 4f, y + 2f, checkW, checkW), ref milkP, milkEx);
+		if (milkP != milkBefore)
+			SetChannel(comp.allowedConsumers, p, milkP, MilkPermissionExtensions.GetDefaultConsumers);
+		cx += checkW + 8f;
+
+		if (showCum)
 		{
-			if (desiredWidth <= 0f) return;
-			if (cx + desiredWidth > maxX && cx > x)
-			{
-				rowY += rowHeight + 4f;
-				cx = x;
-			}
-
-			float w = Mathf.Min(desiredWidth, maxX - cx);
-			if (w <= 0.01f) return;
-
-			Rect r = new(cx, rowY, w, rowHeight);
-			bool val = getter();
-			bool oldVal = val;
-			Widgets.CheckboxLabeled(r, labelKey.Translate(), ref val);
-			TooltipHandler.TipRegion(r, tipKey.Translate());
-			if (val != oldVal) setter(val);
-			cx = r.xMax + gap;
+			bool cum = GetChannel(p, comp.allowedCumConsumers, MilkPermissionExtensions.IsDefaultAllowedCumConsumer);
+			bool cumEx = IsExplicit(comp.allowedCumConsumers);
+			bool cumBefore = cum;
+			DrawModCheckbox(new Rect(cx + 4f, y + 2f, checkW, checkW), ref cum, cumEx);
+			if (cum != cumBefore)
+				SetChannel(comp.allowedCumConsumers, p, cum, MilkPermissionExtensions.GetDefaultCumConsumers);
 		}
+	}
 
-		if (comp?.MilkSettings != null)
-		{
-			DrawCheckbox("EM.RestrictionsAllowSelf_Milking", "EM.RestrictionsAllowSelf_MilkingTip", 160f, producer.AllowMilkingSelf, v => producer.SetAllowMilkingSelf(v));
-			DrawCheckbox("EM.RestrictionsAllowSelf_Consume", "EM.RestrictionsAllowSelf_ConsumeTip", 140f, producer.AllowSelfConsumeProducts, v => producer.SetAllowSelfConsumeProducts(v));
-		}
-
-		EnsureRowStartIfNarrow(narrow);
-
-		if (sealComp != null)
-		{
-			DrawCheckbox("EM.Milk_AllowDeflate", "EM.Milk_AllowDeflateTip", 120f, sealComp.CanDeflate, v => sealComp.SetCanDeflate(v));
-			if (sealComp.CanSeal())
-				DrawCheckbox("EM.Milk_SealCum", "EM.Milk_SealCumTip", 100f, sealComp.IsSealed, v => sealComp.SetSealed(v));
-		}
-
-		y = rowY + rowHeight + 8f;
-		Widgets.DrawLineHorizontal(x, y, width);
-		y += 6f;
+	/// <summary>已改=亮勾；默认=灰勾。</summary>
+	static void DrawModCheckbox(Rect r, ref bool value, bool explicitMod)
+	{
+		if (!explicitMod) GUI.color = new Color(0.75f, 0.75f, 0.75f);
+		Widgets.Checkbox(r.position, ref value, Mathf.Min(r.width, r.height));
+		GUI.color = Color.white;
 	}
 }
