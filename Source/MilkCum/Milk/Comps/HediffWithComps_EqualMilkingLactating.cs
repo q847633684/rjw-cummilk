@@ -758,6 +758,15 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             else
                 lines.Add("EM.TipCycle".Translate(daysStr));
 
+            // 产主/名单摘要：吸奶人数 · 食用人数（空名单=仅产主本人）
+            var milkable = CompEquallyMilkable;
+            if (milkable != null)
+            {
+                int sucklers = milkable.allowedSucklers?.Count(p => p != null && !p.Destroyed) ?? 0;
+                int consumers = milkable.allowedConsumers?.Count(p => p != null && !p.Destroyed) ?? 0;
+                lines.Add("EM.TipProducerRules".Translate(sucklers, consumers));
+            }
+
             return lines.Count > 0 ? string.Join("\n", lines) : base.CompTipStringExtra;
             }
             catch (Exception ex)

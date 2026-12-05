@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<IssueDef>
+		<defName>EM_MilkingEthics</defName>
+		<label>milking ethics</label>
+		<iconPath>Things/Item/Ingestible/HumanMilk</iconPath>
+	</IssueDef>
+
+	<PreceptDef>
+		<defName>EM_Milking_Sacred</defName>
+		<label>sacred milking</label>
+		<description>Milking and nursing are sacred. Forced milking is a sin; consensual nursing is blessed.</description>
+		<issue>EM_MilkingEthics</issue>
+		<preceptClass>Precept</preceptClass>
+		<displayOrderInIssue>0</displayOrderInIssue>
+		<impact>Medium</impact>
+	</PreceptDef>
+
+	<PreceptDef>
+		<defName>EM_Milking_RanchUtility</defName>
+		<label>ranch milking</label>
+		<description>Milk is a colony resource. Collection of high-fullness producers is expected duty.</description>
+		<issue>EM_MilkingEthics</issue>
+		<preceptClass>Precept</preceptClass>
+		<displayOrderInIssue>10</displayOrderInIssue>
+		<impact>Low</impact>
+	</PreceptDef>
+
+	<PreceptDef>
+		<defName>EM_Milking_Taboo</defName>
+		<label>milking taboo</label>
+		<description>Human milking is shameful. Lactating colonists feel guilt.</description>
+		<issue>EM_MilkingEthics</issue>
+		<preceptClass>Precept</preceptClass>
+		<displayOrderInIssue>20</displayOrderInIssue>
+		<impact>Medium</impact>
+	</PreceptDef>
+
+	<ThoughtDef>
+		<defName>EM_Ideo_ForcedMilkingSin</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>1</durationDays>
+		<stackLimit>3</stackLimit>
+		<stages>
+			<li>
+				<label>forced milking (sacred)</label>
+				<description>Being milked without consent violates our beliefs.</description>
+				<baseMoodEffect>-5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>EM_Ideo_ConsensualNursingBlessed</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>0.5</durationDays>
+		<stackLimit>2</stackLimit>
+		<stages>
+			<li>
+				<label>blessed nursing</label>
+				<description>Consensual nursing feels sacred.</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>EM_Ideo_MilkingTabooGuilt</defName>
+		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_MilkingTaboo</workerClass>
+		<stages>
+			<li>
+				<label>milking taboo</label>
+				<description>I am lactating against our taboo.</description>
+				<baseMoodEffect>-3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>

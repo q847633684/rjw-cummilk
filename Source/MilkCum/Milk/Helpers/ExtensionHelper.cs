@@ -285,8 +285,9 @@ public static class ExtensionHelper
             }
             if (totalCap >= 0.01f)
             {
-                leftFactor = totalCap;
-                rightFactor = totalCap;
+                float geneCap = pawn.GetBreastCapacityMultiplierFromGenes();
+                leftFactor = totalCap * geneCap;
+                rightFactor = totalCap * geneCap;
             }
         }
         catch { }
@@ -382,7 +383,7 @@ public static class ExtensionHelper
         return pawn.GetMilkFlowMultiplierFromConditions(part);
     }
 
-    /// <summary>RJW-Genes 兼容：基因对泌乳流速的倍率。无基因或未安装 rjw-genes 时返回 1f；如 rjw_genes_big_breasts / rjw_genes_extra_breasts 等可略微提高流速。</summary>
+    /// <summary>RJW-Genes 兼容：基因对泌乳流速的倍率。无基因或未安装 rjw-genes 时返回 1f；钳制 0.5～1.5 防叠乘爆炸。</summary>
     public static float GetMilkFlowMultiplierFromGenes(this Pawn pawn)
     {
         if (pawn?.genes == null || !pawn.RaceProps.Humanlike) return 1f;
@@ -393,7 +394,27 @@ public static class ExtensionHelper
         var extraBreasts = DefDatabase<GeneDef>.GetNamedSilentFail("rjw_genes_extra_breasts");
         if (extraBreasts != null && pawn.genes.HasActiveGene(extraBreasts))
             mult *= 1.08f;
+        var hyper = DefDatabase<GeneDef>.GetNamedSilentFail("rjw_genes_hyper_breasts");
+        if (hyper != null && pawn.genes.HasActiveGene(hyper))
+            mult *= 1.15f;
         return Mathf.Clamp(mult, 0.5f, 1.5f);
+    }
+
+    /// <summary>RJW-Genes 对乳房容量的倍率（与流速分离）；钳制 0.75～1.4。</summary>
+    public static float GetBreastCapacityMultiplierFromGenes(this Pawn pawn)
+    {
+        if (pawn?.genes == null || !pawn.RaceProps.Humanlike) return 1f;
+        float mult = 1f;
+        var bigBreasts = DefDatabase<GeneDef>.GetNamedSilentFail("rjw_genes_big_breasts");
+        if (bigBreasts != null && pawn.genes.HasActiveGene(bigBreasts))
+            mult *= 1.15f;
+        var extraBreasts = DefDatabase<GeneDef>.GetNamedSilentFail("rjw_genes_extra_breasts");
+        if (extraBreasts != null && pawn.genes.HasActiveGene(extraBreasts))
+            mult *= 1.10f;
+        var hyper = DefDatabase<GeneDef>.GetNamedSilentFail("rjw_genes_hyper_breasts");
+        if (hyper != null && pawn.genes.HasActiveGene(hyper))
+            mult *= 1.2f;
+        return Mathf.Clamp(mult, 0.75f, 1.4f);
     }
 
     /// <summary>左乳流速倍率：与容量一致，每个 hediff 表示一对，所有 hediff 的 fluidMultiplier 之和计入左。无乳房 hediff 时 0。</summary>

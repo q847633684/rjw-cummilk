@@ -51,9 +51,19 @@ internal class EqualMilkingSettings : ModSettings
 	public static bool rjwSexSatisfactionAfterNursingEnabled = true;
 	public static float rjwLactationFertilityFactor = 0.85f; // 泌乳期怀孕概率乘数 (0~1)
 	public static bool rjwLactatingInSexDescriptionEnabled = true;
-	/// <summary>3.2：性行为后为泌乳参与者增加少量池进水（ΔL），可选。</summary>
+	/// <summary>3.2：性行为后为泌乳参与者增加少量池进水（ΔL），可选。慎用：会抬 L。</summary>
 	public static bool rjwSexAddsLactationBoost = false;
 	public static float rjwSexLactationBoostDeltaS = 0.15f;
+	/// <summary>性行为结束后仅抬喷乳反射 R（不改 L）；需同时开启 enableLetdownReflex。</summary>
+	public static bool rjwSexBoostLetdown = false;
+	/// <summary>是否允许动物走乳腺炎 MTB（默认关；人形始终受 allowMastitis 约束）。</summary>
+	public static bool allowAnimalMastitis = false;
+	/// <summary>可选联动总开关：Privacy Please 挤奶隐私 / Menstruation 流速 / Sexperience XP / Quirks / 温泉卫生。</summary>
+	public static bool enableMilkingPrivacyBridge = true;
+	public static bool enableMenstruationFlowBridge = true;
+	public static bool enableSexperienceMilkingXp = true;
+	public static bool enableQuirksLactationBridge = true;
+	public static bool enableHotSpringHygieneBonus = true;
 	// 乳腺炎/堵塞：卫生触发是否与 Dubs Bad Hygiene 联动（有 DBH 时用 Hygiene 需求，否则用房间清洁度）
 	public static bool useDubsBadHygieneForMastitis = true;
 	// 乳腺炎可配置：是否启用、基准 MTB（天）、满池过久风险系数、卫生风险系数
@@ -264,6 +274,13 @@ internal class EqualMilkingSettings : ModSettings
 		Scribe_Values.Look(ref rjwLactatingInSexDescriptionEnabled, "EM.RjwLactatingInSexDescriptionEnabled", true);
 		Scribe_Values.Look(ref rjwSexAddsLactationBoost, "EM.RjwSexAddsLactationBoost", false);
 		Scribe_Values.Look(ref rjwSexLactationBoostDeltaS, "EM.RjwSexLactationBoostDeltaS", 0.15f);
+		Scribe_Values.Look(ref rjwSexBoostLetdown, "EM.RjwSexBoostLetdown", false);
+		Scribe_Values.Look(ref allowAnimalMastitis, "EM.AllowAnimalMastitis", false);
+		Scribe_Values.Look(ref enableMilkingPrivacyBridge, "EM.EnableMilkingPrivacyBridge", true);
+		Scribe_Values.Look(ref enableMenstruationFlowBridge, "EM.EnableMenstruationFlowBridge", true);
+		Scribe_Values.Look(ref enableSexperienceMilkingXp, "EM.EnableSexperienceMilkingXp", true);
+		Scribe_Values.Look(ref enableQuirksLactationBridge, "EM.EnableQuirksLactationBridge", true);
+		Scribe_Values.Look(ref enableHotSpringHygieneBonus, "EM.EnableHotSpringHygieneBonus", true);
 		Scribe_Values.Look(ref useDubsBadHygieneForMastitis, "EM.UseDubsBadHygieneForMastitis", true);
 		Scribe_Deep.Look(ref _risk, "EM.MilkRiskSettings");
 		if (_risk == null) _risk = new MilkRiskSettings();
@@ -716,6 +733,9 @@ internal class EqualMilkingSettings : ModSettings
 	{
 		SetFourLayerEnabled(false);
 		enableToleranceDynamic = false;
+		rjwSexBoostLetdown = false;
+		rjwSexAddsLactationBoost = false;
+		allowAnimalMastitis = false;
 		Cumpilation_EnableOscillationMechanics = false;
 		Cumpilation_EnableOscillationMechanicsForAnimals = false;
 		Cumpilation_EnableProgressingConsumptionThoughts = false;
@@ -732,6 +752,9 @@ internal class EqualMilkingSettings : ModSettings
 	{
 		SetFourLayerEnabled(true);
 		enableToleranceDynamic = true;
+		rjwSexBoostLetdown = true;
+		allowAnimalMastitis = false;
+		aiPreferHighFullnessTargets = true;
 		Cumpilation_EnableOscillationMechanics = false;
 		Cumpilation_EnableOscillationMechanicsForAnimals = false;
 		Cumpilation_EnableProgressingConsumptionThoughts = false;
@@ -740,6 +763,25 @@ internal class EqualMilkingSettings : ModSettings
 		Cumpilation_EnableBukkake = true;
 		Cumpilation_EnableFluidGatheringWhileCleaning = true;
 		Messages.Message("EM.PresetRealisticApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
+	}
+
+	/// <summary>推荐预设：牧场/工业——四层关闭；优先高满度挤奶、动物乳腺炎开；性爱→R 关；管道向玩法不强制开 Oscillation。</summary>
+	public static void ApplyPresetRanch()
+	{
+		SetFourLayerEnabled(false);
+		enableToleranceDynamic = false;
+		rjwSexBoostLetdown = false;
+		rjwSexAddsLactationBoost = false;
+		allowAnimalMastitis = true;
+		aiPreferHighFullnessTargets = true;
+		Cumpilation_EnableOscillationMechanics = false;
+		Cumpilation_EnableOscillationMechanicsForAnimals = false;
+		Cumpilation_EnableProgressingConsumptionThoughts = false;
+		Cumpilation_EnableCumflation = true;
+		Cumpilation_EnableStuffing = true;
+		Cumpilation_EnableBukkake = true;
+		Cumpilation_EnableFluidGatheringWhileCleaning = true;
+		Messages.Message("EM.PresetRanchApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
 	}
 
 	static void SetFourLayerEnabled(bool on)
@@ -871,7 +913,23 @@ internal class EqualMilkingSettings : ModSettings
 				return thingDef;
 			}
 		}
+		var xenoMilk = MilkCum.Milk.Helpers.RaceMilkDefaultsBootstrap.TryGetXenotypeMilk(pawn);
+		if (xenoMilk != null) return xenoMilk;
 		return namesToProducts.GetWithFallback(pawn.def.defName, new RaceMilkType()).MilkTypeDef;
+	}
+
+	/// <summary>供 VRE/虫女等启动时写入 defaultMilkProducts（仅当尚未有条目时）。</summary>
+	public static void RegisterDefaultMilkProduct(ThingDef race, ThingDef milk)
+	{
+		if (race == null || milk == null) return;
+		defaultMilkProducts ??= new Dictionary<ThingDef, RaceMilkType>();
+		if (defaultMilkProducts.ContainsKey(race)) return;
+		defaultMilkProducts[race] = new RaceMilkType
+		{
+			isMilkable = true,
+			milkTypeDefName = milk.defName,
+			milkAmount = Mathf.FloorToInt(3f * (race.race?.baseBodySize ?? 1f) / (ThingDefOf.Human.race?.baseBodySize ?? 1f))
+		};
 	}
 	internal static float GetMilkAmount(Pawn pawn)
 	{

@@ -1,10 +1,12 @@
-using HarmonyLib;
-using rjw;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using HarmonyLib;
+using MilkCum.Core;
+using MilkCum.Milk.Comps;
+using MilkCum.Milk.Helpers;
+using RimWorld;
+using rjw;
 using Verse;
 
 namespace Cumpilation.Oscillation
@@ -20,6 +22,8 @@ namespace Cumpilation.Oscillation
             if (props.orgasms == 0) return;
 
             Pawn pawn = props.pawn;
+            // 写实卫星轻联动：Oscillation 开启且喷乳反射开启时，高潮临时抬各侧 R（不改 L）
+            TryBoostLetdownOnOrgasm(pawn);
             BodyPartRecord bodyPartRecord = Genital_Helper.get_genitalsBPR(pawn);
 
             // First: Spawn all Hediffs that spawn on Orgasm. This has to be handled first, as maybe "blocking" hediffs appear, or we want to increase the severity of something that first has to spawn.
@@ -61,6 +65,19 @@ namespace Cumpilation.Oscillation
             {
                 pawn.health.RemoveHediff(hediff);
             }
+        }
+
+        /// <summary>Oscillation×喷乳反射：高潮时对各乳侧 AddLetdownReflexStimulus；见设置文案「写实卫星」。</summary>
+        static void TryBoostLetdownOnOrgasm(Pawn pawn)
+        {
+            if (!EqualMilkingSettings.enableLetdownReflex || pawn?.health?.hediffSet == null) return;
+            var lactating = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating) as HediffWithComps;
+            var comp = lactating?.TryGetComp<HediffComp_EqualMilkingLactating>();
+            if (comp == null) return;
+            var entries = pawn.GetBreastPoolEntries();
+            if (entries == null) return;
+            foreach (var e in entries)
+                comp.AddLetdownReflexStimulus(e.Key);
         }
     }
 }

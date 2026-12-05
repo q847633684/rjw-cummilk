@@ -50,7 +50,16 @@
             <summary>乳房容量系数：左右乳容量 = RJW Severity × 本系数，2=默认，与泌乳效率等可调项对应。</summary>
         </member>
         <member name="F:MilkCum.Core.EqualMilkingSettings.rjwSexAddsLactationBoost">
-            <summary>3.2：性行为后为泌乳参与者增加少量池进水（ΔL），可选。</summary>
+            <summary>3.2：性行为后为泌乳参与者增加少量池进水（ΔL），可选。慎用：会抬 L。</summary>
+        </member>
+        <member name="F:MilkCum.Core.EqualMilkingSettings.rjwSexBoostLetdown">
+            <summary>性行为结束后仅抬喷乳反射 R（不改 L）；需同时开启 enableLetdownReflex。</summary>
+        </member>
+        <member name="F:MilkCum.Core.EqualMilkingSettings.allowAnimalMastitis">
+            <summary>是否允许动物走乳腺炎 MTB（默认关；人形始终受 allowMastitis 约束）。</summary>
+        </member>
+        <member name="F:MilkCum.Core.EqualMilkingSettings.enableMilkingPrivacyBridge">
+            <summary>可选联动总开关：Privacy Please 挤奶隐私 / Menstruation 流速 / Sexperience XP / Quirks / 温泉卫生。</summary>
         </member>
         <member name="F:MilkCum.Core.EqualMilkingSettings.toleranceDynamicMu">
             <summary>耐受累积率 μ（每游戏日）；L 高则 E 上升。</summary>
@@ -128,6 +137,12 @@
         <member name="M:MilkCum.Core.EqualMilkingSettings.ApplyPresetRealistic">
             <summary>推荐预设：写实——一键打开四层模型（压力/喷乳反射/炎症/激素饱和/组织适应/奶质量/耐受动态）；卫星 Oscillation 仍关。</summary>
         </member>
+        <member name="M:MilkCum.Core.EqualMilkingSettings.ApplyPresetRanch">
+            <summary>推荐预设：牧场/工业——四层关闭；优先高满度挤奶、动物乳腺炎开；性爱→R 关；管道向玩法不强制开 Oscillation。</summary>
+        </member>
+        <member name="M:MilkCum.Core.EqualMilkingSettings.RegisterDefaultMilkProduct(Verse.ThingDef,Verse.ThingDef)">
+            <summary>供 VRE/虫女等启动时写入 defaultMilkProducts（仅当尚未有条目时）。</summary>
+        </member>
         <member name="M:MilkCum.Core.EqualMilkingSettings.GetRaceDrugDeltaSMultiplier(Verse.Pawn)">
             <summary>当前催乳素耐受严重度 t ∈ [0,1]；完全由游戏内 Hediff/Comp 决定。</summary>
             <summary>3.3 动物差异化：种族对催乳药物进水倍率，未配置则 1。</summary>
@@ -153,6 +168,9 @@
             对物品/Def 请求调用默认 StatWorker.ShouldShowFor(req) 导致 NRE / 列表错位（见 ADR-004、报错修复记录）。
             用于 DrugDurationMultiplier 等仅需在小人信息卡显示的统计。
             </summary>
+        </member>
+        <member name="T:MilkCum.Milk.Alerts.Alert_NearMilkOverflow">
+            <summary>殖民者/囚犯等泌乳池接近撑大或已胀满时提示，避免突然溢出污物。</summary>
         </member>
         <member name="T:MilkCum.Milk.Comps.CompCumBucketLink">
             <summary>
@@ -308,6 +326,9 @@
         </member>
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.AllowedToBeAutoFedBy(Verse.Pawn)">
             <summary>是否允许被该泌乳者自动喂食。仅看 canBeFed 开关；不再使用「谁可以喂我」列表。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Comps.CompShowProducer.milkQuality">
+            <summary>挤出时奶质量 0~1；&lt;0 表示未启用/未记录。</summary>
         </member>
         <member name="M:MilkCum.Milk.Comps.CompShowProducer.CompInspectStringExtra">
             <summary>物品悬浮/检查面板：显示产主与允许使用名单（只读现有 Comp 数据），减少重复点进设置。</summary>
@@ -526,6 +547,12 @@
         <member name="T:MilkCum.Milk.HarmonyPatches.Patch_PostIngested_PartnerAteMyProduct">
             <summary>7.5：食用者吃完带产主的奶/精液制品后，若食用者是产主的伴侣，给产主轻微正面记忆。</summary>
         </member>
+        <member name="T:MilkCum.Milk.HarmonyPatches.MilkQualityIngestPatch">
+            <summary>食用低质奶给轻微负面记忆（需 EM_PoorMilkIngested）。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.HarmonyPatches.MilkQualityMarketPatch">
+            <summary>启用奶质量时，带 CompShowProducer.milkQuality 的产物市价 × (0.5+0.5×q)。</summary>
+        </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.PackageIdAliasPatch">
             <summary>
             本模已合并 Cumpilation / 继承 Equal Milking：让 ModsConfig.IsActive 对旧 packageId 返回 true，
@@ -630,13 +657,41 @@
             <summary>1 池单位对应的可食营养（= milkDef.CachedNutrition，≤0 时回退 0.05）。</summary>
         </member>
         <member name="T:MilkCum.Milk.Helpers.DubsBadHygieneIntegration">
-            <summary>可选联动：Dubs Bad Hygiene。当 DBH 已加载时，乳腺炎/堵塞的「卫生」触发可基于 DBH 的 Hygiene 需求；否则使用房间清洁度。</summary>
+            <summary>
+            可选联动：Dubs Bad Hygiene。乳腺炎/炎症的「卫生」可读 DBH Hygiene Need，否则用房间清洁度。
+            见 记忆库/domain/兼容矩阵。
+            </summary>
+        </member>
+        <member name="F:MilkCum.Milk.Helpers.DubsBadHygieneIntegration.HygieneDataSource.RoomCleanliness">
+            <summary>未装 DBH，或玩家关掉联动。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Helpers.DubsBadHygieneIntegration.HygieneDataSource.DbhNeed">
+            <summary>使用 DBH Hygiene 条。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Helpers.DubsBadHygieneIntegration.HygieneDataSource.RoomFallbackFromDbh">
+            <summary>勾选了 DBH 联动，但 NeedDef/小人 Need 不可用，已回退房间。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.DubsBadHygieneIntegration.IsDubsBadHygieneModPresent">
+            <summary>是否检测到 DBH 模组（全版或 Lite）。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.DubsBadHygieneIntegration.IsDubsBadHygieneActive">
-            <summary>Dubs Bad Hygiene 是否已加载（存在 Hygiene NeedDef 或检测到 DBH 模组）。</summary>
+            <summary>DBH 是否已加载（模组在列表或已解析到 Hygiene NeedDef）。用于是否显示设置项。</summary>
+        </member>
+        <member name="P:MilkCum.Milk.Helpers.DubsBadHygieneIntegration.HasHygieneNeedDef">
+            <summary>是否真正能用 Hygiene Need（设置可诚实标「DBH 条」）。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.DubsBadHygieneIntegration.GetConfiguredDataSource">
+            <summary>当前设置下实际采用的卫生数据源（不依赖具体 pawn）。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.DubsBadHygieneIntegration.GetDataSourceStatusLabel">
+            <summary>设置页短文案：当前生效数据源。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.DubsBadHygieneIntegration.GetHygieneRiskFactorForMastitis(Verse.Pawn)">
-            <summary>卫生风险系数 0~1（1=最易诱发乳腺炎）。当启用 DBH 联动时用 Hygiene 需求等级（低=高风险）；否则用当前房间清洁度（脏=高风险）。</summary>
+            <summary>
+            卫生风险 0~1（1=最易诱发乳腺炎）。
+            DBH 路径：1 − Hygiene%；Need 取不到则回退房间清洁度（不再填 0.5）。
+            房间路径：仅清洁度 &lt; 0 时取 −Cleanliness。
+            </summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.HasDrugInducedLactation(Verse.Pawn)">
             <summary>是否有药物诱发的泌乳（催乳素耐受或成瘾），用于显示/添加「药物泌乳负担」等。</summary>
@@ -693,7 +748,10 @@
             <summary>指定侧（sideKey，如 poolKey_L）的状态系数，用于流速与 UI 按「该乳房该侧」显示。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetMilkFlowMultiplierFromGenes(Verse.Pawn)">
-            <summary>RJW-Genes 兼容：基因对泌乳流速的倍率。无基因或未安装 rjw-genes 时返回 1f；如 rjw_genes_big_breasts / rjw_genes_extra_breasts 等可略微提高流速。</summary>
+            <summary>RJW-Genes 兼容：基因对泌乳流速的倍率。无基因或未安装 rjw-genes 时返回 1f；钳制 0.5～1.5 防叠乘爆炸。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetBreastCapacityMultiplierFromGenes(Verse.Pawn)">
+            <summary>RJW-Genes 对乳房容量的倍率（与流速分离）；钳制 0.75～1.4。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetMilkFlowMultiplierFromRJW_Left(Verse.Pawn)">
             <summary>左乳流速倍率：与容量一致，每个 hediff 表示一对，所有 hediff 的 fluidMultiplier 之和计入左。无乳房 hediff 时 0。</summary>
@@ -740,6 +798,42 @@
         <member name="M:MilkCum.Milk.Helpers.FoodEnergyHelper.GetFillCycleNutritionEstimate(Verse.Pawn)">
             <summary>挤空再灌满一整池的约计营养（= maxFullness × PerPoolUnit × basis），与瞬时流速无关。</summary>
         </member>
+        <member name="T:MilkCum.Milk.Helpers.IdeoIntegration">
+            <summary>Ideology 软读 precept（无硬依赖 Issue 流程之外的 API）。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.IdeoIntegration.NotifyMilked(Verse.Pawn,Verse.Pawn,System.Boolean)">
+            <summary>挤奶完成：神圣戒律下无许可→罪；牧场戒律无特殊负向。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.IdeoIntegration.NotifyConsensualNursing(Verse.Pawn)">
+            <summary>允许名单内吸奶/哺乳完成：神圣戒律给祝福记忆。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.Helpers.MenstruationIntegration">
+            <summary>RJW Menstruation 软读 curStage，微调流速（不改双池结构）。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.MenstruationIntegration.GetFlowMultiplier(Verse.Pawn)">
+            <summary>流速倍率：卵泡/排卵略升，出血略降，孕期升。无模组或关闭时 1。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.Helpers.PrivacyPleaseIntegration">
+            <summary>Privacy Please 软联动：挤奶/哺乳进行中按半径触发 PrivacyCheckForPawn。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.PrivacyPleaseIntegration.CheckMilkingPrivacy(Verse.Pawn,System.Single)">
+            <summary>挤奶进行中周期性调用；无 Privacy Please 时 no-op。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.Helpers.QuirksIntegration">
+            <summary>RJW Quirks：恋乳相关 quirk 时心情倍率只读（挤奶/吸奶 Thought 强度）。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.QuirksIntegration.MoodFactor(Verse.Pawn,System.Boolean)">
+            <summary>心情效果倍率：有恋乳 quirk 时轻微放大正面、缩小负面挤奶相关（调用方可选用）。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.Helpers.RaceMilkDefaultsBootstrap">
+            <summary>VRE 等为 Xenotype（仍是 Human）：按 xenotype 映射专用奶；独立种族则写入 defaultMilkProducts。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.RaceMilkDefaultsBootstrap.TryGetXenotypeMilk(Verse.Pawn)">
+            <summary>在 GetMilkProductDef 基因奶之后、种族表之前调用。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.Helpers.SexperienceIntegration">
+            <summary>Sexperience：挤奶/允许吸奶完成时给 Sex 技能少量 XP。</summary>
+        </member>
         <member name="F:MilkCum.Milk.Jobs.JobDriver_EquallyMilk.workTotal">
             <summary>按容量量化：本次挤奶所需工作量，由 MilkAmount 与池满度计算。</summary>
         </member>
@@ -757,6 +851,9 @@
         </member>
         <member name="T:MilkCum.Milk.Thoughts.ThoughtWorker_LongTimeNotMilked">
             <summary>10.8-6：人类泌乳且奶量较多但超过 2 游戏日未被挤奶时显示不适心情。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.Thoughts.ThoughtWorker_MilkingTaboo">
+            <summary>Ideology：持有 EM_Milking_Taboo 且正在泌乳时轻微负心情。</summary>
         </member>
         <member name="T:MilkCum.Milk.Thoughts.ThoughtWorker_MilkPoolFull">
             <summary>10.8-6：满池时（人类）显示轻微不适心情。</summary>
@@ -888,7 +985,13 @@
             <summary>哺乳后性行为额外满足 Need_Sex；泌乳期怀孕概率乘数；性互动中泌乳状态（Thought）。3.2：性行为后可选增加少量泌乳池进水。</summary>
         </member>
         <member name="M:MilkCum.RJW.RJWSexAndFertility.ApplyPostSexLactationBoost(Verse.Pawn)">
-            <summary>3.2：性行为后为泌乳者增加少量池进水（若设置开启）。</summary>
+            <summary>3.2：性行为后为泌乳者增加少量池进水（若设置开启）。会抬 L，默认关。</summary>
+        </member>
+        <member name="M:MilkCum.RJW.RJWSexAndFertility.ApplyPostSexLetdownBoost(Verse.Pawn)">
+            <summary>性行为后仅抬各乳侧喷乳反射 R（不改 L）；需 rjwSexBoostLetdown + enableLetdownReflex。</summary>
+        </member>
+        <member name="T:MilkCum.PipeSystem.Alert_MilkingPipeDisconnected">
+            <summary>有挤奶台但未接到牛奶管网储存时提示（动物奶进管道；人奶仍落格）。</summary>
         </member>
         <member name="M:MilkCum.PipeSystem.ApplyPatches.Building_Milking_PlaceMilkThing_Patch.Prefix(MilkCum.Core.Building_Milking,Verse.Thing@)">
             <summary>人奶（带 producer 且为人类）不进入管道/大桶，直接放置；动物奶才进入管道。</summary>
@@ -1357,6 +1460,14 @@
         <member name="T:Cumpilation.Leaking.Settings">
             <summary>数据已统一到 EqualMilkingSettings；此类仅作代理，供 Cumpilation 代码读取。</summary>
         </member>
+        <member name="T:Cumpilation.Leaking.LeakCum_PrivacyUtil">
+            <summary>
+            泄精/放气隐私：半径内是否有人能看见。1.2.7 起尊重 <see cref="T:Cumpilation.Reactions.DefModExtension_BlocksLineOfSight"/>（如 DBH 隔间门）。
+            </summary>
+        </member>
+        <member name="M:Cumpilation.Leaking.LeakCum_PrivacyUtil.CumpilationLineOfSight(Verse.IntVec3,Verse.IntVec3,Verse.Map)">
+            <summary>原版视线通畅，且路径上无带 BlocksLineOfSight 扩展的物体。</summary>
+        </member>
         <member name="M:Cumpilation.Oscillation.OscillationHelper.GetOrCreateBlueBallsHediff(Verse.Pawn)">
             <summary>
             Gets (or creates) a BlueBall Hediff for the pawn, 
@@ -1365,6 +1476,18 @@
             </summary>
             <param name="pawn"></param>
             <returns>A Blueball Hediff with Severity 0 of the pawn.</returns>
+        </member>
+        <member name="M:Cumpilation.Oscillation.Patch_OnOrgasm_SpawnHediffs_And_ChangeSeverityOfHediffs.TryBoostLetdownOnOrgasm(Verse.Pawn)">
+            <summary>Oscillation×喷乳反射：高潮时对各乳侧 AddLetdownReflexStimulus；见设置文案「写实卫星」。</summary>
+        </member>
+        <member name="T:Cumpilation.Reactions.DefModExtension_BlocksLineOfSight">
+            <summary>
+            挂在 ThingDef 上：泄精隐私视线检测时视为挡视线（上游 Cumpilation 1.2.7）。
+            XML：&lt;li Class="Cumpilation.Reactions.DefModExtension_BlocksLineOfSight" /&gt;
+            </summary>
+        </member>
+        <member name="T:Cumpilation.Reactions.SightBlockerCache">
+            <summary>启动时缓存带 <see cref="T:Cumpilation.Reactions.DefModExtension_BlocksLineOfSight"/> 的 ThingDef。</summary>
         </member>
         <member name="T:Cumpilation.Reactions.ThoughtDefExtension_StageFromConsumption">
             <summary>

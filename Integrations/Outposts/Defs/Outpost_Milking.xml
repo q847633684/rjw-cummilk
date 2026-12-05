@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 牧场前哨：用框架自带 ChooseResult，无需自定义 C# 类 -->
+	<WorldObjectDef ParentName="OutpostBase">
+		<defName>EM_Outpost_Milking</defName>
+		<label>milking outpost</label>
+		<description>A temporary camp that specializes in milking. Colonists with Animals skill improve yield. Delivers milk or human milk to the colony outskirts.</description>
+		<worldObjectClass>Outposts.Outpost_ChooseResult</worldObjectClass>
+		<expandingIconTexture>WorldObjects/OutpostFarming</expandingIconTexture>
+		<modExtensions>
+			<li Class="Outposts.OutpostExtension_Choose">
+				<RequiredSkills>
+					<Animals>8</Animals>
+				</RequiredSkills>
+				<ProvidedFood>MealSimple</ProvidedFood>
+				<TicksPerProduction>1800000</TicksPerProduction>
+				<ChooseLabel>Choose milk type</ChooseLabel>
+				<ChooseDesc>Choose whether this outpost delivers animal milk or human milk.</ChooseDesc>
+				<ResultOptions>
+					<li>
+						<Thing>Milk</Thing>
+						<AmountsPerSkills>
+							<Animals>4</Animals>
+						</AmountsPerSkills>
+					</li>
+					<li>
+						<Thing>EM_HumanMilk</Thing>
+						<AmountsPerSkills>
+							<Animals>3</Animals>
+							<Medicine>1</Medicine>
+						</AmountsPerSkills>
+					</li>
+				</ResultOptions>
+			</li>
+		</modExtensions>
+	</WorldObjectDef>
+</Defs>

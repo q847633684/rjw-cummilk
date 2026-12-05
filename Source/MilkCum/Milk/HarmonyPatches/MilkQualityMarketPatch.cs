@@ -1,0 +1,36 @@
+using System.Reflection;
+using HarmonyLib;
+using MilkCum.Core;
+using MilkCum.Milk.Comps;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace MilkCum.Milk.HarmonyPatches;
+
+/// <summary>启用奶质量时，带 CompShowProducer.milkQuality 的产物市价 × (0.5+0.5×q)。</summary>
+[HarmonyPatch]
+public static class MilkQualityMarketPatch
+{
+	static MethodBase TargetMethod()
+	{
+		var four = AccessTools.Method(typeof(StatExtension), nameof(StatExtension.GetStatValue),
+			new[] { typeof(Thing), typeof(StatDef), typeof(bool), typeof(int) });
+		if (four != null) return four;
+		return AccessTools.Method(typeof(StatExtension), nameof(StatExtension.GetStatValue),
+			new[] { typeof(Thing), typeof(StatDef), typeof(bool) });
+	}
+
+	[HarmonyPostfix]
+	public static void Postfix(Thing thing, StatDef stat, ref float __result)
+	{
+		if (stat != StatDefOf.MarketValue)
+			return;
+		if (!EqualMilkingSettings.enableMilkQuality || thing == null)
+			return;
+		var show = thing.TryGetComp<CompShowProducer>();
+		if (show == null || show.milkQuality < 0f)
+			return;
+		__result *= 0.5f + 0.5f * Mathf.Clamp01(show.milkQuality);
+	}
+}

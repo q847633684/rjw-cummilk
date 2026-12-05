@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-
-    <!-- PatchOperations go here -->
+    <!--
+      Cumpilation × DBH：
+      1) 马桶/淋浴基类加 Comp_DeflateClean（泄精目标）
+      2) 隔间门 ToiletStallDoor 加 DefModExtension_BlocksLineOfSight（泄精隐私视线，上游 1.2.7）
+      具体马桶/淋浴继承下列抽象基类；浴缸/温泉若不继承 ShowerBase 则不覆盖。
+    -->
 
     <Operation Class="PatchOperationConditional"
         MayRequireAnyOf="Dubwise.DubsBadHygiene,Dubwise.DubsBadHygiene.Lite">
@@ -22,6 +26,26 @@
         </match>
     </Operation>
 
+    <!-- 隔间门挡泄精隐私视线（Cumpilation 1.2.7 / Ryufais） -->
+    <Operation Class="PatchOperationConditional"
+        MayRequireAnyOf="Dubwise.DubsBadHygiene,Dubwise.DubsBadHygiene.Lite">
+        <xpath>Defs/ThingDef[defName="ToiletStallDoor"]/modExtensions</xpath>
+        <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="ToiletStallDoor"]</xpath>
+            <value>
+                <modExtensions>
+                    <li Class="Cumpilation.Reactions.DefModExtension_BlocksLineOfSight" />
+                </modExtensions>
+            </value>
+        </nomatch>
+        <match Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="ToiletStallDoor"]/modExtensions</xpath>
+            <value>
+                <li Class="Cumpilation.Reactions.DefModExtension_BlocksLineOfSight" />
+            </value>
+        </match>
+    </Operation>
+
     <Operation Class="PatchOperationConditional"
         MayRequireAnyOf="Dubwise.DubsBadHygiene,Dubwise.DubsBadHygiene.Lite">
         <xpath>Defs/ThingDef[@Name="DubsDirtyShowerBase"]/comps</xpath>
@@ -36,8 +60,7 @@
         <match Class="PatchOperationAdd">
             <xpath>Defs/ThingDef[@Name="DubsDirtyShowerBase"]/comps</xpath>
             <value>
-                <li Class="Cumpilation.Leaking.CompProperties_DeflateClean">
-                </li>
+                <li Class="Cumpilation.Leaking.CompProperties_DeflateClean" />
             </value>
         </match>
     </Operation>

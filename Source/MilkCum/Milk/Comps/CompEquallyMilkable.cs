@@ -341,6 +341,7 @@ public class CompEquallyMilkable : CompMilkable
         // Conditions 仅按侧乘算（GetConditionsForSide），勿再乘全局 GetMilkFlowMultiplierFromConditions，否则乳腺炎惩罚会平方且拖累健康侧
         float basePerDay = drive * hungerFactor
             * Pawn.GetMilkFlowMultiplierFromGenes()
+            * MenstruationIntegration.GetFlowMultiplier(Pawn)
             * EqualMilkingSettings.defaultFlowMultiplierForHumanlike;
         var entries = Pawn.GetBreastPoolEntries();
         // Active 已保证有乳池才进入，此处不再判空
@@ -623,17 +624,31 @@ public class CompEquallyMilkable : CompMilkable
         else if (num > 0)
         {
             pawn.LactatingHediffWithComps()?.OnGathered();
+            bool allowed = doer == pawn || ExtensionHelper.IsAllowedSuckler(pawn, doer) || (allowedConsumers != null && allowedConsumers.Contains(doer));
+            IdeoIntegration.NotifyMilked(pawn, doer, allowed);
+            SexperienceIntegration.LearnFromMilking(doer, QuirksIntegration.HasLactationQuirk(doer) ? 55f : 40f);
             while (num > 0)
             {
                 int stack = Mathf.Clamp(num, 1, ResourceDef.stackLimit);
                 num -= stack;
                 Thing thing = ThingMaker.MakeThing(ResourceDef);
-                if (thing.TryGetComp<CompShowProducer>() is CompShowProducer compShowProducer && pawn.RaceProps.Humanlike)
+                float milkQ = -1f;
+                if (EqualMilkingSettings.enableMilkQuality)
                 {
-                    if (EqualMilkingSettings.HasRaceTag(thing))
-                        compShowProducer.producerKind = pawn.kindDef;
-                    if (EqualMilkingSettings.HasPawnTag(thing))
-                        compShowProducer.producer = pawn;
+                    var lact = pawn.LactatingHediffWithComps()?.TryGetComp<HediffComp_EqualMilkingLactating>();
+                    milkQ = lact?.GetMilkQuality() ?? 1f;
+                }
+                if (thing.TryGetComp<CompShowProducer>() is CompShowProducer compShowProducer)
+                {
+                    if (pawn.RaceProps.Humanlike)
+                    {
+                        if (EqualMilkingSettings.HasRaceTag(thing))
+                            compShowProducer.producerKind = pawn.kindDef;
+                        if (EqualMilkingSettings.HasPawnTag(thing))
+                            compShowProducer.producer = pawn;
+                    }
+                    if (milkQ >= 0f)
+                        compShowProducer.milkQuality = milkQ;
                 }
                 thing.stackCount = stack;
                 if (milkingSpot != null)
@@ -674,10 +689,12 @@ public class CompEquallyMilkable : CompMilkable
     /// <summary>规格：乳腺炎/堵塞可由长时间满池、卫生、受伤等触发。每 2000 tick 判定一次；参数由 EqualMilkingSettings 可调；营养好则 MTB 延长（风险降低）。</summary>
     private void TryTriggerMastitis()
     {
-        if (EMDefOf.EM_Mastitis == null || Pawn == null || !Pawn.RaceProps.Humanlike || !Pawn.IsLactating()) return;
+        if (EMDefOf.EM_Mastitis == null || Pawn == null || !Pawn.IsLactating()) return;
         if (!EqualMilkingSettings.allowMastitis) return;
+        if (!Pawn.RaceProps.Humanlike && !EqualMilkingSettings.allowAnimalMastitis) return;
         bool longFull = ticksFullPool >= 60000;
         float hygieneRisk = DubsBadHygieneIntegration.GetHygieneRiskFactorForMastitis(Pawn);
+        // MTB 路径门槛：仅简单乳腺炎触发用 ≥0.4；四层炎症 I 用连续 hygieneRisk，无此门槛
         bool badHygiene = hygieneRisk >= 0.4f;
         bool torsoInjury = HasTorsoOrBreastInjury(Pawn);
         if (!longFull && !badHygiene && !torsoInjury) return;

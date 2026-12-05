@@ -87,6 +87,8 @@ public class JobDriver_EquallyMilk : JobDriver_Milk
         {
             Pawn actor = wait.actor;
             actor.skills?.Learn(SkillDefOf.Animals, 0.13f);
+            if (Target != null && Target.IsHashIntervalTick(60))
+                PrivacyPleaseIntegration.CheckMilkingPrivacy(Target);
             gatherProgress += actor.GetStatValue(StatDefOf.AnimalGatherSpeed) + (MilkBuilding?.SpeedOffset() ?? 0f);
             if (!(gatherProgress >= workTotal))
             {

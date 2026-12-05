@@ -122,6 +122,8 @@ public static class ChildcareHelper
                     baby.needs?.mood?.thoughts.memories.TryGainMemory(EMDefOf.EM_NursedBy, pawn, null);
                 if (EMDefOf.EM_NursedSomeone != null)
                     pawn.needs?.mood?.thoughts.memories.TryGainMemory(EMDefOf.EM_NursedSomeone, baby, null);
+                IdeoIntegration.NotifyConsensualNursing(pawn);
+                SexperienceIntegration.LearnFromMilking(pawn, 25f);
                 ThingDef milkDef = pawn.MilkDef();
                 if (milkDef.ingestible.outcomeDoers != null)
                 {

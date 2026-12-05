@@ -11,6 +11,9 @@
 		<li IfModActive="DRILLEDHEAD.MILKEXPANDED">Integrations/VME_HarmonyPatch</li>
 		<li IfModActive="rim.job.world">Integrations/RJW</li>
 		<li IfModActive="oskarpotocki.vanillafactionsexpanded.core">Integrations/PipeSystem</li>
+		<li IfModActive="vanillaexpanded.achievements">Integrations/Achievements</li>
+		<li IfModActive="vanillaexpanded.outposts">Integrations/Outposts</li>
+		<li IfModActive="vanillaracesexpanded.phytokin,vanillaracesexpanded.fungoid,vanillaracesexpanded.pigskin,pupa.insectgirls">Integrations/VRE</li>
 	</v1.6>
 	<v1.7>
 		<li>/</li>
@@ -22,5 +25,8 @@
 		<li IfModActive="DRILLEDHEAD.MILKEXPANDED">Integrations/VME_HarmonyPatch</li>
 		<li IfModActive="rim.job.world">Integrations/RJW</li>
 		<li IfModActive="oskarpotocki.vanillafactionsexpanded.core">Integrations/PipeSystem</li>
+		<li IfModActive="vanillaexpanded.achievements">Integrations/Achievements</li>
+		<li IfModActive="vanillaexpanded.outposts">Integrations/Outposts</li>
+		<li IfModActive="vanillaracesexpanded.phytokin,vanillaracesexpanded.fungoid,vanillaracesexpanded.pigskin,pupa.insectgirls">Integrations/VRE</li>
 	</v1.7>
 </loadFolders>

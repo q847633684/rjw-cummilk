@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- Adaptive Storage / 冰箱库存：按人奶产物过滤 -->
+	<SpecialThingFilterDef>
+		<defName>EM_AllowHumanMilkProducts</defName>
+		<label>allow human milk products</label>
+		<description>Allow human milk and products made from it (yogurt, cheese, etc.).</description>
+		<parentCategory>Foods</parentCategory>
+		<allowedByDefault>true</allowedByDefault>
+		<saveKey>allowHumanMilkProducts</saveKey>
+		<workerClass>MilkCum.Milk.Filters.SpecialThingFilterWorker_HumanMilk</workerClass>
+	</SpecialThingFilterDef>
+	<SpecialThingFilterDef>
+		<defName>EM_AllowWithoutHumanMilkProducts</defName>
+		<label>allow food without human milk products</label>
+		<description>Allow food that is not human milk or derived from it.</description>
+		<parentCategory>Foods</parentCategory>
+		<allowedByDefault>true</allowedByDefault>
+		<saveKey>allowWithoutHumanMilkProducts</saveKey>
+		<workerClass>MilkCum.Milk.Filters.SpecialThingFilterWorker_NoHumanMilk</workerClass>
+	</SpecialThingFilterDef>
+</Defs>

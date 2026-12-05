@@ -6,6 +6,9 @@
 
 ## 2026-12
 
+- **跨模组联动批**：厨酿酸奶/mash、tradeTags、Achievements、Outposts 挤奶前哨、VRE 异种产物、Ideology 挤奶戒律、Privacy/Menstruation/Sexperience/Quirks/温泉软桥、人奶 SpecialThingFilter。见 domain/兼容矩阵。
+- **玩法批（全都开始）**：奶质量写入产物/市价/食用心情；濒临溢出 Alert；催乳素说明对齐双池；悬停产主名单摘要；第三预设「牧场」；性爱→只抬 R；Oscillation 卫星文案+高潮抬 R；动物乳腺炎开关；挤奶台未接通管道 Alert。见 domain/快速参考。
+- **Cumpilation 1.2.7 移植**：`DefModExtension_BlocksLineOfSight` + `SightBlockerCache`；泄精隐私视线尊重该扩展；DBH `ToiletStallDoor` 补丁挡视线。见 domain/兼容矩阵。
 - **进水三修**：容量→流速改为开方弱同比（防大乳日耗粮暴涨）；喷乳加成模式衰减回 1×；压力文档对齐 Pc=0.85/k=6/f_min=0.02。
 - **可挤判定**：`ActiveAndFull` 按容量/残量，不再绝对 ≥1（小乳可挤、大乳残量可挤完）。
 - **营养对齐**：`MilkNutrition.PerPoolUnit`；1 池=1 件=CachedNutrition（默认 0.05）；吸奶 1:1；UI 预计件数不乘 MilkAmount。更新灌满双乳能量消耗模拟、代码常量、逻辑图能耗节、待办清单。

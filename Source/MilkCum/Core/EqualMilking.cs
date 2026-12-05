@@ -94,5 +94,6 @@ public static class EqualMilking
             humanMilkCheese.label = Lang.Join(Lang.Human, Lang.Milk, cheese.label);
             humanMilkCheese.description = cheese.description;
         }
+        RaceMilkDefaultsBootstrap.Apply();
     }
 }

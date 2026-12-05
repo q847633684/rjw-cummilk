@@ -14,7 +14,7 @@ public static class RJWSexAndFertility
 {
     private const float SexSatisfactionBonusAfterNursing = 0.06f;
 
-    /// <summary>3.2：性行为后为泌乳者增加少量池进水（若设置开启）。</summary>
+    /// <summary>3.2：性行为后为泌乳者增加少量池进水（若设置开启）。会抬 L，默认关。</summary>
     public static void ApplyPostSexLactationBoost(Pawn pawn)
     {
         if (pawn?.health?.hediffSet == null || !EqualMilkingSettings.rjwSexAddsLactationBoost
@@ -30,6 +30,20 @@ public static class RJWSexAndFertility
                 break;
             }
         }
+    }
+
+    /// <summary>性行为后仅抬各乳侧喷乳反射 R（不改 L）；需 rjwSexBoostLetdown + enableLetdownReflex。</summary>
+    public static void ApplyPostSexLetdownBoost(Pawn pawn)
+    {
+        if (pawn?.health?.hediffSet == null || !EqualMilkingSettings.rjwSexBoostLetdown
+            || !EqualMilkingSettings.enableLetdownReflex) return;
+        var hediff = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating) as HediffWithComps;
+        var comp = hediff?.TryGetComp<HediffComp_EqualMilkingLactating>();
+        if (comp == null) return;
+        var entries = pawn.GetBreastPoolEntries();
+        if (entries == null) return;
+        foreach (var e in entries)
+            comp.AddLetdownReflexStimulus(e.Key);
     }
 
     public static void GiveSexSatisfactionAfterNursing(Pawn pawn)
@@ -59,6 +73,8 @@ public static class JobDriver_Sex_End_Patch
         if (partner != null) RJWSexAndFertility.GiveSexSatisfactionAfterNursing(partner);
         RJWSexAndFertility.ApplyPostSexLactationBoost(initiator);
         if (partner != null) RJWSexAndFertility.ApplyPostSexLactationBoost(partner);
+        RJWSexAndFertility.ApplyPostSexLetdownBoost(initiator);
+        if (partner != null) RJWSexAndFertility.ApplyPostSexLetdownBoost(partner);
         if (EqualMilkingSettings.rjwLactatingInSexDescriptionEnabled && EMDefOf.EM_HadSexWhileLactating != null)
         {
             if (initiator?.needs?.mood?.thoughts?.memories != null && initiator.IsInLactatingState())

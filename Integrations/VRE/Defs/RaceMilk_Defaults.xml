@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  VRE / 虫女：默认产物提示用 ThingDef 注释层。
+  实际开关仍由 EqualMilkingSettings.namesToProducts 运行时表控制；
+  本文件提供可选专用产物，并在启动时由 RaceMilkDefaultsBootstrap 写入默认表。
+-->
+<Defs>
+	<ThingDef ParentName="OrganicProductBase" MayRequire="vanillaracesexpanded.phytokin">
+		<defName>EM_PhytokinSapMilk</defName>
+		<label>phytokin sap-milk</label>
+		<description>A sweet, plant-scented milk-like sap gathered from phytokin.</description>
+		<graphicData>
+			<graphicClass>Graphic_StackCount</graphicClass>
+			<texPath>Things/Item/Ingestible/HumanMilk</texPath>
+			<color>(0.55, 0.85, 0.45, 1)</color>
+		</graphicData>
+		<statBases>
+			<MarketValue>2.1</MarketValue>
+			<Mass>0.045</Mass>
+			<Nutrition>0.05</Nutrition>
+			<FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
+		</statBases>
+		<tradeTags>
+			<li>EM_DairyProduct</li>
+			<li>ExoticMisc</li>
+		</tradeTags>
+		<ingestible>
+			<preferability>RawTasty</preferability>
+			<foodType>AnimalProduct, Fluid</foodType>
+		</ingestible>
+		<thingCategories>
+			<li>AnimalProductRaw</li>
+		</thingCategories>
+		<comps>
+			<li Class="CompProperties_Rottable">
+				<daysToRotStart>10</daysToRotStart>
+				<rotDestroys>true</rotDestroys>
+			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+		</comps>
+	</ThingDef>
+
+	<ThingDef ParentName="OrganicProductBase" MayRequire="vanillaracesexpanded.fungoid">
+		<defName>EM_FungoidSporeMilk</defName>
+		<label>fungoid spore-milk</label>
+		<description>A earthy, faintly glowing fluid from fungoid lactation.</description>
+		<graphicData>
+			<graphicClass>Graphic_StackCount</graphicClass>
+			<texPath>Things/Item/Ingestible/HumanMilk</texPath>
+			<color>(0.7, 0.55, 0.9, 1)</color>
+		</graphicData>
+		<statBases>
+			<MarketValue>2.3</MarketValue>
+			<Mass>0.045</Mass>
+			<Nutrition>0.05</Nutrition>
+			<FoodPoisonChanceFixedHuman>0.02</FoodPoisonChanceFixedHuman>
+		</statBases>
+		<tradeTags>
+			<li>EM_DairyProduct</li>
+			<li>ExoticMisc</li>
+		</tradeTags>
+		<ingestible>
+			<preferability>RawTasty</preferability>
+			<foodType>AnimalProduct, Fluid</foodType>
+		</ingestible>
+		<thingCategories>
+			<li>AnimalProductRaw</li>
+		</thingCategories>
+		<comps>
+			<li Class="CompProperties_Rottable">
+				<daysToRotStart>8</daysToRotStart>
+				<rotDestroys>true</rotDestroys>
+			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+		</comps>
+	</ThingDef>
+</Defs>

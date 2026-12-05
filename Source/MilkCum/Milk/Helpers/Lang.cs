@@ -32,7 +32,8 @@ public static class Lang
         {
             EMDefOf.EM_Prolactin.ingestible.ingestCommandString = Lang.Inject;
             EMDefOf.EM_Prolactin.ingestible.ingestReportString = Lang.Injecting;
-            EMDefOf.EM_Prolactin.SetDefaultDesc(Lang.Join(Lang.Add, Lang.Lactating));
+            // 对齐双池：抬 L（经 E_tol）→ 进水/流速，非「永久泌乳开关」
+            EMDefOf.EM_Prolactin.SetDefaultDesc("EM.ProlactinPoolDesc".Translate());
         }
         if (EMDefOf.EM_ActiveSuckle != null)
             EMDefOf.EM_ActiveSuckle.reportString = JobDefOf.BabySuckle.reportString;

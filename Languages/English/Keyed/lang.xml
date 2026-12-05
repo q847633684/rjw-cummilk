@@ -1,4 +1,4 @@
-<LanguageData>
+﻿<LanguageData>
     <Equal_Milking>MilkCum</Equal_Milking>
     <EM.ModName>MilkCum</EM.ModName>
     <EM.ColCreature>Creature</EM.ColCreature>
@@ -33,7 +33,7 @@
     <EM.SubTab.DBH>DBH</EM.SubTab.DBH>
     <EM.SubTab.ToleranceOverflow>Tolerance &amp; overflow</EM.SubTab.ToleranceOverflow>
     <EM.SubTab.LoadFromDef>Load from Def</EM.SubTab.LoadFromDef>
-    <EM.SectionDesc_Mastitis>Mastitis/clog: master switch enables the mechanic; sliders set base MTB, over-fullness and hygiene risk multipliers, and humanlike/animal multipliers. Does not choose hygiene data source (that is set on the DBH sub-tab).</EM.SectionDesc_Mastitis>
+    <EM.SectionDesc_Mastitis>Mastitis/clog: master switch enables the mechanic; sliders set base MTB, over-fullness and hygiene risk multipliers, and humanlike/animal multipliers. Hygiene data source (DBH bar / room) is chosen in the DBH block below on this page.</EM.SectionDesc_Mastitis>
     <EM.SectionDesc_DBH>When Dubs Bad Hygiene is installed, choose whether mastitis/clog hygiene risk uses DBH's Hygiene need (pawn hygiene bar) or vanilla room cleanliness. Checked = DBH; unchecked = room cleanliness.</EM.SectionDesc_DBH>
     <EM.SectionDesc_LoadFromDef>Click to apply key defaults from the EM_Defaults Def (mastitis, tolerance, baseline milk days, etc.) to current save. Does not overwrite race whitelist/blacklist. Other mods can patch that Def to change defaults.</EM.SectionDesc_LoadFromDef>
     <EM.SectionDesc_ToleranceOverflow>Whether tolerance affects milk efficiency and the impact exponent; which filth def spawns when pool overflows; whether milking AI prefers fuller targets. Reference line shows pool model baselines.</EM.SectionDesc_ToleranceOverflow>
@@ -104,7 +104,13 @@
     <EM.RjwSexLactationBoostDeltaS>Sex lactation Δs: {0}</EM.RjwSexLactationBoostDeltaS>
     <EM.DubsBadHygieneSection>--- Dubs Bad Hygiene (mastitis hygiene trigger) ---</EM.DubsBadHygieneSection>
     <EM.UseDubsBadHygieneForMastitis>Use DBH Hygiene need for mastitis risk</EM.UseDubsBadHygieneForMastitis>
-    <EM.UseDubsBadHygieneForMastitisDesc>When enabled, low Hygiene (from Dubs Bad Hygiene) increases mastitis/clog risk. When disabled, room cleanliness is used instead.</EM.UseDubsBadHygieneForMastitisDesc>
+    <EM.UseDubsBadHygieneForMastitisDesc>When enabled, low Hygiene (from Dubs Bad Hygiene) increases mastitis/clog risk. When disabled, room cleanliness is used instead. If Hygiene NeedDef is missing, room cleanliness is used automatically.</EM.UseDubsBadHygieneForMastitisDesc>
+    <EM.DbhActiveSource>Active hygiene source: {0}</EM.DbhActiveSource>
+    <EM.DbhSource_Need>DBH Hygiene bar</EM.DbhSource_Need>
+    <EM.DbhSource_Room>Room cleanliness</EM.DbhSource_Room>
+    <EM.DbhSource_FallbackRoom>Room cleanliness (DBH NeedDef not found)</EM.DbhSource_FallbackRoom>
+    <EM.DbhNeedMissingHint>Hygiene NeedDef was not found — mastitis hygiene falls back to room cleanliness even if the checkbox is on.</EM.DbhNeedMissingHint>
+    <EM.DbhMtbHygieneThresholdHint>Note: simple mastitis MTB only counts hygiene when risk ≥ 0.4; realistic inflammation uses the continuous value.</EM.DbhMtbHygieneThresholdHint>
     <EM.MastitisAndToleranceSection>Mastitis &amp; tolerance (tunable)</EM.MastitisAndToleranceSection>
     <EM.AllowMastitis>Allow mastitis / clog risk</EM.AllowMastitis>
     <EM.AllowMastitisDesc>When disabled, mastitis will not be triggered by full pool, hygiene or injury.</EM.AllowMastitisDesc>
@@ -138,8 +144,24 @@
     <EM.PresetSimpleDesc>Recommended default. Dual-pool lactation + producer rules + Cumflation/gathering. Turns OFF four-layer realism (pressure, letdown, inflammation, hormone saturation, tissue adaptation, milk quality, dynamic tolerance) and Oscillation/extra consumption thoughts.</EM.PresetSimpleDesc>
     <EM.PresetSimpleApplied>Applied Simple preset.</EM.PresetSimpleApplied>
     <EM.PresetRealistic>Preset: Realistic</EM.PresetRealistic>
-    <EM.PresetRealisticDesc>One-click four-layer realism: pressure, letdown reflex, inflammation, hormone saturation, tissue adaptation, milk quality, and dynamic tolerance. Oscillation stays off (optional satellite).</EM.PresetRealisticDesc>
+    <EM.PresetRealisticDesc>One-click four-layer realism: pressure, letdown reflex, inflammation, hormone saturation, tissue adaptation, milk quality, and dynamic tolerance. Also enables sex→letdown (R only). Oscillation stays off (optional satellite under Cumpilation).</EM.PresetRealisticDesc>
     <EM.PresetRealisticApplied>Applied Realistic preset.</EM.PresetRealisticApplied>
+    <EM.PresetRanch>Preset: Ranch</EM.PresetRanch>
+    <EM.PresetRanchDesc>Industrial/ranch focus: four-layer off; prefer high-fullness milking; animal mastitis on. Good with milking stations and milk pipes. Oscillation stays off.</EM.PresetRanchDesc>
+    <EM.PresetRanchApplied>Applied Ranch preset.</EM.PresetRanchApplied>
+    <EM.AlertNearOverflowLabel>Near milk overflow</EM.AlertNearOverflowLabel>
+    <EM.AlertNearOverflowDesc>These colonists are near full pool or engorged — milk soon to avoid filth overflow.</EM.AlertNearOverflowDesc>
+    <EM.AlertPipeDisconnectedLabel>Milking station not piped</EM.AlertPipeDisconnectedLabel>
+    <EM.AlertPipeDisconnectedDesc>Colony animals are lactating, but these milking stations are not connected to a milk pipe storage. Animal milk can go into the pipe network when connected.</EM.AlertPipeDisconnectedDesc>
+    <EM.ProlactinPoolDesc>Raises lactation drive L (after tolerance E_tol), which fills the dual milk pools over time. Does not by itself grant permanent lactation. Stacks with tolerance/addiction as chemical.</EM.ProlactinPoolDesc>
+    <EM.TipProducerRules>Allowed sucklers: {0} · product consumers: {1} (0 consumers = owner only)</EM.TipProducerRules>
+    <EM.MilkQualityValueFactor>market ×{0}</EM.MilkQualityValueFactor>
+    <EM.MilkQualityLabelGood>quality {0}</EM.MilkQualityLabelGood>
+    <EM.MilkQualityLabelPoor>poor {0}</EM.MilkQualityLabelPoor>
+    <EM.AllowAnimalMastitis>Allow animal mastitis</EM.AllowAnimalMastitis>
+    <EM.AllowAnimalMastitisDesc>When on, lactating animals can roll mastitis (uses animal MTB multiplier). Off by default.</EM.AllowAnimalMastitisDesc>
+    <EM.RjwSexBoostLetdown>Sex boosts letdown reflex (R only)</EM.RjwSexBoostLetdown>
+    <EM.RjwSexBoostLetdownDesc>After sex, temporarily raise letdown reflex R on all breast sides. Does not change L. Requires Letdown Reflex enabled.</EM.RjwSexBoostLetdownDesc>
     <EM.DefaultsDefLabel>MilkCum defaults</EM.DefaultsDefLabel>
     <EM.MilkOverflowMote>Milk overflow</EM.MilkOverflowMote>
     <EM.FullPoolLetterTitle>Needs milking</EM.FullPoolLetterTitle>
@@ -271,4 +293,16 @@
     <EM.Milk_AllowDeflateTip>Whether this pawn may take deflate jobs (to bucket / clean / ground). Off = no auto deflate.</EM.Milk_AllowDeflateTip>
     <EM.DefaultSetting_CanBeFed>Allow auto-fed (nursing)</EM.DefaultSetting_CanBeFed>
     <EM.DefaultSetting_CanBeFedTip>When this pawn is a baby/child: allow caregivers to auto breastfeed them. Off = they won't be chosen as nursing targets.</EM.DefaultSetting_CanBeFedTip>
+    <EM.SectionDesc_OptionalBridges>Optional mod bridges</EM.SectionDesc_OptionalBridges>
+    <EM.SectionDesc_OptionalBridgesDesc>Soft links to Privacy Please, Menstruation, Sexperience, Quirks, and DBH hot springs. Safe to leave on; no-ops if those mods are absent.</EM.SectionDesc_OptionalBridgesDesc>
+    <EM.EnableMilkingPrivacyBridge>Milking privacy (Privacy Please)</EM.EnableMilkingPrivacyBridge>
+    <EM.EnableMilkingPrivacyBridgeDesc>While milking, periodically run Privacy Please witness checks on the milked pawn.</EM.EnableMilkingPrivacyBridgeDesc>
+    <EM.EnableMenstruationFlowBridge>Menstruation flow bridge</EM.EnableMenstruationFlowBridge>
+    <EM.EnableMenstruationFlowBridgeDesc>Cycle stage lightly adjusts milk flow (pregnant up, bleeding down). Requires RJW Menstruation.</EM.EnableMenstruationFlowBridgeDesc>
+    <EM.EnableSexperienceMilkingXp>Sexperience XP from milking</EM.EnableSexperienceMilkingXp>
+    <EM.EnableSexperienceMilkingXpDesc>Milking and nursing grant a little Sex skill XP when Sexperience is loaded.</EM.EnableSexperienceMilkingXpDesc>
+    <EM.EnableQuirksLactationBridge>Quirks lactation bridge</EM.EnableQuirksLactationBridge>
+    <EM.EnableQuirksLactationBridgeDesc>Breast/lactation quirks slightly raise milking Sex XP when Quirks API is found.</EM.EnableQuirksLactationBridgeDesc>
+    <EM.EnableHotSpringHygieneBonus>Hot spring hygiene bonus</EM.EnableHotSpringHygieneBonus>
+    <EM.EnableHotSpringHygieneBonusDesc>Rooms with a hot-spring building halve room-based mastitis hygiene risk.</EM.EnableHotSpringHygieneBonusDesc>
 </LanguageData>

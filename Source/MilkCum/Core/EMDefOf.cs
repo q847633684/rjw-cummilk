@@ -45,6 +45,8 @@ public static class EMDefOf
     public static HediffDef EM_BreastsEngorged;
     public static ThoughtDef EM_MilkOverflow;
     public static ThoughtDef EM_HighToleranceLowMilk;
+    public static ThoughtDef EM_PoorMilkIngested;
+    public static ThoughtDef EM_GoodMilkIngested;
     /// <summary>首次药物诱发泌乳成就类记忆。</summary>
     public static ThoughtDef EM_FirstLactationDrug;
     /// <summary>首次分娩泌乳成就类记忆。</summary>

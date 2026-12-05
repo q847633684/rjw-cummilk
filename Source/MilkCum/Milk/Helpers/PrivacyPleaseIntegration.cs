@@ -1,0 +1,47 @@
+using System;
+using System.Reflection;
+using HarmonyLib;
+using MilkCum.Core;
+using Verse;
+
+namespace MilkCum.Milk.Helpers;
+
+/// <summary>Privacy Please 软联动：挤奶/哺乳进行中按半径触发 PrivacyCheckForPawn。</summary>
+public static class PrivacyPleaseIntegration
+{
+	static bool _resolved;
+	static MethodInfo _privacyCheck;
+
+	public static bool IsActive()
+	{
+		Ensure();
+		return _privacyCheck != null;
+	}
+
+	static void Ensure()
+	{
+		if (_resolved) return;
+		_resolved = true;
+		if (ModLister.GetModWithIdentifier("abscon.privacy.please") == null
+		    && ModLister.GetModWithIdentifier("Abscon.Privacy.Please") == null)
+			return;
+		var t = AccessTools.TypeByName("Privacy_Please.PrivacyUtility");
+		_privacyCheck = AccessTools.Method(t, "PrivacyCheckForPawn", new[] { typeof(Pawn), typeof(float) });
+	}
+
+	/// <summary>挤奶进行中周期性调用；无 Privacy Please 时 no-op。</summary>
+	public static void CheckMilkingPrivacy(Pawn milkee, float radius = 8f)
+	{
+		if (!EqualMilkingSettings.enableMilkingPrivacyBridge || milkee == null) return;
+		Ensure();
+		if (_privacyCheck == null) return;
+		try
+		{
+			_privacyCheck.Invoke(null, new object[] { milkee, radius });
+		}
+		catch (Exception ex)
+		{
+			Log.WarningOnce($"[MilkCum] Privacy Please bridge failed: {ex.Message}", 0x4D494C4B);
+		}
+	}
+}

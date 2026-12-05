@@ -44,8 +44,9 @@ public class Widget_AdvancedSettings
 
 	public void DrawModsPage(Rect inRect, QuickSearchFilter filter)
 	{
-		DrawScroll(inRect, ref _scrollMods, 700f, list =>
+		DrawScroll(inRect, ref _scrollMods, 900f, list =>
 		{
+			DrawOptionalBridgesBlock(list, filter);
 			if (ModLister.GetModWithIdentifier("rim.job.world") != null)
 				DrawRjwBlock(list, filter);
 			else if (SettingsUi.MatchesKeys(filter, "EM.SectionDesc_RJW"))
@@ -112,23 +113,23 @@ public class Widget_AdvancedSettings
 
 	private static void DrawPresetsBlock(Listing_Standard list, QuickSearchFilter filter)
 	{
-		if (!SettingsUi.MatchesKeys(filter, "EM.PresetSimple", "EM.PresetRealistic", "EM.LoadDefaultsFromDef", "EM.SectionDesc_LoadFromDef"))
+		if (!SettingsUi.MatchesKeys(filter, "EM.PresetSimple", "EM.PresetRealistic", "EM.PresetRanch", "EM.LoadDefaultsFromDef", "EM.SectionDesc_LoadFromDef"))
 			return;
 		SettingsUi.SectionHeader(list, "EM.SectionPresets", "EM.PresetSimpleDesc");
 		Rect row = list.GetRect(UNIT_SIZE);
 		float third = (row.width - 12f) / 3f;
 		Rect rSimple = new(row.x, row.y, third, UNIT_SIZE);
 		Rect rRealistic = new(row.x + third + 6f, row.y, third, UNIT_SIZE);
-		Rect rLoad = new(row.x + 2f * (third + 6f), row.y, third, UNIT_SIZE);
+		Rect rRanch = new(row.x + 2f * (third + 6f), row.y, third, UNIT_SIZE);
 		if (Widgets.ButtonText(rSimple, "EM.PresetSimple".Translate()))
 			EqualMilkingSettings.ApplyPresetSimple();
 		TooltipHandler.TipRegion(rSimple, "EM.PresetSimpleDesc".Translate());
 		if (Widgets.ButtonText(rRealistic, "EM.PresetRealistic".Translate()))
 			EqualMilkingSettings.ApplyPresetRealistic();
 		TooltipHandler.TipRegion(rRealistic, "EM.PresetRealisticDesc".Translate());
-		if (Widgets.ButtonText(rLoad, "EM.LoadDefaultsFromDef".Translate()))
-			EqualMilkingSettings.ApplyDefaultsFromDef();
-		TooltipHandler.TipRegion(rLoad, "EM.LoadDefaultsFromDefDesc".Translate());
+		if (Widgets.ButtonText(rRanch, "EM.PresetRanch".Translate()))
+			EqualMilkingSettings.ApplyPresetRanch();
+		TooltipHandler.TipRegion(rRanch, "EM.PresetRanchDesc".Translate());
 		list.Gap(4f);
 	}
 
@@ -178,7 +179,7 @@ public class Widget_AdvancedSettings
 	private void DrawMastitisBlock(Listing_Standard list, QuickSearchFilter filter)
 	{
 		if (!SettingsUi.MatchesKeys(filter,
-			"EM.SectionDesc_Mastitis", "EM.MastitisAndToleranceSection", "EM.AllowMastitis",
+			"EM.SectionDesc_Mastitis", "EM.MastitisAndToleranceSection", "EM.AllowMastitis", "EM.AllowAnimalMastitis",
 			"EM.MastitisBaseMtbDays", "EM.OverFullnessRiskMultiplier", "EM.HygieneRiskMultiplier",
 			"EM.MastitisMtbDaysMultiplierHumanlike", "EM.MastitisMtbDaysMultiplierAnimal"))
 			return;
@@ -186,6 +187,7 @@ public class Widget_AdvancedSettings
 		bool allowMastitis = EqualMilkingSettings.allowMastitis;
 		SettingsUi.Checkbox(list, filter, "EM.AllowMastitis", ref allowMastitis, "EM.AllowMastitisDesc");
 		EqualMilkingSettings.allowMastitis = allowMastitis;
+		SettingsUi.Checkbox(list, filter, "EM.AllowAnimalMastitis", ref EqualMilkingSettings.allowAnimalMastitis, "EM.AllowAnimalMastitisDesc");
 		float mastitisBaseMtbDays = EqualMilkingSettings.mastitisBaseMtbDays;
 		SettingsUi.Slider(list, filter, "EM.MastitisBaseMtbDays", ref mastitisBaseMtbDays, new FloatRange(0.2f, 10f), 0.1f,
 			labelFmt: v => "EM.MastitisBaseMtbDays".Translate(v.ToString("F1")));
@@ -211,10 +213,24 @@ public class Widget_AdvancedSettings
 	private void DrawDbhBlock(Listing_Standard list, QuickSearchFilter filter)
 	{
 		if (!DubsBadHygieneIntegration.IsDubsBadHygieneActive()) return;
-		if (!SettingsUi.MatchesKeys(filter, "EM.SectionDesc_DBH", "EM.DubsBadHygieneSection", "EM.UseDubsBadHygieneForMastitis"))
+		if (!SettingsUi.MatchesKeys(filter, "EM.SectionDesc_DBH", "EM.DubsBadHygieneSection", "EM.UseDubsBadHygieneForMastitis", "EM.DbhSource_Need", "EM.DbhSource_Room", "EM.DbhSource_FallbackRoom", "EM.DbhMtbHygieneThresholdHint"))
 			return;
 		SettingsUi.SectionHeader(list, "EM.SectionDesc_DBH");
+		GUI.color = Color.gray;
+		list.Label("EM.DbhActiveSource".Translate(DubsBadHygieneIntegration.GetDataSourceStatusLabel()));
+		GUI.color = Color.white;
+		list.Gap(2f);
+		if (!DubsBadHygieneIntegration.HasHygieneNeedDef)
+		{
+			GUI.color = new Color(1f, 0.85f, 0.4f);
+			list.Label("EM.DbhNeedMissingHint".Translate());
+			GUI.color = Color.white;
+			list.Gap(2f);
+		}
 		SettingsUi.Checkbox(list, filter, "EM.UseDubsBadHygieneForMastitis", ref EqualMilkingSettings.useDubsBadHygieneForMastitis, "EM.UseDubsBadHygieneForMastitisDesc");
+		GUI.color = Color.gray;
+		list.Label("EM.DbhMtbHygieneThresholdHint".Translate());
+		GUI.color = Color.white;
 	}
 
 	private void DrawToleranceOverflowBlock(Listing_Standard list, QuickSearchFilter filter)
@@ -306,12 +322,26 @@ public class Widget_AdvancedSettings
 		}
 	}
 
+	private void DrawOptionalBridgesBlock(Listing_Standard list, QuickSearchFilter filter)
+	{
+		if (!SettingsUi.MatchesKeys(filter,
+			"EM.SectionDesc_OptionalBridges", "EM.EnableMilkingPrivacyBridge", "EM.EnableMenstruationFlowBridge",
+			"EM.EnableSexperienceMilkingXp", "EM.EnableQuirksLactationBridge", "EM.EnableHotSpringHygieneBonus"))
+			return;
+		SettingsUi.SectionHeader(list, "EM.SectionDesc_OptionalBridges", "EM.SectionDesc_OptionalBridgesDesc");
+		SettingsUi.Checkbox(list, filter, "EM.EnableMilkingPrivacyBridge", ref EqualMilkingSettings.enableMilkingPrivacyBridge, "EM.EnableMilkingPrivacyBridgeDesc");
+		SettingsUi.Checkbox(list, filter, "EM.EnableMenstruationFlowBridge", ref EqualMilkingSettings.enableMenstruationFlowBridge, "EM.EnableMenstruationFlowBridgeDesc");
+		SettingsUi.Checkbox(list, filter, "EM.EnableSexperienceMilkingXp", ref EqualMilkingSettings.enableSexperienceMilkingXp, "EM.EnableSexperienceMilkingXpDesc");
+		SettingsUi.Checkbox(list, filter, "EM.EnableQuirksLactationBridge", ref EqualMilkingSettings.enableQuirksLactationBridge, "EM.EnableQuirksLactationBridgeDesc");
+		SettingsUi.Checkbox(list, filter, "EM.EnableHotSpringHygieneBonus", ref EqualMilkingSettings.enableHotSpringHygieneBonus, "EM.EnableHotSpringHygieneBonusDesc");
+	}
+
 	private void DrawRjwBlock(Listing_Standard list, QuickSearchFilter filter)
 	{
 		if (!SettingsUi.MatchesKeys(filter,
 			"EM.SectionDesc_RJW", "EM.RJWSection", "EM.RjwLustFromNursing", "EM.RjwSexNeedLactatingBonus",
 			"EM.RjwSexSatisfactionAfterNursing", "EM.RjwLactationFertility", "EM.RjwLactatingInSexDesc",
-			"EM.RjwSexAddsLactationBoost", "EM.RjwSexLactationBoostDeltaS"))
+			"EM.RjwSexBoostLetdown", "EM.RjwSexAddsLactationBoost", "EM.RjwSexLactationBoostDeltaS"))
 			return;
 		SettingsUi.SectionHeader(list, "EM.SectionDesc_RJW");
 		SettingsUi.Checkbox(list, filter, "EM.RjwLustFromNursing", ref EqualMilkingSettings.rjwLustFromNursingEnabled, "EM.RjwLustFromNursingDesc");
@@ -322,6 +352,7 @@ public class Widget_AdvancedSettings
 			labelFmt: v => "EM.RjwLactationFertility".Translate(v.ToStringPercent()));
 		EqualMilkingSettings.rjwLactationFertilityFactor = fert;
 		SettingsUi.Checkbox(list, filter, "EM.RjwLactatingInSexDesc", ref EqualMilkingSettings.rjwLactatingInSexDescriptionEnabled, "EM.RjwLactatingInSexDescDesc");
+		SettingsUi.Checkbox(list, filter, "EM.RjwSexBoostLetdown", ref EqualMilkingSettings.rjwSexBoostLetdown, "EM.RjwSexBoostLetdownDesc");
 		SettingsUi.Checkbox(list, filter, "EM.RjwSexAddsLactationBoost", ref EqualMilkingSettings.rjwSexAddsLactationBoost, "EM.RjwSexAddsLactationBoostDesc");
 		if (EqualMilkingSettings.rjwSexAddsLactationBoost &&
 		    SettingsUi.MatchesKeys(filter, "EM.RjwSexLactationBoostDeltaS", "EM.RjwSexAddsLactationBoost"))

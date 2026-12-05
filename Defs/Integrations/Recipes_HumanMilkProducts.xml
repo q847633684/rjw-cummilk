@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 人奶酸奶：原版灶台可用；有 VCE 时也可在其灶具上做（recipeUsers 含 ElectricStove） -->
+	<ThingDef ParentName="MealBase">
+		<defName>EM_HumanMilkYogurt</defName>
+		<label>human milk yogurt</label>
+		<description>Thick cultured dairy made from human milk. Keeps longer than raw milk and is a simple ranch-side product.</description>
+		<graphicData>
+			<texPath>Things/Item/Ingestible/HumanMilk</texPath>
+			<graphicClass>Graphic_StackCount</graphicClass>
+			<color>(1, 0.92, 0.85, 1)</color>
+		</graphicData>
+		<statBases>
+			<MarketValue>4.5</MarketValue>
+			<Nutrition>0.12</Nutrition>
+			<FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
+		</statBases>
+		<tradeTags>
+			<li>EM_DairyProduct</li>
+			<li>ExoticMisc</li>
+		</tradeTags>
+		<ingestible>
+			<preferability>MealSimple</preferability>
+			<foodType>Meal, AnimalProduct</foodType>
+		</ingestible>
+		<comps>
+			<li Class="CompProperties_Rottable">
+				<daysToRotStart>20</daysToRotStart>
+				<rotDestroys>true</rotDestroys>
+			</li>
+			<li Class="CompProperties_Ingredients" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+		</comps>
+	</ThingDef>
+
+	<RecipeDef>
+		<defName>EM_CookHumanMilkYogurt</defName>
+		<label>make human milk yogurt</label>
+		<description>Culture human milk into yogurt.</description>
+		<jobString>Making yogurt.</jobString>
+		<workSpeedStat>CookSpeed</workSpeedStat>
+		<workSkill>Cooking</workSkill>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_CookMeal</soundWorking>
+		<workAmount>400</workAmount>
+		<allowMixingIngredients>false</allowMixingIngredients>
+		<recipeUsers>
+			<li>FueledStove</li>
+			<li>ElectricStove</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>EM_HumanMilk</li>
+					</thingDefs>
+				</filter>
+				<count>8</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>EM_HumanMilk</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<EM_HumanMilkYogurt>4</EM_HumanMilkYogurt>
+		</products>
+		<skillRequirements>
+			<Cooking>3</Cooking>
+		</skillRequirements>
+	</RecipeDef>
+
+	<!-- VBrewE：人奶可替代部分乳品进酿造链（轻量 mash） -->
+	<ThingDef ParentName="ResourceBase" MayRequire="VanillaExpanded.VBrewE">
+		<defName>EM_HumanMilkMash</defName>
+		<label>human milk mash</label>
+		<description>A milky mash ready for further brewing. Made from human milk.</description>
+		<graphicData>
+			<texPath>Things/Item/Ingestible/HumanMilk</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<color>(0.85, 0.75, 0.95, 1)</color>
+		</graphicData>
+		<statBases>
+			<MarketValue>2.2</MarketValue>
+			<Mass>0.05</Mass>
+		</statBases>
+		<thingCategories>
+			<li>Manufactured</li>
+		</thingCategories>
+		<tradeTags>
+			<li>EM_DairyProduct</li>
+		</tradeTags>
+	</ThingDef>
+
+	<RecipeDef MayRequire="VanillaExpanded.VBrewE">
+		<defName>EM_BrewHumanMilkMash</defName>
+		<label>make human milk mash</label>
+		<description>Prepare a mash from human milk for brewing.</description>
+		<jobString>Making milk mash.</jobString>
+		<workSpeedStat>DrugCookingSpeed</workSpeedStat>
+		<workSkill>Cooking</workSkill>
+		<effectWorking>Cook</effectWorking>
+		<workAmount>800</workAmount>
+		<soundWorking>Recipe_Brewing</soundWorking>
+		<recipeUsers>
+			<li>Brewery</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>EM_HumanMilk</li>
+					</thingDefs>
+				</filter>
+				<count>20</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>EM_HumanMilk</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<EM_HumanMilkMash>5</EM_HumanMilkMash>
+		</products>
+	</RecipeDef>
+</Defs>
