@@ -77,7 +77,7 @@
     <EM.MenuProlactinShow>菜单：催乳素→{0}</EM.MenuProlactinShow>
     <EM.RJWSection>--- RJW 联动（启用 rim.job.world 时生效）---</EM.RJWSection>
     <EM.RjwBreastSize>泌乳期增大 RJW 乳房</EM.RjwBreastSize>
-    <EM.RjwBreastSizeDesc>开启时：泌乳期临时增加 RJW 乳房 Severity（外观变大），且池容量与产奶流速按 RJW 乳房数据计算（Severity×容量系数、fluidMultiplier）。关闭时：不改变外观，且容量与流速不使用 RJW 乳房。</EM.RjwBreastSizeDesc>
+    <EM.RjwBreastSizeDesc>开启时：池容量/流速按 RJW 乳房 Severity×系数与 Comp 流体倍率；泌乳期仅对容量虚拟 +0.15 Severity（不写回 RJW Hediff）。关闭时：仍需有乳房，但每对固定 0.5+0.5 对称双池。</EM.RjwBreastSizeDesc>
     <EM.RjwBreastCapacityCoefficient>乳房容量系数：{0}</EM.RjwBreastCapacityCoefficient>
     <EM.RjwBreastCapacityCoefficientDesc>左/右池容量 = RJW 乳房 Severity × 本系数（1=不变）。可与流速倍率、泌乳效率等一起调节。</EM.RjwBreastCapacityCoefficientDesc>
     <EM.RjwBreastCapacityCoefficientDescLong>左/右池容量 = RJW 乳房 Severity × 本系数；总容量 = 左+右。系数越大池越大，灌满需时越长；默认 2 时 Severity 0.5 双乳总容量=2。详见 Docs/乳房容量模拟计算.md。</EM.RjwBreastCapacityCoefficientDescLong>

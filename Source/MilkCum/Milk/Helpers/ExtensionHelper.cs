@@ -235,21 +235,43 @@ public static class ExtensionHelper
     }
     #endregion
     #region Milk
+    /// <summary>
+    /// 统一乳房流体倍率：优先 Comp.FluidMultiplier（含 severity/部位运行时），否则 Def.fluidMultiplier。
+    /// 钳制 0.1～3，供双池流速与产量口径一致。
+    /// </summary>
+    public static float GetEffectiveBreastFluidMultiplier(Hediff breastHediff)
+    {
+        if (breastHediff == null) return 1f;
+        try
+        {
+            if (breastHediff is ISexPartHediff isp)
+            {
+                var comp = isp.GetPartComp();
+                if (comp != null)
+                    return Mathf.Clamp(comp.FluidMultiplier, 0.1f, 3f);
+            }
+        }
+        catch { }
+        if (breastHediff.def is HediffDef_SexPart d)
+            return Mathf.Clamp(d.fluidMultiplier, 0.1f, 3f);
+        return 1f;
+    }
+
+    /// <summary>读容量用的虚拟 Severity：泌乳期可 +0.15（不写回 Hediff）。见 RJWLactatingBreastSize。</summary>
+    public static float GetLactatingBreastSeverityVirtual(Pawn pawn, Hediff breastHediff)
+    {
+        if (breastHediff == null) return 0f;
+        float sev = breastHediff.Severity;
+        if (MilkCum.RJW.RJWLactatingBreastSizeGameComponent.ShouldApplyVirtualBonus(pawn))
+            sev = Mathf.Min(1f, sev + MilkCum.RJW.RJWLactatingBreastSizeGameComponent.LactatingSeverityBonus);
+        return sev;
+    }
+
     /// <summary>虚拟左右池容量（仅计算层，不修改任何 Hediff）。每个 hediff 表示一对乳房：左/右各为该 hediff 的 Severity×系数；多 hediff 时左右均为所有 hediff 容量之和（总容量=2×和）。容量允许 0（乳退化）。</summary>
     public static (float leftCapacity, float rightCapacity) GetVirtualBreastPools(this Pawn pawn)
     {
-        if (pawn == null) return (0f, 0f);
-        var list = pawn.GetBreastList();
-        if (list == null || list.Count == 0) return (0f, 0f);
-        float coeff = EqualMilkingSettings.rjwBreastCapacityCoefficient;
-        float totalCap = 0f;
-        for (int i = 0; i < list.Count; i++)
-        {
-            var h = list[i];
-            if (h?.def == null) continue;
-            totalCap += Mathf.Clamp(h.Severity * coeff, 0f, 10f);
-        }
-        return (totalCap, totalCap);
+        GetBreastCapacityFactors(pawn, out float left, out float right);
+        return (left, right);
     }
 
     /// <summary>左池容量：虚拟左池，不修改 Hediff。</summary>
@@ -264,24 +286,34 @@ public static class ExtensionHelper
         GetBreastCapacityFactors(pawn, out _, out float right);
         return right;
     }
-    /// <summary>左池/右池容量。仅计算层虚拟左右池：无 RJW 乳房 hediff 时不创建乳池，返回 0；否则每个 hediff 表示一对乳房，左右均为所有 hediff 容量之和。不调用 AddHediff/RemoveHediff。</summary>
+    /// <summary>左池/右池容量。仅计算层虚拟左右池：无 RJW 乳房 hediff 时不创建乳池，返回 0；关「RJW 乳房尺寸」时对称 0.5+0.5（有乳才建）。不调用 AddHediff/RemoveHediff。</summary>
     private static void GetBreastCapacityFactors(Pawn pawn, out float leftFactor, out float rightFactor)
     {
         leftFactor = 0f;
         rightFactor = 0f;
         if (pawn == null) return;
-        if (!EqualMilkingSettings.rjwBreastSizeEnabled) return;
         var list = pawn.GetBreastList();
         if (list == null || list.Count == 0) return;
-        float coeff = EqualMilkingSettings.rjwBreastCapacityCoefficient;
         try
         {
+            if (!EqualMilkingSettings.rjwBreastSizeEnabled)
+            {
+                // 文档：关尺寸 → 对称双池 0.5+0.5（每对）；多对则每对各 0.5
+                float total = 0.5f * list.Count(h => h?.def != null);
+                if (total < 0.01f) return;
+                float geneCap = pawn.GetBreastCapacityMultiplierFromGenes();
+                leftFactor = total * geneCap;
+                rightFactor = total * geneCap;
+                return;
+            }
+            float coeff = EqualMilkingSettings.rjwBreastCapacityCoefficient;
             float totalCap = 0f;
             for (int i = 0; i < list.Count; i++)
             {
                 var h = list[i];
                 if (h?.def == null) continue;
-                totalCap += Mathf.Clamp(h.Severity * coeff, 0f, 10f);
+                float sev = GetLactatingBreastSeverityVirtual(pawn, h);
+                totalCap += Mathf.Clamp(sev * coeff, 0f, 10f);
             }
             if (totalCap >= 0.01f)
             {
@@ -293,17 +325,17 @@ public static class ExtensionHelper
         catch { }
     }
 
-    /// <summary>按单乳枚举池条目（虚拟左右池，不修改 Hediff）。设计前提：泌乳逻辑仅在「胸部部位有乳房」时进行，即只有存在乳房 hediff（GetBreastList 非空）时才建乳池、进水、挤奶等；无乳房则返回空、不创建默认池。每个 hediff 表示一对，产生 _L/_R 两键，同一对共享 PairIndex。约定：永不返回 null，无乳房时返回空列表。见 记忆库/design/泌乳前提-仅在有乳房时、双池与PairIndex。</summary>
+    /// <summary>按单乳枚举池条目（虚拟左右池，不修改 Hediff）。设计前提：泌乳逻辑仅在「胸部部位有乳房」时进行；无乳房则空列表。关 RJW 尺寸时每对固定容量 0.5、流体倍率 1。见 记忆库/design/泌乳前提、双池与PairIndex。</summary>
     public static List<BreastPoolEntry> GetBreastPoolEntries(this Pawn pawn)
     {
         var result = new List<BreastPoolEntry>();
         if (pawn == null) return result;
-        if (!EqualMilkingSettings.rjwBreastSizeEnabled) return result;
         try
         {
             var list = pawn.GetBreastList();
             if (list == null || list.Count == 0) return result;
             float coeff = EqualMilkingSettings.rjwBreastCapacityCoefficient;
+            bool useRjwSize = EqualMilkingSettings.rjwBreastSizeEnabled;
             int currentPair = 0;
             for (int i = 0; i < list.Count; i++)
             {
@@ -312,10 +344,21 @@ public static class ExtensionHelper
                 string partName = h.Part?.def?.defName;
                 string baseKey = !string.IsNullOrEmpty(partName) ? partName : h.def.defName;
                 string key = baseKey + "_" + i;
-                float cap = Mathf.Clamp(h.Severity * coeff, 0f, 10f);
-                float fluid = (h.def is HediffDef_SexPart d) ? Mathf.Clamp(d.fluidMultiplier, 0.1f, 3f) : 1f;
-                // 开方弱同比：流速 × √(cap/ref)，大乳略加快但不把日耗粮拉成完全翻倍（见 PoolModelConstants）
-                float refCap = Mathf.Max(0.01f, PoolModelConstants.ReferenceBreastSeverityForFlow * coeff);
+                float cap;
+                float fluid;
+                if (useRjwSize)
+                {
+                    float sev = GetLactatingBreastSeverityVirtual(pawn, h);
+                    cap = Mathf.Clamp(sev * coeff, 0f, 10f);
+                    fluid = GetEffectiveBreastFluidMultiplier(h);
+                }
+                else
+                {
+                    // 对称双池回退：每对左/右各 0.5 容量、流速倍率 1
+                    cap = 0.5f;
+                    fluid = 1f;
+                }
+                float refCap = Mathf.Max(0.01f, PoolModelConstants.ReferenceBreastSeverityForFlow * (useRjwSize ? coeff : 1f));
                 float ratio = Mathf.Max(0f, cap / refCap);
                 float sizeScale = Mathf.Clamp(Mathf.Sqrt(ratio), PoolModelConstants.BreastSizeFlowScaleMin, PoolModelConstants.BreastSizeFlowScaleMax);
                 float mult = fluid * sizeScale;
@@ -430,33 +473,22 @@ public static class ExtensionHelper
         return right;
     }
 
-    /// <summary>左右池流速倍率：每个 hediff 为 fluid×容量开方弱同比（与 GetBreastPoolEntries 一致），左/右均为各 hediff 之和。无 RJW 乳房 hediff 时 0/0。</summary>
+    /// <summary>左右池流速倍率：与 GetBreastPoolEntries 的 FlowMultiplier 汇总一致（含关尺寸回退）。无乳房 hediff 时 0/0。</summary>
     public static void GetMilkFlowMultipliersFromRJW(this Pawn pawn, out float leftMultiplier, out float rightMultiplier)
     {
         leftMultiplier = 0f;
         rightMultiplier = 0f;
-        if (pawn == null || !EqualMilkingSettings.rjwBreastSizeEnabled) return;
+        if (pawn == null) return;
         try
         {
-            var list = pawn.GetBreastList();
-            if (list == null || list.Count == 0) return;
-            float coeff = EqualMilkingSettings.rjwBreastCapacityCoefficient;
-            float refCap = Mathf.Max(0.01f, PoolModelConstants.ReferenceBreastSeverityForFlow * coeff);
-            float totalMult = 0f;
-            foreach (var h in list)
+            float sumL = 0f, sumR = 0f;
+            foreach (var e in pawn.GetBreastPoolEntries())
             {
-                if (h?.def == null) continue;
-                float fluid = (h.def is HediffDef_SexPart d) ? Mathf.Clamp(d.fluidMultiplier, 0.1f, 3f) : 1f;
-                float cap = Mathf.Clamp(h.Severity * coeff, 0f, 10f);
-                float ratio = Mathf.Max(0f, cap / refCap);
-                float sizeScale = Mathf.Clamp(Mathf.Sqrt(ratio), PoolModelConstants.BreastSizeFlowScaleMin, PoolModelConstants.BreastSizeFlowScaleMax);
-                totalMult += fluid * sizeScale;
+                if (e.IsLeft) sumL += e.FlowMultiplier;
+                else sumR += e.FlowMultiplier;
             }
-            if (totalMult > 0f)
-            {
-                leftMultiplier = totalMult;
-                rightMultiplier = totalMult;
-            }
+            leftMultiplier = sumL;
+            rightMultiplier = sumR;
         }
         catch { }
     }

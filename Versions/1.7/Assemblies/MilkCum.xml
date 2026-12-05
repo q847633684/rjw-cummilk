@@ -720,6 +720,15 @@
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.TryGiveFirstLactationBirthMemory(Verse.Pawn)">
             <summary>分娩后首次泌乳成就类记忆；仅当尚未拥有该记忆时发放，供原版/RJW 分娩入口统一调用。</summary>
         </member>
+        <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetEffectiveBreastFluidMultiplier(Verse.Hediff)">
+            <summary>
+            统一乳房流体倍率：优先 Comp.FluidMultiplier（含 severity/部位运行时），否则 Def.fluidMultiplier。
+            钳制 0.1～3，供双池流速与产量口径一致。
+            </summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetLactatingBreastSeverityVirtual(Verse.Pawn,Verse.Hediff)">
+            <summary>读容量用的虚拟 Severity：泌乳期可 +0.15（不写回 Hediff）。见 RJWLactatingBreastSize。</summary>
+        </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetVirtualBreastPools(Verse.Pawn)">
             <summary>虚拟左右池容量（仅计算层，不修改任何 Hediff）。每个 hediff 表示一对乳房：左/右各为该 hediff 的 Severity×系数；多 hediff 时左右均为所有 hediff 容量之和（总容量=2×和）。容量允许 0（乳退化）。</summary>
         </member>
@@ -730,10 +739,10 @@
             <summary>右池容量：虚拟右池，不修改 Hediff。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetBreastCapacityFactors(Verse.Pawn,System.Single@,System.Single@)">
-            <summary>左池/右池容量。仅计算层虚拟左右池：无 RJW 乳房 hediff 时不创建乳池，返回 0；否则每个 hediff 表示一对乳房，左右均为所有 hediff 容量之和。不调用 AddHediff/RemoveHediff。</summary>
+            <summary>左池/右池容量。仅计算层虚拟左右池：无 RJW 乳房 hediff 时不创建乳池，返回 0；关「RJW 乳房尺寸」时对称 0.5+0.5（有乳才建）。不调用 AddHediff/RemoveHediff。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetBreastPoolEntries(Verse.Pawn)">
-            <summary>按单乳枚举池条目（虚拟左右池，不修改 Hediff）。设计前提：泌乳逻辑仅在「胸部部位有乳房」时进行，即只有存在乳房 hediff（GetBreastList 非空）时才建乳池、进水、挤奶等；无乳房则返回空、不创建默认池。每个 hediff 表示一对，产生 _L/_R 两键，同一对共享 PairIndex。约定：永不返回 null，无乳房时返回空列表。见 记忆库/design/泌乳前提-仅在有乳房时、双池与PairIndex。</summary>
+            <summary>按单乳枚举池条目（虚拟左右池，不修改 Hediff）。设计前提：泌乳逻辑仅在「胸部部位有乳房」时进行；无乳房则空列表。关 RJW 尺寸时每对固定容量 0.5、流体倍率 1。见 记忆库/design/泌乳前提、双池与PairIndex。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetMilkFlowMultiplierFromConditions(Verse.Pawn,Verse.BodyPartRecord)">
             <summary>规格：乳腺炎/堵塞等健康影响进水流速。返回 1f 减去乳房不适类 hediff 的惩罚（severity×0.5），最小 0.5。part 为 null 时按全身（任一乳腺炎即生效）；part 非空时仅当该部位的乳腺炎生效，对应「哪对乳房的哪一侧」。</summary>
@@ -760,7 +769,7 @@
             <summary>右乳流速倍率：与容量一致，每个 hediff 表示一对，所有 hediff 的 fluidMultiplier 之和计入右。无乳房 hediff 时 0。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetMilkFlowMultipliersFromRJW(Verse.Pawn,System.Single@,System.Single@)">
-            <summary>左右池流速倍率：每个 hediff 为 fluid×容量开方弱同比（与 GetBreastPoolEntries 一致），左/右均为各 hediff 之和。无 RJW 乳房 hediff 时 0/0。</summary>
+            <summary>左右池流速倍率：与 GetBreastPoolEntries 的 FlowMultiplier 汇总一致（含关尺寸回退）。无乳房 hediff 时 0/0。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetPoolKeyForBreastHediff(Verse.Pawn,Verse.Hediff)">
             <summary>健康页悬停：给定乳房 hediff（须在 GetBreastList 中或与列表中某项 def+Part 一致），返回其对应的池 key（与 GetBreastPoolEntries 一致）。统一为 baseKey_i，每对唯一。</summary>
@@ -954,17 +963,27 @@
         <member name="T:MilkCum.UI.Window_ProducerRestrictions">
             <summary>产奶者指定：谁可以使用我的奶（名单默认子女+伴侣）、谁可以使用我产出的奶/奶制品（默认仅自己）。</summary>
         </member>
+        <member name="T:MilkCum.RJW.ApplyPatches">
+            <summary>
+            统一注册 <c>MilkCum.RJW</c> 命名空间内全部 [HarmonyPatch]。
+            主入口 EqualMilking 会跳过本命名空间（防双挂），故必须在此显式 PatchClassProcessor。
+            </summary>
+        </member>
         <member name="M:MilkCum.RJW.Hediff_BasePregnancy_Patch.PostBirth_Prefix(Verse.Pawn,Verse.Pawn)">
             <summary>RJW 分娩：与原版 DoBirthSpawn 一致，为母亲加 Lactating 并统一调用 ApplyBirthPoolValues（设计原则 2：分娩入口统一）。</summary>
         </member>
         <member name="T:MilkCum.RJW.RJWLactatingBreastSizeGameComponent">
-            <summary>泌乳期时临时增大 RJW 胸部 Severity，离开泌乳期后恢复。仅修改本 mod 维护的“基础值”缓存并写回 Hediff.Severity。</summary>
+            <summary>
+            泌乳期乳房「变大」改为虚拟容量加成，不写回 RJW Hediff.Severity（避免与 HediffComp_SexPart 抢字段）。
+            实际乘数见 <see cref="M:MilkCum.Milk.Helpers.ExtensionHelper.GetLactatingBreastSeverityVirtual(Verse.Pawn,Verse.Hediff)"/>。
+            GameComponent 仅负责把本组件挂进存档局，便于日后扩展；容量计算不依赖 Tick。
+            </summary>
         </member>
-        <member name="F:MilkCum.RJW.RJWLactatingBreastSizeGameComponent.BreastBaseSeverity">
-            <summary>已施加增益的胸部 Hediff -> 施加前记录的 base severity。</summary>
+        <member name="F:MilkCum.RJW.RJWLactatingBreastSizeGameComponent.LactatingSeverityBonus">
+            <summary>与旧版「Severity +0.15」同量级的虚拟抬升（钳到 1 前加在读容量用的 severity 上）。</summary>
         </member>
-        <member name="M:MilkCum.RJW.RJWLactatingBreastSizeGameComponent.#ctor(Verse.Game)">
-            <summary>与当前引用的 Assembly-CSharp 中 GameComponent 无参构造兼容；game 由框架在加入 Game.components 时关联。</summary>
+        <member name="M:MilkCum.RJW.RJWLactatingBreastSizeGameComponent.ShouldApplyVirtualBonus(Verse.Pawn)">
+            <summary>是否应对该小人应用泌乳虚拟涨乳（不写 Hediff）。</summary>
         </member>
         <member name="T:MilkCum.RJW.RJWLustIntegration">
             <summary>哺乳/吸奶时增加 RJW 性需求 (Need_Sex.CurLevel)；泌乳期对性需求有持续小幅正向影响。</summary>
@@ -1478,7 +1497,10 @@
             <returns>A Blueball Hediff with Severity 0 of the pawn.</returns>
         </member>
         <member name="M:Cumpilation.Oscillation.Patch_OnOrgasm_SpawnHediffs_And_ChangeSeverityOfHediffs.TryBoostLetdownOnOrgasm(Verse.Pawn)">
-            <summary>Oscillation×喷乳反射：高潮时对各乳侧 AddLetdownReflexStimulus；见设置文案「写实卫星」。</summary>
+            <summary>
+            Oscillation×喷乳反射：高潮抬 R。
+            若已开 rjwSexBoostLetdown，则由 JobDriver_Sex End 统一抬 R，此处跳过，避免同一次性爱双抬。
+            </summary>
         </member>
         <member name="T:Cumpilation.Reactions.DefModExtension_BlocksLineOfSight">
             <summary>

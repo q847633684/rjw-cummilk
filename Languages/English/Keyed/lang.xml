@@ -78,7 +78,7 @@
     <EM.MenuProlactinShow>Menu: show give prolactin to {0}</EM.MenuProlactinShow>
     <EM.RJWSection>--- RJW (when rim.job.world active) ---</EM.RJWSection>
     <EM.RjwBreastSize>Lactating enlarges RJW breasts</EM.RjwBreastSize>
-    <EM.RjwBreastSizeDesc>When on: lactating temporarily adds to RJW breast Severity (visual size), and pool capacity plus milk flow use RJW breast data (Severity × capacity coefficient, fluidMultiplier). When off: no size change and capacity/flow do not use RJW breasts.</EM.RjwBreastSizeDesc>
+    <EM.RjwBreastSizeDesc>When on: pool capacity/flow use RJW breast Severity × coefficient and Comp fluid multiplier; lactating adds a virtual +0.15 severity for capacity only (does not rewrite RJW Hediff). When off: still requires breasts, but each pair uses a fixed 0.5+0.5 symmetric dual pool.</EM.RjwBreastSizeDesc>
     <EM.RjwBreastCapacityCoefficient>Breast capacity coefficient: {0}</EM.RjwBreastCapacityCoefficient>
     <EM.RjwBreastCapacityCoefficientDesc>Left/right pool capacity = RJW breast Severity × this value (1 = unchanged). Tune together with flow multiplier and lactation efficiency.</EM.RjwBreastCapacityCoefficientDesc>
     <EM.RjwBreastCapacityCoefficientDescLong>Left/right pool capacity = RJW breast Severity × this value; total capacity = left + right. Higher = larger pool, longer to fill; default 2 with Severity 0.5 gives total capacity 2. See Docs.</EM.RjwBreastCapacityCoefficientDescLong>

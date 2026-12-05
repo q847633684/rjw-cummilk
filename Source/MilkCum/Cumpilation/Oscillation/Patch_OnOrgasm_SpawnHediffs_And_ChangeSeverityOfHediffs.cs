@@ -67,9 +67,13 @@ namespace Cumpilation.Oscillation
             }
         }
 
-        /// <summary>Oscillation×喷乳反射：高潮时对各乳侧 AddLetdownReflexStimulus；见设置文案「写实卫星」。</summary>
+        /// <summary>
+        /// Oscillation×喷乳反射：高潮抬 R。
+        /// 若已开 rjwSexBoostLetdown，则由 JobDriver_Sex End 统一抬 R，此处跳过，避免同一次性爱双抬。
+        /// </summary>
         static void TryBoostLetdownOnOrgasm(Pawn pawn)
         {
+            if (EqualMilkingSettings.rjwSexBoostLetdown) return; // 单入口：End 路径负责
             if (!EqualMilkingSettings.enableLetdownReflex || pawn?.health?.hediffSet == null) return;
             var lactating = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating) as HediffWithComps;
             var comp = lactating?.TryGetComp<HediffComp_EqualMilkingLactating>();

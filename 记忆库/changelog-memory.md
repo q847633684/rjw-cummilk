@@ -6,6 +6,7 @@
 
 ## 2026-12
 
+- **RJW 耦合修复**：`MilkCum.RJW` 全量注册 Harmony（性爱→R/哺乳性欲等此前未挂）；泌乳涨乳改虚拟容量不写 Severity；流体倍率统一读 Comp；关尺寸→0.5+0.5 对称双池；Oscillation 与 `rjwSexBoostLetdown` 防双抬 R。双池 L/选侧/进水公式未改。
 - **跨模组联动批**：厨酿酸奶/mash、tradeTags、Achievements、Outposts 挤奶前哨、VRE 异种产物、Ideology 挤奶戒律、Privacy/Menstruation/Sexperience/Quirks/温泉软桥、人奶 SpecialThingFilter。见 domain/兼容矩阵。
 - **玩法批（全都开始）**：奶质量写入产物/市价/食用心情；濒临溢出 Alert；催乳素说明对齐双池；悬停产主名单摘要；第三预设「牧场」；性爱→只抬 R；Oscillation 卫星文案+高潮抬 R；动物乳腺炎开关；挤奶台未接通管道 Alert。见 domain/快速参考。
 - **Cumpilation 1.2.7 移植**：`DefModExtension_BlocksLineOfSight` + `SightBlockerCache`；泄精隐私视线尊重该扩展；DBH `ToiletStallDoor` 补丁挡视线。见 domain/兼容矩阵。

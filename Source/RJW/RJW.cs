@@ -1,19 +1,23 @@
-using HarmonyLib;
-using Verse;
+using System;
 using System.Collections.Generic;
-using RimWorld;
-using UnityEngine;
 using System.Linq;
-using rjw;
+using System.Reflection;
+using HarmonyLib;
 using MilkCum.Core;
-using MilkCum.Milk.Helpers;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Helpers;
 using MilkCum.Milk.HarmonyPatches;
+using RimWorld;
+using rjw;
+using UnityEngine;
+using Verse;
 
 namespace MilkCum.RJW;
 
-// 只处理本命名空间内的 patch 类，避免 PatchAll 扫描整个程序集
-// 若你修改了本文件，请务必重新编译并将新 MilkCum.dll 复制到 Mod 的 Assemblies 与 Versions/1.6/Assemblies。
+/// <summary>
+/// 统一注册 <c>MilkCum.RJW</c> 命名空间内全部 [HarmonyPatch]。
+/// 主入口 EqualMilking 会跳过本命名空间（防双挂），故必须在此显式 PatchClassProcessor。
+/// </summary>
 [StaticConstructorOnStartup]
 internal static class ApplyPatches
 {
@@ -28,9 +32,46 @@ internal static class ApplyPatches
             Log.Warning("[Equal Milking]: RJW version too old, aborting.");
             return;
         }
-        // 只处理本命名空间内的 patch 类
-        new PatchClassProcessor(Harmony, typeof(CompAssignableToPawn_Box_Patch)).Patch();
-        new PatchClassProcessor(Harmony, typeof(Hediff_BasePregnancy_Patch)).Patch();
+
+        int ok = 0;
+        Type[] types;
+        try
+        {
+            types = typeof(ApplyPatches).Assembly.GetTypes();
+        }
+        catch (ReflectionTypeLoadException rtle)
+        {
+            types = rtle.Types ?? Array.Empty<Type>();
+        }
+
+        foreach (Type type in types)
+        {
+            if (type == null) continue;
+            string ns = type.Namespace ?? "";
+            if (ns != "MilkCum.RJW" && !ns.StartsWith("MilkCum.RJW."))
+                continue;
+            bool hasPatch;
+            try
+            {
+                hasPatch = type.GetCustomAttributes(typeof(HarmonyPatch), false).Length > 0;
+            }
+            catch (AmbiguousMatchException)
+            {
+                hasPatch = true;
+            }
+            if (!hasPatch) continue;
+            try
+            {
+                new PatchClassProcessor(Harmony, type).Patch();
+                ok++;
+                Log.Message($"[Equal Milking]: RJW patched {type.Name}");
+            }
+            catch (Exception ex)
+            {
+                Log.Warning($"[Equal Milking]: RJW patch skipped {type.Name}: {ex.Message}");
+            }
+        }
+        Log.Message($"[Equal Milking]: RJW patches applied: {ok}");
     }
 }
 [HarmonyPatch(typeof(ExtensionHelper))]
