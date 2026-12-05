@@ -312,7 +312,12 @@ public static class ExtensionHelper
                 string baseKey = !string.IsNullOrEmpty(partName) ? partName : h.def.defName;
                 string key = baseKey + "_" + i;
                 float cap = Mathf.Clamp(h.Severity * coeff, 0f, 10f);
-                float mult = (h.def is HediffDef_SexPart d) ? Mathf.Clamp(d.fluidMultiplier, 0.1f, 3f) : 1f;
+                float fluid = (h.def is HediffDef_SexPart d) ? Mathf.Clamp(d.fluidMultiplier, 0.1f, 3f) : 1f;
+                // 开方弱同比：流速 × √(cap/ref)，大乳略加快但不把日耗粮拉成完全翻倍（见 PoolModelConstants）
+                float refCap = Mathf.Max(0.01f, PoolModelConstants.ReferenceBreastSeverityForFlow * coeff);
+                float ratio = Mathf.Max(0f, cap / refCap);
+                float sizeScale = Mathf.Clamp(Mathf.Sqrt(ratio), PoolModelConstants.BreastSizeFlowScaleMin, PoolModelConstants.BreastSizeFlowScaleMax);
+                float mult = fluid * sizeScale;
                 result.Add(new BreastPoolEntry(key + "_L", cap, mult, true, currentPair));
                 result.Add(new BreastPoolEntry(key + "_R", cap, mult, false, currentPair));
                 currentPair++;
@@ -404,7 +409,7 @@ public static class ExtensionHelper
         return right;
     }
 
-    /// <summary>左右池流速倍率（与容量一致：每个 hediff 表示一对，左/右均为所有 hediff 的 fluidMultiplier 之和）。无 RJW 乳房 hediff 时 0/0。</summary>
+    /// <summary>左右池流速倍率：每个 hediff 为 fluid×容量开方弱同比（与 GetBreastPoolEntries 一致），左/右均为各 hediff 之和。无 RJW 乳房 hediff 时 0/0。</summary>
     public static void GetMilkFlowMultipliersFromRJW(this Pawn pawn, out float leftMultiplier, out float rightMultiplier)
     {
         leftMultiplier = 0f;
@@ -414,12 +419,17 @@ public static class ExtensionHelper
         {
             var list = pawn.GetBreastList();
             if (list == null || list.Count == 0) return;
+            float coeff = EqualMilkingSettings.rjwBreastCapacityCoefficient;
+            float refCap = Mathf.Max(0.01f, PoolModelConstants.ReferenceBreastSeverityForFlow * coeff);
             float totalMult = 0f;
             foreach (var h in list)
             {
                 if (h?.def == null) continue;
-                float mult = (h.def is HediffDef_SexPart d) ? Mathf.Clamp(d.fluidMultiplier, 0.1f, 3f) : 1f;
-                totalMult += mult;
+                float fluid = (h.def is HediffDef_SexPart d) ? Mathf.Clamp(d.fluidMultiplier, 0.1f, 3f) : 1f;
+                float cap = Mathf.Clamp(h.Severity * coeff, 0f, 10f);
+                float ratio = Mathf.Max(0f, cap / refCap);
+                float sizeScale = Mathf.Clamp(Mathf.Sqrt(ratio), PoolModelConstants.BreastSizeFlowScaleMin, PoolModelConstants.BreastSizeFlowScaleMax);
+                totalMult += fluid * sizeScale;
             }
             if (totalMult > 0f)
             {

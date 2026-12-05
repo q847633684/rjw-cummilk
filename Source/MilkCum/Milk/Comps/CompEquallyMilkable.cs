@@ -91,7 +91,7 @@ public class CompEquallyMilkable : CompMilkable
         }
         if (reabsorbedPoolPerStep <= 0f) return 0f;
         float reabsorbedPoolPerDay = reabsorbedPoolPerStep * (60000f / 60f); // 每 60 tick 一步
-        return reabsorbedPoolPerDay * PoolModelConstants.NutritionPerPoolUnit
+        return reabsorbedPoolPerDay * MilkNutrition.PerPoolUnit(Pawn)
             * Mathf.Clamp01(EqualMilkingSettings.reabsorbNutritionEfficiency);
     }
 
@@ -138,10 +138,21 @@ public class CompEquallyMilkable : CompMilkable
     /// <summary>10.8-6：最近一次被挤奶的游戏 tick；供 ThoughtWorker_LongTimeNotMilked 使用。</summary>
     public int LastGatheredTick => lastGatheredTick;
 
-    /// <summary>将双池总和同步到基类 fullness，供可能读取基类字段的代码使用。</summary>
+    /// <summary>
+    /// 同步基类 fullness：原版 ActiveAndFull 为「Active &amp;&amp; fullness≥1」且不可 override，
+    /// 故将「可挤就绪」编码为 fullness≥1，未就绪时写入 &lt;1 的相对进度。池真实水位仍用 Fullness/left/right。
+    /// </summary>
     private void SyncBaseFullness()
     {
-        fullness = Mathf.Clamp(leftFullness + rightFullness, 0f, maxFullness);
+        float cur = leftFullness + rightFullness;
+        float maxF = Mathf.Max(0.01f, maxFullness);
+        float minG = PoolModelConstants.MinGatherablePool;
+        float primary = Mathf.Max(minG, Mathf.Min(1f, maxF * PoolModelConstants.MilkReadyNearlyFullRatio));
+        bool ready = cur >= minG && (cur + 1E-4f >= primary || (maxF > 1f + 1E-3f && cur < 1f));
+        if (ready)
+            fullness = Mathf.Max(1f, cur);
+        else
+            fullness = Mathf.Clamp(primary > 1E-6f ? cur / primary : 0f, 0f, 0.999f);
     }
 
     /// <summary>从 per-breast 字典汇总到 leftFullness / rightFullness（按 GetBreastPoolEntries 的 IsLeft）。</summary>
@@ -202,6 +213,30 @@ public class CompEquallyMilkable : CompMilkable
             updateTick = Find.TickManager.TicksGame + 500;
             return cachedActive;
         }
+    }
+
+    /// <summary>
+    /// 可挤判定（new：基类属性非 virtual）。小乳近满即可；大乳满到约 1 池单位可挤；
+    /// 大乳残量 ≥ MinGatherablePool 也可挤完。经基类引用时依赖 SyncBaseFullness 编码。见记忆库/domain/快速参考。
+    /// </summary>
+    public new bool ActiveAndFull => Active && IsMilkReadyToGather();
+
+    /// <summary>当前池量是否达到工单可挤阈值（与 <see cref="ActiveAndFull"/> 同口径，供 UI/调试）。</summary>
+    public bool IsMilkReadyToGather()
+    {
+        float maxF = Mathf.Max(0f, maxFullness);
+        if (maxF < 1E-4f) return false;
+        float cur = Fullness;
+        float minG = PoolModelConstants.MinGatherablePool;
+        if (cur < minG) return false;
+
+        // 主阈值：min(1, maxFullness×近满比)——小乳按自身容量近满；大乳至少约 1 池单位
+        float primary = Mathf.Min(1f, maxF * PoolModelConstants.MilkReadyNearlyFullRatio);
+        if (cur + 1E-4f >= Mathf.Max(minG, primary))
+            return true;
+
+        // 残量：容量大于 1 且仍有可出件量，但不到 1（例如一次拿走 milkAmount 后剩下 0.5）
+        return maxF > 1f + 1E-3f && cur >= minG && cur < 1f;
     }
 
     public override void CompTick()
@@ -555,7 +590,8 @@ public class CompEquallyMilkable : CompMilkable
         return amount - remaining;
     }
     /// <summary>
-    /// 挤奶：从所有乳房对按顺序扣量（与 DrainForConsume 一致），再按实际扣量产出奶。
+    /// 挤奶：按 DrainForConsume 扣池，再按实际扣量产出奶。<b>1 池单位 → 1 件</b>（与 MilkNutrition / 吸奶同口径）；
+    /// milkAmount（fResourceAmount）仅为单次可排池上限。
     /// </summary>
     new public void Gathered(Pawn doer)
     {

@@ -84,7 +84,7 @@ public static class Hediff_Pregnant_Patch
 public static class Need_Food_Patch
 {
     /// <summary>
-    /// Add hunger rate from lactating to food need tip string
+    /// 饱食度悬停：原版饥饿倍率段（若尚未有）+ 泌乳 CurLevel 额外扣除（与 NeedInterval 补丁同口径）。
     /// </summary>
     [HarmonyPostfix]
     [HarmonyPatch(nameof(Need_Food.GetTipString))]
@@ -94,36 +94,58 @@ public static class Need_Food_Patch
         {
             if (__instance?.pawn is not Pawn pawn || !pawn.IsMilkable()) return;
             if (pawn.health?.hediffSet == null || pawn.needs?.food == null) return;
+
             string hungerLabel = Lang.HungerRate;
-            if (!string.IsNullOrEmpty(__result) && !string.IsNullOrEmpty(hungerLabel) && __result.Contains(hungerLabel))
-                return;
-            __result += "\n" + hungerLabel + ": ";
-            HungerCategory curCategory = pawn.needs.food.CurCategory;
-            if (curCategory != HungerCategory.Fed)
+            bool alreadyHasHungerBlock = !string.IsNullOrEmpty(__result) && !string.IsNullOrEmpty(hungerLabel) && __result.Contains(hungerLabel);
+            if (!alreadyHasHungerBlock)
             {
-                __result += "\n   -" + curCategory.Label() + ": x" + HungerLevelUtility.HungerMultiplier(curCategory).ToStringPercent();
-            }
-            foreach (Hediff hediff in pawn.health.hediffSet.hediffs)
-            {
-                HediffStage curStage = hediff?.CurStage;
-                if (curStage == null) { continue; }
-                if (curStage.hungerRateFactor != 1f)
+                __result += "\n" + hungerLabel + ": ";
+                HungerCategory curCategory = pawn.needs.food.CurCategory;
+                if (curCategory != HungerCategory.Fed)
                 {
-                    __result += "\n   -" + hediff.LabelCap + ": x" + hediff.CurStage.hungerRateFactor.ToStringPercent();
+                    __result += "\n   -" + curCategory.Label() + ": x" + HungerLevelUtility.HungerMultiplier(curCategory).ToStringPercent();
                 }
-                if (curStage.hungerRateFactorOffset != 0f)
+                foreach (Hediff hediff in pawn.health.hediffSet.hediffs)
                 {
-                    if (curStage.hungerRateFactorOffset > 0f)
+                    HediffStage curStage = hediff?.CurStage;
+                    if (curStage == null) { continue; }
+                    if (curStage.hungerRateFactor != 1f)
                     {
-                        __result += "\n   -" + hediff.LabelCap + ": +" + hediff.CurStage.hungerRateFactorOffset.ToStringByStyle(ToStringStyle.PercentZero);
+                        __result += "\n   -" + hediff.LabelCap + ": x" + hediff.CurStage.hungerRateFactor.ToStringPercent();
                     }
-                    else
+                    if (curStage.hungerRateFactorOffset != 0f)
                     {
-                        __result += "\n   -" + hediff.LabelCap + ": " + hediff.CurStage.hungerRateFactorOffset.ToStringByStyle(ToStringStyle.PercentZero);
+                        if (curStage.hungerRateFactorOffset > 0f)
+                            __result += "\n   -" + hediff.LabelCap + ": +" + hediff.CurStage.hungerRateFactorOffset.ToStringByStyle(ToStringStyle.PercentZero);
+                        else
+                            __result += "\n   -" + hediff.LabelCap + ": " + hediff.CurStage.hungerRateFactorOffset.ToStringByStyle(ToStringStyle.PercentZero);
                     }
                 }
+                __result += "\n" + "StatsReport_FinalValue".Translate() + " " + (pawn.health.hediffSet.GetHungerRateFactor() * HungerLevelUtility.HungerMultiplier(pawn.needs.food.CurCategory)).ToStringPercent();
             }
-            __result += "\n" + "StatsReport_FinalValue".Translate() + " " + (pawn.health.hediffSet.GetHungerRateFactor() * HungerLevelUtility.HungerMultiplier(curCategory)).ToStringPercent();
+
+            // 泌乳额外：一行说清（瞬时/池满 + 灌满约计；有回缩再附带）
+            if (pawn.IsLactating())
+            {
+                float applied = FoodEnergyHelper.GetAppliedLactationExtraNutritionPerDay(pawn, out _, out bool poolFull);
+                float fillOnce = FoodEnergyHelper.GetFillCycleNutritionEstimate(pawn);
+                string fillStr = fillOnce.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);
+                var milkable = pawn.CompEquallyMilkable();
+                float reabsorbed = milkable != null
+                    ? milkable.GetReabsorbedNutritionPerDay() * FoodEnergyHelper.LactationExtraNutritionBasisFactor()
+                    : 0f;
+                if (poolFull)
+                    __result += "\n" + "EM.FoodTipLactationCompactFull".Translate(fillStr);
+                else if (applied > 1E-5f)
+                    __result += "\n" + "EM.FoodTipLactationCompactFilling".Translate(
+                        applied.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
+                        fillStr);
+                else if (fillOnce > 1E-5f)
+                    __result += "\n" + "EM.FoodTipLactationCompactIdle".Translate(fillStr);
+                if (reabsorbed > 1E-5f)
+                    __result += " · " + "EM.FoodTipLactationReabsorbShort".Translate(
+                        reabsorbed.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));
+            }
         }
         catch (Exception ex)
         {
@@ -149,9 +171,8 @@ public static class Need_Food_LactatingNutrition_Patch
             return;
         var milkable = pawn.CompEquallyMilkable();
         if (milkable == null) return;
-        int basis = Mathf.Clamp(EqualMilkingSettings.lactationExtraNutritionBasis, 0, 300);
-        float factor = basis / 150f;
-        // 产奶额外扣饱食度（池未满时）
+        float factor = FoodEnergyHelper.LactationExtraNutritionBasisFactor();
+        // 产奶额外扣饱食度（池未满时）；与悬停 GetAppliedLactationExtraNutritionPerDay 同口径
         if (milkable.Fullness < milkable.maxFullness)
         {
             float flowPerDay = comp.ExtraNutritionPerDay();

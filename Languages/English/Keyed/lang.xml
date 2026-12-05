@@ -202,8 +202,32 @@
     <EM.MilkQuality>Milk quality: {0}</EM.MilkQuality>
     <EM.LactatingProductRate>Product rate: {0} x{1}</EM.LactatingProductRate>
     <EM.LactatingProductLine>{0}: x{1}</EM.LactatingProductLine>
+    <EM.LactatingProductNutritionLine>≈ {0} nutrition if gathered/drunk</EM.LactatingProductNutritionLine>
     <EM.LactatingExtraNutrition>Extra nutrition: {0} / day</EM.LactatingExtraNutrition>
     <EM.LactatingExtraNutritionShort>Extra nutrition: {0} / day</EM.LactatingExtraNutritionShort>
+    <EM.LactatingExtraNutritionInstant>Extra nutrition (instant, pool filling): {0} / day</EM.LactatingExtraNutritionInstant>
+    <EM.LactatingExtraNutritionFillCycle>≈ {0} nutrition to refill empty→full once (not daily rate)</EM.LactatingExtraNutritionFillCycle>
+    <EM.LactatingExtraNutritionPoolFull>Extra nutrition: 0 (pool full — not draining hunger)</EM.LactatingExtraNutritionPoolFull>
+    <EM.FoodTipLactationExtra>Lactation extra hunger: -{0} / day (while pool filling)</EM.FoodTipLactationExtra>
+    <EM.FoodTipLactationPoolFull>Lactation: pool full — no extra hunger drain</EM.FoodTipLactationPoolFull>
+    <EM.FoodTipLactationFillCycle>≈ {0} nutrition per empty→full refill</EM.FoodTipLactationFillCycle>
+    <EM.FoodTipLactationReabsorb>Lactation reabsorb: +{0} / day</EM.FoodTipLactationReabsorb>
+    <!-- Compact tips (lactating / food need) -->
+    <EM.TipStorage>Milk {0} / {1} ({2})</EM.TipStorage>
+    <EM.TipStorageStretch>Milk {0} / {1} ({2}) · stretch {3}</EM.TipStorageStretch>
+    <EM.TipFlow>Flow {0} / day</EM.TipFlow>
+    <EM.TipFlowFull>Flow 0 (full)</EM.TipFlowFull>
+    <EM.TipFlowFullReabsorb>Flow 0 (full) · reabsorb +{0}/day</EM.TipFlowFullReabsorb>
+    <EM.TipProduct>Yield {0} ×{1} (≈{2} nutrition)</EM.TipProduct>
+    <EM.TipHungerFilling>Hunger −{0}/day (filling) · ≈{1} per full cycle</EM.TipHungerFilling>
+    <EM.TipHungerFull>Hunger 0 (full) · ≈{0} per full cycle</EM.TipHungerFull>
+    <EM.TipHungerFillOnly>≈ {0} nutrition per full cycle</EM.TipHungerFillOnly>
+    <EM.TipCycle>Cycle {0} days</EM.TipCycle>
+    <EM.TipCycleDose>Cycle {0} days · ≈{1} doses</EM.TipCycleDose>
+    <EM.FoodTipLactationCompactFilling>Lactation hunger −{0}/day (filling) · ≈{1} per full cycle</EM.FoodTipLactationCompactFilling>
+    <EM.FoodTipLactationCompactFull>Lactation hunger 0 (full) · ≈{0} per full cycle</EM.FoodTipLactationCompactFull>
+    <EM.FoodTipLactationCompactIdle>Lactation · ≈{0} nutrition per full cycle</EM.FoodTipLactationCompactIdle>
+    <EM.FoodTipLactationReabsorbShort>reabsorb +{0}/day</EM.FoodTipLactationReabsorbShort>
     <EM.PoolRemainingDaysLine>Remaining days: {0}</EM.PoolRemainingDaysLine>
     <EM.AbsorptionDelayRemaining>Time remaining: {0}</EM.AbsorptionDelayRemaining>
     <EM.AbsorptionDelayMinutes>{0} minutes</EM.AbsorptionDelayMinutes>

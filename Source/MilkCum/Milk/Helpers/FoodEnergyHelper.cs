@@ -1,11 +1,45 @@
 using MilkCum.Core;
+using MilkCum.Milk.Comps;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace MilkCum.Milk.Helpers;
 
 public static class FoodEnergyHelper
 {
+	/// <summary>设置「泌乳额外营养系数」相对 150 的倍率；与 Need_Food 补丁实扣一致。</summary>
+	public static float LactationExtraNutritionBasisFactor()
+	{
+		return Mathf.Clamp(EqualMilkingSettings.lactationExtraNutritionBasis, 0, 300) / 150f;
+	}
+
+	/// <summary>
+	/// 当前实际从饱食度扣除的额外营养/天（已乘 basis，池满为 0）。
+	/// rawInstant = ExtraNutritionPerDay（未乘 basis）仅供对照。
+	/// </summary>
+	public static float GetAppliedLactationExtraNutritionPerDay(Pawn pawn, out float rawInstant, out bool poolFull)
+	{
+		rawInstant = 0f;
+		poolFull = true;
+		if (pawn == null) return 0f;
+		var milkable = pawn.CompEquallyMilkable();
+		var comp = pawn.LactatingHediffComp();
+		if (milkable == null || comp == null) return 0f;
+		poolFull = milkable.Fullness >= milkable.maxFullness - 1E-4f;
+		rawInstant = comp.ExtraNutritionPerDay();
+		if (poolFull) return 0f;
+		return rawInstant * LactationExtraNutritionBasisFactor();
+	}
+
+	/// <summary>挤空再灌满一整池的约计营养（= maxFullness × PerPoolUnit × basis），与瞬时流速无关。</summary>
+	public static float GetFillCycleNutritionEstimate(Pawn pawn)
+	{
+		var milkable = pawn?.CompEquallyMilkable();
+		if (milkable == null) return 0f;
+		return Mathf.Max(0f, milkable.maxFullness) * MilkNutrition.PerPoolUnit(pawn) * LactationExtraNutritionBasisFactor();
+	}
+
     public static bool IsHungryOrLowEnergy(this Pawn pawn)
     {
         if (pawn == null || pawn.needs == null || pawn.needs.food == null)

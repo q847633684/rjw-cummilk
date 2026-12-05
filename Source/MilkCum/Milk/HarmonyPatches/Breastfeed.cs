@@ -350,43 +350,38 @@ public static class WorkGiver_Breastfeed_Patch
 [HarmonyPatch(typeof(HediffComp_Chargeable))]
 public static class HediffComp_Chargeable_Patch
 {
-    /// <summary>吸奶时从池扣量：按「从第一对开始、选最满一侧、依次吃到饱」从 CompEquallyMilkable 扣奶，再同步 Charge（见 Docs/泌乳系统逻辑图）。</summary>
+    /// <summary>
+    /// 吸奶：desiredCharge / 返回值均为「营养」单位（见 FoodEnergyHelper.TryConsumeBreastMilk）。
+    /// 1 池单位 = 1 件奶 = CachedNutrition；扣池 nutrition/PerPoolUnit，返回 drained×PerPoolUnit（真正 1:1）。
+    /// </summary>
     [HarmonyPrefix]
     [HarmonyPatch(nameof(HediffComp_Chargeable.GreedyConsume))]
     public static bool GreedyConsume_Prefix(HediffComp_Chargeable __instance, ref float __result, float desiredCharge)
     {
         if (__instance is HediffComp_EqualMilkingLactating lactating && __instance.Pawn.IsMilkable())
         {
-            float amountNormalizer = __instance.Pawn.MilkAmount() / 3f; //Milk amount normalized to human lactating speed
-            float nutritionMilt = __instance.Pawn.MilkDef().ingestible.CachedNutrition / DefDatabase<ThingDef>.GetNamed("Milk").ingestible.CachedNutrition; //Normalize to milk nutrition
-            if (nutritionMilt == 0) { nutritionMilt = 1f; } // Drugs as milk
-            amountNormalizer *= nutritionMilt;
-            amountNormalizer /= 8f; //Charge is 8x vanilla, 0.125 max, 0.31 min
-            desiredCharge /= amountNormalizer;
-            float num;
+            float nutriPerPool = MilkNutrition.PerPoolUnit(__instance.Pawn);
+            // 无营养奶（药物等）：按池单位直接扣，返回扣掉的池量供进度用
+            bool nonFood = (__instance.Pawn.MilkDef()?.ingestible?.CachedNutrition ?? 0f) <= 1E-6f;
+            float poolWanted = nonFood || nutriPerPool <= 1E-6f
+                ? desiredCharge
+                : desiredCharge / nutriPerPool;
+            float drained;
             var comp = __instance.Pawn.CompEquallyMilkable();
             if (comp != null)
             {
-                num = Mathf.Min(desiredCharge, __instance.Charge);
+                drained = Mathf.Min(poolWanted, __instance.Charge);
                 var drainedKeys = new List<string>();
-                comp.DrainForConsume(num, drainedKeys);
+                drained = comp.DrainForConsume(drained, drainedKeys);
                 (__instance.parent as HediffWithComps_EqualMilkingLactating)?.OnGatheredLetdownByKeys(drainedKeys);
                 lactating.SyncChargeFromPool();
             }
             else
             {
-                if (desiredCharge >= __instance.Charge)
-                {
-                    num = __instance.Charge;
-                    lactating.SetMilkFullness(0f);
-                }
-                else
-                {
-                    num = desiredCharge;
-                    lactating.SetMilkFullness(__instance.Charge - num);
-                }
+                drained = Mathf.Min(poolWanted, __instance.Charge);
+                lactating.SetMilkFullness(Mathf.Max(0f, __instance.Charge - drained));
             }
-            __result = num * amountNormalizer;
+            __result = nonFood ? drained : drained * nutriPerPool;
             return false;
         }
         return true;

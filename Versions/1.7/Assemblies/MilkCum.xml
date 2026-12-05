@@ -235,7 +235,10 @@
             <summary>10.8-6：最近一次被挤奶的游戏 tick；供 ThoughtWorker_LongTimeNotMilked 使用。</summary>
         </member>
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.SyncBaseFullness">
-            <summary>将双池总和同步到基类 fullness，供可能读取基类字段的代码使用。</summary>
+            <summary>
+            同步基类 fullness：原版 ActiveAndFull 为「Active &amp;&amp; fullness≥1」且不可 override，
+            故将「可挤就绪」编码为 fullness≥1，未就绪时写入 &lt;1 的相对进度。池真实水位仍用 Fullness/left/right。
+            </summary>
         </member>
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.SyncLeftRightFromBreastFullness">
             <summary>从 per-breast 字典汇总到 leftFullness / rightFullness（按 GetBreastPoolEntries 的 IsLeft）。</summary>
@@ -248,6 +251,15 @@
         </member>
         <member name="P:MilkCum.Milk.Comps.CompEquallyMilkable.Active">
             <summary>仅做纯判断，不修改健康系统。无乳房（无乳池）时不执行泌乳逻辑，见 记忆库/design/泌乳前提-仅在有乳房时。Hediff 的增删在 CompTick 的 EnsureLactatingHediffFromConditions 中执行。</summary>
+        </member>
+        <member name="P:MilkCum.Milk.Comps.CompEquallyMilkable.ActiveAndFull">
+            <summary>
+            可挤判定（new：基类属性非 virtual）。小乳近满即可；大乳满到约 1 池单位可挤；
+            大乳残量 ≥ MinGatherablePool 也可挤完。经基类引用时依赖 SyncBaseFullness 编码。见记忆库/domain/快速参考。
+            </summary>
+        </member>
+        <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.IsMilkReadyToGather">
+            <summary>当前池量是否达到工单可挤阈值（与 <see cref="P:MilkCum.Milk.Comps.CompEquallyMilkable.ActiveAndFull"/> 同口径，供 UI/调试）。</summary>
         </member>
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.EnsureLactatingHediffFromConditions">
             <summary>根据基因/物种/设置维护 Lactating Hediff（增删与 Severity），仅在 CompTick 调用，避免 Active getter 产生副作用。</summary>
@@ -284,7 +296,8 @@
         </member>
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.Gathered(Verse.Pawn)">
             <summary>
-            挤奶：从所有乳房对按顺序扣量（与 DrainForConsume 一致），再按实际扣量产出奶。
+            挤奶：按 DrainForConsume 扣池，再按实际扣量产出奶。<b>1 池单位 → 1 件</b>（与 MilkNutrition / 吸奶同口径）；
+            milkAmount（fResourceAmount）仅为单次可排池上限。
             </summary>
         </member>
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.TryTriggerMastitis">
@@ -423,7 +436,10 @@
             <param name="reason"></param>
         </member>
         <member name="M:MilkCum.Milk.HarmonyPatches.HediffComp_Chargeable_Patch.GreedyConsume_Prefix(Verse.HediffComp_Chargeable,System.Single@,System.Single)">
-            <summary>吸奶时从池扣量：按「从第一对开始、选最满一侧、依次吃到饱」从 CompEquallyMilkable 扣奶，再同步 Charge（见 Docs/泌乳系统逻辑图）。</summary>
+            <summary>
+            吸奶：desiredCharge / 返回值均为「营养」单位（见 FoodEnergyHelper.TryConsumeBreastMilk）。
+            1 池单位 = 1 件奶 = CachedNutrition；扣池 nutrition/PerPoolUnit，返回 drained×PerPoolUnit（真正 1:1）。
+            </summary>
         </member>
         <member name="M:MilkCum.Milk.HarmonyPatches.WorkGiverPatches.Play_JobOnThing_Prefix(Verse.Pawn,Verse.Thing,Verse.AI.Job@)">
             <summary>
@@ -484,7 +500,7 @@
         </member>
         <member name="M:MilkCum.Milk.HarmonyPatches.Need_Food_Patch.GetTipString_PostFix(RimWorld.Need_Food,System.String@)">
             <summary>
-            Add hunger rate from lactating to food need tip string
+            饱食度悬停：原版饥饿倍率段（若尚未有）+ 泌乳 CurLevel 额外扣除（与 NeedInterval 补丁同口径）。
             </summary>
         </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.Need_Food_LactatingNutrition_Patch">
@@ -584,7 +600,41 @@
             <summary>剂量转 L 系数 C_dose：ΔL = Δs × C_dose × E_tol(t_before)。默认 1。</summary>
         </member>
         <member name="F:MilkCum.Milk.Helpers.PoolModelConstants.NutritionPerPoolUnit">
-            <summary>1 池单位对应的营养：ExtraNutritionPerDay = flow × 本值；改池容量或 L 单位时只改此处即可保持平衡。</summary>
+            <summary>
+            回退值：与原版 <c>Milk</c> 的 Nutrition（0.05）一致。
+            实际换算请用 <see cref="M:MilkCum.Milk.Helpers.MilkNutrition.PerPoolUnit(Verse.Pawn)"/>——1 池单位 = 1 份奶物品 = 该物品 CachedNutrition。
+            </summary>
+        </member>
+        <member name="F:MilkCum.Milk.Helpers.PoolModelConstants.MinGatherablePool">
+            <summary>工单可挤的最低池量（约半件量级，RoundRandom 仍可能出 1）。避免浮点残渣触发挤奶。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Helpers.PoolModelConstants.MilkReadyNearlyFullRatio">
+            <summary>小乳「近满」比例：总容量&lt;1 时，达到 maxFullness×本值即可 ActiveAndFull（不再要求绝对 ≥1）。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Helpers.PoolModelConstants.ReferenceBreastSeverityForFlow">
+            <summary>流速弱同比参考 Severity（×容量系数 = 单侧参考容量）。标准 0.5×coeff → 单侧 ref；倍率 = √(cap/ref)，避免大乳流速/耗粮完全翻倍。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Helpers.PoolModelConstants.BreastSizeFlowScaleMin">
+            <summary>容量→流速弱同比倍率下限。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Helpers.PoolModelConstants.BreastSizeFlowScaleMax">
+            <summary>容量→流速弱同比倍率上限（√4=2，再钳到此值防极端）。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.Helpers.MilkNutrition">
+            <summary>
+            池单位 ↔ 挤出物品 ↔ 吸奶获得营养 的统一换算。
+            约定：1 池单位 → Gathered 产出 1 件奶；能耗与吸奶均按该件 <c>CachedNutrition</c> 计（与原版动物奶同数量级）。
+            见 记忆库/docs/灌满双乳能量消耗模拟、记忆库/domain/代码常量与公式对应。
+            </summary>
+        </member>
+        <member name="F:MilkCum.Milk.Helpers.MilkNutrition.VanillaMilkNutritionFallback">
+            <summary>原版牛奶 Nutrition，作无 Def / 非食物奶时的回退。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.MilkNutrition.PerPoolUnit(Verse.Pawn)">
+            <summary>1 池单位对应的可食营养（= 该 pawn 奶物品的 CachedNutrition，≤0 时回退 0.05）。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.MilkNutrition.PerPoolUnit(Verse.ThingDef)">
+            <summary>1 池单位对应的可食营养（= milkDef.CachedNutrition，≤0 时回退 0.05）。</summary>
         </member>
         <member name="T:MilkCum.Milk.Helpers.DubsBadHygieneIntegration">
             <summary>可选联动：Dubs Bad Hygiene。当 DBH 已加载时，乳腺炎/堵塞的「卫生」触发可基于 DBH 的 Hygiene 需求；否则使用房间清洁度。</summary>
@@ -659,7 +709,7 @@
             <summary>右乳流速倍率：与容量一致，每个 hediff 表示一对，所有 hediff 的 fluidMultiplier 之和计入右。无乳房 hediff 时 0。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetMilkFlowMultipliersFromRJW(Verse.Pawn,System.Single@,System.Single@)">
-            <summary>左右池流速倍率（与容量一致：每个 hediff 表示一对，左/右均为所有 hediff 的 fluidMultiplier 之和）。无 RJW 乳房 hediff 时 0/0。</summary>
+            <summary>左右池流速倍率：每个 hediff 为 fluid×容量开方弱同比（与 GetBreastPoolEntries 一致），左/右均为各 hediff 之和。无 RJW 乳房 hediff 时 0/0。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetPoolKeyForBreastHediff(Verse.Pawn,Verse.Hediff)">
             <summary>健康页悬停：给定乳房 hediff（须在 GetBreastList 中或与列表中某项 def+Part 一致），返回其对应的池 key（与 GetBreastPoolEntries 一致）。统一为 baseKey_i，每对唯一。</summary>
@@ -684,6 +734,18 @@
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetGenitalsPart(Verse.Pawn)">
             <summary>获取“生殖器”身体部位，用于将精液相关 hediff 挂在健康页的生殖器行。优先使用 RJW Genital_Helper.get_genitalsBPR，否则从身体中找 Genitals 或 Anus。无合适部位时返回 null。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.FoodEnergyHelper.LactationExtraNutritionBasisFactor">
+            <summary>设置「泌乳额外营养系数」相对 150 的倍率；与 Need_Food 补丁实扣一致。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.FoodEnergyHelper.GetAppliedLactationExtraNutritionPerDay(Verse.Pawn,System.Single@,System.Boolean@)">
+            <summary>
+            当前实际从饱食度扣除的额外营养/天（已乘 basis，池满为 0）。
+            rawInstant = ExtraNutritionPerDay（未乘 basis）仅供对照。
+            </summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.FoodEnergyHelper.GetFillCycleNutritionEstimate(Verse.Pawn)">
+            <summary>挤空再灌满一整池的约计营养（= maxFullness × PerPoolUnit × basis），与瞬时流速无关。</summary>
         </member>
         <member name="F:MilkCum.Milk.Jobs.JobDriver_EquallyMilk.workTotal">
             <summary>按容量量化：本次挤奶所需工作量，由 MilkAmount 与池满度计算。</summary>
@@ -1406,7 +1468,11 @@
             <summary>指定侧的 R，无记录时为 0（用于显示/平均）。</summary>
         </member>
         <member name="M:HediffComp_EqualMilkingLactating.GetLetdownReflexFlowMultiplier(System.String)">
-            <summary>进水流速的 R 倍率（按侧）：无刺激（该侧无记录）时=1；有刺激时加成模式=1+R×(boost-1)，否则=R（衰减后不低于 minR）。</summary>
+            <summary>
+            进水流速的 R 倍率（按侧）：无刺激（无 key）=1。
+            加成模式（boost&gt;1）：1+R×(boost−1)，用原始 R、不抬 minR；R≈0 时回到 1（与文档 §12.6 一致）。
+            旧模式：倍率=R，衰减后不低于 minR。
+            </summary>
         </member>
         <member name="M:HediffComp_EqualMilkingLactating.GetLetdownReflexFlowMultiplier">
             <summary>进水流速的 R 倍率（全侧平均，用于总产奶效率一行显示）。</summary>
@@ -1442,10 +1508,10 @@
             <summary>泌乳结束：清空双池、移除 Lactating hediff。</summary>
         </member>
         <member name="M:HediffComp_EqualMilkingLactating.ExtraNutritionPerDay">
-            <summary>灌满期间额外营养/天：与产奶流速平衡，flow（池单位/天）× NutritionPerPoolUnit；满池后不额外消耗。</summary>
+            <summary>灌满期间额外营养/天：与产奶流速平衡，flow（池单位/天）× 奶物品 Nutrition（1 池=1 件）；满池后不额外消耗。</summary>
         </member>
         <member name="M:HediffComp_EqualMilkingLactating.ExtraEnergyPerDay">
-            <summary>机械体灌满期间额外能量/天：与产奶流速 1:1 平衡，flowPerDay（池单位/天）× nutritionToEnergyFactor；满池后不额外消耗。</summary>
+            <summary>机械体灌满期间额外能量/天：flow × 奶 Nutrition × nutritionToEnergyFactor（与人形营养 1:1 同口径）；满池后不额外消耗。</summary>
         </member>
         <member name="M:HediffComp_EqualMilkingLactating.GetFlowPerDay">
             <summary>当前产奶流速（池单位/天）= 左池流速 + 右池流速；与 CompEquallyMilkable 一致。启用四层时：驱动可用 D_eff=L·H(L)，再乘 PressureFactor(P)×R（见 Docs 第十二节）。</summary>

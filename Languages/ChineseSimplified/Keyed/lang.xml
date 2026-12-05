@@ -199,8 +199,32 @@
     <EM.MilkQuality>乳汁质量：{0}</EM.MilkQuality>
     <EM.LactatingProductRate>产物倍率：{0} x{1}</EM.LactatingProductRate>
     <EM.LactatingProductLine>{0}：x{1}</EM.LactatingProductLine>
+    <EM.LactatingProductNutritionLine>折合可食营养约 {0}</EM.LactatingProductNutritionLine>
     <EM.LactatingExtraNutrition>额外营养消耗：{0} / 天</EM.LactatingExtraNutrition>
     <EM.LactatingExtraNutritionShort>额外营养：{0} / 天</EM.LactatingExtraNutritionShort>
+    <EM.LactatingExtraNutritionInstant>额外营养（瞬时，池未满）：{0} / 天</EM.LactatingExtraNutritionInstant>
+    <EM.LactatingExtraNutritionFillCycle>挤空再灌满约 {0} 营养（与流速无关，非日扣粮）</EM.LactatingExtraNutritionFillCycle>
+    <EM.LactatingExtraNutritionPoolFull>额外营养：0（池已满，当前不扣饱食度）</EM.LactatingExtraNutritionPoolFull>
+    <EM.FoodTipLactationExtra>泌乳额外饱食度：-{0} / 天（池未满时）</EM.FoodTipLactationExtra>
+    <EM.FoodTipLactationPoolFull>泌乳：池已满，当前不额外扣饱食度</EM.FoodTipLactationPoolFull>
+    <EM.FoodTipLactationFillCycle>挤空再灌满约 {0} 营养</EM.FoodTipLactationFillCycle>
+    <EM.FoodTipLactationReabsorb>泌乳回缩吸收：+{0} / 天</EM.FoodTipLactationReabsorb>
+    <!-- 精简悬停（哺乳期 / 饱食度） -->
+    <EM.TipStorage>储量 {0} / {1}（{2}）</EM.TipStorage>
+    <EM.TipStorageStretch>储量 {0} / {1}（{2}）· 扩展 {3}</EM.TipStorageStretch>
+    <EM.TipFlow>流速 {0} / 天</EM.TipFlow>
+    <EM.TipFlowFull>流速 0（池满）</EM.TipFlowFull>
+    <EM.TipFlowFullReabsorb>流速 0（池满）· 回缩 +{0}/天</EM.TipFlowFullReabsorb>
+    <EM.TipProduct>产物 {0} ×{1}（≈{2} 营养）</EM.TipProduct>
+    <EM.TipHungerFilling>耗粮 −{0}/天（灌满中）· 满池约 {1}</EM.TipHungerFilling>
+    <EM.TipHungerFull>耗粮 0（池满）· 满池约 {0}</EM.TipHungerFull>
+    <EM.TipHungerFillOnly>满池约 {0} 营养</EM.TipHungerFillOnly>
+    <EM.TipCycle>周期 {0} 天</EM.TipCycle>
+    <EM.TipCycleDose>周期 {0} 天 · ≈{1} 剂</EM.TipCycleDose>
+    <EM.FoodTipLactationCompactFilling>泌乳耗粮 −{0}/天（灌满中）· 满池约 {1}</EM.FoodTipLactationCompactFilling>
+    <EM.FoodTipLactationCompactFull>泌乳耗粮 0（池满）· 满池约 {0}</EM.FoodTipLactationCompactFull>
+    <EM.FoodTipLactationCompactIdle>泌乳 · 满池约 {0} 营养</EM.FoodTipLactationCompactIdle>
+    <EM.FoodTipLactationReabsorbShort>回缩 +{0}/天</EM.FoodTipLactationReabsorbShort>
     <EM.PoolRemainingDaysLine>剩余天数：{0}</EM.PoolRemainingDaysLine>
     <EM.AbsorptionDelayRemaining>剩余时间：{0}</EM.AbsorptionDelayRemaining>
     <EM.AbsorptionDelayMinutes>{0} 分钟</EM.AbsorptionDelayMinutes>

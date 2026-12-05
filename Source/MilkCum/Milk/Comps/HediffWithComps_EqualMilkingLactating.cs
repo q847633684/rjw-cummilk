@@ -348,18 +348,25 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         return GetLetdownReflexRaw(sideKey);
     }
 
-    /// <summary>进水流速的 R 倍率（按侧）：无刺激（该侧无记录）时=1；有刺激时加成模式=1+R×(boost-1)，否则=R（衰减后不低于 minR）。</summary>
+    /// <summary>
+    /// 进水流速的 R 倍率（按侧）：无刺激（无 key）=1。
+    /// 加成模式（boost&gt;1）：1+R×(boost−1)，用原始 R、不抬 minR；R≈0 时回到 1（与文档 §12.6 一致）。
+    /// 旧模式：倍率=R，衰减后不低于 minR。
+    /// </summary>
     public float GetLetdownReflexFlowMultiplier(string sideKey)
     {
         if (!EqualMilkingSettings.enableLetdownReflex) return 1f;
         if (string.IsNullOrEmpty(sideKey) || letdownReflexByKey == null || !letdownReflexByKey.TryGetValue(sideKey, out float rVal))
             return 1f;
-        float minR = Mathf.Clamp01(EqualMilkingSettings.letdownReflexMin);
-        float r = Mathf.Max(minR, Mathf.Clamp01(rVal));
+        float rRaw = Mathf.Clamp01(rVal);
         float boost = Mathf.Clamp(EqualMilkingSettings.letdownReflexBoostMultiplier, 1f, 3f);
         if (boost > 1f)
-            return Mathf.Max(1f, 1f + r * (boost - 1f));
-        return r;
+        {
+            if (rRaw < 1E-5f) return 1f;
+            return Mathf.Max(1f, 1f + rRaw * (boost - 1f));
+        }
+        float minR = Mathf.Clamp01(EqualMilkingSettings.letdownReflexMin);
+        return Mathf.Max(minR, rRaw);
     }
 
     /// <summary>进水流速的 R 倍率（全侧平均，用于总产奶效率一行显示）。</summary>
@@ -394,7 +401,12 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             }
             float r = letdownReflexByKey[key] * Mathf.Exp(-lambda * deltaTMinutes);
             if (!boostMode && minR >= 1E-5f && r < minR) r = minR;
-            if (r < 1E-5f) r = 0f;
+            if (r < 1E-5f)
+            {
+                // 加成模式：清掉 key，使倍率回到「无刺激=1」；旧模式保留 0 亦可
+                toRemove.Add(key);
+                continue;
+            }
             letdownReflexByKey[key] = r;
         }
         foreach (string key in toRemove)
@@ -503,19 +515,19 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         CompEquallyMilkable?.ClearPools();
         Pawn.health.RemoveHediff(parent);
     }
-    /// <summary>灌满期间额外营养/天：与产奶流速平衡，flow（池单位/天）× NutritionPerPoolUnit；满池后不额外消耗。</summary>
+    /// <summary>灌满期间额外营养/天：与产奶流速平衡，flow（池单位/天）× 奶物品 Nutrition（1 池=1 件）；满池后不额外消耗。</summary>
     public float ExtraNutritionPerDay()
     {
         if (Pawn.needs?.food == null) return 0f;
         float flow = GetFlowPerDay();
-        return flow * PoolModelConstants.NutritionPerPoolUnit;
+        return flow * MilkNutrition.PerPoolUnit(Pawn);
     }
-    /// <summary>机械体灌满期间额外能量/天：与产奶流速 1:1 平衡，flowPerDay（池单位/天）× nutritionToEnergyFactor；满池后不额外消耗。</summary>
+    /// <summary>机械体灌满期间额外能量/天：flow × 奶 Nutrition × nutritionToEnergyFactor（与人形营养 1:1 同口径）；满池后不额外消耗。</summary>
     public float ExtraEnergyPerDay()
     {
         if (Pawn.needs?.energy == null) return 0f;
         float flow = GetFlowPerDay();
-        return flow * EqualMilkingSettings.nutritionToEnergyFactor;
+        return flow * MilkNutrition.PerPoolUnit(Pawn) * EqualMilkingSettings.nutritionToEnergyFactor;
     }
     /// <summary>当前产奶流速（池单位/天）= 左池流速 + 右池流速；与 CompEquallyMilkable 一致。启用四层时：驱动可用 D_eff=L·H(L)，再乘 PressureFactor(P)×R（见 Docs 第十二节）。</summary>
     internal float GetFlowPerDay()
@@ -667,7 +679,7 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             bool isShrinking = reabsorbed > 0f;
             float growthSpeed = PawnUtility.BodyResourceGrowthSpeed(Pawn);
 
-            // 1. 状态总括（仅一行：产奶中 / 池满 / 池满回缩中 / 饥饿红字）
+            // 精简悬停：状态一行 + 储量/流速/产物/耗粮/周期各一行（详情左右侧在乳房 hediff / DevMode）
             if (growthSpeed == 0f)
                 lines.Add("LactatingStoppedBecauseHungry".Translate().Colorize(ColorLibrary.RedReadable));
             else if (isFull)
@@ -675,68 +687,76 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             else
                 lines.Add("EM.LactatingStateProducing".Translate());
 
-            lines.Add("");
-            // 2. 储量
-            lines.Add("EM.PoolSectionStorage".Translate());
             if (CompEquallyMilkable != null)
             {
                 float baseTotal = Mathf.Max(0.01f, Pawn.GetLeftBreastCapacityFactor() + Pawn.GetRightBreastCapacityFactor());
-                string totalPercentStr = baseTotal >= 0.001f ? (totalMilk / baseTotal).ToStringPercent() : "0%";
-                lines.Add("  " + "EM.PoolBreastTotalMilkLine".Translate(
-                    totalMilk.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
-                    baseTotal.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
-                    totalPercentStr));
-                lines.Add("  " + "EM.PoolBreastStretchCapLine".Translate(maxF.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
-            };
+                string pct = baseTotal >= 0.001f ? (totalMilk / baseTotal).ToStringPercent() : "0%";
+                string milkStr = totalMilk.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);
+                string baseStr = baseTotal.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);
+                string stretchStr = maxF.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);
+                // 储量：奶量/基础容量（%）· 扩展上限（仅当扩展>基础时写出）
+                if (maxF > baseTotal + 0.01f)
+                    lines.Add("EM.TipStorageStretch".Translate(milkStr, baseStr, pct, stretchStr));
+                else
+                    lines.Add("EM.TipStorage".Translate(milkStr, baseStr, pct));
+            }
 
-            // 3. 流速
-            lines.Add("EM.PoolSectionFlow".Translate());
             if (growthSpeed > 0f)
             {
                 if (isFull)
                 {
-                    lines.Add("  " + "EM.MilkFlowStoppedFull".Translate());
                     if (isShrinking)
-                        lines.Add("  " + "EM.ReabsorbedNutritionPerDay".Translate(reabsorbed.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
+                        lines.Add("EM.TipFlowFullReabsorb".Translate(reabsorbed.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
+                    else
+                        lines.Add("EM.TipFlowFull".Translate());
                 }
                 else
                 {
                     var b = GetFlowPerDayBreakdown();
-                    lines.Add("  " + "EM.PoolBreastTotalFlowLine".Translate(b.TotalFlow.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
-                }
-            };
-
-            // 4. 产物
-            lines.Add("EM.PoolSectionProduct".Translate());
-            if (CompEquallyMilkable != null)
-            {
-                if (Pawn.MilkDef() != null)
-                    lines.Add("  " + "EM.LactatingProductLine".Translate(Pawn.MilkDef().label, (Pawn.MilkAmount() * totalMilk).ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
-                if (EqualMilkingSettings.enableMilkQuality)
-                {
-                    float q = GetMilkQuality();
-                    lines.Add("  " + "EM.MilkQuality".Translate(q.ToStringPercent()));
+                    lines.Add("EM.TipFlow".Translate(b.TotalFlow.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
                 }
             }
-            else if (Pawn.MilkDef() != null)
+
+            ThingDef milkDef = Pawn.MilkDef();
+            if (milkDef != null)
             {
-                lines.Add("  " + (Lang.MilkFullness + ": " + (Charge / maxF).ToStringPercent()));
-                lines.Add("  " + "EM.LactatingProductLine".Translate(Pawn.MilkDef().label, (Pawn.MilkAmount() * (CompEquallyMilkable?.Fullness ?? 0f)).ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
-            };
+                float estiItems = CompEquallyMilkable != null ? totalMilk : Charge;
+                float estiNutri = estiItems * MilkNutrition.PerPoolUnit(Pawn);
+                string productLine = "EM.TipProduct".Translate(
+                    milkDef.label,
+                    estiItems.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
+                    estiNutri.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));
+                if (EqualMilkingSettings.enableMilkQuality)
+                    productLine += " · " + "EM.MilkQuality".Translate(GetMilkQuality().ToStringPercent());
+                lines.Add(productLine);
+            }
 
-            // 5. 消耗
-            lines.Add("EM.PoolSectionConsumption".Translate());
-            if (growthSpeed > 0f && !isFull && Pawn.needs?.food != null)
-                lines.Add("  " + "EM.LactatingExtraNutritionShort".Translate(ExtraNutritionPerDay().ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
+            if (Pawn.needs?.food != null)
+            {
+                float applied = FoodEnergyHelper.GetAppliedLactationExtraNutritionPerDay(Pawn, out _, out bool poolFullNow);
+                float fillOnce = FoodEnergyHelper.GetFillCycleNutritionEstimate(Pawn);
+                string fillStr = fillOnce.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);
+                if (poolFullNow)
+                    lines.Add("EM.TipHungerFull".Translate(fillStr));
+                else if (growthSpeed > 0f && applied > 1E-5f)
+                    lines.Add("EM.TipHungerFilling".Translate(
+                        applied.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
+                        fillStr));
+                else if (fillOnce > 1E-5f)
+                    lines.Add("EM.TipHungerFillOnly".Translate(fillStr));
+            }
             else if (growthSpeed > 0f && !isFull && Pawn.needs?.energy != null)
-                lines.Add("  " + ("CurrentMechEnergyFallPerDay".Translate() + ": " + ExtraEnergyPerDay().ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
+            {
+                lines.Add("CurrentMechEnergyFallPerDay".Translate() + ": "
+                    + ExtraEnergyPerDay().ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));
+            }
 
-            // 6. 周期
-            lines.Add("EM.PoolSectionCycle".Translate());
-            lines.Add("  " + ("EM.PoolRemainingDays".Translate() + ": " + (IsPermanentLactation ? Lang.Permanent : RemainingDays.ToString("F1"))));
+            string daysStr = IsPermanentLactation ? Lang.Permanent : RemainingDays.ToString("F1");
             float oneDoseL = 0.5f * PoolModelConstants.DoseToLFactor;
             if (oneDoseL > 0f && currentLactationAmount > 0f)
-                lines.Add("  " + "EM.EquivalentDose".Translate((currentLactationAmount / oneDoseL).ToString("F1")));
+                lines.Add("EM.TipCycleDose".Translate(daysStr, (currentLactationAmount / oneDoseL).ToString("F1")));
+            else
+                lines.Add("EM.TipCycle".Translate(daysStr));
 
             return lines.Count > 0 ? string.Join("\n", lines) : base.CompTipStringExtra;
             }

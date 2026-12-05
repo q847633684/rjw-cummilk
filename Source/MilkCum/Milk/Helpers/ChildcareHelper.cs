@@ -44,7 +44,8 @@ public static class ChildcareHelper
         if (feeder.MilkDef().ingestible.CachedNutrition <= 0)
         {
             float nonNutritionConsumed = hediffComp_Chargeable.GreedyConsume(toConsumeInTicks);
-            feeder.CompEquallyMilkable().breastfedAmount += nonNutritionConsumed * Constants.MILK_CHARGE_FACTOR;
+            // 进度按池单位：累计 breastfedAmount，× MilkAmount ≥ 1 时记一次完整哺乳
+            feeder.CompEquallyMilkable().breastfedAmount += nonNutritionConsumed / Mathf.Max(1f, feeder.MilkAmount());
             return nonNutritionConsumed != wanted
                 && Mathf.Approximately(nonNutritionConsumed, toConsumeInTicks)
                 && !Mathf.Approximately(feeder.CompEquallyMilkable().breastfedAmount * feeder.MilkAmount(), 1f);
@@ -58,7 +59,10 @@ public static class ChildcareHelper
         }
         Pawn_IdeoTracker ideo = baby.ideo;
         ideo?.IncreaseIdeoExposureIfBabyTick(feeder.Ideo, 1);
-        feeder.CompEquallyMilkable().breastfedAmount += consumed * Constants.MILK_CHARGE_FACTOR;
+        // consumed 为营养；折回池单位后按 MilkAmount 归一，使「约 1 池单位」触发完整哺乳记忆（与旧 1:1 进度一致）
+        float nutriPer = MilkNutrition.PerPoolUnit(feeder);
+        float poolDrained = nutriPer > 1E-6f ? consumed / nutriPer : consumed;
+        feeder.CompEquallyMilkable().breastfedAmount += poolDrained / Mathf.Max(1f, feeder.MilkAmount());
         return consumed != wanted && Mathf.Approximately(consumed, toConsume);
     }
     internal static Toil Breastfeed(Pawn pawn, Pawn baby, Action readyForNextToil)
