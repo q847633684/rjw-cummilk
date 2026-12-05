@@ -10,129 +10,286 @@ using Verse;
 using static MilkCum.Milk.Helpers.Constants;
 
 namespace MilkCum.UI;
+
+/// <summary>
+/// 产奶表：固定列宽 + 斑马纹；顶栏批量操作 + 类型芯片 + 名字搜索。
+/// 保持「配置表」形态，不改成 Listing，也不套用游戏内 PawnTable。
+/// </summary>
 public class Widget_MilkableTable
 {
-    private readonly Dictionary<string, RaceMilkType> namesToProducts;
-    private Vector2 scrollPosition = Vector2.zero;
-    public Widget_MilkableTable(Dictionary<string, RaceMilkType> namesToProducts)
-    {
-        this.namesToProducts = namesToProducts;
-    }
-    public void Draw(Rect inRect)
-    {
-        WidgetRow widgetRow = new(inRect.x, inRect.y, UIDirection.RightThenDown, inRect.width);
-        if (widgetRow.ButtonText(Lang.Join(Lang.Allow, Lang.All), null, true, true, true, null)) { AllowMilkAll(); }
-        if (widgetRow.ButtonText(Lang.ResetAll, null, true, true, true, null)) { RestoreVanilla(); }
-        if (widgetRow.ButtonText(Lang.Join(Lang.Forbid, Lang.All), null, true, true, true, null)) { ForbidMilkAll(); }
-        Rect tableRect = new(inRect.x, inRect.y + UNIT_SIZE, inRect.width, inRect.height - UNIT_SIZE);
-        SetupTable(tableRect, ref this.scrollPosition);
-    }
-	private void SetupTable(Rect rect, ref Vector2 scrollPosition)
+	const float WIcon = 1f;
+	const float WName = 6.5f;
+	const float WCheck = 2.5f;
+	const float WProduct = 7f;
+	const float WAmount = 3.5f;
+
+	enum RaceFilter { All, Humanlike, Animal, Mechanoid, MilkableOnly }
+
+	readonly Dictionary<string, RaceMilkType> namesToProducts;
+	Vector2 scrollPosition = Vector2.zero;
+	string nameFilter = "";
+	RaceFilter raceFilter = RaceFilter.Humanlike;
+	IEnumerable<ThingDef> cachedItemDefs;
+
+	public Widget_MilkableTable(Dictionary<string, RaceMilkType> namesToProducts)
+	{
+		this.namesToProducts = namesToProducts;
+	}
+
+	static float TotalRowWidth => (WIcon + WName + WCheck + WProduct + WAmount) * UNIT_SIZE;
+
+	public void Draw(Rect inRect)
+	{
+		float y = inRect.y;
+		// 批量操作
+		WidgetRow widgetRow = new(inRect.x, y, UIDirection.RightThenDown, inRect.width);
+		if (widgetRow.ButtonText(Lang.Join(Lang.Allow, Lang.All), null, true, true, true, null)) AllowMilkAll();
+		if (widgetRow.ButtonText(Lang.ResetAll, null, true, true, true, null)) RestoreVanilla();
+		if (widgetRow.ButtonText(Lang.Join(Lang.Forbid, Lang.All), null, true, true, true, null)) ForbidMilkAll();
+		y += UNIT_SIZE + 2f;
+
+		// 类型芯片 + 名字搜索
+		float filterH = DrawFilterBar(new Rect(inRect.x, y, inRect.width, UNIT_SIZE + 4f));
+		y += filterH + 2f;
+
+		Rect tableRect = new(inRect.x, y, inRect.width, inRect.yMax - y);
+		DrawTable(tableRect);
+	}
+
+	float DrawFilterBar(Rect rect)
+	{
+		string[] labels =
+		{
+			"EM.FilterAll".Translate(),
+			"EM.FilterHumanlike".Translate(),
+			"EM.FilterAnimal".Translate(),
+			"EM.FilterMechanoid".Translate(),
+			"EM.FilterMilkableOnly".Translate()
+		};
+		float chipH = SettingsUi.ChipsHeight(labels, rect.width * 0.62f);
+		Rect chipRect = new(rect.x, rect.y, rect.width * 0.62f, Mathf.Max(chipH, UNIT_SIZE));
+		int sel = (int)raceFilter;
+		SettingsUi.DrawChips(chipRect, labels, ref sel);
+		raceFilter = (RaceFilter)Mathf.Clamp(sel, 0, labels.Length - 1);
+
+		float searchW = Mathf.Min(220f, rect.width * 0.35f);
+		Rect searchRect = new(rect.xMax - searchW, rect.y, searchW, UNIT_SIZE);
+		nameFilter = Widgets.TextField(searchRect, nameFilter ?? "");
+		if (string.IsNullOrEmpty(nameFilter))
+		{
+			GUI.color = Color.gray;
+			Text.Anchor = TextAnchor.MiddleLeft;
+			Widgets.Label(searchRect.ContractedBy(4f, 0f), "EM.FilterNameHint".Translate());
+			Text.Anchor = TextAnchor.UpperLeft;
+			GUI.color = Color.white;
+		}
+		return Mathf.Max(chipRect.height, UNIT_SIZE);
+	}
+
+	void DrawTable(Rect rect)
 	{
 		IEnumerable<ThingDef> pawnDefs = EqualMilkingSettings.pawnDefs;
-		if (pawnDefs == null)
-			return;
-		IEnumerable<ThingDef> itemDefs = (from def in DefDatabase<ThingDef>.AllDefs where def.category == ThingCategory.Item && !def.IsApparel && !def.IsBuildingArtificial && !def.IsCorpse && !def.isUnfinishedThing && !def.IsWeapon select def).Distinct().OrderBy(def => def.defName);
-        Text.Font = GameFont.Small;
+		if (pawnDefs == null) return;
+		List<ThingDef> list = FilterDefs(pawnDefs).ToList();
+		cachedItemDefs ??= DefDatabase<ThingDef>.AllDefs
+			.Where(def => def.category == ThingCategory.Item && !def.IsApparel && !def.IsBuildingArtificial
+				&& !def.IsCorpse && !def.isUnfinishedThing && !def.IsWeapon)
+			.Distinct()
+			.OrderBy(def => def.defName)
+			.ToList();
 
-        WidgetRow widgetRow = new(rect.x, rect.y, UIDirection.RightThenDown, rect.width);
-        Text.Font = GameFont.Tiny;
-        string lactatingLabel = HediffDefOf.Lactating?.label ?? "Lactating";
-        widgetRow.Label(Lang.Pawn, UNIT_SIZE * 8, null);
-        widgetRow.Label(lactatingLabel, UNIT_SIZE * 3, null);
-        widgetRow.Label(Lang.MilkType, UNIT_SIZE * 6, Lang.MilkTypeDesc);
-        widgetRow.Label(Lang.MilkAmount, UNIT_SIZE * 3, Lang.MilkAmountDesc);
-        Text.Font = GameFont.Small;
-		Rect tableRect = new(rect.x, rect.y + UNIT_SIZE, rect.width, rect.height - UNIT_SIZE);
-		Rect scrollRect = new(tableRect.x, tableRect.y + UNIT_SIZE, tableRect.width - UNIT_SIZE, pawnDefs.Count() * UNIT_SIZE);
-		Widgets.BeginScrollView(tableRect, ref scrollPosition, scrollRect, true);
+		DrawHeaderRow(new Rect(rect.x, rect.y, rect.width, UNIT_SIZE));
+		// 命中数提示
+		Rect countR = new(rect.xMax - 120f, rect.y, 110f, UNIT_SIZE);
+		Text.Font = GameFont.Tiny;
+		GUI.color = Color.gray;
+		Text.Anchor = TextAnchor.MiddleRight;
+		Widgets.Label(countR, "EM.FilterCount".Translate(list.Count));
+		Text.Anchor = TextAnchor.UpperLeft;
+		Text.Font = GameFont.Small;
+		GUI.color = Color.white;
+
+		float viewW = Mathf.Max(rect.width - 16f, TotalRowWidth);
+		Rect viewRect = new(0f, 0f, viewW, Mathf.Max(list.Count, 1) * UNIT_SIZE);
+		Rect scrollOut = new(rect.x, rect.y + UNIT_SIZE, rect.width, rect.height - UNIT_SIZE);
+		Widgets.BeginScrollView(scrollOut, ref scrollPosition, viewRect, true);
 		try
 		{
-		using (IEnumerator<ThingDef> enumerator = pawnDefs.GetEnumerator())
-        {
-            float y_Offset = tableRect.y;
-            while (enumerator.MoveNext())
-            {
-                ThingDef pawnDef = enumerator.Current;
-                RaceMilkType product = namesToProducts.GetWithFallback(pawnDef.defName, new RaceMilkType());
-                y_Offset += UNIT_SIZE;
-                Widgets.ThingIcon(new Rect(tableRect.x, y_Offset, UNIT_SIZE, UNIT_SIZE), DefDatabase<ThingDef>.GetNamed(pawnDef.defName, true), null, null, 1f, null, null);
-                Widgets.Label(new Rect(tableRect.x + UNIT_SIZE, y_Offset, UNIT_SIZE * 9, UNIT_SIZE), pawnDef.DisplayText());
-                //Text.Font = GameFont.Tiny;
-                Widgets.Checkbox(new Vector2(tableRect.x + UNIT_SIZE * 10, y_Offset), ref product.isMilkable, UNIT_SIZE);
-                if (!product.isMilkable) { continue; } //Skip the rest of the row if the pawn is not milkable
-                SetupSelectProductButton(new Rect(tableRect.x + UNIT_SIZE * 11, y_Offset, UNIT_SIZE * 7, UNIT_SIZE), pawnDef, itemDefs);
-                string text = product.milkAmount.ToString();
-                Widgets.TextFieldNumeric(new Rect(tableRect.x + UNIT_SIZE * 19, y_Offset, UNIT_SIZE * 3, UNIT_SIZE), ref product.milkAmount, ref text, 1, 99999);
-            }
-        }
-        }
+			if (list.Count == 0)
+			{
+				Text.Anchor = TextAnchor.MiddleCenter;
+				GUI.color = Color.gray;
+				Widgets.Label(new Rect(0f, 0f, viewW, UNIT_SIZE * 2f), "EM.FilterEmpty".Translate());
+				GUI.color = Color.white;
+				Text.Anchor = TextAnchor.UpperLeft;
+			}
+			else
+			{
+				float y = 0f;
+				int i = 0;
+				foreach (ThingDef pawnDef in list)
+				{
+					RaceMilkType product = namesToProducts.GetWithFallback(pawnDef.defName, new RaceMilkType());
+					Rect row = new(0f, y, viewW, UNIT_SIZE);
+					if (i % 2 == 1)
+						Widgets.DrawHighlight(row);
+					DrawDataRow(row, pawnDef, product, cachedItemDefs);
+					y += UNIT_SIZE;
+					i++;
+				}
+			}
+		}
 		finally
 		{
 			Widgets.EndScrollView();
 		}
-    }
-    private void SetupSelectProductButton(Rect buttonRect, ThingDef currentOptionDef, IEnumerable<ThingDef> optionDefs)
-    {
-        ThingDef milkProductDef;
-        if (namesToProducts.TryGetValue(currentOptionDef.defName, out RaceMilkType product))
-        {
-            milkProductDef = string.IsNullOrEmpty(product.milkTypeDefName) ? null : DefDatabase<ThingDef>.GetNamedSilentFail(product.milkTypeDefName);
-        }
-        else
-        {
-            RaceMilkType newProduct = EqualMilkingSettings.GetDefaultMilkProduct(currentOptionDef);
-            namesToProducts.Add(currentOptionDef.defName, newProduct);
-            milkProductDef = string.IsNullOrEmpty(newProduct.milkTypeDefName) ? null : DefDatabase<ThingDef>.GetNamedSilentFail(newProduct.milkTypeDefName);
-        }
-        if (milkProductDef == null)
-            milkProductDef = DefDatabase<ThingDef>.GetNamedSilentFail("Milk") ?? EMDefOf.EM_HumanMilk; // 无奶类型时回退，避免 NRE
-        if (Widgets.ButtonText(buttonRect, "        " + milkProductDef.DisplayText(), true, true, true, TextAnchor.MiddleLeft))
-        {
-            Window_Search searchWindow = new(namesToProducts[currentOptionDef.defName].SetMilkType) { windowRect = new Rect(buttonRect.x, buttonRect.y, buttonRect.width, 500) };
-            Find.WindowStack.Add(searchWindow);
-        }
-        Widgets.DefIcon(new Rect(buttonRect.x, buttonRect.y, buttonRect.height, buttonRect.height), milkProductDef);
-    }
-    private void RestoreVanilla()
-    {
-        foreach (string defName in namesToProducts.Keys.ToList())
-        {
-            if (DefDatabase<ThingDef>.GetNamedSilentFail(defName) is ThingDef def)
-            {
-                namesToProducts[defName] = EqualMilkingSettings.GetDefaultMilkProduct(def);
-            }
-            else
-            {
-                namesToProducts.Remove(defName);
-            }
-        }
-    }
-    private void AllowMilkAll()
-    {
-        foreach (string defName in namesToProducts.Keys.ToList())
-        {
-            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
-            if (def == null)
-            {
-                namesToProducts.Remove(defName);
-                continue;
-            }
-            if (!namesToProducts[defName].isMilkable)
-            {
-                namesToProducts[defName] = EqualMilkingSettings.GetDefaultMilkProduct(def);
-                namesToProducts[defName].isMilkable = true;
-            }
+	}
 
-        }
-    }
-    private void ForbidMilkAll()
-    {
-        List<string> defNames = new(namesToProducts.Keys);
-        foreach (string defName in defNames)
-        {
-            namesToProducts[defName].isMilkable = false;
-        }
-    }
+	IEnumerable<ThingDef> FilterDefs(IEnumerable<ThingDef> all)
+	{
+		string q = (nameFilter ?? "").Trim();
+		bool hasQ = q.Length > 0;
+		foreach (ThingDef def in all)
+		{
+			if (def?.race == null) continue;
+			switch (raceFilter)
+			{
+				case RaceFilter.Humanlike:
+					if (!def.race.Humanlike) continue;
+					break;
+				case RaceFilter.Animal:
+					if (!def.race.Animal) continue;
+					break;
+				case RaceFilter.Mechanoid:
+					if (!def.race.IsMechanoid) continue;
+					break;
+				case RaceFilter.MilkableOnly:
+					if (!namesToProducts.TryGetValue(def.defName, out RaceMilkType enabled) || !enabled.isMilkable)
+						continue;
+					break;
+			}
+			if (hasQ)
+			{
+				string label = def.label ?? def.LabelCap.Resolve() ?? "";
+				string name = def.defName ?? "";
+				if (label.IndexOf(q, StringComparison.OrdinalIgnoreCase) < 0
+				    && name.IndexOf(q, StringComparison.OrdinalIgnoreCase) < 0)
+					continue;
+			}
+			yield return def;
+		}
+	}
 
+	void DrawHeaderRow(Rect row)
+	{
+		Text.Font = GameFont.Tiny;
+		GUI.color = Color.gray;
+		Widgets.Label(Cell(row, 0f, WIcon + WName), "EM.ColCreature".Translate());
+		Text.Anchor = TextAnchor.MiddleCenter;
+		Widgets.Label(Cell(row, WIcon + WName, WCheck), "EM.ColCanMilk".Translate());
+		Text.Anchor = TextAnchor.MiddleLeft;
+		Widgets.Label(Cell(row, WIcon + WName + WCheck, WProduct), "EM.ColProduct".Translate());
+		Widgets.Label(Cell(row, WIcon + WName + WCheck + WProduct, WAmount), "EM.ColYield".Translate());
+		Text.Font = GameFont.Small;
+		GUI.color = Color.white;
+		Text.Anchor = TextAnchor.UpperLeft;
+	}
+
+	void DrawDataRow(Rect row, ThingDef pawnDef, RaceMilkType product, IEnumerable<ThingDef> itemDefs)
+	{
+		Rect iconR = Cell(row, 0f, WIcon);
+		Rect nameR = Cell(row, WIcon, WName);
+		Rect checkR = Cell(row, WIcon + WName, WCheck);
+		Rect productR = Cell(row, WIcon + WName + WCheck, WProduct);
+		Rect amountR = Cell(row, WIcon + WName + WCheck + WProduct, WAmount);
+
+		Widgets.ThingIcon(iconR.ContractedBy(2f), pawnDef);
+		Text.Anchor = TextAnchor.MiddleLeft;
+		Widgets.Label(nameR, pawnDef.DisplayText());
+		Text.Anchor = TextAnchor.UpperLeft;
+
+		bool milkable = product.isMilkable;
+		float checkSize = UNIT_SIZE - 4f;
+		float checkX = checkR.x + (checkR.width - checkSize) * 0.5f;
+		float checkY = checkR.y + (checkR.height - checkSize) * 0.5f;
+		Widgets.Checkbox(new Vector2(checkX, checkY), ref milkable, checkSize);
+		product.isMilkable = milkable;
+
+		if (!milkable) return;
+
+		SetupSelectProductButton(productR.ContractedBy(1f), pawnDef, itemDefs);
+		string text = product.milkAmount.ToString();
+		Widgets.TextFieldNumeric(amountR.ContractedBy(1f), ref product.milkAmount, ref text, 1, 99999);
+	}
+
+	static Rect Cell(Rect row, float widthsBefore, float widthUnits)
+	{
+		return new Rect(row.x + widthsBefore * UNIT_SIZE, row.y, widthUnits * UNIT_SIZE, row.height);
+	}
+
+	void SetupSelectProductButton(Rect buttonRect, ThingDef currentOptionDef, IEnumerable<ThingDef> optionDefs)
+	{
+		ThingDef milkProductDef;
+		if (namesToProducts.TryGetValue(currentOptionDef.defName, out RaceMilkType product))
+		{
+			milkProductDef = string.IsNullOrEmpty(product.milkTypeDefName)
+				? null
+				: DefDatabase<ThingDef>.GetNamedSilentFail(product.milkTypeDefName);
+		}
+		else
+		{
+			RaceMilkType newProduct = EqualMilkingSettings.GetDefaultMilkProduct(currentOptionDef);
+			namesToProducts.Add(currentOptionDef.defName, newProduct);
+			milkProductDef = string.IsNullOrEmpty(newProduct.milkTypeDefName)
+				? null
+				: DefDatabase<ThingDef>.GetNamedSilentFail(newProduct.milkTypeDefName);
+		}
+		if (milkProductDef == null)
+			milkProductDef = DefDatabase<ThingDef>.GetNamedSilentFail("Milk") ?? EMDefOf.EM_HumanMilk;
+
+		if (Widgets.ButtonText(buttonRect, "        " + milkProductDef.DisplayText(), true, true, true, TextAnchor.MiddleLeft))
+		{
+			Window_Search searchWindow = new(namesToProducts[currentOptionDef.defName].SetMilkType)
+			{
+				windowRect = new Rect(buttonRect.x, buttonRect.y, buttonRect.width, 500)
+			};
+			Find.WindowStack.Add(searchWindow);
+		}
+		Widgets.DefIcon(new Rect(buttonRect.x + 2f, buttonRect.y + 2f, buttonRect.height - 4f, buttonRect.height - 4f), milkProductDef);
+	}
+
+	void RestoreVanilla()
+	{
+		foreach (string defName in namesToProducts.Keys.ToList())
+		{
+			if (DefDatabase<ThingDef>.GetNamedSilentFail(defName) is ThingDef def)
+				namesToProducts[defName] = EqualMilkingSettings.GetDefaultMilkProduct(def);
+			else
+				namesToProducts.Remove(defName);
+		}
+	}
+
+	void AllowMilkAll()
+	{
+		foreach (string defName in namesToProducts.Keys.ToList())
+		{
+			ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+			if (def == null)
+			{
+				namesToProducts.Remove(defName);
+				continue;
+			}
+			if (!namesToProducts[defName].isMilkable)
+			{
+				namesToProducts[defName] = EqualMilkingSettings.GetDefaultMilkProduct(def);
+				namesToProducts[defName].isMilkable = true;
+			}
+		}
+	}
+
+	void ForbidMilkAll()
+	{
+		foreach (string defName in namesToProducts.Keys.ToList())
+			namesToProducts[defName].isMilkable = false;
+	}
 }

@@ -2,7 +2,8 @@
     <StatDef>
         <defName>DrugDurationMultiplier</defName>
         <label>drug duration multiplier</label>
-        <category>PawnGeneral</category>
+        <!-- 1.7 无 PawnGeneral；BasicsPawn 为小人基础属性类 -->
+        <category>BasicsPawn</category>
         <defaultBaseValue>1.0</defaultBaseValue>
         <hideAtValue>1.0</hideAtValue>
         <toStringStyle>PercentZero</toStringStyle>

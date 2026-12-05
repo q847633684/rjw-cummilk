@@ -49,8 +49,12 @@
                         <designationCategory>VCHE_PipeNetworks</designationCategory>
                     </value>
                 </li>
-                <li Class="PatchOperationRemove">
-                    <xpath>Defs/DesignationCategoryDef[defName="EM_PipeNetworks"]</xpath>
+                <!-- 勿删除 EM_PipeNetworks：与 VCHE 合并后若 Remove，KeyPrefs 会刷「找不到 DesignationCategoryDef」 -->
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/DesignationCategoryDef[defName="EM_PipeNetworks"]/specialDesignatorClasses</xpath>
+                    <value>
+                        <specialDesignatorClasses />
+                    </value>
                 </li>
             </operations>
         </match>

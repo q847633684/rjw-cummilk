@@ -110,6 +110,9 @@
         <member name="F:MilkCum.Core.EqualMilkingSettings.milkQualityProtectionFactor">
             <summary>质量对乳腺炎阈值的保护系数；有效 I_crit = I_crit×(1 + 本值×MilkQuality)。</summary>
         </member>
+        <member name="F:MilkCum.Core.EqualMilkingSettings.mainTabIndex">
+            <summary>0=常规(默认) 1=按种族 2=哺乳 3=健康 4=联动。见 记忆库/design/设置UI-RJW风格导航。</summary>
+        </member>
         <member name="M:MilkCum.Core.EqualMilkingSettings.EnsureScribeDeepTypes">
             <summary>确保 Scribe_Deep 反序列化的对象类型正确，避免旧存档或类型变更导致 InvalidCastException。</summary>
         </member>
@@ -389,9 +392,6 @@
             Controls what to hide in auto feed ITab menu.
             </summary>
         </member>
-        <member name="T:MilkCum.Milk.HarmonyPatches.DrawRow_Delegate">
-            <summary>无静态状态：baby/feeder 通过参数传入，避免多窗口/多线程下串值。</summary>
-        </member>
         <member name="M:MilkCum.Milk.HarmonyPatches.ITab_Pawn_Feeding_Patch.GenerateFloatMenuOption_Postfix(Verse.FloatMenuOption@,Verse.AutofeedMode,RimWorld.ITab_Pawn_Feeding.BabyFeederPair)">
             <summary>
             Change label from Childcare to Breastfeed for appropriate feeder
@@ -467,18 +467,8 @@
         </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.CumpilationIntegration">
             <summary>
-            本 Mod 已合并 Cumpilation：为精液物品打产主(producer)，食用规则与奶制品一致(CompShowProducer + allowedConsumers)。
-            桶可关联床：仅床主可用空桶；占用时提示“不是你的桶”；共享卧室=混合精液。
-            7.13: 单源(ExtractCum、DeflateBucket 单主、Gathering from sex)设 producer；混合桶/清洁污物回收不设 producer。
-            </summary>
-        </member>
-        <member name="M:MilkCum.Milk.HarmonyPatches.CumpilationIntegration.JobGiver_Deflate_TryFindBucketFor_Postfix(Verse.Pawn,Verse.Thing@,System.Boolean@)">
-            <summary>Only allow bucket if CompCumBucketLink.CanPawnUse(pawn); otherwise clear result and prompt "not your cum bucket" when occupied. TryFindBucketFor returns bool and has (Pawn, out Thing).</summary>
-        </member>
-        <member name="M:MilkCum.Milk.HarmonyPatches.CumpilationIntegration.GetProducerFromBucketDeflate(System.Object,System.Object)">
-            <summary>
-            From JobDriver_DeflateBucket instance and current fluid, get the pawn to use as producer
-            by reading cumflationHediff's SourceStorage sources (same fluid, pick by weight).
+            本 Mod 已合并 Cumpilation：为精液物品打产主(producer)，食用规则与奶制品一致。
+            桶可关联床：仅床主可用空桶；占用时提示「不是你的桶」；共享卧室=混合精液。
             </summary>
         </member>
         <member name="M:MilkCum.Milk.HarmonyPatches.HaulAIUtility_Patch.HaulToCellStorageJob_Prefix(Verse.AI.Job@,Verse.Thing,Verse.IntVec3)">
@@ -544,7 +534,10 @@
             </summary>
         </member>
         <member name="M:MilkCum.Milk.HarmonyPatches.PackageIdAliasPatch.IsActive_Prefix(System.String,System.Boolean@)">
-            <summary>若本模已加载且查询的是被合并的旧 id，直接返回 true。</summary>
+            <summary>
+            若本模已加载且查询的是被合并的旧 id，直接返回 true。
+            参数名须为 <c>id</c>（RimWorld 1.7 ModsConfig.IsActive）；旧版若仍用 modPackageId，Harmony 会按位置匹配失败并打日志。
+            </summary>
         </member>
         <member name="M:MilkCum.Milk.HarmonyPatches.PackageIdAliasPatch.WarnIfRealCumpilationPresent">
             <summary>
@@ -820,14 +813,25 @@
         <member name="M:MilkCum.UI.PawnColumnWorker_ProducerRestrictions.ShouldShowFor(Verse.Pawn)">
             <summary>泌乳者或任意人形均可指定谁可食用我产出的奶/精液（合并后始终启用精液机制）。</summary>
         </member>
-        <member name="M:MilkCum.UI.Widget_AdvancedSettings.DrawSection(UnityEngine.Rect,System.Int32,System.Int32)">
-            <summary>主/子 Tab 结构下按区块绘制。mainTab 2=健康与风险，3=效率与界面，4=联动与扩展。</summary>
+        <member name="T:MilkCum.UI.SettingsUi">
+            <summary>
+            设置窗共用绘制：图标主 Tab、芯片子导航、可搜索 Listing 行。风格对齐 RJW（搜索 + 一行一项 + Tooltip）。
+            见 记忆库/design/设置UI-RJW风格导航。
+            </summary>
+        </member>
+        <member name="M:MilkCum.UI.SettingsUi.DrawIconTabs(UnityEngine.Rect,System.Collections.Generic.IReadOnlyList{MilkCum.UI.SettingsTabSpec},System.Int32@)">
+            <summary>等宽图标 Tab（RJW 式）。返回是否点中了新 Tab。</summary>
+        </member>
+        <member name="M:MilkCum.UI.SettingsUi.DrawChips(UnityEngine.Rect,System.Collections.Generic.IReadOnlyList{System.String},System.Int32@)">
+            <summary>扁芯片子导航（替代第二层 TabDrawer）。</summary>
+        </member>
+        <member name="T:MilkCum.UI.Widget_AdvancedSettings">
+            <summary>
+            选项页：Listing + GapLine 分组 + 搜索过滤。健康/常规/联动各一页，无子 Tab。
+            </summary>
         </member>
         <member name="M:MilkCum.UI.Widget_AdvancedSettings.DrawDevModeSection(UnityEngine.Rect)">
-            <summary>开发模式：选中小人的泌乳状态调试信息。仅在游戏中且有当前地图时访问 Selector，避免在 Mod 设置界面触发 Find.MapUI 的 InvalidCastException。</summary>
-        </member>
-        <member name="M:MilkCum.UI.Widget_AdvancedSettings.DrawBreastPoolBlock(Verse.Listing_Standard)">
-            <summary>乳房与池：容量、灌满时间、剩余天数等可调系数集中在此，带详细说明。</summary>
+            <summary>开发模式：选中小人的泌乳状态。仅游戏中访问 Selector。</summary>
         </member>
         <member name="M:MilkCum.UI.Widget_BreastfeedSettings.DrawOverview(UnityEngine.Rect)">
             <summary>主/子 Tab 结构下：仅绘制总览（营养→能量、哺乳时间）。</summary>
@@ -837,6 +841,15 @@
         </member>
         <member name="T:MilkCum.UI.Widget_CumpilationSettings">
             <summary>精液/Cumpilation 设置：膨胀、填充、覆盖、收集、泄精等，统一到主 mod 设置的一个 Tab。</summary>
+        </member>
+        <member name="T:MilkCum.UI.Widget_MilkableTable">
+            <summary>
+            产奶表：固定列宽 + 斑马纹；顶栏批量操作 + 类型芯片 + 名字搜索。
+            保持「配置表」形态，不改成 Listing，也不套用游戏内 PawnTable。
+            </summary>
+        </member>
+        <member name="T:MilkCum.UI.Widget_MilkTagsTable">
+            <summary>奶标签表：与产奶表相同的固定列对齐。</summary>
         </member>
         <member name="T:MilkCum.UI.Widget_RaceOverrides">
             <summary>种族覆盖子 Tab：白名单、黑名单。流速倍率已移至设置「RJW」区块与乳房容量一起。</summary>
@@ -1340,11 +1353,6 @@
             </summary>
             <param name="__result">The place to stand near a bucket</param>
             <returns>Run original method</returns>
-        </member>
-        <member name="T:Cumpilation.HarmonyInit">
-            <summary>
-            已合并进 EqualMilking：不再在此创建 Harmony，由 EqualMilking 主入口统一 PatchAll() 本程序集（含 Cumpilation 的 [HarmonyPatch]）。
-            </summary>
         </member>
         <member name="T:Cumpilation.Leaking.Settings">
             <summary>数据已统一到 EqualMilkingSettings；此类仅作代理，供 Cumpilation 代码读取。</summary>

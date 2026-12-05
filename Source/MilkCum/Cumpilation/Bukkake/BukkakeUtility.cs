@@ -55,7 +55,8 @@ namespace Cumpilation.Bukkake
                             (HediffCompProperties_BukkakeSpawnedByFluid)splashDef.comps.First(comp => comp is HediffCompProperties_BukkakeSpawnedByFluid);
                 if (spawnProps == null) continue;
 
-                float totalSeverityToSpawn = sexPartComp.FluidAmount / spawnProps.fluidRequiredForSeverityOne / receiver.BodySize;
+                float totalSeverityToSpawn = sexPartComp.FluidAmount / spawnProps.fluidRequiredForSeverityOne / receiver.BodySize
+                    * Settings.GlobaleBukkakeModifier;
                 if (totalSeverityToSpawn <= 0.1) continue;
 
                 var targets =

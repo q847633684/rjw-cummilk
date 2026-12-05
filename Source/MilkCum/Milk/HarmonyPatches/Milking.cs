@@ -213,53 +213,6 @@ public static class HediffSet_Remove_Patch
 // AnimalProductionUtility_Patch 已移除：原用于隐藏原版产奶统计行（Transpiler 替换 GetCompProperties 为返回 null），
 // 但该替换在信息卡构建 AnimalProductionStats 时易导致 NRE/越界，故改为不 patch。产奶类型/价值见主表格列。见 ADR-004。
 // RaceProperties.SpecialDisplayStats 补丁已移除：与信息卡统计构建流程冲突，导致物品/小人信息卡均无法打开。产奶类型与价值改由主表格列等展示。
-#if v1_5
-[HarmonyPatch(typeof(FloatMenuMakerMap))]
-public static class FloatMenuMakerMap_Patch
-{
-    /// <summary>
-    /// Add breastfeed and inject options to humanlike RMB menu
-    /// </summary>
-    [HarmonyPostfix]
-    [HarmonyPatch(nameof(FloatMenuMakerMap.AddHumanlikeOrders))]
-    public static void AddHumanlikeOrders_PostFix(Vector3 clickPos, Pawn pawn, ref List<FloatMenuOption> opts)
-    {
-        using IEnumerator<Thing> enumerator = pawn.Map.thingGrid.ThingsAt(clickPos.ToIntVec3()).GetEnumerator();
-        while (enumerator.MoveNext())
-        {
-            Thing thing = enumerator.Current;
-            // Load entity on platform
-            if (thing is Building_HoldingPlatform building_HoldingPlatform)
-            {
-                thing = building_HoldingPlatform.HeldPawn;
-            }
-            if (thing is Pawn target)
-            {
-                if (!pawn.CanReach(target, PathEndMode.Touch, Danger.Deadly, false, false, TraverseMode.ByPawn)) { continue; }
-                if (pawn != target)
-                {
-                    // Remove original breastfeed option
-                    foreach (FloatMenuOption opt in opts.ToList())
-                    {
-                        if (opt.Label.StartsWith("BabyCareBreastfeedUnable".Translate(target.Named("BABY")))
-                            || opt.Label.StartsWith("BabyCareBreastfeed".Translate(target.Named("BABY"))))
-                        {
-                            opts.Remove(opt);
-                        }
-                    }
-                    opts.AddRange(target.BreastfeedMenuOptions(pawn));
-                }
-                if (target.ShouldShowInjectMenu())
-                {
-                    opts.AddRange(target.InjectMenuOptions(pawn));
-                }
-
-            }
-        }
-    }
-}
-#endif
-
 /// <summary>设计原则 1：耐受/成瘾交给原版。本补丁仅挂接服用催乳剂后的「水池模型」逻辑（移除刚加的 Lactating、入队延迟、AddFromDrug）；成瘾判定与概率、耐受增减由原版 ChemicalDef + CompProperties_Drug + outcomeDoers/SeverityPerDay 驱动，此处不手写。</summary>
 public static class ProlactinAddictionPatch
 {

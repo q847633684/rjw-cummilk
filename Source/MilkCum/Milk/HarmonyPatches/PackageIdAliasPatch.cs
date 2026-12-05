@@ -46,10 +46,13 @@ public static class PackageIdAliasPatch
         }
     }
 
-    /// <summary>若本模已加载且查询的是被合并的旧 id，直接返回 true。</summary>
-    public static bool IsActive_Prefix(string modPackageId, ref bool __result)
+    /// <summary>
+    /// 若本模已加载且查询的是被合并的旧 id，直接返回 true。
+    /// 参数名须为 <c>id</c>（RimWorld 1.7 ModsConfig.IsActive）；旧版若仍用 modPackageId，Harmony 会按位置匹配失败并打日志。
+    /// </summary>
+    public static bool IsActive_Prefix(string id, ref bool __result)
     {
-        if (string.IsNullOrEmpty(modPackageId) || !AliasedIds.Contains(modPackageId))
+        if (string.IsNullOrEmpty(id) || !AliasedIds.Contains(id))
             return true;
         if (!IsSelfReallyActive())
             return true;

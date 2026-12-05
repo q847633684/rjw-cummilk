@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 空壳占位：避免「Mod did not load any content」；无游戏逻辑 -->
+  <ThingCategoryDef>
+    <defName>EM_StubCumpilationMarker</defName>
+    <label>MilkCum stub (Cumpilation)</label>
+    <parent>Root</parent>
+  </ThingCategoryDef>
+</Defs>

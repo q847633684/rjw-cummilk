@@ -1,11 +1,29 @@
 <LanguageData>
-    <Equal_Milking>Equal Milking</Equal_Milking>
+    <Equal_Milking>MilkCum</Equal_Milking>
+    <EM.ModName>MilkCum</EM.ModName>
+    <EM.ColCreature>Creature</EM.ColCreature>
+    <EM.ColCanMilk>Milkable</EM.ColCanMilk>
+    <EM.ColProduct>Product</EM.ColProduct>
+    <EM.ColYield>Yield</EM.ColYield>
+    <EM.FilterAll>All</EM.FilterAll>
+    <EM.FilterHumanlike>Humanlike</EM.FilterHumanlike>
+    <EM.FilterAnimal>Animal</EM.FilterAnimal>
+    <EM.FilterMechanoid>Mechanoid</EM.FilterMechanoid>
+    <EM.FilterMilkableOnly>Enabled</EM.FilterMilkableOnly>
+    <EM.FilterNameHint>Search name…</EM.FilterNameHint>
+    <EM.FilterCount>{0} shown</EM.FilterCount>
+    <EM.FilterEmpty>No races match this filter.</EM.FilterEmpty>
     <!-- Main / Sub tab labels -->
+    <EM.SettingsSubtitle>Presets, pool, health and race milk table — search filters option pages</EM.SettingsSubtitle>
+    <EM.SectionPresets>Presets</EM.SectionPresets>
+    <EM.Tab.General>General</EM.Tab.General>
+    <EM.Tab.Races>By race</EM.Tab.Races>
     <EM.Tab.MilkAndFluids>Milk &amp; fluids</EM.Tab.MilkAndFluids>
     <EM.Tab.Breastfeed>Breastfeed</EM.Tab.Breastfeed>
     <EM.Tab.HealthAndRisk>Health &amp; risk</EM.Tab.HealthAndRisk>
     <EM.Tab.EfficiencyAndInterface>Efficiency &amp; interface</EM.Tab.EfficiencyAndInterface>
-    <EM.Tab.IntegrationAndAdvanced>Integration &amp; advanced</EM.Tab.IntegrationAndAdvanced>
+    <EM.Tab.IntegrationAndAdvanced>Mods &amp; advanced</EM.Tab.IntegrationAndAdvanced>
+    <EM.RjwNotActive>RJW (rim.job.world) is not active — linkage options are hidden.</EM.RjwNotActive>
     <EM.SubTab.Milk>Milk table</EM.SubTab.Milk>
     <EM.SubTab.MilkTags>Milk tags</EM.SubTab.MilkTags>
     <EM.SubTab.RaceOverrides>Race overrides</EM.SubTab.RaceOverrides>
@@ -70,7 +88,7 @@
     <EM.BirthInducedMilkDurationDays>Birth-induced baseline days: {0}</EM.BirthInducedMilkDurationDays>
     <EM.BirthInducedMilkDurationDaysDesc>Reference duration for birth-induced lactation (display only; L decay uses drug baseline).</EM.BirthInducedMilkDurationDaysDesc>
     <EM.BreastPoolParamsHint>Capacity, fill time and remaining days are determined by the sliders above; see parameter table and breast capacity doc.</EM.BreastPoolParamsHint>
-    <EM.BreastPoolParamsInToleranceHint>Drug/birth baseline days are under Integration → Breast &amp; pool, with capacity and flow.</EM.BreastPoolParamsInToleranceHint>
+    <EM.BreastPoolParamsInToleranceHint>Drug/birth baseline days, capacity and flow are under the General tab (Breast &amp; pool section).</EM.BreastPoolParamsInToleranceHint>
     <EM.RjwLustFromNursing>Nursing adds lust (Need_Sex)</EM.RjwLustFromNursing>
     <EM.RjwLustFromNursingDesc>After nursing, mother and baby gain sex need satisfaction.</EM.RjwLustFromNursingDesc>
     <EM.RjwSexNeedLactatingBonus>Lactating boosts sex need over time</EM.RjwSexNeedLactatingBonus>
@@ -112,7 +130,7 @@
     <EM.DefaultFlowMultiplierForHumanlikeDesc>Multiplier for milk flow for all pawns (1 = normal). Use with RJW/Race mods for balance.</EM.DefaultFlowMultiplierForHumanlikeDesc>
     <EM.DevModeLactationPanel>Lactation status (DevMode, selected pawn)</EM.DevModeLactationPanel>
     <EM.DevModeNoPawnSelected>No pawn selected. Select a pawn in-game to see L, pool L/R, E, hygiene risk, overflow.</EM.DevModeNoPawnSelected>
-    <EM.DevModeNotLactating>{0} is not lactating (no Equal Milking lactation hediff).</EM.DevModeNotLactating>
+    <EM.DevModeNotLactating>{0} is not lactating (no MilkCum lactation hediff).</EM.DevModeNotLactating>
     <EM.DevModeNoGame>Not in play. Open a save to see selected pawn lactation info.</EM.DevModeNoGame>
     <EM.LoadDefaultsFromDef>Load defaults from Def</EM.LoadDefaultsFromDef>
     <EM.LoadDefaultsFromDefDesc>Apply key default values from the EM_Defaults Def (other mods can patch that Def to change defaults). Does not overwrite race lists.</EM.LoadDefaultsFromDefDesc>
@@ -122,7 +140,7 @@
     <EM.PresetRealistic>Preset: Realistic</EM.PresetRealistic>
     <EM.PresetRealisticDesc>One-click four-layer realism: pressure, letdown reflex, inflammation, hormone saturation, tissue adaptation, milk quality, and dynamic tolerance. Oscillation stays off (optional satellite).</EM.PresetRealisticDesc>
     <EM.PresetRealisticApplied>Applied Realistic preset.</EM.PresetRealisticApplied>
-    <EM.DefaultsDefLabel>Equal Milking defaults</EM.DefaultsDefLabel>
+    <EM.DefaultsDefLabel>MilkCum defaults</EM.DefaultsDefLabel>
     <EM.MilkOverflowMote>Milk overflow</EM.MilkOverflowMote>
     <EM.FullPoolLetterTitle>Needs milking</EM.FullPoolLetterTitle>
     <EM.FullPoolLetterText>{0} has been at full milk pool for over a day; consider milking to avoid discomfort or overflow.</EM.FullPoolLetterText>

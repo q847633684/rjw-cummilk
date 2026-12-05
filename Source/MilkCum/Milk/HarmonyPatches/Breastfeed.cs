@@ -63,21 +63,6 @@ public static class FillTabPatch
     }
 
 }
-/// <summary>无静态状态：baby/feeder 通过参数传入，避免多窗口/多线程下串值。</summary>
-public static class DrawRow_Delegate
-{
-    public static TaggedString GetLabel(AutofeedMode autofeedMode, Pawn baby, Pawn feeder)
-    {
-        if (autofeedMode == AutofeedMode.Childcare)
-        {
-            return feeder.ChildcareText(baby);
-        }
-        else
-        {
-            return autofeedMode.Translate();
-        }
-    }
-}
 [HarmonyPatch(typeof(ITab_Pawn_Feeding))]
 public static class ITab_Pawn_Feeding_Patch
 {
@@ -293,32 +278,6 @@ public static class ChildcareUtility_Patch
         }
     }
 }
-#if v1_5
-    [HarmonyPatch(typeof(TargetingParameters))]
-    public static class TargetingParameters_Patch
-    {
-        [HarmonyPrefix]
-        [HarmonyPatch(nameof(TargetingParameters.ForBabyCare))]
-        public static bool ForBabyCare_Prefix(ref TargetingParameters __result)
-        {
-            __result = new TargetingParameters
-            {
-                canTargetLocations = false,
-                canTargetSelf = false,
-                canTargetPawns = true,
-                canTargetFires = false,
-                canTargetBuildings = false,
-                canTargetItems = false,
-                canTargetAnimals = EqualMilkingSettings.animalBreastfeed.AllowBreastfeeding,
-                canTargetHumans = EqualMilkingSettings.humanlikeBreastfeed.AllowBreastfeeding,
-                canTargetMechs = EqualMilkingSettings.mechanoidBreastfeed.AllowBreastfeeding,
-                canTargetPlants = false
-            };
-            return false;
-        }
-
-    }
-#endif
 [HarmonyPatch(typeof(JobDriver_Breastfeed))]
 public static class JobDriver_Breastfeed_Patch
 {

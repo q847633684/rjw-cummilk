@@ -6,7 +6,7 @@ using UnityEngine;
 using Verse;
 
 namespace MilkCum.UI;
-[StaticConstructorOnStartup]
+
 public class Widget_GeneSetting
 {
     private readonly List<Gene_MilkTypeData> gene_MilkTypes;

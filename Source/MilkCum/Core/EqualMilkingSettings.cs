@@ -9,7 +9,7 @@ using UnityEngine;
 using Verse;
 
 namespace MilkCum.Core;
-[StaticConstructorOnStartup]
+
 internal class EqualMilkingSettings : ModSettings
 {
 	private static Dictionary<string, RaceMilkType> namesToProducts = new();
@@ -215,8 +215,10 @@ internal class EqualMilkingSettings : ModSettings
 	public static MilkSettings animalSetting = new();
 	public static MilkSettings mechSetting = new();
 	public static MilkSettings entitySetting = new();
+	/// <summary>0=常规(默认) 1=按种族 2=哺乳 3=健康 4=联动。见 记忆库/design/设置UI-RJW风格导航。</summary>
 	private int mainTabIndex = 0;
 	private int subTabIndex = 0;
+	private readonly QuickSearchWidget searchWidget = new();
 	private static readonly float unitSize = 32f;
 	public static IEnumerable<ThingDef> pawnDefs;
 	public static IEnumerable<ThingDef> productDefs;
@@ -359,7 +361,7 @@ internal class EqualMilkingSettings : ModSettings
 		namesToProducts ??= new Dictionary<string, RaceMilkType>();
 		raceCanAlwaysLactate ??= new List<string>();
 		raceCannotLactate ??= new List<string>();
-		// Initialize widgets
+		// 数据惰性补齐；Widget 仅在 DoWindowContents 创建，避免与设置窗双路径重复
 		if (Scribe.mode == LoadSaveMode.PostLoadInit)
 		{
 			pawnDefs ??= GetMilkablePawns();
@@ -367,11 +369,6 @@ internal class EqualMilkingSettings : ModSettings
 			humanlikeBreastfeed ??= new HumanlikeBreastfeed();
 			animalBreastfeed ??= new AnimalBreastfeed();
 			mechanoidBreastfeed ??= new MechanoidBreastfeed();
-			milkableTable = new Widget_MilkableTable(namesToProducts);
-			milkTagsTable = new Widget_MilkTagsTable(namesToProducts, productsToTags);
-			advancedSettings = new Widget_AdvancedSettings();
-			breastfeedSettings = new Widget_BreastfeedSettings(humanlikeBreastfeed, animalBreastfeed, mechanoidBreastfeed);
-			geneSetting = new Widget_GeneSetting(genes);
 			colonistSetting ??= new MilkSettings();
 			slaveSetting ??= new MilkSettings();
 			prisonerSetting ??= new MilkSettings();
@@ -411,7 +408,9 @@ internal class EqualMilkingSettings : ModSettings
 	{
 		// 防止旧存档/错误反序列化导致类型不一致引发 InvalidCastException
 		EnsureScribeDeepTypes();
-		inRect.yMin += unitSize;
+		if (Event.current.type == EventType.Layout)
+			return;
+
 		// 从主菜单打开设置时 PostLoadInit 未执行，需惰性初始化以免 NRE
 		pawnDefs ??= GetMilkablePawns();
 		defaultMilkProducts ??= GetDefaultMilkProducts();
@@ -424,47 +423,57 @@ internal class EqualMilkingSettings : ModSettings
 		animalSetting ??= new MilkSettings();
 		mechSetting ??= new MilkSettings();
 		entitySetting ??= new MilkSettings();
+		advancedSettings ??= new Widget_AdvancedSettings();
+		defaultSettingWidget ??= new Widget_DefaultSetting(colonistSetting, slaveSetting, prisonerSetting, animalSetting, mechSetting, entitySetting);
 
-		// 推荐预设：简单（默认取向）/ 写实（四层一键开）
-		Rect presetRow = new Rect(inRect.x, inRect.yMin, inRect.width, unitSize);
-		float btnW = (inRect.width - 8f) / 2f;
-		Rect rSimple = new Rect(presetRow.x, presetRow.y, btnW, unitSize);
-		Rect rRealistic = new Rect(presetRow.x + btnW + 8f, presetRow.y, btnW, unitSize);
-		if (Widgets.ButtonText(rSimple, "EM.PresetSimple".Translate()))
-			ApplyPresetSimple();
-		TooltipHandler.TipRegion(rSimple, "EM.PresetSimpleDesc".Translate());
-		if (Widgets.ButtonText(rRealistic, "EM.PresetRealistic".Translate()))
-			ApplyPresetRealistic();
-		TooltipHandler.TipRegion(rRealistic, "EM.PresetRealisticDesc".Translate());
-		inRect.yMin += unitSize + 4f;
+		// 顶栏：副标题 + 搜索（选项页可搜；表格式页仍显示搜索框但不筛表）
+		float headerH = QuickSearchWidget.WidgetHeight;
+		Rect headerRect = new(inRect.x, inRect.y, inRect.width, headerH);
+		float searchW = Mathf.Min(250f, inRect.width * 0.4f);
+		Rect searchRect = new(headerRect.xMax - searchW, headerRect.y, searchW, headerH);
+		Rect titleRect = new(headerRect.x, headerRect.y, headerRect.width - searchW - 10f, headerRect.height);
+		GUI.color = Color.gray;
+		Widgets.LabelFit(titleRect, "EM.SettingsSubtitle".Translate());
+		GUI.color = Color.white;
+		searchWidget.OnGUI(searchRect);
+		QuickSearchFilter filter = searchWidget.filter;
 
-		// 主 Tab 栏（5 个）
-		List<TabRecord> mainTabs = new()
+		// 图标主 Tab（RJW 式）
+		Rect tabsRect = new(inRect.x, inRect.y + headerH + 2f, inRect.width, SettingsUi.TabHeight + 4f);
+		int prevTab = mainTabIndex;
+		SettingsUi.DrawIconTabs(tabsRect, BuildMainTabSpecs(), ref mainTabIndex);
+		if (mainTabIndex != prevTab)
+			subTabIndex = 0;
+
+		float contentTop = tabsRect.yMax + 4f;
+		List<string> chips = GetChipLabels();
+		if (chips.Count > 0)
 		{
-			new("EM.Tab.MilkAndFluids".Translate(), () => { mainTabIndex = 0; subTabIndex = 0; }, mainTabIndex == 0),
-			new("EM.Tab.Breastfeed".Translate(), () => { mainTabIndex = 1; subTabIndex = 0; }, mainTabIndex == 1),
-			new("EM.Tab.HealthAndRisk".Translate(), () => { mainTabIndex = 2; subTabIndex = 0; }, mainTabIndex == 2),
-			new("EM.Tab.EfficiencyAndInterface".Translate(), () => { mainTabIndex = 3; subTabIndex = 0; }, mainTabIndex == 3),
-			new("EM.Tab.IntegrationAndAdvanced".Translate(), () => { mainTabIndex = 4; subTabIndex = 0; }, mainTabIndex == 4)
-		};
-		TabDrawer.DrawTabs(inRect, mainTabs);
-		inRect.yMin += unitSize;
-
-		// 子 Tab 栏（随主 Tab 变化）
-		List<TabRecord> subTabs = GetSubTabs();
-		if (subTabs.Count > 0)
-		{
-			TabDrawer.DrawTabs(inRect, subTabs);
-			inRect.yMin += unitSize;
+			float chipH = SettingsUi.ChipsHeight(chips, inRect.width);
+			Rect chipRect = new(inRect.x, contentTop, inRect.width, chipH);
+			SettingsUi.DrawChips(chipRect, chips, ref subTabIndex);
+			contentTop = chipRect.yMax + 4f;
 		}
 
-		Widgets.DrawMenuSection(inRect);
-		Rect contentRect = inRect.ContractedBy(unitSize / 2);
+		Rect body = new(inRect.x, contentTop, inRect.width, inRect.yMax - contentTop);
+		Widgets.DrawMenuSection(body);
+		Rect contentRect = body.ContractedBy(unitSize / 2f);
 
-		// 根据 mainTabIndex + subTabIndex 分发内容
 		switch (mainTabIndex)
 		{
-			case 0: // 产奶与体液
+			case 0: // 常规（默认门面）：上方 Listing，下方角色默认（避免 TabDrawer 嵌在滚动里）
+			{
+				float roleH = Mathf.Min(280f, contentRect.height * 0.42f);
+				Rect top = new(contentRect.x, contentRect.y, contentRect.width, contentRect.height - roleH - 8f);
+				Rect role = new(contentRect.x, contentRect.yMax - roleH, contentRect.width, roleH);
+				advancedSettings.DrawGeneralPage(top, filter);
+				GUI.color = Color.gray;
+				Widgets.Label(new Rect(role.x, role.y, role.width, 22f), "EM.SectionDesc_DefaultByRole".Translate());
+				GUI.color = Color.white;
+				defaultSettingWidget.Draw(new Rect(role.x, role.y + 24f, role.width, role.height - 24f));
+				break;
+			}
+			case 1: // 按种族
 				switch (subTabIndex)
 				{
 					case 0:
@@ -485,97 +494,79 @@ internal class EqualMilkingSettings : ModSettings
 						break;
 				}
 				break;
-			case 1: // 哺乳
+			case 2: // 哺乳
 				breastfeedSettings ??= new Widget_BreastfeedSettings(humanlikeBreastfeed, animalBreastfeed, mechanoidBreastfeed);
 				if (subTabIndex == 0)
 					breastfeedSettings.DrawOverview(contentRect);
 				else
 					breastfeedSettings.DrawTab(contentRect, subTabIndex - 1);
 				break;
-			case 2: // 健康与风险
-				advancedSettings ??= new Widget_AdvancedSettings();
-				advancedSettings.DrawSection(contentRect, 2, subTabIndex);
+			case 3: // 健康（扁页，无子 Tab）
+				advancedSettings.DrawHealthPage(contentRect, filter);
 				break;
-			case 3: // 效率与界面（身份与菜单 | 乳房与池）
-				advancedSettings ??= new Widget_AdvancedSettings();
-				if (subTabIndex == 0)
+			case 4: // 联动：兼容选项与基因分栏，避免嵌套 ScrollView
+			{
+				float devHeight = Prefs.DevMode ? 180f : 0f;
+				float geneH = Mathf.Min(240f, (contentRect.height - devHeight) * 0.4f);
+				Rect modsTop = new(contentRect.x, contentRect.y, contentRect.width, contentRect.height - geneH - devHeight - 8f);
+				Rect geneRect = new(contentRect.x, modsTop.yMax + 4f, contentRect.width, geneH);
+				advancedSettings.DrawModsPage(modsTop, filter);
+				GUI.color = Color.gray;
+				Widgets.Label(new Rect(geneRect.x, geneRect.y, geneRect.width, 20f), "EM.SubTab.GenesAndAdvanced".Translate());
+				GUI.color = Color.white;
+				geneSetting ??= new Widget_GeneSetting(genes);
+				geneSetting.Draw(new Rect(geneRect.x, geneRect.y + 22f, geneRect.width, geneRect.height - 22f));
+				if (Prefs.DevMode)
 				{
-					Rect topRect = new Rect(contentRect.x, contentRect.y, contentRect.width, 280f);
-					advancedSettings.DrawSection(topRect, 3, 0);
-					Rect belowRect = new Rect(contentRect.x, contentRect.y + 290f, contentRect.width, contentRect.height - 290f);
-					defaultSettingWidget ??= new Widget_DefaultSetting(colonistSetting, slaveSetting, prisonerSetting, animalSetting, mechSetting, entitySetting);
-					defaultSettingWidget.Draw(belowRect);
-				}
-				else
-					advancedSettings.DrawSection(contentRect, 3, 1);
-				break;
-			case 4: // 联动与扩展（RJW | DBH | 基因与高级）
-				if (subTabIndex == 0 && ModLister.GetModWithIdentifier("rim.job.world") != null)
-				{
-					advancedSettings ??= new Widget_AdvancedSettings();
-					advancedSettings.DrawSection(contentRect, 4, 0);
-				}
-				else if (subTabIndex == 1)
-				{
-					advancedSettings ??= new Widget_AdvancedSettings();
-					advancedSettings.DrawSection(contentRect, 4, 1);
-				}
-				else
-				{
-					float devHeight = Prefs.DevMode ? 220f : 0f;
-					Rect geneRect = new Rect(contentRect.x, contentRect.y, contentRect.width, contentRect.height - devHeight);
-					geneSetting ??= new Widget_GeneSetting(genes);
-					geneSetting.Draw(geneRect);
-					if (Prefs.DevMode)
-					{
-						Rect devRect = new Rect(contentRect.x, contentRect.yMax - devHeight, contentRect.width, devHeight - 10f);
-						advancedSettings ??= new Widget_AdvancedSettings();
-						advancedSettings.DrawDevModeSection(devRect);
-					}
+					Rect devRect = new(contentRect.x, contentRect.yMax - devHeight + 4f, contentRect.width, devHeight - 8f);
+					advancedSettings.DrawDevModeSection(devRect);
 				}
 				break;
+			}
 		}
 	}
 
-	private List<TabRecord> GetSubTabs()
+	static Texture2D tabIconGeneral;
+	static Texture2D tabIconRaces;
+	static Texture2D tabIconBreastfeed;
+	static Texture2D tabIconHealth;
+	static Texture2D tabIconMods;
+
+	private static List<SettingsTabSpec> BuildMainTabSpecs()
 	{
-		return mainTabIndex switch
+		tabIconGeneral ??= SettingsUi.Icon("UI/Icons/Options/OptionsGeneral");
+		tabIconRaces ??= SettingsUi.Icon("UI/Icons/Options/OptionsGameplay");
+		tabIconBreastfeed ??= SettingsUi.Icon("UI/Icons/Options/OptionsInterface");
+		tabIconHealth ??= SettingsUi.Icon("UI/Icons/Options/OptionsGameplay");
+		tabIconMods ??= SettingsUi.Icon("UI/Icons/Options/OptionsDev");
+		return new List<SettingsTabSpec>
 		{
-			0 => new List<TabRecord>
-			{
-				new("EM.SubTab.Milk".Translate(), () => subTabIndex = 0, subTabIndex == 0),
-				new("EM.SubTab.MilkTags".Translate(), () => subTabIndex = 1, subTabIndex == 1),
-				new("EM.SubTab.RaceOverrides".Translate(), () => subTabIndex = 2, subTabIndex == 2),
-				new("EM.SubTab.Fluids".Translate(), () => subTabIndex = 3, subTabIndex == 3)
-			},
-			1 => new List<TabRecord>
-			{
-				new("EM.SubTab.BreastfeedOverview".Translate(), () => subTabIndex = 0, subTabIndex == 0),
-				new(Lang.Colonist.CapitalizeFirst(), () => subTabIndex = 1, subTabIndex == 1),
-				new(Lang.Animal.CapitalizeFirst(), () => subTabIndex = 2, subTabIndex == 2),
-				new(Lang.Mechanoid.CapitalizeFirst(), () => subTabIndex = 3, subTabIndex == 3)
-			},
-			2 => new List<TabRecord>
-			{
-				new("EM.SubTab.Mastitis".Translate(), () => subTabIndex = 0, subTabIndex == 0),
-				new("EM.SubTab.DBH".Translate(), () => subTabIndex = 1, subTabIndex == 1),
-				new("EM.SubTab.ToleranceOverflow".Translate(), () => subTabIndex = 2, subTabIndex == 2),
-				new("EM.SubTab.LoadFromDef".Translate(), () => subTabIndex = 3, subTabIndex == 3)
-			},
-			3 => new List<TabRecord>
-			{
-				new("EM.SubTab.IdentityAndMenu".Translate(), () => subTabIndex = 0, subTabIndex == 0),
-				new("EM.SubTab.BreastPool".Translate(), () => subTabIndex = 1, subTabIndex == 1)
-			},
-			4 => new List<TabRecord>
-			{
-				new("EM.SubTab.RJW".Translate(), () => subTabIndex = 0, subTabIndex == 0),
-				new("EM.SubTab.DBH".Translate(), () => subTabIndex = 1, subTabIndex == 1),
-				new("EM.SubTab.GenesAndAdvanced".Translate(), () => subTabIndex = 2, subTabIndex == 2)
-			},
-			_ => new List<TabRecord>()
+			new("EM.Tab.General".Translate(), tabIconGeneral),
+			new("EM.Tab.Races".Translate(), tabIconRaces),
+			new("EM.Tab.Breastfeed".Translate(), tabIconBreastfeed),
+			new("EM.Tab.HealthAndRisk".Translate(), tabIconHealth),
+			new("EM.Tab.IntegrationAndAdvanced".Translate(), tabIconMods)
 		};
 	}
+
+	private List<string> GetChipLabels() => mainTabIndex switch
+	{
+		1 => new List<string>
+		{
+			"EM.SubTab.Milk".Translate(),
+			"EM.SubTab.MilkTags".Translate(),
+			"EM.SubTab.RaceOverrides".Translate(),
+			"EM.SubTab.Fluids".Translate()
+		},
+		2 => new List<string>
+		{
+			"EM.SubTab.BreastfeedOverview".Translate(),
+			Lang.Colonist.CapitalizeFirst(),
+			Lang.Animal.CapitalizeFirst(),
+			Lang.Mechanoid.CapitalizeFirst()
+		},
+		_ => new List<string>()
+	};
 	private static IEnumerable<ThingDef> GetMilkablePawns()
 	{
 		IEnumerable<ThingDef> allDefs = DefDatabase<ThingDef>.AllDefs.Where(x => x.race != null && !x.IsCorpse)

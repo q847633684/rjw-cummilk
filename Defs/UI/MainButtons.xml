@@ -2,7 +2,7 @@
 <Defs>
 	<MainButtonDef>
 		<defName>Milk_MainButton</defName>
-		<label>Equal Milking</label>
+		<label>MilkCum</label>
 		<tabWindowClass>MilkCum.UI.MainTabWindow</tabWindowClass>
 		<order>54</order>
 		<minimized>True</minimized>

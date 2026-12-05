@@ -57,7 +57,11 @@ public class EqualMilkingMod : Mod
 
 	public override string SettingsCategory()
 	{
-		return "Equal_Milking".Translate();
+		// 与 About.xml / EM.ModName 一致，避免 lang 里旧「平等产奶」覆盖设置列表名
+		string name = "EM.ModName".Translate();
+		if (string.IsNullOrEmpty(name) || name == "EM.ModName")
+			name = "Equal_Milking".Translate();
+		return name;
 	}
 
 }
