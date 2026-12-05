@@ -119,6 +119,12 @@
         <member name="M:MilkCum.Core.EqualMilkingSettings.ApplyDefaultsFromDef">
             <summary>建议 22：从 EqualMilkingDefaultsDef 加载关键默认值到当前设置；若 XML 未加载则使用内置默认值（其他 mod 可 patch GetBuiltinDefaults）。</summary>
         </member>
+        <member name="M:MilkCum.Core.EqualMilkingSettings.ApplyPresetSimple">
+            <summary>推荐预设：简单——双池 + 产主 + 膨胀/收集主干；四层外围与 Oscillation/细心情关闭。</summary>
+        </member>
+        <member name="M:MilkCum.Core.EqualMilkingSettings.ApplyPresetRealistic">
+            <summary>推荐预设：写实——一键打开四层模型（压力/喷乳反射/炎症/激素饱和/组织适应/奶质量/耐受动态）；卫星 Oscillation 仍关。</summary>
+        </member>
         <member name="M:MilkCum.Core.EqualMilkingSettings.GetRaceDrugDeltaSMultiplier(Verse.Pawn)">
             <summary>当前催乳素耐受严重度 t ∈ [0,1]；完全由游戏内 Hediff/Comp 决定。</summary>
             <summary>3.3 动物差异化：种族对催乳药物进水倍率，未配置则 1。</summary>
