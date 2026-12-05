@@ -49,8 +49,8 @@ namespace Cumpilation.Leaking
 		{
 			if (!Settings.EnableFilthGeneration) { return; }
             rjw.SexFluidDef fluid;
-			IEnumerable<FluidSource> sources = parent.TryGetComp<HediffComp_SourceStorage>().sources;
-			if (sources.TryRandomElementByWeight(source => source.amount, out FluidSource chosenFluid))
+			IEnumerable<FluidSource> sources = parent.TryGetComp<HediffComp_SourceStorage>()?.sources;
+			if (sources != null && sources.TryRandomElementByWeight(source => source.amount, out FluidSource chosenFluid))
 			{
 				fluid = chosenFluid.fluid;
 			}

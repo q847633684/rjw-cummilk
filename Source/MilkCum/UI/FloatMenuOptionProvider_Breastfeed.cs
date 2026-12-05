@@ -1,4 +1,4 @@
-#if v1_6
+#if v1_6 || v1_7
 using System.Collections.Generic;
 using MilkCum.Milk.Helpers;
 using RimWorld;

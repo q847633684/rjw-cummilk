@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>MilkCum Stub — Cumpilation</name>
+  <author>MilkCum Compat</author>
+  <packageId>vegapnk.cumpilation</packageId>
+  <supportedVersions>
+    <li>1.6</li>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>TianTian.MilkCum</packageId>
+      <displayName>精液和母乳 (MilkCum)</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>TianTian.MilkCum</li>
+  </loadAfter>
+  <description>
+空壳兼容桥：packageId 为 vegapnk.cumpilation，仅用于满足其它模组的硬依赖检测。
+真实 Cumpilation 逻辑已合并进「精液和母乳」(TianTian.MilkCum)。请勿与独立 Cumpilation 同装。
+  </description>
+</ModMetaData>

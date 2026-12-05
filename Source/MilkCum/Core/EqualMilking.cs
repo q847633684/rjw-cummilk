@@ -38,6 +38,11 @@ public static class EqualMilking
         foreach (Type type in types)
         {
             if (type == null) continue;
+            // PipeSystem / RJW 有各自的 ApplyPatches，避免主入口再挂一遍造成双挂
+            string ns = type.Namespace ?? "";
+            if (ns == "MilkCum.PipeSystem" || ns.StartsWith("MilkCum.PipeSystem.")
+                || ns == "MilkCum.RJW" || ns.StartsWith("MilkCum.RJW."))
+                continue;
             bool hasHarmonyPatch;
             try
             {
@@ -65,6 +70,7 @@ public static class EqualMilking
         JobDriver_Ingest_MilkProductCheck.ApplyOptionalPatches(EqualMilkingMod.Harmony);
         ProlactinAddictionPatch.ApplyIfPossible(EqualMilkingMod.Harmony);
         CumpilationIntegration.ApplyPatches(EqualMilkingMod.Harmony);
+        PackageIdAliasPatch.WarnIfRealCumpilationPresent();
     }
     public static void Init()
     {
@@ -82,9 +88,9 @@ public static class EqualMilking
         // StatCategoryDefOf.AnimalProductivity.displayAllByDefault = true;
 
         // label auto translations
-        if (DefDatabase<ThingDef>.GetNamedSilentFail("VCE_Cheese") is ThingDef cheese)
+        if (DefDatabase<ThingDef>.GetNamedSilentFail("VCE_Cheese") is ThingDef cheese
+            && DefDatabase<ThingDef>.GetNamedSilentFail("VCE_HumanMilkCheese") is ThingDef humanMilkCheese)
         {
-            ThingDef humanMilkCheese = DefDatabase<ThingDef>.GetNamed("VCE_HumanMilkCheese");
             humanMilkCheese.label = Lang.Join(Lang.Human, Lang.Milk, cheese.label);
             humanMilkCheese.description = cheese.description;
         }

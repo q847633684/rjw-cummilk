@@ -6,6 +6,7 @@
 
   <supportedVersions>
     <li>1.6</li>
+    <li>1.7</li>
   </supportedVersions>
   <modDependencies>
     <li>
@@ -41,12 +42,14 @@
     <li>Mlie.MilkableColonists</li>
     <li>tory187.rjw.gatheredrjw</li>
     <li>rjw.bucket</li>
+    <!-- 不把 vegapnk.cumpilation 列入互斥：CompatStubs 空壳需占用该 id；真·独立 Cumpilation 带 DLL 时由运行时检测警告 -->
   </incompatibleWith>
   <description>
-等量挤奶+精液收集合并。牛奶和精液合二为一的模组。
-  - 牛奶：泌乳、泵送、可食用者（允许的消费者）。
-  - 精液：精液膨胀、放气（桶/泵）、手术；生产者/消费者规则相同。
-  - 药物：进入泌乳期使用 EM_Prolactin 或 EM_Lucilactin；泌乳期增加产奶量使用催乳剂（Cumpilation_Galactogogues）。
-  - RJW 流体力学、群交、填充、生物雕塑循环、Slug（Biotech）、非精液处理器（Samenstein/Spermatuch）。
+等量挤奶 + 精液收集合并（已内置 Cumpilation）。packageId：TianTian.MilkCum。
+  - 牛奶：双池泌乳、泵送、产主/允许的消费者。
+  - 精液：膨胀、放气（桶/泵）、收集；产主/消费者规则与奶共用。
+  - 设置顶部「简单 / 写实」预设：默认取向为简单；写实一键打开四层模型。
+  - 其它模组硬依赖旧 id：用 CompatStubs 空壳；勿装带 DLL 的独立 Cumpilation。不能替代 Human Cattle。
+  - 支持 RimWorld 1.6 / 1.7；依赖 Harmony、Biotech、RJW。
   </description>
 </ModMetaData>

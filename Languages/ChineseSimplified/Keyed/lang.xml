@@ -115,6 +115,12 @@
     <EM.DevModeNoGame>未在游戏中。请载入存档后再查看选中小人的泌乳信息。</EM.DevModeNoGame>
     <EM.LoadDefaultsFromDef>从 Def 加载默认</EM.LoadDefaultsFromDef>
     <EM.LoadDefaultsFromDefDesc>将 EM_Defaults Def 中的关键默认值应用到当前设置（其他 mod 可 patch 该 Def 以修改默认值）。不会覆盖种族白名单/黑名单。</EM.LoadDefaultsFromDefDesc>
+    <EM.PresetSimple>预设：简单</EM.PresetSimple>
+    <EM.PresetSimpleDesc>推荐默认。保留双池泌乳、产主规则、膨胀/收集主干。关闭四层写实（压力、喷乳反射、炎症、激素饱和、组织适应、奶质量、耐受动态）以及 Oscillation / 细粒度食用心情。</EM.PresetSimpleDesc>
+    <EM.PresetSimpleApplied>已应用「简单」预设。</EM.PresetSimpleApplied>
+    <EM.PresetRealistic>预设：写实</EM.PresetRealistic>
+    <EM.PresetRealisticDesc>一键打开四层写实：压力、喷乳反射、炎症、激素饱和、组织适应、奶质量、耐受动态。Oscillation 仍关闭（可选卫星功能）。</EM.PresetRealisticDesc>
+    <EM.PresetRealisticApplied>已应用「写实」预设。</EM.PresetRealisticApplied>
     <EM.DefaultsDefLabel>平等产奶默认值</EM.DefaultsDefLabel>
     <EM.MilkOverflowMote>奶水溢出</EM.MilkOverflowMote>
     <EM.FullPoolLetterTitle>需要挤奶</EM.FullPoolLetterTitle>

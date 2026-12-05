@@ -3,6 +3,7 @@ using Verse;
 using RimWorld;
 using HarmonyLib;
 using System.Reflection;
+using MilkCum.Milk.HarmonyPatches;
 
 namespace MilkCum.Core;
 public class EqualMilkingMod : Mod
@@ -13,7 +14,10 @@ public class EqualMilkingMod : Mod
 	public EqualMilkingMod(ModContentPack content)
 		: base(content)
 	{
+		equalMilkingMod = content;
 		Harmony = new Harmony("com.akaster.rimworld.mod.milkcum");
+		// 尽早伪装旧 packageId，供其它 mod 的 StaticConstructorOnStartup / IsActive 检测
+		PackageIdAliasPatch.ApplyEarly(Harmony);
 		try
 		{
 			Settings = base.GetSettings<EqualMilkingSettings>();
@@ -30,7 +34,6 @@ public class EqualMilkingMod : Mod
 			}
 			catch { /* 忽略反射失败 */ }
 		}
-		equalMilkingMod = content;
 	}
 
 	public override void DoSettingsWindowContents(Rect inRect)

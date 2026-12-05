@@ -102,7 +102,8 @@ public static class ITab_Pawn_Feeding_Patch
         }
     }
 }
-/// <summary>DrawRow 在 1.6 为 6 参数，不再 patch；若保留 TargetMethod 返回 null 会导致 Harmony 报 unexpected result，故整类移除。</summary>
+/// <summary>DrawRow 在 1.6 为 6 参数，不再 patch；若保留 TargetMethod 返回 null 会导致 Harmony 报 unexpected result，故整类移除。本类补动物自动喂养 Autofeed。</summary>
+[HarmonyPatch(typeof(Pawn_MindState))]
 public static class Pawn_MindState_Patch
 {
     /// <summary>

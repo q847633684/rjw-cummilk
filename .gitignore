@@ -2,3 +2,12 @@
 Build/
 **/obj/
 **/bin/
+
+# 根 Assemblies 已废弃：DLL 仅放 Versions/x.x/Assemblies
+/Assemblies/
+
+# 误拷入的游戏/依赖程序集（只保留本 mod 的 MilkCum.*）
+Versions/**/Assemblies/0Harmony.dll
+Versions/**/Assemblies/Assembly-CSharp.dll
+Versions/**/Assemblies/UnityEngine*.dll
+Versions/**/Assemblies/EqualMilking.*

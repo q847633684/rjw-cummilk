@@ -49,7 +49,7 @@ public class JobDriver_EquallyMilk : JobDriver_Milk
     }
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        bool isEntity = (this.job.GetTarget(TargetIndex.A).Thing as Pawn).IsEntity;
+        bool isEntity = Target != null && Target.IsEntity;
         if (isEntity)
         {
             this.AddFailCondition(() => !Target.IsOnHoldingPlatform);

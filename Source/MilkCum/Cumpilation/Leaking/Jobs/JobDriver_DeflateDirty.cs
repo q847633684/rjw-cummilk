@@ -27,8 +27,8 @@ namespace Cumpilation.Leaking
         public override void DoDeflate()
         {
             base.DoDeflate();
-            IEnumerable<FluidSource> sources = cumflationHediff.TryGetComp<HediffComp_SourceStorage>().sources;
-            if (sources.TryRandomElementByWeight(source => source.amount, out FluidSource chosenFluid))
+            IEnumerable<FluidSource> sources = cumflationHediff?.TryGetComp<HediffComp_SourceStorage>()?.sources;
+            if (sources != null && sources.TryRandomElementByWeight(source => source.amount, out FluidSource chosenFluid))
             {
                 SpawnFilth(chosenFluid.fluid);
             }

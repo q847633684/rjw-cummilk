@@ -3,9 +3,6 @@ using rjw;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.Remoting.Metadata.W3cXsd2001;
-using System.Text;
-using System.Threading.Tasks;
 using Verse;
 using Verse.AI;
 using Cumpilation.Gathering;
@@ -74,9 +71,10 @@ namespace Cumpilation.Cumflation
         {
             Hediff cumflationHediff = CumflationUtility.GetOrCreateCumflationHediff(pawn);
 
-            IEnumerable<FluidSource> sources = cumflationHediff.TryGetComp<HediffComp_SourceStorage>().sources;
-            FluidSource chosenFluid = sources.RandomElementByWeight(source => source.amount);
-            if (chosenFluid.fluid.filth == null) { return; }
+            var storage = cumflationHediff?.TryGetComp<HediffComp_SourceStorage>();
+            if (storage?.sources == null || !storage.sources.Any()) { return; }
+            FluidSource chosenFluid = storage.sources.RandomElementByWeight(source => source.amount);
+            if (chosenFluid?.fluid?.filth == null) { return; }
 
             // Currently, the Hediff can have atmost 3 Severity. This should also be the Max-Distance.
             int maxDistance = (int) ((cumflationHediff.Severity - 1.0f) / 0.5f);

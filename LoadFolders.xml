@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <loadFolders>
+	<!-- 根目录：Defs/Languages/Textures/Mods/Integrations；程序集仅从 Versions/x.x/Assemblies 加载，避免双 DLL -->
 	<v1.6>
-		<li></li>
+		<li>/</li>
+		<li>Versions/1.6</li>
 		<li IfModActive="Ludeon.RimWorld.Biotech">Mods/Biotech</li>
 		<li IfModActive="Ludeon.RimWorld.Ideology">Mods/Ideology</li>
 		<li IfModActive="Dubwise.DubsBadHygiene,Dubwise.DubsBadHygiene.Lite">Mods/DBH</li>
@@ -10,4 +12,15 @@
 		<li IfModActive="rim.job.world">Integrations/RJW</li>
 		<li IfModActive="oskarpotocki.vanillafactionsexpanded.core">Integrations/PipeSystem</li>
 	</v1.6>
+	<v1.7>
+		<li>/</li>
+		<li>Versions/1.7</li>
+		<li IfModActive="Ludeon.RimWorld.Biotech">Mods/Biotech</li>
+		<li IfModActive="Ludeon.RimWorld.Ideology">Mods/Ideology</li>
+		<li IfModActive="Dubwise.DubsBadHygiene,Dubwise.DubsBadHygiene.Lite">Mods/DBH</li>
+		<li IfModNotActive="winderig.processor">Mods/Not-Semen-Processor</li>
+		<li IfModActive="DRILLEDHEAD.MILKEXPANDED">Integrations/VME_HarmonyPatch</li>
+		<li IfModActive="rim.job.world">Integrations/RJW</li>
+		<li IfModActive="oskarpotocki.vanillafactionsexpanded.core">Integrations/PipeSystem</li>
+	</v1.7>
 </loadFolders>

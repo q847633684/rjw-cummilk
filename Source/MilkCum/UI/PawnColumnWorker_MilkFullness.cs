@@ -8,6 +8,8 @@ public class PawnColumnWorker_MilkFullness : PawnColumnWorker_Text
     protected override string GetTextFor(Pawn pawn)
     {
         if (!pawn.IsLactating()) { return "-"; }
-        return pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating).TryGetComp<HediffComp_EqualMilkingLactating>().Charge.ToStringPercent();
+        var hediff = pawn.health?.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Lactating);
+        var comp = hediff?.TryGetComp<HediffComp_EqualMilkingLactating>();
+        return comp != null ? comp.Charge.ToStringPercent() : "-";
     }
 }

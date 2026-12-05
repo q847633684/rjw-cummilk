@@ -13,8 +13,8 @@ public class RaceMilkType : IExposable
     {
         get
         {
-            ThingDef def = DefDatabase<ThingDef>.GetNamed(milkTypeDefName) ?? DefDatabase<ThingDef>.GetNamed(defaultMilkTypeDefName);
-            return def;
+            return DefDatabase<ThingDef>.GetNamedSilentFail(milkTypeDefName)
+                ?? DefDatabase<ThingDef>.GetNamedSilentFail(defaultMilkTypeDefName);
         }
     }
     public RaceMilkType()

@@ -3,12 +3,12 @@
   <PropertyGroup>
     <AssemblyName>MilkCum</AssemblyName>
     <OutDir>$(OutDirBase)/Assemblies/</OutDir>
-    <TargetFramework>net48</TargetFramework>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- RimWorld/Unity/0Harmony 已由 Directory.Build.props 统一引用 -->
+    <!-- RimWorld/UnityStubs/Waylith/0Harmony 已由 Directory.Build.props 统一引用 -->
     <Reference Include="RJW">
       <HintPath>$(RJWPath)</HintPath>
       <Private>False</Private>
@@ -38,8 +38,6 @@
     <Publicize Include="Assembly-CSharp:RimWorld.JobDriver_FeedBaby.Baby" />
     <!-- WorkGiver_FeedBabyManually -->
     <Publicize Include="Assembly-CSharp:RimWorld.WorkGiver_FeedBabyManually.CanCreateManualFeedingJob" />
-    <!-- FloatMenuMakerMap -->
-    <Publicize Include="Assembly-CSharp:RimWorld.FloatMenuMakerMap.AddHumanlikeOrders" />
     <!-- Need-->
     <Publicize Include="Assembly-CSharp:RimWorld.Need.pawn" />
     <Publicize Include="Assembly-CSharp:RimWorld.Need_MechEnergy.BaseFallPerDay" />
@@ -51,13 +49,5 @@
     <Publicize Include="PipeSystem:PipeSystem.Alert_NoStorage.ThingsList" Condition="Exists('$(PipeSystemPath)')" />
   </ItemGroup>
 
-  <!-- 编译后同步到 mod 根目录 Assemblies，便于游戏加载或单一路径使用 -->
-  <Target Name="CopyToRootAssemblies" AfterTargets="Build">
-    <PropertyGroup>
-      <_ModRootAssemblies>$(OutDir)..\..\..\Assemblies</_ModRootAssemblies>
-    </PropertyGroup>
-    <MakeDir Directories="$(_ModRootAssemblies)" Condition="!Exists('$(_ModRootAssemblies)')" />
-    <Copy SourceFiles="$(OutDir)$(AssemblyName).dll" DestinationFolder="$(_ModRootAssemblies)" SkipUnchangedFiles="true" />
-    <Copy SourceFiles="$(OutDir)$(AssemblyName).xml" DestinationFolder="$(_ModRootAssemblies)" SkipUnchangedFiles="true" Condition="Exists('$(OutDir)$(AssemblyName).xml')" />
-  </Target>
+  <!-- 程序集仅输出到 Versions/$(Configuration)/Assemblies（见 LoadFolders），不再复制到根 Assemblies，避免双 DLL -->
 </Project>

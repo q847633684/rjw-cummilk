@@ -5,6 +5,7 @@ using RimWorld;
 using UnityEngine;
 using System.Linq;
 using MilkCum.Core;
+using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
 using PipeSystem;
 namespace MilkCum.PipeSystem;
@@ -28,7 +29,10 @@ internal static class ApplyPatches
         EventHelper.OnPostLoadLong += ResolveLang;
         EventHelper.OnPostLoadGame += AdjustContainerSize;
         EventHelper.OnPostNewGame += AdjustContainerSize;
-        Harmony.PatchAll();
+        // 只挂本文件内的管道补丁，禁止 PatchAll 整个 MilkCum 程序集（会与主入口双挂）
+        new PatchClassProcessor(Harmony, typeof(Building_Milking_PlaceMilkThing_Patch)).Patch();
+        new PatchClassProcessor(Harmony, typeof(ThingWithComps_DrawAt_Patch)).Patch();
+        new PatchClassProcessor(Harmony, typeof(Alert_NoStorage_Patch)).Patch();
     }
     public static void ResolveLang()
     {

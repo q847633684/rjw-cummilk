@@ -303,8 +303,8 @@ public class CompEquallyMilkable : CompMilkable
         float hungerFactor = PawnUtility.BodyResourceGrowthSpeed(Pawn);
         if (currentLactation <= 0f || hungerFactor <= 0f) { return; }
         float drive = EqualMilkingSettings.GetEffectiveDrive(currentLactation);
+        // Conditions 仅按侧乘算（GetConditionsForSide），勿再乘全局 GetMilkFlowMultiplierFromConditions，否则乳腺炎惩罚会平方且拖累健康侧
         float basePerDay = drive * hungerFactor
-            * Pawn.GetMilkFlowMultiplierFromConditions()
             * Pawn.GetMilkFlowMultiplierFromGenes()
             * EqualMilkingSettings.defaultFlowMultiplierForHumanlike;
         var entries = Pawn.GetBreastPoolEntries();

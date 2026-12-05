@@ -200,7 +200,7 @@ public static class Lang
     public static string Unassign => "BuildingUnassign".Translate();
     // Translation From Defs
     public static string Age => DefDatabase<PawnColumnDef>.GetNamed("Age").label;
-    public static string Breastfeed => DefDatabase<WorkGiverDef>.GetNamedSilentFail("BreastfeedBaby").verb.CapitalizeFirst();
+    public static string Breastfeed => DefDatabase<WorkGiverDef>.GetNamedSilentFail("BreastfeedBaby")?.verb?.CapitalizeFirst() ?? "Breastfeed";
     public static string Container => SameWordsIn("EmptyWasteContainer".DefLabel<WorkGiverDef>(), "ContainedGenepacksDesc".Translate());
     public static string Electric => SameWordsIn("ElectricStove".DefLabel<ThingDef>(), "ElectricSmithy".DefLabel<ThingDef>());
     public static string Lactating => HediffDefOf.Lactating.label.CapitalizeFirst();

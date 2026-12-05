@@ -116,6 +116,12 @@
     <EM.DevModeNoGame>Not in play. Open a save to see selected pawn lactation info.</EM.DevModeNoGame>
     <EM.LoadDefaultsFromDef>Load defaults from Def</EM.LoadDefaultsFromDef>
     <EM.LoadDefaultsFromDefDesc>Apply key default values from the EM_Defaults Def (other mods can patch that Def to change defaults). Does not overwrite race lists.</EM.LoadDefaultsFromDefDesc>
+    <EM.PresetSimple>Preset: Simple</EM.PresetSimple>
+    <EM.PresetSimpleDesc>Recommended default. Dual-pool lactation + producer rules + Cumflation/gathering. Turns OFF four-layer realism (pressure, letdown, inflammation, hormone saturation, tissue adaptation, milk quality, dynamic tolerance) and Oscillation/extra consumption thoughts.</EM.PresetSimpleDesc>
+    <EM.PresetSimpleApplied>Applied Simple preset.</EM.PresetSimpleApplied>
+    <EM.PresetRealistic>Preset: Realistic</EM.PresetRealistic>
+    <EM.PresetRealisticDesc>One-click four-layer realism: pressure, letdown reflex, inflammation, hormone saturation, tissue adaptation, milk quality, and dynamic tolerance. Oscillation stays off (optional satellite).</EM.PresetRealisticDesc>
+    <EM.PresetRealisticApplied>Applied Realistic preset.</EM.PresetRealisticApplied>
     <EM.DefaultsDefLabel>Equal Milking defaults</EM.DefaultsDefLabel>
     <EM.MilkOverflowMote>Milk overflow</EM.MilkOverflowMote>
     <EM.FullPoolLetterTitle>Needs milking</EM.FullPoolLetterTitle>

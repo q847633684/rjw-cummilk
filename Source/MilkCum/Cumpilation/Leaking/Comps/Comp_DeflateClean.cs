@@ -23,10 +23,10 @@ namespace Cumpilation.Leaking
         {
             if (!selPawn.health.hediffSet.HasHediff(DefOfs.Cumpilation_Cumflation))
             {
-                yield return new FloatMenuOption($"Deflate into {parent.Label} (not inflated)", null);
+                yield return new FloatMenuOption("EM.DeflateIntoNotInflated".Translate(parent.Label), null);
                 yield break;
             }
-            yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption($"Deflate into {parent.Label}", delegate
+            yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption("EM.DeflateInto".Translate(parent.Label), delegate
             {
                 Job job = JobMaker.MakeJob(DefOfs.DeflateClean, parent);
                 selPawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);

@@ -783,7 +783,7 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     }
     public void SetMilkFullness(float fullness)
     {
-        CompEquallyMilkable.SetFullness(fullness);
+        CompEquallyMilkable?.SetFullness(fullness);
         if (fullness < Charge) { this.Parent.OnGathered(Charge - fullness); }
         this.Charge = fullness;
     }

@@ -50,6 +50,8 @@
 | 领域术语概览 | [domain/00-概览](domain/00-概览.md) | 领域术语概览与 Docs 引用 |
 | 代码常量与公式对应 | [domain/代码常量与公式对应](domain/代码常量与公式对应.md) | #常量 #公式 #PoolModelConstants #tick |
 | 快速参考（参数联动、兼容、坑点） | [domain/快速参考](domain/快速参考.md) | #参数 #兼容 #边界 #坑点 |
+| 兼容矩阵 | [domain/兼容矩阵](domain/兼容矩阵.md) | #兼容 #packageId #Cumpilation #Gonadz |
+| 对外接口核对 | [domain/对外接口核对](domain/对外接口核对.md) | #兼容 #接口 #Cumpilation #Gonadz |
 
 ---
 

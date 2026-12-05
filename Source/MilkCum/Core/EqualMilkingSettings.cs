@@ -68,7 +68,7 @@ internal class EqualMilkingSettings : ModSettings
 	public static bool allowToleranceAffectMilk { get => Risk.allowToleranceAffectMilk; set => Risk.allowToleranceAffectMilk = value; }
 	public static float toleranceFlowImpactExponent { get => Risk.toleranceFlowImpactExponent; set => Risk.toleranceFlowImpactExponent = value; }
 	// 耐受动态 dE/dt = μ·L − ν·E：启用时用 mod 维护的 E 计算 E_tol（流速/衰减），替代仅用游戏内耐受严重度 t。
-	public static bool enableToleranceDynamic = true;
+	public static bool enableToleranceDynamic = false;
 	/// <summary>耐受累积率 μ（每游戏日）；L 高则 E 上升。</summary>
 	public static float toleranceDynamicMu = 0.03f;
 	/// <summary>耐受衰减率 ν（每游戏日）；E 自然回落。</summary>
@@ -131,13 +131,13 @@ internal class EqualMilkingSettings : ModSettings
 	// 人形种族默认流速倍率（2 = 单次剂量约 1 日灌满；与 RJW/种族 mod 平衡时也可调）
 	public static float defaultFlowMultiplierForHumanlike = 2f;
 	// 四层模型（阶段1）：压力软抑制。启用时流速乘 PressureFactor(P)；带下限 Logistic，默认 Pc=0.85、k=6、f_min=0.02，抑制约在膨胀阶段（P≈0.83～1）开始。
-	public static bool enablePressureFactor = true;
+	public static bool enablePressureFactor = false;
 	public static float pressureFactorPc = 0.85f;
 	public static float pressureFactorB = 6f;
 	/// <summary>压力曲线下限 f_min：满池时生产倍率不低于此值，永不归零。推荐 0.02～0.15。</summary>
 	public static float pressureFactorMin = 0.02f;
 	// 四层模型（阶段1）：喷乳反射 R。启用时流速乘 R；R 每 60 tick 指数衰减，挤奶/吸奶时升高。
-	public static bool enableLetdownReflex = true;
+	public static bool enableLetdownReflex = false;
 	/// <summary>喷乳反射衰减率 λ（每分钟）；R_new = R × exp(-λ×Δt)。</summary>
 	public static float letdownReflexDecayLambda = 0.03f;
 	/// <summary>挤奶/吸奶时 R 的增量 ΔR，Clamp 后 R≤1。</summary>
@@ -147,7 +147,7 @@ internal class EqualMilkingSettings : ModSettings
 	/// <summary>喷乳反射加成倍率：吸奶/挤奶后进水量 = 基础 × (1 + R×(本值-1))，R=1 时为本值倍（1.5~2.5），R=0 时为 1 倍；维持时间由 R 衰减速度决定。≤1 时按旧逻辑（流速×R，且受 R 下限约束）。</summary>
 	public static float letdownReflexBoostMultiplier = 2f;
 	// 四层模型（阶段2）：炎症 I(t)。启用时每 60 tick 更新 I；I>I_crit 触发乳腺炎；L 衰减加 η·I。
-	public static bool enableInflammationModel = true;
+	public static bool enableInflammationModel = false;
 	public static float inflammationAlpha = 0.1f;
 	public static float inflammationBeta = 0.15f;
 	public static float inflammationGamma = 0.2f;
@@ -160,13 +160,13 @@ internal class EqualMilkingSettings : ModSettings
 	public static float milkingLStimulusCapPerEvent = 0.05f;
 	public static float milkingLStimulusCapPerDay = 0.2f;
 	// 四层模型（阶段3）：激素饱和 H(L)=1−exp(−a·L)，D_eff=L·H(L)。启用时流速由 D_eff 驱动，低 L 低产、高 L 饱和。
-	public static bool enableHormoneSaturation = true;
+	public static bool enableHormoneSaturation = false;
 	/// <summary>H(L) 饱和系数 a；建议 0.5～1.5。</summary>
 	public static float hormoneSaturationA = 1f;
 	/// <summary>参考 L 归一：D_eff = L·(1−e^{-aL})/(1−e^{-aL_ref})，使尾期更平滑；≤0 时不归一。</summary>
 	public static float hormoneSaturationLRef = 1f;
 	// 四层模型（阶段3.2）：组织适应。长期高 P 扩容、长期低 P 回缩；dF_max/dt = θ·max(P−0.85,0) − ω·(1−P)，每 60 tick 更新，叠加到基础容量上。
-	public static bool enableTissueAdaptation = true;
+	public static bool enableTissueAdaptation = false;
 	/// <summary>扩容率 θ（每游戏日）；P 大于 0.85 时容量增加。</summary>
 	public static float adaptationTheta = 0.002f;
 	/// <summary>回缩率 ω（每游戏日）；P 小于 1 时容量减少。</summary>
@@ -174,7 +174,7 @@ internal class EqualMilkingSettings : ModSettings
 	/// <summary>适应容量上限：不超过基础容量的此比例（如 0.2=20%）。</summary>
 	public static float adaptationCapMaxRatio = 0.2f;
 	// 四层模型（阶段3.3）：乳汁质量 MilkQuality = f(Hunger, I)。启用时：质量高→乳腺炎阈值提高；可选在 UI 显示。
-	public static bool enableMilkQuality = true;
+	public static bool enableMilkQuality = false;
 	/// <summary>炎症对质量的抑制系数；质量 ∝ (1 − 本值×I)，I 大则质量降。</summary>
 	public static float milkQualityInflammationWeight = 0.5f;
 	/// <summary>质量对乳腺炎阈值的保护系数；有效 I_crit = I_crit×(1 + 本值×MilkQuality)。</summary>
@@ -193,8 +193,8 @@ internal class EqualMilkingSettings : ModSettings
 	public static float Cumpilation_GlobalBukkakeModifier = 1.0f;
 	public static bool Cumpilation_EnableFluidGatheringWhileCleaning = true;
 	public static float Cumpilation_MaxGatheringCheckDistance = 15.0f;
-	public static bool Cumpilation_EnableProgressingConsumptionThoughts = true;
-	public static bool Cumpilation_EnableOscillationMechanics = true;
+	public static bool Cumpilation_EnableProgressingConsumptionThoughts = false;
+	public static bool Cumpilation_EnableOscillationMechanics = false;
 	public static bool Cumpilation_EnableOscillationMechanicsForAnimals = false;
 	public static bool Cumpilation_EnableDebugLogging = false;
 	public static bool CumpilationLeak_EnableFilthGeneration = true;
@@ -271,7 +271,7 @@ internal class EqualMilkingSettings : ModSettings
 		Scribe_Values.Look(ref _risk.hygieneRiskMultiplier, "EM.HygieneRiskMultiplier", 1f);
 		Scribe_Values.Look(ref _risk.allowToleranceAffectMilk, "EM.AllowToleranceAffectMilk", true);
 		Scribe_Values.Look(ref _risk.toleranceFlowImpactExponent, "EM.ToleranceFlowImpactExponent", 1f);
-		Scribe_Values.Look(ref enableToleranceDynamic, "EM.EnableToleranceDynamic", true);
+		Scribe_Values.Look(ref enableToleranceDynamic, "EM.EnableToleranceDynamic", false);
 		Scribe_Values.Look(ref toleranceDynamicMu, "EM.ToleranceDynamicMu", 0.03f);
 		Scribe_Values.Look(ref toleranceDynamicNu, "EM.ToleranceDynamicNu", 0.08f);
 		Scribe_Values.Look(ref _risk.mastitisMtbDaysMultiplierHumanlike, "EM.MastitisMtbDaysMultiplierHumanlike", 1f);
@@ -283,16 +283,16 @@ internal class EqualMilkingSettings : ModSettings
 		Scribe_Collections.Look(ref raceCanAlwaysLactate, "EM.RaceCanAlwaysLactate", LookMode.Value);
 		Scribe_Collections.Look(ref raceCannotLactate, "EM.RaceCannotLactate", LookMode.Value);
 		Scribe_Values.Look(ref defaultFlowMultiplierForHumanlike, "EM.DefaultFlowMultiplierForHumanlike", 2f);
-		Scribe_Values.Look(ref enablePressureFactor, "EM.EnablePressureFactor", true);
+		Scribe_Values.Look(ref enablePressureFactor, "EM.EnablePressureFactor", false);
 		Scribe_Values.Look(ref pressureFactorPc, "EM.PressureFactorPc", 0.85f);
 		Scribe_Values.Look(ref pressureFactorB, "EM.PressureFactorB", 6f);
 		Scribe_Values.Look(ref pressureFactorMin, "EM.PressureFactorMin", 0.02f);
-		Scribe_Values.Look(ref enableLetdownReflex, "EM.EnableLetdownReflex", true);
+		Scribe_Values.Look(ref enableLetdownReflex, "EM.EnableLetdownReflex", false);
 		Scribe_Values.Look(ref letdownReflexDecayLambda, "EM.LetdownReflexDecayLambda", 0.03f);
 		Scribe_Values.Look(ref letdownReflexStimulusDeltaR, "EM.LetdownReflexStimulusDeltaR", 0.45f);
 		Scribe_Values.Look(ref letdownReflexMin, "EM.LetdownReflexMin", 0.25f);
 		Scribe_Values.Look(ref letdownReflexBoostMultiplier, "EM.LetdownReflexBoostMultiplier", 2f);
-		Scribe_Values.Look(ref enableInflammationModel, "EM.EnableInflammationModel", true);
+		Scribe_Values.Look(ref enableInflammationModel, "EM.EnableInflammationModel", false);
 		Scribe_Values.Look(ref inflammationAlpha, "EM.InflammationAlpha", 0.1f);
 		Scribe_Values.Look(ref inflammationBeta, "EM.InflammationBeta", 0.15f);
 		Scribe_Values.Look(ref inflammationGamma, "EM.InflammationGamma", 0.2f);
@@ -302,14 +302,14 @@ internal class EqualMilkingSettings : ModSettings
 		Scribe_Values.Look(ref milkingLStimulusPerEvent, "EM.MilkingLStimulusPerEvent", 0.03f);
 		Scribe_Values.Look(ref milkingLStimulusCapPerEvent, "EM.MilkingLStimulusCapPerEvent", 0.05f);
 		Scribe_Values.Look(ref milkingLStimulusCapPerDay, "EM.MilkingLStimulusCapPerDay", 0.2f);
-		Scribe_Values.Look(ref enableHormoneSaturation, "EM.EnableHormoneSaturation", true);
+		Scribe_Values.Look(ref enableHormoneSaturation, "EM.EnableHormoneSaturation", false);
 		Scribe_Values.Look(ref hormoneSaturationA, "EM.HormoneSaturationA", 1f);
 		Scribe_Values.Look(ref hormoneSaturationLRef, "EM.HormoneSaturationLRef", 1f);
-		Scribe_Values.Look(ref enableTissueAdaptation, "EM.EnableTissueAdaptation", true);
+		Scribe_Values.Look(ref enableTissueAdaptation, "EM.EnableTissueAdaptation", false);
 		Scribe_Values.Look(ref adaptationTheta, "EM.AdaptationTheta", 0.002f);
 		Scribe_Values.Look(ref adaptationOmega, "EM.AdaptationOmega", 0.001f);
 		Scribe_Values.Look(ref adaptationCapMaxRatio, "EM.AdaptationCapMaxRatio", 0.2f);
-		Scribe_Values.Look(ref enableMilkQuality, "EM.EnableMilkQuality", true);
+		Scribe_Values.Look(ref enableMilkQuality, "EM.EnableMilkQuality", false);
 		Scribe_Values.Look(ref milkQualityInflammationWeight, "EM.MilkQualityInflammationWeight", 0.5f);
 		Scribe_Values.Look(ref milkQualityProtectionFactor, "EM.MilkQualityProtectionFactor", 0.5f);
 		Scribe_Values.Look(ref enableFullPoolLetter, "EM.EnableFullPoolLetter", true);
@@ -328,8 +328,8 @@ internal class EqualMilkingSettings : ModSettings
 		Scribe_Values.Look(ref Cumpilation_GlobalBukkakeModifier, "Cumpilation.GlobalBukkakeModifier", 1.0f);
 		Scribe_Values.Look(ref Cumpilation_EnableFluidGatheringWhileCleaning, "Cumpilation.EnableFluidGatheringWhileCleaning", true);
 		Scribe_Values.Look(ref Cumpilation_MaxGatheringCheckDistance, "Cumpilation.MaxGatheringCheckDistance", 15.0f);
-		Scribe_Values.Look(ref Cumpilation_EnableProgressingConsumptionThoughts, "Cumpilation.EnableProgressingConsumptionThoughts", true);
-		Scribe_Values.Look(ref Cumpilation_EnableOscillationMechanics, "Cumpilation.EnableOscillationMechanics", true);
+		Scribe_Values.Look(ref Cumpilation_EnableProgressingConsumptionThoughts, "Cumpilation.EnableProgressingConsumptionThoughts", false);
+		Scribe_Values.Look(ref Cumpilation_EnableOscillationMechanics, "Cumpilation.EnableOscillationMechanics", false);
 		Scribe_Values.Look(ref Cumpilation_EnableOscillationMechanicsForAnimals, "Cumpilation.EnableOscillationMechanicsForAnimals", false);
 		Scribe_Values.Look(ref Cumpilation_EnableDebugLogging, "Cumpilation.EnableDebugLogging", false);
 		Scribe_Values.Look(ref CumpilationLeak_EnableFilthGeneration, "CumpilationLeak.EnableFilthGeneration", true);
@@ -424,6 +424,19 @@ internal class EqualMilkingSettings : ModSettings
 		animalSetting ??= new MilkSettings();
 		mechSetting ??= new MilkSettings();
 		entitySetting ??= new MilkSettings();
+
+		// 推荐预设：简单（默认取向）/ 写实（四层一键开）
+		Rect presetRow = new Rect(inRect.x, inRect.yMin, inRect.width, unitSize);
+		float btnW = (inRect.width - 8f) / 2f;
+		Rect rSimple = new Rect(presetRow.x, presetRow.y, btnW, unitSize);
+		Rect rRealistic = new Rect(presetRow.x + btnW + 8f, presetRow.y, btnW, unitSize);
+		if (Widgets.ButtonText(rSimple, "EM.PresetSimple".Translate()))
+			ApplyPresetSimple();
+		TooltipHandler.TipRegion(rSimple, "EM.PresetSimpleDesc".Translate());
+		if (Widgets.ButtonText(rRealistic, "EM.PresetRealistic".Translate()))
+			ApplyPresetRealistic();
+		TooltipHandler.TipRegion(rRealistic, "EM.PresetRealisticDesc".Translate());
+		inRect.yMin += unitSize + 4f;
 
 		// 主 Tab 栏（5 个）
 		List<TabRecord> mainTabs = new()
@@ -705,6 +718,47 @@ internal class EqualMilkingSettings : ModSettings
 		overflowFilthDefName = def.overflowFilthDefName ?? "Filth_Vomit";
 		aiPreferHighFullnessTargets = def.aiPreferHighFullnessTargets;
 		defaultFlowMultiplierForHumanlike = def.defaultFlowMultiplierForHumanlike;
+	}
+
+	/// <summary>推荐预设：简单——双池 + 产主 + 膨胀/收集主干；四层外围与 Oscillation/细心情关闭。</summary>
+	public static void ApplyPresetSimple()
+	{
+		SetFourLayerEnabled(false);
+		enableToleranceDynamic = false;
+		Cumpilation_EnableOscillationMechanics = false;
+		Cumpilation_EnableOscillationMechanicsForAnimals = false;
+		Cumpilation_EnableProgressingConsumptionThoughts = false;
+		// 主干保持开启
+		Cumpilation_EnableCumflation = true;
+		Cumpilation_EnableStuffing = true;
+		Cumpilation_EnableBukkake = true;
+		Cumpilation_EnableFluidGatheringWhileCleaning = true;
+		Messages.Message("EM.PresetSimpleApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
+	}
+
+	/// <summary>推荐预设：写实——一键打开四层模型（压力/喷乳反射/炎症/激素饱和/组织适应/奶质量/耐受动态）；卫星 Oscillation 仍关。</summary>
+	public static void ApplyPresetRealistic()
+	{
+		SetFourLayerEnabled(true);
+		enableToleranceDynamic = true;
+		Cumpilation_EnableOscillationMechanics = false;
+		Cumpilation_EnableOscillationMechanicsForAnimals = false;
+		Cumpilation_EnableProgressingConsumptionThoughts = false;
+		Cumpilation_EnableCumflation = true;
+		Cumpilation_EnableStuffing = true;
+		Cumpilation_EnableBukkake = true;
+		Cumpilation_EnableFluidGatheringWhileCleaning = true;
+		Messages.Message("EM.PresetRealisticApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
+	}
+
+	static void SetFourLayerEnabled(bool on)
+	{
+		enablePressureFactor = on;
+		enableLetdownReflex = on;
+		enableInflammationModel = on;
+		enableHormoneSaturation = on;
+		enableTissueAdaptation = on;
+		enableMilkQuality = on;
 	}
 	#region Internal setting getters
 	internal static bool IsMilkable(string name)

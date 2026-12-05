@@ -8,4 +8,7 @@
 	<cumpilation_button_cumdeflate_deflate>Deflate</cumpilation_button_cumdeflate_deflate>
 	<cumpilation_button_cumdeflate_nodeflate>No Deflate</cumpilation_button_cumdeflate_nodeflate>
 
+	<EM.DeflateInto>Deflate into {0}</EM.DeflateInto>
+	<EM.DeflateIntoNotInflated>Deflate into {0} (not inflated)</EM.DeflateIntoNotInflated>
+
 </LanguageData>

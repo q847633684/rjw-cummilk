@@ -15,7 +15,7 @@ internal static class ApplyPatches
     {
         Harmony = new Harmony("com.akaster.rimworld.mod.equalmilking.vme_harmonypatch");
         Log.Message("[Equal Milking]: Vanilla Milk Expanded Loaded, Patching...");
-        Harmony.PatchAll();
+        Harmony.PatchAll(typeof(ApplyPatches).Assembly);
     }
 }
 [HarmonyPatch(typeof(CompAssignableToPawn_Box))]

@@ -93,6 +93,17 @@ public class Widget_AdvancedSettings
 			if (Widgets.ButtonText(rLoadDef, "EM.LoadDefaultsFromDef".Translate()))
 				EqualMilkingSettings.ApplyDefaultsFromDef();
 			TooltipHandler.TipRegion(rLoadDef, "EM.LoadDefaultsFromDefDesc".Translate());
+			list.Gap(4f);
+			Rect rPresets = list.GetRect(UNIT_SIZE);
+			float half = (rPresets.width - 8f) / 2f;
+			Rect rSimple = new Rect(rPresets.x, rPresets.y, half, UNIT_SIZE);
+			Rect rRealistic = new Rect(rPresets.x + half + 8f, rPresets.y, half, UNIT_SIZE);
+			if (Widgets.ButtonText(rSimple, "EM.PresetSimple".Translate()))
+				EqualMilkingSettings.ApplyPresetSimple();
+			TooltipHandler.TipRegion(rSimple, "EM.PresetSimpleDesc".Translate());
+			if (Widgets.ButtonText(rRealistic, "EM.PresetRealistic".Translate()))
+				EqualMilkingSettings.ApplyPresetRealistic();
+			TooltipHandler.TipRegion(rRealistic, "EM.PresetRealisticDesc".Translate());
 		}
 		list.End();
 	}
@@ -488,6 +499,17 @@ public class Widget_AdvancedSettings
 		if (Widgets.ButtonText(rLoadDef, "EM.LoadDefaultsFromDef".Translate()))
 			EqualMilkingSettings.ApplyDefaultsFromDef();
 		TooltipHandler.TipRegion(rLoadDef, "EM.LoadDefaultsFromDefDesc".Translate());
+		list.Gap(4f);
+		Rect rPresets = list.GetRect(UNIT_SIZE);
+		float half = (rPresets.width - 8f) / 2f;
+		Rect rSimple = new Rect(rPresets.x, rPresets.y, half, UNIT_SIZE);
+		Rect rRealistic = new Rect(rPresets.x + half + 8f, rPresets.y, half, UNIT_SIZE);
+		if (Widgets.ButtonText(rSimple, "EM.PresetSimple".Translate()))
+			EqualMilkingSettings.ApplyPresetSimple();
+		TooltipHandler.TipRegion(rSimple, "EM.PresetSimpleDesc".Translate());
+		if (Widgets.ButtonText(rRealistic, "EM.PresetRealistic".Translate()))
+			EqualMilkingSettings.ApplyPresetRealistic();
+		TooltipHandler.TipRegion(rRealistic, "EM.PresetRealisticDesc".Translate());
 		list.Gap(6f);
 		GUI.color = Color.gray;
 		list.Label("EM.SectionDesc_Mastitis".Translate());
