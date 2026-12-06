@@ -58,6 +58,9 @@
         <costList>
             <Steel>20</Steel>
         </costList>
+        <researchPrerequisites>
+            <li>EM_Research_BasicMilking</li>
+        </researchPrerequisites>
         <comps>
             <!-- 作为 Cumpilation 泄精目标（DeflateBucket） -->
             <li Class="Cumpilation.Leaking.CompProperties_DeflateBucket" />
@@ -98,7 +101,7 @@
             <ComponentIndustrial>1</ComponentIndustrial>
         </costList>
         <researchPrerequisites>
-            <li>Electricity</li>
+            <li>EM_Research_MilkingStation</li>
         </researchPrerequisites>
     </ThingDef>
 </Defs>

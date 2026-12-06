@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ThingDef ParentName="OrganicProductBase">
+		<defName>EM_AlienMilk</defName>
+		<label>alien milk</label>
+		<description>Strange milk drawn from a held entity. Nutritious but unsettling.</description>
+		<graphicData>
+			<graphicClass>Graphic_StackCount</graphicClass>
+			<texPath>Things/Item/Ingestible/HumanMilk</texPath>
+			<color>(0.55, 0.85, 0.65, 1)</color>
+		</graphicData>
+		<socialPropernessMatters>true</socialPropernessMatters>
+		<statBases>
+			<MarketValue>3.2</MarketValue>
+			<Mass>0.045</Mass>
+			<MaxHitPoints>60</MaxHitPoints>
+			<Flammability>0.2</Flammability>
+			<Nutrition>0.06</Nutrition>
+			<FoodPoisonChanceFixedHuman>0.02</FoodPoisonChanceFixedHuman>
+		</statBases>
+		<comps>
+			<li Class="CompProperties_Rottable">
+				<daysToRotStart>8</daysToRotStart>
+				<rotDestroys>true</rotDestroys>
+			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+		</comps>
+		<ingestible>
+			<preferability>RawBad</preferability>
+			<foodType>AnimalProduct, Fluid</foodType>
+			<babiesCanIngest>false</babiesCanIngest>
+		</ingestible>
+		<thingCategories>
+			<li>AnimalProductRaw</li>
+		</thingCategories>
+		<tradeTags>
+			<li>EM_DairyProduct</li>
+			<li>ExoticMisc</li>
+		</tradeTags>
+	</ThingDef>
+
+	<HediffDef>
+		<defName>EM_WeirdMilkPressure</defName>
+		<label>uncanny milk pressure</label>
+		<description>Prolonged engorgement and untreated clogging have drawn a strange pressure. Mood and focus suffer until treated or milked down.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.5, 0.8, 0.55)</defaultLabelColor>
+		<isBad>true</isBad>
+		<initialSeverity>0.4</initialSeverity>
+		<maxSeverity>1.0</maxSeverity>
+		<comps>
+			<li Class="HediffCompProperties_SeverityPerDay">
+				<severityPerDay>-0.08</severityPerDay>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<label>whispering pressure</label>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>-0.03</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<minSeverity>0.6</minSeverity>
+				<label>uncanny engorgement</label>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>-0.06</offset>
+					</li>
+					<li>
+						<capacity>Manipulation</capacity>
+						<offset>-0.04</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+</Defs>

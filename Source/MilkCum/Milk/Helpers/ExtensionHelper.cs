@@ -445,11 +445,15 @@ public static class ExtensionHelper
         return pawn.GetMilkFlowMultiplierFromConditions(part);
     }
 
-    /// <summary>RJW-Genes 兼容：基因对泌乳流速的倍率。无基因或未安装 rjw-genes 时返回 1f；钳制 0.5～1.5 防叠乘爆炸。</summary>
+    /// <summary>本 mod + RJW-Genes：基因对泌乳流速的倍率；钳制 0.5～1.5。</summary>
     public static float GetMilkFlowMultiplierFromGenes(this Pawn pawn)
     {
         if (pawn?.genes == null || !pawn.RaceProps.Humanlike) return 1f;
         float mult = 1f;
+        if (EMDefOf.EM_Lactation_Enhanced != null && pawn.genes.HasActiveGene(EMDefOf.EM_Lactation_Enhanced))
+            mult *= 1.25f;
+        if (EMDefOf.EM_Lactation_Poor != null && pawn.genes.HasActiveGene(EMDefOf.EM_Lactation_Poor))
+            mult *= 0.7f;
         var bigBreasts = DefDatabase<GeneDef>.GetNamedSilentFail("rjw_genes_big_breasts");
         if (bigBreasts != null && pawn.genes.HasActiveGene(bigBreasts))
             mult *= 1.12f;
@@ -460,6 +464,48 @@ public static class ExtensionHelper
         if (hyper != null && pawn.genes.HasActiveGene(hyper))
             mult *= 1.15f;
         return Mathf.Clamp(mult, 0.5f, 1.5f);
+    }
+
+    /// <summary>乳腺炎 MTB 乘数：抗炎拉长、易感缩短。</summary>
+    public static float GetMastitisMtbGeneMultiplier(this Pawn pawn)
+    {
+        if (pawn?.genes == null) return 1f;
+        if (EMDefOf.EM_Mastitis_Resistant != null && pawn.genes.HasActiveGene(EMDefOf.EM_Mastitis_Resistant))
+            return 2.5f;
+        if (EMDefOf.EM_Mastitis_Prone != null && pawn.genes.HasActiveGene(EMDefOf.EM_Mastitis_Prone))
+            return 0.45f;
+        return 1f;
+    }
+
+    /// <summary>挤奶后 R 刺激乘数：敏锐 &gt;1、迟钝 &lt;1。</summary>
+    public static float GetLetdownStimulusGeneMultiplier(this Pawn pawn)
+    {
+        if (pawn?.genes == null) return 1f;
+        if (EMDefOf.EM_Letdown_Keen != null && pawn.genes.HasActiveGene(EMDefOf.EM_Letdown_Keen))
+            return 1.6f;
+        if (EMDefOf.EM_Letdown_Dull != null && pawn.genes.HasActiveGene(EMDefOf.EM_Letdown_Dull))
+            return 0.45f;
+        return 1f;
+    }
+
+    /// <summary>分娩时 L 初值乘数：哺育型 / 透支型。</summary>
+    public static float GetBirthLactationGeneMultiplier(this Pawn pawn)
+    {
+        if (pawn?.genes == null) return 1f;
+        if (EMDefOf.EM_BirthLactation_Nurturing != null && pawn.genes.HasActiveGene(EMDefOf.EM_BirthLactation_Nurturing))
+            return 1.4f;
+        if (EMDefOf.EM_BirthLactation_Depleted != null && pawn.genes.HasActiveGene(EMDefOf.EM_BirthLactation_Depleted))
+            return 0.55f;
+        return 1f;
+    }
+
+    /// <summary>耐受增长乘数：稳定催乳素反应基因减缓耐受上升。</summary>
+    public static float GetProlactinToleranceGainGeneMultiplier(this Pawn pawn)
+    {
+        if (pawn?.genes == null || EMDefOf.EM_Low_Prolactin_Tolerance == null) return 1f;
+        if (pawn.genes.HasActiveGene(EMDefOf.EM_Low_Prolactin_Tolerance))
+            return 0.5f;
+        return 1f;
     }
 
     /// <summary>RJW-Genes 对乳房容量的倍率（与流速分离）；钳制 0.75～1.4。</summary>

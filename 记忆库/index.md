@@ -32,6 +32,10 @@
 | 快满时：停产、回缩、溢出与补营养 | [design/快满-停产-回缩-溢出](design/快满-停产-回缩-溢出.md) | #双池 #回缩 #溢出 #压力 |
 | 压力因子满池乘数与溢出模拟 | [design/压力因子满池乘数与溢出](design/压力因子满池乘数与溢出.md) | #双池 #压力 #溢出 |
 | 设置 UI：RJW 风格导航 | [design/设置UI-RJW风格导航](design/设置UI-RJW风格导航.md) | #UI #设置 #导航 #清理 |
+| 玩法批次：风险可见与研究线 | [design/玩法批次-风险可见与研究线](design/玩法批次-风险可见与研究线.md) | #乳腺炎 #研究 #预设 #Ideo |
+| 炎症 I：满池门控 | [design/炎症I满池门控](design/炎症I满池门控.md) | #炎症 #满池 #乳腺炎 |
+| DLC 批次：基因/Ideo/Anomaly/Royalty | [design/DLC批次-基因IdeoAnomalyRoyalty](design/DLC批次-基因IdeoAnomalyRoyalty.md) | #基因 #Ideology #Anomaly #Royalty |
+| Fluids 与 Gonadz 软桥 | [design/Fluids与Gonadz软桥](design/Fluids与Gonadz软桥.md) | #兼容 #Menstruation #Gonadz |
 
 ---
 

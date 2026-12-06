@@ -113,7 +113,8 @@ public class Widget_AdvancedSettings
 
 	private static void DrawPresetsBlock(Listing_Standard list, QuickSearchFilter filter)
 	{
-		if (!SettingsUi.MatchesKeys(filter, "EM.PresetSimple", "EM.PresetRealistic", "EM.PresetRanch", "EM.LoadDefaultsFromDef", "EM.SectionDesc_LoadFromDef"))
+		if (!SettingsUi.MatchesKeys(filter, "EM.PresetSimple", "EM.PresetRealistic", "EM.PresetRanch",
+			"EM.PresetEasy", "EM.PresetStandard", "EM.PresetHardcore", "EM.LoadDefaultsFromDef", "EM.SectionDesc_LoadFromDef"))
 			return;
 		SettingsUi.SectionHeader(list, "EM.SectionPresets", "EM.PresetSimpleDesc");
 		Rect row = list.GetRect(UNIT_SIZE);
@@ -130,6 +131,20 @@ public class Widget_AdvancedSettings
 		if (Widgets.ButtonText(rRanch, "EM.PresetRanch".Translate()))
 			EqualMilkingSettings.ApplyPresetRanch();
 		TooltipHandler.TipRegion(rRanch, "EM.PresetRanchDesc".Translate());
+		list.Gap(2f);
+		Rect row2 = list.GetRect(UNIT_SIZE);
+		Rect rEasy = new(row2.x, row2.y, third, UNIT_SIZE);
+		Rect rStd = new(row2.x + third + 6f, row2.y, third, UNIT_SIZE);
+		Rect rHard = new(row2.x + 2f * (third + 6f), row2.y, third, UNIT_SIZE);
+		if (Widgets.ButtonText(rEasy, "EM.PresetEasy".Translate()))
+			EqualMilkingSettings.ApplyPresetEasy();
+		TooltipHandler.TipRegion(rEasy, "EM.PresetEasyDesc".Translate());
+		if (Widgets.ButtonText(rStd, "EM.PresetStandard".Translate()))
+			EqualMilkingSettings.ApplyPresetStandard();
+		TooltipHandler.TipRegion(rStd, "EM.PresetStandardDesc".Translate());
+		if (Widgets.ButtonText(rHard, "EM.PresetHardcore".Translate()))
+			EqualMilkingSettings.ApplyPresetHardcore();
+		TooltipHandler.TipRegion(rHard, "EM.PresetHardcoreDesc".Translate());
 		list.Gap(4f);
 	}
 
@@ -326,11 +341,16 @@ public class Widget_AdvancedSettings
 	{
 		if (!SettingsUi.MatchesKeys(filter,
 			"EM.SectionDesc_OptionalBridges", "EM.EnableMilkingPrivacyBridge", "EM.EnableMenstruationFlowBridge",
+			"EM.EnableMenstruationMilkBridge", "EM.EnableMenstruationFluidsBridge",
+			"EM.EnableGonadzEstrogenFlowBridge",
 			"EM.EnableSexperienceMilkingXp", "EM.EnableQuirksLactationBridge", "EM.EnableHotSpringHygieneBonus"))
 			return;
 		SettingsUi.SectionHeader(list, "EM.SectionDesc_OptionalBridges", "EM.SectionDesc_OptionalBridgesDesc");
 		SettingsUi.Checkbox(list, filter, "EM.EnableMilkingPrivacyBridge", ref EqualMilkingSettings.enableMilkingPrivacyBridge, "EM.EnableMilkingPrivacyBridgeDesc");
 		SettingsUi.Checkbox(list, filter, "EM.EnableMenstruationFlowBridge", ref EqualMilkingSettings.enableMenstruationFlowBridge, "EM.EnableMenstruationFlowBridgeDesc");
+		SettingsUi.Checkbox(list, filter, "EM.EnableMenstruationMilkBridge", ref EqualMilkingSettings.enableMenstruationMilkBridge, "EM.EnableMenstruationMilkBridgeDesc");
+		SettingsUi.Checkbox(list, filter, "EM.EnableMenstruationFluidsBridge", ref EqualMilkingSettings.enableMenstruationFluidsBridge, "EM.EnableMenstruationFluidsBridgeDesc");
+		SettingsUi.Checkbox(list, filter, "EM.EnableGonadzEstrogenFlowBridge", ref EqualMilkingSettings.enableGonadzEstrogenFlowBridge, "EM.EnableGonadzEstrogenFlowBridgeDesc");
 		SettingsUi.Checkbox(list, filter, "EM.EnableSexperienceMilkingXp", ref EqualMilkingSettings.enableSexperienceMilkingXp, "EM.EnableSexperienceMilkingXpDesc");
 		SettingsUi.Checkbox(list, filter, "EM.EnableQuirksLactationBridge", ref EqualMilkingSettings.enableQuirksLactationBridge, "EM.EnableQuirksLactationBridgeDesc");
 		SettingsUi.Checkbox(list, filter, "EM.EnableHotSpringHygieneBonus", ref EqualMilkingSettings.enableHotSpringHygieneBonus, "EM.EnableHotSpringHygieneBonusDesc");

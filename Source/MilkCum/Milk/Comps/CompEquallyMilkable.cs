@@ -65,6 +65,21 @@ public class CompEquallyMilkable : CompMilkable
     private bool cachedWasLactatingWithDrugInduced = false;
     /// <summary>满池溢出累计量（仅 Debug 显示用）。</summary>
     internal float OverflowAccumulator => overflowAccumulator;
+    /// <summary>连续满池 tick，供风险提示（≥60000 参与乳腺炎）。</summary>
+    public int TicksFullPool => ticksFullPool;
+
+    /// <summary>组织适应容量增量（只读）；雕塑周期等可 AddCapacityAdaptation。</summary>
+    public float CapacityAdaptation => capacityAdaptation;
+
+    /// <summary>一次性提高适应容量（钳制到设置上限）。</summary>
+    public void AddCapacityAdaptation(float amount)
+    {
+        if (amount <= 0f) return;
+        float baseMax = Mathf.Max(0.01f, Pawn?.GetBreastPoolEntries()?.Sum(e => e.Capacity) ?? maxFullness);
+        float capMax = baseMax * Mathf.Max(0f, EqualMilkingSettings.adaptationCapMaxRatio);
+        capacityAdaptation = Mathf.Clamp(capacityAdaptation + amount, 0f, Mathf.Max(capMax, capacityAdaptation + amount));
+        maxFullness = baseMax + capacityAdaptation;
+    }
 
     /// <summary>按 key 取该乳当前水位，用于健康页悬停等；无该 key 时返回 0。</summary>
     public float GetFullnessForKey(string key)
@@ -289,7 +304,10 @@ public class CompEquallyMilkable : CompMilkable
     {
         // 乳腺炎 MTB 按 2000 tick 调用；须在 60-tick 早退之外，否则与 60 同 tick 才成立 → 实际 6000（审查 2.1）
         if (parent.IsHashIntervalTick(2000))
+        {
             TryTriggerMastitis();
+            TryWeirdMilkPressureEvent();
+        }
 
         if (!parent.IsHashIntervalTick(60)) { return; }
         // 每 60 tick 同步总容量，供满池判定与显示
@@ -391,6 +409,7 @@ public class CompEquallyMilkable : CompMilkable
         float basePerDay = drive * hungerFactor
             * Pawn.GetMilkFlowMultiplierFromGenes()
             * MenstruationIntegration.GetFlowMultiplier(Pawn)
+            * GonadzIntegration.GetEstrogenFlowMultiplier(Pawn)
             * EqualMilkingSettings.defaultFlowMultiplierForHumanlike;
         var entries = Pawn.GetBreastPoolEntries();
         // Active 已保证有乳池才进入，此处不再判空
@@ -404,13 +423,6 @@ public class CompEquallyMilkable : CompMilkable
         // 喷乳反射 R：按侧生效，每侧进水量 × GetLetdownReflexFlowMultiplier(sideKey)；每 tick 统一衰减各侧 R
         if (EqualMilkingSettings.enableLetdownReflex)
             lactatingComp.DecayLetdownReflex(60f / 60f); // Δt = 60 tick = 1 分钟
-        // 四层模型：炎症 I 离散更新（每 60 tick，Δt = 60/3600 小时）
-        if (EqualMilkingSettings.enableInflammationModel)
-        {
-            float maxF = Mathf.Max(0.001f, maxFullness);
-            lactatingComp.UpdateInflammation(Fullness / maxF, 60f / 3600f);
-            lactatingComp.TryTriggerMastitisFromInflammation();
-        }
         if (EqualMilkingSettings.enableToleranceDynamic)
             lactatingComp.UpdateToleranceDynamic(currentLactation, 60f / 60000f);
         // 按对分组、每对 TickGrowth：见 记忆库/design/双池与PairIndex；进水周期 60 tick：见 记忆库/decisions/ADR-001-进水与衰减周期
@@ -479,6 +491,13 @@ public class CompEquallyMilkable : CompMilkable
         pool.UpdateFullPoolCounter(0.95f * maxFullness, 60);
         ticksFullPool = pool.TicksFullPool;
         SyncBaseFullness();
+        // 炎症 I：在满池计时更新之后步进，使 α·P² 仅在「满≥约1日未挤」后计入
+        if (EqualMilkingSettings.enableInflammationModel)
+        {
+            float maxF = Mathf.Max(0.001f, maxFullness);
+            lactatingComp.UpdateInflammation(Fullness / maxF, 60f / 3600f, ticksFullPool);
+            lactatingComp.TryTriggerMastitisFromInflammation();
+        }
         HandleOverflow(overflowTotal);
         TrySendFullPoolLetter();
     }
@@ -733,6 +752,9 @@ public class CompEquallyMilkable : CompMilkable
                     pawnForMastitis.health.RemoveHediff(mastitis);
             }
         }
+        // RJW Menstruation：挤奶推进乳头进度（替代对方旧 MilkModule）
+        if (pawn != null)
+            MenstruationIntegration.NotifyGathered(pawn, doer == pawn ? 1f : 0.7f);
     }
 
     /// <summary>规格：乳腺炎/堵塞可由长时间满池、卫生、受伤等触发。每 2000 tick 判定一次；参数由 EqualMilkingSettings 可调；营养好则 MTB 延长（风险降低）。</summary>
@@ -757,6 +779,7 @@ public class CompEquallyMilkable : CompMilkable
         mtbDays *= Mathf.Max(0.3f, nutritionFactor);
         float raceMultiplier = Pawn.RaceProps.Humanlike ? EqualMilkingSettings.mastitisMtbDaysMultiplierHumanlike : EqualMilkingSettings.mastitisMtbDaysMultiplierAnimal;
         mtbDays *= Mathf.Max(0.01f, raceMultiplier);
+        mtbDays *= Mathf.Max(0.01f, Pawn.GetMastitisMtbGeneMultiplier());
         if (!Rand.MTBEventOccurs(mtbDays, 60000f, 2000f)) return;
         var existing = Pawn.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_Mastitis);
         if (existing != null)
@@ -766,6 +789,30 @@ public class CompEquallyMilkable : CompMilkable
         }
         else
             Pawn.health.AddHediff(EMDefOf.EM_Mastitis, Pawn.GetBreastOrChestPart());
+    }
+
+    /// <summary>Anomaly 可选：长期胀满且未治乳腺炎时，低概率挂诡秘压力 hediff 并发信。</summary>
+    private void TryWeirdMilkPressureEvent()
+    {
+        if (!ModsConfig.AnomalyActive || Pawn == null || !Pawn.IsLactating()) return;
+        if (EMDefOf.EM_WeirdMilkPressure == null) return;
+        if (Pawn.health?.hediffSet?.HasHediff(EMDefOf.EM_WeirdMilkPressure) == true) return;
+        bool longEngorged = ticksFullPool >= 120000; // ~2 日连续满
+        bool untreatedMastitis = EMDefOf.EM_Mastitis != null
+            && Pawn.health.hediffSet.HasHediff(EMDefOf.EM_Mastitis);
+        if (!longEngorged && !untreatedMastitis) return;
+        if (!longEngorged || !untreatedMastitis) return; // 两者同时才掷
+        // 约每 15 游戏日一次机会
+        if (!Rand.MTBEventOccurs(15f, 60000f, 2000f)) return;
+        Pawn.health.AddHediff(EMDefOf.EM_WeirdMilkPressure, Pawn.GetBreastOrChestPart());
+        if (Pawn.Faction == Faction.OfPlayer && Pawn.MapHeld != null)
+        {
+            Find.LetterStack.ReceiveLetter(
+                "EM.WeirdMilkPressureLetterLabel".Translate(),
+                "EM.WeirdMilkPressureLetterText".Translate(Pawn.Named("PAWN")),
+                LetterDefOf.ThreatSmall,
+                Pawn);
+        }
     }
 
     /// <summary>躯干/胸/乳部位是否存在真实伤口（不含永久伤、乳腺炎、RJW 部件 hediff）。</summary>

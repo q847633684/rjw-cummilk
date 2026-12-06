@@ -110,7 +110,7 @@
     <EM.DbhSource_Room>Room cleanliness</EM.DbhSource_Room>
     <EM.DbhSource_FallbackRoom>Room cleanliness (DBH NeedDef not found)</EM.DbhSource_FallbackRoom>
     <EM.DbhNeedMissingHint>Hygiene NeedDef was not found — mastitis hygiene falls back to room cleanliness even if the checkbox is on.</EM.DbhNeedMissingHint>
-    <EM.DbhMtbHygieneThresholdHint>Note: simple mastitis MTB only counts hygiene when risk ≥ 0.4; realistic inflammation uses the continuous value.</EM.DbhMtbHygieneThresholdHint>
+    <EM.DbhMtbHygieneThresholdHint>Note: simple mastitis MTB only counts hygiene when risk ≥ 0.4; realistic inflammation uses continuous hygiene. Full-pool pressure on I only accumulates after ~1 day continuously full without milking.</EM.DbhMtbHygieneThresholdHint>
     <EM.MastitisAndToleranceSection>Mastitis &amp; tolerance (tunable)</EM.MastitisAndToleranceSection>
     <EM.AllowMastitis>Allow mastitis / clog risk</EM.AllowMastitis>
     <EM.AllowMastitisDesc>When disabled, mastitis will not be triggered by full pool, hygiene or injury.</EM.AllowMastitisDesc>
@@ -150,7 +150,7 @@
     <EM.PresetRanchDesc>Industrial/ranch focus: four-layer off; prefer high-fullness milking; animal mastitis on. Good with milking stations and milk pipes. Oscillation stays off.</EM.PresetRanchDesc>
     <EM.PresetRanchApplied>Applied Ranch preset.</EM.PresetRanchApplied>
     <EM.AlertNearOverflowLabel>Near milk overflow</EM.AlertNearOverflowLabel>
-    <EM.AlertNearOverflowDesc>These colonists are near full pool or engorged — milk soon to avoid filth overflow.</EM.AlertNearOverflowDesc>
+    <EM.AlertNearOverflowDesc>These colonists are near full pool, engorged, or have elevated mastitis risk — milk soon, improve hygiene, or treat.</EM.AlertNearOverflowDesc>
     <EM.AlertPipeDisconnectedLabel>Milking station not piped</EM.AlertPipeDisconnectedLabel>
     <EM.AlertPipeDisconnectedDesc>Colony animals are lactating, but these milking stations are not connected to a milk pipe storage. Animal milk can go into the pipe network when connected.</EM.AlertPipeDisconnectedDesc>
     <EM.ProlactinPoolDesc>Raises lactation drive L (after tolerance E_tol), which fills the dual milk pools over time. Does not by itself grant permanent lactation. Stacks with tolerance/addiction as chemical.</EM.ProlactinPoolDesc>
@@ -299,6 +299,12 @@
     <EM.EnableMilkingPrivacyBridgeDesc>While milking, periodically run Privacy Please witness checks on the milked pawn.</EM.EnableMilkingPrivacyBridgeDesc>
     <EM.EnableMenstruationFlowBridge>Menstruation flow bridge</EM.EnableMenstruationFlowBridge>
     <EM.EnableMenstruationFlowBridgeDesc>Cycle stage lightly adjusts milk flow (pregnant up, bleeding down). Requires RJW Menstruation.</EM.EnableMenstruationFlowBridgeDesc>
+    <EM.EnableMenstruationMilkBridge>Menstruation milk UI / nipple bridge</EM.EnableMenstruationMilkBridge>
+    <EM.EnableMenstruationMilkBridgeDesc>Womb-status milk bottle self-milks via Equal Milking pools; milking advances menstruation nipple progress (replaces old MilkModule). Requires RJW Menstruation.</EM.EnableMenstruationMilkBridgeDesc>
+    <EM.EnableMenstruationFluidsBridge>Menstruation Fluids drip bridge</EM.EnableMenstruationFluidsBridge>
+    <EM.EnableMenstruationFluidsBridgeDesc>Milk-drip overlay uses dual-pool fullness ratio (not vanilla Charge). Requires Menstruation Fluids.</EM.EnableMenstruationFluidsBridgeDesc>
+    <EM.EnableGonadzEstrogenFlowBridge>Gonadz estrogen flow bridge</EM.EnableGonadzEstrogenFlowBridge>
+    <EM.EnableGonadzEstrogenFlowBridgeDesc>Lightly scales milk flow from Gonadz estrogen (~0.9–1.15). Requires Gonadz Reloaded. No belly volume (belly ≠ breast).</EM.EnableGonadzEstrogenFlowBridgeDesc>
     <EM.EnableSexperienceMilkingXp>Sexperience XP from milking</EM.EnableSexperienceMilkingXp>
     <EM.EnableSexperienceMilkingXpDesc>Milking and nursing grant a little Sex skill XP when Sexperience is loaded.</EM.EnableSexperienceMilkingXpDesc>
     <EM.EnableQuirksLactationBridge>Quirks lactation bridge</EM.EnableQuirksLactationBridge>
@@ -307,6 +313,26 @@
     <EM.EnableHotSpringHygieneBonusDesc>Rooms with a hot-spring building halve room-based mastitis hygiene risk.</EM.EnableHotSpringHygieneBonusDesc>
     <EM.MilkPoolFull>Milk pool full</EM.MilkPoolFull>
     <EM.SettingsLoadError>Failed to load settings. Check the log for details.</EM.SettingsLoadError>
+    <EM.RiskHeader>Mastitis risk: {0}</EM.RiskHeader>
+    <EM.RiskNone>No elevated risk drivers right now.</EM.RiskNone>
+    <EM.RiskCauseLongFull>Pool overfull for a while ({0})</EM.RiskCauseLongFull>
+    <EM.RiskCauseHygiene>Poor hygiene ({0})</EM.RiskCauseHygiene>
+    <EM.RiskCauseInjury>Torso/breast injury</EM.RiskCauseInjury>
+    <EM.RiskCauseInflammation>Inflammation I={0} / crit {1}</EM.RiskCauseInflammation>
+    <EM.RiskHasMastitis>Already has mastitis</EM.RiskHasMastitis>
+    <EM.RiskAdvice>Advice: milk sooner, improve hygiene, treat injury, or apply mastitis salve.</EM.RiskAdvice>
+    <EM.WeirdMilkPressureLetterLabel>Uncanny milk pressure</EM.WeirdMilkPressureLetterLabel>
+    <EM.WeirdMilkPressureLetterText>{PAWN_nameDef} developed an uncanny pressure after prolonged engorgement with untreated mastitis.</EM.WeirdMilkPressureLetterText>
+    <EM.AlertNearOverflowLine>{0}: fullness {1}, risk {2}</EM.AlertNearOverflowLine>
+    <EM.PresetEasy>Easy</EM.PresetEasy>
+    <EM.PresetEasyDesc>Weak mastitis, four-layer off, prefer milking full pools.</EM.PresetEasyDesc>
+    <EM.PresetEasyApplied>Applied Easy difficulty preset.</EM.PresetEasyApplied>
+    <EM.PresetStandard>Standard</EM.PresetStandard>
+    <EM.PresetStandardDesc>Realistic four-layer + moderate mastitis MTB.</EM.PresetStandardDesc>
+    <EM.PresetStandardApplied>Applied Standard difficulty preset.</EM.PresetStandardApplied>
+    <EM.PresetHardcore>Hardcore</EM.PresetHardcore>
+    <EM.PresetHardcoreDesc>Short MTB, high risk multipliers, animal mastitis on.</EM.PresetHardcoreDesc>
+    <EM.PresetHardcoreApplied>Applied Hardcore difficulty preset.</EM.PresetHardcoreApplied>
     <MilkFullness>Milk fullness</MilkFullness>
     <SomeonesRoom>{PAWN_labelShort}'s {1}</SomeonesRoom>
     <Fluid_Multiplier_Zero>Fluid multiplier is zero</Fluid_Multiplier_Zero>

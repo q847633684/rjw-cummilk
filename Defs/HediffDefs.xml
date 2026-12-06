@@ -172,6 +172,29 @@
             </li>
         </stages>
     </HediffDef>
+    <!-- 仪式短时喷乳加成（Ideology 仪式成功时挂上；无 Ideo 时 Def 仍加载无害） -->
+    <HediffDef>
+        <defName>EM_RitualLetdownBoost</defName>
+        <label>ritual letdown</label>
+        <description>A short-lived boost to milk ejection after a communal milking rite.</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <defaultLabelColor>(0.95,0.75,0.85)</defaultLabelColor>
+        <isBad>false</isBad>
+        <initialSeverity>0.5</initialSeverity>
+        <maxSeverity>1.0</maxSeverity>
+        <comps>
+            <li Class="HediffCompProperties_Disappears">
+                <disappearsAfterTicks>25000</disappearsAfterTicks>
+                <showRemainingTime>true</showRemainingTime>
+            </li>
+        </comps>
+        <stages>
+            <li>
+                <label>blessed letdown</label>
+            </li>
+        </stages>
+    </HediffDef>
+
     <!-- 满池时身体影响：行动不便，移动与操作略降。Fullness>=0.95 时由 CompEquallyMilkable 添加，<0.9 时移除。 -->
     <HediffDef>
         <defName>EM_BreastsEngorged</defName>

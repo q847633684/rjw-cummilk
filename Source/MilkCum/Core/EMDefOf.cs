@@ -16,6 +16,31 @@ public static class EMDefOf
     public static GeneDef EM_Lactation_Enhanced;
     public static GeneDef EM_Lactation_Poor;
     public static GeneDef EM_Permanent_Lactation;
+    public static GeneDef EM_Mastitis_Resistant;
+    public static GeneDef EM_Mastitis_Prone;
+    public static GeneDef EM_Low_Prolactin_Tolerance;
+    public static GeneDef EM_Letdown_Keen;
+    public static GeneDef EM_Letdown_Dull;
+    public static GeneDef EM_BirthLactation_Nurturing;
+    public static GeneDef EM_BirthLactation_Depleted;
+    public static HediffDef EM_RitualLetdownBoost;
+    [MayRequireAnomaly]
+    public static ThingDef EM_AlienMilk;
+    [MayRequireAnomaly]
+    public static HediffDef EM_WeirdMilkPressure;
+    [MayRequireIdeology]
+    public static ThoughtDef EM_Ideo_MilkerDuty;
+    [MayRequireIdeology]
+    public static ThoughtDef EM_Ideo_WetNurseDuty;
+    [MayRequireIdeology]
+    public static ThoughtDef EM_Ideo_MilkDietRequired;
+    [MayRequireIdeology]
+    public static ThoughtDef EM_Ideo_MilkDietForbidden;
+    public static ThingDef EM_MastitisSalve;
+    public static RecipeDef EM_TreatMastitis;
+    public static ResearchProjectDef EM_Research_BasicMilking;
+    public static ResearchProjectDef EM_Research_MilkingStation;
+    public static ResearchProjectDef EM_Research_MilkPipelines;
     public static WorkGiverDef EM_MilkEntity;
     public static PawnTableDef Milk_PawnTable;
     public static PawnColumnDef Milk_MilkType;

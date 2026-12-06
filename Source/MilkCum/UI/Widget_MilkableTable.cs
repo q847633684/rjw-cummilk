@@ -30,6 +30,8 @@ public class Widget_MilkableTable
 	string nameFilter = "";
 	RaceFilter raceFilter = RaceFilter.Humanlike;
 	IEnumerable<ThingDef> cachedItemDefs;
+	List<ThingDef> cachedFilteredRows;
+	string cachedFilterKey;
 
 	public Widget_MilkableTable(Dictionary<string, RaceMilkType> namesToProducts)
 	{
@@ -90,7 +92,13 @@ public class Widget_MilkableTable
 	{
 		IEnumerable<ThingDef> pawnDefs = EqualMilkingSettings.pawnDefs;
 		if (pawnDefs == null) return;
-		List<ThingDef> list = FilterDefs(pawnDefs).ToList();
+		string key = raceFilter + "|" + (nameFilter ?? "");
+		if (cachedFilteredRows == null || cachedFilterKey != key)
+		{
+			cachedFilterKey = key;
+			cachedFilteredRows = FilterDefs(pawnDefs).ToList();
+		}
+		List<ThingDef> list = cachedFilteredRows;
 		cachedItemDefs ??= DefDatabase<ThingDef>.AllDefs
 			.Where(def => def.category == ThingCategory.Item && !def.IsApparel && !def.IsBuildingArtificial
 				&& !def.IsCorpse && !def.isUnfinishedThing && !def.IsWeapon)

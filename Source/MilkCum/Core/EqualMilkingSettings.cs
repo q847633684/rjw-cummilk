@@ -61,6 +61,12 @@ internal class EqualMilkingSettings : ModSettings
 	/// <summary>可选联动总开关：Privacy Please 挤奶隐私 / Menstruation 流速 / Sexperience XP / Quirks / 温泉卫生。</summary>
 	public static bool enableMilkingPrivacyBridge = true;
 	public static bool enableMenstruationFlowBridge = true;
+	/// <summary>月经模组挤奶 UI / 乳头进度桥：自行挤奶走双池；Gathered 后推乳头（替代对方旧 MilkModule）。</summary>
+	public static bool enableMenstruationMilkBridge = true;
+	/// <summary>Menstruation Fluids 漏奶图用双池满度比例。</summary>
+	public static bool enableMenstruationFluidsBridge = true;
+	/// <summary>Gonadz 雌激素轻微调整流速（生殖内分泌；不含肚胀——肚≠乳）。</summary>
+	public static bool enableGonadzEstrogenFlowBridge = true;
 	public static bool enableSexperienceMilkingXp = true;
 	public static bool enableQuirksLactationBridge = true;
 	public static bool enableHotSpringHygieneBonus = true;
@@ -278,6 +284,9 @@ internal class EqualMilkingSettings : ModSettings
 		Scribe_Values.Look(ref allowAnimalMastitis, "EM.AllowAnimalMastitis", false);
 		Scribe_Values.Look(ref enableMilkingPrivacyBridge, "EM.EnableMilkingPrivacyBridge", true);
 		Scribe_Values.Look(ref enableMenstruationFlowBridge, "EM.EnableMenstruationFlowBridge", true);
+		Scribe_Values.Look(ref enableMenstruationMilkBridge, "EM.EnableMenstruationMilkBridge", true);
+		Scribe_Values.Look(ref enableMenstruationFluidsBridge, "EM.EnableMenstruationFluidsBridge", true);
+		Scribe_Values.Look(ref enableGonadzEstrogenFlowBridge, "EM.EnableGonadzEstrogenFlowBridge", true);
 		Scribe_Values.Look(ref enableSexperienceMilkingXp, "EM.EnableSexperienceMilkingXp", true);
 		Scribe_Values.Look(ref enableQuirksLactationBridge, "EM.EnableQuirksLactationBridge", true);
 		Scribe_Values.Look(ref enableHotSpringHygieneBonus, "EM.EnableHotSpringHygieneBonus", true);
@@ -784,6 +793,44 @@ internal class EqualMilkingSettings : ModSettings
 		Messages.Message("EM.PresetRanchApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
 	}
 
+	/// <summary>难度：轻松——乳腺炎弱、四层关、优先挤满池。</summary>
+	public static void ApplyPresetEasy()
+	{
+		ApplyPresetSimple();
+		allowMastitis = true;
+		allowAnimalMastitis = false;
+		mastitisBaseMtbDays = Mathf.Max(mastitisBaseMtbDays, 45f);
+		overFullnessRiskMultiplier = 1.1f;
+		hygieneRiskMultiplier = 1.1f;
+		aiPreferHighFullnessTargets = true;
+		Messages.Message("EM.PresetEasyApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
+	}
+
+	/// <summary>难度：标准——等同写实预设。</summary>
+	public static void ApplyPresetStandard()
+	{
+		ApplyPresetRealistic();
+		allowMastitis = true;
+		mastitisBaseMtbDays = 18f;
+		overFullnessRiskMultiplier = 1.5f;
+		hygieneRiskMultiplier = 1.5f;
+		Messages.Message("EM.PresetStandardApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
+	}
+
+	/// <summary>难度：硬核——炎症开、短 MTB、动物也可炎、风险乘数高。</summary>
+	public static void ApplyPresetHardcore()
+	{
+		ApplyPresetRealistic();
+		allowMastitis = true;
+		allowAnimalMastitis = true;
+		mastitisBaseMtbDays = 8f;
+		overFullnessRiskMultiplier = 2.2f;
+		hygieneRiskMultiplier = 2.2f;
+		inflammationCrit = 0.55f;
+		aiPreferHighFullnessTargets = true;
+		Messages.Message("EM.PresetHardcoreApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
+	}
+
 	static void SetFourLayerEnabled(bool on)
 	{
 		enablePressureFactor = on;
@@ -905,6 +952,10 @@ internal class EqualMilkingSettings : ModSettings
 	}
 	internal static ThingDef GetMilkProductDef(Pawn pawn)
 	{
+		if (pawn == null) return null;
+		// Anomaly：羁押实体产异形奶（有 Def 时）
+		if (ModsConfig.AnomalyActive && pawn.IsEntity && EMDefOf.EM_AlienMilk != null)
+			return EMDefOf.EM_AlienMilk;
 		if (pawn.genes?.GenesListForReading.Where(x => x.Active && x.def.defName.StartsWith(Constants.MILK_TYPE_PREFIX)).FirstOrDefault()?.def is GeneDef geneDef)
 		{
 			ThingDef thingDef = DefDatabase<ThingDef>.GetNamed(geneDef.defName.Replace(Constants.MILK_TYPE_PREFIX, ""));

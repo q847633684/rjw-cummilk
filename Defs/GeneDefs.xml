@@ -34,4 +34,93 @@
         <biostatMet>0</biostatMet>
         <biostatCpx>1</biostatCpx>
     </GeneDef>
+    <!-- 可与产奶量基因并存（不用 Milk exclusion） -->
+    <GeneDef>
+        <displayCategory>Milk</displayCategory>
+        <defName>EM_Mastitis_Resistant</defName>
+        <label>mastitis resistant</label>
+        <labelShortAdj>mastitis-resistant</labelShortAdj>
+        <description>Carrier resists breast clogging and inflammation; mastitis risk is much lower.</description>
+        <iconPath>UI/Icons/Genes/Gene_Lactation_Enhanced</iconPath>
+        <displayOrderInCategory>20</displayOrderInCategory>
+        <biostatMet>-1</biostatMet>
+        <biostatCpx>1</biostatCpx>
+        <exclusionTags>
+            <li>EM_MastitisGene</li>
+        </exclusionTags>
+    </GeneDef>
+    <GeneDef>
+        <displayCategory>Milk</displayCategory>
+        <defName>EM_Low_Prolactin_Tolerance</defName>
+        <label>stable prolactin response</label>
+        <labelShortAdj>stable prolactin</labelShortAdj>
+        <description>Carrier builds prolactin tolerance more slowly, keeping drug-driven lactation effective longer.</description>
+        <iconPath>UI/Icons/Genes/Gene_Lactation_Poor</iconPath>
+        <displayOrderInCategory>21</displayOrderInCategory>
+        <biostatMet>-1</biostatMet>
+    </GeneDef>
+    <!-- 喷乳反射：互斥；直接影响挤奶后 R 抬升 -->
+    <GeneDef Name="EM_LetdownBase" Abstract="True">
+        <displayCategory>Milk</displayCategory>
+        <exclusionTags>
+            <li>EM_Letdown</li>
+        </exclusionTags>
+    </GeneDef>
+    <GeneDef ParentName="EM_LetdownBase">
+        <defName>EM_Letdown_Keen</defName>
+        <label>keen letdown</label>
+        <labelShortAdj>keen letdown</labelShortAdj>
+        <description>Milk ejection responds strongly to milking and nursing. Letdown reflex rises faster.</description>
+        <iconPath>UI/Icons/Genes/Gene_Lactation_Enhanced</iconPath>
+        <displayOrderInCategory>30</displayOrderInCategory>
+        <biostatMet>-1</biostatMet>
+    </GeneDef>
+    <GeneDef ParentName="EM_LetdownBase">
+        <defName>EM_Letdown_Dull</defName>
+        <label>dull letdown</label>
+        <labelShortAdj>dull letdown</labelShortAdj>
+        <description>Milk ejection is sluggish. Letdown reflex rises slowly after milking.</description>
+        <iconPath>UI/Icons/Genes/Gene_Lactation_Poor</iconPath>
+        <displayOrderInCategory>31</displayOrderInCategory>
+        <biostatMet>1</biostatMet>
+    </GeneDef>
+    <!-- 与抗炎对位 -->
+    <GeneDef>
+        <displayCategory>Milk</displayCategory>
+        <defName>EM_Mastitis_Prone</defName>
+        <label>mastitis prone</label>
+        <labelShortAdj>mastitis-prone</labelShortAdj>
+        <description>Carrier is prone to breast clogging and inflammation; mastitis risk is higher.</description>
+        <iconPath>UI/Icons/Genes/Gene_Lactation_Poor</iconPath>
+        <displayOrderInCategory>22</displayOrderInCategory>
+        <biostatMet>1</biostatMet>
+        <exclusionTags>
+            <li>EM_MastitisGene</li>
+        </exclusionTags>
+    </GeneDef>
+    <!-- 胎生：分娩后 L/池初值 -->
+    <GeneDef Name="EM_BirthLactationBase" Abstract="True">
+        <displayCategory>Milk</displayCategory>
+        <exclusionTags>
+            <li>EM_BirthLactation</li>
+        </exclusionTags>
+    </GeneDef>
+    <GeneDef ParentName="EM_BirthLactationBase">
+        <defName>EM_BirthLactation_Nurturing</defName>
+        <label>nurturing birth lactation</label>
+        <labelShortAdj>nurturing lactation</labelShortAdj>
+        <description>After giving birth, lactation drive and initial milk stores are stronger.</description>
+        <iconPath>UI/Icons/Genes/Gene_Lactation_Enhanced</iconPath>
+        <displayOrderInCategory>40</displayOrderInCategory>
+        <biostatMet>-1</biostatMet>
+    </GeneDef>
+    <GeneDef ParentName="EM_BirthLactationBase">
+        <defName>EM_BirthLactation_Depleted</defName>
+        <label>depleted birth lactation</label>
+        <labelShortAdj>depleted lactation</labelShortAdj>
+        <description>Birth leaves the carrier drained; lactation drive and initial milk stores are weaker.</description>
+        <iconPath>UI/Icons/Genes/Gene_Lactation_Poor</iconPath>
+        <displayOrderInCategory>41</displayOrderInCategory>
+        <biostatMet>1</biostatMet>
+    </GeneDef>
 </Defs>

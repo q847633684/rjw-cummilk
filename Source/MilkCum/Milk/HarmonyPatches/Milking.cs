@@ -28,6 +28,23 @@ public static class CompMilkable_Patch
         __result = false;
         return false;
     }
+
+    /// <summary>
+    /// CompEquallyMilkable.Gathered 为 new 隐藏：月经 UI LactateSelf 等经 CompMilkable 引用调用时会打到基类。
+    /// 重定向到双池 Gathered，使对方自行挤奶走本 mod 产奶。
+    /// </summary>
+    [HarmonyPrefix]
+    [HarmonyPatch(nameof(CompMilkable.Gathered))]
+    [HarmonyPriority(Priority.First)]
+    public static bool Gathered_Prefix(CompMilkable __instance, Pawn doer)
+    {
+        if (__instance is CompEquallyMilkable eq)
+        {
+            eq.Gathered(doer);
+            return false;
+        }
+        return true;
+    }
 }
 [HarmonyPatch(typeof(CompProperties_Milkable))]
 [HarmonyPatch(MethodType.Constructor)]
@@ -242,6 +259,23 @@ public static class ProlactinAddictionPatch
 
     public static void DoIngestionOutcome_Postfix(IngestionOutcomeDoer __instance, Pawn pawn, Thing ingested, int ingestedCount)
     {
+        // 稳定催乳素基因：退回部分本剂耐受增量
+        if (__instance is IngestionOutcomeDoer_GiveHediff tolGiver
+            && tolGiver.hediffDef == EMDefOf.EM_Prolactin_Tolerance
+            && pawn?.health?.hediffSet != null)
+        {
+            float geneMult = pawn.GetProlactinToleranceGainGeneMultiplier();
+            if (geneMult < 0.999f)
+            {
+                var tol = pawn.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_Prolactin_Tolerance);
+                if (tol != null)
+                {
+                    float refund = EqualMilkingSettings.ProlactinToleranceGainPerDose * (1f - geneMult);
+                    tol.Severity = Mathf.Max(0f, tol.Severity - refund);
+                }
+            }
+        }
+
         if (__instance is not IngestionOutcomeDoer_GiveHediff giveHediff || giveHediff.hediffDef != HediffDefOf.Lactating || pawn?.health?.hediffSet == null)
             return;
         var hediff = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating) as HediffWithComps;
@@ -298,6 +332,18 @@ internal static class PoolModelBirthHelper
             {
                 comp.AddFromBirth();
                 break;
+            }
+        }
+        // 哺育型：略灌池；透支型：保持空/低池（默认不灌）
+        float birthMult = mother.GetBirthLactationGeneMultiplier();
+        if (birthMult > 1.05f)
+        {
+            var milk = mother.CompEquallyMilkable();
+            if (milk != null && milk.maxFullness > 0.01f)
+            {
+                float target = milk.maxFullness * Mathf.Clamp(0.25f * birthMult, 0.2f, 0.55f);
+                if (milk.Fullness < target)
+                    milk.SetFullness(target);
             }
         }
     }

@@ -20,11 +20,17 @@ public class CompCumBucketLink : ThingComp
 
     private Building_Bed _linkedBed;
     private List<Pawn> _usedByPawns = new();
+    private int _sharedRoomCacheTick = -999;
+    private bool _sharedRoomCached;
 
     public Building_Bed LinkedBed
     {
         get => _linkedBed;
-        set => _linkedBed = value;
+        set
+        {
+            _linkedBed = value;
+            _sharedRoomCacheTick = -999;
+        }
     }
 
     public List<Pawn> UsedByPawns => _usedByPawns;
@@ -32,27 +38,35 @@ public class CompCumBucketLink : ThingComp
     /// <summary>床主（第一位，兼容旧逻辑）。</summary>
     public Pawn Owner => _linkedBed?.GetBedOwner();
 
-    /// <summary>共享卧室：房间内多张床，或链接的床无主。双人床（多床主）也算共享（复审 C1/C2）。</summary>
+    /// <summary>共享卧室：房间内多张床，或链接的床无主。双人床（多床主）也算共享。结果按 tick 缓存。</summary>
     public bool IsSharedRoom
     {
         get
         {
-            if (_linkedBed == null) return true;
-            var owners = _linkedBed.GetBedOwners().ToList();
-            if (owners.Count == 0) return true;
-            if (owners.Count > 1) return true;
-            var room = _linkedBed.GetRoom();
-            if (room == null || _linkedBed.Map == null) return false;
-            // 按殖民地床列表过滤同房间，避免 ContainedAndAdjacentThings / 整房格子（复审 C1）
-            int bedCount = 0;
-            foreach (Building_Bed bed in _linkedBed.Map.listerBuildings.AllBuildingsColonistOfClass<Building_Bed>())
-            {
-                if (bed.GetRoom() != room) continue;
-                bedCount++;
-                if (bedCount > 1) return true;
-            }
-            return false;
+            int now = Find.TickManager?.TicksGame ?? 0;
+            if (now == _sharedRoomCacheTick) return _sharedRoomCached;
+            _sharedRoomCacheTick = now;
+            _sharedRoomCached = ComputeIsSharedRoom();
+            return _sharedRoomCached;
         }
+    }
+
+    bool ComputeIsSharedRoom()
+    {
+        if (_linkedBed == null) return true;
+        var owners = _linkedBed.GetBedOwners().ToList();
+        if (owners.Count == 0) return true;
+        if (owners.Count > 1) return true;
+        var room = _linkedBed.GetRoom();
+        if (room == null || _linkedBed.Map == null) return false;
+        int bedCount = 0;
+        foreach (Building_Bed bed in _linkedBed.Map.listerBuildings.AllBuildingsColonistOfClass<Building_Bed>())
+        {
+            if (bed.GetRoom() != room) continue;
+            bedCount++;
+            if (bedCount > 1) return true;
+        }
+        return false;
     }
 
     /// <summary>桶格上有精液物品即视为有占用。</summary>

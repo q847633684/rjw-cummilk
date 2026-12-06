@@ -7,6 +7,8 @@
 		<!-- Biotech 硬依赖，始终加载 -->
 		<li>Mods/Biotech</li>
 		<li IfModActive="Ludeon.RimWorld.Ideology">Mods/Ideology</li>
+		<li IfModActive="Ludeon.RimWorld.Royalty">Mods/Royalty</li>
+		<li IfModActive="Ludeon.RimWorld.Anomaly">Mods/Anomaly</li>
 		<li IfModActive="Dubwise.DubsBadHygiene,Dubwise.DubsBadHygiene.Lite">Mods/DBH</li>
 		<li IfModNotActive="winderig.processor">Mods/Not-Semen-Processor</li>
 		<!-- VME 桥在主 DLL（VmeBridge）；无独立程序集 -->
@@ -23,6 +25,8 @@
 		<li>Versions/1.7</li>
 		<li>Mods/Biotech</li>
 		<li IfModActive="Ludeon.RimWorld.Ideology">Mods/Ideology</li>
+		<li IfModActive="Ludeon.RimWorld.Royalty">Mods/Royalty</li>
+		<li IfModActive="Ludeon.RimWorld.Anomaly">Mods/Anomaly</li>
 		<li IfModActive="Dubwise.DubsBadHygiene,Dubwise.DubsBadHygiene.Lite">Mods/DBH</li>
 		<li IfModNotActive="winderig.processor">Mods/Not-Semen-Processor</li>
 		<li IfModActive="rim.job.world">Integrations/RJW</li>

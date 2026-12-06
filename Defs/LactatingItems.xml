@@ -169,4 +169,56 @@
             </li>
         </comps>
     </ThingDef>
+
+    <!-- 乳腺炎药膏：降低炎症与乳腺炎严重度 -->
+    <ThingDef ParentName="MedicineBase">
+        <defName>EM_MastitisSalve</defName>
+        <label>mastitis salve</label>
+        <description>A topical salve that eases breast clogging and inflammation. Apply by ingesting (medicine use).</description>
+        <graphicData>
+            <texPath>Things/Item/Ingestible/Prolactin</texPath>
+            <graphicClass>Graphic_StackCount</graphicClass>
+            <color>(0.9, 0.75, 0.55, 1)</color>
+        </graphicData>
+        <statBases>
+            <MarketValue>12</MarketValue>
+            <Mass>0.05</Mass>
+            <WorkToMake>150</WorkToMake>
+        </statBases>
+        <techLevel>Neolithic</techLevel>
+        <tradeTags>
+            <li>EM_LactationDrug</li>
+        </tradeTags>
+        <thingCategories>
+            <li>Medicine</li>
+        </thingCategories>
+        <ingestible>
+            <foodType>Processed,Fluid</foodType>
+            <preferability>NeverForNutrition</preferability>
+            <drugCategory>Medical</drugCategory>
+            <baseIngestTicks>80</baseIngestTicks>
+            <ingestCommandString>Apply {0}</ingestCommandString>
+            <ingestReportString>Applying {0}.</ingestReportString>
+            <outcomeDoers>
+                <li Class="MilkCum.Milk.Helpers.IngestionOutcomeDoer_TreatMastitis">
+                    <inflammationReduce>0.3</inflammationReduce>
+                    <mastitisSeverityReduce>0.25</mastitisSeverityReduce>
+                </li>
+            </outcomeDoers>
+        </ingestible>
+        <recipeMaker>
+            <researchPrerequisite>EM_Research_BasicMilking</researchPrerequisite>
+            <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+            <workSkill>Intellectual</workSkill>
+            <recipeUsers>
+                <li>DrugLab</li>
+                <li>CraftingSpot</li>
+            </recipeUsers>
+            <soundWorking>Recipe_Drug</soundWorking>
+        </recipeMaker>
+        <costList>
+            <HerbalMedicine>1</HerbalMedicine>
+            <Milk>2</Milk>
+        </costList>
+    </ThingDef>
 </Defs>

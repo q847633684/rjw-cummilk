@@ -110,7 +110,7 @@
     <EM.DbhSource_Room>房间清洁度</EM.DbhSource_Room>
     <EM.DbhSource_FallbackRoom>房间清洁度（未找到 DBH NeedDef）</EM.DbhSource_FallbackRoom>
     <EM.DbhNeedMissingHint>未找到 Hygiene NeedDef — 即使勾选联动，乳腺炎卫生仍按房间清洁度计算。</EM.DbhNeedMissingHint>
-    <EM.DbhMtbHygieneThresholdHint>说明：简单乳腺炎 MTB 仅在卫生风险 ≥ 0.4 时计入；写实炎症模型使用连续风险值。</EM.DbhMtbHygieneThresholdHint>
+    <EM.DbhMtbHygieneThresholdHint>说明：简单乳腺炎 MTB 仅在卫生风险 ≥ 0.4 时计入；写实炎症模型用连续卫生值。满池对炎症 I 的压力项：仅在连续满池约 1 日未挤后才累积。</EM.DbhMtbHygieneThresholdHint>
     <EM.MastitisAndToleranceSection>乳腺炎与耐受（可调）</EM.MastitisAndToleranceSection>
     <EM.AllowMastitis>允许乳腺炎/堵塞风险</EM.AllowMastitis>
     <EM.AllowMastitisDesc>关闭后，满池、卫生或受伤不再触发乳腺炎。</EM.AllowMastitisDesc>
@@ -150,7 +150,7 @@
     <EM.PresetRanchDesc>牧场/工业向：关闭四层；优先挤高满度；允许动物乳腺炎。适合挤奶台与牛奶管道。Oscillation 仍关。</EM.PresetRanchDesc>
     <EM.PresetRanchApplied>已应用「牧场」预设。</EM.PresetRanchApplied>
     <EM.AlertNearOverflowLabel>奶池濒临溢出</EM.AlertNearOverflowLabel>
-    <EM.AlertNearOverflowDesc>下列小人奶池接近撑满或已胀满，请尽快挤奶以免溢到地面。</EM.AlertNearOverflowDesc>
+    <EM.AlertNearOverflowDesc>下列小人奶池接近撑满、已胀满或乳腺炎风险偏高，请尽快挤奶、改善卫生或治疗。</EM.AlertNearOverflowDesc>
     <EM.AlertPipeDisconnectedLabel>挤奶台未接通管道</EM.AlertPipeDisconnectedLabel>
     <EM.AlertPipeDisconnectedDesc>殖民地有泌乳动物，但下列挤奶台未接到牛奶管网储存。接通后动物奶可进管道。</EM.AlertPipeDisconnectedDesc>
     <EM.ProlactinPoolDesc>提高泌乳驱动 L（经耐受 E_tol），随后双池随时间进水。本身不会给予永久泌乳。作为化学品仍会叠加耐受/成瘾。</EM.ProlactinPoolDesc>
@@ -298,6 +298,12 @@
     <EM.EnableMilkingPrivacyBridgeDesc>挤奶过程中周期性对泌乳者做 Privacy Please 目击检查。</EM.EnableMilkingPrivacyBridgeDesc>
     <EM.EnableMenstruationFlowBridge>月经周期流速桥</EM.EnableMenstruationFlowBridge>
     <EM.EnableMenstruationFlowBridgeDesc>周期阶段轻微调整流速（孕期↑、出血↓）。需 RJW Menstruation。</EM.EnableMenstruationFlowBridgeDesc>
+    <EM.EnableMenstruationMilkBridge>月经挤奶 UI / 乳头桥</EM.EnableMenstruationMilkBridge>
+    <EM.EnableMenstruationMilkBridgeDesc>月经窗口奶瓶自行挤奶走本 mod 双池；挤奶后推进对方乳头进度（替代旧 MilkModule）。需 RJW Menstruation。</EM.EnableMenstruationMilkBridgeDesc>
+    <EM.EnableMenstruationFluidsBridge>月经 Fluids 漏奶图桥</EM.EnableMenstruationFluidsBridge>
+    <EM.EnableMenstruationFluidsBridgeDesc>漏奶叠加层按双池满度比例显示（不再误读 Charge）。需 Menstruation Fluids。</EM.EnableMenstruationFluidsBridgeDesc>
+    <EM.EnableGonadzEstrogenFlowBridge>Gonadz 雌激素流速桥</EM.EnableGonadzEstrogenFlowBridge>
+    <EM.EnableGonadzEstrogenFlowBridgeDesc>根据 Gonadz 雌激素轻微调整产奶流速（约 0.9～1.15）。需 Gonadz Reloaded。不含肚胀（肚≠乳）。</EM.EnableGonadzEstrogenFlowBridgeDesc>
     <EM.EnableSexperienceMilkingXp>挤奶/哺乳给 Sexperience XP</EM.EnableSexperienceMilkingXp>
     <EM.EnableSexperienceMilkingXpDesc>装有 Sexperience 时，挤奶与哺乳给予少量 Sex 技能经验。</EM.EnableSexperienceMilkingXpDesc>
     <EM.EnableQuirksLactationBridge>Quirks 恋乳桥</EM.EnableQuirksLactationBridge>
@@ -306,4 +312,24 @@
     <EM.EnableHotSpringHygieneBonusDesc>房间内有温泉建筑时，基于房间清洁度的乳腺炎卫生风险减半。</EM.EnableHotSpringHygieneBonusDesc>
     <EM.MilkPoolFull>奶池已满</EM.MilkPoolFull>
     <EM.SettingsLoadError>设置加载失败，请查看日志。</EM.SettingsLoadError>
+    <EM.RiskHeader>乳腺炎风险：{0}</EM.RiskHeader>
+    <EM.RiskNone>当前无明显风险驱动因素。</EM.RiskNone>
+    <EM.RiskCauseLongFull>奶池过满过久（{0}）</EM.RiskCauseLongFull>
+    <EM.RiskCauseHygiene>卫生不佳（{0}）</EM.RiskCauseHygiene>
+    <EM.RiskCauseInjury>躯干/胸部受伤</EM.RiskCauseInjury>
+    <EM.RiskCauseInflammation>炎症 I={0} / 阈值 {1}</EM.RiskCauseInflammation>
+    <EM.RiskHasMastitis>已有乳腺炎</EM.RiskHasMastitis>
+    <EM.RiskAdvice>建议：尽快挤奶、改善卫生、处理伤口，或使用乳腺炎药膏。</EM.RiskAdvice>
+    <EM.WeirdMilkPressureLetterLabel>诡秘乳压</EM.WeirdMilkPressureLetterLabel>
+    <EM.WeirdMilkPressureLetterText>{PAWN_nameDef} 因长期胀满且未治乳腺炎，出现了诡异的压迫感。</EM.WeirdMilkPressureLetterText>
+    <EM.AlertNearOverflowLine>{0}：满度 {1}，风险 {2}</EM.AlertNearOverflowLine>
+    <EM.PresetEasy>轻松</EM.PresetEasy>
+    <EM.PresetEasyDesc>乳腺炎弱、四层关、优先挤满池目标。</EM.PresetEasyDesc>
+    <EM.PresetEasyApplied>已应用「轻松」难度预设。</EM.PresetEasyApplied>
+    <EM.PresetStandard>标准</EM.PresetStandard>
+    <EM.PresetStandardDesc>写实四层 + 中等乳腺炎 MTB。</EM.PresetStandardDesc>
+    <EM.PresetStandardApplied>已应用「标准」难度预设。</EM.PresetStandardApplied>
+    <EM.PresetHardcore>硬核</EM.PresetHardcore>
+    <EM.PresetHardcoreDesc>短 MTB、高风险乘数、动物也可乳腺炎。</EM.PresetHardcoreDesc>
+    <EM.PresetHardcoreApplied>已应用「硬核」难度预设。</EM.PresetHardcoreApplied>
 </LanguageData>

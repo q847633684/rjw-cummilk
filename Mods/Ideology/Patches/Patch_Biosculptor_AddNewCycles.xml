@@ -23,6 +23,16 @@
         <durationDays>1.2</durationDays>
         <operatingColor>(1.000,0.918,0.000)</operatingColor>
       </li>
+      <li Class="MilkCum.Milk.Biosculptor.CompProperties_BiosculpterPod_LactationBoostCycle">
+        <key>em_lactation</key>
+        <label>lactation conditioning</label>
+        <description>One-shot lactation conditioning: raises lactation drive and slightly expands milk capacity adaptation.</description>
+        <iconPath>UI/Gizmos/BiosculpterCyclePleasure</iconPath>
+        <durationDays>3.5</durationDays>
+        <operatingColor>(0.95,0.75,0.85)</operatingColor>
+        <lactationBias>0.35</lactationBias>
+        <capacityAdaptation>0.15</capacityAdaptation>
+      </li>
     </value>
   </Operation>
 

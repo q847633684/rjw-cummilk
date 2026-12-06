@@ -157,6 +157,15 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     private Dictionary<string, float> letdownReflexByKey;
     /// <summary>四层模型：炎症负荷 I≥0。每 60 tick 离散更新；I>I_crit 触发乳腺炎。</summary>
     private float currentInflammation;
+    /// <summary>当前炎症 I，供风险提示与治疗。</summary>
+    public float CurrentInflammation => Mathf.Max(0f, currentInflammation);
+
+    /// <summary>治疗/药物：降低炎症。</summary>
+    public void ReduceInflammation(float amount)
+    {
+        if (amount <= 0f) return;
+        currentInflammation = Mathf.Max(0f, currentInflammation - amount);
+    }
     /// <summary>挤奶 L 刺激：当日已累计量，每游戏日重置。</summary>
     private float milkingLStimulusAccumulatedThisDay;
     private int lastMilkingLStimulusDayTick = -1;
@@ -259,8 +268,9 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     /// <summary>耐受动态：当前 E，供 GetProlactinToleranceFactor 使用。</summary>
     public float GetEffectiveToleranceE() => Mathf.Clamp01(effectiveToleranceE);
 
-    /// <summary>四层模型：炎症 I 离散更新。dI/dt = α·P² + β·Injury + γ·BadHygiene − ρ·I；Δt 单位：小时。</summary>
-    public void UpdateInflammation(float P, float deltaTHours)
+    /// <summary>四层模型：炎症 I 离散更新。dI/dt = α·P²·FullGate + β·Injury + γ·BadHygiene − ρ·I；Δt 单位：小时。
+    /// FullGate：仅当连续满池（≥95%）达到 LongFullTicksThreshold（与 MTB/满池信同一阈值，约 1 游戏日）后，满池压力项才计入；挤奶使满度跌破阈值会清零计时。见 记忆库/docs/泌乳系统逻辑图 12.8。</summary>
+    public void UpdateInflammation(float P, float deltaTHours, int ticksFullPool = 0)
     {
         if (!EqualMilkingSettings.enableInflammationModel || deltaTHours <= 0f) return;
         float alpha = Mathf.Max(0f, EqualMilkingSettings.inflammationAlpha);
@@ -269,7 +279,11 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         float rho = Mathf.Max(0.001f, EqualMilkingSettings.inflammationRho);
         float injury = CompEquallyMilkable != null && CompEquallyMilkable.HasTorsoOrBreastInjury(Pawn) ? 1f : 0f;
         float badHygiene = Pawn != null ? DubsBadHygieneIntegration.GetHygieneRiskFactorForMastitis(Pawn) : 0f;
-        float dI = (alpha * P * P + beta * injury + gamma * badHygiene - rho * currentInflammation) * deltaTHours;
+        // 满池压力：池满一段时间未挤才开闸；未满或刚满时只靠伤/卫生推 I，且 ρ 仍可恢复
+        float pressureTerm = ticksFullPool >= MilkRiskTipHelper.LongFullTicksThreshold
+            ? alpha * P * P
+            : 0f;
+        float dI = (pressureTerm + beta * injury + gamma * badHygiene - rho * currentInflammation) * deltaTHours;
         currentInflammation = Mathf.Max(0f, currentInflammation + dI);
     }
 
@@ -281,6 +295,7 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         float crit = Mathf.Max(0.01f, EqualMilkingSettings.inflammationCrit);
         if (EqualMilkingSettings.enableMilkQuality)
             crit *= 1f + EqualMilkingSettings.milkQualityProtectionFactor * GetMilkQuality();
+        crit *= Mathf.Max(1f, Pawn.GetMastitisMtbGeneMultiplier());
         if (currentInflammation < crit) return;
         var existing = Pawn.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_Mastitis);
         if (existing != null)
@@ -421,14 +436,34 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             letdownReflexByKey.Remove(key);
     }
 
-    /// <summary>四层模型：挤奶/吸奶刺激该侧，R += ΔR，Clamp 至 1。仅被刺激的那一侧（如第一对的左乳）提升喷乳反射。</summary>
+    /// <summary>四层模型：挤奶/吸奶刺激该侧，R += ΔR，Clamp 至 1。仅被刺激的那一侧（如第一对的左乳）提升喷乳反射。基因/灵能/仪式 hediff 影响 ΔR。</summary>
     public void AddLetdownReflexStimulus(string sideKey)
     {
         if (!EqualMilkingSettings.enableLetdownReflex || string.IsNullOrEmpty(sideKey)) return;
         letdownReflexByKey ??= new Dictionary<string, float>();
         float deltaR = Mathf.Clamp(EqualMilkingSettings.letdownReflexStimulusDeltaR, 0f, 1f);
+        deltaR *= Pawn.GetLetdownStimulusGeneMultiplier();
+        if (EMDefOf.EM_RitualLetdownBoost != null && Pawn.health?.hediffSet?.HasHediff(EMDefOf.EM_RitualLetdownBoost) == true)
+            deltaR *= 1.5f;
         float r = GetLetdownReflexRaw(sideKey);
-        letdownReflexByKey[sideKey] = Mathf.Min(1f, r + deltaR);
+        letdownReflexByKey[sideKey] = Mathf.Min(1f, r + Mathf.Clamp(deltaR, 0f, 1f));
+    }
+
+    /// <summary>对当前所有池侧施加一次喷乳刺激（仪式等）；scale 乘在设置 ΔR 上。</summary>
+    public void ApplyLetdownStimulusToAllSides(float scale = 1f)
+    {
+        if (!EqualMilkingSettings.enableLetdownReflex || scale <= 0f) return;
+        var entries = Pawn?.GetBreastPoolEntries();
+        if (entries == null) return;
+        letdownReflexByKey ??= new Dictionary<string, float>();
+        float deltaR = Mathf.Clamp(EqualMilkingSettings.letdownReflexStimulusDeltaR * scale, 0f, 1f);
+        deltaR *= Pawn.GetLetdownStimulusGeneMultiplier();
+        foreach (var e in entries)
+        {
+            if (string.IsNullOrEmpty(e.Key)) continue;
+            float r = GetLetdownReflexRaw(e.Key);
+            letdownReflexByKey[e.Key] = Mathf.Min(1f, r + deltaR);
+        }
     }
 
     /// <summary>归一化基础值 = 总容量（规格：基础值 = 总容量），当前实现为 1。</summary>
@@ -469,10 +504,17 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         currentLactationAmount += deltaSeverity * PoolModelConstants.DoseToLFactor;
     }
 
-    /// <summary>分娩时累加：L += 基础值（不乘有效药效系数）。</summary>
+    /// <summary>分娩时累加：L += 基础值 × 胎生基因（不乘有效药效系数）。</summary>
     public void AddFromBirth()
     {
-        currentLactationAmount += GetBaseValueNormalized(Pawn);
+        currentLactationAmount += GetBaseValueNormalized(Pawn) * Pawn.GetBirthLactationGeneMultiplier();
+    }
+
+    /// <summary>雕塑周期等：一次性抬 L（带上限防刷）。</summary>
+    public void AddLactationBias(float amount)
+    {
+        if (amount <= 0f) return;
+        currentLactationAmount = Mathf.Max(0f, currentLactationAmount + amount);
     }
 
     public override void CompPostTick(ref float severityAdjustment)
@@ -558,16 +600,18 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         r.Conditions = Pawn.GetMilkFlowMultiplierFromConditions();
         r.Genes = Pawn.GetMilkFlowMultiplierFromGenes();
         r.Setting = EqualMilkingSettings.defaultFlowMultiplierForHumanlike;
+        r.Menstruation = MenstruationIntegration.GetFlowMultiplier(Pawn);
+        r.Gonadz = GonadzIntegration.GetEstrogenFlowMultiplier(Pawn);
         float flowLeftMult = Pawn.GetMilkFlowMultiplierFromRJW_Left();
         float flowRightMult = Pawn.GetMilkFlowMultiplierFromRJW_Right();
         r.RjwSum = flowLeftMult + flowRightMult;
-        float flow = r.Drive * r.Hunger * r.Conditions * r.Genes * r.Setting * r.RjwSum;
+        float flow = r.Drive * r.Hunger * r.Conditions * r.Genes * r.Setting * r.Menstruation * r.Gonadz * r.RjwSum;
         var entries = Pawn.GetBreastPoolEntries();
         var milkComp = CompEquallyMilkable;
         // 压力、喷乳反射、状态（如乳腺炎）均按「哪对乳房的哪一侧」分别计算
         if (entries.Count > 0 && milkComp != null)
         {
-            float baseWithoutConditions = r.Drive * r.Hunger * r.Genes * r.Setting;
+            float baseWithoutConditions = r.Drive * r.Hunger * r.Genes * r.Setting * r.Menstruation * r.Gonadz;
             float flowWithAllFactors = 0f;
             float sumWeightedLetdown = 0f;
             float sumWeightedPressure = 0f;
@@ -594,7 +638,7 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
                 flow = baseWithoutConditions * flowWithAllFactors;
             else
             {
-                float basePerDayFallback = r.Drive * r.Hunger * r.Conditions * r.Genes * r.Setting;
+                float basePerDayFallback = r.Drive * r.Hunger * r.Conditions * r.Genes * r.Setting * r.Menstruation * r.Gonadz;
                 flow = basePerDayFallback * r.RjwSum;
                 if (!EqualMilkingSettings.enablePressureFactor && fullness >= maxF) flow = 0f;
                 else if (EqualMilkingSettings.enablePressureFactor) flow *= r.Pressure;
@@ -603,7 +647,7 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         }
         else
         {
-            float basePerDay = r.Drive * r.Hunger * r.Conditions * r.Genes * r.Setting;
+            float basePerDay = r.Drive * r.Hunger * r.Conditions * r.Genes * r.Setting * r.Menstruation * r.Gonadz;
             if (EqualMilkingSettings.enablePressureFactor)
             {
                 r.Pressure = EqualMilkingSettings.GetPressureFactor(fullness / maxF);
@@ -630,6 +674,8 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         public float Conditions;
         public float Genes;
         public float Setting;
+        public float Menstruation;
+        public float Gonadz;
         public float RjwSum;
         public float Pressure;
         public float Letdown;
@@ -774,6 +820,10 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
                 int consumers = milkable.allowedConsumers?.Count(p => p != null && !p.Destroyed) ?? 0;
                 lines.Add("EM.TipProducerRules".Translate(sucklers, consumers));
             }
+
+            string riskBlock = MilkRiskTipHelper.BuildRiskTipBlock(Pawn);
+            if (!string.IsNullOrEmpty(riskBlock))
+                lines.Add(riskBlock);
 
             return lines.Count > 0 ? string.Join("\n", lines) : base.CompTipStringExtra;
             }

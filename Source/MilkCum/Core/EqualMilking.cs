@@ -71,6 +71,7 @@ public static class EqualMilking
         JobDriver_Ingest_MilkProductCheck.ApplyOptionalPatches(EqualMilkingMod.Harmony);
         ProlactinAddictionPatch.ApplyIfPossible(EqualMilkingMod.Harmony);
         CumpilationIntegration.ApplyPatches(EqualMilkingMod.Harmony);
+        MenstruationFluidsIntegration.ApplyPatches(EqualMilkingMod.Harmony);
         PackageIdAliasPatch.WarnIfRealCumpilationPresent();
     }
     public static void Init()

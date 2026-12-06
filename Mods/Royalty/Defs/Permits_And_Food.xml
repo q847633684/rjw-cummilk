@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 许可：空投人奶芝士/酸奶（贡品车队不收食品，用 drop 替代） -->
+	<RoyalTitlePermitDef ParentName="DropResourcesBase">
+		<defName>EM_DairyDrop</defName>
+		<label>dairy drop</label>
+				<description>Call for a drop of human-milk cheese and yogurt.</description>
+		<minTitle>Acolyte</minTitle>
+		<faction>Empire</faction>
+		<permitPointCost>1</permitPointCost>
+		<uiPosition>(2, 1)</uiPosition>
+		<royalAid>
+			<itemsToDrop>
+				<EM_HumanMilkCheese>12</EM_HumanMilkCheese>
+				<EM_HumanMilkYogurt>16</EM_HumanMilkYogurt>
+			</itemsToDrop>
+			<favorCost>5</favorCost>
+		</royalAid>
+	</RoyalTitlePermitDef>
+</Defs>

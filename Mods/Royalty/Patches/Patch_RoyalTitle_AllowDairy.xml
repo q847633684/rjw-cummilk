@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- 贵族饮食允许人奶芝士/酸奶（与原版 Milk 并列） -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/RoyalTitleDef/foodRequirement/allowedDefs</xpath>
+		<value>
+			<li>EM_HumanMilkCheese</li>
+			<li>EM_HumanMilkYogurt</li>
+			<li>EM_HumanMilk</li>
+		</value>
+	</Operation>
+</Patch>

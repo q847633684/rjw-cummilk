@@ -10,7 +10,7 @@ using Verse;
 
 namespace MilkCum.Milk.Alerts;
 
-/// <summary>殖民者/囚犯等泌乳池接近撑大或已胀满时提示，避免突然溢出污物。</summary>
+/// <summary>泌乳池接近撑大/胀满，或乳腺炎风险偏高时提示。</summary>
 public class Alert_NearMilkOverflow : Alert
 {
 	readonly List<Pawn> culprits = new();
@@ -27,7 +27,7 @@ public class Alert_NearMilkOverflow : Alert
 		var sb = new StringBuilder();
 		sb.AppendLine("EM.AlertNearOverflowDesc".Translate());
 		foreach (Pawn p in culprits)
-			sb.AppendLine("  - " + p.LabelShortCap);
+			sb.AppendLine("  - " + MilkRiskTipHelper.BuildAlertLine(p));
 		return sb.ToString();
 	}
 
@@ -45,7 +45,9 @@ public class Alert_NearMilkOverflow : Alert
 			float ratio = comp.Fullness / maxF;
 			bool engorged = EMDefOf.EM_BreastsEngorged != null
 				&& p.health?.hediffSet?.HasHediff(EMDefOf.EM_BreastsEngorged) == true;
-			if (ratio >= 0.9f || engorged || comp.OverflowAccumulator >= PoolModelConstants.OverflowFilthThreshold * 0.5f)
+			float risk = MilkRiskTipHelper.EstimateRisk01(p, comp, p.LactatingHediffComp());
+			if (ratio >= 0.9f || engorged || comp.OverflowAccumulator >= PoolModelConstants.OverflowFilthThreshold * 0.5f
+				|| risk >= 0.55f)
 				culprits.Add(p);
 		}
 		return AlertReport.CulpritsAre(culprits);

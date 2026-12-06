@@ -1,19 +1,23 @@
 using HarmonyLib;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
 
 namespace MilkCum.Milk.HarmonyPatches;
 
-/// <summary>食用低质奶给轻微负面记忆（需 EM_PoorMilkIngested）。</summary>
+/// <summary>食用低质奶心情 + Ideology 人奶饮膳戒律。</summary>
 [HarmonyPatch(typeof(Thing), nameof(Thing.Ingested))]
 public static class MilkQualityIngestPatch
 {
 	[HarmonyPostfix]
 	public static void Postfix(Thing __instance, Pawn ingester)
 	{
-		if (!EqualMilkingSettings.enableMilkQuality || ingester?.needs?.mood?.thoughts?.memories == null)
+		if (ingester == null || __instance == null) return;
+		IdeoIntegration.NotifyIngestedHumanMilkProduct(ingester, __instance);
+
+		if (!EqualMilkingSettings.enableMilkQuality || ingester.needs?.mood?.thoughts?.memories == null)
 			return;
 		var show = __instance.TryGetComp<CompShowProducer>();
 		if (show == null || show.milkQuality < 0f)

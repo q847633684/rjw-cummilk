@@ -71,7 +71,80 @@
 		</skillRequirements>
 	</RecipeDef>
 
+	<!-- 原版灶台：简易人奶干酪（不依赖 VCE） -->
+	<ThingDef ParentName="MealBase">
+		<defName>EM_HumanMilkCheese</defName>
+		<label>human milk cheese</label>
+		<description>Soft cheese made from human milk. Valuable trade dairy.</description>
+		<graphicData>
+			<texPath>Things/Item/Ingestible/HumanMilk</texPath>
+			<graphicClass>Graphic_StackCount</graphicClass>
+			<color>(0.95, 0.88, 0.55, 1)</color>
+		</graphicData>
+		<statBases>
+			<MarketValue>8</MarketValue>
+			<Nutrition>0.15</Nutrition>
+			<FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
+		</statBases>
+		<tradeTags>
+			<li>EM_DairyProduct</li>
+			<li>ExoticMisc</li>
+		</tradeTags>
+		<ingestible>
+			<preferability>MealFine</preferability>
+			<foodType>Meal, AnimalProduct</foodType>
+		</ingestible>
+		<comps>
+			<li Class="CompProperties_Rottable">
+				<daysToRotStart>40</daysToRotStart>
+				<rotDestroys>true</rotDestroys>
+			</li>
+			<li Class="CompProperties_Ingredients" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+		</comps>
+	</ThingDef>
+
+	<RecipeDef>
+		<defName>EM_CookHumanMilkCheese</defName>
+		<label>make human milk cheese</label>
+		<description>Curds human milk into cheese.</description>
+		<jobString>Making cheese.</jobString>
+		<workSpeedStat>CookSpeed</workSpeedStat>
+		<workSkill>Cooking</workSkill>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_CookMeal</soundWorking>
+		<workAmount>800</workAmount>
+		<allowMixingIngredients>false</allowMixingIngredients>
+		<recipeUsers>
+			<li>FueledStove</li>
+			<li>ElectricStove</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>EM_HumanMilk</li>
+					</thingDefs>
+				</filter>
+				<count>15</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>EM_HumanMilk</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<EM_HumanMilkCheese>3</EM_HumanMilkCheese>
+		</products>
+		<skillRequirements>
+			<Cooking>5</Cooking>
+		</skillRequirements>
+		<researchPrerequisite>EM_Research_BasicMilking</researchPrerequisite>
+	</RecipeDef>
+
 	<!-- VBrewE：人奶可替代部分乳品进酿造链（轻量 mash） -->
+
 	<ThingDef ParentName="ResourceBase" MayRequire="VanillaExpanded.VBrewE">
 		<defName>EM_HumanMilkMash</defName>
 		<label>human milk mash</label>
