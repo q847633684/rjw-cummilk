@@ -45,33 +45,41 @@ namespace Cumpilation.Cumflation
                 float necessaryAmount = FluidAmountRequiredToStuffPawn(inflated, genital.GetPartComp().Fluid);
                 float incomingSeverity = DetermineStuffingSeverity(inflated, genital.GetPartComp().FluidAmount, genital.GetPartComp().Fluid);
 
-                int existingStuffingHediffs = GetAllSharedSeverityHediffsInPawn(inflated).Count();
                 float accumulatedExistingSeverity = SumUpAllStuffingSeverities(inflated);
                 float overflow = accumulatedExistingSeverity + incomingSeverity - GetMaximumCombinedStuffingSeverity(inflated);
 
-                if (overflow > 0) { 
-                    ModLog.Debug($"Adding {incomingSeverity} to {accumulatedExistingSeverity} in {inflated}, doing an overflow of {overflow} on {existingStuffingHediffs} existing stuffing-hediffs");
-                } else
-                {
+                if (overflow > 0)
+                    ModLog.Debug($"Adding {incomingSeverity} to {accumulatedExistingSeverity} in {inflated}, overflow {overflow}");
+                else
                     ModLog.Debug($"Adding {incomingSeverity} to {accumulatedExistingSeverity} in {inflated} (no overflow)");
-                }
+
                 if (incomingSeverity > 0)
                 {
                     Hediff stuffedHediff = GetOrCreateStuffHediff(inflated, genital.GetPartComp().Fluid);
-                    stuffedHediff.Severity += Math.Min(1.0f, incomingSeverity);
+                    // 同种流体也参与上限：先加再按总量 clamp（复审 S1）
+                    stuffedHediff.Severity = Math.Min(1.0f, stuffedHediff.Severity + Math.Min(1.0f, incomingSeverity));
                     ModLog.Debug($"Added or increased severity of {stuffedHediff} to Severity {stuffedHediff.Severity}");
 
                     if (overflow > 0)
                     {
-                        foreach (Hediff sharedSeverityHediff in GetAllSharedSeverityHediffsInPawn(inflated))
+                        var others = GetAllSharedSeverityHediffsInPawn(inflated)
+                            .Where(h => h != null && h.def != stuffedHediff.def)
+                            .ToList();
+                        int otherCount = others.Count;
+                        if (otherCount > 0)
                         {
-                            if (sharedSeverityHediff.def != stuffedHediff.def && existingStuffingHediffs > 0)
+                            float reduction = overflow / otherCount;
+                            foreach (Hediff sharedSeverityHediff in others)
                             {
-                                float reduction = overflow / (float)(existingStuffingHediffs);
-                                ModLog.Debug($"Due to overflow of {overflow} in {existingStuffingHediffs - 1} Stuff-Hediffs in {inflated}, reducing all old ones by {reduction}");
-                                sharedSeverityHediff.Severity -= reduction;
+                                ModLog.Debug($"Overflow {overflow}: reducing {sharedSeverityHediff} by {reduction}");
+                                sharedSeverityHediff.Severity = Math.Max(0f, sharedSeverityHediff.Severity - reduction);
                             }
                         }
+                        // 若仍超上限，压同种 hediff
+                        float maxCombined = GetMaximumCombinedStuffingSeverity(inflated);
+                        float after = SumUpAllStuffingSeverities(inflated);
+                        if (after > maxCombined)
+                            stuffedHediff.Severity = Math.Max(0f, stuffedHediff.Severity - (after - maxCombined));
                     }
                     FluidUtility.StoreFluidSource(stuffedHediff, inflator, genital.GetPartComp().Fluid, genital.GetPartComp().FluidAmount);
 

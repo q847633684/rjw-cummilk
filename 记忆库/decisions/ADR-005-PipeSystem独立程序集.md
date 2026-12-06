@@ -20,5 +20,6 @@
 ## Consequences
 
 - 无 VEF：主 DLL 不再依赖 PipeSystem，无相关启动红字。
-- 有 VEF：LoadFolders 加载 Integrations/PipeSystem（XML + `MilkCum_PipeSystem.dll`）。
-- VME 同轮改为主 DLL 内 `VmeBridge` 软挂（按类型名），删除过期 `EqualMilking_VME_HarmonyPatch.dll`（审查 3.2）。
+- 有 VEF（1.7）：LoadFolders 加载根 `Integrations/PipeSystem`（XML）+ `Versions/1.7/Integrations/PipeSystem`（`MilkCum_PipeSystem.dll` net10）。
+- 1.6：仅加载 XML，不加载 PipeSystem C#（本机无法用 1.7 游戏程序集编 net481；复审 N3/N4）。
+- VME：`VmeBridge` 在主 DLL；已删除 `Source/VME_Patch` 与旧 VME DLL。

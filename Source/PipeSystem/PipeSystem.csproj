@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <!-- 独立程序集：仅当 LoadFolders 启用 Integrations/PipeSystem（VEF 已装）时加载 -->
+    <!-- 按 Configuration 分版本输出，避免 1.6 加载 net10 DLL（复审 N3） -->
     <AssemblyName>MilkCum_PipeSystem</AssemblyName>
-    <OutDir>../../Integrations/PipeSystem/Assemblies/</OutDir>
+    <OutDir>../../Versions/$(Configuration)/Integrations/PipeSystem/Assemblies/</OutDir>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateDependencyFile>false</GenerateDependencyFile>
   </PropertyGroup>

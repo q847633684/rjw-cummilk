@@ -17,11 +17,13 @@ namespace MilkCum.Integrations;
 [StaticConstructorOnStartup]
 internal static class VmeBridge
 {
+	// LoadFolders / About 用大写；ModsConfig 通常不区分大小写，双检更稳（复审 N6）
 	const string VmePackageId = "DRILLEDHEAD.MILKEXPANDED";
+	const string VmePackageIdLower = "drilledhead.milkexpanded";
 
 	static VmeBridge()
 	{
-		if (!ModsConfig.IsActive(VmePackageId))
+		if (!ModsConfig.IsActive(VmePackageId) && !ModsConfig.IsActive(VmePackageIdLower))
 			return;
 
 		var harmony = new Harmony("TianTian.MilkCum.vme");

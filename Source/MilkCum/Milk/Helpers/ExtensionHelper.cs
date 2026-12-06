@@ -178,6 +178,25 @@ public static class ExtensionHelper
         return c?.AssignedPawns?.FirstOrDefault();
     }
 
+    /// <summary>双人床等全部床主（复审 C2）。</summary>
+    public static IEnumerable<Pawn> GetBedOwners(this Building_Bed bed)
+    {
+        if (bed == null) yield break;
+        var c = bed.GetComp<CompAssignableToPawn>();
+        if (c?.AssignedPawns == null) yield break;
+        foreach (Pawn p in c.AssignedPawns)
+        {
+            if (p != null && !p.Destroyed)
+                yield return p;
+        }
+    }
+
+    public static bool IsBedOwner(this Building_Bed bed, Pawn pawn)
+    {
+        if (bed == null || pawn == null) return false;
+        return bed.GetBedOwners().Contains(pawn);
+    }
+
     public static bool AllowedToAutoBreastFeed(this Pawn pawn, Pawn baby)
     {
         if (!pawn.AllowedToBreastFeed(baby)) { return false; }

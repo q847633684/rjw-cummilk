@@ -193,10 +193,10 @@
             </summary>
         </member>
         <member name="P:MilkCum.Milk.Comps.CompCumBucketLink.Owner">
-            <summary>床主（通过 CompAssignableToPawn 获取，兼容各版本）。</summary>
+            <summary>床主（第一位，兼容旧逻辑）。</summary>
         </member>
         <member name="P:MilkCum.Milk.Comps.CompCumBucketLink.IsSharedRoom">
-            <summary>共享卧室：房间内多张床，或链接的床无主。</summary>
+            <summary>共享卧室：房间内多张床，或链接的床无主。双人床（多床主）也算共享（复审 C1/C2）。</summary>
         </member>
         <member name="P:MilkCum.Milk.Comps.CompCumBucketLink.HasContent">
             <summary>桶格上有精液物品即视为有占用。</summary>
@@ -278,6 +278,12 @@
         </member>
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.ClearPools">
             <summary>泌乳结束时清空双池（由 HediffComp_EqualMilkingLactating 调用）。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.Comps.CompEquallyMilkable.PoolSnapshot">
+            <summary>迁移用：池快照（审查复审 N1）。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.ReplaceFullnessFromZero(System.Single)">
+            <summary>池已被清零时按总水量均分左右（迁移回退）。</summary>
         </member>
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.EnsureSaveCompatAllowedLists">
             <summary>确保列表非 null、移除无效引用；名单为空时预填子女+伴侣（默认勾选）。</summary>
@@ -557,7 +563,9 @@
             <summary>分配进食任务时排除不允许食用的奶制品。目标方法在 1.6 可能在不同程序集，故不参与 PatchAll，由 ApplyOptionalPatches 在找到时再打补丁。</summary>
         </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.JobDriver_Ingest_MilkProductCheck">
-            <summary>进食开始时再次校验：若食物带 CompShowProducer.producer 且食用者不在允许范围内，则结束进食任务。目标在 1.6 可能在不同程序集，可选应用。</summary>
+            <summary>
+            强制进食再校验：在 TryMakePreToilReservations 返回 false，勿在 Notify_Starting 里 EndCurrentJob（复审 N2）。
+            </summary>
         </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.Patch_PostIngested_PartnerAteMyProduct">
             <summary>7.5：食用者吃完带产主的奶/精液制品后，若食用者是产主的伴侣，给产主轻微正面记忆。</summary>
@@ -727,6 +735,9 @@
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetBedOwner(RimWorld.Building_Bed)">
             <summary>床的分配对象（床主）。兼容无 AssigningPawn 的 RimWorld 版本，通过 CompAssignableToPawn 获取。</summary>
         </member>
+        <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetBedOwners(RimWorld.Building_Bed)">
+            <summary>双人床等全部床主（复审 C2）。</summary>
+        </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.TryGiveFirstLactationBirthMemory(Verse.Pawn)">
             <summary>分娩后首次泌乳成就类记忆；仅当尚未拥有该记忆时发放，供原版/RJW 分娩入口统一调用。</summary>
         </member>
@@ -828,8 +839,11 @@
         </member>
         <member name="T:MilkCum.Milk.Helpers.LactatingHediffMigrator">
             <summary>
-            中途安装 / 旧存档：Lactating 仍以 HediffWithComps 实例化时，换成 HediffWithComps_EqualMilkingLactating（审查 2.3）。
+            中途安装 / 旧存档：Lactating 仍以 HediffWithComps 实例化时，换成 HediffWithComps_EqualMilkingLactating（审查 2.3 / 复审 N1）。
             </summary>
+        </member>
+        <member name="F:MilkCum.Milk.Helpers.LactatingHediffMigrator.SuppressPoolClearOnLactatingRemove">
+            <summary>迁移期间 RemoveHediff 时跳过 ClearPools，避免奶池被清空后无法用 SetFullness 恢复。</summary>
         </member>
         <member name="T:MilkCum.Milk.Helpers.MenstruationIntegration">
             <summary>RJW Menstruation 软读 curStage，微调流速（不改双池结构）。</summary>

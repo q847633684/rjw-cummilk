@@ -4,8 +4,8 @@
   <packageId>TianTian.MilkCum</packageId>
   <name>精液和母乳</name>
 
+  <!-- 1.6：本环境仅有 1.7 游戏程序集，无法重编 net481 DLL（复审 N4）；暂只声明 1.7 -->
   <supportedVersions>
-    <li>1.6</li>
     <li>1.7</li>
   </supportedVersions>
   <modDependencies>

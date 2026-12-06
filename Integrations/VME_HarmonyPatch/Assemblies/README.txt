@@ -1,1 +1,1 @@
-VME bridge lives in MilkCum.dll (MilkCum.Integrations.VmeBridge). Do not place EqualMilking_VME_HarmonyPatch.dll here ¡ª it referenced the old EqualMilking assembly.
+VME bridge is in MilkCum.dll (VmeBridge). No separate DLL. Source/VME_Patch removed.

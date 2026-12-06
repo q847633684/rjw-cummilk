@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using MilkCum.Core;
@@ -37,11 +38,13 @@ public static class WorkGiver_Ingest_MilkProductFilter
         if (pawn == null || t == null) return true;
         if (pawn.CanConsumeMilkProduct(t)) return true;
         __result = null;
-        return false; // skip original so no job is created for this thing
+        return false;
     }
 }
 
-/// <summary>进食开始时再次校验：若食物带 CompShowProducer.producer 且食用者不在允许范围内，则结束进食任务。目标在 1.6 可能在不同程序集，可选应用。</summary>
+/// <summary>
+/// 强制进食再校验：在 TryMakePreToilReservations 返回 false，勿在 Notify_Starting 里 EndCurrentJob（复审 N2）。
+/// </summary>
 public static class JobDriver_Ingest_MilkProductCheck
 {
     static MethodBase GetTargetMethod()
@@ -49,9 +52,8 @@ public static class JobDriver_Ingest_MilkProductCheck
         var t = AccessTools.TypeByName("RimWorld.JobDriver_Ingest");
         if (t == null) t = AccessTools.TypeByName("Verse.AI.JobDriver_Ingest");
         if (t == null) return null;
-        // 原版为 Notify_Starting（非 Notify_Start）；审查 1.5
-        return AccessTools.Method(t, "Notify_Starting")
-            ?? AccessTools.Method(t, "Notify_Start");
+        return AccessTools.Method(t, "TryMakePreToilReservations")
+            ?? AccessTools.Method(t, nameof(JobDriver.TryMakePreToilReservations));
     }
 
     public static void ApplyOptionalPatches(HarmonyLib.Harmony harmony)
@@ -59,20 +61,54 @@ public static class JobDriver_Ingest_MilkProductCheck
         var target = GetTargetMethod();
         if (target == null)
         {
-            Log.Warning("[MilkCum] JobDriver_Ingest Notify_Starting not found; milk product ingest re-check patch skipped.");
+            // 回退：MakeNewToils 末尾加 FailOn（仍避免 StartJob 内 EndCurrentJob）
+            var t = AccessTools.TypeByName("RimWorld.JobDriver_Ingest")
+                ?? AccessTools.TypeByName("Verse.AI.JobDriver_Ingest");
+            var makeToils = t != null ? AccessTools.Method(t, "MakeNewToils") : null;
+            if (makeToils == null)
+            {
+                Log.Warning("[MilkCum] JobDriver_Ingest reservation/toils not found; milk product ingest re-check skipped.");
+                return;
+            }
+            harmony.Patch(makeToils, postfix: new HarmonyLib.HarmonyMethod(
+                typeof(JobDriver_Ingest_MilkProductCheck), nameof(MakeNewToils_Postfix)));
             return;
         }
-        var postfix = AccessTools.Method(typeof(JobDriver_Ingest_MilkProductCheck), nameof(Postfix));
-        harmony.Patch(target, postfix: new HarmonyLib.HarmonyMethod(postfix));
+        harmony.Patch(target, postfix: new HarmonyLib.HarmonyMethod(
+            typeof(JobDriver_Ingest_MilkProductCheck), nameof(TryMakePreToilReservations_Postfix)));
     }
 
-    static void Postfix(JobDriver __instance)
+    static void TryMakePreToilReservations_Postfix(JobDriver __instance, bool errorOnFailed, ref bool __result)
     {
-        if (__instance?.pawn == null || __instance.job == null) return;
+        if (!__result || __instance?.pawn == null || __instance.job == null) return;
         Thing food = __instance.job.GetTarget(TargetIndex.A).Thing;
         if (food == null) return;
         if (__instance.pawn.CanConsumeMilkProduct(food)) return;
-        __instance.pawn.jobs.EndCurrentJob(JobCondition.Incompletable);
+        __result = false;
+    }
+
+    static void MakeNewToils_Postfix(JobDriver __instance, ref IEnumerable<Toil> __result)
+    {
+        if (__instance?.pawn == null || __result == null) return;
+        Pawn pawn = __instance.pawn;
+        Job job = __instance.job;
+        __result = WrapWithFailOn(__result, pawn, job);
+    }
+
+    static IEnumerable<Toil> WrapWithFailOn(IEnumerable<Toil> toils, Pawn pawn, Job job)
+    {
+        foreach (Toil toil in toils)
+        {
+            if (toil != null)
+            {
+                toil.FailOn(() =>
+                {
+                    Thing food = job?.GetTarget(TargetIndex.A).Thing;
+                    return food != null && !pawn.CanConsumeMilkProduct(food);
+                });
+            }
+            yield return toil;
+        }
     }
 }
 

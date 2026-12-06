@@ -59,15 +59,19 @@ namespace Cumpilation.Bukkake
                     * Settings.GlobaleBukkakeModifier;
                 if (totalSeverityToSpawn <= 0.1) continue;
 
-                var targets =
-                    PartitionSeverity(totalSeverityToSpawn)
+                // ToList：避免 Count()/foreach 重复枚举并重掷随机（复审 B1）
+                var targets = PartitionSeverity(totalSeverityToSpawn)
                     .Select(p => (p, FindFittingBodyParts(receiver, props).RandomElementWithFallback(null)))
-                    .Where(t => t.Item2 != null);
+                    .Where(t => t.Item2 != null)
+                    .ToList();
 
-                ModLog.Debug($"Split {giver}s cumshot of (total) {totalSeverityToSpawn} severity into {targets.Count()} sub-targets on {receiver}");
-                foreach( (float,BodyPartRecord) target in targets)
+                int n = targets.Count;
+                ModLog.Debug($"Split {giver}s cumshot of (total) {totalSeverityToSpawn} severity into {n} sub-targets on {receiver}");
+                if (n <= 0) continue;
+                float per = totalSeverityToSpawn / n;
+                foreach (var target in targets)
                 {
-                    CumOn(receiver:receiver, splashDef:splashDef, bodyPart: target.Item2, severity:totalSeverityToSpawn / targets.Count(), giver:giver);
+                    CumOn(receiver: receiver, splashDef: splashDef, bodyPart: target.Item2, severity: per, giver: giver);
                 }
 
                 AddAndCalculateControllers(splashDef, receiver);

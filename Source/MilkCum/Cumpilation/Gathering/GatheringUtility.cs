@@ -27,16 +27,22 @@ namespace Cumpilation.Gathering
             if (!FluidUtility.IsSexWithFluidFlyingAround(props))
                 return; 
 
-            List<Building> gatherersInRange = FindGatherersInRangeInRoom(pawn, max_check_range: (int) Settings.MaxGatheringCheckDistance);
+            // 多格建筑去重；分母只用「本 pawn 可用」的桶数（复审 N6）
+            List<Building> gatherersInRange = FindGatherersInRangeInRoom(pawn, max_check_range: (int) Settings.MaxGatheringCheckDistance)
+                .Distinct()
+                .Where(g =>
+                {
+                    var link = g.TryGetComp<CompCumBucketLink>();
+                    return link == null || link.CanPawnUse(pawn);
+                })
+                .ToList();
 
-            foreach(Building gatherer in gatherersInRange)
+            int usableCount = gatherersInRange.Count;
+            foreach (Building gatherer in gatherersInRange)
             {
-                var link = gatherer.TryGetComp<CompCumBucketLink>();
-                if (link != null && !link.CanPawnUse(pawn))
-                    continue;
                 FluidGatheringBuilding ext = gatherer.def.GetModExtension<FluidGatheringBuilding>();
                 ModLog.Debug($"Triggering Behaviour for {gatherer.def.defName}@{gatherer.PositionHeld} (has {ext})");
-                HandleFluidGatherer(gatherer, props, gatherersInRange.Count);
+                HandleFluidGatherer(gatherer, props, usableCount);
             }
         }
 

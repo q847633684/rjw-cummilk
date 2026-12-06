@@ -29,20 +29,29 @@ public class CompCumBucketLink : ThingComp
 
     public List<Pawn> UsedByPawns => _usedByPawns;
 
-    /// <summary>床主（通过 CompAssignableToPawn 获取，兼容各版本）。</summary>
+    /// <summary>床主（第一位，兼容旧逻辑）。</summary>
     public Pawn Owner => _linkedBed?.GetBedOwner();
 
-    /// <summary>共享卧室：房间内多张床，或链接的床无主。</summary>
+    /// <summary>共享卧室：房间内多张床，或链接的床无主。双人床（多床主）也算共享（复审 C1/C2）。</summary>
     public bool IsSharedRoom
     {
         get
         {
             if (_linkedBed == null) return true;
-            if (_linkedBed.GetBedOwner() == null) return true;
+            var owners = _linkedBed.GetBedOwners().ToList();
+            if (owners.Count == 0) return true;
+            if (owners.Count > 1) return true;
             var room = _linkedBed.GetRoom();
-            if (room == null) return false;
-            int bedCount = room.ContainedAndAdjacentThings.OfType<Building_Bed>().Count();
-            return bedCount > 1;
+            if (room == null || _linkedBed.Map == null) return false;
+            // 按殖民地床列表过滤同房间，避免 ContainedAndAdjacentThings / 整房格子（复审 C1）
+            int bedCount = 0;
+            foreach (Building_Bed bed in _linkedBed.Map.listerBuildings.AllBuildingsColonistOfClass<Building_Bed>())
+            {
+                if (bed.GetRoom() != room) continue;
+                bedCount++;
+                if (bedCount > 1) return true;
+            }
+            return false;
         }
     }
 
@@ -66,15 +75,16 @@ public class CompCumBucketLink : ThingComp
     public bool CanLinkToBed(Building_Bed bed)
     {
         if (bed == null) return true;
+        if (parent?.Map == null) return false;
         if (!HasContent) return true;
-        var bedOwner = bed.GetBedOwner();
+        var owners = bed.GetBedOwners().ToHashSet();
         var things = parent.Map.thingGrid.ThingsListAt(parent.Position);
         for (int i = 0; i < things.Count; i++)
         {
             if (things[i].def?.defName != CumThingDefName) continue;
             var comp = things[i].TryGetComp<CompShowProducer>();
             if (comp == null) continue;
-            if (comp.producer != null && comp.producer != bedOwner)
+            if (comp.producer != null && !owners.Contains(comp.producer))
                 return false;
         }
         return true;
@@ -100,9 +110,10 @@ public class CompCumBucketLink : ThingComp
     {
         if (pawn == null) return false;
         if (IsSharedRoom) return true;
-        if (Owner == null) return true;
-        if (!HasContent) return pawn == Owner;
-        if (pawn == Owner && _usedByPawns.Count == 1 && _usedByPawns[0] == Owner) return true;
+        if (_linkedBed == null || !_linkedBed.GetBedOwners().Any()) return true;
+        bool isOwner = _linkedBed.IsBedOwner(pawn);
+        if (!HasContent) return isOwner;
+        if (isOwner && _usedByPawns.Count == 1 && _linkedBed.IsBedOwner(_usedByPawns[0])) return true;
         return false;
     }
 
@@ -111,8 +122,8 @@ public class CompCumBucketLink : ThingComp
     {
         if (pawn == null || !HasContent) return false;
         if (IsSharedRoom) return false;
-        if (Owner == null) return false;
-        if (pawn == Owner && _usedByPawns.Count == 1 && _usedByPawns[0] == Owner) return false;
+        if (_linkedBed == null || !_linkedBed.GetBedOwners().Any()) return false;
+        if (_linkedBed.IsBedOwner(pawn) && _usedByPawns.Count == 1 && _linkedBed.IsBedOwner(_usedByPawns[0])) return false;
         return true;
     }
 

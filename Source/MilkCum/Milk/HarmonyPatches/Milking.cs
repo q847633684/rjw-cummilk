@@ -203,9 +203,13 @@ public static class HediffSet_Remove_Patch
         if (hediff?.def != HediffDefOf.Lactating) return;
         Pawn pawn = hediff.pawn;
         if (pawn == null) return;
-        var comp = pawn.CompEquallyMilkable();
-        if (comp != null)
-            comp.ClearPools();
+        // 迁移器会先 Remove 再 Add；期间勿 ClearPools（复审 N1）
+        if (!LactatingHediffMigrator.SuppressPoolClearOnLactatingRemove)
+        {
+            var comp = pawn.CompEquallyMilkable();
+            if (comp != null)
+                comp.ClearPools();
+        }
         ExtensionHelper.ClearLactatingStateCache(pawn);
     }
 }

@@ -181,6 +181,51 @@ public class CompEquallyMilkable : CompMilkable
         breastFullness?.Clear();
         SyncBaseFullness();
     }
+
+    /// <summary>迁移用：池快照（审查复审 N1）。</summary>
+    public struct PoolSnapshot
+    {
+        public float Left;
+        public float Right;
+        public Dictionary<string, float> PerBreast;
+    }
+
+    public PoolSnapshot CapturePoolSnapshot()
+    {
+        Dictionary<string, float> copy = null;
+        if (breastFullness != null && breastFullness.Count > 0)
+            copy = new Dictionary<string, float>(breastFullness);
+        return new PoolSnapshot { Left = leftFullness, Right = rightFullness, PerBreast = copy };
+    }
+
+    public void RestorePoolSnapshot(PoolSnapshot snap)
+    {
+        breastFullness ??= new Dictionary<string, float>();
+        breastFullness.Clear();
+        if (snap.PerBreast != null && snap.PerBreast.Count > 0)
+        {
+            foreach (var kv in snap.PerBreast)
+                breastFullness[kv.Key] = Mathf.Max(0f, kv.Value);
+            SyncLeftRightFromBreastFullness();
+        }
+        else
+        {
+            leftFullness = Mathf.Max(0f, snap.Left);
+            rightFullness = Mathf.Max(0f, snap.Right);
+        }
+        SyncBaseFullness();
+    }
+
+    /// <summary>池已被清零时按总水量均分左右（迁移回退）。</summary>
+    public void ReplaceFullnessFromZero(float total)
+    {
+        float t = Mathf.Max(0f, total);
+        leftFullness = t * 0.5f;
+        rightFullness = t - leftFullness;
+        breastFullness ??= new Dictionary<string, float>();
+        breastFullness.Clear();
+        SyncBaseFullness();
+    }
     /// <summary>确保列表非 null、移除无效引用；名单为空时预填子女+伴侣（默认勾选）。</summary>
     public void EnsureSaveCompatAllowedLists()
     {
