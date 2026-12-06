@@ -65,6 +65,7 @@
 | ADR-002：吸收延迟基准 15000 tick | [decisions/ADR-002-吸收延迟基准](decisions/ADR-002-吸收延迟基准.md) | #吸收延迟 |
 | ADR-003：选侧「相同时先左」 | [decisions/ADR-003-选侧先左](decisions/ADR-003-选侧先左.md) | #选侧 #DrainForConsume |
 | ADR-004：信息卡统计补丁移除 | [decisions/ADR-004-信息卡统计补丁移除](decisions/ADR-004-信息卡统计补丁移除.md) | #信息卡 #SpecialDisplayStats #RaceProperties |
+| ADR-005：PipeSystem 独立程序集 | [decisions/ADR-005-PipeSystem独立程序集](decisions/ADR-005-PipeSystem独立程序集.md) | #PipeSystem #VEF #程序集 |
 
 ---
 

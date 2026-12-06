@@ -5,8 +5,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UnityEngine;
 using Verse;
-using static HarmonyLib.Code;
 using Cumpilation.Common;
 using rjw.Modules.Shared.Logs;
 using Verse.AI;
@@ -36,13 +36,12 @@ namespace Cumpilation.Gathering
                     continue;
                 FluidGatheringBuilding ext = gatherer.def.GetModExtension<FluidGatheringBuilding>();
                 ModLog.Debug($"Triggering Behaviour for {gatherer.def.defName}@{gatherer.PositionHeld} (has {ext})");
-                HandleFluidGatherer(gatherer, props, gatherersInRange.Count-1);
+                HandleFluidGatherer(gatherer, props, gatherersInRange.Count);
             }
         }
 
-        // TODO update with different number of collectors ... 
-        // Split "load" on all that are free. Right now we multiply.
-        public static void HandleFluidGatherer(Building gatherer, SexProps props, int numberOfOtherBuildings=0)
+        /// <summary>将流体均分到 N 个收集器（审查 1.7：旧公式 F/(N-1)+1 会复制流体）。</summary>
+        public static void HandleFluidGatherer(Building gatherer, SexProps props, int numberOfBuildings = 1)
         {
 
             if (!(gatherer is RimWorld.Building_Storage))
@@ -53,6 +52,7 @@ namespace Cumpilation.Gathering
             FluidGatheringBuilding ext = gatherer.def.GetModExtension<FluidGatheringBuilding>();
 
             var relevantGenitals = FluidUtility.GetGenitalsWithFluids(props.pawn, true);
+            int shareN = Math.Max(1, numberOfBuildings);
 
             foreach (Hediff genital in relevantGenitals)
             {
@@ -62,19 +62,16 @@ namespace Cumpilation.Gathering
                 if (ext.supportedFluids.Contains(fluid))
                 {
                     FluidGatheringDef fgDef = LookupFluidGatheringDef(fluid);
-                    float fluidAmount = sexPartHediff.GetPartComp().FluidAmount;
-                    if (numberOfOtherBuildings > 0)
-                    {
-                        fluidAmount = fluidAmount / numberOfOtherBuildings + 1;
-                    }
-                    
+                    float fluidAmount = sexPartHediff.GetPartComp().FluidAmount / shareN;
 
                     // Case 1: There is a FluidGatheringDef - This will have highest Priority
                     if (fgDef != null) {
                         ModLog.Debug($"Found a fitting gatherer for {fluid} - and it has a FluidGatheringDef {fgDef.defName}");
 
-                        int toMake = (int) Math.Round( fluidAmount/fgDef.fluidRequiredForOneUnit + (fgDef.roundUp?0.5: 0), 0);
-                        toMake = fgDef.canProduceMoreThanOne ? toMake : 1; 
+                        float units = fluidAmount / Mathf.Max(0.001f, fgDef.fluidRequiredForOneUnit);
+                        int toMake = fgDef.roundUp ? Mathf.CeilToInt(units) : Mathf.RoundToInt(units);
+                        if (!fgDef.canProduceMoreThanOne) toMake = Math.Min(1, Math.Max(0, toMake));
+                        if (toMake <= 0) continue;
                         Thing gatheredFluid = ThingMaker.MakeThing(fgDef.thingDef);
                         gatheredFluid.stackCount = toMake;
                         GenPlace.TryPlaceThing(gatheredFluid, gatherer.PositionHeld, gatherer.Map, ThingPlaceMode.Direct, out Thing res);
@@ -86,8 +83,8 @@ namespace Cumpilation.Gathering
                         // Relevant RJW: consumableFluidRatio = number of consumables per unit fluid; rate 1 -> 10 fluid = 10 ingestions, 0.5 -> 10 fluid = 5.
                         ModLog.Debug($"Found a fitting gatherer for {fluid} - but no FluidGatheringDef. Falling back to {fluid.consumable.defName}");
 
-                        
-                        int toMake = (int)Math.Round(fluid.consumableFluidRatio * fluidAmount, 0);
+                        int toMake = Mathf.RoundToInt(fluid.consumableFluidRatio * fluidAmount);
+                        if (toMake <= 0) continue;
                         Thing gatheredFluid = ThingMaker.MakeThing(fluid.consumable);
                         gatheredFluid.stackCount = toMake;
                         GenPlace.TryPlaceThing(gatheredFluid, gatherer.PositionHeld, gatherer.Map, ThingPlaceMode.Direct, out Thing res);
@@ -116,11 +113,12 @@ namespace Cumpilation.Gathering
                 ModLog.Warning($" `FindGatherersInRangeInRoom` Received a very little check-range for fining gatherers --- max_check_range = {max_check_range}");
             }
 
-            foreach (var cell in pawn.GetRoom().Cells)
+            // 户外「房间」可达整张室外；只扫半径内格子（审查 1.6）
+            Room room = pawn.GetRoom();
+            foreach (var cell in GenRadial.RadialCellsAround(pawn.PositionHeld, max_check_range, true))
             {
-                //1.6 Fix, How would this be null?! if the enumeration is empty this should be skipped!
-                //if (cell == null) continue;
-                if (!pawn.PositionHeld.InHorDistOf(cell, max_check_range)) continue;
+                if (!cell.InBounds(pawn.Map)) continue;
+                if (room != null && cell.GetRoom(pawn.Map) != room) continue;
                 cells++;
 
                 Building building = cell.GetFirstBuilding(pawn.Map);
@@ -247,8 +245,10 @@ namespace Cumpilation.Gathering
 
             //TODO: I had some logging here, but it was rather noisy. 
 
-            int toMake = (int)Math.Round(fluidAmount / fgDef.fluidRequiredForOneUnit + (fgDef.roundUp ? 0.5 : 0), 0);
-            toMake = fgDef.canProduceMoreThanOne ? toMake : 1;
+            float units = fluidAmount / Mathf.Max(0.001f, fgDef.fluidRequiredForOneUnit);
+            int toMake = fgDef.roundUp ? Mathf.CeilToInt(units) : Mathf.RoundToInt(units);
+            if (!fgDef.canProduceMoreThanOne) toMake = Math.Min(1, Math.Max(0, toMake));
+            if (toMake <= 0) return;
             Thing gatheredFluid = ThingMaker.MakeThing(fgDef.thingDef);
             gatheredFluid.stackCount = toMake;
             GenPlace.TryPlaceThing(gatheredFluid, sink.PositionHeld, sink.Map, ThingPlaceMode.Direct, out Thing res);

@@ -5,8 +5,8 @@
         <durationDays>0.5</durationDays>
         <stages>
             <li>
-                <label>化学温暖</label>
-                <description>催乳素让我感到温暖和放松。</description>
+                <label>chemical warmth</label>
+                <description>Prolactin leaves me warm and relaxed.</description>
                 <baseMoodEffect>6</baseMoodEffect>
             </li>
         </stages>
@@ -19,8 +19,8 @@
         <validWhileDespawned>true</validWhileDespawned>
         <stages>
             <li>
-                <label>催乳素兴奋</label>
-                <description>身体暖暖的，有点飘。</description>
+                <label>prolactin high</label>
+                <description>My body feels warm and a little floaty.</description>
                 <baseMoodEffect>5</baseMoodEffect>
             </li>
         </stages>
@@ -32,8 +32,8 @@
         <validWhileDespawned>true</validWhileDespawned>
         <stages>
             <li>
-                <label>催乳素戒断</label>
-                <description>我真的需要再服一剂。没有它我的身体感觉不完整。</description>
+                <label>prolactin withdrawal</label>
+                <description>I really need another dose. Without it my body feels incomplete.</description>
                 <baseMoodEffect>-12</baseMoodEffect>
             </li>
         </stages>
@@ -44,8 +44,8 @@
         <durationDays>0.5</durationDays>
         <stages>
             <li>
-                <label>泌乳期性事</label>
-                <description>刚经历过性事，身体仍处于泌乳期。</description>
+                <label>sex while lactating</label>
+                <description>Just had sex while still lactating.</description>
                 <baseMoodEffect>2</baseMoodEffect>
             </li>
         </stages>
@@ -56,8 +56,8 @@
         <durationDays>0.5</durationDays>
         <stages>
             <li>
-                <label>被强制挤奶</label>
-                <description>有人在我未允许的情况下挤了我的奶。</description>
+                <label>forced milking</label>
+                <description>Someone milked me without permission.</description>
                 <baseMoodEffect>-3</baseMoodEffect>
             </li>
         </stages>
@@ -68,8 +68,8 @@
         <durationDays>0.25</durationDays>
         <stages>
             <li>
-                <label>伴侣吃了我的产物</label>
-                <description>伴侣吃了我产的奶/精液制品，有点开心。</description>
+                <label>partner ate my product</label>
+                <description>My partner ate milk or cum products I produced. Kind of nice.</description>
                 <baseMoodEffect>2</baseMoodEffect>
             </li>
         </stages>
@@ -81,8 +81,8 @@
         <durationDays>0.25</durationDays>
         <stages>
             <li>
-                <label>被允许的人挤奶</label>
-                <description>我允许的人帮我挤奶了，感到安心。</description>
+                <label>milked by allowed person</label>
+                <description>Someone I allow milked me; I feel at ease.</description>
                 <baseMoodEffect>1</baseMoodEffect>
             </li>
         </stages>
@@ -94,8 +94,8 @@
         <validWhileDespawned>true</validWhileDespawned>
         <stages>
             <li>
-                <label>催乳素满足</label>
-                <description>身体得到了足够的催乳素，状态平稳。</description>
+                <label>prolactin satisfied</label>
+                <description>I have enough prolactin; I feel steady.</description>
                 <baseMoodEffect>1</baseMoodEffect>
             </li>
         </stages>
@@ -106,8 +106,8 @@
         <workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_MilkPoolFull</workerClass>
         <stages>
             <li>
-                <label>奶水过满</label>
-                <description>乳房涨得有点难受，该挤奶了。</description>
+                <label>milk pool too full</label>
+                <description>My breasts are uncomfortably full; I need to be milked.</description>
                 <baseMoodEffect>-1</baseMoodEffect>
             </li>
         </stages>
@@ -118,8 +118,8 @@
         <workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LongTimeNotMilked</workerClass>
         <stages>
             <li>
-                <label>很久没挤奶</label>
-                <description>已经很久没挤奶了，有点胀痛。</description>
+                <label>not milked for a long time</label>
+                <description>It has been too long since I was milked; they ache a little.</description>
                 <baseMoodEffect>-2</baseMoodEffect>
             </li>
         </stages>
@@ -131,8 +131,8 @@
         <hediff>EM_Mastitis</hediff>
         <stages>
             <li>
-                <label>乳房不适</label>
-                <description>乳房有些堵塞或不适，产奶不畅。</description>
+                <label>breast discomfort</label>
+                <description>My breasts feel clogged or sore; milk is not flowing well.</description>
                 <baseMoodEffect>-3</baseMoodEffect>
             </li>
         </stages>
@@ -144,21 +144,21 @@
         <durationDays>0.15</durationDays>
         <stages>
             <li>
-                <label>奶水溢出</label>
-                <description>乳房太满，奶水溢出来了。</description>
+                <label>milk overflow</label>
+                <description>Too full — milk leaked out.</description>
                 <baseMoodEffect>-1</baseMoodEffect>
             </li>
         </stages>
     </ThoughtDef>
-    <!-- 3.1：哺乳/被哺乳记忆，用于社交与关系；baby 获得 EM_NursedBy(other=哺乳者)，哺乳者获得 EM_NursedSomeone(other=被哺乳者) -->
+    <!-- 3.1：哺乳/被哺乳记忆 -->
     <ThoughtDef>
         <defName>EM_NursedBy</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.25</durationDays>
         <stages>
             <li>
-                <label>被哺乳</label>
-                <description>刚被哺乳过，感到安心。</description>
+                <label>nursed</label>
+                <description>Just nursed; I feel calm.</description>
                 <baseMoodEffect>1</baseMoodEffect>
             </li>
         </stages>
@@ -169,8 +169,8 @@
         <durationDays>0.25</durationDays>
         <stages>
             <li>
-                <label>哺乳了他人</label>
-                <description>刚哺乳了对方，有种被需要的感觉。</description>
+                <label>nursed someone</label>
+                <description>Just nursed someone; it feels good to be needed.</description>
                 <baseMoodEffect>1</baseMoodEffect>
             </li>
         </stages>
@@ -181,8 +181,8 @@
         <workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_HighToleranceLowMilk</workerClass>
         <stages>
             <li>
-                <label>耐受高产奶少</label>
-                <description>催乳素耐受高了，产奶却变少了，有点郁闷。</description>
+                <label>high tolerance, low milk</label>
+                <description>Prolactin tolerance is high but milk is low. Frustrating.</description>
                 <baseMoodEffect>-2</baseMoodEffect>
             </li>
         </stages>
@@ -195,8 +195,8 @@
         <stackLimit>3</stackLimit>
         <stages>
             <li>
-                <label>劣质乳汁</label>
-                <description>这奶味道不对，有点膈应。</description>
+                <label>poor milk</label>
+                <description>That milk tasted wrong.</description>
                 <baseMoodEffect>-2</baseMoodEffect>
             </li>
         </stages>
@@ -208,46 +208,46 @@
         <stackLimit>3</stackLimit>
         <stages>
             <li>
-                <label>优质乳汁</label>
-                <description>这奶口感很好，令人安心。</description>
+                <label>good milk</label>
+                <description>That milk tasted excellent.</description>
                 <baseMoodEffect>1</baseMoodEffect>
             </li>
         </stages>
     </ThoughtDef>
-    <!-- 首次泌乳（药物诱发）：成就类记忆，挂接原版事件系统 -->
+    <!-- 首次泌乳（药物诱发） -->
     <ThoughtDef>
         <defName>EM_FirstLactationDrug</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>999</durationDays>
         <stages>
             <li>
-                <label>首次药物泌乳</label>
-                <description>第一次通过药物进入泌乳期。</description>
+                <label>first drug lactation</label>
+                <description>First time entering lactation from drugs.</description>
                 <baseMoodEffect>0</baseMoodEffect>
             </li>
         </stages>
     </ThoughtDef>
-    <!-- 首次泌乳（分娩）：成就类记忆 -->
+    <!-- 首次泌乳（分娩） -->
     <ThoughtDef>
         <defName>EM_FirstLactationBirth</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>999</durationDays>
         <stages>
             <li>
-                <label>首次分娩泌乳</label>
-                <description>分娩后第一次进入泌乳期。</description>
+                <label>first birth lactation</label>
+                <description>First lactation after giving birth.</description>
                 <baseMoodEffect>0</baseMoodEffect>
             </li>
         </stages>
     </ThoughtDef>
-    <!-- 长期药物泌乳：情境心情，药物诱发泌乳且持续超过约 15 天 -->
+    <!-- 长期药物泌乳 -->
     <ThoughtDef>
         <defName>EM_LongTermDrugLactation</defName>
         <workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LongTermDrugLactation</workerClass>
         <stages>
             <li>
-                <label>长期药物泌乳</label>
-                <description>已经依赖药物维持泌乳一段时间了。</description>
+                <label>long-term drug lactation</label>
+                <description>I have relied on drugs to stay lactating for a while.</description>
                 <baseMoodEffect>-1</baseMoodEffect>
             </li>
         </stages>

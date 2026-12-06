@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Mirrors Defs/HediffDefs.xml English defaults for non-CN locales -->
+  <EM_Prolactin_Tolerance.label>prolactin tolerance</EM_Prolactin_Tolerance.label>
+  <EM_Prolactin_High.label>prolactin high</EM_Prolactin_High.label>
+  <EM_Prolactin_Addiction.label>prolactin addiction</EM_Prolactin_Addiction.label>
+  <EM_Mastitis.label>breast discomfort</EM_Mastitis.label>
+  <EM_Mastitis.description>Clogged ducts or mild inflammation; milk flow is reduced. Prolonged fullness, poor hygiene, or chest injury can trigger this. Milking or keeping pools lower helps.</EM_Mastitis.description>
+  <EM_Mastitis.stages.0.label>mild clog</EM_Mastitis.stages.0.label>
+  <EM_Mastitis.stages.1.label>breast discomfort</EM_Mastitis.stages.1.label>
+  <EM_Mastitis.stages.2.label>mastitis</EM_Mastitis.stages.2.label>
+  <EM_BreastsEngorged.label>engorged breasts</EM_BreastsEngorged.label>
+  <EM_BreastsEngorged.description>Breasts are overfull; movement is slightly hindered. Milking or suckling relieves this.</EM_BreastsEngorged.description>
+  <EM_BreastsEngorged.stages.0.label>engorged</EM_BreastsEngorged.stages.0.label>
+  <EM_DrugLactationBurden.label>drug lactation burden</EM_DrugLactationBurden.label>
+  <EM_DrugLactationBurden.description>Mild physical burden from long-term lactation drugs; movement and manipulation slightly reduced.</EM_DrugLactationBurden.description>
+  <EM_DrugLactationBurden.stages.0.label>burden</EM_DrugLactationBurden.stages.0.label>
+  <EM_LactatingGain.label>lactation gain</EM_LactatingGain.label>
+  <EM_LactatingGain.description>When drug-induced lactation and the setting are enabled, slight bonuses to consciousness, manipulation, and moving.</EM_LactatingGain.description>
+  <EM_LactatingGain.stages.0.label>boost</EM_LactatingGain.stages.0.label>
+  <EM_AbsorptionDelay.label>absorption delay</EM_AbsorptionDelay.label>
+  <EM_AbsorptionDelay.description>Lactation drug not fully absorbed yet; lactation will begin soon.</EM_AbsorptionDelay.description>
+  <EM_AbsorptionDelay.stages.0.label>absorbing</EM_AbsorptionDelay.stages.0.label>
+  <Lactating_Drug.label>drug lactation</Lactating_Drug.label>
+  <Lactating_Drug.stages.0.label>lactating</Lactating_Drug.stages.0.label>
+  <Lactating_Permanent.label>permanent lactation</Lactating_Permanent.label>
+  <Lactating_Permanent.stages.0.label>lactating</Lactating_Permanent.stages.0.label>
+  <Heavy_Lactating_Permanent.label>heavy permanent lactation</Heavy_Lactating_Permanent.label>
+  <Heavy_Lactating_Permanent.stages.0.label>lactating</Heavy_Lactating_Permanent.stages.0.label>
+</LanguageData>

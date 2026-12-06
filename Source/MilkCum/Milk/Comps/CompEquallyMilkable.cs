@@ -5,6 +5,7 @@ using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
 using MilkCum.Milk.Jobs;
 using RimWorld;
+using rjw;
 using UnityEngine;
 using Verse;
 
@@ -241,8 +242,12 @@ public class CompEquallyMilkable : CompMilkable
 
     public override void CompTick()
     {
+        // 乳腺炎 MTB 按 2000 tick 调用；须在 60-tick 早退之外，否则与 60 同 tick 才成立 → 实际 6000（审查 2.1）
+        if (parent.IsHashIntervalTick(2000))
+            TryTriggerMastitis();
+
         if (!parent.IsHashIntervalTick(60)) { return; }
-        // 每 tick 同步总容量（单乳 0.5 / 双乳 (左+右Severity)/2），供满池判定与显示
+        // 每 60 tick 同步总容量，供满池判定与显示
         if (parent is Pawn p)
         {
             float baseMax = Mathf.Max(0.01f, p.GetLeftBreastCapacityFactor() + p.GetRightBreastCapacityFactor());
@@ -278,7 +283,6 @@ public class CompEquallyMilkable : CompMilkable
         bool onCurrentMap = Pawn?.MapHeld == null || Pawn.MapHeld == Find.CurrentMap;
         if (onCurrentMap || parent.IsHashIntervalTick(300))
             UpdateMilkPools();
-        if (parent.IsHashIntervalTick(2000)) TryTriggerMastitis();
     }
 
     /// <summary>根据基因/物种/设置维护 Lactating Hediff（增删与 Severity），仅在 CompTick 调用，避免 Active getter 产生副作用。</summary>
@@ -719,14 +723,20 @@ public class CompEquallyMilkable : CompMilkable
             Pawn.health.AddHediff(EMDefOf.EM_Mastitis, Pawn.GetBreastOrChestPart());
     }
 
+    /// <summary>躯干/胸/乳部位是否存在真实伤口（不含永久伤、乳腺炎、RJW 部件 hediff）。</summary>
     public static bool HasTorsoOrBreastInjury(Pawn pawn)
     {
         if (pawn?.health?.hediffSet?.hediffs == null) return false;
         foreach (var h in pawn.health.hediffSet.hediffs)
         {
+            if (h is not Hediff_Injury) continue;
+            if (h.IsPermanent()) continue;
+            if (EMDefOf.EM_Mastitis != null && h.def == EMDefOf.EM_Mastitis) continue;
+            if (h.def is HediffDef_SexPart) continue;
             if (h.Part?.def?.defName == null) continue;
             string dn = h.Part.def.defName;
-            if (dn.StartsWith("Torso") || dn.StartsWith("Breast") || dn.StartsWith("Chest")) return true;
+            if (dn.StartsWith("Torso") || dn.StartsWith("Breast") || dn.StartsWith("Chest"))
+                return true;
         }
         return false;
     }

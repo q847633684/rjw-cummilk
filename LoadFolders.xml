@@ -4,10 +4,12 @@
 	<v1.6>
 		<li>/</li>
 		<li>Versions/1.6</li>
-		<li IfModActive="Ludeon.RimWorld.Biotech">Mods/Biotech</li>
+		<!-- Biotech 为硬依赖（About），始终加载 -->
+		<li>Mods/Biotech</li>
 		<li IfModActive="Ludeon.RimWorld.Ideology">Mods/Ideology</li>
 		<li IfModActive="Dubwise.DubsBadHygiene,Dubwise.DubsBadHygiene.Lite">Mods/DBH</li>
 		<li IfModNotActive="winderig.processor">Mods/Not-Semen-Processor</li>
+		<!-- VME 桥接已并入主 DLL（VmeBridge）；本目录仅保留说明，勿再放旧 EqualMilking_VME DLL -->
 		<li IfModActive="DRILLEDHEAD.MILKEXPANDED">Integrations/VME_HarmonyPatch</li>
 		<li IfModActive="rim.job.world">Integrations/RJW</li>
 		<li IfModActive="oskarpotocki.vanillafactionsexpanded.core">Integrations/PipeSystem</li>
@@ -18,7 +20,7 @@
 	<v1.7>
 		<li>/</li>
 		<li>Versions/1.7</li>
-		<li IfModActive="Ludeon.RimWorld.Biotech">Mods/Biotech</li>
+		<li>Mods/Biotech</li>
 		<li IfModActive="Ludeon.RimWorld.Ideology">Mods/Ideology</li>
 		<li IfModActive="Dubwise.DubsBadHygiene,Dubwise.DubsBadHygiene.Lite">Mods/DBH</li>
 		<li IfModNotActive="winderig.processor">Mods/Not-Semen-Processor</li>

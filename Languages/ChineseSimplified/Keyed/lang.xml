@@ -40,6 +40,7 @@
     <EM.SectionDesc_IdentityAndMenu>控制右键点击某类单位时，是否在浮动菜单中显示「给催乳素」「哺乳/吸奶」等选项。按目标的身份（机械体/殖民者/奴隶/囚犯/动物/其它）分别勾选，可减少无关菜单项。</EM.SectionDesc_IdentityAndMenu>
     <EM.SectionDesc_DefaultByRole>此处为该身份（殖民者/奴隶/囚犯/动物/机械/实体）的默认值。新加入或未单独设置过的单位会使用此默认；在 Milk 主界面表格中可对每个单位单独覆盖。</EM.SectionDesc_DefaultByRole>
     <EM.SectionDesc_MilkingSelf>「挤奶（自身）」：允许该身份单位自己给自己挤奶（自动接挤奶自己的工作）。关闭则只能由别人挤或手动指派。主界面表格中可对单个单位单独开关。</EM.SectionDesc_MilkingSelf>
+    <EM.SubTab.Efficiency>效率</EM.SubTab.Efficiency>
     <EM.SectionDesc_Efficiency>泌乳期严重度对应的效率与产奶量倍率、泌乳期意识/操纵/移动增益及其上限百分比、动物成年雌性是否常乳。仅影响本 mod 的泌乳与产奶计算。</EM.SectionDesc_Efficiency>
     <EM.LactationEfficiencyMovedHint>泌乳效率与意识/操纵/移动增益已移至「联动与扩展 → 乳房与池」，与容量、流速、剩余天数一起调节。此处仅保留动物常乳。</EM.LactationEfficiencyMovedHint>
     <EM.SectionDesc_RJW>当 rim.job.world (RJW) 已启用时生效。控制泌乳与乳房尺寸、性需求、哺乳后满足、怀孕概率、性行为描述及性行为后奶池增益等联动。</EM.SectionDesc_RJW>
@@ -206,6 +207,7 @@
     <EM.PoolTotalMilkCapacityFull>总奶量：{0} ({1}) / 总容量 {2}({3})</EM.PoolTotalMilkCapacityFull>
     <EM.PoolTotalMilkCapacityFullLine>总奶量：{0} / {1} （扩展容量：{2}）</EM.PoolTotalMilkCapacityFullLine>
     <EM.PoolBreastMilkCap>奶量：{0} ({1}) / 容量 {2}({3})</EM.PoolBreastMilkCap>
+    <EM.PoolBreastMilkBaseStretch>奶量 {0} / 基础 {1}，扩展 {2}</EM.PoolBreastMilkBaseStretch>
     <EM.PoolBreastFlowEfficiency>左乳流速：{0}({1})/天 右乳流速：{2}({3})/天</EM.PoolBreastFlowEfficiency>
     <EM.PoolPairEfficiencyHeader>该对流速：{0}({1}%)/天</EM.PoolPairEfficiencyHeader>
     <EM.PoolLeftEfficiencyHeader>左乳流速：{0}({1}%)/天</EM.PoolLeftEfficiencyHeader>
@@ -302,4 +304,6 @@
     <EM.EnableQuirksLactationBridgeDesc>检测到恋乳相关 Quirk 时略增挤奶 Sex XP。</EM.EnableQuirksLactationBridgeDesc>
     <EM.EnableHotSpringHygieneBonus>温泉卫生加成</EM.EnableHotSpringHygieneBonus>
     <EM.EnableHotSpringHygieneBonusDesc>房间内有温泉建筑时，基于房间清洁度的乳腺炎卫生风险减半。</EM.EnableHotSpringHygieneBonusDesc>
+    <EM.MilkPoolFull>奶池已满</EM.MilkPoolFull>
+    <EM.SettingsLoadError>设置加载失败，请查看日志。</EM.SettingsLoadError>
 </LanguageData>

@@ -1,20 +1,22 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <AssemblyName>$(SolutionName)_$(MSBuildProjectName)</AssemblyName>
-    <OutDir>$(OutDirBase)/Integrations/$(MSBuildProjectName)/Assemblies</OutDir>
+    <!-- 独立程序集：仅当 LoadFolders 启用 Integrations/PipeSystem（VEF 已装）时加载 -->
+    <AssemblyName>MilkCum_PipeSystem</AssemblyName>
+    <OutDir>../../Integrations/PipeSystem/Assemblies/</OutDir>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
   </PropertyGroup>
 
   <ItemGroup>
-      <ProjectReference Include="..\MilkCum\MilkCum.csproj">
-        <Private>false</Private>
-      </ProjectReference>
-    <!-- Vanilla Expanded -->
-    <Reference Include="PipeSystem">
-      <HintPath>../../Libs/Workshop/2023507013/$(Configuration)/Assemblies/PipeSystem.dll</HintPath>
+    <ProjectReference Include="..\MilkCum\MilkCum.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+    <Reference Include="PipeSystem" Condition="Exists('$(PipeSystemPath)')">
+      <HintPath>$(PipeSystemPath)</HintPath>
       <Private>False</Private>
     </Reference>
   </ItemGroup>
-  <ItemGroup>
+  <ItemGroup Condition="Exists('$(PipeSystemPath)')">
     <Publicize Include="PipeSystem:PipeSystem.CompResourceStorage" />
     <Publicize Include="PipeSystem:PipeSystem.CompProperties_ResourceStorage" />
     <Publicize Include="PipeSystem:PipeSystem.CompResourceStorage.amountStored" />

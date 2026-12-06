@@ -169,6 +169,18 @@
             用于 DrugDurationMultiplier 等仅需在小人信息卡显示的统计。
             </summary>
         </member>
+        <member name="T:MilkCum.Integrations.VmeBridge">
+            <summary>
+            Vanilla Milk Expanded 软桥：不引用 Building_Milk.dll，按类型名挂补丁。
+            审查 3.2：旧 EqualMilking_VME_HarmonyPatch.dll 依赖已更名的 EqualMilking 程序集，已失效。
+            </summary>
+        </member>
+        <member name="M:MilkCum.Integrations.VmeBridge.AssigningCandidates_Prefix(Verse.ThingComp,System.Collections.Generic.IEnumerable{Verse.Pawn}@)">
+            <summary>奶箱候选人：非人形床 → 本殖民地可挤且在泌乳的单位。</summary>
+        </member>
+        <member name="M:MilkCum.Integrations.VmeBridge.TryGiveJob_Prefix(Verse.AI.Job@,Verse.Pawn)">
+            <summary>仅对本 mod 可挤且 ActiveAndFull 的单位允许 LayMilk。</summary>
+        </member>
         <member name="T:MilkCum.Milk.Alerts.Alert_NearMilkOverflow">
             <summary>殖民者/囚犯等泌乳池接近撑大或已胀满时提示，避免突然溢出污物。</summary>
         </member>
@@ -323,6 +335,9 @@
         </member>
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.TryTriggerMastitis">
             <summary>规格：乳腺炎/堵塞可由长时间满池、卫生、受伤等触发。每 2000 tick 判定一次；参数由 EqualMilkingSettings 可调；营养好则 MTB 延长（风险降低）。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.HasTorsoOrBreastInjury(Verse.Pawn)">
+            <summary>躯干/胸/乳部位是否存在真实伤口（不含永久伤、乳腺炎、RJW 部件 hediff）。</summary>
         </member>
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.AllowedToBeAutoFedBy(Verse.Pawn)">
             <summary>是否允许被该泌乳者自动喂食。仅看 canBeFed 开关；不再使用「谁可以喂我」列表。</summary>
@@ -576,15 +591,10 @@
         </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.StatWorker_ShouldShowFor_Patch">
             <summary>
-            信息卡统计 NRE 全局防护。StatsReportUtility.StatsToDraw 会枚举分类下所有 StatDef 并调用 Worker.ShouldShowFor(req)。
-            任一 StatWorker（原版或 mod）在 req 无 Pawn、或 Pawn 下某属性为 null 时都可能 NRE，导致列表错位与 ArgumentOutOfRangeException。
-            Prefix：req.Pawn == null 时直接返回 false 并跳过原方法。
-            Finalizer：原方法或其它 patch 抛出的任何异常都吞掉并设 __result = false，避免崩溃；该 stat 仅不显示。
-            见 ADR-004、报错修复记录。
+            仅兜底本程序集 StatWorker 的 ShouldShowFor 异常，避免信息卡崩溃。
+            不再全局 Prefix「req.Pawn==null → false」——那会把武器/建筑/物品信息卡上的 Stat 整表抹掉（审查 3.1）。
+            见 ADR-004。
             </summary>
-        </member>
-        <member name="M:MilkCum.Milk.HarmonyPatches.StatWorker_ShouldShowFor_Patch.Finalizer(System.Exception,System.Boolean@)">
-            <summary>兜底：ShouldShowFor 内任意 NRE/异常都视为「不显示」并吞掉，避免信息卡崩溃。</summary>
         </member>
         <member name="T:MilkCum.Milk.Helpers.PoolModelConstants">
             <summary>水池模型常量：规格第七节、第一节、十四节已定。详见 记忆库/domain/代码常量与公式对应。</summary>
@@ -816,6 +826,11 @@
         <member name="M:MilkCum.Milk.Helpers.IdeoIntegration.NotifyConsensualNursing(Verse.Pawn)">
             <summary>允许名单内吸奶/哺乳完成：神圣戒律给祝福记忆。</summary>
         </member>
+        <member name="T:MilkCum.Milk.Helpers.LactatingHediffMigrator">
+            <summary>
+            中途安装 / 旧存档：Lactating 仍以 HediffWithComps 实例化时，换成 HediffWithComps_EqualMilkingLactating（审查 2.3）。
+            </summary>
+        </member>
         <member name="T:MilkCum.Milk.Helpers.MenstruationIntegration">
             <summary>RJW Menstruation 软读 curStage，微调流速（不改双池结构）。</summary>
         </member>
@@ -1009,23 +1024,6 @@
         <member name="M:MilkCum.RJW.RJWSexAndFertility.ApplyPostSexLetdownBoost(Verse.Pawn)">
             <summary>性行为后仅抬各乳侧喷乳反射 R（不改 L）；需 rjwSexBoostLetdown + enableLetdownReflex。</summary>
         </member>
-        <member name="T:MilkCum.PipeSystem.Alert_MilkingPipeDisconnected">
-            <summary>有挤奶台但未接到牛奶管网储存时提示（动物奶进管道；人奶仍落格）。</summary>
-        </member>
-        <member name="M:MilkCum.PipeSystem.ApplyPatches.Building_Milking_PlaceMilkThing_Patch.Prefix(MilkCum.Core.Building_Milking,Verse.Thing@)">
-            <summary>人奶（带 producer 且为人类）不进入管道/大桶，直接放置；动物奶才进入管道。</summary>
-        </member>
-        <member name="T:MilkCum.PipeSystem.ApplyPatches.ThingWithComps_DrawAt_Patch">
-            <summary>
-            Actually draw the damn attachments
-            </summary>
-        </member>
-        <member name="M:MilkCum.PipeSystem.Alert_NoStorage_Patch.ThingsList_Postfix(System.Collections.Generic.List{Verse.Thing}@)">
-            <summary>
-            Remove no storage alert for milking buildings
-            </summary>
-            <param name="__result"></param>
-        </member>
         <member name="T:Cumpilation.Bukkake.BukkakeUtility">
             <summary>
             Initializes and Manages both the "Per Body-Part" Splashes on Bukkake as well as their controllers. 
@@ -1207,6 +1205,9 @@
             </summary>
             <param name="inflated"></param>
             <returns>A Cumflation Hediff of the inflated pawn.</returns>
+        </member>
+        <member name="M:Cumpilation.Cumflation.CumflationUtility.TryGetCumflationHediff(Verse.Pawn)">
+            <summary>只读：不创建 Cumflation。WorkGiver 等热路径请用此方法（审查 1.2）。</summary>
         </member>
         <member name="M:Cumpilation.Cumflation.CumflationUtility.CanBeCumflated(Verse.Pawn)">
             <summary>
@@ -1431,6 +1432,9 @@
         <member name="M:Cumpilation.Gathering.FilthProducerRegistry.GetAndRemove(Verse.Map,Verse.IntVec3,Verse.ThingDef)">
             <summary>取出并移除该格该污物的产主记录；无记录则返回 null。</summary>
         </member>
+        <member name="M:Cumpilation.Gathering.GatheringUtility.HandleFluidGatherer(Verse.Building,rjw.SexProps,System.Int32)">
+            <summary>将流体均分到 N 个收集器（审查 1.7：旧公式 F/(N-1)+1 会复制流体）。</summary>
+        </member>
         <member name="M:Cumpilation.Gathering.GatheringUtility.GetNearbyFilth(Verse.Thing,System.Boolean,System.Int32)">
             <summary>
             Returns a list of all Filths that are within a given range, and within the same room of this Comps parent.
@@ -1584,11 +1588,17 @@
         <member name="F:HediffComp_EqualMilkingLactating.cachedWasPermanentLactation">
             <summary>上次判定时是否为永久泌乳，用于从非永久变为永久时 SetDirty 刷新阶段名。</summary>
         </member>
+        <member name="P:HediffComp_EqualMilkingLactating.Parent">
+            <summary>旧存档可能仍是 HediffWithComps，勿硬强转（审查 2.3）。</summary>
+        </member>
         <member name="P:HediffComp_EqualMilkingLactating.RemainingDays">
             <summary>剩余天数（游戏日）。动力学 dL/dt = -(a+k×L)，精确解 T = (1/k)×ln(1 + k×L/a)；a=1/(B_T×E)。k→0 或 a≤0 时退化为 L/D(L)。</summary>
         </member>
         <member name="P:HediffComp_EqualMilkingLactating.CurrentLactationAmount">
             <summary>当前泌乳量 L（规格：基础值 = 总容量，归一化 1）。</summary>
+        </member>
+        <member name="M:HediffComp_EqualMilkingLactating.RestoreLactationAmount(System.Single)">
+            <summary>旧存档迁移：直接恢复 L（审查 2.3）。</summary>
         </member>
         <member name="P:HediffComp_EqualMilkingLactating.IsPermanentLactation">
             <summary>是否为永久泌乳（基因或动物设置）：L 不衰减；括号阶段名与悬停「剩余时间」均据此显示「永久」。</summary>

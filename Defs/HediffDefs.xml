@@ -3,7 +3,7 @@
     <HediffDef>
         <defName>EM_Prolactin_Tolerance</defName>
         <hediffClass>HediffWithComps</hediffClass>
-        <label>催乳素耐受</label>
+        <label>prolactin tolerance</label>
         <description>Developing tolerance to Prolactin</description>
         <initialSeverity>0.01</initialSeverity>
         <maxSeverity>1.0</maxSeverity>
@@ -52,7 +52,7 @@
     <HediffDef>
         <defName>EM_Prolactin_High</defName>
         <hediffClass>HediffWithComps</hediffClass>
-        <label>催乳素兴奋</label>
+        <label>prolactin high</label>
         <description>Short-term euphoria from Prolactin; slight impairment to coordination and awareness.</description>
         <defaultLabelColor>(1,0.6,0.8)</defaultLabelColor>
         <maxSeverity>1.0</maxSeverity>
@@ -87,7 +87,7 @@
     <HediffDef>
         <defName>EM_Prolactin_Addiction</defName>
         <hediffClass>Hediff_Addiction</hediffClass>
-        <label>催乳素成瘾</label>
+        <label>prolactin addiction</label>
         <description>Addicted to Prolactin</description>
         <chemicalNeed>Chemical_EM_Prolactin_Chemical</chemicalNeed>
         <initialSeverity>0.5</initialSeverity>
@@ -134,8 +134,8 @@
     <HediffDef>
         <defName>EM_Mastitis</defName>
         <hediffClass>HediffWithComps</hediffClass>
-        <label>乳房不适</label>
-        <description>乳腺堵塞或轻度炎症，产奶不畅；长时间满池、环境不洁或胸部受伤可能诱发。挤奶或保持池位较低可缓解。</description>
+        <label>breast discomfort</label>
+        <description>Clogged ducts or mild inflammation; milk flow is reduced. Prolonged fullness, poor hygiene, or chest injury can trigger this. Milking or keeping pools lower helps.</description>
         <defaultLabelColor>(0.9,0.6,0.4)</defaultLabelColor>
         <initialSeverity>0.2</initialSeverity>
         <maxSeverity>1.0</maxSeverity>
@@ -148,11 +148,11 @@
         <stages>
             <li>
                 <minSeverity>0</minSeverity>
-                <label>轻微堵塞</label>
+                <label>mild clog</label>
             </li>
             <li>
                 <minSeverity>0.5</minSeverity>
-                <label>乳房不适</label>
+                <label>breast discomfort</label>
                 <capMods>
                     <li>
                         <capacity>Consciousness</capacity>
@@ -162,7 +162,7 @@
             </li>
             <li>
                 <minSeverity>0.8</minSeverity>
-                <label>乳腺炎</label>
+                <label>mastitis</label>
                 <capMods>
                     <li>
                         <capacity>Consciousness</capacity>
@@ -176,14 +176,14 @@
     <HediffDef>
         <defName>EM_BreastsEngorged</defName>
         <hediffClass>HediffWithComps</hediffClass>
-        <label>乳房胀满</label>
-        <description>乳房奶水过满，行动略有不便；挤奶或吸奶后可缓解。</description>
+        <label>engorged breasts</label>
+        <description>Breasts are overfull; movement is slightly hindered. Milking or suckling relieves this.</description>
         <defaultLabelColor>(0.95,0.85,0.6)</defaultLabelColor>
         <isBad>true</isBad>
         <stages>
             <li>
                 <minSeverity>0</minSeverity>
-                <label>胀满</label>
+                <label>engorged</label>
                 <capMods>
                     <li>
                         <capacity>Moving</capacity>
@@ -201,14 +201,14 @@
     <HediffDef>
         <defName>EM_DrugLactationBurden</defName>
         <hediffClass>HediffWithComps</hediffClass>
-        <label>药物泌乳负担</label>
-        <description>长期使用泌乳药物带来的轻微身体负担，行动与操作略受影响。</description>
+        <label>drug lactation burden</label>
+        <description>Mild physical burden from long-term lactation drugs; movement and manipulation slightly reduced.</description>
         <defaultLabelColor>(0.85,0.75,0.9)</defaultLabelColor>
         <isBad>true</isBad>
         <stages>
             <li>
                 <minSeverity>0</minSeverity>
-                <label>负担</label>
+                <label>burden</label>
                 <capMods>
                     <li>
                         <capacity>Moving</capacity>
@@ -226,14 +226,14 @@
     <HediffDef>
         <defName>EM_LactatingGain</defName>
         <hediffClass>MilkCum.Milk.Comps.Hediff_LactatingGain</hediffClass>
-        <label>泌乳增益</label>
-        <description>药物诱发泌乳时，设置开启后给予的意识、操纵、移动轻微加成。</description>
+        <label>lactation gain</label>
+        <description>When drug-induced lactation and the setting are enabled, slight bonuses to consciousness, manipulation, and moving.</description>
         <defaultLabelColor>(0.6,0.9,0.7)</defaultLabelColor>
         <isBad>false</isBad>
         <stages>
             <li>
                 <minSeverity>0</minSeverity>
-                <label>增益</label>
+                <label>boost</label>
             </li>
         </stages>
     </HediffDef>
@@ -241,8 +241,8 @@
     <HediffDef>
         <defName>EM_AbsorptionDelay</defName>
         <hediffClass>HediffWithComps</hediffClass>
-        <label>吸收延迟</label>
-        <description>泌乳药物尚未完全吸收，泌乳即将生效。</description>
+        <label>absorption delay</label>
+        <description>Lactation drug not fully absorbed yet; lactation will begin soon.</description>
         <defaultLabelColor>(0.7,0.85,1)</defaultLabelColor>
         <isBad>false</isBad>
         <comps>
@@ -251,7 +251,7 @@
         <stages>
             <li>
                 <minSeverity>0</minSeverity>
-                <label>吸收中</label>
+                <label>absorbing</label>
             </li>
         </stages>
     </HediffDef>
@@ -260,34 +260,34 @@
     <HediffDef>
         <defName>Lactating_Drug</defName>
         <hediffClass>HediffWithComps</hediffClass>
-        <label>药物泌乳</label>
+        <label>drug lactation</label>
         <description>Drug-induced lactation.</description>
         <defaultLabelColor>(1,0.41,0.81)</defaultLabelColor>
         <isBad>false</isBad>
         <stages>
-            <li><minSeverity>0</minSeverity><label>泌乳中</label></li>
+            <li><minSeverity>0</minSeverity><label>lactating</label></li>
         </stages>
     </HediffDef>
     <HediffDef>
         <defName>Lactating_Permanent</defName>
         <hediffClass>HediffWithComps</hediffClass>
-        <label>永久泌乳</label>
+        <label>permanent lactation</label>
         <description>Permanent lactation.</description>
         <defaultLabelColor>(1,0.41,0.81)</defaultLabelColor>
         <isBad>false</isBad>
         <stages>
-            <li><minSeverity>0</minSeverity><label>泌乳中</label></li>
+            <li><minSeverity>0</minSeverity><label>lactating</label></li>
         </stages>
     </HediffDef>
     <HediffDef>
         <defName>Heavy_Lactating_Permanent</defName>
         <hediffClass>HediffWithComps</hediffClass>
-        <label>重度永久泌乳</label>
+        <label>heavy permanent lactation</label>
         <description>Heavy permanent lactation.</description>
         <defaultLabelColor>(1,0.41,0.81)</defaultLabelColor>
         <isBad>false</isBad>
         <stages>
-            <li><minSeverity>0</minSeverity><label>泌乳中</label></li>
+            <li><minSeverity>0</minSeverity><label>lactating</label></li>
         </stages>
     </HediffDef>
 </Defs>

@@ -106,6 +106,13 @@ namespace Cumpilation.Cumflation
             return cumflationHediff;
         }
 
+        /// <summary>只读：不创建 Cumflation。WorkGiver 等热路径请用此方法（审查 1.2）。</summary>
+        public static Hediff TryGetCumflationHediff(Pawn inflated)
+        {
+            if (inflated?.health?.hediffSet == null || DefOfs.Cumpilation_Cumflation == null) return null;
+            return inflated.health.hediffSet.GetFirstHediffOfDef(DefOfs.Cumpilation_Cumflation);
+        }
+
 
         public static void GiveCumflationThoughts(Pawn inflated)
         {

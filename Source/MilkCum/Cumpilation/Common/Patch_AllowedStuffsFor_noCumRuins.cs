@@ -1,26 +1,45 @@
 using System.Collections.Generic;
-using System.Linq;
 using HarmonyLib;
 using RimWorld;
-using RimWorld.BaseGen;
 using Verse;
 
 namespace Cumpilation
 {
-
-
-    //Patch to Blacklist `Cumpilation_Samenstein` From being used to construct Ruins.
+    // Blacklist Cumpilation_Samenstein from ruins construction materials.
     [HarmonyPatch(typeof(GenStuff))]
     [HarmonyPatch(nameof(GenStuff.AllowedStuffsFor))]
     internal class Patch_AllowedStuffsFor_noCumRuins
     {
-        static IEnumerable<ThingDef> Postfix(IEnumerable<ThingDef> values) 
+        private static ThingDef _samensteinCached;
+        private static bool _samensteinResolved;
+
+        private static ThingDef Samenstein
         {
-            foreach (var value in values)
-                if (value != DefDatabase<ThingDef>.GetNamed("Cumpilation_Samenstein"))
+            get
+            {
+                if (!_samensteinResolved)
+                {
+                    _samensteinResolved = true;
+                    _samensteinCached = DefDatabase<ThingDef>.GetNamedSilentFail("Cumpilation_Samenstein");
+                }
+                return _samensteinCached;
+            }
+        }
+
+        static IEnumerable<ThingDef> Postfix(IEnumerable<ThingDef> values)
+        {
+            ThingDef ban = Samenstein;
+            if (ban == null)
+            {
+                foreach (var value in values)
                     yield return value;
+                yield break;
+            }
+            foreach (var value in values)
+            {
+                if (value != ban)
+                    yield return value;
+            }
         }
     }
-
-
 }

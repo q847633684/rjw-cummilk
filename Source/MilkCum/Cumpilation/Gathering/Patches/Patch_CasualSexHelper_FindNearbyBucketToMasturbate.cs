@@ -57,22 +57,20 @@ namespace Cumpilation.Gathering
                 ModLog.Debug($"Found a fluid-sink {fluidSink}@{fluidSink.Position} for {pawn} to masturbate his {genitalWithMostFluid} into.");
             }
 
-            IntVec3 cellCandidate = GenAdjFast.AdjacentCells8Way(fluidSink.Position)
+            // IntVec3 是 struct：FirstOrFallback 空序列得 (0,0,0)，InBounds 仍为 true → 错误指到地图角（审查 1.4）
+            IntVec3? cellCandidate = GenAdjFast.AdjacentCells8Way(fluidSink.Position)
                 .Where(cell => cell.Standable(fluidSink.Map))
                 .OrderBy(cell => cell.DistanceTo(pawn.Position))
-                .FirstOrFallback();
-            //1.6 IntVec3 Fix
-            //if (cellCandidate != null)
-            if (cellCandidate.InBounds(fluidSink.Map))
+                .Cast<IntVec3?>()
+                .FirstOrDefault();
+            if (cellCandidate.HasValue && cellCandidate.Value.InBounds(fluidSink.Map))
             {
-                __result = cellCandidate;
+                __result = cellCandidate.Value;
                 ModLog.Debug($"Found good Sink {fluidSink} for {pawn}s masturbation --- setting location to {__result}");
                 return false;
-            } else
-            {
-                ModLog.Debug($"Failed to find situable location near a sink at {fluidSink.Position} for {pawn}s masturbation");
-                return true;
             }
+            ModLog.Debug($"Failed to find situable location near a sink at {fluidSink.Position} for {pawn}s masturbation");
+            return true;
 
         }
 

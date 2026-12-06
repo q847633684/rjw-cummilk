@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <EM_Prolactin_Joy.stages.0.label>化学温暖</EM_Prolactin_Joy.stages.0.label>
+  <EM_Prolactin_Joy.stages.0.description>催乳素让我感到温暖和放松。</EM_Prolactin_Joy.stages.0.description>
+  <EM_Prolactin_HighThought.stages.0.label>催乳素兴奋</EM_Prolactin_HighThought.stages.0.label>
+  <EM_Prolactin_HighThought.stages.0.description>身体暖暖的，有点飘。</EM_Prolactin_HighThought.stages.0.description>
+  <EM_Prolactin_Withdrawal.stages.0.label>催乳素戒断</EM_Prolactin_Withdrawal.stages.0.label>
+  <EM_Prolactin_Withdrawal.stages.0.description>我真的需要再服一剂。没有它我的身体感觉不完整。</EM_Prolactin_Withdrawal.stages.0.description>
+  <EM_HadSexWhileLactating.stages.0.label>泌乳期性事</EM_HadSexWhileLactating.stages.0.label>
+  <EM_HadSexWhileLactating.stages.0.description>刚经历过性事，身体仍处于泌乳期。</EM_HadSexWhileLactating.stages.0.description>
+  <EM_ForcedMilking.stages.0.label>被强制挤奶</EM_ForcedMilking.stages.0.label>
+  <EM_ForcedMilking.stages.0.description>有人在我未允许的情况下挤了我的奶。</EM_ForcedMilking.stages.0.description>
+  <EM_PartnerAteMyProduct.stages.0.label>伴侣吃了我的产物</EM_PartnerAteMyProduct.stages.0.label>
+  <EM_PartnerAteMyProduct.stages.0.description>伴侣吃了我产的奶/精液制品，有点开心。</EM_PartnerAteMyProduct.stages.0.description>
+  <EM_AllowedMilking.stages.0.label>被允许的人挤奶</EM_AllowedMilking.stages.0.label>
+  <EM_AllowedMilking.stages.0.description>我允许的人帮我挤奶了，感到安心。</EM_AllowedMilking.stages.0.description>
+  <EM_AddictionSatisfied.stages.0.label>催乳素满足</EM_AddictionSatisfied.stages.0.label>
+  <EM_AddictionSatisfied.stages.0.description>身体得到了足够的催乳素，状态平稳。</EM_AddictionSatisfied.stages.0.description>
+  <EM_MilkPoolFull.stages.0.label>奶水过满</EM_MilkPoolFull.stages.0.label>
+  <EM_MilkPoolFull.stages.0.description>乳房涨得有点难受，该挤奶了。</EM_MilkPoolFull.stages.0.description>
+  <EM_LongTimeNotMilked.stages.0.label>很久没挤奶</EM_LongTimeNotMilked.stages.0.label>
+  <EM_LongTimeNotMilked.stages.0.description>已经很久没挤奶了，有点胀痛。</EM_LongTimeNotMilked.stages.0.description>
+  <EM_Mastitis_Thought.stages.0.label>乳房不适</EM_Mastitis_Thought.stages.0.label>
+  <EM_Mastitis_Thought.stages.0.description>乳房有些堵塞或不适，产奶不畅。</EM_Mastitis_Thought.stages.0.description>
+  <EM_MilkOverflow.stages.0.label>奶水溢出</EM_MilkOverflow.stages.0.label>
+  <EM_MilkOverflow.stages.0.description>乳房太满，奶水溢出来了。</EM_MilkOverflow.stages.0.description>
+  <EM_NursedBy.stages.0.label>被哺乳</EM_NursedBy.stages.0.label>
+  <EM_NursedBy.stages.0.description>刚被哺乳过，感到安心。</EM_NursedBy.stages.0.description>
+  <EM_NursedSomeone.stages.0.label>哺乳了他人</EM_NursedSomeone.stages.0.label>
+  <EM_NursedSomeone.stages.0.description>刚哺乳了对方，有种被需要的感觉。</EM_NursedSomeone.stages.0.description>
+  <EM_HighToleranceLowMilk.stages.0.label>耐受高产奶少</EM_HighToleranceLowMilk.stages.0.label>
+  <EM_HighToleranceLowMilk.stages.0.description>催乳素耐受高了，产奶却变少了，有点郁闷。</EM_HighToleranceLowMilk.stages.0.description>
+  <EM_PoorMilkIngested.stages.0.label>劣质乳汁</EM_PoorMilkIngested.stages.0.label>
+  <EM_PoorMilkIngested.stages.0.description>这奶味道不对，有点膈应。</EM_PoorMilkIngested.stages.0.description>
+  <EM_GoodMilkIngested.stages.0.label>优质乳汁</EM_GoodMilkIngested.stages.0.label>
+  <EM_GoodMilkIngested.stages.0.description>这奶口感很好，令人安心。</EM_GoodMilkIngested.stages.0.description>
+  <EM_FirstLactationDrug.stages.0.label>首次药物泌乳</EM_FirstLactationDrug.stages.0.label>
+  <EM_FirstLactationDrug.stages.0.description>第一次通过药物进入泌乳期。</EM_FirstLactationDrug.stages.0.description>
+  <EM_FirstLactationBirth.stages.0.label>首次分娩泌乳</EM_FirstLactationBirth.stages.0.label>
+  <EM_FirstLactationBirth.stages.0.description>分娩后第一次进入泌乳期。</EM_FirstLactationBirth.stages.0.description>
+  <EM_LongTermDrugLactation.stages.0.label>长期药物泌乳</EM_LongTermDrugLactation.stages.0.label>
+  <EM_LongTermDrugLactation.stages.0.description>已经依赖药物维持泌乳一段时间了。</EM_LongTermDrugLactation.stages.0.description>
+</LanguageData>

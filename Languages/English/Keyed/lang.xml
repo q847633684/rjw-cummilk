@@ -305,4 +305,9 @@
     <EM.EnableQuirksLactationBridgeDesc>Breast/lactation quirks slightly raise milking Sex XP when Quirks API is found.</EM.EnableQuirksLactationBridgeDesc>
     <EM.EnableHotSpringHygieneBonus>Hot spring hygiene bonus</EM.EnableHotSpringHygieneBonus>
     <EM.EnableHotSpringHygieneBonusDesc>Rooms with a hot-spring building halve room-based mastitis hygiene risk.</EM.EnableHotSpringHygieneBonusDesc>
+    <EM.MilkPoolFull>Milk pool full</EM.MilkPoolFull>
+    <EM.SettingsLoadError>Failed to load settings. Check the log for details.</EM.SettingsLoadError>
+    <MilkFullness>Milk fullness</MilkFullness>
+    <SomeonesRoom>{PAWN_labelShort}'s {1}</SomeonesRoom>
+    <Fluid_Multiplier_Zero>Fluid multiplier is zero</Fluid_Multiplier_Zero>
 </LanguageData>

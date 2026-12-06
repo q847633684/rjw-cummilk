@@ -40,11 +40,10 @@ namespace Cumpilation.Leaking
                 }
             });
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.OnCell);
-            float initialSeverity = CumflationUtility.GetOrCreateCumflationHediff(pawn).Severity;
-            deflateRate = (TargetA.Thing?.TryGetComp<Comp_DeflateBucket>()?.deflateRate ?? TargetA.Thing?.TryGetComp<Comp_DeflateClean>()?.deflateRate) ?? 1f;
-            //ModLog.Debug($"Deflate rate = {deflateRate}");
-            Toil deflate = ToilMaker.MakeToil("MakeNewToils");
             cumflationHediff = CumflationUtility.GetOrCreateCumflationHediff(pawn);
+            float initialSeverity = Mathf.Max(0.01f, cumflationHediff?.Severity ?? 0.01f);
+            deflateRate = (TargetA.Thing?.TryGetComp<Comp_DeflateBucket>()?.deflateRate ?? TargetA.Thing?.TryGetComp<Comp_DeflateClean>()?.deflateRate) ?? 1f;
+            Toil deflate = ToilMaker.MakeToil("MakeNewToils");
             seenBy = new List<Pawn>{pawn};
             deflate.initAction = delegate
             {
@@ -55,16 +54,17 @@ namespace Cumpilation.Leaking
                 if (ShouldEnd())
                 {
                     base.ReadyForNextToil();
+                    return;
                 }
                 if (ticksToDeflate < -100)
                 {
                     ResetTicksToDeflate();
                 }
                 pawn.GainComfortFromCellIfPossible(delta);
-                ticksToDeflate--;
-                if (ticksToDeflate <= 0)
+                ticksToDeflate -= delta;
+                if (ticksToDeflate <= 0 && cumflationHediff != null)
                 {
-                    cumflationHediff.Severity -= 0.01f;
+                    cumflationHediff.Severity = Mathf.Max(0f, cumflationHediff.Severity - 0.01f);
                     if (Settings.EnablePrivacy) CheckPrivacy();
                     DoDeflate();
                     ResetTicksToDeflate();
@@ -74,7 +74,7 @@ namespace Cumpilation.Leaking
             deflate.defaultCompleteMode = ToilCompleteMode.Never;
             deflate.PlaySustainerOrSound(() => SoundDefOf.Recipe_Surgery);
             deflate.WithEffect(EffecterDefOf.Vomit, TargetIndex.A, new Color(100f, 100f, 100f, 0.5f));
-            deflate.WithProgressBar(TargetIndex.A, () => 1f - cumflationHediff.Severity / initialSeverity);
+            deflate.WithProgressBar(TargetIndex.A, () => 1f - (cumflationHediff?.Severity ?? 0f) / initialSeverity);
             yield return deflate;
         }
 

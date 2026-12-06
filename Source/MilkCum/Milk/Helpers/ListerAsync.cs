@@ -56,7 +56,7 @@ public static class ListerAsync
         {
             temp.Add(p);
         }
-        foreach (Building building in Find.CurrentMap.listerBuildings.AllBuildingsColonistOfGroup(ThingRequestGroup.EntityHolder))
+        foreach (Building building in map.listerBuildings.AllBuildingsColonistOfGroup(ThingRequestGroup.EntityHolder))
         {
             if (building.TryGetComp<CompEntityHolder>() is CompEntityHolder comp && comp.HeldPawn is Pawn entity)
             {

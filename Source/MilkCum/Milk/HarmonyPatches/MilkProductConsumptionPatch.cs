@@ -49,13 +49,19 @@ public static class JobDriver_Ingest_MilkProductCheck
         var t = AccessTools.TypeByName("RimWorld.JobDriver_Ingest");
         if (t == null) t = AccessTools.TypeByName("Verse.AI.JobDriver_Ingest");
         if (t == null) return null;
-        return AccessTools.Method(t, "Notify_Start");
+        // 原版为 Notify_Starting（非 Notify_Start）；审查 1.5
+        return AccessTools.Method(t, "Notify_Starting")
+            ?? AccessTools.Method(t, "Notify_Start");
     }
 
     public static void ApplyOptionalPatches(HarmonyLib.Harmony harmony)
     {
         var target = GetTargetMethod();
-        if (target == null) return;
+        if (target == null)
+        {
+            Log.Warning("[MilkCum] JobDriver_Ingest Notify_Starting not found; milk product ingest re-check patch skipped.");
+            return;
+        }
         var postfix = AccessTools.Method(typeof(JobDriver_Ingest_MilkProductCheck), nameof(Postfix));
         harmony.Patch(target, postfix: new HarmonyLib.HarmonyMethod(postfix));
     }

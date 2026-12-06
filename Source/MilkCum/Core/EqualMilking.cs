@@ -21,6 +21,7 @@ public static class EqualMilking
         EventHelper.OnPostLoadLong += EqualMilkingMod.Settings.UpdateEqualMilkingSettings;
         EventHelper.OnPostNewGame += EqualMilkingMod.Settings.UpdateEqualMilkingSettings;
         EventHelper.OnPostLoadGame += EqualMilkingMod.Settings.UpdateEqualMilkingSettings;
+        EventHelper.OnPostLoadGame += LactatingHediffMigrator.MigrateAll;
         EventHelper.OnSettingsChanged += GeneHelper.ReloadImpliedGenes;
         EventHelper.OnPostLoadLong += Init;
         // Patch vanilla：逐类 Patch，由 PatchClassProcessor 处理所有带 [HarmonyPatch] 的类
@@ -38,10 +39,10 @@ public static class EqualMilking
         foreach (Type type in types)
         {
             if (type == null) continue;
-            // PipeSystem / RJW 有各自的 ApplyPatches，避免主入口再挂一遍造成双挂
+            // RJW / 可选联动有各自的 ApplyPatches；VmeBridge 自挂
             string ns = type.Namespace ?? "";
-            if (ns == "MilkCum.PipeSystem" || ns.StartsWith("MilkCum.PipeSystem.")
-                || ns == "MilkCum.RJW" || ns.StartsWith("MilkCum.RJW."))
+            if (ns == "MilkCum.RJW" || ns.StartsWith("MilkCum.RJW.")
+                || ns == "MilkCum.Integrations" || ns.StartsWith("MilkCum.Integrations."))
                 continue;
             bool hasHarmonyPatch;
             try

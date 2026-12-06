@@ -166,7 +166,8 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     private bool cachedWasPermanentLactation;
 
     public CompEquallyMilkable CompEquallyMilkable => this.Pawn.CompEquallyMilkable();
-    public HediffWithComps_EqualMilkingLactating Parent => (HediffWithComps_EqualMilkingLactating)this.parent;
+    /// <summary>旧存档可能仍是 HediffWithComps，勿硬强转（审查 2.3）。</summary>
+    public HediffWithComps_EqualMilkingLactating Parent => this.parent as HediffWithComps_EqualMilkingLactating;
 
     /// <summary>剩余天数（游戏日）。动力学 dL/dt = -(a+k×L)，精确解 T = (1/k)×ln(1 + k×L/a)；a=1/(B_T×E)。k→0 或 a≤0 时退化为 L/D(L)。</summary>
     public float RemainingDays
@@ -193,6 +194,12 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     }
     /// <summary>当前泌乳量 L（规格：基础值 = 总容量，归一化 1）。</summary>
     public float CurrentLactationAmount => currentLactationAmount;
+
+    /// <summary>旧存档迁移：直接恢复 L（审查 2.3）。</summary>
+    public void RestoreLactationAmount(float L)
+    {
+        if (L > 0f) currentLactationAmount = L;
+    }
 
     /// <summary>是否为永久泌乳（基因或动物设置）：L 不衰减；括号阶段名与悬停「剩余时间」均据此显示「永久」。</summary>
     public bool IsPermanentLactation =>
@@ -226,10 +233,11 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         Scribe_Values.Look(ref effectiveToleranceE, "EM.EffectiveToleranceE", 0f);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
-            if (currentLactationAmount <= 0f && Parent.Severity > 0f)
+            float sev = Parent?.Severity ?? parent?.Severity ?? 0f;
+            if (currentLactationAmount <= 0f && sev > 0f)
             {
                 float eff = GetEffectiveDrugFactor();
-                currentLactationAmount = Parent.Severity * GetBaseValueNormalized(Pawn) * eff;
+                currentLactationAmount = sev * GetBaseValueNormalized(Pawn) * eff;
             }
             currentInflammation = Mathf.Max(0f, currentInflammation);
             effectiveToleranceE = Mathf.Clamp01(effectiveToleranceE);
@@ -486,7 +494,7 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
                 if (!cachedWasPermanentLactation)
                 {
                     cachedWasPermanentLactation = true;
-                    Parent.SetDirty();
+                    Parent?.SetDirty();
                 }
                 // 不衰减 L，池满时流速=0 但 L 保持，池空后流速自然恢复
             }
@@ -783,7 +791,8 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         {
             float maxF = Mathf.Max(0.01f, CompEquallyMilkable?.maxFullness ?? 1f);
             float fullness = CompEquallyMilkable != null ? CompEquallyMilkable.Fullness : Charge;
-            string head = IsPermanentLactation ? "，" : ("EM.PoolDaysPrefix".Translate() + RemainingDays.ToString("F1") + "，");
+            string sep = ", ";
+            string head = IsPermanentLactation ? sep : ("EM.PoolDaysPrefix".Translate() + RemainingDays.ToString("F1") + sep);
             return base.CompLabelInBracketsExtra + head + Lang.MilkFullness + ": " + (fullness / maxF).ToStringPercent();
         }
     }
@@ -813,7 +822,7 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     public void SetMilkFullness(float fullness)
     {
         CompEquallyMilkable?.SetFullness(fullness);
-        if (fullness < Charge) { this.Parent.OnGathered(Charge - fullness); }
+        if (fullness < Charge) Parent?.OnGathered(Charge - fullness);
         this.Charge = fullness;
     }
     /// <summary>吸奶/消费后：仅将 Charge 同步为当前池总满度，并触发 OnGathered（不按比例缩放池，因已由 DrainForConsume 按对按侧扣过）。</summary>
@@ -822,7 +831,7 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         float oldCharge = Charge;
         Charge = CompEquallyMilkable != null ? CompEquallyMilkable.Fullness : 0f;
         if (CompEquallyMilkable != null && oldCharge > Charge)
-            Parent.OnGathered(oldCharge - Charge);
+            Parent?.OnGathered(oldCharge - Charge);
     }
     new public HediffCompProperties_EqualMilkingLactating Props
     {
