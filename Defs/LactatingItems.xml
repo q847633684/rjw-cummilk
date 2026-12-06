@@ -217,7 +217,8 @@
             <soundWorking>Recipe_Drug</soundWorking>
         </recipeMaker>
         <costList>
-            <HerbalMedicine>1</HerbalMedicine>
+            <!-- 原版 defName 是 MedicineHerbal；错误写成 HerbalMedicine 会在 RecipeDefGenerator 里 NRE 并触发重置模组列表 -->
+            <MedicineHerbal>1</MedicineHerbal>
             <Milk>2</Milk>
         </costList>
     </ThingDef>

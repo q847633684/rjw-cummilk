@@ -15,28 +15,63 @@ using Verse.AI;
 
 namespace MilkCum.Milk.HarmonyPatches;
 
-[HarmonyPatch(typeof(CompMilkable))]
+/// <summary>
+/// 禁用原版 CompMilkable.Active，并将 Gathered 重定向到 CompEquallyMilkable。
+/// 不走 PatchAll 属性解析（1.7 上 Active 可能在基类，属性目标易成 null）；由 ApplyPatches 手动挂接。
+/// </summary>
 public static class CompMilkable_Patch
 {
-    //防止使用 Vanilla Milkable Comp，因为它已被 CompEquallyMilkable 取代
-    //也禁用文本显示
-    [HarmonyPrefix]
-    [HarmonyPatch("Active", MethodType.Getter)]
-    [HarmonyPriority(Priority.First)]
-    public static bool Get_Active_Prefix(ref bool __result)
+    public static void ApplyPatches(Harmony harmony)
     {
-        __result = false;
-        return false;
+        if (harmony == null) return;
+        try
+        {
+            // Active 多在 CompHasGatherableBodyResource；优先子类再基类
+            var active = AccessTools.PropertyGetter(typeof(CompMilkable), "Active")
+                ?? AccessTools.PropertyGetter(typeof(CompHasGatherableBodyResource), "Active");
+            if (active != null)
+            {
+                harmony.Patch(active,
+                    prefix: new HarmonyMethod(typeof(CompMilkable_Patch), nameof(Get_Active_Prefix)) { priority = Priority.First });
+            }
+            else
+                Log.Warning("[MilkCum] CompMilkable.Active getter not found; skip Active patch.");
+
+            // 1.7：Gathered 声明在 CompHasGatherableBodyResource；对 CompMilkable 取到的是继承槽，Harmony 拒绝 patch
+            var gathered = AccessTools.Method(typeof(CompHasGatherableBodyResource), nameof(CompHasGatherableBodyResource.Gathered), new[] { typeof(Pawn) })
+                ?? AccessTools.Method(typeof(CompHasGatherableBodyResource), "Gathered")
+                ?? AccessTools.Method(typeof(CompMilkable), "Gathered");
+            if (gathered != null)
+            {
+                harmony.Patch(gathered,
+                    prefix: new HarmonyMethod(typeof(CompMilkable_Patch), nameof(Gathered_Prefix)) { priority = Priority.First });
+            }
+            else
+                Log.Warning("[MilkCum] CompHasGatherableBodyResource.Gathered not found; skip Gathered redirect.");
+        }
+        catch (Exception ex)
+        {
+            Log.Error($"[MilkCum] CompMilkable_Patch.ApplyPatches failed: {ex.Message}");
+        }
+    }
+
+    public static bool Get_Active_Prefix(CompHasGatherableBodyResource __instance, ref bool __result)
+    {
+        // 仅压掉原版 CompMilkable；本模 CompEquallyMilkable 走自己的 Active
+        if (__instance is CompEquallyMilkable)
+            return true;
+        if (__instance is CompMilkable)
+        {
+            __result = false;
+            return false;
+        }
+        return true;
     }
 
     /// <summary>
     /// CompEquallyMilkable.Gathered 为 new 隐藏：月经 UI LactateSelf 等经 CompMilkable 引用调用时会打到基类。
-    /// 重定向到双池 Gathered，使对方自行挤奶走本 mod 产奶。
     /// </summary>
-    [HarmonyPrefix]
-    [HarmonyPatch(nameof(CompMilkable.Gathered))]
-    [HarmonyPriority(Priority.First)]
-    public static bool Gathered_Prefix(CompMilkable __instance, Pawn doer)
+    public static bool Gathered_Prefix(CompHasGatherableBodyResource __instance, Pawn doer)
     {
         if (__instance is CompEquallyMilkable eq)
         {
@@ -189,8 +224,8 @@ public static class Need_Food_LactatingNutrition_Patch
         var milkable = pawn.CompEquallyMilkable();
         if (milkable == null) return;
         float factor = FoodEnergyHelper.LactationExtraNutritionBasisFactor();
-        // 产奶额外扣饱食度（池未满时）；与悬停 GetAppliedLactationExtraNutritionPerDay 同口径
-        if (milkable.Fullness < milkable.maxFullness)
+        // 产奶额外扣饱食度；与悬停 GetAppliedLactationExtraNutritionPerDay / IsPoolFullForNutrition 同口径
+        if (!milkable.IsPoolFullForNutrition())
         {
             float flowPerDay = comp.ExtraNutritionPerDay();
             if (flowPerDay > 0f)

@@ -190,6 +190,8 @@
     <EM.MilkFlowConditions>状态</EM.MilkFlowConditions>
     <EM.MilkFlowGenes>基因</EM.MilkFlowGenes>
     <EM.MilkFlowSetting>设置</EM.MilkFlowSetting>
+    <EM.MilkFlowMenstruation>周期</EM.MilkFlowMenstruation>
+    <EM.MilkFlowGonadz>雌激素</EM.MilkFlowGonadz>
     <EM.MilkFlowRjw>左右乳</EM.MilkFlowRjw>
     <EM.MilkFlowPressure>压力</EM.MilkFlowPressure>
     <EM.MilkFlowLetdown>喷乳反射</EM.MilkFlowLetdown>

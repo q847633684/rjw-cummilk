@@ -615,48 +615,56 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             float flowWithAllFactors = 0f;
             float sumWeightedLetdown = 0f;
             float sumWeightedPressure = 0f;
+            // Conditions 加权：权重不含 conditions 本身，否则 sum(w·C)/sum(w·C) 恒≈1
+            float sumWeightForConditions = 0f;
             float sumWeightedConditions = 0f;
+            float adaptMult = milkComp.GetAdaptationCapacityMultiplier();
             foreach (var e in entries)
             {
                 float conditionsE = Pawn.GetConditionsForSide(e.Key);
-                float stretch = e.Capacity * PoolModelConstants.StretchCapFactor;
+                float stretch = e.Capacity * adaptMult * PoolModelConstants.StretchCapFactor;
                 float fullE = milkComp.GetFullnessForKey(e.Key);
                 float pressureE = EqualMilkingSettings.enablePressureFactor
                     ? EqualMilkingSettings.GetPressureFactor(fullE / Mathf.Max(0.001f, stretch))
                     : (fullE >= stretch ? 0f : 1f);
                 float letdownE = EqualMilkingSettings.enableLetdownReflex ? GetLetdownReflexFlowMultiplier(e.Key) : 1f;
-                float contrib = conditionsE * e.FlowMultiplier * pressureE * letdownE;
+                float weightSansConditions = e.FlowMultiplier * pressureE * letdownE;
+                float contrib = conditionsE * weightSansConditions;
                 flowWithAllFactors += contrib;
                 sumWeightedLetdown += e.FlowMultiplier * letdownE;
                 sumWeightedPressure += e.FlowMultiplier * pressureE * letdownE;
-                sumWeightedConditions += e.FlowMultiplier * conditionsE * pressureE * letdownE;
+                sumWeightForConditions += weightSansConditions;
+                sumWeightedConditions += weightSansConditions * conditionsE;
             }
-            r.Pressure = sumWeightedLetdown >= 1E-5f ? sumWeightedPressure / sumWeightedLetdown : (EqualMilkingSettings.enablePressureFactor ? EqualMilkingSettings.GetPressureFactor(fullness / maxF) : (fullness >= maxF ? 0f : 1f));
+            float stretchTotal = milkComp.GetStretchTotalCapacity();
+            r.Pressure = sumWeightedLetdown >= 1E-5f ? sumWeightedPressure / sumWeightedLetdown : (EqualMilkingSettings.enablePressureFactor ? EqualMilkingSettings.GetPressureFactor(fullness / Mathf.Max(0.001f, stretchTotal)) : (fullness >= stretchTotal ? 0f : 1f));
             r.Letdown = r.RjwSum >= 1E-5f ? sumWeightedLetdown / r.RjwSum : (EqualMilkingSettings.enableLetdownReflex ? GetLetdownReflexFlowMultiplier() : 1f);
-            r.Conditions = flowWithAllFactors >= 1E-5f ? sumWeightedConditions / flowWithAllFactors : r.Conditions;
+            r.Conditions = sumWeightForConditions >= 1E-5f ? sumWeightedConditions / sumWeightForConditions : r.Conditions;
             if (flowWithAllFactors >= 1E-5f)
                 flow = baseWithoutConditions * flowWithAllFactors;
             else
             {
                 float basePerDayFallback = r.Drive * r.Hunger * r.Conditions * r.Genes * r.Setting * r.Menstruation * r.Gonadz;
                 flow = basePerDayFallback * r.RjwSum;
-                if (!EqualMilkingSettings.enablePressureFactor && fullness >= maxF) flow = 0f;
+                // 回退支与实装一致：关压力时按撑大硬顶停，不用 maxFullness
+                if (!EqualMilkingSettings.enablePressureFactor && fullness >= stretchTotal) flow = 0f;
                 else if (EqualMilkingSettings.enablePressureFactor) flow *= r.Pressure;
                 if (EqualMilkingSettings.enableLetdownReflex) flow *= r.Letdown;
             }
         }
         else
         {
+            float stretchTotal = milkComp != null ? milkComp.GetStretchTotalCapacity() : maxF;
             float basePerDay = r.Drive * r.Hunger * r.Conditions * r.Genes * r.Setting * r.Menstruation * r.Gonadz;
             if (EqualMilkingSettings.enablePressureFactor)
             {
-                r.Pressure = EqualMilkingSettings.GetPressureFactor(fullness / maxF);
+                r.Pressure = EqualMilkingSettings.GetPressureFactor(fullness / Mathf.Max(0.001f, stretchTotal));
                 flow = basePerDay * r.RjwSum * r.Pressure;
             }
             else
             {
-                r.Pressure = fullness >= maxF ? 0f : 1f;
-                flow = fullness >= maxF ? 0f : basePerDay * r.RjwSum;
+                r.Pressure = fullness >= stretchTotal ? 0f : 1f;
+                flow = fullness >= stretchTotal ? 0f : basePerDay * r.RjwSum;
             }
             r.Letdown = EqualMilkingSettings.enableLetdownReflex ? GetLetdownReflexFlowMultiplier() : 1f;
             if (EqualMilkingSettings.enableLetdownReflex) flow *= r.Letdown;
@@ -693,13 +701,15 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         parts.Add("EM.MilkFlowFactorItem".Translate("EM.MilkFlowConditions".Translate(), FormatFlowFactor(conditions)));
         parts.Add("EM.MilkFlowFactorItem".Translate("EM.MilkFlowGenes".Translate(), FormatFlowFactor(b.Genes)));
         parts.Add("EM.MilkFlowFactorItem".Translate("EM.MilkFlowSetting".Translate(), FormatFlowFactor(b.Setting)));
+        parts.Add("EM.MilkFlowFactorItem".Translate("EM.MilkFlowMenstruation".Translate(), FormatFlowFactor(b.Menstruation)));
+        parts.Add("EM.MilkFlowFactorItem".Translate("EM.MilkFlowGonadz".Translate(), FormatFlowFactor(b.Gonadz)));
         parts.Add("EM.MilkFlowFactorItem".Translate(leftSide ? "EM.PoolLeftBreast".Translate() : "EM.PoolRightBreast".Translate(), FormatFlowFactor(sideMult)));
         parts.Add("EM.MilkFlowFactorItem".Translate("EM.MilkFlowPressure".Translate(), FormatFlowFactor(pressure)));
         parts.Add("EM.MilkFlowFactorItem".Translate("EM.MilkFlowLetdown".Translate(), FormatFlowFactor(letdown)));
         return string.Join(" ", parts);
     }
 
-    /// <summary>健康页乳房悬停 DevMode：返回「生产机制」顺序的因子行（乳房体积、基因、设置、状态、驱动、饥饿、压力、喷乳反射）。</summary>
+    /// <summary>健康页乳房悬停 DevMode：返回「生产机制」顺序的因子行（乳房体积、基因、设置、月经、Gonadz、状态、驱动、饥饿、压力、喷乳反射）。</summary>
     public static System.Collections.Generic.List<string> BuildBreastEfficiencyFactorLinesForDevMode(FlowBreakdown b, float sideMult, bool leftSide, float? letdownForSide = null, float? pressureForSide = null, float? conditionsForSide = null)
     {
         float letdown = letdownForSide ?? b.Letdown;
@@ -709,6 +719,8 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         list.Add("EM.MilkFlowFactorLine".Translate("EM.MilkFlowBreastVolume".Translate(), FormatFlowFactor(sideMult)));
         list.Add("EM.MilkFlowFactorLine".Translate("EM.MilkFlowGenes".Translate(), FormatFlowFactor(b.Genes)));
         list.Add("EM.MilkFlowFactorLine".Translate("EM.MilkFlowSetting".Translate(), FormatFlowFactor(b.Setting)));
+        list.Add("EM.MilkFlowFactorLine".Translate("EM.MilkFlowMenstruation".Translate(), FormatFlowFactor(b.Menstruation)));
+        list.Add("EM.MilkFlowFactorLine".Translate("EM.MilkFlowGonadz".Translate(), FormatFlowFactor(b.Gonadz)));
         list.Add("EM.MilkFlowFactorLine".Translate("EM.MilkFlowConditions".Translate(), FormatFlowFactor(conditions)));
         list.Add("EM.MilkFlowFactorLine".Translate("EM.MilkFlowDrive".Translate(), FormatFlowFactor(b.Drive)));
         list.Add("EM.MilkFlowFactorLine".Translate("EM.MilkFlowHunger".Translate(), FormatFlowFactor(b.Hunger)));
@@ -728,7 +740,9 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             var lines = new List<string>();
             float maxF = Mathf.Max(0.01f, CompEquallyMilkable?.maxFullness ?? 1f);
             float totalMilk = CompEquallyMilkable != null ? CompEquallyMilkable.Fullness : Charge;
-            bool isFull = totalMilk >= maxF;
+            // 舒适满（maxFullness）用于状态文案；流速停显用撑大硬顶口径（IsPoolFullForNutrition）
+            bool atComfortFull = totalMilk >= maxF;
+            bool flowStopped = CompEquallyMilkable?.IsPoolFullForNutrition() ?? atComfortFull;
             float reabsorbed = CompEquallyMilkable != null ? CompEquallyMilkable.GetReabsorbedNutritionPerDay() : 0f;
             bool isShrinking = reabsorbed > 0f;
             float growthSpeed = PawnUtility.BodyResourceGrowthSpeed(Pawn);
@@ -736,7 +750,7 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             // 精简悬停：状态一行 + 储量/流速/产物/耗粮/周期各一行（详情左右侧在乳房 hediff / DevMode）
             if (growthSpeed == 0f)
                 lines.Add("LactatingStoppedBecauseHungry".Translate().Colorize(ColorLibrary.RedReadable));
-            else if (isFull)
+            else if (atComfortFull)
                 lines.Add(isShrinking ? "EM.LactatingStateFullShrinking".Translate() : "EM.LactatingStateFull".Translate());
             else
                 lines.Add("EM.LactatingStateProducing".Translate());
@@ -744,12 +758,13 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             if (CompEquallyMilkable != null)
             {
                 float baseTotal = Mathf.Max(0.01f, Pawn.GetLeftBreastCapacityFactor() + Pawn.GetRightBreastCapacityFactor());
+                float hardCap = CompEquallyMilkable.GetStretchTotalCapacity();
                 string pct = baseTotal >= 0.001f ? (totalMilk / baseTotal).ToStringPercent() : "0%";
                 string milkStr = totalMilk.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);
                 string baseStr = baseTotal.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);
-                string stretchStr = maxF.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);
-                // 储量：奶量/基础容量（%）· 扩展上限（仅当扩展>基础时写出）
-                if (maxF > baseTotal + 0.01f)
+                string stretchStr = hardCap.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);
+                // 储量：奶量/基础容量（%）· 撑大硬顶（适应后 ×1.2；仅当硬顶>基础时写出）
+                if (hardCap > baseTotal + 0.01f)
                     lines.Add("EM.TipStorageStretch".Translate(milkStr, baseStr, pct, stretchStr));
                 else
                     lines.Add("EM.TipStorage".Translate(milkStr, baseStr, pct));
@@ -757,7 +772,7 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
 
             if (growthSpeed > 0f)
             {
-                if (isFull)
+                if (flowStopped)
                 {
                     if (isShrinking)
                         lines.Add("EM.TipFlowFullReabsorb".Translate(reabsorbed.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
@@ -799,7 +814,7 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
                 else if (fillOnce > 1E-5f)
                     lines.Add("EM.TipHungerFillOnly".Translate(fillStr));
             }
-            else if (growthSpeed > 0f && !isFull && Pawn.needs?.energy != null)
+            else if (growthSpeed > 0f && !flowStopped && Pawn.needs?.energy != null)
             {
                 lines.Add("CurrentMechEnergyFallPerDay".Translate() + ": "
                     + ExtraEnergyPerDay().ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));

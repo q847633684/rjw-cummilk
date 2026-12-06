@@ -190,6 +190,8 @@
     <EM.MilkFlowConditions>Conditions</EM.MilkFlowConditions>
     <EM.MilkFlowGenes>Genes</EM.MilkFlowGenes>
     <EM.MilkFlowSetting>Setting</EM.MilkFlowSetting>
+    <EM.MilkFlowMenstruation>Cycle</EM.MilkFlowMenstruation>
+    <EM.MilkFlowGonadz>Estrogen</EM.MilkFlowGonadz>
     <EM.MilkFlowRjw>L+R</EM.MilkFlowRjw>
     <EM.MilkFlowPressure>Pressure</EM.MilkFlowPressure>
     <EM.MilkFlowLetdown>Letdown</EM.MilkFlowLetdown>

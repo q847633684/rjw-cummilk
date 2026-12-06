@@ -1,6 +1,7 @@
-using RimWorld;
-using Verse;
 using MilkCum.Milk.Helpers;
+using RimWorld;
+using UnityEngine;
+using Verse;
 
 namespace MilkCum.Milk.Thoughts;
 
@@ -12,7 +13,8 @@ public class ThoughtWorker_MilkPoolFull : ThoughtWorker
         if (p?.RaceProps?.Humanlike != true) return ThoughtState.Inactive;
         var comp = p.CompEquallyMilkable();
         if (comp == null || !p.IsLactating()) return ThoughtState.Inactive;
-        if (comp.Fullness < 0.95f) return ThoughtState.Inactive;
+        float threshold = 0.95f * Mathf.Max(0.01f, comp.maxFullness);
+        if (comp.Fullness < threshold) return ThoughtState.Inactive;
         return ThoughtState.ActiveAtStage(0);
     }
 }

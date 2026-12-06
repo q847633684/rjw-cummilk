@@ -144,7 +144,7 @@ internal class EqualMilkingSettings : ModSettings
 	// 种族覆盖：白名单（defName 在此列表中视为可产奶）、黑名单（defName 在此列表中视为不可产奶）
 	public static List<string> raceCanAlwaysLactate = new();
 	public static List<string> raceCannotLactate = new();
-	// 人形种族默认流速倍率（2 = 单次剂量约 1 日灌满；与 RJW/种族 mod 平衡时也可调）
+	// 全局流速倍率（字段名历史遗留含 Humanlike，实际对人形与动物均生效；2 = 单次剂量约 1 日灌满）
 	public static float defaultFlowMultiplierForHumanlike = 2f;
 	// 四层模型（阶段1）：压力软抑制。启用时流速乘 PressureFactor(P)；带下限 Logistic，默认 Pc=0.85、k=6、f_min=0.02，抑制约在膨胀阶段（P≈0.83～1）开始。
 	public static bool enablePressureFactor = false;

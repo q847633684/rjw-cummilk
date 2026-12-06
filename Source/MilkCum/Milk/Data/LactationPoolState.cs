@@ -81,9 +81,9 @@ public class LactationPoolState
         float newLeft = LeftFullness + addLeft;
         float newRight = RightFullness + addRight;
 
-        // 阶段二：仅当两侧都达到基础容量时，才允许撑大。用入口时的 LeftFullness/RightFullness 判断，避免 newLeft/newRight 浮点偏差导致不触发 stretch。
+        // 阶段二：本 tick 填完基础后两侧均达基础容量才允许撑大（用 new*，避免同 tick 跨基础时误溢）
         const float eps = 1E-5f;
-        bool bothAtBase = LeftFullness >= leftBaseCap - eps && RightFullness >= rightBaseCap - eps;
+        bool bothAtBase = newLeft >= leftBaseCap - eps && newRight >= rightBaseCap - eps;
         if (remainderAfterBase > 1E-6f && bothAtBase)
         {
             float stretchRoomLeft = Mathf.Max(0f, stretchCapLeft - newLeft);

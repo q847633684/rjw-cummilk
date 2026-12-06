@@ -18,7 +18,7 @@
 		<label>Culture club</label>
 		<description>Produce human milk yogurt 25 times.</description>
 		<tracker Class="AchievementsExpanded.ItemCraftTracker">
-			<thingDef>EM_HumanMilkYogurt</thingDef>
+			<def>EM_HumanMilkYogurt</def>
 			<count>25</count>
 		</tracker>
 		<texPath>Things/Item/Ingestible/HumanMilk</texPath>
@@ -30,7 +30,7 @@
 		<label>Dairy colony</label>
 		<description>Have a colonist with the Lactating hediff.</description>
 		<tracker Class="AchievementsExpanded.HediffTracker">
-			<hediffDef>Lactating</hediffDef>
+			<def>Lactating</def>
 			<count>1</count>
 		</tracker>
 		<texPath>Things/Item/Ingestible/HumanMilk</texPath>

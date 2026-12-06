@@ -44,6 +44,9 @@ public static class EqualMilking
             if (ns == "MilkCum.RJW" || ns.StartsWith("MilkCum.RJW.")
                 || ns == "MilkCum.Integrations" || ns.StartsWith("MilkCum.Integrations."))
                 continue;
+            // CompMilkable_Patch 改为手动 Apply（避免 Active 继承导致 PatchAll 目标 null）
+            if (type == typeof(CompMilkable_Patch))
+                continue;
             bool hasHarmonyPatch;
             try
             {
@@ -67,10 +70,18 @@ public static class EqualMilking
                 Log.Error($"[MilkCum] Patch failed for {type.FullName}: {ex.Message}");
             }
         }
+        CompMilkable_Patch.ApplyPatches(EqualMilkingMod.Harmony);
         WorkGiver_Ingest_MilkProductFilter.ApplyOptionalPatches(EqualMilkingMod.Harmony);
         JobDriver_Ingest_MilkProductCheck.ApplyOptionalPatches(EqualMilkingMod.Harmony);
         ProlactinAddictionPatch.ApplyIfPossible(EqualMilkingMod.Harmony);
-        CumpilationIntegration.ApplyPatches(EqualMilkingMod.Harmony);
+        try
+        {
+            CumpilationIntegration.ApplyPatches(EqualMilkingMod.Harmony);
+        }
+        catch (Exception ex)
+        {
+            Log.Error($"[MilkCum] CumpilationIntegration.ApplyPatches failed (mod continues): {ex.Message}");
+        }
         MenstruationFluidsIntegration.ApplyPatches(EqualMilkingMod.Harmony);
         PackageIdAliasPatch.WarnIfRealCumpilationPresent();
     }

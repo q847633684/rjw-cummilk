@@ -54,7 +54,8 @@ public static class CumpilationIntegration
 		}
 	}
 
-	static void Gathering_HandleFluidGatherer_Prefix(object gatherer, object props, int numberOfOtherBuildings)
+	// 参数名须与目标方法一致（现为 numberOfBuildings；旧 Cumpilation 曾用 numberOfOtherBuildings）
+	static void Gathering_HandleFluidGatherer_Prefix(object gatherer, object props, int numberOfBuildings)
 	{
 		var building = gatherer as Building;
 		var link = building?.TryGetComp<CompCumBucketLink>();

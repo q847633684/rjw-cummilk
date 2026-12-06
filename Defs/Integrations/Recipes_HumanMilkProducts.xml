@@ -150,7 +150,8 @@
 		<label>human milk mash</label>
 		<description>A milky mash ready for further brewing. Made from human milk.</description>
 		<graphicData>
-			<texPath>Things/Item/Ingestible/HumanMilk</texPath>
+			<!-- Graphic_Single 不能用 HumanMilk 目录名（与 StackCount 的 HumanMilk/ 及 _a/_b/_c 冲突） -->
+			<texPath>Things/Item/Ingestible/HumanMilk_a</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 			<color>(0.85, 0.75, 0.95, 1)</color>
 		</graphicData>

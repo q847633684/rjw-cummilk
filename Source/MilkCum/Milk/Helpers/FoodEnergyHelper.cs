@@ -26,7 +26,8 @@ public static class FoodEnergyHelper
 		var milkable = pawn.CompEquallyMilkable();
 		var comp = pawn.LactatingHediffComp();
 		if (milkable == null || comp == null) return 0f;
-		poolFull = milkable.Fullness >= milkable.maxFullness - 1E-4f;
+		// 与进水硬顶对齐：撑大满且关压力才停扣；开压力硬顶后仍有微量产奶则继续扣
+		poolFull = milkable.IsPoolFullForNutrition();
 		rawInstant = comp.ExtraNutritionPerDay();
 		if (poolFull) return 0f;
 		return rawInstant * LactationExtraNutritionBasisFactor();

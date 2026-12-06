@@ -319,7 +319,7 @@ public static class ExtensionHelper
             {
                 // 文档：关尺寸 → 对称双池 0.5+0.5（每对）；多对则每对各 0.5
                 float total = 0.5f * list.Count(h => h?.def != null);
-                if (total < 0.01f) return;
+                if (total <= 0f) return;
                 float geneCap = pawn.GetBreastCapacityMultiplierFromGenes();
                 leftFactor = total * geneCap;
                 rightFactor = total * geneCap;
@@ -334,7 +334,8 @@ public static class ExtensionHelper
                 float sev = GetLactatingBreastSeverityVirtual(pawn, h);
                 totalCap += Mathf.Clamp(sev * coeff, 0f, 10f);
             }
-            if (totalCap >= 0.01f)
+            // 与 GetBreastPoolEntries 一致：有容量即计入，无 0.01 早退门槛
+            if (totalCap > 0f)
             {
                 float geneCap = pawn.GetBreastCapacityMultiplierFromGenes();
                 leftFactor = totalCap * geneCap;
@@ -355,6 +356,8 @@ public static class ExtensionHelper
             if (list == null || list.Count == 0) return result;
             float coeff = EqualMilkingSettings.rjwBreastCapacityCoefficient;
             bool useRjwSize = EqualMilkingSettings.rjwBreastSizeEnabled;
+            float geneCap = pawn.GetBreastCapacityMultiplierFromGenes();
+            float refCap = Mathf.Max(0.01f, PoolModelConstants.ReferenceBreastSeverityForFlow * (useRjwSize ? coeff : 1f));
             int currentPair = 0;
             for (int i = 0; i < list.Count; i++)
             {
@@ -377,9 +380,10 @@ public static class ExtensionHelper
                     cap = 0.5f;
                     fluid = 1f;
                 }
-                float refCap = Mathf.Max(0.01f, PoolModelConstants.ReferenceBreastSeverityForFlow * (useRjwSize ? coeff : 1f));
+                // sizeScale 用基因前基础容量（容量基因与流速分离）；容量本身再乘 geneCap，与 GetBreastCapacityFactors / maxFullness 对齐
                 float ratio = Mathf.Max(0f, cap / refCap);
                 float sizeScale = Mathf.Clamp(Mathf.Sqrt(ratio), PoolModelConstants.BreastSizeFlowScaleMin, PoolModelConstants.BreastSizeFlowScaleMax);
+                cap *= geneCap;
                 float mult = fluid * sizeScale;
                 result.Add(new BreastPoolEntry(key + "_L", cap, mult, true, currentPair));
                 result.Add(new BreastPoolEntry(key + "_R", cap, mult, false, currentPair));
@@ -592,6 +596,7 @@ public static class ExtensionHelper
         var b = comp.GetFlowPerDayBreakdown();
         if (b.RjwSum < 0.001f) return (0f, 0f, 0f, 0f);
         var entries = pawn.GetBreastPoolEntries();
+        float adaptMult = milkComp?.GetAdaptationCapacityMultiplier() ?? 1f;
         float sumWeighted = 0f;
         float weightL = 0f, weightR = 0f, multL = 0f, multR = 0f;
         foreach (var e in entries)
@@ -600,7 +605,7 @@ public static class ExtensionHelper
             float pressureE = 1f;
             if (milkComp != null)
             {
-                float stretch = e.Capacity * PoolModelConstants.StretchCapFactor;
+                float stretch = e.Capacity * adaptMult * PoolModelConstants.StretchCapFactor;
                 float fullE = milkComp.GetFullnessForKey(e.Key);
                 pressureE = EqualMilkingSettings.enablePressureFactor
                     ? EqualMilkingSettings.GetPressureFactor(fullE / Mathf.Max(0.001f, stretch))
@@ -626,7 +631,7 @@ public static class ExtensionHelper
         if (entries.Count == 0) return 1f;
         var e = entries.FirstOrDefault(x => x.Key == sideKey);
         if (string.IsNullOrEmpty(e.Key)) return 1f;
-        float stretch = e.Capacity * PoolModelConstants.StretchCapFactor;
+        float stretch = e.Capacity * milkComp.GetAdaptationCapacityMultiplier() * PoolModelConstants.StretchCapFactor;
         float fullE = milkComp.GetFullnessForKey(sideKey);
         return EqualMilkingSettings.enablePressureFactor
             ? EqualMilkingSettings.GetPressureFactor(fullE / Mathf.Max(0.001f, stretch))
@@ -649,11 +654,12 @@ public static class ExtensionHelper
         var list = new List<(string key, float fullness, float capacity, bool isLeft)>();
         if (pawn?.CompEquallyMilkable() == null || string.IsNullOrEmpty(poolKey)) return list;
         var comp = pawn.CompEquallyMilkable();
+        float adaptMult = comp.GetAdaptationCapacityMultiplier();
         foreach (var e in pawn.GetBreastPoolEntries())
         {
             if (e.Key != poolKey && e.Key != poolKey + "_L" && e.Key != poolKey + "_R") continue;
             float f = comp.GetFullnessForKey(e.Key);
-            list.Add((e.Key, f, e.Capacity, e.IsLeft));
+            list.Add((e.Key, f, e.Capacity * adaptMult, e.IsLeft));
         }
         return list;
     }

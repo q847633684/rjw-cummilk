@@ -294,6 +294,15 @@
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.AddCapacityAdaptation(System.Single)">
             <summary>一次性提高适应容量（钳制到设置上限）。</summary>
         </member>
+        <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.GetAdaptationCapacityMultiplier">
+            <summary>组织适应后各侧容量乘数；条目 Capacity 为基因后基础，本乘数把适应摊进进水/撑大。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.GetStretchTotalCapacity">
+            <summary>撑大硬顶总容量（含组织适应摊入后的各侧 × StretchCapFactor）。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.IsPoolFullForNutrition">
+            <summary>扣粮/悬停「池满停产」：已达撑大硬顶，且关压力（开压力时硬顶后仍有微量溢出产奶，继续扣粮）。</summary>
+        </member>
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.GetFullnessForKey(System.String)">
             <summary>按 key 取该乳当前水位，用于健康页悬停等；无该 key 时返回 0。</summary>
         </member>
@@ -342,8 +351,9 @@
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.ApplyDrugInducedLactationEffects">
             <summary>药物诱发泌乳时仅添加泌乳增益 Hediff。每 120 tick 检查一次，状态变化时才增删（有缓存，减少重复查找）。</summary>
         </member>
-        <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.UpdateMilkPools">
+        <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.UpdateMilkPools(System.Int32)">
             <summary>水池模型：按对进水；每对仅当两侧都达基础容量后才允许撑大（见 Docs/泌乳系统逻辑图）。撑大后仍按压力曲线进水，超出撑大部分算溢出（持续微量溢出）；回缩仍执行（超出基础容量部分每 60 tick 乘 ShrinkPerStep 向基础容量收敛），回缩吸收由 GetReabsorbedNutritionPerDay 折算饱食度，与溢出不冲突。</summary>
+            <param name="deltaTicks">本步对应游戏 tick 数（当前地图 60；LOD 非当前地图 300）。进水/衰减/回缩/炎症均按此缩放。</param>
         </member>
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.TrySendFullPoolLetter">
             <summary>3.3 满池事件：满池超过约 1 天且开启设置时，每 2 天最多发一封「需要挤奶」提醒信。见 Docs/泌乳系统逻辑图。</summary>
@@ -558,10 +568,15 @@
             This fixes a missing check in vanilla code
             </summary>
         </member>
-        <member name="M:MilkCum.Milk.HarmonyPatches.CompMilkable_Patch.Gathered_Prefix(RimWorld.CompMilkable,Verse.Pawn)">
+        <member name="T:MilkCum.Milk.HarmonyPatches.CompMilkable_Patch">
+            <summary>
+            禁用原版 CompMilkable.Active，并将 Gathered 重定向到 CompEquallyMilkable。
+            不走 PatchAll 属性解析（1.7 上 Active 可能在基类，属性目标易成 null）；由 ApplyPatches 手动挂接。
+            </summary>
+        </member>
+        <member name="M:MilkCum.Milk.HarmonyPatches.CompMilkable_Patch.Gathered_Prefix(RimWorld.CompHasGatherableBodyResource,Verse.Pawn)">
             <summary>
             CompEquallyMilkable.Gathered 为 new 隐藏：月经 UI LactateSelf 等经 CompMilkable 引用调用时会打到基类。
-            重定向到双池 Gathered，使对方自行挤奶走本 mod 产奶。
             </summary>
         </member>
         <member name="M:MilkCum.Milk.HarmonyPatches.CompProperties_Milkable_Patch.Postfix(RimWorld.CompProperties_Milkable)">
@@ -626,6 +641,13 @@
             本模已合并 Cumpilation / 继承 Equal Milking：让 ModsConfig.IsActive 对旧 packageId 返回 true，
             供 Gonadz 等用软检测的模组识别。须在 Mod 构造里尽早 Patch（早于多数 StaticConstructorOnStartup）。
             About 硬依赖仍需启用 CompatStubs 空壳（见 CompatStubs/README.md）。
+            另：把对程序集名 Cumpilation 的解析转到 MilkCum.dll（Fluids Integration / CumpilationPatcher 等编译期引用）。
+            </summary>
+        </member>
+        <member name="M:MilkCum.Milk.HarmonyPatches.PackageIdAliasPatch.HookCumpilationAssemblyResolve">
+            <summary>
+            Fluids / rjw-genes 等仍引用独立 Cumpilation.dll；类型已编入 MilkCum。
+            在 Mod 构造期挂 Resolve，早于多数 StaticConstructorOnStartup。
             </summary>
         </member>
         <member name="M:MilkCum.Milk.HarmonyPatches.PackageIdAliasPatch.IsActive_Prefix(System.String,System.Boolean@)">
@@ -1818,7 +1840,7 @@
             <summary>健康页乳房行悬停：构建单侧（左或右）产奶效率的因子拆解行；状态、压力、喷乳反射按该侧显示（null 时用总览 b 的值）。</summary>
         </member>
         <member name="M:HediffComp_EqualMilkingLactating.BuildBreastEfficiencyFactorLinesForDevMode(HediffComp_EqualMilkingLactating.FlowBreakdown,System.Single,System.Boolean,System.Nullable{System.Single},System.Nullable{System.Single},System.Nullable{System.Single})">
-            <summary>健康页乳房悬停 DevMode：返回「生产机制」顺序的因子行（乳房体积、基因、设置、状态、驱动、饥饿、压力、喷乳反射）。</summary>
+            <summary>健康页乳房悬停 DevMode：返回「生产机制」顺序的因子行（乳房体积、基因、设置、月经、Gonadz、状态、驱动、饥饿、压力、喷乳反射）。</summary>
         </member>
         <member name="P:HediffComp_EqualMilkingLactating.CompLabelInBracketsExtra">
             <summary>括号内保留「天数 + 满度%」，便于一眼看到剩余时间与池满度；悬停展开为 1～4 块详情。</summary>
