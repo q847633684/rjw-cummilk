@@ -53,7 +53,9 @@ public static class ExtensionHelper
     {
         if (pawn?.health?.hediffSet == null) return false;
         int now = Find.TickManager.TicksGame;
-        if (LactatingStateCache.TryGetValue(pawn, out var cached) && now - cached.tick < LactatingStateCacheTicks)
+        if (LactatingStateCache.TryGetValue(pawn, out var cached)
+            && now >= cached.tick
+            && now - cached.tick < LactatingStateCacheTicks)
             return cached.value;
         bool value = pawn.health.hediffSet.HasHediff(HediffDefOf.Lactating)
             || (DefDatabase<HediffDef>.GetNamedSilentFail("Lactating_Drug") is HediffDef d1 && pawn.health.hediffSet.HasHediff(d1))
@@ -109,7 +111,7 @@ public static class ExtensionHelper
         if (pawn == baby) { return false; }
         if (!pawn.CanBreastfeedEver(baby)) { return false; }
         if (!IsAllowedSuckler(pawn, baby)) { return false; }
-        if (!baby.CompEquallyMilkable().AllowedToBeAutoFedBy(pawn)) { return false; }
+        // canBeFed 仅约束自动喂食，见 AllowedToAutoBreastFeed；手动哺乳不拦
         return true;
     }
 
@@ -702,12 +704,25 @@ public static class ExtensionHelper
         return list;
     }
 
-    /// <summary>健康页悬停（身体部位）：从 BodyPartRecord 取该部位对应的池条目，用 part.def.defName 作 poolKey。无 RJW 乳房 hediff 时人类无对应池，返回空。</summary>
+    /// <summary>健康页悬停（身体部位）：匹配 GetBreastPoolEntries 的 baseKey_i_L/R（前缀 part.def.defName）。</summary>
     public static List<(string key, float fullness, float capacity, bool isLeft)> GetPoolEntriesForBreastPart(this Pawn pawn, BodyPartRecord part)
     {
-        if (pawn?.CompEquallyMilkable() == null || part == null) return new List<(string key, float fullness, float capacity, bool isLeft)>();
+        var empty = new List<(string key, float fullness, float capacity, bool isLeft)>();
+        if (pawn?.CompEquallyMilkable() == null || part == null) return empty;
         string partDefName = part.def?.defName;
-        return string.IsNullOrEmpty(partDefName) ? new List<(string key, float fullness, float capacity, bool isLeft)>() : pawn.GetPoolEntriesForPoolKey(partDefName);
+        if (string.IsNullOrEmpty(partDefName)) return empty;
+        var list = new List<(string key, float fullness, float capacity, bool isLeft)>();
+        var comp = pawn.CompEquallyMilkable();
+        float adaptMult = comp.GetAdaptationCapacityMultiplier();
+        string prefix = partDefName + "_";
+        foreach (var e in pawn.GetBreastPoolEntries())
+        {
+            // Chest_0_L / Chest_1_R：前缀为部位 defName_
+            if (e.Key == null || !e.Key.StartsWith(prefix)) continue;
+            float f = comp.GetFullnessForKey(e.Key);
+            list.Add((e.Key, f, e.Capacity * adaptMult, e.IsLeft));
+        }
+        return list;
     }
 
     /// <summary>获取“乳房/胸部”身体部位，用于将 hediff 挂在健康页的乳房行。优先 Breast，否则 Chest（RJW），否则 Torso。无合适部位时返回 null（hediff 将显示为全身）。</summary>
@@ -767,14 +782,15 @@ public static class ExtensionHelper
         CompEquallyMilkable comp = pawn.TryGetComp<CompEquallyMilkable>();
         if (comp == null)
         {
+            // 构造期勿调 MilkDef/MilkAmount（可能早于 RJW 部件）；运行时由 ResourceDef/ResourceAmount 动态取
             comp = new CompEquallyMilkable
             {
                 parent = pawn,
                 props = pawn.def.GetCompProperties<CompProperties_Milkable>() ??
                     new CompProperties_Milkable()
                     {
-                        milkDef = pawn.MilkDef() ?? DefDatabase<ThingDef>.GetNamed("Milk", true),
-                        milkAmount = (int)pawn.MilkAmount(),
+                        milkDef = DefDatabase<ThingDef>.GetNamedSilentFail("Milk") ?? ThingDefOf.MealSimple,
+                        milkAmount = 1,
                         milkIntervalDays = 1,
                         milkFemaleOnly = false
                     }

@@ -30,14 +30,9 @@ public abstract class PawnColumnWorker_MilkProducer : PawnColumnWorker_Checkbox
             {
                 string tip = GetTip(pawn);
                 if (!tip.NullOrEmpty())
-                {
                     TooltipHandler.TipRegion(tipRect, tip);
-                }
             }
-            if (Widgets.ButtonInvisible(new Rect(topLeft.x, topLeft.y, 24f, 24f)))
-            {
-                SetValue(pawn, !checkOn, table);
-            }
+            // 禁用态勿再叠 ButtonInvisible，否则灰色框仍可点
             return;
         }
         base.DoCell(rect, pawn, table);

@@ -246,6 +246,12 @@ internal class EqualMilkingSettings : ModSettings
 	private static Widget_CumpilationSettings cumpilationSettings;
 	private static Widget_RaceOverrides raceOverridesWidget;
 
+	/// <summary>关闭设置窗时提交跨帧输入 buffer（种族名单等）。</summary>
+	internal void CommitUiBuffers()
+	{
+		raceOverridesWidget?.CommitBuffers();
+	}
+
 	public override void ExposeData()
 	{
 		base.ExposeData();
@@ -566,10 +572,13 @@ internal class EqualMilkingSettings : ModSettings
 	}
 	internal void UpdateEqualMilkingSettings()
 	{
-		foreach (Pawn p in PawnsFinder.AllMaps)
+		if (Current.Game != null && Find.Maps != null)
 		{
-			if (p?.CompEquallyMilkable() is CompEquallyMilkable comp)
-				comp.EnsureAllowedLists();
+			foreach (Pawn p in PawnsFinder.AllMaps)
+			{
+				if (p?.CompEquallyMilkable() is CompEquallyMilkable comp)
+					comp.EnsureAllowedLists();
+			}
 		}
 		EventHelper.TriggerSettingsChanged();
 		pawnDefs ??= GetMilkablePawns();
@@ -592,9 +601,10 @@ internal class EqualMilkingSettings : ModSettings
 		if (vanillaMilk != null)
 			AddOrSetShowProducerComp(vanillaMilk);
 		EnsureDefaultPawnTags();
-		foreach (Pawn pawn in PawnsFinder.AllMaps)
+		if (Current.Game != null && Find.Maps != null)
 		{
-			pawn.LactatingHediffWithComps()?.SetDirty();
+			foreach (Pawn pawn in PawnsFinder.AllMaps)
+				pawn.LactatingHediffWithComps()?.SetDirty();
 		}
 	}
 	private void UpdateEqualMilkableComp(ThingDef pawnDef)
@@ -616,27 +626,24 @@ internal class EqualMilkingSettings : ModSettings
 	/// <summary>设计原则 3/4：默认产奶开关与奶量来自 Def（Humanlike/体型），不手写底层规则；实际开关由 namesToProducts + 设置决定。</summary>
 	internal static RaceMilkType GetDefaultMilkProduct(ThingDef def)
 	{
-		RaceMilkType milkProduct = new();
 		if (defaultMilkProducts == null)
 			defaultMilkProducts = new Dictionary<ThingDef, RaceMilkType>();
-		if (defaultMilkProducts.ContainsKey(def))
+		if (defaultMilkProducts.TryGetValue(def, out RaceMilkType stored))
+			return stored.Clone();
+
+		RaceMilkType milkProduct = new();
+		if (def.race.Humanlike)
 		{
-			milkProduct = defaultMilkProducts[def];
+			milkProduct.milkAmount = Mathf.Max(1, Mathf.FloorToInt(3f * def.race.baseBodySize / ThingDefOf.Human.race.baseBodySize));
+			milkProduct.isMilkable = true;
+			milkProduct.milkTypeDefName = EMDefOf.EM_HumanMilk.defName;
 		}
 		else
 		{
-			if (def.race.Humanlike)
-			{
-				milkProduct.milkAmount = Mathf.FloorToInt(3f * def.race.baseBodySize / ThingDefOf.Human.race.baseBodySize);
-				milkProduct.isMilkable = true;
-				milkProduct.milkTypeDefName = EMDefOf.EM_HumanMilk.defName;
-			}
-			else
-			{
-				milkProduct.isMilkable = false;
-				milkProduct.milkAmount = Mathf.FloorToInt(14f * def.race.baseBodySize / ThingDefOf.Cow.race.baseBodySize);
-			}
+			milkProduct.isMilkable = false;
+			milkProduct.milkAmount = Mathf.Max(1, Mathf.FloorToInt(14f * def.race.baseBodySize / ThingDefOf.Cow.race.baseBodySize));
 		}
+		defaultMilkProducts[def] = milkProduct.Clone();
 		return milkProduct;
 	}
 	private void AddOrSetShowProducerComp(ThingDef milkDef)
@@ -933,7 +940,8 @@ internal class EqualMilkingSettings : ModSettings
 	}
 	internal static List<Pawn> GetAutoBreastfeedablePawnsList(Pawn mom)
 	{
-		if (mom.MilkTypeCanBreastfeed() == false) { return new List<Pawn>(); }
+		if (mom?.MilkTypeCanBreastfeed() != true) return new List<Pawn>();
+		if (mom.MapHeld?.mapPawns == null) return new List<Pawn>();
 		return mom.MapHeld.mapPawns.AllPawns.Where(baby => mom.AllowedToAutoBreastFeed(baby)).ToList();
 	}
 	internal static ThingDef GetMilkProductDef(Pawn pawn)
@@ -944,11 +952,9 @@ internal class EqualMilkingSettings : ModSettings
 			return EMDefOf.EM_AlienMilk;
 		if (pawn.genes?.GenesListForReading.Where(x => x.Active && x.def.defName.StartsWith(Constants.MILK_TYPE_PREFIX)).FirstOrDefault()?.def is GeneDef geneDef)
 		{
-			ThingDef thingDef = DefDatabase<ThingDef>.GetNamed(geneDef.defName.Replace(Constants.MILK_TYPE_PREFIX, ""));
+			ThingDef thingDef = DefDatabase<ThingDef>.GetNamedSilentFail(geneDef.defName.Replace(Constants.MILK_TYPE_PREFIX, ""));
 			if (thingDef != null)
-			{
 				return thingDef;
-			}
 		}
 		var xenoMilk = MilkCum.Milk.Helpers.RaceMilkDefaultsBootstrap.TryGetXenotypeMilk(pawn);
 		if (xenoMilk != null) return xenoMilk;
@@ -965,7 +971,7 @@ internal class EqualMilkingSettings : ModSettings
 		{
 			isMilkable = true,
 			milkTypeDefName = milk.defName,
-			milkAmount = Mathf.FloorToInt(3f * (race.race?.baseBodySize ?? 1f) / (ThingDefOf.Human.race?.baseBodySize ?? 1f))
+			milkAmount = Mathf.Max(1, Mathf.FloorToInt(3f * (race.race?.baseBodySize ?? 1f) / (ThingDefOf.Human.race?.baseBodySize ?? 1f)))
 		};
 	}
 	internal static float GetMilkAmount(Pawn pawn)

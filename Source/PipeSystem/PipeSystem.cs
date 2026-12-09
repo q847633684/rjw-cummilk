@@ -38,8 +38,10 @@ internal static class ApplyPatches
     {
         if (EMDefOf.EM_PipeNetworks != null)
             EMDefOf.EM_PipeNetworks.label = Lang.Join(Lang.Milk, Pipe);
-        DefDatabase<DesignatorDropdownGroupDef>.GetNamed("EM_MilkTaps").label = Lang.Join(Lang.Milk, Tap);
-        DefDatabase<DesignatorDropdownGroupDef>.GetNamed("EM_MilkPipes").label = Lang.Join(Lang.Milk, Pipe);
+        var taps = DefDatabase<DesignatorDropdownGroupDef>.GetNamedSilentFail("EM_MilkTaps");
+        if (taps != null) taps.label = Lang.Join(Lang.Milk, Tap);
+        var pipes = DefDatabase<DesignatorDropdownGroupDef>.GetNamedSilentFail("EM_MilkPipes");
+        if (pipes != null) pipes.label = Lang.Join(Lang.Milk, Pipe);
 
         if (EMDefOf.EM_MilkTap != null) EMDefOf.EM_MilkTap.label = Lang.Join(Lang.Milk, Tap);
         if (EMDefOf.EM_HumanMilkTap != null) EMDefOf.EM_HumanMilkTap.label = Lang.Join(Lang.Human, Lang.Milk, Tap);
@@ -48,8 +50,10 @@ internal static class ApplyPatches
         if (EMDefOf.EM_MilkValve != null) EMDefOf.EM_MilkValve.label = Lang.Join(Lang.Milk, Valve);
         if (EMDefOf.EM_MilkContainer != null) EMDefOf.EM_MilkContainer.label = Lang.Join(Lang.Milk, Lang.Container);
 
-        DefDatabase<PipeNetDef>.GetNamed("EM_MilkNet").resource.name = Lang.Milk;
-        DefDatabase<PipeNetDef>.GetNamed("EM_HumanMilkNet").resource.name = Lang.Join(Lang.Human, Lang.Milk);
+        var milkNet = DefDatabase<PipeNetDef>.GetNamedSilentFail("EM_MilkNet");
+        if (milkNet?.resource != null) milkNet.resource.name = Lang.Milk;
+        var humanNet = DefDatabase<PipeNetDef>.GetNamedSilentFail("EM_HumanMilkNet");
+        if (humanNet?.resource != null) humanNet.resource.name = Lang.Join(Lang.Human, Lang.Milk);
     }
     public static void RegisterPipeNets()
     {
@@ -94,9 +98,13 @@ internal static class ApplyPatches
     public static void AddResourceConversions()
     {
         // 7.6：仅动物产出的原版 Milk 进入管道；人奶 EM_HumanMilk 与精液 Cumpilation_Cum 均不进入管道，直接落格。
-        ThingDef milkDef = DefDatabase<ThingDef>.GetNamed("Milk");
-        EMDefOf.EM_MilkingPump.comps.Add(new CompProperties_ConvertThingToResource { thing = milkDef, pipeNet = DefDatabase<PipeNetDef>.GetNamed("EM_MilkNet") });
-        EMDefOf.EM_MilkingElectric.comps.Add(new CompProperties_ConvertThingToResource { thing = milkDef, pipeNet = DefDatabase<PipeNetDef>.GetNamed("EM_MilkNet") });
+        ThingDef milkDef = DefDatabase<ThingDef>.GetNamedSilentFail("Milk");
+        PipeNetDef milkNet = DefDatabase<PipeNetDef>.GetNamedSilentFail("EM_MilkNet");
+        if (milkDef == null || milkNet == null) return;
+        if (EMDefOf.EM_MilkingPump?.comps != null)
+            EMDefOf.EM_MilkingPump.comps.Add(new CompProperties_ConvertThingToResource { thing = milkDef, pipeNet = milkNet });
+        if (EMDefOf.EM_MilkingElectric?.comps != null)
+            EMDefOf.EM_MilkingElectric.comps.Add(new CompProperties_ConvertThingToResource { thing = milkDef, pipeNet = milkNet });
     }
     public static bool IsConnectedToPipeNetStorage(this ThingWithComps thing, PipeNetDef def)
     {
@@ -117,35 +125,51 @@ internal static class ApplyPatches
     [HarmonyPatch(typeof(Building_Milking), nameof(Building_Milking.PlaceMilkThing))]
     public static class Building_Milking_PlaceMilkThing_Patch
     {
-        /// <summary>人奶（带 producer 且为人类）不进入管道/大桶，直接放置；动物奶才进入管道。</summary>
+        /// <summary>人奶/精液不进管道（含关产主标签时）；动物奶才进管道。</summary>
         public static bool Prefix(Building_Milking __instance, ref Thing milkThing)
         {
-            if (milkThing.TryGetComp<CompShowProducer>() is CompShowProducer comp && comp.producer != null && comp.producer.RaceProps.Humanlike)
-                return true; // 人奶：不送管道，让原方法放置到地上
+            if (milkThing == null) return true;
+            if (milkThing.def == EMDefOf.EM_HumanMilk) return true;
+            if (milkThing.def?.defName == "Cumpilation_Cum") return true;
+            if (milkThing.TryGetComp<CompShowProducer>() is CompShowProducer comp
+                && comp.producer != null && comp.producer.RaceProps.Humanlike)
+                return true;
             if (__instance.GetPipeNetForThing(milkThing.def) is PipeNet pipeNet)
             {
                 pipeNet.DistributeAmongStorage(milkThing.stackCount, out float stored);
-                milkThing.stackCount -= (int)stored;
+                milkThing.stackCount -= Mathf.RoundToInt(stored);
                 if (milkThing.stackCount <= 0) { milkThing.Destroy(DestroyMode.Vanish); return false; }
             }
             return true;
         }
     }
-    /// <summary>
-    /// Actually draw the damn attachments
-    /// </summary>
+    /// <summary>为本模带 attachments 的建筑画附加图；用 Def 集合 O(1) 判重，避免每帧字符串比较。</summary>
     [HarmonyPatch(typeof(ThingWithComps), "DrawAt")]
     public static class ThingWithComps_DrawAt_Patch
     {
+        static HashSet<ThingDef> _attachDefs;
+        static HashSet<ThingDef> AttachDefs
+        {
+            get
+            {
+                if (_attachDefs != null) return _attachDefs;
+                _attachDefs = new HashSet<ThingDef>();
+                var pack = EqualMilkingMod.equalMilkingMod;
+                if (pack == null) return _attachDefs;
+                foreach (ThingDef d in DefDatabase<ThingDef>.AllDefs)
+                {
+                    if (ReferenceEquals(d.modContentPack, pack) && d.graphicData?.attachments != null)
+                        _attachDefs.Add(d);
+                }
+                return _attachDefs;
+            }
+        }
+
         public static void Postfix(ThingWithComps __instance, Vector3 drawLoc, bool flip)
         {
-            if (__instance.def.modContentPack?.Name == EqualMilkingMod.equalMilkingMod.Name && __instance.def.graphicData?.attachments != null)
-            {
-                foreach (GraphicData attachment in __instance.def.graphicData.attachments)
-                {
-                    attachment.Graphic.Draw(drawLoc, flip ? __instance.Rotation.Opposite : __instance.Rotation, __instance);
-                }
-            }
+            if (!AttachDefs.Contains(__instance.def)) return;
+            foreach (GraphicData attachment in __instance.def.graphicData.attachments)
+                attachment.Graphic.Draw(drawLoc, flip ? __instance.Rotation.Opposite : __instance.Rotation, __instance);
         }
     }
 }

@@ -24,7 +24,7 @@ public static class MenstruationIntegration
 	{
 		if (_resolved) return;
 		_resolved = true;
-		if (ModLister.GetModWithIdentifier("rjw.menstruation") == null) return;
+		if (!ModsConfig.IsActive("rjw.menstruation")) return;
 
 		var util = AccessTools.TypeByName("RJW_Menstruation.MenstruationUtility");
 		_getFirstComp = AccessTools.Method(util, "GetFirstMenstruationComp", new[] { typeof(Pawn) });

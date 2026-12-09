@@ -17,14 +17,13 @@ public static class QuirksIntegration
 	{
 		if (_resolved) return;
 		_resolved = true;
-		if (ModLister.GetModWithIdentifier("rjw.quirks") == null) return;
-		// 常见 API：QuirkUtility.HasQuirk(pawn, defName) 或类似
+		if (!ModsConfig.IsActive("rjw.quirks")) return;
+		// 仅绑 (Pawn, string)；勿回退到 (Pawn, Quirk) 以免每帧 ArgumentException
 		foreach (var typeName in new[] { "rjw.QuirkUtility", "RJW_Quirks.QuirkUtility", "rjw.Modules.Quirks.QuirkUtility" })
 		{
 			var t = AccessTools.TypeByName(typeName);
 			if (t == null) continue;
-			_hasQuirk = AccessTools.Method(t, "HasQuirk", new[] { typeof(Pawn), typeof(string) })
-				?? AccessTools.Method(t, "HasQuirk");
+			_hasQuirk = AccessTools.Method(t, "HasQuirk", new[] { typeof(Pawn), typeof(string) });
 			if (_hasQuirk != null) break;
 		}
 	}

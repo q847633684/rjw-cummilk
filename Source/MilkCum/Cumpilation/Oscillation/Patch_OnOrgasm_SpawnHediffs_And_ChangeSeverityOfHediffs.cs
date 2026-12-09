@@ -42,7 +42,7 @@ namespace Cumpilation.Oscillation
                 }
             }
 
-            IEnumerable<Hediff> HediffsToRemove = new List<Hediff>();
+            var HediffsToRemove = new List<Hediff>();
 
             // Second: Increase all Relevant Hediffs
             foreach (Hediff hediff in pawn.health.hediffSet.hediffs)
@@ -54,9 +54,7 @@ namespace Cumpilation.Oscillation
 
                     ModLog.Debug($"Changed Severity for  {hediff.def.defName} on {pawn} by {comp.Props.severityChange} because of orgasm.");
                     if (hediff.Severity <= 0)
-                    {
-                        HediffsToRemove.AddItem(hediff);
-                    }
+                        HediffsToRemove.Add(hediff);
                 }
             }
 

@@ -11,12 +11,12 @@ public class PawnColumnWorker_Dev : PawnColumnWorker
         if (Widgets.ButtonText(rect.LeftHalf(), "+"))
         {
             if (!pawn.health.hediffSet.HasHediff(HediffDefOf.Lactating))
-            {
                 pawn.health.AddHediff(HediffDefOf.Lactating, pawn.GetBreastOrChestPart());
-            }
-            else
+            var hediff = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating) as HediffWithComps;
+            if (hediff != null)
             {
-                pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating).Severity += 1f;
+                hediff.Severity += 1f;
+                hediff.TryGetComp<HediffComp_EqualMilkingLactating>()?.AddFromDrug(1f);
             }
         }
         if (Widgets.ButtonText(rect.RightHalf(), "-"))
@@ -24,6 +24,7 @@ public class PawnColumnWorker_Dev : PawnColumnWorker
             if (pawn.health.hediffSet.HasHediff(HediffDefOf.Lactating))
             {
                 Hediff lactating = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating);
+                lactating.TryGetComp<HediffComp_EqualMilkingLactating>()?.AddFromDrug(-1f);
                 lactating.Severity -= 1f;
                 if (lactating.Severity <= 0) { pawn.health.RemoveHediff(lactating); }
             }

@@ -21,6 +21,13 @@ namespace Cumpilation.Gathering
                 _registry.Remove(key);
         }
 
+        /// <summary>只读该格该污物的产主；无记录则返回 null。</summary>
+        public static Pawn Peek(Map map, IntVec3 cell, ThingDef filthDef)
+        {
+            if (map == null || filthDef == null) return null;
+            return _registry.TryGetValue((map, cell, filthDef), out var pawn) ? pawn : null;
+        }
+
         /// <summary>取出并移除该格该污物的产主记录；无记录则返回 null。</summary>
         public static Pawn GetAndRemove(Map map, IntVec3 cell, ThingDef filthDef)
         {

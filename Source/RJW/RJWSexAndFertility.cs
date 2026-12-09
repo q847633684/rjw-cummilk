@@ -25,7 +25,8 @@ public static class RJWSexAndFertility
         {
             if (c is HediffComp_EqualMilkingLactating comp)
             {
-                float deltaS = EqualMilkingSettings.rjwSexLactationBoostDeltaS * EqualMilkingSettings.GetProlactinToleranceFactor(pawn) * EqualMilkingSettings.GetRaceDrugDeltaSMultiplier(pawn);
+                // 生理性刺激：不乘催乳素药物耐受，仅种族倍率
+                float deltaS = EqualMilkingSettings.rjwSexLactationBoostDeltaS * EqualMilkingSettings.GetRaceDrugDeltaSMultiplier(pawn);
                 comp.AddFromDrug(deltaS);
                 break;
             }
@@ -54,21 +55,22 @@ public static class RJWSexAndFertility
     }
 }
 
+/// <summary>挂 SexUtility.Aftersex（完事）；若无此 API 则回退 End。</summary>
 [HarmonyPatch]
-public static class JobDriver_Sex_End_Patch
+public static class SexAftersexOrEnd_Patch
 {
     static System.Reflection.MethodBase TargetMethod()
     {
+        var after = AccessTools.Method(AccessTools.TypeByName("rjw.SexUtility"), "Aftersex", new[] { AccessTools.TypeByName("rjw.SexProps") })
+            ?? AccessTools.Method(AccessTools.TypeByName("rjw.SexUtility"), "Aftersex");
+        if (after != null) return after;
         var t = AccessTools.TypeByName("rjw.JobDriver_SexBaseInitiator");
-        if (t == null) return null;
-        return AccessTools.Method(t, "End");
+        return t == null ? null : AccessTools.Method(t, "End");
     }
 
-    [HarmonyPostfix]
-    static void Postfix(Verse.AI.JobDriver __instance)
+    static void ApplyForPair(Pawn initiator, Pawn partner)
     {
-        Pawn initiator = __instance.pawn;
-        Pawn partner = (Pawn)AccessTools.Property(__instance.GetType(), "Partner")?.GetValue(__instance);
+        if (initiator == null) return;
         RJWSexAndFertility.GiveSexSatisfactionAfterNursing(initiator);
         if (partner != null) RJWSexAndFertility.GiveSexSatisfactionAfterNursing(partner);
         RJWSexAndFertility.ApplyPostSexLactationBoost(initiator);
@@ -77,11 +79,33 @@ public static class JobDriver_Sex_End_Patch
         if (partner != null) RJWSexAndFertility.ApplyPostSexLetdownBoost(partner);
         if (EqualMilkingSettings.rjwLactatingInSexDescriptionEnabled && EMDefOf.EM_HadSexWhileLactating != null)
         {
-            if (initiator?.needs?.mood?.thoughts?.memories != null && initiator.IsInLactatingState())
+            if (initiator.needs?.mood?.thoughts?.memories != null && initiator.IsInLactatingState())
                 initiator.needs.mood.thoughts.memories.TryGainMemory(EMDefOf.EM_HadSexWhileLactating);
             if (partner?.needs?.mood?.thoughts?.memories != null && partner.IsInLactatingState())
                 partner.needs.mood.thoughts.memories.TryGainMemory(EMDefOf.EM_HadSexWhileLactating);
         }
+    }
+
+    [HarmonyPostfix]
+    static void Postfix(object __instance, object __0 = null)
+    {
+        Pawn initiator = null;
+        Pawn partner = null;
+        object props = __0 ?? __instance;
+        if (props != null && props is not Verse.AI.JobDriver)
+        {
+            var t = props.GetType();
+            initiator = AccessTools.Field(t, "pawn")?.GetValue(props) as Pawn
+                ?? AccessTools.Property(t, "pawn")?.GetValue(props) as Pawn;
+            partner = AccessTools.Field(t, "partner")?.GetValue(props) as Pawn
+                ?? AccessTools.Property(t, "partner")?.GetValue(props) as Pawn;
+        }
+        else if (__instance is Verse.AI.JobDriver driver)
+        {
+            initiator = driver.pawn;
+            partner = AccessTools.Property(driver.GetType(), "Partner")?.GetValue(driver) as Pawn;
+        }
+        ApplyForPair(initiator, partner);
     }
 }
 

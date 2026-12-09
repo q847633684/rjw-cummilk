@@ -34,17 +34,13 @@ public static class WorkGiverPatches
     [HarmonyPrefix]
     public static bool CanCreateManualFeedingJob_Prefix(Pawn pawn, Thing t, ref bool __result)
     {
-        // Prevent feeding self
+        // 仅防自喂；AutofeedMode.Never 只关自动喂，原版仍允许手动瓶喂，勿在此拦截
         if (pawn == t)
         {
             __result = false;
             return false;
         }
-        // Prevent null reference and feeding random things. While leave as much room for other mods to add bottle feeding mechanisms as possible
-        // TODO remove this and transpile/finalizer memory gain
-        if (t is Pawn baby && (baby.needs?.mood?.thoughts?.memories == null
-            || pawn.needs?.mood?.thoughts?.memories == null
-            || baby.mindState.AutofeedSetting(pawn) == AutofeedMode.Never))
+        if (t is not Pawn)
         {
             __result = false;
             return false;

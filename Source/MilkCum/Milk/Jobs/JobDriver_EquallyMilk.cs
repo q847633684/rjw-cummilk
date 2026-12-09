@@ -60,35 +60,54 @@ public class JobDriver_EquallyMilk : JobDriver_Milk
         }
         bool isMilkingSelf = this.pawn == Target;
         Toil wait = new();
-        if (!isMilkingSelf)
+        // 有挤奶台：自挤与他人挤都先走到台；无台才贴身挤
+        if (MilkBuilding != null)
         {
-            yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch, true);
+            yield return Toils_Goto.GotoThing(TargetIndex.B, PathEndMode.OnCell, true);
+            wait.initAction = delegate
+            {
+                wait.actor.pather.StopDead();
+                if (!isMilkingSelf && !isEntity && Target != null)
+                    PawnUtility.ForceWait(Target, 15000, null, true, true);
+                workTotal = GetWorkTotal();
+            };
+        }
+        else if (!isMilkingSelf)
+        {
+            if (isEntity)
+            {
+                Thing platform = Target?.ParentHolder as Thing;
+                if (platform != null)
+                    yield return Toils_Goto.GotoCell(platform.Position, PathEndMode.Touch);
+                else
+                    yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch, true);
+            }
+            else
+                yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch, true);
             wait.initAction = delegate
             {
                 wait.actor.pather.StopDead();
                 if (!isEntity)
-                {
                     PawnUtility.ForceWait(Target, 15000, null, true, true);
-                }
                 workTotal = GetWorkTotal();
             };
-        }
-        else if (MilkBuilding != null)
-        {
-            yield return Toils_Goto.GotoThing(TargetIndex.B, PathEndMode.OnCell, true);
-            wait.initAction = delegate { workTotal = GetWorkTotal(); };
         }
         else
         {
             wait.initAction = delegate { workTotal = GetWorkTotal(); };
         }
-        wait.WithEffect(EMDefOf.EM_Milk, TargetIndex.A);
+        wait.WithEffect(EMDefOf.EM_Milk, MilkBuilding != null ? TargetIndex.B : TargetIndex.A);
         wait.tickAction = delegate
         {
             Pawn actor = wait.actor;
             actor.skills?.Learn(SkillDefOf.Animals, 0.13f);
             if (Target != null && Target.IsHashIntervalTick(60))
                 PrivacyPleaseIntegration.CheckMilkingPrivacy(Target);
+            if (MilkBuilding != null && !MilkBuilding.IsPoweredOrManual)
+            {
+                actor.jobs.EndCurrentJob(JobCondition.Incompletable);
+                return;
+            }
             gatherProgress += actor.GetStatValue(StatDefOf.AnimalGatherSpeed) + (MilkBuilding?.SpeedOffset() ?? 0f);
             if (!(gatherProgress >= workTotal))
             {
@@ -96,9 +115,13 @@ public class JobDriver_EquallyMilk : JobDriver_Milk
                 {
                     if (this.milkSustainer == null || this.milkSustainer.Ended)
                     {
-                        this.milkSustainer = SoundDefOf.Recipe_Surgery.TrySpawnSustainer(SoundInfo.InMap(Target, MaintenanceType.None));
+                        Thing soundTarget = (Thing)MilkBuilding;
+                        if (soundTarget == null && Target?.Spawned == true)
+                            soundTarget = Target;
+                        if (soundTarget != null)
+                            this.milkSustainer = SoundDefOf.Recipe_Surgery.TrySpawnSustainer(SoundInfo.InMap(soundTarget, MaintenanceType.None));
                     }
-                    this.milkSustainer.Maintain();
+                    this.milkSustainer?.Maintain();
                 }
                 return;
             }
@@ -139,7 +162,7 @@ public class JobDriver_EquallyMilk : JobDriver_Milk
             return JobCondition.Incompletable;
         });
         wait.defaultCompleteMode = ToilCompleteMode.Never;
-        wait.WithProgressBar(TargetIndex.A, () => this.gatherProgress / workTotal);
+        wait.WithProgressBar(MilkBuilding != null ? TargetIndex.B : TargetIndex.A, () => this.gatherProgress / workTotal);
         wait.activeSkill = () => SkillDefOf.Animals;
         yield return wait;
     }

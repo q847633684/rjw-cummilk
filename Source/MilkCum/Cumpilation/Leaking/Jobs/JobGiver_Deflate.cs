@@ -4,6 +4,7 @@ using Verse;
 using Verse.AI;
 using Verse.AI.Group;
 using Cumpilation.Cumflation;
+using MilkCum.Milk.Comps;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -39,8 +40,17 @@ namespace Cumpilation.Leaking
             {
                 things.AddRange(pawn.MapHeld.listerThings.ThingsOfDef(thingDef));
             }
-            thing = GenClosest.ClosestThing_Global_Reachable(pawn.Position, pawn.Map, things, PathEndMode.OnCell, TraverseParms.For(pawn), Settings.AutoDeflateMaxDistance, (Thing t) => (int)t.Position.GetDangerFor(pawn, pawn.MapHeld) <= (int)Danger.None, (Thing t) => priorityGetter(t));
+            thing = GenClosest.ClosestThing_Global_Reachable(pawn.Position, pawn.Map, things, PathEndMode.OnCell, TraverseParms.For(pawn), Settings.AutoDeflateMaxDistance, BucketValidator, (Thing t) => priorityGetter(t));
             return thing != null;
+
+            bool BucketValidator(Thing t)
+            {
+                if ((int)t.Position.GetDangerFor(pawn, pawn.MapHeld) > (int)Danger.None) return false;
+                if (t.IsForbidden(pawn) || !pawn.CanReserve(t)) return false;
+                var link = t.TryGetComp<CompCumBucketLink>();
+                if (link != null && !link.CanPawnUse(pawn)) return false;
+                return true;
+            }
 
             float priorityGetter(Thing t)
             {
@@ -62,7 +72,9 @@ namespace Cumpilation.Leaking
             {
                 things.AddRange(pawn.MapHeld.listerThings.ThingsOfDef(thingDef));
             }
-            thing = GenClosest.ClosestThing_Global_Reachable(pawn.Position, pawn.Map, things, PathEndMode.OnCell, TraverseParms.For(pawn), Settings.AutoDeflateMaxDistance, (Thing t) => (int)t.Position.GetDangerFor(pawn, pawn.MapHeld) <= (int)Danger.None, (Thing t) => priorityGetter(t));
+            thing = GenClosest.ClosestThing_Global_Reachable(pawn.Position, pawn.Map, things, PathEndMode.OnCell, TraverseParms.For(pawn), Settings.AutoDeflateMaxDistance,
+                (Thing t) => (int)t.Position.GetDangerFor(pawn, pawn.MapHeld) <= (int)Danger.None && !t.IsForbidden(pawn) && pawn.CanReserve(t),
+                (Thing t) => priorityGetter(t));
             return thing != null;
 
             float priorityGetter(Thing t)

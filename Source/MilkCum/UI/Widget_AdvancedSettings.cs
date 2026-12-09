@@ -62,7 +62,7 @@ public class Widget_AdvancedSettings
 		DrawDualColumnScroll(inRect, ref _scrollMods, ref _heightMods, filtering, list =>
 		{
 			DrawOptionalBridgesBlock(list, filter);
-			if (ModLister.GetModWithIdentifier("rim.job.world") != null)
+			if (ModsConfig.IsActive("rim.job.world"))
 				DrawRjwBlock(list, filter);
 			else if (SettingsUi.MatchesKeys(filter, "EM.SectionDesc_RJW", "EM.SubTab.RJW"))
 			{

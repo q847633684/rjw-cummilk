@@ -11,6 +11,10 @@ public class Widget_BreastfeedSettings
 	private readonly HumanlikeBreastfeed humanlikeBreastfeed;
 	private readonly AnimalBreastfeed animalBreastfeed;
 	private readonly MechanoidBreastfeed mechanoidBreastfeed;
+	string bufferEnergy;
+	string bufferTime;
+	string bufferAnimalBabyAge;
+	string bufferMechBabyAge;
 
 	public Widget_BreastfeedSettings(HumanlikeBreastfeed humanlikeBreastfeed, AnimalBreastfeed animalBreastfeed, MechanoidBreastfeed mechanoidBreastfeed)
 	{
@@ -36,7 +40,7 @@ public class Widget_BreastfeedSettings
 			list.Gap(4f);
 		}
 
-		string bufferEnergy = EqualMilkingSettings.nutritionToEnergyFactor.ToString();
+		bufferEnergy ??= EqualMilkingSettings.nutritionToEnergyFactor.ToString();
 		string energyLabel = "(" + Lang.Join(Lang.Breastfeed, Lang.Mechanoid) + ")"
 			+ Lang.Join(Lang.Nutrition, "=>", Lang.Energy, Lang.StatFactor);
 		Widgets.TextFieldNumericLabeled(list.GetRect(SettingsUi.Row), energyLabel,
@@ -59,7 +63,7 @@ public class Widget_BreastfeedSettings
 		EqualMilkingSettings.reabsorbNutritionEfficiency = Mathf.Clamp01(effOverview);
 		list.Gap(4f);
 
-		string bufferTime = EqualMilkingSettings.breastfeedTime.ToString();
+		bufferTime ??= EqualMilkingSettings.breastfeedTime.ToString();
 		Widgets.TextFieldNumericLabeled(list.GetRect(SettingsUi.Row), Lang.Join(Lang.Breastfeed, Lang.Time),
 			ref EqualMilkingSettings.breastfeedTime, ref bufferTime, 1f);
 
@@ -102,19 +106,19 @@ public class Widget_BreastfeedSettings
 		Widgets.CheckboxLabeled(list.GetRect(SettingsUi.Row), "  " + Lang.Join(Lang.Overseer, Lang.Breastfeed, Lang.Mechanoid), ref breastfeed.OverseerBreastfeed);
 	}
 
-	private static void SetupAnimal(Listing_Standard list, AnimalBreastfeed breastfeed)
+	private void SetupAnimal(Listing_Standard list, AnimalBreastfeed breastfeed)
 	{
 		SetupBreastfeed(list, breastfeed);
-		string buffer = breastfeed.BabyAge.ToString();
-		Widgets.TextFieldNumericLabeled(list.GetRect(SettingsUi.Row), Lang.Join(Lang.Baby, Lang.Age).CapitalizeFirst(), ref breastfeed.BabyAge, ref buffer, 0f);
+		bufferAnimalBabyAge ??= breastfeed.BabyAge.ToString();
+		Widgets.TextFieldNumericLabeled(list.GetRect(SettingsUi.Row), Lang.Join(Lang.Baby, Lang.Age).CapitalizeFirst(), ref breastfeed.BabyAge, ref bufferAnimalBabyAge, 0f);
 		list.Gap(1f);
 		Widgets.CheckboxLabeled(list.GetRect(SettingsUi.Row), "EM.AnimalAdultFemaleAlwaysLactating".Translate(), ref EqualMilkingSettings.femaleAnimalAdultAlwaysLactating);
 	}
 
-	private static void SetupMechanoid(Listing_Standard list, MechanoidBreastfeed breastfeed)
+	private void SetupMechanoid(Listing_Standard list, MechanoidBreastfeed breastfeed)
 	{
 		SetupBreastfeed(list, breastfeed);
-		string buffer = breastfeed.BabyAge.ToString();
-		Widgets.TextFieldNumericLabeled(list.GetRect(SettingsUi.Row), Lang.Join(Lang.Baby, Lang.Age).CapitalizeFirst(), ref breastfeed.BabyAge, ref buffer, 0f);
+		bufferMechBabyAge ??= breastfeed.BabyAge.ToString();
+		Widgets.TextFieldNumericLabeled(list.GetRect(SettingsUi.Row), Lang.Join(Lang.Baby, Lang.Age).CapitalizeFirst(), ref breastfeed.BabyAge, ref bufferMechBabyAge, 0f);
 	}
 }

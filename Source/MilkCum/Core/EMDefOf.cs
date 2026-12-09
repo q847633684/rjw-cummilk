@@ -88,12 +88,19 @@ public static class EMDefOf
 
     // EM_Defaults 不参与 DefOf 绑定，避免 Def 未加载时启动崩溃；使用处通过 GetNamedSilentFail 获取
 
-    // 管道系统（VE Framework 可选）：仅主 mod 可解析的 Def 类型；DesignatorDropdownGroupDef/PipeNetDef 在 PipeSystem 项目中用 GetNamed
+    // 管道系统（VE Framework 可选）；未装 VEF 时 Def 不加载，须 MayRequire 避免启动红字
+    [MayRequire("oskarpotocki.vanillafactionsexpanded.core")]
     public static DesignationCategoryDef EM_PipeNetworks;
+    [MayRequire("oskarpotocki.vanillafactionsexpanded.core")]
     public static ThingDef EM_MilkTap;
+    [MayRequire("oskarpotocki.vanillafactionsexpanded.core")]
     public static ThingDef EM_HumanMilkTap;
+    [MayRequire("oskarpotocki.vanillafactionsexpanded.core")]
     public static ThingDef EM_MilkPipe;
+    [MayRequire("oskarpotocki.vanillafactionsexpanded.core")]
     public static ThingDef EM_UndergroundMilkPipe;
+    [MayRequire("oskarpotocki.vanillafactionsexpanded.core")]
     public static ThingDef EM_MilkValve;
+    [MayRequire("oskarpotocki.vanillafactionsexpanded.core")]
     public static ThingDef EM_MilkContainer;
 }

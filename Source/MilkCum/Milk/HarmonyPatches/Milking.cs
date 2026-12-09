@@ -56,10 +56,8 @@ public static class CompMilkable_Patch
 
     public static bool Get_Active_Prefix(CompHasGatherableBodyResource __instance, ref bool __result)
     {
-        // 仅压掉原版 CompMilkable；本模 CompEquallyMilkable 走自己的 Active
-        if (__instance is CompEquallyMilkable)
-            return true;
-        if (__instance is CompMilkable)
+        // 仅压掉原版 CompMilkable 本类；本模 CompEquallyMilkable 与其它模组自定义子类放行
+        if (__instance.GetType() == typeof(CompMilkable))
         {
             __result = false;
             return false;
@@ -100,6 +98,7 @@ public static class ThingWithComps_Patch
     [HarmonyPatch(nameof(ThingWithComps.InitializeComps))]
     public static void InitializeComps_Post(ThingWithComps __instance)
     {
+        if (__instance is not Pawn) return;
         __instance.CompEquallyMilkable();
     }
 
@@ -109,20 +108,21 @@ public static class ThingWithComps_Patch
 public static class Hediff_Pregnant_Patch
 {
     /// <summary>
-    /// 设计原则 2/7：仅 Prefix 挂接，不替换原版 DoBirthSpawn。分娩结束时为母亲添加 Lactating 并调用 ApplyBirthPoolValues；动物与人类（Biotech）统一处理。
+    /// 设计原则 2/7：仅 Postfix 挂接，不替换原版 DoBirthSpawn。分娩成功结束后再为母亲添加 Lactating / 初始化水池，避免 Prefix 在中途被其它模组拦截时误加，也减少与原版事后 AddHediff 的双次合并。
     /// 1.7 签名：DoBirthSpawn(Pawn mother, Pawn father)。
     /// </summary>
-    [HarmonyPrefix]
+    [HarmonyPostfix]
     [HarmonyPatch(nameof(Hediff_Pregnant.DoBirthSpawn))]
-    public static void DoBirthSpawn_Prefix(Pawn mother, Pawn father)
+    public static void DoBirthSpawn_Postfix(Pawn mother, Pawn father)
     {
+        if (mother?.health?.hediffSet == null) return;
         if (mother.IsNormalAnimal())
         {
             mother.health.GetOrAddHediff(HediffDefOf.Lactating, mother.GetBreastOrChestPart());
             PoolModelBirthHelper.ApplyBirthPoolValues(mother);
             return;
         }
-        if (mother.RaceProps?.Humanlike == true && mother.health?.hediffSet != null
+        if (mother.RaceProps?.Humanlike == true
             && !mother.health.hediffSet.HasHediff(HediffDefOf.Lactating))
         {
             mother.health.GetOrAddHediff(HediffDefOf.Lactating, mother.GetBreastOrChestPart());
@@ -291,7 +291,7 @@ public static class ProlactinAddictionPatch
 
     public static void DoIngestionOutcome_Postfix(IngestionOutcomeDoer __instance, Pawn pawn, Thing ingested, int ingestedCount)
     {
-        // 稳定催乳素基因：退回部分本剂耐受增量
+        // 稳定催乳素基因：按本剂 outcome 实际 severity × 份数退回（勿写死普通催乳素单剂）
         if (__instance is IngestionOutcomeDoer_GiveHediff tolGiver
             && tolGiver.hediffDef == EMDefOf.EM_Prolactin_Tolerance
             && pawn?.health?.hediffSet != null)
@@ -302,7 +302,8 @@ public static class ProlactinAddictionPatch
                 var tol = pawn.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_Prolactin_Tolerance);
                 if (tol != null)
                 {
-                    float refund = EqualMilkingSettings.ProlactinToleranceGainPerDose * (1f - geneMult);
+                    float doseSev = Mathf.Max(0f, tolGiver.severity) * Mathf.Max(1, ingestedCount);
+                    float refund = doseSev * (1f - geneMult);
                     tol.Severity = Mathf.Max(0f, tol.Severity - refund);
                 }
             }
@@ -313,12 +314,12 @@ public static class ProlactinAddictionPatch
         var hediff = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating) as HediffWithComps;
         if (hediff == null)
             return;
-        // 耐受：本剂在 XML 中在 Lactating 之后添加，故当前已含本剂 +ProlactinToleranceGainPerDose。吃药前 t_before = 当前 - 该值。
-        float tBefore = Mathf.Max(0f, EqualMilkingSettings.GetProlactinTolerance(pawn) - EqualMilkingSettings.ProlactinToleranceGainPerDose);
+        // Lactating doer 在 XML 里排在 Tolerance 之前：本 Postfix 触发时本剂耐受尚未加上，当前值即 t_before。
+        float tBefore = EqualMilkingSettings.GetProlactinTolerance(pawn);
         float rawSeverity = giveHediff.severity;
 
-        // 已在产奶（L>ε）时再次注射：直接生效，不走吸收延迟。TryMergeWith 已对 L 加了 rawSeverity，此处只补耐受后的增量 deltaS，故传 deltaS - rawSeverity 避免 L 重复累加。
-        // 勿用 hediff.Severity > rawSeverity 判断：Lactating initialSeverity≈0.9999 时 GiveHediff 后 Severity 可能已高于本剂 rawSeverity，但 L 仍为 0。
+        // 已在产奶（L>ε）时再次注射：直接生效，不走吸收延迟。
+        // TryMergeWith 已按 other.Severity（常≈rawSeverity）AddFromDrug；此处校正到目标 Δs（耐受公式），差值可正可负但不得把 L 打穿。
         HediffComp_EqualMilkingLactating lactComp = null;
         if (hediff.comps != null)
             foreach (var c in hediff.comps)
@@ -327,7 +328,11 @@ public static class ProlactinAddictionPatch
         {
             float deltaS = rawSeverity * EqualMilkingSettings.GetProlactinToleranceFactor(tBefore) * EqualMilkingSettings.GetRaceDrugDeltaSMultiplier(pawn);
             float deltaLOnly = deltaS - rawSeverity;
+            float lBefore = lactComp.CurrentLactationAmount;
             lactComp.AddFromDrug(deltaLOnly);
+            if (lactComp.CurrentLactationAmount < PoolModelConstants.LactationEndEpsilon
+                && lBefore > PoolModelConstants.LactationEndEpsilon)
+                lactComp.AddLactationBias(PoolModelConstants.LactationEndEpsilon + 0.01f - lactComp.CurrentLactationAmount);
             WorldComponent_EqualMilkingAbsorptionDelay.ApplyProlactinMoodEffects(pawn, rawSeverity);
             return;
         }

@@ -24,6 +24,9 @@ public class HediffWithComps_EqualMilkingLactating : HediffWithComps
         {
             try
             {
+                // 与 GetCurStage 同口径：不可挤奶类人走 vanilla 档
+                if (!pawn.IsMilkable() && pawn.RaceProps.Humanlike)
+                    return 0;
                 var comp = pawn.CompEquallyMilkable();
                 int raw = GetStageIndex(this.Severity, (comp?.Fullness ?? 0f) >= Mathf.Max(0.01f, comp?.maxFullness ?? 1f));
                 // 信息卡/原版会用 CurStageIndex 访问 def.stages[index]，必须落在 [0, def.stages.Count-1]，否则闪退
@@ -31,8 +34,9 @@ public class HediffWithComps_EqualMilkingLactating : HediffWithComps
                     return 0;
                 return Mathf.Min(raw, def.stages.Count - 1);
             }
-            catch
+            catch (Exception ex)
             {
+                Log.WarningOnce($"[MilkCum] CurStageIndex failed for {pawn?.LabelShort}: {ex.Message}", Gen.HashCombineInt(pawn?.thingIDNumber ?? 0, 0x4C53));
                 return 0;
             }
         }
@@ -45,12 +49,17 @@ public class HediffWithComps_EqualMilkingLactating : HediffWithComps
             this.GenStages();
         }
         base.PostTick();
+        // 放在 base 之后：本 tick 内 CompPostTick 可能改 Severity，收尾再钳制
+        if (!pawn.IsMilkable() && pawn.RaceProps.Humanlike && this.Severity > 1f)
+            this.Severity = 0.9999f;
     }
     public override bool TryMergeWith(Hediff other)
     {
         if (other == null || other.def != this.def)
             return false;
         this.Severity += other.Severity;
+        // 大剂量合并（≥1）：阶段表按整档显示「永久」等，对齐到整数档。
+        // 会抹掉原有小数进度（如 1.75→合并 1 → Floor(2.75)=2）；小剂量合并不 Floor，保留进度。
         if (other.Severity >= 1f)
             this.Severity = Mathf.Floor(this.Severity);
         if (other.Severity >= 1f || this.Severity >= 1f)
@@ -132,11 +141,9 @@ public class HediffWithComps_EqualMilkingLactating : HediffWithComps
                 GenStages();
             if (hediffStages == null || hediffStages.Length == 0)
                 return vanillaStage ?? (vanillaStage = new HediffStage { fertilityFactor = 0.05f });
+            // 只读：Severity 钳制见 PostTick，避免 UI/信息卡 getter 写副作用
             if (!pawn.IsMilkable() && pawn.RaceProps.Humanlike)
-            {
-                if (this.Severity > 1f) { this.Severity = 0.9999f; }
                 return vanillaStage ?? (vanillaStage = new HediffStage { fertilityFactor = 0.05f });
-            }
             var comp = pawn.CompEquallyMilkable();
             int raw = GetStageIndex(this.Severity, (comp?.Fullness ?? 0f) >= Mathf.Max(0.01f, comp?.maxFullness ?? 1f));
             int idx = Mathf.Clamp(raw, 0, hediffStages.Length - 1);
@@ -145,8 +152,9 @@ public class HediffWithComps_EqualMilkingLactating : HediffWithComps
                 stage.fertilityFactor = EqualMilkingSettings.LactationStageFertilityFactor;
             return stage;
         }
-        catch
+        catch (Exception ex)
         {
+            Log.WarningOnce($"[MilkCum] GetCurStage failed for {pawn?.LabelShort}: {ex.Message}", Gen.HashCombineInt(pawn?.thingIDNumber ?? 0, 0x4753));
             return vanillaStage ?? (vanillaStage = new HediffStage { fertilityFactor = 0.05f });
         }
     }
@@ -174,6 +182,8 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     private int lastMilkingLStimulusDayTick = -1;
     /// <summary>耐受动态：有效耐受 E∈[0,1]，dE/dt = μ·L − ν·E；用于 E_tol 计算。</summary>
     private float effectiveToleranceE;
+    /// <summary>药物诱发泌乳累计 tick（不因补药重置 ageTicks）；供长期药物泌乳心情。</summary>
+    private int drugLactationAccumulatedTicks;
     /// <summary>上次判定时是否为永久泌乳，用于从非永久变为永久时 SetDirty 刷新阶段名。</summary>
     private bool cachedWasPermanentLactation;
 
@@ -235,10 +245,12 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         Scribe_Values.Look(ref milkingLStimulusAccumulatedThisDay, "EM.MilkingLStimulusAccumulatedThisDay", 0f);
         Scribe_Values.Look(ref lastMilkingLStimulusDayTick, "EM.LastMilkingLStimulusDayTick", -1);
         Scribe_Values.Look(ref effectiveToleranceE, "EM.EffectiveToleranceE", 0f);
+        Scribe_Values.Look(ref drugLactationAccumulatedTicks, "EM.DrugLactationAccumulatedTicks", 0);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             currentInflammation = Mathf.Max(0f, currentInflammation);
             effectiveToleranceE = Mathf.Clamp01(effectiveToleranceE);
+            drugLactationAccumulatedTicks = Mathf.Max(0, drugLactationAccumulatedTicks);
         }
     }
 
@@ -485,10 +497,10 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     /// <summary>当前 L 下的每日衰减（用于显示）。</summary>
     public float GetDailyLactationDecay() => GetDailyLactationDecay(currentLactationAmount);
 
-    /// <summary>吃药时进水：ΔL = Δs × C_dose。Δs 为本次实际生效的 Lactating 严重度增量（已包含一次耐受削弱）。</summary>
+    /// <summary>吃药时进水：ΔL = Δs × C_dose。Δs 为本次实际生效的 Lactating 严重度增量（已包含一次耐受削弱）。允许负值校正，但 L 不下穿 0。</summary>
     public void AddFromDrug(float deltaSeverity)
     {
-        currentLactationAmount += deltaSeverity * PoolModelConstants.DoseToLFactor;
+        currentLactationAmount = Mathf.Max(0f, currentLactationAmount + deltaSeverity * PoolModelConstants.DoseToLFactor);
     }
 
     /// <summary>分娩时累加：L += 基础值 × 胎生基因（不乘有效药效系数）。</summary>
@@ -504,6 +516,9 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         currentLactationAmount = Mathf.Max(0f, currentLactationAmount + amount);
     }
 
+    /// <summary>药物诱发泌乳已持续 tick（补药不重置）。</summary>
+    public int DrugLactationAccumulatedTicks => drugLactationAccumulatedTicks;
+
     public override void CompPostTick(ref float severityAdjustment)
     {
         if (!Pawn.IsMilkable())
@@ -511,6 +526,10 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             base.CompPostTick(ref severityAdjustment);
             return;
         }
+        if (Pawn.HasDrugInducedLactation())
+            drugLactationAccumulatedTicks++;
+        else
+            drugLactationAccumulatedTicks = 0;
         // 水池模型（L 驱动）：每 200 tick 更新。永久泌乳/动物：不衰减 L，仅 L≤0 时设为基础值，避免池满时流速=0 仍衰减导致 L→0→重置 的波动。见 记忆库/要点.md。
         if (Pawn.IsHashIntervalTick(200))
         {
@@ -549,6 +568,7 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     private void ResetAndRemoveLactating()
     {
         currentLactationAmount = 0f;
+        drugLactationAccumulatedTicks = 0;
         CompEquallyMilkable?.ClearPools();
         Pawn.health.RemoveHediff(parent);
     }
@@ -879,12 +899,12 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         if (fullness < Charge) Parent?.OnGathered(Charge - fullness);
         this.Charge = fullness;
     }
-    /// <summary>吸奶/消费后：仅将 Charge 同步为当前池总满度，并触发 OnGathered（不按比例缩放池，因已由 DrainForConsume 按对按侧扣过）。</summary>
-    public void SyncChargeFromPool()
+    /// <summary>吸奶/消费后：将 Charge 同步为当前池总满度。triggerGathered 默认 true；逐 tick 吸奶应传 false，避免打满当日 L 刺激。</summary>
+    public void SyncChargeFromPool(bool triggerGathered = true)
     {
         float oldCharge = Charge;
         Charge = CompEquallyMilkable != null ? CompEquallyMilkable.Fullness : 0f;
-        if (CompEquallyMilkable != null && oldCharge > Charge)
+        if (triggerGathered && CompEquallyMilkable != null && oldCharge > Charge)
             Parent?.OnGathered(oldCharge - Charge);
     }
     new public HediffCompProperties_EqualMilkingLactating Props

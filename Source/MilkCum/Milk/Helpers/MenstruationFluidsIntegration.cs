@@ -15,7 +15,7 @@ public static class MenstruationFluidsIntegration
 {
 	public static void ApplyPatches(Harmony harmony)
 	{
-		if (ModLister.GetModWithIdentifier("eltoro.rjw.menstruation.fluids") == null) return;
+		if (!ModsConfig.IsActive("eltoro.rjw.menstruation.fluids")) return;
 		try
 		{
 			var t = AccessTools.TypeByName("RJW_Menstruation_Fluids.Patch_Utility_DrawBreastIcon_MilkLeakOverlay");

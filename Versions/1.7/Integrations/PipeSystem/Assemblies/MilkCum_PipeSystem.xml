@@ -8,12 +8,10 @@
             <summary>有挤奶台但未接到牛奶管网储存时提示（动物奶进管道；人奶仍落格）。</summary>
         </member>
         <member name="M:MilkCum.PipeSystem.ApplyPatches.Building_Milking_PlaceMilkThing_Patch.Prefix(MilkCum.Core.Building_Milking,Verse.Thing@)">
-            <summary>人奶（带 producer 且为人类）不进入管道/大桶，直接放置；动物奶才进入管道。</summary>
+            <summary>人奶/精液不进管道（含关产主标签时）；动物奶才进管道。</summary>
         </member>
         <member name="T:MilkCum.PipeSystem.ApplyPatches.ThingWithComps_DrawAt_Patch">
-            <summary>
-            Actually draw the damn attachments
-            </summary>
+            <summary>为本模带 attachments 的建筑画附加图；用 Def 集合 O(1) 判重，避免每帧字符串比较。</summary>
         </member>
         <member name="M:MilkCum.PipeSystem.Alert_NoStorage_Patch.ThingsList_Postfix(System.Collections.Generic.List{Verse.Thing}@)">
             <summary>

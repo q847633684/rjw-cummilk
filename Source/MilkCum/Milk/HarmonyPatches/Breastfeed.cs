@@ -49,11 +49,8 @@ public static class FillTabPatch
         for (int i = 0; i < codes.Count; i++)
         {
             if (!codes[i].Calls(original)) continue;
-            // 栈上应为 [list, predicate]；仅当前一指令为加载委托时替换，避免 Ludeon 改 IL 后误替换
+            // 栈上 [list, predicate]：predicate 可能来自 newobj/ldsfld/ldftn，不假定前一条是 ldftn
             if (i < 1) break;
-            CodeInstruction prev = codes[i - 1];
-            if (prev.opcode != OpCodes.Ldftn && prev.opcode != OpCodes.Ldvirtftn && prev.opcode != OpCodes.Ldnull)
-                break;
             codes[i] = new CodeInstruction(OpCodes.Pop);
             codes.Insert(i + 1, new CodeInstruction(OpCodes.Ldarg_0));
             codes.Insert(i + 2, new CodeInstruction(OpCodes.Call, hideInAutoFeed));
@@ -153,8 +150,14 @@ public static class ChildcareUtility_Patch
             __result = false;
             return;
         }
+        // 仅放开「非人类」限制；倒地/精神崩溃等仍不可哺
         if (reason == ChildcareUtility.BreastfeedFailReason.MomNotHumanLike)
         {
+            if (mom.Downed || mom.InMentalState)
+            {
+                __result = false;
+                return;
+            }
             reason = null;
             __result = true;
         }
@@ -231,10 +234,11 @@ public static class ChildcareUtility_Patch
         return codes.AsEnumerable();
     }
     [HarmonyPrefix]
-    [HarmonyPatch(nameof(ChildcareUtility.CanFeedBaby))] //TODO Skip if fed by food
+    [HarmonyPatch(nameof(ChildcareUtility.CanFeedBaby))]
     public static bool CanFeedBaby_Prefix(ref bool __result, Pawn feeder, Pawn baby, ref ChildcareUtility.BreastfeedFailReason? reason)
     {
-        if (!feeder.AllowedToBreastFeed(baby))
+        // 仅限制「用自己的奶哺乳」；奶瓶/食品喂养不走吸奶名单
+        if (feeder.IsLactating() && feeder.IsMilkable() && !feeder.AllowedToBreastFeed(baby))
         {
             reason = ChildcareUtility.BreastfeedFailReason.BabyForbiddenToMom;
             __result = false;
@@ -314,18 +318,22 @@ public static class HediffComp_Chargeable_Patch
             float nutriPerPool = MilkNutrition.PerPoolUnit(__instance.Pawn);
             // 无营养奶（药物等）：按池单位直接扣，返回扣掉的池量供进度用
             bool nonFood = (__instance.Pawn.MilkDef()?.ingestible?.CachedNutrition ?? 0f) <= 1E-6f;
+            float stackMult = Mathf.Max(0.01f, EqualMilkingSettings.GetLactatingStackYieldMultiplier(__instance.Pawn));
+            // 堆叠倍率抬的是「喂给婴儿的营养」，池仍按未乘倍率扣；先除倍率再算 poolWanted，使返回值≈desiredCharge
+            float nutritionWanted = desiredCharge / stackMult;
             float poolWanted = nonFood || nutriPerPool <= 1E-6f
-                ? desiredCharge
-                : desiredCharge / nutriPerPool;
+                ? nutritionWanted
+                : nutritionWanted / nutriPerPool;
             float drained;
             var comp = __instance.Pawn.CompEquallyMilkable();
             if (comp != null)
             {
-                drained = Mathf.Min(poolWanted, __instance.Charge);
+                // DrainForConsume 自带水位截断；勿用可能滞后的 Charge 再截一次
                 var drainedKeys = new List<string>();
-                drained = comp.DrainForConsume(drained, drainedKeys);
+                drained = comp.DrainForConsume(poolWanted, drainedKeys);
                 (__instance.parent as HediffWithComps_EqualMilkingLactating)?.OnGatheredLetdownByKeys(drainedKeys);
-                lactating.SyncChargeFromPool();
+                // 只同步 Charge，勿每 tick OnGathered（否则瞬间打满当日 L 刺激与 Severity）
+                lactating.SyncChargeFromPool(triggerGathered: false);
             }
             else
             {
@@ -333,7 +341,7 @@ public static class HediffComp_Chargeable_Patch
                 lactating.SetMilkFullness(Mathf.Max(0f, __instance.Charge - drained));
             }
             float yielded = nonFood ? drained : drained * nutriPerPool;
-            __result = yielded * EqualMilkingSettings.GetLactatingStackYieldMultiplier(__instance.Pawn);
+            __result = Mathf.Min(desiredCharge, yielded * stackMult);
             return false;
         }
         return true;

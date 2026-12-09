@@ -8,9 +8,14 @@ using static MilkCum.Milk.Helpers.Constants;
 
 namespace MilkCum.UI;
 
-/// <summary>种族覆盖子 Tab：白名单、黑名单。流速倍率已移至设置「RJW」区块与乳房容量一起。</summary>
+/// <summary>种族覆盖子 Tab：白名单、黑名单。跨帧保留输入 buffer，失焦后再写回列表。</summary>
 public class Widget_RaceOverrides
 {
+	string raceAlwaysBuffer;
+	string raceNeverBuffer;
+	bool alwaysFocused;
+	bool neverFocused;
+
 	private static List<string> ParseCommaSeparatedDefNames(string text)
 	{
 		var list = new List<string>();
@@ -23,23 +28,50 @@ public class Widget_RaceOverrides
 		return list;
 	}
 
+	static string JoinList(List<string> src) => string.Join(", ", src ?? new List<string>());
+
 	public void Draw(Rect inRect)
 	{
 		var list = new Listing_Standard { maxOneColumn = true, ColumnWidth = inRect.width - 20f };
 		list.Begin(inRect);
 		list.Label("EM.RaceOverridesSection".Translate());
 		list.Gap(4f);
-		string raceAlways = string.Join(", ", EqualMilkingSettings.raceCanAlwaysLactate ?? new List<string>());
+
 		Rect rAlways = list.GetRect(UNIT_SIZE);
 		Widgets.Label(rAlways.LeftHalf(), "EM.RaceCanAlwaysLactate".Translate());
-		raceAlways = Widgets.TextField(rAlways.RightHalf(), raceAlways, 128);
-		EqualMilkingSettings.raceCanAlwaysLactate = ParseCommaSeparatedDefNames(raceAlways);
+		Rect fieldAlways = rAlways.RightHalf();
+		bool focusAlways = Mouse.IsOver(fieldAlways) || GUI.GetNameOfFocusedControl() == "EM_RaceAlways";
+		if (!alwaysFocused)
+			raceAlwaysBuffer = JoinList(EqualMilkingSettings.raceCanAlwaysLactate);
+		GUI.SetNextControlName("EM_RaceAlways");
+		raceAlwaysBuffer = Widgets.TextField(fieldAlways, raceAlwaysBuffer ?? "", 256);
+		if (alwaysFocused && !focusAlways)
+			EqualMilkingSettings.raceCanAlwaysLactate = ParseCommaSeparatedDefNames(raceAlwaysBuffer);
+		alwaysFocused = focusAlways;
 		list.Gap(6f);
-		string raceNever = string.Join(", ", EqualMilkingSettings.raceCannotLactate ?? new List<string>());
+
 		Rect rNever = list.GetRect(UNIT_SIZE);
 		Widgets.Label(rNever.LeftHalf(), "EM.RaceCannotLactate".Translate());
-		raceNever = Widgets.TextField(rNever.RightHalf(), raceNever, 128);
-		EqualMilkingSettings.raceCannotLactate = ParseCommaSeparatedDefNames(raceNever);
+		Rect fieldNever = rNever.RightHalf();
+		bool focusNever = Mouse.IsOver(fieldNever) || GUI.GetNameOfFocusedControl() == "EM_RaceNever";
+		if (!neverFocused)
+			raceNeverBuffer = JoinList(EqualMilkingSettings.raceCannotLactate);
+		GUI.SetNextControlName("EM_RaceNever");
+		raceNeverBuffer = Widgets.TextField(fieldNever, raceNeverBuffer ?? "", 256);
+		if (neverFocused && !focusNever)
+			EqualMilkingSettings.raceCannotLactate = ParseCommaSeparatedDefNames(raceNeverBuffer);
+		neverFocused = focusNever;
+
 		list.End();
+	}
+
+	/// <summary>设置窗关闭/切 Tab 时把 buffer 落盘到列表。</summary>
+	public void CommitBuffers()
+	{
+		if (raceAlwaysBuffer != null)
+			EqualMilkingSettings.raceCanAlwaysLactate = ParseCommaSeparatedDefNames(raceAlwaysBuffer);
+		if (raceNeverBuffer != null)
+			EqualMilkingSettings.raceCannotLactate = ParseCommaSeparatedDefNames(raceNeverBuffer);
+		alwaysFocused = neverFocused = false;
 	}
 }

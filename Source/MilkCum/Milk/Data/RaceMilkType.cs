@@ -28,6 +28,17 @@ public class RaceMilkType : IExposable
         if (thingDef == null) return;
         this.milkTypeDefName = thingDef.defName;
     }
+
+    /// <summary>深拷贝，避免把 defaultMilkProducts 字典内实例直接交给 UI 改脏。</summary>
+    public RaceMilkType Clone()
+    {
+        return new RaceMilkType
+        {
+            isMilkable = isMilkable,
+            milkTypeDefName = milkTypeDefName,
+            milkAmount = milkAmount
+        };
+    }
     public void ExposeData()
     {
         Scribe_Values.Look<bool>(ref isMilkable, "isMilkable", defaultIsMilkable, false);

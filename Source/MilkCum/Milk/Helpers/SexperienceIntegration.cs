@@ -17,7 +17,7 @@ public static class SexperienceIntegration
 	{
 		if (_resolved) return;
 		_resolved = true;
-		if (ModLister.GetModWithIdentifier("rjw.sexperience") == null) return;
+		if (!ModsConfig.IsActive("rjw.sexperience")) return;
 		_sexSkill = DefDatabase<SkillDef>.GetNamedSilentFail("Sex");
 	}
 

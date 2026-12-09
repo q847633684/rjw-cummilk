@@ -38,22 +38,22 @@ public class Alert_MilkingPipeDisconnected : Alert
 		PipeNetDef milkNet = DefDatabase<PipeNetDef>.GetNamedSilentFail("EM_MilkNet");
 		if (milkNet == null) return AlertReport.Inactive;
 
-		bool anyLactatingAnimal = false;
+		// 仅当存在会产「动物奶管网」产物的可挤单位时才警报（排除人类/机械体；人奶本就不进 EM_MilkNet）
+		bool anyPipeMilkAnimal = false;
 		foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
 		{
 			if (p.Faction != Faction.OfPlayer) continue;
-			if (p.RaceProps.Humanlike) continue;
-			if (p.IsLactating() && p.IsMilkable())
-			{
-				anyLactatingAnimal = true;
-				break;
-			}
+			if (p.RaceProps.Humanlike || p.RaceProps.IsMechanoid) continue;
+			if (!p.IsLactating() || !p.IsMilkable()) continue;
+			ThingDef milk = p.MilkDef();
+			if (milk == null || milk == EMDefOf.EM_HumanMilk) continue;
+			anyPipeMilkAnimal = true;
+			break;
 		}
-		if (!anyLactatingAnimal) return AlertReport.Inactive;
+		if (!anyPipeMilkAnimal) return AlertReport.Inactive;
 
-		foreach (Thing t in map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial))
+		foreach (Building_Milking milking in map.listerBuildings.AllBuildingsColonistOfClass<Building_Milking>())
 		{
-			if (t is not Building_Milking milking) continue;
 			if (!milking.Spawned) continue;
 			if (!milking.IsConnectedToPipeNetStorage(milkNet))
 				culprits.Add(milking);

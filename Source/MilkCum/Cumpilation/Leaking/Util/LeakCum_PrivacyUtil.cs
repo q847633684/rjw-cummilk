@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Cumpilation.Reactions;
+using RimWorld;
 using Verse;
 
 namespace Cumpilation.Leaking;
@@ -15,6 +16,10 @@ public static class LeakCum_PrivacyUtil
 		{
 			if (item is not Pawn p || p.RaceProps.Animal || p.RaceProps.IsMechanoid || exclude.Contains(p))
 				continue;
+			if (p.Dead || p.Downed || !p.Awake()) continue;
+			if (p.health?.capacities != null
+			    && p.health.capacities.GetLevel(PawnCapacityDefOf.Sight) <= 0f)
+				continue;
 			if (CumpilationLineOfSight(pos, p.Position, map))
 			{
 				pawn = p;
@@ -25,7 +30,7 @@ public static class LeakCum_PrivacyUtil
 		return false;
 	}
 
-	/// <summary>原版视线通畅，且路径上无带 BlocksLineOfSight 扩展的物体。</summary>
+	/// <summary>原版视线通畅，且路径上无带 BlocksLineOfSight 扩展的物体（敞开的门不算挡视线）。</summary>
 	public static bool CumpilationLineOfSight(IntVec3 start, IntVec3 end, Map map)
 	{
 		if (!GenSight.LineOfSight(start, end, map))
@@ -36,8 +41,10 @@ public static class LeakCum_PrivacyUtil
 			List<Thing> thingList = map.thingGrid.ThingsListAtFast(c);
 			for (int i = 0; i < thingList.Count; i++)
 			{
-				if (SightBlockerCache.LOSBlockingDefs.Contains(thingList[i].def))
-					return false;
+				Thing t = thingList[i];
+				if (!SightBlockerCache.LOSBlockingDefs.Contains(t.def)) continue;
+				if (t is Building_Door door && door.Open) continue;
+				return false;
 			}
 		}
 		return true;

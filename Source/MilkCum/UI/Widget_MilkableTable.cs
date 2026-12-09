@@ -32,10 +32,17 @@ public class Widget_MilkableTable
 	IEnumerable<ThingDef> cachedItemDefs;
 	List<ThingDef> cachedFilteredRows;
 	string cachedFilterKey;
+	readonly Dictionary<string, string> milkAmountBuffers = new();
 
 	public Widget_MilkableTable(Dictionary<string, RaceMilkType> namesToProducts)
 	{
 		this.namesToProducts = namesToProducts;
+	}
+
+	void InvalidateFilterCache()
+	{
+		cachedFilteredRows = null;
+		cachedFilterKey = null;
 	}
 
 	static float TotalRowWidth => (WIcon + WName + WCheck + WProduct + WAmount) * UNIT_SIZE;
@@ -45,9 +52,9 @@ public class Widget_MilkableTable
 		float y = inRect.y;
 		// 批量操作
 		WidgetRow widgetRow = new(inRect.x, y, UIDirection.RightThenDown, inRect.width);
-		if (widgetRow.ButtonText(Lang.Join(Lang.Allow, Lang.All), null, true, true, true, null)) AllowMilkAll();
-		if (widgetRow.ButtonText(Lang.ResetAll, null, true, true, true, null)) RestoreVanilla();
-		if (widgetRow.ButtonText(Lang.Join(Lang.Forbid, Lang.All), null, true, true, true, null)) ForbidMilkAll();
+		if (widgetRow.ButtonText(Lang.Join(Lang.Allow, Lang.All), null, true, true, true, null)) { AllowMilkAll(); InvalidateFilterCache(); }
+		if (widgetRow.ButtonText(Lang.ResetAll, null, true, true, true, null)) { RestoreVanilla(); InvalidateFilterCache(); }
+		if (widgetRow.ButtonText(Lang.Join(Lang.Forbid, Lang.All), null, true, true, true, null)) { ForbidMilkAll(); InvalidateFilterCache(); }
 		y += UNIT_SIZE + 2f;
 
 		// 类型芯片 + 名字搜索
@@ -137,11 +144,18 @@ public class Widget_MilkableTable
 				int i = 0;
 				foreach (ThingDef pawnDef in list)
 				{
-					RaceMilkType product = namesToProducts.GetWithFallback(pawnDef.defName, new RaceMilkType());
+					if (!namesToProducts.TryGetValue(pawnDef.defName, out RaceMilkType product))
+					{
+						product = EqualMilkingSettings.GetDefaultMilkProduct(pawnDef);
+						namesToProducts[pawnDef.defName] = product;
+					}
 					Rect row = new(0f, y, viewW, UNIT_SIZE);
 					if (i % 2 == 1)
 						Widgets.DrawHighlight(row);
+					bool wasMilkable = product.isMilkable;
 					DrawDataRow(row, pawnDef, product, cachedItemDefs);
+					if (wasMilkable != product.isMilkable)
+						InvalidateFilterCache();
 					y += UNIT_SIZE;
 					i++;
 				}
@@ -226,8 +240,10 @@ public class Widget_MilkableTable
 		if (!milkable) return;
 
 		SetupSelectProductButton(productR.ContractedBy(1f), pawnDef, itemDefs);
-		string text = product.milkAmount.ToString();
+		if (!milkAmountBuffers.TryGetValue(pawnDef.defName, out string text) || text == null)
+			text = product.milkAmount.ToString();
 		Widgets.TextFieldNumeric(amountR.ContractedBy(1f), ref product.milkAmount, ref text, 1, 99999);
+		milkAmountBuffers[pawnDef.defName] = text;
 	}
 
 	static Rect Cell(Rect row, float widthsBefore, float widthUnits)
@@ -257,9 +273,10 @@ public class Widget_MilkableTable
 
 		if (Widgets.ButtonText(buttonRect, "        " + milkProductDef.DisplayText(), true, true, true, TextAnchor.MiddleLeft))
 		{
+			Vector2 screen = GUIUtility.GUIToScreenPoint(new Vector2(buttonRect.x, buttonRect.y));
 			Window_Search searchWindow = new(namesToProducts[currentOptionDef.defName].SetMilkType)
 			{
-				windowRect = new Rect(buttonRect.x, buttonRect.y, buttonRect.width, 500)
+				windowRect = new Rect(screen.x, screen.y, Mathf.Max(buttonRect.width, 280f), 500f)
 			};
 			Find.WindowStack.Add(searchWindow);
 		}

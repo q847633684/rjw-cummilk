@@ -15,7 +15,8 @@ public class ThoughtWorker_LongTimeNotMilked : ThoughtWorker
         if (p?.RaceProps?.Humanlike != true) return ThoughtState.Inactive;
         var comp = p.CompEquallyMilkable();
         if (comp == null || !p.IsLactating()) return ThoughtState.Inactive;
-        if (comp.Fullness < 0.3f) return ThoughtState.Inactive;
+        float maxF = UnityEngine.Mathf.Max(0.01f, comp.maxFullness);
+        if (comp.Fullness / maxF < 0.3f) return ThoughtState.Inactive;
         int lastTick = comp.LastGatheredTick;
         if (lastTick < 0) return ThoughtState.Inactive;
         int elapsed = Find.TickManager.TicksGame - lastTick;

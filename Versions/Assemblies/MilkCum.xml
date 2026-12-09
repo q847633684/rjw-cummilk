@@ -19,6 +19,9 @@
         <member name="F:MilkCum.Core.EMDefOf.EM_NursedSomeone">
             <summary>3.1：哺乳者获得「哺乳了某人」记忆，用于社交/关系。</summary>
         </member>
+        <member name="M:MilkCum.Core.EqualMilking.WarnIfMilkingDefsAlreadyOverridden">
+            <summary>启动覆写前检测其它模组是否已改过挤奶/泌乳 Def，便于排查共存冲突（仍继续覆写为本模类型）。</summary>
+        </member>
         <member name="T:MilkCum.Core.EqualMilkingDefaultsDef">
             <summary>建议 22：关键默认值 Def，供「从 Def 加载默认」使用；若 XML 未加载则用 GetBuiltinDefaults()。其他 mod 可 patch GetBuiltinDefaults 改内置值。</summary>
         </member>
@@ -591,11 +594,7 @@
             </summary>
         </member>
         <member name="M:MilkCum.Milk.HarmonyPatches.HaulAIUtility_Patch.HaulToCellStorageJob_Prefix(Verse.AI.Job@,Verse.Pawn,Verse.Thing,Verse.IntVec3,System.Boolean)">
-            <summary>
-            Fix starting job 10 time error when trying to fill hopper with labeled human milk
-            This fixes a missing check in vanilla code
-            </summary>
-            <summary>1.7：HaulAIUtility 在 Verse.AI；签名含 Pawn p 与 fitInStoreCell。</summary>
+            <summary>补上原版漏掉的 IsValidStorageFor。1.7：HaulAIUtility 在 Verse.AI，签名含 Pawn 与 fitInStoreCell。</summary>
         </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.CompMilkable_Patch">
             <summary>
@@ -618,9 +617,9 @@
         <member name="T:MilkCum.Milk.HarmonyPatches.Hediff_Pregnant_Patch">
             <summary>1.7：Hediff_Pregnant 在 Verse（不再在 RimWorld）。</summary>
         </member>
-        <member name="M:MilkCum.Milk.HarmonyPatches.Hediff_Pregnant_Patch.DoBirthSpawn_Prefix(Verse.Pawn,Verse.Pawn)">
+        <member name="M:MilkCum.Milk.HarmonyPatches.Hediff_Pregnant_Patch.DoBirthSpawn_Postfix(Verse.Pawn,Verse.Pawn)">
             <summary>
-            设计原则 2/7：仅 Prefix 挂接，不替换原版 DoBirthSpawn。分娩结束时为母亲添加 Lactating 并调用 ApplyBirthPoolValues；动物与人类（Biotech）统一处理。
+            设计原则 2/7：仅 Postfix 挂接，不替换原版 DoBirthSpawn。分娩成功结束后再为母亲添加 Lactating / 初始化水池，避免 Prefix 在中途被其它模组拦截时误加，也减少与原版事后 AddHediff 的双次合并。
             1.7 签名：DoBirthSpawn(Pawn mother, Pawn father)。
             </summary>
         </member>
@@ -1703,6 +1702,9 @@
             </summary>
             <param name="__result">The place to stand near a bucket</param>
             <returns>Run original method</returns>
+        </member>
+        <member name="T:Cumpilation.Leaking.Patch_GetDrawParms">
+            <summary>1.7：PawnRenderer.GetDrawParms(...) → PawnDrawParms（非 public，只能用字符串名）；pawn 字段仍为 private。</summary>
         </member>
         <member name="T:Cumpilation.Leaking.Settings">
             <summary>

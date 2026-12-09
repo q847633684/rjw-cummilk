@@ -13,7 +13,12 @@ public class Building_Milking : Building_Storage
     }
     public bool CanBeUsedBy(Pawn pawn)
     {
-        return !this.IsForbiddenHeld(pawn) && (this.IsPowered || (pawn.RaceProps.Humanlike && pawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation)));
+        if (this.IsForbiddenHeld(pawn)) return false;
+        // 电动台断电不可用；无电力组件的手动台仅人类可操作
+        if (!IsPoweredOrManual) return false;
+        if (this.TryGetComp<CompPowerTrader>() != null)
+            return true;
+        return pawn.RaceProps.Humanlike && pawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation);
     }
     public float SpeedOffset()
     {

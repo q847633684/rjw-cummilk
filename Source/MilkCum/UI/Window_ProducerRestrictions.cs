@@ -47,7 +47,9 @@ public class Window_ProducerRestrictions : Window
 
 	public override Vector2 InitialSize => new(720f, 640f);
 
-	bool ShowMilkColumns => producer != null && (producer.gender == Gender.Female || producer.IsLactating());
+	bool ShowMilkColumns => producer != null
+		&& (producer.IsMilkable() || producer.IsLactating()
+			|| (producer.GetBreastPoolEntries()?.Count ?? 0) > 0);
 
 	bool ForCumProducts => producer != null && producer.gender == Gender.Male && !producer.IsLactating();
 

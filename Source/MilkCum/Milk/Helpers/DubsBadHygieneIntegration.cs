@@ -27,15 +27,12 @@ public static class DubsBadHygieneIntegration
 	private static bool _warnedMissingNeed;
 	private static bool _warnedMissingPawnNeed;
 
-	/// <summary>是否检测到 DBH 模组（全版或 Lite）。</summary>
+	/// <summary>是否检测到已启用的 DBH（全版或 Lite）。须用 IsActive，勿用 GetModWithIdentifier（已安装未启用也会非 null）。</summary>
 	public static bool IsDubsBadHygieneModPresent()
 	{
-		if (ModLister.GetModWithIdentifier("Dubwise.DubsBadHygiene") != null)
-			return true;
-		if (ModLister.GetModWithIdentifier("Dubwise.DubsBadHygiene.Lite") != null)
-			return true;
-		if (ModLister.GetModWithIdentifier("dubwise.dubsbadhygiene") != null)
-			return true;
+		if (ModsConfig.IsActive("Dubwise.DubsBadHygiene")) return true;
+		if (ModsConfig.IsActive("Dubwise.DubsBadHygiene.Lite")) return true;
+		if (ModsConfig.IsActive("dubwise.dubsbadhygiene")) return true;
 		return ModLister.AllInstalledMods.Any(m =>
 			m.Active && m.PackageIdPlayerFacing != null
 			&& m.PackageIdPlayerFacing.IndexOf("dubs", System.StringComparison.OrdinalIgnoreCase) >= 0
@@ -97,7 +94,16 @@ public static class DubsBadHygieneIntegration
 		{
 			Need need = pawn.needs.TryGetNeed(_cachedHygieneNeedDef);
 			if (need != null)
-				return 1f - need.CurLevelPercentage;
+			{
+				float risk = 1f - need.CurLevelPercentage;
+				if (EqualMilkingSettings.enableHotSpringHygieneBonus && risk > 0f)
+				{
+					Room room = pawn.GetRoom();
+					if (room != null && RoomHasHotSpring(room))
+						risk *= 0.5f;
+				}
+				return risk;
+			}
 			if (!_warnedMissingPawnNeed)
 			{
 				_warnedMissingPawnNeed = true;

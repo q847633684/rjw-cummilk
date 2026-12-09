@@ -41,9 +41,12 @@ public static class CumpilationIntegration
 				postfix: new HarmonyMethod(typeof(CumpilationIntegration), nameof(DeflateBucket_SpawnCum_Postfix)));
 		}
 
-		var makeThing = AccessTools.Method(typeof(ThingMaker), nameof(ThingMaker.MakeThing), new[] { typeof(ThingDef) });
+		// 原版只有 MakeThing(ThingDef, ThingDef stuff=null)，无单参数重载
+		var makeThing = AccessTools.Method(typeof(ThingMaker), nameof(ThingMaker.MakeThing), new[] { typeof(ThingDef), typeof(ThingDef) });
 		if (makeThing != null)
 			harmony.Patch(makeThing, postfix: new HarmonyMethod(typeof(CumpilationIntegration), nameof(ThingMaker_MakeThing_Postfix)));
+		else
+			Log.Warning("[MilkCum] ThingMaker.MakeThing(ThingDef, ThingDef) not found; cum producer tags skipped.");
 
 		var handleGatherer = AccessTools.Method(typeof(GatheringUtility), "HandleFluidGatherer");
 		if (handleGatherer != null)
@@ -59,10 +62,14 @@ public static class CumpilationIntegration
 	{
 		var building = gatherer as Building;
 		var link = building?.TryGetComp<CompCumBucketLink>();
-		if (link != null && link.Owner != null)
+		Pawn fromProps = AccessTools.Field(props?.GetType(), "pawn")?.GetValue(props) as Pawn;
+		// 共享卧室=混合：勿把所有人的精液记成第一床主
+		if (link != null && link.IsSharedRoom)
+			CumProducerForNextSpawn = null;
+		else if (link != null && link.Owner != null)
 			CumProducerForNextSpawn = link.Owner;
 		else
-			CumProducerForNextSpawn = AccessTools.Field(props?.GetType(), "pawn")?.GetValue(props) as Pawn;
+			CumProducerForNextSpawn = fromProps;
 	}
 
 	static void Gathering_HandleFluidGatherer_Postfix()

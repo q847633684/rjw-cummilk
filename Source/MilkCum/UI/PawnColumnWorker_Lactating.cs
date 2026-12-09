@@ -24,8 +24,12 @@ public class PawnColumnWorker_Lactating : PawnColumnWorker_Icon
     {
         Hediff lactating = pawn.health?.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Lactating);
         if (lactating == null) return null;
-        if (lactating.Severity < 1) { return Lang.Lactating + "\n" + "ConfigurableSeverity".Translate().Replace("{0}", lactating.Severity.ToString("F2")); }
-        if (lactating.Severity >= 1) { return Lang.Lactating + "(" + Lang.Permanent + ")" + " x" + lactating.Severity.ToString("F0"); }
-        return null;
+        var comp = lactating.TryGetComp<HediffComp_EqualMilkingLactating>();
+        if (comp?.IsPermanentLactation == true)
+            return Lang.Lactating + "(" + Lang.Permanent + ")" + " x" + lactating.Severity.ToString("F0");
+        if (lactating.Severity < 1)
+            return Lang.Lactating + "\n" + "ConfigurableSeverity".Translate().Replace("{0}", lactating.Severity.ToString("F2"));
+        string days = comp != null && comp.RemainingDays > 0f ? comp.RemainingDays.ToString("F1") + "d" : lactating.Severity.ToString("F2");
+        return Lang.Lactating + " x" + days;
     }
 }

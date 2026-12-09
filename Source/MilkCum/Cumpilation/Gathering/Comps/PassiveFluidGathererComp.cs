@@ -98,16 +98,20 @@ namespace Cumpilation.Gathering
             {
                 if (Rand.Value > Props.cleanChance) continue;
 
-                Pawn producer = FilthProducerRegistry.GetAndRemove(filth.Map, filth.Position, filth.def);
+                // 先 Peek 再决定是否吸收，避免跳过他人污物时误删产主登记
+                Pawn producer = FilthProducerRegistry.Peek(filth.Map, filth.Position, filth.def);
                 if (bedOwner != null && producer != null && producer != bedOwner)
                     continue;
+                FilthProducerRegistry.GetAndRemove(filth.Map, filth.Position, filth.def);
 
                 var key = (filth.def, producer);
+                // Filth 层数在 thickness；stackCount 恒为 1
+                int layers = filth.thickness > 0 ? filth.thickness : 1;
                 filth.DeSpawn();
                 if (GatheredFilth.TryGetValue(key, out var existing))
-                    GatheredFilth[key] = existing + filth.stackCount;
+                    GatheredFilth[key] = existing + layers;
                 else
-                    GatheredFilth[key] = filth.stackCount;
+                    GatheredFilth[key] = layers;
 
                 if (Props.cleanAtmostOne) return;
             }

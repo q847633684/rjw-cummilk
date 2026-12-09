@@ -85,16 +85,20 @@ public static class CompAssignableToPawn_Box_Patch
         IEnumerable<ISexPartHediff> breasts = BreastsOf(pawn);
         if (!breasts.EnumerableNullOrEmpty())
         {
-            // Multiplier
-            float multiplier = breasts.Sum(b => b?.GetPartComp()?.FluidMultiplier ?? 0f);
-            if (multiplier == 0)
+            // 与 GetEffectiveBreastFluidMultiplier 同口径钳制，避免 FluidMultiplier==0 时 MilkAmount→0 死循环挤奶
+            float multiplier = 0f;
+            int n = 0;
+            foreach (var b in breasts)
             {
+                float m = b?.GetPartComp()?.FluidMultiplier ?? 0f;
+                multiplier += Mathf.Clamp(m, 0.1f, 3f);
+                n++;
+            }
+            if (n <= 0) return;
+            if (breasts.Sum(b => b?.GetPartComp()?.FluidMultiplier ?? 0f) <= 0f)
                 Alert_FluidMultiplier.Culprits.Add(pawn);
-            }
             else
-            {
                 Alert_FluidMultiplier.Culprits.Remove(pawn);
-            }
             __result *= multiplier;
         }
     }
@@ -102,6 +106,12 @@ public static class CompAssignableToPawn_Box_Patch
     [HarmonyPatch(nameof(ExtensionHelper.MilkDef))]
     public static bool GetMilkProductDef_Prefix(Pawn pawn, ref ThingDef __result)
     {
+        // 基因 / Anomaly 实体奶优先，勿被 RJW Fluid.consumable 截断
+        if (ModsConfig.AnomalyActive && pawn.IsEntity && EMDefOf.EM_AlienMilk != null)
+            return true;
+        if (pawn.genes?.GenesListForReading.Any(x => x.Active && x.def.defName.StartsWith(Constants.MILK_TYPE_PREFIX)) == true)
+            return true;
+
         __result = null;
         IEnumerable<ISexPartHediff> breasts = BreastsOf(pawn);
         if (!breasts.EnumerableNullOrEmpty())
@@ -134,19 +144,23 @@ public static class Hediff_BasePregnancy_Patch
     [HarmonyPatch(nameof(Hediff_BasePregnancy.PostBirth))]
     public static void PostBirth_Prefix(Pawn mother, Pawn baby)
     {
+        if (mother?.health?.hediffSet == null) return;
         if (mother.IsMilkable())
         {
             Hediff lactating = mother.health.GetOrAddHediff(HediffDefOf.Lactating, mother.GetBreastOrChestPart());
             if (lactating != null)
-            {
                 lactating.Severity = Mathf.Max(lactating.Severity, 0.9999f);
-            }
             PoolModelBirthHelper.ApplyBirthPoolValues(mother);
             ExtensionHelper.TryGiveFirstLactationBirthMemory(mother);
         }
-        if (mother.IsInLactatingState() && mother.CompEquallyMilkable() is CompEquallyMilkable comp && mother.CanBreastfeedEver(baby))
+        // 新生儿进吸奶名单（EnsureAllowedLists 在已预填后不再回填子女）
+        if (baby != null && !baby.Destroyed
+            && mother.CompEquallyMilkable() is CompEquallyMilkable comp
+            && mother.CanBreastfeedEver(baby))
         {
-            // 谁可以使用我的奶：名单默认预填子女+伴侣
+            comp.EnsureAllowedLists();
+            if (!comp.allowedSucklers.Contains(baby))
+                comp.allowedSucklers.Add(baby);
         }
     }
 }

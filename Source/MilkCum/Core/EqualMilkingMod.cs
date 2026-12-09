@@ -51,7 +51,17 @@ public class EqualMilkingMod : Mod
 	}
 	public override void WriteSettings()
 	{
-		if (Settings != null) Settings.UpdateEqualMilkingSettings();
+		Settings?.CommitUiBuffers();
+		// 主菜单无 Current.Game 时勿跑 Update（PawnsFinder.AllMaps 会 NRE，导致 base.WriteSettings 不执行、改动丢失）
+		try
+		{
+			if (Settings != null && Current.Game != null)
+				Settings.UpdateEqualMilkingSettings();
+		}
+		catch (System.Exception ex)
+		{
+			Log.Warning($"[MilkCum] UpdateEqualMilkingSettings on WriteSettings: {ex.Message}");
+		}
 		base.WriteSettings();
 	}
 

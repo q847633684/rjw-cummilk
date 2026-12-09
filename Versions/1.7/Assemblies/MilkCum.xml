@@ -19,6 +19,9 @@
         <member name="F:MilkCum.Core.EMDefOf.EM_NursedSomeone">
             <summary>3.1：哺乳者获得「哺乳了某人」记忆，用于社交/关系。</summary>
         </member>
+        <member name="M:MilkCum.Core.EqualMilking.WarnIfMilkingDefsAlreadyOverridden">
+            <summary>启动覆写前检测其它模组是否已改过挤奶/泌乳 Def，便于排查共存冲突（仍继续覆写为本模类型）。</summary>
+        </member>
         <member name="T:MilkCum.Core.EqualMilkingDefaultsDef">
             <summary>建议 22：关键默认值 Def，供「从 Def 加载默认」使用；若 XML 未加载则用 GetBuiltinDefaults()。其他 mod 可 patch GetBuiltinDefaults 改内置值。</summary>
         </member>
@@ -136,6 +139,9 @@
         </member>
         <member name="F:MilkCum.Core.EqualMilkingSettings.mainTabIndex">
             <summary>0=常规(默认) 1=按种族 2=哺乳 3=健康 4=联动。见 记忆库/要点.md。</summary>
+        </member>
+        <member name="M:MilkCum.Core.EqualMilkingSettings.CommitUiBuffers">
+            <summary>关闭设置窗时提交跨帧输入 buffer（种族名单等）。</summary>
         </member>
         <member name="M:MilkCum.Core.EqualMilkingSettings.EnsureScribeDeepTypes">
             <summary>主菜单打开设置时存档节点可能尚未建立，补上空对象以免空引用。</summary>
@@ -480,6 +486,9 @@
         <member name="T:MilkCum.Milk.Data.MilkSettings">
             <summary>逐人：自挤手/机、被喂食。他人名单在 Comp。见 记忆库/要点.md。</summary>
         </member>
+        <member name="M:MilkCum.Milk.Data.RaceMilkType.Clone">
+            <summary>深拷贝，避免把 defaultMilkProducts 字典内实例直接交给 UI 改脏。</summary>
+        </member>
         <member name="T:MilkCum.Milk.Givers.JobGiver_ActiveSuckle">
             <summary>
             Allow non-humanlike to breastfeed
@@ -614,9 +623,9 @@
         <member name="T:MilkCum.Milk.HarmonyPatches.Hediff_Pregnant_Patch">
             <summary>1.7：Hediff_Pregnant 在 Verse（不再在 RimWorld）。</summary>
         </member>
-        <member name="M:MilkCum.Milk.HarmonyPatches.Hediff_Pregnant_Patch.DoBirthSpawn_Prefix(Verse.Pawn,Verse.Pawn)">
+        <member name="M:MilkCum.Milk.HarmonyPatches.Hediff_Pregnant_Patch.DoBirthSpawn_Postfix(Verse.Pawn,Verse.Pawn)">
             <summary>
-            设计原则 2/7：仅 Prefix 挂接，不替换原版 DoBirthSpawn。分娩结束时为母亲添加 Lactating 并调用 ApplyBirthPoolValues；动物与人类（Biotech）统一处理。
+            设计原则 2/7：仅 Postfix 挂接，不替换原版 DoBirthSpawn。分娩成功结束后再为母亲添加 Lactating / 初始化水池，避免 Prefix 在中途被其它模组拦截时误加，也减少与原版事后 AddHediff 的双次合并。
             1.7 签名：DoBirthSpawn(Pawn mother, Pawn father)。
             </summary>
         </member>
@@ -791,7 +800,7 @@
             <summary>勾选了 DBH 联动，但 NeedDef/小人 Need 不可用，已回退房间。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.DubsBadHygieneIntegration.IsDubsBadHygieneModPresent">
-            <summary>是否检测到 DBH 模组（全版或 Lite）。</summary>
+            <summary>是否检测到已启用的 DBH（全版或 Lite）。须用 IsActive，勿用 GetModWithIdentifier（已安装未启用也会非 null）。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.DubsBadHygieneIntegration.IsDubsBadHygieneActive">
             <summary>DBH 是否已加载（模组在列表或已解析到 Hygiene NeedDef）。用于是否显示设置项。</summary>
@@ -939,7 +948,7 @@
             <summary>健康页悬停（身体部位）：从 poolKey（如 part.def.defName）直接取该对乳房的池条目，不依赖 GetBreastList 中的 hediff。用于悬停「人类乳房」部位时显示左/右乳奶量。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetPoolEntriesForBreastPart(Verse.Pawn,Verse.BodyPartRecord)">
-            <summary>健康页悬停（身体部位）：从 BodyPartRecord 取该部位对应的池条目，用 part.def.defName 作 poolKey。无 RJW 乳房 hediff 时人类无对应池，返回空。</summary>
+            <summary>健康页悬停（身体部位）：匹配 GetBreastPoolEntries 的 baseKey_i_L/R（前缀 part.def.defName）。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetBreastOrChestPart(Verse.Pawn)">
             <summary>获取“乳房/胸部”身体部位，用于将 hediff 挂在健康页的乳房行。优先 Breast，否则 Chest（RJW），否则 Torso。无合适部位时返回 null（hediff 将显示为全身）。</summary>
@@ -971,8 +980,8 @@
         <member name="T:MilkCum.Milk.Helpers.IdeoIntegration">
             <summary>Ideology 软读 precept / 角色（无硬依赖 Issue 流程之外的 API）。</summary>
         </member>
-        <member name="M:MilkCum.Milk.Helpers.IdeoIntegration.NotifyMilked(Verse.Pawn,Verse.Pawn,System.Boolean)">
-            <summary>挤奶完成：神圣/牧场戒律 + 挤奶师 duty（乳母不在此——哺乳另走 NotifyConsensualNursing）。</summary>
+        <member name="M:MilkCum.Milk.Helpers.IdeoIntegration.NotifyMilked(Verse.Pawn,Verse.Pawn,System.Boolean,System.Single)">
+            <summary>挤奶完成：神圣/牧场戒律 + 挤奶师 duty。fullnessRatioBeforeDrain 为扣池前满度比例。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.IdeoIntegration.NotifyConsensualNursing(Verse.Pawn)">
             <summary>允许名单内吸奶/哺乳完成：神圣祝福；泌乳喂食方若为乳母角色得 duty（非工业挤奶）。</summary>
@@ -1053,7 +1062,7 @@
             <summary>建议 9：高耐受且当前泌乳量(L)偏低时，产生轻微挫败感心情。</summary>
         </member>
         <member name="T:MilkCum.Milk.Thoughts.ThoughtWorker_LongTermDrugLactation">
-            <summary>长期药物泌乳：药物诱发泌乳且持续超过约 15 天时显示情境心情。</summary>
+            <summary>长期药物泌乳：药物诱发泌乳累计超过约 15 天（不因补药重置 ageTicks）。</summary>
         </member>
         <member name="T:MilkCum.Milk.Thoughts.ThoughtWorker_LongTimeNotMilked">
             <summary>10.8-6：人类泌乳且奶量较多但超过 2 游戏日未被挤奶时显示不适心情。</summary>
@@ -1101,7 +1110,7 @@
             <summary>已从产奶表移除；保留类以免旧引用崩溃。自挤改在指定窗顶栏。</summary>
         </member>
         <member name="T:MilkCum.UI.PawnColumnWorker_MilkCanBeFed">
-            <summary>产奶表列：允许被自动喂食。仅婴儿/幼体显示。见 记忆库/要点.md。</summary>
+            <summary>产奶表列：允许被自动喂食（含成人哺乳 Job）。见 记忆库/要点.md。</summary>
         </member>
         <member name="T:MilkCum.UI.PawnColumnWorker_MilkEquivalentDose">
             <summary>殖民者列：当前等效剂量（只读，由 L 与公式推导）。</summary>
@@ -1179,7 +1188,10 @@
             <summary>奶标签表：与产奶表相同的固定列对齐。</summary>
         </member>
         <member name="T:MilkCum.UI.Widget_RaceOverrides">
-            <summary>种族覆盖子 Tab：白名单、黑名单。流速倍率已移至设置「RJW」区块与乳房容量一起。</summary>
+            <summary>种族覆盖子 Tab：白名单、黑名单。跨帧保留输入 buffer，失焦后再写回列表。</summary>
+        </member>
+        <member name="M:MilkCum.UI.Widget_RaceOverrides.CommitBuffers">
+            <summary>设置窗关闭/切 Tab 时把 buffer 落盘到列表。</summary>
         </member>
         <member name="T:MilkCum.UI.Window_ProducerRestrictions">
             <summary>
@@ -1202,7 +1214,7 @@
             <summary>
             泌乳期乳房「变大」改为虚拟容量加成，不写回 RJW Hediff.Severity（避免与 HediffComp_SexPart 抢字段）。
             实际乘数见 <see cref="M:MilkCum.Milk.Helpers.ExtensionHelper.GetLactatingBreastSeverityVirtual(Verse.Pawn,Verse.Hediff)"/>。
-            GameComponent 仅负责把本组件挂进存档局，便于日后扩展；容量计算不依赖 Tick。
+            原版 Game.FillComponents 会自动实例化 GameComponent 子类，无需再 Harmony 挂 FinalizeInit。
             </summary>
         </member>
         <member name="F:MilkCum.RJW.RJWLactatingBreastSizeGameComponent.LactatingSeverityBonus">
@@ -1210,9 +1222,6 @@
         </member>
         <member name="M:MilkCum.RJW.RJWLactatingBreastSizeGameComponent.ShouldApplyVirtualBonus(Verse.Pawn)">
             <summary>是否应对该小人应用泌乳虚拟涨乳（不写 Hediff）。</summary>
-        </member>
-        <member name="T:MilkCum.RJW.Game_FinalizeInit_Patch">
-            <summary>1.7：FinalizeInit 在 Verse.Game。</summary>
         </member>
         <member name="T:MilkCum.RJW.RJWLustIntegration">
             <summary>哺乳/吸奶时增加 RJW 性需求 (Need_Sex.CurLevel)；泌乳期对性需求有持续小幅正向影响。</summary>
@@ -1237,6 +1246,9 @@
         </member>
         <member name="M:MilkCum.RJW.RJWSexAndFertility.ApplyPostSexLetdownBoost(Verse.Pawn)">
             <summary>性行为后仅抬各乳侧喷乳反射 R（不改 L）；需 rjwSexBoostLetdown + enableLetdownReflex。</summary>
+        </member>
+        <member name="T:MilkCum.RJW.SexAftersexOrEnd_Patch">
+            <summary>挂 SexUtility.Aftersex（完事）；若无此 API 则回退 End。</summary>
         </member>
         <member name="T:Cumpilation.Bukkake.BukkakeUtility">
             <summary>
@@ -1643,6 +1655,9 @@
             键为 (地图, 格, 污物Def)，同一格多次生成时后者覆盖（仅保留最后产主）。
             </summary>
         </member>
+        <member name="M:Cumpilation.Gathering.FilthProducerRegistry.Peek(Verse.Map,Verse.IntVec3,Verse.ThingDef)">
+            <summary>只读该格该污物的产主；无记录则返回 null。</summary>
+        </member>
         <member name="M:Cumpilation.Gathering.FilthProducerRegistry.GetAndRemove(Verse.Map,Verse.IntVec3,Verse.ThingDef)">
             <summary>取出并移除该格该污物的产主记录；无记录则返回 null。</summary>
         </member>
@@ -1700,6 +1715,12 @@
             <param name="__result">The place to stand near a bucket</param>
             <returns>Run original method</returns>
         </member>
+        <member name="M:Cumpilation.Gathering.Patch_JobDriverCleaning_TrySpawnItem.Postfix(Verse.AI.JobDriver,Verse.AI.JobCondition)">
+            <summary>仅在清理成功完成时刷收集物；征召/打断勿刷。</summary>
+        </member>
+        <member name="M:Cumpilation.Leaking.JobDriver_DeflateDirty.MakeNewToils">
+            <summary>TargetA 是格子而非 Thing：不能 FailOnDespawned / GotoThing。</summary>
+        </member>
         <member name="T:Cumpilation.Leaking.Patch_GetDrawParms">
             <summary>1.7：PawnRenderer.GetDrawParms(...) → PawnDrawParms（非 public，只能用字符串名）；pawn 字段仍为 private。</summary>
         </member>
@@ -1715,7 +1736,7 @@
             </summary>
         </member>
         <member name="M:Cumpilation.Leaking.LeakCum_PrivacyUtil.CumpilationLineOfSight(Verse.IntVec3,Verse.IntVec3,Verse.Map)">
-            <summary>原版视线通畅，且路径上无带 BlocksLineOfSight 扩展的物体。</summary>
+            <summary>原版视线通畅，且路径上无带 BlocksLineOfSight 扩展的物体（敞开的门不算挡视线）。</summary>
         </member>
         <member name="M:Cumpilation.Oscillation.OscillationHelper.GetOrCreateBlueBallsHediff(Verse.Pawn)">
             <summary>
@@ -1821,6 +1842,9 @@
         <member name="F:HediffComp_EqualMilkingLactating.effectiveToleranceE">
             <summary>耐受动态：有效耐受 E∈[0,1]，dE/dt = μ·L − ν·E；用于 E_tol 计算。</summary>
         </member>
+        <member name="F:HediffComp_EqualMilkingLactating.drugLactationAccumulatedTicks">
+            <summary>药物诱发泌乳累计 tick（不因补药重置 ageTicks）；供长期药物泌乳心情。</summary>
+        </member>
         <member name="F:HediffComp_EqualMilkingLactating.cachedWasPermanentLactation">
             <summary>上次判定时是否为永久泌乳，用于从非永久变为永久时 SetDirty 刷新阶段名。</summary>
         </member>
@@ -1896,13 +1920,16 @@
             <summary>当前 L 下的每日衰减（用于显示）。</summary>
         </member>
         <member name="M:HediffComp_EqualMilkingLactating.AddFromDrug(System.Single)">
-            <summary>吃药时进水：ΔL = Δs × C_dose。Δs 为本次实际生效的 Lactating 严重度增量（已包含一次耐受削弱）。</summary>
+            <summary>吃药时进水：ΔL = Δs × C_dose。Δs 为本次实际生效的 Lactating 严重度增量（已包含一次耐受削弱）。允许负值校正，但 L 不下穿 0。</summary>
         </member>
         <member name="M:HediffComp_EqualMilkingLactating.AddFromBirth">
             <summary>分娩时累加：L += 基础值 × 胎生基因（不乘有效药效系数）。</summary>
         </member>
         <member name="M:HediffComp_EqualMilkingLactating.AddLactationBias(System.Single)">
             <summary>雕塑周期等：一次性抬 L（带上限防刷）。</summary>
+        </member>
+        <member name="P:HediffComp_EqualMilkingLactating.DrugLactationAccumulatedTicks">
+            <summary>药物诱发泌乳已持续 tick（补药不重置）。</summary>
         </member>
         <member name="M:HediffComp_EqualMilkingLactating.ResetAndRemoveLactating">
             <summary>泌乳结束：清空双池、移除 Lactating hediff。</summary>
@@ -1931,8 +1958,8 @@
         <member name="P:HediffComp_EqualMilkingLactating.CompLabelInBracketsExtra">
             <summary>括号内保留「天数 + 满度%」，便于一眼看到剩余时间与池满度；悬停展开为 1～4 块详情。</summary>
         </member>
-        <member name="M:HediffComp_EqualMilkingLactating.SyncChargeFromPool">
-            <summary>吸奶/消费后：仅将 Charge 同步为当前池总满度，并触发 OnGathered（不按比例缩放池，因已由 DrainForConsume 按对按侧扣过）。</summary>
+        <member name="M:HediffComp_EqualMilkingLactating.SyncChargeFromPool(System.Boolean)">
+            <summary>吸奶/消费后：将 Charge 同步为当前池总满度。triggerGathered 默认 true；逐 tick 吸奶应传 false，避免打满当日 L 刺激。</summary>
         </member>
     </members>
 </doc>

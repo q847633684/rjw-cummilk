@@ -22,7 +22,7 @@ public class WorkGiver_EquallyMilkEntity : WorkGiver_EquallyMilk
     {
         foreach (Pawn colonyPawn in pawn.Map.AllColonyPawns().Where(p => p.IsEntity))
         {
-            if (colonyPawn.CompEquallyMilkable().ActiveAndFull)
+            if (colonyPawn.CompEquallyMilkable()?.ActiveAndFull == true)
             {
                 return false;
             }

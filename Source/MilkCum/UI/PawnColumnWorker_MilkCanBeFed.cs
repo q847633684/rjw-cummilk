@@ -4,14 +4,12 @@ using Verse;
 
 namespace MilkCum.UI;
 
-/// <summary>产奶表列：允许被自动喂食。仅婴儿/幼体显示。见 记忆库/要点.md。</summary>
+/// <summary>产奶表列：允许被自动喂食（含成人哺乳 Job）。见 记忆库/要点.md。</summary>
 public class PawnColumnWorker_MilkCanBeFed : PawnColumnWorker_Checkbox
 {
 	protected override bool HasCheckbox(Pawn pawn)
 	{
-		if (pawn?.CompEquallyMilkable()?.MilkSettings == null) return false;
-		// 成人不需要「被自动喂食」列，避免表上全绿误解
-		return pawn.DevelopmentalStage < DevelopmentalStage.Adult;
+		return pawn?.CompEquallyMilkable()?.MilkSettings != null;
 	}
 
 	protected override bool GetValue(Pawn pawn) => pawn.AllowToBeFed();

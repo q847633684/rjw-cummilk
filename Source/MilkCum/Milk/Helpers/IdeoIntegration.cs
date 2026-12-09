@@ -38,17 +38,23 @@ public static class IdeoIntegration
 		pawn.needs.mood.thoughts.memories.TryGainMemory(thought);
 	}
 
-	/// <summary>挤奶完成：神圣/牧场戒律 + 挤奶师 duty（乳母不在此——哺乳另走 NotifyConsensualNursing）。</summary>
-	public static void NotifyMilked(Pawn producer, Pawn doer, bool allowed)
+	/// <summary>挤奶完成：神圣/牧场戒律 + 挤奶师 duty。fullnessRatioBeforeDrain 为扣池前满度比例。</summary>
+	public static void NotifyMilked(Pawn producer, Pawn doer, bool allowed, float fullnessRatioBeforeDrain = -1f)
 	{
 		if (!ModsConfig.IdeologyActive || producer == null) return;
 		if (HasPrecept(producer, "EM_Milking_Sacred") && !allowed && doer != null && doer != producer)
 			TryMemory(producer, "EM_Ideo_ForcedMilkingSin");
-		if (HasPrecept(producer, "EM_Milking_RanchUtility"))
+
+		float ratio = fullnessRatioBeforeDrain;
+		if (ratio < 0f)
 		{
 			var comp = producer.CompEquallyMilkable();
 			float maxF = UnityEngine.Mathf.Max(0.01f, comp?.maxFullness ?? 1f);
-			float ratio = (comp?.Fullness ?? 0f) / maxF;
+			ratio = (comp?.Fullness ?? 0f) / maxF;
+		}
+
+		if (HasPrecept(producer, "EM_Milking_RanchUtility"))
+		{
 			if (ratio >= 0.5f || producer.health?.hediffSet?.HasHediff(EMDefOf.EM_BreastsEngorged) == true)
 				TryMemory(producer, "EM_Ideo_RanchMilkingDuty");
 			if (doer != null && doer != producer && HasPrecept(doer, "EM_Milking_RanchUtility"))
@@ -58,9 +64,6 @@ public static class IdeoIntegration
 		// 挤奶师：仅工单挤高满度时 duty（不做乳母）
 		if (doer != null && doer != producer && HasIdeoRole(doer, "EM_IdeoRole_Milker") && EMDefOf.EM_Ideo_MilkerDuty != null)
 		{
-			var milkerComp = producer.CompEquallyMilkable();
-			float maxF = UnityEngine.Mathf.Max(0.01f, milkerComp?.maxFullness ?? 1f);
-			float ratio = (milkerComp?.Fullness ?? 0f) / maxF;
 			bool highFull = ratio >= 0.45f || producer.health?.hediffSet?.HasHediff(EMDefOf.EM_BreastsEngorged) == true;
 			if (highFull)
 				TryMemory(doer, EMDefOf.EM_Ideo_MilkerDuty);

@@ -3,132 +3,114 @@ using RimWorld;
 using Verse;
 using Verse.AI;
 using UnityEngine;
+
 namespace MilkCum.Milk.Jobs;
+
 [StaticConstructorOnStartup]
 public class JobDriver_InjectLactatingDrug : JobDriver
 {
 	private const TargetIndex IngestableInd = TargetIndex.A;
 	private const TargetIndex DelivereeInd = TargetIndex.B;
-	protected Thing Food
-	{
-		get
-		{
-			return this.job.targetA.Thing;
-		}
-	}
-	protected Pawn Deliveree
-	{
-		get
-		{
-			return (Pawn)this.job.targetB.Thing;
-		}
-	}
+
+	protected Thing Food => job.targetA.Thing;
+	protected Pawn Deliveree => (Pawn)job.targetB.Thing;
 
 	public override bool TryMakePreToilReservations(bool errorOnFailed)
 	{
-		return this.pawn.Reserve(this.Deliveree, this.job, 1, -1, null, errorOnFailed, false);
+		if (!pawn.Reserve(Deliveree, job, 1, -1, null, errorOnFailed, false))
+			return false;
+		if (Food != null && Food.Spawned
+			&& !pawn.Reserve(Food, job, 1, -1, null, errorOnFailed, false))
+			return false;
+		return true;
 	}
 
 	protected override IEnumerable<Toil> MakeNewToils()
 	{
-		if (this.Deliveree.IsEntity) // Entity always despawned
+		Thing platform = null;
+		if (Deliveree.IsEntity)
 		{
-			this.AddFailCondition(() => !this.Deliveree.IsOnHoldingPlatform);
+			this.AddFailCondition(() => !Deliveree.IsOnHoldingPlatform);
+			platform = (Deliveree.ParentHolder as Thing);
 		}
 		else
 		{
 			this.FailOnDespawnedNullOrForbidden(DelivereeInd);
 		}
-		if (this.pawn.inventory != null && this.pawn.inventory.Contains(base.TargetThingA))
+
+		if (pawn.inventory != null && pawn.inventory.Contains(base.TargetThingA))
 		{
-			yield return Toils_Misc.TakeItemFromInventoryToCarrier(this.pawn, IngestableInd);
+			yield return Toils_Misc.TakeItemFromInventoryToCarrier(pawn, IngestableInd);
 		}
 		else
 		{
 			yield return Toils_Goto.GotoThing(IngestableInd, PathEndMode.ClosestTouch, false).FailOnForbidden(IngestableInd);
-			yield return Toils_Ingest.PickupIngestible(IngestableInd, this.Deliveree);
+			yield return Toils_Ingest.PickupIngestible(IngestableInd, Deliveree);
 		}
-		yield return Toils_Goto.GotoThing(DelivereeInd, PathEndMode.Touch, true);
 
-		yield return InjectIngestible(this.Deliveree);
-		yield return Toils_Ingest.FinalizeIngest(this.Deliveree, IngestableInd);
-		yield break;
+		if (platform != null)
+			yield return Toils_Goto.GotoCell(platform.Position, PathEndMode.Touch);
+		else
+			yield return Toils_Goto.GotoThing(DelivereeInd, PathEndMode.Touch, true);
+
+		yield return InjectIngestible(Deliveree);
+		yield return Toils_Ingest.FinalizeIngest(Deliveree, IngestableInd);
 	}
-	private Toil InjectIngestible(Pawn pawn)
+
+	private Toil InjectIngestible(Pawn patient)
 	{
 		Toil toil = ToilMaker.MakeToil("InjectIngestible");
 		toil.initAction = delegate
 		{
 			Pawn actor = toil.actor;
 			Thing thing = actor.CurJob.GetTarget(IngestableInd).Thing;
-			if (!thing.IngestibleNow)
+			if (thing == null || !thing.IngestibleNow)
 			{
-				pawn.jobs.EndCurrentJob(JobCondition.Incompletable, true, true);
+				actor.jobs.EndCurrentJob(JobCondition.Incompletable, true, true);
 				return;
 			}
-			toil.actor.pather.StopDead();
-			actor.jobs.curDriver.ticksLeftThisToil = Mathf.RoundToInt((float)thing.def.ingestible.baseIngestTicks);
+			actor.pather.StopDead();
+			actor.jobs.curDriver.ticksLeftThisToil = Mathf.RoundToInt(thing.def.ingestible.baseIngestTicks);
 			if (thing.Spawned)
-			{
-				thing.Map.physicalInteractionReservationManager.Reserve(pawn, actor.CurJob, thing);
-			}
-			if (!pawn.IsEntity)
-			{
-				PawnUtility.ForceWait(pawn, actor.jobs.curDriver.ticksLeftThisToil, null, true, true);
-			}
+				thing.Map.physicalInteractionReservationManager.Reserve(actor, actor.CurJob, thing);
+			if (!patient.IsEntity)
+				PawnUtility.ForceWait(patient, actor.jobs.curDriver.ticksLeftThisToil, null, true, true);
 		};
 		toil.tickIntervalAction = delegate (int interval)
 		{
-			if (pawn != toil.actor)
+			Pawn actor = toil.actor;
+			if (patient != actor)
 			{
-				toil.actor.rotationTracker.FaceCell(pawn.Position);
+				IntVec3 face = patient.Spawned ? patient.Position : patient.PositionHeld;
+				actor.rotationTracker.FaceCell(face);
 			}
 			else
 			{
-				Thing thing2 = toil.actor.CurJob.GetTarget(IngestableInd).Thing;
+				Thing thing2 = actor.CurJob.GetTarget(IngestableInd).Thing;
 				if (thing2 != null && thing2.Spawned)
-				{
-					toil.actor.rotationTracker.FaceCell(thing2.Position);
-				}
+					actor.rotationTracker.FaceCell(thing2.Position);
 			}
-			toil.actor.GainComfortFromCellIfPossible(interval);
+			actor.GainComfortFromCellIfPossible(interval);
 		};
 		toil.WithProgressBar(IngestableInd, delegate
 		{
 			Thing thing3 = toil.actor.CurJob.GetTarget(IngestableInd).Thing;
-			if (thing3 == null)
-			{
-				return 1f;
-			}
-			return 1f - (float)toil.actor.jobs.curDriver.ticksLeftThisToil / Mathf.Round((float)thing3.def.ingestible.baseIngestTicks);
+			if (thing3 == null) return 1f;
+			return 1f - (float)toil.actor.jobs.curDriver.ticksLeftThisToil / Mathf.Round(thing3.def.ingestible.baseIngestTicks);
 		}, false, -0.5f, false);
 		toil.defaultCompleteMode = ToilCompleteMode.Delay;
 		toil.FailOnDestroyedOrNull(IngestableInd);
 		toil.AddFinishAction(delegate
 		{
-			Pawn chewer2 = pawn;
-			Thing thing4;
-			if (chewer2 == null)
-			{
-				thing4 = null;
-			}
-			else
-			{
-				Job curJob = chewer2.CurJob;
-				thing4 = (curJob != null) ? curJob.GetTarget(IngestableInd).Thing : null;
-			}
-			Thing thing5 = thing4;
-			if (thing5 == null)
-			{
-				return;
-			}
-			if (pawn.Map.physicalInteractionReservationManager.IsReservedBy(pawn, thing5))
-			{
-				pawn.Map.physicalInteractionReservationManager.Release(pawn, toil.actor.CurJob, thing5);
-			}
+			Pawn actor = toil.actor;
+			Thing thing5 = actor?.CurJob?.GetTarget(IngestableInd).Thing;
+			Map map = thing5?.Map ?? actor?.Map;
+			if (thing5 == null || map == null) return;
+			if (map.physicalInteractionReservationManager.IsReservedBy(actor, thing5))
+				map.physicalInteractionReservationManager.Release(actor, actor.CurJob, thing5);
 		});
 		toil.handlingFacing = true;
-		Toils_Ingest.AddIngestionEffects(toil, pawn, IngestableInd, TargetIndex.None);
+		Toils_Ingest.AddIngestionEffects(toil, patient, IngestableInd, TargetIndex.None);
 		return toil;
 	}
 }

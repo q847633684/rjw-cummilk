@@ -18,7 +18,8 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
 		int hand = comp?.allowedHandMilkers?.Count(p => p != null && !p.Destroyed) ?? 0;
 		int mach = comp?.allowedMachineMilkers?.Count(p => p != null && !p.Destroyed) ?? 0;
 		int eat = comp?.allowedConsumers?.Count(p => p != null && !p.Destroyed) ?? 0;
-		bool showMilk = pawn.gender == Gender.Female || pawn.IsLactating();
+		bool showMilk = pawn.IsMilkable() || pawn.IsLactating()
+			|| (pawn.GetBreastPoolEntries()?.Count ?? 0) > 0;
 		// 数字占位走 string.Format。Translate(int×N) 在只匹配到双参数重载时，{2}/{3} 会被语法解析当成符号。
 		string label = showMilk
 			? string.Format("EM.RestrictColSummary".Translate(), suck, hand, mach, eat)

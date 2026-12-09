@@ -78,7 +78,7 @@ namespace Cumpilation.Leaking
             yield return deflate;
         }
 
-        private void ResetTicksToDeflate()
+        protected void ResetTicksToDeflate()
         {
             float num = GetAverageLooseness() + CumflationUtility.GetOrCreateCumflationHediff(pawn).Severity + 0.5f;
             num *= Settings.DeflateRate * deflateRate;
@@ -101,7 +101,7 @@ namespace Cumpilation.Leaking
             return num / count;
         }
 
-        private bool ShouldEnd()
+        protected bool ShouldEnd()
         {
             return cumflationHediff == null || cumflationHediff.Severity <= 0f;
         }

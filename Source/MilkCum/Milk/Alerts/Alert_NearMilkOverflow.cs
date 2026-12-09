@@ -46,8 +46,10 @@ public class Alert_NearMilkOverflow : Alert
 			bool engorged = EMDefOf.EM_BreastsEngorged != null
 				&& p.health?.hediffSet?.HasHediff(EMDefOf.EM_BreastsEngorged) == true;
 			float risk = MilkRiskTipHelper.EstimateRisk01(p, comp, p.LactatingHediffComp());
-			if (ratio >= 0.9f || engorged || comp.OverflowAccumulator >= PoolModelConstants.OverflowFilthThreshold * 0.5f
-				|| risk >= 0.55f)
+			// 溢出累计量仅在仍偏满时参与警报，避免挤空后残留累计量永久挂警
+			bool overflowNear = ratio >= 0.5f
+				&& comp.OverflowAccumulator >= PoolModelConstants.OverflowFilthThreshold * 0.5f;
+			if (ratio >= 0.9f || engorged || overflowNear || risk >= 0.55f)
 				culprits.Add(p);
 		}
 		return AlertReport.CulpritsAre(culprits);

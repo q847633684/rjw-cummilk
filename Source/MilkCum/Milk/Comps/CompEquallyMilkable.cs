@@ -182,6 +182,7 @@ public class CompEquallyMilkable : CompMilkable
                     if (!string.IsNullOrEmpty(breastKeys[i]))
                         breastFullness[breastKeys[i]] = breastVals[i];
             }
+            // 胸部 Hediff 读档顺序不保证：有字典水位时再汇总；条目暂空则保留已 scribe 的 left/right
             SyncLeftRightFromBreastFullness();
         }
         Scribe_Deep.Look(ref milkSettings, "MilkSettings");
@@ -190,8 +191,11 @@ public class CompEquallyMilkable : CompMilkable
         Scribe_Collections.Look(ref allowedMachineMilkers, "AllowedMachineMilkers", LookMode.Reference);
         Scribe_Collections.Look(ref allowedConsumers, "AllowedConsumers", LookMode.Reference);
         Scribe_Values.Look(ref sucklersDefaultsApplied, "SucklersDefaultsApplied", false);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit && lastGatheredTick < 0)
-            lastGatheredTick = Find.TickManager.TicksGame;
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            // lastGatheredTick<0 表示从未挤过，留给可挤残量判定与心情；勿填成「刚挤过」
+            EnsureAllowedLists();
+        }
         SyncBaseFullness();
     }
 
@@ -220,6 +224,15 @@ public class CompEquallyMilkable : CompMilkable
     {
         if (Pawn == null || breastFullness == null) return;
         var entries = Pawn.GetBreastPoolEntries();
+        // 读档早期 RJW 胸部部件可能尚未就绪：条目空但字典有水位时，勿把 left/right 清成 0
+        if (entries == null || entries.Count == 0)
+        {
+            if (breastFullness.Count > 0)
+                return;
+            leftFullness = 0f;
+            rightFullness = 0f;
+            return;
+        }
         float left = 0f, right = 0f;
         foreach (var e in entries)
         {
@@ -279,7 +292,9 @@ public class CompEquallyMilkable : CompMilkable
                 cachedActive = false;
                 return false;
             }
-            cachedActive = pawn.IsLactating() && pawn.IsMilkable() && pawn.GetBreastPoolEntries().Count > 0;
+            var entries = pawn.GetBreastPoolEntries();
+            cachedActive = pawn.IsLactating() && pawn.IsMilkable()
+                && entries.Count > 0 && entries.Exists(e => e.Capacity > 1E-4f);
             updateTick = Find.TickManager.TicksGame + 500;
             return cachedActive;
         }
@@ -305,8 +320,11 @@ public class CompEquallyMilkable : CompMilkable
         if (cur + 1E-4f >= Mathf.Max(minG, primary))
             return true;
 
-        // 残量：容量大于 1 且仍有可出件量，但不到 1（例如一次拿走 milkAmount 后剩下 0.5）
-        return maxF > 1f + 1E-3f && cur >= minG && cur < 1f;
+        // 残量：仅「挤过之后」未回到主阈值前可继续挤完；自然涨到 0.25 不派工。见 记忆库/要点.md
+        return maxF > 1f + 1E-3f
+            && cur < primary
+            && lastGatheredTick >= 0
+            && Find.TickManager.TicksGame >= lastGatheredTick;
     }
 
     public override void CompTick()
@@ -343,8 +361,7 @@ public class CompEquallyMilkable : CompMilkable
         // 基因/物种/设置驱动的 Lactating 维护、药物泌乳增益、胀满 hediff 变化很慢，120 tick（2 秒）足够
         if (parent.IsHashIntervalTick(120))
         {
-            if (!sucklersDefaultsApplied)
-                EnsureAllowedLists();
+            EnsureAllowedLists();
             EnsureLactatingHediffFromConditions();
             ApplyDrugInducedLactationEffects();
             UpdateHealthHediffs();
@@ -547,6 +564,7 @@ public class CompEquallyMilkable : CompMilkable
             while (overflowAccumulator >= PoolModelConstants.OverflowFilthThreshold)
             {
                 FilthMaker.TryMakeFilth(Pawn.Position, Pawn.Map, filthDef, 1);
+                Cumpilation.Gathering.FilthProducerRegistry.Record(Pawn.Map, Pawn.Position, filthDef, Pawn);
                 overflowAccumulator -= PoolModelConstants.OverflowFilthThreshold;
                 filthSpawned++;
             }
@@ -690,8 +708,14 @@ public class CompEquallyMilkable : CompMilkable
             SyncBaseFullness();
             return;
         }
+        float fullnessRatioBefore = Fullness / Mathf.Max(0.01f, maxFullness);
         var drainedKeys = new List<string>();
         float drained = DrainForConsume(amountToTake, drainedKeys);
+        // 挤空/明显排池后清掉溢出累计量，避免 Alert 挤干仍常驻
+        if (Fullness < maxFullness * 0.5f)
+            overflowAccumulator = 0f;
+        else if (drained > 0f)
+            overflowAccumulator = Mathf.Max(0f, overflowAccumulator - drained);
         pawn.LactatingHediffWithComps()?.OnGatheredLetdownByKeys(drainedKeys);
         float yieldFactor = doer.GetStatValue(StatDefOf.AnimalGatherYield);
         Building_Milking milkingSpot = (doer.jobs?.curDriver as JobDriver_EquallyMilk)?.MilkBuilding;
@@ -710,7 +734,7 @@ public class CompEquallyMilkable : CompMilkable
             pawn.LactatingHediffWithComps()?.OnGathered();
             // 挤奶「允许」看手/机名单（自挤始终允许）；吃制品/吸奶不授予工业挤奶权
             bool allowed = doer == pawn || ExtensionHelper.IsAllowedAnyMilker(pawn, doer);
-            IdeoIntegration.NotifyMilked(pawn, doer, allowed);
+            IdeoIntegration.NotifyMilked(pawn, doer, allowed, fullnessRatioBefore);
             SexperienceIntegration.LearnFromMilking(doer, QuirksIntegration.HasLactationQuirk(doer) ? 55f : 40f);
             while (num > 0)
             {

@@ -21,7 +21,7 @@ public static class GonadzIntegration
 	{
 		if (_triedResolve) return;
 		_triedResolve = true;
-		if (ModLister.GetModWithIdentifier("RJW.GonadzReloaded") == null) return;
+		if (!ModsConfig.IsActive("RJW.GonadzReloaded")) return;
 		try
 		{
 			var hormones = AccessTools.TypeByName("Gonadz.ITab_Pawn_Hormones");

@@ -22,8 +22,8 @@ public static class PrivacyPleaseIntegration
 	{
 		if (_resolved) return;
 		_resolved = true;
-		if (ModLister.GetModWithIdentifier("abscon.privacy.please") == null
-		    && ModLister.GetModWithIdentifier("Abscon.Privacy.Please") == null)
+		if (!ModsConfig.IsActive("abscon.privacy.please")
+		    && !ModsConfig.IsActive("Abscon.Privacy.Please"))
 			return;
 		var t = AccessTools.TypeByName("Privacy_Please.PrivacyUtility");
 		_privacyCheck = AccessTools.Method(t, "PrivacyCheckForPawn", new[] { typeof(Pawn), typeof(float) });

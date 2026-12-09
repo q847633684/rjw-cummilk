@@ -12,7 +12,9 @@ public class PawnColumnWorker_MilkRemainingDays : PawnColumnWorker_Text
 	{
 		var hediff = pawn?.LactatingHediffWithComps();
 		var comp = hediff?.comps?.Find(c => c is HediffComp_EqualMilkingLactating) as HediffComp_EqualMilkingLactating;
-		if (comp == null || comp.RemainingDays <= 0f) return "-";
+		if (comp == null) return "-";
+		if (comp.IsPermanentLactation) return Lang.Permanent;
+		if (comp.RemainingDays <= 0f) return "-";
 		return comp.RemainingDays.ToString("F1") + "d";
 	}
 }

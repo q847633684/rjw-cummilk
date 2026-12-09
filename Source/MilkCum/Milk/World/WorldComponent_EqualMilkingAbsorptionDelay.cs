@@ -52,7 +52,7 @@ public class WorldComponent_EqualMilkingAbsorptionDelay : WorldComponent
         for (int i = pending.Count - 1; i >= 0; i--)
         {
             var e = pending[i];
-            if (e.pawn == null || e.pawn.Destroyed || (e.pawn.Spawned == false && e.pawn.Dead))
+            if (e.pawn == null || e.pawn.Destroyed || e.pawn.Dead)
                 pending.RemoveAt(i);
         }
     }
@@ -86,20 +86,31 @@ public class WorldComponent_EqualMilkingAbsorptionDelay : WorldComponent
         for (int i = pending.Count - 1; i >= 0; i--)
         {
             var e = pending[i];
-            if (e.pawn == null || e.pawn.Destroyed || (!e.pawn.Spawned && e.pawn.Dead))
+            if (e.pawn == null || e.pawn.Destroyed || e.pawn.Dead)
             {
                 pending.RemoveAt(i);
                 continue;
             }
             if (now < e.endTick) continue;
             pending.RemoveAt(i);
-            ApplyDelayedLactating(e.pawn, e.rawSeverity, e.toleranceBefore);
+            // 同 tick 多剂：合并剂量后只生效/发心情一次
+            float rawSum = e.rawSeverity;
+            float tolBefore = e.toleranceBefore;
+            for (int j = pending.Count - 1; j >= 0; j--)
+            {
+                var other = pending[j];
+                if (other.pawn != e.pawn || other.endTick > now) continue;
+                rawSum += other.rawSeverity;
+                tolBefore = Mathf.Min(tolBefore, other.toleranceBefore);
+                pending.RemoveAt(j);
+            }
+            ApplyDelayedLactating(e.pawn, rawSum, tolBefore);
         }
     }
 
     private static void ApplyDelayedLactating(Pawn pawn, float rawSeverity, float toleranceBefore)
     {
-        if (pawn?.health?.hediffSet == null) return;
+        if (pawn?.health?.hediffSet == null || pawn.Dead) return;
         if (EMDefOf.EM_AbsorptionDelay != null && pawn.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_AbsorptionDelay) is Hediff absorptionHediff)
             pawn.health.RemoveHediff(absorptionHediff);
         // Δs = rawSeverity × E_tol(t_before)：已包含一次耐受削弱，进水时不再乘 E。3.3 动物差异化：乘种族药物倍率。
@@ -163,7 +174,9 @@ public class WorldComponent_EqualMilkingAbsorptionDelay : WorldComponent
             int remaining = e.endTick - now;
             if (remaining < minRemaining) minRemaining = remaining;
         }
-        return minRemaining <= 0 ? 0 : minRemaining;
+        // 队列里只有别人时 minRemaining 仍为 MaxValue；必须当成「本角色无待生效」
+        if (minRemaining == int.MaxValue || minRemaining <= 0) return 0;
+        return minRemaining;
     }
 
     /// <summary>取 pawn 代谢率代理（PawnUtility.BodyResourceGrowthSpeed，与池流速等处一致）。≤0、NaN 时返回 1f。见 记忆库/逻辑.md。</summary>

@@ -100,7 +100,8 @@ internal static class VmeBridge
 			if (!bedHumanlike)
 			{
 				__result = ListerAsync.AllColonyPawns(parent.Map)
-					.Where(p => p != null && p.IsMilkable() && p.IsLactating());
+					.Where(p => p != null && p.IsMilkable() && p.IsLactating()
+						&& p.GetBreastPoolEntries().Count > 0);
 				return false;
 			}
 			// 人形床：走原版逻辑

@@ -21,12 +21,13 @@ public class WorkGiver_EquallyMilk : WorkGiver_Milk
 	public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
 	{
 		Pawn target = t as Pawn ?? t?.TryGetComp<CompEntityHolder>()?.HeldPawn;
+		bool entityHeld = target.IsEntity && target.IsOnHoldingPlatform;
 		if (target == null
 			|| target == pawn
 			|| target.IsForbiddenHeld(pawn)
 			|| target.InAggroMentalState
 			|| target.IsFormingCaravan()
-			|| !target.CanCasuallyInteractNow(false, true)
+			|| (!entityHeld && !target.CanCasuallyInteractNow(false, true))
 			|| target.CurJob?.GetTarget(TargetIndex.A).Thing is Pawn
 			|| !target.IsLactating()
 			|| target.GetDefaultMilkSetting() == null
@@ -79,13 +80,12 @@ public class WorkGiver_EquallyMilk : WorkGiver_Milk
 
 	public override bool ShouldSkip(Pawn pawn, bool forced = false)
 	{
-		foreach (Pawn target in PotentialWorkThingsGlobal(pawn).OfType<Pawn>())
+		// 勿走 PotentialWorkThingsGlobal（可能 OrderBy 分配）；仅探测是否有可挤目标
+		foreach (Pawn target in pawn.Map.AllColonyPawns())
 		{
 			CompEquallyMilkable comp = target.CompEquallyMilkable();
 			if (comp?.ActiveAndFull == true)
-			{
 				return false;
-			}
 		}
 		return true;
 	}

@@ -1,15 +1,17 @@
-using RimWorld;
-using Verse;
 using MilkCum.Milk.Helpers;
+using RimWorld;
+using UnityEngine;
+using Verse;
 
 namespace MilkCum.UI;
+
 public class PawnColumnWorker_MilkFullness : PawnColumnWorker_Text
 {
-    protected override string GetTextFor(Pawn pawn)
-    {
-        if (!pawn.IsLactating()) { return "-"; }
-        var hediff = pawn.health?.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Lactating);
-        var comp = hediff?.TryGetComp<HediffComp_EqualMilkingLactating>();
-        return comp != null ? comp.Charge.ToStringPercent() : "-";
-    }
+	protected override string GetTextFor(Pawn pawn)
+	{
+		var comp = pawn.CompEquallyMilkable();
+		if (comp == null) return "-";
+		float maxF = Mathf.Max(0.01f, comp.maxFullness);
+		return (comp.Fullness / maxF).ToStringPercent();
+	}
 }

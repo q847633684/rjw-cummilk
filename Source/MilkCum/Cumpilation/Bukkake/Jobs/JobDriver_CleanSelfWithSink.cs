@@ -1,11 +1,10 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Verse.AI;
 using Verse;
 using Cumpilation.Gathering;
+using MilkCum.Milk.Comps;
+using MilkCum.Milk.HarmonyPatches;
 using rjw;
 
 namespace Cumpilation.Bukkake
@@ -32,7 +31,9 @@ namespace Cumpilation.Bukkake
 
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {
-            return pawn.Reserve(pawn, job, 1, -1, null, errorOnFailed);
+            if (!pawn.Reserve(pawn, job, 1, -1, null, errorOnFailed)) return false;
+            if (FluidSink != null && !pawn.Reserve(FluidSink, job, 1, -1, null, errorOnFailed)) return false;
+            return true;
         }
 
         protected override IEnumerable<Toil> MakeNewToils()
@@ -92,8 +93,19 @@ namespace Cumpilation.Bukkake
                 (SexFluidDef, float) splashItems = BukkakeUtility.SplashToFluidAmount(hediffcache.def, hediffcache.Severity, pawn.BodySize);
 
                 hediffcache.Severity = 0f;
-                
-                GatheringUtility.AddFluidToSink(splashItems.Item1, splashItems.Item2, FluidSink);
+
+                var link = FluidSink?.TryGetComp<CompCumBucketLink>();
+                link?.NotifyPawnUsed(pawn);
+                CumpilationIntegration.CumProducerForNextSpawn = link != null && link.IsSharedRoom ? null
+                    : (link?.Owner ?? pawn);
+                try
+                {
+                    GatheringUtility.AddFluidToSink(splashItems.Item1, splashItems.Item2, FluidSink);
+                }
+                finally
+                {
+                    CumpilationIntegration.CumProducerForNextSpawn = null;
+                }
             }
             CleaningInit();
         }
