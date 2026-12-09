@@ -453,6 +453,9 @@
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.TryTriggerMastitis">
             <summary>规格：乳腺炎/堵塞可由长时间满池、卫生、受伤等触发。每 2000 tick 判定一次；参数由 EqualMilkingSettings 可调；营养好则 MTB 延长（风险降低）。</summary>
         </member>
+        <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.PickMastitisPart">
+            <summary>乳腺炎挂在当前最满乳对的 Part，使 Conditions 只罚该对。</summary>
+        </member>
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.TryWeirdMilkPressureEvent">
             <summary>Anomaly 可选：长期胀满且未治乳腺炎时，低概率挂诡秘压力 hediff 并发信。</summary>
         </member>
@@ -724,7 +727,7 @@
             <summary>7.5：食用者吃完带产主的奶/精液制品后，若食用者是产主的伴侣，给产主轻微正面记忆。</summary>
         </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.MilkQualityIngestPatch">
-            <summary>食用低质奶心情 + Ideology 人奶饮膳戒律。</summary>
+            <summary>食用低质/优质奶心情 + Ideology 人奶饮膳戒律。</summary>
         </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.MilkQualityMarketPatch">
             <summary>启用奶质量时，带 CompShowProducer.milkQuality 的产物市价 × (0.5+0.5×q)。</summary>
@@ -925,7 +928,7 @@
             <summary>双开时近台优先；仅机则全图可达；仅手则 null。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.CanConsumeMilkProduct(Verse.Pawn,Verse.Thing)">
-            <summary>指定谁可以使用产出的奶/精液制品：无 producer 允许；自己始终允许；否则看产主 allowedConsumers，空=仅产主本人（囚犯/奴隶亦同，不默认允许殖民者，见 7.4）。</summary>
+            <summary>指定谁可以使用产出的奶/精液制品：无 producer 允许；自己始终允许；否则看产主 allowedConsumers，空=仅产主本人（囚犯/奴隶亦同，不默认允许殖民者，见 7.4）。劣质奶禁婴儿/幼体。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetBedOwner(RimWorld.Building_Bed)">
             <summary>床的分配对象（床主）。兼容无 AssigningPawn 的 RimWorld 版本，通过 CompAssignableToPawn 获取。</summary>
@@ -1095,6 +1098,27 @@
             不要求 IsInAnyStorage（地上/空投也可用）。见 记忆库/药品.md。
             </summary>
         </member>
+        <member name="T:MilkCum.Milk.Helpers.MilkQualityHelper">
+            <summary>奶质量：阈值、食用心情、婴儿禁劣质。见 记忆库/逻辑.md §12.11。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Helpers.MilkQualityHelper.MastitisDrainQualityCap">
+            <summary>含病对抽奶时质量上限（劣质档）。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.MilkQualityHelper.GetStampedQuality(Verse.Thing)">
+            <summary>从物品读已盖章质量；未盖章返回 -1。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.MilkQualityHelper.QualityForGather(Verse.Pawn,System.Collections.Generic.List{System.String})">
+            <summary>挤奶盖章用：基础 GetMilkQuality，若本次扣到带乳腺炎的乳对则压到劣质档。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.MilkQualityHelper.ApplyIngestThoughts(Verse.Pawn,System.Single)">
+            <summary>食用/哺乳后按质量给心情；enableMilkQuality 关则 no-op。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.MilkQualityHelper.IsBabyBlockedByPoorMilk(Verse.Pawn,Verse.Thing)">
+            <summary>婴儿/幼体不可食用已盖章的劣质奶制品。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.MilkQualityHelper.MinIngredientQuality(System.Collections.Generic.List{Verse.Thing})">
+            <summary>从配方原料取最低已盖章质量（未盖章原料忽略）；全无则 -1。</summary>
+        </member>
         <member name="T:MilkCum.Milk.Helpers.MilkRiskTipHelper">
             <summary>乳腺炎/满池风险可读摘要，供健康悬停与警报使用。</summary>
         </member>
@@ -1154,6 +1178,9 @@
         </member>
         <member name="T:MilkCum.Milk.Thoughts.ThoughtWorker_ProlactinWithdrawal">
             <summary>10.8-4：仅当成瘾处于戒断阶段时显示催乳素戒断心情。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.Thoughts.ThoughtWorker_TreatedAsMilkLivestock">
+            <summary>仅机挤、禁自手挤、长期高压满池或高耐受 → 「被当产奶牲畜」情境心情。</summary>
         </member>
         <member name="T:MilkCum.Milk.World.PendingLactatingEntry">
             <summary>吸收延迟待生效条目：到 endTick 时给 pawn 添加 Lactating 并执行 AddFromDrug(deltaSeverity)。见 记忆库/逻辑.md。</summary>

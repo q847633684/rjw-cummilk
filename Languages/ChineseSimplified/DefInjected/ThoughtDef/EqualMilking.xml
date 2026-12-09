@@ -30,10 +30,16 @@
   <EM_NursedSomeone.stages.0.description>刚哺乳了对方，有种被需要的感觉。</EM_NursedSomeone.stages.0.description>
   <EM_HighToleranceLowMilk.stages.0.label>耐受高产奶少</EM_HighToleranceLowMilk.stages.0.label>
   <EM_HighToleranceLowMilk.stages.0.description>催乳素耐受高了，产奶却变少了，有点郁闷。</EM_HighToleranceLowMilk.stages.0.description>
+  <EM_TreatedAsMilkLivestock.stages.0.label>像产奶牲畜一样</EM_TreatedAsMilkLivestock.stages.0.label>
+  <EM_TreatedAsMilkLivestock.stages.0.description>只准机器抽、还经常胀着——感觉自己不像人，像牲口。</EM_TreatedAsMilkLivestock.stages.0.description>
+  <EM_ExclusiveNursingBond.stages.0.label>专属哺乳</EM_ExclusiveNursingBond.stages.0.label>
+  <EM_ExclusiveNursingBond.stages.0.description>只被对方哺乳 / 只哺乳对方，有种被悉心照料的亲近感。</EM_ExclusiveNursingBond.stages.0.description>
   <EM_PoorMilkIngested.stages.0.label>劣质乳汁</EM_PoorMilkIngested.stages.0.label>
-  <EM_PoorMilkIngested.stages.0.description>这奶味道不对，有点膈应。</EM_PoorMilkIngested.stages.0.description>
+  <EM_PoorMilkIngested.stages.0.description>这奶味道不对，苦涩或发馊，很膈应。</EM_PoorMilkIngested.stages.0.description>
   <EM_GoodMilkIngested.stages.0.label>优质乳汁</EM_GoodMilkIngested.stages.0.label>
   <EM_GoodMilkIngested.stages.0.description>这奶口感很好，令人安心。</EM_GoodMilkIngested.stages.0.description>
+  <EM_GoodMilkIngested.stages.1.label>极优乳汁</EM_GoodMilkIngested.stages.1.label>
+  <EM_GoodMilkIngested.stages.1.description>这奶格外醇厚，吃完整个人都暖了。</EM_GoodMilkIngested.stages.1.description>
   <EM_FirstLactationDrug.stages.0.label>首次药物泌乳</EM_FirstLactationDrug.stages.0.label>
   <EM_FirstLactationDrug.stages.0.description>第一次通过药物进入泌乳期。</EM_FirstLactationDrug.stages.0.description>
   <EM_FirstLactationBirth.stages.0.label>首次分娩泌乳</EM_FirstLactationBirth.stages.0.label>

@@ -110,6 +110,7 @@
     <EM.RestrictColSummaryEatOnlyTip>Eat-products list: {0} (empty = self only). Click to edit.</EM.RestrictColSummaryEatOnlyTip>
     <EM.RestrictColSummaryEatOnlyCumTip>Eat-cum list: {0} (empty = self only). Click to edit.</EM.RestrictColSummaryEatOnlyCumTip>
     <EM.FailNotOnMilkList>You are not on {0}'s hand/machine milk list (Milk table → Specify).</EM.FailNotOnMilkList>
+    <EM.FailPoorMilkForBaby>Poor-quality milk cannot be fed to babies or children.</EM.FailPoorMilkForBaby>
     <EM.FailNoMilkingMachine>No reachable milking bench (only machine milking is allowed for this target).</EM.FailNoMilkingMachine>
     <EM.WhoCanUseMyMilkProducts>Who can eat my milk products</EM.WhoCanUseMyMilkProducts>
     <EM.WhoCanUseMyMilkProductsDefault>Default unchecked = self only. Checked humanlikes may eat milk or milk-made food. Animals/mechs are not listed.</EM.WhoCanUseMyMilkProductsDefault>

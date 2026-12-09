@@ -1,0 +1,32 @@
+using MilkCum.Milk.Helpers;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace MilkCum.Milk.Thoughts;
+
+/// <summary>仅机挤、禁自手挤、长期高压满池或高耐受 → 「被当产奶牲畜」情境心情。</summary>
+public class ThoughtWorker_TreatedAsMilkLivestock : ThoughtWorker
+{
+	protected override ThoughtState CurrentStateInternal(Pawn p)
+	{
+		if (p?.RaceProps?.Humanlike != true) return ThoughtState.Inactive;
+		if (!p.IsLactating()) return ThoughtState.Inactive;
+		var comp = p.CompEquallyMilkable();
+		if (comp?.MilkSettings == null) return ThoughtState.Inactive;
+		if (comp.MilkSettings.allowSelfHand) return ThoughtState.Inactive;
+		if (!comp.MilkSettings.allowSelfMachine) return ThoughtState.Inactive;
+		// 手挤名单非空则仍有人际挤奶路径
+		if (comp.allowedHandMilkers != null && comp.allowedHandMilkers.Exists(x => x != null && !x.Destroyed))
+			return ThoughtState.Inactive;
+
+		bool longFull = comp.TicksFullPool >= 60000;
+		float tol = 0f;
+		var tolHediff = p.health?.hediffSet?.GetFirstHediffOfDef(MilkCum.Core.EMDefOf.EM_Prolactin_Tolerance);
+		if (tolHediff != null) tol = tolHediff.Severity;
+		bool highTol = tol >= 0.55f;
+		float fillRatio = comp.Fullness / Mathf.Max(0.01f, comp.maxFullness);
+		if (!longFull && !highTol && fillRatio < 0.9f) return ThoughtState.Inactive;
+		return ThoughtState.ActiveAtStage(0);
+	}
+}

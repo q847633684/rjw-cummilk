@@ -41,6 +41,8 @@ public static class JobDriver_Ingest_MilkProductCheck
         Thing food = __instance.job.GetTarget(TargetIndex.A).Thing;
         if (food == null) return;
         if (__instance.pawn.CanConsumeMilkProduct(food)) return;
+        if (MilkQualityHelper.IsBabyBlockedByPoorMilk(__instance.pawn, food))
+            JobFailReason.Is("EM.FailPoorMilkForBaby".Translate());
         __result = false;
     }
 }

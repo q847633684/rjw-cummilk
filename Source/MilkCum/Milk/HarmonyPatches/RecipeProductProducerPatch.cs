@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using HarmonyLib;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
 
@@ -25,7 +26,8 @@ public static class Bill_Production_Notify_IterationCompleted_Patch
             if (EqualMilkingSettings.HasPawnTag(t) && comp.producer != null) { source = comp; break; }
             if (EqualMilkingSettings.HasRaceTag(t) && comp.producerKind != null && source == null) source = comp;
         }
-        if (source == null) return;
+        float ingredientQuality = MilkQualityHelper.MinIngredientQuality(ingredients);
+        if (source == null && ingredientQuality < 0f) return;
 
         var productDefs = __instance.recipe.products;
         if (productDefs == null) return;
@@ -49,8 +51,13 @@ public static class Bill_Production_Notify_IterationCompleted_Patch
             if (!isProduct) continue;
             var comp = thing.TryGetComp<CompShowProducer>();
             if (comp == null) continue;
-            comp.producer = source.producer;
-            comp.producerKind = source.producerKind;
+            if (source != null)
+            {
+                comp.producer = source.producer;
+                comp.producerKind = source.producerKind;
+            }
+            if (EqualMilkingSettings.enableMilkQuality && ingredientQuality >= 0f)
+                comp.milkQuality = ingredientQuality;
         }
     }
 }

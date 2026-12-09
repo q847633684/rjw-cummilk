@@ -790,9 +790,16 @@ public class CompEquallyMilkable : CompMilkable
             return 0f;
         }
         float remaining = amount;
-        // 按「该对总满度」从高到低排序，最满的对先扣，多对时轮转自然、后面的对也能被吸到
+        // 健康对优先于病对（乳腺炎 Part），同档再按总满度；同对内仍按满度选侧
         var byPair = entries.GroupBy(e => e.PairIndex)
-            .OrderByDescending(g => g.Sum(e => GetFullnessForKey(e.Key)))
+            .OrderBy(g =>
+            {
+                string anyKey = g.First().Key;
+                string poolKey = ExtensionHelper.GetPoolKeyFromSideKey(anyKey);
+                BodyPartRecord part = Pawn.GetPartForPoolKey(poolKey);
+                return Pawn.GetMilkFlowMultiplierFromConditions(part) < 0.999f ? 1 : 0;
+            })
+            .ThenByDescending(g => g.Sum(e => GetFullnessForKey(e.Key)))
             .ToList();
         foreach (var group in byPair)
         {
@@ -897,12 +904,7 @@ public class CompEquallyMilkable : CompMilkable
                 int stack = Mathf.Clamp(num, 1, ResourceDef.stackLimit);
                 num -= stack;
                 Thing thing = ThingMaker.MakeThing(ResourceDef);
-                float milkQ = -1f;
-                if (EqualMilkingSettings.enableMilkQuality)
-                {
-                    var lact = pawn.LactatingHediffWithComps()?.TryGetComp<HediffComp_EqualMilkingLactating>();
-                    milkQ = lact?.GetMilkQuality() ?? 1f;
-                }
+                float milkQ = MilkQualityHelper.QualityForGather(pawn, drainedKeys);
                 if (thing.TryGetComp<CompShowProducer>() is CompShowProducer compShowProducer)
                 {
                     if (pawn.RaceProps.Humanlike)
@@ -978,14 +980,37 @@ public class CompEquallyMilkable : CompMilkable
         mtbDays *= Mathf.Max(0.01f, raceMultiplier);
         mtbDays *= Mathf.Max(0.01f, Pawn.GetMastitisMtbGeneMultiplier());
         if (!Rand.MTBEventOccurs(mtbDays, 60000f, 2000f)) return;
-        var existing = Pawn.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_Mastitis);
+        BodyPartRecord targetPart = PickMastitisPart();
+        var existing = Pawn.health.hediffSet.hediffs.FirstOrDefault(h =>
+            h.def == EMDefOf.EM_Mastitis && (targetPart == null || h.Part == targetPart));
         if (existing != null)
         {
             if (existing.Severity < 0.99f)
                 existing.Severity = Mathf.Min(1f, existing.Severity + 0.15f);
         }
         else
-            Pawn.health.AddHediff(EMDefOf.EM_Mastitis, Pawn.GetBreastOrChestPart());
+            Pawn.health.AddHediff(EMDefOf.EM_Mastitis, targetPart ?? Pawn.GetBreastOrChestPart());
+    }
+
+    /// <summary>乳腺炎挂在当前最满乳对的 Part，使 Conditions 只罚该对。</summary>
+    public BodyPartRecord PickMastitisPart()
+    {
+        var entries = Pawn.GetBreastPoolEntries();
+        if (entries == null || entries.Count == 0)
+            return Pawn.GetBreastOrChestPart();
+        string bestKey = null;
+        float bestFull = -1f;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            float f = GetFullnessForKey(entries[i].Key);
+            if (f > bestFull)
+            {
+                bestFull = f;
+                bestKey = entries[i].Key;
+            }
+        }
+        BodyPartRecord part = Pawn.GetPartForPoolKey(ExtensionHelper.GetPoolKeyFromSideKey(bestKey));
+        return part ?? Pawn.GetBreastOrChestPart();
     }
 
     /// <summary>Anomaly 可选：长期胀满且未治乳腺炎时，低概率挂诡秘压力 hediff 并发信。</summary>

@@ -123,6 +123,25 @@ public static class ChildcareHelper
                 readyForNextToil.Invoke();
         };
     }
+    static void TryExclusiveNursingBond(Pawn mother, Pawn baby)
+    {
+        if (mother == null || baby == null || EMDefOf.EM_ExclusiveNursingBond == null) return;
+        var sucklers = mother.CompEquallyMilkable()?.allowedSucklers;
+        if (sucklers == null) return;
+        int alive = 0;
+        bool includesBaby = false;
+        for (int i = 0; i < sucklers.Count; i++)
+        {
+            Pawn s = sucklers[i];
+            if (s == null || s.Destroyed) continue;
+            alive++;
+            if (s == baby) includesBaby = true;
+        }
+        if (!includesBaby || alive != 1) return;
+        mother.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_ExclusiveNursingBond, baby);
+        baby.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_ExclusiveNursingBond, mother);
+    }
+
     private static Action BreastfeedFinishAction(Pawn pawn, Pawn baby)
     {
         return delegate
@@ -140,6 +159,11 @@ public static class ChildcareHelper
                     pawn.needs?.mood?.thoughts.memories.TryGainMemory(EMDefOf.EM_NursedSomeone, baby, null);
                 IdeoIntegration.NotifyConsensualNursing(pawn);
                 SexperienceIntegration.LearnFromMilking(pawn, 25f);
+                // 专属供养：吸奶名单仅含该婴儿（或为空后仅此对）时双方小幅好感
+                TryExclusiveNursingBond(pawn, baby);
+                // 直接哺乳无物品盖章：用母亲当前 GetMilkQuality
+                if (EqualMilkingSettings.enableMilkQuality)
+                    MilkQualityHelper.ApplyIngestThoughts(baby, pawn.LactatingHediffComp()?.GetMilkQuality() ?? 1f);
                 ThingDef milkDef = pawn.MilkDef();
                 if (milkDef.ingestible.outcomeDoers != null)
                 {

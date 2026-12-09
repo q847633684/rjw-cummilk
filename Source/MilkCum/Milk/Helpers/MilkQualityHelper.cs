@@ -1,0 +1,107 @@
+using MilkCum.Core;
+using MilkCum.Milk.Comps;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace MilkCum.Milk.Helpers;
+
+/// <summary>奶质量：阈值、食用心情、婴儿禁劣质。见 记忆库/逻辑.md §12.11。</summary>
+public static class MilkQualityHelper
+{
+	public const float PoorThreshold = 0.5f;
+	public const float GoodThreshold = 0.85f;
+	public const float ExcellentThreshold = 0.95f;
+	/// <summary>含病对抽奶时质量上限（劣质档）。</summary>
+	public const float MastitisDrainQualityCap = 0.35f;
+
+	public static bool IsPoor(float milkQuality) => milkQuality >= 0f && milkQuality < PoorThreshold;
+	public static bool IsGood(float milkQuality) => milkQuality >= GoodThreshold;
+	public static bool IsExcellent(float milkQuality) => milkQuality >= ExcellentThreshold;
+
+	/// <summary>从物品读已盖章质量；未盖章返回 -1。</summary>
+	public static float GetStampedQuality(Thing food)
+	{
+		if (food == null) return -1f;
+		var show = food.TryGetComp<CompShowProducer>();
+		return show?.milkQuality ?? -1f;
+	}
+
+	/// <summary>挤奶盖章用：基础 GetMilkQuality，若本次扣到带乳腺炎的乳对则压到劣质档。</summary>
+	public static float QualityForGather(Pawn milked, System.Collections.Generic.List<string> drainedKeys)
+	{
+		if (!EqualMilkingSettings.enableMilkQuality || milked == null) return -1f;
+		float q = milked.LactatingHediffComp()?.GetMilkQuality() ?? 1f;
+		if (DrainedMastiticPair(milked, drainedKeys))
+			q = Mathf.Min(q, MastitisDrainQualityCap);
+		return q;
+	}
+
+	public static bool DrainedMastiticPair(Pawn milked, System.Collections.Generic.List<string> drainedKeys)
+	{
+		if (milked == null || drainedKeys == null || drainedKeys.Count == 0) return false;
+		if (EMDefOf.EM_Mastitis == null || milked.health?.hediffSet == null) return false;
+		for (int i = 0; i < drainedKeys.Count; i++)
+		{
+			string poolKey = ExtensionHelper.GetPoolKeyFromSideKey(drainedKeys[i]);
+			BodyPartRecord part = milked.GetPartForPoolKey(poolKey);
+			if (part == null) continue;
+			if (milked.GetMilkFlowMultiplierFromConditions(part) < 0.999f)
+				return true;
+		}
+		return false;
+	}
+
+	/// <summary>食用/哺乳后按质量给心情；enableMilkQuality 关则 no-op。</summary>
+	public static void ApplyIngestThoughts(Pawn ingester, float milkQuality)
+	{
+		if (!EqualMilkingSettings.enableMilkQuality || ingester?.needs?.mood?.thoughts?.memories == null)
+			return;
+		if (milkQuality < 0f) return;
+		if (IsPoor(milkQuality))
+		{
+			if (EMDefOf.EM_PoorMilkIngested != null)
+				ingester.needs.mood.thoughts.memories.TryGainMemory(EMDefOf.EM_PoorMilkIngested);
+			return;
+		}
+		if (!IsGood(milkQuality) || EMDefOf.EM_GoodMilkIngested == null) return;
+		var thought = (Thought_Memory)ThoughtMaker.MakeThought(EMDefOf.EM_GoodMilkIngested);
+		if (thought == null) return;
+		// stage0 优质；stage1 极优（ThoughtDefs 两档）
+		if (IsExcellent(milkQuality) && EMDefOf.EM_GoodMilkIngested.stages != null
+		    && EMDefOf.EM_GoodMilkIngested.stages.Count > 1)
+			thought.SetForcedStage(1);
+		ingester.needs.mood.thoughts.memories.TryGainMemory(thought);
+	}
+
+	public static void ApplyIngestThoughtsFromThing(Pawn ingester, Thing food)
+	{
+		if (food == null) return;
+		ApplyIngestThoughts(ingester, GetStampedQuality(food));
+	}
+
+	/// <summary>婴儿/幼体不可食用已盖章的劣质奶制品。</summary>
+	public static bool IsBabyBlockedByPoorMilk(Pawn consumer, Thing food)
+	{
+		if (!EqualMilkingSettings.enableMilkQuality || consumer == null || food == null) return false;
+		if (!consumer.RaceProps.Humanlike) return false;
+		if (!consumer.DevelopmentalStage.Baby() && !consumer.DevelopmentalStage.Child()) return false;
+		return IsPoor(GetStampedQuality(food));
+	}
+
+	/// <summary>从配方原料取最低已盖章质量（未盖章原料忽略）；全无则 -1。</summary>
+	public static float MinIngredientQuality(System.Collections.Generic.List<Thing> ingredients)
+	{
+		float min = float.MaxValue;
+		bool any = false;
+		if (ingredients == null) return -1f;
+		for (int i = 0; i < ingredients.Count; i++)
+		{
+			float q = GetStampedQuality(ingredients[i]);
+			if (q < 0f) continue;
+			any = true;
+			if (q < min) min = q;
+		}
+		return any ? min : -1f;
+	}
+}

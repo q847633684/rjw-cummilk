@@ -315,14 +315,17 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         if (EMDefOf.EM_Mastitis == null || Pawn == null || !Pawn.RaceProps.Humanlike || !Pawn.IsLactating()) return;
         float crit = GetEffectiveInflammationCrit();
         if (currentInflammation < crit) return;
-        var existing = Pawn.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_Mastitis);
+        BodyPartRecord targetPart = Pawn.CompEquallyMilkable()?.PickMastitisPart()
+            ?? Pawn.GetBreastOrChestPart();
+        var existing = Pawn.health.hediffSet.hediffs.FirstOrDefault(h =>
+            h.def == EMDefOf.EM_Mastitis && (targetPart == null || h.Part == targetPart));
         if (existing != null)
         {
             if (existing.Severity < 0.99f)
                 existing.Severity = Mathf.Min(1f, existing.Severity + 0.1f);
         }
         else
-            Pawn.health.AddHediff(EMDefOf.EM_Mastitis, Pawn.GetBreastOrChestPart());
+            Pawn.health.AddHediff(EMDefOf.EM_Mastitis, targetPart ?? Pawn.GetBreastOrChestPart());
         currentInflammation = Mathf.Max(0f, currentInflammation - crit * 0.5f);
     }
 

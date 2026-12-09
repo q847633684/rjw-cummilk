@@ -110,6 +110,7 @@
     <EM.RestrictColSummaryEatOnlyTip>吃制品名单 {0} 人（空=仅自己）。点击打开指定。</EM.RestrictColSummaryEatOnlyTip>
     <EM.RestrictColSummaryEatOnlyCumTip>吃精液名单 {0} 人（空=仅自己）。点击打开指定。</EM.RestrictColSummaryEatOnlyCumTip>
     <EM.FailNotOnMilkList>{0} 的手/机挤名单中没有你（产奶表·指定）。</EM.FailNotOnMilkList>
+    <EM.FailPoorMilkForBaby>劣质奶不能喂给婴儿或幼童。</EM.FailPoorMilkForBaby>
     <EM.FailNoMilkingMachine>没有可达的挤奶台（该目标仅允许机挤）。</EM.FailNoMilkingMachine>
     <EM.WhoCanUseMyMilkProducts>谁可以吃我的奶制品</EM.WhoCanUseMyMilkProducts>
     <EM.WhoCanUseMyMilkProductsDefault>默认不勾任何人=仅自己可食用。勾选的人形可吃奶或用奶做的食物。不自动加入动物/机械。</EM.WhoCanUseMyMilkProductsDefault>

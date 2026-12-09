@@ -240,10 +240,11 @@ public static class ExtensionHelper
         return FindUsableMilkingBuilding(user, subject);
     }
 
-    /// <summary>指定谁可以使用产出的奶/精液制品：无 producer 允许；自己始终允许；否则看产主 allowedConsumers，空=仅产主本人（囚犯/奴隶亦同，不默认允许殖民者，见 7.4）。</summary>
+    /// <summary>指定谁可以使用产出的奶/精液制品：无 producer 允许；自己始终允许；否则看产主 allowedConsumers，空=仅产主本人（囚犯/奴隶亦同，不默认允许殖民者，见 7.4）。劣质奶禁婴儿/幼体。</summary>
     public static bool CanConsumeMilkProduct(this Pawn consumer, Thing food)
     {
         if (consumer == null || food == null) return true;
+        if (MilkQualityHelper.IsBabyBlockedByPoorMilk(consumer, food)) return false;
         var comp = food.TryGetComp<CompShowProducer>();
         if (comp?.producer == null) return true;
         if (comp.producer == consumer) return true;
