@@ -92,8 +92,19 @@
     <EM.RestrictFilterMechanoid>Mechanoid</EM.RestrictFilterMechanoid>
     <EM.RestrictFilterChecked>Checked only</EM.RestrictFilterChecked>
     <EM.RestrictEmpty>No matches. Try another chip or clear search; or enable target types under Settings → Breastfeed.</EM.RestrictEmpty>
+    <EM.RestrictColSelfHandShort>H</EM.RestrictColSelfHandShort>
+    <EM.RestrictColSelfMachineShort>M</EM.RestrictColSelfMachineShort>
+    <EM.RestrictColSelfTip>Self: hand {0} · machine {1}</EM.RestrictColSelfTip>
+    <EM.RestrictColOn>on</EM.RestrictColOn>
+    <EM.RestrictColOff>off</EM.RestrictColOff>
+    <EM.RestrictColEmpty>empty</EM.RestrictColEmpty>
+    <EM.RestrictColSep>·</EM.RestrictColSep>
+    <EM.RestrictColPartSuckle>S{0}</EM.RestrictColPartSuckle>
+    <EM.RestrictColPartHand>H{0}</EM.RestrictColPartHand>
+    <EM.RestrictColPartMachine>M{0}</EM.RestrictColPartMachine>
+    <EM.RestrictColPartEat>E{0}</EM.RestrictColPartEat>
     <EM.RestrictColSummary>{0}/{1}/{2}/{3}</EM.RestrictColSummary>
-    <EM.RestrictColSummaryTip>Suckle {0} · hand {1} · machine {2} · eat {3} (eat empty = self only). Click to edit.</EM.RestrictColSummaryTip>
+    <EM.RestrictColSummaryTip>Others: suckle {0} · hand {1} · machine {2} · eat {3} (eat empty = self only). Click to edit.</EM.RestrictColSummaryTip>
     <EM.RestrictColSummaryEatOnly>E{0}</EM.RestrictColSummaryEatOnly>
     <EM.RestrictColSummaryEatOnlyTip>Eat-products list: {0} (empty = self only). Click to edit.</EM.RestrictColSummaryEatOnlyTip>
     <EM.FailNotOnSuckleList>You are not on {0}'s suckle list (Milk table → Specify).</EM.FailNotOnSuckleList>

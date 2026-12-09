@@ -12,7 +12,7 @@
 | `MilkCum.Stub.Cumpilation` | `vegapnk.cumpilation` | 满足「需要 Cumpilation」的硬依赖 |
 | `MilkCum.Stub.EqualMilking` | `akaster.equalmilking` | 满足「需要 Equal Milking」的硬依赖 |
 
-空壳**不含逻辑**（仅轻量 `Verse.Def` 占位，避免「未加载任何内容」）；真实功能全在主模 `TianTian.MilkCum`。
+空壳**不含逻辑**（仅 `RulePackDef` 占位，避免「未加载任何内容」；勿用裸 `<Def>`，无 DefDatabase）；真实功能全在主模 `TianTian.MilkCum`。
 
 ## 注意
 

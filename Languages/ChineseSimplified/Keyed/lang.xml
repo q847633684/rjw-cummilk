@@ -92,8 +92,19 @@
     <EM.RestrictFilterMechanoid>机械</EM.RestrictFilterMechanoid>
     <EM.RestrictFilterChecked>仅已勾选</EM.RestrictFilterChecked>
     <EM.RestrictEmpty>无匹配单位。试试换芯片或清空搜索；或到设置·哺乳开启对应目标类型。</EM.RestrictEmpty>
+    <EM.RestrictColSelfHandShort>手</EM.RestrictColSelfHandShort>
+    <EM.RestrictColSelfMachineShort>机</EM.RestrictColSelfMachineShort>
+    <EM.RestrictColSelfTip>自己：手挤{0} · 机挤{1}</EM.RestrictColSelfTip>
+    <EM.RestrictColOn>开</EM.RestrictColOn>
+    <EM.RestrictColOff>关</EM.RestrictColOff>
+    <EM.RestrictColEmpty>空</EM.RestrictColEmpty>
+    <EM.RestrictColSep>·</EM.RestrictColSep>
+    <EM.RestrictColPartSuckle>吸{0}</EM.RestrictColPartSuckle>
+    <EM.RestrictColPartHand>手{0}</EM.RestrictColPartHand>
+    <EM.RestrictColPartMachine>机{0}</EM.RestrictColPartMachine>
+    <EM.RestrictColPartEat>食{0}</EM.RestrictColPartEat>
     <EM.RestrictColSummary>{0}/{1}/{2}/{3}</EM.RestrictColSummary>
-    <EM.RestrictColSummaryTip>吸{0}·手{1}·机{2}·食{3}（食空=仅自己）。点击打开指定。</EM.RestrictColSummaryTip>
+    <EM.RestrictColSummaryTip>他人名单：吸{0}·手{1}·机{2}·食{3}（食空=仅自己）。点击打开指定。</EM.RestrictColSummaryTip>
     <EM.RestrictColSummaryEatOnly>食{0}</EM.RestrictColSummaryEatOnly>
     <EM.RestrictColSummaryEatOnlyTip>吃制品名单 {0} 人（空=仅自己）。点击打开指定。</EM.RestrictColSummaryEatOnlyTip>
     <EM.FailNotOnSuckleList>{0} 的吸奶名单中没有你（产奶表·指定）。</EM.FailNotOnSuckleList>

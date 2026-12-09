@@ -233,19 +233,7 @@ public static class ChildcareUtility_Patch
         }
         return codes.AsEnumerable();
     }
-    [HarmonyPrefix]
-    [HarmonyPatch(nameof(ChildcareUtility.CanFeedBaby))]
-    public static bool CanFeedBaby_Prefix(ref bool __result, Pawn feeder, Pawn baby, ref ChildcareUtility.BreastfeedFailReason? reason)
-    {
-        // 仅限制「用自己的奶哺乳」；奶瓶/食品喂养不走吸奶名单
-        if (feeder.IsLactating() && feeder.IsMilkable() && !feeder.AllowedToBreastFeed(baby))
-        {
-            reason = ChildcareUtility.BreastfeedFailReason.BabyForbiddenToMom;
-            __result = false;
-            return false;
-        }
-        return true;
-    }
+    // CanFeedBaby 同时覆盖瓶喂与亲喂；吸奶名单限制放在 ChildcareHelper / CanMomBreastfeedBabyNow，勿在此拦截瓶喂。
     /// <summary>
     /// Allow suckle to gain energy instead of nutrition, bypass vanilla suckle
     /// </summary>

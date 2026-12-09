@@ -24,6 +24,8 @@
 			<li>EM_DairyProduct</li>
 			<li>ExoticMisc</li>
 		</tradeTags>
+		<!-- RawTasty > DesperateOnlyForHumanlikes 时必须 socialPropernessMatters，否则狱卒会在牢房里反复拿放食物 -->
+		<socialPropernessMatters>true</socialPropernessMatters>
 		<ingestible>
 			<preferability>RawTasty</preferability>
 			<foodType>AnimalProduct, Fluid</foodType>
@@ -59,6 +61,7 @@
 			<li>EM_DairyProduct</li>
 			<li>ExoticMisc</li>
 		</tradeTags>
+		<socialPropernessMatters>true</socialPropernessMatters>
 		<ingestible>
 			<preferability>RawTasty</preferability>
 			<foodType>AnimalProduct, Fluid</foodType>

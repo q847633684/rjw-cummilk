@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- 轻量 Verse.Def：满足「有内容」；不进入储藏/配方筛选树 -->
-  <Def>
+  <!-- RulePackDef：有 DefDatabase，不进储藏/配方筛选树 -->
+  <RulePackDef>
     <defName>EM_StubEqualMilkingMarker</defName>
-    <label>MilkCum stub (Equal Milking)</label>
-    <description>Compatibility stub marker. No gameplay content.</description>
-  </Def>
+    <rulePack>
+      <rulesStrings>
+        <li>stub->MilkCum stub (Equal Milking)</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
 </Defs>

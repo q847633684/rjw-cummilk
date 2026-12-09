@@ -189,9 +189,7 @@
         <tradeTags>
             <li>EM_LactationDrug</li>
         </tradeTags>
-        <thingCategories>
-            <li>Medicine</li>
-        </thingCategories>
+        <!-- MedicineBase 已含 Medicine 分类，勿再写 thingCategories 否则 duplicate -->
         <ingestible>
             <foodType>Processed,Fluid</foodType>
             <preferability>NeverForNutrition</preferability>

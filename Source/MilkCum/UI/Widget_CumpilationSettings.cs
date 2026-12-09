@@ -95,8 +95,10 @@ public class Widget_CumpilationSettings
 		listing.Label("cumpilation_cumsettings_deflate_speed_multi_key".Translate() + EqualMilkingSettings.CumpilationLeak_DeflateRate.ToString("F1"));
 		EqualMilkingSettings.CumpilationLeak_DeflateRate = listing.Slider(EqualMilkingSettings.CumpilationLeak_DeflateRate, 0.1f, 10f);
 
-		if (Event.current.type == EventType.Layout)
-			viewHeight = listing.CurHeight + 12f;
+		// 外层 DoWindowContents 在 Layout 直接 return，此处用 Repaint/CurHeight 更新滚动高度
+		float h = listing.CurHeight;
+		if (h > 1f)
+			viewHeight = h + 12f;
 		listing.End();
 		Widgets.EndScrollView();
 	}

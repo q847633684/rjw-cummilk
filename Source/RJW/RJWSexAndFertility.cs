@@ -1,7 +1,8 @@
-using System.Collections.Generic;
+using System.Reflection;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using Verse.AI;
 using UnityEngine;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
@@ -9,12 +10,12 @@ using MilkCum.Milk.Helpers;
 
 namespace MilkCum.RJW;
 
-/// <summary>哺乳后性行为额外满足 Need_Sex；泌乳期怀孕概率乘数；性互动中泌乳状态（Thought）。3.2：性行为后可选增加少量泌乳池进水。</summary>
+/// <summary>哺乳后性行为额外满足 Need_Sex；泌乳期怀孕概率乘数；性互动中泌乳状态（Thought）。3.2：性交后可选增加少量泌乳池进水。</summary>
 public static class RJWSexAndFertility
 {
     private const float SexSatisfactionBonusAfterNursing = 0.06f;
 
-    /// <summary>3.2：性行为后为泌乳者增加少量池进水（若设置开启）。会抬 L，默认关。</summary>
+    /// <summary>3.2：性交后为泌乳者增加少量池进水（若设置开启）。会抬 L，默认关。</summary>
     public static void ApplyPostSexLactationBoost(Pawn pawn)
     {
         if (pawn?.health?.hediffSet == null || !EqualMilkingSettings.rjwSexAddsLactationBoost
@@ -33,7 +34,7 @@ public static class RJWSexAndFertility
         }
     }
 
-    /// <summary>性行为后仅抬各乳侧喷乳反射 R（不改 L）；需 rjwSexBoostLetdown + enableLetdownReflex。</summary>
+    /// <summary>性交后仅抬各乳侧喷乳反射 R（不改 L）；需 rjwSexBoostLetdown + enableLetdownReflex。</summary>
     public static void ApplyPostSexLetdownBoost(Pawn pawn)
     {
         if (pawn?.health?.hediffSet == null || !EqualMilkingSettings.rjwSexBoostLetdown
@@ -53,30 +54,16 @@ public static class RJWSexAndFertility
         if (!RJWLustIntegration.WasRecentlyNursed(pawn)) return;
         RJWLustIntegration.AddSexNeed(pawn, SexSatisfactionBonusAfterNursing);
     }
-}
 
-/// <summary>挂 SexUtility.Aftersex（完事）；若无此 API 则回退 End。</summary>
-[HarmonyPatch]
-public static class SexAftersexOrEnd_Patch
-{
-    static System.Reflection.MethodBase TargetMethod()
-    {
-        var after = AccessTools.Method(AccessTools.TypeByName("rjw.SexUtility"), "Aftersex", new[] { AccessTools.TypeByName("rjw.SexProps") })
-            ?? AccessTools.Method(AccessTools.TypeByName("rjw.SexUtility"), "Aftersex");
-        if (after != null) return after;
-        var t = AccessTools.TypeByName("rjw.JobDriver_SexBaseInitiator");
-        return t == null ? null : AccessTools.Method(t, "End");
-    }
-
-    static void ApplyForPair(Pawn initiator, Pawn partner)
+    internal static void ApplyForPair(Pawn initiator, Pawn partner)
     {
         if (initiator == null) return;
-        RJWSexAndFertility.GiveSexSatisfactionAfterNursing(initiator);
-        if (partner != null) RJWSexAndFertility.GiveSexSatisfactionAfterNursing(partner);
-        RJWSexAndFertility.ApplyPostSexLactationBoost(initiator);
-        if (partner != null) RJWSexAndFertility.ApplyPostSexLactationBoost(partner);
-        RJWSexAndFertility.ApplyPostSexLetdownBoost(initiator);
-        if (partner != null) RJWSexAndFertility.ApplyPostSexLetdownBoost(partner);
+        GiveSexSatisfactionAfterNursing(initiator);
+        if (partner != null) GiveSexSatisfactionAfterNursing(partner);
+        ApplyPostSexLactationBoost(initiator);
+        if (partner != null) ApplyPostSexLactationBoost(partner);
+        ApplyPostSexLetdownBoost(initiator);
+        if (partner != null) ApplyPostSexLetdownBoost(partner);
         if (EqualMilkingSettings.rjwLactatingInSexDescriptionEnabled && EMDefOf.EM_HadSexWhileLactating != null)
         {
             if (initiator.needs?.mood?.thoughts?.memories != null && initiator.IsInLactatingState())
@@ -86,33 +73,71 @@ public static class SexAftersexOrEnd_Patch
         }
     }
 
-    [HarmonyPostfix]
-    static void Postfix(object __instance, object __0 = null)
+    internal static MethodBase FindAftersexMethod()
     {
-        Pawn initiator = null;
-        Pawn partner = null;
-        object props = __0 ?? __instance;
-        if (props != null && props is not Verse.AI.JobDriver)
+        var sexProps = AccessTools.TypeByName("rjw.SexProps");
+        var sexUtility = AccessTools.TypeByName("rjw.SexUtility");
+        if (sexUtility == null) return null;
+        if (sexProps != null)
         {
-            var t = props.GetType();
-            initiator = AccessTools.Field(t, "pawn")?.GetValue(props) as Pawn
-                ?? AccessTools.Property(t, "pawn")?.GetValue(props) as Pawn;
-            partner = AccessTools.Field(t, "partner")?.GetValue(props) as Pawn
-                ?? AccessTools.Property(t, "partner")?.GetValue(props) as Pawn;
+            var m = AccessTools.Method(sexUtility, "Aftersex", new[] { sexProps });
+            if (m != null) return m;
         }
-        else if (__instance is Verse.AI.JobDriver driver)
-        {
-            initiator = driver.pawn;
-            partner = AccessTools.Property(driver.GetType(), "Partner")?.GetValue(driver) as Pawn;
-        }
-        ApplyForPair(initiator, partner);
+        return AccessTools.Method(sexUtility, "Aftersex");
+    }
+
+    internal static MethodBase FindSexEndFallbackMethod()
+    {
+        var t = AccessTools.TypeByName("rjw.JobDriver_SexBaseInitiator");
+        return t == null ? null : AccessTools.Method(t, "End");
+    }
+}
+
+/// <summary>优先挂静态 SexUtility.Aftersex(SexProps)；勿在静态目标上声明 __instance。</summary>
+[HarmonyPatch]
+public static class SexAftersex_Patch
+{
+    static bool Prepare() => RJWSexAndFertility.FindAftersexMethod() != null;
+
+    static MethodBase TargetMethod() => RJWSexAndFertility.FindAftersexMethod();
+
+    [HarmonyPostfix]
+    static void Postfix(object __0)
+    {
+        if (__0 == null) return;
+        var t = __0.GetType();
+        var initiator = AccessTools.Field(t, "pawn")?.GetValue(__0) as Pawn
+            ?? AccessTools.Property(t, "pawn")?.GetValue(__0) as Pawn;
+        var partner = AccessTools.Field(t, "partner")?.GetValue(__0) as Pawn
+            ?? AccessTools.Property(t, "partner")?.GetValue(__0) as Pawn;
+        RJWSexAndFertility.ApplyForPair(initiator, partner);
+    }
+}
+
+/// <summary>无 Aftersex 时回退实例方法 End()；只用 __instance，勿声明 __0。</summary>
+[HarmonyPatch]
+public static class SexEnd_Fallback_Patch
+{
+    static bool Prepare()
+        => RJWSexAndFertility.FindAftersexMethod() == null
+           && RJWSexAndFertility.FindSexEndFallbackMethod() != null;
+
+    static MethodBase TargetMethod() => RJWSexAndFertility.FindSexEndFallbackMethod();
+
+    [HarmonyPostfix]
+    static void Postfix(JobDriver __instance)
+    {
+        if (__instance == null) return;
+        var initiator = __instance.pawn;
+        var partner = AccessTools.Property(__instance.GetType(), "Partner")?.GetValue(__instance) as Pawn;
+        RJWSexAndFertility.ApplyForPair(initiator, partner);
     }
 }
 
 [HarmonyPatch]
 public static class PawnCapacityWorker_Fertility_Lactating_Patch
 {
-    static System.Reflection.MethodBase TargetMethod()
+    static MethodBase TargetMethod()
     {
         return AccessTools.Method(AccessTools.TypeByName("rjw.PawnCapacityWorker_Fertility"), "CalculateCapacityLevel");
     }

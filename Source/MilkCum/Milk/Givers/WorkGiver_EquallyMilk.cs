@@ -21,9 +21,9 @@ public class WorkGiver_EquallyMilk : WorkGiver_Milk
 	public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
 	{
 		Pawn target = t as Pawn ?? t?.TryGetComp<CompEntityHolder>()?.HeldPawn;
+		if (target == null) return false;
 		bool entityHeld = target.IsEntity && target.IsOnHoldingPlatform;
-		if (target == null
-			|| target == pawn
+		if (target == pawn
 			|| target.IsForbiddenHeld(pawn)
 			|| target.InAggroMentalState
 			|| target.IsFormingCaravan()

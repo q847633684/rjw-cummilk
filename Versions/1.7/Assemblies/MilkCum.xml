@@ -1130,6 +1130,14 @@
             Called once on table dirty, clear cache
             </summary>
         </member>
+        <member name="T:MilkCum.UI.PawnColumnWorker_ProducerRestrictions">
+            <summary>
+            指定列：左自挤手/机亮灭，右他人名单非零摘要（全零显示「空」）。点开 Window_ProducerRestrictions。
+            </summary>
+        </member>
+        <member name="M:MilkCum.UI.PawnColumnWorker_ProducerRestrictions.BuildListSummary(System.Boolean,System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>只显示非零段；全零为「空」。数字占位用 string.Format，避免 Translate(int×N) 吃掉 {2}。</summary>
+        </member>
         <member name="M:MilkCum.UI.PawnColumnWorker_ProducerRestrictions.ShouldShowFor(Verse.Pawn)">
             <summary>泌乳者或任意人形均可指定。</summary>
         </member>
@@ -1244,16 +1252,19 @@
             <summary>泌乳期时每 NeedInterval 给性需求加一点（减缓衰减/略提升）。</summary>
         </member>
         <member name="T:MilkCum.RJW.RJWSexAndFertility">
-            <summary>哺乳后性行为额外满足 Need_Sex；泌乳期怀孕概率乘数；性互动中泌乳状态（Thought）。3.2：性行为后可选增加少量泌乳池进水。</summary>
+            <summary>哺乳后性行为额外满足 Need_Sex；泌乳期怀孕概率乘数；性互动中泌乳状态（Thought）。3.2：性交后可选增加少量泌乳池进水。</summary>
         </member>
         <member name="M:MilkCum.RJW.RJWSexAndFertility.ApplyPostSexLactationBoost(Verse.Pawn)">
-            <summary>3.2：性行为后为泌乳者增加少量池进水（若设置开启）。会抬 L，默认关。</summary>
+            <summary>3.2：性交后为泌乳者增加少量池进水（若设置开启）。会抬 L，默认关。</summary>
         </member>
         <member name="M:MilkCum.RJW.RJWSexAndFertility.ApplyPostSexLetdownBoost(Verse.Pawn)">
-            <summary>性行为后仅抬各乳侧喷乳反射 R（不改 L）；需 rjwSexBoostLetdown + enableLetdownReflex。</summary>
+            <summary>性交后仅抬各乳侧喷乳反射 R（不改 L）；需 rjwSexBoostLetdown + enableLetdownReflex。</summary>
         </member>
-        <member name="T:MilkCum.RJW.SexAftersexOrEnd_Patch">
-            <summary>挂 SexUtility.Aftersex（完事）；若无此 API 则回退 End。</summary>
+        <member name="T:MilkCum.RJW.SexAftersex_Patch">
+            <summary>优先挂静态 SexUtility.Aftersex(SexProps)；勿在静态目标上声明 __instance。</summary>
+        </member>
+        <member name="T:MilkCum.RJW.SexEnd_Fallback_Patch">
+            <summary>无 Aftersex 时回退实例方法 End()；只用 __instance，勿声明 __0。</summary>
         </member>
         <member name="T:Cumpilation.Bukkake.BukkakeUtility">
             <summary>

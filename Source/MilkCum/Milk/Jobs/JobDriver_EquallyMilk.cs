@@ -59,16 +59,17 @@ public class JobDriver_EquallyMilk : JobDriver_Milk
             this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
         }
         bool isMilkingSelf = this.pawn == Target;
-        Toil wait = new();
-        // 有挤奶台：自挤与他人挤都先走到台；无台才贴身挤
+        // 仅自挤走上机格；他人始终贴身挤（台仍可提供 SpeedOffset，勿隔空 ForceWait）
+        bool useMachineCell = MilkBuilding != null && isMilkingSelf;
         if (MilkBuilding != null)
+            this.FailOnDespawnedNullOrForbidden(TargetIndex.B);
+        Toil wait = new();
+        if (useMachineCell)
         {
             yield return Toils_Goto.GotoThing(TargetIndex.B, PathEndMode.OnCell, true);
             wait.initAction = delegate
             {
                 wait.actor.pather.StopDead();
-                if (!isMilkingSelf && !isEntity && Target != null)
-                    PawnUtility.ForceWait(Target, 15000, null, true, true);
                 workTotal = GetWorkTotal();
             };
         }
@@ -96,7 +97,7 @@ public class JobDriver_EquallyMilk : JobDriver_Milk
         {
             wait.initAction = delegate { workTotal = GetWorkTotal(); };
         }
-        wait.WithEffect(EMDefOf.EM_Milk, MilkBuilding != null ? TargetIndex.B : TargetIndex.A);
+        wait.WithEffect(EMDefOf.EM_Milk, useMachineCell ? TargetIndex.B : TargetIndex.A);
         wait.tickAction = delegate
         {
             Pawn actor = wait.actor;
@@ -162,7 +163,7 @@ public class JobDriver_EquallyMilk : JobDriver_Milk
             return JobCondition.Incompletable;
         });
         wait.defaultCompleteMode = ToilCompleteMode.Never;
-        wait.WithProgressBar(MilkBuilding != null ? TargetIndex.B : TargetIndex.A, () => this.gatherProgress / workTotal);
+        wait.WithProgressBar(useMachineCell ? TargetIndex.B : TargetIndex.A, () => this.gatherProgress / workTotal);
         wait.activeSkill = () => SkillDefOf.Animals;
         yield return wait;
     }
