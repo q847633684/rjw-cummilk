@@ -43,4 +43,7 @@ public class PawnColumnWorker_MilkType : PawnColumnWorker_Icon
         IconCache.Clear();
         return base.GetMinHeaderHeight(table);
     }
+
+    public override int GetMinWidth(PawnTable table)
+        => Mathf.Max(base.GetMinWidth(table), def.width > 0 ? def.width : 64);
 }

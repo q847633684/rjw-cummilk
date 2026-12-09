@@ -32,4 +32,7 @@ public class PawnColumnWorker_Lactating : PawnColumnWorker_Icon
         string days = comp != null && comp.RemainingDays > 0f ? comp.RemainingDays.ToString("F1") + "d" : lactating.Severity.ToString("F2");
         return Lang.Lactating + " x" + days;
     }
+
+    public override int GetMinWidth(PawnTable table)
+        => Mathf.Max(base.GetMinWidth(table), def.width > 0 ? def.width : 64);
 }

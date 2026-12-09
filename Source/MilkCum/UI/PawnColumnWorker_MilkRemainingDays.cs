@@ -1,4 +1,3 @@
-using RimWorld;
 using Verse;
 using MilkCum.Milk.Helpers;
 using MilkCum.Milk.Comps;
@@ -6,7 +5,7 @@ using MilkCum.Milk.Comps;
 namespace MilkCum.UI;
 
 /// <summary>建议 7：奶表格中显示泌乳剩余天数。</summary>
-public class PawnColumnWorker_MilkRemainingDays : PawnColumnWorker_Text
+public class PawnColumnWorker_MilkRemainingDays : PawnColumnWorker_MilkTextCenter
 {
 	protected override string GetTextFor(Pawn pawn)
 	{

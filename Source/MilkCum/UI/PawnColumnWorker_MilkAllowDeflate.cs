@@ -1,4 +1,5 @@
 using RimWorld;
+using UnityEngine;
 using Verse;
 using Cumpilation.Cumflation;
 using Cumpilation.Leaking;
@@ -29,4 +30,7 @@ public class PawnColumnWorker_MilkAllowDeflate : PawnColumnWorker_Checkbox
     {
         return "EM.Milk_AllowDeflateTip".Translate();
     }
+
+    public override int GetMinWidth(PawnTable table)
+        => Mathf.Max(base.GetMinWidth(table), def.width > 0 ? def.width : 84);
 }

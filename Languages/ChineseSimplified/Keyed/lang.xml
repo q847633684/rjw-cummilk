@@ -40,8 +40,11 @@
     <EM.SectionDesc_LoadFromDef>点击后，将 EM_Defaults Def 中的关键默认值（乳腺炎、耐受、基准泌乳天数等）写入当前存档设置。不会覆盖种族白名单/黑名单。其他 mod 可 patch 该 Def 修改默认值。</EM.SectionDesc_LoadFromDef>
     <EM.SectionDesc_ToleranceOverflow>耐受是否影响泌乳效率、影响曲线的指数；满池溢出时生成的地面污物 Def；挤奶 AI 是否优先更满的目标。下方为池模型参考显示。</EM.SectionDesc_ToleranceOverflow>
     <EM.SectionDesc_IdentityAndMenu>控制右键点击某类单位时，是否在浮动菜单中显示「给催乳素」「哺乳/吸奶」等选项。按目标的身份（机械体/殖民者/奴隶/囚犯/动物/其它）分别勾选，可减少无关菜单项。</EM.SectionDesc_IdentityAndMenu>
+    <EM.LifeStageBaby>婴</EM.LifeStageBaby>
+    <EM.LifeStageChild>幼</EM.LifeStageChild>
+    <EM.LifeStageAdult>成</EM.LifeStageAdult>
     <EM.Milk_CanBeFed>被喂食</EM.Milk_CanBeFed>
-    <EM.Milk_CanBeFedTip>允许被自动喂食：作为婴儿/幼体时，保育员可否自动来哺乳此人。与「指定」列（谁可以用我的奶）不同——那是产奶者侧白名单。</EM.Milk_CanBeFedTip>
+    <EM.Milk_CanBeFedTip>允许被自动喂食：幼体始终可配；成人仅在该种族哺乳总开关开启时显示勾选，且新建成人默认不勾。与「指定」列（谁可以用我的奶）不同——那是产奶者侧白名单。</EM.Milk_CanBeFedTip>
     <EM.SubTab.Efficiency>效率</EM.SubTab.Efficiency>
     <EM.SectionDesc_Efficiency>泌乳期严重度对应的效率与产奶量倍率、泌乳期意识/操纵/移动增益及其上限百分比、动物成年雌性是否常乳。仅影响本 mod 的泌乳与产奶计算。</EM.SectionDesc_Efficiency>
     <EM.LactationEfficiencyMovedHint>泌乳效率与意识/操纵/移动增益已移至「联动与扩展 → 乳房与池」，与容量、流速、剩余天数一起调节。此处仅保留动物常乳。</EM.LactationEfficiencyMovedHint>
@@ -91,6 +94,12 @@
     <EM.RestrictFilterAnimal>动物</EM.RestrictFilterAnimal>
     <EM.RestrictFilterMechanoid>机械</EM.RestrictFilterMechanoid>
     <EM.RestrictFilterChecked>仅已勾选</EM.RestrictFilterChecked>
+    <EM.RestrictRoleColonist>殖民者</EM.RestrictRoleColonist>
+    <EM.RestrictRolePrisoner>囚犯</EM.RestrictRolePrisoner>
+    <EM.RestrictRoleSlave>奴隶</EM.RestrictRoleSlave>
+    <EM.RestrictColSelectAll>本列全选（当前筛选）</EM.RestrictColSelectAll>
+    <EM.RestrictColClearAll>本列清空（当前筛选）</EM.RestrictColClearAll>
+    <EM.RestrictColBulkTip>点击表头：对本列当前筛选行全选 / 清空。</EM.RestrictColBulkTip>
     <EM.RestrictEmpty>无匹配单位。试试换芯片或清空搜索；或到设置·哺乳开启对应目标类型。</EM.RestrictEmpty>
     <EM.RestrictColSelfHandShort>手</EM.RestrictColSelfHandShort>
     <EM.RestrictColSelfMachineShort>机</EM.RestrictColSelfMachineShort>

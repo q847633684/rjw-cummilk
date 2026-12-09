@@ -1,12 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<PawnColumnDef>
+		<defName>Milk_LifeStage</defName>
+		<label>Life stage</label>
+		<workerClass>MilkCum.UI.PawnColumnWorker_MilkLifeStage</workerClass>
+		<sortable>true</sortable>
+		<width>48</width>
+	</PawnColumnDef>
+
+	<PawnColumnDef>
 		<defName>Milk_CanBeFed</defName>
 		<label>Can be fed</label>
 		<workerClass>MilkCum.UI.PawnColumnWorker_MilkCanBeFed</workerClass>
 		<sortable>true</sortable>
 		<paintable>true</paintable>
-		<width>72</width>
+		<width>84</width>
 	</PawnColumnDef>
 
 	<PawnColumnDef>
@@ -15,7 +23,7 @@
 		<workerClass>MilkCum.UI.PawnColumnWorker_MilkSealCum</workerClass>
 		<sortable>true</sortable>
 		<paintable>true</paintable>
-		<width>64</width>
+		<width>72</width>
 	</PawnColumnDef>
 
 	<PawnColumnDef>
@@ -24,7 +32,7 @@
 		<workerClass>MilkCum.UI.PawnColumnWorker_MilkAllowDeflate</workerClass>
 		<sortable>true</sortable>
 		<paintable>true</paintable>
-		<width>72</width>
+		<width>84</width>
 	</PawnColumnDef>
 
  	<PawnColumnDef>
@@ -33,7 +41,7 @@
 		<workerClass>MilkCum.UI.PawnColumnWorker_MilkType</workerClass>
 		<sortable>true</sortable>
 		<paintable>true</paintable>
-		<width>56</width>
+		<width>64</width>
 	</PawnColumnDef>
 	
  	<PawnColumnDef>
@@ -42,7 +50,7 @@
 		<workerClass>MilkCum.UI.PawnColumnWorker_Lactating</workerClass>
 		<sortable>true</sortable>
 		<paintable>true</paintable>
-		<width>56</width>
+		<width>64</width>
 	</PawnColumnDef>
 	
  	<PawnColumnDef>
@@ -51,7 +59,7 @@
 		<workerClass>MilkCum.UI.PawnColumnWorker_MilkFullness</workerClass>
 		<sortable>true</sortable>
 		<paintable>true</paintable>
-		<width>56</width>
+		<width>64</width>
 	</PawnColumnDef>
 
 	<PawnColumnDef>
@@ -60,7 +68,7 @@
 		<workerClass>MilkCum.UI.PawnColumnWorker_MilkRemainingDays</workerClass>
 		<sortable>true</sortable>
 		<paintable>true</paintable>
-		<width>56</width>
+		<width>68</width>
 	</PawnColumnDef>
 
 	<PawnColumnDef>
@@ -69,7 +77,7 @@
 		<workerClass>MilkCum.UI.PawnColumnWorker_MilkEquivalentDose</workerClass>
 		<sortable>true</sortable>
 		<paintable>true</paintable>
-		<width>56</width>
+		<width>68</width>
 	</PawnColumnDef>
 
 	<PawnColumnDef>

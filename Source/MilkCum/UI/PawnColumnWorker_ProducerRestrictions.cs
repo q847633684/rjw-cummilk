@@ -31,8 +31,7 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
 		int hand = CountAlive(comp?.allowedHandMilkers);
 		int mach = CountAlive(comp?.allowedMachineMilkers);
 		int eat = CountAlive(comp?.allowedConsumers);
-		bool showMilk = pawn.IsMilkable() || pawn.IsLactating()
-			|| (pawn.GetBreastPoolEntries()?.Count ?? 0) > 0;
+		bool showMilk = pawn.ShowsMilkRestrictionColumns();
 		bool selfHand = comp?.MilkSettings?.allowSelfHand ?? true;
 		bool selfMach = comp?.MilkSettings?.allowSelfMachine ?? true;
 		string listSummary = BuildListSummary(showMilk, suck, hand, mach, eat);
@@ -130,14 +129,12 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
 		return sb.ToString();
 	}
 
-	/// <summary>泌乳者或任意人形均可指定。</summary>
+	/// <summary>人形（含吃精液名单）或可产奶列对象（泌乳/乳池/雌性可产奶动物）均可指定。</summary>
 	internal static bool ShouldShowFor(Pawn pawn)
 	{
 		if (pawn?.CompEquallyMilkable() == null) return false;
-		if (pawn.IsLactating()) return true;
-		if (pawn.RaceProps?.Humanlike == true)
-			return true;
-		return false;
+		if (pawn.RaceProps?.Humanlike == true) return true;
+		return pawn.ShowsMilkRestrictionColumns();
 	}
 
 	protected override string GetHeaderTip(PawnTable table)

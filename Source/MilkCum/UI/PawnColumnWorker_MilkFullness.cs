@@ -1,11 +1,10 @@
 using MilkCum.Milk.Helpers;
-using RimWorld;
 using UnityEngine;
 using Verse;
 
 namespace MilkCum.UI;
 
-public class PawnColumnWorker_MilkFullness : PawnColumnWorker_Text
+public class PawnColumnWorker_MilkFullness : PawnColumnWorker_MilkTextCenter
 {
 	protected override string GetTextFor(Pawn pawn)
 	{

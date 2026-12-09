@@ -40,8 +40,11 @@
     <EM.SectionDesc_LoadFromDef>Click to apply key defaults from the EM_Defaults Def (mastitis, tolerance, baseline milk days, etc.) to current save. Does not overwrite race whitelist/blacklist. Other mods can patch that Def to change defaults.</EM.SectionDesc_LoadFromDef>
     <EM.SectionDesc_ToleranceOverflow>Whether tolerance affects milk efficiency and the impact exponent; which filth def spawns when pool overflows; whether milking AI prefers fuller targets. Reference line shows pool model baselines.</EM.SectionDesc_ToleranceOverflow>
     <EM.SectionDesc_IdentityAndMenu>Controls whether right-clicking a pawn of each type shows "Give prolactin", "Breastfeed/suckle", etc. in the float menu. Check by target identity (mechanoid/colonist/slave/prisoner/animal/misc) to reduce clutter.</EM.SectionDesc_IdentityAndMenu>
+    <EM.LifeStageBaby>Bb</EM.LifeStageBaby>
+    <EM.LifeStageChild>Ch</EM.LifeStageChild>
+    <EM.LifeStageAdult>Ad</EM.LifeStageAdult>
     <EM.Milk_CanBeFed>Can be fed</EM.Milk_CanBeFed>
-    <EM.Milk_CanBeFedTip>Allow auto nursing: caregivers may auto-breastfeed this baby/young pawn. Different from "Specify" (producer whitelist of who may use my milk).</EM.Milk_CanBeFedTip>
+    <EM.Milk_CanBeFedTip>Allow auto nursing: caregivers may auto-breastfeed this baby/young pawn. Adults only show a checkbox while that race's breastfeeding is enabled; new adults default off. Different from "Specify" (producer whitelist of who may use my milk).</EM.Milk_CanBeFedTip>
     <EM.SubTab.Efficiency>Efficiency</EM.SubTab.Efficiency>
     <EM.SectionDesc_Efficiency>Efficiency and milk amount multipliers by lactation severity; consciousness/manipulation/moving gain and cap percent; whether adult female animals are always lactating. Affects only this mod's lactation and milk output.</EM.SectionDesc_Efficiency>
     <EM.LactationEfficiencyMovedHint>Lactation efficiency and consciousness/manipulation/moving gain are under Integration → Breast &amp; pool, with capacity, flow and remaining days. Only animal "always lactating" remains here.</EM.LactationEfficiencyMovedHint>
@@ -91,6 +94,12 @@
     <EM.RestrictFilterAnimal>Animal</EM.RestrictFilterAnimal>
     <EM.RestrictFilterMechanoid>Mechanoid</EM.RestrictFilterMechanoid>
     <EM.RestrictFilterChecked>Checked only</EM.RestrictFilterChecked>
+    <EM.RestrictRoleColonist>colonist</EM.RestrictRoleColonist>
+    <EM.RestrictRolePrisoner>prisoner</EM.RestrictRolePrisoner>
+    <EM.RestrictRoleSlave>slave</EM.RestrictRoleSlave>
+    <EM.RestrictColSelectAll>Select all (filtered)</EM.RestrictColSelectAll>
+    <EM.RestrictColClearAll>Clear column (filtered)</EM.RestrictColClearAll>
+    <EM.RestrictColBulkTip>Click header: select all / clear this column for current filter rows.</EM.RestrictColBulkTip>
     <EM.RestrictEmpty>No matches. Try another chip or clear search; or enable target types under Settings → Breastfeed.</EM.RestrictEmpty>
     <EM.RestrictColSelfHandShort>H</EM.RestrictColSelfHandShort>
     <EM.RestrictColSelfMachineShort>M</EM.RestrictColSelfMachineShort>

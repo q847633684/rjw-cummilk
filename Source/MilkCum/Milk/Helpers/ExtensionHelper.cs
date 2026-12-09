@@ -18,16 +18,26 @@ public static class ExtensionHelper
     private const int LactatingStateCacheTicks = 60;
     private static readonly Dictionary<Pawn, (bool value, int tick)> LactatingStateCache = new();
 
-    /// <summary>支持的身份返回代码默认 MilkSettings（全开）；逐人权限在产奶表改。见 记忆库/要点.md。</summary>
+    /// <summary>支持的身份返回代码默认 MilkSettings；逐人权限在产奶表改。见 记忆库/要点.md。
+    /// 成人默认 canBeFed=false，避免主表「被喂食」全员绿勾噪音；幼体默认 true。</summary>
     public static MilkSettings GetDefaultMilkSetting(this Pawn pawn)
     {
         if (pawn == null) { return null; }
+        MilkSettings Make()
+        {
+            var ms = new MilkSettings();
+            // 仅生理成人默认关；婴/幼默认开。勿用 IsAdult（人形 Child 会被当成成人）。
+            DevelopmentalStage stage = pawn.ageTracker?.CurLifeStage?.developmentalStage
+                ?? DevelopmentalStage.Adult;
+            if (stage == DevelopmentalStage.Adult) ms.canBeFed = false;
+            return ms;
+        }
         if (pawn.RaceProps?.Humanlike == true)
-            return new MilkSettings();
+            return Make();
         return GetPawnCategory(pawn) switch
         {
             PawnCategory.Animal or PawnCategory.Mechanoid or PawnCategory.Entity
-                => new MilkSettings(),
+                => Make(),
             _ => null,
         };
     }
@@ -41,6 +51,18 @@ public static class ExtensionHelper
     public static bool HasDrugMilk(this Pawn pawn) => pawn.IsMilkable() && ((pawn.MilkDef().ingestible?.drugCategory ?? DrugCategory.None) != DrugCategory.None);
     public static bool HasEdibleMilk(this Pawn pawn) => pawn.HasNutritiousMilk() || pawn.HasDrugMilk();
     public static bool IsLactating(this Pawn pawn) => pawn?.health?.hediffSet?.HasHediff(HediffDefOf.Lactating) ?? false;
+
+    /// <summary>
+    /// 指定窗与产奶表「指定」列是否显示产奶相关 UI。不能单用 <see cref="IsMilkable"/>：
+    /// Human 种族默认可产奶，无乳房普通男性也会被当成可产奶，导致与「吃精液」串台。见 记忆库/要点.md。
+    /// </summary>
+    public static bool ShowsMilkRestrictionColumns(this Pawn producer)
+    {
+        if (producer == null) return false;
+        if (producer.IsLactating()) return true;
+        if ((producer.GetBreastPoolEntries()?.Count ?? 0) > 0) return true;
+        return producer.gender == Gender.Female && producer.IsMilkable();
+    }
     /// <summary>是否有药物诱发的泌乳（催乳素耐受或成瘾），用于显示/添加「药物泌乳负担」等。</summary>
     public static bool HasDrugInducedLactation(this Pawn pawn)
     {

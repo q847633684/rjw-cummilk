@@ -832,7 +832,14 @@
             </summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetDefaultMilkSetting(Verse.Pawn)">
-            <summary>支持的身份返回代码默认 MilkSettings（全开）；逐人权限在产奶表改。见 记忆库/要点.md。</summary>
+            <summary>支持的身份返回代码默认 MilkSettings；逐人权限在产奶表改。见 记忆库/要点.md。
+            成人默认 canBeFed=false，避免主表「被喂食」全员绿勾噪音；幼体默认 true。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.ShowsMilkRestrictionColumns(Verse.Pawn)">
+            <summary>
+            指定窗与产奶表「指定」列是否显示产奶相关 UI。不能单用 <see cref="M:MilkCum.Milk.Helpers.ExtensionHelper.IsMilkable(Verse.Pawn)"/>：
+            Human 种族默认可产奶，无乳房普通男性也会被当成可产奶，导致与「吃精液」串台。见 记忆库/要点.md。
+            </summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.HasDrugInducedLactation(Verse.Pawn)">
             <summary>是否有药物诱发的泌乳（催乳素耐受或成瘾），用于显示/添加「药物泌乳负担」等。</summary>
@@ -1128,11 +1135,17 @@
         <member name="T:MilkCum.UI.PawnColumnWorker_MilkEquivalentDose">
             <summary>殖民者列：当前等效剂量（只读，由 L 与公式推导）。</summary>
         </member>
+        <member name="T:MilkCum.UI.PawnColumnWorker_MilkLifeStage">
+            <summary>生命周期：成/幼/婴文字，避免原版 LifeStage 白实心圆难辨。</summary>
+        </member>
         <member name="T:MilkCum.UI.PawnColumnWorker_MilkRemainingDays">
             <summary>建议 7：奶表格中显示泌乳剩余天数。</summary>
         </member>
         <member name="T:MilkCum.UI.PawnColumnWorker_MilkSealCum">
             <summary>奶表格列：塞住（防止精液自然泄漏）。仅人形成人且有阴道时显示。</summary>
+        </member>
+        <member name="T:MilkCum.UI.PawnColumnWorker_MilkTextCenter">
+            <summary>产奶表文本列：单元格居中，与居中表头对齐。</summary>
         </member>
         <member name="F:MilkCum.UI.PawnColumnWorker_MilkType.IconCache">
             <summary>按 thingIDNumber 缓存，避免强引用 Pawn 导致换档/死亡泄漏。</summary>
@@ -1151,7 +1164,7 @@
             <summary>只显示非零段；全零为「空」。数字占位用 string.Format，避免 Translate(int×N) 吃掉 {2}。</summary>
         </member>
         <member name="M:MilkCum.UI.PawnColumnWorker_ProducerRestrictions.ShouldShowFor(Verse.Pawn)">
-            <summary>泌乳者或任意人形均可指定。</summary>
+            <summary>人形（含吃精液名单）或可产奶列对象（泌乳/乳池/雌性可产奶动物）均可指定。</summary>
         </member>
         <member name="T:MilkCum.UI.SettingsUi">
             <summary>

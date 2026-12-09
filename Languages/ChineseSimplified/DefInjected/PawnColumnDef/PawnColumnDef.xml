@@ -5,6 +5,8 @@
   <Pregnant.headerTip>怀孕状态。怀孕时显示剩余天数。</Pregnant.headerTip>
 
   <!-- 奶表格列：表头直接注入中文，避免 Keyed 键名或仅图标 -->
+  <Milk_LifeStage.label>生命周期</Milk_LifeStage.label>
+  <Milk_LifeStage.headerTip>成 / 幼 / 婴。悬停看该种族生命阶段原名。</Milk_LifeStage.headerTip>
   <Milk_CanBeFed.label>被喂食</Milk_CanBeFed.label>
   <Milk_CanBeFed.headerTip>婴儿/幼体是否允许被自动哺乳。与「指定」列（产主侧名单）不同。</Milk_CanBeFed.headerTip>
   <Milk_SealCum.label>塞住</Milk_SealCum.label>

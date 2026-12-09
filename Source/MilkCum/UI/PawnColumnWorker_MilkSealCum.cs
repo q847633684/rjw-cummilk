@@ -1,4 +1,5 @@
 using RimWorld;
+using UnityEngine;
 using Verse;
 using Cumpilation.Leaking;
 
@@ -28,4 +29,7 @@ public class PawnColumnWorker_MilkSealCum : PawnColumnWorker_Checkbox
     {
         return "EM.Milk_SealCumTip".Translate();
     }
+
+    public override int GetMinWidth(PawnTable table)
+        => Mathf.Max(base.GetMinWidth(table), def.width > 0 ? def.width : 72);
 }
