@@ -88,15 +88,17 @@ public static class CompAssignableToPawn_Box_Patch
         {
             // 与 GetEffectiveBreastFluidMultiplier 同口径钳制，避免 FluidMultiplier==0 时 MilkAmount→0 死循环挤奶
             float multiplier = 0f;
+            float rawSum = 0f;
             int n = 0;
             foreach (var b in breasts)
             {
                 float m = b?.GetPartComp()?.FluidMultiplier ?? 0f;
+                rawSum += m;
                 multiplier += Mathf.Clamp(m, 0.1f, 3f);
                 n++;
             }
             if (n <= 0) return;
-            if (breasts.Sum(b => b?.GetPartComp()?.FluidMultiplier ?? 0f) <= 0f)
+            if (rawSum <= 0f)
                 Alert_FluidMultiplier.Culprits.Add(pawn);
             else
                 Alert_FluidMultiplier.Culprits.Remove(pawn);

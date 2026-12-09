@@ -103,8 +103,9 @@ public class WorldComponent_EqualMilkingAbsorptionDelay : WorldComponent
                 rawSum += other.rawSeverity;
                 tolBefore = Mathf.Min(tolBefore, other.toleranceBefore);
                 pending.RemoveAt(j);
+                // 删掉外层游标之前的项时回退 i，保证同 tick 其它到期项不被跳过
+                if (j < i) i--;
             }
-            // 内层可能删掉 i 之前的项，钳制外层下标，避免下一轮 pending[i] 越界
             if (i > pending.Count) i = pending.Count;
             ApplyDelayedLactating(e.pawn, rawSum, tolBefore);
         }

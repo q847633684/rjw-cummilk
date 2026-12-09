@@ -297,15 +297,23 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         currentInflammation = Mathf.Max(0f, currentInflammation + dI);
     }
 
+    /// <summary>有效炎症临界 I_crit（含奶质量保护与易感基因）；悬停风险与触发共用。见 记忆库/逻辑.md §12。</summary>
+    public float GetEffectiveInflammationCrit()
+    {
+        float crit = Mathf.Max(0.01f, EqualMilkingSettings.inflammationCrit);
+        if (EqualMilkingSettings.enableMilkQuality)
+            crit *= 1f + EqualMilkingSettings.milkQualityProtectionFactor * GetMilkQuality();
+        if (Pawn != null)
+            crit *= Mathf.Max(0.01f, Pawn.GetMastitisMtbGeneMultiplier());
+        return crit;
+    }
+
     /// <summary>四层模型：若 I>I_crit 且允许乳腺炎，则挂 EM_Mastitis（与现有 MTB 判定并存）。启用质量时有效 I_crit 随 MilkQuality 提高。</summary>
     public void TryTriggerMastitisFromInflammation()
     {
         if (!EqualMilkingSettings.enableInflammationModel || !EqualMilkingSettings.allowMastitis) return;
         if (EMDefOf.EM_Mastitis == null || Pawn == null || !Pawn.RaceProps.Humanlike || !Pawn.IsLactating()) return;
-        float crit = Mathf.Max(0.01f, EqualMilkingSettings.inflammationCrit);
-        if (EqualMilkingSettings.enableMilkQuality)
-            crit *= 1f + EqualMilkingSettings.milkQualityProtectionFactor * GetMilkQuality();
-        crit *= Mathf.Max(0.01f, Pawn.GetMastitisMtbGeneMultiplier());
+        float crit = GetEffectiveInflammationCrit();
         if (currentInflammation < crit) return;
         var existing = Pawn.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_Mastitis);
         if (existing != null)
