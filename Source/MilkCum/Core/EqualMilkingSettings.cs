@@ -250,6 +250,7 @@ internal class EqualMilkingSettings : ModSettings
 	internal void CommitUiBuffers()
 	{
 		raceOverridesWidget?.CommitBuffers();
+		advancedSettings?.CommitBuffers();
 	}
 
 	public override void ExposeData()

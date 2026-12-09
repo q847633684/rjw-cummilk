@@ -24,6 +24,7 @@ public class Widget_AdvancedSettings
 	private bool _wasFilteringGeneral;
 	private bool _wasFilteringHealth;
 	private bool _wasFilteringMods;
+	string overflowFilthBuffer;
 
 	public void DrawGeneralPage(Rect inRect, QuickSearchFilter filter)
 	{
@@ -296,12 +297,13 @@ public class Widget_AdvancedSettings
 		{
 			list.Gap(4f);
 			list.Label("EM.OverflowFilthSection".Translate());
-			string overflowFilth = EqualMilkingSettings.overflowFilthDefName ?? "";
+			overflowFilthBuffer ??= EqualMilkingSettings.overflowFilthDefName ?? "Filth_Vomit";
 			Rect rFilth = list.GetRect(SettingsUi.Row);
 			Widgets.Label(rFilth.LeftHalf(), "EM.OverflowFilthDefName".Translate());
-			overflowFilth = Widgets.TextField(rFilth.RightHalf(), overflowFilth, 64);
-			string trimmed = overflowFilth?.Trim() ?? "";
-			EqualMilkingSettings.overflowFilthDefName = string.IsNullOrEmpty(trimmed) ? "Filth_Vomit" : trimmed;
+			overflowFilthBuffer = Widgets.TextField(rFilth.RightHalf(), overflowFilthBuffer, 64);
+			string trimmed = overflowFilthBuffer?.Trim() ?? "";
+			if (!string.IsNullOrEmpty(trimmed))
+				EqualMilkingSettings.overflowFilthDefName = trimmed;
 			list.Gap(2f);
 		}
 		GUI.color = Color.gray;
@@ -412,5 +414,13 @@ public class Widget_AdvancedSettings
 			EqualMilkingSettings.rjwSexLactationBoostDeltaS = Widgets.HorizontalSlider(rDeltaS.RightHalf(), EqualMilkingSettings.rjwSexLactationBoostDeltaS, 0.05f, 0.5f, true);
 			list.Gap(2f);
 		}
+	}
+
+	/// <summary>关闭设置窗时：空溢奶污物 defName 回退 Filth_Vomit。</summary>
+	internal void CommitBuffers()
+	{
+		string trimmed = overflowFilthBuffer?.Trim() ?? "";
+		EqualMilkingSettings.overflowFilthDefName = string.IsNullOrEmpty(trimmed) ? "Filth_Vomit" : trimmed;
+		overflowFilthBuffer = EqualMilkingSettings.overflowFilthDefName;
 	}
 }

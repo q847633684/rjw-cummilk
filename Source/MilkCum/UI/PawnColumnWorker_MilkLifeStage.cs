@@ -8,8 +8,7 @@ public class PawnColumnWorker_MilkLifeStage : PawnColumnWorker_MilkTextCenter
 {
 	protected override string GetTextFor(Pawn pawn)
 	{
-		DevelopmentalStage stage = pawn?.ageTracker?.CurLifeStage?.developmentalStage
-			?? DevelopmentalStage.Adult;
+		DevelopmentalStage stage = StageOf(pawn);
 		return stage switch
 		{
 			DevelopmentalStage.Baby => "EM.LifeStageBaby".Translate(),
@@ -24,4 +23,10 @@ public class PawnColumnWorker_MilkLifeStage : PawnColumnWorker_MilkTextCenter
 		if (def == null) return null;
 		return def.LabelCap;
 	}
+
+	public override int Compare(Pawn a, Pawn b)
+		=> ((int)StageOf(a)).CompareTo((int)StageOf(b));
+
+	static DevelopmentalStage StageOf(Pawn pawn)
+		=> pawn?.ageTracker?.CurLifeStage?.developmentalStage ?? DevelopmentalStage.Adult;
 }

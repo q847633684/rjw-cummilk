@@ -16,6 +16,8 @@ public class Window_Search : Window
 	private List<ThingDef> searchResults = new();
 	private ThingDef selectedDef = null;
 	private readonly Action<ThingDef> onClose;
+	const float RowSpacing = 2f;
+
 	public Window_Search(Action<ThingDef> onClose)
 	{
 		this.doCloseX = true;
@@ -24,13 +26,14 @@ public class Window_Search : Window
 		this.closeOnAccept = true;
 		this.searchResults = AllDefs;
 		this.onClose = onClose;
-
 	}
+
 	public override void PreClose()
 	{
 		base.PreClose();
 		this.onClose.Invoke(this.selectedDef);
 	}
+
 	public override void DoWindowContents(Rect inRect)
 	{
 		Text.Font = GameFont.Small;
@@ -39,10 +42,12 @@ public class Window_Search : Window
 		Listing_Standard listing_Standard = new(GameFont.Small);
 		Text.Anchor = TextAnchor.MiddleLeft;
 
-		Widgets.BeginScrollView(new Rect(inRect.x, inRect.y + UNIT_SIZE * 2, inRect.width, inRect.height - UNIT_SIZE * 2), ref scrollPosition, new Rect(inRect.x, inRect.y + UNIT_SIZE, inRect.width - Text.LineHeight, searchResults.Count * Text.LineHeight));
-		Rect listingRect = new(inRect.x, inRect.y + UNIT_SIZE, inRect.width - Text.LineHeight, 999999);
-		listing_Standard.Begin(listingRect);
-		listing_Standard.verticalSpacing = 2f;
+		float rowH = Text.LineHeight + RowSpacing;
+		Rect outRect = new(inRect.x, inRect.y + UNIT_SIZE * 2, inRect.width, inRect.height - UNIT_SIZE * 2);
+		Rect viewRect = new(0f, 0f, inRect.width - 16f, Mathf.Max(searchResults.Count * rowH, 1f));
+		Widgets.BeginScrollView(outRect, ref scrollPosition, viewRect);
+		listing_Standard.Begin(viewRect);
+		listing_Standard.verticalSpacing = RowSpacing;
 		foreach (ThingDef def in searchResults)
 		{
 			Rect rect = listing_Standard.GetRect(Text.LineHeight);
@@ -59,6 +64,7 @@ public class Window_Search : Window
 		Widgets.EndScrollView();
 		Text.Anchor = TextAnchor.UpperLeft;
 	}
+
 	private void UpdateFilteredDefs()
 	{
 		searchResults = AllDefs.Where(def => quickSearchWidget.filter.Matches(def.defName) || quickSearchWidget.filter.Matches(def.label)).ToList();

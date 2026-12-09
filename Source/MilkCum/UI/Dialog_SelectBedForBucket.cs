@@ -56,6 +56,12 @@ public class Dialog_SelectBedForBucket : Window
         Widgets.BeginScrollView(outRect, ref _scrollPosition, viewRect);
 
         float row = 0f;
+        if (_bedsInRoom.Count == 0 && _bedsElsewhere.Count == 0)
+        {
+            GUI.color = Color.gray;
+            Widgets.Label(new Rect(0f, row, viewRect.width, 48f), "EM_CumBucket_NoBeds".Translate());
+            GUI.color = Color.white;
+        }
         if (_bedsInRoom.Count > 0)
         {
             Widgets.Label(new Rect(0f, row, viewRect.width, 22f), "EM_CumBucket_BedsInRoom".Translate());

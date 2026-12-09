@@ -23,7 +23,7 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
 
 	public override void DoCell(Rect rect, Pawn pawn, PawnTable table)
 	{
-		if (!ShouldShowFor(pawn)) return;
+		if (!TryGetShowFlags(pawn, out bool showMilk, out bool hasCum)) return;
 		CompEquallyMilkable comp = pawn.CompEquallyMilkable();
 		comp?.EnsureAllowedLists();
 		comp?.EnsureMilkSettings();
@@ -31,8 +31,6 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
 		int hand = CountAlive(comp?.allowedHandMilkers);
 		int mach = CountAlive(comp?.allowedMachineMilkers);
 		int eat = CountAlive(comp?.allowedConsumers);
-		bool showMilk = pawn.ShowsMilkRestrictionColumns();
-		bool hasCum = pawn.HasOrgasmFluidGenitals();
 		bool selfHand = comp?.MilkSettings?.allowSelfHand ?? true;
 		bool selfMach = comp?.MilkSettings?.allowSelfMachine ?? true;
 		string listSummary = BuildListSummary(showMilk, suck, hand, mach, eat);
@@ -51,7 +49,6 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
 
 		Text.Font = GameFont.Tiny;
 		float x = inner.x + BadgePad;
-		// 与 Window_ProducerRestrictions 一致：不可产奶时无自挤栏，列上也不画手/机角标
 		if (showMilk)
 		{
 			float badgeH = Mathf.Min(16f, inner.height - 4f);
@@ -76,25 +73,28 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
 		if (Widgets.ButtonInvisible(rect))
 			Find.WindowStack.Add(new Window_ProducerRestrictions(pawn));
 
-		string listTip;
-		if (showMilk)
-			listTip = string.Format("EM.RestrictColSummaryTip".Translate(), suck, hand, mach, eat);
-		else if (hasCum)
-			listTip = string.Format("EM.RestrictColSummaryEatOnlyCumTip".Translate(), eat);
-		else
-			listTip = string.Format("EM.RestrictColSummaryEatOnlyTip".Translate(), eat);
-		string tip = "EM.ProducerRestrictionsColumnTip".Translate();
-		if (showMilk)
+		if (Mouse.IsOver(rect))
 		{
-			string selfTip = string.Format(
-				"EM.RestrictColSelfTip".Translate(),
-				selfHand ? "EM.RestrictColOn".Translate() : "EM.RestrictColOff".Translate(),
-				selfMach ? "EM.RestrictColOn".Translate() : "EM.RestrictColOff".Translate());
-			tip += "\n" + selfTip;
+			string listTip;
+			if (showMilk)
+				listTip = string.Format("EM.RestrictColSummaryTip".Translate(), suck, hand, mach, eat);
+			else if (hasCum)
+				listTip = string.Format("EM.RestrictColSummaryEatOnlyCumTip".Translate(), eat);
+			else
+				listTip = string.Format("EM.RestrictColSummaryEatOnlyTip".Translate(), eat);
+			string tip = "EM.ProducerRestrictionsColumnTip".Translate();
+			if (showMilk)
+			{
+				string selfTip = string.Format(
+					"EM.RestrictColSelfTip".Translate(),
+					selfHand ? "EM.RestrictColOn".Translate() : "EM.RestrictColOff".Translate(),
+					selfMach ? "EM.RestrictColOn".Translate() : "EM.RestrictColOff".Translate());
+				tip += "\n" + selfTip;
+			}
+			if (hasCum && showMilk)
+				tip += "\n" + "EM.RestrictColBothPartsTip".Translate();
+			TooltipHandler.TipRegion(rect, tip + "\n\n" + listTip);
 		}
-		if (hasCum && showMilk)
-			tip += "\n" + "EM.RestrictColBothPartsTip".Translate();
-		TooltipHandler.TipRegion(rect, tip + "\n\n" + listTip);
 	}
 
 	static int CountAlive(IEnumerable<Pawn> list)
@@ -138,11 +138,17 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
 
 	/// <summary>人形，或有产奶部位/动物预配置，或有射液生殖器 → 可开指定。</summary>
 	internal static bool ShouldShowFor(Pawn pawn)
+		=> TryGetShowFlags(pawn, out _, out _);
+
+	static bool TryGetShowFlags(Pawn pawn, out bool showMilk, out bool hasCum)
 	{
+		showMilk = false;
+		hasCum = false;
 		if (pawn?.CompEquallyMilkable() == null) return false;
+		showMilk = pawn.ShowsMilkRestrictionColumns();
+		hasCum = pawn.HasOrgasmFluidGenitals();
 		if (pawn.RaceProps?.Humanlike == true) return true;
-		if (pawn.ShowsMilkRestrictionColumns()) return true;
-		return pawn.HasOrgasmFluidGenitals();
+		return showMilk || hasCum;
 	}
 
 	protected override string GetHeaderTip(PawnTable table)

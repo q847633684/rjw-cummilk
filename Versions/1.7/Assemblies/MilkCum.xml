@@ -1204,6 +1204,9 @@
         <member name="M:MilkCum.UI.Widget_AdvancedSettings.DrawDualColumnScroll(UnityEngine.Rect,UnityEngine.Vector2@,System.Single@,System.Boolean,System.Action{Verse.Listing_Standard})">
             <summary>RJW 式：双栏（搜索时单栏），高度随 MaxColumnHeightSeen 增长。</summary>
         </member>
+        <member name="M:MilkCum.UI.Widget_AdvancedSettings.CommitBuffers">
+            <summary>关闭设置窗时：空溢奶污物 defName 回退 Filth_Vomit。</summary>
+        </member>
         <member name="M:MilkCum.UI.Widget_BreastfeedSettings.SyncBuffer(System.String@,System.Single@,System.Single)">
             <summary>外部改值（预设/重置）后重拉 buffer；玩家输入时 last 与 value 同步，不会打断编辑。</summary>
         </member>

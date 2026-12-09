@@ -91,7 +91,7 @@
 	
  	<PawnColumnDef>
 		<defName>Milk_Dev</defName>
-		<label>EM.Milk_Dev</label>
+		<label>Lactating (Dev)</label>
 		<workerClass>MilkCum.UI.PawnColumnWorker_Dev</workerClass>
 		<sortable>false</sortable>
 		<paintable>true</paintable>

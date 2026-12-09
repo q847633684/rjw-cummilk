@@ -12,69 +12,104 @@ namespace MilkCum.UI;
 
 public class MainTabWindow : MainTabWindow_PawnTable
 {
-    private string buttonText = Lang.All.CapitalizeFirst();
-    protected override float ExtraBottomSpace => 53f; //default 53
-    protected override float ExtraTopSpace => 40f; //default 0 //40 for button
-    protected override PawnTableDef PawnTableDef => EMDefOf.Milk_PawnTable;
-    protected override IEnumerable<Pawn> Pawns => pawns;
-    private IEnumerable<Pawn> pawns = Find.CurrentMap.mapPawns.AllPawns.Where(p => p.Faction == Faction.OfPlayer || p.IsPrisonerOfColony || p.IsSlaveOfColony || p.IsOnHoldingPlatform);
-    //the commented out sections would only be needed if we had multiple tabs and a button to swap between them 
-    //which we now do
+	private string buttonText = Lang.All.CapitalizeFirst();
+	private Func<IEnumerable<Pawn>> currentFilter;
 
-    public override void DoWindowContents(Rect rect)
-    {
-        base.DoWindowContents(rect);
-        if (Widgets.ButtonText(new Rect(rect.x + 5f, rect.y + 5f, Mathf.Min(rect.width, 260f), 32f), buttonText, true, true, true))
-        {
-            MakeMenu();
-        }
-    }
+	protected override float ExtraBottomSpace => 53f;
+	protected override float ExtraTopSpace => 40f;
+	protected override PawnTableDef PawnTableDef => EMDefOf.Milk_PawnTable;
 
-    public override void PostOpen()
-    {
-        base.PostOpen();
-        Find.World.renderer.wantedMode = WorldRenderMode.None;
-    }
+	protected override IEnumerable<Pawn> Pawns
+	{
+		get
+		{
+			if (Find.CurrentMap?.mapPawns == null)
+				return Enumerable.Empty<Pawn>();
+			currentFilter ??= AllPawnsOption();
+			return currentFilter();
+		}
+	}
 
-    public void MakeMenu()
-    {
-        Find.WindowStack.Add(new FloatMenu(MakeOptions()));
-    }
+	public override void DoWindowContents(Rect rect)
+	{
+		base.DoWindowContents(rect);
+		if (Widgets.ButtonText(new Rect(rect.x + 5f, rect.y + 5f, Mathf.Min(rect.width, 260f), 32f), buttonText, true, true, true))
+			MakeMenu();
+	}
 
-    public List<FloatMenuOption> MakeOptions()
-    {
-        List<FloatMenuOption> opts = new()
-        {
-            MakeOption(Lang.All, AllPawnsOption()),
-            MakeOption(Lang.Human, HumanPawnsOption()),
-            MakeOption(Lang.Colonist, ColonistPawnsOption()),
-            MakeOption(Lang.Prisoner, PrisonerPawnsOption()),
-            MakeOption(Lang.Slave, SlavePawnsOption()),
-            MakeOption(Lang.Animal, AnimalPawnsOption()),
-            MakeOption(Lang.Mechanoid, MechanoidPawnsOption())
-        };
-        if (ModsConfig.AnomalyActive)
-        {
-            opts.Add(MakeOption(Lang.Entities, EntityPawnsOption()));
-        }
-        return opts;
-    }
-    private FloatMenuOption MakeOption(string label, Func<IEnumerable<Pawn>> action)
-    {
-        label = label.CapitalizeFirst();
-        return new FloatMenuOption(label, () =>
-        {
-            pawns = action();
-            buttonText = label;
-            Notify_ResolutionChanged();
-        }, MenuOptionPriority.Default);
-    }
-    private Func<IEnumerable<Pawn>> AllPawnsOption() => () => Find.CurrentMap.mapPawns.AllPawns.Where(p => (p.Faction == Faction.OfPlayer || p.IsPrisonerOfColony || p.IsSlaveOfColony || p.IsOnHoldingPlatform) && p.CompEquallyMilkable()?.MilkSettings != null == true);
-    private Func<IEnumerable<Pawn>> HumanPawnsOption() => () => Find.CurrentMap.mapPawns.AllPawns.Where(p => p.RaceProps.Humanlike && (p.Faction == Faction.OfPlayer || p.IsPrisonerOfColony || p.IsSlaveOfColony) && p.CompEquallyMilkable()?.MilkSettings != null == true);
-    private Func<IEnumerable<Pawn>> ColonistPawnsOption() => () => Find.CurrentMap.mapPawns.AllPawns.Where(p => p.IsColonist && !p.IsPrisonerOfColony && !p.IsSlaveOfColony && p.CompEquallyMilkable()?.MilkSettings != null == true);
-    private Func<IEnumerable<Pawn>> PrisonerPawnsOption() => () => Find.CurrentMap.mapPawns.AllPawns.Where(p => p.IsPrisonerOfColony && p.CompEquallyMilkable()?.MilkSettings != null == true);
-    private Func<IEnumerable<Pawn>> SlavePawnsOption() => () => Find.CurrentMap.mapPawns.AllPawns.Where(p => p.IsSlaveOfColony && p.CompEquallyMilkable()?.MilkSettings != null == true);
-    private Func<IEnumerable<Pawn>> AnimalPawnsOption() => () => Find.CurrentMap.mapPawns.AllPawns.Where(p => p.RaceProps.Animal && p.Faction == Faction.OfPlayer && p.CompEquallyMilkable()?.MilkSettings != null == true);
-    private Func<IEnumerable<Pawn>> MechanoidPawnsOption() => () => Find.CurrentMap.mapPawns.AllPawns.Where(p => p.IsColonyMech && p.CompEquallyMilkable()?.MilkSettings != null == true);
-    private Func<IEnumerable<Pawn>> EntityPawnsOption() => () => Find.CurrentMap.mapPawns.AllPawns.Where(p => p.IsOnHoldingPlatform && p.CompEquallyMilkable()?.MilkSettings != null == true);
+	public override void PostOpen()
+	{
+		base.PostOpen();
+		Find.World.renderer.wantedMode = WorldRenderMode.None;
+	}
+
+	public void MakeMenu()
+	{
+		Find.WindowStack.Add(new FloatMenu(MakeOptions()));
+	}
+
+	public List<FloatMenuOption> MakeOptions()
+	{
+		List<FloatMenuOption> opts = new()
+		{
+			MakeOption(Lang.All, AllPawnsOption()),
+			MakeOption(Lang.Human, HumanPawnsOption()),
+			MakeOption(Lang.Colonist, ColonistPawnsOption()),
+			MakeOption(Lang.Prisoner, PrisonerPawnsOption()),
+			MakeOption(Lang.Slave, SlavePawnsOption()),
+			MakeOption(Lang.Animal, AnimalPawnsOption()),
+			MakeOption(Lang.Mechanoid, MechanoidPawnsOption())
+		};
+		if (ModsConfig.AnomalyActive)
+			opts.Add(MakeOption(Lang.Entities, EntityPawnsOption()));
+		return opts;
+	}
+
+	private FloatMenuOption MakeOption(string label, Func<IEnumerable<Pawn>> filter)
+	{
+		label = label.CapitalizeFirst();
+		return new FloatMenuOption(label, () =>
+		{
+			currentFilter = filter;
+			buttonText = label;
+			Notify_ResolutionChanged();
+		}, MenuOptionPriority.Default);
+	}
+
+	static bool HasMilkSettings(Pawn p) => p.CompEquallyMilkable()?.MilkSettings != null;
+
+	private static IEnumerable<Pawn> SafeMapPawns()
+	{
+		Map map = Find.CurrentMap;
+		if (map?.mapPawns == null) yield break;
+		foreach (Pawn p in map.mapPawns.AllPawns)
+			yield return p;
+	}
+
+	private Func<IEnumerable<Pawn>> AllPawnsOption() => () => SafeMapPawns().Where(p =>
+		(p.Faction == Faction.OfPlayer || p.IsPrisonerOfColony || p.IsSlaveOfColony || p.IsOnHoldingPlatform)
+		&& HasMilkSettings(p));
+
+	private Func<IEnumerable<Pawn>> HumanPawnsOption() => () => SafeMapPawns().Where(p =>
+		p.RaceProps.Humanlike
+		&& (p.Faction == Faction.OfPlayer || p.IsPrisonerOfColony || p.IsSlaveOfColony)
+		&& HasMilkSettings(p));
+
+	private Func<IEnumerable<Pawn>> ColonistPawnsOption() => () => SafeMapPawns().Where(p =>
+		p.IsColonist && !p.IsPrisonerOfColony && !p.IsSlaveOfColony && HasMilkSettings(p));
+
+	private Func<IEnumerable<Pawn>> PrisonerPawnsOption() => () => SafeMapPawns().Where(p =>
+		p.IsPrisonerOfColony && HasMilkSettings(p));
+
+	private Func<IEnumerable<Pawn>> SlavePawnsOption() => () => SafeMapPawns().Where(p =>
+		p.IsSlaveOfColony && HasMilkSettings(p));
+
+	private Func<IEnumerable<Pawn>> AnimalPawnsOption() => () => SafeMapPawns().Where(p =>
+		p.RaceProps.Animal && p.Faction == Faction.OfPlayer && HasMilkSettings(p));
+
+	private Func<IEnumerable<Pawn>> MechanoidPawnsOption() => () => SafeMapPawns().Where(p =>
+		p.IsColonyMech && HasMilkSettings(p));
+
+	private Func<IEnumerable<Pawn>> EntityPawnsOption() => () => SafeMapPawns().Where(p =>
+		p.IsOnHoldingPlatform && HasMilkSettings(p));
 }

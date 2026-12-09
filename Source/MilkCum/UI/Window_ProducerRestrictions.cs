@@ -52,11 +52,14 @@ public class Window_ProducerRestrictions : Window
 		RebuildFilterChips();
 	}
 
+	bool chipLabelsDirty = true;
+
 	void InvalidateRows()
 	{
 		cachedRows = null;
 		cachedRowsKey = null;
 		cachedCandidateSet = null;
+		chipLabelsDirty = true;
 	}
 
 	string RowsCacheKey()
@@ -83,20 +86,8 @@ public class Window_ProducerRestrictions : Window
 
 	bool ShowMilkColumns => producer.ShowsMilkRestrictionColumns();
 
-	bool HasCumGenitals => producer.HasOrgasmFluidGenitals();
-
 	/// <summary>仅精液部位、无产奶列 → 吃精液；奶+精并存 → 吃奶/精；仅奶 → 吃制品。</summary>
 	enum ConsumeLabelMode { Milk, Cum, Both }
-
-	ConsumeLabelMode ConsumeMode
-	{
-		get
-		{
-			if (ShowMilkColumns && HasCumGenitals) return ConsumeLabelMode.Both;
-			if (HasCumGenitals) return ConsumeLabelMode.Cum;
-			return ConsumeLabelMode.Milk;
-		}
-	}
 
 	static Breastfeed PolicyFor(Pawn producer, out bool overseerBreastfeed)
 	{
@@ -163,8 +154,10 @@ public class Window_ProducerRestrictions : Window
 		_ => "EM.RestrictFilterAll".Translate(),
 	};
 
-	void SyncFilterChipLabels()
+	void SyncFilterChipLabels(bool showMilk)
 	{
+		if (!chipLabelsDirty) return;
+		chipLabelsDirty = false;
 		HashSet<Pawn> set = GetCandidateSet();
 		int all = set.Count;
 		int humanlike = 0, animal = 0, mechanoid = 0, checkedOnly = 0;
@@ -176,7 +169,7 @@ public class Window_ProducerRestrictions : Window
 				case 2: animal++; break;
 				case 3: mechanoid++; break;
 			}
-			if (IsCheckedAny(p)) checkedOnly++;
+			if (IsCheckedAny(p, showMilk)) checkedOnly++;
 		}
 		for (int i = 0; i < filterChipKinds.Count; i++)
 		{
@@ -219,11 +212,12 @@ public class Window_ProducerRestrictions : Window
 		return 0;
 	}
 
-	bool IsCheckedAny(Pawn p)
+	bool IsCheckedAny(Pawn p, bool? showMilkOverride = null)
 	{
-		bool suck = ShowMilkColumns && (comp.allowedSucklers?.Contains(p) ?? false);
-		bool hand = ShowMilkColumns && (comp.allowedHandMilkers?.Contains(p) ?? false);
-		bool machine = ShowMilkColumns && (comp.allowedMachineMilkers?.Contains(p) ?? false);
+		bool showMilk = showMilkOverride ?? ShowMilkColumns;
+		bool suck = showMilk && (comp.allowedSucklers?.Contains(p) ?? false);
+		bool hand = showMilk && (comp.allowedHandMilkers?.Contains(p) ?? false);
+		bool machine = showMilk && (comp.allowedMachineMilkers?.Contains(p) ?? false);
 		bool eat = comp.allowedConsumers != null && comp.allowedConsumers.Contains(p);
 		return suck || hand || machine || eat;
 	}
@@ -432,7 +426,7 @@ public class Window_ProducerRestrictions : Window
 		GUI.color = Color.white;
 		y += HintH + 4f;
 
-		SyncFilterChipLabels();
+		SyncFilterChipLabels(showMilk);
 		float searchW = Mathf.Min(200f, inRect.width * 0.42f);
 		Rect searchRect = new(inRect.xMax - searchW, y, searchW, QuickSearchWidget.WidgetHeight);
 		float chipW = inRect.width - searchW - 8f;

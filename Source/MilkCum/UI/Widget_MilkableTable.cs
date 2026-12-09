@@ -29,7 +29,6 @@ public class Widget_MilkableTable
 	Vector2 scrollPosition = Vector2.zero;
 	string nameFilter = "";
 	RaceFilter raceFilter = RaceFilter.Humanlike;
-	IEnumerable<ThingDef> cachedItemDefs;
 	List<ThingDef> cachedFilteredRows;
 	string cachedFilterKey;
 	readonly Dictionary<string, string> milkAmountBuffers = new();
@@ -107,12 +106,6 @@ public class Widget_MilkableTable
 			cachedFilteredRows = FilterDefs(pawnDefs).ToList();
 		}
 		List<ThingDef> list = cachedFilteredRows;
-		cachedItemDefs ??= DefDatabase<ThingDef>.AllDefs
-			.Where(def => def.category == ThingCategory.Item && !def.IsApparel && !def.IsBuildingArtificial
-				&& !def.IsCorpse && !def.isUnfinishedThing && !def.IsWeapon)
-			.Distinct()
-			.OrderBy(def => def.defName)
-			.ToList();
 
 		DrawHeaderRow(new Rect(rect.x, rect.y, rect.width, UNIT_SIZE));
 		// 命中数提示
@@ -154,7 +147,7 @@ public class Widget_MilkableTable
 					if (i % 2 == 1)
 						Widgets.DrawHighlight(row);
 					bool wasMilkable = product.isMilkable;
-					DrawDataRow(row, pawnDef, product, cachedItemDefs);
+					DrawDataRow(row, pawnDef, product);
 					if (wasMilkable != product.isMilkable)
 						InvalidateFilterCache();
 					y += UNIT_SIZE;
@@ -218,7 +211,7 @@ public class Widget_MilkableTable
 		Text.Anchor = TextAnchor.UpperLeft;
 	}
 
-	void DrawDataRow(Rect row, ThingDef pawnDef, RaceMilkType product, IEnumerable<ThingDef> itemDefs)
+	void DrawDataRow(Rect row, ThingDef pawnDef, RaceMilkType product)
 	{
 		Rect iconR = Cell(row, 0f, WIcon);
 		Rect nameR = Cell(row, WIcon, WName);
@@ -240,7 +233,7 @@ public class Widget_MilkableTable
 
 		if (!milkable) return;
 
-		SetupSelectProductButton(productR.ContractedBy(1f), pawnDef, itemDefs);
+		SetupSelectProductButton(productR.ContractedBy(1f), pawnDef);
 		if (!milkAmountBuffers.TryGetValue(pawnDef.defName, out string text) || text == null)
 			text = product.milkAmount.ToString();
 		Widgets.TextFieldNumeric(amountR.ContractedBy(1f), ref product.milkAmount, ref text, 1, 99999);
@@ -252,7 +245,7 @@ public class Widget_MilkableTable
 		return new Rect(row.x + widthsBefore * UNIT_SIZE, row.y, widthUnits * UNIT_SIZE, row.height);
 	}
 
-	void SetupSelectProductButton(Rect buttonRect, ThingDef currentOptionDef, IEnumerable<ThingDef> optionDefs)
+	void SetupSelectProductButton(Rect buttonRect, ThingDef currentOptionDef)
 	{
 		ThingDef milkProductDef;
 		if (namesToProducts.TryGetValue(currentOptionDef.defName, out RaceMilkType product))
@@ -273,14 +266,7 @@ public class Widget_MilkableTable
 			milkProductDef = DefDatabase<ThingDef>.GetNamedSilentFail("Milk") ?? EMDefOf.EM_HumanMilk;
 
 		if (Widgets.ButtonText(buttonRect, "        " + milkProductDef.DisplayText(), true, true, true, TextAnchor.MiddleLeft))
-		{
-			Vector2 screen = GUIUtility.GUIToScreenPoint(new Vector2(buttonRect.x, buttonRect.y));
-			Window_Search searchWindow = new(namesToProducts[currentOptionDef.defName].SetMilkType)
-			{
-				windowRect = new Rect(screen.x, screen.y, Mathf.Max(buttonRect.width, 280f), 500f)
-			};
-			Find.WindowStack.Add(searchWindow);
-		}
+			Find.WindowStack.Add(new Window_Search(namesToProducts[currentOptionDef.defName].SetMilkType));
 		Widgets.DefIcon(new Rect(buttonRect.x + 2f, buttonRect.y + 2f, buttonRect.height - 4f, buttonRect.height - 4f), milkProductDef);
 	}
 
