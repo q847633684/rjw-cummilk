@@ -10,14 +10,18 @@ public class PawnColumnWorker_Dev : PawnColumnWorker
     {
         if (Widgets.ButtonText(rect.LeftHalf(), "+"))
         {
-            if (!pawn.health.hediffSet.HasHediff(HediffDefOf.Lactating))
+            bool had = pawn.health.hediffSet.HasHediff(HediffDefOf.Lactating);
+            if (!had)
                 pawn.health.AddHediff(HediffDefOf.Lactating, pawn.GetBreastOrChestPart());
             var hediff = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating) as HediffWithComps;
-            if (hediff != null)
+            var lactComp = hediff?.TryGetComp<HediffComp_EqualMilkingLactating>();
+            if (had)
             {
                 hediff.Severity += 1f;
-                hediff.TryGetComp<HediffComp_EqualMilkingLactating>()?.AddFromDrug(1f);
+                lactComp?.AddFromDrug(1f);
             }
+            else if (hediff != null)
+                lactComp?.AddFromDrug(Mathf.Max(0.01f, hediff.Severity));
         }
         if (Widgets.ButtonText(rect.RightHalf(), "-"))
         {

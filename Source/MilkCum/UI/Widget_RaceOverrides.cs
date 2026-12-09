@@ -65,7 +65,7 @@ public class Widget_RaceOverrides
 		list.End();
 	}
 
-	/// <summary>设置窗关闭/切 Tab 时把 buffer 落盘到列表。</summary>
+	/// <summary>设置窗关闭或主 Tab 切换时把 buffer 落盘到列表。</summary>
 	public void CommitBuffers()
 	{
 		if (raceAlwaysBuffer != null)

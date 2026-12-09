@@ -12,11 +12,11 @@
 | `MilkCum.Stub.Cumpilation` | `vegapnk.cumpilation` | 满足「需要 Cumpilation」的硬依赖 |
 | `MilkCum.Stub.EqualMilking` | `akaster.equalmilking` | 满足「需要 Equal Milking」的硬依赖 |
 
-空壳**不含逻辑**；真实功能全在主模 `TianTian.MilkCum`。
+空壳**不含逻辑**（仅轻量 `Verse.Def` 占位，避免「未加载任何内容」）；真实功能全在主模 `TianTian.MilkCum`。
 
 ## 注意
 
-- **不要**再装真正的独立 Cumpilation（主模已 `incompatibleWith`）。
+- **不要**再装真正的独立 Cumpilation（带 DLL）。主模 About **未**把 `vegapnk.cumpilation` 列入 `incompatibleWith`，以便空壳可勾选；真·独立包由运行时检测打 Error。
 - **不要**把 stub 当成 Human Cattle；Human Cattle 是另一套玩法，不能冒充。
 - 运行时 `ModsConfig.IsActive("vegapnk.cumpilation")` 已由主模 Harmony 伪装；stub 主要解决模组列表红字。
 

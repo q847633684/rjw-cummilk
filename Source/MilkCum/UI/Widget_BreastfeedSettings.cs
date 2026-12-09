@@ -15,12 +15,23 @@ public class Widget_BreastfeedSettings
 	string bufferTime;
 	string bufferAnimalBabyAge;
 	string bufferMechBabyAge;
+	float lastEnergy = float.NaN;
+	float lastTime = float.NaN;
+	float lastAnimalBabyAge = float.NaN;
+	float lastMechBabyAge = float.NaN;
 
 	public Widget_BreastfeedSettings(HumanlikeBreastfeed humanlikeBreastfeed, AnimalBreastfeed animalBreastfeed, MechanoidBreastfeed mechanoidBreastfeed)
 	{
 		this.humanlikeBreastfeed = humanlikeBreastfeed;
 		this.animalBreastfeed = animalBreastfeed;
 		this.mechanoidBreastfeed = mechanoidBreastfeed;
+	}
+
+	/// <summary>外部改值（预设/重置）后重拉 buffer；玩家输入时 last 与 value 同步，不会打断编辑。</summary>
+	static void SyncBuffer(ref string buffer, ref float lastSynced, float value)
+	{
+		if (buffer == null || float.IsNaN(lastSynced) || !Mathf.Approximately(lastSynced, value))
+			buffer = value.ToString();
 	}
 
 	/// <summary>总览：营养→能量、泌乳饥饿、回吸收、哺乳时长（Listing 统一行距）。</summary>
@@ -40,11 +51,12 @@ public class Widget_BreastfeedSettings
 			list.Gap(4f);
 		}
 
-		bufferEnergy ??= EqualMilkingSettings.nutritionToEnergyFactor.ToString();
+		SyncBuffer(ref bufferEnergy, ref lastEnergy, EqualMilkingSettings.nutritionToEnergyFactor);
 		string energyLabel = "(" + Lang.Join(Lang.Breastfeed, Lang.Mechanoid) + ")"
 			+ Lang.Join(Lang.Nutrition, "=>", Lang.Energy, Lang.StatFactor);
 		Widgets.TextFieldNumericLabeled(list.GetRect(SettingsUi.Row), energyLabel,
 			ref EqualMilkingSettings.nutritionToEnergyFactor, ref bufferEnergy, 1f);
+		lastEnergy = EqualMilkingSettings.nutritionToEnergyFactor;
 		list.Gap(2f);
 
 		float basisOverview = EqualMilkingSettings.lactationExtraNutritionBasis;
@@ -63,9 +75,10 @@ public class Widget_BreastfeedSettings
 		EqualMilkingSettings.reabsorbNutritionEfficiency = Mathf.Clamp01(effOverview);
 		list.Gap(4f);
 
-		bufferTime ??= EqualMilkingSettings.breastfeedTime.ToString();
+		SyncBuffer(ref bufferTime, ref lastTime, EqualMilkingSettings.breastfeedTime);
 		Widgets.TextFieldNumericLabeled(list.GetRect(SettingsUi.Row), Lang.Join(Lang.Breastfeed, Lang.Time),
 			ref EqualMilkingSettings.breastfeedTime, ref bufferTime, 1f);
+		lastTime = EqualMilkingSettings.breastfeedTime;
 
 		list.End();
 	}
@@ -109,8 +122,9 @@ public class Widget_BreastfeedSettings
 	private void SetupAnimal(Listing_Standard list, AnimalBreastfeed breastfeed)
 	{
 		SetupBreastfeed(list, breastfeed);
-		bufferAnimalBabyAge ??= breastfeed.BabyAge.ToString();
+		SyncBuffer(ref bufferAnimalBabyAge, ref lastAnimalBabyAge, breastfeed.BabyAge);
 		Widgets.TextFieldNumericLabeled(list.GetRect(SettingsUi.Row), Lang.Join(Lang.Baby, Lang.Age).CapitalizeFirst(), ref breastfeed.BabyAge, ref bufferAnimalBabyAge, 0f);
+		lastAnimalBabyAge = breastfeed.BabyAge;
 		list.Gap(1f);
 		Widgets.CheckboxLabeled(list.GetRect(SettingsUi.Row), "EM.AnimalAdultFemaleAlwaysLactating".Translate(), ref EqualMilkingSettings.femaleAnimalAdultAlwaysLactating);
 	}
@@ -118,7 +132,8 @@ public class Widget_BreastfeedSettings
 	private void SetupMechanoid(Listing_Standard list, MechanoidBreastfeed breastfeed)
 	{
 		SetupBreastfeed(list, breastfeed);
-		bufferMechBabyAge ??= breastfeed.BabyAge.ToString();
+		SyncBuffer(ref bufferMechBabyAge, ref lastMechBabyAge, breastfeed.BabyAge);
 		Widgets.TextFieldNumericLabeled(list.GetRect(SettingsUi.Row), Lang.Join(Lang.Baby, Lang.Age).CapitalizeFirst(), ref breastfeed.BabyAge, ref bufferMechBabyAge, 0f);
+		lastMechBabyAge = breastfeed.BabyAge;
 	}
 }

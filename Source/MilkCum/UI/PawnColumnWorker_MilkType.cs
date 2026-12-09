@@ -7,12 +7,16 @@ using System.Collections.Generic;
 namespace MilkCum.UI;
 public class PawnColumnWorker_MilkType : PawnColumnWorker_Icon
 {
-    private static readonly Dictionary<Pawn, Texture2D> IconCache = new();
+    /// <summary>按 thingIDNumber 缓存，避免强引用 Pawn 导致换档/死亡泄漏。</summary>
+    private static readonly Dictionary<int, Texture2D> IconCache = new();
     protected override Texture2D GetIconFor(Pawn pawn)
     {
-        if (IconCache.TryGetValue(pawn, out Texture2D icon)) { return icon; }
-        IconCache[pawn] = pawn.MilkDef()?.uiIcon;
-        return IconCache[pawn];
+        if (pawn == null) return null;
+        int id = pawn.thingIDNumber;
+        if (IconCache.TryGetValue(id, out Texture2D icon)) return icon;
+        icon = pawn.MilkDef()?.uiIcon;
+        IconCache[id] = icon;
+        return icon;
     }
     protected override string GetHeaderTip(PawnTable table)
     {
@@ -34,8 +38,6 @@ public class PawnColumnWorker_MilkType : PawnColumnWorker_Icon
     /// <summary>
     /// Called once on table dirty, clear cache
     /// </summary>
-    /// <param name="table"></param>
-    /// <returns></returns>
     public override int GetMinHeaderHeight(PawnTable table)
     {
         IconCache.Clear();

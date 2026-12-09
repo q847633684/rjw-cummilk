@@ -432,7 +432,10 @@ internal class EqualMilkingSettings : ModSettings
 		int prevTab = mainTabIndex;
 		SettingsUi.DrawIconTabs(tabsRect, BuildMainTabSpecs(), ref mainTabIndex);
 		if (mainTabIndex != prevTab)
+		{
+			CommitUiBuffers();
 			subTabIndex = 0;
+		}
 		// 仅 Listing 页应用搜索；表格/哺乳忽略
 		QuickSearchFilter filter = mainTabIndex is 0 or 3 or 4 ? searchWidget.filter : null;
 
@@ -444,7 +447,10 @@ internal class EqualMilkingSettings : ModSettings
 				subTabIndex = 0;
 			float chipH = SettingsUi.ChipsHeight(chips, inRect.width);
 			Rect chipRect = new(inRect.x, contentTop, inRect.width, chipH);
+			int prevSub = subTabIndex;
 			SettingsUi.DrawChips(chipRect, chips, ref subTabIndex);
+			if (subTabIndex != prevSub)
+				CommitUiBuffers();
 			contentTop = chipRect.yMax + 3f;
 		}
 
@@ -701,7 +707,7 @@ internal class EqualMilkingSettings : ModSettings
 	}
 
 	/// <summary>推荐预设：简单——双池 + 产主 + 膨胀/收集主干；四层外围与 Oscillation/细心情关闭。</summary>
-	public static void ApplyPresetSimple()
+	public static void ApplyPresetSimple(bool showMessage = true)
 	{
 		ResetPlaystyleRiskDefaults();
 		SetFourLayerEnabled(false);
@@ -718,11 +724,12 @@ internal class EqualMilkingSettings : ModSettings
 		Cumpilation_EnableBukkake = true;
 		Cumpilation_EnableFluidGatheringWhileCleaning = true;
 		selectedPlaystylePreset = PlaystylePreset.Simple;
-		Messages.Message("EM.PresetSimpleApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
+		if (showMessage)
+			Messages.Message("EM.PresetSimpleApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
 	}
 
 	/// <summary>推荐预设：写实——一键打开四层模型（压力/喷乳反射/炎症/激素饱和/组织适应/奶质量/耐受动态）；卫星 Oscillation 仍关。</summary>
-	public static void ApplyPresetRealistic()
+	public static void ApplyPresetRealistic(bool showMessage = true)
 	{
 		ResetPlaystyleRiskDefaults();
 		SetFourLayerEnabled(true);
@@ -738,7 +745,8 @@ internal class EqualMilkingSettings : ModSettings
 		Cumpilation_EnableBukkake = true;
 		Cumpilation_EnableFluidGatheringWhileCleaning = true;
 		selectedPlaystylePreset = PlaystylePreset.Realistic;
-		Messages.Message("EM.PresetRealisticApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
+		if (showMessage)
+			Messages.Message("EM.PresetRealisticApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
 	}
 
 	/// <summary>推荐预设：牧场/工业——四层关闭；优先高满度挤奶、动物乳腺炎开；性爱→R 关；管道向玩法不强制开 Oscillation。</summary>
@@ -765,7 +773,7 @@ internal class EqualMilkingSettings : ModSettings
 	/// <summary>难度：轻松——乳腺炎弱、四层关、优先挤满池。</summary>
 	public static void ApplyPresetEasy()
 	{
-		ApplyPresetSimple();
+		ApplyPresetSimple(showMessage: false);
 		allowMastitis = true;
 		allowAnimalMastitis = false;
 		mastitisBaseMtbDays = Mathf.Max(mastitisBaseMtbDays, 45f);
@@ -778,7 +786,7 @@ internal class EqualMilkingSettings : ModSettings
 	/// <summary>难度：标准——等同写实预设。</summary>
 	public static void ApplyPresetStandard()
 	{
-		ApplyPresetRealistic();
+		ApplyPresetRealistic(showMessage: false);
 		allowMastitis = true;
 		mastitisBaseMtbDays = 18f;
 		overFullnessRiskMultiplier = 1.5f;
@@ -789,7 +797,7 @@ internal class EqualMilkingSettings : ModSettings
 	/// <summary>难度：硬核——炎症开、短 MTB、动物也可炎、风险乘数高。</summary>
 	public static void ApplyPresetHardcore()
 	{
-		ApplyPresetRealistic();
+		ApplyPresetRealistic(showMessage: false);
 		allowMastitis = true;
 		allowAnimalMastitis = true;
 		mastitisBaseMtbDays = 8f;

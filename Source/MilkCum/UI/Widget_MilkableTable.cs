@@ -43,6 +43,7 @@ public class Widget_MilkableTable
 	{
 		cachedFilteredRows = null;
 		cachedFilterKey = null;
+		milkAmountBuffers.Clear();
 	}
 
 	static float TotalRowWidth => (WIcon + WName + WCheck + WProduct + WAmount) * UNIT_SIZE;

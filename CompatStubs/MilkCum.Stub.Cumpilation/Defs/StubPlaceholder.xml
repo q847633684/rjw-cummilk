@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Defs>
-  <ThingCategoryDef>
-    <defName>MilkCum_Stub_Cumpilation_Placeholder</defName>
-    <label>MilkCum stub (unused)</label>
-    <parent>Root</parent>
-  </ThingCategoryDef>
-</Defs>

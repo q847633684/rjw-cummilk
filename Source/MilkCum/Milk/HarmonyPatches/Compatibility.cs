@@ -40,7 +40,13 @@ public static class WorkGiverPatches
             __result = false;
             return false;
         }
-        if (t is not Pawn)
+        if (t is not Pawn baby)
+        {
+            __result = false;
+            return false;
+        }
+        // 目标 mood/memories 未就绪时提前退出，避免原版后续 NRE
+        if (baby.needs?.mood?.thoughts?.memories == null)
         {
             __result = false;
             return false;

@@ -9,11 +9,15 @@ public class Widget_CumpilationSettings
 {
 	private const float Gap = 4f;
 	private const float GapSection = 12f;
+	Vector2 scrollPosition;
+	float viewHeight = 800f;
 
 	public void Draw(Rect inRect)
 	{
-		var listing = new Listing_Standard { maxOneColumn = true, ColumnWidth = inRect.width - 20f };
-		listing.Begin(inRect);
+		Rect viewRect = new(0f, 0f, inRect.width - 16f, Mathf.Max(viewHeight, inRect.height + 1f));
+		Widgets.BeginScrollView(inRect, ref scrollPosition, viewRect);
+		var listing = new Listing_Standard { maxOneColumn = true, ColumnWidth = viewRect.width - 4f };
+		listing.Begin(viewRect);
 
 		// --- Cumpilation 主设置 ---
 		Widgets.Label(listing.GetRect(24f), "cumpilation_settings_menuname".Translate());
@@ -91,6 +95,9 @@ public class Widget_CumpilationSettings
 		listing.Label("cumpilation_cumsettings_deflate_speed_multi_key".Translate() + EqualMilkingSettings.CumpilationLeak_DeflateRate.ToString("F1"));
 		EqualMilkingSettings.CumpilationLeak_DeflateRate = listing.Slider(EqualMilkingSettings.CumpilationLeak_DeflateRate, 0.1f, 10f);
 
+		if (Event.current.type == EventType.Layout)
+			viewHeight = listing.CurHeight + 12f;
 		listing.End();
+		Widgets.EndScrollView();
 	}
 }

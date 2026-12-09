@@ -161,10 +161,10 @@
         <member name="M:MilkCum.Core.EqualMilkingSettings.GetLactatingStackYieldMultiplier(Verse.Pawn)">
             <summary>挤奶/吸奶产出倍率。层数 = ceil(Lactating 严重度)，至少 1。默认 1.25 的一层就是 1.25 倍，不改灌池速度。</summary>
         </member>
-        <member name="M:MilkCum.Core.EqualMilkingSettings.ApplyPresetSimple">
+        <member name="M:MilkCum.Core.EqualMilkingSettings.ApplyPresetSimple(System.Boolean)">
             <summary>推荐预设：简单——双池 + 产主 + 膨胀/收集主干；四层外围与 Oscillation/细心情关闭。</summary>
         </member>
-        <member name="M:MilkCum.Core.EqualMilkingSettings.ApplyPresetRealistic">
+        <member name="M:MilkCum.Core.EqualMilkingSettings.ApplyPresetRealistic(System.Boolean)">
             <summary>推荐预设：写实——一键打开四层模型（压力/喷乳反射/炎症/激素饱和/组织适应/奶质量/耐受动态）；卫星 Oscillation 仍关。</summary>
         </member>
         <member name="M:MilkCum.Core.EqualMilkingSettings.ApplyPresetRanch">
@@ -684,24 +684,25 @@
             本模已合并 Cumpilation / 继承 Equal Milking：让 ModsConfig.IsActive 对旧 packageId 返回 true，
             供 Gonadz 等用软检测的模组识别。须在 Mod 构造里尽早 Patch（早于多数 StaticConstructorOnStartup）。
             About 硬依赖仍需启用 CompatStubs 空壳（见 CompatStubs/README.md）。
-            另：把对程序集名 Cumpilation 的解析转到 MilkCum.dll（Fluids Integration / CumpilationPatcher 等编译期引用）。
+            另：把对程序集名 Cumpilation / EqualMilking 的解析转到 MilkCum.dll。
             </summary>
         </member>
-        <member name="M:MilkCum.Milk.HarmonyPatches.PackageIdAliasPatch.HookCumpilationAssemblyResolve">
+        <member name="M:MilkCum.Milk.HarmonyPatches.PackageIdAliasPatch.HookMergedAssemblyResolve">
             <summary>
-            Fluids / rjw-genes 等仍引用独立 Cumpilation.dll；类型已编入 MilkCum。
+            Fluids / 旧 EqualMilking 扩展等仍引用独立 DLL；类型已编入 MilkCum。
             在 Mod 构造期挂 Resolve，早于多数 StaticConstructorOnStartup。
             </summary>
         </member>
         <member name="M:MilkCum.Milk.HarmonyPatches.PackageIdAliasPatch.IsActive_Prefix(System.String,System.Boolean@)">
             <summary>
             若本模已加载且查询的是被合并的旧 id，直接返回 true。
-            参数名须为 <c>id</c>（RimWorld 1.7 ModsConfig.IsActive）；旧版若仍用 modPackageId，Harmony 会按位置匹配失败并打日志。
+            用 <c>__0</c> 按位置绑定，抗参数改名。
             </summary>
         </member>
         <member name="M:MilkCum.Milk.HarmonyPatches.PackageIdAliasPatch.WarnIfRealCumpilationPresent">
             <summary>
             空壳 stub 无 Assemblies；真·独立 Cumpilation 会带 DLL。同装会导致 Def/类型双重加载。
+            同时查 Root/Assemblies 与版本子目录（1.7/Assemblies 等）。
             </summary>
         </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.Bill_Production_Notify_IterationCompleted_Patch">
@@ -1121,12 +1122,13 @@
         <member name="T:MilkCum.UI.PawnColumnWorker_MilkSealCum">
             <summary>奶表格列：塞住（防止精液自然泄漏）。仅人形成人且有阴道时显示。</summary>
         </member>
+        <member name="F:MilkCum.UI.PawnColumnWorker_MilkType.IconCache">
+            <summary>按 thingIDNumber 缓存，避免强引用 Pawn 导致换档/死亡泄漏。</summary>
+        </member>
         <member name="M:MilkCum.UI.PawnColumnWorker_MilkType.GetMinHeaderHeight(RimWorld.PawnTable)">
             <summary>
             Called once on table dirty, clear cache
             </summary>
-            <param name="table"></param>
-            <returns></returns>
         </member>
         <member name="M:MilkCum.UI.PawnColumnWorker_ProducerRestrictions.ShouldShowFor(Verse.Pawn)">
             <summary>泌乳者或任意人形均可指定。</summary>
@@ -1163,6 +1165,9 @@
         <member name="M:MilkCum.UI.Widget_AdvancedSettings.DrawDualColumnScroll(UnityEngine.Rect,UnityEngine.Vector2@,System.Single@,System.Boolean,System.Action{Verse.Listing_Standard})">
             <summary>RJW 式：双栏（搜索时单栏），高度随 MaxColumnHeightSeen 增长。</summary>
         </member>
+        <member name="M:MilkCum.UI.Widget_BreastfeedSettings.SyncBuffer(System.String@,System.Single@,System.Single)">
+            <summary>外部改值（预设/重置）后重拉 buffer；玩家输入时 last 与 value 同步，不会打断编辑。</summary>
+        </member>
         <member name="M:MilkCum.UI.Widget_BreastfeedSettings.DrawOverview(UnityEngine.Rect)">
             <summary>总览：营养→能量、泌乳饥饿、回吸收、哺乳时长（Listing 统一行距）。</summary>
         </member>
@@ -1191,7 +1196,7 @@
             <summary>种族覆盖子 Tab：白名单、黑名单。跨帧保留输入 buffer，失焦后再写回列表。</summary>
         </member>
         <member name="M:MilkCum.UI.Widget_RaceOverrides.CommitBuffers">
-            <summary>设置窗关闭/切 Tab 时把 buffer 落盘到列表。</summary>
+            <summary>设置窗关闭或主 Tab 切换时把 buffer 落盘到列表。</summary>
         </member>
         <member name="T:MilkCum.UI.Window_ProducerRestrictions">
             <summary>

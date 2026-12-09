@@ -294,7 +294,7 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         float crit = Mathf.Max(0.01f, EqualMilkingSettings.inflammationCrit);
         if (EqualMilkingSettings.enableMilkQuality)
             crit *= 1f + EqualMilkingSettings.milkQualityProtectionFactor * GetMilkQuality();
-        crit *= Mathf.Max(1f, Pawn.GetMastitisMtbGeneMultiplier());
+        crit *= Mathf.Max(0.01f, Pawn.GetMastitisMtbGeneMultiplier());
         if (currentInflammation < crit) return;
         var existing = Pawn.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_Mastitis);
         if (existing != null)

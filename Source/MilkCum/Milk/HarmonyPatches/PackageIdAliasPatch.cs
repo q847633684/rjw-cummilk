@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Reflection;
 using HarmonyLib;
 using Verse;
@@ -11,7 +12,7 @@ namespace MilkCum.Milk.HarmonyPatches;
 /// 本模已合并 Cumpilation / 继承 Equal Milking：让 ModsConfig.IsActive 对旧 packageId 返回 true，
 /// 供 Gonadz 等用软检测的模组识别。须在 Mod 构造里尽早 Patch（早于多数 StaticConstructorOnStartup）。
 /// About 硬依赖仍需启用 CompatStubs 空壳（见 CompatStubs/README.md）。
-/// 另：把对程序集名 Cumpilation 的解析转到 MilkCum.dll（Fluids Integration / CumpilationPatcher 等编译期引用）。
+/// 另：把对程序集名 Cumpilation / EqualMilking 的解析转到 MilkCum.dll。
 /// </summary>
 public static class PackageIdAliasPatch
 {
@@ -19,6 +20,7 @@ public static class PackageIdAliasPatch
     public const string CumpilationId = "vegapnk.cumpilation";
     public const string EqualMilkingId = "akaster.equalmilking";
     public const string CumpilationAssemblyName = "Cumpilation";
+    public const string EqualMilkingAssemblyName = "EqualMilking";
 
     static readonly HashSet<string> AliasedIds = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -26,12 +28,18 @@ public static class PackageIdAliasPatch
         EqualMilkingId,
     };
 
+    static readonly string[] RedirectAssemblyNames =
+    {
+        CumpilationAssemblyName,
+        EqualMilkingAssemblyName,
+    };
+
     static bool applied;
     static bool assemblyResolveHooked;
 
     public static void ApplyEarly(Harmony harmony)
     {
-        HookCumpilationAssemblyResolve();
+        HookMergedAssemblyResolve();
         if (applied || harmony == null) return;
         try
         {
@@ -52,17 +60,17 @@ public static class PackageIdAliasPatch
     }
 
     /// <summary>
-    /// Fluids / rjw-genes 等仍引用独立 Cumpilation.dll；类型已编入 MilkCum。
+    /// Fluids / 旧 EqualMilking 扩展等仍引用独立 DLL；类型已编入 MilkCum。
     /// 在 Mod 构造期挂 Resolve，早于多数 StaticConstructorOnStartup。
     /// </summary>
-    static void HookCumpilationAssemblyResolve()
+    static void HookMergedAssemblyResolve()
     {
         if (assemblyResolveHooked) return;
         assemblyResolveHooked = true;
         try
         {
-            AppDomain.CurrentDomain.AssemblyResolve += ResolveCumpilationAssembly;
-            Log.Message("[MilkCum] AssemblyResolve: Cumpilation → MilkCum");
+            AppDomain.CurrentDomain.AssemblyResolve += ResolveMergedAssembly;
+            Log.Message($"[MilkCum] AssemblyResolve: {CumpilationAssemblyName} / {EqualMilkingAssemblyName} → MilkCum");
         }
         catch (Exception ex)
         {
@@ -70,25 +78,32 @@ public static class PackageIdAliasPatch
         }
     }
 
-    static Assembly ResolveCumpilationAssembly(object sender, ResolveEventArgs args)
+    static Assembly ResolveMergedAssembly(object sender, ResolveEventArgs args)
     {
         if (args?.Name == null) return null;
         string name = args.Name;
-        // 仅 "Cumpilation" / "Cumpilation, Version=..."；排除 CumpilationPatcher、Cumpilation_Integration
-        if (!name.StartsWith(CumpilationAssemblyName, StringComparison.OrdinalIgnoreCase))
-            return null;
-        if (name.Length > CumpilationAssemblyName.Length)
+        string matched = null;
+        foreach (string asmName in RedirectAssemblyNames)
         {
-            char next = name[CumpilationAssemblyName.Length];
-            if (next != ',' && next != ' ')
-                return null;
+            if (!name.StartsWith(asmName, StringComparison.OrdinalIgnoreCase))
+                continue;
+            if (name.Length > asmName.Length)
+            {
+                char next = name[asmName.Length];
+                if (next != ',' && next != ' ')
+                    continue;
+            }
+            matched = asmName;
+            break;
         }
-        // 已有真·Cumpilation 程序集时不抢
+        if (matched == null) return null;
+
+        // 已有真·独立程序集时不抢
         foreach (Assembly a in AppDomain.CurrentDomain.GetAssemblies())
         {
             try
             {
-                if (string.Equals(a.GetName().Name, CumpilationAssemblyName, StringComparison.OrdinalIgnoreCase)
+                if (string.Equals(a.GetName().Name, matched, StringComparison.OrdinalIgnoreCase)
                     && a != typeof(PackageIdAliasPatch).Assembly)
                     return a;
             }
@@ -99,11 +114,11 @@ public static class PackageIdAliasPatch
 
     /// <summary>
     /// 若本模已加载且查询的是被合并的旧 id，直接返回 true。
-    /// 参数名须为 <c>id</c>（RimWorld 1.7 ModsConfig.IsActive）；旧版若仍用 modPackageId，Harmony 会按位置匹配失败并打日志。
+    /// 用 <c>__0</c> 按位置绑定，抗参数改名。
     /// </summary>
-    public static bool IsActive_Prefix(string id, ref bool __result)
+    public static bool IsActive_Prefix(string __0, ref bool __result)
     {
-        if (string.IsNullOrEmpty(id) || !AliasedIds.Contains(id))
+        if (string.IsNullOrEmpty(__0) || !AliasedIds.Contains(__0))
             return true;
         if (!IsSelfReallyActive())
             return true;
@@ -119,6 +134,7 @@ public static class PackageIdAliasPatch
 
     /// <summary>
     /// 空壳 stub 无 Assemblies；真·独立 Cumpilation 会带 DLL。同装会导致 Def/类型双重加载。
+    /// 同时查 Root/Assemblies 与版本子目录（1.7/Assemblies 等）。
     /// </summary>
     public static void WarnIfRealCumpilationPresent()
     {
@@ -130,7 +146,6 @@ public static class PackageIdAliasPatch
                 string id = pack.PackageId ?? "";
                 if (id.IndexOf(CumpilationId, StringComparison.OrdinalIgnoreCase) < 0)
                     continue;
-                // 跳过本模自己
                 if (id.IndexOf(SelfId, StringComparison.OrdinalIgnoreCase) >= 0)
                     continue;
                 bool hasAsm = false;
@@ -140,13 +155,7 @@ public static class PackageIdAliasPatch
                 }
                 catch { hasAsm = false; }
                 if (!hasAsm)
-                {
-                    // 检查文件夹内是否有 Assemblies/*.dll（stub 应为空）
-                    string asmDir = System.IO.Path.Combine(pack.RootDir, "Assemblies");
-                    if (System.IO.Directory.Exists(asmDir)
-                        && System.IO.Directory.GetFiles(asmDir, "*.dll").Length > 0)
-                        hasAsm = true;
-                }
+                    hasAsm = PackHasAssemblyDlls(pack.RootDir);
                 if (hasAsm)
                 {
                     Log.Error("[MilkCum] Detected a real Cumpilation mod with assemblies while MilkCum already includes Cumpilation. Disable the standalone Cumpilation (keep only MilkCum + optional empty stub).");
@@ -157,5 +166,39 @@ public static class PackageIdAliasPatch
         {
             Log.Warning($"[MilkCum] Cumpilation duplicate check failed: {ex.Message}");
         }
+    }
+
+    static bool PackHasAssemblyDlls(string rootDir)
+    {
+        if (string.IsNullOrEmpty(rootDir) || !Directory.Exists(rootDir))
+            return false;
+        string rootAsm = Path.Combine(rootDir, "Assemblies");
+        if (Directory.Exists(rootAsm) && Directory.GetFiles(rootAsm, "*.dll").Length > 0)
+            return true;
+        // 版本化目录：1.7/Assemblies、Versions/1.7/Assemblies 等
+        try
+        {
+            foreach (string dir in Directory.GetDirectories(rootDir))
+            {
+                string name = Path.GetFileName(dir);
+                if (string.IsNullOrEmpty(name)) continue;
+                if (name.Equals("Assemblies", StringComparison.OrdinalIgnoreCase)
+                    || name.Equals("About", StringComparison.OrdinalIgnoreCase)
+                    || name.Equals("Defs", StringComparison.OrdinalIgnoreCase)
+                    || name.Equals("Languages", StringComparison.OrdinalIgnoreCase)
+                    || name.Equals("Textures", StringComparison.OrdinalIgnoreCase)
+                    || name.Equals("Sounds", StringComparison.OrdinalIgnoreCase)
+                    || name.Equals("Patches", StringComparison.OrdinalIgnoreCase))
+                    continue;
+                string verAsm = Path.Combine(dir, "Assemblies");
+                if (Directory.Exists(verAsm) && Directory.GetFiles(verAsm, "*.dll").Length > 0)
+                    return true;
+                string nested = Path.Combine(dir, "1.7", "Assemblies");
+                if (Directory.Exists(nested) && Directory.GetFiles(nested, "*.dll").Length > 0)
+                    return true;
+            }
+        }
+        catch { /* ignore */ }
+        return false;
     }
 }

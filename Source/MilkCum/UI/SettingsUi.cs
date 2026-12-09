@@ -107,6 +107,7 @@ public static class SettingsUi
 		float x = inRect.x;
 		float y = inRect.y;
 		float maxX = inRect.xMax;
+		GameFont oldFont = Text.Font;
 		Text.Font = GameFont.Tiny;
 		for (int i = 0; i < labels.Count; i++)
 		{
@@ -136,7 +137,7 @@ public static class SettingsUi
 			Text.Anchor = TextAnchor.UpperLeft;
 			x += w + gap;
 		}
-		Text.Font = GameFont.Small;
+		Text.Font = oldFont;
 	}
 
 	public static float ChipsHeight(IReadOnlyList<string> labels, float width)
@@ -146,6 +147,7 @@ public static class SettingsUi
 		float gap = 4f;
 		float x = 0f;
 		int rows = 1;
+		GameFont oldFont = Text.Font;
 		Text.Font = GameFont.Tiny;
 		for (int i = 0; i < labels.Count; i++)
 		{
@@ -157,7 +159,7 @@ public static class SettingsUi
 			}
 			x += w + gap;
 		}
-		Text.Font = GameFont.Small;
+		Text.Font = oldFont;
 		return rows * (ChipHeight + 2f);
 	}
 

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- 空壳占位：避免「Mod did not load any content」；无游戏逻辑 -->
-  <ThingCategoryDef>
+  <!-- 轻量 Verse.Def：满足「有内容」；不进入储藏/配方筛选树 -->
+  <Def>
     <defName>EM_StubEqualMilkingMarker</defName>
     <label>MilkCum stub (Equal Milking)</label>
-    <parent>Root</parent>
-  </ThingCategoryDef>
+    <description>Compatibility stub marker. No gameplay content.</description>
+  </Def>
 </Defs>

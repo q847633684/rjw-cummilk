@@ -150,9 +150,9 @@ public class Widget_AdvancedSettings
 		SettingsUi.SectionHeader(list, "EM.SectionPresets", "EM.PresetsHint");
 		var cur = EqualMilkingSettings.selectedPlaystylePreset;
 		DrawPlaystyleRadio(list, EqualMilkingSettings.PlaystylePreset.Simple, cur,
-			"EM.PresetSimple", "EM.PresetSimpleDesc", EqualMilkingSettings.ApplyPresetSimple);
+			"EM.PresetSimple", "EM.PresetSimpleDesc", () => EqualMilkingSettings.ApplyPresetSimple());
 		DrawPlaystyleRadio(list, EqualMilkingSettings.PlaystylePreset.Realistic, cur,
-			"EM.PresetRealistic", "EM.PresetRealisticDesc", EqualMilkingSettings.ApplyPresetRealistic);
+			"EM.PresetRealistic", "EM.PresetRealisticDesc", () => EqualMilkingSettings.ApplyPresetRealistic());
 		DrawPlaystyleRadio(list, EqualMilkingSettings.PlaystylePreset.Ranch, cur,
 			"EM.PresetRanch", "EM.PresetRanchDesc", EqualMilkingSettings.ApplyPresetRanch);
 		if (cur == EqualMilkingSettings.PlaystylePreset.None)
@@ -300,7 +300,8 @@ public class Widget_AdvancedSettings
 			Rect rFilth = list.GetRect(SettingsUi.Row);
 			Widgets.Label(rFilth.LeftHalf(), "EM.OverflowFilthDefName".Translate());
 			overflowFilth = Widgets.TextField(rFilth.RightHalf(), overflowFilth, 64);
-			EqualMilkingSettings.overflowFilthDefName = overflowFilth?.Trim() ?? "Filth_Vomit";
+			string trimmed = overflowFilth?.Trim() ?? "";
+			EqualMilkingSettings.overflowFilthDefName = string.IsNullOrEmpty(trimmed) ? "Filth_Vomit" : trimmed;
 			list.Gap(2f);
 		}
 		GUI.color = Color.gray;

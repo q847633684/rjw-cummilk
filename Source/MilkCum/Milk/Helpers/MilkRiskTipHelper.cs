@@ -39,7 +39,7 @@ public static class MilkRiskTipHelper
 			float crit = Mathf.Max(0.01f, EqualMilkingSettings.inflammationCrit);
 			if (EqualMilkingSettings.enableMilkQuality)
 				crit *= 1f + EqualMilkingSettings.milkQualityProtectionFactor * lact.GetMilkQuality();
-			crit *= Mathf.Max(1f, pawn.GetMastitisMtbGeneMultiplier());
+			crit *= Mathf.Max(0.01f, pawn.GetMastitisMtbGeneMultiplier());
 			r = Mathf.Max(r, Mathf.Clamp01(lact.CurrentInflammation / crit) * 0.7f);
 		}
 		if (pawn.health?.hediffSet?.HasHediff(EMDefOf.EM_Mastitis) == true)
@@ -67,7 +67,7 @@ public static class MilkRiskTipHelper
 			float crit = Mathf.Max(0.01f, EqualMilkingSettings.inflammationCrit);
 			if (EqualMilkingSettings.enableMilkQuality)
 				crit *= 1f + EqualMilkingSettings.milkQualityProtectionFactor * lact.GetMilkQuality();
-			crit *= Mathf.Max(1f, pawn.GetMastitisMtbGeneMultiplier());
+			crit *= Mathf.Max(0.01f, pawn.GetMastitisMtbGeneMultiplier());
 			causes.Add("EM.RiskCauseInflammation".Translate(
 				lact.CurrentInflammation.ToString("F2"),
 				crit.ToString("F2")));

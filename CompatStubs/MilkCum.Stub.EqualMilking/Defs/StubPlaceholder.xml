@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Defs>
-  <!-- 空壳需至少一份 Def，否则 RimWorld 报 “did not load any content” -->
-  <ThingCategoryDef>
-    <defName>MilkCum_Stub_EqualMilking_Placeholder</defName>
-    <label>MilkCum stub (unused)</label>
-    <parent>Root</parent>
-  </ThingCategoryDef>
-</Defs>
