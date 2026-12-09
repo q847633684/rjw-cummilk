@@ -10,10 +10,10 @@ RJW 集成说明
 • Patches/RJWLactatingGainPatch.xml：为 Lactating_Drug、Lactating_Permanent、Heavy_Lactating_Permanent 添加意识/操纵/移动 +10% 增益（与本体泌乳期一致）。这些 def 多来自 rjw-milkable-colonists 等子 mod；若未安装则 xpath 不匹配、操作跳过。
 • Alert_FluidMultiplier：当有小人胸部流体倍率为 0 时提醒用 RJW 编辑部件修复。
 
-代码可改进点（可选）
-------------------
-• RJWVersionDiffHelper.GetBreasts：1.6 分支若 GetLewdParts() 或 Breasts 为 null 可能 NRE，可加空合并返回 Enumerable.Empty<ISexPartHediff>()。
-• RJW.cs 中 PostBirth 已对 mother.IsMilkable() / IsLactating() / CompEquallyMilkable() 做判断，逻辑清晰；若 RJW 后续 API 变更再适配。
+代码注意
+--------
+• 本模只支持 RimWorld 1.7。Directory.Build.props 优先引用 rjw\1.7\Assemblies\RJW.dll；若尚无则退回 1.6 DLL（仅编译，不是再支持旧版游戏）。
+• RJW.cs 中 GetLewdParts()/Breasts、PostBirth 已做空判断；换用 RJW 1.7 程序集后建议再验一遍 Harmony 目标。
 
 其他 RJW 支持建议
 ----------------

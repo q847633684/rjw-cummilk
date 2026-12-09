@@ -10,6 +10,7 @@ using Verse;
 
 namespace Cumpilation.Leaking
 {
+	/// <summary>1.7：PawnRenderer.GetDrawParms(...) → PawnDrawParms（非 public，只能用字符串名）；pawn 字段仍为 private。</summary>
 	[HarmonyPatch(typeof(PawnRenderer), "GetDrawParms")]
 	public class Patch_GetDrawParms
 	{

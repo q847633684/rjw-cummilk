@@ -279,6 +279,9 @@
         <member name="P:MilkCum.Milk.Comps.CompEquallyMilkable.Fullness">
             <summary>当前总奶量（0~maxFullness），双池时 = leftFullness + rightFullness；对外只读。</summary>
         </member>
+        <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.EnsureMilkSettings">
+            <summary>保证逐人权限对象存在（派系来宾等 GetDefaultMilkSetting 可能为 null 时仍用默认全开）。</summary>
+        </member>
         <member name="F:MilkCum.Milk.Comps.CompEquallyMilkable.allowedSucklers">
             <summary>谁可吸奶（嘴）。首次女性预填子女+配偶；之后空=禁止他人吸。</summary>
         </member>
@@ -545,11 +548,11 @@
             <param name="feeder"></param>
             <returns></returns>
         </member>
-        <member name="M:MilkCum.Milk.HarmonyPatches.ChildcareUtility_Patch.Translate_Prefix(RimWorld.ChildcareUtility.BreastfeedFailReason@)">
+        <member name="M:MilkCum.Milk.HarmonyPatches.ChildcareUtility_Patch.Translate_Prefix(RimWorld.ChildcareUtility.BreastfeedFailReason@,Verse.Pawn,Verse.Pawn,Verse.Pawn)">
             <summary>
-            Avoid not lactating not player facing
+            Avoid not lactating not player facing.
+            1.7 签名：Translate(BreastfeedFailReason, Pawn hauler, Pawn mom, Pawn baby)。
             </summary>
-            <param name="reason"></param>
         </member>
         <member name="M:MilkCum.Milk.HarmonyPatches.HediffComp_Chargeable_Patch.GreedyConsume_Prefix(Verse.HediffComp_Chargeable,System.Single@,System.Single)">
             <summary>
@@ -587,16 +590,14 @@
             桶可关联床：仅床主可用空桶；占用时提示「不是你的桶」；共享卧室=混合精液。
             </summary>
         </member>
-        <member name="M:MilkCum.Milk.HarmonyPatches.HaulAIUtility_Patch.HaulToCellStorageJob_Prefix(Verse.AI.Job@,Verse.Thing,Verse.IntVec3)">
-            <summary>
-            Fix starting job 10 time error when trying to fill hopper with labeled human milk
-            This fixes a missing check in vanilla code
-            </summary>
+        <member name="M:MilkCum.Milk.HarmonyPatches.HaulAIUtility_Patch.HaulToCellStorageJob_Prefix(Verse.AI.Job@,Verse.Pawn,Verse.Thing,Verse.IntVec3,System.Boolean)">
+            <summary>补上原版漏掉的 IsValidStorageFor。1.7：HaulAIUtility 在 Verse.AI，签名含 Pawn 与 fitInStoreCell。</summary>
         </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.CompMilkable_Patch">
             <summary>
             禁用原版 CompMilkable.Active，并将 Gathered 重定向到 CompEquallyMilkable。
-            不走 PatchAll 属性解析（1.7 上 Active 可能在基类，属性目标易成 null）；由 ApplyPatches 手动挂接。
+            RimWorld 1.7：Active 在 CompMilkable 上 override；Gathered 只声明在 CompHasGatherableBodyResource。
+            不走 PatchAll（属性/继承槽易成 null）；由 ApplyPatches 手动挂接。
             </summary>
         </member>
         <member name="M:MilkCum.Milk.HarmonyPatches.CompMilkable_Patch.Gathered_Prefix(RimWorld.CompHasGatherableBodyResource,Verse.Pawn)">
@@ -610,9 +611,13 @@
         <member name="M:MilkCum.Milk.HarmonyPatches.ThingWithComps_Patch.InitializeComps_Post(Verse.ThingWithComps)">
             <summary>Ensure EquallyMilkable Comp on Pawn；ExtensionHelper.CompEquallyMilkable() 内部已 if (TryGetComp==null) AddComp，不会重复添加。</summary>
         </member>
-        <member name="M:MilkCum.Milk.HarmonyPatches.Hediff_Pregnant_Patch.DoBirthSpawn_Prefix(Verse.Pawn)">
+        <member name="T:MilkCum.Milk.HarmonyPatches.Hediff_Pregnant_Patch">
+            <summary>1.7：Hediff_Pregnant 在 Verse（不再在 RimWorld）。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.HarmonyPatches.Hediff_Pregnant_Patch.DoBirthSpawn_Prefix(Verse.Pawn,Verse.Pawn)">
             <summary>
             设计原则 2/7：仅 Prefix 挂接，不替换原版 DoBirthSpawn。分娩结束时为母亲添加 Lactating 并调用 ApplyBirthPoolValues；动物与人类（Biotech）统一处理。
+            1.7 签名：DoBirthSpawn(Pawn mother, Pawn father)。
             </summary>
         </member>
         <member name="M:MilkCum.Milk.HarmonyPatches.Need_Food_Patch.GetTipString_PostFix(RimWorld.Need_Food,System.String@)">
@@ -650,6 +655,9 @@
             1.7 已无 WorkGiver_Ingest，食用限制只挂在 JobDriver_Ingest。
             </summary>
         </member>
+        <member name="M:MilkCum.Milk.HarmonyPatches.JobDriver_Ingest_MilkProductCheck.GetTargetMethod">
+            <summary>1.7：JobDriver_Ingest.TryMakePreToilReservations(bool) 仍在该驱动上声明。</summary>
+        </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.Patch_PostIngested_PartnerAteMyProduct">
             <summary>7.5：食用者吃完带产主的奶/精液制品后，若食用者是产主的伴侣，给产主轻微正面记忆。</summary>
         </member>
@@ -658,6 +666,9 @@
         </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.MilkQualityMarketPatch">
             <summary>启用奶质量时，带 CompShowProducer.milkQuality 的产物市价 × (0.5+0.5×q)。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.HarmonyPatches.MilkQualityMarketPatch.TargetMethod">
+            <summary>1.7：仅 GetStatValue(Thing, StatDef, bool, int) 这一重载。</summary>
         </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.PackageIdAliasPatch">
             <summary>
@@ -713,7 +724,7 @@
             <summary>L 下限：L 小于此值时视为 0，泌乳结束。避免浮点长期接近 0 不结束。</summary>
         </member>
         <member name="F:MilkCum.Milk.Helpers.PoolModelConstants.BaseAbsorptionDelayTicks">
-            <summary>吸收延迟：基准 tick 数（0.25 游戏日）。实际延迟 = BaseAbsorptionDelayTicks × factor，factor = Lerp(1.5, 0.5, InverseLerp(0.25, 2, Clamp(代谢率, 0.25, 2)))，不做除法避免爆炸。见 记忆库/逻辑.md。</summary>
+            <summary>吸收延迟：基准 tick 数（≈1 游戏小时）。实际延迟 = BaseAbsorptionDelayTicks × factor，factor = Lerp(1.5, 0.5, InverseLerp(0.25, 2, Clamp(BodyResourceGrowthSpeed, 0.25, 2)))，不做除法避免爆炸。见 记忆库/逻辑.md。</summary>
         </member>
         <member name="F:MilkCum.Milk.Helpers.PoolModelConstants.StretchCapFactor">
             <summary>满池撑大：单侧最大水位 = HalfPool × StretchCapFactor（规格：暂时允许超过基础容量）。</summary>
@@ -1072,7 +1083,7 @@
             <summary>10.8-4：药物生效后的心情效果（愉悦记忆 + 大剂量兴奋 hediff），供延迟生效与无 World 立即生效共用。</summary>
         </member>
         <member name="M:MilkCum.Milk.World.WorldComponent_EqualMilkingAbsorptionDelay.GetAbsorptionDelayTicks(Verse.Pawn)">
-            <summary>根据代谢率计算吸收延迟 tick。用 Lerp 映射 rate→倍率(0.5~1.5)，不做除法，避免 rate 极小或负值时爆炸。原版 MetabolicRate 可为 0.01、负数等。</summary>
+            <summary>根据代谢率计算吸收延迟 tick。用 Lerp 映射 rate→倍率(0.5~1.5)，不做除法，避免 rate 极小或负值时爆炸。</summary>
         </member>
         <member name="M:MilkCum.Milk.World.WorldComponent_EqualMilkingAbsorptionDelay.GetRemainingTicksForPawn(Verse.Pawn)">
             <summary>该小人在待生效队列中最早一批的剩余 tick（用于悬停显示）。无待生效则返回 0。</summary>
@@ -1081,7 +1092,7 @@
             <summary>实例方法：该小人在本组件待生效队列中最早一批的剩余 tick。</summary>
         </member>
         <member name="M:MilkCum.Milk.World.WorldComponent_EqualMilkingAbsorptionDelay.GetMetabolicRate(Verse.Pawn)">
-            <summary>取 pawn 代谢率（原版 StatDef MetabolicRate，营养消耗倍率）。≤0、NaN、无 stat 时返回 1f。见 记忆库/逻辑.md。</summary>
+            <summary>取 pawn 代谢率代理（PawnUtility.BodyResourceGrowthSpeed，与池流速等处一致）。≤0、NaN 时返回 1f。见 记忆库/逻辑.md。</summary>
         </member>
         <member name="T:MilkCum.UI.PawnColumnWorker_MilkAllowDeflate">
             <summary>奶表格列：是否允许泄精（去做泄到桶/清洁/随地的 Job）。</summary>
@@ -1199,6 +1210,9 @@
         </member>
         <member name="M:MilkCum.RJW.RJWLactatingBreastSizeGameComponent.ShouldApplyVirtualBonus(Verse.Pawn)">
             <summary>是否应对该小人应用泌乳虚拟涨乳（不写 Hediff）。</summary>
+        </member>
+        <member name="T:MilkCum.RJW.Game_FinalizeInit_Patch">
+            <summary>1.7：FinalizeInit 在 Verse.Game。</summary>
         </member>
         <member name="T:MilkCum.RJW.RJWLustIntegration">
             <summary>哺乳/吸奶时增加 RJW 性需求 (Need_Sex.CurLevel)；泌乳期对性需求有持续小幅正向影响。</summary>
@@ -1685,6 +1699,9 @@
             </summary>
             <param name="__result">The place to stand near a bucket</param>
             <returns>Run original method</returns>
+        </member>
+        <member name="T:Cumpilation.Leaking.Patch_GetDrawParms">
+            <summary>1.7：PawnRenderer.GetDrawParms(...) → PawnDrawParms（非 public，只能用字符串名）；pawn 字段仍为 private。</summary>
         </member>
         <member name="T:Cumpilation.Leaking.Settings">
             <summary>

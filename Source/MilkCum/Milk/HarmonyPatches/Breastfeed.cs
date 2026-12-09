@@ -257,12 +257,12 @@ public static class ChildcareUtility_Patch
         return false;
     }
     /// <summary>
-    /// Avoid not lactating not player facing
+    /// Avoid not lactating not player facing.
+    /// 1.7 签名：Translate(BreastfeedFailReason, Pawn hauler, Pawn mom, Pawn baby)。
     /// </summary>
-    /// <param name="reason"></param>
     [HarmonyPrefix]
     [HarmonyPatch(nameof(ChildcareUtility.Translate))]
-    public static void Translate_Prefix(ref ChildcareUtility.BreastfeedFailReason reason)
+    public static void Translate_Prefix(ref ChildcareUtility.BreastfeedFailReason reason, Pawn hauler, Pawn mom, Pawn baby)
     {
         if (reason == ChildcareUtility.BreastfeedFailReason.MomNotLactating)
         {

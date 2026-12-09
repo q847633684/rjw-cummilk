@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using MilkCum.Core;
@@ -16,11 +15,10 @@ namespace MilkCum.Milk.HarmonyPatches;
 /// </summary>
 public static class JobDriver_Ingest_MilkProductCheck
 {
+    /// <summary>1.7：JobDriver_Ingest.TryMakePreToilReservations(bool) 仍在该驱动上声明。</summary>
     static MethodBase GetTargetMethod()
     {
-        var t = typeof(JobDriver_Ingest);
-        return AccessTools.Method(t, "TryMakePreToilReservations")
-            ?? AccessTools.Method(t, nameof(JobDriver.TryMakePreToilReservations));
+        return AccessTools.Method(typeof(JobDriver_Ingest), nameof(JobDriver.TryMakePreToilReservations), new[] { typeof(bool) });
     }
 
     public static void ApplyOptionalPatches(HarmonyLib.Harmony harmony)
@@ -28,15 +26,7 @@ public static class JobDriver_Ingest_MilkProductCheck
         var target = GetTargetMethod();
         if (target == null)
         {
-            // 回退：MakeNewToils 末尾加 FailOn（仍避免 StartJob 内 EndCurrentJob）
-            var makeToils = AccessTools.Method(typeof(JobDriver_Ingest), "MakeNewToils");
-            if (makeToils == null)
-            {
-                Log.Warning("[MilkCum] JobDriver_Ingest reservation/toils not found; milk product ingest re-check skipped.");
-                return;
-            }
-            harmony.Patch(makeToils, postfix: new HarmonyLib.HarmonyMethod(
-                typeof(JobDriver_Ingest_MilkProductCheck), nameof(MakeNewToils_Postfix)));
+            Log.Warning("[MilkCum] JobDriver_Ingest.TryMakePreToilReservations(bool) not found; milk product ingest re-check skipped.");
             return;
         }
         harmony.Patch(target, postfix: new HarmonyLib.HarmonyMethod(
@@ -45,35 +35,13 @@ public static class JobDriver_Ingest_MilkProductCheck
 
     static void TryMakePreToilReservations_Postfix(JobDriver __instance, bool errorOnFailed, ref bool __result)
     {
-        if (!__result || __instance?.pawn == null || __instance.job == null) return;
+        // 1.7：方法声明在 JobDriver 基类；限定只处理进食驱动。
+        if (__instance is not JobDriver_Ingest) return;
+        if (!__result || __instance.pawn == null || __instance.job == null) return;
         Thing food = __instance.job.GetTarget(TargetIndex.A).Thing;
         if (food == null) return;
         if (__instance.pawn.CanConsumeMilkProduct(food)) return;
         __result = false;
-    }
-
-    static void MakeNewToils_Postfix(JobDriver __instance, ref IEnumerable<Toil> __result)
-    {
-        if (__instance?.pawn == null || __result == null) return;
-        Pawn pawn = __instance.pawn;
-        Job job = __instance.job;
-        __result = WrapWithFailOn(__result, pawn, job);
-    }
-
-    static IEnumerable<Toil> WrapWithFailOn(IEnumerable<Toil> toils, Pawn pawn, Job job)
-    {
-        foreach (Toil toil in toils)
-        {
-            if (toil != null)
-            {
-                toil.FailOn(() =>
-                {
-                    Thing food = job?.GetTarget(TargetIndex.A).Thing;
-                    return food != null && !pawn.CanConsumeMilkProduct(food);
-                });
-            }
-            yield return toil;
-        }
     }
 }
 

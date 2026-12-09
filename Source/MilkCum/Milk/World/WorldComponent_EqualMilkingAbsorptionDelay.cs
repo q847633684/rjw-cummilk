@@ -102,8 +102,8 @@ public class WorldComponent_EqualMilkingAbsorptionDelay : WorldComponent
         if (pawn?.health?.hediffSet == null) return;
         if (EMDefOf.EM_AbsorptionDelay != null && pawn.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_AbsorptionDelay) is Hediff absorptionHediff)
             pawn.health.RemoveHediff(absorptionHediff);
-            // Δs = rawSeverity × E_tol(t_before)：已包含一次耐受削弱，进水时不再乘 E。3.3 动物差异化：乘种族药物倍率。
-            float deltaS = rawSeverity * EqualMilkingSettings.GetProlactinToleranceFactor(toleranceBefore) * EqualMilkingSettings.GetRaceDrugDeltaSMultiplier(pawn);
+        // Δs = rawSeverity × E_tol(t_before)：已包含一次耐受削弱，进水时不再乘 E。3.3 动物差异化：乘种族药物倍率。
+        float deltaS = rawSeverity * EqualMilkingSettings.GetProlactinToleranceFactor(toleranceBefore) * EqualMilkingSettings.GetRaceDrugDeltaSMultiplier(pawn);
         var hediff = pawn.health.GetOrAddHediff(HediffDefOf.Lactating, pawn.GetBreastOrChestPart()) as HediffWithComps;
         if (hediff?.comps == null) return;
         foreach (var c in hediff.comps)
@@ -135,7 +135,7 @@ public class WorldComponent_EqualMilkingAbsorptionDelay : WorldComponent
         }
     }
 
-    /// <summary>根据代谢率计算吸收延迟 tick。用 Lerp 映射 rate→倍率(0.5~1.5)，不做除法，避免 rate 极小或负值时爆炸。原版 MetabolicRate 可为 0.01、负数等。</summary>
+    /// <summary>根据代谢率计算吸收延迟 tick。用 Lerp 映射 rate→倍率(0.5~1.5)，不做除法，避免 rate 极小或负值时爆炸。</summary>
     public static int GetAbsorptionDelayTicks(Pawn pawn)
     {
         float rate = Mathf.Clamp(GetMetabolicRate(pawn), 0.25f, 2f);
@@ -166,13 +166,11 @@ public class WorldComponent_EqualMilkingAbsorptionDelay : WorldComponent
         return minRemaining <= 0 ? 0 : minRemaining;
     }
 
-    /// <summary>取 pawn 代谢率（原版 StatDef MetabolicRate，营养消耗倍率）。≤0、NaN、无 stat 时返回 1f。见 记忆库/逻辑.md。</summary>
+    /// <summary>取 pawn 代谢率代理（PawnUtility.BodyResourceGrowthSpeed，与池流速等处一致）。≤0、NaN 时返回 1f。见 记忆库/逻辑.md。</summary>
     private static float GetMetabolicRate(Pawn pawn)
     {
         if (pawn == null) return 1f;
-        StatDef stat = DefDatabase<StatDef>.GetNamedSilentFail("MetabolicRate");
-        if (stat == null) return 1f;
-        float v = pawn.GetStatValue(stat);
+        float v = PawnUtility.BodyResourceGrowthSpeed(pawn);
         if (float.IsNaN(v) || float.IsInfinity(v) || v <= 0f) return 1f;
         return v;
     }

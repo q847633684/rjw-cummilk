@@ -12,17 +12,15 @@ namespace MilkCum.Milk.HarmonyPatches;
 [HarmonyPatch]
 public static class MilkQualityMarketPatch
 {
+	/// <summary>1.7：仅 GetStatValue(Thing, StatDef, bool, int) 这一重载。</summary>
 	static MethodBase TargetMethod()
 	{
-		var four = AccessTools.Method(typeof(StatExtension), nameof(StatExtension.GetStatValue),
-			new[] { typeof(Thing), typeof(StatDef), typeof(bool), typeof(int) });
-		if (four != null) return four;
 		return AccessTools.Method(typeof(StatExtension), nameof(StatExtension.GetStatValue),
-			new[] { typeof(Thing), typeof(StatDef), typeof(bool) });
+			new[] { typeof(Thing), typeof(StatDef), typeof(bool), typeof(int) });
 	}
 
 	[HarmonyPostfix]
-	public static void Postfix(Thing thing, StatDef stat, ref float __result)
+	public static void Postfix(Thing thing, StatDef stat, bool applyPostProcess, int cacheStaleAfterTicks, ref float __result)
 	{
 		if (stat != StatDefOf.MarketValue)
 			return;

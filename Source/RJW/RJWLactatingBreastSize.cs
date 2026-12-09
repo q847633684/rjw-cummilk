@@ -27,12 +27,13 @@ public class RJWLactatingBreastSizeGameComponent : GameComponent
 	}
 }
 
-[HarmonyPatch(typeof(Game))]
+/// <summary>1.7：FinalizeInit 在 Verse.Game。</summary>
+[HarmonyPatch(typeof(Verse.Game))]
 public static class Game_FinalizeInit_Patch
 {
 	[HarmonyPostfix]
-	[HarmonyPatch("FinalizeInit")]
-	static void Postfix(Game __instance)
+	[HarmonyPatch(nameof(Verse.Game.FinalizeInit))]
+	static void Postfix(Verse.Game __instance)
 	{
 		if (__instance?.components == null) return;
 		if (__instance.components.Any(c => c is RJWLactatingBreastSizeGameComponent)) return;

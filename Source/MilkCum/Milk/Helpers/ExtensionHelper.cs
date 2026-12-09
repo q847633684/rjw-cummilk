@@ -22,10 +22,11 @@ public static class ExtensionHelper
     public static MilkSettings GetDefaultMilkSetting(this Pawn pawn)
     {
         if (pawn == null) { return null; }
+        if (pawn.RaceProps?.Humanlike == true)
+            return new MilkSettings();
         return GetPawnCategory(pawn) switch
         {
-            PawnCategory.Colonist or PawnCategory.Prisoner or PawnCategory.Slave
-                or PawnCategory.Animal or PawnCategory.Mechanoid or PawnCategory.Entity
+            PawnCategory.Animal or PawnCategory.Mechanoid or PawnCategory.Entity
                 => new MilkSettings(),
             _ => null,
         };

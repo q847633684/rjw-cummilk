@@ -256,8 +256,10 @@ public class Window_ProducerRestrictions : Window
 		Text.Font = GameFont.Small;
 		y += 34f;
 
-		if (ShowMilkColumns && producer.CompEquallyMilkable()?.MilkSettings is MilkSettings ms)
+		if (ShowMilkColumns)
 		{
+			comp.EnsureMilkSettings();
+			MilkSettings ms = comp.MilkSettings;
 			float half = (inRect.width - 12f) / 2f;
 			Rect handRect = new(inRect.x, y, half, SelfBarH);
 			Rect machRect = new(inRect.x + half + 12f, y, half, SelfBarH);

@@ -5,7 +5,8 @@
         <!-- 兼容旧属性名：未设置时指向游戏根 -->
         <RimWorldManaged Condition="'$(RimWorldManaged)'==''">$(RimWorldRoot)</RimWorldManaged>
         <HarmonyPath Condition="'$(HarmonyPath)'==''">C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll</HarmonyPath>
-        <!-- 游戏目标是 1.7。本机 RJW 没有 1.7 程序集，编译仍引用这份 DLL。 -->
+        <!-- 游戏目标是 1.7。优先引用 RJW 1.7；本机若尚无则退回 1.6 DLL（仅编译，不是再支持旧版游戏）。 -->
+        <RJWPath Condition="'$(RJWPath)'=='' and Exists('C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\rjw\1.7\Assemblies\RJW.dll')">C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\rjw\1.7\Assemblies\RJW.dll</RJWPath>
         <RJWPath Condition="'$(RJWPath)'==''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\rjw\1.6\Assemblies\RJW.dll</RJWPath>
         <PipeSystemPath Condition="'$(PipeSystemPath)'==''">C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2023507013\1.7\Assemblies\PipeSystem.dll</PipeSystemPath>
     </PropertyGroup>

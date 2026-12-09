@@ -9,13 +9,10 @@ namespace MilkCum.Milk.HarmonyPatches;
 [HarmonyPatch(typeof(HaulAIUtility))]
 public static class HaulAIUtility_Patch
 {
-    /// <summary>
-    /// Fix starting job 10 time error when trying to fill hopper with labeled human milk
-    /// This fixes a missing check in vanilla code
-    /// </summary>
+    /// <summary>补上原版漏掉的 IsValidStorageFor。1.7：HaulAIUtility 在 Verse.AI，签名含 Pawn 与 fitInStoreCell。</summary>
     [HarmonyPrefix]
     [HarmonyPatch(nameof(HaulAIUtility.HaulToCellStorageJob))]
-    public static bool HaulToCellStorageJob_Prefix(ref Job __result, Thing t, IntVec3 storeCell)
+    public static bool HaulToCellStorageJob_Prefix(ref Job __result, Pawn p, Thing t, IntVec3 storeCell, bool fitInStoreCell)
     {
         // Use safe try catch to avoid errors when other mods modify IsValidStorageFor
         try

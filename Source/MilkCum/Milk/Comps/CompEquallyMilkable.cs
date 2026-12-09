@@ -37,12 +37,20 @@ public class CompEquallyMilkable : CompMilkable
     {
         get
         {
-            if (milkSettings == null && parent is Pawn pawn)
-            {
-                milkSettings = pawn.GetDefaultMilkSetting();
-            }
+            if (milkSettings == null)
+                EnsureMilkSettings();
             return milkSettings;
         }
+    }
+
+    /// <summary>保证逐人权限对象存在（派系来宾等 GetDefaultMilkSetting 可能为 null 时仍用默认全开）。</summary>
+    public void EnsureMilkSettings()
+    {
+        if (milkSettings != null) return;
+        if (parent is Pawn pawn)
+            milkSettings = pawn.GetDefaultMilkSetting() ?? new MilkSettings();
+        else
+            milkSettings = new MilkSettings();
     }
     /// <summary>谁可吸奶（嘴）。首次女性预填子女+配偶；之后空=禁止他人吸。</summary>
     internal List<Pawn> allowedSucklers = new();

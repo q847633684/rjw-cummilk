@@ -17,7 +17,8 @@ namespace MilkCum.Milk.HarmonyPatches;
 
 /// <summary>
 /// 禁用原版 CompMilkable.Active，并将 Gathered 重定向到 CompEquallyMilkable。
-/// 不走 PatchAll 属性解析（1.7 上 Active 可能在基类，属性目标易成 null）；由 ApplyPatches 手动挂接。
+/// RimWorld 1.7：Active 在 CompMilkable 上 override；Gathered 只声明在 CompHasGatherableBodyResource。
+/// 不走 PatchAll（属性/继承槽易成 null）；由 ApplyPatches 手动挂接。
 /// </summary>
 public static class CompMilkable_Patch
 {
@@ -26,7 +27,7 @@ public static class CompMilkable_Patch
         if (harmony == null) return;
         try
         {
-            // Active 多在 CompHasGatherableBodyResource；优先子类再基类
+            // 1.7：CompMilkable override Active；先挂子类，再兜底基类虚属性
             var active = AccessTools.PropertyGetter(typeof(CompMilkable), "Active")
                 ?? AccessTools.PropertyGetter(typeof(CompHasGatherableBodyResource), "Active");
             if (active != null)
@@ -37,10 +38,8 @@ public static class CompMilkable_Patch
             else
                 Log.Warning("[MilkCum] CompMilkable.Active getter not found; skip Active patch.");
 
-            // 1.7：Gathered 声明在 CompHasGatherableBodyResource；对 CompMilkable 取到的是继承槽，Harmony 拒绝 patch
-            var gathered = AccessTools.Method(typeof(CompHasGatherableBodyResource), nameof(CompHasGatherableBodyResource.Gathered), new[] { typeof(Pawn) })
-                ?? AccessTools.Method(typeof(CompHasGatherableBodyResource), "Gathered")
-                ?? AccessTools.Method(typeof(CompMilkable), "Gathered");
+            // 1.7：Gathered 仅在 CompHasGatherableBodyResource；勿对 CompMilkable 取继承槽
+            var gathered = AccessTools.Method(typeof(CompHasGatherableBodyResource), nameof(CompHasGatherableBodyResource.Gathered), new[] { typeof(Pawn) });
             if (gathered != null)
             {
                 harmony.Patch(gathered,
@@ -105,15 +104,17 @@ public static class ThingWithComps_Patch
     }
 
 }
+/// <summary>1.7：Hediff_Pregnant 在 Verse（不再在 RimWorld）。</summary>
 [HarmonyPatch(typeof(Hediff_Pregnant))]
 public static class Hediff_Pregnant_Patch
 {
     /// <summary>
     /// 设计原则 2/7：仅 Prefix 挂接，不替换原版 DoBirthSpawn。分娩结束时为母亲添加 Lactating 并调用 ApplyBirthPoolValues；动物与人类（Biotech）统一处理。
+    /// 1.7 签名：DoBirthSpawn(Pawn mother, Pawn father)。
     /// </summary>
     [HarmonyPrefix]
     [HarmonyPatch(nameof(Hediff_Pregnant.DoBirthSpawn))]
-    public static void DoBirthSpawn_Prefix(Pawn mother)
+    public static void DoBirthSpawn_Prefix(Pawn mother, Pawn father)
     {
         if (mother.IsNormalAnimal())
         {
@@ -316,14 +317,17 @@ public static class ProlactinAddictionPatch
         float tBefore = Mathf.Max(0f, EqualMilkingSettings.GetProlactinTolerance(pawn) - EqualMilkingSettings.ProlactinToleranceGainPerDose);
         float rawSeverity = giveHediff.severity;
 
-        // 已处于泌乳期时再次注射：直接生效，不走吸收延迟（不移除、不排队）。TryMergeWith 已对 L 加了 rawSeverity，此处只补耐受后的增量 deltaS，故传 deltaS - rawSeverity 避免 L 重复累加。
-        if (hediff.Severity > rawSeverity)
+        // 已在产奶（L>ε）时再次注射：直接生效，不走吸收延迟。TryMergeWith 已对 L 加了 rawSeverity，此处只补耐受后的增量 deltaS，故传 deltaS - rawSeverity 避免 L 重复累加。
+        // 勿用 hediff.Severity > rawSeverity 判断：Lactating initialSeverity≈0.9999 时 GiveHediff 后 Severity 可能已高于本剂 rawSeverity，但 L 仍为 0。
+        HediffComp_EqualMilkingLactating lactComp = null;
+        if (hediff.comps != null)
+            foreach (var c in hediff.comps)
+                if (c is HediffComp_EqualMilkingLactating lc) { lactComp = lc; break; }
+        if (lactComp != null && lactComp.CurrentLactationAmount > PoolModelConstants.LactationEndEpsilon)
         {
             float deltaS = rawSeverity * EqualMilkingSettings.GetProlactinToleranceFactor(tBefore) * EqualMilkingSettings.GetRaceDrugDeltaSMultiplier(pawn);
             float deltaLOnly = deltaS - rawSeverity;
-            if (hediff.comps != null)
-                foreach (var c in hediff.comps)
-                    if (c is HediffComp_EqualMilkingLactating comp) { comp.AddFromDrug(deltaLOnly); break; }
+            lactComp.AddFromDrug(deltaLOnly);
             WorldComponent_EqualMilkingAbsorptionDelay.ApplyProlactinMoodEffects(pawn, rawSeverity);
             return;
         }
