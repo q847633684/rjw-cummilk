@@ -39,6 +39,8 @@ public static class MenuHelper
 		}
 		Map map = actor.MapHeld;
 		if (map == null) return null;
+		// 地图上该 Def 一件都没有时跳过 GenClosest（右键每个小人否则会白跑 9999 寻路）
+		if (map.listerThings.ThingsOfDef(drugDef).Count == 0) return null;
 		return GenClosest.ClosestThingReachable(
 			actor.PositionHeld,
 			map,
