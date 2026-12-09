@@ -27,6 +27,17 @@ public class CompShowProducer : ThingComp
         Scribe_Defs.Look(ref producerKind, "ProducerKind");
         Scribe_Values.Look(ref milkQuality, "EM.MilkQuality", -1f);
     }
+
+    /// <summary>分堆拿取时把产主与质量拷到拆出件，避免喂食/烹饪拆堆丢盖章。</summary>
+    public override void PostSplitOff(Thing piece)
+    {
+        base.PostSplitOff(piece);
+        var other = piece?.TryGetComp<CompShowProducer>();
+        if (other == null) return;
+        other.producer = producer;
+        other.producerKind = producerKind;
+        other.milkQuality = milkQuality;
+    }
     public override string TransformLabel(string label)
     {
         label = base.TransformLabel(label);

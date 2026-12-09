@@ -468,6 +468,9 @@
         <member name="F:MilkCum.Milk.Comps.CompShowProducer.milkQuality">
             <summary>挤出时奶质量 0~1；&lt;0 表示未启用/未记录。</summary>
         </member>
+        <member name="M:MilkCum.Milk.Comps.CompShowProducer.PostSplitOff(Verse.Thing)">
+            <summary>分堆拿取时把产主与质量拷到拆出件，避免喂食/烹饪拆堆丢盖章。</summary>
+        </member>
         <member name="M:MilkCum.Milk.Comps.CompShowProducer.CompInspectStringExtra">
             <summary>物品悬浮/检查面板：显示产主与允许使用名单（只读现有 Comp 数据），减少重复点进设置。</summary>
         </member>

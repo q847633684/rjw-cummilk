@@ -15,7 +15,10 @@ public class ThoughtWorker_TreatedAsMilkLivestock : ThoughtWorker
 		var comp = p.CompEquallyMilkable();
 		if (comp?.MilkSettings == null) return ThoughtState.Inactive;
 		if (comp.MilkSettings.allowSelfHand) return ThoughtState.Inactive;
-		if (!comp.MilkSettings.allowSelfMachine) return ThoughtState.Inactive;
+		// 自机挤关、但他人机挤名单非空时仍算有机挤路径（狱卒押上挤奶机）
+		bool hasMachinePath = comp.MilkSettings.allowSelfMachine
+			|| (comp.allowedMachineMilkers != null && comp.allowedMachineMilkers.Exists(x => x != null && !x.Destroyed));
+		if (!hasMachinePath) return ThoughtState.Inactive;
 		// 手挤名单非空则仍有人际挤奶路径
 		if (comp.allowedHandMilkers != null && comp.allowedHandMilkers.Exists(x => x != null && !x.Destroyed))
 			return ThoughtState.Inactive;
