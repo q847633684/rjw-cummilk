@@ -2,20 +2,25 @@ using Verse;
 
 namespace Cumpilation.Leaking
 {
-    /// <summary>数据已统一到 EqualMilkingSettings；此类仅作代理，供 Cumpilation 代码读取。</summary>
+    /// <summary>
+    /// 必须是字段。Fluids 的 CumpilationSettingsOverride 直接写这些字段。
+    /// EnableAutoDeflateToggle / EnableCumSealToggle 是原版 Cumpilation 字段名，本模组没有对应玩法，仅供对方赋值。
+    /// </summary>
     public class Settings : ModSettings
     {
-        public static bool EnableFilthGeneration { get => MilkCum.Core.EqualMilkingSettings.CumpilationLeak_EnableFilthGeneration; set => MilkCum.Core.EqualMilkingSettings.CumpilationLeak_EnableFilthGeneration = value; }
-        public static bool EnableAutoDeflateBucket { get => MilkCum.Core.EqualMilkingSettings.CumpilationLeak_EnableAutoDeflateBucket; set => MilkCum.Core.EqualMilkingSettings.CumpilationLeak_EnableAutoDeflateBucket = value; }
-        public static bool EnableAutoDeflateClean { get => MilkCum.Core.EqualMilkingSettings.CumpilationLeak_EnableAutoDeflateClean; set => MilkCum.Core.EqualMilkingSettings.CumpilationLeak_EnableAutoDeflateClean = value; }
-        public static bool EnableAutoDeflateDirty { get => MilkCum.Core.EqualMilkingSettings.CumpilationLeak_EnableAutoDeflateDirty; set => MilkCum.Core.EqualMilkingSettings.CumpilationLeak_EnableAutoDeflateDirty = value; }
-        public static bool EnablePrivacy { get => MilkCum.Core.EqualMilkingSettings.CumpilationLeak_EnablePrivacy; set => MilkCum.Core.EqualMilkingSettings.CumpilationLeak_EnablePrivacy = value; }
-        public static float AutoDeflateMinSeverity { get => MilkCum.Core.EqualMilkingSettings.CumpilationLeak_AutoDeflateMinSeverity; set => MilkCum.Core.EqualMilkingSettings.CumpilationLeak_AutoDeflateMinSeverity = value; }
-        public static float AutoDeflateMaxDistance { get => MilkCum.Core.EqualMilkingSettings.CumpilationLeak_AutoDeflateMaxDistance; set => MilkCum.Core.EqualMilkingSettings.CumpilationLeak_AutoDeflateMaxDistance = value; }
-        public static float LeakMult { get => MilkCum.Core.EqualMilkingSettings.CumpilationLeak_LeakMult; set => MilkCum.Core.EqualMilkingSettings.CumpilationLeak_LeakMult = value; }
-        public static float LeakRate { get => MilkCum.Core.EqualMilkingSettings.CumpilationLeak_LeakRate; set => MilkCum.Core.EqualMilkingSettings.CumpilationLeak_LeakRate = value; }
-        public static float DeflateMult { get => MilkCum.Core.EqualMilkingSettings.CumpilationLeak_DeflateMult; set => MilkCum.Core.EqualMilkingSettings.CumpilationLeak_DeflateMult = value; }
-        public static float DeflateRate { get => MilkCum.Core.EqualMilkingSettings.CumpilationLeak_DeflateRate; set => MilkCum.Core.EqualMilkingSettings.CumpilationLeak_DeflateRate = value; }
+        public static bool EnableFilthGeneration = true;
+        public static bool EnableAutoDeflateBucket = false;
+        public static bool EnableAutoDeflateClean = false;
+        public static bool EnableAutoDeflateDirty = false;
+        public static bool EnablePrivacy = true;
+        public static float AutoDeflateMinSeverity = 0.4f;
+        public static float AutoDeflateMaxDistance = 100f;
+        public static float LeakMult = 5.0f;
+        public static float LeakRate = 1.0f;
+        public static float DeflateMult = 5.0f;
+        public static float DeflateRate = 1.0f;
+        public static bool EnableAutoDeflateToggle = false;
+        public static bool EnableCumSealToggle = false;
 
         public override void ExposeData()
         {

@@ -10,48 +10,15 @@ using Verse.AI;
 
 namespace MilkCum.Milk.HarmonyPatches;
 
-/// <summary>分配进食任务时排除不允许食用的奶制品。目标方法在 1.6 可能在不同程序集，故不参与 PatchAll，由 ApplyOptionalPatches 在找到时再打补丁。</summary>
-public static class WorkGiver_Ingest_MilkProductFilter
-{
-    static MethodBase GetTargetMethod()
-    {
-        foreach (var typeName in new[] { "RimWorld.WorkGiver_Ingest", "Verse.AI.WorkGiver_Ingest" })
-        {
-            var t = AccessTools.TypeByName(typeName);
-            if (t == null) continue;
-            var m = AccessTools.Method(t, "JobOnThing");
-            if (m != null) return m;
-        }
-        return null;
-    }
-
-    public static void ApplyOptionalPatches(HarmonyLib.Harmony harmony)
-    {
-        var target = GetTargetMethod();
-        if (target == null) return;
-        var prefix = AccessTools.Method(typeof(WorkGiver_Ingest_MilkProductFilter), nameof(Prefix));
-        harmony.Patch(target, prefix: new HarmonyLib.HarmonyMethod(prefix));
-    }
-
-    static bool Prefix(Pawn pawn, Thing t, bool forced, ref Job __result)
-    {
-        if (pawn == null || t == null) return true;
-        if (pawn.CanConsumeMilkProduct(t)) return true;
-        __result = null;
-        return false;
-    }
-}
-
 /// <summary>
 /// 强制进食再校验：在 TryMakePreToilReservations 返回 false，勿在 Notify_Starting 里 EndCurrentJob（复审 N2）。
+/// 1.7 已无 WorkGiver_Ingest，食用限制只挂在 JobDriver_Ingest。
 /// </summary>
 public static class JobDriver_Ingest_MilkProductCheck
 {
     static MethodBase GetTargetMethod()
     {
-        var t = AccessTools.TypeByName("RimWorld.JobDriver_Ingest");
-        if (t == null) t = AccessTools.TypeByName("Verse.AI.JobDriver_Ingest");
-        if (t == null) return null;
+        var t = typeof(JobDriver_Ingest);
         return AccessTools.Method(t, "TryMakePreToilReservations")
             ?? AccessTools.Method(t, nameof(JobDriver.TryMakePreToilReservations));
     }
@@ -62,9 +29,7 @@ public static class JobDriver_Ingest_MilkProductCheck
         if (target == null)
         {
             // 回退：MakeNewToils 末尾加 FailOn（仍避免 StartJob 内 EndCurrentJob）
-            var t = AccessTools.TypeByName("RimWorld.JobDriver_Ingest")
-                ?? AccessTools.TypeByName("Verse.AI.JobDriver_Ingest");
-            var makeToils = t != null ? AccessTools.Method(t, "MakeNewToils") : null;
+            var makeToils = AccessTools.Method(typeof(JobDriver_Ingest), "MakeNewToils");
             if (makeToils == null)
             {
                 Log.Warning("[MilkCum] JobDriver_Ingest reservation/toils not found; milk product ingest re-check skipped.");

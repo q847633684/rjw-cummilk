@@ -8,7 +8,7 @@ namespace MilkCum.Milk.HarmonyPatches;
 /// <summary>
 /// 仅兜底本程序集 StatWorker 的 ShouldShowFor 异常，避免信息卡崩溃。
 /// 不再全局 Prefix「req.Pawn==null → false」——那会把武器/建筑/物品信息卡上的 Stat 整表抹掉（审查 3.1）。
-/// 见 ADR-004。
+/// 见 记忆库/要点.md。
 /// </summary>
 [HarmonyPatch(typeof(StatWorker))]
 [HarmonyPatch(nameof(StatWorker.ShouldShowFor))]

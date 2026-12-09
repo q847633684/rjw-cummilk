@@ -49,8 +49,6 @@ namespace Cumpilation.Cumflation
                 if (this.ticksLeft % 150 == 149)
                 {
                     ThingDef filth = LookupRandomFilthDef(pawn);
-                    //1.6 IntVec Fix
-                    //if (filth != null && this.job.targetA.Cell != null && this.pawn.Map != null)
                     if (filth != null && this.pawn.Map != null && this.job.targetA.Cell.InBounds(this.Map) )
                     {
                         FilthMaker.TryMakeFilth(this.job.targetA.Cell, pawn.Map, filth);

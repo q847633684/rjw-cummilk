@@ -21,21 +21,6 @@ namespace Cumpilation.Reactions
             return false;
         }
 
-        public static bool PawnHasFittingQuirk(Pawn pawn, IEnumerable<string> quirks)
-        {
-            //TODO
-            //1.6 Quirks now in sub-mod, and will need to be refactored.
-            /*
-            if (pawn == null || quirks == null) return false;
-
-            foreach (string quirk in quirks)
-                if (xxx.has_quirk(pawn, quirk))
-                    return true;
-
-            */
-            return false;
-        }
-
         public static Fluid_Record_Mapping LookupFluid(SexFluidDef fluid)
         {
             return DefDatabase<Fluid_Record_Mapping>.AllDefs.FirstOrFallback(f => f.fluid == fluid);

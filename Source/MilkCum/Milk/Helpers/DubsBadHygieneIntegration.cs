@@ -8,7 +8,7 @@ namespace MilkCum.Milk.Helpers;
 
 /// <summary>
 /// 可选联动：Dubs Bad Hygiene。乳腺炎/炎症的「卫生」可读 DBH Hygiene Need，否则用房间清洁度。
-/// 见 记忆库/domain/兼容矩阵。
+/// 见 记忆库/兼容.md。
 /// </summary>
 public static class DubsBadHygieneIntegration
 {

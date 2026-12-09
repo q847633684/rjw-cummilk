@@ -87,7 +87,7 @@ public static class ITab_Pawn_Feeding_Patch
         }
     }
 }
-/// <summary>DrawRow 在 1.6 为 6 参数，不再 patch；若保留 TargetMethod 返回 null 会导致 Harmony 报 unexpected result，故整类移除。本类补动物自动喂养 Autofeed。</summary>
+/// <summary>喂食页不再改 DrawRow。本类补动物自动喂养 Autofeed。</summary>
 [HarmonyPatch(typeof(Pawn_MindState))]
 public static class Pawn_MindState_Patch
 {
@@ -251,19 +251,11 @@ public static class ChildcareUtility_Patch
     /// <returns></returns>
     [HarmonyPrefix]
     [HarmonyPatch(nameof(ChildcareUtility.SuckleFromLactatingPawn))]
-#if v1_5
-    public static bool SuckleFromLactatingPawn_Prefix(ref bool __result, Pawn baby, Pawn feeder)
-    {
-        __result = ChildcareHelper.SuckleFromLactatingPawn(baby, feeder);
-        return false;
-    }
-#else
     public static bool SuckleFromLactatingPawn_Prefix(ref bool __result, Pawn baby, Pawn feeder, int delta)
     {
         __result = ChildcareHelper.SuckleFromLactatingPawn(baby, feeder, delta);
         return false;
     }
-#endif
     /// <summary>
     /// Avoid not lactating not player facing
     /// </summary>

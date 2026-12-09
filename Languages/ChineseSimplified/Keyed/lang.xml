@@ -14,20 +14,22 @@
     <EM.FilterCount>显示 {0} 条</EM.FilterCount>
     <EM.FilterEmpty>没有符合筛选的种族。</EM.FilterEmpty>
     <!-- 主 Tab / 子 Tab 标签 -->
-    <EM.SettingsSubtitle>预设、池参数、健康与按种族产奶表 — 搜索可过滤选项页</EM.SettingsSubtitle>
-    <EM.SectionPresets>预设</EM.SectionPresets>
-    <EM.Tab.General>常规</EM.Tab.General>
+    <EM.SettingsSubtitle>预设、乳池、健康与种族挤奶表 — 搜索可筛选选项</EM.SettingsSubtitle>
+    <EM.SectionPresets>玩法预设（三选一）</EM.SectionPresets>
+    <EM.PresetsHint>单选，不是勾选。选一项即套用对应整套开关；悬停可看说明。下方其它选项仍可再手改。</EM.PresetsHint>
+    <EM.PresetCustomHint>当前为自定义（已手改）。再点上方某一项可重新套用预设。</EM.PresetCustomHint>
+    <EM.Tab.General>基础设置</EM.Tab.General>
     <EM.Tab.Races>按种族</EM.Tab.Races>
     <EM.Tab.MilkAndFluids>产奶与体液</EM.Tab.MilkAndFluids>
     <EM.Tab.Breastfeed>哺乳</EM.Tab.Breastfeed>
-    <EM.Tab.HealthAndRisk>健康与风险</EM.Tab.HealthAndRisk>
+    <EM.Tab.HealthAndRisk>健康</EM.Tab.HealthAndRisk>
     <EM.Tab.EfficiencyAndInterface>效率与界面</EM.Tab.EfficiencyAndInterface>
-    <EM.Tab.IntegrationAndAdvanced>联动与扩展</EM.Tab.IntegrationAndAdvanced>
+    <EM.Tab.IntegrationAndAdvanced>联动</EM.Tab.IntegrationAndAdvanced>
     <EM.RjwNotActive>未启用 RJW（rim.job.world），联动选项不可用。</EM.RjwNotActive>
-    <EM.SubTab.Milk>产奶表</EM.SubTab.Milk>
-    <EM.SubTab.MilkTags>奶标签</EM.SubTab.MilkTags>
+    <EM.SubTab.Milk>挤奶表</EM.SubTab.Milk>
+    <EM.SubTab.MilkTags>乳汁标签</EM.SubTab.MilkTags>
     <EM.SubTab.RaceOverrides>种族覆盖</EM.SubTab.RaceOverrides>
-    <EM.SubTab.Fluids>精液/体液</EM.SubTab.Fluids>
+    <EM.SubTab.Fluids>体液</EM.SubTab.Fluids>
     <EM.SubTab.BreastfeedOverview>总览</EM.SubTab.BreastfeedOverview>
     <EM.SubTab.Mastitis>乳腺炎</EM.SubTab.Mastitis>
     <EM.SubTab.DBH>DBH</EM.SubTab.DBH>
@@ -38,8 +40,8 @@
     <EM.SectionDesc_LoadFromDef>点击后，将 EM_Defaults Def 中的关键默认值（乳腺炎、耐受、基准泌乳天数等）写入当前存档设置。不会覆盖种族白名单/黑名单。其他 mod 可 patch 该 Def 修改默认值。</EM.SectionDesc_LoadFromDef>
     <EM.SectionDesc_ToleranceOverflow>耐受是否影响泌乳效率、影响曲线的指数；满池溢出时生成的地面污物 Def；挤奶 AI 是否优先更满的目标。下方为池模型参考显示。</EM.SectionDesc_ToleranceOverflow>
     <EM.SectionDesc_IdentityAndMenu>控制右键点击某类单位时，是否在浮动菜单中显示「给催乳素」「哺乳/吸奶」等选项。按目标的身份（机械体/殖民者/奴隶/囚犯/动物/其它）分别勾选，可减少无关菜单项。</EM.SectionDesc_IdentityAndMenu>
-    <EM.SectionDesc_DefaultByRole>此处为该身份（殖民者/奴隶/囚犯/动物/机械/实体）的默认值。新加入或未单独设置过的单位会使用此默认；在 Milk 主界面表格中可对每个单位单独覆盖。</EM.SectionDesc_DefaultByRole>
-    <EM.SectionDesc_MilkingSelf>「挤奶（自身）」：允许该身份单位自己给自己挤奶（自动接挤奶自己的工作）。关闭则只能由别人挤或手动指派。主界面表格中可对单个单位单独开关。</EM.SectionDesc_MilkingSelf>
+    <EM.Milk_CanBeFed>被喂食</EM.Milk_CanBeFed>
+    <EM.Milk_CanBeFedTip>允许被自动喂食：作为婴儿/幼体时，保育员可否自动来哺乳此人。与「指定」列（谁可以用我的奶）不同——那是产奶者侧白名单。</EM.Milk_CanBeFedTip>
     <EM.SubTab.Efficiency>效率</EM.SubTab.Efficiency>
     <EM.SectionDesc_Efficiency>泌乳期严重度对应的效率与产奶量倍率、泌乳期意识/操纵/移动增益及其上限百分比、动物成年雌性是否常乳。仅影响本 mod 的泌乳与产奶计算。</EM.SectionDesc_Efficiency>
     <EM.LactationEfficiencyMovedHint>泌乳效率与意识/操纵/移动增益已移至「联动与扩展 → 乳房与池」，与容量、流速、剩余天数一起调节。此处仅保留动物常乳。</EM.LactationEfficiencyMovedHint>
@@ -50,7 +52,7 @@
     <EM.SubTab.RJW>RJW</EM.SubTab.RJW>
     <EM.SubTab.GenesAndAdvanced>基因与高级</EM.SubTab.GenesAndAdvanced>
     <EM.SubTab.BreastPool>乳房与池</EM.SubTab.BreastPool>
-    <EM.BreastfeedOverviewDesc>谁可以喂谁在下方按人形/动物/机械族设置。此处为单次哺乳时长与机械族营养→能量。</EM.BreastfeedOverviewDesc>
+    <EM.BreastfeedOverviewDesc>三层：①本页按种族开「谁可喂谁」；②产奶表「被喂食」管婴儿侧；③产奶表「指定」管自己手/机挤与他人吸/手/机/吃制品。工业挤奶看手/机名单，吸奶看吸奶名单。</EM.BreastfeedOverviewDesc>
     <EM.LactationExtraNutritionFactor>泌乳额外饥饿：{0}（0=关闭，150=1:1，300=双倍）</EM.LactationExtraNutritionFactor>
     <EM.BreastfeedCapacityFactor>吸奶容量系数</EM.BreastfeedCapacityFactor>
     <EM.MilkingWorkTotalBase>挤奶工作量基准</EM.MilkingWorkTotalBase>
@@ -61,16 +63,47 @@
     <EM.LactatingEfficiencyMultiplier>挤奶与吸奶产出倍率：{0}</EM.LactatingEfficiencyMultiplier>
     <EM.LactatingEfficiencyMultiplierDesc>控制「挤奶一次」和「吸奶/哺乳一次」能产出多少奶的倍率，默认 1.25。调高 = 同样池满度下挤奶或吸奶产出的奶更多；不影响池子灌满速度（灌满速度由上方「流速倍率」控制）。吃越多催乳素、Lactating 层数越高，本倍率叠得越明显。</EM.LactatingEfficiencyMultiplierDesc>
     <EM.FedByColumnTip>被喂食者：指定“允许哪些泌乳者喂我”。列表为空=任意泌乳者；非空=仅列表中的泌乳者。</EM.FedByColumnTip>
-    <EM.ProducerRestrictionsColumn>谁可使用我的奶 / 谁可吃奶制品或精液制品</EM.ProducerRestrictionsColumn>
-    <EM.ProducerRestrictionsColumnTip>女性（泌乳者）：谁可以使用我的奶、谁可以吃我的奶制品。男性：谁可以吃我的精液制品。与「谁可以喂我」不同——那列是在被喂食者上设置的。</EM.ProducerRestrictionsColumnTip>
+    <EM.ProducerRestrictionsColumn>自挤手/机 + 他人吸/手/机/吃制品</EM.ProducerRestrictionsColumn>
+    <EM.ProducerRestrictionsColumnTip>顶栏：自己手挤/机挤。表：吸奶、手挤、机挤、吃制品（奶与精液共用吃制品）。与「被喂食」列（被喂者侧）不同。</EM.ProducerRestrictionsColumnTip>
     <EM.ProducerRestrictionsTitle>{0} 的指定</EM.ProducerRestrictionsTitle>
-    <EM.WhoCanSuckleFromMe>谁可以使用我的奶</EM.WhoCanSuckleFromMe>
-    <EM.WhoCanSuckleFromMeDefault>下方名单默认已勾选子女与伴侣；可添加或移除。</EM.WhoCanSuckleFromMeDefault>
+    <EM.WhoCanSuckleFromMe>谁可以吸我的奶</EM.WhoCanSuckleFromMe>
+    <EM.WhoCanSuckleFromMeDefault>首次仅预填子女与伴侣到「吸奶」；清空后不回填。手挤/机挤/吃制品永不预填。吸奶候选随「设置·哺乳」。</EM.WhoCanSuckleFromMeDefault>
+    <EM.RestrictSelfHand>自己·手挤</EM.RestrictSelfHand>
+    <EM.RestrictSelfHandTip>允许自己徒手挤奶（不上挤奶台）。</EM.RestrictSelfHandTip>
+    <EM.RestrictSelfMachine>自己·机挤</EM.RestrictSelfMachine>
+    <EM.RestrictSelfMachineTip>允许上挤奶台自挤。若同时开手挤：只去约 28 格内的台，更远则改用手。仅开机挤：全图找可达台。</EM.RestrictSelfMachineTip>
+    <EM.RestrictUnifiedHintShort>吸/手/机/吃（吃默认空=仅自己）。悬停看全文。</EM.RestrictUnifiedHintShort>
+    <EM.RestrictUnifiedHintCumShort>勾选谁可吃精液制品（默认空=仅自己）。悬停看全文。</EM.RestrictUnifiedHintCumShort>
+    <EM.RestrictUnifiedHint>列：吸奶（嘴）、手挤、机挤、吃制品。吃制品默认不勾（空=仅自己）；奶与精液共用。顶栏两勾管自己手挤/机挤。</EM.RestrictUnifiedHint>
+    <EM.RestrictUnifiedHintCum>精液制品：勾选谁可食用。默认不勾=仅自己。与奶制品共用同一名单字段。</EM.RestrictUnifiedHintCum>
+    <EM.RestrictColRelation>关系</EM.RestrictColRelation>
+    <EM.RestrictColRelationTip>相对该产主的亲属关系。子女/配偶等首次默认勾进「吸奶」（不勾手/机/吃）。</EM.RestrictColRelationTip>
+    <EM.RestrictRelNone>无</EM.RestrictRelNone>
+    <EM.RestrictColSuckle>吸奶</EM.RestrictColSuckle>
+    <EM.RestrictColHand>手挤</EM.RestrictColHand>
+    <EM.RestrictColHandTip>谁可徒手给该产主挤奶。</EM.RestrictColHandTip>
+    <EM.RestrictColMachine>机挤</EM.RestrictColMachine>
+    <EM.RestrictColMachineTip>谁可用挤奶台挤该产主。若同时勾手挤：只去产主约 28 格内的台，更远则手挤。仅勾机挤：全图找可达台。</EM.RestrictColMachineTip>
+    <EM.RestrictColConsume>吃制品</EM.RestrictColConsume>
+    <EM.RestrictColConsumeCum>吃精液</EM.RestrictColConsumeCum>
+    <EM.RestrictFilterAll>全部</EM.RestrictFilterAll>
+    <EM.RestrictFilterHumanlike>人形</EM.RestrictFilterHumanlike>
+    <EM.RestrictFilterAnimal>动物</EM.RestrictFilterAnimal>
+    <EM.RestrictFilterMechanoid>机械</EM.RestrictFilterMechanoid>
+    <EM.RestrictFilterChecked>仅已勾选</EM.RestrictFilterChecked>
+    <EM.RestrictEmpty>无匹配单位。试试换芯片或清空搜索；或到设置·哺乳开启对应目标类型。</EM.RestrictEmpty>
+    <EM.RestrictColSummary>{0}/{1}/{2}/{3}</EM.RestrictColSummary>
+    <EM.RestrictColSummaryTip>吸{0}·手{1}·机{2}·食{3}（食空=仅自己）。点击打开指定。</EM.RestrictColSummaryTip>
+    <EM.RestrictColSummaryEatOnly>食{0}</EM.RestrictColSummaryEatOnly>
+    <EM.RestrictColSummaryEatOnlyTip>吃制品名单 {0} 人（空=仅自己）。点击打开指定。</EM.RestrictColSummaryEatOnlyTip>
+    <EM.FailNotOnSuckleList>{0} 的吸奶名单中没有你（产奶表·指定）。</EM.FailNotOnSuckleList>
+    <EM.FailNotOnMilkList>{0} 的手/机挤名单中没有你（产奶表·指定）。</EM.FailNotOnMilkList>
+    <EM.FailNoMilkingMachine>没有可达的挤奶台（该目标仅允许机挤）。</EM.FailNoMilkingMachine>
     <EM.WhoCanUseMyMilkProducts>谁可以吃我的奶制品</EM.WhoCanUseMyMilkProducts>
-    <EM.WhoCanUseMyMilkProductsDefault>默认：仅自己。添加小人则他们也允许食用我的奶或用我奶做的食物。</EM.WhoCanUseMyMilkProductsDefault>
+    <EM.WhoCanUseMyMilkProductsDefault>默认不勾任何人=仅自己可食用。勾选的人形可吃奶或用奶做的食物。不自动加入动物/机械。</EM.WhoCanUseMyMilkProductsDefault>
     <EM.WhoCanUseMyCumProducts>谁可以吃我的精液制品</EM.WhoCanUseMyCumProducts>
-    <EM.WhoCanUseMyCumProductsDefault>默认：仅自己。添加小人则他们也允许食用我的精液或精液制品。</EM.WhoCanUseMyCumProductsDefault>
-    <EM.ProducerRestrictionsHint>女性：谁可以使用我的奶、谁可以吃奶制品。男性：谁可以吃精液制品。在奶表格中点击对应行的「指定」列，按产奶者/产精者分别设置。</EM.ProducerRestrictionsHint>
+    <EM.WhoCanUseMyCumProductsDefault>默认不勾=仅自己。勾选的人形可食用精液或精液制品。与奶制品共用名单；不列动物/机械。</EM.WhoCanUseMyCumProductsDefault>
+    <EM.ProducerRestrictionsHint>指定窗：自己手/机挤；他人吸奶/手挤/机挤/吃制品。在产奶表「指定」列打开。</EM.ProducerRestrictionsHint>
     <EM.HealthTabRestrictionsButton>谁可用我的奶 / 奶制品 / 精液制品</EM.HealthTabRestrictionsButton>
     <EM.Specify>指定</EM.Specify>
     <EM.DrugRoleHint>进入泌乳期用 Prolactin / Lucilactin；已有泌乳时提高产奶量用 Galactogogues。</EM.DrugRoleHint>
@@ -140,21 +173,21 @@
     <EM.DevModeNoGame>未在游戏中。请载入存档后再查看选中小人的泌乳信息。</EM.DevModeNoGame>
     <EM.LoadDefaultsFromDef>从 Def 加载默认</EM.LoadDefaultsFromDef>
     <EM.LoadDefaultsFromDefDesc>将 EM_Defaults Def 中的关键默认值应用到当前设置（其他 mod 可 patch 该 Def 以修改默认值）。不会覆盖种族白名单/黑名单。</EM.LoadDefaultsFromDefDesc>
-    <EM.PresetSimple>预设：简单</EM.PresetSimple>
-    <EM.PresetSimpleDesc>推荐默认。保留双池泌乳、产主规则、膨胀/收集主干。关闭四层写实（压力、喷乳反射、炎症、激素饱和、组织适应、奶质量、耐受动态）以及 Oscillation / 细粒度食用心情。</EM.PresetSimpleDesc>
+    <EM.PresetSimple>简单</EM.PresetSimple>
+    <EM.PresetSimpleDesc>推荐默认。双池泌乳照常；关掉复杂写实（压力、喷乳、炎症等）和额外心情。适合先玩起来。</EM.PresetSimpleDesc>
     <EM.PresetSimpleApplied>已应用「简单」预设。</EM.PresetSimpleApplied>
-    <EM.PresetRealistic>预设：写实</EM.PresetRealistic>
-    <EM.PresetRealisticDesc>一键打开四层写实：压力、喷乳反射、炎症、激素饱和、组织适应、奶质量、耐受动态；并开启性爱→喷乳反射（只抬 R）。Oscillation 仍关闭（Cumpilation 可选卫星）。</EM.PresetRealisticDesc>
+    <EM.PresetRealistic>写实</EM.PresetRealistic>
+    <EM.PresetRealisticDesc>打开完整泌乳写实：压力、喷乳反射、炎症、激素、组织适应、奶质量、耐受等。适合想精细模拟时。</EM.PresetRealisticDesc>
     <EM.PresetRealisticApplied>已应用「写实」预设。</EM.PresetRealisticApplied>
-    <EM.PresetRanch>预设：牧场</EM.PresetRanch>
-    <EM.PresetRanchDesc>牧场/工业向：关闭四层；优先挤高满度；允许动物乳腺炎。适合挤奶台与牛奶管道。Oscillation 仍关。</EM.PresetRanchDesc>
+    <EM.PresetRanch>牧场</EM.PresetRanch>
+    <EM.PresetRanchDesc>工业挤奶向：系统保持简单，但优先挤满池目标，并允许动物乳腺炎。适合挤奶台/管道玩法。</EM.PresetRanchDesc>
     <EM.PresetRanchApplied>已应用「牧场」预设。</EM.PresetRanchApplied>
     <EM.AlertNearOverflowLabel>奶池濒临溢出</EM.AlertNearOverflowLabel>
     <EM.AlertNearOverflowDesc>下列小人奶池接近撑满、已胀满或乳腺炎风险偏高，请尽快挤奶、改善卫生或治疗。</EM.AlertNearOverflowDesc>
     <EM.AlertPipeDisconnectedLabel>挤奶台未接通管道</EM.AlertPipeDisconnectedLabel>
     <EM.AlertPipeDisconnectedDesc>殖民地有泌乳动物，但下列挤奶台未接到牛奶管网储存。接通后动物奶可进管道。</EM.AlertPipeDisconnectedDesc>
     <EM.ProlactinPoolDesc>提高泌乳驱动 L（经耐受 E_tol），随后双池随时间进水。本身不会给予永久泌乳。作为化学品仍会叠加耐受/成瘾。</EM.ProlactinPoolDesc>
-    <EM.TipProducerRules>允许吸奶：{0} 人 · 允许食用产物：{1} 人（食用 0=仅产主）</EM.TipProducerRules>
+    <EM.TipProducerRules>吸{0}·手{1}·机{2}·食{3}（食0=仅产主）</EM.TipProducerRules>
     <EM.MilkQualityValueFactor>市价 ×{0}</EM.MilkQualityValueFactor>
     <EM.MilkQualityLabelGood>优 {0}</EM.MilkQualityLabelGood>
     <EM.MilkQualityLabelPoor>劣 {0}</EM.MilkQualityLabelPoor>
@@ -292,9 +325,7 @@
     <EM.Milk_SealCumTip>是否塞住，防止精液自然泄漏。仅人形成人且有阴道时显示。</EM.Milk_SealCumTip>
     <EM.Milk_AllowDeflate>允许泄精</EM.Milk_AllowDeflate>
     <EM.Milk_AllowDeflateTip>是否允许该小人去做泄精 Job（泄到桶/清洁/随地）。关则不会自动泄精。</EM.Milk_AllowDeflateTip>
-    <EM.DefaultSetting_CanBeFed>允许被自动喂食</EM.DefaultSetting_CanBeFed>
-    <EM.DefaultSetting_CanBeFedTip>作为婴儿/幼体时，是否允许保育员自动来哺乳我。关则不会成为自动哺乳的对象。</EM.DefaultSetting_CanBeFedTip>
-    <EM.SectionDesc_OptionalBridges>可选模组桥</EM.SectionDesc_OptionalBridges>
+    <EM.SectionDesc_OptionalBridges>可选模组桥接</EM.SectionDesc_OptionalBridges>
     <EM.SectionDesc_OptionalBridgesDesc>软联动 Privacy Please、月经、Sexperience、Quirks、DBH 温泉。默认开；未装对应模组时自动空操作。</EM.SectionDesc_OptionalBridgesDesc>
     <EM.EnableMilkingPrivacyBridge>挤奶隐私（Privacy Please）</EM.EnableMilkingPrivacyBridge>
     <EM.EnableMilkingPrivacyBridgeDesc>挤奶过程中周期性对泌乳者做 Privacy Please 目击检查。</EM.EnableMilkingPrivacyBridgeDesc>

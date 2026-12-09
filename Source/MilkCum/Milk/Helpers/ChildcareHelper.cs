@@ -98,7 +98,7 @@ public static class ChildcareHelper
     }
     private static void AddBreastfeedActions(this Toil toil, Pawn pawn, Pawn baby, Action readyForNextToil)
     {
-        toil.AddSuckleTickAction(pawn, baby, readyForNextToil);
+        AddSuckleTickAction(toil, pawn, baby, readyForNextToil);
         toil.AddFinishAction(BreastfeedFinishAction(pawn, baby));
         toil.WithProgressBar(TargetIndex.A, GetBreastfeedProgress(pawn, baby), false, -0.5f, false);
         toil.handlingFacing = true;
@@ -106,6 +106,16 @@ public static class ChildcareHelper
         toil.WithEffect(EffecterDefOf.Breastfeeding, TargetIndex.A);
         toil.WithEffect(pawn.MilkDef().ingestible.ingestEffectEat, TargetIndex.A);
         toil.FailOnDestroyedOrNull(TargetIndex.A);
+    }
+
+    static void AddSuckleTickAction(Toil toil, Pawn pawn, Pawn baby, Action readyForNextToil)
+    {
+        toil.tickIntervalAction = delegate (int interval)
+        {
+            pawn.GainComfortFromCellIfPossible(interval);
+            if (!ChildcareUtility.SuckleFromLactatingPawn(baby, pawn, interval))
+                readyForNextToil.Invoke();
+        };
     }
     private static Action BreastfeedFinishAction(Pawn pawn, Pawn baby)
     {

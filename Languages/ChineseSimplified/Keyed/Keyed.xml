@@ -6,16 +6,12 @@
   <cumpilation_settings_menuname>膨胀与收集</cumpilation_settings_menuname>
   <cumpilation_cumsettings_menuname>泄漏与泄精</cumpilation_cumsettings_menuname>
 
-  <!-- 默认设置 -->
-  <EM.DefaultSetting_CanBeFed>允许被自动喂食</EM.DefaultSetting_CanBeFed>
-  <EM.DefaultSetting_CanBeFedTip>勾选后，该类别下的小人可被设为“允许被自动喂食”（谁可以喂我）。</EM.DefaultSetting_CanBeFedTip>
-
-  <!-- 奶表格列：谁可吸奶/吃奶/精液制品（点 ... 进入） -->
-  <EM.ProducerRestrictionsColumn>谁可吸奶/吃奶或精液制品</EM.ProducerRestrictionsColumn>
-  <EM.ProducerRestrictionsColumnTip>女性：谁可以吸我的奶、谁可以吃我的奶制品。男性：谁可以吃我的精液制品。点击「...」进入设置。</EM.ProducerRestrictionsColumnTip>
+  <!-- 与 lang.xml 重复键时以 lang.xml 为准；此处仅保留部分兼容摘要 -->
+  <EM.ProducerRestrictionsColumn>自挤手/机 + 他人吸/手/机/吃制品</EM.ProducerRestrictionsColumn>
+  <EM.ProducerRestrictionsColumnTip>顶栏自己手/机；表吸/手/机/吃。点「指定」打开。</EM.ProducerRestrictionsColumnTip>
   <EM.ProducerRestrictionsTitle>{0} 的指定</EM.ProducerRestrictionsTitle>
-  <EM.WhoCanSuckleFromMe>谁可以使用我的奶（吸奶/挤奶）</EM.WhoCanSuckleFromMe>
-  <EM.WhoCanSuckleFromMeDefault>下方名单默认已勾选子女与伴侣；可添加或移除。</EM.WhoCanSuckleFromMeDefault>
+  <EM.WhoCanSuckleFromMe>谁可以吸我的奶</EM.WhoCanSuckleFromMe>
+  <EM.WhoCanSuckleFromMeDefault>首次仅预填子女与伴侣到吸奶；手/机/吃永不预填。</EM.WhoCanSuckleFromMeDefault>
   <EM.WhoCanUseMyMilkProducts>谁可以吃我的奶制品</EM.WhoCanUseMyMilkProducts>
   <EM.WhoCanUseMyMilkProductsDefault>默认：仅自己。添加小人则他们也允许食用我的奶或用我奶做的食物。</EM.WhoCanUseMyMilkProductsDefault>
   <EM.WhoCanUseMyCumProducts>谁可以吃我的精液制品</EM.WhoCanUseMyCumProducts>

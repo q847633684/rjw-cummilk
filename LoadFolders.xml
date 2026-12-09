@@ -1,25 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <loadFolders>
-	<!-- 根目录：Defs/Languages/Textures/Mods/Integrations；程序集从 Versions/x.x 加载 -->
-	<v1.6>
-		<li>/</li>
-		<li>Versions/1.6</li>
-		<!-- Biotech 硬依赖，始终加载 -->
-		<li>Mods/Biotech</li>
-		<li IfModActive="Ludeon.RimWorld.Ideology">Mods/Ideology</li>
-		<li IfModActive="Ludeon.RimWorld.Royalty">Mods/Royalty</li>
-		<li IfModActive="Ludeon.RimWorld.Anomaly">Mods/Anomaly</li>
-		<li IfModActive="Dubwise.DubsBadHygiene,Dubwise.DubsBadHygiene.Lite">Mods/DBH</li>
-		<li IfModNotActive="winderig.processor">Mods/Not-Semen-Processor</li>
-		<!-- VME 桥在主 DLL（VmeBridge）；无独立程序集 -->
-		<li IfModActive="rim.job.world">Integrations/RJW</li>
-		<!-- PipeSystem DLL 按版本分目录（复审 N3）；XML 仍共用根 Integrations/PipeSystem -->
-		<!-- 1.6 从未合并 PipeSystem C#；只加载 XML，避免 net10 DLL（复审 N3） -->
-		<li IfModActive="oskarpotocki.vanillafactionsexpanded.core">Integrations/PipeSystem</li>
-		<li IfModActive="vanillaexpanded.achievements">Integrations/Achievements</li>
-		<li IfModActive="vanillaexpanded.outposts">Integrations/Outposts</li>
-		<li IfModActive="vanillaracesexpanded.phytokin,vanillaracesexpanded.fungoid,vanillaracesexpanded.pigskin,pupa.insectgirls">Integrations/VRE</li>
-	</v1.6>
+	<!-- 仅 RimWorld 1.7。根目录：Defs/Languages/Textures/Mods/Integrations；程序集在 Versions/1.7 -->
 	<v1.7>
 		<li>/</li>
 		<li>Versions/1.7</li>

@@ -4,7 +4,6 @@
   <author>MilkCum Compat</author>
   <packageId>akaster.equalmilking</packageId>
   <supportedVersions>
-    <li>1.6</li>
     <li>1.7</li>
   </supportedVersions>
   <modDependencies>

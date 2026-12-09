@@ -74,7 +74,7 @@ internal class EqualMilkingSettings : ModSettings
 	public static bool useDubsBadHygieneForMastitis = true;
 	// 乳腺炎可配置：是否启用、基准 MTB（天）、满池过久风险系数、卫生风险系数
 	// 耐受对泌乳效率的影响：关闭则 E_tol 恒为 1；指数控制曲线（1=线性）
-	// 建议 13：收拢为 MilkRiskSettings，便于序列化与 UI 分组；对外仍用静态属性，存档兼容旧 key
+	// 建议 13：收拢为 MilkRiskSettings，便于序列化与 UI 分组；对外仍用静态属性
 	private static MilkRiskSettings _risk = new MilkRiskSettings();
 	private static MilkRiskSettings Risk => _risk ??= new MilkRiskSettings();
 	public static bool allowMastitis { get => Risk.allowMastitis; set => Risk.allowMastitis = value; }
@@ -197,45 +197,42 @@ internal class EqualMilkingSettings : ModSettings
 	public static float milkQualityProtectionFactor = 0.5f;
 	// 3.3 满池事件：满池过久（约 1 天）时是否发信提醒
 	public static bool enableFullPoolLetter = true;
+
+	/// <summary>玩法预设：三选一（非复选）。None=未选/已手改。</summary>
+	public enum PlaystylePreset : byte { None = 0, Simple = 1, Realistic = 2, Ranch = 3 }
+	public static PlaystylePreset selectedPlaystylePreset = PlaystylePreset.Simple;
 	// 3.3 动物差异化：种族 defName 对应药物进水倍率（未列出的种族为 1）。与参数联动表一致。
 	public static List<string> raceDrugDeltaSMultiplierDefNames = new();
 	public static List<float> raceDrugDeltaSMultiplierValues = new();
-	// Cumpilation（统一到本设置，不再使用单独 Mod 入口）
-	public static bool Cumpilation_EnableCumflation = true;
-	public static float Cumpilation_GlobalCumflationModifier = 1.0f;
-	public static bool Cumpilation_EnableStuffing = true;
-	public static float Cumpilation_GlobalStuffingModifier = 1.0f;
-	public static bool Cumpilation_EnableBukkake = true;
-	public static float Cumpilation_GlobalBukkakeModifier = 1.0f;
-	public static bool Cumpilation_EnableFluidGatheringWhileCleaning = true;
-	public static float Cumpilation_MaxGatheringCheckDistance = 15.0f;
-	public static bool Cumpilation_EnableProgressingConsumptionThoughts = false;
-	public static bool Cumpilation_EnableOscillationMechanics = false;
-	public static bool Cumpilation_EnableOscillationMechanicsForAnimals = false;
-	public static bool Cumpilation_EnableDebugLogging = false;
-	public static bool CumpilationLeak_EnableFilthGeneration = true;
-	public static bool CumpilationLeak_EnableAutoDeflateBucket = false;
-	public static bool CumpilationLeak_EnableAutoDeflateClean = false;
-	public static bool CumpilationLeak_EnableAutoDeflateDirty = false;
-	public static bool CumpilationLeak_EnablePrivacy = true;
-	public static float CumpilationLeak_AutoDeflateMinSeverity = 0.4f;
-	public static float CumpilationLeak_AutoDeflateMaxDistance = 100f;
-	public static float CumpilationLeak_LeakMult = 5.0f;
-	public static float CumpilationLeak_LeakRate = 1.0f;
-	public static float CumpilationLeak_DeflateMult = 5.0f;
-	public static float CumpilationLeak_DeflateRate = 1.0f;
+	// Cumpilation：真实存储是 Cumpilation.Settings / Leaking.Settings 的字段（外部模组按字段写入）。
+	public static bool Cumpilation_EnableCumflation { get => Cumpilation.Settings.EnableCumflation; set => Cumpilation.Settings.EnableCumflation = value; }
+	public static float Cumpilation_GlobalCumflationModifier { get => Cumpilation.Settings.GlobalCumflationModifier; set => Cumpilation.Settings.GlobalCumflationModifier = value; }
+	public static bool Cumpilation_EnableStuffing { get => Cumpilation.Settings.EnableStuffing; set => Cumpilation.Settings.EnableStuffing = value; }
+	public static float Cumpilation_GlobalStuffingModifier { get => Cumpilation.Settings.GlobalStuffingModifier; set => Cumpilation.Settings.GlobalStuffingModifier = value; }
+	public static bool Cumpilation_EnableBukkake { get => Cumpilation.Settings.EnableBukkake; set => Cumpilation.Settings.EnableBukkake = value; }
+	public static float Cumpilation_GlobalBukkakeModifier { get => Cumpilation.Settings.GlobaleBukkakeModifier; set => Cumpilation.Settings.GlobaleBukkakeModifier = value; }
+	public static bool Cumpilation_EnableFluidGatheringWhileCleaning { get => Cumpilation.Settings.EnableFluidGatheringWhileCleaning; set => Cumpilation.Settings.EnableFluidGatheringWhileCleaning = value; }
+	public static float Cumpilation_MaxGatheringCheckDistance { get => Cumpilation.Settings.MaxGatheringCheckDistance; set => Cumpilation.Settings.MaxGatheringCheckDistance = value; }
+	public static bool Cumpilation_EnableProgressingConsumptionThoughts { get => Cumpilation.Settings.EnableProgressingConsumptionThoughts; set => Cumpilation.Settings.EnableProgressingConsumptionThoughts = value; }
+	public static bool Cumpilation_EnableOscillationMechanics { get => Cumpilation.Settings.EnableOscillationMechanics; set => Cumpilation.Settings.EnableOscillationMechanics = value; }
+	public static bool Cumpilation_EnableOscillationMechanicsForAnimals { get => Cumpilation.Settings.EnableOscillationMechanicsForAnimals; set => Cumpilation.Settings.EnableOscillationMechanicsForAnimals = value; }
+	public static bool Cumpilation_EnableDebugLogging { get => Cumpilation.Settings.EnableCumpilationDebugLogging; set => Cumpilation.Settings.EnableCumpilationDebugLogging = value; }
+	public static bool CumpilationLeak_EnableFilthGeneration { get => Cumpilation.Leaking.Settings.EnableFilthGeneration; set => Cumpilation.Leaking.Settings.EnableFilthGeneration = value; }
+	public static bool CumpilationLeak_EnableAutoDeflateBucket { get => Cumpilation.Leaking.Settings.EnableAutoDeflateBucket; set => Cumpilation.Leaking.Settings.EnableAutoDeflateBucket = value; }
+	public static bool CumpilationLeak_EnableAutoDeflateClean { get => Cumpilation.Leaking.Settings.EnableAutoDeflateClean; set => Cumpilation.Leaking.Settings.EnableAutoDeflateClean = value; }
+	public static bool CumpilationLeak_EnableAutoDeflateDirty { get => Cumpilation.Leaking.Settings.EnableAutoDeflateDirty; set => Cumpilation.Leaking.Settings.EnableAutoDeflateDirty = value; }
+	public static bool CumpilationLeak_EnablePrivacy { get => Cumpilation.Leaking.Settings.EnablePrivacy; set => Cumpilation.Leaking.Settings.EnablePrivacy = value; }
+	public static float CumpilationLeak_AutoDeflateMinSeverity { get => Cumpilation.Leaking.Settings.AutoDeflateMinSeverity; set => Cumpilation.Leaking.Settings.AutoDeflateMinSeverity = value; }
+	public static float CumpilationLeak_AutoDeflateMaxDistance { get => Cumpilation.Leaking.Settings.AutoDeflateMaxDistance; set => Cumpilation.Leaking.Settings.AutoDeflateMaxDistance = value; }
+	public static float CumpilationLeak_LeakMult { get => Cumpilation.Leaking.Settings.LeakMult; set => Cumpilation.Leaking.Settings.LeakMult = value; }
+	public static float CumpilationLeak_LeakRate { get => Cumpilation.Leaking.Settings.LeakRate; set => Cumpilation.Leaking.Settings.LeakRate = value; }
+	public static float CumpilationLeak_DeflateMult { get => Cumpilation.Leaking.Settings.DeflateMult; set => Cumpilation.Leaking.Settings.DeflateMult = value; }
+	public static float CumpilationLeak_DeflateRate { get => Cumpilation.Leaking.Settings.DeflateRate; set => Cumpilation.Leaking.Settings.DeflateRate = value; }
 	public static List<Gene_MilkTypeData> genes = new();
-	public static MilkSettings colonistSetting = new();
-	public static MilkSettings slaveSetting = new();
-	public static MilkSettings prisonerSetting = new();
-	public static MilkSettings animalSetting = new();
-	public static MilkSettings mechSetting = new();
-	public static MilkSettings entitySetting = new();
-	/// <summary>0=常规(默认) 1=按种族 2=哺乳 3=健康 4=联动。见 记忆库/design/设置UI-RJW风格导航。</summary>
+	/// <summary>0=常规(默认) 1=按种族 2=哺乳 3=健康 4=联动。见 记忆库/要点.md。</summary>
 	private int mainTabIndex = 0;
 	private int subTabIndex = 0;
 	private readonly QuickSearchWidget searchWidget = new();
-	private static readonly float unitSize = 32f;
 	public static IEnumerable<ThingDef> pawnDefs;
 	public static IEnumerable<ThingDef> productDefs;
 	public static Dictionary<ThingDef, RaceMilkType> defaultMilkProducts;
@@ -244,7 +241,6 @@ internal class EqualMilkingSettings : ModSettings
 	private static Widget_AdvancedSettings advancedSettings;
 	private static Widget_BreastfeedSettings breastfeedSettings;
 	private static Widget_GeneSetting geneSetting;
-	private static Widget_DefaultSetting defaultSettingWidget;
 	private static Widget_CumpilationSettings cumpilationSettings;
 	private static Widget_RaceOverrides raceOverridesWidget;
 
@@ -265,8 +261,6 @@ internal class EqualMilkingSettings : ModSettings
 		Scribe_Values.Look(ref showMiscOptions, "EM.ShowMiscOptions", true);
 		Scribe_Values.Look(ref nutritionToEnergyFactor, "EM.NutritionToEnergyFactor", 100f);
 		Scribe_Values.Look(ref lactationExtraNutritionBasis, "EM.LactationExtraNutritionFactor", 150);
-		if (Scribe.mode == LoadSaveMode.LoadingVars && lactationExtraNutritionBasis is >= 1 and < 150)
-			lactationExtraNutritionBasis = 150; // 旧存档 float 1f 被读成 1，视为 150
 		Scribe_Values.Look(ref reabsorbNutritionEnabled, "EM.ReabsorbNutritionEnabled", true);
 		Scribe_Values.Look(ref reabsorbNutritionEfficiency, "EM.ReabsorbNutritionEfficiency", 0.5f);
 		Scribe_Values.Look(ref lactatingGainEnabled, "EM.LactatingGainEnabled", true);
@@ -293,17 +287,9 @@ internal class EqualMilkingSettings : ModSettings
 		Scribe_Values.Look(ref useDubsBadHygieneForMastitis, "EM.UseDubsBadHygieneForMastitis", true);
 		Scribe_Deep.Look(ref _risk, "EM.MilkRiskSettings");
 		if (_risk == null) _risk = new MilkRiskSettings();
-		Scribe_Values.Look(ref _risk.allowMastitis, "EM.AllowMastitis", true);
-		Scribe_Values.Look(ref _risk.mastitisBaseMtbDays, "EM.MastitisBaseMtbDays", 1.5f);
-		Scribe_Values.Look(ref _risk.overFullnessRiskMultiplier, "EM.OverFullnessRiskMultiplier", 1.5f);
-		Scribe_Values.Look(ref _risk.hygieneRiskMultiplier, "EM.HygieneRiskMultiplier", 1f);
-		Scribe_Values.Look(ref _risk.allowToleranceAffectMilk, "EM.AllowToleranceAffectMilk", true);
-		Scribe_Values.Look(ref _risk.toleranceFlowImpactExponent, "EM.ToleranceFlowImpactExponent", 1f);
 		Scribe_Values.Look(ref enableToleranceDynamic, "EM.EnableToleranceDynamic", false);
 		Scribe_Values.Look(ref toleranceDynamicMu, "EM.ToleranceDynamicMu", 0.03f);
 		Scribe_Values.Look(ref toleranceDynamicNu, "EM.ToleranceDynamicNu", 0.08f);
-		Scribe_Values.Look(ref _risk.mastitisMtbDaysMultiplierHumanlike, "EM.MastitisMtbDaysMultiplierHumanlike", 1f);
-		Scribe_Values.Look(ref _risk.mastitisMtbDaysMultiplierAnimal, "EM.MastitisMtbDaysMultiplierAnimal", 1f);
 		Scribe_Values.Look(ref overflowFilthDefName, "EM.OverflowFilthDefName", "Filth_Vomit");
 		Scribe_Values.Look(ref baselineMilkDurationDays, "EM.BaselineMilkDurationDays", 5f);
 		Scribe_Values.Look(ref birthInducedMilkDurationDays, "EM.BirthInducedMilkDurationDays", 10f);
@@ -341,6 +327,7 @@ internal class EqualMilkingSettings : ModSettings
 		Scribe_Values.Look(ref milkQualityInflammationWeight, "EM.MilkQualityInflammationWeight", 0.5f);
 		Scribe_Values.Look(ref milkQualityProtectionFactor, "EM.MilkQualityProtectionFactor", 0.5f);
 		Scribe_Values.Look(ref enableFullPoolLetter, "EM.EnableFullPoolLetter", true);
+		Scribe_Values.Look(ref selectedPlaystylePreset, "EM.SelectedPlaystylePreset", PlaystylePreset.Simple);
 		Scribe_Collections.Look(ref raceDrugDeltaSMultiplierDefNames, "EM.RaceDrugDeltaSMultiplierDefNames", LookMode.Value);
 		Scribe_Collections.Look(ref raceDrugDeltaSMultiplierValues, "EM.RaceDrugDeltaSMultiplierValues", LookMode.Value);
 		if (Scribe.mode == LoadSaveMode.PostLoadInit)
@@ -348,41 +335,35 @@ internal class EqualMilkingSettings : ModSettings
 			raceDrugDeltaSMultiplierDefNames ??= new List<string>();
 			raceDrugDeltaSMultiplierValues ??= new List<float>();
 		}
-		Scribe_Values.Look(ref Cumpilation_EnableCumflation, "Cumpilation.EnableCumflation", true);
-		Scribe_Values.Look(ref Cumpilation_GlobalCumflationModifier, "Cumpilation.GlobalCumflationModifier", 1.0f);
-		Scribe_Values.Look(ref Cumpilation_EnableStuffing, "Cumpilation.EnableStuffing", true);
-		Scribe_Values.Look(ref Cumpilation_GlobalStuffingModifier, "Cumpilation.GlobalStuffingModifier", 1.0f);
-		Scribe_Values.Look(ref Cumpilation_EnableBukkake, "Cumpilation.EnableBukkake", true);
-		Scribe_Values.Look(ref Cumpilation_GlobalBukkakeModifier, "Cumpilation.GlobalBukkakeModifier", 1.0f);
-		Scribe_Values.Look(ref Cumpilation_EnableFluidGatheringWhileCleaning, "Cumpilation.EnableFluidGatheringWhileCleaning", true);
-		Scribe_Values.Look(ref Cumpilation_MaxGatheringCheckDistance, "Cumpilation.MaxGatheringCheckDistance", 15.0f);
-		Scribe_Values.Look(ref Cumpilation_EnableProgressingConsumptionThoughts, "Cumpilation.EnableProgressingConsumptionThoughts", false);
-		Scribe_Values.Look(ref Cumpilation_EnableOscillationMechanics, "Cumpilation.EnableOscillationMechanics", false);
-		Scribe_Values.Look(ref Cumpilation_EnableOscillationMechanicsForAnimals, "Cumpilation.EnableOscillationMechanicsForAnimals", false);
-		Scribe_Values.Look(ref Cumpilation_EnableDebugLogging, "Cumpilation.EnableDebugLogging", false);
-		Scribe_Values.Look(ref CumpilationLeak_EnableFilthGeneration, "CumpilationLeak.EnableFilthGeneration", true);
-		Scribe_Values.Look(ref CumpilationLeak_EnableAutoDeflateBucket, "CumpilationLeak.EnableAutoDeflateBucket", false);
-		Scribe_Values.Look(ref CumpilationLeak_EnableAutoDeflateClean, "CumpilationLeak.EnableAutoDeflateClean", false);
-		Scribe_Values.Look(ref CumpilationLeak_EnableAutoDeflateDirty, "CumpilationLeak.EnableAutoDeflateDirty", false);
-		Scribe_Values.Look(ref CumpilationLeak_EnablePrivacy, "CumpilationLeak.EnablePrivacy", true);
-		Scribe_Values.Look(ref CumpilationLeak_AutoDeflateMinSeverity, "CumpilationLeak.AutoDeflateMinSeverity", 0.4f);
-		Scribe_Values.Look(ref CumpilationLeak_AutoDeflateMaxDistance, "CumpilationLeak.AutoDeflateMaxDistance", 100f);
-		Scribe_Values.Look(ref CumpilationLeak_LeakMult, "CumpilationLeak.LeakMult", 5.0f);
-		Scribe_Values.Look(ref CumpilationLeak_LeakRate, "CumpilationLeak.LeakRate", 1.0f);
-		Scribe_Values.Look(ref CumpilationLeak_DeflateMult, "CumpilationLeak.DeflateMult", 5.0f);
-		Scribe_Values.Look(ref CumpilationLeak_DeflateRate, "CumpilationLeak.DeflateRate", 1.0f);
+		Scribe_Values.Look(ref Cumpilation.Settings.EnableCumflation, "Cumpilation.EnableCumflation", true);
+		Scribe_Values.Look(ref Cumpilation.Settings.GlobalCumflationModifier, "Cumpilation.GlobalCumflationModifier", 1.0f);
+		Scribe_Values.Look(ref Cumpilation.Settings.EnableStuffing, "Cumpilation.EnableStuffing", true);
+		Scribe_Values.Look(ref Cumpilation.Settings.GlobalStuffingModifier, "Cumpilation.GlobalStuffingModifier", 1.0f);
+		Scribe_Values.Look(ref Cumpilation.Settings.EnableBukkake, "Cumpilation.EnableBukkake", true);
+		Scribe_Values.Look(ref Cumpilation.Settings.GlobaleBukkakeModifier, "Cumpilation.GlobalBukkakeModifier", 1.0f);
+		Scribe_Values.Look(ref Cumpilation.Settings.EnableFluidGatheringWhileCleaning, "Cumpilation.EnableFluidGatheringWhileCleaning", true);
+		Scribe_Values.Look(ref Cumpilation.Settings.MaxGatheringCheckDistance, "Cumpilation.MaxGatheringCheckDistance", 15.0f);
+		Scribe_Values.Look(ref Cumpilation.Settings.EnableProgressingConsumptionThoughts, "Cumpilation.EnableProgressingConsumptionThoughts", false);
+		Scribe_Values.Look(ref Cumpilation.Settings.EnableOscillationMechanics, "Cumpilation.EnableOscillationMechanics", false);
+		Scribe_Values.Look(ref Cumpilation.Settings.EnableOscillationMechanicsForAnimals, "Cumpilation.EnableOscillationMechanicsForAnimals", false);
+		Scribe_Values.Look(ref Cumpilation.Settings.EnableCumpilationDebugLogging, "Cumpilation.EnableDebugLogging", false);
+		Scribe_Values.Look(ref Cumpilation.Leaking.Settings.EnableFilthGeneration, "CumpilationLeak.EnableFilthGeneration", true);
+		Scribe_Values.Look(ref Cumpilation.Leaking.Settings.EnableAutoDeflateBucket, "CumpilationLeak.EnableAutoDeflateBucket", false);
+		Scribe_Values.Look(ref Cumpilation.Leaking.Settings.EnableAutoDeflateClean, "CumpilationLeak.EnableAutoDeflateClean", false);
+		Scribe_Values.Look(ref Cumpilation.Leaking.Settings.EnableAutoDeflateDirty, "CumpilationLeak.EnableAutoDeflateDirty", false);
+		Scribe_Values.Look(ref Cumpilation.Leaking.Settings.EnablePrivacy, "CumpilationLeak.EnablePrivacy", true);
+		Scribe_Values.Look(ref Cumpilation.Leaking.Settings.AutoDeflateMinSeverity, "CumpilationLeak.AutoDeflateMinSeverity", 0.4f);
+		Scribe_Values.Look(ref Cumpilation.Leaking.Settings.AutoDeflateMaxDistance, "CumpilationLeak.AutoDeflateMaxDistance", 100f);
+		Scribe_Values.Look(ref Cumpilation.Leaking.Settings.LeakMult, "CumpilationLeak.LeakMult", 5.0f);
+		Scribe_Values.Look(ref Cumpilation.Leaking.Settings.LeakRate, "CumpilationLeak.LeakRate", 1.0f);
+		Scribe_Values.Look(ref Cumpilation.Leaking.Settings.DeflateMult, "CumpilationLeak.DeflateMult", 5.0f);
+		Scribe_Values.Look(ref Cumpilation.Leaking.Settings.DeflateRate, "CumpilationLeak.DeflateRate", 1.0f);
 		Scribe_Deep.Look(ref humanlikeBreastfeed, "EM.HumanlikeBreastfeed");
 		Scribe_Deep.Look(ref animalBreastfeed, "EM.AnimalBreastfeed");
 		Scribe_Deep.Look(ref mechanoidBreastfeed, "EM.MechanoidBreastfeed");
 		Scribe_Collections.Look(ref genes, "EM.Genes", LookMode.Deep);
 		Scribe_Collections.Look(ref namesToProducts, "EM.NamesToProducts", LookMode.Value, LookMode.Deep);
 		Scribe_Collections.Look(ref productsToTags, "EM.ProductsToTags", LookMode.Value, LookMode.Deep);
-		Scribe_Deep.Look(ref colonistSetting, "EM.ColonistSetting");
-		Scribe_Deep.Look(ref slaveSetting, "EM.SlaveSetting");
-		Scribe_Deep.Look(ref prisonerSetting, "EM.PrisonerSetting");
-		Scribe_Deep.Look(ref animalSetting, "EM.AnimalSetting");
-		Scribe_Deep.Look(ref mechSetting, "EM.MechSetting");
-		Scribe_Deep.Look(ref entitySetting, "EM.EntitySetting");
 		genes ??= new List<Gene_MilkTypeData>();
 		namesToProducts ??= new Dictionary<string, RaceMilkType>();
 		raceCanAlwaysLactate ??= new List<string>();
@@ -395,44 +376,21 @@ internal class EqualMilkingSettings : ModSettings
 			humanlikeBreastfeed ??= new HumanlikeBreastfeed();
 			animalBreastfeed ??= new AnimalBreastfeed();
 			mechanoidBreastfeed ??= new MechanoidBreastfeed();
-			colonistSetting ??= new MilkSettings();
-			slaveSetting ??= new MilkSettings();
-			prisonerSetting ??= new MilkSettings();
-			animalSetting ??= new MilkSettings();
-			mechSetting ??= new MilkSettings();
-			entitySetting ??= new MilkSettings();
 		}
 	}
 
-	/// <summary>确保 Scribe_Deep 反序列化的对象类型正确，避免旧存档或类型变更导致 InvalidCastException。</summary>
+	/// <summary>主菜单打开设置时存档节点可能尚未建立，补上空对象以免空引用。</summary>
 	private static void EnsureScribeDeepTypes()
 	{
-		if (_risk == null || _risk.GetType() != typeof(MilkRiskSettings))
-			_risk = new MilkRiskSettings();
-		if (humanlikeBreastfeed == null || humanlikeBreastfeed.GetType() != typeof(HumanlikeBreastfeed))
-			humanlikeBreastfeed = new HumanlikeBreastfeed();
-		if (animalBreastfeed == null || animalBreastfeed.GetType() != typeof(AnimalBreastfeed))
-			animalBreastfeed = new AnimalBreastfeed();
-		if (mechanoidBreastfeed == null || mechanoidBreastfeed.GetType() != typeof(MechanoidBreastfeed))
-			mechanoidBreastfeed = new MechanoidBreastfeed();
-		if (colonistSetting == null || colonistSetting.GetType() != typeof(MilkSettings))
-			colonistSetting = new MilkSettings();
-		if (slaveSetting == null || slaveSetting.GetType() != typeof(MilkSettings))
-			slaveSetting = new MilkSettings();
-		if (prisonerSetting == null || prisonerSetting.GetType() != typeof(MilkSettings))
-			prisonerSetting = new MilkSettings();
-		if (animalSetting == null || animalSetting.GetType() != typeof(MilkSettings))
-			animalSetting = new MilkSettings();
-		if (mechSetting == null || mechSetting.GetType() != typeof(MilkSettings))
-			mechSetting = new MilkSettings();
-		if (entitySetting == null || entitySetting.GetType() != typeof(MilkSettings))
-			entitySetting = new MilkSettings();
+		_risk ??= new MilkRiskSettings();
+		humanlikeBreastfeed ??= new HumanlikeBreastfeed();
+		animalBreastfeed ??= new AnimalBreastfeed();
+		mechanoidBreastfeed ??= new MechanoidBreastfeed();
 		genes ??= new List<Gene_MilkTypeData>();
 	}
 
 	public void DoWindowContents(Rect inRect)
 	{
-		// 防止旧存档/错误反序列化导致类型不一致引发 InvalidCastException
 		EnsureScribeDeepTypes();
 		if (Event.current.type == EventType.Layout)
 			return;
@@ -443,62 +401,51 @@ internal class EqualMilkingSettings : ModSettings
 		humanlikeBreastfeed ??= new HumanlikeBreastfeed();
 		animalBreastfeed ??= new AnimalBreastfeed();
 		mechanoidBreastfeed ??= new MechanoidBreastfeed();
-		colonistSetting ??= new MilkSettings();
-		slaveSetting ??= new MilkSettings();
-		prisonerSetting ??= new MilkSettings();
-		animalSetting ??= new MilkSettings();
-		mechSetting ??= new MilkSettings();
-		entitySetting ??= new MilkSettings();
 		advancedSettings ??= new Widget_AdvancedSettings();
-		defaultSettingWidget ??= new Widget_DefaultSetting(colonistSetting, slaveSetting, prisonerSetting, animalSetting, mechSetting, entitySetting);
 
-		// 顶栏：副标题 + 搜索（选项页可搜；表格式页仍显示搜索框但不筛表）
+		// 顶栏：副标题（Tiny）+ 搜索；表格页搜索不生效但占位，避免切 Tab 时顶栏跳动
 		float headerH = QuickSearchWidget.WidgetHeight;
 		Rect headerRect = new(inRect.x, inRect.y, inRect.width, headerH);
-		float searchW = Mathf.Min(250f, inRect.width * 0.4f);
+		float searchW = Mathf.Min(220f, inRect.width * 0.34f);
 		Rect searchRect = new(headerRect.xMax - searchW, headerRect.y, searchW, headerH);
-		Rect titleRect = new(headerRect.x, headerRect.y, headerRect.width - searchW - 10f, headerRect.height);
-		GUI.color = Color.gray;
-		Widgets.LabelFit(titleRect, "EM.SettingsSubtitle".Translate());
-		GUI.color = Color.white;
 		searchWidget.OnGUI(searchRect);
-		QuickSearchFilter filter = searchWidget.filter;
+		Rect titleRect = new(headerRect.x, headerRect.y, headerRect.width - searchW - 8f, headerRect.height);
+		GUI.color = new Color(0.65f, 0.65f, 0.65f);
+		Text.Font = GameFont.Tiny;
+		Widgets.LabelFit(titleRect, "EM.SettingsSubtitle".Translate());
+		Text.Font = GameFont.Small;
+		GUI.color = Color.white;
 
-		// 图标主 Tab（RJW 式）
-		Rect tabsRect = new(inRect.x, inRect.y + headerH + 2f, inRect.width, SettingsUi.TabHeight + 4f);
+		// 图标主 Tab（先切 Tab，再决定本帧是否应用搜索）
+		Rect tabsRect = new(inRect.x, inRect.y + headerH + 2f, inRect.width, SettingsUi.TabHeight + 2f);
 		int prevTab = mainTabIndex;
 		SettingsUi.DrawIconTabs(tabsRect, BuildMainTabSpecs(), ref mainTabIndex);
 		if (mainTabIndex != prevTab)
 			subTabIndex = 0;
+		// 仅 Listing 页应用搜索；表格/哺乳忽略
+		QuickSearchFilter filter = mainTabIndex is 0 or 3 or 4 ? searchWidget.filter : null;
 
-		float contentTop = tabsRect.yMax + 4f;
+		float contentTop = tabsRect.yMax + 3f;
 		List<string> chips = GetChipLabels();
 		if (chips.Count > 0)
 		{
+			if (subTabIndex >= chips.Count)
+				subTabIndex = 0;
 			float chipH = SettingsUi.ChipsHeight(chips, inRect.width);
 			Rect chipRect = new(inRect.x, contentTop, inRect.width, chipH);
 			SettingsUi.DrawChips(chipRect, chips, ref subTabIndex);
-			contentTop = chipRect.yMax + 4f;
+			contentTop = chipRect.yMax + 3f;
 		}
 
 		Rect body = new(inRect.x, contentTop, inRect.width, inRect.yMax - contentTop);
 		Widgets.DrawMenuSection(body);
-		Rect contentRect = body.ContractedBy(unitSize / 2f);
+		Rect contentRect = body.ContractedBy(SettingsUi.PanePad);
 
 		switch (mainTabIndex)
 		{
-			case 0: // 常规（默认门面）：上方 Listing，下方角色默认（避免 TabDrawer 嵌在滚动里）
-			{
-				float roleH = Mathf.Min(280f, contentRect.height * 0.42f);
-				Rect top = new(contentRect.x, contentRect.y, contentRect.width, contentRect.height - roleH - 8f);
-				Rect role = new(contentRect.x, contentRect.yMax - roleH, contentRect.width, roleH);
-				advancedSettings.DrawGeneralPage(top, filter);
-				GUI.color = Color.gray;
-				Widgets.Label(new Rect(role.x, role.y, role.width, 22f), "EM.SectionDesc_DefaultByRole".Translate());
-				GUI.color = Color.white;
-				defaultSettingWidget.Draw(new Rect(role.x, role.y + 24f, role.width, role.height - 24f));
+			case 0: // 常规：RJW 式双栏整页滚动（预设/池 | 身份菜单）；自我挤奶/被喂食改在产奶表
+				advancedSettings.DrawGeneralPage(contentRect, filter);
 				break;
-			}
 			case 1: // 按种族
 				switch (subTabIndex)
 				{
@@ -527,51 +474,36 @@ internal class EqualMilkingSettings : ModSettings
 				else
 					breastfeedSettings.DrawTab(contentRect, subTabIndex - 1);
 				break;
-			case 3: // 健康（扁页，无子 Tab）
+			case 3: // 健康：双栏整页滚动
 				advancedSettings.DrawHealthPage(contentRect, filter);
 				break;
-			case 4: // 联动：兼容选项与基因分栏，避免嵌套 ScrollView
-			{
-				float devHeight = Prefs.DevMode ? 180f : 0f;
-				float geneH = Mathf.Min(240f, (contentRect.height - devHeight) * 0.4f);
-				Rect modsTop = new(contentRect.x, contentRect.y, contentRect.width, contentRect.height - geneH - devHeight - 8f);
-				Rect geneRect = new(contentRect.x, modsTop.yMax + 4f, contentRect.width, geneH);
-				advancedSettings.DrawModsPage(modsTop, filter);
-				GUI.color = Color.gray;
-				Widgets.Label(new Rect(geneRect.x, geneRect.y, geneRect.width, 20f), "EM.SubTab.GenesAndAdvanced".Translate());
-				GUI.color = Color.white;
+			case 4: // 联动：双栏整页滚动（桥接/RJW | 基因/Dev）
+				genes ??= new List<Gene_MilkTypeData>();
 				geneSetting ??= new Widget_GeneSetting(genes);
-				geneSetting.Draw(new Rect(geneRect.x, geneRect.y + 22f, geneRect.width, geneRect.height - 22f));
-				if (Prefs.DevMode)
-				{
-					Rect devRect = new(contentRect.x, contentRect.yMax - devHeight + 4f, contentRect.width, devHeight - 8f);
-					advancedSettings.DrawDevModeSection(devRect);
-				}
+				advancedSettings.DrawModsPage(contentRect, filter, geneSetting);
 				break;
-			}
 		}
 	}
 
-	static Texture2D tabIconGeneral;
-	static Texture2D tabIconRaces;
-	static Texture2D tabIconBreastfeed;
-	static Texture2D tabIconHealth;
-	static Texture2D tabIconMods;
-
 	private static List<SettingsTabSpec> BuildMainTabSpecs()
 	{
-		tabIconGeneral ??= SettingsUi.Icon("UI/Icons/Options/OptionsGeneral");
-		tabIconRaces ??= SettingsUi.Icon("UI/Icons/Options/OptionsGameplay");
-		tabIconBreastfeed ??= SettingsUi.Icon("UI/Icons/Options/OptionsInterface");
-		tabIconHealth ??= SettingsUi.Icon("UI/Icons/Options/OptionsGameplay");
-		tabIconMods ??= SettingsUi.Icon("UI/Icons/Options/OptionsDev");
+		// OptionsInterface 在 1.7 可能缺失 → BadTex 红叉；多路径回退
+		SettingsTabIcons.General ??= SettingsUi.Icon("UI/Icons/Options/OptionsGeneral", "UI/Icons/Options/OptionsGameplay");
+		SettingsTabIcons.Races ??= SettingsUi.Icon("UI/Icons/Options/OptionsGameplay", "UI/Icons/Options/OptionsGeneral");
+		SettingsTabIcons.Breastfeed ??= SettingsUi.Icon(
+			"UI/Icons/Options/OptionsAccessibility",
+			"UI/Icons/Options/OptionsGraphics",
+			"UI/Icons/Options/OptionsAudio",
+			"UI/Icons/Medical/HealthTab");
+		SettingsTabIcons.Health ??= SettingsUi.Icon("UI/Icons/Medical/HealthTab", "UI/Icons/Options/OptionsGameplay");
+		SettingsTabIcons.Mods ??= SettingsUi.Icon("UI/Icons/Options/OptionsDev", "UI/Icons/Options/OptionsGeneral");
 		return new List<SettingsTabSpec>
 		{
-			new("EM.Tab.General".Translate(), tabIconGeneral),
-			new("EM.Tab.Races".Translate(), tabIconRaces),
-			new("EM.Tab.Breastfeed".Translate(), tabIconBreastfeed),
-			new("EM.Tab.HealthAndRisk".Translate(), tabIconHealth),
-			new("EM.Tab.IntegrationAndAdvanced".Translate(), tabIconMods)
+			new("EM.Tab.General".Translate(), SettingsTabIcons.General),
+			new("EM.Tab.Races".Translate(), SettingsTabIcons.Races),
+			new("EM.Tab.Breastfeed".Translate(), SettingsTabIcons.Breastfeed),
+			new("EM.Tab.HealthAndRisk".Translate(), SettingsTabIcons.Health),
+			new("EM.Tab.IntegrationAndAdvanced".Translate(), SettingsTabIcons.Mods)
 		};
 	}
 
@@ -629,11 +561,10 @@ internal class EqualMilkingSettings : ModSettings
 	}
 	internal void UpdateEqualMilkingSettings()
 	{
-		// 7.11: 旧存档兼容 — 补全缺失的 allowedSucklers/allowedConsumers 并清理无效引用
 		foreach (Pawn p in PawnsFinder.AllMaps)
 		{
 			if (p?.CompEquallyMilkable() is CompEquallyMilkable comp)
-				comp.EnsureSaveCompatAllowedLists();
+				comp.EnsureAllowedLists();
 		}
 		EventHelper.TriggerSettingsChanged();
 		pawnDefs ??= GetMilkablePawns();
@@ -753,6 +684,7 @@ internal class EqualMilkingSettings : ModSettings
 		Cumpilation_EnableStuffing = true;
 		Cumpilation_EnableBukkake = true;
 		Cumpilation_EnableFluidGatheringWhileCleaning = true;
+		selectedPlaystylePreset = PlaystylePreset.Simple;
 		Messages.Message("EM.PresetSimpleApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
 	}
 
@@ -771,6 +703,7 @@ internal class EqualMilkingSettings : ModSettings
 		Cumpilation_EnableStuffing = true;
 		Cumpilation_EnableBukkake = true;
 		Cumpilation_EnableFluidGatheringWhileCleaning = true;
+		selectedPlaystylePreset = PlaystylePreset.Realistic;
 		Messages.Message("EM.PresetRealisticApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
 	}
 
@@ -790,6 +723,7 @@ internal class EqualMilkingSettings : ModSettings
 		Cumpilation_EnableStuffing = true;
 		Cumpilation_EnableBukkake = true;
 		Cumpilation_EnableFluidGatheringWhileCleaning = true;
+		selectedPlaystylePreset = PlaystylePreset.Ranch;
 		Messages.Message("EM.PresetRanchApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
 	}
 
@@ -1033,7 +967,7 @@ internal class EqualMilkingSettings : ModSettings
 	#endregion
 }
 
-/// <summary>建议 13：乳腺炎/风险与耐受相关设置分组，便于序列化与 UI；ExposeData 仍写旧 key 以兼容存档。</summary>
+/// <summary>建议 13：乳腺炎/风险与耐受相关设置分组，便于序列化与 UI。</summary>
 public class MilkRiskSettings : IExposable
 {
 	public bool allowMastitis = true;
@@ -1057,4 +991,16 @@ public class MilkRiskSettings : IExposable
 		Scribe_Values.Look(ref mastitisMtbDaysMultiplierHumanlike, "EM.MastitisMtbDaysMultiplierHumanlike", 1f);
 		Scribe_Values.Look(ref mastitisMtbDaysMultiplierAnimal, "EM.MastitisMtbDaysMultiplierAnimal", 1f);
 	}
+}
+
+/// <summary>贴图字段放在带 StaticConstructorOnStartup 的类型上，避免 EqualMilkingSettings 被警告必须在主线程加载资源。</summary>
+[StaticConstructorOnStartup]
+internal static class SettingsTabIcons
+{
+	static SettingsTabIcons() { }
+	internal static Texture2D General;
+	internal static Texture2D Races;
+	internal static Texture2D Breastfeed;
+	internal static Texture2D Health;
+	internal static Texture2D Mods;
 }

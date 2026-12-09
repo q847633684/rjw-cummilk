@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<PawnColumnDef>
-		<defName>Milk_AllowSelf</defName>
-		<headerIcon>ui/icons/trainables/tameness</headerIcon>
-		<workerClass>MilkCum.UI.PawnColumnWorker_MilkAllowSelf</workerClass>
+		<defName>Milk_CanBeFed</defName>
+		<label>Can be fed</label>
+		<workerClass>MilkCum.UI.PawnColumnWorker_MilkCanBeFed</workerClass>
 		<sortable>true</sortable>
 		<paintable>true</paintable>
-		<width>80</width>
+		<width>72</width>
 	</PawnColumnDef>
 
 	<PawnColumnDef>
 		<defName>Milk_SealCum</defName>
-		<label>EM.Milk_SealCum</label>
+		<label>Seal</label>
 		<workerClass>MilkCum.UI.PawnColumnWorker_MilkSealCum</workerClass>
 		<sortable>true</sortable>
 		<paintable>true</paintable>
@@ -20,40 +20,43 @@
 
 	<PawnColumnDef>
 		<defName>Milk_AllowDeflate</defName>
-		<label>EM.Milk_AllowDeflate</label>
+		<label>Allow deflate</label>
 		<workerClass>MilkCum.UI.PawnColumnWorker_MilkAllowDeflate</workerClass>
 		<sortable>true</sortable>
 		<paintable>true</paintable>
-		<width>80</width>
+		<width>72</width>
 	</PawnColumnDef>
 
  	<PawnColumnDef>
 		<defName>Milk_MilkType</defName>
+		<label>Product</label>
 		<workerClass>MilkCum.UI.PawnColumnWorker_MilkType</workerClass>
 		<sortable>true</sortable>
 		<paintable>true</paintable>
-		<width>80</width>
+		<width>56</width>
 	</PawnColumnDef>
 	
  	<PawnColumnDef>
 		<defName>Milk_Lactating</defName>
+		<label>Lactating</label>
 		<workerClass>MilkCum.UI.PawnColumnWorker_Lactating</workerClass>
 		<sortable>true</sortable>
 		<paintable>true</paintable>
-		<width>80</width>
+		<width>56</width>
 	</PawnColumnDef>
 	
  	<PawnColumnDef>
 		<defName>Milk_Fullness</defName>
+		<label>Fullness</label>
 		<workerClass>MilkCum.UI.PawnColumnWorker_MilkFullness</workerClass>
 		<sortable>true</sortable>
 		<paintable>true</paintable>
-		<width>80</width>
+		<width>56</width>
 	</PawnColumnDef>
 
 	<PawnColumnDef>
 		<defName>Milk_RemainingDays</defName>
-		<label>EM.PoolRemainingDays</label>
+		<label>Days left</label>
 		<workerClass>MilkCum.UI.PawnColumnWorker_MilkRemainingDays</workerClass>
 		<sortable>true</sortable>
 		<paintable>true</paintable>
@@ -62,7 +65,7 @@
 
 	<PawnColumnDef>
 		<defName>Milk_EquivalentDose</defName>
-		<label>EM.EquivalentDoseColumn</label>
+		<label>Eq. dose</label>
 		<workerClass>MilkCum.UI.PawnColumnWorker_MilkEquivalentDose</workerClass>
 		<sortable>true</sortable>
 		<paintable>true</paintable>
@@ -71,11 +74,11 @@
 
 	<PawnColumnDef>
 		<defName>Milk_ProducerRestrictions</defName>
-		<label>EM.ProducerRestrictionsColumn</label>
+		<label>Specify</label>
 		<workerClass>MilkCum.UI.PawnColumnWorker_ProducerRestrictions</workerClass>
 		<sortable>false</sortable>
 		<paintable>false</paintable>
-		<width>140</width>
+		<width>100</width>
 	</PawnColumnDef>
 	
  	<PawnColumnDef>

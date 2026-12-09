@@ -27,7 +27,7 @@ public class PawnColumnWorker_MilkType : PawnColumnWorker_Icon
         base.ClickedIcon(pawn);
         ThingDef milkDef = pawn.MilkDef();
         if (milkDef == null) return;
-        // 不打开 Dialog_InfoCard(milkDef)：该窗口在部分环境下会因内部列表 index 越界抛错；本 mod 已不再向信息卡注入统计（见 记忆库/decisions/ADR-004-信息卡统计补丁移除），故用 MessageBox 展示描述即可
+        // 不打开 Dialog_InfoCard(milkDef)：该窗口在部分环境下会因内部列表 index 越界抛错。产奶类型用 MessageBox。见 记忆库/要点.md。
         string desc = milkDef.description ?? milkDef.LabelCap;
         Find.WindowStack.Add(new Dialog_MessageBox(desc, "OK", null, null, null, milkDef.LabelCap));
     }

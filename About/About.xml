@@ -4,7 +4,6 @@
   <packageId>TianTian.MilkCum</packageId>
   <name>精液和母乳</name>
 
-  <!-- 1.6：本环境仅有 1.7 游戏程序集，无法重编 net481 DLL（复审 N4）；暂只声明 1.7 -->
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -54,6 +53,6 @@
   - 设置顶部「简单 / 写实」预设：默认取向为简单；写实一键打开四层模型。
   - 其它模组硬依赖旧 id：用 CompatStubs 空壳；勿装带 DLL 的独立 Cumpilation。不能替代 Human Cattle。
   - 可选 Dubs Bad Hygiene：乳腺炎卫生可走 Hygiene 条（否则房间清洁度）；精液放气可对马桶/淋浴；隔间门挡泄精隐私视线。不接污水管网/温泉玩法。
-  - 支持 RimWorld 1.6 / 1.7；依赖 Harmony、Biotech、RJW。
+  - 仅支持 RimWorld 1.7；依赖 Harmony、Biotech、RJW。
   </description>
 </ModMetaData>

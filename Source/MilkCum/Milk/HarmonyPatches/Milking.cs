@@ -255,19 +255,15 @@ public static class HediffSet_Remove_Patch
         if (hediff?.def != HediffDefOf.Lactating) return;
         Pawn pawn = hediff.pawn;
         if (pawn == null) return;
-        // 迁移器会先 Remove 再 Add；期间勿 ClearPools（复审 N1）
-        if (!LactatingHediffMigrator.SuppressPoolClearOnLactatingRemove)
-        {
-            var comp = pawn.CompEquallyMilkable();
-            if (comp != null)
-                comp.ClearPools();
-        }
+        var comp = pawn.CompEquallyMilkable();
+        if (comp != null)
+            comp.ClearPools();
         ExtensionHelper.ClearLactatingStateCache(pawn);
     }
 }
 
 // AnimalProductionUtility_Patch 已移除：原用于隐藏原版产奶统计行（Transpiler 替换 GetCompProperties 为返回 null），
-// 但该替换在信息卡构建 AnimalProductionStats 时易导致 NRE/越界，故改为不 patch。产奶类型/价值见主表格列。见 ADR-004。
+// 但该替换在信息卡构建 AnimalProductionStats 时易导致 NRE/越界，故改为不 patch。产奶类型/价值见主表格列。见 记忆库/要点.md。
 // RaceProperties.SpecialDisplayStats 补丁已移除：与信息卡统计构建流程冲突，导致物品/小人信息卡均无法打开。产奶类型与价值改由主表格列等展示。
 /// <summary>设计原则 1：耐受/成瘾交给原版。本补丁仅挂接服用催乳剂后的「水池模型」逻辑（移除刚加的 Lactating、入队延迟、AddFromDrug）；成瘾判定与概率、耐受增减由原版 ChemicalDef + CompProperties_Drug + outcomeDoers/SeverityPerDay 驱动，此处不手写。</summary>
 public static class ProlactinAddictionPatch
@@ -279,7 +275,7 @@ public static class ProlactinAddictionPatch
             var postfix = typeof(ProlactinAddictionPatch).GetMethod(nameof(DoIngestionOutcome_Postfix), BindingFlags.Public | BindingFlags.Static);
             if (postfix == null) return;
 
-            // 1.6: Harmony 要求对“声明的方法”打补丁，不能对子类 override 打补丁；故只 patch 基类 IngestionOutcomeDoer.DoIngestionOutcome。
+            // Harmony 只能补到声明该方法的类型，不能补子类 override；故只 patch 基类 IngestionOutcomeDoer.DoIngestionOutcome。
             var method = AccessTools.Method(typeof(IngestionOutcomeDoer), nameof(IngestionOutcomeDoer.DoIngestionOutcome),
                 new[] { typeof(Pawn), typeof(Thing), typeof(int) });
             if (method == null)

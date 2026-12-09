@@ -44,11 +44,16 @@ public class CompEquallyMilkable : CompMilkable
             return milkSettings;
         }
     }
-    internal List<Pawn> assignedFeeders = new();
-    /// <summary>谁可以使用我的奶。名单为空时会预填子女+伴侣；仅名单内的人可吸奶/挤奶。</summary>
+    /// <summary>谁可吸奶（嘴）。首次女性预填子女+配偶；之后空=禁止他人吸。</summary>
     internal List<Pawn> allowedSucklers = new();
-    /// <summary>谁可以使用我产出的奶/精液制品（不含自己，自己始终允许）。空列表 = 仅自己；非空 = 自己+列表中人。囚犯/奴隶产主时亦不默认允许殖民者（7.4）。</summary>
+    /// <summary>谁可徒手挤奶。</summary>
+    internal List<Pawn> allowedHandMilkers = new();
+    /// <summary>谁可用挤奶台挤奶。</summary>
+    internal List<Pawn> allowedMachineMilkers = new();
+    /// <summary>谁可吃奶/精液制品。空=仅自己。见 7.4。</summary>
     internal List<Pawn> allowedConsumers = new();
+    /// <summary>是否已做过吸奶名单默认预填；为 true 后空名单不再回填。</summary>
+    private bool sucklersDefaultsApplied;
     private int updateTick = 0;
     private bool cachedActive = false;
     /// <summary>满池溢出：累计溢出量，达到阈值时生成地面污物（不扣水位）。</summary>
@@ -172,9 +177,11 @@ public class CompEquallyMilkable : CompMilkable
             SyncLeftRightFromBreastFullness();
         }
         Scribe_Deep.Look(ref milkSettings, "MilkSettings");
-        Scribe_Collections.Look(ref assignedFeeders, "CanBeFedBy", LookMode.Reference);
         Scribe_Collections.Look(ref allowedSucklers, "AllowedSucklers", LookMode.Reference);
+        Scribe_Collections.Look(ref allowedHandMilkers, "AllowedHandMilkers", LookMode.Reference);
+        Scribe_Collections.Look(ref allowedMachineMilkers, "AllowedMachineMilkers", LookMode.Reference);
         Scribe_Collections.Look(ref allowedConsumers, "AllowedConsumers", LookMode.Reference);
+        Scribe_Values.Look(ref sucklersDefaultsApplied, "SucklersDefaultsApplied", false);
         if (Scribe.mode == LoadSaveMode.PostLoadInit && lastGatheredTick < 0)
             lastGatheredTick = Find.TickManager.TicksGame;
         SyncBaseFullness();
@@ -226,68 +233,33 @@ public class CompEquallyMilkable : CompMilkable
         SyncBaseFullness();
     }
 
-    /// <summary>迁移用：池快照（审查复审 N1）。</summary>
-    public struct PoolSnapshot
-    {
-        public float Left;
-        public float Right;
-        public Dictionary<string, float> PerBreast;
-    }
-
-    public PoolSnapshot CapturePoolSnapshot()
-    {
-        Dictionary<string, float> copy = null;
-        if (breastFullness != null && breastFullness.Count > 0)
-            copy = new Dictionary<string, float>(breastFullness);
-        return new PoolSnapshot { Left = leftFullness, Right = rightFullness, PerBreast = copy };
-    }
-
-    public void RestorePoolSnapshot(PoolSnapshot snap)
-    {
-        breastFullness ??= new Dictionary<string, float>();
-        breastFullness.Clear();
-        if (snap.PerBreast != null && snap.PerBreast.Count > 0)
-        {
-            foreach (var kv in snap.PerBreast)
-                breastFullness[kv.Key] = Mathf.Max(0f, kv.Value);
-            SyncLeftRightFromBreastFullness();
-        }
-        else
-        {
-            leftFullness = Mathf.Max(0f, snap.Left);
-            rightFullness = Mathf.Max(0f, snap.Right);
-        }
-        SyncBaseFullness();
-    }
-
-    /// <summary>池已被清零时按总水量均分左右（迁移回退）。</summary>
-    public void ReplaceFullnessFromZero(float total)
-    {
-        float t = Mathf.Max(0f, total);
-        leftFullness = t * 0.5f;
-        rightFullness = t - leftFullness;
-        breastFullness ??= new Dictionary<string, float>();
-        breastFullness.Clear();
-        SyncBaseFullness();
-    }
-    /// <summary>确保列表非 null、移除无效引用；名单为空时预填子女+伴侣（默认勾选）。</summary>
-    public void EnsureSaveCompatAllowedLists()
+    /// <summary>确保名单非 null、去掉已销毁引用；吸奶名单只预填一次（子女+伴侣）。</summary>
+    public void EnsureAllowedLists()
     {
         allowedSucklers ??= new List<Pawn>();
+        allowedHandMilkers ??= new List<Pawn>();
+        allowedMachineMilkers ??= new List<Pawn>();
         allowedConsumers ??= new List<Pawn>();
-        assignedFeeders ??= new List<Pawn>();
         allowedSucklers.RemoveAll(p => p == null || p.Destroyed);
+        allowedHandMilkers.RemoveAll(p => p == null || p.Destroyed);
+        allowedMachineMilkers.RemoveAll(p => p == null || p.Destroyed);
         allowedConsumers.RemoveAll(p => p == null || p.Destroyed);
-        assignedFeeders.RemoveAll(p => p == null || p.Destroyed);
-        if (allowedSucklers.Count == 0 && parent is Pawn p)
+
+        if (!sucklersDefaultsApplied && allowedSucklers.Count > 0)
+            sucklersDefaultsApplied = true;
+        if (!sucklersDefaultsApplied && allowedSucklers.Count == 0 && parent is Pawn p)
         {
-            var defaults = ExtensionHelper.GetDefaultSucklers(p);
-            foreach (Pawn pawn in defaults)
-                if (pawn != null && !pawn.Destroyed && !allowedSucklers.Contains(pawn))
-                    allowedSucklers.Add(pawn);
+            if (p.gender == Gender.Female)
+            {
+                var defaults = ExtensionHelper.GetDefaultSucklers(p);
+                foreach (Pawn pawn in defaults)
+                    if (pawn != null && !pawn.Destroyed && !allowedSucklers.Contains(pawn))
+                        allowedSucklers.Add(pawn);
+            }
+            sucklersDefaultsApplied = true;
         }
     }
-    /// <summary>仅做纯判断，不修改健康系统。无乳房（无乳池）时不执行泌乳逻辑，见 记忆库/design/泌乳前提-仅在有乳房时。Hediff 的增删在 CompTick 的 EnsureLactatingHediffFromConditions 中执行。</summary>
+    /// <summary>仅做纯判断，不修改健康系统。无乳房（无乳池）时不执行泌乳逻辑，见 记忆库/要点.md。Hediff 的增删在 CompTick 的 EnsureLactatingHediffFromConditions 中执行。</summary>
     protected override bool Active
     {
         get
@@ -307,7 +279,7 @@ public class CompEquallyMilkable : CompMilkable
 
     /// <summary>
     /// 可挤判定（new：基类属性非 virtual）。小乳近满即可；大乳满到约 1 池单位可挤；
-    /// 大乳残量 ≥ MinGatherablePool 也可挤完。经基类引用时依赖 SyncBaseFullness 编码。见记忆库/domain/快速参考。
+    /// 大乳残量 ≥ MinGatherablePool 也可挤完。经基类引用时依赖 SyncBaseFullness 编码。见 记忆库/要点.md。
     /// </summary>
     public new bool ActiveAndFull => Active && IsMilkReadyToGather();
 
@@ -363,12 +335,14 @@ public class CompEquallyMilkable : CompMilkable
         // 基因/物种/设置驱动的 Lactating 维护、药物泌乳增益、胀满 hediff 变化很慢，120 tick（2 秒）足够
         if (parent.IsHashIntervalTick(120))
         {
+            if (!sucklersDefaultsApplied)
+                EnsureAllowedLists();
             EnsureLactatingHediffFromConditions();
             ApplyDrugInducedLactationEffects();
             UpdateHealthHediffs();
         }
         if (!Active) { return; }
-        // LOD：非当前地图每 300 tick 跑一次池，步进按实际间隔缩放，避免欠产。见 记忆库/design/泌乳刷新策略与性能
+        // LOD：非当前地图每 300 tick 跑一次池，步进按实际间隔缩放，避免欠产。见 记忆库/要点.md
         bool onCurrentMap = Pawn?.MapHeld == null || Pawn.MapHeld == Find.CurrentMap;
         if (onCurrentMap)
             UpdateMilkPools(60);
@@ -424,7 +398,7 @@ public class CompEquallyMilkable : CompMilkable
         }
     }
 
-    /// <summary>水池模型：按对进水；每对仅当两侧都达基础容量后才允许撑大（见 Docs/泌乳系统逻辑图）。撑大后仍按压力曲线进水，超出撑大部分算溢出（持续微量溢出）；回缩仍执行（超出基础容量部分每 60 tick 乘 ShrinkPerStep 向基础容量收敛），回缩吸收由 GetReabsorbedNutritionPerDay 折算饱食度，与溢出不冲突。</summary>
+    /// <summary>水池模型：按对进水；每对仅当两侧都达基础容量后才允许撑大（见 记忆库/逻辑.md）。撑大后仍按压力曲线进水，超出撑大部分算溢出（持续微量溢出）；回缩仍执行（超出基础容量部分每 60 tick 乘 ShrinkPerStep 向基础容量收敛），回缩吸收由 GetReabsorbedNutritionPerDay 折算饱食度，与溢出不冲突。</summary>
     /// <param name="deltaTicks">本步对应游戏 tick 数（当前地图 60；LOD 非当前地图 300）。进水/衰减/回缩/炎症均按此缩放。</param>
     private void UpdateMilkPools(int deltaTicks = 60)
     {
@@ -453,7 +427,7 @@ public class CompEquallyMilkable : CompMilkable
             lactatingComp.DecayLetdownReflex(deltaTicks / 60f);
         if (EqualMilkingSettings.enableToleranceDynamic)
             lactatingComp.UpdateToleranceDynamic(currentLactation, deltaTicks / 60000f);
-        // 按对分组、每对 TickGrowth：见 记忆库/design/双池与PairIndex；进水周期：见 ADR-001（LOD 时合并步进）
+        // 按对分组、每对 TickGrowth。见 记忆库/逻辑.md。LOD 时合并步进。
         var byPair = entries.GroupBy(e => e.PairIndex).OrderBy(g => g.Key).ToList();
         foreach (var group in byPair)
         {
@@ -535,7 +509,7 @@ public class CompEquallyMilkable : CompMilkable
         TrySendFullPoolLetter();
     }
 
-    /// <summary>3.3 满池事件：满池超过约 1 天且开启设置时，每 2 天最多发一封「需要挤奶」提醒信。见 Docs/泌乳系统逻辑图。</summary>
+    /// <summary>3.3 满池事件：满池超过约 1 天且开启设置时，每 2 天最多发一封「需要挤奶」提醒信。见 记忆库/逻辑.md。</summary>
     private void TrySendFullPoolLetter()
     {
         if (!EqualMilkingSettings.enableFullPoolLetter || Pawn == null || !Pawn.Spawned || !Pawn.IsColonyPawn()
@@ -617,7 +591,7 @@ public class CompEquallyMilkable : CompMilkable
     }
 
     /// <summary>
-    /// 吸奶/挤奶时从池中扣量：按「哪对最满」优先（总满度高的对先扣），同对内先扣较满的一侧，相同时先左（与性别无关）。见 Docs/泌乳系统逻辑图；记忆库/design/双池与PairIndex、记忆库/decisions/ADR-003-选侧先左。
+    /// 吸奶/挤奶时从池中扣量：按「哪对最满」优先（总满度高的对先扣），同对内先扣较满的一侧，相同时先左（与性别无关）。见 记忆库/逻辑.md、记忆库/要点.md。
     /// </summary>
     /// <param name="amount">要扣的池单位量（与 Charge/Fullness 同单位）</param>
     /// <param name="drainedKeys">若非 null，会填入本次被扣量的池侧 key（用于按侧加喷乳反射刺激）</param>
@@ -725,7 +699,8 @@ public class CompEquallyMilkable : CompMilkable
         else if (num > 0)
         {
             pawn.LactatingHediffWithComps()?.OnGathered();
-            bool allowed = doer == pawn || ExtensionHelper.IsAllowedSuckler(pawn, doer) || (allowedConsumers != null && allowedConsumers.Contains(doer));
+            // 挤奶「允许」看手/机名单（自挤始终允许）；吃制品/吸奶不授予工业挤奶权
+            bool allowed = doer == pawn || ExtensionHelper.IsAllowedAnyMilker(pawn, doer);
             IdeoIntegration.NotifyMilked(pawn, doer, allowed);
             SexperienceIntegration.LearnFromMilking(doer, QuirksIntegration.HasLactationQuirk(doer) ? 55f : 40f);
             while (num > 0)
@@ -762,7 +737,7 @@ public class CompEquallyMilkable : CompMilkable
         // 10.8-5：挤奶心情细分 — 被允许的人挤奶给正面记忆，否则给强制挤奶负面记忆
         if (parent is Pawn milkedPawn && milkedPawn.RaceProps.Humanlike && milkedPawn.needs?.mood?.thoughts?.memories != null)
         {
-            if (ExtensionHelper.IsAllowedSuckler(milkedPawn, doer))
+            if (doer == milkedPawn || ExtensionHelper.IsAllowedAnyMilker(milkedPawn, doer))
             {
                 if (EMDefOf.EM_AllowedMilking != null)
                     milkedPawn.needs.mood.thoughts.memories.TryGainMemory(EMDefOf.EM_AllowedMilking);

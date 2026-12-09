@@ -21,7 +21,6 @@ public static class EqualMilking
         EventHelper.OnPostLoadLong += EqualMilkingMod.Settings.UpdateEqualMilkingSettings;
         EventHelper.OnPostNewGame += EqualMilkingMod.Settings.UpdateEqualMilkingSettings;
         EventHelper.OnPostLoadGame += EqualMilkingMod.Settings.UpdateEqualMilkingSettings;
-        EventHelper.OnPostLoadGame += LactatingHediffMigrator.MigrateAll;
         EventHelper.OnSettingsChanged += GeneHelper.ReloadImpliedGenes;
         EventHelper.OnPostLoadLong += Init;
         // Patch vanilla：逐类 Patch，由 PatchClassProcessor 处理所有带 [HarmonyPatch] 的类
@@ -71,7 +70,6 @@ public static class EqualMilking
             }
         }
         CompMilkable_Patch.ApplyPatches(EqualMilkingMod.Harmony);
-        WorkGiver_Ingest_MilkProductFilter.ApplyOptionalPatches(EqualMilkingMod.Harmony);
         JobDriver_Ingest_MilkProductCheck.ApplyOptionalPatches(EqualMilkingMod.Harmony);
         ProlactinAddictionPatch.ApplyIfPossible(EqualMilkingMod.Harmony);
         try

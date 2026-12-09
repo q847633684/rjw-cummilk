@@ -116,8 +116,11 @@ public class JobDriver_EquallyMilk : JobDriver_Milk
         if (!isEntity)
         {
             wait.FailOnDespawnedOrNull(TargetIndex.A);
+            // 他人挤奶始终贴身；自挤上机时在台上，仍要求能 Touch 自己（原逻辑）
             wait.FailOnCannotTouch(TargetIndex.A, PathEndMode.Touch);
         }
+        if (MilkBuilding != null)
+            wait.FailOnDespawnedNullOrForbidden(TargetIndex.B);
         wait.AddEndCondition(delegate
         {
 

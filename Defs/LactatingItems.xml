@@ -221,5 +221,13 @@
             <MedicineHerbal>1</MedicineHerbal>
             <Milk>2</Milk>
         </costList>
+        <!-- drugCategory=Medical 时必须有 CompProperties_Drug，否则 DrugPolicy.InitializeIfNeeded 按 listOrder 排序会 NRE -->
+        <comps>
+            <li Class="CompProperties_Drug">
+                <addictiveness>0</addictiveness>
+                <listOrder>1000</listOrder>
+                <isCombatEnhancingDrug>false</isCombatEnhancingDrug>
+            </li>
+        </comps>
     </ThingDef>
 </Defs>

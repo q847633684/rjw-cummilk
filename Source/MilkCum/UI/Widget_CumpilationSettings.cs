@@ -19,7 +19,7 @@ public class Widget_CumpilationSettings
 		Widgets.Label(listing.GetRect(24f), "cumpilation_settings_menuname".Translate());
 		listing.Gap(Gap);
 
-		listing.CheckboxLabeled("cumpilation_settings_enable_cumflation_key".Translate() + ": ", ref EqualMilkingSettings.Cumpilation_EnableCumflation);
+		listing.CheckboxLabeled("cumpilation_settings_enable_cumflation_key".Translate() + ": ", ref Cumpilation.Settings.EnableCumflation);
 		if (EqualMilkingSettings.Cumpilation_EnableCumflation)
 		{
 			listing.Gap(Gap);
@@ -28,7 +28,7 @@ public class Widget_CumpilationSettings
 		}
 		listing.Gap(Gap);
 
-		listing.CheckboxLabeled("cumpilation_settings_enable_stuffing_key".Translate() + ": ", ref EqualMilkingSettings.Cumpilation_EnableStuffing);
+		listing.CheckboxLabeled("cumpilation_settings_enable_stuffing_key".Translate() + ": ", ref Cumpilation.Settings.EnableStuffing);
 		if (EqualMilkingSettings.Cumpilation_EnableStuffing)
 		{
 			listing.Gap(Gap);
@@ -37,25 +37,25 @@ public class Widget_CumpilationSettings
 		}
 		listing.Gap(Gap);
 
-		listing.CheckboxLabeled("cumpilation_settings_enable_bukkake_key".Translate() + ": ", ref EqualMilkingSettings.Cumpilation_EnableBukkake);
+		listing.CheckboxLabeled("cumpilation_settings_enable_bukkake_key".Translate() + ": ", ref Cumpilation.Settings.EnableBukkake);
 		if (EqualMilkingSettings.Cumpilation_EnableBukkake)
 		{
 			listing.Gap(Gap);
 			listing.Label("cumpilation_settings_bukkake_modifier_key".Translate() + ": " + EqualMilkingSettings.Cumpilation_GlobalBukkakeModifier.ToString("F1"));
 			EqualMilkingSettings.Cumpilation_GlobalBukkakeModifier = listing.Slider(EqualMilkingSettings.Cumpilation_GlobalBukkakeModifier, 0.1f, 5f);
 		}
-		listing.CheckboxLabeled("cumpilation_settings_enable_fluid_gathering_while_cleaning_key".Translate() + ": ", ref EqualMilkingSettings.Cumpilation_EnableFluidGatheringWhileCleaning);
+		listing.CheckboxLabeled("cumpilation_settings_enable_fluid_gathering_while_cleaning_key".Translate() + ": ", ref Cumpilation.Settings.EnableFluidGatheringWhileCleaning);
 		listing.Gap(Gap);
 		listing.Label("cumpilation_settings_max_gathering_check_distance_key".Translate() + ": " + EqualMilkingSettings.Cumpilation_MaxGatheringCheckDistance.ToString("F1"));
 		EqualMilkingSettings.Cumpilation_MaxGatheringCheckDistance = listing.Slider(EqualMilkingSettings.Cumpilation_MaxGatheringCheckDistance, 3f, 50f);
 		listing.Gap(Gap);
-		listing.CheckboxLabeled("cumpilation_settings_enable_progressing_consumption_thoughts_key".Translate() + ": ", ref EqualMilkingSettings.Cumpilation_EnableProgressingConsumptionThoughts);
+		listing.CheckboxLabeled("cumpilation_settings_enable_progressing_consumption_thoughts_key".Translate() + ": ", ref Cumpilation.Settings.EnableProgressingConsumptionThoughts);
 		listing.Gap(GapSection);
-		listing.CheckboxLabeled("cumpilation_settings_enable_oscillation_mechanics_key".Translate() + ": ", ref EqualMilkingSettings.Cumpilation_EnableOscillationMechanics);
+		listing.CheckboxLabeled("cumpilation_settings_enable_oscillation_mechanics_key".Translate() + ": ", ref Cumpilation.Settings.EnableOscillationMechanics);
 		listing.Gap(Gap);
-		listing.CheckboxLabeled("cumpilation_settings_enable_oscillation_mechanics_animals_key".Translate() + ": ", ref EqualMilkingSettings.Cumpilation_EnableOscillationMechanicsForAnimals);
+		listing.CheckboxLabeled("cumpilation_settings_enable_oscillation_mechanics_animals_key".Translate() + ": ", ref Cumpilation.Settings.EnableOscillationMechanicsForAnimals);
 		listing.Gap(GapSection);
-		listing.CheckboxLabeled("cumpilation_settings_enable_debug_logging_key".Translate() + ": ", ref EqualMilkingSettings.Cumpilation_EnableDebugLogging);
+		listing.CheckboxLabeled("cumpilation_settings_enable_debug_logging_key".Translate() + ": ", ref Cumpilation.Settings.EnableCumpilationDebugLogging);
 
 		listing.Gap(GapSection * 2);
 
@@ -63,15 +63,15 @@ public class Widget_CumpilationSettings
 		Widgets.Label(listing.GetRect(24f), "cumpilation_cumsettings_menuname".Translate());
 		listing.Gap(Gap);
 
-		listing.CheckboxLabeled("cumpilation_cumsettings_enable_filth_key".Translate(), ref EqualMilkingSettings.CumpilationLeak_EnableFilthGeneration);
+		listing.CheckboxLabeled("cumpilation_cumsettings_enable_filth_key".Translate(), ref Cumpilation.Leaking.Settings.EnableFilthGeneration);
 		listing.Gap(Gap);
-		listing.CheckboxLabeled("cumpilation_cumsettings_enable_autodeflatebucket_key".Translate(), ref EqualMilkingSettings.CumpilationLeak_EnableAutoDeflateBucket);
+		listing.CheckboxLabeled("cumpilation_cumsettings_enable_autodeflatebucket_key".Translate(), ref Cumpilation.Leaking.Settings.EnableAutoDeflateBucket);
 		listing.Gap(Gap);
-		listing.CheckboxLabeled("cumpilation_cumsettings_enable_autodeflatedubs_key".Translate(), ref EqualMilkingSettings.CumpilationLeak_EnableAutoDeflateClean);
+		listing.CheckboxLabeled("cumpilation_cumsettings_enable_autodeflatedubs_key".Translate(), ref Cumpilation.Leaking.Settings.EnableAutoDeflateClean);
 		listing.Gap(Gap);
-		listing.CheckboxLabeled("cumpilation_cumsettings_enable_autodeflatedirty_key".Translate(), ref EqualMilkingSettings.CumpilationLeak_EnableAutoDeflateDirty);
+		listing.CheckboxLabeled("cumpilation_cumsettings_enable_autodeflatedirty_key".Translate(), ref Cumpilation.Leaking.Settings.EnableAutoDeflateDirty);
 		listing.Gap(Gap);
-		listing.CheckboxLabeled("cumpilation_cumsettings_enable_privacy_key".Translate(), ref EqualMilkingSettings.CumpilationLeak_EnablePrivacy);
+		listing.CheckboxLabeled("cumpilation_cumsettings_enable_privacy_key".Translate(), ref Cumpilation.Leaking.Settings.EnablePrivacy);
 		listing.Gap(Gap);
 		listing.Label("cumpilation_cumsettings_min_autodeflate_key".Translate() + EqualMilkingSettings.CumpilationLeak_AutoDeflateMinSeverity.ToString("F2"));
 		EqualMilkingSettings.CumpilationLeak_AutoDeflateMinSeverity = listing.Slider(EqualMilkingSettings.CumpilationLeak_AutoDeflateMinSeverity, 0f, 3f);

@@ -15,7 +15,7 @@ public static class Game_Patch
         EventHelper.TriggerPostNewGame();
 
     }
-    // Postfix：地图/pawn 已读档后再跑存档兼容（审查 2.2；Prefix 时 PawnsFinder 为空）
+    // Postfix：地图/pawn 已读档后再刷新设置（Prefix 时 PawnsFinder 为空）
     [HarmonyPostfix]
     [HarmonyPatch(nameof(Game.LoadGame))]
     public static void LoadGame_Postfix()

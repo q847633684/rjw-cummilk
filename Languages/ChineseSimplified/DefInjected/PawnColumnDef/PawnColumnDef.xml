@@ -4,9 +4,14 @@
   <Pregnant.label>怀孕</Pregnant.label>
   <Pregnant.headerTip>怀孕状态。怀孕时显示剩余天数。</Pregnant.headerTip>
 
-  <!-- 奶表格列：表头直接注入中文，避免 Keyed 未解析时显示键名 -->
+  <!-- 奶表格列：表头直接注入中文，避免 Keyed 键名或仅图标 -->
+  <Milk_CanBeFed.label>被喂食</Milk_CanBeFed.label>
+  <Milk_CanBeFed.headerTip>婴儿/幼体是否允许被自动哺乳。与「指定」列（产主侧名单）不同。</Milk_CanBeFed.headerTip>
   <Milk_SealCum.label>塞住</Milk_SealCum.label>
   <Milk_AllowDeflate.label>允许泄精</Milk_AllowDeflate.label>
+  <Milk_MilkType.label>产物</Milk_MilkType.label>
+  <Milk_Lactating.label>泌乳</Milk_Lactating.label>
+  <Milk_Fullness.label>满度</Milk_Fullness.label>
   <Milk_ProducerRestrictions.label>指定</Milk_ProducerRestrictions.label>
   <Milk_RemainingDays.label>剩余天数</Milk_RemainingDays.label>
   <Milk_EquivalentDose.label>等效剂量</Milk_EquivalentDose.label>

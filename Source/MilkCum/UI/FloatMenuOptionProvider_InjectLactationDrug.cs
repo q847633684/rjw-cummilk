@@ -1,4 +1,3 @@
-#if v1_6 || v1_7
 using System.Collections.Generic;
 using MilkCum.Milk.Helpers;
 using RimWorld;
@@ -27,4 +26,3 @@ public class FloatMenuOptionProvider_InjectLactationDrug : FloatMenuOptionProvid
         return clickedThing.InjectMenuOptions(context.FirstSelectedPawn);
     }
 }
-#endif

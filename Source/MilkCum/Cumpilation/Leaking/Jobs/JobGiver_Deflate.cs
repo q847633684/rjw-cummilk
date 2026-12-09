@@ -1,5 +1,3 @@
-// Assembly-CSharp, Version=1.5.9048.28434, Culture=neutral, PublicKeyToken=null
-// RimWorld.JobGiver_GetRest
 using System;
 using RimWorld;
 using Verse;

@@ -1,14 +1,19 @@
+using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
-using MilkCum.Milk.Helpers;
 
 namespace MilkCum.UI;
+
+/// <summary>已从产奶表移除；保留类以免旧引用崩溃。自挤改在指定窗顶栏。</summary>
 public class PawnColumnWorker_MilkAllowSelf : PawnColumnWorker_MilkProducer
 {
-    protected override string GetHeaderTip(PawnTable table)
-    {
-        return Lang.Milking + "(" + Lang.Self + ")" + "\n\n" + base.GetHeaderTip(table);
-    }
-    protected override bool GetValue(Pawn pawn) => pawn.AllowMilkingSelf();
-    protected override void SetValue(Pawn pawn, bool value, PawnTable table) => pawn.SetAllowMilkingSelf(value);
+	protected override bool HasCheckbox(Pawn pawn) => pawn.CompEquallyMilkable() != null;
+
+	protected override bool GetValue(Pawn pawn) => pawn.AllowMilkingSelf();
+
+	protected override void SetValue(Pawn pawn, bool value, PawnTable table)
+	{
+		pawn.SetAllowSelfHand(value);
+		pawn.SetAllowSelfMachine(value);
+	}
 }

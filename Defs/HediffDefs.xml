@@ -83,7 +83,7 @@
         </stages>
     </HediffDef>
     
-    <!-- 不继承 AddictionBase，避免 1.6 中 HediffDef 无 chemical 字段导致 Def 报错 -->
+    <!-- 自包含成瘾 hediff，不继承 AddictionBase -->
     <HediffDef>
         <defName>EM_Prolactin_Addiction</defName>
         <hediffClass>Hediff_Addiction</hediffClass>

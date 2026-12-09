@@ -7,6 +7,7 @@ using RimWorld;
 using rjw;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 
 using static MilkCum.Milk.Helpers.Categories;
 
@@ -17,17 +18,15 @@ public static class ExtensionHelper
     private const int LactatingStateCacheTicks = 60;
     private static readonly Dictionary<Pawn, (bool value, int tick)> LactatingStateCache = new();
 
+    /// <summary>支持的身份返回代码默认 MilkSettings（全开）；逐人权限在产奶表改。见 记忆库/要点.md。</summary>
     public static MilkSettings GetDefaultMilkSetting(this Pawn pawn)
     {
         if (pawn == null) { return null; }
         return GetPawnCategory(pawn) switch
         {
-            PawnCategory.Colonist => EqualMilkingSettings.colonistSetting.Copy(),
-            PawnCategory.Prisoner => EqualMilkingSettings.prisonerSetting.Copy(),
-            PawnCategory.Slave => EqualMilkingSettings.slaveSetting.Copy(),
-            PawnCategory.Animal => EqualMilkingSettings.animalSetting.Copy(),
-            PawnCategory.Mechanoid => EqualMilkingSettings.mechSetting.Copy(),
-            PawnCategory.Entity => EqualMilkingSettings.entitySetting.Copy(),
+            PawnCategory.Colonist or PawnCategory.Prisoner or PawnCategory.Slave
+                or PawnCategory.Animal or PawnCategory.Mechanoid or PawnCategory.Entity
+                => new MilkSettings(),
             _ => null,
         };
     }
@@ -68,14 +67,6 @@ public static class ExtensionHelper
         if (pawn == null) LactatingStateCache.Clear();
         else LactatingStateCache.Remove(pawn);
     }
-    public static bool AllowMilking(this Pawn pawn) => pawn.CompEquallyMilkable()?.MilkSettings?.allowMilking ?? false;
-    public static bool SetAllowMilking(this Pawn pawn, bool allow)
-    {
-        MilkSettings milkSettings = pawn.CompEquallyMilkable()?.MilkSettings;
-        if (milkSettings == null) return false;
-        milkSettings.allowMilking = allow;
-        return true;
-    }
     public static bool AllowToBeFed(this Pawn pawn) => pawn.CompEquallyMilkable()?.MilkSettings?.canBeFed ?? false;
     public static bool SetAllowToBeFed(this Pawn pawn, bool allow)
     {
@@ -84,32 +75,25 @@ public static class ExtensionHelper
         milkSettings.canBeFed = allow;
         return true;
     }
-    public static bool AllowMilkingSelf(this Pawn pawn) => pawn.CompEquallyMilkable()?.MilkSettings?.allowMilkingSelf ?? false;
-    public static bool SetAllowMilkingSelf(this Pawn pawn, bool allow)
+    public static bool AllowSelfHand(this Pawn pawn) => pawn.CompEquallyMilkable()?.MilkSettings?.allowSelfHand ?? false;
+    public static bool AllowSelfMachine(this Pawn pawn) => pawn.CompEquallyMilkable()?.MilkSettings?.allowSelfMachine ?? false;
+    public static bool SetAllowSelfHand(this Pawn pawn, bool allow)
     {
         MilkSettings milkSettings = pawn.CompEquallyMilkable()?.MilkSettings;
         if (milkSettings == null) return false;
-        milkSettings.allowMilkingSelf = allow;
+        milkSettings.allowSelfHand = allow;
         return true;
     }
-    public static bool AllowBreastFeeding(this Pawn pawn) => pawn.CompEquallyMilkable()?.MilkSettings?.allowBreastFeeding ?? false;
-    public static bool SetAllowBreastFeeding(this Pawn pawn, bool allow)
+    public static bool SetAllowSelfMachine(this Pawn pawn, bool allow)
     {
         MilkSettings milkSettings = pawn.CompEquallyMilkable()?.MilkSettings;
         if (milkSettings == null) return false;
-        milkSettings.allowBreastFeeding = allow;
+        milkSettings.allowSelfMachine = allow;
         return true;
     }
-    public static bool AllowBreastFeedingAdult(this Pawn pawn) => pawn.CompEquallyMilkable()?.MilkSettings?.allowBreastFeedingAdult ?? false;
-    public static bool SetAllowBreastFeedingAdult(this Pawn pawn, bool allow)
-    {
-        MilkSettings milkSettings = pawn.CompEquallyMilkable()?.MilkSettings;
-        if (milkSettings == null) return false;
-        milkSettings.allowBreastFeedingAdult = allow;
-        return true;
-    }
-    public static bool AllowBreastFeedByAge(this Pawn pawn, Pawn baby) => pawn != baby && (baby.IsAdult() ? pawn.AllowBreastFeedingAdult() : pawn.AllowBreastFeeding());
-    /// <summary>指定“谁可以使用我的奶”：产奶者名单，默认预填子女+伴侣；吸奶与挤奶均按此名单。</summary>
+    /// <summary>任一手挤或机挤开启，即视为允许自己挤奶。</summary>
+    public static bool AllowMilkingSelf(this Pawn pawn) => pawn.AllowSelfHand() || pawn.AllowSelfMachine();
+    /// <summary>指定“谁可以使用我的奶”：产奶者名单；吸奶与挤奶均按此名单。</summary>
     public static bool AllowedToBreastFeed(this Pawn pawn, Pawn baby)
     {
         if (baby?.MapHeld == null || pawn?.MapHeld == null || baby.MapHeld != pawn.MapHeld) { return false; }
@@ -128,7 +112,7 @@ public static class ExtensionHelper
         return true;
     }
 
-    /// <summary>获取默认“可使用我的奶”名单：子女 + 伴侣（用于名单为空时预填，不再用“空=默认”判断）。</summary>
+    /// <summary>默认吸奶名单：子女 + Lover/Fiance/Spouse（首次预填用）。</summary>
     public static List<Pawn> GetDefaultSucklers(Pawn producer)
     {
         var list = new List<Pawn>();
@@ -141,20 +125,73 @@ public static class ExtensionHelper
         }
         foreach (DirectPawnRelation rel in producer.relations.DirectRelations)
         {
-            if (rel.def != PawnRelationDefOf.Lover) continue;
+            if (rel.def != PawnRelationDefOf.Lover
+                && rel.def != PawnRelationDefOf.Fiance
+                && rel.def != PawnRelationDefOf.Spouse)
+                continue;
             if (rel.otherPawn != null && !rel.otherPawn.Destroyed && !list.Contains(rel.otherPawn))
                 list.Add(rel.otherPawn);
         }
         return list;
     }
 
-    /// <summary>挤奶/吸奶时是否“自愿”：产主允许 doer 使用奶（名单内即可；名单默认预填子女+伴侣）。</summary>
+    /// <summary>他人可否嘴吸/哺乳（仅吸奶名单）。</summary>
     public static bool IsAllowedSuckler(Pawn producer, Pawn doer)
     {
         var comp = producer?.CompEquallyMilkable();
-        if (comp == null) return true;
+        if (comp == null) return false;
         if (comp.allowedSucklers == null) return false;
         return comp.allowedSucklers.Count > 0 && comp.allowedSucklers.Contains(doer);
+    }
+
+    public static bool IsAllowedHandMilker(Pawn producer, Pawn doer)
+    {
+        var comp = producer?.CompEquallyMilkable();
+        if (comp == null) return false;
+        return comp.allowedHandMilkers != null && comp.allowedHandMilkers.Contains(doer);
+    }
+
+    public static bool IsAllowedMachineMilker(Pawn producer, Pawn doer)
+    {
+        var comp = producer?.CompEquallyMilkable();
+        if (comp == null) return false;
+        return comp.allowedMachineMilkers != null && comp.allowedMachineMilkers.Contains(doer);
+    }
+
+    /// <summary>他人可否以任意方式工业挤奶（手或机）。</summary>
+    public static bool IsAllowedAnyMilker(Pawn producer, Pawn doer)
+        => IsAllowedHandMilker(producer, doer) || IsAllowedMachineMilker(producer, doer);
+
+    /// <summary>手/机双开时：挤奶台超过此直线格数则改用手，避免跑太远。</summary>
+    public const float PreferMachineMaxCells = 28f;
+
+    /// <summary>找可达挤奶台；<paramref name="maxDistCells"/> 非空时只考虑距 subject 不超过该格数的台。</summary>
+    public static Building_Milking FindUsableMilkingBuilding(Pawn user, Pawn subject, float? maxDistCells = null)
+    {
+        if (user?.Map == null) return null;
+        IntVec3 origin = subject != null ? subject.PositionHeld : user.PositionHeld;
+        float maxSq = maxDistCells is float d ? d * d : -1f;
+        return user.Map.listerBuildings.AllBuildingsColonistOfClass<Building_Milking>()
+            .Where(x =>
+            {
+                if (!x.CanBeUsedBy(user) || !user.CanReserveAndReach(x, PathEndMode.OnCell, Danger.Deadly))
+                    return false;
+                if (maxSq >= 0f && x.PositionHeld.DistanceToSquared(origin) > maxSq)
+                    return false;
+                return true;
+            })
+            .OrderByDescending(x => x.YieldOffset())
+            .ThenBy(x => x.PositionHeld.DistanceToSquared(origin))
+            .FirstOrDefault();
+    }
+
+    /// <summary>双开时近台优先；仅机则全图可达；仅手则 null。</summary>
+    public static Building_Milking PickMilkingSpot(Pawn user, Pawn subject, bool allowHand, bool allowMachine)
+    {
+        if (!allowMachine) return null;
+        if (allowHand)
+            return FindUsableMilkingBuilding(user, subject, PreferMachineMaxCells);
+        return FindUsableMilkingBuilding(user, subject);
     }
 
     /// <summary>指定谁可以使用产出的奶/精液制品：无 producer 允许；自己始终允许；否则看产主 allowedConsumers，空=仅产主本人（囚犯/奴隶亦同，不默认允许殖民者，见 7.4）。</summary>
@@ -345,7 +382,7 @@ public static class ExtensionHelper
         catch { }
     }
 
-    /// <summary>按单乳枚举池条目（虚拟左右池，不修改 Hediff）。设计前提：泌乳逻辑仅在「胸部部位有乳房」时进行；无乳房则空列表。关 RJW 尺寸时每对固定容量 0.5、流体倍率 1。见 记忆库/design/泌乳前提、双池与PairIndex。</summary>
+    /// <summary>按单乳枚举池条目（虚拟左右池，不修改 Hediff）。设计前提：泌乳逻辑仅在「胸部部位有乳房」时进行；无乳房则空列表。关 RJW 尺寸时每对固定容量 0.5、流体倍率 1。见 记忆库/要点.md、记忆库/逻辑.md。</summary>
     public static List<BreastPoolEntry> GetBreastPoolEntries(this Pawn pawn)
     {
         var result = new List<BreastPoolEntry>();
@@ -745,6 +782,7 @@ public static class ExtensionHelper
         }
         return comp;
     }
+    public static bool IsNormalAnimal(this Pawn pawn) => pawn.IsAnimal && !pawn.IsMutant;
     public static bool IsAdultFemaleAnimalOfColony(this Pawn pawn)
     {
         return pawn.Faction == Faction.OfPlayer

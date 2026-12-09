@@ -9,6 +9,7 @@ using MilkCum.Milk.Helpers;
 using MilkCum.Milk.HarmonyPatches;
 using RimWorld;
 using rjw;
+using rjw.Modules.Interactions;
 using UnityEngine;
 using Verse;
 
@@ -81,7 +82,7 @@ public static class CompAssignableToPawn_Box_Patch
     [HarmonyPatch(nameof(ExtensionHelper.MilkAmount))]
     public static void GetMilkAmount_Postfix(Pawn pawn, ref float __result)
     {
-        IEnumerable<ISexPartHediff> breasts = pawn.GetBreasts();
+        IEnumerable<ISexPartHediff> breasts = BreastsOf(pawn);
         if (!breasts.EnumerableNullOrEmpty())
         {
             // Multiplier
@@ -102,7 +103,7 @@ public static class CompAssignableToPawn_Box_Patch
     public static bool GetMilkProductDef_Prefix(Pawn pawn, ref ThingDef __result)
     {
         __result = null;
-        IEnumerable<ISexPartHediff> breasts = pawn.GetBreasts();
+        IEnumerable<ISexPartHediff> breasts = BreastsOf(pawn);
         if (!breasts.EnumerableNullOrEmpty())
         {
             foreach (ISexPartHediff breast in breasts)
@@ -116,6 +117,9 @@ public static class CompAssignableToPawn_Box_Patch
         }
         return true;
     }
+
+    static IEnumerable<ISexPartHediff> BreastsOf(Pawn pawn) =>
+        pawn.GetLewdParts().Breasts.Select(b => b.SexPart);
 }
 [HarmonyPatch(typeof(Hediff_BasePregnancy))]
 public static class Hediff_BasePregnancy_Patch

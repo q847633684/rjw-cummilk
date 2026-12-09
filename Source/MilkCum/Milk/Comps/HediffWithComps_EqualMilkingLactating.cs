@@ -175,7 +175,6 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     private bool cachedWasPermanentLactation;
 
     public CompEquallyMilkable CompEquallyMilkable => this.Pawn.CompEquallyMilkable();
-    /// <summary>旧存档可能仍是 HediffWithComps，勿硬强转（审查 2.3）。</summary>
     public HediffWithComps_EqualMilkingLactating Parent => this.parent as HediffWithComps_EqualMilkingLactating;
 
     /// <summary>剩余天数（游戏日）。动力学 dL/dt = -(a+k×L)，精确解 T = (1/k)×ln(1 + k×L/a)；a=1/(B_T×E)。k→0 或 a≤0 时退化为 L/D(L)。</summary>
@@ -203,12 +202,6 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     }
     /// <summary>当前泌乳量 L（规格：基础值 = 总容量，归一化 1）。</summary>
     public float CurrentLactationAmount => currentLactationAmount;
-
-    /// <summary>旧存档迁移：直接恢复 L（审查 2.3）。</summary>
-    public void RestoreLactationAmount(float L)
-    {
-        if (L > 0f) currentLactationAmount = L;
-    }
 
     /// <summary>是否为永久泌乳（基因或动物设置）：L 不衰减；括号阶段名与悬停「剩余时间」均据此显示「永久」。</summary>
     public bool IsPermanentLactation =>
@@ -242,16 +235,8 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         Scribe_Values.Look(ref effectiveToleranceE, "EM.EffectiveToleranceE", 0f);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
-            float sev = Parent?.Severity ?? parent?.Severity ?? 0f;
-            if (currentLactationAmount <= 0f && sev > 0f)
-            {
-                float eff = GetEffectiveDrugFactor();
-                currentLactationAmount = sev * GetBaseValueNormalized(Pawn) * eff;
-            }
             currentInflammation = Mathf.Max(0f, currentInflammation);
             effectiveToleranceE = Mathf.Clamp01(effectiveToleranceE);
-            if (effectiveToleranceE <= 0f && Pawn != null && EqualMilkingSettings.GetProlactinTolerance(Pawn) > 0f)
-                effectiveToleranceE = Mathf.Clamp01(EqualMilkingSettings.GetProlactinTolerance(Pawn));
         }
     }
 
@@ -269,7 +254,7 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     public float GetEffectiveToleranceE() => Mathf.Clamp01(effectiveToleranceE);
 
     /// <summary>四层模型：炎症 I 离散更新。dI/dt = α·P²·FullGate + β·Injury + γ·BadHygiene − ρ·I；Δt 单位：小时。
-    /// FullGate：仅当连续满池（≥95%）达到 LongFullTicksThreshold（与 MTB/满池信同一阈值，约 1 游戏日）后，满池压力项才计入；挤奶使满度跌破阈值会清零计时。见 记忆库/docs/泌乳系统逻辑图 12.8。</summary>
+    /// FullGate：仅当连续满池（≥95%）达到 LongFullTicksThreshold（与 MTB/满池信同一阈值，约 1 游戏日）后，满池压力项才计入；挤奶使满度跌破阈值会清零计时。见 记忆库/逻辑.md 12.8。</summary>
     public void UpdateInflammation(float P, float deltaTHours, int ticksFullPool = 0)
     {
         if (!EqualMilkingSettings.enableInflammationModel || deltaTHours <= 0f) return;
@@ -524,7 +509,7 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             base.CompPostTick(ref severityAdjustment);
             return;
         }
-        // 水池模型（L 驱动）：每 200 tick 更新。永久泌乳/动物：不衰减 L，仅 L≤0 时设为基础值，避免池满时流速=0 仍衰减导致 L→0→重置 的波动。见 记忆库/decisions/ADR-001-进水与衰减周期。
+        // 水池模型（L 驱动）：每 200 tick 更新。永久泌乳/动物：不衰减 L，仅 L≤0 时设为基础值，避免池满时流速=0 仍衰减导致 L→0→重置 的波动。见 记忆库/要点.md。
         if (Pawn.IsHashIntervalTick(200))
         {
             bool permanentOrAnimal = Pawn.genes?.HasActiveGene(EMDefOf.EM_Permanent_Lactation) == true
@@ -827,13 +812,15 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             else
                 lines.Add("EM.TipCycle".Translate(daysStr));
 
-            // 产主/名单摘要：吸奶人数 · 食用人数（空名单=仅产主本人）
+            // 产主/名单摘要：吸·手·机·食
             var milkable = CompEquallyMilkable;
             if (milkable != null)
             {
                 int sucklers = milkable.allowedSucklers?.Count(p => p != null && !p.Destroyed) ?? 0;
+                int hand = milkable.allowedHandMilkers?.Count(p => p != null && !p.Destroyed) ?? 0;
+                int mach = milkable.allowedMachineMilkers?.Count(p => p != null && !p.Destroyed) ?? 0;
                 int consumers = milkable.allowedConsumers?.Count(p => p != null && !p.Destroyed) ?? 0;
-                lines.Add("EM.TipProducerRules".Translate(sucklers, consumers));
+                lines.Add(string.Format("EM.TipProducerRules".Translate(), sucklers, hand, mach, consumers));
             }
 
             string riskBlock = MilkRiskTipHelper.BuildRiskTipBlock(Pawn);

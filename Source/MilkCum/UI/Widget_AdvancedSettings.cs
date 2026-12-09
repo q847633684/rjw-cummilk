@@ -7,103 +7,105 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-using static MilkCum.Milk.Helpers.Constants;
-
 namespace MilkCum.UI;
 
 /// <summary>
-/// 选项页：Listing + GapLine 分组 + 搜索过滤。健康/常规/联动各一页，无子 Tab。
+/// 选项页：对齐 RJW——双栏 Listing、整页滚动、搜索时单栏。
+/// 见 记忆库/要点.md。
 /// </summary>
 public class Widget_AdvancedSettings
 {
 	private Vector2 _scrollGeneral = Vector2.zero;
 	private Vector2 _scrollHealth = Vector2.zero;
 	private Vector2 _scrollMods = Vector2.zero;
+	private float _heightGeneral;
+	private float _heightHealth;
+	private float _heightMods;
+	private bool _wasFilteringGeneral;
+	private bool _wasFilteringHealth;
+	private bool _wasFilteringMods;
 
 	public void DrawGeneralPage(Rect inRect, QuickSearchFilter filter)
 	{
-		DrawScroll(inRect, ref _scrollGeneral, 1100f, list =>
+		bool filtering = filter is { Active: true };
+		ResetScrollIfFilterToggled(filtering, ref _wasFilteringGeneral, ref _scrollGeneral, ref _heightGeneral);
+		DrawDualColumnScroll(inRect, ref _scrollGeneral, ref _heightGeneral, filtering, list =>
 		{
 			DrawPresetsBlock(list, filter);
 			DrawBreastPoolBlock(list, filter);
+			if (!filtering)
+				list.NewColumn();
 			DrawIdentityMenuBlock(list, filter);
 		});
 	}
 
 	public void DrawHealthPage(Rect inRect, QuickSearchFilter filter)
 	{
-		DrawScroll(inRect, ref _scrollHealth, 1100f, list =>
+		bool filtering = filter is { Active: true };
+		ResetScrollIfFilterToggled(filtering, ref _wasFilteringHealth, ref _scrollHealth, ref _heightHealth);
+		DrawDualColumnScroll(inRect, ref _scrollHealth, ref _heightHealth, filtering, list =>
 		{
 			DrawLoadFromDefBlock(list, filter);
 			DrawMastitisBlock(list, filter);
+			if (!filtering)
+				list.NewColumn();
 			DrawToleranceOverflowBlock(list, filter);
 			if (DubsBadHygieneIntegration.IsDubsBadHygieneActive())
 				DrawDbhBlock(list, filter);
 		});
 	}
 
-	public void DrawModsPage(Rect inRect, QuickSearchFilter filter)
+	public void DrawModsPage(Rect inRect, QuickSearchFilter filter, Widget_GeneSetting geneSetting)
 	{
-		DrawScroll(inRect, ref _scrollMods, 900f, list =>
+		bool filtering = filter is { Active: true };
+		ResetScrollIfFilterToggled(filtering, ref _wasFilteringMods, ref _scrollMods, ref _heightMods);
+		DrawDualColumnScroll(inRect, ref _scrollMods, ref _heightMods, filtering, list =>
 		{
 			DrawOptionalBridgesBlock(list, filter);
 			if (ModLister.GetModWithIdentifier("rim.job.world") != null)
 				DrawRjwBlock(list, filter);
-			else if (SettingsUi.MatchesKeys(filter, "EM.SectionDesc_RJW"))
+			else if (SettingsUi.MatchesKeys(filter, "EM.SectionDesc_RJW", "EM.SubTab.RJW"))
 			{
-				SettingsUi.SectionHeader(list, "EM.SectionDesc_RJW");
+				SettingsUi.SectionHeader(list, "EM.SubTab.RJW", "EM.SectionDesc_RJW");
 				GUI.color = Color.gray;
 				list.Label("EM.RjwNotActive".Translate());
 				GUI.color = Color.white;
 			}
+			if (!filtering)
+				list.NewColumn();
+			geneSetting?.DrawInListing(list, filter);
+			DrawDevModeInListing(list);
 		});
 	}
 
-	/// <summary>开发模式：选中小人的泌乳状态。仅游戏中访问 Selector。</summary>
-	public void DrawDevModeSection(Rect inRect)
+	static void ResetScrollIfFilterToggled(bool filtering, ref bool wasFiltering, ref Vector2 scroll, ref float heightModifier)
 	{
-		if (!Prefs.DevMode) return;
-		var list = new Listing_Standard { maxOneColumn = true, ColumnWidth = inRect.width - 20f };
-		list.Begin(inRect);
-		list.Gap(6f);
-		list.Label("EM.DevModeLactationPanel".Translate());
-		list.Gap(4f);
-		if (Current.ProgramState != ProgramState.Playing || Find.CurrentMap == null)
-		{
-			list.Label("EM.DevModeNoGame".Translate());
-			list.End();
+		if (filtering == wasFiltering)
 			return;
-		}
-		Pawn sel = Find.Selector.SingleSelectedThing as Pawn;
-		if (sel == null)
-			list.Label("EM.DevModeNoPawnSelected".Translate());
-		else
-		{
-			var hediff = sel.LactatingHediffWithComps();
-			var comp = hediff?.comps?.OfType<HediffComp_EqualMilkingLactating>().FirstOrDefault();
-			if (comp == null)
-				list.Label("EM.DevModeNotLactating".Translate(sel.LabelShort));
-			else
-			{
-				string debug = comp.CompDebugString();
-				float h = Text.CalcHeight(debug, list.ColumnWidth);
-				Rect rDebug = list.GetRect(Mathf.Min(h, 200f));
-				Widgets.Label(rDebug, debug);
-			}
-		}
-		list.End();
+		wasFiltering = filtering;
+		scroll = Vector2.zero;
+		heightModifier = 0f;
 	}
 
-	private static void DrawScroll(Rect inRect, ref Vector2 scroll, float contentHeight, Action<Listing_Standard> body)
+	/// <summary>RJW 式：双栏（搜索时单栏），高度随 MaxColumnHeightSeen 增长。</summary>
+	static void DrawDualColumnScroll(Rect inRect, ref Vector2 scroll, ref float heightModifier, bool filtering, Action<Listing_Standard> body)
 	{
-		Rect view = new(0f, 0f, inRect.width - 20f, contentHeight);
-		Widgets.BeginScrollView(inRect, ref scroll, view, true);
+		if (inRect.width < 50f || inRect.height < 50f)
+			return;
+		float viewW = Mathf.Max(100f, inRect.width - 16f);
+		Rect viewRect = new(0f, 0f, viewW, Mathf.Max(inRect.height, inRect.height + heightModifier));
+		Widgets.BeginScrollView(inRect, ref scroll, viewRect, true);
 		try
 		{
-			var list = new Listing_Standard { maxOneColumn = true };
-			list.Begin(view);
+			var list = new Listing_Standard
+			{
+				maxOneColumn = true,
+				ColumnWidth = filtering ? viewW - 10f : viewW / 2.05f
+			};
+			list.Begin(viewRect);
 			body(list);
 			list.End();
+			heightModifier = Mathf.Max(0f, list.MaxColumnHeightSeen - inRect.height);
 		}
 		finally
 		{
@@ -111,49 +113,75 @@ public class Widget_AdvancedSettings
 		}
 	}
 
+	void DrawDevModeInListing(Listing_Standard list)
+	{
+		if (!Prefs.DevMode)
+			return;
+		SettingsUi.SectionHeader(list, "EM.DevModeLactationPanel");
+		if (Current.ProgramState != ProgramState.Playing || Find.CurrentMap == null)
+		{
+			list.Label("EM.DevModeNoGame".Translate());
+			return;
+		}
+		Pawn sel = Find.Selector.SingleSelectedThing as Pawn;
+		if (sel == null)
+		{
+			list.Label("EM.DevModeNoPawnSelected".Translate());
+			return;
+		}
+		var hediff = sel.LactatingHediffWithComps();
+		var comp = hediff?.comps?.OfType<HediffComp_EqualMilkingLactating>().FirstOrDefault();
+		if (comp == null)
+		{
+			list.Label("EM.DevModeNotLactating".Translate(sel.LabelShort));
+			return;
+		}
+		string debug = comp.CompDebugString();
+		float h = Text.CalcHeight(debug, list.ColumnWidth);
+		Widgets.Label(list.GetRect(Mathf.Min(h, 220f)), debug);
+	}
+
 	private static void DrawPresetsBlock(Listing_Standard list, QuickSearchFilter filter)
 	{
-		if (!SettingsUi.MatchesKeys(filter, "EM.PresetSimple", "EM.PresetRealistic", "EM.PresetRanch",
-			"EM.PresetEasy", "EM.PresetStandard", "EM.PresetHardcore", "EM.LoadDefaultsFromDef", "EM.SectionDesc_LoadFromDef"))
+		if (!SettingsUi.MatchesKeys(filter, "EM.SectionPresets", "EM.PresetsHint",
+			"EM.PresetSimple", "EM.PresetRealistic", "EM.PresetRanch"))
 			return;
-		SettingsUi.SectionHeader(list, "EM.SectionPresets", "EM.PresetSimpleDesc");
-		Rect row = list.GetRect(UNIT_SIZE);
-		float third = (row.width - 12f) / 3f;
-		Rect rSimple = new(row.x, row.y, third, UNIT_SIZE);
-		Rect rRealistic = new(row.x + third + 6f, row.y, third, UNIT_SIZE);
-		Rect rRanch = new(row.x + 2f * (third + 6f), row.y, third, UNIT_SIZE);
-		if (Widgets.ButtonText(rSimple, "EM.PresetSimple".Translate()))
-			EqualMilkingSettings.ApplyPresetSimple();
-		TooltipHandler.TipRegion(rSimple, "EM.PresetSimpleDesc".Translate());
-		if (Widgets.ButtonText(rRealistic, "EM.PresetRealistic".Translate()))
-			EqualMilkingSettings.ApplyPresetRealistic();
-		TooltipHandler.TipRegion(rRealistic, "EM.PresetRealisticDesc".Translate());
-		if (Widgets.ButtonText(rRanch, "EM.PresetRanch".Translate()))
-			EqualMilkingSettings.ApplyPresetRanch();
-		TooltipHandler.TipRegion(rRanch, "EM.PresetRanchDesc".Translate());
-		list.Gap(2f);
-		Rect row2 = list.GetRect(UNIT_SIZE);
-		Rect rEasy = new(row2.x, row2.y, third, UNIT_SIZE);
-		Rect rStd = new(row2.x + third + 6f, row2.y, third, UNIT_SIZE);
-		Rect rHard = new(row2.x + 2f * (third + 6f), row2.y, third, UNIT_SIZE);
-		if (Widgets.ButtonText(rEasy, "EM.PresetEasy".Translate()))
-			EqualMilkingSettings.ApplyPresetEasy();
-		TooltipHandler.TipRegion(rEasy, "EM.PresetEasyDesc".Translate());
-		if (Widgets.ButtonText(rStd, "EM.PresetStandard".Translate()))
-			EqualMilkingSettings.ApplyPresetStandard();
-		TooltipHandler.TipRegion(rStd, "EM.PresetStandardDesc".Translate());
-		if (Widgets.ButtonText(rHard, "EM.PresetHardcore".Translate()))
-			EqualMilkingSettings.ApplyPresetHardcore();
-		TooltipHandler.TipRegion(rHard, "EM.PresetHardcoreDesc".Translate());
+		// 三选一单选（不是复选）：点选立即套用，并显示当前选中
+		SettingsUi.SectionHeader(list, "EM.SectionPresets", "EM.PresetsHint");
+		var cur = EqualMilkingSettings.selectedPlaystylePreset;
+		DrawPlaystyleRadio(list, EqualMilkingSettings.PlaystylePreset.Simple, cur,
+			"EM.PresetSimple", "EM.PresetSimpleDesc", EqualMilkingSettings.ApplyPresetSimple);
+		DrawPlaystyleRadio(list, EqualMilkingSettings.PlaystylePreset.Realistic, cur,
+			"EM.PresetRealistic", "EM.PresetRealisticDesc", EqualMilkingSettings.ApplyPresetRealistic);
+		DrawPlaystyleRadio(list, EqualMilkingSettings.PlaystylePreset.Ranch, cur,
+			"EM.PresetRanch", "EM.PresetRanchDesc", EqualMilkingSettings.ApplyPresetRanch);
+		if (cur == EqualMilkingSettings.PlaystylePreset.None)
+		{
+			GUI.color = Color.gray;
+			list.Label("EM.PresetCustomHint".Translate());
+			GUI.color = Color.white;
+		}
 		list.Gap(4f);
+	}
+
+	static void DrawPlaystyleRadio(Listing_Standard list, EqualMilkingSettings.PlaystylePreset option,
+		EqualMilkingSettings.PlaystylePreset current, string labelKey, string tipKey, Action apply)
+	{
+		Rect r = list.GetRect(SettingsUi.Row);
+		bool on = current == option;
+		bool clicked = Widgets.RadioButtonLabeled(r, labelKey.Translate(), on);
+		TooltipHandler.TipRegion(r, tipKey.Translate());
+		if (clicked && !on)
+			apply();
+		list.Gap(1f);
 	}
 
 	private static void DrawLoadFromDefBlock(Listing_Standard list, QuickSearchFilter filter)
 	{
 		if (!SettingsUi.MatchesKeys(filter, "EM.LoadDefaultsFromDef", "EM.SectionDesc_LoadFromDef"))
 			return;
-		SettingsUi.SectionHeader(list, "EM.SectionDesc_LoadFromDef");
-		Rect rLoad = list.GetRect(UNIT_SIZE);
+		SettingsUi.SectionHeader(list, "EM.SubTab.LoadFromDef", "EM.SectionDesc_LoadFromDef");
+		Rect rLoad = list.GetRect(SettingsUi.Row);
 		if (Widgets.ButtonText(rLoad, "EM.LoadDefaultsFromDef".Translate()))
 			EqualMilkingSettings.ApplyDefaultsFromDef();
 		TooltipHandler.TipRegion(rLoad, "EM.LoadDefaultsFromDefDesc".Translate());
@@ -166,7 +194,7 @@ public class Widget_AdvancedSettings
 			"EM.SectionDesc_IdentityAndMenu", "EM.ProducerRestrictionsHint", "EM.DrugRoleHint",
 			"EM.MenuProlactinShow"))
 			return;
-		SettingsUi.SectionHeader(list, "EM.SectionDesc_IdentityAndMenu");
+		SettingsUi.SectionHeader(list, "EM.SubTab.IdentityAndMenu", "EM.SectionDesc_IdentityAndMenu");
 		GUI.color = Color.gray;
 		list.Label("EM.ProducerRestrictionsHint".Translate());
 		list.Gap(2f);
@@ -188,7 +216,7 @@ public class Widget_AdvancedSettings
 			return;
 		Rect r = list.GetRect(SettingsUi.Row);
 		Widgets.CheckboxLabeled(r, label, ref value, false);
-		list.Gap(2f);
+		list.Gap(1f);
 	}
 
 	private void DrawMastitisBlock(Listing_Standard list, QuickSearchFilter filter)
@@ -198,7 +226,7 @@ public class Widget_AdvancedSettings
 			"EM.MastitisBaseMtbDays", "EM.OverFullnessRiskMultiplier", "EM.HygieneRiskMultiplier",
 			"EM.MastitisMtbDaysMultiplierHumanlike", "EM.MastitisMtbDaysMultiplierAnimal"))
 			return;
-		SettingsUi.SectionHeader(list, "EM.SectionDesc_Mastitis", "EM.AllowMastitisDesc");
+		SettingsUi.SectionHeader(list, "EM.SubTab.Mastitis", "EM.SectionDesc_Mastitis");
 		bool allowMastitis = EqualMilkingSettings.allowMastitis;
 		SettingsUi.Checkbox(list, filter, "EM.AllowMastitis", ref allowMastitis, "EM.AllowMastitisDesc");
 		EqualMilkingSettings.allowMastitis = allowMastitis;
@@ -230,7 +258,7 @@ public class Widget_AdvancedSettings
 		if (!DubsBadHygieneIntegration.IsDubsBadHygieneActive()) return;
 		if (!SettingsUi.MatchesKeys(filter, "EM.SectionDesc_DBH", "EM.DubsBadHygieneSection", "EM.UseDubsBadHygieneForMastitis", "EM.DbhSource_Need", "EM.DbhSource_Room", "EM.DbhSource_FallbackRoom", "EM.DbhMtbHygieneThresholdHint"))
 			return;
-		SettingsUi.SectionHeader(list, "EM.SectionDesc_DBH");
+		SettingsUi.SectionHeader(list, "EM.SubTab.DBH", "EM.SectionDesc_DBH");
 		GUI.color = Color.gray;
 		list.Label("EM.DbhActiveSource".Translate(DubsBadHygieneIntegration.GetDataSourceStatusLabel()));
 		GUI.color = Color.white;
@@ -255,7 +283,7 @@ public class Widget_AdvancedSettings
 			"EM.OverflowFilthSection", "EM.OverflowFilthDefName", "EM.AiPreferHighFullnessTargets",
 			"EM.BreastPoolParamsInToleranceHint"))
 			return;
-		SettingsUi.SectionHeader(list, "EM.SectionDesc_ToleranceOverflow");
+		SettingsUi.SectionHeader(list, "EM.SubTab.ToleranceOverflow", "EM.SectionDesc_ToleranceOverflow");
 		bool allowToleranceAffectMilk = EqualMilkingSettings.allowToleranceAffectMilk;
 		SettingsUi.Checkbox(list, filter, "EM.AllowToleranceAffectMilk", ref allowToleranceAffectMilk, "EM.AllowToleranceAffectMilkDesc");
 		EqualMilkingSettings.allowToleranceAffectMilk = allowToleranceAffectMilk;
@@ -291,7 +319,7 @@ public class Widget_AdvancedSettings
 			"EM.DefaultFlowMultiplierForHumanlike", "EM.BaselineMilkDurationDays", "EM.BirthInducedMilkDurationDays",
 			"EM.LactatingEfficiencyMultiplier", "EM.LactatingGain", "EM.LactatingGainPercent", "EM.BreastPoolParamsHint"))
 			return;
-		SettingsUi.SectionHeader(list, "EM.SectionDesc_BreastPool");
+		SettingsUi.SectionHeader(list, "EM.SubTab.BreastPool", "EM.SectionDesc_BreastPool");
 		GUI.color = Color.gray;
 		list.Label("EM.RjwBreastSizeSectionHint".Translate());
 		GUI.color = Color.white;
@@ -363,7 +391,7 @@ public class Widget_AdvancedSettings
 			"EM.RjwSexSatisfactionAfterNursing", "EM.RjwLactationFertility", "EM.RjwLactatingInSexDesc",
 			"EM.RjwSexBoostLetdown", "EM.RjwSexAddsLactationBoost", "EM.RjwSexLactationBoostDeltaS"))
 			return;
-		SettingsUi.SectionHeader(list, "EM.SectionDesc_RJW");
+		SettingsUi.SectionHeader(list, "EM.SubTab.RJW", "EM.SectionDesc_RJW");
 		SettingsUi.Checkbox(list, filter, "EM.RjwLustFromNursing", ref EqualMilkingSettings.rjwLustFromNursingEnabled, "EM.RjwLustFromNursingDesc");
 		SettingsUi.Checkbox(list, filter, "EM.RjwSexNeedLactatingBonus", ref EqualMilkingSettings.rjwSexNeedLactatingBonusEnabled, "EM.RjwSexNeedLactatingBonusDesc");
 		SettingsUi.Checkbox(list, filter, "EM.RjwSexSatisfactionAfterNursing", ref EqualMilkingSettings.rjwSexSatisfactionAfterNursingEnabled, "EM.RjwSexSatisfactionAfterNursingDesc");

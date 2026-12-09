@@ -2,21 +2,25 @@ using Verse;
 
 namespace Cumpilation
 {
-    /// <summary>数据已统一到 EqualMilkingSettings；此类仅作代理，供 Cumpilation 代码读取。</summary>
+    /// <summary>
+    /// 必须是字段，不能是属性。Menstruation Fluids 的 CumpilationSettingsOverride
+    /// 用 ldsfld/stsfld 写这些成员；属性会在 JIT 时抛 MissingFieldException。
+    /// 存档仍由 EqualMilkingSettings.ExposeData 读写这些字段。
+    /// </summary>
     public class Settings : ModSettings
     {
-        public static bool EnableCumflation { get => MilkCum.Core.EqualMilkingSettings.Cumpilation_EnableCumflation; set => MilkCum.Core.EqualMilkingSettings.Cumpilation_EnableCumflation = value; }
-        public static float GlobalCumflationModifier { get => MilkCum.Core.EqualMilkingSettings.Cumpilation_GlobalCumflationModifier; set => MilkCum.Core.EqualMilkingSettings.Cumpilation_GlobalCumflationModifier = value; }
-        public static bool EnableStuffing { get => MilkCum.Core.EqualMilkingSettings.Cumpilation_EnableStuffing; set => MilkCum.Core.EqualMilkingSettings.Cumpilation_EnableStuffing = value; }
-        public static float GlobalStuffingModifier { get => MilkCum.Core.EqualMilkingSettings.Cumpilation_GlobalStuffingModifier; set => MilkCum.Core.EqualMilkingSettings.Cumpilation_GlobalStuffingModifier = value; }
-        public static bool EnableBukkake { get => MilkCum.Core.EqualMilkingSettings.Cumpilation_EnableBukkake; set => MilkCum.Core.EqualMilkingSettings.Cumpilation_EnableBukkake = value; }
-        public static float GlobaleBukkakeModifier { get => MilkCum.Core.EqualMilkingSettings.Cumpilation_GlobalBukkakeModifier; set => MilkCum.Core.EqualMilkingSettings.Cumpilation_GlobalBukkakeModifier = value; }
-        public static bool EnableFluidGatheringWhileCleaning { get => MilkCum.Core.EqualMilkingSettings.Cumpilation_EnableFluidGatheringWhileCleaning; set => MilkCum.Core.EqualMilkingSettings.Cumpilation_EnableFluidGatheringWhileCleaning = value; }
-        public static float MaxGatheringCheckDistance { get => MilkCum.Core.EqualMilkingSettings.Cumpilation_MaxGatheringCheckDistance; set => MilkCum.Core.EqualMilkingSettings.Cumpilation_MaxGatheringCheckDistance = value; }
-        public static bool EnableProgressingConsumptionThoughts { get => MilkCum.Core.EqualMilkingSettings.Cumpilation_EnableProgressingConsumptionThoughts; set => MilkCum.Core.EqualMilkingSettings.Cumpilation_EnableProgressingConsumptionThoughts = value; }
-        public static bool EnableOscillationMechanics { get => MilkCum.Core.EqualMilkingSettings.Cumpilation_EnableOscillationMechanics; set => MilkCum.Core.EqualMilkingSettings.Cumpilation_EnableOscillationMechanics = value; }
-        public static bool EnableOscillationMechanicsForAnimals { get => MilkCum.Core.EqualMilkingSettings.Cumpilation_EnableOscillationMechanicsForAnimals; set => MilkCum.Core.EqualMilkingSettings.Cumpilation_EnableOscillationMechanicsForAnimals = value; }
-        public static bool EnableCumpilationDebugLogging { get => MilkCum.Core.EqualMilkingSettings.Cumpilation_EnableDebugLogging; set => MilkCum.Core.EqualMilkingSettings.Cumpilation_EnableDebugLogging = value; }
+        public static bool EnableCumflation = true;
+        public static float GlobalCumflationModifier = 1.0f;
+        public static bool EnableStuffing = true;
+        public static float GlobalStuffingModifier = 1.0f;
+        public static bool EnableBukkake = true;
+        public static float GlobaleBukkakeModifier = 1.0f;
+        public static bool EnableFluidGatheringWhileCleaning = true;
+        public static float MaxGatheringCheckDistance = 15.0f;
+        public static bool EnableProgressingConsumptionThoughts = false;
+        public static bool EnableOscillationMechanics = false;
+        public static bool EnableOscillationMechanicsForAnimals = false;
+        public static bool EnableCumpilationDebugLogging = false;
 
         public override void ExposeData()
         {

@@ -73,4 +73,4 @@ description: Check and complete RimWorld Mod Def/XML files against project conve
 ## 补充参考
 
 - 各 Def 类型可用字段与游戏行为见 [reference.md](reference.md)。
-- 若项目内有 `记忆库/docs/`（如《泌乳系统逻辑图》《药品Def变量参考》），补全 Def 时优先遵循其中命名与数值约定；索引见 `记忆库/docs/README.md`。
+- 药品和泌乳相关 Def 对照 `记忆库/药品.md`、`记忆库/逻辑.md`。目录见 `记忆库/README.md`。

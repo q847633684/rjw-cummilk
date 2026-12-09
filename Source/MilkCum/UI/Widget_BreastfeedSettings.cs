@@ -1,11 +1,8 @@
-using System.Collections.Generic;
 using MilkCum.Core;
 using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
 using UnityEngine;
 using Verse;
-
-using static MilkCum.Milk.Helpers.Constants;
 
 namespace MilkCum.UI;
 
@@ -22,84 +19,102 @@ public class Widget_BreastfeedSettings
 		this.mechanoidBreastfeed = mechanoidBreastfeed;
 	}
 
-	/// <summary>主/子 Tab 结构下：仅绘制总览（营养→能量、哺乳时间）。</summary>
+	/// <summary>总览：营养→能量、泌乳饥饿、回吸收、哺乳时长（Listing 统一行距）。</summary>
 	public void DrawOverview(Rect inRect)
 	{
-		inRect = inRect.ContractedBy(UNIT_SIZE / 2);
+		var list = new Listing_Standard { maxOneColumn = true };
+		list.Begin(inRect.ContractedBy(SettingsUi.PanePad));
+
 		string overviewDesc = "EM.BreastfeedOverviewDesc".Translate();
 		if (!string.IsNullOrEmpty(overviewDesc))
 		{
+			Rect tipRow = list.GetRect(22f);
 			GUI.color = Color.gray;
-			Widgets.Label(inRect, overviewDesc);
+			Widgets.LabelFit(tipRow, overviewDesc);
 			GUI.color = Color.white;
-			inRect.y += UNIT_SIZE * 2;
+			TooltipHandler.TipRegion(tipRow, overviewDesc);
+			list.Gap(4f);
 		}
+
 		string bufferEnergy = EqualMilkingSettings.nutritionToEnergyFactor.ToString();
-		Widgets.TextFieldNumericLabeled(new Rect(inRect.x, inRect.y, inRect.width, UNIT_SIZE), "(" + Lang.Join(Lang.Breastfeed, Lang.Mechanoid) + ")" + Lang.Join(Lang.Nutrition, "=>", Lang.Energy, Lang.StatFactor), ref EqualMilkingSettings.nutritionToEnergyFactor, ref bufferEnergy, 1f);
-		inRect.y += UNIT_SIZE * 2;
+		string energyLabel = "(" + Lang.Join(Lang.Breastfeed, Lang.Mechanoid) + ")"
+			+ Lang.Join(Lang.Nutrition, "=>", Lang.Energy, Lang.StatFactor);
+		Widgets.TextFieldNumericLabeled(list.GetRect(SettingsUi.Row), energyLabel,
+			ref EqualMilkingSettings.nutritionToEnergyFactor, ref bufferEnergy, 1f);
+		list.Gap(2f);
+
 		float basisOverview = EqualMilkingSettings.lactationExtraNutritionBasis;
-		Widgets.HorizontalSlider(new Rect(inRect.x, inRect.y, inRect.width, UNIT_SIZE), ref basisOverview, new FloatRange(0f, 300f), "EM.LactationExtraNutritionFactor".Translate(EqualMilkingSettings.lactationExtraNutritionBasis.ToString()), 5f);
+		Widgets.HorizontalSlider(list.GetRect(SettingsUi.Row), ref basisOverview, new FloatRange(0f, 300f),
+			"EM.LactationExtraNutritionFactor".Translate(EqualMilkingSettings.lactationExtraNutritionBasis.ToString()), 5f);
 		EqualMilkingSettings.lactationExtraNutritionBasis = Mathf.RoundToInt(basisOverview);
-		inRect.y += UNIT_SIZE;
-		Widgets.CheckboxLabeled(new Rect(inRect.x, inRect.y, inRect.width, UNIT_SIZE), "EM.ReabsorbNutritionEnabled".Translate(), ref EqualMilkingSettings.reabsorbNutritionEnabled);
-		inRect.y += UNIT_SIZE;
+		list.Gap(2f);
+
+		Widgets.CheckboxLabeled(list.GetRect(SettingsUi.Row), "EM.ReabsorbNutritionEnabled".Translate(),
+			ref EqualMilkingSettings.reabsorbNutritionEnabled);
+		list.Gap(2f);
+
 		float effOverview = EqualMilkingSettings.reabsorbNutritionEfficiency;
-		Widgets.HorizontalSlider(new Rect(inRect.x, inRect.y, inRect.width, UNIT_SIZE), ref effOverview, new FloatRange(0f, 1f), "EM.ReabsorbNutritionEfficiencyLabel".Translate((EqualMilkingSettings.reabsorbNutritionEfficiency * 100f).ToString("F0") + "%"), 0.05f);
+		Widgets.HorizontalSlider(list.GetRect(SettingsUi.Row), ref effOverview, new FloatRange(0f, 1f),
+			"EM.ReabsorbNutritionEfficiencyLabel".Translate((EqualMilkingSettings.reabsorbNutritionEfficiency * 100f).ToString("F0") + "%"), 0.05f);
 		EqualMilkingSettings.reabsorbNutritionEfficiency = Mathf.Clamp01(effOverview);
-		inRect.y += UNIT_SIZE * 2;
+		list.Gap(4f);
+
 		string bufferTime = EqualMilkingSettings.breastfeedTime.ToString();
-		Widgets.TextFieldNumericLabeled(new Rect(inRect.x, inRect.y, inRect.width, UNIT_SIZE), Lang.Join(Lang.Breastfeed, Lang.Time), ref EqualMilkingSettings.breastfeedTime, ref bufferTime, 1f);
+		Widgets.TextFieldNumericLabeled(list.GetRect(SettingsUi.Row), Lang.Join(Lang.Breastfeed, Lang.Time),
+			ref EqualMilkingSettings.breastfeedTime, ref bufferTime, 1f);
+
+		list.End();
 	}
 
-	/// <summary>主/子 Tab 结构下：仅绘制指定子 Tab 内容（0=人形，1=动物，2=机械族），不画内层 Tab 栏。</summary>
+	/// <summary>子 Tab：0=人形，1=动物，2=机械族。</summary>
 	public void DrawTab(Rect inRect, int index)
 	{
-		inRect = inRect.ContractedBy(UNIT_SIZE / 2);
-		DrawTabContent(inRect, index);
+		var list = new Listing_Standard { maxOneColumn = true };
+		list.Begin(inRect.ContractedBy(SettingsUi.PanePad));
+		if (index == 0)
+			SetupHumanlike(list, humanlikeBreastfeed);
+		else if (index == 1)
+			SetupAnimal(list, animalBreastfeed);
+		else if (index == 2)
+			SetupMechanoid(list, mechanoidBreastfeed);
+		list.End();
 	}
 
-	private void DrawTabContent(Rect inRect, int tabIndex)
+	private static void SetupBreastfeed(Listing_Standard list, Breastfeed breastfeed)
 	{
-		float y_Offset = inRect.y;
-		if (tabIndex == 0)
-			SetupHumanlike(inRect, ref y_Offset, humanlikeBreastfeed);
-		else if (tabIndex == 1)
-			SetupAnimal(inRect, ref y_Offset, animalBreastfeed);
-		else if (tabIndex == 2)
-			SetupMechanoid(inRect, ref y_Offset, mechanoidBreastfeed);
+		Widgets.CheckboxLabeled(list.GetRect(SettingsUi.Row), Lang.Join(Lang.Allow, Lang.Breastfeed), ref breastfeed.AllowBreastfeeding);
+		list.Gap(1f);
+		if (!breastfeed.AllowBreastfeeding)
+			return;
+		Widgets.CheckboxLabeled(list.GetRect(SettingsUi.Row), "  " + Lang.Join(Lang.Breastfeed, Lang.Colonist), ref breastfeed.BreastfeedHumanlike);
+		list.Gap(1f);
+		Widgets.CheckboxLabeled(list.GetRect(SettingsUi.Row), "  " + Lang.Join(Lang.Breastfeed, Lang.Animal), ref breastfeed.BreastfeedAnimal);
+		list.Gap(1f);
+		Widgets.CheckboxLabeled(list.GetRect(SettingsUi.Row), "  " + Lang.Join(Lang.Breastfeed, Lang.Mechanoid), ref breastfeed.BreastfeedMechanoid);
+		list.Gap(1f);
 	}
-	private void SetupBreastfeed(Rect inRect, ref float y_Offset, Breastfeed breastfeed)
+
+	private static void SetupHumanlike(Listing_Standard list, HumanlikeBreastfeed breastfeed)
 	{
-		Widgets.CheckboxLabeled(new Rect(inRect.x, y_Offset, inRect.width, UNIT_SIZE), Lang.Join(Lang.Allow, Lang.Breastfeed), ref breastfeed.AllowBreastfeeding);
-		y_Offset += UNIT_SIZE;
-		if (!breastfeed.AllowBreastfeeding) { return; }
-		Widgets.CheckboxLabeled(new Rect(inRect.x + UNIT_SIZE, y_Offset, inRect.width, UNIT_SIZE), Lang.Join(Lang.Breastfeed, Lang.Colonist), ref breastfeed.BreastfeedHumanlike);
-		y_Offset += UNIT_SIZE;
-		Widgets.CheckboxLabeled(new Rect(inRect.x + UNIT_SIZE, y_Offset, inRect.width, UNIT_SIZE), Lang.Join(Lang.Breastfeed, Lang.Animal), ref breastfeed.BreastfeedAnimal);
-		y_Offset += UNIT_SIZE;
-		Widgets.CheckboxLabeled(new Rect(inRect.x + UNIT_SIZE, y_Offset, inRect.width, UNIT_SIZE), Lang.Join(Lang.Breastfeed, Lang.Mechanoid), ref breastfeed.BreastfeedMechanoid);
-		y_Offset += UNIT_SIZE;
+		SetupBreastfeed(list, breastfeed);
+		if (!breastfeed.AllowBreastfeeding)
+			return;
+		Widgets.CheckboxLabeled(list.GetRect(SettingsUi.Row), "  " + Lang.Join(Lang.Overseer, Lang.Breastfeed, Lang.Mechanoid), ref breastfeed.OverseerBreastfeed);
 	}
-	private void SetupHumanlike(Rect inRect, ref float y_Offset, HumanlikeBreastfeed breastfeed)
+
+	private static void SetupAnimal(Listing_Standard list, AnimalBreastfeed breastfeed)
 	{
-		SetupBreastfeed(inRect, ref y_Offset, breastfeed);
-		Widgets.CheckboxLabeled(new Rect(inRect.x + UNIT_SIZE, y_Offset, inRect.width, UNIT_SIZE), Lang.Join(Lang.Overseer, Lang.Breastfeed, Lang.Mechanoid), ref breastfeed.OverseerBreastfeed);
-		y_Offset += UNIT_SIZE;
-	}
-	private void SetupAnimal(Rect inRect, ref float y_Offset, AnimalBreastfeed breastfeed)
-	{
-		SetupBreastfeed(inRect, ref y_Offset, breastfeed);
+		SetupBreastfeed(list, breastfeed);
 		string buffer = breastfeed.BabyAge.ToString();
-		Widgets.TextFieldNumericLabeled(new Rect(inRect.x, y_Offset, inRect.width, UNIT_SIZE), Lang.Join(Lang.Baby, Lang.Age).CapitalizeFirst(), ref breastfeed.BabyAge, ref buffer, 0f);
-		y_Offset += UNIT_SIZE;
-		Widgets.CheckboxLabeled(new Rect(inRect.x, y_Offset, inRect.width, UNIT_SIZE), "EM.AnimalAdultFemaleAlwaysLactating".Translate(), ref EqualMilkingSettings.femaleAnimalAdultAlwaysLactating);
-		y_Offset += UNIT_SIZE;
+		Widgets.TextFieldNumericLabeled(list.GetRect(SettingsUi.Row), Lang.Join(Lang.Baby, Lang.Age).CapitalizeFirst(), ref breastfeed.BabyAge, ref buffer, 0f);
+		list.Gap(1f);
+		Widgets.CheckboxLabeled(list.GetRect(SettingsUi.Row), "EM.AnimalAdultFemaleAlwaysLactating".Translate(), ref EqualMilkingSettings.femaleAnimalAdultAlwaysLactating);
 	}
-	private void SetupMechanoid(Rect inRect, ref float y_Offset, MechanoidBreastfeed breastfeed)
+
+	private static void SetupMechanoid(Listing_Standard list, MechanoidBreastfeed breastfeed)
 	{
-		SetupBreastfeed(inRect, ref y_Offset, breastfeed);
+		SetupBreastfeed(list, breastfeed);
 		string buffer = breastfeed.BabyAge.ToString();
-		Widgets.TextFieldNumericLabeled(new Rect(inRect.x, y_Offset, inRect.width, UNIT_SIZE), Lang.Join(Lang.Baby, Lang.Age).CapitalizeFirst(), ref breastfeed.BabyAge, ref buffer, 0f);
-		y_Offset += UNIT_SIZE;
+		Widgets.TextFieldNumericLabeled(list.GetRect(SettingsUi.Row), Lang.Join(Lang.Baby, Lang.Age).CapitalizeFirst(), ref breastfeed.BabyAge, ref buffer, 0f);
 	}
 }

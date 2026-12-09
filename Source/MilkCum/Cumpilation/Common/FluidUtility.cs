@@ -84,28 +84,7 @@ namespace Cumpilation.Common
         /// <returns>True, if the pawn likes cumflation from traits, quirks or zoophile.</returns>
         public static bool LikesCumflation(Pawn inflated)
         {
-            bool likesCumflation = inflated?.story?.traits?.HasTrait(DefOfs.Cumpilation_LikesCumflation) ?? false;
-            if (likesCumflation)
-            {
-                return likesCumflation;
-            }
-
-
-            //TODO 
-            //1.6 QUIRKS
-            /*
-            string pawn_quirks = CompRJW.Comp(inflated).quirks.ToString();
-            if (pawn_quirks.Contains("Impregnation fetish") ||
-                pawn_quirks.Contains("Teratophile") ||
-                pawn_quirks.Contains("Incubator") ||
-                pawn_quirks.Contains("Breeder") ||
-                pawn_quirks.Contains("Messy") ||
-                xxx.is_zoophile(inflated))
-            {
-                return true;
-            }
-            */
-            return false;
+            return inflated?.story?.traits?.HasTrait(DefOfs.Cumpilation_LikesCumflation) ?? false;
         }
 
 

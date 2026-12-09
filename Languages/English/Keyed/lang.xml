@@ -15,19 +15,21 @@
     <EM.FilterEmpty>No races match this filter.</EM.FilterEmpty>
     <!-- Main / Sub tab labels -->
     <EM.SettingsSubtitle>Presets, pool, health and race milk table — search filters option pages</EM.SettingsSubtitle>
-    <EM.SectionPresets>Presets</EM.SectionPresets>
-    <EM.Tab.General>General</EM.Tab.General>
+    <EM.SectionPresets>Playstyle (pick one)</EM.SectionPresets>
+    <EM.PresetsHint>Radio choice, not checkboxes. Picking one applies that full set; hover for details. You can still tweak options below.</EM.PresetsHint>
+    <EM.PresetCustomHint>Custom (manual tweaks). Pick a preset above to re-apply.</EM.PresetCustomHint>
+    <EM.Tab.General>Basics</EM.Tab.General>
     <EM.Tab.Races>By race</EM.Tab.Races>
     <EM.Tab.MilkAndFluids>Milk &amp; fluids</EM.Tab.MilkAndFluids>
     <EM.Tab.Breastfeed>Breastfeed</EM.Tab.Breastfeed>
-    <EM.Tab.HealthAndRisk>Health &amp; risk</EM.Tab.HealthAndRisk>
+    <EM.Tab.HealthAndRisk>Health</EM.Tab.HealthAndRisk>
     <EM.Tab.EfficiencyAndInterface>Efficiency &amp; interface</EM.Tab.EfficiencyAndInterface>
-    <EM.Tab.IntegrationAndAdvanced>Mods &amp; advanced</EM.Tab.IntegrationAndAdvanced>
+    <EM.Tab.IntegrationAndAdvanced>Mods</EM.Tab.IntegrationAndAdvanced>
     <EM.RjwNotActive>RJW (rim.job.world) is not active — linkage options are hidden.</EM.RjwNotActive>
     <EM.SubTab.Milk>Milk table</EM.SubTab.Milk>
     <EM.SubTab.MilkTags>Milk tags</EM.SubTab.MilkTags>
     <EM.SubTab.RaceOverrides>Race overrides</EM.SubTab.RaceOverrides>
-    <EM.SubTab.Fluids>Fluids (Cumpilation)</EM.SubTab.Fluids>
+    <EM.SubTab.Fluids>Fluids</EM.SubTab.Fluids>
     <EM.SubTab.BreastfeedOverview>Overview</EM.SubTab.BreastfeedOverview>
     <EM.SubTab.Mastitis>Mastitis</EM.SubTab.Mastitis>
     <EM.SubTab.DBH>DBH</EM.SubTab.DBH>
@@ -38,8 +40,8 @@
     <EM.SectionDesc_LoadFromDef>Click to apply key defaults from the EM_Defaults Def (mastitis, tolerance, baseline milk days, etc.) to current save. Does not overwrite race whitelist/blacklist. Other mods can patch that Def to change defaults.</EM.SectionDesc_LoadFromDef>
     <EM.SectionDesc_ToleranceOverflow>Whether tolerance affects milk efficiency and the impact exponent; which filth def spawns when pool overflows; whether milking AI prefers fuller targets. Reference line shows pool model baselines.</EM.SectionDesc_ToleranceOverflow>
     <EM.SectionDesc_IdentityAndMenu>Controls whether right-clicking a pawn of each type shows "Give prolactin", "Breastfeed/suckle", etc. in the float menu. Check by target identity (mechanoid/colonist/slave/prisoner/animal/misc) to reduce clutter.</EM.SectionDesc_IdentityAndMenu>
-    <EM.SectionDesc_DefaultByRole>These are the defaults for this role (colonist/slave/prisoner/animal/mechanoid/entity). New or unset pawns use these; you can override per pawn in the Milk main table.</EM.SectionDesc_DefaultByRole>
-    <EM.SectionDesc_MilkingSelf>"Milking (self)": allow this role to milk themselves (auto take milk-self job). Off = only others can milk them or manual assign. The Milk table column overrides per pawn.</EM.SectionDesc_MilkingSelf>
+    <EM.Milk_CanBeFed>Can be fed</EM.Milk_CanBeFed>
+    <EM.Milk_CanBeFedTip>Allow auto nursing: caregivers may auto-breastfeed this baby/young pawn. Different from "Specify" (producer whitelist of who may use my milk).</EM.Milk_CanBeFedTip>
     <EM.SubTab.Efficiency>Efficiency</EM.SubTab.Efficiency>
     <EM.SectionDesc_Efficiency>Efficiency and milk amount multipliers by lactation severity; consciousness/manipulation/moving gain and cap percent; whether adult female animals are always lactating. Affects only this mod's lactation and milk output.</EM.SectionDesc_Efficiency>
     <EM.LactationEfficiencyMovedHint>Lactation efficiency and consciousness/manipulation/moving gain are under Integration → Breast &amp; pool, with capacity, flow and remaining days. Only animal "always lactating" remains here.</EM.LactationEfficiencyMovedHint>
@@ -50,7 +52,7 @@
     <EM.SubTab.RJW>RJW</EM.SubTab.RJW>
     <EM.SubTab.GenesAndAdvanced>Genes &amp; advanced</EM.SubTab.GenesAndAdvanced>
     <EM.SubTab.BreastPool>Breast &amp; pool</EM.SubTab.BreastPool>
-    <EM.BreastfeedOverviewDesc>Who can feed whom is set below by humanlike / animal / mechanoid. Single feeding duration and mechanoid nutrition→energy here.</EM.BreastfeedOverviewDesc>
+    <EM.BreastfeedOverviewDesc>Three layers: (1) this page — race feed targets; (2) Milk table — Can be fed; (3) Specify — self hand/machine and others suckle / hand / machine / eat. Industrial milking uses hand/machine lists; suckling uses suckle list.</EM.BreastfeedOverviewDesc>
     <EM.LactationExtraNutritionFactor>Lactation extra hunger: {0} (0=off, 150=1:1, 300=double)</EM.LactationExtraNutritionFactor>
     <EM.BreastfeedCapacityFactor>Breastfeed capacity factor</EM.BreastfeedCapacityFactor>
     <EM.MilkingWorkTotalBase>Milking work total base</EM.MilkingWorkTotalBase>
@@ -61,16 +63,47 @@
     <EM.LactatingEfficiencyMultiplier>Milking &amp; nursing yield multiplier: {0}</EM.LactatingEfficiencyMultiplier>
     <EM.LactatingEfficiencyMultiplierDesc>How much milk one milking or one nursing/suckling yields (default 1.25). Higher = more milk per squeeze or per feed at the same pool fullness. Does not change how fast the pool fills (that is «Flow multiplier» above). More prolactin / higher Lactating stacks = this multiplier stacks more.</EM.LactatingEfficiencyMultiplierDesc>
     <EM.FedByColumnTip>For the pawn being fed: choose which lactating pawns are allowed to feed this one. Empty list = any; non-empty = only listed.</EM.FedByColumnTip>
-    <EM.ProducerRestrictionsColumn>Who can use my milk / eat my milk or cum products</EM.ProducerRestrictionsColumn>
-    <EM.ProducerRestrictionsColumnTip>Female (lactating): who can use my milk, who can eat my milk products. Male: who can eat my cum products. Different from "Fed by" which is set on the baby.</EM.ProducerRestrictionsColumnTip>
+    <EM.ProducerRestrictionsColumn>Self milk + who may suckle / hand-milk / machine-milk / eat products</EM.ProducerRestrictionsColumn>
+    <EM.ProducerRestrictionsColumnTip>Top: self hand/machine milking. Table: suckle, hand milk, machine milk, eat products (milk &amp; cum share eat). Different from "Can be fed" on the baby.</EM.ProducerRestrictionsColumnTip>
     <EM.ProducerRestrictionsTitle>{0}'s restrictions</EM.ProducerRestrictionsTitle>
-    <EM.WhoCanSuckleFromMe>Who can use my milk</EM.WhoCanSuckleFromMe>
-    <EM.WhoCanSuckleFromMeDefault>List below is pre-filled with children and partner by default; add or remove as needed.</EM.WhoCanSuckleFromMeDefault>
+    <EM.WhoCanSuckleFromMe>Who can suckle my milk</EM.WhoCanSuckleFromMe>
+    <EM.WhoCanSuckleFromMeDefault>First open pre-fills children and partner on suckle only; clearing does not auto-refill. Hand/machine/eat are never pre-filled. Candidates follow Settings → Breastfeed for suckle.</EM.WhoCanSuckleFromMeDefault>
+    <EM.RestrictSelfHand>Self · hand</EM.RestrictSelfHand>
+    <EM.RestrictSelfHandTip>Allow this pawn to milk themselves by hand (no milking bench).</EM.RestrictSelfHandTip>
+    <EM.RestrictSelfMachine>Self · machine</EM.RestrictSelfMachine>
+    <EM.RestrictSelfMachineTip>Allow self-milking at a milking bench. With hand also on: only use a bench within ~28 cells, else hand. Machine-only: any reachable bench on the map.</EM.RestrictSelfMachineTip>
+    <EM.RestrictUnifiedHintShort>Suckle / hand / machine / eat (eat empty=self only). Hover for details.</EM.RestrictUnifiedHintShort>
+    <EM.RestrictUnifiedHintCumShort>Who may eat cum products (empty=self only). Hover for details.</EM.RestrictUnifiedHintCumShort>
+    <EM.RestrictUnifiedHint>Columns: suckle (mouth), hand milk, machine milk, eat products. Eat defaults unchecked (empty = self only); milk and cum share that list. Self hand/machine are the two checks above the table.</EM.RestrictUnifiedHint>
+    <EM.RestrictUnifiedHintCum>Cum products: who may eat them. Default unchecked = self only. Same list field as milk products.</EM.RestrictUnifiedHintCum>
+    <EM.RestrictColRelation>Relation</EM.RestrictColRelation>
+    <EM.RestrictColRelationTip>Kinship to this producer. Children/spouse are pre-checked on suckle the first time (not hand/machine/eat).</EM.RestrictColRelationTip>
+    <EM.RestrictRelNone>None</EM.RestrictRelNone>
+    <EM.RestrictColSuckle>Suckle</EM.RestrictColSuckle>
+    <EM.RestrictColHand>Hand</EM.RestrictColHand>
+    <EM.RestrictColHandTip>Who may milk this producer by hand.</EM.RestrictColHandTip>
+    <EM.RestrictColMachine>Machine</EM.RestrictColMachine>
+    <EM.RestrictColMachineTip>Who may milk at a milking bench. With hand also checked: only a bench within ~28 cells of the producer, else hand. Machine-only: any reachable bench.</EM.RestrictColMachineTip>
+    <EM.RestrictColConsume>Eat</EM.RestrictColConsume>
+    <EM.RestrictColConsumeCum>Eat cum</EM.RestrictColConsumeCum>
+    <EM.RestrictFilterAll>All</EM.RestrictFilterAll>
+    <EM.RestrictFilterHumanlike>Humanlike</EM.RestrictFilterHumanlike>
+    <EM.RestrictFilterAnimal>Animal</EM.RestrictFilterAnimal>
+    <EM.RestrictFilterMechanoid>Mechanoid</EM.RestrictFilterMechanoid>
+    <EM.RestrictFilterChecked>Checked only</EM.RestrictFilterChecked>
+    <EM.RestrictEmpty>No matches. Try another chip or clear search; or enable target types under Settings → Breastfeed.</EM.RestrictEmpty>
+    <EM.RestrictColSummary>{0}/{1}/{2}/{3}</EM.RestrictColSummary>
+    <EM.RestrictColSummaryTip>Suckle {0} · hand {1} · machine {2} · eat {3} (eat empty = self only). Click to edit.</EM.RestrictColSummaryTip>
+    <EM.RestrictColSummaryEatOnly>E{0}</EM.RestrictColSummaryEatOnly>
+    <EM.RestrictColSummaryEatOnlyTip>Eat-products list: {0} (empty = self only). Click to edit.</EM.RestrictColSummaryEatOnlyTip>
+    <EM.FailNotOnSuckleList>You are not on {0}'s suckle list (Milk table → Specify).</EM.FailNotOnSuckleList>
+    <EM.FailNotOnMilkList>You are not on {0}'s hand/machine milk list (Milk table → Specify).</EM.FailNotOnMilkList>
+    <EM.FailNoMilkingMachine>No reachable milking bench (only machine milking is allowed for this target).</EM.FailNoMilkingMachine>
     <EM.WhoCanUseMyMilkProducts>Who can eat my milk products</EM.WhoCanUseMyMilkProducts>
-    <EM.WhoCanUseMyMilkProductsDefault>Default: only me. Add pawns to also allow them to eat my milk or food made from my milk.</EM.WhoCanUseMyMilkProductsDefault>
+    <EM.WhoCanUseMyMilkProductsDefault>Default unchecked = self only. Checked humanlikes may eat milk or milk-made food. Animals/mechs are not listed.</EM.WhoCanUseMyMilkProductsDefault>
     <EM.WhoCanUseMyCumProducts>Who can eat my cum products</EM.WhoCanUseMyCumProducts>
-    <EM.WhoCanUseMyCumProductsDefault>Default: only me. Add pawns to also allow them to eat my cum or cum-based products.</EM.WhoCanUseMyCumProductsDefault>
-    <EM.ProducerRestrictionsHint>Female: who can use my milk, who can eat my milk products. Male: who can eat my cum products. Set per producer in the Milk table — click "Specify" (…) on the row.</EM.ProducerRestrictionsHint>
+    <EM.WhoCanUseMyCumProductsDefault>Default unchecked = self only. Checked humanlikes may eat cum products. Shares the milk-products list; no animals/mechs.</EM.WhoCanUseMyCumProductsDefault>
+    <EM.ProducerRestrictionsHint>Specify window: self hand/machine; others suckle / hand / machine / eat products. Open from the Milk table "Specify" column.</EM.ProducerRestrictionsHint>
     <EM.HealthTabRestrictionsButton>Who can use my milk / milk or cum products</EM.HealthTabRestrictionsButton>
     <EM.Specify>Specify</EM.Specify>
     <EM.DrugRoleHint>To enter lactation: Prolactin or Lucilactin. To boost milk output when already lactating: Galactogogues.</EM.DrugRoleHint>
@@ -140,21 +173,21 @@
     <EM.DevModeNoGame>Not in play. Open a save to see selected pawn lactation info.</EM.DevModeNoGame>
     <EM.LoadDefaultsFromDef>Load defaults from Def</EM.LoadDefaultsFromDef>
     <EM.LoadDefaultsFromDefDesc>Apply key default values from the EM_Defaults Def (other mods can patch that Def to change defaults). Does not overwrite race lists.</EM.LoadDefaultsFromDefDesc>
-    <EM.PresetSimple>Preset: Simple</EM.PresetSimple>
-    <EM.PresetSimpleDesc>Recommended default. Dual-pool lactation + producer rules + Cumflation/gathering. Turns OFF four-layer realism (pressure, letdown, inflammation, hormone saturation, tissue adaptation, milk quality, dynamic tolerance) and Oscillation/extra consumption thoughts.</EM.PresetSimpleDesc>
+    <EM.PresetSimple>Simple</EM.PresetSimple>
+    <EM.PresetSimpleDesc>Recommended default. Dual-pool lactation on; complex realism (pressure, letdown, inflammation, etc.) and extra thoughts off. Best for getting started.</EM.PresetSimpleDesc>
     <EM.PresetSimpleApplied>Applied Simple preset.</EM.PresetSimpleApplied>
-    <EM.PresetRealistic>Preset: Realistic</EM.PresetRealistic>
-    <EM.PresetRealisticDesc>One-click four-layer realism: pressure, letdown reflex, inflammation, hormone saturation, tissue adaptation, milk quality, and dynamic tolerance. Also enables sex→letdown (R only). Oscillation stays off (optional satellite under Cumpilation).</EM.PresetRealisticDesc>
+    <EM.PresetRealistic>Realistic</EM.PresetRealistic>
+    <EM.PresetRealisticDesc>Full lactation realism: pressure, letdown, inflammation, hormones, tissue adaptation, milk quality, tolerance, and more. Use when you want the detailed sim.</EM.PresetRealisticDesc>
     <EM.PresetRealisticApplied>Applied Realistic preset.</EM.PresetRealisticApplied>
-    <EM.PresetRanch>Preset: Ranch</EM.PresetRanch>
-    <EM.PresetRanchDesc>Industrial/ranch focus: four-layer off; prefer high-fullness milking; animal mastitis on. Good with milking stations and milk pipes. Oscillation stays off.</EM.PresetRanchDesc>
+    <EM.PresetRanch>Ranch</EM.PresetRanch>
+    <EM.PresetRanchDesc>Industrial milking: keeps systems simple, prefers milking fuller pools, allows animal mastitis. Good with milking stations and pipes.</EM.PresetRanchDesc>
     <EM.PresetRanchApplied>Applied Ranch preset.</EM.PresetRanchApplied>
     <EM.AlertNearOverflowLabel>Near milk overflow</EM.AlertNearOverflowLabel>
     <EM.AlertNearOverflowDesc>These colonists are near full pool, engorged, or have elevated mastitis risk — milk soon, improve hygiene, or treat.</EM.AlertNearOverflowDesc>
     <EM.AlertPipeDisconnectedLabel>Milking station not piped</EM.AlertPipeDisconnectedLabel>
     <EM.AlertPipeDisconnectedDesc>Colony animals are lactating, but these milking stations are not connected to a milk pipe storage. Animal milk can go into the pipe network when connected.</EM.AlertPipeDisconnectedDesc>
     <EM.ProlactinPoolDesc>Raises lactation drive L (after tolerance E_tol), which fills the dual milk pools over time. Does not by itself grant permanent lactation. Stacks with tolerance/addiction as chemical.</EM.ProlactinPoolDesc>
-    <EM.TipProducerRules>Allowed sucklers: {0} · product consumers: {1} (0 consumers = owner only)</EM.TipProducerRules>
+    <EM.TipProducerRules>Suckle {0} · hand {1} · machine {2} · eat {3} (eat 0 = owner only)</EM.TipProducerRules>
     <EM.MilkQualityValueFactor>market ×{0}</EM.MilkQualityValueFactor>
     <EM.MilkQualityLabelGood>quality {0}</EM.MilkQualityLabelGood>
     <EM.MilkQualityLabelPoor>poor {0}</EM.MilkQualityLabelPoor>
@@ -293,8 +326,6 @@
     <EM.Milk_SealCumTip>Whether to seal and prevent natural cum leakage. Only for humanlike pawns with vagina.</EM.Milk_SealCumTip>
     <EM.Milk_AllowDeflate>Allow deflate</EM.Milk_AllowDeflate>
     <EM.Milk_AllowDeflateTip>Whether this pawn may take deflate jobs (to bucket / clean / ground). Off = no auto deflate.</EM.Milk_AllowDeflateTip>
-    <EM.DefaultSetting_CanBeFed>Allow auto-fed (nursing)</EM.DefaultSetting_CanBeFed>
-    <EM.DefaultSetting_CanBeFedTip>When this pawn is a baby/child: allow caregivers to auto breastfeed them. Off = they won't be chosen as nursing targets.</EM.DefaultSetting_CanBeFedTip>
     <EM.SectionDesc_OptionalBridges>Optional mod bridges</EM.SectionDesc_OptionalBridges>
     <EM.SectionDesc_OptionalBridgesDesc>Soft links to Privacy Please, Menstruation, Sexperience, Quirks, and DBH hot springs. Safe to leave on; no-ops if those mods are absent.</EM.SectionDesc_OptionalBridgesDesc>
     <EM.EnableMilkingPrivacyBridge>Milking privacy (Privacy Please)</EM.EnableMilkingPrivacyBridge>

@@ -1,0 +1,14 @@
+---
+description: 本 mod 只支持 RimWorld 1.7
+alwaysApply: true
+---
+
+# 只支持 RimWorld 1.7
+
+rjw-cummilk 只做 RimWorld 1.7。不要加 1.6、1.5 或更早版本的加载、编译配置或 `#if` 分支。
+
+- `LoadFolders`、`supportedVersions`、程序集输出只保留 `Versions/1.7`。
+- 原版 API 按 1.7 直接写。不要为旧版本再留一套类型名或方法签名。
+- 本机若没有 RJW 的 1.7 DLL，编译引用可以继续指向现有 RJW DLL。那不是再支持旧版游戏。
+
+详见本规则。不要再为这件事单写一份记忆。

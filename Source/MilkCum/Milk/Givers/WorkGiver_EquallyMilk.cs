@@ -9,57 +9,87 @@ using Verse;
 using Verse.AI;
 
 namespace MilkCum.Milk.Givers;
+
 [StaticConstructorOnStartup]
 public class WorkGiver_EquallyMilk : WorkGiver_Milk
 {
-    protected override CompHasGatherableBodyResource GetComp(Pawn animal)
-    {
-        return animal.CompEquallyMilkable();
-    }
+	protected override CompHasGatherableBodyResource GetComp(Pawn animal)
+	{
+		return animal.CompEquallyMilkable();
+	}
 
-    public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
-    {
-        Pawn target = t as Pawn ?? t?.TryGetComp<CompEntityHolder>()?.HeldPawn;
-        if (target == null
-        || target == pawn
-        || target.IsForbiddenHeld(pawn)
-        || target.InAggroMentalState
-        || target.IsFormingCaravan()
-        || !target.CanCasuallyInteractNow(false, true) //Allow sleeping pawns to be milked
-        || target.CurJob?.GetTarget(TargetIndex.A).Thing is Pawn //Prevent interrupt the other pawn's job on other pawns e.g.milking, tend, etc.
-        || !target.IsLactating()
-        || !ExtensionHelper.IsAllowedSuckler(target, pawn)
-        || target.GetDefaultMilkSetting() == null
-        || (target.CurJob?.GetTarget(TargetIndex.A).Thing is Building building && building is not Building_Bed)) //TODO properly detect continuous jobs
-        {
-            return false;
-        }
-        CompEquallyMilkable comp = target.CompEquallyMilkable();
-        if (comp?.ActiveAndFull == true)
-        {
-            // 只读 Cumflation，勿在 HasJobOnThing 里创建 hediff（审查 1.2）
-            var cumflation = Cumpilation.Cumflation.CumflationUtility.TryGetCumflationHediff(target);
-            if (cumflation != null && cumflation.Severity > 0.75f && comp.Fullness < comp.maxFullness * 0.75f && !forced)
-            {
-                return false;
-            }
-            return pawn.CanReserve(target, 1, -1, null, forced);
-        }
-        return false;
-    }
+	public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
+	{
+		Pawn target = t as Pawn ?? t?.TryGetComp<CompEntityHolder>()?.HeldPawn;
+		if (target == null
+			|| target == pawn
+			|| target.IsForbiddenHeld(pawn)
+			|| target.InAggroMentalState
+			|| target.IsFormingCaravan()
+			|| !target.CanCasuallyInteractNow(false, true)
+			|| target.CurJob?.GetTarget(TargetIndex.A).Thing is Pawn
+			|| !target.IsLactating()
+			|| target.GetDefaultMilkSetting() == null
+			|| (target.CurJob?.GetTarget(TargetIndex.A).Thing is Building building && building is not Building_Bed))
+		{
+			return false;
+		}
 
-    public override bool ShouldSkip(Pawn pawn, bool forced = false)
-    {
-        foreach (Pawn target in PotentialWorkThingsGlobal(pawn).OfType<Pawn>())
-        {
-            CompEquallyMilkable comp = target.CompEquallyMilkable();
-            if (comp?.ActiveAndFull == true)
-            {
-                return false;
-            }
-        }
-        return true;
-    }
+		bool hand = ExtensionHelper.IsAllowedHandMilker(target, pawn);
+		bool machine = ExtensionHelper.IsAllowedMachineMilker(target, pawn);
+		if (!hand && !machine)
+		{
+			if (forced)
+				JobFailReason.Is("EM.FailNotOnMilkList".Translate(target.LabelShort));
+			return false;
+		}
+
+		Building_Milking spot = ExtensionHelper.PickMilkingSpot(pawn, target, hand, machine);
+		if (machine && !hand && spot == null)
+		{
+			if (forced)
+				JobFailReason.Is("EM.FailNoMilkingMachine".Translate());
+			return false;
+		}
+
+		CompEquallyMilkable comp = target.CompEquallyMilkable();
+		if (comp?.ActiveAndFull == true)
+		{
+			var cumflation = Cumpilation.Cumflation.CumflationUtility.TryGetCumflationHediff(target);
+			if (cumflation != null && cumflation.Severity > 0.75f && comp.Fullness < comp.maxFullness * 0.75f && !forced)
+			{
+				return false;
+			}
+			return pawn.CanReserve(target, 1, -1, null, forced);
+		}
+		return false;
+	}
+
+	public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
+	{
+		Pawn target = t as Pawn ?? t?.TryGetComp<CompEntityHolder>()?.HeldPawn;
+		if (target == null || !HasJobOnThing(pawn, t, forced)) return null;
+
+		bool hand = ExtensionHelper.IsAllowedHandMilker(target, pawn);
+		bool machine = ExtensionHelper.IsAllowedMachineMilker(target, pawn);
+		Building_Milking spot = ExtensionHelper.PickMilkingSpot(pawn, target, hand, machine);
+		if (machine && !hand && spot == null) return null;
+		return JobMaker.MakeJob(JobDef, target, spot);
+	}
+
+	public override bool ShouldSkip(Pawn pawn, bool forced = false)
+	{
+		foreach (Pawn target in PotentialWorkThingsGlobal(pawn).OfType<Pawn>())
+		{
+			CompEquallyMilkable comp = target.CompEquallyMilkable();
+			if (comp?.ActiveAndFull == true)
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
 	public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
 	{
 		IEnumerable<Thing> colony = pawn.Map.AllColonyPawns();
@@ -67,7 +97,6 @@ public class WorkGiver_EquallyMilk : WorkGiver_Milk
 		{
 			return colony;
 		}
-		// 优先满度更高的目标，减少溢出
 		return colony
 			.OrderByDescending(t =>
 			{

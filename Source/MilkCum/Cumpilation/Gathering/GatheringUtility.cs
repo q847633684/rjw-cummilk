@@ -197,8 +197,6 @@ namespace Cumpilation.Gathering
 
             if (origin.Map == null) return results;
             if (origin.GetRoom() == null) return results;
-            //1.6 Fix 
-            //if (origin.PositionHeld == null) return results;
             if (!origin.PositionHeld.InBounds(origin.Map)) return results;
             if (origin.IsBrokenDown()) return results;
 

@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <!-- 按 Configuration 分版本输出，避免 1.6 加载 net10 DLL（复审 N3） -->
+    <!-- 输出到 Versions/1.7/Integrations/PipeSystem/Assemblies -->
     <AssemblyName>MilkCum_PipeSystem</AssemblyName>
     <OutDir>../../Versions/$(Configuration)/Integrations/PipeSystem/Assemblies/</OutDir>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
