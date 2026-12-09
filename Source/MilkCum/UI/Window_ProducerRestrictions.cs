@@ -375,13 +375,20 @@ public class Window_ProducerRestrictions : Window
 	{
 		if (comp == null) return;
 
+		// 每帧各算一次部位口径，避免反复 GetBreastPoolEntries / GetGenitalsWithFluids
+		bool showMilk = producer.ShowsMilkRestrictionColumns();
+		bool hasCum = producer.HasOrgasmFluidGenitals();
+		ConsumeLabelMode mode = showMilk && hasCum
+			? ConsumeLabelMode.Both
+			: hasCum ? ConsumeLabelMode.Cum : ConsumeLabelMode.Milk;
+
 		float y = inRect.y;
 		Text.Font = GameFont.Medium;
 		Widgets.Label(new Rect(inRect.x, y, inRect.width, 32f), "EM.ProducerRestrictionsTitle".Translate(producer.LabelShort));
 		Text.Font = GameFont.Small;
 		y += 34f;
 
-		if (ShowMilkColumns)
+		if (showMilk)
 		{
 			comp.EnsureMilkSettings();
 			MilkSettings ms = comp.MilkSettings;
@@ -400,25 +407,26 @@ public class Window_ProducerRestrictions : Window
 
 		GUI.color = Color.gray;
 		Rect hintRect = new(inRect.x, y, inRect.width, HintH);
-		string hintShort = ConsumeMode switch
+		string hintShort = mode switch
 		{
 			ConsumeLabelMode.Cum => "EM.RestrictUnifiedHintCumShort".Translate(),
 			ConsumeLabelMode.Both => "EM.RestrictUnifiedHintBothShort".Translate(),
 			_ => "EM.RestrictUnifiedHintShort".Translate(),
 		};
-		string hintFull = ConsumeMode switch
+		string hintFull = mode switch
 		{
 			ConsumeLabelMode.Cum => "EM.RestrictUnifiedHintCum".Translate(),
 			ConsumeLabelMode.Both => "EM.RestrictUnifiedHintBoth".Translate(),
 			_ => "EM.RestrictUnifiedHint".Translate(),
 		};
-		hintFull += "\n\n" + "EM.WhoCanSuckleFromMeDefault".Translate()
-			+ "\n\n" + ConsumeMode switch
-			{
-				ConsumeLabelMode.Cum => "EM.WhoCanUseMyCumProductsDefault".Translate(),
-				ConsumeLabelMode.Both => "EM.WhoCanUseMyBothProductsDefault".Translate(),
-				_ => "EM.WhoCanUseMyMilkProductsDefault".Translate(),
-			};
+		if (showMilk)
+			hintFull += "\n\n" + "EM.WhoCanSuckleFromMeDefault".Translate();
+		hintFull += "\n\n" + mode switch
+		{
+			ConsumeLabelMode.Cum => "EM.WhoCanUseMyCumProductsDefault".Translate(),
+			ConsumeLabelMode.Both => "EM.WhoCanUseMyBothProductsDefault".Translate(),
+			_ => "EM.WhoCanUseMyMilkProductsDefault".Translate(),
+		};
 		Widgets.Label(hintRect, hintShort);
 		TooltipHandler.TipRegion(hintRect, hintFull);
 		GUI.color = Color.white;
@@ -437,7 +445,7 @@ public class Window_ProducerRestrictions : Window
 			InvalidateRows();
 		y += Mathf.Max(chipH, QuickSearchWidget.WidgetHeight) + 6f;
 
-		int checkCols = ShowMilkColumns ? 4 : 1;
+		int checkCols = showMilk ? 4 : 1;
 		float checksW = checkCols * CheckColW;
 		float rightFixed = RelColW + checksW;
 		// 表头与行统一按扣滚动条槽宽布局，避免标题相对红叉右偏
@@ -451,7 +459,7 @@ public class Window_ProducerRestrictions : Window
 		float cx = head.xMax - checksW;
 		Text.Anchor = TextAnchor.MiddleCenter;
 		Breastfeed bfHead = PolicyFor(producer, out bool overseerBfHead);
-		if (ShowMilkColumns)
+		if (showMilk)
 		{
 			DrawHeaderCheck(ref cx, head.y,
 				"EM.RestrictColSuckle".Translate(), "EM.WhoCanSuckleFromMe".Translate(),
@@ -470,13 +478,13 @@ public class Window_ProducerRestrictions : Window
 					|| (comp.allowedHandMilkers?.Contains(p) ?? false)
 					|| (comp.allowedMachineMilkers?.Contains(p) ?? false));
 		}
-		string consumeLabel = ConsumeMode switch
+		string consumeLabel = mode switch
 		{
 			ConsumeLabelMode.Cum => "EM.RestrictColConsumeCum".Translate(),
 			ConsumeLabelMode.Both => "EM.RestrictColConsumeBoth".Translate(),
 			_ => "EM.RestrictColConsume".Translate(),
 		};
-		string consumeTip = ConsumeMode switch
+		string consumeTip = mode switch
 		{
 			ConsumeLabelMode.Cum => "EM.WhoCanUseMyCumProducts".Translate(),
 			ConsumeLabelMode.Both => "EM.WhoCanUseMyBothProducts".Translate(),
@@ -516,7 +524,7 @@ public class Window_ProducerRestrictions : Window
 			GUI.color = Color.white;
 
 			float checkX = row.xMax - checksW;
-			if (ShowMilkColumns)
+			if (showMilk)
 			{
 				bool canSuckle = IsSucklerCandidate(p, bf, overseerBf)
 					|| (comp.allowedSucklers?.Contains(p) ?? false);
