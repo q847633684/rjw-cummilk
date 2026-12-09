@@ -516,6 +516,9 @@
             不走 Gathered（避免心情/适应轰炸）。见 记忆库/逻辑.md §12.10。
             </summary>
         </member>
+        <member name="F:MilkCum.Milk.Comps.Comp_PortableBreastPump.bufferedMilkQuality">
+            <summary>本缓冲周期内抽到的最差质量（跨 RareTick / 胸对取 min）；&lt;0 未取样。</summary>
+        </member>
         <member name="T:MilkCum.Milk.Comps.HediffComp_AbsorptionDelayTip">
             <summary>吸收延迟 hediff 悬停时显示距最早一批泌乳生效的剩余时间。见 记忆库/逻辑.md。</summary>
         </member>
@@ -1282,6 +1285,9 @@
         </member>
         <member name="T:MilkCum.Milk.Ideology.RitualOutcomeEffectWorker_EM_MilkingCeremony">
             <summary>共沐哺乳/定期收奶：仪式结束后按 progress 给泌乳参与者喷乳刺激 + 短时 hediff。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Jobs.JobDriver_ActiveSuckle.KeepPartnerWaitingAtSpot">
+            <summary>目标先到约会点后 Goto 会结束变 Idle；改为短等，避免被别的工作拉走。</summary>
         </member>
         <member name="F:MilkCum.Milk.Jobs.JobDriver_EquallyMilk.workTotal">
             <summary>按容量量化：本次挤奶所需工作量，由 MilkAmount 与池满度计算。</summary>

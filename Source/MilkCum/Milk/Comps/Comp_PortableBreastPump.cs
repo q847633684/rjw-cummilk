@@ -17,6 +17,8 @@ public class Comp_PortableBreastPump : ThingComp
 
 	bool autoPump = true;
 	float storedMilk;
+	/// <summary>本缓冲周期内抽到的最差质量（跨 RareTick / 胸对取 min）；&lt;0 未取样。</summary>
+	float bufferedMilkQuality = -1f;
 	readonly List<string> drainedKeys = new();
 
 	public override void PostExposeData()
@@ -24,6 +26,7 @@ public class Comp_PortableBreastPump : ThingComp
 		base.PostExposeData();
 		Scribe_Values.Look(ref autoPump, "EM.PortablePumpAuto", true);
 		Scribe_Values.Look(ref storedMilk, "EM.PortablePumpStored", 0f);
+		Scribe_Values.Look(ref bufferedMilkQuality, "EM.PortablePumpQuality", -1f);
 	}
 
 	public override void CompTickRare()
@@ -48,6 +51,7 @@ public class Comp_PortableBreastPump : ThingComp
 		if (drained <= 0f) return;
 
 		storedMilk += drained;
+		AccumulateBufferedQuality(MilkQualityHelper.QualityForGather(wearer, drainedKeys));
 
 		var lact = wearer.LactatingHediffWithComps();
 		lact?.OnGatheredLetdownByKeys(drainedKeys, Props.letdownMult);
@@ -60,6 +64,11 @@ public class Comp_PortableBreastPump : ThingComp
 			storedMilk -= 1f;
 			if (storedMilk < 0f) storedMilk = 0f;
 			TryEmitOneUnit(wearer);
+		}
+		if (storedMilk <= 1e-4f)
+		{
+			storedMilk = 0f;
+			bufferedMilkQuality = -1f;
 		}
 	}
 
@@ -82,19 +91,25 @@ public class Comp_PortableBreastPump : ThingComp
 			thing.Destroy();
 	}
 
+	void AccumulateBufferedQuality(float sample)
+	{
+		if (sample < 0f) return;
+		bufferedMilkQuality = bufferedMilkQuality < 0f
+			? sample
+			: Mathf.Min(bufferedMilkQuality, sample);
+	}
+
 	void StampProducer(Pawn pawn, Thing thing)
 	{
 		if (thing.TryGetComp<CompShowProducer>() is not CompShowProducer show) return;
+		// 标签只影响 TransformLabel；关掉人名显示仍须记录产主，否则白名单/陌生人记忆失效
 		if (pawn.RaceProps.Humanlike)
 		{
-			if (EqualMilkingSettings.HasRaceTag(thing))
-				show.producerKind = pawn.kindDef;
-			if (EqualMilkingSettings.HasPawnTag(thing))
-				show.producer = pawn;
+			show.producer = pawn;
+			show.producerKind = pawn.kindDef;
 		}
-		float milkQ = MilkQualityHelper.QualityForGather(pawn, drainedKeys);
-		if (milkQ >= 0f)
-			show.milkQuality = milkQ;
+		if (bufferedMilkQuality >= 0f)
+			show.milkQuality = bufferedMilkQuality;
 	}
 
 	public override string CompInspectStringExtra()

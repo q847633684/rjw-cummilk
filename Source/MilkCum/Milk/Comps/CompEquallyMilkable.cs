@@ -924,12 +924,11 @@ public class CompEquallyMilkable : CompMilkable
                 float milkQ = MilkQualityHelper.QualityForGather(pawn, drainedKeys);
                 if (thing.TryGetComp<CompShowProducer>() is CompShowProducer compShowProducer)
                 {
+                    // 标签只影响 TransformLabel；关掉显示仍记录产主（权限/陌生人记忆）
                     if (pawn.RaceProps.Humanlike)
                     {
-                        if (EqualMilkingSettings.HasRaceTag(thing))
-                            compShowProducer.producerKind = pawn.kindDef;
-                        if (EqualMilkingSettings.HasPawnTag(thing))
-                            compShowProducer.producer = pawn;
+                        compShowProducer.producer = pawn;
+                        compShowProducer.producerKind = pawn.kindDef;
                     }
                     if (milkQ >= 0f)
                         compShowProducer.milkQuality = milkQ;

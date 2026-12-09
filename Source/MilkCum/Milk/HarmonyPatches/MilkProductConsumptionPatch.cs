@@ -112,6 +112,8 @@ public static class Patch_PostIngested_PartnerAteMyProduct
 	static void Postfix(ThingComp __instance, Pawn ingester)
 	{
 		if (ingester == null || __instance is not CompShowProducer show) return;
+		// 动物舔食不触发人类产主「陌生人喝了我的奶」社交羞耻
+		if (!ingester.RaceProps.Humanlike) return;
 		Pawn producer = show.producer;
 		if (producer == null || producer.Destroyed || producer == ingester) return;
 		if (!CanHaveSocialFoodThought(producer) && !CanHaveSocialFoodThought(ingester)) return;

@@ -6,9 +6,8 @@
 		<label>human milk yogurt</label>
 		<description>Thick cultured dairy made from human milk. Keeps longer than raw milk and is a simple ranch-side product.</description>
 		<graphicData>
-			<texPath>Things/Item/Ingestible/HumanMilk</texPath>
+			<texPath>Things/Item/Ingestible/HumanMilkYogurt</texPath>
 			<graphicClass>Graphic_StackCount</graphicClass>
-			<color>(1, 0.92, 0.85, 1)</color>
 		</graphicData>
 		<statBases>
 			<MarketValue>4.5</MarketValue>
@@ -77,9 +76,8 @@
 		<label>human milk cheese</label>
 		<description>Soft cheese made from human milk. Valuable trade dairy.</description>
 		<graphicData>
-			<texPath>Things/Item/Ingestible/HumanMilk</texPath>
+			<texPath>Things/Item/Ingestible/HumanMilkCheese</texPath>
 			<graphicClass>Graphic_StackCount</graphicClass>
-			<color>(0.95, 0.88, 0.55, 1)</color>
 		</graphicData>
 		<statBases>
 			<MarketValue>8</MarketValue>
@@ -150,10 +148,8 @@
 		<label>human milk mash</label>
 		<description>A milky mash ready for further brewing. Made from human milk.</description>
 		<graphicData>
-			<!-- Graphic_Single 不能用 HumanMilk 目录名（与 StackCount 的 HumanMilk/ 及 _a/_b/_c 冲突） -->
-			<texPath>Things/Item/Ingestible/HumanMilk_a</texPath>
+			<texPath>Things/Item/Ingestible/HumanMilkMash</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
-			<color>(0.85, 0.75, 0.95, 1)</color>
 		</graphicData>
 		<statBases>
 			<MarketValue>2.2</MarketValue>

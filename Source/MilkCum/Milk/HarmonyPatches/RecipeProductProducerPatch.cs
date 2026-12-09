@@ -23,8 +23,9 @@ public static class Bill_Production_Notify_IterationCompleted_Patch
             if (t?.def == null) continue;
             var comp = t.TryGetComp<CompShowProducer>();
             if (comp == null) continue;
-            if (EqualMilkingSettings.HasPawnTag(t) && comp.producer != null) { source = comp; break; }
-            if (EqualMilkingSettings.HasRaceTag(t) && comp.producerKind != null && source == null) source = comp;
+            // 不看 HasPawnTag/HasRaceTag：标签只控显示名，关掉后仍须继承产主
+            if (comp.producer != null) { source = comp; break; }
+            if (comp.producerKind != null && source == null) source = comp;
         }
         float ingredientQuality = MilkQualityHelper.MinIngredientQuality(ingredients);
         bool pasteurize = EMDefOf.EM_PasteurizeHumanMilk != null

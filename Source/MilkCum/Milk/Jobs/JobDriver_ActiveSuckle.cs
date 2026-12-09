@@ -9,6 +9,7 @@ public class JobDriver_ActiveSuckle : JobDriver
 {
     private const float MaxChaseDistance = 45f;
     private const float MinFullness = 0.01f;
+    private const int PartnerWaitTicks = 400;
 
     private Pawn Target => (Pawn)TargetA.Thing;
     private bool HasPrivateSpot => TargetB.IsValid && !TargetB.HasThing;
@@ -24,8 +25,11 @@ public class JobDriver_ActiveSuckle : JobDriver
         if (HasPrivateSpot)
         {
             yield return SendPartnerToPrivateSpot();
-            yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell)
+            // 自己走向约会点期间也要钉住对方，否则对方 Goto 结束后会 Idle 被别的工作拉走
+            Toil gotoSpot = Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell)
                 .FailOn(() => TargetUnavailableOrTooFar());
+            gotoSpot.tickIntervalAction = delegate { KeepPartnerWaitingAtSpot(); };
+            yield return gotoSpot;
             yield return AwaitPartnerNearPrivateSpot();
         }
         else
@@ -46,6 +50,12 @@ public class JobDriver_ActiveSuckle : JobDriver
             IntVec3 dest = TargetB.Cell;
             if (!dest.IsValid || Target == null) return;
             if (!Target.CanReach(dest, PathEndMode.OnCell, Danger.Deadly)) return;
+            // 已在约会点：直接原地等，避免 Goto 结束立刻 Idle 走开
+            if (Target.Position.DistanceTo(dest) <= 2f)
+            {
+                PawnUtility.ForceWait(Target, PartnerWaitTicks, pawn, true);
+                return;
+            }
             Job go = JobMaker.MakeJob(JobDefOf.Goto, dest);
             go.locomotionUrgency = LocomotionUrgency.Jog;
             Target.jobs.StartJob(go, JobCondition.InterruptForced, null, false, true, null, null, false, false);
@@ -56,15 +66,20 @@ public class JobDriver_ActiveSuckle : JobDriver
 
     private Toil AwaitPartnerNearPrivateSpot()
     {
-        int awaitStart = Find.TickManager.TicksGame;
+        int awaitStart = 0;
         Toil toil = ToilMaker.MakeToil("AwaitPartnerNearPrivateSpot");
+        toil.initAction = delegate
+        {
+            // 必须在本 toil 开始时计时；写在 MakeNewToils 会把 Goto B 的路程算进 600 tick
+            awaitStart = Find.TickManager.TicksGame;
+        };
         toil.tickIntervalAction = delegate
         {
             if (Target == null) return;
+            KeepPartnerWaitingAtSpot();
             bool nearEachOther = Target.Position.DistanceTo(pawn.Position) <= 2f;
             bool bothNearSpot = Target.Position.DistanceTo(TargetB.Cell) <= 2f
                 && pawn.Position.DistanceTo(TargetB.Cell) <= 2f;
-            // 约 10 秒仍汇合不上则就地开始，避免卡死
             bool timedOut = Find.TickManager.TicksGame - awaitStart > 600;
             if (nearEachOther || bothNearSpot || timedOut)
                 ReadyForNextToil();
@@ -72,6 +87,19 @@ public class JobDriver_ActiveSuckle : JobDriver
         toil.FailOn(() => TargetUnavailableOrTooFar());
         toil.defaultCompleteMode = ToilCompleteMode.Never;
         return toil;
+    }
+
+    /// <summary>目标先到约会点后 Goto 会结束变 Idle；改为短等，避免被别的工作拉走。</summary>
+    private void KeepPartnerWaitingAtSpot()
+    {
+        Pawn t = Target;
+        if (t == null || !TargetB.IsValid) return;
+        if (t.Position.DistanceTo(TargetB.Cell) > 2f) return;
+        JobDef cur = t.CurJobDef;
+        if (cur == JobDefOf.Wait_MaintainPosture || cur == JobDefOf.Wait)
+            return;
+        if (cur == JobDefOf.Goto) return; // 仍在走完最后一格
+        PawnUtility.ForceWait(t, PartnerWaitTicks, pawn, true);
     }
 
     private bool TargetUnavailableOrTooFar()
@@ -91,7 +119,6 @@ public class JobDriver_ActiveSuckle : JobDriver
         if (HasPrivateSpot)
         {
             IntVec3 b = TargetB.Cell;
-            // 约会点行程中：任一方远离 B 过远才中止（避免双方分头走时误判互距）
             if (pawn.Position.DistanceTo(b) > MaxChaseDistance && t.Position.DistanceTo(b) > MaxChaseDistance)
                 return true;
             return false;

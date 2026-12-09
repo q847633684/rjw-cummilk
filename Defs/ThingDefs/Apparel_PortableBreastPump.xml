@@ -51,6 +51,7 @@
 			<layers>
 				<li>Belt</li>
 			</layers>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/PortableBreastPump/PortableBreastPump</wornGraphicPath>
 			<tags>
 				<li>Industrial</li>
 			</tags>
