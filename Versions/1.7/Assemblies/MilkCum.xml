@@ -602,6 +602,15 @@
         <member name="M:MilkCum.Milk.HarmonyPatches.HaulAIUtility_Patch.HaulToCellStorageJob_Prefix(Verse.AI.Job@,Verse.Pawn,Verse.Thing,Verse.IntVec3,System.Boolean)">
             <summary>补上原版漏掉的 IsValidStorageFor。1.7：HaulAIUtility 在 Verse.AI，签名含 Pawn 与 fitInStoreCell。</summary>
         </member>
+        <member name="T:MilkCum.Milk.HarmonyPatches.HarmonyPatchSelfCheck">
+            <summary>
+            启动末尾轻量自检：核心补丁未挂上打 Warning；可选联动在目标 mod IsActive 但反射签名未命中时 WarningOnce。
+            便于 RimWorld/RJW 1.7 上游改 API 时第一时间发现。见 记忆库/兼容.md。
+            </summary>
+        </member>
+        <member name="M:MilkCum.Milk.HarmonyPatches.HarmonyPatchSelfCheck.RunRjw">
+            <summary>RJW 程序集补丁跑完后调用。</summary>
+        </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.CompMilkable_Patch">
             <summary>
             禁用原版 CompMilkable.Active，并将 Gathered 重定向到 CompEquallyMilkable。
@@ -875,6 +884,9 @@
             统一乳房流体倍率：优先 Comp.FluidMultiplier（含 severity/部位运行时），否则 Def.fluidMultiplier。
             钳制 0.1～3，供双池流速与产量口径一致。
             </summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.ClampFluidMultiplier(System.Single)">
+            <summary>其它 mod 可能把 FluidMultiplier 打到 ≤0 或极大；钳住避免流速/产奶量归零或爆炸。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetLactatingBreastSeverityVirtual(Verse.Pawn,Verse.Hediff)">
             <summary>读容量用的虚拟 Severity：泌乳期可 +0.15（不写回 Hediff）。见 RJWLactatingBreastSize。</summary>

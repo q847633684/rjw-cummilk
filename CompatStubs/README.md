@@ -18,7 +18,7 @@
 
 - **不要**再装真正的独立 Cumpilation（带 DLL）。主模 About **未**把 `vegapnk.cumpilation` 列入 `incompatibleWith`，以便空壳可勾选；真·独立包由运行时检测打 Error。
 - **不要**把 stub 当成 Human Cattle；Human Cattle 是另一套玩法，不能冒充。
-- 运行时 `ModsConfig.IsActive("vegapnk.cumpilation")` 已由主模 Harmony 伪装；stub 主要解决模组列表红字。
+- 运行时 `ModsConfig.IsActive("vegapnk.cumpilation")` 已由主模 Harmony 伪装；stub 主要解决模组列表红字，以及用 `ModLister.GetActiveModWithIdentifier` / About 硬依赖检测的扩展（主模**不**伪装 ModLister）。
 
 PowerShell 一键复制到上级 Mods：
 

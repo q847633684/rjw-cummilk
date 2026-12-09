@@ -34,6 +34,8 @@ public class Window_ProducerRestrictions : Window
 
 	Vector2 scrollPos;
 	int filterChipIndex;
+	List<Pawn> cachedRows;
+	string cachedRowsKey;
 
 	public Window_ProducerRestrictions(Pawn pawn)
 	{
@@ -42,7 +44,34 @@ public class Window_ProducerRestrictions : Window
 		closeOnClickedOutside = true;
 		draggable = true;
 		doCloseX = true;
+		comp?.EnsureAllowedLists();
 		RebuildFilterChips();
+	}
+
+	void InvalidateRows()
+	{
+		cachedRows = null;
+		cachedRowsKey = null;
+	}
+
+	string RowsCacheKey()
+	{
+		int kind = filterChipKinds.Count > 0
+			? filterChipKinds[Mathf.Clamp(filterChipIndex, 0, filterChipKinds.Count - 1)]
+			: 0;
+		string q = searchWidget.filter is { Active: true } ? (searchWidget.filter.Text ?? "") : "";
+		return kind.ToString() + "|" + q;
+	}
+
+	List<Pawn> GetRowsCached()
+	{
+		string key = RowsCacheKey();
+		if (cachedRows == null || cachedRowsKey != key)
+		{
+			cachedRows = BuildRows();
+			cachedRowsKey = key;
+		}
+		return cachedRows;
 	}
 
 	public override Vector2 InitialSize => new(720f, 640f);
@@ -204,7 +233,7 @@ public class Window_ProducerRestrictions : Window
 			.ToList();
 	}
 
-	static void SetInList(List<Pawn> list, Pawn p, bool on)
+	void SetInList(List<Pawn> list, Pawn p, bool on)
 	{
 		if (list == null || p == null) return;
 		if (on)
@@ -213,10 +242,14 @@ public class Window_ProducerRestrictions : Window
 			{
 				list.Add(p);
 				SoundDefOf.Click.PlayOneShotOnCamera();
+				InvalidateRows();
 			}
 		}
 		else if (list.Remove(p))
+		{
 			SoundDefOf.Click.PlayOneShotOnCamera();
+			InvalidateRows();
+		}
 	}
 
 	static string RelationLabel(Pawn producer, Pawn other)
@@ -249,8 +282,7 @@ public class Window_ProducerRestrictions : Window
 	public override void DoWindowContents(Rect inRect)
 	{
 		if (comp == null) return;
-		comp.EnsureAllowedLists();
-		RebuildFilterChips();
+		// EnsureAllowedLists / RebuildFilterChips / BuildRows：打开时与筛选变更时做，勿每帧 IMGUI 重跑
 
 		float y = inRect.y;
 		Text.Font = GameFont.Medium;
@@ -298,8 +330,11 @@ public class Window_ProducerRestrictions : Window
 		float chipW = inRect.width - searchW - 8f;
 		float chipH = SettingsUi.ChipsHeight(filterChipLabels, chipW);
 		Rect chipRect = new(inRect.x, y, chipW, chipH);
+		int prevChip = filterChipIndex;
 		SettingsUi.DrawChips(chipRect, filterChipLabels, ref filterChipIndex);
 		searchWidget.OnGUI(searchRect);
+		if (filterChipIndex != prevChip)
+			InvalidateRows();
 		y += Mathf.Max(chipH, QuickSearchWidget.WidgetHeight) + 6f;
 
 		int checkCols = ShowMilkColumns ? 4 : 1;
@@ -327,7 +362,7 @@ public class Window_ProducerRestrictions : Window
 		Widgets.DrawLineHorizontal(inRect.x, y, inRect.width);
 		y += 4f;
 
-		List<Pawn> rows = BuildRows();
+		List<Pawn> rows = GetRowsCached();
 		Breastfeed bf = PolicyFor(producer, out bool overseerBf);
 		Rect viewOuter = new(inRect.x, y, inRect.width, inRect.yMax - y);
 		float viewH = Mathf.Max(viewOuter.height + 1f, rows.Count * RowH + 8f);

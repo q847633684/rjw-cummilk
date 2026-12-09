@@ -82,6 +82,7 @@ public static class EqualMilking
         }
         MenstruationFluidsIntegration.ApplyPatches(EqualMilkingMod.Harmony);
         PackageIdAliasPatch.WarnIfRealCumpilationPresent();
+        HarmonyPatchSelfCheck.RunCore(EqualMilkingMod.Harmony);
     }
     public static void Init()
     {

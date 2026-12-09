@@ -73,6 +73,7 @@ internal static class ApplyPatches
             }
         }
         Log.Message($"[Equal Milking]: RJW patches applied: {ok}");
+        MilkCum.Milk.HarmonyPatches.HarmonyPatchSelfCheck.RunRjw();
     }
 }
 [HarmonyPatch(typeof(ExtensionHelper))]

@@ -153,6 +153,13 @@ public class CompEquallyMilkable : CompMilkable
             * Mathf.Clamp01(EqualMilkingSettings.reabsorbNutritionEfficiency);
     }
 
+    public override void PostSpawnSetup(bool respawningAfterLoad)
+    {
+        base.PostSpawnSetup(respawningAfterLoad);
+        EnsureAllowedLists();
+        EnsureMilkSettings();
+    }
+
     public override void PostExposeData()
     {
         base.PostExposeData();
@@ -359,9 +366,9 @@ public class CompEquallyMilkable : CompMilkable
                 SetFullness(stretchTotal, stretchTotal);
         }
         // 基因/物种/设置驱动的 Lactating 维护、药物泌乳增益、胀满 hediff 变化很慢，120 tick（2 秒）足够
+        // 名单 EnsureAllowedLists：只在生成/读档/打开指定窗时跑，勿全图每 2 秒扫
         if (parent.IsHashIntervalTick(120))
         {
-            EnsureAllowedLists();
             EnsureLactatingHediffFromConditions();
             ApplyDrugInducedLactationEffects();
             UpdateHealthHediffs();

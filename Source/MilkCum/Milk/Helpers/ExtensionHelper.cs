@@ -307,14 +307,18 @@ public static class ExtensionHelper
             {
                 var comp = isp.GetPartComp();
                 if (comp != null)
-                    return Mathf.Clamp(comp.FluidMultiplier, 0.1f, 3f);
+                    return ClampFluidMultiplier(comp.FluidMultiplier);
             }
         }
         catch { }
         if (breastHediff.def is HediffDef_SexPart d)
-            return Mathf.Clamp(d.fluidMultiplier, 0.1f, 3f);
+            return ClampFluidMultiplier(d.fluidMultiplier);
         return 1f;
     }
+
+    /// <summary>其它 mod 可能把 FluidMultiplier 打到 ≤0 或极大；钳住避免流速/产奶量归零或爆炸。</summary>
+    public static float ClampFluidMultiplier(float raw)
+        => Mathf.Clamp(float.IsFinite(raw) ? raw : 1f, 0.1f, 3f);
 
     /// <summary>读容量用的虚拟 Severity：泌乳期可 +0.15（不写回 Hediff）。见 RJWLactatingBreastSize。</summary>
     public static float GetLactatingBreastSeverityVirtual(Pawn pawn, Hediff breastHediff)
