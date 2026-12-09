@@ -416,10 +416,11 @@ public class Widget_AdvancedSettings
 		}
 	}
 
-	/// <summary>关闭设置窗时：空溢奶污物 defName 回退 Filth_Vomit。</summary>
+	/// <summary>关闭设置窗时：空溢奶污物 defName 回退 Filth_Vomit。未打开健康页则 buffer 仍为 null，勿覆盖已有配置。</summary>
 	internal void CommitBuffers()
 	{
-		string trimmed = overflowFilthBuffer?.Trim() ?? "";
+		if (overflowFilthBuffer == null) return;
+		string trimmed = overflowFilthBuffer.Trim();
 		EqualMilkingSettings.overflowFilthDefName = string.IsNullOrEmpty(trimmed) ? "Filth_Vomit" : trimmed;
 		overflowFilthBuffer = EqualMilkingSettings.overflowFilthDefName;
 	}
