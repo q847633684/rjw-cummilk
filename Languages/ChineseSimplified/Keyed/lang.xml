@@ -242,6 +242,14 @@
     <EM.MilkFlowFactorLine>{0} ×{1}</EM.MilkFlowFactorLine>
     <EM.PoolBreastLabelSuffix>：</EM.PoolBreastLabelSuffix>
     <EM.MilkQuality>乳汁质量：{0}</EM.MilkQuality>
+    <EM.MilkingModeNormal>挤奶：标准</EM.MilkingModeNormal>
+    <EM.MilkingModeGentle>挤奶：温和</EM.MilkingModeGentle>
+    <EM.MilkingModeForce>挤奶：强力</EM.MilkingModeForce>
+    <EM.MilkingModeDesc>循环：标准 → 温和 → 强力。温和：较慢、略少产、缓解炎症、喷乳更强。强力：较快、略多产、抬炎症、喷乳较弱。</EM.MilkingModeDesc>
+    <EM.PortablePumpStored>吸奶缓冲：{0}</EM.PortablePumpStored>
+    <EM.PortablePumpOn>吸奶器：开</EM.PortablePumpOn>
+    <EM.PortablePumpOff>吸奶器：关</EM.PortablePumpOff>
+    <EM.PortablePumpToggleDesc>切换穿戴时自动慢速抽奶。满 1 份优先放入背包。</EM.PortablePumpToggleDesc>
     <!-- 精简悬停（哺乳期 / 饱食度） -->
     <EM.TipFlow>流速：{0} / 天</EM.TipFlow>
     <EM.TipFlowFull>流速：0（池满）</EM.TipFlowFull>
@@ -342,4 +350,109 @@
     <!-- HediffDef.description 为空时的 Keyed 兜底（通常由 DefInjected 提供） -->
     <EM_Prolactin_Tolerance.description>对催乳素逐渐产生耐受。会减弱药效并加快泌乳严重度每日衰减；停止用药后耐受会随时间恢复。高度耐受（≥75%）时，长期使用可能导致肾脏损伤，平均约每 180 天有一次发生概率。</EM_Prolactin_Tolerance.description>
     <LactatingStoppedBecauseHungry>饥饿，暂停产奶。</LactatingStoppedBecauseHungry>
+    <!-- 中式精细家庭称谓 -->
+    <EM.ForceChineseKinshipLabels>强制启用中式家庭称谓</EM.ForceChineseKinshipLabels>
+    <EM.ForceChineseKinshipLabelsDesc>开启后，即使游戏语言不是中文，社交卡亲属称谓也使用精细中文称呼。简体/繁体中文下会自动启用，无需勾选。</EM.ForceChineseKinshipLabelsDesc>
+    <EM.Kin.OlderBrother>哥哥</EM.Kin.OlderBrother>
+    <EM.Kin.YoungerBrother>弟弟</EM.Kin.YoungerBrother>
+    <EM.Kin.OlderSister>姐姐</EM.Kin.OlderSister>
+    <EM.Kin.YoungerSister>妹妹</EM.Kin.YoungerSister>
+    <EM.Kin.PaternalGrandfather>爷爷</EM.Kin.PaternalGrandfather>
+    <EM.Kin.PaternalGrandmother>奶奶</EM.Kin.PaternalGrandmother>
+    <EM.Kin.MaternalGrandfather>外公</EM.Kin.MaternalGrandfather>
+    <EM.Kin.MaternalGrandmother>外婆</EM.Kin.MaternalGrandmother>
+    <EM.Kin.SonsSon>孙子</EM.Kin.SonsSon>
+    <EM.Kin.SonsDaughter>孙女</EM.Kin.SonsDaughter>
+    <EM.Kin.DaughtersSon>外孙</EM.Kin.DaughtersSon>
+    <EM.Kin.DaughtersDaughter>外孙女</EM.Kin.DaughtersDaughter>
+    <EM.Kin.FathersOlderBrother>伯父</EM.Kin.FathersOlderBrother>
+    <EM.Kin.FathersYoungerBrother>叔父</EM.Kin.FathersYoungerBrother>
+    <EM.Kin.FathersOlderSister>姑妈</EM.Kin.FathersOlderSister>
+    <EM.Kin.FathersYoungerSister>姑姑</EM.Kin.FathersYoungerSister>
+    <EM.Kin.MothersBrother>舅舅</EM.Kin.MothersBrother>
+    <EM.Kin.MothersOlderSister>姨妈</EM.Kin.MothersOlderSister>
+    <EM.Kin.MothersYoungerSister>阿姨</EM.Kin.MothersYoungerSister>
+    <EM.Kin.BrothersSon>侄子</EM.Kin.BrothersSon>
+    <EM.Kin.BrothersDaughter>侄女</EM.Kin.BrothersDaughter>
+    <EM.Kin.SistersSon>外甥</EM.Kin.SistersSon>
+    <EM.Kin.SistersDaughter>外甥女</EM.Kin.SistersDaughter>
+    <EM.Kin.TangOlderBrother>堂哥</EM.Kin.TangOlderBrother>
+    <EM.Kin.TangYoungerBrother>堂弟</EM.Kin.TangYoungerBrother>
+    <EM.Kin.TangOlderSister>堂姐</EM.Kin.TangOlderSister>
+    <EM.Kin.TangYoungerSister>堂妹</EM.Kin.TangYoungerSister>
+    <EM.Kin.BiaoOlderBrother>表哥</EM.Kin.BiaoOlderBrother>
+    <EM.Kin.BiaoYoungerBrother>表弟</EM.Kin.BiaoYoungerBrother>
+    <EM.Kin.BiaoOlderSister>表姐</EM.Kin.BiaoOlderSister>
+    <EM.Kin.BiaoYoungerSister>表妹</EM.Kin.BiaoYoungerSister>
+    <EM.Kin.HusbandFather>公公</EM.Kin.HusbandFather>
+    <EM.Kin.HusbandMother>婆婆</EM.Kin.HusbandMother>
+    <EM.Kin.WifeFather>岳父</EM.Kin.WifeFather>
+    <EM.Kin.WifeMother>岳母</EM.Kin.WifeMother>
+    <EM.Kin.SonInLaw>女婿</EM.Kin.SonInLaw>
+    <EM.Kin.DaughterInLaw>儿媳</EM.Kin.DaughterInLaw>
+    <EM.Kin.HusbandOlderBrother>大伯子</EM.Kin.HusbandOlderBrother>
+    <EM.Kin.HusbandYoungerBrother>小叔子</EM.Kin.HusbandYoungerBrother>
+    <EM.Kin.HusbandOlderSister>大姑子</EM.Kin.HusbandOlderSister>
+    <EM.Kin.HusbandYoungerSister>小姑子</EM.Kin.HusbandYoungerSister>
+    <EM.Kin.WifeOlderBrother>大舅子</EM.Kin.WifeOlderBrother>
+    <EM.Kin.WifeYoungerBrother>小舅子</EM.Kin.WifeYoungerBrother>
+    <EM.Kin.WifeOlderSister>大姨子</EM.Kin.WifeOlderSister>
+    <EM.Kin.WifeYoungerSister>小姨子</EM.Kin.WifeYoungerSister>
+    <EM.Kin.Father>父亲</EM.Kin.Father>
+    <EM.Kin.Mother>母亲</EM.Kin.Mother>
+    <EM.Kin.Son>儿子</EM.Kin.Son>
+    <EM.Kin.Daughter>女儿</EM.Kin.Daughter>
+    <EM.Kin.Husband>丈夫</EM.Kin.Husband>
+    <EM.Kin.Wife>妻子</EM.Kin.Wife>
+    <EM.Kin.FianceMale>未婚夫</EM.Kin.FianceMale>
+    <EM.Kin.FianceFemale>未婚妻</EM.Kin.FianceFemale>
+    <EM.Kin.Boyfriend>男友</EM.Kin.Boyfriend>
+    <EM.Kin.Girlfriend>女友</EM.Kin.Girlfriend>
+    <EM.Kin.Lover>恋人</EM.Kin.Lover>
+    <EM.Kin.ExHusband>前夫</EM.Kin.ExHusband>
+    <EM.Kin.ExWife>前妻</EM.Kin.ExWife>
+    <EM.Kin.ExBoyfriend>前男友</EM.Kin.ExBoyfriend>
+    <EM.Kin.ExGirlfriend>前女友</EM.Kin.ExGirlfriend>
+    <EM.Kin.ExLover>前任恋人</EM.Kin.ExLover>
+    <EM.Kin.Stepfather>继父</EM.Kin.Stepfather>
+    <EM.Kin.Stepmother>继母</EM.Kin.Stepmother>
+    <EM.Kin.Stepson>继子</EM.Kin.Stepson>
+    <EM.Kin.Stepdaughter>继女</EM.Kin.Stepdaughter>
+    <EM.Kin.PaternalGreatGrandfather>曾祖父</EM.Kin.PaternalGreatGrandfather>
+    <EM.Kin.PaternalGreatGrandmother>曾祖母</EM.Kin.PaternalGreatGrandmother>
+    <EM.Kin.MaternalGreatGrandfather>外曾祖父</EM.Kin.MaternalGreatGrandfather>
+    <EM.Kin.MaternalGreatGrandmother>外曾祖母</EM.Kin.MaternalGreatGrandmother>
+    <EM.Kin.GreatGrandsonViaSon>曾孙</EM.Kin.GreatGrandsonViaSon>
+    <EM.Kin.GreatGranddaughterViaSon>曾孙女</EM.Kin.GreatGranddaughterViaSon>
+    <EM.Kin.GreatGrandsonViaDaughter>外曾孙</EM.Kin.GreatGrandsonViaDaughter>
+    <EM.Kin.GreatGranddaughterViaDaughter>外曾孙女</EM.Kin.GreatGranddaughterViaDaughter>
+    <EM.Kin.PaternalGranduncleOlder>伯公</EM.Kin.PaternalGranduncleOlder>
+    <EM.Kin.PaternalGranduncleYounger>叔公</EM.Kin.PaternalGranduncleYounger>
+    <EM.Kin.PaternalGrandaunt>姑婆</EM.Kin.PaternalGrandaunt>
+    <EM.Kin.MaternalGranduncle>舅公</EM.Kin.MaternalGranduncle>
+    <EM.Kin.MaternalGrandaunt>姨婆</EM.Kin.MaternalGrandaunt>
+    <EM.Kin.BrothersGrandson>侄孙</EM.Kin.BrothersGrandson>
+    <EM.Kin.BrothersGranddaughter>侄孙女</EM.Kin.BrothersGranddaughter>
+    <EM.Kin.SistersGrandson>外甥孙</EM.Kin.SistersGrandson>
+    <EM.Kin.SistersGranddaughter>外甥孙女</EM.Kin.SistersGranddaughter>
+    <EM.Kin.TangNephew>堂侄</EM.Kin.TangNephew>
+    <EM.Kin.TangNiece>堂侄女</EM.Kin.TangNiece>
+    <EM.Kin.BiaoNephew>表侄</EM.Kin.BiaoNephew>
+    <EM.Kin.BiaoNiece>表侄女</EM.Kin.BiaoNiece>
+    <EM.Kin.TangOlderUncle>堂伯</EM.Kin.TangOlderUncle>
+    <EM.Kin.TangYoungerUncle>堂叔</EM.Kin.TangYoungerUncle>
+    <EM.Kin.TangAunt>堂姑</EM.Kin.TangAunt>
+    <EM.Kin.BiaoOlderUncle>表伯</EM.Kin.BiaoOlderUncle>
+    <EM.Kin.BiaoYoungerUncle>表叔</EM.Kin.BiaoYoungerUncle>
+    <EM.Kin.BiaoAunt>表姑</EM.Kin.BiaoAunt>
+    <EM.Kin.SecondCousinOlderBrother>远房表哥</EM.Kin.SecondCousinOlderBrother>
+    <EM.Kin.SecondCousinYoungerBrother>远房表弟</EM.Kin.SecondCousinYoungerBrother>
+    <EM.Kin.SecondCousinOlderSister>远房表姐</EM.Kin.SecondCousinOlderSister>
+    <EM.Kin.SecondCousinYoungerSister>远房表妹</EM.Kin.SecondCousinYoungerSister>
+    <EM.Kin.Kin>远亲</EM.Kin.Kin>
+    <EM.Kin.KinMale>远亲</EM.Kin.KinMale>
+    <EM.Kin.KinFemale>远亲</EM.Kin.KinFemale>
+    <EM.Kin.Bond>契约</EM.Kin.Bond>
+    <EM.Kin.BondMale>契约</EM.Kin.BondMale>
+    <EM.Kin.BondFemale>契约</EM.Kin.BondFemale>
 </LanguageData>

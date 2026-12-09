@@ -199,4 +199,43 @@
 			<EM_HumanMilkMash>5</EM_HumanMilkMash>
 		</products>
 	</RecipeDef>
+
+	<!-- 巴氏：劣质/普通奶抬到至少中档质量（0.55），产量略损 -->
+	<RecipeDef>
+		<defName>EM_PasteurizeHumanMilk</defName>
+		<label>pasteurize human milk</label>
+		<description>Heat-treat human milk to improve safety and taste grade. Yield is slightly reduced; stamped quality becomes at least mid-grade.</description>
+		<jobString>Pasteurizing milk.</jobString>
+		<workSpeedStat>CookSpeed</workSpeedStat>
+		<workSkill>Cooking</workSkill>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_CookMeal</soundWorking>
+		<workAmount>300</workAmount>
+		<allowMixingIngredients>false</allowMixingIngredients>
+		<recipeUsers>
+			<li>FueledStove</li>
+			<li>ElectricStove</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>EM_HumanMilk</li>
+					</thingDefs>
+				</filter>
+				<count>5</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>EM_HumanMilk</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<EM_HumanMilk>4</EM_HumanMilk>
+		</products>
+		<skillRequirements>
+			<Cooking>2</Cooking>
+		</skillRequirements>
+	</RecipeDef>
 </Defs>

@@ -26,6 +26,17 @@ public static class HarmonyPatchSelfCheck
 				AccessTools.PropertyGetter(typeof(CompMilkable), "Active"),
 				"CompMilkable.Active");
 
+			MethodInfo getRelationsString = AccessTools.Method(typeof(SocialCardUtility), "GetRelationsString");
+			CheckMethodExists(getRelationsString, "SocialCardUtility.GetRelationsString", core: true);
+			CheckPatched(harmony, getRelationsString, "SocialCardUtility.GetRelationsString");
+			Type entryType = AccessTools.Inner(typeof(SocialCardUtility), "CachedSocialTabEntry");
+			if (entryType == null
+				|| AccessTools.Field(entryType, "otherPawn") == null
+				|| AccessTools.Field(entryType, "relations") == null)
+			{
+				Log.Warning("[MilkCum] SocialCardUtility.CachedSocialTabEntry fields otherPawn/relations missing; Chinese kinship labels may not apply.");
+			}
+
 			CheckMethodExists(
 				AccessTools.Method(typeof(PawnRenderer), "GetDrawParms"),
 				"PawnRenderer.GetDrawParms",

@@ -92,14 +92,15 @@ public class HediffWithComps_EqualMilkingLactating : HediffWithComps
             this.Severity = Mathf.Min(1f, this.Severity + Mathf.Max(0f, fullness));
         LactatingComp?.AddMilkingLStimulus();
     }
-    /// <summary>挤奶/吸奶后按被扣量的池侧添加喷乳反射刺激（仅被操作的该侧 R 升高）。</summary>
-    public void OnGatheredLetdownByKeys(IEnumerable<string> drainedKeys)
+    /// <summary>挤奶/吸奶后按被扣量的池侧添加喷乳反射刺激（仅被操作的该侧 R 升高）。stimulusMult 供挤奶台温和/强力。</summary>
+    public void OnGatheredLetdownByKeys(IEnumerable<string> drainedKeys, float stimulusMult = 1f)
     {
         if (drainedKeys == null) return;
         var comp = LactatingComp;
         foreach (string key in drainedKeys)
-            comp?.AddLetdownReflexStimulus(key);
+            comp?.AddLetdownReflexStimulus(key, stimulusMult);
     }
+
     /// <summary>设计原则 5：stages 由 XML 移除，此处 C# 动态生成；capMods 在 GenStage 内设置（当前 Clear 由 EM_LactatingGain 等独立 Hediff 提供能力），避免与 Def 静态阶段冲突。</summary>
     private void GenStages()
     {
@@ -176,6 +177,13 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     {
         if (amount <= 0f) return;
         currentInflammation = Mathf.Max(0f, currentInflammation - amount);
+    }
+
+    /// <summary>挤奶台模式对炎症的脉冲；enableInflammationModel 关则忽略。</summary>
+    public void AddInflammationPulse(float delta)
+    {
+        if (!EqualMilkingSettings.enableInflammationModel || Mathf.Abs(delta) < 1E-6f) return;
+        currentInflammation = Mathf.Max(0f, currentInflammation + delta);
     }
     /// <summary>挤奶 L 刺激：当日已累计量，每游戏日重置。</summary>
     private float milkingLStimulusAccumulatedThisDay;
@@ -458,8 +466,8 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             letdownReflexByKey.Remove(key);
     }
 
-    /// <summary>四层模型：挤奶/吸奶刺激该侧，R += ΔR，Clamp 至 1。仅被刺激的那一侧（如第一对的左乳）提升喷乳反射。基因/灵能/仪式 hediff 影响 ΔR。</summary>
-    public void AddLetdownReflexStimulus(string sideKey)
+    /// <summary>四层模型：挤奶/吸奶刺激该侧，R += ΔR，Clamp 至 1。stimulusMult 乘在 ΔR 上（温和台 &gt;1，强力台 &lt;1）。</summary>
+    public void AddLetdownReflexStimulus(string sideKey, float stimulusMult = 1f)
     {
         if (!EqualMilkingSettings.enableLetdownReflex || string.IsNullOrEmpty(sideKey)) return;
         letdownReflexByKey ??= new Dictionary<string, float>();
@@ -467,6 +475,7 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         deltaR *= Pawn.GetLetdownStimulusGeneMultiplier();
         if (EMDefOf.EM_RitualLetdownBoost != null && Pawn.health?.hediffSet?.HasHediff(EMDefOf.EM_RitualLetdownBoost) == true)
             deltaR *= 1.5f;
+        deltaR *= Mathf.Max(0f, stimulusMult);
         float r = GetLetdownReflexRaw(sideKey);
         letdownReflexByKey[sideKey] = Mathf.Min(1f, r + Mathf.Clamp(deltaR, 0f, 1f));
     }

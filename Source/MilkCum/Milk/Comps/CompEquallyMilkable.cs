@@ -80,6 +80,11 @@ public class CompEquallyMilkable : CompMilkable
     internal float OverflowAccumulator => overflowAccumulator;
     /// <summary>连续满池 tick，供风险提示（≥60000 参与乳腺炎）。</summary>
     public int TicksFullPool => ticksFullPool;
+    /// <summary>最近一次吸奶/亲喂 Drain 对应的奶质量（会话态，不入档）；供 BreastfeedFinishAction 与 Gather 同口径。</summary>
+    public float lastSuckleMilkQuality = -1f;
+    /// <summary>挤奶后组织适应 θ 会话倍率（至 gatherAdaptBiasUntilTick）。</summary>
+    float gatherAdaptThetaMult = 1f;
+    int gatherAdaptBiasUntilTick = -1;
 
     /// <summary>组织适应容量增量（只读）；雕塑周期等可 AddCapacityAdaptation。</summary>
     public float CapacityAdaptation => capacityAdaptation;
@@ -426,6 +431,11 @@ public class CompEquallyMilkable : CompMilkable
                 float step = 60f / 60000f; // 每 60 tick = 0.001 游戏日
                 float theta = Mathf.Max(0f, EqualMilkingSettings.adaptationTheta);
                 float omega = Mathf.Max(0f, EqualMilkingSettings.adaptationOmega);
+                TissueAdaptationExternalMods.GetThetaOmegaMultipliers(p, out float extT, out float extO);
+                theta *= extT;
+                omega *= extO;
+                if (Find.TickManager.TicksGame < gatherAdaptBiasUntilTick)
+                    theta *= gatherAdaptThetaMult;
                 capacityAdaptation += step * (theta * Mathf.Max(P - 0.85f, 0f) - omega * (1f - P));
                 float capMax = baseMax * Mathf.Clamp(EqualMilkingSettings.adaptationCapMaxRatio, 0f, 1f);
                 capacityAdaptation = Mathf.Clamp(capacityAdaptation, 0f, capMax);
@@ -879,9 +889,16 @@ public class CompEquallyMilkable : CompMilkable
             overflowAccumulator = 0f;
         else if (drained > 0f)
             overflowAccumulator = Mathf.Max(0f, overflowAccumulator - drained);
-        pawn.LactatingHediffWithComps()?.OnGatheredLetdownByKeys(drainedKeys);
-        float yieldFactor = doer.GetStatValue(StatDefOf.AnimalGatherYield);
         Building_Milking milkingSpot = (doer.jobs?.curDriver as JobDriver_EquallyMilk)?.MilkBuilding;
+        float letdownMult = milkingSpot?.LetdownStimulusMult() ?? 1f;
+        var lactHediff = pawn.LactatingHediffWithComps();
+        lactHediff?.OnGatheredLetdownByKeys(drainedKeys, letdownMult);
+        if (milkingSpot != null && EqualMilkingSettings.enableInflammationModel)
+            lactHediff?.TryGetComp<HediffComp_EqualMilkingLactating>()?.AddInflammationPulse(milkingSpot.InflammationPulse());
+        // 仅自挤走机格时算机挤 θ；他人近台带 TargetB 仍是贴身手挤
+        bool usedMachineCell = milkingSpot != null && doer == pawn;
+        NotifyGatherAdaptationBias(usedMachineCell, milkingSpot?.intensityMode ?? MilkingIntensityMode.Normal);
+        float yieldFactor = doer.GetStatValue(StatDefOf.AnimalGatherYield);
         if (milkingSpot != null)
             yieldFactor += milkingSpot.YieldOffset();
         // AnimalGatherYield 仍封顶在扣掉的池量。产出倍率按 Lactating 层数叠在这之上，可以多于 1 池 1 件。
@@ -990,6 +1007,24 @@ public class CompEquallyMilkable : CompMilkable
         }
         else
             Pawn.health.AddHediff(EMDefOf.EM_Mastitis, targetPart ?? Pawn.GetBreastOrChestPart());
+    }
+
+    /// <summary>挤奶后短时偏置组织适应 θ：手挤促、机挤抑（强力更抑）。</summary>
+    void NotifyGatherAdaptationBias(bool usedMachine, MilkingIntensityMode mode)
+    {
+        if (!EqualMilkingSettings.enableTissueAdaptation) return;
+        if (usedMachine)
+        {
+            gatherAdaptThetaMult = mode switch
+            {
+                MilkingIntensityMode.Force => TissueAdaptationGatherBias.ForceMachineThetaMult,
+                MilkingIntensityMode.Gentle => TissueAdaptationGatherBias.GentleMachineThetaMult,
+                _ => TissueAdaptationGatherBias.MachineThetaMult
+            };
+        }
+        else
+            gatherAdaptThetaMult = TissueAdaptationGatherBias.HandThetaMult;
+        gatherAdaptBiasUntilTick = Find.TickManager.TicksGame + 6000;
     }
 
     /// <summary>乳腺炎挂在当前最满乳对的 Part，使 Conditions 只罚该对。</summary>

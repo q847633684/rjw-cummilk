@@ -52,6 +52,13 @@ public static class MilkQualityHelper
 		return false;
 	}
 
+	/// <summary>母体任一对乳有乳腺炎（Conditions 惩罚）。亲喂无 drainedKeys 回退用。</summary>
+	public static bool MotherHasMastiticPair(Pawn milked)
+	{
+		if (milked == null || EMDefOf.EM_Mastitis == null) return false;
+		return milked.health?.hediffSet?.HasHediff(EMDefOf.EM_Mastitis) == true;
+	}
+
 	/// <summary>食用/哺乳后按质量给心情；enableMilkQuality 关则 no-op。</summary>
 	public static void ApplyIngestThoughts(Pawn ingester, float milkQuality)
 	{

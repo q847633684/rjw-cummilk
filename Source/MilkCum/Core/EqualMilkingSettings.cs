@@ -29,6 +29,8 @@ internal class EqualMilkingSettings : ModSettings
 	public static bool showPrisonerOptions = true;
 	public static bool showAnimalOptions = true;
 	public static bool showMiscOptions = true;
+	/// <summary>强制启用中式精细家庭称谓（非中文语言也可开）。中文语言下即使关闭本项也会自动启用。</summary>
+	public static bool forceChineseKinshipLabels = false;
 	public static float nutritionToEnergyFactor = 100f;
 	/// <summary>泌乳灌满期间额外饥饿：滑块 0–300，150=1:1。饱食度每 150 tick 额外下降 = flowPerDay×(150/60000)×(本值/150)。</summary>
 	public static int lactationExtraNutritionBasis = 150;
@@ -268,6 +270,7 @@ internal class EqualMilkingSettings : ModSettings
 		Scribe_Values.Look(ref showPrisonerOptions, "EM.ShowPrisonerOptions", true);
 		Scribe_Values.Look(ref showAnimalOptions, "EM.ShowAnimalOptions", true);
 		Scribe_Values.Look(ref showMiscOptions, "EM.ShowMiscOptions", true);
+		Scribe_Values.Look(ref forceChineseKinshipLabels, "EM.ForceChineseKinshipLabels", false);
 		Scribe_Values.Look(ref nutritionToEnergyFactor, "EM.NutritionToEnergyFactor", 100f);
 		Scribe_Values.Look(ref lactationExtraNutritionBasis, "EM.LactationExtraNutritionFactor", 150);
 		Scribe_Values.Look(ref reabsorbNutritionEnabled, "EM.ReabsorbNutritionEnabled", true);

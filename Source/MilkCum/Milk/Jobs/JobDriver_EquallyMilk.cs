@@ -101,6 +101,10 @@ public class JobDriver_EquallyMilk : JobDriver_Milk
         }
         else
         {
+            // 自挤手挤：TargetB 可为私密格（无 Building）
+            LocalTargetInfo privacyCell = job.GetTarget(TargetIndex.B);
+            if (privacyCell.IsValid && !privacyCell.HasThing)
+                yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
             wait.initAction = delegate { workTotal = GetWorkTotal(); };
         }
         wait.WithEffect(EMDefOf.EM_Milk, useMachineCell ? TargetIndex.B : TargetIndex.A);

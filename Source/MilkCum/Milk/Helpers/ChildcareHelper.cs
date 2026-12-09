@@ -161,9 +161,21 @@ public static class ChildcareHelper
                 SexperienceIntegration.LearnFromMilking(pawn, 25f);
                 // 专属供养：吸奶名单仅含该婴儿（或为空后仅此对）时双方小幅好感
                 TryExclusiveNursingBond(pawn, baby);
-                // 直接哺乳无物品盖章：用母亲当前 GetMilkQuality
+                // 与挤奶盖章同口径：优先用吸奶 Drain 写入的 lastSuckleMilkQuality（已含病对封顶）
                 if (EqualMilkingSettings.enableMilkQuality)
-                    MilkQualityHelper.ApplyIngestThoughts(baby, pawn.LactatingHediffComp()?.GetMilkQuality() ?? 1f);
+                {
+                    var milkComp = pawn.CompEquallyMilkable();
+                    float q = milkComp?.lastSuckleMilkQuality ?? -1f;
+                    if (q < 0f)
+                    {
+                        q = pawn.LactatingHediffComp()?.GetMilkQuality() ?? 1f;
+                        // 无 Drain 记录时：母体有乳腺炎则按病对封顶（保守）
+                        if (MilkQualityHelper.MotherHasMastiticPair(pawn))
+                            q = Mathf.Min(q, MilkQualityHelper.MastitisDrainQualityCap);
+                    }
+                    MilkQualityHelper.ApplyIngestThoughts(baby, q);
+                    if (milkComp != null) milkComp.lastSuckleMilkQuality = -1f;
+                }
                 ThingDef milkDef = pawn.MilkDef();
                 if (milkDef.ingestible.outcomeDoers != null)
                 {

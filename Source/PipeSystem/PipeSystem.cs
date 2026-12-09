@@ -33,6 +33,7 @@ internal static class ApplyPatches
         new PatchClassProcessor(Harmony, typeof(Building_Milking_PlaceMilkThing_Patch)).Patch();
         new PatchClassProcessor(Harmony, typeof(ThingWithComps_DrawAt_Patch)).Patch();
         new PatchClassProcessor(Harmony, typeof(Alert_NoStorage_Patch)).Patch();
+        PipeConvertMilkQualityStamp.TryApply(Harmony);
     }
     public static void ResolveLang()
     {
@@ -122,6 +123,60 @@ internal static class ApplyPatches
         if (!pipeNets.ContainsKey(thingDef)) { return null; }
         return thing.GetComps<CompResource>().FirstOrDefault(x => x.PipeNet?.AvailableCapacity > 0 && pipeNets[thingDef]?.Contains(x.PipeNet.def) == true)?.PipeNet;
     }
+    /// <summary>管网出液 ThingMaker 时盖中性质量 0.65（管网无质量轴）。见 记忆库/兼容.md。</summary>
+    public static class PipeConvertMilkQualityStamp
+    {
+        [System.ThreadStatic] static bool stampNextMilk;
+
+        public static void TryApply(Harmony harmony)
+        {
+            var makeThing = AccessTools.Method(typeof(ThingMaker), nameof(ThingMaker.MakeThing), new[] { typeof(ThingDef), typeof(ThingDef) });
+            if (makeThing != null)
+                harmony.Patch(makeThing, postfix: new HarmonyMethod(typeof(PipeConvertMilkQualityStamp), nameof(MakeThing_Postfix)));
+
+            // VEF：出液为 CompConvertToThing（Props 名 ConvertResourceToThing）
+            PatchConvertType(harmony, typeof(CompConvertToThing));
+        }
+
+        static void PatchConvertType(Harmony harmony, System.Type type)
+        {
+            if (type == null) return;
+            foreach (var m in AccessTools.GetDeclaredMethods(type))
+            {
+                if (m == null || m.IsSpecialName) continue;
+                string mn = m.Name;
+                // 仅出液相关；不挂 CompTick，避免同帧误盖其它 MakeThing
+                if (mn != "ConvertResourceToThing" && mn != "SpawnThing"
+                    && mn.IndexOf("Convert", System.StringComparison.OrdinalIgnoreCase) < 0
+                    && mn.IndexOf("Spawn", System.StringComparison.OrdinalIgnoreCase) < 0)
+                    continue;
+                if (m.GetParameters().Length > 4) continue;
+                try
+                {
+                    harmony.Patch(m,
+                        prefix: new HarmonyMethod(typeof(PipeConvertMilkQualityStamp), nameof(Convert_Prefix)),
+                        postfix: new HarmonyMethod(typeof(PipeConvertMilkQualityStamp), nameof(Convert_Postfix)));
+                }
+                catch { /* 跳过不可补丁签名 */ }
+            }
+        }
+
+        static void Convert_Prefix() => stampNextMilk = true;
+        static void Convert_Postfix() => stampNextMilk = false;
+
+        static void MakeThing_Postfix(Thing __result)
+        {
+            if (!stampNextMilk || __result == null) return;
+            // EqualMilkingSettings 为 internal；未开质量时 Inspect/市价本就不读 milkQuality
+            if (__result.def != EMDefOf.EM_HumanMilk
+                && __result.def != DefDatabase<ThingDef>.GetNamedSilentFail("Milk"))
+                return;
+            var show = __result.TryGetComp<CompShowProducer>();
+            if (show == null || show.milkQuality >= 0f) return;
+            show.milkQuality = 0.65f;
+        }
+    }
+
     [HarmonyPatch(typeof(Building_Milking), nameof(Building_Milking.PlaceMilkThing))]
     public static class Building_Milking_PlaceMilkThing_Patch
     {

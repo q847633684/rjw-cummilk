@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Cumpilation.Leaking;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
@@ -181,6 +182,49 @@ public static class ExtensionHelper
         return list;
     }
 
+    /// <summary>恋人 / 订婚 / 配偶（与默认吸奶名单伴侣口径一致）。</summary>
+    public static bool IsLovePartnerOf(this Pawn a, Pawn b)
+    {
+        if (a?.relations == null || b == null) return false;
+        return a.relations.DirectRelationExists(PawnRelationDefOf.Lover, b)
+            || a.relations.DirectRelationExists(PawnRelationDefOf.Fiance, b)
+            || a.relations.DirectRelationExists(PawnRelationDefOf.Spouse, b);
+    }
+
+    /// <summary>不宜被随意吸奶/互喂打扰：征召、倒地、战斗、灭火、急救/手术、不可随便打断的工作。</summary>
+    public static bool IsHardBusyForCasualNursing(this Pawn p)
+    {
+        if (p == null || p.Dead || p.Downed || p.Drafted) return true;
+        if (p.IsFighting()) return true;
+        JobDef def = p.CurJobDef;
+        if (def == null) return false;
+        if (def == JobDefOf.BeatFire || def == JobDefOf.TendPatient || def == JobDefOf.Rescue)
+            return true;
+        // 手术：DoBill + RecipeDef.IsSurgery（1.7 无 RecipeWorker_Surgery）
+        if (def == JobDefOf.DoBill)
+        {
+            RecipeDef recipe = p.CurJob?.bill?.recipe;
+            if (recipe != null && recipe.IsSurgery)
+                return true;
+        }
+        // 睡觉单独由伴侣例外处理；其余不可随便打断的工作视为高危
+        if (!def.casualInterruptible && def != JobDefOf.LayDown)
+            return true;
+        return false;
+    }
+
+    /// <summary>空闲、娱乐或站立闲聊，适合作为主动吸奶加分目标。</summary>
+    public static bool IsIdleOrRecreating(this Pawn p)
+    {
+        if (p == null) return false;
+        JobDef def = p.CurJobDef;
+        if (def == null) return true;
+        if (def.joyKind != null) return true;
+        return def == JobDefOf.Wait
+            || def == JobDefOf.Wait_Wander
+            || def == JobDefOf.GotoWander;
+    }
+
     /// <summary>他人可否嘴吸/哺乳（仅吸奶名单）。</summary>
     public static bool IsAllowedSuckler(Pawn producer, Pawn doer)
     {
@@ -211,12 +255,160 @@ public static class ExtensionHelper
     /// <summary>手/机双开时：挤奶台超过此直线格数则改用手，避免跑太远。</summary>
     public const float PreferMachineMaxCells = 28f;
 
-    /// <summary>找可达挤奶台；<paramref name="maxDistCells"/> 非空时只考虑距 subject 不超过该格数的台。</summary>
+    /// <summary>附近私密格搜索半径（吸奶/手挤找点）。</summary>
+    public const float NursingPrivacySearchRadius = 25f;
+
+    /// <summary>隐私视线检测 exclude 复用，避免每次 new List。</summary>
+    private static readonly List<Pawn> NursingPrivacyExcludeScratch = new();
+
+    /// <summary>暴露癖等：不主动找私密点。见 记忆库/要点.md。</summary>
+    public static bool IgnoresNursingPrivacy(this Pawn pawn)
+    {
+        if (pawn?.story?.traits == null) return false;
+        TraitDef exhibitionist = DefDatabase<TraitDef>.GetNamedSilentFail("Exhibitionist");
+        return exhibitionist != null && pawn.story.traits.HasTrait(exhibitionist);
+    }
+
+    /// <summary>把参与者及其 Lover/Fiance/Spouse 填入 exclude（供 CanSeeDeflateSpot）。</summary>
+    public static void FillNursingPrivacyExcludes(Pawn a, Pawn b, List<Pawn> into)
+    {
+        into.Clear();
+        void AddWithPartners(Pawn p)
+        {
+            if (p == null || into.Contains(p)) return;
+            into.Add(p);
+            if (p.relations == null) return;
+            foreach (DirectPawnRelation rel in p.relations.DirectRelations)
+            {
+                if (rel.def != PawnRelationDefOf.Lover
+                    && rel.def != PawnRelationDefOf.Fiance
+                    && rel.def != PawnRelationDefOf.Spouse)
+                    continue;
+                Pawn other = rel.otherPawn;
+                if (other != null && !other.Destroyed && !into.Contains(other))
+                    into.Add(other);
+            }
+        }
+        AddWithPartners(a);
+        AddWithPartners(b);
+    }
+
+    /// <summary>当前位置是否对旁观者私密（复用 LeakCum_PrivacyUtil.CanSeeDeflateSpot）。</summary>
+    public static bool IsNursingSpotPrivate(IntVec3 pos, Map map, List<Pawn> exclude)
+    {
+        if (map == null || !pos.IsValid) return true;
+        return !LeakCum_PrivacyUtil.CanSeeDeflateSpot(exclude, pos, map, out _);
+    }
+
+    public static bool IsNursingSpotPrivate(IntVec3 pos, Map map, Pawn a, Pawn b)
+    {
+        FillNursingPrivacyExcludes(a, b, NursingPrivacyExcludeScratch);
+        return IsNursingSpotPrivate(pos, map, NursingPrivacyExcludeScratch);
+    }
+
+    /// <summary>
+    /// 当前不私密且未豁免时，按卧室→附近室内→原地 找双方可达私密格。
+    /// 关闭 Cumpilation 隐私开关、暴露癖、或已私密时直接返回 origin。
+    /// </summary>
+    public static IntVec3 FindPrivateNursingSpot(Pawn actor, Pawn partner, IntVec3 origin)
+    {
+        Map map = actor?.Map ?? partner?.Map;
+        if (map == null || !origin.IsValid) return origin;
+        if (!Settings.EnablePrivacy) return origin;
+        if (actor.IgnoresNursingPrivacy() || partner.IgnoresNursingPrivacy()) return origin;
+
+        FillNursingPrivacyExcludes(actor, partner, NursingPrivacyExcludeScratch);
+        if (IsNursingSpotPrivate(origin, map, NursingPrivacyExcludeScratch))
+            return origin;
+
+        if (TryFindPrivateInOwnedBedrooms(actor, partner, map, NursingPrivacyExcludeScratch, out IntVec3 bedCell))
+            return bedCell;
+        if (TryFindNearbyPrivateCell(actor, partner, origin, map, NursingPrivacySearchRadius, NursingPrivacyExcludeScratch, out IntVec3 near))
+            return near;
+        return origin;
+    }
+
+    private static bool TryFindPrivateInOwnedBedrooms(Pawn actor, Pawn partner, Map map, List<Pawn> exclude, out IntVec3 cell)
+    {
+        cell = IntVec3.Invalid;
+        IntVec3 best = IntVec3.Invalid;
+        float bestDist = float.MaxValue;
+        IntVec3 origin = actor?.Position ?? partner.Position;
+        void ConsiderBed(Pawn owner)
+        {
+            Building_Bed bed = owner?.ownership?.OwnedBed;
+            if (bed == null || bed.Map != map) return;
+            Room room = bed.GetRoom();
+            IEnumerable<IntVec3> cells = room != null && room.CellCount > 0
+                ? room.Cells
+                : GenRadial.RadialCellsAround(bed.Position, 2f, true);
+            foreach (IntVec3 c in cells)
+            {
+                if (!IsReachablePrivateStandable(c, map, actor, partner, exclude)) continue;
+                float d = c.DistanceToSquared(origin);
+                if (d < bestDist)
+                {
+                    bestDist = d;
+                    best = c;
+                }
+            }
+        }
+        ConsiderBed(actor);
+        if (partner != null && partner != actor) ConsiderBed(partner);
+        if (!best.IsValid) return false;
+        cell = best;
+        return true;
+    }
+
+    private static bool TryFindNearbyPrivateCell(Pawn actor, Pawn partner, IntVec3 origin, Map map, float radius, List<Pawn> exclude, out IntVec3 cell)
+    {
+        cell = IntVec3.Invalid;
+        int checkedCells = 0;
+        const int maxLosChecks = 48;
+        foreach (IntVec3 c in GenRadial.RadialCellsAround(origin, radius, true))
+        {
+            if (!c.InBounds(map) || !c.Standable(map)) continue;
+            // 优先室内/有顶；户外格子仍允许但排后（先扫完有顶的靠径向近的）
+            if (!c.Roofed(map)) continue;
+            if (++checkedCells > maxLosChecks) break;
+            if (!IsReachablePrivateStandable(c, map, actor, partner, exclude)) continue;
+            cell = c;
+            return true;
+        }
+        // 有顶找不到时再试少量无顶角落
+        checkedCells = 0;
+        foreach (IntVec3 c in GenRadial.RadialCellsAround(origin, radius, true))
+        {
+            if (!c.InBounds(map) || !c.Standable(map) || c.Roofed(map)) continue;
+            if (++checkedCells > maxLosChecks / 2) break;
+            if (!IsReachablePrivateStandable(c, map, actor, partner, exclude)) continue;
+            cell = c;
+            return true;
+        }
+        return false;
+    }
+
+    private static bool IsReachablePrivateStandable(IntVec3 c, Map map, Pawn actor, Pawn partner, List<Pawn> exclude)
+    {
+        if (!c.InBounds(map) || !c.Standable(map)) return false;
+        if (actor != null && (c.IsForbidden(actor) || !actor.CanReach(c, PathEndMode.OnCell, Danger.Deadly)))
+            return false;
+        if (partner != null && partner != actor
+            && (c.IsForbidden(partner) || !partner.CanReach(c, PathEndMode.OnCell, Danger.Deadly)))
+            return false;
+        return IsNursingSpotPrivate(c, map, exclude);
+    }
+
+    /// <summary>找可达挤奶台；<paramref name="maxDistCells"/> 非空时只考虑距 subject 不超过该格数的台。Yield 优先，其次隐私，再近。</summary>
     public static Building_Milking FindUsableMilkingBuilding(Pawn user, Pawn subject, float? maxDistCells = null)
     {
         if (user?.Map == null) return null;
         IntVec3 origin = subject != null ? subject.PositionHeld : user.PositionHeld;
         float maxSq = maxDistCells is float d ? d * d : -1f;
+        bool privacyOn = Settings.EnablePrivacy && !user.IgnoresNursingPrivacy()
+            && (subject == null || !subject.IgnoresNursingPrivacy());
+        if (privacyOn)
+            FillNursingPrivacyExcludes(user, subject, NursingPrivacyExcludeScratch);
         return user.Map.listerBuildings.AllBuildingsColonistOfClass<Building_Milking>()
             .Where(x =>
             {
@@ -227,6 +419,7 @@ public static class ExtensionHelper
                 return true;
             })
             .OrderByDescending(x => x.YieldOffset())
+            .ThenByDescending(x => privacyOn && IsNursingSpotPrivate(x.PositionHeld, x.MapHeld, NursingPrivacyExcludeScratch) ? 1 : 0)
             .ThenBy(x => x.PositionHeld.DistanceToSquared(origin))
             .FirstOrDefault();
     }

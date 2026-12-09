@@ -343,6 +343,10 @@ public class Window_ProducerRestrictions : Window
 		PawnRelationDef def = producer.GetMostImportantRelation(other);
 		if (def == null)
 			return "EM.RestrictRelNone".Translate();
+		if (ChineseKinshipHelper.ShouldApply
+			&& ChineseKinshipHelper.TryGetChineseRelationLabel(producer, other, def, out string zh)
+			&& !string.IsNullOrEmpty(zh))
+			return zh;
 		return def.GetGenderSpecificLabelCap(other);
 	}
 

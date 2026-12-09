@@ -1,0 +1,765 @@
+using System.Collections.Generic;
+using MilkCum.Core;
+using RimWorld;
+using Verse;
+
+namespace MilkCum.Milk.Helpers;
+
+/// <summary>
+/// 中式精细家庭称谓：只改 UI 文案，不新增/替换原版 PawnRelationDef。
+/// 见 记忆库/要点.md。
+/// </summary>
+public static class ChineseKinshipHelper
+{
+	static readonly HashSet<string> ChineseLanguageFolders = new(System.StringComparer.OrdinalIgnoreCase)
+	{
+		"ChineseSimplified",
+		"ChineseTraditional",
+	};
+
+	static PawnRelationDef _parentInLaw;
+	static PawnRelationDef _childInLaw;
+	static PawnRelationDef _siblingInLaw;
+	static PawnRelationDef _stepparent;
+	static PawnRelationDef _stepchild;
+	static PawnRelationDef _grandnephewOrGrandniece;
+	static PawnRelationDef _cousinOnceRemoved;
+	static PawnRelationDef _secondCousin;
+	static PawnRelationDef _bonded;
+	static bool _extraDefsResolved;
+
+	/// <summary>当前语言为简繁中文，或设置强制开启时生效。</summary>
+	public static bool ShouldApply
+	{
+		get
+		{
+			if (EqualMilkingSettings.forceChineseKinshipLabels)
+				return true;
+			string folder = LanguageDatabase.activeLanguage?.folderName;
+			return !string.IsNullOrEmpty(folder) && ChineseLanguageFolders.Contains(folder);
+		}
+	}
+
+	/// <summary>
+	/// 尝试把原版关系 def 解析为精细中文称谓。无法判定时返回 false（调用方回退原版 label）。
+	/// </summary>
+	public static bool TryGetChineseRelationLabel(Pawn self, Pawn other, PawnRelationDef def, out string label)
+	{
+		label = null;
+		if (self == null || other == null || def == null || self == other)
+			return false;
+
+		try
+		{
+			EnsureExtraDefs();
+
+			if (def == PawnRelationDefOf.Parent)
+				return TryParent(other, out label);
+			if (def == PawnRelationDefOf.Child)
+				return TryChild(other, out label);
+			if (def == PawnRelationDefOf.Sibling || def == PawnRelationDefOf.HalfSibling)
+				return TrySibling(self, other, out label);
+			if (def == PawnRelationDefOf.Grandparent)
+				return TryGrandparent(self, other, out label);
+			if (def == PawnRelationDefOf.Grandchild)
+				return TryGrandchild(self, other, out label);
+			if (def == PawnRelationDefOf.UncleOrAunt)
+				return TryUncleOrAunt(self, other, out label);
+			if (def == PawnRelationDefOf.NephewOrNiece)
+				return TryNephewOrNiece(self, other, out label);
+			if (def == PawnRelationDefOf.Cousin)
+				return TryCousin(self, other, out label);
+			if (def == PawnRelationDefOf.GreatGrandparent)
+				return TryGreatGrandparent(self, other, out label);
+			if (def == PawnRelationDefOf.GreatGrandchild)
+				return TryGreatGrandchild(self, other, out label);
+			if (def == PawnRelationDefOf.GranduncleOrGrandaunt)
+				return TryGranduncleOrGrandaunt(self, other, out label);
+			if (def == _grandnephewOrGrandniece)
+				return TryGrandnephewOrGrandniece(self, other, out label);
+			if (def == _cousinOnceRemoved)
+				return TryCousinOnceRemoved(self, other, out label);
+			if (def == _secondCousin)
+				return TrySecondCousin(self, other, out label);
+			if (def == _stepparent)
+				return TryStepparent(other, out label);
+			if (def == _stepchild)
+				return TryStepchild(other, out label);
+			if (def == _parentInLaw)
+				return TryParentInLaw(self, other, out label);
+			if (def == _childInLaw)
+				return TryChildInLaw(other, out label);
+			if (def == _siblingInLaw)
+				return TrySiblingInLaw(self, other, out label);
+			if (def == PawnRelationDefOf.Spouse)
+				return TrySpouse(other, out label);
+			if (def == PawnRelationDefOf.Fiance)
+				return TryFiance(other, out label);
+			if (def == PawnRelationDefOf.Lover)
+				return TryLover(other, out label);
+			if (def == PawnRelationDefOf.ExSpouse)
+				return TryExSpouse(other, out label);
+			if (def == PawnRelationDefOf.ExLover)
+				return TryExLover(other, out label);
+			if (def == PawnRelationDefOf.Kin)
+				return TryKeyedGender(other, "EM.Kin.KinMale", "EM.Kin.KinFemale", "EM.Kin.Kin", out label);
+			if (def == PawnRelationDefOf.Bond || def == _bonded)
+				return TryKeyedGender(other, "EM.Kin.BondMale", "EM.Kin.BondFemale", "EM.Kin.Bond", out label);
+		}
+		catch (System.Exception ex)
+		{
+			Log.WarningOnce($"[MilkCum] ChineseKinshipHelper failed for {def?.defName}: {ex.Message}",
+				Gen.HashCombineInt(self.thingIDNumber, other.thingIDNumber ^ (def?.shortHash ?? 0)));
+			label = null;
+			return false;
+		}
+
+		return false;
+	}
+
+	/// <summary>按社交卡规则拼接多条关系称谓（中文用顿号）。</summary>
+	public static string FormatRelationsString(Pawn self, Pawn other, List<PawnRelationDef> relations, string fallback)
+	{
+		if (!ShouldApply || self == null || other == null || relations == null || relations.Count == 0)
+			return fallback;
+
+		string text = null;
+		for (int i = 0; i < relations.Count; i++)
+		{
+			PawnRelationDef def = relations[i];
+			string piece;
+			if (!TryGetChineseRelationLabel(self, other, def, out piece) || string.IsNullOrEmpty(piece))
+			{
+				piece = i == 0
+					? def.GetGenderSpecificLabelCap(other)
+					: def.GetGenderSpecificLabel(other);
+			}
+
+			if (string.IsNullOrEmpty(piece))
+				continue;
+			text = text == null ? piece : text + "、" + piece;
+		}
+
+		return string.IsNullOrEmpty(text) ? fallback : text;
+	}
+
+	static void EnsureExtraDefs()
+	{
+		if (_extraDefsResolved)
+			return;
+		_extraDefsResolved = true;
+		_parentInLaw = DefDatabase<PawnRelationDef>.GetNamedSilentFail("ParentInLaw");
+		_childInLaw = DefDatabase<PawnRelationDef>.GetNamedSilentFail("ChildInLaw");
+		_siblingInLaw = DefDatabase<PawnRelationDef>.GetNamedSilentFail("SiblingInLaw");
+		_stepparent = DefDatabase<PawnRelationDef>.GetNamedSilentFail("Stepparent");
+		_stepchild = DefDatabase<PawnRelationDef>.GetNamedSilentFail("Stepchild");
+		_grandnephewOrGrandniece = DefDatabase<PawnRelationDef>.GetNamedSilentFail("GrandnephewOrGrandniece");
+		_cousinOnceRemoved = DefDatabase<PawnRelationDef>.GetNamedSilentFail("CousinOnceRemoved");
+		_secondCousin = DefDatabase<PawnRelationDef>.GetNamedSilentFail("SecondCousin");
+		_bonded = DefDatabase<PawnRelationDef>.GetNamedSilentFail("Bonded");
+	}
+
+	static bool TryParent(Pawn other, out string label) =>
+		TryKeyedGender(other, "EM.Kin.Father", "EM.Kin.Mother", null, out label);
+
+	static bool TryChild(Pawn other, out string label) =>
+		TryKeyedGender(other, "EM.Kin.Son", "EM.Kin.Daughter", null, out label);
+
+	static bool TrySpouse(Pawn other, out string label) =>
+		TryKeyedGender(other, "EM.Kin.Husband", "EM.Kin.Wife", null, out label);
+
+	static bool TryFiance(Pawn other, out string label) =>
+		TryKeyedGender(other, "EM.Kin.FianceMale", "EM.Kin.FianceFemale", null, out label);
+
+	static bool TryLover(Pawn other, out string label) =>
+		TryKeyedGender(other, "EM.Kin.Boyfriend", "EM.Kin.Girlfriend", "EM.Kin.Lover", out label);
+
+	static bool TryExSpouse(Pawn other, out string label) =>
+		TryKeyedGender(other, "EM.Kin.ExHusband", "EM.Kin.ExWife", null, out label);
+
+	static bool TryExLover(Pawn other, out string label) =>
+		TryKeyedGender(other, "EM.Kin.ExBoyfriend", "EM.Kin.ExGirlfriend", "EM.Kin.ExLover", out label);
+
+	static bool TryStepparent(Pawn other, out string label) =>
+		TryKeyedGender(other, "EM.Kin.Stepfather", "EM.Kin.Stepmother", null, out label);
+
+	static bool TryStepchild(Pawn other, out string label) =>
+		TryKeyedGender(other, "EM.Kin.Stepson", "EM.Kin.Stepdaughter", null, out label);
+
+	static bool TrySibling(Pawn self, Pawn other, out string label)
+	{
+		bool otherOlder = IsOlderThan(other, self);
+		if (other.gender == Gender.Male)
+			label = T(otherOlder ? "EM.Kin.OlderBrother" : "EM.Kin.YoungerBrother");
+		else if (other.gender == Gender.Female)
+			label = T(otherOlder ? "EM.Kin.OlderSister" : "EM.Kin.YoungerSister");
+		else
+		{
+			label = null;
+			return false;
+		}
+		return !string.IsNullOrEmpty(label);
+	}
+
+	static bool TryGrandparent(Pawn self, Pawn other, out string label)
+	{
+		label = null;
+		Pawn father = self.GetFather();
+		Pawn mother = self.GetMother();
+		// Parent 直接关系：InRelation(me, other) ⇔ other 是 me 的父母
+		bool paternal = father != null && PawnRelationDefOf.Parent.Worker.InRelation(father, other);
+		bool maternal = mother != null && PawnRelationDefOf.Parent.Worker.InRelation(mother, other);
+		if (paternal == maternal)
+			return false;
+
+		if (paternal)
+		{
+			label = T(other.gender == Gender.Female ? "EM.Kin.PaternalGrandmother" : "EM.Kin.PaternalGrandfather");
+			return !string.IsNullOrEmpty(label);
+		}
+
+		label = T(other.gender == Gender.Female ? "EM.Kin.MaternalGrandmother" : "EM.Kin.MaternalGrandfather");
+		return !string.IsNullOrEmpty(label);
+	}
+
+	static bool TryGrandchild(Pawn self, Pawn other, out string label)
+	{
+		label = null;
+		Pawn childLink = FindChildLinkToGrandchild(self, other);
+		if (childLink == null)
+			return false;
+		if (childLink.gender == Gender.Male)
+		{
+			label = T(other.gender == Gender.Female ? "EM.Kin.SonsDaughter" : "EM.Kin.SonsSon");
+			return !string.IsNullOrEmpty(label);
+		}
+		if (childLink.gender == Gender.Female)
+		{
+			label = T(other.gender == Gender.Female ? "EM.Kin.DaughtersDaughter" : "EM.Kin.DaughtersSon");
+			return !string.IsNullOrEmpty(label);
+		}
+		return false;
+	}
+
+	static Pawn FindChildLinkToGrandchild(Pawn self, Pawn grandchild)
+	{
+		Pawn mother = grandchild.GetMother();
+		if (mother != null && PawnRelationDefOf.Child.Worker.InRelation(self, mother))
+			return mother;
+		Pawn father = grandchild.GetFather();
+		if (father != null && PawnRelationDefOf.Child.Worker.InRelation(self, father))
+			return father;
+		return null;
+	}
+
+	static bool TryUncleOrAunt(Pawn self, Pawn other, out string label)
+	{
+		label = null;
+		Pawn father = self.GetFather();
+		Pawn mother = self.GetMother();
+		bool paternal = father != null && IsSiblingOrHalf(other, father);
+		bool maternal = mother != null && IsSiblingOrHalf(other, mother);
+		if (paternal == maternal)
+			return false;
+
+		if (paternal)
+		{
+			bool olderThanFather = IsOlderThan(other, father);
+			if (other.gender == Gender.Male)
+				label = T(olderThanFather ? "EM.Kin.FathersOlderBrother" : "EM.Kin.FathersYoungerBrother");
+			else if (other.gender == Gender.Female)
+				label = T(olderThanFather ? "EM.Kin.FathersOlderSister" : "EM.Kin.FathersYoungerSister");
+			else
+				return false;
+			return !string.IsNullOrEmpty(label);
+		}
+
+		if (other.gender == Gender.Male)
+			label = T("EM.Kin.MothersBrother");
+		else if (other.gender == Gender.Female)
+		{
+			bool olderThanMother = IsOlderThan(other, mother);
+			label = T(olderThanMother ? "EM.Kin.MothersOlderSister" : "EM.Kin.MothersYoungerSister");
+		}
+		else
+			return false;
+		return !string.IsNullOrEmpty(label);
+	}
+
+	static bool TryNephewOrNiece(Pawn self, Pawn other, out string label)
+	{
+		label = null;
+		Pawn link = FindSiblingLinkToNephew(self, other);
+		if (link == null)
+			return false;
+		if (link.gender == Gender.Male)
+		{
+			label = T(other.gender == Gender.Female ? "EM.Kin.BrothersDaughter" : "EM.Kin.BrothersSon");
+			return !string.IsNullOrEmpty(label);
+		}
+		if (link.gender == Gender.Female)
+		{
+			label = T(other.gender == Gender.Female ? "EM.Kin.SistersDaughter" : "EM.Kin.SistersSon");
+			return !string.IsNullOrEmpty(label);
+		}
+		return false;
+	}
+
+	static Pawn FindSiblingLinkToNephew(Pawn self, Pawn nephew)
+	{
+		Pawn mother = nephew.GetMother();
+		if (mother != null && IsSiblingOrHalf(self, mother))
+			return mother;
+		Pawn father = nephew.GetFather();
+		if (father != null && IsSiblingOrHalf(self, father))
+			return father;
+		return null;
+	}
+
+	static bool TryCousin(Pawn self, Pawn other, out string label)
+	{
+		label = null;
+		if (!TryResolveCousinLine(self, other, out bool isTang))
+			return false;
+		return TryTangBiaoPeer(other, self, isTang, out label);
+	}
+
+	/// <summary>父亲的兄弟之子女为堂，其余为表。</summary>
+	static bool TryResolveCousinLine(Pawn self, Pawn cousin, out bool isTang)
+	{
+		isTang = false;
+		PawnRelationWorker uncleWorker = PawnRelationDefOf.UncleOrAunt.Worker;
+		Pawn cousinFather = cousin.GetFather();
+		Pawn cousinMother = cousin.GetMother();
+		Pawn link = null;
+		if (cousinFather != null && uncleWorker.InRelation(self, cousinFather))
+			link = cousinFather;
+		else if (cousinMother != null && uncleWorker.InRelation(self, cousinMother))
+			link = cousinMother;
+		if (link == null)
+			return false;
+
+		Pawn selfFather = self.GetFather();
+		if (selfFather != null
+			&& link.gender == Gender.Male
+			&& IsSiblingOrHalf(link, selfFather))
+		{
+			isTang = true;
+			return true;
+		}
+
+		Pawn selfMother = self.GetMother();
+		if (selfFather != null && IsSiblingOrHalf(link, selfFather))
+			return true;
+		if (selfMother != null && IsSiblingOrHalf(link, selfMother))
+			return true;
+		return false;
+	}
+
+	static bool TryTangBiaoPeer(Pawn other, Pawn self, bool isTang, out string label)
+	{
+		bool otherOlder = IsOlderThan(other, self);
+		string key;
+		if (isTang)
+		{
+			if (other.gender == Gender.Male)
+				key = otherOlder ? "EM.Kin.TangOlderBrother" : "EM.Kin.TangYoungerBrother";
+			else if (other.gender == Gender.Female)
+				key = otherOlder ? "EM.Kin.TangOlderSister" : "EM.Kin.TangYoungerSister";
+			else
+			{
+				label = null;
+				return false;
+			}
+		}
+		else
+		{
+			if (other.gender == Gender.Male)
+				key = otherOlder ? "EM.Kin.BiaoOlderBrother" : "EM.Kin.BiaoYoungerBrother";
+			else if (other.gender == Gender.Female)
+				key = otherOlder ? "EM.Kin.BiaoOlderSister" : "EM.Kin.BiaoYoungerSister";
+			else
+			{
+				label = null;
+				return false;
+			}
+		}
+		label = T(key);
+		return !string.IsNullOrEmpty(label);
+	}
+
+	static bool TryGreatGrandparent(Pawn self, Pawn other, out string label)
+	{
+		label = null;
+		Pawn father = self.GetFather();
+		Pawn mother = self.GetMother();
+		bool paternal = father != null && PawnRelationDefOf.Grandparent.Worker.InRelation(father, other);
+		bool maternal = mother != null && PawnRelationDefOf.Grandparent.Worker.InRelation(mother, other);
+		if (paternal == maternal)
+			return false;
+
+		if (paternal)
+		{
+			label = T(other.gender == Gender.Female ? "EM.Kin.PaternalGreatGrandmother" : "EM.Kin.PaternalGreatGrandfather");
+			return !string.IsNullOrEmpty(label);
+		}
+
+		label = T(other.gender == Gender.Female ? "EM.Kin.MaternalGreatGrandmother" : "EM.Kin.MaternalGreatGrandfather");
+		return !string.IsNullOrEmpty(label);
+	}
+
+	static bool TryGreatGrandchild(Pawn self, Pawn other, out string label)
+	{
+		label = null;
+		Pawn grandchildLink = FindGrandchildLinkToGreatGrandchild(self, other);
+		if (grandchildLink == null)
+			return false;
+		Pawn childLink = FindChildLinkToGrandchild(self, grandchildLink);
+		if (childLink == null)
+			return false;
+
+		if (childLink.gender == Gender.Male)
+		{
+			label = T(other.gender == Gender.Female ? "EM.Kin.GreatGranddaughterViaSon" : "EM.Kin.GreatGrandsonViaSon");
+			return !string.IsNullOrEmpty(label);
+		}
+		if (childLink.gender == Gender.Female)
+		{
+			label = T(other.gender == Gender.Female ? "EM.Kin.GreatGranddaughterViaDaughter" : "EM.Kin.GreatGrandsonViaDaughter");
+			return !string.IsNullOrEmpty(label);
+		}
+		return false;
+	}
+
+	static Pawn FindGrandchildLinkToGreatGrandchild(Pawn self, Pawn greatGrandchild)
+	{
+		Pawn mother = greatGrandchild.GetMother();
+		if (mother != null && PawnRelationDefOf.Grandchild.Worker.InRelation(self, mother))
+			return mother;
+		Pawn father = greatGrandchild.GetFather();
+		if (father != null && PawnRelationDefOf.Grandchild.Worker.InRelation(self, father))
+			return father;
+		return null;
+	}
+
+	static bool TryGranduncleOrGrandaunt(Pawn self, Pawn other, out string label)
+	{
+		label = null;
+		Pawn gpLink = FindGrandparentSiblingLink(self, other);
+		if (gpLink == null)
+			return false;
+
+		bool paternalGp = IsPaternalGrandparent(self, gpLink);
+		bool maternalGp = IsMaternalGrandparent(self, gpLink);
+		if (paternalGp == maternalGp)
+			return false;
+
+		if (paternalGp)
+		{
+			if (other.gender == Gender.Male)
+			{
+				bool older = IsOlderThan(other, gpLink);
+				label = T(older ? "EM.Kin.PaternalGranduncleOlder" : "EM.Kin.PaternalGranduncleYounger");
+			}
+			else if (other.gender == Gender.Female)
+				label = T("EM.Kin.PaternalGrandaunt");
+			else
+				return false;
+			return !string.IsNullOrEmpty(label);
+		}
+
+		if (other.gender == Gender.Male)
+			label = T("EM.Kin.MaternalGranduncle");
+		else if (other.gender == Gender.Female)
+			label = T("EM.Kin.MaternalGrandaunt");
+		else
+			return false;
+		return !string.IsNullOrEmpty(label);
+	}
+
+	static Pawn FindGrandparentSiblingLink(Pawn self, Pawn granduncle)
+	{
+		Pawn father = self.GetFather();
+		if (father != null)
+		{
+			Pawn ff = father.GetFather();
+			if (ff != null && IsSiblingOrHalf(granduncle, ff))
+				return ff;
+			Pawn fm = father.GetMother();
+			if (fm != null && IsSiblingOrHalf(granduncle, fm))
+				return fm;
+		}
+		Pawn mother = self.GetMother();
+		if (mother != null)
+		{
+			Pawn mf = mother.GetFather();
+			if (mf != null && IsSiblingOrHalf(granduncle, mf))
+				return mf;
+			Pawn mm = mother.GetMother();
+			if (mm != null && IsSiblingOrHalf(granduncle, mm))
+				return mm;
+		}
+		return null;
+	}
+
+	static bool IsPaternalGrandparent(Pawn self, Pawn gp)
+	{
+		Pawn father = self.GetFather();
+		return father != null && PawnRelationDefOf.Parent.Worker.InRelation(father, gp);
+	}
+
+	static bool IsMaternalGrandparent(Pawn self, Pawn gp)
+	{
+		Pawn mother = self.GetMother();
+		return mother != null && PawnRelationDefOf.Parent.Worker.InRelation(mother, gp);
+	}
+
+	static bool TryGrandnephewOrGrandniece(Pawn self, Pawn other, out string label)
+	{
+		label = null;
+		Pawn nephewLink = FindNephewLinkToGrandnephew(self, other);
+		if (nephewLink == null)
+			return false;
+		Pawn siblingLink = FindSiblingLinkToNephew(self, nephewLink);
+		if (siblingLink == null)
+			return false;
+
+		if (siblingLink.gender == Gender.Male)
+		{
+			label = T(other.gender == Gender.Female ? "EM.Kin.BrothersGranddaughter" : "EM.Kin.BrothersGrandson");
+			return !string.IsNullOrEmpty(label);
+		}
+		if (siblingLink.gender == Gender.Female)
+		{
+			label = T(other.gender == Gender.Female ? "EM.Kin.SistersGranddaughter" : "EM.Kin.SistersGrandson");
+			return !string.IsNullOrEmpty(label);
+		}
+		return false;
+	}
+
+	static Pawn FindNephewLinkToGrandnephew(Pawn self, Pawn grandnephew)
+	{
+		Pawn mother = grandnephew.GetMother();
+		if (mother != null && PawnRelationDefOf.NephewOrNiece.Worker.InRelation(self, mother))
+			return mother;
+		Pawn father = grandnephew.GetFather();
+		if (father != null && PawnRelationDefOf.NephewOrNiece.Worker.InRelation(self, father))
+			return father;
+		return null;
+	}
+
+	static bool TryCousinOnceRemoved(Pawn self, Pawn other, out string label)
+	{
+		label = null;
+		PawnRelationWorker cousinWorker = PawnRelationDefOf.Cousin.Worker;
+		Pawn otherMother = other.GetMother();
+		Pawn otherFather = other.GetFather();
+
+		// 堂/表兄弟姐妹的子女 → 侄辈
+		Pawn cousinParent = null;
+		if (otherMother != null && cousinWorker.InRelation(self, otherMother))
+			cousinParent = otherMother;
+		else if (otherFather != null && cousinWorker.InRelation(self, otherFather))
+			cousinParent = otherFather;
+
+		if (cousinParent != null)
+		{
+			if (!TryResolveCousinLine(self, cousinParent, out bool isTang))
+				return false;
+			if (isTang)
+			{
+				label = T(other.gender == Gender.Female ? "EM.Kin.TangNiece" : "EM.Kin.TangNephew");
+				return !string.IsNullOrEmpty(label);
+			}
+			label = T(other.gender == Gender.Female ? "EM.Kin.BiaoNiece" : "EM.Kin.BiaoNephew");
+			return !string.IsNullOrEmpty(label);
+		}
+
+		// 叔伯祖姑婆的子女 → 与父母同辈
+		PawnRelationWorker granduncleWorker = PawnRelationDefOf.GranduncleOrGrandaunt.Worker;
+		Pawn guParent = null;
+		if (otherMother != null && granduncleWorker.InRelation(self, otherMother))
+			guParent = otherMother;
+		else if (otherFather != null && granduncleWorker.InRelation(self, otherFather))
+			guParent = otherFather;
+		if (guParent == null)
+			return false;
+
+		Pawn gpLink = FindGrandparentSiblingLink(self, guParent);
+		if (gpLink == null)
+			return false;
+		bool paternal = IsPaternalGrandparent(self, gpLink);
+		bool maternal = IsMaternalGrandparent(self, gpLink);
+		if (paternal == maternal)
+			return false;
+
+		// 父系祖父的兄弟之子女为堂；其余按表
+		bool tangFromGranduncle = false;
+		if (paternal)
+		{
+			Pawn paternalGf = self.GetFather()?.GetFather();
+			if (paternalGf != null && guParent.gender == Gender.Male && IsSiblingOrHalf(guParent, paternalGf))
+				tangFromGranduncle = true;
+		}
+
+		Pawn ageRef = self.GetFather() ?? self.GetMother() ?? self;
+		bool otherOlder = IsOlderThan(other, ageRef);
+		if (tangFromGranduncle)
+		{
+			if (other.gender == Gender.Male)
+				label = T(otherOlder ? "EM.Kin.TangOlderUncle" : "EM.Kin.TangYoungerUncle");
+			else if (other.gender == Gender.Female)
+				label = T("EM.Kin.TangAunt");
+			else
+				return false;
+		}
+		else
+		{
+			if (other.gender == Gender.Male)
+				label = T(otherOlder ? "EM.Kin.BiaoOlderUncle" : "EM.Kin.BiaoYoungerUncle");
+			else if (other.gender == Gender.Female)
+				label = T("EM.Kin.BiaoAunt");
+			else
+				return false;
+		}
+		return !string.IsNullOrEmpty(label);
+	}
+
+	static bool TrySecondCousin(Pawn self, Pawn other, out string label)
+	{
+		bool otherOlder = IsOlderThan(other, self);
+		if (other.gender == Gender.Male)
+			label = T(otherOlder ? "EM.Kin.SecondCousinOlderBrother" : "EM.Kin.SecondCousinYoungerBrother");
+		else if (other.gender == Gender.Female)
+			label = T(otherOlder ? "EM.Kin.SecondCousinOlderSister" : "EM.Kin.SecondCousinYoungerSister");
+		else
+		{
+			label = null;
+			return false;
+		}
+		return !string.IsNullOrEmpty(label);
+	}
+
+	static bool TryParentInLaw(Pawn self, Pawn other, out string label)
+	{
+		label = null;
+		Pawn spouse = FindSpouseWhoseParentIs(self, other);
+		if (spouse == null)
+			return false;
+		if (spouse.gender == Gender.Male)
+		{
+			label = T(other.gender == Gender.Female ? "EM.Kin.HusbandMother" : "EM.Kin.HusbandFather");
+			return !string.IsNullOrEmpty(label);
+		}
+		if (spouse.gender == Gender.Female)
+		{
+			label = T(other.gender == Gender.Female ? "EM.Kin.WifeMother" : "EM.Kin.WifeFather");
+			return !string.IsNullOrEmpty(label);
+		}
+		return false;
+	}
+
+	static Pawn FindSpouseWhoseParentIs(Pawn self, Pawn parentInLaw)
+	{
+		if (self.GetSpouseCount(includeDead: true) == 0)
+			return null;
+		PawnRelationWorker parentWorker = PawnRelationDefOf.Parent.Worker;
+		foreach (Pawn spouse in self.GetSpouses(includeDead: true))
+		{
+			if (spouse != null && parentWorker.InRelation(spouse, parentInLaw))
+				return spouse;
+		}
+		return null;
+	}
+
+	static bool TryChildInLaw(Pawn other, out string label) =>
+		TryKeyedGender(other, "EM.Kin.SonInLaw", "EM.Kin.DaughterInLaw", null, out label);
+
+	static bool TrySiblingInLaw(Pawn self, Pawn other, out string label)
+	{
+		label = null;
+		Pawn spouse = FindSpouseWhoseSiblingIs(self, other);
+		if (spouse == null)
+			return false;
+
+		bool otherOlderThanSpouse = IsOlderThan(other, spouse);
+		if (spouse.gender == Gender.Male)
+		{
+			if (other.gender == Gender.Male)
+				label = T(otherOlderThanSpouse ? "EM.Kin.HusbandOlderBrother" : "EM.Kin.HusbandYoungerBrother");
+			else if (other.gender == Gender.Female)
+				label = T(otherOlderThanSpouse ? "EM.Kin.HusbandOlderSister" : "EM.Kin.HusbandYoungerSister");
+			else
+				return false;
+		}
+		else if (spouse.gender == Gender.Female)
+		{
+			if (other.gender == Gender.Male)
+				label = T(otherOlderThanSpouse ? "EM.Kin.WifeOlderBrother" : "EM.Kin.WifeYoungerBrother");
+			else if (other.gender == Gender.Female)
+				label = T(otherOlderThanSpouse ? "EM.Kin.WifeOlderSister" : "EM.Kin.WifeYoungerSister");
+			else
+				return false;
+		}
+		else
+			return false;
+		return !string.IsNullOrEmpty(label);
+	}
+
+	static Pawn FindSpouseWhoseSiblingIs(Pawn self, Pawn siblingInLaw)
+	{
+		if (self.GetSpouseCount(includeDead: true) == 0)
+			return null;
+		foreach (Pawn spouse in self.GetSpouses(includeDead: true))
+		{
+			if (spouse != null && IsSiblingOrHalf(spouse, siblingInLaw))
+				return spouse;
+		}
+		return null;
+	}
+
+	static bool TryKeyedGender(Pawn other, string maleKey, string femaleKey, string neuterKey, out string label)
+	{
+		if (other.gender == Gender.Male)
+			label = T(maleKey);
+		else if (other.gender == Gender.Female)
+			label = T(femaleKey);
+		else
+			label = string.IsNullOrEmpty(neuterKey) ? null : T(neuterKey);
+		return !string.IsNullOrEmpty(label);
+	}
+
+	static bool IsSiblingOrHalf(Pawn a, Pawn b)
+	{
+		if (a == null || b == null || a == b)
+			return false;
+		return PawnRelationDefOf.Sibling.Worker.InRelation(a, b)
+			|| PawnRelationDefOf.HalfSibling.Worker.InRelation(a, b);
+	}
+
+	/// <summary>
+	/// other 是否比 reference 年长。生物年龄相同则用 thingIDNumber（较小视为年长）。
+	/// </summary>
+	static bool IsOlderThan(Pawn other, Pawn reference)
+	{
+		if (other?.ageTracker == null || reference?.ageTracker == null)
+			return other != null && reference != null && other.thingIDNumber < reference.thingIDNumber;
+
+		long otherTicks = other.ageTracker.AgeBiologicalTicks;
+		long refTicks = reference.ageTracker.AgeBiologicalTicks;
+		if (otherTicks != refTicks)
+			return otherTicks > refTicks;
+		return other.thingIDNumber < reference.thingIDNumber;
+	}
+
+	static string T(string key)
+	{
+		if (string.IsNullOrEmpty(key))
+			return null;
+		TaggedString translated = key.Translate();
+		string s = translated.Resolve();
+		if (string.IsNullOrEmpty(s) || s == key)
+			return null;
+		return s;
+	}
+}

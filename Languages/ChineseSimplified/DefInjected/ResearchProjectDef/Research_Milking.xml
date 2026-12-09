@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<EM_Research_BasicMilking.label>基础挤奶</EM_Research_BasicMilking.label>
+	<EM_Research_BasicMilking.description>手动挤奶泵与基础乳品卫生。解锁手动挤奶泵、便携式吸奶器与乳腺炎药膏。</EM_Research_BasicMilking.description>
+	<EM_Research_MilkingStation.label>挤奶站</EM_Research_MilkingStation.label>
+	<EM_Research_MilkingStation.description>电力挤奶设备与乳腺炎临床治疗。</EM_Research_MilkingStation.description>
+	<EM_Research_MilkPipelines.label>输奶管道</EM_Research_MilkPipelines.label>
+	<EM_Research_MilkPipelines.description>自动输奶管网（需 Vanilla Expanded Framework 管道建筑）。</EM_Research_MilkPipelines.description>
+</LanguageData>

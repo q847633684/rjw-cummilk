@@ -323,6 +323,9 @@ public static class HediffComp_Chargeable_Patch
                 GreedyConsumeDrainedKeys.Clear();
                 drained = comp.DrainForConsume(poolWanted, GreedyConsumeDrainedKeys);
                 (__instance.parent as HediffWithComps_EqualMilkingLactating)?.OnGatheredLetdownByKeys(GreedyConsumeDrainedKeys);
+                // 亲喂心情与挤奶盖章同口径（含病对 ≤0.35）
+                if (drained > 0f)
+                    comp.lastSuckleMilkQuality = MilkQualityHelper.QualityForGather(__instance.Pawn, GreedyConsumeDrainedKeys);
                 // 只同步 Charge，勿每 tick OnGathered（否则瞬间打满当日 L 刺激与 Severity）
                 lactating.SyncChargeFromPool(triggerGathered: false);
             }

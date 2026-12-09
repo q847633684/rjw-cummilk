@@ -74,6 +74,38 @@
             </li>
         </stages>
     </ThoughtDef>
+    <!-- 无关系者吃了带产主盖章的制品：产主轻微羞耻/被冒犯 -->
+    <ThoughtDef>
+        <defName>EM_StrangerAteMyProduct</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>1</durationDays>
+        <stackLimit>3</stackLimit>
+        <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+        <stages>
+            <li>
+                <label>stranger ate my product</label>
+                <description>Someone with no intimate claim drank milk or cum I produced. Embarrassing and a bit invasive.</description>
+                <baseMoodEffect>-4</baseMoodEffect>
+                <baseOpinionOffset>-3</baseOpinionOffset>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <!-- 吃到无关系者产物：食用者轻度不适 -->
+    <ThoughtDef>
+        <defName>EM_AteStrangersMilk</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>0.5</durationDays>
+        <stackLimit>2</stackLimit>
+        <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+        <stages>
+            <li>
+                <label>ate a stranger's milk</label>
+                <description>I just ingested milk or cum from someone I'm not close to. Awkward.</description>
+                <baseMoodEffect>-2</baseMoodEffect>
+                <baseOpinionOffset>-1</baseOpinionOffset>
+            </li>
+        </stages>
+    </ThoughtDef>
     <!-- 10.8-5：被允许的人挤奶时产主获得正面记忆 -->
     <ThoughtDef>
         <defName>EM_AllowedMilking</defName>

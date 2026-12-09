@@ -6,7 +6,7 @@ using MilkCum.Milk.Helpers;
 
 namespace MilkCum.Milk.Givers;
 
-/// <summary>自挤：双开时近台（≤PreferMachineMaxCells）用机，否则手；仅机则全图找台。</summary>
+/// <summary>自挤：双开时近台（≤PreferMachineMaxCells）用机，否则手；仅机则全图找台。手挤时尽量先到私密格。</summary>
 public class JobGiver_MilkSelf : ThinkNode_JobGiver
 {
 	protected override Job TryGiveJob(Pawn pawn)
@@ -25,6 +25,15 @@ public class JobGiver_MilkSelf : ThinkNode_JobGiver
 
 		float yieldFactor = pawn.GetStatValue(StatDefOf.AnimalGatherYield) + (milkingSpot?.YieldOffset() ?? 0f);
 		if (yieldFactor <= 0) return null;
-		return JobMaker.MakeJob(JobDefOf.Milk, pawn, milkingSpot);
+
+		Job job = JobMaker.MakeJob(JobDefOf.Milk, pawn, milkingSpot);
+		// 仅手挤（无台）：当前位置不私密时把 TargetB 设为私密格
+		if (milkingSpot == null && hand)
+		{
+			IntVec3 priv = ExtensionHelper.FindPrivateNursingSpot(pawn, null, pawn.Position);
+			if (priv.IsValid && priv != pawn.Position)
+				job.targetB = priv;
+		}
+		return job;
 	}
 }

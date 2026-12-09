@@ -6,9 +6,7 @@ using RimWorld.Planet;
 using MilkCum.Milk.Helpers;
 
 namespace MilkCum.Milk.Givers;
-/// <summary>
-/// Allow non-humanlike to breastfeed
-/// </summary>
+/// <summary>泌乳者主动喂成年殖民者（互喂）。</summary>
 public class JobGiver_BreastFeedAdult : JobGiver_EqualBreastfeed
 {
     protected override IEnumerable<Pawn> Babies(Pawn pawn)
@@ -37,6 +35,12 @@ public class JobGiver_BreastFeedAdult : JobGiver_EqualBreastfeed
             breastfeedFailReason = ChildcareUtility.BreastfeedFailReason.MomNotOnMap;
             return false;
         }
+        if (baby.mindState?.AutofeedSetting(mom) == AutofeedMode.Never)
+            return false;
+        if (mom.IsHardBusyForCasualNursing() || !mom.CanCasuallyInteractNow(false, true))
+            return false;
+        if (baby.IsHardBusyForCasualNursing())
+            return false;
         return baby.CanCasuallyInteractNow(false, true)
             && (baby.needs.food != null || baby.needs.energy != null)
             && mom.DistanceTo(baby) <= 30f;

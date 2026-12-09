@@ -193,7 +193,7 @@ public class Widget_AdvancedSettings
 	{
 		if (!SettingsUi.MatchesKeys(filter,
 			"EM.SectionDesc_IdentityAndMenu", "EM.ProducerRestrictionsHint", "EM.DrugRoleHint",
-			"EM.MenuProlactinShow"))
+			"EM.MenuProlactinShow", "EM.ForceChineseKinshipLabels"))
 			return;
 		SettingsUi.SectionHeader(list, "EM.SubTab.IdentityAndMenu", "EM.SectionDesc_IdentityAndMenu");
 		GUI.color = Color.gray;
@@ -208,6 +208,8 @@ public class Widget_AdvancedSettings
 		DrawMenuToggle(list, filter, Lang.Prisoner, ref EqualMilkingSettings.showPrisonerOptions);
 		DrawMenuToggle(list, filter, Lang.Animal, ref EqualMilkingSettings.showAnimalOptions);
 		DrawMenuToggle(list, filter, Lang.Misc, ref EqualMilkingSettings.showMiscOptions);
+		SettingsUi.Checkbox(list, filter, "EM.ForceChineseKinshipLabels",
+			ref EqualMilkingSettings.forceChineseKinshipLabels, "EM.ForceChineseKinshipLabelsDesc");
 	}
 
 	private static void DrawMenuToggle(Listing_Standard list, QuickSearchFilter filter, string who, ref bool value)

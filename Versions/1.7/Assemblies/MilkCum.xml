@@ -4,6 +4,15 @@
         <name>MilkCum</name>
     </assembly>
     <members>
+        <member name="T:MilkCum.Core.MilkingIntensityMode">
+            <summary>挤奶强度：温和偏 R/低炎；强力偏速度产量、略抬炎症。见 记忆库/逻辑.md §12.10。</summary>
+        </member>
+        <member name="M:MilkCum.Core.Building_Milking.InflammationPulse">
+            <summary>挤完后对炎症 I 的脉冲（温和负、强力正）；Normal=0。</summary>
+        </member>
+        <member name="M:MilkCum.Core.Building_Milking.LetdownStimulusMult">
+            <summary>喷乳反射刺激倍率；温和抬高。</summary>
+        </member>
         <member name="F:MilkCum.Core.EMDefOf.EM_FirstLactationDrug">
             <summary>首次药物诱发泌乳成就类记忆。</summary>
         </member>
@@ -42,6 +51,9 @@
         </member>
         <member name="F:MilkCum.Core.EqualMilkingSettings.breastfeedCapacityFactor">
             <summary>按容量量化：吸奶有效时间随喂奶者 MilkAmount 的系数，effectiveTime *= (1 + 本值×(MilkAmount-1))，限制在 [0.5, 2]。</summary>
+        </member>
+        <member name="F:MilkCum.Core.EqualMilkingSettings.forceChineseKinshipLabels">
+            <summary>强制启用中式精细家庭称谓（非中文语言也可开）。中文语言下即使关闭本项也会自动启用。</summary>
         </member>
         <member name="F:MilkCum.Core.EqualMilkingSettings.lactationExtraNutritionBasis">
             <summary>泌乳灌满期间额外饥饿：滑块 0–300，150=1:1。饱食度每 150 tick 额外下降 = flowPerDay×(150/60000)×(本值/150)。</summary>
@@ -330,6 +342,12 @@
         <member name="P:MilkCum.Milk.Comps.CompEquallyMilkable.TicksFullPool">
             <summary>连续满池 tick，供风险提示（≥60000 参与乳腺炎）。</summary>
         </member>
+        <member name="F:MilkCum.Milk.Comps.CompEquallyMilkable.lastSuckleMilkQuality">
+            <summary>最近一次吸奶/亲喂 Drain 对应的奶质量（会话态，不入档）；供 BreastfeedFinishAction 与 Gather 同口径。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Comps.CompEquallyMilkable.gatherAdaptThetaMult">
+            <summary>挤奶后组织适应 θ 会话倍率（至 gatherAdaptBiasUntilTick）。</summary>
+        </member>
         <member name="P:MilkCum.Milk.Comps.CompEquallyMilkable.CapacityAdaptation">
             <summary>组织适应容量增量（只读）；雕塑周期等可 AddCapacityAdaptation。</summary>
         </member>
@@ -453,6 +471,9 @@
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.TryTriggerMastitis">
             <summary>规格：乳腺炎/堵塞可由长时间满池、卫生、受伤等触发。每 2000 tick 判定一次；参数由 EqualMilkingSettings 可调；营养好则 MTB 延长（风险降低）。</summary>
         </member>
+        <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.NotifyGatherAdaptationBias(System.Boolean,MilkCum.Core.MilkingIntensityMode)">
+            <summary>挤奶后短时偏置组织适应 θ：手挤促、机挤抑（强力更抑）。</summary>
+        </member>
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.PickMastitisPart">
             <summary>乳腺炎挂在当前最满乳对的 Part，使 Conditions 只罚该对。</summary>
         </member>
@@ -465,6 +486,21 @@
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.AllowedToBeAutoFedBy(Verse.Pawn)">
             <summary>是否允许被该泌乳者自动喂食。仅看 canBeFed 开关；不再使用「谁可以喂我」列表。</summary>
         </member>
+        <member name="T:MilkCum.Milk.Comps.CompProperties_PortableBreastPump">
+            <summary>便携吸奶器属性。见 记忆库/逻辑.md §12.10。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Comps.CompProperties_PortableBreastPump.unitsPerHour">
+            <summary>每游戏时抽取的池单位（默认 0.4 ≈ 2.5 时出 1 件）。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Comps.CompProperties_PortableBreastPump.minFullness">
+            <summary>池满度低于此值不抽。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Comps.CompProperties_PortableBreastPump.letdownMult">
+            <summary>喷乳反射刺激倍率。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Comps.CompProperties_PortableBreastPump.inflammationPulse">
+            <summary>炎症 I 脉冲（负值疏通）；仅 enableInflammationModel 时生效。</summary>
+        </member>
         <member name="F:MilkCum.Milk.Comps.CompShowProducer.milkQuality">
             <summary>挤出时奶质量 0~1；&lt;0 表示未启用/未记录。</summary>
         </member>
@@ -473,6 +509,12 @@
         </member>
         <member name="M:MilkCum.Milk.Comps.CompShowProducer.CompInspectStringExtra">
             <summary>物品悬浮/检查面板：显示产主与允许使用名单（只读现有 Comp 数据），减少重复点进设置。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.Comps.Comp_PortableBreastPump">
+            <summary>
+            穿戴慢抽：DrainForConsume → 缓冲 → 满 1 单位装瓶进背包。
+            不走 Gathered（避免心情/适应轰炸）。见 记忆库/逻辑.md §12.10。
+            </summary>
         </member>
         <member name="T:MilkCum.Milk.Comps.HediffComp_AbsorptionDelayTip">
             <summary>吸收延迟 hediff 悬停时显示距最早一批泌乳生效的剩余时间。见 记忆库/逻辑.md。</summary>
@@ -528,14 +570,10 @@
             <summary>深拷贝，避免把 defaultMilkProducts 字典内实例直接交给 UI 改脏。</summary>
         </member>
         <member name="T:MilkCum.Milk.Givers.JobGiver_ActiveSuckle">
-            <summary>
-            Allow non-humanlike to breastfeed
-            </summary>
+            <summary>饥饿殖民者主动找泌乳者吸奶（评分选目标；可约会到私密格）。</summary>
         </member>
         <member name="T:MilkCum.Milk.Givers.JobGiver_BreastFeedAdult">
-            <summary>
-            Allow non-humanlike to breastfeed
-            </summary>
+            <summary>泌乳者主动喂成年殖民者（互喂）。</summary>
         </member>
         <member name="T:MilkCum.Milk.Givers.JobGiver_EqualBreastfeed">
             <summary>
@@ -543,7 +581,7 @@
             </summary>
         </member>
         <member name="T:MilkCum.Milk.Givers.JobGiver_MilkSelf">
-            <summary>自挤：双开时近台（≤PreferMachineMaxCells）用机，否则手；仅机则全图找台。</summary>
+            <summary>自挤：双开时近台（≤PreferMachineMaxCells）用机，否则手；仅机则全图找台。手挤时尽量先到私密格。</summary>
         </member>
         <member name="M:MilkCum.Milk.Givers.WorkGiver_EquallyMilk.TryResolveMilkJob(Verse.Pawn,Verse.Thing,System.Boolean,Verse.Pawn@,MilkCum.Core.Building_Milking@)">
             <summary>HasJob / JobOnThing 共用：权限、挤奶点、膨胀门槛、预约只算一遍。</summary>
@@ -719,15 +757,18 @@
         </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.JobDriver_Ingest_MilkProductCheck">
             <summary>
-            强制进食再校验：在 TryMakePreToilReservations 返回 false，勿在 Notify_Starting 里 EndCurrentJob（复审 N2）。
-            1.7 已无 WorkGiver_Ingest，食用限制只挂在 JobDriver_Ingest。
+            食用限制：JobDriver_Ingest 再校验 + FoodUtility.WillEat（瓶喂婴儿/AI 寻食）。
+            勿在 Notify_Starting 里 EndCurrentJob（复审 N2）。
             </summary>
         </member>
-        <member name="M:MilkCum.Milk.HarmonyPatches.JobDriver_Ingest_MilkProductCheck.GetTargetMethod">
-            <summary>1.7：JobDriver_Ingest.TryMakePreToilReservations(bool) 仍在该驱动上声明。</summary>
+        <member name="M:MilkCum.Milk.HarmonyPatches.JobDriver_Ingest_MilkProductCheck.WillEat_Postfix(System.Boolean@,Verse.Pawn,Verse.Thing)">
+            <summary>1.7 WillEat(Pawn, Thing, ...)：儿童自吃、大人瓶喂婴儿、AI 寻食统一走 CanConsumeMilkProduct。</summary>
         </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.Patch_PostIngested_PartnerAteMyProduct">
-            <summary>7.5：食用者吃完带产主的奶/精液制品后，若食用者是产主的伴侣，给产主轻微正面记忆。</summary>
+            <summary>
+            吃完带产主盖章的制品：伴侣 → 正面；无亲密关系的陌生人 → 产主羞耻/食用者轻度不适。
+            挂 ThingComp.PostIngested，但只处理 CompShowProducer，避免同物多 Comp 重复触发。
+            </summary>
         </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.MilkQualityIngestPatch">
             <summary>食用低质/优质奶心情 + Ideology 人奶饮膳戒律。</summary>
@@ -764,6 +805,17 @@
             同时查 Root/Assemblies 与版本子目录（1.7/Assemblies 等）。
             </summary>
         </member>
+        <member name="T:MilkCum.Milk.HarmonyPatches.Patch_ChineseKinship_GetRelationsString">
+            <summary>
+            中式精细家庭称谓 UI 补丁。不改 PawnRelationDef，只改社交卡关系文案。
+            Hook：RimWorld.SocialCardUtility 私有方法
+              private static string GetRelationsString(CachedSocialTabEntry entry, Pawn selPawnForSocialInfo)
+            CachedSocialTabEntry 为 SocialCardUtility 私有嵌套类，字段 otherPawn / relations 经反射读取。
+            </summary>
+        </member>
+        <member name="M:MilkCum.Milk.HarmonyPatches.Patch_ChineseKinship_GetRelationsString.Postfix(System.Object,Verse.Pawn,System.String@)">
+            <summary>用 self+other 重算精细称谓；未启用或无法判定时保留原版 __result。</summary>
+        </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.Bill_Production_Notify_IterationCompleted_Patch">
             <summary>When a recipe completes, copy producer/producerKind from milk ingredients to products that have CompShowProducer (e.g. Milk made from EM_HumanMilk).</summary>
         </member>
@@ -772,6 +824,31 @@
             仅兜底本程序集 StatWorker 的 ShouldShowFor 异常，避免信息卡崩溃。
             不再全局 Prefix「req.Pawn==null → false」——那会把武器/建筑/物品信息卡上的 Stat 整表抹掉（审查 3.1）。
             见 记忆库/要点.md。
+            </summary>
+        </member>
+        <member name="T:MilkCum.Milk.Helpers.ChineseKinshipHelper">
+            <summary>
+            中式精细家庭称谓：只改 UI 文案，不新增/替换原版 PawnRelationDef。
+            见 记忆库/要点.md。
+            </summary>
+        </member>
+        <member name="P:MilkCum.Milk.Helpers.ChineseKinshipHelper.ShouldApply">
+            <summary>当前语言为简繁中文，或设置强制开启时生效。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.ChineseKinshipHelper.TryGetChineseRelationLabel(Verse.Pawn,Verse.Pawn,RimWorld.PawnRelationDef,System.String@)">
+            <summary>
+            尝试把原版关系 def 解析为精细中文称谓。无法判定时返回 false（调用方回退原版 label）。
+            </summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.ChineseKinshipHelper.FormatRelationsString(Verse.Pawn,Verse.Pawn,System.Collections.Generic.List{RimWorld.PawnRelationDef},System.String)">
+            <summary>按社交卡规则拼接多条关系称谓（中文用顿号）。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.ChineseKinshipHelper.TryResolveCousinLine(Verse.Pawn,Verse.Pawn,System.Boolean@)">
+            <summary>父亲的兄弟之子女为堂，其余为表。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.ChineseKinshipHelper.IsOlderThan(Verse.Pawn,Verse.Pawn)">
+            <summary>
+            other 是否比 reference 年长。生物年龄相同则用 thingIDNumber（较小视为年长）。
             </summary>
         </member>
         <member name="T:MilkCum.Milk.Helpers.PoolModelConstants">
@@ -915,6 +992,15 @@
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetDefaultSucklers(Verse.Pawn)">
             <summary>默认吸奶名单：子女 + Lover/Fiance/Spouse（首次预填用）。</summary>
         </member>
+        <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.IsLovePartnerOf(Verse.Pawn,Verse.Pawn)">
+            <summary>恋人 / 订婚 / 配偶（与默认吸奶名单伴侣口径一致）。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.IsHardBusyForCasualNursing(Verse.Pawn)">
+            <summary>不宜被随意吸奶/互喂打扰：征召、倒地、战斗、灭火、急救/手术、不可随便打断的工作。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.IsIdleOrRecreating(Verse.Pawn)">
+            <summary>空闲、娱乐或站立闲聊，适合作为主动吸奶加分目标。</summary>
+        </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.IsAllowedSuckler(Verse.Pawn,Verse.Pawn)">
             <summary>他人可否嘴吸/哺乳（仅吸奶名单）。</summary>
         </member>
@@ -924,8 +1010,29 @@
         <member name="F:MilkCum.Milk.Helpers.ExtensionHelper.PreferMachineMaxCells">
             <summary>手/机双开时：挤奶台超过此直线格数则改用手，避免跑太远。</summary>
         </member>
+        <member name="F:MilkCum.Milk.Helpers.ExtensionHelper.NursingPrivacySearchRadius">
+            <summary>附近私密格搜索半径（吸奶/手挤找点）。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Helpers.ExtensionHelper.NursingPrivacyExcludeScratch">
+            <summary>隐私视线检测 exclude 复用，避免每次 new List。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.IgnoresNursingPrivacy(Verse.Pawn)">
+            <summary>暴露癖等：不主动找私密点。见 记忆库/要点.md。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.FillNursingPrivacyExcludes(Verse.Pawn,Verse.Pawn,System.Collections.Generic.List{Verse.Pawn})">
+            <summary>把参与者及其 Lover/Fiance/Spouse 填入 exclude（供 CanSeeDeflateSpot）。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.IsNursingSpotPrivate(Verse.IntVec3,Verse.Map,System.Collections.Generic.List{Verse.Pawn})">
+            <summary>当前位置是否对旁观者私密（复用 LeakCum_PrivacyUtil.CanSeeDeflateSpot）。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.FindPrivateNursingSpot(Verse.Pawn,Verse.Pawn,Verse.IntVec3)">
+            <summary>
+            当前不私密且未豁免时，按卧室→附近室内→原地 找双方可达私密格。
+            关闭 Cumpilation 隐私开关、暴露癖、或已私密时直接返回 origin。
+            </summary>
+        </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.FindUsableMilkingBuilding(Verse.Pawn,Verse.Pawn,System.Nullable{System.Single})">
-            <summary>找可达挤奶台；<paramref name="maxDistCells"/> 非空时只考虑距 subject 不超过该格数的台。</summary>
+            <summary>找可达挤奶台；<paramref name="maxDistCells"/> 非空时只考虑距 subject 不超过该格数的台。Yield 优先，其次隐私，再近。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.PickMilkingSpot(Verse.Pawn,Verse.Pawn,System.Boolean,System.Boolean)">
             <summary>双开时近台优先；仅机则全图可达；仅手则 null。</summary>
@@ -1101,6 +1208,12 @@
             不要求 IsInAnyStorage（地上/空投也可用）。见 记忆库/药品.md。
             </summary>
         </member>
+        <member name="T:MilkCum.Milk.Helpers.MilkQualityFoodPreference">
+            <summary>瓶喂/寻食：在 FoodOptimality 上按盖章质量加权；劣质仍由 WillEat 拦截。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.MilkQualityFoodPreference.OptimalityBonus(Verse.Pawn,Verse.Thing)">
+            <summary>未盖章 0；劣质不加（通常已被 WillEat 排除）；中档 +8；优 +18；极优 +28。</summary>
+        </member>
         <member name="T:MilkCum.Milk.Helpers.MilkQualityHelper">
             <summary>奶质量：阈值、食用心情、婴儿禁劣质。见 记忆库/逻辑.md §12.11。</summary>
         </member>
@@ -1112,6 +1225,9 @@
         </member>
         <member name="M:MilkCum.Milk.Helpers.MilkQualityHelper.QualityForGather(Verse.Pawn,System.Collections.Generic.List{System.String})">
             <summary>挤奶盖章用：基础 GetMilkQuality，若本次扣到带乳腺炎的乳对则压到劣质档。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.MilkQualityHelper.MotherHasMastiticPair(Verse.Pawn)">
+            <summary>母体任一对乳有乳腺炎（Conditions 惩罚）。亲喂无 drainedKeys 回退用。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.MilkQualityHelper.ApplyIngestThoughts(Verse.Pawn,System.Single)">
             <summary>食用/哺乳后按质量给心情；enableMilkQuality 关则 no-op。</summary>
@@ -1148,6 +1264,21 @@
         </member>
         <member name="T:MilkCum.Milk.Helpers.SexperienceIntegration">
             <summary>Sexperience：挤奶/允许吸奶完成时给 Sex 技能少量 XP。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.Helpers.TissueAdaptationExternalMods">
+            <summary>
+            组织适应外部乘子：Boobitis 促扩容、束胸抑扩容；机/手挤会话偏置。
+            不写 FluidMultiplier。见 记忆库/逻辑.md §12.11。
+            </summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.TissueAdaptationExternalMods.GetThetaOmegaMultipliers(Verse.Pawn,System.Single@,System.Single@)">
+            <summary>返回 (thetaMult, omegaMult)；无外部因素时 (1,1)。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.TissueAdaptationExternalMods.WearingBreastBinding(Verse.Pawn)">
+            <summary>软检束胸/束带类服装（defName 含 Corset / BreastBind / CompressionBra）。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.Helpers.TissueAdaptationGatherBias">
+            <summary>CompEquallyMilkable 会话偏置字段扩展在 Comp 内实现 NotifyGatherAdaptationBias。</summary>
         </member>
         <member name="T:MilkCum.Milk.Ideology.RitualOutcomeEffectWorker_EM_MilkingCeremony">
             <summary>共沐哺乳/定期收奶：仪式结束后按 progress 给泌乳参与者喷乳刺激 + 短时 hediff。</summary>
@@ -1960,8 +2091,8 @@
         <member name="F:HediffWithComps_EqualMilkingLactating.SeverityStepsPerUnit">
             <summary>Granularity: 4 steps per severity (0.25). Stage table covers 0..MaxSeverityForStages; higher severity uses last stage. maxSteps=81, count=162; if future allows severity>20 (e.g. large dose), display stays at last stage—not a bug, just a note.</summary>
         </member>
-        <member name="M:HediffWithComps_EqualMilkingLactating.OnGatheredLetdownByKeys(System.Collections.Generic.IEnumerable{System.String})">
-            <summary>挤奶/吸奶后按被扣量的池侧添加喷乳反射刺激（仅被操作的该侧 R 升高）。</summary>
+        <member name="M:HediffWithComps_EqualMilkingLactating.OnGatheredLetdownByKeys(System.Collections.Generic.IEnumerable{System.String},System.Single)">
+            <summary>挤奶/吸奶后按被扣量的池侧添加喷乳反射刺激（仅被操作的该侧 R 升高）。stimulusMult 供挤奶台温和/强力。</summary>
         </member>
         <member name="M:HediffWithComps_EqualMilkingLactating.GenStages">
             <summary>设计原则 5：stages 由 XML 移除，此处 C# 动态生成；capMods 在 GenStage 内设置（当前 Clear 由 EM_LactatingGain 等独立 Hediff 提供能力），避免与 Def 静态阶段冲突。</summary>
@@ -1983,6 +2114,9 @@
         </member>
         <member name="M:HediffComp_EqualMilkingLactating.ReduceInflammation(System.Single)">
             <summary>治疗/药物：降低炎症。</summary>
+        </member>
+        <member name="M:HediffComp_EqualMilkingLactating.AddInflammationPulse(System.Single)">
+            <summary>挤奶台模式对炎症的脉冲；enableInflammationModel 关则忽略。</summary>
         </member>
         <member name="F:HediffComp_EqualMilkingLactating.milkingLStimulusAccumulatedThisDay">
             <summary>挤奶 L 刺激：当日已累计量，每游戏日重置。</summary>
@@ -2053,8 +2187,8 @@
             <summary>四层模型：各侧 R 指数衰减；仅保留当前池中存在的 key，避免字典无限增长。</summary>
             <param name="validKeys">可选；UpdateMilkPools 已有 entries 时传入，避免再扫乳池。</param>
         </member>
-        <member name="M:HediffComp_EqualMilkingLactating.AddLetdownReflexStimulus(System.String)">
-            <summary>四层模型：挤奶/吸奶刺激该侧，R += ΔR，Clamp 至 1。仅被刺激的那一侧（如第一对的左乳）提升喷乳反射。基因/灵能/仪式 hediff 影响 ΔR。</summary>
+        <member name="M:HediffComp_EqualMilkingLactating.AddLetdownReflexStimulus(System.String,System.Single)">
+            <summary>四层模型：挤奶/吸奶刺激该侧，R += ΔR，Clamp 至 1。stimulusMult 乘在 ΔR 上（温和台 &gt;1，强力台 &lt;1）。</summary>
         </member>
         <member name="M:HediffComp_EqualMilkingLactating.ApplyLetdownStimulusToAllSides(System.Single)">
             <summary>对当前所有池侧施加一次喷乳刺激（仪式等）；scale 乘在设置 ΔR 上。</summary>

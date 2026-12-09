@@ -10,6 +10,7 @@ public static class EMDefOf
     public static ThingDef EM_HumanMilk;
     public static ThingDef EM_MilkingPump;
     public static ThingDef EM_MilkingElectric;
+    public static ThingDef EM_PortableBreastPump;
     public static JobDef EM_InjectLactatingDrug;
     public static JobDef EM_ForcedBreastfeed;
     public static JobDef EM_ActiveSuckle;
@@ -38,6 +39,7 @@ public static class EMDefOf
     public static ThoughtDef EM_Ideo_MilkDietForbidden;
     public static ThingDef EM_MastitisSalve;
     public static RecipeDef EM_TreatMastitis;
+    public static RecipeDef EM_PasteurizeHumanMilk;
     public static ResearchProjectDef EM_Research_BasicMilking;
     public static ResearchProjectDef EM_Research_MilkingStation;
     public static ResearchProjectDef EM_Research_MilkPipelines;
@@ -61,6 +63,8 @@ public static class EMDefOf
     public static ThoughtDef EM_HadSexWhileLactating;
     public static ThoughtDef EM_ForcedMilking;
     public static ThoughtDef EM_PartnerAteMyProduct;
+    public static ThoughtDef EM_StrangerAteMyProduct;
+    public static ThoughtDef EM_AteStrangersMilk;
     public static ThoughtDef EM_AllowedMilking;
     public static ThoughtDef EM_AddictionSatisfied;
     public static ThoughtDef EM_MilkPoolFull;

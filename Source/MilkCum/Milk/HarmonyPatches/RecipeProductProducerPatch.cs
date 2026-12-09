@@ -27,7 +27,9 @@ public static class Bill_Production_Notify_IterationCompleted_Patch
             if (EqualMilkingSettings.HasRaceTag(t) && comp.producerKind != null && source == null) source = comp;
         }
         float ingredientQuality = MilkQualityHelper.MinIngredientQuality(ingredients);
-        if (source == null && ingredientQuality < 0f) return;
+        bool pasteurize = EMDefOf.EM_PasteurizeHumanMilk != null
+            && __instance.recipe == EMDefOf.EM_PasteurizeHumanMilk;
+        if (source == null && ingredientQuality < 0f && !pasteurize) return;
 
         var productDefs = __instance.recipe.products;
         if (productDefs == null) return;
@@ -56,8 +58,13 @@ public static class Bill_Production_Notify_IterationCompleted_Patch
                 comp.producer = source.producer;
                 comp.producerKind = source.producerKind;
             }
-            if (EqualMilkingSettings.enableMilkQuality && ingredientQuality >= 0f)
-                comp.milkQuality = ingredientQuality;
+            if (EqualMilkingSettings.enableMilkQuality && (ingredientQuality >= 0f || pasteurize))
+            {
+                float q = ingredientQuality >= 0f ? ingredientQuality : 0.55f;
+                if (pasteurize)
+                    q = System.Math.Max(q, 0.55f);
+                comp.milkQuality = q;
+            }
         }
     }
 }
