@@ -38,6 +38,9 @@
   <EM_AbsorptionDelay.label>吸收延迟</EM_AbsorptionDelay.label>
   <EM_AbsorptionDelay.description>泌乳药物尚未完全吸收，泌乳即将生效。</EM_AbsorptionDelay.description>
   <EM_AbsorptionDelay.stages.0.label>吸收中</EM_AbsorptionDelay.stages.0.label>
+  <EM_ColostrumImmunity.label>初乳免疫</EM_ColostrumImmunity.label>
+  <EM_ColostrumImmunity.description>近期摄入初乳带来的轻度免疫支持，抗病速度略有提升。</EM_ColostrumImmunity.description>
+  <EM_ColostrumImmunity.stages.0.label>增强</EM_ColostrumImmunity.stages.0.label>
   <Lactating_Drug.label>药物泌乳</Lactating_Drug.label>
   <Lactating_Drug.stages.0.label>泌乳中</Lactating_Drug.stages.0.label>
   <Lactating_Permanent.label>永久泌乳</Lactating_Permanent.label>

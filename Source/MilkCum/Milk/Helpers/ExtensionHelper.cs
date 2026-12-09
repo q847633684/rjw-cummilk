@@ -191,13 +191,14 @@ public static class ExtensionHelper
             || a.relations.DirectRelationExists(PawnRelationDefOf.Spouse, b);
     }
 
-    /// <summary>不宜被随意吸奶/互喂打扰：征召、倒地、战斗、灭火、急救/手术、吃饭、极度饥困、不可随便打断的工作。</summary>
-    public static bool IsHardBusyForCasualNursing(this Pawn p)
+    /// <summary>不宜被随意吸奶/互喂打扰：征召、倒地、战斗、灭火、急救/手术、吃饭、极度饥困、不可随便打断的工作。
+    /// <paramref name="checkHungry"/> 为 false 时不因饥饿拒绝（喂成年人时目标本身很饿仍应可喂）。</summary>
+    public static bool IsHardBusyForCasualNursing(this Pawn p, bool checkHungry = true)
     {
         if (p == null || p.Dead || p.Downed || p.Drafted) return true;
         if (p.IsFighting()) return true;
         // 自身快饿死 / 极度困倦：先自救，别被吸奶/互喂打断
-        if (p.needs?.food != null && p.needs.food.CurLevelPercentage < 0.15f)
+        if (checkHungry && p.needs?.food != null && p.needs.food.CurLevelPercentage < 0.15f)
             return true;
         if (p.needs?.rest != null && p.needs.rest.CurLevelPercentage < 0.1f)
             return true;

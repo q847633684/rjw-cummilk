@@ -134,6 +134,8 @@
     <EM.BirthInducedMilkDurationDaysDesc>Reference duration for birth-induced lactation (display only; L decay uses drug baseline).</EM.BirthInducedMilkDurationDaysDesc>
     <EM.BreastPoolParamsHint>Capacity, fill time and remaining days are determined by the sliders above; see parameter table and breast capacity doc.</EM.BreastPoolParamsHint>
     <EM.BreastPoolParamsInToleranceHint>Drug/birth baseline days, capacity and flow are under the General tab (Breast &amp; pool section).</EM.BreastPoolParamsInToleranceHint>
+    <EM.EnableCumMilkPhysiologyLoop>Cum × Milk physiology loop</EM.EnableCumMilkPhysiologyLoop>
+    <EM.EnableCumMilkPhysiologyLoopDesc>When on: Cumflation/cumstuffed briefly boosts milk flow and letdown; long high pool pressure slowly raises Need_Sex via RJW lust integration. Default on.</EM.EnableCumMilkPhysiologyLoopDesc>
     <EM.RjwLustFromNursing>Nursing adds lust (Need_Sex)</EM.RjwLustFromNursing>
     <EM.RjwLustFromNursingDesc>After nursing, mother and baby gain sex need satisfaction.</EM.RjwLustFromNursingDesc>
     <EM.RjwSexNeedLactatingBonus>Lactating boosts sex need over time</EM.RjwSexNeedLactatingBonus>
@@ -242,6 +244,8 @@
     <EM.MilkFlowFactorLine>{0} ×{1}</EM.MilkFlowFactorLine>
     <EM.PoolBreastLabelSuffix>: </EM.PoolBreastLabelSuffix>
     <EM.MilkQuality>Milk quality: {0}</EM.MilkQuality>
+    <EM.ColostrumLabel>colostrum {0}</EM.ColostrumLabel>
+    <EM.ColostrumInspect>Colostrum (postpartum window)</EM.ColostrumInspect>
     <EM.MilkingModeNormal>Milking: Normal</EM.MilkingModeNormal>
     <EM.MilkingModeGentle>Milking: Gentle</EM.MilkingModeGentle>
     <EM.MilkingModeForce>Milking: Force</EM.MilkingModeForce>

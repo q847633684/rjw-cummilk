@@ -28,6 +28,9 @@
         <member name="F:MilkCum.Core.EMDefOf.EM_NursedSomeone">
             <summary>3.1：哺乳者获得「哺乳了某人」记忆，用于社交/关系。</summary>
         </member>
+        <member name="F:MilkCum.Core.EMDefOf.EM_ColostrumImmunity">
+            <summary>初乳免疫：婴儿/幼童饮用或亲喂初乳后约 3 日，ImmunityGainSpeed ×1.1。</summary>
+        </member>
         <member name="M:MilkCum.Core.EqualMilking.WarnIfMilkingDefsAlreadyOverridden">
             <summary>启动覆写前检测其它模组是否已改过挤奶/泌乳 Def，便于排查共存冲突（仍继续覆写为本模类型）。</summary>
         </member>
@@ -142,6 +145,9 @@
         </member>
         <member name="F:MilkCum.Core.EqualMilkingSettings.adaptationCapMaxRatio">
             <summary>适应容量上限：不超过基础容量的此比例（如 0.2=20%）。</summary>
+        </member>
+        <member name="F:MilkCum.Core.EqualMilkingSettings.enableCumMilkPhysiologyLoop">
+            <summary>Cum×Milk 双向生理：Cumflation/精液制品微促泌乳；长期高压反哺性欲。默认开。</summary>
         </member>
         <member name="F:MilkCum.Core.EqualMilkingSettings.milkQualityInflammationWeight">
             <summary>炎症对质量的抑制系数；质量 ∝ (1 − 本值×I)，I 大则质量降。</summary>
@@ -348,6 +354,15 @@
         <member name="F:MilkCum.Milk.Comps.CompEquallyMilkable.gatherAdaptThetaMult">
             <summary>挤奶后组织适应 θ 会话倍率（至 gatherAdaptBiasUntilTick）。</summary>
         </member>
+        <member name="F:MilkCum.Milk.Comps.CompEquallyMilkable.lactationBirthTick">
+            <summary>分娩触发泌乳的 tick；&lt;0 表示非产后初乳窗。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Comps.CompEquallyMilkable.weaningFactor">
+            <summary>温和退奶流速系数 1→0.05。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Comps.CompEquallyMilkable.combatStress">
+            <summary>战乱应激 0~1。</summary>
+        </member>
         <member name="P:MilkCum.Milk.Comps.CompEquallyMilkable.CapacityAdaptation">
             <summary>组织适应容量增量（只读）；雕塑周期等可 AddCapacityAdaptation。</summary>
         </member>
@@ -503,6 +518,9 @@
         </member>
         <member name="F:MilkCum.Milk.Comps.CompShowProducer.milkQuality">
             <summary>挤出时奶质量 0~1；&lt;0 表示未启用/未记录。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Comps.CompShowProducer.isColostrum">
+            <summary>产后初乳窗内盖章。</summary>
         </member>
         <member name="M:MilkCum.Milk.Comps.CompShowProducer.PostSplitOff(Verse.Thing)">
             <summary>分堆拿取时把产主与质量拷到拆出件，避免喂食/烹饪拆堆丢盖章。</summary>
@@ -1013,8 +1031,9 @@
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.IsLovePartnerOf(Verse.Pawn,Verse.Pawn)">
             <summary>恋人 / 订婚 / 配偶（与默认吸奶名单伴侣口径一致）。</summary>
         </member>
-        <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.IsHardBusyForCasualNursing(Verse.Pawn)">
-            <summary>不宜被随意吸奶/互喂打扰：征召、倒地、战斗、灭火、急救/手术、吃饭、极度饥困、不可随便打断的工作。</summary>
+        <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.IsHardBusyForCasualNursing(Verse.Pawn,System.Boolean)">
+            <summary>不宜被随意吸奶/互喂打扰：征召、倒地、战斗、灭火、急救/手术、吃饭、极度饥困、不可随便打断的工作。
+            <paramref name="checkHungry"/> 为 false 时不因饥饿拒绝（喂成年人时目标本身很饿仍应可喂）。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.IsIdleOrRecreating(Verse.Pawn)">
             <summary>空闲、娱乐或站立闲聊，适合作为主动吸奶加分目标。</summary>
@@ -1195,6 +1214,23 @@
         </member>
         <member name="T:MilkCum.Milk.Helpers.IngestionOutcomeDoer_TreatMastitis">
             <summary>涂抹/服用乳腺炎药膏：降低炎症与乳腺炎严重度。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.Helpers.LactationPhysiologyHelper">
+            <summary>
+            初乳 / 温和退奶 / 饮食塑质 / 战乱应激 / Cum×Milk。挂接现有 Comp 与质量/流速，见 记忆库/逻辑.md §12.14。
+            </summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.LactationPhysiologyHelper.GetFlowMultiplier(Verse.Pawn,MilkCum.Milk.Comps.CompEquallyMilkable)">
+            <summary>流速外乘：退奶衰减 × 应激抑制 ×（可选）Cum 促泌乳。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.LactationPhysiologyHelper.GetLetdownStimulusMultiplier(Verse.Pawn,MilkCum.Milk.Comps.CompEquallyMilkable)">
+            <summary>喷乳刺激外乘：应激压低、Cum 抬高。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.LactationPhysiologyHelper.GetQualityOffset(Verse.Pawn)">
+            <summary>质量加法修正（再 Clamp01）；初乳保底在盖章侧处理。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.LactationPhysiologyHelper.Tick(MilkCum.Milk.Comps.CompEquallyMilkable,System.Int32)">
+            <summary>每池更新步进调用（约 60 tick）。</summary>
         </member>
         <member name="T:MilkCum.Milk.Helpers.MenstruationFluidsIntegration">
             <summary>
@@ -2180,7 +2216,7 @@
             <summary>四层模型：若 I>I_crit 且允许乳腺炎，则挂 EM_Mastitis（与现有 MTB 判定并存）。启用质量时有效 I_crit 随 MilkQuality 提高。</summary>
         </member>
         <member name="M:HediffComp_EqualMilkingLactating.GetMilkQuality">
-            <summary>四层模型（阶段3.3）：MilkQuality = f(Hunger, I) ∈ [0,1]。饱食度高、炎症低则质量高；未启用质量时返回 1。</summary>
+            <summary>四层模型（阶段3.3）：MilkQuality = f(Hunger, I) ∈ [0,1]，再加饮食/作息/应激轻量修正。见 记忆库/逻辑.md §12.14。</summary>
         </member>
         <member name="M:HediffComp_EqualMilkingLactating.AddMilkingLStimulus">
             <summary>四层模型：挤奶/吸奶时 L 微幅刺激，单次与每日带上限。</summary>

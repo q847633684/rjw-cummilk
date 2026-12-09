@@ -131,6 +131,7 @@ public static class Hediff_Pregnant_Patch
         if (mother.RaceProps?.Humanlike == true)
             PoolModelBirthHelper.ApplyBirthPoolValues(mother);
         ExtensionHelper.TryGiveFirstLactationBirthMemory(mother);
+        LactationPhysiologyHelper.NotifyBirthLactation(mother);
     }
 }
 [HarmonyPatch(typeof(Need_Food))]

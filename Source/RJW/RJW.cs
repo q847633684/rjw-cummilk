@@ -155,6 +155,7 @@ public static class Hediff_BasePregnancy_Patch
                 lactating.Severity = Mathf.Max(lactating.Severity, 0.9999f);
             PoolModelBirthHelper.ApplyBirthPoolValues(mother);
             ExtensionHelper.TryGiveFirstLactationBirthMemory(mother);
+            LactationPhysiologyHelper.NotifyBirthLactation(mother);
         }
         // 新生儿进吸奶名单（EnsureAllowedLists 在已预填后不再回填子女）
         if (baby != null && !baby.Destroyed

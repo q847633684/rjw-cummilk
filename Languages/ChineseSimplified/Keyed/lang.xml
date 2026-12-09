@@ -134,6 +134,8 @@
     <EM.BirthInducedMilkDurationDaysDesc>分娩诱发泌乳的参考持续天数（当前仅作显示参考，L 衰减由药物基准参与）。</EM.BirthInducedMilkDurationDaysDesc>
     <EM.BreastPoolParamsHint>容量、灌满时间、剩余天数由上方参数共同决定；详见 参数联动表 与 乳房容量模拟计算。</EM.BreastPoolParamsHint>
     <EM.BreastPoolParamsInToleranceHint>药物/分娩基准天数、容量与流速在「常规」页的乳房与池分区调节。</EM.BreastPoolParamsInToleranceHint>
+    <EM.EnableCumMilkPhysiologyLoop>Cum × Milk 生理闭环</EM.EnableCumMilkPhysiologyLoop>
+    <EM.EnableCumMilkPhysiologyLoopDesc>开启时：Cumflation/精液制品吸收期短时微促产奶与喷乳；奶池长期高压经 RJW 性欲桥缓慢推高性需求。默认开。</EM.EnableCumMilkPhysiologyLoopDesc>
     <EM.RjwLustFromNursing>哺乳/吸奶增加性需求</EM.RjwLustFromNursing>
     <EM.RjwLustFromNursingDesc>哺乳或刚被哺乳后，母亲与婴儿获得少量性需求满足。</EM.RjwLustFromNursingDesc>
     <EM.RjwSexNeedLactatingBonus>泌乳期性需求随时间小幅提升</EM.RjwSexNeedLactatingBonus>
@@ -242,6 +244,8 @@
     <EM.MilkFlowFactorLine>{0} ×{1}</EM.MilkFlowFactorLine>
     <EM.PoolBreastLabelSuffix>：</EM.PoolBreastLabelSuffix>
     <EM.MilkQuality>乳汁质量：{0}</EM.MilkQuality>
+    <EM.ColostrumLabel>初乳 {0}</EM.ColostrumLabel>
+    <EM.ColostrumInspect>初乳（产后窗口）</EM.ColostrumInspect>
     <EM.MilkingModeNormal>挤奶：标准</EM.MilkingModeNormal>
     <EM.MilkingModeGentle>挤奶：温和</EM.MilkingModeGentle>
     <EM.MilkingModeForce>挤奶：强力</EM.MilkingModeForce>

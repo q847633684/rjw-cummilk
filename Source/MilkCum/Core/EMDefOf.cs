@@ -91,6 +91,8 @@ public static class EMDefOf
     public static HediffDef EM_DrugLactationBurden;
     public static HediffDef EM_LactatingGain;
     public static HediffDef EM_AbsorptionDelay;
+    /// <summary>初乳免疫：婴儿/幼童饮用或亲喂初乳后约 3 日，ImmunityGainSpeed ×1.1。</summary>
+    public static HediffDef EM_ColostrumImmunity;
 
     // EM_Defaults 不参与 DefOf 绑定，避免 Def 未加载时启动崩溃；使用处通过 GetNamedSilentFail 获取
 

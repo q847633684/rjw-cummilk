@@ -8,7 +8,8 @@ namespace MilkCum.Milk.Jobs;
 public class JobDriver_ActiveSuckle : JobDriver
 {
     private const float MaxChaseDistance = 45f;
-    private const float MinFullness = 0.2f;
+    // 仅 FailOn 中断门槛；出发门槛在 JobGiver（0.2）。吸奶中途水位跌破 0.2 仍应继续吸完
+    private const float MinFullness = 0.01f;
     private const int PartnerWaitTicks = 800;
 
     private Pawn Target => (Pawn)TargetA.Thing;

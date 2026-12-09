@@ -195,6 +195,8 @@ internal class EqualMilkingSettings : ModSettings
 	public static float adaptationCapMaxRatio = 0.2f;
 	// 四层模型（阶段3.3）：乳汁质量 MilkQuality = f(Hunger, I)。启用时：质量高→乳腺炎阈值提高；可选在 UI 显示。
 	public static bool enableMilkQuality = false;
+	/// <summary>Cum×Milk 双向生理：Cumflation/精液制品微促泌乳；长期高压反哺性欲。默认开。</summary>
+	public static bool enableCumMilkPhysiologyLoop = true;
 	/// <summary>炎症对质量的抑制系数；质量 ∝ (1 − 本值×I)，I 大则质量降。</summary>
 	public static float milkQualityInflammationWeight = 0.5f;
 	/// <summary>质量对乳腺炎阈值的保护系数；有效 I_crit = I_crit×(1 + 本值×MilkQuality)。</summary>
@@ -336,6 +338,7 @@ internal class EqualMilkingSettings : ModSettings
 		Scribe_Values.Look(ref adaptationOmega, "EM.AdaptationOmega", 0.001f);
 		Scribe_Values.Look(ref adaptationCapMaxRatio, "EM.AdaptationCapMaxRatio", 0.2f);
 		Scribe_Values.Look(ref enableMilkQuality, "EM.EnableMilkQuality", false);
+		Scribe_Values.Look(ref enableCumMilkPhysiologyLoop, "EM.EnableCumMilkPhysiologyLoop", true);
 		Scribe_Values.Look(ref milkQualityInflammationWeight, "EM.MilkQualityInflammationWeight", 0.5f);
 		Scribe_Values.Look(ref milkQualityProtectionFactor, "EM.MilkQualityProtectionFactor", 0.5f);
 		Scribe_Values.Look(ref enableFullPoolLetter, "EM.EnableFullPoolLetter", true);

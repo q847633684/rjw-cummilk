@@ -85,6 +85,9 @@ public static class MilkQualityHelper
 	{
 		if (food == null) return;
 		ApplyIngestThoughts(ingester, GetStampedQuality(food));
+		var show = food.TryGetComp<CompShowProducer>();
+		if (show != null && show.isColostrum)
+			LactationPhysiologyHelper.TryGiveColostrumImmunity(ingester, true);
 	}
 
 	/// <summary>婴儿/幼体不可食用已盖章的劣质奶制品。</summary>

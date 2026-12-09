@@ -395,9 +395,11 @@ public class Widget_AdvancedSettings
 		if (!SettingsUi.MatchesKeys(filter,
 			"EM.SectionDesc_RJW", "EM.RJWSection", "EM.RjwLustFromNursing", "EM.RjwSexNeedLactatingBonus",
 			"EM.RjwSexSatisfactionAfterNursing", "EM.RjwLactationFertility", "EM.RjwLactatingInSexDesc",
-			"EM.RjwSexBoostLetdown", "EM.RjwSexAddsLactationBoost", "EM.RjwSexLactationBoostDeltaS"))
+			"EM.RjwSexBoostLetdown", "EM.RjwSexAddsLactationBoost", "EM.RjwSexLactationBoostDeltaS",
+			"EM.EnableCumMilkPhysiologyLoop"))
 			return;
 		SettingsUi.SectionHeader(list, "EM.SubTab.RJW", "EM.SectionDesc_RJW");
+		SettingsUi.Checkbox(list, filter, "EM.EnableCumMilkPhysiologyLoop", ref EqualMilkingSettings.enableCumMilkPhysiologyLoop, "EM.EnableCumMilkPhysiologyLoopDesc");
 		SettingsUi.Checkbox(list, filter, "EM.RjwLustFromNursing", ref EqualMilkingSettings.rjwLustFromNursingEnabled, "EM.RjwLustFromNursingDesc");
 		SettingsUi.Checkbox(list, filter, "EM.RjwSexNeedLactatingBonus", ref EqualMilkingSettings.rjwSexNeedLactatingBonusEnabled, "EM.RjwSexNeedLactatingBonusDesc");
 		SettingsUi.Checkbox(list, filter, "EM.RjwSexSatisfactionAfterNursing", ref EqualMilkingSettings.rjwSexSatisfactionAfterNursingEnabled, "EM.RjwSexSatisfactionAfterNursingDesc");

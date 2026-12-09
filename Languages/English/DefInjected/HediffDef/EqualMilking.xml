@@ -21,6 +21,9 @@
   <EM_AbsorptionDelay.label>absorption delay</EM_AbsorptionDelay.label>
   <EM_AbsorptionDelay.description>Lactation drug not fully absorbed yet; lactation will begin soon.</EM_AbsorptionDelay.description>
   <EM_AbsorptionDelay.stages.0.label>absorbing</EM_AbsorptionDelay.stages.0.label>
+  <EM_ColostrumImmunity.label>colostrum immunity</EM_ColostrumImmunity.label>
+  <EM_ColostrumImmunity.description>Mild immune support from recent colostrum; disease resistance builds a little faster.</EM_ColostrumImmunity.description>
+  <EM_ColostrumImmunity.stages.0.label>boosted</EM_ColostrumImmunity.stages.0.label>
   <Lactating_Drug.label>drug lactation</Lactating_Drug.label>
   <Lactating_Drug.stages.0.label>lactating</Lactating_Drug.stages.0.label>
   <Lactating_Permanent.label>permanent lactation</Lactating_Permanent.label>

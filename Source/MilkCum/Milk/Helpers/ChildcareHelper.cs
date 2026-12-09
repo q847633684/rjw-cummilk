@@ -202,10 +202,10 @@ public static class ChildcareHelper
                 SexperienceIntegration.LearnFromMilking(pawn, 25f);
                 // 专属供养：吸奶名单仅含该婴儿（或为空后仅此对）时双方小幅好感
                 TryExclusiveNursingBond(pawn, baby);
+                var milkComp = pawn.CompEquallyMilkable();
                 // 与挤奶盖章同口径：优先用吸奶 Drain 写入的 lastSuckleMilkQuality（已含病对封顶）
                 if (EqualMilkingSettings.enableMilkQuality)
                 {
-                    var milkComp = pawn.CompEquallyMilkable();
                     float q = milkComp?.lastSuckleMilkQuality ?? -1f;
                     if (q < 0f)
                     {
@@ -217,6 +217,11 @@ public static class ChildcareHelper
                     MilkQualityHelper.ApplyIngestThoughts(baby, q);
                     if (milkComp != null) milkComp.lastSuckleMilkQuality = -1f;
                 }
+                if (milkComp != null && LactationPhysiologyHelper.IsInColostrumPeriod(milkComp))
+                    LactationPhysiologyHelper.TryGiveColostrumImmunity(baby, true);
+                // 完整哺乳视作充分排空（非温和台模式），打断退奶/硬憋累计
+                if (milkComp != null)
+                    LactationPhysiologyHelper.NotifyGatherIntensity(milkComp, MilkingIntensityMode.Normal, 1f);
                 ThingDef milkDef = pawn.MilkDef();
                 if (milkDef.ingestible.outcomeDoers != null)
                 {
@@ -229,6 +234,12 @@ public static class ChildcareHelper
             if (baby.CurJobDef == JobDefOf.BabySuckle)
             {
                 baby.jobs.EndCurrentJob(JobCondition.Succeeded);
+            }
+            // 成年人被喂时走 ForceWait；结束后须解开，避免原地罚站
+            else if (baby.IsAdult()
+                && (baby.CurJobDef == JobDefOf.Wait_MaintainPosture || baby.CurJobDef == JobDefOf.Wait))
+            {
+                baby.jobs.EndCurrentJob(JobCondition.InterruptForced);
             }
             if (pawn.Downed && pawn.carryTracker.CarriedThing != null)
             {

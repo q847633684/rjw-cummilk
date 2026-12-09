@@ -19,6 +19,7 @@ public class Comp_PortableBreastPump : ThingComp
 	float storedMilk;
 	/// <summary>本缓冲周期内抽到的最差质量（跨 RareTick / 胸对取 min）；&lt;0 未取样。</summary>
 	float bufferedMilkQuality = -1f;
+	bool bufferedIsColostrum;
 	readonly List<string> drainedKeys = new();
 
 	public override void PostExposeData()
@@ -27,6 +28,7 @@ public class Comp_PortableBreastPump : ThingComp
 		Scribe_Values.Look(ref autoPump, "EM.PortablePumpAuto", true);
 		Scribe_Values.Look(ref storedMilk, "EM.PortablePumpStored", 0f);
 		Scribe_Values.Look(ref bufferedMilkQuality, "EM.PortablePumpQuality", -1f);
+		Scribe_Values.Look(ref bufferedIsColostrum, "EM.PortablePumpColostrum", false);
 	}
 
 	public override void CompTickRare()
@@ -52,6 +54,11 @@ public class Comp_PortableBreastPump : ThingComp
 
 		storedMilk += drained;
 		AccumulateBufferedQuality(MilkQualityHelper.QualityForGather(wearer, drainedKeys));
+		if (LactationPhysiologyHelper.IsInColostrumPeriod(eq))
+			bufferedIsColostrum = true;
+		float drainRatio = want > 1e-4f ? drained / want : 0f;
+		// 慢抽低刺激：记为温和路径，充分抽空仍可清硬憋累计
+		LactationPhysiologyHelper.NotifyGatherIntensity(eq, MilkingIntensityMode.Gentle, drainRatio);
 
 		var lact = wearer.LactatingHediffWithComps();
 		lact?.OnGatheredLetdownByKeys(drainedKeys, Props.letdownMult);
@@ -69,6 +76,7 @@ public class Comp_PortableBreastPump : ThingComp
 		{
 			storedMilk = 0f;
 			bufferedMilkQuality = -1f;
+			bufferedIsColostrum = false;
 		}
 	}
 
@@ -110,6 +118,8 @@ public class Comp_PortableBreastPump : ThingComp
 		}
 		if (bufferedMilkQuality >= 0f)
 			show.milkQuality = bufferedMilkQuality;
+		if (bufferedIsColostrum)
+			LactationPhysiologyHelper.ApplyColostrumStamp(show, pawn.CompEquallyMilkable());
 	}
 
 	public override string CompInspectStringExtra()

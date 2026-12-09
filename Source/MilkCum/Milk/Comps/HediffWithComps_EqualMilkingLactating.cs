@@ -337,14 +337,21 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         currentInflammation = Mathf.Max(0f, currentInflammation - crit * 0.5f);
     }
 
-    /// <summary>四层模型（阶段3.3）：MilkQuality = f(Hunger, I) ∈ [0,1]。饱食度高、炎症低则质量高；未启用质量时返回 1。</summary>
+    /// <summary>四层模型（阶段3.3）：MilkQuality = f(Hunger, I) ∈ [0,1]，再加饮食/作息/应激轻量修正。见 记忆库/逻辑.md §12.14。</summary>
     public float GetMilkQuality()
     {
         if (!EqualMilkingSettings.enableMilkQuality || Pawn == null) return 1f;
         float hunger = Pawn.needs?.food != null ? Mathf.Clamp01(Pawn.needs.food.CurLevel) : 1f;
         float w = Mathf.Clamp(EqualMilkingSettings.milkQualityInflammationWeight, 0f, 2f);
         float fromInflammation = Mathf.Clamp01(1f - w * currentInflammation);
-        return Mathf.Clamp01(hunger * fromInflammation);
+        float q = hunger * fromInflammation;
+        q += LactationPhysiologyHelper.GetQualityOffset(Pawn);
+        var milk = CompEquallyMilkable;
+        if (milk != null && milk.combatStress > 0.3f)
+            q -= 0.08f * Mathf.Clamp01(milk.combatStress);
+        if (milk != null && LactationPhysiologyHelper.IsInColostrumPeriod(milk))
+            q = Mathf.Max(q, LactationPhysiologyHelper.ColostrumQualityFloor);
+        return Mathf.Clamp01(q);
     }
 
     /// <summary>四层模型：挤奶/吸奶时 L 微幅刺激，单次与每日带上限。</summary>

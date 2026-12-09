@@ -39,7 +39,8 @@ public class JobGiver_BreastFeedAdult : JobGiver_EqualBreastfeed
             return false;
         if (mom.IsHardBusyForCasualNursing() || !mom.CanCasuallyInteractNow(false, true))
             return false;
-        if (baby.IsHardBusyForCasualNursing())
+        // 目标成年人很饿时仍应可喂；饥饿检查只挡产奶者被打扰
+        if (baby.IsHardBusyForCasualNursing(checkHungry: false))
             return false;
         return baby.CanCasuallyInteractNow(false, true)
             && (baby.needs.food != null || baby.needs.energy != null)

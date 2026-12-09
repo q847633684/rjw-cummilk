@@ -86,6 +86,17 @@ public class CompEquallyMilkable : CompMilkable
     float gatherAdaptThetaMult = 1f;
     int gatherAdaptBiasUntilTick = -1;
 
+    /// <summary>分娩触发泌乳的 tick；&lt;0 表示非产后初乳窗。</summary>
+    public int lactationBirthTick = -1;
+    /// <summary>温和退奶流速系数 1→0.05。</summary>
+    public float weaningFactor = 1f;
+    public float undrainedDayAccum;
+    public float gentleReliefDayAccum;
+    public float hardEngorgeDayAccum;
+    /// <summary>战乱应激 0~1。</summary>
+    public float combatStress;
+    public bool lastGatherWasGentle;
+
     /// <summary>组织适应容量增量（只读）；雕塑周期等可 AddCapacityAdaptation。</summary>
     public float CapacityAdaptation => capacityAdaptation;
 
@@ -217,6 +228,13 @@ public class CompEquallyMilkable : CompMilkable
         Scribe_Values.Look(ref ticksFullPool, "PoolTicksFull", 0);
         Scribe_Values.Look(ref lastFullPoolLetterTick, "PoolLastFullPoolLetterTick", -1);
         Scribe_Values.Look(ref capacityAdaptation, "EM.CapacityAdaptation", 0f);
+        Scribe_Values.Look(ref lactationBirthTick, "EM.LactationBirthTick", -1);
+        Scribe_Values.Look(ref weaningFactor, "EM.WeaningFactor", 1f);
+        Scribe_Values.Look(ref undrainedDayAccum, "EM.UndrainedDayAccum", 0f);
+        Scribe_Values.Look(ref gentleReliefDayAccum, "EM.GentleReliefDayAccum", 0f);
+        Scribe_Values.Look(ref hardEngorgeDayAccum, "EM.HardEngorgeDayAccum", 0f);
+        Scribe_Values.Look(ref combatStress, "EM.CombatStress", 0f);
+        Scribe_Values.Look(ref lastGatherWasGentle, "EM.LastGatherWasGentle", false);
         List<string> breastKeys = (Scribe.mode == LoadSaveMode.Saving && breastFullness != null)
             ? breastFullness.Keys.ToList()
             : new List<string>();
@@ -526,11 +544,13 @@ public class CompEquallyMilkable : CompMilkable
         if (currentLactation <= 0f || hungerFactor <= 0f) { return; }
         float drive = EqualMilkingSettings.GetEffectiveDrive(currentLactation);
         // Conditions 仅按侧乘算（GetConditionsForSide），勿再乘全局 GetMilkFlowMultiplierFromConditions，否则乳腺炎惩罚会平方且拖累健康侧
+        LactationPhysiologyHelper.Tick(this, deltaTicks);
         float basePerDay = drive * hungerFactor
             * Pawn.GetMilkFlowMultiplierFromGenes()
             * MenstruationIntegration.GetFlowMultiplier(Pawn)
             * GonadzIntegration.GetEstrogenFlowMultiplier(Pawn)
-            * EqualMilkingSettings.defaultFlowMultiplierForHumanlike;
+            * EqualMilkingSettings.defaultFlowMultiplierForHumanlike
+            * LactationPhysiologyHelper.GetFlowMultiplier(Pawn, this);
         entries ??= Pawn.GetBreastPoolEntries();
         if (adaptMult < 0f)
         {
@@ -891,9 +911,13 @@ public class CompEquallyMilkable : CompMilkable
         else if (drained > 0f)
             overflowAccumulator = Mathf.Max(0f, overflowAccumulator - drained);
         Building_Milking milkingSpot = (doer.jobs?.curDriver as JobDriver_EquallyMilk)?.MilkBuilding;
-        float letdownMult = milkingSpot?.LetdownStimulusMult() ?? 1f;
+        float letdownMult = (milkingSpot?.LetdownStimulusMult() ?? 1f)
+            * LactationPhysiologyHelper.GetLetdownStimulusMultiplier(pawn, this);
         var lactHediff = pawn.LactatingHediffWithComps();
         lactHediff?.OnGatheredLetdownByKeys(drainedKeys, letdownMult);
+        float drainRatio = amountToTake > 1E-4f ? drained / amountToTake : 0f;
+        LactationPhysiologyHelper.NotifyGatherIntensity(this,
+            milkingSpot?.intensityMode ?? MilkingIntensityMode.Normal, drainRatio);
         if (milkingSpot != null && EqualMilkingSettings.enableInflammationModel)
             lactHediff?.TryGetComp<HediffComp_EqualMilkingLactating>()?.AddInflammationPulse(milkingSpot.InflammationPulse());
         // 仅自挤走机格时算机挤 θ；他人近台带 TargetB 仍是贴身手挤
@@ -933,6 +957,7 @@ public class CompEquallyMilkable : CompMilkable
                     }
                     if (milkQ >= 0f)
                         compShowProducer.milkQuality = milkQ;
+                    LactationPhysiologyHelper.ApplyColostrumStamp(compShowProducer, this);
                 }
                 thing.stackCount = stack;
                 if (milkingSpot != null)

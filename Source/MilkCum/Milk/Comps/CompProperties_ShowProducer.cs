@@ -19,6 +19,8 @@ public class CompShowProducer : ThingComp
     public PawnKindDef producerKind;
     /// <summary>挤出时奶质量 0~1；&lt;0 表示未启用/未记录。</summary>
     public float milkQuality = -1f;
+    /// <summary>产后初乳窗内盖章。</summary>
+    public bool isColostrum;
 
     public override void PostExposeData()
     {
@@ -26,6 +28,7 @@ public class CompShowProducer : ThingComp
         Scribe_References.Look(ref producer, "ProducerPawn");
         Scribe_Defs.Look(ref producerKind, "ProducerKind");
         Scribe_Values.Look(ref milkQuality, "EM.MilkQuality", -1f);
+        Scribe_Values.Look(ref isColostrum, "EM.IsColostrum", false);
     }
 
     /// <summary>分堆拿取时把产主与质量拷到拆出件，避免喂食/烹饪拆堆丢盖章。</summary>
@@ -37,6 +40,7 @@ public class CompShowProducer : ThingComp
         other.producer = producer;
         other.producerKind = producerKind;
         other.milkQuality = milkQuality;
+        other.isColostrum = isColostrum;
     }
     public override string TransformLabel(string label)
     {
@@ -46,6 +50,8 @@ public class CompShowProducer : ThingComp
             label = Lang.Join(producerKind.race.label, label);
         if (producer != null && EqualMilkingSettings.HasPawnTag(this.parent))
             label = "SomeonesRoom".Translate().Replace("{PAWN_labelShort}", producer.LabelShort).Replace("{1}", label);
+        if (isColostrum)
+            label = "EM.ColostrumLabel".Translate(label);
         if (milkQuality >= 0f && EqualMilkingSettings.enableMilkQuality)
         {
             if (milkQuality >= 0.85f)
@@ -67,6 +73,7 @@ public class CompShowProducer : ThingComp
             if (otherComp.producer != producer || otherComp.producerKind != producerKind)
                 return false;
             // 质量档不同不叠堆，避免高低质均价
+            if (isColostrum != otherComp.isColostrum) return false;
             if (EqualMilkingSettings.enableMilkQuality)
             {
                 int a = milkQuality < 0f ? -1 : milkQuality >= 0.85f ? 2 : milkQuality < 0.5f ? 0 : 1;
@@ -81,6 +88,8 @@ public class CompShowProducer : ThingComp
     public override string CompInspectStringExtra()
     {
         var parts = new System.Collections.Generic.List<string>();
+        if (isColostrum)
+            parts.Add("EM.ColostrumInspect".Translate());
         if (milkQuality >= 0f && EqualMilkingSettings.enableMilkQuality)
             parts.Add("EM.MilkQuality".Translate(milkQuality.ToStringPercent())
                 + " · " + "EM.MilkQualityValueFactor".Translate((0.5f + 0.5f * milkQuality).ToStringPercent()));
