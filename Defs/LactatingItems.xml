@@ -36,12 +36,7 @@
             </recipeUsers>
             <soundWorking>Recipe_Drug</soundWorking>
         </recipeMaker>
-        <comps>
-            <li Class="CompProperties_Drug">
-              <addictiveness>0</addictiveness>
-              <isCombatEnhancingDrug>false</isCombatEnhancingDrug>
-            </li>
-          </comps>
+        <!-- 勿在抽象基类写 CompProperties_Drug：子类会追加第二个空 Comp，GetCompProperties 取到无 chemical 的那个。各药在自己 Def 里写 comps。 -->
     </ThingDef>
 
     <ThingDef ParentName="EM_DrugBase">

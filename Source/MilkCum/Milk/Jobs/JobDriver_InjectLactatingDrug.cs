@@ -19,9 +19,14 @@ public class JobDriver_InjectLactatingDrug : JobDriver
 	{
 		if (!pawn.Reserve(Deliveree, job, 1, -1, null, errorOnFailed, false))
 			return false;
-		if (Food != null && Food.Spawned
-			&& !pawn.Reserve(Food, job, 1, -1, null, errorOnFailed, false))
-			return false;
+		// 背包内的药不需预约；地图上堆叠药按单份分堆预约，避免整堆独占导致任务秒断。
+		if (Food != null && Food.Spawned)
+		{
+			int maxPawns = Food.def.stackLimit > 1 ? 10 : 1;
+			int stackCount = Food.def.stackLimit > 1 ? 1 : -1;
+			if (!pawn.Reserve(Food, job, maxPawns, stackCount, null, errorOnFailed, false))
+				return false;
+		}
 		return true;
 	}
 

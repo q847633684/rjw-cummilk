@@ -1042,6 +1042,12 @@
             amountScale：自行挤奶可用 1；工单挤奶略小。
             </summary>
         </member>
+        <member name="M:MilkCum.Milk.Helpers.MenuHelper.FindInjectDrug(Verse.Pawn,Verse.ThingDef)">
+            <summary>
+            找一份可供 actor 给目标注射的药：先背包，再地图上最近可达、未禁止、可预约的堆。
+            不要求 IsInAnyStorage（地上/空投也可用）。见 记忆库/药品.md。
+            </summary>
+        </member>
         <member name="T:MilkCum.Milk.Helpers.MilkRiskTipHelper">
             <summary>乳腺炎/满池风险可读摘要，供健康悬停与警报使用。</summary>
         </member>
@@ -1205,7 +1211,7 @@
             <summary>RJW 式：双栏（搜索时单栏），高度随 MaxColumnHeightSeen 增长。</summary>
         </member>
         <member name="M:MilkCum.UI.Widget_AdvancedSettings.CommitBuffers">
-            <summary>关闭设置窗时：空溢奶污物 defName 回退 Filth_Vomit。</summary>
+            <summary>关闭设置窗时：空溢奶污物 defName 回退 Filth_Vomit。未打开健康页则 buffer 仍为 null，勿覆盖已有配置。</summary>
         </member>
         <member name="M:MilkCum.UI.Widget_BreastfeedSettings.SyncBuffer(System.String@,System.Single@,System.Single)">
             <summary>外部改值（预设/重置）后重拉 buffer；玩家输入时 last 与 value 同步，不会打断编辑。</summary>
