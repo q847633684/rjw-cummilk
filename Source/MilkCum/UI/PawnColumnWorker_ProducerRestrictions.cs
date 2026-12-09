@@ -50,16 +50,19 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
 		Color oldColor = GUI.color;
 
 		Text.Font = GameFont.Tiny;
-		float badgeH = Mathf.Min(16f, inner.height - 4f);
-		float badgeW = Mathf.Max(16f, Text.CalcSize("EM.RestrictColSelfHandShort".Translate()).x + 6f);
-		float badgeW2 = Mathf.Max(16f, Text.CalcSize("EM.RestrictColSelfMachineShort".Translate()).x + 6f);
-		float by = inner.y + (inner.height - badgeH) * 0.5f;
 		float x = inner.x + BadgePad;
-
-		DrawSelfBadge(new Rect(x, by, badgeW, badgeH), "EM.RestrictColSelfHandShort".Translate(), selfHand);
-		x += badgeW + BadgeGap;
-		DrawSelfBadge(new Rect(x, by, badgeW2, badgeH), "EM.RestrictColSelfMachineShort".Translate(), selfMach);
-		x += badgeW2 + BadgePad + 2f;
+		// 与 Window_ProducerRestrictions 一致：不可产奶时无自挤栏，列上也不画手/机角标
+		if (showMilk)
+		{
+			float badgeH = Mathf.Min(16f, inner.height - 4f);
+			float badgeW = Mathf.Max(16f, Text.CalcSize("EM.RestrictColSelfHandShort".Translate()).x + 6f);
+			float badgeW2 = Mathf.Max(16f, Text.CalcSize("EM.RestrictColSelfMachineShort".Translate()).x + 6f);
+			float by = inner.y + (inner.height - badgeH) * 0.5f;
+			DrawSelfBadge(new Rect(x, by, badgeW, badgeH), "EM.RestrictColSelfHandShort".Translate(), selfHand);
+			x += badgeW + BadgeGap;
+			DrawSelfBadge(new Rect(x, by, badgeW2, badgeH), "EM.RestrictColSelfMachineShort".Translate(), selfMach);
+			x += badgeW2 + BadgePad + 2f;
+		}
 
 		Text.Font = GameFont.Tiny;
 		Text.Anchor = TextAnchor.MiddleLeft;
@@ -73,16 +76,19 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
 		if (Widgets.ButtonInvisible(rect))
 			Find.WindowStack.Add(new Window_ProducerRestrictions(pawn));
 
-		string selfTip = string.Format(
-			"EM.RestrictColSelfTip".Translate(),
-			selfHand ? "EM.RestrictColOn".Translate() : "EM.RestrictColOff".Translate(),
-			selfMach ? "EM.RestrictColOn".Translate() : "EM.RestrictColOff".Translate());
 		string listTip = showMilk
 			? string.Format("EM.RestrictColSummaryTip".Translate(), suck, hand, mach, eat)
 			: string.Format("EM.RestrictColSummaryEatOnlyTip".Translate(), eat);
-		TooltipHandler.TipRegion(rect, "EM.ProducerRestrictionsColumnTip".Translate()
-			+ "\n" + selfTip
-			+ "\n\n" + listTip);
+		string tip = "EM.ProducerRestrictionsColumnTip".Translate();
+		if (showMilk)
+		{
+			string selfTip = string.Format(
+				"EM.RestrictColSelfTip".Translate(),
+				selfHand ? "EM.RestrictColOn".Translate() : "EM.RestrictColOff".Translate(),
+				selfMach ? "EM.RestrictColOn".Translate() : "EM.RestrictColOff".Translate());
+			tip += "\n" + selfTip;
+		}
+		TooltipHandler.TipRegion(rect, tip + "\n\n" + listTip);
 	}
 
 	static int CountAlive(IEnumerable<Pawn> list)
