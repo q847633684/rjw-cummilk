@@ -52,7 +52,7 @@ public class JobDriver_EquallyMilk : JobDriver_Milk
         bool isEntity = Target != null && Target.IsEntity;
         if (isEntity)
         {
-            this.AddFailCondition(() => !Target.IsOnHoldingPlatform);
+            this.AddFailCondition(() => Target == null || Target.Destroyed || !Target.IsOnHoldingPlatform);
         }
         else
         {
@@ -102,7 +102,12 @@ public class JobDriver_EquallyMilk : JobDriver_Milk
                 }
                 return;
             }
-            Target.CompEquallyMilkable().Gathered(pawn);
+            if (Target == null || Target.Destroyed)
+            {
+                actor.jobs.EndCurrentJob(JobCondition.Incompletable);
+                return;
+            }
+            Target.CompEquallyMilkable()?.Gathered(pawn);
             actor.jobs.EndCurrentJob(JobCondition.Succeeded);
         };
         wait.AddFinishAction(delegate
@@ -124,8 +129,9 @@ public class JobDriver_EquallyMilk : JobDriver_Milk
         wait.AddEndCondition(delegate
         {
 
+            if (Target == null || Target.Destroyed) return JobCondition.Incompletable;
             CompEquallyMilkable comp = Target.CompEquallyMilkable();
-            if (comp.ActiveAndFull)
+            if (comp != null && comp.ActiveAndFull)
             {
                 return JobCondition.Ongoing;
             }

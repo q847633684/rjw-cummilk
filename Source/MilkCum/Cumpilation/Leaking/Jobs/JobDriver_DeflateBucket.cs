@@ -38,13 +38,13 @@ namespace Cumpilation.Leaking
         {
             float deflateMult = TargetA.Thing?.TryGetComp<Comp_DeflateBucket>()?.deflateMult ?? 1f;
             amountDeflated += CumflationUtility.FluidAmountRequiredToCumflatePawn(pawn, fluid) * 0.01f * deflateMult * Settings.DeflateMult;
-            FluidGatheringDef fgDef = GatheringUtility.LookupFluidGatheringDef(fluid);
-            while (amountDeflated >= fgDef.fluidRequiredForOneUnit)
+            if (!GatheringUtility.TryGetItemStep(fluid, out float fluidPerItem, out ThingDef itemDef)) return;
+            while (amountDeflated >= fluidPerItem)
             {
-                Thing thing = ThingMaker.MakeThing(fgDef.thingDef);
+                Thing thing = ThingMaker.MakeThing(itemDef);
                 GenPlace.TryPlaceThing(thing, job.GetTarget(TargetIndex.A).Cell , pawn.Map, ThingPlaceMode.Near);
                 pawn.Reserve(thing, job, 1, -1, null);
-                amountDeflated -= fgDef.fluidRequiredForOneUnit;
+                amountDeflated -= fluidPerItem;
             }
         }
 

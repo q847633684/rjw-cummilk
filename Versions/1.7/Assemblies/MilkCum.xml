@@ -49,6 +49,9 @@
         <member name="F:MilkCum.Core.EqualMilkingSettings.rjwBreastCapacityCoefficient">
             <summary>乳房容量系数：左右乳容量 = RJW Severity × 本系数，2=默认，与泌乳效率等可调项对应。</summary>
         </member>
+        <member name="F:MilkCum.Core.EqualMilkingSettings.VanillaLactationFertilityFactor">
+            <summary>原版 Lactating 阶段的 fertilityFactor。写实预设用它，RJW 在原版怀孕开启时读生育属性。</summary>
+        </member>
         <member name="F:MilkCum.Core.EqualMilkingSettings.rjwSexAddsLactationBoost">
             <summary>3.2：性行为后为泌乳参与者增加少量池进水（ΔL），可选。慎用：会抬 L。</summary>
         </member>
@@ -132,7 +135,7 @@
             <summary>玩法预设：三选一（非复选）。None=未选/已手改。</summary>
         </member>
         <member name="F:MilkCum.Core.EqualMilkingSettings.mainTabIndex">
-            <summary>0=常规(默认) 1=按种族 2=哺乳 3=健康 4=联动。见 记忆库/design/设置UI-RJW风格导航。</summary>
+            <summary>0=常规(默认) 1=按种族 2=哺乳 3=健康 4=联动。见 记忆库/要点.md。</summary>
         </member>
         <member name="M:MilkCum.Core.EqualMilkingSettings.EnsureScribeDeepTypes">
             <summary>主菜单打开设置时存档节点可能尚未建立，补上空对象以免空引用。</summary>
@@ -142,6 +145,15 @@
         </member>
         <member name="M:MilkCum.Core.EqualMilkingSettings.ApplyDefaultsFromDef">
             <summary>建议 22：从 EqualMilkingDefaultsDef 加载关键默认值到当前设置；若 XML 未加载则使用内置默认值（其他 mod 可 patch GetBuiltinDefaults）。</summary>
+        </member>
+        <member name="P:MilkCum.Core.EqualMilkingSettings.LactationFertilityUsesVanillaFactor">
+            <summary>写实预设（标准、硬核也会把预设记成写实）：泌乳生育走原版 5%。简单和牧场用滑块。</summary>
+        </member>
+        <member name="M:MilkCum.Core.EqualMilkingSettings.ResetPlaystyleRiskDefaults">
+            <summary>玩法预设共用的风险默认。难度预设会在此之后再覆盖。</summary>
+        </member>
+        <member name="M:MilkCum.Core.EqualMilkingSettings.GetLactatingStackYieldMultiplier(Verse.Pawn)">
+            <summary>挤奶/吸奶产出倍率。层数 = ceil(Lactating 严重度)，至少 1。默认 1.25 的一层就是 1.25 倍，不改灌池速度。</summary>
         </member>
         <member name="M:MilkCum.Core.EqualMilkingSettings.ApplyPresetSimple">
             <summary>推荐预设：简单——双池 + 产主 + 膨胀/收集主干；四层外围与 Oscillation/细心情关闭。</summary>
@@ -160,6 +172,9 @@
         </member>
         <member name="M:MilkCum.Core.EqualMilkingSettings.ApplyPresetHardcore">
             <summary>难度：硬核——炎症开、短 MTB、动物也可炎、风险乘数高。</summary>
+        </member>
+        <member name="M:MilkCum.Core.EqualMilkingSettings.DefaultTagPawn(System.String)">
+            <summary>这些产物默认在名字上标产主。已有存档里玩家关掉的标记不会被改回来。</summary>
         </member>
         <member name="M:MilkCum.Core.EqualMilkingSettings.RegisterDefaultMilkProduct(Verse.ThingDef,Verse.ThingDef)">
             <summary>供 VRE/虫女等启动时写入 defaultMilkProducts（仅当尚未有条目时）。</summary>
@@ -189,7 +204,7 @@
         <member name="T:MilkCum.Core.StatWorker_PawnOnlySafe">
             <summary>
             仅在有 Pawn 的 StatRequest 下显示，避免信息卡在 StatsReportUtility.StatsToDraw 中枚举 StatDef 时
-            对物品/Def 请求调用默认 StatWorker.ShouldShowFor(req) 导致 NRE / 列表错位（见 ADR-004、报错修复记录）。
+            对物品/Def 请求调用默认 StatWorker.ShouldShowFor(req) 导致 NRE / 列表错位。见 记忆库/要点.md。
             用于 DrugDurationMultiplier 等仅需在小人信息卡显示的统计。
             </summary>
         </member>
@@ -343,12 +358,12 @@
             <summary>确保名单非 null、去掉已销毁引用；吸奶名单只预填一次（子女+伴侣）。</summary>
         </member>
         <member name="P:MilkCum.Milk.Comps.CompEquallyMilkable.Active">
-            <summary>仅做纯判断，不修改健康系统。无乳房（无乳池）时不执行泌乳逻辑，见 记忆库/design/泌乳前提-仅在有乳房时。Hediff 的增删在 CompTick 的 EnsureLactatingHediffFromConditions 中执行。</summary>
+            <summary>仅做纯判断，不修改健康系统。无乳房（无乳池）时不执行泌乳逻辑，见 记忆库/要点.md。Hediff 的增删在 CompTick 的 EnsureLactatingHediffFromConditions 中执行。</summary>
         </member>
         <member name="P:MilkCum.Milk.Comps.CompEquallyMilkable.ActiveAndFull">
             <summary>
             可挤判定（new：基类属性非 virtual）。小乳近满即可；大乳满到约 1 池单位可挤；
-            大乳残量 ≥ MinGatherablePool 也可挤完。经基类引用时依赖 SyncBaseFullness 编码。见记忆库/domain/快速参考。
+            大乳残量 ≥ MinGatherablePool 也可挤完。经基类引用时依赖 SyncBaseFullness 编码。见 记忆库/要点.md。
             </summary>
         </member>
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.IsMilkReadyToGather">
@@ -361,11 +376,11 @@
             <summary>药物诱发泌乳时仅添加泌乳增益 Hediff。每 120 tick 检查一次，状态变化时才增删（有缓存，减少重复查找）。</summary>
         </member>
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.UpdateMilkPools(System.Int32)">
-            <summary>水池模型：按对进水；每对仅当两侧都达基础容量后才允许撑大（见 Docs/泌乳系统逻辑图）。撑大后仍按压力曲线进水，超出撑大部分算溢出（持续微量溢出）；回缩仍执行（超出基础容量部分每 60 tick 乘 ShrinkPerStep 向基础容量收敛），回缩吸收由 GetReabsorbedNutritionPerDay 折算饱食度，与溢出不冲突。</summary>
+            <summary>水池模型：按对进水；每对仅当两侧都达基础容量后才允许撑大（见 记忆库/逻辑.md）。撑大后仍按压力曲线进水，超出撑大部分算溢出（持续微量溢出）；回缩仍执行（超出基础容量部分每 60 tick 乘 ShrinkPerStep 向基础容量收敛），回缩吸收由 GetReabsorbedNutritionPerDay 折算饱食度，与溢出不冲突。</summary>
             <param name="deltaTicks">本步对应游戏 tick 数（当前地图 60；LOD 非当前地图 300）。进水/衰减/回缩/炎症均按此缩放。</param>
         </member>
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.TrySendFullPoolLetter">
-            <summary>3.3 满池事件：满池超过约 1 天且开启设置时，每 2 天最多发一封「需要挤奶」提醒信。见 Docs/泌乳系统逻辑图。</summary>
+            <summary>3.3 满池事件：满池超过约 1 天且开启设置时，每 2 天最多发一封「需要挤奶」提醒信。见 记忆库/逻辑.md。</summary>
         </member>
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.HandleOverflow(System.Single)">
             <summary>满池溢出：累计溢出量达到阈值时生成地面污物（不扣水位）；污物 Def 由设置指定。</summary>
@@ -382,7 +397,7 @@
         </member>
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.DrainForConsume(System.Single,System.Collections.Generic.List{System.String})">
             <summary>
-            吸奶/挤奶时从池中扣量：按「哪对最满」优先（总满度高的对先扣），同对内先扣较满的一侧，相同时先左（与性别无关）。见 Docs/泌乳系统逻辑图；记忆库/design/双池与PairIndex、记忆库/decisions/ADR-003-选侧先左。
+            吸奶/挤奶时从池中扣量：按「哪对最满」优先（总满度高的对先扣），同对内先扣较满的一侧，相同时先左（与性别无关）。见 记忆库/逻辑.md、记忆库/要点.md。
             </summary>
             <param name="amount">要扣的池单位量（与 Charge/Fullness 同单位）</param>
             <param name="drainedKeys">若非 null，会填入本次被扣量的池侧 key（用于按侧加喷乳反射刺激）</param>
@@ -413,7 +428,7 @@
             <summary>物品悬浮/检查面板：显示产主与允许使用名单（只读现有 Comp 数据），减少重复点进设置。</summary>
         </member>
         <member name="T:MilkCum.Milk.Comps.HediffComp_AbsorptionDelayTip">
-            <summary>吸收延迟 hediff 悬停时显示距最早一批泌乳生效的剩余时间。见 Docs/泌乳系统逻辑图。</summary>
+            <summary>吸收延迟 hediff 悬停时显示距最早一批泌乳生效的剩余时间。见 记忆库/逻辑.md。</summary>
         </member>
         <member name="M:MilkCum.Milk.Comps.HediffComp_AbsorptionDelayTip.TicksToTimeString(System.Int32)">
             <summary>游戏内 2500 tick = 1 小时。</summary>
@@ -460,7 +475,7 @@
             <summary>单乳池进水：当前水位 + 本 tick 流速，先填至 baseCap 再允许撑大至 stretchCap，超出部分溢出。返回 (新水位, 本 tick 溢出量)。</summary>
         </member>
         <member name="T:MilkCum.Milk.Data.MilkSettings">
-            <summary>逐人：自挤手/机、被喂食。他人名单在 Comp。见 记忆库/design/角色权限-仅产奶表。</summary>
+            <summary>逐人：自挤手/机、被喂食。他人名单在 Comp。见 记忆库/要点.md。</summary>
         </member>
         <member name="T:MilkCum.Milk.Givers.JobGiver_ActiveSuckle">
             <summary>
@@ -676,11 +691,11 @@
             <summary>
             仅兜底本程序集 StatWorker 的 ShouldShowFor 异常，避免信息卡崩溃。
             不再全局 Prefix「req.Pawn==null → false」——那会把武器/建筑/物品信息卡上的 Stat 整表抹掉（审查 3.1）。
-            见 ADR-004。
+            见 记忆库/要点.md。
             </summary>
         </member>
         <member name="T:MilkCum.Milk.Helpers.PoolModelConstants">
-            <summary>水池模型常量：规格第七节、第一节、十四节已定。详见 记忆库/domain/代码常量与公式对应。</summary>
+            <summary>水池模型常量。详见 记忆库/逻辑.md。</summary>
         </member>
         <member name="F:MilkCum.Milk.Helpers.PoolModelConstants.BaseValueT">
             <summary>基础值_T（B_T）：每日基础衰减 = 1/(B_T×有效药效系数)。</summary>
@@ -698,7 +713,7 @@
             <summary>L 下限：L 小于此值时视为 0，泌乳结束。避免浮点长期接近 0 不结束。</summary>
         </member>
         <member name="F:MilkCum.Milk.Helpers.PoolModelConstants.BaseAbsorptionDelayTicks">
-            <summary>吸收延迟：基准 tick 数（0.25 游戏日）。实际延迟 = BaseAbsorptionDelayTicks × factor，factor = Lerp(1.5, 0.5, InverseLerp(0.25, 2, Clamp(代谢率, 0.25, 2)))，不做除法避免爆炸。见 记忆库/decisions/ADR-002-吸收延迟基准。</summary>
+            <summary>吸收延迟：基准 tick 数（0.25 游戏日）。实际延迟 = BaseAbsorptionDelayTicks × factor，factor = Lerp(1.5, 0.5, InverseLerp(0.25, 2, Clamp(代谢率, 0.25, 2)))，不做除法避免爆炸。见 记忆库/逻辑.md。</summary>
         </member>
         <member name="F:MilkCum.Milk.Helpers.PoolModelConstants.StretchCapFactor">
             <summary>满池撑大：单侧最大水位 = HalfPool × StretchCapFactor（规格：暂时允许超过基础容量）。</summary>
@@ -737,7 +752,7 @@
             <summary>
             池单位 ↔ 挤出物品 ↔ 吸奶获得营养 的统一换算。
             约定：1 池单位 → Gathered 产出 1 件奶；能耗与吸奶均按该件 <c>CachedNutrition</c> 计（与原版动物奶同数量级）。
-            见 记忆库/docs/灌满双乳能量消耗模拟、记忆库/domain/代码常量与公式对应。
+            1 池单位 = 1 件奶的 CachedNutrition。见 记忆库/要点.md。
             </summary>
         </member>
         <member name="F:MilkCum.Milk.Helpers.MilkNutrition.VanillaMilkNutritionFallback">
@@ -752,7 +767,7 @@
         <member name="T:MilkCum.Milk.Helpers.DubsBadHygieneIntegration">
             <summary>
             可选联动：Dubs Bad Hygiene。乳腺炎/炎症的「卫生」可读 DBH Hygiene Need，否则用房间清洁度。
-            见 记忆库/domain/兼容矩阵。
+            见 记忆库/兼容.md。
             </summary>
         </member>
         <member name="F:MilkCum.Milk.Helpers.DubsBadHygieneIntegration.HygieneDataSource.RoomCleanliness">
@@ -787,7 +802,7 @@
             </summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetDefaultMilkSetting(Verse.Pawn)">
-            <summary>支持的身份返回代码默认 MilkSettings（全开）；逐人权限在产奶表改。见 记忆库/design/角色权限-仅产奶表。</summary>
+            <summary>支持的身份返回代码默认 MilkSettings（全开）；逐人权限在产奶表改。见 记忆库/要点.md。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.HasDrugInducedLactation(Verse.Pawn)">
             <summary>是否有药物诱发的泌乳（催乳素耐受或成瘾），用于显示/添加「药物泌乳负担」等。</summary>
@@ -856,7 +871,7 @@
             <summary>左池/右池容量。仅计算层虚拟左右池：无 RJW 乳房 hediff 时不创建乳池，返回 0；关「RJW 乳房尺寸」时对称 0.5+0.5（有乳才建）。不调用 AddHediff/RemoveHediff。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetBreastPoolEntries(Verse.Pawn)">
-            <summary>按单乳枚举池条目（虚拟左右池，不修改 Hediff）。设计前提：泌乳逻辑仅在「胸部部位有乳房」时进行；无乳房则空列表。关 RJW 尺寸时每对固定容量 0.5、流体倍率 1。见 记忆库/design/泌乳前提、双池与PairIndex。</summary>
+            <summary>按单乳枚举池条目（虚拟左右池，不修改 Hediff）。设计前提：泌乳逻辑仅在「胸部部位有乳房」时进行；无乳房则空列表。关 RJW 尺寸时每对固定容量 0.5、流体倍率 1。见 记忆库/要点.md、记忆库/逻辑.md。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetMilkFlowMultiplierFromConditions(Verse.Pawn,Verse.BodyPartRecord)">
             <summary>规格：乳腺炎/堵塞等健康影响进水流速。返回 1f 减去乳房不适类 hediff 的惩罚（severity×0.5），最小 0.5。part 为 null 时按全身（任一乳腺炎即生效）；part 非空时仅当该部位的乳腺炎生效，对应「哪对乳房的哪一侧」。</summary>
@@ -1042,16 +1057,16 @@
             <summary>10.8-4：仅当成瘾处于戒断阶段时显示催乳素戒断心情。</summary>
         </member>
         <member name="T:MilkCum.Milk.World.PendingLactatingEntry">
-            <summary>吸收延迟待生效条目：到 endTick 时给 pawn 添加 Lactating 并执行 AddFromDrug(deltaSeverity)。见 Docs/泌乳系统逻辑图。</summary>
+            <summary>吸收延迟待生效条目：到 endTick 时给 pawn 添加 Lactating 并执行 AddFromDrug(deltaSeverity)。见 记忆库/逻辑.md。</summary>
         </member>
         <member name="F:MilkCum.Milk.World.PendingLactatingEntry.toleranceBefore">
             <summary>吃药前的耐受严重度 t_before，用于计算 Δs 与 E_tol。</summary>
         </member>
         <member name="T:MilkCum.Milk.World.WorldComponent_EqualMilkingAbsorptionDelay">
-            <summary>水池模型吸收延迟：吃药后延迟一段时间再挂 Lactating 并进水，延迟由代谢率决定。见 Docs/泌乳系统逻辑图。</summary>
+            <summary>水池模型吸收延迟：吃药后延迟一段时间再挂 Lactating 并进水，延迟由代谢率决定。见 记忆库/逻辑.md。</summary>
         </member>
         <member name="M:MilkCum.Milk.World.WorldComponent_EqualMilkingAbsorptionDelay.RemoveInvalidPendingEntries">
-            <summary>加载后移除 pawn 为 null 或已销毁的条目，避免跨存档/地图引用。见 Docs/泌乳系统逻辑图。</summary>
+            <summary>加载后移除 pawn 为 null 或已销毁的条目，避免跨存档/地图引用。见 记忆库/逻辑.md。</summary>
         </member>
         <member name="M:MilkCum.Milk.World.WorldComponent_EqualMilkingAbsorptionDelay.ApplyProlactinMoodEffects(Verse.Pawn,System.Single)">
             <summary>10.8-4：药物生效后的心情效果（愉悦记忆 + 大剂量兴奋 hediff），供延迟生效与无 World 立即生效共用。</summary>
@@ -1066,7 +1081,7 @@
             <summary>实例方法：该小人在本组件待生效队列中最早一批的剩余 tick。</summary>
         </member>
         <member name="M:MilkCum.Milk.World.WorldComponent_EqualMilkingAbsorptionDelay.GetMetabolicRate(Verse.Pawn)">
-            <summary>取 pawn 代谢率（原版 StatDef MetabolicRate，营养消耗倍率）。≤0、NaN、无 stat 时返回 1f。见 Docs/泌乳系统逻辑图。</summary>
+            <summary>取 pawn 代谢率（原版 StatDef MetabolicRate，营养消耗倍率）。≤0、NaN、无 stat 时返回 1f。见 记忆库/逻辑.md。</summary>
         </member>
         <member name="T:MilkCum.UI.PawnColumnWorker_MilkAllowDeflate">
             <summary>奶表格列：是否允许泄精（去做泄到桶/清洁/随地的 Job）。</summary>
@@ -1075,7 +1090,7 @@
             <summary>已从产奶表移除；保留类以免旧引用崩溃。自挤改在指定窗顶栏。</summary>
         </member>
         <member name="T:MilkCum.UI.PawnColumnWorker_MilkCanBeFed">
-            <summary>产奶表列：允许被自动喂食。仅婴儿/幼体显示；见 记忆库/design/角色权限-仅产奶表。</summary>
+            <summary>产奶表列：允许被自动喂食。仅婴儿/幼体显示。见 记忆库/要点.md。</summary>
         </member>
         <member name="T:MilkCum.UI.PawnColumnWorker_MilkEquivalentDose">
             <summary>殖民者列：当前等效剂量（只读，由 L 与公式推导）。</summary>
@@ -1099,7 +1114,7 @@
         <member name="T:MilkCum.UI.SettingsUi">
             <summary>
             设置窗共用绘制：图标主 Tab、芯片子导航、可搜索 Listing 行。风格对齐 RJW（搜索 + 一行一项 + Tooltip）。
-            见 记忆库/design/设置UI-RJW风格导航。
+            见 记忆库/要点.md。
             </summary>
         </member>
         <member name="M:MilkCum.UI.SettingsUi.DrawIconTabs(UnityEngine.Rect,System.Collections.Generic.IReadOnlyList{MilkCum.UI.SettingsTabSpec},System.Int32@)">
@@ -1122,7 +1137,7 @@
         <member name="T:MilkCum.UI.Widget_AdvancedSettings">
             <summary>
             选项页：对齐 RJW——双栏 Listing、整页滚动、搜索时单栏。
-            见 记忆库/design/设置UI-RJW风格导航。
+            见 记忆库/要点.md。
             </summary>
         </member>
         <member name="M:MilkCum.UI.Widget_AdvancedSettings.DrawDualColumnScroll(UnityEngine.Rect,UnityEngine.Vector2@,System.Single@,System.Boolean,System.Action{Verse.Listing_Standard})">
@@ -1157,7 +1172,7 @@
         </member>
         <member name="T:MilkCum.UI.Window_ProducerRestrictions">
             <summary>
-            指定：顶栏自己手/机；表 吸/手/机/吃。见 记忆库/design/角色权限-仅产奶表。
+            指定：顶栏自己手/机；表 吸/手/机/吃。见 记忆库/要点.md。
             </summary>
         </member>
         <member name="F:MilkCum.UI.Window_ProducerRestrictions.KindCheckedOnly">
@@ -1620,6 +1635,12 @@
         <member name="M:Cumpilation.Gathering.GatheringUtility.HandleFluidGatherer(Verse.Building,rjw.SexProps,System.Int32)">
             <summary>将流体均分到 N 个收集器（审查 1.7：旧公式 F/(N-1)+1 会复制流体）。</summary>
         </member>
+        <member name="M:Cumpilation.Gathering.GatheringUtility.TryGetFilthStep(rjw.SexFluidDef,System.Single@)">
+            <summary>没有收集 Def 的流体（粘液等）仍按精液的 25/10 漏到地上。filth 为空则返回 false。</summary>
+        </member>
+        <member name="M:Cumpilation.Gathering.GatheringUtility.TryGetItemStep(rjw.SexFluidDef,System.Single@,Verse.ThingDef@)">
+            <summary>能收成物品时返回每件所需流体。没有收集 Def 或物品 Def 时返回 false，调用方不要 MakeThing。</summary>
+        </member>
         <member name="M:Cumpilation.Gathering.GatheringUtility.GetNearbyFilth(Verse.Thing,System.Boolean,System.Int32)">
             <summary>
             Returns a list of all Filths that are within a given range, and within the same room of this Comps parent.
@@ -1787,7 +1808,7 @@
             <summary>上次判定时是否为永久泌乳，用于从非永久变为永久时 SetDirty 刷新阶段名。</summary>
         </member>
         <member name="P:HediffComp_EqualMilkingLactating.RemainingDays">
-            <summary>剩余天数（游戏日）。动力学 dL/dt = -(a+k×L)，精确解 T = (1/k)×ln(1 + k×L/a)；a=1/(B_T×E)。k→0 或 a≤0 时退化为 L/D(L)。</summary>
+            <summary>剩余天数（游戏日）。dL/dt = -(a+k×L)，a=1/(B_T×E)；炎症开启时 a 再加 η·I，与 GetDailyLactationDecay 同一条 D。精确解 T = (1/k)×ln(1 + k×L/a)。</summary>
         </member>
         <member name="P:HediffComp_EqualMilkingLactating.CurrentLactationAmount">
             <summary>当前泌乳量 L（规格：基础值 = 总容量，归一化 1）。</summary>
@@ -1803,7 +1824,7 @@
         </member>
         <member name="M:HediffComp_EqualMilkingLactating.UpdateInflammation(System.Single,System.Single,System.Int32)">
             <summary>四层模型：炎症 I 离散更新。dI/dt = α·P²·FullGate + β·Injury + γ·BadHygiene − ρ·I；Δt 单位：小时。
-            FullGate：仅当连续满池（≥95%）达到 LongFullTicksThreshold（与 MTB/满池信同一阈值，约 1 游戏日）后，满池压力项才计入；挤奶使满度跌破阈值会清零计时。见 记忆库/docs/泌乳系统逻辑图 12.8。</summary>
+            FullGate：仅当连续满池（≥95%）达到 LongFullTicksThreshold（与 MTB/满池信同一阈值，约 1 游戏日）后，满池压力项才计入；挤奶使满度跌破阈值会清零计时。见 记忆库/逻辑.md 12.8。</summary>
         </member>
         <member name="M:HediffComp_EqualMilkingLactating.TryTriggerMastitisFromInflammation">
             <summary>四层模型：若 I>I_crit 且允许乳腺炎，则挂 EM_Mastitis（与现有 MTB 判定并存）。启用质量时有效 I_crit 随 MilkQuality 提高。</summary>

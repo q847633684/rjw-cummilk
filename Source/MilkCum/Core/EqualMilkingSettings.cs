@@ -49,7 +49,9 @@ internal class EqualMilkingSettings : ModSettings
 	public static bool rjwLustFromNursingEnabled = true;
 	public static bool rjwSexNeedLactatingBonusEnabled = true;
 	public static bool rjwSexSatisfactionAfterNursingEnabled = true;
-	public static float rjwLactationFertilityFactor = 0.85f; // 泌乳期怀孕概率乘数 (0~1)
+	public static float rjwLactationFertilityFactor = 0.85f; // 简单/牧场：泌乳期怀孕概率乘数 (0~1)
+	/// <summary>原版 Lactating 阶段的 fertilityFactor。写实预设用它，RJW 在原版怀孕开启时读生育属性。</summary>
+	public const float VanillaLactationFertilityFactor = 0.05f;
 	public static bool rjwLactatingInSexDescriptionEnabled = true;
 	/// <summary>3.2：性行为后为泌乳参与者增加少量池进水（ΔL），可选。慎用：会抬 L。</summary>
 	public static bool rjwSexAddsLactationBoost = false;
@@ -366,6 +368,7 @@ internal class EqualMilkingSettings : ModSettings
 		Scribe_Collections.Look(ref productsToTags, "EM.ProductsToTags", LookMode.Value, LookMode.Deep);
 		genes ??= new List<Gene_MilkTypeData>();
 		namesToProducts ??= new Dictionary<string, RaceMilkType>();
+		productsToTags ??= new Dictionary<string, MilkTag>();
 		raceCanAlwaysLactate ??= new List<string>();
 		raceCannotLactate ??= new List<string>();
 		// 数据惰性补齐；Widget 仅在 DoWindowContents 创建，避免与设置窗双路径重复
@@ -387,6 +390,8 @@ internal class EqualMilkingSettings : ModSettings
 		animalBreastfeed ??= new AnimalBreastfeed();
 		mechanoidBreastfeed ??= new MechanoidBreastfeed();
 		genes ??= new List<Gene_MilkTypeData>();
+		namesToProducts ??= new Dictionary<string, RaceMilkType>();
+		productsToTags ??= new Dictionary<string, MilkTag>();
 	}
 
 	public void DoWindowContents(Rect inRect)
@@ -585,15 +590,8 @@ internal class EqualMilkingSettings : ModSettings
 		// Recipe products from human milk (e.g. vanilla Milk) can show producer
 		ThingDef vanillaMilk = DefDatabase<ThingDef>.GetNamedSilentFail("Milk");
 		if (vanillaMilk != null)
-		{
 			AddOrSetShowProducerComp(vanillaMilk);
-			if (!productsToTags.ContainsKey("Milk"))
-				productsToTags.Add("Milk", new MilkTag("Milk", true, false));
-		}
-		// 7.10: rjw-genes cum milk etc. — ensure breast-sourced cum gets producer so allowedConsumers apply
-		ThingDef cumDef = DefDatabase<ThingDef>.GetNamedSilentFail("Cumpilation_Cum");
-		if (cumDef != null && !productsToTags.ContainsKey("Cumpilation_Cum"))
-			productsToTags.Add("Cumpilation_Cum", new MilkTag("Cumpilation_Cum", true, false));
+		EnsureDefaultPawnTags();
 		foreach (Pawn pawn in PawnsFinder.AllMaps)
 		{
 			pawn.LactatingHediffWithComps()?.SetDirty();
@@ -668,9 +666,37 @@ internal class EqualMilkingSettings : ModSettings
 		defaultFlowMultiplierForHumanlike = def.defaultFlowMultiplierForHumanlike;
 	}
 
+	/// <summary>写实预设（标准、硬核也会把预设记成写实）：泌乳生育走原版 5%。简单和牧场用滑块。</summary>
+	internal static bool LactationFertilityUsesVanillaFactor =>
+		selectedPlaystylePreset == PlaystylePreset.Realistic;
+
+	internal static float LactationStageFertilityFactor =>
+		LactationFertilityUsesVanillaFactor ? VanillaLactationFertilityFactor : 1f;
+
+	/// <summary>玩法预设共用的风险默认。难度预设会在此之后再覆盖。</summary>
+	static void ResetPlaystyleRiskDefaults()
+	{
+		allowMastitis = true;
+		mastitisBaseMtbDays = 1.5f;
+		overFullnessRiskMultiplier = 1.5f;
+		hygieneRiskMultiplier = 1f;
+		inflammationCrit = 1f;
+	}
+
+	/// <summary>挤奶/吸奶产出倍率。层数 = ceil(Lactating 严重度)，至少 1。默认 1.25 的一层就是 1.25 倍，不改灌池速度。</summary>
+	internal static float GetLactatingStackYieldMultiplier(Pawn pawn)
+	{
+		float per = Mathf.Max(0f, lactatingEfficiencyMultiplierPerStack);
+		if (per <= 0f) return 0f;
+		float severity = pawn?.LactatingHediff()?.Severity ?? 1f;
+		int stacks = Mathf.Clamp(Mathf.Max(1, Mathf.CeilToInt(severity - 0.0001f)), 1, 20);
+		return Mathf.Pow(per, stacks);
+	}
+
 	/// <summary>推荐预设：简单——双池 + 产主 + 膨胀/收集主干；四层外围与 Oscillation/细心情关闭。</summary>
 	public static void ApplyPresetSimple()
 	{
+		ResetPlaystyleRiskDefaults();
 		SetFourLayerEnabled(false);
 		enableToleranceDynamic = false;
 		rjwSexBoostLetdown = false;
@@ -691,6 +717,7 @@ internal class EqualMilkingSettings : ModSettings
 	/// <summary>推荐预设：写实——一键打开四层模型（压力/喷乳反射/炎症/激素饱和/组织适应/奶质量/耐受动态）；卫星 Oscillation 仍关。</summary>
 	public static void ApplyPresetRealistic()
 	{
+		ResetPlaystyleRiskDefaults();
 		SetFourLayerEnabled(true);
 		enableToleranceDynamic = true;
 		rjwSexBoostLetdown = true;
@@ -710,6 +737,7 @@ internal class EqualMilkingSettings : ModSettings
 	/// <summary>推荐预设：牧场/工业——四层关闭；优先高满度挤奶、动物乳腺炎开；性爱→R 关；管道向玩法不强制开 Oscillation。</summary>
 	public static void ApplyPresetRanch()
 	{
+		ResetPlaystyleRiskDefaults();
 		SetFourLayerEnabled(false);
 		enableToleranceDynamic = false;
 		rjwSexBoostLetdown = false;
@@ -791,9 +819,32 @@ internal class EqualMilkingSettings : ModSettings
 	{
 		return IsMilkable(pawn.def.defName);
 	}
+	/// <summary>这些产物默认在名字上标产主。已有存档里玩家关掉的标记不会被改回来。</summary>
+	internal static bool DefaultTagPawn(string defName)
+	{
+		return defName == "Milk"
+			|| defName == "Cumpilation_Cum"
+			|| defName == "EM_HumanMilk"
+			|| defName == "EM_HumanMilkYogurt"
+			|| defName == "EM_HumanMilkCheese"
+			|| defName == "EM_HumanMilkMash";
+	}
+
+	private static void EnsureDefaultPawnTags()
+	{
+		productsToTags ??= new Dictionary<string, MilkTag>();
+		foreach (string defName in new[] { "Milk", "Cumpilation_Cum", "EM_HumanMilk", "EM_HumanMilkYogurt", "EM_HumanMilkCheese", "EM_HumanMilkMash" })
+		{
+			if (DefDatabase<ThingDef>.GetNamedSilentFail(defName) == null) continue;
+			if (!productsToTags.ContainsKey(defName))
+				productsToTags.Add(defName, new MilkTag(defName, true, false));
+		}
+	}
+
 	internal static bool HasPawnTag(Thing thing)
 	{
 		if (thing == null) { return false; }
+		if (productsToTags == null) return false;
 		if (productsToTags.ContainsKey(thing.def.defName))
 		{
 			MilkTag tag = productsToTags[thing.def.defName];
@@ -807,6 +858,7 @@ internal class EqualMilkingSettings : ModSettings
 	internal static bool HasRaceTag(Thing thing)
 	{
 		if (thing == null) { return false; }
+		if (productsToTags == null) return false;
 		if (productsToTags.ContainsKey(thing.def.defName))
 		{
 			MilkTag tag = productsToTags[thing.def.defName];

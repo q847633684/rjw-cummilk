@@ -7,7 +7,7 @@ namespace MilkCum.UI;
 [StaticConstructorOnStartup]
 public class PawnColumnWorker_Lactating : PawnColumnWorker_Icon
 {
-    private static readonly Texture2D icon = ContentFinder<Texture2D>.Get("ui/icons/lifestage/young", true);
+    private static readonly Texture2D icon = ContentFinder<Texture2D>.Get("UI/Icons/LifeStage/Young", false);
     protected override Texture2D GetIconFor(Pawn pawn)
     {
         if (!pawn.IsLactating()) { return null; }
@@ -22,7 +22,8 @@ public class PawnColumnWorker_Lactating : PawnColumnWorker_Icon
     }
     protected override string GetIconTip(Pawn pawn)
     {
-        Hediff lactating = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating);
+        Hediff lactating = pawn.health?.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Lactating);
+        if (lactating == null) return null;
         if (lactating.Severity < 1) { return Lang.Lactating + "\n" + "ConfigurableSeverity".Translate().Replace("{0}", lactating.Severity.ToString("F2")); }
         if (lactating.Severity >= 1) { return Lang.Lactating + "(" + Lang.Permanent + ")" + " x" + lactating.Severity.ToString("F0"); }
         return null;

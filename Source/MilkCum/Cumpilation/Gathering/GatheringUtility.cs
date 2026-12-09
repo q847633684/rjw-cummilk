@@ -152,6 +152,31 @@ namespace Cumpilation.Gathering
             return defs.FirstOrFallback(fgDef => fgDef.fluidDef == def);
         }
 
+        /// <summary>没有收集 Def 的流体（粘液等）仍按精液的 25/10 漏到地上。filth 为空则返回 false。</summary>
+        public static bool TryGetFilthStep(SexFluidDef fluid, out float fluidPerFilth)
+        {
+            fluidPerFilth = 0f;
+            if (fluid?.filth == null) return false;
+            FluidGatheringDef gathering = LookupFluidGatheringDef(fluid);
+            if (gathering != null && gathering.fluidRequiredForOneUnit > 0f && gathering.filthNecessaryForOneUnit > 0f)
+                fluidPerFilth = gathering.fluidRequiredForOneUnit / gathering.filthNecessaryForOneUnit;
+            else
+                fluidPerFilth = 2.5f;
+            return fluidPerFilth > 0f;
+        }
+
+        /// <summary>能收成物品时返回每件所需流体。没有收集 Def 或物品 Def 时返回 false，调用方不要 MakeThing。</summary>
+        public static bool TryGetItemStep(SexFluidDef fluid, out float fluidPerItem, out ThingDef item)
+        {
+            fluidPerItem = 0f;
+            item = null;
+            FluidGatheringDef gathering = LookupFluidGatheringDef(fluid);
+            if (gathering?.thingDef == null || gathering.fluidRequiredForOneUnit <= 0f) return false;
+            fluidPerItem = gathering.fluidRequiredForOneUnit;
+            item = gathering.thingDef;
+            return true;
+        }
+
 
         public static FluidGatheringDef LookupGatheringDef(ThingDef filth)
         {

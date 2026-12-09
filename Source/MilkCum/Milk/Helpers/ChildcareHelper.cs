@@ -6,6 +6,7 @@ using RimWorld;
 using UnityEngine;
 using RimWorld.Planet;
 using MilkCum.Core;
+using MilkCum.Milk.Comps;
 using static RimWorld.ChildcareUtility;
 
 namespace MilkCum.Milk.Helpers;
@@ -35,20 +36,25 @@ public static class ChildcareHelper
     }
     public static bool SuckleFromLactatingPawn(Pawn baby, Pawn feeder, int delta = 1)
     {
-        HediffComp_Chargeable hediffComp_Chargeable = feeder.LactatingHediff().TryGetComp<HediffComp_Chargeable>();
+        Hediff lactating = feeder?.LactatingHediff();
+        HediffComp_Chargeable hediffComp_Chargeable = lactating?.TryGetComp<HediffComp_Chargeable>();
+        CompEquallyMilkable milkable = feeder?.CompEquallyMilkable();
+        ThingDef milkDef = feeder?.MilkDef();
+        if (hediffComp_Chargeable == null || milkable == null || milkDef?.ingestible == null) return false;
         if (!baby.TryGetFoodOrEnergyNeed(out float wanted, out float maxLevel)) { return false; }
         float effectiveTime = EqualMilkingSettings.breastfeedTime / EqualMilkingSettings.GetRaceDrugDeltaSMultiplier(feeder);
         float capMult = Mathf.Clamp(1f + EqualMilkingSettings.breastfeedCapacityFactor * (feeder.MilkAmount() - 1f), 0.5f, 2f);
         effectiveTime *= capMult;
+        if (effectiveTime <= 0f) return false;
         float toConsumeInTicks = Mathf.Min(maxLevel * ((float)delta) / effectiveTime);
-        if (feeder.MilkDef().ingestible.CachedNutrition <= 0)
+        if (milkDef.ingestible.CachedNutrition <= 0)
         {
             float nonNutritionConsumed = hediffComp_Chargeable.GreedyConsume(toConsumeInTicks);
             // 进度按池单位：累计 breastfedAmount，× MilkAmount ≥ 1 时记一次完整哺乳
-            feeder.CompEquallyMilkable().breastfedAmount += nonNutritionConsumed / Mathf.Max(1f, feeder.MilkAmount());
+            milkable.breastfedAmount += nonNutritionConsumed / Mathf.Max(1f, feeder.MilkAmount());
             return nonNutritionConsumed != wanted
                 && Mathf.Approximately(nonNutritionConsumed, toConsumeInTicks)
-                && !Mathf.Approximately(feeder.CompEquallyMilkable().breastfedAmount * feeder.MilkAmount(), 1f);
+                && !Mathf.Approximately(milkable.breastfedAmount * feeder.MilkAmount(), 1f);
         }
         float toConsume = Mathf.Min(toConsumeInTicks, wanted);
         float consumed = baby.TryConsumeBreastMilk(hediffComp_Chargeable, toConsume);
@@ -62,7 +68,7 @@ public static class ChildcareHelper
         // consumed 为营养；折回池单位后按 MilkAmount 归一，使「约 1 池单位」触发完整哺乳记忆（与旧 1:1 进度一致）
         float nutriPer = MilkNutrition.PerPoolUnit(feeder);
         float poolDrained = nutriPer > 1E-6f ? consumed / nutriPer : consumed;
-        feeder.CompEquallyMilkable().breastfedAmount += poolDrained / Mathf.Max(1f, feeder.MilkAmount());
+        milkable.breastfedAmount += poolDrained / Mathf.Max(1f, feeder.MilkAmount());
         return consumed != wanted && Mathf.Approximately(consumed, toConsume);
     }
     internal static Toil Breastfeed(Pawn pawn, Pawn baby, Action readyForNextToil)

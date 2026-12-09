@@ -689,8 +689,9 @@ public class CompEquallyMilkable : CompMilkable
         Building_Milking milkingSpot = (doer.jobs?.curDriver as JobDriver_EquallyMilk)?.MilkBuilding;
         if (milkingSpot != null)
             yieldFactor += milkingSpot.YieldOffset();
-        // AnimalGatherYield 为数量倍率（原版 1.5+），非成功概率；effectiveYield = drained × yieldFactor，上限 drained。
+        // AnimalGatherYield 仍封顶在扣掉的池量。产出倍率按 Lactating 层数叠在这之上，可以多于 1 池 1 件。
         float effectiveYield = Mathf.Min(drained, drained * Mathf.Max(0f, yieldFactor));
+        effectiveYield *= EqualMilkingSettings.GetLactatingStackYieldMultiplier(pawn);
         int num = GenMath.RoundRandom(effectiveYield);
         if (num <= 0 && parent.Map != null && effectiveYield < drained)
         {

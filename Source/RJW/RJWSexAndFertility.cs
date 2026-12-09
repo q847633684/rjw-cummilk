@@ -99,6 +99,8 @@ public static class PawnCapacityWorker_Fertility_Lactating_Patch
         Pawn pawn = diffSet?.pawn;
         if (pawn == null || __result <= 0f) return;
         if (!pawn.IsInLactatingState()) return;
+        // 写实：阶段 fertilityFactor 已是 0.05，生育属性会带上它。这里再乘会变成约 4%。
+        if (EqualMilkingSettings.LactationFertilityUsesVanillaFactor) return;
         float factor = Mathf.Clamp01(EqualMilkingSettings.rjwLactationFertilityFactor);
         __result *= factor;
     }

@@ -41,12 +41,12 @@ namespace Cumpilation.Leaking
         private void SpawnFilth(SexFluidDef fluid)
         {
             amountDeflated += CumflationUtility.FluidAmountRequiredToCumflatePawn(pawn, fluid) * 0.01f * Settings.LeakMult;
-            FluidGatheringDef fgDef = GatheringUtility.LookupFluidGatheringDef(fluid);
-            while (amountDeflated >= fgDef.fluidRequiredForOneUnit / fgDef.filthNecessaryForOneUnit)
+            if (fluid?.filth == null || !GatheringUtility.TryGetFilthStep(fluid, out float fluidPerFilth)) return;
+            while (amountDeflated >= fluidPerFilth)
             {
                 FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, fluid.filth);
                 FilthProducerRegistry.Record(pawn.Map, pawn.Position, fluid.filth, pawn);
-                amountDeflated -= fgDef.fluidRequiredForOneUnit / fgDef.filthNecessaryForOneUnit;
+                amountDeflated -= fluidPerFilth;
             }
         }
 

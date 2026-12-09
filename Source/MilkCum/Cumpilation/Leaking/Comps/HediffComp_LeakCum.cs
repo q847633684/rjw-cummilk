@@ -59,12 +59,12 @@ namespace Cumpilation.Leaking
 				fluid = DefOfs.Cum;
 			}
 			amountLeaked += CumflationUtility.FluidAmountRequiredToCumflatePawn(parent.pawn, fluid) * 0.005f * Props.leakMult * Settings.LeakMult;
-			FluidGatheringDef fgDef = GatheringUtility.LookupFluidGatheringDef(fluid);
-			while (amountLeaked >= fgDef.fluidRequiredForOneUnit / fgDef.filthNecessaryForOneUnit)
+			if (!GatheringUtility.TryGetFilthStep(fluid, out float fluidPerFilth)) return;
+			while (amountLeaked >= fluidPerFilth)
 			{
 				FilthMaker.TryMakeFilth(parent.pawn.PositionHeld, parent.pawn.MapHeld, fluid.filth);
 				FilthProducerRegistry.Record(parent.pawn.MapHeld, parent.pawn.PositionHeld, fluid.filth, parent.pawn);
-				amountLeaked -= fgDef.fluidRequiredForOneUnit / fgDef.filthNecessaryForOneUnit;
+				amountLeaked -= fluidPerFilth;
 			}
 		}
 	}

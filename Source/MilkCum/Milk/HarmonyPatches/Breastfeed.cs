@@ -332,7 +332,8 @@ public static class HediffComp_Chargeable_Patch
                 drained = Mathf.Min(poolWanted, __instance.Charge);
                 lactating.SetMilkFullness(Mathf.Max(0f, __instance.Charge - drained));
             }
-            __result = nonFood ? drained : drained * nutriPerPool;
+            float yielded = nonFood ? drained : drained * nutriPerPool;
+            __result = yielded * EqualMilkingSettings.GetLactatingStackYieldMultiplier(__instance.Pawn);
             return false;
         }
         return true;

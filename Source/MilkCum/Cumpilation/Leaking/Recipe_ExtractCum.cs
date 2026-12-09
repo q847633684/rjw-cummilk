@@ -52,9 +52,11 @@ namespace Cumpilation.Leaking
         private void SpawnCum(Pawn pawn, Pawn billDoer, SexFluidDef fluid, float severity)
         {
             float fluidAmount = CumflationUtility.FluidAmountRequiredToCumflatePawn(pawn, fluid) * severity * Settings.DeflateMult;
-            FluidGatheringDef fgDef = GatheringUtility.LookupFluidGatheringDef(fluid);
-            Thing thing = ThingMaker.MakeThing(fgDef.thingDef);
-            thing.stackCount = (int)(fluidAmount / fgDef.fluidRequiredForOneUnit);
+            if (!GatheringUtility.TryGetItemStep(fluid, out float fluidPerItem, out ThingDef itemDef)) return;
+            int count = (int)(fluidAmount / fluidPerItem);
+            if (count <= 0) return;
+            Thing thing = ThingMaker.MakeThing(itemDef);
+            thing.stackCount = count;
             GenPlace.TryPlaceThing(thing, billDoer.PositionHeld, billDoer.MapHeld, ThingPlaceMode.Near);
         }
     }

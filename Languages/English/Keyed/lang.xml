@@ -129,7 +129,7 @@
     <EM.RjwSexSatisfactionAfterNursing>Sex after nursing gives extra satisfaction</EM.RjwSexSatisfactionAfterNursing>
     <EM.RjwSexSatisfactionAfterNursingDesc>Sex shortly after nursing gives additional Need_Sex.</EM.RjwSexSatisfactionAfterNursingDesc>
     <EM.RjwLactationFertility>Lactation fertility: {0}</EM.RjwLactationFertility>
-    <EM.RjwLactationFertilityDesc>Pregnancy chance multiplier when mother is lactating (0-1).</EM.RjwLactationFertilityDesc>
+    <EM.RjwLactationFertilityDesc>Simple and Ranch: RJW fertility is multiplied by this while lactating (0-1), default 85%. Realistic, Standard, and Hardcore use the vanilla lactation factor of 5% instead, and this slider does nothing.</EM.RjwLactationFertilityDesc>
     <EM.RjwLactatingInSexDesc>Show lactating in sex interactions</EM.RjwLactatingInSexDesc>
     <EM.RjwLactatingInSexDescDesc>Lactating pawns may get different RJW sex descriptions.</EM.RjwLactatingInSexDescDesc>
     <EM.RjwSexAddsLactationBoost>Sex adds lactation pool boost</EM.RjwSexAddsLactationBoost>

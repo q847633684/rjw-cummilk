@@ -93,7 +93,8 @@ namespace Cumpilation.Cumflation
                 return positionCandidate;
             }
             // Quick Check whether the cell is in the room, not to spawn through walls etc. 
-            if (pawn.GetRoom().ContainsCell(positionCandidate))
+            Room room = pawn.GetRoom();
+            if (room == null || room.ContainsCell(positionCandidate))
                 return positionCandidate;
             else 
                 return GetRandomNearbyPosition(maxDistance, retries-1);

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Verse;
 using UnityEngine;
+using MilkCum.Core;
 using MilkCum.Milk.Helpers;
 using MilkCum.Milk.Data;
 using static MilkCum.Milk.Helpers.Constants;
@@ -43,13 +44,11 @@ public class Widget_MilkTagsTable
 			.ToList();
 		foreach (MilkTag tag in tags)
 		{
-			if (!productsToTags.ContainsKey(tag.defName))
-				productsToTags.Add(tag.defName, tag);
+			if (productsToTags.ContainsKey(tag.defName)) continue;
+			if (EqualMilkingSettings.DefaultTagPawn(tag.defName))
+				tag.TagPawn = true;
+			productsToTags.Add(tag.defName, tag);
 		}
-		HashSet<string> removedTags = new(productsToTags.Keys);
-		removedTags.ExceptWith(tags.Select(tag => tag.defName));
-		foreach (string key in removedTags)
-			productsToTags.Remove(key);
 
 		Text.Font = GameFont.Tiny;
 		Widgets.Label(new Rect(inRect.x, inRect.y, (ColIcon + ColName) * UNIT_SIZE, UNIT_SIZE), Lang.Item);

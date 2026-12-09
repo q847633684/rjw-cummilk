@@ -397,6 +397,7 @@ public class Widget_AdvancedSettings
 		SettingsUi.Checkbox(list, filter, "EM.RjwSexSatisfactionAfterNursing", ref EqualMilkingSettings.rjwSexSatisfactionAfterNursingEnabled, "EM.RjwSexSatisfactionAfterNursingDesc");
 		float fert = EqualMilkingSettings.rjwLactationFertilityFactor;
 		SettingsUi.Slider(list, filter, "EM.RjwLactationFertility", ref fert, new FloatRange(0f, 1f), 0.05f,
+			tipKey: "EM.RjwLactationFertilityDesc",
 			labelFmt: v => "EM.RjwLactationFertility".Translate(v.ToStringPercent()));
 		EqualMilkingSettings.rjwLactationFertilityFactor = fert;
 		SettingsUi.Checkbox(list, filter, "EM.RjwLactatingInSexDesc", ref EqualMilkingSettings.rjwLactatingInSexDescriptionEnabled, "EM.RjwLactatingInSexDescDesc");

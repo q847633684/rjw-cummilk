@@ -30,16 +30,11 @@ public class CompShowProducer : ThingComp
     public override string TransformLabel(string label)
     {
         label = base.TransformLabel(label);
+        // 标签只决定要不要写进名字。关掉标签不能清掉产主，否则吃制品限制会在刷新标签时丢进存档。
         if (producerKind != null && EqualMilkingSettings.HasRaceTag(this.parent))
-        {
             label = Lang.Join(producerKind.race.label, label);
-        }
-        else { this.producerKind = null; }
         if (producer != null && EqualMilkingSettings.HasPawnTag(this.parent))
-        {
             label = "SomeonesRoom".Translate().Replace("{PAWN_labelShort}", producer.LabelShort).Replace("{1}", label);
-        }
-        else { this.producer = null; }
         if (milkQuality >= 0f && EqualMilkingSettings.enableMilkQuality)
         {
             if (milkQuality >= 0.85f)

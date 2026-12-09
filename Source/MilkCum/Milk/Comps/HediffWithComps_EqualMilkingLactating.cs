@@ -77,10 +77,9 @@ public class HediffWithComps_EqualMilkingLactating : HediffWithComps
     }
     public void OnGathered(float fullness)
     {
-        if (this.Severity < 1f && this.Severity + fullness >= 1f)
-            this.Severity = 1f;
-        else
-            this.Severity += fullness;
+        // 吸奶扣掉的池量不是严重度。未满 1 时最多推到 1，已经 ≥1 不再累加。
+        if (this.Severity < 1f)
+            this.Severity = Mathf.Min(1f, this.Severity + Mathf.Max(0f, fullness));
         LactatingComp?.AddMilkingLStimulus();
     }
     /// <summary>挤奶/吸奶后按被扣量的池侧添加喷乳反射刺激（仅被操作的该侧 R 升高）。</summary>
@@ -116,6 +115,7 @@ public class HediffWithComps_EqualMilkingLactating : HediffWithComps
         else { stage.label = ""; }
         // 额外饥饿/能量改为由 ExtraNutritionPerDay/GetFlowPerDay 与 Need_Food/Need 补丁 1:1 施加，此处不再用 offset 增加饥饿
         stage.hungerRateFactorOffset = 0f;
+        stage.fertilityFactor = EqualMilkingSettings.LactationStageFertilityFactor;
         if (stage.capMods != null) stage.capMods.Clear();
     }
     private int GetStageIndex(float severity, bool isFull)
@@ -140,7 +140,10 @@ public class HediffWithComps_EqualMilkingLactating : HediffWithComps
             var comp = pawn.CompEquallyMilkable();
             int raw = GetStageIndex(this.Severity, (comp?.Fullness ?? 0f) >= Mathf.Max(0.01f, comp?.maxFullness ?? 1f));
             int idx = Mathf.Clamp(raw, 0, hediffStages.Length - 1);
-            return hediffStages[idx];
+            HediffStage stage = hediffStages[idx];
+            if (stage != null)
+                stage.fertilityFactor = EqualMilkingSettings.LactationStageFertilityFactor;
+            return stage;
         }
         catch
         {
@@ -177,7 +180,7 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     public CompEquallyMilkable CompEquallyMilkable => this.Pawn.CompEquallyMilkable();
     public HediffWithComps_EqualMilkingLactating Parent => this.parent as HediffWithComps_EqualMilkingLactating;
 
-    /// <summary>剩余天数（游戏日）。动力学 dL/dt = -(a+k×L)，精确解 T = (1/k)×ln(1 + k×L/a)；a=1/(B_T×E)。k→0 或 a≤0 时退化为 L/D(L)。</summary>
+    /// <summary>剩余天数（游戏日）。dL/dt = -(a+k×L)，a=1/(B_T×E)；炎症开启时 a 再加 η·I，与 GetDailyLactationDecay 同一条 D。精确解 T = (1/k)×ln(1 + k×L/a)。</summary>
     public float RemainingDays
     {
         get
@@ -188,13 +191,12 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             if (eff <= 0f) return 0f;
             float bT = EqualMilkingSettings.GetEffectiveBaseValueTForDecay();
             float a = 1f / (bT * eff);
+            if (EqualMilkingSettings.enableInflammationModel)
+                a += EqualMilkingSettings.lactationDecayInflammationEta * Mathf.Max(0f, currentInflammation);
             float k = PoolModelConstants.NegativeFeedbackK;
             if (a <= 0f) return 0f;
             if (k <= 0f)
-            {
-                float D = a;
-                return D <= 0f ? 0f : L / D;
-            }
+                return L / a;
             float arg = 1f + k * L / a;
             if (arg <= 1f) return 0f;
             return (1f / k) * Mathf.Log(arg);

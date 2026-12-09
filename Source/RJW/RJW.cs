@@ -86,7 +86,7 @@ public static class CompAssignableToPawn_Box_Patch
         if (!breasts.EnumerableNullOrEmpty())
         {
             // Multiplier
-            float multiplier = breasts.Select(b => b.GetPartComp().FluidMultiplier).Sum();
+            float multiplier = breasts.Sum(b => b?.GetPartComp()?.FluidMultiplier ?? 0f);
             if (multiplier == 0)
             {
                 Alert_FluidMultiplier.Culprits.Add(pawn);
@@ -118,8 +118,13 @@ public static class CompAssignableToPawn_Box_Patch
         return true;
     }
 
-    static IEnumerable<ISexPartHediff> BreastsOf(Pawn pawn) =>
-        pawn.GetLewdParts().Breasts.Select(b => b.SexPart);
+    static IEnumerable<ISexPartHediff> BreastsOf(Pawn pawn)
+    {
+        var breasts = pawn?.GetLewdParts()?.Breasts;
+        if (breasts == null) yield break;
+        foreach (var breast in breasts)
+            if (breast?.SexPart != null) yield return breast.SexPart;
+    }
 }
 [HarmonyPatch(typeof(Hediff_BasePregnancy))]
 public static class Hediff_BasePregnancy_Patch
