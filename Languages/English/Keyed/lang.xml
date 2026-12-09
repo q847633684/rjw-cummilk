@@ -51,9 +51,6 @@
     <EM.SubTab.BreastPool>Breast &amp; pool</EM.SubTab.BreastPool>
     <EM.BreastfeedOverviewDesc>Three layers: (1) this page — race feed targets; (2) Milk table — Can be fed; (3) Specify — self hand/machine and others suckle / hand / machine / eat. Industrial milking uses hand/machine lists; suckling uses suckle list.</EM.BreastfeedOverviewDesc>
     <EM.LactationExtraNutritionFactor>Lactation extra hunger: {0} (0=off, 150=1:1, 300=double)</EM.LactationExtraNutritionFactor>
-    <EM.BreastfeedCapacityFactor>Breastfeed capacity factor</EM.BreastfeedCapacityFactor>
-    <EM.MilkingWorkTotalBase>Milking work total base</EM.MilkingWorkTotalBase>
-    <EM.MilkingCapacityFactor>Milking capacity factor</EM.MilkingCapacityFactor>
     <EM.LactatingGain>Lactating gain (Consciousness / Manipulation / Moving)</EM.LactatingGain>
     <EM.LactatingGainDesc>When enabled, drug-induced lactation gives a small bonus. Percentage sets strength (0-20%).</EM.LactatingGainDesc>
     <EM.LactatingGainPercent>Gain offset: {0}</EM.LactatingGainPercent>

@@ -51,9 +51,6 @@
     <EM.SubTab.BreastPool>乳房与池</EM.SubTab.BreastPool>
     <EM.BreastfeedOverviewDesc>三层：①本页按种族开「谁可喂谁」；②产奶表「被喂食」管婴儿侧；③产奶表「指定」管自己手/机挤与他人吸/手/机/吃制品。工业挤奶看手/机名单，吸奶看吸奶名单。</EM.BreastfeedOverviewDesc>
     <EM.LactationExtraNutritionFactor>泌乳额外饥饿：{0}（0=关闭，150=1:1，300=双倍）</EM.LactationExtraNutritionFactor>
-    <EM.BreastfeedCapacityFactor>吸奶容量系数</EM.BreastfeedCapacityFactor>
-    <EM.MilkingWorkTotalBase>挤奶工作量基准</EM.MilkingWorkTotalBase>
-    <EM.MilkingCapacityFactor>挤奶容量系数</EM.MilkingCapacityFactor>
     <EM.LactatingGain>泌乳期增益（意识/操纵/移动）</EM.LactatingGain>
     <EM.LactatingGainDesc>开启后药物引起的泌乳期给予意识/操纵/移动加成，下方百分比控制强度（0%～20%）。</EM.LactatingGainDesc>
     <EM.LactatingGainPercent>增益偏移：{0}</EM.LactatingGainPercent>
