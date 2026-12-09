@@ -77,8 +77,10 @@
     <EM.RestrictSelfMachineTip>Allow self-milking at a milking bench. With hand also on: only use a bench within ~28 cells, else hand. Machine-only: any reachable bench on the map.</EM.RestrictSelfMachineTip>
     <EM.RestrictUnifiedHintShort>Suckle / hand / machine / eat (eat empty=self only). Hover for details.</EM.RestrictUnifiedHintShort>
     <EM.RestrictUnifiedHintCumShort>Who may eat cum products (empty=self only). Hover for details.</EM.RestrictUnifiedHintCumShort>
+    <EM.RestrictUnifiedHintBothShort>Milk columns + who may eat milk/cum products (empty=self only). Hover for details.</EM.RestrictUnifiedHintBothShort>
     <EM.RestrictUnifiedHint>Columns: suckle (mouth), hand milk, machine milk, eat products. Eat defaults unchecked (empty = self only); milk and cum share that list. Self hand/machine are the two checks above the table.</EM.RestrictUnifiedHint>
     <EM.RestrictUnifiedHintCum>Cum products: who may eat them. Default unchecked = self only. Same list field as milk products.</EM.RestrictUnifiedHintCum>
+    <EM.RestrictUnifiedHintBoth>Has breasts and orgasm-fluid genitals: milk columns plus one shared eat list for milk and cum products. Empty = self only.</EM.RestrictUnifiedHintBoth>
     <EM.RestrictColRelation>Relation</EM.RestrictColRelation>
     <EM.RestrictColRelationTip>Kinship to this producer. Children/spouse are pre-checked on suckle the first time (not hand/machine/eat).</EM.RestrictColRelationTip>
     <EM.RestrictRelNone>None</EM.RestrictRelNone>
@@ -89,6 +91,8 @@
     <EM.RestrictColMachineTip>Who may milk at a milking bench. With hand also checked: only a bench within ~28 cells of the producer, else hand. Machine-only: any reachable bench.</EM.RestrictColMachineTip>
     <EM.RestrictColConsume>Eat</EM.RestrictColConsume>
     <EM.RestrictColConsumeCum>Eat cum</EM.RestrictColConsumeCum>
+    <EM.RestrictColConsumeBoth>Eat milk/cum</EM.RestrictColConsumeBoth>
+    <EM.RestrictColBothPartsTip>Also has orgasm-fluid genitals: eat list covers milk and cum products.</EM.RestrictColBothPartsTip>
     <EM.RestrictFilterAll>All</EM.RestrictFilterAll>
     <EM.RestrictFilterHumanlike>Humanlike</EM.RestrictFilterHumanlike>
     <EM.RestrictFilterAnimal>Animal</EM.RestrictFilterAnimal>
@@ -116,6 +120,7 @@
     <EM.RestrictColSummaryTip>Others: suckle {0} · hand {1} · machine {2} · eat {3} (eat empty = self only). Click to edit.</EM.RestrictColSummaryTip>
     <EM.RestrictColSummaryEatOnly>E{0}</EM.RestrictColSummaryEatOnly>
     <EM.RestrictColSummaryEatOnlyTip>Eat-products list: {0} (empty = self only). Click to edit.</EM.RestrictColSummaryEatOnlyTip>
+    <EM.RestrictColSummaryEatOnlyCumTip>Eat-cum list: {0} (empty = self only). Click to edit.</EM.RestrictColSummaryEatOnlyCumTip>
     <EM.FailNotOnSuckleList>You are not on {0}'s suckle list (Milk table → Specify).</EM.FailNotOnSuckleList>
     <EM.FailNotOnMilkList>You are not on {0}'s hand/machine milk list (Milk table → Specify).</EM.FailNotOnMilkList>
     <EM.FailNoMilkingMachine>No reachable milking bench (only machine milking is allowed for this target).</EM.FailNoMilkingMachine>
@@ -123,6 +128,8 @@
     <EM.WhoCanUseMyMilkProductsDefault>Default unchecked = self only. Checked humanlikes may eat milk or milk-made food. Animals/mechs are not listed.</EM.WhoCanUseMyMilkProductsDefault>
     <EM.WhoCanUseMyCumProducts>Who can eat my cum products</EM.WhoCanUseMyCumProducts>
     <EM.WhoCanUseMyCumProductsDefault>Default unchecked = self only. Checked humanlikes may eat cum products. Shares the milk-products list; no animals/mechs.</EM.WhoCanUseMyCumProductsDefault>
+    <EM.WhoCanUseMyBothProducts>Who can eat my milk/cum products</EM.WhoCanUseMyBothProducts>
+    <EM.WhoCanUseMyBothProductsDefault>Default unchecked = self only. One shared list for milk and cum products. Animals/mechs are not listed.</EM.WhoCanUseMyBothProductsDefault>
     <EM.ProducerRestrictionsHint>Specify window: self hand/machine; others suckle / hand / machine / eat products. Open from the Milk table "Specify" column.</EM.ProducerRestrictionsHint>
     <EM.HealthTabRestrictionsButton>Who can use my milk / milk or cum products</EM.HealthTabRestrictionsButton>
     <EM.Specify>Specify</EM.Specify>

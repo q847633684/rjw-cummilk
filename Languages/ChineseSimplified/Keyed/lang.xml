@@ -77,8 +77,10 @@
     <EM.RestrictSelfMachineTip>允许上挤奶台自挤。若同时开手挤：只去约 28 格内的台，更远则改用手。仅开机挤：全图找可达台。</EM.RestrictSelfMachineTip>
     <EM.RestrictUnifiedHintShort>吸/手/机/吃（吃默认空=仅自己）。悬停看全文。</EM.RestrictUnifiedHintShort>
     <EM.RestrictUnifiedHintCumShort>勾选谁可吃精液制品（默认空=仅自己）。悬停看全文。</EM.RestrictUnifiedHintCumShort>
+    <EM.RestrictUnifiedHintBothShort>产奶列 + 谁可吃奶/精制品（默认空=仅自己）。悬停看全文。</EM.RestrictUnifiedHintBothShort>
     <EM.RestrictUnifiedHint>列：吸奶（嘴）、手挤、机挤、吃制品。吃制品默认不勾（空=仅自己）；奶与精液共用。顶栏两勾管自己手挤/机挤。</EM.RestrictUnifiedHint>
     <EM.RestrictUnifiedHintCum>精液制品：勾选谁可食用。默认不勾=仅自己。与奶制品共用同一名单字段。</EM.RestrictUnifiedHintCum>
+    <EM.RestrictUnifiedHintBoth>同时有乳房与射液生殖器：产奶列 + 奶/精共用一个吃名单。空=仅自己。</EM.RestrictUnifiedHintBoth>
     <EM.RestrictColRelation>关系</EM.RestrictColRelation>
     <EM.RestrictColRelationTip>相对该产主的亲属关系。子女/配偶等首次默认勾进「吸奶」（不勾手/机/吃）。</EM.RestrictColRelationTip>
     <EM.RestrictRelNone>无</EM.RestrictRelNone>
@@ -89,6 +91,8 @@
     <EM.RestrictColMachineTip>谁可用挤奶台挤该产主。若同时勾手挤：只去产主约 28 格内的台，更远则手挤。仅勾机挤：全图找可达台。</EM.RestrictColMachineTip>
     <EM.RestrictColConsume>吃制品</EM.RestrictColConsume>
     <EM.RestrictColConsumeCum>吃精液</EM.RestrictColConsumeCum>
+    <EM.RestrictColConsumeBoth>吃奶/精</EM.RestrictColConsumeBoth>
+    <EM.RestrictColBothPartsTip>同时有射液生殖器：吃名单同时管奶制品与精液制品。</EM.RestrictColBothPartsTip>
     <EM.RestrictFilterAll>全部</EM.RestrictFilterAll>
     <EM.RestrictFilterHumanlike>人形</EM.RestrictFilterHumanlike>
     <EM.RestrictFilterAnimal>动物</EM.RestrictFilterAnimal>
@@ -116,6 +120,7 @@
     <EM.RestrictColSummaryTip>他人名单：吸{0}·手{1}·机{2}·食{3}（食空=仅自己）。点击打开指定。</EM.RestrictColSummaryTip>
     <EM.RestrictColSummaryEatOnly>食{0}</EM.RestrictColSummaryEatOnly>
     <EM.RestrictColSummaryEatOnlyTip>吃制品名单 {0} 人（空=仅自己）。点击打开指定。</EM.RestrictColSummaryEatOnlyTip>
+    <EM.RestrictColSummaryEatOnlyCumTip>吃精液名单 {0} 人（空=仅自己）。点击打开指定。</EM.RestrictColSummaryEatOnlyCumTip>
     <EM.FailNotOnSuckleList>{0} 的吸奶名单中没有你（产奶表·指定）。</EM.FailNotOnSuckleList>
     <EM.FailNotOnMilkList>{0} 的手/机挤名单中没有你（产奶表·指定）。</EM.FailNotOnMilkList>
     <EM.FailNoMilkingMachine>没有可达的挤奶台（该目标仅允许机挤）。</EM.FailNoMilkingMachine>
@@ -123,6 +128,8 @@
     <EM.WhoCanUseMyMilkProductsDefault>默认不勾任何人=仅自己可食用。勾选的人形可吃奶或用奶做的食物。不自动加入动物/机械。</EM.WhoCanUseMyMilkProductsDefault>
     <EM.WhoCanUseMyCumProducts>谁可以吃我的精液制品</EM.WhoCanUseMyCumProducts>
     <EM.WhoCanUseMyCumProductsDefault>默认不勾=仅自己。勾选的人形可食用精液或精液制品。与奶制品共用名单；不列动物/机械。</EM.WhoCanUseMyCumProductsDefault>
+    <EM.WhoCanUseMyBothProducts>谁可以吃我的奶/精制品</EM.WhoCanUseMyBothProducts>
+    <EM.WhoCanUseMyBothProductsDefault>默认不勾=仅自己。奶与精液共用同一名单。不列动物/机械。</EM.WhoCanUseMyBothProductsDefault>
     <EM.ProducerRestrictionsHint>指定窗：自己手/机挤；他人吸奶/手挤/机挤/吃制品。在产奶表「指定」列打开。</EM.ProducerRestrictionsHint>
     <EM.HealthTabRestrictionsButton>谁可用我的奶 / 奶制品 / 精液制品</EM.HealthTabRestrictionsButton>
     <EM.Specify>指定</EM.Specify>

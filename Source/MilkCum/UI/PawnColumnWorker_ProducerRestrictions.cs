@@ -32,6 +32,7 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
 		int mach = CountAlive(comp?.allowedMachineMilkers);
 		int eat = CountAlive(comp?.allowedConsumers);
 		bool showMilk = pawn.ShowsMilkRestrictionColumns();
+		bool hasCum = pawn.HasOrgasmFluidGenitals();
 		bool selfHand = comp?.MilkSettings?.allowSelfHand ?? true;
 		bool selfMach = comp?.MilkSettings?.allowSelfMachine ?? true;
 		string listSummary = BuildListSummary(showMilk, suck, hand, mach, eat);
@@ -75,9 +76,13 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
 		if (Widgets.ButtonInvisible(rect))
 			Find.WindowStack.Add(new Window_ProducerRestrictions(pawn));
 
-		string listTip = showMilk
-			? string.Format("EM.RestrictColSummaryTip".Translate(), suck, hand, mach, eat)
-			: string.Format("EM.RestrictColSummaryEatOnlyTip".Translate(), eat);
+		string listTip;
+		if (showMilk)
+			listTip = string.Format("EM.RestrictColSummaryTip".Translate(), suck, hand, mach, eat);
+		else if (hasCum)
+			listTip = string.Format("EM.RestrictColSummaryEatOnlyCumTip".Translate(), eat);
+		else
+			listTip = string.Format("EM.RestrictColSummaryEatOnlyTip".Translate(), eat);
 		string tip = "EM.ProducerRestrictionsColumnTip".Translate();
 		if (showMilk)
 		{
@@ -87,6 +92,8 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
 				selfMach ? "EM.RestrictColOn".Translate() : "EM.RestrictColOff".Translate());
 			tip += "\n" + selfTip;
 		}
+		if (hasCum && showMilk)
+			tip += "\n" + "EM.RestrictColBothPartsTip".Translate();
 		TooltipHandler.TipRegion(rect, tip + "\n\n" + listTip);
 	}
 
@@ -129,12 +136,13 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
 		return sb.ToString();
 	}
 
-	/// <summary>人形（含吃精液名单）或可产奶列对象（泌乳/乳池/雌性可产奶动物）均可指定。</summary>
+	/// <summary>人形，或有产奶部位/动物预配置，或有射液生殖器 → 可开指定。</summary>
 	internal static bool ShouldShowFor(Pawn pawn)
 	{
 		if (pawn?.CompEquallyMilkable() == null) return false;
 		if (pawn.RaceProps?.Humanlike == true) return true;
-		return pawn.ShowsMilkRestrictionColumns();
+		if (pawn.ShowsMilkRestrictionColumns()) return true;
+		return pawn.HasOrgasmFluidGenitals();
 	}
 
 	protected override string GetHeaderTip(PawnTable table)

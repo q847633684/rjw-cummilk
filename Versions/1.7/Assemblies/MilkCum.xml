@@ -837,8 +837,14 @@
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.ShowsMilkRestrictionColumns(Verse.Pawn)">
             <summary>
-            指定窗与产奶表「指定」列是否显示产奶相关 UI。不能单用 <see cref="M:MilkCum.Milk.Helpers.ExtensionHelper.IsMilkable(Verse.Pawn)"/>：
-            Human 种族默认可产奶，无乳房普通男性也会被当成可产奶，导致与「吃精液」串台。见 记忆库/要点.md。
+            产奶相关 UI：按部位，不看原版性别。泌乳中 || 有 RJW 乳池（乳房 hediff）||
+            雌性可产奶动物预配置（无乳房 hediff 时仍可提前指定）。见 记忆库/要点.md。
+            </summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.HasOrgasmFluidGenitals(Verse.Pawn)">
+            <summary>
+            有能在高潮时射出液体的 RJW 性器官（Fluid 非空且 produceFluidOnOrgasm）。
+            与产奶列独立，可并存。见 记忆库/要点.md。
             </summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.HasDrugInducedLactation(Verse.Pawn)">
@@ -1164,7 +1170,7 @@
             <summary>只显示非零段；全零为「空」。数字占位用 string.Format，避免 Translate(int×N) 吃掉 {2}。</summary>
         </member>
         <member name="M:MilkCum.UI.PawnColumnWorker_ProducerRestrictions.ShouldShowFor(Verse.Pawn)">
-            <summary>人形（含吃精液名单）或可产奶列对象（泌乳/乳池/雌性可产奶动物）均可指定。</summary>
+            <summary>人形，或有产奶部位/动物预配置，或有射液生殖器 → 可开指定。</summary>
         </member>
         <member name="T:MilkCum.UI.SettingsUi">
             <summary>
@@ -1238,6 +1244,9 @@
         </member>
         <member name="F:MilkCum.UI.Window_ProducerRestrictions.KindCheckedOnly">
             <summary>filterChipKinds: 0全部 1人形 2动物 3机械 4仅已勾选</summary>
+        </member>
+        <member name="T:MilkCum.UI.Window_ProducerRestrictions.ConsumeLabelMode">
+            <summary>仅精液部位、无产奶列 → 吃精液；奶+精并存 → 吃奶/精；仅奶 → 吃制品。</summary>
         </member>
         <member name="T:MilkCum.RJW.ApplyPatches">
             <summary>

@@ -53,16 +53,37 @@ public static class ExtensionHelper
     public static bool IsLactating(this Pawn pawn) => pawn?.health?.hediffSet?.HasHediff(HediffDefOf.Lactating) ?? false;
 
     /// <summary>
-    /// 指定窗与产奶表「指定」列是否显示产奶相关 UI。不能单用 <see cref="IsMilkable"/>：
-    /// Human 种族默认可产奶，无乳房普通男性也会被当成可产奶，导致与「吃精液」串台。见 记忆库/要点.md。
+    /// 产奶相关 UI：按部位，不看原版性别。泌乳中 || 有 RJW 乳池（乳房 hediff）||
+    /// 雌性可产奶动物预配置（无乳房 hediff 时仍可提前指定）。见 记忆库/要点.md。
     /// </summary>
     public static bool ShowsMilkRestrictionColumns(this Pawn producer)
     {
         if (producer == null) return false;
         if (producer.IsLactating()) return true;
         if ((producer.GetBreastPoolEntries()?.Count ?? 0) > 0) return true;
-        return producer.gender == Gender.Female && producer.IsMilkable();
+        // 动物预配置：牧场雌性可产奶但未必有 RJW 乳房 hediff
+        return producer.RaceProps?.Animal == true
+            && producer.gender == Gender.Female
+            && producer.IsMilkable();
     }
+
+    /// <summary>
+    /// 有能在高潮时射出液体的 RJW 性器官（Fluid 非空且 produceFluidOnOrgasm）。
+    /// 与产奶列独立，可并存。见 记忆库/要点.md。
+    /// </summary>
+    public static bool HasOrgasmFluidGenitals(this Pawn pawn)
+    {
+        if (pawn == null) return false;
+        try
+        {
+            return Cumpilation.Common.FluidUtility.GetGenitalsWithFluids(pawn, filterForShootsOnOrgasm: true).Count > 0;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
     /// <summary>是否有药物诱发的泌乳（催乳素耐受或成瘾），用于显示/添加「药物泌乳负担」等。</summary>
     public static bool HasDrugInducedLactation(this Pawn pawn)
     {
