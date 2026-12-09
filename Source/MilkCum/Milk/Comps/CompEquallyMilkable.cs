@@ -265,7 +265,8 @@ public class CompEquallyMilkable : CompMilkable
         float maxF = Mathf.Max(0.01f, maxFullness);
         float minG = PoolModelConstants.MinGatherablePool;
         float primary = Mathf.Max(minG, Mathf.Min(1f, maxF * PoolModelConstants.MilkReadyNearlyFullRatio));
-        bool ready = cur >= minG && (cur + 1E-4f >= primary || (maxF > 1f + 1E-3f && cur < 1f));
+        // 与 IsMilkReadyToGather 同口径；勿用「maxF>1 && cur<1」否则大池微量奶也会标可挤
+        bool ready = IsMilkReadyToGather();
         if (ready)
             fullness = Mathf.Max(1f, cur);
         else

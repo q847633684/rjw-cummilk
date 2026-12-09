@@ -56,6 +56,8 @@ namespace Cumpilation.Common
         {
             base.CompExposeData();
             Scribe_Collections.Look<Hediff>(ref storedHediffs, "storedHediffs", LookMode.Reference);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && storedHediffs != null)
+                storedHediffs.RemoveAll(h => h == null || h.pawn == null || h.pawn.Destroyed);
         }
 
 

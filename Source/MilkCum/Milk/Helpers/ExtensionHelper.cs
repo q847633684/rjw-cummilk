@@ -191,13 +191,20 @@ public static class ExtensionHelper
             || a.relations.DirectRelationExists(PawnRelationDefOf.Spouse, b);
     }
 
-    /// <summary>不宜被随意吸奶/互喂打扰：征召、倒地、战斗、灭火、急救/手术、不可随便打断的工作。</summary>
+    /// <summary>不宜被随意吸奶/互喂打扰：征召、倒地、战斗、灭火、急救/手术、吃饭、极度饥困、不可随便打断的工作。</summary>
     public static bool IsHardBusyForCasualNursing(this Pawn p)
     {
         if (p == null || p.Dead || p.Downed || p.Drafted) return true;
         if (p.IsFighting()) return true;
+        // 自身快饿死 / 极度困倦：先自救，别被吸奶/互喂打断
+        if (p.needs?.food != null && p.needs.food.CurLevelPercentage < 0.15f)
+            return true;
+        if (p.needs?.rest != null && p.needs.rest.CurLevelPercentage < 0.1f)
+            return true;
         JobDef def = p.CurJobDef;
         if (def == null) return false;
+        if (def == JobDefOf.Ingest)
+            return true;
         if (def == JobDefOf.BeatFire || def == JobDefOf.TendPatient || def == JobDefOf.Rescue)
             return true;
         // 手术：DoBill + RecipeDef.IsSurgery（1.7 无 RecipeWorker_Surgery）
@@ -314,6 +321,8 @@ public static class ExtensionHelper
     {
         Map map = actor?.Map ?? partner?.Map;
         if (map == null || !origin.IsValid) return origin;
+        // 动物无卧室/避嫌需求，省视线扫描
+        if (actor != null && !actor.RaceProps.Humanlike) return origin;
         if (!Settings.EnablePrivacy) return origin;
         if (actor.IgnoresNursingPrivacy() || partner.IgnoresNursingPrivacy()) return origin;
 
@@ -391,10 +400,11 @@ public static class ExtensionHelper
     private static bool IsReachablePrivateStandable(IntVec3 c, Map map, Pawn actor, Pawn partner, List<Pawn> exclude)
     {
         if (!c.InBounds(map) || !c.Standable(map)) return false;
-        if (actor != null && (c.IsForbidden(actor) || !actor.CanReach(c, PathEndMode.OnCell, Danger.Deadly)))
+        if (actor != null
+            && (c.IsForbidden(actor) || !c.InAllowedArea(actor) || !actor.CanReach(c, PathEndMode.OnCell, Danger.Some)))
             return false;
         if (partner != null && partner != actor
-            && (c.IsForbidden(partner) || !partner.CanReach(c, PathEndMode.OnCell, Danger.Deadly)))
+            && (c.IsForbidden(partner) || !c.InAllowedArea(partner) || !partner.CanReach(c, PathEndMode.OnCell, Danger.Some)))
             return false;
         return IsNursingSpotPrivate(c, map, exclude);
     }

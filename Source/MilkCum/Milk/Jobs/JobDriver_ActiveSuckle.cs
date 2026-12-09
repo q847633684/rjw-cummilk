@@ -8,8 +8,8 @@ namespace MilkCum.Milk.Jobs;
 public class JobDriver_ActiveSuckle : JobDriver
 {
     private const float MaxChaseDistance = 45f;
-    private const float MinFullness = 0.01f;
-    private const int PartnerWaitTicks = 400;
+    private const float MinFullness = 0.2f;
+    private const int PartnerWaitTicks = 800;
 
     private Pawn Target => (Pawn)TargetA.Thing;
     private bool HasPrivateSpot => TargetB.IsValid && !TargetB.HasThing;
@@ -49,7 +49,7 @@ public class JobDriver_ActiveSuckle : JobDriver
         {
             IntVec3 dest = TargetB.Cell;
             if (!dest.IsValid || Target == null) return;
-            if (!Target.CanReach(dest, PathEndMode.OnCell, Danger.Deadly)) return;
+            if (!Target.CanReach(dest, PathEndMode.OnCell, Danger.Some)) return;
             // 已在约会点：直接原地等，避免 Goto 结束立刻 Idle 走开
             if (Target.Position.DistanceTo(dest) <= 2f)
             {

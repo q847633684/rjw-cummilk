@@ -398,6 +398,10 @@
     <EM.Kin.WifeYoungerBrother>小舅子</EM.Kin.WifeYoungerBrother>
     <EM.Kin.WifeOlderSister>大姨子</EM.Kin.WifeOlderSister>
     <EM.Kin.WifeYoungerSister>小姨子</EM.Kin.WifeYoungerSister>
+    <EM.Kin.OlderBrothersWife>嫂子</EM.Kin.OlderBrothersWife>
+    <EM.Kin.YoungerBrothersWife>弟媳</EM.Kin.YoungerBrothersWife>
+    <EM.Kin.OlderSistersHusband>姐夫</EM.Kin.OlderSistersHusband>
+    <EM.Kin.YoungerSistersHusband>妹夫</EM.Kin.YoungerSistersHusband>
     <EM.Kin.Father>父亲</EM.Kin.Father>
     <EM.Kin.Mother>母亲</EM.Kin.Mother>
     <EM.Kin.Son>儿子</EM.Kin.Son>
@@ -452,7 +456,7 @@
     <EM.Kin.Kin>远亲</EM.Kin.Kin>
     <EM.Kin.KinMale>远亲</EM.Kin.KinMale>
     <EM.Kin.KinFemale>远亲</EM.Kin.KinFemale>
-    <EM.Kin.Bond>契约</EM.Kin.Bond>
-    <EM.Kin.BondMale>契约</EM.Kin.BondMale>
-    <EM.Kin.BondFemale>契约</EM.Kin.BondFemale>
+    <EM.Kin.Bond>羁绊</EM.Kin.Bond>
+    <EM.Kin.BondMale>羁绊</EM.Kin.BondMale>
+    <EM.Kin.BondFemale>羁绊</EM.Kin.BondFemale>
 </LanguageData>

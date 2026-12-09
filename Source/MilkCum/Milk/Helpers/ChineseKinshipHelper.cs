@@ -602,7 +602,10 @@ public static class ChineseKinshipHelper
 				tangFromGranduncle = true;
 		}
 
-		Pawn ageRef = self.GetFather() ?? self.GetMother() ?? self;
+		// 母系用母亲年龄比大小；父系用父亲（与堂表伯叔所在一侧对齐）
+		Pawn ageRef = maternal
+			? (self.GetMother() ?? self.GetFather() ?? self)
+			: (self.GetFather() ?? self.GetMother() ?? self);
 		bool otherOlder = IsOlderThan(other, ageRef);
 		if (tangFromGranduncle)
 		{
@@ -678,29 +681,45 @@ public static class ChineseKinshipHelper
 	static bool TrySiblingInLaw(Pawn self, Pawn other, out string label)
 	{
 		label = null;
+
+		// 方向 A：我的配偶的兄弟姐妹 → 大伯子/小叔子/大舅子/小姨子等
 		Pawn spouse = FindSpouseWhoseSiblingIs(self, other);
-		if (spouse == null)
+		if (spouse != null)
+		{
+			bool otherOlderThanSpouse = IsOlderThan(other, spouse);
+			if (spouse.gender == Gender.Male)
+			{
+				if (other.gender == Gender.Male)
+					label = T(otherOlderThanSpouse ? "EM.Kin.HusbandOlderBrother" : "EM.Kin.HusbandYoungerBrother");
+				else if (other.gender == Gender.Female)
+					label = T(otherOlderThanSpouse ? "EM.Kin.HusbandOlderSister" : "EM.Kin.HusbandYoungerSister");
+				else
+					return false;
+			}
+			else if (spouse.gender == Gender.Female)
+			{
+				if (other.gender == Gender.Male)
+					label = T(otherOlderThanSpouse ? "EM.Kin.WifeOlderBrother" : "EM.Kin.WifeYoungerBrother");
+				else if (other.gender == Gender.Female)
+					label = T(otherOlderThanSpouse ? "EM.Kin.WifeOlderSister" : "EM.Kin.WifeYoungerSister");
+				else
+					return false;
+			}
+			else
+				return false;
+			return !string.IsNullOrEmpty(label);
+		}
+
+		// 方向 B：我的兄弟姐妹的配偶 → 嫂子/弟媳/姐夫/妹夫
+		Pawn sib = FindSiblingWhoseSpouseIs(self, other);
+		if (sib == null)
 			return false;
 
-		bool otherOlderThanSpouse = IsOlderThan(other, spouse);
-		if (spouse.gender == Gender.Male)
-		{
-			if (other.gender == Gender.Male)
-				label = T(otherOlderThanSpouse ? "EM.Kin.HusbandOlderBrother" : "EM.Kin.HusbandYoungerBrother");
-			else if (other.gender == Gender.Female)
-				label = T(otherOlderThanSpouse ? "EM.Kin.HusbandOlderSister" : "EM.Kin.HusbandYoungerSister");
-			else
-				return false;
-		}
-		else if (spouse.gender == Gender.Female)
-		{
-			if (other.gender == Gender.Male)
-				label = T(otherOlderThanSpouse ? "EM.Kin.WifeOlderBrother" : "EM.Kin.WifeYoungerBrother");
-			else if (other.gender == Gender.Female)
-				label = T(otherOlderThanSpouse ? "EM.Kin.WifeOlderSister" : "EM.Kin.WifeYoungerSister");
-			else
-				return false;
-		}
+		bool sibOlder = IsOlderThan(sib, self);
+		if (other.gender == Gender.Male)
+			label = T(sibOlder ? "EM.Kin.OlderSistersHusband" : "EM.Kin.YoungerSistersHusband");
+		else if (other.gender == Gender.Female)
+			label = T(sibOlder ? "EM.Kin.OlderBrothersWife" : "EM.Kin.YoungerBrothersWife");
 		else
 			return false;
 		return !string.IsNullOrEmpty(label);
@@ -714,6 +733,19 @@ public static class ChineseKinshipHelper
 		{
 			if (spouse != null && IsSiblingOrHalf(spouse, siblingInLaw))
 				return spouse;
+		}
+		return null;
+	}
+
+	/// <summary>other 是我某位兄弟姐妹的配偶时，返回那位兄弟姐妹。</summary>
+	static Pawn FindSiblingWhoseSpouseIs(Pawn self, Pawn siblingInLawSpouse)
+	{
+		if (siblingInLawSpouse.GetSpouseCount(includeDead: true) == 0)
+			return null;
+		foreach (Pawn otherSpouse in siblingInLawSpouse.GetSpouses(includeDead: true))
+		{
+			if (otherSpouse != null && IsSiblingOrHalf(self, otherSpouse))
+				return otherSpouse;
 		}
 		return null;
 	}

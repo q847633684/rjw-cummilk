@@ -575,6 +575,15 @@
         <member name="T:MilkCum.Milk.Givers.JobGiver_ActiveSuckle">
             <summary>饥饿殖民者主动找泌乳者吸奶（评分选目标；可约会到私密格）。</summary>
         </member>
+        <member name="F:MilkCum.Milk.Givers.JobGiver_ActiveSuckle.MinFullness">
+            <summary>成年人主动吸：至少约 0.2 池，避免跑一趟只吸一口。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Givers.JobGiver_ActiveSuckle.MinFullnessWhenHungryBaby">
+            <summary>名单里有饿婴儿时，成年人须更高水位才吸，避免抢奶。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Givers.JobGiver_ActiveSuckle.HasHungryBabySuckler(Verse.Pawn)">
+            <summary>吸奶名单里是否有饥饿的真婴儿。</summary>
+        </member>
         <member name="T:MilkCum.Milk.Givers.JobGiver_BreastFeedAdult">
             <summary>泌乳者主动喂成年殖民者（互喂）。</summary>
         </member>
@@ -829,6 +838,9 @@
             见 记忆库/要点.md。
             </summary>
         </member>
+        <member name="F:MilkCum.Milk.Helpers.ChildcareHelper.SuckleForceWaitTicks">
+            <summary>吸奶期间 ForceWait 续期长度；须覆盖拉长后的 breastfeedTime。</summary>
+        </member>
         <member name="T:MilkCum.Milk.Helpers.ChineseKinshipHelper">
             <summary>
             中式精细家庭称谓：只改 UI 文案，不新增/替换原版 PawnRelationDef。
@@ -848,6 +860,9 @@
         </member>
         <member name="M:MilkCum.Milk.Helpers.ChineseKinshipHelper.TryResolveCousinLine(Verse.Pawn,Verse.Pawn,System.Boolean@)">
             <summary>父亲的兄弟之子女为堂，其余为表。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.ChineseKinshipHelper.FindSiblingWhoseSpouseIs(Verse.Pawn,Verse.Pawn)">
+            <summary>other 是我某位兄弟姐妹的配偶时，返回那位兄弟姐妹。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ChineseKinshipHelper.IsOlderThan(Verse.Pawn,Verse.Pawn)">
             <summary>
@@ -999,7 +1014,7 @@
             <summary>恋人 / 订婚 / 配偶（与默认吸奶名单伴侣口径一致）。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.IsHardBusyForCasualNursing(Verse.Pawn)">
-            <summary>不宜被随意吸奶/互喂打扰：征召、倒地、战斗、灭火、急救/手术、不可随便打断的工作。</summary>
+            <summary>不宜被随意吸奶/互喂打扰：征召、倒地、战斗、灭火、急救/手术、吃饭、极度饥困、不可随便打断的工作。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.IsIdleOrRecreating(Verse.Pawn)">
             <summary>空闲、娱乐或站立闲聊，适合作为主动吸奶加分目标。</summary>

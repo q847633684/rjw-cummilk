@@ -110,6 +110,8 @@ public class CompCumBucketLink : ThingComp
         Scribe_References.Look(ref _linkedBed, "linkedBed");
         Scribe_Collections.Look(ref _usedByPawns, "usedByPawns", LookMode.Reference);
         if (_usedByPawns == null) _usedByPawns = new List<Pawn>();
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            _usedByPawns.RemoveAll(p => p == null || p.Destroyed);
     }
 
     public override void CompTick()

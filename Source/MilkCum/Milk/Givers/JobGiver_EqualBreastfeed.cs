@@ -51,7 +51,7 @@ public class JobGiver_EqualBreastfeed : ThinkNode_JobGiver
 				if (breastfeedFailReason.IsMomsFault()) { break; }
 				continue;
 			}
-			if (!pawn.CanReserve(pawn) || !pawn.CanReserveAndReach(baby, PathEndMode.ClosestTouch, Danger.Deadly))
+			if (!pawn.CanReserve(pawn) || !pawn.CanReserveAndReach(baby, PathEndMode.ClosestTouch, Danger.Some))
 			{
 				continue;
 			}

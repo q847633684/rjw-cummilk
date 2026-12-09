@@ -46,7 +46,7 @@ public static class ChildcareHelper
         float capMult = Mathf.Clamp(1f + EqualMilkingSettings.breastfeedCapacityFactor * (feeder.MilkAmount() - 1f), 0.5f, 2f);
         effectiveTime *= capMult;
         if (effectiveTime <= 0f) return false;
-        float toConsumeInTicks = Mathf.Min(maxLevel * ((float)delta) / effectiveTime);
+        float toConsumeInTicks = maxLevel * ((float)delta) / effectiveTime;
         if (milkDef.ingestible.CachedNutrition <= 0)
         {
             float nonNutritionConsumed = hediffComp_Chargeable.GreedyConsume(toConsumeInTicks);
@@ -71,40 +71,50 @@ public static class ChildcareHelper
         milkable.breastfedAmount += poolDrained / Mathf.Max(1f, feeder.MilkAmount());
         return consumed != wanted && Mathf.Approximately(consumed, toConsume);
     }
+    /// <summary>吸奶期间 ForceWait 续期长度；须覆盖拉长后的 breastfeedTime。</summary>
+    public const int SuckleForceWaitTicks = 800;
+    const float MaxSuckleSeparation = 2.5f;
+
     internal static Toil Breastfeed(Pawn pawn, Pawn baby, Action readyForNextToil)
     {
         Toil toil = ToilMaker.MakeToil("Breastfeed");
         toil.initAction = delegate
         {
-            baby.jobs.StartJob(MakeBabySuckleJob(pawn), JobCondition.InterruptForced);
-            if (baby.CarriedBy == null)
+            if (baby.IsAdult())
             {
-                baby.jobs.posture = PawnPosture.LayingInBed;
+                // 成年人：原地等，不抱、不躺婴儿姿势
+                PawnUtility.ForceWait(baby, SuckleForceWaitTicks, pawn, true);
+            }
+            else
+            {
+                baby.jobs.StartJob(MakeBabySuckleJob(pawn), JobCondition.InterruptForced);
+                if (baby.CarriedBy == null)
+                    baby.jobs.posture = PawnPosture.LayingInBed;
             }
         };
-        toil.AddBreastfeedActions(pawn, baby, readyForNextToil);
+        toil.AddBreastfeedActions(pawn, baby, readyForNextToil, pinFeeder: false);
         return toil;
     }
+
     internal static Toil ActiveSuckle(Pawn pawn, Pawn baby, Action readyForNextToil)
     {
         Toil toil = ToilMaker.MakeToil("SuckleFrom");
         toil.initAction = delegate
         {
-            PawnUtility.ForceWait(pawn, 400, baby, true);
+            PawnUtility.ForceWait(pawn, SuckleForceWaitTicks, baby, true);
         };
-        toil.AddBreastfeedActions(pawn, baby, readyForNextToil);
+        toil.AddBreastfeedActions(pawn, baby, readyForNextToil, pinFeeder: true);
         toil.AddFinishAction(delegate
         {
-            if (pawn.CurJobDef == JobDefOf.Wait_MaintainPosture)
-            {
+            if (pawn.CurJobDef == JobDefOf.Wait_MaintainPosture || pawn.CurJobDef == JobDefOf.Wait)
                 pawn.jobs.EndCurrentJob(JobCondition.InterruptForced);
-            }
         });
         return toil;
     }
-    private static void AddBreastfeedActions(this Toil toil, Pawn pawn, Pawn baby, Action readyForNextToil)
+
+    private static void AddBreastfeedActions(this Toil toil, Pawn pawn, Pawn baby, Action readyForNextToil, bool pinFeeder)
     {
-        AddSuckleTickAction(toil, pawn, baby, readyForNextToil);
+        AddSuckleTickAction(toil, pawn, baby, readyForNextToil, pinFeeder);
         toil.AddFinishAction(BreastfeedFinishAction(pawn, baby));
         toil.WithProgressBar(TargetIndex.A, GetBreastfeedProgress(pawn, baby), false, -0.5f, false);
         toil.handlingFacing = true;
@@ -114,10 +124,41 @@ public static class ChildcareHelper
         toil.FailOnDestroyedOrNull(TargetIndex.A);
     }
 
-    static void AddSuckleTickAction(Toil toil, Pawn pawn, Pawn baby, Action readyForNextToil)
+    static void AddSuckleTickAction(Toil toil, Pawn pawn, Pawn baby, Action readyForNextToil, bool pinFeeder)
     {
+        int nextPrivacyCheck = 0;
+        int sinceRenew = 0;
         toil.tickIntervalAction = delegate (int interval)
         {
+            if (pawn.Destroyed || baby.Destroyed || pawn.Dead || baby.Dead)
+            {
+                readyForNextToil.Invoke();
+                return;
+            }
+            // 隔空吸：双方拉开则结束
+            if (pawn.Position.DistanceTo(baby.Position) > MaxSuckleSeparation)
+            {
+                readyForNextToil.Invoke();
+                return;
+            }
+            // 约每 200 tick 续一次 ForceWait，覆盖拉长后的 breastfeedTime
+            sinceRenew += interval;
+            if (sinceRenew >= 200)
+            {
+                sinceRenew = 0;
+                if (pinFeeder)
+                    PawnUtility.ForceWait(pawn, SuckleForceWaitTicks, baby, true);
+                else if (baby.IsAdult())
+                    PawnUtility.ForceWait(baby, SuckleForceWaitTicks, pawn, true);
+            }
+
+            int now = Find.TickManager.TicksGame;
+            if (now >= nextPrivacyCheck)
+            {
+                nextPrivacyCheck = now + 60;
+                PrivacyPleaseIntegration.CheckMilkingPrivacy(pawn);
+            }
+
             pawn.GainComfortFromCellIfPossible(interval);
             if (!ChildcareUtility.SuckleFromLactatingPawn(baby, pawn, interval))
                 readyForNextToil.Invoke();
