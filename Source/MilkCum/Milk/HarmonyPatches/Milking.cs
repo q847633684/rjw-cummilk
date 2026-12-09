@@ -389,14 +389,16 @@ internal static class PoolModelBirthHelper
     }
 }
 
-/// <summary>健康页乳房悬停：构建单对乳房的完整块（【标题】总览 + 左/右乳分行 + 因子）。</summary>
+/// <summary>健康页乳房悬停：紧凑奶池块（总览 + 左右侧一行；DevMode 才展开乘数）。</summary>
 internal static class BreastPoolTooltipHelper
 {
     private const string Tab = "  ";
+    private const float ModEps = 0.02f;
 
-    /// <summary>构建一对乳房的 tooltip 块：【sectionLabel】、总奶量/容量/效率、左乳/右乳分行与因子。</summary>
+    /// <summary>构建一对乳房的 tooltip 块。sectionLabel 保留兼容，正文不再重复标题。</summary>
     public static string BuildBreastPairBlock(string sectionLabel, List<(string key, float fullness, float capacity, bool isLeft)> entries, string poolKey, Pawn pawn)
     {
+        _ = sectionLabel;
         if ((entries?.Count ?? 0) == 0 || string.IsNullOrEmpty(poolKey) || pawn == null) return "";
         var comp = pawn.LactatingHediffComp();
         if (comp == null) return "";
@@ -408,7 +410,11 @@ internal static class BreastPoolTooltipHelper
         float rightCap = Mathf.Max(0.001f, right.capacity);
         float totalMilk = leftFull + rightFull;
         float totalBaseCap = leftCap + rightCap;
-        float totalStretchCap = leftCap * PoolModelConstants.StretchCapFactor + rightCap * PoolModelConstants.StretchCapFactor;
+        // 撑大硬顶 = 基础容量 × 适应倍率 × StretchCapFactor（与 Lactating 池模型一致）
+        float adaptMult = pawn.CompEquallyMilkable()?.GetAdaptationCapacityMultiplier() ?? 1f;
+        float leftStretch = leftCap * adaptMult * PoolModelConstants.StretchCapFactor;
+        float rightStretch = rightCap * adaptMult * PoolModelConstants.StretchCapFactor;
+        float totalStretchCap = leftStretch + rightStretch;
         var (flowL, flowR, multL, multR) = pawn.GetFlowPerDayForBreastPair(poolKey);
         float flowPair = flowL + flowR;
         float letdownL = comp.GetLetdownReflexFlowMultiplier(poolKey + "_L");
@@ -417,57 +423,79 @@ internal static class BreastPoolTooltipHelper
         float pressureR = pawn.GetPressureFactorForSide(poolKey + "_R");
         float conditionsL = pawn.GetConditionsForSide(poolKey + "_L");
         float conditionsR = pawn.GetConditionsForSide(poolKey + "_R");
-        var b = comp.GetFlowPerDayBreakdown();
         string leftPercent = leftCap >= 0.001f ? (leftFull / leftCap).ToStringPercent() : "0%";
         string rightPercent = rightCap >= 0.001f ? (rightFull / rightCap).ToStringPercent() : "0%";
-        float leftStretch = leftCap * PoolModelConstants.StretchCapFactor;
-        float rightStretch = rightCap * PoolModelConstants.StretchCapFactor;
         string totalPercent = totalBaseCap >= 0.001f ? (totalMilk / totalBaseCap).ToStringPercent() : "0%";
-        var factorLinesL = HediffComp_EqualMilkingLactating.BuildBreastEfficiencyFactorLinesForDevMode(b, multL, true, letdownL, pressureL, conditionsL);
-        var factorLinesR = HediffComp_EqualMilkingLactating.BuildBreastEfficiencyFactorLinesForDevMode(b, multR, false, letdownR, pressureR, conditionsR);
+
         var sb = new System.Text.StringBuilder();
-        sb.AppendLine("EM.PoolBreastSectionHeader".Translate(sectionLabel));
-        sb.AppendLine();
-        sb.AppendLine("EM.PoolSectionStorage".Translate());
-        sb.Append(Tab).AppendLine("EM.PoolBreastTotalMilkLine".Translate(
+        sb.AppendLine("EM.PoolBreastCompactMilk".Translate(
             totalMilk.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
             totalBaseCap.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
-            totalPercent));
-        sb.Append(Tab).AppendLine("EM.PoolBreastStretchCapLine".Translate(totalStretchCap.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
-        sb.AppendLine();
-        sb.AppendLine("EM.PoolSectionFlow".Translate());
-        sb.Append(Tab).AppendLine("EM.PoolBreastTotalFlowLine".Translate(flowPair.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
-        sb.AppendLine();
-        sb.AppendLine("EM.PoolLeftBreast".Translate());
-        sb.Append(Tab).AppendLine("EM.PoolBreastSideMilkLine".Translate(
-            leftFull.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
-            leftCap.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
-            leftPercent));
-        sb.Append(Tab).AppendLine("EM.PoolBreastSideFlowLine".Translate(flowL.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
-        sb.Append(Tab).AppendLine("EM.PoolBreastSideCapMax".Translate(leftStretch.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
-        if (Verse.Prefs.DevMode)
+            totalPercent,
+            totalStretchCap.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
+        sb.AppendLine("EM.PoolBreastCompactFlow".Translate(
+            flowPair.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
+        sb.AppendLine(Tab + BuildSideLine(
+            "EM.PoolLeftBreast".Translate(),
+            leftFull, leftCap, leftPercent, flowL,
+            letdownL, pressureL, conditionsL));
+        sb.AppendLine(Tab + BuildSideLine(
+            "EM.PoolRightBreast".Translate(),
+            rightFull, rightCap, rightPercent, flowR,
+            letdownR, pressureR, conditionsR));
+
+        if (Prefs.DevMode)
         {
-            sb.Append(Tab).AppendLine("EM.PoolBreastDevModeOnly".Translate());
-            sb.Append(Tab).AppendLine("EM.PoolBreastMechanismLabel".Translate());
+            var b = comp.GetFlowPerDayBreakdown();
+            var factorLinesL = HediffComp_EqualMilkingLactating.BuildBreastEfficiencyFactorLinesForDevMode(b, multL, true, letdownL, pressureL, conditionsL);
+            var factorLinesR = HediffComp_EqualMilkingLactating.BuildBreastEfficiencyFactorLinesForDevMode(b, multR, false, letdownR, pressureR, conditionsR);
+            sb.AppendLine("EM.PoolBreastDevModeOnly".Translate());
+            sb.AppendLine("EM.PoolLeftBreast".Translate() + "EM.PoolBreastLabelSuffix".Translate());
             foreach (string line in factorLinesL)
-                sb.Append(Tab).Append(Tab).AppendLine(line);
-        }
-        sb.AppendLine();
-        sb.AppendLine("EM.PoolRightBreast".Translate());
-        sb.Append(Tab).AppendLine("EM.PoolBreastSideMilkLine".Translate(
-            rightFull.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
-            rightCap.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
-            rightPercent));
-        sb.Append(Tab).AppendLine("EM.PoolBreastSideFlowLine".Translate(flowR.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
-        sb.Append(Tab).AppendLine("EM.PoolBreastSideCapMax".Translate(rightStretch.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
-        if (Verse.Prefs.DevMode)
-        {
-            sb.Append(Tab).AppendLine("EM.PoolBreastDevModeOnly".Translate());
-            sb.Append(Tab).AppendLine("EM.PoolBreastMechanismLabel".Translate());
+                sb.Append(Tab).AppendLine(line);
+            sb.AppendLine("EM.PoolRightBreast".Translate() + "EM.PoolBreastLabelSuffix".Translate());
             foreach (string line in factorLinesR)
-                sb.Append(Tab).Append(Tab).AppendLine(line);
+                sb.Append(Tab).AppendLine(line);
         }
-        return sb.ToString();
+
+        return sb.ToString().TrimEnd();
+    }
+
+    private static string BuildSideLine(TaggedString sideLabel, float full, float cap, string percent, float flow,
+        float letdown, float pressure, float conditions)
+    {
+        string line = "EM.PoolBreastCompactSide".Translate(
+            sideLabel,
+            full.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
+            cap.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
+            percent,
+            flow.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));
+        string note = BuildSideModNote(letdown, pressure, conditions);
+        if (!string.IsNullOrEmpty(note))
+            line += "EM.PoolEfficiencyFactorsBracket".Translate(note);
+        return line;
+    }
+
+    /// <summary>侧向非 1.0 短注：喷乳 / 压迫 / 状态（|x-1|≥0.02）。</summary>
+    private static string BuildSideModNote(float letdown, float pressure, float conditions)
+    {
+        var parts = new List<string>();
+        void AddIf(string key, float v)
+        {
+            if (Mathf.Abs(v - 1f) < ModEps) return;
+            parts.Add("EM.TipModItem".Translate(key.Translate(), FormatFactor(v)));
+        }
+        AddIf("EM.TipModLetdown", letdown);
+        AddIf("EM.TipModPressure", pressure);
+        AddIf("EM.TipModConditions", conditions);
+        return parts.Count == 0 ? null : string.Join(" · ", parts);
+    }
+
+    private static string FormatFactor(float v)
+    {
+        if (float.IsNaN(v) || float.IsInfinity(v)) return "0";
+        if (Mathf.Approximately(v, Mathf.Floor(v))) return ((int)v).ToString();
+        return v <= 10f ? v.ToString("F2").TrimEnd('0').TrimEnd('.') : v.ToString("F1");
     }
 }
 

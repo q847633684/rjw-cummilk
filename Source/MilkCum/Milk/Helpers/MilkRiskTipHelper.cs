@@ -31,7 +31,10 @@ public static class MilkRiskTipHelper
 		if (!EqualMilkingSettings.allowMastitis || pawn == null || !pawn.IsLactating()) return 0f;
 		float r = 0f;
 		r += GetLongFullProgress(comp) * 0.45f;
-		r += Mathf.Clamp01(GetHygieneRisk(pawn)) * 0.35f;
+		// 与 causes 列表同门槛：hygiene < 0.15 不计入风险分
+		float hyg = GetHygieneRisk(pawn);
+		if (hyg >= 0.15f)
+			r += Mathf.Clamp01(hyg) * 0.35f;
 		if (HasBreastInjury(pawn)) r += 0.25f;
 		if (EqualMilkingSettings.enableInflammationModel && lact != null)
 		{
@@ -53,37 +56,69 @@ public static class MilkRiskTipHelper
 			return null;
 		var comp = pawn.CompEquallyMilkable();
 		var lact = pawn.LactatingHediffComp();
-		var causes = new List<string>();
+		bool hasMastitis = pawn.health?.hediffSet?.HasHediff(EMDefOf.EM_Mastitis) == true;
 		float longProg = GetLongFullProgress(comp);
+		float hyg = GetHygieneRisk(pawn);
+		bool injury = HasBreastInjury(pawn);
+		bool highInflammation = false;
+
+		var causes = new List<string>();
 		if (longProg >= 0.01f)
 			causes.Add("EM.RiskCauseLongFull".Translate(longProg.ToStringPercent()));
-		float hyg = GetHygieneRisk(pawn);
 		if (hyg >= 0.15f)
 			causes.Add("EM.RiskCauseHygiene".Translate(hyg.ToStringPercent()));
-		if (HasBreastInjury(pawn))
+		if (injury)
 			causes.Add("EM.RiskCauseInjury".Translate());
-		if (EqualMilkingSettings.enableInflammationModel && lact != null)
+		if (EqualMilkingSettings.enableInflammationModel && lact != null && lact.CurrentInflammation > 0.01f)
 		{
 			float crit = Mathf.Max(0.01f, EqualMilkingSettings.inflammationCrit);
 			if (EqualMilkingSettings.enableMilkQuality)
 				crit *= 1f + EqualMilkingSettings.milkQualityProtectionFactor * lact.GetMilkQuality();
 			crit *= Mathf.Max(0.01f, pawn.GetMastitisMtbGeneMultiplier());
+			highInflammation = lact.CurrentInflammation / crit >= 0.3f;
 			causes.Add("EM.RiskCauseInflammation".Translate(
 				lact.CurrentInflammation.ToString("F2"),
 				crit.ToString("F2")));
 		}
-		if (pawn.health?.hediffSet?.HasHediff(EMDefOf.EM_Mastitis) == true)
+		if (hasMastitis)
 			causes.Add("EM.RiskHasMastitis".Translate());
 
 		float risk = EstimateRisk01(pawn, comp, lact);
+		// 无因、无乳腺炎、风险≈0：不占悬停行预算
+		if (!hasMastitis && causes.Count == 0 && risk < 0.01f)
+			return null;
+
+		TaggedString header = "EM.RiskHeader".Translate(risk.ToStringPercent());
+		if (hasMastitis || risk >= 0.6f)
+			header = header.Colorize(ColorLibrary.RedReadable);
+		else if (risk >= 0.3f)
+			header = header.Colorize(new Color(1f, 0.85f, 0.2f));
+
 		var sb = new StringBuilder();
-		sb.AppendLine("EM.RiskHeader".Translate(risk.ToStringPercent()));
+		sb.AppendLine(header);
 		if (causes.Count == 0)
-			sb.Append("EM.RiskNone".Translate());
+			sb.AppendLine("EM.RiskNone".Translate());
 		else
 			foreach (string c in causes)
 				sb.AppendLine("  · " + c);
-		sb.Append("EM.RiskAdvice".Translate());
+
+		// 风险 < 30% 且未患乳腺炎时不显示建议；触发时仅拼实际命中原因
+		if (risk >= 0.3f || hasMastitis)
+		{
+			var advice = new List<string>();
+			if (longProg >= 0.01f)
+				advice.Add("EM.RiskAdviceMilk".Translate());
+			if (hyg >= 0.15f)
+				advice.Add("EM.RiskAdviceHygiene".Translate());
+			if (injury)
+				advice.Add("EM.RiskAdviceInjury".Translate());
+			// 已有乳腺炎，或炎症达「高」档（I/crit≥30%）才建议药膏
+			if (hasMastitis || highInflammation)
+				advice.Add("EM.RiskAdviceSalve".Translate());
+			if (advice.Count > 0)
+				sb.Append("EM.RiskAdvice".Translate(string.Join(" · ", advice)));
+		}
+
 		return sb.ToString().TrimEnd();
 	}
 

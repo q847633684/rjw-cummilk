@@ -214,7 +214,6 @@
     <EM.AlertPipeDisconnectedLabel>挤奶台未接通管道</EM.AlertPipeDisconnectedLabel>
     <EM.AlertPipeDisconnectedDesc>殖民地有泌乳动物，但下列挤奶台未接到牛奶管网储存。接通后动物奶可进管道。</EM.AlertPipeDisconnectedDesc>
     <EM.ProlactinPoolDesc>提高泌乳驱动 L（经耐受 E_tol），随后双池随时间进水。本身不会给予永久泌乳。作为化学品仍会叠加耐受/成瘾。</EM.ProlactinPoolDesc>
-    <EM.TipProducerRules>吸{0}·手{1}·机{2}·食{3}（食0=仅产主）</EM.TipProducerRules>
     <EM.MilkQualityValueFactor>市价 ×{0}</EM.MilkQualityValueFactor>
     <EM.MilkQualityLabelGood>优 {0}</EM.MilkQualityLabelGood>
     <EM.MilkQualityLabelPoor>劣 {0}</EM.MilkQualityLabelPoor>
@@ -229,13 +228,13 @@
     <EM.AlertLactatingButFluidZero>泌乳期但 RJW 胸部流体倍率为 0，无法产奶；请用开发模式 =&gt; RJW：编辑部件 修复。</EM.AlertLactatingButFluidZero>
     <!-- 水池模型 hediff 悬停 -->
     <EM.PoolRemainingDays>剩余天数</EM.PoolRemainingDays>
-    <EM.PoolDaysPrefix>天数：</EM.PoolDaysPrefix>
     <EM.EquivalentDose>等效剂量：{0}</EM.EquivalentDose>
     <EM.EquivalentDoseColumn>等效剂量</EM.EquivalentDoseColumn>
     <EM.ItemProducer>产主：{0}</EM.ItemProducer>
     <EM.ItemAllowedConsumersOwnerOnly>允许使用：仅产主本人</EM.ItemAllowedConsumersOwnerOnly>
     <EM.ItemAllowedConsumers>允许使用：{0}</EM.ItemAllowedConsumers>
     <EM.LactatingStateProducing>产奶中</EM.LactatingStateProducing>
+    <EM.LactatingStateStretching>撑大中</EM.LactatingStateStretching>
     <EM.LactatingStateFullness>池满度：{0}</EM.LactatingStateFullness>
     <EM.LactatingStateFullShrinking>池满回缩中（吸收补充饱食度）</EM.LactatingStateFullShrinking>
     <EM.LactatingStateFull>池满（建议挤奶）</EM.LactatingStateFull>
@@ -287,6 +286,9 @@
     <EM.PoolBreastTotalFlowLine>总流速：{0} / 天</EM.PoolBreastTotalFlowLine>
     <EM.PoolBreastPairSummaryLine1>奶量：{0} / {1}（扩展：{2}）</EM.PoolBreastPairSummaryLine1>
     <EM.PoolBreastPairSummaryLine2>流速：{0} / 天</EM.PoolBreastPairSummaryLine2>
+    <EM.PoolBreastCompactMilk>奶池：{0} / {1}（{2}）· 上限 {3}</EM.PoolBreastCompactMilk>
+    <EM.PoolBreastCompactFlow>流速：{0} / 天</EM.PoolBreastCompactFlow>
+    <EM.PoolBreastCompactSide>{0}：{1} / {2}（{3}）· {4}/天</EM.PoolBreastCompactSide>
     <EM.PoolBreastDevModeOnly>只有 DevMode 才显示</EM.PoolBreastDevModeOnly>
     <EM.PoolBreastMechanismLabel>生产机制:</EM.PoolBreastMechanismLabel>
     <EM.MilkFlowBreastVolume>乳房体积</EM.MilkFlowBreastVolume>
@@ -314,17 +316,39 @@
     <EM.FoodTipLactationFillCycle>挤空再灌满约 {0} 营养</EM.FoodTipLactationFillCycle>
     <EM.FoodTipLactationReabsorb>泌乳回缩吸收：+{0} / 天</EM.FoodTipLactationReabsorb>
     <!-- 精简悬停（哺乳期 / 饱食度） -->
-    <EM.TipStorage>储量 {0} / {1}（{2}）</EM.TipStorage>
-    <EM.TipStorageStretch>储量 {0} / {1}（{2}）· 扩展 {3}</EM.TipStorageStretch>
-    <EM.TipFlow>流速 {0} / 天</EM.TipFlow>
-    <EM.TipFlowFull>流速 0（池满）</EM.TipFlowFull>
-    <EM.TipFlowFullReabsorb>流速 0（池满）· 回缩 +{0}/天</EM.TipFlowFullReabsorb>
-    <EM.TipProduct>产物 {0} ×{1}（≈{2} 营养）</EM.TipProduct>
-    <EM.TipHungerFilling>耗粮 −{0}/天（灌满中）· 满池约 {1}</EM.TipHungerFilling>
-    <EM.TipHungerFull>耗粮 0（池满）· 满池约 {0}</EM.TipHungerFull>
+    <EM.TipFlow>流速：{0} / 天</EM.TipFlow>
+    <EM.TipFlowFull>流速：0（池满）</EM.TipFlowFull>
+    <EM.TipFlowFullReabsorb>流速：0（池满）· 回缩 +{0}/天</EM.TipFlowFullReabsorb>
+    <EM.TipHungerFilling>耗粮：−{0}/天（灌满中）· 满池约 {1} 营养</EM.TipHungerFilling>
+    <EM.TipHungerFull>耗粮：0（池满）· 满池约 {0} 营养</EM.TipHungerFull>
     <EM.TipHungerFillOnly>满池约 {0} 营养</EM.TipHungerFillOnly>
-    <EM.TipCycle>周期 {0} 天</EM.TipCycle>
-    <EM.TipCycleDose>周期 {0} 天 · ≈{1} 剂</EM.TipCycleDose>
+    <EM.TipCycle>周期：{0}</EM.TipCycle>
+    <EM.TipCycleDose>周期：{0} · ≈{1} 剂</EM.TipCycleDose>
+    <EM.TipCycleDoseTol>周期：{0} · ≈{1} 剂（耐受效用 {2}）</EM.TipCycleDoseTol>
+    <EM.TipCycleAbsorb>周期：{0} · 吸收剩 {1} 小时</EM.TipCycleAbsorb>
+    <EM.TipCycleDoseAbsorb>周期：{0} · ≈{1} 剂 · 吸收剩 {2} 小时</EM.TipCycleDoseAbsorb>
+    <EM.TipCycleDoseTolAbsorb>周期：{0} · ≈{1} 剂（耐受效用 {2}）· 吸收剩 {3} 小时</EM.TipCycleDoseTolAbsorb>
+    <EM.TipStateStorage>状态：{0} · {1} / {2}（{3}）</EM.TipStateStorage>
+    <EM.TipCapAdapt>上限：{0}（适应 +{1}）</EM.TipCapAdapt>
+    <EM.TipCapStretch>上限：{0}</EM.TipCapStretch>
+    <EM.TipFlowEta>流速：{0} / 天 · 约 {1} 至满池</EM.TipFlowEta>
+    <EM.TipFlowMods>修正：{0}</EM.TipFlowMods>
+    <EM.TipProductShort>产物：{0} ×{1}</EM.TipProductShort>
+    <EM.TipQualityShort>质量：{0}</EM.TipQualityShort>
+    <EM.TipEtaDays>{0} 天</EM.TipEtaDays>
+    <EM.TipEtaHours>{0} 小时</EM.TipEtaHours>
+    <EM.TipAbsorbDelay>新药吸收中：剩余 {0} 小时</EM.TipAbsorbDelay>
+    <EM.TipMechEnergy>耗能：{0} / 天</EM.TipMechEnergy>
+    <EM.TipLabelDaysFullness>{0}天 · {1}</EM.TipLabelDaysFullness>
+    <EM.TipLabelPermFullness>{0} · {1}</EM.TipLabelPermFullness>
+    <EM.TipModHunger>饥饿</EM.TipModHunger>
+    <EM.TipModLetdown>喷乳</EM.TipModLetdown>
+    <EM.TipModPressure>压迫</EM.TipModPressure>
+    <EM.TipModConditions>状态</EM.TipModConditions>
+    <EM.TipModGenes>基因</EM.TipModGenes>
+    <EM.TipModMenstruation>经期</EM.TipModMenstruation>
+    <EM.TipModGonadz>雌激素</EM.TipModGonadz>
+    <EM.TipModItem>{0}×{1}</EM.TipModItem>
     <EM.FoodTipLactationCompactFilling>泌乳耗粮 −{0}/天（灌满中）· 满池约 {1}</EM.FoodTipLactationCompactFilling>
     <EM.FoodTipLactationCompactFull>泌乳耗粮 0（池满）· 满池约 {0}</EM.FoodTipLactationCompactFull>
     <EM.FoodTipLactationCompactIdle>泌乳 · 满池约 {0} 营养</EM.FoodTipLactationCompactIdle>
@@ -378,9 +402,13 @@
     <EM.RiskCauseLongFull>奶池过满过久（{0}）</EM.RiskCauseLongFull>
     <EM.RiskCauseHygiene>卫生不佳（{0}）</EM.RiskCauseHygiene>
     <EM.RiskCauseInjury>躯干/胸部受伤</EM.RiskCauseInjury>
-    <EM.RiskCauseInflammation>炎症 I={0} / 阈值 {1}</EM.RiskCauseInflammation>
+    <EM.RiskCauseInflammation>炎症累积：{0} / {1}</EM.RiskCauseInflammation>
     <EM.RiskHasMastitis>已有乳腺炎</EM.RiskHasMastitis>
-    <EM.RiskAdvice>建议：尽快挤奶、改善卫生、处理伤口，或使用乳腺炎药膏。</EM.RiskAdvice>
+    <EM.RiskAdvice>建议：{0}</EM.RiskAdvice>
+    <EM.RiskAdviceMilk>尽快挤奶</EM.RiskAdviceMilk>
+    <EM.RiskAdviceHygiene>改善卫生</EM.RiskAdviceHygiene>
+    <EM.RiskAdviceInjury>处理伤口</EM.RiskAdviceInjury>
+    <EM.RiskAdviceSalve>使用乳腺炎药膏</EM.RiskAdviceSalve>
     <EM.WeirdMilkPressureLetterLabel>诡秘乳压</EM.WeirdMilkPressureLetterLabel>
     <EM.WeirdMilkPressureLetterText>{PAWN_nameDef} 因长期胀满且未治乳腺炎，出现了诡异的压迫感。</EM.WeirdMilkPressureLetterText>
     <EM.AlertNearOverflowLine>{0}：满度 {1}，风险 {2}</EM.AlertNearOverflowLine>

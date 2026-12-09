@@ -214,7 +214,6 @@
     <EM.AlertPipeDisconnectedLabel>Milking station not piped</EM.AlertPipeDisconnectedLabel>
     <EM.AlertPipeDisconnectedDesc>Colony animals are lactating, but these milking stations are not connected to a milk pipe storage. Animal milk can go into the pipe network when connected.</EM.AlertPipeDisconnectedDesc>
     <EM.ProlactinPoolDesc>Raises lactation drive L (after tolerance E_tol), which fills the dual milk pools over time. Does not by itself grant permanent lactation. Stacks with tolerance/addiction as chemical.</EM.ProlactinPoolDesc>
-    <EM.TipProducerRules>Suckle {0} · hand {1} · machine {2} · eat {3} (eat 0 = owner only)</EM.TipProducerRules>
     <EM.MilkQualityValueFactor>market ×{0}</EM.MilkQualityValueFactor>
     <EM.MilkQualityLabelGood>quality {0}</EM.MilkQualityLabelGood>
     <EM.MilkQualityLabelPoor>poor {0}</EM.MilkQualityLabelPoor>
@@ -229,13 +228,13 @@
     <EM.AlertLactatingButFluidZero>Lactating but RJW breast fluid multiplier 0; use Dev Mode, RJW: Edit parts.</EM.AlertLactatingButFluidZero>
     <!-- 水池模型 hediff 悬停 -->
     <EM.PoolRemainingDays>Remaining days</EM.PoolRemainingDays>
-    <EM.PoolDaysPrefix>Days: </EM.PoolDaysPrefix>
     <EM.EquivalentDose>Equivalent dose: {0}</EM.EquivalentDose>
     <EM.EquivalentDoseColumn>Equiv. dose</EM.EquivalentDoseColumn>
     <EM.ItemProducer>Producer: {0}</EM.ItemProducer>
     <EM.ItemAllowedConsumersOwnerOnly>Allowed: owner only</EM.ItemAllowedConsumersOwnerOnly>
     <EM.ItemAllowedConsumers>Allowed: {0}</EM.ItemAllowedConsumers>
     <EM.LactatingStateProducing>Producing</EM.LactatingStateProducing>
+    <EM.LactatingStateStretching>Stretching</EM.LactatingStateStretching>
     <EM.LactatingStateFullness>Pool fullness: {0}</EM.LactatingStateFullness>
     <EM.LactatingStateFullShrinking>Pool full, shrinking (reabsorbed milk adds to food)</EM.LactatingStateFullShrinking>
     <EM.LactatingStateFull>Pool full (consider milking)</EM.LactatingStateFull>
@@ -288,6 +287,9 @@
     <EM.PoolBreastTotalFlowLine>Total flow: {0} / day</EM.PoolBreastTotalFlowLine>
     <EM.PoolBreastPairSummaryLine1>Milk: {0} / {1} (stretched: {2})</EM.PoolBreastPairSummaryLine1>
     <EM.PoolBreastPairSummaryLine2>Flow: {0} / day</EM.PoolBreastPairSummaryLine2>
+    <EM.PoolBreastCompactMilk>Pool: {0} / {1} ({2}) · cap {3}</EM.PoolBreastCompactMilk>
+    <EM.PoolBreastCompactFlow>Flow: {0} / day</EM.PoolBreastCompactFlow>
+    <EM.PoolBreastCompactSide>{0}: {1} / {2} ({3}) · {4}/day</EM.PoolBreastCompactSide>
     <EM.PoolBreastDevModeOnly>DevMode only</EM.PoolBreastDevModeOnly>
     <EM.PoolBreastMechanismLabel>Mechanism:</EM.PoolBreastMechanismLabel>
     <EM.MilkFlowBreastVolume>Breast volume</EM.MilkFlowBreastVolume>
@@ -315,17 +317,39 @@
     <EM.FoodTipLactationFillCycle>≈ {0} nutrition per empty→full refill</EM.FoodTipLactationFillCycle>
     <EM.FoodTipLactationReabsorb>Lactation reabsorb: +{0} / day</EM.FoodTipLactationReabsorb>
     <!-- Compact tips (lactating / food need) -->
-    <EM.TipStorage>Milk {0} / {1} ({2})</EM.TipStorage>
-    <EM.TipStorageStretch>Milk {0} / {1} ({2}) · stretch {3}</EM.TipStorageStretch>
-    <EM.TipFlow>Flow {0} / day</EM.TipFlow>
-    <EM.TipFlowFull>Flow 0 (full)</EM.TipFlowFull>
-    <EM.TipFlowFullReabsorb>Flow 0 (full) · reabsorb +{0}/day</EM.TipFlowFullReabsorb>
-    <EM.TipProduct>Yield {0} ×{1} (≈{2} nutrition)</EM.TipProduct>
-    <EM.TipHungerFilling>Hunger −{0}/day (filling) · ≈{1} per full cycle</EM.TipHungerFilling>
-    <EM.TipHungerFull>Hunger 0 (full) · ≈{0} per full cycle</EM.TipHungerFull>
+    <EM.TipFlow>Flow: {0} / day</EM.TipFlow>
+    <EM.TipFlowFull>Flow: 0 (full)</EM.TipFlowFull>
+    <EM.TipFlowFullReabsorb>Flow: 0 (full) · reabsorb +{0}/day</EM.TipFlowFullReabsorb>
+    <EM.TipHungerFilling>Hunger: −{0}/day (filling) · ≈{1} nutrition per full cycle</EM.TipHungerFilling>
+    <EM.TipHungerFull>Hunger: 0 (full) · ≈{0} nutrition per full cycle</EM.TipHungerFull>
     <EM.TipHungerFillOnly>≈ {0} nutrition per full cycle</EM.TipHungerFillOnly>
-    <EM.TipCycle>Cycle {0} days</EM.TipCycle>
-    <EM.TipCycleDose>Cycle {0} days · ≈{1} doses</EM.TipCycleDose>
+    <EM.TipCycle>Cycle: {0}</EM.TipCycle>
+    <EM.TipCycleDose>Cycle: {0} · ≈{1} doses</EM.TipCycleDose>
+    <EM.TipCycleDoseTol>Cycle: {0} · ≈{1} doses (drug effect {2})</EM.TipCycleDoseTol>
+    <EM.TipCycleAbsorb>Cycle: {0} · absorb {1} h left</EM.TipCycleAbsorb>
+    <EM.TipCycleDoseAbsorb>Cycle: {0} · ≈{1} doses · absorb {2} h left</EM.TipCycleDoseAbsorb>
+    <EM.TipCycleDoseTolAbsorb>Cycle: {0} · ≈{1} doses (drug effect {2}) · absorb {3} h left</EM.TipCycleDoseTolAbsorb>
+    <EM.TipStateStorage>Status: {0} · {1} / {2} ({3})</EM.TipStateStorage>
+    <EM.TipCapAdapt>Cap: {0} (adapt +{1})</EM.TipCapAdapt>
+    <EM.TipCapStretch>Cap: {0}</EM.TipCapStretch>
+    <EM.TipFlowEta>Flow: {0} / day · ~{1} to full</EM.TipFlowEta>
+    <EM.TipFlowMods>Mods: {0}</EM.TipFlowMods>
+    <EM.TipProductShort>Product: {0} ×{1}</EM.TipProductShort>
+    <EM.TipQualityShort>Quality: {0}</EM.TipQualityShort>
+    <EM.TipEtaDays>{0} d</EM.TipEtaDays>
+    <EM.TipEtaHours>{0} h</EM.TipEtaHours>
+    <EM.TipAbsorbDelay>Absorbing new dose: {0} h left</EM.TipAbsorbDelay>
+    <EM.TipMechEnergy>Energy: {0} / day</EM.TipMechEnergy>
+    <EM.TipLabelDaysFullness>{0}d · {1}</EM.TipLabelDaysFullness>
+    <EM.TipLabelPermFullness>{0} · {1}</EM.TipLabelPermFullness>
+    <EM.TipModHunger>Hunger</EM.TipModHunger>
+    <EM.TipModLetdown>Letdown</EM.TipModLetdown>
+    <EM.TipModPressure>Pressure</EM.TipModPressure>
+    <EM.TipModConditions>Conditions</EM.TipModConditions>
+    <EM.TipModGenes>Genes</EM.TipModGenes>
+    <EM.TipModMenstruation>Cycle</EM.TipModMenstruation>
+    <EM.TipModGonadz>Estrogen</EM.TipModGonadz>
+    <EM.TipModItem>{0}×{1}</EM.TipModItem>
     <EM.FoodTipLactationCompactFilling>Lactation hunger −{0}/day (filling) · ≈{1} per full cycle</EM.FoodTipLactationCompactFilling>
     <EM.FoodTipLactationCompactFull>Lactation hunger 0 (full) · ≈{0} per full cycle</EM.FoodTipLactationCompactFull>
     <EM.FoodTipLactationCompactIdle>Lactation · ≈{0} nutrition per full cycle</EM.FoodTipLactationCompactIdle>
@@ -379,9 +403,13 @@
     <EM.RiskCauseLongFull>Pool overfull for a while ({0})</EM.RiskCauseLongFull>
     <EM.RiskCauseHygiene>Poor hygiene ({0})</EM.RiskCauseHygiene>
     <EM.RiskCauseInjury>Torso/breast injury</EM.RiskCauseInjury>
-    <EM.RiskCauseInflammation>Inflammation I={0} / crit {1}</EM.RiskCauseInflammation>
+    <EM.RiskCauseInflammation>Inflammation: {0} / {1}</EM.RiskCauseInflammation>
     <EM.RiskHasMastitis>Already has mastitis</EM.RiskHasMastitis>
-    <EM.RiskAdvice>Advice: milk sooner, improve hygiene, treat injury, or apply mastitis salve.</EM.RiskAdvice>
+    <EM.RiskAdvice>Advice: {0}</EM.RiskAdvice>
+    <EM.RiskAdviceMilk>milk sooner</EM.RiskAdviceMilk>
+    <EM.RiskAdviceHygiene>improve hygiene</EM.RiskAdviceHygiene>
+    <EM.RiskAdviceInjury>treat injury</EM.RiskAdviceInjury>
+    <EM.RiskAdviceSalve>apply mastitis salve</EM.RiskAdviceSalve>
     <EM.WeirdMilkPressureLetterLabel>Uncanny milk pressure</EM.WeirdMilkPressureLetterLabel>
     <EM.WeirdMilkPressureLetterText>{PAWN_nameDef} developed an uncanny pressure after prolonged engorgement with untreated mastitis.</EM.WeirdMilkPressureLetterText>
     <EM.AlertNearOverflowLine>{0}: fullness {1}, risk {2}</EM.AlertNearOverflowLine>

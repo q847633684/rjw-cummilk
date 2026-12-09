@@ -1,6 +1,7 @@
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
+using MilkCum.Milk.World;
 using RimWorld;
 using Verse;
 using UnityEngine;
@@ -115,13 +116,12 @@ public class HediffWithComps_EqualMilkingLactating : HediffWithComps
         }
         this.vanillaStage = new HediffStage { fertilityFactor = 0.05f };
     }
-    /// <summary>Stage 名（括号内）：仅当真正不衰减时显示「永久」，否则留空；具体「天数：X」在 CompLabelInBracketsExtra 动态显示。</summary>
+    /// <summary>Stage 名留空；「永久 · 满度%」只由 CompLabelInBracketsExtra 显示，避免与 stage.label 重复。</summary>
     private void GenStage(ref HediffStage stage, float severity, bool isFull, bool isPermanentLactation)
     {
+        _ = isPermanentLactation;
         if (stage == null) { stage = new HediffStage(); }
-        int severityInt = Mathf.FloorToInt(severity);
-        if (severityInt >= 1) { stage.label = isPermanentLactation ? Lang.Permanent : ""; }
-        else { stage.label = ""; }
+        stage.label = "";
         // 额外饥饿/能量改为由 ExtraNutritionPerDay/GetFlowPerDay 与 Need_Food/Need 补丁 1:1 施加，此处不再用 offset 增加饥饿
         stage.hungerRateFactorOffset = 0f;
         stage.fertilityFactor = EqualMilkingSettings.LactationStageFertilityFactor;
@@ -754,29 +754,37 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             bool isShrinking = reabsorbed > 0f;
             float growthSpeed = PawnUtility.BodyResourceGrowthSpeed(Pawn);
 
-            // 精简悬停：状态一行 + 储量/流速/产物/耗粮/周期各一行（详情左右侧在乳房 hediff / DevMode）
+            // 状态与停流/扣粮口径对齐：舒适满但仍在灌撑大 →「撑大中」；硬顶停流才「池满」
+            TaggedString stateLabel;
             if (growthSpeed == 0f)
-                lines.Add("LactatingStoppedBecauseHungry".Translate().Colorize(ColorLibrary.RedReadable));
+                stateLabel = "LactatingStoppedBecauseHungry".Translate().Colorize(ColorLibrary.RedReadable);
+            else if (flowStopped)
+                stateLabel = isShrinking ? "EM.LactatingStateFullShrinking".Translate() : "EM.LactatingStateFull".Translate();
             else if (atComfortFull)
-                lines.Add(isShrinking ? "EM.LactatingStateFullShrinking".Translate() : "EM.LactatingStateFull".Translate());
+                stateLabel = "EM.LactatingStateStretching".Translate();
             else
-                lines.Add("EM.LactatingStateProducing".Translate());
+                stateLabel = "EM.LactatingStateProducing".Translate();
+            string milkStr = totalMilk.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);
+            string maxStr = maxF.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);
+            string pct = (totalMilk / maxF).ToStringPercent();
+            lines.Add("EM.TipStateStorage".Translate(stateLabel, milkStr, maxStr, pct));
 
+            // 适应 → TipCapAdapt；仅撑大硬顶 → TipCapStretch（勿把 ×1.2 误标为适应）
             if (CompEquallyMilkable != null)
             {
-                float baseTotal = Mathf.Max(0.01f, Pawn.GetLeftBreastCapacityFactor() + Pawn.GetRightBreastCapacityFactor());
+                float adaptMult = CompEquallyMilkable.GetAdaptationCapacityMultiplier();
                 float hardCap = CompEquallyMilkable.GetStretchTotalCapacity();
-                string pct = baseTotal >= 0.001f ? (totalMilk / baseTotal).ToStringPercent() : "0%";
-                string milkStr = totalMilk.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);
-                string baseStr = baseTotal.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);
-                string stretchStr = hardCap.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);
-                // 储量：奶量/基础容量（%）· 撑大硬顶（适应后 ×1.2；仅当硬顶>基础时写出）
-                if (hardCap > baseTotal + 0.01f)
-                    lines.Add("EM.TipStorageStretch".Translate(milkStr, baseStr, pct, stretchStr));
-                else
-                    lines.Add("EM.TipStorage".Translate(milkStr, baseStr, pct));
+                string hardStr = hardCap.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);
+                if (adaptMult > 1.005f)
+                {
+                    string adaptPct = ((adaptMult - 1f) * 100f).ToString("F0") + "%";
+                    lines.Add("EM.TipCapAdapt".Translate(hardStr, adaptPct));
+                }
+                else if (hardCap > maxF + 0.01f)
+                    lines.Add("EM.TipCapStretch".Translate(hardStr));
             }
 
+            // 流速 + 预计满池；非 1.0 因子摘要
             if (growthSpeed > 0f)
             {
                 if (flowStopped)
@@ -789,7 +797,21 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
                 else
                 {
                     var b = GetFlowPerDayBreakdown();
-                    lines.Add("EM.TipFlow".Translate(b.TotalFlow.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
+                    string flowStr = b.TotalFlow.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);
+                    if (!atComfortFull && b.TotalFlow > 1E-5f)
+                    {
+                        float daysToFull = (maxF - totalMilk) / b.TotalFlow;
+                        string eta = daysToFull >= 1f
+                            ? "EM.TipEtaDays".Translate(daysToFull.ToString("F1"))
+                            : "EM.TipEtaHours".Translate((daysToFull * 24f).ToString("F1"));
+                        lines.Add("EM.TipFlowEta".Translate(flowStr, eta));
+                    }
+                    else
+                        lines.Add("EM.TipFlow".Translate(flowStr));
+
+                    string mods = BuildFlowModSummary(b);
+                    if (!string.IsNullOrEmpty(mods))
+                        lines.Add("EM.TipFlowMods".Translate(mods));
                 }
             }
 
@@ -797,13 +819,11 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             if (milkDef != null)
             {
                 float estiItems = CompEquallyMilkable != null ? totalMilk : Charge;
-                float estiNutri = estiItems * MilkNutrition.PerPoolUnit(Pawn);
-                string productLine = "EM.TipProduct".Translate(
+                string productLine = "EM.TipProductShort".Translate(
                     milkDef.label,
-                    estiItems.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
-                    estiNutri.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));
+                    estiItems.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));
                 if (EqualMilkingSettings.enableMilkQuality)
-                    productLine += " · " + "EM.MilkQuality".Translate(GetMilkQuality().ToStringPercent());
+                    productLine += " · " + "EM.TipQualityShort".Translate(GetMilkQuality().ToStringPercent());
                 lines.Add(productLine);
             }
 
@@ -823,31 +843,40 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             }
             else if (growthSpeed > 0f && !flowStopped && Pawn.needs?.energy != null)
             {
-                lines.Add("CurrentMechEnergyFallPerDay".Translate() + ": "
-                    + ExtraEnergyPerDay().ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));
+                lines.Add("EM.TipMechEnergy".Translate(
+                    ExtraEnergyPerDay().ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
             }
 
             string daysStr = IsPermanentLactation ? Lang.Permanent : RemainingDays.ToString("F1");
             float oneDoseL = 0.5f * PoolModelConstants.DoseToLFactor;
+            float tolFactor = GetEffectiveDrugFactor();
+            bool showTol = Pawn.health?.hediffSet?.GetFirstHediffOfDef(EMDefOf.EM_Prolactin_Tolerance) != null
+                && tolFactor < 0.99f;
+            int absorbTicks = WorldComponent_EqualMilkingAbsorptionDelay.GetRemainingTicksForPawn(Pawn);
+            string absorbStr = absorbTicks > 0 ? (absorbTicks / 2500f).ToString("F1") : null;
             if (oneDoseL > 0f && currentLactationAmount > 0f)
-                lines.Add("EM.TipCycleDose".Translate(daysStr, (currentLactationAmount / oneDoseL).ToString("F1")));
+            {
+                string doseStr = (currentLactationAmount / oneDoseL).ToString("F1");
+                if (showTol && absorbStr != null)
+                    lines.Add("EM.TipCycleDoseTolAbsorb".Translate(daysStr, doseStr, tolFactor.ToStringPercent(), absorbStr));
+                else if (showTol)
+                    lines.Add("EM.TipCycleDoseTol".Translate(daysStr, doseStr, tolFactor.ToStringPercent()));
+                else if (absorbStr != null)
+                    lines.Add("EM.TipCycleDoseAbsorb".Translate(daysStr, doseStr, absorbStr));
+                else
+                    lines.Add("EM.TipCycleDose".Translate(daysStr, doseStr));
+            }
+            else if (absorbStr != null)
+                lines.Add("EM.TipCycleAbsorb".Translate(daysStr, absorbStr));
             else
                 lines.Add("EM.TipCycle".Translate(daysStr));
 
-            // 产主/名单摘要：吸·手·机·食
-            var milkable = CompEquallyMilkable;
-            if (milkable != null)
-            {
-                int sucklers = milkable.allowedSucklers?.Count(p => p != null && !p.Destroyed) ?? 0;
-                int hand = milkable.allowedHandMilkers?.Count(p => p != null && !p.Destroyed) ?? 0;
-                int mach = milkable.allowedMachineMilkers?.Count(p => p != null && !p.Destroyed) ?? 0;
-                int consumers = milkable.allowedConsumers?.Count(p => p != null && !p.Destroyed) ?? 0;
-                lines.Add(string.Format("EM.TipProducerRules".Translate(), sucklers, hand, mach, consumers));
-            }
-
             string riskBlock = MilkRiskTipHelper.BuildRiskTipBlock(Pawn);
             if (!string.IsNullOrEmpty(riskBlock))
+            {
+                lines.Add("");
                 lines.Add(riskBlock);
+            }
 
             return lines.Count > 0 ? string.Join("\n", lines) : base.CompTipStringExtra;
             }
@@ -858,16 +887,38 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             }
         }
     }
-    /// <summary>括号内保留「天数 + 满度%」，便于一眼看到剩余时间与池满度；悬停展开为 1～4 块详情。</summary>
+
+    /// <summary>流速非 1.0 因子短注（|x-1|≥0.02）。Setting 故意省略，避免默认 ×2 常驻。</summary>
+    private static string BuildFlowModSummary(FlowBreakdown b)
+    {
+        var parts = new List<string>();
+        void AddIf(string key, float v)
+        {
+            if (Mathf.Abs(v - 1f) < 0.02f) return;
+            parts.Add("EM.TipModItem".Translate(key.Translate(), FormatFlowFactor(v)));
+        }
+        AddIf("EM.TipModHunger", b.Hunger);
+        AddIf("EM.TipModLetdown", b.Letdown);
+        AddIf("EM.TipModPressure", b.Pressure);
+        AddIf("EM.TipModConditions", b.Conditions);
+        AddIf("EM.TipModGenes", b.Genes);
+        AddIf("EM.TipModMenstruation", b.Menstruation);
+        AddIf("EM.TipModGonadz", b.Gonadz);
+        return parts.Count == 0 ? null : string.Join(" · ", parts);
+    }
+
+    /// <summary>括号内「天数 · 满度%」，统一标点。</summary>
     public override string CompLabelInBracketsExtra
     {
         get
         {
             float maxF = Mathf.Max(0.01f, CompEquallyMilkable?.maxFullness ?? 1f);
             float fullness = CompEquallyMilkable != null ? CompEquallyMilkable.Fullness : Charge;
-            string sep = ", ";
-            string head = IsPermanentLactation ? sep : ("EM.PoolDaysPrefix".Translate() + RemainingDays.ToString("F1") + sep);
-            return base.CompLabelInBracketsExtra + head + Lang.MilkFullness + ": " + (fullness / maxF).ToStringPercent();
+            string pct = (fullness / maxF).ToStringPercent();
+            string body = IsPermanentLactation
+                ? "EM.TipLabelPermFullness".Translate(Lang.Permanent, pct)
+                : "EM.TipLabelDaysFullness".Translate(RemainingDays.ToString("F1"), pct);
+            return base.CompLabelInBracketsExtra + body;
         }
     }
     public override string CompDebugString()
