@@ -687,11 +687,11 @@ internal class EqualMilkingSettings : ModSettings
 	internal static float LactationStageFertilityFactor =>
 		LactationFertilityUsesVanillaFactor ? VanillaLactationFertilityFactor : 1f;
 
-	/// <summary>玩法预设共用的风险默认。难度预设会在此之后再覆盖。</summary>
+	/// <summary>玩法预设共用的风险默认（与「标准」同档 MTB=18）。难度预设会在此之后再覆盖。</summary>
 	static void ResetPlaystyleRiskDefaults()
 	{
 		allowMastitis = true;
-		mastitisBaseMtbDays = 1.5f;
+		mastitisBaseMtbDays = 18f;
 		overFullnessRiskMultiplier = 1.5f;
 		hygieneRiskMultiplier = 1f;
 		inflammationCrit = 1f;
@@ -707,23 +707,29 @@ internal class EqualMilkingSettings : ModSettings
 		return Mathf.Pow(per, stacks);
 	}
 
-	/// <summary>推荐预设：简单——双池 + 产主 + 膨胀/收集主干；四层外围与 Oscillation/细心情关闭。</summary>
-	public static void ApplyPresetSimple(bool showMessage = true)
+	/// <summary>玩法预设公共主干：风险默认 + 关 Oscillation/细心情 + 开膨胀/塞/射/清洗收集。</summary>
+	static void ApplyCommonPlaystyleDefaults()
 	{
 		ResetPlaystyleRiskDefaults();
+		Cumpilation_EnableOscillationMechanics = false;
+		Cumpilation_EnableOscillationMechanicsForAnimals = false;
+		Cumpilation_EnableProgressingConsumptionThoughts = false;
+		Cumpilation_EnableCumflation = true;
+		Cumpilation_EnableStuffing = true;
+		Cumpilation_EnableBukkake = true;
+		Cumpilation_EnableFluidGatheringWhileCleaning = true;
+	}
+
+	/// <summary>推荐预设：简单——双池 + 产主 + 膨胀/收集主干；四层外围与 Oscillation/细心情关闭；乳腺炎较标准更缓。</summary>
+	public static void ApplyPresetSimple(bool showMessage = true)
+	{
+		ApplyCommonPlaystyleDefaults();
 		SetFourLayerEnabled(false);
 		enableToleranceDynamic = false;
 		rjwSexBoostLetdown = false;
 		rjwSexAddsLactationBoost = false;
 		allowAnimalMastitis = false;
-		Cumpilation_EnableOscillationMechanics = false;
-		Cumpilation_EnableOscillationMechanicsForAnimals = false;
-		Cumpilation_EnableProgressingConsumptionThoughts = false;
-		// 主干保持开启
-		Cumpilation_EnableCumflation = true;
-		Cumpilation_EnableStuffing = true;
-		Cumpilation_EnableBukkake = true;
-		Cumpilation_EnableFluidGatheringWhileCleaning = true;
+		mastitisBaseMtbDays = 30f;
 		selectedPlaystylePreset = PlaystylePreset.Simple;
 		if (showMessage)
 			Messages.Message("EM.PresetSimpleApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
@@ -732,19 +738,12 @@ internal class EqualMilkingSettings : ModSettings
 	/// <summary>推荐预设：写实——一键打开四层模型（压力/喷乳反射/炎症/激素饱和/组织适应/奶质量/耐受动态）；卫星 Oscillation 仍关。</summary>
 	public static void ApplyPresetRealistic(bool showMessage = true)
 	{
-		ResetPlaystyleRiskDefaults();
+		ApplyCommonPlaystyleDefaults();
 		SetFourLayerEnabled(true);
 		enableToleranceDynamic = true;
 		rjwSexBoostLetdown = true;
 		allowAnimalMastitis = false;
 		aiPreferHighFullnessTargets = true;
-		Cumpilation_EnableOscillationMechanics = false;
-		Cumpilation_EnableOscillationMechanicsForAnimals = false;
-		Cumpilation_EnableProgressingConsumptionThoughts = false;
-		Cumpilation_EnableCumflation = true;
-		Cumpilation_EnableStuffing = true;
-		Cumpilation_EnableBukkake = true;
-		Cumpilation_EnableFluidGatheringWhileCleaning = true;
 		selectedPlaystylePreset = PlaystylePreset.Realistic;
 		if (showMessage)
 			Messages.Message("EM.PresetRealisticApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
@@ -753,20 +752,13 @@ internal class EqualMilkingSettings : ModSettings
 	/// <summary>推荐预设：牧场/工业——四层关闭；优先高满度挤奶、动物乳腺炎开；性爱→R 关；管道向玩法不强制开 Oscillation。</summary>
 	public static void ApplyPresetRanch()
 	{
-		ResetPlaystyleRiskDefaults();
+		ApplyCommonPlaystyleDefaults();
 		SetFourLayerEnabled(false);
 		enableToleranceDynamic = false;
 		rjwSexBoostLetdown = false;
 		rjwSexAddsLactationBoost = false;
 		allowAnimalMastitis = true;
 		aiPreferHighFullnessTargets = true;
-		Cumpilation_EnableOscillationMechanics = false;
-		Cumpilation_EnableOscillationMechanicsForAnimals = false;
-		Cumpilation_EnableProgressingConsumptionThoughts = false;
-		Cumpilation_EnableCumflation = true;
-		Cumpilation_EnableStuffing = true;
-		Cumpilation_EnableBukkake = true;
-		Cumpilation_EnableFluidGatheringWhileCleaning = true;
 		selectedPlaystylePreset = PlaystylePreset.Ranch;
 		Messages.Message("EM.PresetRanchApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
 	}
@@ -784,7 +776,7 @@ internal class EqualMilkingSettings : ModSettings
 		Messages.Message("EM.PresetEasyApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
 	}
 
-	/// <summary>难度：标准——等同写实预设。</summary>
+	/// <summary>难度：标准——写实机制 + 标准风险（MTB=18，卫生/满池乘数 1.5）。</summary>
 	public static void ApplyPresetStandard()
 	{
 		ApplyPresetRealistic(showMessage: false);
@@ -836,20 +828,25 @@ internal class EqualMilkingSettings : ModSettings
 		return IsMilkable(pawn.def.defName);
 	}
 	/// <summary>这些产物默认在名字上标产主。已有存档里玩家关掉的标记不会被改回来。</summary>
+	static readonly string[] DefaultTaggedProductDefs =
+	{
+		"Milk", "Cumpilation_Cum", "EM_HumanMilk", "EM_HumanMilkYogurt", "EM_HumanMilkCheese", "EM_HumanMilkMash"
+	};
+
 	internal static bool DefaultTagPawn(string defName)
 	{
-		return defName == "Milk"
-			|| defName == "Cumpilation_Cum"
-			|| defName == "EM_HumanMilk"
-			|| defName == "EM_HumanMilkYogurt"
-			|| defName == "EM_HumanMilkCheese"
-			|| defName == "EM_HumanMilkMash";
+		if (string.IsNullOrEmpty(defName)) return false;
+		for (int i = 0; i < DefaultTaggedProductDefs.Length; i++)
+		{
+			if (DefaultTaggedProductDefs[i] == defName) return true;
+		}
+		return false;
 	}
 
 	private static void EnsureDefaultPawnTags()
 	{
 		productsToTags ??= new Dictionary<string, MilkTag>();
-		foreach (string defName in new[] { "Milk", "Cumpilation_Cum", "EM_HumanMilk", "EM_HumanMilkYogurt", "EM_HumanMilkCheese", "EM_HumanMilkMash" })
+		foreach (string defName in DefaultTaggedProductDefs)
 		{
 			if (DefDatabase<ThingDef>.GetNamedSilentFail(defName) == null) continue;
 			if (!productsToTags.ContainsKey(defName))
@@ -1038,7 +1035,7 @@ internal class EqualMilkingSettings : ModSettings
 public class MilkRiskSettings : IExposable
 {
 	public bool allowMastitis = true;
-	public float mastitisBaseMtbDays = 1.5f;
+	public float mastitisBaseMtbDays = 18f;
 	public float overFullnessRiskMultiplier = 1.5f;
 	public float hygieneRiskMultiplier = 1f;
 	public bool allowToleranceAffectMilk = true;
@@ -1050,7 +1047,7 @@ public class MilkRiskSettings : IExposable
 	public void ExposeData()
 	{
 		Scribe_Values.Look(ref allowMastitis, "EM.AllowMastitis", true);
-		Scribe_Values.Look(ref mastitisBaseMtbDays, "EM.MastitisBaseMtbDays", 1.5f);
+		Scribe_Values.Look(ref mastitisBaseMtbDays, "EM.MastitisBaseMtbDays", 18f);
 		Scribe_Values.Look(ref overFullnessRiskMultiplier, "EM.OverFullnessRiskMultiplier", 1.5f);
 		Scribe_Values.Look(ref hygieneRiskMultiplier, "EM.HygieneRiskMultiplier", 1f);
 		Scribe_Values.Look(ref allowToleranceAffectMilk, "EM.AllowToleranceAffectMilk", true);

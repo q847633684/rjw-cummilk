@@ -53,6 +53,12 @@ public class JobDriver_EquallyMilk : JobDriver_Milk
         if (isEntity)
         {
             this.AddFailCondition(() => Target == null || Target.Destroyed || !Target.IsOnHoldingPlatform);
+            // 平台拆除/禁用/禁入时中断（平台不是 job target，用 FailCondition）
+            this.AddFailCondition(() =>
+            {
+                Thing platform = Target?.ParentHolder as Thing;
+                return platform == null || platform.Destroyed || !platform.Spawned || platform.IsForbidden(pawn);
+            });
         }
         else
         {

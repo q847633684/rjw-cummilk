@@ -21,24 +21,23 @@ public class JobGiver_ActiveSuckle : JobGiver_GetFood
     protected override Job TryGiveJob(Pawn pawn)
     {
 		if (pawn.GetDefaultMilkSetting() == null) { return null; }
+        if (pawn.Map == null) return null;
         if (!pawn.IsColonyPawn() || !pawn.IsHungryOrLowEnergy() || !pawn.CanReserve(pawn, 1, -1, null, false)) { return null; }
         tmpPawns.Clear();
         foreach (Pawn colonyPawn in pawn.Map.AllColonyPawns())
         {
             if (!colonyPawn.AllowedToAutoBreastFeed(pawn))
-            {
                 continue;
-            }
-            if (colonyPawn.LactatingHediffComp() is HediffComp_EqualMilkingLactating lactatingHediff)
-            {
-                if (lactatingHediff.CanActivate
-                    && colonyPawn.CanCasuallyInteractNow(false, true)
-                    && pawn.DistanceTo(colonyPawn) <= 30f
-                    && pawn.CanReserveAndReach(colonyPawn, PathEndMode.OnCell, Danger.Deadly))
-                {
-                    tmpPawns.Add(colonyPawn);
-                }
-            }
+            if (colonyPawn.LactatingHediffComp() is not HediffComp_EqualMilkingLactating lactatingHediff)
+                continue;
+            // CanActivate 跟 Charge；再卡一层池水位，避免刚挤空仍反复派主动吸奶
+            if (!lactatingHediff.CanActivate) continue;
+            if ((colonyPawn.CompEquallyMilkable()?.Fullness ?? 0f) < 0.01f) continue;
+            if (!colonyPawn.CanCasuallyInteractNow(false, true)
+                || pawn.DistanceTo(colonyPawn) > 30f
+                || !pawn.CanReserveAndReach(colonyPawn, PathEndMode.OnCell, Danger.Deadly))
+                continue;
+            tmpPawns.Add(colonyPawn);
         }
         if (tmpPawns.Count > 0 && EMDefOf.EM_ActiveSuckle != null)
         {

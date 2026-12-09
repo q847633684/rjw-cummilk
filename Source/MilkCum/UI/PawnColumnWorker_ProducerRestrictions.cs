@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
@@ -21,19 +20,32 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
 	static readonly Color ButtonBg = new(0.32f, 0.26f, 0.18f, 0.92f);
 	static readonly Color ButtonBorder = new(0.48f, 0.38f, 0.26f, 1f);
 
+	struct CellCache
+	{
+		public int tick;
+		public bool show;
+		public bool showMilk;
+		public bool hasCum;
+		public string summary;
+		public bool selfHand;
+		public bool selfMach;
+		public int suck, hand, mach, eat;
+	}
+
+	struct FlagsCache
+	{
+		public int tick;
+		public bool show;
+		public bool showMilk;
+		public bool hasCum;
+	}
+
+	static readonly Dictionary<int, CellCache> CellCaches = new();
+	static readonly Dictionary<int, FlagsCache> FlagsCaches = new();
+
 	public override void DoCell(Rect rect, Pawn pawn, PawnTable table)
 	{
-		if (!TryGetShowFlags(pawn, out bool showMilk, out bool hasCum)) return;
-		CompEquallyMilkable comp = pawn.CompEquallyMilkable();
-		comp?.EnsureAllowedLists();
-		comp?.EnsureMilkSettings();
-		int suck = CountAlive(comp?.allowedSucklers);
-		int hand = CountAlive(comp?.allowedHandMilkers);
-		int mach = CountAlive(comp?.allowedMachineMilkers);
-		int eat = CountAlive(comp?.allowedConsumers);
-		bool selfHand = comp?.MilkSettings?.allowSelfHand ?? true;
-		bool selfMach = comp?.MilkSettings?.allowSelfMachine ?? true;
-		string listSummary = BuildListSummary(showMilk, suck, hand, mach, eat);
+		if (!TryGetCellCache(pawn, out CellCache c)) return;
 
 		Rect inner = rect.ContractedBy(1f);
 		Widgets.DrawBoxSolid(inner, ButtonBg);
@@ -49,56 +61,118 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
 
 		Text.Font = GameFont.Tiny;
 		float x = inner.x + BadgePad;
-		if (showMilk)
+		if (c.showMilk)
 		{
 			float badgeH = Mathf.Min(16f, inner.height - 4f);
 			float badgeW = Mathf.Max(16f, Text.CalcSize("EM.RestrictColSelfHandShort".Translate()).x + 6f);
 			float badgeW2 = Mathf.Max(16f, Text.CalcSize("EM.RestrictColSelfMachineShort".Translate()).x + 6f);
 			float by = inner.y + (inner.height - badgeH) * 0.5f;
-			DrawSelfBadge(new Rect(x, by, badgeW, badgeH), "EM.RestrictColSelfHandShort".Translate(), selfHand);
+			DrawSelfBadge(new Rect(x, by, badgeW, badgeH), "EM.RestrictColSelfHandShort".Translate(), c.selfHand);
 			x += badgeW + BadgeGap;
-			DrawSelfBadge(new Rect(x, by, badgeW2, badgeH), "EM.RestrictColSelfMachineShort".Translate(), selfMach);
+			DrawSelfBadge(new Rect(x, by, badgeW2, badgeH), "EM.RestrictColSelfMachineShort".Translate(), c.selfMach);
 			x += badgeW2 + BadgePad + 2f;
 		}
 
 		Text.Font = GameFont.Tiny;
 		Text.Anchor = TextAnchor.MiddleLeft;
 		GUI.color = Color.white;
-		Widgets.Label(new Rect(x, inner.y, inner.xMax - x - BadgePad, inner.height), listSummary);
+		Widgets.Label(new Rect(x, inner.y, inner.xMax - x - BadgePad, inner.height), c.summary);
 
 		Text.Font = oldFont;
 		Text.Anchor = oldAnchor;
 		GUI.color = oldColor;
 
 		if (Widgets.ButtonInvisible(rect))
+		{
+			var comp = pawn.CompEquallyMilkable();
+			comp?.EnsureAllowedLists();
+			comp?.EnsureMilkSettings();
+			InvalidateCellCache(pawn);
 			Find.WindowStack.Add(new Window_ProducerRestrictions(pawn));
+		}
 
 		if (Mouse.IsOver(rect))
 		{
 			string listTip;
-			if (showMilk)
-				listTip = string.Format("EM.RestrictColSummaryTip".Translate(), suck, hand, mach, eat);
-			else if (hasCum)
-				listTip = string.Format("EM.RestrictColSummaryEatOnlyCumTip".Translate(), eat);
+			if (c.showMilk)
+				listTip = string.Format("EM.RestrictColSummaryTip".Translate(), c.suck, c.hand, c.mach, c.eat);
+			else if (c.hasCum)
+				listTip = string.Format("EM.RestrictColSummaryEatOnlyCumTip".Translate(), c.eat);
 			else
-				listTip = string.Format("EM.RestrictColSummaryEatOnlyTip".Translate(), eat);
+				listTip = string.Format("EM.RestrictColSummaryEatOnlyTip".Translate(), c.eat);
 			string tip = "EM.ProducerRestrictionsColumnTip".Translate();
-			if (showMilk)
+			if (c.showMilk)
 			{
 				string selfTip = string.Format(
 					"EM.RestrictColSelfTip".Translate(),
-					selfHand ? "EM.RestrictColOn".Translate() : "EM.RestrictColOff".Translate(),
-					selfMach ? "EM.RestrictColOn".Translate() : "EM.RestrictColOff".Translate());
+					c.selfHand ? "EM.RestrictColOn".Translate() : "EM.RestrictColOff".Translate(),
+					c.selfMach ? "EM.RestrictColOn".Translate() : "EM.RestrictColOff".Translate());
 				tip += "\n" + selfTip;
 			}
-			if (hasCum && showMilk)
+			if (c.hasCum && c.showMilk)
 				tip += "\n" + "EM.RestrictColBothPartsTip".Translate();
 			TooltipHandler.TipRegion(rect, tip + "\n\n" + listTip);
 		}
 	}
 
+	static bool TryGetCellCache(Pawn pawn, out CellCache c)
+	{
+		c = default;
+		if (pawn == null) return false;
+		int id = pawn.thingIDNumber;
+		int tick = Find.TickManager.TicksGame;
+		if (CellCaches.TryGetValue(id, out c) && c.tick == tick)
+			return c.show;
+
+		if (!TryGetProducerFlags(pawn, out bool showMilk, out bool hasCum))
+		{
+			c = new CellCache { tick = tick, show = false };
+			CellCaches[id] = c;
+			return false;
+		}
+
+		CompEquallyMilkable comp = pawn.CompEquallyMilkable();
+		int suck = CountAlive(comp?.allowedSucklers);
+		int hand = CountAlive(comp?.allowedHandMilkers);
+		int mach = CountAlive(comp?.allowedMachineMilkers);
+		int eat = CountAlive(comp?.allowedConsumers);
+		c = new CellCache
+		{
+			tick = tick,
+			show = true,
+			showMilk = showMilk,
+			hasCum = hasCum,
+			summary = BuildListSummary(showMilk, suck, hand, mach, eat),
+			selfHand = comp?.MilkSettings?.allowSelfHand ?? true,
+			selfMach = comp?.MilkSettings?.allowSelfMachine ?? true,
+			suck = suck,
+			hand = hand,
+			mach = mach,
+			eat = eat
+		};
+		CellCaches[id] = c;
+		return true;
+	}
+
+	/// <summary>窗口关闭或名单改动后清掉该产主缓存，下帧重算摘要。</summary>
+	internal static void InvalidateCellCache(Pawn pawn)
+	{
+		if (pawn == null) return;
+		int id = pawn.thingIDNumber;
+		CellCaches.Remove(id);
+		FlagsCaches.Remove(id);
+	}
+
 	static int CountAlive(IEnumerable<Pawn> list)
-		=> list?.Count(p => p != null && !p.Destroyed) ?? 0;
+	{
+		if (list == null) return 0;
+		int n = 0;
+		foreach (Pawn p in list)
+		{
+			if (p != null && !p.Destroyed) n++;
+		}
+		return n;
+	}
 
 	static void DrawSelfBadge(Rect r, string text, bool on)
 	{
@@ -138,17 +212,29 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
 
 	/// <summary>人形，或有产奶部位/动物预配置，或有射液生殖器 → 可开指定。</summary>
 	internal static bool ShouldShowFor(Pawn pawn)
-		=> TryGetShowFlags(pawn, out _, out _);
+		=> TryGetProducerFlags(pawn, out _, out _);
 
-	static bool TryGetShowFlags(Pawn pawn, out bool showMilk, out bool hasCum)
+	/// <summary>产奶列 / 射精列显隐；同 tick 缓存，表格与指定窗共用。</summary>
+	internal static bool TryGetProducerFlags(Pawn pawn, out bool showMilk, out bool hasCum)
 	{
 		showMilk = false;
 		hasCum = false;
 		if (pawn?.CompEquallyMilkable() == null) return false;
+
+		int id = pawn.thingIDNumber;
+		int tick = Find.TickManager.TicksGame;
+		if (FlagsCaches.TryGetValue(id, out FlagsCache cached) && cached.tick == tick)
+		{
+			showMilk = cached.showMilk;
+			hasCum = cached.hasCum;
+			return cached.show;
+		}
+
 		showMilk = pawn.ShowsMilkRestrictionColumns();
 		hasCum = pawn.HasOrgasmFluidGenitals();
-		if (pawn.RaceProps?.Humanlike == true) return true;
-		return showMilk || hasCum;
+		bool show = pawn.RaceProps?.Humanlike == true || showMilk || hasCum;
+		FlagsCaches[id] = new FlagsCache { tick = tick, show = show, showMilk = showMilk, hasCum = hasCum };
+		return show;
 	}
 
 	protected override string GetHeaderTip(PawnTable table)

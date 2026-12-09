@@ -215,6 +215,17 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     /// <summary>当前泌乳量 L（规格：基础值 = 总容量，归一化 1）。</summary>
     public float CurrentLactationAmount => currentLactationAmount;
 
+    /// <summary>相对标准催乳素单剂（0.5 severity）的等效剂数；表格列与悬停共用。</summary>
+    public float EquivalentDrugDoses
+    {
+        get
+        {
+            float oneDoseL = 0.5f * PoolModelConstants.DoseToLFactor;
+            if (oneDoseL <= 0f || currentLactationAmount <= 0f) return 0f;
+            return currentLactationAmount / oneDoseL;
+        }
+    }
+
     /// <summary>是否为永久泌乳（基因或动物设置）：L 不衰减；括号阶段名与悬停「剩余时间」均据此显示「永久」。</summary>
     public bool IsPermanentLactation =>
         Pawn.genes?.HasActiveGene(EMDefOf.EM_Permanent_Lactation) == true
@@ -404,14 +415,15 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     }
 
     /// <summary>四层模型：各侧 R 指数衰减；仅保留当前池中存在的 key，避免字典无限增长。</summary>
-    public void DecayLetdownReflex(float deltaTMinutes)
+    /// <param name="validKeys">可选；UpdateMilkPools 已有 entries 时传入，避免再扫乳池。</param>
+    public void DecayLetdownReflex(float deltaTMinutes, HashSet<string> validKeys = null)
     {
         if (!EqualMilkingSettings.enableLetdownReflex || deltaTMinutes <= 0f) return;
         if (letdownReflexByKey == null || letdownReflexByKey.Count == 0) return;
         float lambda = Mathf.Max(0.001f, EqualMilkingSettings.letdownReflexDecayLambda);
         bool boostMode = EqualMilkingSettings.letdownReflexBoostMultiplier > 1f;
         float minR = Mathf.Clamp01(EqualMilkingSettings.letdownReflexMin);
-        var validKeys = Pawn?.GetBreastPoolEntries()?.Select(e => e.Key).ToHashSet();
+        validKeys ??= Pawn?.GetBreastPoolEntries()?.Select(e => e.Key).ToHashSet();
         var keys = letdownReflexByKey.Keys.ToList();
         var toRemove = new List<string>();
         foreach (string key in keys)
@@ -625,7 +637,9 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             // Conditions 加权：权重不含 conditions 本身，否则 sum(w·C)/sum(w·C) 恒≈1
             float sumWeightForConditions = 0f;
             float sumWeightedConditions = 0f;
-            float adaptMult = milkComp.GetAdaptationCapacityMultiplier();
+            float baseMax = entries.Sum(e => e.Capacity);
+            float adaptMult = milkComp.GetAdaptationCapacityMultiplier(baseMax);
+            r.SideWeights = new List<(string key, float weight, float flowMult)>(entries.Count);
             foreach (var e in entries)
             {
                 float conditionsE = Pawn.GetConditionsForSide(e.Key);
@@ -642,8 +656,9 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
                 sumWeightedPressure += e.FlowMultiplier * pressureE * letdownE;
                 sumWeightForConditions += weightSansConditions;
                 sumWeightedConditions += weightSansConditions * conditionsE;
+                r.SideWeights.Add((e.Key, contrib, e.FlowMultiplier));
             }
-            float stretchTotal = milkComp.GetStretchTotalCapacity();
+            float stretchTotal = milkComp.GetStretchTotalCapacity(entries, adaptMult);
             r.Pressure = sumWeightedLetdown >= 1E-5f ? sumWeightedPressure / sumWeightedLetdown : (EqualMilkingSettings.enablePressureFactor ? EqualMilkingSettings.GetPressureFactor(fullness / Mathf.Max(0.001f, stretchTotal)) : (fullness >= stretchTotal ? 0f : 1f));
             r.Letdown = r.RjwSum >= 1E-5f ? sumWeightedLetdown / r.RjwSum : (EqualMilkingSettings.enableLetdownReflex ? GetLetdownReflexFlowMultiplier() : 1f);
             r.Conditions = sumWeightForConditions >= 1E-5f ? sumWeightedConditions / sumWeightForConditions : r.Conditions;
@@ -694,6 +709,8 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         public float RjwSum;
         public float Pressure;
         public float Letdown;
+        /// <summary>各侧权重（conditions×flow×pressure×letdown）与流速倍率；供分对分配总流速，避免再扫一遍。</summary>
+        public List<(string key, float weight, float flowMult)> SideWeights;
     }
 
     /// <summary>健康页乳房行悬停：构建单侧（左或右）产奶效率的因子拆解行；状态、压力、喷乳反射按该侧显示（null 时用总览 b 的值）。</summary>
@@ -848,15 +865,15 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             }
 
             string daysStr = IsPermanentLactation ? Lang.Permanent : RemainingDays.ToString("F1");
-            float oneDoseL = 0.5f * PoolModelConstants.DoseToLFactor;
+            float doses = EquivalentDrugDoses;
             float tolFactor = GetEffectiveDrugFactor();
             bool showTol = Pawn.health?.hediffSet?.GetFirstHediffOfDef(EMDefOf.EM_Prolactin_Tolerance) != null
                 && tolFactor < 0.99f;
             int absorbTicks = WorldComponent_EqualMilkingAbsorptionDelay.GetRemainingTicksForPawn(Pawn);
             string absorbStr = absorbTicks > 0 ? (absorbTicks / 2500f).ToString("F1") : null;
-            if (oneDoseL > 0f && currentLactationAmount > 0f)
+            if (doses > 0f)
             {
-                string doseStr = (currentLactationAmount / oneDoseL).ToString("F1");
+                string doseStr = doses.ToString("F1");
                 if (showTol && absorbStr != null)
                     lines.Add("EM.TipCycleDoseTolAbsorb".Translate(daysStr, doseStr, tolFactor.ToStringPercent(), absorbStr));
                 else if (showTol)

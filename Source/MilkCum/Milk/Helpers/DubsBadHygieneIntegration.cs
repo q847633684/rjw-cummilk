@@ -26,17 +26,23 @@ public static class DubsBadHygieneIntegration
 	private static bool _cachedResolved;
 	private static bool _warnedMissingNeed;
 	private static bool _warnedMissingPawnNeed;
+	private static bool? _cachedModPresent;
 
-	/// <summary>是否检测到已启用的 DBH（全版或 Lite）。须用 IsActive，勿用 GetModWithIdentifier（已安装未启用也会非 null）。</summary>
+	/// <summary>是否检测到已启用的 DBH（全版或 Lite）。须用 IsActive，勿用 GetModWithIdentifier（已安装未启用也会非 null）。结果缓存（运行期 Mod 列表不变）。</summary>
 	public static bool IsDubsBadHygieneModPresent()
 	{
-		if (ModsConfig.IsActive("Dubwise.DubsBadHygiene")) return true;
-		if (ModsConfig.IsActive("Dubwise.DubsBadHygiene.Lite")) return true;
-		if (ModsConfig.IsActive("dubwise.dubsbadhygiene")) return true;
-		return ModLister.AllInstalledMods.Any(m =>
-			m.Active && m.PackageIdPlayerFacing != null
-			&& m.PackageIdPlayerFacing.IndexOf("dubs", System.StringComparison.OrdinalIgnoreCase) >= 0
-			&& m.PackageIdPlayerFacing.IndexOf("hygiene", System.StringComparison.OrdinalIgnoreCase) >= 0);
+		if (_cachedModPresent.HasValue)
+			return _cachedModPresent.Value;
+		bool present =
+			ModsConfig.IsActive("Dubwise.DubsBadHygiene")
+			|| ModsConfig.IsActive("Dubwise.DubsBadHygiene.Lite")
+			|| ModsConfig.IsActive("dubwise.dubsbadhygiene")
+			|| ModLister.AllInstalledMods.Any(m =>
+				m.Active && m.PackageIdPlayerFacing != null
+				&& m.PackageIdPlayerFacing.IndexOf("dubs", System.StringComparison.OrdinalIgnoreCase) >= 0
+				&& m.PackageIdPlayerFacing.IndexOf("hygiene", System.StringComparison.OrdinalIgnoreCase) >= 0);
+		_cachedModPresent = present;
+		return present;
 	}
 
 	/// <summary>DBH 是否已加载（模组在列表或已解析到 Hygiene NeedDef）。用于是否显示设置项。</summary>

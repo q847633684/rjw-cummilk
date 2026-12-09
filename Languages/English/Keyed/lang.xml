@@ -1,4 +1,4 @@
-﻿<LanguageData>
+<LanguageData>
     <Equal_Milking>MilkCum</Equal_Milking>
     <EM.ModName>MilkCum</EM.ModName>
     <EM.ColCreature>Creature</EM.ColCreature>
@@ -20,10 +20,8 @@
     <EM.PresetCustomHint>Custom (manual tweaks). Pick a preset above to re-apply.</EM.PresetCustomHint>
     <EM.Tab.General>Basics</EM.Tab.General>
     <EM.Tab.Races>By race</EM.Tab.Races>
-    <EM.Tab.MilkAndFluids>Milk &amp; fluids</EM.Tab.MilkAndFluids>
     <EM.Tab.Breastfeed>Breastfeed</EM.Tab.Breastfeed>
     <EM.Tab.HealthAndRisk>Health</EM.Tab.HealthAndRisk>
-    <EM.Tab.EfficiencyAndInterface>Efficiency &amp; interface</EM.Tab.EfficiencyAndInterface>
     <EM.Tab.IntegrationAndAdvanced>Mods</EM.Tab.IntegrationAndAdvanced>
     <EM.RjwNotActive>RJW (rim.job.world) is not active — linkage options are hidden.</EM.RjwNotActive>
     <EM.SubTab.Milk>Milk table</EM.SubTab.Milk>
@@ -43,11 +41,7 @@
     <EM.LifeStageBaby>Bb</EM.LifeStageBaby>
     <EM.LifeStageChild>Ch</EM.LifeStageChild>
     <EM.LifeStageAdult>Ad</EM.LifeStageAdult>
-    <EM.Milk_CanBeFed>Can be fed</EM.Milk_CanBeFed>
     <EM.Milk_CanBeFedTip>Allow auto nursing: caregivers may auto-breastfeed this baby/young pawn. Adults only show a checkbox while that race's breastfeeding is enabled; new adults default off. Different from "Specify" (producer whitelist of who may use my milk).</EM.Milk_CanBeFedTip>
-    <EM.SubTab.Efficiency>Efficiency</EM.SubTab.Efficiency>
-    <EM.SectionDesc_Efficiency>Efficiency and milk amount multipliers by lactation severity; consciousness/manipulation/moving gain and cap percent; whether adult female animals are always lactating. Affects only this mod's lactation and milk output.</EM.SectionDesc_Efficiency>
-    <EM.LactationEfficiencyMovedHint>Lactation efficiency and consciousness/manipulation/moving gain are under Integration → Breast &amp; pool, with capacity, flow and remaining days. Only animal "always lactating" remains here.</EM.LactationEfficiencyMovedHint>
     <EM.SectionDesc_RJW>Active when rim.job.world (RJW) is enabled. Controls lactation–breast size, sex need, post-nursing satisfaction, fertility, sex description, and post-sex milk pool boost.</EM.SectionDesc_RJW>
     <EM.SectionDesc_BreastPool>The first option "Lactating enlarges RJW breasts" controls left/right pool capacity and flow source (on = RJW breast data, off = symmetric dual pool, both sides fill together). Below: capacity coefficient, flow multiplier, remaining days, lactation efficiency and gain. See Docs for multi-dose or larger breasts.</EM.SectionDesc_BreastPool>
     <EM.RjwBreastSizeSectionHint>Dual-pool data source (checkbox below; check to enable):</EM.RjwBreastSizeSectionHint>
@@ -65,9 +59,8 @@
     <EM.LactatingGainPercent>Gain offset: {0}</EM.LactatingGainPercent>
     <EM.LactatingEfficiencyMultiplier>Milking &amp; nursing yield multiplier: {0}</EM.LactatingEfficiencyMultiplier>
     <EM.LactatingEfficiencyMultiplierDesc>How much milk one milking or one nursing/suckling yields (default 1.25). Higher = more milk per squeeze or per feed at the same pool fullness. Does not change how fast the pool fills (that is «Flow multiplier» above). More prolactin / higher Lactating stacks = this multiplier stacks more.</EM.LactatingEfficiencyMultiplierDesc>
-    <EM.FedByColumnTip>For the pawn being fed: choose which lactating pawns are allowed to feed this one. Empty list = any; non-empty = only listed.</EM.FedByColumnTip>
-    <EM.ProducerRestrictionsColumn>Self milk + who may suckle / hand-milk / machine-milk / eat products</EM.ProducerRestrictionsColumn>
     <EM.ProducerRestrictionsColumnTip>Top: self hand/machine milking. Table: suckle, hand milk, machine milk, eat products (milk &amp; cum share eat). Different from "Can be fed" on the baby.</EM.ProducerRestrictionsColumnTip>
+    <EM.MilkFullnessColumnTip>Fullness vs base+adapted capacity; can exceed 100% while stretching (up to ~120%).</EM.MilkFullnessColumnTip>
     <EM.ProducerRestrictionsTitle>{0}'s restrictions</EM.ProducerRestrictionsTitle>
     <EM.WhoCanSuckleFromMe>Who can suckle my milk</EM.WhoCanSuckleFromMe>
     <EM.WhoCanSuckleFromMeDefault>First open pre-fills children and partner on suckle only; clearing does not auto-refill. Hand/machine/eat are never pre-filled. Candidates follow Settings → Breastfeed for suckle.</EM.WhoCanSuckleFromMeDefault>
@@ -116,12 +109,9 @@
     <EM.RestrictColPartHand>H{0}</EM.RestrictColPartHand>
     <EM.RestrictColPartMachine>M{0}</EM.RestrictColPartMachine>
     <EM.RestrictColPartEat>E{0}</EM.RestrictColPartEat>
-    <EM.RestrictColSummary>{0}/{1}/{2}/{3}</EM.RestrictColSummary>
     <EM.RestrictColSummaryTip>Others: suckle {0} · hand {1} · machine {2} · eat {3} (eat empty = self only). Click to edit.</EM.RestrictColSummaryTip>
-    <EM.RestrictColSummaryEatOnly>E{0}</EM.RestrictColSummaryEatOnly>
     <EM.RestrictColSummaryEatOnlyTip>Eat-products list: {0} (empty = self only). Click to edit.</EM.RestrictColSummaryEatOnlyTip>
     <EM.RestrictColSummaryEatOnlyCumTip>Eat-cum list: {0} (empty = self only). Click to edit.</EM.RestrictColSummaryEatOnlyCumTip>
-    <EM.FailNotOnSuckleList>You are not on {0}'s suckle list (Milk table → Specify).</EM.FailNotOnSuckleList>
     <EM.FailNotOnMilkList>You are not on {0}'s hand/machine milk list (Milk table → Specify).</EM.FailNotOnMilkList>
     <EM.FailNoMilkingMachine>No reachable milking bench (only machine milking is allowed for this target).</EM.FailNoMilkingMachine>
     <EM.WhoCanUseMyMilkProducts>Who can eat my milk products</EM.WhoCanUseMyMilkProducts>
@@ -131,8 +121,6 @@
     <EM.WhoCanUseMyBothProducts>Who can eat my milk/cum products</EM.WhoCanUseMyBothProducts>
     <EM.WhoCanUseMyBothProductsDefault>Default unchecked = self only. One shared list for milk and cum products. Animals/mechs are not listed.</EM.WhoCanUseMyBothProductsDefault>
     <EM.ProducerRestrictionsHint>Specify window: self hand/machine; others suckle / hand / machine / eat products. Open from the Milk table "Specify" column.</EM.ProducerRestrictionsHint>
-    <EM.HealthTabRestrictionsButton>Who can use my milk / milk or cum products</EM.HealthTabRestrictionsButton>
-    <EM.Specify>Specify</EM.Specify>
     <EM.DrugRoleHint>To enter lactation: Prolactin or Lucilactin. To boost milk output when already lactating: Galactogogues.</EM.DrugRoleHint>
     <EM.AnimalAdultFemaleAlwaysLactating>Animals: adult females always lactating</EM.AnimalAdultFemaleAlwaysLactating>
     <EM.MenuProlactinShow>Menu: show give prolactin to {0}</EM.MenuProlactinShow>
@@ -140,7 +128,6 @@
     <EM.RjwBreastSize>Lactating enlarges RJW breasts</EM.RjwBreastSize>
     <EM.RjwBreastSizeDesc>When on: pool capacity/flow use RJW breast Severity × coefficient and Comp fluid multiplier; lactating adds a virtual +0.15 severity for capacity only (does not rewrite RJW Hediff). When off: still requires breasts, but each pair uses a fixed 0.5+0.5 symmetric dual pool.</EM.RjwBreastSizeDesc>
     <EM.RjwBreastCapacityCoefficient>Breast capacity coefficient: {0}</EM.RjwBreastCapacityCoefficient>
-    <EM.RjwBreastCapacityCoefficientDesc>Left/right pool capacity = RJW breast Severity × this value (1 = unchanged). Tune together with flow multiplier and lactation efficiency.</EM.RjwBreastCapacityCoefficientDesc>
     <EM.RjwBreastCapacityCoefficientDescLong>Left/right pool capacity = RJW breast Severity × this value; total capacity = left + right. Higher = larger pool, longer to fill; default 2 with Severity 0.5 gives total capacity 2. See Docs.</EM.RjwBreastCapacityCoefficientDescLong>
     <EM.DefaultFlowMultiplierForHumanlikeDescLong>Global multiplier for milk flow (pool units/day). With capacity and baseline days, determines fill time and remaining days for a single dose. Default 2 ≈ single dose fills in ~1 game day.</EM.DefaultFlowMultiplierForHumanlikeDescLong>
     <EM.BaselineMilkDurationDays>Drug-induced baseline days: {0}</EM.BaselineMilkDurationDays>
@@ -193,7 +180,6 @@
     <EM.RaceCanAlwaysLactate>Races that can always lactate (defName, comma-separated)</EM.RaceCanAlwaysLactate>
     <EM.RaceCannotLactate>Races that cannot lactate (defName, comma-separated)</EM.RaceCannotLactate>
     <EM.DefaultFlowMultiplierForHumanlike>Flow multiplier: {0}</EM.DefaultFlowMultiplierForHumanlike>
-    <EM.DefaultFlowMultiplierForHumanlikeDesc>Multiplier for milk flow for all pawns (1 = normal). Use with RJW/Race mods for balance.</EM.DefaultFlowMultiplierForHumanlikeDesc>
     <EM.DevModeLactationPanel>Lactation status (DevMode, selected pawn)</EM.DevModeLactationPanel>
     <EM.DevModeNoPawnSelected>No pawn selected. Select a pawn in-game to see L, pool L/R, E, hygiene risk, overflow.</EM.DevModeNoPawnSelected>
     <EM.DevModeNotLactating>{0} is not lactating (no MilkCum lactation hediff).</EM.DevModeNotLactating>
@@ -228,22 +214,13 @@
     <EM.AlertLactatingButFluidZero>Lactating but RJW breast fluid multiplier 0; use Dev Mode, RJW: Edit parts.</EM.AlertLactatingButFluidZero>
     <!-- 水池模型 hediff 悬停 -->
     <EM.PoolRemainingDays>Remaining days</EM.PoolRemainingDays>
-    <EM.EquivalentDose>Equivalent dose: {0}</EM.EquivalentDose>
-    <EM.EquivalentDoseColumn>Equiv. dose</EM.EquivalentDoseColumn>
     <EM.ItemProducer>Producer: {0}</EM.ItemProducer>
     <EM.ItemAllowedConsumersOwnerOnly>Allowed: owner only</EM.ItemAllowedConsumersOwnerOnly>
     <EM.ItemAllowedConsumers>Allowed: {0}</EM.ItemAllowedConsumers>
     <EM.LactatingStateProducing>Producing</EM.LactatingStateProducing>
     <EM.LactatingStateStretching>Stretching</EM.LactatingStateStretching>
-    <EM.LactatingStateFullness>Pool fullness: {0}</EM.LactatingStateFullness>
     <EM.LactatingStateFullShrinking>Pool full, shrinking (reabsorbed milk adds to food)</EM.LactatingStateFullShrinking>
     <EM.LactatingStateFull>Pool full (consider milking)</EM.LactatingStateFull>
-    <EM.MilkFlowStoppedFull>No inflow (pool full)</EM.MilkFlowStoppedFull>
-    <EM.PoolCurrentLactation>Current lactation</EM.PoolCurrentLactation>
-    <EM.MilkFlowPerDay>Milk flow: {0}/day</EM.MilkFlowPerDay>
-    <EM.MilkFlowValuePercent>Milk flow: {0}({1})/day</EM.MilkFlowValuePercent>
-    <EM.MilkFlowValuePercentLine>Total flow: {0} / day ({1})</EM.MilkFlowValuePercentLine>
-    <EM.MilkFlowFactors>  {0}</EM.MilkFlowFactors>
     <EM.MilkFlowDrive>Drive</EM.MilkFlowDrive>
     <EM.MilkFlowHunger>Hunger</EM.MilkFlowHunger>
     <EM.MilkFlowConditions>Conditions</EM.MilkFlowConditions>
@@ -251,71 +228,22 @@
     <EM.MilkFlowSetting>Setting</EM.MilkFlowSetting>
     <EM.MilkFlowMenstruation>Cycle</EM.MilkFlowMenstruation>
     <EM.MilkFlowGonadz>Estrogen</EM.MilkFlowGonadz>
-    <EM.MilkFlowRjw>L+R</EM.MilkFlowRjw>
     <EM.MilkFlowPressure>Pressure</EM.MilkFlowPressure>
     <EM.MilkFlowLetdown>Letdown</EM.MilkFlowLetdown>
     <EM.MilkFlowFactorItem>{0}×{1}</EM.MilkFlowFactorItem>
-    <EM.PoolPairFlowLine>{0}: {1}(Left: {2}; Right: {3})</EM.PoolPairFlowLine>
-    <EM.PoolLeftFlowLine>Left flow: {0} / day</EM.PoolLeftFlowLine>
-    <EM.PoolRightFlowLine>Right flow: {0} / day</EM.PoolRightFlowLine>
-    <LactatingAddedNutritionPerDay>Extra nutrition per day: {0}</LactatingAddedNutritionPerDay>
-    <EM.ReabsorbedNutritionPerDay>Reabsorbed (pool shrinking): +{0} nutrition/day</EM.ReabsorbedNutritionPerDay>
     <EM.ReabsorbNutritionEnabled>Reabsorb nutrition when pool shrinks (add to food need)</EM.ReabsorbNutritionEnabled>
     <EM.ReabsorbNutritionEfficiencyLabel>Reabsorb efficiency: {0}</EM.ReabsorbNutritionEfficiencyLabel>
     <EM.PoolLeftBreast>Left</EM.PoolLeftBreast>
     <EM.PoolRightBreast>Right</EM.PoolRightBreast>
-    <EM.BreastParentLabel>Breasts</EM.BreastParentLabel>
-    <EM.PoolTotalMilkCapacity>Milk: {0} / Capacity: {1}</EM.PoolTotalMilkCapacity>
-    <EM.PoolTotalMilkCapacityFull>Total milk: {0} ({1}) / Capacity {2}({3})</EM.PoolTotalMilkCapacityFull>
-    <EM.PoolTotalMilkCapacityFullLine>Total milk: {0} / {1} (stretched cap: {2})</EM.PoolTotalMilkCapacityFullLine>
-    <EM.PoolBreastMilkBaseStretch>Milk {0} / base {1}, stretched {2}</EM.PoolBreastMilkBaseStretch>
-    <EM.PoolBreastMilkCap>Milk: {0} ({1}) / Cap {2}({3})</EM.PoolBreastMilkCap>
-    <EM.PoolBreastFlowEfficiency>Left: {0}({1})/day Right: {2}({3})/day</EM.PoolBreastFlowEfficiency>
-    <EM.PoolPairEfficiencyHeader>Pair milk flow: {0}({1}%)/day</EM.PoolPairEfficiencyHeader>
-    <EM.PoolLeftEfficiencyHeader>Left milk flow: {0}({1}%)/day</EM.PoolLeftEfficiencyHeader>
-    <EM.PoolRightEfficiencyHeader>Right milk flow: {0}({1}%)/day</EM.PoolRightEfficiencyHeader>
     <EM.PoolEfficiencyFactorsBracket>({0})</EM.PoolEfficiencyFactorsBracket>
-    <EM.PoolBreastSectionHeader>[{0}]</EM.PoolBreastSectionHeader>
-    <EM.PoolSectionStorage>Storage</EM.PoolSectionStorage>
-    <EM.PoolSectionFlow>Flow</EM.PoolSectionFlow>
-    <EM.PoolSectionProduct>Product</EM.PoolSectionProduct>
-    <EM.PoolSectionConsumption>Consumption</EM.PoolSectionConsumption>
-    <EM.PoolSectionCycle>Cycle</EM.PoolSectionCycle>
-    <EM.PoolBreastSummaryLabel>Total</EM.PoolBreastSummaryLabel>
-    <EM.PoolBreastTotalMilkLine>Total milk: {0} / {1} ({2})</EM.PoolBreastTotalMilkLine>
-    <EM.PoolBreastStretchCapLine>Stretched cap: {0}</EM.PoolBreastStretchCapLine>
-    <EM.PoolBreastTotalFlowLine>Total flow: {0} / day</EM.PoolBreastTotalFlowLine>
-    <EM.PoolBreastPairSummaryLine1>Milk: {0} / {1} (stretched: {2})</EM.PoolBreastPairSummaryLine1>
-    <EM.PoolBreastPairSummaryLine2>Flow: {0} / day</EM.PoolBreastPairSummaryLine2>
     <EM.PoolBreastCompactMilk>Pool: {0} / {1} ({2}) · cap {3}</EM.PoolBreastCompactMilk>
     <EM.PoolBreastCompactFlow>Flow: {0} / day</EM.PoolBreastCompactFlow>
     <EM.PoolBreastCompactSide>{0}: {1} / {2} ({3}) · {4}/day</EM.PoolBreastCompactSide>
     <EM.PoolBreastDevModeOnly>DevMode only</EM.PoolBreastDevModeOnly>
-    <EM.PoolBreastMechanismLabel>Mechanism:</EM.PoolBreastMechanismLabel>
     <EM.MilkFlowBreastVolume>Breast volume</EM.MilkFlowBreastVolume>
-    <EM.PoolBreastPairSummary>Total: milk {0} / cap {1}({2}) / flow {3}/day</EM.PoolBreastPairSummary>
-    <EM.PoolBreastSideMilk>Milk: {0} ({1})</EM.PoolBreastSideMilk>
-    <EM.PoolBreastSideMilkLine>Milk: {0} / {1} ({2})</EM.PoolBreastSideMilkLine>
-    <EM.PoolBreastSideCap>Cap: {0}({1})</EM.PoolBreastSideCap>
-    <EM.PoolBreastSideCapMax>Cap max: {0}</EM.PoolBreastSideCapMax>
-    <EM.PoolBreastSideFlow>Flow: {0}/day</EM.PoolBreastSideFlow>
-    <EM.PoolBreastSideFlowLine>Flow: {0} / day</EM.PoolBreastSideFlowLine>
-    <EM.PoolBreastFactorsLabel>Factors:</EM.PoolBreastFactorsLabel>
     <EM.MilkFlowFactorLine>{0} ×{1}</EM.MilkFlowFactorLine>
     <EM.PoolBreastLabelSuffix>: </EM.PoolBreastLabelSuffix>
     <EM.MilkQuality>Milk quality: {0}</EM.MilkQuality>
-    <EM.LactatingProductRate>Product rate: {0} x{1}</EM.LactatingProductRate>
-    <EM.LactatingProductLine>{0}: x{1}</EM.LactatingProductLine>
-    <EM.LactatingProductNutritionLine>≈ {0} nutrition if gathered/drunk</EM.LactatingProductNutritionLine>
-    <EM.LactatingExtraNutrition>Extra nutrition: {0} / day</EM.LactatingExtraNutrition>
-    <EM.LactatingExtraNutritionShort>Extra nutrition: {0} / day</EM.LactatingExtraNutritionShort>
-    <EM.LactatingExtraNutritionInstant>Extra nutrition (instant, pool filling): {0} / day</EM.LactatingExtraNutritionInstant>
-    <EM.LactatingExtraNutritionFillCycle>≈ {0} nutrition to refill empty→full once (not daily rate)</EM.LactatingExtraNutritionFillCycle>
-    <EM.LactatingExtraNutritionPoolFull>Extra nutrition: 0 (pool full — not draining hunger)</EM.LactatingExtraNutritionPoolFull>
-    <EM.FoodTipLactationExtra>Lactation extra hunger: -{0} / day (while pool filling)</EM.FoodTipLactationExtra>
-    <EM.FoodTipLactationPoolFull>Lactation: pool full — no extra hunger drain</EM.FoodTipLactationPoolFull>
-    <EM.FoodTipLactationFillCycle>≈ {0} nutrition per empty→full refill</EM.FoodTipLactationFillCycle>
-    <EM.FoodTipLactationReabsorb>Lactation reabsorb: +{0} / day</EM.FoodTipLactationReabsorb>
     <!-- Compact tips (lactating / food need) -->
     <EM.TipFlow>Flow: {0} / day</EM.TipFlow>
     <EM.TipFlowFull>Flow: 0 (full)</EM.TipFlowFull>
@@ -338,7 +266,6 @@
     <EM.TipQualityShort>Quality: {0}</EM.TipQualityShort>
     <EM.TipEtaDays>{0} d</EM.TipEtaDays>
     <EM.TipEtaHours>{0} h</EM.TipEtaHours>
-    <EM.TipAbsorbDelay>Absorbing new dose: {0} h left</EM.TipAbsorbDelay>
     <EM.TipMechEnergy>Energy: {0} / day</EM.TipMechEnergy>
     <EM.TipLabelDaysFullness>{0}d · {1}</EM.TipLabelDaysFullness>
     <EM.TipLabelPermFullness>{0} · {1}</EM.TipLabelPermFullness>
@@ -354,29 +281,24 @@
     <EM.FoodTipLactationCompactFull>Lactation hunger 0 (full) · ≈{0} nutrition per full cycle</EM.FoodTipLactationCompactFull>
     <EM.FoodTipLactationCompactIdle>Lactation · ≈{0} nutrition per full cycle</EM.FoodTipLactationCompactIdle>
     <EM.FoodTipLactationReabsorbShort>reabsorb +{0}/day</EM.FoodTipLactationReabsorbShort>
-    <EM.PoolRemainingDaysLine>Remaining days: {0}</EM.PoolRemainingDaysLine>
     <EM.AbsorptionDelayRemaining>Time remaining: {0}</EM.AbsorptionDelayRemaining>
     <EM.AbsorptionDelayMinutes>{0} minutes</EM.AbsorptionDelayMinutes>
     <EM.AbsorptionDelayHours>{0} hours</EM.AbsorptionDelayHours>
     <!-- Cum bucket link to bed (Cumpilation) -->
     <EM_CumBucket_LinkBed>Link to bed</EM_CumBucket_LinkBed>
-    <EM_CumBucket_LinkBed_Desc>Link this cum bucket to a bed. When empty, only the bed owner can use it; when occupied, others get "not their cum bucket". Shared bedroom (multiple beds in room) = everyone can use, output is mixed cum.</EM_CumBucket_LinkBed_Desc>
+    <EM_CumBucket_LinkBed_Desc>Link this cum bucket to a bed. When empty, only the bed owner can use it; when occupied, others ignore it and look for another bucket. Shared bedroom (multiple beds in room) = everyone can use, output is mixed cum.</EM_CumBucket_LinkBed_Desc>
     <EM_CumBucket_UnlinkBed>Unlink bed</EM_CumBucket_UnlinkBed>
     <EM_CumBucket_UnlinkBed_Desc>Unlink this bucket from the bed; anyone can use it afterwards.</EM_CumBucket_UnlinkBed_Desc>
     <EM_CumBucket_NotLinked>Not linked (anyone can use)</EM_CumBucket_NotLinked>
     <EM_CumBucket_SharedRoom>Shared bedroom (everyone can use, mixed cum)</EM_CumBucket_SharedRoom>
     <EM_CumBucket_Owner>Owner: {0}</EM_CumBucket_Owner>
     <EM_CumBucket_UnassignedBed>Linked bed has no owner</EM_CumBucket_UnassignedBed>
-    <EM_CumBucket_NotYours>{0} cannot use: not their cum bucket (already occupied).</EM_CumBucket_NotYours>
     <EM_CumBucket_CannotLinkNotOwner>The cum in the bucket does not belong to the bed owner; cannot link.</EM_CumBucket_CannotLinkNotOwner>
     <EM_CumBucket_SelectBed>Select bed to link</EM_CumBucket_SelectBed>
     <EM_CumBucket_BedsInRoom>Beds in same room</EM_CumBucket_BedsInRoom>
     <EM_CumBucket_BedsElsewhere>Other beds</EM_CumBucket_BedsElsewhere>
     <EM_CumBucket_NoBeds>No beds on this map.</EM_CumBucket_NoBeds>
-    <EM.Milk_Dev>Lactating (Dev)</EM.Milk_Dev>
-    <EM.Milk_SealCum>Seal</EM.Milk_SealCum>
     <EM.Milk_SealCumTip>Whether to seal and prevent natural cum leakage. Only for humanlike pawns with vagina.</EM.Milk_SealCumTip>
-    <EM.Milk_AllowDeflate>Allow deflate</EM.Milk_AllowDeflate>
     <EM.Milk_AllowDeflateTip>Whether this pawn may take deflate jobs (to bucket / clean / ground). Off = no auto deflate.</EM.Milk_AllowDeflateTip>
     <EM.SectionDesc_OptionalBridges>Optional mod bridges</EM.SectionDesc_OptionalBridges>
     <EM.SectionDesc_OptionalBridgesDesc>Soft links to Privacy Please, Menstruation, Sexperience, Quirks, and DBH hot springs. Safe to leave on; no-ops if those mods are absent.</EM.SectionDesc_OptionalBridgesDesc>
@@ -413,16 +335,13 @@
     <EM.WeirdMilkPressureLetterLabel>Uncanny milk pressure</EM.WeirdMilkPressureLetterLabel>
     <EM.WeirdMilkPressureLetterText>{PAWN_nameDef} developed an uncanny pressure after prolonged engorgement with untreated mastitis.</EM.WeirdMilkPressureLetterText>
     <EM.AlertNearOverflowLine>{0}: fullness {1}, risk {2}</EM.AlertNearOverflowLine>
-    <EM.PresetEasy>Easy</EM.PresetEasy>
-    <EM.PresetEasyDesc>Weak mastitis, four-layer off, prefer milking full pools.</EM.PresetEasyDesc>
     <EM.PresetEasyApplied>Applied Easy difficulty preset.</EM.PresetEasyApplied>
-    <EM.PresetStandard>Standard</EM.PresetStandard>
-    <EM.PresetStandardDesc>Realistic four-layer + moderate mastitis MTB.</EM.PresetStandardDesc>
     <EM.PresetStandardApplied>Applied Standard difficulty preset.</EM.PresetStandardApplied>
-    <EM.PresetHardcore>Hardcore</EM.PresetHardcore>
-    <EM.PresetHardcoreDesc>Short MTB, high risk multipliers, animal mastitis on.</EM.PresetHardcoreDesc>
     <EM.PresetHardcoreApplied>Applied Hardcore difficulty preset.</EM.PresetHardcoreApplied>
     <MilkFullness>Milk fullness</MilkFullness>
     <SomeonesRoom>{PAWN_labelShort}'s {1}</SomeonesRoom>
     <Fluid_Multiplier_Zero>Fluid multiplier is zero</Fluid_Multiplier_Zero>
+    <!-- Keyed fallback when HediffDef.description empty (DefInjected usually supplies it) -->
+    <EM_Prolactin_Tolerance.description>Developing tolerance to Prolactin. Reduces drug effect and increases daily lactation severity decay; tolerance recovers after stopping the drug. At high tolerance (≥75%), long-term use may risk kidney damage (~once per 180 days on average).</EM_Prolactin_Tolerance.description>
+    <LactatingStoppedBecauseHungry>Stopped producing milk due to malnutrition.</LactatingStoppedBecauseHungry>
 </LanguageData>

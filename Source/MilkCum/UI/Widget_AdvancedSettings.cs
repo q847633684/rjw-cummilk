@@ -233,7 +233,8 @@ public class Widget_AdvancedSettings
 		EqualMilkingSettings.allowMastitis = allowMastitis;
 		SettingsUi.Checkbox(list, filter, "EM.AllowAnimalMastitis", ref EqualMilkingSettings.allowAnimalMastitis, "EM.AllowAnimalMastitisDesc");
 		float mastitisBaseMtbDays = EqualMilkingSettings.mastitisBaseMtbDays;
-		SettingsUi.Slider(list, filter, "EM.MastitisBaseMtbDays", ref mastitisBaseMtbDays, new FloatRange(0.2f, 10f), 0.1f,
+		// 上限需盖住轻松预设 ≥45；旧 10 会在打开本页时把预设写回钳死。
+		SettingsUi.Slider(list, filter, "EM.MastitisBaseMtbDays", ref mastitisBaseMtbDays, new FloatRange(0.2f, 60f), 0.1f,
 			labelFmt: v => "EM.MastitisBaseMtbDays".Translate(v.ToString("F1")));
 		EqualMilkingSettings.mastitisBaseMtbDays = mastitisBaseMtbDays;
 		float overFullnessRiskMultiplier = EqualMilkingSettings.overFullnessRiskMultiplier;

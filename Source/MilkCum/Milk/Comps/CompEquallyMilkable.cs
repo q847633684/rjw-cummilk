@@ -99,6 +99,12 @@ public class CompEquallyMilkable : CompMilkable
     {
         var entries = Pawn?.GetBreastPoolEntries();
         float baseMax = entries != null && entries.Count > 0 ? entries.Sum(e => e.Capacity) : 0f;
+        return GetAdaptationCapacityMultiplier(baseMax);
+    }
+
+    /// <summary>已有 baseMax（各侧 Capacity 之和）时避免再扫一遍乳池条目。</summary>
+    public float GetAdaptationCapacityMultiplier(float baseMax)
+    {
         if (baseMax < 0.01f) return 1f;
         return Mathf.Max(1f, (baseMax + Mathf.Max(0f, capacityAdaptation)) / baseMax);
     }
@@ -109,9 +115,23 @@ public class CompEquallyMilkable : CompMilkable
         var entries = Pawn?.GetBreastPoolEntries();
         if (entries == null || entries.Count == 0)
             return Mathf.Max(0.01f, maxFullness * PoolModelConstants.StretchCapFactor);
-        float mult = GetAdaptationCapacityMultiplier();
-        return entries.Sum(e => e.Capacity * mult * PoolModelConstants.StretchCapFactor);
+        float baseMax = entries.Sum(e => e.Capacity);
+        return GetStretchTotalCapacity(entries, GetAdaptationCapacityMultiplier(baseMax));
     }
+
+    /// <summary>已有 entries / adaptMult 时避免再扫乳池。</summary>
+    public float GetStretchTotalCapacity(IReadOnlyList<BreastPoolEntry> entries, float adaptMult)
+    {
+        if (entries == null || entries.Count == 0)
+            return Mathf.Max(0.01f, maxFullness * PoolModelConstants.StretchCapFactor);
+        float sum = 0f;
+        for (int i = 0; i < entries.Count; i++)
+            sum += entries[i].Capacity * adaptMult * PoolModelConstants.StretchCapFactor;
+        return sum;
+    }
+
+    /// <summary>舒适满阈值（胀满 hediff / ticksFullPool）：0.95 × maxFullness（含适应，不含撑大）。</summary>
+    public float ComfortFullThreshold => 0.95f * maxFullness;
 
     /// <summary>扣粮/悬停「池满停产」：已达撑大硬顶，且关压力（开压力时硬顶后仍有微量溢出产奶，继续扣粮）。</summary>
     public bool IsPoolFullForNutrition()
@@ -127,29 +147,50 @@ public class CompEquallyMilkable : CompMilkable
         return breastFullness.TryGetValue(key, out float v) ? v : 0f;
     }
 
-    /// <summary>回缩吸收：当前若有任一侧水位超过基础容量，每 60 tick 会回缩一部分（不溢出）；本方法将该回缩量折算为「每日补充营养」，供 Need_Food 补丁增加饱食度。仅当设置开启且存在回缩时返回 &gt; 0。</summary>
+    /// <summary>最近一次 UpdateMilkPools 按实际 deltaTicks 折算的回缩营养/天；同 tick 内 Tooltip 直读。</summary>
+    private float cachedReabsorbNutritionPerDay;
+    private int cachedReabsorbTick = -1;
+
+    /// <summary>回缩保留系数（每 60 tick 一步）：(1−ShrinkPerStep)×健康度。</summary>
+    private static float GetShrinkRetentionPerStep(Pawn pawn)
+    {
+        float healthPercent = 1f;
+        if (pawn?.health?.summaryHealth != null)
+            healthPercent = Mathf.Clamp(pawn.health.summaryHealth.SummaryHealthPercent, 0.2f, 1f);
+        return (1f - PoolModelConstants.ShrinkPerStep) * healthPercent;
+    }
+
+    /// <summary>一步回缩会从超基础容量部分吸回的池单位量（未乘营养系数）。</summary>
+    private float ComputeReabsorbPoolThisStep(IReadOnlyList<BreastPoolEntry> entries, float adaptMult, float shrinkFactor)
+    {
+        if (breastFullness == null || entries == null || entries.Count == 0) return 0f;
+        float reabsorbed = 0f;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var e = entries[i];
+            if (!breastFullness.TryGetValue(e.Key, out float cur)) continue;
+            float baseCap = e.Capacity * adaptMult;
+            if (cur <= baseCap) continue;
+            float next = baseCap + (cur - baseCap) * shrinkFactor;
+            reabsorbed += cur - next;
+        }
+        return reabsorbed;
+    }
+
+    /// <summary>回缩吸收：超基础容量部分回缩折算为每日补充营养。同 tick 内优先用 UpdateMilkPools 缓存（含 LOD 步进）。</summary>
     public float GetReabsorbedNutritionPerDay()
     {
         if (!EqualMilkingSettings.reabsorbNutritionEnabled || Pawn == null || breastFullness == null) return 0f;
+        if (cachedReabsorbTick == Find.TickManager.TicksGame)
+            return cachedReabsorbNutritionPerDay;
         var entries = Pawn.GetBreastPoolEntries();
         if (entries.Count == 0) return 0f;
-        float healthPercent = 1f;
-        if (Pawn.health?.summaryHealth != null)
-            healthPercent = Mathf.Clamp(Pawn.health.summaryHealth.SummaryHealthPercent, 0.2f, 1f);
-        float adaptMult = GetAdaptationCapacityMultiplier();
-        float shrinkFactor = (1f - PoolModelConstants.ShrinkPerStep) * healthPercent;
-        float reabsorbedPoolPerStep = 0f;
-        foreach (var e in entries)
-        {
-            if (!breastFullness.TryGetValue(e.Key, out float cur)) continue;
-            float baseCap = e.Capacity * adaptMult;
-            if (cur > baseCap)
-                reabsorbedPoolPerStep += (cur - baseCap) * (1f - shrinkFactor);
-        }
+        float baseMax = entries.Sum(e => e.Capacity);
+        float adaptMult = GetAdaptationCapacityMultiplier(baseMax);
+        float retention = GetShrinkRetentionPerStep(Pawn);
+        float reabsorbedPoolPerStep = ComputeReabsorbPoolThisStep(entries, adaptMult, retention);
         if (reabsorbedPoolPerStep <= 0f) return 0f;
-        // 与 UpdateMilkPools 回缩同频假设（当前地图 60 tick）；LOD 大步进时略偏高估，可接受
-        float reabsorbedPoolPerDay = reabsorbedPoolPerStep * (60000f / 60f);
-        return reabsorbedPoolPerDay * MilkNutrition.PerPoolUnit(Pawn)
+        return reabsorbedPoolPerStep * (60000f / 60f) * MilkNutrition.PerPoolUnit(Pawn)
             * Mathf.Clamp01(EqualMilkingSettings.reabsorbNutritionEfficiency);
     }
 
@@ -228,9 +269,12 @@ public class CompEquallyMilkable : CompMilkable
 
     /// <summary>从 per-breast 字典汇总到 leftFullness / rightFullness（按 GetBreastPoolEntries 的 IsLeft）。</summary>
     private void SyncLeftRightFromBreastFullness()
+        => SyncLeftRightFromBreastFullness(null);
+
+    private void SyncLeftRightFromBreastFullness(IReadOnlyList<BreastPoolEntry> entries)
     {
         if (Pawn == null || breastFullness == null) return;
-        var entries = Pawn.GetBreastPoolEntries();
+        entries ??= Pawn.GetBreastPoolEntries();
         // 读档早期 RJW 胸部部件可能尚未就绪：条目空但字典有水位时，勿把 left/right 清成 0
         if (entries == null || entries.Count == 0)
         {
@@ -241,8 +285,9 @@ public class CompEquallyMilkable : CompMilkable
             return;
         }
         float left = 0f, right = 0f;
-        foreach (var e in entries)
+        for (int i = 0; i < entries.Count; i++)
         {
+            var e = entries[i];
             if (breastFullness.TryGetValue(e.Key, out float v))
             {
                 if (e.IsLeft) left += v; else right += v;
@@ -250,6 +295,27 @@ public class CompEquallyMilkable : CompMilkable
         }
         leftFullness = left;
         rightFullness = right;
+    }
+
+    /// <summary>按侧 clamp 到各自撑大硬顶；多对乳房时勿用总比例 SetFullness，避免未超限对被连带扣水。</summary>
+    private void ClampBreastFullnessToStretchCaps(IReadOnlyList<BreastPoolEntry> entries, float adaptMult)
+    {
+        if (breastFullness == null || entries == null || entries.Count == 0) return;
+        bool any = false;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var e = entries[i];
+            if (!breastFullness.TryGetValue(e.Key, out float cur)) continue;
+            float stretch = e.Capacity * adaptMult * PoolModelConstants.StretchCapFactor;
+            if (cur > stretch + 1E-4f)
+            {
+                breastFullness[e.Key] = stretch;
+                any = true;
+            }
+        }
+        if (!any) return;
+        SyncLeftRightFromBreastFullness(entries);
+        SyncBaseFullness();
     }
 
     /// <summary>泌乳结束时清空双池（由 HediffComp_EqualMilkingLactating 调用）。</summary>
@@ -344,10 +410,15 @@ public class CompEquallyMilkable : CompMilkable
         }
 
         if (!parent.IsHashIntervalTick(60)) { return; }
-        // 每 60 tick 同步总容量，供满池判定与显示
+        // 每 60 tick：乳池条目只取一次，后续适应/硬顶/进水复用
+        List<BreastPoolEntry> tickEntries = null;
+        float tickAdaptMult = 1f;
         if (parent is Pawn p)
         {
-            float baseMax = Mathf.Max(0.01f, p.GetLeftBreastCapacityFactor() + p.GetRightBreastCapacityFactor());
+            tickEntries = p.GetBreastPoolEntries();
+            float baseMax = tickEntries != null && tickEntries.Count > 0
+                ? Mathf.Max(0.01f, tickEntries.Sum(e => e.Capacity))
+                : Mathf.Max(0.01f, p.GetLeftBreastCapacityFactor() + p.GetRightBreastCapacityFactor());
             if (EqualMilkingSettings.enableTissueAdaptation)
             {
                 float effectiveMax = baseMax + capacityAdaptation;
@@ -360,10 +431,10 @@ public class CompEquallyMilkable : CompMilkable
                 capacityAdaptation = Mathf.Clamp(capacityAdaptation, 0f, capMax);
             }
             maxFullness = baseMax + capacityAdaptation;
-            // 池子硬顶 = 适应后各侧 × StretchCapFactor（见 GetStretchTotalCapacity）
-            float stretchTotal = GetStretchTotalCapacity();
-            if (leftFullness + rightFullness > stretchTotal)
-                SetFullness(stretchTotal, stretchTotal);
+            tickAdaptMult = GetAdaptationCapacityMultiplier(baseMax);
+            float stretchTotal = GetStretchTotalCapacity(tickEntries, tickAdaptMult);
+            if (leftFullness + rightFullness > stretchTotal + 1E-4f)
+                ClampBreastFullnessToStretchCaps(tickEntries, tickAdaptMult);
         }
         // 基因/物种/设置驱动的 Lactating 维护、药物泌乳增益、胀满 hediff 变化很慢，120 tick（2 秒）足够
         // 名单 EnsureAllowedLists：只在生成/读档/打开指定窗时跑，勿全图每 2 秒扫
@@ -377,9 +448,9 @@ public class CompEquallyMilkable : CompMilkable
         // LOD：非当前地图每 300 tick 跑一次池，步进按实际间隔缩放，避免欠产。见 记忆库/要点.md
         bool onCurrentMap = Pawn?.MapHeld == null || Pawn.MapHeld == Find.CurrentMap;
         if (onCurrentMap)
-            UpdateMilkPools(60);
+            UpdateMilkPools(60, tickEntries, tickAdaptMult);
         else if (parent.IsHashIntervalTick(300))
-            UpdateMilkPools(300);
+            UpdateMilkPools(300, tickEntries, tickAdaptMult);
     }
 
     /// <summary>根据基因/物种/设置维护 Lactating Hediff（增删与 Severity），仅在 CompTick 调用，避免 Active getter 产生副作用。</summary>
@@ -432,7 +503,9 @@ public class CompEquallyMilkable : CompMilkable
 
     /// <summary>水池模型：按对进水；每对仅当两侧都达基础容量后才允许撑大（见 记忆库/逻辑.md）。撑大后仍按压力曲线进水，超出撑大部分算溢出（持续微量溢出）；回缩仍执行（超出基础容量部分每 60 tick 乘 ShrinkPerStep 向基础容量收敛），回缩吸收由 GetReabsorbedNutritionPerDay 折算饱食度，与溢出不冲突。</summary>
     /// <param name="deltaTicks">本步对应游戏 tick 数（当前地图 60；LOD 非当前地图 300）。进水/衰减/回缩/炎症均按此缩放。</param>
-    private void UpdateMilkPools(int deltaTicks = 60)
+    /// <param name="entries">可选；CompTick 已取过则传入，避免再扫。</param>
+    /// <param name="adaptMult">与 entries 配套的适应倍率；entries 非空时有效。</param>
+    private void UpdateMilkPools(int deltaTicks = 60, IReadOnlyList<BreastPoolEntry> entries = null, float adaptMult = -1f)
     {
         if (deltaTicks <= 0) deltaTicks = 60;
         var lactatingComp = Pawn?.LactatingHediffComp();
@@ -447,16 +520,29 @@ public class CompEquallyMilkable : CompMilkable
             * MenstruationIntegration.GetFlowMultiplier(Pawn)
             * GonadzIntegration.GetEstrogenFlowMultiplier(Pawn)
             * EqualMilkingSettings.defaultFlowMultiplierForHumanlike;
-        var entries = Pawn.GetBreastPoolEntries();
+        entries ??= Pawn.GetBreastPoolEntries();
+        if (adaptMult < 0f)
+        {
+            float baseMax = entries != null && entries.Count > 0 ? entries.Sum(e => e.Capacity) : 0f;
+            adaptMult = GetAdaptationCapacityMultiplier(baseMax);
+        }
         // Active 已保证有乳池才进入，此处不再判空
         breastFullness ??= new Dictionary<string, float>();
         float overflowTotal = 0f;
         float flowPerTickScale = basePerDay / 60000f * deltaTicks;
-        float adaptMult = GetAdaptationCapacityMultiplier();
-        SyncLeftRightFromBreastFullness();
-        // 喷乳反射 R：按侧生效；Δt 分钟 = deltaTicks/60
+        SyncLeftRightFromBreastFullness(entries);
+        // 喷乳反射 R：按侧生效；Δt 分钟 = deltaTicks/60；validKeys 复用本步 entries
         if (EqualMilkingSettings.enableLetdownReflex)
-            lactatingComp.DecayLetdownReflex(deltaTicks / 60f);
+        {
+            HashSet<string> validKeys = null;
+            if (entries != null && entries.Count > 0)
+            {
+                validKeys = new HashSet<string>(entries.Count);
+                for (int i = 0; i < entries.Count; i++)
+                    validKeys.Add(entries[i].Key);
+            }
+            lactatingComp.DecayLetdownReflex(deltaTicks / 60f, validKeys);
+        }
         if (EqualMilkingSettings.enableToleranceDynamic)
             lactatingComp.UpdateToleranceDynamic(currentLactation, deltaTicks / 60000f);
         // 按对分组、每对 TickGrowth。见 记忆库/逻辑.md。LOD 时合并步进。
@@ -510,13 +596,11 @@ public class CompEquallyMilkable : CompMilkable
                 }
             }
         }
-        float healthPercent = 1f;
-        if (Pawn?.health?.summaryHealth != null)
-            healthPercent = Mathf.Clamp(Pawn.health.summaryHealth.SummaryHealthPercent, 0.2f, 1f);
         // 回缩：每 60 tick 一步；LOD 合并为 retention^n
         float steps = deltaTicks / 60f;
-        float retentionPerStep = (1f - PoolModelConstants.ShrinkPerStep) * healthPercent;
+        float retentionPerStep = GetShrinkRetentionPerStep(Pawn);
         float shrinkFactor = steps <= 1.01f ? retentionPerStep : Mathf.Pow(Mathf.Max(0.01f, retentionPerStep), steps);
+        float reabsorbedThisStep = ComputeReabsorbPoolThisStep(entries, adaptMult, shrinkFactor);
         foreach (var e in entries)
         {
             if (!breastFullness.TryGetValue(e.Key, out float cur)) continue;
@@ -524,13 +608,26 @@ public class CompEquallyMilkable : CompMilkable
             if (cur > baseCap)
                 breastFullness[e.Key] = baseCap + (cur - baseCap) * shrinkFactor;
         }
-        SyncLeftRightFromBreastFullness();
+        if (EqualMilkingSettings.reabsorbNutritionEnabled && reabsorbedThisStep > 0f)
+        {
+            cachedReabsorbNutritionPerDay = reabsorbedThisStep * (60000f / deltaTicks)
+                * MilkNutrition.PerPoolUnit(Pawn)
+                * Mathf.Clamp01(EqualMilkingSettings.reabsorbNutritionEfficiency);
+            cachedReabsorbTick = Find.TickManager.TicksGame;
+        }
+        else
+        {
+            cachedReabsorbNutritionPerDay = 0f;
+            cachedReabsorbTick = Find.TickManager.TicksGame;
+        }
+        SyncLeftRightFromBreastFullness(entries);
         var pool = new LactationPoolState();
         pool.SetFrom(leftFullness, rightFullness, ticksFullPool);
-        pool.UpdateFullPoolCounter(0.95f * maxFullness, deltaTicks);
+        // 舒适满 95%×maxFullness（含适应）；撑大硬顶另见 IsPoolFullForNutrition
+        pool.UpdateFullPoolCounter(ComfortFullThreshold, deltaTicks);
         ticksFullPool = pool.TicksFullPool;
         SyncBaseFullness();
-        // 炎症 I：Δt 用游戏小时（2500 tick）；满池门控见 UpdateInflammation
+        // 炎症 I：Δt 用游戏小时（2500 tick）；门控用 Fullness/maxFullness（可至撑大约 1.2）
         if (EqualMilkingSettings.enableInflammationModel)
         {
             float maxF = Mathf.Max(0.001f, maxFullness);
@@ -593,15 +690,26 @@ public class CompEquallyMilkable : CompMilkable
     {
         if (EMDefOf.EM_BreastsEngorged == null || Pawn == null || !Pawn.RaceProps.Humanlike || !Pawn.IsLactating()) return;
         var engorged = Pawn.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_BreastsEngorged);
-        float fullThreshold = 0.95f * maxFullness;
+        float fullThreshold = ComfortFullThreshold;
         float lowThreshold = 0.9f * maxFullness;
         if (Fullness >= fullThreshold && engorged == null)
             Pawn.health.AddHediff(EMDefOf.EM_BreastsEngorged, Pawn.GetBreastOrChestPart());
         else if (Fullness < lowThreshold && engorged != null)
             Pawn.health.RemoveHediff(engorged);
     }
+    /// <summary>用当前乳池条目刷新 maxFullness（baseMax + 适应），供分娩灌池等不等 CompTick 的路径。</summary>
+    public void EnsureMaxFullnessFromEntries()
+    {
+        if (Pawn == null) return;
+        var entries = Pawn.GetBreastPoolEntries();
+        float baseMax = entries != null && entries.Count > 0
+            ? Mathf.Max(0.01f, entries.Sum(e => e.Capacity))
+            : Mathf.Max(0.01f, Pawn.GetLeftBreastCapacityFactor() + Pawn.GetRightBreastCapacityFactor());
+        maxFullness = baseMax + capacityAdaptation;
+    }
+
     /// <summary>
-    /// 设置总奶量（0～上限）。从各乳池按比例缩放到目标总水量。
+    /// 设置总奶量（0～上限）。有水位时按比例缩放；空池时按各侧 Capacity 比例灌入（分娩哺育型预灌）。
     /// </summary>
     /// <param name="value">目标总水量。</param>
     /// <param name="cap">可选；不传时用 maxFullness 为上限；传时用于 clamp（如关压力因子时用撑大总容量）。</param>
@@ -609,7 +717,11 @@ public class CompEquallyMilkable : CompMilkable
     {
         float target = Mathf.Clamp(value, 0f, cap ?? maxFullness);
         float total = leftFullness + rightFullness;
-        if (total <= 0f) { SyncBaseFullness(); return; }
+        if (total <= 0f)
+        {
+            FillEmptyPoolsToTarget(target);
+            return;
+        }
         // target >= total 时也按比例缩放，保证 leftFullness + rightFullness == target，避免与 base.fullness 不同步
         float factor = target / total;
         if (breastFullness != null)
@@ -620,6 +732,43 @@ public class CompEquallyMilkable : CompMilkable
         }
         leftFullness *= factor;
         rightFullness *= factor;
+        SyncBaseFullness();
+    }
+
+    /// <summary>空池灌到目标总量：按 entries 容量占比写入各侧；无条目时左右各半。</summary>
+    private void FillEmptyPoolsToTarget(float target)
+    {
+        if (target <= 0f)
+        {
+            ClearPools();
+            return;
+        }
+        breastFullness ??= new Dictionary<string, float>();
+        breastFullness.Clear();
+        var entries = Pawn?.GetBreastPoolEntries();
+        if (entries == null || entries.Count == 0)
+        {
+            leftFullness = target * 0.5f;
+            rightFullness = target * 0.5f;
+            SyncBaseFullness();
+            return;
+        }
+        float sumCap = 0f;
+        for (int i = 0; i < entries.Count; i++)
+            sumCap += entries[i].Capacity;
+        if (sumCap < 0.01f)
+        {
+            leftFullness = target * 0.5f;
+            rightFullness = target * 0.5f;
+            SyncBaseFullness();
+            return;
+        }
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var e = entries[i];
+            breastFullness[e.Key] = target * (e.Capacity / sumCap);
+        }
+        SyncLeftRightFromBreastFullness(entries);
         SyncBaseFullness();
     }
 

@@ -59,33 +59,26 @@ public static class MenuHelper
 		Pawn pawn = thing as Pawn ?? (thing as Building_HoldingPlatform)?.HeldPawn;
 		if (pawn == null || actor == null) yield break;
 
-		Thing prolactin = FindInjectDrug(actor, EMDefOf.EM_Prolactin);
-		if (prolactin != null)
-		{
-			Thing drug = prolactin;
-			yield return new FloatMenuOption(Lang.GiveTo(EMDefOf.EM_Prolactin.label, thing.LabelShort), delegate
-			{
-				Thing chosen = FindInjectDrug(actor, EMDefOf.EM_Prolactin) ?? drug;
-				if (chosen == null) return;
-				Job job = JobMaker.MakeJob(EMDefOf.EM_InjectLactatingDrug, chosen, pawn);
-				job.count = 1;
-				actor.jobs.TryTakeOrderedJob(job);
-			}, EMDefOf.EM_Prolactin);
-		}
+		FloatMenuOption prolactin = TryCreateInjectOption(thing, actor, pawn, EMDefOf.EM_Prolactin);
+		if (prolactin != null) yield return prolactin;
+		FloatMenuOption lucilactin = TryCreateInjectOption(thing, actor, pawn, EMDefOf.EM_Lucilactin);
+		if (lucilactin != null) yield return lucilactin;
+	}
 
-		Thing lucilactin = FindInjectDrug(actor, EMDefOf.EM_Lucilactin);
-		if (lucilactin != null)
+	private static FloatMenuOption TryCreateInjectOption(Thing thing, Pawn actor, Pawn target, ThingDef drugDef)
+	{
+		if (drugDef == null) return null;
+		Thing found = FindInjectDrug(actor, drugDef);
+		if (found == null) return null;
+		Thing snapshot = found;
+		return new FloatMenuOption(Lang.GiveTo(drugDef.label, thing.LabelShort), delegate
 		{
-			Thing drug = lucilactin;
-			yield return new FloatMenuOption(Lang.GiveTo(EMDefOf.EM_Lucilactin.label, thing.LabelShort), delegate
-			{
-				Thing chosen = FindInjectDrug(actor, EMDefOf.EM_Lucilactin) ?? drug;
-				if (chosen == null) return;
-				Job job = JobMaker.MakeJob(EMDefOf.EM_InjectLactatingDrug, chosen, pawn);
-				job.count = 1;
-				actor.jobs.TryTakeOrderedJob(job);
-			}, EMDefOf.EM_Lucilactin);
-		}
+			Thing chosen = FindInjectDrug(actor, drugDef) ?? snapshot;
+			if (chosen == null) return;
+			Job job = JobMaker.MakeJob(EMDefOf.EM_InjectLactatingDrug, chosen, target);
+			job.count = 1;
+			actor.jobs.TryTakeOrderedJob(job);
+		}, drugDef);
 	}
 
 	internal static IEnumerable<FloatMenuOption> BreastfeedMenuOptions(this Thing thing, Pawn actor)

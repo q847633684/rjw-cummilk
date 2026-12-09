@@ -19,12 +19,9 @@ public class PawnColumnWorker_MilkEquivalentDose : PawnColumnWorker_MilkTextCent
 	static float SortValue(Pawn pawn)
 	{
 		if (pawn == null || !pawn.IsLactating()) return -1f;
-		var lactating = pawn.health?.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Lactating);
-		var comp = lactating?.TryGetComp<HediffComp_EqualMilkingLactating>();
+		var comp = pawn.LactatingHediffComp();
 		if (comp == null) return -1f;
-		float L = comp.CurrentLactationAmount;
-		float oneDoseL = 0.5f * PoolModelConstants.DoseToLFactor;
-		if (oneDoseL <= 0f || L <= 0f) return -1f;
-		return L / oneDoseL;
+		float doses = comp.EquivalentDrugDoses;
+		return doses > 0f ? doses : -1f;
 	}
 }

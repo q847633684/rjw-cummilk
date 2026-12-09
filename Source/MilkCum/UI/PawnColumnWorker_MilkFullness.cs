@@ -16,6 +16,7 @@ public class PawnColumnWorker_MilkFullness : PawnColumnWorker_MilkTextCenter
 
 	public override int Compare(Pawn a, Pawn b) => SortValue(a).CompareTo(SortValue(b));
 
+	/// <summary>相对 maxFullness（含适应）；撑大期可 &gt;100%，与健康页悬停同口径。</summary>
 	static float SortValue(Pawn pawn)
 	{
 		if (pawn == null || !pawn.IsLactating()) return -1f;
@@ -24,4 +25,7 @@ public class PawnColumnWorker_MilkFullness : PawnColumnWorker_MilkTextCenter
 		float maxF = Mathf.Max(0.01f, comp.maxFullness);
 		return comp.Fullness / maxF;
 	}
+
+	protected override string GetHeaderTip(PawnTable table)
+		=> "EM.MilkFullnessColumnTip".Translate();
 }

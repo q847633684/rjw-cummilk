@@ -20,7 +20,22 @@ public class WorkGiver_EquallyMilk : WorkGiver_Milk
 
 	public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
 	{
-		Pawn target = t as Pawn ?? t?.TryGetComp<CompEntityHolder>()?.HeldPawn;
+		return TryResolveMilkJob(pawn, t, forced, out _, out _);
+	}
+
+	public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
+	{
+		if (!TryResolveMilkJob(pawn, t, forced, out Pawn target, out Building_Milking spot))
+			return null;
+		return JobMaker.MakeJob(JobDef, target, spot);
+	}
+
+	/// <summary>HasJob / JobOnThing 共用：权限、挤奶点、膨胀门槛、预约只算一遍。</summary>
+	private static bool TryResolveMilkJob(Pawn pawn, Thing t, bool forced, out Pawn target, out Building_Milking spot)
+	{
+		target = null;
+		spot = null;
+		target = t as Pawn ?? t?.TryGetComp<CompEntityHolder>()?.HeldPawn;
 		if (target == null) return false;
 		bool entityHeld = target.IsEntity && target.IsOnHoldingPlatform;
 		if (target == pawn
@@ -45,7 +60,7 @@ public class WorkGiver_EquallyMilk : WorkGiver_Milk
 			return false;
 		}
 
-		Building_Milking spot = ExtensionHelper.PickMilkingSpot(pawn, target, hand, machine);
+		spot = ExtensionHelper.PickMilkingSpot(pawn, target, hand, machine);
 		if (machine && !hand && spot == null)
 		{
 			if (forced)
@@ -54,28 +69,15 @@ public class WorkGiver_EquallyMilk : WorkGiver_Milk
 		}
 
 		CompEquallyMilkable comp = target.CompEquallyMilkable();
-		if (comp?.ActiveAndFull == true)
-		{
-			var cumflation = Cumpilation.Cumflation.CumflationUtility.TryGetCumflationHediff(target);
-			if (cumflation != null && cumflation.Severity > 0.75f && comp.Fullness < comp.maxFullness * 0.75f && !forced)
-			{
-				return false;
-			}
-			return pawn.CanReserve(target, 1, -1, null, forced);
-		}
-		return false;
-	}
+		if (comp?.ActiveAndFull != true)
+			return false;
 
-	public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
-	{
-		Pawn target = t as Pawn ?? t?.TryGetComp<CompEntityHolder>()?.HeldPawn;
-		if (target == null || !HasJobOnThing(pawn, t, forced)) return null;
+		// maxFullness 已含组织适应；门槛按「舒适容量」比例，不用撑大硬顶
+		var cumflation = Cumpilation.Cumflation.CumflationUtility.TryGetCumflationHediff(target);
+		if (cumflation != null && cumflation.Severity > 0.75f && comp.Fullness < comp.maxFullness * 0.75f && !forced)
+			return false;
 
-		bool hand = ExtensionHelper.IsAllowedHandMilker(target, pawn);
-		bool machine = ExtensionHelper.IsAllowedMachineMilker(target, pawn);
-		Building_Milking spot = ExtensionHelper.PickMilkingSpot(pawn, target, hand, machine);
-		if (machine && !hand && spot == null) return null;
-		return JobMaker.MakeJob(JobDef, target, spot);
+		return pawn.CanReserve(target, 1, -1, null, forced);
 	}
 
 	public override bool ShouldSkip(Pawn pawn, bool forced = false)

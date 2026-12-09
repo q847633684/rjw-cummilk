@@ -673,40 +673,27 @@ public static class ExtensionHelper
         return baseKey + "_" + i;
     }
 
-    /// <summary>该对乳房的左右乳产奶流速（池单位/天）及各自流速倍率；流速按侧含压力与喷乳反射。单次遍历条目。</summary>
+    /// <summary>该对乳房的左右乳产奶流速（池单位/天）及各自流速倍率。复用 GetFlowPerDayBreakdown.SideWeights，单一数据源。</summary>
     public static (float flowLeft, float flowRight, float multLeft, float multRight) GetFlowPerDayForBreastPair(this Pawn pawn, string poolKey)
     {
         if (pawn == null || string.IsNullOrEmpty(poolKey)) return (0f, 0f, 0f, 0f);
         var comp = pawn.LactatingHediffComp();
         if (comp == null) return (0f, 0f, 0f, 0f);
-        var milkComp = pawn.CompEquallyMilkable();
         var b = comp.GetFlowPerDayBreakdown();
-        if (b.RjwSum < 0.001f) return (0f, 0f, 0f, 0f);
-        var entries = pawn.GetBreastPoolEntries();
-        float adaptMult = milkComp?.GetAdaptationCapacityMultiplier() ?? 1f;
+        if (b.SideWeights == null || b.SideWeights.Count == 0 || b.TotalFlow <= 0f) return (0f, 0f, 0f, 0f);
+        string keyL = poolKey + "_L";
+        string keyR = poolKey + "_R";
         float sumWeighted = 0f;
         float weightL = 0f, weightR = 0f, multL = 0f, multR = 0f;
-        foreach (var e in entries)
+        for (int i = 0; i < b.SideWeights.Count; i++)
         {
-            float conditionsE = pawn.GetConditionsForSide(e.Key);
-            float pressureE = 1f;
-            if (milkComp != null)
-            {
-                float stretch = e.Capacity * adaptMult * PoolModelConstants.StretchCapFactor;
-                float fullE = milkComp.GetFullnessForKey(e.Key);
-                pressureE = EqualMilkingSettings.enablePressureFactor
-                    ? EqualMilkingSettings.GetPressureFactor(fullE / Mathf.Max(0.001f, stretch))
-                    : (fullE >= stretch ? 0f : 1f);
-            }
-            float weight = conditionsE * e.FlowMultiplier * pressureE * comp.GetLetdownReflexFlowMultiplier(e.Key);
-            sumWeighted += weight;
-            if (e.Key == poolKey + "_L") { weightL = weight; multL = e.FlowMultiplier; }
-            else if (e.Key == poolKey + "_R") { weightR = weight; multR = e.FlowMultiplier; }
+            var sw = b.SideWeights[i];
+            sumWeighted += sw.weight;
+            if (sw.key == keyL) { weightL = sw.weight; multL = sw.flowMult; }
+            else if (sw.key == keyR) { weightR = sw.weight; multR = sw.flowMult; }
         }
         if (sumWeighted < 1E-5f) return (0f, 0f, 0f, 0f);
-        float flowL = b.TotalFlow * weightL / sumWeighted;
-        float flowR = b.TotalFlow * weightR / sumWeighted;
-        return (flowL, flowR, multL, multR);
+        return (b.TotalFlow * weightL / sumWeighted, b.TotalFlow * weightR / sumWeighted, multL, multR);
     }
 
     /// <summary>指定侧（poolKey_L / poolKey_R）的压力系数，用于健康页因子行按侧显示。P = 该侧满度/该侧撑大容量。</summary>
@@ -735,39 +722,41 @@ public static class ExtensionHelper
         return pawn.GetPoolEntriesForPoolKey(key);
     }
 
-    /// <summary>健康页悬停（身体部位）：从 poolKey（如 part.def.defName）直接取该对乳房的池条目，不依赖 GetBreastList 中的 hediff。用于悬停「人类乳房」部位时显示左/右乳奶量。</summary>
+    /// <summary>健康页悬停：从 poolKey 取该对乳房的池条目。</summary>
     public static List<(string key, float fullness, float capacity, bool isLeft)> GetPoolEntriesForPoolKey(this Pawn pawn, string poolKey)
     {
-        var list = new List<(string key, float fullness, float capacity, bool isLeft)>();
-        if (pawn?.CompEquallyMilkable() == null || string.IsNullOrEmpty(poolKey)) return list;
-        var comp = pawn.CompEquallyMilkable();
-        float adaptMult = comp.GetAdaptationCapacityMultiplier();
-        foreach (var e in pawn.GetBreastPoolEntries())
-        {
-            if (e.Key != poolKey && e.Key != poolKey + "_L" && e.Key != poolKey + "_R") continue;
-            float f = comp.GetFullnessForKey(e.Key);
-            list.Add((e.Key, f, e.Capacity * adaptMult, e.IsLeft));
-        }
-        return list;
+        if (string.IsNullOrEmpty(poolKey)) return new List<(string key, float fullness, float capacity, bool isLeft)>();
+        return AggregatePoolPair(pawn, e =>
+            e.Key == poolKey || e.Key == poolKey + "_L" || e.Key == poolKey + "_R");
     }
 
-    /// <summary>健康页悬停（身体部位）：匹配 GetBreastPoolEntries 的 baseKey_i_L/R（前缀 part.def.defName）。</summary>
+    /// <summary>健康页悬停（身体部位）：匹配 baseKey_i_L/R（前缀 part.def.defName）。</summary>
     public static List<(string key, float fullness, float capacity, bool isLeft)> GetPoolEntriesForBreastPart(this Pawn pawn, BodyPartRecord part)
     {
-        var empty = new List<(string key, float fullness, float capacity, bool isLeft)>();
-        if (pawn?.CompEquallyMilkable() == null || part == null) return empty;
-        string partDefName = part.def?.defName;
-        if (string.IsNullOrEmpty(partDefName)) return empty;
-        var list = new List<(string key, float fullness, float capacity, bool isLeft)>();
-        var comp = pawn.CompEquallyMilkable();
-        float adaptMult = comp.GetAdaptationCapacityMultiplier();
+        string partDefName = part?.def?.defName;
+        if (string.IsNullOrEmpty(partDefName)) return new List<(string key, float fullness, float capacity, bool isLeft)>();
         string prefix = partDefName + "_";
-        foreach (var e in pawn.GetBreastPoolEntries())
+        return AggregatePoolPair(pawn, e => e.Key != null && e.Key.StartsWith(prefix));
+    }
+
+    /// <summary>按谓词汇总左右乳满度/适应后容量，供 Hediff 与 BodyPart 悬停共用。</summary>
+    private static List<(string key, float fullness, float capacity, bool isLeft)> AggregatePoolPair(
+        Pawn pawn, System.Func<BreastPoolEntry, bool> match)
+    {
+        var list = new List<(string key, float fullness, float capacity, bool isLeft)>();
+        var comp = pawn?.CompEquallyMilkable();
+        if (comp == null || match == null) return list;
+        var entries = pawn.GetBreastPoolEntries();
+        if (entries.Count == 0) return list;
+        float baseMax = 0f;
+        for (int i = 0; i < entries.Count; i++)
+            baseMax += entries[i].Capacity;
+        float adaptMult = comp.GetAdaptationCapacityMultiplier(baseMax);
+        for (int i = 0; i < entries.Count; i++)
         {
-            // Chest_0_L / Chest_1_R：前缀为部位 defName_
-            if (e.Key == null || !e.Key.StartsWith(prefix)) continue;
-            float f = comp.GetFullnessForKey(e.Key);
-            list.Add((e.Key, f, e.Capacity * adaptMult, e.IsLeft));
+            var e = entries[i];
+            if (!match(e)) continue;
+            list.Add((e.Key, comp.GetFullnessForKey(e.Key), e.Capacity * adaptMult, e.IsLeft));
         }
         return list;
     }

@@ -1,4 +1,4 @@
-﻿<LanguageData>
+<LanguageData>
     <Equal_Milking>精液和母乳</Equal_Milking>
     <EM.ModName>精液和母乳</EM.ModName>
     <EM.ColCreature>生物</EM.ColCreature>
@@ -20,10 +20,8 @@
     <EM.PresetCustomHint>当前为自定义（已手改）。再点上方某一项可重新套用预设。</EM.PresetCustomHint>
     <EM.Tab.General>基础设置</EM.Tab.General>
     <EM.Tab.Races>按种族</EM.Tab.Races>
-    <EM.Tab.MilkAndFluids>产奶与体液</EM.Tab.MilkAndFluids>
     <EM.Tab.Breastfeed>哺乳</EM.Tab.Breastfeed>
     <EM.Tab.HealthAndRisk>健康</EM.Tab.HealthAndRisk>
-    <EM.Tab.EfficiencyAndInterface>效率与界面</EM.Tab.EfficiencyAndInterface>
     <EM.Tab.IntegrationAndAdvanced>联动</EM.Tab.IntegrationAndAdvanced>
     <EM.RjwNotActive>未启用 RJW（rim.job.world），联动选项不可用。</EM.RjwNotActive>
     <EM.SubTab.Milk>挤奶表</EM.SubTab.Milk>
@@ -43,11 +41,7 @@
     <EM.LifeStageBaby>婴</EM.LifeStageBaby>
     <EM.LifeStageChild>幼</EM.LifeStageChild>
     <EM.LifeStageAdult>成</EM.LifeStageAdult>
-    <EM.Milk_CanBeFed>被喂食</EM.Milk_CanBeFed>
     <EM.Milk_CanBeFedTip>允许被自动喂食：幼体始终可配；成人仅在该种族哺乳总开关开启时显示勾选，且新建成人默认不勾。与「指定」列（谁可以用我的奶）不同——那是产奶者侧白名单。</EM.Milk_CanBeFedTip>
-    <EM.SubTab.Efficiency>效率</EM.SubTab.Efficiency>
-    <EM.SectionDesc_Efficiency>泌乳期严重度对应的效率与产奶量倍率、泌乳期意识/操纵/移动增益及其上限百分比、动物成年雌性是否常乳。仅影响本 mod 的泌乳与产奶计算。</EM.SectionDesc_Efficiency>
-    <EM.LactationEfficiencyMovedHint>泌乳效率与意识/操纵/移动增益已移至「联动与扩展 → 乳房与池」，与容量、流速、剩余天数一起调节。此处仅保留动物常乳。</EM.LactationEfficiencyMovedHint>
     <EM.SectionDesc_RJW>当 rim.job.world (RJW) 已启用时生效。控制泌乳与乳房尺寸、性需求、哺乳后满足、怀孕概率、性行为描述及性行为后奶池增益等联动。</EM.SectionDesc_RJW>
     <EM.SectionDesc_BreastPool>第一项「泌乳期增大 RJW 乳房」控制左右池容量与流速来源（勾选=用 RJW 乳房数据，不勾=人形对称双池、左右一起增加）。下方还控制容量系数、流速倍率、剩余天数、泌乳效率与增益。多剂或更大乳房见 Docs/乳房容量模拟计算。</EM.SectionDesc_BreastPool>
     <EM.RjwBreastSizeSectionHint>双池数据来源（下方为勾选项，勾选=启用）：</EM.RjwBreastSizeSectionHint>
@@ -65,9 +59,8 @@
     <EM.LactatingGainPercent>增益偏移：{0}</EM.LactatingGainPercent>
     <EM.LactatingEfficiencyMultiplier>挤奶与吸奶产出倍率：{0}</EM.LactatingEfficiencyMultiplier>
     <EM.LactatingEfficiencyMultiplierDesc>控制「挤奶一次」和「吸奶/哺乳一次」能产出多少奶的倍率，默认 1.25。调高 = 同样池满度下挤奶或吸奶产出的奶更多；不影响池子灌满速度（灌满速度由上方「流速倍率」控制）。吃越多催乳素、Lactating 层数越高，本倍率叠得越明显。</EM.LactatingEfficiencyMultiplierDesc>
-    <EM.FedByColumnTip>被喂食者：指定“允许哪些泌乳者喂我”。列表为空=任意泌乳者；非空=仅列表中的泌乳者。</EM.FedByColumnTip>
-    <EM.ProducerRestrictionsColumn>自挤手/机 + 他人吸/手/机/吃制品</EM.ProducerRestrictionsColumn>
     <EM.ProducerRestrictionsColumnTip>顶栏：自己手挤/机挤。表：吸奶、手挤、机挤、吃制品（奶与精液共用吃制品）。与「被喂食」列（被喂者侧）不同。</EM.ProducerRestrictionsColumnTip>
+    <EM.MilkFullnessColumnTip>相对基础+适应容量的满度；撑大期可超过 100%（最高约 120%）。</EM.MilkFullnessColumnTip>
     <EM.ProducerRestrictionsTitle>{0} 的指定</EM.ProducerRestrictionsTitle>
     <EM.WhoCanSuckleFromMe>谁可以吸我的奶</EM.WhoCanSuckleFromMe>
     <EM.WhoCanSuckleFromMeDefault>首次仅预填子女与伴侣到「吸奶」；清空后不回填。手挤/机挤/吃制品永不预填。吸奶候选随「设置·哺乳」。</EM.WhoCanSuckleFromMeDefault>
@@ -116,12 +109,9 @@
     <EM.RestrictColPartHand>手{0}</EM.RestrictColPartHand>
     <EM.RestrictColPartMachine>机{0}</EM.RestrictColPartMachine>
     <EM.RestrictColPartEat>食{0}</EM.RestrictColPartEat>
-    <EM.RestrictColSummary>{0}/{1}/{2}/{3}</EM.RestrictColSummary>
     <EM.RestrictColSummaryTip>他人名单：吸{0}·手{1}·机{2}·食{3}（食空=仅自己）。点击打开指定。</EM.RestrictColSummaryTip>
-    <EM.RestrictColSummaryEatOnly>食{0}</EM.RestrictColSummaryEatOnly>
     <EM.RestrictColSummaryEatOnlyTip>吃制品名单 {0} 人（空=仅自己）。点击打开指定。</EM.RestrictColSummaryEatOnlyTip>
     <EM.RestrictColSummaryEatOnlyCumTip>吃精液名单 {0} 人（空=仅自己）。点击打开指定。</EM.RestrictColSummaryEatOnlyCumTip>
-    <EM.FailNotOnSuckleList>{0} 的吸奶名单中没有你（产奶表·指定）。</EM.FailNotOnSuckleList>
     <EM.FailNotOnMilkList>{0} 的手/机挤名单中没有你（产奶表·指定）。</EM.FailNotOnMilkList>
     <EM.FailNoMilkingMachine>没有可达的挤奶台（该目标仅允许机挤）。</EM.FailNoMilkingMachine>
     <EM.WhoCanUseMyMilkProducts>谁可以吃我的奶制品</EM.WhoCanUseMyMilkProducts>
@@ -131,8 +121,6 @@
     <EM.WhoCanUseMyBothProducts>谁可以吃我的奶/精制品</EM.WhoCanUseMyBothProducts>
     <EM.WhoCanUseMyBothProductsDefault>默认不勾=仅自己。奶与精液共用同一名单。不列动物/机械。</EM.WhoCanUseMyBothProductsDefault>
     <EM.ProducerRestrictionsHint>指定窗：自己手/机挤；他人吸奶/手挤/机挤/吃制品。在产奶表「指定」列打开。</EM.ProducerRestrictionsHint>
-    <EM.HealthTabRestrictionsButton>谁可用我的奶 / 奶制品 / 精液制品</EM.HealthTabRestrictionsButton>
-    <EM.Specify>指定</EM.Specify>
     <EM.DrugRoleHint>进入泌乳期用 Prolactin / Lucilactin；已有泌乳时提高产奶量用 Galactogogues。</EM.DrugRoleHint>
     <EM.AnimalAdultFemaleAlwaysLactating>动物：成年雌性常乳</EM.AnimalAdultFemaleAlwaysLactating>
     <EM.MenuProlactinShow>菜单：催乳素→{0}</EM.MenuProlactinShow>
@@ -140,7 +128,6 @@
     <EM.RjwBreastSize>泌乳期增大 RJW 乳房</EM.RjwBreastSize>
     <EM.RjwBreastSizeDesc>开启时：池容量/流速按 RJW 乳房 Severity×系数与 Comp 流体倍率；泌乳期仅对容量虚拟 +0.15 Severity（不写回 RJW Hediff）。关闭时：仍需有乳房，但每对固定 0.5+0.5 对称双池。</EM.RjwBreastSizeDesc>
     <EM.RjwBreastCapacityCoefficient>乳房容量系数：{0}</EM.RjwBreastCapacityCoefficient>
-    <EM.RjwBreastCapacityCoefficientDesc>左/右池容量 = RJW 乳房 Severity × 本系数（1=不变）。可与流速倍率、泌乳效率等一起调节。</EM.RjwBreastCapacityCoefficientDesc>
     <EM.RjwBreastCapacityCoefficientDescLong>左/右池容量 = RJW 乳房 Severity × 本系数；总容量 = 左+右。系数越大池越大，灌满需时越长；默认 2 时 Severity 0.5 双乳总容量=2。详见 Docs/乳房容量模拟计算.md。</EM.RjwBreastCapacityCoefficientDescLong>
     <EM.DefaultFlowMultiplierForHumanlikeDescLong>产奶流速（池单位/天）的全局倍率；与容量系数、基准天数一起决定单次剂量下的灌满时间与剩余天数。默认 2 ≈ 单次剂量约 1 游戏日灌满。</EM.DefaultFlowMultiplierForHumanlikeDescLong>
     <EM.BaselineMilkDurationDays>药物泌乳基准天数：{0} 日</EM.BaselineMilkDurationDays>
@@ -193,7 +180,6 @@
     <EM.RaceCanAlwaysLactate>视为可产奶的种族（defName，逗号分隔）</EM.RaceCanAlwaysLactate>
     <EM.RaceCannotLactate>视为不可产奶的种族（defName，逗号分隔）</EM.RaceCannotLactate>
     <EM.DefaultFlowMultiplierForHumanlike>流速倍率：{0}</EM.DefaultFlowMultiplierForHumanlike>
-    <EM.DefaultFlowMultiplierForHumanlikeDesc>所有单位奶池流速倍率（1=不变）。可与 RJW/种族 mod 配合平衡。</EM.DefaultFlowMultiplierForHumanlikeDesc>
     <EM.DevModeLactationPanel>泌乳状态（开发模式，选中小人）</EM.DevModeLactationPanel>
     <EM.DevModeNoPawnSelected>未选中小人。在游戏中选中一名小人可查看 L、左/右池、E、卫生风险、溢出累计。</EM.DevModeNoPawnSelected>
     <EM.DevModeNotLactating>{0} 未处于泌乳期（无本模泌乳 hediff）。</EM.DevModeNotLactating>
@@ -228,22 +214,13 @@
     <EM.AlertLactatingButFluidZero>泌乳期但 RJW 胸部流体倍率为 0，无法产奶；请用开发模式 =&gt; RJW：编辑部件 修复。</EM.AlertLactatingButFluidZero>
     <!-- 水池模型 hediff 悬停 -->
     <EM.PoolRemainingDays>剩余天数</EM.PoolRemainingDays>
-    <EM.EquivalentDose>等效剂量：{0}</EM.EquivalentDose>
-    <EM.EquivalentDoseColumn>等效剂量</EM.EquivalentDoseColumn>
     <EM.ItemProducer>产主：{0}</EM.ItemProducer>
     <EM.ItemAllowedConsumersOwnerOnly>允许使用：仅产主本人</EM.ItemAllowedConsumersOwnerOnly>
     <EM.ItemAllowedConsumers>允许使用：{0}</EM.ItemAllowedConsumers>
     <EM.LactatingStateProducing>产奶中</EM.LactatingStateProducing>
     <EM.LactatingStateStretching>撑大中</EM.LactatingStateStretching>
-    <EM.LactatingStateFullness>池满度：{0}</EM.LactatingStateFullness>
     <EM.LactatingStateFullShrinking>池满回缩中（吸收补充饱食度）</EM.LactatingStateFullShrinking>
     <EM.LactatingStateFull>池满（建议挤奶）</EM.LactatingStateFull>
-    <EM.MilkFlowStoppedFull>池已满，无流速</EM.MilkFlowStoppedFull>
-    <EM.PoolCurrentLactation>当前泌乳量</EM.PoolCurrentLactation>
-    <EM.MilkFlowPerDay>流速：{0}/天</EM.MilkFlowPerDay>
-    <EM.MilkFlowValuePercent>流速：{0}({1})/天</EM.MilkFlowValuePercent>
-    <EM.MilkFlowValuePercentLine>总流速：{0} / 天 （{1}）</EM.MilkFlowValuePercentLine>
-    <EM.MilkFlowFactors>  {0}</EM.MilkFlowFactors>
     <EM.MilkFlowDrive>驱动</EM.MilkFlowDrive>
     <EM.MilkFlowHunger>饥饿</EM.MilkFlowHunger>
     <EM.MilkFlowConditions>状态</EM.MilkFlowConditions>
@@ -251,70 +228,22 @@
     <EM.MilkFlowSetting>设置</EM.MilkFlowSetting>
     <EM.MilkFlowMenstruation>周期</EM.MilkFlowMenstruation>
     <EM.MilkFlowGonadz>雌激素</EM.MilkFlowGonadz>
-    <EM.MilkFlowRjw>左右乳</EM.MilkFlowRjw>
     <EM.MilkFlowPressure>压力</EM.MilkFlowPressure>
     <EM.MilkFlowLetdown>喷乳反射</EM.MilkFlowLetdown>
     <EM.MilkFlowFactorItem>{0}×{1}</EM.MilkFlowFactorItem>
-    <EM.PoolPairFlowLine>{0} 流速：{1}（左：{2}；右：{3}）</EM.PoolPairFlowLine>
-    <EM.PoolLeftFlowLine>左乳流速：{0} / 天</EM.PoolLeftFlowLine>
-    <EM.PoolRightFlowLine>右乳流速：{0} / 天</EM.PoolRightFlowLine>
-    <EM.ReabsorbedNutritionPerDay>回缩吸收：+{0} 营养/天</EM.ReabsorbedNutritionPerDay>
     <EM.ReabsorbNutritionEnabled>回缩时吸收营养（补充饱食度）</EM.ReabsorbNutritionEnabled>
     <EM.ReabsorbNutritionEfficiencyLabel>回缩吸收效率：{0}</EM.ReabsorbNutritionEfficiencyLabel>
     <EM.PoolLeftBreast>左乳</EM.PoolLeftBreast>
     <EM.PoolRightBreast>右乳</EM.PoolRightBreast>
-    <EM.BreastParentLabel>乳房</EM.BreastParentLabel>
-    <EM.PoolTotalMilkCapacity>奶量：{0} / 容量：{1}</EM.PoolTotalMilkCapacity>
-    <EM.PoolTotalMilkCapacityFull>总奶量：{0} ({1}) / 总容量 {2}({3})</EM.PoolTotalMilkCapacityFull>
-    <EM.PoolTotalMilkCapacityFullLine>总奶量：{0} / {1} （扩展容量：{2}）</EM.PoolTotalMilkCapacityFullLine>
-    <EM.PoolBreastMilkCap>奶量：{0} ({1}) / 容量 {2}({3})</EM.PoolBreastMilkCap>
-    <EM.PoolBreastMilkBaseStretch>奶量 {0} / 基础 {1}，扩展 {2}</EM.PoolBreastMilkBaseStretch>
-    <EM.PoolBreastFlowEfficiency>左乳流速：{0}({1})/天 右乳流速：{2}({3})/天</EM.PoolBreastFlowEfficiency>
-    <EM.PoolPairEfficiencyHeader>该对流速：{0}({1}%)/天</EM.PoolPairEfficiencyHeader>
-    <EM.PoolLeftEfficiencyHeader>左乳流速：{0}({1}%)/天</EM.PoolLeftEfficiencyHeader>
-    <EM.PoolRightEfficiencyHeader>右乳流速：{0}({1}%)/天</EM.PoolRightEfficiencyHeader>
     <EM.PoolEfficiencyFactorsBracket>（{0}）</EM.PoolEfficiencyFactorsBracket>
-    <EM.PoolBreastSectionHeader>【{0}】</EM.PoolBreastSectionHeader>
-    <EM.PoolSectionStorage>储量</EM.PoolSectionStorage>
-    <EM.PoolSectionFlow>流速</EM.PoolSectionFlow>
-    <EM.PoolSectionProduct>产物</EM.PoolSectionProduct>
-    <EM.PoolSectionConsumption>消耗</EM.PoolSectionConsumption>
-    <EM.PoolSectionCycle>周期</EM.PoolSectionCycle>
-    <EM.PoolBreastSummaryLabel>总计</EM.PoolBreastSummaryLabel>
-    <EM.PoolBreastTotalMilkLine>总奶量：{0} / {1}（{2}）</EM.PoolBreastTotalMilkLine>
-    <EM.PoolBreastStretchCapLine>扩展容量：{0}</EM.PoolBreastStretchCapLine>
-    <EM.PoolBreastTotalFlowLine>总流速：{0} / 天</EM.PoolBreastTotalFlowLine>
-    <EM.PoolBreastPairSummaryLine1>奶量：{0} / {1}（扩展：{2}）</EM.PoolBreastPairSummaryLine1>
-    <EM.PoolBreastPairSummaryLine2>流速：{0} / 天</EM.PoolBreastPairSummaryLine2>
     <EM.PoolBreastCompactMilk>奶池：{0} / {1}（{2}）· 上限 {3}</EM.PoolBreastCompactMilk>
     <EM.PoolBreastCompactFlow>流速：{0} / 天</EM.PoolBreastCompactFlow>
     <EM.PoolBreastCompactSide>{0}：{1} / {2}（{3}）· {4}/天</EM.PoolBreastCompactSide>
     <EM.PoolBreastDevModeOnly>只有 DevMode 才显示</EM.PoolBreastDevModeOnly>
-    <EM.PoolBreastMechanismLabel>生产机制:</EM.PoolBreastMechanismLabel>
     <EM.MilkFlowBreastVolume>乳房体积</EM.MilkFlowBreastVolume>
-    <EM.PoolBreastPairSummary>总：奶量 {0} / 容量 {1}({2}) / 流速 {3}/天</EM.PoolBreastPairSummary>
-    <EM.PoolBreastSideMilk>奶量：{0} ({1})</EM.PoolBreastSideMilk>
-    <EM.PoolBreastSideMilkLine>奶量：{0} / {1}（{2}）</EM.PoolBreastSideMilkLine>
-    <EM.PoolBreastSideCap>容量：{0}({1})</EM.PoolBreastSideCap>
-    <EM.PoolBreastSideCapMax>容量上限：{0}</EM.PoolBreastSideCapMax>
-    <EM.PoolBreastSideFlow>流速：{0}/天</EM.PoolBreastSideFlow>
-    <EM.PoolBreastSideFlowLine>流速：{0} / 天</EM.PoolBreastSideFlowLine>
-    <EM.PoolBreastFactorsLabel>修正：</EM.PoolBreastFactorsLabel>
     <EM.MilkFlowFactorLine>{0} ×{1}</EM.MilkFlowFactorLine>
     <EM.PoolBreastLabelSuffix>：</EM.PoolBreastLabelSuffix>
     <EM.MilkQuality>乳汁质量：{0}</EM.MilkQuality>
-    <EM.LactatingProductRate>产物倍率：{0} x{1}</EM.LactatingProductRate>
-    <EM.LactatingProductLine>{0}：x{1}</EM.LactatingProductLine>
-    <EM.LactatingProductNutritionLine>折合可食营养约 {0}</EM.LactatingProductNutritionLine>
-    <EM.LactatingExtraNutrition>额外营养消耗：{0} / 天</EM.LactatingExtraNutrition>
-    <EM.LactatingExtraNutritionShort>额外营养：{0} / 天</EM.LactatingExtraNutritionShort>
-    <EM.LactatingExtraNutritionInstant>额外营养（瞬时，池未满）：{0} / 天</EM.LactatingExtraNutritionInstant>
-    <EM.LactatingExtraNutritionFillCycle>挤空再灌满约 {0} 营养（与流速无关，非日扣粮）</EM.LactatingExtraNutritionFillCycle>
-    <EM.LactatingExtraNutritionPoolFull>额外营养：0（池已满，当前不扣饱食度）</EM.LactatingExtraNutritionPoolFull>
-    <EM.FoodTipLactationExtra>泌乳额外饱食度：-{0} / 天（池未满时）</EM.FoodTipLactationExtra>
-    <EM.FoodTipLactationPoolFull>泌乳：池已满，当前不额外扣饱食度</EM.FoodTipLactationPoolFull>
-    <EM.FoodTipLactationFillCycle>挤空再灌满约 {0} 营养</EM.FoodTipLactationFillCycle>
-    <EM.FoodTipLactationReabsorb>泌乳回缩吸收：+{0} / 天</EM.FoodTipLactationReabsorb>
     <!-- 精简悬停（哺乳期 / 饱食度） -->
     <EM.TipFlow>流速：{0} / 天</EM.TipFlow>
     <EM.TipFlowFull>流速：0（池满）</EM.TipFlowFull>
@@ -337,7 +266,6 @@
     <EM.TipQualityShort>质量：{0}</EM.TipQualityShort>
     <EM.TipEtaDays>{0} 天</EM.TipEtaDays>
     <EM.TipEtaHours>{0} 小时</EM.TipEtaHours>
-    <EM.TipAbsorbDelay>新药吸收中：剩余 {0} 小时</EM.TipAbsorbDelay>
     <EM.TipMechEnergy>耗能：{0} / 天</EM.TipMechEnergy>
     <EM.TipLabelDaysFullness>{0}天 · {1}</EM.TipLabelDaysFullness>
     <EM.TipLabelPermFullness>{0} · {1}</EM.TipLabelPermFullness>
@@ -353,29 +281,24 @@
     <EM.FoodTipLactationCompactFull>泌乳耗粮 0（池满）· 满池约 {0} 营养</EM.FoodTipLactationCompactFull>
     <EM.FoodTipLactationCompactIdle>泌乳 · 满池约 {0} 营养</EM.FoodTipLactationCompactIdle>
     <EM.FoodTipLactationReabsorbShort>回缩 +{0}/天</EM.FoodTipLactationReabsorbShort>
-    <EM.PoolRemainingDaysLine>剩余天数：{0}</EM.PoolRemainingDaysLine>
     <EM.AbsorptionDelayRemaining>剩余时间：{0}</EM.AbsorptionDelayRemaining>
     <EM.AbsorptionDelayMinutes>{0} 分钟</EM.AbsorptionDelayMinutes>
     <EM.AbsorptionDelayHours>{0} 小时</EM.AbsorptionDelayHours>
     <!-- 精液桶关联床（Cumpilation 联动） -->
     <EM_CumBucket_LinkBed>链接到床</EM_CumBucket_LinkBed>
-    <EM_CumBucket_LinkBed_Desc>将精液桶关联到一张床。床主在桶空时默认唯一可使用；有占用时其他人会看到「不属于他的精液桶」提示。共享卧室（房间内多床）时全员可用，排放为混合精液。</EM_CumBucket_LinkBed_Desc>
+    <EM_CumBucket_LinkBed_Desc>将精液桶关联到一张床。床主在桶空时默认唯一可使用；有占用时其他人会跳过该桶并寻找其它桶。共享卧室（房间内多床）时全员可用，排放为混合精液。</EM_CumBucket_LinkBed_Desc>
     <EM_CumBucket_UnlinkBed>取消关联床</EM_CumBucket_UnlinkBed>
     <EM_CumBucket_UnlinkBed_Desc>取消精液桶与床的关联，之后任何人都可使用此桶。</EM_CumBucket_UnlinkBed_Desc>
     <EM_CumBucket_NotLinked>未关联床（任何人可用）</EM_CumBucket_NotLinked>
     <EM_CumBucket_SharedRoom>共享卧室（全员可用，混合精液）</EM_CumBucket_SharedRoom>
     <EM_CumBucket_Owner>床主：{0}</EM_CumBucket_Owner>
     <EM_CumBucket_UnassignedBed>已关联床但床未指定主人</EM_CumBucket_UnassignedBed>
-    <EM_CumBucket_NotYours>{0} 无法使用：不属于他的精液桶（已有占用）。</EM_CumBucket_NotYours>
     <EM_CumBucket_CannotLinkNotOwner>桶内精液不属于该床主，无法关联。</EM_CumBucket_CannotLinkNotOwner>
     <EM_CumBucket_SelectBed>选择要关联的床</EM_CumBucket_SelectBed>
     <EM_CumBucket_BedsInRoom>同房间内的床</EM_CumBucket_BedsInRoom>
     <EM_CumBucket_BedsElsewhere>其他床</EM_CumBucket_BedsElsewhere>
     <EM_CumBucket_NoBeds>本地图没有床。</EM_CumBucket_NoBeds>
-    <EM.Milk_Dev>泌乳（开发）</EM.Milk_Dev>
-    <EM.Milk_SealCum>塞住</EM.Milk_SealCum>
     <EM.Milk_SealCumTip>是否塞住，防止精液自然泄漏。仅人形成人且有阴道时显示。</EM.Milk_SealCumTip>
-    <EM.Milk_AllowDeflate>允许泄精</EM.Milk_AllowDeflate>
     <EM.Milk_AllowDeflateTip>是否允许该小人去做泄精 Job（泄到桶/清洁/随地）。关则不会自动泄精。</EM.Milk_AllowDeflateTip>
     <EM.SectionDesc_OptionalBridges>可选模组桥接</EM.SectionDesc_OptionalBridges>
     <EM.SectionDesc_OptionalBridgesDesc>软联动 Privacy Please、月经、Sexperience、Quirks、DBH 温泉。默认开；未装对应模组时自动空操作。</EM.SectionDesc_OptionalBridgesDesc>
@@ -412,13 +335,13 @@
     <EM.WeirdMilkPressureLetterLabel>诡秘乳压</EM.WeirdMilkPressureLetterLabel>
     <EM.WeirdMilkPressureLetterText>{PAWN_nameDef} 因长期胀满且未治乳腺炎，出现了诡异的压迫感。</EM.WeirdMilkPressureLetterText>
     <EM.AlertNearOverflowLine>{0}：满度 {1}，风险 {2}</EM.AlertNearOverflowLine>
-    <EM.PresetEasy>轻松</EM.PresetEasy>
-    <EM.PresetEasyDesc>乳腺炎弱、四层关、优先挤满池目标。</EM.PresetEasyDesc>
     <EM.PresetEasyApplied>已应用「轻松」难度预设。</EM.PresetEasyApplied>
-    <EM.PresetStandard>标准</EM.PresetStandard>
-    <EM.PresetStandardDesc>写实四层 + 中等乳腺炎 MTB。</EM.PresetStandardDesc>
     <EM.PresetStandardApplied>已应用「标准」难度预设。</EM.PresetStandardApplied>
-    <EM.PresetHardcore>硬核</EM.PresetHardcore>
-    <EM.PresetHardcoreDesc>短 MTB、高风险乘数、动物也可乳腺炎。</EM.PresetHardcoreDesc>
     <EM.PresetHardcoreApplied>已应用「硬核」难度预设。</EM.PresetHardcoreApplied>
+    <MilkFullness>奶量</MilkFullness>
+    <SomeonesRoom>{PAWN_labelShort} 的 {1}</SomeonesRoom>
+    <Fluid_Multiplier_Zero>流体倍率为零</Fluid_Multiplier_Zero>
+    <!-- HediffDef.description 为空时的 Keyed 兜底（通常由 DefInjected 提供） -->
+    <EM_Prolactin_Tolerance.description>对催乳素逐渐产生耐受。会减弱药效并加快泌乳严重度每日衰减；停止用药后耐受会随时间恢复。高度耐受（≥75%）时，长期使用可能导致肾脏损伤，平均约每 180 天有一次发生概率。</EM_Prolactin_Tolerance.description>
+    <LactatingStoppedBecauseHungry>饥饿，暂停产奶。</LactatingStoppedBecauseHungry>
 </LanguageData>

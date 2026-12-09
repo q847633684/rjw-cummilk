@@ -293,6 +293,9 @@ public static class WorkGiver_Breastfeed_Patch
 [HarmonyPatch(typeof(HediffComp_Chargeable))]
 public static class HediffComp_Chargeable_Patch
 {
+    /// <summary>主线程吸奶复用，避免每 tick new List。</summary>
+    private static readonly List<string> GreedyConsumeDrainedKeys = new();
+
     /// <summary>
     /// 吸奶：desiredCharge / 返回值均为「营养」单位（见 FoodEnergyHelper.TryConsumeBreastMilk）。
     /// 1 池单位 = 1 件奶 = CachedNutrition；扣池 nutrition/PerPoolUnit，返回 drained×PerPoolUnit（真正 1:1）。
@@ -317,9 +320,9 @@ public static class HediffComp_Chargeable_Patch
             if (comp != null)
             {
                 // DrainForConsume 自带水位截断；勿用可能滞后的 Charge 再截一次
-                var drainedKeys = new List<string>();
-                drained = comp.DrainForConsume(poolWanted, drainedKeys);
-                (__instance.parent as HediffWithComps_EqualMilkingLactating)?.OnGatheredLetdownByKeys(drainedKeys);
+                GreedyConsumeDrainedKeys.Clear();
+                drained = comp.DrainForConsume(poolWanted, GreedyConsumeDrainedKeys);
+                (__instance.parent as HediffWithComps_EqualMilkingLactating)?.OnGatheredLetdownByKeys(GreedyConsumeDrainedKeys);
                 // 只同步 Charge，勿每 tick OnGathered（否则瞬间打满当日 L 刺激与 Severity）
                 lactating.SyncChargeFromPool(triggerGathered: false);
             }

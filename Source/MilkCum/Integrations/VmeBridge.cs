@@ -99,9 +99,11 @@ internal static class VmeBridge
 			bool bedHumanlike = parent.def?.building?.bed_humanlike ?? false;
 			if (!bedHumanlike)
 			{
+				// 物化：VME 分配 UI 可能对同一序列多次 Any/Count/枚举，避免反复 GetBreastPoolEntries。
 				__result = ListerAsync.AllColonyPawns(parent.Map)
 					.Where(p => p != null && p.IsMilkable() && p.IsLactating()
-						&& p.GetBreastPoolEntries().Count > 0);
+						&& p.GetBreastPoolEntries().Count > 0)
+					.ToList();
 				return false;
 			}
 			// 人形床：走原版逻辑

@@ -84,7 +84,14 @@ public class Window_ProducerRestrictions : Window
 
 	public override Vector2 InitialSize => new(720f, 640f);
 
-	bool ShowMilkColumns => producer.ShowsMilkRestrictionColumns();
+	public override void PreClose()
+	{
+		PawnColumnWorker_ProducerRestrictions.InvalidateCellCache(producer);
+		base.PreClose();
+	}
+
+	bool ShowMilkColumns =>
+		PawnColumnWorker_ProducerRestrictions.TryGetProducerFlags(producer, out bool showMilk, out _) && showMilk;
 
 	/// <summary>仅精液部位、无产奶列 → 吃精液；奶+精并存 → 吃奶/精；仅奶 → 吃制品。</summary>
 	enum ConsumeLabelMode { Milk, Cum, Both }
@@ -370,8 +377,8 @@ public class Window_ProducerRestrictions : Window
 		if (comp == null) return;
 
 		// 每帧各算一次部位口径，避免反复 GetBreastPoolEntries / GetGenitalsWithFluids
-		bool showMilk = producer.ShowsMilkRestrictionColumns();
-		bool hasCum = producer.HasOrgasmFluidGenitals();
+		if (!PawnColumnWorker_ProducerRestrictions.TryGetProducerFlags(producer, out bool showMilk, out bool hasCum))
+			showMilk = hasCum = false;
 		ConsumeLabelMode mode = showMilk && hasCum
 			? ConsumeLabelMode.Both
 			: hasCum ? ConsumeLabelMode.Cum : ConsumeLabelMode.Milk;

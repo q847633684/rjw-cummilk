@@ -131,16 +131,6 @@ public class CompCumBucketLink : ThingComp
         return false;
     }
 
-    /// <summary>是否应提示“不属于他的精液桶”（有占用且不是他的桶）。</summary>
-    public bool ShouldWarnNotYourBucket(Pawn pawn)
-    {
-        if (pawn == null || !HasContent) return false;
-        if (IsSharedRoom) return false;
-        if (_linkedBed == null || !_linkedBed.GetBedOwners().Any()) return false;
-        if (_linkedBed.IsBedOwner(pawn) && _usedByPawns.Count == 1 && _linkedBed.IsBedOwner(_usedByPawns[0])) return false;
-        return true;
-    }
-
     /// <summary>记录该小人向此桶排放了一次；若多人用过则后续产出为混合精液。</summary>
     public void NotifyPawnUsed(Pawn pawn)
     {

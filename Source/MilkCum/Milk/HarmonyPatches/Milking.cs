@@ -220,20 +220,16 @@ public static class Need_Food_LactatingNutrition_Patch
     {
         Pawn pawn = __instance.pawn;
         if (pawn?.health?.hediffSet == null) return;
-        if (pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating)?.TryGetComp<HediffComp_EqualMilkingLactating>() is not HediffComp_EqualMilkingLactating comp)
-            return;
+        if (pawn.LactatingHediffComp() == null) return;
         var milkable = pawn.CompEquallyMilkable();
         if (milkable == null) return;
         float factor = FoodEnergyHelper.LactationExtraNutritionBasisFactor();
-        // 产奶额外扣饱食度；与悬停 GetAppliedLactationExtraNutritionPerDay / IsPoolFullForNutrition 同口径
-        if (!milkable.IsPoolFullForNutrition())
+        // 与饥饿条 Tooltip 同一数据源
+        float appliedPerDay = FoodEnergyHelper.GetAppliedLactationExtraNutritionPerDay(pawn, out _, out _);
+        if (appliedPerDay > 0f)
         {
-            float flowPerDay = comp.ExtraNutritionPerDay();
-            if (flowPerDay > 0f)
-            {
-                float extraFall = flowPerDay * factor * (NeedTicksInterval / 60000f);
-                __instance.CurLevel = Mathf.Max(0f, __instance.CurLevel - extraFall);
-            }
+            float extraFall = appliedPerDay * (NeedTicksInterval / 60000f);
+            __instance.CurLevel = Mathf.Max(0f, __instance.CurLevel - extraFall);
         }
         // 回缩吸收：满池回缩时未溢出部分折算为营养，加回饱食度
         float reabsorbedPerDay = milkable.GetReabsorbedNutritionPerDay();
@@ -316,7 +312,8 @@ public static class ProlactinAddictionPatch
             return;
         // Lactating doer 在 XML 里排在 Tolerance 之前：本 Postfix 触发时本剂耐受尚未加上，当前值即 t_before。
         float tBefore = EqualMilkingSettings.GetProlactinTolerance(pawn);
-        float rawSeverity = giveHediff.severity;
+        // 与耐受退回同口径：多份吞服时乘 ingestedCount
+        float rawSeverity = giveHediff.severity * Mathf.Max(1, ingestedCount);
 
         // 已在产奶（L>ε）时再次注射：直接生效，不走吸收延迟。
         // TryMergeWith 已按 other.Severity（常≈rawSeverity）AddFromDrug；此处校正到目标 Δs（耐受公式），差值可正可负但不得把 L 打穿。
@@ -379,11 +376,16 @@ internal static class PoolModelBirthHelper
         if (birthMult > 1.05f)
         {
             var milk = mother.CompEquallyMilkable();
-            if (milk != null && milk.maxFullness > 0.01f)
+            if (milk != null)
             {
-                float target = milk.maxFullness * Mathf.Clamp(0.25f * birthMult, 0.2f, 0.55f);
-                if (milk.Fullness < target)
-                    milk.SetFullness(target);
+                // 分娩瞬间可能尚未 CompTick 同步 maxFullness；空池 SetFullness 按容量比例灌入
+                milk.EnsureMaxFullnessFromEntries();
+                if (milk.maxFullness > 0.01f)
+                {
+                    float target = milk.maxFullness * Mathf.Clamp(0.25f * birthMult, 0.2f, 0.55f);
+                    if (milk.Fullness < target)
+                        milk.SetFullness(target);
+                }
             }
         }
     }
@@ -405,22 +407,49 @@ internal static class BreastPoolTooltipHelper
         var left = entries.FirstOrDefault(e => e.isLeft);
         var right = entries.FirstOrDefault(e => !e.isLeft);
         float leftFull = left.capacity >= 0.001f ? left.fullness : 0f;
+        // entries.capacity 已是适应后基础容量（AggregatePoolPair）
         float leftCap = Mathf.Max(0.001f, left.capacity);
         float rightFull = right.capacity >= 0.001f ? right.fullness : 0f;
         float rightCap = Mathf.Max(0.001f, right.capacity);
         float totalMilk = leftFull + rightFull;
         float totalBaseCap = leftCap + rightCap;
-        // 撑大硬顶 = 基础容量 × 适应倍率 × StretchCapFactor（与 Lactating 池模型一致）
-        float adaptMult = pawn.CompEquallyMilkable()?.GetAdaptationCapacityMultiplier() ?? 1f;
-        float leftStretch = leftCap * adaptMult * PoolModelConstants.StretchCapFactor;
-        float rightStretch = rightCap * adaptMult * PoolModelConstants.StretchCapFactor;
+        // 撑大 = 适应后基础 × StretchCapFactor（勿再乘 adaptMult）
+        float leftStretch = leftCap * PoolModelConstants.StretchCapFactor;
+        float rightStretch = rightCap * PoolModelConstants.StretchCapFactor;
         float totalStretchCap = leftStretch + rightStretch;
-        var (flowL, flowR, multL, multR) = pawn.GetFlowPerDayForBreastPair(poolKey);
+
+        // 一次 Breakdown：分对流速 + DevMode 因子共用
+        var b = comp.GetFlowPerDayBreakdown();
+        float flowL = 0f, flowR = 0f, multL = 0f, multR = 0f;
+        if (b.SideWeights != null && b.SideWeights.Count > 0 && b.TotalFlow > 0f)
+        {
+            string keyL = poolKey + "_L";
+            string keyR = poolKey + "_R";
+            float sumW = 0f, wL = 0f, wR = 0f;
+            for (int i = 0; i < b.SideWeights.Count; i++)
+            {
+                var sw = b.SideWeights[i];
+                sumW += sw.weight;
+                if (sw.key == keyL) { wL = sw.weight; multL = sw.flowMult; }
+                else if (sw.key == keyR) { wR = sw.weight; multR = sw.flowMult; }
+            }
+            if (sumW >= 1E-5f)
+            {
+                flowL = b.TotalFlow * wL / sumW;
+                flowR = b.TotalFlow * wR / sumW;
+            }
+        }
         float flowPair = flowL + flowR;
+
         float letdownL = comp.GetLetdownReflexFlowMultiplier(poolKey + "_L");
         float letdownR = comp.GetLetdownReflexFlowMultiplier(poolKey + "_R");
-        float pressureL = pawn.GetPressureFactorForSide(poolKey + "_L");
-        float pressureR = pawn.GetPressureFactorForSide(poolKey + "_R");
+        // 压力用本块已有满度/撑大，勿再 GetPressureFactorForSide 扫池
+        float pressureL = EqualMilkingSettings.enablePressureFactor
+            ? EqualMilkingSettings.GetPressureFactor(leftFull / Mathf.Max(0.001f, leftStretch))
+            : (leftFull >= leftStretch ? 0f : 1f);
+        float pressureR = EqualMilkingSettings.enablePressureFactor
+            ? EqualMilkingSettings.GetPressureFactor(rightFull / Mathf.Max(0.001f, rightStretch))
+            : (rightFull >= rightStretch ? 0f : 1f);
         float conditionsL = pawn.GetConditionsForSide(poolKey + "_L");
         float conditionsR = pawn.GetConditionsForSide(poolKey + "_R");
         string leftPercent = leftCap >= 0.001f ? (leftFull / leftCap).ToStringPercent() : "0%";
@@ -446,7 +475,6 @@ internal static class BreastPoolTooltipHelper
 
         if (Prefs.DevMode)
         {
-            var b = comp.GetFlowPerDayBreakdown();
             var factorLinesL = HediffComp_EqualMilkingLactating.BuildBreastEfficiencyFactorLinesForDevMode(b, multL, true, letdownL, pressureL, conditionsL);
             var factorLinesR = HediffComp_EqualMilkingLactating.BuildBreastEfficiencyFactorLinesForDevMode(b, multR, false, letdownR, pressureR, conditionsR);
             sb.AppendLine("EM.PoolBreastDevModeOnly".Translate());

@@ -178,33 +178,10 @@ public class CompMultiResourceStorage : CompResourceStorage
     public override void PostExposeData()
     {
         if (this.amountStored > this.Props.storageCapacity)
-        {
             this.amountStored = this.Props.storageCapacity;
-        }
-        // 存档键用管网 defName。Resource.name 会被改成当前语言的显示名，换语言后对不上旧档。
+        // 键用管网 defName（勿用本地化 Resource.name）。不做旧键回填。
         string stableKey = "storedResource_" + (Props.pipeNet != null ? Props.pipeNet.defName : "Milk");
-        if (Scribe.mode == LoadSaveMode.LoadingVars)
-        {
-            float loaded = float.NaN;
-            Scribe_Values.Look(ref loaded, stableKey, float.NaN, false);
-            if (float.IsNaN(loaded))
-            {
-                loaded = 0f;
-                string legacyName = Props.Resource?.name?.Replace(" ", "_");
-                if (!string.IsNullOrEmpty(legacyName))
-                    Scribe_Values.Look(ref loaded, "storedResource_" + legacyName, 0f, false);
-                if (loaded == 0f)
-                {
-                    string original = Props.pipeNet?.defName == "EM_HumanMilkNet" ? "EM_HumanMilk" : "Milk";
-                    float fromOriginalName = 0f;
-                    Scribe_Values.Look(ref fromOriginalName, "storedResource_" + original, 0f, false);
-                    if (fromOriginalName != 0f) loaded = fromOriginalName;
-                }
-            }
-            amountStored = loaded;
-        }
-        else
-            Scribe_Values.Look(ref this.amountStored, stableKey, 0f, false);
+        Scribe_Values.Look(ref this.amountStored, stableKey, 0f, false);
         Scribe_Values.Look(ref this.ticksWithoutPower, "tickWithoutPower", 0, false);
         Scribe_Values.Look(ref this.markedForExtract, "markedForExtract", false, false);
         Scribe_Values.Look(ref this.markedForTransfer, "markedForTransfer", false, false);
