@@ -26,6 +26,8 @@ public class JobGiver_EqualBreastfeed : ThinkNode_JobGiver
 	{
 		return true;
 	}
+	/// <summary>紧急代哺仅对婴儿；成互喂子类关闭，避免绕过吸奶名单。</summary>
+	protected virtual bool AllowEmergencyWetNurse => true;
 	protected virtual bool CanAutoFeed(Pawn mom, Pawn baby, out ChildcareUtility.BreastfeedFailReason? breastfeedFailReason)
 	{
 		if (!baby.IsConsideredHungryForMom(mom))
@@ -63,11 +65,13 @@ public class JobGiver_EqualBreastfeed : ThinkNode_JobGiver
 			}
 			tmpBabies.Add(baby);
 		}
-		// 紧急代哺：名单外婴儿，生母不可哺时由关系良好的泌乳者接手
-		if (tmpBabies.Count == 0 && EqualMilkingSettings.allowEmergencyWetNursing && LactationSocialHelper.Enabled)
+		// 紧急代哺：名单外婴儿，生母不可哺时由关系良好的泌乳者接手（不含成人互喂）
+		if (tmpBabies.Count == 0 && AllowEmergencyWetNurse
+			&& EqualMilkingSettings.allowEmergencyWetNursing && LactationSocialHelper.Enabled)
 		{
 			foreach (Pawn baby in Babies(pawn))
 			{
+				if (baby.IsAdult()) continue;
 				Pawn bioMom = baby.GetMother();
 				if (bioMom == pawn) continue;
 				if (LactationSocialHelper.TryFindEmergencyWetNurse(baby, bioMom) != pawn) continue;

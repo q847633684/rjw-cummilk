@@ -99,9 +99,8 @@ public class CompShowProducer : ThingComp
 		if (flavorOrigin != otherComp.flavorOrigin) return false;
 		if (EqualMilkingSettings.enableMilkQuality)
 		{
-			int a = milkQuality < 0f ? -1 : milkQuality >= 0.85f ? 2 : milkQuality < 0.5f ? 0 : 1;
-			int b = otherComp.milkQuality < 0f ? -1 : otherComp.milkQuality >= 0.85f ? 2 : otherComp.milkQuality < 0.5f ? 0 : 1;
-			if (a != b) return false;
+			if (MilkQualityStackBand(milkQuality) != MilkQualityStackBand(otherComp.milkQuality))
+				return false;
 		}
 		// 无盖章件按 craftedAtTick 隔离，避免新冻袋并入旧堆后逃过本 tick 销毁。
 		bool unstamped = producer == null && milkQuality < 0f;
@@ -109,6 +108,27 @@ public class CompShowProducer : ThingComp
 		if ((unstamped || otherUnstamped) && craftedAtTick != otherComp.craftedAtTick)
 			return false;
 		return true;
+	}
+
+	/// <summary>&lt;0 / &lt;0.5 / 0.5~0.85 / 0.85~0.95 / ≥0.95，避免普通优质与极优混堆。</summary>
+	static int MilkQualityStackBand(float q)
+	{
+		if (q < 0f) return -1;
+		if (q < 0.5f) return 0;
+		if (q < 0.85f) return 1;
+		if (q < 0.95f) return 2;
+		return 3;
+	}
+
+	public override void PreAbsorbStack(Thing otherStack, int count)
+	{
+		base.PreAbsorbStack(otherStack, count);
+		var other = otherStack?.TryGetComp<CompShowProducer>();
+		if (other == null) return;
+		if (milkQuality < 0f || other.milkQuality < 0f) return;
+		int total = parent.stackCount + count;
+		if (total <= 0) return;
+		milkQuality = (milkQuality * parent.stackCount + other.milkQuality * count) / total;
 	}
 
 	public override string CompInspectStringExtra()

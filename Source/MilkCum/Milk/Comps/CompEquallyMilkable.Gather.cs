@@ -28,11 +28,20 @@ public partial class CompEquallyMilkable : CompMilkable
         if (cur + 1E-4f >= Mathf.Max(minG, primary))
             return true;
 
-        // 残量：仅「挤过之后」未回到主阈值前可继续挤完；自然涨到 0.25 不派工。见 记忆库/要点.md
+        // 残量：挤后约 1 小时内可继续挤完；超时不再用 0.25 架空主阈值。见 记忆库/要点.md
+        const int residualGatherWindowTicks = 2500;
+        int now = Find.TickManager.TicksGame;
         return maxF > 1f + 1E-3f
             && cur < primary
             && lastGatheredTick >= 0
-            && Find.TickManager.TicksGame >= lastGatheredTick;
+            && now >= lastGatheredTick
+            && now - lastGatheredTick <= residualGatherWindowTicks;
+    }
+
+    /// <summary>刷新「最近挤/抽」时刻（工单挤奶、便携泵抽奶）。</summary>
+    internal void MarkGatheredNow()
+    {
+        lastGatheredTick = Find.TickManager.TicksGame;
     }
 
     /// <summary>
@@ -164,7 +173,8 @@ public partial class CompEquallyMilkable : CompMilkable
             * LactationSocialHelper.GatherLetdownAmbienceMult(pawn);
         var lactHediff = pawn.LactatingHediffWithComps();
         lactHediff?.OnGatheredLetdownByKeys(drainedKeys, letdownMult);
-        float drainRatio = amountToTake > 1E-4f ? drained / amountToTake : 0f;
+        // 与便携泵同口径：相对整池容量，避免 drained/amountToTake≈1 几乎每次都清 undrained
+        float drainRatio = drained / Mathf.Max(0.01f, maxFullness);
         LactationPhysiologyHelper.NotifyGatherIntensity(this,
             milkingSpot?.intensityMode ?? MilkingIntensityMode.Normal, drainRatio);
         if (milkingSpot != null && EqualMilkingSettings.enableInflammationModel)
@@ -182,13 +192,15 @@ public partial class CompEquallyMilkable : CompMilkable
         float effectiveYield = Mathf.Min(drained, drained * Mathf.Max(0f, yieldFactor));
         effectiveYield *= EqualMilkingSettings.GetLactatingStackYieldMultiplier(pawn);
         int num = GenMath.RoundRandom(effectiveYield);
+        // 扣到池即抬 S/补 L（产量取整为 0 也不漏）
+        if (drained > 0f)
+            lactHediff?.OnGathered();
         if (num <= 0 && parent.Map != null && effectiveYield < drained)
         {
             MoteMaker.ThrowText((doer.DrawPos + parent.DrawPos) / 2f, parent.Map, Lang.ProductWasted, 3.65f);
         }
         else if (num > 0)
         {
-            pawn.LactatingHediffWithComps()?.OnGathered();
             // 挤奶「允许」看手/机名单（自挤始终允许）；吃制品/吸奶不授予工业挤奶权
             bool allowed = doer == pawn || ExtensionHelper.IsAllowedAnyMilker(pawn, doer);
             IdeoIntegration.NotifyMilked(pawn, doer, allowed, fullnessRatioBefore);
@@ -198,7 +210,7 @@ public partial class CompEquallyMilkable : CompMilkable
         }
         SyncBaseFullness();
         // 10.8-5：挤奶心情细分 — 被允许的人挤奶给正面记忆，否则给强制挤奶负面记忆
-        if (parent is Pawn milkedPawn && milkedPawn.RaceProps.Humanlike && milkedPawn.needs?.mood?.thoughts?.memories != null)
+        if (drained > 0f && parent is Pawn milkedPawn && milkedPawn.RaceProps.Humanlike && milkedPawn.needs?.mood?.thoughts?.memories != null)
         {
             if (doer == milkedPawn || ExtensionHelper.IsAllowedAnyMilker(milkedPawn, doer))
             {
@@ -210,8 +222,9 @@ public partial class CompEquallyMilkable : CompMilkable
             else if (EMDefOf.EM_ForcedMilking != null)
                 milkedPawn.needs.mood.thoughts.memories.TryGainMemory(EMDefOf.EM_ForcedMilking);
         }
-        // 10.8-6：记录最近一次挤奶时刻，供「长时间未挤奶」心情判定
-        lastGatheredTick = Find.TickManager.TicksGame;
+        // 10.8-6：仅实际扣池时刷新，供「长时间未挤奶」与残量可挤时间窗（与泵一致）
+        if (drained > 0f)
+            MarkGatheredNow();
         // 规格：挤奶时略微缓解乳房不适/乳腺炎
         if (parent is Pawn pawnForMastitis && EMDefOf.EM_Mastitis != null)
         {

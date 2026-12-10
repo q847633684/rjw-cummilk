@@ -381,9 +381,6 @@
     <EM.WeirdMilkPressureLetterLabel>诡秘乳压</EM.WeirdMilkPressureLetterLabel>
     <EM.WeirdMilkPressureLetterText>{PAWN_nameDef} 因长期胀满且未治乳腺炎，出现了诡异的压迫感。</EM.WeirdMilkPressureLetterText>
     <EM.AlertNearOverflowLine>{0}：满度 {1}，风险 {2}</EM.AlertNearOverflowLine>
-    <EM.PresetEasyApplied>已应用「轻松」难度预设。</EM.PresetEasyApplied>
-    <EM.PresetStandardApplied>已应用「标准」难度预设。</EM.PresetStandardApplied>
-    <EM.PresetHardcoreApplied>已应用「硬核」难度预设。</EM.PresetHardcoreApplied>
     <MilkFullness>奶量</MilkFullness>
     <SomeonesRoom>{PAWN_labelShort} 的 {1}</SomeonesRoom>
     <Fluid_Multiplier_Zero>流体倍率为零</Fluid_Multiplier_Zero>

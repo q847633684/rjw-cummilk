@@ -381,9 +381,6 @@
     <EM.WeirdMilkPressureLetterLabel>Uncanny milk pressure</EM.WeirdMilkPressureLetterLabel>
     <EM.WeirdMilkPressureLetterText>{PAWN_nameDef} developed an uncanny pressure after prolonged engorgement with untreated mastitis.</EM.WeirdMilkPressureLetterText>
     <EM.AlertNearOverflowLine>{0}: fullness {1}, risk {2}</EM.AlertNearOverflowLine>
-    <EM.PresetEasyApplied>Applied Easy difficulty preset.</EM.PresetEasyApplied>
-    <EM.PresetStandardApplied>Applied Standard difficulty preset.</EM.PresetStandardApplied>
-    <EM.PresetHardcoreApplied>Applied Hardcore difficulty preset.</EM.PresetHardcoreApplied>
     <MilkFullness>Milk fullness</MilkFullness>
     <SomeonesRoom>{PAWN_labelShort}'s {1}</SomeonesRoom>
     <Fluid_Multiplier_Zero>Fluid multiplier is zero</Fluid_Multiplier_Zero>

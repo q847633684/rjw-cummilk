@@ -37,20 +37,23 @@ public class JobGiver_StealMilk : ThinkNode_JobGiver
 			return null;
 
 		Thing best = null;
-		float bestQ = 0.84f;
+		float bestQ = EqualMilkingSettings.enableMilkQuality ? 0.84f : -1f;
 		foreach (Thing t in pawn.Map.listerThings.ThingsInGroup(ThingRequestGroup.FoodSourceNotPlantOrTree))
 		{
 			if (t == null || t.Destroyed || t.IsForbidden(pawn)) continue;
 			var show = t.TryGetComp<CompShowProducer>();
-			if (show?.producer == null || show.milkQuality < 0.85f) continue;
+			if (show?.producer == null) continue;
+			if (EqualMilkingSettings.enableMilkQuality && show.milkQuality < 0.85f) continue;
 			if (show.producer == pawn) continue;
 			// 伴侣/直系血亲/白名单消费者不算「陌生人偷喝」
 			if (IsAuthorizedToConsume(pawn, show.producer)) continue;
+			if (LeakCum_PrivacyUtil.CanSeeDeflateSpot(excludes, t.Position, pawn.Map, out _)) continue;
 			if (t.GetRoom() == null) continue;
 			if (!pawn.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.None)) continue;
-			if (show.milkQuality > bestQ)
+			float q = show.milkQuality;
+			if (q > bestQ)
 			{
-				bestQ = show.milkQuality;
+				bestQ = q;
 				best = t;
 			}
 		}

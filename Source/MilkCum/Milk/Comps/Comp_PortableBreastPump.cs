@@ -127,6 +127,8 @@ public class Comp_PortableBreastPump : ThingComp
 			drained = eq.DrainForConsume(want, drainedKeys, ignoreBreastLock: false, drainedAmounts);
 
 		ApplyRunningStimulus(wearer, eq, drained);
+		if (drained > 0f)
+			eq.MarkGatheredNow();
 
 		if (drained <= 0f || drainedAmounts.Count == 0) return;
 
@@ -190,11 +192,13 @@ public class Comp_PortableBreastPump : ThingComp
 		eq.portablePumpStimUntilTick = Find.TickManager.TicksGame + GenTicks.TickRareInterval + 30;
 		var lact = wearer.LactatingHediffWithComps();
 		if (lact == null) return;
+		var lactComp = lact.TryGetComp<HediffComp_EqualMilkingLactating>();
+		lactComp?.NotifySuckStimulus(0.06f);
 
 		if (drained > 0f && drainedKeys.Count > 0)
 		{
 			lact.OnGatheredLetdownByKeys(drainedKeys, Props.letdownMult);
-			lact.TryGetComp<HediffComp_EqualMilkingLactating>()?.SyncChargeFromPool(triggerGathered: false);
+			lactComp?.SyncChargeFromPool(triggerGathered: false);
 			return;
 		}
 
@@ -204,7 +208,7 @@ public class Comp_PortableBreastPump : ThingComp
 		for (int i = 0; i < entries.Count; i++)
 			keys.Add(entries[i].Key);
 		lact.OnGatheredLetdownByKeys(keys, Props.letdownMult * 0.55f);
-		lact.TryGetComp<HediffComp_EqualMilkingLactating>()?.SyncChargeFromPool(triggerGathered: false);
+		lactComp?.SyncChargeFromPool(triggerGathered: false);
 	}
 
 	void TryEmitOneUnit(Pawn wearer, string sideKey)

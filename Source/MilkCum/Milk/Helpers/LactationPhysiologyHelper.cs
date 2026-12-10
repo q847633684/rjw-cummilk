@@ -198,6 +198,9 @@ public static class LactationPhysiologyHelper
 					var lact = p.LactatingHediffComp();
 					lact?.AddInflammationPulse(0.008f * days);
 				}
+				// 常驻淤积退奶（硬憋路径）
+				if (milk.undrainedDayAccum >= 1f)
+					milk.weaningFactor = Mathf.Max(0.05f, milk.weaningFactor - days * 0.12f);
 			}
 		}
 		else if (fill < 0.5f)
@@ -206,7 +209,10 @@ public static class LactationPhysiologyHelper
 			milk.hardEngorgeDayAccum = Mathf.Max(0f, milk.hardEngorgeDayAccum - days * 2f);
 		}
 
-		// 退奶过深且几乎无刺激：略加速 L 衰减由 weaning 流速体现；接近 0 时不额外拆 Lactating（交给原流程）
+		// 泵开着 / 高 S 且未过满：退奶恢复，避免温和退奶锁死 ~5% 流速
+		float suckS = p.LactatingHediffComp()?.SuckStimulusLevel ?? 0f;
+		if (milk.PortablePumpStimActive || (suckS >= 0.5f && fill < 0.85f))
+			milk.weaningFactor = Mathf.Min(1f, milk.weaningFactor + days * 0.15f);
 	}
 
 	static void TickHighPressureLust(CompEquallyMilkable milk, Pawn p, float days)

@@ -43,19 +43,17 @@ public static class FoodEnergyHelper
 
     public static bool IsHungryOrLowEnergy(this Pawn pawn)
     {
-        if (pawn == null || pawn.needs == null || pawn.needs.food == null)
-        {
+        if (pawn?.needs == null || (pawn.needs.food == null && pawn.needs.energy == null))
             return false;
-        }
-        return FeedPatientUtility.IsHungry(pawn) || (pawn.needs?.energy?.CurLevelPercentage ?? float.MaxValue) < 0.2f;
+        return (pawn.needs.food != null && FeedPatientUtility.IsHungry(pawn))
+            || (pawn.needs.energy?.CurLevelPercentage ?? float.MaxValue) < 0.2f;
     }
     public static bool IsSlightlyHungryOrLowEnergy(this Pawn pawn)
     {
-        if (pawn == null || pawn.needs == null || pawn.needs.food == null)
-        {
+        if (pawn?.needs == null || (pawn.needs.food == null && pawn.needs.energy == null))
             return false;
-        }
-        return (pawn.needs?.food?.CurLevelPercentage ?? float.MaxValue) < 0.6f || (pawn.needs?.energy?.CurLevelPercentage ?? float.MaxValue) < 0.6f;
+        return (pawn.needs.food?.CurLevelPercentage ?? float.MaxValue) < 0.6f
+            || (pawn.needs.energy?.CurLevelPercentage ?? float.MaxValue) < 0.6f;
     }
     public static bool IsConsideredHungryForMom(this Pawn pawn, Pawn mom)
     {

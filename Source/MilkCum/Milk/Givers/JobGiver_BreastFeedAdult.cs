@@ -10,6 +10,8 @@ namespace MilkCum.Milk.Givers;
 /// <summary>泌乳者主动喂成年殖民者（互喂）。</summary>
 public class JobGiver_BreastFeedAdult : JobGiver_EqualBreastfeed
 {
+	protected override bool AllowEmergencyWetNurse => false;
+
     protected override IEnumerable<Pawn> Babies(Pawn pawn)
     {
         return pawn.Map.AllColonyPawns().Where(p => p != pawn && p.IsAdult());

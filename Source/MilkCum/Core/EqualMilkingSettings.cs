@@ -468,13 +468,16 @@ internal partial class EqualMilkingSettings : ModSettings
 			Messages.Message("EM.PresetSimpleApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
 	}
 
-	/// <summary>推荐预设：写实——一键打开四层模型（压力/喷乳反射/炎症/激素饱和/组织适应/奶质量/耐受动态）；卫星 Oscillation 仍关。</summary>
+	/// <summary>推荐预设：写实——四层模型 + 高潮液波动（仅人）+ 性爱促泌。</summary>
 	public static void ApplyPresetRealistic(bool showMessage = true)
 	{
 		ApplyCommonPlaystyleDefaults();
 		SetFourLayerEnabled(true);
 		enableToleranceDynamic = true;
 		rjwSexBoostLetdown = true;
+		rjwSexAddsLactationBoost = true;
+		Cumpilation_EnableOscillationMechanics = true;
+		Cumpilation_EnableOscillationMechanicsForAnimals = false;
 		allowAnimalMastitis = false;
 		aiPreferHighFullnessTargets = true;
 		selectedPlaystylePreset = PlaystylePreset.Realistic;
@@ -482,7 +485,7 @@ internal partial class EqualMilkingSettings : ModSettings
 			Messages.Message("EM.PresetRealisticApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
 	}
 
-	/// <summary>推荐预设：牧场/工业——四层关闭；优先高满度挤奶、动物乳腺炎开；性爱→R 关；管道向玩法不强制开 Oscillation。</summary>
+	/// <summary>推荐预设：牧场/工业——四层关闭；优先高满度挤奶、动物乳腺炎开；性爱→R 关；Oscillation 关。</summary>
 	public static void ApplyPresetRanch()
 	{
 		ApplyCommonPlaystyleDefaults();
@@ -494,44 +497,6 @@ internal partial class EqualMilkingSettings : ModSettings
 		aiPreferHighFullnessTargets = true;
 		selectedPlaystylePreset = PlaystylePreset.Ranch;
 		Messages.Message("EM.PresetRanchApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
-	}
-
-	/// <summary>难度：轻松——乳腺炎弱、四层关、优先挤满池。</summary>
-	public static void ApplyPresetEasy()
-	{
-		ApplyPresetSimple(showMessage: false);
-		allowMastitis = true;
-		allowAnimalMastitis = false;
-		mastitisBaseMtbDays = Mathf.Max(mastitisBaseMtbDays, 45f);
-		overFullnessRiskMultiplier = 1.1f;
-		hygieneRiskMultiplier = 1.1f;
-		aiPreferHighFullnessTargets = true;
-		Messages.Message("EM.PresetEasyApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
-	}
-
-	/// <summary>难度：标准——写实机制 + 标准风险（MTB=18，卫生/满池乘数 1.5）。</summary>
-	public static void ApplyPresetStandard()
-	{
-		ApplyPresetRealistic(showMessage: false);
-		allowMastitis = true;
-		mastitisBaseMtbDays = 18f;
-		overFullnessRiskMultiplier = 1.5f;
-		hygieneRiskMultiplier = 1.5f;
-		Messages.Message("EM.PresetStandardApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
-	}
-
-	/// <summary>难度：硬核——炎症开、短 MTB、动物也可炎、风险乘数高。</summary>
-	public static void ApplyPresetHardcore()
-	{
-		ApplyPresetRealistic(showMessage: false);
-		allowMastitis = true;
-		allowAnimalMastitis = true;
-		mastitisBaseMtbDays = 8f;
-		overFullnessRiskMultiplier = 2.2f;
-		hygieneRiskMultiplier = 2.2f;
-		inflammationCrit = 0.55f;
-		aiPreferHighFullnessTargets = true;
-		Messages.Message("EM.PresetHardcoreApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
 	}
 
 	static void SetFourLayerEnabled(bool on)

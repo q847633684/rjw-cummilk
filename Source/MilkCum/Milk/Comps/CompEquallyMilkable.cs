@@ -269,8 +269,7 @@ public partial class CompEquallyMilkable : CompMilkable
                 if (MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(p) && P >= 0.85f)
                     theta *= 1.4f;
                 capacityAdaptation += step * (theta * Mathf.Max(P - 0.85f, 0f) - omega * (1f - P));
-                float capMax = baseMax * Mathf.Clamp(EqualMilkingSettings.adaptationCapMaxRatio, 0f, 1f);
-                capacityAdaptation = Mathf.Clamp(capacityAdaptation, 0f, capMax);
+                capacityAdaptation = Mathf.Clamp(capacityAdaptation, 0f, GetAdaptationCapacityCap(baseMax));
             }
             maxFullness = baseMax + capacityAdaptation;
             tickAdaptMult = GetAdaptationCapacityMultiplier(baseMax);

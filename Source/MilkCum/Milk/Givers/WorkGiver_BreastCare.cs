@@ -16,7 +16,7 @@ public class WorkGiver_BreastCare : WorkGiver_Scanner
 	public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
 	{
 		if (pawn?.Map == null) yield break;
-		foreach (Pawn p in pawn.Map.mapPawns.FreeColonistsSpawned)
+		foreach (Pawn p in pawn.Map.mapPawns.FreeColonistsAndPrisonersSpawned)
 			yield return p;
 	}
 
