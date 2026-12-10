@@ -14,7 +14,7 @@ using Verse;
 namespace MilkCum.Milk.Comps;
 
 /// <summary>
-/// 便携吸精泵（与吸奶泵对称）。无锁：自管开/关，无权限门。
+/// 便携吸精泵（贴肤 BeltsOnSkinBondage，与贞操带/笼互斥）。无锁：自管开/关，无权限门。
 /// 带锁：Holokey+机挤权限改开关；开=抽 Cumflation 装瓶；关=与贞操带同级封精。
 /// 见 记忆库/逻辑.md §12.17。
 /// </summary>
@@ -211,6 +211,7 @@ public class Comp_PortableCumPump : ThingComp
 		return ExtensionHelper.IsAllowedMachineMilker(wearer, op);
 	}
 
+	/// <summary>仅当前选中小人或穿戴者本人；不扫全图，避免隔空遥控。</summary>
 	Pawn FindLockedToggleOperator(Pawn wearer, Apparel pump)
 	{
 		if (Find.Selector?.SelectedPawns != null)
@@ -222,23 +223,6 @@ public class Comp_PortableCumPump : ThingComp
 			}
 		}
 		if (CanOperateLockedCumPump(wearer, wearer, pump)) return wearer;
-		Map map = wearer.Map;
-		if (map == null) return null;
-		List<Pawn> free = map.mapPawns.FreeColonistsSpawned;
-		for (int i = 0; i < free.Count; i++)
-		{
-			Pawn p = free[i];
-			if (CanOperateLockedCumPump(p, wearer, pump)) return p;
-		}
-		List<Pawn> slaves = map.mapPawns.SlavesOfColonySpawned;
-		if (slaves != null)
-		{
-			for (int i = 0; i < slaves.Count; i++)
-			{
-				Pawn p = slaves[i];
-				if (CanOperateLockedCumPump(p, wearer, pump)) return p;
-			}
-		}
 		return null;
 	}
 }

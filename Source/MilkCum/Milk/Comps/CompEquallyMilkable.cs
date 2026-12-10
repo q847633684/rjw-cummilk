@@ -828,9 +828,10 @@ public class CompEquallyMilkable : CompMilkable
     /// </summary>
     /// <param name="amount">要扣的池单位量（与 Charge/Fullness 同单位）</param>
     /// <param name="drainedKeys">若非 null，会填入本次被扣量的池侧 key（用于按侧加喷乳反射刺激）</param>
+    /// <param name="drainedAmounts">若非 null，按侧累加本次扣量（便携泵按侧分瓶用）</param>
     /// <returns>实际扣掉的量</returns>
     /// <param name="ignoreBreastLock">锁罩渗漏/闷胀泄压时 true，绕过贞操罩拦截。</param>
-    public float DrainForConsume(float amount, List<string> drainedKeys = null, bool ignoreBreastLock = false)
+    public float DrainForConsume(float amount, List<string> drainedKeys = null, bool ignoreBreastLock = false, Dictionary<string, float> drainedAmounts = null)
     {
         if (amount <= 0f || Pawn == null) return 0f;
         // 胸部密封（贞操罩或关着的带锁泵）禁止常规扣池；临时开锁后 IsBreastChastityLocked=false
@@ -877,14 +878,14 @@ public class CompEquallyMilkable : CompMilkable
                 if (take1 > 0f)
                 {
                     breastFullness[firstKey] = Mathf.Max(0f, firstF - take1);
-                    drainedKeys?.Add(firstKey);
+                    RecordDrain(firstKey, take1, drainedKeys, drainedAmounts);
                     remaining -= take1;
                 }
                 if (remaining > 0f && secondF > 0f)
                 {
                     float take2 = Mathf.Min(remaining, secondF);
                     breastFullness[secondKey] = Mathf.Max(0f, secondF - take2);
-                    drainedKeys?.Add(secondKey);
+                    RecordDrain(secondKey, take2, drainedKeys, drainedAmounts);
                     remaining -= take2;
                 }
             }
@@ -898,7 +899,7 @@ public class CompEquallyMilkable : CompMilkable
                     if (take > 0f)
                     {
                         breastFullness[e.Key] = Mathf.Max(0f, f - take);
-                        drainedKeys?.Add(e.Key);
+                        RecordDrain(e.Key, take, drainedKeys, drainedAmounts);
                         remaining -= take;
                     }
                 }
@@ -907,6 +908,17 @@ public class CompEquallyMilkable : CompMilkable
         SyncLeftRightFromBreastFullness();
         SyncBaseFullness();
         return amount - remaining;
+    }
+
+    static void RecordDrain(string key, float take, List<string> drainedKeys, Dictionary<string, float> drainedAmounts)
+    {
+        if (string.IsNullOrEmpty(key) || take <= 0f) return;
+        drainedKeys?.Add(key);
+        if (drainedAmounts == null) return;
+        if (drainedAmounts.TryGetValue(key, out float prev))
+            drainedAmounts[key] = prev + take;
+        else
+            drainedAmounts[key] = take;
     }
     /// <summary>
     /// 挤奶：按 DrainForConsume 扣池，再按实际扣量产出奶。<b>1 池单位 → 1 件</b>（与 MilkNutrition / 吸奶同口径）；
@@ -927,7 +939,8 @@ public class CompEquallyMilkable : CompMilkable
         }
         float fullnessRatioBefore = Fullness / Mathf.Max(0.01f, maxFullness);
         var drainedKeys = new List<string>();
-        float drained = DrainForConsume(amountToTake, drainedKeys);
+        var drainedAmounts = new Dictionary<string, float>();
+        float drained = DrainForConsume(amountToTake, drainedKeys, ignoreBreastLock: false, drainedAmounts);
         // 挤空/明显排池后清掉溢出累计量，避免 Alert 挤干仍常驻
         if (Fullness < maxFullness * 0.5f)
             overflowAccumulator = 0f;
@@ -968,33 +981,8 @@ public class CompEquallyMilkable : CompMilkable
             bool allowed = doer == pawn || ExtensionHelper.IsAllowedAnyMilker(pawn, doer);
             IdeoIntegration.NotifyMilked(pawn, doer, allowed, fullnessRatioBefore);
             SexperienceIntegration.LearnFromMilking(doer, QuirksIntegration.HasLactationQuirk(doer) ? 55f : 40f);
-            while (num > 0)
-            {
-                int stack = Mathf.Clamp(num, 1, ResourceDef.stackLimit);
-                num -= stack;
-                Thing thing = ThingMaker.MakeThing(ResourceDef);
-                float milkQ = MilkQualityHelper.QualityForGather(pawn, drainedKeys);
-                if (thing.TryGetComp<CompShowProducer>() is CompShowProducer compShowProducer)
-                {
-                    // 标签只影响 TransformLabel；关掉显示仍记录产主（权限/陌生人记忆）
-                    if (pawn.RaceProps.Humanlike)
-                    {
-                        compShowProducer.producer = pawn;
-                        compShowProducer.producerKind = pawn.kindDef;
-                    }
-                    if (milkQ >= 0f)
-                        compShowProducer.milkQuality = milkQ;
-                    LactationPhysiologyHelper.ApplyColostrumStamp(compShowProducer, this);
-                    var fo = CompShowProducer.FlavorFromDef(ResourceDef);
-                    if (fo != MilkFlavorOrigin.None)
-                        compShowProducer.ApplyFlavorStamp(fo);
-                }
-                thing.stackCount = stack;
-                if (milkingSpot != null)
-                    milkingSpot.PlaceMilkThing(thing);
-                else
-                    GenPlace.TryPlaceThing(thing, doer.Position, doer.Map, ThingPlaceMode.Near);
-            }
+            // 按侧分摊件数，各侧独立盖章（与便携泵同口径）
+            EmitGatheredBySide(doer, milkingSpot, drainedAmounts, drained, num);
         }
         SyncBaseFullness();
         // 10.8-5：挤奶心情细分 — 被允许的人挤奶给正面记忆，否则给强制挤奶负面记忆
@@ -1063,6 +1051,100 @@ public class CompEquallyMilkable : CompMilkable
         }
         else
             Pawn.health.AddHediff(EMDefOf.EM_Mastitis, targetPart ?? Pawn.GetBreastOrChestPart());
+    }
+
+    /// <summary>按侧分摊 Gathered 件数并各自盖章（与便携泵同口径）。见 记忆库/逻辑.md §12.10。</summary>
+    void EmitGatheredBySide(Pawn doer, Building_Milking milkingSpot, Dictionary<string, float> drainedAmounts, float drainedTotal, int totalCount)
+    {
+        if (totalCount <= 0 || ResourceDef == null) return;
+        if (drainedAmounts == null || drainedAmounts.Count == 0 || drainedTotal <= 1e-6f)
+        {
+            EmitGatheredStack(doer, milkingSpot, totalCount, milkQuality: -1f);
+            return;
+        }
+
+        var keys = new List<string>(drainedAmounts.Count);
+        foreach (var kv in drainedAmounts)
+        {
+            if (!string.IsNullOrEmpty(kv.Key) && kv.Value > 1e-6f)
+                keys.Add(kv.Key);
+        }
+        if (keys.Count == 0)
+        {
+            EmitGatheredStack(doer, milkingSpot, totalCount, milkQuality: -1f);
+            return;
+        }
+        if (keys.Count == 1)
+        {
+            float q = MilkQualityHelper.QualityForGather(Pawn, keys);
+            EmitGatheredStack(doer, milkingSpot, totalCount, q);
+            return;
+        }
+
+        // 最大余额法：件数总和仍 = totalCount，按扣量比例分到各侧
+        var floor = new int[keys.Count];
+        var rem = new float[keys.Count];
+        int allocated = 0;
+        for (int i = 0; i < keys.Count; i++)
+        {
+            float exact = totalCount * (drainedAmounts[keys[i]] / drainedTotal);
+            floor[i] = Mathf.FloorToInt(exact);
+            rem[i] = exact - floor[i];
+            allocated += floor[i];
+        }
+        int left = totalCount - allocated;
+        while (left > 0)
+        {
+            int best = 0;
+            for (int i = 1; i < keys.Count; i++)
+            {
+                if (rem[i] > rem[best] + 1e-8f)
+                    best = i;
+            }
+            floor[best]++;
+            rem[best] = -1f;
+            left--;
+        }
+
+        var oneKey = new List<string>(1);
+        for (int i = 0; i < keys.Count; i++)
+        {
+            if (floor[i] <= 0) continue;
+            oneKey.Clear();
+            oneKey.Add(keys[i]);
+            float q = MilkQualityHelper.QualityForGather(Pawn, oneKey);
+            EmitGatheredStack(doer, milkingSpot, floor[i], q);
+        }
+    }
+
+    void EmitGatheredStack(Pawn doer, Building_Milking milkingSpot, int count, float milkQuality)
+    {
+        int num = count;
+        while (num > 0)
+        {
+            int stack = Mathf.Clamp(num, 1, ResourceDef.stackLimit);
+            num -= stack;
+            Thing thing = ThingMaker.MakeThing(ResourceDef);
+            if (thing.TryGetComp<CompShowProducer>() is CompShowProducer show)
+            {
+                if (Pawn.RaceProps.Humanlike)
+                {
+                    show.producer = Pawn;
+                    show.producerKind = Pawn.kindDef;
+                }
+                if (milkQuality >= 0f)
+                    show.milkQuality = milkQuality;
+                LactationPhysiologyHelper.ApplyColostrumStamp(show, this);
+                var fo = CompShowProducer.FlavorFromDef(ResourceDef);
+                if (fo != MilkFlavorOrigin.None)
+                    show.ApplyFlavorStamp(fo);
+            }
+            thing.stackCount = stack;
+            if (milkingSpot != null)
+                milkingSpot.PlaceMilkThing(thing);
+            else
+                GenPlace.TryPlaceThing(thing, doer.Position, doer.Map, ThingPlaceMode.Near);
+        }
     }
 
     /// <summary>挤奶后短时偏置组织适应 θ：手挤促、机挤抑（强力更抑）。</summary>

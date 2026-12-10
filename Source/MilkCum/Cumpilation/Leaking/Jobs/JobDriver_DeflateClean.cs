@@ -14,6 +14,7 @@ using Cumpilation.Cumflation;
 using Cumpilation;
 using Cumpilation.Gathering;
 using MilkCum.Milk.Helpers;
+using MilkCum.RJW;
 
 namespace Cumpilation.Leaking
 {
@@ -40,6 +41,8 @@ namespace Cumpilation.Leaking
                 }
             });
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.OnCell);
+            foreach (Toil unlock in BondageMilkingToils.MaybeTempUnlockGenital(pawn, pawn, this))
+                yield return unlock;
             cumflationHediff = CumflationUtility.GetOrCreateCumflationHediff(pawn);
             float initialSeverity = Mathf.Max(0.01f, cumflationHediff?.Severity ?? 0.01f);
             deflateRate = (TargetA.Thing?.TryGetComp<Comp_DeflateBucket>()?.deflateRate ?? TargetA.Thing?.TryGetComp<Comp_DeflateClean>()?.deflateRate) ?? 1f;

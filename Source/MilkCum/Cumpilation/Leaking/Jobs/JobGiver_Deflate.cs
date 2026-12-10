@@ -14,7 +14,7 @@ namespace Cumpilation.Leaking
 
 		protected override Job TryGiveJob(Pawn pawn)
 		{
-			if (pawn.TryGetComp(out Comp_SealCum comp) && !comp.CanDeflate())
+			if (pawn.TryGetComp(out Comp_SealCum comp) && !comp.CanStartDeflateJob())
 				return null;
 			if (Settings.EnableAutoDeflateBucket && TryFindBucketFor(pawn, out Thing bucket))
 				return JobMaker.MakeJob(DefOfs.DeflateBucket, bucket);

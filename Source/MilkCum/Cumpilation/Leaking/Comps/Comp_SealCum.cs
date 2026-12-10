@@ -47,6 +47,14 @@ namespace Cumpilation.Leaking
             return canDeflate;
         }
 
+        /// <summary>AI/派工：未封精且允许，或封精但持齐配对钥可临时开锁。</summary>
+        public bool CanStartDeflateJob()
+        {
+            if (!canDeflate) return false;
+            if (!BlocksLeakByChastity()) return true;
+            return parent is Pawn p && MilkCum.RJW.RjwBondageHelper.CanUnlockAllGenitalSeals(p, p);
+        }
+
         public void SetSealed(bool value) { cumSealed = value; }
         public void SetCanDeflate(bool value) { canDeflate = value; }
 

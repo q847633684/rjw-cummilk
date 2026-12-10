@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Text;
 using MilkCum.Core;
 using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
@@ -9,8 +10,8 @@ using Verse;
 namespace MilkCum.Milk.Comps;
 
 /// <summary>
-/// 便携吸奶泵。无锁：自管开/关，无权限门。带锁：Holokey+机挤权限改开关；
-/// 开=强制抽/空吸促泌；关=与贞操罩同级全局密封。见 记忆库/逻辑.md §12.10。
+/// 便携吸奶泵（贴肤 OnSkin，与罩/胸罩互斥）。无锁自管；带锁 Holokey+机挤开关。
+/// 开=按侧抽/空吸促泌，满 1 按侧分瓶盖章；关/带锁关见密封语义。见 记忆库/逻辑.md §12.10。
 /// </summary>
 public class Comp_PortableBreastPump : ThingComp
 {
@@ -20,10 +21,16 @@ public class Comp_PortableBreastPump : ThingComp
 	CompProperties_PortableBreastPump Props => (CompProperties_PortableBreastPump)props;
 
 	bool autoPump = true;
-	float storedMilk;
-	float bufferedMilkQuality = -1f;
-	bool bufferedIsColostrum;
+	/// <summary>各池侧缓冲量（满 1 → 该侧独立出瓶）。</summary>
+	Dictionary<string, float> storedBySide = new();
+	/// <summary>各侧缓冲期内最差品质（&lt;0 未采样）。</summary>
+	Dictionary<string, float> qualityBySide = new();
+	/// <summary>各侧缓冲是否含初乳窗。</summary>
+	Dictionary<string, bool> colostrumBySide = new();
+
 	readonly List<string> drainedKeys = new();
+	readonly Dictionary<string, float> drainedAmounts = new();
+	readonly List<string> qualityKeyScratch = new(1);
 
 	public bool AutoPump => autoPump;
 	public bool IsLockedPump => IsLockedPumpDef();
@@ -32,9 +39,12 @@ public class Comp_PortableBreastPump : ThingComp
 	{
 		base.PostExposeData();
 		Scribe_Values.Look(ref autoPump, "EM.PortablePumpAuto", true);
-		Scribe_Values.Look(ref storedMilk, "EM.PortablePumpStored", 0f);
-		Scribe_Values.Look(ref bufferedMilkQuality, "EM.PortablePumpQuality", -1f);
-		Scribe_Values.Look(ref bufferedIsColostrum, "EM.PortablePumpColostrum", false);
+		Scribe_Collections.Look(ref storedBySide, "EM.PortablePumpStoredBySide", LookMode.Value);
+		Scribe_Collections.Look(ref qualityBySide, "EM.PortablePumpQualityBySide", LookMode.Value);
+		Scribe_Collections.Look(ref colostrumBySide, "EM.PortablePumpColostrumBySide", LookMode.Value);
+		storedBySide ??= new Dictionary<string, float>();
+		qualityBySide ??= new Dictionary<string, float>();
+		colostrumBySide ??= new Dictionary<string, bool>();
 	}
 
 	public override void CompTickRare()
@@ -45,7 +55,6 @@ public class Comp_PortableBreastPump : ThingComp
 		if (wearer == null || wearer.Dead || wearer.Downed || !wearer.Spawned) return;
 		if (!wearer.IsLactating()) return;
 
-		// 关着：不抽不刺激；带锁关 = 全局密封（CanAccess / Drain 另认）
 		if (!autoPump)
 		{
 			ClearPumpStim(wearer);
@@ -55,49 +64,66 @@ public class Comp_PortableBreastPump : ThingComp
 		CompEquallyMilkable eq = wearer.CompEquallyMilkable();
 		if (eq == null) return;
 
-		// 贞操罩等其它密封源仍阻断抽（带锁泵自己开着不算密封）
-		if (RjwBondageHelper.IsBraBlockingPump(wearer))
-			return;
-
 		float hours = GenTicks.TickRareInterval / (float)GenDate.TicksPerHour;
 		float health = Mathf.Clamp(wearer.HealthScale, 0.25f, 1f);
 		float want = Mathf.Max(0f, Props.unitsPerHour) * hours * health;
 
 		drainedKeys.Clear();
+		drainedAmounts.Clear();
 		float drained = 0f;
 		if (want > 0f && eq.Fullness >= Props.minFullness)
-			drained = eq.DrainForConsume(want, drainedKeys);
+			drained = eq.DrainForConsume(want, drainedKeys, ignoreBreastLock: false, drainedAmounts);
 
-		// 开着就保持「在吸」：有奶则装瓶；没奶也空吸促泌
 		ApplyRunningStimulus(wearer, eq, drained);
 
-		if (drained > 0f)
+		if (drained <= 0f || drainedAmounts.Count == 0) return;
+
+		bool colostrumNow = LactationPhysiologyHelper.IsInColostrumPeriod(eq);
+		float drainRatioVsPool = drained / Mathf.Max(0.01f, eq.maxFullness);
+		LactationPhysiologyHelper.NotifyGatherIntensity(eq, MilkingIntensityMode.Gentle, drainRatioVsPool);
+
+		if (EqualMilkingSettings.enableInflammationModel && !Mathf.Approximately(Props.inflammationPulse, 0f))
+			wearer.LactatingHediffWithComps()?.TryGetComp<HediffComp_EqualMilkingLactating>()?.AddInflammationPulse(Props.inflammationPulse);
+
+		foreach (var kv in drainedAmounts)
 		{
-			storedMilk += drained;
-			AccumulateBufferedQuality(MilkQualityHelper.QualityForGather(wearer, drainedKeys));
-			if (LactationPhysiologyHelper.IsInColostrumPeriod(eq))
-				bufferedIsColostrum = true;
+			string sideKey = kv.Key;
+			float take = kv.Value;
+			if (string.IsNullOrEmpty(sideKey) || take <= 0f) continue;
 
-			float drainRatioVsPool = drained / Mathf.Max(0.01f, eq.maxFullness);
-			LactationPhysiologyHelper.NotifyGatherIntensity(eq, MilkingIntensityMode.Gentle, drainRatioVsPool);
+			storedBySide.TryGetValue(sideKey, out float buf);
+			buf += take;
+			storedBySide[sideKey] = buf;
 
-			if (EqualMilkingSettings.enableInflammationModel && !Mathf.Approximately(Props.inflammationPulse, 0f))
-				wearer.LactatingHediffWithComps()?.TryGetComp<HediffComp_EqualMilkingLactating>()?.AddInflammationPulse(Props.inflammationPulse);
+			qualityKeyScratch.Clear();
+			qualityKeyScratch.Add(sideKey);
+			AccumulateSideQuality(sideKey, MilkQualityHelper.QualityForGather(wearer, qualityKeyScratch));
+			if (colostrumNow)
+				colostrumBySide[sideKey] = true;
 
-			while (storedMilk >= 1f - 1e-4f)
-			{
-				storedMilk -= 1f;
-				if (storedMilk < 0f) storedMilk = 0f;
-				TryEmitOneUnit(wearer);
-				LactationPhysiologyHelper.NotifyGatherIntensity(eq, MilkingIntensityMode.Gentle, 1f);
-			}
-			if (storedMilk <= 1e-4f)
-			{
-				storedMilk = 0f;
-				bufferedMilkQuality = -1f;
-				bufferedIsColostrum = false;
-			}
+			EmitWhileFull(wearer, sideKey);
 		}
+	}
+
+	void EmitWhileFull(Pawn wearer, string sideKey)
+	{
+		if (!storedBySide.TryGetValue(sideKey, out float buf)) return;
+		while (buf >= 1f - 1e-4f)
+		{
+			buf -= 1f;
+			if (buf < 0f) buf = 0f;
+			TryEmitOneUnit(wearer, sideKey);
+			LactationPhysiologyHelper.NotifyGatherIntensity(
+				wearer.CompEquallyMilkable(), MilkingIntensityMode.Gentle, 1f);
+		}
+		if (buf <= 1e-4f)
+		{
+			storedBySide.Remove(sideKey);
+			qualityBySide.Remove(sideKey);
+			colostrumBySide.Remove(sideKey);
+		}
+		else
+			storedBySide[sideKey] = buf;
 	}
 
 	static void ClearPumpStim(Pawn wearer)
@@ -120,7 +146,6 @@ public class Comp_PortableBreastPump : ThingComp
 			return;
 		}
 
-		// 空吸：轻喷乳刺激全池，促泌靠 portablePumpStimUntilTick
 		var entries = wearer.GetBreastPoolEntries();
 		if (entries == null || entries.Count == 0) return;
 		var keys = new List<string>(entries.Count);
@@ -130,14 +155,14 @@ public class Comp_PortableBreastPump : ThingComp
 		lact.TryGetComp<HediffComp_EqualMilkingLactating>()?.SyncChargeFromPool(triggerGathered: false);
 	}
 
-	void TryEmitOneUnit(Pawn wearer)
+	void TryEmitOneUnit(Pawn wearer, string sideKey)
 	{
 		ThingDef milkDef = wearer.MilkDef();
 		if (milkDef == null) return;
 
 		Thing thing = ThingMaker.MakeThing(milkDef);
 		thing.stackCount = 1;
-		StampProducer(wearer, thing);
+		StampProducer(wearer, thing, sideKey);
 
 		if (wearer.inventory?.innerContainer != null
 			&& wearer.inventory.innerContainer.TryAdd(thing, canMergeWithExistingStacks: true))
@@ -149,15 +174,16 @@ public class Comp_PortableBreastPump : ThingComp
 			thing.Destroy();
 	}
 
-	void AccumulateBufferedQuality(float sample)
+	void AccumulateSideQuality(string sideKey, float sample)
 	{
 		if (sample < 0f) return;
-		bufferedMilkQuality = bufferedMilkQuality < 0f
-			? sample
-			: Mathf.Min(bufferedMilkQuality, sample);
+		if (!qualityBySide.TryGetValue(sideKey, out float prev) || prev < 0f)
+			qualityBySide[sideKey] = sample;
+		else
+			qualityBySide[sideKey] = Mathf.Min(prev, sample);
 	}
 
-	void StampProducer(Pawn pawn, Thing thing)
+	void StampProducer(Pawn pawn, Thing thing, string sideKey)
 	{
 		if (thing.TryGetComp<CompShowProducer>() is not CompShowProducer show) return;
 		if (pawn.RaceProps.Humanlike)
@@ -165,21 +191,30 @@ public class Comp_PortableBreastPump : ThingComp
 			show.producer = pawn;
 			show.producerKind = pawn.kindDef;
 		}
-		if (bufferedMilkQuality >= 0f)
-			show.milkQuality = bufferedMilkQuality;
-		if (bufferedIsColostrum)
+		if (qualityBySide.TryGetValue(sideKey, out float q) && q >= 0f)
+			show.milkQuality = q;
+		if (colostrumBySide.TryGetValue(sideKey, out bool colo) && colo)
 			LactationPhysiologyHelper.ApplyColostrumStamp(show, pawn.CompEquallyMilkable(), force: true);
+	}
+
+	float TotalStored()
+	{
+		float t = 0f;
+		foreach (var kv in storedBySide)
+			t += kv.Value;
+		return t;
 	}
 
 	public override string CompInspectStringExtra()
 	{
 		string state = autoPump ? "EM.PortablePumpOn".Translate() : "EM.PortablePumpOff".Translate();
-		string stored = "EM.PortablePumpStored".Translate(storedMilk.ToString("F2"));
+		string stored = "EM.PortablePumpStored".Translate(TotalStored().ToString("F2"));
 		string s = state + "\n" + stored;
+		string perSide = FormatStoredBySide();
+		if (!perSide.NullOrEmpty())
+			s += "\n" + "EM.PortablePumpStoredBySide".Translate(perSide);
 		if (parent is Apparel ap && ap.Wearer != null)
 		{
-			if (RjwBondageHelper.IsBraBlockingPump(ap.Wearer))
-				s += "\n" + "EM.PortablePumpBlockedByBra".Translate();
 			if (IsLockedPumpDef() && RjwBondageHelper.IsLockedPumpSealed(ap.Wearer))
 				s += "\n" + "EM.PortablePumpLockedOffSeal".Translate();
 			else if (!autoPump)
@@ -189,6 +224,44 @@ public class Comp_PortableBreastPump : ThingComp
 				s += "\n" + "EM.PortablePumpEmptySuck".Translate();
 		}
 		return s;
+	}
+
+	string FormatStoredBySide()
+	{
+		if (storedBySide.Count == 0) return null;
+		var entries = (parent as Apparel)?.Wearer?.GetBreastPoolEntries();
+		float left = 0f, right = 0f, other = 0f;
+		foreach (var kv in storedBySide)
+		{
+			bool? isLeft = null;
+			if (entries != null)
+			{
+				for (int i = 0; i < entries.Count; i++)
+				{
+					if (entries[i].Key == kv.Key)
+					{
+						isLeft = entries[i].IsLeft;
+						break;
+					}
+				}
+			}
+			if (isLeft == true) left += kv.Value;
+			else if (isLeft == false) right += kv.Value;
+			else other += kv.Value;
+		}
+		var sb = new StringBuilder();
+		if (left > 1e-4f) sb.Append("EM.PortablePumpSideL".Translate(left.ToString("F2")));
+		if (right > 1e-4f)
+		{
+			if (sb.Length > 0) sb.Append(" · ");
+			sb.Append("EM.PortablePumpSideR".Translate(right.ToString("F2")));
+		}
+		if (other > 1e-4f)
+		{
+			if (sb.Length > 0) sb.Append(" · ");
+			sb.Append(other.ToString("F2"));
+		}
+		return sb.Length > 0 ? sb.ToString() : null;
 	}
 
 	public override IEnumerable<Gizmo> CompGetWornGizmosExtra()
@@ -244,7 +317,6 @@ public class Comp_PortableBreastPump : ThingComp
 		return g;
 	}
 
-	/// <summary>无锁：任何人可切（穿戴者自管）；带锁：选中/地图上持钥且有机挤权限者。</summary>
 	bool TryAuthorizeToggle(Pawn wearer, out string failKey)
 	{
 		failKey = null;
@@ -268,12 +340,12 @@ public class Comp_PortableBreastPump : ThingComp
 	{
 		if (op == null || wearer == null || pump == null || op.Destroyed || wearer.Destroyed) return false;
 		if (!RjwBondageHelper.HasMatchingHolokey(op, pump)) return false;
-		// 开关只认机挤白名单，不过 CanAccessBreasts（罩/密封门管抽奶，不管电源）
 		if (op == wearer)
 			return wearer.CompEquallyMilkable()?.MilkSettings?.allowSelfMachine ?? false;
 		return ExtensionHelper.IsAllowedMachineMilker(wearer, op);
 	}
 
+	/// <summary>仅当前选中小人或穿戴者本人；不扫全图，避免隔空遥控。</summary>
 	Pawn FindLockedToggleOperator(Pawn wearer, Apparel pump)
 	{
 		if (Find.Selector?.SelectedPawns != null)
@@ -285,23 +357,6 @@ public class Comp_PortableBreastPump : ThingComp
 			}
 		}
 		if (CanOperateLockedPump(wearer, wearer, pump)) return wearer;
-		Map map = wearer.Map;
-		if (map == null) return null;
-		List<Pawn> free = map.mapPawns.FreeColonistsSpawned;
-		for (int i = 0; i < free.Count; i++)
-		{
-			Pawn p = free[i];
-			if (CanOperateLockedPump(p, wearer, pump)) return p;
-		}
-		List<Pawn> slaves = map.mapPawns.SlavesOfColonySpawned;
-		if (slaves != null)
-		{
-			for (int i = 0; i < slaves.Count; i++)
-			{
-				Pawn p = slaves[i];
-				if (CanOperateLockedPump(p, wearer, pump)) return p;
-			}
-		}
 		return null;
 	}
 }

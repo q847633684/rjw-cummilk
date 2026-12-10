@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-	<!-- GenitalsBPG + Belt：与塞子同槽位族；与吸奶泵（Torso+Belt）不冲突。见 记忆库/逻辑.md §12.17 -->
+	<!-- BeltsOnSkinBondage + Genitals/Legs：贴肤，与贞操带/笼互斥；普通裤装可盖。与吸奶泵（Torso+OnSkin）不冲突。见 记忆库/逻辑.md §12.17 -->
 	<ThingDef ParentName="ApparelNoQualityBase">
 		<defName>EM_PortableCumPump</defName>
 		<label>portable cum pump</label>
-		<description>A wearable cum pump. The wearer toggles it freely with no permission gate. While on it slowly drains cumflation into inventory bottles. Requires basic milking research.</description>
+		<description>A wearable cum pump that sits against bare skin (conflicts with chastity belts/cages and similar undergarments; outer pants can go over it). The wearer toggles it freely with no permission gate. While on it slowly drains cumflation into inventory bottles. Requires basic milking research.</description>
 		<techLevel>Industrial</techLevel>
 		<tickerType>Rare</tickerType>
 		<graphicData>
@@ -48,9 +48,12 @@
 			<countsAsClothingForNudity>false</countsAsClothingForNudity>
 			<bodyPartGroups>
 				<li>GenitalsBPG</li>
+				<li>Legs</li>
 			</bodyPartGroups>
 			<layers>
-				<li>Belt</li>
+				<li MayRequire="s16.core">S16_Underwear_bottom</li>
+				<li MayRequire="Malistaticy.UnderWhere">Underwear</li>
+				<li>BeltsOnSkinBondage</li>
 			</layers>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/PortableBreastPump/PortableBreastPump</wornGraphicPath>
 			<tags>

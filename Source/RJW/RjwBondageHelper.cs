@@ -94,7 +94,7 @@ public static class RjwBondageHelper
 		return false;
 	}
 
-	/// <summary>除带锁吸精泵外，是否还有挡生殖器的锁具（本泵封精只走 IsLockedCumPumpSealed）。</summary>
+	/// <summary>除带锁吸精泵外，是否还有挡生殖器的锁具（本泵封精只走 IsLockedCumPumpSealed；临时开锁中的跳过）。</summary>
 	public static bool IsOtherGenitalChastityBlocking(Pawn p)
 	{
 		if (!Active || p?.apparel?.WornApparel == null) return false;
@@ -105,6 +105,7 @@ public static class RjwBondageHelper
 			if (a == selfPump) continue;
 			if (a?.def is not bondage_gear_def bg) continue;
 			if (!bg.blocks_penis && !bg.blocks_vagina) continue;
+			if (IsTemporarilyUnlockedAny(a)) continue;
 			return true;
 		}
 		return false;
@@ -123,13 +124,92 @@ public static class RjwBondageHelper
 		return null;
 	}
 
-	/// <summary>带锁吸精泵关着 = 与贞操带同级封精（须持钥开泵，无临时开锁）。</summary>
+	/// <summary>带锁吸精泵关着 = 与贞操带同级封精（持钥可 Job 内临时开锁，或开泵）。</summary>
 	public static bool IsLockedCumPumpSealed(Pawn wearer)
 	{
 		Apparel pump = GetWornLockedCumPump(wearer);
 		if (pump == null) return false;
+		if (IsTemporarilyUnlockedAny(pump)) return false;
 		Comp_PortableCumPump comp = pump.TryGetComp<Comp_PortableCumPump>();
 		return comp != null && !comp.AutoPump;
+	}
+
+	/// <summary>仍封精、持钥但本 actor 尚未临时开锁的件（关着的吸精泵 + 其它挡精 bondage）。</summary>
+	public static void CollectGenitalSealsNeedingUnlock(Pawn actor, Pawn wearer, List<Apparel> dst)
+	{
+		if (dst == null || actor == null || wearer == null || !Active) return;
+		Apparel pump = GetWornLockedCumPump(wearer);
+		if (pump != null)
+		{
+			Comp_PortableCumPump comp = pump.TryGetComp<Comp_PortableCumPump>();
+			if (comp != null && !comp.AutoPump && !IsTemporarilyUnlockedAny(pump)
+				&& !IsTemporarilyUnlocked(pump, actor) && HasMatchingHolokey(actor, pump))
+				dst.Add(pump);
+		}
+		if (wearer.apparel?.WornApparel == null) return;
+		for (int i = 0; i < wearer.apparel.WornApparel.Count; i++)
+		{
+			Apparel a = wearer.apparel.WornApparel[i];
+			if (a == null || a == pump) continue;
+			if (a.def is not bondage_gear_def bg) continue;
+			if (!bg.blocks_penis && !bg.blocks_vagina) continue;
+			if (IsTemporarilyUnlockedAny(a)) continue;
+			if (IsTemporarilyUnlocked(a, actor)) continue;
+			if (!HasMatchingHolokey(actor, a)) continue;
+			dst.Add(a);
+		}
+	}
+
+	/// <summary>actor 是否持有解开 wearer 当前全部封精件所需的钥匙。</summary>
+	public static bool CanUnlockAllGenitalSeals(Pawn actor, Pawn wearer)
+	{
+		if (!WearingGenitalChastity(wearer)) return true;
+		if (actor == null) return false;
+		Apparel pump = GetWornLockedCumPump(wearer);
+		if (pump != null)
+		{
+			Comp_PortableCumPump comp = pump.TryGetComp<Comp_PortableCumPump>();
+			if (comp != null && !comp.AutoPump && !IsTemporarilyUnlockedAny(pump)
+				&& !HasMatchingHolokey(actor, pump))
+				return false;
+		}
+		if (wearer.apparel?.WornApparel == null) return true;
+		for (int i = 0; i < wearer.apparel.WornApparel.Count; i++)
+		{
+			Apparel a = wearer.apparel.WornApparel[i];
+			if (a == null || a == pump) continue;
+			if (a.def is not bondage_gear_def bg) continue;
+			if (!bg.blocks_penis && !bg.blocks_vagina) continue;
+			if (IsTemporarilyUnlockedAny(a)) continue;
+			if (!HasMatchingHolokey(actor, a)) return false;
+		}
+		return true;
+	}
+
+	/// <summary>封精件是否均可被 Holokey 管理（账单可见用）。</summary>
+	public static bool AllGenitalSealsHolokeyManaged(Pawn wearer)
+	{
+		if (!WearingGenitalChastity(wearer)) return true;
+		Apparel pump = GetWornLockedCumPump(wearer);
+		if (pump != null)
+		{
+			Comp_PortableCumPump comp = pump.TryGetComp<Comp_PortableCumPump>();
+			if (comp != null && !comp.AutoPump && !IsTemporarilyUnlockedAny(pump)
+				&& pump.TryGetComp<CompHoloCryptoStamped>() == null && pump.has_lock())
+				return false;
+		}
+		if (wearer.apparel?.WornApparel == null) return true;
+		for (int i = 0; i < wearer.apparel.WornApparel.Count; i++)
+		{
+			Apparel a = wearer.apparel.WornApparel[i];
+			if (a == null || a == pump) continue;
+			if (a.def is not bondage_gear_def bg) continue;
+			if (!bg.blocks_penis && !bg.blocks_vagina) continue;
+			if (IsTemporarilyUnlockedAny(a)) continue;
+			if (a.TryGetComp<CompHoloCryptoStamped>() == null && a.has_lock())
+				return false;
+		}
+		return true;
 	}
 
 	public static Apparel GetWornBreastChastityBra(Pawn p)
@@ -174,9 +254,6 @@ public static class RjwBondageHelper
 		if (IsBraPhysicallyLocked(wearer)) return true;
 		return IsLockedPumpSealed(wearer);
 	}
-
-	/// <summary>仅贞操罩物理锁（不含带锁泵）。泵开着抽奶时仍受罩阻断。</summary>
-	public static bool IsBraBlockingPump(Pawn wearer) => IsBraPhysicallyLocked(wearer);
 
 	static bool IsBraPhysicallyLocked(Pawn wearer)
 	{

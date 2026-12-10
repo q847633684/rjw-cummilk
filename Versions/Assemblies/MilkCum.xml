@@ -490,12 +490,13 @@
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.FillEmptyPoolsToTarget(System.Single)">
             <summary>空池灌到目标总量：按 entries 容量占比写入各侧；无条目时左右各半。</summary>
         </member>
-        <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.DrainForConsume(System.Single,System.Collections.Generic.List{System.String},System.Boolean)">
+        <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.DrainForConsume(System.Single,System.Collections.Generic.List{System.String},System.Boolean,System.Collections.Generic.Dictionary{System.String,System.Single})">
             <summary>
             吸奶/挤奶时从池中扣量：按「哪对最满」优先（总满度高的对先扣），同对内先扣较满的一侧，相同时先左（与性别无关）。见 记忆库/逻辑.md、记忆库/要点.md。
             </summary>
             <param name="amount">要扣的池单位量（与 Charge/Fullness 同单位）</param>
             <param name="drainedKeys">若非 null，会填入本次被扣量的池侧 key（用于按侧加喷乳反射刺激）</param>
+            <param name="drainedAmounts">若非 null，按侧累加本次扣量（便携泵按侧分瓶用）</param>
             <returns>实际扣掉的量</returns>
             <param name="ignoreBreastLock">锁罩渗漏/闷胀泄压时 true，绕过贞操罩拦截。</param>
         </member>
@@ -507,6 +508,9 @@
         </member>
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.TryTriggerMastitis">
             <summary>规格：乳腺炎/堵塞可由长时间满池、卫生、受伤等触发。每 2000 tick 判定一次；参数由 EqualMilkingSettings 可调；营养好则 MTB 延长（风险降低）。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.EmitGatheredBySide(Verse.Pawn,MilkCum.Core.Building_Milking,System.Collections.Generic.Dictionary{System.String,System.Single},System.Single,System.Int32)">
+            <summary>按侧分摊 Gathered 件数并各自盖章（与便携泵同口径）。见 记忆库/逻辑.md §12.10。</summary>
         </member>
         <member name="M:MilkCum.Milk.Comps.CompEquallyMilkable.NotifyGatherAdaptationBias(System.Boolean,MilkCum.Core.MilkingIntensityMode)">
             <summary>挤奶后短时偏置组织适应 θ：手挤促、机挤抑（强力更抑）。</summary>
@@ -538,6 +542,15 @@
         <member name="F:MilkCum.Milk.Comps.CompProperties_PortableBreastPump.inflammationPulse">
             <summary>炎症 I 脉冲（负值疏通）；仅 enableInflammationModel 时生效。</summary>
         </member>
+        <member name="T:MilkCum.Milk.Comps.CompProperties_PortableCumPump">
+            <summary>便携吸精泵属性。见 记忆库/逻辑.md §12.17。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Comps.CompProperties_PortableCumPump.severityPerHour">
+            <summary>每游戏时抽取的 Cumflation Severity（默认 0.08 ≈ 与桶泄同量级）。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Comps.CompProperties_PortableCumPump.minSeverity">
+            <summary>Severity 低于此值不抽（空吸）。</summary>
+        </member>
         <member name="F:MilkCum.Milk.Comps.CompShowProducer.milkQuality">
             <summary>挤出时奶质量 0~1；&lt;0 表示未启用/未记录。</summary>
         </member>
@@ -555,15 +568,34 @@
         </member>
         <member name="T:MilkCum.Milk.Comps.Comp_PortableBreastPump">
             <summary>
-            便携吸奶泵。无锁：自管开/关，无权限门。带锁：Holokey+机挤权限改开关；
-            开=强制抽/空吸促泌；关=与贞操罩同级全局密封。见 记忆库/逻辑.md §12.10。
+            便携吸奶泵（贴肤 OnSkin，与罩/胸罩互斥）。无锁自管；带锁 Holokey+机挤开关。
+            开=按侧抽/空吸促泌，满 1 按侧分瓶盖章；关/带锁关见密封语义。见 记忆库/逻辑.md §12.10。
             </summary>
         </member>
         <member name="F:MilkCum.Milk.Comps.Comp_PortableBreastPump.EmptySuckFlowMult">
             <summary>空吸时相对基础流速的促泌倍率。</summary>
         </member>
-        <member name="M:MilkCum.Milk.Comps.Comp_PortableBreastPump.TryAuthorizeToggle(Verse.Pawn,System.String@)">
-            <summary>无锁：任何人可切（穿戴者自管）；带锁：选中/地图上持钥且有机挤权限者。</summary>
+        <member name="F:MilkCum.Milk.Comps.Comp_PortableBreastPump.storedBySide">
+            <summary>各池侧缓冲量（满 1 → 该侧独立出瓶）。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Comps.Comp_PortableBreastPump.qualityBySide">
+            <summary>各侧缓冲期内最差品质（&lt;0 未采样）。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Comps.Comp_PortableBreastPump.colostrumBySide">
+            <summary>各侧缓冲是否含初乳窗。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Comps.Comp_PortableBreastPump.FindLockedToggleOperator(Verse.Pawn,RimWorld.Apparel)">
+            <summary>仅当前选中小人或穿戴者本人；不扫全图，避免隔空遥控。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.Comps.Comp_PortableCumPump">
+            <summary>
+            便携吸精泵（贴肤 BeltsOnSkinBondage，与贞操带/笼互斥）。无锁：自管开/关，无权限门。
+            带锁：Holokey+机挤权限改开关；开=抽 Cumflation 装瓶；关=与贞操带同级封精。
+            见 记忆库/逻辑.md §12.17。
+            </summary>
+        </member>
+        <member name="M:MilkCum.Milk.Comps.Comp_PortableCumPump.FindLockedToggleOperator(Verse.Pawn,RimWorld.Apparel)">
+            <summary>仅当前选中小人或穿戴者本人；不扫全图，避免隔空遥控。</summary>
         </member>
         <member name="T:MilkCum.Milk.Comps.HediffComp_AbsorptionDelayTip">
             <summary>吸收延迟 hediff 悬停时显示距最早一批泌乳生效的剩余时间。见 记忆库/逻辑.md。</summary>
@@ -1689,6 +1721,9 @@
         <member name="T:MilkCum.RJW.BondageMilkingToils">
             <summary>钥匙临时开锁：Wait 读条后 Do 开锁；重锁挂 JobDriver.AddFinishAction（中断也扣锁）。</summary>
         </member>
+        <member name="M:MilkCum.RJW.BondageMilkingToils.MaybeTempUnlockGenital(Verse.Pawn,Verse.Pawn,Verse.AI.JobDriver)">
+            <summary>精侧临时开锁：关着的吸精泵 + 其它挡精 Hololock 件。</summary>
+        </member>
         <member name="T:MilkCum.RJW.ApplyPatches">
             <summary>
             统一注册 <c>MilkCum.RJW</c> 命名空间内全部 [HarmonyPatch]。
@@ -1708,14 +1743,32 @@
         <member name="F:MilkCum.RJW.RjwBondageHelper.TempUnlockStart">
             <summary>临时开锁：起始 tick + 开锁发起者；仅同 actor 在窗内可经 CanAccess 放行。</summary>
         </member>
+        <member name="M:MilkCum.RJW.RjwBondageHelper.WearingGenitalChastity(Verse.Pawn)">
+            <summary>
+            生殖器封堵：RJW blocks_penis/vagina，或带锁吸精泵关着。
+            带锁吸精泵开着时自身不算封精（泵在抽）；其它贞操件仍算。
+            </summary>
+        </member>
+        <member name="M:MilkCum.RJW.RjwBondageHelper.IsOtherGenitalChastityBlocking(Verse.Pawn)">
+            <summary>除带锁吸精泵外，是否还有挡生殖器的锁具（本泵封精只走 IsLockedCumPumpSealed；临时开锁中的跳过）。</summary>
+        </member>
+        <member name="M:MilkCum.RJW.RjwBondageHelper.IsLockedCumPumpSealed(Verse.Pawn)">
+            <summary>带锁吸精泵关着 = 与贞操带同级封精（持钥可 Job 内临时开锁，或开泵）。</summary>
+        </member>
+        <member name="M:MilkCum.RJW.RjwBondageHelper.CollectGenitalSealsNeedingUnlock(Verse.Pawn,Verse.Pawn,System.Collections.Generic.List{RimWorld.Apparel})">
+            <summary>仍封精、持钥但本 actor 尚未临时开锁的件（关着的吸精泵 + 其它挡精 bondage）。</summary>
+        </member>
+        <member name="M:MilkCum.RJW.RjwBondageHelper.CanUnlockAllGenitalSeals(Verse.Pawn,Verse.Pawn)">
+            <summary>actor 是否持有解开 wearer 当前全部封精件所需的钥匙。</summary>
+        </member>
+        <member name="M:MilkCum.RJW.RjwBondageHelper.AllGenitalSealsHolokeyManaged(Verse.Pawn)">
+            <summary>封精件是否均可被 Holokey 管理（账单可见用）。</summary>
+        </member>
         <member name="M:MilkCum.RJW.RjwBondageHelper.IsLockedPumpSealed(Verse.Pawn)">
             <summary>带锁泵关着 = 与贞操罩同级的全局密封。</summary>
         </member>
         <member name="M:MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(Verse.Pawn)">
             <summary>胸部密封：贞操罩锁着，或带锁泵关着。扣池 / 自手挤 / 渗漏 / 闷渗用。</summary>
-        </member>
-        <member name="M:MilkCum.RJW.RjwBondageHelper.IsBraBlockingPump(Verse.Pawn)">
-            <summary>仅贞操罩物理锁（不含带锁泵）。泵开着抽奶时仍受罩阻断。</summary>
         </member>
         <member name="M:MilkCum.RJW.RjwBondageHelper.PassesSealGate(RimWorld.Apparel,Verse.Pawn)">
             <summary>actor 对单件锁具是否过密封门（临时开锁或持配对钥匙）。</summary>
@@ -1730,7 +1783,7 @@
             <summary>actor 能否接触 wearer 的胸部（挤奶/吸奶）。自手挤另见 AllowSelfHand。见 记忆库/逻辑.md §12.17。</summary>
         </member>
         <member name="M:MilkCum.RJW.RjwBondageHelper.CollectSealsNeedingUnlock(Verse.Pawn,Verse.Pawn,System.Collections.Generic.List{RimWorld.Apparel})">
-            <summary>持钥但尚未临时开锁的密封件（罩，及关着的带锁泵）。</summary>
+            <summary>仍密封、持钥但本 actor 尚未临时开锁的件（罩，及关着的带锁泵）。</summary>
         </member>
         <member name="M:MilkCum.RJW.RjwBondageHelper.BraNeedingUnlock(Verse.Pawn)">
             <summary>兼容旧调用：返回第一件待开锁密封件。</summary>
@@ -2255,11 +2308,14 @@
         <member name="M:Cumpilation.Gathering.Patch_JobDriverCleaning_TrySpawnItem.Postfix(Verse.AI.JobDriver,Verse.AI.JobCondition)">
             <summary>仅在清理成功完成时刷收集物；征召/打断勿刷。</summary>
         </member>
+        <member name="M:Cumpilation.Leaking.Comp_SealCum.CanStartDeflateJob">
+            <summary>AI/派工：未封精且允许，或封精但持齐配对钥可临时开锁。</summary>
+        </member>
         <member name="M:Cumpilation.Leaking.Comp_SealCum.IsSealed">
             <summary>玩家切换的塞住状态（表格 UI）；不含 RJW 贞操带。</summary>
         </member>
         <member name="M:Cumpilation.Leaking.Comp_SealCum.IsEffectivelySealed">
-            <summary>塞住或贞操带：禁止泄精 / 抑制漏精。</summary>
+            <summary>塞住或封精（贞操带 / 带锁吸精泵关）：禁止泄精 / 抑制漏精。</summary>
         </member>
         <member name="M:Cumpilation.Leaking.JobDriver_DeflateDirty.MakeNewToils">
             <summary>TargetA 是格子而非 Thing：不能 FailOnDespawned / GotoThing。</summary>

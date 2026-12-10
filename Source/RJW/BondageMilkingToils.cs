@@ -45,4 +45,33 @@ public static class BondageMilkingToils
 
 	public static void ReportBreastLockedFail()
 		=> JobFailReason.Is("EM.FailBreastChastityLocked".Translate());
+
+	/// <summary>精侧临时开锁：关着的吸精泵 + 其它挡精 Hololock 件。</summary>
+	public static IEnumerable<Toil> MaybeTempUnlockGenital(Pawn actor, Pawn wearer, JobDriver driver)
+	{
+		SealsBuf.Clear();
+		RjwBondageHelper.CollectGenitalSealsNeedingUnlock(actor, wearer, SealsBuf);
+		if (SealsBuf.Count == 0)
+			yield break;
+
+		List<Apparel> seals = new(SealsBuf);
+		Toil wait = Toils_General.Wait(RjwBondageHelper.TempUnlockTicks);
+		wait.WithProgressBarToilDelay(TargetIndex.A);
+		yield return wait;
+		yield return Toils_General.Do(delegate
+		{
+			for (int i = 0; i < seals.Count; i++)
+			{
+				Apparel gear = seals[i];
+				if (gear == null || gear.Destroyed) continue;
+				RjwBondageHelper.BeginTemporaryUnlock(gear, actor);
+			}
+			RjwBondageHelper.TryGiveKeyholderRelief(actor, wearer);
+		});
+		driver.AddFinishAction(delegate
+		{
+			for (int i = 0; i < seals.Count; i++)
+				RjwBondageHelper.EndTemporaryUnlock(seals[i]);
+		});
+	}
 }

@@ -15,11 +15,12 @@ namespace Cumpilation.Leaking
 		{
 			if (thing is Pawn pawn)
 			{
-				// 贞操带 / 带锁吸精泵关：手术抽取也封死
-				if (RjwBondageHelper.WearingGenitalChastity(pawn))
-					return false;
 				Hediff cf = CumflationUtility.TryGetCumflationHediff(pawn);
 				if (cf == null || cf.Severity <= 0f)
+					return false;
+				// 封精：仅当全部锁具可由 Holokey 管理时仍显示账单（术者须持钥）
+				if (RjwBondageHelper.WearingGenitalChastity(pawn)
+					&& !RjwBondageHelper.AllGenitalSealsHolokeyManaged(pawn))
 					return false;
 			}
 			return base.AvailableOnNow(thing, part);
@@ -27,27 +28,60 @@ namespace Cumpilation.Leaking
 
 		public override void ApplyOnPawn(Pawn pawn, BodyPartRecord part, Pawn billDoer, List<Thing> ingredients, Bill bill)
 		{
-			if (pawn == null || RjwBondageHelper.WearingGenitalChastity(pawn))
-				return;
+			if (pawn == null || billDoer == null) return;
 
-			Hediff cumflationHediff = CumflationUtility.TryGetCumflationHediff(pawn);
-			if (cumflationHediff == null || cumflationHediff.Severity <= 0f || billDoer == null)
-				return;
+			List<Apparel> unlocked = null;
+			if (RjwBondageHelper.WearingGenitalChastity(pawn))
+			{
+				if (!RjwBondageHelper.CanUnlockAllGenitalSeals(billDoer, pawn))
+				{
+					Messages.Message("EM.FailGenitalChastityLocked".Translate(), pawn, MessageTypeDefOf.RejectInput, false);
+					return;
+				}
+				unlocked = new List<Apparel>(2);
+				RjwBondageHelper.CollectGenitalSealsNeedingUnlock(billDoer, pawn, unlocked);
+				for (int i = 0; i < unlocked.Count; i++)
+				{
+					Apparel gear = unlocked[i];
+					if (gear == null || gear.Destroyed) continue;
+					RjwBondageHelper.BeginTemporaryUnlock(gear, billDoer);
+				}
+				if (unlocked.Count > 0)
+					RjwBondageHelper.TryGiveKeyholderRelief(billDoer, pawn);
+			}
 
-			List<FluidSource> sources = cumflationHediff.TryGetComp<HediffComp_SourceStorage>()?.sources;
-			if (!sources.NullOrEmpty())
+			try
 			{
-				float amountTotal = 0f;
-				foreach (FluidSource source in sources)
-					amountTotal += source.amount;
-				foreach (FluidSource source in sources)
-					SpawnCum(pawn, billDoer, source.fluid, cumflationHediff.Severity * (source.amount / amountTotal));
+				if (RjwBondageHelper.WearingGenitalChastity(pawn))
+					return;
+
+				Hediff cumflationHediff = CumflationUtility.TryGetCumflationHediff(pawn);
+				if (cumflationHediff == null || cumflationHediff.Severity <= 0f)
+					return;
+
+				List<FluidSource> sources = cumflationHediff.TryGetComp<HediffComp_SourceStorage>()?.sources;
+				if (!sources.NullOrEmpty())
+				{
+					float amountTotal = 0f;
+					foreach (FluidSource source in sources)
+						amountTotal += source.amount;
+					foreach (FluidSource source in sources)
+						SpawnCum(pawn, billDoer, source.fluid, cumflationHediff.Severity * (source.amount / amountTotal));
+				}
+				else
+				{
+					SpawnCum(pawn, billDoer, DefOfs.Cum, cumflationHediff.Severity);
+				}
+				pawn.health.RemoveHediff(cumflationHediff);
 			}
-			else
+			finally
 			{
-				SpawnCum(pawn, billDoer, DefOfs.Cum, cumflationHediff.Severity);
+				if (unlocked != null)
+				{
+					for (int i = 0; i < unlocked.Count; i++)
+						RjwBondageHelper.EndTemporaryUnlock(unlocked[i]);
+				}
 			}
-			pawn.health.RemoveHediff(cumflationHediff);
 		}
 
 		private void SpawnCum(Pawn pawn, Pawn billDoer, SexFluidDef fluid, float severity)

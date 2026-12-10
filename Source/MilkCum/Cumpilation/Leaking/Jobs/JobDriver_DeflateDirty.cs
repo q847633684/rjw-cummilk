@@ -7,6 +7,7 @@ using rjw;
 using Cumpilation.Cumflation;
 using Cumpilation.Gathering;
 using MilkCum.Milk.Helpers;
+using MilkCum.RJW;
 
 namespace Cumpilation.Leaking
 {
@@ -28,6 +29,8 @@ namespace Cumpilation.Leaking
                     pawn.health.RemoveHediff(pawn.health.hediffSet.GetFirstHediffOfDef(DefOfs.Deflating));
             });
             yield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.OnCell);
+            foreach (Toil unlock in BondageMilkingToils.MaybeTempUnlockGenital(pawn, pawn, this))
+                yield return unlock;
             cumflationHediff = CumflationUtility.GetOrCreateCumflationHediff(pawn);
             float initialSeverity = Mathf.Max(0.01f, cumflationHediff?.Severity ?? 0.01f);
             deflateRate = 1f;

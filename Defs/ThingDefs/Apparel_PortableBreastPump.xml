@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-	<!-- Belt + Torso：不占内衣/外套层；Rare tick 慢抽池。见 记忆库/逻辑.md §12.10 -->
+	<!-- OnSkin + Torso：贴肤杯口，与胸罩/贞操罩互斥；Middle/Shell 外套可盖。见 记忆库/逻辑.md §12.10 -->
 	<ThingDef ParentName="ApparelNoQualityBase">
 		<defName>EM_PortableBreastPump</defName>
 		<label>portable breast pump</label>
-		<description>A wearable breast pump. The wearer toggles it freely with no permission gate. While on it keeps sucking — even empty — stimulating production; milk bottles into inventory when a full unit accumulates. Requires basic milking research.</description>
+		<description>A wearable breast pump that sits against bare skin (cannot wear under bras or breast chastity). Outer shirts and coats can go over it. The wearer toggles it freely with no permission gate. While on it keeps sucking — even empty — stimulating production; milk bottles into inventory when a full unit accumulates. Requires basic milking research.</description>
 		<techLevel>Industrial</techLevel>
 		<tickerType>Rare</tickerType>
 		<graphicData>
@@ -49,7 +49,9 @@
 				<li>Torso</li>
 			</bodyPartGroups>
 			<layers>
-				<li>Belt</li>
+				<li MayRequire="s16.core">S16_Underwear</li>
+				<li MayRequire="Malistaticy.UnderWhere">Underwear</li>
+				<li>OnSkin</li>
 			</layers>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/PortableBreastPump/PortableBreastPump</wornGraphicPath>
 			<tags>

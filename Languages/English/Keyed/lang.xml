@@ -264,13 +264,15 @@
     <EM.MilkingModeForce>Milking: Force</EM.MilkingModeForce>
     <EM.MilkingModeDesc>Cycle Normal → Gentle → Force. Gentle: slower, less yield, soothes inflammation, stronger letdown. Force: faster, more yield, more inflammation, weaker letdown.</EM.MilkingModeDesc>
     <EM.PortablePumpStored>Pump buffer: {0}</EM.PortablePumpStored>
+    <EM.PortablePumpStoredBySide>By side: {0}</EM.PortablePumpStoredBySide>
+    <EM.PortablePumpSideL>L {0}</EM.PortablePumpSideL>
+    <EM.PortablePumpSideR>R {0}</EM.PortablePumpSideR>
     <EM.PortablePumpOn>Breast pump: On</EM.PortablePumpOn>
     <EM.PortablePumpOff>Breast pump: Off</EM.PortablePumpOff>
     <EM.PortablePumpToggleDesc>Toggle wearable pump. Wearer controls it freely (no permission gate). While on it keeps sucking — even empty — to stimulate production. Full units go to inventory.</EM.PortablePumpToggleDesc>
     <EM.PortablePumpLockedToggleDesc>Locked pump: Holokey + machine-milking access to toggle. On → continuous suck / empty-suck boost. Off → sealed like a chastity bra (blocks all milking/suckling) with engorgement risk.</EM.PortablePumpLockedToggleDesc>
     <EM.PortablePumpLockedDesc>Locked breast pump requires a matching Holokey and machine-milking permission to toggle.</EM.PortablePumpLockedDesc>
-    <EM.PortablePumpBlockedByBra>Blocked by breast chastity bra (no drain until unlocked).</EM.PortablePumpBlockedByBra>
-    <EM.PortablePumpNeedKeyOperator>Needs a Holokey holder with machine-milking access selected or on the map.</EM.PortablePumpNeedKeyOperator>
+    <EM.PortablePumpNeedKeyOperator>Needs a Holokey holder with machine-milking access selected (or the wearer).</EM.PortablePumpNeedKeyOperator>
     <EM.PortablePumpToggleDenied>Cannot toggle this pump.</EM.PortablePumpToggleDenied>
     <EM.PortablePumpOffConsequence>Pump off: no drawing — engorgement / mastitis / weaning risk rises.</EM.PortablePumpOffConsequence>
     <EM.PortablePumpLockedOffSeal>Locked pump off: breasts sealed (same as chastity bra) — no milking/suckling until key toggle-on or temp unlock.</EM.PortablePumpLockedOffSeal>
@@ -279,11 +281,11 @@
     <EM.PortableCumPumpOn>Cum pump: On</EM.PortableCumPumpOn>
     <EM.PortableCumPumpOff>Cum pump: Off</EM.PortableCumPumpOff>
     <EM.PortableCumPumpToggleDesc>Toggle wearable cum pump. Wearer controls it freely (no permission gate). While on it drains cumflation into inventory bottles.</EM.PortableCumPumpToggleDesc>
-    <EM.PortableCumPumpLockedToggleDesc>Locked cum pump: Holokey + machine-milking access to toggle. On → drains cumflation. Off → sealed like a chastity belt (blocks deflate).</EM.PortableCumPumpLockedToggleDesc>
-    <EM.PortableCumPumpNeedKeyOperator>Needs a Holokey holder with machine-milking access selected or on the map.</EM.PortableCumPumpNeedKeyOperator>
+    <EM.PortableCumPumpLockedToggleDesc>Locked cum pump: Holokey + machine-milking access to toggle. On → drains cumflation. Off → sealed like a chastity belt; Holokey can temp-unlock for deflate/surgery without turning the pump on.</EM.PortableCumPumpLockedToggleDesc>
+    <EM.PortableCumPumpNeedKeyOperator>Needs a Holokey holder with machine-milking access selected (or the wearer).</EM.PortableCumPumpNeedKeyOperator>
     <EM.PortableCumPumpToggleDenied>Cannot toggle this cum pump.</EM.PortableCumPumpToggleDenied>
     <EM.PortableCumPumpOffConsequence>Cum pump off: no draw — pressure / leak risk rises.</EM.PortableCumPumpOffConsequence>
-    <EM.PortableCumPumpLockedOffSeal>Locked cum pump off: genitals sealed (same as chastity belt) — no deflate until key toggle-on.</EM.PortableCumPumpLockedOffSeal>
+    <EM.PortableCumPumpLockedOffSeal>Locked cum pump off: genitals sealed (same as chastity belt) — Holokey can temp-unlock for deflate/surgery, or toggle pump on.</EM.PortableCumPumpLockedOffSeal>
     <EM.PortableCumPumpEmptySuck>Pumping empty: nothing to drain.</EM.PortableCumPumpEmptySuck>
     <EM.PortableCumPumpBlockedByChastity>Blocked by another genital chastity device.</EM.PortableCumPumpBlockedByChastity>
     <!-- Compact tips (lactating / food need) -->
@@ -513,5 +515,6 @@
     <EM.FlavorAlienInspect>Alien dairy: higher market value; eerie taste for most.</EM.FlavorAlienInspect>
     <EM.FrozenMilkRequiresGood>Frozen milk pouches require good-or-better stamped human milk.</EM.FrozenMilkRequiresGood>
     <EM.FailBreastChastityLocked>Breasts are sealed (chastity bra or locked pump switched off). Matching Holokey required.</EM.FailBreastChastityLocked>
+    <EM.FailGenitalChastityLocked>Genitals are sealed (chastity belt or locked cum pump off). Matching Holokey required to unlock.</EM.FailGenitalChastityLocked>
     <EM.FailArmbinderHands>Hands are bound; cannot perform breast care.</EM.FailArmbinderHands>
 </LanguageData>
