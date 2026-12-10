@@ -127,15 +127,12 @@ public static class Patch_PostIngested_PartnerAteMyProduct
 			return;
 		}
 
-		// 直系血亲/子女/兄弟姐妹：不触发陌生人羞耻（名单只控能不能吃，不管羞不羞耻）
-		if (IsCloseBloodKin(producer, ingester)) return;
-
-		// 姻亲/远亲：轻度家族尴尬（非牧场戒律豁免时）
-		if (ChineseKinshipHelper.IsInLawOrExtendedKin(producer, ingester))
-		{
-			TryKinshipMilkAwkward(producer, ingester);
+		// 伦理尴尬（姻亲/成年直系/成年乳母）；命中则不再叠陌生人羞耻
+		if (LactationSocialHelper.TryMilkEthicsAwkward(producer, ingester, isSuckle: false))
 			return;
-		}
+
+		// 直系血亲/子女/兄弟姐妹：不触发陌生人羞耻（名单只控能不能吃）
+		if (IsCloseBloodKin(producer, ingester)) return;
 
 		// 无关系者，或好感度 ≤0 / 敌对（有其它直接关系且好感>0 的熟人放过）
 		int opinion = producer.relations?.OpinionOf(ingester) ?? 0;
@@ -145,21 +142,8 @@ public static class Patch_PostIngested_PartnerAteMyProduct
 
 		if (CanHaveSocialFoodThought(producer) && EMDefOf.EM_StrangerAteMyProduct != null)
 			producer.needs.mood.thoughts.memories.TryGainMemory(EMDefOf.EM_StrangerAteMyProduct, ingester);
-		// 食用者轻度反应（婴儿无心情则跳过）
 		if (CanHaveSocialFoodThought(ingester) && EMDefOf.EM_AteStrangersMilk != null)
 			ingester.needs.mood.thoughts.memories.TryGainMemory(EMDefOf.EM_AteStrangersMilk, producer);
-	}
-
-	internal static void TryKinshipMilkAwkward(Pawn a, Pawn b)
-	{
-		if (IdeoIntegration.HasPrecept(a, "EM_Milking_RanchUtility")
-			|| IdeoIntegration.HasPrecept(b, "EM_Milking_RanchUtility"))
-			return;
-		if (EMDefOf.EM_KinshipMilkAwkward == null) return;
-		if (CanHaveSocialFoodThought(a))
-			a.needs.mood.thoughts.memories.TryGainMemory(EMDefOf.EM_KinshipMilkAwkward, b);
-		if (CanHaveSocialFoodThought(b))
-			b.needs.mood.thoughts.memories.TryGainMemory(EMDefOf.EM_KinshipMilkAwkward, a);
 	}
 
 	static bool CanHaveSocialFoodThought(Pawn p)

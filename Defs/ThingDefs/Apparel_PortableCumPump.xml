@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- GenitalsBPG + Belt：与塞子同槽位族；与吸奶泵（Torso+Belt）不冲突。见 记忆库/逻辑.md §12.17 -->
+	<ThingDef ParentName="ApparelNoQualityBase">
+		<defName>EM_PortableCumPump</defName>
+		<label>portable cum pump</label>
+		<description>A wearable cum pump. The wearer toggles it freely with no permission gate. While on it slowly drains cumflation into inventory bottles. Requires basic milking research.</description>
+		<techLevel>Industrial</techLevel>
+		<tickerType>Rare</tickerType>
+		<graphicData>
+			<texPath>Things/Item/Apparel/PortableBreastPump</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<color>(160,170,200)</color>
+		</graphicData>
+		<statBases>
+			<Mass>0.8</Mass>
+			<WorkToMake>2800</WorkToMake>
+			<Flammability>0.4</Flammability>
+			<EquipDelay>2</EquipDelay>
+			<StuffEffectMultiplierArmor>0</StuffEffectMultiplierArmor>
+			<StuffEffectMultiplierInsulation_Cold>0</StuffEffectMultiplierInsulation_Cold>
+			<StuffEffectMultiplierInsulation_Heat>0</StuffEffectMultiplierInsulation_Heat>
+		</statBases>
+		<costList>
+			<Steel>40</Steel>
+			<ComponentIndustrial>1</ComponentIndustrial>
+		</costList>
+		<recipeMaker>
+			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+			<workSkill>Crafting</workSkill>
+			<effectWorking>Smith</effectWorking>
+			<soundWorking>Recipe_Smith</soundWorking>
+			<researchPrerequisite>EM_Research_BasicMilking</researchPrerequisite>
+			<recipeUsers>
+				<li>TableMachining</li>
+				<li>ElectricSmithy</li>
+				<li>FueledSmithy</li>
+				<li>CraftingSpot</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>4</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<thingCategories>
+			<li>ApparelUtility</li>
+		</thingCategories>
+		<apparel>
+			<countsAsClothingForNudity>false</countsAsClothingForNudity>
+			<bodyPartGroups>
+				<li>GenitalsBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>Belt</li>
+			</layers>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/PortableBreastPump/PortableBreastPump</wornGraphicPath>
+			<tags>
+				<li>Industrial</li>
+			</tags>
+			<developmentalStageFilter>Adult</developmentalStageFilter>
+		</apparel>
+		<tradeTags>
+			<li>BasicClothing</li>
+		</tradeTags>
+		<comps>
+			<li Class="MilkCum.Milk.Comps.CompProperties_PortableCumPump">
+				<severityPerHour>0.08</severityPerHour>
+				<minSeverity>0.02</minSeverity>
+			</li>
+		</comps>
+	</ThingDef>
+</Defs>

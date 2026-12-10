@@ -1,5 +1,6 @@
 using MilkCum.Core;
 using MilkCum.Milk.Helpers;
+using MilkCum.RJW;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -7,7 +8,7 @@ using Verse.AI;
 
 namespace MilkCum.Milk.MentalStates;
 
-/// <summary>失控泄压：冲去挤奶机或角落强行排空。见 记忆库/逻辑.md §12.15。</summary>
+/// <summary>失控泄压：冲去挤奶机或角落强行排空；锁罩时改罩内闷胀渗漏。见 记忆库/逻辑.md §12.15。</summary>
 public class MentalState_UncontrolledVent : MentalState
 {
 	bool didVent;
@@ -42,7 +43,14 @@ public class MentalState_UncontrolledVent : MentalState
 			RecoverFromState();
 			return;
 		}
-		// 已在挤奶/移动中：勿每 60 tick 自打断
+
+		// 胸部锁：不强派挤奶，原地罩内闷胀渗漏（防失败循环）
+		if (RjwBondageHelper.IsBreastChastityLocked(pawn))
+		{
+			DoLockedBraMuffledVent();
+			return;
+		}
+
 		if (pawn.CurJobDef == JobDefOf.Milk || pawn.CurJobDef == JobDefOf.Goto)
 			return;
 
@@ -64,6 +72,29 @@ public class MentalState_UncontrolledVent : MentalState
 			return;
 		}
 		DoManualVent();
+	}
+
+	/// <summary>锁罩失控：少量渗漏泄压 + 污渍 + 闷胀 Thought，不派 Milk。</summary>
+	void DoLockedBraMuffledVent()
+	{
+		var milk = pawn.CompEquallyMilkable();
+		if (milk != null)
+		{
+			float seep = Mathf.Min(milk.Fullness, Mathf.Max(0.12f, milk.maxFullness * 0.08f));
+			if (seep > 0f)
+				milk.DrainForConsume(seep, ignoreBreastLock: true);
+		}
+		ThingDef filth = EMDefOf.EM_HumanMilkFilth
+			?? DefDatabase<ThingDef>.GetNamedSilentFail(EqualMilkingSettings.overflowFilthDefName)
+			?? ThingDefOf.Filth_Vomit;
+		if (filth != null && pawn.Map != null)
+			FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, filth, 1);
+		if (EMDefOf.EM_LockedBraVentMuffled != null)
+			pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_LockedBraVentMuffled);
+		else if (EMDefOf.EM_LockedEngorgedRestless != null)
+			pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_LockedEngorgedRestless);
+		didVent = true;
+		RecoverFromState();
 	}
 
 	void DoManualVent()

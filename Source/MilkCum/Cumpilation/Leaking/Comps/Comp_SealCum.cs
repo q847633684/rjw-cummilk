@@ -70,7 +70,7 @@ namespace Cumpilation.Leaking
         /// <summary>玩家切换的塞住状态（表格 UI）；不含 RJW 贞操带。</summary>
         public bool IsSealed() => canSeal() && cumSealed;
 
-        /// <summary>塞住或贞操带：禁止泄精 / 抑制漏精。</summary>
+        /// <summary>塞住或封精（贞操带 / 带锁吸精泵关）：禁止泄精 / 抑制漏精。</summary>
         public bool IsEffectivelySealed() => IsSealed() || BlocksLeakByChastity();
 
         bool BlocksLeakByChastity()

@@ -23,6 +23,7 @@ public class JobDriver_BreastCare : JobDriver
 	{
 		this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
 		this.FailOn(() => Patient.Dead || !Patient.IsLactating());
+		this.FailOn(() => RjwBondageHelper.WearingArmbinder(pawn));
 		this.FailOn(() => BondageMilkingToils.ShouldFailBreastLocked(pawn, Patient));
 		if (Patient != pawn)
 			yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch);

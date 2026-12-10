@@ -30,6 +30,11 @@ public class WorkGiver_BreastCare : WorkGiver_Scanner
 		bool partner = LovePartnerRelationUtility.LovePartnerRelationExists(pawn, patient);
 		bool canDoctor = !pawn.WorkTypeIsDisabled(WorkTypeDefOf.Doctor);
 		if (!partner && !canDoctor && !forced) return false;
+		if (RjwBondageHelper.WearingArmbinder(pawn))
+		{
+			if (forced) JobFailReason.Is("EM.FailArmbinderHands".Translate());
+			return false;
+		}
 		if (!RjwBondageHelper.CanAccessBreasts(pawn, patient, out string braFail))
 		{
 			if (forced) JobFailReason.Is(braFail.Translate());

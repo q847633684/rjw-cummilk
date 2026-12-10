@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<EM_PortableBreastPump.label>便携式吸奶器</EM_PortableBreastPump.label>
-	<EM_PortableBreastPump.description>可穿戴的小型吸奶装置，穿戴者走动或工作时缓慢抽取乳汁。累计满 1 份时自动装瓶并优先放入背包。需完成基础挤奶研究。</EM_PortableBreastPump.description>
+	<EM_PortableBreastPump.description>便携吸奶泵。穿戴者自行开关，无权限门；开着持续抽吸（没奶也空吸促泌），满 1 份自动装瓶进背包。可自穿脱。需完成基础挤奶研究。</EM_PortableBreastPump.description>
 </LanguageData>

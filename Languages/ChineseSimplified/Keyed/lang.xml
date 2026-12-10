@@ -266,9 +266,26 @@
     <EM.PortablePumpStored>吸奶缓冲：{0}</EM.PortablePumpStored>
     <EM.PortablePumpOn>吸奶器：开</EM.PortablePumpOn>
     <EM.PortablePumpOff>吸奶器：关</EM.PortablePumpOff>
-    <EM.PortablePumpToggleDesc>切换穿戴时自动慢速抽奶。满 1 份优先放入背包。</EM.PortablePumpToggleDesc>
-    <EM.PortablePumpLockedDesc>带锁吸奶器：穿戴期间自动抽奶保持开启，不可关闭。</EM.PortablePumpLockedDesc>
+    <EM.PortablePumpToggleDesc>切换便携泵。穿戴者自行开关，无权限门。开着会持续抽吸——没奶也空吸促泌。满 1 份优先进背包。</EM.PortablePumpToggleDesc>
+    <EM.PortablePumpLockedToggleDesc>带锁泵：须持配对钥匙且有机挤权限者才能开关。开→持续抽/空吸促泌；关→与贞操罩同级密封（拦一切吸/挤），涨奶风险。</EM.PortablePumpLockedToggleDesc>
+    <EM.PortablePumpLockedDesc>带锁吸奶器：开关需要配对 Holokey，并对穿戴者有机挤权限。</EM.PortablePumpLockedDesc>
     <EM.PortablePumpBlockedByBra>被胸部贞操罩阻断（未开锁前无法抽奶）。</EM.PortablePumpBlockedByBra>
+    <EM.PortablePumpNeedKeyOperator>需要地图上（或已选中）持配对钥匙且有机挤权限的人。</EM.PortablePumpNeedKeyOperator>
+    <EM.PortablePumpToggleDenied>无法切换此吸奶泵。</EM.PortablePumpToggleDenied>
+    <EM.PortablePumpOffConsequence>泵已关闭：不抽奶——涨奶 / 乳腺炎 / 回奶风险上升。</EM.PortablePumpOffConsequence>
+    <EM.PortablePumpLockedOffSeal>带锁泵已关：胸部密封（与贞操罩同）——须持钥开泵或临时开锁才能吸/挤。</EM.PortablePumpLockedOffSeal>
+    <EM.PortablePumpEmptySuck>空吸中：刺激喷乳并促泌。</EM.PortablePumpEmptySuck>
+    <EM.PortableCumPumpStored>吸精缓冲：{0}</EM.PortableCumPumpStored>
+    <EM.PortableCumPumpOn>吸精泵：开</EM.PortableCumPumpOn>
+    <EM.PortableCumPumpOff>吸精泵：关</EM.PortableCumPumpOff>
+    <EM.PortableCumPumpToggleDesc>切换便携吸精泵。穿戴者自行开关，无权限门。开着缓慢抽取 Cumflation 并装瓶进背包。</EM.PortableCumPumpToggleDesc>
+    <EM.PortableCumPumpLockedToggleDesc>带锁吸精泵：须持配对钥匙且有机挤权限者才能开关。开→抽 Cumflation；关→与贞操带同级封精（禁泄精）。</EM.PortableCumPumpLockedToggleDesc>
+    <EM.PortableCumPumpNeedKeyOperator>需要地图上（或已选中）持配对钥匙且有机挤权限的人。</EM.PortableCumPumpNeedKeyOperator>
+    <EM.PortableCumPumpToggleDenied>无法切换此吸精泵。</EM.PortableCumPumpToggleDenied>
+    <EM.PortableCumPumpOffConsequence>泵已关闭：不抽——胀压 / 渗漏风险上升。</EM.PortableCumPumpOffConsequence>
+    <EM.PortableCumPumpLockedOffSeal>带锁吸精泵已关：生殖器密封（与贞操带同）——须持钥开泵才能泄精。</EM.PortableCumPumpLockedOffSeal>
+    <EM.PortableCumPumpEmptySuck>空吸中：无可抽流体。</EM.PortableCumPumpEmptySuck>
+    <EM.PortableCumPumpBlockedByChastity>被其它生殖器贞操锁具阻断。</EM.PortableCumPumpBlockedByChastity>
     <!-- 精简悬停（哺乳期 / 饱食度） -->
     <EM.TipFlow>流速：{0} / 天</EM.TipFlow>
     <EM.TipFlowFull>流速：0（池满）</EM.TipFlowFull>
@@ -324,9 +341,9 @@
     <EM_CumBucket_BedsElsewhere>其他床</EM_CumBucket_BedsElsewhere>
     <EM_CumBucket_NoBeds>本地图没有床。</EM_CumBucket_NoBeds>
     <EM.Milk_SealCumTip>是否塞住，防止精液自然泄漏。仅人形成人且有阴道时显示。</EM.Milk_SealCumTip>
-    <EM.Milk_SealCumChastityTip>已穿戴生殖器贞操带：强制封堵漏精，玩家「塞住」开关不可用。</EM.Milk_SealCumChastityTip>
+    <EM.Milk_SealCumChastityTip>生殖器已密封（贞操带或关闭的带锁吸精泵）：强制封堵漏精，玩家「塞住」开关不可用。</EM.Milk_SealCumChastityTip>
     <EM.Milk_AllowDeflateTip>是否允许该小人去做泄精 Job（泄到桶/清洁/随地）。关则不会自动泄精。</EM.Milk_AllowDeflateTip>
-    <EM.Milk_AllowDeflateChastityTip>已穿戴生殖器贞操带：无法泄精，玩家「允许泄精」开关不可用。</EM.Milk_AllowDeflateChastityTip>
+    <EM.Milk_AllowDeflateChastityTip>生殖器已密封（贞操带或关闭的带锁吸精泵）：无法泄精，玩家「允许泄精」开关不可用。</EM.Milk_AllowDeflateChastityTip>
     <EM.SectionDesc_OptionalBridges>可选模组桥接</EM.SectionDesc_OptionalBridges>
     <EM.SectionDesc_OptionalBridgesDesc>软联动 Privacy Please、月经、Sexperience、Quirks、DBH 温泉。默认开；未装对应模组时自动空操作。</EM.SectionDesc_OptionalBridgesDesc>
     <EM.EnableMilkingPrivacyBridge>挤奶隐私（Privacy Please）</EM.EnableMilkingPrivacyBridge>
@@ -495,5 +512,6 @@
     <EM.FlavorPhytokinInspect>植人树液乳品：食用有清香提神效果。</EM.FlavorPhytokinInspect>
     <EM.FlavorAlienInspect>异常乳品：市价略高；多数人会感到诡异不适。</EM.FlavorAlienInspect>
     <EM.FrozenMilkRequiresGood>冷冻母乳袋需要优质及以上盖章人奶。</EM.FrozenMilkRequiresGood>
-    <EM.FailBreastChastityLocked>胸部被全息锁贞操罩锁住，需要配对 Holokey。</EM.FailBreastChastityLocked>
+    <EM.FailBreastChastityLocked>胸部被密封（贞操罩或关闭的带锁泵），需要配对 Holokey。</EM.FailBreastChastityLocked>
+    <EM.FailArmbinderHands>双手被束臂带束缚，无法进行乳腺护理。</EM.FailArmbinderHands>
 </LanguageData>

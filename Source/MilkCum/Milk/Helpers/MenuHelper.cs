@@ -95,8 +95,9 @@ public static class MenuHelper
 				}, actor.MilkDef()), actor, pawn);
 		}
 		string suckleText = Lang.Join(ThingDefOf.Beer.ingestible.ingestCommandString.Replace("{0}", "SomeonesRoom".Translate().Replace("{PAWN_labelShort}", pawn.LabelShort).Replace("{1}", Lang.Milk)));
-		// 主动吸奶：可哺条件看产主；锁具看吸奶发起者 actor 是否持钥
-		if (pawn.CanBreastfeedNow(actor, out _)
+		// 主动吸奶：产主拒挤时不提供；锁具看吸奶发起者 actor 是否持钥
+		if (!LactationSocialHelper.IsRefusingMilking(pawn)
+			&& pawn.CanBreastfeedNow(actor, out _)
 			&& MilkCum.RJW.RjwBondageHelper.CanAccessBreasts(actor, pawn, out _))
 		{
 			yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(suckleText, delegate

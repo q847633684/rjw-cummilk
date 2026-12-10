@@ -47,7 +47,7 @@ public static class LactationPhysiologyHelper
 		milk.hardEngorgeDayAccum = 0f;
 	}
 
-	/// <summary>流速外乘：退奶衰减 × 应激抑制 ×（可选）Cum 促泌乳。</summary>
+	/// <summary>流速外乘：退奶衰减 × 应激抑制 ×（可选）Cum 促泌乳 × 便携泵空吸促泌。</summary>
 	public static float GetFlowMultiplier(Pawn pawn, CompEquallyMilkable milk)
 	{
 		if (pawn == null || milk == null) return 1f;
@@ -55,7 +55,11 @@ public static class LactationPhysiologyHelper
 		m *= StressFlowMult(milk);
 		if (EqualMilkingSettings.enableCumMilkPhysiologyLoop)
 			m *= CumflationFlowMult(pawn);
-		return Mathf.Clamp(m, 0.05f, 1.5f);
+		m = Mathf.Clamp(m, 0.05f, 1.5f);
+		// 泵开着空吸：在钳制后再乘，允许略超 1.5
+		if (milk.PortablePumpStimActive)
+			m = Mathf.Min(2f, m * Comp_PortableBreastPump.EmptySuckFlowMult);
+		return m;
 	}
 
 	/// <summary>喷乳刺激外乘：应激压低、Cum 抬高。</summary>

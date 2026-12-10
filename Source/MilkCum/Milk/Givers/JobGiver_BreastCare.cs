@@ -13,6 +13,7 @@ public class JobGiver_BreastCare : ThinkNode_JobGiver
 	{
 		if (!LactationSocialHelper.Enabled || EMDefOf.EM_BreastCare == null) return null;
 		if (!LactationSocialHelper.CanSelfBreastCare(pawn)) return null;
+		if (RjwBondageHelper.WearingArmbinder(pawn)) return null;
 		// 胸部锁具：自护也须持钥（或未锁）
 		if (!RjwBondageHelper.CanAccessBreasts(pawn, pawn, out _)) return null;
 		if (!pawn.CanReserve(pawn)) return null;

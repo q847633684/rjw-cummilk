@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MilkCum.Core;
 using MilkCum.Milk.Helpers;
+using MilkCum.RJW;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -8,19 +9,24 @@ using Verse;
 namespace MilkCum.Milk.Comps;
 
 /// <summary>
-/// 穿戴慢抽：DrainForConsume → 缓冲 → 满 1 单位装瓶进背包。
-/// 不走 Gathered（避免心情/适应轰炸）。见 记忆库/逻辑.md §12.10。
+/// 便携吸奶泵。无锁：自管开/关，无权限门。带锁：Holokey+机挤权限改开关；
+/// 开=强制抽/空吸促泌；关=与贞操罩同级全局密封。见 记忆库/逻辑.md §12.10。
 /// </summary>
 public class Comp_PortableBreastPump : ThingComp
 {
+	/// <summary>空吸时相对基础流速的促泌倍率。</summary>
+	public const float EmptySuckFlowMult = 1.25f;
+
 	CompProperties_PortableBreastPump Props => (CompProperties_PortableBreastPump)props;
 
 	bool autoPump = true;
 	float storedMilk;
-	/// <summary>本缓冲周期内抽到的最差质量（跨 RareTick / 胸对取 min）；&lt;0 未取样。</summary>
 	float bufferedMilkQuality = -1f;
 	bool bufferedIsColostrum;
 	readonly List<string> drainedKeys = new();
+
+	public bool AutoPump => autoPump;
+	public bool IsLockedPump => IsLockedPumpDef();
 
 	public override void PostExposeData()
 	{
@@ -34,52 +40,94 @@ public class Comp_PortableBreastPump : ThingComp
 	public override void CompTickRare()
 	{
 		base.CompTickRare();
-		if (!autoPump) return;
 		if (parent is not Apparel apparel) return;
 		Pawn wearer = apparel.Wearer;
 		if (wearer == null || wearer.Dead || wearer.Downed || !wearer.Spawned) return;
 		if (!wearer.IsLactating()) return;
 
+		// 关着：不抽不刺激；带锁关 = 全局密封（CanAccess / Drain 另认）
+		if (!autoPump)
+		{
+			ClearPumpStim(wearer);
+			return;
+		}
+
 		CompEquallyMilkable eq = wearer.CompEquallyMilkable();
-		if (eq == null || eq.Fullness < Props.minFullness) return;
+		if (eq == null) return;
+
+		// 贞操罩等其它密封源仍阻断抽（带锁泵自己开着不算密封）
+		if (RjwBondageHelper.IsBraBlockingPump(wearer))
+			return;
 
 		float hours = GenTicks.TickRareInterval / (float)GenDate.TicksPerHour;
 		float health = Mathf.Clamp(wearer.HealthScale, 0.25f, 1f);
 		float want = Mathf.Max(0f, Props.unitsPerHour) * hours * health;
-		if (want <= 0f) return;
 
 		drainedKeys.Clear();
-		float drained = eq.DrainForConsume(want, drainedKeys);
-		if (drained <= 0f) return;
+		float drained = 0f;
+		if (want > 0f && eq.Fullness >= Props.minFullness)
+			drained = eq.DrainForConsume(want, drainedKeys);
 
-		storedMilk += drained;
-		AccumulateBufferedQuality(MilkQualityHelper.QualityForGather(wearer, drainedKeys));
-		if (LactationPhysiologyHelper.IsInColostrumPeriod(eq))
-			bufferedIsColostrum = true;
-		// 相对整池容量，避免 RareTick 微量 drained/want≡1 误清空 undrainedDayAccum
-		float drainRatioVsPool = drained / Mathf.Max(0.01f, eq.maxFullness);
-		LactationPhysiologyHelper.NotifyGatherIntensity(eq, MilkingIntensityMode.Gentle, drainRatioVsPool);
+		// 开着就保持「在吸」：有奶则装瓶；没奶也空吸促泌
+		ApplyRunningStimulus(wearer, eq, drained);
 
+		if (drained > 0f)
+		{
+			storedMilk += drained;
+			AccumulateBufferedQuality(MilkQualityHelper.QualityForGather(wearer, drainedKeys));
+			if (LactationPhysiologyHelper.IsInColostrumPeriod(eq))
+				bufferedIsColostrum = true;
+
+			float drainRatioVsPool = drained / Mathf.Max(0.01f, eq.maxFullness);
+			LactationPhysiologyHelper.NotifyGatherIntensity(eq, MilkingIntensityMode.Gentle, drainRatioVsPool);
+
+			if (EqualMilkingSettings.enableInflammationModel && !Mathf.Approximately(Props.inflammationPulse, 0f))
+				wearer.LactatingHediffWithComps()?.TryGetComp<HediffComp_EqualMilkingLactating>()?.AddInflammationPulse(Props.inflammationPulse);
+
+			while (storedMilk >= 1f - 1e-4f)
+			{
+				storedMilk -= 1f;
+				if (storedMilk < 0f) storedMilk = 0f;
+				TryEmitOneUnit(wearer);
+				LactationPhysiologyHelper.NotifyGatherIntensity(eq, MilkingIntensityMode.Gentle, 1f);
+			}
+			if (storedMilk <= 1e-4f)
+			{
+				storedMilk = 0f;
+				bufferedMilkQuality = -1f;
+				bufferedIsColostrum = false;
+			}
+		}
+	}
+
+	static void ClearPumpStim(Pawn wearer)
+	{
+		CompEquallyMilkable eq = wearer?.CompEquallyMilkable();
+		if (eq != null && eq.portablePumpStimUntilTick > Find.TickManager.TicksGame)
+			eq.portablePumpStimUntilTick = 0;
+	}
+
+	void ApplyRunningStimulus(Pawn wearer, CompEquallyMilkable eq, float drained)
+	{
+		eq.portablePumpStimUntilTick = Find.TickManager.TicksGame + GenTicks.TickRareInterval + 30;
 		var lact = wearer.LactatingHediffWithComps();
-		lact?.OnGatheredLetdownByKeys(drainedKeys, Props.letdownMult);
-		lact?.TryGetComp<HediffComp_EqualMilkingLactating>()?.SyncChargeFromPool(triggerGathered: false);
-		if (EqualMilkingSettings.enableInflammationModel && !Mathf.Approximately(Props.inflammationPulse, 0f))
-			lact?.TryGetComp<HediffComp_EqualMilkingLactating>()?.AddInflammationPulse(Props.inflammationPulse);
+		if (lact == null) return;
 
-		while (storedMilk >= 1f - 1e-4f)
+		if (drained > 0f && drainedKeys.Count > 0)
 		{
-			storedMilk -= 1f;
-			if (storedMilk < 0f) storedMilk = 0f;
-			TryEmitOneUnit(wearer);
-			// 每装出 1 单位再记一次充分排空（温和路径，不回升 weaningFactor）
-			LactationPhysiologyHelper.NotifyGatherIntensity(eq, MilkingIntensityMode.Gentle, 1f);
+			lact.OnGatheredLetdownByKeys(drainedKeys, Props.letdownMult);
+			lact.TryGetComp<HediffComp_EqualMilkingLactating>()?.SyncChargeFromPool(triggerGathered: false);
+			return;
 		}
-		if (storedMilk <= 1e-4f)
-		{
-			storedMilk = 0f;
-			bufferedMilkQuality = -1f;
-			bufferedIsColostrum = false;
-		}
+
+		// 空吸：轻喷乳刺激全池，促泌靠 portablePumpStimUntilTick
+		var entries = wearer.GetBreastPoolEntries();
+		if (entries == null || entries.Count == 0) return;
+		var keys = new List<string>(entries.Count);
+		for (int i = 0; i < entries.Count; i++)
+			keys.Add(entries[i].Key);
+		lact.OnGatheredLetdownByKeys(keys, Props.letdownMult * 0.55f);
+		lact.TryGetComp<HediffComp_EqualMilkingLactating>()?.SyncChargeFromPool(triggerGathered: false);
 	}
 
 	void TryEmitOneUnit(Pawn wearer)
@@ -112,7 +160,6 @@ public class Comp_PortableBreastPump : ThingComp
 	void StampProducer(Pawn pawn, Thing thing)
 	{
 		if (thing.TryGetComp<CompShowProducer>() is not CompShowProducer show) return;
-		// 标签只影响 TransformLabel；关掉人名显示仍须记录产主，否则白名单/陌生人记忆失效
 		if (pawn.RaceProps.Humanlike)
 		{
 			show.producer = pawn;
@@ -129,9 +176,18 @@ public class Comp_PortableBreastPump : ThingComp
 		string state = autoPump ? "EM.PortablePumpOn".Translate() : "EM.PortablePumpOff".Translate();
 		string stored = "EM.PortablePumpStored".Translate(storedMilk.ToString("F2"));
 		string s = state + "\n" + stored;
-		if (parent is Apparel ap && ap.Wearer != null
-			&& MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(ap.Wearer))
-			s += "\n" + "EM.PortablePumpBlockedByBra".Translate();
+		if (parent is Apparel ap && ap.Wearer != null)
+		{
+			if (RjwBondageHelper.IsBraBlockingPump(ap.Wearer))
+				s += "\n" + "EM.PortablePumpBlockedByBra".Translate();
+			if (IsLockedPumpDef() && RjwBondageHelper.IsLockedPumpSealed(ap.Wearer))
+				s += "\n" + "EM.PortablePumpLockedOffSeal".Translate();
+			else if (!autoPump)
+				s += "\n" + "EM.PortablePumpOffConsequence".Translate();
+			else if (ap.Wearer.CompEquallyMilkable() is CompEquallyMilkable eq
+				&& eq.Fullness < Props.minFullness)
+				s += "\n" + "EM.PortablePumpEmptySuck".Translate();
+		}
 		return s;
 	}
 
@@ -139,11 +195,7 @@ public class Comp_PortableBreastPump : ThingComp
 	{
 		foreach (Gizmo g in base.CompGetWornGizmosExtra())
 			yield return g;
-		// 带锁泵：玩家可看状态，但不可关掉自动抽（牲畜感设计）
-		if (IsLockedPumpDef())
-			yield return MakeLockedStatusGizmo();
-		else
-			yield return MakeToggleGizmo();
+		yield return MakeToggleGizmo();
 	}
 
 	public override IEnumerable<Gizmo> CompGetGizmosExtra()
@@ -164,26 +216,92 @@ public class Comp_PortableBreastPump : ThingComp
 
 	Command_Toggle MakeToggleGizmo()
 	{
-		return new Command_Toggle
+		Pawn wearer = (parent as Apparel)?.Wearer;
+		bool locked = IsLockedPumpDef();
+		var g = new Command_Toggle
 		{
 			defaultLabel = autoPump ? "EM.PortablePumpOn".Translate() : "EM.PortablePumpOff".Translate(),
-			defaultDesc = "EM.PortablePumpToggleDesc".Translate(),
+			defaultDesc = locked
+				? "EM.PortablePumpLockedToggleDesc".Translate()
+				: "EM.PortablePumpToggleDesc".Translate(),
 			icon = GizmoIcon,
 			isActive = () => autoPump,
-			toggleAction = () => autoPump = !autoPump
+			toggleAction = () =>
+			{
+				if (!TryAuthorizeToggle(wearer, out string fail))
+				{
+					if (!fail.NullOrEmpty())
+						Messages.Message(fail.Translate(), wearer, MessageTypeDefOf.RejectInput, false);
+					return;
+				}
+				autoPump = !autoPump;
+				if (!autoPump && wearer != null)
+					ClearPumpStim(wearer);
+			}
 		};
+		if (wearer != null && !TryAuthorizeToggle(wearer, out string reasonKey))
+			g.Disable(reasonKey.NullOrEmpty() ? "EM.PortablePumpToggleDenied".Translate() : reasonKey.Translate());
+		return g;
 	}
 
-	Command_Action MakeLockedStatusGizmo()
+	/// <summary>无锁：任何人可切（穿戴者自管）；带锁：选中/地图上持钥且有机挤权限者。</summary>
+	bool TryAuthorizeToggle(Pawn wearer, out string failKey)
 	{
-		var g = new Command_Action
+		failKey = null;
+		if (!IsLockedPumpDef())
+			return true;
+		if (wearer == null || parent is not Apparel pump)
 		{
-			defaultLabel = "EM.PortablePumpOn".Translate(),
-			defaultDesc = "EM.PortablePumpLockedDesc".Translate(),
-			icon = GizmoIcon,
-			action = () => { }
-		};
-		g.Disable("EM.PortablePumpLockedDesc".Translate());
-		return g;
+			failKey = "EM.PortablePumpToggleDenied";
+			return false;
+		}
+		Pawn op = FindLockedToggleOperator(wearer, pump);
+		if (op == null)
+		{
+			failKey = "EM.PortablePumpNeedKeyOperator";
+			return false;
+		}
+		return true;
+	}
+
+	public static bool CanOperateLockedPump(Pawn op, Pawn wearer, Apparel pump)
+	{
+		if (op == null || wearer == null || pump == null || op.Destroyed || wearer.Destroyed) return false;
+		if (!RjwBondageHelper.HasMatchingHolokey(op, pump)) return false;
+		// 开关只认机挤白名单，不过 CanAccessBreasts（罩/密封门管抽奶，不管电源）
+		if (op == wearer)
+			return wearer.CompEquallyMilkable()?.MilkSettings?.allowSelfMachine ?? false;
+		return ExtensionHelper.IsAllowedMachineMilker(wearer, op);
+	}
+
+	Pawn FindLockedToggleOperator(Pawn wearer, Apparel pump)
+	{
+		if (Find.Selector?.SelectedPawns != null)
+		{
+			for (int i = 0; i < Find.Selector.SelectedPawns.Count; i++)
+			{
+				Pawn p = Find.Selector.SelectedPawns[i];
+				if (CanOperateLockedPump(p, wearer, pump)) return p;
+			}
+		}
+		if (CanOperateLockedPump(wearer, wearer, pump)) return wearer;
+		Map map = wearer.Map;
+		if (map == null) return null;
+		List<Pawn> free = map.mapPawns.FreeColonistsSpawned;
+		for (int i = 0; i < free.Count; i++)
+		{
+			Pawn p = free[i];
+			if (CanOperateLockedPump(p, wearer, pump)) return p;
+		}
+		List<Pawn> slaves = map.mapPawns.SlavesOfColonySpawned;
+		if (slaves != null)
+		{
+			for (int i = 0; i < slaves.Count; i++)
+			{
+				Pawn p = slaves[i];
+				if (CanOperateLockedPump(p, wearer, pump)) return p;
+			}
+		}
+		return null;
 	}
 }

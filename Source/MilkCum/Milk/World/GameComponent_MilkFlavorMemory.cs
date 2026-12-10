@@ -135,7 +135,7 @@ public class GameComponent_MilkFlavorMemory : GameComponent
 		return false;
 	}
 
-	/// <summary>增加 (feeder, baby) 依恋点并返回累计值。</summary>
+	/// <summary>增加 (feeder, baby) 依恋点并返回该对累计值。</summary>
 	public int AddNursingBondPoints(Pawn feeder, Pawn baby, int add)
 	{
 		if (feeder == null || baby == null || add == 0) return 0;
@@ -157,6 +157,27 @@ public class GameComponent_MilkFlavorMemory : GameComponent
 		}
 		pair.points += add;
 		return pair.points;
+	}
+
+	/// <summary>该 (feeder,baby) 是否为 feeder 当前积分最高的主依恋（平手取先出现）。</summary>
+	public bool IsPrimaryNursingBond(Pawn feeder, Pawn baby)
+	{
+		if (feeder == null || baby == null) return false;
+		int fid = feeder.thingIDNumber;
+		int bid = baby.thingIDNumber;
+		int bestPts = -1;
+		int bestBaby = -1;
+		for (int i = 0; i < nursingBondPairs.Count; i++)
+		{
+			var p = nursingBondPairs[i];
+			if (p.feederId != fid) continue;
+			if (p.points > bestPts)
+			{
+				bestPts = p.points;
+				bestBaby = p.babyId;
+			}
+		}
+		return bestBaby == bid;
 	}
 
 	public override void GameComponentTick()

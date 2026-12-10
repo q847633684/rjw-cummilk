@@ -30,8 +30,8 @@
   <EM_MilkTheftThrill.stages.0.description>偷偷喝到好奶，暗爽。</EM_MilkTheftThrill.stages.0.description>
   <EM_UncontrolledVentShame.stages.0.label>失控泄压的羞耻</EM_UncontrolledVentShame.stages.0.label>
   <EM_UncontrolledVentShame.stages.0.description>急着把自己排空——太丢人了。</EM_UncontrolledVentShame.stages.0.description>
-  <EM_KinshipMilkAwkward.stages.0.label>家族哺乳尴尬</EM_KinshipMilkAwkward.stages.0.label>
-  <EM_KinshipMilkAwkward.stages.0.description>与姻亲或远亲分享乳汁，总觉得尴尬、有些越界。</EM_KinshipMilkAwkward.stages.0.description>
+  <EM_KinshipMilkAwkward.stages.0.label>哺乳伦理尴尬</EM_KinshipMilkAwkward.stages.0.label>
+  <EM_KinshipMilkAwkward.stages.0.description>这次哺乳关系有些越界：姻亲远亲、未经名单授权的成人直系/同胞或吸奶，或与已成年乳亲再分享乳汁，都让人尴尬。</EM_KinshipMilkAwkward.stages.0.description>
   <EM_WetNurseBond.stages.0.label>乳母羁绊</EM_WetNurseBond.stages.0.label>
   <EM_WetNurseBond.stages.0.description>长期代哺在乳母与乳子之间结成羁绊。</EM_WetNurseBond.stages.0.description>
   <EM_MilkSiblingBond.stages.0.label>乳兄弟姐妹</EM_MilkSiblingBond.stages.0.label>
@@ -44,6 +44,8 @@
   <EM_KeyholderExclusiveRelief.stages.0.description>对方用配对钥匙为我临时开锁排解——亲密而专属。</EM_KeyholderExclusiveRelief.stages.0.description>
   <EM_LockedEngorgedRestless.stages.0.label>锁具憋胀焦躁</EM_LockedEngorgedRestless.stages.0.label>
   <EM_LockedEngorgedRestless.stages.0.description>被锁具封住，压力升高，坐立难安。</EM_LockedEngorgedRestless.stages.0.description>
+  <EM_LockedBraVentMuffled.stages.0.label>罩内失控闷胀</EM_LockedBraVentMuffled.stages.0.label>
+  <EM_LockedBraVentMuffled.stages.0.description>慌乱想排空，贞操罩却只让奶闷在里面渗出一点——比缓解更难受。</EM_LockedBraVentMuffled.stages.0.description>
   <EM_LockedLeakPublicShame.stages.0.label>锁具渗漏被看见</EM_LockedLeakPublicShame.stages.0.label>
   <EM_LockedLeakPublicShame.stages.0.description>锁着却渗了出来，还被人看见——太丢人了。</EM_LockedLeakPublicShame.stages.0.description>
 </LanguageData>

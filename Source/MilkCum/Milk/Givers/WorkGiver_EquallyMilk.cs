@@ -42,6 +42,7 @@ public class WorkGiver_EquallyMilk : WorkGiver_Milk
 		if (target == pawn
 			|| target.IsForbiddenHeld(pawn)
 			|| target.InAggroMentalState
+			// 拒挤：他人手挤与机挤均走本 WorkGiver，一并拦截
 			|| LactationSocialHelper.IsRefusingMilking(target)
 			|| target.IsFormingCaravan()
 			|| (!entityHeld && !target.CanCasuallyInteractNow(false, true))

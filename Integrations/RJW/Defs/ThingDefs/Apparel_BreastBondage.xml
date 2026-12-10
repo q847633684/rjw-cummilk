@@ -58,7 +58,7 @@
 	<rjw.bondage_gear_def ParentName="BondageGearBase">
 		<defName>EM_LockedPortableBreastPump</defName>
 		<label>locked portable breast pump harness</label>
-		<description>A hololocked wearable pump harness for prisoners or slaves. The wearer cannot remove it; it gently draws milk in the background and reinforces the sense of being treated as dairy livestock.</description>
+		<description>Hololocked wearable pump. Wearer cannot remove it. Toggle needs Holokey + machine-milking access. On: keeps sucking even when empty (boosts production). Off: seals breasts like a chastity bra (blocks all milking/suckling) with engorgement risk. Reinforces dairy-livestock feel.</description>
 		<tickerType>Rare</tickerType>
 		<graphicData>
 			<texPath>Things/Item/Apparel/PortableBreastPump</texPath>
@@ -113,6 +113,68 @@
 				<minFullness>0.05</minFullness>
 				<letdownMult>1.2</letdownMult>
 				<inflammationPulse>-0.004</inflammationPulse>
+			</li>
+		</comps>
+	</rjw.bondage_gear_def>
+
+	<!-- 带锁强制吸精背带：与带锁吸奶泵对称；关=贞操封精，开=强制抽 Cumflation。 -->
+	<rjw.bondage_gear_def ParentName="BondageGearBase">
+		<defName>EM_LockedPortableCumPump</defName>
+		<label>locked portable cum pump harness</label>
+		<description>Hololocked wearable cum pump. Wearer cannot remove it. Toggle needs Holokey + machine-milking access. On: drains cumflation into bottles. Off: seals genitals like a chastity belt (blocks deflate). Reinforces restraint feel.</description>
+		<tickerType>Rare</tickerType>
+		<graphicData>
+			<texPath>Things/Item/Apparel/PortableBreastPump</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<color>(100,110,140)</color>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>200</MaxHitPoints>
+			<Flammability>0.35</Flammability>
+			<DeteriorationRate>0.6</DeteriorationRate>
+			<Beauty>-4</Beauty>
+			<MarketValue>480</MarketValue>
+			<Mass>1.4</Mass>
+			<EquipDelay>4</EquipDelay>
+		</statBases>
+		<costList>
+			<Steel>50</Steel>
+			<ComponentIndustrial>2</ComponentIndustrial>
+			<Hololock>1</Hololock>
+		</costList>
+		<recipeMaker>
+			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+			<workSkill>Crafting</workSkill>
+			<effectWorking>Smith</effectWorking>
+			<soundWorking>Recipe_Smith</soundWorking>
+			<researchPrerequisite>EM_Research_BasicMilking</researchPrerequisite>
+			<recipeUsers>
+				<li>TableMachining</li>
+				<li>ElectricSmithy</li>
+				<li>FueledSmithy</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>6</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<apparel>
+			<bodyPartGroups>
+				<li>GenitalsBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>Belt</li>
+			</layers>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/PortableBreastPump/PortableBreastPump</wornGraphicPath>
+			<developmentalStageFilter>Adult</developmentalStageFilter>
+		</apparel>
+		<soul_type>rjw.bondage_gear_soul</soul_type>
+		<blocks_penis>true</blocks_penis>
+		<blocks_vagina>true</blocks_vagina>
+		<gives_bound_moodlet>true</gives_bound_moodlet>
+		<comps>
+			<li Class="MilkCum.Milk.Comps.CompProperties_PortableCumPump">
+				<severityPerHour>0.1</severityPerHour>
+				<minSeverity>0.02</minSeverity>
 			</li>
 		</comps>
 	</rjw.bondage_gear_def>

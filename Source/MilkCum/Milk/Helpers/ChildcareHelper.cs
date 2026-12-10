@@ -228,8 +228,7 @@ public static class ChildcareHelper
                 LactationSocialHelper.NotifyMilkConsumed(baby, pawn);
                 LactationSocialHelper.TryMomTeaChatOnActivity(pawn);
                 MilkCum.Milk.World.GameComponent_MilkFlavorMemory.Get()?.RecordNonBioNurse(pawn, baby);
-                if (ChineseKinshipHelper.IsInLawOrExtendedKin(pawn, baby))
-                    MilkCum.Milk.HarmonyPatches.Patch_PostIngested_PartnerAteMyProduct.TryKinshipMilkAwkward(pawn, baby);
+                LactationSocialHelper.TryMilkEthicsAwkward(pawn, baby, isSuckle: true);
                 ThingDef milkDef = pawn.MilkDef();
                 if (milkDef.ingestible.outcomeDoers != null)
                 {

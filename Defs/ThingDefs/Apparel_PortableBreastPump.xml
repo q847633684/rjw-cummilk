@@ -4,7 +4,7 @@
 	<ThingDef ParentName="ApparelNoQualityBase">
 		<defName>EM_PortableBreastPump</defName>
 		<label>portable breast pump</label>
-		<description>A compact wearable pump that slowly draws milk while the wearer works or walks. Collected milk is bottled into the wearer's inventory when a full unit accumulates. Requires basic milking research.</description>
+		<description>A wearable breast pump. The wearer toggles it freely with no permission gate. While on it keeps sucking — even empty — stimulating production; milk bottles into inventory when a full unit accumulates. Requires basic milking research.</description>
 		<techLevel>Industrial</techLevel>
 		<tickerType>Rare</tickerType>
 		<graphicData>

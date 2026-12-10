@@ -438,7 +438,8 @@ public class Window_ProducerRestrictions : Window
 			string machTip = "EM.RestrictSelfMachineTip".Translate();
 			if (machLockedUi)
 				machTip += "\n" + "EM.RestrictSelfMachineLockedTip".Translate();
-			else if (RjwBondageHelper.GetWornBreastChastityBra(producer) != null && selfCanAccess)
+			else if (selfCanAccess && (RjwBondageHelper.GetWornBreastChastityBra(producer) != null
+				|| RjwBondageHelper.IsLockedPumpSealed(producer)))
 				machTip += "\n" + "EM.RestrictSelfMachineKeyTip".Translate();
 			TooltipHandler.TipRegion(handRect, handTip);
 			TooltipHandler.TipRegion(machRect, machTip);
@@ -501,10 +502,7 @@ public class Window_ProducerRestrictions : Window
 		Breastfeed bfHead = PolicyFor(producer, out bool overseerBfHead);
 		if (showMilk)
 		{
-			Apparel braHead = RjwBondageHelper.GetWornBreastChastityBra(producer);
-			bool BraAllows(Pawn p) => braHead == null
-				|| RjwBondageHelper.HasMatchingHolokey(p, braHead)
-				|| RjwBondageHelper.IsTemporarilyUnlocked(braHead, p);
+			bool BraAllows(Pawn p) => RjwBondageHelper.CanAccessBreasts(p, producer, out _);
 			DrawHeaderCheck(ref cx, head.y,
 				"EM.RestrictColSuckle".Translate(), "EM.WhoCanSuckleFromMe".Translate(),
 				comp.allowedSucklers,
@@ -570,12 +568,11 @@ public class Window_ProducerRestrictions : Window
 			float checkX = row.xMax - checksW;
 			if (showMilk)
 			{
-				Apparel bra = RjwBondageHelper.GetWornBreastChastityBra(producer);
-				bool braLockedRow = bra != null
-					&& !RjwBondageHelper.HasMatchingHolokey(p, bra)
-					&& !RjwBondageHelper.IsTemporarilyUnlocked(bra, p);
-				bool hasKey = bra != null && RjwBondageHelper.HasMatchingHolokey(p, bra);
-				string braTip = bra == null
+				bool sealPresent = RjwBondageHelper.GetWornBreastChastityBra(producer) != null
+					|| RjwBondageHelper.IsLockedPumpSealed(producer);
+				bool braLockedRow = sealPresent && !RjwBondageHelper.CanAccessBreasts(p, producer, out _);
+				bool hasKey = sealPresent && !braLockedRow;
+				string braTip = !sealPresent
 					? null
 					: braLockedRow
 						? "EM.RestrictOtherNoKeyTip".Translate()

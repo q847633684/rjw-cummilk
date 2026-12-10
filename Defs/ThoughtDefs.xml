@@ -400,6 +400,7 @@
         <defName>EM_NursingAttachment</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>3</durationDays>
+        <!-- 积分按 (feeder,baby) 多对累计；Thought 单槽只展示当前主依恋 -->
         <stackLimit>1</stackLimit>
         <stages>
             <li>
@@ -509,8 +510,8 @@
         <stackLimit>1</stackLimit>
         <stages>
             <li>
-                <label>awkward family milking</label>
-                <description>Sharing milk with in-laws or distant kin feels awkward and a bit out of line.</description>
+                <label>awkward milk ethics</label>
+                <description>This nursing feels out of line — in-laws or distant kin, adult close blood kin or suckling without whitelist consent, or milk-kin after adulthood.</description>
                 <baseMoodEffect>-2</baseMoodEffect>
                 <baseOpinionOffset>-3</baseOpinionOffset>
             </li>
@@ -593,6 +594,19 @@
                 <label>locked and engorged</label>
                 <description>Sealed gear and rising pressure leave me restless and impatient.</description>
                 <baseMoodEffect>-2</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>EM_LockedBraVentMuffled</defName>
+        <thoughtClass>Thought_Memory</thoughtClass>
+        <durationDays>0.5</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li>
+                <label>muffled vent in chastity bra</label>
+                <description>I tried to empty myself in a panic, but the locked bra only let a stifling seep — worse than relief.</description>
+                <baseMoodEffect>-4</baseMoodEffect>
             </li>
         </stages>
     </ThoughtDef>

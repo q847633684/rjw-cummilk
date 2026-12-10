@@ -390,27 +390,116 @@ public static class LactationSocialHelper
 		int add = ClassifyRoomAmbience(feeder.Position, feeder.Map) == RoomAmbience.Cozy ? 2 : 1;
 		// 按 (feeder, baby) 持久累计，轮流喂双胞胎不互相清零
 		int points = gc.AddNursingBondPoints(feeder, baby, add);
-		milk.nursingBondPartnerId = baby.thingIDNumber;
-		milk.nursingBondPoints = points;
-		int stage = points >= 15 ? 2 : points >= 8 ? 1 : points >= 3 ? 0 : -1;
-		if (stage < 0 || EMDefOf.EM_NursingAttachment == null) return;
-		GainAttachment(feeder, baby, stage);
-		GainAttachment(baby, feeder, stage);
+		// Thought 单槽只挂主依恋；Comp 字段同步展示主依恋
+		if (gc.IsPrimaryNursingBond(feeder, baby))
+		{
+			milk.nursingBondPartnerId = baby.thingIDNumber;
+			milk.nursingBondPoints = points;
+			int stage = points >= 15 ? 2 : points >= 8 ? 1 : points >= 3 ? 0 : -1;
+			if (stage < 0 || EMDefOf.EM_NursingAttachment == null) return;
+			GainAttachment(feeder, baby, stage);
+			GainAttachment(baby, feeder, stage);
+		}
+	}
+
+	/// <summary>
+	/// 哺乳伦理尴尬（双方）：姻亲/远亲；成年乳母关系；未经授权的成人吸奶/饮用。
+	/// 成人直系/同胞：勾了对应名单（吸奶/吃制品）则不尴尬。牧场戒律 / 伴侣 / 未成年直系养育豁免。
+	/// </summary>
+	public static bool TryMilkEthicsAwkward(Pawn producer, Pawn other, bool isSuckle)
+	{
+		if (!Enabled || producer == null || other == null || producer == other) return false;
+		if (IdeoIntegration.HasPrecept(producer, "EM_Milking_RanchUtility")
+			|| IdeoIntegration.HasPrecept(other, "EM_Milking_RanchUtility"))
+			return false;
+		if (LovePartnerRelationUtility.LovePartnerRelationExists(producer, other))
+			return false;
+
+		bool otherAdult = other.IsAdult();
+		bool producerAdult = producer.IsAdult();
+		// 未成年 ↔ 生父母：正常养育，不尴尬
+		if (IsParentChildRelation(producer, other) && (!otherAdult || !producerAdult))
+			return false;
+
+		bool awkward = ChineseKinshipHelper.IsInLawOrExtendedKin(producer, other);
+
+		// 成人直系/同胞：名单授权则视为知情同意，不尴尬；未授权则尴尬
+		if (!awkward && producerAdult && otherAdult
+			&& (IsParentChildRelation(producer, other) || IsSiblingRelation(producer, other)))
+		{
+			bool authorized = isSuckle
+				? ExtensionHelper.IsAllowedSuckler(producer, other)
+				: producer.CompEquallyMilkable()?.allowedConsumers?.Contains(other) == true;
+			if (!authorized) awkward = true;
+		}
+
+		// 乳母关系且「被哺方」已成年
+		if (!awkward)
+		{
+			var gc = MilkCum.Milk.World.GameComponent_MilkFlavorMemory.Get();
+			if (gc != null)
+			{
+				if (otherAdult && gc.IsWetNurseOf(producer, other)) awkward = true;
+				if (producerAdult && gc.IsWetNurseOf(other, producer)) awkward = true;
+			}
+		}
+
+		// 未经授权的成人吸奶（饮用制品：非直系未授权走陌生人羞耻，不在此叠）
+		if (!awkward && isSuckle && otherAdult && !ExtensionHelper.IsAllowedSuckler(producer, other))
+			awkward = true;
+
+		if (!awkward || EMDefOf.EM_KinshipMilkAwkward == null) return false;
+		GainEthicsAwkward(producer, other);
+		GainEthicsAwkward(other, producer);
+		return true;
+	}
+
+	static void GainEthicsAwkward(Pawn self, Pawn other)
+	{
+		if (self?.needs?.mood?.thoughts?.memories == null || other == null) return;
+		if (!self.RaceProps.Humanlike) return;
+		if (self.health?.capacities != null && !self.health.capacities.CapableOf(PawnCapacityDefOf.Consciousness))
+			return;
+		self.needs.mood.thoughts.memories.TryGainMemory(EMDefOf.EM_KinshipMilkAwkward, other);
+	}
+
+	static bool IsParentChildRelation(Pawn a, Pawn b)
+	{
+		if (a?.relations == null || b?.relations == null) return false;
+		return a.relations.DirectRelationExists(PawnRelationDefOf.Parent, b)
+			|| a.relations.DirectRelationExists(PawnRelationDefOf.Child, b)
+			|| b.relations.DirectRelationExists(PawnRelationDefOf.Parent, a)
+			|| b.relations.DirectRelationExists(PawnRelationDefOf.Child, a);
+	}
+
+	static bool IsSiblingRelation(Pawn a, Pawn b)
+	{
+		if (a?.relations == null || b?.relations == null) return false;
+		return a.relations.DirectRelationExists(PawnRelationDefOf.Sibling, b)
+			|| a.relations.DirectRelationExists(PawnRelationDefOf.HalfSibling, b)
+			|| b.relations.DirectRelationExists(PawnRelationDefOf.Sibling, a)
+			|| b.relations.DirectRelationExists(PawnRelationDefOf.HalfSibling, a);
 	}
 
 	static void GainAttachment(Pawn self, Pawn other, int stage)
 	{
 		if (self?.needs?.mood?.thoughts?.memories == null || EMDefOf.EM_NursingAttachment == null) return;
-		var existing = self.needs.mood.thoughts.memories.GetFirstMemoryOfDef(EMDefOf.EM_NursingAttachment) as Thought_MemorySocial;
-		if (existing != null && existing.otherPawn == other)
+		var memories = self.needs.mood.thoughts.memories;
+		var existing = memories.GetFirstMemoryOfDef(EMDefOf.EM_NursingAttachment) as Thought_MemorySocial;
+		if (existing != null)
 		{
-			if (existing.CurStageIndex < stage)
-				existing.SetForcedStage(stage);
-			return;
+			if (existing.otherPawn == other)
+			{
+				if (existing.CurStageIndex < stage)
+					existing.SetForcedStage(stage);
+				return;
+			}
+			// 主依恋易主：换掉单槽旧对象
+			memories.RemoveMemory(existing);
 		}
 		var thought = (Thought_MemorySocial)ThoughtMaker.MakeThought(EMDefOf.EM_NursingAttachment);
 		thought.SetForcedStage(stage);
-		self.needs.mood.thoughts.memories.TryGainMemory(thought, other);
+		memories.TryGainMemory(thought, other);
 	}
 
 	public static bool IsInLactationDistress(Pawn p)

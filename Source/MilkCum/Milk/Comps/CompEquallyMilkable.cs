@@ -103,6 +103,10 @@ public class CompEquallyMilkable : CompMilkable
     /// <summary>Batch 2：对 nursingBondPartnerId 的依恋累计点。</summary>
     public int nursingBondPoints;
     public int nursingBondPartnerId = -1;
+    /// <summary>便携泵开着时的促泌窗（TicksGame 截止，不入档）。</summary>
+    public int portablePumpStimUntilTick = -1;
+    public bool PortablePumpStimActive =>
+        Find.TickManager != null && Find.TickManager.TicksGame <= portablePumpStimUntilTick;
 
     /// <summary>组织适应容量增量（只读）；雕塑周期等可 AddCapacityAdaptation。</summary>
     public float CapacityAdaptation => capacityAdaptation;
@@ -825,11 +829,12 @@ public class CompEquallyMilkable : CompMilkable
     /// <param name="amount">要扣的池单位量（与 Charge/Fullness 同单位）</param>
     /// <param name="drainedKeys">若非 null，会填入本次被扣量的池侧 key（用于按侧加喷乳反射刺激）</param>
     /// <returns>实际扣掉的量</returns>
-    public float DrainForConsume(float amount, List<string> drainedKeys = null)
+    /// <param name="ignoreBreastLock">锁罩渗漏/闷胀泄压时 true，绕过贞操罩拦截。</param>
+    public float DrainForConsume(float amount, List<string> drainedKeys = null, bool ignoreBreastLock = false)
     {
         if (amount <= 0f || Pawn == null) return 0f;
-        // 胸部贞操罩锁定期间禁止任何扣池（含亲喂/挤奶/泵）；临时开锁后 IsBreastChastityLocked=false
-        if (MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(Pawn)) return 0f;
+        // 胸部密封（贞操罩或关着的带锁泵）禁止常规扣池；临时开锁后 IsBreastChastityLocked=false
+        if (!ignoreBreastLock && MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(Pawn)) return 0f;
         breastFullness ??= new Dictionary<string, float>();
         var entries = Pawn.GetBreastPoolEntries();
         if (entries.Count == 0)
