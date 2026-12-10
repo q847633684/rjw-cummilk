@@ -12,6 +12,7 @@ public class JobGiver_MilkSelf : ThinkNode_JobGiver
 	protected override Job TryGiveJob(Pawn pawn)
 	{
 		if (pawn.GetDefaultMilkSetting() == null) return null;
+		if (LactationSocialHelper.IsInLactationDistress(pawn)) return null;
 		bool hand = pawn.AllowSelfHand();
 		bool machine = pawn.AllowSelfMachine();
 		if (!hand && !machine) return null;

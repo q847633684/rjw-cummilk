@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <!-- 保留旧 defName 以免外部引用崩；逻辑已迁移到下方两项 -->
+    <MentalStateDef>
+        <defName>EM_LactationDistress</defName>
+        <stateClass>MilkCum.Milk.MentalStates.MentalState_RefuseMilking</stateClass>
+        <label>lactation distress</label>
+        <description>Overwhelmed by milking pressure; refusing others for a while.</description>
+        <minTicksBeforeRecovery>7500</minTicksBeforeRecovery>
+        <recoveryMtbDays>0.15</recoveryMtbDays>
+        <blockNormalThoughts>false</blockNormalThoughts>
+        <nameColor>(0.85, 0.55, 0.65)</nameColor>
+    </MentalStateDef>
+
+    <MentalStateDef>
+        <defName>EM_UncontrolledVent</defName>
+        <stateClass>MilkCum.Milk.MentalStates.MentalState_UncontrolledVent</stateClass>
+        <label>uncontrolled milk vent</label>
+        <description>Desperate to empty engorged breasts; will ignore privacy to force relief.</description>
+        <minTicksBeforeRecovery>4000</minTicksBeforeRecovery>
+        <recoveryMtbDays>0.05</recoveryMtbDays>
+        <blockNormalThoughts>false</blockNormalThoughts>
+        <nameColor>(0.9, 0.5, 0.55)</nameColor>
+    </MentalStateDef>
+
+    <MentalStateDef>
+        <defName>EM_RefuseMilking</defName>
+        <stateClass>MilkCum.Milk.MentalStates.MentalState_RefuseMilking</stateClass>
+        <label>refusing milking</label>
+        <description>Refuses to be milked or suckled by others for about half a day.</description>
+        <minTicksBeforeRecovery>30000</minTicksBeforeRecovery>
+        <recoveryMtbDays>0.4</recoveryMtbDays>
+        <blockNormalThoughts>false</blockNormalThoughts>
+        <nameColor>(0.75, 0.55, 0.7)</nameColor>
+    </MentalStateDef>
+
+    <MentalBreakDef>
+        <defName>EM_MentalBreak_UncontrolledVent</defName>
+        <mentalState>EM_UncontrolledVent</mentalState>
+        <workerClass>MilkCum.Milk.MentalStates.MentalBreakWorker_UncontrolledVent</workerClass>
+        <baseCommonality>0.12</baseCommonality>
+        <intensity>Minor</intensity>
+    </MentalBreakDef>
+
+    <MentalBreakDef>
+        <defName>EM_MentalBreak_RefuseMilking</defName>
+        <mentalState>EM_RefuseMilking</mentalState>
+        <workerClass>MilkCum.Milk.MentalStates.MentalBreakWorker_RefuseMilking</workerClass>
+        <baseCommonality>0.12</baseCommonality>
+        <intensity>Minor</intensity>
+    </MentalBreakDef>
+</Defs>

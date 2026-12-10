@@ -136,6 +136,12 @@
     <EM.BreastPoolParamsInToleranceHint>Drug/birth baseline days, capacity and flow are under the General tab (Breast &amp; pool section).</EM.BreastPoolParamsInToleranceHint>
     <EM.EnableCumMilkPhysiologyLoop>Cum × Milk physiology loop</EM.EnableCumMilkPhysiologyLoop>
     <EM.EnableCumMilkPhysiologyLoopDesc>When on: Cumflation/cumstuffed briefly boosts milk flow and letdown; long high pool pressure slowly raises Need_Sex via RJW lust integration. Default on.</EM.EnableCumMilkPhysiologyLoopDesc>
+    <EM.EnableLactationSocial>Lactation social &amp; room ambience</EM.EnableLactationSocial>
+    <EM.EnableLactationSocialDesc>Cozy vs industrial rooms, partner comfort, emergency wet-nurse, lactating chat, breast care, nursing attachment, and lactation-distress breaks. Default on.</EM.EnableLactationSocialDesc>
+    <EM.AllowEmergencyWetNursing>Allow emergency wet-nursing</EM.AllowEmergencyWetNursing>
+    <EM.AllowEmergencyWetNursingDesc>When a baby's mother is downed, badly hurt, or off-map, a friendly lactating colonist may step in. Still respects autofeed/whitelist rules where applicable. Default on.</EM.AllowEmergencyWetNursingDesc>
+    <EM.EnableMilkTheft>Allow sneaky milk sips</EM.EnableMilkTheft>
+    <EM.EnableMilkTheftDesc>Gourmands, starving pawns, or lactation-quirk pawns may occasionally sneak a sip of high-quality stamped milk when unobserved. Default on.</EM.EnableMilkTheftDesc>
     <EM.RjwLustFromNursing>Nursing adds lust (Need_Sex)</EM.RjwLustFromNursing>
     <EM.RjwLustFromNursingDesc>After nursing, mother and baby gain sex need satisfaction.</EM.RjwLustFromNursingDesc>
     <EM.RjwSexNeedLactatingBonus>Lactating boosts sex need over time</EM.RjwSexNeedLactatingBonus>

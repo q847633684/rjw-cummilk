@@ -89,13 +89,16 @@ public static class LactationPhysiologyHelper
 		return o;
 	}
 
-	public static void ApplyColostrumStamp(CompShowProducer show, CompEquallyMilkable milk)
+	/// <param name="force">缓冲期已采到初乳时跨窗产出仍盖章；品质保底仍不抬劣质。</param>
+	public static void ApplyColostrumStamp(CompShowProducer show, CompEquallyMilkable milk, bool force = false)
 	{
 		if (show == null || milk == null) return;
-		if (!IsInColostrumPeriod(milk)) return;
+		if (!force && !IsInColostrumPeriod(milk)) return;
 		show.isColostrum = true;
-		if (EqualMilkingSettings.enableMilkQuality)
-			show.milkQuality = Mathf.Max(show.milkQuality < 0f ? ColostrumQualityFloor : show.milkQuality, ColostrumQualityFloor);
+		if (!EqualMilkingSettings.enableMilkQuality) return;
+		// 乳腺炎等劣质不得被抬成优质初乳
+		if (show.milkQuality >= 0f && MilkQualityHelper.IsPoor(show.milkQuality)) return;
+		show.milkQuality = Mathf.Max(show.milkQuality < 0f ? ColostrumQualityFloor : show.milkQuality, ColostrumQualityFloor);
 	}
 
 	public static void TryGiveColostrumImmunity(Pawn consumer, bool fromColostrum)

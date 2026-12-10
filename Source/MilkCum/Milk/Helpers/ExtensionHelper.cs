@@ -329,7 +329,15 @@ public static class ExtensionHelper
 
         FillNursingPrivacyExcludes(actor, partner, NursingPrivacyExcludeScratch);
         if (IsNursingSpotPrivate(origin, map, NursingPrivacyExcludeScratch))
+        {
+            // 已私密：若身边有更温馨的私密格仍可挪（仅短半径）
+            if (LactationSocialHelper.Enabled
+                && LactationSocialHelper.ClassifyRoomAmbience(origin, map) != LactationSocialHelper.RoomAmbience.Cozy
+                && TryFindNearbyPrivateCell(actor, partner, origin, map, 8f, NursingPrivacyExcludeScratch, out IntVec3 cozyNear)
+                && LactationSocialHelper.ClassifyRoomAmbience(cozyNear, map) == LactationSocialHelper.RoomAmbience.Cozy)
+                return cozyNear;
             return origin;
+        }
 
         if (TryFindPrivateInOwnedBedrooms(actor, partner, map, NursingPrivacyExcludeScratch, out IntVec3 bedCell))
             return bedCell;
@@ -355,7 +363,8 @@ public static class ExtensionHelper
             foreach (IntVec3 c in cells)
             {
                 if (!IsReachablePrivateStandable(c, map, actor, partner, exclude)) continue;
-                float d = c.DistanceToSquared(origin);
+                // 距离越小越好；温馨哺乳室加分（等效更近）
+                float d = c.DistanceToSquared(origin) - LactationSocialHelper.PrivateSpotAmbienceBonus(c, map) * 25f;
                 if (d < bestDist)
                 {
                     bestDist = d;
@@ -375,6 +384,8 @@ public static class ExtensionHelper
         cell = IntVec3.Invalid;
         int checkedCells = 0;
         const int maxLosChecks = 48;
+        IntVec3 best = IntVec3.Invalid;
+        float bestScore = float.MaxValue;
         foreach (IntVec3 c in GenRadial.RadialCellsAround(origin, radius, true))
         {
             if (!c.InBounds(map) || !c.Standable(map)) continue;
@@ -382,7 +393,16 @@ public static class ExtensionHelper
             if (!c.Roofed(map)) continue;
             if (++checkedCells > maxLosChecks) break;
             if (!IsReachablePrivateStandable(c, map, actor, partner, exclude)) continue;
-            cell = c;
+            float score = c.DistanceToSquared(origin) - LactationSocialHelper.PrivateSpotAmbienceBonus(c, map) * 25f;
+            if (score < bestScore)
+            {
+                bestScore = score;
+                best = c;
+            }
+        }
+        if (best.IsValid)
+        {
+            cell = best;
             return true;
         }
         // 有顶找不到时再试少量无顶角落

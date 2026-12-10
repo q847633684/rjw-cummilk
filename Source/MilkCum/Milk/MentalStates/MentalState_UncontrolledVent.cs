@@ -1,0 +1,72 @@
+using MilkCum.Core;
+using MilkCum.Milk.Helpers;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using Verse.AI;
+
+namespace MilkCum.Milk.MentalStates;
+
+/// <summary>失控泄压：冲去挤奶机或角落强行排空。见 记忆库/逻辑.md §12.15。</summary>
+public class MentalState_UncontrolledVent : MentalState
+{
+	bool didVent;
+
+	public override void PreStart()
+	{
+		base.PreStart();
+		TryStartVentJob();
+	}
+
+	public override void MentalStateTick(int delta)
+	{
+		base.MentalStateTick(delta);
+		if (!didVent && pawn.IsHashIntervalTick(60, delta))
+			TryStartVentJob();
+	}
+
+	public override void PostEnd()
+	{
+		base.PostEnd();
+		if (EMDefOf.EM_UncontrolledVentShame != null)
+			pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_UncontrolledVentShame);
+	}
+
+	void TryStartVentJob()
+	{
+		if (pawn?.Map == null || didVent) return;
+		Building_Milking spot = ExtensionHelper.FindUsableMilkingBuilding(pawn, pawn);
+		if (spot != null && pawn.CanReserveAndReach(spot, PathEndMode.OnCell, Danger.Deadly))
+		{
+			Job j = JobMaker.MakeJob(JobDefOf.Milk, pawn, spot);
+			j.expiryInterval = 8000;
+			pawn.jobs.StartJob(j, JobCondition.InterruptForced, null, false, true, null, null, false, false);
+			return;
+		}
+		IntVec3 cell = ExtensionHelper.FindPrivateNursingSpot(pawn, null, pawn.Position);
+		if (!cell.IsValid) cell = pawn.Position;
+		if (pawn.Position != cell)
+		{
+			Job gotoJob = JobMaker.MakeJob(JobDefOf.Goto, cell);
+			gotoJob.expiryInterval = 4000;
+			pawn.jobs.StartJob(gotoJob, JobCondition.InterruptForced, null, false, true, null, null, false, false);
+			return;
+		}
+		DoManualVent();
+	}
+
+	void DoManualVent()
+	{
+		var milk = pawn.CompEquallyMilkable();
+		if (milk == null) { didVent = true; return; }
+		float drain = Mathf.Min(milk.Fullness, Mathf.Max(0.5f, milk.maxFullness * 0.6f));
+		if (drain > 0f)
+			milk.DrainForConsume(drain);
+		ThingDef filth = DefDatabase<ThingDef>.GetNamedSilentFail(EqualMilkingSettings.overflowFilthDefName)
+			?? ThingDefOf.Filth_Vomit;
+		if (filth != null && pawn.Map != null)
+			FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, filth, 1);
+		didVent = true;
+		RecoverFromState();
+	}
+}

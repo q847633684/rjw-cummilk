@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <EM_CozyNursingAmbience.stages.0.label>cozy nursing room</EM_CozyNursingAmbience.stages.0.label>
+  <EM_CozyNursingAmbience.stages.0.description>A clean, private, pleasant room makes nursing feel safe.</EM_CozyNursingAmbience.stages.0.description>
+  <EM_IndustrialMilkingShame.stages.0.label>industrial milking bay</EM_IndustrialMilkingShame.stages.0.label>
+  <EM_IndustrialMilkingShame.stages.0.description>Crowded machines and a cold room — I feel processed.</EM_IndustrialMilkingShame.stages.0.description>
+  <EM_PartnerComfortedNursing.stages.0.label>partner comfort while nursing</EM_PartnerComfortedNursing.stages.0.label>
+  <EM_PartnerComfortedNursing.stages.0.description>My partner stayed close while I was milking or nursing.</EM_PartnerComfortedNursing.stages.0.description>
+  <EM_EmergencyWetNurse.stages.0.label>emergency wet-nurse</EM_EmergencyWetNurse.stages.0.label>
+  <EM_EmergencyWetNurse.stages.0.description>Someone stepped in when the mother could not nurse.</EM_EmergencyWetNurse.stages.0.description>
+  <EM_MomTeaChat.stages.0.label>lactating chat</EM_MomTeaChat.stages.0.label>
+  <EM_MomTeaChat.stages.0.description>A short chat with another lactating colonist felt grounding.</EM_MomTeaChat.stages.0.description>
+  <EM_BreastCareRelief.stages.0.label>breast care relief</EM_BreastCareRelief.stages.0.label>
+  <EM_BreastCareRelief.stages.0.description>Gentle pressure relief eased the ache.</EM_BreastCareRelief.stages.0.description>
+  <EM_NursingAttachment.stages.0.label>nursing attachment</EM_NursingAttachment.stages.0.label>
+  <EM_NursingAttachment.stages.0.description>Regular nursing has built a gentle bond.</EM_NursingAttachment.stages.0.description>
+  <EM_NursingAttachment.stages.1.label>deep nursing attachment</EM_NursingAttachment.stages.1.label>
+  <EM_NursingAttachment.stages.1.description>This nursing bond feels deep and familiar.</EM_NursingAttachment.stages.1.description>
+  <EM_NursingAttachment.stages.2.label>cherished nursing attachment</EM_NursingAttachment.stages.2.label>
+  <EM_NursingAttachment.stages.2.description>Nursing together has become a cherished attachment.</EM_NursingAttachment.stages.2.description>
+  <EM_RecoveringFromLactationDistress.stages.0.label>recovering from lactation distress</EM_RecoveringFromLactationDistress.stages.0.label>
+  <EM_RecoveringFromLactationDistress.stages.0.description>The worst of the nursing distress has passed.</EM_RecoveringFromLactationDistress.stages.0.description>
+  <EM_BreastCarePartner.stages.0.label>intimate breast care</EM_BreastCarePartner.stages.0.label>
+  <EM_BreastCarePartner.stages.0.description>Gentle care from my partner soothed more than the ache.</EM_BreastCarePartner.stages.0.description>
+  <EM_MilkFlavorFamiliar.stages.0.label>familiar milk</EM_MilkFlavorFamiliar.stages.0.label>
+  <EM_MilkFlavorFamiliar.stages.0.description>This milk tastes like home.</EM_MilkFlavorFamiliar.stages.0.description>
+  <EM_MilkFlavorUnfamiliar.stages.0.label>unfamiliar milk</EM_MilkFlavorUnfamiliar.stages.0.label>
+  <EM_MilkFlavorUnfamiliar.stages.0.description>This milk tastes different — picky and unsettled.</EM_MilkFlavorUnfamiliar.stages.0.description>
+  <EM_MilkTheftThrill.stages.0.label>sneaky milk sip</EM_MilkTheftThrill.stages.0.label>
+  <EM_MilkTheftThrill.stages.0.description>Got away with a private sip of fine milk.</EM_MilkTheftThrill.stages.0.description>
+  <EM_UncontrolledVentShame.stages.0.label>ashamed of milk vent</EM_UncontrolledVentShame.stages.0.label>
+  <EM_UncontrolledVentShame.stages.0.description>I emptied myself in a rush — embarrassing.</EM_UncontrolledVentShame.stages.0.description>
+</LanguageData>

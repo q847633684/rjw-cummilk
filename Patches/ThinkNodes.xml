@@ -12,6 +12,9 @@
                             <li Class="MilkCum.Milk.Givers.JobGiver_BreastFeedAdult"></li>
                             <li Class="MilkCum.Milk.Givers.JobGiver_MilkSelf"></li>
                             <li Class="MilkCum.Milk.Givers.JobGiver_ActiveSuckle"></li>
+                            <li Class="MilkCum.Milk.Givers.JobGiver_ComfortLactatingPartner"></li>
+                            <li Class="MilkCum.Milk.Givers.JobGiver_BreastCare"></li>
+                            <li Class="MilkCum.Milk.Givers.JobGiver_StealMilk"></li>
                         </subNodes>
                     </li>
                 </subNodes>

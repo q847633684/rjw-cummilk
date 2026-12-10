@@ -41,6 +41,7 @@ public class WorkGiver_EquallyMilk : WorkGiver_Milk
 		if (target == pawn
 			|| target.IsForbiddenHeld(pawn)
 			|| target.InAggroMentalState
+			|| LactationSocialHelper.IsRefusingMilking(target)
 			|| target.IsFormingCaravan()
 			|| (!entityHeld && !target.CanCasuallyInteractNow(false, true))
 			|| target.CurJob?.GetTarget(TargetIndex.A).Thing is Pawn

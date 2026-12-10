@@ -222,6 +222,10 @@ public static class ChildcareHelper
                 // 完整哺乳视作充分排空（非温和台模式），打断退奶/硬憋累计
                 if (milkComp != null)
                     LactationPhysiologyHelper.NotifyGatherIntensity(milkComp, MilkingIntensityMode.Normal, 1f);
+                LactationSocialHelper.NotifyBreastfeedAmbience(pawn);
+                LactationSocialHelper.RecordNursingBond(pawn, baby);
+                LactationSocialHelper.NotifyMilkConsumed(baby, pawn);
+                LactationSocialHelper.TryMomTeaChatOnActivity(pawn);
                 ThingDef milkDef = pawn.MilkDef();
                 if (milkDef.ingestible.outcomeDoers != null)
                 {

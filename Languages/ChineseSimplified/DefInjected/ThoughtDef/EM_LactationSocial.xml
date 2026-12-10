@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <EM_CozyNursingAmbience.stages.0.label>温馨哺乳室</EM_CozyNursingAmbience.stages.0.label>
+  <EM_CozyNursingAmbience.stages.0.description>干净、私密又舒适的房间，让哺乳安心许多。</EM_CozyNursingAmbience.stages.0.description>
+  <EM_IndustrialMilkingShame.stages.0.label>工业挤奶间</EM_IndustrialMilkingShame.stages.0.label>
+  <EM_IndustrialMilkingShame.stages.0.description>机器挤在一起、房间冷硬——感觉自己像被加工的产品。</EM_IndustrialMilkingShame.stages.0.description>
+  <EM_PartnerComfortedNursing.stages.0.label>伴侣陪护哺乳</EM_PartnerComfortedNursing.stages.0.label>
+  <EM_PartnerComfortedNursing.stages.0.description>挤奶或哺乳时伴侣守在身边，心里踏实多了。</EM_PartnerComfortedNursing.stages.0.description>
+  <EM_EmergencyWetNurse.stages.0.label>紧急代哺</EM_EmergencyWetNurse.stages.0.label>
+  <EM_EmergencyWetNurse.stages.0.description>生母无法哺乳时，有人及时接手喂养。</EM_EmergencyWetNurse.stages.0.description>
+  <EM_MomTeaChat.stages.0.label>泌乳茶话</EM_MomTeaChat.stages.0.label>
+  <EM_MomTeaChat.stages.0.description>和其他泌乳殖民者短聊几句，感觉踏实了。</EM_MomTeaChat.stages.0.description>
+  <EM_BreastCareRelief.stages.0.label>乳腺照护缓解</EM_BreastCareRelief.stages.0.label>
+  <EM_BreastCareRelief.stages.0.description>轻柔按压后胀痛缓和了。</EM_BreastCareRelief.stages.0.description>
+  <EM_NursingAttachment.stages.0.label>哺乳依恋</EM_NursingAttachment.stages.0.label>
+  <EM_NursingAttachment.stages.0.description>规律哺乳慢慢建立起温柔的牵绊。</EM_NursingAttachment.stages.0.description>
+  <EM_NursingAttachment.stages.1.label>深厚哺乳依恋</EM_NursingAttachment.stages.1.label>
+  <EM_NursingAttachment.stages.1.description>这份哺乳牵绊已经很深、很熟悉。</EM_NursingAttachment.stages.1.description>
+  <EM_NursingAttachment.stages.2.label>珍视的哺乳依恋</EM_NursingAttachment.stages.2.label>
+  <EM_NursingAttachment.stages.2.description>一起哺乳成了彼此珍视的依恋。</EM_NursingAttachment.stages.2.description>
+  <EM_RecoveringFromLactationDistress.stages.0.label>从泌乳崩溃中恢复</EM_RecoveringFromLactationDistress.stages.0.label>
+  <EM_RecoveringFromLactationDistress.stages.0.description>最糟的那段泌乳压力已经过去了。</EM_RecoveringFromLactationDistress.stages.0.description>
+  <EM_BreastCarePartner.stages.0.label>伴侣乳腺照护</EM_BreastCarePartner.stages.0.label>
+  <EM_BreastCarePartner.stages.0.description>伴侣温柔的照护，比胀痛缓解更暖心。</EM_BreastCarePartner.stages.0.description>
+  <EM_MilkFlavorFamiliar.stages.0.label>熟悉的奶味</EM_MilkFlavorFamiliar.stages.0.label>
+  <EM_MilkFlavorFamiliar.stages.0.description>这奶的味道像家。</EM_MilkFlavorFamiliar.stages.0.description>
+  <EM_MilkFlavorUnfamiliar.stages.0.label>不习惯的奶味</EM_MilkFlavorUnfamiliar.stages.0.label>
+  <EM_MilkFlavorUnfamiliar.stages.0.description>这奶味道不一样，有点挑食、不习惯。</EM_MilkFlavorUnfamiliar.stages.0.description>
+  <EM_MilkTheftThrill.stages.0.label>偷喝一口</EM_MilkTheftThrill.stages.0.label>
+  <EM_MilkTheftThrill.stages.0.description>偷偷喝到好奶，暗爽。</EM_MilkTheftThrill.stages.0.description>
+  <EM_UncontrolledVentShame.stages.0.label>失控泄压的羞耻</EM_UncontrolledVentShame.stages.0.label>
+  <EM_UncontrolledVentShame.stages.0.description>急着把自己排空——太丢人了。</EM_UncontrolledVentShame.stages.0.description>
+</LanguageData>

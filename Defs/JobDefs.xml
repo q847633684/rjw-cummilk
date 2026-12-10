@@ -17,6 +17,40 @@
         <reportString>feeding from TargetA.</reportString>
         <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
     </JobDef>
+    <JobDef>
+        <defName>EM_ComfortLactatingPartner</defName>
+        <driverClass>MilkCum.Milk.Jobs.JobDriver_ComfortLactatingPartner</driverClass>
+        <reportString>comforting TargetA.</reportString>
+        <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+        <casualInterruptible>true</casualInterruptible>
+    </JobDef>
+    <JobDef>
+        <defName>EM_BreastCare</defName>
+        <driverClass>MilkCum.Milk.Jobs.JobDriver_BreastCare</driverClass>
+        <reportString>easing breast pressure.</reportString>
+        <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+        <casualInterruptible>true</casualInterruptible>
+    </JobDef>
+    <JobDef>
+        <defName>EM_StealMilk</defName>
+        <driverClass>MilkCum.Milk.Jobs.JobDriver_StealMilk</driverClass>
+        <reportString>sneaking a drink of TargetA.</reportString>
+        <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+        <casualInterruptible>true</casualInterruptible>
+    </JobDef>
+
+    <WorkGiverDef>
+        <defName>EM_BreastCareWork</defName>
+        <label>breast care</label>
+        <giverClass>MilkCum.Milk.Givers.WorkGiver_BreastCare</giverClass>
+        <workType>Doctor</workType>
+        <verb>tend breasts</verb>
+        <gerund>tending breasts of</gerund>
+        <priorityInType>70</priorityInType>
+        <requiredCapacities>
+            <li>Manipulation</li>
+        </requiredCapacities>
+    </WorkGiverDef>
 
     <WorkGiverDef>
         <defName>EM_MilkEntity</defName>

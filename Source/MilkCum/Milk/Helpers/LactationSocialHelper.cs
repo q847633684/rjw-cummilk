@@ -1,0 +1,410 @@
+using System.Collections.Generic;
+using System.Linq;
+using MilkCum.Core;
+using MilkCum.Milk.Comps;
+using MilkCum.Milk.Jobs;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using Verse.AI;
+
+namespace MilkCum.Milk.Helpers;
+
+/// <summary>
+/// Batch 2：房间氛围 / 伴侣陪护 / 紧急代哺 / 茶话会 / 乳腺照护 / 依恋。见 记忆库/逻辑.md §12.15。
+/// </summary>
+public static class LactationSocialHelper
+{
+	public enum RoomAmbience : byte { None = 0, Cozy = 1, Industrial = 2 }
+
+	const int AmbienceCacheTicks = 120;
+	const int ComfortCooldownTicks = 6000;
+	const int BreastCareCooldownTicks = 8000;
+	const int TeaGatherCooldownTicks = 120000;
+	const int EmergencyWetNursePerBabyCooldown = 60000;
+
+	static readonly Dictionary<int, (int tick, RoomAmbience amb)> RoomCache = new();
+	static readonly Dictionary<int, int> EmergencyWetNurseNextTick = new();
+	static int _mapTeaNextTick = -1;
+	static int _mapTeaMapId = -1;
+
+	public static bool Enabled => EqualMilkingSettings.enableLactationSocial;
+
+	public static RoomAmbience ClassifyRoomAmbience(IntVec3 cell, Map map)
+	{
+		if (!Enabled || map == null || !cell.IsValid) return RoomAmbience.None;
+		Room room = cell.GetRoom(map);
+		if (room == null || room.PsychologicallyOutdoors) return RoomAmbience.None;
+
+		int id = room.ID;
+		int now = Find.TickManager.TicksGame;
+		if (RoomCache.TryGetValue(id, out var cached) && now - cached.tick < AmbienceCacheTicks)
+			return cached.amb;
+
+		RoomAmbience amb = ClassifyRoom(room, map);
+		RoomCache[id] = (now, amb);
+		return amb;
+	}
+
+	static RoomAmbience ClassifyRoom(Room room, Map map)
+	{
+		int milkingCount = 0;
+		foreach (Building_Milking b in map.listerBuildings.AllBuildingsColonistOfClass<Building_Milking>())
+		{
+			if (b.GetRoom() == room) milkingCount++;
+		}
+		float clean = room.GetStat(RoomStatDefOf.Cleanliness);
+		if (milkingCount >= 2 || (milkingCount >= 1 && clean < -0.5f))
+			return RoomAmbience.Industrial;
+
+		float beauty = room.GetStat(RoomStatDefOf.Beauty);
+		IntVec3 sample = room.Cells.FirstOrDefault();
+		var empty = new List<Pawn>();
+		bool privateOk = sample.IsValid && ExtensionHelper.IsNursingSpotPrivate(sample, map, empty);
+		if (privateOk && clean >= 0f && beauty >= 1.5f && milkingCount <= 1)
+			return RoomAmbience.Cozy;
+		return RoomAmbience.None;
+	}
+
+	/// <summary>温馨室格排序加分（越大越优先）。</summary>
+	public static float PrivateSpotAmbienceBonus(IntVec3 cell, Map map)
+	{
+		if (!Enabled) return 0f;
+		return ClassifyRoomAmbience(cell, map) == RoomAmbience.Cozy ? 3f : 0f;
+	}
+
+	public static float GatherLetdownAmbienceMult(Pawn subject)
+	{
+		if (!Enabled || subject?.Map == null) return 1f;
+		return ClassifyRoomAmbience(subject.Position, subject.Map) switch
+		{
+			RoomAmbience.Cozy => 1.1f,
+			_ => 1f
+		};
+	}
+
+	public static float GatherYieldAmbienceMult(Pawn subject, Building_Milking spot)
+	{
+		if (!Enabled || spot == null || subject?.Map == null) return 1f;
+		if (ClassifyRoomAmbience(spot.Position, subject.Map) == RoomAmbience.Industrial)
+			return 1.08f;
+		return 1f;
+	}
+
+	public static void NotifyGatherAmbienceEffects(Pawn subject, Building_Milking spot)
+	{
+		if (!Enabled || subject?.Map == null) return;
+		IntVec3 pos = spot != null ? spot.Position : subject.Position;
+		RoomAmbience amb = ClassifyRoomAmbience(pos, subject.Map);
+		if (amb == RoomAmbience.Cozy)
+		{
+			if (EqualMilkingSettings.enableInflammationModel)
+				subject.LactatingHediffComp()?.ReduceInflammation(0.01f);
+			TryGain(subject, EMDefOf.EM_CozyNursingAmbience);
+		}
+		else if (amb == RoomAmbience.Industrial && !ExemptsLivestockShame(subject))
+		{
+			TryGain(subject, EMDefOf.EM_IndustrialMilkingShame);
+		}
+	}
+
+	public static void NotifyBreastfeedAmbience(Pawn feeder)
+	{
+		if (!Enabled || feeder?.Map == null) return;
+		if (ClassifyRoomAmbience(feeder.Position, feeder.Map) == RoomAmbience.Cozy)
+		{
+			if (EqualMilkingSettings.enableInflammationModel)
+				feeder.LactatingHediffComp()?.ReduceInflammation(0.01f);
+			TryGain(feeder, EMDefOf.EM_CozyNursingAmbience);
+		}
+	}
+
+	public static bool ExemptsLivestockShame(Pawn p)
+	{
+		if (p?.story?.traits == null) return false;
+		TraitDef masochist = DefDatabase<TraitDef>.GetNamedSilentFail("Masochist");
+		if (masochist != null && p.story.traits.HasTrait(masochist)) return true;
+		return IdeoIntegration.HasPrecept(p, "EM_Milking_RanchUtility");
+	}
+
+	public static bool IndustrialLowersLivestockThreshold(Pawn p)
+	{
+		if (!Enabled || p?.Map == null) return false;
+		return ClassifyRoomAmbience(p.Position, p.Map) == RoomAmbience.Industrial;
+	}
+
+	public static bool CanOfferComfort(Pawn partner, Pawn lactating)
+	{
+		if (!Enabled || partner == null || lactating == null) return false;
+		if (partner == lactating || partner.Map != lactating.Map) return false;
+		if (!partner.IsIdleOrRecreating()) return false;
+		if (!LovePartnerRelationUtility.LovePartnerRelationExists(partner, lactating)) return false;
+		var milk = lactating.CompEquallyMilkable();
+		if (milk == null) return false;
+		int now = Find.TickManager.TicksGame;
+		if (milk.lastSocialComfortTick >= 0 && now - milk.lastSocialComfortTick < ComfortCooldownTicks)
+			return false;
+		float fill = milk.Fullness / Mathf.Max(0.01f, milk.maxFullness);
+		bool livestock = EMDefOf.EM_TreatedAsMilkLivestock?.Worker?.CurrentState(lactating).Active == true;
+		bool needy = milk.combatStress >= 0.2f || fill >= 0.75f || livestock;
+		if (!needy) return false;
+		if (!lactating.IsLactating()) return false;
+		return IsActivelyNursingOrMilking(lactating) || fill >= 0.75f;
+	}
+
+	public static bool IsActivelyNursingOrMilking(Pawn p)
+	{
+		JobDef d = p?.CurJobDef;
+		if (d == null) return false;
+		if (d == JobDefOf.Milk || d == EMDefOf.EM_ForcedBreastfeed || d == EMDefOf.EM_ActiveSuckle)
+			return true;
+		return p.jobs?.curDriver is JobDriver_EquallyMilk;
+	}
+
+	public static void ComfortPartnerFinish(Pawn comforter, Pawn lactating)
+	{
+		if (!Enabled || comforter == null || lactating == null) return;
+		var milk = lactating.CompEquallyMilkable();
+		if (milk != null)
+		{
+			milk.lastSocialComfortTick = Find.TickManager.TicksGame;
+			milk.combatStress = Mathf.Max(0f, milk.combatStress - 0.12f);
+		}
+		ApplySoftLetdown(lactating, 0.35f);
+		TryGainSocial(comforter, EMDefOf.EM_PartnerComfortedNursing, lactating);
+		TryGainSocial(lactating, EMDefOf.EM_PartnerComfortedNursing, comforter);
+	}
+
+	public static Pawn TryFindEmergencyWetNurse(Pawn baby, Pawn bioMom)
+	{
+		if (!Enabled || !EqualMilkingSettings.allowEmergencyWetNursing) return null;
+		if (baby?.Map == null || baby.Destroyed) return null;
+		int now = Find.TickManager.TicksGame;
+		if (EmergencyWetNurseNextTick.TryGetValue(baby.thingIDNumber, out int next) && now < next)
+			return null;
+		if (bioMom != null && ChildcareUtility.CanMomBreastfeedBabyNow(bioMom, baby, out _))
+			return null;
+
+		Pawn best = null;
+		float bestScore = float.MinValue;
+		foreach (Pawn p in baby.Map.mapPawns.FreeColonistsSpawned)
+		{
+			if (p == bioMom || p == baby || !p.IsLactating()) continue;
+			if (p.Downed || p.Dead || p.Drafted) continue;
+			if (!p.CanReserveAndReach(baby, PathEndMode.ClosestTouch, Danger.Some)) continue;
+			if (!ChildcareUtility.CanMomBreastfeedBabyNow(p, baby, out _)) continue;
+			if (!p.AllowedToAutoBreastFeed(baby) && !IsKinOrFriendly(bioMom, p, baby)) continue;
+			float opinion = bioMom?.relations?.OpinionOf(p) ?? 0f;
+			float score = opinion - p.Position.DistanceTo(baby.Position) * 0.5f;
+			if (score > bestScore)
+			{
+				bestScore = score;
+				best = p;
+			}
+		}
+		return best;
+	}
+
+	public static void MarkEmergencyWetNurseUsed(Pawn baby, Pawn wetNurse, Pawn bioMom)
+	{
+		if (baby == null) return;
+		EmergencyWetNurseNextTick[baby.thingIDNumber] = Find.TickManager.TicksGame + EmergencyWetNursePerBabyCooldown;
+		TryGain(wetNurse, EMDefOf.EM_EmergencyWetNurse);
+		if (bioMom != null && !bioMom.Dead && bioMom.needs?.mood != null)
+			TryGainSocial(bioMom, EMDefOf.EM_EmergencyWetNurse, wetNurse);
+	}
+
+	static bool IsKinOrFriendly(Pawn bioMom, Pawn candidate, Pawn baby)
+	{
+		if (candidate.CompEquallyMilkable()?.allowedSucklers?.Contains(baby) == true) return true;
+		if (bioMom?.relations == null) return false;
+		if (bioMom.relations.OpinionOf(candidate) >= -10) return true;
+		return bioMom.relations.DirectRelationExists(PawnRelationDefOf.Sibling, candidate)
+			|| bioMom.relations.DirectRelationExists(PawnRelationDefOf.HalfSibling, candidate)
+			|| bioMom.relations.DirectRelationExists(PawnRelationDefOf.Parent, candidate)
+			|| LovePartnerRelationUtility.LovePartnerRelationExists(bioMom, candidate);
+	}
+
+	/// <summary>同房 ≥2 名泌乳者同时在哺乳/吸奶/自挤 → 育儿交流记忆（冷却）。</summary>
+	public static void TryMomTeaChatOnActivity(Pawn actor)
+	{
+		if (!Enabled || actor?.Map == null || !actor.IsLactating()) return;
+		int now = Find.TickManager.TicksGame;
+		if (_mapTeaMapId == actor.Map.uniqueID && _mapTeaNextTick >= 0 && now < _mapTeaNextTick)
+			return;
+		Room room = actor.GetRoom();
+		if (room == null || room.PsychologicallyOutdoors) return;
+
+		var peers = new List<Pawn>();
+		foreach (Pawn p in actor.Map.mapPawns.FreeColonistsSpawned)
+		{
+			if (!p.IsLactating() || p.GetRoom() != room) continue;
+			if (p == actor || IsActivelyNursingOrMilking(p))
+				peers.Add(p);
+		}
+		if (peers.Count < 2) return;
+
+		_mapTeaMapId = actor.Map.uniqueID;
+		_mapTeaNextTick = now + TeaGatherCooldownTicks;
+		for (int i = 0; i < peers.Count; i++)
+		{
+			TryGain(peers[i], EMDefOf.EM_MomTeaChat);
+			var milk = peers[i].CompEquallyMilkable();
+			if (milk != null)
+				milk.combatStress = Mathf.Max(0f, milk.combatStress - 0.04f);
+		}
+	}
+
+	public static bool NeedsBreastCare(Pawn subject)
+	{
+		if (!Enabled || subject == null || !subject.IsLactating()) return false;
+		var milk = subject.CompEquallyMilkable();
+		if (milk == null) return false;
+		int now = Find.TickManager.TicksGame;
+		if (milk.lastBreastCareTick >= 0 && now - milk.lastBreastCareTick < BreastCareCooldownTicks)
+			return false;
+		var lact = subject.LactatingHediffComp();
+		float crit = lact?.GetEffectiveInflammationCrit() ?? 1f;
+		bool inflamed = lact != null && lact.CurrentInflammation >= crit * 0.35f;
+		var mastitis = EMDefOf.EM_Mastitis != null
+			? subject.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_Mastitis)
+			: null;
+		bool mildMastitis = mastitis != null && mastitis.Severity < 0.55f;
+		return inflamed || mildMastitis;
+	}
+
+	public static bool CanSelfBreastCare(Pawn pawn)
+		=> NeedsBreastCare(pawn) && pawn.IsIdleOrRecreating();
+
+	public static void BreastCareFinish(Pawn caregiver, Pawn subject)
+	{
+		if (!Enabled || subject == null) return;
+		var milk = subject.CompEquallyMilkable();
+		if (milk != null)
+		{
+			milk.lastBreastCareTick = Find.TickManager.TicksGame;
+			milk.combatStress = Mathf.Max(0f, milk.combatStress - 0.08f);
+			// 安全排出少量淤积：不产出可食用奶
+			float waste = Mathf.Min(0.2f, milk.Fullness);
+			if (waste > 0f)
+				milk.DrainForConsume(waste);
+		}
+		if (EqualMilkingSettings.enableInflammationModel)
+			subject.LactatingHediffComp()?.ReduceInflammation(0.12f);
+		var mastitis = EMDefOf.EM_Mastitis != null
+			? subject.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_Mastitis)
+			: null;
+		if (mastitis != null && mastitis.Severity < 0.55f)
+		{
+			mastitis.Severity = Mathf.Max(0f, mastitis.Severity - 0.2f);
+			if (mastitis.Severity <= 0.01f)
+				subject.health.RemoveHediff(mastitis);
+		}
+		ApplySoftLetdown(subject, 0.25f);
+		TryGain(subject, EMDefOf.EM_BreastCareRelief);
+		if (caregiver != null && caregiver != subject)
+		{
+			TryGain(caregiver, EMDefOf.EM_BreastCareRelief);
+			if (LovePartnerRelationUtility.LovePartnerRelationExists(caregiver, subject))
+			{
+				TryGainSocial(caregiver, EMDefOf.EM_BreastCarePartner, subject);
+				TryGainSocial(subject, EMDefOf.EM_BreastCarePartner, caregiver);
+			}
+		}
+	}
+
+	/// <summary>饮用/亲喂结算认奶：连续同产主 → 熟悉；更换 → 轻度挑食。</summary>
+	public static void NotifyMilkConsumed(Pawn consumer, Pawn producer)
+	{
+		if (!Enabled || consumer == null || producer == null || consumer == producer) return;
+		var gc = MilkCum.Milk.World.GameComponent_MilkFlavorMemory.Get();
+		if (gc == null) return;
+		int day = GenDate.DaysPassed;
+		var e = gc.GetOrCreate(consumer.thingIDNumber);
+		if (e.producerId == producer.thingIDNumber)
+		{
+			if (e.lastAbsDay >= 0 && day > e.lastAbsDay)
+				e.streakDays += day - e.lastAbsDay;
+			else if (e.lastAbsDay < 0)
+				e.streakDays = 1;
+			e.lastAbsDay = day;
+			if (e.streakDays >= 2)
+				TryGain(consumer, EMDefOf.EM_MilkFlavorFamiliar);
+		}
+		else
+		{
+			bool hadFamiliar = e.producerId >= 0 && e.streakDays >= 2;
+			e.producerId = producer.thingIDNumber;
+			e.streakDays = 1;
+			e.lastAbsDay = day;
+			if (hadFamiliar)
+				TryGain(consumer, EMDefOf.EM_MilkFlavorUnfamiliar);
+		}
+	}
+
+	public static bool IsRefusingMilking(Pawn p)
+		=> p?.MentalStateDef == EMDefOf.EM_RefuseMilking;
+
+	public static bool IsUncontrolledVenting(Pawn p)
+		=> p?.MentalStateDef == EMDefOf.EM_UncontrolledVent;
+
+	public static void RecordNursingBond(Pawn feeder, Pawn baby)
+	{
+		if (!Enabled || feeder == null || baby == null) return;
+		var milk = feeder.CompEquallyMilkable();
+		if (milk == null) return;
+		int id = baby.thingIDNumber;
+		if (milk.nursingBondPartnerId != id)
+		{
+			milk.nursingBondPartnerId = id;
+			milk.nursingBondPoints = 0;
+		}
+		int add = ClassifyRoomAmbience(feeder.Position, feeder.Map) == RoomAmbience.Cozy ? 2 : 1;
+		milk.nursingBondPoints += add;
+		int stage = milk.nursingBondPoints >= 15 ? 2 : milk.nursingBondPoints >= 8 ? 1 : milk.nursingBondPoints >= 3 ? 0 : -1;
+		if (stage < 0 || EMDefOf.EM_NursingAttachment == null) return;
+		GainAttachment(feeder, baby, stage);
+		GainAttachment(baby, feeder, stage);
+	}
+
+	static void GainAttachment(Pawn self, Pawn other, int stage)
+	{
+		if (self?.needs?.mood?.thoughts?.memories == null || EMDefOf.EM_NursingAttachment == null) return;
+		var existing = self.needs.mood.thoughts.memories.GetFirstMemoryOfDef(EMDefOf.EM_NursingAttachment) as Thought_MemorySocial;
+		if (existing != null && existing.otherPawn == other)
+		{
+			if (existing.CurStageIndex < stage)
+				existing.SetForcedStage(stage);
+			return;
+		}
+		var thought = (Thought_MemorySocial)ThoughtMaker.MakeThought(EMDefOf.EM_NursingAttachment);
+		thought.SetForcedStage(stage);
+		self.needs.mood.thoughts.memories.TryGainMemory(thought, other);
+	}
+
+	public static bool IsInLactationDistress(Pawn p)
+		=> IsRefusingMilking(p) || IsUncontrolledVenting(p)
+			|| p?.MentalStateDef == EMDefOf.EM_LactationDistress;
+
+	static void ApplySoftLetdown(Pawn p, float mult)
+	{
+		var entries = p?.GetBreastPoolEntries();
+		if (entries == null || entries.Count == 0) return;
+		var keys = new List<string>(entries.Count);
+		for (int i = 0; i < entries.Count; i++)
+			keys.Add(entries[i].Key);
+		p.LactatingHediffWithComps()?.OnGatheredLetdownByKeys(keys, mult);
+	}
+
+	static void TryGain(Pawn p, ThoughtDef def)
+	{
+		if (p?.needs?.mood?.thoughts?.memories == null || def == null) return;
+		p.needs.mood.thoughts.memories.TryGainMemory(def);
+	}
+
+	static void TryGainSocial(Pawn p, ThoughtDef def, Pawn other)
+	{
+		if (p?.needs?.mood?.thoughts?.memories == null || def == null || other == null) return;
+		p.needs.mood.thoughts.memories.TryGainMemory(def, other);
+	}
+}

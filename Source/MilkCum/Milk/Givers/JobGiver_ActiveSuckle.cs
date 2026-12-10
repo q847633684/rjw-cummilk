@@ -56,6 +56,8 @@ public class JobGiver_ActiveSuckle : JobGiver_GetFood
 				continue;
 			if (colonyPawn.IsHardBusyForCasualNursing())
 				continue;
+			if (LactationSocialHelper.IsRefusingMilking(colonyPawn))
+				continue;
 			if (colonyPawn.CurrentBed() != null && colonyPawn.InBed() && !allowSleep)
 				continue;
 

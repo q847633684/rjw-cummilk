@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <EM_LactationDistress.label>泌乳崩溃</EM_LactationDistress.label>
+  <EM_LactationDistress.description>被挤奶压力压垮，暂时拒绝他人。</EM_LactationDistress.description>
+  <EM_UncontrolledVent.label>失控泄压</EM_UncontrolledVent.label>
+  <EM_UncontrolledVent.description>胀得受不了，不顾隐私也要强行排空。</EM_UncontrolledVent.description>
+  <EM_RefuseMilking.label>抗拒挤奶</EM_RefuseMilking.label>
+  <EM_RefuseMilking.description>约半天内拒绝别人挤奶或吸奶。</EM_RefuseMilking.description>
+</LanguageData>

@@ -136,6 +136,12 @@
     <EM.BreastPoolParamsInToleranceHint>药物/分娩基准天数、容量与流速在「常规」页的乳房与池分区调节。</EM.BreastPoolParamsInToleranceHint>
     <EM.EnableCumMilkPhysiologyLoop>Cum × Milk 生理闭环</EM.EnableCumMilkPhysiologyLoop>
     <EM.EnableCumMilkPhysiologyLoopDesc>开启时：Cumflation/精液制品吸收期短时微促产奶与喷乳；奶池长期高压经 RJW 性欲桥缓慢推高性需求。默认开。</EM.EnableCumMilkPhysiologyLoopDesc>
+    <EM.EnableLactationSocial>泌乳社交与房间氛围</EM.EnableLactationSocial>
+    <EM.EnableLactationSocialDesc>温馨/工业房间、伴侣陪护、紧急代哺、泌乳茶话、乳腺照护、哺乳依恋与泌乳主题崩溃。默认开。</EM.EnableLactationSocialDesc>
+    <EM.AllowEmergencyWetNursing>允许紧急代哺</EM.AllowEmergencyWetNursing>
+    <EM.AllowEmergencyWetNursingDesc>婴儿生母倒地、重伤或不在图时，关系良好的其他泌乳殖民者可代喂；仍尽量尊重自动哺乳/名单规则。默认开。</EM.AllowEmergencyWetNursingDesc>
+    <EM.EnableMilkTheft>允许偷喝盖章奶</EM.EnableMilkTheft>
+    <EM.EnableMilkTheftDesc>美食家、极度饥饿或有泌乳癖好的小人，在无人看见时可能偷喝高品质盖章奶。默认开。</EM.EnableMilkTheftDesc>
     <EM.RjwLustFromNursing>哺乳/吸奶增加性需求</EM.RjwLustFromNursing>
     <EM.RjwLustFromNursingDesc>哺乳或刚被哺乳后，母亲与婴儿获得少量性需求满足。</EM.RjwLustFromNursingDesc>
     <EM.RjwSexNeedLactatingBonus>泌乳期性需求随时间小幅提升</EM.RjwSexNeedLactatingBonus>

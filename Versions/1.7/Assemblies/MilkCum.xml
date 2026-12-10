@@ -149,6 +149,15 @@
         <member name="F:MilkCum.Core.EqualMilkingSettings.enableCumMilkPhysiologyLoop">
             <summary>Cum×Milk 双向生理：Cumflation/精液制品微促泌乳；长期高压反哺性欲。默认开。</summary>
         </member>
+        <member name="F:MilkCum.Core.EqualMilkingSettings.enableLactationSocial">
+            <summary>Batch 2：房间氛围 / 陪护 / 代哺 / 茶话 / 照护 / 依恋 / 主题崩溃。默认开。</summary>
+        </member>
+        <member name="F:MilkCum.Core.EqualMilkingSettings.allowEmergencyWetNursing">
+            <summary>紧急代哺：生母不可哺时允许其他泌乳者代喂。默认开。</summary>
+        </member>
+        <member name="F:MilkCum.Core.EqualMilkingSettings.enableMilkTheft">
+            <summary>仓库偷喝高品质盖章奶小剧场。默认开。</summary>
+        </member>
         <member name="F:MilkCum.Core.EqualMilkingSettings.milkQualityInflammationWeight">
             <summary>炎症对质量的抑制系数；质量 ∝ (1 − 本值×I)，I 大则质量降。</summary>
         </member>
@@ -362,6 +371,15 @@
         </member>
         <member name="F:MilkCum.Milk.Comps.CompEquallyMilkable.combatStress">
             <summary>战乱应激 0~1。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Comps.CompEquallyMilkable.lastSocialComfortTick">
+            <summary>Batch 2：上次伴侣陪护 tick。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Comps.CompEquallyMilkable.lastBreastCareTick">
+            <summary>Batch 2：上次乳腺照护 tick。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Comps.CompEquallyMilkable.nursingBondPoints">
+            <summary>Batch 2：对 nursingBondPartnerId 的依恋累计点。</summary>
         </member>
         <member name="P:MilkCum.Milk.Comps.CompEquallyMilkable.CapacityAdaptation">
             <summary>组织适应容量增量（只读）；雕塑周期等可 AddCapacityAdaptation。</summary>
@@ -602,8 +620,14 @@
         <member name="M:MilkCum.Milk.Givers.JobGiver_ActiveSuckle.HasHungryBabySuckler(Verse.Pawn)">
             <summary>吸奶名单里是否有饥饿的真婴儿。</summary>
         </member>
+        <member name="T:MilkCum.Milk.Givers.JobGiver_BreastCare">
+            <summary>自护：满池/炎症时私下轻抚减压。见 记忆库/逻辑.md §12.15。</summary>
+        </member>
         <member name="T:MilkCum.Milk.Givers.JobGiver_BreastFeedAdult">
             <summary>泌乳者主动喂成年殖民者（互喂）。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.Givers.JobGiver_ComfortLactatingPartner">
+            <summary>空闲伴侣走近正在挤奶/哺乳或高压的产主短时陪护。见 记忆库/逻辑.md §12.15。</summary>
         </member>
         <member name="T:MilkCum.Milk.Givers.JobGiver_EqualBreastfeed">
             <summary>
@@ -612,6 +636,12 @@
         </member>
         <member name="T:MilkCum.Milk.Givers.JobGiver_MilkSelf">
             <summary>自挤：双开时近台（≤PreferMachineMaxCells）用机，否则手；仅机则全图找台。手挤时尽量先到私密格。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.Givers.JobGiver_StealMilk">
+            <summary>无人时低频偷喝高品质盖章奶。见 记忆库/逻辑.md §12.15。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.Givers.WorkGiver_BreastCare">
+            <summary>医生/伴侣热敷疏通轻度乳腺炎或高炎症。见 记忆库/逻辑.md §12.15。</summary>
         </member>
         <member name="M:MilkCum.Milk.Givers.WorkGiver_EquallyMilk.TryResolveMilkJob(Verse.Pawn,Verse.Thing,System.Boolean,Verse.Pawn@,MilkCum.Core.Building_Milking@)">
             <summary>HasJob / JobOnThing 共用：权限、挤奶点、膨胀门槛、预约只算一遍。</summary>
@@ -1229,8 +1259,25 @@
         <member name="M:MilkCum.Milk.Helpers.LactationPhysiologyHelper.GetQualityOffset(Verse.Pawn)">
             <summary>质量加法修正（再 Clamp01）；初乳保底在盖章侧处理。</summary>
         </member>
+        <member name="M:MilkCum.Milk.Helpers.LactationPhysiologyHelper.ApplyColostrumStamp(MilkCum.Milk.Comps.CompShowProducer,MilkCum.Milk.Comps.CompEquallyMilkable,System.Boolean)">
+            <param name="force">缓冲期已采到初乳时跨窗产出仍盖章；品质保底仍不抬劣质。</param>
+        </member>
         <member name="M:MilkCum.Milk.Helpers.LactationPhysiologyHelper.Tick(MilkCum.Milk.Comps.CompEquallyMilkable,System.Int32)">
             <summary>每池更新步进调用（约 60 tick）。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.Helpers.LactationSocialHelper">
+            <summary>
+            Batch 2：房间氛围 / 伴侣陪护 / 紧急代哺 / 茶话会 / 乳腺照护 / 依恋。见 记忆库/逻辑.md §12.15。
+            </summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.LactationSocialHelper.PrivateSpotAmbienceBonus(Verse.IntVec3,Verse.Map)">
+            <summary>温馨室格排序加分（越大越优先）。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.LactationSocialHelper.TryMomTeaChatOnActivity(Verse.Pawn)">
+            <summary>同房 ≥2 名泌乳者同时在哺乳/吸奶/自挤 → 育儿交流记忆（冷却）。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.LactationSocialHelper.NotifyMilkConsumed(Verse.Pawn,Verse.Pawn)">
+            <summary>饮用/亲喂结算认奶：连续同产主 → 熟悉；更换 → 轻度挑食。</summary>
         </member>
         <member name="T:MilkCum.Milk.Helpers.MenstruationFluidsIntegration">
             <summary>
@@ -1340,6 +1387,9 @@
         <member name="M:MilkCum.Milk.Jobs.JobDriver_ActiveSuckle.KeepPartnerWaitingAtSpot">
             <summary>目标先到约会点后 Goto 会结束变 Idle；改为短等，避免被别的工作拉走。</summary>
         </member>
+        <member name="T:MilkCum.Milk.Jobs.JobDriver_BreastCare">
+            <summary>TargetA=护理对象（自护时也可为自己）。</summary>
+        </member>
         <member name="F:MilkCum.Milk.Jobs.JobDriver_EquallyMilk.workTotal">
             <summary>按容量量化：本次挤奶所需工作量，由 MilkAmount 与池满度计算。</summary>
         </member>
@@ -1348,6 +1398,12 @@
         </member>
         <member name="T:MilkCum.Milk.Jobs.Recipe_TreatMastitis">
             <summary>医生手术：治疗乳腺炎并降低炎症 I。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.MentalStates.MentalState_RefuseMilking">
+            <summary>抗拒挤奶：约半天内拒绝他人挤奶/吸奶。见 记忆库/逻辑.md §12.15。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.MentalStates.MentalState_UncontrolledVent">
+            <summary>失控泄压：冲去挤奶机或角落强行排空。见 记忆库/逻辑.md §12.15。</summary>
         </member>
         <member name="T:MilkCum.Milk.Thoughts.ThoughtWorker_AddictionSatisfied">
             <summary>10.8-5：当成瘾处于满足阶段时显示小幅正面心情。</summary>
@@ -1372,6 +1428,9 @@
         </member>
         <member name="T:MilkCum.Milk.Thoughts.ThoughtWorker_TreatedAsMilkLivestock">
             <summary>仅机挤、禁自手挤、长期高压满池或高耐受 → 「被当产奶牲畜」情境心情。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.World.GameComponent_MilkFlavorMemory">
+            <summary>认奶：按消费者 thingID 记录主产主与连续天数。见 记忆库/逻辑.md §12.15。</summary>
         </member>
         <member name="T:MilkCum.Milk.World.PendingLactatingEntry">
             <summary>吸收延迟待生效条目：到 endTick 时给 pawn 添加 Lactating 并执行 AddFromDrug(deltaSeverity)。见 记忆库/逻辑.md。</summary>

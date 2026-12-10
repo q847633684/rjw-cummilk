@@ -1,0 +1,34 @@
+using System.Collections.Generic;
+using MilkCum.Milk.Helpers;
+using Verse;
+using Verse.AI;
+
+namespace MilkCum.Milk.Jobs;
+
+/// <summary>TargetA=护理对象（自护时也可为自己）。</summary>
+public class JobDriver_BreastCare : JobDriver
+{
+	Pawn Patient => (Pawn)(TargetA.Thing ?? pawn);
+	bool HasPrivateSpot => TargetB.IsValid && !TargetB.HasThing;
+
+	public override bool TryMakePreToilReservations(bool errorOnFailed)
+	{
+		if (Patient == pawn)
+			return pawn.Reserve(pawn, job, 1, -1, null, errorOnFailed);
+		return pawn.Reserve(Patient, job, 1, -1, null, errorOnFailed);
+	}
+
+	protected override IEnumerable<Toil> MakeNewToils()
+	{
+		this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
+		this.FailOn(() => Patient.Dead || !Patient.IsLactating());
+		if (Patient != pawn)
+			yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch);
+		else if (HasPrivateSpot)
+			yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
+		Toil wait = Toils_General.Wait(1500);
+		wait.WithProgressBarToilDelay(TargetIndex.A);
+		wait.AddFinishAction(() => LactationSocialHelper.BreastCareFinish(pawn, Patient));
+		yield return wait;
+	}
+}

@@ -57,6 +57,22 @@ public class JobGiver_EqualBreastfeed : ThinkNode_JobGiver
 			}
 			tmpBabies.Add(baby);
 		}
+		// 紧急代哺：名单外婴儿，生母不可哺时由关系良好的泌乳者接手
+		if (tmpBabies.Count == 0 && EqualMilkingSettings.allowEmergencyWetNursing && LactationSocialHelper.Enabled)
+		{
+			foreach (Pawn baby in Babies(pawn))
+			{
+				Pawn bioMom = baby.GetMother();
+				if (bioMom == pawn) continue;
+				if (LactationSocialHelper.TryFindEmergencyWetNurse(baby, bioMom) != pawn) continue;
+				if (!CanAutoFeed(pawn, baby, out _)) continue;
+				if (!pawn.CanReserve(pawn) || !pawn.CanReserveAndReach(baby, PathEndMode.ClosestTouch, Danger.Some))
+					continue;
+				tmpBabies.Add(baby);
+				LactationSocialHelper.MarkEmergencyWetNurseUsed(baby, pawn, bioMom);
+				break;
+			}
+		}
 		// Distance sort
 		if (tmpBabies.Count > 0 && EMDefOf.EM_ForcedBreastfeed != null)
 		{

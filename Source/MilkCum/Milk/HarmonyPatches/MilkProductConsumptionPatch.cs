@@ -116,6 +116,7 @@ public static class Patch_PostIngested_PartnerAteMyProduct
 		if (!ingester.RaceProps.Humanlike) return;
 		Pawn producer = show.producer;
 		if (producer == null || producer.Destroyed || producer == ingester) return;
+		LactationSocialHelper.NotifyMilkConsumed(ingester, producer);
 		if (!CanHaveSocialFoodThought(producer) && !CanHaveSocialFoodThought(ingester)) return;
 
 		// 伴侣（Lover / Fiance / Spouse）

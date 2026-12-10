@@ -197,6 +197,12 @@ internal class EqualMilkingSettings : ModSettings
 	public static bool enableMilkQuality = false;
 	/// <summary>Cum×Milk 双向生理：Cumflation/精液制品微促泌乳；长期高压反哺性欲。默认开。</summary>
 	public static bool enableCumMilkPhysiologyLoop = true;
+	/// <summary>Batch 2：房间氛围 / 陪护 / 代哺 / 茶话 / 照护 / 依恋 / 主题崩溃。默认开。</summary>
+	public static bool enableLactationSocial = true;
+	/// <summary>紧急代哺：生母不可哺时允许其他泌乳者代喂。默认开。</summary>
+	public static bool allowEmergencyWetNursing = true;
+	/// <summary>仓库偷喝高品质盖章奶小剧场。默认开。</summary>
+	public static bool enableMilkTheft = true;
 	/// <summary>炎症对质量的抑制系数；质量 ∝ (1 − 本值×I)，I 大则质量降。</summary>
 	public static float milkQualityInflammationWeight = 0.5f;
 	/// <summary>质量对乳腺炎阈值的保护系数；有效 I_crit = I_crit×(1 + 本值×MilkQuality)。</summary>
@@ -339,6 +345,9 @@ internal class EqualMilkingSettings : ModSettings
 		Scribe_Values.Look(ref adaptationCapMaxRatio, "EM.AdaptationCapMaxRatio", 0.2f);
 		Scribe_Values.Look(ref enableMilkQuality, "EM.EnableMilkQuality", false);
 		Scribe_Values.Look(ref enableCumMilkPhysiologyLoop, "EM.EnableCumMilkPhysiologyLoop", true);
+		Scribe_Values.Look(ref enableLactationSocial, "EM.EnableLactationSocial", true);
+		Scribe_Values.Look(ref allowEmergencyWetNursing, "EM.AllowEmergencyWetNursing", true);
+		Scribe_Values.Look(ref enableMilkTheft, "EM.EnableMilkTheft", true);
 		Scribe_Values.Look(ref milkQualityInflammationWeight, "EM.MilkQualityInflammationWeight", 0.5f);
 		Scribe_Values.Look(ref milkQualityProtectionFactor, "EM.MilkQualityProtectionFactor", 0.5f);
 		Scribe_Values.Look(ref enableFullPoolLetter, "EM.EnableFullPoolLetter", true);

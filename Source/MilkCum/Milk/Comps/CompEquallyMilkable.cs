@@ -96,6 +96,13 @@ public class CompEquallyMilkable : CompMilkable
     /// <summary>战乱应激 0~1。</summary>
     public float combatStress;
     public bool lastGatherWasGentle;
+    /// <summary>Batch 2：上次伴侣陪护 tick。</summary>
+    public int lastSocialComfortTick = -1;
+    /// <summary>Batch 2：上次乳腺照护 tick。</summary>
+    public int lastBreastCareTick = -1;
+    /// <summary>Batch 2：对 nursingBondPartnerId 的依恋累计点。</summary>
+    public int nursingBondPoints;
+    public int nursingBondPartnerId = -1;
 
     /// <summary>组织适应容量增量（只读）；雕塑周期等可 AddCapacityAdaptation。</summary>
     public float CapacityAdaptation => capacityAdaptation;
@@ -235,6 +242,10 @@ public class CompEquallyMilkable : CompMilkable
         Scribe_Values.Look(ref hardEngorgeDayAccum, "EM.HardEngorgeDayAccum", 0f);
         Scribe_Values.Look(ref combatStress, "EM.CombatStress", 0f);
         Scribe_Values.Look(ref lastGatherWasGentle, "EM.LastGatherWasGentle", false);
+        Scribe_Values.Look(ref lastSocialComfortTick, "EM.LastSocialComfortTick", -1);
+        Scribe_Values.Look(ref lastBreastCareTick, "EM.LastBreastCareTick", -1);
+        Scribe_Values.Look(ref nursingBondPoints, "EM.NursingBondPoints", 0);
+        Scribe_Values.Look(ref nursingBondPartnerId, "EM.NursingBondPartnerId", -1);
         List<string> breastKeys = (Scribe.mode == LoadSaveMode.Saving && breastFullness != null)
             ? breastFullness.Keys.ToList()
             : new List<string>();
@@ -912,7 +923,8 @@ public class CompEquallyMilkable : CompMilkable
             overflowAccumulator = Mathf.Max(0f, overflowAccumulator - drained);
         Building_Milking milkingSpot = (doer.jobs?.curDriver as JobDriver_EquallyMilk)?.MilkBuilding;
         float letdownMult = (milkingSpot?.LetdownStimulusMult() ?? 1f)
-            * LactationPhysiologyHelper.GetLetdownStimulusMultiplier(pawn, this);
+            * LactationPhysiologyHelper.GetLetdownStimulusMultiplier(pawn, this)
+            * LactationSocialHelper.GatherLetdownAmbienceMult(pawn);
         var lactHediff = pawn.LactatingHediffWithComps();
         lactHediff?.OnGatheredLetdownByKeys(drainedKeys, letdownMult);
         float drainRatio = amountToTake > 1E-4f ? drained / amountToTake : 0f;
@@ -920,12 +932,15 @@ public class CompEquallyMilkable : CompMilkable
             milkingSpot?.intensityMode ?? MilkingIntensityMode.Normal, drainRatio);
         if (milkingSpot != null && EqualMilkingSettings.enableInflammationModel)
             lactHediff?.TryGetComp<HediffComp_EqualMilkingLactating>()?.AddInflammationPulse(milkingSpot.InflammationPulse());
+        LactationSocialHelper.NotifyGatherAmbienceEffects(pawn, milkingSpot);
+        LactationSocialHelper.TryMomTeaChatOnActivity(pawn);
         // 仅自挤走机格时算机挤 θ；他人近台带 TargetB 仍是贴身手挤
         bool usedMachineCell = milkingSpot != null && doer == pawn;
         NotifyGatherAdaptationBias(usedMachineCell, milkingSpot?.intensityMode ?? MilkingIntensityMode.Normal);
         float yieldFactor = doer.GetStatValue(StatDefOf.AnimalGatherYield);
         if (milkingSpot != null)
             yieldFactor += milkingSpot.YieldOffset();
+        yieldFactor *= LactationSocialHelper.GatherYieldAmbienceMult(pawn, milkingSpot);
         // AnimalGatherYield 仍封顶在扣掉的池量。产出倍率按 Lactating 层数叠在这之上，可以多于 1 池 1 件。
         float effectiveYield = Mathf.Min(drained, drained * Mathf.Max(0f, yieldFactor));
         effectiveYield *= EqualMilkingSettings.GetLactatingStackYieldMultiplier(pawn);

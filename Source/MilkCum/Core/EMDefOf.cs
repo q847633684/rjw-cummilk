@@ -14,6 +14,10 @@ public static class EMDefOf
     public static JobDef EM_InjectLactatingDrug;
     public static JobDef EM_ForcedBreastfeed;
     public static JobDef EM_ActiveSuckle;
+    public static JobDef EM_ComfortLactatingPartner;
+    public static JobDef EM_BreastCare;
+    public static JobDef EM_StealMilk;
+    public static WorkGiverDef EM_BreastCareWork;
     public static GeneDef EM_Lactation_Enhanced;
     public static GeneDef EM_Lactation_Poor;
     public static GeneDef EM_Permanent_Lactation;
@@ -93,6 +97,22 @@ public static class EMDefOf
     public static HediffDef EM_AbsorptionDelay;
     /// <summary>初乳免疫：婴儿/幼童饮用或亲喂初乳后约 3 日，ImmunityGainSpeed ×1.1。</summary>
     public static HediffDef EM_ColostrumImmunity;
+    public static ThoughtDef EM_CozyNursingAmbience;
+    public static ThoughtDef EM_IndustrialMilkingShame;
+    public static ThoughtDef EM_PartnerComfortedNursing;
+    public static ThoughtDef EM_EmergencyWetNurse;
+    public static ThoughtDef EM_MomTeaChat;
+    public static ThoughtDef EM_BreastCareRelief;
+    public static ThoughtDef EM_BreastCarePartner;
+    public static ThoughtDef EM_NursingAttachment;
+    public static ThoughtDef EM_RecoveringFromLactationDistress;
+    public static ThoughtDef EM_MilkFlavorFamiliar;
+    public static ThoughtDef EM_MilkFlavorUnfamiliar;
+    public static ThoughtDef EM_MilkTheftThrill;
+    public static ThoughtDef EM_UncontrolledVentShame;
+    public static MentalStateDef EM_LactationDistress;
+    public static MentalStateDef EM_UncontrolledVent;
+    public static MentalStateDef EM_RefuseMilking;
 
     // EM_Defaults 不参与 DefOf 绑定，避免 Def 未加载时启动崩溃；使用处通过 GetNamedSilentFail 获取
 

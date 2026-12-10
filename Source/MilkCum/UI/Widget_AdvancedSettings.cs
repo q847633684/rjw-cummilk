@@ -396,10 +396,14 @@ public class Widget_AdvancedSettings
 			"EM.SectionDesc_RJW", "EM.RJWSection", "EM.RjwLustFromNursing", "EM.RjwSexNeedLactatingBonus",
 			"EM.RjwSexSatisfactionAfterNursing", "EM.RjwLactationFertility", "EM.RjwLactatingInSexDesc",
 			"EM.RjwSexBoostLetdown", "EM.RjwSexAddsLactationBoost", "EM.RjwSexLactationBoostDeltaS",
-			"EM.EnableCumMilkPhysiologyLoop"))
+			"EM.EnableCumMilkPhysiologyLoop", "EM.EnableLactationSocial", "EM.AllowEmergencyWetNursing",
+			"EM.EnableMilkTheft"))
 			return;
 		SettingsUi.SectionHeader(list, "EM.SubTab.RJW", "EM.SectionDesc_RJW");
 		SettingsUi.Checkbox(list, filter, "EM.EnableCumMilkPhysiologyLoop", ref EqualMilkingSettings.enableCumMilkPhysiologyLoop, "EM.EnableCumMilkPhysiologyLoopDesc");
+		SettingsUi.Checkbox(list, filter, "EM.EnableLactationSocial", ref EqualMilkingSettings.enableLactationSocial, "EM.EnableLactationSocialDesc");
+		SettingsUi.Checkbox(list, filter, "EM.AllowEmergencyWetNursing", ref EqualMilkingSettings.allowEmergencyWetNursing, "EM.AllowEmergencyWetNursingDesc");
+		SettingsUi.Checkbox(list, filter, "EM.EnableMilkTheft", ref EqualMilkingSettings.enableMilkTheft, "EM.EnableMilkTheftDesc");
 		SettingsUi.Checkbox(list, filter, "EM.RjwLustFromNursing", ref EqualMilkingSettings.rjwLustFromNursingEnabled, "EM.RjwLustFromNursingDesc");
 		SettingsUi.Checkbox(list, filter, "EM.RjwSexNeedLactatingBonus", ref EqualMilkingSettings.rjwSexNeedLactatingBonusEnabled, "EM.RjwSexNeedLactatingBonusDesc");
 		SettingsUi.Checkbox(list, filter, "EM.RjwSexSatisfactionAfterNursing", ref EqualMilkingSettings.rjwSexSatisfactionAfterNursingEnabled, "EM.RjwSexSatisfactionAfterNursingDesc");

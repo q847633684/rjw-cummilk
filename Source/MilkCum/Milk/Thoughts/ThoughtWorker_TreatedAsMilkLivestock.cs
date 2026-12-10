@@ -23,13 +23,17 @@ public class ThoughtWorker_TreatedAsMilkLivestock : ThoughtWorker
 		if (comp.allowedHandMilkers != null && comp.allowedHandMilkers.Exists(x => x != null && !x.Destroyed))
 			return ThoughtState.Inactive;
 
-		bool longFull = comp.TicksFullPool >= 60000;
+		bool industrial = LactationSocialHelper.IndustrialLowersLivestockThreshold(p)
+			&& !LactationSocialHelper.ExemptsLivestockShame(p);
+		int fullTicksNeed = industrial ? 48000 : 60000;
+		float fillNeed = industrial ? 0.85f : 0.9f;
+		bool longFull = comp.TicksFullPool >= fullTicksNeed;
 		float tol = 0f;
 		var tolHediff = p.health?.hediffSet?.GetFirstHediffOfDef(MilkCum.Core.EMDefOf.EM_Prolactin_Tolerance);
 		if (tolHediff != null) tol = tolHediff.Severity;
 		bool highTol = tol >= 0.55f;
 		float fillRatio = comp.Fullness / Mathf.Max(0.01f, comp.maxFullness);
-		if (!longFull && !highTol && fillRatio < 0.9f) return ThoughtState.Inactive;
+		if (!longFull && !highTol && fillRatio < fillNeed) return ThoughtState.Inactive;
 		return ThoughtState.ActiveAtStage(0);
 	}
 }

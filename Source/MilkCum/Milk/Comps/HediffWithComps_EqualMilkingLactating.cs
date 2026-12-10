@@ -349,7 +349,9 @@ public class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         var milk = CompEquallyMilkable;
         if (milk != null && milk.combatStress > 0.3f)
             q -= 0.08f * Mathf.Clamp01(milk.combatStress);
-        if (milk != null && LactationPhysiologyHelper.IsInColostrumPeriod(milk))
+        // 劣质（含乳腺炎封顶）不被初乳保底抬成优质
+        if (milk != null && LactationPhysiologyHelper.IsInColostrumPeriod(milk)
+            && !MilkQualityHelper.IsPoor(q))
             q = Mathf.Max(q, LactationPhysiologyHelper.ColostrumQualityFloor);
         return Mathf.Clamp01(q);
     }

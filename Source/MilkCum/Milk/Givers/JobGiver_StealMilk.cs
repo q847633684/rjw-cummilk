@@ -1,0 +1,60 @@
+using System.Collections.Generic;
+using Cumpilation.Leaking;
+using MilkCum.Core;
+using MilkCum.Milk.Comps;
+using MilkCum.Milk.Helpers;
+using RimWorld;
+using Verse;
+using Verse.AI;
+
+namespace MilkCum.Milk.Givers;
+
+/// <summary>无人时低频偷喝高品质盖章奶。见 记忆库/逻辑.md §12.15。</summary>
+public class JobGiver_StealMilk : ThinkNode_JobGiver
+{
+	const int CooldownTicks = 90000;
+	static readonly Dictionary<int, int> NextOk = new();
+
+	protected override Job TryGiveJob(Pawn pawn)
+	{
+		if (!LactationSocialHelper.Enabled || !EqualMilkingSettings.enableMilkTheft) return null;
+		if (EMDefOf.EM_StealMilk == null || pawn?.Map == null) return null;
+		if (!pawn.IsIdleOrRecreating()) return null;
+		int now = Find.TickManager.TicksGame;
+		if (NextOk.TryGetValue(pawn.thingIDNumber, out int next) && now < next) return null;
+		if (!IsTheftCandidate(pawn)) return null;
+
+		var excludes = new List<Pawn> { pawn };
+		if (LeakCum_PrivacyUtil.CanSeeDeflateSpot(excludes, pawn.Position, pawn.Map, out _))
+			return null;
+
+		Thing best = null;
+		float bestQ = 0.84f;
+		foreach (Thing t in pawn.Map.listerThings.ThingsInGroup(ThingRequestGroup.FoodSourceNotPlantOrTree))
+		{
+			if (t == null || t.Destroyed || t.IsForbidden(pawn)) continue;
+			var show = t.TryGetComp<CompShowProducer>();
+			if (show?.producer == null || show.milkQuality < 0.85f) continue;
+			if (show.producer == pawn) continue;
+			if (t.GetRoom() == null) continue;
+			if (t.IsForbidden(pawn)) continue;
+			if (!pawn.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.None)) continue;
+			if (show.milkQuality > bestQ)
+			{
+				bestQ = show.milkQuality;
+				best = t;
+			}
+		}
+		if (best == null) return null;
+		NextOk[pawn.thingIDNumber] = now + CooldownTicks;
+		return JobMaker.MakeJob(EMDefOf.EM_StealMilk, best);
+	}
+
+	static bool IsTheftCandidate(Pawn p)
+	{
+		TraitDef gourmand = DefDatabase<TraitDef>.GetNamedSilentFail("Gourmand");
+		if (gourmand != null && p.story?.traits?.HasTrait(gourmand) == true) return true;
+		if (p.needs?.food != null && p.needs.food.CurLevelPercentage < 0.2f) return true;
+		return QuirksIntegration.HasLactationQuirk(p);
+	}
+}
