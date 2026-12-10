@@ -125,13 +125,20 @@ public class CompShowProducer : ThingComp
 		_ => "EM.FlavorFungoidInspect"
 	};
 
+	static ThingDef _fungoidMilk;
+	static ThingDef _phytokinMilk;
+
 	public static MilkFlavorOrigin FlavorFromDef(ThingDef def)
 	{
 		if (def == null) return MilkFlavorOrigin.None;
-		string n = def.defName;
-		if (n == "EM_FungoidSporeMilk") return MilkFlavorOrigin.Fungoid;
-		if (n == "EM_PhytokinSapMilk") return MilkFlavorOrigin.Phytokin;
-		if (n == "EM_AlienMilk") return MilkFlavorOrigin.Alien;
+		if (EMDefOf.EM_AlienMilk != null && def == EMDefOf.EM_AlienMilk)
+			return MilkFlavorOrigin.Alien;
+		_fungoidMilk ??= DefDatabase<ThingDef>.GetNamedSilentFail("EM_FungoidSporeMilk");
+		if (_fungoidMilk != null && def == _fungoidMilk)
+			return MilkFlavorOrigin.Fungoid;
+		_phytokinMilk ??= DefDatabase<ThingDef>.GetNamedSilentFail("EM_PhytokinSapMilk");
+		if (_phytokinMilk != null && def == _phytokinMilk)
+			return MilkFlavorOrigin.Phytokin;
 		return MilkFlavorOrigin.None;
 	}
 

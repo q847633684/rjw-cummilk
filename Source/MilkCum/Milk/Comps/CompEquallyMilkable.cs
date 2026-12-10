@@ -468,6 +468,9 @@ public class CompEquallyMilkable : CompMilkable
                 omega *= extO;
                 if (Find.TickManager.TicksGame < gatherAdaptBiasUntilTick)
                     theta *= gatherAdaptThetaMult;
+                // 锁罩高压：加速组织适应（见 记忆库/逻辑.md §12.17）
+                if (MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(p) && P >= 0.85f)
+                    theta *= 1.4f;
                 capacityAdaptation += step * (theta * Mathf.Max(P - 0.85f, 0f) - omega * (1f - P));
                 float capMax = baseMax * Mathf.Clamp(EqualMilkingSettings.adaptationCapMaxRatio, 0f, 1f);
                 capacityAdaptation = Mathf.Clamp(capacityAdaptation, 0f, capMax);
@@ -825,6 +828,8 @@ public class CompEquallyMilkable : CompMilkable
     public float DrainForConsume(float amount, List<string> drainedKeys = null)
     {
         if (amount <= 0f || Pawn == null) return 0f;
+        // 胸部贞操罩锁定期间禁止任何扣池（含亲喂/挤奶/泵）；临时开锁后 IsBreastChastityLocked=false
+        if (MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(Pawn)) return 0f;
         breastFullness ??= new Dictionary<string, float>();
         var entries = Pawn.GetBreastPoolEntries();
         if (entries.Count == 0)

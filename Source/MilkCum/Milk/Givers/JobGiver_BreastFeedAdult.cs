@@ -4,6 +4,7 @@ using RimWorld;
 using System.Linq;
 using RimWorld.Planet;
 using MilkCum.Milk.Helpers;
+using MilkCum.RJW;
 
 namespace MilkCum.Milk.Givers;
 /// <summary>泌乳者主动喂成年殖民者（互喂）。</summary>
@@ -36,6 +37,8 @@ public class JobGiver_BreastFeedAdult : JobGiver_EqualBreastfeed
             return false;
         }
         if (baby.mindState?.AutofeedSetting(mom) == AutofeedMode.Never)
+            return false;
+        if (!RjwBondageHelper.CanAccessBreasts(mom, mom, out _))
             return false;
         if (mom.IsHardBusyForCasualNursing() || !mom.CanCasuallyInteractNow(false, true))
             return false;

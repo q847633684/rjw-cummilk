@@ -874,6 +874,12 @@
             同时查 Root/Assemblies 与版本子目录（1.7/Assemblies 等）。
             </summary>
         </member>
+        <member name="T:MilkCum.Milk.HarmonyPatches.PackFrozenMilkGuardPatch">
+            <summary>
+            冻存封装：在 MakeRecipeProducts 阶段若原料不合格则不出货并退回原料（扣料已发生时的安全网）。
+            选料阶段仍由 Bill_IsFixedOrAllowedIngredient_FrozenMilk_Patch 拦截。见 记忆库/逻辑.md §12.16。
+            </summary>
+        </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.Patch_ChineseKinship_GetRelationsString">
             <summary>
             中式精细家庭称谓 UI 补丁。不改 PawnRelationDef，只改社交卡关系文案。
@@ -1426,7 +1432,7 @@
             <summary>按容量量化：工作量 = 基准 × (1 + 容量系数×(MilkAmount-1)) × (0.5+0.5×池满度)，有上下限。</summary>
         </member>
         <member name="T:MilkCum.Milk.Jobs.Recipe_PackFrozenBreastMilk">
-            <summary>冻存封装：劣质拦截在产物继承补丁中处理。</summary>
+            <summary>冻存封装：选料 Bill 拦截 + MakeRecipeProducts 退料（PackFrozenMilkGuardPatch）。</summary>
         </member>
         <member name="T:MilkCum.Milk.Jobs.Recipe_TreatMastitis">
             <summary>医生手术：治疗乳腺炎并降低炎症 I。</summary>
@@ -2178,6 +2184,12 @@
         </member>
         <member name="M:Cumpilation.Gathering.Patch_JobDriverCleaning_TrySpawnItem.Postfix(Verse.AI.JobDriver,Verse.AI.JobCondition)">
             <summary>仅在清理成功完成时刷收集物；征召/打断勿刷。</summary>
+        </member>
+        <member name="M:Cumpilation.Leaking.Comp_SealCum.IsSealed">
+            <summary>玩家切换的塞住状态（表格 UI）；不含 RJW 贞操带。</summary>
+        </member>
+        <member name="M:Cumpilation.Leaking.Comp_SealCum.IsEffectivelySealed">
+            <summary>塞住或贞操带：禁止泄精 / 抑制漏精。</summary>
         </member>
         <member name="M:Cumpilation.Leaking.JobDriver_DeflateDirty.MakeNewToils">
             <summary>TargetA 是格子而非 Thing：不能 FailOnDespawned / GotoThing。</summary>

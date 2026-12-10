@@ -164,6 +164,10 @@ public static class LactationSocialHelper
 	public static void ComfortPartnerFinish(Pawn comforter, Pawn lactating)
 	{
 		if (!Enabled || comforter == null || lactating == null) return;
+		// 不调 CanOfferComfort：接任务后自身非空闲；只校验伴侣关系与泌乳
+		if (comforter == lactating || comforter.Map != lactating.Map) return;
+		if (!LovePartnerRelationUtility.LovePartnerRelationExists(comforter, lactating)) return;
+		if (!lactating.IsLactating()) return;
 		var milk = lactating.CompEquallyMilkable();
 		if (milk != null)
 		{

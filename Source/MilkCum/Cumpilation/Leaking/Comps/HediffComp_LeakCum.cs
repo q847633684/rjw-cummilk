@@ -20,7 +20,7 @@ namespace Cumpilation.Leaking
 			base.CompPostTick(ref severityAdjustment);
 			parent.pawn.TryGetComp(out Comp_SealCum seal);
 			bool chastity = MilkCum.RJW.RjwBondageHelper.WearingGenitalChastity(parent.pawn);
-			bool sealedShut = (seal != null && seal.IsSealed()) || chastity;
+			bool sealedShut = seal != null ? seal.IsEffectivelySealed() : chastity;
 			if (!sealedShut)
 			{
 				float num = (parent.Severity + GetAverageLooseness() + 0.05f) * Props.leakRate * Settings.LeakRate * 0.004f;

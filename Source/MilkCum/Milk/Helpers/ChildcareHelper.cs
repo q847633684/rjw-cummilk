@@ -16,7 +16,8 @@ public static class ChildcareHelper
     public static bool CanBreastfeedNow(this Pawn mom, Pawn baby, out BreastfeedFailReason? reason)
     {
         if (!mom.CanBreastfeedEver(baby)) { reason = null; return false; }
-        if (!MilkCum.RJW.RjwBondageHelper.CanAccessBreasts(mom, mom, out _)) { reason = null; return false; }
+        // 即时可哺：须已临时开锁（持钥 alone 不够；派工走 ForcedBreastfeed+开锁 toil）
+        if (MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(mom)) { reason = null; return false; }
         if (!baby.IsAdult())
         {
             if (CanMomBreastfeedBabyNow(mom, baby, out reason))

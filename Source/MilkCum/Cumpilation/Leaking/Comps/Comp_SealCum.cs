@@ -43,9 +43,7 @@ namespace Cumpilation.Leaking
 
         public bool CanDeflate()
         {
-            // RJW 贞操带/笼：物理强制封精，禁止自主泄精
-            if (parent is Pawn p && MilkCum.RJW.RjwBondageHelper.WearingGenitalChastity(p))
-                return false;
+            if (BlocksLeakByChastity()) return false;
             return canDeflate;
         }
 
@@ -69,12 +67,14 @@ namespace Cumpilation.Leaking
             }
         }
 
-        public bool IsSealed()
-        {
-            if (parent is Pawn p && MilkCum.RJW.RjwBondageHelper.WearingGenitalChastity(p))
-                return true;
-            return canSeal() && cumSealed;
-        }
+        /// <summary>玩家切换的塞住状态（表格 UI）；不含 RJW 贞操带。</summary>
+        public bool IsSealed() => canSeal() && cumSealed;
+
+        /// <summary>塞住或贞操带：禁止泄精 / 抑制漏精。</summary>
+        public bool IsEffectivelySealed() => IsSealed() || BlocksLeakByChastity();
+
+        bool BlocksLeakByChastity()
+            => parent is Pawn p && MilkCum.RJW.RjwBondageHelper.WearingGenitalChastity(p);
 
         public bool canSeal()
         {

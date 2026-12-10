@@ -41,11 +41,10 @@ public static class Bill_Production_Notify_IterationCompleted_Patch
 			&& __instance.recipe == EMDefOf.EM_PasteurizeHumanMilk;
 		bool packFrozen = EMDefOf.EM_PackFrozenBreastMilk != null
 			&& __instance.recipe == EMDefOf.EM_PackFrozenBreastMilk;
-		// 选料阶段应已拦住；此处仅销毁刚产出的无盖章新袋，不误删旁侧已盖章冻奶
+		// 劣质主拦：选料 + PackFrozenMilkGuardPatch 退料；此处仅清偶发无盖章新袋
 		if (packFrozen && EqualMilkingSettings.enableMilkQuality
 			&& (ingredientQuality < 0f || !MilkQualityHelper.IsGood(ingredientQuality)))
 		{
-			Messages.Message("EM.FrozenMilkRequiresGood".Translate(), MessageTypeDefOf.RejectInput, false);
 			int want = ProductCount(__instance.recipe, EMDefOf.EM_FrozenBreastMilk);
 			DestroyUnstampedNewProducts(__instance, billDoer, EMDefOf.EM_FrozenBreastMilk, want);
 			return;

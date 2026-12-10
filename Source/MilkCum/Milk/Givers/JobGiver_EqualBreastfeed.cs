@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using MilkCum.Core;
 using MilkCum.Milk.Helpers;
+using MilkCum.RJW;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -31,6 +32,12 @@ public class JobGiver_EqualBreastfeed : ThinkNode_JobGiver
 		if (!baby.IsConsideredHungryForMom(mom))
 		{
 			breastfeedFailReason = ChildcareUtility.BreastfeedFailReason.BabyNotHungry;
+			return false;
+		}
+		// 锁罩：无钥不派工；有钥走 ForcedBreastfeed 临时开锁 toil
+		if (!RjwBondageHelper.CanAccessBreasts(mom, mom, out _))
+		{
+			breastfeedFailReason = null;
 			return false;
 		}
 		if (!ChildcareUtility.CanMomBreastfeedBabyNow(mom, baby, out breastfeedFailReason)) { return false; }

@@ -3,7 +3,7 @@ using Verse;
 
 namespace MilkCum.Milk.Jobs;
 
-/// <summary>冻存封装：劣质拦截在产物继承补丁中处理。</summary>
+/// <summary>冻存封装：选料 Bill 拦截 + MakeRecipeProducts 退料（PackFrozenMilkGuardPatch）。</summary>
 public class Recipe_PackFrozenBreastMilk : RecipeWorker
 {
 }

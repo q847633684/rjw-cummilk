@@ -29,9 +29,9 @@ public class GameComponent_MilkFlavorMemory : GameComponent
 
 		public void ExposeData()
 		{
-			Scribe_Values.Look(ref nurseId, "nurseId", 0);
-			Scribe_Values.Look(ref babyId, "babyId", 0);
-			Scribe_Values.Look(ref nurseCount, "nurseCount", 0);
+			Scribe_Values.Look(ref nurseId, "EM.WetNurseId", 0);
+			Scribe_Values.Look(ref babyId, "EM.WetNurseBabyId", 0);
+			Scribe_Values.Look(ref nurseCount, "EM.WetNurseCount", 0);
 		}
 	}
 
