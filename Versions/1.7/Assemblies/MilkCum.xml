@@ -886,7 +886,13 @@
             <summary>中式精细称谓；无论语言均附加乳母/乳兄弟姐妹标签。</summary>
         </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.Bill_Production_Notify_IterationCompleted_Patch">
-            <summary>When a recipe completes, copy producer/producerKind from milk ingredients to products that have CompShowProducer (e.g. Milk made from EM_HumanMilk).</summary>
+            <summary>配方完成时继承产主/质量/风味；冻存劣质在选料阶段拦截，Postfix 仅销毁无盖章新件。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.HarmonyPatches.Bill_Production_Notify_IterationCompleted_Patch.DestroyUnstampedNewProducts(RimWorld.Bill_Production,Verse.Pawn,Verse.ThingDef,System.Int32)">
+            <summary>只销毁无产主且未盖质量的新件，且不超过 count。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.HarmonyPatches.Bill_IsFixedOrAllowedIngredient_FrozenMilk_Patch">
+            <summary>冻存封装：选料阶段拒绝非优质盖章人奶，避免白扣原料。</summary>
         </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.StatWorker_ShouldShowFor_Patch">
             <summary>
@@ -1437,6 +1443,9 @@
         <member name="T:MilkCum.Milk.Thoughts.ThoughtWorker_HighToleranceLowMilk">
             <summary>建议 9：高耐受且当前泌乳量(L)偏低时，产生轻微挫败感心情。</summary>
         </member>
+        <member name="T:MilkCum.Milk.Thoughts.ThoughtWorker_LockedEngorgedRestless">
+            <summary>胸部锁具高压或贞操带高胀腹时轻度焦躁。</summary>
+        </member>
         <member name="T:MilkCum.Milk.Thoughts.ThoughtWorker_LongTermDrugLactation">
             <summary>长期药物泌乳：药物诱发泌乳累计超过约 15 天（不因补药重置 ageTicks）。</summary>
         </member>
@@ -1625,6 +1634,9 @@
         <member name="T:MilkCum.UI.Window_ProducerRestrictions.ConsumeLabelMode">
             <summary>仅精液部位、无产奶列 → 吃精液；奶+精并存 → 吃奶/精；仅奶 → 吃制品。</summary>
         </member>
+        <member name="T:MilkCum.RJW.BondageMilkingToils">
+            <summary>钥匙临时开锁：Wait 读条后 Do 开锁；重锁挂 JobDriver.AddFinishAction（中断也扣锁）。</summary>
+        </member>
         <member name="T:MilkCum.RJW.ApplyPatches">
             <summary>
             统一注册 <c>MilkCum.RJW</c> 命名空间内全部 [HarmonyPatch]。
@@ -1633,6 +1645,25 @@
         </member>
         <member name="M:MilkCum.RJW.Hediff_BasePregnancy_Patch.PostBirth_Prefix(Verse.Pawn,Verse.Pawn)">
             <summary>RJW 分娩：与原版 DoBirthSpawn 一致，为母亲加 Lactating 并统一调用 ApplyBirthPoolValues（设计原则 2：分娩入口统一）。</summary>
+        </member>
+        <member name="T:MilkCum.RJW.RjwBondageHelper">
+            <summary>
+            RJW 拘束/Hololock 联动（核验自 rjw 1.6 Source：CompHoloCryptoStamped.key / matches；
+            Genital_Helper.hands_blocked / genitals_blocked；bondage_gear_extensions.has_lock）。
+            见 记忆库/逻辑.md §12.17。
+            </summary>
+        </member>
+        <member name="M:MilkCum.RJW.RjwBondageHelper.CanAccessBreasts(Verse.Pawn,Verse.Pawn,System.String@)">
+            <summary>actor 能否接触 wearer 的胸部（挤奶/吸奶）。自手挤另见 AllowSelfHand。</summary>
+        </member>
+        <member name="M:MilkCum.RJW.RjwBondageHelper.OnApparelRemoved(Verse.Pawn,RimWorld.Apparel)">
+            <summary>贞操带脱下后集中排出部分 Cumflation。</summary>
+        </member>
+        <member name="M:MilkCum.RJW.RjwBondageHelper.TickLockedLeak(Verse.Pawn)">
+            <summary>高压渗漏：贞操带胀腹或胸部罩满池。</summary>
+        </member>
+        <member name="M:MilkCum.RJW.RjwBondageHelper.LockedBraRiskMult(Verse.Pawn)">
+            <summary>胸部罩锁定时轻度抬炎症/乳腺炎风险倍率。</summary>
         </member>
         <member name="T:MilkCum.RJW.RJWLactatingBreastSizeGameComponent">
             <summary>

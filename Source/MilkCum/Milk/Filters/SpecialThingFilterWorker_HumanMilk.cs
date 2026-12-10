@@ -10,7 +10,8 @@ public abstract class SpecialThingFilterWorker_HumanMilkBase : SpecialThingFilte
 		if (def == null) return false;
 		if (def == EMDefOf.EM_HumanMilk) return true;
 		string n = def.defName ?? "";
-		return n.StartsWith("EM_HumanMilk") || n == "EM_AlienMilk" || n == "VCE_HumanMilkCheese" || n == "EM_PhytokinSapMilk" || n == "EM_FungoidSporeMilk";
+		return n.StartsWith("EM_HumanMilk") || n == "EM_AlienMilk" || n == "VCE_HumanMilkCheese"
+			|| n == "EM_PhytokinSapMilk" || n == "EM_FungoidSporeMilk" || n == "EM_FrozenBreastMilk";
 	}
 }
 

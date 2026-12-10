@@ -442,6 +442,8 @@ public class CompEquallyMilkable : CompMilkable
         {
             TryTriggerMastitis();
             TryWeirdMilkPressureEvent();
+            if (parent is Pawn leakPawn)
+                MilkCum.RJW.RjwBondageHelper.TickLockedLeak(leakPawn);
         }
 
         if (!parent.IsHashIntervalTick(60)) { return; }
@@ -1039,6 +1041,7 @@ public class CompEquallyMilkable : CompMilkable
         float raceMultiplier = Pawn.RaceProps.Humanlike ? EqualMilkingSettings.mastitisMtbDaysMultiplierHumanlike : EqualMilkingSettings.mastitisMtbDaysMultiplierAnimal;
         mtbDays *= Mathf.Max(0.01f, raceMultiplier);
         mtbDays *= Mathf.Max(0.01f, Pawn.GetMastitisMtbGeneMultiplier());
+        mtbDays /= Mathf.Max(0.1f, MilkCum.RJW.RjwBondageHelper.LockedBraRiskMult(Pawn));
         if (!Rand.MTBEventOccurs(mtbDays, 60000f, 2000f)) return;
         BodyPartRecord targetPart = PickMastitisPart();
         var existing = Pawn.health.hediffSet.hediffs.FirstOrDefault(h =>

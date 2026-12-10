@@ -18,15 +18,27 @@ namespace Cumpilation.Leaking
 		public override void CompPostTick(ref float severityAdjustment)
 		{
 			base.CompPostTick(ref severityAdjustment);
-			if (!(parent.pawn.TryGetComp(out Comp_SealCum comp) && comp.IsSealed()))
+			parent.pawn.TryGetComp(out Comp_SealCum seal);
+			bool chastity = MilkCum.RJW.RjwBondageHelper.WearingGenitalChastity(parent.pawn);
+			bool sealedShut = (seal != null && seal.IsSealed()) || chastity;
+			if (!sealedShut)
 			{
 				float num = (parent.Severity + GetAverageLooseness() + 0.05f) * Props.leakRate * Settings.LeakRate * 0.004f;
 				if (Rand.Chance(num))
 				{
 					parent.Severity -= 0.005f;
-                    if (parent.pawn.MapHeld == null) return;	//No filth if pawn is out of map.
-                    DropCumFilth();
+					if (parent.pawn.MapHeld == null) return;
+					DropCumFilth();
 				}
+				return;
+			}
+			// 贞操带：仅高胀腹临界渗漏（大幅降低自然漏出）
+			if (chastity && parent.Severity >= 0.95f
+				&& Rand.Chance((parent.Severity - 0.9f) * Props.leakRate * Settings.LeakRate * 0.0004f))
+			{
+				parent.Severity -= 0.002f;
+				if (parent.pawn.MapHeld == null) return;
+				DropCumFilth();
 			}
 		}
 

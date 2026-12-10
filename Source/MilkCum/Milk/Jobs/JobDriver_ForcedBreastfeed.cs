@@ -1,8 +1,9 @@
 using System.Collections.Generic;
+using MilkCum.Milk.Helpers;
+using MilkCum.RJW;
 using RimWorld;
 using Verse;
 using Verse.AI;
-using MilkCum.Milk.Helpers;
 
 namespace MilkCum.Milk.Jobs;
 
@@ -11,6 +12,8 @@ public class JobDriver_ForcedBreastfeed : JobDriver_Breastfeed
 	protected override IEnumerable<Toil> MakeNewToils()
 	{
 		this.FailOnDestroyedOrNull(TargetIndex.A);
+		// 胸部锁具：哺乳者自身被罩锁定且无钥匙/临时开锁时中断
+		this.FailOn(() => BondageMilkingToils.ShouldFailBreastLocked(pawn, pawn));
 		bool adultTarget = this.Baby.IsAdult();
 		if (!adultTarget)
 		{
@@ -46,6 +49,8 @@ public class JobDriver_ForcedBreastfeed : JobDriver_Breastfeed
 				.FailOnDestroyedNullOrForbidden(TargetIndex.A)
 				.FailOnSomeonePhysicallyInteracting(TargetIndex.A);
 		}
+		foreach (Toil unlock in BondageMilkingToils.MaybeTempUnlock(pawn, pawn, this))
+			yield return unlock;
 		yield return feedingToil;
 	}
 }

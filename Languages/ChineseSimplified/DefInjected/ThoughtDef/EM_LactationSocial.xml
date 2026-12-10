@@ -40,4 +40,10 @@
   <EM_PhytokinDairyRefresh.stages.0.description>植人树液乳品留下清香、略提神的味道。</EM_PhytokinDairyRefresh.stages.0.description>
   <EM_AlienDairyEerie.stages.0.label>异常乳品诡异</EM_AlienDairyEerie.stages.0.label>
   <EM_AlienDairyEerie.stages.0.description>这乳品味道古怪，隐约令人不适。</EM_AlienDairyEerie.stages.0.description>
+  <EM_KeyholderExclusiveRelief.stages.0.label>钥匙专属排解</EM_KeyholderExclusiveRelief.stages.0.label>
+  <EM_KeyholderExclusiveRelief.stages.0.description>对方用配对钥匙为我临时开锁排解——亲密而专属。</EM_KeyholderExclusiveRelief.stages.0.description>
+  <EM_LockedEngorgedRestless.stages.0.label>锁具憋胀焦躁</EM_LockedEngorgedRestless.stages.0.label>
+  <EM_LockedEngorgedRestless.stages.0.description>被锁具封住，压力升高，坐立难安。</EM_LockedEngorgedRestless.stages.0.description>
+  <EM_LockedLeakPublicShame.stages.0.label>锁具渗漏被看见</EM_LockedLeakPublicShame.stages.0.label>
+  <EM_LockedLeakPublicShame.stages.0.description>锁着却渗了出来，还被人看见——太丢人了。</EM_LockedLeakPublicShame.stages.0.description>
 </LanguageData>

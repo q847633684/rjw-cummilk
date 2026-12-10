@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
+using MilkCum.RJW;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -107,6 +108,9 @@ public class JobDriver_EquallyMilk : JobDriver_Milk
                 yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
             wait.initAction = delegate { workTotal = GetWorkTotal(); };
         }
+        this.FailOn(() => BondageMilkingToils.ShouldFailBreastLocked(pawn, Target));
+        foreach (Toil unlock in BondageMilkingToils.MaybeTempUnlock(pawn, Target, this))
+            yield return unlock;
         wait.WithEffect(EMDefOf.EM_Milk, useMachineCell ? TargetIndex.B : TargetIndex.A);
         wait.tickAction = delegate
         {

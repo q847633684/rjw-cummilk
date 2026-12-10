@@ -12,6 +12,8 @@ public class ThoughtWorker_TreatedAsMilkLivestock : ThoughtWorker
 	{
 		if (p?.RaceProps?.Humanlike != true) return ThoughtState.Inactive;
 		if (!p.IsLactating()) return ThoughtState.Inactive;
+		if (MilkCum.RJW.RjwBondageHelper.ForcesLivestockThought(p))
+			return ThoughtState.ActiveAtStage(0);
 		var comp = p.CompEquallyMilkable();
 		if (comp?.MilkSettings == null) return ThoughtState.Inactive;
 		if (comp.MilkSettings.allowSelfHand) return ThoughtState.Inactive;

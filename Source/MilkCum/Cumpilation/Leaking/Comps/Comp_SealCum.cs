@@ -43,6 +43,9 @@ namespace Cumpilation.Leaking
 
         public bool CanDeflate()
         {
+            // RJW 贞操带/笼：物理强制封精，禁止自主泄精
+            if (parent is Pawn p && MilkCum.RJW.RjwBondageHelper.WearingGenitalChastity(p))
+                return false;
             return canDeflate;
         }
 
@@ -68,6 +71,8 @@ namespace Cumpilation.Leaking
 
         public bool IsSealed()
         {
+            if (parent is Pawn p && MilkCum.RJW.RjwBondageHelper.WearingGenitalChastity(p))
+                return true;
             return canSeal() && cumSealed;
         }
 

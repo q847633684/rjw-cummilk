@@ -570,4 +570,43 @@
             </li>
         </stages>
     </ThoughtDef>
+    <!-- Batch 4：钥匙专属排解 / 憋胀焦躁 / 渗漏羞耻 -->
+    <ThoughtDef>
+        <defName>EM_KeyholderExclusiveRelief</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>1.5</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li>
+                <label>keyholder relief</label>
+                <description>They unlocked me with the matching key and eased the pressure — intimate and exclusive.</description>
+                <baseMoodEffect>3</baseMoodEffect>
+                <baseOpinionOffset>8</baseOpinionOffset>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>EM_LockedEngorgedRestless</defName>
+        <workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LockedEngorgedRestless</workerClass>
+        <stages>
+            <li>
+                <label>locked and engorged</label>
+                <description>Sealed gear and rising pressure leave me restless and impatient.</description>
+                <baseMoodEffect>-2</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>EM_LockedLeakPublicShame</defName>
+        <thoughtClass>Thought_Memory</thoughtClass>
+        <durationDays>0.4</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li>
+                <label>seen leaking while locked</label>
+                <description>I seeped while locked and someone saw — humiliating.</description>
+                <baseMoodEffect>-3</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
 </Defs>

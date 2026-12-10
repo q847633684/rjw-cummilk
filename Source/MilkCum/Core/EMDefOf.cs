@@ -11,6 +11,11 @@ public static class EMDefOf
     public static ThingDef EM_MilkingPump;
     public static ThingDef EM_MilkingElectric;
     public static ThingDef EM_PortableBreastPump;
+    [MayRequire("rim.job.world")]
+    public static ThingDef EM_BreastChastityBra;
+    [MayRequire("rim.job.world")]
+    public static ThingDef EM_LockedPortableBreastPump;
+    public static ThingDef EM_HumanMilkFilth;
     public static JobDef EM_InjectLactatingDrug;
     public static JobDef EM_ForcedBreastfeed;
     public static JobDef EM_ActiveSuckle;
@@ -118,6 +123,9 @@ public static class EMDefOf
     public static ThoughtDef EM_MilkSiblingBond;
     public static ThoughtDef EM_PhytokinDairyRefresh;
     public static ThoughtDef EM_AlienDairyEerie;
+    public static ThoughtDef EM_KeyholderExclusiveRelief;
+    public static ThoughtDef EM_LockedEngorgedRestless;
+    public static ThoughtDef EM_LockedLeakPublicShame;
     public static MentalStateDef EM_LactationDistress;
     public static MentalStateDef EM_UncontrolledVent;
     public static MentalStateDef EM_RefuseMilking;

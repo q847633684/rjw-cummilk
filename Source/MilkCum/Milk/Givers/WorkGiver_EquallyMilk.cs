@@ -3,6 +3,7 @@ using System.Linq;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
+using MilkCum.RJW;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -58,6 +59,13 @@ public class WorkGiver_EquallyMilk : WorkGiver_Milk
 		{
 			if (forced)
 				JobFailReason.Is("EM.FailNotOnMilkList".Translate(target.LabelShort));
+			return false;
+		}
+
+		if (!RjwBondageHelper.CanAccessBreasts(pawn, target, out string braFail))
+		{
+			if (forced)
+				JobFailReason.Is(braFail.Translate());
 			return false;
 		}
 

@@ -122,7 +122,12 @@ public static class ExtensionHelper
         milkSettings.canBeFed = allow;
         return true;
     }
-    public static bool AllowSelfHand(this Pawn pawn) => pawn.CompEquallyMilkable()?.MilkSettings?.allowSelfHand ?? false;
+    public static bool AllowSelfHand(this Pawn pawn)
+    {
+        if (MilkCum.RJW.RjwBondageHelper.WearingArmbinder(pawn)) return false;
+        if (MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(pawn)) return false;
+        return pawn.CompEquallyMilkable()?.MilkSettings?.allowSelfHand ?? false;
+    }
     public static bool AllowSelfMachine(this Pawn pawn) => pawn.CompEquallyMilkable()?.MilkSettings?.allowSelfMachine ?? false;
     public static bool SetAllowSelfHand(this Pawn pawn, bool allow)
     {

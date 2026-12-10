@@ -1,6 +1,7 @@
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
+using MilkCum.RJW;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -57,6 +58,8 @@ public class JobGiver_ActiveSuckle : JobGiver_GetFood
 			if (colonyPawn.IsHardBusyForCasualNursing())
 				continue;
 			if (LactationSocialHelper.IsRefusingMilking(colonyPawn))
+				continue;
+			if (!RjwBondageHelper.CanAccessBreasts(pawn, colonyPawn, out _))
 				continue;
 			if (colonyPawn.CurrentBed() != null && colonyPawn.InBed() && !allowSleep)
 				continue;
