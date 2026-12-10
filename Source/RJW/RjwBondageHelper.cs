@@ -21,8 +21,10 @@ public static class RjwBondageHelper
 	public const int TempUnlockTicks = 100;
 	const int LeakCooldownTicks = 2500;
 
-	static readonly Dictionary<int, int> TempUnlockUntil = new();
+	/// <summary>临时开锁起始 tick；窗口 60000，用 now - start 防读档 TicksGame 回退永久解锁。</summary>
+	static readonly Dictionary<int, int> TempUnlockStart = new();
 	static readonly Dictionary<int, int> LeakLastTick = new();
+	const int TempUnlockWindowTicks = 60000;
 
 	public static bool Active => ModsConfig.IsActive("rim.job.world");
 
@@ -32,9 +34,13 @@ public static class RjwBondageHelper
 		var gearStamp = lockedGear.TryGetComp<CompHoloCryptoStamped>();
 		if (gearStamp == null) return !lockedGear.has_lock();
 
+		// RJW 1.6：钥匙 defName 确为 Holokey；排除装备自身 / bondage_gear
 		bool Match(Thing t)
 		{
-			var ks = t?.TryGetComp<CompHoloCryptoStamped>();
+			if (t == null || t == lockedGear) return false;
+			if (t.def?.defName != "Holokey") return false;
+			if (t is Apparel || t.def is bondage_gear_def) return false;
+			var ks = t.TryGetComp<CompHoloCryptoStamped>();
 			return ks != null && gearStamp.matches(ks);
 		}
 
@@ -42,11 +48,6 @@ public static class RjwBondageHelper
 		{
 			foreach (Thing t in actor.inventory.innerContainer)
 				if (Match(t)) return true;
-		}
-		if (actor.apparel?.WornApparel != null)
-		{
-			foreach (Apparel a in actor.apparel.WornApparel)
-				if (Match(a)) return true;
 		}
 		if (actor.carryTracker?.CarriedThing != null && Match(actor.carryTracker.CarriedThing))
 			return true;
@@ -106,21 +107,23 @@ public static class RjwBondageHelper
 		if (gear == null) return false;
 		int id = gear.thingIDNumber;
 		int now = Find.TickManager.TicksGame;
-		if (!TempUnlockUntil.TryGetValue(id, out int until)) return false;
-		if (now >= until) { TempUnlockUntil.Remove(id); return false; }
-		return true;
+		if (!TempUnlockStart.TryGetValue(id, out int start)) return false;
+		if (now >= start && now - start < TempUnlockWindowTicks)
+			return true;
+		TempUnlockStart.Remove(id);
+		return false;
 	}
 
 	public static void BeginTemporaryUnlock(Apparel gear)
 	{
 		if (gear == null) return;
-		TempUnlockUntil[gear.thingIDNumber] = Find.TickManager.TicksGame + 60000; // 整段工作期间；Finish 重锁
+		TempUnlockStart[gear.thingIDNumber] = Find.TickManager.TicksGame;
 	}
 
 	public static void EndTemporaryUnlock(Apparel gear)
 	{
 		if (gear == null) return;
-		TempUnlockUntil.Remove(gear.thingIDNumber);
+		TempUnlockStart.Remove(gear.thingIDNumber);
 	}
 
 	/// <summary>actor 能否接触 wearer 的胸部（挤奶/吸奶）。自手挤另见 AllowSelfHand。</summary>
