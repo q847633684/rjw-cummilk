@@ -7,11 +7,12 @@ using Verse.AI;
 
 namespace MilkCum.RJW;
 
-/// <summary>钥匙临时开锁：Wait 读条后 Do 开锁；重锁挂 JobDriver.AddFinishAction。完整准备见 BreastAccess / GenitalAccess.Prepare。</summary>
+/// <summary>
+/// 钥匙临时开锁 Toil。collect 必须在<strong>运行时</strong>调用（不可在 MakeNewToils 枚举阶段采样）：
+/// 带锁泵开着时尚未密封，关泵后才进入 Collect 条件。见 记忆库/逻辑.md §12.17。
+/// </summary>
 public static class BondageMilkingToils
 {
-	static readonly List<Apparel> SealsBuf = new(2);
-
 	public static IEnumerable<Toil> MaybeTempUnlock(Pawn actor, Pawn wearer, JobDriver driver)
 		=> MaybeTempUnlockCore(actor, wearer, driver, RjwBondageHelper.CollectSealsNeedingUnlock);
 
@@ -22,13 +23,17 @@ public static class BondageMilkingToils
 	static IEnumerable<Toil> MaybeTempUnlockCore(
 		Pawn actor, Pawn wearer, JobDriver driver, Action<Pawn, Pawn, List<Apparel>> collect)
 	{
-		SealsBuf.Clear();
-		collect(actor, wearer, SealsBuf);
-		if (SealsBuf.Count == 0)
-			yield break;
+		// 闭包列表：由下方 gather Toil 在执行时填充，禁止在枚举阶段 collect
+		List<Apparel> seals = new(2);
 
-		// 拷一份：Toil 闭包跨 tick，不能抓静态缓冲
-		List<Apparel> seals = new(SealsBuf);
+		yield return Toils_General.Do(delegate
+		{
+			seals.Clear();
+			collect(actor, wearer, seals);
+		});
+
+		Toil afterUnlock = Toils_General.Do(delegate { });
+		yield return Toils_Jump.JumpIf(afterUnlock, () => seals.Count == 0);
 
 		Toil wait = Toils_General.Wait(RjwBondageHelper.TempUnlockTicks);
 		wait.WithProgressBarToilDelay(TargetIndex.A);
@@ -43,6 +48,8 @@ public static class BondageMilkingToils
 			}
 			RjwBondageHelper.TryGiveKeyholderRelief(actor, wearer);
 		});
+		yield return afterUnlock;
+
 		driver.AddFinishAction(delegate
 		{
 			for (int i = 0; i < seals.Count; i++)

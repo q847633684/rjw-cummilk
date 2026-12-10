@@ -1,8 +1,6 @@
 using System.Collections.Generic;
 using MilkCum.Core;
-using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
-using MilkCum.RJW;
 using RimWorld;
 using Verse;
 using Verse.AI;

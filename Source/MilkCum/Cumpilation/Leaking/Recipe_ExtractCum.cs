@@ -32,7 +32,7 @@ namespace Cumpilation.Leaking
 			if (pawn == null || billDoer == null) return;
 
 			var unlocked = new List<Apparel>(2);
-			if (!GenitalAccess.TryBeginImmediateSession(billDoer, pawn, unlocked))
+			if (!GenitalAccess.TryBeginImmediateSession(billDoer, pawn, unlocked, out bool resumePump))
 			{
 				Messages.Message("EM.FailGenitalChastityLocked".Translate(), pawn, MessageTypeDefOf.RejectInput, false);
 				return;
@@ -61,7 +61,7 @@ namespace Cumpilation.Leaking
 			}
 			finally
 			{
-				GenitalAccess.EndImmediateSession(unlocked);
+				GenitalAccess.EndImmediateSession(unlocked, pawn, resumePump);
 			}
 		}
 

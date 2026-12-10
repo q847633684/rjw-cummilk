@@ -80,8 +80,7 @@ public static class BreastAccess
 
 		if (kind == BreastAccessKind.BreastCare || kind == BreastAccessKind.HandMilk)
 		{
-			if (RjwBondageHelper.WearingArmbinder(actor)
-				&& (kind == BreastAccessKind.BreastCare || actor == wearer))
+			if (RjwBondageHelper.WearingArmbinder(actor))
 			{
 				failKey = "EM.FailArmbinderHands";
 				return false;
@@ -169,24 +168,34 @@ public static class BreastAccess
 	public static bool ShouldFail(Pawn actor, Pawn wearer)
 		=> !CanReachBreasts(actor, wearer, out _);
 
-	/// <summary>关泵 → 临时开锁（读条）；结束 Job 重锁。</summary>
+	/// <summary>关泵 →（运行时）采样密封 → 临时开锁读条；结束 Job 重锁并恢复本次为让路而关的泵。</summary>
 	public static IEnumerable<Toil> Prepare(Pawn actor, Pawn wearer, JobDriver driver)
 	{
+		bool resumePump = false;
 		yield return Toils_General.Do(delegate
 		{
-			if (!Comp_PortableBreastPump.TryStopPumpForAccess(wearer, actor))
+			if (!Comp_PortableBreastPump.TryStopPumpForAccess(wearer, actor, out bool wasOn))
+			{
 				driver.EndJobWith(JobCondition.Incompletable);
+				return;
+			}
+			resumePump = wasOn;
 		});
 		foreach (Toil t in BondageMilkingToils.MaybeTempUnlock(actor, wearer, driver))
 			yield return t;
+		driver.AddFinishAction(delegate
+		{
+			Comp_PortableBreastPump.TryResumePumpAfterAccess(wearer, resumePump);
+		});
 	}
 
-	/// <summary>亲喂等非 Toil：关泵 + 立即临时开锁；返回已开锁件供 finish 重锁。对称 <see cref="GenitalAccess.TryBeginImmediateSession"/>。</summary>
-	public static bool TryBeginImmediateSession(Pawn actor, Pawn wearer, List<Apparel> unlockedOut)
+	/// <summary>亲喂等非 Toil：关泵 + 立即临时开锁；finish 调 EndImmediateSession。对称精侧。</summary>
+	public static bool TryBeginImmediateSession(Pawn actor, Pawn wearer, List<Apparel> unlockedOut, out bool resumePump)
 	{
+		resumePump = false;
 		unlockedOut?.Clear();
 		if (!CanReachBreasts(actor, wearer, out _)) return false;
-		if (!Comp_PortableBreastPump.TryStopPumpForAccess(wearer, actor)) return false;
+		if (!Comp_PortableBreastPump.TryStopPumpForAccess(wearer, actor, out resumePump)) return false;
 		if (unlockedOut == null) return true;
 		RjwBondageHelper.CollectSealsNeedingUnlock(actor, wearer, unlockedOut);
 		for (int i = 0; i < unlockedOut.Count; i++)
@@ -200,12 +209,15 @@ public static class BreastAccess
 		return true;
 	}
 
-	public static void EndImmediateSession(List<Apparel> unlocked)
+	public static void EndImmediateSession(List<Apparel> unlocked, Pawn wearer, bool resumePump)
 	{
-		if (unlocked == null) return;
-		for (int i = 0; i < unlocked.Count; i++)
-			RjwBondageHelper.EndTemporaryUnlock(unlocked[i]);
-		unlocked.Clear();
+		if (unlocked != null)
+		{
+			for (int i = 0; i < unlocked.Count; i++)
+				RjwBondageHelper.EndTemporaryUnlock(unlocked[i]);
+			unlocked.Clear();
+		}
+		Comp_PortableBreastPump.TryResumePumpAfterAccess(wearer, resumePump);
 	}
 
 	/// <summary>指定窗：对方因无钥/关不了泵而灰勾。</summary>

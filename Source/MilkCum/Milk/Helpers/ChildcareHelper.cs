@@ -82,10 +82,11 @@ public static class ChildcareHelper
     {
         Toil toil = ToilMaker.MakeToil("Breastfeed");
         List<Apparel> unlockedSeals = new(2);
+        bool resumePump = false;
         toil.initAction = delegate
         {
             // 原版亲喂无 Wait：即时关泵+开锁。Forced 先 Prepare 读条时此处多为空操作。
-            BreastAccess.TryBeginImmediateSession(pawn, pawn, unlockedSeals);
+            BreastAccess.TryBeginImmediateSession(pawn, pawn, unlockedSeals, out resumePump);
             if (baby.IsAdult())
             {
                 // 成年人：原地等，不抱、不躺婴儿姿势
@@ -99,7 +100,7 @@ public static class ChildcareHelper
             }
         };
         toil.FailOn(() => BreastAccess.ShouldFail(pawn, pawn));
-        toil.AddFinishAction(delegate { BreastAccess.EndImmediateSession(unlockedSeals); });
+        toil.AddFinishAction(delegate { BreastAccess.EndImmediateSession(unlockedSeals, pawn, resumePump); });
         toil.AddBreastfeedActions(pawn, baby, readyForNextToil, pinFeeder: false);
         return toil;
     }

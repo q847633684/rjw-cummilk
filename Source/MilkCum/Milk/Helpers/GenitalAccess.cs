@@ -92,21 +92,31 @@ public static class GenitalAccess
 
 	public static IEnumerable<Toil> Prepare(Pawn actor, Pawn wearer, JobDriver driver)
 	{
+		bool resumePump = false;
 		yield return Toils_General.Do(delegate
 		{
-			if (!Comp_PortableCumPump.TryStopCumPumpForAccess(wearer, actor))
+			if (!Comp_PortableCumPump.TryStopCumPumpForAccess(wearer, actor, out bool wasOn))
+			{
 				driver.EndJobWith(JobCondition.Incompletable);
+				return;
+			}
+			resumePump = wasOn;
 		});
 		foreach (Toil t in BondageMilkingToils.MaybeTempUnlockGenital(actor, wearer, driver))
 			yield return t;
+		driver.AddFinishAction(delegate
+		{
+			Comp_PortableCumPump.TryResumeCumPumpAfterAccess(wearer, resumePump);
+		});
 	}
 
-	/// <summary>手术等非 Toil：关泵 + 立即临时开锁；返回已开锁件供 finally 重锁。</summary>
-	public static bool TryBeginImmediateSession(Pawn actor, Pawn wearer, List<Apparel> unlockedOut)
+	/// <summary>手术等非 Toil：关泵 + 立即临时开锁；finally 调 EndImmediateSession。</summary>
+	public static bool TryBeginImmediateSession(Pawn actor, Pawn wearer, List<Apparel> unlockedOut, out bool resumePump)
 	{
+		resumePump = false;
 		unlockedOut?.Clear();
 		if (!CanReachGenitals(actor, wearer, out _)) return false;
-		if (!Comp_PortableCumPump.TryStopCumPumpForAccess(wearer, actor)) return false;
+		if (!Comp_PortableCumPump.TryStopCumPumpForAccess(wearer, actor, out resumePump)) return false;
 		if (unlockedOut == null) return true;
 		RjwBondageHelper.CollectGenitalSealsNeedingUnlock(actor, wearer, unlockedOut);
 		for (int i = 0; i < unlockedOut.Count; i++)
@@ -120,11 +130,14 @@ public static class GenitalAccess
 		return true;
 	}
 
-	public static void EndImmediateSession(List<Apparel> unlocked)
+	public static void EndImmediateSession(List<Apparel> unlocked, Pawn wearer, bool resumePump)
 	{
-		if (unlocked == null) return;
-		for (int i = 0; i < unlocked.Count; i++)
-			RjwBondageHelper.EndTemporaryUnlock(unlocked[i]);
-		unlocked.Clear();
+		if (unlocked != null)
+		{
+			for (int i = 0; i < unlocked.Count; i++)
+				RjwBondageHelper.EndTemporaryUnlock(unlocked[i]);
+			unlocked.Clear();
+		}
+		Comp_PortableCumPump.TryResumeCumPumpAfterAccess(wearer, resumePump);
 	}
 }

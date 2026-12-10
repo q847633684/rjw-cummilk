@@ -593,8 +593,11 @@
             泵已关或未穿泵 → true。
             </summary>
         </member>
-        <member name="M:MilkCum.Milk.Comps.Comp_PortableBreastPump.TryStopPumpForAccess(Verse.Pawn,Verse.Pawn)">
-            <summary>关泵（清空吸促泌）。带锁关后进入密封，须随即 Prepare / TryBeginImmediateSession。</summary>
+        <member name="M:MilkCum.Milk.Comps.Comp_PortableBreastPump.TryStopPumpForAccess(Verse.Pawn,Verse.Pawn,System.Boolean@)">
+            <summary>临时关泵（清空吸促泌）。wasOn=关前是否开着，结束访问后应 TryResumePumpAfterAccess。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Comps.Comp_PortableBreastPump.TryResumePumpAfterAccess(Verse.Pawn,System.Boolean)">
+            <summary>访问结束：仅当本次为让路而关、且仍穿着同一泵时恢复开启。</summary>
         </member>
         <member name="M:MilkCum.Milk.Comps.Comp_PortableBreastPump.TryAuthorizeToggle(Verse.Pawn,System.String@)">
             <summary>无锁自管；带锁仅当前选中或穿戴者本人且过 <see cref="F:MilkCum.Milk.Helpers.BreastAccessKind.TogglePump"/>（不扫全图）。</summary>
@@ -611,6 +614,12 @@
         </member>
         <member name="M:MilkCum.Milk.Comps.Comp_PortableCumPump.CanActorStopCumPumpForAccess(Verse.Pawn,Verse.Pawn)">
             <summary>泄精/手术前须能关泵。无锁任何人可关；带锁开着须 Holokey。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Comps.Comp_PortableCumPump.TryStopCumPumpForAccess(Verse.Pawn,Verse.Pawn,System.Boolean@)">
+            <summary>临时关泵。wasOn=关前是否开着，结束访问后应 TryResumeCumPumpAfterAccess。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Comps.Comp_PortableCumPump.TryResumeCumPumpAfterAccess(Verse.Pawn,System.Boolean)">
+            <summary>访问结束：仅当本次为让路而关、且仍穿着同一泵时恢复开启。</summary>
         </member>
         <member name="M:MilkCum.Milk.Comps.Comp_PortableCumPump.TryAuthorizeToggle(Verse.Pawn,System.String@)">
             <summary>无锁自管；带锁仅当前选中或穿戴者本人且过 <see cref="F:MilkCum.Milk.Helpers.GenitalAccessKind.TogglePump"/>（不扫全图）。</summary>
@@ -1007,10 +1016,10 @@
             <summary>Job 进行中失败：密封或无法关泵。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.BreastAccess.Prepare(Verse.Pawn,Verse.Pawn,Verse.AI.JobDriver)">
-            <summary>关泵 → 临时开锁（读条）；结束 Job 重锁。</summary>
+            <summary>关泵 →（运行时）采样密封 → 临时开锁读条；结束 Job 重锁并恢复本次为让路而关的泵。</summary>
         </member>
-        <member name="M:MilkCum.Milk.Helpers.BreastAccess.TryBeginImmediateSession(Verse.Pawn,Verse.Pawn,System.Collections.Generic.List{RimWorld.Apparel})">
-            <summary>亲喂等非 Toil：关泵 + 立即临时开锁；返回已开锁件供 finish 重锁。对称 <see cref="M:MilkCum.Milk.Helpers.GenitalAccess.TryBeginImmediateSession(Verse.Pawn,Verse.Pawn,System.Collections.Generic.List{RimWorld.Apparel})"/>。</summary>
+        <member name="M:MilkCum.Milk.Helpers.BreastAccess.TryBeginImmediateSession(Verse.Pawn,Verse.Pawn,System.Collections.Generic.List{RimWorld.Apparel},System.Boolean@)">
+            <summary>亲喂等非 Toil：关泵 + 立即临时开锁；finish 调 EndImmediateSession。对称精侧。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.BreastAccess.UiLocksOther(Verse.Pawn,Verse.Pawn)">
             <summary>指定窗：对方因无钥/关不了泵而灰勾。</summary>
@@ -1379,8 +1388,8 @@
         <member name="M:MilkCum.Milk.Helpers.GenitalAccess.CanReachGenitals(Verse.Pawn,Verse.Pawn,System.String@)">
             <summary>封精钥门 + 开着的吸精泵能否被关掉。</summary>
         </member>
-        <member name="M:MilkCum.Milk.Helpers.GenitalAccess.TryBeginImmediateSession(Verse.Pawn,Verse.Pawn,System.Collections.Generic.List{RimWorld.Apparel})">
-            <summary>手术等非 Toil：关泵 + 立即临时开锁；返回已开锁件供 finally 重锁。</summary>
+        <member name="M:MilkCum.Milk.Helpers.GenitalAccess.TryBeginImmediateSession(Verse.Pawn,Verse.Pawn,System.Collections.Generic.List{RimWorld.Apparel},System.Boolean@)">
+            <summary>手术等非 Toil：关泵 + 立即临时开锁；finally 调 EndImmediateSession。</summary>
         </member>
         <member name="T:MilkCum.Milk.Helpers.GonadzIntegration">
             <summary>
@@ -1797,7 +1806,10 @@
             <summary>仅精液部位、无产奶列 → 吃精液；奶+精并存 → 吃奶/精；仅奶 → 吃制品。</summary>
         </member>
         <member name="T:MilkCum.RJW.BondageMilkingToils">
-            <summary>钥匙临时开锁：Wait 读条后 Do 开锁；重锁挂 JobDriver.AddFinishAction。完整准备见 BreastAccess / GenitalAccess.Prepare。</summary>
+            <summary>
+            钥匙临时开锁 Toil。collect 必须在<strong>运行时</strong>调用（不可在 MakeNewToils 枚举阶段采样）：
+            带锁泵开着时尚未密封，关泵后才进入 Collect 条件。见 记忆库/逻辑.md §12.17。
+            </summary>
         </member>
         <member name="M:MilkCum.RJW.BondageMilkingToils.MaybeTempUnlockGenital(Verse.Pawn,Verse.Pawn,Verse.AI.JobDriver)">
             <summary>精侧：关着的吸精泵 + 其它挡精 Hololock 件。</summary>

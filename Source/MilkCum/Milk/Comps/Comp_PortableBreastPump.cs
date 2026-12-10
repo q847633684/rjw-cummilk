@@ -62,17 +62,29 @@ public class Comp_PortableBreastPump : ThingComp
 		return actor != null && RjwBondageHelper.HasMatchingHolokey(actor, pump);
 	}
 
-	/// <summary>关泵（清空吸促泌）。带锁关后进入密封，须随即 Prepare / TryBeginImmediateSession。</summary>
-	public static bool TryStopPumpForAccess(Pawn wearer, Pawn actor)
+	/// <summary>临时关泵（清空吸促泌）。wasOn=关前是否开着，结束访问后应 TryResumePumpAfterAccess。</summary>
+	public static bool TryStopPumpForAccess(Pawn wearer, Pawn actor, out bool wasOn)
 	{
+		wasOn = false;
 		if (!CanActorStopPumpForAccess(wearer, actor)) return false;
 		Apparel pump = GetWornBreastPump(wearer);
 		if (pump == null) return true;
 		Comp_PortableBreastPump comp = pump.TryGetComp<Comp_PortableBreastPump>();
 		if (comp == null || !comp.autoPump) return true;
+		wasOn = true;
 		comp.autoPump = false;
 		ClearPumpStim(wearer);
 		return true;
+	}
+
+	/// <summary>访问结束：仅当本次为让路而关、且仍穿着同一泵时恢复开启。</summary>
+	public static void TryResumePumpAfterAccess(Pawn wearer, bool wasOn)
+	{
+		if (!wasOn || wearer == null) return;
+		Apparel pump = GetWornBreastPump(wearer);
+		Comp_PortableBreastPump comp = pump?.TryGetComp<Comp_PortableBreastPump>();
+		if (comp == null || comp.autoPump) return;
+		comp.autoPump = true;
 	}
 
 	public override void PostExposeData()

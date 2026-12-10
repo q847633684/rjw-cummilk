@@ -53,15 +53,28 @@ public class Comp_PortableCumPump : ThingComp
 		return actor != null && RjwBondageHelper.HasMatchingHolokey(actor, pump);
 	}
 
-	public static bool TryStopCumPumpForAccess(Pawn wearer, Pawn actor)
+	/// <summary>临时关泵。wasOn=关前是否开着，结束访问后应 TryResumeCumPumpAfterAccess。</summary>
+	public static bool TryStopCumPumpForAccess(Pawn wearer, Pawn actor, out bool wasOn)
 	{
+		wasOn = false;
 		if (!CanActorStopCumPumpForAccess(wearer, actor)) return false;
 		Apparel pump = GetWornCumPump(wearer);
 		if (pump == null) return true;
 		Comp_PortableCumPump comp = pump.TryGetComp<Comp_PortableCumPump>();
 		if (comp == null || !comp.autoPump) return true;
+		wasOn = true;
 		comp.autoPump = false;
 		return true;
+	}
+
+	/// <summary>访问结束：仅当本次为让路而关、且仍穿着同一泵时恢复开启。</summary>
+	public static void TryResumeCumPumpAfterAccess(Pawn wearer, bool wasOn)
+	{
+		if (!wasOn || wearer == null) return;
+		Apparel pump = GetWornCumPump(wearer);
+		Comp_PortableCumPump comp = pump?.TryGetComp<Comp_PortableCumPump>();
+		if (comp == null || comp.autoPump) return;
+		comp.autoPump = true;
 	}
 
 	public override void PostExposeData()
