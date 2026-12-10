@@ -28,7 +28,7 @@ public class JobDriver_BreastCare : JobDriver
 			yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
 		Toil wait = Toils_General.Wait(1500);
 		wait.WithProgressBarToilDelay(TargetIndex.A);
-		wait.AddFinishAction(() => LactationSocialHelper.BreastCareFinish(pawn, Patient));
 		yield return wait;
+		yield return Toils_General.Do(() => LactationSocialHelper.BreastCareFinish(pawn, Patient));
 	}
 }

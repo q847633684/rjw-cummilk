@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <EM_PackFrozenBreastMilk.label>封装冷冻母乳</EM_PackFrozenBreastMilk.label>
+  <EM_PackFrozenBreastMilk.description>将优质及以上人奶密封成冷冻储奶袋；劣质奶会被拒绝。</EM_PackFrozenBreastMilk.description>
+  <EM_PackFrozenBreastMilk.jobString>正在封装冷冻母乳。</EM_PackFrozenBreastMilk.jobString>
+  <EM_ThawFrozenBreastMilk.label>温热解冻母乳</EM_ThawFrozenBreastMilk.label>
+  <EM_ThawFrozenBreastMilk.description>短时温热冷冻母乳袋，还原为带原盖章的人奶。</EM_ThawFrozenBreastMilk.description>
+  <EM_ThawFrozenBreastMilk.jobString>正在解冻母乳。</EM_ThawFrozenBreastMilk.jobString>
+</LanguageData>

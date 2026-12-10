@@ -13,7 +13,8 @@ namespace MilkCum.Milk.Givers;
 public class JobGiver_StealMilk : ThinkNode_JobGiver
 {
 	const int CooldownTicks = 90000;
-	static readonly Dictionary<int, int> NextOk = new();
+	/// <summary>上次成功派工 tick；用差值判断冷却，避免读档回退锁死。</summary>
+	static readonly Dictionary<int, int> LastOk = new();
 
 	protected override Job TryGiveJob(Pawn pawn)
 	{
@@ -21,7 +22,9 @@ public class JobGiver_StealMilk : ThinkNode_JobGiver
 		if (EMDefOf.EM_StealMilk == null || pawn?.Map == null) return null;
 		if (!pawn.IsIdleOrRecreating()) return null;
 		int now = Find.TickManager.TicksGame;
-		if (NextOk.TryGetValue(pawn.thingIDNumber, out int next) && now < next) return null;
+		if (LastOk.TryGetValue(pawn.thingIDNumber, out int last)
+			&& now >= last && now - last < CooldownTicks)
+			return null;
 		if (!IsTheftCandidate(pawn)) return null;
 
 		var excludes = new List<Pawn> { pawn };
@@ -37,7 +40,6 @@ public class JobGiver_StealMilk : ThinkNode_JobGiver
 			if (show?.producer == null || show.milkQuality < 0.85f) continue;
 			if (show.producer == pawn) continue;
 			if (t.GetRoom() == null) continue;
-			if (t.IsForbidden(pawn)) continue;
 			if (!pawn.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.None)) continue;
 			if (show.milkQuality > bestQ)
 			{
@@ -46,7 +48,7 @@ public class JobGiver_StealMilk : ThinkNode_JobGiver
 			}
 		}
 		if (best == null) return null;
-		NextOk[pawn.thingIDNumber] = now + CooldownTicks;
+		LastOk[pawn.thingIDNumber] = now;
 		return JobMaker.MakeJob(EMDefOf.EM_StealMilk, best);
 	}
 

@@ -540,11 +540,8 @@
         <member name="F:MilkCum.Milk.Comps.CompShowProducer.isColostrum">
             <summary>产后初乳窗内盖章。</summary>
         </member>
-        <member name="M:MilkCum.Milk.Comps.CompShowProducer.PostSplitOff(Verse.Thing)">
-            <summary>分堆拿取时把产主与质量拷到拆出件，避免喂食/烹饪拆堆丢盖章。</summary>
-        </member>
-        <member name="M:MilkCum.Milk.Comps.CompShowProducer.CompInspectStringExtra">
-            <summary>物品悬浮/检查面板：显示产主与允许使用名单（只读现有 Comp 数据），减少重复点进设置。</summary>
+        <member name="F:MilkCum.Milk.Comps.CompShowProducer.flavorOrigin">
+            <summary>异种风味起源。</summary>
         </member>
         <member name="T:MilkCum.Milk.Comps.Comp_PortableBreastPump">
             <summary>
@@ -569,6 +566,9 @@
         </member>
         <member name="P:MilkCum.Milk.Comps.Hediff_ProlactinTolerance.TipString">
             <summary>RimWorld 部分版本中 Hediff.TipString 非 virtual，用 new 隐藏基类成员以避免编译错误；悬停时仍会显示安全文案。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.Comps.MilkFlavorOrigin">
+            <summary>异种奶风味起源；盖章到 CompShowProducer。见 记忆库/逻辑.md §12.16。</summary>
         </member>
         <member name="T:MilkCum.Milk.Data.BreastPoolEntry">
             <summary>单乳池条目：稳定 key（Part.def.defName 或 defName_index）、容量、流速倍率（× basePerDay 得每日流速）、是否左侧（用于左/右汇总）、对序号（同一对左右共享同一 PairIndex，用于按对撑大与挤奶顺序）。</summary>
@@ -639,6 +639,9 @@
         </member>
         <member name="T:MilkCum.Milk.Givers.JobGiver_StealMilk">
             <summary>无人时低频偷喝高品质盖章奶。见 记忆库/逻辑.md §12.15。</summary>
+        </member>
+        <member name="F:MilkCum.Milk.Givers.JobGiver_StealMilk.LastOk">
+            <summary>上次成功派工 tick；用差值判断冷却，避免读档回退锁死。</summary>
         </member>
         <member name="T:MilkCum.Milk.Givers.WorkGiver_BreastCare">
             <summary>医生/伴侣热敷疏通轻度乳腺炎或高炎症。见 记忆库/逻辑.md §12.15。</summary>
@@ -755,6 +758,12 @@
         </member>
         <member name="M:MilkCum.Milk.HarmonyPatches.HarmonyPatchSelfCheck.RunRjw">
             <summary>RJW 程序集补丁跑完后调用。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.HarmonyPatches.MilkFlavorMarketPatch">
+            <summary>Alien 风味制品市价 ×1.15。</summary>
+        </member>
+        <member name="T:MilkCum.Milk.HarmonyPatches.MilkFlavorRotPatch">
+            <summary>真菌风味制品腐败进度增速减半。见 记忆库/逻辑.md §12.16。</summary>
         </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.CompMilkable_Patch">
             <summary>
@@ -874,7 +883,7 @@
             </summary>
         </member>
         <member name="M:MilkCum.Milk.HarmonyPatches.Patch_ChineseKinship_GetRelationsString.Postfix(System.Object,Verse.Pawn,System.String@)">
-            <summary>用 self+other 重算精细称谓；未启用或无法判定时保留原版 __result。</summary>
+            <summary>中式精细称谓；无论语言均附加乳母/乳兄弟姐妹标签。</summary>
         </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.Bill_Production_Notify_IterationCompleted_Patch">
             <summary>When a recipe completes, copy producer/producerKind from milk ingredients to products that have CompShowProducer (e.g. Milk made from EM_HumanMilk).</summary>
@@ -903,8 +912,16 @@
             尝试把原版关系 def 解析为精细中文称谓。无法判定时返回 false（调用方回退原版 label）。
             </summary>
         </member>
+        <member name="M:MilkCum.Milk.Helpers.ChineseKinshipHelper.IsInLawOrExtendedKin(Verse.Pawn,Verse.Pawn)">
+            <summary>
+            姻亲 / 远亲（大伯子/姑嫂/岳父母/叔伯姑姨/堂表/侄甥等），排除伴侣与直系父母子女/同胞。
+            </summary>
+        </member>
         <member name="M:MilkCum.Milk.Helpers.ChineseKinshipHelper.FormatRelationsString(Verse.Pawn,Verse.Pawn,System.Collections.Generic.List{RimWorld.PawnRelationDef},System.String)">
-            <summary>按社交卡规则拼接多条关系称谓（中文用顿号）。</summary>
+            <summary>按社交卡规则拼接多条关系称谓（中文用顿号）；并附加乳母/乳兄弟姐妹标签。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.ChineseKinshipHelper.AppendMilkKinshipLabels(Verse.Pawn,Verse.Pawn,System.String)">
+            <summary>附加乳母/乳子/乳兄弟姐妹称谓（中英键）。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ChineseKinshipHelper.TryResolveCousinLine(Verse.Pawn,Verse.Pawn,System.Boolean@)">
             <summary>父亲的兄弟之子女为堂，其余为表。</summary>
@@ -1270,6 +1287,9 @@
             Batch 2：房间氛围 / 伴侣陪护 / 紧急代哺 / 茶话会 / 乳腺照护 / 依恋。见 记忆库/逻辑.md §12.15。
             </summary>
         </member>
+        <member name="F:MilkCum.Milk.Helpers.LactationSocialHelper.EmergencyWetNurseLastTick">
+            <summary>记录上次触发 tick；用 now - last 判断冷却，避免读档 TicksGame 回退锁死。</summary>
+        </member>
         <member name="M:MilkCum.Milk.Helpers.LactationSocialHelper.PrivateSpotAmbienceBonus(Verse.IntVec3,Verse.Map)">
             <summary>温馨室格排序加分（越大越优先）。</summary>
         </member>
@@ -1332,6 +1352,9 @@
         </member>
         <member name="M:MilkCum.Milk.Helpers.MilkQualityHelper.ApplyIngestThoughts(Verse.Pawn,System.Single)">
             <summary>食用/哺乳后按质量给心情；enableMilkQuality 关则 no-op。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.MilkQualityHelper.ApplyFlavorIngestEffects(Verse.Pawn,MilkCum.Milk.Comps.CompShowProducer)">
+            <summary>异种风味饮用效果。见 记忆库/逻辑.md §12.16。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.MilkQualityHelper.IsBabyBlockedByPoorMilk(Verse.Pawn,Verse.Thing)">
             <summary>婴儿/幼体不可食用已盖章的劣质奶制品。</summary>
@@ -1396,6 +1419,9 @@
         <member name="M:MilkCum.Milk.Jobs.JobDriver_EquallyMilk.GetWorkTotal">
             <summary>按容量量化：工作量 = 基准 × (1 + 容量系数×(MilkAmount-1)) × (0.5+0.5×池满度)，有上下限。</summary>
         </member>
+        <member name="T:MilkCum.Milk.Jobs.Recipe_PackFrozenBreastMilk">
+            <summary>冻存封装：劣质拦截在产物继承补丁中处理。</summary>
+        </member>
         <member name="T:MilkCum.Milk.Jobs.Recipe_TreatMastitis">
             <summary>医生手术：治疗乳腺炎并降低炎症 I。</summary>
         </member>
@@ -1423,14 +1449,23 @@
         <member name="T:MilkCum.Milk.Thoughts.ThoughtWorker_MilkPoolFull">
             <summary>10.8-6：满池时（人类）显示轻微不适心情。</summary>
         </member>
+        <member name="T:MilkCum.Milk.Thoughts.ThoughtWorker_MilkSiblingBond">
+            <summary>情境：同一乳母确立下的乳兄弟姐妹。</summary>
+        </member>
         <member name="T:MilkCum.Milk.Thoughts.ThoughtWorker_ProlactinWithdrawal">
             <summary>10.8-4：仅当成瘾处于戒断阶段时显示催乳素戒断心情。</summary>
         </member>
         <member name="T:MilkCum.Milk.Thoughts.ThoughtWorker_TreatedAsMilkLivestock">
             <summary>仅机挤、禁自手挤、长期高压满池或高耐受 → 「被当产奶牲畜」情境心情。</summary>
         </member>
+        <member name="T:MilkCum.Milk.Thoughts.ThoughtWorker_WetNurseBond">
+            <summary>情境：确立的乳母/乳子同图同阵营时轻度好感。</summary>
+        </member>
         <member name="T:MilkCum.Milk.World.GameComponent_MilkFlavorMemory">
-            <summary>认奶：按消费者 thingID 记录主产主与连续天数。见 记忆库/逻辑.md §12.15。</summary>
+            <summary>认奶 + 乳母累计。见 记忆库/逻辑.md §12.15–12.16。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.World.GameComponent_MilkFlavorMemory.RecordNonBioNurse(Verse.Pawn,Verse.Pawn)">
+            <summary>非生母亲喂完整一次时递增；达阈值确立乳母。</summary>
         </member>
         <member name="T:MilkCum.Milk.World.PendingLactatingEntry">
             <summary>吸收延迟待生效条目：到 endTick 时给 pawn 添加 Lactating 并执行 AddFromDrug(deltaSeverity)。见 记忆库/逻辑.md。</summary>

@@ -469,4 +469,19 @@
     <EM.Kin.Bond>羁绊</EM.Kin.Bond>
     <EM.Kin.BondMale>羁绊</EM.Kin.BondMale>
     <EM.Kin.BondFemale>羁绊</EM.Kin.BondFemale>
+    <EM.Kin.WetNurseFemale>乳母</EM.Kin.WetNurseFemale>
+    <EM.Kin.WetNurseMale>奶娘</EM.Kin.WetNurseMale>
+    <EM.Kin.MilkSon>乳子</EM.Kin.MilkSon>
+    <EM.Kin.MilkDaughter>乳女</EM.Kin.MilkDaughter>
+    <EM.Kin.MilkOlderBrother>乳兄</EM.Kin.MilkOlderBrother>
+    <EM.Kin.MilkYoungerBrother>乳弟</EM.Kin.MilkYoungerBrother>
+    <EM.Kin.MilkOlderSister>乳姐</EM.Kin.MilkOlderSister>
+    <EM.Kin.MilkYoungerSister>乳妹</EM.Kin.MilkYoungerSister>
+    <EM.FlavorFungoidLabel>真菌风味{0}</EM.FlavorFungoidLabel>
+    <EM.FlavorPhytokinLabel>树液风味{0}</EM.FlavorPhytokinLabel>
+    <EM.FlavorAlienLabel>异常风味{0}</EM.FlavorAlienLabel>
+    <EM.FlavorFungoidInspect>真菌乳品：腐败更慢；食用可轻微减轻毒素堆积。</EM.FlavorFungoidInspect>
+    <EM.FlavorPhytokinInspect>植人树液乳品：食用有清香提神效果。</EM.FlavorPhytokinInspect>
+    <EM.FlavorAlienInspect>异常乳品：市价略高；多数人会感到诡异不适。</EM.FlavorAlienInspect>
+    <EM.FrozenMilkRequiresGood>冷冻母乳袋需要优质及以上盖章人奶。</EM.FrozenMilkRequiresGood>
 </LanguageData>

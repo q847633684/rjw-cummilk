@@ -23,9 +23,10 @@ public static class LactationSocialHelper
 	const int TeaGatherCooldownTicks = 120000;
 	const int EmergencyWetNursePerBabyCooldown = 60000;
 
-	static readonly Dictionary<int, (int tick, RoomAmbience amb)> RoomCache = new();
-	static readonly Dictionary<int, int> EmergencyWetNurseNextTick = new();
-	static int _mapTeaNextTick = -1;
+	static readonly Dictionary<(int mapId, int roomId), (int tick, RoomAmbience amb)> RoomCache = new();
+	/// <summary>记录上次触发 tick；用 now - last 判断冷却，避免读档 TicksGame 回退锁死。</summary>
+	static readonly Dictionary<int, int> EmergencyWetNurseLastTick = new();
+	static int _mapTeaLastTick = -1;
 	static int _mapTeaMapId = -1;
 
 	public static bool Enabled => EqualMilkingSettings.enableLactationSocial;
@@ -36,13 +37,14 @@ public static class LactationSocialHelper
 		Room room = cell.GetRoom(map);
 		if (room == null || room.PsychologicallyOutdoors) return RoomAmbience.None;
 
-		int id = room.ID;
+		var key = (map.uniqueID, room.ID);
 		int now = Find.TickManager.TicksGame;
-		if (RoomCache.TryGetValue(id, out var cached) && now - cached.tick < AmbienceCacheTicks)
+		if (RoomCache.TryGetValue(key, out var cached)
+			&& now >= cached.tick && now - cached.tick < AmbienceCacheTicks)
 			return cached.amb;
 
 		RoomAmbience amb = ClassifyRoom(room, map);
-		RoomCache[id] = (now, amb);
+		RoomCache[key] = (now, amb);
 		return amb;
 	}
 
@@ -57,11 +59,9 @@ public static class LactationSocialHelper
 		if (milkingCount >= 2 || (milkingCount >= 1 && clean < -0.5f))
 			return RoomAmbience.Industrial;
 
+		// 静态氛围：不查旁观者隐私（FindPrivateNursingSpot 已带完整 exclude）
 		float beauty = room.GetStat(RoomStatDefOf.Beauty);
-		IntVec3 sample = room.Cells.FirstOrDefault();
-		var empty = new List<Pawn>();
-		bool privateOk = sample.IsValid && ExtensionHelper.IsNursingSpotPrivate(sample, map, empty);
-		if (privateOk && clean >= 0f && beauty >= 1.5f && milkingCount <= 1)
+		if (!room.PsychologicallyOutdoors && clean >= 0f && beauty >= 1.5f && milkingCount <= 1)
 			return RoomAmbience.Cozy;
 		return RoomAmbience.None;
 	}
@@ -180,7 +180,8 @@ public static class LactationSocialHelper
 		if (!Enabled || !EqualMilkingSettings.allowEmergencyWetNursing) return null;
 		if (baby?.Map == null || baby.Destroyed) return null;
 		int now = Find.TickManager.TicksGame;
-		if (EmergencyWetNurseNextTick.TryGetValue(baby.thingIDNumber, out int next) && now < next)
+		if (EmergencyWetNurseLastTick.TryGetValue(baby.thingIDNumber, out int last)
+			&& now >= last && now - last < EmergencyWetNursePerBabyCooldown)
 			return null;
 		if (bioMom != null && ChildcareUtility.CanMomBreastfeedBabyNow(bioMom, baby, out _))
 			return null;
@@ -208,8 +209,8 @@ public static class LactationSocialHelper
 	public static void MarkEmergencyWetNurseUsed(Pawn baby, Pawn wetNurse, Pawn bioMom)
 	{
 		if (baby == null) return;
-		EmergencyWetNurseNextTick[baby.thingIDNumber] = Find.TickManager.TicksGame + EmergencyWetNursePerBabyCooldown;
-		TryGain(wetNurse, EMDefOf.EM_EmergencyWetNurse);
+		EmergencyWetNurseLastTick[baby.thingIDNumber] = Find.TickManager.TicksGame;
+		TryGainSocial(wetNurse, EMDefOf.EM_EmergencyWetNurse, bioMom ?? baby);
 		if (bioMom != null && !bioMom.Dead && bioMom.needs?.mood != null)
 			TryGainSocial(bioMom, EMDefOf.EM_EmergencyWetNurse, wetNurse);
 	}
@@ -230,7 +231,8 @@ public static class LactationSocialHelper
 	{
 		if (!Enabled || actor?.Map == null || !actor.IsLactating()) return;
 		int now = Find.TickManager.TicksGame;
-		if (_mapTeaMapId == actor.Map.uniqueID && _mapTeaNextTick >= 0 && now < _mapTeaNextTick)
+		if (_mapTeaMapId == actor.Map.uniqueID && _mapTeaLastTick >= 0
+			&& now >= _mapTeaLastTick && now - _mapTeaLastTick < TeaGatherCooldownTicks)
 			return;
 		Room room = actor.GetRoom();
 		if (room == null || room.PsychologicallyOutdoors) return;
@@ -245,7 +247,7 @@ public static class LactationSocialHelper
 		if (peers.Count < 2) return;
 
 		_mapTeaMapId = actor.Map.uniqueID;
-		_mapTeaNextTick = now + TeaGatherCooldownTicks;
+		_mapTeaLastTick = now;
 		for (int i = 0; i < peers.Count; i++)
 		{
 			TryGain(peers[i], EMDefOf.EM_MomTeaChat);

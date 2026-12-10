@@ -35,6 +35,17 @@ public class MentalState_UncontrolledVent : MentalState
 	void TryStartVentJob()
 	{
 		if (pawn?.Map == null || didVent) return;
+		var milk = pawn.CompEquallyMilkable();
+		if (milk != null && milk.Fullness < milk.maxFullness * 0.25f)
+		{
+			didVent = true;
+			RecoverFromState();
+			return;
+		}
+		// 已在挤奶/移动中：勿每 60 tick 自打断
+		if (pawn.CurJobDef == JobDefOf.Milk || pawn.CurJobDef == JobDefOf.Goto)
+			return;
+
 		Building_Milking spot = ExtensionHelper.FindUsableMilkingBuilding(pawn, pawn);
 		if (spot != null && pawn.CanReserveAndReach(spot, PathEndMode.OnCell, Danger.Deadly))
 		{

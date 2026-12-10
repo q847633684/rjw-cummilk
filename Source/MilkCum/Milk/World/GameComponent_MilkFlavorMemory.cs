@@ -1,9 +1,10 @@
 using System.Collections.Generic;
+using RimWorld;
 using Verse;
 
 namespace MilkCum.Milk.World;
 
-/// <summary>认奶：按消费者 thingID 记录主产主与连续天数。见 记忆库/逻辑.md §12.15。</summary>
+/// <summary>认奶 + 乳母累计。见 记忆库/逻辑.md §12.15–12.16。</summary>
 public class GameComponent_MilkFlavorMemory : GameComponent
 {
 	public class Entry : IExposable
@@ -20,7 +21,24 @@ public class GameComponent_MilkFlavorMemory : GameComponent
 		}
 	}
 
+	public class WetNursePair : IExposable
+	{
+		public int nurseId;
+		public int babyId;
+		public int nurseCount;
+
+		public void ExposeData()
+		{
+			Scribe_Values.Look(ref nurseId, "nurseId", 0);
+			Scribe_Values.Look(ref babyId, "babyId", 0);
+			Scribe_Values.Look(ref nurseCount, "nurseCount", 0);
+		}
+	}
+
+	public const int WetNurseThreshold = 10;
+
 	Dictionary<int, Entry> byConsumer = new();
+	List<WetNursePair> wetNursePairs = new();
 
 	public GameComponent_MilkFlavorMemory(Game game) { }
 
@@ -39,10 +57,73 @@ public class GameComponent_MilkFlavorMemory : GameComponent
 
 	public bool TryGet(int consumerId, out Entry e) => byConsumer.TryGetValue(consumerId, out e);
 
+	/// <summary>非生母亲喂完整一次时递增；达阈值确立乳母。</summary>
+	public void RecordNonBioNurse(Pawn wetNurse, Pawn baby)
+	{
+		if (wetNurse == null || baby == null || wetNurse == baby) return;
+		Pawn bioMom = baby.GetMother();
+		if (bioMom == wetNurse) return;
+		int nid = wetNurse.thingIDNumber;
+		int bid = baby.thingIDNumber;
+		WetNursePair pair = null;
+		for (int i = 0; i < wetNursePairs.Count; i++)
+		{
+			if (wetNursePairs[i].nurseId == nid && wetNursePairs[i].babyId == bid)
+			{
+				pair = wetNursePairs[i];
+				break;
+			}
+		}
+		if (pair == null)
+		{
+			pair = new WetNursePair { nurseId = nid, babyId = bid };
+			wetNursePairs.Add(pair);
+		}
+		pair.nurseCount++;
+	}
+
+	public bool IsWetNurseOf(Pawn nurse, Pawn child)
+	{
+		if (nurse == null || child == null) return false;
+		int nid = nurse.thingIDNumber;
+		int bid = child.thingIDNumber;
+		for (int i = 0; i < wetNursePairs.Count; i++)
+		{
+			var p = wetNursePairs[i];
+			if (p.nurseId == nid && p.babyId == bid && p.nurseCount >= WetNurseThreshold)
+				return true;
+		}
+		return false;
+	}
+
+	public bool AreMilkSiblings(Pawn a, Pawn b)
+	{
+		if (a == null || b == null || a == b) return false;
+		int aid = a.thingIDNumber;
+		int bid = b.thingIDNumber;
+		var nursesA = new HashSet<int>();
+		for (int i = 0; i < wetNursePairs.Count; i++)
+		{
+			var p = wetNursePairs[i];
+			if (p.nurseCount < WetNurseThreshold) continue;
+			if (p.babyId == aid) nursesA.Add(p.nurseId);
+		}
+		for (int i = 0; i < wetNursePairs.Count; i++)
+		{
+			var p = wetNursePairs[i];
+			if (p.nurseCount < WetNurseThreshold) continue;
+			if (p.babyId == bid && nursesA.Contains(p.nurseId))
+				return true;
+		}
+		return false;
+	}
+
 	public override void ExposeData()
 	{
 		base.ExposeData();
 		Scribe_Collections.Look(ref byConsumer, "EM.MilkFlavorByConsumer", LookMode.Value, LookMode.Deep);
+		Scribe_Collections.Look(ref wetNursePairs, "EM.WetNursePairs", LookMode.Deep);
 		byConsumer ??= new Dictionary<int, Entry>();
+		wetNursePairs ??= new List<WetNursePair>();
 	}
 }

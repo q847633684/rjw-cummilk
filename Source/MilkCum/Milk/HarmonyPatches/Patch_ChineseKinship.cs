@@ -22,10 +22,10 @@ public static class Patch_ChineseKinship_GetRelationsString
 	static MethodBase TargetMethod() =>
 		AccessTools.Method(typeof(SocialCardUtility), "GetRelationsString");
 
-	/// <summary>用 self+other 重算精细称谓；未启用或无法判定时保留原版 __result。</summary>
+	/// <summary>中式精细称谓；无论语言均附加乳母/乳兄弟姐妹标签。</summary>
 	public static void Postfix(object entry, Pawn selPawnForSocialInfo, ref string __result)
 	{
-		if (!ChineseKinshipHelper.ShouldApply || entry == null || selPawnForSocialInfo == null)
+		if (entry == null || selPawnForSocialInfo == null)
 			return;
 
 		EnsureFields(entry.GetType());
@@ -34,10 +34,13 @@ public static class Patch_ChineseKinship_GetRelationsString
 
 		Pawn other = _otherPawnField.GetValue(entry) as Pawn;
 		var relations = _relationsField.GetValue(entry) as List<PawnRelationDef>;
-		if (other == null || relations == null || relations.Count == 0)
+		if (other == null)
 			return;
 
-		__result = ChineseKinshipHelper.FormatRelationsString(selPawnForSocialInfo, other, relations, __result);
+		if (ChineseKinshipHelper.ShouldApply && relations != null && relations.Count > 0)
+			__result = ChineseKinshipHelper.FormatRelationsString(selPawnForSocialInfo, other, relations, __result);
+		else
+			__result = ChineseKinshipHelper.AppendMilkKinshipLabels(selPawnForSocialInfo, other, __result);
 	}
 
 	static void EnsureFields(System.Type entryType)

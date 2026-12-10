@@ -469,4 +469,19 @@
     <EM.Kin.Bond>羁绊</EM.Kin.Bond>
     <EM.Kin.BondMale>羁绊</EM.Kin.BondMale>
     <EM.Kin.BondFemale>羁绊</EM.Kin.BondFemale>
+    <EM.Kin.WetNurseFemale>wet-nurse</EM.Kin.WetNurseFemale>
+    <EM.Kin.WetNurseMale>wet-nurse</EM.Kin.WetNurseMale>
+    <EM.Kin.MilkSon>milk-son</EM.Kin.MilkSon>
+    <EM.Kin.MilkDaughter>milk-daughter</EM.Kin.MilkDaughter>
+    <EM.Kin.MilkOlderBrother>milk-brother (elder)</EM.Kin.MilkOlderBrother>
+    <EM.Kin.MilkYoungerBrother>milk-brother (younger)</EM.Kin.MilkYoungerBrother>
+    <EM.Kin.MilkOlderSister>milk-sister (elder)</EM.Kin.MilkOlderSister>
+    <EM.Kin.MilkYoungerSister>milk-sister (younger)</EM.Kin.MilkYoungerSister>
+    <EM.FlavorFungoidLabel>fungoid {0}</EM.FlavorFungoidLabel>
+    <EM.FlavorPhytokinLabel>phytokin {0}</EM.FlavorPhytokinLabel>
+    <EM.FlavorAlienLabel>alien {0}</EM.FlavorAlienLabel>
+    <EM.FlavorFungoidInspect>Fungoid dairy: slower spoilage, mild toxin relief when eaten.</EM.FlavorFungoidInspect>
+    <EM.FlavorPhytokinInspect>Phytokin dairy: light refresh when eaten.</EM.FlavorPhytokinInspect>
+    <EM.FlavorAlienInspect>Alien dairy: higher market value; eerie taste for most.</EM.FlavorAlienInspect>
+    <EM.FrozenMilkRequiresGood>Frozen milk pouches require good-or-better stamped human milk.</EM.FrozenMilkRequiresGood>
 </LanguageData>

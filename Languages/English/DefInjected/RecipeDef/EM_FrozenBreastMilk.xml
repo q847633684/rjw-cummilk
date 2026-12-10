@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <EM_PackFrozenBreastMilk.label>pack frozen breast milk</EM_PackFrozenBreastMilk.label>
+  <EM_PackFrozenBreastMilk.description>Seal good-or-better human milk into a frozen pouch. Poor milk is rejected.</EM_PackFrozenBreastMilk.description>
+  <EM_PackFrozenBreastMilk.jobString>Packing frozen milk.</EM_PackFrozenBreastMilk.jobString>
+  <EM_ThawFrozenBreastMilk.label>thaw frozen breast milk</EM_ThawFrozenBreastMilk.label>
+  <EM_ThawFrozenBreastMilk.description>Gently warm a frozen milk pouch back into drinkable human milk, keeping producer stamps.</EM_ThawFrozenBreastMilk.description>
+  <EM_ThawFrozenBreastMilk.jobString>Thawing frozen milk.</EM_ThawFrozenBreastMilk.jobString>
+</LanguageData>

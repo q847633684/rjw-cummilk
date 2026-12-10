@@ -44,6 +44,9 @@ public static class EMDefOf
     public static ThingDef EM_MastitisSalve;
     public static RecipeDef EM_TreatMastitis;
     public static RecipeDef EM_PasteurizeHumanMilk;
+    public static ThingDef EM_FrozenBreastMilk;
+    public static RecipeDef EM_PackFrozenBreastMilk;
+    public static RecipeDef EM_ThawFrozenBreastMilk;
     public static ResearchProjectDef EM_Research_BasicMilking;
     public static ResearchProjectDef EM_Research_MilkingStation;
     public static ResearchProjectDef EM_Research_MilkPipelines;
@@ -110,6 +113,11 @@ public static class EMDefOf
     public static ThoughtDef EM_MilkFlavorUnfamiliar;
     public static ThoughtDef EM_MilkTheftThrill;
     public static ThoughtDef EM_UncontrolledVentShame;
+    public static ThoughtDef EM_KinshipMilkAwkward;
+    public static ThoughtDef EM_WetNurseBond;
+    public static ThoughtDef EM_MilkSiblingBond;
+    public static ThoughtDef EM_PhytokinDairyRefresh;
+    public static ThoughtDef EM_AlienDairyEerie;
     public static MentalStateDef EM_LactationDistress;
     public static MentalStateDef EM_UncontrolledVent;
     public static MentalStateDef EM_RefuseMilking;

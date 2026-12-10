@@ -22,8 +22,8 @@ public class JobDriver_StealMilk : JobDriver
 		yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch);
 		Toil drink = Toils_General.Wait(450);
 		drink.WithProgressBarToilDelay(TargetIndex.A);
-		drink.AddFinishAction(FinishTheft);
 		yield return drink;
+		yield return Toils_General.Do(FinishTheft);
 	}
 
 	void FinishTheft()
@@ -47,6 +47,9 @@ public class JobDriver_StealMilk : JobDriver
 			if (producer != null)
 				LactationSocialHelper.NotifyMilkConsumed(pawn, producer);
 		}
+		float nutri = Milk.GetStatValue(StatDefOf.Nutrition);
+		if (pawn.needs?.food != null && nutri > 0f)
+			pawn.needs.food.CurLevel = UnityEngine.Mathf.Min(pawn.needs.food.MaxLevel, pawn.needs.food.CurLevel + nutri);
 		if (Milk.stackCount > 1) Milk.stackCount--;
 		else Milk.Destroy();
 

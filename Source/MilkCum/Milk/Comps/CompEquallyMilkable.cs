@@ -973,6 +973,9 @@ public class CompEquallyMilkable : CompMilkable
                     if (milkQ >= 0f)
                         compShowProducer.milkQuality = milkQ;
                     LactationPhysiologyHelper.ApplyColostrumStamp(compShowProducer, this);
+                    var fo = CompShowProducer.FlavorFromDef(ResourceDef);
+                    if (fo != MilkFlavorOrigin.None)
+                        compShowProducer.ApplyFlavorStamp(fo);
                 }
                 thing.stackCount = stack;
                 if (milkingSpot != null)

@@ -88,6 +88,34 @@ public static class MilkQualityHelper
 		var show = food.TryGetComp<CompShowProducer>();
 		if (show != null && show.isColostrum)
 			LactationPhysiologyHelper.TryGiveColostrumImmunity(ingester, true);
+		ApplyFlavorIngestEffects(ingester, show);
+	}
+
+	/// <summary>异种风味饮用效果。见 记忆库/逻辑.md §12.16。</summary>
+	public static void ApplyFlavorIngestEffects(Pawn ingester, CompShowProducer show)
+	{
+		if (ingester?.health == null || show == null) return;
+		switch (show.flavorOrigin)
+		{
+			case MilkFlavorOrigin.Fungoid:
+			{
+				var toxic = ingester.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.ToxicBuildup);
+				if (toxic != null)
+					toxic.Severity = Mathf.Max(0f, toxic.Severity - 0.05f);
+				break;
+			}
+			case MilkFlavorOrigin.Phytokin:
+				if (ingester.needs?.rest != null)
+					ingester.needs.rest.CurLevel = Mathf.Min(ingester.needs.rest.MaxLevel, ingester.needs.rest.CurLevel + 0.05f);
+				if (EMDefOf.EM_PhytokinDairyRefresh != null)
+					ingester.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_PhytokinDairyRefresh);
+				break;
+			case MilkFlavorOrigin.Alien:
+				if (EMDefOf.EM_AlienDairyEerie != null
+					&& !IdeoIntegration.HasPrecept(ingester, "EM_Milking_RanchUtility"))
+					ingester.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_AlienDairyEerie);
+				break;
+		}
 	}
 
 	/// <summary>婴儿/幼体不可食用已盖章的劣质奶制品。</summary>

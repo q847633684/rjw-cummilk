@@ -117,30 +117,96 @@ public static class ChineseKinshipHelper
 		return false;
 	}
 
-	/// <summary>按社交卡规则拼接多条关系称谓（中文用顿号）。</summary>
+	/// <summary>
+	/// 姻亲 / 远亲（大伯子/姑嫂/岳父母/叔伯姑姨/堂表/侄甥等），排除伴侣与直系父母子女/同胞。
+	/// </summary>
+	public static bool IsInLawOrExtendedKin(Pawn a, Pawn b)
+	{
+		if (a == null || b == null || a == b) return false;
+		if (LovePartnerRelationUtility.LovePartnerRelationExists(a, b)) return false;
+		if (a.relations == null) return false;
+		EnsureExtraDefs();
+		if (a.relations.DirectRelationExists(PawnRelationDefOf.Parent, b)
+			|| a.relations.DirectRelationExists(PawnRelationDefOf.Child, b)
+			|| a.relations.DirectRelationExists(PawnRelationDefOf.Sibling, b)
+			|| a.relations.DirectRelationExists(PawnRelationDefOf.HalfSibling, b)
+			|| b.relations.DirectRelationExists(PawnRelationDefOf.Parent, a)
+			|| b.relations.DirectRelationExists(PawnRelationDefOf.Child, a))
+			return false;
+
+		foreach (PawnRelationDef def in a.GetRelations(b))
+		{
+			if (def == null) continue;
+			if (def == _parentInLaw || def == _childInLaw || def == _siblingInLaw
+				|| def == _stepparent || def == _stepchild
+				|| def == PawnRelationDefOf.UncleOrAunt
+				|| def == PawnRelationDefOf.NephewOrNiece
+				|| def == PawnRelationDefOf.Cousin
+				|| def == _cousinOnceRemoved || def == _secondCousin
+				|| def == PawnRelationDefOf.GranduncleOrGrandaunt
+				|| def == _grandnephewOrGrandniece
+				|| def == PawnRelationDefOf.Kin)
+				return true;
+		}
+		return false;
+	}
+
+	/// <summary>按社交卡规则拼接多条关系称谓（中文用顿号）；并附加乳母/乳兄弟姐妹标签。</summary>
 	public static string FormatRelationsString(Pawn self, Pawn other, List<PawnRelationDef> relations, string fallback)
 	{
-		if (!ShouldApply || self == null || other == null || relations == null || relations.Count == 0)
-			return fallback;
-
 		string text = null;
-		for (int i = 0; i < relations.Count; i++)
+		if (ShouldApply && self != null && other != null && relations != null && relations.Count > 0)
 		{
-			PawnRelationDef def = relations[i];
-			string piece;
-			if (!TryGetChineseRelationLabel(self, other, def, out piece) || string.IsNullOrEmpty(piece))
+			for (int i = 0; i < relations.Count; i++)
 			{
-				piece = i == 0
-					? def.GetGenderSpecificLabelCap(other)
-					: def.GetGenderSpecificLabel(other);
+				PawnRelationDef def = relations[i];
+				string piece;
+				if (!TryGetChineseRelationLabel(self, other, def, out piece) || string.IsNullOrEmpty(piece))
+				{
+					piece = i == 0
+						? def.GetGenderSpecificLabelCap(other)
+						: def.GetGenderSpecificLabel(other);
+				}
+
+				if (string.IsNullOrEmpty(piece))
+					continue;
+				text = text == null ? piece : text + "、" + piece;
 			}
-
-			if (string.IsNullOrEmpty(piece))
-				continue;
-			text = text == null ? piece : text + "、" + piece;
 		}
+		else
+			text = fallback;
 
+		text = AppendMilkKinshipLabels(self, other, string.IsNullOrEmpty(text) ? fallback : text);
 		return string.IsNullOrEmpty(text) ? fallback : text;
+	}
+
+	/// <summary>附加乳母/乳子/乳兄弟姐妹称谓（中英键）。</summary>
+	public static string AppendMilkKinshipLabels(Pawn self, Pawn other, string text)
+	{
+		if (self == null || other == null) return text;
+		var gc = MilkCum.Milk.World.GameComponent_MilkFlavorMemory.Get();
+		if (gc == null) return text;
+		string sep = ShouldApply ? "、" : ", ";
+		void Add(string key)
+		{
+			string lab = key.Translate().ToString();
+			if (string.IsNullOrEmpty(lab)) return;
+			if (!string.IsNullOrEmpty(text) && text.Contains(lab)) return;
+			text = string.IsNullOrEmpty(text) ? lab : text + sep + lab;
+		}
+		if (gc.IsWetNurseOf(other, self))
+			Add(other.gender == Gender.Female ? "EM.Kin.WetNurseFemale" : "EM.Kin.WetNurseMale");
+		if (gc.IsWetNurseOf(self, other))
+			Add(other.gender == Gender.Female ? "EM.Kin.MilkDaughter" : "EM.Kin.MilkSon");
+		if (gc.AreMilkSiblings(self, other))
+		{
+			bool otherOlder = other.ageTracker.AgeBiologicalYearsFloat >= self.ageTracker.AgeBiologicalYearsFloat;
+			if (other.gender == Gender.Female)
+				Add(otherOlder ? "EM.Kin.MilkOlderSister" : "EM.Kin.MilkYoungerSister");
+			else
+				Add(otherOlder ? "EM.Kin.MilkOlderBrother" : "EM.Kin.MilkYoungerBrother");
+		}
+		return text;
 	}
 
 	static void EnsureExtraDefs()

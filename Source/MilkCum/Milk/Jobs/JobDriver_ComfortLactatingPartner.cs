@@ -10,14 +10,12 @@ public class JobDriver_ComfortLactatingPartner : JobDriver
 {
 	Pawn Partner => (Pawn)TargetA.Thing;
 
-	public override bool TryMakePreToilReservations(bool errorOnFailed)
-		=> pawn.Reserve(Partner, job, 1, -1, null, errorOnFailed);
+	public override bool TryMakePreToilReservations(bool errorOnFailed) => true;
 
 	protected override IEnumerable<Toil> MakeNewToils()
 	{
 		this.FailOnDespawnedOrNull(TargetIndex.A);
-		this.FailOn(() => !LactationSocialHelper.CanOfferComfort(pawn, Partner)
-			&& !LactationSocialHelper.IsActivelyNursingOrMilking(Partner));
+		this.FailOn(() => Partner.Dead || Partner.Downed || Partner.Map != pawn.Map || !Partner.IsLactating());
 		yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
 		Toil wait = Toils_General.Wait(1500);
 		wait.socialMode = RandomSocialMode.SuperActive;
@@ -25,7 +23,8 @@ public class JobDriver_ComfortLactatingPartner : JobDriver
 		{
 			pawn.rotationTracker?.FaceCell(Partner.Position);
 		};
-		wait.AddFinishAction(() => LactationSocialHelper.ComfortPartnerFinish(pawn, Partner));
 		yield return wait;
+		// 仅完整读条后结算，避免打断白嫖
+		yield return Toils_General.Do(() => LactationSocialHelper.ComfortPartnerFinish(pawn, Partner));
 	}
 }
