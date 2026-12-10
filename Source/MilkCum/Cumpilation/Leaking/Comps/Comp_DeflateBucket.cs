@@ -11,6 +11,7 @@ using Verse.Noise;
 using RimWorld.QuestGen;
 using rjw;
 using Cumpilation.Cumflation;
+using MilkCum.Milk.Helpers;
 
 namespace Cumpilation.Leaking
 {
@@ -25,6 +26,12 @@ namespace Cumpilation.Leaking
             if (!selPawn.health.hediffSet.HasHediff(DefOfs.Cumpilation_Cumflation))
             {
                 yield return new FloatMenuOption("EM.DeflateIntoNotInflated".Translate(parent.Label), null);
+                yield break;
+            }
+            if (!GenitalAccess.Can(GenitalAccessKind.Deflate, selPawn, selPawn, out string fail))
+            {
+                yield return new FloatMenuOption(
+                    "EM.DeflateInto".Translate(parent.Label) + ": " + fail.Translate(), null);
                 yield break;
             }
             yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption("EM.DeflateInto".Translate(parent.Label), delegate

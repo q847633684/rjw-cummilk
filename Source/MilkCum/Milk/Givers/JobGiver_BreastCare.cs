@@ -1,4 +1,5 @@
 using MilkCum.Core;
+using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
 using Verse;
@@ -14,8 +15,7 @@ public class JobGiver_BreastCare : ThinkNode_JobGiver
 		if (!LactationSocialHelper.Enabled || EMDefOf.EM_BreastCare == null) return null;
 		if (!LactationSocialHelper.CanSelfBreastCare(pawn)) return null;
 		if (RjwBondageHelper.WearingArmbinder(pawn)) return null;
-		// 胸部锁具：自护也须持钥（或未锁）
-		if (!RjwBondageHelper.CanAccessBreasts(pawn, pawn, out _)) return null;
+		if (!BreastAccess.Can(BreastAccessKind.BreastCare, pawn, pawn, out _)) return null;
 		if (!pawn.CanReserve(pawn)) return null;
 		IntVec3 spot = ExtensionHelper.FindPrivateNursingSpot(pawn, null, pawn.Position);
 		Job job = JobMaker.MakeJob(EMDefOf.EM_BreastCare, pawn);

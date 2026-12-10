@@ -38,7 +38,7 @@ public class JobGiver_BreastFeedAdult : JobGiver_EqualBreastfeed
         }
         if (baby.mindState?.AutofeedSetting(mom) == AutofeedMode.Never)
             return false;
-        if (!RjwBondageHelper.CanAccessBreasts(mom, mom, out _))
+        if (!BreastAccess.Can(BreastAccessKind.BreastfeedSelf, mom, mom, out _))
             return false;
         if (mom.IsHardBusyForCasualNursing() || !mom.CanCasuallyInteractNow(false, true))
             return false;

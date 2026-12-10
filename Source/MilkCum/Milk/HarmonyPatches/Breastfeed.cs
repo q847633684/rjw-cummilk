@@ -5,7 +5,9 @@ using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
 using MilkCum.Core;
+using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
+using MilkCum.RJW;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -234,6 +236,24 @@ public static class ChildcareUtility_Patch
         return codes.AsEnumerable();
     }
     // CanFeedBaby 同时覆盖瓶喂与亲喂；吸奶名单限制放在 ChildcareHelper / CanMomBreastfeedBabyNow，勿在此拦截瓶喂。
+
+    /// <summary>人类原版保育派工预检：胸部密封 / 带锁泵开着且无钥关不了泵 → 不派工，避免秒失败环。</summary>
+    [HarmonyPostfix]
+    [HarmonyPatch(nameof(ChildcareUtility.CanMomBreastfeedBabyNow))]
+    public static void CanMomBreastfeedBabyNow_Postfix(Pawn mom, Pawn baby, ref bool __result)
+    {
+        if (!__result || mom == null) return;
+        try
+        {
+            if (!BreastAccess.Can(BreastAccessKind.BreastfeedSelf, mom, mom, out _))
+                __result = false;
+        }
+        catch (Exception ex)
+        {
+            Log.Warning($"[MilkCum] CanMomBreastfeedBabyNow postfix: {ex.Message}");
+        }
+    }
+
     /// <summary>
     /// Allow suckle to gain energy instead of nutrition, bypass vanilla suckle
     /// </summary>

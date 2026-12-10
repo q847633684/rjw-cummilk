@@ -108,9 +108,9 @@ public class JobDriver_EquallyMilk : JobDriver_Milk
                 yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
             wait.initAction = delegate { workTotal = GetWorkTotal(); };
         }
-        this.FailOn(() => BondageMilkingToils.ShouldFailBreastLocked(pawn, Target));
-        foreach (Toil unlock in BondageMilkingToils.MaybeTempUnlock(pawn, Target, this))
-            yield return unlock;
+        this.FailOn(() => BreastAccess.ShouldFail(pawn, Target));
+        foreach (Toil prep in BreastAccess.Prepare(pawn, Target, this))
+            yield return prep;
         wait.WithEffect(EMDefOf.EM_Milk, useMachineCell ? TargetIndex.B : TargetIndex.A);
         wait.tickAction = delegate
         {

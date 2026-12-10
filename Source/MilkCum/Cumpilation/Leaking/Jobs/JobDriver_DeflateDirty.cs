@@ -29,8 +29,9 @@ namespace Cumpilation.Leaking
                     pawn.health.RemoveHediff(pawn.health.hediffSet.GetFirstHediffOfDef(DefOfs.Deflating));
             });
             yield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.OnCell);
-            foreach (Toil unlock in BondageMilkingToils.MaybeTempUnlockGenital(pawn, pawn, this))
-                yield return unlock;
+            this.FailOn(() => GenitalAccess.ShouldFail(pawn, pawn));
+            foreach (Toil prep in GenitalAccess.Prepare(pawn, pawn, this))
+                yield return prep;
             cumflationHediff = CumflationUtility.GetOrCreateCumflationHediff(pawn);
             float initialSeverity = Mathf.Max(0.01f, cumflationHediff?.Severity ?? 0.01f);
             deflateRate = 1f;

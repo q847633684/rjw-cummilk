@@ -350,28 +350,6 @@ public static class RjwBondageHelper
 			dst.Add(pump);
 	}
 
-	public static bool NeedsKeyUnlockToil(Pawn actor, Pawn wearer)
-	{
-		Apparel bra = GetWornBreastChastityBra(wearer);
-		if (bra != null && IsBraPhysicallyLocked(wearer)
-			&& !IsTemporarilyUnlocked(bra, actor) && HasMatchingHolokey(actor, bra))
-			return true;
-		Apparel pump = GetWornLockedPortablePump(wearer);
-		if (pump == null) return false;
-		Comp_PortableBreastPump comp = pump.TryGetComp<Comp_PortableBreastPump>();
-		return comp != null && !comp.AutoPump && !IsTemporarilyUnlockedAny(pump)
-			&& !IsTemporarilyUnlocked(pump, actor) && HasMatchingHolokey(actor, pump);
-	}
-
-	/// <summary>兼容旧调用：返回第一件待开锁密封件。</summary>
-	public static Apparel BraNeedingUnlock(Pawn wearer)
-	{
-		Apparel bra = GetWornBreastChastityBra(wearer);
-		if (bra != null && IsBraPhysicallyLocked(wearer)) return bra;
-		if (IsLockedPumpSealed(wearer)) return GetWornLockedPortablePump(wearer);
-		return bra;
-	}
-
 	public static void TryGiveKeyholderRelief(Pawn keyholder, Pawn locked)
 	{
 		if (keyholder == null || locked == null || EMDefOf.EM_KeyholderExclusiveRelief == null) return;

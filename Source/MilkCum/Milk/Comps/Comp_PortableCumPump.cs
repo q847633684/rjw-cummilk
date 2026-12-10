@@ -29,6 +29,41 @@ public class Comp_PortableCumPump : ThingComp
 	public bool AutoPump => autoPump;
 	public bool IsLockedPump => IsLockedPumpDef();
 
+	/// <summary>穿戴中的便携吸精泵（无锁或带锁）。</summary>
+	public static Apparel GetWornCumPump(Pawn p)
+	{
+		if (p?.apparel?.WornApparel == null) return null;
+		for (int i = 0; i < p.apparel.WornApparel.Count; i++)
+		{
+			Apparel a = p.apparel.WornApparel[i];
+			if (a?.TryGetComp<Comp_PortableCumPump>() != null)
+				return a;
+		}
+		return null;
+	}
+
+	/// <summary>泄精/手术前须能关泵。无锁任何人可关；带锁开着须 Holokey。</summary>
+	public static bool CanActorStopCumPumpForAccess(Pawn wearer, Pawn actor)
+	{
+		Apparel pump = GetWornCumPump(wearer);
+		if (pump == null) return true;
+		Comp_PortableCumPump comp = pump.TryGetComp<Comp_PortableCumPump>();
+		if (comp == null || !comp.autoPump) return true;
+		if (!comp.IsLockedPumpDef()) return true;
+		return actor != null && RjwBondageHelper.HasMatchingHolokey(actor, pump);
+	}
+
+	public static bool TryStopCumPumpForAccess(Pawn wearer, Pawn actor)
+	{
+		if (!CanActorStopCumPumpForAccess(wearer, actor)) return false;
+		Apparel pump = GetWornCumPump(wearer);
+		if (pump == null) return true;
+		Comp_PortableCumPump comp = pump.TryGetComp<Comp_PortableCumPump>();
+		if (comp == null || !comp.autoPump) return true;
+		comp.autoPump = false;
+		return true;
+	}
+
 	public override void PostExposeData()
 	{
 		base.PostExposeData();
@@ -183,46 +218,30 @@ public class Comp_PortableCumPump : ThingComp
 		return g;
 	}
 
+	/// <summary>无锁自管；带锁仅当前选中或穿戴者本人且过 <see cref="GenitalAccessKind.TogglePump"/>（不扫全图）。</summary>
 	bool TryAuthorizeToggle(Pawn wearer, out string failKey)
 	{
 		failKey = null;
 		if (!IsLockedPumpDef())
 			return true;
-		if (wearer == null || parent is not Apparel pump)
+		if (wearer == null)
 		{
 			failKey = "EM.PortableCumPumpToggleDenied";
 			return false;
 		}
-		if (FindLockedToggleOperator(wearer, pump) == null)
-		{
-			failKey = "EM.PortableCumPumpNeedKeyOperator";
-			return false;
-		}
-		return true;
-	}
-
-	public static bool CanOperateLockedCumPump(Pawn op, Pawn wearer, Apparel pump)
-	{
-		if (op == null || wearer == null || pump == null || op.Destroyed || wearer.Destroyed) return false;
-		if (!RjwBondageHelper.HasMatchingHolokey(op, pump)) return false;
-		// 开关只认机挤白名单，不过胸部密封门（吸精泵尤其不能被罩误伤）
-		if (op == wearer)
-			return wearer.CompEquallyMilkable()?.MilkSettings?.allowSelfMachine ?? false;
-		return ExtensionHelper.IsAllowedMachineMilker(wearer, op);
-	}
-
-	/// <summary>仅当前选中小人或穿戴者本人；不扫全图，避免隔空遥控。</summary>
-	Pawn FindLockedToggleOperator(Pawn wearer, Apparel pump)
-	{
 		if (Find.Selector?.SelectedPawns != null)
 		{
 			for (int i = 0; i < Find.Selector.SelectedPawns.Count; i++)
 			{
 				Pawn p = Find.Selector.SelectedPawns[i];
-				if (CanOperateLockedCumPump(p, wearer, pump)) return p;
+				if (GenitalAccess.Can(GenitalAccessKind.TogglePump, p, wearer, out failKey))
+					return true;
 			}
 		}
-		if (CanOperateLockedCumPump(wearer, wearer, pump)) return wearer;
-		return null;
+		if (GenitalAccess.Can(GenitalAccessKind.TogglePump, wearer, wearer, out failKey))
+			return true;
+		if (failKey.NullOrEmpty())
+			failKey = "EM.PortableCumPumpNeedKeyOperator";
+		return false;
 	}
 }

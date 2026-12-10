@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using MilkCum.Milk.Helpers;
-using MilkCum.RJW;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -24,7 +23,7 @@ public class JobDriver_ActiveSuckle : JobDriver
     {
         this.FailOnDestroyedOrNull(TargetIndex.A);
         this.FailOn(() => TargetUnavailableOrTooFar());
-        this.FailOn(() => BondageMilkingToils.ShouldFailBreastLocked(pawn, Target));
+        this.FailOn(() => BreastAccess.ShouldFail(pawn, Target));
         if (HasPrivateSpot)
         {
             yield return SendPartnerToPrivateSpot();
@@ -42,8 +41,8 @@ public class JobDriver_ActiveSuckle : JobDriver
                 .FailOnSomeonePhysicallyInteracting(TargetIndex.A)
                 .FailOn(() => TargetUnavailableOrTooFar());
         }
-        foreach (Toil unlock in BondageMilkingToils.MaybeTempUnlock(pawn, Target, this))
-            yield return unlock;
+        foreach (Toil prep in BreastAccess.Prepare(pawn, Target, this))
+            yield return prep;
         yield return ChildcareHelper.ActiveSuckle(Target, this.pawn, ReadyForNextToil);
     }
 

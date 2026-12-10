@@ -8,7 +8,6 @@ using UnityEngine;
 using RimWorld.Planet;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
-using MilkCum.RJW;
 using static RimWorld.ChildcareUtility;
 
 namespace MilkCum.Milk.Helpers;
@@ -18,7 +17,7 @@ public static class ChildcareHelper
     public static bool CanBreastfeedNow(this Pawn mom, Pawn baby, out BreastfeedFailReason? reason)
     {
         if (!mom.CanBreastfeedEver(baby)) { reason = null; return false; }
-        // 锁具权限不在此判断：哺乳看 mom 自钥、主动吸奶看发起者持钥，由菜单/JobGiver 调 CanAccessBreasts。
+        // 锁具权限不在此判断：哺乳/吸奶由菜单/JobGiver/`CanMomBreastfeedBabyNow` 走 BreastAccess。
         // 原版 JobDriver_Breastfeed 经 Breastfeed toil 内临时开锁（有钥才能扣池）。
         if (!baby.IsAdult())
         {
@@ -85,8 +84,8 @@ public static class ChildcareHelper
         List<Apparel> unlockedSeals = new(2);
         toil.initAction = delegate
         {
-            // 原版亲喂 / Forced 共用：持配对钥则临时开锁，否则 FailOn 拦
-            BeginFeederBreastSeals(pawn, unlockedSeals);
+            // 原版亲喂无 Wait：即时关泵+开锁。Forced 先 Prepare 读条时此处多为空操作。
+            BreastAccess.TryBeginImmediateSession(pawn, pawn, unlockedSeals);
             if (baby.IsAdult())
             {
                 // 成年人：原地等，不抱、不躺婴儿姿势
@@ -99,32 +98,10 @@ public static class ChildcareHelper
                     baby.jobs.posture = PawnPosture.LayingInBed;
             }
         };
-        toil.FailOn(() => BondageMilkingToils.ShouldFailBreastLocked(pawn, pawn));
-        toil.AddFinishAction(delegate { EndFeederBreastSeals(unlockedSeals); });
+        toil.FailOn(() => BreastAccess.ShouldFail(pawn, pawn));
+        toil.AddFinishAction(delegate { BreastAccess.EndImmediateSession(unlockedSeals); });
         toil.AddBreastfeedActions(pawn, baby, readyForNextToil, pinFeeder: false);
         return toil;
-    }
-
-    static void BeginFeederBreastSeals(Pawn feeder, List<Apparel> unlocked)
-    {
-        unlocked.Clear();
-        RjwBondageHelper.CollectSealsNeedingUnlock(feeder, feeder, unlocked);
-        for (int i = 0; i < unlocked.Count; i++)
-        {
-            Apparel gear = unlocked[i];
-            if (gear == null || gear.Destroyed) continue;
-            RjwBondageHelper.BeginTemporaryUnlock(gear, feeder);
-        }
-        if (unlocked.Count > 0)
-            RjwBondageHelper.TryGiveKeyholderRelief(feeder, feeder);
-    }
-
-    static void EndFeederBreastSeals(List<Apparel> unlocked)
-    {
-        if (unlocked == null) return;
-        for (int i = 0; i < unlocked.Count; i++)
-            RjwBondageHelper.EndTemporaryUnlock(unlocked[i]);
-        unlocked.Clear();
     }
 
     internal static Toil ActiveSuckle(Pawn pawn, Pawn baby, Action readyForNextToil)

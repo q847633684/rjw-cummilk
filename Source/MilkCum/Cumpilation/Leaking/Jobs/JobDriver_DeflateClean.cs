@@ -41,8 +41,9 @@ namespace Cumpilation.Leaking
                 }
             });
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.OnCell);
-            foreach (Toil unlock in BondageMilkingToils.MaybeTempUnlockGenital(pawn, pawn, this))
-                yield return unlock;
+            this.FailOn(() => GenitalAccess.ShouldFail(pawn, pawn));
+            foreach (Toil prep in GenitalAccess.Prepare(pawn, pawn, this))
+                yield return prep;
             cumflationHediff = CumflationUtility.GetOrCreateCumflationHediff(pawn);
             float initialSeverity = Mathf.Max(0.01f, cumflationHediff?.Severity ?? 0.01f);
             deflateRate = (TargetA.Thing?.TryGetComp<Comp_DeflateBucket>()?.deflateRate ?? TargetA.Thing?.TryGetComp<Comp_DeflateClean>()?.deflateRate) ?? 1f;

@@ -63,7 +63,7 @@ public class WorkGiver_EquallyMilk : WorkGiver_Milk
 			return false;
 		}
 
-		if (!RjwBondageHelper.CanAccessBreasts(pawn, target, out string braFail))
+		if (!BreastAccess.CanReachBreasts(pawn, target, out string braFail))
 		{
 			if (forced)
 				JobFailReason.Is(braFail.Translate());

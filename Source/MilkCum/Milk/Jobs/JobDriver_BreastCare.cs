@@ -24,13 +24,13 @@ public class JobDriver_BreastCare : JobDriver
 		this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
 		this.FailOn(() => Patient.Dead || !Patient.IsLactating());
 		this.FailOn(() => RjwBondageHelper.WearingArmbinder(pawn));
-		this.FailOn(() => BondageMilkingToils.ShouldFailBreastLocked(pawn, Patient));
+		this.FailOn(() => BreastAccess.ShouldFail(pawn, Patient));
 		if (Patient != pawn)
 			yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch);
 		else if (HasPrivateSpot)
 			yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
-		foreach (Toil unlock in BondageMilkingToils.MaybeTempUnlock(pawn, Patient, this))
-			yield return unlock;
+		foreach (Toil prep in BreastAccess.Prepare(pawn, Patient, this))
+			yield return prep;
 		Toil wait = Toils_General.Wait(1500);
 		wait.WithProgressBarToilDelay(TargetIndex.A);
 		yield return wait;

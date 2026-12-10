@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using MilkCum.Core;
+using MilkCum.Milk.Comps;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -87,7 +88,7 @@ public static class MenuHelper
 		if (pawn == null) { yield break; }
 		// 右键哺乳：产主自钥（或未锁）；未开锁扣池仍由 DrainForConsume 兜底，派工带开锁 toil
 		if (actor.CanBreastfeedNow(pawn, out _)
-			&& MilkCum.RJW.RjwBondageHelper.CanAccessBreasts(actor, actor, out _))
+			&& BreastAccess.Can(BreastAccessKind.BreastfeedSelf, actor, actor, out _))
 		{
 			yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(Lang.Join(Lang.Breastfeed, pawn.LabelShort), delegate
 				{
@@ -95,10 +96,10 @@ public static class MenuHelper
 				}, actor.MilkDef()), actor, pawn);
 		}
 		string suckleText = Lang.Join(ThingDefOf.Beer.ingestible.ingestCommandString.Replace("{0}", "SomeonesRoom".Translate().Replace("{PAWN_labelShort}", pawn.LabelShort).Replace("{1}", Lang.Milk)));
-		// 主动吸奶：产主拒挤时不提供；锁具看吸奶发起者 actor 是否持钥
+		// 主动吸奶：拒挤另拦；名单在 CanBreastfeedNow/Allowed；锁具走 BreastAccess.Contact
 		if (!LactationSocialHelper.IsRefusingMilking(pawn)
 			&& pawn.CanBreastfeedNow(actor, out _)
-			&& MilkCum.RJW.RjwBondageHelper.CanAccessBreasts(actor, pawn, out _))
+			&& BreastAccess.CanReachBreasts(actor, pawn, out _))
 		{
 			yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(suckleText, delegate
 			{

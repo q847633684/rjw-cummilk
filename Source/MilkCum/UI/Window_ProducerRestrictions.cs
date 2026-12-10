@@ -421,7 +421,7 @@ public class Window_ProducerRestrictions : Window
 			Rect handRect = new(inRect.x, y, SelfCheckW, SelfBarH);
 			Rect machRect = new(inRect.x + SelfCheckW + 16f, y, SelfCheckW, SelfBarH);
 			bool armBound = RjwBondageHelper.WearingArmbinder(producer);
-			bool selfCanAccess = RjwBondageHelper.CanAccessBreasts(producer, producer, out _);
+			bool selfCanAccess = BreastAccess.CanReachBreasts(producer, producer, out _);
 			bool handLockedUi = armBound || !selfCanAccess;
 			bool machLockedUi = !selfCanAccess;
 			bool hand = handLockedUi ? false : ms.allowSelfHand;
@@ -438,8 +438,7 @@ public class Window_ProducerRestrictions : Window
 			string machTip = "EM.RestrictSelfMachineTip".Translate();
 			if (machLockedUi)
 				machTip += "\n" + "EM.RestrictSelfMachineLockedTip".Translate();
-			else if (selfCanAccess && (RjwBondageHelper.GetWornBreastChastityBra(producer) != null
-				|| RjwBondageHelper.IsLockedPumpSealed(producer)))
+			else if (selfCanAccess && BreastAccess.WearerHasAccessGate(producer))
 				machTip += "\n" + "EM.RestrictSelfMachineKeyTip".Translate();
 			TooltipHandler.TipRegion(handRect, handTip);
 			TooltipHandler.TipRegion(machRect, machTip);
@@ -502,21 +501,21 @@ public class Window_ProducerRestrictions : Window
 		Breastfeed bfHead = PolicyFor(producer, out bool overseerBfHead);
 		if (showMilk)
 		{
-			bool BraAllows(Pawn p) => RjwBondageHelper.CanAccessBreasts(p, producer, out _);
+			bool ReachAllows(Pawn p) => BreastAccess.CanReachBreasts(p, producer, out _);
 			DrawHeaderCheck(ref cx, head.y,
 				"EM.RestrictColSuckle".Translate(), "EM.WhoCanSuckleFromMe".Translate(),
 				comp.allowedSucklers,
-				p => BraAllows(p) && (IsSucklerCandidate(p, bfHead, overseerBfHead) || (comp.allowedSucklers?.Contains(p) ?? false)));
+				p => ReachAllows(p) && (IsSucklerCandidate(p, bfHead, overseerBfHead) || (comp.allowedSucklers?.Contains(p) ?? false)));
 			DrawHeaderCheck(ref cx, head.y,
 				"EM.RestrictColHand".Translate(), "EM.RestrictColHandTip".Translate(),
 				comp.allowedHandMilkers,
-				p => BraAllows(p) && (IsMilkerCandidate(p)
+				p => ReachAllows(p) && (IsMilkerCandidate(p)
 					|| (comp.allowedHandMilkers?.Contains(p) ?? false)
 					|| (comp.allowedMachineMilkers?.Contains(p) ?? false)));
 			DrawHeaderCheck(ref cx, head.y,
 				"EM.RestrictColMachine".Translate(), "EM.RestrictColMachineTip".Translate(),
 				comp.allowedMachineMilkers,
-				p => BraAllows(p) && (IsMilkerCandidate(p)
+				p => ReachAllows(p) && (IsMilkerCandidate(p)
 					|| (comp.allowedHandMilkers?.Contains(p) ?? false)
 					|| (comp.allowedMachineMilkers?.Contains(p) ?? false)));
 		}
@@ -568,9 +567,8 @@ public class Window_ProducerRestrictions : Window
 			float checkX = row.xMax - checksW;
 			if (showMilk)
 			{
-				bool sealPresent = RjwBondageHelper.GetWornBreastChastityBra(producer) != null
-					|| RjwBondageHelper.IsLockedPumpSealed(producer);
-				bool braLockedRow = sealPresent && !RjwBondageHelper.CanAccessBreasts(p, producer, out _);
+				bool sealPresent = BreastAccess.WearerHasAccessGate(producer);
+				bool braLockedRow = BreastAccess.UiLocksOther(producer, p);
 				bool hasKey = sealPresent && !braLockedRow;
 				string braTip = !sealPresent
 					? null

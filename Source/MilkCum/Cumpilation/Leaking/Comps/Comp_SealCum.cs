@@ -47,12 +47,12 @@ namespace Cumpilation.Leaking
             return canDeflate;
         }
 
-        /// <summary>AI/派工：未封精且允许，或封精但持齐配对钥可临时开锁。</summary>
+        /// <summary>AI/派工：允许泄精 + GenitalAccess（封精钥 / 关吸精泵）。</summary>
         public bool CanStartDeflateJob()
         {
             if (!canDeflate) return false;
-            if (!BlocksLeakByChastity()) return true;
-            return parent is Pawn p && MilkCum.RJW.RjwBondageHelper.CanUnlockAllGenitalSeals(p, p);
+            return parent is Pawn p
+                && MilkCum.Milk.Helpers.GenitalAccess.Can(MilkCum.Milk.Helpers.GenitalAccessKind.Deflate, p, p, out _);
         }
 
         public void SetSealed(bool value) { cumSealed = value; }

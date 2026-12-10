@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Cumpilation.Cumflation;
 using Cumpilation.Gathering;
+using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
 using RimWorld;
 using rjw;
@@ -30,31 +31,15 @@ namespace Cumpilation.Leaking
 		{
 			if (pawn == null || billDoer == null) return;
 
-			List<Apparel> unlocked = null;
-			if (RjwBondageHelper.WearingGenitalChastity(pawn))
+			var unlocked = new List<Apparel>(2);
+			if (!GenitalAccess.TryBeginImmediateSession(billDoer, pawn, unlocked))
 			{
-				if (!RjwBondageHelper.CanUnlockAllGenitalSeals(billDoer, pawn))
-				{
-					Messages.Message("EM.FailGenitalChastityLocked".Translate(), pawn, MessageTypeDefOf.RejectInput, false);
-					return;
-				}
-				unlocked = new List<Apparel>(2);
-				RjwBondageHelper.CollectGenitalSealsNeedingUnlock(billDoer, pawn, unlocked);
-				for (int i = 0; i < unlocked.Count; i++)
-				{
-					Apparel gear = unlocked[i];
-					if (gear == null || gear.Destroyed) continue;
-					RjwBondageHelper.BeginTemporaryUnlock(gear, billDoer);
-				}
-				if (unlocked.Count > 0)
-					RjwBondageHelper.TryGiveKeyholderRelief(billDoer, pawn);
+				Messages.Message("EM.FailGenitalChastityLocked".Translate(), pawn, MessageTypeDefOf.RejectInput, false);
+				return;
 			}
 
 			try
 			{
-				if (RjwBondageHelper.WearingGenitalChastity(pawn))
-					return;
-
 				Hediff cumflationHediff = CumflationUtility.TryGetCumflationHediff(pawn);
 				if (cumflationHediff == null || cumflationHediff.Severity <= 0f)
 					return;
@@ -76,11 +61,7 @@ namespace Cumpilation.Leaking
 			}
 			finally
 			{
-				if (unlocked != null)
-				{
-					for (int i = 0; i < unlocked.Count; i++)
-						RjwBondageHelper.EndTemporaryUnlock(unlocked[i]);
-				}
+				GenitalAccess.EndImmediateSession(unlocked);
 			}
 		}
 

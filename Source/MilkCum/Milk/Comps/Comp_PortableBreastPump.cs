@@ -35,6 +35,46 @@ public class Comp_PortableBreastPump : ThingComp
 	public bool AutoPump => autoPump;
 	public bool IsLockedPump => IsLockedPumpDef();
 
+	/// <summary>穿戴中的便携吸奶泵（无锁或带锁）。</summary>
+	public static Apparel GetWornBreastPump(Pawn p)
+	{
+		if (p?.apparel?.WornApparel == null) return null;
+		for (int i = 0; i < p.apparel.WornApparel.Count; i++)
+		{
+			Apparel a = p.apparel.WornApparel[i];
+			if (a?.TryGetComp<Comp_PortableBreastPump>() != null)
+				return a;
+		}
+		return null;
+	}
+
+	/// <summary>
+	/// 嘴吸/亲喂前须能关泵以免并行抽池。无锁：任何人可关；带锁开着：须配对 Holokey（不必机挤名单）。
+	/// 泵已关或未穿泵 → true。
+	/// </summary>
+	public static bool CanActorStopPumpForAccess(Pawn wearer, Pawn actor)
+	{
+		Apparel pump = GetWornBreastPump(wearer);
+		if (pump == null) return true;
+		Comp_PortableBreastPump comp = pump.TryGetComp<Comp_PortableBreastPump>();
+		if (comp == null || !comp.autoPump) return true;
+		if (!comp.IsLockedPumpDef()) return true;
+		return actor != null && RjwBondageHelper.HasMatchingHolokey(actor, pump);
+	}
+
+	/// <summary>关泵（清空吸促泌）。带锁关后进入密封，须随即 Prepare / TryBeginImmediateSession。</summary>
+	public static bool TryStopPumpForAccess(Pawn wearer, Pawn actor)
+	{
+		if (!CanActorStopPumpForAccess(wearer, actor)) return false;
+		Apparel pump = GetWornBreastPump(wearer);
+		if (pump == null) return true;
+		Comp_PortableBreastPump comp = pump.TryGetComp<Comp_PortableBreastPump>();
+		if (comp == null || !comp.autoPump) return true;
+		comp.autoPump = false;
+		ClearPumpStim(wearer);
+		return true;
+	}
+
 	public override void PostExposeData()
 	{
 		base.PostExposeData();
@@ -317,46 +357,30 @@ public class Comp_PortableBreastPump : ThingComp
 		return g;
 	}
 
+	/// <summary>无锁自管；带锁仅当前选中或穿戴者本人且过 <see cref="BreastAccessKind.TogglePump"/>（不扫全图）。</summary>
 	bool TryAuthorizeToggle(Pawn wearer, out string failKey)
 	{
 		failKey = null;
 		if (!IsLockedPumpDef())
 			return true;
-		if (wearer == null || parent is not Apparel pump)
+		if (wearer == null)
 		{
 			failKey = "EM.PortablePumpToggleDenied";
 			return false;
 		}
-		Pawn op = FindLockedToggleOperator(wearer, pump);
-		if (op == null)
-		{
-			failKey = "EM.PortablePumpNeedKeyOperator";
-			return false;
-		}
-		return true;
-	}
-
-	public static bool CanOperateLockedPump(Pawn op, Pawn wearer, Apparel pump)
-	{
-		if (op == null || wearer == null || pump == null || op.Destroyed || wearer.Destroyed) return false;
-		if (!RjwBondageHelper.HasMatchingHolokey(op, pump)) return false;
-		if (op == wearer)
-			return wearer.CompEquallyMilkable()?.MilkSettings?.allowSelfMachine ?? false;
-		return ExtensionHelper.IsAllowedMachineMilker(wearer, op);
-	}
-
-	/// <summary>仅当前选中小人或穿戴者本人；不扫全图，避免隔空遥控。</summary>
-	Pawn FindLockedToggleOperator(Pawn wearer, Apparel pump)
-	{
 		if (Find.Selector?.SelectedPawns != null)
 		{
 			for (int i = 0; i < Find.Selector.SelectedPawns.Count; i++)
 			{
 				Pawn p = Find.Selector.SelectedPawns[i];
-				if (CanOperateLockedPump(p, wearer, pump)) return p;
+				if (BreastAccess.Can(BreastAccessKind.TogglePump, p, wearer, out failKey))
+					return true;
 			}
 		}
-		if (CanOperateLockedPump(wearer, wearer, pump)) return wearer;
-		return null;
+		if (BreastAccess.Can(BreastAccessKind.TogglePump, wearer, wearer, out failKey))
+			return true;
+		if (failKey.NullOrEmpty())
+			failKey = "EM.PortablePumpNeedKeyOperator";
+		return false;
 	}
 }
