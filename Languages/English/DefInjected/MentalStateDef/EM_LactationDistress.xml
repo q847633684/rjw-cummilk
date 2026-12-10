@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <EM_LactationDistress.label>lactation distress</EM_LactationDistress.label>
-  <EM_LactationDistress.description>Overwhelmed by milking pressure; refusing others for a while.</EM_LactationDistress.description>
-  <EM_UncontrolledVent.label>uncontrolled milk vent</EM_UncontrolledVent.label>
-  <EM_UncontrolledVent.description>Desperate to empty engorged breasts; will ignore privacy to force relief.</EM_UncontrolledVent.description>
-  <EM_RefuseMilking.label>refusing milking</EM_RefuseMilking.label>
-  <EM_RefuseMilking.description>For about half a day, refuses others' hand milking, machine milking, or active suckling. Self-milking, portable pump, and nursing infants are unaffected.</EM_RefuseMilking.description>
-</LanguageData>
