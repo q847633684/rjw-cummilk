@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MilkCum.Core;
 using MilkCum.Milk.Helpers;
+using MilkCum.RJW;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -29,6 +30,11 @@ public class WorkGiver_BreastCare : WorkGiver_Scanner
 		bool partner = LovePartnerRelationUtility.LovePartnerRelationExists(pawn, patient);
 		bool canDoctor = !pawn.WorkTypeIsDisabled(WorkTypeDefOf.Doctor);
 		if (!partner && !canDoctor && !forced) return false;
+		if (!RjwBondageHelper.CanAccessBreasts(pawn, patient, out string braFail))
+		{
+			if (forced) JobFailReason.Is(braFail.Translate());
+			return false;
+		}
 		if (!pawn.CanReserveAndReach(patient, PathEndMode.ClosestTouch, Danger.Some, 1, -1, null, forced))
 			return false;
 		return true;

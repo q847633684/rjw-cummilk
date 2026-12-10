@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using MilkCum.Milk.Helpers;
+using MilkCum.RJW;
 using Verse;
 using Verse.AI;
 
@@ -22,10 +23,13 @@ public class JobDriver_BreastCare : JobDriver
 	{
 		this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
 		this.FailOn(() => Patient.Dead || !Patient.IsLactating());
+		this.FailOn(() => BondageMilkingToils.ShouldFailBreastLocked(pawn, Patient));
 		if (Patient != pawn)
 			yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch);
 		else if (HasPrivateSpot)
 			yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
+		foreach (Toil unlock in BondageMilkingToils.MaybeTempUnlock(pawn, Patient, this))
+			yield return unlock;
 		Toil wait = Toils_General.Wait(1500);
 		wait.WithProgressBarToilDelay(TargetIndex.A);
 		yield return wait;
