@@ -63,8 +63,15 @@
     <EM.WhoCanSuckleFromMeDefault>First open pre-fills children and partner on suckle only; clearing does not auto-refill. Hand/machine/eat are never pre-filled. Candidates follow Settings → Breastfeed for suckle.</EM.WhoCanSuckleFromMeDefault>
     <EM.RestrictSelfHand>Self · hand</EM.RestrictSelfHand>
     <EM.RestrictSelfHandTip>Allow this pawn to milk themselves by hand (no milking bench).</EM.RestrictSelfHandTip>
+    <EM.RestrictSelfHandArmbinderTip>Armbinder / blocked hands: self hand milking is unavailable (whitelist kept).</EM.RestrictSelfHandArmbinderTip>
+    <EM.RestrictSelfHandLockedTip>Breast chastity bra locked and no matching Holokey: self hand milking unavailable (whitelist kept).</EM.RestrictSelfHandLockedTip>
     <EM.RestrictSelfMachine>Self · machine</EM.RestrictSelfMachine>
     <EM.RestrictSelfMachineTip>Allow self-milking at a milking bench. With hand also on: only use a bench within ~28 cells, else hand. Machine-only: any reachable bench on the map.</EM.RestrictSelfMachineTip>
+    <EM.RestrictSelfMachineLockedTip>Breast chastity bra locked and no matching Holokey: self machine milking unavailable (whitelist kept).</EM.RestrictSelfMachineLockedTip>
+    <EM.RestrictSelfMachineKeyTip>Matching Holokey held: can unlock for self machine milking.</EM.RestrictSelfMachineKeyTip>
+    <EM.RestrictOtherNoKeyTip>Target breasts are locked; this pawn has no matching Holokey.</EM.RestrictOtherNoKeyTip>
+    <EM.RestrictOtherHasKeyTip>Holds a matching Holokey.</EM.RestrictOtherHasKeyTip>
+    <EM.RestrictLockedKeepWhitelistTip>Locked by gear; underlying whitelist entry is kept.</EM.RestrictLockedKeepWhitelistTip>
     <EM.RestrictUnifiedHintShort>Suckle / hand / machine / eat (eat empty=self only). Hover for details.</EM.RestrictUnifiedHintShort>
     <EM.RestrictUnifiedHintCumShort>Who may eat cum products (empty=self only). Hover for details.</EM.RestrictUnifiedHintCumShort>
     <EM.RestrictUnifiedHintBothShort>Milk columns + who may eat milk/cum products (empty=self only). Hover for details.</EM.RestrictUnifiedHintBothShort>

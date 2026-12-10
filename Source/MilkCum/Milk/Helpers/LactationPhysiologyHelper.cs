@@ -181,7 +181,7 @@ public static class LactationPhysiologyHelper
 				milk.hardEngorgeDayAccum = Mathf.Max(0f, milk.hardEngorgeDayAccum - days);
 				// 温和减压 + 未充分排空：逐日平滑退奶
 				if (milk.undrainedDayAccum >= 1f)
-					milk.weaningFactor = Mathf.Max(0.05f, milk.weaningFactor - days * 0.12f);
+					milk.weaningFactor = Mathf.Max(0.05f, milk.weaningFactor - days * 0.2f);
 			}
 			else
 			{

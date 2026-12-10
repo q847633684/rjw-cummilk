@@ -21,14 +21,29 @@ public static class RjwBondageHelper
 	public const int TempUnlockTicks = 100;
 	const int LeakCooldownTicks = 2500;
 
-	/// <summary>临时开锁起始 tick；窗口 60000，用 now - start 防读档 TicksGame 回退永久解锁。</summary>
-	static readonly Dictionary<int, int> TempUnlockStart = new();
+	/// <summary>临时开锁：起始 tick + 开锁发起者；仅同 actor 在窗内可经 CanAccess 放行。</summary>
+	static readonly Dictionary<int, (int start, int actorId)> TempUnlockStart = new();
 	static readonly Dictionary<int, int> LeakLastTick = new();
 	const int TempUnlockWindowTicks = 60000;
 
 	internal static void PruneTransientCaches(int now)
 	{
-		EmTransientCache.PruneByLastTick(TempUnlockStart, now, TempUnlockWindowTicks);
+		if (TempUnlockStart.Count > 0)
+		{
+			List<int> stale = null;
+			foreach (var kv in TempUnlockStart)
+			{
+				int start = kv.Value.start;
+				if (now < start || now - start >= TempUnlockWindowTicks)
+				{
+					stale ??= new List<int>();
+					stale.Add(kv.Key);
+				}
+			}
+			if (stale != null)
+				for (int i = 0; i < stale.Count; i++)
+					TempUnlockStart.Remove(stale[i]);
+		}
 		EmTransientCache.PruneByLastTick(LeakLastTick, now, LeakCooldownTicks * 4);
 	}
 
@@ -100,30 +115,47 @@ public static class RjwBondageHelper
 		return null;
 	}
 
+	/// <summary>物理仍锁着（无任何临时开锁）。扣池 / 自手挤 / 渗漏风险用。</summary>
 	public static bool IsBreastChastityLocked(Pawn wearer)
 	{
 		Apparel bra = GetWornBreastChastityBra(wearer);
 		if (bra == null) return false;
-		if (IsTemporarilyUnlocked(bra)) return false;
+		if (IsTemporarilyUnlockedAny(bra)) return false;
 		return !Active || bra.has_lock() || bra.TryGetComp<CompHoloCryptoStamped>() != null;
 	}
 
-	public static bool IsTemporarilyUnlocked(Apparel gear)
+	/// <summary>是否存在仍有效的临时开锁（物理开锁窗，不看 actor）。</summary>
+	public static bool IsTemporarilyUnlockedAny(Apparel gear)
 	{
 		if (gear == null) return false;
 		int id = gear.thingIDNumber;
 		int now = Find.TickManager.TicksGame;
-		if (!TempUnlockStart.TryGetValue(id, out int start)) return false;
-		if (now >= start && now - start < TempUnlockWindowTicks)
+		if (!TempUnlockStart.TryGetValue(id, out var entry)) return false;
+		if (now >= entry.start && now - entry.start < TempUnlockWindowTicks)
 			return true;
 		TempUnlockStart.Remove(id);
 		return false;
 	}
 
-	public static void BeginTemporaryUnlock(Apparel gear)
+	/// <summary>仅开锁发起者在时间窗内视为可经权限放行。</summary>
+	public static bool IsTemporarilyUnlocked(Apparel gear, Pawn actor)
 	{
-		if (gear == null) return;
-		TempUnlockStart[gear.thingIDNumber] = Find.TickManager.TicksGame;
+		if (gear == null || actor == null) return false;
+		int id = gear.thingIDNumber;
+		int now = Find.TickManager.TicksGame;
+		if (!TempUnlockStart.TryGetValue(id, out var entry)) return false;
+		if (now < entry.start || now - entry.start >= TempUnlockWindowTicks)
+		{
+			TempUnlockStart.Remove(id);
+			return false;
+		}
+		return entry.actorId == actor.thingIDNumber;
+	}
+
+	public static void BeginTemporaryUnlock(Apparel gear, Pawn actor)
+	{
+		if (gear == null || actor == null) return;
+		TempUnlockStart[gear.thingIDNumber] = (Find.TickManager.TicksGame, actor.thingIDNumber);
 	}
 
 	public static void EndTemporaryUnlock(Apparel gear)
@@ -138,7 +170,7 @@ public static class RjwBondageHelper
 		failKey = null;
 		Apparel bra = GetWornBreastChastityBra(wearer);
 		if (bra == null) return true;
-		if (IsTemporarilyUnlocked(bra)) return true;
+		if (IsTemporarilyUnlocked(bra, actor)) return true;
 		if (actor != null && HasMatchingHolokey(actor, bra)) return true;
 		failKey = "EM.FailBreastChastityLocked";
 		return false;
@@ -147,7 +179,7 @@ public static class RjwBondageHelper
 	public static bool NeedsKeyUnlockToil(Pawn actor, Pawn wearer)
 	{
 		Apparel bra = GetWornBreastChastityBra(wearer);
-		if (bra == null || IsTemporarilyUnlocked(bra)) return false;
+		if (bra == null || IsTemporarilyUnlocked(bra, actor)) return false;
 		return actor != null && HasMatchingHolokey(actor, bra);
 	}
 
@@ -222,7 +254,7 @@ public static class RjwBondageHelper
 
 		bool braHigh = false;
 		Apparel bra = GetWornBreastChastityBra(pawn);
-		if (bra != null && !IsTemporarilyUnlocked(bra))
+		if (bra != null && !IsTemporarilyUnlockedAny(bra))
 		{
 			var milk = pawn.CompEquallyMilkable();
 			braHigh = milk != null && milk.Fullness >= milk.maxFullness * 0.95f;

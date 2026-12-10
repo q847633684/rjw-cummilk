@@ -87,7 +87,7 @@ public static class LactationSocialHelper
 
 		// 静态氛围：不查旁观者隐私（FindPrivateNursingSpot 已带完整 exclude）
 		float beauty = room.GetStat(RoomStatDefOf.Beauty);
-		if (!room.PsychologicallyOutdoors && clean >= 0f && beauty >= 1.5f && milkingCount <= 1)
+		if (!room.PsychologicallyOutdoors && clean >= 0f && beauty >= 0.5f && milkingCount <= 1)
 			return RoomAmbience.Cozy;
 		return RoomAmbience.None;
 	}
@@ -385,15 +385,14 @@ public static class LactationSocialHelper
 		if (!Enabled || feeder == null || baby == null) return;
 		var milk = feeder.CompEquallyMilkable();
 		if (milk == null) return;
-		int id = baby.thingIDNumber;
-		if (milk.nursingBondPartnerId != id)
-		{
-			milk.nursingBondPartnerId = id;
-			milk.nursingBondPoints = 0;
-		}
+		var gc = MilkCum.Milk.World.GameComponent_MilkFlavorMemory.Get();
+		if (gc == null) return;
 		int add = ClassifyRoomAmbience(feeder.Position, feeder.Map) == RoomAmbience.Cozy ? 2 : 1;
-		milk.nursingBondPoints += add;
-		int stage = milk.nursingBondPoints >= 15 ? 2 : milk.nursingBondPoints >= 8 ? 1 : milk.nursingBondPoints >= 3 ? 0 : -1;
+		// 按 (feeder, baby) 持久累计，轮流喂双胞胎不互相清零
+		int points = gc.AddNursingBondPoints(feeder, baby, add);
+		milk.nursingBondPartnerId = baby.thingIDNumber;
+		milk.nursingBondPoints = points;
+		int stage = points >= 15 ? 2 : points >= 8 ? 1 : points >= 3 ? 0 : -1;
 		if (stage < 0 || EMDefOf.EM_NursingAttachment == null) return;
 		GainAttachment(feeder, baby, stage);
 		GainAttachment(baby, feeder, stage);

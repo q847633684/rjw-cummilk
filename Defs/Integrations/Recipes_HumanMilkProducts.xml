@@ -305,6 +305,9 @@
 				<filter>
 					<thingDefs>
 						<li>EM_HumanMilk</li>
+						<li>EM_FungoidSporeMilk</li>
+						<li>EM_PhytokinSapMilk</li>
+						<li>EM_AlienMilk</li>
 					</thingDefs>
 				</filter>
 				<count>1</count>
@@ -313,6 +316,9 @@
 		<fixedIngredientFilter>
 			<thingDefs>
 				<li>EM_HumanMilk</li>
+				<li>EM_FungoidSporeMilk</li>
+				<li>EM_PhytokinSapMilk</li>
+				<li>EM_AlienMilk</li>
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>

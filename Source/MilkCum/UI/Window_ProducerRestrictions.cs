@@ -5,6 +5,7 @@ using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
+using MilkCum.RJW;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -359,8 +360,19 @@ public class Window_ProducerRestrictions : Window
 		return null;
 	}
 
-	void DrawCheckColumn(Rect box, List<Pawn> list, Pawn p, bool enabled)
+	void DrawCheckColumn(Rect box, List<Pawn> list, Pawn p, bool enabled, string tip = null, bool lockOverride = false)
 	{
+		if (lockOverride)
+		{
+			bool on = list != null && list.Contains(p);
+			bool display = false;
+			Widgets.Checkbox(box.position, ref display, 24f, disabled: true);
+			if (!tip.NullOrEmpty())
+				TooltipHandler.TipRegion(box, tip);
+			else if (on)
+				TooltipHandler.TipRegion(box, "EM.RestrictLockedKeepWhitelistTip".Translate());
+			return;
+		}
 		if (enabled)
 		{
 			bool on = list != null && list.Contains(p);
@@ -368,11 +380,15 @@ public class Window_ProducerRestrictions : Window
 			Widgets.Checkbox(box.position, ref on, 24f, paintable: true);
 			if (on != prev)
 				SetInList(list, p, on);
+			if (!tip.NullOrEmpty())
+				TooltipHandler.TipRegion(box, tip);
 		}
 		else
 		{
 			bool off = false;
 			Widgets.Checkbox(box.position, ref off, 24f, disabled: true);
+			if (!tip.NullOrEmpty())
+				TooltipHandler.TipRegion(box, tip);
 		}
 	}
 
@@ -399,14 +415,28 @@ public class Window_ProducerRestrictions : Window
 			MilkSettings ms = comp.MilkSettings;
 			Rect handRect = new(inRect.x, y, SelfCheckW, SelfBarH);
 			Rect machRect = new(inRect.x + SelfCheckW + 16f, y, SelfCheckW, SelfBarH);
-			bool hand = ms.allowSelfHand;
-			bool mach = ms.allowSelfMachine;
-			Widgets.CheckboxLabeled(handRect, "EM.RestrictSelfHand".Translate(), ref hand);
-			Widgets.CheckboxLabeled(machRect, "EM.RestrictSelfMachine".Translate(), ref mach);
-			if (hand != ms.allowSelfHand) ms.allowSelfHand = hand;
-			if (mach != ms.allowSelfMachine) ms.allowSelfMachine = mach;
-			TooltipHandler.TipRegion(handRect, "EM.RestrictSelfHandTip".Translate());
-			TooltipHandler.TipRegion(machRect, "EM.RestrictSelfMachineTip".Translate());
+			bool armBound = RjwBondageHelper.WearingArmbinder(producer);
+			bool selfCanAccess = RjwBondageHelper.CanAccessBreasts(producer, producer, out _);
+			bool handLockedUi = armBound || !selfCanAccess;
+			bool machLockedUi = !selfCanAccess;
+			bool hand = handLockedUi ? false : ms.allowSelfHand;
+			bool mach = machLockedUi ? false : ms.allowSelfMachine;
+			Widgets.CheckboxLabeled(handRect, "EM.RestrictSelfHand".Translate(), ref hand, disabled: handLockedUi);
+			Widgets.CheckboxLabeled(machRect, "EM.RestrictSelfMachine".Translate(), ref mach, disabled: machLockedUi);
+			if (!handLockedUi && hand != ms.allowSelfHand) ms.allowSelfHand = hand;
+			if (!machLockedUi && mach != ms.allowSelfMachine) ms.allowSelfMachine = mach;
+			string handTip = "EM.RestrictSelfHandTip".Translate();
+			if (armBound)
+				handTip += "\n" + "EM.RestrictSelfHandArmbinderTip".Translate();
+			else if (!selfCanAccess)
+				handTip += "\n" + "EM.RestrictSelfHandLockedTip".Translate();
+			string machTip = "EM.RestrictSelfMachineTip".Translate();
+			if (machLockedUi)
+				machTip += "\n" + "EM.RestrictSelfMachineLockedTip".Translate();
+			else if (RjwBondageHelper.GetWornBreastChastityBra(producer) != null && selfCanAccess)
+				machTip += "\n" + "EM.RestrictSelfMachineKeyTip".Translate();
+			TooltipHandler.TipRegion(handRect, handTip);
+			TooltipHandler.TipRegion(machRect, machTip);
 			y += SelfBarH + 4f;
 		}
 
@@ -531,20 +561,33 @@ public class Window_ProducerRestrictions : Window
 			float checkX = row.xMax - checksW;
 			if (showMilk)
 			{
+				Apparel bra = RjwBondageHelper.GetWornBreastChastityBra(producer);
+				bool braLockedRow = bra != null
+					&& !RjwBondageHelper.HasMatchingHolokey(p, bra)
+					&& !RjwBondageHelper.IsTemporarilyUnlocked(bra, p);
+				bool hasKey = bra != null && RjwBondageHelper.HasMatchingHolokey(p, bra);
+				string braTip = bra == null
+					? null
+					: braLockedRow
+						? "EM.RestrictOtherNoKeyTip".Translate()
+						: hasKey
+							? "EM.RestrictOtherHasKeyTip".Translate()
+							: null;
+
 				bool canSuckle = IsSucklerCandidate(p, bf, overseerBf)
 					|| (comp.allowedSucklers?.Contains(p) ?? false);
 				DrawCheckColumn(new Rect(checkX + (CheckColW - 24f) / 2f, row.y + 3f, 24f, 24f),
-					comp.allowedSucklers, p, canSuckle);
+					comp.allowedSucklers, p, canSuckle, braTip, braLockedRow);
 				checkX += CheckColW;
 
 				bool canMilk = IsMilkerCandidate(p)
 					|| (comp.allowedHandMilkers?.Contains(p) ?? false)
 					|| (comp.allowedMachineMilkers?.Contains(p) ?? false);
 				DrawCheckColumn(new Rect(checkX + (CheckColW - 24f) / 2f, row.y + 3f, 24f, 24f),
-					comp.allowedHandMilkers, p, canMilk);
+					comp.allowedHandMilkers, p, canMilk, braTip, braLockedRow);
 				checkX += CheckColW;
 				DrawCheckColumn(new Rect(checkX + (CheckColW - 24f) / 2f, row.y + 3f, 24f, 24f),
-					comp.allowedMachineMilkers, p, canMilk);
+					comp.allowedMachineMilkers, p, canMilk, braTip, braLockedRow);
 				checkX += CheckColW;
 			}
 

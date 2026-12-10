@@ -145,10 +145,15 @@ public static class ExtensionHelper
     public static bool AllowSelfHand(this Pawn pawn)
     {
         if (MilkCum.RJW.RjwBondageHelper.WearingArmbinder(pawn)) return false;
-        if (MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(pawn)) return false;
+        // 与机挤同口径：持配对钥匙可派自挤（Job 内 MaybeTempUnlock）；束臂仍禁手挤
+        if (!MilkCum.RJW.RjwBondageHelper.CanAccessBreasts(pawn, pawn, out _)) return false;
         return pawn.CompEquallyMilkable()?.MilkSettings?.allowSelfHand ?? false;
     }
-    public static bool AllowSelfMachine(this Pawn pawn) => pawn.CompEquallyMilkable()?.MilkSettings?.allowSelfMachine ?? false;
+    public static bool AllowSelfMachine(this Pawn pawn)
+    {
+        if (!MilkCum.RJW.RjwBondageHelper.CanAccessBreasts(pawn, pawn, out _)) return false;
+        return pawn.CompEquallyMilkable()?.MilkSettings?.allowSelfMachine ?? false;
+    }
     public static bool SetAllowSelfHand(this Pawn pawn, bool allow)
     {
         MilkSettings milkSettings = pawn.CompEquallyMilkable()?.MilkSettings;

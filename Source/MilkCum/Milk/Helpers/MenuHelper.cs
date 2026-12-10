@@ -85,7 +85,9 @@ public static class MenuHelper
 	{
 		Pawn pawn = thing as Pawn ?? (thing as Building_HoldingPlatform)?.HeldPawn;
 		if (pawn == null) { yield break; }
-		if (actor.CanBreastfeedNow(pawn, out _))
+		// 右键哺乳：产主自钥（或未锁）；未开锁扣池仍由 DrainForConsume 兜底，派工带开锁 toil
+		if (actor.CanBreastfeedNow(pawn, out _)
+			&& MilkCum.RJW.RjwBondageHelper.CanAccessBreasts(actor, actor, out _))
 		{
 			yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(Lang.Join(Lang.Breastfeed, pawn.LabelShort), delegate
 				{
@@ -93,7 +95,9 @@ public static class MenuHelper
 				}, actor.MilkDef()), actor, pawn);
 		}
 		string suckleText = Lang.Join(ThingDefOf.Beer.ingestible.ingestCommandString.Replace("{0}", "SomeonesRoom".Translate().Replace("{PAWN_labelShort}", pawn.LabelShort).Replace("{1}", Lang.Milk)));
-		if (pawn.CanBreastfeedNow(actor, out _))
+		// 主动吸奶：可哺条件看产主；锁具看吸奶发起者 actor 是否持钥
+		if (pawn.CanBreastfeedNow(actor, out _)
+			&& MilkCum.RJW.RjwBondageHelper.CanAccessBreasts(actor, pawn, out _))
 		{
 			yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(suckleText, delegate
 			{

@@ -63,8 +63,15 @@
     <EM.WhoCanSuckleFromMeDefault>首次仅预填子女与伴侣到「吸奶」；清空后不回填。手挤/机挤/吃制品永不预填。吸奶候选随「设置·哺乳」。</EM.WhoCanSuckleFromMeDefault>
     <EM.RestrictSelfHand>自己·手挤</EM.RestrictSelfHand>
     <EM.RestrictSelfHandTip>允许自己徒手挤奶（不上挤奶台）。</EM.RestrictSelfHandTip>
+    <EM.RestrictSelfHandArmbinderTip>束臂带/双手受限：自己手挤不可用（底层白名单保留）。</EM.RestrictSelfHandArmbinderTip>
+    <EM.RestrictSelfHandLockedTip>胸部贞操罩已上锁且未持配对钥匙：自己手挤不可用（底层白名单保留）。</EM.RestrictSelfHandLockedTip>
     <EM.RestrictSelfMachine>自己·机挤</EM.RestrictSelfMachine>
     <EM.RestrictSelfMachineTip>允许上挤奶台自挤。若同时开手挤：只去约 28 格内的台，更远则改用手。仅开机挤：全图找可达台。</EM.RestrictSelfMachineTip>
+    <EM.RestrictSelfMachineLockedTip>胸部贞操罩已上锁且未持配对钥匙：自己机挤不可用（底层白名单保留）。</EM.RestrictSelfMachineLockedTip>
+    <EM.RestrictSelfMachineKeyTip>持配对钥匙可开锁自机挤。</EM.RestrictSelfMachineKeyTip>
+    <EM.RestrictOtherNoKeyTip>目标胸部已上锁，此人未持有配对钥匙。</EM.RestrictOtherNoKeyTip>
+    <EM.RestrictOtherHasKeyTip>持有配对钥匙。</EM.RestrictOtherHasKeyTip>
+    <EM.RestrictLockedKeepWhitelistTip>因锁具暂不可改；底层白名单条目保留。</EM.RestrictLockedKeepWhitelistTip>
     <EM.RestrictUnifiedHintShort>吸/手/机/吃（吃默认空=仅自己）。悬停看全文。</EM.RestrictUnifiedHintShort>
     <EM.RestrictUnifiedHintCumShort>勾选谁可吃精液制品（默认空=仅自己）。悬停看全文。</EM.RestrictUnifiedHintCumShort>
     <EM.RestrictUnifiedHintBothShort>产奶列 + 谁可吃奶/精制品（默认空=仅自己）。悬停看全文。</EM.RestrictUnifiedHintBothShort>

@@ -36,10 +36,26 @@ public class GameComponent_MilkFlavorMemory : GameComponent
 		}
 	}
 
+	/// <summary>按 (feeder, baby) 持久化依恋点，避免轮流喂双胞胎时清零。</summary>
+	public class NursingBondPair : IExposable
+	{
+		public int feederId;
+		public int babyId;
+		public int points;
+
+		public void ExposeData()
+		{
+			Scribe_Values.Look(ref feederId, "EM.NursingBondFeederId", 0);
+			Scribe_Values.Look(ref babyId, "EM.NursingBondBabyId", 0);
+			Scribe_Values.Look(ref points, "EM.NursingBondPoints", 0);
+		}
+	}
+
 	public const int WetNurseThreshold = 10;
 
 	Dictionary<int, Entry> byConsumer = new();
 	List<WetNursePair> wetNursePairs = new();
+	List<NursingBondPair> nursingBondPairs = new();
 
 	public GameComponent_MilkFlavorMemory(Game game) { }
 
@@ -119,6 +135,30 @@ public class GameComponent_MilkFlavorMemory : GameComponent
 		return false;
 	}
 
+	/// <summary>增加 (feeder, baby) 依恋点并返回累计值。</summary>
+	public int AddNursingBondPoints(Pawn feeder, Pawn baby, int add)
+	{
+		if (feeder == null || baby == null || add == 0) return 0;
+		int fid = feeder.thingIDNumber;
+		int bid = baby.thingIDNumber;
+		NursingBondPair pair = null;
+		for (int i = 0; i < nursingBondPairs.Count; i++)
+		{
+			if (nursingBondPairs[i].feederId == fid && nursingBondPairs[i].babyId == bid)
+			{
+				pair = nursingBondPairs[i];
+				break;
+			}
+		}
+		if (pair == null)
+		{
+			pair = new NursingBondPair { feederId = fid, babyId = bid };
+			nursingBondPairs.Add(pair);
+		}
+		pair.points += add;
+		return pair.points;
+	}
+
 	public override void GameComponentTick()
 	{
 		base.GameComponentTick();
@@ -130,7 +170,9 @@ public class GameComponent_MilkFlavorMemory : GameComponent
 		base.ExposeData();
 		Scribe_Collections.Look(ref byConsumer, "EM.MilkFlavorByConsumer", LookMode.Value, LookMode.Deep);
 		Scribe_Collections.Look(ref wetNursePairs, "EM.WetNursePairs", LookMode.Deep);
+		Scribe_Collections.Look(ref nursingBondPairs, "EM.NursingBondPairs", LookMode.Deep);
 		byConsumer ??= new Dictionary<int, Entry>();
 		wetNursePairs ??= new List<WetNursePair>();
+		nursingBondPairs ??= new List<NursingBondPair>();
 	}
 }

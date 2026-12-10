@@ -42,6 +42,8 @@ public class JobGiver_StealMilk : ThinkNode_JobGiver
 			var show = t.TryGetComp<CompShowProducer>();
 			if (show?.producer == null || show.milkQuality < 0.85f) continue;
 			if (show.producer == pawn) continue;
+			// 伴侣/直系血亲/白名单消费者不算「陌生人偷喝」
+			if (IsAuthorizedToConsume(pawn, show.producer)) continue;
 			if (t.GetRoom() == null) continue;
 			if (!pawn.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.None)) continue;
 			if (show.milkQuality > bestQ)
@@ -53,6 +55,18 @@ public class JobGiver_StealMilk : ThinkNode_JobGiver
 		if (best == null) return null;
 		LastOk[pawn.thingIDNumber] = now;
 		return JobMaker.MakeJob(EMDefOf.EM_StealMilk, best);
+	}
+
+	static bool IsAuthorizedToConsume(Pawn consumer, Pawn producer)
+	{
+		if (consumer == null || producer == null) return false;
+		if (consumer.IsLovePartnerOf(producer)) return true;
+		PawnRelationDef rel = consumer.GetMostImportantRelation(producer);
+		// 直系：父母/子女（不含同胞）
+		if (rel == PawnRelationDefOf.Parent || rel == PawnRelationDefOf.Child)
+			return true;
+		var allowed = producer.CompEquallyMilkable()?.allowedConsumers;
+		return allowed != null && allowed.Contains(consumer);
 	}
 
 	static bool IsTheftCandidate(Pawn p)

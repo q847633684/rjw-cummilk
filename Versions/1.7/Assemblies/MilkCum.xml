@@ -1497,8 +1497,14 @@
         <member name="T:MilkCum.Milk.World.GameComponent_MilkFlavorMemory">
             <summary>认奶 + 乳母累计。见 记忆库/逻辑.md §12.15–12.16。</summary>
         </member>
+        <member name="T:MilkCum.Milk.World.GameComponent_MilkFlavorMemory.NursingBondPair">
+            <summary>按 (feeder, baby) 持久化依恋点，避免轮流喂双胞胎时清零。</summary>
+        </member>
         <member name="M:MilkCum.Milk.World.GameComponent_MilkFlavorMemory.RecordNonBioNurse(Verse.Pawn,Verse.Pawn)">
             <summary>非生母亲喂完整一次时递增；达阈值确立乳母。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.World.GameComponent_MilkFlavorMemory.AddNursingBondPoints(Verse.Pawn,Verse.Pawn,System.Int32)">
+            <summary>增加 (feeder, baby) 依恋点并返回累计值。</summary>
         </member>
         <member name="T:MilkCum.Milk.World.PendingLactatingEntry">
             <summary>吸收延迟待生效条目：到 endTick 时给 pawn 添加 Lactating 并执行 AddFromDrug(deltaSeverity)。见 记忆库/逻辑.md。</summary>
@@ -1678,7 +1684,16 @@
             </summary>
         </member>
         <member name="F:MilkCum.RJW.RjwBondageHelper.TempUnlockStart">
-            <summary>临时开锁起始 tick；窗口 60000，用 now - start 防读档 TicksGame 回退永久解锁。</summary>
+            <summary>临时开锁：起始 tick + 开锁发起者；仅同 actor 在窗内可经 CanAccess 放行。</summary>
+        </member>
+        <member name="M:MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(Verse.Pawn)">
+            <summary>物理仍锁着（无任何临时开锁）。扣池 / 自手挤 / 渗漏风险用。</summary>
+        </member>
+        <member name="M:MilkCum.RJW.RjwBondageHelper.IsTemporarilyUnlockedAny(RimWorld.Apparel)">
+            <summary>是否存在仍有效的临时开锁（物理开锁窗，不看 actor）。</summary>
+        </member>
+        <member name="M:MilkCum.RJW.RjwBondageHelper.IsTemporarilyUnlocked(RimWorld.Apparel,Verse.Pawn)">
+            <summary>仅开锁发起者在时间窗内视为可经权限放行。</summary>
         </member>
         <member name="M:MilkCum.RJW.RjwBondageHelper.CanAccessBreasts(Verse.Pawn,Verse.Pawn,System.String@)">
             <summary>actor 能否接触 wearer 的胸部（挤奶/吸奶）。自手挤另见 AllowSelfHand。</summary>

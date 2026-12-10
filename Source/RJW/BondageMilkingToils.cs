@@ -19,7 +19,7 @@ public static class BondageMilkingToils
 		yield return wait;
 		yield return Toils_General.Do(delegate
 		{
-			RjwBondageHelper.BeginTemporaryUnlock(bra);
+			RjwBondageHelper.BeginTemporaryUnlock(bra, actor);
 			RjwBondageHelper.TryGiveKeyholderRelief(actor, wearer);
 		});
 		driver.AddFinishAction(delegate { RjwBondageHelper.EndTemporaryUnlock(bra); });
