@@ -364,13 +364,18 @@ public class Window_ProducerRestrictions : Window
 	{
 		if (lockOverride)
 		{
+			// 灰勾仍显示底层白名单状态；悬停拼「无钥匙」+「白名单保留」
 			bool on = list != null && list.Contains(p);
-			bool display = false;
+			bool display = on;
 			Widgets.Checkbox(box.position, ref display, 24f, disabled: true);
-			if (!tip.NullOrEmpty())
-				TooltipHandler.TipRegion(box, tip);
-			else if (on)
-				TooltipHandler.TipRegion(box, "EM.RestrictLockedKeepWhitelistTip".Translate());
+			string tipText = tip;
+			if (on)
+			{
+				string keep = "EM.RestrictLockedKeepWhitelistTip".Translate();
+				tipText = tipText.NullOrEmpty() ? keep : tipText + "\n" + keep;
+			}
+			if (!tipText.NullOrEmpty())
+				TooltipHandler.TipRegion(box, tipText);
 			return;
 		}
 		if (enabled)
@@ -496,22 +501,26 @@ public class Window_ProducerRestrictions : Window
 		Breastfeed bfHead = PolicyFor(producer, out bool overseerBfHead);
 		if (showMilk)
 		{
+			Apparel braHead = RjwBondageHelper.GetWornBreastChastityBra(producer);
+			bool BraAllows(Pawn p) => braHead == null
+				|| RjwBondageHelper.HasMatchingHolokey(p, braHead)
+				|| RjwBondageHelper.IsTemporarilyUnlocked(braHead, p);
 			DrawHeaderCheck(ref cx, head.y,
 				"EM.RestrictColSuckle".Translate(), "EM.WhoCanSuckleFromMe".Translate(),
 				comp.allowedSucklers,
-				p => IsSucklerCandidate(p, bfHead, overseerBfHead) || (comp.allowedSucklers?.Contains(p) ?? false));
+				p => BraAllows(p) && (IsSucklerCandidate(p, bfHead, overseerBfHead) || (comp.allowedSucklers?.Contains(p) ?? false)));
 			DrawHeaderCheck(ref cx, head.y,
 				"EM.RestrictColHand".Translate(), "EM.RestrictColHandTip".Translate(),
 				comp.allowedHandMilkers,
-				p => IsMilkerCandidate(p)
+				p => BraAllows(p) && (IsMilkerCandidate(p)
 					|| (comp.allowedHandMilkers?.Contains(p) ?? false)
-					|| (comp.allowedMachineMilkers?.Contains(p) ?? false));
+					|| (comp.allowedMachineMilkers?.Contains(p) ?? false)));
 			DrawHeaderCheck(ref cx, head.y,
 				"EM.RestrictColMachine".Translate(), "EM.RestrictColMachineTip".Translate(),
 				comp.allowedMachineMilkers,
-				p => IsMilkerCandidate(p)
+				p => BraAllows(p) && (IsMilkerCandidate(p)
 					|| (comp.allowedHandMilkers?.Contains(p) ?? false)
-					|| (comp.allowedMachineMilkers?.Contains(p) ?? false));
+					|| (comp.allowedMachineMilkers?.Contains(p) ?? false)));
 		}
 		string consumeLabel = mode switch
 		{

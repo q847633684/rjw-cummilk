@@ -128,23 +128,34 @@ public class Comp_PortableBreastPump : ThingComp
 	{
 		string state = autoPump ? "EM.PortablePumpOn".Translate() : "EM.PortablePumpOff".Translate();
 		string stored = "EM.PortablePumpStored".Translate(storedMilk.ToString("F2"));
-		return state + "\n" + stored;
+		string s = state + "\n" + stored;
+		if (parent is Apparel ap && ap.Wearer != null
+			&& MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(ap.Wearer))
+			s += "\n" + "EM.PortablePumpBlockedByBra".Translate();
+		return s;
 	}
 
 	public override IEnumerable<Gizmo> CompGetWornGizmosExtra()
 	{
 		foreach (Gizmo g in base.CompGetWornGizmosExtra())
 			yield return g;
-		yield return MakeToggleGizmo();
+		// 带锁泵：玩家可看状态，但不可关掉自动抽（牲畜感设计）
+		if (IsLockedPumpDef())
+			yield return MakeLockedStatusGizmo();
+		else
+			yield return MakeToggleGizmo();
 	}
 
 	public override IEnumerable<Gizmo> CompGetGizmosExtra()
 	{
 		foreach (Gizmo g in base.CompGetGizmosExtra())
 			yield return g;
-		if (parent is Apparel { Wearer: null })
+		if (parent is Apparel { Wearer: null } && !IsLockedPumpDef())
 			yield return MakeToggleGizmo();
 	}
+
+	bool IsLockedPumpDef()
+		=> EMDefOf.EM_LockedPortableBreastPump != null && parent?.def == EMDefOf.EM_LockedPortableBreastPump;
 
 	static Texture2D _gizmoIcon;
 	static Texture2D GizmoIcon =>
@@ -161,5 +172,18 @@ public class Comp_PortableBreastPump : ThingComp
 			isActive = () => autoPump,
 			toggleAction = () => autoPump = !autoPump
 		};
+	}
+
+	Command_Action MakeLockedStatusGizmo()
+	{
+		var g = new Command_Action
+		{
+			defaultLabel = "EM.PortablePumpOn".Translate(),
+			defaultDesc = "EM.PortablePumpLockedDesc".Translate(),
+			icon = GizmoIcon,
+			action = () => { }
+		};
+		g.Disable("EM.PortablePumpLockedDesc".Translate());
+		return g;
 	}
 }

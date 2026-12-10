@@ -267,6 +267,8 @@
     <EM.PortablePumpOn>Breast pump: On</EM.PortablePumpOn>
     <EM.PortablePumpOff>Breast pump: Off</EM.PortablePumpOff>
     <EM.PortablePumpToggleDesc>Toggle automatic slow milking while worn. Full units go to inventory when possible.</EM.PortablePumpToggleDesc>
+    <EM.PortablePumpLockedDesc>Locked breast pump: automatic milking stays on and cannot be toggled off while worn.</EM.PortablePumpLockedDesc>
+    <EM.PortablePumpBlockedByBra>Blocked by breast chastity bra (no drain until unlocked).</EM.PortablePumpBlockedByBra>
     <!-- Compact tips (lactating / food need) -->
     <EM.TipFlow>Flow: {0} / day</EM.TipFlow>
     <EM.TipFlowFull>Flow: 0 (full)</EM.TipFlowFull>
@@ -322,7 +324,9 @@
     <EM_CumBucket_BedsElsewhere>Other beds</EM_CumBucket_BedsElsewhere>
     <EM_CumBucket_NoBeds>No beds on this map.</EM_CumBucket_NoBeds>
     <EM.Milk_SealCumTip>Whether to seal and prevent natural cum leakage. Only for humanlike pawns with vagina.</EM.Milk_SealCumTip>
+    <EM.Milk_SealCumChastityTip>Genital chastity belt is worn: leakage is forced sealed. Player seal toggle is unavailable.</EM.Milk_SealCumChastityTip>
     <EM.Milk_AllowDeflateTip>Whether this pawn may take deflate jobs (to bucket / clean / ground). Off = no auto deflate.</EM.Milk_AllowDeflateTip>
+    <EM.Milk_AllowDeflateChastityTip>Genital chastity belt is worn: deflate jobs are blocked. Player allow-deflate toggle is unavailable.</EM.Milk_AllowDeflateChastityTip>
     <EM.SectionDesc_OptionalBridges>Optional mod bridges</EM.SectionDesc_OptionalBridges>
     <EM.SectionDesc_OptionalBridgesDesc>Soft links to Privacy Please, Menstruation, Sexperience, Quirks, and DBH hot springs. Safe to leave on; no-ops if those mods are absent.</EM.SectionDesc_OptionalBridgesDesc>
     <EM.EnableMilkingPrivacyBridge>Milking privacy (Privacy Please)</EM.EnableMilkingPrivacyBridge>
