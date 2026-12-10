@@ -124,7 +124,8 @@ public static class ChildcareHelper
     private static void AddBreastfeedActions(this Toil toil, Pawn pawn, Pawn baby, Action readyForNextToil, bool pinFeeder)
     {
         AddSuckleTickAction(toil, pawn, baby, readyForNextToil, pinFeeder);
-        toil.AddFinishAction(BreastfeedFinishAction(pawn, baby));
+        // pinFeeder=true → ActiveSuckle（别人来吸）；false → Breastfeed（自己亲喂）
+        toil.AddFinishAction(BreastfeedFinishAction(pawn, baby, isActiveSuckle: pinFeeder));
         toil.WithProgressBar(TargetIndex.A, GetBreastfeedProgress(pawn, baby), false, -0.5f, false);
         toil.handlingFacing = true;
         toil.defaultCompleteMode = ToilCompleteMode.Never;
@@ -192,7 +193,7 @@ public static class ChildcareHelper
         baby.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_ExclusiveNursingBond, mother);
     }
 
-    private static Action BreastfeedFinishAction(Pawn pawn, Pawn baby)
+    private static Action BreastfeedFinishAction(Pawn pawn, Pawn baby, bool isActiveSuckle)
     {
         return delegate
         {
@@ -200,25 +201,28 @@ public static class ChildcareHelper
             pawn.CompEquallyMilkable().breastfedAmount = 0f;
             if (amountFed >= 1f - float.Epsilon)
             {
-                // 主动吸奶且不在吸奶名单：持钥强行 → 产奶者 ForcedMilking（与强制挤奶对称）
-                if (pawn.RaceProps.Humanlike
+                // ActiveSuckle + 不在吸奶名单 = 持钥强行；勿与亲喂/紧急奶妈路径混用
+                bool forcedSuckle = isActiveSuckle
+                    && pawn.RaceProps.Humanlike
                     && baby != null
-                    && !ExtensionHelper.IsAllowedSuckler(pawn, baby)
-                    && EMDefOf.EM_ForcedMilking != null)
+                    && !ExtensionHelper.IsAllowedSuckler(pawn, baby);
+                if (forcedSuckle)
                 {
-                    pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_ForcedMilking);
+                    if (EMDefOf.EM_ForcedMilking != null)
+                        pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_ForcedMilking);
                 }
-                baby.needs?.mood?.thoughts.memories.TryGainMemory(ThoughtDefOf.BreastfedMe, pawn, null);
-                pawn.needs?.mood?.thoughts.memories.TryGainMemory(ThoughtDefOf.BreastfedBaby, baby, null);
-                // 3.1：哺乳/被哺乳记忆，便于社交与关系（带 other 的记忆可影响 opinion）
-                if (EMDefOf.EM_NursedBy != null)
-                    baby.needs?.mood?.thoughts.memories.TryGainMemory(EMDefOf.EM_NursedBy, pawn, null);
-                if (EMDefOf.EM_NursedSomeone != null)
-                    pawn.needs?.mood?.thoughts.memories.TryGainMemory(EMDefOf.EM_NursedSomeone, baby, null);
-                IdeoIntegration.NotifyConsensualNursing(pawn);
+                else
+                {
+                    baby.needs?.mood?.thoughts.memories.TryGainMemory(ThoughtDefOf.BreastfedMe, pawn, null);
+                    pawn.needs?.mood?.thoughts.memories.TryGainMemory(ThoughtDefOf.BreastfedBaby, baby, null);
+                    if (EMDefOf.EM_NursedBy != null)
+                        baby.needs?.mood?.thoughts.memories.TryGainMemory(EMDefOf.EM_NursedBy, pawn, null);
+                    if (EMDefOf.EM_NursedSomeone != null)
+                        pawn.needs?.mood?.thoughts.memories.TryGainMemory(EMDefOf.EM_NursedSomeone, baby, null);
+                    IdeoIntegration.NotifyConsensualNursing(pawn);
+                    TryExclusiveNursingBond(pawn, baby);
+                }
                 SexperienceIntegration.LearnFromMilking(pawn, 25f);
-                // 专属供养：吸奶名单仅含该婴儿（或为空后仅此对）时双方小幅好感
-                TryExclusiveNursingBond(pawn, baby);
                 var milkComp = pawn.CompEquallyMilkable();
                 // 与挤奶盖章同口径：优先用吸奶 Drain 写入的 lastSuckleMilkQuality（已含病对封顶）
                 if (EqualMilkingSettings.enableMilkQuality)
