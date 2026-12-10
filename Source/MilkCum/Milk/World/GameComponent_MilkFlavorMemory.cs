@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
 
@@ -116,6 +117,12 @@ public class GameComponent_MilkFlavorMemory : GameComponent
 				return true;
 		}
 		return false;
+	}
+
+	public override void GameComponentTick()
+	{
+		base.GameComponentTick();
+		EmTransientCache.PruneIfDue();
 	}
 
 	public override void ExposeData()

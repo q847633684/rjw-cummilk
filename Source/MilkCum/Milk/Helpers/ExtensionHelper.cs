@@ -114,6 +114,26 @@ public static class ExtensionHelper
         if (pawn == null) LactatingStateCache.Clear();
         else LactatingStateCache.Remove(pawn);
     }
+
+    /// <summary>修剪已销毁 Pawn 或过期条目。</summary>
+    internal static void PruneLactatingStateCache(int now)
+    {
+        if (LactatingStateCache.Count == 0) return;
+        List<Pawn> stale = null;
+        foreach (var kv in LactatingStateCache)
+        {
+            Pawn p = kv.Key;
+            if (p == null || p.Destroyed || now < kv.Value.tick
+                || now - kv.Value.tick >= LactatingStateCacheTicks * 8)
+            {
+                stale ??= new List<Pawn>();
+                stale.Add(p);
+            }
+        }
+        if (stale == null) return;
+        for (int i = 0; i < stale.Count; i++)
+            LactatingStateCache.Remove(stale[i]);
+    }
     public static bool AllowToBeFed(this Pawn pawn) => pawn.CompEquallyMilkable()?.MilkSettings?.canBeFed ?? false;
     public static bool SetAllowToBeFed(this Pawn pawn, bool allow)
     {

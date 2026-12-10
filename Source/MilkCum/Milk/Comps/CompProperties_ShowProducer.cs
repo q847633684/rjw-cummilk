@@ -25,6 +25,15 @@ public class CompShowProducer : ThingComp
 	public bool isColostrum;
 	/// <summary>异种风味起源。</summary>
 	public MilkFlavorOrigin flavorOrigin;
+	/// <summary>生成/拆分时的 TicksGame；冻存失败销毁只动「本 tick 新件」，避免误删同格旧无盖章袋。</summary>
+	public int craftedAtTick = -1;
+
+	public override void PostPostMake()
+	{
+		base.PostPostMake();
+		if (Find.TickManager != null)
+			craftedAtTick = Find.TickManager.TicksGame;
+	}
 
 	public override void PostExposeData()
 	{
@@ -34,6 +43,7 @@ public class CompShowProducer : ThingComp
 		Scribe_Values.Look(ref milkQuality, "EM.MilkQuality", -1f);
 		Scribe_Values.Look(ref isColostrum, "EM.IsColostrum", false);
 		Scribe_Values.Look(ref flavorOrigin, "EM.FlavorOrigin", MilkFlavorOrigin.None);
+		Scribe_Values.Look(ref craftedAtTick, "EM.CraftedAtTick", -1);
 	}
 
 	public override void PostSplitOff(Thing piece)
@@ -46,6 +56,15 @@ public class CompShowProducer : ThingComp
 		other.milkQuality = milkQuality;
 		other.isColostrum = isColostrum;
 		other.flavorOrigin = flavorOrigin;
+		other.craftedAtTick = craftedAtTick;
+	}
+
+	/// <summary>是否为本 tick（含 +1 容差）新生成的未盖章件。</summary>
+	public bool IsFreshUnstampedCraft(int now)
+	{
+		if (producer != null || milkQuality >= 0f) return false;
+		if (craftedAtTick < 0) return false;
+		return now >= craftedAtTick && now - craftedAtTick <= 1;
 	}
 
 	public override string TransformLabel(string label)
@@ -84,6 +103,11 @@ public class CompShowProducer : ThingComp
 			int b = otherComp.milkQuality < 0f ? -1 : otherComp.milkQuality >= 0.85f ? 2 : otherComp.milkQuality < 0.5f ? 0 : 1;
 			if (a != b) return false;
 		}
+		// 无盖章件按 craftedAtTick 隔离，避免新冻袋并入旧堆后逃过本 tick 销毁。
+		bool unstamped = producer == null && milkQuality < 0f;
+		bool otherUnstamped = otherComp.producer == null && otherComp.milkQuality < 0f;
+		if ((unstamped || otherUnstamped) && craftedAtTick != otherComp.craftedAtTick)
+			return false;
 		return true;
 	}
 

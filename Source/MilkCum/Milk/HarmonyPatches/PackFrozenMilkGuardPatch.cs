@@ -54,6 +54,7 @@ public static class PackFrozenMilkGuardPatch
 				to.producerKind = from.producerKind;
 				to.milkQuality = from.milkQuality;
 				to.isColostrum = from.isColostrum;
+				to.craftedAtTick = from.craftedAtTick;
 				if (from.flavorOrigin != MilkFlavorOrigin.None)
 					to.ApplyFlavorStamp(from.flavorOrigin);
 			}

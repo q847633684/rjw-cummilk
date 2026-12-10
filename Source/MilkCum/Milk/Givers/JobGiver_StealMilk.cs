@@ -16,6 +16,9 @@ public class JobGiver_StealMilk : ThinkNode_JobGiver
 	/// <summary>上次成功派工 tick；用差值判断冷却，避免读档回退锁死。</summary>
 	static readonly Dictionary<int, int> LastOk = new();
 
+	internal static void PruneTransientCaches(int now)
+		=> EmTransientCache.PruneByLastTick(LastOk, now, CooldownTicks * 2);
+
 	protected override Job TryGiveJob(Pawn pawn)
 	{
 		if (!LactationSocialHelper.Enabled || !EqualMilkingSettings.enableMilkTheft) return null;

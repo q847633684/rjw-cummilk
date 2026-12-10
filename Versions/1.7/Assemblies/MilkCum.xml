@@ -543,6 +543,12 @@
         <member name="F:MilkCum.Milk.Comps.CompShowProducer.flavorOrigin">
             <summary>异种风味起源。</summary>
         </member>
+        <member name="F:MilkCum.Milk.Comps.CompShowProducer.craftedAtTick">
+            <summary>生成/拆分时的 TicksGame；冻存失败销毁只动「本 tick 新件」，避免误删同格旧无盖章袋。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Comps.CompShowProducer.IsFreshUnstampedCraft(System.Int32)">
+            <summary>是否为本 tick（含 +1 容差）新生成的未盖章件。</summary>
+        </member>
         <member name="T:MilkCum.Milk.Comps.Comp_PortableBreastPump">
             <summary>
             穿戴慢抽：DrainForConsume → 缓冲 → 满 1 单位装瓶进背包。
@@ -895,7 +901,7 @@
             <summary>配方完成时继承产主/质量/风味；冻存劣质在选料阶段拦截，Postfix 仅销毁无盖章新件。</summary>
         </member>
         <member name="M:MilkCum.Milk.HarmonyPatches.Bill_Production_Notify_IterationCompleted_Patch.DestroyUnstampedNewProducts(RimWorld.Bill_Production,Verse.Pawn,Verse.ThingDef,System.Int32)">
-            <summary>只销毁无产主且未盖质量的新件，且不超过 count。</summary>
+            <summary>只销毁本 tick 新生成的无盖章件（craftedAtTick），不超过 count；不误删同格旧袋。</summary>
         </member>
         <member name="T:MilkCum.Milk.HarmonyPatches.Bill_IsFixedOrAllowedIngredient_FrozenMilk_Patch">
             <summary>冻存封装：选料阶段拒绝非优质盖章人奶，避免白扣原料。</summary>
@@ -1053,6 +1059,12 @@
             房间路径：仅清洁度 &lt; 0 时取 −Cleanliness。
             </summary>
         </member>
+        <member name="T:MilkCum.Milk.Helpers.EmTransientCache">
+            <summary>批量修剪会话级静态字典，避免长局 thingID 键堆积。见审查 Batch 2–4。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.EmTransientCache.PruneByLastTick(System.Collections.Generic.Dictionary{System.Int32,System.Int32},System.Int32,System.Int32)">
+            <summary>按「记录 tick」清理：now - value &gt;= maxAge 则删；now &lt; value 视为回退亦删。</summary>
+        </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.GetDefaultMilkSetting(Verse.Pawn)">
             <summary>支持的身份返回代码默认 MilkSettings；逐人权限在产奶表改。见 记忆库/要点.md。
             成人默认 canBeFed=false，避免主表「被喂食」全员绿勾噪音；幼体默认 true。</summary>
@@ -1077,6 +1089,9 @@
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.ClearLactatingStateCache(Verse.Pawn)">
             <summary>清除泌乳缓存（如 hediff 变更时可调，非必须）。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.PruneLactatingStateCache(System.Int32)">
+            <summary>修剪已销毁 Pawn 或过期条目。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.ExtensionHelper.AllowMilkingSelf(Verse.Pawn)">
             <summary>任一手挤或机挤开启，即视为允许自己挤奶。</summary>
@@ -1301,6 +1316,9 @@
         </member>
         <member name="F:MilkCum.Milk.Helpers.LactationSocialHelper.EmergencyWetNurseLastTick">
             <summary>记录上次触发 tick；用 now - last 判断冷却，避免读档 TicksGame 回退锁死。</summary>
+        </member>
+        <member name="M:MilkCum.Milk.Helpers.LactationSocialHelper.PruneTransientCaches(System.Int32)">
+            <summary>修剪房间氛围缓存与代哺冷却键。</summary>
         </member>
         <member name="M:MilkCum.Milk.Helpers.LactationSocialHelper.PrivateSpotAmbienceBonus(Verse.IntVec3,Verse.Map)">
             <summary>温馨室格排序加分（越大越优先）。</summary>

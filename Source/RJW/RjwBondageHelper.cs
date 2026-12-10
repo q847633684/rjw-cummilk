@@ -26,6 +26,12 @@ public static class RjwBondageHelper
 	static readonly Dictionary<int, int> LeakLastTick = new();
 	const int TempUnlockWindowTicks = 60000;
 
+	internal static void PruneTransientCaches(int now)
+	{
+		EmTransientCache.PruneByLastTick(TempUnlockStart, now, TempUnlockWindowTicks);
+		EmTransientCache.PruneByLastTick(LeakLastTick, now, LeakCooldownTicks * 4);
+	}
+
 	public static bool Active => ModsConfig.IsActive("rim.job.world");
 
 	public static bool HasMatchingHolokey(Pawn actor, Apparel lockedGear)

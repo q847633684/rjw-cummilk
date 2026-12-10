@@ -31,6 +31,32 @@ public static class LactationSocialHelper
 
 	public static bool Enabled => EqualMilkingSettings.enableLactationSocial;
 
+	/// <summary>修剪房间氛围缓存与代哺冷却键。</summary>
+	internal static void PruneTransientCaches(int now)
+	{
+		if (RoomCache.Count > 0)
+		{
+			List<(int mapId, int roomId)> staleRooms = null;
+			foreach (var kv in RoomCache)
+			{
+				if (now < kv.Value.tick || now - kv.Value.tick >= AmbienceCacheTicks * 4)
+				{
+					staleRooms ??= new List<(int, int)>();
+					staleRooms.Add(kv.Key);
+				}
+			}
+			if (staleRooms != null)
+				for (int i = 0; i < staleRooms.Count; i++)
+					RoomCache.Remove(staleRooms[i]);
+		}
+		EmTransientCache.PruneByLastTick(EmergencyWetNurseLastTick, now, EmergencyWetNursePerBabyCooldown * 2);
+		if (_mapTeaLastTick >= 0 && (now < _mapTeaLastTick || now - _mapTeaLastTick >= TeaGatherCooldownTicks * 2))
+		{
+			_mapTeaLastTick = -1;
+			_mapTeaMapId = -1;
+		}
+	}
+
 	public static RoomAmbience ClassifyRoomAmbience(IntVec3 cell, Map map)
 	{
 		if (!Enabled || map == null || !cell.IsValid) return RoomAmbience.None;

@@ -118,10 +118,11 @@ public static class Bill_Production_Notify_IterationCompleted_Patch
 		return 1;
 	}
 
-	/// <summary>只销毁无产主且未盖质量的新件，且不超过 count。</summary>
+	/// <summary>只销毁本 tick 新生成的无盖章件（craftedAtTick），不超过 count；不误删同格旧袋。</summary>
 	static void DestroyUnstampedNewProducts(Bill_Production bill, Pawn billDoer, ThingDef productDef, int maxCount)
 	{
 		if (billDoer?.Map == null || productDef == null || maxCount <= 0) return;
+		int now = Find.TickManager.TicksGame;
 		var cells = new List<IntVec3> { billDoer.Position };
 		if (bill.billStack?.billGiver is Building b && !cells.Contains(b.InteractionCell))
 			cells.Add(b.InteractionCell);
@@ -133,7 +134,7 @@ public static class Bill_Production_Notify_IterationCompleted_Patch
 				if (left <= 0) return;
 				if (thing?.def != productDef) continue;
 				var c = thing.TryGetComp<CompShowProducer>();
-				if (c != null && (c.producer != null || c.milkQuality >= 0f))
+				if (c == null || !c.IsFreshUnstampedCraft(now))
 					continue;
 				int take = System.Math.Min(left, thing.stackCount);
 				if (take >= thing.stackCount)
