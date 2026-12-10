@@ -15,7 +15,7 @@ namespace MilkCum.Milk.Comps;
 
 /// <summary>
 /// 便携吸精泵（贴肤 BeltsOnSkinBondage，与贞操带/笼互斥）。无锁：自管开/关，无权限门。
-/// 带锁：Holokey+机挤权限改开关；开=抽 Cumflation 装瓶；关=与贞操带同级封精。
+/// 带锁：仅 Holokey 改开关；开=抽 Cumflation 装瓶；关=与贞操带同级封精。
 /// 见 记忆库/逻辑.md §12.17。
 /// </summary>
 public class Comp_PortableCumPump : ThingComp

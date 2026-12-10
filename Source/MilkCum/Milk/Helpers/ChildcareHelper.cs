@@ -14,7 +14,7 @@ namespace MilkCum.Milk.Helpers;
 
 public static class ChildcareHelper
 {
-    public static bool CanBreastfeedNow(this Pawn mom, Pawn baby, out BreastfeedFailReason? reason)
+    public static bool CanBreastfeedNow(this Pawn mom, Pawn baby, out BreastfeedFailReason? reason, bool ignoreSucklerList = false)
     {
         if (!mom.CanBreastfeedEver(baby)) { reason = null; return false; }
         // 锁具权限不在此判断：哺乳/吸奶由菜单/JobGiver/`CanMomBreastfeedBabyNow` 走 BreastAccess。
@@ -23,7 +23,7 @@ public static class ChildcareHelper
         {
             if (CanMomBreastfeedBabyNow(mom, baby, out reason))
             {
-                if (!mom.AllowedToBreastFeed(baby)) { reason = BreastfeedFailReason.BabyForbiddenToMom; return false; }
+                if (!mom.AllowedToBreastFeed(baby, ignoreSucklerList)) { reason = BreastfeedFailReason.BabyForbiddenToMom; return false; }
                 return true;
             }
             return false;
@@ -33,7 +33,7 @@ public static class ChildcareHelper
             reason = BreastfeedFailReason.MomNotEnoughMilk;
             return false;
         }
-        if (!mom.AllowedToBreastFeed(baby)) { reason = BreastfeedFailReason.BabyForbiddenToMom; return false; }
+        if (!mom.AllowedToBreastFeed(baby, ignoreSucklerList)) { reason = BreastfeedFailReason.BabyForbiddenToMom; return false; }
         reason = null;
         return true;
     }
@@ -200,6 +200,14 @@ public static class ChildcareHelper
             pawn.CompEquallyMilkable().breastfedAmount = 0f;
             if (amountFed >= 1f - float.Epsilon)
             {
+                // 主动吸奶且不在吸奶名单：持钥强行 → 产奶者 ForcedMilking（与强制挤奶对称）
+                if (pawn.RaceProps.Humanlike
+                    && baby != null
+                    && !ExtensionHelper.IsAllowedSuckler(pawn, baby)
+                    && EMDefOf.EM_ForcedMilking != null)
+                {
+                    pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_ForcedMilking);
+                }
                 baby.needs?.mood?.thoughts.memories.TryGainMemory(ThoughtDefOf.BreastfedMe, pawn, null);
                 pawn.needs?.mood?.thoughts.memories.TryGainMemory(ThoughtDefOf.BreastfedBaby, baby, null);
                 // 3.1：哺乳/被哺乳记忆，便于社交与关系（带 other 的记忆可影响 opinion）

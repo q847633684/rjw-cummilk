@@ -360,6 +360,11 @@ public static class RjwBondageHelper
 	{
 		if (keyholder == null || locked == null || EMDefOf.EM_KeyholderExclusiveRelief == null) return;
 		if (keyholder.needs?.mood?.thoughts?.memories == null) return;
+		// 非自愿强行（不在手/机挤/吸奶名单）不发安抚，避免与 EM_ForcedMilking 打架
+		if (keyholder != locked
+			&& !ExtensionHelper.IsAllowedAnyMilker(locked, keyholder)
+			&& !ExtensionHelper.IsAllowedSuckler(locked, keyholder))
+			return;
 		bool bond = keyholder.IsLovePartnerOf(locked);
 		if (!bond && EMDefOf.EM_ExclusiveNursingBond != null)
 		{

@@ -24,7 +24,7 @@ public enum BreastAccessKind
 
 /// <summary>
 /// 胸部权限门面：名单 → 束臂 → 密封/钥 → 关泵能力；Prepare=关泵+临时开锁。
-/// 泵开关（TogglePump）→ BondagePumpToggleAuth（Holokey∧机挤）。见 记忆库/逻辑.md §12.17。
+/// 泵开关（TogglePump）→ BondagePumpToggleAuth（仅 Holokey）。见 记忆库/逻辑.md §12.17。
 /// </summary>
 public static class BreastAccess
 {

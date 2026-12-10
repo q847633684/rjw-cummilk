@@ -58,9 +58,21 @@ public class WorkGiver_EquallyMilk : WorkGiver_Milk
 		bool machine = ExtensionHelper.IsAllowedMachineMilker(target, pawn);
 		if (!hand && !machine)
 		{
-			if (forced)
-				JobFailReason.Is("EM.FailNotOnMilkList".Translate(target.LabelShort));
-			return false;
+			// 持钥强行：右键强制；囚犯/奴隶可由 AI 自动。自由殖民者不自动强挤。
+			bool keyForce = BreastAccess.WearerHasAccessGate(target)
+				&& BreastAccess.CanReachBreasts(pawn, target, out _)
+				&& (forced || target.IsPrisonerOfColony || target.IsSlaveOfColony);
+			if (keyForce)
+			{
+				hand = true;
+				machine = true;
+			}
+			else
+			{
+				if (forced)
+					JobFailReason.Is("EM.FailNotOnMilkList".Translate(target.LabelShort));
+				return false;
+			}
 		}
 
 		if (!BreastAccess.CanReachBreasts(pawn, target, out string braFail))

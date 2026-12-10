@@ -95,9 +95,11 @@ public static class MenuHelper
 				}, actor.MilkDef()), actor, pawn);
 		}
 		string suckleText = Lang.Join(ThingDefOf.Beer.ingestible.ingestCommandString.Replace("{0}", "SomeonesRoom".Translate().Replace("{PAWN_labelShort}", pawn.LabelShort).Replace("{1}", Lang.Milk)));
-		// 主动吸奶：拒挤另拦；名单在 CanBreastfeedNow/Allowed；锁具走 BreastAccess.Contact
+		// 主动吸奶：拒挤另拦；名单可被持钥强行跳过；锁具走 CanReachBreasts
+		bool keyOverride = BreastAccess.WearerHasAccessGate(pawn)
+			&& BreastAccess.CanReachBreasts(actor, pawn, out _);
 		if (!LactationSocialHelper.IsRefusingMilking(pawn)
-			&& pawn.CanBreastfeedNow(actor, out _)
+			&& pawn.CanBreastfeedNow(actor, out _, ignoreSucklerList: keyOverride)
 			&& BreastAccess.CanReachBreasts(actor, pawn, out _))
 		{
 			yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(suckleText, delegate

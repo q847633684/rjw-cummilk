@@ -270,9 +270,9 @@
     <EM.PortablePumpOn>Breast pump: On</EM.PortablePumpOn>
     <EM.PortablePumpOff>Breast pump: Off</EM.PortablePumpOff>
     <EM.PortablePumpToggleDesc>Toggle wearable pump. Wearer controls it freely (no permission gate). While on it keeps sucking — even empty — to stimulate production. Full units go to inventory.</EM.PortablePumpToggleDesc>
-    <EM.PortablePumpLockedToggleDesc>Locked pump: Holokey + machine-milking access to toggle. On → continuous suck / empty-suck boost. Off → sealed like a chastity bra (blocks all milking/suckling) with engorgement risk.</EM.PortablePumpLockedToggleDesc>
-    <EM.PortablePumpLockedDesc>Locked breast pump requires a matching Holokey and machine-milking permission to toggle.</EM.PortablePumpLockedDesc>
-    <EM.PortablePumpNeedKeyOperator>Needs a Holokey holder with machine-milking access selected (or the wearer).</EM.PortablePumpNeedKeyOperator>
+    <EM.PortablePumpLockedToggleDesc>Locked pump: matching Holokey to toggle. On → continuous suck / empty-suck boost. Off → sealed like a chastity bra (blocks all milking/suckling) with engorgement risk.</EM.PortablePumpLockedToggleDesc>
+    <EM.PortablePumpLockedDesc>Locked breast pump requires a matching Holokey to toggle.</EM.PortablePumpLockedDesc>
+    <EM.PortablePumpNeedKeyOperator>Needs a selected Holokey holder (or the wearer).</EM.PortablePumpNeedKeyOperator>
     <EM.PortablePumpToggleDenied>Cannot toggle this pump.</EM.PortablePumpToggleDenied>
     <EM.PortablePumpOffConsequence>Pump off: no drawing — engorgement / mastitis / weaning risk rises.</EM.PortablePumpOffConsequence>
     <EM.PortablePumpLockedOffSeal>Locked pump off: breasts sealed (same as chastity bra) — no milking/suckling until key toggle-on or temp unlock.</EM.PortablePumpLockedOffSeal>
@@ -281,8 +281,8 @@
     <EM.PortableCumPumpOn>Cum pump: On</EM.PortableCumPumpOn>
     <EM.PortableCumPumpOff>Cum pump: Off</EM.PortableCumPumpOff>
     <EM.PortableCumPumpToggleDesc>Toggle wearable cum pump. Wearer controls it freely (no permission gate). While on it drains cumflation into inventory bottles.</EM.PortableCumPumpToggleDesc>
-    <EM.PortableCumPumpLockedToggleDesc>Locked cum pump: Holokey + machine-milking access to toggle. On → drains cumflation. Off → sealed like a chastity belt; Holokey can temp-unlock for deflate/surgery without turning the pump on.</EM.PortableCumPumpLockedToggleDesc>
-    <EM.PortableCumPumpNeedKeyOperator>Needs a Holokey holder with machine-milking access selected (or the wearer).</EM.PortableCumPumpNeedKeyOperator>
+    <EM.PortableCumPumpLockedToggleDesc>Locked cum pump: matching Holokey to toggle. On → drains cumflation. Off → sealed like a chastity belt; Holokey can temp-unlock for deflate/surgery without turning the pump on.</EM.PortableCumPumpLockedToggleDesc>
+    <EM.PortableCumPumpNeedKeyOperator>Needs a selected Holokey holder (or the wearer).</EM.PortableCumPumpNeedKeyOperator>
     <EM.PortableCumPumpToggleDenied>Cannot toggle this cum pump.</EM.PortableCumPumpToggleDenied>
     <EM.PortableCumPumpOffConsequence>Cum pump off: no draw — pressure / leak risk rises.</EM.PortableCumPumpOffConsequence>
     <EM.PortableCumPumpLockedOffSeal>Locked cum pump off: genitals sealed (same as chastity belt) — Holokey can temp-unlock for deflate/surgery, or toggle pump on.</EM.PortableCumPumpLockedOffSeal>
