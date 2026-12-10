@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-	<!-- BeltsOnSkinBondage + Genitals/Legs：贴肤，与贞操带/笼互斥；普通裤装可盖。与吸奶泵（Torso+OnSkin）不冲突。见 记忆库/逻辑.md §12.17 -->
+	<!-- 仅随 Integrations/RJW 加载。BeltsOnSkinBondage + Genitals/Legs：贴肤，与贞操带/笼互斥；外裤可盖。见 记忆库/逻辑.md §12.17 -->
 	<ThingDef ParentName="ApparelNoQualityBase">
 		<defName>EM_PortableCumPump</defName>
 		<label>portable cum pump</label>

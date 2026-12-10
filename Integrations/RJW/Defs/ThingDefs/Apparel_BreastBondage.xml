@@ -4,7 +4,7 @@
 	<rjw.bondage_gear_def ParentName="BondageGearBase">
 		<defName>EM_BreastChastityBra</defName>
 		<label>hololock breast chastity bra</label>
-		<description>A reinforced breast enclosure sealed with a hololock. Occupies the skin layer (conflicts with bras and portable breast pumps; outer clothes still fit). While locked, hand milking and nursing are blocked unless a matching holokey temporarily opens it. Keeps milk pressure high to drive tissue adaptation, with slightly higher mastitis and leak risk.</description>
+		<description>A reinforced breast enclosure sealed with a hololock. Occupies the breast-device skin layer (conflicts with bras and portable breast pumps; T-shirts and coats still fit). While locked, hand milking and nursing are blocked unless a matching holokey temporarily opens it. Keeps milk pressure high to drive tissue adaptation, with slightly higher mastitis and leak risk.</description>
 		<graphicData>
 			<texPath>Things/Item/Apparel/PortableBreastPump</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -46,7 +46,7 @@
 			<layers>
 				<li MayRequire="s16.core">S16_Underwear</li>
 				<li MayRequire="Malistaticy.UnderWhere">Underwear</li>
-				<li>OnSkin</li>
+				<li>EM_BreastSkinDevice</li>
 			</layers>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/PortableBreastPump/PortableBreastPump</wornGraphicPath>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
@@ -60,7 +60,7 @@
 	<rjw.bondage_gear_def ParentName="BondageGearBase">
 		<defName>EM_LockedPortableBreastPump</defName>
 		<label>locked portable breast pump harness</label>
-		<description>Hololocked wearable pump on bare skin (conflicts with bras and breast chastity; outer clothes still fit). Wearer cannot remove it. Toggle needs Holokey + machine-milking access. On: keeps sucking even when empty (boosts production). Off: seals breasts like a chastity bra (blocks all milking/suckling) with engorgement risk. Reinforces dairy-livestock feel.</description>
+		<description>Hololocked wearable pump on bare skin (conflicts with bras and breast chastity; T-shirts and coats still fit). Wearer cannot remove it. Toggle needs Holokey + machine-milking access. On: keeps sucking even when empty (boosts production). Off: seals breasts like a chastity bra (blocks all milking/suckling) with engorgement risk. Reinforces dairy-livestock feel.</description>
 		<tickerType>Rare</tickerType>
 		<graphicData>
 			<texPath>Things/Item/Apparel/PortableBreastPump</texPath>
@@ -103,7 +103,7 @@
 			<layers>
 				<li MayRequire="s16.core">S16_Underwear</li>
 				<li MayRequire="Malistaticy.UnderWhere">Underwear</li>
-				<li>OnSkin</li>
+				<li>EM_BreastSkinDevice</li>
 			</layers>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/PortableBreastPump/PortableBreastPump</wornGraphicPath>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
