@@ -40,5 +40,7 @@ namespace Cumpilation.Gathering
             }
             return null;
         }
+
+        public static void Clear() => _registry.Clear();
     }
 }

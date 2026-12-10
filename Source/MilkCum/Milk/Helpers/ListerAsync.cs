@@ -45,6 +45,12 @@ public static class ListerAsync
         return pawn.MapHeld?.AllColonyPawns().Contains(pawn) == true;
     }
 
+    internal static void ClearTransientCaches()
+    {
+        allColonyPawns.Clear();
+        updateTimes.Clear();
+    }
+
     private static void UpdateAllColonyPawns(Map map)
     {
         using AsyncCollection<HashSet<Pawn>, Pawn> pawns = allColonyPawns[map];

@@ -26,6 +26,12 @@ public static class RjwBondageHelper
 	static readonly Dictionary<int, int> LeakLastTick = new();
 	const int TempUnlockWindowTicks = 60000;
 
+	internal static void ClearTransientCaches()
+	{
+		TempUnlockStart.Clear();
+		LeakLastTick.Clear();
+	}
+
 	internal static void PruneTransientCaches(int now)
 	{
 		if (TempUnlockStart.Count > 0)

@@ -31,6 +31,14 @@ public static class LactationSocialHelper
 
 	public static bool Enabled => EqualMilkingSettings.enableLactationSocial;
 
+	internal static void ClearTransientCaches()
+	{
+		RoomCache.Clear();
+		EmergencyWetNurseLastTick.Clear();
+		_mapTeaLastTick = -1;
+		_mapTeaMapId = -1;
+	}
+
 	/// <summary>修剪房间氛围缓存与代哺冷却键。</summary>
 	internal static void PruneTransientCaches(int now)
 	{

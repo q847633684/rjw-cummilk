@@ -10,6 +10,13 @@ Build/
 # 根 Assemblies 已废弃：DLL 仅放 Versions/x.x/Assemblies
 /Assemblies/
 
+# 无 -c / 旧工具误产出的幽灵路径与文档 XML（杜绝误提交）
+/Versions/Assemblies/
+Versions/Assemblies/
+Versions/**/MilkCum*.xml
+Versions/**/Assemblies/*.xml
+Versions/**/Integrations/**/Assemblies/*.xml
+
 # 误拷入的游戏/依赖程序集（只保留本 mod 的 MilkCum.*）
 Versions/**/Assemblies/0Harmony.dll
 Versions/**/Assemblies/Assembly-CSharp.dll

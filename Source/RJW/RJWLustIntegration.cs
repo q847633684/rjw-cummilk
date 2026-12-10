@@ -54,20 +54,21 @@ public static class RJWLustIntegration
 		return Find.TickManager.TicksGame - t < RecentlyNursedTicks;
 	}
 
+	internal static void ClearTransientCaches()
+	{
+		LastNursedTick.Clear();
+		_lastPruneTick = -99999;
+	}
+
+	internal static void PruneTransientCaches(int now)
+		=> EmTransientCache.PruneByLastTick(LastNursedTick, now, RecentlyNursedTicks * 2);
+
 	static void PruneExpiredIfDue()
 	{
 		int now = Find.TickManager.TicksGame;
 		if (now - _lastPruneTick < 2500) return;
 		_lastPruneTick = now;
-		if (LastNursedTick.Count == 0) return;
-		var stale = new List<int>();
-		foreach (var kv in LastNursedTick)
-		{
-			if (now - kv.Value >= RecentlyNursedTicks)
-				stale.Add(kv.Key);
-		}
-		for (int i = 0; i < stale.Count; i++)
-			LastNursedTick.Remove(stale[i]);
+		PruneTransientCaches(now);
 	}
 
 	static NeedDef _sexNeedDef;

@@ -15,9 +15,9 @@ description: Apply rjw-cummilk (Equal Milking) C# source conventions when editin
 
 ## 2. Def 引用
 
-- **本 mod 的 Def** 一律通过 **EMDefOf**（`MilkCum.Core.EMDefOf`）访问，例如 `EMDefOf.EM_Prolactin`、`EMDefOf.EM_Prolactin_Tolerance`、`EMDefOf.EM_ForcedBreastfeed`。新增 Def 时在 `EMDefOf.cs` 中增加对应静态字段，并保证 Defs 中有同名 defName。
-- **原版 / 其他 mod 的 Def** 使用 `DefOf`（如 `HediffDefOf.Lactating`、`JobDefOf.Milk`、`ThingDefOf.Human`）或 `DefDatabase<T>.GetNamed("defName")`；若仅为取 label/description，可用 `"Milk".DefLabel<ThingDef>()` 等扩展（见 Lang.cs）。
-- 不在 C# 中手写 defName 字符串重复引用本 mod Def；统一走 EMDefOf。
+- **必载的本 mod Def** 一律通过 **EMDefOf**（`MilkCum.Core.EMDefOf`）访问，例如 `EMDefOf.EM_Prolactin`、`EMDefOf.EM_ForcedBreastfeed`。新增必载 Def 时在 `EMDefOf.cs` 增加字段并保证 Defs 有同名 defName。
+- **可选集成例外**：条件加载（`Mods/` / `Integrations/`、VRE 奶、PipeSystem、Biosculpter 等）的 `EM_` Def 可用 `GetNamedSilentFail` 或 `[MayRequire]` 字段，不必进 EMDefOf。
+- **原版 / 其他 mod 的 Def** 使用 `DefOf` 或 `DefDatabase<T>.GetNamed`；label/description 可用 `"Milk".DefLabel<ThingDef>()` 等（见 Lang.cs）。
 
 ## 3. 翻译与文案
 

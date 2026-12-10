@@ -1,0 +1,442 @@
+using System.Collections.Generic;
+using System.Linq;
+using MilkCum.Core;
+using MilkCum.Milk.Data;
+using MilkCum.Milk.Helpers;
+using MilkCum.Milk.Jobs;
+using RimWorld;
+using rjw;
+using UnityEngine;
+using Verse;
+
+namespace MilkCum.Milk.Comps;
+
+public partial class CompEquallyMilkable : CompMilkable
+{
+
+    /// <summary>当前池量是否达到工单可挤阈值（与 <see cref="ActiveAndFull"/> 同口径，供 UI/调试）。</summary>
+    public bool IsMilkReadyToGather()
+    {
+        float maxF = Mathf.Max(0f, maxFullness);
+        if (maxF < 1E-4f) return false;
+        float cur = Fullness;
+        float minG = PoolModelConstants.MinGatherablePool;
+        if (cur < minG) return false;
+
+        // 主阈值：min(1, maxFullness×近满比)——小乳按自身容量近满；大乳至少约 1 池单位
+        float primary = Mathf.Min(1f, maxF * PoolModelConstants.MilkReadyNearlyFullRatio);
+        if (cur + 1E-4f >= Mathf.Max(minG, primary))
+            return true;
+
+        // 残量：仅「挤过之后」未回到主阈值前可继续挤完；自然涨到 0.25 不派工。见 记忆库/要点.md
+        return maxF > 1f + 1E-3f
+            && cur < primary
+            && lastGatheredTick >= 0
+            && Find.TickManager.TicksGame >= lastGatheredTick;
+    }
+
+    /// <summary>
+    /// 吸奶/挤奶时从池中扣量：按「哪对最满」优先（总满度高的对先扣），同对内先扣较满的一侧，相同时先左（与性别无关）。见 记忆库/逻辑.md、记忆库/要点.md。
+    /// </summary>
+    /// <param name="amount">要扣的池单位量（与 Charge/Fullness 同单位）</param>
+    /// <param name="drainedKeys">若非 null，会填入本次被扣量的池侧 key（用于按侧加喷乳反射刺激）</param>
+    /// <param name="drainedAmounts">若非 null，按侧累加本次扣量（便携泵按侧分瓶用）</param>
+    /// <returns>实际扣掉的量</returns>
+    /// <param name="ignoreBreastLock">锁罩渗漏/闷胀泄压时 true，绕过贞操罩拦截。</param>
+    public float DrainForConsume(float amount, List<string> drainedKeys = null, bool ignoreBreastLock = false, Dictionary<string, float> drainedAmounts = null)
+    {
+        if (amount <= 0f || Pawn == null) return 0f;
+        // 胸部密封（贞操罩或关着的带锁泵）禁止常规扣池；临时开锁后 IsBreastChastityLocked=false
+        if (!ignoreBreastLock && MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(Pawn)) return 0f;
+        breastFullness ??= new Dictionary<string, float>();
+        var entries = Pawn.GetBreastPoolEntries();
+        if (entries.Count == 0)
+        {
+            SyncLeftRightFromBreastFullness();
+            SyncBaseFullness();
+            return 0f;
+        }
+        float remaining = amount;
+        // 健康对优先于病对（乳腺炎 Part），同档再按总满度；同对内仍按满度选侧
+        var byPair = entries.GroupBy(e => e.PairIndex)
+            .OrderBy(g =>
+            {
+                string anyKey = g.First().Key;
+                string poolKey = ExtensionHelper.GetPoolKeyFromSideKey(anyKey);
+                BodyPartRecord part = Pawn.GetPartForPoolKey(poolKey);
+                return Pawn.GetMilkFlowMultiplierFromConditions(part) < 0.999f ? 1 : 0;
+            })
+            .ThenByDescending(g => g.Sum(e => GetFullnessForKey(e.Key)))
+            .ToList();
+        foreach (var group in byPair)
+        {
+            if (remaining <= 0f) break;
+            var list = group.ToList();
+            if (list.Count == 2)
+            {
+                var leftE = list.FirstOrDefault(e => e.IsLeft);
+                var rightE = list.FirstOrDefault(e => !e.IsLeft);
+                if (string.IsNullOrEmpty(leftE.Key) || string.IsNullOrEmpty(rightE.Key)) continue;
+                float leftF = GetFullnessForKey(leftE.Key);
+                float rightF = GetFullnessForKey(rightE.Key);
+                // 同对内只按满度；左右相等时先左（与性别/变性/无性别种族无关）
+                bool preferLeft = true;
+                bool drainLeftFirst = leftF > rightF || (Mathf.Approximately(leftF, rightF) && preferLeft);
+                string firstKey = drainLeftFirst ? leftE.Key : rightE.Key;
+                string secondKey = drainLeftFirst ? rightE.Key : leftE.Key;
+                float firstF = drainLeftFirst ? leftF : rightF;
+                float secondF = drainLeftFirst ? rightF : leftF;
+                float take1 = Mathf.Min(remaining, firstF);
+                if (take1 > 0f)
+                {
+                    breastFullness[firstKey] = Mathf.Max(0f, firstF - take1);
+                    RecordDrain(firstKey, take1, drainedKeys, drainedAmounts);
+                    remaining -= take1;
+                }
+                if (remaining > 0f && secondF > 0f)
+                {
+                    float take2 = Mathf.Min(remaining, secondF);
+                    breastFullness[secondKey] = Mathf.Max(0f, secondF - take2);
+                    RecordDrain(secondKey, take2, drainedKeys, drainedAmounts);
+                    remaining -= take2;
+                }
+            }
+            else
+            {
+                foreach (var e in list)
+                {
+                    if (remaining <= 0f || string.IsNullOrEmpty(e.Key)) continue;
+                    float f = GetFullnessForKey(e.Key);
+                    float take = Mathf.Min(remaining, f);
+                    if (take > 0f)
+                    {
+                        breastFullness[e.Key] = Mathf.Max(0f, f - take);
+                        RecordDrain(e.Key, take, drainedKeys, drainedAmounts);
+                        remaining -= take;
+                    }
+                }
+            }
+        }
+        SyncLeftRightFromBreastFullness();
+        SyncBaseFullness();
+        return amount - remaining;
+    }
+
+    static void RecordDrain(string key, float take, List<string> drainedKeys, Dictionary<string, float> drainedAmounts)
+    {
+        if (string.IsNullOrEmpty(key) || take <= 0f) return;
+        drainedKeys?.Add(key);
+        if (drainedAmounts == null) return;
+        if (drainedAmounts.TryGetValue(key, out float prev))
+            drainedAmounts[key] = prev + take;
+        else
+            drainedAmounts[key] = take;
+    }
+    /// <summary>
+    /// 挤奶：按 DrainForConsume 扣池，再按实际扣量产出奶。<b>1 池单位 → 1 件</b>（与 MilkNutrition / 吸奶同口径）；
+    /// milkAmount（fResourceAmount）仅为单次可排池上限。
+    /// </summary>
+    new public void Gathered(Pawn doer)
+    {
+        if (!Active)
+        {
+            Log.Error(string.Concat(doer, " gathered body resources while not Active: ", parent));
+        }
+        Pawn pawn = parent as Pawn;
+        float amountToTake = Mathf.Min(fResourceAmount, Fullness);
+        if (amountToTake <= 0f)
+        {
+            SyncBaseFullness();
+            return;
+        }
+        float fullnessRatioBefore = Fullness / Mathf.Max(0.01f, maxFullness);
+        var drainedKeys = new List<string>();
+        var drainedAmounts = new Dictionary<string, float>();
+        float drained = DrainForConsume(amountToTake, drainedKeys, ignoreBreastLock: false, drainedAmounts);
+        // 挤空/明显排池后清掉溢出累计量，避免 Alert 挤干仍常驻
+        if (Fullness < maxFullness * 0.5f)
+            overflowAccumulator = 0f;
+        else if (drained > 0f)
+            overflowAccumulator = Mathf.Max(0f, overflowAccumulator - drained);
+        Building_Milking milkingSpot = (doer.jobs?.curDriver as JobDriver_EquallyMilk)?.MilkBuilding;
+        float letdownMult = (milkingSpot?.LetdownStimulusMult() ?? 1f)
+            * LactationPhysiologyHelper.GetLetdownStimulusMultiplier(pawn, this)
+            * LactationSocialHelper.GatherLetdownAmbienceMult(pawn);
+        var lactHediff = pawn.LactatingHediffWithComps();
+        lactHediff?.OnGatheredLetdownByKeys(drainedKeys, letdownMult);
+        float drainRatio = amountToTake > 1E-4f ? drained / amountToTake : 0f;
+        LactationPhysiologyHelper.NotifyGatherIntensity(this,
+            milkingSpot?.intensityMode ?? MilkingIntensityMode.Normal, drainRatio);
+        if (milkingSpot != null && EqualMilkingSettings.enableInflammationModel)
+            lactHediff?.TryGetComp<HediffComp_EqualMilkingLactating>()?.AddInflammationPulse(milkingSpot.InflammationPulse());
+        LactationSocialHelper.NotifyGatherAmbienceEffects(pawn, milkingSpot);
+        LactationSocialHelper.TryMomTeaChatOnActivity(pawn);
+        // 仅自挤走机格时算机挤 θ；他人近台带 TargetB 仍是贴身手挤
+        bool usedMachineCell = milkingSpot != null && doer == pawn;
+        NotifyGatherAdaptationBias(usedMachineCell, milkingSpot?.intensityMode ?? MilkingIntensityMode.Normal);
+        float yieldFactor = doer.GetStatValue(StatDefOf.AnimalGatherYield);
+        if (milkingSpot != null)
+            yieldFactor += milkingSpot.YieldOffset();
+        yieldFactor *= LactationSocialHelper.GatherYieldAmbienceMult(pawn, milkingSpot);
+        // AnimalGatherYield 仍封顶在扣掉的池量。产出倍率按 Lactating 层数叠在这之上，可以多于 1 池 1 件。
+        float effectiveYield = Mathf.Min(drained, drained * Mathf.Max(0f, yieldFactor));
+        effectiveYield *= EqualMilkingSettings.GetLactatingStackYieldMultiplier(pawn);
+        int num = GenMath.RoundRandom(effectiveYield);
+        if (num <= 0 && parent.Map != null && effectiveYield < drained)
+        {
+            MoteMaker.ThrowText((doer.DrawPos + parent.DrawPos) / 2f, parent.Map, Lang.ProductWasted, 3.65f);
+        }
+        else if (num > 0)
+        {
+            pawn.LactatingHediffWithComps()?.OnGathered();
+            // 挤奶「允许」看手/机名单（自挤始终允许）；吃制品/吸奶不授予工业挤奶权
+            bool allowed = doer == pawn || ExtensionHelper.IsAllowedAnyMilker(pawn, doer);
+            IdeoIntegration.NotifyMilked(pawn, doer, allowed, fullnessRatioBefore);
+            SexperienceIntegration.LearnFromMilking(doer, QuirksIntegration.HasLactationQuirk(doer) ? 55f : 40f);
+            // 按侧分摊件数，各侧独立盖章（与便携泵同口径）
+            EmitGatheredBySide(doer, milkingSpot, drainedAmounts, drained, num);
+        }
+        SyncBaseFullness();
+        // 10.8-5：挤奶心情细分 — 被允许的人挤奶给正面记忆，否则给强制挤奶负面记忆
+        if (parent is Pawn milkedPawn && milkedPawn.RaceProps.Humanlike && milkedPawn.needs?.mood?.thoughts?.memories != null)
+        {
+            if (doer == milkedPawn || ExtensionHelper.IsAllowedAnyMilker(milkedPawn, doer))
+            {
+                if (EMDefOf.EM_AllowedMilking != null)
+                    milkedPawn.needs.mood.thoughts.memories.TryGainMemory(EMDefOf.EM_AllowedMilking);
+                if (milkedPawn.HasDrugInducedLactation() && EMDefOf.EM_Prolactin_Joy != null)
+                    milkedPawn.needs.mood.thoughts.memories.TryGainMemory(EMDefOf.EM_Prolactin_Joy);
+            }
+            else if (EMDefOf.EM_ForcedMilking != null)
+                milkedPawn.needs.mood.thoughts.memories.TryGainMemory(EMDefOf.EM_ForcedMilking);
+        }
+        // 10.8-6：记录最近一次挤奶时刻，供「长时间未挤奶」心情判定
+        lastGatheredTick = Find.TickManager.TicksGame;
+        // 规格：挤奶时略微缓解乳房不适/乳腺炎
+        if (parent is Pawn pawnForMastitis && EMDefOf.EM_Mastitis != null)
+        {
+            var mastitis = pawnForMastitis.health?.hediffSet?.GetFirstHediffOfDef(EMDefOf.EM_Mastitis);
+            if (mastitis != null && mastitis.Severity > 0.01f)
+            {
+                mastitis.Severity = Mathf.Max(0f, mastitis.Severity - 0.05f);
+                if (mastitis.Severity <= 0f)
+                    pawnForMastitis.health.RemoveHediff(mastitis);
+            }
+        }
+        // RJW Menstruation：挤奶推进乳头进度（替代对方旧 MilkModule）
+        if (pawn != null)
+            MenstruationIntegration.NotifyGathered(pawn, doer == pawn ? 1f : 0.7f);
+    }
+
+    /// <summary>规格：乳腺炎/堵塞可由长时间满池、卫生、受伤等触发。每 2000 tick 判定一次；参数由 EqualMilkingSettings 可调；营养好则 MTB 延长（风险降低）。</summary>
+    private void TryTriggerMastitis()
+    {
+        if (EMDefOf.EM_Mastitis == null || Pawn == null || !Pawn.IsLactating()) return;
+        if (!EqualMilkingSettings.allowMastitis) return;
+        if (!Pawn.RaceProps.Humanlike && !EqualMilkingSettings.allowAnimalMastitis) return;
+        bool longFull = ticksFullPool >= 60000;
+        float hygieneRisk = DubsBadHygieneIntegration.GetHygieneRiskFactorForMastitis(Pawn);
+        // MTB 路径门槛：仅简单乳腺炎触发用 ≥0.4；四层炎症 I 用连续 hygieneRisk，无此门槛
+        bool badHygiene = hygieneRisk >= 0.4f;
+        bool torsoInjury = HasTorsoOrBreastInjury(Pawn);
+        if (!longFull && !badHygiene && !torsoInjury) return;
+        float mtbDays = EqualMilkingSettings.mastitisBaseMtbDays;
+        if (mtbDays < 0.1f) mtbDays = 0.1f;
+        if (longFull) mtbDays /= Mathf.Max(0.1f, EqualMilkingSettings.overFullnessRiskMultiplier);
+        if (badHygiene) mtbDays /= Mathf.Max(0.1f, (0.5f + hygieneRisk) * EqualMilkingSettings.hygieneRiskMultiplier);
+        if (torsoInjury) mtbDays /= 1.3f;
+        // 营养/饥饿缓解：饱腹时 MTB 延长（风险降低），饥饿时缩短
+        float nutritionFactor = 0.5f + 0.5f * Mathf.Clamp(PawnUtility.BodyResourceGrowthSpeed(Pawn), 0f, 1f);
+        mtbDays *= Mathf.Max(0.3f, nutritionFactor);
+        float raceMultiplier = Pawn.RaceProps.Humanlike ? EqualMilkingSettings.mastitisMtbDaysMultiplierHumanlike : EqualMilkingSettings.mastitisMtbDaysMultiplierAnimal;
+        mtbDays *= Mathf.Max(0.01f, raceMultiplier);
+        mtbDays *= Mathf.Max(0.01f, Pawn.GetMastitisMtbGeneMultiplier());
+        mtbDays /= Mathf.Max(0.1f, MilkCum.RJW.RjwBondageHelper.LockedBraRiskMult(Pawn));
+        if (!Rand.MTBEventOccurs(mtbDays, 60000f, 2000f)) return;
+        BodyPartRecord targetPart = PickMastitisPart();
+        var existing = Pawn.health.hediffSet.hediffs.FirstOrDefault(h =>
+            h.def == EMDefOf.EM_Mastitis && (targetPart == null || h.Part == targetPart));
+        if (existing != null)
+        {
+            if (existing.Severity < 0.99f)
+                existing.Severity = Mathf.Min(1f, existing.Severity + 0.15f);
+        }
+        else
+            Pawn.health.AddHediff(EMDefOf.EM_Mastitis, targetPart ?? Pawn.GetBreastOrChestPart());
+    }
+
+    /// <summary>按侧分摊 Gathered 件数并各自盖章（与便携泵同口径）。见 记忆库/逻辑.md §12.10。</summary>
+    void EmitGatheredBySide(Pawn doer, Building_Milking milkingSpot, Dictionary<string, float> drainedAmounts, float drainedTotal, int totalCount)
+    {
+        if (totalCount <= 0 || ResourceDef == null) return;
+        if (drainedAmounts == null || drainedAmounts.Count == 0 || drainedTotal <= 1e-6f)
+        {
+            EmitGatheredStack(doer, milkingSpot, totalCount, milkQuality: -1f);
+            return;
+        }
+
+        var keys = new List<string>(drainedAmounts.Count);
+        foreach (var kv in drainedAmounts)
+        {
+            if (!string.IsNullOrEmpty(kv.Key) && kv.Value > 1e-6f)
+                keys.Add(kv.Key);
+        }
+        if (keys.Count == 0)
+        {
+            EmitGatheredStack(doer, milkingSpot, totalCount, milkQuality: -1f);
+            return;
+        }
+        if (keys.Count == 1)
+        {
+            float q = MilkQualityHelper.QualityForGather(Pawn, keys);
+            EmitGatheredStack(doer, milkingSpot, totalCount, q);
+            return;
+        }
+
+        // 最大余额法：件数总和仍 = totalCount，按扣量比例分到各侧
+        var floor = new int[keys.Count];
+        var rem = new float[keys.Count];
+        int allocated = 0;
+        for (int i = 0; i < keys.Count; i++)
+        {
+            float exact = totalCount * (drainedAmounts[keys[i]] / drainedTotal);
+            floor[i] = Mathf.FloorToInt(exact);
+            rem[i] = exact - floor[i];
+            allocated += floor[i];
+        }
+        int left = totalCount - allocated;
+        while (left > 0)
+        {
+            int best = 0;
+            for (int i = 1; i < keys.Count; i++)
+            {
+                if (rem[i] > rem[best] + 1e-8f)
+                    best = i;
+            }
+            floor[best]++;
+            rem[best] = -1f;
+            left--;
+        }
+
+        var oneKey = new List<string>(1);
+        for (int i = 0; i < keys.Count; i++)
+        {
+            if (floor[i] <= 0) continue;
+            oneKey.Clear();
+            oneKey.Add(keys[i]);
+            float q = MilkQualityHelper.QualityForGather(Pawn, oneKey);
+            EmitGatheredStack(doer, milkingSpot, floor[i], q);
+        }
+    }
+
+    void EmitGatheredStack(Pawn doer, Building_Milking milkingSpot, int count, float milkQuality)
+    {
+        int num = count;
+        while (num > 0)
+        {
+            int stack = Mathf.Clamp(num, 1, ResourceDef.stackLimit);
+            num -= stack;
+            Thing thing = ThingMaker.MakeThing(ResourceDef);
+            if (thing.TryGetComp<CompShowProducer>() is CompShowProducer show)
+            {
+                if (Pawn.RaceProps.Humanlike)
+                {
+                    show.producer = Pawn;
+                    show.producerKind = Pawn.kindDef;
+                }
+                if (milkQuality >= 0f)
+                    show.milkQuality = milkQuality;
+                LactationPhysiologyHelper.ApplyColostrumStamp(show, this);
+                var fo = CompShowProducer.FlavorFromDef(ResourceDef);
+                if (fo != MilkFlavorOrigin.None)
+                    show.ApplyFlavorStamp(fo);
+            }
+            thing.stackCount = stack;
+            if (milkingSpot != null)
+                milkingSpot.PlaceMilkThing(thing);
+            else
+                GenPlace.TryPlaceThing(thing, doer.Position, doer.Map, ThingPlaceMode.Near);
+        }
+    }
+
+    /// <summary>挤奶后短时偏置组织适应 θ：手挤促、机挤抑（强力更抑）。</summary>
+    void NotifyGatherAdaptationBias(bool usedMachine, MilkingIntensityMode mode)
+    {
+        if (!EqualMilkingSettings.enableTissueAdaptation) return;
+        if (usedMachine)
+        {
+            gatherAdaptThetaMult = mode switch
+            {
+                MilkingIntensityMode.Force => TissueAdaptationGatherBias.ForceMachineThetaMult,
+                MilkingIntensityMode.Gentle => TissueAdaptationGatherBias.GentleMachineThetaMult,
+                _ => TissueAdaptationGatherBias.MachineThetaMult
+            };
+        }
+        else
+            gatherAdaptThetaMult = TissueAdaptationGatherBias.HandThetaMult;
+        gatherAdaptBiasUntilTick = Find.TickManager.TicksGame + 6000;
+    }
+
+    /// <summary>乳腺炎挂在当前最满乳对的 Part，使 Conditions 只罚该对。</summary>
+    public BodyPartRecord PickMastitisPart()
+    {
+        var entries = Pawn.GetBreastPoolEntries();
+        if (entries == null || entries.Count == 0)
+            return Pawn.GetBreastOrChestPart();
+        string bestKey = null;
+        float bestFull = -1f;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            float f = GetFullnessForKey(entries[i].Key);
+            if (f > bestFull)
+            {
+                bestFull = f;
+                bestKey = entries[i].Key;
+            }
+        }
+        BodyPartRecord part = Pawn.GetPartForPoolKey(ExtensionHelper.GetPoolKeyFromSideKey(bestKey));
+        return part ?? Pawn.GetBreastOrChestPart();
+    }
+
+    /// <summary>Anomaly 可选：长期胀满且未治乳腺炎时，低概率挂诡秘压力 hediff 并发信。</summary>
+    private void TryWeirdMilkPressureEvent()
+    {
+        if (!ModsConfig.AnomalyActive || Pawn == null || !Pawn.IsLactating()) return;
+        if (EMDefOf.EM_WeirdMilkPressure == null) return;
+        if (Pawn.health?.hediffSet?.HasHediff(EMDefOf.EM_WeirdMilkPressure) == true) return;
+        bool longEngorged = ticksFullPool >= 120000; // ~2 日连续满
+        bool untreatedMastitis = EMDefOf.EM_Mastitis != null
+            && Pawn.health.hediffSet.HasHediff(EMDefOf.EM_Mastitis);
+        if (!longEngorged && !untreatedMastitis) return;
+        if (!longEngorged || !untreatedMastitis) return; // 两者同时才掷
+        // 约每 15 游戏日一次机会
+        if (!Rand.MTBEventOccurs(15f, 60000f, 2000f)) return;
+        Pawn.health.AddHediff(EMDefOf.EM_WeirdMilkPressure, Pawn.GetBreastOrChestPart());
+        if (Pawn.Faction == Faction.OfPlayer && Pawn.MapHeld != null)
+        {
+            Find.LetterStack.ReceiveLetter(
+                "EM.WeirdMilkPressureLetterLabel".Translate(),
+                "EM.WeirdMilkPressureLetterText".Translate(Pawn.Named("PAWN")),
+                LetterDefOf.ThreatSmall,
+                Pawn);
+        }
+    }
+
+    /// <summary>躯干/胸/乳部位是否存在真实伤口（不含永久伤、乳腺炎、RJW 部件 hediff）。</summary>
+    public static bool HasTorsoOrBreastInjury(Pawn pawn)
+    {
+        if (pawn?.health?.hediffSet?.hediffs == null) return false;
+        foreach (var h in pawn.health.hediffSet.hediffs)
+        {
+            if (h is not Hediff_Injury) continue;
+            if (h.IsPermanent()) continue;
+            if (EMDefOf.EM_Mastitis != null && h.def == EMDefOf.EM_Mastitis) continue;
+            if (h.def is HediffDef_SexPart) continue;
+            if (h.Part?.def?.defName == null) continue;
+            string dn = h.Part.def.defName;
+            if (dn.StartsWith("Torso") || dn.StartsWith("Breast") || dn.StartsWith("Chest"))
+                return true;
+        }
+        return false;
+    }
+}

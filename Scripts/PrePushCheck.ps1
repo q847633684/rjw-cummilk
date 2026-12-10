@@ -1,0 +1,56 @@
+﻿#Requires -Version 5.1
+<#
+.SYNOPSIS
+  推送前预检：1.7 编译、Keyed 中英对齐、XML 可解析、无 Versions/Assemblies 幽灵目录。
+#>
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
+Set-Location $root
+$failed = $false
+
+function Fail([string]$msg) {
+	Write-Host "[FAIL] $msg" -ForegroundColor Red
+	$script:failed = $true
+}
+
+Write-Host '== dotnet build -c 1.7 ==' -ForegroundColor Cyan
+dotnet build "$root\Source\MilkCum\MilkCum.csproj" -c 1.7 --nologo
+if ($LASTEXITCODE -ne 0) { Fail 'dotnet build failed' }
+
+Write-Host '== Keyed EN/CN keys 1:1 ==' -ForegroundColor Cyan
+$en = Select-String -Path "$root\Languages\English\Keyed\*.xml" -Pattern '<([^/>\s]+)>' -AllMatches |
+	ForEach-Object { $_.Matches } | ForEach-Object { $_.Groups[1].Value } |
+	Where-Object { $_ -notin @('LanguageData', '?xml') } | Sort-Object -Unique
+$cn = Select-String -Path "$root\Languages\ChineseSimplified\Keyed\*.xml" -Pattern '<([^/>\s]+)>' -AllMatches |
+	ForEach-Object { $_.Matches } | ForEach-Object { $_.Groups[1].Value } |
+	Where-Object { $_ -notin @('LanguageData', '?xml') } | Sort-Object -Unique
+$onlyEn = Compare-Object $en $cn | Where-Object SideIndicator -eq '<=' | ForEach-Object InputObject
+$onlyCn = Compare-Object $en $cn | Where-Object SideIndicator -eq '=>' | ForEach-Object InputObject
+if ($onlyEn) { Fail ("Keyed only in English: " + ($onlyEn -join ', ')) }
+if ($onlyCn) { Fail ("Keyed only in ChineseSimplified: " + ($onlyCn -join ', ')) }
+if (-not $onlyEn -and -not $onlyCn) { Write-Host "Keyed OK ($($en.Count) keys)" }
+
+Write-Host '== XML parse ==' -ForegroundColor Cyan
+Get-ChildItem -Path $root -Recurse -Filter *.xml |
+	Where-Object { $_.FullName -notmatch '\\Build\\|\\obj\\|\\\.git\\' } |
+	ForEach-Object {
+		try {
+			[xml]$null = Get-Content -LiteralPath $_.FullName -Raw -Encoding UTF8
+		} catch {
+			Fail "XML parse: $($_.FullName) :: $($_.Exception.Message)"
+		}
+	}
+
+Write-Host '== no Versions/Assemblies ghost ==' -ForegroundColor Cyan
+if (Test-Path "$root\Versions\Assemblies") {
+	Fail 'Versions/Assemblies/ exists — build without default Configuration leaked here'
+} else {
+	Write-Host 'OK: no Versions/Assemblies/'
+}
+
+if ($failed) {
+	Write-Host 'PrePushCheck FAILED' -ForegroundColor Red
+	exit 1
+}
+Write-Host 'PrePushCheck OK' -ForegroundColor Green
+exit 0

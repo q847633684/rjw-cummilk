@@ -155,6 +155,12 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
 	}
 
 	/// <summary>窗口关闭或名单改动后清掉该产主缓存，下帧重算摘要。</summary>
+	internal static void ClearTransientCaches()
+	{
+		CellCaches.Clear();
+		FlagsCaches.Clear();
+	}
+
 	internal static void InvalidateCellCache(Pawn pawn)
 	{
 		if (pawn == null) return;

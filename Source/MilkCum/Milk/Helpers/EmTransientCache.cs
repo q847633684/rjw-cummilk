@@ -1,11 +1,13 @@
 using System.Collections.Generic;
+using Cumpilation.Gathering;
 using MilkCum.Milk.Givers;
 using MilkCum.RJW;
+using MilkCum.UI;
 using Verse;
 
 namespace MilkCum.Milk.Helpers;
 
-/// <summary>批量修剪会话级静态字典，避免长局 thingID 键堆积。见审查 Batch 2–4。</summary>
+/// <summary>会话级静态字典：周期修剪 + 读档/新局整表清空。</summary>
 public static class EmTransientCache
 {
 	const int PruneIntervalTicks = 2500;
@@ -21,6 +23,22 @@ public static class EmTransientCache
 		JobGiver_StealMilk.PruneTransientCaches(now);
 		RjwBondageHelper.PruneTransientCaches(now);
 		ExtensionHelper.PruneLactatingStateCache(now);
+		RJWLustIntegration.PruneTransientCaches(now);
+	}
+
+	/// <summary>新开局 / 读档：清空全部会话静态表，防止跨档串 tick 或残留 Pawn/Map 引用。</summary>
+	public static void ClearAll()
+	{
+		_lastPruneTick = -99999;
+		ExtensionHelper.ClearLactatingStateCache();
+		LactationSocialHelper.ClearTransientCaches();
+		JobGiver_StealMilk.ClearTransientCaches();
+		RjwBondageHelper.ClearTransientCaches();
+		RJWLustIntegration.ClearTransientCaches();
+		FilthProducerRegistry.Clear();
+		Alert_FluidMultiplier.Culprits.Clear();
+		PawnColumnWorker_ProducerRestrictions.ClearTransientCaches();
+		ListerAsync.ClearTransientCaches();
 	}
 
 	/// <summary>按「记录 tick」清理：now - value &gt;= maxAge 则删；now &lt; value 视为回退亦删。</summary>

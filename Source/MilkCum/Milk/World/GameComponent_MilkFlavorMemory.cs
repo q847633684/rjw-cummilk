@@ -59,6 +59,12 @@ public class GameComponent_MilkFlavorMemory : GameComponent
 
 	public GameComponent_MilkFlavorMemory(Game game) { }
 
+	public override void FinalizeInit()
+	{
+		base.FinalizeInit();
+		EmTransientCache.ClearAll();
+	}
+
 	public static GameComponent_MilkFlavorMemory Get()
 		=> Current.Game?.GetComponent<GameComponent_MilkFlavorMemory>();
 

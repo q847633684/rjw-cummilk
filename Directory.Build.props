@@ -1,5 +1,7 @@
 <Project>
     <PropertyGroup>
+        <!-- 无 -c 时默认 1.7，避免 OutDir 落到 Versions/Assemblies/ 幽灵路径。 -->
+        <Configuration Condition="'$(Configuration)' == ''">1.7</Configuration>
         <!-- 可覆盖：RimWorld 根目录、Harmony/RJW/PipeSystem DLL。1.7 起无 Managed，程序集在游戏根目录。 -->
         <RimWorldRoot Condition="'$(RimWorldRoot)'==''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldRoot>
         <!-- 兼容旧属性名：未设置时指向游戏根 -->
@@ -15,7 +17,7 @@
         <Configurations>1.7</Configurations>
         <Platforms>AnyCPU</Platforms>
         <LangVersion>latest</LangVersion>
-        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <GenerateDocumentationFile>false</GenerateDocumentationFile>
         <GenerateDependencyFile>false</GenerateDependencyFile>
         <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
         <NoWarn>$(NoWarn);MSB3052;1591</NoWarn>

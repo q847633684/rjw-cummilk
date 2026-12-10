@@ -10,7 +10,7 @@ description: 对 rjw-cummilk Source 目录下的 C# 进行代码审查，检查�
 1. **确定范围**：若未指定，针对最近修改或当前打开的 C# 文件；可结合 git diff 看变更。
 2. **按项目规范逐项检查**：
    - **命名空间与目录**：file-scoped namespace，与文件夹对应（MilkCum.Core / MilkCum.UI / MilkCum.Milk.* / MilkCum.RJW / MilkCum.PipeSystem）。
-   - **Def 引用**：本 mod Def 仅通过 EMDefOf；原版/其他 mod 用 DefOf 或 GetNamed，不手写本 mod defName 字符串。
+   - **Def 引用**：必载的本 mod `EM_` Def 走 **EMDefOf**；原版/其他 mod 用 DefOf 或 GetNamed。**可选集成例外**：条件加载（`Mods/` / `Integrations/`、VRE、PipeSystem、Biosculpter 等）的 `EM_` Def 允许 `GetNamedSilentFail` 或 `[MayRequire]` 字段，不要把这些标成「手写 defName」违规。
    - **翻译与文案**：Keyed 用 `"KeyName".Translate()`，KeyName 在 English 与 ChineseSimplified 的 Keyed 中一致；长句走 Keyed，不写死在 C#。
    - **Harmony**：补丁意图明确（summary）；仅做挂接，不重写游戏已接管逻辑；与《游戏已接管变量与机制清单》一致。
    - **设置与存档**：新增选项进 EqualMilkingSettings 并 Scribe；存档键用当前 `"EM.XXX"`。本 mod 未发布，不要把「未做旧档迁移」标为问题。参数名与 `记忆库/参数.md` 一致。
@@ -21,6 +21,11 @@ description: 对 rjw-cummilk Source 目录下的 C# 进行代码审查，检查�
    - **建议**：应改（可读性、与记忆库不一致）。
    - **可选**：改进空间。
    - 每条附文件/行或方法名，并给出具体修改建议或示例。
+
+## 防踩坑自检（必查）
+
+1. **Toil 枚举期 vs 运行期**：`MakeNewToils()` 在 Job 启动时会一次性枚举完。凡依赖前序 Toil 修改状态的逻辑（例如先关泵再 `CollectSealsNeedingUnlock`），禁止在枚举期静态采样；必须放进 Toil 委托里运行期判断，并用 `Toils_Jump.JumpIf` 分支。
+2. **跨 Mod 层级 / Def 依赖**：`Defs/` 根目录禁止裸引用 RJW / DLC / 其它 Mod 的 `ApparelLayerDef` 或 `ThingDef`；必须加 `MayRequire`，或放进对应 `Integrations/*/`。
 
 ## 原则
 

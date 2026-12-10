@@ -43,7 +43,10 @@ public static class QuirksIntegration
 				if (r is bool b && b) return true;
 			}
 		}
-		catch { }
+		catch (Exception e)
+		{
+			Log.WarningOnce($"[MilkCum] QuirksIntegration.HasLactationQuirk failed: {e.Message}", 0x4D434606);
+		}
 		return false;
 	}
 
