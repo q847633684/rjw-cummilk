@@ -1,66 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-	<!-- 胸部贞操罩：复用 RJW BondageGearBase Hololock 体系；锁定后挡挤奶/吸奶，逼高压组织适应。 -->
-	<rjw.bondage_gear_def ParentName="BondageGearBase">
-		<defName>EM_BreastChastityBra</defName>
-		<label>hololock breast chastity bra</label>
-		<description>A reinforced breast enclosure sealed with a hololock. Occupies the breast-device skin layer (conflicts with bras and portable breast pumps; T-shirts and coats still fit). While locked, hand milking and nursing are blocked unless a matching holokey temporarily opens it. Keeps milk pressure high to drive tissue adaptation, with slightly higher mastitis and leak risk.</description>
-		<graphicData>
-			<texPath>Things/Item/Apparel/PortableBreastPump</texPath>
-			<graphicClass>Graphic_Single</graphicClass>
-			<color>(210,160,180)</color>
-		</graphicData>
-		<statBases>
-			<MaxHitPoints>180</MaxHitPoints>
-			<Flammability>0.3</Flammability>
-			<DeteriorationRate>0.5</DeteriorationRate>
-			<Beauty>-2</Beauty>
-			<MarketValue>420</MarketValue>
-			<Mass>1.2</Mass>
-			<EquipDelay>3</EquipDelay>
-		</statBases>
-		<costList>
-			<Steel>35</Steel>
-			<ComponentIndustrial>1</ComponentIndustrial>
-			<Hololock>1</Hololock>
-		</costList>
-		<recipeMaker>
-			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
-			<workSkill>Crafting</workSkill>
-			<effectWorking>Smith</effectWorking>
-			<soundWorking>Recipe_Smith</soundWorking>
-			<researchPrerequisite>EM_Research_BasicMilking</researchPrerequisite>
-			<recipeUsers>
-				<li>TableMachining</li>
-				<li>ElectricSmithy</li>
-				<li>FueledSmithy</li>
-			</recipeUsers>
-			<skillRequirements>
-				<Crafting>6</Crafting>
-			</skillRequirements>
-		</recipeMaker>
-		<apparel>
-			<bodyPartGroups>
-				<li>Torso</li>
-			</bodyPartGroups>
-			<layers>
-				<li MayRequire="s16.core">S16_Underwear</li>
-				<li MayRequire="Malistaticy.UnderWhere">Underwear</li>
-				<li>EM_BreastSkinDevice</li>
-			</layers>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/PortableBreastPump/PortableBreastPump</wornGraphicPath>
-			<developmentalStageFilter>Adult</developmentalStageFilter>
-		</apparel>
-		<soul_type>rjw.bondage_gear_soul</soul_type>
-		<blocks_breasts>true</blocks_breasts>
-		<gives_bound_moodlet>true</gives_bound_moodlet>
-	</rjw.bondage_gear_def>
-
-	<!-- 带锁强制吸奶背带：便携泵 + Hololock，不可自脱，持续抽奶并触发牲畜感。 -->
+	<!-- 带锁强制吸奶背带：便携泵 + Hololock；关=胸部密封。 -->
 	<rjw.bondage_gear_def ParentName="BondageGearBase">
 		<defName>EM_LockedPortableBreastPump</defName>
 		<label>locked portable breast pump harness</label>
-		<description>Hololocked wearable pump on bare skin (conflicts with bras and breast chastity; T-shirts and coats still fit). Wearer cannot remove it. Toggle requires a matching Holokey. On: keeps sucking even when empty (boosts production). Off: seals breasts like a chastity bra (blocks all milking/suckling) with engorgement risk. Reinforces dairy-livestock feel.</description>
+		<description>Hololocked wearable pump on bare skin (conflicts with bras and other breast devices; T-shirts and coats still fit). Wearer cannot remove it. Toggle requires a matching Holokey. On: keeps sucking even when empty (boosts production). Off: seals breasts (blocks all milking/suckling) with engorgement risk. Reinforces dairy-livestock feel.</description>
 		<tickerType>Rare</tickerType>
 		<graphicData>
 			<texPath>Things/Item/Apparel/PortableBreastPump</texPath>

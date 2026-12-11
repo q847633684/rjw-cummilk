@@ -55,11 +55,11 @@ public partial class CompEquallyMilkable : CompMilkable
     /// <param name="drainedKeys">若非 null，会填入本次被扣量的池侧 key（用于按侧加喷乳反射刺激）</param>
     /// <param name="drainedAmounts">若非 null，按侧累加本次扣量（便携泵按侧分瓶用）</param>
     /// <returns>实际扣掉的量</returns>
-    /// <param name="ignoreBreastLock">锁罩渗漏/闷胀泄压时 true，绕过贞操罩拦截。</param>
+    /// <param name="ignoreBreastLock">密封泵闷渗/泄压时 true，绕过胸部密封拦截。</param>
     public float DrainForConsume(float amount, List<string> drainedKeys = null, bool ignoreBreastLock = false, Dictionary<string, float> drainedAmounts = null)
     {
         if (amount <= 0f || Pawn == null) return 0f;
-        // 胸部密封（贞操罩或关着的带锁泵）禁止常规扣池；临时开锁后 IsBreastChastityLocked=false
+        // 胸部密封（关着的带锁泵）禁止常规扣池；临时开锁后 IsBreastChastityLocked=false
         if (!ignoreBreastLock && MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(Pawn)) return 0f;
         breastFullness ??= new Dictionary<string, float>();
         var entries = Pawn.GetBreastPoolEntries();

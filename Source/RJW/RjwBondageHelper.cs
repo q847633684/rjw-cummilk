@@ -219,19 +219,6 @@ public static class RjwBondageHelper
 		return true;
 	}
 
-	public static Apparel GetWornBreastChastityBra(Pawn p)
-	{
-		if (!Active || p?.apparel?.WornApparel == null || EMDefOf.EM_BreastChastityBra == null)
-			return null;
-		for (int i = 0; i < p.apparel.WornApparel.Count; i++)
-		{
-			Apparel a = p.apparel.WornApparel[i];
-			if (a?.def == EMDefOf.EM_BreastChastityBra)
-				return a;
-		}
-		return null;
-	}
-
 	public static Apparel GetWornLockedPortablePump(Pawn p)
 	{
 		if (!Active || p?.apparel?.WornApparel == null) return null;
@@ -246,7 +233,7 @@ public static class RjwBondageHelper
 		return null;
 	}
 
-	/// <summary>带锁泵关着 = 与贞操罩同级的全局密封。</summary>
+	/// <summary>带锁吸奶/组合泵关着 = 胸部全局密封。</summary>
 	public static bool IsLockedPumpSealed(Pawn wearer)
 	{
 		Apparel pump = GetWornLockedPortablePump(wearer);
@@ -256,20 +243,9 @@ public static class RjwBondageHelper
 		return comp != null && !comp.AutoPump;
 	}
 
-	/// <summary>胸部密封：贞操罩锁着，或带锁泵关着。扣池 / 自手挤 / 渗漏 / 闷渗用。</summary>
+	/// <summary>胸部密封：带锁泵关着。扣池 / 自手挤 / 渗漏 / 闷渗用。API 名保留。</summary>
 	public static bool IsBreastChastityLocked(Pawn wearer)
-	{
-		if (IsBraPhysicallyLocked(wearer)) return true;
-		return IsLockedPumpSealed(wearer);
-	}
-
-	static bool IsBraPhysicallyLocked(Pawn wearer)
-	{
-		Apparel bra = GetWornBreastChastityBra(wearer);
-		if (bra == null) return false;
-		if (IsTemporarilyUnlockedAny(bra)) return false;
-		return !Active || bra.has_lock() || bra.TryGetComp<CompHoloCryptoStamped>() != null;
-	}
+		=> IsLockedPumpSealed(wearer);
 
 	/// <summary>actor 对单件锁具是否过密封门（临时开锁或持配对钥匙）。</summary>
 	static bool PassesSealGate(Apparel gear, Pawn actor)
@@ -323,12 +299,6 @@ public static class RjwBondageHelper
 	public static bool CanAccessBreasts(Pawn actor, Pawn wearer, out string failKey)
 	{
 		failKey = null;
-		Apparel bra = GetWornBreastChastityBra(wearer);
-		if (bra != null && !PassesSealGate(bra, actor))
-		{
-			failKey = "EM.FailBreastChastityLocked";
-			return false;
-		}
 		Apparel pump = GetWornLockedPortablePump(wearer);
 		if (pump != null)
 		{
@@ -342,14 +312,10 @@ public static class RjwBondageHelper
 		return true;
 	}
 
-	/// <summary>仍密封、持钥但本 actor 尚未临时开锁的件（罩，及关着的带锁泵）。</summary>
+	/// <summary>仍密封、持钥但本 actor 尚未临时开锁的关着的带锁泵。</summary>
 	public static void CollectSealsNeedingUnlock(Pawn actor, Pawn wearer, List<Apparel> dst)
 	{
 		if (dst == null || actor == null || wearer == null) return;
-		Apparel bra = GetWornBreastChastityBra(wearer);
-		if (bra != null && IsBraPhysicallyLocked(wearer)
-			&& !IsTemporarilyUnlocked(bra, actor) && HasMatchingHolokey(actor, bra))
-			dst.Add(bra);
 		Apparel pump = GetWornLockedPortablePump(wearer);
 		if (pump == null) return;
 		Comp_PortableBreastPump comp = pump.TryGetComp<Comp_PortableBreastPump>();

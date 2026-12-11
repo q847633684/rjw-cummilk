@@ -28,10 +28,9 @@ public enum BreastAccessKind
 /// </summary>
 public static class BreastAccess
 {
-	/// <summary>穿戴贞操罩或带锁吸奶泵（开或关都算有门禁 UI）。</summary>
+	/// <summary>穿戴带锁吸奶/组合泵（开或关都算有门禁 UI）。</summary>
 	public static bool WearerHasAccessGate(Pawn wearer)
-		=> RjwBondageHelper.GetWornBreastChastityBra(wearer) != null
-			|| RjwBondageHelper.GetWornLockedPortablePump(wearer) != null;
+		=> RjwBondageHelper.GetWornLockedPortablePump(wearer) != null;
 
 	/// <summary>密封门 + 开着的泵能否被 actor 关掉。指定窗灰勾与 Job 预检共用。</summary>
 	public static bool CanReachBreasts(Pawn actor, Pawn wearer, out string failKey)

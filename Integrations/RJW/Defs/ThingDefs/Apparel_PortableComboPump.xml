@@ -4,7 +4,7 @@
 	<ThingDef ParentName="ApparelNoQualityBase">
 		<defName>EM_PortableComboPump</defName>
 		<label>portable combo milking harness</label>
-		<description>A full wearable milking harness for breasts and genitals (conflicts with bras, breast chastity, and genital chastity gear). Two independent channels: breast pump and cum pump can be toggled separately. Milk and cum bottles go to inventory when buffers fill. Requires basic milking research.</description>
+		<description>A full wearable milking harness for breasts and genitals (conflicts with bras, other breast devices, and genital chastity gear). Two independent channels: breast pump and cum pump can be toggled separately. Milk and cum bottles go to inventory when buffers fill. Requires basic milking research.</description>
 		<techLevel>Industrial</techLevel>
 		<tickerType>Rare</tickerType>
 		<graphicData>

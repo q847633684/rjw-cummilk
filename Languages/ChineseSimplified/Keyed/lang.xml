@@ -64,10 +64,10 @@
     <EM.RestrictSelfHand>自己·手挤</EM.RestrictSelfHand>
     <EM.RestrictSelfHandTip>允许自己徒手挤奶（不上挤奶台）。</EM.RestrictSelfHandTip>
     <EM.RestrictSelfHandArmbinderTip>束臂带/双手受限：自己手挤不可用（底层白名单保留）。</EM.RestrictSelfHandArmbinderTip>
-    <EM.RestrictSelfHandLockedTip>胸部贞操罩已上锁且未持配对钥匙：自己手挤不可用（底层白名单保留）。</EM.RestrictSelfHandLockedTip>
+    <EM.RestrictSelfHandLockedTip>带锁吸奶泵已关且未持配对钥匙：自己手挤不可用（底层白名单保留）。</EM.RestrictSelfHandLockedTip>
     <EM.RestrictSelfMachine>自己·机挤</EM.RestrictSelfMachine>
     <EM.RestrictSelfMachineTip>允许上挤奶台自挤。若同时开手挤：只去约 28 格内的台，更远则改用手。仅开机挤：全图找可达台。</EM.RestrictSelfMachineTip>
-    <EM.RestrictSelfMachineLockedTip>胸部贞操罩已上锁且未持配对钥匙：自己机挤不可用（底层白名单保留）。</EM.RestrictSelfMachineLockedTip>
+    <EM.RestrictSelfMachineLockedTip>带锁吸奶泵已关且未持配对钥匙：自己机挤不可用（底层白名单保留）。</EM.RestrictSelfMachineLockedTip>
     <EM.RestrictSelfMachineKeyTip>持配对钥匙可开锁自机挤。</EM.RestrictSelfMachineKeyTip>
     <EM.RestrictOtherNoKeyTip>目标胸部已上锁，此人未持有配对钥匙。</EM.RestrictOtherNoKeyTip>
     <EM.RestrictOtherHasKeyTip>持有配对钥匙。</EM.RestrictOtherHasKeyTip>
@@ -270,12 +270,12 @@
     <EM.PortablePumpOn>吸奶器：开</EM.PortablePumpOn>
     <EM.PortablePumpOff>吸奶器：关</EM.PortablePumpOff>
     <EM.PortablePumpToggleDesc>切换便携泵。穿戴者自行开关，无权限门。开着会持续抽吸——没奶也空吸促泌。满 1 份优先进背包。</EM.PortablePumpToggleDesc>
-    <EM.PortablePumpLockedToggleDesc>带锁泵：须持配对钥匙才能开关。开→持续抽/空吸促泌；关→与贞操罩同级密封（拦一切吸/挤），涨奶风险。</EM.PortablePumpLockedToggleDesc>
+    <EM.PortablePumpLockedToggleDesc>带锁泵：须持配对钥匙才能开关。开→持续抽/空吸促泌；关→胸部密封（拦一切吸/挤），涨奶风险。</EM.PortablePumpLockedToggleDesc>
     <EM.PortablePumpLockedDesc>带锁吸奶器：开关需要配对 Holokey。</EM.PortablePumpLockedDesc>
     <EM.PortablePumpNeedKeyOperator>需要已选中（或穿戴者本人）持配对钥匙的人。</EM.PortablePumpNeedKeyOperator>
     <EM.PortablePumpToggleDenied>无法切换此吸奶泵。</EM.PortablePumpToggleDenied>
     <EM.PortablePumpOffConsequence>泵已关闭：不抽奶——涨奶 / 乳腺炎 / 回奶风险上升。</EM.PortablePumpOffConsequence>
-    <EM.PortablePumpLockedOffSeal>带锁泵已关：胸部密封（与贞操罩同）——须持钥开泵或临时开锁才能吸/挤。</EM.PortablePumpLockedOffSeal>
+    <EM.PortablePumpLockedOffSeal>带锁泵已关：胸部密封——须持钥开泵或临时开锁才能吸/挤。</EM.PortablePumpLockedOffSeal>
     <EM.PortablePumpEmptySuck>空吸中：刺激喷乳并促泌。</EM.PortablePumpEmptySuck>
     <EM.PortableCumPumpStored>吸精缓冲：{0}</EM.PortableCumPumpStored>
     <EM.PortableCumPumpOn>吸精泵：开</EM.PortableCumPumpOn>
@@ -511,7 +511,7 @@
     <EM.FlavorPhytokinInspect>植人树液乳品：食用有清香提神效果。</EM.FlavorPhytokinInspect>
     <EM.FlavorAlienInspect>异常乳品：市价略高；多数人会感到诡异不适。</EM.FlavorAlienInspect>
     <EM.FrozenMilkRequiresGood>冷冻母乳袋需要优质及以上盖章人奶。</EM.FrozenMilkRequiresGood>
-    <EM.FailBreastChastityLocked>胸部被密封（贞操罩或关闭的带锁泵），需要配对 Holokey。</EM.FailBreastChastityLocked>
+    <EM.FailBreastChastityLocked>胸部被密封（带锁泵已关），需要配对 Holokey。</EM.FailBreastChastityLocked>
     <EM.FailGenitalChastityLocked>生殖器被密封（贞操带或关闭的带锁吸精泵），需要配对 Holokey 开锁。</EM.FailGenitalChastityLocked>
     <EM.FailArmbinderHands>双手被束臂带束缚，无法进行乳腺护理。</EM.FailArmbinderHands>
     <EM.FM.Use>使用假阳具工位</EM.FM.Use>

@@ -15,8 +15,6 @@ public static class EMDefOf
     [MayRequire("rim.job.world")]
     public static ThingDef EM_PortableComboPump;
     [MayRequire("rim.job.world")]
-    public static ThingDef EM_BreastChastityBra;
-    [MayRequire("rim.job.world")]
     public static ThingDef EM_LockedPortableBreastPump;
     [MayRequire("rim.job.world")]
     public static ThingDef EM_LockedPortableCumPump;

@@ -100,7 +100,7 @@
 	<ThingDef ParentName="EM_FuckMachineBase">
 		<defName>FuckMachineSaddle</defName>
 		<label>saddle mount stimulator</label>
-		<description>A padded saddle mount with a fixed phallus. Choose orifice (vagina or anus when available); plugs and chastity block the sealed side. Supports gentle/normal/force intensity like a milking spot. Fluid bottling comes later.</description>
+		<description>A padded saddle mount with a fixed phallus. Choose orifice (vagina or anus when available); plugs and chastity block the sealed side. Supports gentle/normal/force intensity like a milking spot. Pleasure ride only — cum tank and inject are on the autochair.</description>
 		<graphicData>
 			<texPath>Buildings/FuckMachines/Saddle/FMSaddle</texPath>
 			<graphicClass>Graphic_Multi</graphicClass>

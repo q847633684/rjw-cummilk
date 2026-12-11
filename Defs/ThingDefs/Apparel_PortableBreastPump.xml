@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-	<!-- EM_BreastSkinDevice + Torso：贴肤杯口，与胸罩/贞操罩互斥；原版 OnSkin 衬衫与 Middle/Shell 外套可盖。见 记忆库/逻辑.md §12.10 -->
+	<!-- EM_BreastSkinDevice + Torso：贴肤杯口，与胸罩及其他胸部器械互斥；原版 OnSkin 衬衫与 Middle/Shell 外套可盖。见 记忆库/逻辑.md §12.10 -->
 	<ThingDef ParentName="ApparelNoQualityBase">
 		<defName>EM_PortableBreastPump</defName>
 		<label>portable breast pump</label>
