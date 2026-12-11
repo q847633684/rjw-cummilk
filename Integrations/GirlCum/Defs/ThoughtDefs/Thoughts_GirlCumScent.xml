@@ -13,6 +13,20 @@
 		</stages>
 	</ThoughtDef>
 
+	<!-- 匿名精油：弱于有产主盖章的安心 -->
+	<ThoughtDef>
+		<defName>EM_GirlCumScentComfortMild</defName>
+		<durationDays>0.4</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>faint scent</label>
+				<description>A vague intimate scent. Mildly soothing.</description>
+				<baseMoodEffect>2</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
 	<ThoughtDef>
 		<defName>EM_GirlCumScentAwkward</defName>
 		<durationDays>0.5</durationDays>

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Cumpilation.Gathering;
 using MilkCum.Core;
 using RimWorld;
 using rjw;
@@ -102,6 +103,9 @@ public class JobDriver_UseFuckMachine : JobDriver
 				if (pawn.mindState != null && pawn.mindState.canLovinTick <= now)
 					pawn.mindState.canLovinTick = now + SexUtility.GenerateMinTicksToNextLovin(pawn);
 
+				// 妹汁只收不灌：有 FluidGatheringBuilding 且有效会话时走 Gathering（须在 CumFilth 前，流体量仍在）。
+				TryGatherFluidsOnRideEnd(fm);
+
 				// 自动椅精液罐不再骑乘抽 Cumflation；骑乘仅娱乐。灌入见 ReceiveFM。
 				SexUtility.CumFilthGenerator(pawn, null);
 			}
@@ -156,5 +160,23 @@ public class JobDriver_UseFuckMachine : JobDriver
 			|| (forced && ticksElapsed >= ticksDuration && (sexLevel >= ahegao || restLevel <= 0.2f));
 		if (done)
 			ReadyForNextToil();
+	}
+
+	/// <summary>
+	/// 骑乘结束：若建筑带 FluidGatheringBuilding（如自动椅妹汁），在高潮/有效会话后装瓶。
+	/// 不经 SatisfyPersonal；直接 HandleFluidGatherer，复用 CumpilationIntegration 产主盖章。
+	/// </summary>
+	void TryGatherFluidsOnRideEnd(Building_FuckMachine fm)
+	{
+		if (fm?.def?.GetModExtension<FluidGatheringBuilding>() == null) return;
+		if (ticksElapsed <= TicksMin) return;
+
+		float sexLevel = needSex?.CurLevel ?? 0f;
+		float ahegao = needSex?.thresh_ahegao() ?? 0.95f;
+		bool climaxOrFullSession = sexLevel >= ahegao || ticksElapsed >= ticksDuration;
+		if (!climaxOrFullSession) return;
+
+		var props = new SexProps(pawn, pawn);
+		GatheringUtility.HandleFluidGatherer(fm, props, 1);
 	}
 }

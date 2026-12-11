@@ -8,6 +8,8 @@ namespace MilkCum.Milk.Helpers;
 public class IngestionOutcomeDoer_GirlCumScent : IngestionOutcomeDoer
 {
 	public ThoughtDef comfortThought;
+	/// <summary>无产主盖章时用（弱于 comfortThought）。缺省则不给安心。</summary>
+	public ThoughtDef comfortThoughtAnonymous;
 	public ThoughtDef awkwardThought;
 
 	protected override void DoIngestionOutcomeSpecial(Pawn pawn, Thing ingested, int ingestedCount)
@@ -18,9 +20,9 @@ public class IngestionOutcomeDoer_GirlCumScent : IngestionOutcomeDoer
 		Pawn producer = ingested.TryGetComp<CompShowProducer>()?.producer;
 		if (producer == null || producer.Destroyed)
 		{
-			// 无盖章：当匿名安心，弱一档仍给舒适
-			if (comfortThought != null)
-				pawn.needs.mood.thoughts.memories.TryGainMemory(comfortThought);
+			ThoughtDef mild = comfortThoughtAnonymous ?? comfortThought;
+			if (mild != null)
+				pawn.needs.mood.thoughts.memories.TryGainMemory(mild);
 			return;
 		}
 

@@ -84,6 +84,7 @@
 			<outcomeDoers>
 				<li Class="MilkCum.Milk.Helpers.IngestionOutcomeDoer_GirlCumScent">
 					<comfortThought>EM_GirlCumScentComfort</comfortThought>
+					<comfortThoughtAnonymous>EM_GirlCumScentComfortMild</comfortThoughtAnonymous>
 					<awkwardThought>EM_GirlCumScentAwkward</awkwardThought>
 				</li>
 			</outcomeDoers>
