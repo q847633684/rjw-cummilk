@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Cumpilation.Gathering;
+using HarmonyLib;
 using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
 using RimWorld;
@@ -12,16 +13,22 @@ namespace MilkCum.Milk.Comps;
 /// <summary>便携生殖器泵公共属性（吸精 / 吸阴）。见 记忆库/逻辑.md §12.17。</summary>
 public abstract class CompProperties_PortableGenitalPumpBase : CompProperties
 {
-	/// <summary>每游戏时基准产液量（再×产能缩放；默认 3 ≈ 约 8 时/瓶 @25）。</summary>
+	/// <summary>每游戏时基准抽速（再×产能缩放；默认 3 ≈ 约 8 时/瓶 @25）。</summary>
 	public float fluidPerHour = 3f;
 
-	/// <summary>可用 FluidAmount 合计低于此值空吸。</summary>
+	/// <summary>可用 FluidAmount 或库存低于此值空吸。</summary>
 	public float minFluid = 1f;
+
+	/// <summary>库存上限 = 器官 FluidAmount × 此倍率（默认 1.0 ≈ 满存 1 次完整射精/湿润量）。</summary>
+	public float reservoirMultiplier = 1f;
+
+	/// <summary>自然补满整个库存所需游戏日数（默认 1.0 日）。</summary>
+	public float rechargeDays = 1f;
 }
 
 /// <summary>
 /// 便携生殖器泵基类（贴肤 BeltsOnSkinBondage，与贞操带/笼互斥）。
-/// 无锁：自管开关；带锁：仅 Holokey 改开关，关=封对应器官，开=按器官 FluidAmount 持续装瓶。
+/// 无锁：自管开关；带锁：仅 Holokey 改开关，关=封对应器官，开=从自然补满的器官库存中抽取装瓶。
 /// </summary>
 public abstract class Comp_PortableGenitalPumpBase : ThingComp
 {
@@ -29,6 +36,8 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
 
 	bool autoPump = true;
 	float storedFluid;
+	float reservoir = -1f;
+	int lastReservoirTick = -1;
 
 	public bool AutoPump => autoPump;
 	public bool IsLockedPump => IsLockedPumpDef();
@@ -97,6 +106,47 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
 		base.PostExposeData();
 		Scribe_Values.Look(ref autoPump, AutoScribeKey, true);
 		Scribe_Values.Look(ref storedFluid, StoredScribeKey, 0f);
+		Scribe_Values.Look(ref reservoir, $"{KeyPrefix}Reservoir", -1f);
+		Scribe_Values.Look(ref lastReservoirTick, $"{KeyPrefix}ReservoirTick", -1);
+	}
+
+	/// <summary>按时间自然补充库存（泵关闭时也恢复）；首次采样默认满仓。</summary>
+	void RechargeReservoir(float capacity)
+	{
+		int now = Find.TickManager?.TicksGame ?? 0;
+		float max = Mathf.Max(0f, capacity * Mathf.Max(0.1f, BaseProps.reservoirMultiplier));
+		if (max <= 0f)
+		{
+			reservoir = 0f;
+			lastReservoirTick = now;
+			return;
+		}
+		if (reservoir < 0f || lastReservoirTick < 0)
+		{
+			reservoir = max;
+			lastReservoirTick = now;
+			return;
+		}
+		int dt = now - lastReservoirTick;
+		if (dt > 0)
+		{
+			float days = dt / (float)GenDate.TicksPerDay;
+			float recharge = max * (days / Mathf.Max(0.1f, BaseProps.rechargeDays));
+			reservoir = Mathf.Min(max, reservoir + recharge);
+		}
+		else if (reservoir > max)
+		{
+			reservoir = max;
+		}
+		lastReservoirTick = now;
+	}
+
+	/// <summary>高潮时射出/排出，消耗当前库存。</summary>
+	internal void NotifyOrgasm(int orgasms)
+	{
+		if (orgasms <= 0) return;
+		reservoir = 0f;
+		lastReservoirTick = Find.TickManager?.TicksGame ?? lastReservoirTick;
 	}
 
 	public override void CompTickRare()
@@ -106,24 +156,28 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
 		Pawn wearer = apparel.Wearer;
 		if (wearer == null || wearer.Dead || wearer.Downed || !wearer.Spawned) return;
 
+		float capacity = SampleFluid(wearer, out SexFluidDef fluid);
+		RechargeReservoir(capacity);
+
 		if (!autoPump)
 			return;
 
 		if (RjwBondageHelper.IsOtherGenitalChastityBlocking(wearer))
 			return;
 
-		float capacity = SampleFluid(wearer, out SexFluidDef fluid);
-		if (fluid == null || capacity < BaseProps.minFluid)
+		if (fluid == null || capacity < BaseProps.minFluid || reservoir < BaseProps.minFluid)
 			return;
 
 		float hours = GenTicks.TickRareInterval / (float)GenDate.TicksPerHour;
 		float health = Mathf.Clamp(wearer.HealthScale, 0.25f, 1f);
 		float scale = Mathf.Clamp(capacity / 25f, 0.35f, 2.5f);
-		float gained = Mathf.Max(0f, BaseProps.fluidPerHour) * hours * health * scale;
-		if (gained <= 0f) return;
+		float want = Mathf.Max(0f, BaseProps.fluidPerHour) * hours * health * scale;
+		float take = Mathf.Min(reservoir, want);
+		if (take <= 0f) return;
 
+		reservoir = Mathf.Max(0f, reservoir - take);
 		OnPumpingTick(wearer, hours, health);
-		AccumulateAndEmit(wearer, fluid, gained);
+		AccumulateAndEmit(wearer, fluid, take);
 	}
 
 	/// <summary>本轮确实在抽（已过空吸门槛）时调用；子类可做额外副作用（如 Oscillation 涨精释放）。默认无。</summary>
@@ -170,13 +224,19 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
 		string s = state + "\n" + stored;
 		if (parent is Apparel ap && ap.Wearer != null)
 		{
+			float capacity = SampleFluid(ap.Wearer, out SexFluidDef f);
+			float max = Mathf.Max(0f, capacity * Mathf.Max(0.1f, BaseProps.reservoirMultiplier));
+			float cur = reservoir < 0f ? max : Mathf.Min(reservoir, max);
+			if (max > 0f)
+				s += "\n" + "EM.PortableGenitalPumpReservoir".Translate(cur.ToString("F1"), max.ToString("F1"));
+
 			if (RjwBondageHelper.IsOtherGenitalChastityBlocking(ap.Wearer))
 				s += "\n" + $"{KeyPrefix}BlockedByChastity".Translate();
 			if (IsLockedPumpDef() && RjwBondageHelper.IsLockedGenitalPumpSealed(ap.Wearer))
 				s += "\n" + $"{KeyPrefix}LockedOffSeal".Translate();
 			else if (!autoPump)
 				s += "\n" + $"{KeyPrefix}OffConsequence".Translate();
-			else if (SampleFluid(ap.Wearer, out SexFluidDef f) < BaseProps.minFluid || f == null)
+			else if (f == null || capacity < BaseProps.minFluid || cur < BaseProps.minFluid)
 				s += "\n" + $"{KeyPrefix}EmptySuck".Translate();
 		}
 		return s;
@@ -250,5 +310,17 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
 		if (failKey.NullOrEmpty())
 			failKey = $"{KeyPrefix}NeedKeyOperator";
 		return false;
+	}
+}
+
+/// <summary>高潮时清空穿戴中便携生殖器泵的库存（防止泵与高潮重复产液）。</summary>
+[HarmonyPatch(typeof(SexUtility), nameof(SexUtility.SatisfyPersonal))]
+public static class Patch_SexUtility_SatisfyPersonal_DrainGenitalPumpReservoir
+{
+	public static void Postfix(SexProps props)
+	{
+		if (props?.pawn == null || props.orgasms <= 0) return;
+		Apparel pump = Comp_PortableGenitalPumpBase.GetWornGenitalPump(props.pawn);
+		pump?.TryGetComp<Comp_PortableGenitalPumpBase>()?.NotifyOrgasm(props.orgasms);
 	}
 }

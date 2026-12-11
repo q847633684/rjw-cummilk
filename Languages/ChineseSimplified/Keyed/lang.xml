@@ -299,6 +299,7 @@
     <EM.PortableVaginaPumpLockedOffSeal>带锁吸阴泵已关：生殖器密封（与贞操带同）——持钥可临时开锁，或开泵。</EM.PortableVaginaPumpLockedOffSeal>
     <EM.PortableVaginaPumpEmptySuck>空吸中：无可抽妹汁。</EM.PortableVaginaPumpEmptySuck>
     <EM.PortableVaginaPumpBlockedByChastity>被其它生殖器贞操锁具阻断。</EM.PortableVaginaPumpBlockedByChastity>
+    <EM.PortableGenitalPumpReservoir>库存：{0} / {1}</EM.PortableGenitalPumpReservoir>
     <!-- 精简悬停（哺乳期 / 饱食度） -->
     <EM.TipFlow>流速：{0} / 天</EM.TipFlow>
     <EM.TipFlowFull>流速：0（池满）</EM.TipFlowFull>
