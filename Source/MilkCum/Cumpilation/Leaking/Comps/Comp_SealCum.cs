@@ -82,7 +82,7 @@ namespace Cumpilation.Leaking
         public bool IsEffectivelySealed() => IsSealed() || BlocksLeakByChastity();
 
         bool BlocksLeakByChastity()
-            => parent is Pawn p && MilkCum.RJW.RjwBondageHelper.WearingGenitalChastity(p);
+            => parent is Pawn p && MilkCum.RJW.RjwBondageHelper.WearingVaginaChastity(p);
 
         public bool canSeal()
         {

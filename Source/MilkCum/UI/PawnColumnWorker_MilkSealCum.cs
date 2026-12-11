@@ -26,7 +26,7 @@ public class PawnColumnWorker_MilkSealCum : PawnColumnWorker_Checkbox
 
 	protected override void SetValue(Pawn pawn, bool value, PawnTable table)
 	{
-		if (RjwBondageHelper.WearingGenitalChastity(pawn)) return;
+		if (RjwBondageHelper.WearingVaginaChastity(pawn)) return;
 		pawn.TryGetComp<Comp_SealCum>()?.SetSealed(value);
 	}
 
@@ -37,7 +37,7 @@ public class PawnColumnWorker_MilkSealCum : PawnColumnWorker_Checkbox
 
 	protected override string GetTip(Pawn pawn)
 	{
-		if (RjwBondageHelper.WearingGenitalChastity(pawn))
+		if (RjwBondageHelper.WearingVaginaChastity(pawn))
 			return "EM.Milk_SealCumChastityTip".Translate();
 		return base.GetTip(pawn);
 	}
@@ -49,7 +49,7 @@ public class PawnColumnWorker_MilkSealCum : PawnColumnWorker_Checkbox
 			base.DoCell(rect, pawn, table);
 			return;
 		}
-		if (RjwBondageHelper.WearingGenitalChastity(pawn))
+		if (RjwBondageHelper.WearingVaginaChastity(pawn))
 		{
 			Vector2 topLeft = new(rect.x + ((rect.width - 24f) / 2f), rect.y + 3f);
 			bool checkOn = true;

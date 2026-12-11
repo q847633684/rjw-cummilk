@@ -20,7 +20,7 @@ namespace Cumpilation.Leaking
 				if (cf == null || cf.Severity <= 0f)
 					return false;
 				// 封精：仅当全部锁具可由 Holokey 管理时仍显示账单（术者须持钥）
-				if (RjwBondageHelper.WearingGenitalChastity(pawn)
+				if (RjwBondageHelper.WearingVaginaChastity(pawn)
 					&& !RjwBondageHelper.AllGenitalSealsHolokeyManaged(pawn))
 					return false;
 			}

@@ -45,7 +45,7 @@ public static class GenitalAccess
 			failKey = "EM.FailGenitalChastityLocked";
 			return false;
 		}
-		if (RjwBondageHelper.WearingGenitalChastity(wearer)
+		if (RjwBondageHelper.WearingVaginaChastity(wearer)
 			&& !RjwBondageHelper.CanUnlockAllGenitalSeals(actor, wearer))
 		{
 			failKey = "EM.FailGenitalChastityLocked";

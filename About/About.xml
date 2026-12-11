@@ -61,7 +61,7 @@
   - 其它模组硬依赖旧 id：用 CompatStubs 空壳；勿装带 DLL 的独立 Cumpilation。不能替代 Human Cattle。
   - 可选 Dubs Bad Hygiene：乳腺炎卫生可走 Hygiene 条（否则房间清洁度）；精液放气可对马桶/淋浴；隔间门挡泄精隐私视线。不接污水管网/温泉玩法。
   - 仅支持 RimWorld 1.7；依赖 Harmony、Biotech、RJW。
-  - 便携吸奶/吸精/吸阴泵穿戴贴图：感谢 Bi-Passed / Nil / Nalzurin《Milking Machine》(BM/PM)；VM 粉调复用 PM；无锁/带锁同外形（同 RJW）。
+  - 便携吸奶/吸精/吸阴泵穿戴贴图：感谢 Bi-Passed / Nil / Nalzurin《Milking Machine》(BM/PM)；VM 为本 mod 程序化重绘（浅色玻璃罩+银灰吸口，不再复用 PM 像素）；无锁/带锁同外形（同 RJW）。
   - 强烈建议搭配 Sized Apparel for RJW（OTYOTY.SizedApparel / SAR）：便携泵胸围档按 SAR 制作；非硬依赖，未装时回退普通体型图。
   - 未装 rjw-ex 时内置拘束/开锁/肛塞与假阳具工位（同 defName）；与 rimworld.ekss.rjwex 互斥。内容/贴图致谢 ekss、Ed86、BiasNil、Nalzurin、cptyossarian。自动椅带精液罐；不做工位抽奶。
   - 自有妹汁线（EM_GirlCum）：收集/盖章/自动椅只收不灌；与 ROBTRG.RJWGirlCumPlus 硬互斥。不做成瘾/High。

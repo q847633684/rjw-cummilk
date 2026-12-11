@@ -89,6 +89,7 @@
 	<!-- 假阳具自动椅（无 rjw-ex 时本模才有该 Def）：储位收妹汁；骑乘高潮 Gathering。注入仍只认精液。 -->
 	<Operation Class="PatchOperationConditional">
 		<xpath>Defs/ThingDef[defName="FuckMachineAutoChair"]</xpath>
+		<success>Always</success>
 		<match Class="PatchOperationSequence">
 			<operations>
 				<li Class="PatchOperationAdd">

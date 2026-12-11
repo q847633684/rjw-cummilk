@@ -38,6 +38,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
 	float storedFluid;
 	float reservoir = -1f;
 	int lastReservoirTick = -1;
+	int lastWearerId = -1;
 
 	public bool AutoPump => autoPump;
 	public bool IsLockedPump => IsLockedPumpDef();
@@ -108,6 +109,17 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
 		Scribe_Values.Look(ref storedFluid, StoredScribeKey, 0f);
 		Scribe_Values.Look(ref reservoir, $"{KeyPrefix}Reservoir", -1f);
 		Scribe_Values.Look(ref lastReservoirTick, $"{KeyPrefix}ReservoirTick", -1);
+		Scribe_Values.Look(ref lastWearerId, $"{KeyPrefix}LastWearerId", -1);
+	}
+
+	/// <summary>换人穿戴时重置库存，避免继承前一位穿戴者的空仓。</summary>
+	void SyncWearer(Pawn wearer)
+	{
+		if (wearer == null) return;
+		if (wearer.thingIDNumber == lastWearerId) return;
+		lastWearerId = wearer.thingIDNumber;
+		reservoir = -1f;
+		lastReservoirTick = -1;
 	}
 
 	/// <summary>按时间自然补充库存（泵关闭时也恢复）；首次采样默认满仓。</summary>
@@ -156,6 +168,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
 		Pawn wearer = apparel.Wearer;
 		if (wearer == null || wearer.Dead || wearer.Downed || !wearer.Spawned) return;
 
+		SyncWearer(wearer);
 		float capacity = SampleFluid(wearer, out SexFluidDef fluid);
 		RechargeReservoir(capacity);
 
@@ -224,6 +237,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
 		string s = state + "\n" + stored;
 		if (parent is Apparel ap && ap.Wearer != null)
 		{
+			SyncWearer(ap.Wearer);
 			float capacity = SampleFluid(ap.Wearer, out SexFluidDef f);
 			float max = Mathf.Max(0f, capacity * Mathf.Max(0.1f, BaseProps.reservoirMultiplier));
 			float cur = reservoir < 0f ? max : Mathf.Min(reservoir, max);

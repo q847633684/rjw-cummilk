@@ -66,13 +66,6 @@ public static class FuckMachineAccess
 			return false;
 		}
 
-		// 全封精（贞操带/关着的带锁吸精泵）→ 两孔都不可用（临时开锁后 WearingGenitalChastity 为 false）
-		if (requireAccessibleSeal && RjwBondageHelper.WearingGenitalChastity(pawn))
-		{
-			failKey = "EM.FM.FailSealed";
-			return false;
-		}
-
 		if (orifice == FuckMachineOrifice.Vagina)
 		{
 			if (!Genital_Helper.has_vagina(pawn))

@@ -89,6 +89,31 @@ public static class RjwBondageHelper
 	}
 
 	/// <summary>
+	/// 阴道封堵：RJW blocks_vagina（含关着的带锁吸阴泵；不含仅 blocks_penis 的带锁吸精泵）。
+	/// 泄精 / 漏精 / 抽精手术等阴道侧逻辑应使用此方法，避免扶她戴关闭的带锁吸精泵被误拦。
+	/// </summary>
+	public static bool WearingVaginaChastity(Pawn p)
+	{
+		if (!Active || p?.apparel?.WornApparel == null) return false;
+		Apparel selfPump = GetWornLockedGenitalPump(p);
+		if (selfPump != null && !IsTemporarilyUnlockedAny(selfPump)
+			&& selfPump.def is bondage_gear_def pbg && pbg.blocks_vagina)
+		{
+			Comp_PortableGenitalPumpBase comp = selfPump.TryGetComp<Comp_PortableGenitalPumpBase>();
+			if (comp != null && !comp.AutoPump) return true;
+		}
+		for (int i = 0; i < p.apparel.WornApparel.Count; i++)
+		{
+			Apparel a = p.apparel.WornApparel[i];
+			if (a == selfPump) continue;
+			if (a?.def is not bondage_gear_def bg || !bg.blocks_vagina) continue;
+			if (IsTemporarilyUnlockedAny(a)) continue;
+			return true;
+		}
+		return false;
+	}
+
+	/// <summary>
 	/// 生殖器封堵：RJW blocks_penis/vagina，或带锁吸精/吸阴泵关着。
 	/// 带锁泵开着时自身不算封精（泵在抽）；其它贞操件仍算。
 	/// </summary>

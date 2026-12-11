@@ -19,7 +19,7 @@ namespace Cumpilation.Leaking
 		{
 			base.CompPostTick(ref severityAdjustment);
 			parent.pawn.TryGetComp(out Comp_SealCum seal);
-			bool chastity = MilkCum.RJW.RjwBondageHelper.WearingGenitalChastity(parent.pawn);
+			bool chastity = MilkCum.RJW.RjwBondageHelper.WearingVaginaChastity(parent.pawn);
 			bool sealedShut = seal != null ? seal.IsEffectivelySealed() : chastity;
 			if (!sealedShut)
 			{
