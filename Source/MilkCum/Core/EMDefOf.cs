@@ -11,7 +11,9 @@ public static class EMDefOf
     public static ThingDef EM_MilkingPump;
     public static ThingDef EM_MilkingElectric;
     public static ThingDef EM_PortableBreastPump;
+    [MayRequire("rim.job.world")]
     public static ThingDef EM_PortableCumPump;
+    [MayRequire("rim.job.world")]
     public static ThingDef EM_PortableVaginaPump;
     [MayRequire("rim.job.world")]
     public static ThingDef EM_LockedPortableBreastPump;

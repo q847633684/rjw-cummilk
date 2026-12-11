@@ -68,7 +68,7 @@
 	<rjw.bondage_gear_def ParentName="BondageGearBase">
 		<defName>EM_LockedPortableCumPump</defName>
 		<label>locked portable cum pump harness</label>
-		<description>Hololocked wearable cum pump on bare skin (conflicts with chastity belts/cages; outer pants can go over it). Wearer cannot remove it. Toggle requires a matching Holokey. On: drains cumflation into bottles. Off: seals genitals like a chastity belt (blocks deflate). Reinforces restraint feel.</description>
+		<description>Hololocked wearable cum pump on bare skin (conflicts with chastity belts/cages and vagina pumps; outer pants can go over it). Wearer cannot remove it. Toggle requires a matching Holokey. On: draws penile cum into bottles. Off: seals genitals like a chastity belt (blocks deflate). Reinforces restraint feel.</description>
 		<tickerType>Rare</tickerType>
 		<graphicData>
 			<texPath>Things/Item/Apparel/PortableCumPump</texPath>
@@ -122,12 +122,12 @@
 		</apparel>
 		<soul_type>rjw.bondage_gear_soul</soul_type>
 		<blocks_penis>true</blocks_penis>
-		<blocks_vagina>true</blocks_vagina>
+		<blocks_vagina>false</blocks_vagina>
 		<gives_bound_moodlet>true</gives_bound_moodlet>
 		<comps>
 			<li Class="MilkCum.Milk.Comps.CompProperties_PortableCumPump">
-				<severityPerHour>0.1</severityPerHour>
-				<minSeverity>0.02</minSeverity>
+				<fluidPerHour>4</fluidPerHour>
+				<minFluid>1</minFluid>
 			</li>
 		</comps>
 	</rjw.bondage_gear_def>
@@ -189,7 +189,7 @@
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
 		<soul_type>rjw.bondage_gear_soul</soul_type>
-		<blocks_penis>true</blocks_penis>
+		<blocks_penis>false</blocks_penis>
 		<blocks_vagina>true</blocks_vagina>
 		<gives_bound_moodlet>true</gives_bound_moodlet>
 		<comps>

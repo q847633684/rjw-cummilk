@@ -4,7 +4,7 @@
 	<ThingDef ParentName="ApparelNoQualityBase">
 		<defName>EM_PortableCumPump</defName>
 		<label>portable cum pump</label>
-		<description>A wearable cum pump that sits against bare skin (conflicts with chastity belts/cages and similar undergarments; outer pants can go over it). The wearer toggles it freely with no permission gate. While on it slowly drains cumflation into inventory bottles. Requires basic milking research.</description>
+		<description>A wearable cum pump that sits against bare skin (conflicts with chastity belts/cages, vagina pumps, and similar undergarments; outer pants can go over it). The wearer toggles it freely with no permission gate. While on it slowly draws penile cum into inventory bottles. Requires basic milking research.</description>
 		<techLevel>Industrial</techLevel>
 		<tickerType>Rare</tickerType>
 		<graphicData>
@@ -67,8 +67,8 @@
 		</tradeTags>
 		<comps>
 			<li Class="MilkCum.Milk.Comps.CompProperties_PortableCumPump">
-				<severityPerHour>0.08</severityPerHour>
-				<minSeverity>0.02</minSeverity>
+				<fluidPerHour>3</fluidPerHour>
+				<minFluid>1</minFluid>
 			</li>
 		</comps>
 	</ThingDef>

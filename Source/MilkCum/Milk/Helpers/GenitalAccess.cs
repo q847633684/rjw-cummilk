@@ -25,8 +25,7 @@ public static class GenitalAccess
 	public static bool WearerHasAccessGate(Pawn wearer)
 	{
 		if (wearer == null) return false;
-		if (RjwBondageHelper.GetWornLockedCumPump(wearer) != null) return true;
-		if (RjwBondageHelper.GetWornLockedVaginaPump(wearer) != null) return true;
+		if (RjwBondageHelper.GetWornLockedGenitalPump(wearer) != null) return true;
 		if (wearer.apparel?.WornApparel == null) return false;
 		for (int i = 0; i < wearer.apparel.WornApparel.Count; i++)
 		{
@@ -52,12 +51,7 @@ public static class GenitalAccess
 			failKey = "EM.FailGenitalChastityLocked";
 			return false;
 		}
-		if (!Comp_PortableCumPump.CanActorStopCumPumpForAccess(wearer, actor))
-		{
-			failKey = "EM.FailGenitalChastityLocked";
-			return false;
-		}
-		if (!Comp_PortableVaginaPump.CanActorStopVaginaPumpForAccess(wearer, actor))
+		if (!Comp_PortableGenitalPumpBase.CanActorStopGenitalPumpForAccess(wearer, actor))
 		{
 			failKey = "EM.FailGenitalChastityLocked";
 			return false;
@@ -76,19 +70,15 @@ public static class GenitalAccess
 
 		if (kind == GenitalAccessKind.TogglePump)
 		{
-			Apparel cum = Comp_PortableCumPump.GetWornCumPump(wearer);
-			Apparel vag = Comp_PortableVaginaPump.GetWornVaginaPump(wearer);
-			Apparel pump = cum ?? vag;
-			bool lockedCum = cum?.TryGetComp<Comp_PortableCumPump>() is { IsLockedPump: true };
-			bool lockedVag = vag?.TryGetComp<Comp_PortableVaginaPump>() is { IsLockedPump: true };
-			if (pump == null || (!lockedCum && !lockedVag))
+			Apparel pump = Comp_PortableGenitalPumpBase.GetWornGenitalPump(wearer, lockedOnly: true);
+			if (pump == null)
 			{
 				failKey = "EM.PortableCumPumpToggleDenied";
 				return false;
 			}
 			if (!BondagePumpToggleAuth.CanOperate(actor, wearer, pump))
 			{
-				failKey = lockedVag && !lockedCum
+				failKey = pump.TryGetComp<Comp_PortableVaginaPump>() != null
 					? "EM.PortableVaginaPumpNeedKeyOperator"
 					: "EM.PortableCumPumpNeedKeyOperator";
 				return false;
@@ -104,25 +94,21 @@ public static class GenitalAccess
 
 	public static IEnumerable<Toil> Prepare(Pawn actor, Pawn wearer, JobDriver driver)
 	{
-		bool resumeCum = false;
-		bool resumeVag = false;
+		bool resumePump = false;
 		yield return Toils_General.Do(delegate
 		{
-			if (!Comp_PortableCumPump.TryStopCumPumpForAccess(wearer, actor, out bool wasCum)
-				|| !Comp_PortableVaginaPump.TryStopVaginaPumpForAccess(wearer, actor, out bool wasVag))
+			if (!Comp_PortableGenitalPumpBase.TryStopGenitalPumpForAccess(wearer, actor, out bool wasOn))
 			{
 				driver.EndJobWith(JobCondition.Incompletable);
 				return;
 			}
-			resumeCum = wasCum;
-			resumeVag = wasVag;
+			resumePump = wasOn;
 		});
 		foreach (Toil t in BondageMilkingToils.MaybeTempUnlockGenital(actor, wearer, driver))
 			yield return t;
 		driver.AddFinishAction(delegate
 		{
-			Comp_PortableCumPump.TryResumeCumPumpAfterAccess(wearer, resumeCum);
-			Comp_PortableVaginaPump.TryResumeVaginaPumpAfterAccess(wearer, resumeVag);
+			Comp_PortableGenitalPumpBase.TryResumeGenitalPumpAfterAccess(wearer, resumePump);
 		});
 	}
 
@@ -132,10 +118,7 @@ public static class GenitalAccess
 		resumePump = false;
 		unlockedOut?.Clear();
 		if (!CanReachGenitals(actor, wearer, out _)) return false;
-		if (!Comp_PortableCumPump.TryStopCumPumpForAccess(wearer, actor, out bool resumeCum)) return false;
-		if (!Comp_PortableVaginaPump.TryStopVaginaPumpForAccess(wearer, actor, out bool resumeVag)) return false;
-		// 两泵贴肤互斥；OR 给旧调用方，End 时两边 TryResume 对未穿侧 no-op。
-		resumePump = resumeCum || resumeVag;
+		if (!Comp_PortableGenitalPumpBase.TryStopGenitalPumpForAccess(wearer, actor, out resumePump)) return false;
 		if (unlockedOut == null) return true;
 		RjwBondageHelper.CollectGenitalSealsNeedingUnlock(actor, wearer, unlockedOut);
 		for (int i = 0; i < unlockedOut.Count; i++)
@@ -157,7 +140,6 @@ public static class GenitalAccess
 				RjwBondageHelper.EndTemporaryUnlock(unlocked[i]);
 			unlocked.Clear();
 		}
-		Comp_PortableCumPump.TryResumeCumPumpAfterAccess(wearer, resumePump);
-		Comp_PortableVaginaPump.TryResumeVaginaPumpAfterAccess(wearer, resumePump);
+		Comp_PortableGenitalPumpBase.TryResumeGenitalPumpAfterAccess(wearer, resumePump);
 	}
 }

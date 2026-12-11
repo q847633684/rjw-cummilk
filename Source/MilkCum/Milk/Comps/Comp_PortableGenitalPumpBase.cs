@@ -1,0 +1,254 @@
+using System.Collections.Generic;
+using Cumpilation.Gathering;
+using MilkCum.Milk.Helpers;
+using MilkCum.RJW;
+using RimWorld;
+using rjw;
+using UnityEngine;
+using Verse;
+
+namespace MilkCum.Milk.Comps;
+
+/// <summary>便携生殖器泵公共属性（吸精 / 吸阴）。见 记忆库/逻辑.md §12.17。</summary>
+public abstract class CompProperties_PortableGenitalPumpBase : CompProperties
+{
+	/// <summary>每游戏时基准产液量（再×产能缩放；默认 3 ≈ 约 8 时/瓶 @25）。</summary>
+	public float fluidPerHour = 3f;
+
+	/// <summary>可用 FluidAmount 合计低于此值空吸。</summary>
+	public float minFluid = 1f;
+}
+
+/// <summary>
+/// 便携生殖器泵基类（贴肤 BeltsOnSkinBondage，与贞操带/笼互斥）。
+/// 无锁：自管开关；带锁：仅 Holokey 改开关，关=封对应器官，开=按器官 FluidAmount 持续装瓶。
+/// </summary>
+public abstract class Comp_PortableGenitalPumpBase : ThingComp
+{
+	protected CompProperties_PortableGenitalPumpBase BaseProps => (CompProperties_PortableGenitalPumpBase)props;
+
+	bool autoPump = true;
+	float storedFluid;
+
+	public bool AutoPump => autoPump;
+	public bool IsLockedPump => IsLockedPumpDef();
+
+	protected abstract bool IsLockedPumpDef();
+	protected abstract string AutoScribeKey { get; }
+	protected abstract string StoredScribeKey { get; }
+	protected abstract string KeyPrefix { get; }
+	protected abstract Texture2D GizmoIcon { get; }
+
+	/// <summary>采样穿戴者目标器官可收集流体产能（只读）。</summary>
+	protected abstract float SampleFluid(Pawn wearer, out SexFluidDef fluid);
+
+	/// <summary>穿戴中的便携生殖器泵（吸精或吸阴，无锁或带锁）。</summary>
+	public static Apparel GetWornGenitalPump(Pawn p, bool lockedOnly = false)
+	{
+		if (p?.apparel?.WornApparel == null) return null;
+		for (int i = 0; i < p.apparel.WornApparel.Count; i++)
+		{
+			Apparel a = p.apparel.WornApparel[i];
+			Comp_PortableGenitalPumpBase comp = a?.TryGetComp<Comp_PortableGenitalPumpBase>();
+			if (comp == null) continue;
+			if (lockedOnly && !comp.IsLockedPump) continue;
+			return a;
+		}
+		return null;
+	}
+
+	/// <summary>接触前须能关泵。无锁任何人可关；带锁开着须 Holokey。</summary>
+	public static bool CanActorStopGenitalPumpForAccess(Pawn wearer, Pawn actor)
+	{
+		Apparel pump = GetWornGenitalPump(wearer);
+		if (pump == null) return true;
+		Comp_PortableGenitalPumpBase comp = pump.TryGetComp<Comp_PortableGenitalPumpBase>();
+		if (comp == null || !comp.autoPump) return true;
+		if (!comp.IsLockedPump) return true;
+		return actor != null && RjwBondageHelper.HasMatchingHolokey(actor, pump);
+	}
+
+	/// <summary>临时关泵。wasOn=关前是否开着，结束访问后应 TryResumeGenitalPumpAfterAccess。</summary>
+	public static bool TryStopGenitalPumpForAccess(Pawn wearer, Pawn actor, out bool wasOn)
+	{
+		wasOn = false;
+		if (!CanActorStopGenitalPumpForAccess(wearer, actor)) return false;
+		Apparel pump = GetWornGenitalPump(wearer);
+		if (pump == null) return true;
+		Comp_PortableGenitalPumpBase comp = pump.TryGetComp<Comp_PortableGenitalPumpBase>();
+		if (comp == null || !comp.autoPump) return true;
+		wasOn = true;
+		comp.autoPump = false;
+		return true;
+	}
+
+	/// <summary>访问结束：仅当本次为让路而关、且仍穿着同一泵时恢复开启。</summary>
+	public static void TryResumeGenitalPumpAfterAccess(Pawn wearer, bool wasOn)
+	{
+		if (!wasOn || wearer == null) return;
+		Apparel pump = GetWornGenitalPump(wearer);
+		Comp_PortableGenitalPumpBase comp = pump?.TryGetComp<Comp_PortableGenitalPumpBase>();
+		if (comp == null || comp.autoPump) return;
+		comp.autoPump = true;
+	}
+
+	public override void PostExposeData()
+	{
+		base.PostExposeData();
+		Scribe_Values.Look(ref autoPump, AutoScribeKey, true);
+		Scribe_Values.Look(ref storedFluid, StoredScribeKey, 0f);
+	}
+
+	public override void CompTickRare()
+	{
+		base.CompTickRare();
+		if (parent is not Apparel apparel) return;
+		Pawn wearer = apparel.Wearer;
+		if (wearer == null || wearer.Dead || wearer.Downed || !wearer.Spawned) return;
+
+		if (!autoPump)
+			return;
+
+		if (RjwBondageHelper.IsOtherGenitalChastityBlocking(wearer))
+			return;
+
+		float capacity = SampleFluid(wearer, out SexFluidDef fluid);
+		if (fluid == null || capacity < BaseProps.minFluid)
+			return;
+
+		float hours = GenTicks.TickRareInterval / (float)GenDate.TicksPerHour;
+		float health = Mathf.Clamp(wearer.HealthScale, 0.25f, 1f);
+		float scale = Mathf.Clamp(capacity / 25f, 0.35f, 2.5f);
+		float gained = Mathf.Max(0f, BaseProps.fluidPerHour) * hours * health * scale;
+		if (gained <= 0f) return;
+
+		OnPumpingTick(wearer, hours, health);
+		AccumulateAndEmit(wearer, fluid, gained);
+	}
+
+	/// <summary>本轮确实在抽（已过空吸门槛）时调用；子类可做额外副作用（如 Oscillation 涨精释放）。默认无。</summary>
+	protected virtual void OnPumpingTick(Pawn wearer, float hours, float health) { }
+
+	void AccumulateAndEmit(Pawn wearer, SexFluidDef fluid, float gained)
+	{
+		storedFluid += gained;
+		if (!GatheringUtility.TryGetItemStep(fluid, out float fluidPerItem, out ThingDef itemDef))
+			return;
+
+		while (storedFluid >= fluidPerItem - 1e-4f)
+		{
+			storedFluid -= fluidPerItem;
+			if (storedFluid < 0f) storedFluid = 0f;
+			EmitOne(wearer, itemDef);
+		}
+	}
+
+	void EmitOne(Pawn wearer, ThingDef itemDef)
+	{
+		if (itemDef == null) return;
+		Thing thing = ThingMaker.MakeThing(itemDef);
+		thing.stackCount = 1;
+		var show = thing.TryGetComp<CompShowProducer>();
+		if (show != null && wearer != null)
+		{
+			show.producer = wearer;
+			show.producerKind = wearer.kindDef;
+		}
+		if (wearer.inventory?.innerContainer != null
+			&& wearer.inventory.innerContainer.TryAdd(thing, canMergeWithExistingStacks: true))
+			return;
+		if (wearer.Map != null)
+			GenPlace.TryPlaceThing(thing, wearer.Position, wearer.Map, ThingPlaceMode.Near);
+		else
+			thing.Destroy();
+	}
+
+	public override string CompInspectStringExtra()
+	{
+		string state = autoPump ? $"{KeyPrefix}On".Translate() : $"{KeyPrefix}Off".Translate();
+		string stored = $"{KeyPrefix}Stored".Translate(storedFluid.ToString("F1"));
+		string s = state + "\n" + stored;
+		if (parent is Apparel ap && ap.Wearer != null)
+		{
+			if (RjwBondageHelper.IsOtherGenitalChastityBlocking(ap.Wearer))
+				s += "\n" + $"{KeyPrefix}BlockedByChastity".Translate();
+			if (IsLockedPumpDef() && RjwBondageHelper.IsLockedGenitalPumpSealed(ap.Wearer))
+				s += "\n" + $"{KeyPrefix}LockedOffSeal".Translate();
+			else if (!autoPump)
+				s += "\n" + $"{KeyPrefix}OffConsequence".Translate();
+			else if (SampleFluid(ap.Wearer, out SexFluidDef f) < BaseProps.minFluid || f == null)
+				s += "\n" + $"{KeyPrefix}EmptySuck".Translate();
+		}
+		return s;
+	}
+
+	public override IEnumerable<Gizmo> CompGetWornGizmosExtra()
+	{
+		foreach (Gizmo g in base.CompGetWornGizmosExtra())
+			yield return g;
+		yield return MakeToggleGizmo();
+	}
+
+	public override IEnumerable<Gizmo> CompGetGizmosExtra()
+	{
+		foreach (Gizmo g in base.CompGetGizmosExtra())
+			yield return g;
+		if (parent is Apparel { Wearer: null } && !IsLockedPumpDef())
+			yield return MakeToggleGizmo();
+	}
+
+	Command_Toggle MakeToggleGizmo()
+	{
+		Pawn wearer = (parent as Apparel)?.Wearer;
+		bool locked = IsLockedPumpDef();
+		var g = new Command_Toggle
+		{
+			defaultLabel = autoPump ? $"{KeyPrefix}On".Translate() : $"{KeyPrefix}Off".Translate(),
+			defaultDesc = locked
+				? $"{KeyPrefix}LockedToggleDesc".Translate()
+				: $"{KeyPrefix}ToggleDesc".Translate(),
+			icon = GizmoIcon,
+			isActive = () => autoPump,
+			toggleAction = () =>
+			{
+				if (!TryAuthorizeToggle(wearer, out string fail))
+				{
+					if (!fail.NullOrEmpty())
+						Messages.Message(fail.Translate(), wearer, MessageTypeDefOf.RejectInput, false);
+					return;
+				}
+				autoPump = !autoPump;
+			}
+		};
+		if (wearer != null && !TryAuthorizeToggle(wearer, out string reasonKey))
+			g.Disable(reasonKey.NullOrEmpty() ? $"{KeyPrefix}ToggleDenied".Translate() : reasonKey.Translate());
+		return g;
+	}
+
+	/// <summary>无锁自管；带锁仅当前选中或穿戴者本人且过 <see cref="GenitalAccessKind.TogglePump"/>。</summary>
+	bool TryAuthorizeToggle(Pawn wearer, out string failKey)
+	{
+		failKey = null;
+		if (!IsLockedPumpDef())
+			return true;
+		if (wearer == null)
+		{
+			failKey = $"{KeyPrefix}ToggleDenied";
+			return false;
+		}
+		if (Find.Selector?.SelectedPawns != null)
+		{
+			for (int i = 0; i < Find.Selector.SelectedPawns.Count; i++)
+			{
+				Pawn p = Find.Selector.SelectedPawns[i];
+				if (GenitalAccess.Can(GenitalAccessKind.TogglePump, p, wearer, out failKey))
+					return true;
+			}
+		}
+		if (GenitalAccess.Can(GenitalAccessKind.TogglePump, wearer, wearer, out failKey))
+			return true;
+		if (failKey.NullOrEmpty())
+			failKey = $"{KeyPrefix}NeedKeyOperator";
+		return false;
+	}
+}

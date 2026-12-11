@@ -150,10 +150,8 @@ public static class FuckMachineAccess
 	{
 		if (a == null) return true;
 		if (RjwBondageHelper.IsTemporarilyUnlockedAny(a)) return true;
-		Comp_PortableCumPump cum = a.TryGetComp<Comp_PortableCumPump>();
-		if (cum != null && cum.IsLockedPump && cum.AutoPump) return true;
-		Comp_PortableVaginaPump vag = a.TryGetComp<Comp_PortableVaginaPump>();
-		if (vag != null && vag.IsLockedPump && vag.AutoPump) return true;
+		Comp_PortableGenitalPumpBase pump = a.TryGetComp<Comp_PortableGenitalPumpBase>();
+		if (pump != null && pump.IsLockedPump && pump.AutoPump) return true;
 		return false;
 	}
 
