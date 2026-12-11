@@ -138,16 +138,66 @@ public partial class CompEquallyMilkable : CompMilkable
     /// </summary>
     private void SyncBaseFullness()
     {
+        // 先对账：外部模组（任意直接写基类 fullness 的挤奶机等）若降低了基类值，按对应池量从双池扣除
+        ReconcileExternalBaseDrain();
+
         float cur = leftFullness + rightFullness;
         float maxF = Mathf.Max(0.01f, maxFullness);
         float minG = PoolModelConstants.MinGatherablePool;
         float primary = Mathf.Max(minG, Mathf.Min(1f, maxF * PoolModelConstants.MilkReadyNearlyFullRatio));
         // 与 IsMilkReadyToGather 同口径；勿用「maxF>1 && cur<1」否则大池微量奶也会标可挤
         bool ready = IsMilkReadyToGather();
+        float scale;
         if (ready)
+        {
             fullness = Mathf.Max(1f, cur);
+            scale = 1f;
+        }
         else
+        {
             fullness = Mathf.Clamp(primary > 1E-6f ? cur / primary : 0f, 0f, 0.999f);
+            scale = primary > 1E-6f ? primary : 0f;
+        }
+        _lastWrittenBaseFullness = fullness;
+        _lastWrittenBaseScale = scale;
+    }
+
+    // 对账状态（不存档：读档后首次同步前 _lastWrittenBaseFullness 为 NaN，跳过对账）
+    private float _lastWrittenBaseFullness = float.NaN;
+    private float _lastWrittenBaseScale = 0f;
+
+    /// <summary>
+    /// 基类 fullness 相对上次本模组写入值被降低 → 视为外部抽取，按 scale 换算成池量从双池扣除。
+    /// 与具体外部模组无关，覆盖所有直接写 CompMilkable.fullness 的调用方。只处理减少，不处理外部增加。
+    /// </summary>
+    private void ReconcileExternalBaseDrain()
+    {
+        if (float.IsNaN(_lastWrittenBaseFullness) || _lastWrittenBaseScale <= 0f) return;
+        float drop = _lastWrittenBaseFullness - fullness;
+        if (drop <= 1E-4f) return;
+        float poolUnits = Mathf.Min(drop * _lastWrittenBaseScale, leftFullness + rightFullness);
+        SubtractFromPoolProportionally(poolUnits);
+    }
+
+    /// <summary>按各侧现有水位等比例扣减，不调用 DrainForConsume（避免递归 SyncBaseFullness）。</summary>
+    private void SubtractFromPoolProportionally(float amount)
+    {
+        if (amount <= 0f || Pawn == null) return;
+        breastFullness ??= new Dictionary<string, float>();
+        var entries = Pawn.GetBreastPoolEntries();
+        if (entries == null || entries.Count == 0) return;
+        float total = 0f;
+        foreach (var e in entries)
+            total += breastFullness.TryGetValue(e.Key, out float v) ? v : 0f;
+        if (total <= 1E-6f) return;
+        float take = Mathf.Min(amount, total);
+        float ratio = (total - take) / total;
+        foreach (var e in entries)
+        {
+            if (breastFullness.TryGetValue(e.Key, out float v))
+                breastFullness[e.Key] = v * ratio;
+        }
+        SyncLeftRightFromBreastFullness(entries);
     }
 
     /// <summary>从 per-breast 字典汇总到 leftFullness / rightFullness（按 GetBreastPoolEntries 的 IsLeft）。</summary>
