@@ -137,53 +137,6 @@ public class ACIModSettings : ModSettings
         }
     }
 
-    public void DoLoreSettingsWindowContents(Listing_Standard listing)
-    {
-        DrawSectionHeader(listing, "ACI.LoreThemeHeader".Translate());
-        listing.Label("ACI.LoreThemeDesc".Translate());
-        listing.Gap(10f);
-
-        LoreTheme previousTheme = selectedLoreTheme;
-
-        LoreRadio("None (Default)", "Standard scientific terminology (Inbred, Strong blood).", LoreTheme.None);
-        LoreRadio("Medieval", "Noble bloodlines and house prestige (Tainted blood, Noble blood).", LoreTheme.Medieval);
-        LoreRadio("Dynasty", "Family legacy and generational achievement (Lineage Strain, Dynasty blood).", LoreTheme.Dynasty);
-        LoreRadio("Tribal", "Ancestor spirits and sacred kinship (Spirit-Shadowed, Ancestor-blessed).", LoreTheme.Tribal);
-        LoreRadio("Biotech", "Gene editing and optimization (Genomic instability, Genetic refinement).", LoreTheme.Biotech);
-
-        listing.Gap(10f);
-
-        // Warning text
-        Color originalColor = GUI.color;
-        GUI.color = Color.yellow;
-        listing.Label("Note: Theme changes require a restart to fully apply in all UI elements.");
-        GUI.color = originalColor;
-
-        if (previousTheme != selectedLoreTheme)
-        {
-        }
-
-        void LoreRadio(string label, string desc, LoreTheme theme)
-        {
-            if (listing.RadioButton(label, selectedLoreTheme == theme))
-            {
-                selectedLoreTheme = theme;
-            }
-
-            GameFont origFont = Text.Font;
-            Color origColor = GUI.color;
-
-            Text.Font = GameFont.Tiny;
-            GUI.color = Color.gray;
-            listing.Label(desc);
-
-            // Always restore state
-            GUI.color = origColor;
-            Text.Font = origFont;
-            listing.Gap(5f);
-        }
-    }
-
     private void DoMainSettingsContent(Listing_Standard listing)
     {
         if (!ModsConfig.IdeologyActive)

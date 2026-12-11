@@ -271,7 +271,6 @@
     <EM.PortablePumpOff>吸奶器：关</EM.PortablePumpOff>
     <EM.PortablePumpToggleDesc>切换便携泵。穿戴者自行开关，无权限门。开着会持续抽吸——没奶也空吸促泌。满 1 份优先进背包。</EM.PortablePumpToggleDesc>
     <EM.PortablePumpLockedToggleDesc>带锁泵：须持配对钥匙才能开关。开→持续抽/空吸促泌；关→胸部密封（拦一切吸/挤），涨奶风险。</EM.PortablePumpLockedToggleDesc>
-    <EM.PortablePumpLockedDesc>带锁吸奶器：开关需要配对 Holokey。</EM.PortablePumpLockedDesc>
     <EM.PortablePumpNeedKeyOperator>需要已选中（或穿戴者本人）持配对钥匙的人。</EM.PortablePumpNeedKeyOperator>
     <EM.PortablePumpToggleDenied>无法切换此吸奶泵。</EM.PortablePumpToggleDenied>
     <EM.PortablePumpOffConsequence>泵已关闭：不抽奶——涨奶 / 乳腺炎 / 回奶风险上升。</EM.PortablePumpOffConsequence>
@@ -542,12 +541,10 @@
     <EM.FM.FailAccess>无法使用（私人/非主人）</EM.FM.FailAccess>
     <EM.FM.FailForbidden>已禁止</EM.FM.FailForbidden>
     <EM.FM.FailNoPower>未通电</EM.FM.FailNoPower>
-    <EM.FM.FailSealed>生殖器已密封（贞操/关着的带锁吸精/吸阴泵）</EM.FM.FailSealed>
     <EM.FM.FailNoVagina>无阴道</EM.FM.FailNoVagina>
     <EM.FM.FailNoAnus>无肛门</EM.FM.FailNoAnus>
     <EM.FM.FailVaginaBlocked>阴道被挡（塞子或贞操）</EM.FM.FailVaginaBlocked>
     <EM.FM.FailAnusBlocked>肛门被挡（塞子或贞操）</EM.FM.FailAnusBlocked>
-    <EM.FM.TankCollected>{0}：已向自动椅精液罐收入 {1} 瓶精液。</EM.FM.TankCollected>
     <EM.FM.ReceiveInjectVagina>从精液罐灌入阴道</EM.FM.ReceiveInjectVagina>
     <EM.FM.ReceiveInjectAnus>从精液罐灌入肛门</EM.FM.ReceiveInjectAnus>
     <EM.FM.ReceiveInjectBoth>从精液罐双孔灌入</EM.FM.ReceiveInjectBoth>

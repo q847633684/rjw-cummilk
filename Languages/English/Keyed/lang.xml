@@ -271,7 +271,6 @@
     <EM.PortablePumpOff>Breast pump: Off</EM.PortablePumpOff>
     <EM.PortablePumpToggleDesc>Toggle wearable pump. Wearer controls it freely (no permission gate). While on it keeps sucking — even empty — to stimulate production. Full units go to inventory.</EM.PortablePumpToggleDesc>
     <EM.PortablePumpLockedToggleDesc>Locked pump: matching Holokey to toggle. On → continuous suck / empty-suck boost. Off → seals breasts (blocks all milking/suckling) with engorgement risk.</EM.PortablePumpLockedToggleDesc>
-    <EM.PortablePumpLockedDesc>Locked breast pump requires a matching Holokey to toggle.</EM.PortablePumpLockedDesc>
     <EM.PortablePumpNeedKeyOperator>Needs a selected Holokey holder (or the wearer).</EM.PortablePumpNeedKeyOperator>
     <EM.PortablePumpToggleDenied>Cannot toggle this pump.</EM.PortablePumpToggleDenied>
     <EM.PortablePumpOffConsequence>Pump off: no drawing — engorgement / mastitis / weaning risk rises.</EM.PortablePumpOffConsequence>
@@ -542,12 +541,10 @@
     <EM.FM.FailAccess>Cannot use (private / not owner)</EM.FM.FailAccess>
     <EM.FM.FailForbidden>Forbidden</EM.FM.FailForbidden>
     <EM.FM.FailNoPower>No power</EM.FM.FailNoPower>
-    <EM.FM.FailSealed>Genitals sealed (chastity / locked cum/vagina pump off)</EM.FM.FailSealed>
     <EM.FM.FailNoVagina>No vagina</EM.FM.FailNoVagina>
     <EM.FM.FailNoAnus>No anus</EM.FM.FailNoAnus>
     <EM.FM.FailVaginaBlocked>Vagina blocked (plug or chastity)</EM.FM.FailVaginaBlocked>
     <EM.FM.FailAnusBlocked>Anus blocked (plug or chastity)</EM.FM.FailAnusBlocked>
-    <EM.FM.TankCollected>{0}: collected {1} cum bottle(s) into the autochair tank.</EM.FM.TankCollected>
     <EM.FM.ReceiveInjectVagina>Receive cum from tank into vagina</EM.FM.ReceiveInjectVagina>
     <EM.FM.ReceiveInjectAnus>Receive cum from tank into anus</EM.FM.ReceiveInjectAnus>
     <EM.FM.ReceiveInjectBoth>Receive cum from tank into both</EM.FM.ReceiveInjectBoth>

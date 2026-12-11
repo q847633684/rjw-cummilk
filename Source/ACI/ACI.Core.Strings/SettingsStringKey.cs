@@ -31,10 +31,7 @@ public enum SettingsStringKey
     SettingsBirthNotificationsTooltip,
     SettingsMoodThoughtsLabel,
     SettingsMoodThoughtsTooltip,
-    SettingsNotificationsDisabledTooltip,
     SettingsAtLeastOneRelationshipMessage,
     SettingsMeditationLabel,
-    SettingsMeditationTooltip,
-    SettingsRJWAnimalRelationshipLabel,
-    SettingsRJWAnimalRelationshipTooltip
+    SettingsMeditationTooltip
 }
