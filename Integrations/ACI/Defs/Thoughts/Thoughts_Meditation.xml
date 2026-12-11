@@ -6,8 +6,8 @@
         <stackLimit>1</stackLimit>
         <stages>
             <li>
-                <label>@ACI_MEDITATION_LABEL@</label>
-                <description>@ACI_MEDITATION_DESC@</description>
+                <label>Bloodline resonance</label>
+                <description>My refined bloodline sharpens psychic focus during meditation.</description>
                 <baseMoodEffect>4</baseMoodEffect>
             </li>
         </stages>

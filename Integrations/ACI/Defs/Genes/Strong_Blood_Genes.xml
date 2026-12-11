@@ -2,8 +2,8 @@
 <Defs>
     <GeneDef>
         <defName>ACI_Strong_Blood</defName>
-        <label>@ACI_STRONG_BLOOD_LABEL@</label>
-        <description>@ACI_STRONG_BLOOD_DESC@</description>
+        <label>Strong Blood (Gen 1)</label>
+        <description>Carries mild genetic refinement from a purified bloodline.</description>
         <iconPath>UI/Icons/Genes/ACI_Strong_Blood</iconPath>
         <displayCategory>ACI_Bloodline</displayCategory>
         <displayOrderInCategory>201</displayOrderInCategory>
@@ -36,8 +36,8 @@
 
     <GeneDef>
         <defName>ACI_Strong_Blood_Gen2</defName>
-        <label>@ACI_STRONG_BLOOD_2_LABEL@</label>
-        <description>@ACI_STRONG_BLOOD_2_DESC@</description>
+        <label>Strong Blood (Gen 2)</label>
+        <description>Two generations of bloodline refinement confer notable physical and mental vitality.</description>
         <iconPath>UI/Icons/Genes/ACI_Strong_Blood</iconPath>
         <displayCategory>ACI_Bloodline</displayCategory>
         <displayOrderInCategory>202</displayOrderInCategory>
@@ -77,8 +77,8 @@
 
     <GeneDef>
         <defName>ACI_Strong_Blood_Gen3</defName>
-        <label>@ACI_STRONG_BLOOD_3_LABEL@</label>
-        <description>@ACI_STRONG_BLOOD_3_DESC@</description>
+        <label>Strong Blood (Gen 3)</label>
+        <description>Three generations of bloodline purity manifest peak hereditary potential.</description>
         <iconPath>UI/Icons/Genes/ACI_Strong_Blood</iconPath>
         <displayCategory>ACI_Bloodline</displayCategory>
         <displayOrderInCategory>203</displayOrderInCategory>

@@ -124,8 +124,20 @@ public static class BirthEventService
 		}
 		try
 		{
-			string themedNotificationTitle = LoreThemeManager.GetThemedNotificationTitle(type);
-			string text = string.Format(LoreThemeManager.GetThemedNotificationText(type), PawnHelper.GetSafeName(baby));
+			NotificationStringKey titleKey = type switch
+			{
+				NotificationType.StrongBlood => NotificationStringKey.StrongBloodNotificationTitle,
+				NotificationType.Inbred => NotificationStringKey.InbredNotificationTitle,
+				_ => NotificationStringKey.LegacyNotificationTitle
+			};
+			NotificationStringKey textKey = type switch
+			{
+				NotificationType.StrongBlood => NotificationStringKey.StrongBloodNotificationText,
+				NotificationType.Inbred => NotificationStringKey.InbredNotificationText,
+				_ => NotificationStringKey.LegacyNotificationText
+			};
+			string themedNotificationTitle = StringRepository.GetString(titleKey);
+			string text = string.Format(StringRepository.GetString(textKey), PawnHelper.GetSafeName(baby));
 			if (themedNotificationTitle != null && text != null)
 			{
 				if (mother != null && father != null)

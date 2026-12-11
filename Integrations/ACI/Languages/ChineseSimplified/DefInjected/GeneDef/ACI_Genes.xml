@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<ACI_Inbred.label>近亲（一代）</ACI_Inbred.label>
+	<ACI_Inbred.description>该个体携带一代近亲结合产生的遗传缺陷。</ACI_Inbred.description>
+	<ACI_Inbred_Gen2.label>近亲（二代）</ACI_Inbred_Gen2.label>
+	<ACI_Inbred_Gen2.description>连续两代近亲结合使遗传缺陷进一步加深。</ACI_Inbred_Gen2.description>
+	<ACI_Inbred_Gen3.label>近亲（三代）</ACI_Inbred_Gen3.label>
+	<ACI_Inbred_Gen3.description>连续三代近亲结合导致严重的遗传并发症。</ACI_Inbred_Gen3.description>
+	<ACI_Strong_Blood.label>纯血（一代）</ACI_Strong_Blood.label>
+	<ACI_Strong_Blood.description>该个体因血脉纯化而获得了温和的先天强化。</ACI_Strong_Blood.description>
+	<ACI_Strong_Blood_Gen2.label>纯血（二代）</ACI_Strong_Blood_Gen2.label>
+	<ACI_Strong_Blood_Gen2.description>连续两代血脉纯化带来了显著的体格与心智强化。</ACI_Strong_Blood_Gen2.description>
+	<ACI_Strong_Blood_Gen3.label>纯血（三代）</ACI_Strong_Blood_Gen3.label>
+	<ACI_Strong_Blood_Gen3.description>历经三代纯血传承，展现出登峰造极的血脉潜能。</ACI_Strong_Blood_Gen3.description>
+</LanguageData>

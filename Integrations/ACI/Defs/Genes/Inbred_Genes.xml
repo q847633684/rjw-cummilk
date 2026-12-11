@@ -2,8 +2,8 @@
 <Defs>
     <GeneDef>
         <defName>ACI_Inbred</defName>
-        <label>@ACI_INBRED_LABEL@</label>
-        <description>@ACI_INBRED_DESC@</description>
+        <label>Inbred (Gen 1)</label>
+        <description>Carries mild hereditary complications from consanguineous parentage.</description>
         <iconPath>UI/Icons/Genes/ACI_Inbred</iconPath>
         <displayCategory>ACI_Bloodline</displayCategory>
         <displayOrderInCategory>101</displayOrderInCategory>
@@ -36,8 +36,8 @@
 
     <GeneDef>
         <defName>ACI_Inbred_Gen2</defName>
-        <label>@ACI_INBRED_2_LABEL@</label>
-        <description>@ACI_INBRED_2_DESC@</description>
+        <label>Inbred (Gen 2)</label>
+        <description>Two generations of consanguinity have deepened hereditary complications.</description>
         <iconPath>UI/Icons/Genes/ACI_Inbred</iconPath>
         <displayCategory>ACI_Bloodline</displayCategory>
         <displayOrderInCategory>102</displayOrderInCategory>
@@ -76,8 +76,8 @@
 
     <GeneDef>
         <defName>ACI_Inbred_Gen3</defName>
-        <label>@ACI_INBRED_3_LABEL@</label>
-        <description>@ACI_INBRED_3_DESC@</description>
+        <label>Inbred (Gen 3)</label>
+        <description>Three generations of consanguinity have caused severe hereditary complications.</description>
         <iconPath>UI/Icons/Genes/ACI_Inbred</iconPath>
         <displayCategory>ACI_Bloodline</displayCategory>
         <displayOrderInCategory>103</displayOrderInCategory>

@@ -6,8 +6,8 @@
         <stackLimit>1</stackLimit>
         <stages>
             <li>
-                <label>@ACI_STRONG_BLOOD_CHILD_THOUGHT_LABEL@</label>
-                <description>@ACI_STRONG_BLOOD_CHILD_THOUGHT_DESC@</description>
+                <label>Strong blood child</label>
+                <description>Our child inherited a strong, refined bloodline.</description>
                 <baseMoodEffect>8</baseMoodEffect>
             </li>
         </stages>
@@ -22,8 +22,8 @@
         <stackLimit>1</stackLimit>
         <stages>
             <li>
-                <label>@ACI_INBRED_CHILD_THOUGHT_LABEL@</label>
-                <description>@ACI_INBRED_CHILD_THOUGHT_DESC@</description>
+                <label>Inbred child</label>
+                <description>Our child was born with hereditary complications.</description>
                 <baseMoodEffect>-4</baseMoodEffect>
             </li>
         </stages>
@@ -39,8 +39,8 @@
         <validWhileDespawned>true</validWhileDespawned>
         <stages>
             <li>
-                <label>@ACI_SHARED_BLOODLINE_THOUGHT_LABEL@</label>
-                <description>@ACI_SHARED_BLOODLINE_THOUGHT_DESC@</description>
+                <label>Shared bloodline</label>
+                <description>We share the same family bloodline, drawing us closer.</description>
                 <baseMoodEffect>0</baseMoodEffect>
                 <baseOpinionOffset>10</baseOpinionOffset>
             </li>
@@ -53,8 +53,8 @@
         <stackLimit>1</stackLimit>
         <stages>
             <li>
-                <label>@ACI_MULTI_GEN_THOUGHT_LABEL@</label>
-                <description>@ACI_MULTI_GEN_THOUGHT_DESC@</description>
+                <label>Three-generation legacy</label>
+                <description>Three generations of pure bloodline thrive in our family.</description>
                 <baseMoodEffect>12</baseMoodEffect>
             </li>
         </stages>
@@ -68,8 +68,8 @@
         <workerClass>ACI.Systems.Thoughts.ThoughtWorker_BornStrongBlood</workerClass>
         <stages>
             <li>
-                <label>@ACI_BORN_STRONG_BLOOD_THOUGHT_LABEL@</label>
-                <description>@ACI_BORN_STRONG_BLOOD_THOUGHT_DESC@</description>
+                <label>Born of strong blood</label>
+                <description>I take pride in the refined bloodline flowing through my veins.</description>
                 <baseMoodEffect>3</baseMoodEffect>
             </li>
         </stages>

@@ -7,8 +7,8 @@
         <validWhileDespawned>true</validWhileDespawned>
         <stages>
             <li>
-                <label>@ACI_KINSHIP_BOND_THOUGHT_LABEL@</label>
-                <description>@ACI_KINSHIP_BOND_THOUGHT_DESC@</description>
+                <label>Kinship bond</label>
+                <description>Loving my own kin makes our bond uniquely deep.</description>
                 <baseMoodEffect>0</baseMoodEffect>
                 <baseOpinionOffset>5</baseOpinionOffset>
             </li>

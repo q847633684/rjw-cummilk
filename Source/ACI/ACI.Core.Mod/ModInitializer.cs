@@ -43,8 +43,6 @@ public static class ModInitializer
 
     private static void InitializeCore()
     {
-        DefStringUpdater.ApplyThemeToStrings();
-        LoreThemeManager.ApplyCurrentTheme();
         ACI.Systems.Ideology.PreceptVisibilityManager.Initialize();
     }
 

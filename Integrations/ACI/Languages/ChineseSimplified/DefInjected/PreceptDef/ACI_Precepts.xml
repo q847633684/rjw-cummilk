@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<ACI_Kin_Seeking_Rare.label>罕见</ACI_Kin_Seeking_Rare.label>
+	<ACI_Kin_Seeking_Rare.description>很少在血亲中寻找伴侣。</ACI_Kin_Seeking_Rare.description>
+	<ACI_Kin_Seeking_Uncommon.label>少见</ACI_Kin_Seeking_Uncommon.label>
+	<ACI_Kin_Seeking_Uncommon.description>偶尔会在血亲中寻找伴侣。</ACI_Kin_Seeking_Uncommon.description>
+	<ACI_Kin_Seeking_Common.label>常见</ACI_Kin_Seeking_Common.label>
+	<ACI_Kin_Seeking_Common.description>在血亲中寻找伴侣被视为寻常之事。</ACI_Kin_Seeking_Common.description>
+	<ACI_Kin_Seeking_Favored.label>推崇</ACI_Kin_Seeking_Favored.label>
+	<ACI_Kin_Seeking_Favored.description>积极鼓励并优先在血亲之中结为伴侣。</ACI_Kin_Seeking_Favored.description>
+	<ACI_Kinship_Preference_Open.label>开放</ACI_Kinship_Preference_Open.label>
+	<ACI_Kinship_Preference_Open.description>对所有亲属关系类型一视同仁。</ACI_Kinship_Preference_Open.description>
+	<ACI_Kinship_Preference_Close.label>至亲优先</ACI_Kinship_Preference_Close.label>
+	<ACI_Kinship_Preference_Close.description>更偏好与直系至亲建立亲密关系。</ACI_Kinship_Preference_Close.description>
+	<ACI_Kinship_Preference_Distant.label>远亲优先</ACI_Kinship_Preference_Distant.label>
+	<ACI_Kinship_Preference_Distant.description>更偏好与旁系或远亲建立亲密关系。</ACI_Kinship_Preference_Distant.description>
+	<ACI_Kinship_Preference_Equal.label>同辈优先</ACI_Kinship_Preference_Equal.label>
+	<ACI_Kinship_Preference_Equal.description>更偏好与同辈血亲（手足、表亲等）结伴。</ACI_Kinship_Preference_Equal.description>
+	<ACI_Kinship_Preference_Generational.label>跨代优先</ACI_Kinship_Preference_Generational.label>
+	<ACI_Kinship_Preference_Generational.description>更偏好与跨代血亲（亲子、叔侄等）结伴。</ACI_Kinship_Preference_Generational.description>
+</LanguageData>

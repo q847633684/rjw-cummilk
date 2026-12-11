@@ -4,10 +4,47 @@
 	<ACI.ResetToBasicSettings>Reset to Basic Settings</ACI.ResetToBasicSettings>
 	<ACI.EnableAdvancedLogging>Enable Advanced Logging</ACI.EnableAdvancedLogging>
 	<ACI.EnableAdvancedLoggingDesc>Enables extra log entries. (Can be spammy, for debugging purposes only)</ACI.EnableAdvancedLoggingDesc>
-	<ACI.LoreThemeHeader>Lore Theme</ACI.LoreThemeHeader>
-	<ACI.LoreThemeDesc>Set the narrative style for familial unions and their legacy.</ACI.LoreThemeDesc>
 	<ACI.EnableBloodlineSuccession>Enable strongest bloodline title succession</ACI.EnableBloodlineSuccession>
 	<ACI.EnableBloodlineSuccessionDesc>If enabled, royal titles will be inherited by the child with the strongest bloodline, rather than the default (oldest).</ACI.EnableBloodlineSuccessionDesc>
 	<ACI.EnableAdoptions>Enable Adoptive relationships</ACI.EnableAdoptions>
 	<ACI.EnableAdoptionsDesc>If enabled, incest related attraction modifiers and precepts will also affect adoptive relationships.</ACI.EnableAdoptionsDesc>
+
+	<ACI.SettingsAllowedRelationshipsHeader>Allowed Kin Relationships</ACI.SettingsAllowedRelationshipsHeader>
+	<ACI.SettingsBloodlineGeneHeader>Bloodline Genes</ACI.SettingsBloodlineGeneHeader>
+	<ACI.SettingsNotificationHeader>Notifications &amp; Experience</ACI.SettingsNotificationHeader>
+	<ACI.SettingsRJWHeader>RJW Integration</ACI.SettingsRJWHeader>
+	<ACI.SettingsParentChildLabel>Allow parent-child romance</ACI.SettingsParentChildLabel>
+	<ACI.SettingsParentChildTooltip>Allows romantic relationships between parents and adult children.</ACI.SettingsParentChildTooltip>
+	<ACI.SettingsSiblingsLabel>Allow sibling romance</ACI.SettingsSiblingsLabel>
+	<ACI.SettingsSiblingsTooltip>Allows romantic relationships between siblings.</ACI.SettingsSiblingsTooltip>
+	<ACI.SettingsGrandparentLabel>Allow grandparent-grandchild romance</ACI.SettingsGrandparentLabel>
+	<ACI.SettingsGrandparentTooltip>Allows romantic relationships between grandparents and grandchildren.</ACI.SettingsGrandparentTooltip>
+	<ACI.SettingsUncleLabel>Allow aunt/uncle-niece/nephew romance</ACI.SettingsUncleLabel>
+	<ACI.SettingsUncleTooltip>Allows romantic relationships between aunts/uncles and nieces/nephews.</ACI.SettingsUncleTooltip>
+	<ACI.SettingsInbredGeneLabel>Enable Inbred gene overhaul</ACI.SettingsInbredGeneLabel>
+	<ACI.SettingsInbredGeneTooltip>Enables the multi-generation Inbred gene inheritance system.</ACI.SettingsInbredGeneTooltip>
+	<ACI.SettingsStrongBloodLabel>Enable Strong Blood gene</ACI.SettingsStrongBloodLabel>
+	<ACI.SettingsStrongBloodTooltip>Enables the multi-generation Strong Blood gene opposite to Inbred.</ACI.SettingsStrongBloodTooltip>
+	<ACI.SettingsInheritanceModeLabel>Inheritance Mode</ACI.SettingsInheritanceModeLabel>
+	<ACI.SettingsInbredChanceLabel>Inbred gene chance</ACI.SettingsInbredChanceLabel>
+	<ACI.SettingsInbredChanceTooltip>Chance for offspring of kin to inherit the Inbred gene.</ACI.SettingsInbredChanceTooltip>
+	<ACI.SettingsStrongbloodChangeLabel>Strong Blood gene chance</ACI.SettingsStrongbloodChangeLabel>
+	<ACI.SettingsStrongbloodChangeTooltip>Chance for offspring of kin to inherit the Strong Blood gene.</ACI.SettingsStrongbloodChangeTooltip>
+	<ACI.SettingsFixedModeLabel>Fixed probability</ACI.SettingsFixedModeLabel>
+	<ACI.SettingsFixedModeTooltip>Uses fixed probabilities for Inbred / Strong Blood inheritance.</ACI.SettingsFixedModeTooltip>
+	<ACI.SettingsGenerationalModeLabel>Generational</ACI.SettingsGenerationalModeLabel>
+	<ACI.SettingsGenerationalModeTooltip>Progresses bloodline genes across generations based on parents.</ACI.SettingsGenerationalModeTooltip>
+	<ACI.SettingsBirthNotificationsLabel>Enable birth notifications</ACI.SettingsBirthNotificationsLabel>
+	<ACI.SettingsBirthNotificationsTooltip>Shows a letter when a newborn inherits a bloodline gene.</ACI.SettingsBirthNotificationsTooltip>
+	<ACI.SettingsMoodThoughtsLabel>Enable bloodline &amp; kinship thoughts</ACI.SettingsMoodThoughtsLabel>
+	<ACI.SettingsMoodThoughtsTooltip>Enables mood thoughts related to bloodline genes and kin partners.</ACI.SettingsMoodThoughtsTooltip>
+	<ACI.SettingsMeditationLabel>Enable bloodline meditation modifiers (Royalty)</ACI.SettingsMeditationLabel>
+	<ACI.SettingsMeditationTooltip>Allows Strong Blood and Inbred genes to affect psyfocus meditation.</ACI.SettingsMeditationTooltip>
+
+	<ACI.StrongBloodNotificationTitle>Strong Blood</ACI.StrongBloodNotificationTitle>
+	<ACI.StrongBloodNotificationText>{0} was born with strong blood.</ACI.StrongBloodNotificationText>
+	<ACI.InbredNotificationTitle>Hereditary Complications</ACI.InbredNotificationTitle>
+	<ACI.InbredNotificationText>{0} was born with hereditary complications.</ACI.InbredNotificationText>
+	<ACI.LegacyNotificationTitle>Three-Gen Strong Blood</ACI.LegacyNotificationTitle>
+	<ACI.LegacyNotificationText>{0} is the product of sustained kin pairing across three generations.</ACI.LegacyNotificationText>
 </LanguageData>

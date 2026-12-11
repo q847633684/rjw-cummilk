@@ -55,7 +55,6 @@ public class ACIModSettings : ModSettings
         if (selectedLoreTheme != LoreTheme.None)
         {
             selectedLoreTheme = LoreTheme.None;
-            StringRepository.RefreshAllDefsWithCurrentTheme();
         }
         allowParentChild = true;
         allowSiblings = true;
@@ -117,10 +116,6 @@ public class ACIModSettings : ModSettings
             listing.Gap(10f);
         }
 
-        // Lore Themes Section
-        DoLoreSettingsWindowContents(listing);
-        listing.Gap(15f);
-
         // Main Settings Section (Relationships + Genes + Notifications)
         DoMainSettingsContent(listing);
 
@@ -166,7 +161,6 @@ public class ACIModSettings : ModSettings
 
         if (previousTheme != selectedLoreTheme)
         {
-            StringRepository.RefreshAllDefsWithCurrentTheme();
         }
 
         void LoreRadio(string label, string desc, LoreTheme theme)

@@ -47,24 +47,63 @@
 
 	<!-- 基因（精确匹配 GeneStringKey） -->
 	<ACI.InbredGeneLabel>近亲（一代）</ACI.InbredGeneLabel>
+	<ACI.InbredGeneDesc>该个体携带一代近亲结合产生的遗传缺陷。</ACI.InbredGeneDesc>
 	<ACI.InbredGene2Label>近亲（二代）</ACI.InbredGene2Label>
+	<ACI.InbredGene2Desc>连续两代近亲结合使遗传缺陷进一步加深。</ACI.InbredGene2Desc>
 	<ACI.InbredGene3Label>近亲（三代）</ACI.InbredGene3Label>
+	<ACI.InbredGene3Desc>连续三代近亲结合导致严重的遗传并发症。</ACI.InbredGene3Desc>
 	<ACI.StrongBloodGeneLabel>纯血（一代）</ACI.StrongBloodGeneLabel>
+	<ACI.StrongBloodGeneDesc>该个体因血脉纯化而获得了温和的先天强化。</ACI.StrongBloodGeneDesc>
 	<ACI.StrongBloodGene2Label>纯血（二代）</ACI.StrongBloodGene2Label>
+	<ACI.StrongBloodGene2Desc>连续两代血脉纯化带来了显著的体格与心智强化。</ACI.StrongBloodGene2Desc>
 	<ACI.StrongBloodGene3Label>纯血（三代）</ACI.StrongBloodGene3Label>
+	<ACI.StrongBloodGene3Desc>历经三代纯血传承，展现出登峰造极的血脉潜能。</ACI.StrongBloodGene3Desc>
 
 	<!-- 文化戒律（精确匹配 IdeologyStringKey） -->
 	<ACI.InbredIssueLabel>近亲血脉</ACI.InbredIssueLabel>
 	<ACI.StrongBloodIssueLabel>纯血血脉</ACI.StrongBloodIssueLabel>
 	<ACI.KinSeekingIssueLabel>亲属求偶</ACI.KinSeekingIssueLabel>
 	<ACI.KinSeekingRareLabel>罕见</ACI.KinSeekingRareLabel>
+	<ACI.KinSeekingRareDesc>很少在血亲中寻找伴侣。</ACI.KinSeekingRareDesc>
 	<ACI.KinSeekingUncommonLabel>少见</ACI.KinSeekingUncommonLabel>
+	<ACI.KinSeekingUncommonDesc>偶尔会在血亲中寻找伴侣。</ACI.KinSeekingUncommonDesc>
 	<ACI.KinSeekingCommonLabel>常见</ACI.KinSeekingCommonLabel>
+	<ACI.KinSeekingCommonDesc>在血亲中寻找伴侣被视为寻常之事。</ACI.KinSeekingCommonDesc>
 	<ACI.KinSeekingFavoredLabel>推崇</ACI.KinSeekingFavoredLabel>
+	<ACI.KinSeekingFavoredDesc>积极鼓励并优先在血亲之中结为伴侣。</ACI.KinSeekingFavoredDesc>
 	<ACI.KinshipPreferenceIssueLabel>亲属偏好</ACI.KinshipPreferenceIssueLabel>
 	<ACI.KinshipPreferenceOpenLabel>开放</ACI.KinshipPreferenceOpenLabel>
+	<ACI.KinshipPreferenceOpenDesc>对所有亲属关系类型一视同仁。</ACI.KinshipPreferenceOpenDesc>
 	<ACI.KinshipPreferenceCloseLabel>至亲优先</ACI.KinshipPreferenceCloseLabel>
+	<ACI.KinshipPreferenceCloseDesc>更偏好与直系至亲建立亲密关系。</ACI.KinshipPreferenceCloseDesc>
 	<ACI.KinshipPreferenceDistantLabel>远亲优先</ACI.KinshipPreferenceDistantLabel>
+	<ACI.KinshipPreferenceDistantDesc>更偏好与旁系或远亲建立亲密关系。</ACI.KinshipPreferenceDistantDesc>
 	<ACI.KinshipPreferenceEqualLabel>同辈优先</ACI.KinshipPreferenceEqualLabel>
+	<ACI.KinshipPreferenceEqualDesc>更偏好与同辈血亲（手足、表亲等）结伴。</ACI.KinshipPreferenceEqualDesc>
 	<ACI.KinshipPreferenceGenerationalLabel>跨代优先</ACI.KinshipPreferenceGenerationalLabel>
+	<ACI.KinshipPreferenceGenerationalDesc>更偏好与跨代血亲（亲子、叔侄等）结伴。</ACI.KinshipPreferenceGenerationalDesc>
+
+	<!-- 思绪（精确匹配 ThoughtStringKey） -->
+	<ACI.StrongBloodChildThoughtLabel>诞下纯血后代</ACI.StrongBloodChildThoughtLabel>
+	<ACI.StrongBloodChildThoughtDesc>我们的孩子继承了纯正而强大的血脉。</ACI.StrongBloodChildThoughtDesc>
+	<ACI.InbredChildThoughtLabel>后代遗传缺陷</ACI.InbredChildThoughtLabel>
+	<ACI.InbredChildThoughtDesc>我们的孩子天生带有近亲遗传缺陷，令人忧心。</ACI.InbredChildThoughtDesc>
+	<ACI.SharedBloodlineThoughtLabel>同源血脉</ACI.SharedBloodlineThoughtLabel>
+	<ACI.SharedBloodlineThoughtDesc>我们流淌着同样的家族血脉，彼此更加亲近。</ACI.SharedBloodlineThoughtDesc>
+	<ACI.BornStrongBloodThoughtLabel>天生纯血</ACI.BornStrongBloodThoughtLabel>
+	<ACI.BornStrongBloodThoughtDesc>我为自己体内流淌的纯正血脉感到自豪。</ACI.BornStrongBloodThoughtDesc>
+	<ACI.KinshipBondThoughtLabel>血亲之爱</ACI.KinshipBondThoughtLabel>
+	<ACI.KinshipBondThoughtDesc>与血脉相连的至亲相爱，让羁绊无比深厚。</ACI.KinshipBondThoughtDesc>
+	<ACI.MultiGenThoughtLabel>三代纯血传承</ACI.MultiGenThoughtLabel>
+	<ACI.MultiGenThoughtDesc>历经三代延续的纯正血脉在我们家族中绽放光彩。</ACI.MultiGenThoughtDesc>
+	<ACI.MeditationLabel>血脉共鸣</ACI.MeditationLabel>
+	<ACI.MeditationDesc>体内纯正的血脉让冥想时的精神力更加澄明。</ACI.MeditationDesc>
+
+	<!-- 出生通知（精确匹配 NotificationStringKey） -->
+	<ACI.StrongBloodNotificationTitle>纯血降生</ACI.StrongBloodNotificationTitle>
+	<ACI.StrongBloodNotificationText>{0} 天生继承了纯血基因。</ACI.StrongBloodNotificationText>
+	<ACI.InbredNotificationTitle>遗传并发症</ACI.InbredNotificationTitle>
+	<ACI.InbredNotificationText>{0} 出生时带有近亲遗传缺陷。</ACI.InbredNotificationText>
+	<ACI.LegacyNotificationTitle>三代纯血</ACI.LegacyNotificationTitle>
+	<ACI.LegacyNotificationText>{0} 是历经三代血亲传承诞生的纯血后裔。</ACI.LegacyNotificationText>
 </LanguageData>

@@ -2,14 +2,14 @@
 <Defs>
     <IssueDef MayRequire="Ludeon.RimWorld.Ideology">
         <defName>ACI_Kinship_Preference</defName>
-        <label>@ACI_KINSHIP_PREFERENCE_ISSUE_LABEL@</label>
+        <label>Kinship preference</label>
         <iconPath>UI/Icons/Issues/ACI_Kinship_Preference</iconPath>
     </IssueDef>
 
     <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
         <defName>ACI_Kinship_Preference_Open</defName>
-        <label>@ACI_KINSHIP_PREFERENCE_OPEN_LABEL@</label>
-        <description>@ACI_KINSHIP_PREFERENCE_OPEN_DESC@</description>
+        <label>Open</label>
+        <description>No particular preference among types of kin relationships.</description>
         <impact>Medium</impact>
         <issue>ACI_Kinship_Preference</issue>
         <displayOrderInIssue>10</displayOrderInIssue>
@@ -17,8 +17,8 @@
 
     <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
         <defName>ACI_Kinship_Preference_Close</defName>
-        <label>@ACI_KINSHIP_PREFERENCE_CLOSE_LABEL@</label>
-        <description>@ACI_KINSHIP_PREFERENCE_CLOSE_DESC@</description>
+        <label>Close kin</label>
+        <description>Prefers close immediate family relationships.</description>
         <impact>Medium</impact>
         <issue>ACI_Kinship_Preference</issue>
         <displayOrderInIssue>20</displayOrderInIssue>
@@ -26,8 +26,8 @@
 
     <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
         <defName>ACI_Kinship_Preference_Distant</defName>
-        <label>@ACI_KINSHIP_PREFERENCE_DISTANT_LABEL@</label>
-        <description>@ACI_KINSHIP_PREFERENCE_DISTANT_DESC@</description>
+        <label>Distant kin</label>
+        <description>Prefers extended or distant kin relationships.</description>
         <impact>Medium</impact>
         <issue>ACI_Kinship_Preference</issue>
         <displayOrderInIssue>30</displayOrderInIssue>
@@ -35,8 +35,8 @@
 
     <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
         <defName>ACI_Kinship_Preference_Equal</defName>
-        <label>@ACI_KINSHIP_PREFERENCE_EQUAL_LABEL@</label>
-        <description>@ACI_KINSHIP_PREFERENCE_EQUAL_DESC@</description>
+        <label>Same generation</label>
+        <description>Prefers same-generation kin such as siblings or cousins.</description>
         <impact>Medium</impact>
         <issue>ACI_Kinship_Preference</issue>
         <displayOrderInIssue>40</displayOrderInIssue>
@@ -44,8 +44,8 @@
 
     <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
         <defName>ACI_Kinship_Preference_Generational</defName>
-        <label>@ACI_KINSHIP_PREFERENCE_GENERATIONAL_LABEL@</label>
-        <description>@ACI_KINSHIP_PREFERENCE_GENERATIONAL_DESC@</description>
+        <label>Cross-generational</label>
+        <description>Prefers cross-generational kin such as parent/child or aunt/uncle.</description>
         <impact>Medium</impact>
         <issue>ACI_Kinship_Preference</issue>
         <displayOrderInIssue>50</displayOrderInIssue>
