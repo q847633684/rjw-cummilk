@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ThingCategoryDef>
+		<defName>BuildingsFuckMachines</defName>
+		<label>mount stimulators</label>
+		<parent>Buildings</parent>
+	</ThingCategoryDef>
+
+	<ThingDef Name="EM_FuckMachineBase" ParentName="BuildingBase" Abstract="True">
+		<thingClass>MilkCum.RJW.Building_FuckMachine</thingClass>
+		<scatterableOnMapGen>false</scatterableOnMapGen>
+		<minifiedDef>MinifiedThing</minifiedDef>
+		<thingCategories>
+			<li>BuildingsFuckMachines</li>
+		</thingCategories>
+		<rotatable>true</rotatable>
+		<altitudeLayer>Building</altitudeLayer>
+		<designationCategory>Misc</designationCategory>
+		<statBases>
+			<MaxHitPoints>200</MaxHitPoints>
+			<Flammability>1.0</Flammability>
+			<WorkToBuild>500</WorkToBuild>
+			<Mass>20</Mass>
+			<Beauty>0</Beauty>
+		</statBases>
+		<fillPercent>0.2</fillPercent>
+		<pathCost>30</pathCost>
+		<passability>PassThroughOnly</passability>
+		<socialPropernessMatters>false</socialPropernessMatters>
+		<researchPrerequisites>
+			<li>ComplexFurniture</li>
+		</researchPrerequisites>
+		<!-- 非罐机：储位关闭（不收任何物） -->
+		<building>
+			<preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+			<ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+			<fixedStorageSettings>
+				<filter>
+					<disallowNotEverStorable>true</disallowNotEverStorable>
+				</filter>
+			</fixedStorageSettings>
+			<defaultStorageSettings>
+				<priority>Unstored</priority>
+				<filter>
+					<disallowNotEverStorable>true</disallowNotEverStorable>
+				</filter>
+			</defaultStorageSettings>
+		</building>
+	</ThingDef>
+
+	<!-- 木制：低质、无强度 Gizmo、不耗电 -->
+	<ThingDef ParentName="EM_FuckMachineBase">
+		<defName>FuckMachineWooden</defName>
+		<label>wooden mount stimulator</label>
+		<description>A simple wooden mount with a fixed phallus. Male users take it anally; female users choose vagina or anus on the building. Orifices sealed by plugs or chastity gear cannot be used. Manual work — tiring, modest satisfaction. No fluid collection yet.</description>
+		<graphicData>
+			<texPath>Buildings/FuckMachines/Wooden/FMWooden</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<size>(1,1)</size>
+		<uiIconPath>Buildings/FuckMachines/Wooden/FMWooden_east</uiIconPath>
+		<uiIconScale>0.90</uiIconScale>
+		<defaultPlacingRot>South</defaultPlacingRot>
+		<statBases>
+			<MaxHitPoints>50</MaxHitPoints>
+			<Flammability>2.0</Flammability>
+			<WorkToBuild>500</WorkToBuild>
+			<Mass>5</Mass>
+			<Beauty>-3</Beauty>
+		</statBases>
+		<stuffCategories>
+			<li>Stony</li>
+			<li>Woody</li>
+		</stuffCategories>
+		<costStuffCount>10</costStuffCount>
+		<costList>
+			<WoodLog>15</WoodLog>
+			<Steel>5</Steel>
+		</costList>
+		<comps>
+			<li Class="CompProperties_Forbiddable"/>
+		</comps>
+		<techLevel>Medieval</techLevel>
+		<constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+		<modExtensions>
+			<li Class="MilkCum.RJW.FuckMachineProps">
+				<forced>false</forced>
+				<allowIntensityGizmo>false</allowIntensityGizmo>
+				<powered>false</powered>
+				<quality>0.5</quality>
+				<height>0.22</height>
+				<amplitude>0.08</amplitude>
+				<vertical>true</vertical>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<!-- 鞍式：强度 Gizmo -->
+	<ThingDef ParentName="EM_FuckMachineBase">
+		<defName>FuckMachineSaddle</defName>
+		<label>saddle mount stimulator</label>
+		<description>A padded saddle mount with a fixed phallus. Choose orifice (vagina or anus when available); plugs and chastity block the sealed side. Supports gentle/normal/force intensity like a milking spot. Fluid bottling comes later.</description>
+		<graphicData>
+			<texPath>Buildings/FuckMachines/Saddle/FMSaddle</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<size>(1,1)</size>
+		<uiIconPath>Buildings/FuckMachines/Saddle/FMSaddle_south</uiIconPath>
+		<uiIconScale>0.90</uiIconScale>
+		<defaultPlacingRot>South</defaultPlacingRot>
+		<statBases>
+			<MaxHitPoints>120</MaxHitPoints>
+			<Flammability>1.0</Flammability>
+			<WorkToBuild>800</WorkToBuild>
+			<Mass>12</Mass>
+			<Beauty>2</Beauty>
+		</statBases>
+		<stuffCategories>
+			<li>Fabric</li>
+			<li>Leathery</li>
+		</stuffCategories>
+		<costStuffCount>25</costStuffCount>
+		<costList>
+			<Steel>30</Steel>
+			<ComponentIndustrial>1</ComponentIndustrial>
+		</costList>
+		<comps>
+			<li Class="CompProperties_Forbiddable"/>
+		</comps>
+		<techLevel>Industrial</techLevel>
+		<constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+		<modExtensions>
+			<li Class="MilkCum.RJW.FuckMachineProps">
+				<forced>false</forced>
+				<allowIntensityGizmo>true</allowIntensityGizmo>
+				<powered>false</powered>
+				<quality>1</quality>
+				<height>0.12</height>
+				<amplitude>0.08</amplitude>
+				<vertical>true</vertical>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<!-- 自动椅：拘束 + 耗电 + 强度 + 精液罐 -->
+	<ThingDef ParentName="EM_FuckMachineBase">
+		<defName>FuckMachineAutoChair</defName>
+		<label>autochair mount stimulator</label>
+		<description>A restrained powered chair with a fixed phallus and an integrated cum tank. Haul stamped cum bottles into the chair storage, then sit to inject into the preferred orifice (vagina → cumflation, anus → stuffing). Consumer list on the producer controls who may receive. Riding for pleasure does not drain the belly. Does not milk breasts.</description>
+		<graphicData>
+			<texPath>Buildings/FuckMachines/AutoChair/FMAutoChair</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<size>(1,1)</size>
+		<uiIconPath>Buildings/FuckMachines/AutoChair/FMAutoChair_south</uiIconPath>
+		<uiIconScale>0.90</uiIconScale>
+		<defaultPlacingRot>South</defaultPlacingRot>
+		<statBases>
+			<MaxHitPoints>200</MaxHitPoints>
+			<Flammability>1.0</Flammability>
+			<WorkToBuild>1500</WorkToBuild>
+			<Mass>20</Mass>
+			<Beauty>6</Beauty>
+		</statBases>
+		<stuffCategories>
+			<li>Fabric</li>
+			<li>Leathery</li>
+		</stuffCategories>
+		<costStuffCount>20</costStuffCount>
+		<costList>
+			<Plasteel>6</Plasteel>
+			<Gold>3</Gold>
+			<ComponentIndustrial>1</ComponentIndustrial>
+		</costList>
+		<building>
+			<preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+			<ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+			<fixedStorageSettings>
+				<filter>
+					<disallowNotEverStorable>true</disallowNotEverStorable>
+					<thingDefs>
+						<li>Cumpilation_Cum</li>
+					</thingDefs>
+				</filter>
+			</fixedStorageSettings>
+			<defaultStorageSettings>
+				<priority>Low</priority>
+				<filter>
+					<thingDefs>
+						<li>Cumpilation_Cum</li>
+					</thingDefs>
+				</filter>
+			</defaultStorageSettings>
+		</building>
+		<inspectorTabs>
+			<li>ITab_Storage</li>
+		</inspectorTabs>
+		<surfaceType>Item</surfaceType>
+		<comps>
+			<li Class="CompProperties_Forbiddable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>30</basePowerConsumption>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Breakdownable"/>
+		</comps>
+		<techLevel>Industrial</techLevel>
+		<constructionSkillPrerequisite>12</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>ComplexFurniture</li>
+			<li>Electricity</li>
+			<li>MicroelectronicsBasics</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="MilkCum.RJW.FuckMachineProps">
+				<forced>true</forced>
+				<allowIntensityGizmo>true</allowIntensityGizmo>
+				<powered>true</powered>
+				<collectCumToTank>true</collectCumToTank>
+				<quality>1.5</quality>
+				<height>0.20</height>
+				<amplitude>0.08</amplitude>
+				<vertical>true</vertical>
+			</li>
+		</modExtensions>
+	</ThingDef>
+</Defs>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ThinkTreeDef>
+		<defName>EM_FuckMachineTree</defName>
+		<insertTag>RJW_CasualSex_Masturbate</insertTag>
+		<insertPriority>12</insertPriority>
+		<thinkRoot Class="ThinkNode_Priority">
+			<subNodes>
+				<li Class="rjw.ThinkNode_ConditionalSexChecks">
+					<subNodes>
+						<li Class="MilkCum.RJW.ThinkNode_ConditionalCanUseFuckMachine">
+							<subNodes>
+								<li Class="MilkCum.RJW.ThinkNode_ChancePerHour_UsingFuckMachine">
+									<subNodes>
+										<li Class="MilkCum.RJW.JobGiver_UseFuckMachine"/>
+									</subNodes>
+								</li>
+							</subNodes>
+						</li>
+					</subNodes>
+				</li>
+			</subNodes>
+		</thinkRoot>
+	</ThinkTreeDef>
+</Defs>

@@ -11,6 +11,8 @@
 		<li IfModActive="Dubwise.DubsBadHygiene,Dubwise.DubsBadHygiene.Lite">Mods/DBH</li>
 		<li IfModNotActive="winderig.processor">Mods/Not-Semen-Processor</li>
 		<li IfModActive="rim.job.world">Integrations/RJW</li>
+		<!-- rjw-ex 拘束/开锁/肛塞：仅在未启用 rjw-ex 时加载（同 defName，互斥） -->
+		<li IfModActive="rim.job.world" IfModNotActive="rimworld.ekss.rjwex">Integrations/RjwExBondage</li>
 		<li IfModActive="oskarpotocki.vanillafactionsexpanded.core">Integrations/PipeSystem</li>
 		<li IfModActive="oskarpotocki.vanillafactionsexpanded.core">Versions/1.7/Integrations/PipeSystem</li>
 		<li IfModActive="vanillaexpanded.achievements">Integrations/Achievements</li>

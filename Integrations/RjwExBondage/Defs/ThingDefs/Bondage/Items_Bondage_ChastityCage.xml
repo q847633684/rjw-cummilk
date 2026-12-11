@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<Defs>
+	<rjw.bondage_gear_def ParentName="BondageGearBase">
+		<defName>ChastityCage</defName>
+		<label>chastity Cage</label>
+		<description>A chastity cage for penises that prevents erections.</description>
+		<thingClass>rjw.bondage_gear</thingClass>
+		<graphicData>
+			<texPath>Items/ChastityCage/chastity_cage</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<stuffCategories>
+			<li>Metallic</li>
+		</stuffCategories>
+		<costStuffCount>10</costStuffCount>
+		<statBases>
+			<MaxHitPoints>100</MaxHitPoints>
+			<Flammability>0.1</Flammability>
+			<DeteriorationRate>0.5</DeteriorationRate>
+			<Beauty>-6</Beauty>
+			<MarketValue>100</MarketValue>
+			<Mass>1</Mass>
+		</statBases>
+		<apparel>
+			<bodyPartGroups>
+				<li>GenitalsBPG</li>
+			</bodyPartGroups>
+			<wornGraphicPath>Items/ChastityCage/Chastity_Cage</wornGraphicPath>
+      <layers>
+        <li>BeltsOnSkinBondage</li>
+        <li MayRequire="s16.core">S16_Underwear_bottom</li>
+        <li MayRequire="Malistaticy.UnderWhere">Underwear</li>
+      </layers>
+		</apparel>
+		<soul_type>rjw.bondage_gear_soul</soul_type>
+		<gives_bound_moodlet>true</gives_bound_moodlet>
+		<blocks_penis>true</blocks_penis>
+		<equipped_hediff>ChastityCage</equipped_hediff>
+		<HediffTargetBodyPartDefs>
+			<li>Genitals</li>
+		</HediffTargetBodyPartDefs>
+	</rjw.bondage_gear_def>
+	
+	<rjw.bondage_gear_def ParentName="BondageGearBase">
+		<defName>ChastityCageSmall</defName>
+		<label>chastity cage (small)</label>
+		<description>A small chastity cage for penises that prevents erections. Prolonged use may cause a reduction of penile muscle size.</description>
+		<thingClass>rjw.bondage_gear</thingClass>
+		<graphicData>
+			<texPath>Items/ChastityCage/chastity_cage</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<stuffCategories>
+			<li>Metallic</li>
+		</stuffCategories>
+		<costStuffCount>10</costStuffCount>
+		<statBases>
+			<MaxHitPoints>100</MaxHitPoints>
+			<Flammability>0.1</Flammability>
+			<DeteriorationRate>0.5</DeteriorationRate>
+			<Beauty>-6</Beauty>
+			<MarketValue>100</MarketValue>
+			<Mass>1</Mass>
+		</statBases>
+		<apparel>
+			<bodyPartGroups>
+				<li>GenitalsBPG</li>
+			</bodyPartGroups>
+			<wornGraphicPath>Items/ChastityCage/Chastity_Cage</wornGraphicPath>
+			<layers>
+        <li>BeltsOnSkinBondage</li>
+        <li MayRequire="s16.core">S16_Underwear_bottom</li>
+        <li MayRequire="Malistaticy.UnderWhere">Underwear</li>
+			</layers>
+		</apparel>
+		<soul_type>rjw.bondage_gear_soul</soul_type>
+		<gives_bound_moodlet>true</gives_bound_moodlet>
+		<blocks_penis>true</blocks_penis>
+		<equipped_hediff>ChastityCage</equipped_hediff>
+		<HediffTargetBodyPartDefs>
+			<li>Genitals</li>
+		</HediffTargetBodyPartDefs>
+	</rjw.bondage_gear_def>
+	
+	<rjw.bondage_gear_def ParentName="BondageGearBase">
+		<defName>ChastityCageMicro</defName>
+		<label>chastity cage (micro)</label>
+		<description>A micro chastity cage for penises that prevents erections. Prolonged use may cause a reduction of penile muscle size.</description>
+		<thingClass>rjw.bondage_gear</thingClass>
+		<graphicData>
+			<texPath>Items/ChastityCage/chastity_cage</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<stuffCategories>
+			<li>Metallic</li>
+		</stuffCategories>
+		<costStuffCount>10</costStuffCount>
+		<statBases>
+			<MaxHitPoints>100</MaxHitPoints>
+			<Flammability>0.1</Flammability>
+			<DeteriorationRate>0.5</DeteriorationRate>
+			<Beauty>-6</Beauty>
+			<MarketValue>100</MarketValue>
+			<Mass>1</Mass>
+		</statBases>
+		<apparel>
+			<bodyPartGroups>
+				<li>GenitalsBPG</li>
+			</bodyPartGroups>
+			<wornGraphicPath>Items/ChastityCage/Chastity_Cage</wornGraphicPath>
+			<layers>
+        <li>BeltsOnSkinBondage</li>
+        <li MayRequire="s16.core">S16_Underwear_bottom</li>
+        <li MayRequire="Malistaticy.UnderWhere">Underwear</li>
+			</layers>
+		</apparel>
+		<soul_type>rjw.bondage_gear_soul</soul_type>
+		<gives_bound_moodlet>true</gives_bound_moodlet>
+		<blocks_penis>true</blocks_penis>
+		<equipped_hediff>ChastityCage</equipped_hediff>
+		<HediffTargetBodyPartDefs>
+			<li>Genitals</li>
+		</HediffTargetBodyPartDefs>
+	</rjw.bondage_gear_def>
+</Defs>

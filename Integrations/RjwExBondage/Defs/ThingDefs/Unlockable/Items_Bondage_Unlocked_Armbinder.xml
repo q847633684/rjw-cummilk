@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<Defs>
+	<rjw.bondage_gear_def ParentName="UnlockableBase">
+		<defName>UnlockedArmbinder</defName>
+		<label>unlocked armbinder</label>
+		<description>An unlocked armbinder that prevents any pawn it's attached to from using their arms.</description>
+		<graphicData>
+			<texPath>Items/Armbinder/armbinder</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<stuffCategories>
+			<li>Leathery</li>
+		</stuffCategories>
+		<costStuffCount>80</costStuffCount>
+		<statBases>
+			<MaxHitPoints>250</MaxHitPoints>
+			<Flammability>0.5</Flammability>
+			<DeteriorationRate>1.0</DeteriorationRate>
+			<Beauty>-6</Beauty>
+			<MarketValue>550</MarketValue>
+			<Mass>0.4</Mass>
+			<ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+			<ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+			<Insulation_Cold>-4</Insulation_Cold>
+		</statBases>
+		<apparel>
+			<bodyPartGroups>
+				<li>Arms</li>
+				<li>LeftHand</li>
+				<li>RightHand</li>
+			</bodyPartGroups>
+			<wornGraphicPath>Items/Armbinder/Armbinder</wornGraphicPath>
+			<layers>
+				<li>ArmsOuterBondage</li>
+			</layers>
+		</apparel>
+		<soul_type>rjw.bondage_gear_soul</soul_type>
+		<equipped_hediff>Armbinder</equipped_hediff>
+		<gives_bound_moodlet>true</gives_bound_moodlet>
+		<blocks_hands>true</blocks_hands>
+		<HediffTargetBodyPartDefs>
+			<li>Arm</li>
+		</HediffTargetBodyPartDefs>
+		<BoundBodyPartGroupDefs>
+			<li>LeftHand</li>
+			<li>RightHand</li>
+		</BoundBodyPartGroupDefs>
+	</rjw.bondage_gear_def>
+
+</Defs>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<!--Base-->
+	<rjwex.anal_plug_def Name="WoodyAnalPlugBase" ParentName="AnalPlugBase" Abstract="True">
+		<techLevel>Neolithic</techLevel>
+		
+		<stuffCategories>
+			<li>Woody</li>
+		</stuffCategories>
+		<costStuffCount>2</costStuffCount>
+		
+		<recipeMaker>
+			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+			<workSkill>Crafting</workSkill>
+			<effectWorking>Smith</effectWorking>
+			<soundWorking>Recipe_Machining</soundWorking>
+			<unfinishedThingDef>UnfinishedArmor</unfinishedThingDef>
+			<recipeUsers>
+				<li>CraftingSpot</li>
+			</recipeUsers>
+		</recipeMaker>
+	</rjwex.anal_plug_def>
+	
+	<!--S-size-->	
+	<rjwex.anal_plug_def ParentName="WoodyAnalPlugBase">
+		<defName>WAnalPlugSmall</defName>
+		<label>small anal plug</label>
+		<description>A primitive polished anal plug, probably not very healthy for a long term use. S-size</description>
+		<graphicData>
+			<texPath>Items/Plugs/SPlug/AnalPlugSmall</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<statBases>
+			<Mass>0.1</Mass>
+		</statBases>
+    <apparel>
+      <!-- Use the legs group so it doesn't conflict with shirts -->
+      <bodyPartGroups>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Items/Plugs/SPlug/AnalPlugS</wornGraphicPath>
+      <!-- Use the shell layer so it doesn't conflict with pants -->
+    </apparel>
+		<costStuffCount>1</costStuffCount>
+		<plug_size>1</plug_size>	
+	</rjwex.anal_plug_def>
+	
+	<!--M-size-->	
+	<rjwex.anal_plug_def ParentName="WoodyAnalPlugBase">
+		<defName>WAnalPlugMedium</defName>
+		<label>medium anal plug</label>
+		<description>A primitive polished anal plug, probably not very healthy for a long term use. M-size</description>
+		<graphicData>
+			<texPath>Items/Plugs/MPlug/AnalPlugAverage</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<statBases>
+			<Mass>0.2</Mass>
+		</statBases>
+    <apparel>
+      <!-- Use the legs group so it doesn't conflict with shirts -->
+      <bodyPartGroups>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Items/Plugs/MPlug/AnalPlugM</wornGraphicPath>
+      <!-- Use the shell layer so it doesn't conflict with pants -->
+    </apparel>
+		<costStuffCount>2</costStuffCount>
+		<plug_size>2</plug_size>	
+	</rjwex.anal_plug_def>
+	
+	<!--L-size-->	
+	<rjwex.anal_plug_def ParentName="WoodyAnalPlugBase">
+		<defName>WAnalPlugLarge</defName>
+		<label>large anal plug</label>
+		<description>A primitive polished anal plug, probably not very healthy for a long term use. L-size</description>
+		<graphicData>
+			<texPath>Items/Plugs/LPlug/AnalPlugLarge</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<statBases>
+			<Mass>0.4</Mass>
+		</statBases>
+    <apparel>
+      <!-- Use the legs group so it doesn't conflict with shirts -->
+      <bodyPartGroups>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Items/Plugs/LPlug/AnalPlugL</wornGraphicPath>
+      <!-- Use the shell layer so it doesn't conflict with pants -->
+    </apparel>
+		<costStuffCount>3</costStuffCount>
+		<plug_size>3</plug_size>	
+	</rjwex.anal_plug_def>
+</Defs>

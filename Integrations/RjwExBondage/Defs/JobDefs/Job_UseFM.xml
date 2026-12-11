@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<JobDef>
+		<defName>UseFM</defName>
+		<driverClass>MilkCum.RJW.JobDriver_UseFuckMachine</driverClass>
+		<reportString>using mount stimulator</reportString>
+		<casualInterruptible>false</casualInterruptible>
+	</JobDef>
+</Defs>

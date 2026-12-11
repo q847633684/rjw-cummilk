@@ -514,4 +514,36 @@
     <EM.FailBreastChastityLocked>Breasts are sealed (chastity bra or locked pump switched off). Matching Holokey required.</EM.FailBreastChastityLocked>
     <EM.FailGenitalChastityLocked>Genitals are sealed (chastity belt or locked cum pump off). Matching Holokey required to unlock.</EM.FailGenitalChastityLocked>
     <EM.FailArmbinderHands>Hands are bound; cannot perform breast care.</EM.FailArmbinderHands>
+    <EM.FM.Use>Use mount stimulator</EM.FM.Use>
+    <EM.FM.Reserved>Reserved</EM.FM.Reserved>
+    <EM.FM.Access>Access: {0}</EM.FM.Access>
+    <EM.FM.Public>public</EM.FM.Public>
+    <EM.FM.Private>private (room owners)</EM.FM.Private>
+    <EM.FM.PrivateToggle>Private access</EM.FM.PrivateToggle>
+    <EM.FM.PrivateToggleDesc>When on, only room owners may use this mount.</EM.FM.PrivateToggleDesc>
+    <EM.FM.IntensityLine>Intensity: {0}</EM.FM.IntensityLine>
+    <EM.FM.IntensityDesc>Cycle Normal → Gentle → Force (same idea as milking spots).</EM.FM.IntensityDesc>
+    <EM.FM.OrificeLine>Preferred orifice: {0}</EM.FM.OrificeLine>
+    <EM.FM.OrificeVagina>vagina</EM.FM.OrificeVagina>
+    <EM.FM.OrificeAnus>anus</EM.FM.OrificeAnus>
+    <EM.FM.OrificeToggle>Orifice: {0}</EM.FM.OrificeToggle>
+    <EM.FM.OrificeToggleDesc>For pawns with a vagina: choose vagina or anus. Males without a vagina always use anus. Plugged/chastity-blocked orifices cannot be used.</EM.FM.OrificeToggleDesc>
+    <EM.FM.InUseBy>In use by {0} ({1})</EM.FM.InUseBy>
+    <EM.FM.LastUsedBy>Last used by {0}</EM.FM.LastUsedBy>
+    <EM.FM.FailUnavailable>Unavailable</EM.FM.FailUnavailable>
+    <EM.FM.FailAccess>Cannot use (private / not owner)</EM.FM.FailAccess>
+    <EM.FM.FailForbidden>Forbidden</EM.FM.FailForbidden>
+    <EM.FM.FailNoPower>No power</EM.FM.FailNoPower>
+    <EM.FM.FailSealed>Genitals sealed (chastity / locked cum pump off)</EM.FM.FailSealed>
+    <EM.FM.FailNoVagina>No vagina</EM.FM.FailNoVagina>
+    <EM.FM.FailNoAnus>No anus</EM.FM.FailNoAnus>
+    <EM.FM.FailVaginaBlocked>Vagina blocked (plug or chastity)</EM.FM.FailVaginaBlocked>
+    <EM.FM.FailAnusBlocked>Anus blocked (plug or chastity)</EM.FM.FailAnusBlocked>
+    <EM.FM.TankCollected>{0}: collected {1} cum bottle(s) into the autochair tank.</EM.FM.TankCollected>
+    <EM.FM.ReceiveInject>Receive cum from tank</EM.FM.ReceiveInject>
+    <EM.FM.Injecting>{0}: injecting into {1} ({2} bottle(s))</EM.FM.Injecting>
+    <EM.FM.InjectDone>{0}: received {1} bottle(s) from the autochair tank.</EM.FM.InjectDone>
+    <EM.FM.FailNoTank>Not a tank mount</EM.FM.FailNoTank>
+    <EM.FM.FailCannotInflate>Cannot be filled (cumflation/stuffing blocked)</EM.FM.FailCannotInflate>
+    <EM.FM.FailNoAllowedBottle>No allowed cum bottle in tank (haul stamped bottles; check consumer list)</EM.FM.FailNoAllowedBottle>
 </LanguageData>

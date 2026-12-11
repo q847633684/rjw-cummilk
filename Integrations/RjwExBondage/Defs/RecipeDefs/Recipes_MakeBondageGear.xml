@@ -1,0 +1,949 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<Defs>
+	<RecipeDef Abstract="True" Name="RJWEX_MakeBondageGear">
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+	</RecipeDef>
+	
+	<RecipeDef Abstract="True" Name="RJWEX_MakeAdvBondageGear" ParentName="RJWEX_MakeBondageGear">
+		<soundWorking>Recipe_Tailor</soundWorking>
+		<unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+		<recipeUsers>
+			<li>ElectricTailoringBench</li>
+		</recipeUsers>
+	</RecipeDef>
+	
+	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
+		<defName>MakeArmbinder</defName>
+		<label>make armbinder</label>
+		<description>Make an armbinder.</description>
+		<jobString>Making armbinder.</jobString>
+		<workAmount>5000</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Leathers</li>
+						<li>Textiles</li>
+					</categories>
+				</filter>
+				<count>50</count>
+			</li>
+			<li>
+				<filter>
+					<categories>
+						<li>ResourcesRaw</li>
+					</categories>
+				</filter>
+				<count>10</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Hololock</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+		<!--
+			<categories>
+				<li>Leathers</li>
+			</categories>
+		-->
+		  <thingDefs>
+				<li>Leather_Human</li>
+				<li>Leather_Light</li>
+				<li>Leather_Plain</li>
+				<li>Cloth</li>
+				<li>Synthread</li>
+				<li>Hyperweave</li>
+				<li>DevilstrandCloth</li>
+				<li>Silver</li>
+				<li>Gold</li>
+				<li>Steel</li>
+				<li>Plasteel</li>
+				<li>Hololock</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Armbinder>1</Armbinder>
+		</products>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+	</RecipeDef>
+
+	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
+		<defName>MakeUnlockedArmbinder</defName>
+		<label>make unlocked armbinder</label>
+		<description>Make an unlocked armbinder.</description>
+		<jobString>Making armbinder.</jobString>
+		<workAmount>5000</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Leathers</li>
+						<li>Textiles</li>
+					</categories>
+				</filter>
+				<count>50</count>
+			</li>
+			<li>
+				<filter>
+					<categories>
+						<li>ResourcesRaw</li>
+					</categories>
+				</filter>
+				<count>10</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+		<!--
+			<categories>
+				<li>Leathers</li>
+			</categories>
+		-->
+		  <thingDefs>
+				<li>Leather_Human</li>
+				<li>Leather_Light</li>
+				<li>Leather_Plain</li>
+				<li>Cloth</li>
+				<li>Synthread</li>
+				<li>Hyperweave</li>
+				<li>DevilstrandCloth</li>
+				<li>Silver</li>
+				<li>Gold</li>
+				<li>Steel</li>
+				<li>Plasteel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<UnlockedArmbinder>1</UnlockedArmbinder>
+		</products>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+	</RecipeDef>
+
+	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
+		<defName>MakeGagBall</defName>
+		<label>make ball gag</label>
+		<description>Make a gag with a ball, prevents talking.</description>
+		<jobString>Making gag.</jobString>
+		<workAmount>1500</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Leathers</li>
+						<li>Textiles</li>
+					</categories>
+				</filter>
+				<count>8</count>
+			</li>
+			<li>
+				<filter>
+					<categories>
+						<li>ResourcesRaw</li>
+					</categories>
+				</filter>
+				<count>4</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Hololock</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Leather_Human</li>
+				<li>Leather_Light</li>
+				<li>Leather_Plain</li>
+				<li>Cloth</li>
+				<li>Synthread</li>
+				<li>Hyperweave</li>
+				<li>DevilstrandCloth</li>
+				<li>Silver</li>
+				<li>Gold</li>
+				<li>Steel</li>
+				<li>Plasteel</li>
+				<li>Hololock</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<GagBall>1</GagBall>
+		</products>
+		<skillRequirements>
+			<Crafting>3</Crafting>
+		</skillRequirements>
+	</RecipeDef>
+
+	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
+		<defName>MakeUnlockedGagBall</defName>
+		<label>make unlocked ball gag</label>
+		<description>Make a gag with a ball, that prevents talking and isn't locked.</description>
+		<jobString>Making gag.</jobString>
+		<workAmount>1500</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Leathers</li>
+						<li>Textiles</li>
+					</categories>
+				</filter>
+				<count>8</count>
+			</li>
+			<li>
+				<filter>
+					<categories>
+						<li>ResourcesRaw</li>
+					</categories>
+				</filter>
+				<count>4</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Leather_Human</li>
+				<li>Leather_Light</li>
+				<li>Leather_Plain</li>
+				<li>Cloth</li>
+				<li>Synthread</li>
+				<li>Hyperweave</li>
+				<li>DevilstrandCloth</li>
+				<li>Silver</li>
+				<li>Gold</li>
+				<li>Steel</li>
+				<li>Plasteel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<UnlockedGagBall>1</UnlockedGagBall>
+		</products>
+		<skillRequirements>
+			<Crafting>3</Crafting>
+		</skillRequirements>
+	</RecipeDef>
+	
+	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
+		<defName>MakeGagRing</defName>
+		<label>make ring gag</label>
+		<description>Make a gag with a ring, prevents talking.</description>
+		<jobString>Making gag.</jobString>
+		<workAmount>1250</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Leathers</li>
+						<li>Textiles</li>
+					</categories>
+				</filter>
+				<count>8</count>
+			</li>
+			<li>
+				<filter>
+					<categories>
+						<li>ResourcesRaw</li>
+					</categories>
+				</filter>
+				<count>4</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Hololock</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Leather_Human</li>
+				<li>Leather_Light</li>
+				<li>Leather_Plain</li>
+				<li>Cloth</li>
+				<li>Synthread</li>
+				<li>Hyperweave</li>
+				<li>DevilstrandCloth</li>
+				<li>Silver</li>
+				<li>Gold</li>
+				<li>Steel</li>
+				<li>Plasteel</li>
+				<li>Hololock</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<GagRing>1</GagRing>
+		</products>
+		<skillRequirements>
+			<Crafting>3</Crafting>
+		</skillRequirements>
+	</RecipeDef>
+
+	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
+		<defName>MakeUnlockedGagRing</defName>
+		<label>make unlocked ring gag</label>
+		<description>Make a gag with a ring, prevents talking and isn't locked.</description>
+		<jobString>Making gag.</jobString>
+		<workAmount>1250</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Leathers</li>
+						<li>Textiles</li>
+					</categories>
+				</filter>
+				<count>8</count>
+			</li>
+			<li>
+				<filter>
+					<categories>
+						<li>ResourcesRaw</li>
+					</categories>
+				</filter>
+				<count>4</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Leather_Human</li>
+				<li>Leather_Light</li>
+				<li>Leather_Plain</li>
+				<li>Cloth</li>
+				<li>Synthread</li>
+				<li>Hyperweave</li>
+				<li>DevilstrandCloth</li>
+				<li>Silver</li>
+				<li>Gold</li>
+				<li>Steel</li>
+				<li>Plasteel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<UnlockedGagRing>1</UnlockedGagRing>
+		</products>
+		<skillRequirements>
+			<Crafting>3</Crafting>
+		</skillRequirements>
+	</RecipeDef>
+
+	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
+		<defName>MakeChastityBelt</defName>
+		<label>make chastity belt</label>
+		<description>Make a chastity belt, prevents access to genitals and anus.</description>
+		<jobString>Making chastity belt.</jobString>
+		<workAmount>4000</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Leathers</li>
+						<li>Textiles</li>
+					</categories>
+				</filter>
+				<count>10</count>
+			</li>
+			<li>
+				<filter>
+					<categories>
+						<li>ResourcesRaw</li>
+					</categories>
+				</filter>
+				<count>10</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Hololock</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Leather_Human</li>
+				<li>Leather_Light</li>
+				<li>Leather_Plain</li>
+				<li>Cloth</li>
+				<li>Synthread</li>
+				<li>Hyperweave</li>
+				<li>DevilstrandCloth</li>
+				<li>Silver</li>
+				<li>Gold</li>
+				<li>Steel</li>
+				<li>Plasteel</li>
+				<li>Hololock</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<ChastityBelt>1</ChastityBelt>
+		</products>
+		<skillRequirements>
+			<Crafting>5</Crafting>
+		</skillRequirements>
+	</RecipeDef>
+
+	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
+		<defName>MakeUnlockedChastityBelt</defName>
+		<label>make unlocked chastity belt</label>
+		<description>Make a chastity belt, prevents access to genitals and anus, that isn't locked.</description>
+		<jobString>Making chastity belt.</jobString>
+		<workAmount>4000</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Leathers</li>
+						<li>Textiles</li>
+					</categories>
+				</filter>
+				<count>10</count>
+			</li>
+			<li>
+				<filter>
+					<categories>
+						<li>ResourcesRaw</li>
+					</categories>
+				</filter>
+				<count>10</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Leather_Human</li>
+				<li>Leather_Light</li>
+				<li>Leather_Plain</li>
+				<li>Cloth</li>
+				<li>Synthread</li>
+				<li>Hyperweave</li>
+				<li>DevilstrandCloth</li>
+				<li>Silver</li>
+				<li>Gold</li>
+				<li>Steel</li>
+				<li>Plasteel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<UnlockedChastityBelt>1</UnlockedChastityBelt>
+		</products>
+		<skillRequirements>
+			<Crafting>5</Crafting>
+		</skillRequirements>
+	</RecipeDef>
+	
+	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
+		<defName>MakeChastityBeltO</defName>
+		<label>make chastity belt(open)</label>
+		<description>Make a chastity belt, prevents access to genitals, has a hole for anal sex.</description>
+		<jobString>Making chastity belt.</jobString>
+		<workAmount>4000</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Leathers</li>
+						<li>Textiles</li>
+					</categories>
+				</filter>
+				<count>10</count>
+			</li>
+			<li>
+				<filter>
+					<categories>
+						<li>ResourcesRaw</li>
+					</categories>
+				</filter>
+				<count>10</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Hololock</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Leather_Human</li>
+				<li>Leather_Light</li>
+				<li>Leather_Plain</li>
+				<li>Cloth</li>
+				<li>Synthread</li>
+				<li>Hyperweave</li>
+				<li>DevilstrandCloth</li>
+				<li>Silver</li>
+				<li>Gold</li>
+				<li>Steel</li>
+				<li>Plasteel</li>
+				<li>Hololock</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<ChastityBeltO>1</ChastityBeltO>
+		</products>
+		<skillRequirements>
+			<Crafting>5</Crafting>
+		</skillRequirements>
+	</RecipeDef>
+
+    <RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
+		<defName>MakeUnlockedChastityBeltO</defName>
+		<label>make unlocked chastity belt(open)</label>
+		<description>Make a chastity belt, prevents access to genitals, has a hole for anal sex and isn't locked.</description>
+		<jobString>Making chastity belt.</jobString>
+		<workAmount>4000</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Leathers</li>
+						<li>Textiles</li>
+					</categories>
+				</filter>
+				<count>10</count>
+			</li>
+			<li>
+				<filter>
+					<categories>
+						<li>ResourcesRaw</li>
+					</categories>
+				</filter>
+				<count>10</count>
+			</li>		
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Leather_Human</li>
+				<li>Leather_Light</li>
+				<li>Leather_Plain</li>
+				<li>Cloth</li>
+				<li>Synthread</li>
+				<li>Hyperweave</li>
+				<li>DevilstrandCloth</li>
+				<li>Silver</li>
+				<li>Gold</li>
+				<li>Steel</li>
+				<li>Plasteel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<UnlockedChastityBeltO>1</UnlockedChastityBeltO>
+		</products>
+		<skillRequirements>
+			<Crafting>5</Crafting>
+		</skillRequirements>
+	</RecipeDef>
+
+	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
+		<defName>MakeUnlockedChastityCage</defName>
+		<label>make unlocked chastity cage</label>
+		<description>Make a chastity cage, prevents erection, and isnt locked.</description>
+		<jobString>Making chastity belt.</jobString>
+		<workAmount>4000</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Leathers</li>
+						<li>Textiles</li>
+					</categories>
+				</filter>
+				<count>10</count>
+			</li>
+			<li>
+				<filter>
+					<categories>
+						<li>ResourcesRaw</li>
+					</categories>
+				</filter>
+				<count>10</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Leather_Human</li>
+				<li>Leather_Light</li>
+				<li>Leather_Plain</li>
+				<li>Cloth</li>
+				<li>Synthread</li>
+				<li>Hyperweave</li>
+				<li>DevilstrandCloth</li>
+				<li>Silver</li>
+				<li>Gold</li>
+				<li>Steel</li>
+				<li>Plasteel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<UnlockedChastityCage>1</UnlockedChastityCage>
+		</products>
+		<skillRequirements>
+			<Crafting>5</Crafting>
+		</skillRequirements>
+	</RecipeDef>
+
+	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
+		<defName>MakeChastityCage</defName>
+		<label>make chastity cage</label>
+		<description>Make a chastity cage, prevents erection.</description>
+		<jobString>Making chastity cage.</jobString>
+		<workAmount>2000</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>ResourcesRaw</li>
+					</categories>
+				</filter>
+				<count>10</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Hololock</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Silver</li>
+				<li>Gold</li>
+				<li>Steel</li>
+				<li>Plasteel</li>
+				<li>Hololock</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<ChastityCage>1</ChastityCage>
+		</products>
+		<skillRequirements>
+			<Crafting>5</Crafting>
+		</skillRequirements>
+	</RecipeDef>
+	
+	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
+		<defName>MakeChastityCageSmall</defName>
+		<label>make small chastity cage</label>
+		<description>Make a chastity cage, prevents erection.</description>
+		<jobString>Making chastity cage.</jobString>
+		<workAmount>2000</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>ResourcesRaw</li>
+					</categories>
+				</filter>
+				<count>4</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Hololock</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Silver</li>
+				<li>Gold</li>
+				<li>Steel</li>
+				<li>Plasteel</li>
+				<li>Hololock</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<ChastityCageSmall>1</ChastityCageSmall>
+		</products>
+		<skillRequirements>
+			<Crafting>5</Crafting>
+		</skillRequirements>
+	</RecipeDef>
+	
+	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
+		<defName>MakeChastityCageMicro</defName>
+		<label>make micro chastity cage</label>
+		<description>Make a chastity cage, prevents erection.</description>
+		<jobString>Making chastity cage.</jobString>
+		<workAmount>2000</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>ResourcesRaw</li>
+					</categories>
+				</filter>
+				<count>2</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Hololock</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Silver</li>
+				<li>Gold</li>
+				<li>Steel</li>
+				<li>Plasteel</li>
+				<li>Hololock</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<ChastityCageMicro>1</ChastityCageMicro>
+		</products>
+		<skillRequirements>
+			<Crafting>5</Crafting>
+		</skillRequirements>
+	</RecipeDef>
+	
+	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
+		<defName>MakeLegbinder</defName>
+		<label>make legbinder</label>
+		<description>Make a legbinder.</description>
+		<jobString>Making legbinder.</jobString>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<soundWorking>Recipe_Tailor</soundWorking>
+		<workAmount>5000</workAmount>
+		<unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Leathers</li>
+						<li>Textiles</li>
+					</categories>
+				</filter>
+				<count>70</count>
+			</li>
+			<li>
+				<filter>
+					<categories>
+						<li>ResourcesRaw</li>
+					</categories>
+				</filter>
+				<count>10</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Hololock</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+		  <thingDefs>
+				<li>Leather_Human</li>
+				<li>Leather_Light</li>
+				<li>Leather_Plain</li>
+				<li>Cloth</li>
+				<li>Synthread</li>
+				<li>Hyperweave</li>
+				<li>DevilstrandCloth</li>
+				<li>Silver</li>
+				<li>Gold</li>
+				<li>Steel</li>
+				<li>Plasteel</li>
+				<li>Hololock</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Legbinder>1</Legbinder>
+		</products>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<workSkill>Crafting</workSkill>
+	</RecipeDef>
+
+	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
+		<defName>MakeUnlockedLegbinder</defName>
+		<label>make unlocked legbinder</label>
+		<description>Make an unlocked legbinder.</description>
+		<jobString>Making legbinder.</jobString>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<soundWorking>Recipe_Tailor</soundWorking>
+		<workAmount>5000</workAmount>
+		<unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Leathers</li>
+						<li>Textiles</li>
+					</categories>
+				</filter>
+				<count>70</count>
+			</li>
+			<li>
+				<filter>
+					<categories>
+						<li>ResourcesRaw</li>
+					</categories>
+				</filter>
+				<count>10</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+		  <thingDefs>
+				<li>Leather_Human</li>
+				<li>Leather_Light</li>
+				<li>Leather_Plain</li>
+				<li>Cloth</li>
+				<li>Synthread</li>
+				<li>Hyperweave</li>
+				<li>DevilstrandCloth</li>
+				<li>Silver</li>
+				<li>Gold</li>
+				<li>Steel</li>
+				<li>Plasteel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<UnlockedLegbinder>1</UnlockedLegbinder>
+		</products>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<workSkill>Crafting</workSkill>
+	</RecipeDef>
+	
+	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
+		<defName>MakeBlindfold</defName>
+		<label>make blindfold</label>
+		<description>Make a blindfold.</description>
+		<jobString>Making blindfold.</jobString>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<soundWorking>Recipe_Tailor</soundWorking>
+		<workAmount>5000</workAmount>
+		<unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Leathers</li>
+						<li>Textiles</li>
+					</categories>
+				</filter>
+				<count>10</count>
+			</li>
+			<li>
+				<filter>
+					<categories>
+						<li>ResourcesRaw</li>
+					</categories>
+				</filter>
+				<count>4</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Hololock</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+		  <thingDefs>
+				<li>Leather_Human</li>
+				<li>Leather_Light</li>
+				<li>Leather_Plain</li>
+				<li>Cloth</li>
+				<li>Synthread</li>
+				<li>Hyperweave</li>
+				<li>DevilstrandCloth</li>
+				<li>Silver</li>
+				<li>Gold</li>
+				<li>Steel</li>
+				<li>Plasteel</li>
+				<li>Hololock</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Blindfold>1</Blindfold>
+		</products>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<workSkill>Crafting</workSkill>
+	</RecipeDef>
+
+	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
+		<defName>UnlockedMakeBlindfold</defName>
+		<label>make unlocked blindfold</label>
+		<description>Make an unlocked blindfold.</description>
+		<jobString>Making blindfold.</jobString>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<soundWorking>Recipe_Tailor</soundWorking>
+		<workAmount>5000</workAmount>
+		<unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Leathers</li>
+						<li>Textiles</li>
+					</categories>
+				</filter>
+				<count>10</count>
+			</li>
+			<li>
+				<filter>
+					<categories>
+						<li>ResourcesRaw</li>
+					</categories>
+				</filter>
+				<count>4</count>
+			</li>
+
+		</ingredients>
+		<fixedIngredientFilter>
+		  <thingDefs>
+				<li>Leather_Human</li>
+				<li>Leather_Light</li>
+				<li>Leather_Plain</li>
+				<li>Cloth</li>
+				<li>Synthread</li>
+				<li>Hyperweave</li>
+				<li>DevilstrandCloth</li>
+				<li>Silver</li>
+				<li>Gold</li>
+				<li>Steel</li>
+				<li>Plasteel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<UnlockedBlindfold>1</UnlockedBlindfold>
+		</products>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<workSkill>Crafting</workSkill>
+	</RecipeDef>
+</Defs>

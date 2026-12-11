@@ -1,0 +1,331 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<Defs>
+	<ThoughtDef>
+		<defName>Armbound</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>Armbinder</hediff>
+		<validWhileDespawned>true</validWhileDespawned>
+		<nullifyingTraits>
+			<li>Masochist</li>
+			<li>Nymphomaniac</li>
+		</nullifyingTraits>
+		<stages>
+			<li>
+				<label>Armbound</label>
+				<description>I can't move my arms, I'm at the mercy of my master.</description>
+				<baseMoodEffect>-5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>MasochistArmbound</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>Armbinder</hediff>
+		<validWhileDespawned>true</validWhileDespawned>
+		<requiredTraits>
+			<li>Masochist</li>
+			<li>Nymphomaniac</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>Armbound</label>
+				<description>I can't move my arms, I am at my Master's mercy! This is so hot.</description>
+				<baseMoodEffect>5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+  <ThoughtDef>
+    <defName>ChastityBelt</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>ChastityBelt_Hediff</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <nullifyingTraits>
+      <li>Masochist</li>
+      <li>Nymphomaniac</li>
+    </nullifyingTraits>
+    <stages>
+      <li>
+        <label>Chastity Belt</label>
+        <description>I have no control over my sexual autonomy! This so frustrating and humiliating!</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MasochistChastityBelt</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>ChastityBelt_Hediff</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <requiredTraits>
+      <li>Masochist</li>
+    </requiredTraits>
+    <stages>
+      <li>
+        <label>Chastity Belt</label>
+        <description>Master has control of my privates! this denial is so hot!</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>NymphomaniacChastityBelt</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>ChastityBelt_Hediff</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <requiredTraits>
+      <li>Nymphomaniac</li>
+    </requiredTraits>
+    <stages>
+      <li>
+        <label>Chastity Belt</label>
+        <description>Master has control of my privates! I'm so horny I can barely function!</description>
+        <baseMoodEffect>-10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>ChastityBeltOpen</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>ChastityBeltOpen_Hediff</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <nullifyingTraits>
+      <li>Masochist</li>
+      <li>Nymphomaniac</li>
+    </nullifyingTraits>
+    <stages>
+      <li>
+        <label>Open Chastity Belt</label>
+        <description>I have no control over my pussy and my ass is still exposed! This so frustrating and humiliating!</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MasochistChastityBeltOpen</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>ChastityBeltOpen_Hediff</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <requiredTraits>
+      <li>Masochist</li>
+    </requiredTraits>
+    <stages>
+      <li>
+        <label>Open Chastity Belt</label>
+        <description>Master has control of my pussy! This denial is so hot!</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>NymphomaniacChastityBeltOpen</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>ChastityBeltOpen_Hediff</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <requiredTraits>
+      <li>Nymphomaniac</li>
+    </requiredTraits>
+    <stages>
+      <li>
+        <label>Open Chastity Belt</label>
+        <description>Master has control of my pussy! I hope they take advantage of my vulnerable ass!</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>ChastityCage</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>ChastityCage</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <nullifyingTraits>
+      <li>Masochist</li>
+      <li>Nymphomaniac</li>
+    </nullifyingTraits>
+    <stages>
+      <li>
+        <label>Chastity Cage</label>
+        <description>I have no control of my sexual autonomy, this so frustrating and humiliating!</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MasochistChastityCage</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>ChastityCage</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <requiredTraits>
+      <li>Masochist</li>
+    </requiredTraits>
+    <stages>
+      <li>
+        <label>Chastity Cage</label>
+        <description>Master has control of my privates, this denial is so hot!</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>NymphomaniacChastityCage</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>ChastityCage</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <requiredTraits>
+      <li>Nymphomaniac</li>
+    </requiredTraits>
+    <stages>
+      <li>
+        <label>Chastity Cage</label>
+        <description>Master has control of my privates, I'm so horny I can barely function!</description>
+        <baseMoodEffect>-10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Legbound</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>Legbinder</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <nullifyingTraits>
+      <li>Masochist</li>
+    </nullifyingTraits>
+    <stages>
+      <li>
+        <label>Leg Bound</label>
+        <description>I can barely walk! This is so uncomfortable, and I cant escape my master when he demands my body.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>LegboundMasochist</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>Legbinder</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <requiredTraits>
+      <li>Masochist</li>
+    </requiredTraits>
+    <stages>
+      <li>
+        <label>Leg Bound</label>
+        <description>I can barely walk! I'm at the mercy of my master or anyone that happens to walk by. This is so hot.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>OpenGag</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>OpenGag</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <nullifyingTraits>
+      <li>Masochist</li>
+    </nullifyingTraits>
+    <stages>
+      <li>
+        <label>Open Gag</label>
+        <description>I can't close my mouth or talk! The master can force any object into my mouth, and I can't even say anything!</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  
+  <ThoughtDef>
+    <defName>OpengagMasochist</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>OpenGag</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <requiredTraits>
+      <li>Masochist</li>
+    </requiredTraits>
+    <stages>
+      <li>
+        <label>Open Gag</label>
+        <description>Anyone can stuff anything into my mouth, and theres nothing i can do bout it! This is so hot.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Blindfold</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>RJW_Blindfold</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <nullifyingTraits>
+      <li>Masochist</li>
+    </nullifyingTraits>
+    <stages>
+      <li>
+        <label>Blindfold</label>
+        <description>I can't see anything! I feel so helpless and vulnerable.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>BlindfoldMasochist</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>RJW_Blindfold</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <requiredTraits>
+      <li>Masochist</li>
+    </requiredTraits>
+    <stages>
+      <li>
+        <label>Blindfold</label>
+        <description>I can't see anything! I feel so exposed and vulnerable... and horny...</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PrisonerChains</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>Chains</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <nullifyingTraits>
+      <li>Masochist</li>
+    </nullifyingTraits>
+    <stages>
+      <li>
+        <label>Bound in Chains</label>
+        <description>I've been bound in chains, and am at the mercy of my masters.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PrisonerChainsMasochist</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>Chains</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <requiredTraits>
+      <li>Masochist</li>
+    </requiredTraits>
+    <stages>
+      <li>
+        <label>Bound in Chains</label>
+        <description>I've been bound in chains, and am at the mercy of my masters, which is so hot.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

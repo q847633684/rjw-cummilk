@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<JobDef>
+		<defName>ReceiveFM</defName>
+		<driverClass>MilkCum.RJW.JobDriver_ReceiveFuckMachineInject</driverClass>
+		<reportString>receiving injection from autochair tank</reportString>
+		<casualInterruptible>false</casualInterruptible>
+	</JobDef>
+</Defs>

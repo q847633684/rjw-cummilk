@@ -514,4 +514,36 @@
     <EM.FailBreastChastityLocked>胸部被密封（贞操罩或关闭的带锁泵），需要配对 Holokey。</EM.FailBreastChastityLocked>
     <EM.FailGenitalChastityLocked>生殖器被密封（贞操带或关闭的带锁吸精泵），需要配对 Holokey 开锁。</EM.FailGenitalChastityLocked>
     <EM.FailArmbinderHands>双手被束臂带束缚，无法进行乳腺护理。</EM.FailArmbinderHands>
+    <EM.FM.Use>使用假阳具工位</EM.FM.Use>
+    <EM.FM.Reserved>已被占用</EM.FM.Reserved>
+    <EM.FM.Access>权限：{0}</EM.FM.Access>
+    <EM.FM.Public>公共</EM.FM.Public>
+    <EM.FM.Private>私人（房间主人）</EM.FM.Private>
+    <EM.FM.PrivateToggle>私人使用</EM.FM.PrivateToggle>
+    <EM.FM.PrivateToggleDesc>开启后仅房间主人可使用。</EM.FM.PrivateToggleDesc>
+    <EM.FM.IntensityLine>强度：{0}</EM.FM.IntensityLine>
+    <EM.FM.IntensityDesc>循环：标准 → 温和 → 强力（与挤奶台同思路）。</EM.FM.IntensityDesc>
+    <EM.FM.OrificeLine>偏好孔位：{0}</EM.FM.OrificeLine>
+    <EM.FM.OrificeVagina>阴道</EM.FM.OrificeVagina>
+    <EM.FM.OrificeAnus>肛门</EM.FM.OrificeAnus>
+    <EM.FM.OrificeToggle>孔位：{0}</EM.FM.OrificeToggle>
+    <EM.FM.OrificeToggleDesc>有阴道时可在阴道/肛门间切换；无阴道固定肛门。被塞或贞操封住的孔不可用。</EM.FM.OrificeToggleDesc>
+    <EM.FM.InUseBy>{0} 使用中（{1}）</EM.FM.InUseBy>
+    <EM.FM.LastUsedBy>上次使用者：{0}</EM.FM.LastUsedBy>
+    <EM.FM.FailUnavailable>不可用</EM.FM.FailUnavailable>
+    <EM.FM.FailAccess>无法使用（私人/非主人）</EM.FM.FailAccess>
+    <EM.FM.FailForbidden>已禁止</EM.FM.FailForbidden>
+    <EM.FM.FailNoPower>未通电</EM.FM.FailNoPower>
+    <EM.FM.FailSealed>生殖器已密封（贞操/关着的带锁吸精泵）</EM.FM.FailSealed>
+    <EM.FM.FailNoVagina>无阴道</EM.FM.FailNoVagina>
+    <EM.FM.FailNoAnus>无肛门</EM.FM.FailNoAnus>
+    <EM.FM.FailVaginaBlocked>阴道被挡（塞子或贞操）</EM.FM.FailVaginaBlocked>
+    <EM.FM.FailAnusBlocked>肛门被挡（塞子或贞操）</EM.FM.FailAnusBlocked>
+    <EM.FM.TankCollected>{0}：已向自动椅精液罐收入 {1} 瓶精液。</EM.FM.TankCollected>
+    <EM.FM.ReceiveInject>从精液罐接受注入</EM.FM.ReceiveInject>
+    <EM.FM.Injecting>{0}：正在灌入{1}（已 {2} 瓶）</EM.FM.Injecting>
+    <EM.FM.InjectDone>{0}：已从自动椅精液罐接受 {1} 瓶。</EM.FM.InjectDone>
+    <EM.FM.FailNoTank>非带罐工位</EM.FM.FailNoTank>
+    <EM.FM.FailCannotInflate>无法灌入（胀腹/填塞不可用）</EM.FM.FailCannotInflate>
+    <EM.FM.FailNoAllowedBottle>罐内无可用精液瓶（请搬运盖章瓶入储位；检查产主可接受名单）</EM.FM.FailNoAllowedBottle>
 </LanguageData>

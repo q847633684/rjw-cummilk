@@ -4,7 +4,7 @@
     <ThingDef ParentName="ApparelNoQualityBase">
         <defName>Cumpilation_Apparel_Plug</defName>
         <label>plug</label>
-        <description>A plug to stop cum from leaking. Most people will find it uncomfortable to wear.</description>
+        <description>A vaginal plug that helps stop cum from leaking (use with the milking table Seal toggle). Seals the vagina only — use a separate anal plug for the anus. Most people find it uncomfortable to wear.</description>
         <techLevel>Industrial</techLevel>
         <graphicData>
             <texPath>Things/Item/VagPlugLarge</texPath>

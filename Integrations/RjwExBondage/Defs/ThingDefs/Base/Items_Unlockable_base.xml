@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 无 Hololock 的拘束基类（与带锁 BondageGearBase 同外形）。原 rjw-ex 误用 anal_plug_def 作父；此处改为 bondage_gear_def。 -->
+	<rjw.bondage_gear_def Name="UnlockableBase" Abstract="True">
+		<thingClass>rjwex.unlocked</thingClass>
+		<category>Item</category>
+		<thingCategories>
+			<li>Bondage</li>
+		</thingCategories>
+		<selectable>True</selectable>
+		<pathCost>10</pathCost>
+		<useHitPoints>True</useHitPoints>
+		<graphicData>
+			<onGroundRandomRotateAngle>35</onGroundRandomRotateAngle>
+		</graphicData>
+		<drawGUIOverlay>true</drawGUIOverlay>
+		<statBases>
+			<MaxHitPoints>300</MaxHitPoints>
+			<Flammability>0.1</Flammability>
+			<DeteriorationRate>0.5</DeteriorationRate>
+			<Beauty>-6</Beauty>
+			<MarketValue>550</MarketValue>
+			<Mass>3</Mass>
+		</statBases>
+		<altitudeLayer>Item</altitudeLayer>
+		<alwaysHaulable>True</alwaysHaulable>
+		<tickerType>Never</tickerType>
+		<tradeTags>
+			<li>Exotic</li>
+		</tradeTags>
+		<comps>
+			<li Class="CompProperties_Usable">
+				<compClass>rjw.CompBondageGear</compClass>
+				<useJob>GiveBondageGear</useJob>
+				<useLabel>Equip</useLabel>
+			</li>
+			<li Class="CompProperties_UseEffect">
+				<compClass>rjw.CompGetBondageGear</compClass>
+			</li>
+			<li Class="CompProperties_Forbiddable" />
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
+			<li>
+				<compClass>CompQuality</compClass>
+			</li>
+		</comps>
+		<apparel>
+			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
+			<countsAsClothingForNudity>false</countsAsClothingForNudity>
+		</apparel>
+	</rjw.bondage_gear_def>
+</Defs>

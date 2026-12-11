@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<RecordDef>
+		<defName>TimePluggedAnal</defName>
+		<label>wearing anal plug</label>
+		<description>Total time wearing an anal plug.</description>
+		<type>Time</type>
+		<workerClass>rjwex.RecordWorker_TimePluggedAnal</workerClass>
+	</RecordDef>
+</Defs>
