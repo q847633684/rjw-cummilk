@@ -382,9 +382,16 @@ public class Widget_AdvancedSettings
 			"EM.SectionDesc_OptionalBridges", "EM.EnableMilkingPrivacyBridge", "EM.EnableMenstruationFlowBridge",
 			"EM.EnableMenstruationMilkBridge", "EM.EnableMenstruationFluidsBridge",
 			"EM.EnableGonadzEstrogenFlowBridge",
-			"EM.EnableSexperienceMilkingXp", "EM.EnableQuirksLactationBridge", "EM.EnableHotSpringHygieneBonus"))
+			"EM.EnableSexperienceMilkingXp", "EM.EnableQuirksLactationBridge", "EM.EnableHotSpringHygieneBonus", "EM.EnableBuiltInPipeSystem"))
 			return;
 		SettingsUi.SectionHeader(list, "EM.SectionDesc_OptionalBridges", "EM.SectionDesc_OptionalBridgesDesc");
+		if (BuiltInPipeSystemToggle.IsPipeSystemLoaded)
+		{
+			bool prevPipe = EqualMilkingSettings.enableBuiltInPipeSystem;
+			SettingsUi.Checkbox(list, filter, "EM.EnableBuiltInPipeSystem", ref EqualMilkingSettings.enableBuiltInPipeSystem, "EM.EnableBuiltInPipeSystemDesc");
+			if (prevPipe != EqualMilkingSettings.enableBuiltInPipeSystem)
+				BuiltInPipeSystemToggle.ApplyVisibility();
+		}
 		SettingsUi.Checkbox(list, filter, "EM.EnableMilkingPrivacyBridge", ref EqualMilkingSettings.enableMilkingPrivacyBridge, "EM.EnableMilkingPrivacyBridgeDesc");
 		SettingsUi.Checkbox(list, filter, "EM.EnableMenstruationFlowBridge", ref EqualMilkingSettings.enableMenstruationFlowBridge, "EM.EnableMenstruationFlowBridgeDesc");
 		SettingsUi.Checkbox(list, filter, "EM.EnableMenstruationMilkBridge", ref EqualMilkingSettings.enableMenstruationMilkBridge, "EM.EnableMenstruationMilkBridgeDesc");

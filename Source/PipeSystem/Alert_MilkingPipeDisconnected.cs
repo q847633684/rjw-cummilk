@@ -32,6 +32,7 @@ public class Alert_MilkingPipeDisconnected : Alert
 	public override AlertReport GetReport()
 	{
 		culprits.Clear();
+		if (!BuiltInPipeSystemToggle.IsEnabled) return AlertReport.Inactive;
 		Map map = Find.CurrentMap;
 		if (map == null) return AlertReport.Inactive;
 

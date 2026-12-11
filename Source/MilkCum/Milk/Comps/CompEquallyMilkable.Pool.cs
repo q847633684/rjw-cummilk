@@ -197,6 +197,8 @@ public partial class CompEquallyMilkable : CompMilkable
             if (breastFullness.TryGetValue(e.Key, out float v))
                 breastFullness[e.Key] = v * ratio;
         }
+        if (take > 1E-4f && Find.TickManager != null)
+            lastGatheredTick = Find.TickManager.TicksGame;
         SyncLeftRightFromBreastFullness(entries);
     }
 

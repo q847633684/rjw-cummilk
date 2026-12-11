@@ -81,6 +81,7 @@ internal partial class EqualMilkingSettings : ModSettings
 	public static bool enableDbhHotSpringDeep = true;
 	public static bool enableDbhHygieneFeedback = true;
 	public static bool enableDbhSewagePush = true;
+	public static bool enableBuiltInPipeSystem = true;
 	private static ACI.Core.Mod.ACIModSettings _aciSettings;
 	public static ACI.Core.Mod.ACIModSettings AciSettings => _aciSettings ??= new ACI.Core.Mod.ACIModSettings();
 	// 乳腺炎可配置：是否启用、基准 MTB（天）、满池过久风险系数、卫生风险系数
@@ -294,6 +295,7 @@ internal partial class EqualMilkingSettings : ModSettings
 		Scribe_Values.Look(ref enableDbhHotSpringDeep, "EM.EnableDbhHotSpringDeep", true);
 		Scribe_Values.Look(ref enableDbhHygieneFeedback, "EM.EnableDbhHygieneFeedback", true);
 		Scribe_Values.Look(ref enableDbhSewagePush, "EM.EnableDbhSewagePush", true);
+		Scribe_Values.Look(ref enableBuiltInPipeSystem, "EM.EnableBuiltInPipeSystem", true);
 		Scribe_Deep.Look(ref _aciSettings, "EM.AciSettings");
 		_aciSettings ??= new ACI.Core.Mod.ACIModSettings();
 		Scribe_Deep.Look(ref _risk, "EM.MilkRiskSettings");
