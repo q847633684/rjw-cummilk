@@ -202,11 +202,13 @@ public class Comp_PortableCumPump : ThingComp
 	}
 
 	bool IsLockedPumpDef()
-		=> EMDefOf.EM_LockedPortableCumPump != null && parent?.def == EMDefOf.EM_LockedPortableCumPump;
+		=> parent?.def != null
+			&& ((EMDefOf.EM_LockedPortableCumPump != null && parent.def == EMDefOf.EM_LockedPortableCumPump)
+				|| (EMDefOf.EM_LockedPortableComboPump != null && parent.def == EMDefOf.EM_LockedPortableComboPump));
 
 	static Texture2D _gizmoIcon;
 	static Texture2D GizmoIcon =>
-		_gizmoIcon ??= ContentFinder<Texture2D>.Get("Things/Item/Apparel/PortableBreastPump", reportFailure: false)
+		_gizmoIcon ??= ContentFinder<Texture2D>.Get("Things/Item/Apparel/PortableCumPump", reportFailure: false)
 			?? BaseContent.BadTex;
 
 	Command_Toggle MakeToggleGizmo()

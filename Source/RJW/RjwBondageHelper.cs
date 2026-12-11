@@ -119,12 +119,13 @@ public static class RjwBondageHelper
 
 	public static Apparel GetWornLockedCumPump(Pawn p)
 	{
-		if (!Active || p?.apparel?.WornApparel == null || EMDefOf.EM_LockedPortableCumPump == null)
-			return null;
+		if (!Active || p?.apparel?.WornApparel == null) return null;
 		for (int i = 0; i < p.apparel.WornApparel.Count; i++)
 		{
 			Apparel a = p.apparel.WornApparel[i];
-			if (a?.def == EMDefOf.EM_LockedPortableCumPump)
+			if (a?.def == null) continue;
+			if (a.def == EMDefOf.EM_LockedPortableCumPump
+				|| a.def == EMDefOf.EM_LockedPortableComboPump)
 				return a;
 		}
 		return null;
@@ -233,12 +234,13 @@ public static class RjwBondageHelper
 
 	public static Apparel GetWornLockedPortablePump(Pawn p)
 	{
-		if (!Active || p?.apparel?.WornApparel == null || EMDefOf.EM_LockedPortableBreastPump == null)
-			return null;
+		if (!Active || p?.apparel?.WornApparel == null) return null;
 		for (int i = 0; i < p.apparel.WornApparel.Count; i++)
 		{
 			Apparel a = p.apparel.WornApparel[i];
-			if (a?.def == EMDefOf.EM_LockedPortableBreastPump)
+			if (a?.def == null) continue;
+			if (a.def == EMDefOf.EM_LockedPortableBreastPump
+				|| a.def == EMDefOf.EM_LockedPortableComboPump)
 				return a;
 		}
 		return null;

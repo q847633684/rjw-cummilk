@@ -54,5 +54,6 @@
   - 其它模组硬依赖旧 id：用 CompatStubs 空壳；勿装带 DLL 的独立 Cumpilation。不能替代 Human Cattle。
   - 可选 Dubs Bad Hygiene：乳腺炎卫生可走 Hygiene 条（否则房间清洁度）；精液放气可对马桶/淋浴；隔间门挡泄精隐私视线。不接污水管网/温泉玩法。
   - 仅支持 RimWorld 1.7；依赖 Harmony、Biotech、RJW。
+  - 便携吸奶/吸精/组合泵穿戴贴图：感谢 Bi-Passed / Nil / Nalzurin《Milking Machine》(BM/PM/MM)；无锁/带锁同外形（同 RJW）。
   </description>
 </ModMetaData>

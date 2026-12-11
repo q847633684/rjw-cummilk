@@ -8,9 +8,8 @@
 		<techLevel>Industrial</techLevel>
 		<tickerType>Rare</tickerType>
 		<graphicData>
-			<texPath>Things/Item/Apparel/PortableBreastPump</texPath>
+			<texPath>Things/Item/Apparel/PortableCumPump</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
-			<color>(160,170,200)</color>
 		</graphicData>
 		<statBases>
 			<Mass>0.8</Mass>
@@ -55,7 +54,7 @@
 				<li MayRequire="Malistaticy.UnderWhere">Underwear</li>
 				<li>BeltsOnSkinBondage</li>
 			</layers>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/PortableBreastPump/PortableBreastPump</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/PortableCumPump/PortableCumPump</wornGraphicPath>
 			<tags>
 				<li>Industrial</li>
 			</tags>

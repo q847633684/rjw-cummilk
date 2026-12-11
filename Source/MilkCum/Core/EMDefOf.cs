@@ -13,11 +13,15 @@ public static class EMDefOf
     public static ThingDef EM_PortableBreastPump;
     public static ThingDef EM_PortableCumPump;
     [MayRequire("rim.job.world")]
+    public static ThingDef EM_PortableComboPump;
+    [MayRequire("rim.job.world")]
     public static ThingDef EM_BreastChastityBra;
     [MayRequire("rim.job.world")]
     public static ThingDef EM_LockedPortableBreastPump;
     [MayRequire("rim.job.world")]
     public static ThingDef EM_LockedPortableCumPump;
+    [MayRequire("rim.job.world")]
+    public static ThingDef EM_LockedPortableComboPump;
     public static ThingDef EM_HumanMilkFilth;
     public static JobDef EM_InjectLactatingDrug;
     public static JobDef EM_ForcedBreastfeed;

@@ -65,7 +65,6 @@
 		<graphicData>
 			<texPath>Things/Item/Apparel/PortableBreastPump</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
-			<color>(120,120,140)</color>
 		</graphicData>
 		<statBases>
 			<MaxHitPoints>200</MaxHitPoints>
@@ -128,9 +127,8 @@
 		<description>Hololocked wearable cum pump on bare skin (conflicts with chastity belts/cages; outer pants can go over it). Wearer cannot remove it. Toggle requires a matching Holokey. On: drains cumflation into bottles. Off: seals genitals like a chastity belt (blocks deflate). Reinforces restraint feel.</description>
 		<tickerType>Rare</tickerType>
 		<graphicData>
-			<texPath>Things/Item/Apparel/PortableBreastPump</texPath>
+			<texPath>Things/Item/Apparel/PortableCumPump</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
-			<color>(100,110,140)</color>
 		</graphicData>
 		<statBases>
 			<MaxHitPoints>200</MaxHitPoints>
@@ -171,7 +169,7 @@
 				<li MayRequire="Malistaticy.UnderWhere">Underwear</li>
 				<li>BeltsOnSkinBondage</li>
 			</layers>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/PortableBreastPump/PortableBreastPump</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/PortableCumPump/PortableCumPump</wornGraphicPath>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
 		<soul_type>rjw.bondage_gear_soul</soul_type>
