@@ -39,6 +39,7 @@ public static class EmTransientCache
 		Alert_FluidMultiplier.Culprits.Clear();
 		PawnColumnWorker_ProducerRestrictions.ClearTransientCaches();
 		ListerAsync.ClearTransientCaches();
+		FuckMachineRegistry.ClearTransientCaches();
 	}
 
 	/// <summary>按「记录 tick」清理：now - value &gt;= maxAge 则删；now &lt; value 视为回退亦删。</summary>

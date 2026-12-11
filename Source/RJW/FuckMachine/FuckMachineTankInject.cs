@@ -57,12 +57,27 @@ public static class FuckMachineTankInject
 	public static bool IsCumBottle(Thing t)
 		=> t?.def != null && t.def == DefOfs.Cumpilation_Cum;
 
+	static Dictionary<ThingDef, SexFluidDef> _fluidByThing;
+
 	public static SexFluidDef FluidFromBottle(Thing bottle)
 	{
 		if (bottle?.def == null) return DefOfs.Cum;
-		FluidGatheringDef g = DefDatabase<FluidGatheringDef>.AllDefs
-			.FirstOrDefault(x => x.thingDef == bottle.def && x.fluidDef != null);
-		return g?.fluidDef ?? DefOfs.Cum;
+		EnsureFluidCache();
+		return _fluidByThing.TryGetValue(bottle.def, out SexFluidDef fluid) && fluid != null
+			? fluid
+			: DefOfs.Cum;
+	}
+
+	static void EnsureFluidCache()
+	{
+		if (_fluidByThing != null) return;
+		_fluidByThing = new Dictionary<ThingDef, SexFluidDef>();
+		foreach (FluidGatheringDef g in DefDatabase<FluidGatheringDef>.AllDefs)
+		{
+			if (g?.thingDef == null || g.fluidDef == null) continue;
+			if (!_fluidByThing.ContainsKey(g.thingDef))
+				_fluidByThing[g.thingDef] = g.fluidDef;
+		}
 	}
 
 	public static bool CanStartInject(Pawn recipient, Building_FuckMachine fm, out string failKey)

@@ -19,9 +19,9 @@ public static class GagApparelGraphicPatch
 	static BodyPartGroupDef Teeth
 		=> _teeth ??= DefDatabase<BodyPartGroupDef>.GetNamedSilentFail("Teeth");
 
-	/// <summary>仅口塞（牙齿部位的 bondage_gear）走自定义路径；其余放行原版。</summary>
+	/// <summary>仅口塞（牙齿部位的 bondage_gear）走自定义路径；其余放行原版。形参勿绑未使用的 forStatue 名。</summary>
 	[HarmonyPrefix]
-	public static bool Prefix(Apparel apparel, BodyTypeDef bodyType, bool drawWornGraphicsAtlas, ref bool __result, ref ApparelGraphicRecord rec)
+	public static bool Prefix(Apparel apparel, ref bool __result, ref ApparelGraphicRecord rec)
 	{
 		if (Teeth == null
 			|| apparel is not bondage_gear
@@ -49,6 +49,10 @@ public static class GagApparelGraphicPatch
 			: "Normal";
 
 		string path = $"{wornPath}_{gender}_{crown}_{face}";
+		// 第三方口塞若无脸型拆分图，回退原版，避免粉红缺图。
+		if (ContentFinder<Texture2D>.Get($"{path}_south", reportFailure: false) == null)
+			return true;
+
 		Vector2 drawSize = apparel.def.graphicData?.drawSize ?? Vector2.one;
 		Graphic graphic = GraphicDatabase.Get<Graphic_Multi>(
 			path, ShaderDatabase.Cutout, drawSize, apparel.DrawColor);

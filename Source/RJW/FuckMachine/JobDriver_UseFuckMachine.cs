@@ -149,12 +149,11 @@ public class JobDriver_UseFuckMachine : JobDriver
 		float restLevel = needRest?.CurLevel ?? 1f;
 		float ahegao = needSex?.thresh_ahegao() ?? 0.95f;
 
-		if (ticksElapsed > TicksMax
-			|| ticksElapsed >= ticksDuration
-			|| (!forced && (sexLevel >= ahegao || restLevel <= 0.2f))
-			|| (forced && ticksElapsed >= ticksDuration && (sexLevel >= ahegao || restLevel <= 0.2f)))
-		{
+		// forced：须达到时长且（高潮或累垮）才结束；勿把 ticksDuration 单独短路。
+		bool done = ticksElapsed > TicksMax
+			|| (!forced && (ticksElapsed >= ticksDuration || sexLevel >= ahegao || restLevel <= 0.2f))
+			|| (forced && ticksElapsed >= ticksDuration && (sexLevel >= ahegao || restLevel <= 0.2f));
+		if (done)
 			ReadyForNextToil();
-		}
 	}
 }

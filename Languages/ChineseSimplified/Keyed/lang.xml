@@ -541,6 +541,10 @@
     <EM.FM.FailAnusBlocked>肛门被挡（塞子或贞操）</EM.FM.FailAnusBlocked>
     <EM.FM.TankCollected>{0}：已向自动椅精液罐收入 {1} 瓶精液。</EM.FM.TankCollected>
     <EM.FM.ReceiveInject>从精液罐接受注入</EM.FM.ReceiveInject>
+    <EM.FM.AutoInjectToggle>允许自动灌入</EM.FM.AutoInjectToggle>
+    <EM.FM.AutoInjectToggleDesc>开启后，符合罐内瓶权限的殖民者可自动去坐灌（与骑乘同一套 AI 门槛）。</EM.FM.AutoInjectToggleDesc>
+    <EM.FM.AutoInjectOn>自动灌入：开</EM.FM.AutoInjectOn>
+    <EM.FM.AutoInjectOff>自动灌入：关</EM.FM.AutoInjectOff>
     <EM.FM.Injecting>{0}：正在灌入{1}（已 {2} 瓶）</EM.FM.Injecting>
     <EM.FM.InjectDone>{0}：已从自动椅精液罐接受 {1} 瓶。</EM.FM.InjectDone>
     <EM.FM.FailNoTank>非带罐工位</EM.FM.FailNoTank>

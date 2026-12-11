@@ -2,6 +2,7 @@ using System.Linq;
 using RimWorld;
 using Verse;
 using rjw;
+using UnityEngine;
 
 namespace rjwex;
 
@@ -13,9 +14,17 @@ public class anal_plug_def : bondage_gear_def
 	public int plug_size = 0; // 0 expandable; 1–3 S/M/L
 }
 
+public static class PluggedHediffUtil
+{
+	static HediffDef _plugged;
+
+	public static HediffDef Def
+		=> _plugged ??= DefDatabase<HediffDef>.GetNamedSilentFail("Plugged");
+}
+
 public class anal_plug_soul : bondage_gear_soul
 {
-	// rows: plug_size 0–3; cols: anus stage index 0–5 (bionic/micro…gaping)
+	// rows: plug_size 0–3; cols: 0=bionic, 1–5=natural micro…gaping
 	static readonly float[,] SeverityTable =
 	{
 		{ 0.6f, 0.6f, 0.6f, 0.6f, 0.4f, 0.4f },
@@ -36,24 +45,19 @@ public class anal_plug_soul : bondage_gear_soul
 
 			if (anusHd != null)
 			{
-				int aSize = anusHd.CurStageIndex switch
-				{
-					0 => 1,
-					1 => 2,
-					2 => 3,
-					3 => 4,
-					4 => 5,
-					5 => 5,
-					_ => 0
-				};
+				int aSize = anusHd is Hediff_ArtificialSexPart
+					? 0
+					: Mathf.Clamp(anusHd.CurStageIndex + 1, 1, 5);
 				int plug = def.plug_size;
 				if (plug < 0) plug = 0;
 				if (plug > 3) plug = 3;
-				if (aSize < 0) aSize = 0;
-				if (aSize > 5) aSize = 5;
 
-				Hediff plugged = wearer.health.AddHediff(HediffDef.Named("Plugged"), anusHd.Part);
-				plugged.Severity = SeverityTable[plug, aSize];
+				HediffDef pluggedDef = PluggedHediffUtil.Def;
+				if (pluggedDef != null)
+				{
+					Hediff plugged = wearer.health.AddHediff(pluggedDef, anusHd.Part);
+					plugged.Severity = SeverityTable[plug, aSize];
+				}
 			}
 		}
 
@@ -70,7 +74,9 @@ public class anal_plug_soul : bondage_gear_soul
 
 	public override void on_remove(Apparel gear, Pawn formerWearer)
 	{
-		Hediff hed = formerWearer.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("Plugged"));
+		HediffDef pluggedDef = PluggedHediffUtil.Def;
+		if (pluggedDef == null) return;
+		Hediff hed = formerWearer.health.hediffSet.GetFirstHediffOfDef(pluggedDef);
 		if (hed != null)
 			formerWearer.health.RemoveHediff(hed);
 	}

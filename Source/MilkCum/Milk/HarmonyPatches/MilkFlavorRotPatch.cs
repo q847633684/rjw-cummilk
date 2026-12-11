@@ -16,6 +16,8 @@ public static class MilkFlavorRotPatch
 	static MethodBase TargetMethod()
 		=> AccessTools.Method(typeof(CompRottable), "TickInterval", new[] { typeof(int) });
 
+	static bool Prepare() => TargetMethod() != null;
+
 	[HarmonyPrefix]
 	static void Prefix(CompRottable __instance, out float __state)
 	{

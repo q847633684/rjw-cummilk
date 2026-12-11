@@ -541,6 +541,10 @@
     <EM.FM.FailAnusBlocked>Anus blocked (plug or chastity)</EM.FM.FailAnusBlocked>
     <EM.FM.TankCollected>{0}: collected {1} cum bottle(s) into the autochair tank.</EM.FM.TankCollected>
     <EM.FM.ReceiveInject>Receive cum from tank</EM.FM.ReceiveInject>
+    <EM.FM.AutoInjectToggle>Allow auto-inject</EM.FM.AutoInjectToggle>
+    <EM.FM.AutoInjectToggleDesc>When on, colonists who may receive allowed tank bottles can auto-sit for injection (same AI gate as riding).</EM.FM.AutoInjectToggleDesc>
+    <EM.FM.AutoInjectOn>Auto-inject: on</EM.FM.AutoInjectOn>
+    <EM.FM.AutoInjectOff>Auto-inject: off</EM.FM.AutoInjectOff>
     <EM.FM.Injecting>{0}: injecting into {1} ({2} bottle(s))</EM.FM.Injecting>
     <EM.FM.InjectDone>{0}: received {1} bottle(s) from the autochair tank.</EM.FM.InjectDone>
     <EM.FM.FailNoTank>Not a tank mount</EM.FM.FailNoTank>

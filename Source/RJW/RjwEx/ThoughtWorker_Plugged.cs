@@ -9,7 +9,10 @@ public class ThoughtWorker_Plugged : ThoughtWorker
 	{
 		if (pawn.apparel == null) return ThoughtState.Inactive;
 
-		Hediff hed = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("Plugged"));
+		HediffDef pluggedDef = PluggedHediffUtil.Def;
+		if (pluggedDef == null) return ThoughtState.Inactive;
+
+		Hediff hed = pawn.health.hediffSet.GetFirstHediffOfDef(pluggedDef);
 		if (hed == null) return ThoughtState.Inactive;
 
 		if (hed.Severity < 0.2f) return ThoughtState.ActiveAtStage(0);

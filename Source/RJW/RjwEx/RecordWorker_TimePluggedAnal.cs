@@ -6,5 +6,8 @@ namespace rjwex;
 public class RecordWorker_TimePluggedAnal : RecordWorker
 {
 	public override bool ShouldMeasureTimeNow(Pawn pawn)
-		=> pawn.health.hediffSet.HasHediff(HediffDef.Named("Plugged"));
+	{
+		HediffDef plugged = PluggedHediffUtil.Def;
+		return plugged != null && pawn.health.hediffSet.HasHediff(plugged);
+	}
 }

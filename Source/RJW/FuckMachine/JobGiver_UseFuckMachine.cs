@@ -37,6 +37,15 @@ public class JobGiver_UseFuckMachine : ThinkNode_JobGiver
 		if (!FuckMachineAccess.HasAnyUsableOrifice(pawn))
 			return null;
 
+		// 优先自动灌入（椅上需开 allowAutoInject）
+		Building_FuckMachine inject = FuckMachineRegistry.FindInjectFor(pawn);
+		if (inject != null)
+		{
+			JobDef receiveDef = DefDatabase<JobDef>.GetNamedSilentFail("ReceiveFM");
+			if (receiveDef != null)
+				return JobMaker.MakeJob(receiveDef, inject);
+		}
+
 		Building_FuckMachine best = FuckMachineRegistry.FindFor(pawn);
 		if (best == null) return null;
 		JobDef def = DefDatabase<JobDef>.GetNamedSilentFail("UseFM");
