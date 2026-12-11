@@ -1,7 +1,9 @@
 using System.Linq;
 using Cumpilation;
+using MilkCum.Milk.Comps;
 using RimWorld;
 using rjw;
+using rjwex;
 using Verse;
 
 namespace MilkCum.RJW;
@@ -53,7 +55,7 @@ public static class FuckMachineAccess
 	}
 
 	/// <param name="requireAccessibleSeal">
-	/// true：全封精直接失败（骑乘）。false：只检解剖/塞具，封精交给 GenitalAccess（注入可 Prepare 临时开锁）。
+	/// true：全封精 + bondage 封孔直接失败（骑乘）。false：只检解剖/物理塞具，封精交给 GenitalAccess（注入可 Prepare 临时开锁）。
 	/// </param>
 	public static bool CanUseOrifice(Pawn pawn, FuckMachineOrifice orifice, out string failKey, bool requireAccessibleSeal = true)
 	{
@@ -78,7 +80,7 @@ public static class FuckMachineAccess
 				failKey = "EM.FM.FailNoVagina";
 				return false;
 			}
-			if (VaginaBlocked(pawn))
+			if (VaginaBlocked(pawn, checkBondageSeal: requireAccessibleSeal))
 			{
 				failKey = "EM.FM.FailVaginaBlocked";
 				return false;
@@ -91,7 +93,7 @@ public static class FuckMachineAccess
 			failKey = "EM.FM.FailNoAnus";
 			return false;
 		}
-		if (AnusBlocked(pawn))
+		if (AnusBlocked(pawn, checkBondageSeal: requireAccessibleSeal))
 		{
 			failKey = "EM.FM.FailAnusBlocked";
 			return false;
@@ -99,33 +101,58 @@ public static class FuckMachineAccess
 		return true;
 	}
 
-	public static bool VaginaBlocked(Pawn pawn)
+	/// <param name="checkBondageSeal">
+	/// true：贞操带等 bondage 封阴拦截（跳过临时开锁、开着的带锁吸精/组合泵）。
+	/// false：仅物理阴道塞。
+	/// </param>
+	public static bool VaginaBlocked(Pawn pawn, bool checkBondageSeal = true)
 	{
 		if (pawn?.apparel?.WornApparel == null) return false;
 		if (DefOfs.Cumpilation_Apparel_Plug != null
 			&& pawn.apparel.WornApparel.Any(a => a.def == DefOfs.Cumpilation_Apparel_Plug))
 			return true;
+		if (!checkBondageSeal) return false;
 		foreach (Apparel a in pawn.apparel.WornApparel)
 		{
-			if (a?.def is bondage_gear_def bg && bg.blocks_vagina)
-				return true;
+			if (a?.def is not bondage_gear_def bg || !bg.blocks_vagina) continue;
+			if (BondageSealIgnoredForAccess(a)) continue;
+			return true;
 		}
 		return false;
 	}
 
-	public static bool AnusBlocked(Pawn pawn)
+	/// <param name="checkBondageSeal">
+	/// true：bondage 封肛拦截（跳过临时开锁等）。false：仅 Plugged hediff / RJW anus_blocked 物理侧。
+	/// </param>
+	public static bool AnusBlocked(Pawn pawn, bool checkBondageSeal = true)
 	{
 		if (pawn == null) return false;
-		HediffDef plugged = DefDatabase<HediffDef>.GetNamedSilentFail("Plugged");
+		HediffDef plugged = PluggedHediffUtil.Def;
 		if (plugged != null && pawn.health?.hediffSet?.HasHediff(plugged) == true)
 			return true;
-		if (pawn.apparel?.WornApparel == null) return false;
-		foreach (Apparel a in pawn.apparel.WornApparel)
+		if (pawn.apparel?.WornApparel == null)
+			return checkBondageSeal && Genital_Helper.anus_blocked(pawn);
+		if (checkBondageSeal)
 		{
-			if (a?.def is bondage_gear_def bg && bg.blocks_anus)
+			foreach (Apparel a in pawn.apparel.WornApparel)
+			{
+				if (a?.def is not bondage_gear_def bg || !bg.blocks_anus) continue;
+				if (BondageSealIgnoredForAccess(a)) continue;
 				return true;
+			}
+			if (Genital_Helper.anus_blocked(pawn)) return true;
 		}
-		return Genital_Helper.anus_blocked(pawn);
+		return false;
+	}
+
+	/// <summary>临时开锁或带锁吸精泵开着：不按 bondage 封孔拦访问。</summary>
+	static bool BondageSealIgnoredForAccess(Apparel a)
+	{
+		if (a == null) return true;
+		if (RjwBondageHelper.IsTemporarilyUnlockedAny(a)) return true;
+		Comp_PortableCumPump cum = a.TryGetComp<Comp_PortableCumPump>();
+		if (cum != null && cum.IsLockedPump && cum.AutoPump) return true;
+		return false;
 	}
 
 	public static bool HasAnyUsableOrifice(Pawn pawn)

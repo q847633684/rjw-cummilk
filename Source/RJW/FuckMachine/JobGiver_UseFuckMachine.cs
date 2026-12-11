@@ -34,10 +34,8 @@ public class JobGiver_UseFuckMachine : ThinkNode_JobGiver
 			return null;
 		if (!(pawn.Faction?.IsPlayer ?? false) && !pawn.IsPrisonerOfColony)
 			return null;
-		if (!FuckMachineAccess.HasAnyUsableOrifice(pawn))
-			return null;
 
-		// 优先自动灌入（椅上需开 allowAutoInject）
+		// 自动灌入先于骑乘孔位硬检：持钥封具走 CanStartInject（requireAccessibleSeal: false）
 		Building_FuckMachine inject = FuckMachineRegistry.FindInjectFor(pawn);
 		if (inject != null)
 		{
@@ -45,6 +43,9 @@ public class JobGiver_UseFuckMachine : ThinkNode_JobGiver
 			if (receiveDef != null)
 				return JobMaker.MakeJob(receiveDef, inject);
 		}
+
+		if (!FuckMachineAccess.HasAnyUsableOrifice(pawn))
+			return null;
 
 		Building_FuckMachine best = FuckMachineRegistry.FindFor(pawn);
 		if (best == null) return null;
