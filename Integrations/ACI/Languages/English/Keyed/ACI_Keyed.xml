@@ -40,6 +40,7 @@
 	<ACI.SettingsMoodThoughtsTooltip>Enables mood thoughts related to bloodline genes and kin partners.</ACI.SettingsMoodThoughtsTooltip>
 	<ACI.SettingsMeditationLabel>Enable bloodline meditation modifiers (Royalty)</ACI.SettingsMeditationLabel>
 	<ACI.SettingsMeditationTooltip>Allows Strong Blood and Inbred genes to affect psyfocus meditation.</ACI.SettingsMeditationTooltip>
+	<ACI.SettingsAtLeastOneRelationshipMessage>At least one kin relationship type must remain enabled.</ACI.SettingsAtLeastOneRelationshipMessage>
 
 	<ACI.StrongBloodNotificationTitle>Strong Blood</ACI.StrongBloodNotificationTitle>
 	<ACI.StrongBloodNotificationText>{0} was born with strong blood.</ACI.StrongBloodNotificationText>

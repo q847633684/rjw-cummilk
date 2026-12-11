@@ -44,6 +44,7 @@
 	<ACI.SettingsMoodThoughtsTooltip>开启血统基因及亲属伴侣相关的心情思绪。</ACI.SettingsMoodThoughtsTooltip>
 	<ACI.SettingsMeditationLabel>启用血统冥想修正（Royalty）</ACI.SettingsMeditationLabel>
 	<ACI.SettingsMeditationTooltip>允许纯血与近亲基因影响精神力冥想效率。</ACI.SettingsMeditationTooltip>
+	<ACI.SettingsAtLeastOneRelationshipMessage>至少需要启用一种亲属恋爱关系。</ACI.SettingsAtLeastOneRelationshipMessage>
 
 	<!-- 基因（精确匹配 GeneStringKey） -->
 	<ACI.InbredGeneLabel>近亲（一代）</ACI.InbredGeneLabel>
