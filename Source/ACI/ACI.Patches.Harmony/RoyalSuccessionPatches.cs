@@ -12,11 +12,18 @@ namespace ACI.Patches.Harmony;
 
 public static class RoyalSuccessionPatches
 {
+	private static bool _initialized;
+
 	[HarmonyPatch]
 	public static class Patch_GetSuccessor
 	{
 		public static bool Prepare()
 		{
+			if (!_initialized)
+			{
+				_initialized = true;
+				Initialize();
+			}
 			if (IsVIEMemesActive)
 			{
 				return _getSuccessorMethod != null;
@@ -84,8 +91,10 @@ public static class RoyalSuccessionPatches
 
 		public static IEnumerable<Pawn> GetSuccessionCandidates(Pawn currentRuler, Precept_Role role)
 		{
+			if (currentRuler?.Map?.mapPawns == null)
+				return Enumerable.Empty<Pawn>();
 			return from p in currentRuler.Map.mapPawns.FreeColonistsAndPrisonersSpawned
-				where p != currentRuler && p.Ideo == currentRuler.Ideo && !p.Dead && p.RaceProps.Humanlike && CanHoldRole(p, role)
+				where p != null && p != currentRuler && p.Ideo == currentRuler.Ideo && !p.Dead && p.RaceProps?.Humanlike == true && CanHoldRole(p, role)
 				where FamilyUtility.IsParentOf(currentRuler, p)
 				select p;
 		}

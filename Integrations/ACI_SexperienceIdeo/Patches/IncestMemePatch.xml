@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Patch>
-
-	<!-- Simply changes the meme group -->
-  <Operation Class="PatchOperationReplace">
-    <xpath>/Defs/MemeDef[defName="ACI_IncestuousMeme"]/groupDef</xpath>
-    <value>
-      <groupDef>SexualDissolutely</groupDef>
-    </value>
-  </Operation>
-
+	<!-- Simply changes the meme group (guarded if Biotech/Ideology disabled) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/MemeDef[defName="ACI_IncestuousMeme"]/groupDef</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/MemeDef[defName="ACI_IncestuousMeme"]/groupDef</xpath>
+			<value>
+				<groupDef>SexualDissolutely</groupDef>
+			</value>
+		</match>
+	</Operation>
 </Patch>

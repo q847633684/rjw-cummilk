@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-	<MemeDef>
+	<MemeDef MayRequire="Ludeon.RimWorld.Ideology">
 		<defName>ACI_IncestuousMeme</defName>
 		<label>Incestuous</label>
 		<description>The lineage must remain pure. True nobility and power are preserved only through the family line, carrying on the sacred legacy of our ancestors within ourselves.</description>

@@ -45,6 +45,7 @@ public static class ModInitializer
     {
         DefStringUpdater.ApplyThemeToStrings();
         LoreThemeManager.ApplyCurrentTheme();
+        ACI.Systems.Ideology.PreceptVisibilityManager.Initialize();
     }
 
     private static bool AreDefsLoaded()

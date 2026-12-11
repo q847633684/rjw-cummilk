@@ -23,42 +23,25 @@ public static class GeneticPatches
     })]
     public static class Patch_Pawn_GeneTracker_AddGene
     {
-        private static GeneDef? SwapInbredGene(GeneDef originalGeneDef)
+        [HarmonyPrefix]
+        public static bool Prefix(ref GeneDef geneDef)
         {
-            if (originalGeneDef?.defName != "Inbred")
+            if (geneDef?.defName != "Inbred")
             {
-                return originalGeneDef;
+                return true;
             }
             ACIModSettings settings = ACIMod.Settings;
-            if (settings == null)
+            if (settings == null || !settings.enableInbredGene)
             {
-                return null;
+                return false;
             }
-            if (!settings.enableInbredGene)
+            GeneDef? replacement = BloodlineUtility.GetInbredGeneDef();
+            if (replacement == null)
             {
-                return null;
+                return false;
             }
-            return BloodlineUtility.GetInbredGeneDef();
-        }
-
-        public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
-        {
-            bool patched = false;
-            foreach (CodeInstruction instruction in instructions)
-            {
-                if (!patched && instruction.opcode == OpCodes.Ldarg_1)
-                {
-                    yield return new CodeInstruction(OpCodes.Ldarg_1, (object)null);
-                    yield return new CodeInstruction(OpCodes.Call, (object)AccessTools.Method(typeof(Patch_Pawn_GeneTracker_AddGene), "SwapInbredGene", (Type[])null, (Type[])null));
-                    yield return new CodeInstruction(OpCodes.Starg_S, (object)1);
-                    yield return new CodeInstruction(OpCodes.Ldarg_1, (object)null);
-                    patched = true;
-                }
-                else
-                {
-                    yield return instruction;
-                }
-            }
+            geneDef = replacement;
+            return true;
         }
     }
 

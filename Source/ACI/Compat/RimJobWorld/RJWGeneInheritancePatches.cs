@@ -17,10 +17,11 @@ namespace RimJobWorld_Integration
         [HarmonyPostfix]
         public static void AddGenes(Pawn mother, Pawn dad, ref Hediff_BasePregnancy __instance)
         {
-            LogUtility.DebugInfo($"Calculating RJW gene inheritance for the children of {mother.LabelShort} and {dad.LabelShort}");
+            if (__instance?.babies == null) return;
+            LogUtility.DebugInfo($"Calculating RJW gene inheritance for the children of {mother?.LabelShort ?? "null"} and {dad?.LabelShort ?? "null"}");
             foreach (Pawn baby in __instance.babies)
             {
-                if (baby.RaceProps.Humanlike)
+                if (baby?.RaceProps?.Humanlike == true)
                 {
                     if (baby.genes == null)
                     {
@@ -58,14 +59,15 @@ namespace RimJobWorld_Integration
                     {
                         InheritanceCalculator inheritanceCalculator = new InheritanceCalculator();
                         ACIModSettings settings = ACIMod.Settings;
-                        bloodlineGeneToAssign = inheritanceCalculator.GetBloodlineGeneToAssign(mother, dad, settings.enableInbredGene, settings.enableStrongBloodGene, settings.inheritanceMode, ACIMod.PreceptHandler);
+                        if (settings != null)
+                            bloodlineGeneToAssign = inheritanceCalculator.GetBloodlineGeneToAssign(mother, dad, settings.enableInbredGene, settings.enableStrongBloodGene, settings.inheritanceMode, ACIMod.PreceptHandler);
                     }
 
                     // Assign the gene
                     if (bloodlineGeneToAssign != null)
                     {
                         baby.genes.AddGene(bloodlineGeneToAssign, false);
-                        LogUtility.DebugInfo("Assigned bloodline gene " + bloodlineGeneToAssign.defName + " to RJW Pregnancy for pawn " + mother.LabelShort);
+                        LogUtility.DebugInfo("Assigned bloodline gene " + bloodlineGeneToAssign.defName + " to RJW Pregnancy for pawn " + (mother?.LabelShort ?? "null"));
                     }
                 }
             }

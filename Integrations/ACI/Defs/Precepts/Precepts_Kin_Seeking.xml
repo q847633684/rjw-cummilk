@@ -1,12 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-	<IssueDef>
+	<IssueDef MayRequire="Ludeon.RimWorld.Ideology">
 		<defName>ACI_Kin_Seeking</defName>
 		<label>@ACI_KIN_SEEKING_ISSUE_LABEL@</label>
 		<iconPath>UI/Icons/Issues/ACI_Kin_Seeking</iconPath>
 	</IssueDef>
 
-	<PreceptDef>
+	<PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
 		<defName>ACI_Kin_Seeking_Rare</defName>
 		<label>@ACI_KIN_SEEKING_RARE_LABEL@</label>
 		<description>@ACI_KIN_SEEKING_RARE_DESC@</description>
@@ -16,7 +16,7 @@
 		<defaultSelectionWeight>1</defaultSelectionWeight>
 	</PreceptDef>
 
-	<PreceptDef>
+	<PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
 		<defName>ACI_Kin_Seeking_Uncommon</defName>
 		<label>@ACI_KIN_SEEKING_UNCOMMON_LABEL@</label>
 		<description>@ACI_KIN_SEEKING_UNCOMMON_DESC@</description>
@@ -26,7 +26,7 @@
 		<defaultSelectionWeight>0</defaultSelectionWeight>
 	</PreceptDef>
 
-	<PreceptDef>
+	<PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
 		<defName>ACI_Kin_Seeking_Common</defName>
 		<label>@ACI_KIN_SEEKING_COMMON_LABEL@</label>
 		<description>@ACI_KIN_SEEKING_COMMON_DESC@</description>
@@ -36,7 +36,7 @@
 		<defaultSelectionWeight>0</defaultSelectionWeight>
 	</PreceptDef>
 
-	<PreceptDef>
+	<PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
 		<defName>ACI_Kin_Seeking_Favored</defName>
 		<label>@ACI_KIN_SEEKING_FAVORED_LABEL@</label>
 		<description>@ACI_KIN_SEEKING_FAVORED_DESC@</description>

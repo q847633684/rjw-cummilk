@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-    <IssueDef>
+    <IssueDef MayRequire="Ludeon.RimWorld.Ideology">
         <defName>ACI_Kinship_Preference</defName>
         <label>@ACI_KINSHIP_PREFERENCE_ISSUE_LABEL@</label>
         <iconPath>UI/Icons/Issues/ACI_Kinship_Preference</iconPath>
     </IssueDef>
 
-    <PreceptDef>
+    <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
         <defName>ACI_Kinship_Preference_Open</defName>
         <label>@ACI_KINSHIP_PREFERENCE_OPEN_LABEL@</label>
         <description>@ACI_KINSHIP_PREFERENCE_OPEN_DESC@</description>
@@ -15,7 +15,7 @@
         <displayOrderInIssue>10</displayOrderInIssue>
     </PreceptDef>
 
-    <PreceptDef>
+    <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
         <defName>ACI_Kinship_Preference_Close</defName>
         <label>@ACI_KINSHIP_PREFERENCE_CLOSE_LABEL@</label>
         <description>@ACI_KINSHIP_PREFERENCE_CLOSE_DESC@</description>
@@ -24,7 +24,7 @@
         <displayOrderInIssue>20</displayOrderInIssue>
     </PreceptDef>
 
-    <PreceptDef>
+    <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
         <defName>ACI_Kinship_Preference_Distant</defName>
         <label>@ACI_KINSHIP_PREFERENCE_DISTANT_LABEL@</label>
         <description>@ACI_KINSHIP_PREFERENCE_DISTANT_DESC@</description>
@@ -33,7 +33,7 @@
         <displayOrderInIssue>30</displayOrderInIssue>
     </PreceptDef>
 
-    <PreceptDef>
+    <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
         <defName>ACI_Kinship_Preference_Equal</defName>
         <label>@ACI_KINSHIP_PREFERENCE_EQUAL_LABEL@</label>
         <description>@ACI_KINSHIP_PREFERENCE_EQUAL_DESC@</description>
@@ -42,7 +42,7 @@
         <displayOrderInIssue>40</displayOrderInIssue>
     </PreceptDef>
 
-    <PreceptDef>
+    <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
         <defName>ACI_Kinship_Preference_Generational</defName>
         <label>@ACI_KINSHIP_PREFERENCE_GENERATIONAL_LABEL@</label>
         <description>@ACI_KINSHIP_PREFERENCE_GENERATIONAL_DESC@</description>

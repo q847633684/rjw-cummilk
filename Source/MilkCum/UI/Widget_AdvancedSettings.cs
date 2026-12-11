@@ -414,6 +414,11 @@ public class Widget_AdvancedSettings
 			Rect content = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 45f);
 			ACI.Core.Mod.ACIMod.Settings.DoWindowContents(content);
 		}
+		public override void PostClose()
+		{
+			base.PostClose();
+			ACI.Systems.Ideology.PreceptVisibilityManager.Refresh();
+		}
 	}
 
 	private void DrawRjwBlock(Listing_Standard list, QuickSearchFilter filter)

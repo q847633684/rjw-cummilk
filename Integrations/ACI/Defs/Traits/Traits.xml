@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 
 <Defs>
-	<TraitDef>
+	<TraitDef MayRequire="rim.job.world">
 		<defName>ACI_Incestuous</defName>
 		<commonality>0.05</commonality>
 		<commonalityFemale>0.01</commonalityFemale>

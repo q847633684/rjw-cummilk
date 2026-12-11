@@ -1,116 +1,38 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <Patch>
-	<!-- Remove opinion offsets -->
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "Parent"]/incestOpinionOffset</xpath>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "Child"]/incestOpinionOffset</xpath>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "Sibling"]/incestOpinionOffset</xpath>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "HalfSibling"]/incestOpinionOffset</xpath>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "Cousin"]/incestOpinionOffset</xpath>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "UncleOrAunt"]/incestOpinionOffset</xpath>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "ParentBirth"]/incestOpinionOffset</xpath>
+	<!-- Remove opinion offsets (conditional to avoid errors if another mod already removed them) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/PawnRelationDef[defName="Parent" or defName="Child" or defName="Sibling" or defName="HalfSibling" or defName="Cousin" or defName="UncleOrAunt" or defName="ParentBirth"]/incestOpinionOffset</xpath>
+		<match Class="PatchOperationRemove">
+			<xpath>Defs/PawnRelationDef[defName="Parent" or defName="Child" or defName="Sibling" or defName="HalfSibling" or defName="Cousin" or defName="UncleOrAunt" or defName="ParentBirth"]/incestOpinionOffset</xpath>
+		</match>
 	</Operation>
 
 	<!-- Remove romance chance factors -->
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "Parent"]/romanceChanceFactor</xpath>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "Child"]/romanceChanceFactor</xpath>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "Sibling"]/romanceChanceFactor</xpath>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "HalfSibling"]/romanceChanceFactor</xpath>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "Grandparent"]/romanceChanceFactor</xpath>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "Grandchild"]/romanceChanceFactor</xpath>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "NephewOrNiece"]/romanceChanceFactor</xpath>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "UncleOrAunt"]/romanceChanceFactor</xpath>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "Cousin"]/romanceChanceFactor</xpath>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "GreatGrandparent"]/romanceChanceFactor</xpath>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "GreatGrandchild"]/romanceChanceFactor</xpath>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "GranduncleOrGrandaunt"]/romanceChanceFactor</xpath>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "GrandnephewOrGrandniece"]/romanceChanceFactor</xpath>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "CousinOnceRemoved"]/romanceChanceFactor</xpath>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "SecondCousin"]/romanceChanceFactor</xpath>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "Kin"]/romanceChanceFactor</xpath>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/PawnRelationDef[defName = "ParentBirth"]/romanceChanceFactor</xpath>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/PawnRelationDef[defName="Parent" or defName="Child" or defName="Sibling" or defName="HalfSibling" or defName="Grandparent" or defName="Grandchild" or defName="NephewOrNiece" or defName="UncleOrAunt" or defName="Cousin" or defName="GreatGrandparent" or defName="GreatGrandchild" or defName="GranduncleOrGrandaunt" or defName="GrandnephewOrGrandniece" or defName="CousinOnceRemoved" or defName="SecondCousin" or defName="Kin" or defName="ParentBirth"]/romanceChanceFactor</xpath>
+		<match Class="PatchOperationRemove">
+			<xpath>Defs/PawnRelationDef[defName="Parent" or defName="Child" or defName="Sibling" or defName="HalfSibling" or defName="Grandparent" or defName="Grandchild" or defName="NephewOrNiece" or defName="UncleOrAunt" or defName="Cousin" or defName="GreatGrandparent" or defName="GreatGrandchild" or defName="GranduncleOrGrandaunt" or defName="GrandnephewOrGrandniece" or defName="CousinOnceRemoved" or defName="SecondCousin" or defName="Kin" or defName="ParentBirth"]/romanceChanceFactor</xpath>
+		</match>
 	</Operation>
 
 	<!-- Disable vanilla inbred gene inheritance -->
-	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/PawnRelationDef[defName = "Parent"]/inbredChanceOnChild</xpath>
-		<value>
-			<inbredChanceOnChild>0</inbredChanceOnChild>
-		</value>
-	</Operation>
-	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/PawnRelationDef[defName = "Child"]/inbredChanceOnChild</xpath>
-		<value>
-			<inbredChanceOnChild>0</inbredChanceOnChild>
-		</value>
-	</Operation>
-	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/PawnRelationDef[defName = "Sibling"]/inbredChanceOnChild</xpath>
-		<value>
-			<inbredChanceOnChild>0</inbredChanceOnChild>
-		</value>
-	</Operation>
-	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/PawnRelationDef[defName = "HalfSibling"]/inbredChanceOnChild</xpath>
-		<value>
-			<inbredChanceOnChild>0</inbredChanceOnChild>
-		</value>
-	</Operation>
-	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/PawnRelationDef[defName = "ParentBirth"]/inbredChanceOnChild</xpath>
-		<value>
-			<inbredChanceOnChild>0</inbredChanceOnChild>
-		</value>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/PawnRelationDef[defName="Parent" or defName="Child" or defName="Sibling" or defName="HalfSibling" or defName="ParentBirth"]/inbredChanceOnChild</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>Defs/PawnRelationDef[defName="Parent" or defName="Child" or defName="Sibling" or defName="HalfSibling" or defName="ParentBirth"]/inbredChanceOnChild</xpath>
+			<value>
+				<inbredChanceOnChild>0</inbredChanceOnChild>
+			</value>
+		</match>
 	</Operation>
 
 	<!-- Remove thought def -->
-	<Operation Class="PatchOperationRemove">
-		<xpath>Defs/ThoughtDef[defName = "Incestuous"]</xpath>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThoughtDef[defName="Incestuous"]</xpath>
+		<match Class="PatchOperationRemove">
+			<xpath>Defs/ThoughtDef[defName="Incestuous"]</xpath>
+		</match>
 	</Operation>
 
 	<!-- Disable vanilla inbred gene from appearing in gene sets -->
