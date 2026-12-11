@@ -230,7 +230,8 @@ public partial class CompEquallyMilkable : CompMilkable
             * MenstruationIntegration.GetFlowMultiplier(Pawn)
             * GonadzIntegration.GetEstrogenFlowMultiplier(Pawn)
             * EqualMilkingSettings.defaultFlowMultiplierForHumanlike
-            * LactationPhysiologyHelper.GetFlowMultiplier(Pawn, this);
+            * LactationPhysiologyHelper.GetFlowMultiplier(Pawn, this)
+            * DubsBadHygieneIntegration.GetThirstFlowMultiplier(Pawn);
         entries ??= Pawn.GetBreastPoolEntries();
         if (adaptMult < 0f)
         {
@@ -242,6 +243,8 @@ public partial class CompEquallyMilkable : CompMilkable
         float overflowTotal = 0f;
         // 饥饿停产：停进水，不冻死后台生理（回缩/喷乳/耐受/满池/炎症/退奶）
         float flowPerTickScale = hungerFactor <= 0f ? 0f : basePerDay / 60000f * deltaTicks;
+        if (flowPerTickScale > 0f)
+            DubsBadHygieneIntegration.ConsumeThirstForMilkProduction(Pawn, flowPerTickScale);
         SyncLeftRightFromBreastFullness(entries);
         // 喷乳反射 R：按侧生效；Δt 分钟 = deltaTicks/60；validKeys 复用本步 entries
         if (EqualMilkingSettings.enableLetdownReflex)

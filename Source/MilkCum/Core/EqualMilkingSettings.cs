@@ -77,6 +77,10 @@ internal partial class EqualMilkingSettings : ModSettings
 	public static bool enableHotSpringHygieneBonus = true;
 	// 乳腺炎/堵塞：卫生触发是否与 Dubs Bad Hygiene 联动（有 DBH 时用 Hygiene 需求，否则用房间清洁度）
 	public static bool useDubsBadHygieneForMastitis = true;
+	public static bool enableDbhThirstBladder = true;
+	public static bool enableDbhHotSpringDeep = true;
+	public static bool enableDbhHygieneFeedback = true;
+	public static bool enableDbhSewagePush = true;
 	// 乳腺炎可配置：是否启用、基准 MTB（天）、满池过久风险系数、卫生风险系数
 	// 耐受对泌乳效率的影响：关闭则 E_tol 恒为 1；指数控制曲线（1=线性）
 	// 建议 13：收拢为 MilkRiskSettings，便于序列化与 UI 分组；对外仍用静态属性
@@ -284,6 +288,10 @@ internal partial class EqualMilkingSettings : ModSettings
 		Scribe_Values.Look(ref enableQuirksLactationBridge, "EM.EnableQuirksLactationBridge", true);
 		Scribe_Values.Look(ref enableHotSpringHygieneBonus, "EM.EnableHotSpringHygieneBonus", true);
 		Scribe_Values.Look(ref useDubsBadHygieneForMastitis, "EM.UseDubsBadHygieneForMastitis", true);
+		Scribe_Values.Look(ref enableDbhThirstBladder, "EM.EnableDbhThirstBladder", true);
+		Scribe_Values.Look(ref enableDbhHotSpringDeep, "EM.EnableDbhHotSpringDeep", true);
+		Scribe_Values.Look(ref enableDbhHygieneFeedback, "EM.EnableDbhHygieneFeedback", true);
+		Scribe_Values.Look(ref enableDbhSewagePush, "EM.EnableDbhSewagePush", true);
 		Scribe_Deep.Look(ref _risk, "EM.MilkRiskSettings");
 		if (_risk == null) _risk = new MilkRiskSettings();
 		Scribe_Values.Look(ref enableToleranceDynamic, "EM.EnableToleranceDynamic", false);

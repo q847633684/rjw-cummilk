@@ -246,6 +246,9 @@ public partial class CompEquallyMilkable : CompMilkable
                 MilkCum.RJW.RjwBondageHelper.TickLockedLeak(leakPawn);
         }
 
+        if (parent.IsHashIntervalTick(250) && parent is Pawn dbhPawn)
+            DubsBadHygieneIntegration.OnPawnRareTick(dbhPawn, this);
+
         if (!parent.IsHashIntervalTick(60)) { return; }
         // 每 60 tick：乳池条目只取一次，后续适应/硬顶/进水复用
         List<BreastPoolEntry> tickEntries = null;

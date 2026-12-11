@@ -1,5 +1,12 @@
-using MilkCum.Core;
+using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
+using Cumpilation.Bukkake;
+using Cumpilation.Cumflation;
+using Cumpilation.Leaking;
+using MilkCum.Core;
+using MilkCum.Milk.Comps;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -23,10 +30,16 @@ public static class DubsBadHygieneIntegration
 	}
 
 	private static NeedDef _cachedHygieneNeedDef;
+	private static NeedDef _cachedThirstNeedDef;
+	private static NeedDef _cachedBladderNeedDef;
 	private static bool _cachedResolved;
 	private static bool _warnedMissingNeed;
 	private static bool _warnedMissingPawnNeed;
 	private static bool? _cachedModPresent;
+
+	private static readonly Dictionary<int, float> _lastBladderPct = new();
+	private static readonly Dictionary<int, float> _lastHygienePct = new();
+	private static readonly Dictionary<int, int> _lastHygienePenaltyTick = new();
 
 	/// <summary>是否检测到已启用的 DBH（全版或 Lite）。须用 IsActive，勿用 GetModWithIdentifier（已安装未启用也会非 null）。结果缓存（运行期 Mod 列表不变）。</summary>
 	public static bool IsDubsBadHygieneModPresent()
@@ -165,7 +178,248 @@ public static class DubsBadHygieneIntegration
 		if (_cachedHygieneNeedDef == null && IsDubsBadHygieneModPresent())
 		{
 			_cachedHygieneNeedDef = DefDatabase<NeedDef>.AllDefs.FirstOrDefault(d =>
-				d.defName != null && d.defName.IndexOf("Hygiene", System.StringComparison.OrdinalIgnoreCase) >= 0);
+				d.defName != null && d.defName.IndexOf("Hygiene", StringComparison.OrdinalIgnoreCase) >= 0);
+		}
+		_cachedThirstNeedDef = DefDatabase<NeedDef>.GetNamedSilentFail("DBHThirst")
+			?? DefDatabase<NeedDef>.GetNamedSilentFail("Thirst");
+		_cachedBladderNeedDef = DefDatabase<NeedDef>.GetNamedSilentFail("Bladder")
+			?? DefDatabase<NeedDef>.GetNamedSilentFail("DBHBladder");
+	}
+
+	// ─── 模块 A：口渴 / 膀胱联动 ──────────────────────────────────────────────
+
+	/// <summary>产奶耗水：按本次产奶量微幅扣减 DBH Thirst，单次封顶防秒渴。</summary>
+	public static void ConsumeThirstForMilkProduction(Pawn pawn, float milkUnits)
+	{
+		if (!EqualMilkingSettings.enableDbhThirstBladder || pawn?.needs == null || milkUnits <= 0f) return;
+		EnsureResolved();
+		if (_cachedThirstNeedDef == null) return;
+		Need thirst = pawn.needs.TryGetNeed(_cachedThirstNeedDef);
+		if (thirst == null) return;
+		float delta = Mathf.Min(0.03f, milkUnits * 0.015f);
+		thirst.CurLevelPercentage = Mathf.Clamp01(thirst.CurLevelPercentage - delta);
+	}
+
+	/// <summary>缺水限速：Thirst &lt; 20% 时泌乳流速 ×0.75。</summary>
+	public static float GetThirstFlowMultiplier(Pawn pawn)
+	{
+		if (!EqualMilkingSettings.enableDbhThirstBladder || pawn?.needs == null) return 1f;
+		EnsureResolved();
+		if (_cachedThirstNeedDef == null) return 1f;
+		Need thirst = pawn.needs.TryGetNeed(_cachedThirstNeedDef);
+		if (thirst == null) return 1f;
+		return thirst.CurLevelPercentage < 0.20f ? 0.75f : 1f;
+	}
+
+	/// <summary>饮奶 / 乳制品补水：液态奶 +0.30，加工乳制品 +0.15。</summary>
+	public static void RestoreThirstFromMilkIngest(Pawn pawn, Thing product)
+	{
+		if (!EqualMilkingSettings.enableDbhThirstBladder || pawn?.needs == null || product?.def?.defName == null) return;
+		EnsureResolved();
+		if (_cachedThirstNeedDef == null) return;
+		Need thirst = pawn.needs.TryGetNeed(_cachedThirstNeedDef);
+		if (thirst == null) return;
+
+		string n = product.def.defName;
+		float restore = 0f;
+		if (n == "Milk" || n == "EM_HumanMilk" || n == "EM_PhytokinSapMilk" || n == "EM_FungoidSporeMilk"
+			|| n.IndexOf("Milk", StringComparison.OrdinalIgnoreCase) >= 0)
+		{
+			restore = (n.IndexOf("Yogurt", StringComparison.OrdinalIgnoreCase) >= 0
+				|| n.IndexOf("Cheese", StringComparison.OrdinalIgnoreCase) >= 0
+				|| n.IndexOf("Mash", StringComparison.OrdinalIgnoreCase) >= 0)
+				? 0.15f : 0.30f;
+		}
+		if (restore > 0f)
+			thirst.CurLevelPercentage = Mathf.Clamp01(thirst.CurLevelPercentage + restore);
+	}
+
+	// ─── 模块 B：温泉深度联动 ────────────────────────────────────────────────
+
+	/// <summary>小人是否正处于温泉房内并正在泡温泉（或站在温泉格上）。</summary>
+	public static bool IsPawnInHotSpring(Pawn pawn)
+	{
+		if (!EqualMilkingSettings.enableDbhHotSpringDeep || pawn == null || !pawn.Spawned) return false;
+		Room room = pawn.GetRoom();
+		if (room == null || !RoomHasHotSpring(room)) return false;
+		string jobName = pawn.CurJobDef?.defName;
+		if (jobName != null && (jobName.IndexOf("HotSpring", StringComparison.OrdinalIgnoreCase) >= 0
+			|| jobName.IndexOf("Bath", StringComparison.OrdinalIgnoreCase) >= 0
+			|| jobName.IndexOf("Soak", StringComparison.OrdinalIgnoreCase) >= 0))
+			return true;
+		if (pawn.Map != null)
+		{
+			List<Thing> things = pawn.Position.GetThingList(pawn.Map);
+			for (int i = 0; i < things.Count; i++)
+			{
+				string dn = things[i]?.def?.defName;
+				if (dn != null && dn.IndexOf("HotSpring", StringComparison.OrdinalIgnoreCase) >= 0)
+					return true;
+			}
+		}
+		return false;
+	}
+
+	// ─── 模块 C：卫生双向反馈 + RareTick 统一调度 ────────────────────────────
+
+	/// <summary>溢奶/漏精/踩污物时带冷却微幅扣减 Hygiene Need。</summary>
+	public static void ApplyFluidHygienePenalty(Pawn pawn, float amount)
+	{
+		if (!EqualMilkingSettings.enableDbhHygieneFeedback || pawn?.needs == null || amount <= 0f) return;
+		EnsureResolved();
+		if (_cachedHygieneNeedDef == null) return;
+		int now = Find.TickManager?.TicksGame ?? 0;
+		if (_lastHygienePenaltyTick.TryGetValue(pawn.thingIDNumber, out int last) && now - last < 1000)
+			return;
+		Need hygiene = pawn.needs.TryGetNeed(_cachedHygieneNeedDef);
+		if (hygiene == null) return;
+		_lastHygienePenaltyTick[pawn.thingIDNumber] = now;
+		hygiene.CurLevelPercentage = Mathf.Clamp01(hygiene.CurLevelPercentage - amount);
+	}
+
+	/// <summary>
+	/// 在 CompEquallyMilkable.CompTickRare 中调用：
+	/// 1) 膀胱大幅回升（刚用过马桶）→ 顺带排出部分 Cumflation / Stuffing；
+	/// 2) 卫生大幅回升（刚淋浴/泡澡）→ 顺带清除 Bukkake 并轻微减炎；
+	/// 3) 站在人奶污物格上 → 微幅扣卫生；
+	/// 4) 泡温泉 → 加速减炎、极度胀奶/充盈低概率漏液。
+	/// </summary>
+	public static void OnPawnRareTick(Pawn pawn, CompEquallyMilkable milkComp)
+	{
+		if (pawn == null || !pawn.Spawned || pawn.needs == null || !IsDubsBadHygieneModPresent()) return;
+		EnsureResolved();
+		int id = pawn.thingIDNumber;
+
+		// 1) 如厕顺带泄精（Bladder 突升 >= +0.25）
+		if (EqualMilkingSettings.enableDbhThirstBladder && _cachedBladderNeedDef != null)
+		{
+			Need bladder = pawn.needs.TryGetNeed(_cachedBladderNeedDef);
+			if (bladder != null)
+			{
+				float cur = bladder.CurLevelPercentage;
+				if (_lastBladderPct.TryGetValue(id, out float prev) && cur - prev >= 0.25f)
+					TryPassiveToiletDeflate(pawn);
+				_lastBladderPct[id] = cur;
+			}
+		}
+
+		// 2) 淋浴/泡澡清 Bukkake 并减炎（Hygiene 突升 >= +0.18）
+		if (EqualMilkingSettings.enableDbhHygieneFeedback && _cachedHygieneNeedDef != null)
+		{
+			Need hygiene = pawn.needs.TryGetNeed(_cachedHygieneNeedDef);
+			if (hygiene != null)
+			{
+				float cur = hygiene.CurLevelPercentage;
+				if (_lastHygienePct.TryGetValue(id, out float prev) && cur - prev >= 0.18f)
+					TryWashBukkakeAndEaseMastitis(pawn);
+				_lastHygienePct[id] = cur;
+			}
+
+			// 3) 踩在人奶污物格上扣卫生
+			if (pawn.Map != null && EMDefOf.EM_HumanMilkFilth != null)
+			{
+				List<Thing> things = pawn.Position.GetThingList(pawn.Map);
+				for (int i = 0; i < things.Count; i++)
+				{
+					if (things[i]?.def == EMDefOf.EM_HumanMilkFilth)
+					{
+						ApplyFluidHygienePenalty(pawn, 0.015f);
+						break;
+					}
+				}
+			}
+		}
+
+		// 4) 泡温泉理疗 & 低概率漏液
+		if (EqualMilkingSettings.enableDbhHotSpringDeep && IsPawnInHotSpring(pawn))
+		{
+			EaseMastitisSlightly(pawn, 0.015f);
+			if (milkComp != null && milkComp.Fullness >= milkComp.maxFullness * 0.90f
+				&& !GenitalAccess.WearerHasAccessGate(pawn) && Rand.Chance(0.02f))
+			{
+				if (EMDefOf.EM_HumanMilkFilth != null)
+					FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, EMDefOf.EM_HumanMilkFilth);
+			}
+		}
+	}
+
+	static void TryPassiveToiletDeflate(Pawn pawn)
+	{
+		if (pawn?.health?.hediffSet == null) return;
+		if (pawn.TryGetComp(out Comp_SealCum sealComp) && !sealComp.CanStartDeflateJob()) return;
+		if (GenitalAccess.ShouldFail(pawn, pawn)) return;
+
+		Hediff cumf = pawn.health.hediffSet.GetFirstHediffOfDef(Cumpilation.DefOfs.Cumpilation_Cumflation);
+		if (cumf != null && cumf.Severity > 0.1f)
+		{
+			cumf.Severity = Mathf.Max(0f, cumf.Severity - 0.25f);
+			if (cumf.Severity <= 0.001f) pawn.health.RemoveHediff(cumf);
+		}
+		Hediff stuff = StuffingUtility.GetAllSharedSeverityHediffsInPawn(pawn)
+			.FirstOrDefault(h => h != null && h.Severity > 0.1f);
+		if (stuff != null)
+		{
+			stuff.Severity = Mathf.Max(0f, stuff.Severity - 0.25f);
+			if (stuff.Severity <= 0.001f) pawn.health.RemoveHediff(stuff);
+		}
+	}
+
+	static void TryWashBukkakeAndEaseMastitis(Pawn pawn)
+	{
+		if (pawn?.health?.hediffSet == null) return;
+		List<Hediff> splashes = pawn.health.hediffSet.hediffs
+			.Where(h => BukkakeUtility.IsSplashHediff(h))
+			.ToList();
+		for (int i = 0; i < splashes.Count; i++)
+			pawn.health.RemoveHediff(splashes[i]);
+		EaseMastitisSlightly(pawn, 0.01f);
+	}
+
+	static void EaseMastitisSlightly(Pawn pawn, float delta)
+	{
+		if (pawn?.health?.hediffSet == null || EMDefOf.EM_Mastitis == null) return;
+		Hediff mastitis = pawn.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_Mastitis);
+		if (mastitis != null && mastitis.Severity > 0f && mastitis.Severity < 0.7f)
+		{
+			mastitis.Severity = Mathf.Max(0f, mastitis.Severity - delta);
+			if (mastitis.Severity <= 0.001f) pawn.health.RemoveHediff(mastitis);
+		}
+	}
+
+	// ─── 模块 D：污水管网排污反射软桥 ────────────────────────────────────────
+
+	/// <summary>向接入 DBH 管网的马桶/淋浴/水槽推送等量污水（Sewage）；未接管或反射不到时静默回退。</summary>
+	public static void TryPushSewageToBuilding(Building building, float sewageAmount)
+	{
+		if (!EqualMilkingSettings.enableDbhSewagePush || building == null || sewageAmount <= 0f || !IsDubsBadHygieneModPresent())
+			return;
+		try
+		{
+			if (building.AllComps == null) return;
+			for (int i = 0; i < building.AllComps.Count; i++)
+			{
+				ThingComp comp = building.AllComps[i];
+				if (comp == null) continue;
+				Type ct = comp.GetType();
+				if (ct.Name.IndexOf("CompPipe", StringComparison.OrdinalIgnoreCase) < 0) continue;
+
+				object pipeNet = ct.GetProperty("pipeNet", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(comp)
+					?? ct.GetField("pipeNet", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(comp);
+				if (pipeNet == null) return;
+
+				MethodInfo pushMethod = pipeNet.GetType().GetMethod("PushSewage", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+				if (pushMethod != null)
+				{
+					ParameterInfo[] ps = pushMethod.GetParameters();
+					if (ps.Length == 1 && ps[0].ParameterType == typeof(float))
+						pushMethod.Invoke(pipeNet, new object[] { sewageAmount });
+				}
+				return;
+			}
+		}
+		catch
+		{
+			// 静默回退，避免 DBH 版本差异导致红字
 		}
 	}
 }

@@ -260,7 +260,8 @@ public class Widget_AdvancedSettings
 	private void DrawDbhBlock(Listing_Standard list, QuickSearchFilter filter)
 	{
 		if (!DubsBadHygieneIntegration.IsDubsBadHygieneActive()) return;
-		if (!SettingsUi.MatchesKeys(filter, "EM.SectionDesc_DBH", "EM.DubsBadHygieneSection", "EM.UseDubsBadHygieneForMastitis", "EM.DbhSource_Need", "EM.DbhSource_Room", "EM.DbhSource_FallbackRoom", "EM.DbhMtbHygieneThresholdHint"))
+		if (!SettingsUi.MatchesKeys(filter, "EM.SectionDesc_DBH", "EM.DubsBadHygieneSection", "EM.UseDubsBadHygieneForMastitis", "EM.DbhSource_Need", "EM.DbhSource_Room", "EM.DbhSource_FallbackRoom", "EM.DbhMtbHygieneThresholdHint",
+			"EM.EnableDbhThirstBladder", "EM.EnableDbhHotSpringDeep", "EM.EnableDbhHygieneFeedback", "EM.EnableDbhSewagePush"))
 			return;
 		SettingsUi.SectionHeader(list, "EM.SubTab.DBH", "EM.SectionDesc_DBH");
 		GUI.color = Color.gray;
@@ -278,6 +279,10 @@ public class Widget_AdvancedSettings
 		GUI.color = Color.gray;
 		list.Label("EM.DbhMtbHygieneThresholdHint".Translate());
 		GUI.color = Color.white;
+		SettingsUi.Checkbox(list, filter, "EM.EnableDbhThirstBladder", ref EqualMilkingSettings.enableDbhThirstBladder, "EM.EnableDbhThirstBladderDesc");
+		SettingsUi.Checkbox(list, filter, "EM.EnableDbhHotSpringDeep", ref EqualMilkingSettings.enableDbhHotSpringDeep, "EM.EnableDbhHotSpringDeepDesc");
+		SettingsUi.Checkbox(list, filter, "EM.EnableDbhHygieneFeedback", ref EqualMilkingSettings.enableDbhHygieneFeedback, "EM.EnableDbhHygieneFeedbackDesc");
+		SettingsUi.Checkbox(list, filter, "EM.EnableDbhSewagePush", ref EqualMilkingSettings.enableDbhSewagePush, "EM.EnableDbhSewagePushDesc");
 	}
 
 	private void DrawToleranceOverflowBlock(Listing_Standard list, QuickSearchFilter filter)

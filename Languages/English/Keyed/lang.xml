@@ -561,4 +561,12 @@
     <EM.FM.FailNoTank>Not a tank mount</EM.FM.FailNoTank>
     <EM.FM.FailCannotInflate>Cannot be filled (cumflation/stuffing blocked)</EM.FM.FailCannotInflate>
     <EM.FM.FailNoAllowedBottle>No allowed cum bottle in tank (haul stamped bottles; check consumer list)</EM.FM.FailNoAllowedBottle>
+    <EM.EnableDbhThirstBladder>DBH thirst &amp; bladder integration</EM.EnableDbhThirstBladder>
+    <EM.EnableDbhThirstBladderDesc>Lactation consumes thirst, dehydration slows flow, drinking milk restores thirst, and using a toilet passively drains some cumflation/stuffing.</EM.EnableDbhThirstBladderDesc>
+    <EM.EnableDbhHotSpringDeep>DBH hot spring deep integration</EM.EnableDbhHotSpringDeep>
+    <EM.EnableDbhHotSpringDeepDesc>Soaking in hot springs speeds mastitis &amp; letdown recovery, pauses locked-engorged restlessness, and may rarely leak if severely engorged/inflated without a plug or pump.</EM.EnableDbhHotSpringDeepDesc>
+    <EM.EnableDbhHygieneFeedback>DBH hygiene bidirectional feedback</EM.EnableDbhHygieneFeedback>
+    <EM.EnableDbhHygieneFeedbackDesc>Milk overflow, cum leaking, and standing on milk filth lower Hygiene; showering/bathing washes away bukkake splashes and eases mastitis.</EM.EnableDbhHygieneFeedbackDesc>
+    <EM.EnableDbhSewagePush>DBH sewage pipe integration</EM.EnableDbhSewagePush>
+    <EM.EnableDbhSewagePushDesc>Pushes unbottled waste fluid from toilet/shower deflation and washing into the DBH sewage pipe net.</EM.EnableDbhSewagePushDesc>
 </LanguageData>

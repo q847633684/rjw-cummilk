@@ -12,6 +12,7 @@ public class ThoughtWorker_LockedEngorgedRestless : ThoughtWorker
 	protected override ThoughtState CurrentStateInternal(Pawn p)
 	{
 		if (p?.RaceProps?.Humanlike != true) return false;
+		if (DubsBadHygieneIntegration.IsPawnInHotSpring(p)) return false;
 		if (RjwBondageHelper.IsBreastChastityLocked(p))
 		{
 			var milk = p.CompEquallyMilkable();

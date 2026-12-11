@@ -561,4 +561,12 @@
     <EM.FM.FailNoTank>非带罐工位</EM.FM.FailNoTank>
     <EM.FM.FailCannotInflate>无法灌入（胀腹/填塞不可用）</EM.FM.FailCannotInflate>
     <EM.FM.FailNoAllowedBottle>罐内无可用精液瓶（请搬运盖章瓶入储位；检查产主可接受名单）</EM.FM.FailNoAllowedBottle>
+    <EM.EnableDbhThirstBladder>DBH 口渴与膀胱联动</EM.EnableDbhThirstBladder>
+    <EM.EnableDbhThirstBladderDesc>产奶微幅耗水、缺水降低流速、饮奶/乳制品补水，且如厕时顺带排出部分精液充盈。</EM.EnableDbhThirstBladderDesc>
+    <EM.EnableDbhHotSpringDeep>DBH 温泉深度联动</EM.EnableDbhHotSpringDeep>
+    <EM.EnableDbhHotSpringDeepDesc>泡温泉时加快乳腺炎症与喷乳恢复、暂缓带锁胀奶焦躁；极度胀奶/充盈无防护时有低概率漏液。</EM.EnableDbhHotSpringDeepDesc>
+    <EM.EnableDbhHygieneFeedback>DBH 卫生双向反馈</EM.EnableDbhHygieneFeedback>
+    <EM.EnableDbhHygieneFeedbackDesc>溢奶、漏精与踩到乳汁污物会微幅降低卫生值；淋浴/泡澡大幅提升卫生时顺带洗净体液污渍并减炎。</EM.EnableDbhHygieneFeedbackDesc>
+    <EM.EnableDbhSewagePush>DBH 污水管网排污</EM.EnableDbhSewagePush>
+    <EM.EnableDbhSewagePushDesc>在接入 DBH 管网的马桶/淋浴进行泄精或清洗时，将未装瓶废液推入污水管网。</EM.EnableDbhSewagePushDesc>
 </LanguageData>

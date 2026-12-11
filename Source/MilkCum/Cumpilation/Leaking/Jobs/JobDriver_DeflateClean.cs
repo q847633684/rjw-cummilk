@@ -69,6 +69,7 @@ namespace Cumpilation.Leaking
                 if (ticksToDeflate <= 0 && cumflationHediff != null)
                 {
                     cumflationHediff.Severity = Mathf.Max(0f, cumflationHediff.Severity - 0.01f);
+                    MilkCum.Milk.Helpers.DubsBadHygieneIntegration.TryPushSewageToBuilding(TargetA.Thing as Building, 0.5f);
                     if (Settings.EnablePrivacy) CheckPrivacy();
                     DoDeflate();
                     ResetTicksToDeflate();
