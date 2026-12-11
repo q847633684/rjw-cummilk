@@ -44,6 +44,7 @@ public class JobDriver_StealMilk : JobDriver
 		if (Milk.def.ingestible != null)
 		{
 			MilkQualityHelper.ApplyIngestThoughtsFromThing(pawn, Milk);
+			IdeoIntegration.NotifyIngestedHumanMilkProduct(pawn, Milk);
 			if (producer != null)
 				LactationSocialHelper.NotifyMilkConsumed(pawn, producer);
 		}

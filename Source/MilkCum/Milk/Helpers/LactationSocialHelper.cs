@@ -216,7 +216,7 @@ public static class LactationSocialHelper
 	public static Pawn TryFindEmergencyWetNurse(Pawn baby, Pawn bioMom)
 	{
 		if (!Enabled || !EqualMilkingSettings.allowEmergencyWetNursing) return null;
-		if (baby?.Map == null || baby.Destroyed) return null;
+		if (baby?.Map == null || baby.Destroyed || baby.IsAdult()) return null;
 		int now = Find.TickManager.TicksGame;
 		if (EmergencyWetNurseLastTick.TryGetValue(baby.thingIDNumber, out int last)
 			&& now >= last && now - last < EmergencyWetNursePerBabyCooldown)

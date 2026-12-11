@@ -193,7 +193,9 @@ public class Comp_PortableBreastPump : ThingComp
 		var lact = wearer.LactatingHediffWithComps();
 		if (lact == null) return;
 		var lactComp = lact.TryGetComp<HediffComp_EqualMilkingLactating>();
-		lactComp?.NotifySuckStimulus(0.06f);
+		// 饥饿停产不抬 S；抽奶强于空吸
+		if (PawnUtility.BodyResourceGrowthSpeed(wearer) > 0f)
+			lactComp?.NotifySuckStimulus(drained > 0f ? 0.06f : 0.03f);
 
 		if (drained > 0f && drainedKeys.Count > 0)
 		{

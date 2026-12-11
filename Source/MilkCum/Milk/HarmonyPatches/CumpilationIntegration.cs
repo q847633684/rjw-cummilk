@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Cumpilation.Cumflation;
 using Cumpilation.Gathering;
@@ -17,6 +18,7 @@ namespace MilkCum.Milk.HarmonyPatches;
 /// </summary>
 public static class CumpilationIntegration
 {
+	[ThreadStatic]
 	internal static Pawn CumProducerForNextSpawn;
 
 	public static void ApplyPatches(Harmony harmony)
@@ -27,7 +29,7 @@ public static class CumpilationIntegration
 		{
 			harmony.Patch(spawnCumExtract,
 				prefix: new HarmonyMethod(typeof(CumpilationIntegration), nameof(ExtractCum_SpawnCum_Prefix)),
-				postfix: new HarmonyMethod(typeof(CumpilationIntegration), nameof(ExtractCum_SpawnCum_Postfix)));
+				finalizer: new HarmonyMethod(typeof(CumpilationIntegration), nameof(ClearCumProducer_Finalizer)));
 		}
 
 		var spawnCumBucket = AccessTools.Method(typeof(JobDriver_DeflateBucket), "SpawnCum");
@@ -35,7 +37,7 @@ public static class CumpilationIntegration
 		{
 			harmony.Patch(spawnCumBucket,
 				prefix: new HarmonyMethod(typeof(CumpilationIntegration), nameof(DeflateBucket_SpawnCum_Prefix)),
-				postfix: new HarmonyMethod(typeof(CumpilationIntegration), nameof(DeflateBucket_SpawnCum_Postfix)));
+				finalizer: new HarmonyMethod(typeof(CumpilationIntegration), nameof(ClearCumProducer_Finalizer)));
 		}
 
 		var makeThing = AccessTools.Method(typeof(ThingMaker), nameof(ThingMaker.MakeThing), new[] { typeof(ThingDef), typeof(ThingDef) });
@@ -47,7 +49,7 @@ public static class CumpilationIntegration
 		harmony.Patch(
 			AccessTools.Method(typeof(GatheringUtility), nameof(GatheringUtility.HandleFluidGatherer)),
 			prefix: new HarmonyMethod(typeof(CumpilationIntegration), nameof(Gathering_HandleFluidGatherer_Prefix)),
-			postfix: new HarmonyMethod(typeof(CumpilationIntegration), nameof(Gathering_HandleFluidGatherer_Postfix)));
+			finalizer: new HarmonyMethod(typeof(CumpilationIntegration), nameof(ClearCumProducer_Finalizer)));
 	}
 
 	/// <summary>集液：共享房清空产主；有床主则记床主；否则记性交方。</summary>
@@ -63,19 +65,9 @@ public static class CumpilationIntegration
 			CumProducerForNextSpawn = fromProps;
 	}
 
-	static void Gathering_HandleFluidGatherer_Postfix()
-	{
-		CumProducerForNextSpawn = null;
-	}
-
 	static void ExtractCum_SpawnCum_Prefix(Pawn pawn)
 	{
 		CumProducerForNextSpawn = pawn;
-	}
-
-	static void ExtractCum_SpawnCum_Postfix()
-	{
-		CumProducerForNextSpawn = null;
 	}
 
 	static void DeflateBucket_SpawnCum_Prefix(JobDriver_DeflateBucket __instance, SexFluidDef fluid)
@@ -100,7 +92,8 @@ public static class CumpilationIntegration
 		CumProducerForNextSpawn = GetProducerFromBucketDeflate(__instance, fluid);
 	}
 
-	static void DeflateBucket_SpawnCum_Postfix()
+	/// <summary>异常也不残留产主污染下一件 MakeThing。</summary>
+	static void ClearCumProducer_Finalizer(Exception __exception)
 	{
 		CumProducerForNextSpawn = null;
 	}

@@ -13,12 +13,9 @@ public class Comp_BiosculpterPod_LactationBoostCycle : CompBiosculpterPod_Cycle
 
 	public override void CycleCompleted(Pawn occupant)
 	{
-		if (occupant == null || !occupant.ageTracker.Adult) return;
+		if (occupant == null || !occupant.ageTracker.Adult || !occupant.IsMilkable()) return;
 		if (!occupant.IsLactating())
-		{
-			var lact = HediffMaker.MakeHediff(HediffDefOf.Lactating, occupant);
-			occupant.health.AddHediff(lact);
-		}
+			occupant.health.GetOrAddHediff(HediffDefOf.Lactating, occupant.GetBreastOrChestPart());
 		var comp = occupant.LactatingHediffComp();
 		comp?.AddLactationBias(Props.lactationBias);
 		occupant.CompEquallyMilkable()?.AddCapacityAdaptation(Props.capacityAdaptation);

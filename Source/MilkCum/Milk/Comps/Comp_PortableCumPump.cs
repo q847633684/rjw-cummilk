@@ -114,8 +114,8 @@ public class Comp_PortableCumPump : ThingComp
 
 	void AccumulateAndEmit(Pawn wearer, Hediff cf, float drainedSev)
 	{
-		SexFluidDef fluid = PickFluid(cf);
-		if (fluid == null) fluid = DefOfs.Cum;
+		(SexFluidDef fluid, Pawn producer) picked = PickFluid(cf);
+		SexFluidDef fluid = picked.fluid ?? DefOfs.Cum;
 		float gained = CumflationUtility.FluidAmountRequiredToCumflatePawn(wearer, fluid)
 			* drainedSev * Cumpilation.Leaking.Settings.DeflateMult;
 		storedFluid += gained;
@@ -127,27 +127,33 @@ public class Comp_PortableCumPump : ThingComp
 		{
 			storedFluid -= fluidPerItem;
 			if (storedFluid < 0f) storedFluid = 0f;
-			EmitOne(wearer, itemDef);
+			EmitOne(wearer, itemDef, picked.producer);
 		}
 	}
 
-	SexFluidDef PickFluid(Hediff cf)
+	(SexFluidDef fluid, Pawn producer) PickFluid(Hediff cf)
 	{
 		var sources = cf?.TryGetComp<HediffComp_SourceStorage>()?.sources;
-		if (sources == null) return DefOfs.Cum;
+		if (sources == null) return (DefOfs.Cum, null);
 		sourceScratch.Clear();
 		sourceScratch.AddRange(sources);
-		if (sourceScratch.Count == 0) return DefOfs.Cum;
+		if (sourceScratch.Count == 0) return (DefOfs.Cum, null);
 		if (sourceScratch.TryRandomElementByWeight(s => Mathf.Max(0.01f, s.amount), out FluidSource chosen))
-			return chosen.fluid ?? DefOfs.Cum;
-		return DefOfs.Cum;
+			return (chosen.fluid ?? DefOfs.Cum, chosen.pawn);
+		return (DefOfs.Cum, null);
 	}
 
-	void EmitOne(Pawn wearer, ThingDef itemDef)
+	void EmitOne(Pawn wearer, ThingDef itemDef, Pawn producer)
 	{
 		if (itemDef == null) return;
 		Thing thing = ThingMaker.MakeThing(itemDef);
 		thing.stackCount = 1;
+		var show = thing.TryGetComp<CompShowProducer>();
+		if (show != null && producer != null)
+		{
+			show.producer = producer;
+			show.producerKind = producer.kindDef;
+		}
 		if (wearer.inventory?.innerContainer != null
 			&& wearer.inventory.innerContainer.TryAdd(thing, canMergeWithExistingStacks: true))
 			return;

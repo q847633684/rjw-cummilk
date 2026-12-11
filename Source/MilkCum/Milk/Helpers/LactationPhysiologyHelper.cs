@@ -209,9 +209,9 @@ public static class LactationPhysiologyHelper
 			milk.hardEngorgeDayAccum = Mathf.Max(0f, milk.hardEngorgeDayAccum - days * 2f);
 		}
 
-		// 泵开着 / 高 S 且未过满：退奶恢复，避免温和退奶锁死 ~5% 流速
+		// 泵开着 / 高 S：仅未涨满淤积时恢复，避免与 fill≥0.85 退奶同 tick 打架
 		float suckS = p.LactatingHediffComp()?.SuckStimulusLevel ?? 0f;
-		if (milk.PortablePumpStimActive || (suckS >= 0.5f && fill < 0.85f))
+		if ((milk.PortablePumpStimActive || suckS >= 0.5f) && fill < 0.85f)
 			milk.weaningFactor = Mathf.Min(1f, milk.weaningFactor + days * 0.15f);
 	}
 

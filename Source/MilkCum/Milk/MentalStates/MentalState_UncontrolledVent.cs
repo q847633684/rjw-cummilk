@@ -103,8 +103,14 @@ public class MentalState_UncontrolledVent : MentalState
 		if (milk == null) { didVent = true; return; }
 		float drain = Mathf.Min(milk.Fullness, Mathf.Max(0.5f, milk.maxFullness * 0.6f));
 		if (drain > 0f)
+		{
 			milk.DrainForConsume(drain);
-		ThingDef filth = DefDatabase<ThingDef>.GetNamedSilentFail(EqualMilkingSettings.overflowFilthDefName)
+			milk.MarkGatheredNow();
+			LactationPhysiologyHelper.NotifyGatherIntensity(milk, MilkingIntensityMode.Normal,
+				drain / Mathf.Max(0.01f, milk.maxFullness));
+		}
+		ThingDef filth = EMDefOf.EM_HumanMilkFilth
+			?? DefDatabase<ThingDef>.GetNamedSilentFail(EqualMilkingSettings.overflowFilthDefName)
 			?? ThingDefOf.Filth_Vomit;
 		if (filth != null && pawn.Map != null)
 			FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, filth, 1);

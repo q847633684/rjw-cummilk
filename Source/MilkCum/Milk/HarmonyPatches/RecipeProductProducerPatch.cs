@@ -9,14 +9,24 @@ using Verse;
 
 namespace MilkCum.Milk.HarmonyPatches;
 
-/// <summary>配方完成时继承产主/质量/风味；冻存劣质在选料阶段拦截，Postfix 仅销毁无盖章新件。</summary>
-[HarmonyPatch(typeof(Bill_Production), nameof(Bill_Production.Notify_IterationCompleted))]
-public static class Bill_Production_Notify_IterationCompleted_Patch
+/// <summary>
+/// 配方产出盖章：挂 MakeRecipeProducts Postfix，直接遍历本轮产物，避免 Notify 时未落地扫格漏盖/覆写旧件。
+/// 冻存劣质由选料 + PackFrozenMilkGuardPatch 拦截。见 记忆库/逻辑.md §12.16。
+/// </summary>
+[HarmonyPatch(typeof(GenRecipe), nameof(GenRecipe.MakeRecipeProducts))]
+public static class RecipeProductProducerPatch
 {
 	[HarmonyPostfix]
-	public static void Postfix(Bill_Production __instance, Pawn billDoer, List<Thing> ingredients)
+	public static void Postfix(RecipeDef recipeDef, Pawn worker, List<Thing> ingredients, ref IEnumerable<Thing> __result)
 	{
-		if (billDoer?.Map == null || ingredients == null || __instance?.recipe?.products == null) return;
+		if (recipeDef?.products == null || ingredients == null || __result == null) return;
+
+		var products = __result as List<Thing> ?? __result.ToList();
+		if (products.Count == 0)
+		{
+			__result = products;
+			return;
+		}
 
 		CompShowProducer source = null;
 		MilkFlavorOrigin ingredientFlavor = MilkFlavorOrigin.None;
@@ -38,39 +48,22 @@ public static class Bill_Production_Notify_IterationCompleted_Patch
 		}
 		float ingredientQuality = MilkQualityHelper.MinIngredientQuality(ingredients);
 		bool pasteurize = EMDefOf.EM_PasteurizeHumanMilk != null
-			&& __instance.recipe == EMDefOf.EM_PasteurizeHumanMilk;
-		bool packFrozen = EMDefOf.EM_PackFrozenBreastMilk != null
-			&& __instance.recipe == EMDefOf.EM_PackFrozenBreastMilk;
-		// 劣质主拦：选料 + PackFrozenMilkGuardPatch 退料；此处仅清偶发无盖章新袋
-		if (packFrozen && EqualMilkingSettings.enableMilkQuality
-			&& (ingredientQuality < 0f || !MilkQualityHelper.IsGood(ingredientQuality)))
-		{
-			int want = ProductCount(__instance.recipe, EMDefOf.EM_FrozenBreastMilk);
-			DestroyUnstampedNewProducts(__instance, billDoer, EMDefOf.EM_FrozenBreastMilk, want);
-			return;
-		}
+			&& recipeDef == EMDefOf.EM_PasteurizeHumanMilk;
 		if (source == null && ingredientQuality < 0f && !pasteurize
 			&& ingredientFlavor == MilkFlavorOrigin.None)
-			return;
-
-		var productDefs = __instance.recipe.products;
-		if (productDefs == null) return;
-
-		var cells = new List<IntVec3> { billDoer.Position };
-		if (__instance.billStack?.billGiver is Building b)
 		{
-			IntVec3 ic = b.InteractionCell;
-			if (!cells.Contains(ic)) cells.Add(ic);
+			__result = products;
+			return;
 		}
 
-		foreach (IntVec3 cell in cells)
-		foreach (Thing thing in billDoer.Map.thingGrid.ThingsAt(cell))
+		for (int i = 0; i < products.Count; i++)
 		{
+			Thing thing = products[i];
 			if (thing?.def == null) continue;
 			bool isProduct = false;
-			for (int i = 0; i < productDefs.Count; i++)
+			for (int p = 0; p < recipeDef.products.Count; p++)
 			{
-				if (productDefs[i].thingDef == thing.def) { isProduct = true; break; }
+				if (recipeDef.products[p].thingDef == thing.def) { isProduct = true; break; }
 			}
 			if (!isProduct) continue;
 			var comp = thing.TryGetComp<CompShowProducer>();
@@ -87,9 +80,9 @@ public static class Bill_Production_Notify_IterationCompleted_Patch
 				comp.ApplyFlavorStamp(ingredientFlavor);
 			if (comp.flavorOrigin == MilkFlavorOrigin.None)
 			{
-				for (int i = 0; i < ingredients.Count; i++)
+				for (int j = 0; j < ingredients.Count; j++)
 				{
-					var fo = CompShowProducer.FlavorFromDef(ingredients[i]?.def);
+					var fo = CompShowProducer.FlavorFromDef(ingredients[j]?.def);
 					if (fo != MilkFlavorOrigin.None)
 					{
 						comp.ApplyFlavorStamp(fo);
@@ -105,45 +98,7 @@ public static class Bill_Production_Notify_IterationCompleted_Patch
 				comp.milkQuality = q;
 			}
 		}
-	}
-
-	static int ProductCount(RecipeDef recipe, ThingDef productDef)
-	{
-		if (recipe?.products == null || productDef == null) return 1;
-		for (int i = 0; i < recipe.products.Count; i++)
-		{
-			if (recipe.products[i].thingDef == productDef)
-				return System.Math.Max(1, recipe.products[i].count);
-		}
-		return 1;
-	}
-
-	/// <summary>只销毁本 tick 新生成的无盖章件（craftedAtTick），不超过 count；不误删同格旧袋。</summary>
-	static void DestroyUnstampedNewProducts(Bill_Production bill, Pawn billDoer, ThingDef productDef, int maxCount)
-	{
-		if (billDoer?.Map == null || productDef == null || maxCount <= 0) return;
-		int now = Find.TickManager.TicksGame;
-		var cells = new List<IntVec3> { billDoer.Position };
-		if (bill.billStack?.billGiver is Building b && !cells.Contains(b.InteractionCell))
-			cells.Add(b.InteractionCell);
-		int left = maxCount;
-		foreach (IntVec3 cell in cells)
-		{
-			foreach (Thing thing in billDoer.Map.thingGrid.ThingsAt(cell).ToList())
-			{
-				if (left <= 0) return;
-				if (thing?.def != productDef) continue;
-				var c = thing.TryGetComp<CompShowProducer>();
-				if (c == null || !c.IsFreshUnstampedCraft(now))
-					continue;
-				int take = System.Math.Min(left, thing.stackCount);
-				if (take >= thing.stackCount)
-					thing.Destroy();
-				else
-					thing.SplitOff(take).Destroy();
-				left -= take;
-			}
-		}
+		__result = products;
 	}
 }
 

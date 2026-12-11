@@ -28,20 +28,24 @@ public partial class CompEquallyMilkable : CompMilkable
         if (cur + 1E-4f >= Mathf.Max(minG, primary))
             return true;
 
-        // 残量：挤后约 1 小时内可继续挤完；超时不再用 0.25 架空主阈值。见 记忆库/要点.md
+        // 残量：仅工单挤后约 1 小时内可继续挤完；泵开着时不走工单残量窗。见 记忆库/要点.md
         const int residualGatherWindowTicks = 2500;
         int now = Find.TickManager.TicksGame;
         return maxF > 1f + 1E-3f
+            && !PortablePumpStimActive
             && cur < primary
-            && lastGatheredTick >= 0
-            && now >= lastGatheredTick
-            && now - lastGatheredTick <= residualGatherWindowTicks;
+            && lastWorkGatherTick >= 0
+            && now >= lastWorkGatherTick
+            && now - lastWorkGatherTick <= residualGatherWindowTicks;
     }
 
-    /// <summary>刷新「最近挤/抽」时刻（工单挤奶、便携泵抽奶）。</summary>
-    internal void MarkGatheredNow()
+    /// <summary>刷新排奶时刻。fromWorkGather：工单挤奶同时刷残量窗。</summary>
+    internal void MarkGatheredNow(bool fromWorkGather = false)
     {
-        lastGatheredTick = Find.TickManager.TicksGame;
+        int now = Find.TickManager.TicksGame;
+        lastGatheredTick = now;
+        if (fromWorkGather)
+            lastWorkGatherTick = now;
     }
 
     /// <summary>
@@ -222,9 +226,9 @@ public partial class CompEquallyMilkable : CompMilkable
             else if (EMDefOf.EM_ForcedMilking != null)
                 milkedPawn.needs.mood.thoughts.memories.TryGainMemory(EMDefOf.EM_ForcedMilking);
         }
-        // 10.8-6：仅实际扣池时刷新，供「长时间未挤奶」与残量可挤时间窗（与泵一致）
+        // 工单挤奶：刷心情计时 + 残量窗
         if (drained > 0f)
-            MarkGatheredNow();
+            MarkGatheredNow(fromWorkGather: true);
         // 规格：挤奶时略微缓解乳房不适/乳腺炎
         if (parent is Pawn pawnForMastitis && EMDefOf.EM_Mastitis != null)
         {

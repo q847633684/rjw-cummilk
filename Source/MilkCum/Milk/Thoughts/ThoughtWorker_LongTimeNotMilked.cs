@@ -18,8 +18,9 @@ public class ThoughtWorker_LongTimeNotMilked : ThoughtWorker
         float maxF = UnityEngine.Mathf.Max(0.01f, comp.maxFullness);
         if (comp.Fullness / maxF < 0.3f) return ThoughtState.Inactive;
         int lastTick = comp.LastGatheredTick;
-        if (lastTick < 0) return ThoughtState.Inactive;
-        int elapsed = Find.TickManager.TicksGame - lastTick;
+        int elapsed = lastTick >= 0
+            ? Find.TickManager.TicksGame - lastTick
+            : (p.LactatingHediffWithComps()?.ageTicks ?? 0);
         if (elapsed < TicksPerDay * DaysThreshold) return ThoughtState.Inactive;
         return ThoughtState.ActiveAtStage(0);
     }

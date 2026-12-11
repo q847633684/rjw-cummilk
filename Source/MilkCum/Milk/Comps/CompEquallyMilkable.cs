@@ -68,8 +68,10 @@ public partial class CompEquallyMilkable : CompMilkable
     private bool cachedActive = false;
     /// <summary>满池溢出：累计溢出量，达到阈值时生成地面污物（不扣水位）。</summary>
     private float overflowAccumulator = 0f;
-    /// <summary>10.8-6：最近一次被挤奶的游戏 tick，用于「长时间未挤奶」心情判定。</summary>
+    /// <summary>任意途径排奶时刻（工单/泵/亲喂），专供「长时间未挤奶」心情。</summary>
     private int lastGatheredTick = -1;
+    /// <summary>仅工单挤奶时刻，专供大池残量可挤时间窗。</summary>
+    private int lastWorkGatherTick = -1;
     /// <summary>规格：连续满池（Fullness≥95% maxFullness）的 tick 数，用于乳腺炎/堵塞触发。</summary>
     private int ticksFullPool;
     /// <summary>3.3 满池事件：上次发送「需要挤奶」信件的 tick，避免刷屏。</summary>
@@ -128,6 +130,7 @@ public partial class CompEquallyMilkable : CompMilkable
         Scribe_Values.Look(ref rightFullness, "PoolRightFullness", 0f);
         Scribe_Values.Look(ref overflowAccumulator, "PoolOverflowAccumulator", 0f);
         Scribe_Values.Look(ref lastGatheredTick, "PoolLastGatheredTick", -1);
+        Scribe_Values.Look(ref lastWorkGatherTick, "PoolLastWorkGatherTick", -1);
         Scribe_Values.Look(ref ticksFullPool, "PoolTicksFull", 0);
         Scribe_Values.Look(ref lastFullPoolLetterTick, "PoolLastFullPoolLetterTick", -1);
         Scribe_Values.Look(ref capacityAdaptation, "EM.CapacityAdaptation", 0f);
@@ -171,13 +174,13 @@ public partial class CompEquallyMilkable : CompMilkable
         Scribe_Values.Look(ref sucklersDefaultsApplied, "SucklersDefaultsApplied", false);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
-            // lastGatheredTick<0 表示从未挤过，留给可挤残量判定与心情；勿填成「刚挤过」
+            // lastGatheredTick<0 表示从未排奶；心情用 Lactating.ageTicks 回退。勿填成「刚挤过」
             EnsureAllowedLists();
         }
         SyncBaseFullness();
     }
 
-    /// <summary>10.8-6：最近一次被挤奶的游戏 tick；供 ThoughtWorker_LongTimeNotMilked 使用。</summary>
+    /// <summary>最近任意排奶 tick；供 ThoughtWorker_LongTimeNotMilked。</summary>
     public int LastGatheredTick => lastGatheredTick;
 
     /// <summary>确保名单非 null、去掉已销毁引用；吸奶名单只预填一次（子女+伴侣）。</summary>

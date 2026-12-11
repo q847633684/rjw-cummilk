@@ -51,7 +51,8 @@ public static class RJWLustIntegration
 		if (p == null) return false;
 		PruneExpiredIfDue();
 		if (!LastNursedTick.TryGetValue(p.thingIDNumber, out int t)) return false;
-		return Find.TickManager.TicksGame - t < RecentlyNursedTicks;
+		int now = Find.TickManager.TicksGame;
+		return now >= t && now - t < RecentlyNursedTicks;
 	}
 
 	internal static void ClearTransientCaches()
@@ -66,7 +67,7 @@ public static class RJWLustIntegration
 	static void PruneExpiredIfDue()
 	{
 		int now = Find.TickManager.TicksGame;
-		if (now - _lastPruneTick < 2500) return;
+		if (now >= _lastPruneTick && now - _lastPruneTick < 2500) return;
 		_lastPruneTick = now;
 		PruneTransientCaches(now);
 	}
