@@ -6,9 +6,8 @@
     <label>lecithin</label>
     <description>This (non-prescription) supplement temporarily increases the activity of the cowpers gland, resulting in bigger penile fluid output for ~2 days.</description>
     <graphicData>
-      <texPath>Things/Item/Drug/Yayo</texPath>
-      <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(245, 240, 220)</color>
+      <texPath>Things/Item/Drug/EM_Lecithin</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.65</drawSize>
     </graphicData>
     <rotatable>false</rotatable>
@@ -64,9 +63,8 @@
     <label>galactagogues</label>
     <description>This (non-prescription) supplement temporarily increases the activity of the mammary glands, resulting in higher milk production for ~3 Days.</description>
     <graphicData>
-      <texPath>Things/Item/Drug/Yayo</texPath>
-      <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(45, 66, 50)</color>
+      <texPath>Things/Item/Drug/EM_Galactogogues</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.75</drawSize>
     </graphicData>
     <rotatable>false</rotatable>

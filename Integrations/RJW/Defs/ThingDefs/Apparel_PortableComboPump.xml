@@ -61,6 +61,8 @@
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/PortableComboPump/PortableComboPump</wornGraphicPath>
 			<tags>
 				<li>Industrial</li>
+				<!-- SAR：薄剪影不当下装；未装 SAR 时忽略 -->
+				<li>SizedApparel_ShowPrivateCrotch</li>
 			</tags>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
@@ -134,6 +136,10 @@
 				<li>BeltsOnSkinBondage</li>
 			</layers>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/PortableComboPump/PortableComboPump</wornGraphicPath>
+			<tags>
+				<li>Industrial</li>
+				<li>SizedApparel_ShowPrivateCrotch</li>
+			</tags>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
 		<soul_type>rjw.bondage_gear_soul</soul_type>

@@ -11,7 +11,7 @@
         <!-- I first tried to use the <GainThoughtOnCompletion> here but it always gave the age
         reversal one -->
         <description>Permanently increase all fluid-output.</description>
-        <iconPath>UI/Gizmos/BiosculpterCyclePleasure</iconPath>
+        <iconPath>UI/Gizmos/BiosculpterCycleFluidIncrease</iconPath>
         <durationDays>2.25</durationDays>
         <operatingColor>(1.000,0.918,0.000)</operatingColor>
       </li>
@@ -19,7 +19,7 @@
         <key>fluidreset</key>
         <label>fluid reset</label>
         <description>Resets the fluid-type and output to un-modified amount.</description>
-        <iconPath>UI/Gizmos/BiosculpterCyclePleasure</iconPath>
+        <iconPath>UI/Gizmos/BiosculpterCycleFluidReset</iconPath>
         <durationDays>1.2</durationDays>
         <operatingColor>(1.000,0.918,0.000)</operatingColor>
       </li>
@@ -27,7 +27,7 @@
         <key>em_lactation</key>
         <label>lactation conditioning</label>
         <description>One-shot lactation conditioning: raises lactation drive and slightly expands milk capacity adaptation.</description>
-        <iconPath>UI/Gizmos/BiosculpterCyclePleasure</iconPath>
+        <iconPath>UI/Gizmos/BiosculpterCycleLactation</iconPath>
         <durationDays>3.5</durationDays>
         <operatingColor>(0.95,0.75,0.85)</operatingColor>
         <lactationBias>0.35</lactationBias>

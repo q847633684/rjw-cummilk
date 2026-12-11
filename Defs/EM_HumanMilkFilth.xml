@@ -5,7 +5,7 @@
 		<defName>EM_HumanMilkFilth</defName>
 		<label>human milk</label>
 		<graphicData>
-			<texPath>Things/Filth/Spatter</texPath>
+			<texPath>Things/Filth/EM_HumanMilkFilth</texPath>
 			<color>(240, 240, 235, 100)</color>
 		</graphicData>
 		<statBases>

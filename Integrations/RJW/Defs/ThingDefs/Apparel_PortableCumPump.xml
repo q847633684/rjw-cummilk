@@ -57,6 +57,8 @@
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/PortableCumPump/PortableCumPump</wornGraphicPath>
 			<tags>
 				<li>Industrial</li>
+				<!-- SAR：薄剪影不当下装；未装 SAR 时忽略 -->
+				<li>SizedApparel_ShowPrivateCrotch</li>
 			</tags>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>

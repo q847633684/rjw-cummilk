@@ -171,9 +171,8 @@
         <label>mastitis salve</label>
         <description>A topical salve that eases breast clogging and inflammation. Apply by ingesting (medicine use).</description>
         <graphicData>
-            <texPath>Things/Item/Ingestible/Prolactin</texPath>
-            <graphicClass>Graphic_StackCount</graphicClass>
-            <color>(0.9, 0.75, 0.55, 1)</color>
+            <texPath>Things/Item/Ingestible/EM_MastitisSalve</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
             <MarketValue>12</MarketValue>

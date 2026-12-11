@@ -60,7 +60,7 @@
 		<defName>EM_IdeoRole_WetNurse</defName>
 		<label>wet nurse</label>
 		<description>A colony wet nurse. Nursing and caring for producers brings duty satisfaction.</description>
-		<iconPath>UI/Roles/SpecialistMedical</iconPath>
+		<iconPath>UI/Roles/EM_WetNurse</iconPath>
 		<nameMaker>NamerRoleMedicalSpecialist</nameMaker>
 		<roleTags>
 			<li>EM_WetNurse</li>
@@ -73,7 +73,7 @@
 		<defName>EM_IdeoRole_Milker</defName>
 		<label>milker</label>
 		<description>A dedicated milker. Collecting from high-fullness producers is proper duty.</description>
-		<iconPath>UI/Roles/SpecialistAnimals</iconPath>
+		<iconPath>UI/Roles/EM_Milker</iconPath>
 		<nameMaker>NamerRoleAnimalsSpecialist</nameMaker>
 		<roleTags>
 			<li>EM_Milker</li>

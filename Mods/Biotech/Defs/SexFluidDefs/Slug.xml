@@ -5,6 +5,7 @@
 		<defName>Cumpilation_SlugFilth</defName>
 		<label>slugspunk</label>
 		<graphicData>
+			<texPath>Things/Filth/Cumpilation_SlugFilth</texPath>
 			<color>(204, 102, 255, 100)</color>
 		</graphicData>
 		<statBases>

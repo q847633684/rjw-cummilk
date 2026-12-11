@@ -6,9 +6,8 @@
 		<label>lubricant gel</label>
 		<description>A slick gel refined from girl cum and herbal bases. Applied before mounting or wearing large plugs; reduces rest drain and softens plug discomfort. Not addictive.</description>
 		<graphicData>
-			<texPath>Things/Item/Drug/Yayo</texPath>
-			<graphicClass>Graphic_StackCount</graphicClass>
-			<color>(240,170,200)</color>
+			<texPath>Things/Item/Drug/EM_LubricantGel</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
 			<drawSize>0.7</drawSize>
 		</graphicData>
 		<rotatable>false</rotatable>
@@ -60,9 +59,8 @@
 		<label>intimate scent oil</label>
 		<description>A personal scent oil distilled from one producer's girl cum. Partners or the producer find it comforting; strangers find it awkward. Not a drug high.</description>
 		<graphicData>
-			<texPath>Things/Item/Drug/Yayo</texPath>
-			<graphicClass>Graphic_StackCount</graphicClass>
-			<color>(210,140,180)</color>
+			<texPath>Things/Item/Drug/EM_GirlCumScent</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
 			<drawSize>0.55</drawSize>
 		</graphicData>
 		<rotatable>false</rotatable>

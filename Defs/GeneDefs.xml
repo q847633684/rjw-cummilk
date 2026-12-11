@@ -41,7 +41,7 @@
         <label>mastitis resistant</label>
         <labelShortAdj>mastitis-resistant</labelShortAdj>
         <description>Carrier resists breast clogging and inflammation; mastitis risk is much lower.</description>
-        <iconPath>UI/Icons/Genes/Gene_Lactation_Enhanced</iconPath>
+        <iconPath>UI/Icons/Genes/Gene_Mastitis_Resistant</iconPath>
         <displayOrderInCategory>20</displayOrderInCategory>
         <biostatMet>-1</biostatMet>
         <biostatCpx>1</biostatCpx>
@@ -55,7 +55,7 @@
         <label>stable prolactin response</label>
         <labelShortAdj>stable prolactin</labelShortAdj>
         <description>Carrier builds prolactin tolerance more slowly, keeping drug-driven lactation effective longer.</description>
-        <iconPath>UI/Icons/Genes/Gene_Lactation_Poor</iconPath>
+        <iconPath>UI/Icons/Genes/Gene_Low_Prolactin_Tolerance</iconPath>
         <displayOrderInCategory>21</displayOrderInCategory>
         <biostatMet>-1</biostatMet>
     </GeneDef>
@@ -71,7 +71,7 @@
         <label>keen letdown</label>
         <labelShortAdj>keen letdown</labelShortAdj>
         <description>Milk ejection responds strongly to milking and nursing. Letdown reflex rises faster.</description>
-        <iconPath>UI/Icons/Genes/Gene_Lactation_Enhanced</iconPath>
+        <iconPath>UI/Icons/Genes/Gene_Letdown_Keen</iconPath>
         <displayOrderInCategory>30</displayOrderInCategory>
         <biostatMet>-1</biostatMet>
     </GeneDef>
@@ -80,7 +80,7 @@
         <label>dull letdown</label>
         <labelShortAdj>dull letdown</labelShortAdj>
         <description>Milk ejection is sluggish. Letdown reflex rises slowly after milking.</description>
-        <iconPath>UI/Icons/Genes/Gene_Lactation_Poor</iconPath>
+        <iconPath>UI/Icons/Genes/Gene_Letdown_Dull</iconPath>
         <displayOrderInCategory>31</displayOrderInCategory>
         <biostatMet>1</biostatMet>
     </GeneDef>
@@ -91,7 +91,7 @@
         <label>mastitis prone</label>
         <labelShortAdj>mastitis-prone</labelShortAdj>
         <description>Carrier is prone to breast clogging and inflammation; mastitis risk is higher.</description>
-        <iconPath>UI/Icons/Genes/Gene_Lactation_Poor</iconPath>
+        <iconPath>UI/Icons/Genes/Gene_Mastitis_Prone</iconPath>
         <displayOrderInCategory>22</displayOrderInCategory>
         <biostatMet>1</biostatMet>
         <exclusionTags>
@@ -110,7 +110,7 @@
         <label>nurturing birth lactation</label>
         <labelShortAdj>nurturing lactation</labelShortAdj>
         <description>After giving birth, lactation drive and initial milk stores are stronger.</description>
-        <iconPath>UI/Icons/Genes/Gene_Lactation_Enhanced</iconPath>
+        <iconPath>UI/Icons/Genes/Gene_BirthLactation_Nurturing</iconPath>
         <displayOrderInCategory>40</displayOrderInCategory>
         <biostatMet>-1</biostatMet>
     </GeneDef>
@@ -119,7 +119,7 @@
         <label>depleted birth lactation</label>
         <labelShortAdj>depleted lactation</labelShortAdj>
         <description>Birth leaves the carrier drained; lactation drive and initial milk stores are weaker.</description>
-        <iconPath>UI/Icons/Genes/Gene_Lactation_Poor</iconPath>
+        <iconPath>UI/Icons/Genes/Gene_BirthLactation_Depleted</iconPath>
         <displayOrderInCategory>41</displayOrderInCategory>
         <biostatMet>1</biostatMet>
     </GeneDef>
