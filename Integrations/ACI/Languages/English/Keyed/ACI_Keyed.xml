@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<ACI.BloodlineEffects>Bloodline Effects</ACI.BloodlineEffects>
+	<ACI.ResetToBasicSettings>Reset to Basic Settings</ACI.ResetToBasicSettings>
+	<ACI.EnableAdvancedLogging>Enable Advanced Logging</ACI.EnableAdvancedLogging>
+	<ACI.EnableAdvancedLoggingDesc>Enables extra log entries. (Can be spammy, for debugging purposes only)</ACI.EnableAdvancedLoggingDesc>
+	<ACI.LoreThemeHeader>Lore Theme</ACI.LoreThemeHeader>
+	<ACI.LoreThemeDesc>Set the narrative style for familial unions and their legacy.</ACI.LoreThemeDesc>
+	<ACI.EnableBloodlineSuccession>Enable strongest bloodline title succession</ACI.EnableBloodlineSuccession>
+	<ACI.EnableBloodlineSuccessionDesc>If enabled, royal titles will be inherited by the child with the strongest bloodline, rather than the default (oldest).</ACI.EnableBloodlineSuccessionDesc>
+	<ACI.EnableAdoptions>Enable Adoptive relationships</ACI.EnableAdoptions>
+	<ACI.EnableAdoptionsDesc>If enabled, incest related attraction modifiers and precepts will also affect adoptive relationships.</ACI.EnableAdoptionsDesc>
+</LanguageData>

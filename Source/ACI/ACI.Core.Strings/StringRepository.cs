@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using ACI.Core.Constants;
 using ACI.Core.Mod;
 using ACI.Core.Strings.Theme;
+using Verse;
 
 namespace ACI.Core.Strings;
 
@@ -34,6 +35,11 @@ public static class StringRepository
 
 	private static string? GetString<TKey>(TKey key, Func<IThemeStrings, IReadOnlyDictionary<TKey, string>> dictionarySelector) where TKey : struct, Enum
 	{
+		string keyed = "ACI." + key.ToString();
+		if (keyed.CanTranslate())
+		{
+			return keyed.Translate();
+		}
 		if (dictionarySelector(CurrentThemeStrings).TryGetValue(key, out var value))
 		{
 			return value;

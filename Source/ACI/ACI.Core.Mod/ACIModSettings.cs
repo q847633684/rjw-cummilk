@@ -136,7 +136,7 @@ public class ACIModSettings : ModSettings
         Rect rect = listing.GetRect(30f);
         Rect buttonRect = new Rect(rect.x, rect.y, (rect.width / 2f) - 5f, rect.height);
 
-        if (Widgets.ButtonText(buttonRect, "Reset to Basic Settings"))
+        if (Widgets.ButtonText(buttonRect, "ACI.ResetToBasicSettings".Translate()))
         {
             ResetToDefault();
         }
@@ -144,8 +144,8 @@ public class ACIModSettings : ModSettings
 
     public void DoLoreSettingsWindowContents(Listing_Standard listing)
     {
-        DrawSectionHeader(listing, "Lore Theme");
-        listing.Label("Set the narrative style for familial unions and their legacy.");
+        DrawSectionHeader(listing, "ACI.LoreThemeHeader".Translate());
+        listing.Label("ACI.LoreThemeDesc".Translate());
         listing.Gap(10f);
 
         LoreTheme previousTheme = selectedLoreTheme;
@@ -276,14 +276,14 @@ public class ACIModSettings : ModSettings
 
             if (ModsConfig.IdeologyActive && RoyalSuccessionPatches.IsVIEMemesActive)
             {
-                listing.CheckboxLabeled("Enable strongest bloodline title succession", ref enableBloodlineSuccession, "If enabled, royal titles will be inherited by the child with the strongest bloodline, rather than the default (oldest).");
+                listing.CheckboxLabeled("ACI.EnableBloodlineSuccession".Translate(), ref enableBloodlineSuccession, "ACI.EnableBloodlineSuccessionDesc".Translate());
             }
         }
 
         // https://steamcommunity.com/sharedfiles/filedetails/?id=3698779894
         if (ModsConfig.IsActive("Rycon.FamilyRelationsAdoption"))
         {
-            listing.CheckboxLabeled("Enable Adoptive relationships", ref enableAdoptions, "If enabled, incest related attraction modifiers and precepts will also affect adoptive relationships.");
+            listing.CheckboxLabeled("ACI.EnableAdoptions".Translate(), ref enableAdoptions, "ACI.EnableAdoptionsDesc".Translate());
         }
 
         //if (ModsConfig.IsActive("rim.job.world"))

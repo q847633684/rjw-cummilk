@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- 通用与设置窗 -->
+	<ACI.BloodlineEffects>血统效果</ACI.BloodlineEffects>
+	<ACI.ResetToBasicSettings>重置为默认设置</ACI.ResetToBasicSettings>
+	<ACI.EnableAdvancedLogging>启用详细调试日志</ACI.EnableAdvancedLogging>
+	<ACI.EnableAdvancedLoggingDesc>输出额外的调试日志（可能刷屏，仅用于排错）。</ACI.EnableAdvancedLoggingDesc>
+	<ACI.LoreThemeHeader>叙事主题</ACI.LoreThemeHeader>
+	<ACI.LoreThemeDesc>选择家族血缘结合与血统传承的文本叙事风格。</ACI.LoreThemeDesc>
+	<ACI.EnableBloodlineSuccession>启用最强血统爵位继承</ACI.EnableBloodlineSuccession>
+	<ACI.EnableBloodlineSuccessionDesc>开启后，贵族爵位将优先由血统最纯正的子女继承，而非默认的最年长子女。</ACI.EnableBloodlineSuccessionDesc>
+	<ACI.EnableAdoptions>包含收养关系</ACI.EnableAdoptions>
+	<ACI.EnableAdoptionsDesc>开启后，近亲吸引度修正与相关文化戒律也会对收养关系生效。</ACI.EnableAdoptionsDesc>
+
+	<!-- 设置项（覆盖 StringRepository SettingsStringKey） -->
+	<ACI.SettingsRelationshipHeader>亲属关系设置</ACI.SettingsRelationshipHeader>
+	<ACI.SettingsGeneticHeader>血统基因设置</ACI.SettingsGeneticHeader>
+	<ACI.SettingsNotificationHeader>通知与体验</ACI.SettingsNotificationHeader>
+	<ACI.SettingsEnableInbredLabel>启用近亲缺陷基因（Inbred）</ACI.SettingsEnableInbredLabel>
+	<ACI.SettingsEnableInbredTooltip>启用重做后的多代近亲缺陷基因继承系统。</ACI.SettingsEnableInbredTooltip>
+	<ACI.SettingsEnableStrongBloodLabel>启用纯血基因（Strong Blood）</ACI.SettingsEnableStrongBloodLabel>
+	<ACI.SettingsEnableStrongBloodTooltip>启用与近亲缺陷相对的纯血多代强化基因系统。</ACI.SettingsEnableStrongBloodTooltip>
+	<ACI.SettingsBirthNotificationsLabel>启用血统出生通知</ACI.SettingsBirthNotificationsLabel>
+	<ACI.SettingsBirthNotificationsTooltip>当新生儿遗传到近亲或纯血基因时显示提示信件。</ACI.SettingsBirthNotificationsTooltip>
+	<ACI.SettingsMoodThoughtsLabel>启用血统与亲属心情</ACI.SettingsMoodThoughtsLabel>
+	<ACI.SettingsMoodThoughtsTooltip>开启血统基因及亲属伴侣相关的心情思绪。</ACI.SettingsMoodThoughtsTooltip>
+	<ACI.SettingsMeditationLabel>启用血统冥想修正（Royalty）</ACI.SettingsMeditationLabel>
+	<ACI.SettingsMeditationTooltip>允许纯血与近亲基因影响精神力冥想效率。</ACI.SettingsMeditationTooltip>
+
+	<!-- 基因（GeneStringKey） -->
+	<ACI.InbredGen1Label>近亲（一代）</ACI.InbredGen1Label>
+	<ACI.InbredGen2Label>近亲（二代）</ACI.InbredGen2Label>
+	<ACI.InbredGen3Label>近亲（三代）</ACI.InbredGen3Label>
+	<ACI.StrongBloodGen1Label>纯血（一代）</ACI.StrongBloodGen1Label>
+	<ACI.StrongBloodGen2Label>纯血（二代）</ACI.StrongBloodGen2Label>
+	<ACI.StrongBloodGen3Label>纯血（三代）</ACI.StrongBloodGen3Label>
+
+	<!-- 文化戒律（IdeologyStringKey） -->
+	<ACI.KinSeekingIssueLabel>亲属求偶</ACI.KinSeekingIssueLabel>
+	<ACI.KinSeekingRareLabel>罕见</ACI.KinSeekingRareLabel>
+	<ACI.KinSeekingAcceptedLabel>接受</ACI.KinSeekingAcceptedLabel>
+	<ACI.KinSeekingPreferredLabel>偏好</ACI.KinSeekingPreferredLabel>
+	<ACI.KinSeekingRequiredLabel>必须</ACI.KinSeekingRequiredLabel>
+	<ACI.KinshipPreferenceIssueLabel>亲属偏好</ACI.KinshipPreferenceIssueLabel>
+	<ACI.KinshipPreferenceOpenLabel>开放</ACI.KinshipPreferenceOpenLabel>
+	<ACI.KinshipPreferenceParentChildLabel>亲子优先</ACI.KinshipPreferenceParentChildLabel>
+	<ACI.KinshipPreferenceSiblingsLabel>手足优先</ACI.KinshipPreferenceSiblingsLabel>
+	<ACI.KinshipPreferenceExtendedLabel>旁系优先</ACI.KinshipPreferenceExtendedLabel>
+	<ACI.KinshipPreferenceNuclearLabel>核心家庭优先</ACI.KinshipPreferenceNuclearLabel>
+</LanguageData>
