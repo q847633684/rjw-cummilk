@@ -7,6 +7,7 @@ using Verse;
 namespace MilkCum.Milk.Comps;
 
 /// <summary>便携吸阴泵：按阴道 GirlCum 湿润产能（FluidAmount 只读）装 EM_GirlCum。见 记忆库/逻辑.md §12.17。</summary>
+[StaticConstructorOnStartup]
 public class Comp_PortableVaginaPump : Comp_PortableGenitalPumpBase
 {
 	static SexFluidDef _girlCum;

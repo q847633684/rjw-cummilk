@@ -521,7 +521,6 @@
         <defName>EM_WetNurseBond</defName>
         <thoughtClass>Thought_SituationalSocial</thoughtClass>
         <workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_WetNurseBond</workerClass>
-        <social>true</social>
         <stages>
             <li>
                 <label>wet-nurse bond</label>
@@ -535,7 +534,6 @@
         <defName>EM_MilkSiblingBond</defName>
         <thoughtClass>Thought_SituationalSocial</thoughtClass>
         <workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_MilkSiblingBond</workerClass>
-        <social>true</social>
         <stages>
             <li>
                 <label>milk-sibling bond</label>

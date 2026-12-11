@@ -9,6 +9,7 @@ using Verse;
 namespace MilkCum.Milk.Comps;
 
 /// <summary>便携吸精泵：按阴茎可收集流体产能（FluidAmount 只读）装瓶。见 记忆库/逻辑.md §12.17。</summary>
+[StaticConstructorOnStartup]
 public class Comp_PortableCumPump : Comp_PortableGenitalPumpBase
 {
 	protected override string AutoScribeKey => "EM.PortableCumPumpAuto";

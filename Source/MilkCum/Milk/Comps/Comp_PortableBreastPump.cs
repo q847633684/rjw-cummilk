@@ -13,6 +13,7 @@ namespace MilkCum.Milk.Comps;
 /// 便携吸奶泵（贴肤 EM_BreastSkinDevice，与罩/胸罩互斥；衬衫可盖）。无锁自管；带锁仅 Holokey 开关。
 /// 开=按侧抽/空吸促泌，满 1 按侧分瓶盖章；关/带锁关见密封语义。见 记忆库/逻辑.md §12.10。
 /// </summary>
+[StaticConstructorOnStartup]
 public class Comp_PortableBreastPump : ThingComp
 {
 	/// <summary>空吸时相对基础流速的促泌倍率。</summary>

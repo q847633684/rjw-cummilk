@@ -6,6 +6,7 @@
 		<label>slugspunk</label>
 		<graphicData>
 			<texPath>Things/Filth/Cumpilation_SlugFilth</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
 			<color>(204, 102, 255, 100)</color>
 		</graphicData>
 		<statBases>

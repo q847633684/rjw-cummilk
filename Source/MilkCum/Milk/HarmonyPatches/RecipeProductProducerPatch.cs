@@ -107,13 +107,13 @@ public static class RecipeProductProducerPatch
 public static class Bill_IsFixedOrAllowedIngredient_FrozenMilk_Patch
 {
 	[HarmonyPostfix]
-	public static void Postfix(Bill __instance, Thing t, ref bool __result)
+	public static void Postfix(Bill __instance, Thing thing, ref bool __result)
 	{
-		if (!__result || t == null || __instance?.recipe == null) return;
+		if (!__result || thing == null || __instance?.recipe == null) return;
 		if (EMDefOf.EM_PackFrozenBreastMilk == null || __instance.recipe != EMDefOf.EM_PackFrozenBreastMilk)
 			return;
 		if (!EqualMilkingSettings.enableMilkQuality) return;
-		float q = MilkQualityHelper.GetStampedQuality(t);
+		float q = MilkQualityHelper.GetStampedQuality(thing);
 		if (q < 0f || !MilkQualityHelper.IsGood(q))
 			__result = false;
 	}
