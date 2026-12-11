@@ -53,14 +53,9 @@ public static class FuckMachineTankInject
 		return recipient.CanReceiveProducerFluid(producer);
 	}
 
+	/// <summary>与自动椅储位 filter 对齐：仅 Cumpilation_Cum。</summary>
 	public static bool IsCumBottle(Thing t)
-	{
-		if (t?.def == null) return false;
-		if (t.def == DefOfs.Cumpilation_Cum) return true;
-		// 其它流体收集瓶：有 Gathering 映射即可
-		return DefDatabase<FluidGatheringDef>.AllDefs
-			.Any(g => g.thingDef == t.def && g.fluidDef != null);
-	}
+		=> t?.def != null && t.def == DefOfs.Cumpilation_Cum;
 
 	public static SexFluidDef FluidFromBottle(Thing bottle)
 	{
@@ -101,14 +96,14 @@ public static class FuckMachineTankInject
 		}
 
 		FuckMachineOrifice orifice = fm.ResolveOrificeFor(recipient);
-		if (!FuckMachineAccess.CanUseOrifice(recipient, orifice, out failKey))
+		// 孔位解剖/塞具；封精走 GenitalAccess（持钥可 Prepare 临时开锁，见 逻辑.md §12.17）
+		if (!FuckMachineAccess.CanUseOrifice(recipient, orifice, out failKey, requireAccessibleSeal: false))
 			return false;
 
-		// 封精/贞操门面（自己坐上灌自己）
 		if (!GenitalAccess.Can(GenitalAccessKind.Contact, recipient, recipient, out failKey))
 			return false;
 
-		if (!CumflationUtility.CanBeCumflated(recipient) && orifice == FuckMachineOrifice.Vagina)
+		if (orifice == FuckMachineOrifice.Vagina && !CumflationUtility.CanBeCumflated(recipient))
 		{
 			failKey = "EM.FM.FailCannotInflate";
 			return false;
@@ -127,9 +122,13 @@ public static class FuckMachineTankInject
 		return true;
 	}
 
-	/// <summary>消耗一瓶并注入；成功返回 true。</summary>
+	/// <summary>有效灌入才耗瓶；失败不消耗。成功返回 true。</summary>
 	public static bool TryInjectOne(Building_FuckMachine fm, Pawn recipient, FuckMachineOrifice orifice)
 	{
+		if (!FuckMachineAccess.CanUseOrifice(recipient, orifice, out _, requireAccessibleSeal: false))
+			return false;
+		if (GenitalAccess.ShouldFail(recipient, recipient))
+			return false;
 		if (!TryFindInjectableBottle(fm, recipient, out Thing bottle)) return false;
 
 		SexFluidDef fluid = FluidFromBottle(bottle);
@@ -142,24 +141,40 @@ public static class FuckMachineTankInject
 		else
 			fluidAmount = CumflationUtility.FluidAmountRequiredToCumflatePawn(recipient, fluid) * 0.25f;
 
+		if (orifice == FuckMachineOrifice.Vagina)
+		{
+			if (!CanApplyCumflation(recipient, fluid, fluidAmount, out float sev))
+				return false;
+			ConsumeOne(bottle);
+			ApplyCumflation(recipient, producer, fluid, fluidAmount, sev);
+			return true;
+		}
+
+		if (!CanApplyStuffing(recipient, fluid, fluidAmount, out float stuffSev, out Hediff hed))
+			return false;
+		ConsumeOne(bottle);
+		ApplyStuffing(recipient, producer, fluid, fluidAmount, stuffSev, hed);
+		return true;
+	}
+
+	static void ConsumeOne(Thing bottle)
+	{
 		if (bottle.stackCount > 1)
 			bottle.SplitOff(1).Destroy();
 		else
 			bottle.Destroy();
-
-		if (orifice == FuckMachineOrifice.Vagina)
-			ApplyCumflation(recipient, producer, fluid, fluidAmount);
-		else
-			ApplyStuffing(recipient, producer, fluid, fluidAmount);
-
-		return true;
 	}
 
-	static void ApplyCumflation(Pawn recipient, Pawn producer, SexFluidDef fluid, float fluidAmount)
+	static bool CanApplyCumflation(Pawn recipient, SexFluidDef fluid, float fluidAmount, out float sev)
 	{
-		if (!CumflationUtility.CanBeCumflated(recipient)) return;
-		float sev = CumflationUtility.DetermineCumflationSeverity(recipient, fluidAmount, fluid);
-		if (sev <= 0f) return;
+		sev = 0f;
+		if (!CumflationUtility.CanBeCumflated(recipient)) return false;
+		sev = CumflationUtility.DetermineCumflationSeverity(recipient, fluidAmount, fluid);
+		return sev > 0f;
+	}
+
+	static void ApplyCumflation(Pawn recipient, Pawn producer, SexFluidDef fluid, float fluidAmount, float sev)
+	{
 		Hediff hed = CumflationUtility.GetOrCreateCumflationHediff(recipient);
 		hed.Severity += sev;
 		FluidUtility.StoreFluidSource(hed, producer, fluid, fluidAmount);
@@ -169,13 +184,21 @@ public static class FuckMachineTankInject
 			CumflationUtility.TryQueueOverflowingCumflation(recipient);
 	}
 
-	static void ApplyStuffing(Pawn recipient, Pawn producer, SexFluidDef fluid, float fluidAmount)
+	static bool CanApplyStuffing(Pawn recipient, SexFluidDef fluid, float fluidAmount, out float sev, out Hediff hed)
 	{
-		if (!StuffingUtility.CanBeStuffed(recipient)) return;
-		float sev = StuffingUtility.DetermineStuffingSeverity(recipient, fluidAmount, fluid);
-		if (sev <= 0f) return;
-		Hediff hed = StuffingUtility.GetOrCreateStuffHediff(recipient, fluid);
-		if (hed == null) return;
+		sev = 0f;
+		hed = null;
+		if (!StuffingUtility.CanBeStuffed(recipient)) return false;
+		sev = StuffingUtility.DetermineStuffingSeverity(recipient, fluidAmount, fluid);
+		if (sev <= 0f) return false;
+		hed = StuffingUtility.GetOrCreateStuffHediff(recipient, fluid);
+		if (hed == null) return false;
+		float next = Mathf.Min(1f, hed.Severity + Mathf.Min(1f, sev));
+		return next > hed.Severity + 1e-4f;
+	}
+
+	static void ApplyStuffing(Pawn recipient, Pawn producer, SexFluidDef fluid, float fluidAmount, float sev, Hediff hed)
+	{
 		hed.Severity = Mathf.Min(1f, hed.Severity + Mathf.Min(1f, sev));
 		FluidUtility.StoreFluidSource(hed, producer, fluid, fluidAmount);
 	}

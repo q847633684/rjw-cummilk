@@ -52,7 +52,10 @@ public static class FuckMachineAccess
 		return CanUseOrifice(pawn, orifice, out failKey);
 	}
 
-	public static bool CanUseOrifice(Pawn pawn, FuckMachineOrifice orifice, out string failKey)
+	/// <param name="requireAccessibleSeal">
+	/// true：全封精直接失败（骑乘）。false：只检解剖/塞具，封精交给 GenitalAccess（注入可 Prepare 临时开锁）。
+	/// </param>
+	public static bool CanUseOrifice(Pawn pawn, FuckMachineOrifice orifice, out string failKey, bool requireAccessibleSeal = true)
 	{
 		failKey = null;
 		if (pawn == null)
@@ -61,8 +64,8 @@ public static class FuckMachineAccess
 			return false;
 		}
 
-		// 全封精（贞操带/关着的带锁吸精泵）→ 两孔都不可用
-		if (RjwBondageHelper.WearingGenitalChastity(pawn))
+		// 全封精（贞操带/关着的带锁吸精泵）→ 两孔都不可用（临时开锁后 WearingGenitalChastity 为 false）
+		if (requireAccessibleSeal && RjwBondageHelper.WearingGenitalChastity(pawn))
 		{
 			failKey = "EM.FM.FailSealed";
 			return false;

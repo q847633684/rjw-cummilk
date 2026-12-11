@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Cumpilation.Cumflation;
 using MilkCum.Core;
+using MilkCum.Milk.Helpers;
 using RimWorld;
 using rjw;
 using UnityEngine;
@@ -10,7 +11,7 @@ using Verse.Sound;
 
 namespace MilkCum.RJW;
 
-/// <summary>坐自动椅：消耗罐内盖章精液瓶，按孔灌入（阴 Cumflation / 肛 Stuffing）。见 记忆库/要点.md。</summary>
+/// <summary>坐自动椅：消耗罐内盖章精液瓶，按孔灌入（阴 Cumflation / 肛 Stuffing）。见 记忆库/要点.md、逻辑.md §12.17。</summary>
 public class JobDriver_ReceiveFuckMachineInject : JobDriver
 {
 	const int TicksMin = 300;
@@ -46,19 +47,15 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
 		this.FailOnDespawnedOrNull(TargetIndex.A);
 		Building_FuckMachine fm = Machine;
 		FuckMachineProps props = fm.Props;
-		this.FailOn(() => pawn.Drafted);
-		this.FailOn(() => pawn.IsFighting());
-		// 瓶耗尽由 TickInject 正常结束；FailOn 只拦权限/孔位/断电，避免最后一瓶灌完被判失败。
-		this.FailOn(() => !FuckMachineAccess.CanUseMachine(pawn, fm, out _));
-		this.FailOn(() =>
+		if (!props.forced)
 		{
-			FuckMachineOrifice o = fm.ResolveOrificeFor(pawn);
-			return o == FuckMachineOrifice.Vagina
-				? !CumflationUtility.CanBeCumflated(pawn)
-				: !StuffingUtility.CanBeStuffed(pawn);
-		});
+			this.FailOn(() => pawn.Drafted);
+			this.FailOn(() => pawn.IsFighting());
+		}
 
 		orifice = fm.ResolveOrificeFor(pawn);
+		// 断电/禁孔/封精/无瓶：TickInject 里 ReadyForNextToil（保留已灌瓶数与完成文案），不 FailOn。
+
 		needRest = pawn.needs?.TryGetNeed<Need_Rest>();
 		needSex = pawn.needs?.TryGetNeed<Need_Sex>();
 		needJoy = pawn.needs?.TryGetNeed<Need_Joy>();
@@ -71,6 +68,9 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
 		};
 
 		yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.OnCell);
+
+		foreach (Toil prep in GenitalAccess.Prepare(pawn, pawn, this))
+			yield return prep;
 
 		Toil sitting = ToilMaker.MakeToil("EM_ReceiveFuckMachineInject");
 		sitting.initAction = () =>
@@ -107,8 +107,9 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
 	{
 		pawn.GetCompRJW()?.drawNude = true;
 		ticksElapsed++;
+		orifice = fm.ResolveOrificeFor(pawn);
 
-		if (pawn.IsHashIntervalTick(InjectInterval))
+		if (pawn.IsHashIntervalTick(InjectInterval) && CanKeepInjecting(fm))
 		{
 			if (FuckMachineTankInject.TryInjectOne(fm, pawn, orifice))
 			{
@@ -143,7 +144,8 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
 		float restLevel = needRest?.CurLevel ?? 1f;
 		float ahegao = needSex?.thresh_ahegao() ?? 0.95f;
 
-		if (noMore
+		if (!CanKeepInjecting(fm)
+			|| noMore
 			|| ticksElapsed > TicksMax
 			|| ticksElapsed >= ticksDuration
 			|| sexLevel >= ahegao
@@ -151,5 +153,18 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
 		{
 			ReadyForNextToil();
 		}
+	}
+
+	bool CanKeepInjecting(Building_FuckMachine fm)
+	{
+		if (fm == null || !fm.Spawned) return false;
+		if (!fm.CanUse(pawn) || fm.IsForbidden(pawn)) return false;
+		CompPowerTrader power = fm.TryGetComp<CompPowerTrader>();
+		if (power != null && !power.PowerOn) return false;
+		if (!FuckMachineAccess.CanUseOrifice(pawn, orifice, out _, requireAccessibleSeal: false)) return false;
+		if (GenitalAccess.ShouldFail(pawn, pawn)) return false;
+		if (orifice == FuckMachineOrifice.Vagina)
+			return CumflationUtility.CanBeCumflated(pawn);
+		return StuffingUtility.CanBeStuffed(pawn);
 	}
 }

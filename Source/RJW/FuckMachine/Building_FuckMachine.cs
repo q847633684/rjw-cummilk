@@ -194,6 +194,13 @@ public class Building_FuckMachine : Building_Storage
 
 		if (!Props.collectCumToTank) yield break;
 
+		JobDef receiveDef = DefDatabase<JobDef>.GetNamedSilentFail("ReceiveFM");
+		if (receiveDef == null)
+		{
+			yield return new FloatMenuOption("EM.FM.FailUnavailable".Translate(), null);
+			yield break;
+		}
+
 		if (!FuckMachineTankInject.CanStartInject(selPawn, this, out string injectFail))
 		{
 			yield return new FloatMenuOption(injectFail.Translate(), null);
@@ -202,9 +209,7 @@ public class Building_FuckMachine : Building_Storage
 
 		yield return new FloatMenuOption("EM.FM.ReceiveInject".Translate(), () =>
 		{
-			JobDef inj = DefDatabase<JobDef>.GetNamedSilentFail("ReceiveFM");
-			if (inj == null) return;
-			selPawn.jobs?.TryTakeOrderedJob(JobMaker.MakeJob(inj, this), JobTag.SatisfyingNeeds);
+			selPawn.jobs?.TryTakeOrderedJob(JobMaker.MakeJob(receiveDef, this), JobTag.SatisfyingNeeds);
 		});
 	}
 }
