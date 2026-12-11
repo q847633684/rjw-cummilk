@@ -272,22 +272,33 @@ public static class FuckMachineTankInject
 		FluidUtility.StoreFluidSource(hed, producer, fluid, fluidAmount);
 	}
 
-	public static bool HasDrainableFluid(Pawn pawn, float minSeverity = 0.001f)
-		=> FindDrainableHediff(pawn, minSeverity, out _) != null;
+	public static bool HasDrainableFluid(Pawn pawn, FuckMachineOrifice orifice, float minSeverity = 0.001f)
+		=> FindDrainableHediff(pawn, orifice, minSeverity, out _) != null;
 
-	static Hediff FindDrainableHediff(Pawn pawn, float minSeverity, out bool isStuffing)
+	static Hediff FindDrainableHediff(Pawn pawn, FuckMachineOrifice orifice, float minSeverity, out bool isStuffing)
 	{
 		isStuffing = false;
 		if (pawn?.health?.hediffSet == null) return null;
-		Hediff cumf = pawn.health.hediffSet.GetFirstHediffOfDef(DefOfs.Cumpilation_Cumflation);
-		if (cumf != null && cumf.Severity > minSeverity) return cumf;
 
-		Hediff stuff = StuffingUtility.GetAllSharedSeverityHediffsInPawn(pawn)
-			.FirstOrDefault(h => h != null && h.Severity > minSeverity);
-		if (stuff != null)
+		bool checkVag = orifice == FuckMachineOrifice.Vagina
+			|| (orifice == FuckMachineOrifice.Both && FuckMachineAccess.CanUseOrifice(pawn, FuckMachineOrifice.Vagina, out _, requireAccessibleSeal: false));
+		bool checkAnus = orifice == FuckMachineOrifice.Anus
+			|| (orifice == FuckMachineOrifice.Both && FuckMachineAccess.CanUseOrifice(pawn, FuckMachineOrifice.Anus, out _, requireAccessibleSeal: false));
+
+		if (checkVag)
 		{
-			isStuffing = true;
-			return stuff;
+			Hediff cumf = pawn.health.hediffSet.GetFirstHediffOfDef(DefOfs.Cumpilation_Cumflation);
+			if (cumf != null && cumf.Severity > minSeverity) return cumf;
+		}
+		if (checkAnus)
+		{
+			Hediff stuff = StuffingUtility.GetAllSharedSeverityHediffsInPawn(pawn)
+				.FirstOrDefault(h => h != null && h.Severity > minSeverity);
+			if (stuff != null)
+			{
+				isStuffing = true;
+				return stuff;
+			}
 		}
 		return null;
 	}
@@ -323,11 +334,23 @@ public static class FuckMachineTankInject
 			return false;
 		}
 		FuckMachineOrifice orifice = fm.ResolveOrificeFor(pawn);
-		if (!FuckMachineAccess.CanUseOrifice(pawn, orifice, out failKey, requireAccessibleSeal: false))
+		if (orifice == FuckMachineOrifice.Both)
+		{
+			bool canVag = FuckMachineAccess.CanUseOrifice(pawn, FuckMachineOrifice.Vagina, out string vagFail, requireAccessibleSeal: false);
+			bool canAnus = FuckMachineAccess.CanUseOrifice(pawn, FuckMachineOrifice.Anus, out string anusFail, requireAccessibleSeal: false);
+			if (!canVag && !canAnus)
+			{
+				failKey = vagFail ?? anusFail;
+				return false;
+			}
+		}
+		else if (!FuckMachineAccess.CanUseOrifice(pawn, orifice, out failKey, requireAccessibleSeal: false))
+		{
 			return false;
+		}
 		if (!GenitalAccess.Can(GenitalAccessKind.Deflate, pawn, pawn, out failKey))
 			return false;
-		if (!HasDrainableFluid(pawn, 0.01f))
+		if (!HasDrainableFluid(pawn, orifice, 0.01f))
 		{
 			failKey = "EM.FM.FailNotInflated";
 			return false;
@@ -342,7 +365,7 @@ public static class FuckMachineTankInject
 		if (fm?.Map == null || pawn == null) return false;
 		if (GenitalAccess.ShouldFail(pawn, pawn)) return false;
 
-		Hediff target = FindDrainableHediff(pawn, 0.001f, out bool isStuffing);
+		Hediff target = FindDrainableHediff(pawn, orifice, 0.001f, out bool isStuffing);
 		if (target == null) return false;
 
 		float step = fm.intensityMode switch

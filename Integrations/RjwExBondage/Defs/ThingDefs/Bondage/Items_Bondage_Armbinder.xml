@@ -5,7 +5,7 @@
 		<defName>Armbinder</defName>
 		<label>armbinder</label>
 		<description>An armbinder that prevents any pawn it's attached to from using their arms.</description>
-		<thingClass>rjw.armbinder</thingClass>
+		<thingClass>rjw.Modules.Bondage.armbinder</thingClass>
 		<graphicData>
 			<texPath>Items/Armbinder/armbinder</texPath>
 			<graphicClass>Graphic_Single</graphicClass>

@@ -5,7 +5,7 @@
 		<defName>Blindfold</defName>
 		<label>blindfold</label>
 		<description>An unlocked blindfold which blocks the wearer's vision.</description>
-		<thingClass>rjw.armbinder</thingClass>
+		<thingClass>rjw.Modules.Bondage.armbinder</thingClass>
 		<graphicData>
 			<texPath>Items/Blindfold/Blindfold</texPath>
 			<graphicClass>Graphic_Single</graphicClass>

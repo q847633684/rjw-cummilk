@@ -3,29 +3,41 @@
 	<!-- 让 RJW 的 Holokey 可直接作为项链佩戴在颈部（EM_NeckAccessory），不与其它衣物层冲突。 -->
 	<Operation Class="PatchOperationSequence">
 		<operations>
-			<li Class="PatchOperationReplace">
+			<li Class="PatchOperationConditional">
 				<xpath>/Defs/ThingDef[defName="Holokey"]/thingClass</xpath>
-				<value>
-					<thingClass>Apparel</thingClass>
-				</value>
+				<match Class="PatchOperationReplace">
+					<xpath>/Defs/ThingDef[defName="Holokey"]/thingClass</xpath>
+					<value>
+						<thingClass>Apparel</thingClass>
+					</value>
+				</match>
+				<nomatch Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="Holokey"]</xpath>
+					<value>
+						<thingClass>Apparel</thingClass>
+					</value>
+				</nomatch>
 			</li>
-			<li Class="PatchOperationAdd">
-				<xpath>/Defs/ThingDef[defName="Holokey"]</xpath>
-				<value>
-					<apparel>
-						<countsAsClothingForNudity>false</countsAsClothingForNudity>
-						<careIfWornByCorpse>false</careIfWornByCorpse>
-						<bodyPartGroups>
-							<li>Neck</li>
-						</bodyPartGroups>
-						<layers>
-							<li>EM_NeckAccessory</li>
-						</layers>
-						<canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
-						<canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
-						<canBeDesiredForIdeo>false</canBeDesiredForIdeo>
-					</apparel>
-				</value>
+			<li Class="PatchOperationConditional">
+				<xpath>/Defs/ThingDef[defName="Holokey"]/apparel</xpath>
+				<nomatch Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="Holokey"]</xpath>
+					<value>
+						<apparel>
+							<countsAsClothingForNudity>false</countsAsClothingForNudity>
+							<careIfWornByCorpse>false</careIfWornByCorpse>
+							<bodyPartGroups>
+								<li>Neck</li>
+							</bodyPartGroups>
+							<layers>
+								<li>EM_NeckAccessory</li>
+							</layers>
+							<canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+							<canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+							<canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+						</apparel>
+					</value>
+				</nomatch>
 			</li>
 		</operations>
 	</Operation>

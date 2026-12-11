@@ -187,10 +187,23 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
 		if (power != null && !power.PowerOn) return false;
 		if (GenitalAccess.ShouldFail(pawn, pawn)) return false;
 		if ((fm.EffectiveTankMode == FuckMachineTankMode.Drain) != isDrainMode) return false;
-		if (!FuckMachineAccess.CanUseOrifice(pawn, orifice, out _, requireAccessibleSeal: false)) return false;
 
 		if (isDrainMode)
-			return FuckMachineTankInject.HasDrainableFluid(pawn, 0.001f);
+		{
+			if (orifice == FuckMachineOrifice.Both)
+			{
+				if (!FuckMachineAccess.CanUseOrifice(pawn, FuckMachineOrifice.Vagina, out _, requireAccessibleSeal: false)
+					&& !FuckMachineAccess.CanUseOrifice(pawn, FuckMachineOrifice.Anus, out _, requireAccessibleSeal: false))
+					return false;
+			}
+			else if (!FuckMachineAccess.CanUseOrifice(pawn, orifice, out _, requireAccessibleSeal: false))
+			{
+				return false;
+			}
+			return FuckMachineTankInject.HasDrainableFluid(pawn, orifice, 0.001f);
+		}
+
+		if (!FuckMachineAccess.CanUseOrifice(pawn, orifice, out _, requireAccessibleSeal: false)) return false;
 
 		if (orifice == FuckMachineOrifice.Both)
 			return CumflationUtility.CanBeCumflated(pawn) || StuffingUtility.CanBeStuffed(pawn);
