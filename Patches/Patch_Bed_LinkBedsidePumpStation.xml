@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- 允许所有可连接床头柜（EndTable）的床铺连接床边集液站 -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef/comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities[li="EndTable"]</xpath>
+		<value>
+			<li>EM_BedsidePumpStation</li>
+		</value>
+	</Operation>
+</Patch>

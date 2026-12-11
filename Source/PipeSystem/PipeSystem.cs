@@ -34,6 +34,31 @@ internal static class ApplyPatches
         new PatchClassProcessor(Harmony, typeof(ThingWithComps_DrawAt_Patch)).Patch();
         new PatchClassProcessor(Harmony, typeof(Alert_NoStorage_Patch)).Patch();
         PipeConvertMilkQualityStamp.TryApply(Harmony);
+        PortablePumpBedDrainHelper.TryRouteToPipeNet = TryRouteBedsidePumpToPipeNet;
+    }
+
+    private static bool TryRouteBedsidePumpToPipeNet(Pawn wearer, Thing station, Thing thing)
+    {
+        if (station?.Map == null || thing?.def == null || !pipeNets.TryGetValue(thing.def, out List<PipeNetDef> allowedNets) || allowedNets.NullOrEmpty())
+            return false;
+
+        Map map = station.Map;
+        CellRect searchRect = GenAdj.OccupiedRect(station).ExpandedBy(1);
+        foreach (IntVec3 cell in searchRect)
+        {
+            if (!cell.InBounds(map)) continue;
+            List<Thing> things = map.thingGrid.ThingsListAtFast(cell);
+            for (int i = 0; i < things.Count; i++)
+            {
+                if (things[i] is not ThingWithComps twc) continue;
+                PipeNet net = twc.GetPipeNetForThing(thing.def);
+                if (net == null || net.AvailableCapacity < thing.stackCount) continue;
+                net.DistributeAmongStorage(thing.stackCount);
+                thing.Destroy();
+                return true;
+            }
+        }
+        return false;
     }
     public static void ResolveLang()
     {

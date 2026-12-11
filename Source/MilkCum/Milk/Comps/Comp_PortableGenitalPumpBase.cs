@@ -184,7 +184,10 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
 		float hours = GenTicks.TickRareInterval / (float)GenDate.TicksPerHour;
 		float health = Mathf.Clamp(wearer.HealthScale, 0.25f, 1f);
 		float scale = Mathf.Clamp(capacity / 25f, 0.35f, 2.5f);
-		float want = Mathf.Max(0f, BaseProps.fluidPerHour) * hours * health * scale;
+		float stationMult = PortablePumpBedDrainHelper.HasActiveBedsideStation(wearer)
+			? PortablePumpBedDrainHelper.BedsideStationFlowMult
+			: 1f;
+		float want = Mathf.Max(0f, BaseProps.fluidPerHour) * hours * health * scale * stationMult;
 		float take = Mathf.Min(reservoir, want);
 		if (take <= 0f) return;
 
@@ -221,6 +224,8 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
 			show.producer = wearer;
 			show.producerKind = wearer.kindDef;
 		}
+		if (PortablePumpBedDrainHelper.TryRouteFromBed(wearer, thing))
+			return;
 		if (wearer.inventory?.innerContainer != null
 			&& wearer.inventory.innerContainer.TryAdd(thing, canMergeWithExistingStacks: true))
 			return;

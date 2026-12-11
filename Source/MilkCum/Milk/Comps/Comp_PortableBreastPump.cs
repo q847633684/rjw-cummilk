@@ -119,7 +119,10 @@ public class Comp_PortableBreastPump : ThingComp
 
 		float hours = GenTicks.TickRareInterval / (float)GenDate.TicksPerHour;
 		float health = Mathf.Clamp(wearer.HealthScale, 0.25f, 1f);
-		float want = Mathf.Max(0f, Props.unitsPerHour) * hours * health;
+		float stationMult = PortablePumpBedDrainHelper.HasActiveBedsideStation(wearer)
+			? PortablePumpBedDrainHelper.BedsideStationFlowMult
+			: 1f;
+		float want = Mathf.Max(0f, Props.unitsPerHour) * hours * health * stationMult;
 
 		drainedKeys.Clear();
 		drainedAmounts.Clear();
@@ -222,6 +225,9 @@ public class Comp_PortableBreastPump : ThingComp
 		Thing thing = ThingMaker.MakeThing(milkDef);
 		thing.stackCount = 1;
 		StampProducer(wearer, thing, sideKey);
+
+		if (PortablePumpBedDrainHelper.TryRouteFromBed(wearer, thing))
+			return;
 
 		if (wearer.inventory?.innerContainer != null
 			&& wearer.inventory.innerContainer.TryAdd(thing, canMergeWithExistingStacks: true))

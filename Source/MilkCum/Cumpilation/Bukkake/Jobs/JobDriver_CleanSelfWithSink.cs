@@ -94,10 +94,7 @@ namespace Cumpilation.Bukkake
 
                 hediffcache.Severity = 0f;
 
-                var link = FluidSink?.TryGetComp<CompCumBucketLink>();
-                link?.NotifyPawnUsed(pawn);
-                CumpilationIntegration.CumProducerForNextSpawn = link != null && link.IsSharedRoom ? null
-                    : (link?.Owner ?? pawn);
+                CumpilationIntegration.CumProducerForNextSpawn = pawn;
                 try
                 {
                     GatheringUtility.AddFluidToSink(splashItems.Item1, splashItems.Item2, FluidSink);

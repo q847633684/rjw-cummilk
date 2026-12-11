@@ -18,4 +18,6 @@
 	<EM_PhytokinSapMilk.description>从植人身上采集的甘甜、带有植物清香的类乳汁液。</EM_PhytokinSapMilk.description>
 	<EM_FungoidSporeMilk.label>菌人孢子奶</EM_FungoidSporeMilk.label>
 	<EM_FungoidSporeMilk.description>菌人泌乳产出的带有泥土气息、泛着微光的乳液。</EM_FungoidSporeMilk.description>
+	<EM_BedsidePumpStation.label>床边集液站</EM_BedsidePumpStation.label>
+	<EM_BedsidePumpStation.description>紧贴床边放置的小型电动抽吸与集液终端。仅在关联到床铺且通电运行时生效：自动将床上小人穿戴的便携吸奶/吸精/吸阴泵产出排入相邻管网或收集桶，并提升 20% 睡眠采集效率。</EM_BedsidePumpStation.description>
 </LanguageData>
