@@ -39,7 +39,7 @@ public static class RoyalSuccessionPatches
 		[HarmonyPrefix]
 		public static bool Prefix(Pawn pawn, ref Pawn? __result, Precept_Role ___role)
 		{
-			if (!ACIMod.Settings.enableBloodlineSuccession)
+			if (ACIMod.Settings?.enableBloodlineSuccession != true)
 			{
 				return true;
 			}

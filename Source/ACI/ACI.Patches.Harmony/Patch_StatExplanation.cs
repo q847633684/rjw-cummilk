@@ -31,10 +31,11 @@ public static class Patch_StatExplanation
 		if (!(fieldInfo == null) && fieldInfo.GetValue(__instance) is StatDef statDef && statDef == StatDefOf.MeditationFocusStrength && req.Thing is Pawn pawn)
 		{
 			ACIModSettings settings = ACIMod.Settings;
+			if (settings == null) return;
 			string meditationBonusExplanation = MeditationCalculator.GetMeditationBonusExplanation(pawn, settings.enableMeditationModifiers, settings.selectedLoreTheme);
 			if (!string.IsNullOrEmpty(meditationBonusExplanation))
 			{
-				__result = __result + "\n\nBloodline Effects: " + meditationBonusExplanation;
+				__result = __result + "\n\n" + "ACI.BloodlineEffects".Translate() + ": " + meditationBonusExplanation;
 			}
 		}
 	}

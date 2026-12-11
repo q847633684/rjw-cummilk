@@ -93,8 +93,8 @@ public class ACIModSettings : ModSettings
 
     public void DoWindowContents(Rect inRect)
     {
-        // 1. Define outer window
-        Rect outRect = new Rect(0f, 0f, inRect.width, inRect.height);
+        // 1. Define outer window (preserve inRect origin)
+        Rect outRect = inRect;
 
         // 2. Define scroll canvas using the tracked height (minimum 800f so it never collapses to 0)
         float canvasHeight = UnityEngine.Mathf.Max(viewRectHeight, 800f);
@@ -113,7 +113,7 @@ public class ACIModSettings : ModSettings
         // Debug Logging (Dev Mode only)
         if (Prefs.DevMode)
         {
-            listing.CheckboxLabeled("Enable Advanced Logging", ref enableAdvancedLogging, "Enables extra log entries. (Can be spammy, for debugging purposes only)");
+            listing.CheckboxLabeled("ACI.EnableAdvancedLogging".Translate(), ref enableAdvancedLogging, "ACI.EnableAdvancedLoggingDesc".Translate());
             listing.Gap(10f);
         }
 
