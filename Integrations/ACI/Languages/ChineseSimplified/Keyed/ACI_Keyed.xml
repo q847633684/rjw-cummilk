@@ -12,14 +12,32 @@
 	<ACI.EnableAdoptions>包含收养关系</ACI.EnableAdoptions>
 	<ACI.EnableAdoptionsDesc>开启后，近亲吸引度修正与相关文化戒律也会对收养关系生效。</ACI.EnableAdoptionsDesc>
 
-	<!-- 设置项（覆盖 StringRepository SettingsStringKey） -->
-	<ACI.SettingsRelationshipHeader>亲属关系设置</ACI.SettingsRelationshipHeader>
-	<ACI.SettingsGeneticHeader>血统基因设置</ACI.SettingsGeneticHeader>
+	<!-- 设置项（精确匹配 SettingsStringKey） -->
+	<ACI.SettingsAllowedRelationshipsHeader>允许的亲属关系</ACI.SettingsAllowedRelationshipsHeader>
+	<ACI.SettingsBloodlineGeneHeader>血统基因设置</ACI.SettingsBloodlineGeneHeader>
 	<ACI.SettingsNotificationHeader>通知与体验</ACI.SettingsNotificationHeader>
-	<ACI.SettingsEnableInbredLabel>启用近亲缺陷基因（Inbred）</ACI.SettingsEnableInbredLabel>
-	<ACI.SettingsEnableInbredTooltip>启用重做后的多代近亲缺陷基因继承系统。</ACI.SettingsEnableInbredTooltip>
-	<ACI.SettingsEnableStrongBloodLabel>启用纯血基因（Strong Blood）</ACI.SettingsEnableStrongBloodLabel>
-	<ACI.SettingsEnableStrongBloodTooltip>启用与近亲缺陷相对的纯血多代强化基因系统。</ACI.SettingsEnableStrongBloodTooltip>
+	<ACI.SettingsRJWHeader>RJW 联动</ACI.SettingsRJWHeader>
+	<ACI.SettingsParentChildLabel>允许亲子恋爱</ACI.SettingsParentChildLabel>
+	<ACI.SettingsParentChildTooltip>允许父母与子女之间建立恋爱关系。</ACI.SettingsParentChildTooltip>
+	<ACI.SettingsSiblingsLabel>允许手足恋爱</ACI.SettingsSiblingsLabel>
+	<ACI.SettingsSiblingsTooltip>允许兄弟姐妹之间建立恋爱关系。</ACI.SettingsSiblingsTooltip>
+	<ACI.SettingsGrandparentLabel>允许祖孙恋爱</ACI.SettingsGrandparentLabel>
+	<ACI.SettingsGrandparentTooltip>允许祖父母与孙辈之间建立恋爱关系。</ACI.SettingsGrandparentTooltip>
+	<ACI.SettingsUncleLabel>允许叔侄 / 姑侄恋爱</ACI.SettingsUncleLabel>
+	<ACI.SettingsUncleTooltip>允许叔伯姑姨与侄辈之间建立恋爱关系。</ACI.SettingsUncleTooltip>
+	<ACI.SettingsInbredGeneLabel>启用近亲缺陷基因（Inbred）</ACI.SettingsInbredGeneLabel>
+	<ACI.SettingsInbredGeneTooltip>启用重做后的多代近亲缺陷基因继承系统。</ACI.SettingsInbredGeneTooltip>
+	<ACI.SettingsStrongBloodLabel>启用纯血基因（Strong Blood）</ACI.SettingsStrongBloodLabel>
+	<ACI.SettingsStrongBloodTooltip>启用与近亲缺陷相对的纯血多代强化基因系统。</ACI.SettingsStrongBloodTooltip>
+	<ACI.SettingsInheritanceModeLabel>遗传模式</ACI.SettingsInheritanceModeLabel>
+	<ACI.SettingsInbredChanceLabel>近亲基因概率</ACI.SettingsInbredChanceLabel>
+	<ACI.SettingsInbredChanceTooltip>近亲结合的后代获得近亲缺陷基因的概率。</ACI.SettingsInbredChanceTooltip>
+	<ACI.SettingsStrongbloodChangeLabel>纯血基因概率</ACI.SettingsStrongbloodChangeLabel>
+	<ACI.SettingsStrongbloodChangeTooltip>近亲结合的后代获得纯血强化基因的概率。</ACI.SettingsStrongbloodChangeTooltip>
+	<ACI.SettingsFixedModeLabel>固定概率模式</ACI.SettingsFixedModeLabel>
+	<ACI.SettingsFixedModeTooltip>按固定概率判定后代遗传近亲或纯血基因。</ACI.SettingsFixedModeTooltip>
+	<ACI.SettingsGenerationalModeLabel>多代累积模式</ACI.SettingsGenerationalModeLabel>
+	<ACI.SettingsGenerationalModeTooltip>根据父母双方血统代数逐代累积与升级基因。</ACI.SettingsGenerationalModeTooltip>
 	<ACI.SettingsBirthNotificationsLabel>启用血统出生通知</ACI.SettingsBirthNotificationsLabel>
 	<ACI.SettingsBirthNotificationsTooltip>当新生儿遗传到近亲或纯血基因时显示提示信件。</ACI.SettingsBirthNotificationsTooltip>
 	<ACI.SettingsMoodThoughtsLabel>启用血统与亲属心情</ACI.SettingsMoodThoughtsLabel>
@@ -27,24 +45,26 @@
 	<ACI.SettingsMeditationLabel>启用血统冥想修正（Royalty）</ACI.SettingsMeditationLabel>
 	<ACI.SettingsMeditationTooltip>允许纯血与近亲基因影响精神力冥想效率。</ACI.SettingsMeditationTooltip>
 
-	<!-- 基因（GeneStringKey） -->
-	<ACI.InbredGen1Label>近亲（一代）</ACI.InbredGen1Label>
-	<ACI.InbredGen2Label>近亲（二代）</ACI.InbredGen2Label>
-	<ACI.InbredGen3Label>近亲（三代）</ACI.InbredGen3Label>
-	<ACI.StrongBloodGen1Label>纯血（一代）</ACI.StrongBloodGen1Label>
-	<ACI.StrongBloodGen2Label>纯血（二代）</ACI.StrongBloodGen2Label>
-	<ACI.StrongBloodGen3Label>纯血（三代）</ACI.StrongBloodGen3Label>
+	<!-- 基因（精确匹配 GeneStringKey） -->
+	<ACI.InbredGeneLabel>近亲（一代）</ACI.InbredGeneLabel>
+	<ACI.InbredGene2Label>近亲（二代）</ACI.InbredGene2Label>
+	<ACI.InbredGene3Label>近亲（三代）</ACI.InbredGene3Label>
+	<ACI.StrongBloodGeneLabel>纯血（一代）</ACI.StrongBloodGeneLabel>
+	<ACI.StrongBloodGene2Label>纯血（二代）</ACI.StrongBloodGene2Label>
+	<ACI.StrongBloodGene3Label>纯血（三代）</ACI.StrongBloodGene3Label>
 
-	<!-- 文化戒律（IdeologyStringKey） -->
+	<!-- 文化戒律（精确匹配 IdeologyStringKey） -->
+	<ACI.InbredIssueLabel>近亲血脉</ACI.InbredIssueLabel>
+	<ACI.StrongBloodIssueLabel>纯血血脉</ACI.StrongBloodIssueLabel>
 	<ACI.KinSeekingIssueLabel>亲属求偶</ACI.KinSeekingIssueLabel>
 	<ACI.KinSeekingRareLabel>罕见</ACI.KinSeekingRareLabel>
-	<ACI.KinSeekingAcceptedLabel>接受</ACI.KinSeekingAcceptedLabel>
-	<ACI.KinSeekingPreferredLabel>偏好</ACI.KinSeekingPreferredLabel>
-	<ACI.KinSeekingRequiredLabel>必须</ACI.KinSeekingRequiredLabel>
+	<ACI.KinSeekingUncommonLabel>少见</ACI.KinSeekingUncommonLabel>
+	<ACI.KinSeekingCommonLabel>常见</ACI.KinSeekingCommonLabel>
+	<ACI.KinSeekingFavoredLabel>推崇</ACI.KinSeekingFavoredLabel>
 	<ACI.KinshipPreferenceIssueLabel>亲属偏好</ACI.KinshipPreferenceIssueLabel>
 	<ACI.KinshipPreferenceOpenLabel>开放</ACI.KinshipPreferenceOpenLabel>
-	<ACI.KinshipPreferenceParentChildLabel>亲子优先</ACI.KinshipPreferenceParentChildLabel>
-	<ACI.KinshipPreferenceSiblingsLabel>手足优先</ACI.KinshipPreferenceSiblingsLabel>
-	<ACI.KinshipPreferenceExtendedLabel>旁系优先</ACI.KinshipPreferenceExtendedLabel>
-	<ACI.KinshipPreferenceNuclearLabel>核心家庭优先</ACI.KinshipPreferenceNuclearLabel>
+	<ACI.KinshipPreferenceCloseLabel>至亲优先</ACI.KinshipPreferenceCloseLabel>
+	<ACI.KinshipPreferenceDistantLabel>远亲优先</ACI.KinshipPreferenceDistantLabel>
+	<ACI.KinshipPreferenceEqualLabel>同辈优先</ACI.KinshipPreferenceEqualLabel>
+	<ACI.KinshipPreferenceGenerationalLabel>跨代优先</ACI.KinshipPreferenceGenerationalLabel>
 </LanguageData>
