@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 using MilkCum.Core;
 using RimWorld;
@@ -95,7 +97,7 @@ public static class Patch_SizedApparel_PortablePumpTransparent
 
 /// <summary>
 /// 软桥：便携泵贴在身体正面且使用 Transparent 着色器（渲染队列晚于 Cutout 身体），
-/// 朝北（背面）时跳过 SAR 节点绘制，避免正面罩子浮在背部与臀部上方。
+/// 朝北（背面）时跳过下体泵（吸精/吸阴）SAR 节点绘制，避免正面罩子浮在背部与臀部上方。
 /// </summary>
 [HarmonyPatch]
 public static class Patch_SizedApparel_PortablePumpHideNorth
@@ -132,9 +134,9 @@ public static class Patch_SizedApparel_PortablePumpHideNorth
 
 /// <summary>
 /// 便携泵部位节点与对应肉体部位（SizedApparelBodyPart）的同步。
-/// SAR 的 MakeApparelPartRenderNode 只在节点创建时复制一次 part.drawData 的偏移；而部位骨骼可能在之后才赋值，
-/// UpdateOffsetsAndLayers 也会整体替换 drawData，导致吸阴/吸精泵停留在胸口原点。
-/// 因此每次绘制前都把节点的偏移/枢轴/缩放同步为对应肉体部位的当前值。
+/// SAR 的 MakeApparelPartRenderNode 创建节点时同步一次，并将节点按弱引用登记到对应 part；
+/// 之后每当 SAR 的 SizedApparelBodyPart.UpdateOffsetsAndLayers 更新骨骼偏移或层级时，
+/// 立即同步所有关联的便携泵节点，既无每帧反射开销，也不存在首帧层级滞后。
 /// 阴茎/阴囊罩子额外把层级设为对应肉体部位层级 + CupLift：阴囊罩子叠在阴囊本体之上、阴茎本体之下，
 /// 阴茎罩子叠在阴茎本体之上。
 /// </summary>
@@ -146,7 +148,8 @@ public static class PortablePumpDrawSync
 	private static FieldInfo _nodePart;
 	private static FieldInfo _nodeRenderPartName;
 	private static FieldInfo _partDrawData;
-	private static FieldInfo _fNorth, _fSouth, _fEast, _fWest, _fBodyTypeScales;
+	private static FieldInfo _fNorth, _fSouth, _fEast, _fWest, _fDefaultData, _fBodyTypeScales;
+	private static readonly ConditionalWeakTable<object, List<WeakReference<PawnRenderNode>>> PartNodes = new();
 
 	internal static bool Init()
 	{
@@ -161,12 +164,13 @@ public static class PortablePumpDrawSync
 		_fSouth = AccessTools.Field(typeof(DrawData), "dataSouth");
 		_fEast = AccessTools.Field(typeof(DrawData), "dataEast");
 		_fWest = AccessTools.Field(typeof(DrawData), "dataWest");
+		_fDefaultData = AccessTools.Field(typeof(DrawData), "defaultData");
 		_fBodyTypeScales = AccessTools.Field(typeof(DrawData), "bodyTypeScales");
 		_ready = _nodePart != null && _nodeRenderPartName != null && _partDrawData != null;
 		return _ready;
 	}
 
-	private static void CopyRot(FieldInfo field, DrawData dst, DrawData src, bool lift)
+	private static void CopyRot(FieldInfo field, DrawData dst, DrawData src, float? srcDefaultLayer, bool lift)
 	{
 		if (field == null) return;
 		var srcVal = (DrawData.RotationalData?)field.GetValue(src);
@@ -174,37 +178,85 @@ public static class PortablePumpDrawSync
 		var dstVal = (DrawData.RotationalData?)field.GetValue(dst) ?? new DrawData.RotationalData();
 		dstVal.offset = srcVal.Value.offset;
 		dstVal.pivot = srcVal.Value.pivot;
-		if (lift) dstVal.layer = srcVal.Value.layer + CupLift;
+		if (lift)
+		{
+			float baseLayer = srcVal.Value.layer ?? srcDefaultLayer ?? dstVal.layer ?? 0f;
+			dstVal.layer = baseLayer + CupLift;
+		}
 		field.SetValue(dst, dstVal);
 	}
 
-	public static void SyncNode(PawnRenderNode node)
+	public static void RegisterAndSync(PawnRenderNode node)
 	{
 		if (node?.apparel == null || !PortablePumpTransparentShaderPatch.IsPortablePump(node.apparel.def))
 			return;
-		DrawData dst = node.Props?.drawData;
-		if (dst == null || !Init())
+		if (!Init())
 			return;
 		object part = _nodePart.GetValue(node);
 		if (part == null)
 			return; // Base 占位节点没有对应肉体部位
-		if (_partDrawData.GetValue(part) is not DrawData src)
+
+		List<WeakReference<PawnRenderNode>> list = PartNodes.GetOrCreateValue(part);
+		bool exists = false;
+		for (int i = list.Count - 1; i >= 0; i--)
+		{
+			if (!list[i].TryGetTarget(out PawnRenderNode existing))
+			{
+				list.RemoveAt(i);
+			}
+			else if (ReferenceEquals(existing, node))
+			{
+				exists = true;
+			}
+		}
+		if (!exists)
+			list.Add(new WeakReference<PawnRenderNode>(node));
+
+		SyncNode(node, part);
+	}
+
+	public static void SyncPart(object part)
+	{
+		if (part == null || !Init())
+			return;
+		if (!PartNodes.TryGetValue(part, out List<WeakReference<PawnRenderNode>> list) || list.Count == 0)
+			return;
+		for (int i = list.Count - 1; i >= 0; i--)
+		{
+			if (!list[i].TryGetTarget(out PawnRenderNode node))
+			{
+				list.RemoveAt(i);
+				continue;
+			}
+			SyncNode(node, part);
+		}
+	}
+
+	private static void SyncNode(PawnRenderNode node, object part)
+	{
+		DrawData dst = node.Props?.drawData;
+		if (dst == null)
+			return;
+		if (_partDrawData.GetValue(part) is not DrawData src || ReferenceEquals(dst, src))
 			return;
 
 		string partName = _nodeRenderPartName.GetValue(node) as string;
 		bool lift = partName == "Penis" || partName == "Balls";
+		float? srcDefaultLayer = _fDefaultData != null
+			? ((DrawData.RotationalData)_fDefaultData.GetValue(src)).layer
+			: null;
 
-		CopyRot(_fNorth, dst, src, lift);
-		CopyRot(_fSouth, dst, src, lift);
-		CopyRot(_fEast, dst, src, lift);
-		CopyRot(_fWest, dst, src, lift);
+		CopyRot(_fNorth, dst, src, srcDefaultLayer, lift);
+		CopyRot(_fSouth, dst, src, srcDefaultLayer, lift);
+		CopyRot(_fEast, dst, src, srcDefaultLayer, lift);
+		CopyRot(_fWest, dst, src, srcDefaultLayer, lift);
 		dst.scale = src.scale;
 		_fBodyTypeScales?.SetValue(dst, null);
 	}
 }
 
 /// <summary>
-/// 节点创建时同步一次（之后每次绘制还会同步，见 Patch_SizedApparel_PortablePumpSyncEveryDraw）。
+/// 节点创建时登记并同步一次。
 /// </summary>
 [HarmonyPatch]
 public static class Patch_SizedApparel_PortablePumpSyncBoneOffset
@@ -222,29 +274,29 @@ public static class Patch_SizedApparel_PortablePumpSyncBoneOffset
 
 	public static void Postfix(PawnRenderNode __result)
 	{
-		PortablePumpDrawSync.SyncNode(__result);
+		PortablePumpDrawSync.RegisterAndSync(__result);
 	}
 }
 
 /// <summary>
-/// 每次绘制前同步便携泵部位节点的偏移与层级，确保骨骼晚赋值或重建时罩子仍对准对应器官。
+/// 当 SAR 更新肉体部位骨骼偏移或层级时，立即同步其关联的便携泵节点（零每帧反射、无首帧滞后）。
 /// </summary>
 [HarmonyPatch]
-public static class Patch_SizedApparel_PortablePumpSyncEveryDraw
+public static class Patch_SizedApparel_PortablePumpSyncOnBodyPartUpdate
 {
 	private static MethodBase _target;
 
 	public static bool Prepare()
 	{
-		Type t = AccessTools.TypeByName("SizedApparel.SizedApparelApparelRenderNodeWorker");
-		_target = t != null ? AccessTools.Method(t, "CanDrawNow") : null;
+		Type partType = AccessTools.TypeByName("SizedApparel.SizedApparelBodyPart");
+		_target = partType != null ? AccessTools.Method(partType, "UpdateOffsetsAndLayers") : null;
 		return _target != null && PortablePumpDrawSync.Init();
 	}
 
 	public static MethodBase TargetMethod() => _target;
 
-	public static void Postfix(PawnRenderNode node)
+	public static void Postfix(object __instance)
 	{
-		PortablePumpDrawSync.SyncNode(node);
+		PortablePumpDrawSync.SyncPart(__instance);
 	}
 }
