@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- 让 RJW 的 Holokey 可直接作为项链佩戴在颈部（EM_NeckAccessory），不与其它衣物层冲突。 -->
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationReplace">
+				<xpath>/Defs/ThingDef[defName="Holokey"]/thingClass</xpath>
+				<value>
+					<thingClass>Apparel</thingClass>
+				</value>
+			</li>
+			<li Class="PatchOperationAdd">
+				<xpath>/Defs/ThingDef[defName="Holokey"]</xpath>
+				<value>
+					<apparel>
+						<countsAsClothingForNudity>false</countsAsClothingForNudity>
+						<careIfWornByCorpse>false</careIfWornByCorpse>
+						<bodyPartGroups>
+							<li>Neck</li>
+						</bodyPartGroups>
+						<layers>
+							<li>EM_NeckAccessory</li>
+						</layers>
+						<canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+						<canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+						<canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+					</apparel>
+				</value>
+			</li>
+		</operations>
+	</Operation>
+</Patch>

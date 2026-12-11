@@ -6,4 +6,10 @@
 		<label>breast device</label>
 		<drawOrder>-5</drawOrder>
 	</ApparelLayerDef>
+	<!-- 颈部饰品层：全息钥匙项链，不与衣服/护甲/项圈等层冲突。 -->
+	<ApparelLayerDef>
+		<defName>EM_NeckAccessory</defName>
+		<label>neck accessory</label>
+		<drawOrder>350</drawOrder>
+	</ApparelLayerDef>
 </Defs>

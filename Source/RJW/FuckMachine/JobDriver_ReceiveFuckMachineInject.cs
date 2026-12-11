@@ -190,10 +190,7 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
 		if (!FuckMachineAccess.CanUseOrifice(pawn, orifice, out _, requireAccessibleSeal: false)) return false;
 
 		if (isDrainMode)
-		{
-			Hediff cumf = pawn.health?.hediffSet?.GetFirstHediffOfDef(Cumpilation.DefOfs.Cumpilation_Cumflation);
-			return cumf != null && cumf.Severity > 0.001f;
-		}
+			return FuckMachineTankInject.HasDrainableFluid(pawn, 0.001f);
 
 		if (orifice == FuckMachineOrifice.Both)
 			return CumflationUtility.CanBeCumflated(pawn) || StuffingUtility.CanBeStuffed(pawn);

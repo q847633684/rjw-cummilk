@@ -2,6 +2,7 @@ using System.Linq;
 using HarmonyLib;
 using RimWorld;
 using rjw;
+using rjw.Modules.Bondage;
 using UnityEngine;
 using Verse;
 

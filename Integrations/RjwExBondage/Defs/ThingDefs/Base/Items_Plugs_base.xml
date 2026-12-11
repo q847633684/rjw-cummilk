@@ -33,12 +33,12 @@
 		</tradeTags>
 		<comps>	
 			<li Class="CompProperties_Usable">
-				<compClass>rjw.CompBondageGear</compClass>
+				<compClass>rjw.Modules.Bondage.CompBondageGear</compClass>
 				<useJob>GiveBondageGear</useJob>
 				<useLabel>Equip</useLabel>
 			</li>
 			<li Class="CompProperties_UseEffect">
-				<compClass>rjw.CompGetBondageGear</compClass>
+				<compClass>rjw.Modules.Bondage.CompGetBondageGear</compClass>
 			</li>
 			<li Class="CompProperties_Forbiddable" />
 			<li>

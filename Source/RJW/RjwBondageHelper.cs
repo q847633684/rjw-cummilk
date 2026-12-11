@@ -6,6 +6,7 @@ using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
 using RimWorld;
 using rjw;
+using rjw.Modules.Bondage;
 using UnityEngine;
 using Verse;
 
@@ -61,16 +62,21 @@ public static class RjwBondageHelper
 		var gearStamp = lockedGear.TryGetComp<CompHoloCryptoStamped>();
 		if (gearStamp == null) return !lockedGear.has_lock();
 
-		// RJW 1.6：钥匙 defName 确为 Holokey；排除装备自身 / bondage_gear
+		// RJW：钥匙 defName 确为 Holokey（可作为颈部饰品佩戴，排除 bondage_gear）
 		bool Match(Thing t)
 		{
 			if (t == null || t == lockedGear) return false;
 			if (t.def?.defName != "Holokey") return false;
-			if (t is Apparel || t.def is bondage_gear_def) return false;
+			if (t.def is bondage_gear_def) return false;
 			var ks = t.TryGetComp<CompHoloCryptoStamped>();
 			return ks != null && gearStamp.matches(ks);
 		}
 
+		if (actor.apparel?.WornApparel != null)
+		{
+			foreach (Apparel a in actor.apparel.WornApparel)
+				if (Match(a)) return true;
+		}
 		if (actor.inventory?.innerContainer != null)
 		{
 			foreach (Thing t in actor.inventory.innerContainer)

@@ -30,7 +30,7 @@ public static class GenitalAccess
 		for (int i = 0; i < wearer.apparel.WornApparel.Count; i++)
 		{
 			Apparel a = wearer.apparel.WornApparel[i];
-			if (a?.def is not rjw.bondage_gear_def bg) continue;
+			if (a?.def is not rjw.Modules.Bondage.bondage_gear_def bg) continue;
 			if (bg.blocks_penis || bg.blocks_vagina) return true;
 		}
 		return false;

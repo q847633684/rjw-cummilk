@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 
 <Defs>
-	<rjw.bondage_gear_def ParentName="UnlockableBase">
+	<rjw.Modules.Bondage.bondage_gear_def ParentName="UnlockableBase">
 		<defName>UnlockedGagRing</defName>
 		<label>unlocked ring gag</label>
 		<description>An unlocked ring gag that prevents talking and allows oral interaction.</description>
@@ -29,7 +29,7 @@
 				<!-- <li>OnSkin</li> -->
 			</layers>
 		</apparel>
-		<soul_type>rjw.bondage_gear_soul</soul_type>
+		<soul_type>rjw.Modules.Bondage.bondage_gear_soul</soul_type>
 		<equipped_hediff>OpenGag</equipped_hediff>
 		<gives_gagged_moodlet>true</gives_gagged_moodlet>
 		<HediffTargetBodyPartDefs>
@@ -45,5 +45,5 @@
 			<li>Beak</li>
 			<li>Mouth</li>
 		</BoundBodyPartGroupDefs>
-	</rjw.bondage_gear_def>
+	</rjw.Modules.Bondage.bondage_gear_def>
 </Defs>

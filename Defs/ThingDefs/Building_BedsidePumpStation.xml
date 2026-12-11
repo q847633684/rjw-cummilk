@@ -17,6 +17,7 @@
 		<fillPercent>0.45</fillPercent>
 		<pathCost>42</pathCost>
 		<rotatable>true</rotatable>
+		<defaultPlacingRot>South</defaultPlacingRot>
 		<size>(1,1)</size>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>

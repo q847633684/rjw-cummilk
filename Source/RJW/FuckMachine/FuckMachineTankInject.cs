@@ -272,7 +272,27 @@ public static class FuckMachineTankInject
 		FluidUtility.StoreFluidSource(hed, producer, fluid, fluidAmount);
 	}
 
-	/// <summary>泻精模式：检查是否可将充盈（Cumflation）排入自动椅储位。</summary>
+	public static bool HasDrainableFluid(Pawn pawn, float minSeverity = 0.001f)
+		=> FindDrainableHediff(pawn, minSeverity, out _) != null;
+
+	static Hediff FindDrainableHediff(Pawn pawn, float minSeverity, out bool isStuffing)
+	{
+		isStuffing = false;
+		if (pawn?.health?.hediffSet == null) return null;
+		Hediff cumf = pawn.health.hediffSet.GetFirstHediffOfDef(DefOfs.Cumpilation_Cumflation);
+		if (cumf != null && cumf.Severity > minSeverity) return cumf;
+
+		Hediff stuff = StuffingUtility.GetAllSharedSeverityHediffsInPawn(pawn)
+			.FirstOrDefault(h => h != null && h.Severity > minSeverity);
+		if (stuff != null)
+		{
+			isStuffing = true;
+			return stuff;
+		}
+		return null;
+	}
+
+	/// <summary>泻精模式：检查是否可将充盈（Cumflation）或肛门填充（Stuffing）排入储位。</summary>
 	public static bool CanStartDrain(Pawn pawn, Building_FuckMachine fm, out string failKey)
 	{
 		failKey = null;
@@ -307,8 +327,7 @@ public static class FuckMachineTankInject
 			return false;
 		if (!GenitalAccess.Can(GenitalAccessKind.Deflate, pawn, pawn, out failKey))
 			return false;
-		Hediff cumf = pawn.health?.hediffSet?.GetFirstHediffOfDef(DefOfs.Cumpilation_Cumflation);
-		if (cumf == null || cumf.Severity <= 0.01f)
+		if (!HasDrainableFluid(pawn, 0.01f))
 		{
 			failKey = "EM.FM.FailNotInflated";
 			return false;
@@ -316,15 +335,15 @@ public static class FuckMachineTankInject
 		return true;
 	}
 
-	/// <summary>泻精单步：降低 Cumflation 严重度并把排出的精液装瓶放进自动椅储位。</summary>
+	/// <summary>泻精单步：降低 Cumflation / Stuffing 严重度并把排出的精液装瓶放进储位。</summary>
 	public static bool TryDrainStep(Building_FuckMachine fm, Pawn pawn, FuckMachineOrifice orifice, ref float fluidBuffer, out int bottlesSpawned)
 	{
 		bottlesSpawned = 0;
 		if (fm?.Map == null || pawn == null) return false;
 		if (GenitalAccess.ShouldFail(pawn, pawn)) return false;
 
-		Hediff cumf = pawn.health?.hediffSet?.GetFirstHediffOfDef(DefOfs.Cumpilation_Cumflation);
-		if (cumf == null || cumf.Severity <= 0.001f) return false;
+		Hediff target = FindDrainableHediff(pawn, 0.001f, out bool isStuffing);
+		if (target == null) return false;
 
 		float step = fm.intensityMode switch
 		{
@@ -334,11 +353,13 @@ public static class FuckMachineTankInject
 		};
 		if (orifice == FuckMachineOrifice.Both) step *= 1.3f;
 
-		float delta = Mathf.Min(step, cumf.Severity);
-		cumf.Severity = Mathf.Max(0f, cumf.Severity - delta);
+		float delta = Mathf.Min(step, target.Severity);
+		target.Severity = Mathf.Max(0f, target.Severity - delta);
 
-		SexFluidDef fluid = PickFluidFromCumflation(cumf, out Pawn producer);
-		float required = CumflationUtility.FluidAmountRequiredToCumflatePawn(pawn, fluid);
+		SexFluidDef fluid = PickFluidFromCumflation(target, out Pawn producer);
+		float required = isStuffing
+			? StuffingUtility.FluidAmountRequiredToStuffPawn(pawn, fluid)
+			: CumflationUtility.FluidAmountRequiredToCumflatePawn(pawn, fluid);
 		fluidBuffer += required * delta * Cumpilation.Leaking.Settings.DeflateMult;
 
 		if (GatheringUtility.TryGetItemStep(fluid, out float perItem, out ThingDef itemDef) && perItem > 0f)
@@ -362,8 +383,8 @@ public static class FuckMachineTankInject
 			}
 		}
 
-		if (cumf.Severity <= 0.001f)
-			pawn.health?.RemoveHediff(cumf);
+		if (target.Severity <= 0.001f)
+			pawn.health?.RemoveHediff(target);
 
 		return true;
 	}
