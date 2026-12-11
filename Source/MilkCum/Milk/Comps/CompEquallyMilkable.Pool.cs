@@ -243,9 +243,8 @@ public partial class CompEquallyMilkable : CompMilkable
         float overflowTotal = 0f;
         // 饥饿停产：停进水，不冻死后台生理（回缩/喷乳/耐受/满池/炎症/退奶）
         float flowPerTickScale = hungerFactor <= 0f ? 0f : basePerDay / 60000f * deltaTicks;
-        if (flowPerTickScale > 0f)
-            DubsBadHygieneIntegration.ConsumeThirstForMilkProduction(Pawn, flowPerTickScale);
         SyncLeftRightFromBreastFullness(entries);
+        float beforePoolTotal = leftFullness + rightFullness;
         // 喷乳反射 R：按侧生效；Δt 分钟 = deltaTicks/60；validKeys 复用本步 entries
         if (EqualMilkingSettings.enableLetdownReflex)
         {
@@ -336,6 +335,11 @@ public partial class CompEquallyMilkable : CompMilkable
             cachedReabsorbTick = Find.TickManager.TicksGame;
         }
         SyncLeftRightFromBreastFullness(entries);
+        float actualProduced = Mathf.Max(0f, (leftFullness + rightFullness) - beforePoolTotal) + overflowTotal;
+        if (actualProduced > 0f)
+            DubsBadHygieneIntegration.ConsumeThirstForMilkProduction(Pawn, actualProduced);
+        if (overflowTotal > 0f)
+            DubsBadHygieneIntegration.ApplyFluidHygienePenalty(Pawn, 0.02f);
         var pool = new LactationPoolState();
         pool.SetFrom(leftFullness, rightFullness, ticksFullPool);
         // 舒适满 95%×maxFullness（含适应）；撑大硬顶另见 IsPoolFullForNutrition

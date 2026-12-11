@@ -41,6 +41,24 @@ public static class DubsBadHygieneIntegration
 	private static readonly Dictionary<int, float> _lastHygienePct = new();
 	private static readonly Dictionary<int, int> _lastHygienePenaltyTick = new();
 
+	private static Type _cachedCompPipeType;
+	private static PropertyInfo _cachedPipeNetProp;
+	private static FieldInfo _cachedPipeNetField;
+	private static MethodInfo _cachedPushSewageMethod;
+	private static bool _sewageReflectionResolved;
+
+	internal static void ClearTransientCaches()
+	{
+		_lastBladderPct.Clear();
+		_lastHygienePct.Clear();
+		_lastHygienePenaltyTick.Clear();
+	}
+
+	internal static void PruneTransientCaches(int now)
+	{
+		EmTransientCache.PruneByLastTick(_lastHygienePenaltyTick, now, 10000);
+	}
+
 	/// <summary>是否检测到已启用的 DBH（全版或 Lite）。须用 IsActive，勿用 GetModWithIdentifier（已安装未启用也会非 null）。结果缓存（运行期 Mod 列表不变）。</summary>
 	public static bool IsDubsBadHygieneModPresent()
 	{
@@ -236,28 +254,34 @@ public static class DubsBadHygieneIntegration
 
 	// ─── 模块 B：温泉深度联动 ────────────────────────────────────────────────
 
-	/// <summary>小人是否正处于温泉房内并正在泡温泉（或站在温泉格上）。</summary>
+	/// <summary>小人是否正处于温泉房内并正在泡温泉（或站在温泉格上）。先 O(1) 判 Job 与脚下格，再查房间。</summary>
 	public static bool IsPawnInHotSpring(Pawn pawn)
 	{
 		if (!EqualMilkingSettings.enableDbhHotSpringDeep || pawn == null || !pawn.Spawned) return false;
-		Room room = pawn.GetRoom();
-		if (room == null || !RoomHasHotSpring(room)) return false;
+		bool likelySoaking = false;
 		string jobName = pawn.CurJobDef?.defName;
 		if (jobName != null && (jobName.IndexOf("HotSpring", StringComparison.OrdinalIgnoreCase) >= 0
 			|| jobName.IndexOf("Bath", StringComparison.OrdinalIgnoreCase) >= 0
 			|| jobName.IndexOf("Soak", StringComparison.OrdinalIgnoreCase) >= 0))
-			return true;
-		if (pawn.Map != null)
+		{
+			likelySoaking = true;
+		}
+		else if (pawn.Map != null)
 		{
 			List<Thing> things = pawn.Position.GetThingList(pawn.Map);
 			for (int i = 0; i < things.Count; i++)
 			{
 				string dn = things[i]?.def?.defName;
 				if (dn != null && dn.IndexOf("HotSpring", StringComparison.OrdinalIgnoreCase) >= 0)
-					return true;
+				{
+					likelySoaking = true;
+					break;
+				}
 			}
 		}
-		return false;
+		if (!likelySoaking) return false;
+		Room room = pawn.GetRoom();
+		return room != null && RoomHasHotSpring(room);
 	}
 
 	// ─── 模块 C：卫生双向反馈 + RareTick 统一调度 ────────────────────────────
@@ -269,7 +293,7 @@ public static class DubsBadHygieneIntegration
 		EnsureResolved();
 		if (_cachedHygieneNeedDef == null) return;
 		int now = Find.TickManager?.TicksGame ?? 0;
-		if (_lastHygienePenaltyTick.TryGetValue(pawn.thingIDNumber, out int last) && now - last < 1000)
+		if (_lastHygienePenaltyTick.TryGetValue(pawn.thingIDNumber, out int last) && now >= last && now - last < 1000)
 			return;
 		Need hygiene = pawn.needs.TryGetNeed(_cachedHygieneNeedDef);
 		if (hygiene == null) return;
@@ -330,15 +354,24 @@ public static class DubsBadHygieneIntegration
 			}
 		}
 
-		// 4) 泡温泉理疗 & 低概率漏液
+		// 4) 泡温泉理疗 & 低概率漏液（胸部溢奶判 BreastAccess，下体充盈判 GenitalAccess）
 		if (EqualMilkingSettings.enableDbhHotSpringDeep && IsPawnInHotSpring(pawn))
 		{
 			EaseMastitisSlightly(pawn, 0.015f);
 			if (milkComp != null && milkComp.Fullness >= milkComp.maxFullness * 0.90f
-				&& !GenitalAccess.WearerHasAccessGate(pawn) && Rand.Chance(0.02f))
+				&& !BreastAccess.WearerHasAccessGate(pawn) && Rand.Chance(0.02f))
 			{
 				if (EMDefOf.EM_HumanMilkFilth != null)
 					FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, EMDefOf.EM_HumanMilkFilth);
+			}
+			Hediff cumf = pawn.health?.hediffSet?.GetFirstHediffOfDef(Cumpilation.DefOfs.Cumpilation_Cumflation);
+			if (cumf != null && cumf.Severity >= 0.85f
+				&& !GenitalAccess.WearerHasAccessGate(pawn) && Rand.Chance(0.02f))
+			{
+				ThingDef cumFilth = DefDatabase<ThingDef>.GetNamedSilentFail("Filth_Cum")
+					?? DefDatabase<ThingDef>.GetNamedSilentFail("Filth_Semen");
+				if (cumFilth != null)
+					FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, cumFilth);
 			}
 		}
 	}
@@ -388,38 +421,60 @@ public static class DubsBadHygieneIntegration
 
 	// ─── 模块 D：污水管网排污反射软桥 ────────────────────────────────────────
 
-	/// <summary>向接入 DBH 管网的马桶/淋浴/水槽推送等量污水（Sewage）；未接管或反射不到时静默回退。</summary>
+	/// <summary>向接入 DBH 管网的马桶/淋浴/水槽推送等量污水（Sewage）；缓存反射签名，缺签名时 WarningOnce。</summary>
 	public static void TryPushSewageToBuilding(Building building, float sewageAmount)
 	{
-		if (!EqualMilkingSettings.enableDbhSewagePush || building == null || sewageAmount <= 0f || !IsDubsBadHygieneModPresent())
+		if (!EqualMilkingSettings.enableDbhSewagePush || building?.AllComps == null || sewageAmount <= 0f || !IsDubsBadHygieneModPresent())
 			return;
 		try
 		{
-			if (building.AllComps == null) return;
+			ThingComp pipeComp = null;
 			for (int i = 0; i < building.AllComps.Count; i++)
 			{
 				ThingComp comp = building.AllComps[i];
 				if (comp == null) continue;
-				Type ct = comp.GetType();
-				if (ct.Name.IndexOf("CompPipe", StringComparison.OrdinalIgnoreCase) < 0) continue;
-
-				object pipeNet = ct.GetProperty("pipeNet", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(comp)
-					?? ct.GetField("pipeNet", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(comp);
-				if (pipeNet == null) return;
-
-				MethodInfo pushMethod = pipeNet.GetType().GetMethod("PushSewage", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
-				if (pushMethod != null)
+				if (_cachedCompPipeType != null)
 				{
-					ParameterInfo[] ps = pushMethod.GetParameters();
-					if (ps.Length == 1 && ps[0].ParameterType == typeof(float))
-						pushMethod.Invoke(pipeNet, new object[] { sewageAmount });
+					if (_cachedCompPipeType.IsInstanceOfType(comp)) { pipeComp = comp; break; }
 				}
-				return;
+				else if (comp.GetType().Name.IndexOf("CompPipe", StringComparison.OrdinalIgnoreCase) >= 0)
+				{
+					pipeComp = comp;
+					break;
+				}
 			}
+			if (pipeComp == null) return;
+
+			if (!_sewageReflectionResolved)
+			{
+				_sewageReflectionResolved = true;
+				_cachedCompPipeType = pipeComp.GetType();
+				const BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
+				_cachedPipeNetProp = _cachedCompPipeType.GetProperty("pipeNet", flags);
+				_cachedPipeNetField = _cachedPipeNetProp == null ? _cachedCompPipeType.GetField("pipeNet", flags) : null;
+				Type netType = _cachedPipeNetProp?.PropertyType ?? _cachedPipeNetField?.FieldType;
+				if (netType != null)
+				{
+					MethodInfo m = netType.GetMethod("PushSewage", flags);
+					if (m != null)
+					{
+						ParameterInfo[] ps = m.GetParameters();
+						if (ps.Length == 1 && ps[0].ParameterType == typeof(float))
+							_cachedPushSewageMethod = m;
+					}
+				}
+				if (_cachedPushSewageMethod == null)
+					Log.WarningOnce("[MilkCum] 检测到 DBH CompPipe，但未匹配到 pipeNet.PushSewage(float)，污水管网排污已跳过。", 78431201);
+			}
+
+			if (_cachedPushSewageMethod == null) return;
+			object pipeNet = _cachedPipeNetProp != null ? _cachedPipeNetProp.GetValue(pipeComp) : _cachedPipeNetField?.GetValue(pipeComp);
+			if (pipeNet == null) return;
+			_cachedPushSewageMethod.Invoke(pipeNet, new object[] { sewageAmount });
 		}
-		catch
+		catch (Exception ex)
 		{
-			// 静默回退，避免 DBH 版本差异导致红字
+			Log.WarningOnce($"[MilkCum] DBH 污水管网推送异常（已安全跳过）：{ex.Message}", 78431202);
 		}
 	}
 }
