@@ -89,26 +89,28 @@ public static class RjwBondageHelper
 	}
 
 	/// <summary>
-	/// 生殖器封堵：RJW blocks_penis/vagina，或带锁吸精泵关着。
-	/// 带锁吸精泵开着时自身不算封精（泵在抽）；其它贞操件仍算。
+	/// 生殖器封堵：RJW blocks_penis/vagina，或带锁吸精/吸阴泵关着。
+	/// 带锁泵开着时自身不算封精（泵在抽）；其它贞操件仍算。
 	/// </summary>
 	public static bool WearingGenitalChastity(Pawn p)
 	{
 		if (!Active || p == null) return false;
 		if (IsLockedCumPumpSealed(p)) return true;
+		if (IsLockedVaginaPumpSealed(p)) return true;
 		if (IsOtherGenitalChastityBlocking(p)) return true;
 		return false;
 	}
 
-	/// <summary>除带锁吸精泵外，是否还有挡生殖器的锁具（本泵封精只走 IsLockedCumPumpSealed；临时开锁中的跳过）。</summary>
+	/// <summary>除带锁吸精/吸阴泵外，是否还有挡生殖器的锁具（本泵封精只走 IsLocked*PumpSealed；临时开锁中的跳过）。</summary>
 	public static bool IsOtherGenitalChastityBlocking(Pawn p)
 	{
 		if (!Active || p?.apparel?.WornApparel == null) return false;
-		Apparel selfPump = GetWornLockedCumPump(p);
+		Apparel selfCum = GetWornLockedCumPump(p);
+		Apparel selfVag = GetWornLockedVaginaPump(p);
 		for (int i = 0; i < p.apparel.WornApparel.Count; i++)
 		{
 			Apparel a = p.apparel.WornApparel[i];
-			if (a == selfPump) continue;
+			if (a == selfCum || a == selfVag) continue;
 			if (a?.def is not bondage_gear_def bg) continue;
 			if (!bg.blocks_penis && !bg.blocks_vagina) continue;
 			if (IsTemporarilyUnlockedAny(a)) continue;
@@ -124,8 +126,20 @@ public static class RjwBondageHelper
 		{
 			Apparel a = p.apparel.WornApparel[i];
 			if (a?.def == null) continue;
-			if (a.def == EMDefOf.EM_LockedPortableCumPump
-				|| a.def == EMDefOf.EM_LockedPortableComboPump)
+			if (a.def == EMDefOf.EM_LockedPortableCumPump)
+				return a;
+		}
+		return null;
+	}
+
+	public static Apparel GetWornLockedVaginaPump(Pawn p)
+	{
+		if (!Active || p?.apparel?.WornApparel == null) return null;
+		for (int i = 0; i < p.apparel.WornApparel.Count; i++)
+		{
+			Apparel a = p.apparel.WornApparel[i];
+			if (a?.def == null) continue;
+			if (a.def == EMDefOf.EM_LockedPortableVaginaPump)
 				return a;
 		}
 		return null;
@@ -141,23 +155,41 @@ public static class RjwBondageHelper
 		return comp != null && !comp.AutoPump;
 	}
 
-	/// <summary>仍封精、持钥但本 actor 尚未临时开锁的件（关着的吸精泵 + 其它挡精 bondage）。</summary>
+	/// <summary>带锁吸阴泵关着 = 与贞操带同级封阴。</summary>
+	public static bool IsLockedVaginaPumpSealed(Pawn wearer)
+	{
+		Apparel pump = GetWornLockedVaginaPump(wearer);
+		if (pump == null) return false;
+		if (IsTemporarilyUnlockedAny(pump)) return false;
+		Comp_PortableVaginaPump comp = pump.TryGetComp<Comp_PortableVaginaPump>();
+		return comp != null && !comp.AutoPump;
+	}
+
+	/// <summary>仍封精、持钥但本 actor 尚未临时开锁的件（关着的吸精/吸阴泵 + 其它挡精 bondage）。</summary>
 	public static void CollectGenitalSealsNeedingUnlock(Pawn actor, Pawn wearer, List<Apparel> dst)
 	{
 		if (dst == null || actor == null || wearer == null || !Active) return;
-		Apparel pump = GetWornLockedCumPump(wearer);
-		if (pump != null)
+		Apparel cumPump = GetWornLockedCumPump(wearer);
+		if (cumPump != null)
 		{
-			Comp_PortableCumPump comp = pump.TryGetComp<Comp_PortableCumPump>();
-			if (comp != null && !comp.AutoPump && !IsTemporarilyUnlockedAny(pump)
-				&& !IsTemporarilyUnlocked(pump, actor) && HasMatchingHolokey(actor, pump))
-				dst.Add(pump);
+			Comp_PortableCumPump comp = cumPump.TryGetComp<Comp_PortableCumPump>();
+			if (comp != null && !comp.AutoPump && !IsTemporarilyUnlockedAny(cumPump)
+				&& !IsTemporarilyUnlocked(cumPump, actor) && HasMatchingHolokey(actor, cumPump))
+				dst.Add(cumPump);
+		}
+		Apparel vagPump = GetWornLockedVaginaPump(wearer);
+		if (vagPump != null)
+		{
+			Comp_PortableVaginaPump vcomp = vagPump.TryGetComp<Comp_PortableVaginaPump>();
+			if (vcomp != null && !vcomp.AutoPump && !IsTemporarilyUnlockedAny(vagPump)
+				&& !IsTemporarilyUnlocked(vagPump, actor) && HasMatchingHolokey(actor, vagPump))
+				dst.Add(vagPump);
 		}
 		if (wearer.apparel?.WornApparel == null) return;
 		for (int i = 0; i < wearer.apparel.WornApparel.Count; i++)
 		{
 			Apparel a = wearer.apparel.WornApparel[i];
-			if (a == null || a == pump) continue;
+			if (a == null || a == cumPump || a == vagPump) continue;
 			if (a.def is not bondage_gear_def bg) continue;
 			if (!bg.blocks_penis && !bg.blocks_vagina) continue;
 			if (IsTemporarilyUnlockedAny(a)) continue;
@@ -172,19 +204,27 @@ public static class RjwBondageHelper
 	{
 		if (!WearingGenitalChastity(wearer)) return true;
 		if (actor == null) return false;
-		Apparel pump = GetWornLockedCumPump(wearer);
-		if (pump != null)
+		Apparel cumPump = GetWornLockedCumPump(wearer);
+		if (cumPump != null)
 		{
-			Comp_PortableCumPump comp = pump.TryGetComp<Comp_PortableCumPump>();
-			if (comp != null && !comp.AutoPump && !IsTemporarilyUnlockedAny(pump)
-				&& !HasMatchingHolokey(actor, pump))
+			Comp_PortableCumPump comp = cumPump.TryGetComp<Comp_PortableCumPump>();
+			if (comp != null && !comp.AutoPump && !IsTemporarilyUnlockedAny(cumPump)
+				&& !HasMatchingHolokey(actor, cumPump))
+				return false;
+		}
+		Apparel vagPump = GetWornLockedVaginaPump(wearer);
+		if (vagPump != null)
+		{
+			Comp_PortableVaginaPump vcomp = vagPump.TryGetComp<Comp_PortableVaginaPump>();
+			if (vcomp != null && !vcomp.AutoPump && !IsTemporarilyUnlockedAny(vagPump)
+				&& !HasMatchingHolokey(actor, vagPump))
 				return false;
 		}
 		if (wearer.apparel?.WornApparel == null) return true;
 		for (int i = 0; i < wearer.apparel.WornApparel.Count; i++)
 		{
 			Apparel a = wearer.apparel.WornApparel[i];
-			if (a == null || a == pump) continue;
+			if (a == null || a == cumPump || a == vagPump) continue;
 			if (a.def is not bondage_gear_def bg) continue;
 			if (!bg.blocks_penis && !bg.blocks_vagina) continue;
 			if (IsTemporarilyUnlockedAny(a)) continue;
@@ -197,19 +237,27 @@ public static class RjwBondageHelper
 	public static bool AllGenitalSealsHolokeyManaged(Pawn wearer)
 	{
 		if (!WearingGenitalChastity(wearer)) return true;
-		Apparel pump = GetWornLockedCumPump(wearer);
-		if (pump != null)
+		Apparel cumPump = GetWornLockedCumPump(wearer);
+		if (cumPump != null)
 		{
-			Comp_PortableCumPump comp = pump.TryGetComp<Comp_PortableCumPump>();
-			if (comp != null && !comp.AutoPump && !IsTemporarilyUnlockedAny(pump)
-				&& pump.TryGetComp<CompHoloCryptoStamped>() == null && pump.has_lock())
+			Comp_PortableCumPump comp = cumPump.TryGetComp<Comp_PortableCumPump>();
+			if (comp != null && !comp.AutoPump && !IsTemporarilyUnlockedAny(cumPump)
+				&& cumPump.TryGetComp<CompHoloCryptoStamped>() == null && cumPump.has_lock())
+				return false;
+		}
+		Apparel vagPump = GetWornLockedVaginaPump(wearer);
+		if (vagPump != null)
+		{
+			Comp_PortableVaginaPump vcomp = vagPump.TryGetComp<Comp_PortableVaginaPump>();
+			if (vcomp != null && !vcomp.AutoPump && !IsTemporarilyUnlockedAny(vagPump)
+				&& vagPump.TryGetComp<CompHoloCryptoStamped>() == null && vagPump.has_lock())
 				return false;
 		}
 		if (wearer.apparel?.WornApparel == null) return true;
 		for (int i = 0; i < wearer.apparel.WornApparel.Count; i++)
 		{
 			Apparel a = wearer.apparel.WornApparel[i];
-			if (a == null || a == pump) continue;
+			if (a == null || a == cumPump || a == vagPump) continue;
 			if (a.def is not bondage_gear_def bg) continue;
 			if (!bg.blocks_penis && !bg.blocks_vagina) continue;
 			if (IsTemporarilyUnlockedAny(a)) continue;
@@ -226,14 +274,13 @@ public static class RjwBondageHelper
 		{
 			Apparel a = p.apparel.WornApparel[i];
 			if (a?.def == null) continue;
-			if (a.def == EMDefOf.EM_LockedPortableBreastPump
-				|| a.def == EMDefOf.EM_LockedPortableComboPump)
+			if (a.def == EMDefOf.EM_LockedPortableBreastPump)
 				return a;
 		}
 		return null;
 	}
 
-	/// <summary>带锁吸奶/组合泵关着 = 胸部全局密封。</summary>
+	/// <summary>带锁吸奶泵关着 = 胸部全局密封。</summary>
 	public static bool IsLockedPumpSealed(Pawn wearer)
 	{
 		Apparel pump = GetWornLockedPortablePump(wearer);

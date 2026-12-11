@@ -131,4 +131,72 @@
 			</li>
 		</comps>
 	</rjw.bondage_gear_def>
+
+	<!-- 带锁强制吸阴背带：关=贞操封阴，开=强制抽 GirlCum。 -->
+	<rjw.bondage_gear_def ParentName="BondageGearBase">
+		<defName>EM_LockedPortableVaginaPump</defName>
+		<label>locked portable vagina pump harness</label>
+		<description>Hololocked wearable vagina pump on bare skin (conflicts with chastity belts/cages and cum pumps; outer pants can go over it). Wearer cannot remove it. Toggle requires a matching Holokey. On: drains vaginal GirlCum into bottles. Off: seals genitals like a chastity belt. Reinforces restraint feel.</description>
+		<tickerType>Rare</tickerType>
+		<graphicData>
+			<texPath>Things/Item/Apparel/PortableVaginaPump</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>200</MaxHitPoints>
+			<Flammability>0.35</Flammability>
+			<DeteriorationRate>0.6</DeteriorationRate>
+			<Beauty>-4</Beauty>
+			<MarketValue>480</MarketValue>
+			<Mass>1.4</Mass>
+			<EquipDelay>4</EquipDelay>
+		</statBases>
+		<costList>
+			<Steel>50</Steel>
+			<ComponentIndustrial>2</ComponentIndustrial>
+			<Hololock>1</Hololock>
+		</costList>
+		<recipeMaker>
+			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+			<workSkill>Crafting</workSkill>
+			<effectWorking>Smith</effectWorking>
+			<soundWorking>Recipe_Smith</soundWorking>
+			<researchPrerequisite>EM_Research_BasicMilking</researchPrerequisite>
+			<recipeUsers>
+				<li>TableMachining</li>
+				<li>ElectricSmithy</li>
+				<li>FueledSmithy</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>6</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<apparel>
+			<bodyPartGroups>
+				<li>GenitalsBPG</li>
+				<li>Legs</li>
+			</bodyPartGroups>
+			<layers>
+				<li MayRequire="s16.core">S16_Underwear_bottom</li>
+				<li MayRequire="Malistaticy.UnderWhere">Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+			</layers>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/PortableVaginaPump/PortableVaginaPump</wornGraphicPath>
+			<tags>
+				<li>Industrial</li>
+				<li>SizedApparel_ShowPrivateCrotch</li>
+			</tags>
+			<developmentalStageFilter>Adult</developmentalStageFilter>
+		</apparel>
+		<soul_type>rjw.bondage_gear_soul</soul_type>
+		<blocks_penis>true</blocks_penis>
+		<blocks_vagina>true</blocks_vagina>
+		<gives_bound_moodlet>true</gives_bound_moodlet>
+		<comps>
+			<li Class="MilkCum.Milk.Comps.CompProperties_PortableVaginaPump">
+				<fluidPerHour>4</fluidPerHour>
+				<minFluid>1</minFluid>
+			</li>
+		</comps>
+	</rjw.bondage_gear_def>
 </Defs>

@@ -28,7 +28,7 @@ public enum BreastAccessKind
 /// </summary>
 public static class BreastAccess
 {
-	/// <summary>穿戴带锁吸奶/组合泵（开或关都算有门禁 UI）。</summary>
+	/// <summary>穿戴带锁吸奶泵（开或关都算有门禁 UI）。</summary>
 	public static bool WearerHasAccessGate(Pawn wearer)
 		=> RjwBondageHelper.GetWornLockedPortablePump(wearer) != null;
 

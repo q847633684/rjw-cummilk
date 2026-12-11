@@ -339,8 +339,8 @@ public class Comp_PortableBreastPump : ThingComp
 
 	bool IsLockedPumpDef()
 		=> parent?.def != null
-			&& ((EMDefOf.EM_LockedPortableBreastPump != null && parent.def == EMDefOf.EM_LockedPortableBreastPump)
-				|| (EMDefOf.EM_LockedPortableComboPump != null && parent.def == EMDefOf.EM_LockedPortableComboPump));
+			&& EMDefOf.EM_LockedPortableBreastPump != null
+			&& parent.def == EMDefOf.EM_LockedPortableBreastPump;
 
 	static Texture2D _gizmoIcon;
 	static Texture2D GizmoIcon =>

@@ -102,7 +102,7 @@ public static class FuckMachineAccess
 	}
 
 	/// <param name="checkBondageSeal">
-	/// true：贞操带等 bondage 封阴拦截（跳过临时开锁、开着的带锁吸精/组合泵）。
+	/// true：贞操带等 bondage 封阴拦截（跳过临时开锁、开着的带锁吸精泵）。
 	/// false：仅物理阴道塞。
 	/// </param>
 	public static bool VaginaBlocked(Pawn pawn, bool checkBondageSeal = true)
@@ -145,13 +145,15 @@ public static class FuckMachineAccess
 		return false;
 	}
 
-	/// <summary>临时开锁或带锁吸精泵开着：不按 bondage 封孔拦访问。</summary>
+	/// <summary>临时开锁或带锁吸精/吸阴泵开着：不按 bondage 封孔拦访问。</summary>
 	static bool BondageSealIgnoredForAccess(Apparel a)
 	{
 		if (a == null) return true;
 		if (RjwBondageHelper.IsTemporarilyUnlockedAny(a)) return true;
 		Comp_PortableCumPump cum = a.TryGetComp<Comp_PortableCumPump>();
 		if (cum != null && cum.IsLockedPump && cum.AutoPump) return true;
+		Comp_PortableVaginaPump vag = a.TryGetComp<Comp_PortableVaginaPump>();
+		if (vag != null && vag.IsLockedPump && vag.AutoPump) return true;
 		return false;
 	}
 

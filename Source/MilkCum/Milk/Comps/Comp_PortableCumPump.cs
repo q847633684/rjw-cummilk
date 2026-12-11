@@ -203,8 +203,8 @@ public class Comp_PortableCumPump : ThingComp
 
 	bool IsLockedPumpDef()
 		=> parent?.def != null
-			&& ((EMDefOf.EM_LockedPortableCumPump != null && parent.def == EMDefOf.EM_LockedPortableCumPump)
-				|| (EMDefOf.EM_LockedPortableComboPump != null && parent.def == EMDefOf.EM_LockedPortableComboPump));
+			&& EMDefOf.EM_LockedPortableCumPump != null
+			&& parent.def == EMDefOf.EM_LockedPortableCumPump;
 
 	static Texture2D _gizmoIcon;
 	static Texture2D GizmoIcon =>

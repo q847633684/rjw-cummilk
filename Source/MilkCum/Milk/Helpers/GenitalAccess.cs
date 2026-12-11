@@ -17,7 +17,7 @@ public enum GenitalAccessKind
 }
 
 /// <summary>
-/// 精侧权限门面：密封/钥 → 关吸精泵；Prepare=关泵+临时开锁。
+/// 精/阴侧权限门面：密封/钥 → 关吸精/吸阴泵；Prepare=关泵+临时开锁。
 /// TogglePump → <see cref="BondagePumpToggleAuth"/>。对称 <see cref="BreastAccess"/>。
 /// </summary>
 public static class GenitalAccess
@@ -26,6 +26,7 @@ public static class GenitalAccess
 	{
 		if (wearer == null) return false;
 		if (RjwBondageHelper.GetWornLockedCumPump(wearer) != null) return true;
+		if (RjwBondageHelper.GetWornLockedVaginaPump(wearer) != null) return true;
 		if (wearer.apparel?.WornApparel == null) return false;
 		for (int i = 0; i < wearer.apparel.WornApparel.Count; i++)
 		{
@@ -36,7 +37,7 @@ public static class GenitalAccess
 		return false;
 	}
 
-	/// <summary>封精钥门 + 开着的吸精泵能否被关掉。</summary>
+	/// <summary>封精钥门 + 开着的吸精/吸阴泵能否被关掉。</summary>
 	public static bool CanReachGenitals(Pawn actor, Pawn wearer, out string failKey)
 	{
 		failKey = null;
@@ -56,6 +57,11 @@ public static class GenitalAccess
 			failKey = "EM.FailGenitalChastityLocked";
 			return false;
 		}
+		if (!Comp_PortableVaginaPump.CanActorStopVaginaPumpForAccess(wearer, actor))
+		{
+			failKey = "EM.FailGenitalChastityLocked";
+			return false;
+		}
 		return true;
 	}
 
@@ -70,15 +76,21 @@ public static class GenitalAccess
 
 		if (kind == GenitalAccessKind.TogglePump)
 		{
-			Apparel pump = Comp_PortableCumPump.GetWornCumPump(wearer);
-			if (pump == null || pump.TryGetComp<Comp_PortableCumPump>() is not { } comp || !comp.IsLockedPump)
+			Apparel cum = Comp_PortableCumPump.GetWornCumPump(wearer);
+			Apparel vag = Comp_PortableVaginaPump.GetWornVaginaPump(wearer);
+			Apparel pump = cum ?? vag;
+			bool lockedCum = cum?.TryGetComp<Comp_PortableCumPump>() is { IsLockedPump: true };
+			bool lockedVag = vag?.TryGetComp<Comp_PortableVaginaPump>() is { IsLockedPump: true };
+			if (pump == null || (!lockedCum && !lockedVag))
 			{
 				failKey = "EM.PortableCumPumpToggleDenied";
 				return false;
 			}
 			if (!BondagePumpToggleAuth.CanOperate(actor, wearer, pump))
 			{
-				failKey = "EM.PortableCumPumpNeedKeyOperator";
+				failKey = lockedVag && !lockedCum
+					? "EM.PortableVaginaPumpNeedKeyOperator"
+					: "EM.PortableCumPumpNeedKeyOperator";
 				return false;
 			}
 			return true;
@@ -92,21 +104,25 @@ public static class GenitalAccess
 
 	public static IEnumerable<Toil> Prepare(Pawn actor, Pawn wearer, JobDriver driver)
 	{
-		bool resumePump = false;
+		bool resumeCum = false;
+		bool resumeVag = false;
 		yield return Toils_General.Do(delegate
 		{
-			if (!Comp_PortableCumPump.TryStopCumPumpForAccess(wearer, actor, out bool wasOn))
+			if (!Comp_PortableCumPump.TryStopCumPumpForAccess(wearer, actor, out bool wasCum)
+				|| !Comp_PortableVaginaPump.TryStopVaginaPumpForAccess(wearer, actor, out bool wasVag))
 			{
 				driver.EndJobWith(JobCondition.Incompletable);
 				return;
 			}
-			resumePump = wasOn;
+			resumeCum = wasCum;
+			resumeVag = wasVag;
 		});
 		foreach (Toil t in BondageMilkingToils.MaybeTempUnlockGenital(actor, wearer, driver))
 			yield return t;
 		driver.AddFinishAction(delegate
 		{
-			Comp_PortableCumPump.TryResumeCumPumpAfterAccess(wearer, resumePump);
+			Comp_PortableCumPump.TryResumeCumPumpAfterAccess(wearer, resumeCum);
+			Comp_PortableVaginaPump.TryResumeVaginaPumpAfterAccess(wearer, resumeVag);
 		});
 	}
 
@@ -116,7 +132,10 @@ public static class GenitalAccess
 		resumePump = false;
 		unlockedOut?.Clear();
 		if (!CanReachGenitals(actor, wearer, out _)) return false;
-		if (!Comp_PortableCumPump.TryStopCumPumpForAccess(wearer, actor, out resumePump)) return false;
+		if (!Comp_PortableCumPump.TryStopCumPumpForAccess(wearer, actor, out bool resumeCum)) return false;
+		if (!Comp_PortableVaginaPump.TryStopVaginaPumpForAccess(wearer, actor, out bool resumeVag)) return false;
+		// 两泵贴肤互斥；OR 给旧调用方，End 时两边 TryResume 对未穿侧 no-op。
+		resumePump = resumeCum || resumeVag;
 		if (unlockedOut == null) return true;
 		RjwBondageHelper.CollectGenitalSealsNeedingUnlock(actor, wearer, unlockedOut);
 		for (int i = 0; i < unlockedOut.Count; i++)
@@ -139,5 +158,6 @@ public static class GenitalAccess
 			unlocked.Clear();
 		}
 		Comp_PortableCumPump.TryResumeCumPumpAfterAccess(wearer, resumePump);
+		Comp_PortableVaginaPump.TryResumeVaginaPumpAfterAccess(wearer, resumePump);
 	}
 }

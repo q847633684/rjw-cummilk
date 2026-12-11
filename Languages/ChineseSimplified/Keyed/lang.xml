@@ -288,6 +288,17 @@
     <EM.PortableCumPumpLockedOffSeal>带锁吸精泵已关：生殖器密封（与贞操带同）——持钥可临时开锁泄精/手术，或开泵。</EM.PortableCumPumpLockedOffSeal>
     <EM.PortableCumPumpEmptySuck>空吸中：无可抽流体。</EM.PortableCumPumpEmptySuck>
     <EM.PortableCumPumpBlockedByChastity>被其它生殖器贞操锁具阻断。</EM.PortableCumPumpBlockedByChastity>
+    <EM.PortableVaginaPumpStored>吸阴缓冲：{0}</EM.PortableVaginaPumpStored>
+    <EM.PortableVaginaPumpOn>吸阴泵：开</EM.PortableVaginaPumpOn>
+    <EM.PortableVaginaPumpOff>吸阴泵：关</EM.PortableVaginaPumpOff>
+    <EM.PortableVaginaPumpToggleDesc>切换便携吸阴泵。穿戴者自行开关，无权限门。开着缓慢抽取阴道妹汁并装瓶进背包。</EM.PortableVaginaPumpToggleDesc>
+    <EM.PortableVaginaPumpLockedToggleDesc>带锁吸阴泵：须持配对钥匙才能开关。开→抽妹汁；关→与贞操带同级封阴；持钥可临时开锁接触（不必开泵）。</EM.PortableVaginaPumpLockedToggleDesc>
+    <EM.PortableVaginaPumpNeedKeyOperator>需要已选中（或穿戴者本人）持配对钥匙的人。</EM.PortableVaginaPumpNeedKeyOperator>
+    <EM.PortableVaginaPumpToggleDenied>无法切换此吸阴泵。</EM.PortableVaginaPumpToggleDenied>
+    <EM.PortableVaginaPumpOffConsequence>泵已关闭：不抽——妹汁积蓄至高潮/渗漏。</EM.PortableVaginaPumpOffConsequence>
+    <EM.PortableVaginaPumpLockedOffSeal>带锁吸阴泵已关：生殖器密封（与贞操带同）——持钥可临时开锁，或开泵。</EM.PortableVaginaPumpLockedOffSeal>
+    <EM.PortableVaginaPumpEmptySuck>空吸中：无可抽妹汁。</EM.PortableVaginaPumpEmptySuck>
+    <EM.PortableVaginaPumpBlockedByChastity>被其它生殖器贞操锁具阻断。</EM.PortableVaginaPumpBlockedByChastity>
     <!-- 精简悬停（哺乳期 / 饱食度） -->
     <EM.TipFlow>流速：{0} / 天</EM.TipFlow>
     <EM.TipFlowFull>流速：0（池满）</EM.TipFlowFull>
@@ -343,9 +354,9 @@
     <EM_CumBucket_BedsElsewhere>其他床</EM_CumBucket_BedsElsewhere>
     <EM_CumBucket_NoBeds>本地图没有床。</EM_CumBucket_NoBeds>
     <EM.Milk_SealCumTip>是否塞住，防止精液自然泄漏。仅人形成人且有阴道时显示。</EM.Milk_SealCumTip>
-    <EM.Milk_SealCumChastityTip>生殖器已密封（贞操带或关闭的带锁吸精泵）：强制封堵漏精，玩家「塞住」开关不可用。</EM.Milk_SealCumChastityTip>
+    <EM.Milk_SealCumChastityTip>生殖器已密封（贞操带或关闭的带锁吸精/吸阴泵）：强制封堵漏精，玩家「塞住」开关不可用。</EM.Milk_SealCumChastityTip>
     <EM.Milk_AllowDeflateTip>是否允许该小人去做泄精 Job（泄到桶/清洁/随地）。关则不会自动泄精。</EM.Milk_AllowDeflateTip>
-    <EM.Milk_AllowDeflateChastityTip>生殖器已密封（贞操带或关闭的带锁吸精泵）：无法泄精，玩家「允许泄精」开关不可用。</EM.Milk_AllowDeflateChastityTip>
+    <EM.Milk_AllowDeflateChastityTip>生殖器已密封（贞操带或关闭的带锁吸精/吸阴泵）：无法泄精，玩家「允许泄精」开关不可用。</EM.Milk_AllowDeflateChastityTip>
     <EM.SectionDesc_OptionalBridges>可选模组桥接</EM.SectionDesc_OptionalBridges>
     <EM.SectionDesc_OptionalBridgesDesc>软联动 Privacy Please、月经、Sexperience、Quirks、DBH 温泉。默认开；未装对应模组时自动空操作。</EM.SectionDesc_OptionalBridgesDesc>
     <EM.EnableMilkingPrivacyBridge>挤奶隐私（Privacy Please）</EM.EnableMilkingPrivacyBridge>
@@ -512,7 +523,7 @@
     <EM.FlavorAlienInspect>异常乳品：市价略高；多数人会感到诡异不适。</EM.FlavorAlienInspect>
     <EM.FrozenMilkRequiresGood>冷冻母乳袋需要优质及以上盖章人奶。</EM.FrozenMilkRequiresGood>
     <EM.FailBreastChastityLocked>胸部被密封（带锁泵已关），需要配对 Holokey。</EM.FailBreastChastityLocked>
-    <EM.FailGenitalChastityLocked>生殖器被密封（贞操带或关闭的带锁吸精泵），需要配对 Holokey 开锁。</EM.FailGenitalChastityLocked>
+    <EM.FailGenitalChastityLocked>生殖器被密封（贞操带或关闭的带锁吸精/吸阴泵），需要配对 Holokey 开锁。</EM.FailGenitalChastityLocked>
     <EM.FailArmbinderHands>双手被束臂带束缚，无法进行乳腺护理。</EM.FailArmbinderHands>
     <EM.FM.Use>使用假阳具工位</EM.FM.Use>
     <EM.FM.Reserved>已被占用</EM.FM.Reserved>
@@ -534,7 +545,7 @@
     <EM.FM.FailAccess>无法使用（私人/非主人）</EM.FM.FailAccess>
     <EM.FM.FailForbidden>已禁止</EM.FM.FailForbidden>
     <EM.FM.FailNoPower>未通电</EM.FM.FailNoPower>
-    <EM.FM.FailSealed>生殖器已密封（贞操/关着的带锁吸精泵）</EM.FM.FailSealed>
+    <EM.FM.FailSealed>生殖器已密封（贞操/关着的带锁吸精/吸阴泵）</EM.FM.FailSealed>
     <EM.FM.FailNoVagina>无阴道</EM.FM.FailNoVagina>
     <EM.FM.FailNoAnus>无肛门</EM.FM.FailNoAnus>
     <EM.FM.FailVaginaBlocked>阴道被挡（塞子或贞操）</EM.FM.FailVaginaBlocked>

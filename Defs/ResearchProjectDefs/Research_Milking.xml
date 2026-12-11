@@ -3,7 +3,7 @@
 	<ResearchProjectDef>
 		<defName>EM_Research_BasicMilking</defName>
 		<label>basic milking</label>
-		<description>Manual milking pumps and basic dairy hygiene. Unlocks the hand milking pump, portable breast/cum pumps, and mastitis salve.</description>
+		<description>Manual milking pumps and basic dairy hygiene. Unlocks the hand milking pump, portable breast/cum/vagina pumps, and mastitis salve.</description>
 		<baseCost>400</baseCost>
 		<techLevel>Neolithic</techLevel>
 		<researchViewX>0</researchViewX>

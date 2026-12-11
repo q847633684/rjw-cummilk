@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 仅随 Integrations/RJW 加载。BeltsOnSkinBondage + Genitals/Legs：贴肤，与贞操带/笼/吸精泵互斥；外裤可盖。见 记忆库/逻辑.md §12.17 -->
+	<ThingDef ParentName="ApparelNoQualityBase">
+		<defName>EM_PortableVaginaPump</defName>
+		<label>portable vagina pump</label>
+		<description>A wearable vagina pump that sits against bare skin (conflicts with chastity belts/cages, cum pumps, and similar undergarments; outer pants can go over it). The wearer toggles it freely with no permission gate. While on it slowly drains vaginal GirlCum into inventory bottles. Requires basic milking research.</description>
+		<techLevel>Industrial</techLevel>
+		<tickerType>Rare</tickerType>
+		<graphicData>
+			<texPath>Things/Item/Apparel/PortableVaginaPump</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<statBases>
+			<Mass>0.8</Mass>
+			<WorkToMake>2800</WorkToMake>
+			<Flammability>0.4</Flammability>
+			<EquipDelay>2</EquipDelay>
+			<StuffEffectMultiplierArmor>0</StuffEffectMultiplierArmor>
+			<StuffEffectMultiplierInsulation_Cold>0</StuffEffectMultiplierInsulation_Cold>
+			<StuffEffectMultiplierInsulation_Heat>0</StuffEffectMultiplierInsulation_Heat>
+		</statBases>
+		<costList>
+			<Steel>40</Steel>
+			<ComponentIndustrial>1</ComponentIndustrial>
+		</costList>
+		<recipeMaker>
+			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+			<workSkill>Crafting</workSkill>
+			<effectWorking>Smith</effectWorking>
+			<soundWorking>Recipe_Smith</soundWorking>
+			<researchPrerequisite>EM_Research_BasicMilking</researchPrerequisite>
+			<recipeUsers>
+				<li>TableMachining</li>
+				<li>ElectricSmithy</li>
+				<li>FueledSmithy</li>
+				<li>CraftingSpot</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>4</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<thingCategories>
+			<li>ApparelUtility</li>
+		</thingCategories>
+		<apparel>
+			<countsAsClothingForNudity>false</countsAsClothingForNudity>
+			<bodyPartGroups>
+				<li>GenitalsBPG</li>
+				<li>Legs</li>
+			</bodyPartGroups>
+			<layers>
+				<li MayRequire="s16.core">S16_Underwear_bottom</li>
+				<li MayRequire="Malistaticy.UnderWhere">Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+			</layers>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/PortableVaginaPump/PortableVaginaPump</wornGraphicPath>
+			<tags>
+				<li>Industrial</li>
+				<li>SizedApparel_ShowPrivateCrotch</li>
+			</tags>
+			<developmentalStageFilter>Adult</developmentalStageFilter>
+		</apparel>
+		<tradeTags>
+			<li>BasicClothing</li>
+		</tradeTags>
+		<comps>
+			<li Class="MilkCum.Milk.Comps.CompProperties_PortableVaginaPump">
+				<fluidPerHour>3</fluidPerHour>
+				<minFluid>1</minFluid>
+			</li>
+		</comps>
+	</ThingDef>
+</Defs>

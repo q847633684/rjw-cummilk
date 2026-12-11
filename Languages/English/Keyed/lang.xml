@@ -288,6 +288,17 @@
     <EM.PortableCumPumpLockedOffSeal>Locked cum pump off: genitals sealed (same as chastity belt) — Holokey can temp-unlock for deflate/surgery, or toggle pump on.</EM.PortableCumPumpLockedOffSeal>
     <EM.PortableCumPumpEmptySuck>Pumping empty: nothing to drain.</EM.PortableCumPumpEmptySuck>
     <EM.PortableCumPumpBlockedByChastity>Blocked by another genital chastity device.</EM.PortableCumPumpBlockedByChastity>
+    <EM.PortableVaginaPumpStored>Vagina pump buffer: {0}</EM.PortableVaginaPumpStored>
+    <EM.PortableVaginaPumpOn>Vagina pump: On</EM.PortableVaginaPumpOn>
+    <EM.PortableVaginaPumpOff>Vagina pump: Off</EM.PortableVaginaPumpOff>
+    <EM.PortableVaginaPumpToggleDesc>Toggle wearable vagina pump. Wearer controls it freely (no permission gate). While on it drains vaginal GirlCum into inventory bottles.</EM.PortableVaginaPumpToggleDesc>
+    <EM.PortableVaginaPumpLockedToggleDesc>Locked vagina pump: matching Holokey to toggle. On → drains GirlCum. Off → sealed like a chastity belt; Holokey can temp-unlock for access without turning the pump on.</EM.PortableVaginaPumpLockedToggleDesc>
+    <EM.PortableVaginaPumpNeedKeyOperator>Needs a selected Holokey holder (or the wearer).</EM.PortableVaginaPumpNeedKeyOperator>
+    <EM.PortableVaginaPumpToggleDenied>Cannot toggle this vagina pump.</EM.PortableVaginaPumpToggleDenied>
+    <EM.PortableVaginaPumpOffConsequence>Vagina pump off: no draw — fluid builds until orgasm or leak.</EM.PortableVaginaPumpOffConsequence>
+    <EM.PortableVaginaPumpLockedOffSeal>Locked vagina pump off: genitals sealed (same as chastity belt) — Holokey can temp-unlock, or toggle pump on.</EM.PortableVaginaPumpLockedOffSeal>
+    <EM.PortableVaginaPumpEmptySuck>Pumping empty: no GirlCum to drain.</EM.PortableVaginaPumpEmptySuck>
+    <EM.PortableVaginaPumpBlockedByChastity>Blocked by another genital chastity device.</EM.PortableVaginaPumpBlockedByChastity>
     <!-- Compact tips (lactating / food need) -->
     <EM.TipFlow>Flow: {0} / day</EM.TipFlow>
     <EM.TipFlowFull>Flow: 0 (full)</EM.TipFlowFull>
@@ -343,9 +354,9 @@
     <EM_CumBucket_BedsElsewhere>Other beds</EM_CumBucket_BedsElsewhere>
     <EM_CumBucket_NoBeds>No beds on this map.</EM_CumBucket_NoBeds>
     <EM.Milk_SealCumTip>Whether to seal and prevent natural cum leakage. Only for humanlike pawns with vagina.</EM.Milk_SealCumTip>
-    <EM.Milk_SealCumChastityTip>Genitals sealed (chastity belt or locked cum pump off): leakage is forced sealed. Player seal toggle is unavailable.</EM.Milk_SealCumChastityTip>
+    <EM.Milk_SealCumChastityTip>Genitals sealed (chastity belt or locked cum/vagina pump off): leakage is forced sealed. Player seal toggle is unavailable.</EM.Milk_SealCumChastityTip>
     <EM.Milk_AllowDeflateTip>Whether this pawn may take deflate jobs (to bucket / clean / ground). Off = no auto deflate.</EM.Milk_AllowDeflateTip>
-    <EM.Milk_AllowDeflateChastityTip>Genitals sealed (chastity belt or locked cum pump off): deflate jobs are blocked. Player allow-deflate toggle is unavailable.</EM.Milk_AllowDeflateChastityTip>
+    <EM.Milk_AllowDeflateChastityTip>Genitals sealed (chastity belt or locked cum/vagina pump off): deflate jobs are blocked. Player allow-deflate toggle is unavailable.</EM.Milk_AllowDeflateChastityTip>
     <EM.SectionDesc_OptionalBridges>Optional mod bridges</EM.SectionDesc_OptionalBridges>
     <EM.SectionDesc_OptionalBridgesDesc>Soft links to Privacy Please, Menstruation, Sexperience, Quirks, and DBH hot springs. Safe to leave on; no-ops if those mods are absent.</EM.SectionDesc_OptionalBridgesDesc>
     <EM.EnableMilkingPrivacyBridge>Milking privacy (Privacy Please)</EM.EnableMilkingPrivacyBridge>
@@ -512,7 +523,7 @@
     <EM.FlavorAlienInspect>Alien dairy: higher market value; eerie taste for most.</EM.FlavorAlienInspect>
     <EM.FrozenMilkRequiresGood>Frozen milk pouches require good-or-better stamped human milk.</EM.FrozenMilkRequiresGood>
     <EM.FailBreastChastityLocked>Breasts are sealed (locked pump switched off). Matching Holokey required.</EM.FailBreastChastityLocked>
-    <EM.FailGenitalChastityLocked>Genitals are sealed (chastity belt or locked cum pump off). Matching Holokey required to unlock.</EM.FailGenitalChastityLocked>
+    <EM.FailGenitalChastityLocked>Genitals are sealed (chastity belt or locked cum/vagina pump off). Matching Holokey required to unlock.</EM.FailGenitalChastityLocked>
     <EM.FailArmbinderHands>Hands are bound; cannot perform breast care.</EM.FailArmbinderHands>
     <EM.FM.Use>Use mount stimulator</EM.FM.Use>
     <EM.FM.Reserved>Reserved</EM.FM.Reserved>
@@ -534,7 +545,7 @@
     <EM.FM.FailAccess>Cannot use (private / not owner)</EM.FM.FailAccess>
     <EM.FM.FailForbidden>Forbidden</EM.FM.FailForbidden>
     <EM.FM.FailNoPower>No power</EM.FM.FailNoPower>
-    <EM.FM.FailSealed>Genitals sealed (chastity / locked cum pump off)</EM.FM.FailSealed>
+    <EM.FM.FailSealed>Genitals sealed (chastity / locked cum/vagina pump off)</EM.FM.FailSealed>
     <EM.FM.FailNoVagina>No vagina</EM.FM.FailNoVagina>
     <EM.FM.FailNoAnus>No anus</EM.FM.FailNoAnus>
     <EM.FM.FailVaginaBlocked>Vagina blocked (plug or chastity)</EM.FM.FailVaginaBlocked>
