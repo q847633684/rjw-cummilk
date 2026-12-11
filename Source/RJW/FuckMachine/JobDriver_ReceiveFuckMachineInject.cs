@@ -125,7 +125,8 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
 
 		if (pawn.IsHashIntervalTick(TickStats))
 		{
-			float restFall = (1f / (2500f * 2f)) * fm.RestFallMult() * TickStats;
+			float restFall = (1f / (2500f * 2f)) * fm.RestFallMult() * TickStats
+				* MilkCum.Milk.Helpers.GirlCumDownstreamHelper.FuckMachineRestFallFactor(pawn);
 			float sexGain = (1f / 2500f) * fm.SexMult() * TickStats * 0.5f;
 			if (needRest != null) needRest.CurLevel -= restFall;
 			if (needSex != null) needSex.CurLevel += sexGain;

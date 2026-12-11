@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 本模自有妹汁瓶；与 Girl Cum Plus 硬互斥。易坏于精液；无成瘾。 -->
+	<ThingDef ParentName="OrganicProductBase">
+		<defName>EM_GirlCum</defName>
+		<label>girl cum</label>
+		<description>Gathered girl cum. Spoils faster than cum at room temperature; keep it cool or use it soon.</description>
+		<thingCategories>
+			<li>AnimalProductRaw</li>
+		</thingCategories>
+		<graphicData>
+			<texPath>Things/Item/EM_GirlCum</texPath>
+			<drawSize>1</drawSize>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<stackLimit>250</stackLimit>
+
+		<socialPropernessMatters>true</socialPropernessMatters>
+		<statBases>
+			<MarketValue>0.1</MarketValue>
+			<Mass>0.1</Mass>
+			<Nutrition>0.02</Nutrition>
+			<Beauty>-4</Beauty>
+			<FoodPoisonChanceFixedHuman>0.00</FoodPoisonChanceFixedHuman>
+			<!-- 高于精液 30：常温更快坏，逼迫收纳/尽快用 -->
+			<DeteriorationRate>90</DeteriorationRate>
+			<Flammability>0.1</Flammability>
+		</statBases>
+
+		<ingestible>
+			<foodType>Fluid, AnimalProduct</foodType>
+			<preferability>DesperateOnlyForHumanlikes</preferability>
+			<baseIngestTicks>250</baseIngestTicks>
+			<optimalityOffsetHumanlikes>-10</optimalityOffsetHumanlikes>
+			<optimalityOffsetFeedingAnimals>-10</optimalityOffsetFeedingAnimals>
+			<outcomeDoers>
+				<li Class="Cumpilation.Reactions.IngestionOutcomeDoer_RecordEatenFluid">
+					<fluid>GirlCum</fluid>
+					<unitAmount>1</unitAmount>
+				</li>
+			</outcomeDoers>
+		</ingestible>
+
+		<ingredient>
+			<mergeCompatibilityTags>
+				<li MayRequire="Ludeon.RimWorld.Ideology">Cum</li>
+			</mergeCompatibilityTags>
+		</ingredient>
+
+		<comps>
+			<li Class="CompProperties_Rottable">
+				<daysToRotStart>1.5</daysToRotStart>
+				<rotDestroys>true</rotDestroys>
+			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+		</comps>
+	</ThingDef>
+</Defs>

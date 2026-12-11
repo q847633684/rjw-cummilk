@@ -46,6 +46,8 @@
     <li>rjw.bucket</li>
     <!-- 拘束/开锁/肛塞已内置（Integrations/RjwExBondage）；与 rjw-ex 同 defName，勿同开 -->
     <li>rimworld.ekss.rjwex</li>
+    <!-- 本模自有妹汁线；与 Girl Cum Plus 硬互斥 -->
+    <li>ROBTRG.RJWGirlCumPlus</li>
     <!-- 不把 vegapnk.cumpilation 列入互斥：CompatStubs 空壳需占用该 id；真·独立 Cumpilation 带 DLL 时由运行时检测警告 -->
   </incompatibleWith>
   <description>
@@ -58,5 +60,6 @@
   - 仅支持 RimWorld 1.7；依赖 Harmony、Biotech、RJW。
   - 便携吸奶/吸精/组合泵穿戴贴图：感谢 Bi-Passed / Nil / Nalzurin《Milking Machine》(BM/PM/MM)；无锁/带锁同外形（同 RJW）。
   - 未装 rjw-ex 时内置拘束/开锁/肛塞与假阳具工位（同 defName）；与 rimworld.ekss.rjwex 互斥。内容/贴图致谢 ekss、Ed86、BiasNil、Nalzurin、cptyossarian。自动椅带精液罐；不做工位抽奶。
+  - 自有妹汁线（EM_GirlCum）：收集/盖章/自动椅只收不灌；与 ROBTRG.RJWGirlCumPlus 硬互斥。不做成瘾/High。
   </description>
 </ModMetaData>

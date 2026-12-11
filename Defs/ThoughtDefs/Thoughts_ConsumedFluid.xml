@@ -53,6 +53,58 @@
 		</modExtensions>
 	</ThoughtDef>
 
+	<!-- 本模妹汁口味驯化（对齐精液）；受 EnableProgressingConsumptionThoughts 开关控制。无成瘾。 -->
+	<ThoughtDef>
+		<defName>Cumpilation_ConsumedGirlCum</defName>
+		<durationDays>0.5</durationDays>
+		<stackLimit>1</stackLimit>
+		<stackedEffectMultiplier>0.4</stackedEffectMultiplier>
+		<thoughtClass>Cumpilation.Reactions.Thought_Recordbased</thoughtClass>
+		<stages>
+			<li>
+				<label>ate girl cum</label>
+				<description>Strange and embarrassing.</description>
+				<baseMoodEffect>-5</baseMoodEffect>
+			</li>
+			<li>
+				<label>ate girl cum</label>
+				<description>Odd taste. Still awkward.</description>
+				<baseMoodEffect>-2</baseMoodEffect>
+			</li>
+			<li>
+				<label>ate girl cum</label>
+				<description>Sweet-strange. Getting used to it.</description>
+				<baseMoodEffect>1</baseMoodEffect>
+			</li>
+			<li>
+				<label>ate girl cum</label>
+				<description>I actually like this.</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+		</stages>
+		<modExtensions>
+			<li Class="Cumpilation.Reactions.ThoughtDefExtension_StageFromConsumption">
+				<recordDef>Cumpilation_NumOfConsumedGirlCum</recordDef>
+				<minimumValueforStage>
+					<li>0</li>
+					<li>10</li>
+					<li>60</li>
+					<li>120</li>
+				</minimumValueforStage>
+				<traitsThatLike>
+					<li>Cumpilation_LikesCumflation</li>
+					<li>Nymphomaniac</li>
+				</traitsThatLike>
+				<traitsThatDislike>
+					<li>Asexual</li>
+				</traitsThatDislike>
+				<quirksThatLike>
+					<li>Cumslut</li>
+				</quirksThatLike>
+			</li>
+		</modExtensions>
+	</ThoughtDef>
+
 	<ThoughtDef>
 		<defName>Cumpilation_ConsumedInsectSpunk</defName>
 		<durationDays>0.75</durationDays>

@@ -148,7 +148,7 @@
 	<ThingDef ParentName="EM_FuckMachineBase">
 		<defName>FuckMachineAutoChair</defName>
 		<label>autochair mount stimulator</label>
-		<description>A restrained powered chair with a fixed phallus and an integrated cum tank. Haul stamped cum bottles into the chair storage, then sit to inject into the preferred orifice (vagina → cumflation, anus → stuffing). Consumer list on the producer controls who may receive. Riding for pleasure does not drain the belly. Does not milk breasts.</description>
+		<description>A restrained powered chair with a fixed phallus and an integrated tank. Haul stamped cum bottles into storage, then sit to inject (vagina → cumflation, anus → stuffing). Consumer list on the producer controls who may receive. When Equal Milking's girl-cum pack is active, the tank can also store gathered girl cum (collect only — not injectable). Riding for pleasure does not drain the belly. Does not milk breasts.</description>
 		<graphicData>
 			<texPath>Buildings/FuckMachines/AutoChair/FMAutoChair</texPath>
 			<graphicClass>Graphic_Multi</graphicClass>

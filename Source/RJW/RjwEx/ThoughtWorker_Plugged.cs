@@ -1,3 +1,4 @@
+using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
 
@@ -15,10 +16,17 @@ public class ThoughtWorker_Plugged : ThoughtWorker
 		Hediff hed = pawn.health.hediffSet.GetFirstHediffOfDef(pluggedDef);
 		if (hed == null) return ThoughtState.Inactive;
 
-		if (hed.Severity < 0.2f) return ThoughtState.ActiveAtStage(0);
-		if (hed.Severity < 0.4f) return ThoughtState.ActiveAtStage(1);
-		if (hed.Severity < 0.6f) return ThoughtState.ActiveAtStage(2);
-		if (hed.Severity < 0.8f) return ThoughtState.ActiveAtStage(3);
-		return ThoughtState.ActiveAtStage(4);
+		int stage;
+		if (hed.Severity < 0.2f) stage = 0;
+		else if (hed.Severity < 0.4f) stage = 1;
+		else if (hed.Severity < 0.6f) stage = 2;
+		else if (hed.Severity < 0.8f) stage = 3;
+		else stage = 4;
+
+		// 润滑：紧绷观感降一档（仍保留塞感，不抹成 Inactive）
+		if (stage > 0 && GirlCumDownstreamHelper.IsLubricated(pawn))
+			stage--;
+
+		return ThoughtState.ActiveAtStage(stage);
 	}
 }

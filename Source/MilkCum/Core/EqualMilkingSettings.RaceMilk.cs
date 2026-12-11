@@ -117,7 +117,7 @@ internal partial class EqualMilkingSettings : ModSettings
 	/// <summary>这些产物默认在名字上标产主。已有存档里玩家关掉的标记不会被改回来。</summary>
 	static readonly string[] DefaultTaggedProductDefs =
 	{
-		"Milk", "Cumpilation_Cum", "EM_HumanMilk", "EM_HumanMilkYogurt", "EM_HumanMilkCheese", "EM_HumanMilkMash"
+		"Milk", "Cumpilation_Cum", "EM_GirlCum", "EM_GirlCumScent", "EM_HumanMilk", "EM_HumanMilkYogurt", "EM_HumanMilkCheese", "EM_HumanMilkMash"
 	};
 
 	internal static bool DefaultTagPawn(string defName)

@@ -53,7 +53,7 @@ public static class FuckMachineTankInject
 		return recipient.CanReceiveProducerFluid(producer);
 	}
 
-	/// <summary>与自动椅储位 filter 对齐：仅 Cumpilation_Cum。</summary>
+	/// <summary>可注入瓶：仅精液。妹汁可进自动椅储位，但不走灌入。</summary>
 	public static bool IsCumBottle(Thing t)
 		=> t?.def != null && t.def == DefOfs.Cumpilation_Cum;
 

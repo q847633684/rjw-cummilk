@@ -129,7 +129,8 @@ public class JobDriver_UseFuckMachine : JobDriver
 
 		if (pawn.IsHashIntervalTick(TickStats))
 		{
-			float restFall = RestFallTick * restFallMult * TickStats;
+			float restFall = RestFallTick * restFallMult * TickStats
+				* MilkCum.Milk.Helpers.GirlCumDownstreamHelper.FuckMachineRestFallFactor(pawn);
 			float sexGain = SexTick * sexMult * TickStats;
 			float joy = Mathf.Max(sexGain - restFall, 0f) + sexGain * 0.25f;
 

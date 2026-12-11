@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 润滑凝胶：妹汁 + 草药 + 中性胺；短时润滑，无成瘾 -->
+	<ThingDef ParentName="MakeableDrugBase">
+		<defName>EM_LubricantGel</defName>
+		<label>lubricant gel</label>
+		<description>A slick gel refined from girl cum and herbal bases. Applied before mounting or wearing large plugs; reduces rest drain and softens plug discomfort. Not addictive.</description>
+		<graphicData>
+			<texPath>Things/Item/Drug/Yayo</texPath>
+			<graphicClass>Graphic_StackCount</graphicClass>
+			<color>(240,170,200)</color>
+			<drawSize>0.7</drawSize>
+		</graphicData>
+		<rotatable>false</rotatable>
+		<statBases>
+			<WorkToMake>400</WorkToMake>
+			<MarketValue>18</MarketValue>
+			<Mass>0.08</Mass>
+		</statBases>
+		<techLevel>Industrial</techLevel>
+		<ingestible>
+			<drugCategory>Medical</drugCategory>
+			<foodType>Processed, Fluid</foodType>
+			<baseIngestTicks>200</baseIngestTicks>
+			<nurseable>true</nurseable>
+			<ingestHoldUsesTable>false</ingestHoldUsesTable>
+			<ingestCommandString>Apply {0}</ingestCommandString>
+			<ingestReportString>Applying {0}.</ingestReportString>
+			<useEatingSpeedStat>false</useEatingSpeedStat>
+			<outcomeDoers>
+				<li Class="IngestionOutcomeDoer_GiveHediff">
+					<hediffDef>EM_Lubricated</hediffDef>
+					<severity>1.0</severity>
+				</li>
+			</outcomeDoers>
+		</ingestible>
+		<recipeMaker>
+			<recipeUsers>
+				<li>DrugLab</li>
+			</recipeUsers>
+			<soundWorking>Recipe_Drug</soundWorking>
+			<displayPriority>1860</displayPriority>
+		</recipeMaker>
+		<costList>
+			<EM_GirlCum>2</EM_GirlCum>
+			<MedicineHerbal>1</MedicineHerbal>
+			<Neutroamine>1</Neutroamine>
+		</costList>
+		<comps>
+			<li Class="CompProperties_Drug">
+				<addictiveness>0</addictiveness>
+				<listOrder>1010</listOrder>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<!-- 产主气味精油：多瓶妹汁提炼；盖章继承；恋人安心/陌生人尴尬 -->
+	<ThingDef ParentName="MakeableDrugBase">
+		<defName>EM_GirlCumScent</defName>
+		<label>intimate scent oil</label>
+		<description>A personal scent oil distilled from one producer's girl cum. Partners or the producer find it comforting; strangers find it awkward. Not a drug high.</description>
+		<graphicData>
+			<texPath>Things/Item/Drug/Yayo</texPath>
+			<graphicClass>Graphic_StackCount</graphicClass>
+			<color>(210,140,180)</color>
+			<drawSize>0.55</drawSize>
+		</graphicData>
+		<rotatable>false</rotatable>
+		<statBases>
+			<WorkToMake>600</WorkToMake>
+			<MarketValue>35</MarketValue>
+			<Mass>0.05</Mass>
+		</statBases>
+		<techLevel>Industrial</techLevel>
+		<ingestible>
+			<drugCategory>Medical</drugCategory>
+			<foodType>Processed, Fluid</foodType>
+			<baseIngestTicks>180</baseIngestTicks>
+			<nurseable>false</nurseable>
+			<ingestHoldUsesTable>false</ingestHoldUsesTable>
+			<ingestCommandString>Use {0}</ingestCommandString>
+			<ingestReportString>Using {0}.</ingestReportString>
+			<useEatingSpeedStat>false</useEatingSpeedStat>
+			<outcomeDoers>
+				<li Class="MilkCum.Milk.Helpers.IngestionOutcomeDoer_GirlCumScent">
+					<comfortThought>EM_GirlCumScentComfort</comfortThought>
+					<awkwardThought>EM_GirlCumScentAwkward</awkwardThought>
+				</li>
+			</outcomeDoers>
+		</ingestible>
+		<recipeMaker>
+			<recipeUsers>
+				<li>DrugLab</li>
+			</recipeUsers>
+			<soundWorking>Recipe_Drug</soundWorking>
+			<displayPriority>1861</displayPriority>
+		</recipeMaker>
+		<costList>
+			<EM_GirlCum>4</EM_GirlCum>
+			<MedicineHerbal>1</MedicineHerbal>
+		</costList>
+		<comps>
+			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+			<li Class="CompProperties_Drug">
+				<addictiveness>0</addictiveness>
+				<listOrder>1011</listOrder>
+			</li>
+		</comps>
+	</ThingDef>
+</Defs>

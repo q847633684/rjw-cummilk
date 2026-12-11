@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ThoughtDef>
+		<defName>EM_GirlCumScentComfort</defName>
+		<durationDays>0.75</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>familiar scent</label>
+				<description>This smell feels intimate and calming.</description>
+				<baseMoodEffect>4</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>EM_GirlCumScentAwkward</defName>
+		<durationDays>0.5</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>awkward scent</label>
+				<description>Using someone else's intimate scent feels wrong.</description>
+				<baseMoodEffect>-4</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>
