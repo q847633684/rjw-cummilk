@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<MemeDef>
+		<defName>ACI_IncestuousMeme</defName>
+		<label>Incestuous</label>
+		<description>The lineage must remain pure. True nobility and power are preserved only through the family line, carrying on the sacred legacy of our ancestors within ourselves.</description>
+		<iconPath>UI/Icons/ACIModIcon</iconPath>
+		<impact>2</impact>
+		
+		<worshipRoomLabel>Grand hall of lineage</worshipRoomLabel>
+	
+		<groupDef>Primacy</groupDef>
+        
+		<requireOne>
+			<li>
+				<li MayRequire="rjw.sexperience.ideology">Incestuos_Free</li>
+				<li MayRequire="rjw.sexperience.ideology">Incestuos_IncestOnly</li>
+			</li>
+			<li>
+				<li>ACI_Kin_Seeking_Common</li>
+				<li>ACI_Kin_Seeking_Favored</li>
+			</li>
+			<li>
+				<li>ACI_Kinship_Preference_Open</li>
+				<li>ACI_Kinship_Preference_Close</li>
+				<li>ACI_Kinship_Preference_Distant</li>
+				<li>ACI_Kinship_Preference_Equal</li>
+				<li>ACI_Kinship_Preference_Generational</li>
+			</li>
+		</requireOne>
+		
+		<generalRules>
+			<rulesStrings>
+				<li>memeAdjective->pureblooded</li>
+				<li>memeAdjective->dynastic</li>
+				<li>memeAdjective->highborn</li>
+				<li>memeAdjective->unblemished</li>
+				<li>memeAdjective->sacred-lineage</li>
+				<li>memeHyphenPrefix->pure</li>
+				<li>memeConcept->blood purity</li>
+				<li>memeConcept->lineage</li>
+				<li>memeConcept->the sacred bloodline</li>
+				<li>memeConcept->ancestral continuity</li>
+				<li>memeConcept->dynastic integrity</li>
+				<li>memeLeaderNoun->high patriarch</li>
+				<li>memeLeaderNoun->high matriarch</li>
+				<li>memeLeaderNoun->sovereign of the blood</li>
+				<li>memeLeaderNoun->keeper of the lineage</li>
+				<li>r_deityName->The Progenitor</li>
+				<li>r_deityTitle->The First Monarch</li>
+				<li>r_deityTitle->Architect of the Bloodline</li>
+			</rulesStrings>
+		</generalRules>
+	
+		<descriptionMaker>
+			<rules>
+				<rulesStrings>
+					<!-- Theist / Deific Myth -->
+					<li>creation(tag=meme_ACI_Incestuous)         ->The Progenitor forged the royal line from divine flame, charging them to never dilute its brilliance with common dust.</li>
+					<li>episode(uses=1,tag=meme_ACI_Incestuous)   ->[deityname] looked upon the sprawling dynasties and decreed, "To dilute the sacred spark with outsider blood is the ultimate betrayal."</li>
+        
+					<!-- Ideological Founder -->
+					<li>setup(tag=meme_ACI_Incestuous)             ->[founderName] unified the noble houses by sealing the grand blood oath, binding the family forever unto itself.</li>
+					<li>story(uses=1,tag=meme_ACI_Incestuous)      ->[founderName] rejected foreign suitors, proving that true authority and perfection exist only within one's own kin.</li>
+        
+					<!-- Ideological Lesson -->
+					<li>lessonIntro(tag=meme_ACI_Incestuous)           ->The blood carries the memory and majesty of a thousand generations.</li>
+					<li>lesson(tag=meme_ACI_Incestuous)                ->Never allow outsider blood to stain the purity of the lineage.</li>
+					<li>lessonReinforcement(tag=meme_ACI_Incestuous)  ->By keeping the divine spark within the family, we elevate our bloodline to godhood.</li>
+        
+					<!-- Archist Lore -->
+					<li>archistBasis(tag=meme_ACI_Incestuous)     ->The archotechs preserve their superior algorithms from corruption, just as we safeguard our genetic heritage.</li>
+					<li>archistFact(tag=meme_ACI_Incestuous)      ->True genetic transcendence requires strict, unyielding preservation of the core genome.</li>
+					<li>archistProphecy(tag=meme_ACI_Incestuous)  ->[inTheEnd], only those of refined, unadulterated blood will be recognized by the archotechs as worthy heirs.</li>
+        
+					<!-- Animist Lore -->
+					<li>animistFact(tag=meme_ACI_Incestuous)      ->The ancestral spirits reside exclusively within the veins of their direct, unmixed kin.</li>
+					<li>animistProphecy(tag=meme_ACI_Incestuous)  ->[itIsSaid] that those who preserve the ancient blood without dilution will speak with the power of all their forebears.</li>
+				</rulesStrings>
+			</rules>
+		</descriptionMaker>
+
+		<symbolPacks>
+		<li>
+				<ideoName>Pureblood Dynasty</ideoName>
+				<theme>bloodline</theme>
+				<adjective>Pureblooded</adjective>
+				<member>kin</member>
+			</li>
+			<li>
+				<ideoName>Highborn Order</ideoName>
+				<theme>nobility</theme>
+				<adjective>Highborn</adjective>
+				<member>dynast</member>
+			</li>
+		</symbolPacks>
+	</MemeDef>
+</Defs>

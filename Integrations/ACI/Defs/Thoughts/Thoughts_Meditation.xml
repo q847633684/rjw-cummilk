@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <ThoughtDef>
+        <defName>ACI_Meditation</defName>
+        <durationDays>3</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li>
+                <label>@ACI_MEDITATION_LABEL@</label>
+                <description>@ACI_MEDITATION_DESC@</description>
+                <baseMoodEffect>4</baseMoodEffect>
+            </li>
+        </stages>
+        <nullifyingTraits>
+            <li>Psychopath</li>
+        </nullifyingTraits>
+    </ThoughtDef>
+</Defs>

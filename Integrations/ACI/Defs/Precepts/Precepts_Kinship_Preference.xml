@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <IssueDef>
+        <defName>ACI_Kinship_Preference</defName>
+        <label>@ACI_KINSHIP_PREFERENCE_ISSUE_LABEL@</label>
+        <iconPath>UI/Icons/Issues/ACI_Kinship_Preference</iconPath>
+    </IssueDef>
+
+    <PreceptDef>
+        <defName>ACI_Kinship_Preference_Open</defName>
+        <label>@ACI_KINSHIP_PREFERENCE_OPEN_LABEL@</label>
+        <description>@ACI_KINSHIP_PREFERENCE_OPEN_DESC@</description>
+        <impact>Medium</impact>
+        <issue>ACI_Kinship_Preference</issue>
+        <displayOrderInIssue>10</displayOrderInIssue>
+    </PreceptDef>
+
+    <PreceptDef>
+        <defName>ACI_Kinship_Preference_Close</defName>
+        <label>@ACI_KINSHIP_PREFERENCE_CLOSE_LABEL@</label>
+        <description>@ACI_KINSHIP_PREFERENCE_CLOSE_DESC@</description>
+        <impact>Medium</impact>
+        <issue>ACI_Kinship_Preference</issue>
+        <displayOrderInIssue>20</displayOrderInIssue>
+    </PreceptDef>
+
+    <PreceptDef>
+        <defName>ACI_Kinship_Preference_Distant</defName>
+        <label>@ACI_KINSHIP_PREFERENCE_DISTANT_LABEL@</label>
+        <description>@ACI_KINSHIP_PREFERENCE_DISTANT_DESC@</description>
+        <impact>Medium</impact>
+        <issue>ACI_Kinship_Preference</issue>
+        <displayOrderInIssue>30</displayOrderInIssue>
+    </PreceptDef>
+
+    <PreceptDef>
+        <defName>ACI_Kinship_Preference_Equal</defName>
+        <label>@ACI_KINSHIP_PREFERENCE_EQUAL_LABEL@</label>
+        <description>@ACI_KINSHIP_PREFERENCE_EQUAL_DESC@</description>
+        <impact>Medium</impact>
+        <issue>ACI_Kinship_Preference</issue>
+        <displayOrderInIssue>40</displayOrderInIssue>
+    </PreceptDef>
+
+    <PreceptDef>
+        <defName>ACI_Kinship_Preference_Generational</defName>
+        <label>@ACI_KINSHIP_PREFERENCE_GENERATIONAL_LABEL@</label>
+        <description>@ACI_KINSHIP_PREFERENCE_GENERATIONAL_DESC@</description>
+        <impact>Medium</impact>
+        <issue>ACI_Kinship_Preference</issue>
+        <displayOrderInIssue>50</displayOrderInIssue>
+    </PreceptDef>
+</Defs>

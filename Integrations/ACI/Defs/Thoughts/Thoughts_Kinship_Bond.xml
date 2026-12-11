@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <ThoughtDef>
+        <defName>ACI_Kinship_Bond</defName>
+        <thoughtClass>Thought_SituationalSocial</thoughtClass>
+        <workerClass>ACI.Systems.Thoughts.ThoughtWorker_FamilyRelationship</workerClass>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stages>
+            <li>
+                <label>@ACI_KINSHIP_BOND_THOUGHT_LABEL@</label>
+                <description>@ACI_KINSHIP_BOND_THOUGHT_DESC@</description>
+                <baseMoodEffect>0</baseMoodEffect>
+                <baseOpinionOffset>5</baseOpinionOffset>
+            </li>
+        </stages>
+    </ThoughtDef>
+</Defs>

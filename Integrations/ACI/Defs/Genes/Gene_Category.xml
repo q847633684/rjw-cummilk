@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <GeneCategoryDef>
+        <defName>ACI_Bloodline</defName>
+        <label>Bloodline</label>
+        <description>Genes indicating bloodline stability, genetic refinement, or inherited weaknesses.</description>
+        <displayPriorityInXenotype>50</displayPriorityInXenotype>
+    </GeneCategoryDef>
+</Defs>

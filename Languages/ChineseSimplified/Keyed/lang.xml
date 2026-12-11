@@ -569,4 +569,5 @@
     <EM.EnableDbhHygieneFeedbackDesc>溢奶、漏精与踩到乳汁污物会微幅降低卫生值；淋浴/泡澡大幅提升卫生时顺带洗净体液污渍并减炎。</EM.EnableDbhHygieneFeedbackDesc>
     <EM.EnableDbhSewagePush>DBH 污水管网排污</EM.EnableDbhSewagePush>
     <EM.EnableDbhSewagePushDesc>在接入 DBH 管网的马桶/淋浴进行泄精或清洗时，将未装瓶废液推入污水管网。</EM.EnableDbhSewagePushDesc>
+    <EM.OpenAciSettings>打开 ACI（亲属恋爱与血统基因）设置…</EM.OpenAciSettings>
 </LanguageData>

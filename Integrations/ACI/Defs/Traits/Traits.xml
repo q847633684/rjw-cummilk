@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<Defs>
+	<TraitDef>
+		<defName>ACI_Incestuous</defName>
+		<commonality>0.05</commonality>
+		<commonalityFemale>0.01</commonalityFemale>
+		<degreeDatas>
+			<li>
+				<label>incestuous</label>
+				<description>There is no better partner than one's own kin.</description>
+				<statOffsets>
+					<SexFrequency>0.1</SexFrequency>
+				</statOffsets>
+				<allowedMeditationFocusTypes>
+					<li>Sex</li>
+				</allowedMeditationFocusTypes>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<li>Kind</li>
+		</conflictingTraits>
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
+	</TraitDef>
+</Defs>

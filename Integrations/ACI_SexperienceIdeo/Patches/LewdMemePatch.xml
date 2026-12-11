@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+	<!-- Remove the group containing only Incestuos_Free -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/MemeDef[defName="Lewd"]/requireOne/li[li="Incestuos_Free"]</xpath>
+	</Operation>
+
+	<!-- Add a new group requiring either Incestuos_Free OR Incestuos_IncestOnly -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/MemeDef[defName="Lewd"]/requireOne</xpath>
+		<value>
+			<li>
+				<li>Incestuos_Free</li>
+				<li>Incestuos_IncestOnly</li>
+			</li>
+		</value>
+	</Operation>
+
+</Patch>

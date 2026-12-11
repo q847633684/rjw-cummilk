@@ -393,6 +393,27 @@ public class Widget_AdvancedSettings
 		SettingsUi.Checkbox(list, filter, "EM.EnableSexperienceMilkingXp", ref EqualMilkingSettings.enableSexperienceMilkingXp, "EM.EnableSexperienceMilkingXpDesc");
 		SettingsUi.Checkbox(list, filter, "EM.EnableQuirksLactationBridge", ref EqualMilkingSettings.enableQuirksLactationBridge, "EM.EnableQuirksLactationBridgeDesc");
 		SettingsUi.Checkbox(list, filter, "EM.EnableHotSpringHygieneBonus", ref EqualMilkingSettings.enableHotSpringHygieneBonus, "EM.EnableHotSpringHygieneBonusDesc");
+		if (ModsConfig.BiotechActive && list.ButtonText("EM.OpenAciSettings".Translate()))
+		{
+			Find.WindowStack.Add(new Window_AciSettings());
+		}
+	}
+
+	private sealed class Window_AciSettings : Window
+	{
+		public Window_AciSettings()
+		{
+			doCloseX = true;
+			doCloseButton = true;
+			absorbInputAroundWindow = true;
+			forcePause = true;
+		}
+		public override Vector2 InitialSize => new Vector2(900f, 700f);
+		public override void DoWindowContents(Rect inRect)
+		{
+			Rect content = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 45f);
+			ACI.Core.Mod.ACIMod.Settings.DoWindowContents(content);
+		}
 	}
 
 	private void DrawRjwBlock(Listing_Standard list, QuickSearchFilter filter)

@@ -5,6 +5,7 @@
     <OutDir>$(OutDirBase)/Assemblies/</OutDir>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateDependencyFile>false</GenerateDependencyFile>
+    <NoWarn>$(NoWarn);CS8632</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
@@ -19,6 +20,8 @@
     <Compile Remove="Cumpilation\Properties\AssemblyInfo.cs" />
     <!-- RJW 硬依赖：合并进主程序集；PipeSystem 改为独立 Integrations DLL（审查 3.3） -->
     <Compile Include="..\RJW\**\*.cs" />
+    <!-- ACI（Allow Consensual Incest - RJW Edition）合并进主程序集 -->
+    <Compile Include="..\ACI\**\*.cs" />
   </ItemGroup>
   
   <ItemGroup>

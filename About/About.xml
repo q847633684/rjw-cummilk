@@ -51,6 +51,10 @@
     <li>rimworld.ekss.rjwex</li>
     <!-- 本模自有妹汁线；与 Girl Cum Plus 硬互斥 -->
     <li>ROBTRG.RJWGirlCumPlus</li>
+    <!-- 已内置 Allow Consensual Incest - RJW Edition（Integrations/ACI），与原版及同类互斥 -->
+    <li>worldie.allowconsensualincest</li>
+    <li>Abraxas.Tweaks.Incest</li>
+    <li>nugerumon.IWantIncest</li>
     <!-- 不把 vegapnk.cumpilation 列入互斥：CompatStubs 空壳需占用该 id；真·独立 Cumpilation 带 DLL 时由运行时检测警告 -->
   </incompatibleWith>
   <description>

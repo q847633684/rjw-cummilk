@@ -81,6 +81,8 @@ internal partial class EqualMilkingSettings : ModSettings
 	public static bool enableDbhHotSpringDeep = true;
 	public static bool enableDbhHygieneFeedback = true;
 	public static bool enableDbhSewagePush = true;
+	private static ACI.Core.Mod.ACIModSettings _aciSettings;
+	public static ACI.Core.Mod.ACIModSettings AciSettings => _aciSettings ??= new ACI.Core.Mod.ACIModSettings();
 	// 乳腺炎可配置：是否启用、基准 MTB（天）、满池过久风险系数、卫生风险系数
 	// 耐受对泌乳效率的影响：关闭则 E_tol 恒为 1；指数控制曲线（1=线性）
 	// 建议 13：收拢为 MilkRiskSettings，便于序列化与 UI 分组；对外仍用静态属性
@@ -292,6 +294,8 @@ internal partial class EqualMilkingSettings : ModSettings
 		Scribe_Values.Look(ref enableDbhHotSpringDeep, "EM.EnableDbhHotSpringDeep", true);
 		Scribe_Values.Look(ref enableDbhHygieneFeedback, "EM.EnableDbhHygieneFeedback", true);
 		Scribe_Values.Look(ref enableDbhSewagePush, "EM.EnableDbhSewagePush", true);
+		Scribe_Deep.Look(ref _aciSettings, "EM.AciSettings");
+		_aciSettings ??= new ACI.Core.Mod.ACIModSettings();
 		Scribe_Deep.Look(ref _risk, "EM.MilkRiskSettings");
 		if (_risk == null) _risk = new MilkRiskSettings();
 		Scribe_Values.Look(ref enableToleranceDynamic, "EM.EnableToleranceDynamic", false);

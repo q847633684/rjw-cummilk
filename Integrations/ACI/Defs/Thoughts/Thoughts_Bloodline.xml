@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <ThoughtDef>
+        <defName>ACI_Strong_Blood_Child_Born</defName>
+        <durationDays>15</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li>
+                <label>@ACI_STRONG_BLOOD_CHILD_THOUGHT_LABEL@</label>
+                <description>@ACI_STRONG_BLOOD_CHILD_THOUGHT_DESC@</description>
+                <baseMoodEffect>8</baseMoodEffect>
+            </li>
+        </stages>
+        <nullifyingTraits>
+            <li>Psychopath</li>
+        </nullifyingTraits>
+    </ThoughtDef>
+
+    <ThoughtDef>
+        <defName>ACI_Inbred_Child_Born</defName>
+        <durationDays>10</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li>
+                <label>@ACI_INBRED_CHILD_THOUGHT_LABEL@</label>
+                <description>@ACI_INBRED_CHILD_THOUGHT_DESC@</description>
+                <baseMoodEffect>-4</baseMoodEffect>
+            </li>
+        </stages>
+        <nullifyingTraits>
+            <li>Psychopath</li>
+        </nullifyingTraits>
+    </ThoughtDef>
+
+    <ThoughtDef>
+        <defName>ACI_Shared_Bloodline</defName>
+        <thoughtClass>Thought_SituationalSocial</thoughtClass>
+        <workerClass>ACI.Systems.Thoughts.ThoughtWorker_SharedBloodline</workerClass>
+        <validWhileDespawned>true</validWhileDespawned>
+        <stages>
+            <li>
+                <label>@ACI_SHARED_BLOODLINE_THOUGHT_LABEL@</label>
+                <description>@ACI_SHARED_BLOODLINE_THOUGHT_DESC@</description>
+                <baseMoodEffect>0</baseMoodEffect>
+                <baseOpinionOffset>10</baseOpinionOffset>
+            </li>
+        </stages>
+    </ThoughtDef>
+
+    <ThoughtDef>
+        <defName>ACI_Multi_Generation_Strong_Blood</defName>
+        <durationDays>30</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li>
+                <label>@ACI_MULTI_GEN_THOUGHT_LABEL@</label>
+                <description>@ACI_MULTI_GEN_THOUGHT_DESC@</description>
+                <baseMoodEffect>12</baseMoodEffect>
+            </li>
+        </stages>
+        <nullifyingTraits>
+            <li>Psychopath</li>
+        </nullifyingTraits>
+    </ThoughtDef>
+
+    <ThoughtDef>
+        <defName>ACI_Born_Strong_Blood</defName>
+        <workerClass>ACI.Systems.Thoughts.ThoughtWorker_BornStrongBlood</workerClass>
+        <stages>
+            <li>
+                <label>@ACI_BORN_STRONG_BLOOD_THOUGHT_LABEL@</label>
+                <description>@ACI_BORN_STRONG_BLOOD_THOUGHT_DESC@</description>
+                <baseMoodEffect>3</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+</Defs>

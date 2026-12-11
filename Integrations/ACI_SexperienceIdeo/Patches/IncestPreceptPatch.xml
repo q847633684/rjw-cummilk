@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+	<!-- Remove Incestuos_Disapproved_CloseOnly from both ThoughtDefs' nullifyingPrecepts lists -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThoughtDef[defName="Sex_Know_Incest_Violated" or defName="Sex_Know_IncestMarriage_Violated"]/nullifyingPrecepts/li[.="Incestuos_Disapproved_CloseOnly"]</xpath>
+	</Operation>
+
+	<!-- Delete the Incestuos_Disapproved_CloseOnly PreceptDef - This causes problems in Sexperience-Ideology :\ -->
+	<!-- <Operation Class="PatchOperationRemove"> -->
+		<!-- <xpath>Defs/PreceptDef[defName="Incestuos_Disapproved_CloseOnly"]</xpath> -->
+	<!-- </Operation> -->
+	
+	<!-- Neutralize Incestuos_Disapproved_CloseOnly instead of deleting it -->
+	<Operation Class="PatchOperationSequence">
+		<operations>
+
+			<!-- Remove its issue association so it won't render under the Incest issue UI -->
+			<li Class="PatchOperationRemove">
+				<xpath>Defs/PreceptDef[defName="Incestuos_Disapproved_CloseOnly"]/issue</xpath>
+			</li>
+
+			<!-- Set defaultSelectionWeight to 0 -->
+			<li Class="PatchOperationConditional">
+				<xpath>Defs/PreceptDef[defName="Incestuos_Disapproved_CloseOnly"]/defaultSelectionWeight</xpath>
+				<match Class="PatchOperationReplace">
+					<xpath>Defs/PreceptDef[defName="Incestuos_Disapproved_CloseOnly"]/defaultSelectionWeight</xpath>
+					<value>
+						<defaultSelectionWeight>0</defaultSelectionWeight>
+					</value>
+				</match>
+				<nomatch Class="PatchOperationAdd">
+					<xpath>Defs/PreceptDef[defName="Incestuos_Disapproved_CloseOnly"]</xpath>
+					<value>
+						<defaultSelectionWeight>0</defaultSelectionWeight>
+					</value>
+				</nomatch>
+			</li>
+
+			<!-- Strip comps -->
+			<li Class="PatchOperationRemove">
+				<xpath>Defs/PreceptDef[defName="Incestuos_Disapproved_CloseOnly"]/comps</xpath>
+			</li>
+
+		</operations>
+	</Operation>
+
+</Patch>
