@@ -149,7 +149,7 @@ public static class PortablePumpDrawSync
 	private static FieldInfo _nodeRenderPartName;
 	private static FieldInfo _partDrawData;
 	private static FieldInfo _fNorth, _fSouth, _fEast, _fWest, _fDefaultData, _fBodyTypeScales;
-	private static readonly ConditionalWeakTable<object, List<WeakReference<PawnRenderNode>>> PartNodes = new();
+	private static readonly ConditionalWeakTable<object, List<System.WeakReference<PawnRenderNode>>> PartNodes = new();
 
 	internal static bool Init()
 	{
@@ -196,7 +196,7 @@ public static class PortablePumpDrawSync
 		if (part == null)
 			return; // Base 占位节点没有对应肉体部位
 
-		List<WeakReference<PawnRenderNode>> list = PartNodes.GetOrCreateValue(part);
+		List<System.WeakReference<PawnRenderNode>> list = PartNodes.GetOrCreateValue(part);
 		bool exists = false;
 		for (int i = list.Count - 1; i >= 0; i--)
 		{
@@ -210,7 +210,7 @@ public static class PortablePumpDrawSync
 			}
 		}
 		if (!exists)
-			list.Add(new WeakReference<PawnRenderNode>(node));
+			list.Add(new System.WeakReference<PawnRenderNode>(node));
 
 		SyncNode(node, part);
 	}
@@ -219,7 +219,7 @@ public static class PortablePumpDrawSync
 	{
 		if (part == null || !Init())
 			return;
-		if (!PartNodes.TryGetValue(part, out List<WeakReference<PawnRenderNode>> list) || list.Count == 0)
+		if (!PartNodes.TryGetValue(part, out List<System.WeakReference<PawnRenderNode>> list) || list.Count == 0)
 			return;
 		for (int i = list.Count - 1; i >= 0; i--)
 		{
