@@ -231,7 +231,6 @@ internal partial class EqualMilkingSettings : ModSettings
 	public static bool Cumpilation_EnableOscillationMechanicsForAnimals { get => Cumpilation.Settings.EnableOscillationMechanicsForAnimals; set => Cumpilation.Settings.EnableOscillationMechanicsForAnimals = value; }
 	public static bool Cumpilation_EnableDebugLogging { get => Cumpilation.Settings.EnableCumpilationDebugLogging; set => Cumpilation.Settings.EnableCumpilationDebugLogging = value; }
 	public static bool CumpilationLeak_EnableFilthGeneration { get => Cumpilation.Leaking.Settings.EnableFilthGeneration; set => Cumpilation.Leaking.Settings.EnableFilthGeneration = value; }
-	public static bool CumpilationLeak_EnableAutoDeflateBucket { get => Cumpilation.Leaking.Settings.EnableAutoDeflateBucket; set => Cumpilation.Leaking.Settings.EnableAutoDeflateBucket = value; }
 	public static bool CumpilationLeak_EnableAutoDeflateClean { get => Cumpilation.Leaking.Settings.EnableAutoDeflateClean; set => Cumpilation.Leaking.Settings.EnableAutoDeflateClean = value; }
 	public static bool CumpilationLeak_EnableAutoDeflateDirty { get => Cumpilation.Leaking.Settings.EnableAutoDeflateDirty; set => Cumpilation.Leaking.Settings.EnableAutoDeflateDirty = value; }
 	public static bool CumpilationLeak_EnablePrivacy { get => Cumpilation.Leaking.Settings.EnablePrivacy; set => Cumpilation.Leaking.Settings.EnablePrivacy = value; }
@@ -352,7 +351,6 @@ internal partial class EqualMilkingSettings : ModSettings
 		Scribe_Values.Look(ref Cumpilation.Settings.EnableOscillationMechanicsForAnimals, "Cumpilation.EnableOscillationMechanicsForAnimals", false);
 		Scribe_Values.Look(ref Cumpilation.Settings.EnableCumpilationDebugLogging, "Cumpilation.EnableDebugLogging", false);
 		Scribe_Values.Look(ref Cumpilation.Leaking.Settings.EnableFilthGeneration, "CumpilationLeak.EnableFilthGeneration", true);
-		Scribe_Values.Look(ref Cumpilation.Leaking.Settings.EnableAutoDeflateBucket, "CumpilationLeak.EnableAutoDeflateBucket", false);
 		Scribe_Values.Look(ref Cumpilation.Leaking.Settings.EnableAutoDeflateClean, "CumpilationLeak.EnableAutoDeflateClean", false);
 		Scribe_Values.Look(ref Cumpilation.Leaking.Settings.EnableAutoDeflateDirty, "CumpilationLeak.EnableAutoDeflateDirty", false);
 		Scribe_Values.Look(ref Cumpilation.Leaking.Settings.EnablePrivacy, "CumpilationLeak.EnablePrivacy", true);

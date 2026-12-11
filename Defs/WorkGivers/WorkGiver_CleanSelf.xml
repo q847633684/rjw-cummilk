@@ -17,7 +17,7 @@
 
 	<WorkGiverDef>
 		<defName>Cumpilation_CleanSelfWithSink</defName>
-		<label>collect cum into a bucket</label>
+		<label>collect cum into a sink</label>
 		<giverClass>Cumpilation.Bukkake.WorkGiver_CleanSelfWithSink</giverClass>
 		<workType>BasicWorker</workType>
 		<verb>collect fluids into a</verb>

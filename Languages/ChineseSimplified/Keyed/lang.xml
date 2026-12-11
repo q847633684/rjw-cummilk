@@ -340,23 +340,9 @@
     <EM.AbsorptionDelayRemaining>剩余时间：{0}</EM.AbsorptionDelayRemaining>
     <EM.AbsorptionDelayMinutes>{0} 分钟</EM.AbsorptionDelayMinutes>
     <EM.AbsorptionDelayHours>{0} 小时</EM.AbsorptionDelayHours>
-    <!-- 精液桶关联床（Cumpilation 联动） -->
-    <EM_CumBucket_LinkBed>链接到床</EM_CumBucket_LinkBed>
-    <EM_CumBucket_LinkBed_Desc>将精液桶关联到一张床。床主在桶空时默认唯一可使用；有占用时其他人会跳过该桶并寻找其它桶。共享卧室（房间内多床）时全员可用，排放为混合精液。</EM_CumBucket_LinkBed_Desc>
-    <EM_CumBucket_UnlinkBed>取消关联床</EM_CumBucket_UnlinkBed>
-    <EM_CumBucket_UnlinkBed_Desc>取消精液桶与床的关联，之后任何人都可使用此桶。</EM_CumBucket_UnlinkBed_Desc>
-    <EM_CumBucket_NotLinked>未关联床（任何人可用）</EM_CumBucket_NotLinked>
-    <EM_CumBucket_SharedRoom>共享卧室（全员可用，混合精液）</EM_CumBucket_SharedRoom>
-    <EM_CumBucket_Owner>床主：{0}</EM_CumBucket_Owner>
-    <EM_CumBucket_UnassignedBed>已关联床但床未指定主人</EM_CumBucket_UnassignedBed>
-    <EM_CumBucket_CannotLinkNotOwner>桶内精液不属于该床主，无法关联。</EM_CumBucket_CannotLinkNotOwner>
-    <EM_CumBucket_SelectBed>选择要关联的床</EM_CumBucket_SelectBed>
-    <EM_CumBucket_BedsInRoom>同房间内的床</EM_CumBucket_BedsInRoom>
-    <EM_CumBucket_BedsElsewhere>其他床</EM_CumBucket_BedsElsewhere>
-    <EM_CumBucket_NoBeds>本地图没有床。</EM_CumBucket_NoBeds>
     <EM.Milk_SealCumTip>是否塞住，防止精液自然泄漏。仅人形成人且有阴道时显示。</EM.Milk_SealCumTip>
     <EM.Milk_SealCumChastityTip>生殖器已密封（贞操带或关闭的带锁吸精/吸阴泵）：强制封堵漏精，玩家「塞住」开关不可用。</EM.Milk_SealCumChastityTip>
-    <EM.Milk_AllowDeflateTip>是否允许该小人去做泄精 Job（泄到桶/清洁/随地）。关则不会自动泄精。</EM.Milk_AllowDeflateTip>
+    <EM.Milk_AllowDeflateTip>是否允许该小人去做泄精 Job（泄到清洁设施/随地）。关则不会自动泄精。</EM.Milk_AllowDeflateTip>
     <EM.Milk_AllowDeflateChastityTip>生殖器已密封（贞操带或关闭的带锁吸精/吸阴泵）：无法泄精，玩家「允许泄精」开关不可用。</EM.Milk_AllowDeflateChastityTip>
     <EM.SectionDesc_OptionalBridges>可选模组桥接</EM.SectionDesc_OptionalBridges>
     <EM.SectionDesc_OptionalBridgesDesc>软联动 Privacy Please、月经、Sexperience、Quirks、DBH 温泉。默认开；未装对应模组时自动空操作。</EM.SectionDesc_OptionalBridgesDesc>
@@ -537,6 +523,16 @@
     <EM.FM.IntensityDesc>循环：标准 → 温和 → 强力（与挤奶台同思路）。</EM.FM.IntensityDesc>
     <EM.FM.OrificeLine>偏好孔位：{0}</EM.FM.OrificeLine>
     <EM.FM.OrificeVagina>阴道</EM.FM.OrificeVagina>
+    <EM.FM.OrificeBoth>双孔（阴+肛）</EM.FM.OrificeBoth>
+    <EM.FM.TankModeLine>精液罐模式：{0}</EM.FM.TankModeLine>
+    <EM.FM.TankModeToggle>罐模式：{0}</EM.FM.TankModeToggle>
+    <EM.FM.TankModeToggleDesc>在「灌精」（消耗储位精液瓶灌入体内）与「泻精」（将充盈精液排入储位并装瓶）之间切换。</EM.FM.TankModeToggleDesc>
+    <EM.FM.TankModeInject>灌精</EM.FM.TankModeInject>
+    <EM.FM.TankModeDrain>泻精</EM.FM.TankModeDrain>
+    <EM.FM.DrainCum>泻精到精液罐</EM.FM.DrainCum>
+    <EM.FM.Draining>{0} 正在泻精（已收集 {1} 瓶）</EM.FM.Draining>
+    <EM.FM.DrainDone>{0} 泻精完成，收集 {1} 瓶精液。</EM.FM.DrainDone>
+    <EM.FM.FailNotInflated>当前没有充盈精液可排</EM.FM.FailNotInflated>
     <EM.FM.OrificeAnus>肛门</EM.FM.OrificeAnus>
     <EM.FM.OrificeToggle>孔位：{0}</EM.FM.OrificeToggle>
     <EM.FM.OrificeToggleDesc>有阴道时可在阴道/肛门间切换；无阴道固定肛门。被塞或贞操封住的孔不可用。</EM.FM.OrificeToggleDesc>
@@ -552,7 +548,9 @@
     <EM.FM.FailVaginaBlocked>阴道被挡（塞子或贞操）</EM.FM.FailVaginaBlocked>
     <EM.FM.FailAnusBlocked>肛门被挡（塞子或贞操）</EM.FM.FailAnusBlocked>
     <EM.FM.TankCollected>{0}：已向自动椅精液罐收入 {1} 瓶精液。</EM.FM.TankCollected>
-    <EM.FM.ReceiveInject>从精液罐接受注入</EM.FM.ReceiveInject>
+    <EM.FM.ReceiveInjectVagina>从精液罐灌入阴道</EM.FM.ReceiveInjectVagina>
+    <EM.FM.ReceiveInjectAnus>从精液罐灌入肛门</EM.FM.ReceiveInjectAnus>
+    <EM.FM.ReceiveInjectBoth>从精液罐双孔灌入</EM.FM.ReceiveInjectBoth>
     <EM.FM.AutoInjectToggle>允许自动灌入</EM.FM.AutoInjectToggle>
     <EM.FM.AutoInjectToggleDesc>开启后，符合罐内瓶权限的殖民者可自动去坐灌（与骑乘同一套 AI 门槛）。</EM.FM.AutoInjectToggleDesc>
     <EM.FM.AutoInjectOn>自动灌入：开</EM.FM.AutoInjectOn>

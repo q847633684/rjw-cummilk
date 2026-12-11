@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using RimWorld;
 using Verse;
 using Verse.AI;
-using MilkCum.Milk.Comps;
 
 namespace Cumpilation.Leaking
 {
@@ -16,32 +15,11 @@ namespace Cumpilation.Leaking
 		{
 			if (pawn.TryGetComp(out Comp_SealCum comp) && !comp.CanStartDeflateJob())
 				return null;
-			if (Settings.EnableAutoDeflateBucket && TryFindBucketFor(pawn, out Thing bucket))
-				return JobMaker.MakeJob(DefOfs.DeflateBucket, bucket);
 			if (Settings.EnableAutoDeflateClean && TryFindCleanFor(pawn, out Thing clean))
 				return JobMaker.MakeJob(DefOfs.DeflateClean, clean);
 			if (Settings.EnableAutoDeflateDirty && TryFindDirtyFor(pawn, out IntVec3 cell))
 				return JobMaker.MakeJob(DefOfs.DeflateDirty, cell);
 			return null;
-		}
-
-		private bool TryFindBucketFor(Pawn pawn, out Thing thing)
-		{
-			return TryFindDeflateTarget(
-				pawn,
-				ThingDefsDeflate.bucketDefs,
-				t =>
-				{
-					var link = t.TryGetComp<CompCumBucketLink>();
-					return link == null || link.CanPawnUse(pawn);
-				},
-				t =>
-				{
-					float p = (t.TryGetComp<Comp_DeflateBucket>()?.deflateMult ?? 1f) * 100f;
-					p += t.TryGetComp<Comp_DeflateBucket>()?.deflateRate ?? 1f;
-					return p;
-				},
-				out thing);
 		}
 
 		private bool TryFindCleanFor(Pawn pawn, out Thing thing)

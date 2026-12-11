@@ -2,14 +2,6 @@
 <Defs>
 
     <JobDef>
-        <defName>DeflateBucket</defName>
-        <driverClass>Cumpilation.Leaking.JobDriver_DeflateBucket</driverClass>
-        <reportString>deflating into TargetA.</reportString>
-        <casualInterruptible>false</casualInterruptible>
-        <suspendable>false</suspendable>
-    </JobDef>
-
-    <JobDef>
         <defName>DeflateClean</defName>
         <driverClass>Cumpilation.Leaking.JobDriver_DeflateClean</driverClass>
         <reportString>deflating into TargetA.</reportString>

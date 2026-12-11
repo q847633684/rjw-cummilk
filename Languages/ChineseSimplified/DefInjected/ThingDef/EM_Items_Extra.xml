@@ -8,10 +8,6 @@
 	<EM_HumanMilkCheese.description>由人奶熟成制成的软质奶酪，营养丰富且可长期存放。</EM_HumanMilkCheese.description>
 	<EM_HumanMilkMash.label>人奶发酵醪</EM_HumanMilkMash.label>
 	<EM_HumanMilkMash.description>用人奶调制发酵的酒醪，可直接饮用或继续酿造。</EM_HumanMilkMash.description>
-	<Cumpilation_CumBucket.label>精液收集桶</Cumpilation_CumBucket.label>
-	<Cumpilation_CumBucket.description>用于承接与装瓶精液及妹汁的基础收集桶。</Cumpilation_CumBucket.description>
-	<Cumpilation_Advanced_Cum_Bucket.label>高级精液收集桶</Cumpilation_Advanced_Cum_Bucket.label>
-	<Cumpilation_Advanced_Cum_Bucket.description>带有密封与冷藏辅助的进阶液体收集桶，效率更高。</Cumpilation_Advanced_Cum_Bucket.description>
 	<EM_AlienMilk.label>异象奶</EM_AlienMilk.label>
 	<EM_AlienMilk.description>从收容实体中榨取的奇异乳汁，富含营养但令人不安。</EM_AlienMilk.description>
 	<EM_PhytokinSapMilk.label>植人树汁奶</EM_PhytokinSapMilk.label>
@@ -19,5 +15,5 @@
 	<EM_FungoidSporeMilk.label>菌人孢子奶</EM_FungoidSporeMilk.label>
 	<EM_FungoidSporeMilk.description>菌人泌乳产出的带有泥土气息、泛着微光的乳液。</EM_FungoidSporeMilk.description>
 	<EM_BedsidePumpStation.label>床边集液站</EM_BedsidePumpStation.label>
-	<EM_BedsidePumpStation.description>紧贴床边放置的小型电动抽吸与集液终端。仅在关联到床铺且通电运行时生效：自动将床上小人穿戴的便携吸奶/吸精/吸阴泵产出排入相邻管网或收集桶，并提升 20% 睡眠采集效率。</EM_BedsidePumpStation.description>
+	<EM_BedsidePumpStation.description>紧贴床边放置的小型电动抽吸与集液终端。仅在关联到床铺且通电运行时生效：自动将床上小人穿戴的便携吸奶/吸精/吸阴泵产出排入相连管网或堆放在集液站旁，并提升 20% 睡眠采集效率。</EM_BedsidePumpStation.description>
 </LanguageData>

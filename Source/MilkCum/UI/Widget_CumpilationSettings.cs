@@ -69,8 +69,6 @@ public class Widget_CumpilationSettings
 
 		listing.CheckboxLabeled("cumpilation_cumsettings_enable_filth_key".Translate(), ref Cumpilation.Leaking.Settings.EnableFilthGeneration);
 		listing.Gap(Gap);
-		listing.CheckboxLabeled("cumpilation_cumsettings_enable_autodeflatebucket_key".Translate(), ref Cumpilation.Leaking.Settings.EnableAutoDeflateBucket);
-		listing.Gap(Gap);
 		listing.CheckboxLabeled("cumpilation_cumsettings_enable_autodeflatedubs_key".Translate(), ref Cumpilation.Leaking.Settings.EnableAutoDeflateClean);
 		listing.Gap(Gap);
 		listing.CheckboxLabeled("cumpilation_cumsettings_enable_autodeflatedirty_key".Translate(), ref Cumpilation.Leaking.Settings.EnableAutoDeflateDirty);

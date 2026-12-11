@@ -10,8 +10,6 @@ using Verse;
 using Cumpilation.Common;
 using rjw.Modules.Shared.Logs;
 using Verse.AI;
-using MilkCum.Milk.Comps;
-
 namespace Cumpilation.Gathering
 {
     public class GatheringUtility
@@ -27,14 +25,9 @@ namespace Cumpilation.Gathering
             if (!FluidUtility.IsSexWithFluidFlyingAround(props))
                 return; 
 
-            // 多格建筑去重；分母只用「本 pawn 可用」的桶数（复审 N6）
+            // 多格建筑去重
             List<Building> gatherersInRange = FindGatherersInRangeInRoom(pawn, max_check_range: (int) Settings.MaxGatheringCheckDistance)
                 .Distinct()
-                .Where(g =>
-                {
-                    var link = g.TryGetComp<CompCumBucketLink>();
-                    return link == null || link.CanPawnUse(pawn);
-                })
                 .ToList();
 
             int usableCount = gatherersInRange.Count;
@@ -81,7 +74,6 @@ namespace Cumpilation.Gathering
                         Thing gatheredFluid = ThingMaker.MakeThing(fgDef.thingDef);
                         gatheredFluid.stackCount = toMake;
                         GenPlace.TryPlaceThing(gatheredFluid, gatherer.PositionHeld, gatherer.Map, ThingPlaceMode.Direct, out Thing res);
-                        gatherer.TryGetComp<CompCumBucketLink>()?.NotifyPawnUsed(props.pawn);
                     } 
                     // Case 2: There is no FluidGatheringDef, but there is a Consumable Def
                     else if (fluid.consumable != null)
@@ -94,7 +86,6 @@ namespace Cumpilation.Gathering
                         Thing gatheredFluid = ThingMaker.MakeThing(fluid.consumable);
                         gatheredFluid.stackCount = toMake;
                         GenPlace.TryPlaceThing(gatheredFluid, gatherer.PositionHeld, gatherer.Map, ThingPlaceMode.Direct, out Thing res);
-                        gatherer.TryGetComp<CompCumBucketLink>()?.NotifyPawnUsed(props.pawn);
                     }
                     // Case 3: Nothing is given, Nothing will happen.
                     else
@@ -307,15 +298,9 @@ namespace Cumpilation.Gathering
                 !x.Position.IsForbidden(pawn) &&
                 pawn.CanReach(sink, PathEndMode.ClosestTouch, Danger.Some));
 
-            var linkFilter = potentialSinks.Where(x =>
-            {
-                var link = x.TryGetComp<CompCumBucketLink>();
-                return link == null || link.CanPawnUse(pawn);
-            }).ToList();
+            ModLog.Debug($"Found {potentialSinks.Count} reachable Fluid-Sinks for {pawn}s {fluid}");
 
-            ModLog.Debug($"Found {linkFilter.Count} reachable Fluid-Sinks for {pawn}s {fluid}");
-
-            return linkFilter.OrderBy(f => f.Position.DistanceTo(pawn.Position)).FirstOrFallback();
+            return potentialSinks.OrderBy(f => f.Position.DistanceTo(pawn.Position)).FirstOrFallback();
         }
 
     }

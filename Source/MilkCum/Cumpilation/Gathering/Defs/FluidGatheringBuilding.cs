@@ -19,7 +19,7 @@ namespace Cumpilation.Gathering
         /// </summary>
         public int range;
         /// <summary>
-        /// All supported fluids, so that a cumbucket cannot collect girl-cum.
+        /// All supported fluids, so that a sink cannot collect girl-cum.
         /// </summary>
         public List<SexFluidDef> supportedFluids;
 

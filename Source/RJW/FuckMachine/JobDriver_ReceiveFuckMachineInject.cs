@@ -24,6 +24,8 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
 	int ticksElapsed;
 	int ticksDuration = 4000;
 	int bottlesInjected;
+	float drainBuffer;
+	bool isDrainMode;
 	FuckMachineOrifice orifice;
 
 	Need_Rest needRest;
@@ -39,6 +41,8 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
 		Scribe_Values.Look(ref ticksElapsed, "EM.FM.inj.ticks", 0);
 		Scribe_Values.Look(ref ticksDuration, "EM.FM.inj.duration", 4000);
 		Scribe_Values.Look(ref bottlesInjected, "EM.FM.inj.bottles", 0);
+		Scribe_Values.Look(ref drainBuffer, "EM.FM.inj.drainBuf", 0f);
+		Scribe_Values.Look(ref isDrainMode, "EM.FM.inj.isDrain", false);
 		Scribe_Values.Look(ref orifice, "EM.FM.inj.orifice", FuckMachineOrifice.Vagina);
 	}
 
@@ -53,7 +57,8 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
 			this.FailOn(() => pawn.IsFighting());
 		}
 
-		orifice = fm.ResolveOrificeFor(pawn);
+		isDrainMode = fm.EffectiveTankMode == FuckMachineTankMode.Drain;
+		orifice = FuckMachineTankInject.ReadReceiveOrifice(job, fm, pawn);
 		// 断电/禁孔/封精/无瓶：TickInject 里 ReadyForNextToil（保留已灌瓶数与完成文案），不 FailOn。
 
 		needRest = pawn.needs?.TryGetNeed<Need_Rest>();
@@ -88,12 +93,13 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
 			pawn.Drawer?.renderer?.renderTree?.SetDirty();
 			GlobalTextureAtlasManager.TryMarkPawnFrameSetDirty(pawn);
 			fm.currentRideInfo = "";
+			string doneKey = isDrainMode ? "EM.FM.DrainDone" : "EM.FM.InjectDone";
 			fm.lastRideInfo = bottlesInjected > 0
-				? "EM.FM.InjectDone".Translate(pawn.LabelShort, bottlesInjected)
+				? doneKey.Translate(pawn.LabelShort, bottlesInjected)
 				: "EM.FM.LastUsedBy".Translate(pawn.LabelShort);
 			if (bottlesInjected > 0)
 				Messages.Message(
-					"EM.FM.InjectDone".Translate(pawn.LabelShort, bottlesInjected),
+					doneKey.Translate(pawn.LabelShort, bottlesInjected),
 					fm,
 					MessageTypeDefOf.PositiveEvent);
 		});
@@ -107,19 +113,35 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
 	{
 		pawn.GetCompRJW()?.drawNude = true;
 		ticksElapsed++;
-		orifice = fm.ResolveOrificeFor(pawn);
 
-		if (pawn.IsHashIntervalTick(InjectInterval) && CanKeepInjecting(fm))
+		if (pawn.IsHashIntervalTick(InjectInterval) && CanKeepWorking(fm))
 		{
-			if (FuckMachineTankInject.TryInjectOne(fm, pawn, orifice))
+			if (isDrainMode)
 			{
-				bottlesInjected++;
-				if (RJWSettings.sounds_enabled)
+				if (FuckMachineTankInject.TryDrainStep(fm, pawn, orifice, ref drainBuffer, out int spawned))
 				{
-					SoundDef sd = DefDatabase<SoundDef>.GetNamedSilentFail(props.powered ? "FMThrust" : "Sex");
-					sd?.PlayOneShot(new TargetInfo(pawn.Position, pawn.Map));
+					bottlesInjected += spawned;
+					if (RJWSettings.sounds_enabled)
+					{
+						SoundDef sd = DefDatabase<SoundDef>.GetNamedSilentFail(props.powered ? "FMThrust" : "Sex");
+						sd?.PlayOneShot(new TargetInfo(pawn.Position, pawn.Map));
+					}
+					FleckMaker.ThrowMetaIcon(pawn.Position, pawn.Map, FleckDefOf.Heart);
 				}
-				FleckMaker.ThrowMetaIcon(pawn.Position, pawn.Map, FleckDefOf.Heart);
+			}
+			else
+			{
+				int injected = FuckMachineTankInject.TryInjectStep(fm, pawn, orifice);
+				if (injected > 0)
+				{
+					bottlesInjected += injected;
+					if (RJWSettings.sounds_enabled)
+					{
+						SoundDef sd = DefDatabase<SoundDef>.GetNamedSilentFail(props.powered ? "FMThrust" : "Sex");
+						sd?.PlayOneShot(new TargetInfo(pawn.Position, pawn.Map));
+					}
+					FleckMaker.ThrowMetaIcon(pawn.Position, pawn.Map, FleckDefOf.Heart);
+				}
 			}
 		}
 
@@ -132,38 +154,49 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
 			if (needSex != null) needSex.CurLevel += sexGain;
 			if (needJoy != null) needJoy.CurLevel += sexGain * 0.5f;
 
-			fm.currentRideInfo = "EM.FM.Injecting".Translate(
-				pawn.LabelShort,
-				Building_FuckMachine.OrificeLabel(orifice),
-				bottlesInjected);
+			fm.currentRideInfo = isDrainMode
+				? "EM.FM.Draining".Translate(pawn.LabelShort, bottlesInjected)
+				: "EM.FM.Injecting".Translate(
+					pawn.LabelShort,
+					Building_FuckMachine.OrificeLabel(orifice),
+					bottlesInjected);
 		}
 
 		if (ticksElapsed <= TicksMin) return;
 
-		bool noMore = !FuckMachineTankInject.HasInjectableBottles(fm, pawn);
+		bool noMore = !isDrainMode && !FuckMachineTankInject.HasInjectableBottles(fm, pawn);
 		float sexLevel = needSex?.CurLevel ?? 1f;
 		float restLevel = needRest?.CurLevel ?? 1f;
 		float ahegao = needSex?.thresh_ahegao() ?? 0.95f;
 
-		if (!CanKeepInjecting(fm)
+		if (!CanKeepWorking(fm)
 			|| noMore
 			|| ticksElapsed > TicksMax
-			|| ticksElapsed >= ticksDuration
-			|| sexLevel >= ahegao
+			|| (!isDrainMode && (ticksElapsed >= ticksDuration || sexLevel >= ahegao))
 			|| restLevel <= 0.2f)
 		{
 			ReadyForNextToil();
 		}
 	}
 
-	bool CanKeepInjecting(Building_FuckMachine fm)
+	bool CanKeepWorking(Building_FuckMachine fm)
 	{
 		if (fm == null || !fm.Spawned) return false;
 		if (!fm.CanUse(pawn) || fm.IsForbidden(pawn)) return false;
 		CompPowerTrader power = fm.TryGetComp<CompPowerTrader>();
 		if (power != null && !power.PowerOn) return false;
-		if (!FuckMachineAccess.CanUseOrifice(pawn, orifice, out _, requireAccessibleSeal: false)) return false;
 		if (GenitalAccess.ShouldFail(pawn, pawn)) return false;
+		if ((fm.EffectiveTankMode == FuckMachineTankMode.Drain) != isDrainMode) return false;
+		if (!FuckMachineAccess.CanUseOrifice(pawn, orifice, out _, requireAccessibleSeal: false)) return false;
+
+		if (isDrainMode)
+		{
+			Hediff cumf = pawn.health?.hediffSet?.GetFirstHediffOfDef(Cumpilation.DefOfs.Cumpilation_Cumflation);
+			return cumf != null && cumf.Severity > 0.001f;
+		}
+
+		if (orifice == FuckMachineOrifice.Both)
+			return CumflationUtility.CanBeCumflated(pawn) || StuffingUtility.CanBeStuffed(pawn);
 		if (orifice == FuckMachineOrifice.Vagina)
 			return CumflationUtility.CanBeCumflated(pawn);
 		return StuffingUtility.CanBeStuffed(pawn);

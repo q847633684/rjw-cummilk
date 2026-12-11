@@ -87,22 +87,15 @@ namespace Cumpilation.Gathering
         }
 
         /// <summary>
-        /// Sucks up supported Filths. If bucket is linked to a bed with an owner, only absorbs filth recorded as that owner's; otherwise absorbs all (mixed).
+        /// Sucks up supported Filths.
         /// </summary>
         public void CleanFilth(IEnumerable<Filth> filths)
         {
-            var link = parent.TryGetComp<CompCumBucketLink>();
-            var bedOwner = link?.LinkedBed != null ? link.Owner : null;
-
             foreach (var filth in filths.Where(f => GatheringUtility.IsSupportedFilthType(f, Props.supportedFluids)))
             {
                 if (Rand.Value > Props.cleanChance) continue;
 
-                // 先 Peek 再决定是否吸收，避免跳过他人污物时误删产主登记
-                Pawn producer = FilthProducerRegistry.Peek(filth.Map, filth.Position, filth.def);
-                if (bedOwner != null && producer != null && producer != bedOwner)
-                    continue;
-                FilthProducerRegistry.GetAndRemove(filth.Map, filth.Position, filth.def);
+                Pawn producer = FilthProducerRegistry.GetAndRemove(filth.Map, filth.Position, filth.def);
 
                 var key = (filth.def, producer);
                 // Filth 层数在 thickness；stackCount 恒为 1

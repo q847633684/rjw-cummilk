@@ -9,7 +9,6 @@ namespace Cumpilation.Leaking
     public class Settings : ModSettings
     {
         public static bool EnableFilthGeneration = true;
-        public static bool EnableAutoDeflateBucket = false;
         public static bool EnableAutoDeflateClean = false;
         public static bool EnableAutoDeflateDirty = false;
         public static bool EnablePrivacy = true;

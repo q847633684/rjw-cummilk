@@ -66,8 +66,8 @@ public class JobDriver_UseFuckMachine : JobDriver
 		needSex = pawn.needs?.TryGetNeed<Need_Sex>();
 		needJoy = pawn.needs?.TryGetNeed<Need_Joy>();
 
-		restFallMult = fm.RestFallMult();
-		sexMult = fm.SexMult();
+		restFallMult = fm.RestFallMult() * (orifice == FuckMachineOrifice.Both ? 1.25f : 1f);
+		sexMult = fm.SexMult() * (orifice == FuckMachineOrifice.Both ? 1.4f : 1f);
 		ticksDuration = fm.intensityMode switch
 		{
 			MilkingIntensityMode.Gentle => Rand.RangeInclusive(2500, 5000),

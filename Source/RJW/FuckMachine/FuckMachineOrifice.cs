@@ -12,7 +12,8 @@ namespace MilkCum.RJW;
 public enum FuckMachineOrifice : byte
 {
 	Anus = 0,
-	Vagina = 1
+	Vagina = 1,
+	Both = 2
 }
 
 /// <summary>孔位可用性：男默认肛；女阴/肛可选；塞具/贞操/封精拦对应孔。</summary>
@@ -64,6 +65,13 @@ public static class FuckMachineAccess
 		{
 			failKey = "EM.FM.FailUnavailable";
 			return false;
+		}
+
+		if (orifice == FuckMachineOrifice.Both)
+		{
+			if (!CanUseOrifice(pawn, FuckMachineOrifice.Vagina, out failKey, requireAccessibleSeal))
+				return false;
+			return CanUseOrifice(pawn, FuckMachineOrifice.Anus, out failKey, requireAccessibleSeal);
 		}
 
 		if (orifice == FuckMachineOrifice.Vagina)

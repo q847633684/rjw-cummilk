@@ -7,12 +7,28 @@ using Verse.AI;
 
 namespace MilkCum.RJW;
 
+/// <summary>自动椅精液罐模式：灌精 / 泻精。</summary>
+public enum FuckMachineTankMode : byte
+{
+	Inject = 0,
+	Drain = 1
+}
+
 /// <summary>假阳具坐骑工位。性需求/娱乐/休息；孔位与强度。自动椅可带精液储位。</summary>
 public class Building_FuckMachine : Building_Storage
 {
 	public bool Private;
-	/// <summary>自动椅：AI 可主动 ReceiveFM。默认关。</summary>
+	/// <summary>自动椅：AI 可主动使用精液罐（灌精/泻精）。默认关。</summary>
 	public bool allowAutoInject;
+	/// <summary>自动椅精液罐工作模式：灌精或泻精。</summary>
+	public FuckMachineTankMode tankMode = FuckMachineTankMode.Inject;
+
+	/// <summary>储位是否启用（可灌精，或仅泻精）。</summary>
+	public bool HasTank => Props.collectCumToTank || Props.allowDrainTank;
+	/// <summary>是否可灌精（仅自动椅）。</summary>
+	public bool CanInjectTank => Props.collectCumToTank;
+	/// <summary>实际生效的罐模式：仅泻精的机器恒为泻精。</summary>
+	public FuckMachineTankMode EffectiveTankMode => CanInjectTank ? tankMode : FuckMachineTankMode.Drain;
 	public MilkingIntensityMode intensityMode = MilkingIntensityMode.Normal;
 	/// <summary>女性默认孔；男性忽略，固定肛。</summary>
 	public FuckMachineOrifice preferredOrifice = FuckMachineOrifice.Vagina;
@@ -54,6 +70,8 @@ public class Building_FuckMachine : Building_Storage
 		// 无阴道 → 只能肛；有阴道时用建筑偏好（可被 Gizmo 切换）
 		if (!rjw.Genital_Helper.has_vagina(pawn))
 			return FuckMachineOrifice.Anus;
+		if (preferredOrifice == FuckMachineOrifice.Both && !Props.allowDualOrifice)
+			return FuckMachineOrifice.Vagina;
 		return preferredOrifice;
 	}
 
@@ -84,6 +102,7 @@ public class Building_FuckMachine : Building_Storage
 		base.ExposeData();
 		Scribe_Values.Look(ref Private, "EM.FM.Private", false);
 		Scribe_Values.Look(ref allowAutoInject, "EM.FM.AllowAutoInject", false);
+		Scribe_Values.Look(ref tankMode, "EM.FM.TankMode", FuckMachineTankMode.Inject);
 		Scribe_Values.Look(ref intensityMode, "EM.FM.Intensity", MilkingIntensityMode.Normal);
 		Scribe_Values.Look(ref preferredOrifice, "EM.FM.Orifice", FuckMachineOrifice.Vagina);
 		Scribe_Values.Look(ref lastRideInfo, "EM.FM.LastRide", "");
@@ -108,8 +127,12 @@ public class Building_FuckMachine : Building_Storage
 		string bas = base.GetInspectString();
 		if (!bas.NullOrEmpty()) sb.AppendLine(bas);
 		sb.AppendLine("EM.FM.Access".Translate(Private ? "EM.FM.Private".Translate() : "EM.FM.Public".Translate()));
-		if (Props.collectCumToTank)
+		if (HasTank)
+		{
+			if (CanInjectTank)
+				sb.AppendLine("EM.FM.TankModeLine".Translate(TankModeLabel()));
 			sb.AppendLine(allowAutoInject ? "EM.FM.AutoInjectOn".Translate() : "EM.FM.AutoInjectOff".Translate());
+		}
 		if (Props.allowIntensityGizmo)
 			sb.AppendLine("EM.FM.IntensityLine".Translate(IntensityLabel()));
 		sb.AppendLine("EM.FM.OrificeLine".Translate(OrificeLabel(preferredOrifice)));
@@ -127,10 +150,16 @@ public class Building_FuckMachine : Building_Storage
 		_ => "EM.MilkingModeNormal".Translate()
 	};
 
-	public static string OrificeLabel(FuckMachineOrifice o)
-		=> o == FuckMachineOrifice.Vagina
-			? "EM.FM.OrificeVagina".Translate()
-			: "EM.FM.OrificeAnus".Translate();
+	public string TankModeLabel() => tankMode == FuckMachineTankMode.Drain
+		? "EM.FM.TankModeDrain".Translate()
+		: "EM.FM.TankModeInject".Translate();
+
+	public static string OrificeLabel(FuckMachineOrifice o) => o switch
+	{
+		FuckMachineOrifice.Vagina => "EM.FM.OrificeVagina".Translate(),
+		FuckMachineOrifice.Both => "EM.FM.OrificeBoth".Translate(),
+		_ => "EM.FM.OrificeAnus".Translate()
+	};
 
 	public override IEnumerable<Gizmo> GetGizmos()
 	{
@@ -146,7 +175,22 @@ public class Building_FuckMachine : Building_Storage
 			icon = TexCommand.ForbidOn
 		};
 
-		if (Props.collectCumToTank)
+		if (CanInjectTank)
+		{
+			yield return new Command_Action
+			{
+				defaultLabel = "EM.FM.TankModeToggle".Translate(TankModeLabel()),
+				defaultDesc = "EM.FM.TankModeToggleDesc".Translate(),
+				action = () =>
+				{
+					tankMode = tankMode == FuckMachineTankMode.Inject
+						? FuckMachineTankMode.Drain
+						: FuckMachineTankMode.Inject;
+				}
+			};
+		}
+
+		if (HasTank)
 		{
 			yield return new Command_Toggle
 			{
@@ -182,9 +226,21 @@ public class Building_FuckMachine : Building_Storage
 			defaultDesc = "EM.FM.OrificeToggleDesc".Translate(),
 			action = () =>
 			{
-				preferredOrifice = preferredOrifice == FuckMachineOrifice.Vagina
-					? FuckMachineOrifice.Anus
-					: FuckMachineOrifice.Vagina;
+				if (Props.allowDualOrifice)
+				{
+					preferredOrifice = preferredOrifice switch
+					{
+						FuckMachineOrifice.Vagina => FuckMachineOrifice.Anus,
+						FuckMachineOrifice.Anus => FuckMachineOrifice.Both,
+						_ => FuckMachineOrifice.Vagina
+					};
+				}
+				else
+				{
+					preferredOrifice = preferredOrifice == FuckMachineOrifice.Vagina
+						? FuckMachineOrifice.Anus
+						: FuckMachineOrifice.Vagina;
+				}
 			}
 		};
 	}
@@ -220,7 +276,7 @@ public class Building_FuckMachine : Building_Storage
 			});
 		}
 
-		if (!Props.collectCumToTank) yield break;
+		if (!HasTank) yield break;
 
 		JobDef receiveDef = DefDatabase<JobDef>.GetNamedSilentFail("ReceiveFM");
 		if (receiveDef == null)
@@ -229,15 +285,45 @@ public class Building_FuckMachine : Building_Storage
 			yield break;
 		}
 
-		if (!FuckMachineTankInject.CanStartInject(selPawn, this, out string injectFail))
+		if (EffectiveTankMode == FuckMachineTankMode.Drain)
 		{
-			yield return new FloatMenuOption(injectFail.Translate(), null);
+			if (!FuckMachineTankInject.CanStartDrain(selPawn, this, out string drainFail))
+			{
+				yield return new FloatMenuOption(drainFail.Translate(), null);
+				yield break;
+			}
+
+			yield return new FloatMenuOption("EM.FM.DrainCum".Translate(), () =>
+			{
+				selPawn.jobs?.TryTakeOrderedJob(JobMaker.MakeJob(receiveDef, this), JobTag.SatisfyingNeeds);
+			});
 			yield break;
 		}
 
-		yield return new FloatMenuOption("EM.FM.ReceiveInject".Translate(), () =>
+		// 灌精：按孔位列出可选项；不适用的孔（如男性的阴道、未开双孔的机器）不显示，
+		// 适用但被阻止的孔显示为不可点，并附带原因。
+		bool hasVagina = rjw.Genital_Helper.has_vagina(selPawn);
+		bool hasAnus = rjw.Genital_Helper.has_anus(selPawn);
+
+		if (hasVagina)
+			yield return InjectOption(selPawn, receiveDef, FuckMachineOrifice.Vagina, "EM.FM.ReceiveInjectVagina");
+		if (hasAnus)
+			yield return InjectOption(selPawn, receiveDef, FuckMachineOrifice.Anus, "EM.FM.ReceiveInjectAnus");
+		if (hasVagina && Props.allowDualOrifice)
+			yield return InjectOption(selPawn, receiveDef, FuckMachineOrifice.Both, "EM.FM.ReceiveInjectBoth");
+	}
+
+	FloatMenuOption InjectOption(Pawn selPawn, JobDef receiveDef, FuckMachineOrifice orifice, string labelKey)
+	{
+		string label = labelKey.Translate();
+		if (!FuckMachineTankInject.CanStartInject(selPawn, this, orifice, out string failKey))
+			return new FloatMenuOption(label + "（" + failKey.Translate() + "）", null);
+
+		return new FloatMenuOption(label, () =>
 		{
-			selPawn.jobs?.TryTakeOrderedJob(JobMaker.MakeJob(receiveDef, this), JobTag.SatisfyingNeeds);
+			selPawn.jobs?.TryTakeOrderedJob(
+				FuckMachineTankInject.MakeReceiveJob(receiveDef, this, orifice),
+				JobTag.SatisfyingNeeds);
 		});
 	}
 }
@@ -299,8 +385,11 @@ public static class FuckMachineRegistry
 				continue;
 			}
 			if (fm.Map != pawn.Map) continue;
-			if (!fm.allowAutoInject || !fm.Props.collectCumToTank) continue;
-			if (!FuckMachineTankInject.CanStartInject(pawn, fm, out _)) continue;
+			if (!fm.allowAutoInject || !fm.HasTank) continue;
+			bool canStart = fm.EffectiveTankMode == FuckMachineTankMode.Drain
+				? FuckMachineTankInject.CanStartDrain(pawn, fm, out _)
+				: FuckMachineTankInject.CanStartInject(pawn, fm, out _);
+			if (!canStart) continue;
 			if (!pawn.CanReserveAndReach(fm, PathEndMode.OnCell, Danger.Some)) continue;
 			float score = fm.Props.quality * 10f - pawn.Position.DistanceTo(fm.Position);
 			if (fm.IsOwner(pawn)) score += 20f;

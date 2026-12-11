@@ -3,10 +3,10 @@
 	<ThingDef ParentName="BuildingBase">
 		<defName>EM_BedsidePumpStation</defName>
 		<label>bedside pump station</label>
-		<description>A compact powered suction and drainage station placed adjacent to a bed. While linked to a bed and powered on, it automatically drains portable breast, cum, and vagina pumps worn by sleeping pawns into connected milk/fluid pipes or adjacent collection buckets, boosting pumping efficiency by 20%. Has no effect unless linked to a bed.</description>
+		<description>A compact powered suction and drainage station placed adjacent to a bed. While linked to a bed and powered on, it automatically drains portable breast, cum, and vagina pumps worn by sleeping pawns into connected milk/fluid pipes or stack them beside the station, boosting pumping efficiency by 20%. Has no effect unless linked to a bed.</description>
 		<graphicData>
 			<texPath>Things/Building/Production/BedsidePumpStation</texPath>
-			<graphicClass>Graphic_Single</graphicClass>
+			<graphicClass>Graphic_Multi</graphicClass>
 			<drawSize>(1,1)</drawSize>
 			<shadowData>
 				<volume>(0.45, 0.5, 0.45)</volume>

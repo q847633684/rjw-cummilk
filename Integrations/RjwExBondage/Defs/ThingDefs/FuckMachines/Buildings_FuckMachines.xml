@@ -52,7 +52,7 @@
 	<ThingDef ParentName="EM_FuckMachineBase">
 		<defName>FuckMachineWooden</defName>
 		<label>wooden mount stimulator</label>
-		<description>A simple wooden mount with a fixed phallus. Male users take it anally; female users choose vagina or anus on the building. Orifices sealed by plugs or chastity gear cannot be used. Manual work — tiring, modest satisfaction. No fluid collection yet.</description>
+		<description>A simple wooden mount with a fixed phallus. Male users take it anally; female users choose vagina or anus on the building. Orifices sealed by plugs or chastity gear cannot be used. Manual work — tiring, modest satisfaction. Produces girl cum bottles on climax (collect only, no injection).</description>
 		<graphicData>
 			<texPath>Buildings/FuckMachines/Wooden/FMWooden</texPath>
 			<graphicClass>Graphic_Multi</graphicClass>
@@ -100,7 +100,7 @@
 	<ThingDef ParentName="EM_FuckMachineBase">
 		<defName>FuckMachineSaddle</defName>
 		<label>saddle mount stimulator</label>
-		<description>A padded saddle mount with a fixed phallus. Choose orifice (vagina or anus when available); plugs and chastity block the sealed side. Supports gentle/normal/force intensity like a milking spot. Pleasure ride only — cum tank and inject are on the autochair.</description>
+		<description>A padded saddle mount with a fixed phallus. Choose orifice (vagina or anus when available); plugs and chastity block the sealed side. Supports gentle/normal/force intensity like a milking spot. Has a drain-only tank: drains cumflation into stored cum bottles and collects girl cum on climax. Cannot inject (injection is on the autochair).</description>
 		<graphicData>
 			<texPath>Buildings/FuckMachines/Saddle/FMSaddle</texPath>
 			<graphicClass>Graphic_Multi</graphicClass>
@@ -129,6 +129,29 @@
 		<comps>
 			<li Class="CompProperties_Forbiddable"/>
 		</comps>
+		<building>
+			<preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+			<ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+			<fixedStorageSettings>
+				<filter>
+					<disallowNotEverStorable>true</disallowNotEverStorable>
+					<thingDefs>
+						<li>Cumpilation_Cum</li>
+					</thingDefs>
+				</filter>
+			</fixedStorageSettings>
+			<defaultStorageSettings>
+				<priority>Low</priority>
+				<filter>
+					<thingDefs>
+						<li>Cumpilation_Cum</li>
+					</thingDefs>
+				</filter>
+			</defaultStorageSettings>
+		</building>
+		<inspectorTabs>
+			<li>ITab_Storage</li>
+		</inspectorTabs>
 		<techLevel>Industrial</techLevel>
 		<constructionSkillPrerequisite>8</constructionSkillPrerequisite>
 		<modExtensions>
@@ -136,6 +159,7 @@
 				<forced>false</forced>
 				<allowIntensityGizmo>true</allowIntensityGizmo>
 				<powered>false</powered>
+				<allowDrainTank>true</allowDrainTank>
 				<quality>1</quality>
 				<height>0.12</height>
 				<amplitude>0.08</amplitude>
@@ -148,7 +172,7 @@
 	<ThingDef ParentName="EM_FuckMachineBase">
 		<defName>FuckMachineAutoChair</defName>
 		<label>autochair mount stimulator</label>
-		<description>A restrained powered chair with a fixed phallus and an integrated tank. Haul stamped cum bottles into storage, then sit to inject (vagina → cumflation, anus → stuffing). Consumer list on the producer controls who may receive. When Equal Milking's girl-cum pack is active, the tank can also store gathered girl cum (collect only — not injectable). Riding for pleasure does not drain the belly. Does not milk breasts.</description>
+		<description>A restrained powered chair with dual phalluses and an integrated tank. Supports single or dual-orifice (vagina + anus) mode and switches between Inject (consume stored cum bottles to inflate/stuff, controlled by producer's consumer list) and Drain (deflate cumflation into stored cum bottles). When Equal Milking's girl-cum pack is active, also collects girl cum on climax (collect only — not injectable). Does not milk breasts.</description>
 		<graphicData>
 			<texPath>Buildings/FuckMachines/AutoChair/FMAutoChair</texPath>
 			<graphicClass>Graphic_Multi</graphicClass>
@@ -221,8 +245,93 @@
 				<allowIntensityGizmo>true</allowIntensityGizmo>
 				<powered>true</powered>
 				<collectCumToTank>true</collectCumToTank>
+				<allowDualOrifice>true</allowDualOrifice>
 				<quality>1.5</quality>
 				<height>0.20</height>
+				<amplitude>0.08</amplitude>
+				<vertical>true</vertical>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	<!-- 凳式：仅泻精储位（单孔，无强度，不耗电）。由 stool_with_cumbucket 改造而来。 -->
+	<ThingDef ParentName="EM_FuckMachineBase">
+		<defName>FuckMachineStool</defName>
+		<label>drain stool</label>
+		<description>A simple stool with a fixed phallus and a cum bottle tank beneath it. Choose one orifice (vagina or anus when available). Sit to drain your cumflation into stored cum bottles. Cannot inject, no girl-cum collection. Manual use, no power.</description>
+		<graphicData>
+			<texPath>Buildings/FuckMachines/Stool/FMStool</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(1,1)</drawSize>
+			<damageData>
+				<rectN>(0.125,0.296875,0.734375,0.421875)</rectN>
+				<rectS>(0.125,0.296875,0.734375,0.421875)</rectS>
+				<rectE>(0.234375,0.296875,0.5,0.546875)</rectE>
+				<rectW>(0.234375,0.296875,0.5,0.546875)</rectW>
+				<cornerTL>Damage/Corner</cornerTL>
+				<cornerTR>Damage/Corner</cornerTR>
+				<cornerBL>Damage/Corner</cornerBL>
+				<cornerBR>Damage/Corner</cornerBR>
+			</damageData>
+			<shadowData>
+				<volume>(0.18, 0.23, 0.18)</volume>
+			</shadowData>
+		</graphicData>
+		<size>(1,1)</size>
+		<uiIconPath>Buildings/FuckMachines/Stool/FMStool_south</uiIconPath>
+		<uiIconScale>0.90</uiIconScale>
+		<defaultPlacingRot>South</defaultPlacingRot>
+		<statBases>
+			<MaxHitPoints>75</MaxHitPoints>
+			<Flammability>1.0</Flammability>
+			<WorkToBuild>650</WorkToBuild>
+			<Mass>11</Mass>
+			<Beauty>-5</Beauty>
+			<Comfort>0.4</Comfort>
+		</statBases>
+		<stuffCategories>
+			<li>Metallic</li>
+			<li>Woody</li>
+			<li>Stony</li>
+		</stuffCategories>
+		<costStuffCount>35</costStuffCount>
+		<fillPercent>0.20</fillPercent>
+		<building>
+			<preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+			<ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+			<fixedStorageSettings>
+				<filter>
+					<disallowNotEverStorable>true</disallowNotEverStorable>
+					<thingDefs>
+						<li>Cumpilation_Cum</li>
+					</thingDefs>
+				</filter>
+			</fixedStorageSettings>
+			<defaultStorageSettings>
+				<priority>Low</priority>
+				<filter>
+					<thingDefs>
+						<li>Cumpilation_Cum</li>
+					</thingDefs>
+				</filter>
+			</defaultStorageSettings>
+			<isSittable>true</isSittable>
+		</building>
+		<inspectorTabs>
+			<li>ITab_Storage</li>
+		</inspectorTabs>
+		<comps>
+			<li Class="CompProperties_Forbiddable"/>
+		</comps>
+		<techLevel>Medieval</techLevel>
+		<constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+		<modExtensions>
+			<li Class="MilkCum.RJW.FuckMachineProps">
+				<forced>false</forced>
+				<allowIntensityGizmo>false</allowIntensityGizmo>
+				<powered>false</powered>
+				<allowDrainTank>true</allowDrainTank>
+				<quality>0.5</quality>
+				<height>0.18</height>
 				<amplitude>0.08</amplitude>
 				<vertical>true</vertical>
 			</li>

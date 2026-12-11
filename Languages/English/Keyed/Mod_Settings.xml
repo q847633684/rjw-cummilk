@@ -28,7 +28,6 @@
 
 	<cumpilation_cumsettings_enable_filth_key>Enable generation of Filth while deflating over time.</cumpilation_cumsettings_enable_filth_key>
 
-	<cumpilation_cumsettings_enable_autodeflatebucket_key>Enable auto deflate into buckets</cumpilation_cumsettings_enable_autodeflatebucket_key>
 
 	<cumpilation_cumsettings_enable_autodeflatedubs_key>Enable clean auto deflate</cumpilation_cumsettings_enable_autodeflatedubs_key>
 

@@ -4,12 +4,15 @@ using Cumpilation;
 using Cumpilation.Common;
 using Cumpilation.Cumflation;
 using Cumpilation.Gathering;
+using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.HarmonyPatches;
 using MilkCum.Milk.Helpers;
 using RimWorld;
 using rjw;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 
 namespace MilkCum.RJW;
 
@@ -80,7 +83,33 @@ public static class FuckMachineTankInject
 		}
 	}
 
+	/// <summary>菜单/作业里选定孔位的编码：job.count = Offset + 孔位值；未编码（默认 1）时回退到建筑偏好。</summary>
+	const int JobOrificeOffset = 10;
+
+	public static Job MakeReceiveJob(JobDef def, Building_FuckMachine fm, FuckMachineOrifice orifice)
+	{
+		Job job = JobMaker.MakeJob(def, fm);
+		job.count = JobOrificeOffset + (int)orifice;
+		return job;
+	}
+
+	public static FuckMachineOrifice ReadReceiveOrifice(Job job, Building_FuckMachine fm, Pawn pawn)
+	{
+		int code = job.count - JobOrificeOffset;
+		if (code >= 0 && code <= (int)FuckMachineOrifice.Both)
+			return (FuckMachineOrifice)code;
+		return fm.ResolveOrificeFor(pawn);
+	}
+
 	public static bool CanStartInject(Pawn recipient, Building_FuckMachine fm, out string failKey)
+	{
+		FuckMachineOrifice orifice = (recipient != null && fm != null)
+			? fm.ResolveOrificeFor(recipient)
+			: FuckMachineOrifice.Anus;
+		return CanStartInject(recipient, fm, orifice, out failKey);
+	}
+
+	public static bool CanStartInject(Pawn recipient, Building_FuckMachine fm, FuckMachineOrifice orifice, out string failKey)
 	{
 		failKey = null;
 		if (recipient == null || fm == null)
@@ -110,20 +139,32 @@ public static class FuckMachineTankInject
 			return false;
 		}
 
-		FuckMachineOrifice orifice = fm.ResolveOrificeFor(recipient);
 		// 孔位解剖/塞具；封精走 GenitalAccess（持钥可 Prepare 临时开锁，见 逻辑.md §12.17）
+		if (orifice == FuckMachineOrifice.Both && !fm.Props.allowDualOrifice)
+		{
+			failKey = "EM.FM.FailUnavailable";
+			return false;
+		}
 		if (!FuckMachineAccess.CanUseOrifice(recipient, orifice, out failKey, requireAccessibleSeal: false))
 			return false;
 
 		if (!GenitalAccess.Can(GenitalAccessKind.Contact, recipient, recipient, out failKey))
 			return false;
 
-		if (orifice == FuckMachineOrifice.Vagina && !CumflationUtility.CanBeCumflated(recipient))
+		if (orifice == FuckMachineOrifice.Both)
+		{
+			if (!CumflationUtility.CanBeCumflated(recipient) && !StuffingUtility.CanBeStuffed(recipient))
+			{
+				failKey = "EM.FM.FailCannotInflate";
+				return false;
+			}
+		}
+		else if (orifice == FuckMachineOrifice.Vagina && !CumflationUtility.CanBeCumflated(recipient))
 		{
 			failKey = "EM.FM.FailCannotInflate";
 			return false;
 		}
-		if (orifice == FuckMachineOrifice.Anus && !StuffingUtility.CanBeStuffed(recipient))
+		else if (orifice == FuckMachineOrifice.Anus && !StuffingUtility.CanBeStuffed(recipient))
 		{
 			failKey = "EM.FM.FailCannotInflate";
 			return false;
@@ -135,6 +176,19 @@ public static class FuckMachineTankInject
 			return false;
 		}
 		return true;
+	}
+
+	/// <summary>单步注入：双孔模式时阴+肛各尝试 1 瓶（最多 2 瓶）；返回实际消耗瓶数。</summary>
+	public static int TryInjectStep(Building_FuckMachine fm, Pawn recipient, FuckMachineOrifice orifice)
+	{
+		if (orifice == FuckMachineOrifice.Both)
+		{
+			int count = 0;
+			if (TryInjectOne(fm, recipient, FuckMachineOrifice.Vagina)) count++;
+			if (TryInjectOne(fm, recipient, FuckMachineOrifice.Anus)) count++;
+			return count;
+		}
+		return TryInjectOne(fm, recipient, orifice) ? 1 : 0;
 	}
 
 	/// <summary>有效灌入才耗瓶；失败不消耗。成功返回 true。</summary>
@@ -216,5 +270,117 @@ public static class FuckMachineTankInject
 	{
 		hed.Severity = Mathf.Min(1f, hed.Severity + Mathf.Min(1f, sev));
 		FluidUtility.StoreFluidSource(hed, producer, fluid, fluidAmount);
+	}
+
+	/// <summary>泻精模式：检查是否可将充盈（Cumflation）排入自动椅储位。</summary>
+	public static bool CanStartDrain(Pawn pawn, Building_FuckMachine fm, out string failKey)
+	{
+		failKey = null;
+		if (pawn == null || fm == null)
+		{
+			failKey = "EM.FM.FailUnavailable";
+			return false;
+		}
+		if (!fm.HasTank)
+		{
+			failKey = "EM.FM.FailNoTank";
+			return false;
+		}
+		if (!fm.CanUse(pawn))
+		{
+			failKey = "EM.FM.FailAccess";
+			return false;
+		}
+		if (fm.IsForbidden(pawn))
+		{
+			failKey = "EM.FM.FailForbidden";
+			return false;
+		}
+		CompPowerTrader power = fm.TryGetComp<CompPowerTrader>();
+		if (power != null && !power.PowerOn)
+		{
+			failKey = "EM.FM.FailNoPower";
+			return false;
+		}
+		FuckMachineOrifice orifice = fm.ResolveOrificeFor(pawn);
+		if (!FuckMachineAccess.CanUseOrifice(pawn, orifice, out failKey, requireAccessibleSeal: false))
+			return false;
+		if (!GenitalAccess.Can(GenitalAccessKind.Deflate, pawn, pawn, out failKey))
+			return false;
+		Hediff cumf = pawn.health?.hediffSet?.GetFirstHediffOfDef(DefOfs.Cumpilation_Cumflation);
+		if (cumf == null || cumf.Severity <= 0.01f)
+		{
+			failKey = "EM.FM.FailNotInflated";
+			return false;
+		}
+		return true;
+	}
+
+	/// <summary>泻精单步：降低 Cumflation 严重度并把排出的精液装瓶放进自动椅储位。</summary>
+	public static bool TryDrainStep(Building_FuckMachine fm, Pawn pawn, FuckMachineOrifice orifice, ref float fluidBuffer, out int bottlesSpawned)
+	{
+		bottlesSpawned = 0;
+		if (fm?.Map == null || pawn == null) return false;
+		if (GenitalAccess.ShouldFail(pawn, pawn)) return false;
+
+		Hediff cumf = pawn.health?.hediffSet?.GetFirstHediffOfDef(DefOfs.Cumpilation_Cumflation);
+		if (cumf == null || cumf.Severity <= 0.001f) return false;
+
+		float step = fm.intensityMode switch
+		{
+			MilkingIntensityMode.Gentle => 0.035f,
+			MilkingIntensityMode.Force => 0.08f,
+			_ => 0.05f
+		};
+		if (orifice == FuckMachineOrifice.Both) step *= 1.3f;
+
+		float delta = Mathf.Min(step, cumf.Severity);
+		cumf.Severity = Mathf.Max(0f, cumf.Severity - delta);
+
+		SexFluidDef fluid = PickFluidFromCumflation(cumf, out Pawn producer);
+		float required = CumflationUtility.FluidAmountRequiredToCumflatePawn(pawn, fluid);
+		fluidBuffer += required * delta * Cumpilation.Leaking.Settings.DeflateMult;
+
+		if (GatheringUtility.TryGetItemStep(fluid, out float perItem, out ThingDef itemDef) && perItem > 0f)
+		{
+			while (fluidBuffer >= perItem)
+			{
+				fluidBuffer -= perItem;
+				CumpilationIntegration.CumProducerForNextSpawn = producer;
+				try
+				{
+					Thing bottle = ThingMaker.MakeThing(itemDef);
+					bottle.stackCount = 1;
+					if (!GenPlace.TryPlaceThing(bottle, fm.Position, fm.Map, ThingPlaceMode.Direct))
+						GenPlace.TryPlaceThing(bottle, fm.Position, fm.Map, ThingPlaceMode.Near);
+					bottlesSpawned++;
+				}
+				finally
+				{
+					CumpilationIntegration.CumProducerForNextSpawn = null;
+				}
+			}
+		}
+
+		if (cumf.Severity <= 0.001f)
+			pawn.health?.RemoveHediff(cumf);
+
+		return true;
+	}
+
+	static SexFluidDef PickFluidFromCumflation(Hediff cumf, out Pawn producer)
+	{
+		producer = null;
+		var sources = cumf?.TryGetComp<HediffComp_SourceStorage>()?.sources;
+		if (sources != null && sources.Count > 0)
+		{
+			FluidSource chosen = sources.Where(s => s?.fluid != null).RandomElementByWeightWithFallback(s => Mathf.Max(0.01f, s.amount), null);
+			if (chosen != null)
+			{
+				producer = chosen.pawn;
+				return chosen.fluid;
+			}
+		}
+		return DefOfs.Cum;
 	}
 }

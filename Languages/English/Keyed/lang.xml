@@ -340,23 +340,9 @@
     <EM.AbsorptionDelayRemaining>Time remaining: {0}</EM.AbsorptionDelayRemaining>
     <EM.AbsorptionDelayMinutes>{0} minutes</EM.AbsorptionDelayMinutes>
     <EM.AbsorptionDelayHours>{0} hours</EM.AbsorptionDelayHours>
-    <!-- Cum bucket link to bed (Cumpilation) -->
-    <EM_CumBucket_LinkBed>Link to bed</EM_CumBucket_LinkBed>
-    <EM_CumBucket_LinkBed_Desc>Link this cum bucket to a bed. When empty, only the bed owner can use it; when occupied, others ignore it and look for another bucket. Shared bedroom (multiple beds in room) = everyone can use, output is mixed cum.</EM_CumBucket_LinkBed_Desc>
-    <EM_CumBucket_UnlinkBed>Unlink bed</EM_CumBucket_UnlinkBed>
-    <EM_CumBucket_UnlinkBed_Desc>Unlink this bucket from the bed; anyone can use it afterwards.</EM_CumBucket_UnlinkBed_Desc>
-    <EM_CumBucket_NotLinked>Not linked (anyone can use)</EM_CumBucket_NotLinked>
-    <EM_CumBucket_SharedRoom>Shared bedroom (everyone can use, mixed cum)</EM_CumBucket_SharedRoom>
-    <EM_CumBucket_Owner>Owner: {0}</EM_CumBucket_Owner>
-    <EM_CumBucket_UnassignedBed>Linked bed has no owner</EM_CumBucket_UnassignedBed>
-    <EM_CumBucket_CannotLinkNotOwner>The cum in the bucket does not belong to the bed owner; cannot link.</EM_CumBucket_CannotLinkNotOwner>
-    <EM_CumBucket_SelectBed>Select bed to link</EM_CumBucket_SelectBed>
-    <EM_CumBucket_BedsInRoom>Beds in same room</EM_CumBucket_BedsInRoom>
-    <EM_CumBucket_BedsElsewhere>Other beds</EM_CumBucket_BedsElsewhere>
-    <EM_CumBucket_NoBeds>No beds on this map.</EM_CumBucket_NoBeds>
     <EM.Milk_SealCumTip>Whether to seal and prevent natural cum leakage. Only for humanlike pawns with vagina.</EM.Milk_SealCumTip>
     <EM.Milk_SealCumChastityTip>Genitals sealed (chastity belt or locked cum/vagina pump off): leakage is forced sealed. Player seal toggle is unavailable.</EM.Milk_SealCumChastityTip>
-    <EM.Milk_AllowDeflateTip>Whether this pawn may take deflate jobs (to bucket / clean / ground). Off = no auto deflate.</EM.Milk_AllowDeflateTip>
+    <EM.Milk_AllowDeflateTip>Whether this pawn may take deflate jobs (to clean spot / ground). Off = no auto deflate.</EM.Milk_AllowDeflateTip>
     <EM.Milk_AllowDeflateChastityTip>Genitals sealed (chastity belt or locked cum/vagina pump off): deflate jobs are blocked. Player allow-deflate toggle is unavailable.</EM.Milk_AllowDeflateChastityTip>
     <EM.SectionDesc_OptionalBridges>Optional mod bridges</EM.SectionDesc_OptionalBridges>
     <EM.SectionDesc_OptionalBridgesDesc>Soft links to Privacy Please, Menstruation, Sexperience, Quirks, and DBH hot springs. Safe to leave on; no-ops if those mods are absent.</EM.SectionDesc_OptionalBridgesDesc>
@@ -537,6 +523,16 @@
     <EM.FM.IntensityDesc>Cycle Normal → Gentle → Force (same idea as milking spots).</EM.FM.IntensityDesc>
     <EM.FM.OrificeLine>Preferred orifice: {0}</EM.FM.OrificeLine>
     <EM.FM.OrificeVagina>vagina</EM.FM.OrificeVagina>
+    <EM.FM.OrificeBoth>dual (vagina + anus)</EM.FM.OrificeBoth>
+    <EM.FM.TankModeLine>Tank mode: {0}</EM.FM.TankModeLine>
+    <EM.FM.TankModeToggle>Tank: {0}</EM.FM.TankModeToggle>
+    <EM.FM.TankModeToggleDesc>Switch between Inject (consume stored cum bottles to inflate/stuff) and Drain (deflate cumflation into stored cum bottles).</EM.FM.TankModeToggleDesc>
+    <EM.FM.TankModeInject>Inject</EM.FM.TankModeInject>
+    <EM.FM.TankModeDrain>Drain</EM.FM.TankModeDrain>
+    <EM.FM.DrainCum>Drain cum into tank</EM.FM.DrainCum>
+    <EM.FM.Draining>{0} draining ({1} bottles)</EM.FM.Draining>
+    <EM.FM.DrainDone>{0} finished draining ({1} bottles collected).</EM.FM.DrainDone>
+    <EM.FM.FailNotInflated>No cumflation to drain</EM.FM.FailNotInflated>
     <EM.FM.OrificeAnus>anus</EM.FM.OrificeAnus>
     <EM.FM.OrificeToggle>Orifice: {0}</EM.FM.OrificeToggle>
     <EM.FM.OrificeToggleDesc>For pawns with a vagina: choose vagina or anus. Males without a vagina always use anus. Plugged/chastity-blocked orifices cannot be used.</EM.FM.OrificeToggleDesc>
@@ -552,7 +548,9 @@
     <EM.FM.FailVaginaBlocked>Vagina blocked (plug or chastity)</EM.FM.FailVaginaBlocked>
     <EM.FM.FailAnusBlocked>Anus blocked (plug or chastity)</EM.FM.FailAnusBlocked>
     <EM.FM.TankCollected>{0}: collected {1} cum bottle(s) into the autochair tank.</EM.FM.TankCollected>
-    <EM.FM.ReceiveInject>Receive cum from tank</EM.FM.ReceiveInject>
+    <EM.FM.ReceiveInjectVagina>Receive cum from tank into vagina</EM.FM.ReceiveInjectVagina>
+    <EM.FM.ReceiveInjectAnus>Receive cum from tank into anus</EM.FM.ReceiveInjectAnus>
+    <EM.FM.ReceiveInjectBoth>Receive cum from tank into both</EM.FM.ReceiveInjectBoth>
     <EM.FM.AutoInjectToggle>Allow auto-inject</EM.FM.AutoInjectToggle>
     <EM.FM.AutoInjectToggleDesc>When on, colonists who may receive allowed tank bottles can auto-sit for injection (same AI gate as riding).</EM.FM.AutoInjectToggleDesc>
     <EM.FM.AutoInjectOn>Auto-inject: on</EM.FM.AutoInjectOn>

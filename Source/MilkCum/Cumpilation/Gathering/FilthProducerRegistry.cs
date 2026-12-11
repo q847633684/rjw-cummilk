@@ -4,7 +4,7 @@ using Verse;
 namespace Cumpilation.Gathering
 {
     /// <summary>
-    /// 本 Mod 生成污物时登记产主；高级桶吸收时可按床主过滤，并给产出打产主。
+    /// 本 Mod 生成污物时登记产主；污物被吸收时给产出打产主。
     /// 键为 (地图, 格, 污物Def)，同一格多次生成时后者覆盖（仅保留最后产主）。
     /// </summary>
     public static class FilthProducerRegistry

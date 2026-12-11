@@ -18,12 +18,12 @@ namespace Cumpilation.Gathering
     /// https://gitgud.io/amevarashi/rjw-sexperience/-/blob/master/Source/RJWSexperience/Patches/RJW_Patch.cs#L123
     /// </summary>
     [HarmonyPatch(typeof(CasualSex_Helper), nameof(CasualSex_Helper.FindSexLocation))]
-    public static class Patch_CasualSexHelper_FindNearbyBucketToMasturbate
+    public static class Patch_CasualSexHelper_FindNearbySinkToMasturbate
     {
         /// <summary>
-        /// If masturbation and current map has a bucket, return location near the bucket
+        /// If masturbation and current map has a fluid sink, return location near the sink
         /// </summary>
-        /// <param name="__result">The place to stand near a bucket</param>
+        /// <param name="__result">The place to stand near a sink</param>
         /// <returns>Run original method</returns>
         public static bool Prefix(Pawn pawn, Pawn partner, ref IntVec3 __result)
         {

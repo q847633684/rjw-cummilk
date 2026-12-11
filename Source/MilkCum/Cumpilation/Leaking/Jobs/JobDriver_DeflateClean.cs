@@ -46,7 +46,7 @@ namespace Cumpilation.Leaking
                 yield return prep;
             cumflationHediff = CumflationUtility.GetOrCreateCumflationHediff(pawn);
             float initialSeverity = Mathf.Max(0.01f, cumflationHediff?.Severity ?? 0.01f);
-            deflateRate = (TargetA.Thing?.TryGetComp<Comp_DeflateBucket>()?.deflateRate ?? TargetA.Thing?.TryGetComp<Comp_DeflateClean>()?.deflateRate) ?? 1f;
+            deflateRate = TargetA.Thing?.TryGetComp<Comp_DeflateClean>()?.deflateRate ?? 1f;
             Toil deflate = ToilMaker.MakeToil("MakeNewToils");
             seenBy = new List<Pawn>{pawn};
             deflate.initAction = delegate

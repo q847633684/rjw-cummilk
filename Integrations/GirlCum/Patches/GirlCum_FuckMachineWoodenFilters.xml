@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- 木马骑乘架：高潮时产出妹汁瓶（只收不灌，不打开储位，由搬运工搬走）。 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="FuckMachineWooden"]</xpath>
+		<success>Always</success>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="FuckMachineWooden"]/modExtensions</xpath>
+			<value>
+				<li Class="Cumpilation.Gathering.FluidGatheringBuilding">
+					<range>2</range>
+					<supportedFluids>
+						<li>GirlCum</li>
+					</supportedFluids>
+				</li>
+			</value>
+		</match>
+	</Operation>
+</Patch>

@@ -48,7 +48,7 @@ namespace Cumpilation.Common
         {
             xxx.rjwSextype sextype = props.sexType;
             bool fluidFlyingAroundSexType =
-                // Base: Fill Cumbuckets on Masturbation. Having no partner means it must be masturbation too
+                // Base: Fill fluid sinks on masturbation. Having no partner means it must be masturbation too
                 sextype == xxx.rjwSextype.Masturbation || props.partner == null
                 || sextype == xxx.rjwSextype.Boobjob || sextype == xxx.rjwSextype.Footjob 
                 || sextype == xxx.rjwSextype.Handjob || sextype == xxx.rjwSextype.Scissoring;

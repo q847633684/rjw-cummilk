@@ -41,7 +41,7 @@ public class JobGiver_UseFuckMachine : ThinkNode_JobGiver
 		{
 			JobDef receiveDef = DefDatabase<JobDef>.GetNamedSilentFail("ReceiveFM");
 			if (receiveDef != null)
-				return JobMaker.MakeJob(receiveDef, inject);
+				return FuckMachineTankInject.MakeReceiveJob(receiveDef, inject, inject.ResolveOrificeFor(pawn));
 		}
 
 		if (!FuckMachineAccess.HasAnyUsableOrifice(pawn))

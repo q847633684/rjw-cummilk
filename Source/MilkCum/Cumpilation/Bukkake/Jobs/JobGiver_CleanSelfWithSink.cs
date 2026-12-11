@@ -16,7 +16,7 @@ namespace Cumpilation.Bukkake
     internal class JobGiver_CleanSelfWithSink : ThinkNode_JobGiver
     {
 
-        public const float MAX_DISTANCE_TO_BUCKET = 25.0f;
+        public const float MAX_DISTANCE_TO_SINK = 25.0f;
 
         protected override Job TryGiveJob(Pawn pawn)
         {
@@ -34,7 +34,7 @@ namespace Cumpilation.Bukkake
             {
                 var sink = GatheringUtility.FindClosestFluidSink(pawn, fluid);
                 if (sink == null || !GatheringUtility.IsFluidSinkFor(sink, fluid)) continue;
-                if (pawn.Position.DistanceTo(sink.Position) > MAX_DISTANCE_TO_BUCKET) continue;
+                if (pawn.Position.DistanceTo(sink.Position) > MAX_DISTANCE_TO_SINK) continue;
 
                 ModLog.Debug($"Had a nearby sink {sink} for {fluid} near {pawn}, trying to Make Job");
 

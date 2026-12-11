@@ -33,12 +33,6 @@
   <EM_MilkValve.description>控制奶流开关。</EM_MilkValve.description>
 
   <!-- 家具：精液收集 -->
-  <autochair_with_cumtank.label>带精罐的自动椅</autochair_with_cumtank.label>
-  <autochair_with_cumtank.description>带自动精液收集装置并连接精液储罐的先进椅子。充盈者可坐上去自行排空。</autochair_with_cumtank.description>
-  <chair_with_cumbucket.label>带精桶的椅子</chair_with_cumbucket.label>
-  <chair_with_cumbucket.description>中间有精液收集装置、下方带精桶的椅子。充盈者可坐上去自行排空。</chair_with_cumbucket.description>
-  <stool_with_cumbucket.label>带精桶的凳子</stool_with_cumbucket.label>
-  <stool_with_cumbucket.description>中间有孔、下方带精桶的简易凳子。充盈者可坐上去自行排空。</stool_with_cumbucket.description>
 
   <!-- 装备与材料 -->
   <Cumpilation_Apparel_Plug.label>塞子</Cumpilation_Apparel_Plug.label>
