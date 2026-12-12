@@ -53,15 +53,8 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     public CompEquallyMilkable CompEquallyMilkable => this.Pawn.CompEquallyMilkable();
     public HediffWithComps_EqualMilkingLactating Parent => this.parent as HediffWithComps_EqualMilkingLactating;
 
-    /// <summary>停止有效排空后还剩的回乳储备天数。</summary>
-    public float RemainingDays
-    {
-        get
-        {
-            EnsureReserveInitialized();
-            return Mathf.Max(0f, weaningReserveDays);
-        }
-    }
+    /// <summary>停止有效排空后还剩的回乳储备天数。只读，不初始化储备。显示前先调用 EnsureReserveInitialized。</summary>
+    public float RemainingDays => Mathf.Max(0f, weaningReserveDays);
 
     /// <summary>累加吸吮刺激度 S（挤奶/吸奶/便携泵）。</summary>
     public void NotifySuckStimulus(float amount)
@@ -464,6 +457,8 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
                     ExtraEnergyPerDay().ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
             }
 
+            if (!IsPermanentLactation)
+                EnsureReserveInitialized();
             string daysStr = IsPermanentLactation
                 ? Lang.Permanent
                 : (IsMaintained
@@ -518,6 +513,8 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     {
         get
         {
+            if (!IsPermanentLactation)
+                EnsureReserveInitialized();
             float maxF = Mathf.Max(0.01f, CompEquallyMilkable?.maxFullness ?? 1f);
             float fullness = CompEquallyMilkable != null ? CompEquallyMilkable.Fullness : Charge;
             string pct = (fullness / maxF).ToStringPercent();

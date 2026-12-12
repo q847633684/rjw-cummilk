@@ -22,7 +22,7 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         if (Mathf.Approximately(v, Mathf.Floor(v))) return ((int)v).ToString();
         return v <= 10f ? v.ToString("F2").TrimEnd('0').TrimEnd('.') : v.ToString("F1");
     }
-    /// <summary>当前产奶流速（池单位/天）= 左池流速 + 右池流速；与 CompEquallyMilkable 一致。启用四层时：驱动可用 D_eff=L·H(L)，再乘 PressureFactor(P)×R（见 Docs 第十二节）。</summary>
+    /// <summary>当前产奶流速（池单位/天）= 左池流速 + 右池流速；与 CompEquallyMilkable 一致。驱动为 0.5 × yieldMult(Severity)。</summary>
     internal float GetFlowPerDay()
     {
         var b = GetFlowPerDayBreakdown();
@@ -37,7 +37,8 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         float maxF = Mathf.Max(0.001f, CompEquallyMilkable.maxFullness);
         float fullness = CompEquallyMilkable.Fullness;
         float hungerFactor = PawnUtility.BodyResourceGrowthSpeed(Pawn);
-        EnsureReserveInitialized();
+        if (!IsPermanentLactation)
+            EnsureReserveInitialized();
         if ((!IsPermanentLactation && RemainingDays <= 0f) || hungerFactor <= 0f) return r;
         r.Drive = MilkCum.Milk.Data.LactationHormoneMath.Drive(parent?.Severity ?? 0f);
         r.Hunger = hungerFactor;
@@ -208,6 +209,7 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         stringBuilder.Append(base.CompDebugString());
         if (!base.Pawn.Dead)
         {
+            EnsureReserveInitialized();
             stringBuilder.AppendLine("remainingReserveDays(U): " + RemainingDays.ToString("F2"));
             stringBuilder.AppendLine("severity: " + (parent?.Severity ?? 0f).ToString("F3"));
             stringBuilder.AppendLine("yieldMult: " + MilkCum.Milk.Data.LactationHormoneMath.YieldMult(parent?.Severity ?? 0f).ToString("F3"));

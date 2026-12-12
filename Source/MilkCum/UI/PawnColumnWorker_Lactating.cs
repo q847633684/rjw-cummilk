@@ -22,6 +22,7 @@ public class PawnColumnWorker_Lactating : PawnColumnWorker_Icon
         if (comp == null) return Color.white;
         if (comp.IsPermanentLactation) return new Color(0.65f, 0.4f, 0.9f);
         // 与池模型一致：按剩余天数，勿用原版 Severity
+        comp.EnsureReserveInitialized();
         if (comp.RemainingDays >= 1f) return Color.red;
         return Color.blue;
     }
@@ -32,6 +33,7 @@ public class PawnColumnWorker_Lactating : PawnColumnWorker_Icon
         if (comp == null) return null;
         if (comp.IsPermanentLactation)
             return Lang.Lactating + "(" + Lang.Permanent + ")";
+        comp.EnsureReserveInitialized();
         if (comp.RemainingDays > 0f)
             return Lang.Lactating + " · " + comp.RemainingDays.ToString("F1") + "d";
         return Lang.Lactating;

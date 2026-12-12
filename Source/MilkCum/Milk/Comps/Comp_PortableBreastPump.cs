@@ -75,7 +75,7 @@ public class Comp_PortableBreastPump : ThingComp
         wasOn = true;
         comp.autoPump = false;
         ClearPumpStim(wearer);
-        LactationPhysiologyHelper.ClearSessionDrain(wearer?.CompEquallyMilkable());
+        LactationPhysiologyHelper.EndSessionDrain(wearer?.CompEquallyMilkable());
         return true;
     }
 
@@ -140,13 +140,7 @@ public class Comp_PortableBreastPump : ThingComp
         if (drained <= 0f || drainedAmounts.Count == 0) return;
 
         bool colostrumNow = LactationPhysiologyHelper.IsInColostrumPeriod(eq);
-        float sessionDrained = 0f;
-        if (eq.sessionDrainAmounts != null)
-        {
-            foreach (var kv in eq.sessionDrainAmounts)
-                sessionDrained += kv.Value;
-        }
-        float drainRatioVsPool = sessionDrained / Mathf.Max(0.01f, eq.maxFullness);
+        float drainRatioVsPool = eq.SessionDrainTotal() / Mathf.Max(0.01f, eq.maxFullness);
         LactationPhysiologyHelper.NotifyGatherIntensity(eq, MilkingIntensityMode.Gentle, drainRatioVsPool);
 
         if (EqualMilkingSettings.enableInflammationModel && !Mathf.Approximately(Props.inflammationPulse, 0f))
@@ -387,7 +381,7 @@ public class Comp_PortableBreastPump : ThingComp
                 if (!autoPump && wearer != null)
                 {
                     ClearPumpStim(wearer);
-                    LactationPhysiologyHelper.ClearSessionDrain(wearer.CompEquallyMilkable());
+                    LactationPhysiologyHelper.EndSessionDrain(wearer.CompEquallyMilkable());
                 }
             }
         };

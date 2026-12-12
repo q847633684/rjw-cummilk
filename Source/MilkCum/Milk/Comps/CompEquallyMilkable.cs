@@ -105,6 +105,7 @@ public partial class CompEquallyMilkable : CompMilkable
     Dictionary<string, float> gentleReliefDayAccumBySide;
     Dictionary<string, float> hardEngorgeDayAccumBySide;
     Dictionary<string, float> lastGatherGentleBySide;
+    /// <summary>当前排空会话按侧累计扣量。开始用 BeginSessionDrain，记录用 RecordSessionDrain，结束用 EndSessionDrain。</summary>
     internal Dictionary<string, float> sessionDrainAmounts;
     /// <summary>战乱应激 0~1。</summary>
     public float combatStress;
@@ -237,6 +238,15 @@ public partial class CompEquallyMilkable : CompMilkable
         if (string.IsNullOrEmpty(key)) return;
         lastGatherGentleBySide ??= new Dictionary<string, float>();
         lastGatherGentleBySide[key] = gentle ? 1f : 0f;
+    }
+
+    internal float SessionDrainTotal()
+    {
+        if (sessionDrainAmounts == null) return 0f;
+        float sum = 0f;
+        foreach (var kv in sessionDrainAmounts)
+            sum += kv.Value;
+        return sum;
     }
 
     internal void RecordSessionDrain(string key, float take)

@@ -56,10 +56,10 @@ internal partial class EqualMilkingSettings : ModSettings
     /// <summary>原版 Lactating 阶段的 fertilityFactor。写实预设用它，RJW 在原版怀孕开启时读生育属性。</summary>
     public const float VanillaLactationFertilityFactor = 0.05f;
     public static bool rjwLactatingInSexDescriptionEnabled = true;
-    /// <summary>3.2：性行为后为泌乳参与者增加少量池进水（ΔL），可选。慎用：会抬 L。</summary>
+    /// <summary>性行为后为泌乳参与者增加少量回乳储备 U，可选。</summary>
     public static bool rjwSexAddsLactationBoost = false;
     public static float rjwSexLactationBoostDeltaS = 0.15f;
-    /// <summary>性行为结束后仅抬喷乳反射 R（不改 L）；需同时开启 enableLetdownReflex。</summary>
+    /// <summary>性行为结束后仅抬喷乳反射 R，不改 U 或 Severity；需同时开启 enableLetdownReflex。</summary>
     public static bool rjwSexBoostLetdown = false;
     /// <summary>是否允许动物走乳腺炎 MTB（默认关；人形始终受 allowMastitis 约束）。</summary>
     public static bool allowAnimalMastitis = false;
@@ -154,20 +154,20 @@ internal partial class EqualMilkingSettings : ModSettings
     public static float letdownReflexMin = 0.25f;
     /// <summary>喷乳反射加成倍率：吸奶/挤奶后进水量 = 基础 × (1 + R×(本值-1))，R=1 时为本值倍（1.5~2.5），R=0 时为 1 倍；维持时间由 R 衰减速度决定。≤1 时按旧逻辑（流速×R，且受 R 下限约束）。</summary>
     public static float letdownReflexBoostMultiplier = 2f;
-    // 四层模型（阶段2）：炎症 I(t)。启用时每 60 tick 更新 I；I>I_crit 触发乳腺炎；L 衰减加 η·I。
+    // 四层模型（阶段2）：炎症 I(t)。启用时每 60 tick 更新 I；I>I_crit 触发乳腺炎；U 下降再乘 (1 + η·I)。
     public static bool enableInflammationModel = false;
     public static float inflammationAlpha = 0.1f;
     public static float inflammationBeta = 0.15f;
     public static float inflammationGamma = 0.2f;
     public static float inflammationRho = 0.05f;
     public static float inflammationCrit = 1f;
-    /// <summary>炎症对 L 衰减的抑制因子 η：D += η·I。</summary>
+    /// <summary>炎症加快回乳储备下降的系数 η。开启炎症时，U 每天下降再乘 (1 + η·I)。</summary>
     public static float lactationDecayInflammationEta = 0.1f;
-    // 四层模型（阶段3）：激素饱和 H(L)=1−exp(−a·L)，D_eff=L·H(L)。启用时流速由 D_eff 驱动，低 L 低产、高 L 饱和。
+    // 四层模型（阶段3）：激素饱和。enableHormoneSaturation 不再改 drive。drive = 0.5 × yieldMult(Severity)。
     public static bool enableHormoneSaturation = false;
-    /// <summary>H(L) 饱和系数 a；建议 0.5～1.5。</summary>
+    /// <summary>旧激素饱和系数。enableHormoneSaturation 不再改 drive，此值不参与现行流速。</summary>
     public static float hormoneSaturationA = 1f;
-    /// <summary>参考 L 归一：D_eff = L·(1−e^{-aL})/(1−e^{-aL_ref})，使尾期更平滑；≤0 时不归一。</summary>
+    /// <summary>旧激素饱和参考值。enableHormoneSaturation 不再改 drive，此值不参与现行流速。</summary>
     public static float hormoneSaturationLRef = 1f;
     // 四层模型（阶段3.2）：组织适应。长期高 P 扩容、长期低 P 回缩；dF_max/dt = θ·max(P−0.85,0) − ω·(1−P)，每 60 tick 更新，叠加到基础容量上。
     public static bool enableTissueAdaptation = false;

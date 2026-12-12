@@ -1,7 +1,7 @@
 namespace MilkCum.Milk.Data;
 
 /// <summary>
-/// L 衰减与补药校正的纯公式（无 Pawn/游戏运行态）。常量默认值与 <c>PoolModelConstants</c> 对齐。
+/// 已弃用的旧 L 衰减与补药校正公式，仅保留给现有测试。现行回乳储备见 LactationHormoneMath。
 /// </summary>
 public static class LactationAmountMath
 {

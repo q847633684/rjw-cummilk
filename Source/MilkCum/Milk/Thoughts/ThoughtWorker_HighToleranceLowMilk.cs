@@ -24,6 +24,7 @@ public class ThoughtWorker_HighToleranceLowMilk : ThoughtWorker
         if (tolerance < ToleranceThreshold) return ThoughtState.Inactive;
         float severity = comp.Parent?.Severity ?? comp.CurrentLactationAmount;
         float shortReserve = EqualMilkingSettings.baselineMilkDurationDays * 0.5f;
+        comp.EnsureReserveInitialized();
         bool lowReserve = comp.RemainingDays < shortReserve;
         bool lowYield = severity <= LowSeverityThreshold;
         if (!lowReserve && !lowYield) return ThoughtState.Inactive;

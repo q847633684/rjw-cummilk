@@ -3,6 +3,7 @@ using Cumpilation.Cumflation;
 using MilkCum.Compat;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
 using MilkCum.RJW;
 using RimWorld;
 using UnityEngine;
@@ -72,33 +73,24 @@ public static class LactationPhysiologyHelper
 
     public static float PostpartumFlowMult(CompEquallyMilkable milk)
     {
-        if (milk == null || milk.lactationBirthTick < 0 || Find.TickManager == null) return 1f;
-        int elapsed = Find.TickManager.TicksGame - milk.lactationBirthTick;
-        if (elapsed < 0) return 1f;
-        if (elapsed < 60000) return 0.6f;
-        if (elapsed < 180000) return 1.3f;
-        return 1f;
+        if (milk == null || Find.TickManager == null) return 1f;
+        return LactationPhysiologyMath.PostpartumFlowMult(milk.lactationBirthTick, Find.TickManager.TicksGame);
     }
 
     public static float CircadianFlowMult(Pawn pawn)
     {
         if (pawn == null) return 1f;
-        if (!pawn.Awake()) return 1.12f;
         int hour = pawn.MapHeld != null || pawn.Map != null || pawn.Tile.Valid
             ? GenLocalDate.HourOfDay(pawn)
             : 12;
-        if (hour >= 22 || hour < 6) return 1.06f;
-        return 0.95f;
+        return LactationPhysiologyMath.CircadianFlowMult(pawn.Awake(), hour);
     }
 
     public static float BloodLossFlowMult(Pawn pawn)
     {
         if (pawn?.health?.hediffSet == null || HediffDefOf.BloodLoss == null) return 1f;
         Hediff loss = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss);
-        float severity = loss?.Severity ?? 0f;
-        if (severity <= 0.30f) return 1f;
-        float t = Mathf.Clamp01((severity - 0.30f) / 0.70f);
-        return Mathf.Lerp(1f, 0.30f, t);
+        return LactationPhysiologyMath.BloodLossFlowMult(loss?.Severity ?? 0f);
     }
 
     static float FertilityRemainingRatio(Pawn pawn, out bool maintained)
@@ -116,45 +108,36 @@ public static class LactationPhysiologyHelper
             return 1f;
         }
         maintained = lact.IsMaintained;
-        return Mathf.Clamp01(lact.WeaningReserveDays / Mathf.Max(0.01f, EqualMilkingSettings.baselineMilkDurationDays));
+        return LactationPhysiologyMath.RemainingRatio(lact.WeaningReserveDays, EqualMilkingSettings.baselineMilkDurationDays);
     }
 
     /// <summary>泌乳期生育系数。维持窗口内压低，停排后按回乳储备逐渐恢复。</summary>
     public static float GetLactationFertilityFactor(Pawn pawn)
     {
         float t = FertilityRemainingRatio(pawn, out bool maintained);
-        if (EqualMilkingSettings.LactationFertilityUsesVanillaFactor)
-        {
-            if (maintained) return EqualMilkingSettings.VanillaLactationFertilityFactor;
-            return Mathf.Lerp(1f, EqualMilkingSettings.VanillaLactationFertilityFactor, t);
-        }
-        float suppressed = 0.40f;
-        if (maintained) return suppressed;
-        return Mathf.Lerp(1f, suppressed, t);
+        return LactationPhysiologyMath.LactationFertilityFactor(
+            EqualMilkingSettings.LactationFertilityUsesVanillaFactor,
+            maintained,
+            t,
+            EqualMilkingSettings.VanillaLactationFertilityFactor);
     }
 
     /// <summary>RJW 生育再乘的系数。阶段系数已进入生育时，写实不再乘，简单和牧场只乘滑块。</summary>
     public static float GetRjwLactationFertilityMultiplier(Pawn pawn, bool stageAlreadyApplied)
     {
-        if (EqualMilkingSettings.LactationFertilityUsesVanillaFactor)
-            return stageAlreadyApplied ? 1f : GetLactationFertilityFactor(pawn);
-
-        float slider = Mathf.Clamp01(EqualMilkingSettings.rjwLactationFertilityFactor);
-        if (stageAlreadyApplied)
-        {
-            float stage = pawn != null && !pawn.IsMilkable() && pawn.RaceProps.Humanlike
-                ? 0.05f
-                : GetLactationFertilityFactor(pawn);
-            FertilityRemainingRatio(pawn, out bool maintainedNow);
-            if (maintainedNow && stage > 0.0001f && stage * slider < 0.05f)
-                return 0.05f / stage;
-            return slider;
-        }
-
+        bool realistic = EqualMilkingSettings.LactationFertilityUsesVanillaFactor;
         float t = FertilityRemainingRatio(pawn, out bool maintained);
-        float suppressed = Mathf.Max(0.05f, slider * 0.40f);
-        if (maintained) return suppressed;
-        return Mathf.Lerp(slider, suppressed, t);
+        float stage = pawn != null && !pawn.IsMilkable() && pawn.RaceProps.Humanlike
+            ? 0.05f
+            : GetLactationFertilityFactor(pawn);
+        return LactationPhysiologyMath.RjwLactationFertilityMultiplier(
+            realistic,
+            stageAlreadyApplied,
+            maintained,
+            t,
+            EqualMilkingSettings.rjwLactationFertilityFactor,
+            stage,
+            EqualMilkingSettings.VanillaLactationFertilityFactor);
     }
 
     public static void ApplyNursingOxytocin(Pawn pawn)
@@ -175,11 +158,11 @@ public static class LactationPhysiologyHelper
         if (postpartum == null) return;
         Hediff h = pawn.health.hediffSet.GetFirstHediffOfDef(postpartum);
         if (h == null) return;
-        h.Severity = Mathf.Max(Mathf.Min(h.Severity, 0.001f), h.Severity - 0.05f);
+        h.Severity = LactationPhysiologyMath.PostpartumSeverityAfterRelief(h.Severity);
         HediffComp_Disappears disappears = h.TryGetComp<HediffComp_Disappears>();
         if (disappears == null) return;
         disappears.ticksToDisappear -= 1500;
-        if (disappears.ticksToDisappear <= 0)
+        if (LactationPhysiologyMath.ShouldRemovePostpartum(disappears.ticksToDisappear))
             pawn.health.RemoveHediff(h);
     }
 
@@ -263,23 +246,31 @@ public static class LactationPhysiologyHelper
                 milk.SetSideLastGatherGentle(kv.Key, gentle);
             }
         }
-        if (drainedRatio >= 0.35f && drained != null && drained.Count > 0)
+        if (LactationPhysiologyMath.SessionReachedEmptying(drainedRatio) && drained != null && drained.Count > 0)
         {
+            bool gentle = mode == MilkingIntensityMode.Gentle;
             foreach (var kv in drained)
             {
                 if (string.IsNullOrEmpty(kv.Key) || kv.Value <= 0f) continue;
                 milk.SetSideUndrained(kv.Key, Mathf.Max(0f, milk.GetSideUndrained(kv.Key) - 1.5f));
                 milk.SetSideHardEngorge(kv.Key, 0f);
-                if (mode != MilkingIntensityMode.Gentle)
-                    milk.SetSideWeaningFactor(kv.Key, Mathf.Min(1f, milk.GetSideWeaningFactor(kv.Key) + 0.05f));
+                if (!gentle)
+                    milk.SetSideWeaningFactor(kv.Key, LactationPhysiologyMath.WeaningFactorAfterRecovery(milk.GetSideWeaningFactor(kv.Key), gentle));
             }
             milk.RefreshAverageWeaning(milk.parent is Pawn p ? p.GetBreastPoolEntries() : null);
             drained.Clear();
         }
-        else if (drainedRatio >= 0.35f)
+        else if (LactationPhysiologyMath.SessionReachedEmptying(drainedRatio))
             drained?.Clear();
     }
 
+    /// <summary>开始一段会按侧结算的排空。清掉上一段留下的会话扣量。</summary>
+    public static void BeginSessionDrain(CompEquallyMilkable milk) => ClearSessionDrain(milk);
+
+    /// <summary>结束一段排空。需要按侧结算时，先调用 NotifyGatherIntensity。</summary>
+    public static void EndSessionDrain(CompEquallyMilkable milk) => ClearSessionDrain(milk);
+
+    /// <summary>清掉当前会话扣量。新代码走 BeginSessionDrain 或 EndSessionDrain。</summary>
     public static void ClearSessionDrain(CompEquallyMilkable milk) => milk?.sessionDrainAmounts?.Clear();
 
     static void UpdateStress(CompEquallyMilkable milk, Pawn p, float days)

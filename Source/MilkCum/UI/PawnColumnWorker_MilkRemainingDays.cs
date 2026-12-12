@@ -12,6 +12,7 @@ public class PawnColumnWorker_MilkRemainingDays : PawnColumnWorker_MilkTextCente
         var comp = pawn.LactatingHediffComp();
         if (comp == null) return "-";
         if (comp.IsPermanentLactation) return Lang.Permanent;
+        comp.EnsureReserveInitialized();
         if (comp.RemainingDays <= 0f) return "-";
         return comp.RemainingDays.ToString("F1") + "d";
     }
@@ -23,6 +24,7 @@ public class PawnColumnWorker_MilkRemainingDays : PawnColumnWorker_MilkTextCente
         var comp = pawn.LactatingHediffComp();
         if (comp == null) return -1f;
         if (comp.IsPermanentLactation) return float.PositiveInfinity;
+        comp.EnsureReserveInitialized();
         if (comp.RemainingDays <= 0f) return -1f;
         return comp.RemainingDays;
     }

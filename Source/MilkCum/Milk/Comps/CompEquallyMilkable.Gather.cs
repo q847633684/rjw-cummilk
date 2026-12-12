@@ -191,7 +191,7 @@ public partial class CompEquallyMilkable : CompMilkable
             return;
         }
         float fullnessRatioBefore = Fullness / Mathf.Max(0.01f, maxFullness);
-        LactationPhysiologyHelper.ClearSessionDrain(this);
+        LactationPhysiologyHelper.BeginSessionDrain(this);
         var drainedKeys = new List<string>();
         var drainedAmounts = new Dictionary<string, float>();
         float drained = DrainForConsume(amountToTake, drainedKeys, ignoreBreastLock: false, drainedAmounts);
@@ -210,7 +210,7 @@ public partial class CompEquallyMilkable : CompMilkable
         float drainRatio = drained / Mathf.Max(0.01f, maxFullness);
         LactationPhysiologyHelper.NotifyGatherIntensity(this,
             milkingSpot?.intensityMode ?? MilkingIntensityMode.Normal, drainRatio);
-        LactationPhysiologyHelper.ClearSessionDrain(this);
+        LactationPhysiologyHelper.EndSessionDrain(this);
         if (milkingSpot != null && EqualMilkingSettings.enableInflammationModel)
             lactHediff?.TryGetComp<HediffComp_EqualMilkingLactating>()?.AddInflammationPulse(milkingSpot.InflammationPulse());
         LactationSocialHelper.NotifyGatherAmbienceEffects(pawn, milkingSpot);

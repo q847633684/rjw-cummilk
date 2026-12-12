@@ -104,12 +104,12 @@ public class MentalState_UncontrolledVent : MentalState
         float drain = Mathf.Min(milk.Fullness, Mathf.Max(0.5f, milk.maxFullness * 0.6f));
         if (drain > 0f)
         {
-            LactationPhysiologyHelper.ClearSessionDrain(milk);
+            LactationPhysiologyHelper.BeginSessionDrain(milk);
             float drained = milk.DrainForConsume(drain, countAsEmptying: false, recordSessionDrain: true);
             milk.MarkGatheredNow();
             LactationPhysiologyHelper.NotifyGatherIntensity(milk, MilkingIntensityMode.Normal,
                 drained / Mathf.Max(0.01f, milk.maxFullness));
-            LactationPhysiologyHelper.ClearSessionDrain(milk);
+            LactationPhysiologyHelper.EndSessionDrain(milk);
         }
         ThingDef filth = EMDefOf.EM_HumanMilkFilth
             ?? DefDatabase<ThingDef>.GetNamedSilentFail(EqualMilkingSettings.overflowFilthDefName)

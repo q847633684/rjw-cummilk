@@ -145,7 +145,7 @@ public static class ChildcareHelper
             if (!sessionStarted)
             {
                 sessionStarted = true;
-                LactationPhysiologyHelper.ClearSessionDrain(pawn.CompEquallyMilkable());
+                LactationPhysiologyHelper.BeginSessionDrain(pawn.CompEquallyMilkable());
             }
             if (pawn.Destroyed || baby.Destroyed || pawn.Dead || baby.Dead)
             {
@@ -207,7 +207,7 @@ public static class ChildcareHelper
             float amountFed = pawn.CompEquallyMilkable().breastfedAmount * pawn.MilkAmount();
             pawn.CompEquallyMilkable().breastfedAmount = 0f;
             if (amountFed < 1f - float.Epsilon)
-                LactationPhysiologyHelper.ClearSessionDrain(pawn.CompEquallyMilkable());
+                LactationPhysiologyHelper.EndSessionDrain(pawn.CompEquallyMilkable());
             if (amountFed >= 1f - float.Epsilon)
             {
                 // ActiveSuckle + 不在吸奶名单 = 持钥强行；勿与亲喂/紧急奶妈路径混用
@@ -256,7 +256,7 @@ public static class ChildcareHelper
                     pawn.LactatingHediffComp()?.NotifyCompleteNursingSession();
                     LactationPhysiologyHelper.ApplyNursingOxytocin(pawn);
                     LactationPhysiologyHelper.NotifyGatherIntensity(milkComp, MilkingIntensityMode.Normal, 1f);
-                    LactationPhysiologyHelper.ClearSessionDrain(milkComp);
+                    LactationPhysiologyHelper.EndSessionDrain(milkComp);
                     milkComp.MarkGatheredNow();
                 }
                 LactationSocialHelper.NotifyBreastfeedAmbience(pawn);

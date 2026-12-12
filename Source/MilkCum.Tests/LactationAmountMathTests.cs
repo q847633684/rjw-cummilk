@@ -3,7 +3,7 @@ using Xunit;
 
 namespace MilkCum.Tests;
 
-/// <summary>L 衰减与补药校正纯公式（无游戏运行态）。</summary>
+/// <summary>已弃用的旧 L 衰减与补药校正纯公式（无游戏运行态）。</summary>
 public class LactationAmountMathTests
 {
     [Fact]
