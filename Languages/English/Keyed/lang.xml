@@ -28,6 +28,7 @@
     <MilkCum.SubTab.RaceOverrides>Race overrides</MilkCum.SubTab.RaceOverrides>
     <MilkCum.SubTab.Bridges>Bridges</MilkCum.SubTab.Bridges>
     <MilkCum.SubTab.Fluids>Fluids</MilkCum.SubTab.Fluids>
+    <MilkCum.SubTab.Aci>Bloodline/ACI</MilkCum.SubTab.Aci>
     <MilkCum.SubTab.BreastfeedOverview>Overview</MilkCum.SubTab.BreastfeedOverview>
     <MilkCum.SubTab.Mastitis>Mastitis</MilkCum.SubTab.Mastitis>
     <MilkCum.SubTab.DBH>DBH</MilkCum.SubTab.DBH>
@@ -582,7 +583,6 @@
     <MilkCum.EnableDbhHygieneFeedbackDesc>Milk overflow, cum leaking, and standing on milk filth lower Hygiene; showering/bathing washes away bukkake splashes and eases mastitis.</MilkCum.EnableDbhHygieneFeedbackDesc>
     <MilkCum.EnableDbhSewagePush>DBH sewage pipe integration</MilkCum.EnableDbhSewagePush>
     <MilkCum.EnableDbhSewagePushDesc>Pushes unbottled waste fluid from toilet/shower deflation and washing into the DBH sewage pipe net.</MilkCum.EnableDbhSewagePushDesc>
-    <MilkCum.OpenAciSettings>Open ACI (Consensual Incest &amp; Bloodline) Settings…</MilkCum.OpenAciSettings>
     <MilkCum.EnableBuiltInPipeSystem>Enable built-in milk pipe system (VEF PipeSystem)</MilkCum.EnableBuiltInPipeSystem>
     <MilkCum.EnableBuiltInPipeSystemDesc>When off, hides this mod's milk pipes/tanks/taps from the Architect menu, disables the disconnected pipe alert, and stops milking benches / bedside pumps from auto-routing into the built-in net (useful if using another pipe mod or bottles only; safe for existing saves).</MilkCum.EnableBuiltInPipeSystemDesc>
     <MilkCum.BedsideStationStorageInspect>Stored: {0} / {1} stacks</MilkCum.BedsideStationStorageInspect>

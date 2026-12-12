@@ -378,14 +378,94 @@ internal partial class MilkCumSettings : ModSettings
     internal static float LactationStageFertilityFactor =>
         LactationFertilityUsesVanillaFactor ? VanillaLactationFertilityFactor : 1f;
 
-    /// <summary>玩法预设共用的风险默认（与「标准」同档 MTB=18）。难度预设会在此之后再覆盖。</summary>
-    static void ResetPlaystyleRiskDefaults()
+    /// <summary>预设管辖的玩法与数值，写回共用默认。各预设随后再覆盖自己的差异项。</summary>
+    static void ApplyPresetOwnedDefaults()
     {
+        lactatingEfficiencyMultiplierPerStack = 1.0f;
+        breastfeedTime = 300f;
+        milkingWorkTotalBase = 400f;
+        milkingCapacityFactor = 0.2f;
+        breastfeedCapacityFactor = 0.1f;
+        nutritionToEnergyFactor = 100f;
+        lactationExtraNutritionBasis = 150;
+        reabsorbNutritionEnabled = true;
+        reabsorbNutritionEfficiency = 0.5f;
+        lactatingGainEnabled = true;
+        lactatingGainCapModPercent = 0.10f;
+        rjwBreastSizeEnabled = true;
+        rjwBreastCapacityCoefficient = 2f;
+        defaultFlowMultiplierForHumanlike = 2f;
+        baselineMilkDurationDays = 7f;
+        birthInducedMilkDurationDays = 10f;
+        rjwLustFromNursingEnabled = true;
+        rjwSexNeedLactatingBonusEnabled = true;
+        rjwSexSatisfactionAfterNursingEnabled = true;
+        rjwLactationFertilityFactor = 0.85f;
+        rjwLactatingInSexDescriptionEnabled = true;
+        rjwSexAddsLactationBoost = false;
+        rjwSexLactationBoostDeltaS = 0.15f;
+        rjwSexBoostLetdown = false;
+        enableCumMilkPhysiologyLoop = true;
+        enableLactationSocial = true;
+        allowEmergencyWetNursing = true;
+        enableMilkTheft = true;
+        allowAnimalMastitis = false;
         allowMastitis = true;
         mastitisBaseMtbDays = 18f;
         overFullnessRiskMultiplier = 1.5f;
         hygieneRiskMultiplier = 1f;
+        allowToleranceAffectMilk = true;
+        toleranceFlowImpactExponent = 1f;
+        enableToleranceDynamic = false;
+        toleranceDynamicMu = 0.03f;
+        toleranceDynamicNu = 0.08f;
+        mastitisMtbDaysMultiplierHumanlike = 1f;
+        mastitisMtbDaysMultiplierAnimal = 1f;
+        aiPreferHighFullnessTargets = true;
+        enableFullPoolLetter = true;
+        enablePressureFactor = false;
+        pressureFactorPc = 0.85f;
+        pressureFactorB = 6f;
+        pressureFactorMin = 0.02f;
+        enableLetdownReflex = false;
+        letdownReflexDecayLambda = 0.03f;
+        letdownReflexStimulusDeltaR = 0.45f;
+        letdownReflexMin = 0.25f;
+        letdownReflexBoostMultiplier = 2f;
+        enableInflammationModel = false;
+        inflammationAlpha = 0.1f;
+        inflammationBeta = 0.15f;
+        inflammationGamma = 0.2f;
+        inflammationRho = 0.05f;
         inflammationCrit = 1f;
+        lactationDecayInflammationEta = 0.1f;
+        enableTissueAdaptation = false;
+        adaptationTheta = 0.002f;
+        adaptationOmega = 0.001f;
+        adaptationCapMaxRatio = 0.2f;
+        enableMilkQuality = false;
+        milkQualityInflammationWeight = 0.5f;
+        milkQualityProtectionFactor = 0.5f;
+        Cumpilation_EnableCumflation = true;
+        Cumpilation_GlobalCumflationModifier = 1.0f;
+        Cumpilation_EnableStuffing = true;
+        Cumpilation_GlobalStuffingModifier = 1.0f;
+        Cumpilation_EnableBukkake = true;
+        Cumpilation_GlobalBukkakeModifier = 1.0f;
+        Cumpilation_EnableFluidGatheringWhileCleaning = true;
+        Cumpilation_MaxGatheringCheckDistance = 15.0f;
+        Cumpilation_EnableProgressingConsumptionThoughts = false;
+        Cumpilation_EnableOscillationMechanics = false;
+        Cumpilation_EnableOscillationMechanicsForAnimals = false;
+        CumpilationLeak_EnableFilthGeneration = true;
+        CumpilationLeak_EnableAutoDeflateClean = false;
+        CumpilationLeak_EnableAutoDeflateDirty = false;
+        CumpilationLeak_AutoDeflateMinSeverity = 0.4f;
+        CumpilationLeak_AutoDeflateMaxDistance = 100f;
+        CumpilationLeak_LeakMult = 5.0f;
+        CumpilationLeak_LeakRate = 1.0f;
+        CumpilationLeak_DeflateMult = 5.0f;
+        CumpilationLeak_DeflateRate = 1.0f;
     }
 
     /// <summary>挤奶/吸奶的平坦产出倍率，与 Severity 无关。默认 1.0。</summary>
@@ -403,17 +483,10 @@ internal partial class MilkCumSettings : ModSettings
         return MilkCum.Milk.Data.LactationHormoneMath.DoseReserveDays(baselineMilkDurationDays, rawSeverity, tol, race);
     }
 
-    /// <summary>玩法预设公共主干：风险默认 + 关 Oscillation/细心情 + 开膨胀/塞/射/清洗收集。</summary>
+    /// <summary>玩法预设公共主干：先把管辖字段全部写回默认，再由各预设覆盖差异。</summary>
     static void ApplyCommonPlaystyleDefaults()
     {
-        ResetPlaystyleRiskDefaults();
-        Cumpilation_EnableOscillationMechanics = false;
-        Cumpilation_EnableOscillationMechanicsForAnimals = false;
-        Cumpilation_EnableProgressingConsumptionThoughts = false;
-        Cumpilation_EnableCumflation = true;
-        Cumpilation_EnableStuffing = true;
-        Cumpilation_EnableBukkake = true;
-        Cumpilation_EnableFluidGatheringWhileCleaning = true;
+        ApplyPresetOwnedDefaults();
     }
 
     /// <summary>推荐预设：简单——双池 + 产主 + 膨胀/收集主干；四层外围与 Oscillation/细心情关闭；乳腺炎较标准更缓。</summary>
@@ -426,6 +499,7 @@ internal partial class MilkCumSettings : ModSettings
         rjwSexAddsLactationBoost = false;
         allowAnimalMastitis = false;
         mastitisBaseMtbDays = 30f;
+        aiPreferHighFullnessTargets = true;
         selectedPlaystylePreset = PlaystylePreset.Simple;
         fertilityUsesStageFactor = false;
         NotePresetApplied();
@@ -483,7 +557,7 @@ internal partial class MilkCumSettings : ModSettings
 public class MilkRiskSettings : IExposable
 {
     public bool allowMastitis = true;
-    public float mastitisBaseMtbDays = 18f;
+    public float mastitisBaseMtbDays = 30f;
     public float overFullnessRiskMultiplier = 1.5f;
     public float hygieneRiskMultiplier = 1f;
     public bool allowToleranceAffectMilk = true;
@@ -495,7 +569,7 @@ public class MilkRiskSettings : IExposable
     public void ExposeData()
     {
         Scribe_Values.Look(ref allowMastitis, "MilkCum.AllowMastitis", true);
-        Scribe_Values.Look(ref mastitisBaseMtbDays, "MilkCum.MastitisBaseMtbDays", 18f);
+        Scribe_Values.Look(ref mastitisBaseMtbDays, "MilkCum.MastitisBaseMtbDays", 30f);
         Scribe_Values.Look(ref overFullnessRiskMultiplier, "MilkCum.OverFullnessRiskMultiplier", 1.5f);
         Scribe_Values.Look(ref hygieneRiskMultiplier, "MilkCum.HygieneRiskMultiplier", 1f);
         Scribe_Values.Look(ref allowToleranceAffectMilk, "MilkCum.AllowToleranceAffectMilk", true);

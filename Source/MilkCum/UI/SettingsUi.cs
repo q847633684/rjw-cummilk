@@ -163,16 +163,31 @@ public static class SettingsUi
         list.Gap(2f);
     }
 
-    /// <summary>滑块绘制时的取整噪声不算改动。真正拖动至少跨过半个步进。</summary>
-    public static float KeepRounded(float previous, float next, float roundTo)
+    /// <summary>传入滑块前按步进对齐。roundTo 不大于 0 时原样传入。</summary>
+    public static float SnapForSlider(float value, float roundTo)
     {
-        if (Mathf.Abs(next - previous) <= 0.0000001f)
-            return previous;
-        if (roundTo > 0f && Mathf.Abs(next - previous) <= roundTo * 0.5f + 0.00001f)
-            return previous;
-        if (roundTo <= 0f && Mathf.Abs(next - previous) < 0.0001f)
-            return previous;
-        return next;
+        return roundTo > 0f ? Mathf.RoundToInt(value / roundTo) * roundTo : value;
+    }
+
+    /// <summary>未拖动时保留原值。拖动后才写回滑块结果。</summary>
+    public static float AcceptSliderChange(float value, float next, float snapped, float roundTo)
+    {
+        float idle = roundTo > 0f ? Mathf.RoundToInt(snapped / roundTo) * roundTo : snapped;
+        return next != idle ? next : value;
+    }
+
+    /// <summary>滑块核心入口。先按 roundTo 预对齐，未拖动时保留原值，禁用时不写回。</summary>
+    public static void Slider(Rect rect, ref float value, FloatRange range, float roundTo, string label = null, bool enabled = true, bool middleAlignment = false)
+    {
+        float previous = value;
+        bool wasEnabled = GUI.enabled;
+        GUI.enabled = wasEnabled && enabled;
+        float snapped = SnapForSlider(previous, roundTo);
+        string left = label != null ? range.TrueMin.ToString() : null;
+        string right = label != null ? range.TrueMax.ToString() : null;
+        float next = Widgets.HorizontalSlider(rect, snapped, range.TrueMin, range.TrueMax, middleAlignment, label, left, right, roundTo);
+        GUI.enabled = wasEnabled;
+        value = enabled ? AcceptSliderChange(previous, next, snapped, roundTo) : previous;
     }
 
     public static void Checkbox(Listing_Standard list, string labelKey, ref bool value, string tipKey = null, bool enabled = true)
@@ -191,14 +206,7 @@ public static class SettingsUi
     {
         string label = labelFmt != null ? labelFmt(value) : labelKey.Translate(value);
         Rect r = list.GetRect(Row);
-        float previous = value;
-        bool wasEnabled = GUI.enabled;
-        GUI.enabled = wasEnabled && enabled;
-        Widgets.HorizontalSlider(r, ref value, range, label, roundTo);
-        GUI.enabled = wasEnabled;
-        value = KeepRounded(previous, value, roundTo);
-        if (!enabled)
-            value = previous;
+        Slider(r, ref value, range, roundTo, label, enabled);
         if (!string.IsNullOrEmpty(tipKey))
             TooltipHandler.TipRegion(r, tipKey.Translate());
         list.Gap(1f);

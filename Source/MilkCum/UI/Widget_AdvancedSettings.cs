@@ -346,32 +346,6 @@ public class Widget_AdvancedSettings
         SettingsUi.Checkbox(list, "MilkCum.EnableSexperienceMilkingXp", ref MilkCumSettings.enableSexperienceMilkingXp, "MilkCum.EnableSexperienceMilkingXpDesc");
         SettingsUi.Checkbox(list, "MilkCum.EnableQuirksLactationBridge", ref MilkCumSettings.enableQuirksLactationBridge, "MilkCum.EnableQuirksLactationBridgeDesc");
         SettingsUi.Checkbox(list, "MilkCum.EnableHotSpringHygieneBonus", ref MilkCumSettings.enableHotSpringHygieneBonus, "MilkCum.EnableHotSpringHygieneBonusDesc");
-        if (ModsConfig.BiotechActive && list.ButtonText("MilkCum.OpenAciSettings".Translate()))
-        {
-            Find.WindowStack.Add(new Window_AciSettings());
-        }
-    }
-
-    private sealed class Window_AciSettings : Window
-    {
-        public Window_AciSettings()
-        {
-            doCloseX = true;
-            doCloseButton = true;
-            absorbInputAroundWindow = true;
-            forcePause = true;
-        }
-        public override Vector2 InitialSize => new Vector2(900f, 700f);
-        public override void DoWindowContents(Rect inRect)
-        {
-            Rect content = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 45f);
-            MilkCum.ACI.Core.Mod.ACIMod.Settings.DoWindowContents(content);
-        }
-        public override void PostClose()
-        {
-            base.PostClose();
-            MilkCum.ACI.Systems.Ideology.PreceptVisibilityManager.Refresh();
-        }
     }
 
     private void DrawRjwBlock(Listing_Standard list)
@@ -408,9 +382,8 @@ public class Widget_AdvancedSettings
         {
             Rect rDeltaS = list.GetRect(SettingsUi.Row);
             Widgets.Label(rDeltaS.LeftHalf(), "MilkCum.RjwSexLactationBoostDeltaS".Translate(MilkCumSettings.rjwSexLactationBoostDeltaS.ToString("F2")));
-            float previousDeltaS = MilkCumSettings.rjwSexLactationBoostDeltaS;
-            float nextDeltaS = Widgets.HorizontalSlider(rDeltaS.RightHalf(), previousDeltaS, 0.05f, 0.5f, true);
-            MilkCumSettings.rjwSexLactationBoostDeltaS = SettingsUi.KeepRounded(previousDeltaS, nextDeltaS, 0f);
+            MilkCumSettings.rjwSexLactationBoostDeltaS = SettingsUi.DrawHorizontalSlider(
+                rDeltaS.RightHalf(), MilkCumSettings.rjwSexLactationBoostDeltaS, 0.05f, 0.5f, true);
             list.Gap(2f);
         }
     }

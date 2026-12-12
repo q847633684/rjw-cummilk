@@ -15,6 +15,7 @@ internal partial class MilkCumSettings : ModSettings
     /// <summary>0=常规(默认) 1=按种族 2=哺乳 3=健康 4=联动。见 记忆库/要点.md。</summary>
     private int mainTabIndex = 0;
     private int subTabIndex = 0;
+    private bool aciSettingsVisible;
     public static IEnumerable<ThingDef> pawnDefs;
     public static IEnumerable<ThingDef> productDefs;
     public static Dictionary<ThingDef, RaceMilkType> defaultMilkProducts;
@@ -33,6 +34,21 @@ internal partial class MilkCumSettings : ModSettings
         raceOverridesWidget?.CommitBuffers();
         advancedSettings?.CommitBuffers();
         MarkCustomIfBuffersChanged(before);
+    }
+
+    internal void RefreshAciPreceptsIfVisible()
+    {
+        if (!aciSettingsVisible)
+            return;
+        aciSettingsVisible = false;
+        MilkCum.ACI.Systems.Ideology.PreceptVisibilityManager.Refresh();
+    }
+
+    void RefreshAciPreceptsIfLeaving()
+    {
+        bool showingAci = mainTabIndex == 4 && subTabIndex == 2 && ModsConfig.BiotechActive;
+        if (aciSettingsVisible && !showingAci)
+            RefreshAciPreceptsIfVisible();
     }
 
     public void DoWindowContents(Rect inRect)
@@ -80,6 +96,7 @@ internal partial class MilkCumSettings : ModSettings
                 CommitUiBuffers();
             contentTop = chipRect.yMax + 3f;
         }
+        RefreshAciPreceptsIfLeaving();
 
         Rect body = new(inRect.x, contentTop, inRect.width, inRect.yMax - contentTop);
         Widgets.DrawMenuSection(body);
@@ -117,11 +134,17 @@ internal partial class MilkCumSettings : ModSettings
             case 3: // 健康：双栏整页滚动
                 advancedSettings.DrawHealthPage(contentRect);
                 break;
-            case 4: // 联动：双栏整页滚动（桥接/RJW | 基因/Dev）
+            case 4: // 联动：桥接 | 体液 | 血统/ACI
                 if (subTabIndex == 1)
                 {
                     cumpilationSettings ??= new Widget_CumpilationSettings();
                     cumpilationSettings.Draw(contentRect);
+                    break;
+                }
+                if (subTabIndex == 2 && ModsConfig.BiotechActive)
+                {
+                    aciSettingsVisible = true;
+                    MilkCum.ACI.Core.Mod.ACIMod.Settings.DoWindowContents(contentRect);
                     break;
                 }
                 genes ??= new List<Gene_MilkTypeData>();
@@ -169,13 +192,22 @@ internal partial class MilkCumSettings : ModSettings
             Lang.Animal.CapitalizeFirst(),
             Lang.Mechanoid.CapitalizeFirst()
         },
-        4 => new List<string>
+        4 => BiotechAciChips(),
+
+        _ => new List<string>()
+    };
+    private static List<string> BiotechAciChips()
+    {
+        var chips = new List<string>
         {
             "MilkCum.SubTab.Bridges".Translate(),
             "MilkCum.SubTab.Fluids".Translate()
-        },
-        _ => new List<string>()
-    };
+        };
+        if (ModsConfig.BiotechActive)
+            chips.Add("MilkCum.SubTab.Aci".Translate());
+        return chips;
+    }
+
     private static IEnumerable<ThingDef> GetMilkablePawns()
     {
         IEnumerable<ThingDef> allDefs = DefDatabase<ThingDef>.AllDefs.Where(x => x.race != null && !x.IsCorpse)

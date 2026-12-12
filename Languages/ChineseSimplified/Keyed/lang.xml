@@ -28,6 +28,7 @@
     <MilkCum.SubTab.RaceOverrides>种族覆盖</MilkCum.SubTab.RaceOverrides>
     <MilkCum.SubTab.Bridges>桥接</MilkCum.SubTab.Bridges>
     <MilkCum.SubTab.Fluids>体液</MilkCum.SubTab.Fluids>
+    <MilkCum.SubTab.Aci>血统/ACI</MilkCum.SubTab.Aci>
     <MilkCum.SubTab.BreastfeedOverview>总览</MilkCum.SubTab.BreastfeedOverview>
     <MilkCum.SubTab.Mastitis>乳腺炎</MilkCum.SubTab.Mastitis>
     <MilkCum.SubTab.DBH>DBH</MilkCum.SubTab.DBH>
@@ -582,7 +583,6 @@
     <MilkCum.EnableDbhHygieneFeedbackDesc>溢奶、漏精与踩到乳汁污物会微幅降低卫生值；淋浴/泡澡大幅提升卫生时顺带洗净体液污渍并减炎。</MilkCum.EnableDbhHygieneFeedbackDesc>
     <MilkCum.EnableDbhSewagePush>DBH 污水管网排污</MilkCum.EnableDbhSewagePush>
     <MilkCum.EnableDbhSewagePushDesc>在接入 DBH 管网的马桶/淋浴进行泄精或清洗时，将未装瓶废液推入污水管网。</MilkCum.EnableDbhSewagePushDesc>
-    <MilkCum.OpenAciSettings>打开 ACI（亲属恋爱与血统基因）设置…</MilkCum.OpenAciSettings>
     <MilkCum.EnableBuiltInPipeSystem>启用内置奶管系统（VEF PipeSystem）</MilkCum.EnableBuiltInPipeSystem>
     <MilkCum.EnableBuiltInPipeSystemDesc>关闭后隐藏本模组内置的奶管/储罐/水龙头建造栏，停用断管警报，并停止挤奶台/床边泵自动入管（适合改用其他管道模组或纯瓶装玩法；已有存档已造建筑不会报错）。</MilkCum.EnableBuiltInPipeSystemDesc>
     <MilkCum.BedsideStationStorageInspect>储存：{0} / {1} 堆</MilkCum.BedsideStationStorageInspect>

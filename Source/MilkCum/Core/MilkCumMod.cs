@@ -52,6 +52,7 @@ public class MilkCumMod : Mod
     public override void WriteSettings()
     {
         Settings?.CommitUiBuffers();
+        Settings?.RefreshAciPreceptsIfVisible();
         // Update 内部已保护 PawnsFinder.AllMaps；主菜单也要刷 CompProperties / TriggerSettingsChanged
         try
         {
