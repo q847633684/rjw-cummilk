@@ -9,12 +9,12 @@ namespace ACI.Systems.Ideology;
 
 public sealed class PreceptHandler
 {
-	private readonly ACI.Core.Utilities.LRUCache<string, bool> _cache;
+	private readonly ACI.Core.Utilities.LRUCache<(int pawnId, string preceptDefName), bool> _cache;
 
 	public PreceptHandler()
 	{
 		GameConstants.Cache.Initialize();
-		_cache = new ACI.Core.Utilities.LRUCache<string, bool>(GameConstants.Cache.MaxPreceptCacheSize);
+		_cache = new ACI.Core.Utilities.LRUCache<(int, string), bool>(GameConstants.Cache.MaxPreceptCacheSize);
 	}
 
 	public bool PawnHasPrecept(Pawn pawn, string preceptDefName)
@@ -23,7 +23,7 @@ public sealed class PreceptHandler
 		{
 			return false;
 		}
-		string key = $"{pawn.thingIDNumber}:{preceptDefName}";
+		var key = (pawn.thingIDNumber, preceptDefName);
 		if (_cache.TryGetValue(key, out var value))
 		{
 			return value;
@@ -39,16 +39,16 @@ public sealed class PreceptHandler
 		{
 			return;
 		}
-		string value = $"{pawn.thingIDNumber}:";
-		List<string> list = new List<string>();
-		foreach (string key in _cache.Keys)
+		int id = pawn.thingIDNumber;
+		List<(int, string)> list = new List<(int, string)>();
+		foreach (var key in _cache.Keys)
 		{
-			if (key.StartsWith(value))
+			if (key.pawnId == id)
 			{
 				list.Add(key);
 			}
 		}
-		foreach (string item in list)
+		foreach (var item in list)
 		{
 			_cache.Remove(item);
 		}
@@ -56,23 +56,18 @@ public sealed class PreceptHandler
 
 	public void CleanupStaleEntries()
 	{
-		HashSet<string> hashSet = PawnsFinder.AllMapsWorldAndTemporary_Alive.Select((Pawn p) => p.thingIDNumber.ToString()).ToHashSet();
-		List<string> list = new List<string>();
-		foreach (string key in _cache.Keys)
+		HashSet<int> aliveIds = PawnsFinder.AllMapsWorldAndTemporary_Alive.Select((Pawn p) => p.thingIDNumber).ToHashSet();
+		List<(int, string)> list = new List<(int, string)>();
+		foreach (var key in _cache.Keys)
 		{
-			int num = key.IndexOf(':');
-			if (num > 0)
+			if (!aliveIds.Contains(key.pawnId))
 			{
-				string item = key.Substring(0, num);
-				if (!hashSet.Contains(item))
-				{
-					list.Add(key);
-				}
+				list.Add(key);
 			}
 		}
-		foreach (string item2 in list)
+		foreach (var item in list)
 		{
-			_cache.Remove(item2);
+			_cache.Remove(item);
 		}
 	}
 

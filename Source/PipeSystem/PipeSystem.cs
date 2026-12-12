@@ -29,7 +29,7 @@ internal static class ApplyPatches
         EventHelper.OnPostLoadLong += ResolveLang;
         EventHelper.OnPostLoadGame += AdjustContainerSize;
         EventHelper.OnPostNewGame += AdjustContainerSize;
-        // 只挂本文件内的管道补丁，禁止 PatchAll 整个 MilkCum 程序集（会与主入口双挂）
+        // 只挂本文件内的管道补丁，禁止 PatchAll 整个 MilkCum 程序集（避免与主入口重复挂载）
         new PatchClassProcessor(Harmony, typeof(Building_Milking_PlaceMilkThing_Patch)).Patch();
         new PatchClassProcessor(Harmony, typeof(ThingWithComps_DrawAt_Patch)).Patch();
         new PatchClassProcessor(Harmony, typeof(Alert_NoStorage_Patch)).Patch();
@@ -39,6 +39,7 @@ internal static class ApplyPatches
 
     private static bool TryRouteBedsidePumpToPipeNet(Pawn wearer, Thing station, Thing thing)
     {
+        if (!BuiltInPipeSystemToggle.IsEnabled) return false;
         if (station?.Map == null || thing?.def == null || !pipeNets.TryGetValue(thing.def, out List<PipeNetDef> allowedNets) || allowedNets.NullOrEmpty())
             return false;
 
@@ -209,6 +210,7 @@ internal static class ApplyPatches
         public static bool Prefix(Building_Milking __instance, ref Thing milkThing)
         {
             if (milkThing == null) return true;
+            if (!BuiltInPipeSystemToggle.IsEnabled) return true;
             if (milkThing.def == EMDefOf.EM_HumanMilk) return true;
             if (milkThing.def?.defName == "Cumpilation_Cum") return true;
             if (milkThing.TryGetComp<CompShowProducer>() is CompShowProducer comp

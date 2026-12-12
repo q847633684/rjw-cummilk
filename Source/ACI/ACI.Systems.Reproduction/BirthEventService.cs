@@ -49,6 +49,14 @@ public static class BirthEventService
 		InvalidateColonistCache();
 	}
 
+	/// <summary>新开局 / 读档：重置进程级通知与殖民者缓存，避免旧档 tick 吞掉新档出生通知。</summary>
+	public static void ResetSessionState()
+	{
+		_lastNotificationTick = -60000;
+		_notifiedBabies.Clear();
+		InvalidateColonistCache();
+	}
+
 	private static void TrySendNotification(Pawn baby, Pawn mother, Pawn father, bool hasStrongBlood, bool hasInbred, bool isMultiGen, bool shouldShow)
 	{
 		if (!shouldShow || _notifiedBabies.Contains(baby.thingIDNumber))

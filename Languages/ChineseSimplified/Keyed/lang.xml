@@ -568,5 +568,5 @@
     <EM.EnableDbhSewagePushDesc>在接入 DBH 管网的马桶/淋浴进行泄精或清洗时，将未装瓶废液推入污水管网。</EM.EnableDbhSewagePushDesc>
     <EM.OpenAciSettings>打开 ACI（亲属恋爱与血统基因）设置…</EM.OpenAciSettings>
     <EM.EnableBuiltInPipeSystem>启用内置奶管系统（VEF PipeSystem）</EM.EnableBuiltInPipeSystem>
-    <EM.EnableBuiltInPipeSystemDesc>关闭后隐藏本模组内置的奶管/储罐/水龙头建造栏并停用断管警报（适合改用其他管道模组或纯瓶装玩法；已有存档已造建筑不会报错）。</EM.EnableBuiltInPipeSystemDesc>
+    <EM.EnableBuiltInPipeSystemDesc>关闭后隐藏本模组内置的奶管/储罐/水龙头建造栏，停用断管警报，并停止挤奶台/床边泵自动入管（适合改用其他管道模组或纯瓶装玩法；已有存档已造建筑不会报错）。</EM.EnableBuiltInPipeSystemDesc>
 </LanguageData>

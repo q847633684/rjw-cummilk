@@ -568,5 +568,5 @@
     <EM.EnableDbhSewagePushDesc>Pushes unbottled waste fluid from toilet/shower deflation and washing into the DBH sewage pipe net.</EM.EnableDbhSewagePushDesc>
     <EM.OpenAciSettings>Open ACI (Consensual Incest &amp; Bloodline) Settings…</EM.OpenAciSettings>
     <EM.EnableBuiltInPipeSystem>Enable built-in milk pipe system (VEF PipeSystem)</EM.EnableBuiltInPipeSystem>
-    <EM.EnableBuiltInPipeSystemDesc>When off, hides this mod's milk pipes/tanks/taps from the Architect menu and disables the disconnected pipe alert (useful if using another pipe mod or bottles only; safe for existing saves).</EM.EnableBuiltInPipeSystemDesc>
+    <EM.EnableBuiltInPipeSystemDesc>When off, hides this mod's milk pipes/tanks/taps from the Architect menu, disables the disconnected pipe alert, and stops milking benches / bedside pumps from auto-routing into the built-in net (useful if using another pipe mod or bottles only; safe for existing saves).</EM.EnableBuiltInPipeSystemDesc>
 </LanguageData>

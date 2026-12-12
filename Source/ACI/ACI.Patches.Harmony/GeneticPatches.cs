@@ -54,37 +54,12 @@ public static class GeneticPatches
         }
     }
 
-    [HarmonyPatch(typeof(World), MethodType.Constructor)]
-    public static class Patch_World_Constructor
-    {
-        public static void Postfix(World __instance)
-        {
-            if (__instance.GetComponent<BloodlineGeneWorldData>() == null)
-            {
-                __instance.components.Add(new BloodlineGeneWorldData(__instance));
-            }
-        }
-    }
-
     [HarmonyPatch(typeof(Pawn), "Destroy")]
     public static class Patch_Pawn_Destroy
     {
         public static void Postfix(Pawn __instance)
         {
             Find.World?.GetComponent<BloodlineGeneWorldData>()?.DeregisterPawn(__instance);
-        }
-    }
-
-    [HarmonyPatch(typeof(Game), "FinalizeInit")]
-    [HarmonyPriority(700)]
-    public static class GameInitializationPatch
-    {
-        public static void Postfix(Game __instance)
-        {
-            if (__instance.GetComponent<BirthProcessorComponent>() == null)
-            {
-                __instance.components.Add(new BirthProcessorComponent(__instance));
-            }
         }
     }
 

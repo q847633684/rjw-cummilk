@@ -43,6 +43,10 @@ public static class EqualMilking
             if (ns == "MilkCum.RJW" || ns.StartsWith("MilkCum.RJW.")
                 || ns == "MilkCum.Integrations" || ns.StartsWith("MilkCum.Integrations."))
                 continue;
+            // ACI C# 编进主 DLL，但 XML 仅 Biotech 加载；无 Biotech 时跳过 ACI / RJW 血统补丁
+            if (!ModsConfig.BiotechActive
+                && (ns == "ACI" || ns.StartsWith("ACI.") || ns == "RimJobWorld_Integration" || ns.StartsWith("RimJobWorld_Integration.")))
+                continue;
             // CompMilkable_Patch 改为手动 Apply（避免 Active 继承导致 PatchAll 目标 null）
             if (type == typeof(CompMilkable_Patch))
                 continue;

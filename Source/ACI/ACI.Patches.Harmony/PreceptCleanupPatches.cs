@@ -21,8 +21,7 @@ public static class PreceptCleanupPatches
 		}
 	}
 
-	[HarmonyPatch(typeof(Ideo), "AddPrecept")]
-	[HarmonyPatch(new Type[]
+	[HarmonyPatch(typeof(Ideo), "AddPrecept", new Type[]
 	{
 		typeof(Precept),
 		typeof(bool),

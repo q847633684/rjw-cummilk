@@ -70,69 +70,89 @@ public partial class CompEquallyMilkable : CompMilkable
             return 0f;
         }
         float remaining = amount;
-        // 健康对优先于病对（乳腺炎 Part），同档再按总满度；同对内仍按满度选侧
-        var byPair = entries.GroupBy(e => e.PairIndex)
-            .OrderBy(g =>
-            {
-                string anyKey = g.First().Key;
-                string poolKey = ExtensionHelper.GetPoolKeyFromSideKey(anyKey);
-                BodyPartRecord part = Pawn.GetPartForPoolKey(poolKey);
-                return Pawn.GetMilkFlowMultiplierFromConditions(part) < 0.999f ? 1 : 0;
-            })
-            .ThenByDescending(g => g.Sum(e => GetFullnessForKey(e.Key)))
-            .ToList();
-        foreach (var group in byPair)
+        // 单对快路径：绝大多数角色只有 1 对乳房，避免每 tick GroupBy/OrderBy/ToList 分配
+        if (entries.Count <= 2
+            && (entries.Count == 1 || (entries.Count == 2 && entries[0].PairIndex == entries[1].PairIndex)))
         {
-            if (remaining <= 0f) break;
-            var list = group.ToList();
-            if (list.Count == 2)
+            remaining = DrainPairEntries(entries, remaining, drainedKeys, drainedAmounts);
+        }
+        else
+        {
+            // 健康对优先于病对（乳腺炎 Part），同档再按总满度；同对内仍按满度选侧
+            var byPair = entries.GroupBy(e => e.PairIndex)
+                .OrderBy(g =>
+                {
+                    string anyKey = g.First().Key;
+                    string poolKey = ExtensionHelper.GetPoolKeyFromSideKey(anyKey);
+                    BodyPartRecord part = Pawn.GetPartForPoolKey(poolKey);
+                    return Pawn.GetMilkFlowMultiplierFromConditions(part) < 0.999f ? 1 : 0;
+                })
+                .ThenByDescending(g => g.Sum(e => GetFullnessForKey(e.Key)))
+                .ToList();
+            foreach (var group in byPair)
             {
-                var leftE = list.FirstOrDefault(e => e.IsLeft);
-                var rightE = list.FirstOrDefault(e => !e.IsLeft);
-                if (string.IsNullOrEmpty(leftE.Key) || string.IsNullOrEmpty(rightE.Key)) continue;
-                float leftF = GetFullnessForKey(leftE.Key);
-                float rightF = GetFullnessForKey(rightE.Key);
-                // 同对内只按满度；左右相等时先左（与性别/变性/无性别种族无关）
-                bool preferLeft = true;
-                bool drainLeftFirst = leftF > rightF || (Mathf.Approximately(leftF, rightF) && preferLeft);
-                string firstKey = drainLeftFirst ? leftE.Key : rightE.Key;
-                string secondKey = drainLeftFirst ? rightE.Key : leftE.Key;
-                float firstF = drainLeftFirst ? leftF : rightF;
-                float secondF = drainLeftFirst ? rightF : leftF;
-                float take1 = Mathf.Min(remaining, firstF);
-                if (take1 > 0f)
-                {
-                    breastFullness[firstKey] = Mathf.Max(0f, firstF - take1);
-                    RecordDrain(firstKey, take1, drainedKeys, drainedAmounts);
-                    remaining -= take1;
-                }
-                if (remaining > 0f && secondF > 0f)
-                {
-                    float take2 = Mathf.Min(remaining, secondF);
-                    breastFullness[secondKey] = Mathf.Max(0f, secondF - take2);
-                    RecordDrain(secondKey, take2, drainedKeys, drainedAmounts);
-                    remaining -= take2;
-                }
-            }
-            else
-            {
-                foreach (var e in list)
-                {
-                    if (remaining <= 0f || string.IsNullOrEmpty(e.Key)) continue;
-                    float f = GetFullnessForKey(e.Key);
-                    float take = Mathf.Min(remaining, f);
-                    if (take > 0f)
-                    {
-                        breastFullness[e.Key] = Mathf.Max(0f, f - take);
-                        RecordDrain(e.Key, take, drainedKeys, drainedAmounts);
-                        remaining -= take;
-                    }
-                }
+                if (remaining <= 0f) break;
+                remaining = DrainPairEntries(group.ToList(), remaining, drainedKeys, drainedAmounts);
             }
         }
         SyncLeftRightFromBreastFullness();
         SyncBaseFullness();
         return amount - remaining;
+    }
+
+    /// <summary>同对（或单侧）按满度扣减；返回剩余未扣量。</summary>
+    float DrainPairEntries(IReadOnlyList<BreastPoolEntry> list, float remaining, List<string> drainedKeys, Dictionary<string, float> drainedAmounts)
+    {
+        if (list == null || list.Count == 0 || remaining <= 0f) return remaining;
+        if (list.Count == 2)
+        {
+            BreastPoolEntry leftE = default;
+            BreastPoolEntry rightE = default;
+            bool hasLeft = false, hasRight = false;
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i].IsLeft) { leftE = list[i]; hasLeft = true; }
+                else { rightE = list[i]; hasRight = true; }
+            }
+            if (!hasLeft || !hasRight || string.IsNullOrEmpty(leftE.Key) || string.IsNullOrEmpty(rightE.Key))
+                return remaining;
+            float leftF = GetFullnessForKey(leftE.Key);
+            float rightF = GetFullnessForKey(rightE.Key);
+            bool drainLeftFirst = leftF > rightF || Mathf.Approximately(leftF, rightF);
+            string firstKey = drainLeftFirst ? leftE.Key : rightE.Key;
+            string secondKey = drainLeftFirst ? rightE.Key : leftE.Key;
+            float firstF = drainLeftFirst ? leftF : rightF;
+            float secondF = drainLeftFirst ? rightF : leftF;
+            float take1 = Mathf.Min(remaining, firstF);
+            if (take1 > 0f)
+            {
+                breastFullness[firstKey] = Mathf.Max(0f, firstF - take1);
+                RecordDrain(firstKey, take1, drainedKeys, drainedAmounts);
+                remaining -= take1;
+            }
+            if (remaining > 0f && secondF > 0f)
+            {
+                float take2 = Mathf.Min(remaining, secondF);
+                breastFullness[secondKey] = Mathf.Max(0f, secondF - take2);
+                RecordDrain(secondKey, take2, drainedKeys, drainedAmounts);
+                remaining -= take2;
+            }
+            return remaining;
+        }
+        for (int i = 0; i < list.Count; i++)
+        {
+            var e = list[i];
+            if (remaining <= 0f || string.IsNullOrEmpty(e.Key)) continue;
+            float f = GetFullnessForKey(e.Key);
+            float take = Mathf.Min(remaining, f);
+            if (take > 0f)
+            {
+                breastFullness[e.Key] = Mathf.Max(0f, f - take);
+                RecordDrain(e.Key, take, drainedKeys, drainedAmounts);
+                remaining -= take;
+            }
+        }
+        return remaining;
     }
 
     static void RecordDrain(string key, float take, List<string> drainedKeys, Dictionary<string, float> drainedAmounts)

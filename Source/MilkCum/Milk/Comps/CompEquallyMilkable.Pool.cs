@@ -151,7 +151,8 @@ public partial class CompEquallyMilkable : CompMilkable
         if (ready)
         {
             fullness = Mathf.Max(1f, cur);
-            scale = 1f;
+            // 小容量抬写到 1f 时 scale=cur，避免外部按基类比例分次扣减时多扣池量
+            scale = cur < 1f ? cur : 1f;
         }
         else
         {

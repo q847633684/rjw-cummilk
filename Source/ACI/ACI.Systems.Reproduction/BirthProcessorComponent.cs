@@ -66,11 +66,9 @@ public class BirthProcessorComponent : GameComponent
 
 	private void ProcessSingleBirth(PendingBirthProcessing pending)
 	{
-		Pawn pawn = FindPawnById(pending.babyId);
+		FindBirthPawns(pending.babyId, pending.motherId, pending.fatherId, out Pawn pawn, out Pawn mother, out Pawn father);
 		if (pawn != null && !pawn.Dead)
 		{
-			Pawn mother = FindPawnById(pending.motherId);
-			Pawn father = FindPawnById(pending.fatherId);
 			BirthManager birthManager = ACIMod.BirthManager;
 			ACIModSettings settings = ACIMod.Settings;
 			birthManager.ProcessBabyGenes(pawn, mother, father, settings.enableBirthNotifications, settings.enableMoodThoughts);
@@ -105,17 +103,45 @@ public class BirthProcessorComponent : GameComponent
 		if (Scribe.mode == LoadSaveMode.LoadingVars)
 		{
 			_pendingProcessing = new ConcurrentQueue<PendingBirthProcessing>(list ?? new List<PendingBirthProcessing>());
-			_processedBabies = new ConcurrentDictionary<int, bool>((list2 ?? new List<int>()).Take(GameConstants.Cache.MaxBirthCacheSize).ToDictionary((int id) => id, (int _) => true));
+			_processedBabies = new ConcurrentDictionary<int, bool>();
+			if (list2 != null)
+			{
+				foreach (int id in list2.Distinct().Take(GameConstants.Cache.MaxBirthCacheSize))
+					_processedBabies.TryAdd(id, value: true);
+			}
 		}
 	}
 
 	private static Pawn? FindPawnById(int id)
 	{
-		if (id <= 0)
+		if (id <= 0) return null;
+		foreach (Pawn p in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
 		{
-			return null;
+			if (p != null && p.thingIDNumber == id)
+				return p;
 		}
-		return PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead.FirstOrDefault((Pawn p) => p != null && p.thingIDNumber == id);
+		return null;
+	}
+
+	/// <summary>一次遍历同时匹配 baby / mother / father，避免出生处理扫三遍全表。</summary>
+	private static void FindBirthPawns(int babyId, int motherId, int fatherId, out Pawn baby, out Pawn mother, out Pawn father)
+	{
+		baby = null;
+		mother = null;
+		father = null;
+		bool needBaby = babyId > 0;
+		bool needMother = motherId > 0;
+		bool needFather = fatherId > 0;
+		if (!needBaby && !needMother && !needFather) return;
+		foreach (Pawn p in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
+		{
+			if (p == null) continue;
+			int id = p.thingIDNumber;
+			if (needBaby && id == babyId) { baby = p; needBaby = false; }
+			else if (needMother && id == motherId) { mother = p; needMother = false; }
+			else if (needFather && id == fatherId) { father = p; needFather = false; }
+			if (!needBaby && !needMother && !needFather) break;
+		}
 	}
 
 	public void Reset()
