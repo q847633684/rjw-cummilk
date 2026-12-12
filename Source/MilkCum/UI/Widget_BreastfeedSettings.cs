@@ -30,41 +30,40 @@ public class Widget_BreastfeedSettings
     /// <summary>切页或关窗时收口哺乳页数字缓冲，并钳到可用范围。</summary>
     internal void CommitBuffers()
     {
-        MilkCumSettings.nutritionToEnergyFactor = ReadCommitted(bufferEnergy, MilkCumSettings.nutritionToEnergyFactor, 1f, 100f, belowMinUsesFallback: false);
-        MilkCumSettings.breastfeedTime = ReadCommitted(bufferTime, MilkCumSettings.breastfeedTime, 1f, 300f, belowMinUsesFallback: true);
+        MilkCumSettings.nutritionToEnergyFactor = ReadCommitted(bufferEnergy, MilkCumSettings.nutritionToEnergyFactor, lastEnergy, 1f, 100f, belowMinUsesFallback: false);
+        MilkCumSettings.breastfeedTime = ReadCommitted(bufferTime, MilkCumSettings.breastfeedTime, lastTime, 1f, 300f, belowMinUsesFallback: true);
         if (animalBreastfeed != null)
-            animalBreastfeed.BabyAge = ReadCommitted(bufferAnimalBabyAge, animalBreastfeed.BabyAge, 0f, 0.2f, belowMinUsesFallback: false);
+            animalBreastfeed.BabyAge = ReadCommitted(bufferAnimalBabyAge, animalBreastfeed.BabyAge, lastAnimalBabyAge, 0f, 0.2f, belowMinUsesFallback: false);
         if (mechanoidBreastfeed != null)
-            mechanoidBreastfeed.BabyAge = ReadCommitted(bufferMechBabyAge, mechanoidBreastfeed.BabyAge, 0f, 99999f, belowMinUsesFallback: false);
-        Resync(ref bufferEnergy, ref lastEnergy, MilkCumSettings.nutritionToEnergyFactor);
-        Resync(ref bufferTime, ref lastTime, MilkCumSettings.breastfeedTime);
-        if (animalBreastfeed != null)
-            Resync(ref bufferAnimalBabyAge, ref lastAnimalBabyAge, animalBreastfeed.BabyAge);
-        if (mechanoidBreastfeed != null)
-            Resync(ref bufferMechBabyAge, ref lastMechBabyAge, mechanoidBreastfeed.BabyAge);
+            mechanoidBreastfeed.BabyAge = ReadCommitted(bufferMechBabyAge, mechanoidBreastfeed.BabyAge, lastMechBabyAge, 0f, 99999f, belowMinUsesFallback: false);
+        bufferEnergy = null;
+        bufferTime = null;
+        bufferAnimalBabyAge = null;
+        bufferMechBabyAge = null;
+        lastEnergy = float.NaN;
+        lastTime = float.NaN;
+        lastAnimalBabyAge = float.NaN;
+        lastMechBabyAge = float.NaN;
     }
 
-    static float ReadCommitted(string buffer, float current, float min, float fallback, bool belowMinUsesFallback)
+    static float ReadCommitted(string buffer, float current, float lastSynced, float min, float fallback, bool belowMinUsesFallback)
     {
         float value = current;
-        if (!string.IsNullOrWhiteSpace(buffer)
-            && (float.TryParse(buffer, out float parsed) || float.TryParse(buffer, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out parsed)))
+        bool liveStillMatchesBuffer = float.IsNaN(lastSynced) || Mathf.Approximately(current, lastSynced);
+        if (liveStillMatchesBuffer
+            && !string.IsNullOrWhiteSpace(buffer)
+            && (float.TryParse(buffer, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float parsed)
+                || float.TryParse(buffer, out parsed)))
         {
             value = parsed;
         }
         if (float.IsNaN(value) || float.IsInfinity(value))
             return fallback;
+        if (belowMinUsesFallback && value <= 0f)
+            return fallback;
         if (value < min)
-            return belowMinUsesFallback ? fallback : min;
+            return min;
         return value;
-    }
-
-    static void Resync(ref string buffer, ref float lastSynced, float value)
-    {
-        if (buffer == null)
-            return;
-        buffer = value.ToString();
-        lastSynced = value;
     }
 
     /// <summary>外部改值（预设/重置）后重拉 buffer；玩家输入时 last 与 value 同步，不会打断编辑。</summary>
@@ -119,7 +118,7 @@ public class Widget_BreastfeedSettings
 
         SyncBuffer(ref bufferTime, ref lastTime, MilkCumSettings.breastfeedTime);
         Widgets.TextFieldNumericLabeled(list.GetRect(SettingsUi.Row), Lang.Join(Lang.Breastfeed, Lang.Time),
-            ref MilkCumSettings.breastfeedTime, ref bufferTime, 1f);
+            ref MilkCumSettings.breastfeedTime, ref bufferTime, 0f);
         lastTime = MilkCumSettings.breastfeedTime;
 
         list.End();

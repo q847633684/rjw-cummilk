@@ -242,11 +242,11 @@ public class ACIModSettings : ModSettings
     {
         Rect rect = listing.GetRect(30f);
         Text.Anchor = TextAnchor.MiddleLeft;
-        Widgets.Label(rect.LeftPart(0.5f), label);
+        Widgets.Label(rect.LeftPart(0.3f), label);
         if (tooltip != null)
-            TooltipHandler.TipRegion(rect.LeftPart(0.5f), tooltip);
+            TooltipHandler.TipRegion(rect.LeftPart(0.3f), tooltip);
         Text.Anchor = TextAnchor.UpperLeft;
-        MilkCum.UI.SettingsUi.Slider(rect.RightPart(0.5f), ref value, new FloatRange(min, max), 0.01f, middleAlignment: true);
+        MilkCum.UI.SettingsUi.Slider(rect.RightPart(0.7f), ref value, new FloatRange(min, max), 0.01f, middleAlignment: true);
         listing.Gap(listing.verticalSpacing);
     }
 
