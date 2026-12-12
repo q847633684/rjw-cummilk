@@ -100,6 +100,8 @@
 	<ThingDef ParentName="EM_FuckMachineBase">
 		<!-- 保留旧 Cumpilation defName，供 Fluids 等外部模组直接识别（方案 B） -->
 		<defName>chair_with_cumbucket</defName>
+		<!-- uiOrder / StyleDominance：供 Fluids Buildings_Cum 补丁 Replace/Remove，避免打空报错 -->
+		<uiOrder>2430</uiOrder>
 		<label>saddle mount stimulator</label>
 		<description>A padded saddle mount with a fixed phallus. Choose orifice (vagina or anus when available); plugs and chastity block the sealed side. Supports gentle/normal/force intensity like a milking spot. Has a drain-only tank: drains cumflation into stored cum bottles and collects girl cum on climax. Cannot inject (injection is on the autochair).</description>
 		<graphicData>
@@ -117,6 +119,7 @@
 			<WorkToBuild>800</WorkToBuild>
 			<Mass>12</Mass>
 			<Beauty>2</Beauty>
+			<StyleDominance>0</StyleDominance>
 		</statBases>
 		<stuffCategories>
 			<li>Fabric</li>
@@ -173,6 +176,7 @@
 	<ThingDef ParentName="EM_FuckMachineBase">
 		<!-- 保留旧 Cumpilation defName，供 Fluids 等外部模组直接识别（方案 B） -->
 		<defName>autochair_with_cumtank</defName>
+		<uiOrder>2440</uiOrder>
 		<label>autochair mount stimulator</label>
 		<description>A restrained powered chair with dual phalluses and an integrated tank. Supports single or dual-orifice (vagina + anus) mode and switches between Inject (consume stored cum bottles to inflate/stuff, controlled by producer's consumer list) and Drain (deflate cumflation into stored cum bottles). When Equal Milking's girl-cum pack is active, also collects girl cum on climax (collect only — not injectable). Does not milk breasts.</description>
 		<graphicData>
@@ -190,6 +194,7 @@
 			<WorkToBuild>1500</WorkToBuild>
 			<Mass>20</Mass>
 			<Beauty>6</Beauty>
+			<StyleDominance>0</StyleDominance>
 		</statBases>
 		<stuffCategories>
 			<li>Fabric</li>
@@ -258,6 +263,7 @@
 	<!-- 凳式：仅泻精储位（单孔，无强度，不耗电）。defName 保持旧 Cumpilation 名。 -->
 	<ThingDef ParentName="EM_FuckMachineBase">
 		<defName>stool_with_cumbucket</defName>
+		<uiOrder>2420</uiOrder>
 		<label>drain stool</label>
 		<description>A simple stool with a fixed phallus and a cum bottle tank beneath it. Choose one orifice (vagina or anus when available). Sit to drain your cumflation into stored cum bottles. Cannot inject, no girl-cum collection. Manual use, no power.</description>
 		<graphicData>
@@ -288,6 +294,7 @@
 			<WorkToBuild>650</WorkToBuild>
 			<Mass>11</Mass>
 			<Beauty>-5</Beauty>
+			<StyleDominance>0</StyleDominance>
 			<Comfort>0.4</Comfort>
 		</statBases>
 		<stuffCategories>

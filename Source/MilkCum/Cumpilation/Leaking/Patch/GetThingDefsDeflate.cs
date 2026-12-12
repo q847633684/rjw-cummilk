@@ -18,11 +18,19 @@ namespace Cumpilation.Leaking
     [StaticConstructorOnStartup]
     public static class ThingDefsDeflate
     {
+        public static List<ThingDef> bucketDefs = new List<ThingDef>();
         public static List<ThingDef> cleanDefs = new List<ThingDef>();
 
         static ThingDefsDeflate()
         {
+            GetThingDefsBucket();
             GetThingDefsClean();
+        }
+
+        public static void GetThingDefsBucket()
+        {
+            foreach (ThingDef thingDef in DefDatabase<ThingDef>.AllDefs.Where(x => x.HasComp<Comp_DeflateBucket>()))
+                bucketDefs.Add(thingDef);
         }
 
         public static void GetThingDefsClean()

@@ -9,6 +9,8 @@ namespace Cumpilation.Leaking
     public class Settings : ModSettings
     {
         public static bool EnableFilthGeneration = true;
+        /// <summary>Fluids CumpilationSettingsOverride 会写此字段；本模可选自动泄入精液桶。</summary>
+        public static bool EnableAutoDeflateBucket = false;
         public static bool EnableAutoDeflateClean = false;
         public static bool EnableAutoDeflateDirty = false;
         public static bool EnablePrivacy = true;

@@ -15,11 +15,23 @@ namespace Cumpilation.Leaking
 		{
 			if (pawn.TryGetComp(out Comp_SealCum comp) && !comp.CanStartDeflateJob())
 				return null;
+			if (Settings.EnableAutoDeflateBucket && TryFindBucketFor(pawn, out Thing bucket))
+				return JobMaker.MakeJob(DefOfs.DeflateBucket, bucket);
 			if (Settings.EnableAutoDeflateClean && TryFindCleanFor(pawn, out Thing clean))
 				return JobMaker.MakeJob(DefOfs.DeflateClean, clean);
 			if (Settings.EnableAutoDeflateDirty && TryFindDirtyFor(pawn, out IntVec3 cell))
 				return JobMaker.MakeJob(DefOfs.DeflateDirty, cell);
 			return null;
+		}
+
+		private bool TryFindBucketFor(Pawn pawn, out Thing thing)
+		{
+			return TryFindDeflateTarget(
+				pawn,
+				ThingDefsDeflate.bucketDefs,
+				extraValidator: null,
+				t => (t.TryGetComp<Comp_DeflateBucket>()?.deflateMult ?? 1f) * 100f,
+				out thing);
 		}
 
 		private bool TryFindCleanFor(Pawn pawn, out Thing thing)
