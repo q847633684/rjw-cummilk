@@ -119,21 +119,50 @@ public static class Need_Food_Patch
     }
 }
 
-/// <summary>泌乳扩容时突破原版熟食 maxNumToIngestAtOnce=1，单次可连吃多份填胃（不含酒/药/零食）。</summary>
+/// <summary>泌乳连吃过滤：非药物、一次限 1 份的正餐/瓶装奶（单份营养≥0.45），且有胃扩容。</summary>
+static class LactationMealIngest
+{
+    public static bool AllowsMultiMeal(Pawn ingester, ThingDef def, float singleFoodNutrition)
+    {
+        if (ingester?.needs?.food == null || def?.ingestible == null) return false;
+        if (def.IsDrug) return false;
+        if (def.ingestible.maxNumToIngestAtOnce != 1) return false;
+        if (singleFoodNutrition < 0.45f) return false;
+        var milkable = ingester.CompMilkCumMilkable();
+        return milkable != null && milkable.LactationFoodMaxBonus > 1E-4f;
+    }
+}
+
+/// <summary>找食物：突破 maxNumToIngestAtOnce=1，可抱走多份。</summary>
 [HarmonyPatch(typeof(FoodUtility), nameof(FoodUtility.WillIngestStackCountOf))]
 public static class FoodUtility_WillIngestStackCountOf_Patch
 {
     [HarmonyPostfix]
     public static void Postfix(Pawn ingester, ThingDef def, float singleFoodNutrition, ref int __result)
     {
-        if (ingester?.needs?.food == null || def?.ingestible == null) return;
-        // 仅正餐/瓶装奶：排除药物与酒水；原版限制一次 1 份且单份营养够一顿
-        if (def.IsDrug) return;
-        if (def.ingestible.maxNumToIngestAtOnce != 1) return;
-        if (singleFoodNutrition < 0.45f) return;
-        var milkable = ingester.CompMilkCumMilkable();
-        if (milkable == null || milkable.LactationFoodMaxBonus <= 1E-4f) return;
+        if (!LactationMealIngest.AllowsMultiMeal(ingester, def, singleFoodNutrition)) return;
         int wanted = Mathf.FloorToInt(ingester.needs.food.NutritionWanted / singleFoodNutrition);
         __result = Mathf.Max(__result, Mathf.Clamp(wanted, 1, PoolModelConstants.LactationMaxMealsAtOnce));
+    }
+}
+
+/// <summary>
+/// 坐下结算：原版 IngestedCalculateAmounts 会再 Min(numTaken, maxNumToIngestAtOnce)，
+/// 不补则抱走 2~3 份却只吃 1 份、余量扔桌上。
+/// </summary>
+[HarmonyPatch(typeof(Thing), "IngestedCalculateAmounts")]
+public static class Thing_IngestedCalculateAmounts_Patch
+{
+    [HarmonyPostfix]
+    public static void Postfix(Thing __instance, Pawn ingester, float nutritionWanted, ref int numTaken, ref float nutritionIngested)
+    {
+        if (__instance?.def == null) return;
+        float single = __instance.def.ingestible?.CachedNutrition ?? 0f;
+        if (!LactationMealIngest.AllowsMultiMeal(ingester, __instance.def, single)) return;
+        int allowed = Mathf.Min(__instance.stackCount,
+            Mathf.Clamp(Mathf.FloorToInt(nutritionWanted / single), 1, PoolModelConstants.LactationMaxMealsAtOnce));
+        if (allowed <= numTaken) return;
+        numTaken = allowed;
+        nutritionIngested = numTaken * single;
     }
 }

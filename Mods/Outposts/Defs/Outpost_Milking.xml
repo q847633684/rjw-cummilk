@@ -24,10 +24,11 @@
 						</AmountsPerSkills>
 					</li>
 					<li>
+						<!-- 1 瓶人奶 ≈ 原版牛奶 10~17 倍营养/市价；技能系数压到约 0.4，避免每季海量白送 -->
 						<Thing>MilkCum_HumanMilk</Thing>
 						<AmountsPerSkills>
-							<Animals>3</Animals>
-							<Medicine>1</Medicine>
+							<Animals>0.3</Animals>
+							<Medicine>0.1</Medicine>
 						</AmountsPerSkills>
 					</li>
 				</ResultOptions>
