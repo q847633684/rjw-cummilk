@@ -15,7 +15,7 @@ public static class RJWSexAndFertility
 {
     private const float SexSatisfactionBonusAfterNursing = 0.06f;
 
-    /// <summary>3.2：性交后为泌乳者增加少量池进水（若设置开启）。会抬 L，默认关。</summary>
+    /// <summary>3.2：性交后为泌乳者增加少量回乳储备 U（若设置开启）。不抬 Severity，默认关。</summary>
     public static void ApplyPostSexLactationBoost(Pawn pawn)
     {
         if (pawn?.health?.hediffSet == null || !EqualMilkingSettings.rjwSexAddsLactationBoost
@@ -26,9 +26,9 @@ public static class RJWSexAndFertility
         {
             if (c is HediffComp_EqualMilkingLactating comp)
             {
-                // 生理性刺激：不乘催乳素药物耐受，仅种族倍率
+                // 生理性刺激：不乘催乳素药物耐受，仅种族倍率。只加 U。
                 float deltaS = EqualMilkingSettings.rjwSexLactationBoostDeltaS * EqualMilkingSettings.GetRaceDrugDeltaSMultiplier(pawn);
-                comp.AddFromDrug(deltaS);
+                comp.AddReserveDays(deltaS / 0.5f);
                 break;
             }
         }

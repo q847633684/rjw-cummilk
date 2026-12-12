@@ -6,7 +6,7 @@ using Verse;
 
 namespace MilkCum.Milk.Comps;
 
-/// <summary>药物诱发泌乳时的能力增益。capMods 由设置与驱动(Drive)动态计算，对意识/操纵/移动均加 offset，与流速、剩余时间同源。</summary>
+/// <summary>药物诱发泌乳时的能力增益。capMods 由设置与产量倍率 yieldMult(Severity) 动态计算。</summary>
 public class Hediff_LactatingGain : HediffWithComps
 {
     private HediffStage _stage;
@@ -20,10 +20,12 @@ public class Hediff_LactatingGain : HediffWithComps
             float gainOffset = 0f;
             if (EqualMilkingSettings.lactatingGainEnabled && EqualMilkingSettings.lactatingGainCapModPercent > 0f)
             {
-                float L = pawn?.LactatingHediffComp()?.CurrentLactationAmount ?? 0f;
-                float drive = EqualMilkingSettings.GetEffectiveDrive(L);
+                float severity = pawn?.LactatingHediffComp()?.Parent?.Severity
+                    ?? pawn?.LactatingHediffComp()?.CurrentLactationAmount
+                    ?? 0f;
+                float yield = MilkCum.Milk.Data.LactationHormoneMath.YieldMult(severity);
                 float pct = UnityEngine.Mathf.Clamp(EqualMilkingSettings.lactatingGainCapModPercent, 0f, 0.20f);
-                gainOffset = pct * drive;
+                gainOffset = pct * yield;
             }
             if (_capMods == null)
             {

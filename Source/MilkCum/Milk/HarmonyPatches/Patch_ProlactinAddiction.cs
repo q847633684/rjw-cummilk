@@ -2,7 +2,6 @@
 using HarmonyLib;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
-using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
 using MilkCum.Milk.World;
 using RimWorld;
@@ -11,7 +10,7 @@ using Verse;
 
 namespace MilkCum.Milk.HarmonyPatches;
 
-/// <summary>设计原则 1：耐受/成瘾交给原版。本补丁仅挂接服用催乳剂后的「水池模型」逻辑（移除刚加的 Lactating、入队延迟、AddFromDrug）；成瘾判定与概率、耐受增减由原版 ChemicalDef + CompProperties_Drug + outcomeDoers/SeverityPerDay 驱动，此处不手写。</summary>
+/// <summary>设计原则 1：耐受/成瘾交给原版。本补丁仅挂接服用催乳剂后的激素层逻辑（移除刚加的 Lactating、入队延迟、写入 Severity 与 U）；成瘾判定与概率、耐受增减由原版 ChemicalDef + CompProperties_Drug + outcomeDoers/SeverityPerDay 驱动，此处不手写。</summary>
 public static class ProlactinAddictionPatch
 {
     public static void ApplyIfPossible(HarmonyLib.Harmony harmony)
@@ -50,6 +49,7 @@ public static class ProlactinAddictionPatch
                 if (c is HediffComp_EqualMilkingLactating lc)
                 {
                     lc.ClearPendingDrugMerge();
+                    lc.MarkExistedBeforeIngest();
                     break;
                 }
         }
@@ -90,45 +90,40 @@ public static class ProlactinAddictionPatch
             // 与耐受退回同口径：多份吞服时乘 ingestedCount
             float rawSeverity = giveHediff.severity * Mathf.Max(1, ingestedCount);
 
-            // 已在产奶（L>ε）时再次注射：直接生效，不走吸收延迟。
-            // TryMergeWith 已按 actualMergedSeverity 进水；此处用 targetΔs−actual 校正，且 L 不低于补药前 lBefore。
+            // 已在泌乳时再次注射：直接生效，不走吸收延迟。U 只在此处加一次。
             HediffComp_EqualMilkingLactating lactComp = null;
             if (hediff.comps != null)
                 foreach (var c in hediff.comps)
                     if (c is HediffComp_EqualMilkingLactating lc) { lactComp = lc; break; }
-            if (lactComp != null && lactComp.CurrentLactationAmount > PoolModelConstants.LactationEndEpsilon)
+            bool ignoreTolerance = giveHediff.toleranceChemical == null;
+            if (lactComp != null && lactComp.ConsumeExistedBeforeIngest())
             {
-                float deltaS = rawSeverity * EqualMilkingSettings.GetProlactinToleranceFactor(tBefore) * EqualMilkingSettings.GetRaceDrugDeltaSMultiplier(pawn);
-                // 有刚发生的合并：按 actual 校正；否则视为 L 侧尚未进水，整份 Δs 补入
-                if (!lactComp.TryConsumePendingDrugMerge(out float actualMerged, out float lBefore))
-                {
-                    actualMerged = 0f;
-                    lBefore = lactComp.CurrentLactationAmount;
-                }
-                float correction = LactationAmountMath.DrugCorrectionDeltaS(deltaS, actualMerged);
-                lactComp.AddFromDrug(correction);
-                lactComp.EnsureLactationAtLeast(lBefore);
+                float deltaU = EqualMilkingSettings.ComputeDoseReserveDays(pawn, rawSeverity, tBefore, ignoreTolerance);
+                lactComp.ApplyExistingDose(rawSeverity, deltaU);
                 WorldComponent_EqualMilkingAbsorptionDelay.ApplyProlactinMoodEffects(pawn, rawSeverity);
                 return;
             }
 
-            // 水池模型吸收延迟：先移除刚加的 Lactating，到点时再挂并 AddFromDrug(Δs, t_before)
+            // 吸收延迟：先移除刚加的 Lactating，到点时再挂并写入 Severity 与 U。
             pawn.health.RemoveHediff(hediff);
             var world = Find.World;
             var delayComp = world?.GetComponent<WorldComponent_EqualMilkingAbsorptionDelay>();
             if (delayComp != null)
             {
                 int endTick = Find.TickManager.TicksGame + WorldComponent_EqualMilkingAbsorptionDelay.GetAbsorptionDelayTicks(pawn);
-                delayComp.ScheduleLactating(pawn, rawSeverity, endTick, tBefore);
+                delayComp.ScheduleLactating(pawn, rawSeverity, endTick, tBefore, ignoreTolerance);
             }
             else
             {
-                // 无 World 时（如测试）立即生效：Δs = raw × E_tol(t_before)，进水 ΔL = Δs × C_dose。3.3 动物差异化：乘种族药物倍率。
-                float deltaS = rawSeverity * EqualMilkingSettings.GetProlactinToleranceFactor(tBefore) * EqualMilkingSettings.GetRaceDrugDeltaSMultiplier(pawn);
+                float deltaU = EqualMilkingSettings.ComputeDoseReserveDays(pawn, rawSeverity, tBefore, ignoreTolerance);
                 var reapply = pawn.health.GetOrAddHediff(HediffDefOf.Lactating, pawn.GetBreastOrChestPart()) as HediffWithComps;
                 if (reapply?.comps != null)
                     foreach (var c in reapply.comps)
-                        if (c is HediffComp_EqualMilkingLactating comp) { comp.AddFromDrug(deltaS); break; }
+                        if (c is HediffComp_EqualMilkingLactating comp)
+                        {
+                            comp.ApplySettledDose(rawSeverity, deltaU, newlyCreated: !comp.ReserveInitialized);
+                            break;
+                        }
                 WorldComponent_EqualMilkingAbsorptionDelay.ApplyProlactinMoodEffects(pawn, rawSeverity);
             }
         }

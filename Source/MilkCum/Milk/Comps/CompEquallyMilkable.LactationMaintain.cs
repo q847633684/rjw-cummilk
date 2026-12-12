@@ -17,7 +17,8 @@ public partial class CompEquallyMilkable
         if (pawn.genes?.HasActiveGene(EMDefOf.EM_Permanent_Lactation) == true)
         {
             Hediff lactating = pawn.health.GetOrAddHediff(HediffDefOf.Lactating, pawn.GetBreastOrChestPart());
-            lactating.Severity = Mathf.Max(lactating.Severity, 0.9999f);
+            if (lactating.Severity < 0.5f)
+                lactating.Severity = 0.5f;
             return;
         }
         if (!pawn.RaceProps.Humanlike && !pawn.IsMilkable())
@@ -30,8 +31,8 @@ public partial class CompEquallyMilkable
         {
             Hediff lactating = pawn.health.GetOrAddHediff(HediffDefOf.Lactating, pawn.GetBreastOrChestPart());
             // Severity 守卫留在写入侧：判定本身须稳定为真，供免衰减路径识别常开
-            if (lactating.Severity < 1f)
-                lactating.Severity = 1f;
+            if (lactating.Severity < 0.5f)
+                lactating.Severity = 0.5f;
         }
     }
 

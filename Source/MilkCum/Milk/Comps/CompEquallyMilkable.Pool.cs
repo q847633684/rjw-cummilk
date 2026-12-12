@@ -193,6 +193,7 @@ public partial class CompEquallyMilkable : CompMilkable
             total += breastFullness.TryGetValue(e.Key, out float v) ? v : 0f;
         if (total <= 1E-6f) return;
         float take = Mathf.Min(amount, total);
+        float fullnessBefore = total;
         float ratio = (total - take) / total;
         foreach (var e in entries)
         {
@@ -201,6 +202,8 @@ public partial class CompEquallyMilkable : CompMilkable
         }
         if (take > 1E-4f && Find.TickManager != null)
             lastGatheredTick = Find.TickManager.TicksGame;
+        if (take > 1E-4f)
+            Pawn.LactatingHediffComp()?.NotifyCountedDrain(take, fullnessBefore, maxFullness);
         SyncLeftRightFromBreastFullness(entries);
     }
 
@@ -272,11 +275,13 @@ public partial class CompEquallyMilkable : CompMilkable
     {
         if (deltaTicks <= 0) deltaTicks = 60;
         var lactatingComp = Pawn?.LactatingHediffComp();
-        if (lactatingComp == null || lactatingComp.RemainingDays <= 0f) { return; }
-        float currentLactation = lactatingComp.CurrentLactationAmount;
-        if (currentLactation <= 0f) { return; }
+        if (lactatingComp == null) { return; }
+        lactatingComp.EnsureReserveInitialized();
+        if (!lactatingComp.IsPermanentLactation && lactatingComp.RemainingDays <= 0f) { return; }
+        float severity = lactatingComp.Parent?.Severity ?? lactatingComp.CurrentLactationAmount;
+        if (severity <= 0f && !lactatingComp.IsPermanentLactation) { return; }
         float hungerFactor = PawnUtility.BodyResourceGrowthSpeed(Pawn);
-        float drive = EqualMilkingSettings.GetEffectiveDrive(currentLactation);
+        float drive = MilkCum.Milk.Data.LactationHormoneMath.Drive(severity);
         // Conditions 仅按侧乘算（GetConditionsForSide），勿再乘全局 GetMilkFlowMultiplierFromConditions，否则乳腺炎惩罚会平方且拖累健康侧
         LactationPhysiologyHelper.Tick(this, deltaTicks);
         float basePerDay = drive * Mathf.Max(0f, hungerFactor)
@@ -311,7 +316,7 @@ public partial class CompEquallyMilkable : CompMilkable
             lactatingComp.DecayLetdownReflex(deltaTicks / 60f, validKeys);
         }
         if (EqualMilkingSettings.enableToleranceDynamic)
-            lactatingComp.UpdateToleranceDynamic(currentLactation, deltaTicks / 60000f);
+            lactatingComp.UpdateToleranceDynamic(severity, deltaTicks / 60000f);
         // 按对分组、每对 TickGrowth。见 记忆库/逻辑.md。LOD 时合并步进。
         var byPair = entries.GroupBy(e => e.PairIndex).OrderBy(g => g.Key).ToList();
         foreach (var group in byPair)

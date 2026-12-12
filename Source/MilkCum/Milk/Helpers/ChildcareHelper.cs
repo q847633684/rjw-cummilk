@@ -241,10 +241,11 @@ public static class ChildcareHelper
                 }
                 if (milkComp != null && LactationPhysiologyHelper.IsInColostrumPeriod(milkComp))
                     LactationPhysiologyHelper.TryGiveColostrumImmunity(baby, true);
-                // 完整哺乳：抬 S/微幅补 L；充分排空打断退奶/硬憋；刷新未挤计时
+                // 完整哺乳：抬 S；按已有效排空维持回乳储备；刷新未挤计时
                 if (milkComp != null)
                 {
                     pawn.LactatingHediffWithComps()?.OnGathered();
+                    pawn.LactatingHediffComp()?.NotifyCompleteNursingSession();
                     LactationPhysiologyHelper.NotifyGatherIntensity(milkComp, MilkingIntensityMode.Normal, 1f);
                     milkComp.MarkGatheredNow();
                 }

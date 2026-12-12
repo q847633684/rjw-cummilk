@@ -57,9 +57,10 @@ public partial class CompEquallyMilkable : CompMilkable
     /// <param name="drainedAmounts">若非 null，按侧累加本次扣量（便携泵按侧分瓶用）</param>
     /// <returns>实际扣掉的量</returns>
     /// <param name="ignoreBreastLock">密封泵闷渗/泄压时 true，绕过胸部密封拦截。</param>
-    public float DrainForConsume(float amount, List<string> drainedKeys = null, bool ignoreBreastLock = false, Dictionary<string, float> drainedAmounts = null)
+    public float DrainForConsume(float amount, List<string> drainedKeys = null, bool ignoreBreastLock = false, Dictionary<string, float> drainedAmounts = null, bool countAsEmptying = true)
     {
         if (amount <= 0f || Pawn == null) return 0f;
+        float fullnessBefore = Fullness;
         // 胸部密封（关着的带锁泵）禁止常规扣池；临时开锁后 IsBreastChastityLocked=false
         if (!ignoreBreastLock && MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(Pawn)) return 0f;
         breastFullness ??= new Dictionary<string, float>();
@@ -98,7 +99,10 @@ public partial class CompEquallyMilkable : CompMilkable
         }
         SyncLeftRightFromBreastFullness();
         SyncBaseFullness();
-        return amount - remaining;
+        float drained = amount - remaining;
+        if (countAsEmptying && drained > 0f)
+            Pawn.LactatingHediffComp()?.NotifyCountedDrain(drained, fullnessBefore, maxFullness);
+        return drained;
     }
 
     /// <summary>同对（或单侧）按满度扣减；返回剩余未扣量。</summary>
@@ -213,11 +217,11 @@ public partial class CompEquallyMilkable : CompMilkable
         if (milkingSpot != null)
             yieldFactor += milkingSpot.YieldOffset();
         yieldFactor *= LactationSocialHelper.GatherYieldAmbienceMult(pawn, milkingSpot);
-        // AnimalGatherYield 仍封顶在扣掉的池量。产出倍率按 Lactating 层数叠在这之上，可以多于 1 池 1 件。
+        // AnimalGatherYield 仍封顶在扣掉的池量。产出倍率是与 Severity 无关的平坦倍率。
         float effectiveYield = Mathf.Min(drained, drained * Mathf.Max(0f, yieldFactor));
         effectiveYield *= EqualMilkingSettings.GetLactatingStackYieldMultiplier(pawn);
         int num = GenMath.RoundRandom(effectiveYield);
-        // 扣到池即抬 S/补 L（产量取整为 0 也不漏）
+        // 扣到池即抬 S（产量取整为 0 也不漏）
         if (drained > 0f)
             lactHediff?.OnGathered();
         if (num <= 0 && parent.Map != null && effectiveYield < drained)

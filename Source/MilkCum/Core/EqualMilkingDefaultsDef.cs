@@ -6,7 +6,7 @@ namespace MilkCum.Core;
 public class EqualMilkingDefaultsDef : Def
 {
     // 基准泌乳天数（池模型 B_T / B_T_birth）
-    public float baselineMilkDurationDays = 5f;
+    public float baselineMilkDurationDays = 7f;
     public float birthInducedMilkDurationDays = 10f;
     /// <summary>流速倍率；默认 2 = 单次剂量约 1 日灌满。</summary>
     public float defaultFlowMultiplierForHumanlike = 2f;

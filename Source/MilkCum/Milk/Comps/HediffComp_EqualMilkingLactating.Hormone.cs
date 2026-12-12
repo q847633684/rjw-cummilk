@@ -1,0 +1,240 @@
+using MilkCum.Core;
+using MilkCum.Milk.Data;
+using MilkCum.Milk.Helpers;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+public partial class HediffComp_EqualMilkingLactating
+{
+    /// <summary>回乳储备 U（游戏日）。规律有效排空时保持；停止排空后下降。</summary>
+    float weaningReserveDays;
+    /// <summary>最近一次有效排空的 tick。开始泌乳时写入当前 tick，作为维持窗口宽限。</summary>
+    int lastEffectiveEmptyTick = -1;
+    /// <summary>最近一次给药或分娩写入后的储备，回乳后再有效排空时恢复到此值。</summary>
+    float lastGrantedReserve;
+    bool reserveInitialized;
+    bool severityFloorActive;
+    bool wasPermanentBypass;
+    float drainedToday;
+    int drainAccumDay = -1;
+    bool existedBeforeIngest;
+    float severityBeforeLastMerge;
+    float uBeforeLastMerge;
+
+    public bool ReserveInitialized => reserveInitialized;
+    public int LastEffectiveEmptyTick => lastEffectiveEmptyTick;
+    public float WeaningReserveDays => Mathf.Max(0f, weaningReserveDays);
+
+    public bool IsMaintained
+    {
+        get
+        {
+            if (Find.TickManager == null) return false;
+            return LactationHormoneMath.InsideMaintenanceWindow(
+                Find.TickManager.TicksGame, lastEffectiveEmptyTick, MaintenanceWindowDays());
+        }
+    }
+
+    float MaintenanceWindowDays()
+    {
+        bool animal = Pawn?.RaceProps?.Animal == true;
+        float interval = 1f;
+        if (animal && CompEquallyMilkable?.props is CompProperties_Milkable milkProps)
+            interval = milkProps.milkIntervalDays;
+        return LactationHormoneMath.MaintenanceWindowDays(animal, interval);
+    }
+
+    public void EnsureReserveInitialized()
+    {
+        if (reserveInitialized) return;
+        if (weaningReserveDays <= 0f)
+            weaningReserveDays = Mathf.Max(0.01f, EqualMilkingSettings.baselineMilkDurationDays);
+        if (lastGrantedReserve <= 0f)
+            lastGrantedReserve = weaningReserveDays;
+        if (lastEffectiveEmptyTick < 0 && Find.TickManager != null)
+            lastEffectiveEmptyTick = Find.TickManager.TicksGame;
+        if (parent != null && parent.Severity >= 0.5f)
+            severityFloorActive = true;
+        reserveInitialized = true;
+    }
+
+    public void MarkExistedBeforeIngest() => existedBeforeIngest = true;
+
+    public bool ConsumeExistedBeforeIngest()
+    {
+        bool value = existedBeforeIngest;
+        existedBeforeIngest = false;
+        return value;
+    }
+
+    /// <summary>计入有效排空的扣池。空池尝试不刷新维持。</summary>
+    public void NotifyCountedDrain(float drained, float fullnessBefore, float maxFullness)
+    {
+        if (drained <= 0f || fullnessBefore <= 0.01f) return;
+        EnsureReserveInitialized();
+        int now = Find.TickManager?.TicksGame ?? 0;
+        int day = now / 60000;
+        if (day != drainAccumDay)
+        {
+            drainAccumDay = day;
+            drainedToday = 0f;
+        }
+        drainedToday += drained;
+        if (LactationHormoneMath.IsEffectiveEmptying(drainedToday, maxFullness, fullnessBefore, drained))
+            RegisterEffectiveEmptying();
+    }
+
+    /// <summary>完整亲喂会话按已有效排空计。</summary>
+    public void NotifyCompleteNursingSession()
+    {
+        EnsureReserveInitialized();
+        RegisterEffectiveEmptying();
+    }
+
+    void RegisterEffectiveEmptying()
+    {
+        if (Find.TickManager != null)
+            lastEffectiveEmptyTick = Find.TickManager.TicksGame;
+        if (lastGrantedReserve > 0f && weaningReserveDays < lastGrantedReserve)
+            weaningReserveDays = lastGrantedReserve;
+    }
+
+    public void AddReserveDays(float days, bool rememberGrant = false)
+    {
+        EnsureReserveInitialized();
+        weaningReserveDays = Mathf.Max(0f, weaningReserveDays + days);
+        if (rememberGrant && days > 0f)
+            lastGrantedReserve = weaningReserveDays;
+    }
+
+    /// <summary>新挂上或延迟生效的一剂：写入 Severity 与 U。已在泌乳时叠加。</summary>
+    public void ApplySettledDose(float intendedSeverity, float deltaU, bool newlyCreated)
+    {
+        if (parent == null) return;
+        float intended = Mathf.Max(0f, intendedSeverity);
+        if (newlyCreated || !reserveInitialized)
+        {
+            parent.Severity = Mathf.Min(LactationHormoneMath.SeverityCap, intended);
+            if (!reserveInitialized)
+                weaningReserveDays = 0f;
+        }
+        else
+            parent.Severity = LactationHormoneMath.AddSeverity(parent.Severity, intended);
+
+        if (parent.Severity >= 0.5f)
+            severityFloorActive = true;
+        else if (newlyCreated || !reserveInitialized)
+            severityFloorActive = parent.Severity >= 0.5f;
+
+        weaningReserveDays = Mathf.Max(0f, weaningReserveDays) + Mathf.Max(0f, deltaU);
+        lastGrantedReserve = weaningReserveDays;
+        reserveInitialized = true;
+        if (lastEffectiveEmptyTick < 0 && Find.TickManager != null)
+            lastEffectiveEmptyTick = Find.TickManager.TicksGame;
+        if (parent.Severity > LactationHormoneMath.SeverityCap)
+            parent.Severity = LactationHormoneMath.SeverityCap;
+    }
+
+    /// <summary>已在泌乳时的补药：Severity 用服药前剂量严重度，U 只加一次，且不低于补药前。</summary>
+    public void ApplyExistingDose(float intendedSeverity, float deltaU)
+    {
+        if (parent == null) return;
+        EnsureReserveInitialized();
+        bool merged = TryConsumePendingDrugMerge(out _, out float severityBefore, out float uBefore);
+        if (!merged)
+        {
+            severityBefore = parent.Severity;
+            uBefore = weaningReserveDays;
+        }
+        parent.Severity = Mathf.Min(LactationHormoneMath.SeverityCap, severityBefore + Mathf.Max(0f, intendedSeverity));
+        if (parent.Severity < severityBefore)
+            parent.Severity = severityBefore;
+        if (parent.Severity >= 0.5f || severityBefore >= 0.5f)
+            severityFloorActive = true;
+        weaningReserveDays = uBefore + Mathf.Max(0f, deltaU);
+        if (weaningReserveDays < uBefore)
+            weaningReserveDays = uBefore;
+        lastGrantedReserve = weaningReserveDays;
+        reserveInitialized = true;
+    }
+
+    void TickHormoneLayer()
+    {
+        EnsureReserveInitialized();
+        int now = Find.TickManager.TicksGame;
+        bool permanent = IsPermanentLactation;
+        if (wasPermanentBypass && !permanent)
+        {
+            weaningReserveDays = Mathf.Max(0.01f, EqualMilkingSettings.baselineMilkDurationDays);
+            lastGrantedReserve = weaningReserveDays;
+            lastEffectiveEmptyTick = now;
+            cachedWasPermanentLactation = false;
+            Parent?.SetDirty();
+        }
+        wasPermanentBypass = permanent;
+
+        if (permanent)
+        {
+            if (parent.Severity < 0.5f)
+                parent.Severity = 0.5f;
+            severityFloorActive = true;
+            if (!cachedWasPermanentLactation)
+            {
+                cachedWasPermanentLactation = true;
+                Parent?.SetDirty();
+            }
+            bool permanentMaintained = LactationHormoneMath.InsideMaintenanceWindow(
+                now, lastEffectiveEmptyTick, MaintenanceWindowDays());
+            if (!permanentMaintained && parent.Severity > 0.5f)
+                parent.Severity = LactationHormoneMath.FallSeverity(parent.Severity, 200f / 60000f, floorAtAnchor: true);
+            if (parent.Severity < 0.5f)
+                parent.Severity = 0.5f;
+            return;
+        }
+
+        cachedWasPermanentLactation = false;
+        float step = 200f / 60000f;
+        bool maintained = LactationHormoneMath.InsideMaintenanceWindow(now, lastEffectiveEmptyTick, MaintenanceWindowDays());
+        bool hungry = PawnUtility.BodyResourceGrowthSpeed(Pawn) <= 0f;
+        if (!maintained && !hungry)
+        {
+            float undrainedDays = CompEquallyMilkable?.undrainedDayAccum ?? 0f;
+            float stasisAccel = Mathf.Clamp((undrainedDays - 0.5f) * 0.5f, 0f, 1.5f);
+            float infl = 1f;
+            if (EqualMilkingSettings.enableInflammationModel)
+                infl = 1f + EqualMilkingSettings.lactationDecayInflammationEta * Mathf.Max(0f, currentInflammation);
+            weaningReserveDays = LactationHormoneMath.DeclineReserve(weaningReserveDays, step, stasisAccel, infl);
+        }
+        if (!maintained && parent.Severity > 0.5f)
+            parent.Severity = LactationHormoneMath.FallSeverity(parent.Severity, step, severityFloorActive);
+        if (severityFloorActive && parent.Severity < 0.5f)
+            parent.Severity = 0.5f;
+        if (parent.Severity > LactationHormoneMath.SeverityCap)
+            parent.Severity = LactationHormoneMath.SeverityCap;
+        if (weaningReserveDays <= 0f)
+            ResetAndRemoveLactating();
+    }
+
+    void ExposeHormoneData()
+    {
+        Scribe_Values.Look(ref weaningReserveDays, "EM.WeaningReserveDays", 0f);
+        Scribe_Values.Look(ref lastEffectiveEmptyTick, "EM.LastEffectiveEmptyTick", -1);
+        Scribe_Values.Look(ref lastGrantedReserve, "EM.LastGrantedReserve", 0f);
+        Scribe_Values.Look(ref reserveInitialized, "EM.ReserveInitialized", false);
+        Scribe_Values.Look(ref severityFloorActive, "EM.SeverityFloorActive", false);
+        Scribe_Values.Look(ref wasPermanentBypass, "EM.WasPermanentBypass", false);
+        Scribe_Values.Look(ref drainedToday, "EM.DrainedToday", 0f);
+        Scribe_Values.Look(ref drainAccumDay, "EM.DrainAccumDay", -1);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            if (weaningReserveDays <= 0f)
+                weaningReserveDays = Mathf.Max(0.01f, EqualMilkingSettings.baselineMilkDurationDays);
+            if (lastGrantedReserve <= 0f)
+                lastGrantedReserve = weaningReserveDays;
+            reserveInitialized = true;
+            weaningReserveDays = Mathf.Max(0f, weaningReserveDays);
+            drainedToday = Mathf.Max(0f, drainedToday);
+        }
+    }
+}

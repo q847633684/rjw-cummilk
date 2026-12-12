@@ -2,7 +2,6 @@ using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
 using MilkCum.Milk.HarmonyPatches;
 using RimWorld;
-using UnityEngine;
 using Verse;
 
 namespace MilkCum.RJW;
@@ -26,8 +25,8 @@ public static class RjwBirthHelper
                 _lastBirthPoolTick = tick;
                 _lastBirthPoolMotherId = motherId;
                 Hediff lactating = mother.health.GetOrAddHediff(HediffDefOf.Lactating, mother.GetBreastOrChestPart());
-                if (lactating != null)
-                    lactating.Severity = Mathf.Max(lactating.Severity, 0.9999f);
+                if (lactating != null && lactating.Severity < 0.5f)
+                    lactating.Severity = 0.5f;
                 PoolModelBirthHelper.ApplyBirthPoolValues(mother);
                 PawnBodyUtilExtensions.TryGiveFirstLactationBirthMemory(mother);
                 LactationPhysiologyHelper.NotifyBirthLactation(mother);

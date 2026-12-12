@@ -4,7 +4,7 @@ using Verse;
 
 namespace MilkCum.UI;
 
-/// <summary>殖民者列：当前等效剂量（只读，由 L 与公式推导）。</summary>
+/// <summary>殖民者列：当前等效剂量（只读，由 Severity 推导）。</summary>
 public class PawnColumnWorker_MilkEquivalentDose : PawnColumnWorker_MilkTextCenter
 {
     protected override string GetTextFor(Pawn pawn)

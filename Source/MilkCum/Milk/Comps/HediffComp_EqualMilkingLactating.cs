@@ -16,8 +16,6 @@ using rjw;
 public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
 {
 
-    /// <summary>水池模型（L 驱动）：当前泌乳量 L。唯一状态量；每日衰减 = 1/(B_T×E)+k×L；泌乳结束 L≤0。</summary>
-    private float currentLactationAmount;
     /// <summary>四层模型：喷乳反射 R∈[0,1]，按「哪对乳房的哪一侧」分别存储（key 与 breastFullness 一致，如 HumanBreast_L）。挤奶/吸奶某侧仅提升该侧 R。</summary>
     private Dictionary<string, float> letdownReflexByKey;
     /// <summary>四层模型：炎症负荷 I≥0。每 60 tick 离散更新；I>I_crit 触发乳腺炎。</summary>
@@ -38,43 +36,30 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         if (!EqualMilkingSettings.enableInflammationModel || Mathf.Abs(delta) < 1E-6f) return;
         currentInflammation = Mathf.Max(0f, currentInflammation + delta);
     }
-    /// <summary>挤奶 L 刺激：当日已累计量，每游戏日重置。</summary>
-    private float milkingLStimulusAccumulatedThisDay;
-    private int lastMilkingLStimulusDayTick = -1;
-    /// <summary>吸吮刺激度 S∈[0,1]：勤吸/泵开着抬高，衰减约 12h 半衰期；制动 L 衰减。</summary>
+    /// <summary>吸吮刺激度 S∈[0,1]：勤吸/泵开着抬高，衰减约 12h 半衰期；参与喷乳和显示。</summary>
     private float suckStimulusLevel;
     public float SuckStimulusLevel => Mathf.Clamp01(suckStimulusLevel);
-    /// <summary>耐受动态：有效耐受 E∈[0,1]，dE/dt = μ·L − ν·E；用于 E_tol 计算。</summary>
+    /// <summary>耐受动态：有效耐受 E∈[0,1]，dE/dt = μ·Severity − ν·E；用于 E_tol 计算。</summary>
     private float effectiveToleranceE;
     /// <summary>药物诱发泌乳累计 tick（不因补药重置 ageTicks）；供长期药物泌乳心情。</summary>
     private int drugLactationAccumulatedTicks;
     /// <summary>上次判定时是否为永久泌乳，用于从非永久变为永久时 SetDirty 刷新阶段名。</summary>
     private bool cachedWasPermanentLactation;
-    /// <summary>最近一次 TryMergeWith 并入的 other.Severity（供补药 ΔL 校正）。</summary>
+    /// <summary>最近一次 TryMergeWith 并入的 other.Severity。</summary>
     float lastMergedDrugSeverity;
-    /// <summary>最近一次 TryMergeWith 进水前的 L。</summary>
-    float lactationAmountBeforeLastMerge;
     /// <summary>是否有尚未被 Postfix 消费的合并记录（仅吞服 Lactating 窗口内可置位）。</summary>
     bool pendingDrugMerge;
 
     public CompEquallyMilkable CompEquallyMilkable => this.Pawn.CompEquallyMilkable();
     public HediffWithComps_EqualMilkingLactating Parent => this.parent as HediffWithComps_EqualMilkingLactating;
 
-    /// <summary>剩余天数（游戏日）。dL/dt = -(a+k×L)；a 与 GetDailyLactationDecay 共用 GetDurationDecayBaseA。</summary>
+    /// <summary>停止有效排空后还剩的回乳储备天数。</summary>
     public float RemainingDays
     {
         get
         {
-            float L = currentLactationAmount;
-            if (L <= 0f) return 0f;
-            float a = GetDurationDecayBaseA();
-            float k = PoolModelConstants.NegativeFeedbackK;
-            if (a <= 0f) return 0f;
-            if (k <= 0f)
-                return L / a;
-            float arg = 1f + k * L / a;
-            if (arg <= 1f) return 0f;
-            return (1f / k) * Mathf.Log(arg);
+            EnsureReserveInitialized();
+            return Mathf.Max(0f, weaningReserveDays);
         }
     }
 
@@ -85,36 +70,21 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         suckStimulusLevel = Mathf.Clamp01(suckStimulusLevel + amount);
     }
 
-    /// <summary>基础衰减项 a = 1/(B_T×E)×需求制动（S/淤积）；炎症 η·I 另加。</summary>
-    float GetDurationDecayBaseA()
-    {
-        float eff = GetEffectiveDrugFactor();
-        if (eff <= 0f) return 0f;
-        float bT = EqualMilkingSettings.GetEffectiveBaseValueTForDecay();
-        float a = 1f / (bT * eff);
-        float demandBrake = 1f - 0.65f * SuckStimulusLevel;
-        float undrainedDays = CompEquallyMilkable?.undrainedDayAccum ?? 0f;
-        float stasisAccel = Mathf.Clamp((undrainedDays - 0.5f) * 0.5f, 0f, 1.5f);
-        a *= Mathf.Max(0.25f, demandBrake + stasisAccel);
-        if (EqualMilkingSettings.enableInflammationModel)
-            a += EqualMilkingSettings.lactationDecayInflammationEta * Mathf.Max(0f, currentInflammation);
-        return a;
-    }
-    /// <summary>当前泌乳量 L（规格：基础值 = 总容量，归一化 1）。</summary>
-    public float CurrentLactationAmount => currentLactationAmount;
+    /// <summary>当前产量档，等于 Lactating Severity。</summary>
+    public float CurrentLactationAmount => parent?.Severity ?? 0f;
 
     /// <summary>相对标准催乳素单剂（0.5 severity）的等效剂数；表格列与悬停共用。</summary>
     public float EquivalentDrugDoses
     {
         get
         {
-            float oneDoseL = 0.5f * PoolModelConstants.DoseToLFactor;
-            if (oneDoseL <= 0f || currentLactationAmount <= 0f) return 0f;
-            return currentLactationAmount / oneDoseL;
+            float severity = parent?.Severity ?? 0f;
+            if (severity <= 0f) return 0f;
+            return severity / 0.5f;
         }
     }
 
-    /// <summary>是否为永久泌乳（基因或动物设置）：L 不衰减；括号阶段名与悬停「剩余时间」均据此显示「永久」。</summary>
+    /// <summary>是否为永久泌乳（基因或动物设置）：U 不下降；括号阶段名与悬停「剩余时间」均据此显示「永久」。</summary>
     public bool IsPermanentLactation =>
         Pawn.genes?.HasActiveGene(EMDefOf.EM_Permanent_Lactation) == true
         || (EqualMilkingSettings.femaleAnimalAdultAlwaysLactating && Pawn.IsAdultFemaleAnimalOfColony());
@@ -122,7 +92,7 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     public override void CompExposeData()
     {
         base.CompExposeData();
-        Scribe_Values.Look(ref currentLactationAmount, "PoolCurrentLactationAmount", 0f);
+        ExposeHormoneData();
         List<string> letdownKeys = null;
         List<float> letdownVals = null;
         if (Scribe.mode == LoadSaveMode.Saving && letdownReflexByKey != null && letdownReflexByKey.Count > 0)
@@ -141,8 +111,6 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
                     letdownReflexByKey[letdownKeys[i]] = Mathf.Clamp01(letdownVals[i]);
         }
         Scribe_Values.Look(ref currentInflammation, "EM.Inflammation", 0f);
-        Scribe_Values.Look(ref milkingLStimulusAccumulatedThisDay, "EM.MilkingLStimulusAccumulatedThisDay", 0f);
-        Scribe_Values.Look(ref lastMilkingLStimulusDayTick, "EM.LastMilkingLStimulusDayTick", -1);
         Scribe_Values.Look(ref effectiveToleranceE, "EM.EffectiveToleranceE", 0f);
         Scribe_Values.Look(ref drugLactationAccumulatedTicks, "EM.DrugLactationAccumulatedTicks", 0);
         Scribe_Values.Look(ref suckStimulusLevel, "EM.SuckStimulusLevel", 0f);
@@ -155,13 +123,13 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         }
     }
 
-    /// <summary>耐受动态：dE/dt = μ·L − ν·E。Δt 单位：游戏日。</summary>
-    public void UpdateToleranceDynamic(float L, float deltaTDays)
+    /// <summary>耐受动态：dE/dt = μ·Severity − ν·E。Δt 单位：游戏日。</summary>
+    public void UpdateToleranceDynamic(float severity, float deltaTDays)
     {
         if (!EqualMilkingSettings.enableToleranceDynamic || deltaTDays <= 0f) return;
         float mu = Mathf.Max(0f, EqualMilkingSettings.toleranceDynamicMu);
         float nu = Mathf.Max(0.001f, EqualMilkingSettings.toleranceDynamicNu);
-        float dE = (mu * L - nu * effectiveToleranceE) * deltaTDays;
+        float dE = (mu * severity - nu * effectiveToleranceE) * deltaTDays;
         effectiveToleranceE = Mathf.Clamp01(effectiveToleranceE + dE);
     }
 
@@ -238,26 +206,6 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         return Mathf.Clamp01(q);
     }
 
-    /// <summary>挤奶/吸奶时 L 微幅刺激（任意预设）+ 抬高吸吮刺激度 S。</summary>
-    public void AddMilkingLStimulus()
-    {
-        NotifySuckStimulus(0.35f);
-        float perEvent = Mathf.Clamp(EqualMilkingSettings.milkingLStimulusPerEvent, 0f, 1f);
-        float capEvent = Mathf.Clamp(EqualMilkingSettings.milkingLStimulusCapPerEvent, 0f, 1f);
-        float capDay = Mathf.Clamp(EqualMilkingSettings.milkingLStimulusCapPerDay, 0f, 1f);
-        int now = Find.TickManager.TicksGame;
-        if (lastMilkingLStimulusDayTick < 0 || now - lastMilkingLStimulusDayTick >= 60000)
-        {
-            milkingLStimulusAccumulatedThisDay = 0f;
-            lastMilkingLStimulusDayTick = now;
-        }
-        float room = Mathf.Max(0f, capDay - milkingLStimulusAccumulatedThisDay);
-        float toAdd = Mathf.Min(perEvent, capEvent, room);
-        if (toAdd <= 0f) return;
-        currentLactationAmount += toAdd;
-        milkingLStimulusAccumulatedThisDay += toAdd;
-    }
-
     /// <summary>归一化基础值 = 总容量（规格：基础值 = 总容量），当前实现为 1。</summary>
     public static float GetBaseValueNormalized(Pawn pawn = null) => 1f;
 
@@ -267,33 +215,29 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         return EqualMilkingSettings.GetProlactinToleranceFactor(Pawn);
     }
 
-    /// <summary>每日衰减 D = a + k×L；a 含 S/淤积制动与可选 η·I。</summary>
-    public float GetDailyLactationDecay(float lactationAmount)
-    {
-        float a = GetDurationDecayBaseA();
-        return LactationAmountMath.DailyDecay(lactationAmount, a, PoolModelConstants.NegativeFeedbackK);
-    }
-
-    /// <summary>当前 L 下的每日衰减（用于显示）。</summary>
-    public float GetDailyLactationDecay() => GetDailyLactationDecay(currentLactationAmount);
-
-    /// <summary>吃药时进水：ΔL = Δs × C_dose。Δs 为本次实际生效的 Lactating 严重度增量（已包含一次耐受削弱）。允许负值校正，但 L 不下穿 0。</summary>
+    /// <summary>调试或兼容入口：按 severity/0.5 × 基准日增减回乳储备 U，不另加 Severity。</summary>
     public void AddFromDrug(float deltaSeverity)
     {
-        currentLactationAmount = LactationAmountMath.ApplyDrugDelta(
-            currentLactationAmount, deltaSeverity, PoolModelConstants.DoseToLFactor, floor: 0f);
+        float days = deltaSeverity / 0.5f * EqualMilkingSettings.baselineMilkDurationDays;
+        if (!reserveInitialized)
+        {
+            weaningReserveDays = 0f;
+            reserveInitialized = true;
+            if (Find.TickManager != null)
+                lastEffectiveEmptyTick = Find.TickManager.TicksGame;
+        }
+        AddReserveDays(days, rememberGrant: true);
     }
 
-    /// <summary>TryMergeWith 路径：同步 L；仅在服药吞服窗口内置 pending，供 Postfix 校正。</summary>
-    public void RecordAndApplyDrugMerge(float mergedSeverity)
+    /// <summary>TryMergeWith 路径：只记录合并，不加 U。仅在服药吞服窗口内置 pending。</summary>
+    public void RecordAndApplyDrugMerge(float mergedSeverity, float severityBefore)
     {
-        lactationAmountBeforeLastMerge = currentLactationAmount;
+        EnsureReserveInitialized();
+        severityBeforeLastMerge = severityBefore;
+        uBeforeLastMerge = weaningReserveDays;
         lastMergedDrugSeverity = Mathf.Max(0f, mergedSeverity);
-        // 基因/调试器等非吞服合并：仍进水，但不挂 pending，避免串到下次吃药
         if (DrugMergeIngestionScope.IsActive)
             pendingDrugMerge = true;
-        if (lastMergedDrugSeverity > 0f)
-            AddFromDrug(lastMergedDrugSeverity);
     }
 
     /// <summary>吞服 Prefix：清掉残留 pending，避免非服药合并串值。</summary>
@@ -301,42 +245,59 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     {
         pendingDrugMerge = false;
         lastMergedDrugSeverity = 0f;
-        lactationAmountBeforeLastMerge = currentLactationAmount;
+        severityBeforeLastMerge = parent?.Severity ?? 0f;
+        uBeforeLastMerge = weaningReserveDays;
     }
 
     /// <summary>消费一次合并记录（供 ingestion Postfix）。无待消费记录时返回 false。</summary>
-    public bool TryConsumePendingDrugMerge(out float actualMergedSeverity, out float lBefore)
+    public bool TryConsumePendingDrugMerge(out float actualMergedSeverity, out float severityBefore, out float uBefore)
     {
         if (!pendingDrugMerge)
         {
             actualMergedSeverity = 0f;
-            lBefore = currentLactationAmount;
+            severityBefore = parent?.Severity ?? 0f;
+            uBefore = weaningReserveDays;
             return false;
         }
         pendingDrugMerge = false;
         actualMergedSeverity = lastMergedDrugSeverity;
-        lBefore = lactationAmountBeforeLastMerge;
+        severityBefore = severityBeforeLastMerge;
+        uBefore = uBeforeLastMerge;
         return true;
     }
 
-    /// <summary>补药校正后钳制：L 不低于 floor（通常为补药前 L）。</summary>
+    /// <summary>补药校正后钳制：U 不低于 floor（通常为补药前储备）。</summary>
     public void EnsureLactationAtLeast(float floor)
     {
-        if (currentLactationAmount < floor)
-            currentLactationAmount = floor;
+        if (weaningReserveDays < floor)
+            weaningReserveDays = floor;
     }
 
-    /// <summary>分娩时累加：L += 基础值 × 胎生基因（不乘有效药效系数）。</summary>
+    /// <summary>分娩时写入或叠加 birthInducedMilkDurationDays，不乘药物耐受。落地 Severity 至少 0.5。</summary>
     public void AddFromBirth()
     {
-        currentLactationAmount += GetBaseValueNormalized(Pawn) * Pawn.GetBirthLactationGeneMultiplier();
+        float gene = Pawn != null ? Pawn.GetBirthLactationGeneMultiplier() : 1f;
+        float days = EqualMilkingSettings.birthInducedMilkDurationDays * gene;
+        if (!reserveInitialized)
+        {
+            weaningReserveDays = 0f;
+            reserveInitialized = true;
+            if (Find.TickManager != null)
+                lastEffectiveEmptyTick = Find.TickManager.TicksGame;
+        }
+        weaningReserveDays += Mathf.Max(0f, days);
+        lastGrantedReserve = weaningReserveDays;
+        if (parent != null && parent.Severity < 0.5f)
+            parent.Severity = 0.5f;
+        severityFloorActive = true;
     }
 
-    /// <summary>雕塑周期等：一次性抬 L（带上限防刷）。</summary>
+    /// <summary>雕塑周期等：只增加少量 U，不抬 Severity。</summary>
     public void AddLactationBias(float amount)
     {
         if (amount <= 0f) return;
-        currentLactationAmount = Mathf.Max(0f, currentLactationAmount + amount);
+        EnsureReserveInitialized();
+        weaningReserveDays += amount;
     }
 
     /// <summary>药物诱发泌乳已持续 tick（补药不重置）。</summary>
@@ -353,39 +314,15 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             drugLactationAccumulatedTicks++;
         else
             drugLactationAccumulatedTicks = 0;
-        // 水池模型（L 驱动）：每 200 tick 更新。永久泌乳/动物：不衰减 L，仅 L≤0 时设为基础值，避免池满时流速=0 仍衰减导致 L→0→重置 的波动。见 记忆库/要点.md。
+        // 激素层：每 200 tick 维持或消耗回乳储备 U，并回落 Severity。永久旁路不因 U 结束。
         if (Pawn.IsHashIntervalTick(200))
         {
             // S 衰减：约 12h 半衰期（30000 tick），永久泌乳亦衰减
             suckStimulusLevel *= Mathf.Exp(-200f / 30000f);
             if (suckStimulusLevel < 1e-4f) suckStimulusLevel = 0f;
-
-            bool permanentOrAnimal = Pawn.genes?.HasActiveGene(EMDefOf.EM_Permanent_Lactation) == true
-                || (EqualMilkingSettings.femaleAnimalAdultAlwaysLactating && Pawn.IsAdultFemaleAnimalOfColony());
-            if (permanentOrAnimal)
-            {
-                if (currentLactationAmount < PoolModelConstants.LactationEndEpsilon)
-                    currentLactationAmount = PoolModelConstants.BaseValueTBirth;
-                if (!cachedWasPermanentLactation)
-                {
-                    cachedWasPermanentLactation = true;
-                    Parent?.SetDirty();
-                }
-                // 不衰减 L，池满时流速=0 但 L 保持，池空后流速自然恢复
-            }
-            else
-            {
-                cachedWasPermanentLactation = false;
-                float step = 200f / 60000f;
-                float dailyDecay = GetDailyLactationDecay(currentLactationAmount);
-                currentLactationAmount = LactationAmountMath.ApplyDecayStep(
-                    currentLactationAmount, dailyDecay, step, PoolModelConstants.LactationEndEpsilon);
-                if (currentLactationAmount <= 0f)
-                {
-                    ResetAndRemoveLactating();
-                    return;
-                }
-            }
+            TickHormoneLayer();
+            if (parent == null || Pawn.health?.hediffSet?.hediffs.Contains(parent) != true)
+                return;
         }
         this.Charge = CompEquallyMilkable != null ? CompEquallyMilkable.Fullness : 0f;
     }
@@ -393,7 +330,8 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     /// <summary>泌乳结束：清空双池、移除 Lactating hediff。</summary>
     private void ResetAndRemoveLactating()
     {
-        currentLactationAmount = 0f;
+        weaningReserveDays = 0f;
+        suckStimulusLevel = 0f;
         drugLactationAccumulatedTicks = 0;
         CompEquallyMilkable?.ClearPools();
         Pawn.health.RemoveHediff(parent);
@@ -524,7 +462,15 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
                     ExtraEnergyPerDay().ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
             }
 
-            string daysStr = IsPermanentLactation ? Lang.Permanent : RemainingDays.ToString("F1");
+            string daysStr = IsPermanentLactation
+                ? Lang.Permanent
+                : (IsMaintained
+                    ? "EM.TipMaintained".Translate(RemainingDays.ToString("F1"))
+                    : RemainingDays.ToString("F1"));
+            float yieldSev = parent?.Severity ?? 0f;
+            lines.Add("EM.TipYield".Translate(
+                LactationHormoneMath.YieldMult(yieldSev).ToString("F2"),
+                yieldSev.ToString("F2")));
             float doses = EquivalentDrugDoses;
             float tolFactor = GetEffectiveDrugFactor();
             bool showTol = Pawn.health?.hediffSet?.GetFirstHediffOfDef(EMDefOf.EM_Prolactin_Tolerance) != null
@@ -585,7 +531,7 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         if (fullness < Charge) Parent?.OnGathered(Charge - fullness);
         this.Charge = fullness;
     }
-    /// <summary>吸奶/消费后：将 Charge 同步为当前池总满度。triggerGathered 默认 true；逐 tick 吸奶应传 false，避免打满当日 L 刺激。</summary>
+    /// <summary>吸奶/消费后：将 Charge 同步为当前池总满度。triggerGathered 默认 true；逐 tick 吸奶应传 false，避免反复抬 S。</summary>
     public void SyncChargeFromPool(bool triggerGathered = true)
     {
         float oldCharge = Charge;

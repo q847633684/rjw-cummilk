@@ -5,7 +5,7 @@ using Verse;
 
 namespace MilkCum.Milk.Biosculptor;
 
-/// <summary>Ideology 雕塑舱「泌乳调理」：一次性抬 L 并略增容量适应。</summary>
+/// <summary>Ideology 雕塑舱「泌乳调理」：只增加少量回乳储备 U，并略增容量适应。</summary>
 public class Comp_BiosculpterPod_LactationBoostCycle : CompBiosculpterPod_Cycle
 {
     public new CompProperties_BiosculpterPod_LactationBoostCycle Props =>

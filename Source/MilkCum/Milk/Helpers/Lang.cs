@@ -26,13 +26,12 @@ public static class Lang
         {
             EMDefOf.EM_Lucilactin.ingestible.ingestCommandString = Lang.Inject;
             EMDefOf.EM_Lucilactin.ingestible.ingestReportString = Lang.Injecting;
-            EMDefOf.EM_Lucilactin.SetDefaultDesc(Lang.Join(Lang.Add, Lang.Lactating) + "(" + Lang.Permanent + ")");
+            EMDefOf.EM_Lucilactin.SetDefaultDesc("EM.LucilactinPoolDesc".Translate());
         }
         if (EMDefOf.EM_Prolactin != null)
         {
             EMDefOf.EM_Prolactin.ingestible.ingestCommandString = Lang.Inject;
             EMDefOf.EM_Prolactin.ingestible.ingestReportString = Lang.Injecting;
-            // 对齐双池：抬 L（经 E_tol）→ 进水/流速，非「永久泌乳开关」
             EMDefOf.EM_Prolactin.SetDefaultDesc("EM.ProlactinPoolDesc".Translate());
         }
         if (EMDefOf.EM_ActiveSuckle != null)

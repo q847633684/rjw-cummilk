@@ -328,7 +328,7 @@ public static class LactationSocialHelper
             // 安全排出少量淤积：不产出可食用奶
             float waste = Mathf.Min(0.2f, milk.Fullness);
             if (waste > 0f)
-                milk.DrainForConsume(waste);
+                milk.DrainForConsume(waste, countAsEmptying: false);
         }
         if (EqualMilkingSettings.enableInflammationModel)
             subject.LactatingHediffComp()?.ReduceInflammation(0.12f);

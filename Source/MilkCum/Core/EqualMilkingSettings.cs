@@ -15,7 +15,7 @@ internal partial class EqualMilkingSettings : ModSettings
 
     private static Dictionary<string, RaceMilkType> namesToProducts = new();
     private static Dictionary<string, MilkTag> productsToTags = new();
-    public static float lactatingEfficiencyMultiplierPerStack = 1.25f;
+    public static float lactatingEfficiencyMultiplierPerStack = 1.0f;
     public static float breastfeedTime = 300f;
     /// <summary>按容量量化：挤奶工作量基准（原版 400），实际工作量 = 基准 × 容量系数。</summary>
     public static float milkingWorkTotalBase = 400f;
@@ -109,9 +109,9 @@ internal partial class EqualMilkingSettings : ModSettings
     public static float mastitisMtbDaysMultiplierAnimal { get => Risk.mastitisMtbDaysMultiplierAnimal; set => Risk.mastitisMtbDaysMultiplierAnimal = value; }
     // 满池溢出地面污物：Def 名称，空或无效时回退 Filth_Vomit
     public static string overflowFilthDefName = "Filth_Vomit";
-    // 基准泌乳持续天数（药物诱发）：参与 L 衰减计算，单次剂量 L≈0.5 时剩余天数 ≈ 本值；默认约 5 日。
-    public static float baselineMilkDurationDays = 5f;
-    // 基准泌乳持续天数（出生诱发）：参与 L 衰减计算，单次剂量 L≈0.5 时剩余天数 ≈ 本值；默认 10，改为 15 可得约 15 日。
+    // 没有有效排空时，单次普通催乳素写入的回乳储备天数。默认 7。
+    public static float baselineMilkDurationDays = 7f;
+    // 分娩写入或叠加的回乳储备天数。默认 10。
     public static float birthInducedMilkDurationDays = 10f;
     /// <summary>催乳素单剂在 XML 中对耐受 Hediff 的 Severity 增量（与 Lactating 同剂叠加一致，默认 0.044）；改 XML 时需同步。</summary>
     public static float ProlactinToleranceGainPerDose = 0.044f;
@@ -140,20 +140,10 @@ internal partial class EqualMilkingSettings : ModSettings
         float logistic = 1f / (1f + Mathf.Exp(k * (P - pc)));
         return fMin + (1f - fMin) * logistic;
     }
-    /// <summary>四层模型（阶段3）：有效驱动力 D_eff = L·H(L)。H(L)=1−exp(−a·L)；若 L_ref>0 则用参考值归一：D_eff = L·(1−e^{-aL})/(1−e^{-aL_ref})，尾期更平滑。</summary>
+    /// <summary>激素饱和不再改 drive。保留函数供旧调用，直接返回传入值。</summary>
     public static float GetEffectiveDrive(float L)
     {
-        if (!enableHormoneSaturation || L <= 0f) return L;
-        float a = Mathf.Clamp(hormoneSaturationA, 0.1f, 3f);
-        float H = 1f - Mathf.Exp(-a * L);
-        float lRef = Mathf.Max(0f, hormoneSaturationLRef);
-        if (lRef >= 0.01f)
-        {
-            float denom = 1f - Mathf.Exp(-a * lRef);
-            if (denom >= 1E-6f)
-                H /= denom;
-        }
-        return L * H;
+        return L;
     }
     // 挤奶工作：是否优先选择满度更高的目标（殖民者会先挤更满的）
     public static bool aiPreferHighFullnessTargets = true;
@@ -256,7 +246,7 @@ internal partial class EqualMilkingSettings : ModSettings
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_Values.Look(ref lactatingEfficiencyMultiplierPerStack, "EM.LactatingEfficiencyMultiplierPerStack", 1.25f);
+        Scribe_Values.Look(ref lactatingEfficiencyMultiplierPerStack, "EM.LactatingEfficiencyMultiplierPerStack", 1.0f);
         Scribe_Values.Look(ref breastfeedTime, "EM.BreastfeedTime", 300f);
         Scribe_Values.Look(ref milkingWorkTotalBase, "EM.MilkingWorkTotalBase", 400f);
         Scribe_Values.Look(ref milkingCapacityFactor, "EM.MilkingCapacityFactor", 0.2f);
@@ -310,7 +300,7 @@ internal partial class EqualMilkingSettings : ModSettings
         Scribe_Values.Look(ref toleranceDynamicMu, "EM.ToleranceDynamicMu", 0.03f);
         Scribe_Values.Look(ref toleranceDynamicNu, "EM.ToleranceDynamicNu", 0.08f);
         Scribe_Values.Look(ref overflowFilthDefName, "EM.OverflowFilthDefName", "Filth_Vomit");
-        Scribe_Values.Look(ref baselineMilkDurationDays, "EM.BaselineMilkDurationDays", 5f);
+        Scribe_Values.Look(ref baselineMilkDurationDays, "EM.BaselineMilkDurationDays", 7f);
         Scribe_Values.Look(ref birthInducedMilkDurationDays, "EM.BirthInducedMilkDurationDays", 10f);
         Scribe_Values.Look(ref aiPreferHighFullnessTargets, "EM.AiPreferHighFullnessTargets", true);
         Scribe_Collections.Look(ref raceCanAlwaysLactate, "EM.RaceCanAlwaysLactate", LookMode.Value);
@@ -448,14 +438,19 @@ internal partial class EqualMilkingSettings : ModSettings
         inflammationCrit = 1f;
     }
 
-    /// <summary>挤奶/吸奶产出倍率。层数 = ceil(Lactating 严重度)，至少 1。默认 1.25 的一层就是 1.25 倍，不改灌池速度。</summary>
+    /// <summary>挤奶/吸奶的平坦产出倍率，与 Severity 无关。默认 1.0。</summary>
     internal static float GetLactatingStackYieldMultiplier(Pawn pawn)
     {
-        float per = Mathf.Max(0f, lactatingEfficiencyMultiplierPerStack);
-        if (per <= 0f) return 0f;
-        float severity = pawn?.LactatingHediff()?.Severity ?? 1f;
-        int stacks = Mathf.Clamp(Mathf.Max(1, Mathf.CeilToInt(severity - 0.0001f)), 1, 20);
-        return Mathf.Pow(per, stacks);
+        _ = pawn;
+        return Mathf.Max(0f, lactatingEfficiencyMultiplierPerStack);
+    }
+
+    /// <summary>一剂写入的回乳储备。有耐受字段时乘 E_tol；豁免时按 1。</summary>
+    internal static float ComputeDoseReserveDays(Pawn pawn, float rawSeverity, float toleranceBefore, bool ignoreTolerance)
+    {
+        float tol = ignoreTolerance ? 1f : GetProlactinToleranceFactor(toleranceBefore);
+        float race = GetRaceDrugDeltaSMultiplier(pawn);
+        return MilkCum.Milk.Data.LactationHormoneMath.DoseReserveDays(baselineMilkDurationDays, rawSeverity, tol, race);
     }
 
     /// <summary>玩法预设公共主干：风险默认 + 关 Oscillation/细心情 + 开膨胀/塞/射/清洗收集。</summary>

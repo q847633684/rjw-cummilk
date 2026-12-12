@@ -60,20 +60,19 @@ public partial class HediffWithComps_EqualMilkingLactating : HediffWithComps
     {
         if (other == null || other.def != this.def)
             return false;
+        float severityBefore = this.Severity;
         this.Severity += other.Severity;
-        // 大剂量合并（≥1）：阶段表按整档显示「永久」等，对齐到整数档。
-        // 会抹掉原有小数进度（如 1.75→合并 1 → Floor(2.75)=2）；小剂量合并不 Floor，保留进度。
-        if (other.Severity >= 1f)
-            this.Severity = Mathf.Floor(this.Severity);
+        if (this.Severity > 3f)
+            this.Severity = 3f;
         if (other.Severity >= 1f || this.Severity >= 1f)
             this.ageTicks = 0;
-        // 水池模型：合并 Severity 同步进 L；记录实际并入量供 Postfix 用 targetΔs−actual 校正
+        // 只合并 Severity，不加 U。记录合并前数值供补药结算。
         if (comps != null)
         {
             foreach (var c in comps)
                 if (c is HediffComp_EqualMilkingLactating comp)
                 {
-                    comp.RecordAndApplyDrugMerge(other.Severity);
+                    comp.RecordAndApplyDrugMerge(other.Severity, severityBefore);
                     break;
                 }
         }
@@ -87,16 +86,11 @@ public partial class HediffWithComps_EqualMilkingLactating : HediffWithComps
 
     public void OnGathered()
     {
-        if (this.Severity < 1f)
-            this.Severity = Mathf.Min(1f, this.Severity + 0.5f); // 挤奶时最多推到 1，不直接变永久；永久=成瘾且满足需求不衰减
-        LactatingComp?.AddMilkingLStimulus();
+        LactatingComp?.NotifySuckStimulus(0.35f);
     }
     public void OnGathered(float fullness)
     {
-        // 吸奶扣掉的池量不是严重度。未满 1 时最多推到 1，已经 ≥1 不再累加。
-        if (this.Severity < 1f)
-            this.Severity = Mathf.Min(1f, this.Severity + Mathf.Max(0f, fullness));
-        LactatingComp?.AddMilkingLStimulus();
+        LactatingComp?.NotifySuckStimulus(Mathf.Clamp(fullness, 0f, 0.35f));
     }
     /// <summary>挤奶/吸奶后按被扣量的池侧添加喷乳反射刺激（仅被操作的该侧 R 升高）。stimulusMult 供挤奶台温和/强力。</summary>
     public void OnGatheredLetdownByKeys(IEnumerable<string> drainedKeys, float stimulusMult = 1f)

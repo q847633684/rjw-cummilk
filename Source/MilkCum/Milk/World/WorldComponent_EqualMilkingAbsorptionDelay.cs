@@ -9,14 +9,16 @@ using UnityEngine;
 
 namespace MilkCum.Milk.World;
 
-/// <summary>吸收延迟待生效条目：到 endTick 时给 pawn 添加 Lactating 并执行 AddFromDrug(deltaSeverity)。见 记忆库/逻辑.md。</summary>
+/// <summary>吸收延迟待生效条目：到 endTick 时给 pawn 添加 Lactating 并写入 Severity 与回乳储备 U。见 记忆库/逻辑.md。</summary>
 public class PendingLactatingEntry : IExposable
 {
     public Pawn pawn;
     public float rawSeverity;
     public int endTick;
-    /// <summary>吃药前的耐受严重度 t_before，用于计算 Δs 与 E_tol。</summary>
+    /// <summary>吃药前的耐受严重度 t_before，用于计算 ΔU 与 E_tol。</summary>
     public float toleranceBefore;
+    /// <summary>本次 Lactating GiveHediff 没有 toleranceChemical 时豁免耐受折扣。</summary>
+    public bool ignoreTolerance;
 
     public void ExposeData()
     {
@@ -24,6 +26,7 @@ public class PendingLactatingEntry : IExposable
         Scribe_Values.Look(ref rawSeverity, "severity", 0f);
         Scribe_Values.Look(ref endTick, "endTick", 0);
         Scribe_Values.Look(ref toleranceBefore, "toleranceBefore", 0f);
+        Scribe_Values.Look(ref ignoreTolerance, "ignoreTolerance", false);
     }
 }
 
@@ -57,7 +60,7 @@ public class WorldComponent_EqualMilkingAbsorptionDelay : WorldComponent
         }
     }
 
-    public void ScheduleLactating(Pawn p, float rawSeverity, int endTick, float toleranceBefore)
+    public void ScheduleLactating(Pawn p, float rawSeverity, int endTick, float toleranceBefore, bool ignoreTolerance = false)
     {
         if (p == null || endTick <= 0) return;
         if (pending == null) pending = new List<PendingLactatingEntry>();
@@ -73,7 +76,14 @@ public class WorldComponent_EqualMilkingAbsorptionDelay : WorldComponent
             }
             endTick = newEndTick;
         }
-        pending.Add(new PendingLactatingEntry { pawn = p, rawSeverity = rawSeverity, endTick = endTick, toleranceBefore = toleranceBefore });
+        pending.Add(new PendingLactatingEntry
+        {
+            pawn = p,
+            rawSeverity = rawSeverity,
+            endTick = endTick,
+            toleranceBefore = toleranceBefore,
+            ignoreTolerance = ignoreTolerance
+        });
         if (EMDefOf.EM_AbsorptionDelay != null && p.health?.hediffSet?.GetFirstHediffOfDef(EMDefOf.EM_AbsorptionDelay) == null)
             p.health.AddHediff(EMDefOf.EM_AbsorptionDelay, p.GetBreastOrChestPart());
     }
@@ -93,43 +103,48 @@ public class WorldComponent_EqualMilkingAbsorptionDelay : WorldComponent
             }
             if (now < e.endTick) continue;
             pending.RemoveAt(i);
-            // 同 tick 多剂：合并剂量后只生效/发心情一次
-            float rawSum = e.rawSeverity;
-            float tolBefore = e.toleranceBefore;
+            // 同 tick 多剂：各剂用自己的耐受与豁免分别计算 ΔU，再相加，只生效/发心情一次。
+            var due = new List<PendingLactatingEntry> { e };
             for (int j = pending.Count - 1; j >= 0; j--)
             {
                 var other = pending[j];
                 if (other.pawn != e.pawn || other.endTick > now) continue;
-                rawSum += other.rawSeverity;
-                tolBefore = Mathf.Min(tolBefore, other.toleranceBefore);
+                due.Add(other);
                 pending.RemoveAt(j);
                 // 删掉外层游标之前的项时回退 i，保证同 tick 其它到期项不被跳过
                 if (j < i) i--;
             }
             if (i > pending.Count) i = pending.Count;
-            ApplyDelayedLactating(e.pawn, rawSum, tolBefore);
+            ApplyDelayedLactating(e.pawn, due);
         }
     }
 
-    private static void ApplyDelayedLactating(Pawn pawn, float rawSeverity, float toleranceBefore)
+    private static void ApplyDelayedLactating(Pawn pawn, List<PendingLactatingEntry> doses)
     {
-        if (pawn?.health?.hediffSet == null || pawn.Dead) return;
+        if (pawn?.health?.hediffSet == null || pawn.Dead || doses == null || doses.Count == 0) return;
         if (EMDefOf.EM_AbsorptionDelay != null && pawn.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_AbsorptionDelay) is Hediff absorptionHediff)
             pawn.health.RemoveHediff(absorptionHediff);
-        // Δs = rawSeverity × E_tol(t_before)：已包含一次耐受削弱，进水时不再乘 E。3.3 动物差异化：乘种族药物倍率。
-        float deltaS = rawSeverity * EqualMilkingSettings.GetProlactinToleranceFactor(toleranceBefore) * EqualMilkingSettings.GetRaceDrugDeltaSMultiplier(pawn);
+        float rawSum = 0f;
+        float deltaU = 0f;
+        for (int i = 0; i < doses.Count; i++)
+        {
+            var dose = doses[i];
+            rawSum += dose.rawSeverity;
+            deltaU += EqualMilkingSettings.ComputeDoseReserveDays(pawn, dose.rawSeverity, dose.toleranceBefore, dose.ignoreTolerance);
+        }
+        bool existed = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating) != null;
         var hediff = pawn.health.GetOrAddHediff(HediffDefOf.Lactating, pawn.GetBreastOrChestPart()) as HediffWithComps;
         if (hediff?.comps == null) return;
         foreach (var c in hediff.comps)
         {
             if (c is HediffComp_EqualMilkingLactating comp)
             {
-                comp.AddFromDrug(deltaS);
+                comp.ApplySettledDose(rawSum, deltaU, newlyCreated: !existed);
                 break;
             }
         }
         // 10.8-4：药物生效时给愉悦记忆；大剂量时挂催乳素兴奋（高量心情由 EM_Prolactin_HighThought 显示）
-        ApplyProlactinMoodEffects(pawn, rawSeverity);
+        ApplyProlactinMoodEffects(pawn, rawSum);
         // 首次药物泌乳成就类记忆（仅一次）
         if (EMDefOf.EM_FirstLactationDrug != null && pawn.needs?.mood?.thoughts?.memories != null
             && !pawn.needs.mood.thoughts.memories.Memories.Any(m => m.def == EMDefOf.EM_FirstLactationDrug))

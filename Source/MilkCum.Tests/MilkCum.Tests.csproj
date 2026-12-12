@@ -17,6 +17,7 @@
     <Compile Include="..\MilkCum\Milk\Data\LactationPoolState.cs" Link="LactationPoolState.cs" />
     <Compile Include="..\MilkCum\Milk\Data\LactationAmountMath.cs" Link="LactationAmountMath.cs" />
     <Compile Include="..\MilkCum\Milk\Data\BreastDrainMath.cs" Link="BreastDrainMath.cs" />
+    <Compile Include="..\MilkCum\Milk\Data\LactationHormoneMath.cs" Link="LactationHormoneMath.cs" />
   </ItemGroup>
 
   <ItemGroup>

@@ -37,8 +37,9 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         float maxF = Mathf.Max(0.001f, CompEquallyMilkable.maxFullness);
         float fullness = CompEquallyMilkable.Fullness;
         float hungerFactor = PawnUtility.BodyResourceGrowthSpeed(Pawn);
-        if (currentLactationAmount <= 0f || hungerFactor <= 0f) return r;
-        r.Drive = EqualMilkingSettings.GetEffectiveDrive(currentLactationAmount);
+        EnsureReserveInitialized();
+        if ((!IsPermanentLactation && RemainingDays <= 0f) || hungerFactor <= 0f) return r;
+        r.Drive = MilkCum.Milk.Data.LactationHormoneMath.Drive(parent?.Severity ?? 0f);
         r.Hunger = hungerFactor;
         r.Conditions = Pawn.GetMilkFlowMultiplierFromConditions();
         r.Genes = Pawn.GetMilkFlowMultiplierFromGenes();
@@ -207,9 +208,10 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         stringBuilder.Append(base.CompDebugString());
         if (!base.Pawn.Dead)
         {
-            stringBuilder.AppendLine("remainingDays(computed): " + RemainingDays.ToString("F2"));
-            stringBuilder.AppendLine("currentLactationAmount(L): " + currentLactationAmount.ToString("F3"));
-            stringBuilder.AppendLine("dailyLactationDecay(D): " + GetDailyLactationDecay().ToString("F3"));
+            stringBuilder.AppendLine("remainingReserveDays(U): " + RemainingDays.ToString("F2"));
+            stringBuilder.AppendLine("severity: " + (parent?.Severity ?? 0f).ToString("F3"));
+            stringBuilder.AppendLine("yieldMult: " + MilkCum.Milk.Data.LactationHormoneMath.YieldMult(parent?.Severity ?? 0f).ToString("F3"));
+            stringBuilder.AppendLine("maintained: " + IsMaintained);
             stringBuilder.AppendLine("effectiveDrugFactor(E): " + GetEffectiveDrugFactor().ToString("F3"));
             if (CompEquallyMilkable != null)
             {

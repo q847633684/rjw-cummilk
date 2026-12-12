@@ -82,7 +82,7 @@ public class MentalState_UncontrolledVent : MentalState
         {
             float seep = Mathf.Min(milk.Fullness, Mathf.Max(0.12f, milk.maxFullness * 0.08f));
             if (seep > 0f)
-                milk.DrainForConsume(seep, ignoreBreastLock: true);
+                milk.DrainForConsume(seep, ignoreBreastLock: true, countAsEmptying: false);
         }
         ThingDef filth = EMDefOf.EM_HumanMilkFilth
             ?? DefDatabase<ThingDef>.GetNamedSilentFail(EqualMilkingSettings.overflowFilthDefName)
@@ -104,7 +104,7 @@ public class MentalState_UncontrolledVent : MentalState
         float drain = Mathf.Min(milk.Fullness, Mathf.Max(0.5f, milk.maxFullness * 0.6f));
         if (drain > 0f)
         {
-            milk.DrainForConsume(drain);
+            milk.DrainForConsume(drain, countAsEmptying: false);
             milk.MarkGatheredNow();
             LactationPhysiologyHelper.NotifyGatherIntensity(milk, MilkingIntensityMode.Normal,
                 drain / Mathf.Max(0.01f, milk.maxFullness));

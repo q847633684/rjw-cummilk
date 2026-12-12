@@ -55,7 +55,7 @@
     <EM.LactatingGainDesc>When enabled, drug-induced lactation gives a small bonus. Percentage sets strength (0-20%).</EM.LactatingGainDesc>
     <EM.LactatingGainPercent>Gain offset: {0}</EM.LactatingGainPercent>
     <EM.LactatingEfficiencyMultiplier>Milking &amp; nursing yield multiplier: {0}</EM.LactatingEfficiencyMultiplier>
-    <EM.LactatingEfficiencyMultiplierDesc>How much milk one milking or one nursing/suckling yields (default 1.25). Higher = more milk per squeeze or per feed at the same pool fullness. Does not change how fast the pool fills (that is «Flow multiplier» above). More prolactin / higher Lactating stacks = this multiplier stacks more.</EM.LactatingEfficiencyMultiplierDesc>
+    <EM.LactatingEfficiencyMultiplierDesc>Flat multiplier for milk from one milking or one nursing/suckling (default 1.0). It does not stack with Lactating severity. Yield rate is driven by severity. Does not change how fast the pool fills.</EM.LactatingEfficiencyMultiplierDesc>
     <EM.ProducerRestrictionsColumnTip>Top: self hand/machine milking. Table: suckle, hand milk, machine milk, eat products (milk &amp; cum share eat). Different from "Can be fed" on the baby.</EM.ProducerRestrictionsColumnTip>
     <EM.MilkFullnessColumnTip>Fullness vs base+adapted capacity; can exceed 100% while stretching (up to ~120%).</EM.MilkFullnessColumnTip>
     <EM.ProducerRestrictionsTitle>{0}'s restrictions</EM.ProducerRestrictionsTitle>
@@ -136,9 +136,9 @@
     <EM.RjwBreastCapacityCoefficientDescLong>Left/right pool capacity = RJW breast Severity × this value; total capacity = left + right. Higher = larger pool, longer to fill; default 2 with Severity 0.5 gives total capacity 2. See Docs.</EM.RjwBreastCapacityCoefficientDescLong>
     <EM.DefaultFlowMultiplierForHumanlikeDescLong>Global multiplier for milk flow (pool units/day). With capacity and baseline days, determines fill time and remaining days for a single dose. Default 2 ≈ single dose fills in ~1 game day.</EM.DefaultFlowMultiplierForHumanlikeDescLong>
     <EM.BaselineMilkDurationDays>Drug-induced baseline days: {0}</EM.BaselineMilkDurationDays>
-    <EM.BaselineMilkDurationDaysDesc>Drives L decay: remaining days for a single dose (L≈0.5) ≈ this value. Default 5 ≈ 5 days; multi-dose total &lt; doses × this.</EM.BaselineMilkDurationDaysDesc>
+    <EM.BaselineMilkDurationDaysDesc>Weaning reserve written by one ordinary prolactin dose when there is no effective emptying. Default 7. Regular emptying keeps lactation going and does not spend this reserve.</EM.BaselineMilkDurationDaysDesc>
     <EM.BirthInducedMilkDurationDays>Birth-induced baseline days: {0}</EM.BirthInducedMilkDurationDays>
-    <EM.BirthInducedMilkDurationDaysDesc>Reference duration for birth-induced lactation (display only; L decay uses drug baseline).</EM.BirthInducedMilkDurationDaysDesc>
+    <EM.BirthInducedMilkDurationDaysDesc>Weaning reserve written or added at birth. Default 10. Regular emptying keeps lactation going after birth.</EM.BirthInducedMilkDurationDaysDesc>
     <EM.BreastPoolParamsHint>Capacity, fill time and remaining days are determined by the sliders above; see parameter table and breast capacity doc.</EM.BreastPoolParamsHint>
     <EM.BreastPoolParamsInToleranceHint>Drug/birth baseline days, capacity and flow are under the General tab (Breast &amp; pool section).</EM.BreastPoolParamsInToleranceHint>
     <EM.EnableCumMilkPhysiologyLoop>Cum × Milk physiology loop</EM.EnableCumMilkPhysiologyLoop>
@@ -186,7 +186,7 @@
     <EM.ToleranceFlowImpactExponent>Tolerance impact exponent: {0}</EM.ToleranceFlowImpactExponent>
     <EM.OverflowFilthSection>Overflow filth</EM.OverflowFilthSection>
     <EM.OverflowFilthDefName>Filth def name when pool overflows</EM.OverflowFilthDefName>
-    <EM.BaselineMilkDurationReference>Reference: drug-induced baseline {0} days, birth-induced {1} days (pool model).</EM.BaselineMilkDurationReference>
+    <EM.BaselineMilkDurationReference>Reference: drug-induced reserve {0} days, birth-induced reserve {1} days.</EM.BaselineMilkDurationReference>
     <EM.AiPreferHighFullnessTargets>Prioritize fuller targets when milking</EM.AiPreferHighFullnessTargets>
     <EM.AiPreferHighFullnessTargetsDesc>When enabled, colonists will prefer to milk pawns with higher pool fullness first (reduces overflow risk).</EM.AiPreferHighFullnessTargetsDesc>
     <EM.RaceOverridesSection>Race overrides (whitelist / blacklist)</EM.RaceOverridesSection>
@@ -212,7 +212,8 @@
     <EM.AlertNearOverflowDesc>These colonists are near full pool, engorged, or have elevated mastitis risk — milk soon, improve hygiene, or treat.</EM.AlertNearOverflowDesc>
     <EM.AlertPipeDisconnectedLabel>Milking station not piped</EM.AlertPipeDisconnectedLabel>
     <EM.AlertPipeDisconnectedDesc>Colony animals are lactating, but these milking stations are not connected to a milk pipe storage. Animal milk can go into the pipe network when connected.</EM.AlertPipeDisconnectedDesc>
-    <EM.ProlactinPoolDesc>Raises lactation drive L (after tolerance E_tol), which fills the dual milk pools over time. Does not by itself grant permanent lactation. Stacks with tolerance/addiction as chemical.</EM.ProlactinPoolDesc>
+    <EM.ProlactinPoolDesc>Raises lactation severity and weaning reserve (after tolerance E_tol). Regular emptying maintains lactation. Does not by itself grant permanent lactation. Stacks with tolerance/addiction as chemical.</EM.ProlactinPoolDesc>
+    <EM.LucilactinPoolDesc>Four times the base prolactin effect. High dose, longer weaning reserve, and not discounted by tolerance. Causes addiction directly and needs regular doses to meet the need.</EM.LucilactinPoolDesc>
     <EM.MilkQualityValueFactor>market ×{0}</EM.MilkQualityValueFactor>
     <EM.MilkQualityLabelGood>quality {0}</EM.MilkQualityLabelGood>
     <EM.MilkQualityLabelPoor>poor {0}</EM.MilkQualityLabelPoor>
@@ -324,6 +325,8 @@
     <EM.TipEtaHours>{0} h</EM.TipEtaHours>
     <EM.TipMechEnergy>Energy: {0} / day</EM.TipMechEnergy>
     <EM.TipLabelDaysFullness>{0}d · {1}</EM.TipLabelDaysFullness>
+    <EM.TipMaintained>maintained · {0}d after emptying stops</EM.TipMaintained>
+    <EM.TipYield>Yield ×{0} (severity {1})</EM.TipYield>
     <EM.TipLabelPermFullness>{0} · {1}</EM.TipLabelPermFullness>
     <EM.TipModHunger>Hunger</EM.TipModHunger>
     <EM.TipModLetdown>Letdown</EM.TipModLetdown>

@@ -15,7 +15,7 @@
     <xpath>
       Defs/HediffDef[defName="Lactating"]/initialSeverity</xpath>
     <value>
-      <initialSeverity>0.9999</initialSeverity>
+      <initialSeverity>0.5</initialSeverity>
     </value>
   </Operation>
   <Operation Class="PatchOperationRemove">

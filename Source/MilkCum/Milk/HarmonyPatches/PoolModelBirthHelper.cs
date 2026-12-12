@@ -15,7 +15,7 @@ using Verse.AI;
 
 namespace MilkCum.Milk.HarmonyPatches;
 
-/// <summary>水池模型：分娩时对 Lactating 应用剩余天数+=10、当前泌乳量+=基础值。</summary>
+/// <summary>分娩时给 Lactating 写入或叠加分娩回乳储备，并把 Severity 至少抬到 0.5。</summary>
 internal static class PoolModelBirthHelper
 {
     public static void ApplyBirthPoolValues(Pawn mother)

@@ -107,7 +107,7 @@
     <ThingDef ParentName="EM_DrugBase">
         <defName>EM_Lucilactin</defName>
         <label>Lucilactin</label>
-        <description>Prolactin 基础药效的 4 倍，一针即永久级泌乳并直接成瘾。需定期服用以维持需求。</description>
+        <description>Prolactin 基础药效的 4 倍。高剂量、更长回乳储备，且不受耐受折扣。直接成瘾，需定期服用以维持需求。</description>
         <techLevel>Industrial</techLevel>
         <graphicData>
             <texPath>Things/Item/Ingestible/Lucilactin</texPath>
@@ -122,11 +122,10 @@
             <joy>1.2</joy>
             <joyKind>Chemical</joyKind>
             <outcomeDoers>
-                <!-- 4 倍泌乳：0.5×4 = 2.0 -->
+                <!-- 4 倍泌乳：0.5×4 = 2.0。Lactating 不带 toleranceChemical，豁免耐受折扣。 -->
                 <li Class="IngestionOutcomeDoer_GiveHediff">
                     <hediffDef>Lactating</hediffDef>
                     <severity>2</severity>
-                    <toleranceChemical>EM_Prolactin_Chemical</toleranceChemical>
                 </li>
                 <!-- 兴奋/增益同泌乳期，不再单独给 EM_Prolactin_High -->
                 <!-- 耐受 +0.176（0.044×4），按体型 -->
