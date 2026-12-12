@@ -141,15 +141,20 @@ public static class MenstruationCompat
 		}
 	}
 
-	/// <summary>清洗等强制 CumOut(portion) 后，按 portion 消退 Cumflation。</summary>
-	public static void CumOut_Force_Postfix(HediffComp __instance, float portion)
+	/// <summary>放气→cums 路径调 CumOut 时置位，避免 CumOut_Force_Postfix 再扣 Cumflation。</summary>
+	[ThreadStatic]
+	static bool _suppressCumOutSync;
+
+	/// <summary>清洗等强制 CumOut(portion) 后，按实际排出量消退已有 Cumflation（不创建）。</summary>
+	public static void CumOut_Force_Postfix(HediffComp __instance, float portion, float __result)
 	{
+		if (_suppressCumOutSync) return;
 		if (!EqualMilkingSettings.enableMenstruationWashCumflationDrain) return;
 		Pawn pawn = __instance?.parent?.pawn;
-		if (pawn == null || portion <= 0f) return;
+		if (pawn == null || portion <= 0f || __result <= 0f) return;
 		try
 		{
-			var hed = Cumpilation.Cumflation.CumflationUtility.GetOrCreateCumflationHediff(pawn);
+			var hed = Cumpilation.Cumflation.CumflationUtility.TryGetCumflationHediff(pawn);
 			if (hed == null || hed.Severity <= 0f) return;
 			float drain = Mathf.Clamp(portion, 0.05f, 1f) * 0.35f;
 			hed.Severity = Mathf.Max(0f, hed.Severity - drain);
@@ -167,6 +172,7 @@ public static class MenstruationCompat
 	{
 		if (!EqualMilkingSettings.enableDeflateDrainMenstrualCums || pawn == null || severityDelta <= 0f) return;
 		if (!ModsConfig.IsActive("rjw.menstruation")) return;
+		_suppressCumOutSync = true;
 		try
 		{
 			float portion = Mathf.Clamp(severityDelta * 2.5f, 0.02f, 0.15f);
@@ -185,6 +191,10 @@ public static class MenstruationCompat
 		catch (Exception ex)
 		{
 			Log.WarningOnce($"[MilkCum] deflate→cums drain failed: {ex.Message}", 0x5741534E);
+		}
+		finally
+		{
+			_suppressCumOutSync = false;
 		}
 	}
 
