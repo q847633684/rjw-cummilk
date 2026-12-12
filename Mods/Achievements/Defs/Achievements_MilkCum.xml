@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<AchievementsExpanded.AchievementDef>
-		<defName>EM_Achievement_FirstSip</defName>
+		<defName>MilkCum_Achievement_FirstSip</defName>
 		<label>First sip</label>
 		<description>Have colonists drink human milk 10 times.</description>
 		<tracker Class="AchievementsExpanded.IngestionTracker">
 			<ingestorThingDef>Human</ingestorThingDef>
 			<count>10</count>
-			<foodDef>EM_HumanMilk</foodDef>
+			<foodDef>MilkCum_HumanMilk</foodDef>
 		</tracker>
 		<texPath>Things/Item/Ingestible/HumanMilk</texPath>
 		<points>10</points>
 	</AchievementsExpanded.AchievementDef>
 
 	<AchievementsExpanded.AchievementDef>
-		<defName>EM_Achievement_YogurtRun</defName>
+		<defName>MilkCum_Achievement_YogurtRun</defName>
 		<label>Culture club</label>
 		<description>Produce human milk yogurt 25 times.</description>
 		<tracker Class="AchievementsExpanded.ItemCraftTracker">
-			<def>EM_HumanMilkYogurt</def>
+			<def>MilkCum_HumanMilkYogurt</def>
 			<count>25</count>
 		</tracker>
 		<texPath>Things/Item/Ingestible/HumanMilk</texPath>
@@ -26,7 +26,7 @@
 	</AchievementsExpanded.AchievementDef>
 
 	<AchievementsExpanded.AchievementDef>
-		<defName>EM_Achievement_LactatingColony</defName>
+		<defName>MilkCum_Achievement_LactatingColony</defName>
 		<label>Dairy colony</label>
 		<description>Have a colonist with the Lactating hediff.</description>
 		<tracker Class="AchievementsExpanded.HediffTracker">

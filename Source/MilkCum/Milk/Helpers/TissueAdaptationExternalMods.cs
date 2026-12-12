@@ -24,7 +24,7 @@ public static class TissueAdaptationExternalMods
     {
         thetaMult = 1f;
         omegaMult = 1f;
-        if (pawn == null || !EqualMilkingSettings.enableTissueAdaptation) return;
+        if (pawn == null || !MilkCumSettings.enableTissueAdaptation) return;
 
         if (!_boobitisResolved)
         {
@@ -59,7 +59,7 @@ public static class TissueAdaptationExternalMods
     }
 }
 
-/// <summary>CompEquallyMilkable 会话偏置字段扩展在 Comp 内实现 NotifyGatherAdaptationBias。</summary>
+/// <summary>CompMilkCumMilkable 会话偏置字段扩展在 Comp 内实现 NotifyGatherAdaptationBias。</summary>
 public static class TissueAdaptationGatherBias
 {
     public const float HandThetaMult = 1.35f;

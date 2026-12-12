@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   VRE / 虫女：默认产物提示用 ThingDef 注释层。
-  实际开关仍由 EqualMilkingSettings.namesToProducts 运行时表控制；
+  实际开关仍由 MilkCumSettings.namesToProducts 运行时表控制；
   本文件提供可选专用产物，并在启动时由 RaceMilkDefaultsBootstrap 写入默认表。
 -->
 <Defs>
 	<ThingDef ParentName="OrganicProductBase" MayRequire="vanillaracesexpanded.phytokin">
-		<defName>EM_PhytokinSapMilk</defName>
+		<defName>MilkCum_PhytokinSapMilk</defName>
 		<label>phytokin sap-milk</label>
 		<description>A sweet, plant-scented milk-like sap gathered from phytokin.</description>
 		<graphicData>
@@ -20,7 +20,7 @@
 			<FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
 		</statBases>
 		<tradeTags>
-			<li>EM_DairyProduct</li>
+			<li>MilkCum_DairyProduct</li>
 			<li>ExoticMisc</li>
 		</tradeTags>
 		<!-- RawTasty > DesperateOnlyForHumanlikes 时必须 socialPropernessMatters，否则狱卒会在牢房里反复拿放食物 -->
@@ -42,7 +42,7 @@
 	</ThingDef>
 
 	<ThingDef ParentName="OrganicProductBase" MayRequire="vanillaracesexpanded.fungoid">
-		<defName>EM_FungoidSporeMilk</defName>
+		<defName>MilkCum_FungoidSporeMilk</defName>
 		<label>fungoid spore-milk</label>
 		<description>A earthy, faintly glowing fluid from fungoid lactation.</description>
 		<graphicData>
@@ -56,7 +56,7 @@
 			<FoodPoisonChanceFixedHuman>0.02</FoodPoisonChanceFixedHuman>
 		</statBases>
 		<tradeTags>
-			<li>EM_DairyProduct</li>
+			<li>MilkCum_DairyProduct</li>
 			<li>ExoticMisc</li>
 		</tradeTags>
 		<socialPropernessMatters>true</socialPropernessMatters>

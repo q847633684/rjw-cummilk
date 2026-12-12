@@ -34,7 +34,7 @@ public static class RjwBirthHelper
         }
 
         if (baby != null && !baby.Destroyed
-            && mother.CompEquallyMilkable() is CompEquallyMilkable comp
+            && mother.CompMilkCumMilkable() is CompMilkCumMilkable comp
             && mother.CanBreastfeedEver(baby))
         {
             comp.EnsureAllowedLists();

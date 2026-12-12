@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_Lactation_Enhanced.label>高产泌乳</MilkCum_Lactation_Enhanced.label>
+	<MilkCum_Lactation_Poor.label>低产泌乳</MilkCum_Lactation_Poor.label>
+	<MilkCum_Permanent_Lactation.label>永久泌乳</MilkCum_Permanent_Lactation.label>
+	<MilkCum_BirthLactation_Nurturing.label>产后丰乳</MilkCum_BirthLactation_Nurturing.label>
+	<MilkCum_BirthLactation_Depleted.label>产后亏乳</MilkCum_BirthLactation_Depleted.label>
+	<MilkCum_Letdown_Keen.label>敏锐喷乳</MilkCum_Letdown_Keen.label>
+	<MilkCum_Letdown_Dull.label>迟钝喷乳</MilkCum_Letdown_Dull.label>
+	<MilkCum_Mastitis_Resistant.label>乳腺炎抗性</MilkCum_Mastitis_Resistant.label>
+	<MilkCum_Mastitis_Prone.label>乳腺炎易感</MilkCum_Mastitis_Prone.label>
+	<MilkCum_Low_Prolactin_Tolerance.label>稳态催乳响应</MilkCum_Low_Prolactin_Tolerance.label>
+</LanguageData>

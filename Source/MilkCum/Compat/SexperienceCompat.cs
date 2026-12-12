@@ -23,7 +23,7 @@ public static class SexperienceCompat
 
     public static void LearnFromMilking(Pawn doer, float xp = 40f)
     {
-        if (!EqualMilkingSettings.enableSexperienceMilkingXp || doer?.skills == null) return;
+        if (!MilkCumSettings.enableSexperienceMilkingXp || doer?.skills == null) return;
         Ensure();
         if (_sexSkill == null) return;
         try

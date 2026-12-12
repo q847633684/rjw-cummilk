@@ -22,7 +22,7 @@ public class Widget_GeneSetting
     /// <summary>嵌在双栏 Listing：无内层 ScrollView，随外层滚动。</summary>
     public void DrawInListing(Listing_Standard list)
     {
-        SettingsUi.SectionHeader(list, "EM.SubTab.GenesAndAdvanced");
+        SettingsUi.SectionHeader(list, "MilkCum.SubTab.GenesAndAdvanced");
         for (int i = 0; i < gene_MilkTypes.Count; i++)
         {
             Rect row = list.GetRect(LINE_HEIGHT);

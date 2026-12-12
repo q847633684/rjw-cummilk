@@ -8,7 +8,7 @@ using MilkCum.Core;
 namespace MilkCum.ACI.Core.Mod;
 
 /// <summary>
-/// Built-in ACI facade (merged into MilkCum.dll; settings stored in EqualMilkingSettings).
+/// Built-in ACI facade (merged into MilkCum.dll; settings stored in MilkCumSettings).
 /// </summary>
 public static class ACIMod
 {
@@ -18,7 +18,7 @@ public static class ACIMod
     private static readonly Lazy<PreceptHandler> LazyPreceptHandler = new Lazy<PreceptHandler>(() => new PreceptHandler());
     private static readonly Lazy<ModCompatibilityDetector> LazyCompatibilityDetector = new Lazy<ModCompatibilityDetector>(() => new ModCompatibilityDetector());
 
-    public static ACIModSettings Settings => EqualMilkingSettings.AciSettings;
+    public static ACIModSettings Settings => MilkCumSettings.AciSettings;
 
     public static RelationshipValidator RelationshipValidator => LazyRelationshipValidator.Value;
     public static RelationshipService RelationshipService => LazyRelationshipService.Value;

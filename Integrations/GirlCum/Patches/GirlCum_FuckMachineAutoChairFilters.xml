@@ -9,13 +9,13 @@
 				<li Class="PatchOperationAdd">
 					<xpath>Defs/ThingDef[defName="autochair_with_cumtank"]/building/fixedStorageSettings/filter/thingDefs</xpath>
 					<value>
-						<li>EM_GirlCum</li>
+						<li>MilkCum_GirlCum</li>
 					</value>
 				</li>
 				<li Class="PatchOperationAdd">
 					<xpath>Defs/ThingDef[defName="autochair_with_cumtank"]/building/defaultStorageSettings/filter/thingDefs</xpath>
 					<value>
-						<li>EM_GirlCum</li>
+						<li>MilkCum_GirlCum</li>
 					</value>
 				</li>
 				<li Class="PatchOperationAdd">

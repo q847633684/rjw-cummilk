@@ -10,7 +10,7 @@ description: Check and complete RimWorld Mod Def/XML files against project conve
 ## 1. Def 文件（Defs/*.xml）
 
 - **根节点**：必须是 `<Defs>`，其子元素为具体 Def 类型（如 `HediffDef`、`ThoughtDef`、`ThingDef`）。
-- **defName**：每个 Def 必须有唯一 `<defName>`；命名建议带 Mod 前缀（如 `EM_Prolactin_Tolerance`），PascalCase。
+- **defName**：每个 Def 必须有唯一 `<defName>`；命名建议带 Mod 前缀（如 `MilkCum_Prolactin_Tolerance`），PascalCase。
 - **父级继承**：需要继承时使用 `ParentName="BaseDefName"`，再覆盖或追加字段。
 - **缩进**：4 空格；列表项 `<li>` 与父级内容对齐。
 - **注释**：用 `<!-- 说明 -->` 标注设计意图或规格引用；重要逻辑建议简短注释。
@@ -24,7 +24,7 @@ description: Check and complete RimWorld Mod Def/XML files against project conve
 
 ## 2. 语言 Keyed 文件（Languages/.../Keyed/*.xml）
 
-- **根节点**：`<LanguageData>`，子元素为键值对：`<KeyName>显示文本</KeyName>`，键名与代码中引用一致（如 `EM.LactatingGain`）。
+- **根节点**：`<LanguageData>`，子元素为键值对：`<KeyName>显示文本</KeyName>`，键名与代码中引用一致（如 `MilkCum.LactatingGain`）。
 - **占位符**：使用 `{0}`、`{1}` 等，与 C# 中 `string.Format` 顺序一致。
 - **XML 转义**：`<` → `&lt;`，`>` → `&gt;`，`&` → `&amp;`，属性或文本中的引号按需转义。
 - **多语言对齐**：若存在 English 与 ChineseSimplified（或其他语言），确保两边的 Keyed 文件**键集合一致**；新增键时在**所有**语言文件中同步添加，缺键则补键或占位译文，避免键缺失导致显示键名。

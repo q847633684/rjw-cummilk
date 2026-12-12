@@ -2,7 +2,7 @@
 <Defs>
 	<!-- 许可：空投人奶芝士/酸奶（贡品车队不收食品，用 drop 替代） -->
 	<RoyalTitlePermitDef ParentName="DropResourcesBase">
-		<defName>EM_DairyDrop</defName>
+		<defName>MilkCum_DairyDrop</defName>
 		<label>dairy drop</label>
 				<description>Call for a drop of human-milk cheese and yogurt.</description>
 		<minTitle>Acolyte</minTitle>
@@ -11,8 +11,8 @@
 		<uiPosition>(2, 1)</uiPosition>
 		<royalAid>
 			<itemsToDrop>
-				<EM_HumanMilkCheese>12</EM_HumanMilkCheese>
-				<EM_HumanMilkYogurt>16</EM_HumanMilkYogurt>
+				<MilkCum_HumanMilkCheese>12</MilkCum_HumanMilkCheese>
+				<MilkCum_HumanMilkYogurt>16</MilkCum_HumanMilkYogurt>
 			</itemsToDrop>
 			<favorCost>5</favorCost>
 		</royalAid>

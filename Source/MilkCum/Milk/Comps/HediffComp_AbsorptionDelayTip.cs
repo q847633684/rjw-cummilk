@@ -15,10 +15,10 @@ public class HediffComp_AbsorptionDelayTip : HediffComp
             try
             {
                 if (parent?.pawn == null) return null;
-                int remaining = WorldComponent_EqualMilkingAbsorptionDelay.GetRemainingTicksForPawn(parent.pawn);
+                int remaining = WorldComponent_MilkCumAbsorptionDelay.GetRemainingTicksForPawn(parent.pawn);
                 if (remaining <= 0) return null;
                 string timeStr = TicksToTimeString(remaining);
-                return "EM.AbsorptionDelayRemaining".Translate(timeStr).Resolve();
+                return "MilkCum.AbsorptionDelayRemaining".Translate(timeStr).Resolve();
             }
             catch (Exception ex)
             {
@@ -35,10 +35,10 @@ public class HediffComp_AbsorptionDelayTip : HediffComp
         if (ticks < ticksPerHour)
         {
             int minutes = Mathf.Max(1, (int)(ticks * 60f / ticksPerHour));
-            return "EM.AbsorptionDelayMinutes".Translate(minutes).Resolve();
+            return "MilkCum.AbsorptionDelayMinutes".Translate(minutes).Resolve();
         }
         float hours = ticks / (float)ticksPerHour;
-        return "EM.AbsorptionDelayHours".Translate(hours.ToString("0.#")).Resolve();
+        return "MilkCum.AbsorptionDelayHours".Translate(hours.ToString("0.#")).Resolve();
     }
 }
 

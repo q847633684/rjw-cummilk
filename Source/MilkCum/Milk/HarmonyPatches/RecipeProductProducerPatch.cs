@@ -47,8 +47,8 @@ public static class RecipeProductProducerPatch
                 ingredientFlavor = comp.flavorOrigin;
         }
         float ingredientQuality = MilkQualityHelper.MinIngredientQuality(ingredients);
-        bool pasteurize = EMDefOf.EM_PasteurizeHumanMilk != null
-            && recipeDef == EMDefOf.EM_PasteurizeHumanMilk;
+        bool pasteurize = MilkCumDefOf.MilkCum_PasteurizeHumanMilk != null
+            && recipeDef == MilkCumDefOf.MilkCum_PasteurizeHumanMilk;
         if (source == null && ingredientQuality < 0f && !pasteurize
             && ingredientFlavor == MilkFlavorOrigin.None)
         {
@@ -90,7 +90,7 @@ public static class RecipeProductProducerPatch
                     }
                 }
             }
-            if (EqualMilkingSettings.enableMilkQuality && (ingredientQuality >= 0f || pasteurize))
+            if (MilkCumSettings.enableMilkQuality && (ingredientQuality >= 0f || pasteurize))
             {
                 float q = ingredientQuality >= 0f ? ingredientQuality : 0.55f;
                 if (pasteurize)
@@ -110,9 +110,9 @@ public static class Bill_IsFixedOrAllowedIngredient_FrozenMilk_Patch
     public static void Postfix(Bill __instance, Thing thing, ref bool __result)
     {
         if (!__result || thing == null || __instance?.recipe == null) return;
-        if (EMDefOf.EM_PackFrozenBreastMilk == null || __instance.recipe != EMDefOf.EM_PackFrozenBreastMilk)
+        if (MilkCumDefOf.MilkCum_PackFrozenBreastMilk == null || __instance.recipe != MilkCumDefOf.MilkCum_PackFrozenBreastMilk)
             return;
-        if (!EqualMilkingSettings.enableMilkQuality) return;
+        if (!MilkCumSettings.enableMilkQuality) return;
         float q = MilkQualityHelper.GetStampedQuality(thing);
         if (q < 0f || !MilkQualityHelper.IsGood(q))
             __result = false;

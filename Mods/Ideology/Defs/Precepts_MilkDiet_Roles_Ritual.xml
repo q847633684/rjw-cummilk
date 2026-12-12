@@ -2,33 +2,33 @@
 <Defs>
 	<!-- 人奶饮膳：消费端，与牧场戒律（产）分工 -->
 	<IssueDef>
-		<defName>EM_MilkDiet</defName>
+		<defName>MilkCum_MilkDiet</defName>
 		<label>human milk diet</label>
 		<iconPath>Things/Item/Ingestible/HumanMilk</iconPath>
 	</IssueDef>
 
 	<PreceptDef>
-		<defName>EM_MilkDiet_Required</defName>
+		<defName>MilkCum_MilkDiet_Required</defName>
 		<label>human milk meals required</label>
 		<description>Believers should include human milk products in their diet. Eating them affirms the creed.</description>
-		<issue>EM_MilkDiet</issue>
+		<issue>MilkCum_MilkDiet</issue>
 		<preceptClass>Precept</preceptClass>
 		<displayOrderInIssue>0</displayOrderInIssue>
 		<impact>Medium</impact>
 	</PreceptDef>
 
 	<PreceptDef>
-		<defName>EM_MilkDiet_Forbidden</defName>
+		<defName>MilkCum_MilkDiet_Forbidden</defName>
 		<label>human milk meals forbidden</label>
 		<description>Consuming human milk products is taboo. Believers feel guilt after eating them.</description>
-		<issue>EM_MilkDiet</issue>
+		<issue>MilkCum_MilkDiet</issue>
 		<preceptClass>Precept</preceptClass>
 		<displayOrderInIssue>10</displayOrderInIssue>
 		<impact>Medium</impact>
 	</PreceptDef>
 
 	<ThoughtDef>
-		<defName>EM_Ideo_MilkDietRequired</defName>
+		<defName>MilkCum_Ideo_MilkDietRequired</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>0.5</durationDays>
 		<stackLimit>3</stackLimit>
@@ -42,7 +42,7 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>EM_Ideo_MilkDietForbidden</defName>
+		<defName>MilkCum_Ideo_MilkDietForbidden</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>1</durationDays>
 		<stackLimit>3</stackLimit>
@@ -57,33 +57,33 @@
 
 	<!-- 角色：乳母 / 挤奶师（轻量 multi-role，无禁用工作） -->
 	<PreceptDef ParentName="PreceptRoleMultiBase">
-		<defName>EM_IdeoRole_WetNurse</defName>
+		<defName>MilkCum_IdeoRole_WetNurse</defName>
 		<label>wet nurse</label>
 		<description>A colony wet nurse. Nursing and caring for producers brings duty satisfaction.</description>
-		<iconPath>UI/Roles/EM_WetNurse</iconPath>
+		<iconPath>UI/Roles/MilkCum_WetNurse</iconPath>
 		<nameMaker>NamerRoleMedicalSpecialist</nameMaker>
 		<roleTags>
-			<li>EM_WetNurse</li>
+			<li>MilkCum_WetNurse</li>
 		</roleTags>
 		<displayOrderInImpact>40</displayOrderInImpact>
 		<roleDisabledWorkTags />
 	</PreceptDef>
 
 	<PreceptDef ParentName="PreceptRoleMultiBase">
-		<defName>EM_IdeoRole_Milker</defName>
+		<defName>MilkCum_IdeoRole_Milker</defName>
 		<label>milker</label>
 		<description>A dedicated milker. Collecting from high-fullness producers is proper duty.</description>
-		<iconPath>UI/Roles/EM_Milker</iconPath>
+		<iconPath>UI/Roles/MilkCum_Milker</iconPath>
 		<nameMaker>NamerRoleAnimalsSpecialist</nameMaker>
 		<roleTags>
-			<li>EM_Milker</li>
+			<li>MilkCum_Milker</li>
 		</roleTags>
 		<displayOrderInImpact>41</displayOrderInImpact>
 		<roleDisabledWorkTags />
 	</PreceptDef>
 
 	<ThoughtDef>
-		<defName>EM_Ideo_WetNurseDuty</defName>
+		<defName>MilkCum_Ideo_WetNurseDuty</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>0.4</durationDays>
 		<stackLimit>2</stackLimit>
@@ -97,7 +97,7 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>EM_Ideo_MilkerDuty</defName>
+		<defName>MilkCum_Ideo_MilkerDuty</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>0.4</durationDays>
 		<stackLimit>2</stackLimit>
@@ -112,29 +112,29 @@
 
 	<!-- 仪式：共沐哺乳 / 定期收奶（复用 DateRitual 行为） -->
 	<RitualOutcomeEffectDef>
-		<defName>EM_MilkingCeremonyOutcome</defName>
+		<defName>MilkCum_MilkingCeremonyOutcome</defName>
 		<description>Depending on ritual quality, lactating participants gain a short letdown boost. Mood between {MINMOOD} and {MAXMOOD} for {MOODDAYS} days.</description>
-		<workerClass>MilkCum.Milk.Ideology.RitualOutcomeEffectWorker_EM_MilkingCeremony</workerClass>
+		<workerClass>MilkCum.Milk.Ideology.RitualOutcomeEffectWorker_MilkCum_MilkingCeremony</workerClass>
 		<allowAttachableOutcome>true</allowAttachableOutcome>
 		<outcomeChances>
 			<li>
 				<label>Awkward</label>
 				<chance>0.1</chance>
-				<memory>EM_MilkingCeremony_Bad</memory>
+				<memory>MilkCum_MilkingCeremony_Bad</memory>
 				<description>The {0} felt awkward and unresolved.</description>
 				<positivityIndex>-1</positivityIndex>
 			</li>
 			<li>
 				<label>Calm</label>
 				<chance>0.55</chance>
-				<memory>EM_MilkingCeremony_Good</memory>
+				<memory>MilkCum_MilkingCeremony_Good</memory>
 				<description>The {0} was calm. Producers feel ready to let down.</description>
 				<positivityIndex>1</positivityIndex>
 			</li>
 			<li>
 				<label>Blessed</label>
 				<chance>0.35</chance>
-				<memory>EM_MilkingCeremony_Great</memory>
+				<memory>MilkCum_MilkingCeremony_Great</memory>
 				<description>The {0} was blessed. Letdown flows freely among the flock.</description>
 				<positivityIndex>2</positivityIndex>
 			</li>
@@ -154,7 +154,7 @@
 	</RitualOutcomeEffectDef>
 
 	<ThoughtDef>
-		<defName>EM_MilkingCeremony_Bad</defName>
+		<defName>MilkCum_MilkingCeremony_Bad</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>1</durationDays>
 		<stackLimit>1</stackLimit>
@@ -167,7 +167,7 @@
 		</stages>
 	</ThoughtDef>
 	<ThoughtDef>
-		<defName>EM_MilkingCeremony_Good</defName>
+		<defName>MilkCum_MilkingCeremony_Good</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>1.5</durationDays>
 		<stackLimit>1</stackLimit>
@@ -180,7 +180,7 @@
 		</stages>
 	</ThoughtDef>
 	<ThoughtDef>
-		<defName>EM_MilkingCeremony_Great</defName>
+		<defName>MilkCum_MilkingCeremony_Great</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>2</durationDays>
 		<stackLimit>1</stackLimit>
@@ -194,7 +194,7 @@
 	</ThoughtDef>
 
 	<RitualPatternDef ParentName="CelebrationPartyChat">
-		<defName>EM_MilkingCeremony</defName>
+		<defName>MilkCum_MilkingCeremony</defName>
 		<nameMaker>NamerRitualFestival</nameMaker>
 		<shortDescOverride>communal milking rite</shortDescOverride>
 		<descOverride>A communal milking / nursing rite. Lactating participants who succeed gain a short letdown boost. Invite producers and allowed consumers.</descOverride>
@@ -202,22 +202,22 @@
 		<canStartAnytime>true</canStartAnytime>
 		<ritualObligationTargetFilter>GatheringSpotOrAltar</ritualObligationTargetFilter>
 		<ritualBehavior>DateRitual</ritualBehavior>
-		<ritualOutcomeEffect>EM_MilkingCeremonyOutcome</ritualOutcomeEffect>
+		<ritualOutcomeEffect>MilkCum_MilkingCeremonyOutcome</ritualOutcomeEffect>
 		<tags>
-			<li>EM_MilkingCeremony</li>
+			<li>MilkCum_MilkingCeremony</li>
 		</tags>
-		<patternGroupTag>EM_MilkingCeremony</patternGroupTag>
+		<patternGroupTag>MilkCum_MilkingCeremony</patternGroupTag>
 	</RitualPatternDef>
 
 	<!-- 把仪式挂到挤奶伦理 Issue，便于在 Ideo 里选到 -->
 	<PreceptDef>
-		<defName>EM_Milking_CommunalRite</defName>
+		<defName>MilkCum_Milking_CommunalRite</defName>
 		<label>communal milking rites</label>
 		<description>The flock holds communal milking / nursing ceremonies for bonding and letdown.</description>
-		<issue>EM_MilkingEthics</issue>
+		<issue>MilkCum_MilkingEthics</issue>
 		<preceptClass>Precept</preceptClass>
 		<displayOrderInIssue>5</displayOrderInIssue>
 		<impact>Low</impact>
-		<ritualPatternBase>EM_MilkingCeremony</ritualPatternBase>
+		<ritualPatternBase>MilkCum_MilkingCeremony</ritualPatternBase>
 	</PreceptDef>
 </Defs>

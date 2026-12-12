@@ -20,6 +20,6 @@ public class Alert_FluidMultiplier : Alert
 
     public override TaggedString GetExplanation()
     {
-        return "EM.AlertLactatingButFluidZero".Translate();
+        return "MilkCum.AlertLactatingButFluidZero".Translate();
     }
 }

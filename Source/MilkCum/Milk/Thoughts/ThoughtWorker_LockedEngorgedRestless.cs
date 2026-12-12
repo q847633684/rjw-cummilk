@@ -16,7 +16,7 @@ public class ThoughtWorker_LockedEngorgedRestless : ThoughtWorker
         if (DubsBadHygieneCompat.IsPawnInHotSpring(p)) return false;
         if (RjwBondageHelper.IsBreastChastityLocked(p))
         {
-            var milk = p.CompEquallyMilkable();
+            var milk = p.CompMilkCumMilkable();
             if (milk != null && milk.Fullness >= milk.maxFullness * 0.85f)
                 return ThoughtState.ActiveAtStage(0);
         }

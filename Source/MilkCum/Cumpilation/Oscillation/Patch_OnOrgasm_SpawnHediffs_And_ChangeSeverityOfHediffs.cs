@@ -96,10 +96,10 @@ public static class Patch_OnOrgasm_SpawnHediffs_And_ChangeSeverityOfHediffs
     /// </summary>
     static void TryBoostLetdownOnOrgasm(Pawn pawn)
     {
-        if (EqualMilkingSettings.rjwSexBoostLetdown) return; // 单入口：End 路径负责
-        if (!EqualMilkingSettings.enableLetdownReflex || pawn?.health?.hediffSet == null) return;
+        if (MilkCumSettings.rjwSexBoostLetdown) return; // 单入口：End 路径负责
+        if (!MilkCumSettings.enableLetdownReflex || pawn?.health?.hediffSet == null) return;
         var lactating = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating) as HediffWithComps;
-        var comp = lactating?.TryGetComp<HediffComp_EqualMilkingLactating>();
+        var comp = lactating?.TryGetComp<HediffComp_MilkCumLactating>();
         if (comp == null) return;
         var entries = pawn.GetBreastPoolEntries();
         if (entries == null) return;

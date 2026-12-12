@@ -16,7 +16,7 @@ public class Hediff_ProlactinTolerance : HediffWithComps
         {
             string text = def.LabelCap;
             string desc = def.description;
-            if (desc.NullOrEmpty()) desc = "EM_Prolactin_Tolerance.description".Translate();
+            if (desc.NullOrEmpty()) desc = "MilkCum_Prolactin_Tolerance.description".Translate();
             text += "\n\n" + desc;
             float days = SeverityChangePerDay;
             if (days < 0f)
@@ -25,7 +25,7 @@ public class Hediff_ProlactinTolerance : HediffWithComps
         }
         catch
         {
-            return def.LabelCap + "\n\n" + (def.description ?? "EM_Prolactin_Tolerance.description".Translate());
+            return def.LabelCap + "\n\n" + (def.description ?? "MilkCum_Prolactin_Tolerance.description".Translate());
         }
     }
 

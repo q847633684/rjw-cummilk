@@ -25,16 +25,16 @@ public class Comp_DeflateBucket : ThingComp
     {
         if (!selPawn.health.hediffSet.HasHediff(DefOfs.Cumpilation_Cumflation))
         {
-            yield return new FloatMenuOption("EM.DeflateIntoNotInflated".Translate(parent.Label), null);
+            yield return new FloatMenuOption("MilkCum.DeflateIntoNotInflated".Translate(parent.Label), null);
             yield break;
         }
         if (!GenitalAccess.Can(GenitalAccessKind.Deflate, selPawn, selPawn, out string fail))
         {
             yield return new FloatMenuOption(
-                "EM.DeflateInto".Translate(parent.Label) + ": " + fail.Translate(), null);
+                "MilkCum.DeflateInto".Translate(parent.Label) + ": " + fail.Translate(), null);
             yield break;
         }
-        yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption("EM.DeflateInto".Translate(parent.Label), delegate
+        yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption("MilkCum.DeflateInto".Translate(parent.Label), delegate
         {
             Job job = JobMaker.MakeJob(DefOfs.DeflateBucket, parent);
             selPawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);

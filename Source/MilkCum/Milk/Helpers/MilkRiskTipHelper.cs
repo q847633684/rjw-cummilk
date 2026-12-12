@@ -14,7 +14,7 @@ public static class MilkRiskTipHelper
 {
     public const int LongFullTicksThreshold = 60000;
 
-    public static float GetLongFullProgress(CompEquallyMilkable comp)
+    public static float GetLongFullProgress(CompMilkCumMilkable comp)
     {
         if (comp == null) return 0f;
         return Mathf.Clamp01(comp.TicksFullPool / (float)LongFullTicksThreshold);
@@ -24,12 +24,12 @@ public static class MilkRiskTipHelper
         pawn == null ? 0f : DubsBadHygieneCompat.GetHygieneRiskFactorForMastitis(pawn);
 
     public static bool HasBreastInjury(Pawn pawn) =>
-        CompEquallyMilkable.HasTorsoOrBreastInjury(pawn);
+        CompMilkCumMilkable.HasTorsoOrBreastInjury(pawn);
 
     /// <summary>粗略「风险档」0～1，仅用于提示，不替代 MTB。</summary>
-    public static float EstimateRisk01(Pawn pawn, CompEquallyMilkable comp, HediffComp_EqualMilkingLactating lact)
+    public static float EstimateRisk01(Pawn pawn, CompMilkCumMilkable comp, HediffComp_MilkCumLactating lact)
     {
-        if (!EqualMilkingSettings.allowMastitis || pawn == null || !pawn.IsLactating()) return 0f;
+        if (!MilkCumSettings.allowMastitis || pawn == null || !pawn.IsLactating()) return 0f;
         float r = 0f;
         r += GetLongFullProgress(comp) * 0.45f;
         // 与 causes 列表同门槛：hygiene < 0.15 不计入风险分
@@ -37,23 +37,23 @@ public static class MilkRiskTipHelper
         if (hyg >= 0.15f)
             r += Mathf.Clamp01(hyg) * 0.35f;
         if (HasBreastInjury(pawn)) r += 0.25f;
-        if (EqualMilkingSettings.enableInflammationModel && lact != null)
+        if (MilkCumSettings.enableInflammationModel && lact != null)
         {
             float crit = lact.GetEffectiveInflammationCrit();
             r = Mathf.Max(r, Mathf.Clamp01(lact.CurrentInflammation / crit) * 0.7f);
         }
-        if (pawn.health?.hediffSet?.HasHediff(EMDefOf.EM_Mastitis) == true)
+        if (pawn.health?.hediffSet?.HasHediff(MilkCumDefOf.MilkCum_Mastitis) == true)
             r = Mathf.Max(r, 0.85f);
         return Mathf.Clamp01(r);
     }
 
     public static string BuildRiskTipBlock(Pawn pawn)
     {
-        if (pawn == null || !EqualMilkingSettings.allowMastitis || !pawn.IsLactating())
+        if (pawn == null || !MilkCumSettings.allowMastitis || !pawn.IsLactating())
             return null;
-        var comp = pawn.CompEquallyMilkable();
+        var comp = pawn.CompMilkCumMilkable();
         var lact = pawn.LactatingHediffComp();
-        bool hasMastitis = pawn.health?.hediffSet?.HasHediff(EMDefOf.EM_Mastitis) == true;
+        bool hasMastitis = pawn.health?.hediffSet?.HasHediff(MilkCumDefOf.MilkCum_Mastitis) == true;
         float longProg = GetLongFullProgress(comp);
         float hyg = GetHygieneRisk(pawn);
         bool injury = HasBreastInjury(pawn);
@@ -61,28 +61,28 @@ public static class MilkRiskTipHelper
 
         var causes = new List<string>();
         if (longProg >= 0.01f)
-            causes.Add("EM.RiskCauseLongFull".Translate(longProg.ToStringPercent()));
+            causes.Add("MilkCum.RiskCauseLongFull".Translate(longProg.ToStringPercent()));
         if (hyg >= 0.15f)
-            causes.Add("EM.RiskCauseHygiene".Translate(hyg.ToStringPercent()));
+            causes.Add("MilkCum.RiskCauseHygiene".Translate(hyg.ToStringPercent()));
         if (injury)
-            causes.Add("EM.RiskCauseInjury".Translate());
-        if (EqualMilkingSettings.enableInflammationModel && lact != null && lact.CurrentInflammation > 0.01f)
+            causes.Add("MilkCum.RiskCauseInjury".Translate());
+        if (MilkCumSettings.enableInflammationModel && lact != null && lact.CurrentInflammation > 0.01f)
         {
             float crit = lact.GetEffectiveInflammationCrit();
             highInflammation = lact.CurrentInflammation / crit >= 0.3f;
-            causes.Add("EM.RiskCauseInflammation".Translate(
+            causes.Add("MilkCum.RiskCauseInflammation".Translate(
                 lact.CurrentInflammation.ToString("F2"),
                 crit.ToString("F2")));
         }
         if (hasMastitis)
-            causes.Add("EM.RiskHasMastitis".Translate());
+            causes.Add("MilkCum.RiskHasMastitis".Translate());
 
         float risk = EstimateRisk01(pawn, comp, lact);
         // 无因、无乳腺炎、风险≈0：不占悬停行预算
         if (!hasMastitis && causes.Count == 0 && risk < 0.01f)
             return null;
 
-        TaggedString header = "EM.RiskHeader".Translate(risk.ToStringPercent());
+        TaggedString header = "MilkCum.RiskHeader".Translate(risk.ToStringPercent());
         if (hasMastitis || risk >= 0.6f)
             header = header.Colorize(ColorLibrary.RedReadable);
         else if (risk >= 0.3f)
@@ -91,7 +91,7 @@ public static class MilkRiskTipHelper
         var sb = new StringBuilder();
         sb.AppendLine(header);
         if (causes.Count == 0)
-            sb.AppendLine("EM.RiskNone".Translate());
+            sb.AppendLine("MilkCum.RiskNone".Translate());
         else
             foreach (string c in causes)
                 sb.AppendLine("  · " + c);
@@ -101,16 +101,16 @@ public static class MilkRiskTipHelper
         {
             var advice = new List<string>();
             if (longProg >= 0.01f)
-                advice.Add("EM.RiskAdviceMilk".Translate());
+                advice.Add("MilkCum.RiskAdviceMilk".Translate());
             if (hyg >= 0.15f)
-                advice.Add("EM.RiskAdviceHygiene".Translate());
+                advice.Add("MilkCum.RiskAdviceHygiene".Translate());
             if (injury)
-                advice.Add("EM.RiskAdviceInjury".Translate());
+                advice.Add("MilkCum.RiskAdviceInjury".Translate());
             // 已有乳腺炎，或炎症达「高」档（I/crit≥30%）才建议药膏
             if (hasMastitis || highInflammation)
-                advice.Add("EM.RiskAdviceSalve".Translate());
+                advice.Add("MilkCum.RiskAdviceSalve".Translate());
             if (advice.Count > 0)
-                sb.Append("EM.RiskAdvice".Translate(string.Join(" · ", advice)));
+                sb.Append("MilkCum.RiskAdvice".Translate(string.Join(" · ", advice)));
         }
 
         return sb.ToString().TrimEnd();
@@ -118,11 +118,11 @@ public static class MilkRiskTipHelper
 
     public static string BuildAlertLine(Pawn p)
     {
-        var comp = p.CompEquallyMilkable();
+        var comp = p.CompMilkCumMilkable();
         float maxF = Mathf.Max(0.01f, comp?.maxFullness ?? 1f);
         float ratio = (comp?.Fullness ?? 0f) / maxF;
         float risk = EstimateRisk01(p, comp, p.LactatingHediffComp());
-        return "EM.AlertNearOverflowLine".Translate(
+        return "MilkCum.AlertNearOverflowLine".Translate(
             p.LabelShortCap,
             ratio.ToStringPercent(),
             risk.ToStringPercent());

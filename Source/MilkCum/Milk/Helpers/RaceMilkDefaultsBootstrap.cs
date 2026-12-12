@@ -13,8 +13,8 @@ public static class RaceMilkDefaultsBootstrap
         string x = pawn.genes.Xenotype.defName;
         return x switch
         {
-            "VRE_Poluxkin" => DefDatabase<ThingDef>.GetNamedSilentFail("EM_PhytokinSapMilk"),
-            "VRE_Fungoid" => DefDatabase<ThingDef>.GetNamedSilentFail("EM_FungoidSporeMilk"),
+            "VRE_Poluxkin" => DefDatabase<ThingDef>.GetNamedSilentFail("MilkCum_PhytokinSapMilk"),
+            "VRE_Fungoid" => DefDatabase<ThingDef>.GetNamedSilentFail("MilkCum_FungoidSporeMilk"),
             _ => null
         };
     }
@@ -24,8 +24,8 @@ public static class RaceMilkDefaultsBootstrap
         foreach (string raceName in new[] { "IG_InsectGirl", "InsectGirl", "Alien_InsectGirl" })
         {
             var race = DefDatabase<ThingDef>.GetNamedSilentFail(raceName);
-            if (race?.race == null || EMDefOf.EM_HumanMilk == null) continue;
-            EqualMilkingSettings.RegisterDefaultMilkProduct(race, EMDefOf.EM_HumanMilk);
+            if (race?.race == null || MilkCumDefOf.MilkCum_HumanMilk == null) continue;
+            MilkCumSettings.RegisterDefaultMilkProduct(race, MilkCumDefOf.MilkCum_HumanMilk);
         }
     }
 }

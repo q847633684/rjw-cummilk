@@ -8,7 +8,7 @@ namespace MilkCum.Milk.Thoughts;
     {
         protected override ThoughtState CurrentStateInternal(Pawn p)
         {
-            var addiction = p?.health?.hediffSet?.GetFirstHediffOfDef(EMDefOf.EM_Prolactin_Addiction);
+            var addiction = p?.health?.hediffSet?.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_Prolactin_Addiction);
             if (addiction == null) return ThoughtState.Inactive;
             if (addiction.CurStageIndex != 0) return ThoughtState.Inactive; // 0 = 满足
             return ThoughtState.ActiveAtStage(0);

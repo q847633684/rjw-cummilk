@@ -15,7 +15,7 @@ description: 审核 rjw-cummilk 业务逻辑与设计文档的一致性，检查
    - 代码入口见 `记忆库/要点.md` 的「代码位置」表。
 3. **逻辑检查**：
    - 边界与零值：除零、空引用、severity/clamp 范围。
-   - 数据流：设置 → EqualMilkingSettings → 公式/Comp/Harmony，读写是否同源。
+   - 数据流：设置 → MilkCumSettings → 公式/Comp/Harmony，读写是否同源。
    - 存档：只核对当前 Scribe 键。本 mod 未发布，不要建议补旧档迁移。
 4. **输出要求**：
    - 结论：一致 / 部分不一致 / 存在遗漏；并列出具体位置（文件:行或方法名）。

@@ -21,12 +21,12 @@ public static class PortablePumpTransparentShaderPatch
     public static bool IsPortablePump(ThingDef def)
     {
         if (def == null) return false;
-        return def == EMDefOf.EM_PortableBreastPump
-            || def == EMDefOf.EM_LockedPortableBreastPump
-            || def == EMDefOf.EM_PortableCumPump
-            || def == EMDefOf.EM_LockedPortableCumPump
-            || def == EMDefOf.EM_PortableVaginaPump
-            || def == EMDefOf.EM_LockedPortableVaginaPump;
+        return def == MilkCumDefOf.MilkCum_PortableBreastPump
+            || def == MilkCumDefOf.MilkCum_LockedPortableBreastPump
+            || def == MilkCumDefOf.MilkCum_PortableCumPump
+            || def == MilkCumDefOf.MilkCum_LockedPortableCumPump
+            || def == MilkCumDefOf.MilkCum_PortableVaginaPump
+            || def == MilkCumDefOf.MilkCum_LockedPortableVaginaPump;
     }
 
     internal static Graphic ToTransparent(Graphic g)
@@ -122,10 +122,10 @@ public static class Patch_SizedApparel_PortablePumpHideNorth
         // 朝北（背面）时：下体泵（吸精/吸阴）完全被臀部遮挡，跳过绘制；
         // 吸奶器（Breasts）保留绘制，以显示身体两侧露出的轮廓（*_north.png 已裁去背部遮挡区）。
         ThingDef def = node.apparel.def;
-        if (def == EMDefOf.EM_PortableCumPump
-            || def == EMDefOf.EM_LockedPortableCumPump
-            || def == EMDefOf.EM_PortableVaginaPump
-            || def == EMDefOf.EM_LockedPortableVaginaPump)
+        if (def == MilkCumDefOf.MilkCum_PortableCumPump
+            || def == MilkCumDefOf.MilkCum_LockedPortableCumPump
+            || def == MilkCumDefOf.MilkCum_PortableVaginaPump
+            || def == MilkCumDefOf.MilkCum_LockedPortableVaginaPump)
         {
             __result = false;
         }

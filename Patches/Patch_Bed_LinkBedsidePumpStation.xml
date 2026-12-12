@@ -4,7 +4,7 @@
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef/comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities[li="EndTable"]</xpath>
 		<value>
-			<li>EM_BedsidePumpStation</li>
+			<li>MilkCum_BedsidePumpStation</li>
 		</value>
 	</Operation>
 </Patch>

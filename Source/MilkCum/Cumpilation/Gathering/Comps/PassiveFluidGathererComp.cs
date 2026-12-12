@@ -38,7 +38,7 @@ public class PassiveFluidGathererComp : ThingComp
 
         if (parent.IsHashIntervalTick(Props.tickIntervall))
         {
-            // onlyFluidFilth: false 以便同时吸收 EM_HumanMilkFilth 等（由 FluidGatheringDef.filth 支持的污物），高级桶可收集母乳污物
+            // onlyFluidFilth: false 以便同时吸收 MilkCum_HumanMilkFilth 等（由 FluidGatheringDef.filth 支持的污物），高级桶可收集母乳污物
             var sexFluidFilths = GatheringUtility.GetNearbyFilth(this.parent, false, Props.range);
            // ModLog.Message($"{parent.def}@{parent.PositionHeld}:Found {filths.Count()} filths and {sexFluidFilths.Count()} Fluid-Associated Filths in range {properties.range}");
             CleanFilth(sexFluidFilths);

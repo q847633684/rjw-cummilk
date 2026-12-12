@@ -1,5 +1,5 @@
 <Defs>
-    <ThingDef ParentName="BuildingBase" Name="EM_MilkingBase" Abstract="True">
+    <ThingDef ParentName="BuildingBase" Name="MilkCum_MilkingBase" Abstract="True">
         <thingClass>MilkCum.Core.Building_Milking</thingClass>
         <rotatable>false</rotatable>
         <scatterableOnMapGen>false</scatterableOnMapGen>
@@ -15,7 +15,7 @@
             <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
         </building>
     </ThingDef>
-    <ThingDef ParentName="EM_MilkingBase" Name="EM_MilkingMachine" Abstract="True">
+    <ThingDef ParentName="MilkCum_MilkingBase" Name="MilkCum_MilkingMachine" Abstract="True">
         <altitudeLayer>Building</altitudeLayer>
         <building>
             <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
@@ -25,7 +25,7 @@
                     <disallowNotEverStorable>true</disallowNotEverStorable>
                     <thingDefs>
                         <li>Milk</li>
-                        <li>EM_HumanMilk</li>
+                        <li>MilkCum_HumanMilk</li>
                     </thingDefs>
                 </filter>
             </fixedStorageSettings>
@@ -35,14 +35,14 @@
                     <disallowNotEverStorable>true</disallowNotEverStorable>
                     <thingDefs>
                         <li>Milk</li>
-                        <li>EM_HumanMilk</li>
+                        <li>MilkCum_HumanMilk</li>
                     </thingDefs>
                 </filter>
             </defaultStorageSettings>
         </building>
     </ThingDef>
-    <ThingDef ParentName="EM_MilkingMachine">
-        <defName>EM_MilkingPump</defName>
+    <ThingDef ParentName="MilkCum_MilkingMachine">
+        <defName>MilkCum_MilkingPump</defName>
         <label>milking pump</label>
         <graphicData>
             <texPath>Things/Building/Production/MilkingPump</texPath>
@@ -59,12 +59,12 @@
             <Steel>20</Steel>
         </costList>
         <researchPrerequisites>
-            <li>EM_Research_BasicMilking</li>
+            <li>MilkCum_Research_BasicMilking</li>
         </researchPrerequisites>
     </ThingDef>
 
-    <ThingDef ParentName="EM_MilkingMachine">
-        <defName>EM_MilkingElectric</defName>
+    <ThingDef ParentName="MilkCum_MilkingMachine">
+        <defName>MilkCum_MilkingElectric</defName>
         <label>Electric milking pump</label>
         <graphicData>
             <texPath>Things/Building/Production/MilkingPumpElectric</texPath>
@@ -90,7 +90,7 @@
             <ComponentIndustrial>1</ComponentIndustrial>
         </costList>
         <researchPrerequisites>
-            <li>EM_Research_MilkingStation</li>
+            <li>MilkCum_Research_MilkingStation</li>
         </researchPrerequisites>
     </ThingDef>
 </Defs>

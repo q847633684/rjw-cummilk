@@ -18,16 +18,16 @@ public static class RJWSexAndFertility
     /// <summary>3.2：性交后为泌乳者增加少量回乳储备 U（若设置开启）。不抬 Severity，默认关。</summary>
     public static void ApplyPostSexLactationBoost(Pawn pawn)
     {
-        if (pawn?.health?.hediffSet == null || !EqualMilkingSettings.rjwSexAddsLactationBoost
-            || EqualMilkingSettings.rjwSexLactationBoostDeltaS <= 0f) return;
+        if (pawn?.health?.hediffSet == null || !MilkCumSettings.rjwSexAddsLactationBoost
+            || MilkCumSettings.rjwSexLactationBoostDeltaS <= 0f) return;
         var hediff = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating) as HediffWithComps;
         if (hediff?.comps == null) return;
         foreach (var c in hediff.comps)
         {
-            if (c is HediffComp_EqualMilkingLactating comp)
+            if (c is HediffComp_MilkCumLactating comp)
             {
                 // 生理性刺激：不乘催乳素药物耐受，仅种族倍率。只加 U。
-                float deltaS = EqualMilkingSettings.rjwSexLactationBoostDeltaS * EqualMilkingSettings.GetRaceDrugDeltaSMultiplier(pawn);
+                float deltaS = MilkCumSettings.rjwSexLactationBoostDeltaS * MilkCumSettings.GetRaceDrugDeltaSMultiplier(pawn);
                 comp.AddReserveDays(deltaS / 0.5f);
                 break;
             }
@@ -37,10 +37,10 @@ public static class RJWSexAndFertility
     /// <summary>性交后仅抬各乳侧喷乳反射 R（不改 L）；需 rjwSexBoostLetdown + enableLetdownReflex。</summary>
     public static void ApplyPostSexLetdownBoost(Pawn pawn)
     {
-        if (pawn?.health?.hediffSet == null || !EqualMilkingSettings.rjwSexBoostLetdown
-            || !EqualMilkingSettings.enableLetdownReflex) return;
+        if (pawn?.health?.hediffSet == null || !MilkCumSettings.rjwSexBoostLetdown
+            || !MilkCumSettings.enableLetdownReflex) return;
         var hediff = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating) as HediffWithComps;
-        var comp = hediff?.TryGetComp<HediffComp_EqualMilkingLactating>();
+        var comp = hediff?.TryGetComp<HediffComp_MilkCumLactating>();
         if (comp == null) return;
         var entries = pawn.GetBreastPoolEntries();
         if (entries == null) return;
@@ -50,7 +50,7 @@ public static class RJWSexAndFertility
 
     public static void GiveSexSatisfactionAfterNursing(Pawn pawn)
     {
-        if (pawn?.needs == null || !EqualMilkingSettings.rjwSexSatisfactionAfterNursingEnabled) return;
+        if (pawn?.needs == null || !MilkCumSettings.rjwSexSatisfactionAfterNursingEnabled) return;
         if (!RJWLustIntegration.WasRecentlyNursed(pawn)) return;
         RJWLustIntegration.AddSexNeed(pawn, SexSatisfactionBonusAfterNursing);
     }
@@ -64,12 +64,12 @@ public static class RJWSexAndFertility
         if (partner != null) ApplyPostSexLactationBoost(partner);
         ApplyPostSexLetdownBoost(initiator);
         if (partner != null) ApplyPostSexLetdownBoost(partner);
-        if (EqualMilkingSettings.rjwLactatingInSexDescriptionEnabled && EMDefOf.EM_HadSexWhileLactating != null)
+        if (MilkCumSettings.rjwLactatingInSexDescriptionEnabled && MilkCumDefOf.MilkCum_HadSexWhileLactating != null)
         {
             if (initiator.needs?.mood?.thoughts?.memories != null && initiator.IsInLactatingState())
-                initiator.needs.mood.thoughts.memories.TryGainMemory(EMDefOf.EM_HadSexWhileLactating);
+                initiator.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_HadSexWhileLactating);
             if (partner?.needs?.mood?.thoughts?.memories != null && partner.IsInLactatingState())
-                partner.needs.mood.thoughts.memories.TryGainMemory(EMDefOf.EM_HadSexWhileLactating);
+                partner.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_HadSexWhileLactating);
         }
     }
 

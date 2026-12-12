@@ -5,7 +5,7 @@ namespace Cumpilation;
 /// <summary>
 /// 必须是字段，不能是属性。Menstruation Fluids 的 CumpilationSettingsOverride
 /// 用 ldsfld/stsfld 写这些成员；属性会在 JIT 时抛 MissingFieldException。
-/// 存档仍由 EqualMilkingSettings.ExposeData 读写这些字段。
+/// 存档仍由 MilkCumSettings.ExposeData 读写这些字段。
 /// </summary>
 public class Settings : ModSettings
 {
@@ -25,6 +25,6 @@ public class Settings : ModSettings
     public override void ExposeData()
     {
         base.ExposeData();
-        // 数据已由 EqualMilkingSettings.ExposeData 统一读写，此处仅保留空实现以兼容 ModSettings 基类
+        // 数据已由 MilkCumSettings.ExposeData 统一读写，此处仅保留空实现以兼容 ModSettings 基类
     }
 }

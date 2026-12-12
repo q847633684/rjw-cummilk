@@ -30,13 +30,13 @@ public class PawnColumnWorker_MilkAllowDeflate : PawnColumnWorker_Checkbox
 
     protected override string GetHeaderTip(PawnTable table)
     {
-        return "EM.Milk_AllowDeflateTip".Translate();
+        return "MilkCum.Milk_AllowDeflateTip".Translate();
     }
 
     protected override string GetTip(Pawn pawn)
     {
         if (RjwBondageHelper.WearingVaginaChastity(pawn))
-            return "EM.Milk_AllowDeflateChastityTip".Translate();
+            return "MilkCum.Milk_AllowDeflateChastityTip".Translate();
         return base.GetTip(pawn);
     }
 
@@ -54,7 +54,7 @@ public class PawnColumnWorker_MilkAllowDeflate : PawnColumnWorker_Checkbox
             Widgets.Checkbox(topLeft, ref checkOn, 24f, disabled: true, def.paintable);
             Rect tipRect = new(topLeft.x, topLeft.y, 24f, 24f);
             if (Mouse.IsOver(tipRect))
-                TooltipHandler.TipRegion(tipRect, "EM.Milk_AllowDeflateChastityTip".Translate());
+                TooltipHandler.TipRegion(tipRect, "MilkCum.Milk_AllowDeflateChastityTip".Translate());
             return;
         }
         base.DoCell(rect, pawn, table);

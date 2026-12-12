@@ -31,7 +31,7 @@ public class Window_ProducerRestrictions : Window
     const int KindCheckedOnly = 4;
 
     readonly Pawn producer;
-    readonly CompEquallyMilkable comp;
+    readonly CompMilkCumMilkable comp;
     readonly QuickSearchWidget searchWidget = new();
     readonly List<string> filterChipLabels = new();
     readonly List<int> filterChipKinds = new();
@@ -45,7 +45,7 @@ public class Window_ProducerRestrictions : Window
     public Window_ProducerRestrictions(Pawn pawn)
     {
         producer = pawn;
-        comp = pawn?.CompEquallyMilkable();
+        comp = pawn?.CompMilkCumMilkable();
         closeOnClickedOutside = true;
         draggable = true;
         doCloseX = true;
@@ -103,13 +103,13 @@ public class Window_ProducerRestrictions : Window
         if (producer?.RaceProps == null) return null;
         if (producer.RaceProps.Humanlike)
         {
-            overseerBreastfeed = EqualMilkingSettings.humanlikeBreastfeed?.OverseerBreastfeed == true;
-            return EqualMilkingSettings.humanlikeBreastfeed;
+            overseerBreastfeed = MilkCumSettings.humanlikeBreastfeed?.OverseerBreastfeed == true;
+            return MilkCumSettings.humanlikeBreastfeed;
         }
         if (producer.RaceProps.Animal)
-            return EqualMilkingSettings.animalBreastfeed;
+            return MilkCumSettings.animalBreastfeed;
         if (producer.RaceProps.IsMechanoid)
-            return EqualMilkingSettings.mechanoidBreastfeed;
+            return MilkCumSettings.mechanoidBreastfeed;
         return null;
     }
 
@@ -155,11 +155,11 @@ public class Window_ProducerRestrictions : Window
 
     static string BaseFilterLabel(int kind) => kind switch
     {
-        1 => "EM.RestrictFilterHumanlike".Translate(),
-        2 => "EM.RestrictFilterAnimal".Translate(),
-        3 => "EM.RestrictFilterMechanoid".Translate(),
-        KindCheckedOnly => "EM.RestrictFilterChecked".Translate(),
-        _ => "EM.RestrictFilterAll".Translate(),
+        1 => "MilkCum.RestrictFilterHumanlike".Translate(),
+        2 => "MilkCum.RestrictFilterAnimal".Translate(),
+        3 => "MilkCum.RestrictFilterMechanoid".Translate(),
+        KindCheckedOnly => "MilkCum.RestrictFilterChecked".Translate(),
+        _ => "MilkCum.RestrictFilterAll".Translate(),
     };
 
     void SyncFilterChipLabels(bool showMilk)
@@ -340,10 +340,10 @@ public class Window_ProducerRestrictions : Window
     static string RelationLabel(Pawn producer, Pawn other)
     {
         if (producer?.relations == null || other == null)
-            return "EM.RestrictRelNone".Translate();
+            return "MilkCum.RestrictRelNone".Translate();
         PawnRelationDef def = producer.GetMostImportantRelation(other);
         if (def == null)
-            return "EM.RestrictRelNone".Translate();
+            return "MilkCum.RestrictRelNone".Translate();
         if (ChineseKinshipHelper.ShouldApply
             && ChineseKinshipHelper.TryGetChineseRelationLabel(producer, other, def, out string zh)
             && !string.IsNullOrEmpty(zh))
@@ -354,9 +354,9 @@ public class Window_ProducerRestrictions : Window
     static string RoleTag(Pawn p)
     {
         if (p == null) return null;
-        if (p.IsPrisonerOfColony) return "EM.RestrictRolePrisoner".Translate();
-        if (p.IsSlaveOfColony) return "EM.RestrictRoleSlave".Translate();
-        if (p.IsColonist) return "EM.RestrictRoleColonist".Translate();
+        if (p.IsPrisonerOfColony) return "MilkCum.RestrictRolePrisoner".Translate();
+        if (p.IsSlaveOfColony) return "MilkCum.RestrictRoleSlave".Translate();
+        if (p.IsColonist) return "MilkCum.RestrictRoleColonist".Translate();
         return null;
     }
 
@@ -371,7 +371,7 @@ public class Window_ProducerRestrictions : Window
             string tipText = tip;
             if (on)
             {
-                string keep = "EM.RestrictLockedKeepWhitelistTip".Translate();
+                string keep = "MilkCum.RestrictLockedKeepWhitelistTip".Translate();
                 tipText = tipText.NullOrEmpty() ? keep : tipText + "\n" + keep;
             }
             if (!tipText.NullOrEmpty())
@@ -410,7 +410,7 @@ public class Window_ProducerRestrictions : Window
 
         float y = inRect.y;
         Text.Font = GameFont.Medium;
-        Widgets.Label(new Rect(inRect.x, y, inRect.width, 32f), "EM.ProducerRestrictionsTitle".Translate(producer.LabelShort));
+        Widgets.Label(new Rect(inRect.x, y, inRect.width, 32f), "MilkCum.ProducerRestrictionsTitle".Translate(producer.LabelShort));
         Text.Font = GameFont.Small;
         y += 34f;
 
@@ -426,20 +426,20 @@ public class Window_ProducerRestrictions : Window
             bool machLockedUi = !selfCanAccess;
             bool hand = handLockedUi ? false : ms.allowSelfHand;
             bool mach = machLockedUi ? false : ms.allowSelfMachine;
-            Widgets.CheckboxLabeled(handRect, "EM.RestrictSelfHand".Translate(), ref hand, disabled: handLockedUi);
-            Widgets.CheckboxLabeled(machRect, "EM.RestrictSelfMachine".Translate(), ref mach, disabled: machLockedUi);
+            Widgets.CheckboxLabeled(handRect, "MilkCum.RestrictSelfHand".Translate(), ref hand, disabled: handLockedUi);
+            Widgets.CheckboxLabeled(machRect, "MilkCum.RestrictSelfMachine".Translate(), ref mach, disabled: machLockedUi);
             if (!handLockedUi && hand != ms.allowSelfHand) ms.allowSelfHand = hand;
             if (!machLockedUi && mach != ms.allowSelfMachine) ms.allowSelfMachine = mach;
-            string handTip = "EM.RestrictSelfHandTip".Translate();
+            string handTip = "MilkCum.RestrictSelfHandTip".Translate();
             if (armBound)
-                handTip += "\n" + "EM.RestrictSelfHandArmbinderTip".Translate();
+                handTip += "\n" + "MilkCum.RestrictSelfHandArmbinderTip".Translate();
             else if (!selfCanAccess)
-                handTip += "\n" + "EM.RestrictSelfHandLockedTip".Translate();
-            string machTip = "EM.RestrictSelfMachineTip".Translate();
+                handTip += "\n" + "MilkCum.RestrictSelfHandLockedTip".Translate();
+            string machTip = "MilkCum.RestrictSelfMachineTip".Translate();
             if (machLockedUi)
-                machTip += "\n" + "EM.RestrictSelfMachineLockedTip".Translate();
+                machTip += "\n" + "MilkCum.RestrictSelfMachineLockedTip".Translate();
             else if (selfCanAccess && BreastAccess.WearerHasAccessGate(producer))
-                machTip += "\n" + "EM.RestrictSelfMachineKeyTip".Translate();
+                machTip += "\n" + "MilkCum.RestrictSelfMachineKeyTip".Translate();
             TooltipHandler.TipRegion(handRect, handTip);
             TooltipHandler.TipRegion(machRect, machTip);
             y += SelfBarH + 4f;
@@ -449,23 +449,23 @@ public class Window_ProducerRestrictions : Window
         Rect hintRect = new(inRect.x, y, inRect.width, HintH);
         string hintShort = mode switch
         {
-            ConsumeLabelMode.Cum => "EM.RestrictUnifiedHintCumShort".Translate(),
-            ConsumeLabelMode.Both => "EM.RestrictUnifiedHintBothShort".Translate(),
-            _ => "EM.RestrictUnifiedHintShort".Translate(),
+            ConsumeLabelMode.Cum => "MilkCum.RestrictUnifiedHintCumShort".Translate(),
+            ConsumeLabelMode.Both => "MilkCum.RestrictUnifiedHintBothShort".Translate(),
+            _ => "MilkCum.RestrictUnifiedHintShort".Translate(),
         };
         string hintFull = mode switch
         {
-            ConsumeLabelMode.Cum => "EM.RestrictUnifiedHintCum".Translate(),
-            ConsumeLabelMode.Both => "EM.RestrictUnifiedHintBoth".Translate(),
-            _ => "EM.RestrictUnifiedHint".Translate(),
+            ConsumeLabelMode.Cum => "MilkCum.RestrictUnifiedHintCum".Translate(),
+            ConsumeLabelMode.Both => "MilkCum.RestrictUnifiedHintBoth".Translate(),
+            _ => "MilkCum.RestrictUnifiedHint".Translate(),
         };
         if (showMilk)
-            hintFull += "\n\n" + "EM.WhoCanSuckleFromMeDefault".Translate();
+            hintFull += "\n\n" + "MilkCum.WhoCanSuckleFromMeDefault".Translate();
         hintFull += "\n\n" + mode switch
         {
-            ConsumeLabelMode.Cum => "EM.WhoCanUseMyCumProductsDefault".Translate(),
-            ConsumeLabelMode.Both => "EM.WhoCanUseMyBothProductsDefault".Translate(),
-            _ => "EM.WhoCanUseMyMilkProductsDefault".Translate(),
+            ConsumeLabelMode.Cum => "MilkCum.WhoCanUseMyCumProductsDefault".Translate(),
+            ConsumeLabelMode.Both => "MilkCum.WhoCanUseMyBothProductsDefault".Translate(),
+            _ => "MilkCum.WhoCanUseMyMilkProductsDefault".Translate(),
         };
         Widgets.Label(hintRect, hintShort);
         TooltipHandler.TipRegion(hintRect, hintFull);
@@ -494,8 +494,8 @@ public class Window_ProducerRestrictions : Window
         float nameW = head.width - rightFixed - IconH - 8f;
         Widgets.Label(new Rect(head.x + IconH + 4f, head.y, nameW, HeaderH), "Name".Translate());
         Rect relHead = new(head.xMax - rightFixed, head.y, RelColW, HeaderH);
-        Widgets.Label(relHead, "EM.RestrictColRelation".Translate());
-        TooltipHandler.TipRegion(relHead, "EM.RestrictColRelationTip".Translate());
+        Widgets.Label(relHead, "MilkCum.RestrictColRelation".Translate());
+        TooltipHandler.TipRegion(relHead, "MilkCum.RestrictColRelationTip".Translate());
         float cx = head.xMax - checksW;
         Text.Anchor = TextAnchor.MiddleCenter;
         Breastfeed bfHead = PolicyFor(producer, out bool overseerBfHead);
@@ -503,17 +503,17 @@ public class Window_ProducerRestrictions : Window
         {
             bool ReachAllows(Pawn p) => BreastAccess.CanReachBreasts(p, producer, out _);
             DrawHeaderCheck(ref cx, head.y,
-                "EM.RestrictColSuckle".Translate(), "EM.WhoCanSuckleFromMe".Translate(),
+                "MilkCum.RestrictColSuckle".Translate(), "MilkCum.WhoCanSuckleFromMe".Translate(),
                 comp.allowedSucklers,
                 p => ReachAllows(p) && (IsSucklerCandidate(p, bfHead, overseerBfHead) || (comp.allowedSucklers?.Contains(p) ?? false)));
             DrawHeaderCheck(ref cx, head.y,
-                "EM.RestrictColHand".Translate(), "EM.RestrictColHandTip".Translate(),
+                "MilkCum.RestrictColHand".Translate(), "MilkCum.RestrictColHandTip".Translate(),
                 comp.allowedHandMilkers,
                 p => ReachAllows(p) && (IsMilkerCandidate(p)
                     || (comp.allowedHandMilkers?.Contains(p) ?? false)
                     || (comp.allowedMachineMilkers?.Contains(p) ?? false)));
             DrawHeaderCheck(ref cx, head.y,
-                "EM.RestrictColMachine".Translate(), "EM.RestrictColMachineTip".Translate(),
+                "MilkCum.RestrictColMachine".Translate(), "MilkCum.RestrictColMachineTip".Translate(),
                 comp.allowedMachineMilkers,
                 p => ReachAllows(p) && (IsMilkerCandidate(p)
                     || (comp.allowedHandMilkers?.Contains(p) ?? false)
@@ -521,15 +521,15 @@ public class Window_ProducerRestrictions : Window
         }
         string consumeLabel = mode switch
         {
-            ConsumeLabelMode.Cum => "EM.RestrictColConsumeCum".Translate(),
-            ConsumeLabelMode.Both => "EM.RestrictColConsumeBoth".Translate(),
-            _ => "EM.RestrictColConsume".Translate(),
+            ConsumeLabelMode.Cum => "MilkCum.RestrictColConsumeCum".Translate(),
+            ConsumeLabelMode.Both => "MilkCum.RestrictColConsumeBoth".Translate(),
+            _ => "MilkCum.RestrictColConsume".Translate(),
         };
         string consumeTip = mode switch
         {
-            ConsumeLabelMode.Cum => "EM.WhoCanUseMyCumProducts".Translate(),
-            ConsumeLabelMode.Both => "EM.WhoCanUseMyBothProducts".Translate(),
-            _ => "EM.WhoCanUseMyMilkProducts".Translate(),
+            ConsumeLabelMode.Cum => "MilkCum.WhoCanUseMyCumProducts".Translate(),
+            ConsumeLabelMode.Both => "MilkCum.WhoCanUseMyBothProducts".Translate(),
+            _ => "MilkCum.WhoCanUseMyMilkProducts".Translate(),
         };
         DrawHeaderCheck(ref cx, head.y, consumeLabel, consumeTip,
             comp.allowedConsumers,
@@ -573,9 +573,9 @@ public class Window_ProducerRestrictions : Window
                 string braTip = !sealPresent
                     ? null
                     : braLockedRow
-                        ? "EM.RestrictOtherNoKeyTip".Translate()
+                        ? "MilkCum.RestrictOtherNoKeyTip".Translate()
                         : hasKey
-                            ? "EM.RestrictOtherHasKeyTip".Translate()
+                            ? "MilkCum.RestrictOtherHasKeyTip".Translate()
                             : null;
 
                 bool canSuckle = IsSucklerCandidate(p, bf, overseerBf)
@@ -606,7 +606,7 @@ public class Window_ProducerRestrictions : Window
         if (rows.Count == 0)
         {
             GUI.color = Color.gray;
-            Widgets.Label(new Rect(0f, 4f, viewInner.width, RowH), "EM.RestrictEmpty".Translate());
+            Widgets.Label(new Rect(0f, 4f, viewInner.width, RowH), "MilkCum.RestrictEmpty".Translate());
             GUI.color = Color.white;
         }
 
@@ -639,13 +639,13 @@ public class Window_ProducerRestrictions : Window
     {
         Rect c = new(cx, y, CheckColW, HeaderH);
         Widgets.Label(c, label);
-        TooltipHandler.TipRegion(c, tip + "\n\n" + "EM.RestrictColBulkTip".Translate());
+        TooltipHandler.TipRegion(c, tip + "\n\n" + "MilkCum.RestrictColBulkTip".Translate());
         if (Widgets.ButtonInvisible(c))
         {
             var opts = new List<FloatMenuOption>
             {
-                new("EM.RestrictColSelectAll".Translate(), () => BulkSetColumn(list, true, canToggle)),
-                new("EM.RestrictColClearAll".Translate(), () => BulkSetColumn(list, false, canToggle)),
+                new("MilkCum.RestrictColSelectAll".Translate(), () => BulkSetColumn(list, true, canToggle)),
+                new("MilkCum.RestrictColClearAll".Translate(), () => BulkSetColumn(list, false, canToggle)),
             };
             Find.WindowStack.Add(new FloatMenu(opts));
         }

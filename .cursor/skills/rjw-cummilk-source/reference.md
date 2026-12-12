@@ -42,13 +42,13 @@
 | NursingSpotHelper | 隐私点与挤奶建筑选取 |
 | LactatingStateCache | 泌乳状态缓存 |
 | BreastPoolExtensions | 双池容量/流速 |
-| PawnBodyUtilExtensions | 部位 / CompEquallyMilkable / 初乳记忆 |
+| PawnBodyUtilExtensions | 部位 / CompMilkCumMilkable / 初乳记忆 |
 
-## EMDefOf 常用项（示例）
+## MilkCumDefOf 常用项（示例）
 
-- ThingDef: EM_Prolactin, EM_Lucilactin, EM_HumanMilk, EM_MilkingPump, EM_MilkingElectric
-- HediffDef: EM_Prolactin_Tolerance, EM_Mastitis, EM_LactatingGain 等
-- JobDef: EM_InjectLactatingDrug, EM_ForcedBreastfeed, EM_ActiveSuckle
+- ThingDef: MilkCum_Prolactin, MilkCum_Lucilactin, MilkCum_HumanMilk, MilkCum_MilkingPump, MilkCum_MilkingElectric
+- HediffDef: MilkCum_Prolactin_Tolerance, MilkCum_Mastitis, MilkCum_LactatingGain 等
+- JobDef: MilkCum_InjectLactatingDrug, MilkCum_ForcedBreastfeed, MilkCum_ActiveSuckle
 
 ## 翻译与 Lang
 
@@ -57,7 +57,7 @@
 
 ## 设置与 Scribe 键
 
-- 前缀 `"EM.XXX"`；月经同步：`EM.EnableMenstruationWashCumflationDrain`、`EM.EnableDeflateDrainMenstrualCums`。
+- 前缀 `"MilkCum.XXX"`；月经同步：`MilkCum.EnableMenstruationWashCumflationDrain`、`MilkCum.EnableDeflateDrainMenstrualCums`。
 
 ## Docs
 

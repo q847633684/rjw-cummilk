@@ -217,7 +217,7 @@ public static class ChildcareUtility_Patch
     {
         List<CodeInstruction> codes = new(instructions);
         MethodInfo original = AccessTools.Method(typeof(MapPawns), nameof(MapPawns.FreeHumanlikesOfFaction), new[] { typeof(Faction) });
-        MethodInfo getBreastfeedablePawns = AccessTools.Method(typeof(EqualMilkingSettings), nameof(EqualMilkingSettings.GetAutoBreastfeedablePawnsList));
+        MethodInfo getBreastfeedablePawns = AccessTools.Method(typeof(MilkCumSettings), nameof(MilkCumSettings.GetAutoBreastfeedablePawnsList));
 
         for (int i = 0; i < codes.Count; i++)
         {
@@ -300,10 +300,10 @@ public static class WorkGiver_Breastfeed_Patch
     [HarmonyPatch(nameof(WorkGiver_Breastfeed.PotentialWorkThingsGlobal))]
     public static void PotentialWorkThingsGlobal_Postfix(ref IEnumerable<Thing> __result, Pawn pawn)
     {
-        if (EqualMilkingSettings.humanlikeBreastfeed.BreastfeedMechanoid
-        || EqualMilkingSettings.humanlikeBreastfeed.OverseerBreastfeed
-        || EqualMilkingSettings.animalBreastfeed.BreastfeedMechanoid
-        || EqualMilkingSettings.mechanoidBreastfeed.BreastfeedMechanoid)
+        if (MilkCumSettings.humanlikeBreastfeed.BreastfeedMechanoid
+        || MilkCumSettings.humanlikeBreastfeed.OverseerBreastfeed
+        || MilkCumSettings.animalBreastfeed.BreastfeedMechanoid
+        || MilkCumSettings.mechanoidBreastfeed.BreastfeedMechanoid)
         {
             __result = __result.Concat(pawn.Map.mapPawns.SpawnedColonyMechs.Where(x => x.needs?.energy?.CurLevelPercentage < 0.2f));
         }
@@ -323,25 +323,25 @@ public static class HediffComp_Chargeable_Patch
     [HarmonyPatch(nameof(HediffComp_Chargeable.GreedyConsume))]
     public static bool GreedyConsume_Prefix(HediffComp_Chargeable __instance, ref float __result, float desiredCharge)
     {
-        if (__instance is HediffComp_EqualMilkingLactating lactating && __instance.Pawn.IsMilkable())
+        if (__instance is HediffComp_MilkCumLactating lactating && __instance.Pawn.IsMilkable())
         {
             float nutriPerPool = MilkNutrition.PerPoolUnit(__instance.Pawn);
             // 无营养奶（药物等）：按池单位直接扣，返回扣掉的池量供进度用
             bool nonFood = (__instance.Pawn.MilkDef()?.ingestible?.CachedNutrition ?? 0f) <= 1E-6f;
-            float stackMult = Mathf.Max(0.01f, EqualMilkingSettings.GetLactatingStackYieldMultiplier(__instance.Pawn));
+            float stackMult = Mathf.Max(0.01f, MilkCumSettings.GetLactatingStackYieldMultiplier(__instance.Pawn));
             // 堆叠倍率抬的是「喂给婴儿的营养」，池仍按未乘倍率扣；先除倍率再算 poolWanted，使返回值≈desiredCharge
             float nutritionWanted = desiredCharge / stackMult;
             float poolWanted = nonFood || nutriPerPool <= 1E-6f
                 ? nutritionWanted
                 : nutritionWanted / nutriPerPool;
             float drained;
-            var comp = __instance.Pawn.CompEquallyMilkable();
+            var comp = __instance.Pawn.CompMilkCumMilkable();
             if (comp != null)
             {
                 // DrainForConsume 自带水位截断；勿用可能滞后的 Charge 再截一次
                 GreedyConsumeDrainedKeys.Clear();
                 drained = comp.DrainForConsume(poolWanted, GreedyConsumeDrainedKeys);
-                (__instance.parent as HediffWithComps_EqualMilkingLactating)?.OnGatheredLetdownByKeys(GreedyConsumeDrainedKeys);
+                (__instance.parent as HediffWithComps_MilkCumLactating)?.OnGatheredLetdownByKeys(GreedyConsumeDrainedKeys);
                 // 亲喂心情与挤奶盖章同口径（含病对 ≤0.35）
                 if (drained > 0f)
                     comp.lastSuckleMilkQuality = MilkQualityHelper.QualityForGather(__instance.Pawn, GreedyConsumeDrainedKeys);

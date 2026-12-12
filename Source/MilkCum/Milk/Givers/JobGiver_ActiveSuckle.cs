@@ -38,11 +38,11 @@ public class JobGiver_ActiveSuckle : JobGiver_GetFood
         {
             if (!colonyPawn.AllowedToAutoBreastFeed(pawn))
                 continue;
-            if (colonyPawn.LactatingHediffComp() is not HediffComp_EqualMilkingLactating lactatingHediff)
+            if (colonyPawn.LactatingHediffComp() is not HediffComp_MilkCumLactating lactatingHediff)
                 continue;
             if (!lactatingHediff.CanActivate) continue;
 
-            float fullness = colonyPawn.CompEquallyMilkable()?.Fullness ?? 0f;
+            float fullness = colonyPawn.CompMilkCumMilkable()?.Fullness ?? 0f;
             bool hungryBabyOnList = HasHungryBabySuckler(colonyPawn);
             float minNeed = hungryBabyOnList ? MinFullnessWhenHungryBaby : MinFullness;
             if (fullness < minNeed) continue;
@@ -71,9 +71,9 @@ public class JobGiver_ActiveSuckle : JobGiver_GetFood
                 best = colonyPawn;
             }
         }
-        if (best != null && EMDefOf.EM_ActiveSuckle != null)
+        if (best != null && MilkCumDefOf.MilkCum_ActiveSuckle != null)
         {
-            Job job = JobMaker.MakeJob(EMDefOf.EM_ActiveSuckle, best);
+            Job job = JobMaker.MakeJob(MilkCumDefOf.MilkCum_ActiveSuckle, best);
             IntVec3 priv = NursingSpotHelper.FindPrivateNursingSpot(pawn, best, best.Position);
             if (priv.IsValid && priv != best.Position && priv.DistanceTo(best.Position) > 1.5f)
                 job.targetB = priv;
@@ -94,7 +94,7 @@ public class JobGiver_ActiveSuckle : JobGiver_GetFood
         if (hungryBabyOnList)
             score -= 80f;
         // 乳腺炎劣质：成年人少折腾发炎伴侣
-        if (EqualMilkingSettings.enableMilkQuality
+        if (MilkCumSettings.enableMilkQuality
             && MilkQualityHelper.MotherHasMastiticPair(target)
             && (target.LactatingHediffComp()?.GetMilkQuality() ?? 1f) < MilkQualityHelper.PoorThreshold)
             score -= 60f;
@@ -104,7 +104,7 @@ public class JobGiver_ActiveSuckle : JobGiver_GetFood
     /// <summary>吸奶名单里是否有饥饿的真婴儿。</summary>
     public static bool HasHungryBabySuckler(Pawn mom)
     {
-        var sucklers = mom.CompEquallyMilkable()?.allowedSucklers;
+        var sucklers = mom.CompMilkCumMilkable()?.allowedSucklers;
         if (sucklers == null) return false;
         for (int i = 0; i < sucklers.Count; i++)
         {

@@ -6,7 +6,7 @@ namespace MilkCum.Milk.Helpers;
 /// <summary>妹汁下游：润滑 hediff 查询。Defs 在 Integrations/GirlCum，未加载时 no-op。</summary>
 public static class GirlCumDownstreamHelper
 {
-    const string LubricatedDefName = "EM_Lubricated";
+    const string LubricatedDefName = "MilkCum_Lubricated";
     static HediffDef _lubricated;
 
     public static HediffDef LubricatedDef

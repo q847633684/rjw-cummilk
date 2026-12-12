@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MilkCum_LactationDistress.label>泌乳崩溃</MilkCum_LactationDistress.label>
+  <MilkCum_LactationDistress.description>被挤奶压力压垮，暂时拒绝他人。</MilkCum_LactationDistress.description>
+  <MilkCum_UncontrolledVent.label>失控泄压</MilkCum_UncontrolledVent.label>
+  <MilkCum_UncontrolledVent.description>胀得受不了，不顾隐私也要强行排空。</MilkCum_UncontrolledVent.description>
+  <MilkCum_RefuseMilking.label>抗拒挤奶</MilkCum_RefuseMilking.label>
+  <MilkCum_RefuseMilking.description>约半天内拒绝别人对手挤、机挤或主动吸奶；自挤、便携泵与本人亲喂婴儿不受影响。</MilkCum_RefuseMilking.description>
+</LanguageData>

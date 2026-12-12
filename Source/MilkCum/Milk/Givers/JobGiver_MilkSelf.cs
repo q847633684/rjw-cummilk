@@ -14,13 +14,13 @@ public class JobGiver_MilkSelf : ThinkNode_JobGiver
         if (pawn.GetDefaultMilkSetting() == null) return null;
         // 拒挤只拦他人；自挤仅避开失控喷发 / 泌乳痛苦
         if (LactationSocialHelper.IsUncontrolledVenting(pawn)) return null;
-        if (pawn.MentalStateDef == EMDefOf.EM_LactationDistress) return null;
+        if (pawn.MentalStateDef == MilkCumDefOf.MilkCum_LactationDistress) return null;
         bool hand = pawn.AllowSelfHand();
         bool machine = pawn.AllowSelfMachine();
         if (!hand && !machine) return null;
         if (!pawn.CanReserve(pawn, 1, -1, null, false)
             || !pawn.IsLactating()
-            || pawn.CompEquallyMilkable()?.ActiveAndFull != true)
+            || pawn.CompMilkCumMilkable()?.ActiveAndFull != true)
             return null;
 
         Building_Milking milkingSpot = NursingSpotHelper.PickMilkingSpot(pawn, pawn, hand, machine);

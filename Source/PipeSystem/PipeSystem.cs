@@ -14,16 +14,16 @@ internal static class ApplyPatches
 {
     private static readonly Harmony Harmony;
     public static Dictionary<ThingDef, List<PipeNetDef>> pipeNets = new();
-    private static string Pipe => "EM_Pipe".Translate();
-    private static string Tap => "EM_Tap".Translate();
-    private static string Hidden => "EM_Hidden".Translate();
-    private static string Valve => "EM_Valve".Translate();
+    private static string Pipe => "MilkCum_Pipe".Translate();
+    private static string Tap => "MilkCum_Tap".Translate();
+    private static string Hidden => "MilkCum_Hidden".Translate();
+    private static string Valve => "MilkCum_Valve".Translate();
 
 
     static ApplyPatches()
     {
-        Harmony = new Harmony("com.akaster.rimworld.mod.equalmilking.pipe");
-        Log.Message("[Equal Milking]: Vanilla Expanded Framework Loaded, Adding Pipe Systems...");
+        Harmony = new Harmony("com.akaster.rimworld.mod.milkcum.pipe");
+        Log.Message("[MilkCum]: Vanilla Expanded Framework Loaded, Adding Pipe Systems...");
         AddResourceConversions();
         EventHelper.OnPostLoadLong += RegisterPipeNets;
         EventHelper.OnPostLoadLong += ResolveLang;
@@ -63,23 +63,23 @@ internal static class ApplyPatches
     }
     public static void ResolveLang()
     {
-        if (EMDefOf.EM_PipeNetworks != null)
-            EMDefOf.EM_PipeNetworks.label = Lang.Join(Lang.Milk, Pipe);
-        var taps = DefDatabase<DesignatorDropdownGroupDef>.GetNamedSilentFail("EM_MilkTaps");
+        if (MilkCumDefOf.MilkCum_PipeNetworks != null)
+            MilkCumDefOf.MilkCum_PipeNetworks.label = Lang.Join(Lang.Milk, Pipe);
+        var taps = DefDatabase<DesignatorDropdownGroupDef>.GetNamedSilentFail("MilkCum_MilkTaps");
         if (taps != null) taps.label = Lang.Join(Lang.Milk, Tap);
-        var pipes = DefDatabase<DesignatorDropdownGroupDef>.GetNamedSilentFail("EM_MilkPipes");
+        var pipes = DefDatabase<DesignatorDropdownGroupDef>.GetNamedSilentFail("MilkCum_MilkPipes");
         if (pipes != null) pipes.label = Lang.Join(Lang.Milk, Pipe);
 
-        if (EMDefOf.EM_MilkTap != null) EMDefOf.EM_MilkTap.label = Lang.Join(Lang.Milk, Tap);
-        if (EMDefOf.EM_HumanMilkTap != null) EMDefOf.EM_HumanMilkTap.label = Lang.Join(Lang.Human, Lang.Milk, Tap);
-        if (EMDefOf.EM_MilkPipe != null) EMDefOf.EM_MilkPipe.label = Lang.Join(Lang.Milk, Pipe);
-        if (EMDefOf.EM_UndergroundMilkPipe != null) EMDefOf.EM_UndergroundMilkPipe.label = Lang.Join(Hidden, Lang.Milk, Pipe);
-        if (EMDefOf.EM_MilkValve != null) EMDefOf.EM_MilkValve.label = Lang.Join(Lang.Milk, Valve);
-        if (EMDefOf.EM_MilkContainer != null) EMDefOf.EM_MilkContainer.label = Lang.Join(Lang.Milk, Lang.Container);
+        if (MilkCumDefOf.MilkCum_MilkTap != null) MilkCumDefOf.MilkCum_MilkTap.label = Lang.Join(Lang.Milk, Tap);
+        if (MilkCumDefOf.MilkCum_HumanMilkTap != null) MilkCumDefOf.MilkCum_HumanMilkTap.label = Lang.Join(Lang.Human, Lang.Milk, Tap);
+        if (MilkCumDefOf.MilkCum_MilkPipe != null) MilkCumDefOf.MilkCum_MilkPipe.label = Lang.Join(Lang.Milk, Pipe);
+        if (MilkCumDefOf.MilkCum_UndergroundMilkPipe != null) MilkCumDefOf.MilkCum_UndergroundMilkPipe.label = Lang.Join(Hidden, Lang.Milk, Pipe);
+        if (MilkCumDefOf.MilkCum_MilkValve != null) MilkCumDefOf.MilkCum_MilkValve.label = Lang.Join(Lang.Milk, Valve);
+        if (MilkCumDefOf.MilkCum_MilkContainer != null) MilkCumDefOf.MilkCum_MilkContainer.label = Lang.Join(Lang.Milk, Lang.Container);
 
-        var milkNet = DefDatabase<PipeNetDef>.GetNamedSilentFail("EM_MilkNet");
+        var milkNet = DefDatabase<PipeNetDef>.GetNamedSilentFail("MilkCum_MilkNet");
         if (milkNet?.resource != null) milkNet.resource.name = Lang.Milk;
-        var humanNet = DefDatabase<PipeNetDef>.GetNamedSilentFail("EM_HumanMilkNet");
+        var humanNet = DefDatabase<PipeNetDef>.GetNamedSilentFail("MilkCum_HumanMilkNet");
         if (humanNet?.resource != null) humanNet.resource.name = Lang.Join(Lang.Human, Lang.Milk);
     }
     public static void RegisterPipeNets()
@@ -89,7 +89,7 @@ internal static class ApplyPatches
         {
             foreach (ThingDef thingDef in milkingBuilding)
             {
-                if (def.defName == "EM_MilkNet" || def.defName == "EM_HumanMilkNet") { continue; }
+                if (def.defName == "MilkCum_MilkNet" || def.defName == "MilkCum_HumanMilkNet") { continue; }
                 if (thingDef.comps.OfType<CompProperties_Resource>().Any(c => c.pipeNet == def)) continue;
                 thingDef.comps.Add(new CompProperties_Resource { pipeNet = def });
             }
@@ -109,8 +109,8 @@ internal static class ApplyPatches
     public static void AdjustContainerSize()
     {
         // Adjust milk container capacity dynamically
-        if (EMDefOf.EM_MilkContainer == null) return;
-        foreach (CompProperties_ResourceStorage comp in EMDefOf.EM_MilkContainer.comps.Where(x => x is CompProperties_ResourceStorage).Cast<CompProperties_ResourceStorage>())
+        if (MilkCumDefOf.MilkCum_MilkContainer == null) return;
+        foreach (CompProperties_ResourceStorage comp in MilkCumDefOf.MilkCum_MilkContainer.comps.Where(x => x is CompProperties_ResourceStorage).Cast<CompProperties_ResourceStorage>())
         {
             foreach (KeyValuePair<ThingDef, List<PipeNetDef>> pair in pipeNets)
             {
@@ -124,14 +124,14 @@ internal static class ApplyPatches
     }
     public static void AddResourceConversions()
     {
-        // 7.6：仅动物产出的原版 Milk 进入管道；人奶 EM_HumanMilk 与精液 Cumpilation_Cum 均不进入管道，直接落格。
+        // 7.6：仅动物产出的原版 Milk 进入管道；人奶 MilkCum_HumanMilk 与精液 Cumpilation_Cum 均不进入管道，直接落格。
         ThingDef milkDef = DefDatabase<ThingDef>.GetNamedSilentFail("Milk");
-        PipeNetDef milkNet = DefDatabase<PipeNetDef>.GetNamedSilentFail("EM_MilkNet");
+        PipeNetDef milkNet = DefDatabase<PipeNetDef>.GetNamedSilentFail("MilkCum_MilkNet");
         if (milkDef == null || milkNet == null) return;
-        if (EMDefOf.EM_MilkingPump?.comps != null)
-            EMDefOf.EM_MilkingPump.comps.Add(new CompProperties_ConvertThingToResource { thing = milkDef, pipeNet = milkNet });
-        if (EMDefOf.EM_MilkingElectric?.comps != null)
-            EMDefOf.EM_MilkingElectric.comps.Add(new CompProperties_ConvertThingToResource { thing = milkDef, pipeNet = milkNet });
+        if (MilkCumDefOf.MilkCum_MilkingPump?.comps != null)
+            MilkCumDefOf.MilkCum_MilkingPump.comps.Add(new CompProperties_ConvertThingToResource { thing = milkDef, pipeNet = milkNet });
+        if (MilkCumDefOf.MilkCum_MilkingElectric?.comps != null)
+            MilkCumDefOf.MilkCum_MilkingElectric.comps.Add(new CompProperties_ConvertThingToResource { thing = milkDef, pipeNet = milkNet });
     }
     public static bool IsConnectedToPipeNetStorage(this ThingWithComps thing, PipeNetDef def)
     {
@@ -193,8 +193,8 @@ internal static class ApplyPatches
         static void MakeThing_Postfix(Thing __result)
         {
             if (!stampNextMilk || __result == null) return;
-            // EqualMilkingSettings 为 internal；未开质量时 Inspect/市价本就不读 milkQuality
-            if (__result.def != EMDefOf.EM_HumanMilk
+            // MilkCumSettings 为 internal；未开质量时 Inspect/市价本就不读 milkQuality
+            if (__result.def != MilkCumDefOf.MilkCum_HumanMilk
                 && __result.def != DefDatabase<ThingDef>.GetNamedSilentFail("Milk"))
                 return;
             var show = __result.TryGetComp<CompShowProducer>();
@@ -211,7 +211,7 @@ internal static class ApplyPatches
         {
             if (milkThing == null) return true;
             if (!BuiltInPipeSystemToggle.IsEnabled) return true;
-            if (milkThing.def == EMDefOf.EM_HumanMilk) return true;
+            if (milkThing.def == MilkCumDefOf.MilkCum_HumanMilk) return true;
             if (milkThing.def?.defName == "Cumpilation_Cum") return true;
             if (milkThing.TryGetComp<CompShowProducer>() is CompShowProducer comp
                 && comp.producer != null && comp.producer.RaceProps.Humanlike)
@@ -236,7 +236,7 @@ internal static class ApplyPatches
             {
                 if (_attachDefs != null) return _attachDefs;
                 _attachDefs = new HashSet<ThingDef>();
-                var pack = EqualMilkingMod.equalMilkingMod;
+                var pack = MilkCumMod.milkCumMod;
                 if (pack == null) return _attachDefs;
                 foreach (ThingDef d in DefDatabase<ThingDef>.AllDefs)
                 {

@@ -2,11 +2,11 @@
 <Defs>
 	<!-- 润滑凝胶：妹汁 + 草药 + 中性胺；短时润滑，无成瘾 -->
 	<ThingDef ParentName="MakeableDrugBase">
-		<defName>EM_LubricantGel</defName>
+		<defName>MilkCum_LubricantGel</defName>
 		<label>lubricant gel</label>
 		<description>A slick gel refined from girl cum and herbal bases. Applied before mounting or wearing large plugs; reduces rest drain and softens plug discomfort. Not addictive.</description>
 		<graphicData>
-			<texPath>Things/Item/Drug/EM_LubricantGel</texPath>
+			<texPath>Things/Item/Drug/MilkCum_LubricantGel</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 			<drawSize>0.7</drawSize>
 		</graphicData>
@@ -28,7 +28,7 @@
 			<useEatingSpeedStat>false</useEatingSpeedStat>
 			<outcomeDoers>
 				<li Class="IngestionOutcomeDoer_GiveHediff">
-					<hediffDef>EM_Lubricated</hediffDef>
+					<hediffDef>MilkCum_Lubricated</hediffDef>
 					<severity>1.0</severity>
 				</li>
 			</outcomeDoers>
@@ -41,7 +41,7 @@
 			<displayPriority>1860</displayPriority>
 		</recipeMaker>
 		<costList>
-			<EM_GirlCum>2</EM_GirlCum>
+			<MilkCum_GirlCum>2</MilkCum_GirlCum>
 			<MedicineHerbal>1</MedicineHerbal>
 			<Neutroamine>1</Neutroamine>
 		</costList>
@@ -55,11 +55,11 @@
 
 	<!-- 产主气味精油：多瓶妹汁提炼；盖章继承；恋人安心/陌生人尴尬 -->
 	<ThingDef ParentName="MakeableDrugBase">
-		<defName>EM_GirlCumScent</defName>
+		<defName>MilkCum_GirlCumScent</defName>
 		<label>intimate scent oil</label>
 		<description>A personal scent oil distilled from one producer's girl cum. Partners or the producer find it comforting; strangers find it awkward. Not a drug high.</description>
 		<graphicData>
-			<texPath>Things/Item/Drug/EM_GirlCumScent</texPath>
+			<texPath>Things/Item/Drug/MilkCum_GirlCumScent</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 			<drawSize>0.55</drawSize>
 		</graphicData>
@@ -81,9 +81,9 @@
 			<useEatingSpeedStat>false</useEatingSpeedStat>
 			<outcomeDoers>
 				<li Class="MilkCum.Milk.Helpers.IngestionOutcomeDoer_GirlCumScent">
-					<comfortThought>EM_GirlCumScentComfort</comfortThought>
-					<comfortThoughtAnonymous>EM_GirlCumScentComfortMild</comfortThoughtAnonymous>
-					<awkwardThought>EM_GirlCumScentAwkward</awkwardThought>
+					<comfortThought>MilkCum_GirlCumScentComfort</comfortThought>
+					<comfortThoughtAnonymous>MilkCum_GirlCumScentComfortMild</comfortThoughtAnonymous>
+					<awkwardThought>MilkCum_GirlCumScentAwkward</awkwardThought>
 				</li>
 			</outcomeDoers>
 		</ingestible>
@@ -95,7 +95,7 @@
 			<displayPriority>1861</displayPriority>
 		</recipeMaker>
 		<costList>
-			<EM_GirlCum>4</EM_GirlCum>
+			<MilkCum_GirlCum>4</MilkCum_GirlCum>
 			<MedicineHerbal>1</MedicineHerbal>
 		</costList>
 		<comps>

@@ -100,13 +100,13 @@ public class Building_FuckMachine : Building_Storage
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_Values.Look(ref Private, "EM.FM.Private", false);
-        Scribe_Values.Look(ref allowAutoInject, "EM.FM.AllowAutoInject", false);
-        Scribe_Values.Look(ref tankMode, "EM.FM.TankMode", FuckMachineTankMode.Inject);
-        Scribe_Values.Look(ref intensityMode, "EM.FM.Intensity", MilkingIntensityMode.Normal);
-        Scribe_Values.Look(ref preferredOrifice, "EM.FM.Orifice", FuckMachineOrifice.Vagina);
-        Scribe_Values.Look(ref lastRideInfo, "EM.FM.LastRide", "");
-        Scribe_Values.Look(ref currentRideInfo, "EM.FM.CurrentRide", "");
+        Scribe_Values.Look(ref Private, "MilkCum.FM.Private", false);
+        Scribe_Values.Look(ref allowAutoInject, "MilkCum.FM.AllowAutoInject", false);
+        Scribe_Values.Look(ref tankMode, "MilkCum.FM.TankMode", FuckMachineTankMode.Inject);
+        Scribe_Values.Look(ref intensityMode, "MilkCum.FM.Intensity", MilkingIntensityMode.Normal);
+        Scribe_Values.Look(ref preferredOrifice, "MilkCum.FM.Orifice", FuckMachineOrifice.Vagina);
+        Scribe_Values.Look(ref lastRideInfo, "MilkCum.FM.LastRide", "");
+        Scribe_Values.Look(ref currentRideInfo, "MilkCum.FM.CurrentRide", "");
     }
 
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
@@ -126,16 +126,16 @@ public class Building_FuckMachine : Building_Storage
         StringBuilder sb = new();
         string bas = base.GetInspectString();
         if (!bas.NullOrEmpty()) sb.AppendLine(bas);
-        sb.AppendLine("EM.FM.Access".Translate(Private ? "EM.FM.Private".Translate() : "EM.FM.Public".Translate()));
+        sb.AppendLine("MilkCum.FM.Access".Translate(Private ? "MilkCum.FM.Private".Translate() : "MilkCum.FM.Public".Translate()));
         if (HasTank)
         {
             if (CanInjectTank)
-                sb.AppendLine("EM.FM.TankModeLine".Translate(TankModeLabel()));
-            sb.AppendLine(allowAutoInject ? "EM.FM.AutoInjectOn".Translate() : "EM.FM.AutoInjectOff".Translate());
+                sb.AppendLine("MilkCum.FM.TankModeLine".Translate(TankModeLabel()));
+            sb.AppendLine(allowAutoInject ? "MilkCum.FM.AutoInjectOn".Translate() : "MilkCum.FM.AutoInjectOff".Translate());
         }
         if (Props.allowIntensityGizmo)
-            sb.AppendLine("EM.FM.IntensityLine".Translate(IntensityLabel()));
-        sb.AppendLine("EM.FM.OrificeLine".Translate(OrificeLabel(preferredOrifice)));
+            sb.AppendLine("MilkCum.FM.IntensityLine".Translate(IntensityLabel()));
+        sb.AppendLine("MilkCum.FM.OrificeLine".Translate(OrificeLabel(preferredOrifice)));
         if (!currentRideInfo.NullOrEmpty())
             sb.AppendLine(currentRideInfo);
         else if (!lastRideInfo.NullOrEmpty())
@@ -145,20 +145,20 @@ public class Building_FuckMachine : Building_Storage
 
     string IntensityLabel() => intensityMode switch
     {
-        MilkingIntensityMode.Gentle => "EM.MilkingModeGentle".Translate(),
-        MilkingIntensityMode.Force => "EM.MilkingModeForce".Translate(),
-        _ => "EM.MilkingModeNormal".Translate()
+        MilkingIntensityMode.Gentle => "MilkCum.MilkingModeGentle".Translate(),
+        MilkingIntensityMode.Force => "MilkCum.MilkingModeForce".Translate(),
+        _ => "MilkCum.MilkingModeNormal".Translate()
     };
 
     public string TankModeLabel() => tankMode == FuckMachineTankMode.Drain
-        ? "EM.FM.TankModeDrain".Translate()
-        : "EM.FM.TankModeInject".Translate();
+        ? "MilkCum.FM.TankModeDrain".Translate()
+        : "MilkCum.FM.TankModeInject".Translate();
 
     public static string OrificeLabel(FuckMachineOrifice o) => o switch
     {
-        FuckMachineOrifice.Vagina => "EM.FM.OrificeVagina".Translate(),
-        FuckMachineOrifice.Both => "EM.FM.OrificeBoth".Translate(),
-        _ => "EM.FM.OrificeAnus".Translate()
+        FuckMachineOrifice.Vagina => "MilkCum.FM.OrificeVagina".Translate(),
+        FuckMachineOrifice.Both => "MilkCum.FM.OrificeBoth".Translate(),
+        _ => "MilkCum.FM.OrificeAnus".Translate()
     };
 
     public override IEnumerable<Gizmo> GetGizmos()
@@ -168,8 +168,8 @@ public class Building_FuckMachine : Building_Storage
 
         yield return new Command_Toggle
         {
-            defaultLabel = "EM.FM.PrivateToggle".Translate(),
-            defaultDesc = "EM.FM.PrivateToggleDesc".Translate(),
+            defaultLabel = "MilkCum.FM.PrivateToggle".Translate(),
+            defaultDesc = "MilkCum.FM.PrivateToggleDesc".Translate(),
             isActive = () => Private,
             toggleAction = () => Private = !Private,
             icon = TexCommand.ForbidOn
@@ -179,8 +179,8 @@ public class Building_FuckMachine : Building_Storage
         {
             yield return new Command_Action
             {
-                defaultLabel = "EM.FM.TankModeToggle".Translate(TankModeLabel()),
-                defaultDesc = "EM.FM.TankModeToggleDesc".Translate(),
+                defaultLabel = "MilkCum.FM.TankModeToggle".Translate(TankModeLabel()),
+                defaultDesc = "MilkCum.FM.TankModeToggleDesc".Translate(),
                 action = () =>
                 {
                     tankMode = tankMode == FuckMachineTankMode.Inject
@@ -194,8 +194,8 @@ public class Building_FuckMachine : Building_Storage
         {
             yield return new Command_Toggle
             {
-                defaultLabel = "EM.FM.AutoInjectToggle".Translate(),
-                defaultDesc = "EM.FM.AutoInjectToggleDesc".Translate(),
+                defaultLabel = "MilkCum.FM.AutoInjectToggle".Translate(),
+                defaultDesc = "MilkCum.FM.AutoInjectToggleDesc".Translate(),
                 isActive = () => allowAutoInject,
                 toggleAction = () => allowAutoInject = !allowAutoInject,
                 icon = TexCommand.ForbidOff
@@ -207,7 +207,7 @@ public class Building_FuckMachine : Building_Storage
             yield return new Command_Action
             {
                 defaultLabel = IntensityLabel(),
-                defaultDesc = "EM.FM.IntensityDesc".Translate(),
+                defaultDesc = "MilkCum.FM.IntensityDesc".Translate(),
                 action = () =>
                 {
                     intensityMode = intensityMode switch
@@ -222,8 +222,8 @@ public class Building_FuckMachine : Building_Storage
 
         yield return new Command_Action
         {
-            defaultLabel = "EM.FM.OrificeToggle".Translate(OrificeLabel(preferredOrifice)),
-            defaultDesc = "EM.FM.OrificeToggleDesc".Translate(),
+            defaultLabel = "MilkCum.FM.OrificeToggle".Translate(OrificeLabel(preferredOrifice)),
+            defaultDesc = "MilkCum.FM.OrificeToggleDesc".Translate(),
             action = () =>
             {
                 if (Props.allowDualOrifice)
@@ -254,7 +254,7 @@ public class Building_FuckMachine : Building_Storage
 
         if (!selPawn.CanReserve(this))
         {
-            yield return new FloatMenuOption("EM.FM.Reserved".Translate(), null);
+            yield return new FloatMenuOption("MilkCum.FM.Reserved".Translate(), null);
             yield break;
         }
         if (!selPawn.CanReach(this, PathEndMode.OnCell, Danger.Deadly))
@@ -268,7 +268,7 @@ public class Building_FuckMachine : Building_Storage
             yield return new FloatMenuOption(failKey.Translate(), null);
         else
         {
-            yield return new FloatMenuOption("EM.FM.Use".Translate(), () =>
+            yield return new FloatMenuOption("MilkCum.FM.Use".Translate(), () =>
             {
                 JobDef useDef = DefDatabase<JobDef>.GetNamedSilentFail("UseFM");
                 if (useDef == null) return;
@@ -281,7 +281,7 @@ public class Building_FuckMachine : Building_Storage
         JobDef receiveDef = DefDatabase<JobDef>.GetNamedSilentFail("ReceiveFM");
         if (receiveDef == null)
         {
-            yield return new FloatMenuOption("EM.FM.FailUnavailable".Translate(), null);
+            yield return new FloatMenuOption("MilkCum.FM.FailUnavailable".Translate(), null);
             yield break;
         }
 
@@ -293,7 +293,7 @@ public class Building_FuckMachine : Building_Storage
                 yield break;
             }
 
-            yield return new FloatMenuOption("EM.FM.DrainCum".Translate(), () =>
+            yield return new FloatMenuOption("MilkCum.FM.DrainCum".Translate(), () =>
             {
                 selPawn.jobs?.TryTakeOrderedJob(JobMaker.MakeJob(receiveDef, this), JobTag.SatisfyingNeeds);
             });
@@ -306,11 +306,11 @@ public class Building_FuckMachine : Building_Storage
         bool hasAnus = rjw.Genital_Helper.has_anus(selPawn);
 
         if (hasVagina)
-            yield return InjectOption(selPawn, receiveDef, FuckMachineOrifice.Vagina, "EM.FM.ReceiveInjectVagina");
+            yield return InjectOption(selPawn, receiveDef, FuckMachineOrifice.Vagina, "MilkCum.FM.ReceiveInjectVagina");
         if (hasAnus)
-            yield return InjectOption(selPawn, receiveDef, FuckMachineOrifice.Anus, "EM.FM.ReceiveInjectAnus");
+            yield return InjectOption(selPawn, receiveDef, FuckMachineOrifice.Anus, "MilkCum.FM.ReceiveInjectAnus");
         if (hasVagina && Props.allowDualOrifice)
-            yield return InjectOption(selPawn, receiveDef, FuckMachineOrifice.Both, "EM.FM.ReceiveInjectBoth");
+            yield return InjectOption(selPawn, receiveDef, FuckMachineOrifice.Both, "MilkCum.FM.ReceiveInjectBoth");
     }
 
     FloatMenuOption InjectOption(Pawn selPawn, JobDef receiveDef, FuckMachineOrifice orifice, string labelKey)

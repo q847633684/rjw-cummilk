@@ -10,7 +10,7 @@ public abstract class PawnColumnWorker_MilkProducer : PawnColumnWorker_Checkbox
 {
     protected override bool HasCheckbox(Pawn pawn)
     {
-        return pawn.IsMilkable() && pawn.CompEquallyMilkable() is CompEquallyMilkable comp && comp.MilkSettings != null;
+        return pawn.IsMilkable() && pawn.CompMilkCumMilkable() is CompMilkCumMilkable comp && comp.MilkSettings != null;
     }
     protected virtual bool IsDisabled(Pawn pawn)
     {

@@ -11,15 +11,15 @@ public static class BuiltInPipeSystemToggle
 {
     private static readonly string[] PipeDefNames =
     {
-        "EM_MilkTap",
-        "EM_HumanMilkTap",
-        "EM_MilkPipe",
-        "EM_UndergroundMilkPipe",
-        "EM_MilkValve",
-        "EM_MilkContainer"
+        "MilkCum_MilkTap",
+        "MilkCum_HumanMilkTap",
+        "MilkCum_MilkPipe",
+        "MilkCum_UndergroundMilkPipe",
+        "MilkCum_MilkValve",
+        "MilkCum_MilkContainer"
     };
 
-    /// <summary>各建筑在补丁合并后的原始建造栏（可能是 EM_PipeNetworks 或 VCHE_PipeNetworks）。</summary>
+    /// <summary>各建筑在补丁合并后的原始建造栏（可能是 MilkCum_PipeNetworks 或 VCHE_PipeNetworks）。</summary>
     static readonly Dictionary<string, DesignationCategoryDef> _originalCategories = new();
 
     static BuiltInPipeSystemToggle()
@@ -28,11 +28,11 @@ public static class BuiltInPipeSystemToggle
         ApplyVisibility();
     }
 
-    public static bool IsEnabled => EqualMilkingSettings.enableBuiltInPipeSystem;
+    public static bool IsEnabled => MilkCumSettings.enableBuiltInPipeSystem;
 
-    /// <summary>仅当 Integrations/PipeSystem 实际加载了奶管建筑时为 true（根目录 EM_PipeNetworks 分类始终存在，不能用来判断）。</summary>
+    /// <summary>仅当 Integrations/PipeSystem 实际加载了奶管建筑时为 true（根目录 MilkCum_PipeNetworks 分类始终存在，不能用来判断）。</summary>
     public static bool IsPipeSystemLoaded =>
-        DefDatabase<ThingDef>.GetNamedSilentFail("EM_MilkPipe") != null;
+        DefDatabase<ThingDef>.GetNamedSilentFail("MilkCum_MilkPipe") != null;
 
     static void CacheOriginalCategories()
     {
@@ -49,7 +49,7 @@ public static class BuiltInPipeSystemToggle
     {
         if (!IsPipeSystemLoaded) return;
         CacheOriginalCategories();
-        bool enabled = EqualMilkingSettings.enableBuiltInPipeSystem;
+        bool enabled = MilkCumSettings.enableBuiltInPipeSystem;
         HashSet<DesignationCategoryDef> touched = new();
         for (int i = 0; i < PipeDefNames.Length; i++)
         {

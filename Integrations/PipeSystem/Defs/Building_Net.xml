@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Defs>
     <DesignatorDropdownGroupDef>
-        <defName>EM_MilkPipes</defName>
+        <defName>MilkCum_MilkPipes</defName>
         <label>milk pipes</label>
     </DesignatorDropdownGroupDef>
-    <ThingDef Name="EM_MilkPipeBase" Abstract="True">
+    <ThingDef Name="MilkCum_MilkPipeBase" Abstract="True">
         <thingClass>PipeSystem.Building_Pipe</thingClass>
         <category>Building</category>
         <tickerType>Rare</tickerType>
-        <designatorDropdown>EM_MilkPipes</designatorDropdown>
+        <designatorDropdown>MilkCum_MilkPipes</designatorDropdown>
         <graphicData>
             <graphicClass>Graphic_Single</graphicClass>
             <linkType>Basic</linkType>
@@ -24,7 +24,7 @@
             <isInert>true</isInert>
             <isEdifice>false</isEdifice>
             <blueprintGraphicData>
-                <texPath>Things/Building/Linked/EM_MilkPipes/MilkPipes_Blueprint_Atlas</texPath>
+                <texPath>Things/Building/Linked/MilkCum_MilkPipes/MilkPipes_Blueprint_Atlas</texPath>
             </blueprintGraphicData>
             <ai_neverTrashThis>true</ai_neverTrashThis>
             <isTargetable>false</isTargetable>
@@ -38,10 +38,10 @@
         <drawStyleCategory>Conduits</drawStyleCategory>
         <comps>
             <li Class="PipeSystem.CompProperties_Resource">
-                <pipeNet>EM_MilkNet</pipeNet>
+                <pipeNet>MilkCum_MilkNet</pipeNet>
             </li>
             <li Class="PipeSystem.CompProperties_Resource">
-                <pipeNet>EM_HumanMilkNet</pipeNet>
+                <pipeNet>MilkCum_HumanMilkNet</pipeNet>
             </li>
         </comps>
         <placeWorkers>
@@ -52,19 +52,19 @@
         <neverMultiSelect>true</neverMultiSelect>
         <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
         <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
-        <!-- <designationCategory>EM_PipeNetworks</designationCategory> -->
+        <!-- <designationCategory>MilkCum_PipeNetworks</designationCategory> -->
         <constructEffect>ConstructMetal</constructEffect>
         <clearBuildingArea>false</clearBuildingArea>
     </ThingDef>
 
-    <ThingDef ParentName="EM_MilkPipeBase">
-        <defName>EM_MilkPipe</defName>
+    <ThingDef ParentName="MilkCum_MilkPipeBase">
+        <defName>MilkCum_MilkPipe</defName>
         <label>milk pipe</label>
         <description>Light steel pipes for transporting milk.</description>
         <graphicData>
-            <texPath>Things/Building/Linked/EM_MilkPipes/MilkPipes_Atlas</texPath>
+            <texPath>Things/Building/Linked/MilkCum_MilkPipes/MilkPipes_Atlas</texPath>
         </graphicData>
-        <uiIconPath>Things/Building/Linked/EM_MilkPipes/MilkPipes_MenuIcon</uiIconPath>
+        <uiIconPath>Things/Building/Linked/MilkCum_MilkPipes/MilkPipes_MenuIcon</uiIconPath>
         <uiIconScale>0.7</uiIconScale>
         <statBases>
             <MaxHitPoints>40</MaxHitPoints>
@@ -74,17 +74,17 @@
         <costList>
             <Steel>2</Steel>
         </costList>
-        <designationCategory>EM_PipeNetworks</designationCategory>
+        <designationCategory>MilkCum_PipeNetworks</designationCategory>
     </ThingDef>
 
-    <ThingDef ParentName="EM_MilkPipeBase">
-        <defName>EM_UndergroundMilkPipe</defName>
+    <ThingDef ParentName="MilkCum_MilkPipeBase">
+        <defName>MilkCum_UndergroundMilkPipe</defName>
         <label>hidden milk pipe</label>
         <description>Hidden steel pipes for transporting milk.</description>
         <graphicData>
             <texPath>UI/CSG/IConduit</texPath>
         </graphicData>
-        <uiIconPath>Things/Building/Linked/EM_MilkPipes/BuriedMilkPipes_MenuIcon</uiIconPath>
+        <uiIconPath>Things/Building/Linked/MilkCum_MilkPipes/BuriedMilkPipes_MenuIcon</uiIconPath>
         <uiIconScale>0.7</uiIconScale>
         <statBases>
             <MaxHitPoints>48</MaxHitPoints>
@@ -94,17 +94,17 @@
         <costList>
             <Steel>4</Steel>
         </costList>
-        <designationCategory>EM_PipeNetworks</designationCategory>
+        <designationCategory>MilkCum_PipeNetworks</designationCategory>
     </ThingDef>
 
     <ThingDef ParentName="BuildingBase">
-        <defName>EM_MilkValve</defName>
+        <defName>MilkCum_MilkValve</defName>
         <label>milk valve</label>
         <description>Switches milk flow on/off.</description>
         <thingClass>PipeSystem.Building_PipeValve</thingClass>
         <category>Building</category>
         <graphicData>
-            <texPath>Things/Building/Linked/EM_MilkPipes/MilkValve</texPath>
+            <texPath>Things/Building/Linked/MilkCum_MilkPipes/MilkValve</texPath>
             <graphicClass>Graphic_Single</graphicClass>
             <shaderType>Transparent</shaderType>
             <damageData>
@@ -129,11 +129,11 @@
         </costList>
         <comps>
             <li Class="PipeSystem.CompProperties_PipeValve">
-                <pipeNet>EM_MilkNet</pipeNet>
+                <pipeNet>MilkCum_MilkNet</pipeNet>
                 <alwaysLinkToPipes>true</alwaysLinkToPipes>
             </li>
             <li Class="PipeSystem.CompProperties_PipeValve">
-                <pipeNet>EM_HumanMilkNet</pipeNet>
+                <pipeNet>MilkCum_HumanMilkNet</pipeNet>
                 <alwaysLinkToPipes>true</alwaysLinkToPipes>
             </li>
             <li Class="CompProperties_Flickable"></li>
@@ -142,7 +142,7 @@
         <selectable>true</selectable>
         <neverMultiSelect>false</neverMultiSelect>
         <tickerType>Normal</tickerType>
-        <designationCategory>EM_PipeNetworks</designationCategory>
+        <designationCategory>MilkCum_PipeNetworks</designationCategory>
         <constructEffect>ConstructMetal</constructEffect>
     </ThingDef>
 </Defs>

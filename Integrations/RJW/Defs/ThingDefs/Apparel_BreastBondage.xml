@@ -2,7 +2,7 @@
 <Defs>
 	<!-- 带锁强制吸奶背带：便携泵 + Hololock；关=胸部密封。 -->
 	<rjw.bondage_gear_def ParentName="BondageGearBase">
-		<defName>EM_LockedPortableBreastPump</defName>
+		<defName>MilkCum_LockedPortableBreastPump</defName>
 		<label>locked portable breast pump</label>
 		<description>Hololocked wearable pump on bare skin (conflicts with bras and other breast devices; T-shirts and coats still fit). Wearer cannot remove it. Toggle requires a matching Holokey. On: keeps sucking even when empty (boosts production). Off: seals breasts (blocks all milking/suckling) with engorgement risk. Reinforces dairy-livestock feel.</description>
 		<tickerType>Rare</tickerType>
@@ -29,7 +29,7 @@
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Smith</effectWorking>
 			<soundWorking>Recipe_Smith</soundWorking>
-			<researchPrerequisite>EM_Research_BasicMilking</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
 			<recipeUsers>
 				<li>TableMachining</li>
 				<li>ElectricSmithy</li>
@@ -46,7 +46,7 @@
 			<layers>
 				<li MayRequire="s16.core">S16_Underwear</li>
 				<li MayRequire="Malistaticy.UnderWhere">Underwear</li>
-				<li>EM_BreastSkinDevice</li>
+				<li>MilkCum_BreastSkinDevice</li>
 			</layers>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/PortableBreastPump/PortableBreastPump</wornGraphicPath>
 			<tags>
@@ -69,7 +69,7 @@
 
 	<!-- 带锁强制吸精背带：与带锁吸奶泵对称；关=贞操封精，开=强制抽 Cumflation。 -->
 	<rjw.bondage_gear_def ParentName="BondageGearBase">
-		<defName>EM_LockedPortableCumPump</defName>
+		<defName>MilkCum_LockedPortableCumPump</defName>
 		<label>locked portable cum pump</label>
 		<description>Hololocked wearable cum pump on bare skin (conflicts with chastity belts/cages and vagina pumps; outer pants can go over it). Wearer cannot remove it. Toggle requires a matching Holokey. On: draws penile cum into bottles. Off: seals genitals like a chastity belt (blocks deflate). Reinforces restraint feel.</description>
 		<tickerType>Rare</tickerType>
@@ -96,7 +96,7 @@
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Smith</effectWorking>
 			<soundWorking>Recipe_Smith</soundWorking>
-			<researchPrerequisite>EM_Research_BasicMilking</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
 			<recipeUsers>
 				<li>TableMachining</li>
 				<li>ElectricSmithy</li>
@@ -137,7 +137,7 @@
 
 	<!-- 带锁强制吸阴背带：关=贞操封阴，开=强制抽 GirlCum。 -->
 	<rjw.bondage_gear_def ParentName="BondageGearBase">
-		<defName>EM_LockedPortableVaginaPump</defName>
+		<defName>MilkCum_LockedPortableVaginaPump</defName>
 		<label>locked portable vagina pump</label>
 		<description>Hololocked wearable vagina pump on bare skin (conflicts with chastity belts/cages and cum pumps; outer pants can go over it). Wearer cannot remove it. Toggle requires a matching Holokey. On: drains vaginal GirlCum into bottles. Off: seals genitals like a chastity belt. Reinforces restraint feel.</description>
 		<tickerType>Rare</tickerType>
@@ -164,7 +164,7 @@
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Smith</effectWorking>
 			<soundWorking>Recipe_Smith</soundWorking>
-			<researchPrerequisite>EM_Research_BasicMilking</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
 			<recipeUsers>
 				<li>TableMachining</li>
 				<li>ElectricSmithy</li>

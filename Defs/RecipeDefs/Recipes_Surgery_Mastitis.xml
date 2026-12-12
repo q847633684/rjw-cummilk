@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<RecipeDef>
-		<defName>EM_TreatMastitis</defName>
+		<defName>MilkCum_TreatMastitis</defName>
 		<label>treat mastitis</label>
 		<description>Drain and treat clogged or inflamed breasts. Requires milking-station research.</description>
 		<workerClass>MilkCum.Milk.Jobs.Recipe_TreatMastitis</workerClass>
@@ -22,7 +22,7 @@
 		<skillRequirements>
 			<Medicine>4</Medicine>
 		</skillRequirements>
-		<researchPrerequisite>EM_Research_MilkingStation</researchPrerequisite>
+		<researchPrerequisite>MilkCum_Research_MilkingStation</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>

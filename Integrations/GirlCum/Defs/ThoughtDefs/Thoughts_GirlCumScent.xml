@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<ThoughtDef>
-		<defName>EM_GirlCumScentComfort</defName>
+		<defName>MilkCum_GirlCumScentComfort</defName>
 		<durationDays>0.75</durationDays>
 		<stackLimit>1</stackLimit>
 		<stages>
@@ -15,7 +15,7 @@
 
 	<!-- 匿名精油：弱于有产主盖章的安心 -->
 	<ThoughtDef>
-		<defName>EM_GirlCumScentComfortMild</defName>
+		<defName>MilkCum_GirlCumScentComfortMild</defName>
 		<durationDays>0.4</durationDays>
 		<stackLimit>1</stackLimit>
 		<stages>
@@ -28,7 +28,7 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>EM_GirlCumScentAwkward</defName>
+		<defName>MilkCum_GirlCumScentAwkward</defName>
 		<durationDays>0.5</durationDays>
 		<stackLimit>1</stackLimit>
 		<stages>

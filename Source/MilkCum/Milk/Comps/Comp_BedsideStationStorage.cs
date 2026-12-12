@@ -162,7 +162,7 @@ public class Comp_BedsideStationStorage : ThingComp, IThingHolder
     {
         base.PostExposeData();
         Scribe_Deep.Look(ref innerContainer, "emStationStorage", this);
-        Scribe_Values.Look(ref coldCharge, "EM.StationColdCharge", 0f);
+        Scribe_Values.Look(ref coldCharge, "MilkCum.StationColdCharge", 0f);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             innerContainer ??= new ThingOwner<Thing>(this, false, LookMode.Deep);
@@ -172,24 +172,24 @@ public class Comp_BedsideStationStorage : ThingComp, IThingHolder
 
     public override string CompInspectStringExtra()
     {
-        string s = "EM.BedsideStationStorageInspect".Translate(StackCount, Props.maxStacks);
+        string s = "MilkCum.BedsideStationStorageInspect".Translate(StackCount, Props.maxStacks);
         if (StackCount <= 0)
             return s;
         // 通电满冷 → 通电预冷 → 断电余冷 → 断电无冷
         if (IsPowered && coldCharge >= 0.99f)
-            s += "\n" + "EM.BedsideStationPreserving".Translate();
+            s += "\n" + "MilkCum.BedsideStationPreserving".Translate();
         else if (IsPowered)
         {
             float hoursLeft = (1f - coldCharge) * Mathf.Max(0.01f, Props.coldChargeHours);
-            s += "\n" + "EM.BedsideStationChargingCold".Translate(hoursLeft.ToString("0.0"));
+            s += "\n" + "MilkCum.BedsideStationChargingCold".Translate(hoursLeft.ToString("0.0"));
         }
         else if (coldCharge > 0.01f)
         {
             float daysLeft = coldCharge * Mathf.Max(0.01f, Props.coldBufferDays);
-            s += "\n" + "EM.BedsideStationResidualCold".Translate(daysLeft.ToString("0.0"));
+            s += "\n" + "MilkCum.BedsideStationResidualCold".Translate(daysLeft.ToString("0.0"));
         }
         else
-            s += "\n" + "EM.BedsideStationNotPreserving".Translate();
+            s += "\n" + "MilkCum.BedsideStationNotPreserving".Translate();
         return s;
     }
 
@@ -201,8 +201,8 @@ public class Comp_BedsideStationStorage : ThingComp, IThingHolder
             yield break;
         yield return new Command_Action
         {
-            defaultLabel = "EM.BedsideStationDropAll".Translate(),
-            defaultDesc = "EM.BedsideStationDropAllDesc".Translate(),
+            defaultLabel = "MilkCum.BedsideStationDropAll".Translate(),
+            defaultDesc = "MilkCum.BedsideStationDropAllDesc".Translate(),
             icon = EjectIcon,
             action = DropAll
         };
@@ -216,7 +216,7 @@ public class Comp_BedsideStationStorage : ThingComp, IThingHolder
             yield break;
         if (!selPawn.CanReach(parent, PathEndMode.Touch, Danger.Deadly))
         {
-            yield return new FloatMenuOption("EM.BedsideStationTake".Translate(parent.LabelShort) + ": " + "NoPath".Translate().CapitalizeFirst(), null);
+            yield return new FloatMenuOption("MilkCum.BedsideStationTake".Translate(parent.LabelShort) + ": " + "NoPath".Translate().CapitalizeFirst(), null);
             yield break;
         }
 
@@ -224,9 +224,9 @@ public class Comp_BedsideStationStorage : ThingComp, IThingHolder
         {
             Thing t = innerContainer[i];
             Thing target = t;
-            yield return new FloatMenuOption("EM.BedsideStationTake".Translate(t.LabelCap), () =>
+            yield return new FloatMenuOption("MilkCum.BedsideStationTake".Translate(t.LabelCap), () =>
             {
-                Job job = JobMaker.MakeJob(EMDefOf.EM_TakeFromBedsideStation, parent, target);
+                Job job = JobMaker.MakeJob(MilkCumDefOf.MilkCum_TakeFromBedsideStation, parent, target);
                 job.count = target.stackCount;
                 selPawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
             });
@@ -235,12 +235,12 @@ public class Comp_BedsideStationStorage : ThingComp, IThingHolder
             {
                 if (!selPawn.CanConsumeMilkProduct(t) || !FoodUtility.WillEat(selPawn, t, selPawn))
                 {
-                    yield return new FloatMenuOption("EM.BedsideStationEat".Translate(t.LabelCap) + ": " + "EM.BedsideStationNotAllowed".Translate(), null);
+                    yield return new FloatMenuOption("MilkCum.BedsideStationEat".Translate(t.LabelCap) + ": " + "MilkCum.BedsideStationNotAllowed".Translate(), null);
                     continue;
                 }
-                yield return new FloatMenuOption("EM.BedsideStationEat".Translate(t.LabelCap), () =>
+                yield return new FloatMenuOption("MilkCum.BedsideStationEat".Translate(t.LabelCap), () =>
                 {
-                    Job job = JobMaker.MakeJob(EMDefOf.EM_EatFromBedsideStation, parent, target);
+                    Job job = JobMaker.MakeJob(MilkCumDefOf.MilkCum_EatFromBedsideStation, parent, target);
                     selPawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
                 });
             }

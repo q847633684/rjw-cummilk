@@ -6,7 +6,7 @@
 		<parent>Buildings</parent>
 	</ThingCategoryDef>
 
-	<ThingDef Name="EM_FuckMachineBase" ParentName="BuildingBase" Abstract="True">
+	<ThingDef Name="MilkCum_FuckMachineBase" ParentName="BuildingBase" Abstract="True">
 		<thingClass>MilkCum.RJW.Building_FuckMachine</thingClass>
 		<scatterableOnMapGen>false</scatterableOnMapGen>
 		<minifiedDef>MinifiedThing</minifiedDef>
@@ -49,7 +49,7 @@
 	</ThingDef>
 
 	<!-- 木制：低质、无强度 Gizmo、不耗电 -->
-	<ThingDef ParentName="EM_FuckMachineBase">
+	<ThingDef ParentName="MilkCum_FuckMachineBase">
 		<defName>FuckMachineWooden</defName>
 		<label>wooden mount stimulator</label>
 		<description>A simple wooden mount with a fixed phallus. Male users take it anally; female users choose vagina or anus on the building. Orifices sealed by plugs or chastity gear cannot be used. Manual work — tiring, modest satisfaction. Produces girl cum bottles on climax (collect only, no injection).</description>
@@ -97,7 +97,7 @@
 	</ThingDef>
 
 	<!-- 鞍式：强度 Gizmo -->
-	<ThingDef ParentName="EM_FuckMachineBase">
+	<ThingDef ParentName="MilkCum_FuckMachineBase">
 		<!-- 保留旧 Cumpilation defName，供 Fluids 等外部模组直接识别（方案 B） -->
 		<defName>chair_with_cumbucket</defName>
 		<!-- uiOrder / StyleDominance：供 Fluids Buildings_Cum 补丁 Replace/Remove，避免打空报错 -->
@@ -173,12 +173,12 @@
 	</ThingDef>
 
 	<!-- 自动椅：拘束 + 耗电 + 强度 + 精液罐 -->
-	<ThingDef ParentName="EM_FuckMachineBase">
+	<ThingDef ParentName="MilkCum_FuckMachineBase">
 		<!-- 保留旧 Cumpilation defName，供 Fluids 等外部模组直接识别（方案 B） -->
 		<defName>autochair_with_cumtank</defName>
 		<uiOrder>2440</uiOrder>
 		<label>autochair mount stimulator</label>
-		<description>A restrained powered chair with dual phalluses and an integrated tank. Supports single or dual-orifice (vagina + anus) mode and switches between Inject (consume stored cum bottles to inflate/stuff, controlled by producer's consumer list) and Drain (deflate cumflation into stored cum bottles). When Equal Milking's girl-cum pack is active, also collects girl cum on climax (collect only — not injectable). Does not milk breasts.</description>
+		<description>A restrained powered chair with dual phalluses and an integrated tank. Supports single or dual-orifice (vagina + anus) mode and switches between Inject (consume stored cum bottles to inflate/stuff, controlled by producer's consumer list) and Drain (deflate cumflation into stored cum bottles). When MilkCum's girl-cum pack is active, also collects girl cum on climax (collect only — not injectable). Does not milk breasts.</description>
 		<graphicData>
 			<texPath>Buildings/FuckMachines/AutoChair/FMAutoChair</texPath>
 			<graphicClass>Graphic_Multi</graphicClass>
@@ -261,7 +261,7 @@
 		</modExtensions>
 	</ThingDef>
 	<!-- 凳式：仅泻精储位（单孔，无强度，不耗电）。defName 保持旧 Cumpilation 名。 -->
-	<ThingDef ParentName="EM_FuckMachineBase">
+	<ThingDef ParentName="MilkCum_FuckMachineBase">
 		<defName>stool_with_cumbucket</defName>
 		<uiOrder>2420</uiOrder>
 		<label>drain stool</label>

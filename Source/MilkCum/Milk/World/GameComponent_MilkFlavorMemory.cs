@@ -30,9 +30,9 @@ public class GameComponent_MilkFlavorMemory : GameComponent
 
         public void ExposeData()
         {
-            Scribe_Values.Look(ref nurseId, "EM.WetNurseId", 0);
-            Scribe_Values.Look(ref babyId, "EM.WetNurseBabyId", 0);
-            Scribe_Values.Look(ref nurseCount, "EM.WetNurseCount", 0);
+            Scribe_Values.Look(ref nurseId, "MilkCum.WetNurseId", 0);
+            Scribe_Values.Look(ref babyId, "MilkCum.WetNurseBabyId", 0);
+            Scribe_Values.Look(ref nurseCount, "MilkCum.WetNurseCount", 0);
         }
     }
 
@@ -45,9 +45,9 @@ public class GameComponent_MilkFlavorMemory : GameComponent
 
         public void ExposeData()
         {
-            Scribe_Values.Look(ref feederId, "EM.NursingBondFeederId", 0);
-            Scribe_Values.Look(ref babyId, "EM.NursingBondBabyId", 0);
-            Scribe_Values.Look(ref points, "EM.NursingBondPoints", 0);
+            Scribe_Values.Look(ref feederId, "MilkCum.NursingBondFeederId", 0);
+            Scribe_Values.Look(ref babyId, "MilkCum.NursingBondBabyId", 0);
+            Scribe_Values.Look(ref points, "MilkCum.NursingBondPoints", 0);
         }
     }
 
@@ -195,9 +195,9 @@ public class GameComponent_MilkFlavorMemory : GameComponent
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_Collections.Look(ref byConsumer, "EM.MilkFlavorByConsumer", LookMode.Value, LookMode.Deep);
-        Scribe_Collections.Look(ref wetNursePairs, "EM.WetNursePairs", LookMode.Deep);
-        Scribe_Collections.Look(ref nursingBondPairs, "EM.NursingBondPairs", LookMode.Deep);
+        Scribe_Collections.Look(ref byConsumer, "MilkCum.MilkFlavorByConsumer", LookMode.Value, LookMode.Deep);
+        Scribe_Collections.Look(ref wetNursePairs, "MilkCum.WetNursePairs", LookMode.Deep);
+        Scribe_Collections.Look(ref nursingBondPairs, "MilkCum.NursingBondPairs", LookMode.Deep);
         byConsumer ??= new Dictionary<int, Entry>();
         wetNursePairs ??= new List<WetNursePair>();
         nursingBondPairs ??= new List<NursingBondPair>();

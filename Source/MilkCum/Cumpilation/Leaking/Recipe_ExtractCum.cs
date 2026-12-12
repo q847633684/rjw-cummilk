@@ -34,7 +34,7 @@ public class Recipe_ExtractCum : Recipe_Surgery
         var unlocked = new List<Apparel>(2);
         if (!GenitalAccess.TryBeginImmediateSession(billDoer, pawn, unlocked, out bool resumePump))
         {
-            Messages.Message("EM.FailGenitalChastityLocked".Translate(), pawn, MessageTypeDefOf.RejectInput, false);
+            Messages.Message("MilkCum.FailGenitalChastityLocked".Translate(), pawn, MessageTypeDefOf.RejectInput, false);
             return;
         }
 

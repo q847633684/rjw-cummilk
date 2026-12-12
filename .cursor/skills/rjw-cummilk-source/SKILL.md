@@ -1,6 +1,6 @@
 ---
 name: rjw-cummilk-source
-description: Apply rjw-cummilk (Equal Milking) C# source conventions when editing Source folder—namespaces, EMDefOf, translations, Harmony patches, settings, and Docs-driven design. Use when editing .cs files in rjw-cummilk/Source or when the user asks for mod code style or architecture for this project.
+description: Apply rjw-cummilk (MilkCum / 乳井) C# source conventions when editing Source folder—namespaces, MilkCumDefOf, translations, Harmony patches, settings, and Docs-driven design. Use when editing .cs files in rjw-cummilk/Source or when the user asks for mod code style or architecture for this project.
 ---
 
 # rjw-cummilk Source 代码规范
@@ -29,18 +29,18 @@ description: Apply rjw-cummilk (Equal Milking) C# source conventions when editin
 
 ## 2. Def 引用
 
-- **必载的本 mod Def** 一律通过 **EMDefOf**（`MilkCum.Core.EMDefOf`）访问。
-- **可选集成例外**：条件加载的 `EM_` Def 可用 `GetNamedSilentFail` 或 `[MayRequire]`。
+- **必载的本 mod Def** 一律通过 **MilkCumDefOf**（`MilkCum.Core.MilkCumDefOf`）访问。
+- **可选集成例外**：条件加载的 `MilkCum_` Def 可用 `GetNamedSilentFail` 或 `[MayRequire]`。
 - **原版 / 其他 mod 的 Def** 使用 `DefOf` 或 `DefDatabase<T>.GetNamed`。
 
 ## 3. 翻译与文案
 
-- **Keyed**：English 与 ChineseSimplified 同步；ACI UI 键前缀保持 `ACI.`（与 `StringRepository` 一致）。
+- **Keyed**：English 与 ChineseSimplified 同步；前缀 `MilkCum.`；ACI UI 键前缀保持 `ACI.`（与 `StringRepository` 一致）。
 - Def label/description 走 `Lang` / DefInjected。
 
 ## 4. Harmony 补丁
 
-- **唯一主入口**：`MilkCum.Core.PatchBootstrap.ApplyAll`（由 `EqualMilking` StaticConstructor 调用）。固定顺序：Milk HarmonyPatches → 手动 CompMilkable/Ingest/Prolactin → Cumpilation → Compat（含 Menstruation/Vme）→ RJW → ACI（Biotech）→ `HarmonyPatchSelfCheck.RunAll`。
+- **唯一主入口**：`MilkCum.Core.PatchBootstrap.ApplyAll`（由 `MilkCumBootstrap` StaticConstructor 调用）。固定顺序：Milk HarmonyPatches → 手动 CompMilkable/Ingest/Prolactin → Cumpilation → Compat（含 Menstruation/Vme）→ RJW → ACI（Biotech）→ `HarmonyPatchSelfCheck.RunAll`。
 - **禁止**全程序集盲扫 `PatchClassProcessor`；模块可用命名空间有界枚举。
 - **禁止** RJW / VME 另起 Harmony id 自挂；PipeSystem 独立 DLL 可自挂（文档标明）。
 - `[StaticConstructorOnStartup]` 仅用于非 Harmony（贴图、Lang、Def 覆写队列等）。
@@ -48,7 +48,7 @@ description: Apply rjw-cummilk (Equal Milking) C# source conventions when editin
 
 ## 5. 设置与存档
 
-- 设置在 **EqualMilkingSettings**；存档键 `"EM.XXX"`。
+- 设置在 **MilkCumSettings**；存档键 `"MilkCum.XXX"`。
 - **不要**旧档迁移。只支持 RimWorld 1.7。
 
 ## 6. 与 Docs 的对应

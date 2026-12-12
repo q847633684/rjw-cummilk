@@ -32,13 +32,13 @@ public class PawnColumnWorker_MilkSealCum : PawnColumnWorker_Checkbox
 
     protected override string GetHeaderTip(PawnTable table)
     {
-        return "EM.Milk_SealCumTip".Translate();
+        return "MilkCum.Milk_SealCumTip".Translate();
     }
 
     protected override string GetTip(Pawn pawn)
     {
         if (RjwBondageHelper.WearingVaginaChastity(pawn))
-            return "EM.Milk_SealCumChastityTip".Translate();
+            return "MilkCum.Milk_SealCumChastityTip".Translate();
         return base.GetTip(pawn);
     }
 
@@ -56,7 +56,7 @@ public class PawnColumnWorker_MilkSealCum : PawnColumnWorker_Checkbox
             Widgets.Checkbox(topLeft, ref checkOn, 24f, disabled: true, def.paintable);
             Rect tipRect = new(topLeft.x, topLeft.y, 24f, 24f);
             if (Mouse.IsOver(tipRect))
-                TooltipHandler.TipRegion(tipRect, "EM.Milk_SealCumChastityTip".Translate());
+                TooltipHandler.TipRegion(tipRect, "MilkCum.Milk_SealCumChastityTip".Translate());
             return;
         }
         base.DoCell(rect, pawn, table);

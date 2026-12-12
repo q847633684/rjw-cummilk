@@ -14,7 +14,7 @@ public class ThoughtWorker_TreatedAsMilkLivestock : ThoughtWorker
         if (!p.IsLactating()) return ThoughtState.Inactive;
         if (MilkCum.RJW.RjwBondageHelper.ForcesLivestockThought(p))
             return ThoughtState.ActiveAtStage(0);
-        var comp = p.CompEquallyMilkable();
+        var comp = p.CompMilkCumMilkable();
         if (comp?.MilkSettings == null) return ThoughtState.Inactive;
         if (comp.MilkSettings.allowSelfHand) return ThoughtState.Inactive;
         // 自机挤关、但他人机挤名单非空时仍算有机挤路径（狱卒押上挤奶机）
@@ -31,7 +31,7 @@ public class ThoughtWorker_TreatedAsMilkLivestock : ThoughtWorker
         float fillNeed = industrial ? 0.85f : 0.9f;
         bool longFull = comp.TicksFullPool >= fullTicksNeed;
         float tol = 0f;
-        var tolHediff = p.health?.hediffSet?.GetFirstHediffOfDef(MilkCum.Core.EMDefOf.EM_Prolactin_Tolerance);
+        var tolHediff = p.health?.hediffSet?.GetFirstHediffOfDef(MilkCum.Core.MilkCumDefOf.MilkCum_Prolactin_Tolerance);
         if (tolHediff != null) tol = tolHediff.Severity;
         bool highTol = tol >= 0.55f;
         float fillRatio = comp.Fullness / Mathf.Max(0.01f, comp.maxFullness);

@@ -32,23 +32,23 @@ public static class FuckMachineAccess
         failKey = null;
         if (pawn == null || machine == null || !machine.Spawned)
         {
-            failKey = "EM.FM.FailUnavailable";
+            failKey = "MilkCum.FM.FailUnavailable";
             return false;
         }
         if (!machine.CanUse(pawn))
         {
-            failKey = "EM.FM.FailAccess";
+            failKey = "MilkCum.FM.FailAccess";
             return false;
         }
         if (machine.IsForbidden(pawn))
         {
-            failKey = "EM.FM.FailForbidden";
+            failKey = "MilkCum.FM.FailForbidden";
             return false;
         }
         CompPowerTrader power = machine.TryGetComp<CompPowerTrader>();
         if (power != null && !power.PowerOn)
         {
-            failKey = "EM.FM.FailNoPower";
+            failKey = "MilkCum.FM.FailNoPower";
             return false;
         }
         FuckMachineOrifice orifice = machine.ResolveOrificeFor(pawn);
@@ -63,7 +63,7 @@ public static class FuckMachineAccess
         failKey = null;
         if (pawn == null)
         {
-            failKey = "EM.FM.FailUnavailable";
+            failKey = "MilkCum.FM.FailUnavailable";
             return false;
         }
 
@@ -78,12 +78,12 @@ public static class FuckMachineAccess
         {
             if (!Genital_Helper.has_vagina(pawn))
             {
-                failKey = "EM.FM.FailNoVagina";
+                failKey = "MilkCum.FM.FailNoVagina";
                 return false;
             }
             if (VaginaBlocked(pawn, checkBondageSeal: requireAccessibleSeal))
             {
-                failKey = "EM.FM.FailVaginaBlocked";
+                failKey = "MilkCum.FM.FailVaginaBlocked";
                 return false;
             }
             return true;
@@ -91,12 +91,12 @@ public static class FuckMachineAccess
 
         if (!Genital_Helper.has_anus(pawn))
         {
-            failKey = "EM.FM.FailNoAnus";
+            failKey = "MilkCum.FM.FailNoAnus";
             return false;
         }
         if (AnusBlocked(pawn, checkBondageSeal: requireAccessibleSeal))
         {
-            failKey = "EM.FM.FailAnusBlocked";
+            failKey = "MilkCum.FM.FailAnusBlocked";
             return false;
         }
         return true;

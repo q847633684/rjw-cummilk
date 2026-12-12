@@ -18,10 +18,10 @@ public class Comp_BiosculpterPod_LactationBoostCycle : CompBiosculpterPod_Cycle
             occupant.health.GetOrAddHediff(HediffDefOf.Lactating, occupant.GetBreastOrChestPart());
         var comp = occupant.LactatingHediffComp();
         comp?.AddLactationBias(Props.lactationBias);
-        occupant.CompEquallyMilkable()?.AddCapacityAdaptation(Props.capacityAdaptation);
+        occupant.CompMilkCumMilkable()?.AddCapacityAdaptation(Props.capacityAdaptation);
         if (occupant.needs?.mood?.thoughts?.memories != null)
         {
-            var thought = DefDatabase<ThoughtDef>.GetNamedSilentFail("EM_Biosculpter_LactationBoosted");
+            var thought = DefDatabase<ThoughtDef>.GetNamedSilentFail("MilkCum_Biosculpter_LactationBoosted");
             if (thought != null)
                 occupant.needs.mood.thoughts.memories.TryGainMemory(thought);
         }

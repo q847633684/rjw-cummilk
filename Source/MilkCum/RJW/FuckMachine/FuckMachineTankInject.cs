@@ -114,35 +114,35 @@ public static class FuckMachineTankInject
         failKey = null;
         if (recipient == null || fm == null)
         {
-            failKey = "EM.FM.FailUnavailable";
+            failKey = "MilkCum.FM.FailUnavailable";
             return false;
         }
         if (!fm.Props.collectCumToTank)
         {
-            failKey = "EM.FM.FailNoTank";
+            failKey = "MilkCum.FM.FailNoTank";
             return false;
         }
         if (!fm.CanUse(recipient))
         {
-            failKey = "EM.FM.FailAccess";
+            failKey = "MilkCum.FM.FailAccess";
             return false;
         }
         if (fm.IsForbidden(recipient))
         {
-            failKey = "EM.FM.FailForbidden";
+            failKey = "MilkCum.FM.FailForbidden";
             return false;
         }
         CompPowerTrader power = fm.TryGetComp<CompPowerTrader>();
         if (power != null && !power.PowerOn)
         {
-            failKey = "EM.FM.FailNoPower";
+            failKey = "MilkCum.FM.FailNoPower";
             return false;
         }
 
         // 孔位解剖/塞具；封精走 GenitalAccess（持钥可 Prepare 临时开锁，见 逻辑.md §12.17）
         if (orifice == FuckMachineOrifice.Both && !fm.Props.allowDualOrifice)
         {
-            failKey = "EM.FM.FailUnavailable";
+            failKey = "MilkCum.FM.FailUnavailable";
             return false;
         }
         if (!FuckMachineAccess.CanUseOrifice(recipient, orifice, out failKey, requireAccessibleSeal: false))
@@ -155,24 +155,24 @@ public static class FuckMachineTankInject
         {
             if (!CumflationUtility.CanBeCumflated(recipient) && !StuffingUtility.CanBeStuffed(recipient))
             {
-                failKey = "EM.FM.FailCannotInflate";
+                failKey = "MilkCum.FM.FailCannotInflate";
                 return false;
             }
         }
         else if (orifice == FuckMachineOrifice.Vagina && !CumflationUtility.CanBeCumflated(recipient))
         {
-            failKey = "EM.FM.FailCannotInflate";
+            failKey = "MilkCum.FM.FailCannotInflate";
             return false;
         }
         else if (orifice == FuckMachineOrifice.Anus && !StuffingUtility.CanBeStuffed(recipient))
         {
-            failKey = "EM.FM.FailCannotInflate";
+            failKey = "MilkCum.FM.FailCannotInflate";
             return false;
         }
 
         if (!TryFindInjectableBottle(fm, recipient, out _))
         {
-            failKey = "EM.FM.FailNoAllowedBottle";
+            failKey = "MilkCum.FM.FailNoAllowedBottle";
             return false;
         }
         return true;
@@ -309,28 +309,28 @@ public static class FuckMachineTankInject
         failKey = null;
         if (pawn == null || fm == null)
         {
-            failKey = "EM.FM.FailUnavailable";
+            failKey = "MilkCum.FM.FailUnavailable";
             return false;
         }
         if (!fm.HasTank)
         {
-            failKey = "EM.FM.FailNoTank";
+            failKey = "MilkCum.FM.FailNoTank";
             return false;
         }
         if (!fm.CanUse(pawn))
         {
-            failKey = "EM.FM.FailAccess";
+            failKey = "MilkCum.FM.FailAccess";
             return false;
         }
         if (fm.IsForbidden(pawn))
         {
-            failKey = "EM.FM.FailForbidden";
+            failKey = "MilkCum.FM.FailForbidden";
             return false;
         }
         CompPowerTrader power = fm.TryGetComp<CompPowerTrader>();
         if (power != null && !power.PowerOn)
         {
-            failKey = "EM.FM.FailNoPower";
+            failKey = "MilkCum.FM.FailNoPower";
             return false;
         }
         FuckMachineOrifice orifice = fm.ResolveOrificeFor(pawn);
@@ -352,7 +352,7 @@ public static class FuckMachineTankInject
             return false;
         if (!HasDrainableFluid(pawn, orifice, 0.01f))
         {
-            failKey = "EM.FM.FailNotInflated";
+            failKey = "MilkCum.FM.FailNotInflated";
             return false;
         }
         return true;

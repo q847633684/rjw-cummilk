@@ -5,14 +5,14 @@
 		<defName>Breast_Left</defName>
 		<label>left breast</label>
 		<labelNoun>left breast</labelNoun>
-		<description>Left breast. Used by Equal Milking for independent left/right milk pool.</description>
+		<description>Left breast. Used by MilkCum for independent left/right milk pool.</description>
 		<defaultBodyPart>Chest</defaultBodyPart>
 	</rjw.HediffDef_SexPart>
 	<rjw.HediffDef_SexPart ParentName="NaturalPrivatePartBreast">
 		<defName>Breast_Right</defName>
 		<label>right breast</label>
 		<labelNoun>right breast</labelNoun>
-		<description>Right breast. Used by Equal Milking for independent left/right milk pool.</description>
+		<description>Right breast. Used by MilkCum for independent left/right milk pool.</description>
 		<defaultBodyPart>Chest</defaultBodyPart>
 	</rjw.HediffDef_SexPart>
 </Defs>

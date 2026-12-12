@@ -245,7 +245,7 @@ public static class RjwBondageHelper
         {
             Apparel a = p.apparel.WornApparel[i];
             if (a?.def == null) continue;
-            if (a.def == EMDefOf.EM_LockedPortableBreastPump)
+            if (a.def == MilkCumDefOf.MilkCum_LockedPortableBreastPump)
                 return a;
         }
         return null;
@@ -323,7 +323,7 @@ public static class RjwBondageHelper
             Comp_PortableBreastPump comp = pump.TryGetComp<Comp_PortableBreastPump>();
             if (comp != null && !comp.AutoPump && !PassesSealGate(pump, actor))
             {
-                failKey = "EM.FailBreastChastityLocked";
+                failKey = "MilkCum.FailBreastChastityLocked";
                 return false;
             }
         }
@@ -344,7 +344,7 @@ public static class RjwBondageHelper
 
     public static void TryGiveKeyholderRelief(Pawn keyholder, Pawn locked)
     {
-        if (keyholder == null || locked == null || EMDefOf.EM_KeyholderExclusiveRelief == null) return;
+        if (keyholder == null || locked == null || MilkCumDefOf.MilkCum_KeyholderExclusiveRelief == null) return;
         if (keyholder.needs?.mood?.thoughts?.memories == null) return;
         // 按当前 Job 精准跳过：强挤/强吸不发安抚；护理、亲喂、精侧开锁不受影响
         if (keyholder != locked)
@@ -352,11 +352,11 @@ public static class RjwBondageHelper
             JobDef cur = keyholder.CurJobDef;
             if (cur == JobDefOf.Milk && !MilkPermissionExtensions.IsAllowedAnyMilker(locked, keyholder))
                 return;
-            if (cur == EMDefOf.EM_ActiveSuckle && !MilkPermissionExtensions.IsAllowedSuckler(locked, keyholder))
+            if (cur == MilkCumDefOf.MilkCum_ActiveSuckle && !MilkPermissionExtensions.IsAllowedSuckler(locked, keyholder))
                 return;
         }
         bool bond = keyholder.IsLovePartnerOf(locked);
-        if (!bond && EMDefOf.EM_ExclusiveNursingBond != null)
+        if (!bond && MilkCumDefOf.MilkCum_ExclusiveNursingBond != null)
         {
             var mems = locked.needs?.mood?.thoughts?.memories?.Memories;
             if (mems != null)
@@ -364,7 +364,7 @@ public static class RjwBondageHelper
                 for (int i = 0; i < mems.Count; i++)
                 {
                     Thought_Memory m = mems[i];
-                    if (m?.def == EMDefOf.EM_ExclusiveNursingBond && m.otherPawn == keyholder)
+                    if (m?.def == MilkCumDefOf.MilkCum_ExclusiveNursingBond && m.otherPawn == keyholder)
                     {
                         bond = true;
                         break;
@@ -373,8 +373,8 @@ public static class RjwBondageHelper
             }
         }
         if (!bond) return;
-        keyholder.needs.mood.thoughts.memories.TryGainMemory(EMDefOf.EM_KeyholderExclusiveRelief, locked);
-        locked.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_KeyholderExclusiveRelief, keyholder);
+        keyholder.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_KeyholderExclusiveRelief, locked);
+        locked.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_KeyholderExclusiveRelief, keyholder);
     }
 
     /// <summary>贞操带脱下后集中排出部分 Cumflation。</summary>
@@ -421,7 +421,7 @@ public static class RjwBondageHelper
         bool sealHigh = false;
         if (IsBreastChastityLocked(pawn))
         {
-            var milk = pawn.CompEquallyMilkable();
+            var milk = pawn.CompMilkCumMilkable();
             sealHigh = milk != null && milk.Fullness >= milk.maxFullness * 0.95f;
         }
 
@@ -430,7 +430,7 @@ public static class RjwBondageHelper
 
         LeakLastTick[id] = now;
         ThingDef filthDef = sealHigh
-            ? (EMDefOf.EM_HumanMilkFilth ?? DefDatabase<ThingDef>.GetNamedSilentFail("EM_HumanMilkFilth"))
+            ? (MilkCumDefOf.MilkCum_HumanMilkFilth ?? DefDatabase<ThingDef>.GetNamedSilentFail("MilkCum_HumanMilkFilth"))
             : (DefDatabase<ThingDef>.GetNamedSilentFail("FilthCum")
                 ?? DefDatabase<ThingDef>.GetNamedSilentFail("Filth_Cum")
                 ?? ThingDefOf.Filth_Vomit);
@@ -440,9 +440,9 @@ public static class RjwBondageHelper
         var excludes = new List<Pawn> { pawn };
         if (LeakCum_PrivacyUtil.CanSeeDeflateSpot(excludes, pawn.Position, pawn.Map, out _)
             && !LactationSocialHelper.ExemptsLivestockShame(pawn)
-            && EMDefOf.EM_LockedLeakPublicShame != null)
+            && MilkCumDefOf.MilkCum_LockedLeakPublicShame != null)
         {
-            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_LockedLeakPublicShame);
+            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_LockedLeakPublicShame);
         }
     }
 

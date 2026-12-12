@@ -1,12 +1,12 @@
 <Patch>
     <Operation Class="PatchOperationReplace">
-        <xpath>Defs/ThingDef[@Name="EM_MilkingMachine"]/building/defaultStorageSettings/priority</xpath>
+        <xpath>Defs/ThingDef[@Name="MilkCum_MilkingMachine"]/building/defaultStorageSettings/priority</xpath>
         <value>
             <priority>Important</priority>
         </value>
     </Operation>
     <Operation Class="PatchOperationAdd">
-        <xpath>Defs/ThingDef[@Name="EM_MilkingMachine"]</xpath>
+        <xpath>Defs/ThingDef[@Name="MilkCum_MilkingMachine"]</xpath>
         <value>
             <inspectorTabs>
                 <li>ITab_Storage</li>

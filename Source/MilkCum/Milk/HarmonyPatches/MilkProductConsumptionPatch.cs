@@ -64,7 +64,7 @@ public static class JobDriver_Ingest_MilkProductCheck
         if (food == null) return;
         if (__instance.pawn.CanConsumeMilkProduct(food)) return;
         if (MilkQualityHelper.IsBabyBlockedByPoorMilk(__instance.pawn, food))
-            JobFailReason.Is("EM.FailPoorMilkForBaby".Translate());
+            JobFailReason.Is("MilkCum.FailPoorMilkForBaby".Translate());
         __result = false;
     }
 
@@ -122,8 +122,8 @@ public static class Patch_PostIngested_PartnerAteMyProduct
         // 伴侣（Lover / Fiance / Spouse）
         if (producer.IsLovePartnerOf(ingester))
         {
-            if (CanHaveSocialFoodThought(producer) && EMDefOf.EM_PartnerAteMyProduct != null)
-                producer.needs.mood.thoughts.memories.TryGainMemory(EMDefOf.EM_PartnerAteMyProduct);
+            if (CanHaveSocialFoodThought(producer) && MilkCumDefOf.MilkCum_PartnerAteMyProduct != null)
+                producer.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_PartnerAteMyProduct);
             return;
         }
 
@@ -140,10 +140,10 @@ public static class Patch_PostIngested_PartnerAteMyProduct
         bool unrelated = !HasAnyDirectRelation(producer, ingester);
         if (!unrelated && opinion > 0 && !hostile) return;
 
-        if (CanHaveSocialFoodThought(producer) && EMDefOf.EM_StrangerAteMyProduct != null)
-            producer.needs.mood.thoughts.memories.TryGainMemory(EMDefOf.EM_StrangerAteMyProduct, ingester);
-        if (CanHaveSocialFoodThought(ingester) && EMDefOf.EM_AteStrangersMilk != null)
-            ingester.needs.mood.thoughts.memories.TryGainMemory(EMDefOf.EM_AteStrangersMilk, producer);
+        if (CanHaveSocialFoodThought(producer) && MilkCumDefOf.MilkCum_StrangerAteMyProduct != null)
+            producer.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_StrangerAteMyProduct, ingester);
+        if (CanHaveSocialFoodThought(ingester) && MilkCumDefOf.MilkCum_AteStrangersMilk != null)
+            ingester.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_AteStrangersMilk, producer);
     }
 
     static bool CanHaveSocialFoodThought(Pawn p)

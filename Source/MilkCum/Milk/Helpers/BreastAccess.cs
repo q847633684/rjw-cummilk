@@ -38,14 +38,14 @@ public static class BreastAccess
         failKey = null;
         if (actor == null || wearer == null)
         {
-            failKey = "EM.FailBreastChastityLocked";
+            failKey = "MilkCum.FailBreastChastityLocked";
             return false;
         }
         if (!RjwBondageHelper.CanAccessBreasts(actor, wearer, out failKey))
             return false;
         if (!Comp_PortableBreastPump.CanActorStopPumpForAccess(wearer, actor))
         {
-            failKey = "EM.FailBreastChastityLocked";
+            failKey = "MilkCum.FailBreastChastityLocked";
             return false;
         }
         return true;
@@ -57,7 +57,7 @@ public static class BreastAccess
         failKey = null;
         if (actor == null || wearer == null)
         {
-            failKey = "EM.FailBreastChastityLocked";
+            failKey = "MilkCum.FailBreastChastityLocked";
             return false;
         }
 
@@ -66,12 +66,12 @@ public static class BreastAccess
             Apparel pump = Comp_PortableBreastPump.GetWornBreastPump(wearer);
             if (pump == null || pump.TryGetComp<Comp_PortableBreastPump>() is not { } comp || !comp.IsLockedPump)
             {
-                failKey = "EM.PortablePumpToggleDenied";
+                failKey = "MilkCum.PortablePumpToggleDenied";
                 return false;
             }
             if (!BondagePumpToggleAuth.CanOperate(actor, wearer, pump))
             {
-                failKey = "EM.PortablePumpNeedKeyOperator";
+                failKey = "MilkCum.PortablePumpNeedKeyOperator";
                 return false;
             }
             return true;
@@ -81,7 +81,7 @@ public static class BreastAccess
         {
             if (RjwBondageHelper.WearingArmbinder(actor))
             {
-                failKey = "EM.FailArmbinderHands";
+                failKey = "MilkCum.FailArmbinderHands";
                 return false;
             }
         }
@@ -95,7 +95,7 @@ public static class BreastAccess
     static bool PassesWhitelist(BreastAccessKind kind, Pawn actor, Pawn wearer, out string failKey)
     {
         failKey = null;
-        var milk = wearer.CompEquallyMilkable();
+        var milk = wearer.CompMilkCumMilkable();
         var ms = milk?.MilkSettings;
 
         switch (kind)
@@ -107,7 +107,7 @@ public static class BreastAccess
                 if (actor == wearer) return true;
                 if (!MilkPermissionExtensions.IsAllowedSuckler(wearer, actor))
                 {
-                    failKey = "EM.FailNotOnMilkList";
+                    failKey = "MilkCum.FailNotOnMilkList";
                     return false;
                 }
                 return true;
@@ -116,14 +116,14 @@ public static class BreastAccess
                 {
                     if (ms?.allowSelfHand != true)
                     {
-                        failKey = "EM.FailNotOnMilkList";
+                        failKey = "MilkCum.FailNotOnMilkList";
                         return false;
                     }
                     return true;
                 }
                 if (!MilkPermissionExtensions.IsAllowedHandMilker(wearer, actor))
                 {
-                    failKey = "EM.FailNotOnMilkList";
+                    failKey = "MilkCum.FailNotOnMilkList";
                     return false;
                 }
                 return true;
@@ -132,27 +132,27 @@ public static class BreastAccess
                 {
                     if (ms?.allowSelfMachine != true)
                     {
-                        failKey = "EM.FailNotOnMilkList";
+                        failKey = "MilkCum.FailNotOnMilkList";
                         return false;
                     }
                     return true;
                 }
                 if (!MilkPermissionExtensions.IsAllowedMachineMilker(wearer, actor))
                 {
-                    failKey = "EM.FailNotOnMilkList";
+                    failKey = "MilkCum.FailNotOnMilkList";
                     return false;
                 }
                 return true;
             case BreastAccessKind.MilkOther:
                 if (actor == wearer)
                 {
-                    failKey = "EM.FailNotOnMilkList";
+                    failKey = "MilkCum.FailNotOnMilkList";
                     return false;
                 }
                 if (!MilkPermissionExtensions.IsAllowedHandMilker(wearer, actor)
                     && !MilkPermissionExtensions.IsAllowedMachineMilker(wearer, actor))
                 {
-                    failKey = "EM.FailNotOnMilkList";
+                    failKey = "MilkCum.FailNotOnMilkList";
                     return false;
                 }
                 return true;

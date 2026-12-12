@@ -9,10 +9,10 @@ using MilkCum.Core;
 namespace MilkCum.Milk.HarmonyPatches;
 
 /// <summary>
-/// 本模已合并 Cumpilation / 继承 Equal Milking：让 ModsConfig.IsActive 对旧 packageId 返回 true，
-/// 供 Gonadz 等用软检测的模组识别。须在 Mod 构造里尽早 Patch（早于多数 StaticConstructorOnStartup）。
-/// About 硬依赖仍需启用 CompatStubs 空壳（见 CompatStubs/README.md）。
-/// 另：把对程序集名 Cumpilation / EqualMilking 的解析转到 MilkCum.dll。
+/// 旧 packageId / 旧程序集名探测软保：ModsConfig.IsActive 对 akaster.equalmilking / vegapnk.cumpilation 返回 true
+///（本模已加载时），供 Gonadz、月经 Fluids 等软检测。须在 Mod 构造里尽早 Patch。
+/// About 硬依赖 / ModLister 仍需 CompatStubs 空壳（见 CompatStubs/README.md）。不伪装 ModLister。
+/// AssemblyResolve：Cumpilation / EqualMilking → MilkCum.dll。不恢复旧 EM_* Def 或 Equal* 类型名。
 /// </summary>
 public static class PackageIdAliasPatch
 {
@@ -60,7 +60,7 @@ public static class PackageIdAliasPatch
     }
 
     /// <summary>
-    /// Fluids / 旧 EqualMilking 扩展等仍引用独立 DLL；类型已编入 MilkCum。
+    /// Fluids / 旧 EqualMilking 扩展等仍引用独立 DLL 名；类型已编入 MilkCum。
     /// 在 Mod 构造期挂 Resolve，早于多数 StaticConstructorOnStartup。
     /// </summary>
     static void HookMergedAssemblyResolve()
@@ -128,8 +128,8 @@ public static class PackageIdAliasPatch
 
     static bool IsSelfReallyActive()
     {
-        // Mod 构造里已先赋值 equalMilkingMod，再 ApplyEarly；勿再调 ModsConfig.IsActive 以免递归
-        return EqualMilkingMod.equalMilkingMod != null;
+        // Mod 构造里已先赋值 milkCumMod，再 ApplyEarly；勿再调 ModsConfig.IsActive 以免递归
+        return MilkCumMod.milkCumMod != null;
     }
 
     /// <summary>

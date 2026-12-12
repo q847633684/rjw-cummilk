@@ -42,12 +42,12 @@ public static class ChildcareHelper
     {
         Hediff lactating = feeder?.LactatingHediff();
         HediffComp_Chargeable hediffComp_Chargeable = lactating?.TryGetComp<HediffComp_Chargeable>();
-        CompEquallyMilkable milkable = feeder?.CompEquallyMilkable();
+        CompMilkCumMilkable milkable = feeder?.CompMilkCumMilkable();
         ThingDef milkDef = feeder?.MilkDef();
         if (hediffComp_Chargeable == null || milkable == null || milkDef?.ingestible == null) return false;
         if (!baby.TryGetFoodOrEnergyNeed(out float wanted, out float maxLevel)) { return false; }
-        float effectiveTime = EqualMilkingSettings.breastfeedTime / EqualMilkingSettings.GetRaceDrugDeltaSMultiplier(feeder);
-        float capMult = Mathf.Clamp(1f + EqualMilkingSettings.breastfeedCapacityFactor * (feeder.MilkAmount() - 1f), 0.5f, 2f);
+        float effectiveTime = MilkCumSettings.breastfeedTime / MilkCumSettings.GetRaceDrugDeltaSMultiplier(feeder);
+        float capMult = Mathf.Clamp(1f + MilkCumSettings.breastfeedCapacityFactor * (feeder.MilkAmount() - 1f), 0.5f, 2f);
         effectiveTime *= capMult;
         if (effectiveTime <= 0f) return false;
         float toConsumeInTicks = maxLevel * ((float)delta) / effectiveTime;
@@ -145,7 +145,7 @@ public static class ChildcareHelper
             if (!sessionStarted)
             {
                 sessionStarted = true;
-                LactationPhysiologyHelper.BeginSessionDrain(pawn.CompEquallyMilkable());
+                LactationPhysiologyHelper.BeginSessionDrain(pawn.CompMilkCumMilkable());
             }
             if (pawn.Destroyed || baby.Destroyed || pawn.Dead || baby.Dead)
             {
@@ -183,8 +183,8 @@ public static class ChildcareHelper
     }
     static void TryExclusiveNursingBond(Pawn mother, Pawn baby)
     {
-        if (mother == null || baby == null || EMDefOf.EM_ExclusiveNursingBond == null) return;
-        var sucklers = mother.CompEquallyMilkable()?.allowedSucklers;
+        if (mother == null || baby == null || MilkCumDefOf.MilkCum_ExclusiveNursingBond == null) return;
+        var sucklers = mother.CompMilkCumMilkable()?.allowedSucklers;
         if (sucklers == null) return;
         int alive = 0;
         bool includesBaby = false;
@@ -196,15 +196,15 @@ public static class ChildcareHelper
             if (s == baby) includesBaby = true;
         }
         if (!includesBaby || alive != 1) return;
-        mother.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_ExclusiveNursingBond, baby);
-        baby.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_ExclusiveNursingBond, mother);
+        mother.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_ExclusiveNursingBond, baby);
+        baby.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_ExclusiveNursingBond, mother);
     }
 
     private static Action BreastfeedFinishAction(Pawn pawn, Pawn baby, bool isActiveSuckle)
     {
         return delegate
         {
-            var milkCompEarly = pawn.CompEquallyMilkable();
+            var milkCompEarly = pawn.CompMilkCumMilkable();
             float amountFed = milkCompEarly.breastfedAmount * pawn.MilkAmount();
             milkCompEarly.breastfedAmount = 0f;
             // 小胸 maxFullness<1 时：吸干整池也达不到绝对 1，改用 Min(1, maxFullness) 作为完整哺乳门槛
@@ -220,24 +220,24 @@ public static class ChildcareHelper
                     && !MilkPermissionExtensions.IsAllowedSuckler(pawn, baby);
                 if (forcedSuckle)
                 {
-                    if (EMDefOf.EM_ForcedMilking != null)
-                        pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_ForcedMilking);
+                    if (MilkCumDefOf.MilkCum_ForcedMilking != null)
+                        pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_ForcedMilking);
                 }
                 else
                 {
                     baby.needs?.mood?.thoughts.memories.TryGainMemory(ThoughtDefOf.BreastfedMe, pawn, null);
                     pawn.needs?.mood?.thoughts.memories.TryGainMemory(ThoughtDefOf.BreastfedBaby, baby, null);
-                    if (EMDefOf.EM_NursedBy != null)
-                        baby.needs?.mood?.thoughts.memories.TryGainMemory(EMDefOf.EM_NursedBy, pawn, null);
-                    if (EMDefOf.EM_NursedSomeone != null)
-                        pawn.needs?.mood?.thoughts.memories.TryGainMemory(EMDefOf.EM_NursedSomeone, baby, null);
+                    if (MilkCumDefOf.MilkCum_NursedBy != null)
+                        baby.needs?.mood?.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_NursedBy, pawn, null);
+                    if (MilkCumDefOf.MilkCum_NursedSomeone != null)
+                        pawn.needs?.mood?.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_NursedSomeone, baby, null);
                     IdeoCompat.NotifyConsensualNursing(pawn);
                     TryExclusiveNursingBond(pawn, baby);
                 }
                 SexperienceCompat.LearnFromMilking(pawn, 25f);
-                var milkComp = pawn.CompEquallyMilkable();
+                var milkComp = pawn.CompMilkCumMilkable();
                 // 与挤奶盖章同口径：优先用吸奶 Drain 写入的 lastSuckleMilkQuality（已含病对封顶）
-                if (EqualMilkingSettings.enableMilkQuality)
+                if (MilkCumSettings.enableMilkQuality)
                 {
                     float q = milkComp?.lastSuckleMilkQuality ?? -1f;
                     if (q < 0f)
@@ -299,7 +299,7 @@ public static class ChildcareHelper
         {
             return () => baby.needs?.food?.CurLevelPercentage ?? baby.needs.energy.CurLevelPercentage;
         }
-        return () => pawn.CompEquallyMilkable().breastfedAmount / (1f / pawn.MilkAmount());
+        return () => pawn.CompMilkCumMilkable().breastfedAmount / (1f / pawn.MilkAmount());
     }
     internal static bool IsMomsFault(this BreastfeedFailReason? reason)
     {

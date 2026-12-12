@@ -5,13 +5,13 @@
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[defName="Cumpilation_CumBucket"]/building/fixedStorageSettings/filter/thingDefs</xpath>
 		<value>
-			<li>EM_GirlCum</li>
+			<li>MilkCum_GirlCum</li>
 		</value>
 	</Operation>
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[defName="Cumpilation_CumBucket"]/building/defaultStorageSettings/filter/thingDefs</xpath>
 		<value>
-			<li>EM_GirlCum</li>
+			<li>MilkCum_GirlCum</li>
 		</value>
 	</Operation>
 	<Operation Class="PatchOperationAdd">
@@ -24,13 +24,13 @@
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[defName="Cumpilation_Advanced_Cum_Bucket"]/building/fixedStorageSettings/filter/thingDefs</xpath>
 		<value>
-			<li>EM_GirlCum</li>
+			<li>MilkCum_GirlCum</li>
 		</value>
 	</Operation>
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[defName="Cumpilation_Advanced_Cum_Bucket"]/building/defaultStorageSettings/filter/thingDefs</xpath>
 		<value>
-			<li>EM_GirlCum</li>
+			<li>MilkCum_GirlCum</li>
 		</value>
 	</Operation>
 	<Operation Class="PatchOperationAdd">
@@ -49,13 +49,13 @@
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[defName="stool_with_cumbucket"]/building/fixedStorageSettings/filter/thingDefs</xpath>
 		<value>
-			<li>EM_GirlCum</li>
+			<li>MilkCum_GirlCum</li>
 		</value>
 	</Operation>
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[defName="stool_with_cumbucket"]/building/defaultStorageSettings/filter/thingDefs</xpath>
 		<value>
-			<li>EM_GirlCum</li>
+			<li>MilkCum_GirlCum</li>
 		</value>
 	</Operation>
 </Patch>

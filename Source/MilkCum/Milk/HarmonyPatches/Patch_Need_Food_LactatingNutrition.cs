@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -29,7 +29,7 @@ public static class Need_Food_LactatingNutrition_Patch
         Pawn pawn = __instance.pawn;
         if (pawn?.health?.hediffSet == null) return;
         if (pawn.LactatingHediffComp() == null) return;
-        var milkable = pawn.CompEquallyMilkable();
+        var milkable = pawn.CompMilkCumMilkable();
         if (milkable == null) return;
         float factor = FoodEnergyHelper.LactationExtraNutritionBasisFactor();
         // 与饥饿条 Tooltip 同一数据源

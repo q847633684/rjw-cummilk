@@ -13,12 +13,12 @@ public static class MenuHelper
         Pawn pawn = thing as Pawn ?? (thing as Building_HoldingPlatform)?.HeldPawn;
         if (pawn == null) { return false; }
         if (!pawn.IsMilkable()) { return false; }
-        if (EqualMilkingSettings.showMechOptions && pawn.IsColonyMech && MechanitorUtility.IsMechanitor(pawn)) { return true; }
-        if (EqualMilkingSettings.showColonistOptions && pawn.IsFreeNonSlaveColonist) { return true; }
-        if (EqualMilkingSettings.showSlaveOptions && pawn.IsSlaveOfColony) { return true; }
-        if (EqualMilkingSettings.showPrisonerOptions && pawn.IsPrisonerOfColony) { return true; }
-        if (EqualMilkingSettings.showAnimalOptions && pawn.IsNormalAnimal() && pawn.Faction == Faction.OfPlayer) { return true; }
-        if (EqualMilkingSettings.showMiscOptions && (pawn.IsOnHoldingPlatform || pawn.Faction == Faction.OfPlayer)) { return true; }
+        if (MilkCumSettings.showMechOptions && pawn.IsColonyMech && MechanitorUtility.IsMechanitor(pawn)) { return true; }
+        if (MilkCumSettings.showColonistOptions && pawn.IsFreeNonSlaveColonist) { return true; }
+        if (MilkCumSettings.showSlaveOptions && pawn.IsSlaveOfColony) { return true; }
+        if (MilkCumSettings.showPrisonerOptions && pawn.IsPrisonerOfColony) { return true; }
+        if (MilkCumSettings.showAnimalOptions && pawn.IsNormalAnimal() && pawn.Faction == Faction.OfPlayer) { return true; }
+        if (MilkCumSettings.showMiscOptions && (pawn.IsOnHoldingPlatform || pawn.Faction == Faction.OfPlayer)) { return true; }
         return false;
     }
 
@@ -59,9 +59,9 @@ public static class MenuHelper
         Pawn pawn = thing as Pawn ?? (thing as Building_HoldingPlatform)?.HeldPawn;
         if (pawn == null || actor == null) yield break;
 
-        FloatMenuOption prolactin = TryCreateInjectOption(thing, actor, pawn, EMDefOf.EM_Prolactin);
+        FloatMenuOption prolactin = TryCreateInjectOption(thing, actor, pawn, MilkCumDefOf.MilkCum_Prolactin);
         if (prolactin != null) yield return prolactin;
-        FloatMenuOption lucilactin = TryCreateInjectOption(thing, actor, pawn, EMDefOf.EM_Lucilactin);
+        FloatMenuOption lucilactin = TryCreateInjectOption(thing, actor, pawn, MilkCumDefOf.MilkCum_Lucilactin);
         if (lucilactin != null) yield return lucilactin;
     }
 
@@ -75,7 +75,7 @@ public static class MenuHelper
         {
             Thing chosen = FindInjectDrug(actor, drugDef) ?? snapshot;
             if (chosen == null) return;
-            Job job = JobMaker.MakeJob(EMDefOf.EM_InjectLactatingDrug, chosen, target);
+            Job job = JobMaker.MakeJob(MilkCumDefOf.MilkCum_InjectLactatingDrug, chosen, target);
             job.count = 1;
             actor.jobs.TryTakeOrderedJob(job);
         }, drugDef);
@@ -91,7 +91,7 @@ public static class MenuHelper
         {
             yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(Lang.Join(Lang.Breastfeed, pawn.LabelShort), delegate
                 {
-                    actor.jobs.TryTakeOrderedJob(new Job(EMDefOf.EM_ForcedBreastfeed, pawn) { count = 1 });
+                    actor.jobs.TryTakeOrderedJob(new Job(MilkCumDefOf.MilkCum_ForcedBreastfeed, pawn) { count = 1 });
                 }, actor.MilkDef()), actor, pawn);
         }
         string suckleText = Lang.Join(ThingDefOf.Beer.ingestible.ingestCommandString.Replace("{0}", "SomeonesRoom".Translate().Replace("{PAWN_labelShort}", pawn.LabelShort).Replace("{1}", Lang.Milk)));
@@ -104,7 +104,7 @@ public static class MenuHelper
         {
             yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(suckleText, delegate
             {
-                actor.jobs.TryTakeOrderedJob(new Job(EMDefOf.EM_ActiveSuckle, pawn) { count = 1 });
+                actor.jobs.TryTakeOrderedJob(new Job(MilkCumDefOf.MilkCum_ActiveSuckle, pawn) { count = 1 });
             }, actor.MilkDef()), actor, pawn);
         }
     }

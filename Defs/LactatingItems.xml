@@ -1,6 +1,6 @@
 <Defs>
     <!-- 继承 MakeableDrugBase 以触发原版物品信息面板的完整成瘾/化学物质区块显示 -->
-    <ThingDef Name="EM_DrugBase" ParentName="MakeableDrugBase" Abstract="True">
+    <ThingDef Name="MilkCum_DrugBase" ParentName="MakeableDrugBase" Abstract="True">
         <graphicData>
             <graphicClass>Graphic_StackCount</graphicClass>
             <drawSize>0.8</drawSize>
@@ -39,12 +39,12 @@
         <!-- 勿在抽象基类写 CompProperties_Drug：子类会追加第二个空 Comp，GetCompProperties 取到无 chemical 的那个。各药在自己 Def 里写 comps。 -->
     </ThingDef>
 
-    <ThingDef ParentName="EM_DrugBase">
-        <defName>EM_Prolactin</defName>
+    <ThingDef ParentName="MilkCum_DrugBase">
+        <defName>MilkCum_Prolactin</defName>
         <label>Prolactin</label>
         <descriptionHyperlinks>
-            <HediffDef>EM_Prolactin_Tolerance</HediffDef>
-            <HediffDef>EM_Prolactin_Addiction</HediffDef>
+            <HediffDef>MilkCum_Prolactin_Tolerance</HediffDef>
+            <HediffDef>MilkCum_Prolactin_Addiction</HediffDef>
         </descriptionHyperlinks>
         <techLevel>Medieval</techLevel>
         <graphicData>
@@ -64,12 +64,12 @@
                 <li Class="IngestionOutcomeDoer_GiveHediff">
                     <hediffDef>Lactating</hediffDef>
                     <severity>0.5</severity>
-                    <toleranceChemical>EM_Prolactin_Chemical</toleranceChemical>
+                    <toleranceChemical>MilkCum_Prolactin_Chemical</toleranceChemical>
                 </li>
                 <!-- 兴奋/增益已并入泌乳期：有耐受或成瘾时 Lactating 阶段给意识/操纵/移动 +10%，与泌乳期同长，不再单独给短期 High -->
                 <!-- 耐受 +0.044，按体型分摊 -->
                 <li Class="IngestionOutcomeDoer_GiveHediff">
-                    <hediffDef>EM_Prolactin_Tolerance</hediffDef>
+                    <hediffDef>MilkCum_Prolactin_Tolerance</hediffDef>
                     <severity>0.044</severity>
                     <divideByBodySize>true</divideByBodySize>
                 </li>
@@ -77,7 +77,7 @@
                 <li Class="IngestionOutcomeDoer_OffsetNeed">
                     <need>Joy</need>
                     <offset>0.3</offset>
-                    <toleranceChemical>EM_Prolactin_Chemical</toleranceChemical>
+                    <toleranceChemical>MilkCum_Prolactin_Chemical</toleranceChemical>
                 </li>
             </outcomeDoers>
         </ingestible>
@@ -88,7 +88,7 @@
         </costList>
         <comps>
             <li Class="CompProperties_Drug">
-                <chemical>EM_Prolactin_Chemical</chemical>
+                <chemical>MilkCum_Prolactin_Chemical</chemical>
                 <addictiveness>0.04</addictiveness>
                 <minToleranceToAddict>0.03</minToleranceToAddict>
                 <existingAddictionSeverityOffset>0.2</existingAddictionSeverityOffset>
@@ -104,8 +104,8 @@
         </comps>
     </ThingDef>
 
-    <ThingDef ParentName="EM_DrugBase">
-        <defName>EM_Lucilactin</defName>
+    <ThingDef ParentName="MilkCum_DrugBase">
+        <defName>MilkCum_Lucilactin</defName>
         <label>Lucilactin</label>
         <description>Four times the base prolactin effect. High dose, longer weaning reserve, and not discounted by tolerance. Causes addiction directly and needs regular doses to meet the need.</description>
         <techLevel>Industrial</techLevel>
@@ -127,10 +127,10 @@
                     <hediffDef>Lactating</hediffDef>
                     <severity>2</severity>
                 </li>
-                <!-- 兴奋/增益同泌乳期，不再单独给 EM_Prolactin_High -->
+                <!-- 兴奋/增益同泌乳期，不再单独给 MilkCum_Prolactin_High -->
                 <!-- 耐受 +0.176（0.044×4），按体型 -->
                 <li Class="IngestionOutcomeDoer_GiveHediff">
-                    <hediffDef>EM_Prolactin_Tolerance</hediffDef>
+                    <hediffDef>MilkCum_Prolactin_Tolerance</hediffDef>
                     <severity>0.176</severity>
                     <divideByBodySize>true</divideByBodySize>
                 </li>
@@ -138,17 +138,17 @@
                 <li Class="IngestionOutcomeDoer_OffsetNeed">
                     <need>Joy</need>
                     <offset>1.2</offset>
-                    <toleranceChemical>EM_Prolactin_Chemical</toleranceChemical>
+                    <toleranceChemical>MilkCum_Prolactin_Chemical</toleranceChemical>
                 </li>
             </outcomeDoers>
         </ingestible>
         <costList>
-            <EM_Prolactin>1</EM_Prolactin>
+            <MilkCum_Prolactin>1</MilkCum_Prolactin>
             <Luciferium>2</Luciferium>
         </costList>
         <comps>
             <li Class="CompProperties_Drug">
-                <chemical>EM_Prolactin_Chemical</chemical>
+                <chemical>MilkCum_Prolactin_Chemical</chemical>
                 <addictiveness>1</addictiveness>
                 <minToleranceToAddict>0</minToleranceToAddict>
                 <existingAddictionSeverityOffset>1</existingAddictionSeverityOffset>
@@ -166,11 +166,11 @@
 
     <!-- 乳腺炎药膏：降低炎症与乳腺炎严重度 -->
     <ThingDef ParentName="MedicineBase">
-        <defName>EM_MastitisSalve</defName>
+        <defName>MilkCum_MastitisSalve</defName>
         <label>mastitis salve</label>
         <description>A topical salve that eases breast clogging and inflammation. Apply by ingesting (medicine use).</description>
         <graphicData>
-            <texPath>Things/Item/Ingestible/EM_MastitisSalve</texPath>
+            <texPath>Things/Item/Ingestible/MilkCum_MastitisSalve</texPath>
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
@@ -180,7 +180,7 @@
         </statBases>
         <techLevel>Neolithic</techLevel>
         <tradeTags>
-            <li>EM_LactationDrug</li>
+            <li>MilkCum_LactationDrug</li>
         </tradeTags>
         <!-- MedicineBase 已含 Medicine 分类，勿再写 thingCategories 否则 duplicate -->
         <ingestible>
@@ -198,7 +198,7 @@
             </outcomeDoers>
         </ingestible>
         <recipeMaker>
-            <researchPrerequisite>EM_Research_BasicMilking</researchPrerequisite>
+            <researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
             <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
             <workSkill>Intellectual</workSkill>
             <recipeUsers>

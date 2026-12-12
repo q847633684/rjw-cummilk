@@ -69,11 +69,11 @@ public class Widget_MilkableTable
     {
         string[] labels =
         {
-            "EM.FilterAll".Translate(),
-            "EM.FilterHumanlike".Translate(),
-            "EM.FilterAnimal".Translate(),
-            "EM.FilterMechanoid".Translate(),
-            "EM.FilterMilkableOnly".Translate()
+            "MilkCum.FilterAll".Translate(),
+            "MilkCum.FilterHumanlike".Translate(),
+            "MilkCum.FilterAnimal".Translate(),
+            "MilkCum.FilterMechanoid".Translate(),
+            "MilkCum.FilterMilkableOnly".Translate()
         };
         float chipH = SettingsUi.ChipsHeight(labels, rect.width * 0.62f);
         Rect chipRect = new(rect.x, rect.y, rect.width * 0.62f, Mathf.Max(chipH, UNIT_SIZE));
@@ -88,7 +88,7 @@ public class Widget_MilkableTable
         {
             GUI.color = Color.gray;
             Text.Anchor = TextAnchor.MiddleLeft;
-            Widgets.Label(searchRect.ContractedBy(4f, 0f), "EM.FilterNameHint".Translate());
+            Widgets.Label(searchRect.ContractedBy(4f, 0f), "MilkCum.FilterNameHint".Translate());
             Text.Anchor = TextAnchor.UpperLeft;
             GUI.color = Color.white;
         }
@@ -97,7 +97,7 @@ public class Widget_MilkableTable
 
     void DrawTable(Rect rect)
     {
-        IEnumerable<ThingDef> pawnDefs = EqualMilkingSettings.pawnDefs;
+        IEnumerable<ThingDef> pawnDefs = MilkCumSettings.pawnDefs;
         if (pawnDefs == null) return;
         string key = raceFilter + "|" + (nameFilter ?? "");
         if (cachedFilteredRows == null || cachedFilterKey != key)
@@ -113,7 +113,7 @@ public class Widget_MilkableTable
         Text.Font = GameFont.Tiny;
         GUI.color = Color.gray;
         Text.Anchor = TextAnchor.MiddleRight;
-        Widgets.Label(countR, "EM.FilterCount".Translate(list.Count));
+        Widgets.Label(countR, "MilkCum.FilterCount".Translate(list.Count));
         Text.Anchor = TextAnchor.UpperLeft;
         Text.Font = GameFont.Small;
         GUI.color = Color.white;
@@ -128,7 +128,7 @@ public class Widget_MilkableTable
             {
                 Text.Anchor = TextAnchor.MiddleCenter;
                 GUI.color = Color.gray;
-                Widgets.Label(new Rect(0f, 0f, viewW, UNIT_SIZE * 2f), "EM.FilterEmpty".Translate());
+                Widgets.Label(new Rect(0f, 0f, viewW, UNIT_SIZE * 2f), "MilkCum.FilterEmpty".Translate());
                 GUI.color = Color.white;
                 Text.Anchor = TextAnchor.UpperLeft;
             }
@@ -140,7 +140,7 @@ public class Widget_MilkableTable
                 {
                     if (!namesToProducts.TryGetValue(pawnDef.defName, out RaceMilkType product))
                     {
-                        product = EqualMilkingSettings.GetDefaultMilkProduct(pawnDef);
+                        product = MilkCumSettings.GetDefaultMilkProduct(pawnDef);
                         namesToProducts[pawnDef.defName] = product;
                     }
                     Rect row = new(0f, y, viewW, UNIT_SIZE);
@@ -200,12 +200,12 @@ public class Widget_MilkableTable
     {
         Text.Font = GameFont.Tiny;
         GUI.color = Color.gray;
-        Widgets.Label(Cell(row, 0f, WIcon + WName), "EM.ColCreature".Translate());
+        Widgets.Label(Cell(row, 0f, WIcon + WName), "MilkCum.ColCreature".Translate());
         Text.Anchor = TextAnchor.MiddleCenter;
-        Widgets.Label(Cell(row, WIcon + WName, WCheck), "EM.ColCanMilk".Translate());
+        Widgets.Label(Cell(row, WIcon + WName, WCheck), "MilkCum.ColCanMilk".Translate());
         Text.Anchor = TextAnchor.MiddleLeft;
-        Widgets.Label(Cell(row, WIcon + WName + WCheck, WProduct), "EM.ColProduct".Translate());
-        Widgets.Label(Cell(row, WIcon + WName + WCheck + WProduct, WAmount), "EM.ColYield".Translate());
+        Widgets.Label(Cell(row, WIcon + WName + WCheck, WProduct), "MilkCum.ColProduct".Translate());
+        Widgets.Label(Cell(row, WIcon + WName + WCheck + WProduct, WAmount), "MilkCum.ColYield".Translate());
         Text.Font = GameFont.Small;
         GUI.color = Color.white;
         Text.Anchor = TextAnchor.UpperLeft;
@@ -256,14 +256,14 @@ public class Widget_MilkableTable
         }
         else
         {
-            RaceMilkType newProduct = EqualMilkingSettings.GetDefaultMilkProduct(currentOptionDef);
+            RaceMilkType newProduct = MilkCumSettings.GetDefaultMilkProduct(currentOptionDef);
             namesToProducts.Add(currentOptionDef.defName, newProduct);
             milkProductDef = string.IsNullOrEmpty(newProduct.milkTypeDefName)
                 ? null
                 : DefDatabase<ThingDef>.GetNamedSilentFail(newProduct.milkTypeDefName);
         }
         if (milkProductDef == null)
-            milkProductDef = DefDatabase<ThingDef>.GetNamedSilentFail("Milk") ?? EMDefOf.EM_HumanMilk;
+            milkProductDef = DefDatabase<ThingDef>.GetNamedSilentFail("Milk") ?? MilkCumDefOf.MilkCum_HumanMilk;
 
         if (Widgets.ButtonText(buttonRect, "        " + milkProductDef.DisplayText(), true, true, true, TextAnchor.MiddleLeft))
             Find.WindowStack.Add(new Window_Search(namesToProducts[currentOptionDef.defName].SetMilkType));
@@ -275,7 +275,7 @@ public class Widget_MilkableTable
         foreach (string defName in namesToProducts.Keys.ToList())
         {
             if (DefDatabase<ThingDef>.GetNamedSilentFail(defName) is ThingDef def)
-                namesToProducts[defName] = EqualMilkingSettings.GetDefaultMilkProduct(def);
+                namesToProducts[defName] = MilkCumSettings.GetDefaultMilkProduct(def);
             else
                 namesToProducts.Remove(defName);
         }
@@ -293,7 +293,7 @@ public class Widget_MilkableTable
             }
             if (!namesToProducts[defName].isMilkable)
             {
-                namesToProducts[defName] = EqualMilkingSettings.GetDefaultMilkProduct(def);
+                namesToProducts[defName] = MilkCumSettings.GetDefaultMilkProduct(def);
                 namesToProducts[defName].isMilkable = true;
             }
         }

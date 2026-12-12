@@ -2,7 +2,7 @@
 <Defs>
     <!-- 保留旧 defName 以免外部引用崩；逻辑已迁移到下方两项 -->
     <MentalStateDef>
-        <defName>EM_LactationDistress</defName>
+        <defName>MilkCum_LactationDistress</defName>
         <stateClass>MilkCum.Milk.MentalStates.MentalState_RefuseMilking</stateClass>
         <label>lactation distress</label>
         <description>Overwhelmed by milking pressure; refusing others for a while.</description>
@@ -13,7 +13,7 @@
     </MentalStateDef>
 
     <MentalStateDef>
-        <defName>EM_UncontrolledVent</defName>
+        <defName>MilkCum_UncontrolledVent</defName>
         <stateClass>MilkCum.Milk.MentalStates.MentalState_UncontrolledVent</stateClass>
         <label>uncontrolled milk vent</label>
         <description>Desperate to empty engorged breasts; will ignore privacy to force relief.</description>
@@ -24,7 +24,7 @@
     </MentalStateDef>
 
     <MentalStateDef>
-        <defName>EM_RefuseMilking</defName>
+        <defName>MilkCum_RefuseMilking</defName>
         <stateClass>MilkCum.Milk.MentalStates.MentalState_RefuseMilking</stateClass>
         <label>refusing milking</label>
         <description>Refuses to be milked or suckled by others for about half a day.</description>
@@ -35,16 +35,16 @@
     </MentalStateDef>
 
     <MentalBreakDef>
-        <defName>EM_MentalBreak_UncontrolledVent</defName>
-        <mentalState>EM_UncontrolledVent</mentalState>
+        <defName>MilkCum_MentalBreak_UncontrolledVent</defName>
+        <mentalState>MilkCum_UncontrolledVent</mentalState>
         <workerClass>MilkCum.Milk.MentalStates.MentalBreakWorker_UncontrolledVent</workerClass>
         <baseCommonality>0.12</baseCommonality>
         <intensity>Minor</intensity>
     </MentalBreakDef>
 
     <MentalBreakDef>
-        <defName>EM_MentalBreak_RefuseMilking</defName>
-        <mentalState>EM_RefuseMilking</mentalState>
+        <defName>MilkCum_MentalBreak_RefuseMilking</defName>
+        <mentalState>MilkCum_RefuseMilking</mentalState>
         <workerClass>MilkCum.Milk.MentalStates.MentalBreakWorker_RefuseMilking</workerClass>
         <baseCommonality>0.12</baseCommonality>
         <intensity>Minor</intensity>

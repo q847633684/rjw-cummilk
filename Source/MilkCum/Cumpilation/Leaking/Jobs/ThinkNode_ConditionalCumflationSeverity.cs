@@ -17,7 +17,7 @@ public class ThinkNode_ConditionalCumflationSeverity : ThinkNode_Conditional
             return false;
         }
         // 若奶非常满而 Cumflation 只是略高于阈值，则优先让挤奶 Job 抢人，暂缓自动泄精
-        var comp = pawn.CompEquallyMilkable();
+        var comp = pawn.CompMilkCumMilkable();
         if (comp != null && comp.Fullness >= comp.maxFullness * 0.9f && cumflationHediff.Severity < 1.0f)
         {
             return false;

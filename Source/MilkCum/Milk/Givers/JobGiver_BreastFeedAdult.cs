@@ -8,7 +8,7 @@ using MilkCum.RJW;
 
 namespace MilkCum.Milk.Givers;
 /// <summary>泌乳者主动喂成年殖民者（互喂）。</summary>
-public class JobGiver_BreastFeedAdult : JobGiver_EqualBreastfeed
+public class JobGiver_BreastFeedAdult : JobGiver_MilkCumBreastfeed
 {
     protected override bool AllowEmergencyWetNurse => false;
 

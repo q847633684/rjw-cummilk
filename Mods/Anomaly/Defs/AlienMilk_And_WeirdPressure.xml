@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<ThingDef ParentName="OrganicProductBase">
-		<defName>EM_AlienMilk</defName>
+		<defName>MilkCum_AlienMilk</defName>
 		<label>alien milk</label>
 		<description>Strange milk drawn from a held entity. Nutritious but unsettling.</description>
 		<graphicData>
@@ -33,13 +33,13 @@
 			<li>AnimalProductRaw</li>
 		</thingCategories>
 		<tradeTags>
-			<li>EM_DairyProduct</li>
+			<li>MilkCum_DairyProduct</li>
 			<li>ExoticMisc</li>
 		</tradeTags>
 	</ThingDef>
 
 	<HediffDef>
-		<defName>EM_WeirdMilkPressure</defName>
+		<defName>MilkCum_WeirdMilkPressure</defName>
 		<label>uncanny milk pressure</label>
 		<description>Prolonged engorgement and untreated clogging have drawn a strange pressure. Mood and focus suffer until treated or milked down.</description>
 		<hediffClass>HediffWithComps</hediffClass>

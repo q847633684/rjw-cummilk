@@ -18,12 +18,12 @@ public class Alert_MilkingPipeDisconnected : Alert
         defaultPriority = AlertPriority.Medium;
     }
 
-    public override string GetLabel() => "EM.AlertPipeDisconnectedLabel".Translate();
+    public override string GetLabel() => "MilkCum.AlertPipeDisconnectedLabel".Translate();
 
     public override TaggedString GetExplanation()
     {
         var sb = new StringBuilder();
-        sb.AppendLine("EM.AlertPipeDisconnectedDesc".Translate());
+        sb.AppendLine("MilkCum.AlertPipeDisconnectedDesc".Translate());
         foreach (Thing t in culprits)
             sb.AppendLine("  - " + t.LabelCap);
         return sb.ToString();
@@ -36,10 +36,10 @@ public class Alert_MilkingPipeDisconnected : Alert
         Map map = Find.CurrentMap;
         if (map == null) return AlertReport.Inactive;
 
-        PipeNetDef milkNet = DefDatabase<PipeNetDef>.GetNamedSilentFail("EM_MilkNet");
+        PipeNetDef milkNet = DefDatabase<PipeNetDef>.GetNamedSilentFail("MilkCum_MilkNet");
         if (milkNet == null) return AlertReport.Inactive;
 
-        // 仅当存在会产「动物奶管网」产物的可挤单位时才警报（排除人类/机械体；人奶本就不进 EM_MilkNet）
+        // 仅当存在会产「动物奶管网」产物的可挤单位时才警报（排除人类/机械体；人奶本就不进 MilkCum_MilkNet）
         bool anyPipeMilkAnimal = false;
         foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
         {
@@ -47,7 +47,7 @@ public class Alert_MilkingPipeDisconnected : Alert
             if (p.RaceProps.Humanlike || p.RaceProps.IsMechanoid) continue;
             if (!p.IsLactating() || !p.IsMilkable()) continue;
             ThingDef milk = p.MilkDef();
-            if (milk == null || milk == EMDefOf.EM_HumanMilk) continue;
+            if (milk == null || milk == MilkCumDefOf.MilkCum_HumanMilk) continue;
             anyPipeMilkAnimal = true;
             break;
         }

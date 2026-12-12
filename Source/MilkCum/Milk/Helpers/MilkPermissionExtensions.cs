@@ -21,7 +21,7 @@ public static class MilkPermissionExtensions
 
     public static bool SetAllowSelfHand(this Pawn pawn, bool allow)
     {
-        MilkSettings milkSettings = pawn.CompEquallyMilkable()?.MilkSettings;
+        MilkSettings milkSettings = pawn.CompMilkCumMilkable()?.MilkSettings;
         if (milkSettings == null) return false;
         milkSettings.allowSelfHand = allow;
         return true;
@@ -29,7 +29,7 @@ public static class MilkPermissionExtensions
 
     public static bool SetAllowSelfMachine(this Pawn pawn, bool allow)
     {
-        MilkSettings milkSettings = pawn.CompEquallyMilkable()?.MilkSettings;
+        MilkSettings milkSettings = pawn.CompMilkCumMilkable()?.MilkSettings;
         if (milkSettings == null) return false;
         milkSettings.allowSelfMachine = allow;
         return true;
@@ -82,7 +82,7 @@ public static class MilkPermissionExtensions
     /// <summary>他人可否嘴吸/哺乳（仅吸奶名单）。</summary>
     public static bool IsAllowedSuckler(Pawn producer, Pawn doer)
     {
-        var comp = producer?.CompEquallyMilkable();
+        var comp = producer?.CompMilkCumMilkable();
         if (comp == null) return false;
         if (comp.allowedSucklers == null) return false;
         return comp.allowedSucklers.Count > 0 && comp.allowedSucklers.Contains(doer);
@@ -90,14 +90,14 @@ public static class MilkPermissionExtensions
 
     public static bool IsAllowedHandMilker(Pawn producer, Pawn doer)
     {
-        var comp = producer?.CompEquallyMilkable();
+        var comp = producer?.CompMilkCumMilkable();
         if (comp == null) return false;
         return comp.allowedHandMilkers != null && comp.allowedHandMilkers.Contains(doer);
     }
 
     public static bool IsAllowedMachineMilker(Pawn producer, Pawn doer)
     {
-        var comp = producer?.CompEquallyMilkable();
+        var comp = producer?.CompMilkCumMilkable();
         if (comp == null) return false;
         return comp.allowedMachineMilkers != null && comp.allowedMachineMilkers.Contains(doer);
     }
@@ -109,7 +109,7 @@ public static class MilkPermissionExtensions
     public static bool AllowedToAutoBreastFeed(this Pawn pawn, Pawn baby)
     {
         if (!pawn.AllowedToBreastFeed(baby)) { return false; }
-        if (!baby.CompEquallyMilkable().AllowedToBeAutoFedBy(pawn)) { return false; }
+        if (!baby.CompMilkCumMilkable().AllowedToBeAutoFedBy(pawn)) { return false; }
         return true;
     }
 

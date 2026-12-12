@@ -2,7 +2,7 @@
 <Defs>
 	<!-- 牧场前哨：用框架自带 ChooseResult，无需自定义 C# 类 -->
 	<WorldObjectDef ParentName="OutpostBase">
-		<defName>EM_Outpost_Milking</defName>
+		<defName>MilkCum_Outpost_Milking</defName>
 		<label>milking outpost</label>
 		<description>A temporary camp that specializes in milking. Colonists with Animals skill improve yield. Delivers milk or human milk to the colony outskirts.</description>
 		<worldObjectClass>Outposts.Outpost_ChooseResult</worldObjectClass>
@@ -24,7 +24,7 @@
 						</AmountsPerSkills>
 					</li>
 					<li>
-						<Thing>EM_HumanMilk</Thing>
+						<Thing>MilkCum_HumanMilk</Thing>
 						<AmountsPerSkills>
 							<Animals>3</Animals>
 							<Medicine>1</Medicine>

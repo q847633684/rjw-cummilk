@@ -7,7 +7,7 @@ using Verse;
 namespace MilkCum.Milk.Helpers;
 
 /// <summary>
-/// 便携泵睡梦/卧床自动排空辅助（方案 A：严格依赖已关联且通电的床边集液站 <c>EM_BedsidePumpStation</c>）。
+/// 便携泵睡梦/卧床自动排空辅助（方案 A：严格依赖已关联且通电的床边集液站 <c>MilkCum_BedsidePumpStation</c>）。
 /// 穿戴便携吸奶/吸精/吸阴泵的小人躺在关联了通电床边集液站的床上时：
 /// 1. 优先将产出并入集液站自身或相邻格的管网（由 PipeSystem 程序集注入）；
 /// 2. 否则收入集液站内置储存（<see cref="Comp_BedsideStationStorage"/>，通电保鲜）；
@@ -17,7 +17,7 @@ namespace MilkCum.Milk.Helpers;
 /// </summary>
 public static class PortablePumpBedDrainHelper
 {
-    public const string BedsideStationDefName = "EM_BedsidePumpStation";
+    public const string BedsideStationDefName = "MilkCum_BedsidePumpStation";
     public const float BedsideStationFlowMult = 1.2f;
 
     /// <summary>

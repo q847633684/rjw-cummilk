@@ -1,6 +1,6 @@
 <Defs>
     <ThingDef ParentName="OrganicProductBase">
-        <defName>EM_HumanMilk</defName>
+        <defName>MilkCum_HumanMilk</defName>
         <label>human milk</label>
         <graphicData>
             <graphicClass>Graphic_StackCount</graphicClass>

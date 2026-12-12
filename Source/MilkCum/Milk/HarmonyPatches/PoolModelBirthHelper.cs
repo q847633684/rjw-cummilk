@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -24,7 +24,7 @@ internal static class PoolModelBirthHelper
         if (hediff?.comps == null) return;
         foreach (var c in hediff.comps)
         {
-            if (c is HediffComp_EqualMilkingLactating comp)
+            if (c is HediffComp_MilkCumLactating comp)
             {
                 comp.AddFromBirth();
                 break;
@@ -34,7 +34,7 @@ internal static class PoolModelBirthHelper
         float birthMult = mother.GetBirthLactationGeneMultiplier();
         if (birthMult > 1.05f)
         {
-            var milk = mother.CompEquallyMilkable();
+            var milk = mother.CompMilkCumMilkable();
             if (milk != null)
             {
                 // 分娩瞬间可能尚未 CompTick 同步 maxFullness；空池 SetFullness 按容量比例灌入

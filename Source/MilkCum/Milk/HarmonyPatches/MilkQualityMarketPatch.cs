@@ -24,7 +24,7 @@ public static class MilkQualityMarketPatch
     {
         if (stat != StatDefOf.MarketValue)
             return;
-        if (!EqualMilkingSettings.enableMilkQuality || thing == null)
+        if (!MilkCumSettings.enableMilkQuality || thing == null)
             return;
         var show = thing.TryGetComp<CompShowProducer>();
         if (show == null || show.milkQuality < 0f)

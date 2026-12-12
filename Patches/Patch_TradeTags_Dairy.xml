@@ -1,36 +1,36 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Patch>
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThingDef[defName="EM_HumanMilk"]/tradeTags</xpath>
+		<xpath>Defs/ThingDef[defName="MilkCum_HumanMilk"]/tradeTags</xpath>
 		<nomatch Class="PatchOperationAdd">
-			<xpath>Defs/ThingDef[defName="EM_HumanMilk"]</xpath>
+			<xpath>Defs/ThingDef[defName="MilkCum_HumanMilk"]</xpath>
 			<value>
 				<tradeTags>
-					<li>EM_DairyProduct</li>
+					<li>MilkCum_DairyProduct</li>
 					<li>ExoticMisc</li>
 				</tradeTags>
 			</value>
 		</nomatch>
 	</Operation>
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThingDef[defName="EM_Prolactin"]/tradeTags</xpath>
+		<xpath>Defs/ThingDef[defName="MilkCum_Prolactin"]/tradeTags</xpath>
 		<nomatch Class="PatchOperationAdd">
-			<xpath>Defs/ThingDef[defName="EM_Prolactin"]</xpath>
+			<xpath>Defs/ThingDef[defName="MilkCum_Prolactin"]</xpath>
 			<value>
 				<tradeTags>
-					<li>EM_LactationDrug</li>
+					<li>MilkCum_LactationDrug</li>
 					<li>ExoticMisc</li>
 				</tradeTags>
 			</value>
 		</nomatch>
 	</Operation>
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThingDef[defName="EM_Lucilactin"]/tradeTags</xpath>
+		<xpath>Defs/ThingDef[defName="MilkCum_Lucilactin"]/tradeTags</xpath>
 		<nomatch Class="PatchOperationAdd">
-			<xpath>Defs/ThingDef[defName="EM_Lucilactin"]</xpath>
+			<xpath>Defs/ThingDef[defName="MilkCum_Lucilactin"]</xpath>
 			<value>
 				<tradeTags>
-					<li>EM_LactationDrug</li>
+					<li>MilkCum_LactationDrug</li>
 					<li>ExoticMisc</li>
 				</tradeTags>
 			</value>

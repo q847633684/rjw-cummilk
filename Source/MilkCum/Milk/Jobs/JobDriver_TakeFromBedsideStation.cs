@@ -10,7 +10,7 @@ namespace MilkCum.Milk.Jobs;
 
 /// <summary>
 /// 从床边集液站内置储存取出一份（A=集液站，B=站内物品）。
-/// EM_TakeFromBedsideStation 取进背包；EM_EatFromBedsideStation 取出可吃份量后接 Ingest。
+/// MilkCum_TakeFromBedsideStation 取进背包；MilkCum_EatFromBedsideStation 取出可吃份量后接 Ingest。
 /// </summary>
 public class JobDriver_TakeFromBedsideStation : JobDriver
 {
@@ -19,7 +19,7 @@ public class JobDriver_TakeFromBedsideStation : JobDriver
     Thing Station => TargetA.Thing;
     Thing Stored => TargetB.Thing;
 
-    bool IsEat => job.def == EMDefOf.EM_EatFromBedsideStation;
+    bool IsEat => job.def == MilkCumDefOf.MilkCum_EatFromBedsideStation;
 
     public override bool TryMakePreToilReservations(bool errorOnFailed) => true;
 

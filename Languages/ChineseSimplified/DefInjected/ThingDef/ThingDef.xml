@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
-  <EM_HumanMilk.label>人奶</EM_HumanMilk.label>
-  <EM_Prolactin.label>催乳素</EM_Prolactin.label>
-  <EM_Lucilactin.label>卢西乳素</EM_Lucilactin.label>
-  <EM_MilkingPump.label>挤奶泵</EM_MilkingPump.label>
-  <EM_MilkingElectric.label>电动挤奶泵</EM_MilkingElectric.label>
+  <MilkCum_HumanMilk.label>人奶</MilkCum_HumanMilk.label>
+  <MilkCum_Prolactin.label>催乳素</MilkCum_Prolactin.label>
+  <MilkCum_Lucilactin.label>卢西乳素</MilkCum_Lucilactin.label>
+  <MilkCum_MilkingPump.label>挤奶泵</MilkCum_MilkingPump.label>
+  <MilkCum_MilkingElectric.label>电动挤奶泵</MilkCum_MilkingElectric.label>
 
-  <!-- ========== 精液和母乳 Objects ========== -->
+  <!-- ========== 乳井 Objects ========== -->
   <Cumpilation_Cum.label>精液</Cumpilation_Cum.label>
   <Cumpilation_Cum.description>收集的精液。</Cumpilation_Cum.description>
 
@@ -19,18 +19,18 @@
   <VCE_HumanMilkCheese.label>人奶奶酪</VCE_HumanMilkCheese.label>
 
   <!-- 奶管系统 -->
-  <EM_MilkPipe.label>奶管</EM_MilkPipe.label>
-  <EM_MilkPipe.description>用于输送奶的轻型钢管。</EM_MilkPipe.description>
-  <EM_UndergroundMilkPipe.label>隐蔽奶管</EM_UndergroundMilkPipe.label>
-  <EM_UndergroundMilkPipe.description>用于输送奶的隐蔽钢管。</EM_UndergroundMilkPipe.description>
-  <EM_MilkTap.label>奶龙头</EM_MilkTap.label>
-  <EM_MilkTap.description>从连接的储罐倒出奶的龙头。</EM_MilkTap.description>
-  <EM_HumanMilkTap.label>人奶龙头</EM_HumanMilkTap.label>
-  <EM_HumanMilkTap.description>从连接的储罐倒出人奶的龙头。</EM_HumanMilkTap.description>
-  <EM_MilkContainer.label>奶罐</EM_MilkContainer.label>
-  <EM_MilkContainer.description>储存奶的大型储罐。</EM_MilkContainer.description>
-  <EM_MilkValve.label>奶阀</EM_MilkValve.label>
-  <EM_MilkValve.description>控制奶流开关。</EM_MilkValve.description>
+  <MilkCum_MilkPipe.label>奶管</MilkCum_MilkPipe.label>
+  <MilkCum_MilkPipe.description>用于输送奶的轻型钢管。</MilkCum_MilkPipe.description>
+  <MilkCum_UndergroundMilkPipe.label>隐蔽奶管</MilkCum_UndergroundMilkPipe.label>
+  <MilkCum_UndergroundMilkPipe.description>用于输送奶的隐蔽钢管。</MilkCum_UndergroundMilkPipe.description>
+  <MilkCum_MilkTap.label>奶龙头</MilkCum_MilkTap.label>
+  <MilkCum_MilkTap.description>从连接的储罐倒出奶的龙头。</MilkCum_MilkTap.description>
+  <MilkCum_HumanMilkTap.label>人奶龙头</MilkCum_HumanMilkTap.label>
+  <MilkCum_HumanMilkTap.description>从连接的储罐倒出人奶的龙头。</MilkCum_HumanMilkTap.description>
+  <MilkCum_MilkContainer.label>奶罐</MilkCum_MilkContainer.label>
+  <MilkCum_MilkContainer.description>储存奶的大型储罐。</MilkCum_MilkContainer.description>
+  <MilkCum_MilkValve.label>奶阀</MilkCum_MilkValve.label>
+  <MilkCum_MilkValve.description>控制奶流开关。</MilkCum_MilkValve.description>
 
   <!-- 家具：精液收集 -->
 

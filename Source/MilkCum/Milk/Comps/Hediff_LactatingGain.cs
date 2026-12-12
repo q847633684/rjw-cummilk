@@ -18,13 +18,13 @@ public class Hediff_LactatingGain : HediffWithComps
         {
             if (_stage == null) _stage = new HediffStage();
             float gainOffset = 0f;
-            if (EqualMilkingSettings.lactatingGainEnabled && EqualMilkingSettings.lactatingGainCapModPercent > 0f)
+            if (MilkCumSettings.lactatingGainEnabled && MilkCumSettings.lactatingGainCapModPercent > 0f)
             {
                 float severity = pawn?.LactatingHediffComp()?.Parent?.Severity
                     ?? pawn?.LactatingHediffComp()?.CurrentLactationAmount
                     ?? 0f;
                 float yield = MilkCum.Milk.Data.LactationHormoneMath.YieldMult(severity);
-                float pct = UnityEngine.Mathf.Clamp(EqualMilkingSettings.lactatingGainCapModPercent, 0f, 0.20f);
+                float pct = UnityEngine.Mathf.Clamp(MilkCumSettings.lactatingGainCapModPercent, 0f, 0.20f);
                 gainOffset = pct * yield;
             }
             if (_capMods == null)

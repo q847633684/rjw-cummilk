@@ -32,7 +32,7 @@ public static class LactationPhysiologyHelper
     static ThoughtDef _ateLavishMeal;
     static bool _ateLavishResolved;
 
-    public static bool IsInColostrumPeriod(CompEquallyMilkable milk)
+    public static bool IsInColostrumPeriod(CompMilkCumMilkable milk)
     {
         if (milk == null || milk.lactationBirthTick < 0) return false;
         return Find.TickManager.TicksGame - milk.lactationBirthTick < ColostrumDurationTicks;
@@ -40,14 +40,14 @@ public static class LactationPhysiologyHelper
 
     public static void NotifyBirthLactation(Pawn mother)
     {
-        var milk = mother?.CompEquallyMilkable();
+        var milk = mother?.CompMilkCumMilkable();
         if (milk == null) return;
         milk.lactationBirthTick = Find.TickManager.TicksGame;
         milk.ResetSideWeaning();
     }
 
     /// <summary>流速外乘：退奶衰减 × 应激抑制 ×（可选）Cum 促泌乳 × 便携泵空吸促泌。</summary>
-    public static float GetFlowMultiplier(Pawn pawn, CompEquallyMilkable milk)
+    public static float GetFlowMultiplier(Pawn pawn, CompMilkCumMilkable milk)
     {
         if (pawn == null || milk == null) return 1f;
         float m = Mathf.Clamp(milk.weaningFactor, 0.05f, 1f);
@@ -55,7 +55,7 @@ public static class LactationPhysiologyHelper
         m *= PostpartumFlowMult(milk);
         m *= CircadianFlowMult(pawn);
         m *= BloodLossFlowMult(pawn);
-        if (EqualMilkingSettings.enableCumMilkPhysiologyLoop)
+        if (MilkCumSettings.enableCumMilkPhysiologyLoop)
             m *= CumflationFlowMult(pawn);
         m = Mathf.Clamp(m, 0.05f, 1.8f);
         // 泵开着空吸：在钳制后再乘，结果不超过 2
@@ -68,10 +68,10 @@ public static class LactationPhysiologyHelper
     /// 实际进水共用的环境倍率：生理外乘（退奶/应激/Cum/泵/产后曲线/昼夜/失血）× 口渴（Dubs）。
     /// 进水、悬停流速、额外饥饿必须同调，避免「看着慢了但耗粮不降」。
     /// </summary>
-    public static float GetEffectiveEnvironmentFlowMultiplier(Pawn pawn, CompEquallyMilkable milk)
+    public static float GetEffectiveEnvironmentFlowMultiplier(Pawn pawn, CompMilkCumMilkable milk)
         => GetFlowMultiplier(pawn, milk) * DubsBadHygieneCompat.GetThirstFlowMultiplier(pawn);
 
-    public static float PostpartumFlowMult(CompEquallyMilkable milk)
+    public static float PostpartumFlowMult(CompMilkCumMilkable milk)
     {
         if (milk == null || Find.TickManager == null) return 1f;
         return LactationPhysiologyMath.PostpartumFlowMult(milk.lactationBirthTick, Find.TickManager.TicksGame);
@@ -108,7 +108,7 @@ public static class LactationPhysiologyHelper
             return 1f;
         }
         maintained = lact.IsMaintained;
-        return LactationPhysiologyMath.RemainingRatio(lact.WeaningReserveDays, EqualMilkingSettings.baselineMilkDurationDays);
+        return LactationPhysiologyMath.RemainingRatio(lact.WeaningReserveDays, MilkCumSettings.baselineMilkDurationDays);
     }
 
     /// <summary>泌乳期生育系数。维持窗口内压低，停排后按回乳储备逐渐恢复。</summary>
@@ -116,16 +116,16 @@ public static class LactationPhysiologyHelper
     {
         float t = FertilityRemainingRatio(pawn, out bool maintained);
         return LactationPhysiologyMath.LactationFertilityFactor(
-            EqualMilkingSettings.LactationFertilityUsesVanillaFactor,
+            MilkCumSettings.LactationFertilityUsesVanillaFactor,
             maintained,
             t,
-            EqualMilkingSettings.VanillaLactationFertilityFactor);
+            MilkCumSettings.VanillaLactationFertilityFactor);
     }
 
     /// <summary>RJW 生育再乘的系数。阶段系数已进入生育时，写实不再乘，简单和牧场只乘滑块。</summary>
     public static float GetRjwLactationFertilityMultiplier(Pawn pawn, bool stageAlreadyApplied)
     {
-        bool realistic = EqualMilkingSettings.LactationFertilityUsesVanillaFactor;
+        bool realistic = MilkCumSettings.LactationFertilityUsesVanillaFactor;
         float t = FertilityRemainingRatio(pawn, out bool maintained);
         float stage = pawn != null && !pawn.IsMilkable() && pawn.RaceProps.Humanlike
             ? 0.05f
@@ -135,15 +135,15 @@ public static class LactationPhysiologyHelper
             stageAlreadyApplied,
             maintained,
             t,
-            EqualMilkingSettings.rjwLactationFertilityFactor,
+            MilkCumSettings.rjwLactationFertilityFactor,
             stage,
-            EqualMilkingSettings.VanillaLactationFertilityFactor);
+            MilkCumSettings.VanillaLactationFertilityFactor);
     }
 
     public static void ApplyNursingOxytocin(Pawn pawn)
     {
         if (pawn == null) return;
-        var milk = pawn.CompEquallyMilkable();
+        var milk = pawn.CompMilkCumMilkable();
         if (milk != null)
             milk.combatStress = Mathf.Max(0f, milk.combatStress - 0.06f);
         if (pawn.health?.hediffSet == null) return;
@@ -167,12 +167,12 @@ public static class LactationPhysiologyHelper
     }
 
     /// <summary>喷乳刺激外乘：应激压低、Cum 抬高。</summary>
-    public static float GetLetdownStimulusMultiplier(Pawn pawn, CompEquallyMilkable milk)
+    public static float GetLetdownStimulusMultiplier(Pawn pawn, CompMilkCumMilkable milk)
     {
         float m = 1f;
         if (milk != null)
             m *= StressLetdownMult(milk);
-        if (EqualMilkingSettings.enableCumMilkPhysiologyLoop && pawn != null)
+        if (MilkCumSettings.enableCumMilkPhysiologyLoop && pawn != null)
             m *= CumflationLetdownMult(pawn);
         return Mathf.Clamp(m, 0.25f, 1.75f);
     }
@@ -198,12 +198,12 @@ public static class LactationPhysiologyHelper
     }
 
     /// <param name="force">缓冲期已采到初乳时跨窗产出仍盖章；品质保底仍不抬劣质。</param>
-    public static void ApplyColostrumStamp(CompShowProducer show, CompEquallyMilkable milk, bool force = false)
+    public static void ApplyColostrumStamp(CompShowProducer show, CompMilkCumMilkable milk, bool force = false)
     {
         if (show == null || milk == null) return;
         if (!force && !IsInColostrumPeriod(milk)) return;
         show.isColostrum = true;
-        if (!EqualMilkingSettings.enableMilkQuality) return;
+        if (!MilkCumSettings.enableMilkQuality) return;
         // 乳腺炎等劣质不得被抬成优质初乳
         if (show.milkQuality >= 0f && MilkQualityHelper.IsPoor(show.milkQuality)) return;
         show.milkQuality = Mathf.Max(show.milkQuality < 0f ? ColostrumQualityFloor : show.milkQuality, ColostrumQualityFloor);
@@ -213,8 +213,8 @@ public static class LactationPhysiologyHelper
     {
         if (!fromColostrum || consumer?.health?.hediffSet == null) return;
         if (!consumer.DevelopmentalStage.Baby() && !consumer.DevelopmentalStage.Child()) return;
-        if (EMDefOf.EM_ColostrumImmunity == null) return;
-        var h = consumer.health.GetOrAddHediff(EMDefOf.EM_ColostrumImmunity);
+        if (MilkCumDefOf.MilkCum_ColostrumImmunity == null) return;
+        var h = consumer.health.GetOrAddHediff(MilkCumDefOf.MilkCum_ColostrumImmunity);
         if (h == null) return;
         h.Severity = 1f;
         var disappears = h.TryGetComp<HediffComp_Disappears>();
@@ -223,17 +223,17 @@ public static class LactationPhysiologyHelper
     }
 
     /// <summary>每池更新步进调用（约 60 tick）。</summary>
-    public static void Tick(CompEquallyMilkable milk, int deltaTicks)
+    public static void Tick(CompMilkCumMilkable milk, int deltaTicks)
     {
         if (milk?.parent is not Pawn p || deltaTicks <= 0) return;
         float days = deltaTicks / 60000f;
         UpdateStress(milk, p, days);
         UpdateWeaningAndEngorge(milk, p, days);
-        if (EqualMilkingSettings.enableCumMilkPhysiologyLoop)
+        if (MilkCumSettings.enableCumMilkPhysiologyLoop)
             TickHighPressureLust(milk, p, days);
     }
 
-    public static void NotifyGatherIntensity(CompEquallyMilkable milk, MilkingIntensityMode mode, float drainedRatio)
+    public static void NotifyGatherIntensity(CompMilkCumMilkable milk, MilkingIntensityMode mode, float drainedRatio)
     {
         if (milk == null) return;
         Dictionary<string, float> drained = milk.sessionDrainAmounts;
@@ -265,15 +265,15 @@ public static class LactationPhysiologyHelper
     }
 
     /// <summary>开始一段会按侧结算的排空。清掉上一段留下的会话扣量。</summary>
-    public static void BeginSessionDrain(CompEquallyMilkable milk) => ClearSessionDrain(milk);
+    public static void BeginSessionDrain(CompMilkCumMilkable milk) => ClearSessionDrain(milk);
 
     /// <summary>结束一段排空。需要按侧结算时，先调用 NotifyGatherIntensity。</summary>
-    public static void EndSessionDrain(CompEquallyMilkable milk) => ClearSessionDrain(milk);
+    public static void EndSessionDrain(CompMilkCumMilkable milk) => ClearSessionDrain(milk);
 
     /// <summary>清掉当前会话扣量。新代码走 BeginSessionDrain 或 EndSessionDrain。</summary>
-    public static void ClearSessionDrain(CompEquallyMilkable milk) => milk?.sessionDrainAmounts?.Clear();
+    public static void ClearSessionDrain(CompMilkCumMilkable milk) => milk?.sessionDrainAmounts?.Clear();
 
-    static void UpdateStress(CompEquallyMilkable milk, Pawn p, float days)
+    static void UpdateStress(CompMilkCumMilkable milk, Pawn p, float days)
     {
         bool stressed = false;
         if (p.Drafted && p.IsFighting()) stressed = true;
@@ -296,7 +296,7 @@ public static class LactationPhysiologyHelper
             if (memories != null && ThoughtDefOf.GotSomeLovin != null
                 && memories.GetFirstMemoryOfDef(ThoughtDefOf.GotSomeLovin) != null)
                 decay += 1.2f;
-            if (EqualMilkingSettings.enableLetdownReflex)
+            if (MilkCumSettings.enableLetdownReflex)
             {
                 var lact = p.LactatingHediffComp();
                 var entries = p.GetBreastPoolEntries();
@@ -313,7 +313,7 @@ public static class LactationPhysiologyHelper
         }
     }
 
-    static void UpdateWeaningAndEngorge(CompEquallyMilkable milk, Pawn p, float days)
+    static void UpdateWeaningAndEngorge(CompMilkCumMilkable milk, Pawn p, float days)
     {
         var entries = p.GetBreastPoolEntries();
         if (entries == null || entries.Count == 0) return;
@@ -349,7 +349,7 @@ public static class LactationPhysiologyHelper
                 {
                     hard += days;
                     gentle = Mathf.Max(0f, gentle - days * 0.5f);
-                    if (!pulsed && hard >= 0.5f && hard <= 2f && EqualMilkingSettings.enableInflammationModel)
+                    if (!pulsed && hard >= 0.5f && hard <= 2f && MilkCumSettings.enableInflammationModel)
                     {
                         p.LactatingHediffComp()?.AddInflammationPulse(0.008f * days);
                         pulsed = true;
@@ -375,17 +375,17 @@ public static class LactationPhysiologyHelper
         milk.RefreshAverageWeaning(entries);
     }
 
-    static void TickHighPressureLust(CompEquallyMilkable milk, Pawn p, float days)
+    static void TickHighPressureLust(CompMilkCumMilkable milk, Pawn p, float days)
     {
-        if (!EqualMilkingSettings.rjwLustFromNursingEnabled) return;
+        if (!MilkCumSettings.rjwLustFromNursingEnabled) return;
         float maxF = Mathf.Max(0.01f, milk.maxFullness);
         if (milk.Fullness / maxF <= 0.85f) return;
         // 约每日 +0.04 性需求，按步进折算
         RJWLustIntegration.AddSexNeed(p, 0.04f * days);
     }
 
-    static float StressFlowMult(CompEquallyMilkable milk) => Mathf.Lerp(1f, 0.55f, Mathf.Clamp01(milk.combatStress));
-    static float StressLetdownMult(CompEquallyMilkable milk) => Mathf.Lerp(1f, 0.4f, Mathf.Clamp01(milk.combatStress));
+    static float StressFlowMult(CompMilkCumMilkable milk) => Mathf.Lerp(1f, 0.55f, Mathf.Clamp01(milk.combatStress));
+    static float StressLetdownMult(CompMilkCumMilkable milk) => Mathf.Lerp(1f, 0.4f, Mathf.Clamp01(milk.combatStress));
 
     static Hediff GetExistingCumflation(Pawn p)
     {

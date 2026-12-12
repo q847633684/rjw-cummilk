@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 贴肤胸部器械层：drawOrder &lt; OnSkin，故 T 恤/有领衬衫可盖在外；与胸罩等内衣层（MayRequire）及本层互斥。 -->
+	<ApparelLayerDef>
+		<defName>MilkCum_BreastSkinDevice</defName>
+		<label>breast device</label>
+		<drawOrder>-5</drawOrder>
+	</ApparelLayerDef>
+	<!-- 颈部饰品层：全息钥匙项链，不与衣服/护甲/项圈等层冲突。 -->
+	<ApparelLayerDef>
+		<defName>MilkCum_NeckAccessory</defName>
+		<label>neck accessory</label>
+		<drawOrder>350</drawOrder>
+	</ApparelLayerDef>
+</Defs>

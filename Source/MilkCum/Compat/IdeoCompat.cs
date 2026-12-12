@@ -43,31 +43,31 @@ public static class IdeoCompat
     public static void NotifyMilked(Pawn producer, Pawn doer, bool allowed, float fullnessRatioBeforeDrain = -1f)
     {
         if (!ModsConfig.IdeologyActive || producer == null) return;
-        if (HasPrecept(producer, "EM_Milking_Sacred") && !allowed && doer != null && doer != producer)
-            TryMemory(producer, "EM_Ideo_ForcedMilkingSin");
+        if (HasPrecept(producer, "MilkCum_Milking_Sacred") && !allowed && doer != null && doer != producer)
+            TryMemory(producer, "MilkCum_Ideo_ForcedMilkingSin");
 
         float ratio = fullnessRatioBeforeDrain;
         if (ratio < 0f)
         {
-            var comp = producer.CompEquallyMilkable();
+            var comp = producer.CompMilkCumMilkable();
             float maxF = UnityEngine.Mathf.Max(0.01f, comp?.maxFullness ?? 1f);
             ratio = (comp?.Fullness ?? 0f) / maxF;
         }
 
-        if (HasPrecept(producer, "EM_Milking_RanchUtility"))
+        if (HasPrecept(producer, "MilkCum_Milking_RanchUtility"))
         {
-            if (ratio >= 0.5f || producer.health?.hediffSet?.HasHediff(EMDefOf.EM_BreastsEngorged) == true)
-                TryMemory(producer, "EM_Ideo_RanchMilkingDuty");
-            if (doer != null && doer != producer && HasPrecept(doer, "EM_Milking_RanchUtility"))
-                TryMemory(doer, "EM_Ideo_RanchMilkingDuty");
+            if (ratio >= 0.5f || producer.health?.hediffSet?.HasHediff(MilkCumDefOf.MilkCum_BreastsEngorged) == true)
+                TryMemory(producer, "MilkCum_Ideo_RanchMilkingDuty");
+            if (doer != null && doer != producer && HasPrecept(doer, "MilkCum_Milking_RanchUtility"))
+                TryMemory(doer, "MilkCum_Ideo_RanchMilkingDuty");
         }
 
         // 挤奶师：仅工单挤高满度时 duty（不做乳母）
-        if (doer != null && doer != producer && HasIdeoRole(doer, "EM_IdeoRole_Milker") && EMDefOf.EM_Ideo_MilkerDuty != null)
+        if (doer != null && doer != producer && HasIdeoRole(doer, "MilkCum_IdeoRole_Milker") && MilkCumDefOf.MilkCum_Ideo_MilkerDuty != null)
         {
-            bool highFull = ratio >= 0.45f || producer.health?.hediffSet?.HasHediff(EMDefOf.EM_BreastsEngorged) == true;
+            bool highFull = ratio >= 0.45f || producer.health?.hediffSet?.HasHediff(MilkCumDefOf.MilkCum_BreastsEngorged) == true;
             if (highFull)
-                TryMemory(doer, EMDefOf.EM_Ideo_MilkerDuty);
+                TryMemory(doer, MilkCumDefOf.MilkCum_Ideo_MilkerDuty);
         }
     }
 
@@ -75,10 +75,10 @@ public static class IdeoCompat
     public static void NotifyConsensualNursing(Pawn producer)
     {
         if (!ModsConfig.IdeologyActive || producer == null) return;
-        if (HasPrecept(producer, "EM_Milking_Sacred"))
-            TryMemory(producer, "EM_Ideo_ConsensualNursingBlessed");
-        if (HasIdeoRole(producer, "EM_IdeoRole_WetNurse") && EMDefOf.EM_Ideo_WetNurseDuty != null)
-            TryMemory(producer, EMDefOf.EM_Ideo_WetNurseDuty);
+        if (HasPrecept(producer, "MilkCum_Milking_Sacred"))
+            TryMemory(producer, "MilkCum_Ideo_ConsensualNursingBlessed");
+        if (HasIdeoRole(producer, "MilkCum_IdeoRole_WetNurse") && MilkCumDefOf.MilkCum_Ideo_WetNurseDuty != null)
+            TryMemory(producer, MilkCumDefOf.MilkCum_Ideo_WetNurseDuty);
     }
 
     /// <summary>食用普通人奶制品：人奶饮膳戒律（不含异形奶）。</summary>
@@ -86,17 +86,17 @@ public static class IdeoCompat
     {
         if (!ModsConfig.IdeologyActive || ingester == null || product?.def == null) return;
         if (!IsHumanMilkish(product.def)) return;
-        if (HasPrecept(ingester, "EM_MilkDiet_Required") && EMDefOf.EM_Ideo_MilkDietRequired != null)
-            TryMemory(ingester, EMDefOf.EM_Ideo_MilkDietRequired);
-        if (HasPrecept(ingester, "EM_MilkDiet_Forbidden") && EMDefOf.EM_Ideo_MilkDietForbidden != null)
-            TryMemory(ingester, EMDefOf.EM_Ideo_MilkDietForbidden);
+        if (HasPrecept(ingester, "MilkCum_MilkDiet_Required") && MilkCumDefOf.MilkCum_Ideo_MilkDietRequired != null)
+            TryMemory(ingester, MilkCumDefOf.MilkCum_Ideo_MilkDietRequired);
+        if (HasPrecept(ingester, "MilkCum_MilkDiet_Forbidden") && MilkCumDefOf.MilkCum_Ideo_MilkDietForbidden != null)
+            TryMemory(ingester, MilkCumDefOf.MilkCum_Ideo_MilkDietForbidden);
     }
 
     static bool IsHumanMilkish(ThingDef def)
     {
         if (def == null) return false;
-        if (def == EMDefOf.EM_HumanMilk) return true;
+        if (def == MilkCumDefOf.MilkCum_HumanMilk) return true;
         string n = def.defName ?? "";
-        return n.StartsWith("EM_HumanMilk") || n == "VCE_HumanMilkCheese";
+        return n.StartsWith("MilkCum_HumanMilk") || n == "VCE_HumanMilkCheese";
     }
 }

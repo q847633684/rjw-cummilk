@@ -38,12 +38,12 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_Values.Look(ref ticksElapsed, "EM.FM.inj.ticks", 0);
-        Scribe_Values.Look(ref ticksDuration, "EM.FM.inj.duration", 4000);
-        Scribe_Values.Look(ref bottlesInjected, "EM.FM.inj.bottles", 0);
-        Scribe_Values.Look(ref drainBuffer, "EM.FM.inj.drainBuf", 0f);
-        Scribe_Values.Look(ref isDrainMode, "EM.FM.inj.isDrain", false);
-        Scribe_Values.Look(ref orifice, "EM.FM.inj.orifice", FuckMachineOrifice.Vagina);
+        Scribe_Values.Look(ref ticksElapsed, "MilkCum.FM.inj.ticks", 0);
+        Scribe_Values.Look(ref ticksDuration, "MilkCum.FM.inj.duration", 4000);
+        Scribe_Values.Look(ref bottlesInjected, "MilkCum.FM.inj.bottles", 0);
+        Scribe_Values.Look(ref drainBuffer, "MilkCum.FM.inj.drainBuf", 0f);
+        Scribe_Values.Look(ref isDrainMode, "MilkCum.FM.inj.isDrain", false);
+        Scribe_Values.Look(ref orifice, "MilkCum.FM.inj.orifice", FuckMachineOrifice.Vagina);
     }
 
     protected override IEnumerable<Toil> MakeNewToils()
@@ -77,7 +77,7 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
         foreach (Toil prep in GenitalAccess.Prepare(pawn, pawn, this))
             yield return prep;
 
-        Toil sitting = ToilMaker.MakeToil("EM_ReceiveFuckMachineInject");
+        Toil sitting = ToilMaker.MakeToil("MilkCum_ReceiveFuckMachineInject");
         sitting.initAction = () =>
         {
             pawn.rotationTracker?.FaceCell(fm.Position);
@@ -93,10 +93,10 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
             pawn.Drawer?.renderer?.renderTree?.SetDirty();
             GlobalTextureAtlasManager.TryMarkPawnFrameSetDirty(pawn);
             fm.currentRideInfo = "";
-            string doneKey = isDrainMode ? "EM.FM.DrainDone" : "EM.FM.InjectDone";
+            string doneKey = isDrainMode ? "MilkCum.FM.DrainDone" : "MilkCum.FM.InjectDone";
             fm.lastRideInfo = bottlesInjected > 0
                 ? doneKey.Translate(pawn.LabelShort, bottlesInjected)
-                : "EM.FM.LastUsedBy".Translate(pawn.LabelShort);
+                : "MilkCum.FM.LastUsedBy".Translate(pawn.LabelShort);
             if (bottlesInjected > 0)
                 Messages.Message(
                     doneKey.Translate(pawn.LabelShort, bottlesInjected),
@@ -155,8 +155,8 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
             if (needJoy != null) needJoy.CurLevel += sexGain * 0.5f;
 
             fm.currentRideInfo = isDrainMode
-                ? "EM.FM.Draining".Translate(pawn.LabelShort, bottlesInjected)
-                : "EM.FM.Injecting".Translate(
+                ? "MilkCum.FM.Draining".Translate(pawn.LabelShort, bottlesInjected)
+                : "MilkCum.FM.Injecting".Translate(
                     pawn.LabelShort,
                     Building_FuckMachine.OrificeLabel(orifice),
                     bottlesInjected);

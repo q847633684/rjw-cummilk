@@ -24,7 +24,7 @@
             Defs/ThingDef[defName="Milk"]</xpath>
         <value>
         <costList>
-            <EM_HumanMilk>1</EM_HumanMilk>
+            <MilkCum_HumanMilk>1</MilkCum_HumanMilk>
         </costList>
         </value>
     </Operation>

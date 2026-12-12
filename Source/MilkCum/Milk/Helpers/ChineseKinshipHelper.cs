@@ -33,7 +33,7 @@ public static class ChineseKinshipHelper
     {
         get
         {
-            if (EqualMilkingSettings.forceChineseKinshipLabels)
+            if (MilkCumSettings.forceChineseKinshipLabels)
                 return true;
             string folder = LanguageDatabase.activeLanguage?.folderName;
             return !string.IsNullOrEmpty(folder) && ChineseLanguageFolders.Contains(folder);
@@ -102,9 +102,9 @@ public static class ChineseKinshipHelper
             if (def == PawnRelationDefOf.ExLover)
                 return TryExLover(other, out label);
             if (def == PawnRelationDefOf.Kin)
-                return TryKeyedGender(other, "EM.Kin.KinMale", "EM.Kin.KinFemale", "EM.Kin.Kin", out label);
+                return TryKeyedGender(other, "MilkCum.Kin.KinMale", "MilkCum.Kin.KinFemale", "MilkCum.Kin.Kin", out label);
             if (def == PawnRelationDefOf.Bond || def == _bonded)
-                return TryKeyedGender(other, "EM.Kin.BondMale", "EM.Kin.BondFemale", "EM.Kin.Bond", out label);
+                return TryKeyedGender(other, "MilkCum.Kin.BondMale", "MilkCum.Kin.BondFemale", "MilkCum.Kin.Bond", out label);
         }
         catch (System.Exception ex)
         {
@@ -195,16 +195,16 @@ public static class ChineseKinshipHelper
             text = string.IsNullOrEmpty(text) ? lab : text + sep + lab;
         }
         if (gc.IsWetNurseOf(other, self))
-            Add(other.gender == Gender.Female ? "EM.Kin.WetNurseFemale" : "EM.Kin.WetNurseMale");
+            Add(other.gender == Gender.Female ? "MilkCum.Kin.WetNurseFemale" : "MilkCum.Kin.WetNurseMale");
         if (gc.IsWetNurseOf(self, other))
-            Add(other.gender == Gender.Female ? "EM.Kin.MilkDaughter" : "EM.Kin.MilkSon");
+            Add(other.gender == Gender.Female ? "MilkCum.Kin.MilkDaughter" : "MilkCum.Kin.MilkSon");
         if (gc.AreMilkSiblings(self, other))
         {
             bool otherOlder = other.ageTracker.AgeBiologicalYearsFloat >= self.ageTracker.AgeBiologicalYearsFloat;
             if (other.gender == Gender.Female)
-                Add(otherOlder ? "EM.Kin.MilkOlderSister" : "EM.Kin.MilkYoungerSister");
+                Add(otherOlder ? "MilkCum.Kin.MilkOlderSister" : "MilkCum.Kin.MilkYoungerSister");
             else
-                Add(otherOlder ? "EM.Kin.MilkOlderBrother" : "EM.Kin.MilkYoungerBrother");
+                Add(otherOlder ? "MilkCum.Kin.MilkOlderBrother" : "MilkCum.Kin.MilkYoungerBrother");
         }
         return text;
     }
@@ -226,39 +226,39 @@ public static class ChineseKinshipHelper
     }
 
     static bool TryParent(Pawn other, out string label) =>
-        TryKeyedGender(other, "EM.Kin.Father", "EM.Kin.Mother", null, out label);
+        TryKeyedGender(other, "MilkCum.Kin.Father", "MilkCum.Kin.Mother", null, out label);
 
     static bool TryChild(Pawn other, out string label) =>
-        TryKeyedGender(other, "EM.Kin.Son", "EM.Kin.Daughter", null, out label);
+        TryKeyedGender(other, "MilkCum.Kin.Son", "MilkCum.Kin.Daughter", null, out label);
 
     static bool TrySpouse(Pawn other, out string label) =>
-        TryKeyedGender(other, "EM.Kin.Husband", "EM.Kin.Wife", null, out label);
+        TryKeyedGender(other, "MilkCum.Kin.Husband", "MilkCum.Kin.Wife", null, out label);
 
     static bool TryFiance(Pawn other, out string label) =>
-        TryKeyedGender(other, "EM.Kin.FianceMale", "EM.Kin.FianceFemale", null, out label);
+        TryKeyedGender(other, "MilkCum.Kin.FianceMale", "MilkCum.Kin.FianceFemale", null, out label);
 
     static bool TryLover(Pawn other, out string label) =>
-        TryKeyedGender(other, "EM.Kin.Boyfriend", "EM.Kin.Girlfriend", "EM.Kin.Lover", out label);
+        TryKeyedGender(other, "MilkCum.Kin.Boyfriend", "MilkCum.Kin.Girlfriend", "MilkCum.Kin.Lover", out label);
 
     static bool TryExSpouse(Pawn other, out string label) =>
-        TryKeyedGender(other, "EM.Kin.ExHusband", "EM.Kin.ExWife", null, out label);
+        TryKeyedGender(other, "MilkCum.Kin.ExHusband", "MilkCum.Kin.ExWife", null, out label);
 
     static bool TryExLover(Pawn other, out string label) =>
-        TryKeyedGender(other, "EM.Kin.ExBoyfriend", "EM.Kin.ExGirlfriend", "EM.Kin.ExLover", out label);
+        TryKeyedGender(other, "MilkCum.Kin.ExBoyfriend", "MilkCum.Kin.ExGirlfriend", "MilkCum.Kin.ExLover", out label);
 
     static bool TryStepparent(Pawn other, out string label) =>
-        TryKeyedGender(other, "EM.Kin.Stepfather", "EM.Kin.Stepmother", null, out label);
+        TryKeyedGender(other, "MilkCum.Kin.Stepfather", "MilkCum.Kin.Stepmother", null, out label);
 
     static bool TryStepchild(Pawn other, out string label) =>
-        TryKeyedGender(other, "EM.Kin.Stepson", "EM.Kin.Stepdaughter", null, out label);
+        TryKeyedGender(other, "MilkCum.Kin.Stepson", "MilkCum.Kin.Stepdaughter", null, out label);
 
     static bool TrySibling(Pawn self, Pawn other, out string label)
     {
         bool otherOlder = IsOlderThan(other, self);
         if (other.gender == Gender.Male)
-            label = T(otherOlder ? "EM.Kin.OlderBrother" : "EM.Kin.YoungerBrother");
+            label = T(otherOlder ? "MilkCum.Kin.OlderBrother" : "MilkCum.Kin.YoungerBrother");
         else if (other.gender == Gender.Female)
-            label = T(otherOlder ? "EM.Kin.OlderSister" : "EM.Kin.YoungerSister");
+            label = T(otherOlder ? "MilkCum.Kin.OlderSister" : "MilkCum.Kin.YoungerSister");
         else
         {
             label = null;
@@ -280,11 +280,11 @@ public static class ChineseKinshipHelper
 
         if (paternal)
         {
-            label = T(other.gender == Gender.Female ? "EM.Kin.PaternalGrandmother" : "EM.Kin.PaternalGrandfather");
+            label = T(other.gender == Gender.Female ? "MilkCum.Kin.PaternalGrandmother" : "MilkCum.Kin.PaternalGrandfather");
             return !string.IsNullOrEmpty(label);
         }
 
-        label = T(other.gender == Gender.Female ? "EM.Kin.MaternalGrandmother" : "EM.Kin.MaternalGrandfather");
+        label = T(other.gender == Gender.Female ? "MilkCum.Kin.MaternalGrandmother" : "MilkCum.Kin.MaternalGrandfather");
         return !string.IsNullOrEmpty(label);
     }
 
@@ -296,12 +296,12 @@ public static class ChineseKinshipHelper
             return false;
         if (childLink.gender == Gender.Male)
         {
-            label = T(other.gender == Gender.Female ? "EM.Kin.SonsDaughter" : "EM.Kin.SonsSon");
+            label = T(other.gender == Gender.Female ? "MilkCum.Kin.SonsDaughter" : "MilkCum.Kin.SonsSon");
             return !string.IsNullOrEmpty(label);
         }
         if (childLink.gender == Gender.Female)
         {
-            label = T(other.gender == Gender.Female ? "EM.Kin.DaughtersDaughter" : "EM.Kin.DaughtersSon");
+            label = T(other.gender == Gender.Female ? "MilkCum.Kin.DaughtersDaughter" : "MilkCum.Kin.DaughtersSon");
             return !string.IsNullOrEmpty(label);
         }
         return false;
@@ -332,20 +332,20 @@ public static class ChineseKinshipHelper
         {
             bool olderThanFather = IsOlderThan(other, father);
             if (other.gender == Gender.Male)
-                label = T(olderThanFather ? "EM.Kin.FathersOlderBrother" : "EM.Kin.FathersYoungerBrother");
+                label = T(olderThanFather ? "MilkCum.Kin.FathersOlderBrother" : "MilkCum.Kin.FathersYoungerBrother");
             else if (other.gender == Gender.Female)
-                label = T(olderThanFather ? "EM.Kin.FathersOlderSister" : "EM.Kin.FathersYoungerSister");
+                label = T(olderThanFather ? "MilkCum.Kin.FathersOlderSister" : "MilkCum.Kin.FathersYoungerSister");
             else
                 return false;
             return !string.IsNullOrEmpty(label);
         }
 
         if (other.gender == Gender.Male)
-            label = T("EM.Kin.MothersBrother");
+            label = T("MilkCum.Kin.MothersBrother");
         else if (other.gender == Gender.Female)
         {
             bool olderThanMother = IsOlderThan(other, mother);
-            label = T(olderThanMother ? "EM.Kin.MothersOlderSister" : "EM.Kin.MothersYoungerSister");
+            label = T(olderThanMother ? "MilkCum.Kin.MothersOlderSister" : "MilkCum.Kin.MothersYoungerSister");
         }
         else
             return false;
@@ -360,12 +360,12 @@ public static class ChineseKinshipHelper
             return false;
         if (link.gender == Gender.Male)
         {
-            label = T(other.gender == Gender.Female ? "EM.Kin.BrothersDaughter" : "EM.Kin.BrothersSon");
+            label = T(other.gender == Gender.Female ? "MilkCum.Kin.BrothersDaughter" : "MilkCum.Kin.BrothersSon");
             return !string.IsNullOrEmpty(label);
         }
         if (link.gender == Gender.Female)
         {
-            label = T(other.gender == Gender.Female ? "EM.Kin.SistersDaughter" : "EM.Kin.SistersSon");
+            label = T(other.gender == Gender.Female ? "MilkCum.Kin.SistersDaughter" : "MilkCum.Kin.SistersSon");
             return !string.IsNullOrEmpty(label);
         }
         return false;
@@ -429,9 +429,9 @@ public static class ChineseKinshipHelper
         if (isTang)
         {
             if (other.gender == Gender.Male)
-                key = otherOlder ? "EM.Kin.TangOlderBrother" : "EM.Kin.TangYoungerBrother";
+                key = otherOlder ? "MilkCum.Kin.TangOlderBrother" : "MilkCum.Kin.TangYoungerBrother";
             else if (other.gender == Gender.Female)
-                key = otherOlder ? "EM.Kin.TangOlderSister" : "EM.Kin.TangYoungerSister";
+                key = otherOlder ? "MilkCum.Kin.TangOlderSister" : "MilkCum.Kin.TangYoungerSister";
             else
             {
                 label = null;
@@ -441,9 +441,9 @@ public static class ChineseKinshipHelper
         else
         {
             if (other.gender == Gender.Male)
-                key = otherOlder ? "EM.Kin.BiaoOlderBrother" : "EM.Kin.BiaoYoungerBrother";
+                key = otherOlder ? "MilkCum.Kin.BiaoOlderBrother" : "MilkCum.Kin.BiaoYoungerBrother";
             else if (other.gender == Gender.Female)
-                key = otherOlder ? "EM.Kin.BiaoOlderSister" : "EM.Kin.BiaoYoungerSister";
+                key = otherOlder ? "MilkCum.Kin.BiaoOlderSister" : "MilkCum.Kin.BiaoYoungerSister";
             else
             {
                 label = null;
@@ -466,11 +466,11 @@ public static class ChineseKinshipHelper
 
         if (paternal)
         {
-            label = T(other.gender == Gender.Female ? "EM.Kin.PaternalGreatGrandmother" : "EM.Kin.PaternalGreatGrandfather");
+            label = T(other.gender == Gender.Female ? "MilkCum.Kin.PaternalGreatGrandmother" : "MilkCum.Kin.PaternalGreatGrandfather");
             return !string.IsNullOrEmpty(label);
         }
 
-        label = T(other.gender == Gender.Female ? "EM.Kin.MaternalGreatGrandmother" : "EM.Kin.MaternalGreatGrandfather");
+        label = T(other.gender == Gender.Female ? "MilkCum.Kin.MaternalGreatGrandmother" : "MilkCum.Kin.MaternalGreatGrandfather");
         return !string.IsNullOrEmpty(label);
     }
 
@@ -486,12 +486,12 @@ public static class ChineseKinshipHelper
 
         if (childLink.gender == Gender.Male)
         {
-            label = T(other.gender == Gender.Female ? "EM.Kin.GreatGranddaughterViaSon" : "EM.Kin.GreatGrandsonViaSon");
+            label = T(other.gender == Gender.Female ? "MilkCum.Kin.GreatGranddaughterViaSon" : "MilkCum.Kin.GreatGrandsonViaSon");
             return !string.IsNullOrEmpty(label);
         }
         if (childLink.gender == Gender.Female)
         {
-            label = T(other.gender == Gender.Female ? "EM.Kin.GreatGranddaughterViaDaughter" : "EM.Kin.GreatGrandsonViaDaughter");
+            label = T(other.gender == Gender.Female ? "MilkCum.Kin.GreatGranddaughterViaDaughter" : "MilkCum.Kin.GreatGrandsonViaDaughter");
             return !string.IsNullOrEmpty(label);
         }
         return false;
@@ -525,19 +525,19 @@ public static class ChineseKinshipHelper
             if (other.gender == Gender.Male)
             {
                 bool older = IsOlderThan(other, gpLink);
-                label = T(older ? "EM.Kin.PaternalGranduncleOlder" : "EM.Kin.PaternalGranduncleYounger");
+                label = T(older ? "MilkCum.Kin.PaternalGranduncleOlder" : "MilkCum.Kin.PaternalGranduncleYounger");
             }
             else if (other.gender == Gender.Female)
-                label = T("EM.Kin.PaternalGrandaunt");
+                label = T("MilkCum.Kin.PaternalGrandaunt");
             else
                 return false;
             return !string.IsNullOrEmpty(label);
         }
 
         if (other.gender == Gender.Male)
-            label = T("EM.Kin.MaternalGranduncle");
+            label = T("MilkCum.Kin.MaternalGranduncle");
         else if (other.gender == Gender.Female)
-            label = T("EM.Kin.MaternalGrandaunt");
+            label = T("MilkCum.Kin.MaternalGrandaunt");
         else
             return false;
         return !string.IsNullOrEmpty(label);
@@ -592,12 +592,12 @@ public static class ChineseKinshipHelper
 
         if (siblingLink.gender == Gender.Male)
         {
-            label = T(other.gender == Gender.Female ? "EM.Kin.BrothersGranddaughter" : "EM.Kin.BrothersGrandson");
+            label = T(other.gender == Gender.Female ? "MilkCum.Kin.BrothersGranddaughter" : "MilkCum.Kin.BrothersGrandson");
             return !string.IsNullOrEmpty(label);
         }
         if (siblingLink.gender == Gender.Female)
         {
-            label = T(other.gender == Gender.Female ? "EM.Kin.SistersGranddaughter" : "EM.Kin.SistersGrandson");
+            label = T(other.gender == Gender.Female ? "MilkCum.Kin.SistersGranddaughter" : "MilkCum.Kin.SistersGrandson");
             return !string.IsNullOrEmpty(label);
         }
         return false;
@@ -634,10 +634,10 @@ public static class ChineseKinshipHelper
                 return false;
             if (isTang)
             {
-                label = T(other.gender == Gender.Female ? "EM.Kin.TangNiece" : "EM.Kin.TangNephew");
+                label = T(other.gender == Gender.Female ? "MilkCum.Kin.TangNiece" : "MilkCum.Kin.TangNephew");
                 return !string.IsNullOrEmpty(label);
             }
-            label = T(other.gender == Gender.Female ? "EM.Kin.BiaoNiece" : "EM.Kin.BiaoNephew");
+            label = T(other.gender == Gender.Female ? "MilkCum.Kin.BiaoNiece" : "MilkCum.Kin.BiaoNephew");
             return !string.IsNullOrEmpty(label);
         }
 
@@ -676,18 +676,18 @@ public static class ChineseKinshipHelper
         if (tangFromGranduncle)
         {
             if (other.gender == Gender.Male)
-                label = T(otherOlder ? "EM.Kin.TangOlderUncle" : "EM.Kin.TangYoungerUncle");
+                label = T(otherOlder ? "MilkCum.Kin.TangOlderUncle" : "MilkCum.Kin.TangYoungerUncle");
             else if (other.gender == Gender.Female)
-                label = T("EM.Kin.TangAunt");
+                label = T("MilkCum.Kin.TangAunt");
             else
                 return false;
         }
         else
         {
             if (other.gender == Gender.Male)
-                label = T(otherOlder ? "EM.Kin.BiaoOlderUncle" : "EM.Kin.BiaoYoungerUncle");
+                label = T(otherOlder ? "MilkCum.Kin.BiaoOlderUncle" : "MilkCum.Kin.BiaoYoungerUncle");
             else if (other.gender == Gender.Female)
-                label = T("EM.Kin.BiaoAunt");
+                label = T("MilkCum.Kin.BiaoAunt");
             else
                 return false;
         }
@@ -698,9 +698,9 @@ public static class ChineseKinshipHelper
     {
         bool otherOlder = IsOlderThan(other, self);
         if (other.gender == Gender.Male)
-            label = T(otherOlder ? "EM.Kin.SecondCousinOlderBrother" : "EM.Kin.SecondCousinYoungerBrother");
+            label = T(otherOlder ? "MilkCum.Kin.SecondCousinOlderBrother" : "MilkCum.Kin.SecondCousinYoungerBrother");
         else if (other.gender == Gender.Female)
-            label = T(otherOlder ? "EM.Kin.SecondCousinOlderSister" : "EM.Kin.SecondCousinYoungerSister");
+            label = T(otherOlder ? "MilkCum.Kin.SecondCousinOlderSister" : "MilkCum.Kin.SecondCousinYoungerSister");
         else
         {
             label = null;
@@ -717,12 +717,12 @@ public static class ChineseKinshipHelper
             return false;
         if (spouse.gender == Gender.Male)
         {
-            label = T(other.gender == Gender.Female ? "EM.Kin.HusbandMother" : "EM.Kin.HusbandFather");
+            label = T(other.gender == Gender.Female ? "MilkCum.Kin.HusbandMother" : "MilkCum.Kin.HusbandFather");
             return !string.IsNullOrEmpty(label);
         }
         if (spouse.gender == Gender.Female)
         {
-            label = T(other.gender == Gender.Female ? "EM.Kin.WifeMother" : "EM.Kin.WifeFather");
+            label = T(other.gender == Gender.Female ? "MilkCum.Kin.WifeMother" : "MilkCum.Kin.WifeFather");
             return !string.IsNullOrEmpty(label);
         }
         return false;
@@ -742,7 +742,7 @@ public static class ChineseKinshipHelper
     }
 
     static bool TryChildInLaw(Pawn other, out string label) =>
-        TryKeyedGender(other, "EM.Kin.SonInLaw", "EM.Kin.DaughterInLaw", null, out label);
+        TryKeyedGender(other, "MilkCum.Kin.SonInLaw", "MilkCum.Kin.DaughterInLaw", null, out label);
 
     static bool TrySiblingInLaw(Pawn self, Pawn other, out string label)
     {
@@ -756,18 +756,18 @@ public static class ChineseKinshipHelper
             if (spouse.gender == Gender.Male)
             {
                 if (other.gender == Gender.Male)
-                    label = T(otherOlderThanSpouse ? "EM.Kin.HusbandOlderBrother" : "EM.Kin.HusbandYoungerBrother");
+                    label = T(otherOlderThanSpouse ? "MilkCum.Kin.HusbandOlderBrother" : "MilkCum.Kin.HusbandYoungerBrother");
                 else if (other.gender == Gender.Female)
-                    label = T(otherOlderThanSpouse ? "EM.Kin.HusbandOlderSister" : "EM.Kin.HusbandYoungerSister");
+                    label = T(otherOlderThanSpouse ? "MilkCum.Kin.HusbandOlderSister" : "MilkCum.Kin.HusbandYoungerSister");
                 else
                     return false;
             }
             else if (spouse.gender == Gender.Female)
             {
                 if (other.gender == Gender.Male)
-                    label = T(otherOlderThanSpouse ? "EM.Kin.WifeOlderBrother" : "EM.Kin.WifeYoungerBrother");
+                    label = T(otherOlderThanSpouse ? "MilkCum.Kin.WifeOlderBrother" : "MilkCum.Kin.WifeYoungerBrother");
                 else if (other.gender == Gender.Female)
-                    label = T(otherOlderThanSpouse ? "EM.Kin.WifeOlderSister" : "EM.Kin.WifeYoungerSister");
+                    label = T(otherOlderThanSpouse ? "MilkCum.Kin.WifeOlderSister" : "MilkCum.Kin.WifeYoungerSister");
                 else
                     return false;
             }
@@ -783,9 +783,9 @@ public static class ChineseKinshipHelper
 
         bool sibOlder = IsOlderThan(sib, self);
         if (other.gender == Gender.Male)
-            label = T(sibOlder ? "EM.Kin.OlderSistersHusband" : "EM.Kin.YoungerSistersHusband");
+            label = T(sibOlder ? "MilkCum.Kin.OlderSistersHusband" : "MilkCum.Kin.YoungerSistersHusband");
         else if (other.gender == Gender.Female)
-            label = T(sibOlder ? "EM.Kin.OlderBrothersWife" : "EM.Kin.YoungerBrothersWife");
+            label = T(sibOlder ? "MilkCum.Kin.OlderBrothersWife" : "MilkCum.Kin.YoungerBrothersWife");
         else
             return false;
         return !string.IsNullOrEmpty(label);

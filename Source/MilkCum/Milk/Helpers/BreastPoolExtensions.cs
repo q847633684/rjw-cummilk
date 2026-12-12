@@ -85,7 +85,7 @@ public static class BreastPoolExtensions
         if (list == null || list.Count == 0) return;
         try
         {
-            if (!EqualMilkingSettings.rjwBreastSizeEnabled)
+            if (!MilkCumSettings.rjwBreastSizeEnabled)
             {
                 // 文档：关尺寸 → 对称双池 0.5+0.5（每对）；多对则每对各 0.5
                 float total = 0.5f * list.Count(h => h?.def != null);
@@ -95,7 +95,7 @@ public static class BreastPoolExtensions
                 rightFactor = total * geneCap;
                 return;
             }
-            float coeff = EqualMilkingSettings.rjwBreastCapacityCoefficient;
+            float coeff = MilkCumSettings.rjwBreastCapacityCoefficient;
             float totalCap = 0f;
             for (int i = 0; i < list.Count; i++)
             {
@@ -127,8 +127,8 @@ public static class BreastPoolExtensions
         {
             var list = pawn.GetBreastList();
             if (list == null || list.Count == 0) return result;
-            float coeff = EqualMilkingSettings.rjwBreastCapacityCoefficient;
-            bool useRjwSize = EqualMilkingSettings.rjwBreastSizeEnabled;
+            float coeff = MilkCumSettings.rjwBreastCapacityCoefficient;
+            bool useRjwSize = MilkCumSettings.rjwBreastSizeEnabled;
             float geneCap = pawn.GetBreastCapacityMultiplierFromGenes();
             float refCap = Mathf.Max(0.01f, PoolModelConstants.ReferenceBreastSeverityForFlow * (useRjwSize ? coeff : 1f));
             int currentPair = 0;
@@ -175,8 +175,8 @@ public static class BreastPoolExtensions
     public static float GetMilkFlowMultiplierFromConditions(this Pawn pawn, BodyPartRecord part = null)
     {
         if (pawn?.health?.hediffSet == null) return 1f;
-        if (global::MilkCum.Core.EMDefOf.EM_Mastitis == null) return 1f;
-        var mastitis = pawn.health.hediffSet.hediffs.Where(x => x.def == global::MilkCum.Core.EMDefOf.EM_Mastitis);
+        if (global::MilkCum.Core.MilkCumDefOf.MilkCum_Mastitis == null) return 1f;
+        var mastitis = pawn.health.hediffSet.hediffs.Where(x => x.def == global::MilkCum.Core.MilkCumDefOf.MilkCum_Mastitis);
         Hediff h = part == null ? mastitis.FirstOrDefault() : mastitis.FirstOrDefault(m => m.Part == part);
         if (h == null) return 1f;
         float penalty = h.Severity * 0.5f;
@@ -220,9 +220,9 @@ public static class BreastPoolExtensions
     {
         if (pawn?.genes == null || !pawn.RaceProps.Humanlike) return 1f;
         float mult = 1f;
-        if (EMDefOf.EM_Lactation_Enhanced != null && pawn.genes.HasActiveGene(EMDefOf.EM_Lactation_Enhanced))
+        if (MilkCumDefOf.MilkCum_Lactation_Enhanced != null && pawn.genes.HasActiveGene(MilkCumDefOf.MilkCum_Lactation_Enhanced))
             mult *= 1.25f;
-        if (EMDefOf.EM_Lactation_Poor != null && pawn.genes.HasActiveGene(EMDefOf.EM_Lactation_Poor))
+        if (MilkCumDefOf.MilkCum_Lactation_Poor != null && pawn.genes.HasActiveGene(MilkCumDefOf.MilkCum_Lactation_Poor))
             mult *= 0.7f;
         var bigBreasts = DefDatabase<GeneDef>.GetNamedSilentFail("rjw_genes_big_breasts");
         if (bigBreasts != null && pawn.genes.HasActiveGene(bigBreasts))
@@ -240,9 +240,9 @@ public static class BreastPoolExtensions
     public static float GetMastitisMtbGeneMultiplier(this Pawn pawn)
     {
         if (pawn?.genes == null) return 1f;
-        if (EMDefOf.EM_Mastitis_Resistant != null && pawn.genes.HasActiveGene(EMDefOf.EM_Mastitis_Resistant))
+        if (MilkCumDefOf.MilkCum_Mastitis_Resistant != null && pawn.genes.HasActiveGene(MilkCumDefOf.MilkCum_Mastitis_Resistant))
             return 2.5f;
-        if (EMDefOf.EM_Mastitis_Prone != null && pawn.genes.HasActiveGene(EMDefOf.EM_Mastitis_Prone))
+        if (MilkCumDefOf.MilkCum_Mastitis_Prone != null && pawn.genes.HasActiveGene(MilkCumDefOf.MilkCum_Mastitis_Prone))
             return 0.45f;
         return 1f;
     }
@@ -251,9 +251,9 @@ public static class BreastPoolExtensions
     public static float GetLetdownStimulusGeneMultiplier(this Pawn pawn)
     {
         if (pawn?.genes == null) return 1f;
-        if (EMDefOf.EM_Letdown_Keen != null && pawn.genes.HasActiveGene(EMDefOf.EM_Letdown_Keen))
+        if (MilkCumDefOf.MilkCum_Letdown_Keen != null && pawn.genes.HasActiveGene(MilkCumDefOf.MilkCum_Letdown_Keen))
             return 1.6f;
-        if (EMDefOf.EM_Letdown_Dull != null && pawn.genes.HasActiveGene(EMDefOf.EM_Letdown_Dull))
+        if (MilkCumDefOf.MilkCum_Letdown_Dull != null && pawn.genes.HasActiveGene(MilkCumDefOf.MilkCum_Letdown_Dull))
             return 0.45f;
         return 1f;
     }
@@ -262,9 +262,9 @@ public static class BreastPoolExtensions
     public static float GetBirthLactationGeneMultiplier(this Pawn pawn)
     {
         if (pawn?.genes == null) return 1f;
-        if (EMDefOf.EM_BirthLactation_Nurturing != null && pawn.genes.HasActiveGene(EMDefOf.EM_BirthLactation_Nurturing))
+        if (MilkCumDefOf.MilkCum_BirthLactation_Nurturing != null && pawn.genes.HasActiveGene(MilkCumDefOf.MilkCum_BirthLactation_Nurturing))
             return 1.4f;
-        if (EMDefOf.EM_BirthLactation_Depleted != null && pawn.genes.HasActiveGene(EMDefOf.EM_BirthLactation_Depleted))
+        if (MilkCumDefOf.MilkCum_BirthLactation_Depleted != null && pawn.genes.HasActiveGene(MilkCumDefOf.MilkCum_BirthLactation_Depleted))
             return 0.55f;
         return 1f;
     }
@@ -272,8 +272,8 @@ public static class BreastPoolExtensions
     /// <summary>耐受增长乘数：稳定催乳素反应基因减缓耐受上升。</summary>
     public static float GetProlactinToleranceGainGeneMultiplier(this Pawn pawn)
     {
-        if (pawn?.genes == null || EMDefOf.EM_Low_Prolactin_Tolerance == null) return 1f;
-        if (pawn.genes.HasActiveGene(EMDefOf.EM_Low_Prolactin_Tolerance))
+        if (pawn?.genes == null || MilkCumDefOf.MilkCum_Low_Prolactin_Tolerance == null) return 1f;
+        if (pawn.genes.HasActiveGene(MilkCumDefOf.MilkCum_Low_Prolactin_Tolerance))
             return 0.5f;
         return 1f;
     }
@@ -381,7 +381,7 @@ public static class BreastPoolExtensions
     /// <summary>指定侧（poolKey_L / poolKey_R）的压力系数，用于健康页因子行按侧显示。P = 该侧满度/该侧撑大容量。</summary>
     public static float GetPressureFactorForSide(this Pawn pawn, string sideKey)
     {
-        var milkComp = pawn?.CompEquallyMilkable();
+        var milkComp = pawn?.CompMilkCumMilkable();
         if (milkComp == null || string.IsNullOrEmpty(sideKey)) return 1f;
         var entries = pawn.GetBreastPoolEntries();
         if (entries.Count == 0) return 1f;
@@ -389,8 +389,8 @@ public static class BreastPoolExtensions
         if (string.IsNullOrEmpty(e.Key)) return 1f;
         float stretch = e.Capacity * milkComp.GetAdaptationCapacityMultiplier() * PoolModelConstants.StretchCapFactor;
         float fullE = milkComp.GetFullnessForKey(sideKey);
-        return EqualMilkingSettings.enablePressureFactor
-            ? EqualMilkingSettings.GetPressureFactor(fullE / Mathf.Max(0.001f, stretch))
+        return MilkCumSettings.enablePressureFactor
+            ? MilkCumSettings.GetPressureFactor(fullE / Mathf.Max(0.001f, stretch))
             : (fullE >= stretch ? 0f : 1f);
     }
 
@@ -398,7 +398,7 @@ public static class BreastPoolExtensions
     public static List<(string key, float fullness, float capacity, bool isLeft)> GetPoolEntriesForBreastHediff(this Pawn pawn, Hediff breastHediff)
     {
         var list = new List<(string key, float fullness, float capacity, bool isLeft)>();
-        if (pawn?.CompEquallyMilkable() == null || breastHediff == null) return list;
+        if (pawn?.CompMilkCumMilkable() == null || breastHediff == null) return list;
         string key = pawn.GetPoolKeyForBreastHediff(breastHediff);
         if (string.IsNullOrEmpty(key)) return list;
         return pawn.GetPoolEntriesForPoolKey(key);
@@ -426,7 +426,7 @@ public static class BreastPoolExtensions
         Pawn pawn, System.Func<BreastPoolEntry, bool> match)
     {
         var list = new List<(string key, float fullness, float capacity, bool isLeft)>();
-        var comp = pawn?.CompEquallyMilkable();
+        var comp = pawn?.CompMilkCumMilkable();
         if (comp == null || match == null) return list;
         var entries = pawn.GetBreastPoolEntries();
         if (entries.Count == 0) return list;

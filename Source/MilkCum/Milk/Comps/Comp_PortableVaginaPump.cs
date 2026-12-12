@@ -6,7 +6,7 @@ using Verse;
 
 namespace MilkCum.Milk.Comps;
 
-/// <summary>便携吸阴泵：按阴道 GirlCum 湿润产能（FluidAmount 只读）装 EM_GirlCum。见 记忆库/逻辑.md §12.17。</summary>
+/// <summary>便携吸阴泵：按阴道 GirlCum 湿润产能（FluidAmount 只读）装 MilkCum_GirlCum。见 记忆库/逻辑.md §12.17。</summary>
 [StaticConstructorOnStartup]
 public class Comp_PortableVaginaPump : Comp_PortableGenitalPumpBase
 {
@@ -14,14 +14,14 @@ public class Comp_PortableVaginaPump : Comp_PortableGenitalPumpBase
     static SexFluidDef GirlCumFluid =>
         _girlCum ??= DefDatabase<SexFluidDef>.GetNamedSilentFail("GirlCum");
 
-    protected override string AutoScribeKey => "EM.PortableVaginaPumpAuto";
-    protected override string StoredScribeKey => "EM.PortableVaginaPumpStored";
-    protected override string KeyPrefix => "EM.PortableVaginaPump";
+    protected override string AutoScribeKey => "MilkCum.PortableVaginaPumpAuto";
+    protected override string StoredScribeKey => "MilkCum.PortableVaginaPumpStored";
+    protected override string KeyPrefix => "MilkCum.PortableVaginaPump";
 
     protected override bool IsLockedPumpDef()
         => parent?.def != null
-            && EMDefOf.EM_LockedPortableVaginaPump != null
-            && parent.def == EMDefOf.EM_LockedPortableVaginaPump;
+            && MilkCumDefOf.MilkCum_LockedPortableVaginaPump != null
+            && parent.def == MilkCumDefOf.MilkCum_LockedPortableVaginaPump;
 
     static Texture2D _gizmoIcon;
     protected override Texture2D GizmoIcon =>

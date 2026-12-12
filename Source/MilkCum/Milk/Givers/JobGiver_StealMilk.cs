@@ -24,8 +24,8 @@ public class JobGiver_StealMilk : ThinkNode_JobGiver
 
     protected override Job TryGiveJob(Pawn pawn)
     {
-        if (!LactationSocialHelper.Enabled || !EqualMilkingSettings.enableMilkTheft) return null;
-        if (EMDefOf.EM_StealMilk == null || pawn?.Map == null) return null;
+        if (!LactationSocialHelper.Enabled || !MilkCumSettings.enableMilkTheft) return null;
+        if (MilkCumDefOf.MilkCum_StealMilk == null || pawn?.Map == null) return null;
         if (!pawn.IsIdleOrRecreating()) return null;
         int now = Find.TickManager.TicksGame;
         if (LastOk.TryGetValue(pawn.thingIDNumber, out int last)
@@ -39,7 +39,7 @@ public class JobGiver_StealMilk : ThinkNode_JobGiver
 
         Thing best = null;
         float bestScore = float.NegativeInfinity;
-        bool useQuality = EqualMilkingSettings.enableMilkQuality;
+        bool useQuality = MilkCumSettings.enableMilkQuality;
         foreach (Thing t in pawn.Map.listerThings.ThingsInGroup(ThingRequestGroup.FoodSourceNotPlantOrTree))
         {
             if (t == null || t.Destroyed || t.IsForbidden(pawn)) continue;
@@ -62,7 +62,7 @@ public class JobGiver_StealMilk : ThinkNode_JobGiver
         }
         if (best == null) return null;
         LastOk[pawn.thingIDNumber] = now;
-        return JobMaker.MakeJob(EMDefOf.EM_StealMilk, best);
+        return JobMaker.MakeJob(MilkCumDefOf.MilkCum_StealMilk, best);
     }
 
     static bool IsAuthorizedToConsume(Pawn consumer, Pawn producer)
@@ -73,7 +73,7 @@ public class JobGiver_StealMilk : ThinkNode_JobGiver
         // 直系：父母/子女（不含同胞）
         if (rel == PawnRelationDefOf.Parent || rel == PawnRelationDefOf.Child)
             return true;
-        var allowed = producer.CompEquallyMilkable()?.allowedConsumers;
+        var allowed = producer.CompMilkCumMilkable()?.allowedConsumers;
         return allowed != null && allowed.Contains(consumer);
     }
 

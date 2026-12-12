@@ -1,599 +1,598 @@
 <LanguageData>
-    <Equal_Milking>MilkCum</Equal_Milking>
-    <EM.ModName>MilkCum</EM.ModName>
-    <EM.ColCreature>Creature</EM.ColCreature>
-    <EM.ColCanMilk>Milkable</EM.ColCanMilk>
-    <EM.ColProduct>Product</EM.ColProduct>
-    <EM.ColYield>Yield</EM.ColYield>
-    <EM.FilterAll>All</EM.FilterAll>
-    <EM.FilterHumanlike>Humanlike</EM.FilterHumanlike>
-    <EM.FilterAnimal>Animal</EM.FilterAnimal>
-    <EM.FilterMechanoid>Mechanoid</EM.FilterMechanoid>
-    <EM.FilterMilkableOnly>Enabled</EM.FilterMilkableOnly>
-    <EM.FilterNameHint>Search name…</EM.FilterNameHint>
-    <EM.FilterCount>{0} shown</EM.FilterCount>
-    <EM.FilterEmpty>No races match this filter.</EM.FilterEmpty>
+    <MilkCum.ModName>MilkCum</MilkCum.ModName>
+    <MilkCum.ColCreature>Creature</MilkCum.ColCreature>
+    <MilkCum.ColCanMilk>Milkable</MilkCum.ColCanMilk>
+    <MilkCum.ColProduct>Product</MilkCum.ColProduct>
+    <MilkCum.ColYield>Yield</MilkCum.ColYield>
+    <MilkCum.FilterAll>All</MilkCum.FilterAll>
+    <MilkCum.FilterHumanlike>Humanlike</MilkCum.FilterHumanlike>
+    <MilkCum.FilterAnimal>Animal</MilkCum.FilterAnimal>
+    <MilkCum.FilterMechanoid>Mechanoid</MilkCum.FilterMechanoid>
+    <MilkCum.FilterMilkableOnly>Enabled</MilkCum.FilterMilkableOnly>
+    <MilkCum.FilterNameHint>Search name…</MilkCum.FilterNameHint>
+    <MilkCum.FilterCount>{0} shown</MilkCum.FilterCount>
+    <MilkCum.FilterEmpty>No races match this filter.</MilkCum.FilterEmpty>
     <!-- Main / Sub tab labels -->
-    <EM.SettingsSubtitle>Presets, pool, health and race milk table</EM.SettingsSubtitle>
-    <EM.SectionPresets>Playstyle (pick one)</EM.SectionPresets>
-    <EM.PresetsHint>Radio choice, not checkboxes. Picking one applies that full set; hover for details. You can still tweak options below.</EM.PresetsHint>
-    <EM.PresetCustomHint>Custom (manual tweaks). Pick a preset above to re-apply.</EM.PresetCustomHint>
-    <EM.Tab.General>Basics</EM.Tab.General>
-    <EM.Tab.Races>By race</EM.Tab.Races>
-    <EM.Tab.Breastfeed>Breastfeed</EM.Tab.Breastfeed>
-    <EM.Tab.HealthAndRisk>Health</EM.Tab.HealthAndRisk>
-    <EM.Tab.IntegrationAndAdvanced>Mods</EM.Tab.IntegrationAndAdvanced>
-    <EM.RjwNotActive>RJW (rim.job.world) is not active — linkage options are hidden.</EM.RjwNotActive>
-    <EM.SubTab.Milk>Milk table</EM.SubTab.Milk>
-    <EM.SubTab.MilkTags>Milk tags</EM.SubTab.MilkTags>
-    <EM.SubTab.RaceOverrides>Race overrides</EM.SubTab.RaceOverrides>
-    <EM.SubTab.Bridges>Bridges</EM.SubTab.Bridges>
-    <EM.SubTab.Fluids>Fluids</EM.SubTab.Fluids>
-    <EM.SubTab.BreastfeedOverview>Overview</EM.SubTab.BreastfeedOverview>
-    <EM.SubTab.Mastitis>Mastitis</EM.SubTab.Mastitis>
-    <EM.SubTab.DBH>DBH</EM.SubTab.DBH>
-    <EM.SubTab.ToleranceOverflow>Tolerance &amp; overflow</EM.SubTab.ToleranceOverflow>
-    <EM.SectionDesc_Mastitis>Mastitis/clog: master switch enables the mechanic; sliders set base MTB, over-fullness and hygiene risk multipliers, and humanlike/animal multipliers. Hygiene data source (DBH bar / room) is chosen in the DBH block below on this page.</EM.SectionDesc_Mastitis>
-    <EM.SectionDesc_DBH>When Dubs Bad Hygiene is installed, choose whether mastitis/clog hygiene risk uses DBH's Hygiene need (pawn hygiene bar) or vanilla room cleanliness. Checked = DBH; unchecked = room cleanliness.</EM.SectionDesc_DBH>
-    <EM.SectionDesc_ToleranceOverflow>Whether tolerance affects milk efficiency and the impact exponent; which filth def spawns when pool overflows; whether milking AI prefers fuller targets. Reference line shows pool model baselines.</EM.SectionDesc_ToleranceOverflow>
-    <EM.SectionDesc_IdentityAndMenu>Controls whether right-clicking a pawn of each type shows "Give prolactin", "Breastfeed/suckle", etc. in the float menu. Check by target identity (mechanoid/colonist/slave/prisoner/animal/misc) to reduce clutter.</EM.SectionDesc_IdentityAndMenu>
-    <EM.LifeStageBaby>Bb</EM.LifeStageBaby>
-    <EM.LifeStageChild>Ch</EM.LifeStageChild>
-    <EM.LifeStageAdult>Ad</EM.LifeStageAdult>
-    <EM.Milk_CanBeFedTip>Allow auto nursing: caregivers may auto-breastfeed this baby/young pawn. Adults only show a checkbox while that race's breastfeeding is enabled; new adults default off. Different from "Specify" (producer whitelist of who may use my milk).</EM.Milk_CanBeFedTip>
-    <EM.SectionDesc_RJW>Active when rim.job.world (RJW) is enabled. Controls lactation–breast size, sex need, post-nursing satisfaction, fertility, sex description, and post-sex milk pool boost.</EM.SectionDesc_RJW>
-    <EM.SectionDesc_BreastPool>The first option "Lactating enlarges RJW breasts" controls left/right pool capacity and flow source (on = RJW breast data, off = symmetric dual pool, both sides fill together). Below: capacity coefficient, flow multiplier, remaining days, lactation efficiency and gain. See Docs for multi-dose or larger breasts.</EM.SectionDesc_BreastPool>
-    <EM.RjwBreastSizeSectionHint>Dual-pool data source (checkbox below; check to enable):</EM.RjwBreastSizeSectionHint>
-    <EM.SubTab.IdentityAndMenu>Identity &amp; menu</EM.SubTab.IdentityAndMenu>
-    <EM.SubTab.RJW>RJW</EM.SubTab.RJW>
-    <EM.SubTab.GenesAndAdvanced>Genes &amp; advanced</EM.SubTab.GenesAndAdvanced>
-    <EM.SubTab.BreastPool>Breast &amp; pool</EM.SubTab.BreastPool>
-    <EM.BreastfeedOverviewDesc>Three layers: (1) this page — race feed targets; (2) Milk table — Can be fed; (3) Specify — self hand/machine and others suckle / hand / machine / eat. Industrial milking uses hand/machine lists; suckling uses suckle list.</EM.BreastfeedOverviewDesc>
-    <EM.LactationExtraNutritionFactor>Lactation extra hunger: {0} (0=off, 150=1:1, 300=double)</EM.LactationExtraNutritionFactor>
-    <EM.LactatingGain>Lactating gain (Consciousness / Manipulation / Moving)</EM.LactatingGain>
-    <EM.LactatingGainDesc>When enabled, drug-induced lactation gives a small bonus. Percentage sets strength (0-20%).</EM.LactatingGainDesc>
-    <EM.LactatingGainPercent>Gain offset: {0}</EM.LactatingGainPercent>
-    <EM.LactatingEfficiencyMultiplier>Milking &amp; nursing yield multiplier: {0}</EM.LactatingEfficiencyMultiplier>
-    <EM.LactatingEfficiencyMultiplierDesc>Flat multiplier for milk from one milking or one nursing/suckling (default 1.0). It does not stack with Lactating severity. Yield rate is driven by severity. Does not change how fast the pool fills.</EM.LactatingEfficiencyMultiplierDesc>
-    <EM.ProducerRestrictionsColumnTip>Top: self hand/machine milking. Table: suckle, hand milk, machine milk, eat products (milk &amp; cum share eat). Different from "Can be fed" on the baby.</EM.ProducerRestrictionsColumnTip>
-    <EM.MilkFullnessColumnTip>Fullness vs base+adapted capacity; can exceed 100% while stretching (up to ~120%).</EM.MilkFullnessColumnTip>
-    <EM.ProducerRestrictionsTitle>{0}'s restrictions</EM.ProducerRestrictionsTitle>
-    <EM.WhoCanSuckleFromMe>Who can suckle my milk</EM.WhoCanSuckleFromMe>
-    <EM.WhoCanSuckleFromMeDefault>First open pre-fills children and partner on suckle only; clearing does not auto-refill. Hand/machine/eat are never pre-filled. Candidates follow Settings → Breastfeed for suckle.</EM.WhoCanSuckleFromMeDefault>
-    <EM.RestrictSelfHand>Self · hand</EM.RestrictSelfHand>
-    <EM.RestrictSelfHandTip>Allow this pawn to milk themselves by hand (no milking bench).</EM.RestrictSelfHandTip>
-    <EM.RestrictSelfHandArmbinderTip>Armbinder / blocked hands: self hand milking is unavailable (whitelist kept).</EM.RestrictSelfHandArmbinderTip>
-    <EM.RestrictSelfHandLockedTip>Locked breast pump sealed off and no matching Holokey: self hand milking unavailable (whitelist kept).</EM.RestrictSelfHandLockedTip>
-    <EM.RestrictSelfMachine>Self · machine</EM.RestrictSelfMachine>
-    <EM.RestrictSelfMachineTip>Allow self-milking at a milking bench. With hand also on: only use a bench within ~28 cells, else hand. Machine-only: any reachable bench on the map.</EM.RestrictSelfMachineTip>
-    <EM.RestrictSelfMachineLockedTip>Locked breast pump sealed off and no matching Holokey: self machine milking unavailable (whitelist kept).</EM.RestrictSelfMachineLockedTip>
-    <EM.RestrictSelfMachineKeyTip>Matching Holokey held: can unlock for self machine milking.</EM.RestrictSelfMachineKeyTip>
-    <EM.RestrictOtherNoKeyTip>Target breasts are locked; this pawn has no matching Holokey.</EM.RestrictOtherNoKeyTip>
-    <EM.RestrictOtherHasKeyTip>Holds a matching Holokey.</EM.RestrictOtherHasKeyTip>
-    <EM.RestrictLockedKeepWhitelistTip>Locked by gear; underlying whitelist entry is kept.</EM.RestrictLockedKeepWhitelistTip>
-    <EM.RestrictUnifiedHintShort>Suckle / hand / machine / eat (eat empty=self only). Hover for details.</EM.RestrictUnifiedHintShort>
-    <EM.RestrictUnifiedHintCumShort>Who may eat cum products (empty=self only). Hover for details.</EM.RestrictUnifiedHintCumShort>
-    <EM.RestrictUnifiedHintBothShort>Milk columns + who may eat milk/cum products (empty=self only). Hover for details.</EM.RestrictUnifiedHintBothShort>
-    <EM.RestrictUnifiedHint>Columns: suckle (mouth), hand milk, machine milk, eat products. Eat defaults unchecked (empty = self only); milk and cum share that list. Self hand/machine are the two checks above the table.</EM.RestrictUnifiedHint>
-    <EM.RestrictUnifiedHintCum>Cum products: who may eat them. Default unchecked = self only. Same list field as milk products.</EM.RestrictUnifiedHintCum>
-    <EM.RestrictUnifiedHintBoth>Has breasts and orgasm-fluid genitals: milk columns plus one shared eat list for milk and cum products. Empty = self only.</EM.RestrictUnifiedHintBoth>
-    <EM.RestrictColRelation>Relation</EM.RestrictColRelation>
-    <EM.RestrictColRelationTip>Kinship to this producer. Children/spouse are pre-checked on suckle the first time (not hand/machine/eat).</EM.RestrictColRelationTip>
-    <EM.RestrictRelNone>None</EM.RestrictRelNone>
-    <EM.RestrictColSuckle>Suckle</EM.RestrictColSuckle>
-    <EM.RestrictColHand>Hand</EM.RestrictColHand>
-    <EM.RestrictColHandTip>Who may milk this producer by hand.</EM.RestrictColHandTip>
-    <EM.RestrictColMachine>Machine</EM.RestrictColMachine>
-    <EM.RestrictColMachineTip>Who may milk at a milking bench. With hand also checked: only a bench within ~28 cells of the producer, else hand. Machine-only: any reachable bench.</EM.RestrictColMachineTip>
-    <EM.RestrictColConsume>Eat</EM.RestrictColConsume>
-    <EM.RestrictColConsumeCum>Eat cum</EM.RestrictColConsumeCum>
-    <EM.RestrictColConsumeBoth>Eat milk/cum</EM.RestrictColConsumeBoth>
-    <EM.RestrictColBothPartsTip>Also has orgasm-fluid genitals: eat list covers milk and cum products.</EM.RestrictColBothPartsTip>
-    <EM.RestrictFilterAll>All</EM.RestrictFilterAll>
-    <EM.RestrictFilterHumanlike>Humanlike</EM.RestrictFilterHumanlike>
-    <EM.RestrictFilterAnimal>Animal</EM.RestrictFilterAnimal>
-    <EM.RestrictFilterMechanoid>Mechanoid</EM.RestrictFilterMechanoid>
-    <EM.RestrictFilterChecked>Checked only</EM.RestrictFilterChecked>
-    <EM.RestrictRoleColonist>colonist</EM.RestrictRoleColonist>
-    <EM.RestrictRolePrisoner>prisoner</EM.RestrictRolePrisoner>
-    <EM.RestrictRoleSlave>slave</EM.RestrictRoleSlave>
-    <EM.RestrictColSelectAll>Select all (filtered)</EM.RestrictColSelectAll>
-    <EM.RestrictColClearAll>Clear column (filtered)</EM.RestrictColClearAll>
-    <EM.RestrictColBulkTip>Click header: select all / clear this column for current filter rows.</EM.RestrictColBulkTip>
-    <EM.RestrictEmpty>No matches. Try another chip or clear search; or enable target types under Settings → Breastfeed.</EM.RestrictEmpty>
-    <EM.RestrictColSelfHandShort>H</EM.RestrictColSelfHandShort>
-    <EM.RestrictColSelfMachineShort>M</EM.RestrictColSelfMachineShort>
-    <EM.RestrictColSelfTip>Self: hand {0} · machine {1}</EM.RestrictColSelfTip>
-    <EM.RestrictColOn>on</EM.RestrictColOn>
-    <EM.RestrictColOff>off</EM.RestrictColOff>
-    <EM.RestrictColEmpty>empty</EM.RestrictColEmpty>
-    <EM.RestrictColSep>·</EM.RestrictColSep>
-    <EM.RestrictColPartSuckle>S{0}</EM.RestrictColPartSuckle>
-    <EM.RestrictColPartHand>H{0}</EM.RestrictColPartHand>
-    <EM.RestrictColPartMachine>M{0}</EM.RestrictColPartMachine>
-    <EM.RestrictColPartEat>E{0}</EM.RestrictColPartEat>
-    <EM.RestrictColSummaryTip>Others: suckle {0} · hand {1} · machine {2} · eat {3} (eat empty = self only). Click to edit.</EM.RestrictColSummaryTip>
-    <EM.RestrictColSummaryEatOnlyTip>Eat-products list: {0} (empty = self only). Click to edit.</EM.RestrictColSummaryEatOnlyTip>
-    <EM.RestrictColSummaryEatOnlyCumTip>Eat-cum list: {0} (empty = self only). Click to edit.</EM.RestrictColSummaryEatOnlyCumTip>
-    <EM.FailNotOnMilkList>You are not on {0}'s hand/machine milk list (Milk table → Specify).</EM.FailNotOnMilkList>
-    <EM.FailPoorMilkForBaby>Poor-quality milk cannot be fed to babies or children.</EM.FailPoorMilkForBaby>
-    <EM.FailNoMilkingMachine>No reachable milking bench (only machine milking is allowed for this target).</EM.FailNoMilkingMachine>
-    <EM.WhoCanUseMyMilkProducts>Who can eat my milk products</EM.WhoCanUseMyMilkProducts>
-    <EM.WhoCanUseMyMilkProductsDefault>Default unchecked = self only. Checked humanlikes may eat milk or milk-made food. Animals/mechs are not listed.</EM.WhoCanUseMyMilkProductsDefault>
-    <EM.WhoCanUseMyCumProducts>Who can eat my cum products</EM.WhoCanUseMyCumProducts>
-    <EM.WhoCanUseMyCumProductsDefault>Default unchecked = self only. Checked humanlikes may eat cum products. Shares the milk-products list; no animals/mechs.</EM.WhoCanUseMyCumProductsDefault>
-    <EM.WhoCanUseMyBothProducts>Who can eat my milk/cum products</EM.WhoCanUseMyBothProducts>
-    <EM.WhoCanUseMyBothProductsDefault>Default unchecked = self only. One shared list for milk and cum products. Animals/mechs are not listed.</EM.WhoCanUseMyBothProductsDefault>
-    <EM.ProducerRestrictionsHint>Specify window: self hand/machine; others suckle / hand / machine / eat products. Open from the Milk table "Specify" column.</EM.ProducerRestrictionsHint>
-    <EM.DrugRoleHint>To enter lactation: Prolactin or Lucilactin. To boost milk output when already lactating: Galactogogues.</EM.DrugRoleHint>
-    <EM.AnimalAdultFemaleAlwaysLactating>Animals: adult females always lactating</EM.AnimalAdultFemaleAlwaysLactating>
-    <EM.MenuProlactinShow>Menu: show give prolactin to {0}</EM.MenuProlactinShow>
-    <EM.RjwBreastSize>Lactating enlarges RJW breasts</EM.RjwBreastSize>
-    <EM.RjwBreastSizeDesc>When on: pool capacity/flow use RJW breast Severity × coefficient and Comp fluid multiplier; lactating adds a virtual +0.15 severity for capacity only (does not rewrite RJW Hediff). When off: still requires breasts, but each pair uses a fixed 0.5+0.5 symmetric dual pool.</EM.RjwBreastSizeDesc>
-    <EM.RjwBreastCapacityCoefficient>Breast capacity coefficient: {0}</EM.RjwBreastCapacityCoefficient>
-    <EM.RjwBreastCapacityCoefficientDescLong>Left/right pool capacity = RJW breast Severity × this value; total capacity = left + right. Higher = larger pool, longer to fill; default 2 with Severity 0.5 gives total capacity 2. See Docs.</EM.RjwBreastCapacityCoefficientDescLong>
-    <EM.DefaultFlowMultiplierForHumanlikeDescLong>Global multiplier for milk flow (pool units/day). With capacity and baseline days, determines fill time and remaining days for a single dose. Default 2 ≈ single dose fills in ~1 game day.</EM.DefaultFlowMultiplierForHumanlikeDescLong>
-    <EM.BaselineMilkDurationDays>Drug-induced baseline days: {0}</EM.BaselineMilkDurationDays>
-    <EM.BaselineMilkDurationDaysDesc>Weaning reserve written by one ordinary prolactin dose when there is no effective emptying. Default 7. Regular emptying keeps lactation going and does not spend this reserve.</EM.BaselineMilkDurationDaysDesc>
-    <EM.BirthInducedMilkDurationDays>Birth-induced baseline days: {0}</EM.BirthInducedMilkDurationDays>
-    <EM.BirthInducedMilkDurationDaysDesc>Weaning reserve written or added at birth. Default 10. Regular emptying keeps lactation going after birth.</EM.BirthInducedMilkDurationDaysDesc>
-    <EM.BreastPoolParamsHint>Capacity, fill time and remaining days are determined by the sliders above; see parameter table and breast capacity doc.</EM.BreastPoolParamsHint>
-    <EM.BreastPoolParamsInToleranceHint>Drug/birth baseline days, capacity and flow are under the Basics tab (Breast &amp; pool section).</EM.BreastPoolParamsInToleranceHint>
-    <EM.EnableCumMilkPhysiologyLoop>Cum × Milk physiology loop</EM.EnableCumMilkPhysiologyLoop>
-    <EM.EnableCumMilkPhysiologyLoopDesc>When on: Cumflation/cumstuffed briefly boosts milk flow and letdown; long high pool pressure slowly raises Need_Sex via RJW lust integration. Default on.</EM.EnableCumMilkPhysiologyLoopDesc>
-    <EM.EnableLactationSocial>Lactation social &amp; room ambience</EM.EnableLactationSocial>
-    <EM.EnableLactationSocialDesc>Cozy vs industrial rooms, partner comfort, emergency wet-nurse, lactating chat, breast care, nursing attachment, and lactation-distress breaks. Default on.</EM.EnableLactationSocialDesc>
-    <EM.AllowEmergencyWetNursing>Allow emergency wet-nursing</EM.AllowEmergencyWetNursing>
-    <EM.AllowEmergencyWetNursingDesc>When a baby's mother is downed, badly hurt, or off-map, a friendly lactating colonist may step in. Still respects autofeed/whitelist rules where applicable. Default on.</EM.AllowEmergencyWetNursingDesc>
-    <EM.EnableMilkTheft>Allow sneaky milk sips</EM.EnableMilkTheft>
-    <EM.EnableMilkTheftDesc>Gourmands, starving pawns, or lactation-quirk pawns may occasionally sneak a sip of high-quality stamped milk when unobserved. Default on.</EM.EnableMilkTheftDesc>
-    <EM.RjwLustFromNursing>Nursing adds lust (Need_Sex)</EM.RjwLustFromNursing>
-    <EM.RjwLustFromNursingDesc>After nursing, mother and baby gain sex need satisfaction.</EM.RjwLustFromNursingDesc>
-    <EM.RjwSexNeedLactatingBonus>Lactating boosts sex need over time</EM.RjwSexNeedLactatingBonus>
-    <EM.RjwSexNeedLactatingBonusDesc>While lactating, small periodic bonus to Need_Sex.</EM.RjwSexNeedLactatingBonusDesc>
-    <EM.RjwSexSatisfactionAfterNursing>Sex after nursing gives extra satisfaction</EM.RjwSexSatisfactionAfterNursing>
-    <EM.RjwSexSatisfactionAfterNursingDesc>Sex shortly after nursing gives additional Need_Sex.</EM.RjwSexSatisfactionAfterNursingDesc>
-    <EM.RjwLactationFertility>Lactation fertility: {0}</EM.RjwLactationFertility>
-    <EM.RjwLactationFertilityDesc>Simple and Ranch: RJW fertility is multiplied by this while lactating (0-1), default 85%. While lactation is maintained, fertility is suppressed further, then recovers as the weaning reserve falls. Realistic uses 5% while maintained and recovers as the reserve falls; this slider does nothing.</EM.RjwLactationFertilityDesc>
-    <EM.RjwLactationFertilityRealisticHint>Fertility currently follows the lactation stage. This slider has no effect.</EM.RjwLactationFertilityRealisticHint>
-    <EM.SectionModules>Modules</EM.SectionModules>
-    <EM.SectionModulesDesc>Presets toggle these modules. Dependent options stay unavailable while a module is off.</EM.SectionModulesDesc>
-    <EM.EnablePressureFactor>Pressure soft suppression</EM.EnablePressureFactor>
-    <EM.EnablePressureFactorDesc>Smoothly lowers flow as fullness rises, with a floor when full.</EM.EnablePressureFactorDesc>
-    <EM.EnableLetdownReflex>Letdown reflex</EM.EnableLetdownReflex>
-    <EM.EnableLetdownReflexDesc>Milking and suckling raise that side's letdown reflex, which then decays.</EM.EnableLetdownReflexDesc>
-    <EM.EnableInflammationModel>Inflammation</EM.EnableInflammationModel>
-    <EM.EnableInflammationModelDesc>Updates inflammation from fullness, injury and hygiene, and can trigger mastitis when high.</EM.EnableInflammationModelDesc>
-    <EM.EnableTissueAdaptation>Tissue adaptation</EM.EnableTissueAdaptation>
-    <EM.EnableTissueAdaptationDesc>Expands capacity after prolonged fullness and shrinks it after prolonged emptiness.</EM.EnableTissueAdaptationDesc>
-    <EM.EnableMilkQuality>Milk quality</EM.EnableMilkQuality>
-    <EM.EnableMilkQualityDesc>Computes milk quality from hunger and inflammation, and affects mastitis threshold, eating mood and feeding choice.</EM.EnableMilkQualityDesc>
-    <EM.EnableToleranceDynamic>Dynamic tolerance</EM.EnableToleranceDynamic>
-    <EM.EnableToleranceDynamicDesc>Accumulates tolerance from lactation intensity and lets it fall over time.</EM.EnableToleranceDynamicDesc>
-    <EM.RjwLactatingInSexDesc>Show lactating in sex interactions</EM.RjwLactatingInSexDesc>
-    <EM.RjwLactatingInSexDescDesc>Lactating pawns may get different RJW sex descriptions.</EM.RjwLactatingInSexDescDesc>
-    <EM.RjwSexAddsLactationBoost>Sex adds lactation pool boost</EM.RjwSexAddsLactationBoost>
-    <EM.RjwSexAddsLactationBoostDesc>When enabled, lactating pawns who have sex gain a small weaning-reserve increase. Race multiplier only; not discounted by tolerance.</EM.RjwSexAddsLactationBoostDesc>
-    <EM.RjwSexLactationBoostDeltaS>Sex lactation Δs: {0}</EM.RjwSexLactationBoostDeltaS>
-    <EM.UseDubsBadHygieneForMastitis>Use DBH Hygiene need for mastitis risk</EM.UseDubsBadHygieneForMastitis>
-    <EM.UseDubsBadHygieneForMastitisDesc>When enabled, low Hygiene (from Dubs Bad Hygiene) increases mastitis/clog risk. When disabled, room cleanliness is used instead. If Hygiene NeedDef is missing, room cleanliness is used automatically.</EM.UseDubsBadHygieneForMastitisDesc>
-    <EM.DbhActiveSource>Active hygiene source: {0}</EM.DbhActiveSource>
-    <EM.DbhSource_Need>DBH Hygiene bar</EM.DbhSource_Need>
-    <EM.DbhSource_Room>Room cleanliness</EM.DbhSource_Room>
-    <EM.DbhSource_FallbackRoom>Room cleanliness (DBH NeedDef not found)</EM.DbhSource_FallbackRoom>
-    <EM.DbhNeedMissingHint>Hygiene NeedDef was not found — mastitis hygiene falls back to room cleanliness even if the checkbox is on.</EM.DbhNeedMissingHint>
-    <EM.DbhMtbHygieneThresholdHint>Note: simple mastitis MTB only counts hygiene when risk ≥ 0.4; realistic inflammation uses continuous hygiene. Full-pool pressure on I only accumulates after ~1 day continuously full without milking.</EM.DbhMtbHygieneThresholdHint>
-    <EM.AllowMastitis>Allow mastitis / clog risk</EM.AllowMastitis>
-    <EM.AllowMastitisDesc>When disabled, mastitis will not be triggered by full pool, hygiene or injury.</EM.AllowMastitisDesc>
-    <EM.MastitisBaseMtbDays>Mastitis base MTB (days): {0}</EM.MastitisBaseMtbDays>
-    <EM.OverFullnessRiskMultiplier>Over-fullness risk multiplier: {0}</EM.OverFullnessRiskMultiplier>
-    <EM.HygieneRiskMultiplier>Hygiene risk multiplier: {0}</EM.HygieneRiskMultiplier>
-    <EM.MastitisMtbDaysMultiplierHumanlike>Humanlike mastitis MTB multiplier: {0}</EM.MastitisMtbDaysMultiplierHumanlike>
-    <EM.MastitisMtbDaysMultiplierHumanlikeDesc>Multiply base mastitis MTB for humanlike pawns. &gt;1 = less frequent mastitis.</EM.MastitisMtbDaysMultiplierHumanlikeDesc>
-    <EM.MastitisMtbDaysMultiplierAnimal>Animal mastitis MTB multiplier: {0}</EM.MastitisMtbDaysMultiplierAnimal>
-    <EM.MastitisMtbDaysMultiplierAnimalDesc>Multiply base mastitis MTB for non-humanlike (animals). Used when animal mastitis is enabled.</EM.MastitisMtbDaysMultiplierAnimalDesc>
-    <EM.AllowToleranceAffectMilk>Tolerance affects milk efficiency</EM.AllowToleranceAffectMilk>
-    <EM.AllowToleranceAffectMilkDesc>When disabled, prolactin tolerance does not discount weaning-reserve days written by drugs (E_tol = 1).</EM.AllowToleranceAffectMilkDesc>
-    <EM.ToleranceFlowImpactExponent>Tolerance impact exponent: {0}</EM.ToleranceFlowImpactExponent>
-    <EM.OverflowFilthSection>Overflow filth</EM.OverflowFilthSection>
-    <EM.OverflowFilthDefName>Filth def name when pool overflows</EM.OverflowFilthDefName>
-    <EM.BaselineMilkDurationReference>Reference: drug-induced reserve {0} days, birth-induced reserve {1} days.</EM.BaselineMilkDurationReference>
-    <EM.AiPreferHighFullnessTargets>Prioritize fuller targets when milking</EM.AiPreferHighFullnessTargets>
-    <EM.AiPreferHighFullnessTargetsDesc>When enabled, colonists will prefer to milk pawns with higher pool fullness first (reduces overflow risk).</EM.AiPreferHighFullnessTargetsDesc>
-    <EM.RaceOverridesSection>Race overrides (whitelist / blacklist)</EM.RaceOverridesSection>
-    <EM.RaceCanAlwaysLactate>Races that can always lactate (defName, comma-separated)</EM.RaceCanAlwaysLactate>
-    <EM.RaceCannotLactate>Races that cannot lactate (defName, comma-separated)</EM.RaceCannotLactate>
-    <EM.DefaultFlowMultiplierForHumanlike>Flow multiplier: {0}</EM.DefaultFlowMultiplierForHumanlike>
-    <EM.DevModeLactationPanel>Lactation status (DevMode, selected pawn)</EM.DevModeLactationPanel>
-    <EM.DevModeNoPawnSelected>No pawn selected. Select a pawn in-game to see L, pool L/R, E, hygiene risk, overflow.</EM.DevModeNoPawnSelected>
-    <EM.DevModeNotLactating>{0} is not lactating (no MilkCum lactation hediff).</EM.DevModeNotLactating>
-    <EM.DevModeNoGame>Not in play. Open a save to see selected pawn lactation info.</EM.DevModeNoGame>
-    <EM.PresetSimple>Simple</EM.PresetSimple>
-    <EM.PresetSimpleDesc>Recommended default. Dual-pool lactation on; complex realism (pressure, letdown, inflammation, etc.) and extra thoughts off. Best for getting started.</EM.PresetSimpleDesc>
-    <EM.PresetSimpleApplied>Applied Simple preset.</EM.PresetSimpleApplied>
-    <EM.PresetRealistic>Realistic</EM.PresetRealistic>
-    <EM.PresetRealisticDesc>Full lactation realism: pressure, letdown, inflammation, tissue adaptation, milk quality, tolerance, and more. Use when you want the detailed sim.</EM.PresetRealisticDesc>
-    <EM.PresetRealisticApplied>Applied Realistic preset.</EM.PresetRealisticApplied>
-    <EM.PresetRanch>Ranch</EM.PresetRanch>
-    <EM.PresetRanchDesc>Industrial milking: keeps systems simple, prefers milking fuller pools, allows animal mastitis. Good with milking stations and pipes.</EM.PresetRanchDesc>
-    <EM.PresetRanchApplied>Applied Ranch preset.</EM.PresetRanchApplied>
-    <EM.AlertNearOverflowLabel>Near milk overflow</EM.AlertNearOverflowLabel>
-    <EM.AlertNearOverflowDesc>These colonists are near full pool, engorged, or have elevated mastitis risk — milk soon, improve hygiene, or treat.</EM.AlertNearOverflowDesc>
-    <EM.AlertPipeDisconnectedLabel>Milking station not piped</EM.AlertPipeDisconnectedLabel>
-    <EM.AlertPipeDisconnectedDesc>Colony animals are lactating, but these milking stations are not connected to a milk pipe storage. Animal milk can go into the pipe network when connected.</EM.AlertPipeDisconnectedDesc>
-    <EM.ProlactinPoolDesc>Raises lactation severity, and adds weaning reserve (weaning reserve is discounted by tolerance E_tol). Regular emptying maintains lactation. Does not by itself grant permanent lactation. Stacks with tolerance/addiction as chemical.</EM.ProlactinPoolDesc>
-    <EM.LucilactinPoolDesc>Four times the base prolactin effect. High dose, longer weaning reserve, and not discounted by tolerance. Causes addiction directly and needs regular doses to meet the need.</EM.LucilactinPoolDesc>
-    <EM.MilkQualityValueFactor>market ×{0}</EM.MilkQualityValueFactor>
-    <EM.MilkQualityLabelGood>quality {0}</EM.MilkQualityLabelGood>
-    <EM.MilkQualityLabelPoor>poor {0}</EM.MilkQualityLabelPoor>
-    <EM.AllowAnimalMastitis>Allow animal mastitis</EM.AllowAnimalMastitis>
-    <EM.AllowAnimalMastitisDesc>When on, lactating animals can roll mastitis (uses animal MTB multiplier). Off by default.</EM.AllowAnimalMastitisDesc>
-    <EM.RjwSexBoostLetdown>Sex boosts letdown reflex (R only)</EM.RjwSexBoostLetdown>
-    <EM.RjwSexBoostLetdownDesc>After sex, temporarily raise letdown reflex R on all breast sides. Does not change weaning reserve. Requires Letdown Reflex enabled.</EM.RjwSexBoostLetdownDesc>
-    <EM.MilkOverflowMote>Milk overflow</EM.MilkOverflowMote>
-    <EM.FullPoolLetterTitle>Needs milking</EM.FullPoolLetterTitle>
-    <EM.FullPoolLetterText>{0} has been at full milk pool for over a day; consider milking to avoid discomfort or overflow.</EM.FullPoolLetterText>
-    <EM.AlertLactatingButFluidZero>Lactating but RJW breast fluid multiplier 0; use Dev Mode, RJW: Edit parts.</EM.AlertLactatingButFluidZero>
+    <MilkCum.SettingsSubtitle>Presets, pool, health and race milk table</MilkCum.SettingsSubtitle>
+    <MilkCum.SectionPresets>Playstyle (pick one)</MilkCum.SectionPresets>
+    <MilkCum.PresetsHint>Radio choice, not checkboxes. Picking one applies that full set; hover for details. You can still tweak options below.</MilkCum.PresetsHint>
+    <MilkCum.PresetCustomHint>Custom (manual tweaks). Pick a preset above to re-apply.</MilkCum.PresetCustomHint>
+    <MilkCum.Tab.General>Basics</MilkCum.Tab.General>
+    <MilkCum.Tab.Races>By race</MilkCum.Tab.Races>
+    <MilkCum.Tab.Breastfeed>Breastfeed</MilkCum.Tab.Breastfeed>
+    <MilkCum.Tab.HealthAndRisk>Health</MilkCum.Tab.HealthAndRisk>
+    <MilkCum.Tab.IntegrationAndAdvanced>Mods</MilkCum.Tab.IntegrationAndAdvanced>
+    <MilkCum.RjwNotActive>RJW (rim.job.world) is not active — linkage options are hidden.</MilkCum.RjwNotActive>
+    <MilkCum.SubTab.Milk>Milk table</MilkCum.SubTab.Milk>
+    <MilkCum.SubTab.MilkTags>Milk tags</MilkCum.SubTab.MilkTags>
+    <MilkCum.SubTab.RaceOverrides>Race overrides</MilkCum.SubTab.RaceOverrides>
+    <MilkCum.SubTab.Bridges>Bridges</MilkCum.SubTab.Bridges>
+    <MilkCum.SubTab.Fluids>Fluids</MilkCum.SubTab.Fluids>
+    <MilkCum.SubTab.BreastfeedOverview>Overview</MilkCum.SubTab.BreastfeedOverview>
+    <MilkCum.SubTab.Mastitis>Mastitis</MilkCum.SubTab.Mastitis>
+    <MilkCum.SubTab.DBH>DBH</MilkCum.SubTab.DBH>
+    <MilkCum.SubTab.ToleranceOverflow>Tolerance &amp; overflow</MilkCum.SubTab.ToleranceOverflow>
+    <MilkCum.SectionDesc_Mastitis>Mastitis/clog: master switch enables the mechanic; sliders set base MTB, over-fullness and hygiene risk multipliers, and humanlike/animal multipliers. Hygiene data source (DBH bar / room) is chosen in the DBH block below on this page.</MilkCum.SectionDesc_Mastitis>
+    <MilkCum.SectionDesc_DBH>When Dubs Bad Hygiene is installed, choose whether mastitis/clog hygiene risk uses DBH's Hygiene need (pawn hygiene bar) or vanilla room cleanliness. Checked = DBH; unchecked = room cleanliness.</MilkCum.SectionDesc_DBH>
+    <MilkCum.SectionDesc_ToleranceOverflow>Whether tolerance affects milk efficiency and the impact exponent; which filth def spawns when pool overflows; whether milking AI prefers fuller targets. Reference line shows pool model baselines.</MilkCum.SectionDesc_ToleranceOverflow>
+    <MilkCum.SectionDesc_IdentityAndMenu>Controls whether right-clicking a pawn of each type shows "Give prolactin", "Breastfeed/suckle", etc. in the float menu. Check by target identity (mechanoid/colonist/slave/prisoner/animal/misc) to reduce clutter.</MilkCum.SectionDesc_IdentityAndMenu>
+    <MilkCum.LifeStageBaby>Bb</MilkCum.LifeStageBaby>
+    <MilkCum.LifeStageChild>Ch</MilkCum.LifeStageChild>
+    <MilkCum.LifeStageAdult>Ad</MilkCum.LifeStageAdult>
+    <MilkCum.Milk_CanBeFedTip>Allow auto nursing: caregivers may auto-breastfeed this baby/young pawn. Adults only show a checkbox while that race's breastfeeding is enabled; new adults default off. Different from "Specify" (producer whitelist of who may use my milk).</MilkCum.Milk_CanBeFedTip>
+    <MilkCum.SectionDesc_RJW>Active when rim.job.world (RJW) is enabled. Controls lactation–breast size, sex need, post-nursing satisfaction, fertility, sex description, and post-sex milk pool boost.</MilkCum.SectionDesc_RJW>
+    <MilkCum.SectionDesc_BreastPool>The first option "Lactating enlarges RJW breasts" controls left/right pool capacity and flow source (on = RJW breast data, off = symmetric dual pool, both sides fill together). Below: capacity coefficient, flow multiplier, remaining days, lactation efficiency and gain. See Docs for multi-dose or larger breasts.</MilkCum.SectionDesc_BreastPool>
+    <MilkCum.RjwBreastSizeSectionHint>Dual-pool data source (checkbox below; check to enable):</MilkCum.RjwBreastSizeSectionHint>
+    <MilkCum.SubTab.IdentityAndMenu>Identity &amp; menu</MilkCum.SubTab.IdentityAndMenu>
+    <MilkCum.SubTab.RJW>RJW</MilkCum.SubTab.RJW>
+    <MilkCum.SubTab.GenesAndAdvanced>Genes &amp; advanced</MilkCum.SubTab.GenesAndAdvanced>
+    <MilkCum.SubTab.BreastPool>Breast &amp; pool</MilkCum.SubTab.BreastPool>
+    <MilkCum.BreastfeedOverviewDesc>Three layers: (1) this page — race feed targets; (2) Milk table — Can be fed; (3) Specify — self hand/machine and others suckle / hand / machine / eat. Industrial milking uses hand/machine lists; suckling uses suckle list.</MilkCum.BreastfeedOverviewDesc>
+    <MilkCum.LactationExtraNutritionFactor>Lactation extra hunger: {0} (0=off, 150=1:1, 300=double)</MilkCum.LactationExtraNutritionFactor>
+    <MilkCum.LactatingGain>Lactating gain (Consciousness / Manipulation / Moving)</MilkCum.LactatingGain>
+    <MilkCum.LactatingGainDesc>When enabled, drug-induced lactation gives a small bonus. Percentage sets strength (0-20%).</MilkCum.LactatingGainDesc>
+    <MilkCum.LactatingGainPercent>Gain offset: {0}</MilkCum.LactatingGainPercent>
+    <MilkCum.LactatingEfficiencyMultiplier>Milking &amp; nursing yield multiplier: {0}</MilkCum.LactatingEfficiencyMultiplier>
+    <MilkCum.LactatingEfficiencyMultiplierDesc>Flat multiplier for milk from one milking or one nursing/suckling (default 1.0). It does not stack with Lactating severity. Yield rate is driven by severity. Does not change how fast the pool fills.</MilkCum.LactatingEfficiencyMultiplierDesc>
+    <MilkCum.ProducerRestrictionsColumnTip>Top: self hand/machine milking. Table: suckle, hand milk, machine milk, eat products (milk &amp; cum share eat). Different from "Can be fed" on the baby.</MilkCum.ProducerRestrictionsColumnTip>
+    <MilkCum.MilkFullnessColumnTip>Fullness vs base+adapted capacity; can exceed 100% while stretching (up to ~120%).</MilkCum.MilkFullnessColumnTip>
+    <MilkCum.ProducerRestrictionsTitle>{0}'s restrictions</MilkCum.ProducerRestrictionsTitle>
+    <MilkCum.WhoCanSuckleFromMe>Who can suckle my milk</MilkCum.WhoCanSuckleFromMe>
+    <MilkCum.WhoCanSuckleFromMeDefault>First open pre-fills children and partner on suckle only; clearing does not auto-refill. Hand/machine/eat are never pre-filled. Candidates follow Settings → Breastfeed for suckle.</MilkCum.WhoCanSuckleFromMeDefault>
+    <MilkCum.RestrictSelfHand>Self · hand</MilkCum.RestrictSelfHand>
+    <MilkCum.RestrictSelfHandTip>Allow this pawn to milk themselves by hand (no milking bench).</MilkCum.RestrictSelfHandTip>
+    <MilkCum.RestrictSelfHandArmbinderTip>Armbinder / blocked hands: self hand milking is unavailable (whitelist kept).</MilkCum.RestrictSelfHandArmbinderTip>
+    <MilkCum.RestrictSelfHandLockedTip>Locked breast pump sealed off and no matching Holokey: self hand milking unavailable (whitelist kept).</MilkCum.RestrictSelfHandLockedTip>
+    <MilkCum.RestrictSelfMachine>Self · machine</MilkCum.RestrictSelfMachine>
+    <MilkCum.RestrictSelfMachineTip>Allow self-milking at a milking bench. With hand also on: only use a bench within ~28 cells, else hand. Machine-only: any reachable bench on the map.</MilkCum.RestrictSelfMachineTip>
+    <MilkCum.RestrictSelfMachineLockedTip>Locked breast pump sealed off and no matching Holokey: self machine milking unavailable (whitelist kept).</MilkCum.RestrictSelfMachineLockedTip>
+    <MilkCum.RestrictSelfMachineKeyTip>Matching Holokey held: can unlock for self machine milking.</MilkCum.RestrictSelfMachineKeyTip>
+    <MilkCum.RestrictOtherNoKeyTip>Target breasts are locked; this pawn has no matching Holokey.</MilkCum.RestrictOtherNoKeyTip>
+    <MilkCum.RestrictOtherHasKeyTip>Holds a matching Holokey.</MilkCum.RestrictOtherHasKeyTip>
+    <MilkCum.RestrictLockedKeepWhitelistTip>Locked by gear; underlying whitelist entry is kept.</MilkCum.RestrictLockedKeepWhitelistTip>
+    <MilkCum.RestrictUnifiedHintShort>Suckle / hand / machine / eat (eat empty=self only). Hover for details.</MilkCum.RestrictUnifiedHintShort>
+    <MilkCum.RestrictUnifiedHintCumShort>Who may eat cum products (empty=self only). Hover for details.</MilkCum.RestrictUnifiedHintCumShort>
+    <MilkCum.RestrictUnifiedHintBothShort>Milk columns + who may eat milk/cum products (empty=self only). Hover for details.</MilkCum.RestrictUnifiedHintBothShort>
+    <MilkCum.RestrictUnifiedHint>Columns: suckle (mouth), hand milk, machine milk, eat products. Eat defaults unchecked (empty = self only); milk and cum share that list. Self hand/machine are the two checks above the table.</MilkCum.RestrictUnifiedHint>
+    <MilkCum.RestrictUnifiedHintCum>Cum products: who may eat them. Default unchecked = self only. Same list field as milk products.</MilkCum.RestrictUnifiedHintCum>
+    <MilkCum.RestrictUnifiedHintBoth>Has breasts and orgasm-fluid genitals: milk columns plus one shared eat list for milk and cum products. Empty = self only.</MilkCum.RestrictUnifiedHintBoth>
+    <MilkCum.RestrictColRelation>Relation</MilkCum.RestrictColRelation>
+    <MilkCum.RestrictColRelationTip>Kinship to this producer. Children/spouse are pre-checked on suckle the first time (not hand/machine/eat).</MilkCum.RestrictColRelationTip>
+    <MilkCum.RestrictRelNone>None</MilkCum.RestrictRelNone>
+    <MilkCum.RestrictColSuckle>Suckle</MilkCum.RestrictColSuckle>
+    <MilkCum.RestrictColHand>Hand</MilkCum.RestrictColHand>
+    <MilkCum.RestrictColHandTip>Who may milk this producer by hand.</MilkCum.RestrictColHandTip>
+    <MilkCum.RestrictColMachine>Machine</MilkCum.RestrictColMachine>
+    <MilkCum.RestrictColMachineTip>Who may milk at a milking bench. With hand also checked: only a bench within ~28 cells of the producer, else hand. Machine-only: any reachable bench.</MilkCum.RestrictColMachineTip>
+    <MilkCum.RestrictColConsume>Eat</MilkCum.RestrictColConsume>
+    <MilkCum.RestrictColConsumeCum>Eat cum</MilkCum.RestrictColConsumeCum>
+    <MilkCum.RestrictColConsumeBoth>Eat milk/cum</MilkCum.RestrictColConsumeBoth>
+    <MilkCum.RestrictColBothPartsTip>Also has orgasm-fluid genitals: eat list covers milk and cum products.</MilkCum.RestrictColBothPartsTip>
+    <MilkCum.RestrictFilterAll>All</MilkCum.RestrictFilterAll>
+    <MilkCum.RestrictFilterHumanlike>Humanlike</MilkCum.RestrictFilterHumanlike>
+    <MilkCum.RestrictFilterAnimal>Animal</MilkCum.RestrictFilterAnimal>
+    <MilkCum.RestrictFilterMechanoid>Mechanoid</MilkCum.RestrictFilterMechanoid>
+    <MilkCum.RestrictFilterChecked>Checked only</MilkCum.RestrictFilterChecked>
+    <MilkCum.RestrictRoleColonist>colonist</MilkCum.RestrictRoleColonist>
+    <MilkCum.RestrictRolePrisoner>prisoner</MilkCum.RestrictRolePrisoner>
+    <MilkCum.RestrictRoleSlave>slave</MilkCum.RestrictRoleSlave>
+    <MilkCum.RestrictColSelectAll>Select all (filtered)</MilkCum.RestrictColSelectAll>
+    <MilkCum.RestrictColClearAll>Clear column (filtered)</MilkCum.RestrictColClearAll>
+    <MilkCum.RestrictColBulkTip>Click header: select all / clear this column for current filter rows.</MilkCum.RestrictColBulkTip>
+    <MilkCum.RestrictEmpty>No matches. Try another chip or clear search; or enable target types under Settings → Breastfeed.</MilkCum.RestrictEmpty>
+    <MilkCum.RestrictColSelfHandShort>H</MilkCum.RestrictColSelfHandShort>
+    <MilkCum.RestrictColSelfMachineShort>M</MilkCum.RestrictColSelfMachineShort>
+    <MilkCum.RestrictColSelfTip>Self: hand {0} · machine {1}</MilkCum.RestrictColSelfTip>
+    <MilkCum.RestrictColOn>on</MilkCum.RestrictColOn>
+    <MilkCum.RestrictColOff>off</MilkCum.RestrictColOff>
+    <MilkCum.RestrictColEmpty>empty</MilkCum.RestrictColEmpty>
+    <MilkCum.RestrictColSep>·</MilkCum.RestrictColSep>
+    <MilkCum.RestrictColPartSuckle>S{0}</MilkCum.RestrictColPartSuckle>
+    <MilkCum.RestrictColPartHand>H{0}</MilkCum.RestrictColPartHand>
+    <MilkCum.RestrictColPartMachine>M{0}</MilkCum.RestrictColPartMachine>
+    <MilkCum.RestrictColPartEat>E{0}</MilkCum.RestrictColPartEat>
+    <MilkCum.RestrictColSummaryTip>Others: suckle {0} · hand {1} · machine {2} · eat {3} (eat empty = self only). Click to edit.</MilkCum.RestrictColSummaryTip>
+    <MilkCum.RestrictColSummaryEatOnlyTip>Eat-products list: {0} (empty = self only). Click to edit.</MilkCum.RestrictColSummaryEatOnlyTip>
+    <MilkCum.RestrictColSummaryEatOnlyCumTip>Eat-cum list: {0} (empty = self only). Click to edit.</MilkCum.RestrictColSummaryEatOnlyCumTip>
+    <MilkCum.FailNotOnMilkList>You are not on {0}'s hand/machine milk list (Milk table → Specify).</MilkCum.FailNotOnMilkList>
+    <MilkCum.FailPoorMilkForBaby>Poor-quality milk cannot be fed to babies or children.</MilkCum.FailPoorMilkForBaby>
+    <MilkCum.FailNoMilkingMachine>No reachable milking bench (only machine milking is allowed for this target).</MilkCum.FailNoMilkingMachine>
+    <MilkCum.WhoCanUseMyMilkProducts>Who can eat my milk products</MilkCum.WhoCanUseMyMilkProducts>
+    <MilkCum.WhoCanUseMyMilkProductsDefault>Default unchecked = self only. Checked humanlikes may eat milk or milk-made food. Animals/mechs are not listed.</MilkCum.WhoCanUseMyMilkProductsDefault>
+    <MilkCum.WhoCanUseMyCumProducts>Who can eat my cum products</MilkCum.WhoCanUseMyCumProducts>
+    <MilkCum.WhoCanUseMyCumProductsDefault>Default unchecked = self only. Checked humanlikes may eat cum products. Shares the milk-products list; no animals/mechs.</MilkCum.WhoCanUseMyCumProductsDefault>
+    <MilkCum.WhoCanUseMyBothProducts>Who can eat my milk/cum products</MilkCum.WhoCanUseMyBothProducts>
+    <MilkCum.WhoCanUseMyBothProductsDefault>Default unchecked = self only. One shared list for milk and cum products. Animals/mechs are not listed.</MilkCum.WhoCanUseMyBothProductsDefault>
+    <MilkCum.ProducerRestrictionsHint>Specify window: self hand/machine; others suckle / hand / machine / eat products. Open from the Milk table "Specify" column.</MilkCum.ProducerRestrictionsHint>
+    <MilkCum.DrugRoleHint>To enter lactation: Prolactin or Lucilactin. To boost milk output when already lactating: Galactogogues.</MilkCum.DrugRoleHint>
+    <MilkCum.AnimalAdultFemaleAlwaysLactating>Animals: adult females always lactating</MilkCum.AnimalAdultFemaleAlwaysLactating>
+    <MilkCum.MenuProlactinShow>Menu: show give prolactin to {0}</MilkCum.MenuProlactinShow>
+    <MilkCum.RjwBreastSize>Lactating enlarges RJW breasts</MilkCum.RjwBreastSize>
+    <MilkCum.RjwBreastSizeDesc>When on: pool capacity/flow use RJW breast Severity × coefficient and Comp fluid multiplier; lactating adds a virtual +0.15 severity for capacity only (does not rewrite RJW Hediff). When off: still requires breasts, but each pair uses a fixed 0.5+0.5 symmetric dual pool.</MilkCum.RjwBreastSizeDesc>
+    <MilkCum.RjwBreastCapacityCoefficient>Breast capacity coefficient: {0}</MilkCum.RjwBreastCapacityCoefficient>
+    <MilkCum.RjwBreastCapacityCoefficientDescLong>Left/right pool capacity = RJW breast Severity × this value; total capacity = left + right. Higher = larger pool, longer to fill; default 2 with Severity 0.5 gives total capacity 2. See Docs.</MilkCum.RjwBreastCapacityCoefficientDescLong>
+    <MilkCum.DefaultFlowMultiplierForHumanlikeDescLong>Global multiplier for milk flow (pool units/day). With capacity and baseline days, determines fill time and remaining days for a single dose. Default 2 ≈ single dose fills in ~1 game day.</MilkCum.DefaultFlowMultiplierForHumanlikeDescLong>
+    <MilkCum.BaselineMilkDurationDays>Drug-induced baseline days: {0}</MilkCum.BaselineMilkDurationDays>
+    <MilkCum.BaselineMilkDurationDaysDesc>Weaning reserve written by one ordinary prolactin dose when there is no effective emptying. Default 7. Regular emptying keeps lactation going and does not spend this reserve.</MilkCum.BaselineMilkDurationDaysDesc>
+    <MilkCum.BirthInducedMilkDurationDays>Birth-induced baseline days: {0}</MilkCum.BirthInducedMilkDurationDays>
+    <MilkCum.BirthInducedMilkDurationDaysDesc>Weaning reserve written or added at birth. Default 10. Regular emptying keeps lactation going after birth.</MilkCum.BirthInducedMilkDurationDaysDesc>
+    <MilkCum.BreastPoolParamsHint>Capacity, fill time and remaining days are determined by the sliders above; see parameter table and breast capacity doc.</MilkCum.BreastPoolParamsHint>
+    <MilkCum.BreastPoolParamsInToleranceHint>Drug/birth baseline days, capacity and flow are under the Basics tab (Breast &amp; pool section).</MilkCum.BreastPoolParamsInToleranceHint>
+    <MilkCum.EnableCumMilkPhysiologyLoop>Cum × Milk physiology loop</MilkCum.EnableCumMilkPhysiologyLoop>
+    <MilkCum.EnableCumMilkPhysiologyLoopDesc>When on: Cumflation/cumstuffed briefly boosts milk flow and letdown; long high pool pressure slowly raises Need_Sex via RJW lust integration. Default on.</MilkCum.EnableCumMilkPhysiologyLoopDesc>
+    <MilkCum.EnableLactationSocial>Lactation social &amp; room ambience</MilkCum.EnableLactationSocial>
+    <MilkCum.EnableLactationSocialDesc>Cozy vs industrial rooms, partner comfort, emergency wet-nurse, lactating chat, breast care, nursing attachment, and lactation-distress breaks. Default on.</MilkCum.EnableLactationSocialDesc>
+    <MilkCum.AllowEmergencyWetNursing>Allow emergency wet-nursing</MilkCum.AllowEmergencyWetNursing>
+    <MilkCum.AllowEmergencyWetNursingDesc>When a baby's mother is downed, badly hurt, or off-map, a friendly lactating colonist may step in. Still respects autofeed/whitelist rules where applicable. Default on.</MilkCum.AllowEmergencyWetNursingDesc>
+    <MilkCum.EnableMilkTheft>Allow sneaky milk sips</MilkCum.EnableMilkTheft>
+    <MilkCum.EnableMilkTheftDesc>Gourmands, starving pawns, or lactation-quirk pawns may occasionally sneak a sip of high-quality stamped milk when unobserved. Default on.</MilkCum.EnableMilkTheftDesc>
+    <MilkCum.RjwLustFromNursing>Nursing adds lust (Need_Sex)</MilkCum.RjwLustFromNursing>
+    <MilkCum.RjwLustFromNursingDesc>After nursing, mother and baby gain sex need satisfaction.</MilkCum.RjwLustFromNursingDesc>
+    <MilkCum.RjwSexNeedLactatingBonus>Lactating boosts sex need over time</MilkCum.RjwSexNeedLactatingBonus>
+    <MilkCum.RjwSexNeedLactatingBonusDesc>While lactating, small periodic bonus to Need_Sex.</MilkCum.RjwSexNeedLactatingBonusDesc>
+    <MilkCum.RjwSexSatisfactionAfterNursing>Sex after nursing gives extra satisfaction</MilkCum.RjwSexSatisfactionAfterNursing>
+    <MilkCum.RjwSexSatisfactionAfterNursingDesc>Sex shortly after nursing gives additional Need_Sex.</MilkCum.RjwSexSatisfactionAfterNursingDesc>
+    <MilkCum.RjwLactationFertility>Lactation fertility: {0}</MilkCum.RjwLactationFertility>
+    <MilkCum.RjwLactationFertilityDesc>Simple and Ranch: RJW fertility is multiplied by this while lactating (0-1), default 85%. While lactation is maintained, fertility is suppressed further, then recovers as the weaning reserve falls. Realistic uses 5% while maintained and recovers as the reserve falls; this slider does nothing.</MilkCum.RjwLactationFertilityDesc>
+    <MilkCum.RjwLactationFertilityRealisticHint>Fertility currently follows the lactation stage. This slider has no effect.</MilkCum.RjwLactationFertilityRealisticHint>
+    <MilkCum.SectionModules>Modules</MilkCum.SectionModules>
+    <MilkCum.SectionModulesDesc>Presets toggle these modules. Dependent options stay unavailable while a module is off.</MilkCum.SectionModulesDesc>
+    <MilkCum.EnablePressureFactor>Pressure soft suppression</MilkCum.EnablePressureFactor>
+    <MilkCum.EnablePressureFactorDesc>Smoothly lowers flow as fullness rises, with a floor when full.</MilkCum.EnablePressureFactorDesc>
+    <MilkCum.EnableLetdownReflex>Letdown reflex</MilkCum.EnableLetdownReflex>
+    <MilkCum.EnableLetdownReflexDesc>Milking and suckling raise that side's letdown reflex, which then decays.</MilkCum.EnableLetdownReflexDesc>
+    <MilkCum.EnableInflammationModel>Inflammation</MilkCum.EnableInflammationModel>
+    <MilkCum.EnableInflammationModelDesc>Updates inflammation from fullness, injury and hygiene, and can trigger mastitis when high.</MilkCum.EnableInflammationModelDesc>
+    <MilkCum.EnableTissueAdaptation>Tissue adaptation</MilkCum.EnableTissueAdaptation>
+    <MilkCum.EnableTissueAdaptationDesc>Expands capacity after prolonged fullness and shrinks it after prolonged emptiness.</MilkCum.EnableTissueAdaptationDesc>
+    <MilkCum.EnableMilkQuality>Milk quality</MilkCum.EnableMilkQuality>
+    <MilkCum.EnableMilkQualityDesc>Computes milk quality from hunger and inflammation, and affects mastitis threshold, eating mood and feeding choice.</MilkCum.EnableMilkQualityDesc>
+    <MilkCum.EnableToleranceDynamic>Dynamic tolerance</MilkCum.EnableToleranceDynamic>
+    <MilkCum.EnableToleranceDynamicDesc>Accumulates tolerance from lactation intensity and lets it fall over time.</MilkCum.EnableToleranceDynamicDesc>
+    <MilkCum.RjwLactatingInSexDesc>Show lactating in sex interactions</MilkCum.RjwLactatingInSexDesc>
+    <MilkCum.RjwLactatingInSexDescDesc>Lactating pawns may get different RJW sex descriptions.</MilkCum.RjwLactatingInSexDescDesc>
+    <MilkCum.RjwSexAddsLactationBoost>Sex adds lactation pool boost</MilkCum.RjwSexAddsLactationBoost>
+    <MilkCum.RjwSexAddsLactationBoostDesc>When enabled, lactating pawns who have sex gain a small weaning-reserve increase. Race multiplier only; not discounted by tolerance.</MilkCum.RjwSexAddsLactationBoostDesc>
+    <MilkCum.RjwSexLactationBoostDeltaS>Sex lactation Δs: {0}</MilkCum.RjwSexLactationBoostDeltaS>
+    <MilkCum.UseDubsBadHygieneForMastitis>Use DBH Hygiene need for mastitis risk</MilkCum.UseDubsBadHygieneForMastitis>
+    <MilkCum.UseDubsBadHygieneForMastitisDesc>When enabled, low Hygiene (from Dubs Bad Hygiene) increases mastitis/clog risk. When disabled, room cleanliness is used instead. If Hygiene NeedDef is missing, room cleanliness is used automatically.</MilkCum.UseDubsBadHygieneForMastitisDesc>
+    <MilkCum.DbhActiveSource>Active hygiene source: {0}</MilkCum.DbhActiveSource>
+    <MilkCum.DbhSource_Need>DBH Hygiene bar</MilkCum.DbhSource_Need>
+    <MilkCum.DbhSource_Room>Room cleanliness</MilkCum.DbhSource_Room>
+    <MilkCum.DbhSource_FallbackRoom>Room cleanliness (DBH NeedDef not found)</MilkCum.DbhSource_FallbackRoom>
+    <MilkCum.DbhNeedMissingHint>Hygiene NeedDef was not found — mastitis hygiene falls back to room cleanliness even if the checkbox is on.</MilkCum.DbhNeedMissingHint>
+    <MilkCum.DbhMtbHygieneThresholdHint>Note: simple mastitis MTB only counts hygiene when risk ≥ 0.4; realistic inflammation uses continuous hygiene. Full-pool pressure on I only accumulates after ~1 day continuously full without milking.</MilkCum.DbhMtbHygieneThresholdHint>
+    <MilkCum.AllowMastitis>Allow mastitis / clog risk</MilkCum.AllowMastitis>
+    <MilkCum.AllowMastitisDesc>When disabled, mastitis will not be triggered by full pool, hygiene or injury.</MilkCum.AllowMastitisDesc>
+    <MilkCum.MastitisBaseMtbDays>Mastitis base MTB (days): {0}</MilkCum.MastitisBaseMtbDays>
+    <MilkCum.OverFullnessRiskMultiplier>Over-fullness risk multiplier: {0}</MilkCum.OverFullnessRiskMultiplier>
+    <MilkCum.HygieneRiskMultiplier>Hygiene risk multiplier: {0}</MilkCum.HygieneRiskMultiplier>
+    <MilkCum.MastitisMtbDaysMultiplierHumanlike>Humanlike mastitis MTB multiplier: {0}</MilkCum.MastitisMtbDaysMultiplierHumanlike>
+    <MilkCum.MastitisMtbDaysMultiplierHumanlikeDesc>Multiply base mastitis MTB for humanlike pawns. &gt;1 = less frequent mastitis.</MilkCum.MastitisMtbDaysMultiplierHumanlikeDesc>
+    <MilkCum.MastitisMtbDaysMultiplierAnimal>Animal mastitis MTB multiplier: {0}</MilkCum.MastitisMtbDaysMultiplierAnimal>
+    <MilkCum.MastitisMtbDaysMultiplierAnimalDesc>Multiply base mastitis MTB for non-humanlike (animals). Used when animal mastitis is enabled.</MilkCum.MastitisMtbDaysMultiplierAnimalDesc>
+    <MilkCum.AllowToleranceAffectMilk>Tolerance affects milk efficiency</MilkCum.AllowToleranceAffectMilk>
+    <MilkCum.AllowToleranceAffectMilkDesc>When disabled, prolactin tolerance does not discount weaning-reserve days written by drugs (E_tol = 1).</MilkCum.AllowToleranceAffectMilkDesc>
+    <MilkCum.ToleranceFlowImpactExponent>Tolerance impact exponent: {0}</MilkCum.ToleranceFlowImpactExponent>
+    <MilkCum.OverflowFilthSection>Overflow filth</MilkCum.OverflowFilthSection>
+    <MilkCum.OverflowFilthDefName>Filth def name when pool overflows</MilkCum.OverflowFilthDefName>
+    <MilkCum.BaselineMilkDurationReference>Reference: drug-induced reserve {0} days, birth-induced reserve {1} days.</MilkCum.BaselineMilkDurationReference>
+    <MilkCum.AiPreferHighFullnessTargets>Prioritize fuller targets when milking</MilkCum.AiPreferHighFullnessTargets>
+    <MilkCum.AiPreferHighFullnessTargetsDesc>When enabled, colonists will prefer to milk pawns with higher pool fullness first (reduces overflow risk).</MilkCum.AiPreferHighFullnessTargetsDesc>
+    <MilkCum.RaceOverridesSection>Race overrides (whitelist / blacklist)</MilkCum.RaceOverridesSection>
+    <MilkCum.RaceCanAlwaysLactate>Races that can always lactate (defName, comma-separated)</MilkCum.RaceCanAlwaysLactate>
+    <MilkCum.RaceCannotLactate>Races that cannot lactate (defName, comma-separated)</MilkCum.RaceCannotLactate>
+    <MilkCum.DefaultFlowMultiplierForHumanlike>Flow multiplier: {0}</MilkCum.DefaultFlowMultiplierForHumanlike>
+    <MilkCum.DevModeLactationPanel>Lactation status (DevMode, selected pawn)</MilkCum.DevModeLactationPanel>
+    <MilkCum.DevModeNoPawnSelected>No pawn selected. Select a pawn in-game to see L, pool L/R, E, hygiene risk, overflow.</MilkCum.DevModeNoPawnSelected>
+    <MilkCum.DevModeNotLactating>{0} is not lactating (no MilkCum lactation hediff).</MilkCum.DevModeNotLactating>
+    <MilkCum.DevModeNoGame>Not in play. Open a save to see selected pawn lactation info.</MilkCum.DevModeNoGame>
+    <MilkCum.PresetSimple>Simple</MilkCum.PresetSimple>
+    <MilkCum.PresetSimpleDesc>Recommended default. Dual-pool lactation on; complex realism (pressure, letdown, inflammation, etc.) and extra thoughts off. Best for getting started.</MilkCum.PresetSimpleDesc>
+    <MilkCum.PresetSimpleApplied>Applied Simple preset.</MilkCum.PresetSimpleApplied>
+    <MilkCum.PresetRealistic>Realistic</MilkCum.PresetRealistic>
+    <MilkCum.PresetRealisticDesc>Full lactation realism: pressure, letdown, inflammation, tissue adaptation, milk quality, tolerance, and more. Use when you want the detailed sim.</MilkCum.PresetRealisticDesc>
+    <MilkCum.PresetRealisticApplied>Applied Realistic preset.</MilkCum.PresetRealisticApplied>
+    <MilkCum.PresetRanch>Ranch</MilkCum.PresetRanch>
+    <MilkCum.PresetRanchDesc>Industrial milking: keeps systems simple, prefers milking fuller pools, allows animal mastitis. Good with milking stations and pipes.</MilkCum.PresetRanchDesc>
+    <MilkCum.PresetRanchApplied>Applied Ranch preset.</MilkCum.PresetRanchApplied>
+    <MilkCum.AlertNearOverflowLabel>Near milk overflow</MilkCum.AlertNearOverflowLabel>
+    <MilkCum.AlertNearOverflowDesc>These colonists are near full pool, engorged, or have elevated mastitis risk — milk soon, improve hygiene, or treat.</MilkCum.AlertNearOverflowDesc>
+    <MilkCum.AlertPipeDisconnectedLabel>Milking station not piped</MilkCum.AlertPipeDisconnectedLabel>
+    <MilkCum.AlertPipeDisconnectedDesc>Colony animals are lactating, but these milking stations are not connected to a milk pipe storage. Animal milk can go into the pipe network when connected.</MilkCum.AlertPipeDisconnectedDesc>
+    <MilkCum.ProlactinPoolDesc>Raises lactation severity, and adds weaning reserve (weaning reserve is discounted by tolerance E_tol). Regular emptying maintains lactation. Does not by itself grant permanent lactation. Stacks with tolerance/addiction as chemical.</MilkCum.ProlactinPoolDesc>
+    <MilkCum.LucilactinPoolDesc>Four times the base prolactin effect. High dose, longer weaning reserve, and not discounted by tolerance. Causes addiction directly and needs regular doses to meet the need.</MilkCum.LucilactinPoolDesc>
+    <MilkCum.MilkQualityValueFactor>market ×{0}</MilkCum.MilkQualityValueFactor>
+    <MilkCum.MilkQualityLabelGood>quality {0}</MilkCum.MilkQualityLabelGood>
+    <MilkCum.MilkQualityLabelPoor>poor {0}</MilkCum.MilkQualityLabelPoor>
+    <MilkCum.AllowAnimalMastitis>Allow animal mastitis</MilkCum.AllowAnimalMastitis>
+    <MilkCum.AllowAnimalMastitisDesc>When on, lactating animals can roll mastitis (uses animal MTB multiplier). Off by default.</MilkCum.AllowAnimalMastitisDesc>
+    <MilkCum.RjwSexBoostLetdown>Sex boosts letdown reflex (R only)</MilkCum.RjwSexBoostLetdown>
+    <MilkCum.RjwSexBoostLetdownDesc>After sex, temporarily raise letdown reflex R on all breast sides. Does not change weaning reserve. Requires Letdown Reflex enabled.</MilkCum.RjwSexBoostLetdownDesc>
+    <MilkCum.MilkOverflowMote>Milk overflow</MilkCum.MilkOverflowMote>
+    <MilkCum.FullPoolLetterTitle>Needs milking</MilkCum.FullPoolLetterTitle>
+    <MilkCum.FullPoolLetterText>{0} has been at full milk pool for over a day; consider milking to avoid discomfort or overflow.</MilkCum.FullPoolLetterText>
+    <MilkCum.AlertLactatingButFluidZero>Lactating but RJW breast fluid multiplier 0; use Dev Mode, RJW: Edit parts.</MilkCum.AlertLactatingButFluidZero>
     <!-- 水池模型 hediff 悬停 -->
-    <EM.PoolRemainingDays>Remaining days</EM.PoolRemainingDays>
-    <EM.ItemProducer>Producer: {0}</EM.ItemProducer>
-    <EM.ItemAllowedConsumersOwnerOnly>Allowed: owner only</EM.ItemAllowedConsumersOwnerOnly>
-    <EM.ItemAllowedConsumers>Allowed: {0}</EM.ItemAllowedConsumers>
-    <EM.LactatingStateProducing>Producing</EM.LactatingStateProducing>
-    <EM.LactatingStateStretching>Stretching</EM.LactatingStateStretching>
-    <EM.LactatingStateFullShrinking>Pool full, shrinking (reabsorbed milk adds to food)</EM.LactatingStateFullShrinking>
-    <EM.LactatingStateFull>Pool full (consider milking)</EM.LactatingStateFull>
-    <EM.MilkFlowDrive>Drive</EM.MilkFlowDrive>
-    <EM.MilkFlowHunger>Hunger</EM.MilkFlowHunger>
-    <EM.MilkFlowConditions>Conditions</EM.MilkFlowConditions>
-    <EM.MilkFlowGenes>Genes</EM.MilkFlowGenes>
-    <EM.MilkFlowSetting>Setting</EM.MilkFlowSetting>
-    <EM.MilkFlowMenstruation>Cycle</EM.MilkFlowMenstruation>
-    <EM.MilkFlowGonadz>Estrogen</EM.MilkFlowGonadz>
-    <EM.MilkFlowEnvironment>Environment</EM.MilkFlowEnvironment>
-    <EM.MilkFlowPressure>Pressure</EM.MilkFlowPressure>
-    <EM.MilkFlowLetdown>Letdown</EM.MilkFlowLetdown>
-    <EM.MilkFlowFactorItem>{0}×{1}</EM.MilkFlowFactorItem>
-    <EM.ReabsorbNutritionEnabled>Reabsorb nutrition when pool shrinks (add to food need)</EM.ReabsorbNutritionEnabled>
-    <EM.ReabsorbNutritionEfficiencyLabel>Reabsorb efficiency: {0}</EM.ReabsorbNutritionEfficiencyLabel>
-    <EM.PoolLeftBreast>Left</EM.PoolLeftBreast>
-    <EM.PoolRightBreast>Right</EM.PoolRightBreast>
-    <EM.PoolEfficiencyFactorsBracket>({0})</EM.PoolEfficiencyFactorsBracket>
-    <EM.PoolBreastCompactMilk>Pool: {0} / {1} ({2}) · cap {3}</EM.PoolBreastCompactMilk>
-    <EM.PoolBreastCompactFlow>Flow: {0} / day</EM.PoolBreastCompactFlow>
-    <EM.PoolBreastCompactSide>{0}: {1} / {2} ({3}) · {4}/day</EM.PoolBreastCompactSide>
-    <EM.PoolBreastDevModeOnly>DevMode only</EM.PoolBreastDevModeOnly>
-    <EM.MilkFlowBreastVolume>Breast volume</EM.MilkFlowBreastVolume>
-    <EM.MilkFlowFactorLine>{0} ×{1}</EM.MilkFlowFactorLine>
-    <EM.PoolBreastLabelSuffix>: </EM.PoolBreastLabelSuffix>
-    <EM.MilkQuality>Milk quality: {0}</EM.MilkQuality>
-    <EM.ColostrumLabel>colostrum {0}</EM.ColostrumLabel>
-    <EM.ColostrumInspect>Colostrum (postpartum window)</EM.ColostrumInspect>
-    <EM.MilkingModeNormal>Milking: Normal</EM.MilkingModeNormal>
-    <EM.MilkingModeGentle>Milking: Gentle</EM.MilkingModeGentle>
-    <EM.MilkingModeForce>Milking: Force</EM.MilkingModeForce>
-    <EM.MilkingModeDesc>Cycle Normal → Gentle → Force. Gentle: slower, less yield, soothes inflammation, stronger letdown. Force: faster, more yield, more inflammation, weaker letdown.</EM.MilkingModeDesc>
-    <EM.PortablePumpStored>Pump buffer: {0}</EM.PortablePumpStored>
-    <EM.PortablePumpStoredBySide>By side: {0}</EM.PortablePumpStoredBySide>
-    <EM.PortablePumpSideL>L {0}</EM.PortablePumpSideL>
-    <EM.PortablePumpSideR>R {0}</EM.PortablePumpSideR>
-    <EM.PortablePumpOn>Breast pump: On</EM.PortablePumpOn>
-    <EM.PortablePumpOff>Breast pump: Off</EM.PortablePumpOff>
-    <EM.PortablePumpToggleDesc>Toggle wearable pump. Wearer controls it freely (no permission gate). While on it keeps sucking — even empty — to stimulate production. Full units go to inventory.</EM.PortablePumpToggleDesc>
-    <EM.PortablePumpLockedToggleDesc>Locked pump: matching Holokey to toggle. On → continuous suck / empty-suck boost. Off → seals breasts (blocks all milking/suckling) with engorgement risk.</EM.PortablePumpLockedToggleDesc>
-    <EM.PortablePumpNeedKeyOperator>Needs a selected Holokey holder (or the wearer).</EM.PortablePumpNeedKeyOperator>
-    <EM.PortablePumpToggleDenied>Cannot toggle this pump.</EM.PortablePumpToggleDenied>
-    <EM.PortablePumpOffConsequence>Pump off: no drawing — engorgement / mastitis / weaning risk rises.</EM.PortablePumpOffConsequence>
-    <EM.PortablePumpLockedOffSeal>Locked pump off: breasts sealed — no milking/suckling until key toggle-on or temp unlock.</EM.PortablePumpLockedOffSeal>
-    <EM.PortablePumpEmptySuck>Pumping empty: stimulating let-down and milk production.</EM.PortablePumpEmptySuck>
-    <EM.PortableCumPumpStored>Cum pump buffer: {0}</EM.PortableCumPumpStored>
-    <EM.PortableCumPumpOn>Cum pump: On</EM.PortableCumPumpOn>
-    <EM.PortableCumPumpOff>Cum pump: Off</EM.PortableCumPumpOff>
-    <EM.PortableCumPumpToggleDesc>Toggle wearable cum pump. Wearer controls it freely (no permission gate). While on it draws penile cum into inventory bottles.</EM.PortableCumPumpToggleDesc>
-    <EM.PortableCumPumpLockedToggleDesc>Locked cum pump: matching Holokey to toggle. On → draws penile cum. Off → sealed like a chastity belt; Holokey can temp-unlock for access without turning the pump on.</EM.PortableCumPumpLockedToggleDesc>
-    <EM.PortableCumPumpNeedKeyOperator>Needs a selected Holokey holder (or the wearer).</EM.PortableCumPumpNeedKeyOperator>
-    <EM.PortableCumPumpToggleDenied>Cannot toggle this cum pump.</EM.PortableCumPumpToggleDenied>
-    <EM.PortableCumPumpOffConsequence>Cum pump off: no draw — fluid builds until orgasm.</EM.PortableCumPumpOffConsequence>
-    <EM.PortableCumPumpLockedOffSeal>Locked cum pump off: genitals sealed (same as chastity belt) — Holokey can temp-unlock, or toggle pump on.</EM.PortableCumPumpLockedOffSeal>
-    <EM.PortableCumPumpEmptySuck>Pumping empty: no penile cum to draw.</EM.PortableCumPumpEmptySuck>
-    <EM.PortableCumPumpBlockedByChastity>Blocked by another genital chastity device.</EM.PortableCumPumpBlockedByChastity>
-    <EM.PortableVaginaPumpStored>Vagina pump buffer: {0}</EM.PortableVaginaPumpStored>
-    <EM.PortableVaginaPumpOn>Vagina pump: On</EM.PortableVaginaPumpOn>
-    <EM.PortableVaginaPumpOff>Vagina pump: Off</EM.PortableVaginaPumpOff>
-    <EM.PortableVaginaPumpToggleDesc>Toggle wearable vagina pump. Wearer controls it freely (no permission gate). While on it drains vaginal GirlCum into inventory bottles.</EM.PortableVaginaPumpToggleDesc>
-    <EM.PortableVaginaPumpLockedToggleDesc>Locked vagina pump: matching Holokey to toggle. On → drains GirlCum. Off → sealed like a chastity belt; Holokey can temp-unlock for access without turning the pump on.</EM.PortableVaginaPumpLockedToggleDesc>
-    <EM.PortableVaginaPumpNeedKeyOperator>Needs a selected Holokey holder (or the wearer).</EM.PortableVaginaPumpNeedKeyOperator>
-    <EM.PortableVaginaPumpToggleDenied>Cannot toggle this vagina pump.</EM.PortableVaginaPumpToggleDenied>
-    <EM.PortableVaginaPumpOffConsequence>Vagina pump off: no draw — fluid builds until orgasm or leak.</EM.PortableVaginaPumpOffConsequence>
-    <EM.PortableVaginaPumpLockedOffSeal>Locked vagina pump off: genitals sealed (same as chastity belt) — Holokey can temp-unlock, or toggle pump on.</EM.PortableVaginaPumpLockedOffSeal>
-    <EM.PortableVaginaPumpEmptySuck>Pumping empty: no GirlCum to drain.</EM.PortableVaginaPumpEmptySuck>
-    <EM.PortableVaginaPumpBlockedByChastity>Blocked by another genital chastity device.</EM.PortableVaginaPumpBlockedByChastity>
-    <EM.PortableGenitalPumpReservoir>Reservoir: {0} / {1}</EM.PortableGenitalPumpReservoir>
+    <MilkCum.PoolRemainingDays>Remaining days</MilkCum.PoolRemainingDays>
+    <MilkCum.ItemProducer>Producer: {0}</MilkCum.ItemProducer>
+    <MilkCum.ItemAllowedConsumersOwnerOnly>Allowed: owner only</MilkCum.ItemAllowedConsumersOwnerOnly>
+    <MilkCum.ItemAllowedConsumers>Allowed: {0}</MilkCum.ItemAllowedConsumers>
+    <MilkCum.LactatingStateProducing>Producing</MilkCum.LactatingStateProducing>
+    <MilkCum.LactatingStateStretching>Stretching</MilkCum.LactatingStateStretching>
+    <MilkCum.LactatingStateFullShrinking>Pool full, shrinking (reabsorbed milk adds to food)</MilkCum.LactatingStateFullShrinking>
+    <MilkCum.LactatingStateFull>Pool full (consider milking)</MilkCum.LactatingStateFull>
+    <MilkCum.MilkFlowDrive>Drive</MilkCum.MilkFlowDrive>
+    <MilkCum.MilkFlowHunger>Hunger</MilkCum.MilkFlowHunger>
+    <MilkCum.MilkFlowConditions>Conditions</MilkCum.MilkFlowConditions>
+    <MilkCum.MilkFlowGenes>Genes</MilkCum.MilkFlowGenes>
+    <MilkCum.MilkFlowSetting>Setting</MilkCum.MilkFlowSetting>
+    <MilkCum.MilkFlowMenstruation>Cycle</MilkCum.MilkFlowMenstruation>
+    <MilkCum.MilkFlowGonadz>Estrogen</MilkCum.MilkFlowGonadz>
+    <MilkCum.MilkFlowEnvironment>Environment</MilkCum.MilkFlowEnvironment>
+    <MilkCum.MilkFlowPressure>Pressure</MilkCum.MilkFlowPressure>
+    <MilkCum.MilkFlowLetdown>Letdown</MilkCum.MilkFlowLetdown>
+    <MilkCum.MilkFlowFactorItem>{0}×{1}</MilkCum.MilkFlowFactorItem>
+    <MilkCum.ReabsorbNutritionEnabled>Reabsorb nutrition when pool shrinks (add to food need)</MilkCum.ReabsorbNutritionEnabled>
+    <MilkCum.ReabsorbNutritionEfficiencyLabel>Reabsorb efficiency: {0}</MilkCum.ReabsorbNutritionEfficiencyLabel>
+    <MilkCum.PoolLeftBreast>Left</MilkCum.PoolLeftBreast>
+    <MilkCum.PoolRightBreast>Right</MilkCum.PoolRightBreast>
+    <MilkCum.PoolEfficiencyFactorsBracket>({0})</MilkCum.PoolEfficiencyFactorsBracket>
+    <MilkCum.PoolBreastCompactMilk>Pool: {0} / {1} ({2}) · cap {3}</MilkCum.PoolBreastCompactMilk>
+    <MilkCum.PoolBreastCompactFlow>Flow: {0} / day</MilkCum.PoolBreastCompactFlow>
+    <MilkCum.PoolBreastCompactSide>{0}: {1} / {2} ({3}) · {4}/day</MilkCum.PoolBreastCompactSide>
+    <MilkCum.PoolBreastDevModeOnly>DevMode only</MilkCum.PoolBreastDevModeOnly>
+    <MilkCum.MilkFlowBreastVolume>Breast volume</MilkCum.MilkFlowBreastVolume>
+    <MilkCum.MilkFlowFactorLine>{0} ×{1}</MilkCum.MilkFlowFactorLine>
+    <MilkCum.PoolBreastLabelSuffix>: </MilkCum.PoolBreastLabelSuffix>
+    <MilkCum.MilkQuality>Milk quality: {0}</MilkCum.MilkQuality>
+    <MilkCum.ColostrumLabel>colostrum {0}</MilkCum.ColostrumLabel>
+    <MilkCum.ColostrumInspect>Colostrum (postpartum window)</MilkCum.ColostrumInspect>
+    <MilkCum.MilkingModeNormal>Milking: Normal</MilkCum.MilkingModeNormal>
+    <MilkCum.MilkingModeGentle>Milking: Gentle</MilkCum.MilkingModeGentle>
+    <MilkCum.MilkingModeForce>Milking: Force</MilkCum.MilkingModeForce>
+    <MilkCum.MilkingModeDesc>Cycle Normal → Gentle → Force. Gentle: slower, less yield, soothes inflammation, stronger letdown. Force: faster, more yield, more inflammation, weaker letdown.</MilkCum.MilkingModeDesc>
+    <MilkCum.PortablePumpStored>Pump buffer: {0}</MilkCum.PortablePumpStored>
+    <MilkCum.PortablePumpStoredBySide>By side: {0}</MilkCum.PortablePumpStoredBySide>
+    <MilkCum.PortablePumpSideL>L {0}</MilkCum.PortablePumpSideL>
+    <MilkCum.PortablePumpSideR>R {0}</MilkCum.PortablePumpSideR>
+    <MilkCum.PortablePumpOn>Breast pump: On</MilkCum.PortablePumpOn>
+    <MilkCum.PortablePumpOff>Breast pump: Off</MilkCum.PortablePumpOff>
+    <MilkCum.PortablePumpToggleDesc>Toggle wearable pump. Wearer controls it freely (no permission gate). While on it keeps sucking — even empty — to stimulate production. Full units go to inventory.</MilkCum.PortablePumpToggleDesc>
+    <MilkCum.PortablePumpLockedToggleDesc>Locked pump: matching Holokey to toggle. On → continuous suck / empty-suck boost. Off → seals breasts (blocks all milking/suckling) with engorgement risk.</MilkCum.PortablePumpLockedToggleDesc>
+    <MilkCum.PortablePumpNeedKeyOperator>Needs a selected Holokey holder (or the wearer).</MilkCum.PortablePumpNeedKeyOperator>
+    <MilkCum.PortablePumpToggleDenied>Cannot toggle this pump.</MilkCum.PortablePumpToggleDenied>
+    <MilkCum.PortablePumpOffConsequence>Pump off: no drawing — engorgement / mastitis / weaning risk rises.</MilkCum.PortablePumpOffConsequence>
+    <MilkCum.PortablePumpLockedOffSeal>Locked pump off: breasts sealed — no milking/suckling until key toggle-on or temp unlock.</MilkCum.PortablePumpLockedOffSeal>
+    <MilkCum.PortablePumpEmptySuck>Pumping empty: stimulating let-down and milk production.</MilkCum.PortablePumpEmptySuck>
+    <MilkCum.PortableCumPumpStored>Cum pump buffer: {0}</MilkCum.PortableCumPumpStored>
+    <MilkCum.PortableCumPumpOn>Cum pump: On</MilkCum.PortableCumPumpOn>
+    <MilkCum.PortableCumPumpOff>Cum pump: Off</MilkCum.PortableCumPumpOff>
+    <MilkCum.PortableCumPumpToggleDesc>Toggle wearable cum pump. Wearer controls it freely (no permission gate). While on it draws penile cum into inventory bottles.</MilkCum.PortableCumPumpToggleDesc>
+    <MilkCum.PortableCumPumpLockedToggleDesc>Locked cum pump: matching Holokey to toggle. On → draws penile cum. Off → sealed like a chastity belt; Holokey can temp-unlock for access without turning the pump on.</MilkCum.PortableCumPumpLockedToggleDesc>
+    <MilkCum.PortableCumPumpNeedKeyOperator>Needs a selected Holokey holder (or the wearer).</MilkCum.PortableCumPumpNeedKeyOperator>
+    <MilkCum.PortableCumPumpToggleDenied>Cannot toggle this cum pump.</MilkCum.PortableCumPumpToggleDenied>
+    <MilkCum.PortableCumPumpOffConsequence>Cum pump off: no draw — fluid builds until orgasm.</MilkCum.PortableCumPumpOffConsequence>
+    <MilkCum.PortableCumPumpLockedOffSeal>Locked cum pump off: genitals sealed (same as chastity belt) — Holokey can temp-unlock, or toggle pump on.</MilkCum.PortableCumPumpLockedOffSeal>
+    <MilkCum.PortableCumPumpEmptySuck>Pumping empty: no penile cum to draw.</MilkCum.PortableCumPumpEmptySuck>
+    <MilkCum.PortableCumPumpBlockedByChastity>Blocked by another genital chastity device.</MilkCum.PortableCumPumpBlockedByChastity>
+    <MilkCum.PortableVaginaPumpStored>Vagina pump buffer: {0}</MilkCum.PortableVaginaPumpStored>
+    <MilkCum.PortableVaginaPumpOn>Vagina pump: On</MilkCum.PortableVaginaPumpOn>
+    <MilkCum.PortableVaginaPumpOff>Vagina pump: Off</MilkCum.PortableVaginaPumpOff>
+    <MilkCum.PortableVaginaPumpToggleDesc>Toggle wearable vagina pump. Wearer controls it freely (no permission gate). While on it drains vaginal GirlCum into inventory bottles.</MilkCum.PortableVaginaPumpToggleDesc>
+    <MilkCum.PortableVaginaPumpLockedToggleDesc>Locked vagina pump: matching Holokey to toggle. On → drains GirlCum. Off → sealed like a chastity belt; Holokey can temp-unlock for access without turning the pump on.</MilkCum.PortableVaginaPumpLockedToggleDesc>
+    <MilkCum.PortableVaginaPumpNeedKeyOperator>Needs a selected Holokey holder (or the wearer).</MilkCum.PortableVaginaPumpNeedKeyOperator>
+    <MilkCum.PortableVaginaPumpToggleDenied>Cannot toggle this vagina pump.</MilkCum.PortableVaginaPumpToggleDenied>
+    <MilkCum.PortableVaginaPumpOffConsequence>Vagina pump off: no draw — fluid builds until orgasm or leak.</MilkCum.PortableVaginaPumpOffConsequence>
+    <MilkCum.PortableVaginaPumpLockedOffSeal>Locked vagina pump off: genitals sealed (same as chastity belt) — Holokey can temp-unlock, or toggle pump on.</MilkCum.PortableVaginaPumpLockedOffSeal>
+    <MilkCum.PortableVaginaPumpEmptySuck>Pumping empty: no GirlCum to drain.</MilkCum.PortableVaginaPumpEmptySuck>
+    <MilkCum.PortableVaginaPumpBlockedByChastity>Blocked by another genital chastity device.</MilkCum.PortableVaginaPumpBlockedByChastity>
+    <MilkCum.PortableGenitalPumpReservoir>Reservoir: {0} / {1}</MilkCum.PortableGenitalPumpReservoir>
     <!-- Compact tips (lactating / food need) -->
-    <EM.TipFlow>Flow: {0} / day</EM.TipFlow>
-    <EM.TipFlowFull>Flow: 0 (full)</EM.TipFlowFull>
-    <EM.TipFlowFullReabsorb>Flow: 0 (full) · reabsorb +{0}/day</EM.TipFlowFullReabsorb>
-    <EM.TipHungerFilling>Hunger: −{0}/day (filling) · ≈{1} nutrition per full cycle</EM.TipHungerFilling>
-    <EM.TipHungerFull>Hunger: 0 (full) · ≈{0} nutrition per full cycle</EM.TipHungerFull>
-    <EM.TipHungerFillOnly>≈ {0} nutrition per full cycle</EM.TipHungerFillOnly>
-    <EM.TipCycle>Cycle: {0}</EM.TipCycle>
-    <EM.TipCycleDose>Cycle: {0} · ≈{1} doses</EM.TipCycleDose>
-    <EM.TipCycleDoseTol>Cycle: {0} · ≈{1} doses (drug effect {2})</EM.TipCycleDoseTol>
-    <EM.TipCycleAbsorb>Cycle: {0} · absorb {1} h left</EM.TipCycleAbsorb>
-    <EM.TipCycleDoseAbsorb>Cycle: {0} · ≈{1} doses · absorb {2} h left</EM.TipCycleDoseAbsorb>
-    <EM.TipCycleDoseTolAbsorb>Cycle: {0} · ≈{1} doses (drug effect {2}) · absorb {3} h left</EM.TipCycleDoseTolAbsorb>
-    <EM.TipStateStorage>Status: {0} · {1} / {2} ({3})</EM.TipStateStorage>
-    <EM.TipCapAdapt>Cap: {0} (adapt +{1})</EM.TipCapAdapt>
-    <EM.TipCapStretch>Cap: {0}</EM.TipCapStretch>
-    <EM.TipFlowEta>Flow: {0} / day · ~{1} to full</EM.TipFlowEta>
-    <EM.TipFlowMods>Mods: {0}</EM.TipFlowMods>
-    <EM.TipProductShort>Product: {0} ×{1}</EM.TipProductShort>
-    <EM.TipQualityShort>Quality: {0}</EM.TipQualityShort>
-    <EM.TipEtaDays>{0} d</EM.TipEtaDays>
-    <EM.TipEtaHours>{0} h</EM.TipEtaHours>
-    <EM.TipMechEnergy>Energy: {0} / day</EM.TipMechEnergy>
-    <EM.TipLabelDaysFullness>{0}d · {1}</EM.TipLabelDaysFullness>
-    <EM.TipMaintained>maintained · {0}d after emptying stops</EM.TipMaintained>
-    <EM.TipYield>Yield ×{0} (severity {1})</EM.TipYield>
-    <EM.TipLabelPermFullness>{0} · {1}</EM.TipLabelPermFullness>
-    <EM.TipModHunger>Hunger</EM.TipModHunger>
-    <EM.TipModLetdown>Letdown</EM.TipModLetdown>
-    <EM.TipModPressure>Pressure</EM.TipModPressure>
-    <EM.TipModConditions>Conditions</EM.TipModConditions>
-    <EM.TipModGenes>Genes</EM.TipModGenes>
-    <EM.TipModMenstruation>Cycle</EM.TipModMenstruation>
-    <EM.TipModGonadz>Estrogen</EM.TipModGonadz>
-    <EM.TipModEnvironment>Environment</EM.TipModEnvironment>
-    <EM.TipModItem>{0}×{1}</EM.TipModItem>
-    <EM.FoodTipLactationCompactFilling>Lactation hunger −{0}/day (filling) · ≈{1} nutrition per full cycle</EM.FoodTipLactationCompactFilling>
-    <EM.FoodTipLactationCompactFull>Lactation hunger 0 (full) · ≈{0} nutrition per full cycle</EM.FoodTipLactationCompactFull>
-    <EM.FoodTipLactationCompactIdle>Lactation · ≈{0} nutrition per full cycle</EM.FoodTipLactationCompactIdle>
-    <EM.FoodTipLactationReabsorbShort>reabsorb +{0}/day</EM.FoodTipLactationReabsorbShort>
-    <EM.AbsorptionDelayRemaining>Time remaining: {0}</EM.AbsorptionDelayRemaining>
-    <EM.AbsorptionDelayMinutes>{0} minutes</EM.AbsorptionDelayMinutes>
-    <EM.AbsorptionDelayHours>{0} hours</EM.AbsorptionDelayHours>
-    <EM.Milk_SealCumTip>Whether to seal and prevent natural cum leakage. Only for humanlike pawns with vagina.</EM.Milk_SealCumTip>
-    <EM.Milk_SealCumChastityTip>Genitals sealed (chastity belt or locked cum/vagina pump off): leakage is forced sealed. Player seal toggle is unavailable.</EM.Milk_SealCumChastityTip>
-    <EM.Milk_AllowDeflateTip>Whether this pawn may take deflate jobs (to clean spot / ground). Off = no auto deflate.</EM.Milk_AllowDeflateTip>
-    <EM.Milk_AllowDeflateChastityTip>Genitals sealed (chastity belt or locked cum/vagina pump off): deflate jobs are blocked. Player allow-deflate toggle is unavailable.</EM.Milk_AllowDeflateChastityTip>
-    <EM.SectionDesc_OptionalBridges>Optional mod bridges</EM.SectionDesc_OptionalBridges>
-    <EM.SectionDesc_OptionalBridgesDesc>Soft links to Privacy Please, Menstruation, Sexperience, Quirks, and DBH hot springs. Safe to leave on; no-ops if those mods are absent.</EM.SectionDesc_OptionalBridgesDesc>
-    <EM.EnableMilkingPrivacyBridge>Milking privacy (Privacy Please)</EM.EnableMilkingPrivacyBridge>
-    <EM.EnableMilkingPrivacyBridgeDesc>While milking, periodically run Privacy Please witness checks on the milked pawn.</EM.EnableMilkingPrivacyBridgeDesc>
-    <EM.EnableMenstruationFlowBridge>Menstruation flow bridge</EM.EnableMenstruationFlowBridge>
-    <EM.EnableMenstruationFlowBridgeDesc>Cycle stage lightly adjusts milk flow (slightly down while estrogen or progesterone is high, back to baseline during bleeding and recovery). Requires RJW Menstruation.</EM.EnableMenstruationFlowBridgeDesc>
-    <EM.EnableMenstruationMilkBridge>Menstruation milk UI / nipple bridge</EM.EnableMenstruationMilkBridge>
-    <EM.EnableMenstruationMilkBridgeDesc>Womb-status milk bottle self-milks via Equal Milking pools; milking advances menstruation nipple progress (replaces old MilkModule). Requires RJW Menstruation.</EM.EnableMenstruationMilkBridgeDesc>
-    <EM.EnableMenstruationFluidsBridge>Menstruation Fluids drip bridge</EM.EnableMenstruationFluidsBridge>
-    <EM.EnableMenstruationFluidsBridgeDesc>Milk-drip overlay uses dual-pool fullness ratio (not vanilla Charge). Requires Menstruation Fluids.</EM.EnableMenstruationFluidsBridgeDesc>
-    <EM.EnableMenstruationWashCumflationDrain>Wash vagina → drain Cumflation</EM.EnableMenstruationWashCumflationDrain>
-    <EM.EnableMenstruationWashCumflationDrainDesc>When washing clears uterine cums, also reduce Cumflation severity by a matching fraction. Requires RJW Menstruation.</EM.EnableMenstruationWashCumflationDrainDesc>
-    <EM.EnableDeflateDrainMenstrualCums>Deflate → drain uterine cums</EM.EnableDeflateDrainMenstrualCums>
-    <EM.EnableDeflateDrainMenstrualCumsDesc>When Cumflation severity drops from deflate/leak, lightly force-excrete menstrual cums. Requires RJW Menstruation.</EM.EnableDeflateDrainMenstrualCumsDesc>
-    <EM.EnableGonadzEstrogenFlowBridge>Gonadz estrogen flow bridge</EM.EnableGonadzEstrogenFlowBridge>
-    <EM.EnableGonadzEstrogenFlowBridgeDesc>Lightly scales milk flow from Gonadz estrogen (~1.10–0.90, higher estrogen lowers flow). Requires Gonadz Reloaded. No belly volume (belly ≠ breast).</EM.EnableGonadzEstrogenFlowBridgeDesc>
-    <EM.EnableSexperienceMilkingXp>Sexperience XP from milking</EM.EnableSexperienceMilkingXp>
-    <EM.EnableSexperienceMilkingXpDesc>Milking and nursing grant a little Sex skill XP when Sexperience is loaded.</EM.EnableSexperienceMilkingXpDesc>
-    <EM.EnableQuirksLactationBridge>Quirks lactation bridge</EM.EnableQuirksLactationBridge>
-    <EM.EnableQuirksLactationBridgeDesc>Breast/lactation quirks slightly raise milking Sex XP when Quirks API is found.</EM.EnableQuirksLactationBridgeDesc>
-    <EM.EnableHotSpringHygieneBonus>Hot spring hygiene bonus</EM.EnableHotSpringHygieneBonus>
-    <EM.EnableHotSpringHygieneBonusDesc>Rooms with a hot-spring building halve room-based mastitis hygiene risk.</EM.EnableHotSpringHygieneBonusDesc>
-    <EM.MilkPoolFull>Milk pool full</EM.MilkPoolFull>
-    <EM.SettingsLoadError>Failed to load settings. Check the log for details.</EM.SettingsLoadError>
-    <EM.RiskHeader>Mastitis risk: {0}</EM.RiskHeader>
-    <EM.RiskNone>No elevated risk drivers right now.</EM.RiskNone>
-    <EM.RiskCauseLongFull>Pool overfull for a while ({0})</EM.RiskCauseLongFull>
-    <EM.RiskCauseHygiene>Poor hygiene ({0})</EM.RiskCauseHygiene>
-    <EM.RiskCauseInjury>Torso/breast injury</EM.RiskCauseInjury>
-    <EM.RiskCauseInflammation>Inflammation: {0} / {1}</EM.RiskCauseInflammation>
-    <EM.RiskHasMastitis>Already has mastitis</EM.RiskHasMastitis>
-    <EM.RiskAdvice>Advice: {0}</EM.RiskAdvice>
-    <EM.RiskAdviceMilk>milk sooner</EM.RiskAdviceMilk>
-    <EM.RiskAdviceHygiene>improve hygiene</EM.RiskAdviceHygiene>
-    <EM.RiskAdviceInjury>treat injury</EM.RiskAdviceInjury>
-    <EM.RiskAdviceSalve>apply mastitis salve</EM.RiskAdviceSalve>
-    <EM.WeirdMilkPressureLetterLabel>Uncanny milk pressure</EM.WeirdMilkPressureLetterLabel>
-    <EM.WeirdMilkPressureLetterText>{PAWN_nameDef} developed an uncanny pressure after prolonged engorgement with untreated mastitis.</EM.WeirdMilkPressureLetterText>
-    <EM.AlertNearOverflowLine>{0}: fullness {1}, risk {2}</EM.AlertNearOverflowLine>
+    <MilkCum.TipFlow>Flow: {0} / day</MilkCum.TipFlow>
+    <MilkCum.TipFlowFull>Flow: 0 (full)</MilkCum.TipFlowFull>
+    <MilkCum.TipFlowFullReabsorb>Flow: 0 (full) · reabsorb +{0}/day</MilkCum.TipFlowFullReabsorb>
+    <MilkCum.TipHungerFilling>Hunger: −{0}/day (filling) · ≈{1} nutrition per full cycle</MilkCum.TipHungerFilling>
+    <MilkCum.TipHungerFull>Hunger: 0 (full) · ≈{0} nutrition per full cycle</MilkCum.TipHungerFull>
+    <MilkCum.TipHungerFillOnly>≈ {0} nutrition per full cycle</MilkCum.TipHungerFillOnly>
+    <MilkCum.TipCycle>Cycle: {0}</MilkCum.TipCycle>
+    <MilkCum.TipCycleDose>Cycle: {0} · ≈{1} doses</MilkCum.TipCycleDose>
+    <MilkCum.TipCycleDoseTol>Cycle: {0} · ≈{1} doses (drug effect {2})</MilkCum.TipCycleDoseTol>
+    <MilkCum.TipCycleAbsorb>Cycle: {0} · absorb {1} h left</MilkCum.TipCycleAbsorb>
+    <MilkCum.TipCycleDoseAbsorb>Cycle: {0} · ≈{1} doses · absorb {2} h left</MilkCum.TipCycleDoseAbsorb>
+    <MilkCum.TipCycleDoseTolAbsorb>Cycle: {0} · ≈{1} doses (drug effect {2}) · absorb {3} h left</MilkCum.TipCycleDoseTolAbsorb>
+    <MilkCum.TipStateStorage>Status: {0} · {1} / {2} ({3})</MilkCum.TipStateStorage>
+    <MilkCum.TipCapAdapt>Cap: {0} (adapt +{1})</MilkCum.TipCapAdapt>
+    <MilkCum.TipCapStretch>Cap: {0}</MilkCum.TipCapStretch>
+    <MilkCum.TipFlowEta>Flow: {0} / day · ~{1} to full</MilkCum.TipFlowEta>
+    <MilkCum.TipFlowMods>Mods: {0}</MilkCum.TipFlowMods>
+    <MilkCum.TipProductShort>Product: {0} ×{1}</MilkCum.TipProductShort>
+    <MilkCum.TipQualityShort>Quality: {0}</MilkCum.TipQualityShort>
+    <MilkCum.TipEtaDays>{0} d</MilkCum.TipEtaDays>
+    <MilkCum.TipEtaHours>{0} h</MilkCum.TipEtaHours>
+    <MilkCum.TipMechEnergy>Energy: {0} / day</MilkCum.TipMechEnergy>
+    <MilkCum.TipLabelDaysFullness>{0}d · {1}</MilkCum.TipLabelDaysFullness>
+    <MilkCum.TipMaintained>maintained · {0}d after emptying stops</MilkCum.TipMaintained>
+    <MilkCum.TipYield>Yield ×{0} (severity {1})</MilkCum.TipYield>
+    <MilkCum.TipLabelPermFullness>{0} · {1}</MilkCum.TipLabelPermFullness>
+    <MilkCum.TipModHunger>Hunger</MilkCum.TipModHunger>
+    <MilkCum.TipModLetdown>Letdown</MilkCum.TipModLetdown>
+    <MilkCum.TipModPressure>Pressure</MilkCum.TipModPressure>
+    <MilkCum.TipModConditions>Conditions</MilkCum.TipModConditions>
+    <MilkCum.TipModGenes>Genes</MilkCum.TipModGenes>
+    <MilkCum.TipModMenstruation>Cycle</MilkCum.TipModMenstruation>
+    <MilkCum.TipModGonadz>Estrogen</MilkCum.TipModGonadz>
+    <MilkCum.TipModEnvironment>Environment</MilkCum.TipModEnvironment>
+    <MilkCum.TipModItem>{0}×{1}</MilkCum.TipModItem>
+    <MilkCum.FoodTipLactationCompactFilling>Lactation hunger −{0}/day (filling) · ≈{1} nutrition per full cycle</MilkCum.FoodTipLactationCompactFilling>
+    <MilkCum.FoodTipLactationCompactFull>Lactation hunger 0 (full) · ≈{0} nutrition per full cycle</MilkCum.FoodTipLactationCompactFull>
+    <MilkCum.FoodTipLactationCompactIdle>Lactation · ≈{0} nutrition per full cycle</MilkCum.FoodTipLactationCompactIdle>
+    <MilkCum.FoodTipLactationReabsorbShort>reabsorb +{0}/day</MilkCum.FoodTipLactationReabsorbShort>
+    <MilkCum.AbsorptionDelayRemaining>Time remaining: {0}</MilkCum.AbsorptionDelayRemaining>
+    <MilkCum.AbsorptionDelayMinutes>{0} minutes</MilkCum.AbsorptionDelayMinutes>
+    <MilkCum.AbsorptionDelayHours>{0} hours</MilkCum.AbsorptionDelayHours>
+    <MilkCum.Milk_SealCumTip>Whether to seal and prevent natural cum leakage. Only for humanlike pawns with vagina.</MilkCum.Milk_SealCumTip>
+    <MilkCum.Milk_SealCumChastityTip>Genitals sealed (chastity belt or locked cum/vagina pump off): leakage is forced sealed. Player seal toggle is unavailable.</MilkCum.Milk_SealCumChastityTip>
+    <MilkCum.Milk_AllowDeflateTip>Whether this pawn may take deflate jobs (to clean spot / ground). Off = no auto deflate.</MilkCum.Milk_AllowDeflateTip>
+    <MilkCum.Milk_AllowDeflateChastityTip>Genitals sealed (chastity belt or locked cum/vagina pump off): deflate jobs are blocked. Player allow-deflate toggle is unavailable.</MilkCum.Milk_AllowDeflateChastityTip>
+    <MilkCum.SectionDesc_OptionalBridges>Optional mod bridges</MilkCum.SectionDesc_OptionalBridges>
+    <MilkCum.SectionDesc_OptionalBridgesDesc>Soft links to Privacy Please, Menstruation, Sexperience, Quirks, and DBH hot springs. Safe to leave on; no-ops if those mods are absent.</MilkCum.SectionDesc_OptionalBridgesDesc>
+    <MilkCum.EnableMilkingPrivacyBridge>Milking privacy (Privacy Please)</MilkCum.EnableMilkingPrivacyBridge>
+    <MilkCum.EnableMilkingPrivacyBridgeDesc>While milking, periodically run Privacy Please witness checks on the milked pawn.</MilkCum.EnableMilkingPrivacyBridgeDesc>
+    <MilkCum.EnableMenstruationFlowBridge>Menstruation flow bridge</MilkCum.EnableMenstruationFlowBridge>
+    <MilkCum.EnableMenstruationFlowBridgeDesc>Cycle stage lightly adjusts milk flow (slightly down while estrogen or progesterone is high, back to baseline during bleeding and recovery). Requires RJW Menstruation.</MilkCum.EnableMenstruationFlowBridgeDesc>
+    <MilkCum.EnableMenstruationMilkBridge>Menstruation milk UI / nipple bridge</MilkCum.EnableMenstruationMilkBridge>
+    <MilkCum.EnableMenstruationMilkBridgeDesc>Womb-status milk bottle self-milks via MilkCum dual pools; milking advances menstruation nipple progress (replaces old MilkModule). Requires RJW Menstruation.</MilkCum.EnableMenstruationMilkBridgeDesc>
+    <MilkCum.EnableMenstruationFluidsBridge>Menstruation Fluids drip bridge</MilkCum.EnableMenstruationFluidsBridge>
+    <MilkCum.EnableMenstruationFluidsBridgeDesc>Milk-drip overlay uses dual-pool fullness ratio (not vanilla Charge). Requires Menstruation Fluids.</MilkCum.EnableMenstruationFluidsBridgeDesc>
+    <MilkCum.EnableMenstruationWashCumflationDrain>Wash vagina → drain Cumflation</MilkCum.EnableMenstruationWashCumflationDrain>
+    <MilkCum.EnableMenstruationWashCumflationDrainDesc>When washing clears uterine cums, also reduce Cumflation severity by a matching fraction. Requires RJW Menstruation.</MilkCum.EnableMenstruationWashCumflationDrainDesc>
+    <MilkCum.EnableDeflateDrainMenstrualCums>Deflate → drain uterine cums</MilkCum.EnableDeflateDrainMenstrualCums>
+    <MilkCum.EnableDeflateDrainMenstrualCumsDesc>When Cumflation severity drops from deflate/leak, lightly force-excrete menstrual cums. Requires RJW Menstruation.</MilkCum.EnableDeflateDrainMenstrualCumsDesc>
+    <MilkCum.EnableGonadzEstrogenFlowBridge>Gonadz estrogen flow bridge</MilkCum.EnableGonadzEstrogenFlowBridge>
+    <MilkCum.EnableGonadzEstrogenFlowBridgeDesc>Lightly scales milk flow from Gonadz estrogen (~1.10–0.90, higher estrogen lowers flow). Requires Gonadz Reloaded. No belly volume (belly ≠ breast).</MilkCum.EnableGonadzEstrogenFlowBridgeDesc>
+    <MilkCum.EnableSexperienceMilkingXp>Sexperience XP from milking</MilkCum.EnableSexperienceMilkingXp>
+    <MilkCum.EnableSexperienceMilkingXpDesc>Milking and nursing grant a little Sex skill XP when Sexperience is loaded.</MilkCum.EnableSexperienceMilkingXpDesc>
+    <MilkCum.EnableQuirksLactationBridge>Quirks lactation bridge</MilkCum.EnableQuirksLactationBridge>
+    <MilkCum.EnableQuirksLactationBridgeDesc>Breast/lactation quirks slightly raise milking Sex XP when Quirks API is found.</MilkCum.EnableQuirksLactationBridgeDesc>
+    <MilkCum.EnableHotSpringHygieneBonus>Hot spring hygiene bonus</MilkCum.EnableHotSpringHygieneBonus>
+    <MilkCum.EnableHotSpringHygieneBonusDesc>Rooms with a hot-spring building halve room-based mastitis hygiene risk.</MilkCum.EnableHotSpringHygieneBonusDesc>
+    <MilkCum.MilkPoolFull>Milk pool full</MilkCum.MilkPoolFull>
+    <MilkCum.SettingsLoadError>Failed to load settings. Check the log for details.</MilkCum.SettingsLoadError>
+    <MilkCum.RiskHeader>Mastitis risk: {0}</MilkCum.RiskHeader>
+    <MilkCum.RiskNone>No elevated risk drivers right now.</MilkCum.RiskNone>
+    <MilkCum.RiskCauseLongFull>Pool overfull for a while ({0})</MilkCum.RiskCauseLongFull>
+    <MilkCum.RiskCauseHygiene>Poor hygiene ({0})</MilkCum.RiskCauseHygiene>
+    <MilkCum.RiskCauseInjury>Torso/breast injury</MilkCum.RiskCauseInjury>
+    <MilkCum.RiskCauseInflammation>Inflammation: {0} / {1}</MilkCum.RiskCauseInflammation>
+    <MilkCum.RiskHasMastitis>Already has mastitis</MilkCum.RiskHasMastitis>
+    <MilkCum.RiskAdvice>Advice: {0}</MilkCum.RiskAdvice>
+    <MilkCum.RiskAdviceMilk>milk sooner</MilkCum.RiskAdviceMilk>
+    <MilkCum.RiskAdviceHygiene>improve hygiene</MilkCum.RiskAdviceHygiene>
+    <MilkCum.RiskAdviceInjury>treat injury</MilkCum.RiskAdviceInjury>
+    <MilkCum.RiskAdviceSalve>apply mastitis salve</MilkCum.RiskAdviceSalve>
+    <MilkCum.WeirdMilkPressureLetterLabel>Uncanny milk pressure</MilkCum.WeirdMilkPressureLetterLabel>
+    <MilkCum.WeirdMilkPressureLetterText>{PAWN_nameDef} developed an uncanny pressure after prolonged engorgement with untreated mastitis.</MilkCum.WeirdMilkPressureLetterText>
+    <MilkCum.AlertNearOverflowLine>{0}: fullness {1}, risk {2}</MilkCum.AlertNearOverflowLine>
     <MilkFullness>Milk fullness</MilkFullness>
     <SomeonesRoom>{PAWN_labelShort}'s {1}</SomeonesRoom>
     <Fluid_Multiplier_Zero>Fluid multiplier is zero</Fluid_Multiplier_Zero>
     <!-- Keyed fallback when HediffDef.description empty (DefInjected usually supplies it) -->
-    <EM_Prolactin_Tolerance.description>Developing tolerance to Prolactin. Reduces drug effect and increases daily lactation severity decay; tolerance recovers after stopping the drug. At high tolerance (≥75%), long-term use may risk kidney damage (~once per 180 days on average).</EM_Prolactin_Tolerance.description>
+    <MilkCum_Prolactin_Tolerance.description>Developing tolerance to Prolactin. Reduces drug effect and increases daily lactation severity decay; tolerance recovers after stopping the drug. At high tolerance (≥75%), long-term use may risk kidney damage (~once per 180 days on average).</MilkCum_Prolactin_Tolerance.description>
     <LactatingStoppedBecauseHungry>Stopped producing milk due to malnutrition.</LactatingStoppedBecauseHungry>
     <!-- Chinese kinship labels (values stay Chinese; used when Simplified/Traditional active or force setting on) -->
-    <EM.ForceChineseKinshipLabels>Force Chinese kinship labels</EM.ForceChineseKinshipLabels>
-    <EM.ForceChineseKinshipLabelsDesc>When on, social-card kinship uses refined Chinese terms even if the game language is not Chinese. Simplified/Traditional Chinese always enable this automatically.</EM.ForceChineseKinshipLabelsDesc>
-    <EM.Kin.OlderBrother>哥哥</EM.Kin.OlderBrother>
-    <EM.Kin.YoungerBrother>弟弟</EM.Kin.YoungerBrother>
-    <EM.Kin.OlderSister>姐姐</EM.Kin.OlderSister>
-    <EM.Kin.YoungerSister>妹妹</EM.Kin.YoungerSister>
-    <EM.Kin.PaternalGrandfather>爷爷</EM.Kin.PaternalGrandfather>
-    <EM.Kin.PaternalGrandmother>奶奶</EM.Kin.PaternalGrandmother>
-    <EM.Kin.MaternalGrandfather>外公</EM.Kin.MaternalGrandfather>
-    <EM.Kin.MaternalGrandmother>外婆</EM.Kin.MaternalGrandmother>
-    <EM.Kin.SonsSon>孙子</EM.Kin.SonsSon>
-    <EM.Kin.SonsDaughter>孙女</EM.Kin.SonsDaughter>
-    <EM.Kin.DaughtersSon>外孙</EM.Kin.DaughtersSon>
-    <EM.Kin.DaughtersDaughter>外孙女</EM.Kin.DaughtersDaughter>
-    <EM.Kin.FathersOlderBrother>伯父</EM.Kin.FathersOlderBrother>
-    <EM.Kin.FathersYoungerBrother>叔父</EM.Kin.FathersYoungerBrother>
-    <EM.Kin.FathersOlderSister>姑妈</EM.Kin.FathersOlderSister>
-    <EM.Kin.FathersYoungerSister>姑姑</EM.Kin.FathersYoungerSister>
-    <EM.Kin.MothersBrother>舅舅</EM.Kin.MothersBrother>
-    <EM.Kin.MothersOlderSister>姨妈</EM.Kin.MothersOlderSister>
-    <EM.Kin.MothersYoungerSister>阿姨</EM.Kin.MothersYoungerSister>
-    <EM.Kin.BrothersSon>侄子</EM.Kin.BrothersSon>
-    <EM.Kin.BrothersDaughter>侄女</EM.Kin.BrothersDaughter>
-    <EM.Kin.SistersSon>外甥</EM.Kin.SistersSon>
-    <EM.Kin.SistersDaughter>外甥女</EM.Kin.SistersDaughter>
-    <EM.Kin.TangOlderBrother>堂哥</EM.Kin.TangOlderBrother>
-    <EM.Kin.TangYoungerBrother>堂弟</EM.Kin.TangYoungerBrother>
-    <EM.Kin.TangOlderSister>堂姐</EM.Kin.TangOlderSister>
-    <EM.Kin.TangYoungerSister>堂妹</EM.Kin.TangYoungerSister>
-    <EM.Kin.BiaoOlderBrother>表哥</EM.Kin.BiaoOlderBrother>
-    <EM.Kin.BiaoYoungerBrother>表弟</EM.Kin.BiaoYoungerBrother>
-    <EM.Kin.BiaoOlderSister>表姐</EM.Kin.BiaoOlderSister>
-    <EM.Kin.BiaoYoungerSister>表妹</EM.Kin.BiaoYoungerSister>
-    <EM.Kin.HusbandFather>公公</EM.Kin.HusbandFather>
-    <EM.Kin.HusbandMother>婆婆</EM.Kin.HusbandMother>
-    <EM.Kin.WifeFather>岳父</EM.Kin.WifeFather>
-    <EM.Kin.WifeMother>岳母</EM.Kin.WifeMother>
-    <EM.Kin.SonInLaw>女婿</EM.Kin.SonInLaw>
-    <EM.Kin.DaughterInLaw>儿媳</EM.Kin.DaughterInLaw>
-    <EM.Kin.HusbandOlderBrother>大伯子</EM.Kin.HusbandOlderBrother>
-    <EM.Kin.HusbandYoungerBrother>小叔子</EM.Kin.HusbandYoungerBrother>
-    <EM.Kin.HusbandOlderSister>大姑子</EM.Kin.HusbandOlderSister>
-    <EM.Kin.HusbandYoungerSister>小姑子</EM.Kin.HusbandYoungerSister>
-    <EM.Kin.WifeOlderBrother>大舅子</EM.Kin.WifeOlderBrother>
-    <EM.Kin.WifeYoungerBrother>小舅子</EM.Kin.WifeYoungerBrother>
-    <EM.Kin.WifeOlderSister>大姨子</EM.Kin.WifeOlderSister>
-    <EM.Kin.WifeYoungerSister>小姨子</EM.Kin.WifeYoungerSister>
-    <EM.Kin.OlderBrothersWife>嫂子</EM.Kin.OlderBrothersWife>
-    <EM.Kin.YoungerBrothersWife>弟媳</EM.Kin.YoungerBrothersWife>
-    <EM.Kin.OlderSistersHusband>姐夫</EM.Kin.OlderSistersHusband>
-    <EM.Kin.YoungerSistersHusband>妹夫</EM.Kin.YoungerSistersHusband>
-    <EM.Kin.Father>父亲</EM.Kin.Father>
-    <EM.Kin.Mother>母亲</EM.Kin.Mother>
-    <EM.Kin.Son>儿子</EM.Kin.Son>
-    <EM.Kin.Daughter>女儿</EM.Kin.Daughter>
-    <EM.Kin.Husband>丈夫</EM.Kin.Husband>
-    <EM.Kin.Wife>妻子</EM.Kin.Wife>
-    <EM.Kin.FianceMale>未婚夫</EM.Kin.FianceMale>
-    <EM.Kin.FianceFemale>未婚妻</EM.Kin.FianceFemale>
-    <EM.Kin.Boyfriend>男友</EM.Kin.Boyfriend>
-    <EM.Kin.Girlfriend>女友</EM.Kin.Girlfriend>
-    <EM.Kin.Lover>恋人</EM.Kin.Lover>
-    <EM.Kin.ExHusband>前夫</EM.Kin.ExHusband>
-    <EM.Kin.ExWife>前妻</EM.Kin.ExWife>
-    <EM.Kin.ExBoyfriend>前男友</EM.Kin.ExBoyfriend>
-    <EM.Kin.ExGirlfriend>前女友</EM.Kin.ExGirlfriend>
-    <EM.Kin.ExLover>前任恋人</EM.Kin.ExLover>
-    <EM.Kin.Stepfather>继父</EM.Kin.Stepfather>
-    <EM.Kin.Stepmother>继母</EM.Kin.Stepmother>
-    <EM.Kin.Stepson>继子</EM.Kin.Stepson>
-    <EM.Kin.Stepdaughter>继女</EM.Kin.Stepdaughter>
-    <EM.Kin.PaternalGreatGrandfather>曾祖父</EM.Kin.PaternalGreatGrandfather>
-    <EM.Kin.PaternalGreatGrandmother>曾祖母</EM.Kin.PaternalGreatGrandmother>
-    <EM.Kin.MaternalGreatGrandfather>外曾祖父</EM.Kin.MaternalGreatGrandfather>
-    <EM.Kin.MaternalGreatGrandmother>外曾祖母</EM.Kin.MaternalGreatGrandmother>
-    <EM.Kin.GreatGrandsonViaSon>曾孙</EM.Kin.GreatGrandsonViaSon>
-    <EM.Kin.GreatGranddaughterViaSon>曾孙女</EM.Kin.GreatGranddaughterViaSon>
-    <EM.Kin.GreatGrandsonViaDaughter>外曾孙</EM.Kin.GreatGrandsonViaDaughter>
-    <EM.Kin.GreatGranddaughterViaDaughter>外曾孙女</EM.Kin.GreatGranddaughterViaDaughter>
-    <EM.Kin.PaternalGranduncleOlder>伯公</EM.Kin.PaternalGranduncleOlder>
-    <EM.Kin.PaternalGranduncleYounger>叔公</EM.Kin.PaternalGranduncleYounger>
-    <EM.Kin.PaternalGrandaunt>姑婆</EM.Kin.PaternalGrandaunt>
-    <EM.Kin.MaternalGranduncle>舅公</EM.Kin.MaternalGranduncle>
-    <EM.Kin.MaternalGrandaunt>姨婆</EM.Kin.MaternalGrandaunt>
-    <EM.Kin.BrothersGrandson>侄孙</EM.Kin.BrothersGrandson>
-    <EM.Kin.BrothersGranddaughter>侄孙女</EM.Kin.BrothersGranddaughter>
-    <EM.Kin.SistersGrandson>外甥孙</EM.Kin.SistersGrandson>
-    <EM.Kin.SistersGranddaughter>外甥孙女</EM.Kin.SistersGranddaughter>
-    <EM.Kin.TangNephew>堂侄</EM.Kin.TangNephew>
-    <EM.Kin.TangNiece>堂侄女</EM.Kin.TangNiece>
-    <EM.Kin.BiaoNephew>表侄</EM.Kin.BiaoNephew>
-    <EM.Kin.BiaoNiece>表侄女</EM.Kin.BiaoNiece>
-    <EM.Kin.TangOlderUncle>堂伯</EM.Kin.TangOlderUncle>
-    <EM.Kin.TangYoungerUncle>堂叔</EM.Kin.TangYoungerUncle>
-    <EM.Kin.TangAunt>堂姑</EM.Kin.TangAunt>
-    <EM.Kin.BiaoOlderUncle>表伯</EM.Kin.BiaoOlderUncle>
-    <EM.Kin.BiaoYoungerUncle>表叔</EM.Kin.BiaoYoungerUncle>
-    <EM.Kin.BiaoAunt>表姑</EM.Kin.BiaoAunt>
-    <EM.Kin.SecondCousinOlderBrother>远房表哥</EM.Kin.SecondCousinOlderBrother>
-    <EM.Kin.SecondCousinYoungerBrother>远房表弟</EM.Kin.SecondCousinYoungerBrother>
-    <EM.Kin.SecondCousinOlderSister>远房表姐</EM.Kin.SecondCousinOlderSister>
-    <EM.Kin.SecondCousinYoungerSister>远房表妹</EM.Kin.SecondCousinYoungerSister>
-    <EM.Kin.Kin>远亲</EM.Kin.Kin>
-    <EM.Kin.KinMale>远亲</EM.Kin.KinMale>
-    <EM.Kin.KinFemale>远亲</EM.Kin.KinFemale>
-    <EM.Kin.Bond>羁绊</EM.Kin.Bond>
-    <EM.Kin.BondMale>羁绊</EM.Kin.BondMale>
-    <EM.Kin.BondFemale>羁绊</EM.Kin.BondFemale>
-    <EM.Kin.WetNurseFemale>wet-nurse</EM.Kin.WetNurseFemale>
-    <EM.Kin.WetNurseMale>wet-nurse</EM.Kin.WetNurseMale>
-    <EM.Kin.MilkSon>milk-son</EM.Kin.MilkSon>
-    <EM.Kin.MilkDaughter>milk-daughter</EM.Kin.MilkDaughter>
-    <EM.Kin.MilkOlderBrother>milk-brother (elder)</EM.Kin.MilkOlderBrother>
-    <EM.Kin.MilkYoungerBrother>milk-brother (younger)</EM.Kin.MilkYoungerBrother>
-    <EM.Kin.MilkOlderSister>milk-sister (elder)</EM.Kin.MilkOlderSister>
-    <EM.Kin.MilkYoungerSister>milk-sister (younger)</EM.Kin.MilkYoungerSister>
-    <EM.FlavorFungoidLabel>fungoid {0}</EM.FlavorFungoidLabel>
-    <EM.FlavorPhytokinLabel>phytokin {0}</EM.FlavorPhytokinLabel>
-    <EM.FlavorAlienLabel>alien {0}</EM.FlavorAlienLabel>
-    <EM.FlavorFungoidInspect>Fungoid dairy: slower spoilage, mild toxin relief when eaten.</EM.FlavorFungoidInspect>
-    <EM.FlavorPhytokinInspect>Phytokin dairy: light refresh when eaten.</EM.FlavorPhytokinInspect>
-    <EM.FlavorAlienInspect>Alien dairy: higher market value; eerie taste for most.</EM.FlavorAlienInspect>
-    <EM.FrozenMilkRequiresGood>Frozen milk pouches require good-or-better stamped human milk.</EM.FrozenMilkRequiresGood>
-    <EM.FailBreastChastityLocked>Breasts are sealed (locked pump switched off). Matching Holokey required.</EM.FailBreastChastityLocked>
-    <EM.FailGenitalChastityLocked>Genitals are sealed (chastity belt or locked cum/vagina pump off). Matching Holokey required to unlock.</EM.FailGenitalChastityLocked>
-    <EM.FailArmbinderHands>Hands are bound; cannot perform breast care.</EM.FailArmbinderHands>
-    <EM.FM.Use>Use mount stimulator</EM.FM.Use>
-    <EM.FM.Reserved>Reserved</EM.FM.Reserved>
-    <EM.FM.Access>Access: {0}</EM.FM.Access>
-    <EM.FM.Public>public</EM.FM.Public>
-    <EM.FM.Private>private (room owners)</EM.FM.Private>
-    <EM.FM.PrivateToggle>Private access</EM.FM.PrivateToggle>
-    <EM.FM.PrivateToggleDesc>When on, only room owners may use this mount.</EM.FM.PrivateToggleDesc>
-    <EM.FM.IntensityLine>Intensity: {0}</EM.FM.IntensityLine>
-    <EM.FM.IntensityDesc>Cycle Normal → Gentle → Force (same idea as milking spots).</EM.FM.IntensityDesc>
-    <EM.FM.OrificeLine>Preferred orifice: {0}</EM.FM.OrificeLine>
-    <EM.FM.OrificeVagina>vagina</EM.FM.OrificeVagina>
-    <EM.FM.OrificeBoth>dual (vagina + anus)</EM.FM.OrificeBoth>
-    <EM.FM.TankModeLine>Tank mode: {0}</EM.FM.TankModeLine>
-    <EM.FM.TankModeToggle>Tank: {0}</EM.FM.TankModeToggle>
-    <EM.FM.TankModeToggleDesc>Switch between Inject (consume stored cum bottles to inflate/stuff) and Drain (deflate cumflation into stored cum bottles).</EM.FM.TankModeToggleDesc>
-    <EM.FM.TankModeInject>Inject</EM.FM.TankModeInject>
-    <EM.FM.TankModeDrain>Drain</EM.FM.TankModeDrain>
-    <EM.FM.DrainCum>Drain cum into tank</EM.FM.DrainCum>
-    <EM.FM.Draining>{0} draining ({1} bottles)</EM.FM.Draining>
-    <EM.FM.DrainDone>{0} finished draining ({1} bottles collected).</EM.FM.DrainDone>
-    <EM.FM.FailNotInflated>No cumflation to drain</EM.FM.FailNotInflated>
-    <EM.FM.OrificeAnus>anus</EM.FM.OrificeAnus>
-    <EM.FM.OrificeToggle>Orifice: {0}</EM.FM.OrificeToggle>
-    <EM.FM.OrificeToggleDesc>For pawns with a vagina: choose vagina or anus. Males without a vagina always use anus. Plugged/chastity-blocked orifices cannot be used.</EM.FM.OrificeToggleDesc>
-    <EM.FM.InUseBy>In use by {0} ({1})</EM.FM.InUseBy>
-    <EM.FM.LastUsedBy>Last used by {0}</EM.FM.LastUsedBy>
-    <EM.FM.FailUnavailable>Unavailable</EM.FM.FailUnavailable>
-    <EM.FM.FailAccess>Cannot use (private / not owner)</EM.FM.FailAccess>
-    <EM.FM.FailForbidden>Forbidden</EM.FM.FailForbidden>
-    <EM.FM.FailNoPower>No power</EM.FM.FailNoPower>
-    <EM.FM.FailNoVagina>No vagina</EM.FM.FailNoVagina>
-    <EM.FM.FailNoAnus>No anus</EM.FM.FailNoAnus>
-    <EM.FM.FailVaginaBlocked>Vagina blocked (plug or chastity)</EM.FM.FailVaginaBlocked>
-    <EM.FM.FailAnusBlocked>Anus blocked (plug or chastity)</EM.FM.FailAnusBlocked>
-    <EM.FM.ReceiveInjectVagina>Receive cum from tank into vagina</EM.FM.ReceiveInjectVagina>
-    <EM.FM.ReceiveInjectAnus>Receive cum from tank into anus</EM.FM.ReceiveInjectAnus>
-    <EM.FM.ReceiveInjectBoth>Receive cum from tank into both</EM.FM.ReceiveInjectBoth>
-    <EM.Holokey.PickUp>Pick up into inventory (keep as keyholder)</EM.Holokey.PickUp>
-    <EM.FM.AutoInjectToggle>Allow auto-inject</EM.FM.AutoInjectToggle>
-    <EM.FM.AutoInjectToggleDesc>When on, colonists who may receive allowed tank bottles can auto-sit for injection (same AI gate as riding).</EM.FM.AutoInjectToggleDesc>
-    <EM.FM.AutoInjectOn>Auto-inject: on</EM.FM.AutoInjectOn>
-    <EM.FM.AutoInjectOff>Auto-inject: off</EM.FM.AutoInjectOff>
-    <EM.FM.Injecting>{0}: injecting into {1} ({2} bottle(s))</EM.FM.Injecting>
-    <EM.FM.InjectDone>{0}: received {1} bottle(s) from the autochair tank.</EM.FM.InjectDone>
-    <EM.FM.FailNoTank>Not a tank mount</EM.FM.FailNoTank>
-    <EM.FM.FailCannotInflate>Cannot be filled (cumflation/stuffing blocked)</EM.FM.FailCannotInflate>
-    <EM.FM.FailNoAllowedBottle>No allowed cum bottle in tank (haul stamped bottles; check consumer list)</EM.FM.FailNoAllowedBottle>
-    <EM.EnableDbhThirstBladder>DBH thirst &amp; bladder integration</EM.EnableDbhThirstBladder>
-    <EM.EnableDbhThirstBladderDesc>Lactation consumes thirst, dehydration slows flow, drinking milk restores thirst, and using a toilet passively drains some cumflation/stuffing.</EM.EnableDbhThirstBladderDesc>
-    <EM.EnableDbhHotSpringDeep>DBH hot spring deep integration</EM.EnableDbhHotSpringDeep>
-    <EM.EnableDbhHotSpringDeepDesc>Soaking in hot springs speeds mastitis &amp; letdown recovery, pauses locked-engorged restlessness, and may rarely leak if severely engorged/inflated without a plug or pump.</EM.EnableDbhHotSpringDeepDesc>
-    <EM.EnableDbhHygieneFeedback>DBH hygiene bidirectional feedback</EM.EnableDbhHygieneFeedback>
-    <EM.EnableDbhHygieneFeedbackDesc>Milk overflow, cum leaking, and standing on milk filth lower Hygiene; showering/bathing washes away bukkake splashes and eases mastitis.</EM.EnableDbhHygieneFeedbackDesc>
-    <EM.EnableDbhSewagePush>DBH sewage pipe integration</EM.EnableDbhSewagePush>
-    <EM.EnableDbhSewagePushDesc>Pushes unbottled waste fluid from toilet/shower deflation and washing into the DBH sewage pipe net.</EM.EnableDbhSewagePushDesc>
-    <EM.OpenAciSettings>Open ACI (Consensual Incest &amp; Bloodline) Settings…</EM.OpenAciSettings>
-    <EM.EnableBuiltInPipeSystem>Enable built-in milk pipe system (VEF PipeSystem)</EM.EnableBuiltInPipeSystem>
-    <EM.EnableBuiltInPipeSystemDesc>When off, hides this mod's milk pipes/tanks/taps from the Architect menu, disables the disconnected pipe alert, and stops milking benches / bedside pumps from auto-routing into the built-in net (useful if using another pipe mod or bottles only; safe for existing saves).</EM.EnableBuiltInPipeSystemDesc>
-    <EM.BedsideStationStorageInspect>Stored: {0} / {1} stacks</EM.BedsideStationStorageInspect>
-    <EM.BedsideStationPreserving>Powered: refrigerated (does not spoil)</EM.BedsideStationPreserving>
-    <EM.BedsideStationChargingCold>Powered: chilling (~{0} h until full cold)</EM.BedsideStationChargingCold>
-    <EM.BedsideStationResidualCold>Residual cold: ~{0} days of preservation left</EM.BedsideStationResidualCold>
-    <EM.BedsideStationNotPreserving>Unpowered: contents spoil normally</EM.BedsideStationNotPreserving>
-    <EM.BedsideStationDropAll>Eject all</EM.BedsideStationDropAll>
-    <EM.BedsideStationDropAllDesc>Drop everything stored in this bedside pump station onto the ground nearby.</EM.BedsideStationDropAllDesc>
-    <EM.BedsideStationTake>Take {0}</EM.BedsideStationTake>
-    <EM.BedsideStationEat>Eat {0}</EM.BedsideStationEat>
-    <EM.BedsideStationNotAllowed>cannot eat (producer list or food restriction)</EM.BedsideStationNotAllowed>
+    <MilkCum.ForceChineseKinshipLabels>Force Chinese kinship labels</MilkCum.ForceChineseKinshipLabels>
+    <MilkCum.ForceChineseKinshipLabelsDesc>When on, social-card kinship uses refined Chinese terms even if the game language is not Chinese. Simplified/Traditional Chinese always enable this automatically.</MilkCum.ForceChineseKinshipLabelsDesc>
+    <MilkCum.Kin.OlderBrother>哥哥</MilkCum.Kin.OlderBrother>
+    <MilkCum.Kin.YoungerBrother>弟弟</MilkCum.Kin.YoungerBrother>
+    <MilkCum.Kin.OlderSister>姐姐</MilkCum.Kin.OlderSister>
+    <MilkCum.Kin.YoungerSister>妹妹</MilkCum.Kin.YoungerSister>
+    <MilkCum.Kin.PaternalGrandfather>爷爷</MilkCum.Kin.PaternalGrandfather>
+    <MilkCum.Kin.PaternalGrandmother>奶奶</MilkCum.Kin.PaternalGrandmother>
+    <MilkCum.Kin.MaternalGrandfather>外公</MilkCum.Kin.MaternalGrandfather>
+    <MilkCum.Kin.MaternalGrandmother>外婆</MilkCum.Kin.MaternalGrandmother>
+    <MilkCum.Kin.SonsSon>孙子</MilkCum.Kin.SonsSon>
+    <MilkCum.Kin.SonsDaughter>孙女</MilkCum.Kin.SonsDaughter>
+    <MilkCum.Kin.DaughtersSon>外孙</MilkCum.Kin.DaughtersSon>
+    <MilkCum.Kin.DaughtersDaughter>外孙女</MilkCum.Kin.DaughtersDaughter>
+    <MilkCum.Kin.FathersOlderBrother>伯父</MilkCum.Kin.FathersOlderBrother>
+    <MilkCum.Kin.FathersYoungerBrother>叔父</MilkCum.Kin.FathersYoungerBrother>
+    <MilkCum.Kin.FathersOlderSister>姑妈</MilkCum.Kin.FathersOlderSister>
+    <MilkCum.Kin.FathersYoungerSister>姑姑</MilkCum.Kin.FathersYoungerSister>
+    <MilkCum.Kin.MothersBrother>舅舅</MilkCum.Kin.MothersBrother>
+    <MilkCum.Kin.MothersOlderSister>姨妈</MilkCum.Kin.MothersOlderSister>
+    <MilkCum.Kin.MothersYoungerSister>阿姨</MilkCum.Kin.MothersYoungerSister>
+    <MilkCum.Kin.BrothersSon>侄子</MilkCum.Kin.BrothersSon>
+    <MilkCum.Kin.BrothersDaughter>侄女</MilkCum.Kin.BrothersDaughter>
+    <MilkCum.Kin.SistersSon>外甥</MilkCum.Kin.SistersSon>
+    <MilkCum.Kin.SistersDaughter>外甥女</MilkCum.Kin.SistersDaughter>
+    <MilkCum.Kin.TangOlderBrother>堂哥</MilkCum.Kin.TangOlderBrother>
+    <MilkCum.Kin.TangYoungerBrother>堂弟</MilkCum.Kin.TangYoungerBrother>
+    <MilkCum.Kin.TangOlderSister>堂姐</MilkCum.Kin.TangOlderSister>
+    <MilkCum.Kin.TangYoungerSister>堂妹</MilkCum.Kin.TangYoungerSister>
+    <MilkCum.Kin.BiaoOlderBrother>表哥</MilkCum.Kin.BiaoOlderBrother>
+    <MilkCum.Kin.BiaoYoungerBrother>表弟</MilkCum.Kin.BiaoYoungerBrother>
+    <MilkCum.Kin.BiaoOlderSister>表姐</MilkCum.Kin.BiaoOlderSister>
+    <MilkCum.Kin.BiaoYoungerSister>表妹</MilkCum.Kin.BiaoYoungerSister>
+    <MilkCum.Kin.HusbandFather>公公</MilkCum.Kin.HusbandFather>
+    <MilkCum.Kin.HusbandMother>婆婆</MilkCum.Kin.HusbandMother>
+    <MilkCum.Kin.WifeFather>岳父</MilkCum.Kin.WifeFather>
+    <MilkCum.Kin.WifeMother>岳母</MilkCum.Kin.WifeMother>
+    <MilkCum.Kin.SonInLaw>女婿</MilkCum.Kin.SonInLaw>
+    <MilkCum.Kin.DaughterInLaw>儿媳</MilkCum.Kin.DaughterInLaw>
+    <MilkCum.Kin.HusbandOlderBrother>大伯子</MilkCum.Kin.HusbandOlderBrother>
+    <MilkCum.Kin.HusbandYoungerBrother>小叔子</MilkCum.Kin.HusbandYoungerBrother>
+    <MilkCum.Kin.HusbandOlderSister>大姑子</MilkCum.Kin.HusbandOlderSister>
+    <MilkCum.Kin.HusbandYoungerSister>小姑子</MilkCum.Kin.HusbandYoungerSister>
+    <MilkCum.Kin.WifeOlderBrother>大舅子</MilkCum.Kin.WifeOlderBrother>
+    <MilkCum.Kin.WifeYoungerBrother>小舅子</MilkCum.Kin.WifeYoungerBrother>
+    <MilkCum.Kin.WifeOlderSister>大姨子</MilkCum.Kin.WifeOlderSister>
+    <MilkCum.Kin.WifeYoungerSister>小姨子</MilkCum.Kin.WifeYoungerSister>
+    <MilkCum.Kin.OlderBrothersWife>嫂子</MilkCum.Kin.OlderBrothersWife>
+    <MilkCum.Kin.YoungerBrothersWife>弟媳</MilkCum.Kin.YoungerBrothersWife>
+    <MilkCum.Kin.OlderSistersHusband>姐夫</MilkCum.Kin.OlderSistersHusband>
+    <MilkCum.Kin.YoungerSistersHusband>妹夫</MilkCum.Kin.YoungerSistersHusband>
+    <MilkCum.Kin.Father>父亲</MilkCum.Kin.Father>
+    <MilkCum.Kin.Mother>母亲</MilkCum.Kin.Mother>
+    <MilkCum.Kin.Son>儿子</MilkCum.Kin.Son>
+    <MilkCum.Kin.Daughter>女儿</MilkCum.Kin.Daughter>
+    <MilkCum.Kin.Husband>丈夫</MilkCum.Kin.Husband>
+    <MilkCum.Kin.Wife>妻子</MilkCum.Kin.Wife>
+    <MilkCum.Kin.FianceMale>未婚夫</MilkCum.Kin.FianceMale>
+    <MilkCum.Kin.FianceFemale>未婚妻</MilkCum.Kin.FianceFemale>
+    <MilkCum.Kin.Boyfriend>男友</MilkCum.Kin.Boyfriend>
+    <MilkCum.Kin.Girlfriend>女友</MilkCum.Kin.Girlfriend>
+    <MilkCum.Kin.Lover>恋人</MilkCum.Kin.Lover>
+    <MilkCum.Kin.ExHusband>前夫</MilkCum.Kin.ExHusband>
+    <MilkCum.Kin.ExWife>前妻</MilkCum.Kin.ExWife>
+    <MilkCum.Kin.ExBoyfriend>前男友</MilkCum.Kin.ExBoyfriend>
+    <MilkCum.Kin.ExGirlfriend>前女友</MilkCum.Kin.ExGirlfriend>
+    <MilkCum.Kin.ExLover>前任恋人</MilkCum.Kin.ExLover>
+    <MilkCum.Kin.Stepfather>继父</MilkCum.Kin.Stepfather>
+    <MilkCum.Kin.Stepmother>继母</MilkCum.Kin.Stepmother>
+    <MilkCum.Kin.Stepson>继子</MilkCum.Kin.Stepson>
+    <MilkCum.Kin.Stepdaughter>继女</MilkCum.Kin.Stepdaughter>
+    <MilkCum.Kin.PaternalGreatGrandfather>曾祖父</MilkCum.Kin.PaternalGreatGrandfather>
+    <MilkCum.Kin.PaternalGreatGrandmother>曾祖母</MilkCum.Kin.PaternalGreatGrandmother>
+    <MilkCum.Kin.MaternalGreatGrandfather>外曾祖父</MilkCum.Kin.MaternalGreatGrandfather>
+    <MilkCum.Kin.MaternalGreatGrandmother>外曾祖母</MilkCum.Kin.MaternalGreatGrandmother>
+    <MilkCum.Kin.GreatGrandsonViaSon>曾孙</MilkCum.Kin.GreatGrandsonViaSon>
+    <MilkCum.Kin.GreatGranddaughterViaSon>曾孙女</MilkCum.Kin.GreatGranddaughterViaSon>
+    <MilkCum.Kin.GreatGrandsonViaDaughter>外曾孙</MilkCum.Kin.GreatGrandsonViaDaughter>
+    <MilkCum.Kin.GreatGranddaughterViaDaughter>外曾孙女</MilkCum.Kin.GreatGranddaughterViaDaughter>
+    <MilkCum.Kin.PaternalGranduncleOlder>伯公</MilkCum.Kin.PaternalGranduncleOlder>
+    <MilkCum.Kin.PaternalGranduncleYounger>叔公</MilkCum.Kin.PaternalGranduncleYounger>
+    <MilkCum.Kin.PaternalGrandaunt>姑婆</MilkCum.Kin.PaternalGrandaunt>
+    <MilkCum.Kin.MaternalGranduncle>舅公</MilkCum.Kin.MaternalGranduncle>
+    <MilkCum.Kin.MaternalGrandaunt>姨婆</MilkCum.Kin.MaternalGrandaunt>
+    <MilkCum.Kin.BrothersGrandson>侄孙</MilkCum.Kin.BrothersGrandson>
+    <MilkCum.Kin.BrothersGranddaughter>侄孙女</MilkCum.Kin.BrothersGranddaughter>
+    <MilkCum.Kin.SistersGrandson>外甥孙</MilkCum.Kin.SistersGrandson>
+    <MilkCum.Kin.SistersGranddaughter>外甥孙女</MilkCum.Kin.SistersGranddaughter>
+    <MilkCum.Kin.TangNephew>堂侄</MilkCum.Kin.TangNephew>
+    <MilkCum.Kin.TangNiece>堂侄女</MilkCum.Kin.TangNiece>
+    <MilkCum.Kin.BiaoNephew>表侄</MilkCum.Kin.BiaoNephew>
+    <MilkCum.Kin.BiaoNiece>表侄女</MilkCum.Kin.BiaoNiece>
+    <MilkCum.Kin.TangOlderUncle>堂伯</MilkCum.Kin.TangOlderUncle>
+    <MilkCum.Kin.TangYoungerUncle>堂叔</MilkCum.Kin.TangYoungerUncle>
+    <MilkCum.Kin.TangAunt>堂姑</MilkCum.Kin.TangAunt>
+    <MilkCum.Kin.BiaoOlderUncle>表伯</MilkCum.Kin.BiaoOlderUncle>
+    <MilkCum.Kin.BiaoYoungerUncle>表叔</MilkCum.Kin.BiaoYoungerUncle>
+    <MilkCum.Kin.BiaoAunt>表姑</MilkCum.Kin.BiaoAunt>
+    <MilkCum.Kin.SecondCousinOlderBrother>远房表哥</MilkCum.Kin.SecondCousinOlderBrother>
+    <MilkCum.Kin.SecondCousinYoungerBrother>远房表弟</MilkCum.Kin.SecondCousinYoungerBrother>
+    <MilkCum.Kin.SecondCousinOlderSister>远房表姐</MilkCum.Kin.SecondCousinOlderSister>
+    <MilkCum.Kin.SecondCousinYoungerSister>远房表妹</MilkCum.Kin.SecondCousinYoungerSister>
+    <MilkCum.Kin.Kin>远亲</MilkCum.Kin.Kin>
+    <MilkCum.Kin.KinMale>远亲</MilkCum.Kin.KinMale>
+    <MilkCum.Kin.KinFemale>远亲</MilkCum.Kin.KinFemale>
+    <MilkCum.Kin.Bond>羁绊</MilkCum.Kin.Bond>
+    <MilkCum.Kin.BondMale>羁绊</MilkCum.Kin.BondMale>
+    <MilkCum.Kin.BondFemale>羁绊</MilkCum.Kin.BondFemale>
+    <MilkCum.Kin.WetNurseFemale>wet-nurse</MilkCum.Kin.WetNurseFemale>
+    <MilkCum.Kin.WetNurseMale>wet-nurse</MilkCum.Kin.WetNurseMale>
+    <MilkCum.Kin.MilkSon>milk-son</MilkCum.Kin.MilkSon>
+    <MilkCum.Kin.MilkDaughter>milk-daughter</MilkCum.Kin.MilkDaughter>
+    <MilkCum.Kin.MilkOlderBrother>milk-brother (elder)</MilkCum.Kin.MilkOlderBrother>
+    <MilkCum.Kin.MilkYoungerBrother>milk-brother (younger)</MilkCum.Kin.MilkYoungerBrother>
+    <MilkCum.Kin.MilkOlderSister>milk-sister (elder)</MilkCum.Kin.MilkOlderSister>
+    <MilkCum.Kin.MilkYoungerSister>milk-sister (younger)</MilkCum.Kin.MilkYoungerSister>
+    <MilkCum.FlavorFungoidLabel>fungoid {0}</MilkCum.FlavorFungoidLabel>
+    <MilkCum.FlavorPhytokinLabel>phytokin {0}</MilkCum.FlavorPhytokinLabel>
+    <MilkCum.FlavorAlienLabel>alien {0}</MilkCum.FlavorAlienLabel>
+    <MilkCum.FlavorFungoidInspect>Fungoid dairy: slower spoilage, mild toxin relief when eaten.</MilkCum.FlavorFungoidInspect>
+    <MilkCum.FlavorPhytokinInspect>Phytokin dairy: light refresh when eaten.</MilkCum.FlavorPhytokinInspect>
+    <MilkCum.FlavorAlienInspect>Alien dairy: higher market value; eerie taste for most.</MilkCum.FlavorAlienInspect>
+    <MilkCum.FrozenMilkRequiresGood>Frozen milk pouches require good-or-better stamped human milk.</MilkCum.FrozenMilkRequiresGood>
+    <MilkCum.FailBreastChastityLocked>Breasts are sealed (locked pump switched off). Matching Holokey required.</MilkCum.FailBreastChastityLocked>
+    <MilkCum.FailGenitalChastityLocked>Genitals are sealed (chastity belt or locked cum/vagina pump off). Matching Holokey required to unlock.</MilkCum.FailGenitalChastityLocked>
+    <MilkCum.FailArmbinderHands>Hands are bound; cannot perform breast care.</MilkCum.FailArmbinderHands>
+    <MilkCum.FM.Use>Use mount stimulator</MilkCum.FM.Use>
+    <MilkCum.FM.Reserved>Reserved</MilkCum.FM.Reserved>
+    <MilkCum.FM.Access>Access: {0}</MilkCum.FM.Access>
+    <MilkCum.FM.Public>public</MilkCum.FM.Public>
+    <MilkCum.FM.Private>private (room owners)</MilkCum.FM.Private>
+    <MilkCum.FM.PrivateToggle>Private access</MilkCum.FM.PrivateToggle>
+    <MilkCum.FM.PrivateToggleDesc>When on, only room owners may use this mount.</MilkCum.FM.PrivateToggleDesc>
+    <MilkCum.FM.IntensityLine>Intensity: {0}</MilkCum.FM.IntensityLine>
+    <MilkCum.FM.IntensityDesc>Cycle Normal → Gentle → Force (same idea as milking spots).</MilkCum.FM.IntensityDesc>
+    <MilkCum.FM.OrificeLine>Preferred orifice: {0}</MilkCum.FM.OrificeLine>
+    <MilkCum.FM.OrificeVagina>vagina</MilkCum.FM.OrificeVagina>
+    <MilkCum.FM.OrificeBoth>dual (vagina + anus)</MilkCum.FM.OrificeBoth>
+    <MilkCum.FM.TankModeLine>Tank mode: {0}</MilkCum.FM.TankModeLine>
+    <MilkCum.FM.TankModeToggle>Tank: {0}</MilkCum.FM.TankModeToggle>
+    <MilkCum.FM.TankModeToggleDesc>Switch between Inject (consume stored cum bottles to inflate/stuff) and Drain (deflate cumflation into stored cum bottles).</MilkCum.FM.TankModeToggleDesc>
+    <MilkCum.FM.TankModeInject>Inject</MilkCum.FM.TankModeInject>
+    <MilkCum.FM.TankModeDrain>Drain</MilkCum.FM.TankModeDrain>
+    <MilkCum.FM.DrainCum>Drain cum into tank</MilkCum.FM.DrainCum>
+    <MilkCum.FM.Draining>{0} draining ({1} bottles)</MilkCum.FM.Draining>
+    <MilkCum.FM.DrainDone>{0} finished draining ({1} bottles collected).</MilkCum.FM.DrainDone>
+    <MilkCum.FM.FailNotInflated>No cumflation to drain</MilkCum.FM.FailNotInflated>
+    <MilkCum.FM.OrificeAnus>anus</MilkCum.FM.OrificeAnus>
+    <MilkCum.FM.OrificeToggle>Orifice: {0}</MilkCum.FM.OrificeToggle>
+    <MilkCum.FM.OrificeToggleDesc>For pawns with a vagina: choose vagina or anus. Males without a vagina always use anus. Plugged/chastity-blocked orifices cannot be used.</MilkCum.FM.OrificeToggleDesc>
+    <MilkCum.FM.InUseBy>In use by {0} ({1})</MilkCum.FM.InUseBy>
+    <MilkCum.FM.LastUsedBy>Last used by {0}</MilkCum.FM.LastUsedBy>
+    <MilkCum.FM.FailUnavailable>Unavailable</MilkCum.FM.FailUnavailable>
+    <MilkCum.FM.FailAccess>Cannot use (private / not owner)</MilkCum.FM.FailAccess>
+    <MilkCum.FM.FailForbidden>Forbidden</MilkCum.FM.FailForbidden>
+    <MilkCum.FM.FailNoPower>No power</MilkCum.FM.FailNoPower>
+    <MilkCum.FM.FailNoVagina>No vagina</MilkCum.FM.FailNoVagina>
+    <MilkCum.FM.FailNoAnus>No anus</MilkCum.FM.FailNoAnus>
+    <MilkCum.FM.FailVaginaBlocked>Vagina blocked (plug or chastity)</MilkCum.FM.FailVaginaBlocked>
+    <MilkCum.FM.FailAnusBlocked>Anus blocked (plug or chastity)</MilkCum.FM.FailAnusBlocked>
+    <MilkCum.FM.ReceiveInjectVagina>Receive cum from tank into vagina</MilkCum.FM.ReceiveInjectVagina>
+    <MilkCum.FM.ReceiveInjectAnus>Receive cum from tank into anus</MilkCum.FM.ReceiveInjectAnus>
+    <MilkCum.FM.ReceiveInjectBoth>Receive cum from tank into both</MilkCum.FM.ReceiveInjectBoth>
+    <MilkCum.Holokey.PickUp>Pick up into inventory (keep as keyholder)</MilkCum.Holokey.PickUp>
+    <MilkCum.FM.AutoInjectToggle>Allow auto-inject</MilkCum.FM.AutoInjectToggle>
+    <MilkCum.FM.AutoInjectToggleDesc>When on, colonists who may receive allowed tank bottles can auto-sit for injection (same AI gate as riding).</MilkCum.FM.AutoInjectToggleDesc>
+    <MilkCum.FM.AutoInjectOn>Auto-inject: on</MilkCum.FM.AutoInjectOn>
+    <MilkCum.FM.AutoInjectOff>Auto-inject: off</MilkCum.FM.AutoInjectOff>
+    <MilkCum.FM.Injecting>{0}: injecting into {1} ({2} bottle(s))</MilkCum.FM.Injecting>
+    <MilkCum.FM.InjectDone>{0}: received {1} bottle(s) from the autochair tank.</MilkCum.FM.InjectDone>
+    <MilkCum.FM.FailNoTank>Not a tank mount</MilkCum.FM.FailNoTank>
+    <MilkCum.FM.FailCannotInflate>Cannot be filled (cumflation/stuffing blocked)</MilkCum.FM.FailCannotInflate>
+    <MilkCum.FM.FailNoAllowedBottle>No allowed cum bottle in tank (haul stamped bottles; check consumer list)</MilkCum.FM.FailNoAllowedBottle>
+    <MilkCum.EnableDbhThirstBladder>DBH thirst &amp; bladder integration</MilkCum.EnableDbhThirstBladder>
+    <MilkCum.EnableDbhThirstBladderDesc>Lactation consumes thirst, dehydration slows flow, drinking milk restores thirst, and using a toilet passively drains some cumflation/stuffing.</MilkCum.EnableDbhThirstBladderDesc>
+    <MilkCum.EnableDbhHotSpringDeep>DBH hot spring deep integration</MilkCum.EnableDbhHotSpringDeep>
+    <MilkCum.EnableDbhHotSpringDeepDesc>Soaking in hot springs speeds mastitis &amp; letdown recovery, pauses locked-engorged restlessness, and may rarely leak if severely engorged/inflated without a plug or pump.</MilkCum.EnableDbhHotSpringDeepDesc>
+    <MilkCum.EnableDbhHygieneFeedback>DBH hygiene bidirectional feedback</MilkCum.EnableDbhHygieneFeedback>
+    <MilkCum.EnableDbhHygieneFeedbackDesc>Milk overflow, cum leaking, and standing on milk filth lower Hygiene; showering/bathing washes away bukkake splashes and eases mastitis.</MilkCum.EnableDbhHygieneFeedbackDesc>
+    <MilkCum.EnableDbhSewagePush>DBH sewage pipe integration</MilkCum.EnableDbhSewagePush>
+    <MilkCum.EnableDbhSewagePushDesc>Pushes unbottled waste fluid from toilet/shower deflation and washing into the DBH sewage pipe net.</MilkCum.EnableDbhSewagePushDesc>
+    <MilkCum.OpenAciSettings>Open ACI (Consensual Incest &amp; Bloodline) Settings…</MilkCum.OpenAciSettings>
+    <MilkCum.EnableBuiltInPipeSystem>Enable built-in milk pipe system (VEF PipeSystem)</MilkCum.EnableBuiltInPipeSystem>
+    <MilkCum.EnableBuiltInPipeSystemDesc>When off, hides this mod's milk pipes/tanks/taps from the Architect menu, disables the disconnected pipe alert, and stops milking benches / bedside pumps from auto-routing into the built-in net (useful if using another pipe mod or bottles only; safe for existing saves).</MilkCum.EnableBuiltInPipeSystemDesc>
+    <MilkCum.BedsideStationStorageInspect>Stored: {0} / {1} stacks</MilkCum.BedsideStationStorageInspect>
+    <MilkCum.BedsideStationPreserving>Powered: refrigerated (does not spoil)</MilkCum.BedsideStationPreserving>
+    <MilkCum.BedsideStationChargingCold>Powered: chilling (~{0} h until full cold)</MilkCum.BedsideStationChargingCold>
+    <MilkCum.BedsideStationResidualCold>Residual cold: ~{0} days of preservation left</MilkCum.BedsideStationResidualCold>
+    <MilkCum.BedsideStationNotPreserving>Unpowered: contents spoil normally</MilkCum.BedsideStationNotPreserving>
+    <MilkCum.BedsideStationDropAll>Eject all</MilkCum.BedsideStationDropAll>
+    <MilkCum.BedsideStationDropAllDesc>Drop everything stored in this bedside pump station onto the ground nearby.</MilkCum.BedsideStationDropAllDesc>
+    <MilkCum.BedsideStationTake>Take {0}</MilkCum.BedsideStationTake>
+    <MilkCum.BedsideStationEat>Eat {0}</MilkCum.BedsideStationEat>
+    <MilkCum.BedsideStationNotAllowed>cannot eat (producer list or food restriction)</MilkCum.BedsideStationNotAllowed>
 </LanguageData>

@@ -2,7 +2,7 @@
 <Defs>
 	<!-- 仅随 Integrations/RJW 加载。BeltsOnSkinBondage + Genitals/Legs：贴肤，与贞操带/笼互斥；外裤可盖。见 记忆库/逻辑.md §12.17 -->
 	<ThingDef ParentName="ApparelNoQualityBase">
-		<defName>EM_PortableCumPump</defName>
+		<defName>MilkCum_PortableCumPump</defName>
 		<label>portable cum pump</label>
 		<description>A wearable cum pump that sits against bare skin (conflicts with chastity belts/cages, vagina pumps, and similar undergarments; outer pants can go over it). The wearer toggles it freely with no permission gate. While on it slowly draws penile cum into inventory bottles. Requires basic milking research.</description>
 		<techLevel>Industrial</techLevel>
@@ -29,7 +29,7 @@
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Smith</effectWorking>
 			<soundWorking>Recipe_Smith</soundWorking>
-			<researchPrerequisite>EM_Research_BasicMilking</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
 			<recipeUsers>
 				<li>TableMachining</li>
 				<li>ElectricSmithy</li>

@@ -40,7 +40,7 @@ public class Widget_BreastfeedSettings
         var list = new Listing_Standard { maxOneColumn = true };
         list.Begin(inRect.ContractedBy(SettingsUi.PanePad));
 
-        string overviewDesc = "EM.BreastfeedOverviewDesc".Translate();
+        string overviewDesc = "MilkCum.BreastfeedOverviewDesc".Translate();
         if (!string.IsNullOrEmpty(overviewDesc))
         {
             Rect tipRow = list.GetRect(22f);
@@ -51,37 +51,37 @@ public class Widget_BreastfeedSettings
             list.Gap(4f);
         }
 
-        SyncBuffer(ref bufferEnergy, ref lastEnergy, EqualMilkingSettings.nutritionToEnergyFactor);
+        SyncBuffer(ref bufferEnergy, ref lastEnergy, MilkCumSettings.nutritionToEnergyFactor);
         string energyLabel = "(" + Lang.Join(Lang.Breastfeed, Lang.Mechanoid) + ")"
             + Lang.Join(Lang.Nutrition, "=>", Lang.Energy, Lang.StatFactor);
         Widgets.TextFieldNumericLabeled(list.GetRect(SettingsUi.Row), energyLabel,
-            ref EqualMilkingSettings.nutritionToEnergyFactor, ref bufferEnergy, 1f);
-        lastEnergy = EqualMilkingSettings.nutritionToEnergyFactor;
+            ref MilkCumSettings.nutritionToEnergyFactor, ref bufferEnergy, 1f);
+        lastEnergy = MilkCumSettings.nutritionToEnergyFactor;
         list.Gap(2f);
 
-        float basisOverview = EqualMilkingSettings.lactationExtraNutritionBasis;
+        float basisOverview = MilkCumSettings.lactationExtraNutritionBasis;
         float previousBasis = basisOverview;
         Widgets.HorizontalSlider(list.GetRect(SettingsUi.Row), ref basisOverview, new FloatRange(0f, 300f),
-            "EM.LactationExtraNutritionFactor".Translate(EqualMilkingSettings.lactationExtraNutritionBasis.ToString()), 5f);
+            "MilkCum.LactationExtraNutritionFactor".Translate(MilkCumSettings.lactationExtraNutritionBasis.ToString()), 5f);
         basisOverview = SettingsUi.KeepRounded(previousBasis, basisOverview, 5f);
-        EqualMilkingSettings.lactationExtraNutritionBasis = Mathf.RoundToInt(basisOverview);
+        MilkCumSettings.lactationExtraNutritionBasis = Mathf.RoundToInt(basisOverview);
         list.Gap(2f);
 
-        Widgets.CheckboxLabeled(list.GetRect(SettingsUi.Row), "EM.ReabsorbNutritionEnabled".Translate(),
-            ref EqualMilkingSettings.reabsorbNutritionEnabled);
+        Widgets.CheckboxLabeled(list.GetRect(SettingsUi.Row), "MilkCum.ReabsorbNutritionEnabled".Translate(),
+            ref MilkCumSettings.reabsorbNutritionEnabled);
         list.Gap(2f);
 
-        float effOverview = EqualMilkingSettings.reabsorbNutritionEfficiency;
+        float effOverview = MilkCumSettings.reabsorbNutritionEfficiency;
         float previousEff = effOverview;
         Widgets.HorizontalSlider(list.GetRect(SettingsUi.Row), ref effOverview, new FloatRange(0f, 1f),
-            "EM.ReabsorbNutritionEfficiencyLabel".Translate((EqualMilkingSettings.reabsorbNutritionEfficiency * 100f).ToString("F0") + "%"), 0.05f);
-        EqualMilkingSettings.reabsorbNutritionEfficiency = Mathf.Clamp01(SettingsUi.KeepRounded(previousEff, effOverview, 0.05f));
+            "MilkCum.ReabsorbNutritionEfficiencyLabel".Translate((MilkCumSettings.reabsorbNutritionEfficiency * 100f).ToString("F0") + "%"), 0.05f);
+        MilkCumSettings.reabsorbNutritionEfficiency = Mathf.Clamp01(SettingsUi.KeepRounded(previousEff, effOverview, 0.05f));
         list.Gap(4f);
 
-        SyncBuffer(ref bufferTime, ref lastTime, EqualMilkingSettings.breastfeedTime);
+        SyncBuffer(ref bufferTime, ref lastTime, MilkCumSettings.breastfeedTime);
         Widgets.TextFieldNumericLabeled(list.GetRect(SettingsUi.Row), Lang.Join(Lang.Breastfeed, Lang.Time),
-            ref EqualMilkingSettings.breastfeedTime, ref bufferTime, 1f);
-        lastTime = EqualMilkingSettings.breastfeedTime;
+            ref MilkCumSettings.breastfeedTime, ref bufferTime, 1f);
+        lastTime = MilkCumSettings.breastfeedTime;
 
         list.End();
     }
@@ -129,7 +129,7 @@ public class Widget_BreastfeedSettings
         Widgets.TextFieldNumericLabeled(list.GetRect(SettingsUi.Row), Lang.Join(Lang.Baby, Lang.Age).CapitalizeFirst(), ref breastfeed.BabyAge, ref bufferAnimalBabyAge, 0f);
         lastAnimalBabyAge = breastfeed.BabyAge;
         list.Gap(1f);
-        Widgets.CheckboxLabeled(list.GetRect(SettingsUi.Row), "EM.AnimalAdultFemaleAlwaysLactating".Translate(), ref EqualMilkingSettings.femaleAnimalAdultAlwaysLactating);
+        Widgets.CheckboxLabeled(list.GetRect(SettingsUi.Row), "MilkCum.AnimalAdultFemaleAlwaysLactating".Translate(), ref MilkCumSettings.femaleAnimalAdultAlwaysLactating);
     }
 
     private void SetupMechanoid(Listing_Standard list, MechanoidBreastfeed breastfeed)

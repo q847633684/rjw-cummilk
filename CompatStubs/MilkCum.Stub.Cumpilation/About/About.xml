@@ -9,7 +9,7 @@
   <modDependencies>
     <li>
       <packageId>TianTian.MilkCum</packageId>
-      <displayName>精液和母乳 (MilkCum)</displayName>
+      <displayName>乳井 (MilkCum)</displayName>
     </li>
   </modDependencies>
   <loadAfter>
@@ -17,6 +17,6 @@
   </loadAfter>
   <description>
 空壳兼容桥：packageId 为 vegapnk.cumpilation，仅用于满足其它模组的硬依赖检测。
-真实 Cumpilation 逻辑已合并进「精液和母乳」(TianTian.MilkCum)。请勿与独立 Cumpilation 同装。
+真实 Cumpilation 逻辑已合并进「乳井」(TianTian.MilkCum)。请勿与独立 Cumpilation 同装。
   </description>
 </ModMetaData>

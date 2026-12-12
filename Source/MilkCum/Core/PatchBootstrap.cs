@@ -21,10 +21,10 @@ public static class PatchBootstrap
     {
         if (harmony == null) return;
 
-        // 1) PackageIdAlias 已在 EqualMilkingMod 构造期 ApplyEarly
+        // 1) PackageIdAlias 已在 MilkCumMod 构造期 ApplyEarly
 
         // 2) Core Milk：[HarmonyPatch] 属性类（含 Comps 内嵌补丁；跳过需手动挂的 CompMilkable_Patch）
-        ApplyNamespaceBounded(harmony, typeof(EqualMilking).Assembly,
+        ApplyNamespaceBounded(harmony, typeof(MilkCumBootstrap).Assembly,
             ns => ns == "MilkCum.Milk.HarmonyPatches"
                 || ns.StartsWith("MilkCum.Milk.HarmonyPatches.")
                 || ns == "MilkCum.Milk.Comps"
@@ -36,7 +36,7 @@ public static class PatchBootstrap
         ProlactinAddictionPatch.ApplyIfPossible(harmony);
 
         // 3) Cumpilation（历史命名空间 Cumpilation.*，Def 类名依赖；目录在 MilkCum/Cumpilation）
-        ApplyNamespaceBounded(harmony, typeof(EqualMilking).Assembly,
+        ApplyNamespaceBounded(harmony, typeof(MilkCumBootstrap).Assembly,
             ns => ns == "Cumpilation" || ns.StartsWith("Cumpilation."));
         try
         {
@@ -48,7 +48,7 @@ public static class PatchBootstrap
         }
 
         // 4) Compat（属性补丁 + 显式 Apply）
-        ApplyNamespaceBounded(harmony, typeof(EqualMilking).Assembly,
+        ApplyNamespaceBounded(harmony, typeof(MilkCumBootstrap).Assembly,
             ns => ns == "MilkCum.Compat" || ns.StartsWith("MilkCum.Compat."));
         MenstruationCompat.ApplyPatches(harmony);
         VmeCompat.ApplyPatches(harmony);

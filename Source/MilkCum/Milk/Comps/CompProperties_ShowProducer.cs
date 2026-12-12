@@ -40,10 +40,10 @@ public class CompShowProducer : ThingComp
         base.PostExposeData();
         Scribe_References.Look(ref producer, "ProducerPawn");
         Scribe_Defs.Look(ref producerKind, "ProducerKind");
-        Scribe_Values.Look(ref milkQuality, "EM.MilkQuality", -1f);
-        Scribe_Values.Look(ref isColostrum, "EM.IsColostrum", false);
-        Scribe_Values.Look(ref flavorOrigin, "EM.FlavorOrigin", MilkFlavorOrigin.None);
-        Scribe_Values.Look(ref craftedAtTick, "EM.CraftedAtTick", -1);
+        Scribe_Values.Look(ref milkQuality, "MilkCum.MilkQuality", -1f);
+        Scribe_Values.Look(ref isColostrum, "MilkCum.IsColostrum", false);
+        Scribe_Values.Look(ref flavorOrigin, "MilkCum.FlavorOrigin", MilkFlavorOrigin.None);
+        Scribe_Values.Look(ref craftedAtTick, "MilkCum.CraftedAtTick", -1);
     }
 
     public override void PostSplitOff(Thing piece)
@@ -70,20 +70,20 @@ public class CompShowProducer : ThingComp
     public override string TransformLabel(string label)
     {
         label = base.TransformLabel(label);
-        if (producerKind != null && EqualMilkingSettings.HasRaceTag(this.parent))
+        if (producerKind != null && MilkCumSettings.HasRaceTag(this.parent))
             label = Lang.Join(producerKind.race.label, label);
-        if (producer != null && EqualMilkingSettings.HasPawnTag(this.parent))
+        if (producer != null && MilkCumSettings.HasPawnTag(this.parent))
             label = "SomeonesRoom".Translate().Replace("{PAWN_labelShort}", producer.LabelShort).Replace("{1}", label);
         if (isColostrum)
-            label = "EM.ColostrumLabel".Translate(label);
+            label = "MilkCum.ColostrumLabel".Translate(label);
         if (flavorOrigin != MilkFlavorOrigin.None)
             label = FlavorLabelKey().Translate(label);
-        if (milkQuality >= 0f && EqualMilkingSettings.enableMilkQuality)
+        if (milkQuality >= 0f && MilkCumSettings.enableMilkQuality)
         {
             if (milkQuality >= 0.85f)
-                label = "EM.MilkQualityLabelGood".Translate(label);
+                label = "MilkCum.MilkQualityLabelGood".Translate(label);
             else if (milkQuality < 0.5f)
-                label = "EM.MilkQualityLabelPoor".Translate(label);
+                label = "MilkCum.MilkQualityLabelPoor".Translate(label);
         }
         return label;
     }
@@ -97,7 +97,7 @@ public class CompShowProducer : ThingComp
             return false;
         if (isColostrum != otherComp.isColostrum) return false;
         if (flavorOrigin != otherComp.flavorOrigin) return false;
-        if (EqualMilkingSettings.enableMilkQuality)
+        if (MilkCumSettings.enableMilkQuality)
         {
             if (MilkQualityStackBand(milkQuality) != MilkQualityStackBand(otherComp.milkQuality))
                 return false;
@@ -135,38 +135,38 @@ public class CompShowProducer : ThingComp
     {
         var parts = new System.Collections.Generic.List<string>();
         if (isColostrum)
-            parts.Add("EM.ColostrumInspect".Translate());
+            parts.Add("MilkCum.ColostrumInspect".Translate());
         if (flavorOrigin != MilkFlavorOrigin.None)
             parts.Add(FlavorInspectKey().Translate());
-        if (milkQuality >= 0f && EqualMilkingSettings.enableMilkQuality)
-            parts.Add("EM.MilkQuality".Translate(milkQuality.ToStringPercent())
-                + " · " + "EM.MilkQualityValueFactor".Translate((0.5f + 0.5f * milkQuality).ToStringPercent()));
+        if (milkQuality >= 0f && MilkCumSettings.enableMilkQuality)
+            parts.Add("MilkCum.MilkQuality".Translate(milkQuality.ToStringPercent())
+                + " · " + "MilkCum.MilkQualityValueFactor".Translate((0.5f + 0.5f * milkQuality).ToStringPercent()));
         if (producer != null)
         {
-            parts.Add("EM.ItemProducer".Translate(producer.LabelShort));
-            var producerComp = producer.CompEquallyMilkable();
+            parts.Add("MilkCum.ItemProducer".Translate(producer.LabelShort));
+            var producerComp = producer.CompMilkCumMilkable();
             if (producerComp?.allowedConsumers == null || producerComp.allowedConsumers.Count == 0)
-                parts.Add("EM.ItemAllowedConsumersOwnerOnly".Translate());
+                parts.Add("MilkCum.ItemAllowedConsumersOwnerOnly".Translate());
             else
-                parts.Add("EM.ItemAllowedConsumers".Translate(string.Join(", ", producerComp.allowedConsumers.Where(p => p != null && !p.Destroyed).Select(p => p.LabelShort))));
+                parts.Add("MilkCum.ItemAllowedConsumers".Translate(string.Join(", ", producerComp.allowedConsumers.Where(p => p != null && !p.Destroyed).Select(p => p.LabelShort))));
         }
         return parts.Count > 0 ? string.Join("\n", parts) : null;
     }
 
     string FlavorLabelKey() => flavorOrigin switch
     {
-        MilkFlavorOrigin.Fungoid => "EM.FlavorFungoidLabel",
-        MilkFlavorOrigin.Phytokin => "EM.FlavorPhytokinLabel",
-        MilkFlavorOrigin.Alien => "EM.FlavorAlienLabel",
-        _ => "EM.FlavorFungoidLabel"
+        MilkFlavorOrigin.Fungoid => "MilkCum.FlavorFungoidLabel",
+        MilkFlavorOrigin.Phytokin => "MilkCum.FlavorPhytokinLabel",
+        MilkFlavorOrigin.Alien => "MilkCum.FlavorAlienLabel",
+        _ => "MilkCum.FlavorFungoidLabel"
     };
 
     string FlavorInspectKey() => flavorOrigin switch
     {
-        MilkFlavorOrigin.Fungoid => "EM.FlavorFungoidInspect",
-        MilkFlavorOrigin.Phytokin => "EM.FlavorPhytokinInspect",
-        MilkFlavorOrigin.Alien => "EM.FlavorAlienInspect",
-        _ => "EM.FlavorFungoidInspect"
+        MilkFlavorOrigin.Fungoid => "MilkCum.FlavorFungoidInspect",
+        MilkFlavorOrigin.Phytokin => "MilkCum.FlavorPhytokinInspect",
+        MilkFlavorOrigin.Alien => "MilkCum.FlavorAlienInspect",
+        _ => "MilkCum.FlavorFungoidInspect"
     };
 
     static ThingDef _fungoidMilk;
@@ -175,12 +175,12 @@ public class CompShowProducer : ThingComp
     public static MilkFlavorOrigin FlavorFromDef(ThingDef def)
     {
         if (def == null) return MilkFlavorOrigin.None;
-        if (EMDefOf.EM_AlienMilk != null && def == EMDefOf.EM_AlienMilk)
+        if (MilkCumDefOf.MilkCum_AlienMilk != null && def == MilkCumDefOf.MilkCum_AlienMilk)
             return MilkFlavorOrigin.Alien;
-        _fungoidMilk ??= DefDatabase<ThingDef>.GetNamedSilentFail("EM_FungoidSporeMilk");
+        _fungoidMilk ??= DefDatabase<ThingDef>.GetNamedSilentFail("MilkCum_FungoidSporeMilk");
         if (_fungoidMilk != null && def == _fungoidMilk)
             return MilkFlavorOrigin.Fungoid;
-        _phytokinMilk ??= DefDatabase<ThingDef>.GetNamedSilentFail("EM_PhytokinSapMilk");
+        _phytokinMilk ??= DefDatabase<ThingDef>.GetNamedSilentFail("MilkCum_PhytokinSapMilk");
         if (_phytokinMilk != null && def == _phytokinMilk)
             return MilkFlavorOrigin.Phytokin;
         return MilkFlavorOrigin.None;

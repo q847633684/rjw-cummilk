@@ -59,7 +59,7 @@ public static class MenstruationCompat
     /// <summary>流速倍率：雌激素或孕激素偏高时略降，激素回落时回到基准。无模组或关闭时 1。</summary>
     public static float GetFlowMultiplier(Pawn pawn)
     {
-        if (!EqualMilkingSettings.enableMenstruationFlowBridge || pawn == null) return 1f;
+        if (!MilkCumSettings.enableMenstruationFlowBridge || pawn == null) return 1f;
         Ensure();
         if (_getFirstComp == null || _curStageField == null) return 1f;
         try
@@ -93,7 +93,7 @@ public static class MenstruationCompat
     /// </summary>
     public static void NotifyGathered(Pawn milked, float amountScale = 1f)
     {
-        if (!EqualMilkingSettings.enableMenstruationMilkBridge || milked == null) return;
+        if (!MilkCumSettings.enableMenstruationMilkBridge || milked == null) return;
         Ensure();
         if (_getBreastComp == null || _adjustNippleProgress == null) return;
         try
@@ -149,7 +149,7 @@ public static class MenstruationCompat
     public static void CumOut_Force_Postfix(HediffComp __instance, float portion, float __result)
     {
         if (_suppressCumOutSync) return;
-        if (!EqualMilkingSettings.enableMenstruationWashCumflationDrain) return;
+        if (!MilkCumSettings.enableMenstruationWashCumflationDrain) return;
         Pawn pawn = __instance?.parent?.pawn;
         if (pawn == null || portion <= 0f || __result <= 0f) return;
         try
@@ -170,7 +170,7 @@ public static class MenstruationCompat
     /// <summary>Cumflation 减轻时轻度强制排出宫腔 cums（放气/漏精调用）。</summary>
     public static void NotifyCumflationSeverityReduced(Pawn pawn, float severityDelta)
     {
-        if (!EqualMilkingSettings.enableDeflateDrainMenstrualCums || pawn == null || severityDelta <= 0f) return;
+        if (!MilkCumSettings.enableDeflateDrainMenstrualCums || pawn == null || severityDelta <= 0f) return;
         if (!ModsConfig.IsActive("rjw.menstruation")) return;
         _suppressCumOutSync = true;
         try
@@ -230,8 +230,8 @@ public static class MenstruationCompat
     /// <summary>有双池时返回 0～1 满度比例，并跳过对方 Charge 算法。</summary>
     public static bool MilkFullness_Prefix(Pawn pawn, ref float __result)
     {
-        if (!EqualMilkingSettings.enableMenstruationFluidsBridge || pawn == null) return true;
-        var milk = pawn.CompEquallyMilkable();
+        if (!MilkCumSettings.enableMenstruationFluidsBridge || pawn == null) return true;
+        var milk = pawn.CompMilkCumMilkable();
         if (milk == null || !pawn.IsLactating()) return true;
         float maxF = Mathf.Max(0.01f, milk.maxFullness);
         __result = Mathf.Clamp01(milk.Fullness / maxF);
@@ -278,6 +278,6 @@ public static class MenstruationCompat
     {
         if (__result == null || clickedPawn == null || !IsVaginaWashBlocked(clickedPawn)) return;
         string label = __result.Label;
-        __result = new FloatMenuOption(label + ": " + "EM.FM.FailVaginaBlocked".Translate(), null);
+        __result = new FloatMenuOption(label + ": " + "MilkCum.FM.FailVaginaBlocked".Translate(), null);
     }
 }

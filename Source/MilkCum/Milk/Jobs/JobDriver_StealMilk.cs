@@ -56,14 +56,14 @@ public class JobDriver_StealMilk : JobDriver
         else Milk.Destroy();
 
         if (!seen)
-            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_MilkTheftThrill);
+            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_MilkTheftThrill);
         else
         {
             Pawn offended = witness ?? producer;
-            if (producer != null && EMDefOf.EM_StrangerAteMyProduct != null)
-                producer.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_StrangerAteMyProduct, pawn);
+            if (producer != null && MilkCumDefOf.MilkCum_StrangerAteMyProduct != null)
+                producer.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_StrangerAteMyProduct, pawn);
             if (offended != null && pawn.relations != null)
-                pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_AteStrangersMilk, offended);
+                pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_AteStrangersMilk, offended);
         }
     }
 }

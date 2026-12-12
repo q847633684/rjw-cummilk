@@ -39,7 +39,7 @@ public static class GonadzCompat
     /// <summary>雌激素相对 MaxEstrogen 的流速乘数：约 1.10～0.90；无 Gonadz/关闭时 1。</summary>
     public static float GetEstrogenFlowMultiplier(Pawn pawn)
     {
-        if (!EqualMilkingSettings.enableGonadzEstrogenFlowBridge || pawn == null) return 1f;
+        if (!MilkCumSettings.enableGonadzEstrogenFlowBridge || pawn == null) return 1f;
         Ensure();
         if (_calcEstrogen == null) return 1f;
         try

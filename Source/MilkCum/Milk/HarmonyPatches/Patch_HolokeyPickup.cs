@@ -30,7 +30,7 @@ public static class Patch_HolokeyPickup
         if (!selPawn.CanReserve(__instance))
             yield break;
 
-        yield return new FloatMenuOption("EM.Holokey.PickUp".Translate(), () =>
+        yield return new FloatMenuOption("MilkCum.Holokey.PickUp".Translate(), () =>
         {
             Job job = JobMaker.MakeJob(JobDefOf.TakeInventory, __instance);
             job.count = 1;

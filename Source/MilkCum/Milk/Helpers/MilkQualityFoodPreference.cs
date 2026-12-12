@@ -10,7 +10,7 @@ public static class MilkQualityFoodPreference
     /// <summary>未盖章 0；劣质不加（通常已被 WillEat 排除）；中档 +8；优 +18；极优 +28。</summary>
     public static float OptimalityBonus(Pawn eater, Thing food)
     {
-        if (!EqualMilkingSettings.enableMilkQuality || eater == null || food == null) return 0f;
+        if (!MilkCumSettings.enableMilkQuality || eater == null || food == null) return 0f;
         if (!eater.RaceProps.Humanlike) return 0f;
         if (!eater.DevelopmentalStage.Baby() && !eater.DevelopmentalStage.Child()) return 0f;
         float q = MilkQualityHelper.GetStampedQuality(food);

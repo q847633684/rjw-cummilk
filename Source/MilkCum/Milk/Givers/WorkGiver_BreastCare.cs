@@ -22,7 +22,7 @@ public class WorkGiver_BreastCare : WorkGiver_Scanner
 
     public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
-        if (!LactationSocialHelper.Enabled || EMDefOf.EM_BreastCare == null) return false;
+        if (!LactationSocialHelper.Enabled || MilkCumDefOf.MilkCum_BreastCare == null) return false;
         if (t is not Pawn patient || patient == pawn) return false;
         if (!LactationSocialHelper.NeedsBreastCare(patient)) return false;
         if (patient.InAggroMentalState || patient.IsForbidden(pawn)) return false;
@@ -43,6 +43,6 @@ public class WorkGiver_BreastCare : WorkGiver_Scanner
     public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
         if (!HasJobOnThing(pawn, t, forced)) return null;
-        return JobMaker.MakeJob(EMDefOf.EM_BreastCare, t);
+        return JobMaker.MakeJob(MilkCumDefOf.MilkCum_BreastCare, t);
     }
 }

@@ -45,7 +45,7 @@ public class Widget_MilkTagsTable
         foreach (MilkTag tag in tags)
         {
             if (productsToTags.ContainsKey(tag.defName)) continue;
-            if (EqualMilkingSettings.DefaultTagPawn(tag.defName))
+            if (MilkCumSettings.DefaultTagPawn(tag.defName))
                 tag.TagPawn = true;
             productsToTags.Add(tag.defName, tag);
         }

@@ -41,9 +41,9 @@ public static class PawnBodyUtilExtensions
     /// <summary>分娩后首次泌乳成就类记忆；仅当尚未拥有该记忆时发放，供原版/RJW 分娩入口统一调用。</summary>
     public static void TryGiveFirstLactationBirthMemory(Pawn mother)
     {
-        if (mother == null || EMDefOf.EM_FirstLactationBirth == null || mother.needs?.mood?.thoughts?.memories == null) return;
-        if (mother.needs.mood.thoughts.memories.Memories.Any(m => m.def == EMDefOf.EM_FirstLactationBirth)) return;
-        mother.needs.mood.thoughts.memories.TryGainMemory(EMDefOf.EM_FirstLactationBirth);
+        if (mother == null || MilkCumDefOf.MilkCum_FirstLactationBirth == null || mother.needs?.mood?.thoughts?.memories == null) return;
+        if (mother.needs.mood.thoughts.memories.Memories.Any(m => m.def == MilkCumDefOf.MilkCum_FirstLactationBirth)) return;
+        mother.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_FirstLactationBirth);
     }
 
     public static bool IsAdult(this Pawn pawn)
@@ -56,19 +56,19 @@ public static class PawnBodyUtilExtensions
         if (pawn.IsNormalAnimal())
         {
             return (pawn.ageTracker.CurLifeStage?.developmentalStage ?? DevelopmentalStage.Adult) > DevelopmentalStage.Baby
-                && pawn.ageTracker.AgeBiologicalYearsFloat > EqualMilkingSettings.animalBreastfeed.BabyAge;
+                && pawn.ageTracker.AgeBiologicalYearsFloat > MilkCumSettings.animalBreastfeed.BabyAge;
         }
         else if (pawn.RaceProps.IsMechanoid)
         {
             return (pawn.ageTracker.CurLifeStage?.developmentalStage ?? DevelopmentalStage.Adult) > DevelopmentalStage.Baby
-                && pawn.ageTracker.AgeBiologicalYearsFloat > EqualMilkingSettings.mechanoidBreastfeed.BabyAge;
+                && pawn.ageTracker.AgeBiologicalYearsFloat > MilkCumSettings.mechanoidBreastfeed.BabyAge;
         }
         return true;
     }
 
-    public static HediffComp_EqualMilkingLactating LactatingHediffComp(this Pawn pawn) => pawn.health.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Lactating)?.TryGetComp<HediffComp_EqualMilkingLactating>();
+    public static HediffComp_MilkCumLactating LactatingHediffComp(this Pawn pawn) => pawn.health.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Lactating)?.TryGetComp<HediffComp_MilkCumLactating>();
     public static Hediff LactatingHediff(this Pawn pawn) => pawn.health.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Lactating);
-    public static HediffWithComps_EqualMilkingLactating LactatingHediffWithComps(this Pawn pawn) => pawn.LactatingHediff() as HediffWithComps_EqualMilkingLactating;
+    public static HediffWithComps_MilkCumLactating LactatingHediffWithComps(this Pawn pawn) => pawn.LactatingHediff() as HediffWithComps_MilkCumLactating;
 
     /// <summary>获取“乳房/胸部”身体部位，用于将 hediff 挂在健康页的乳房行。优先 Breast，否则 Chest（RJW），否则 Torso。无合适部位时返回 null（hediff 将显示为全身）。</summary>
     public static BodyPartRecord GetBreastOrChestPart(this Pawn pawn)
@@ -126,13 +126,13 @@ public static class PawnBodyUtilExtensions
         comp.milkFemaleOnly = false;
     }
 
-    public static CompEquallyMilkable CompEquallyMilkable(this ThingWithComps thing)
+    public static CompMilkCumMilkable CompMilkCumMilkable(this ThingWithComps thing)
     {
         if (thing is not Pawn pawn) { return null; }
-        CompEquallyMilkable comp = pawn.TryGetComp<CompEquallyMilkable>();
+        CompMilkCumMilkable comp = pawn.TryGetComp<CompMilkCumMilkable>();
         if (comp == null)
         {
-            comp = new CompEquallyMilkable
+            comp = new CompMilkCumMilkable
             {
                 parent = pawn,
                 props = pawn.def.GetCompProperties<CompProperties_Milkable>() ??

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -29,7 +29,7 @@ public static class HediffComp_SexPart_CompTipStringExtra_Patch
         try
         {
             Pawn pawn = parent.pawn;
-            if (pawn.CompEquallyMilkable() == null || !pawn.IsLactating()) return;
+            if (pawn.CompMilkCumMilkable() == null || !pawn.IsLactating()) return;
             string poolKey = pawn.GetPoolKeyForBreastHediff(parent);
             if (string.IsNullOrEmpty(poolKey)) return;
             var entries = pawn.GetPoolEntriesForBreastHediff(parent);

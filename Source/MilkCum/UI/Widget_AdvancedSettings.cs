@@ -57,9 +57,9 @@ public class Widget_AdvancedSettings
                 DrawRjwBlock(list);
             else
             {
-                SettingsUi.SectionHeader(list, "EM.SubTab.RJW", "EM.SectionDesc_RJW");
+                SettingsUi.SectionHeader(list, "MilkCum.SubTab.RJW", "MilkCum.SectionDesc_RJW");
                 GUI.color = Color.gray;
-                list.Label("EM.RjwNotActive".Translate());
+                list.Label("MilkCum.RjwNotActive".Translate());
                 GUI.color = Color.white;
             }
             list.NewColumn();
@@ -98,23 +98,23 @@ public class Widget_AdvancedSettings
     {
         if (!Prefs.DevMode)
             return;
-        SettingsUi.SectionHeader(list, "EM.DevModeLactationPanel");
+        SettingsUi.SectionHeader(list, "MilkCum.DevModeLactationPanel");
         if (Current.ProgramState != ProgramState.Playing || Find.CurrentMap == null)
         {
-            list.Label("EM.DevModeNoGame".Translate());
+            list.Label("MilkCum.DevModeNoGame".Translate());
             return;
         }
         Pawn sel = Find.Selector.SingleSelectedThing as Pawn;
         if (sel == null)
         {
-            list.Label("EM.DevModeNoPawnSelected".Translate());
+            list.Label("MilkCum.DevModeNoPawnSelected".Translate());
             return;
         }
         var hediff = sel.LactatingHediffWithComps();
-        var comp = hediff?.comps?.OfType<HediffComp_EqualMilkingLactating>().FirstOrDefault();
+        var comp = hediff?.comps?.OfType<HediffComp_MilkCumLactating>().FirstOrDefault();
         if (comp == null)
         {
-            list.Label("EM.DevModeNotLactating".Translate(sel.LabelShort));
+            list.Label("MilkCum.DevModeNotLactating".Translate(sel.LabelShort));
             return;
         }
         string debug = comp.CompDebugString();
@@ -125,25 +125,25 @@ public class Widget_AdvancedSettings
     private static void DrawPresetsBlock(Listing_Standard list)
     {
         // 三选一单选（不是复选）：点选立即套用，并显示当前选中
-        SettingsUi.SectionHeader(list, "EM.SectionPresets", "EM.PresetsHint");
-        var cur = EqualMilkingSettings.selectedPlaystylePreset;
-        DrawPlaystyleRadio(list, EqualMilkingSettings.PlaystylePreset.Simple, cur,
-            "EM.PresetSimple", "EM.PresetSimpleDesc", () => EqualMilkingSettings.ApplyPresetSimple());
-        DrawPlaystyleRadio(list, EqualMilkingSettings.PlaystylePreset.Realistic, cur,
-            "EM.PresetRealistic", "EM.PresetRealisticDesc", () => EqualMilkingSettings.ApplyPresetRealistic());
-        DrawPlaystyleRadio(list, EqualMilkingSettings.PlaystylePreset.Ranch, cur,
-            "EM.PresetRanch", "EM.PresetRanchDesc", EqualMilkingSettings.ApplyPresetRanch);
-        if (cur == EqualMilkingSettings.PlaystylePreset.None)
+        SettingsUi.SectionHeader(list, "MilkCum.SectionPresets", "MilkCum.PresetsHint");
+        var cur = MilkCumSettings.selectedPlaystylePreset;
+        DrawPlaystyleRadio(list, MilkCumSettings.PlaystylePreset.Simple, cur,
+            "MilkCum.PresetSimple", "MilkCum.PresetSimpleDesc", () => MilkCumSettings.ApplyPresetSimple());
+        DrawPlaystyleRadio(list, MilkCumSettings.PlaystylePreset.Realistic, cur,
+            "MilkCum.PresetRealistic", "MilkCum.PresetRealisticDesc", () => MilkCumSettings.ApplyPresetRealistic());
+        DrawPlaystyleRadio(list, MilkCumSettings.PlaystylePreset.Ranch, cur,
+            "MilkCum.PresetRanch", "MilkCum.PresetRanchDesc", MilkCumSettings.ApplyPresetRanch);
+        if (cur == MilkCumSettings.PlaystylePreset.None)
         {
             GUI.color = Color.gray;
-            list.Label("EM.PresetCustomHint".Translate());
+            list.Label("MilkCum.PresetCustomHint".Translate());
             GUI.color = Color.white;
         }
         list.Gap(4f);
     }
 
-    static void DrawPlaystyleRadio(Listing_Standard list, EqualMilkingSettings.PlaystylePreset option,
-        EqualMilkingSettings.PlaystylePreset current, string labelKey, string tipKey, Action apply)
+    static void DrawPlaystyleRadio(Listing_Standard list, MilkCumSettings.PlaystylePreset option,
+        MilkCumSettings.PlaystylePreset current, string labelKey, string tipKey, Action apply)
     {
         Rect r = list.GetRect(SettingsUi.Row);
         bool on = current == option;
@@ -156,26 +156,26 @@ public class Widget_AdvancedSettings
 
     private static void DrawIdentityMenuBlock(Listing_Standard list)
     {
-        SettingsUi.SectionHeader(list, "EM.SubTab.IdentityAndMenu", "EM.SectionDesc_IdentityAndMenu");
+        SettingsUi.SectionHeader(list, "MilkCum.SubTab.IdentityAndMenu", "MilkCum.SectionDesc_IdentityAndMenu");
         GUI.color = Color.gray;
-        list.Label("EM.ProducerRestrictionsHint".Translate());
+        list.Label("MilkCum.ProducerRestrictionsHint".Translate());
         list.Gap(2f);
-        list.Label("EM.DrugRoleHint".Translate());
+        list.Label("MilkCum.DrugRoleHint".Translate());
         GUI.color = Color.white;
         list.Gap(4f);
-        DrawMenuToggle(list, Lang.Mechanoid, ref EqualMilkingSettings.showMechOptions);
-        DrawMenuToggle(list, Lang.Colonist, ref EqualMilkingSettings.showColonistOptions);
-        DrawMenuToggle(list, Lang.Slave, ref EqualMilkingSettings.showSlaveOptions);
-        DrawMenuToggle(list, Lang.Prisoner, ref EqualMilkingSettings.showPrisonerOptions);
-        DrawMenuToggle(list, Lang.Animal, ref EqualMilkingSettings.showAnimalOptions);
-        DrawMenuToggle(list, Lang.Misc, ref EqualMilkingSettings.showMiscOptions);
-        SettingsUi.Checkbox(list, "EM.ForceChineseKinshipLabels",
-            ref EqualMilkingSettings.forceChineseKinshipLabels, "EM.ForceChineseKinshipLabelsDesc");
+        DrawMenuToggle(list, Lang.Mechanoid, ref MilkCumSettings.showMechOptions);
+        DrawMenuToggle(list, Lang.Colonist, ref MilkCumSettings.showColonistOptions);
+        DrawMenuToggle(list, Lang.Slave, ref MilkCumSettings.showSlaveOptions);
+        DrawMenuToggle(list, Lang.Prisoner, ref MilkCumSettings.showPrisonerOptions);
+        DrawMenuToggle(list, Lang.Animal, ref MilkCumSettings.showAnimalOptions);
+        DrawMenuToggle(list, Lang.Misc, ref MilkCumSettings.showMiscOptions);
+        SettingsUi.Checkbox(list, "MilkCum.ForceChineseKinshipLabels",
+            ref MilkCumSettings.forceChineseKinshipLabels, "MilkCum.ForceChineseKinshipLabelsDesc");
     }
 
     private static void DrawMenuToggle(Listing_Standard list, string who, ref bool value)
     {
-        string label = "EM.MenuProlactinShow".Translate(who);
+        string label = "MilkCum.MenuProlactinShow".Translate(who);
         Rect r = list.GetRect(SettingsUi.Row);
         Widgets.CheckboxLabeled(r, label, ref value, false);
         list.Gap(1f);
@@ -183,170 +183,170 @@ public class Widget_AdvancedSettings
 
     private void DrawMastitisBlock(Listing_Standard list)
     {
-        SettingsUi.SectionHeader(list, "EM.SubTab.Mastitis", "EM.SectionDesc_Mastitis");
-        bool allowMastitis = EqualMilkingSettings.allowMastitis;
-        SettingsUi.Checkbox(list, "EM.AllowMastitis", ref allowMastitis, "EM.AllowMastitisDesc");
-        EqualMilkingSettings.allowMastitis = allowMastitis;
-        SettingsUi.Checkbox(list, "EM.AllowAnimalMastitis", ref EqualMilkingSettings.allowAnimalMastitis, "EM.AllowAnimalMastitisDesc",
-            enabled: EqualMilkingSettings.allowMastitis);
-        float mastitisBaseMtbDays = EqualMilkingSettings.mastitisBaseMtbDays;
+        SettingsUi.SectionHeader(list, "MilkCum.SubTab.Mastitis", "MilkCum.SectionDesc_Mastitis");
+        bool allowMastitis = MilkCumSettings.allowMastitis;
+        SettingsUi.Checkbox(list, "MilkCum.AllowMastitis", ref allowMastitis, "MilkCum.AllowMastitisDesc");
+        MilkCumSettings.allowMastitis = allowMastitis;
+        SettingsUi.Checkbox(list, "MilkCum.AllowAnimalMastitis", ref MilkCumSettings.allowAnimalMastitis, "MilkCum.AllowAnimalMastitisDesc",
+            enabled: MilkCumSettings.allowMastitis);
+        float mastitisBaseMtbDays = MilkCumSettings.mastitisBaseMtbDays;
         // 上限需盖住轻松预设 ≥45；旧 10 会在打开本页时把预设写回钳死。
-        SettingsUi.Slider(list, "EM.MastitisBaseMtbDays", ref mastitisBaseMtbDays, new FloatRange(0.2f, 60f), 0.1f,
-            labelFmt: v => "EM.MastitisBaseMtbDays".Translate(v.ToString("F1")));
-        EqualMilkingSettings.mastitisBaseMtbDays = mastitisBaseMtbDays;
-        float overFullnessRiskMultiplier = EqualMilkingSettings.overFullnessRiskMultiplier;
-        SettingsUi.Slider(list, "EM.OverFullnessRiskMultiplier", ref overFullnessRiskMultiplier, new FloatRange(0.5f, 5f), 0.1f,
-            labelFmt: v => "EM.OverFullnessRiskMultiplier".Translate(v.ToString("F1")));
-        EqualMilkingSettings.overFullnessRiskMultiplier = overFullnessRiskMultiplier;
-        float hygieneRiskMultiplier = EqualMilkingSettings.hygieneRiskMultiplier;
-        SettingsUi.Slider(list, "EM.HygieneRiskMultiplier", ref hygieneRiskMultiplier, new FloatRange(0.5f, 3f), 0.1f,
-            labelFmt: v => "EM.HygieneRiskMultiplier".Translate(v.ToString("F1")));
-        EqualMilkingSettings.hygieneRiskMultiplier = hygieneRiskMultiplier;
-        float mastitisMtbDaysMultiplierHumanlike = EqualMilkingSettings.mastitisMtbDaysMultiplierHumanlike;
-        SettingsUi.Slider(list, "EM.MastitisMtbDaysMultiplierHumanlike", ref mastitisMtbDaysMultiplierHumanlike, new FloatRange(0.1f, 3f), 0.05f,
-            "EM.MastitisMtbDaysMultiplierHumanlikeDesc", v => "EM.MastitisMtbDaysMultiplierHumanlike".Translate(v.ToString("F2")));
-        EqualMilkingSettings.mastitisMtbDaysMultiplierHumanlike = mastitisMtbDaysMultiplierHumanlike;
-        float mastitisMtbDaysMultiplierAnimal = EqualMilkingSettings.mastitisMtbDaysMultiplierAnimal;
-        SettingsUi.Slider(list, "EM.MastitisMtbDaysMultiplierAnimal", ref mastitisMtbDaysMultiplierAnimal, new FloatRange(0.1f, 3f), 0.05f,
-            "EM.MastitisMtbDaysMultiplierAnimalDesc", v => "EM.MastitisMtbDaysMultiplierAnimal".Translate(v.ToString("F2")),
-            enabled: EqualMilkingSettings.allowMastitis && EqualMilkingSettings.allowAnimalMastitis);
-        EqualMilkingSettings.mastitisMtbDaysMultiplierAnimal = mastitisMtbDaysMultiplierAnimal;
+        SettingsUi.Slider(list, "MilkCum.MastitisBaseMtbDays", ref mastitisBaseMtbDays, new FloatRange(0.2f, 60f), 0.1f,
+            labelFmt: v => "MilkCum.MastitisBaseMtbDays".Translate(v.ToString("F1")));
+        MilkCumSettings.mastitisBaseMtbDays = mastitisBaseMtbDays;
+        float overFullnessRiskMultiplier = MilkCumSettings.overFullnessRiskMultiplier;
+        SettingsUi.Slider(list, "MilkCum.OverFullnessRiskMultiplier", ref overFullnessRiskMultiplier, new FloatRange(0.5f, 5f), 0.1f,
+            labelFmt: v => "MilkCum.OverFullnessRiskMultiplier".Translate(v.ToString("F1")));
+        MilkCumSettings.overFullnessRiskMultiplier = overFullnessRiskMultiplier;
+        float hygieneRiskMultiplier = MilkCumSettings.hygieneRiskMultiplier;
+        SettingsUi.Slider(list, "MilkCum.HygieneRiskMultiplier", ref hygieneRiskMultiplier, new FloatRange(0.5f, 3f), 0.1f,
+            labelFmt: v => "MilkCum.HygieneRiskMultiplier".Translate(v.ToString("F1")));
+        MilkCumSettings.hygieneRiskMultiplier = hygieneRiskMultiplier;
+        float mastitisMtbDaysMultiplierHumanlike = MilkCumSettings.mastitisMtbDaysMultiplierHumanlike;
+        SettingsUi.Slider(list, "MilkCum.MastitisMtbDaysMultiplierHumanlike", ref mastitisMtbDaysMultiplierHumanlike, new FloatRange(0.1f, 3f), 0.05f,
+            "MilkCum.MastitisMtbDaysMultiplierHumanlikeDesc", v => "MilkCum.MastitisMtbDaysMultiplierHumanlike".Translate(v.ToString("F2")));
+        MilkCumSettings.mastitisMtbDaysMultiplierHumanlike = mastitisMtbDaysMultiplierHumanlike;
+        float mastitisMtbDaysMultiplierAnimal = MilkCumSettings.mastitisMtbDaysMultiplierAnimal;
+        SettingsUi.Slider(list, "MilkCum.MastitisMtbDaysMultiplierAnimal", ref mastitisMtbDaysMultiplierAnimal, new FloatRange(0.1f, 3f), 0.05f,
+            "MilkCum.MastitisMtbDaysMultiplierAnimalDesc", v => "MilkCum.MastitisMtbDaysMultiplierAnimal".Translate(v.ToString("F2")),
+            enabled: MilkCumSettings.allowMastitis && MilkCumSettings.allowAnimalMastitis);
+        MilkCumSettings.mastitisMtbDaysMultiplierAnimal = mastitisMtbDaysMultiplierAnimal;
     }
 
     private static void DrawModulesBlock(Listing_Standard list)
     {
-        SettingsUi.SectionHeader(list, "EM.SectionModules", "EM.SectionModulesDesc");
-        SettingsUi.Checkbox(list, "EM.EnablePressureFactor", ref EqualMilkingSettings.enablePressureFactor, "EM.EnablePressureFactorDesc");
-        SettingsUi.Checkbox(list, "EM.EnableLetdownReflex", ref EqualMilkingSettings.enableLetdownReflex, "EM.EnableLetdownReflexDesc");
-        SettingsUi.Checkbox(list, "EM.EnableInflammationModel", ref EqualMilkingSettings.enableInflammationModel, "EM.EnableInflammationModelDesc");
-        SettingsUi.Checkbox(list, "EM.EnableTissueAdaptation", ref EqualMilkingSettings.enableTissueAdaptation, "EM.EnableTissueAdaptationDesc");
-        SettingsUi.Checkbox(list, "EM.EnableMilkQuality", ref EqualMilkingSettings.enableMilkQuality, "EM.EnableMilkQualityDesc");
-        SettingsUi.Checkbox(list, "EM.EnableToleranceDynamic", ref EqualMilkingSettings.enableToleranceDynamic, "EM.EnableToleranceDynamicDesc");
+        SettingsUi.SectionHeader(list, "MilkCum.SectionModules", "MilkCum.SectionModulesDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnablePressureFactor", ref MilkCumSettings.enablePressureFactor, "MilkCum.EnablePressureFactorDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableLetdownReflex", ref MilkCumSettings.enableLetdownReflex, "MilkCum.EnableLetdownReflexDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableInflammationModel", ref MilkCumSettings.enableInflammationModel, "MilkCum.EnableInflammationModelDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableTissueAdaptation", ref MilkCumSettings.enableTissueAdaptation, "MilkCum.EnableTissueAdaptationDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableMilkQuality", ref MilkCumSettings.enableMilkQuality, "MilkCum.EnableMilkQualityDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableToleranceDynamic", ref MilkCumSettings.enableToleranceDynamic, "MilkCum.EnableToleranceDynamicDesc");
     }
 
     private void DrawDbhBlock(Listing_Standard list)
     {
         if (!DubsBadHygieneCompat.IsDubsBadHygieneActive()) return;
-        SettingsUi.SectionHeader(list, "EM.SubTab.DBH", "EM.SectionDesc_DBH");
+        SettingsUi.SectionHeader(list, "MilkCum.SubTab.DBH", "MilkCum.SectionDesc_DBH");
         GUI.color = Color.gray;
-        list.Label("EM.DbhActiveSource".Translate(DubsBadHygieneCompat.GetDataSourceStatusLabel()));
+        list.Label("MilkCum.DbhActiveSource".Translate(DubsBadHygieneCompat.GetDataSourceStatusLabel()));
         GUI.color = Color.white;
         list.Gap(2f);
         if (!DubsBadHygieneCompat.HasHygieneNeedDef)
         {
             GUI.color = new Color(1f, 0.85f, 0.4f);
-            list.Label("EM.DbhNeedMissingHint".Translate());
+            list.Label("MilkCum.DbhNeedMissingHint".Translate());
             GUI.color = Color.white;
             list.Gap(2f);
         }
-        SettingsUi.Checkbox(list, "EM.UseDubsBadHygieneForMastitis", ref EqualMilkingSettings.useDubsBadHygieneForMastitis, "EM.UseDubsBadHygieneForMastitisDesc");
+        SettingsUi.Checkbox(list, "MilkCum.UseDubsBadHygieneForMastitis", ref MilkCumSettings.useDubsBadHygieneForMastitis, "MilkCum.UseDubsBadHygieneForMastitisDesc");
         GUI.color = Color.gray;
-        list.Label("EM.DbhMtbHygieneThresholdHint".Translate());
+        list.Label("MilkCum.DbhMtbHygieneThresholdHint".Translate());
         GUI.color = Color.white;
-        SettingsUi.Checkbox(list, "EM.EnableDbhThirstBladder", ref EqualMilkingSettings.enableDbhThirstBladder, "EM.EnableDbhThirstBladderDesc");
-        SettingsUi.Checkbox(list, "EM.EnableDbhHotSpringDeep", ref EqualMilkingSettings.enableDbhHotSpringDeep, "EM.EnableDbhHotSpringDeepDesc");
-        SettingsUi.Checkbox(list, "EM.EnableDbhHygieneFeedback", ref EqualMilkingSettings.enableDbhHygieneFeedback, "EM.EnableDbhHygieneFeedbackDesc");
-        SettingsUi.Checkbox(list, "EM.EnableDbhSewagePush", ref EqualMilkingSettings.enableDbhSewagePush, "EM.EnableDbhSewagePushDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableDbhThirstBladder", ref MilkCumSettings.enableDbhThirstBladder, "MilkCum.EnableDbhThirstBladderDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableDbhHotSpringDeep", ref MilkCumSettings.enableDbhHotSpringDeep, "MilkCum.EnableDbhHotSpringDeepDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableDbhHygieneFeedback", ref MilkCumSettings.enableDbhHygieneFeedback, "MilkCum.EnableDbhHygieneFeedbackDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableDbhSewagePush", ref MilkCumSettings.enableDbhSewagePush, "MilkCum.EnableDbhSewagePushDesc");
     }
 
     private void DrawToleranceOverflowBlock(Listing_Standard list)
     {
-        SettingsUi.SectionHeader(list, "EM.SubTab.ToleranceOverflow", "EM.SectionDesc_ToleranceOverflow");
-        bool allowToleranceAffectMilk = EqualMilkingSettings.allowToleranceAffectMilk;
-        SettingsUi.Checkbox(list, "EM.AllowToleranceAffectMilk", ref allowToleranceAffectMilk, "EM.AllowToleranceAffectMilkDesc");
-        EqualMilkingSettings.allowToleranceAffectMilk = allowToleranceAffectMilk;
-        float toleranceFlowImpactExponent = EqualMilkingSettings.toleranceFlowImpactExponent;
-        SettingsUi.Slider(list, "EM.ToleranceFlowImpactExponent", ref toleranceFlowImpactExponent, new FloatRange(0.1f, 3f), 0.1f,
-            labelFmt: v => "EM.ToleranceFlowImpactExponent".Translate(v.ToString("F1")),
-            enabled: EqualMilkingSettings.allowToleranceAffectMilk);
-        EqualMilkingSettings.toleranceFlowImpactExponent = toleranceFlowImpactExponent;
+        SettingsUi.SectionHeader(list, "MilkCum.SubTab.ToleranceOverflow", "MilkCum.SectionDesc_ToleranceOverflow");
+        bool allowToleranceAffectMilk = MilkCumSettings.allowToleranceAffectMilk;
+        SettingsUi.Checkbox(list, "MilkCum.AllowToleranceAffectMilk", ref allowToleranceAffectMilk, "MilkCum.AllowToleranceAffectMilkDesc");
+        MilkCumSettings.allowToleranceAffectMilk = allowToleranceAffectMilk;
+        float toleranceFlowImpactExponent = MilkCumSettings.toleranceFlowImpactExponent;
+        SettingsUi.Slider(list, "MilkCum.ToleranceFlowImpactExponent", ref toleranceFlowImpactExponent, new FloatRange(0.1f, 3f), 0.1f,
+            labelFmt: v => "MilkCum.ToleranceFlowImpactExponent".Translate(v.ToString("F1")),
+            enabled: MilkCumSettings.allowToleranceAffectMilk);
+        MilkCumSettings.toleranceFlowImpactExponent = toleranceFlowImpactExponent;
 
         list.Gap(4f);
-        list.Label("EM.OverflowFilthSection".Translate());
-        overflowFilthBuffer ??= EqualMilkingSettings.overflowFilthDefName ?? "Filth_Vomit";
+        list.Label("MilkCum.OverflowFilthSection".Translate());
+        overflowFilthBuffer ??= MilkCumSettings.overflowFilthDefName ?? "Filth_Vomit";
         Rect rFilth = list.GetRect(SettingsUi.Row);
-        Widgets.Label(rFilth.LeftHalf(), "EM.OverflowFilthDefName".Translate());
+        Widgets.Label(rFilth.LeftHalf(), "MilkCum.OverflowFilthDefName".Translate());
         string previousFilth = overflowFilthBuffer;
         overflowFilthBuffer = Widgets.TextField(rFilth.RightHalf(), overflowFilthBuffer, 64);
         if (overflowFilthBuffer != previousFilth)
         {
             string trimmed = overflowFilthBuffer?.Trim() ?? "";
             if (!string.IsNullOrEmpty(trimmed))
-                EqualMilkingSettings.overflowFilthDefName = trimmed;
+                MilkCumSettings.overflowFilthDefName = trimmed;
         }
         list.Gap(2f);
         GUI.color = Color.gray;
-        list.Label("EM.BreastPoolParamsInToleranceHint".Translate());
+        list.Label("MilkCum.BreastPoolParamsInToleranceHint".Translate());
         GUI.color = Color.white;
-        bool aiPreferHighFullnessTargets = EqualMilkingSettings.aiPreferHighFullnessTargets;
-        SettingsUi.Checkbox(list, "EM.AiPreferHighFullnessTargets", ref aiPreferHighFullnessTargets, "EM.AiPreferHighFullnessTargetsDesc");
-        EqualMilkingSettings.aiPreferHighFullnessTargets = aiPreferHighFullnessTargets;
+        bool aiPreferHighFullnessTargets = MilkCumSettings.aiPreferHighFullnessTargets;
+        SettingsUi.Checkbox(list, "MilkCum.AiPreferHighFullnessTargets", ref aiPreferHighFullnessTargets, "MilkCum.AiPreferHighFullnessTargetsDesc");
+        MilkCumSettings.aiPreferHighFullnessTargets = aiPreferHighFullnessTargets;
     }
 
     private void DrawBreastPoolBlock(Listing_Standard list)
     {
-        SettingsUi.SectionHeader(list, "EM.SubTab.BreastPool", "EM.SectionDesc_BreastPool");
+        SettingsUi.SectionHeader(list, "MilkCum.SubTab.BreastPool", "MilkCum.SectionDesc_BreastPool");
         GUI.color = Color.gray;
-        list.Label("EM.RjwBreastSizeSectionHint".Translate());
+        list.Label("MilkCum.RjwBreastSizeSectionHint".Translate());
         GUI.color = Color.white;
         list.Gap(2f);
-        SettingsUi.Checkbox(list, "EM.RjwBreastSize", ref EqualMilkingSettings.rjwBreastSizeEnabled, "EM.RjwBreastSizeDesc");
-        float capCoeff = EqualMilkingSettings.rjwBreastCapacityCoefficient;
-        SettingsUi.Slider(list, "EM.RjwBreastCapacityCoefficient", ref capCoeff, new FloatRange(0.25f, 4f), 0.05f,
-            "EM.RjwBreastCapacityCoefficientDescLong", v => "EM.RjwBreastCapacityCoefficient".Translate(v.ToString("F2")));
-        EqualMilkingSettings.rjwBreastCapacityCoefficient = capCoeff;
-        float defaultFlowMultiplierForHumanlike = EqualMilkingSettings.defaultFlowMultiplierForHumanlike;
-        SettingsUi.Slider(list, "EM.DefaultFlowMultiplierForHumanlike", ref defaultFlowMultiplierForHumanlike, new FloatRange(0.25f, 2f), 0.05f,
-            "EM.DefaultFlowMultiplierForHumanlikeDescLong", v => "EM.DefaultFlowMultiplierForHumanlike".Translate(v.ToString("F2")));
-        EqualMilkingSettings.defaultFlowMultiplierForHumanlike = defaultFlowMultiplierForHumanlike;
-        float baseline = EqualMilkingSettings.baselineMilkDurationDays;
-        SettingsUi.Slider(list, "EM.BaselineMilkDurationDays", ref baseline, new FloatRange(1f, 15f), 0.5f,
-            "EM.BaselineMilkDurationDaysDesc", v => "EM.BaselineMilkDurationDays".Translate(v.ToString("F0")));
-        EqualMilkingSettings.baselineMilkDurationDays = baseline;
-        float birth = EqualMilkingSettings.birthInducedMilkDurationDays;
-        SettingsUi.Slider(list, "EM.BirthInducedMilkDurationDays", ref birth, new FloatRange(1f, 30f), 0.5f,
-            "EM.BirthInducedMilkDurationDaysDesc", v => "EM.BirthInducedMilkDurationDays".Translate(v.ToString("F0")));
-        EqualMilkingSettings.birthInducedMilkDurationDays = birth;
+        SettingsUi.Checkbox(list, "MilkCum.RjwBreastSize", ref MilkCumSettings.rjwBreastSizeEnabled, "MilkCum.RjwBreastSizeDesc");
+        float capCoeff = MilkCumSettings.rjwBreastCapacityCoefficient;
+        SettingsUi.Slider(list, "MilkCum.RjwBreastCapacityCoefficient", ref capCoeff, new FloatRange(0.25f, 4f), 0.05f,
+            "MilkCum.RjwBreastCapacityCoefficientDescLong", v => "MilkCum.RjwBreastCapacityCoefficient".Translate(v.ToString("F2")));
+        MilkCumSettings.rjwBreastCapacityCoefficient = capCoeff;
+        float defaultFlowMultiplierForHumanlike = MilkCumSettings.defaultFlowMultiplierForHumanlike;
+        SettingsUi.Slider(list, "MilkCum.DefaultFlowMultiplierForHumanlike", ref defaultFlowMultiplierForHumanlike, new FloatRange(0.25f, 2f), 0.05f,
+            "MilkCum.DefaultFlowMultiplierForHumanlikeDescLong", v => "MilkCum.DefaultFlowMultiplierForHumanlike".Translate(v.ToString("F2")));
+        MilkCumSettings.defaultFlowMultiplierForHumanlike = defaultFlowMultiplierForHumanlike;
+        float baseline = MilkCumSettings.baselineMilkDurationDays;
+        SettingsUi.Slider(list, "MilkCum.BaselineMilkDurationDays", ref baseline, new FloatRange(1f, 15f), 0.5f,
+            "MilkCum.BaselineMilkDurationDaysDesc", v => "MilkCum.BaselineMilkDurationDays".Translate(v.ToString("F0")));
+        MilkCumSettings.baselineMilkDurationDays = baseline;
+        float birth = MilkCumSettings.birthInducedMilkDurationDays;
+        SettingsUi.Slider(list, "MilkCum.BirthInducedMilkDurationDays", ref birth, new FloatRange(1f, 30f), 0.5f,
+            "MilkCum.BirthInducedMilkDurationDaysDesc", v => "MilkCum.BirthInducedMilkDurationDays".Translate(v.ToString("F0")));
+        MilkCumSettings.birthInducedMilkDurationDays = birth;
         GUI.color = Color.gray;
-        list.Label("EM.BaselineMilkDurationReference".Translate(
-            EqualMilkingSettings.baselineMilkDurationDays.ToString("F0"),
-            EqualMilkingSettings.birthInducedMilkDurationDays.ToString("F0")));
+        list.Label("MilkCum.BaselineMilkDurationReference".Translate(
+            MilkCumSettings.baselineMilkDurationDays.ToString("F0"),
+            MilkCumSettings.birthInducedMilkDurationDays.ToString("F0")));
         GUI.color = Color.white;
         list.Gap(2f);
-        SettingsUi.Slider(list, "EM.LactatingEfficiencyMultiplier", ref EqualMilkingSettings.lactatingEfficiencyMultiplierPerStack, new FloatRange(0.01f, 5f), 0.01f,
-            "EM.LactatingEfficiencyMultiplierDesc", v => "EM.LactatingEfficiencyMultiplier".Translate(v.ToString("F2")));
-        SettingsUi.Checkbox(list, "EM.LactatingGain", ref EqualMilkingSettings.lactatingGainEnabled, "EM.LactatingGainDesc");
-        float pct = EqualMilkingSettings.lactatingGainCapModPercent;
-        SettingsUi.Slider(list, "EM.LactatingGainPercent", ref pct, new FloatRange(0f, 0.20f), 0.01f,
-            labelFmt: v => "EM.LactatingGainPercent".Translate(v.ToStringPercent()),
-            enabled: EqualMilkingSettings.lactatingGainEnabled);
-        EqualMilkingSettings.lactatingGainCapModPercent = pct;
+        SettingsUi.Slider(list, "MilkCum.LactatingEfficiencyMultiplier", ref MilkCumSettings.lactatingEfficiencyMultiplierPerStack, new FloatRange(0.01f, 5f), 0.01f,
+            "MilkCum.LactatingEfficiencyMultiplierDesc", v => "MilkCum.LactatingEfficiencyMultiplier".Translate(v.ToString("F2")));
+        SettingsUi.Checkbox(list, "MilkCum.LactatingGain", ref MilkCumSettings.lactatingGainEnabled, "MilkCum.LactatingGainDesc");
+        float pct = MilkCumSettings.lactatingGainCapModPercent;
+        SettingsUi.Slider(list, "MilkCum.LactatingGainPercent", ref pct, new FloatRange(0f, 0.20f), 0.01f,
+            labelFmt: v => "MilkCum.LactatingGainPercent".Translate(v.ToStringPercent()),
+            enabled: MilkCumSettings.lactatingGainEnabled);
+        MilkCumSettings.lactatingGainCapModPercent = pct;
         GUI.color = Color.gray;
-        list.Label("EM.BreastPoolParamsHint".Translate());
+        list.Label("MilkCum.BreastPoolParamsHint".Translate());
         GUI.color = Color.white;
     }
 
     private void DrawOptionalBridgesBlock(Listing_Standard list)
     {
-        SettingsUi.SectionHeader(list, "EM.SectionDesc_OptionalBridges", "EM.SectionDesc_OptionalBridgesDesc");
+        SettingsUi.SectionHeader(list, "MilkCum.SectionDesc_OptionalBridges", "MilkCum.SectionDesc_OptionalBridgesDesc");
         if (BuiltInPipeSystemToggle.IsPipeSystemLoaded)
         {
-            bool prevPipe = EqualMilkingSettings.enableBuiltInPipeSystem;
-            SettingsUi.Checkbox(list, "EM.EnableBuiltInPipeSystem", ref EqualMilkingSettings.enableBuiltInPipeSystem, "EM.EnableBuiltInPipeSystemDesc");
-            if (prevPipe != EqualMilkingSettings.enableBuiltInPipeSystem)
+            bool prevPipe = MilkCumSettings.enableBuiltInPipeSystem;
+            SettingsUi.Checkbox(list, "MilkCum.EnableBuiltInPipeSystem", ref MilkCumSettings.enableBuiltInPipeSystem, "MilkCum.EnableBuiltInPipeSystemDesc");
+            if (prevPipe != MilkCumSettings.enableBuiltInPipeSystem)
                 BuiltInPipeSystemToggle.ApplyVisibility();
         }
-        SettingsUi.Checkbox(list, "EM.EnableMilkingPrivacyBridge", ref EqualMilkingSettings.enableMilkingPrivacyBridge, "EM.EnableMilkingPrivacyBridgeDesc");
-        SettingsUi.Checkbox(list, "EM.EnableMenstruationFlowBridge", ref EqualMilkingSettings.enableMenstruationFlowBridge, "EM.EnableMenstruationFlowBridgeDesc");
-        SettingsUi.Checkbox(list, "EM.EnableMenstruationMilkBridge", ref EqualMilkingSettings.enableMenstruationMilkBridge, "EM.EnableMenstruationMilkBridgeDesc");
-        SettingsUi.Checkbox(list, "EM.EnableMenstruationFluidsBridge", ref EqualMilkingSettings.enableMenstruationFluidsBridge, "EM.EnableMenstruationFluidsBridgeDesc");
-        SettingsUi.Checkbox(list, "EM.EnableMenstruationWashCumflationDrain", ref EqualMilkingSettings.enableMenstruationWashCumflationDrain, "EM.EnableMenstruationWashCumflationDrainDesc");
-        SettingsUi.Checkbox(list, "EM.EnableDeflateDrainMenstrualCums", ref EqualMilkingSettings.enableDeflateDrainMenstrualCums, "EM.EnableDeflateDrainMenstrualCumsDesc");
-        SettingsUi.Checkbox(list, "EM.EnableGonadzEstrogenFlowBridge", ref EqualMilkingSettings.enableGonadzEstrogenFlowBridge, "EM.EnableGonadzEstrogenFlowBridgeDesc");
-        SettingsUi.Checkbox(list, "EM.EnableSexperienceMilkingXp", ref EqualMilkingSettings.enableSexperienceMilkingXp, "EM.EnableSexperienceMilkingXpDesc");
-        SettingsUi.Checkbox(list, "EM.EnableQuirksLactationBridge", ref EqualMilkingSettings.enableQuirksLactationBridge, "EM.EnableQuirksLactationBridgeDesc");
-        SettingsUi.Checkbox(list, "EM.EnableHotSpringHygieneBonus", ref EqualMilkingSettings.enableHotSpringHygieneBonus, "EM.EnableHotSpringHygieneBonusDesc");
-        if (ModsConfig.BiotechActive && list.ButtonText("EM.OpenAciSettings".Translate()))
+        SettingsUi.Checkbox(list, "MilkCum.EnableMilkingPrivacyBridge", ref MilkCumSettings.enableMilkingPrivacyBridge, "MilkCum.EnableMilkingPrivacyBridgeDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableMenstruationFlowBridge", ref MilkCumSettings.enableMenstruationFlowBridge, "MilkCum.EnableMenstruationFlowBridgeDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableMenstruationMilkBridge", ref MilkCumSettings.enableMenstruationMilkBridge, "MilkCum.EnableMenstruationMilkBridgeDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableMenstruationFluidsBridge", ref MilkCumSettings.enableMenstruationFluidsBridge, "MilkCum.EnableMenstruationFluidsBridgeDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableMenstruationWashCumflationDrain", ref MilkCumSettings.enableMenstruationWashCumflationDrain, "MilkCum.EnableMenstruationWashCumflationDrainDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableDeflateDrainMenstrualCums", ref MilkCumSettings.enableDeflateDrainMenstrualCums, "MilkCum.EnableDeflateDrainMenstrualCumsDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableGonadzEstrogenFlowBridge", ref MilkCumSettings.enableGonadzEstrogenFlowBridge, "MilkCum.EnableGonadzEstrogenFlowBridgeDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableSexperienceMilkingXp", ref MilkCumSettings.enableSexperienceMilkingXp, "MilkCum.EnableSexperienceMilkingXpDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableQuirksLactationBridge", ref MilkCumSettings.enableQuirksLactationBridge, "MilkCum.EnableQuirksLactationBridgeDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableHotSpringHygieneBonus", ref MilkCumSettings.enableHotSpringHygieneBonus, "MilkCum.EnableHotSpringHygieneBonusDesc");
+        if (ModsConfig.BiotechActive && list.ButtonText("MilkCum.OpenAciSettings".Translate()))
         {
             Find.WindowStack.Add(new Window_AciSettings());
         }
@@ -376,41 +376,41 @@ public class Widget_AdvancedSettings
 
     private void DrawRjwBlock(Listing_Standard list)
     {
-        SettingsUi.SectionHeader(list, "EM.SubTab.RJW", "EM.SectionDesc_RJW");
-        SettingsUi.Checkbox(list, "EM.EnableCumMilkPhysiologyLoop", ref EqualMilkingSettings.enableCumMilkPhysiologyLoop, "EM.EnableCumMilkPhysiologyLoopDesc");
-        SettingsUi.Checkbox(list, "EM.EnableLactationSocial", ref EqualMilkingSettings.enableLactationSocial, "EM.EnableLactationSocialDesc");
-        SettingsUi.Checkbox(list, "EM.AllowEmergencyWetNursing", ref EqualMilkingSettings.allowEmergencyWetNursing, "EM.AllowEmergencyWetNursingDesc",
-            enabled: EqualMilkingSettings.enableLactationSocial);
-        SettingsUi.Checkbox(list, "EM.EnableMilkTheft", ref EqualMilkingSettings.enableMilkTheft, "EM.EnableMilkTheftDesc",
-            enabled: EqualMilkingSettings.enableLactationSocial);
-        SettingsUi.Checkbox(list, "EM.RjwLustFromNursing", ref EqualMilkingSettings.rjwLustFromNursingEnabled, "EM.RjwLustFromNursingDesc");
-        SettingsUi.Checkbox(list, "EM.RjwSexNeedLactatingBonus", ref EqualMilkingSettings.rjwSexNeedLactatingBonusEnabled, "EM.RjwSexNeedLactatingBonusDesc");
-        SettingsUi.Checkbox(list, "EM.RjwSexSatisfactionAfterNursing", ref EqualMilkingSettings.rjwSexSatisfactionAfterNursingEnabled, "EM.RjwSexSatisfactionAfterNursingDesc");
-        bool fertilitySliderEnabled = !EqualMilkingSettings.LactationFertilityUsesVanillaFactor;
-        float fert = EqualMilkingSettings.rjwLactationFertilityFactor;
-        SettingsUi.Slider(list, "EM.RjwLactationFertility", ref fert, new FloatRange(0f, 1f), 0.05f,
-            tipKey: "EM.RjwLactationFertilityDesc",
-            labelFmt: v => "EM.RjwLactationFertility".Translate(v.ToStringPercent()),
+        SettingsUi.SectionHeader(list, "MilkCum.SubTab.RJW", "MilkCum.SectionDesc_RJW");
+        SettingsUi.Checkbox(list, "MilkCum.EnableCumMilkPhysiologyLoop", ref MilkCumSettings.enableCumMilkPhysiologyLoop, "MilkCum.EnableCumMilkPhysiologyLoopDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableLactationSocial", ref MilkCumSettings.enableLactationSocial, "MilkCum.EnableLactationSocialDesc");
+        SettingsUi.Checkbox(list, "MilkCum.AllowEmergencyWetNursing", ref MilkCumSettings.allowEmergencyWetNursing, "MilkCum.AllowEmergencyWetNursingDesc",
+            enabled: MilkCumSettings.enableLactationSocial);
+        SettingsUi.Checkbox(list, "MilkCum.EnableMilkTheft", ref MilkCumSettings.enableMilkTheft, "MilkCum.EnableMilkTheftDesc",
+            enabled: MilkCumSettings.enableLactationSocial);
+        SettingsUi.Checkbox(list, "MilkCum.RjwLustFromNursing", ref MilkCumSettings.rjwLustFromNursingEnabled, "MilkCum.RjwLustFromNursingDesc");
+        SettingsUi.Checkbox(list, "MilkCum.RjwSexNeedLactatingBonus", ref MilkCumSettings.rjwSexNeedLactatingBonusEnabled, "MilkCum.RjwSexNeedLactatingBonusDesc");
+        SettingsUi.Checkbox(list, "MilkCum.RjwSexSatisfactionAfterNursing", ref MilkCumSettings.rjwSexSatisfactionAfterNursingEnabled, "MilkCum.RjwSexSatisfactionAfterNursingDesc");
+        bool fertilitySliderEnabled = !MilkCumSettings.LactationFertilityUsesVanillaFactor;
+        float fert = MilkCumSettings.rjwLactationFertilityFactor;
+        SettingsUi.Slider(list, "MilkCum.RjwLactationFertility", ref fert, new FloatRange(0f, 1f), 0.05f,
+            tipKey: "MilkCum.RjwLactationFertilityDesc",
+            labelFmt: v => "MilkCum.RjwLactationFertility".Translate(v.ToStringPercent()),
             enabled: fertilitySliderEnabled);
-        EqualMilkingSettings.rjwLactationFertilityFactor = fert;
+        MilkCumSettings.rjwLactationFertilityFactor = fert;
         if (!fertilitySliderEnabled)
         {
             GUI.color = Color.gray;
-            list.Label("EM.RjwLactationFertilityRealisticHint".Translate());
+            list.Label("MilkCum.RjwLactationFertilityRealisticHint".Translate());
             GUI.color = Color.white;
             list.Gap(2f);
         }
-        SettingsUi.Checkbox(list, "EM.RjwLactatingInSexDesc", ref EqualMilkingSettings.rjwLactatingInSexDescriptionEnabled, "EM.RjwLactatingInSexDescDesc");
-        SettingsUi.Checkbox(list, "EM.RjwSexBoostLetdown", ref EqualMilkingSettings.rjwSexBoostLetdown, "EM.RjwSexBoostLetdownDesc",
-            enabled: EqualMilkingSettings.enableLetdownReflex);
-        SettingsUi.Checkbox(list, "EM.RjwSexAddsLactationBoost", ref EqualMilkingSettings.rjwSexAddsLactationBoost, "EM.RjwSexAddsLactationBoostDesc");
-        if (EqualMilkingSettings.rjwSexAddsLactationBoost)
+        SettingsUi.Checkbox(list, "MilkCum.RjwLactatingInSexDesc", ref MilkCumSettings.rjwLactatingInSexDescriptionEnabled, "MilkCum.RjwLactatingInSexDescDesc");
+        SettingsUi.Checkbox(list, "MilkCum.RjwSexBoostLetdown", ref MilkCumSettings.rjwSexBoostLetdown, "MilkCum.RjwSexBoostLetdownDesc",
+            enabled: MilkCumSettings.enableLetdownReflex);
+        SettingsUi.Checkbox(list, "MilkCum.RjwSexAddsLactationBoost", ref MilkCumSettings.rjwSexAddsLactationBoost, "MilkCum.RjwSexAddsLactationBoostDesc");
+        if (MilkCumSettings.rjwSexAddsLactationBoost)
         {
             Rect rDeltaS = list.GetRect(SettingsUi.Row);
-            Widgets.Label(rDeltaS.LeftHalf(), "EM.RjwSexLactationBoostDeltaS".Translate(EqualMilkingSettings.rjwSexLactationBoostDeltaS.ToString("F2")));
-            float previousDeltaS = EqualMilkingSettings.rjwSexLactationBoostDeltaS;
+            Widgets.Label(rDeltaS.LeftHalf(), "MilkCum.RjwSexLactationBoostDeltaS".Translate(MilkCumSettings.rjwSexLactationBoostDeltaS.ToString("F2")));
+            float previousDeltaS = MilkCumSettings.rjwSexLactationBoostDeltaS;
             float nextDeltaS = Widgets.HorizontalSlider(rDeltaS.RightHalf(), previousDeltaS, 0.05f, 0.5f, true);
-            EqualMilkingSettings.rjwSexLactationBoostDeltaS = SettingsUi.KeepRounded(previousDeltaS, nextDeltaS, 0f);
+            MilkCumSettings.rjwSexLactationBoostDeltaS = SettingsUi.KeepRounded(previousDeltaS, nextDeltaS, 0f);
             list.Gap(2f);
         }
     }
@@ -420,7 +420,7 @@ public class Widget_AdvancedSettings
     {
         if (overflowFilthBuffer == null) return;
         string trimmed = overflowFilthBuffer.Trim();
-        EqualMilkingSettings.overflowFilthDefName = string.IsNullOrEmpty(trimmed) ? "Filth_Vomit" : trimmed;
-        overflowFilthBuffer = EqualMilkingSettings.overflowFilthDefName;
+        MilkCumSettings.overflowFilthDefName = string.IsNullOrEmpty(trimmed) ? "Filth_Vomit" : trimmed;
+        overflowFilthBuffer = MilkCumSettings.overflowFilthDefName;
     }
 }

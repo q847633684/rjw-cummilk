@@ -26,6 +26,6 @@ public class Settings : ModSettings
     public override void ExposeData()
     {
         base.ExposeData();
-        // 数据已由 EqualMilkingSettings.ExposeData 统一读写
+        // 数据已由 MilkCumSettings.ExposeData 统一读写
     }
 }

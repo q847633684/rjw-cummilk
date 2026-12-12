@@ -29,14 +29,14 @@ public class MentalState_UncontrolledVent : MentalState
     public override void PostEnd()
     {
         base.PostEnd();
-        if (EMDefOf.EM_UncontrolledVentShame != null)
-            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_UncontrolledVentShame);
+        if (MilkCumDefOf.MilkCum_UncontrolledVentShame != null)
+            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_UncontrolledVentShame);
     }
 
     void TryStartVentJob()
     {
         if (pawn?.Map == null || didVent) return;
-        var milk = pawn.CompEquallyMilkable();
+        var milk = pawn.CompMilkCumMilkable();
         if (milk != null && milk.Fullness < milk.maxFullness * 0.25f)
         {
             didVent = true;
@@ -77,29 +77,29 @@ public class MentalState_UncontrolledVent : MentalState
     /// <summary>锁罩失控：少量渗漏泄压 + 污渍 + 闷胀 Thought，不派 Milk。</summary>
     void DoLockedBraMuffledVent()
     {
-        var milk = pawn.CompEquallyMilkable();
+        var milk = pawn.CompMilkCumMilkable();
         if (milk != null)
         {
             float seep = Mathf.Min(milk.Fullness, Mathf.Max(0.12f, milk.maxFullness * 0.08f));
             if (seep > 0f)
                 milk.DrainForConsume(seep, ignoreBreastLock: true, countAsEmptying: false);
         }
-        ThingDef filth = EMDefOf.EM_HumanMilkFilth
-            ?? DefDatabase<ThingDef>.GetNamedSilentFail(EqualMilkingSettings.overflowFilthDefName)
+        ThingDef filth = MilkCumDefOf.MilkCum_HumanMilkFilth
+            ?? DefDatabase<ThingDef>.GetNamedSilentFail(MilkCumSettings.overflowFilthDefName)
             ?? ThingDefOf.Filth_Vomit;
         if (filth != null && pawn.Map != null)
             FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, filth, 1);
-        if (EMDefOf.EM_LockedBraVentMuffled != null)
-            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_LockedBraVentMuffled);
-        else if (EMDefOf.EM_LockedEngorgedRestless != null)
-            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_LockedEngorgedRestless);
+        if (MilkCumDefOf.MilkCum_LockedBraVentMuffled != null)
+            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_LockedBraVentMuffled);
+        else if (MilkCumDefOf.MilkCum_LockedEngorgedRestless != null)
+            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_LockedEngorgedRestless);
         didVent = true;
         RecoverFromState();
     }
 
     void DoManualVent()
     {
-        var milk = pawn.CompEquallyMilkable();
+        var milk = pawn.CompMilkCumMilkable();
         if (milk == null) { didVent = true; return; }
         float drain = Mathf.Min(milk.Fullness, Mathf.Max(0.5f, milk.maxFullness * 0.6f));
         if (drain > 0f)
@@ -111,8 +111,8 @@ public class MentalState_UncontrolledVent : MentalState
                 drained / Mathf.Max(0.01f, milk.maxFullness));
             LactationPhysiologyHelper.EndSessionDrain(milk);
         }
-        ThingDef filth = EMDefOf.EM_HumanMilkFilth
-            ?? DefDatabase<ThingDef>.GetNamedSilentFail(EqualMilkingSettings.overflowFilthDefName)
+        ThingDef filth = MilkCumDefOf.MilkCum_HumanMilkFilth
+            ?? DefDatabase<ThingDef>.GetNamedSilentFail(MilkCumSettings.overflowFilthDefName)
             ?? ThingDefOf.Filth_Vomit;
         if (filth != null && pawn.Map != null)
             FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, filth, 1);

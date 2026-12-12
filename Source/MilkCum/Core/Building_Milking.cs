@@ -80,7 +80,7 @@ public class Building_Milking : Building_Storage
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_Values.Look(ref intensityMode, "EM.MilkingIntensityMode", MilkingIntensityMode.Normal);
+        Scribe_Values.Look(ref intensityMode, "MilkCum.MilkingIntensityMode", MilkingIntensityMode.Normal);
     }
 
     public override IEnumerable<Gizmo> GetGizmos()
@@ -97,7 +97,7 @@ public class Building_Milking : Building_Storage
         yield return new Command_Action
         {
             defaultLabel = IntensityLabelKey().Translate(),
-            defaultDesc = "EM.MilkingModeDesc".Translate(),
+            defaultDesc = "MilkCum.MilkingModeDesc".Translate(),
             icon = TexCommand.ForbidOff,
             action = () =>
             {
@@ -113,8 +113,8 @@ public class Building_Milking : Building_Storage
 
     string IntensityLabelKey() => intensityMode switch
     {
-        MilkingIntensityMode.Gentle => "EM.MilkingModeGentle",
-        MilkingIntensityMode.Force => "EM.MilkingModeForce",
-        _ => "EM.MilkingModeNormal"
+        MilkingIntensityMode.Gentle => "MilkCum.MilkingModeGentle",
+        MilkingIntensityMode.Force => "MilkCum.MilkingModeForce",
+        _ => "MilkCum.MilkingModeNormal"
     };
 }

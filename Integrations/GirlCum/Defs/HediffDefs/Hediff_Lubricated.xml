@@ -2,7 +2,7 @@
 <Defs>
 	<!-- 润滑：短时；降 Rest 掉速；塞感 Thought 降档。无成瘾。 -->
 	<HediffDef>
-		<defName>EM_Lubricated</defName>
+		<defName>MilkCum_Lubricated</defName>
 		<label>lubricated</label>
 		<description>Recently applied intimate lubricant. Movement and mounting are less draining; tight plugs feel a stage less severe.</description>
 		<hediffClass>HediffWithComps</hediffClass>

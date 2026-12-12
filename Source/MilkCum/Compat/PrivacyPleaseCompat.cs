@@ -32,7 +32,7 @@ public static class PrivacyPleaseCompat
     /// <summary>挤奶进行中周期性调用；无 Privacy Please 时 no-op。</summary>
     public static void CheckMilkingPrivacy(Pawn milkee, float radius = 8f)
     {
-        if (!EqualMilkingSettings.enableMilkingPrivacyBridge || milkee == null) return;
+        if (!MilkCumSettings.enableMilkingPrivacyBridge || milkee == null) return;
         Ensure();
         if (_privacyCheck == null) return;
         try

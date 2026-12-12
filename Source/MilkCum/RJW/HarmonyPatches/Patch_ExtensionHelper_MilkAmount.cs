@@ -43,7 +43,7 @@ public static class Patch_ExtensionHelper_MilkAmount
     [HarmonyPatch(typeof(PawnMilkQueryExtensions), nameof(PawnMilkQueryExtensions.MilkDef))]
     public static bool MilkDef_Prefix(Pawn pawn, ref ThingDef __result)
     {
-        if (ModsConfig.AnomalyActive && pawn.IsEntity && EMDefOf.EM_AlienMilk != null)
+        if (ModsConfig.AnomalyActive && pawn.IsEntity && MilkCumDefOf.MilkCum_AlienMilk != null)
             return true;
         if (pawn.genes?.GenesListForReading.Any(x => x.Active && x.def.defName.StartsWith(Constants.MILK_TYPE_PREFIX)) == true)
             return true;

@@ -38,7 +38,7 @@ public static class PawnMilkQueryExtensions
         return p.ageTracker.CurLifeStage.hungerRateFactor * p.RaceProps.baseHungerRate * 2.6666667E-05f * 60000f;
     }
 
-    public static bool IsMilkable(this Pawn pawn) => EqualMilkingSettings.IsMilkable(pawn);
+    public static bool IsMilkable(this Pawn pawn) => MilkCumSettings.IsMilkable(pawn);
     public static bool HasNutritiousMilk(this Pawn pawn) => pawn.IsMilkable() && (pawn.MilkDef().ingestible?.CachedNutrition ?? 0) > 0;
     public static bool HasDrugMilk(this Pawn pawn) => pawn.IsMilkable() && ((pawn.MilkDef().ingestible?.drugCategory ?? DrugCategory.None) != DrugCategory.None);
     public static bool HasEdibleMilk(this Pawn pawn) => pawn.HasNutritiousMilk() || pawn.HasDrugMilk();
@@ -82,11 +82,11 @@ public static class PawnMilkQueryExtensions
         return pawn.LactatingHediffComp()?.DrugInducedLactation == true;
     }
 
-    public static bool AllowToBeFed(this Pawn pawn) => pawn.CompEquallyMilkable()?.MilkSettings?.canBeFed ?? false;
+    public static bool AllowToBeFed(this Pawn pawn) => pawn.CompMilkCumMilkable()?.MilkSettings?.canBeFed ?? false;
 
     public static bool SetAllowToBeFed(this Pawn pawn, bool allow)
     {
-        MilkSettings milkSettings = pawn.CompEquallyMilkable()?.MilkSettings;
+        MilkSettings milkSettings = pawn.CompMilkCumMilkable()?.MilkSettings;
         if (milkSettings == null) return false;
         milkSettings.canBeFed = allow;
         return true;
@@ -108,15 +108,15 @@ public static class PawnMilkQueryExtensions
         if (consumer == null) return false;
         if (producer == null) return true;
         if (producer == consumer) return true;
-        var producerComp = producer.CompEquallyMilkable();
+        var producerComp = producer.CompMilkCumMilkable();
         if (producerComp?.allowedConsumers == null || producerComp.allowedConsumers.Count == 0)
             return false;
         return producerComp.allowedConsumers.Contains(consumer);
     }
 
-    public static ThingDef MilkDef(this Pawn pawn) => EqualMilkingSettings.GetMilkProductDef(pawn);
-    public static float MilkAmount(this Pawn pawn) => EqualMilkingSettings.GetMilkAmount(pawn);
+    public static ThingDef MilkDef(this Pawn pawn) => MilkCumSettings.GetMilkProductDef(pawn);
+    public static float MilkAmount(this Pawn pawn) => MilkCumSettings.GetMilkAmount(pawn);
     public static float MilkMarketValue(this Pawn pawn) => pawn.MilkDef()?.BaseMarketValue ?? 0;
-    public static bool MilkTypeCanBreastfeed(this Pawn mom) => EqualMilkingSettings.MilkTypeCanBreastfeed(mom);
-    public static bool CanBreastfeedEver(this Pawn mom, Pawn baby) => EqualMilkingSettings.CanBreastfeedEver(mom, baby);
+    public static bool MilkTypeCanBreastfeed(this Pawn mom) => MilkCumSettings.MilkTypeCanBreastfeed(mom);
+    public static bool CanBreastfeedEver(this Pawn mom, Pawn baby) => MilkCumSettings.CanBreastfeedEver(mom, baby);
 }

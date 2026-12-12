@@ -30,7 +30,7 @@ public static class QuirksCompat
 
     public static bool HasLactationQuirk(Pawn pawn)
     {
-        if (!EqualMilkingSettings.enableQuirksLactationBridge || pawn == null) return false;
+        if (!MilkCumSettings.enableQuirksLactationBridge || pawn == null) return false;
         Ensure();
         if (_hasQuirk == null) return false;
         try

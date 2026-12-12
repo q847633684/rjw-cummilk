@@ -22,75 +22,75 @@ public static class Lang
     }
     private static void LoadDefTranslationsImpl()
     {
-        if (EMDefOf.EM_Lucilactin != null)
+        if (MilkCumDefOf.MilkCum_Lucilactin != null)
         {
-            EMDefOf.EM_Lucilactin.ingestible.ingestCommandString = Lang.Inject;
-            EMDefOf.EM_Lucilactin.ingestible.ingestReportString = Lang.Injecting;
-            EMDefOf.EM_Lucilactin.SetDefaultDesc("EM.LucilactinPoolDesc".Translate());
+            MilkCumDefOf.MilkCum_Lucilactin.ingestible.ingestCommandString = Lang.Inject;
+            MilkCumDefOf.MilkCum_Lucilactin.ingestible.ingestReportString = Lang.Injecting;
+            MilkCumDefOf.MilkCum_Lucilactin.SetDefaultDesc("MilkCum.LucilactinPoolDesc".Translate());
         }
-        if (EMDefOf.EM_Prolactin != null)
+        if (MilkCumDefOf.MilkCum_Prolactin != null)
         {
-            EMDefOf.EM_Prolactin.ingestible.ingestCommandString = Lang.Inject;
-            EMDefOf.EM_Prolactin.ingestible.ingestReportString = Lang.Injecting;
-            EMDefOf.EM_Prolactin.SetDefaultDesc("EM.ProlactinPoolDesc".Translate());
+            MilkCumDefOf.MilkCum_Prolactin.ingestible.ingestCommandString = Lang.Inject;
+            MilkCumDefOf.MilkCum_Prolactin.ingestible.ingestReportString = Lang.Injecting;
+            MilkCumDefOf.MilkCum_Prolactin.SetDefaultDesc("MilkCum.ProlactinPoolDesc".Translate());
         }
-        if (EMDefOf.EM_ActiveSuckle != null)
-            EMDefOf.EM_ActiveSuckle.reportString = JobDefOf.BabySuckle.reportString;
-        if (EMDefOf.EM_ForcedBreastfeed != null)
-            EMDefOf.EM_ForcedBreastfeed.reportString = JobDefOf.Breastfeed.reportString;
+        if (MilkCumDefOf.MilkCum_ActiveSuckle != null)
+            MilkCumDefOf.MilkCum_ActiveSuckle.reportString = JobDefOf.BabySuckle.reportString;
+        if (MilkCumDefOf.MilkCum_ForcedBreastfeed != null)
+            MilkCumDefOf.MilkCum_ForcedBreastfeed.reportString = JobDefOf.Breastfeed.reportString;
 
         if (HediffDefOf.Lactating != null)
             HediffDefOf.Lactating.SetDefaultDesc(HediffDefOf.Lactating.description.RemoveTailingLines(2)); // 删除原版怀孕率相关末两行；若当前语言有 DefInjected（Lactating.description）则不会覆盖，见 Languages/.../DefInjected/HediffDef
-        if (EMDefOf.Milk_Fullness != null)
-            EMDefOf.Milk_Fullness.SetDefaultLabel(Lang.MilkFullness);
-        if (EMDefOf.Milk_RemainingDays != null)
-            EMDefOf.Milk_RemainingDays.SetDefaultLabel("EM.PoolRemainingDays".Translate());
-        if (EMDefOf.Milk_Lactating != null)
-            EMDefOf.Milk_Lactating.SetDefaultLabel(Lang.Lactating);
-        if (EMDefOf.Milk_MilkType != null)
-            EMDefOf.Milk_MilkType.SetDefaultLabel(Lang.MilkType);
-        if (EMDefOf.Milk_MainButton != null)
-            EMDefOf.Milk_MainButton.SetDefaultLabel("Equal_Milking".Translate());
+        if (MilkCumDefOf.Milk_Fullness != null)
+            MilkCumDefOf.Milk_Fullness.SetDefaultLabel(Lang.MilkFullness);
+        if (MilkCumDefOf.Milk_RemainingDays != null)
+            MilkCumDefOf.Milk_RemainingDays.SetDefaultLabel("MilkCum.PoolRemainingDays".Translate());
+        if (MilkCumDefOf.Milk_Lactating != null)
+            MilkCumDefOf.Milk_Lactating.SetDefaultLabel(Lang.Lactating);
+        if (MilkCumDefOf.Milk_MilkType != null)
+            MilkCumDefOf.Milk_MilkType.SetDefaultLabel(Lang.MilkType);
+        if (MilkCumDefOf.Milk_MainButton != null)
+            MilkCumDefOf.Milk_MainButton.SetDefaultLabel("MilkCum.ModName".Translate());
 
-        if (EMDefOf.EM_HumanMilk != null)
+        if (MilkCumDefOf.MilkCum_HumanMilk != null)
         {
-            EMDefOf.EM_HumanMilk.SetDefaultLabel(Lang.Join(Lang.Human, Lang.Milk));
-            EMDefOf.EM_HumanMilk.SetDefaultDesc(Lang.Join(Lang.Human, Lang.Milk) + "\n" + "Milk".DefDesc<ThingDef>().RemoveLeadingLines(1));
+            MilkCumDefOf.MilkCum_HumanMilk.SetDefaultLabel(Lang.Join(Lang.Human, Lang.Milk));
+            MilkCumDefOf.MilkCum_HumanMilk.SetDefaultDesc(Lang.Join(Lang.Human, Lang.Milk) + "\n" + "Milk".DefDesc<ThingDef>().RemoveLeadingLines(1));
         }
-        if (EMDefOf.EM_MilkEntity != null)
+        if (MilkCumDefOf.MilkCum_MilkEntity != null)
         {
-            EMDefOf.EM_MilkEntity.SetDefaultLabel(Lang.Join(Lang.Milk, Lang.Entities));
-            EMDefOf.EM_MilkEntity.verb = Lang.Milk;
-            EMDefOf.EM_MilkEntity.gerund = Lang.Milking;
+            MilkCumDefOf.MilkCum_MilkEntity.SetDefaultLabel(Lang.Join(Lang.Milk, Lang.Entities));
+            MilkCumDefOf.MilkCum_MilkEntity.verb = Lang.Milk;
+            MilkCumDefOf.MilkCum_MilkEntity.gerund = Lang.Milking;
         }
 
-        if (EMDefOf.EM_Lactation_Enhanced != null)
+        if (MilkCumDefOf.MilkCum_Lactation_Enhanced != null)
         {
-            EMDefOf.EM_Lactation_Enhanced.SetDefaultLabel(Lang.Join(Lang.Enhanced, Lang.Lactating));
-            EMDefOf.EM_Lactation_Enhanced.labelShortAdj = EMDefOf.EM_Lactation_Enhanced.label;
-            EMDefOf.EM_Lactation_Enhanced.SetDefaultDesc();
+            MilkCumDefOf.MilkCum_Lactation_Enhanced.SetDefaultLabel(Lang.Join(Lang.Enhanced, Lang.Lactating));
+            MilkCumDefOf.MilkCum_Lactation_Enhanced.labelShortAdj = MilkCumDefOf.MilkCum_Lactation_Enhanced.label;
+            MilkCumDefOf.MilkCum_Lactation_Enhanced.SetDefaultDesc();
         }
-        if (EMDefOf.EM_Lactation_Poor != null)
+        if (MilkCumDefOf.MilkCum_Lactation_Poor != null)
         {
-            EMDefOf.EM_Lactation_Poor.SetDefaultLabel(Lang.Join(Lang.Poor, Lang.Lactating));
-            EMDefOf.EM_Lactation_Poor.labelShortAdj = EMDefOf.EM_Lactation_Poor.label;
-            EMDefOf.EM_Lactation_Poor.SetDefaultDesc();
+            MilkCumDefOf.MilkCum_Lactation_Poor.SetDefaultLabel(Lang.Join(Lang.Poor, Lang.Lactating));
+            MilkCumDefOf.MilkCum_Lactation_Poor.labelShortAdj = MilkCumDefOf.MilkCum_Lactation_Poor.label;
+            MilkCumDefOf.MilkCum_Lactation_Poor.SetDefaultDesc();
         }
-        if (EMDefOf.EM_Permanent_Lactation != null)
+        if (MilkCumDefOf.MilkCum_Permanent_Lactation != null)
         {
-            EMDefOf.EM_Permanent_Lactation.SetDefaultLabel(Lang.Join(Lang.Permanent, Lang.Lactating));
-            EMDefOf.EM_Permanent_Lactation.labelShortAdj = EMDefOf.EM_Permanent_Lactation.label;
-            EMDefOf.EM_Permanent_Lactation.SetDefaultDesc();
+            MilkCumDefOf.MilkCum_Permanent_Lactation.SetDefaultLabel(Lang.Join(Lang.Permanent, Lang.Lactating));
+            MilkCumDefOf.MilkCum_Permanent_Lactation.labelShortAdj = MilkCumDefOf.MilkCum_Permanent_Lactation.label;
+            MilkCumDefOf.MilkCum_Permanent_Lactation.SetDefaultDesc();
         }
-        if (EMDefOf.EM_MilkingPump != null)
+        if (MilkCumDefOf.MilkCum_MilkingPump != null)
         {
-            EMDefOf.EM_MilkingPump.SetDefaultLabel(Lang.Join(Lang.Milking.CapitalizeFirst(), Lang.Pump));
-            EMDefOf.EM_MilkingPump.SetDefaultDesc(Lang.DesignatedFor.Replace("{0}", Lang.Join(Lang.Milking, $"({Lang.Self})")));
+            MilkCumDefOf.MilkCum_MilkingPump.SetDefaultLabel(Lang.Join(Lang.Milking.CapitalizeFirst(), Lang.Pump));
+            MilkCumDefOf.MilkCum_MilkingPump.SetDefaultDesc(Lang.DesignatedFor.Replace("{0}", Lang.Join(Lang.Milking, $"({Lang.Self})")));
         }
-        if (EMDefOf.EM_MilkingElectric != null)
+        if (MilkCumDefOf.MilkCum_MilkingElectric != null)
         {
-            EMDefOf.EM_MilkingElectric.SetDefaultLabel(Lang.Join(Lang.Electric, Lang.Milking, Lang.Pump));
-            EMDefOf.EM_MilkingElectric.SetDefaultDesc(Lang.DesignatedFor.Replace("{0}", Lang.Join(Lang.Milking, $"({Lang.Self})")));
+            MilkCumDefOf.MilkCum_MilkingElectric.SetDefaultLabel(Lang.Join(Lang.Electric, Lang.Milking, Lang.Pump));
+            MilkCumDefOf.MilkCum_MilkingElectric.SetDefaultDesc(Lang.DesignatedFor.Replace("{0}", Lang.Join(Lang.Milking, $"({Lang.Self})")));
         }
     }
     public static DefInjectionPackage.DefInjection DefInjectionFor(this Def def, string field)

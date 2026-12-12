@@ -42,18 +42,18 @@ public static class GenitalAccess
         failKey = null;
         if (actor == null || wearer == null)
         {
-            failKey = "EM.FailGenitalChastityLocked";
+            failKey = "MilkCum.FailGenitalChastityLocked";
             return false;
         }
         if (RjwBondageHelper.WearingVaginaChastity(wearer)
             && !RjwBondageHelper.CanUnlockAllGenitalSeals(actor, wearer))
         {
-            failKey = "EM.FailGenitalChastityLocked";
+            failKey = "MilkCum.FailGenitalChastityLocked";
             return false;
         }
         if (!Comp_PortableGenitalPumpBase.CanActorStopGenitalPumpForAccess(wearer, actor))
         {
-            failKey = "EM.FailGenitalChastityLocked";
+            failKey = "MilkCum.FailGenitalChastityLocked";
             return false;
         }
         return true;
@@ -64,7 +64,7 @@ public static class GenitalAccess
         failKey = null;
         if (actor == null || wearer == null)
         {
-            failKey = "EM.FailGenitalChastityLocked";
+            failKey = "MilkCum.FailGenitalChastityLocked";
             return false;
         }
 
@@ -73,14 +73,14 @@ public static class GenitalAccess
             Apparel pump = Comp_PortableGenitalPumpBase.GetWornGenitalPump(wearer, lockedOnly: true);
             if (pump == null)
             {
-                failKey = "EM.PortableCumPumpToggleDenied";
+                failKey = "MilkCum.PortableCumPumpToggleDenied";
                 return false;
             }
             if (!BondagePumpToggleAuth.CanOperate(actor, wearer, pump))
             {
                 failKey = pump.TryGetComp<Comp_PortableVaginaPump>() != null
-                    ? "EM.PortableVaginaPumpNeedKeyOperator"
-                    : "EM.PortableCumPumpNeedKeyOperator";
+                    ? "MilkCum.PortableVaginaPumpNeedKeyOperator"
+                    : "MilkCum.PortableCumPumpNeedKeyOperator";
                 return false;
             }
             return true;

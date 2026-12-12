@@ -123,7 +123,7 @@ public static class VmeCompat
             __result = null;
             return false;
         }
-        var comp = pawn.CompEquallyMilkable();
+        var comp = pawn.CompMilkCumMilkable();
         if (comp?.ActiveAndFull != true)
         {
             __result = null;

@@ -19,7 +19,7 @@ public class RJWLactatingBreastSizeGameComponent : GameComponent
     /// <summary>是否应对该小人应用泌乳虚拟涨乳（不写 Hediff）。</summary>
     public static bool ShouldApplyVirtualBonus(Pawn pawn)
     {
-        if (!EqualMilkingSettings.rjwBreastSizeEnabled || pawn == null) return false;
+        if (!MilkCumSettings.rjwBreastSizeEnabled || pawn == null) return false;
         return pawn.IsInLactatingState();
     }
 }

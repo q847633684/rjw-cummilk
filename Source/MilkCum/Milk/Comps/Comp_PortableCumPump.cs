@@ -12,14 +12,14 @@ namespace MilkCum.Milk.Comps;
 [StaticConstructorOnStartup]
 public class Comp_PortableCumPump : Comp_PortableGenitalPumpBase
 {
-    protected override string AutoScribeKey => "EM.PortableCumPumpAuto";
-    protected override string StoredScribeKey => "EM.PortableCumPumpStored";
-    protected override string KeyPrefix => "EM.PortableCumPump";
+    protected override string AutoScribeKey => "MilkCum.PortableCumPumpAuto";
+    protected override string StoredScribeKey => "MilkCum.PortableCumPumpStored";
+    protected override string KeyPrefix => "MilkCum.PortableCumPump";
 
     protected override bool IsLockedPumpDef()
         => parent?.def != null
-            && EMDefOf.EM_LockedPortableCumPump != null
-            && parent.def == EMDefOf.EM_LockedPortableCumPump;
+            && MilkCumDefOf.MilkCum_LockedPortableCumPump != null
+            && parent.def == MilkCumDefOf.MilkCum_LockedPortableCumPump;
 
     static Texture2D _gizmoIcon;
     protected override Texture2D GizmoIcon =>

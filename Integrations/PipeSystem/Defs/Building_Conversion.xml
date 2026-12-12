@@ -1,12 +1,12 @@
 <Defs>
     <DesignatorDropdownGroupDef>
-        <defName>EM_MilkTaps</defName>
+        <defName>MilkCum_MilkTaps</defName>
         <label>milk taps</label>
     </DesignatorDropdownGroupDef>
-    <ThingDef ParentName="BuildingBase" Name="EM_MilkTapBase" Abstract="True">
+    <ThingDef ParentName="BuildingBase" Name="MilkCum_MilkTapBase" Abstract="True">
         <thingClass>Building_Storage</thingClass>
         <drawerType>MapMeshAndRealTime</drawerType>
-        <designatorDropdown>EM_MilkTaps</designatorDropdown>
+        <designatorDropdown>MilkCum_MilkTaps</designatorDropdown>
         <rotatable>false</rotatable>
         <altitudeLayer>Building</altitudeLayer>
         <passability>PassThroughOnly</passability>
@@ -39,8 +39,8 @@
                 Class="VNPE.CompProperties_RegisterToGrinder" />
         </comps>
     </ThingDef>
-    <ThingDef ParentName="EM_MilkTapBase">
-        <defName>EM_MilkTap</defName>
+    <ThingDef ParentName="MilkCum_MilkTapBase">
+        <defName>MilkCum_MilkTap</defName>
         <label>milk tap</label>
         <description>A tap for pouring milk from the connected tanks.</description>
         <graphicData>
@@ -86,17 +86,17 @@
         </building>
         <comps>
             <li Class="PipeSystem.CompProperties_ConvertResourceToThing">
-                <pipeNet>EM_MilkNet</pipeNet>
+                <pipeNet>MilkCum_MilkNet</pipeNet>
                 <thing>Milk</thing>
             </li>
             <li Class="PipeSystem.CompProperties_Resource">
-                <pipeNet>EM_HumanMilkNet</pipeNet>
+                <pipeNet>MilkCum_HumanMilkNet</pipeNet>
             </li>
         </comps>
-        <designationCategory>EM_PipeNetworks</designationCategory>
+        <designationCategory>MilkCum_PipeNetworks</designationCategory>
     </ThingDef>
-    <ThingDef ParentName="EM_MilkTapBase">
-        <defName>EM_HumanMilkTap</defName>
+    <ThingDef ParentName="MilkCum_MilkTapBase">
+        <defName>MilkCum_HumanMilkTap</defName>
         <label>human milk tap</label>
         <description>A tap for pouring human milk from the connected tanks.</description>
         <graphicData>
@@ -126,7 +126,7 @@
                 <filter>
                     <disallowNotEverStorable>true</disallowNotEverStorable>
                     <thingDefs>
-                        <li>EM_HumanMilk</li>
+                        <li>MilkCum_HumanMilk</li>
                     </thingDefs>
                 </filter>
             </fixedStorageSettings>
@@ -135,20 +135,20 @@
                 <filter>
                     <disallowNotEverStorable>true</disallowNotEverStorable>
                     <thingDefs>
-                        <li>EM_HumanMilk</li>
+                        <li>MilkCum_HumanMilk</li>
                     </thingDefs>
                 </filter>
             </defaultStorageSettings>
         </building>
         <comps>
             <li Class="PipeSystem.CompProperties_ConvertResourceToThing">
-                <pipeNet>EM_HumanMilkNet</pipeNet>
-                <thing>EM_HumanMilk</thing>
+                <pipeNet>MilkCum_HumanMilkNet</pipeNet>
+                <thing>MilkCum_HumanMilk</thing>
             </li>
             <li Class="PipeSystem.CompProperties_Resource">
-                <pipeNet>EM_MilkNet</pipeNet>
+                <pipeNet>MilkCum_MilkNet</pipeNet>
             </li>
         </comps>
-        <designationCategory>EM_PipeNetworks</designationCategory>
+        <designationCategory>MilkCum_PipeNetworks</designationCategory>
     </ThingDef>
 </Defs>

@@ -2,7 +2,7 @@
 <Defs>
 	<!-- 人奶酸奶：原版灶台可用；有 VCE 时也可在其灶具上做（recipeUsers 含 ElectricStove） -->
 	<ThingDef ParentName="MealBase">
-		<defName>EM_HumanMilkYogurt</defName>
+		<defName>MilkCum_HumanMilkYogurt</defName>
 		<label>human milk yogurt</label>
 		<description>Thick cultured dairy made from human milk. Keeps longer than raw milk and is a simple ranch-side product.</description>
 		<graphicData>
@@ -15,7 +15,7 @@
 			<FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
 		</statBases>
 		<tradeTags>
-			<li>EM_DairyProduct</li>
+			<li>MilkCum_DairyProduct</li>
 			<li>ExoticMisc</li>
 		</tradeTags>
 		<ingestible>
@@ -33,7 +33,7 @@
 	</ThingDef>
 
 	<RecipeDef>
-		<defName>EM_CookHumanMilkYogurt</defName>
+		<defName>MilkCum_CookHumanMilkYogurt</defName>
 		<label>make human milk yogurt</label>
 		<description>Culture human milk into yogurt.</description>
 		<jobString>Making yogurt.</jobString>
@@ -51,10 +51,10 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>EM_HumanMilk</li>
-						<li>EM_FungoidSporeMilk</li>
-						<li>EM_PhytokinSapMilk</li>
-						<li>EM_AlienMilk</li>
+						<li>MilkCum_HumanMilk</li>
+						<li>MilkCum_FungoidSporeMilk</li>
+						<li>MilkCum_PhytokinSapMilk</li>
+						<li>MilkCum_AlienMilk</li>
 					</thingDefs>
 				</filter>
 				<count>8</count>
@@ -62,14 +62,14 @@
 		</ingredients>
 		<fixedIngredientFilter>
 			<thingDefs>
-				<li>EM_HumanMilk</li>
-				<li>EM_FungoidSporeMilk</li>
-				<li>EM_PhytokinSapMilk</li>
-				<li>EM_AlienMilk</li>
+				<li>MilkCum_HumanMilk</li>
+				<li>MilkCum_FungoidSporeMilk</li>
+				<li>MilkCum_PhytokinSapMilk</li>
+				<li>MilkCum_AlienMilk</li>
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<EM_HumanMilkYogurt>4</EM_HumanMilkYogurt>
+			<MilkCum_HumanMilkYogurt>4</MilkCum_HumanMilkYogurt>
 		</products>
 		<skillRequirements>
 			<Cooking>3</Cooking>
@@ -78,7 +78,7 @@
 
 	<!-- 原版灶台：简易人奶干酪（不依赖 VCE） -->
 	<ThingDef ParentName="MealBase">
-		<defName>EM_HumanMilkCheese</defName>
+		<defName>MilkCum_HumanMilkCheese</defName>
 		<label>human milk cheese</label>
 		<description>Soft cheese made from human milk. Valuable trade dairy.</description>
 		<graphicData>
@@ -91,7 +91,7 @@
 			<FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
 		</statBases>
 		<tradeTags>
-			<li>EM_DairyProduct</li>
+			<li>MilkCum_DairyProduct</li>
 			<li>ExoticMisc</li>
 		</tradeTags>
 		<ingestible>
@@ -109,7 +109,7 @@
 	</ThingDef>
 
 	<RecipeDef>
-		<defName>EM_CookHumanMilkCheese</defName>
+		<defName>MilkCum_CookHumanMilkCheese</defName>
 		<label>make human milk cheese</label>
 		<description>Curds human milk into cheese.</description>
 		<jobString>Making cheese.</jobString>
@@ -127,10 +127,10 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>EM_HumanMilk</li>
-						<li>EM_FungoidSporeMilk</li>
-						<li>EM_PhytokinSapMilk</li>
-						<li>EM_AlienMilk</li>
+						<li>MilkCum_HumanMilk</li>
+						<li>MilkCum_FungoidSporeMilk</li>
+						<li>MilkCum_PhytokinSapMilk</li>
+						<li>MilkCum_AlienMilk</li>
 					</thingDefs>
 				</filter>
 				<count>15</count>
@@ -138,25 +138,25 @@
 		</ingredients>
 		<fixedIngredientFilter>
 			<thingDefs>
-				<li>EM_HumanMilk</li>
-				<li>EM_FungoidSporeMilk</li>
-				<li>EM_PhytokinSapMilk</li>
-				<li>EM_AlienMilk</li>
+				<li>MilkCum_HumanMilk</li>
+				<li>MilkCum_FungoidSporeMilk</li>
+				<li>MilkCum_PhytokinSapMilk</li>
+				<li>MilkCum_AlienMilk</li>
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<EM_HumanMilkCheese>3</EM_HumanMilkCheese>
+			<MilkCum_HumanMilkCheese>3</MilkCum_HumanMilkCheese>
 		</products>
 		<skillRequirements>
 			<Cooking>5</Cooking>
 		</skillRequirements>
-		<researchPrerequisite>EM_Research_BasicMilking</researchPrerequisite>
+		<researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
 	</RecipeDef>
 
 	<!-- VBrewE：人奶可替代部分乳品进酿造链（轻量 mash） -->
 
 	<ThingDef ParentName="ResourceBase" MayRequire="VanillaExpanded.VBrewE">
-		<defName>EM_HumanMilkMash</defName>
+		<defName>MilkCum_HumanMilkMash</defName>
 		<label>human milk mash</label>
 		<description>A milky mash ready for further brewing. Made from human milk.</description>
 		<graphicData>
@@ -171,12 +171,12 @@
 			<li>Manufactured</li>
 		</thingCategories>
 		<tradeTags>
-			<li>EM_DairyProduct</li>
+			<li>MilkCum_DairyProduct</li>
 		</tradeTags>
 	</ThingDef>
 
 	<RecipeDef MayRequire="VanillaExpanded.VBrewE">
-		<defName>EM_BrewHumanMilkMash</defName>
+		<defName>MilkCum_BrewHumanMilkMash</defName>
 		<label>make human milk mash</label>
 		<description>Prepare a mash from human milk for brewing.</description>
 		<jobString>Making milk mash.</jobString>
@@ -192,7 +192,7 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>EM_HumanMilk</li>
+						<li>MilkCum_HumanMilk</li>
 					</thingDefs>
 				</filter>
 				<count>20</count>
@@ -200,17 +200,17 @@
 		</ingredients>
 		<fixedIngredientFilter>
 			<thingDefs>
-				<li>EM_HumanMilk</li>
+				<li>MilkCum_HumanMilk</li>
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<EM_HumanMilkMash>5</EM_HumanMilkMash>
+			<MilkCum_HumanMilkMash>5</MilkCum_HumanMilkMash>
 		</products>
 	</RecipeDef>
 
 	<!-- 巴氏：劣质/普通奶抬到至少中档质量（0.55），产量略损 -->
 	<RecipeDef>
-		<defName>EM_PasteurizeHumanMilk</defName>
+		<defName>MilkCum_PasteurizeHumanMilk</defName>
 		<label>pasteurize human milk</label>
 		<description>Heat-treat human milk to improve safety and taste grade. Yield is slightly reduced; stamped quality becomes at least mid-grade.</description>
 		<jobString>Pasteurizing milk.</jobString>
@@ -228,7 +228,7 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>EM_HumanMilk</li>
+						<li>MilkCum_HumanMilk</li>
 					</thingDefs>
 				</filter>
 				<count>5</count>
@@ -236,11 +236,11 @@
 		</ingredients>
 		<fixedIngredientFilter>
 			<thingDefs>
-				<li>EM_HumanMilk</li>
+				<li>MilkCum_HumanMilk</li>
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<EM_HumanMilk>4</EM_HumanMilk>
+			<MilkCum_HumanMilk>4</MilkCum_HumanMilk>
 		</products>
 		<skillRequirements>
 			<Cooking>2</Cooking>
@@ -249,7 +249,7 @@
 
 	<!-- 冷链冻存母乳袋：长保质、可远行；解冻还原盖章人奶 -->
 	<ThingDef ParentName="OrganicProductBase">
-		<defName>EM_FrozenBreastMilk</defName>
+		<defName>MilkCum_FrozenBreastMilk</defName>
 		<label>frozen breast milk pouch</label>
 		<description>Pasteurized-quality human milk sealed and frozen for long storage and caravan travel. Can be thawed or fed directly in a pinch.</description>
 		<graphicData>
@@ -273,7 +273,7 @@
 			<li>AnimalProductRaw</li>
 		</thingCategories>
 		<tradeTags>
-			<li>EM_DairyProduct</li>
+			<li>MilkCum_DairyProduct</li>
 		</tradeTags>
 		<comps>
 			<li Class="CompProperties_Rottable">
@@ -285,7 +285,7 @@
 	</ThingDef>
 
 	<RecipeDef>
-		<defName>EM_PackFrozenBreastMilk</defName>
+		<defName>MilkCum_PackFrozenBreastMilk</defName>
 		<label>pack frozen breast milk</label>
 		<description>Seal good-or-better human milk into a frozen pouch. Poor milk is rejected.</description>
 		<jobString>Packing frozen milk.</jobString>
@@ -304,10 +304,10 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>EM_HumanMilk</li>
-						<li>EM_FungoidSporeMilk</li>
-						<li>EM_PhytokinSapMilk</li>
-						<li>EM_AlienMilk</li>
+						<li>MilkCum_HumanMilk</li>
+						<li>MilkCum_FungoidSporeMilk</li>
+						<li>MilkCum_PhytokinSapMilk</li>
+						<li>MilkCum_AlienMilk</li>
 					</thingDefs>
 				</filter>
 				<count>1</count>
@@ -315,23 +315,23 @@
 		</ingredients>
 		<fixedIngredientFilter>
 			<thingDefs>
-				<li>EM_HumanMilk</li>
-				<li>EM_FungoidSporeMilk</li>
-				<li>EM_PhytokinSapMilk</li>
-				<li>EM_AlienMilk</li>
+				<li>MilkCum_HumanMilk</li>
+				<li>MilkCum_FungoidSporeMilk</li>
+				<li>MilkCum_PhytokinSapMilk</li>
+				<li>MilkCum_AlienMilk</li>
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<EM_FrozenBreastMilk>1</EM_FrozenBreastMilk>
+			<MilkCum_FrozenBreastMilk>1</MilkCum_FrozenBreastMilk>
 		</products>
 		<skillRequirements>
 			<Cooking>2</Cooking>
 		</skillRequirements>
-		<researchPrerequisite>EM_Research_BasicMilking</researchPrerequisite>
+		<researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
 	</RecipeDef>
 
 	<RecipeDef>
-		<defName>EM_ThawFrozenBreastMilk</defName>
+		<defName>MilkCum_ThawFrozenBreastMilk</defName>
 		<label>thaw frozen breast milk</label>
 		<description>Gently warm a frozen milk pouch back into drinkable human milk, keeping producer stamps.</description>
 		<jobString>Thawing frozen milk.</jobString>
@@ -350,7 +350,7 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>EM_FrozenBreastMilk</li>
+						<li>MilkCum_FrozenBreastMilk</li>
 					</thingDefs>
 				</filter>
 				<count>1</count>
@@ -358,11 +358,11 @@
 		</ingredients>
 		<fixedIngredientFilter>
 			<thingDefs>
-				<li>EM_FrozenBreastMilk</li>
+				<li>MilkCum_FrozenBreastMilk</li>
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<EM_HumanMilk>1</EM_HumanMilk>
+			<MilkCum_HumanMilk>1</MilkCum_HumanMilk>
 		</products>
 	</RecipeDef>
 </Defs>

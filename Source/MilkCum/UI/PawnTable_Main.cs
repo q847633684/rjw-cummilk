@@ -17,7 +17,7 @@ public class MainTabWindow : MainTabWindow_PawnTable
 
     protected override float ExtraBottomSpace => 53f;
     protected override float ExtraTopSpace => 40f;
-    protected override PawnTableDef PawnTableDef => EMDefOf.Milk_PawnTable;
+    protected override PawnTableDef PawnTableDef => MilkCumDefOf.Milk_PawnTable;
 
     protected override IEnumerable<Pawn> Pawns
     {
@@ -76,7 +76,7 @@ public class MainTabWindow : MainTabWindow_PawnTable
         }, MenuOptionPriority.Default);
     }
 
-    static bool HasMilkSettings(Pawn p) => p.CompEquallyMilkable()?.MilkSettings != null;
+    static bool HasMilkSettings(Pawn p) => p.CompMilkCumMilkable()?.MilkSettings != null;
 
     private static IEnumerable<Pawn> SafeMapPawns()
     {

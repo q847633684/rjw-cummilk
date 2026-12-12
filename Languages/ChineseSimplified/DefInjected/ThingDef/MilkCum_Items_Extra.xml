@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_MastitisSalve.label>乳腺炎药膏</MilkCum_MastitisSalve.label>
+	<MilkCum_MastitisSalve.description>舒缓草药乳膏，用于治疗乳腺炎与缓解乳腺炎症。</MilkCum_MastitisSalve.description>
+	<MilkCum_HumanMilkYogurt.label>人奶酸奶</MilkCum_HumanMilkYogurt.label>
+	<MilkCum_HumanMilkYogurt.description>以人奶发酵制成的浓稠酸奶，风味温和且更耐保存。</MilkCum_HumanMilkYogurt.description>
+	<MilkCum_HumanMilkCheese.label>人奶奶酪</MilkCum_HumanMilkCheese.label>
+	<MilkCum_HumanMilkCheese.description>由人奶熟成制成的软质奶酪，营养丰富且可长期存放。</MilkCum_HumanMilkCheese.description>
+	<MilkCum_HumanMilkMash.label>人奶发酵醪</MilkCum_HumanMilkMash.label>
+	<MilkCum_HumanMilkMash.description>用人奶调制发酵的酒醪，可直接饮用或继续酿造。</MilkCum_HumanMilkMash.description>
+	<MilkCum_AlienMilk.label>异象奶</MilkCum_AlienMilk.label>
+	<MilkCum_AlienMilk.description>从收容实体中榨取的奇异乳汁，富含营养但令人不安。</MilkCum_AlienMilk.description>
+	<MilkCum_PhytokinSapMilk.label>植人树汁奶</MilkCum_PhytokinSapMilk.label>
+	<MilkCum_PhytokinSapMilk.description>从植人身上采集的甘甜、带有植物清香的类乳汁液。</MilkCum_PhytokinSapMilk.description>
+	<MilkCum_FungoidSporeMilk.label>菌人孢子奶</MilkCum_FungoidSporeMilk.label>
+	<MilkCum_FungoidSporeMilk.description>菌人泌乳产出的带有泥土气息、泛着微光的乳液。</MilkCum_FungoidSporeMilk.description>
+	<MilkCum_BedsidePumpStation.label>床边集液站</MilkCum_BedsidePumpStation.label>
+	<MilkCum_BedsidePumpStation.description>紧贴床边放置的小型电动抽吸与集液终端。仅在关联到床铺且通电运行时生效：自动将床上小人穿戴的便携吸奶/吸精/吸阴泵产出排入相连管网，或收入内置冷藏储存（12 堆；通电时不腐败，断电后约有 3 日余冷），储存满时堆放在集液站旁。保留产主印章与食用名单。搬运工不会放入或取走站内物品，可右键取出或食用。睡眠采集效率提升 20%。</MilkCum_BedsidePumpStation.description>
+</LanguageData>

@@ -1,6 +1,6 @@
 <Defs>
     <PipeSystem.PipeNetDef>
-        <defName>EM_MilkNet</defName>
+        <defName>MilkCum_MilkNet</defName>
         <noStorageAlert>true</noStorageAlert>
         <resource>
             <name>Milk</name>
@@ -9,22 +9,22 @@
             <offTexPath>things/item/resource/milk</offTexPath>
         </resource>
         <pipeDefs>
-            <li>EM_MilkPipe</li>
-            <li>EM_UndergroundMilkPipe</li>
+            <li>MilkCum_MilkPipe</li>
+            <li>MilkCum_UndergroundMilkPipe</li>
         </pipeDefs>
         <designator>
-            <deconstructIconPath>Things/Building/Linked/EM_MilkPipes/MilkPipes_Deconstruct</deconstructIconPath>
-            <designationCategoryDef>EM_PipeNetworks</designationCategoryDef>
+            <deconstructIconPath>Things/Building/Linked/MilkCum_MilkPipes/MilkPipes_Deconstruct</deconstructIconPath>
+            <designationCategoryDef>MilkCum_PipeNetworks</designationCategoryDef>
         </designator>
         <overlayOptions>
             <overlayColor>(1, 1, 0.9)</overlayColor>
         </overlayOptions>
     </PipeSystem.PipeNetDef>
     <PipeSystem.PipeNetDef>
-        <defName>EM_HumanMilkNet</defName>
+        <defName>MilkCum_HumanMilkNet</defName>
         <noStorageAlert>true</noStorageAlert>
         <resource>
-            <name>EM_HumanMilk</name>
+            <name>MilkCum_HumanMilk</name>
             <color>(1, 1, 0.8)</color>
             <onlyShowStored>true</onlyShowStored>
             <offTexPath>things/item/resource/milk</offTexPath>

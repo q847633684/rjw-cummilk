@@ -2,7 +2,7 @@
 <Defs>
   <!-- RulePackDef：有 DefDatabase，不进储藏/配方筛选树 -->
   <RulePackDef>
-    <defName>EM_StubCumpilationMarker</defName>
+    <defName>MilkCum_StubCumpilationMarker</defName>
     <rulePack>
       <rulesStrings>
         <li>stub->MilkCum stub (Cumpilation)</li>

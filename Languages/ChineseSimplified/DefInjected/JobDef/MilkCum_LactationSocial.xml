@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MilkCum_ComfortLactatingPartner.reportString>正在安抚 TargetA。</MilkCum_ComfortLactatingPartner.reportString>
+  <MilkCum_BreastCare.reportString>正在缓解乳胀。</MilkCum_BreastCare.reportString>
+  <MilkCum_StealMilk.reportString>正在偷喝 TargetA。</MilkCum_StealMilk.reportString>
+  <MilkCum_TakeFromBedsideStation.reportString>正在从 TargetA 取出 TargetB。</MilkCum_TakeFromBedsideStation.reportString>
+  <MilkCum_EatFromBedsideStation.reportString>正在从 TargetA 取出 TargetB 食用。</MilkCum_EatFromBedsideStation.reportString>
+</LanguageData>

@@ -247,7 +247,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
             float max = Mathf.Max(0f, capacity * Mathf.Max(0.1f, BaseProps.reservoirMultiplier));
             float cur = reservoir < 0f ? max : Mathf.Min(reservoir, max);
             if (max > 0f)
-                s += "\n" + "EM.PortableGenitalPumpReservoir".Translate(cur.ToString("F1"), max.ToString("F1"));
+                s += "\n" + "MilkCum.PortableGenitalPumpReservoir".Translate(cur.ToString("F1"), max.ToString("F1"));
 
             if (RjwBondageHelper.IsOtherGenitalChastityBlocking(ap.Wearer))
                 s += "\n" + $"{KeyPrefix}BlockedByChastity".Translate();

@@ -116,9 +116,9 @@ public class JobDriver_ActiveSuckle : JobDriver
         bool allowSleep = pawn.IsLovePartnerOf(t);
         if (t.CurrentBed() != null && t.InBed() && !allowSleep)
             return true;
-        if (t.LactatingHediffComp() is not HediffComp_EqualMilkingLactating lactating || !lactating.CanActivate)
+        if (t.LactatingHediffComp() is not HediffComp_MilkCumLactating lactating || !lactating.CanActivate)
             return true;
-        if ((t.CompEquallyMilkable()?.Fullness ?? 0f) < MinFullness)
+        if ((t.CompMilkCumMilkable()?.Fullness ?? 0f) < MinFullness)
             return true;
         if (HasPrivateSpot)
         {

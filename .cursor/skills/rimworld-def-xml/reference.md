@@ -16,7 +16,7 @@
 
 ## LanguageData 路径（DefInjected）
 
-- 格式：`DefName.element` 或 `DefName.list.index.element`（如 `EM_Prolactin_Tolerance.stages.0.label`）。
+- 格式：`DefName.element` 或 `DefName.list.index.element`（如 `MilkCum_Prolactin_Tolerance.stages.0.label`）。
 - 常用注入目标：`label`、`description`、`stages.0.label`、`stages.1.description` 等；与 Def 内 XML 结构一一对应。
 - 游戏加载时 DefInjected 会覆盖 Def 中同路径的默认值，因此仅写要覆盖的路径即可。
 

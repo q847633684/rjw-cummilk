@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Defs>
-  <!-- DesignationCategoryDef EM_PipeNetworks 已放在主模 Defs/DesignationCategory_MilkPipe.xml，避免未加载 PipeSystem 时交叉引用失败 -->
+  <!-- DesignationCategoryDef MilkCum_PipeNetworks 已放在主模 Defs/DesignationCategory_MilkPipe.xml，避免未加载 PipeSystem 时交叉引用失败 -->
 </Defs>

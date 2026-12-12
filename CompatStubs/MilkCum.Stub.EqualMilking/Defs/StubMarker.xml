@@ -2,10 +2,10 @@
 <Defs>
   <!-- RulePackDef：有 DefDatabase，不进储藏/配方筛选树 -->
   <RulePackDef>
-    <defName>EM_StubEqualMilkingMarker</defName>
+    <defName>MilkCum_StubEqualMilkingMarker</defName>
     <rulePack>
       <rulesStrings>
-        <li>stub->MilkCum stub (Equal Milking)</li>
+        <li>stub->MilkCum stub (akaster.equalmilking)</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>

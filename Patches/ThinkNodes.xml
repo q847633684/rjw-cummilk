@@ -30,7 +30,7 @@
     <Operation Class="PatchOperationInsert">
         <xpath>Defs/ThinkTreeDef[defName="Animal"]/thinkRoot/subNodes/li[insertTag="Animal_PreMain"]</xpath>
         <value>
-            <li Class="MilkCum.Milk.Givers.JobGiver_EqualBreastfeed"></li>
+            <li Class="MilkCum.Milk.Givers.JobGiver_MilkCumBreastfeed"></li>
             <li Class="MilkCum.Milk.Givers.JobGiver_BreastFeedAdult"></li>
             <li Class="MilkCum.Milk.Givers.JobGiver_MilkSelf"></li>
             <li Class="MilkCum.Milk.Givers.JobGiver_ActiveSuckle"></li>
@@ -42,7 +42,7 @@
             and ./emergency="true"]</xpath>
         <order>Append</order>
         <value>
-            <li Class="MilkCum.Milk.Givers.JobGiver_EqualBreastfeed"></li>
+            <li Class="MilkCum.Milk.Givers.JobGiver_MilkCumBreastfeed"></li>
             <li Class="MilkCum.Milk.Givers.JobGiver_BreastFeedAdult"></li>
             <li Class="MilkCum.Milk.Givers.JobGiver_MilkSelf"></li>
             <li Class="MilkCum.Milk.Givers.JobGiver_ActiveSuckle"></li>

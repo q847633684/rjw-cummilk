@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -64,20 +64,20 @@ public static class Need_Food_Patch
                 float applied = FoodEnergyHelper.GetAppliedLactationExtraNutritionPerDay(pawn, out _, out bool poolFull);
                 float fillOnce = FoodEnergyHelper.GetFillCycleNutritionEstimate(pawn);
                 string fillStr = fillOnce.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);
-                var milkable = pawn.CompEquallyMilkable();
+                var milkable = pawn.CompMilkCumMilkable();
                 float reabsorbed = milkable != null
                     ? milkable.GetReabsorbedNutritionPerDay() * FoodEnergyHelper.LactationExtraNutritionBasisFactor()
                     : 0f;
                 if (poolFull)
-                    __result += "\n" + "EM.FoodTipLactationCompactFull".Translate(fillStr);
+                    __result += "\n" + "MilkCum.FoodTipLactationCompactFull".Translate(fillStr);
                 else if (applied > 1E-5f)
-                    __result += "\n" + "EM.FoodTipLactationCompactFilling".Translate(
+                    __result += "\n" + "MilkCum.FoodTipLactationCompactFilling".Translate(
                         applied.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
                         fillStr);
                 else if (fillOnce > 1E-5f)
-                    __result += "\n" + "EM.FoodTipLactationCompactIdle".Translate(fillStr);
+                    __result += "\n" + "MilkCum.FoodTipLactationCompactIdle".Translate(fillStr);
                 if (reabsorbed > 1E-5f)
-                    __result += " · " + "EM.FoodTipLactationReabsorbShort".Translate(
+                    __result += " · " + "MilkCum.FoodTipLactationReabsorbShort".Translate(
                         reabsorbed.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));
             }
         }

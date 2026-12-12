@@ -1,599 +1,598 @@
 <LanguageData>
-    <Equal_Milking>精液和母乳</Equal_Milking>
-    <EM.ModName>精液和母乳</EM.ModName>
-    <EM.ColCreature>生物</EM.ColCreature>
-    <EM.ColCanMilk>可挤奶</EM.ColCanMilk>
-    <EM.ColProduct>产物</EM.ColProduct>
-    <EM.ColYield>产量</EM.ColYield>
-    <EM.FilterAll>全部</EM.FilterAll>
-    <EM.FilterHumanlike>人形</EM.FilterHumanlike>
-    <EM.FilterAnimal>动物</EM.FilterAnimal>
-    <EM.FilterMechanoid>机械</EM.FilterMechanoid>
-    <EM.FilterMilkableOnly>仅已启用</EM.FilterMilkableOnly>
-    <EM.FilterNameHint>搜索名称…</EM.FilterNameHint>
-    <EM.FilterCount>显示 {0} 条</EM.FilterCount>
-    <EM.FilterEmpty>没有符合筛选的种族。</EM.FilterEmpty>
+    <MilkCum.ModName>乳井</MilkCum.ModName>
+    <MilkCum.ColCreature>生物</MilkCum.ColCreature>
+    <MilkCum.ColCanMilk>可挤奶</MilkCum.ColCanMilk>
+    <MilkCum.ColProduct>产物</MilkCum.ColProduct>
+    <MilkCum.ColYield>产量</MilkCum.ColYield>
+    <MilkCum.FilterAll>全部</MilkCum.FilterAll>
+    <MilkCum.FilterHumanlike>人形</MilkCum.FilterHumanlike>
+    <MilkCum.FilterAnimal>动物</MilkCum.FilterAnimal>
+    <MilkCum.FilterMechanoid>机械</MilkCum.FilterMechanoid>
+    <MilkCum.FilterMilkableOnly>仅已启用</MilkCum.FilterMilkableOnly>
+    <MilkCum.FilterNameHint>搜索名称…</MilkCum.FilterNameHint>
+    <MilkCum.FilterCount>显示 {0} 条</MilkCum.FilterCount>
+    <MilkCum.FilterEmpty>没有符合筛选的种族。</MilkCum.FilterEmpty>
     <!-- 主 Tab / 子 Tab 标签 -->
-    <EM.SettingsSubtitle>预设、乳池、健康与种族挤奶表</EM.SettingsSubtitle>
-    <EM.SectionPresets>玩法预设（三选一）</EM.SectionPresets>
-    <EM.PresetsHint>单选，不是勾选。选一项即套用对应整套开关；悬停可看说明。下方其它选项仍可再手改。</EM.PresetsHint>
-    <EM.PresetCustomHint>当前为自定义（已手改）。再点上方某一项可重新套用预设。</EM.PresetCustomHint>
-    <EM.Tab.General>基础设置</EM.Tab.General>
-    <EM.Tab.Races>按种族</EM.Tab.Races>
-    <EM.Tab.Breastfeed>哺乳</EM.Tab.Breastfeed>
-    <EM.Tab.HealthAndRisk>健康</EM.Tab.HealthAndRisk>
-    <EM.Tab.IntegrationAndAdvanced>联动</EM.Tab.IntegrationAndAdvanced>
-    <EM.RjwNotActive>未启用 RJW（rim.job.world），联动选项不可用。</EM.RjwNotActive>
-    <EM.SubTab.Milk>挤奶表</EM.SubTab.Milk>
-    <EM.SubTab.MilkTags>乳汁标签</EM.SubTab.MilkTags>
-    <EM.SubTab.RaceOverrides>种族覆盖</EM.SubTab.RaceOverrides>
-    <EM.SubTab.Bridges>桥接</EM.SubTab.Bridges>
-    <EM.SubTab.Fluids>体液</EM.SubTab.Fluids>
-    <EM.SubTab.BreastfeedOverview>总览</EM.SubTab.BreastfeedOverview>
-    <EM.SubTab.Mastitis>乳腺炎</EM.SubTab.Mastitis>
-    <EM.SubTab.DBH>DBH</EM.SubTab.DBH>
-    <EM.SubTab.ToleranceOverflow>耐受与溢出</EM.SubTab.ToleranceOverflow>
-    <EM.SectionDesc_Mastitis>乳腺炎/堵塞：总开关决定是否启用；下方参数控制基准 MTB、满池过久与卫生的风险系数、人形/动物乘数。卫生数据来源（DBH 条 / 房间清洁度）在本页下方 DBH 区块选择。</EM.SectionDesc_Mastitis>
-    <EM.SectionDesc_DBH>当已安装 Dubs Bad Hygiene 时，此处可选乳腺炎/堵塞的「卫生」风险用 DBH 的卫生需求（小人卫生条）还是原版房间清洁度。勾选=用 DBH；不勾=用房间清洁度。</EM.SectionDesc_DBH>
-    <EM.SectionDesc_ToleranceOverflow>耐受是否影响泌乳效率、影响曲线的指数；满池溢出时生成的地面污物 Def；挤奶 AI 是否优先更满的目标。下方为池模型参考显示。</EM.SectionDesc_ToleranceOverflow>
-    <EM.SectionDesc_IdentityAndMenu>控制右键点击某类单位时，是否在浮动菜单中显示「给催乳素」「哺乳/吸奶」等选项。按目标的身份（机械体/殖民者/奴隶/囚犯/动物/其它）分别勾选，可减少无关菜单项。</EM.SectionDesc_IdentityAndMenu>
-    <EM.LifeStageBaby>婴</EM.LifeStageBaby>
-    <EM.LifeStageChild>幼</EM.LifeStageChild>
-    <EM.LifeStageAdult>成</EM.LifeStageAdult>
-    <EM.Milk_CanBeFedTip>允许被自动喂食：幼体始终可配；成人仅在该种族哺乳总开关开启时显示勾选，且新建成人默认不勾。与「指定」列（谁可以用我的奶）不同——那是产奶者侧白名单。</EM.Milk_CanBeFedTip>
-    <EM.SectionDesc_RJW>当 rim.job.world (RJW) 已启用时生效。控制泌乳与乳房尺寸、性需求、哺乳后满足、怀孕概率、性行为描述及性行为后奶池增益等联动。</EM.SectionDesc_RJW>
-    <EM.SectionDesc_BreastPool>第一项「泌乳期增大 RJW 乳房」控制左右池容量与流速来源（勾选=用 RJW 乳房数据，不勾=人形对称双池、左右一起增加）。下方还控制容量系数、流速倍率、剩余天数、泌乳效率与增益。多剂或更大乳房见 Docs/乳房容量模拟计算。</EM.SectionDesc_BreastPool>
-    <EM.RjwBreastSizeSectionHint>双池数据来源（下方为勾选项，勾选=启用）：</EM.RjwBreastSizeSectionHint>
-    <EM.SubTab.IdentityAndMenu>身份与菜单</EM.SubTab.IdentityAndMenu>
-    <EM.SubTab.RJW>RJW</EM.SubTab.RJW>
-    <EM.SubTab.GenesAndAdvanced>基因与高级</EM.SubTab.GenesAndAdvanced>
-    <EM.SubTab.BreastPool>乳房与池</EM.SubTab.BreastPool>
-    <EM.BreastfeedOverviewDesc>三层：①本页按种族开「谁可喂谁」；②产奶表「被喂食」管婴儿侧；③产奶表「指定」管自己手/机挤与他人吸/手/机/吃制品。工业挤奶看手/机名单，吸奶看吸奶名单。</EM.BreastfeedOverviewDesc>
-    <EM.LactationExtraNutritionFactor>泌乳额外饥饿：{0}（0=关闭，150=1:1，300=双倍）</EM.LactationExtraNutritionFactor>
-    <EM.LactatingGain>泌乳期增益（意识/操纵/移动）</EM.LactatingGain>
-    <EM.LactatingGainDesc>开启后药物引起的泌乳期给予意识/操纵/移动加成，下方百分比控制强度（0%～20%）。</EM.LactatingGainDesc>
-    <EM.LactatingGainPercent>增益偏移：{0}</EM.LactatingGainPercent>
-    <EM.LactatingEfficiencyMultiplier>挤奶与吸奶产出倍率：{0}</EM.LactatingEfficiencyMultiplier>
-    <EM.LactatingEfficiencyMultiplierDesc>挤奶或吸奶产出的平坦倍率，默认 1.0。不按 Lactating 严重度叠乘。产量流速由严重度决定。不影响池子灌满速度。</EM.LactatingEfficiencyMultiplierDesc>
-    <EM.ProducerRestrictionsColumnTip>顶栏：自己手挤/机挤。表：吸奶、手挤、机挤、吃制品（奶与精液共用吃制品）。与「被喂食」列（被喂者侧）不同。</EM.ProducerRestrictionsColumnTip>
-    <EM.MilkFullnessColumnTip>相对基础+适应容量的满度；撑大期可超过 100%（最高约 120%）。</EM.MilkFullnessColumnTip>
-    <EM.ProducerRestrictionsTitle>{0} 的指定</EM.ProducerRestrictionsTitle>
-    <EM.WhoCanSuckleFromMe>谁可以吸我的奶</EM.WhoCanSuckleFromMe>
-    <EM.WhoCanSuckleFromMeDefault>首次仅预填子女与伴侣到「吸奶」；清空后不回填。手挤/机挤/吃制品永不预填。吸奶候选随「设置·哺乳」。</EM.WhoCanSuckleFromMeDefault>
-    <EM.RestrictSelfHand>自己·手挤</EM.RestrictSelfHand>
-    <EM.RestrictSelfHandTip>允许自己徒手挤奶（不上挤奶台）。</EM.RestrictSelfHandTip>
-    <EM.RestrictSelfHandArmbinderTip>束臂带/双手受限：自己手挤不可用（底层白名单保留）。</EM.RestrictSelfHandArmbinderTip>
-    <EM.RestrictSelfHandLockedTip>带锁吸奶泵已关且未持配对钥匙：自己手挤不可用（底层白名单保留）。</EM.RestrictSelfHandLockedTip>
-    <EM.RestrictSelfMachine>自己·机挤</EM.RestrictSelfMachine>
-    <EM.RestrictSelfMachineTip>允许上挤奶台自挤。若同时开手挤：只去约 28 格内的台，更远则改用手。仅开机挤：全图找可达台。</EM.RestrictSelfMachineTip>
-    <EM.RestrictSelfMachineLockedTip>带锁吸奶泵已关且未持配对钥匙：自己机挤不可用（底层白名单保留）。</EM.RestrictSelfMachineLockedTip>
-    <EM.RestrictSelfMachineKeyTip>持配对钥匙可开锁自机挤。</EM.RestrictSelfMachineKeyTip>
-    <EM.RestrictOtherNoKeyTip>目标胸部已上锁，此人未持有配对钥匙。</EM.RestrictOtherNoKeyTip>
-    <EM.RestrictOtherHasKeyTip>持有配对钥匙。</EM.RestrictOtherHasKeyTip>
-    <EM.RestrictLockedKeepWhitelistTip>因锁具暂不可改；底层白名单条目保留。</EM.RestrictLockedKeepWhitelistTip>
-    <EM.RestrictUnifiedHintShort>吸/手/机/吃（吃默认空=仅自己）。悬停看全文。</EM.RestrictUnifiedHintShort>
-    <EM.RestrictUnifiedHintCumShort>勾选谁可吃精液制品（默认空=仅自己）。悬停看全文。</EM.RestrictUnifiedHintCumShort>
-    <EM.RestrictUnifiedHintBothShort>产奶列 + 谁可吃奶/精制品（默认空=仅自己）。悬停看全文。</EM.RestrictUnifiedHintBothShort>
-    <EM.RestrictUnifiedHint>列：吸奶（嘴）、手挤、机挤、吃制品。吃制品默认不勾（空=仅自己）；奶与精液共用。顶栏两勾管自己手挤/机挤。</EM.RestrictUnifiedHint>
-    <EM.RestrictUnifiedHintCum>精液制品：勾选谁可食用。默认不勾=仅自己。与奶制品共用同一名单字段。</EM.RestrictUnifiedHintCum>
-    <EM.RestrictUnifiedHintBoth>同时有乳房与射液生殖器：产奶列 + 奶/精共用一个吃名单。空=仅自己。</EM.RestrictUnifiedHintBoth>
-    <EM.RestrictColRelation>关系</EM.RestrictColRelation>
-    <EM.RestrictColRelationTip>相对该产主的亲属关系。子女/配偶等首次默认勾进「吸奶」（不勾手/机/吃）。</EM.RestrictColRelationTip>
-    <EM.RestrictRelNone>无</EM.RestrictRelNone>
-    <EM.RestrictColSuckle>吸奶</EM.RestrictColSuckle>
-    <EM.RestrictColHand>手挤</EM.RestrictColHand>
-    <EM.RestrictColHandTip>谁可徒手给该产主挤奶。</EM.RestrictColHandTip>
-    <EM.RestrictColMachine>机挤</EM.RestrictColMachine>
-    <EM.RestrictColMachineTip>谁可用挤奶台挤该产主。若同时勾手挤：只去产主约 28 格内的台，更远则手挤。仅勾机挤：全图找可达台。</EM.RestrictColMachineTip>
-    <EM.RestrictColConsume>吃制品</EM.RestrictColConsume>
-    <EM.RestrictColConsumeCum>吃精液</EM.RestrictColConsumeCum>
-    <EM.RestrictColConsumeBoth>吃奶/精</EM.RestrictColConsumeBoth>
-    <EM.RestrictColBothPartsTip>同时有射液生殖器：吃名单同时管奶制品与精液制品。</EM.RestrictColBothPartsTip>
-    <EM.RestrictFilterAll>全部</EM.RestrictFilterAll>
-    <EM.RestrictFilterHumanlike>人形</EM.RestrictFilterHumanlike>
-    <EM.RestrictFilterAnimal>动物</EM.RestrictFilterAnimal>
-    <EM.RestrictFilterMechanoid>机械</EM.RestrictFilterMechanoid>
-    <EM.RestrictFilterChecked>仅已勾选</EM.RestrictFilterChecked>
-    <EM.RestrictRoleColonist>殖民者</EM.RestrictRoleColonist>
-    <EM.RestrictRolePrisoner>囚犯</EM.RestrictRolePrisoner>
-    <EM.RestrictRoleSlave>奴隶</EM.RestrictRoleSlave>
-    <EM.RestrictColSelectAll>本列全选（当前筛选）</EM.RestrictColSelectAll>
-    <EM.RestrictColClearAll>本列清空（当前筛选）</EM.RestrictColClearAll>
-    <EM.RestrictColBulkTip>点击表头：对本列当前筛选行全选 / 清空。</EM.RestrictColBulkTip>
-    <EM.RestrictEmpty>无匹配单位。试试换芯片或清空搜索；或到设置·哺乳开启对应目标类型。</EM.RestrictEmpty>
-    <EM.RestrictColSelfHandShort>手</EM.RestrictColSelfHandShort>
-    <EM.RestrictColSelfMachineShort>机</EM.RestrictColSelfMachineShort>
-    <EM.RestrictColSelfTip>自己：手挤{0} · 机挤{1}</EM.RestrictColSelfTip>
-    <EM.RestrictColOn>开</EM.RestrictColOn>
-    <EM.RestrictColOff>关</EM.RestrictColOff>
-    <EM.RestrictColEmpty>空</EM.RestrictColEmpty>
-    <EM.RestrictColSep>·</EM.RestrictColSep>
-    <EM.RestrictColPartSuckle>吸{0}</EM.RestrictColPartSuckle>
-    <EM.RestrictColPartHand>手{0}</EM.RestrictColPartHand>
-    <EM.RestrictColPartMachine>机{0}</EM.RestrictColPartMachine>
-    <EM.RestrictColPartEat>食{0}</EM.RestrictColPartEat>
-    <EM.RestrictColSummaryTip>他人名单：吸{0}·手{1}·机{2}·食{3}（食空=仅自己）。点击打开指定。</EM.RestrictColSummaryTip>
-    <EM.RestrictColSummaryEatOnlyTip>吃制品名单 {0} 人（空=仅自己）。点击打开指定。</EM.RestrictColSummaryEatOnlyTip>
-    <EM.RestrictColSummaryEatOnlyCumTip>吃精液名单 {0} 人（空=仅自己）。点击打开指定。</EM.RestrictColSummaryEatOnlyCumTip>
-    <EM.FailNotOnMilkList>{0} 的手/机挤名单中没有你（产奶表·指定）。</EM.FailNotOnMilkList>
-    <EM.FailPoorMilkForBaby>劣质奶不能喂给婴儿或幼童。</EM.FailPoorMilkForBaby>
-    <EM.FailNoMilkingMachine>没有可达的挤奶台（该目标仅允许机挤）。</EM.FailNoMilkingMachine>
-    <EM.WhoCanUseMyMilkProducts>谁可以吃我的奶制品</EM.WhoCanUseMyMilkProducts>
-    <EM.WhoCanUseMyMilkProductsDefault>默认不勾任何人=仅自己可食用。勾选的人形可吃奶或用奶做的食物。不自动加入动物/机械。</EM.WhoCanUseMyMilkProductsDefault>
-    <EM.WhoCanUseMyCumProducts>谁可以吃我的精液制品</EM.WhoCanUseMyCumProducts>
-    <EM.WhoCanUseMyCumProductsDefault>默认不勾=仅自己。勾选的人形可食用精液或精液制品。与奶制品共用名单；不列动物/机械。</EM.WhoCanUseMyCumProductsDefault>
-    <EM.WhoCanUseMyBothProducts>谁可以吃我的奶/精制品</EM.WhoCanUseMyBothProducts>
-    <EM.WhoCanUseMyBothProductsDefault>默认不勾=仅自己。奶与精液共用同一名单。不列动物/机械。</EM.WhoCanUseMyBothProductsDefault>
-    <EM.ProducerRestrictionsHint>指定窗：自己手/机挤；他人吸奶/手挤/机挤/吃制品。在产奶表「指定」列打开。</EM.ProducerRestrictionsHint>
-    <EM.DrugRoleHint>进入泌乳期用 Prolactin / Lucilactin；已有泌乳时提高产奶量用 Galactogogues。</EM.DrugRoleHint>
-    <EM.AnimalAdultFemaleAlwaysLactating>动物：成年雌性常乳</EM.AnimalAdultFemaleAlwaysLactating>
-    <EM.MenuProlactinShow>菜单：催乳素→{0}</EM.MenuProlactinShow>
-    <EM.RjwBreastSize>泌乳期增大 RJW 乳房</EM.RjwBreastSize>
-    <EM.RjwBreastSizeDesc>开启时：池容量/流速按 RJW 乳房 Severity×系数与 Comp 流体倍率；泌乳期仅对容量虚拟 +0.15 Severity（不写回 RJW Hediff）。关闭时：仍需有乳房，但每对固定 0.5+0.5 对称双池。</EM.RjwBreastSizeDesc>
-    <EM.RjwBreastCapacityCoefficient>乳房容量系数：{0}</EM.RjwBreastCapacityCoefficient>
-    <EM.RjwBreastCapacityCoefficientDescLong>左/右池容量 = RJW 乳房 Severity × 本系数；总容量 = 左+右。系数越大池越大，灌满需时越长；默认 2 时 Severity 0.5 双乳总容量=2。详见 Docs/乳房容量模拟计算.md。</EM.RjwBreastCapacityCoefficientDescLong>
-    <EM.DefaultFlowMultiplierForHumanlikeDescLong>产奶流速（池单位/天）的全局倍率；与容量系数、基准天数一起决定单次剂量下的灌满时间与剩余天数。默认 2 ≈ 单次剂量约 1 游戏日灌满。</EM.DefaultFlowMultiplierForHumanlikeDescLong>
-    <EM.BaselineMilkDurationDays>药物泌乳基准天数：{0} 日</EM.BaselineMilkDurationDays>
-    <EM.BaselineMilkDurationDaysDesc>没有有效排空时，单次普通催乳素写入的回乳储备天数。默认 7。规律排空会维持泌乳，不消耗这份储备。</EM.BaselineMilkDurationDaysDesc>
-    <EM.BirthInducedMilkDurationDays>分娩泌乳基准天数：{0} 日</EM.BirthInducedMilkDurationDays>
-    <EM.BirthInducedMilkDurationDaysDesc>分娩时写入或叠加的回乳储备天数。默认 10。分娩后规律排空会维持泌乳。</EM.BirthInducedMilkDurationDaysDesc>
-    <EM.BreastPoolParamsHint>容量、灌满时间、剩余天数由上方参数共同决定；详见 参数联动表 与 乳房容量模拟计算。</EM.BreastPoolParamsHint>
-    <EM.BreastPoolParamsInToleranceHint>药物/分娩基准天数、容量与流速在「基础设置」页的乳房与池分区调节。</EM.BreastPoolParamsInToleranceHint>
-    <EM.EnableCumMilkPhysiologyLoop>Cum × Milk 生理闭环</EM.EnableCumMilkPhysiologyLoop>
-    <EM.EnableCumMilkPhysiologyLoopDesc>开启时：Cumflation/精液制品吸收期短时微促产奶与喷乳；奶池长期高压经 RJW 性欲桥缓慢推高性需求。默认开。</EM.EnableCumMilkPhysiologyLoopDesc>
-    <EM.EnableLactationSocial>泌乳社交与房间氛围</EM.EnableLactationSocial>
-    <EM.EnableLactationSocialDesc>温馨/工业房间、伴侣陪护、紧急代哺、泌乳茶话、乳腺照护、哺乳依恋与泌乳主题崩溃。默认开。</EM.EnableLactationSocialDesc>
-    <EM.AllowEmergencyWetNursing>允许紧急代哺</EM.AllowEmergencyWetNursing>
-    <EM.AllowEmergencyWetNursingDesc>婴儿生母倒地、重伤或不在图时，关系良好的其他泌乳殖民者可代喂；仍尽量尊重自动哺乳/名单规则。默认开。</EM.AllowEmergencyWetNursingDesc>
-    <EM.EnableMilkTheft>允许偷喝盖章奶</EM.EnableMilkTheft>
-    <EM.EnableMilkTheftDesc>美食家、极度饥饿或有泌乳癖好的小人，在无人看见时可能偷喝高品质盖章奶。默认开。</EM.EnableMilkTheftDesc>
-    <EM.RjwLustFromNursing>哺乳/吸奶增加性需求</EM.RjwLustFromNursing>
-    <EM.RjwLustFromNursingDesc>哺乳或刚被哺乳后，母亲与婴儿获得少量性需求满足。</EM.RjwLustFromNursingDesc>
-    <EM.RjwSexNeedLactatingBonus>泌乳期性需求随时间小幅提升</EM.RjwSexNeedLactatingBonus>
-    <EM.RjwSexNeedLactatingBonusDesc>泌乳期小人获得少量性需求加成。</EM.RjwSexNeedLactatingBonusDesc>
-    <EM.RjwSexSatisfactionAfterNursing>哺乳后性行为额外满足</EM.RjwSexSatisfactionAfterNursing>
-    <EM.RjwSexSatisfactionAfterNursingDesc>刚哺乳后不久进行性行为获得额外满足。</EM.RjwSexSatisfactionAfterNursingDesc>
-    <EM.RjwLactationFertility>泌乳期怀孕概率：{0}</EM.RjwLactationFertility>
-    <EM.RjwLactationFertilityDesc>简单和牧场：泌乳时 RJW 生育能力乘以此值（0～1），默认 85%。维持泌乳期间会进一步压低，停止维持后随回乳储备下降逐渐恢复。写实在维持期间为 5%，之后随储备下降逐渐恢复，此滑块不生效。</EM.RjwLactationFertilityDesc>
-    <EM.RjwLactationFertilityRealisticHint>当前生育跟随泌乳阶段，此滑块不生效。</EM.RjwLactationFertilityRealisticHint>
-    <EM.SectionModules>功能模块</EM.SectionModules>
-    <EM.SectionModulesDesc>预设会开关这些模块。关闭后，相关附属项不可用。</EM.SectionModulesDesc>
-    <EM.EnablePressureFactor>压力软抑制</EM.EnablePressureFactor>
-    <EM.EnablePressureFactorDesc>满度升高时平滑降低流速，满池时仍保留下限。</EM.EnablePressureFactorDesc>
-    <EM.EnableLetdownReflex>喷乳反射</EM.EnableLetdownReflex>
-    <EM.EnableLetdownReflexDesc>挤奶和吸奶抬高该侧喷乳反射，随后逐渐回落。</EM.EnableLetdownReflexDesc>
-    <EM.EnableInflammationModel>炎症</EM.EnableInflammationModel>
-    <EM.EnableInflammationModelDesc>按满池、伤病和卫生更新炎症，过高时触发乳腺炎。</EM.EnableInflammationModelDesc>
-    <EM.EnableTissueAdaptation>组织适应</EM.EnableTissueAdaptation>
-    <EM.EnableTissueAdaptationDesc>长期偏满时扩大容量，长期偏空时回缩。</EM.EnableTissueAdaptationDesc>
-    <EM.EnableMilkQuality>乳汁质量</EM.EnableMilkQuality>
-    <EM.EnableMilkQualityDesc>按饥饿和炎症计算奶质，并影响乳腺炎阈值、食用心情和喂养选择。</EM.EnableMilkQualityDesc>
-    <EM.EnableToleranceDynamic>耐受动态</EM.EnableToleranceDynamic>
-    <EM.EnableToleranceDynamicDesc>按泌乳强度累积耐受，并随时间回落。</EM.EnableToleranceDynamicDesc>
-    <EM.RjwLactatingInSexDesc>性互动中显示泌乳状态</EM.RjwLactatingInSexDesc>
-    <EM.RjwLactatingInSexDescDesc>泌乳期小人在 RJW 性互动中可能获得不同描述。</EM.RjwLactatingInSexDescDesc>
-    <EM.RjwSexAddsLactationBoost>性行为后增加奶池</EM.RjwSexAddsLactationBoost>
-    <EM.RjwSexAddsLactationBoostDesc>开启后，参与性行为的泌乳者会获得少量回乳储备，仅受种族倍率影响，不受耐受折扣。</EM.RjwSexAddsLactationBoostDesc>
-    <EM.RjwSexLactationBoostDeltaS>性行为泌乳 Δs：{0}</EM.RjwSexLactationBoostDeltaS>
-    <EM.UseDubsBadHygieneForMastitis>乳腺炎/堵塞使用 DBH 卫生需求</EM.UseDubsBadHygieneForMastitis>
-    <EM.UseDubsBadHygieneForMastitisDesc>开启时，Dubs Bad Hygiene 的卫生需求过低会提高乳腺炎/堵塞风险；关闭则改用房间清洁度。若找不到 Hygiene NeedDef，会自动回退房间清洁度。</EM.UseDubsBadHygieneForMastitisDesc>
-    <EM.DbhActiveSource>当前卫生数据源：{0}</EM.DbhActiveSource>
-    <EM.DbhSource_Need>DBH 卫生条</EM.DbhSource_Need>
-    <EM.DbhSource_Room>房间清洁度</EM.DbhSource_Room>
-    <EM.DbhSource_FallbackRoom>房间清洁度（未找到 DBH NeedDef）</EM.DbhSource_FallbackRoom>
-    <EM.DbhNeedMissingHint>未找到 Hygiene NeedDef — 即使勾选联动，乳腺炎卫生仍按房间清洁度计算。</EM.DbhNeedMissingHint>
-    <EM.DbhMtbHygieneThresholdHint>说明：简单乳腺炎 MTB 仅在卫生风险 ≥ 0.4 时计入；写实炎症模型用连续卫生值。满池对炎症 I 的压力项：仅在连续满池约 1 日未挤后才累积。</EM.DbhMtbHygieneThresholdHint>
-    <EM.AllowMastitis>允许乳腺炎/堵塞风险</EM.AllowMastitis>
-    <EM.AllowMastitisDesc>关闭后，满池、卫生或受伤不再触发乳腺炎。</EM.AllowMastitisDesc>
-    <EM.MastitisBaseMtbDays>乳腺炎基准 MTB（天）：{0}</EM.MastitisBaseMtbDays>
-    <EM.OverFullnessRiskMultiplier>满池过久风险系数：{0}</EM.OverFullnessRiskMultiplier>
-    <EM.HygieneRiskMultiplier>卫生风险系数：{0}</EM.HygieneRiskMultiplier>
-    <EM.MastitisMtbDaysMultiplierHumanlike>人形乳腺炎 MTB 乘数：{0}</EM.MastitisMtbDaysMultiplierHumanlike>
-    <EM.MastitisMtbDaysMultiplierHumanlikeDesc>人形小人的乳腺炎基准 MTB 乘数。&gt;1 表示乳腺炎更少发生。</EM.MastitisMtbDaysMultiplierHumanlikeDesc>
-    <EM.MastitisMtbDaysMultiplierAnimal>动物乳腺炎 MTB 乘数：{0}</EM.MastitisMtbDaysMultiplierAnimal>
-    <EM.MastitisMtbDaysMultiplierAnimalDesc>非人形（动物）的乳腺炎基准 MTB 乘数。在启用动物乳腺炎时使用。</EM.MastitisMtbDaysMultiplierAnimalDesc>
-    <EM.AllowToleranceAffectMilk>耐受影响泌乳效率</EM.AllowToleranceAffectMilk>
-    <EM.AllowToleranceAffectMilkDesc>关闭后，催乳素耐受不折扣服药写入的回乳储备天数（E_tol = 1）。</EM.AllowToleranceAffectMilkDesc>
-    <EM.ToleranceFlowImpactExponent>耐受影响指数：{0}</EM.ToleranceFlowImpactExponent>
-    <EM.OverflowFilthSection>溢出污物</EM.OverflowFilthSection>
-    <EM.OverflowFilthDefName>满池溢出时生成的地面污物 Def 名称</EM.OverflowFilthDefName>
-    <EM.BaselineMilkDurationReference>参考：药物回乳储备 {0} 天，分娩储备 {1} 天。</EM.BaselineMilkDurationReference>
-    <EM.AiPreferHighFullnessTargets>挤奶时优先满度更高的目标</EM.AiPreferHighFullnessTargets>
-    <EM.AiPreferHighFullnessTargetsDesc>开启时，殖民者会优先挤满度更高的小人（降低溢出风险）。</EM.AiPreferHighFullnessTargetsDesc>
-    <EM.RaceOverridesSection>种族覆盖（白名单 / 黑名单）</EM.RaceOverridesSection>
-    <EM.RaceCanAlwaysLactate>视为可产奶的种族（defName，逗号分隔）</EM.RaceCanAlwaysLactate>
-    <EM.RaceCannotLactate>视为不可产奶的种族（defName，逗号分隔）</EM.RaceCannotLactate>
-    <EM.DefaultFlowMultiplierForHumanlike>流速倍率：{0}</EM.DefaultFlowMultiplierForHumanlike>
-    <EM.DevModeLactationPanel>泌乳状态（开发模式，选中小人）</EM.DevModeLactationPanel>
-    <EM.DevModeNoPawnSelected>未选中小人。在游戏中选中一名小人可查看 L、左/右池、E、卫生风险、溢出累计。</EM.DevModeNoPawnSelected>
-    <EM.DevModeNotLactating>{0} 未处于泌乳期（无本模泌乳 hediff）。</EM.DevModeNotLactating>
-    <EM.DevModeNoGame>未在游戏中。请载入存档后再查看选中小人的泌乳信息。</EM.DevModeNoGame>
-    <EM.PresetSimple>简单</EM.PresetSimple>
-    <EM.PresetSimpleDesc>推荐默认。双池泌乳照常；关掉复杂写实（压力、喷乳、炎症等）和额外心情。适合先玩起来。</EM.PresetSimpleDesc>
-    <EM.PresetSimpleApplied>已应用「简单」预设。</EM.PresetSimpleApplied>
-    <EM.PresetRealistic>写实</EM.PresetRealistic>
-    <EM.PresetRealisticDesc>打开完整泌乳写实：压力、喷乳反射、炎症、组织适应、奶质量、耐受等。适合想精细模拟时。</EM.PresetRealisticDesc>
-    <EM.PresetRealisticApplied>已应用「写实」预设。</EM.PresetRealisticApplied>
-    <EM.PresetRanch>牧场</EM.PresetRanch>
-    <EM.PresetRanchDesc>工业挤奶向：系统保持简单，但优先挤满池目标，并允许动物乳腺炎。适合挤奶台/管道玩法。</EM.PresetRanchDesc>
-    <EM.PresetRanchApplied>已应用「牧场」预设。</EM.PresetRanchApplied>
-    <EM.AlertNearOverflowLabel>奶池濒临溢出</EM.AlertNearOverflowLabel>
-    <EM.AlertNearOverflowDesc>下列小人奶池接近撑满、已胀满或乳腺炎风险偏高，请尽快挤奶、改善卫生或治疗。</EM.AlertNearOverflowDesc>
-    <EM.AlertPipeDisconnectedLabel>挤奶台未接通管道</EM.AlertPipeDisconnectedLabel>
-    <EM.AlertPipeDisconnectedDesc>殖民地有泌乳动物，但下列挤奶台未接到牛奶管网储存。接通后动物奶可进管道。</EM.AlertPipeDisconnectedDesc>
-    <EM.ProlactinPoolDesc>提高泌乳严重度，并增加回乳储备（回乳储备受耐受 E_tol 折扣）。规律排空会维持泌乳。本身不会给予永久泌乳。作为化学品仍会叠加耐受/成瘾。</EM.ProlactinPoolDesc>
-    <EM.LucilactinPoolDesc>催乳素基础药效的 4 倍。高剂量、更长回乳储备，且不受耐受折扣。直接成瘾，需定期服用以维持需求。</EM.LucilactinPoolDesc>
-    <EM.MilkQualityValueFactor>市价 ×{0}</EM.MilkQualityValueFactor>
-    <EM.MilkQualityLabelGood>优 {0}</EM.MilkQualityLabelGood>
-    <EM.MilkQualityLabelPoor>劣 {0}</EM.MilkQualityLabelPoor>
-    <EM.AllowAnimalMastitis>允许动物乳腺炎</EM.AllowAnimalMastitis>
-    <EM.AllowAnimalMastitisDesc>开启后，泌乳动物也会走乳腺炎判定（使用动物 MTB 乘数）。默认关闭。</EM.AllowAnimalMastitisDesc>
-    <EM.RjwSexBoostLetdown>性爱提升喷乳反射（只抬 R）</EM.RjwSexBoostLetdown>
-    <EM.RjwSexBoostLetdownDesc>性行为结束后临时提高各乳侧喷乳反射 R，不改回乳储备。需同时开启喷乳反射。</EM.RjwSexBoostLetdownDesc>
-    <EM.MilkOverflowMote>奶水溢出</EM.MilkOverflowMote>
-    <EM.FullPoolLetterTitle>需要挤奶</EM.FullPoolLetterTitle>
-    <EM.FullPoolLetterText>{0} 的奶池已满超过一天，建议挤奶以免不适或溢出。</EM.FullPoolLetterText>
-    <EM.AlertLactatingButFluidZero>泌乳期但 RJW 胸部流体倍率为 0，无法产奶；请用开发模式 =&gt; RJW：编辑部件 修复。</EM.AlertLactatingButFluidZero>
+    <MilkCum.SettingsSubtitle>预设、乳池、健康与种族挤奶表</MilkCum.SettingsSubtitle>
+    <MilkCum.SectionPresets>玩法预设（三选一）</MilkCum.SectionPresets>
+    <MilkCum.PresetsHint>单选，不是勾选。选一项即套用对应整套开关；悬停可看说明。下方其它选项仍可再手改。</MilkCum.PresetsHint>
+    <MilkCum.PresetCustomHint>当前为自定义（已手改）。再点上方某一项可重新套用预设。</MilkCum.PresetCustomHint>
+    <MilkCum.Tab.General>基础设置</MilkCum.Tab.General>
+    <MilkCum.Tab.Races>按种族</MilkCum.Tab.Races>
+    <MilkCum.Tab.Breastfeed>哺乳</MilkCum.Tab.Breastfeed>
+    <MilkCum.Tab.HealthAndRisk>健康</MilkCum.Tab.HealthAndRisk>
+    <MilkCum.Tab.IntegrationAndAdvanced>联动</MilkCum.Tab.IntegrationAndAdvanced>
+    <MilkCum.RjwNotActive>未启用 RJW（rim.job.world），联动选项不可用。</MilkCum.RjwNotActive>
+    <MilkCum.SubTab.Milk>挤奶表</MilkCum.SubTab.Milk>
+    <MilkCum.SubTab.MilkTags>乳汁标签</MilkCum.SubTab.MilkTags>
+    <MilkCum.SubTab.RaceOverrides>种族覆盖</MilkCum.SubTab.RaceOverrides>
+    <MilkCum.SubTab.Bridges>桥接</MilkCum.SubTab.Bridges>
+    <MilkCum.SubTab.Fluids>体液</MilkCum.SubTab.Fluids>
+    <MilkCum.SubTab.BreastfeedOverview>总览</MilkCum.SubTab.BreastfeedOverview>
+    <MilkCum.SubTab.Mastitis>乳腺炎</MilkCum.SubTab.Mastitis>
+    <MilkCum.SubTab.DBH>DBH</MilkCum.SubTab.DBH>
+    <MilkCum.SubTab.ToleranceOverflow>耐受与溢出</MilkCum.SubTab.ToleranceOverflow>
+    <MilkCum.SectionDesc_Mastitis>乳腺炎/堵塞：总开关决定是否启用；下方参数控制基准 MTB、满池过久与卫生的风险系数、人形/动物乘数。卫生数据来源（DBH 条 / 房间清洁度）在本页下方 DBH 区块选择。</MilkCum.SectionDesc_Mastitis>
+    <MilkCum.SectionDesc_DBH>当已安装 Dubs Bad Hygiene 时，此处可选乳腺炎/堵塞的「卫生」风险用 DBH 的卫生需求（小人卫生条）还是原版房间清洁度。勾选=用 DBH；不勾=用房间清洁度。</MilkCum.SectionDesc_DBH>
+    <MilkCum.SectionDesc_ToleranceOverflow>耐受是否影响泌乳效率、影响曲线的指数；满池溢出时生成的地面污物 Def；挤奶 AI 是否优先更满的目标。下方为池模型参考显示。</MilkCum.SectionDesc_ToleranceOverflow>
+    <MilkCum.SectionDesc_IdentityAndMenu>控制右键点击某类单位时，是否在浮动菜单中显示「给催乳素」「哺乳/吸奶」等选项。按目标的身份（机械体/殖民者/奴隶/囚犯/动物/其它）分别勾选，可减少无关菜单项。</MilkCum.SectionDesc_IdentityAndMenu>
+    <MilkCum.LifeStageBaby>婴</MilkCum.LifeStageBaby>
+    <MilkCum.LifeStageChild>幼</MilkCum.LifeStageChild>
+    <MilkCum.LifeStageAdult>成</MilkCum.LifeStageAdult>
+    <MilkCum.Milk_CanBeFedTip>允许被自动喂食：幼体始终可配；成人仅在该种族哺乳总开关开启时显示勾选，且新建成人默认不勾。与「指定」列（谁可以用我的奶）不同——那是产奶者侧白名单。</MilkCum.Milk_CanBeFedTip>
+    <MilkCum.SectionDesc_RJW>当 rim.job.world (RJW) 已启用时生效。控制泌乳与乳房尺寸、性需求、哺乳后满足、怀孕概率、性行为描述及性行为后奶池增益等联动。</MilkCum.SectionDesc_RJW>
+    <MilkCum.SectionDesc_BreastPool>第一项「泌乳期增大 RJW 乳房」控制左右池容量与流速来源（勾选=用 RJW 乳房数据，不勾=人形对称双池、左右一起增加）。下方还控制容量系数、流速倍率、剩余天数、泌乳效率与增益。多剂或更大乳房见 Docs/乳房容量模拟计算。</MilkCum.SectionDesc_BreastPool>
+    <MilkCum.RjwBreastSizeSectionHint>双池数据来源（下方为勾选项，勾选=启用）：</MilkCum.RjwBreastSizeSectionHint>
+    <MilkCum.SubTab.IdentityAndMenu>身份与菜单</MilkCum.SubTab.IdentityAndMenu>
+    <MilkCum.SubTab.RJW>RJW</MilkCum.SubTab.RJW>
+    <MilkCum.SubTab.GenesAndAdvanced>基因与高级</MilkCum.SubTab.GenesAndAdvanced>
+    <MilkCum.SubTab.BreastPool>乳房与池</MilkCum.SubTab.BreastPool>
+    <MilkCum.BreastfeedOverviewDesc>三层：①本页按种族开「谁可喂谁」；②产奶表「被喂食」管婴儿侧；③产奶表「指定」管自己手/机挤与他人吸/手/机/吃制品。工业挤奶看手/机名单，吸奶看吸奶名单。</MilkCum.BreastfeedOverviewDesc>
+    <MilkCum.LactationExtraNutritionFactor>泌乳额外饥饿：{0}（0=关闭，150=1:1，300=双倍）</MilkCum.LactationExtraNutritionFactor>
+    <MilkCum.LactatingGain>泌乳期增益（意识/操纵/移动）</MilkCum.LactatingGain>
+    <MilkCum.LactatingGainDesc>开启后药物引起的泌乳期给予意识/操纵/移动加成，下方百分比控制强度（0%～20%）。</MilkCum.LactatingGainDesc>
+    <MilkCum.LactatingGainPercent>增益偏移：{0}</MilkCum.LactatingGainPercent>
+    <MilkCum.LactatingEfficiencyMultiplier>挤奶与吸奶产出倍率：{0}</MilkCum.LactatingEfficiencyMultiplier>
+    <MilkCum.LactatingEfficiencyMultiplierDesc>挤奶或吸奶产出的平坦倍率，默认 1.0。不按 Lactating 严重度叠乘。产量流速由严重度决定。不影响池子灌满速度。</MilkCum.LactatingEfficiencyMultiplierDesc>
+    <MilkCum.ProducerRestrictionsColumnTip>顶栏：自己手挤/机挤。表：吸奶、手挤、机挤、吃制品（奶与精液共用吃制品）。与「被喂食」列（被喂者侧）不同。</MilkCum.ProducerRestrictionsColumnTip>
+    <MilkCum.MilkFullnessColumnTip>相对基础+适应容量的满度；撑大期可超过 100%（最高约 120%）。</MilkCum.MilkFullnessColumnTip>
+    <MilkCum.ProducerRestrictionsTitle>{0} 的指定</MilkCum.ProducerRestrictionsTitle>
+    <MilkCum.WhoCanSuckleFromMe>谁可以吸我的奶</MilkCum.WhoCanSuckleFromMe>
+    <MilkCum.WhoCanSuckleFromMeDefault>首次仅预填子女与伴侣到「吸奶」；清空后不回填。手挤/机挤/吃制品永不预填。吸奶候选随「设置·哺乳」。</MilkCum.WhoCanSuckleFromMeDefault>
+    <MilkCum.RestrictSelfHand>自己·手挤</MilkCum.RestrictSelfHand>
+    <MilkCum.RestrictSelfHandTip>允许自己徒手挤奶（不上挤奶台）。</MilkCum.RestrictSelfHandTip>
+    <MilkCum.RestrictSelfHandArmbinderTip>束臂带/双手受限：自己手挤不可用（底层白名单保留）。</MilkCum.RestrictSelfHandArmbinderTip>
+    <MilkCum.RestrictSelfHandLockedTip>带锁吸奶泵已关且未持配对钥匙：自己手挤不可用（底层白名单保留）。</MilkCum.RestrictSelfHandLockedTip>
+    <MilkCum.RestrictSelfMachine>自己·机挤</MilkCum.RestrictSelfMachine>
+    <MilkCum.RestrictSelfMachineTip>允许上挤奶台自挤。若同时开手挤：只去约 28 格内的台，更远则改用手。仅开机挤：全图找可达台。</MilkCum.RestrictSelfMachineTip>
+    <MilkCum.RestrictSelfMachineLockedTip>带锁吸奶泵已关且未持配对钥匙：自己机挤不可用（底层白名单保留）。</MilkCum.RestrictSelfMachineLockedTip>
+    <MilkCum.RestrictSelfMachineKeyTip>持配对钥匙可开锁自机挤。</MilkCum.RestrictSelfMachineKeyTip>
+    <MilkCum.RestrictOtherNoKeyTip>目标胸部已上锁，此人未持有配对钥匙。</MilkCum.RestrictOtherNoKeyTip>
+    <MilkCum.RestrictOtherHasKeyTip>持有配对钥匙。</MilkCum.RestrictOtherHasKeyTip>
+    <MilkCum.RestrictLockedKeepWhitelistTip>因锁具暂不可改；底层白名单条目保留。</MilkCum.RestrictLockedKeepWhitelistTip>
+    <MilkCum.RestrictUnifiedHintShort>吸/手/机/吃（吃默认空=仅自己）。悬停看全文。</MilkCum.RestrictUnifiedHintShort>
+    <MilkCum.RestrictUnifiedHintCumShort>勾选谁可吃精液制品（默认空=仅自己）。悬停看全文。</MilkCum.RestrictUnifiedHintCumShort>
+    <MilkCum.RestrictUnifiedHintBothShort>产奶列 + 谁可吃奶/精制品（默认空=仅自己）。悬停看全文。</MilkCum.RestrictUnifiedHintBothShort>
+    <MilkCum.RestrictUnifiedHint>列：吸奶（嘴）、手挤、机挤、吃制品。吃制品默认不勾（空=仅自己）；奶与精液共用。顶栏两勾管自己手挤/机挤。</MilkCum.RestrictUnifiedHint>
+    <MilkCum.RestrictUnifiedHintCum>精液制品：勾选谁可食用。默认不勾=仅自己。与奶制品共用同一名单字段。</MilkCum.RestrictUnifiedHintCum>
+    <MilkCum.RestrictUnifiedHintBoth>同时有乳房与射液生殖器：产奶列 + 奶/精共用一个吃名单。空=仅自己。</MilkCum.RestrictUnifiedHintBoth>
+    <MilkCum.RestrictColRelation>关系</MilkCum.RestrictColRelation>
+    <MilkCum.RestrictColRelationTip>相对该产主的亲属关系。子女/配偶等首次默认勾进「吸奶」（不勾手/机/吃）。</MilkCum.RestrictColRelationTip>
+    <MilkCum.RestrictRelNone>无</MilkCum.RestrictRelNone>
+    <MilkCum.RestrictColSuckle>吸奶</MilkCum.RestrictColSuckle>
+    <MilkCum.RestrictColHand>手挤</MilkCum.RestrictColHand>
+    <MilkCum.RestrictColHandTip>谁可徒手给该产主挤奶。</MilkCum.RestrictColHandTip>
+    <MilkCum.RestrictColMachine>机挤</MilkCum.RestrictColMachine>
+    <MilkCum.RestrictColMachineTip>谁可用挤奶台挤该产主。若同时勾手挤：只去产主约 28 格内的台，更远则手挤。仅勾机挤：全图找可达台。</MilkCum.RestrictColMachineTip>
+    <MilkCum.RestrictColConsume>吃制品</MilkCum.RestrictColConsume>
+    <MilkCum.RestrictColConsumeCum>吃精液</MilkCum.RestrictColConsumeCum>
+    <MilkCum.RestrictColConsumeBoth>吃奶/精</MilkCum.RestrictColConsumeBoth>
+    <MilkCum.RestrictColBothPartsTip>同时有射液生殖器：吃名单同时管奶制品与精液制品。</MilkCum.RestrictColBothPartsTip>
+    <MilkCum.RestrictFilterAll>全部</MilkCum.RestrictFilterAll>
+    <MilkCum.RestrictFilterHumanlike>人形</MilkCum.RestrictFilterHumanlike>
+    <MilkCum.RestrictFilterAnimal>动物</MilkCum.RestrictFilterAnimal>
+    <MilkCum.RestrictFilterMechanoid>机械</MilkCum.RestrictFilterMechanoid>
+    <MilkCum.RestrictFilterChecked>仅已勾选</MilkCum.RestrictFilterChecked>
+    <MilkCum.RestrictRoleColonist>殖民者</MilkCum.RestrictRoleColonist>
+    <MilkCum.RestrictRolePrisoner>囚犯</MilkCum.RestrictRolePrisoner>
+    <MilkCum.RestrictRoleSlave>奴隶</MilkCum.RestrictRoleSlave>
+    <MilkCum.RestrictColSelectAll>本列全选（当前筛选）</MilkCum.RestrictColSelectAll>
+    <MilkCum.RestrictColClearAll>本列清空（当前筛选）</MilkCum.RestrictColClearAll>
+    <MilkCum.RestrictColBulkTip>点击表头：对本列当前筛选行全选 / 清空。</MilkCum.RestrictColBulkTip>
+    <MilkCum.RestrictEmpty>无匹配单位。试试换芯片或清空搜索；或到设置·哺乳开启对应目标类型。</MilkCum.RestrictEmpty>
+    <MilkCum.RestrictColSelfHandShort>手</MilkCum.RestrictColSelfHandShort>
+    <MilkCum.RestrictColSelfMachineShort>机</MilkCum.RestrictColSelfMachineShort>
+    <MilkCum.RestrictColSelfTip>自己：手挤{0} · 机挤{1}</MilkCum.RestrictColSelfTip>
+    <MilkCum.RestrictColOn>开</MilkCum.RestrictColOn>
+    <MilkCum.RestrictColOff>关</MilkCum.RestrictColOff>
+    <MilkCum.RestrictColEmpty>空</MilkCum.RestrictColEmpty>
+    <MilkCum.RestrictColSep>·</MilkCum.RestrictColSep>
+    <MilkCum.RestrictColPartSuckle>吸{0}</MilkCum.RestrictColPartSuckle>
+    <MilkCum.RestrictColPartHand>手{0}</MilkCum.RestrictColPartHand>
+    <MilkCum.RestrictColPartMachine>机{0}</MilkCum.RestrictColPartMachine>
+    <MilkCum.RestrictColPartEat>食{0}</MilkCum.RestrictColPartEat>
+    <MilkCum.RestrictColSummaryTip>他人名单：吸{0}·手{1}·机{2}·食{3}（食空=仅自己）。点击打开指定。</MilkCum.RestrictColSummaryTip>
+    <MilkCum.RestrictColSummaryEatOnlyTip>吃制品名单 {0} 人（空=仅自己）。点击打开指定。</MilkCum.RestrictColSummaryEatOnlyTip>
+    <MilkCum.RestrictColSummaryEatOnlyCumTip>吃精液名单 {0} 人（空=仅自己）。点击打开指定。</MilkCum.RestrictColSummaryEatOnlyCumTip>
+    <MilkCum.FailNotOnMilkList>{0} 的手/机挤名单中没有你（产奶表·指定）。</MilkCum.FailNotOnMilkList>
+    <MilkCum.FailPoorMilkForBaby>劣质奶不能喂给婴儿或幼童。</MilkCum.FailPoorMilkForBaby>
+    <MilkCum.FailNoMilkingMachine>没有可达的挤奶台（该目标仅允许机挤）。</MilkCum.FailNoMilkingMachine>
+    <MilkCum.WhoCanUseMyMilkProducts>谁可以吃我的奶制品</MilkCum.WhoCanUseMyMilkProducts>
+    <MilkCum.WhoCanUseMyMilkProductsDefault>默认不勾任何人=仅自己可食用。勾选的人形可吃奶或用奶做的食物。不自动加入动物/机械。</MilkCum.WhoCanUseMyMilkProductsDefault>
+    <MilkCum.WhoCanUseMyCumProducts>谁可以吃我的精液制品</MilkCum.WhoCanUseMyCumProducts>
+    <MilkCum.WhoCanUseMyCumProductsDefault>默认不勾=仅自己。勾选的人形可食用精液或精液制品。与奶制品共用名单；不列动物/机械。</MilkCum.WhoCanUseMyCumProductsDefault>
+    <MilkCum.WhoCanUseMyBothProducts>谁可以吃我的奶/精制品</MilkCum.WhoCanUseMyBothProducts>
+    <MilkCum.WhoCanUseMyBothProductsDefault>默认不勾=仅自己。奶与精液共用同一名单。不列动物/机械。</MilkCum.WhoCanUseMyBothProductsDefault>
+    <MilkCum.ProducerRestrictionsHint>指定窗：自己手/机挤；他人吸奶/手挤/机挤/吃制品。在产奶表「指定」列打开。</MilkCum.ProducerRestrictionsHint>
+    <MilkCum.DrugRoleHint>进入泌乳期用 Prolactin / Lucilactin；已有泌乳时提高产奶量用 Galactogogues。</MilkCum.DrugRoleHint>
+    <MilkCum.AnimalAdultFemaleAlwaysLactating>动物：成年雌性常乳</MilkCum.AnimalAdultFemaleAlwaysLactating>
+    <MilkCum.MenuProlactinShow>菜单：催乳素→{0}</MilkCum.MenuProlactinShow>
+    <MilkCum.RjwBreastSize>泌乳期增大 RJW 乳房</MilkCum.RjwBreastSize>
+    <MilkCum.RjwBreastSizeDesc>开启时：池容量/流速按 RJW 乳房 Severity×系数与 Comp 流体倍率；泌乳期仅对容量虚拟 +0.15 Severity（不写回 RJW Hediff）。关闭时：仍需有乳房，但每对固定 0.5+0.5 对称双池。</MilkCum.RjwBreastSizeDesc>
+    <MilkCum.RjwBreastCapacityCoefficient>乳房容量系数：{0}</MilkCum.RjwBreastCapacityCoefficient>
+    <MilkCum.RjwBreastCapacityCoefficientDescLong>左/右池容量 = RJW 乳房 Severity × 本系数；总容量 = 左+右。系数越大池越大，灌满需时越长；默认 2 时 Severity 0.5 双乳总容量=2。详见 Docs/乳房容量模拟计算.md。</MilkCum.RjwBreastCapacityCoefficientDescLong>
+    <MilkCum.DefaultFlowMultiplierForHumanlikeDescLong>产奶流速（池单位/天）的全局倍率；与容量系数、基准天数一起决定单次剂量下的灌满时间与剩余天数。默认 2 ≈ 单次剂量约 1 游戏日灌满。</MilkCum.DefaultFlowMultiplierForHumanlikeDescLong>
+    <MilkCum.BaselineMilkDurationDays>药物泌乳基准天数：{0} 日</MilkCum.BaselineMilkDurationDays>
+    <MilkCum.BaselineMilkDurationDaysDesc>没有有效排空时，单次普通催乳素写入的回乳储备天数。默认 7。规律排空会维持泌乳，不消耗这份储备。</MilkCum.BaselineMilkDurationDaysDesc>
+    <MilkCum.BirthInducedMilkDurationDays>分娩泌乳基准天数：{0} 日</MilkCum.BirthInducedMilkDurationDays>
+    <MilkCum.BirthInducedMilkDurationDaysDesc>分娩时写入或叠加的回乳储备天数。默认 10。分娩后规律排空会维持泌乳。</MilkCum.BirthInducedMilkDurationDaysDesc>
+    <MilkCum.BreastPoolParamsHint>容量、灌满时间、剩余天数由上方参数共同决定；详见 参数联动表 与 乳房容量模拟计算。</MilkCum.BreastPoolParamsHint>
+    <MilkCum.BreastPoolParamsInToleranceHint>药物/分娩基准天数、容量与流速在「基础设置」页的乳房与池分区调节。</MilkCum.BreastPoolParamsInToleranceHint>
+    <MilkCum.EnableCumMilkPhysiologyLoop>Cum × Milk 生理闭环</MilkCum.EnableCumMilkPhysiologyLoop>
+    <MilkCum.EnableCumMilkPhysiologyLoopDesc>开启时：Cumflation/精液制品吸收期短时微促产奶与喷乳；奶池长期高压经 RJW 性欲桥缓慢推高性需求。默认开。</MilkCum.EnableCumMilkPhysiologyLoopDesc>
+    <MilkCum.EnableLactationSocial>泌乳社交与房间氛围</MilkCum.EnableLactationSocial>
+    <MilkCum.EnableLactationSocialDesc>温馨/工业房间、伴侣陪护、紧急代哺、泌乳茶话、乳腺照护、哺乳依恋与泌乳主题崩溃。默认开。</MilkCum.EnableLactationSocialDesc>
+    <MilkCum.AllowEmergencyWetNursing>允许紧急代哺</MilkCum.AllowEmergencyWetNursing>
+    <MilkCum.AllowEmergencyWetNursingDesc>婴儿生母倒地、重伤或不在图时，关系良好的其他泌乳殖民者可代喂；仍尽量尊重自动哺乳/名单规则。默认开。</MilkCum.AllowEmergencyWetNursingDesc>
+    <MilkCum.EnableMilkTheft>允许偷喝盖章奶</MilkCum.EnableMilkTheft>
+    <MilkCum.EnableMilkTheftDesc>美食家、极度饥饿或有泌乳癖好的小人，在无人看见时可能偷喝高品质盖章奶。默认开。</MilkCum.EnableMilkTheftDesc>
+    <MilkCum.RjwLustFromNursing>哺乳/吸奶增加性需求</MilkCum.RjwLustFromNursing>
+    <MilkCum.RjwLustFromNursingDesc>哺乳或刚被哺乳后，母亲与婴儿获得少量性需求满足。</MilkCum.RjwLustFromNursingDesc>
+    <MilkCum.RjwSexNeedLactatingBonus>泌乳期性需求随时间小幅提升</MilkCum.RjwSexNeedLactatingBonus>
+    <MilkCum.RjwSexNeedLactatingBonusDesc>泌乳期小人获得少量性需求加成。</MilkCum.RjwSexNeedLactatingBonusDesc>
+    <MilkCum.RjwSexSatisfactionAfterNursing>哺乳后性行为额外满足</MilkCum.RjwSexSatisfactionAfterNursing>
+    <MilkCum.RjwSexSatisfactionAfterNursingDesc>刚哺乳后不久进行性行为获得额外满足。</MilkCum.RjwSexSatisfactionAfterNursingDesc>
+    <MilkCum.RjwLactationFertility>泌乳期怀孕概率：{0}</MilkCum.RjwLactationFertility>
+    <MilkCum.RjwLactationFertilityDesc>简单和牧场：泌乳时 RJW 生育能力乘以此值（0～1），默认 85%。维持泌乳期间会进一步压低，停止维持后随回乳储备下降逐渐恢复。写实在维持期间为 5%，之后随储备下降逐渐恢复，此滑块不生效。</MilkCum.RjwLactationFertilityDesc>
+    <MilkCum.RjwLactationFertilityRealisticHint>当前生育跟随泌乳阶段，此滑块不生效。</MilkCum.RjwLactationFertilityRealisticHint>
+    <MilkCum.SectionModules>功能模块</MilkCum.SectionModules>
+    <MilkCum.SectionModulesDesc>预设会开关这些模块。关闭后，相关附属项不可用。</MilkCum.SectionModulesDesc>
+    <MilkCum.EnablePressureFactor>压力软抑制</MilkCum.EnablePressureFactor>
+    <MilkCum.EnablePressureFactorDesc>满度升高时平滑降低流速，满池时仍保留下限。</MilkCum.EnablePressureFactorDesc>
+    <MilkCum.EnableLetdownReflex>喷乳反射</MilkCum.EnableLetdownReflex>
+    <MilkCum.EnableLetdownReflexDesc>挤奶和吸奶抬高该侧喷乳反射，随后逐渐回落。</MilkCum.EnableLetdownReflexDesc>
+    <MilkCum.EnableInflammationModel>炎症</MilkCum.EnableInflammationModel>
+    <MilkCum.EnableInflammationModelDesc>按满池、伤病和卫生更新炎症，过高时触发乳腺炎。</MilkCum.EnableInflammationModelDesc>
+    <MilkCum.EnableTissueAdaptation>组织适应</MilkCum.EnableTissueAdaptation>
+    <MilkCum.EnableTissueAdaptationDesc>长期偏满时扩大容量，长期偏空时回缩。</MilkCum.EnableTissueAdaptationDesc>
+    <MilkCum.EnableMilkQuality>乳汁质量</MilkCum.EnableMilkQuality>
+    <MilkCum.EnableMilkQualityDesc>按饥饿和炎症计算奶质，并影响乳腺炎阈值、食用心情和喂养选择。</MilkCum.EnableMilkQualityDesc>
+    <MilkCum.EnableToleranceDynamic>耐受动态</MilkCum.EnableToleranceDynamic>
+    <MilkCum.EnableToleranceDynamicDesc>按泌乳强度累积耐受，并随时间回落。</MilkCum.EnableToleranceDynamicDesc>
+    <MilkCum.RjwLactatingInSexDesc>性互动中显示泌乳状态</MilkCum.RjwLactatingInSexDesc>
+    <MilkCum.RjwLactatingInSexDescDesc>泌乳期小人在 RJW 性互动中可能获得不同描述。</MilkCum.RjwLactatingInSexDescDesc>
+    <MilkCum.RjwSexAddsLactationBoost>性行为后增加奶池</MilkCum.RjwSexAddsLactationBoost>
+    <MilkCum.RjwSexAddsLactationBoostDesc>开启后，参与性行为的泌乳者会获得少量回乳储备，仅受种族倍率影响，不受耐受折扣。</MilkCum.RjwSexAddsLactationBoostDesc>
+    <MilkCum.RjwSexLactationBoostDeltaS>性行为泌乳 Δs：{0}</MilkCum.RjwSexLactationBoostDeltaS>
+    <MilkCum.UseDubsBadHygieneForMastitis>乳腺炎/堵塞使用 DBH 卫生需求</MilkCum.UseDubsBadHygieneForMastitis>
+    <MilkCum.UseDubsBadHygieneForMastitisDesc>开启时，Dubs Bad Hygiene 的卫生需求过低会提高乳腺炎/堵塞风险；关闭则改用房间清洁度。若找不到 Hygiene NeedDef，会自动回退房间清洁度。</MilkCum.UseDubsBadHygieneForMastitisDesc>
+    <MilkCum.DbhActiveSource>当前卫生数据源：{0}</MilkCum.DbhActiveSource>
+    <MilkCum.DbhSource_Need>DBH 卫生条</MilkCum.DbhSource_Need>
+    <MilkCum.DbhSource_Room>房间清洁度</MilkCum.DbhSource_Room>
+    <MilkCum.DbhSource_FallbackRoom>房间清洁度（未找到 DBH NeedDef）</MilkCum.DbhSource_FallbackRoom>
+    <MilkCum.DbhNeedMissingHint>未找到 Hygiene NeedDef — 即使勾选联动，乳腺炎卫生仍按房间清洁度计算。</MilkCum.DbhNeedMissingHint>
+    <MilkCum.DbhMtbHygieneThresholdHint>说明：简单乳腺炎 MTB 仅在卫生风险 ≥ 0.4 时计入；写实炎症模型用连续卫生值。满池对炎症 I 的压力项：仅在连续满池约 1 日未挤后才累积。</MilkCum.DbhMtbHygieneThresholdHint>
+    <MilkCum.AllowMastitis>允许乳腺炎/堵塞风险</MilkCum.AllowMastitis>
+    <MilkCum.AllowMastitisDesc>关闭后，满池、卫生或受伤不再触发乳腺炎。</MilkCum.AllowMastitisDesc>
+    <MilkCum.MastitisBaseMtbDays>乳腺炎基准 MTB（天）：{0}</MilkCum.MastitisBaseMtbDays>
+    <MilkCum.OverFullnessRiskMultiplier>满池过久风险系数：{0}</MilkCum.OverFullnessRiskMultiplier>
+    <MilkCum.HygieneRiskMultiplier>卫生风险系数：{0}</MilkCum.HygieneRiskMultiplier>
+    <MilkCum.MastitisMtbDaysMultiplierHumanlike>人形乳腺炎 MTB 乘数：{0}</MilkCum.MastitisMtbDaysMultiplierHumanlike>
+    <MilkCum.MastitisMtbDaysMultiplierHumanlikeDesc>人形小人的乳腺炎基准 MTB 乘数。&gt;1 表示乳腺炎更少发生。</MilkCum.MastitisMtbDaysMultiplierHumanlikeDesc>
+    <MilkCum.MastitisMtbDaysMultiplierAnimal>动物乳腺炎 MTB 乘数：{0}</MilkCum.MastitisMtbDaysMultiplierAnimal>
+    <MilkCum.MastitisMtbDaysMultiplierAnimalDesc>非人形（动物）的乳腺炎基准 MTB 乘数。在启用动物乳腺炎时使用。</MilkCum.MastitisMtbDaysMultiplierAnimalDesc>
+    <MilkCum.AllowToleranceAffectMilk>耐受影响泌乳效率</MilkCum.AllowToleranceAffectMilk>
+    <MilkCum.AllowToleranceAffectMilkDesc>关闭后，催乳素耐受不折扣服药写入的回乳储备天数（E_tol = 1）。</MilkCum.AllowToleranceAffectMilkDesc>
+    <MilkCum.ToleranceFlowImpactExponent>耐受影响指数：{0}</MilkCum.ToleranceFlowImpactExponent>
+    <MilkCum.OverflowFilthSection>溢出污物</MilkCum.OverflowFilthSection>
+    <MilkCum.OverflowFilthDefName>满池溢出时生成的地面污物 Def 名称</MilkCum.OverflowFilthDefName>
+    <MilkCum.BaselineMilkDurationReference>参考：药物回乳储备 {0} 天，分娩储备 {1} 天。</MilkCum.BaselineMilkDurationReference>
+    <MilkCum.AiPreferHighFullnessTargets>挤奶时优先满度更高的目标</MilkCum.AiPreferHighFullnessTargets>
+    <MilkCum.AiPreferHighFullnessTargetsDesc>开启时，殖民者会优先挤满度更高的小人（降低溢出风险）。</MilkCum.AiPreferHighFullnessTargetsDesc>
+    <MilkCum.RaceOverridesSection>种族覆盖（白名单 / 黑名单）</MilkCum.RaceOverridesSection>
+    <MilkCum.RaceCanAlwaysLactate>视为可产奶的种族（defName，逗号分隔）</MilkCum.RaceCanAlwaysLactate>
+    <MilkCum.RaceCannotLactate>视为不可产奶的种族（defName，逗号分隔）</MilkCum.RaceCannotLactate>
+    <MilkCum.DefaultFlowMultiplierForHumanlike>流速倍率：{0}</MilkCum.DefaultFlowMultiplierForHumanlike>
+    <MilkCum.DevModeLactationPanel>泌乳状态（开发模式，选中小人）</MilkCum.DevModeLactationPanel>
+    <MilkCum.DevModeNoPawnSelected>未选中小人。在游戏中选中一名小人可查看 L、左/右池、E、卫生风险、溢出累计。</MilkCum.DevModeNoPawnSelected>
+    <MilkCum.DevModeNotLactating>{0} 未处于泌乳期（无本模泌乳 hediff）。</MilkCum.DevModeNotLactating>
+    <MilkCum.DevModeNoGame>未在游戏中。请载入存档后再查看选中小人的泌乳信息。</MilkCum.DevModeNoGame>
+    <MilkCum.PresetSimple>简单</MilkCum.PresetSimple>
+    <MilkCum.PresetSimpleDesc>推荐默认。双池泌乳照常；关掉复杂写实（压力、喷乳、炎症等）和额外心情。适合先玩起来。</MilkCum.PresetSimpleDesc>
+    <MilkCum.PresetSimpleApplied>已应用「简单」预设。</MilkCum.PresetSimpleApplied>
+    <MilkCum.PresetRealistic>写实</MilkCum.PresetRealistic>
+    <MilkCum.PresetRealisticDesc>打开完整泌乳写实：压力、喷乳反射、炎症、组织适应、奶质量、耐受等。适合想精细模拟时。</MilkCum.PresetRealisticDesc>
+    <MilkCum.PresetRealisticApplied>已应用「写实」预设。</MilkCum.PresetRealisticApplied>
+    <MilkCum.PresetRanch>牧场</MilkCum.PresetRanch>
+    <MilkCum.PresetRanchDesc>工业挤奶向：系统保持简单，但优先挤满池目标，并允许动物乳腺炎。适合挤奶台/管道玩法。</MilkCum.PresetRanchDesc>
+    <MilkCum.PresetRanchApplied>已应用「牧场」预设。</MilkCum.PresetRanchApplied>
+    <MilkCum.AlertNearOverflowLabel>奶池濒临溢出</MilkCum.AlertNearOverflowLabel>
+    <MilkCum.AlertNearOverflowDesc>下列小人奶池接近撑满、已胀满或乳腺炎风险偏高，请尽快挤奶、改善卫生或治疗。</MilkCum.AlertNearOverflowDesc>
+    <MilkCum.AlertPipeDisconnectedLabel>挤奶台未接通管道</MilkCum.AlertPipeDisconnectedLabel>
+    <MilkCum.AlertPipeDisconnectedDesc>殖民地有泌乳动物，但下列挤奶台未接到牛奶管网储存。接通后动物奶可进管道。</MilkCum.AlertPipeDisconnectedDesc>
+    <MilkCum.ProlactinPoolDesc>提高泌乳严重度，并增加回乳储备（回乳储备受耐受 E_tol 折扣）。规律排空会维持泌乳。本身不会给予永久泌乳。作为化学品仍会叠加耐受/成瘾。</MilkCum.ProlactinPoolDesc>
+    <MilkCum.LucilactinPoolDesc>催乳素基础药效的 4 倍。高剂量、更长回乳储备，且不受耐受折扣。直接成瘾，需定期服用以维持需求。</MilkCum.LucilactinPoolDesc>
+    <MilkCum.MilkQualityValueFactor>市价 ×{0}</MilkCum.MilkQualityValueFactor>
+    <MilkCum.MilkQualityLabelGood>优 {0}</MilkCum.MilkQualityLabelGood>
+    <MilkCum.MilkQualityLabelPoor>劣 {0}</MilkCum.MilkQualityLabelPoor>
+    <MilkCum.AllowAnimalMastitis>允许动物乳腺炎</MilkCum.AllowAnimalMastitis>
+    <MilkCum.AllowAnimalMastitisDesc>开启后，泌乳动物也会走乳腺炎判定（使用动物 MTB 乘数）。默认关闭。</MilkCum.AllowAnimalMastitisDesc>
+    <MilkCum.RjwSexBoostLetdown>性爱提升喷乳反射（只抬 R）</MilkCum.RjwSexBoostLetdown>
+    <MilkCum.RjwSexBoostLetdownDesc>性行为结束后临时提高各乳侧喷乳反射 R，不改回乳储备。需同时开启喷乳反射。</MilkCum.RjwSexBoostLetdownDesc>
+    <MilkCum.MilkOverflowMote>奶水溢出</MilkCum.MilkOverflowMote>
+    <MilkCum.FullPoolLetterTitle>需要挤奶</MilkCum.FullPoolLetterTitle>
+    <MilkCum.FullPoolLetterText>{0} 的奶池已满超过一天，建议挤奶以免不适或溢出。</MilkCum.FullPoolLetterText>
+    <MilkCum.AlertLactatingButFluidZero>泌乳期但 RJW 胸部流体倍率为 0，无法产奶；请用开发模式 =&gt; RJW：编辑部件 修复。</MilkCum.AlertLactatingButFluidZero>
     <!-- 水池模型 hediff 悬停 -->
-    <EM.PoolRemainingDays>剩余天数</EM.PoolRemainingDays>
-    <EM.ItemProducer>产主：{0}</EM.ItemProducer>
-    <EM.ItemAllowedConsumersOwnerOnly>允许使用：仅产主本人</EM.ItemAllowedConsumersOwnerOnly>
-    <EM.ItemAllowedConsumers>允许使用：{0}</EM.ItemAllowedConsumers>
-    <EM.LactatingStateProducing>产奶中</EM.LactatingStateProducing>
-    <EM.LactatingStateStretching>撑大中</EM.LactatingStateStretching>
-    <EM.LactatingStateFullShrinking>池满回缩中（吸收补充饱食度）</EM.LactatingStateFullShrinking>
-    <EM.LactatingStateFull>池满（建议挤奶）</EM.LactatingStateFull>
-    <EM.MilkFlowDrive>驱动</EM.MilkFlowDrive>
-    <EM.MilkFlowHunger>饥饿</EM.MilkFlowHunger>
-    <EM.MilkFlowConditions>状态</EM.MilkFlowConditions>
-    <EM.MilkFlowGenes>基因</EM.MilkFlowGenes>
-    <EM.MilkFlowSetting>设置</EM.MilkFlowSetting>
-    <EM.MilkFlowMenstruation>周期</EM.MilkFlowMenstruation>
-    <EM.MilkFlowGonadz>雌激素</EM.MilkFlowGonadz>
-    <EM.MilkFlowEnvironment>环境</EM.MilkFlowEnvironment>
-    <EM.MilkFlowPressure>压力</EM.MilkFlowPressure>
-    <EM.MilkFlowLetdown>喷乳反射</EM.MilkFlowLetdown>
-    <EM.MilkFlowFactorItem>{0}×{1}</EM.MilkFlowFactorItem>
-    <EM.ReabsorbNutritionEnabled>回缩时吸收营养（补充饱食度）</EM.ReabsorbNutritionEnabled>
-    <EM.ReabsorbNutritionEfficiencyLabel>回缩吸收效率：{0}</EM.ReabsorbNutritionEfficiencyLabel>
-    <EM.PoolLeftBreast>左乳</EM.PoolLeftBreast>
-    <EM.PoolRightBreast>右乳</EM.PoolRightBreast>
-    <EM.PoolEfficiencyFactorsBracket>（{0}）</EM.PoolEfficiencyFactorsBracket>
-    <EM.PoolBreastCompactMilk>奶池：{0} / {1}（{2}）· 上限 {3}</EM.PoolBreastCompactMilk>
-    <EM.PoolBreastCompactFlow>流速：{0} / 天</EM.PoolBreastCompactFlow>
-    <EM.PoolBreastCompactSide>{0}：{1} / {2}（{3}）· {4}/天</EM.PoolBreastCompactSide>
-    <EM.PoolBreastDevModeOnly>只有 DevMode 才显示</EM.PoolBreastDevModeOnly>
-    <EM.MilkFlowBreastVolume>乳房体积</EM.MilkFlowBreastVolume>
-    <EM.MilkFlowFactorLine>{0} ×{1}</EM.MilkFlowFactorLine>
-    <EM.PoolBreastLabelSuffix>：</EM.PoolBreastLabelSuffix>
-    <EM.MilkQuality>乳汁质量：{0}</EM.MilkQuality>
-    <EM.ColostrumLabel>初乳 {0}</EM.ColostrumLabel>
-    <EM.ColostrumInspect>初乳（产后窗口）</EM.ColostrumInspect>
-    <EM.MilkingModeNormal>挤奶：标准</EM.MilkingModeNormal>
-    <EM.MilkingModeGentle>挤奶：温和</EM.MilkingModeGentle>
-    <EM.MilkingModeForce>挤奶：强力</EM.MilkingModeForce>
-    <EM.MilkingModeDesc>循环：标准 → 温和 → 强力。温和：较慢、略少产、缓解炎症、喷乳更强。强力：较快、略多产、抬炎症、喷乳较弱。</EM.MilkingModeDesc>
-    <EM.PortablePumpStored>吸奶缓冲：{0}</EM.PortablePumpStored>
-    <EM.PortablePumpStoredBySide>分侧：{0}</EM.PortablePumpStoredBySide>
-    <EM.PortablePumpSideL>左 {0}</EM.PortablePumpSideL>
-    <EM.PortablePumpSideR>右 {0}</EM.PortablePumpSideR>
-    <EM.PortablePumpOn>吸奶器：开</EM.PortablePumpOn>
-    <EM.PortablePumpOff>吸奶器：关</EM.PortablePumpOff>
-    <EM.PortablePumpToggleDesc>切换便携泵。穿戴者自行开关，无权限门。开着会持续抽吸——没奶也空吸促泌。满 1 份优先进背包。</EM.PortablePumpToggleDesc>
-    <EM.PortablePumpLockedToggleDesc>带锁泵：须持配对钥匙才能开关。开→持续抽/空吸促泌；关→胸部密封（拦一切吸/挤），涨奶风险。</EM.PortablePumpLockedToggleDesc>
-    <EM.PortablePumpNeedKeyOperator>需要已选中（或穿戴者本人）持配对钥匙的人。</EM.PortablePumpNeedKeyOperator>
-    <EM.PortablePumpToggleDenied>无法切换此吸奶泵。</EM.PortablePumpToggleDenied>
-    <EM.PortablePumpOffConsequence>泵已关闭：不抽奶——涨奶 / 乳腺炎 / 回奶风险上升。</EM.PortablePumpOffConsequence>
-    <EM.PortablePumpLockedOffSeal>带锁泵已关：胸部密封——须持钥开泵或临时开锁才能吸/挤。</EM.PortablePumpLockedOffSeal>
-    <EM.PortablePumpEmptySuck>空吸中：刺激喷乳并促泌。</EM.PortablePumpEmptySuck>
-    <EM.PortableCumPumpStored>吸精缓冲：{0}</EM.PortableCumPumpStored>
-    <EM.PortableCumPumpOn>吸精泵：开</EM.PortableCumPumpOn>
-    <EM.PortableCumPumpOff>吸精泵：关</EM.PortableCumPumpOff>
-    <EM.PortableCumPumpToggleDesc>切换便携吸精泵。穿戴者自行开关，无权限门。开着按阴茎精液产能缓慢装瓶进背包。</EM.PortableCumPumpToggleDesc>
-    <EM.PortableCumPumpLockedToggleDesc>带锁吸精泵：须持配对钥匙才能开关。开→抽阴茎精液；关→与贞操带同级封精；持钥可临时开锁接触（不必开泵）。</EM.PortableCumPumpLockedToggleDesc>
-    <EM.PortableCumPumpNeedKeyOperator>需要已选中（或穿戴者本人）持配对钥匙的人。</EM.PortableCumPumpNeedKeyOperator>
-    <EM.PortableCumPumpToggleDenied>无法切换此吸精泵。</EM.PortableCumPumpToggleDenied>
-    <EM.PortableCumPumpOffConsequence>泵已关闭：不抽——精液积蓄至高潮。</EM.PortableCumPumpOffConsequence>
-    <EM.PortableCumPumpLockedOffSeal>带锁吸精泵已关：生殖器密封（与贞操带同）——持钥可临时开锁，或开泵。</EM.PortableCumPumpLockedOffSeal>
-    <EM.PortableCumPumpEmptySuck>空吸中：无可抽精液。</EM.PortableCumPumpEmptySuck>
-    <EM.PortableCumPumpBlockedByChastity>被其它生殖器贞操锁具阻断。</EM.PortableCumPumpBlockedByChastity>
-    <EM.PortableVaginaPumpStored>吸阴缓冲：{0}</EM.PortableVaginaPumpStored>
-    <EM.PortableVaginaPumpOn>吸阴泵：开</EM.PortableVaginaPumpOn>
-    <EM.PortableVaginaPumpOff>吸阴泵：关</EM.PortableVaginaPumpOff>
-    <EM.PortableVaginaPumpToggleDesc>切换便携吸阴泵。穿戴者自行开关，无权限门。开着缓慢抽取阴道妹汁并装瓶进背包。</EM.PortableVaginaPumpToggleDesc>
-    <EM.PortableVaginaPumpLockedToggleDesc>带锁吸阴泵：须持配对钥匙才能开关。开→抽妹汁；关→与贞操带同级封阴；持钥可临时开锁接触（不必开泵）。</EM.PortableVaginaPumpLockedToggleDesc>
-    <EM.PortableVaginaPumpNeedKeyOperator>需要已选中（或穿戴者本人）持配对钥匙的人。</EM.PortableVaginaPumpNeedKeyOperator>
-    <EM.PortableVaginaPumpToggleDenied>无法切换此吸阴泵。</EM.PortableVaginaPumpToggleDenied>
-    <EM.PortableVaginaPumpOffConsequence>泵已关闭：不抽——妹汁积蓄至高潮/渗漏。</EM.PortableVaginaPumpOffConsequence>
-    <EM.PortableVaginaPumpLockedOffSeal>带锁吸阴泵已关：生殖器密封（与贞操带同）——持钥可临时开锁，或开泵。</EM.PortableVaginaPumpLockedOffSeal>
-    <EM.PortableVaginaPumpEmptySuck>空吸中：无可抽妹汁。</EM.PortableVaginaPumpEmptySuck>
-    <EM.PortableVaginaPumpBlockedByChastity>被其它生殖器贞操锁具阻断。</EM.PortableVaginaPumpBlockedByChastity>
-    <EM.PortableGenitalPumpReservoir>库存：{0} / {1}</EM.PortableGenitalPumpReservoir>
+    <MilkCum.PoolRemainingDays>剩余天数</MilkCum.PoolRemainingDays>
+    <MilkCum.ItemProducer>产主：{0}</MilkCum.ItemProducer>
+    <MilkCum.ItemAllowedConsumersOwnerOnly>允许使用：仅产主本人</MilkCum.ItemAllowedConsumersOwnerOnly>
+    <MilkCum.ItemAllowedConsumers>允许使用：{0}</MilkCum.ItemAllowedConsumers>
+    <MilkCum.LactatingStateProducing>产奶中</MilkCum.LactatingStateProducing>
+    <MilkCum.LactatingStateStretching>撑大中</MilkCum.LactatingStateStretching>
+    <MilkCum.LactatingStateFullShrinking>池满回缩中（吸收补充饱食度）</MilkCum.LactatingStateFullShrinking>
+    <MilkCum.LactatingStateFull>池满（建议挤奶）</MilkCum.LactatingStateFull>
+    <MilkCum.MilkFlowDrive>驱动</MilkCum.MilkFlowDrive>
+    <MilkCum.MilkFlowHunger>饥饿</MilkCum.MilkFlowHunger>
+    <MilkCum.MilkFlowConditions>状态</MilkCum.MilkFlowConditions>
+    <MilkCum.MilkFlowGenes>基因</MilkCum.MilkFlowGenes>
+    <MilkCum.MilkFlowSetting>设置</MilkCum.MilkFlowSetting>
+    <MilkCum.MilkFlowMenstruation>周期</MilkCum.MilkFlowMenstruation>
+    <MilkCum.MilkFlowGonadz>雌激素</MilkCum.MilkFlowGonadz>
+    <MilkCum.MilkFlowEnvironment>环境</MilkCum.MilkFlowEnvironment>
+    <MilkCum.MilkFlowPressure>压力</MilkCum.MilkFlowPressure>
+    <MilkCum.MilkFlowLetdown>喷乳反射</MilkCum.MilkFlowLetdown>
+    <MilkCum.MilkFlowFactorItem>{0}×{1}</MilkCum.MilkFlowFactorItem>
+    <MilkCum.ReabsorbNutritionEnabled>回缩时吸收营养（补充饱食度）</MilkCum.ReabsorbNutritionEnabled>
+    <MilkCum.ReabsorbNutritionEfficiencyLabel>回缩吸收效率：{0}</MilkCum.ReabsorbNutritionEfficiencyLabel>
+    <MilkCum.PoolLeftBreast>左乳</MilkCum.PoolLeftBreast>
+    <MilkCum.PoolRightBreast>右乳</MilkCum.PoolRightBreast>
+    <MilkCum.PoolEfficiencyFactorsBracket>（{0}）</MilkCum.PoolEfficiencyFactorsBracket>
+    <MilkCum.PoolBreastCompactMilk>奶池：{0} / {1}（{2}）· 上限 {3}</MilkCum.PoolBreastCompactMilk>
+    <MilkCum.PoolBreastCompactFlow>流速：{0} / 天</MilkCum.PoolBreastCompactFlow>
+    <MilkCum.PoolBreastCompactSide>{0}：{1} / {2}（{3}）· {4}/天</MilkCum.PoolBreastCompactSide>
+    <MilkCum.PoolBreastDevModeOnly>只有 DevMode 才显示</MilkCum.PoolBreastDevModeOnly>
+    <MilkCum.MilkFlowBreastVolume>乳房体积</MilkCum.MilkFlowBreastVolume>
+    <MilkCum.MilkFlowFactorLine>{0} ×{1}</MilkCum.MilkFlowFactorLine>
+    <MilkCum.PoolBreastLabelSuffix>：</MilkCum.PoolBreastLabelSuffix>
+    <MilkCum.MilkQuality>乳汁质量：{0}</MilkCum.MilkQuality>
+    <MilkCum.ColostrumLabel>初乳 {0}</MilkCum.ColostrumLabel>
+    <MilkCum.ColostrumInspect>初乳（产后窗口）</MilkCum.ColostrumInspect>
+    <MilkCum.MilkingModeNormal>挤奶：标准</MilkCum.MilkingModeNormal>
+    <MilkCum.MilkingModeGentle>挤奶：温和</MilkCum.MilkingModeGentle>
+    <MilkCum.MilkingModeForce>挤奶：强力</MilkCum.MilkingModeForce>
+    <MilkCum.MilkingModeDesc>循环：标准 → 温和 → 强力。温和：较慢、略少产、缓解炎症、喷乳更强。强力：较快、略多产、抬炎症、喷乳较弱。</MilkCum.MilkingModeDesc>
+    <MilkCum.PortablePumpStored>吸奶缓冲：{0}</MilkCum.PortablePumpStored>
+    <MilkCum.PortablePumpStoredBySide>分侧：{0}</MilkCum.PortablePumpStoredBySide>
+    <MilkCum.PortablePumpSideL>左 {0}</MilkCum.PortablePumpSideL>
+    <MilkCum.PortablePumpSideR>右 {0}</MilkCum.PortablePumpSideR>
+    <MilkCum.PortablePumpOn>吸奶器：开</MilkCum.PortablePumpOn>
+    <MilkCum.PortablePumpOff>吸奶器：关</MilkCum.PortablePumpOff>
+    <MilkCum.PortablePumpToggleDesc>切换便携泵。穿戴者自行开关，无权限门。开着会持续抽吸——没奶也空吸促泌。满 1 份优先进背包。</MilkCum.PortablePumpToggleDesc>
+    <MilkCum.PortablePumpLockedToggleDesc>带锁泵：须持配对钥匙才能开关。开→持续抽/空吸促泌；关→胸部密封（拦一切吸/挤），涨奶风险。</MilkCum.PortablePumpLockedToggleDesc>
+    <MilkCum.PortablePumpNeedKeyOperator>需要已选中（或穿戴者本人）持配对钥匙的人。</MilkCum.PortablePumpNeedKeyOperator>
+    <MilkCum.PortablePumpToggleDenied>无法切换此吸奶泵。</MilkCum.PortablePumpToggleDenied>
+    <MilkCum.PortablePumpOffConsequence>泵已关闭：不抽奶——涨奶 / 乳腺炎 / 回奶风险上升。</MilkCum.PortablePumpOffConsequence>
+    <MilkCum.PortablePumpLockedOffSeal>带锁泵已关：胸部密封——须持钥开泵或临时开锁才能吸/挤。</MilkCum.PortablePumpLockedOffSeal>
+    <MilkCum.PortablePumpEmptySuck>空吸中：刺激喷乳并促泌。</MilkCum.PortablePumpEmptySuck>
+    <MilkCum.PortableCumPumpStored>吸精缓冲：{0}</MilkCum.PortableCumPumpStored>
+    <MilkCum.PortableCumPumpOn>吸精泵：开</MilkCum.PortableCumPumpOn>
+    <MilkCum.PortableCumPumpOff>吸精泵：关</MilkCum.PortableCumPumpOff>
+    <MilkCum.PortableCumPumpToggleDesc>切换便携吸精泵。穿戴者自行开关，无权限门。开着按阴茎精液产能缓慢装瓶进背包。</MilkCum.PortableCumPumpToggleDesc>
+    <MilkCum.PortableCumPumpLockedToggleDesc>带锁吸精泵：须持配对钥匙才能开关。开→抽阴茎精液；关→与贞操带同级封精；持钥可临时开锁接触（不必开泵）。</MilkCum.PortableCumPumpLockedToggleDesc>
+    <MilkCum.PortableCumPumpNeedKeyOperator>需要已选中（或穿戴者本人）持配对钥匙的人。</MilkCum.PortableCumPumpNeedKeyOperator>
+    <MilkCum.PortableCumPumpToggleDenied>无法切换此吸精泵。</MilkCum.PortableCumPumpToggleDenied>
+    <MilkCum.PortableCumPumpOffConsequence>泵已关闭：不抽——精液积蓄至高潮。</MilkCum.PortableCumPumpOffConsequence>
+    <MilkCum.PortableCumPumpLockedOffSeal>带锁吸精泵已关：生殖器密封（与贞操带同）——持钥可临时开锁，或开泵。</MilkCum.PortableCumPumpLockedOffSeal>
+    <MilkCum.PortableCumPumpEmptySuck>空吸中：无可抽精液。</MilkCum.PortableCumPumpEmptySuck>
+    <MilkCum.PortableCumPumpBlockedByChastity>被其它生殖器贞操锁具阻断。</MilkCum.PortableCumPumpBlockedByChastity>
+    <MilkCum.PortableVaginaPumpStored>吸阴缓冲：{0}</MilkCum.PortableVaginaPumpStored>
+    <MilkCum.PortableVaginaPumpOn>吸阴泵：开</MilkCum.PortableVaginaPumpOn>
+    <MilkCum.PortableVaginaPumpOff>吸阴泵：关</MilkCum.PortableVaginaPumpOff>
+    <MilkCum.PortableVaginaPumpToggleDesc>切换便携吸阴泵。穿戴者自行开关，无权限门。开着缓慢抽取阴道妹汁并装瓶进背包。</MilkCum.PortableVaginaPumpToggleDesc>
+    <MilkCum.PortableVaginaPumpLockedToggleDesc>带锁吸阴泵：须持配对钥匙才能开关。开→抽妹汁；关→与贞操带同级封阴；持钥可临时开锁接触（不必开泵）。</MilkCum.PortableVaginaPumpLockedToggleDesc>
+    <MilkCum.PortableVaginaPumpNeedKeyOperator>需要已选中（或穿戴者本人）持配对钥匙的人。</MilkCum.PortableVaginaPumpNeedKeyOperator>
+    <MilkCum.PortableVaginaPumpToggleDenied>无法切换此吸阴泵。</MilkCum.PortableVaginaPumpToggleDenied>
+    <MilkCum.PortableVaginaPumpOffConsequence>泵已关闭：不抽——妹汁积蓄至高潮/渗漏。</MilkCum.PortableVaginaPumpOffConsequence>
+    <MilkCum.PortableVaginaPumpLockedOffSeal>带锁吸阴泵已关：生殖器密封（与贞操带同）——持钥可临时开锁，或开泵。</MilkCum.PortableVaginaPumpLockedOffSeal>
+    <MilkCum.PortableVaginaPumpEmptySuck>空吸中：无可抽妹汁。</MilkCum.PortableVaginaPumpEmptySuck>
+    <MilkCum.PortableVaginaPumpBlockedByChastity>被其它生殖器贞操锁具阻断。</MilkCum.PortableVaginaPumpBlockedByChastity>
+    <MilkCum.PortableGenitalPumpReservoir>库存：{0} / {1}</MilkCum.PortableGenitalPumpReservoir>
     <!-- 精简悬停（哺乳期 / 饱食度） -->
-    <EM.TipFlow>流速：{0} / 天</EM.TipFlow>
-    <EM.TipFlowFull>流速：0（池满）</EM.TipFlowFull>
-    <EM.TipFlowFullReabsorb>流速：0（池满）· 回缩 +{0}/天</EM.TipFlowFullReabsorb>
-    <EM.TipHungerFilling>耗粮：−{0}/天（灌满中）· 满池约 {1} 营养</EM.TipHungerFilling>
-    <EM.TipHungerFull>耗粮：0（池满）· 满池约 {0} 营养</EM.TipHungerFull>
-    <EM.TipHungerFillOnly>满池约 {0} 营养</EM.TipHungerFillOnly>
-    <EM.TipCycle>周期：{0}</EM.TipCycle>
-    <EM.TipCycleDose>周期：{0} · ≈{1} 剂</EM.TipCycleDose>
-    <EM.TipCycleDoseTol>周期：{0} · ≈{1} 剂（耐受效用 {2}）</EM.TipCycleDoseTol>
-    <EM.TipCycleAbsorb>周期：{0} · 吸收剩 {1} 小时</EM.TipCycleAbsorb>
-    <EM.TipCycleDoseAbsorb>周期：{0} · ≈{1} 剂 · 吸收剩 {2} 小时</EM.TipCycleDoseAbsorb>
-    <EM.TipCycleDoseTolAbsorb>周期：{0} · ≈{1} 剂（耐受效用 {2}）· 吸收剩 {3} 小时</EM.TipCycleDoseTolAbsorb>
-    <EM.TipStateStorage>状态：{0} · {1} / {2}（{3}）</EM.TipStateStorage>
-    <EM.TipCapAdapt>上限：{0}（适应 +{1}）</EM.TipCapAdapt>
-    <EM.TipCapStretch>上限：{0}</EM.TipCapStretch>
-    <EM.TipFlowEta>流速：{0} / 天 · 约 {1} 至满池</EM.TipFlowEta>
-    <EM.TipFlowMods>修正：{0}</EM.TipFlowMods>
-    <EM.TipProductShort>产物：{0} ×{1}</EM.TipProductShort>
-    <EM.TipQualityShort>质量：{0}</EM.TipQualityShort>
-    <EM.TipEtaDays>{0} 天</EM.TipEtaDays>
-    <EM.TipEtaHours>{0} 小时</EM.TipEtaHours>
-    <EM.TipMechEnergy>耗能：{0} / 天</EM.TipMechEnergy>
-    <EM.TipLabelDaysFullness>{0}天 · {1}</EM.TipLabelDaysFullness>
-    <EM.TipMaintained>维持中 · 停排后 {0} 天</EM.TipMaintained>
-    <EM.TipYield>产量 ×{0}（严重度 {1}）</EM.TipYield>
-    <EM.TipLabelPermFullness>{0} · {1}</EM.TipLabelPermFullness>
-    <EM.TipModHunger>饥饿</EM.TipModHunger>
-    <EM.TipModLetdown>喷乳</EM.TipModLetdown>
-    <EM.TipModPressure>压迫</EM.TipModPressure>
-    <EM.TipModConditions>状态</EM.TipModConditions>
-    <EM.TipModGenes>基因</EM.TipModGenes>
-    <EM.TipModMenstruation>经期</EM.TipModMenstruation>
-    <EM.TipModGonadz>雌激素</EM.TipModGonadz>
-    <EM.TipModEnvironment>环境</EM.TipModEnvironment>
-    <EM.TipModItem>{0}×{1}</EM.TipModItem>
-    <EM.FoodTipLactationCompactFilling>泌乳耗粮 −{0}/天（灌满中）· 满池约 {1} 营养</EM.FoodTipLactationCompactFilling>
-    <EM.FoodTipLactationCompactFull>泌乳耗粮 0（池满）· 满池约 {0} 营养</EM.FoodTipLactationCompactFull>
-    <EM.FoodTipLactationCompactIdle>泌乳 · 满池约 {0} 营养</EM.FoodTipLactationCompactIdle>
-    <EM.FoodTipLactationReabsorbShort>回缩 +{0}/天</EM.FoodTipLactationReabsorbShort>
-    <EM.AbsorptionDelayRemaining>剩余时间：{0}</EM.AbsorptionDelayRemaining>
-    <EM.AbsorptionDelayMinutes>{0} 分钟</EM.AbsorptionDelayMinutes>
-    <EM.AbsorptionDelayHours>{0} 小时</EM.AbsorptionDelayHours>
-    <EM.Milk_SealCumTip>是否塞住，防止精液自然泄漏。仅人形成人且有阴道时显示。</EM.Milk_SealCumTip>
-    <EM.Milk_SealCumChastityTip>生殖器已密封（贞操带或关闭的带锁吸精/吸阴泵）：强制封堵漏精，玩家「塞住」开关不可用。</EM.Milk_SealCumChastityTip>
-    <EM.Milk_AllowDeflateTip>是否允许该小人去做泄精 Job（泄到清洁设施/随地）。关则不会自动泄精。</EM.Milk_AllowDeflateTip>
-    <EM.Milk_AllowDeflateChastityTip>生殖器已密封（贞操带或关闭的带锁吸精/吸阴泵）：无法泄精，玩家「允许泄精」开关不可用。</EM.Milk_AllowDeflateChastityTip>
-    <EM.SectionDesc_OptionalBridges>可选模组桥接</EM.SectionDesc_OptionalBridges>
-    <EM.SectionDesc_OptionalBridgesDesc>软联动 Privacy Please、月经、Sexperience、Quirks、DBH 温泉。默认开；未装对应模组时自动空操作。</EM.SectionDesc_OptionalBridgesDesc>
-    <EM.EnableMilkingPrivacyBridge>挤奶隐私（Privacy Please）</EM.EnableMilkingPrivacyBridge>
-    <EM.EnableMilkingPrivacyBridgeDesc>挤奶过程中周期性对泌乳者做 Privacy Please 目击检查。</EM.EnableMilkingPrivacyBridgeDesc>
-    <EM.EnableMenstruationFlowBridge>月经周期流速桥</EM.EnableMenstruationFlowBridge>
-    <EM.EnableMenstruationFlowBridgeDesc>周期阶段轻微调整流速（雌激素或孕激素偏高时略降，出血和恢复期回到基准）。需 RJW Menstruation。</EM.EnableMenstruationFlowBridgeDesc>
-    <EM.EnableMenstruationMilkBridge>月经挤奶 UI / 乳头桥</EM.EnableMenstruationMilkBridge>
-    <EM.EnableMenstruationMilkBridgeDesc>月经窗口奶瓶自行挤奶走本 mod 双池；挤奶后推进对方乳头进度（替代旧 MilkModule）。需 RJW Menstruation。</EM.EnableMenstruationMilkBridgeDesc>
-    <EM.EnableMenstruationFluidsBridge>月经 Fluids 漏奶图桥</EM.EnableMenstruationFluidsBridge>
-    <EM.EnableMenstruationFluidsBridgeDesc>漏奶叠加层按双池满度比例显示（不再误读 Charge）。需 Menstruation Fluids。</EM.EnableMenstruationFluidsBridgeDesc>
-    <EM.EnableMenstruationWashCumflationDrain>清洗阴道→消退 Cumflation</EM.EnableMenstruationWashCumflationDrain>
-    <EM.EnableMenstruationWashCumflationDrainDesc>清洗排出宫腔 cums 时，按相同比例减轻 Cumflation 肚胀。需 RJW Menstruation。</EM.EnableMenstruationWashCumflationDrainDesc>
-    <EM.EnableDeflateDrainMenstrualCums>放气→排出宫腔 cums</EM.EnableDeflateDrainMenstrualCums>
-    <EM.EnableDeflateDrainMenstrualCumsDesc>放气/漏精消退 Cumflation 时，轻度强制排出月经宫腔 cums。需 RJW Menstruation。</EM.EnableDeflateDrainMenstrualCumsDesc>
-    <EM.EnableGonadzEstrogenFlowBridge>Gonadz 雌激素流速桥</EM.EnableGonadzEstrogenFlowBridge>
-    <EM.EnableGonadzEstrogenFlowBridgeDesc>根据 Gonadz 雌激素轻微调整产奶流速（约 1.10～0.90，雌激素越高流速越低）。需 Gonadz Reloaded。不含肚胀（肚≠乳）。</EM.EnableGonadzEstrogenFlowBridgeDesc>
-    <EM.EnableSexperienceMilkingXp>挤奶/哺乳给 Sexperience XP</EM.EnableSexperienceMilkingXp>
-    <EM.EnableSexperienceMilkingXpDesc>装有 Sexperience 时，挤奶与哺乳给予少量 Sex 技能经验。</EM.EnableSexperienceMilkingXpDesc>
-    <EM.EnableQuirksLactationBridge>Quirks 恋乳桥</EM.EnableQuirksLactationBridge>
-    <EM.EnableQuirksLactationBridgeDesc>检测到恋乳相关 Quirk 时略增挤奶 Sex XP。</EM.EnableQuirksLactationBridgeDesc>
-    <EM.EnableHotSpringHygieneBonus>温泉卫生加成</EM.EnableHotSpringHygieneBonus>
-    <EM.EnableHotSpringHygieneBonusDesc>房间内有温泉建筑时，基于房间清洁度的乳腺炎卫生风险减半。</EM.EnableHotSpringHygieneBonusDesc>
-    <EM.MilkPoolFull>奶池已满</EM.MilkPoolFull>
-    <EM.SettingsLoadError>设置加载失败，请查看日志。</EM.SettingsLoadError>
-    <EM.RiskHeader>乳腺炎风险：{0}</EM.RiskHeader>
-    <EM.RiskNone>当前无明显风险驱动因素。</EM.RiskNone>
-    <EM.RiskCauseLongFull>奶池过满过久（{0}）</EM.RiskCauseLongFull>
-    <EM.RiskCauseHygiene>卫生不佳（{0}）</EM.RiskCauseHygiene>
-    <EM.RiskCauseInjury>躯干/胸部受伤</EM.RiskCauseInjury>
-    <EM.RiskCauseInflammation>炎症累积：{0} / {1}</EM.RiskCauseInflammation>
-    <EM.RiskHasMastitis>已有乳腺炎</EM.RiskHasMastitis>
-    <EM.RiskAdvice>建议：{0}</EM.RiskAdvice>
-    <EM.RiskAdviceMilk>尽快挤奶</EM.RiskAdviceMilk>
-    <EM.RiskAdviceHygiene>改善卫生</EM.RiskAdviceHygiene>
-    <EM.RiskAdviceInjury>处理伤口</EM.RiskAdviceInjury>
-    <EM.RiskAdviceSalve>使用乳腺炎药膏</EM.RiskAdviceSalve>
-    <EM.WeirdMilkPressureLetterLabel>诡秘乳压</EM.WeirdMilkPressureLetterLabel>
-    <EM.WeirdMilkPressureLetterText>{PAWN_nameDef} 因长期胀满且未治乳腺炎，出现了诡异的压迫感。</EM.WeirdMilkPressureLetterText>
-    <EM.AlertNearOverflowLine>{0}：满度 {1}，风险 {2}</EM.AlertNearOverflowLine>
+    <MilkCum.TipFlow>流速：{0} / 天</MilkCum.TipFlow>
+    <MilkCum.TipFlowFull>流速：0（池满）</MilkCum.TipFlowFull>
+    <MilkCum.TipFlowFullReabsorb>流速：0（池满）· 回缩 +{0}/天</MilkCum.TipFlowFullReabsorb>
+    <MilkCum.TipHungerFilling>耗粮：−{0}/天（灌满中）· 满池约 {1} 营养</MilkCum.TipHungerFilling>
+    <MilkCum.TipHungerFull>耗粮：0（池满）· 满池约 {0} 营养</MilkCum.TipHungerFull>
+    <MilkCum.TipHungerFillOnly>满池约 {0} 营养</MilkCum.TipHungerFillOnly>
+    <MilkCum.TipCycle>周期：{0}</MilkCum.TipCycle>
+    <MilkCum.TipCycleDose>周期：{0} · ≈{1} 剂</MilkCum.TipCycleDose>
+    <MilkCum.TipCycleDoseTol>周期：{0} · ≈{1} 剂（耐受效用 {2}）</MilkCum.TipCycleDoseTol>
+    <MilkCum.TipCycleAbsorb>周期：{0} · 吸收剩 {1} 小时</MilkCum.TipCycleAbsorb>
+    <MilkCum.TipCycleDoseAbsorb>周期：{0} · ≈{1} 剂 · 吸收剩 {2} 小时</MilkCum.TipCycleDoseAbsorb>
+    <MilkCum.TipCycleDoseTolAbsorb>周期：{0} · ≈{1} 剂（耐受效用 {2}）· 吸收剩 {3} 小时</MilkCum.TipCycleDoseTolAbsorb>
+    <MilkCum.TipStateStorage>状态：{0} · {1} / {2}（{3}）</MilkCum.TipStateStorage>
+    <MilkCum.TipCapAdapt>上限：{0}（适应 +{1}）</MilkCum.TipCapAdapt>
+    <MilkCum.TipCapStretch>上限：{0}</MilkCum.TipCapStretch>
+    <MilkCum.TipFlowEta>流速：{0} / 天 · 约 {1} 至满池</MilkCum.TipFlowEta>
+    <MilkCum.TipFlowMods>修正：{0}</MilkCum.TipFlowMods>
+    <MilkCum.TipProductShort>产物：{0} ×{1}</MilkCum.TipProductShort>
+    <MilkCum.TipQualityShort>质量：{0}</MilkCum.TipQualityShort>
+    <MilkCum.TipEtaDays>{0} 天</MilkCum.TipEtaDays>
+    <MilkCum.TipEtaHours>{0} 小时</MilkCum.TipEtaHours>
+    <MilkCum.TipMechEnergy>耗能：{0} / 天</MilkCum.TipMechEnergy>
+    <MilkCum.TipLabelDaysFullness>{0}天 · {1}</MilkCum.TipLabelDaysFullness>
+    <MilkCum.TipMaintained>维持中 · 停排后 {0} 天</MilkCum.TipMaintained>
+    <MilkCum.TipYield>产量 ×{0}（严重度 {1}）</MilkCum.TipYield>
+    <MilkCum.TipLabelPermFullness>{0} · {1}</MilkCum.TipLabelPermFullness>
+    <MilkCum.TipModHunger>饥饿</MilkCum.TipModHunger>
+    <MilkCum.TipModLetdown>喷乳</MilkCum.TipModLetdown>
+    <MilkCum.TipModPressure>压迫</MilkCum.TipModPressure>
+    <MilkCum.TipModConditions>状态</MilkCum.TipModConditions>
+    <MilkCum.TipModGenes>基因</MilkCum.TipModGenes>
+    <MilkCum.TipModMenstruation>经期</MilkCum.TipModMenstruation>
+    <MilkCum.TipModGonadz>雌激素</MilkCum.TipModGonadz>
+    <MilkCum.TipModEnvironment>环境</MilkCum.TipModEnvironment>
+    <MilkCum.TipModItem>{0}×{1}</MilkCum.TipModItem>
+    <MilkCum.FoodTipLactationCompactFilling>泌乳耗粮 −{0}/天（灌满中）· 满池约 {1} 营养</MilkCum.FoodTipLactationCompactFilling>
+    <MilkCum.FoodTipLactationCompactFull>泌乳耗粮 0（池满）· 满池约 {0} 营养</MilkCum.FoodTipLactationCompactFull>
+    <MilkCum.FoodTipLactationCompactIdle>泌乳 · 满池约 {0} 营养</MilkCum.FoodTipLactationCompactIdle>
+    <MilkCum.FoodTipLactationReabsorbShort>回缩 +{0}/天</MilkCum.FoodTipLactationReabsorbShort>
+    <MilkCum.AbsorptionDelayRemaining>剩余时间：{0}</MilkCum.AbsorptionDelayRemaining>
+    <MilkCum.AbsorptionDelayMinutes>{0} 分钟</MilkCum.AbsorptionDelayMinutes>
+    <MilkCum.AbsorptionDelayHours>{0} 小时</MilkCum.AbsorptionDelayHours>
+    <MilkCum.Milk_SealCumTip>是否塞住，防止精液自然泄漏。仅人形成人且有阴道时显示。</MilkCum.Milk_SealCumTip>
+    <MilkCum.Milk_SealCumChastityTip>生殖器已密封（贞操带或关闭的带锁吸精/吸阴泵）：强制封堵漏精，玩家「塞住」开关不可用。</MilkCum.Milk_SealCumChastityTip>
+    <MilkCum.Milk_AllowDeflateTip>是否允许该小人去做泄精 Job（泄到清洁设施/随地）。关则不会自动泄精。</MilkCum.Milk_AllowDeflateTip>
+    <MilkCum.Milk_AllowDeflateChastityTip>生殖器已密封（贞操带或关闭的带锁吸精/吸阴泵）：无法泄精，玩家「允许泄精」开关不可用。</MilkCum.Milk_AllowDeflateChastityTip>
+    <MilkCum.SectionDesc_OptionalBridges>可选模组桥接</MilkCum.SectionDesc_OptionalBridges>
+    <MilkCum.SectionDesc_OptionalBridgesDesc>软联动 Privacy Please、月经、Sexperience、Quirks、DBH 温泉。默认开；未装对应模组时自动空操作。</MilkCum.SectionDesc_OptionalBridgesDesc>
+    <MilkCum.EnableMilkingPrivacyBridge>挤奶隐私（Privacy Please）</MilkCum.EnableMilkingPrivacyBridge>
+    <MilkCum.EnableMilkingPrivacyBridgeDesc>挤奶过程中周期性对泌乳者做 Privacy Please 目击检查。</MilkCum.EnableMilkingPrivacyBridgeDesc>
+    <MilkCum.EnableMenstruationFlowBridge>月经周期流速桥</MilkCum.EnableMenstruationFlowBridge>
+    <MilkCum.EnableMenstruationFlowBridgeDesc>周期阶段轻微调整流速（雌激素或孕激素偏高时略降，出血和恢复期回到基准）。需 RJW Menstruation。</MilkCum.EnableMenstruationFlowBridgeDesc>
+    <MilkCum.EnableMenstruationMilkBridge>月经挤奶 UI / 乳头桥</MilkCum.EnableMenstruationMilkBridge>
+    <MilkCum.EnableMenstruationMilkBridgeDesc>月经窗口奶瓶自行挤奶走本 mod 双池；挤奶后推进对方乳头进度（替代旧 MilkModule）。需 RJW Menstruation。</MilkCum.EnableMenstruationMilkBridgeDesc>
+    <MilkCum.EnableMenstruationFluidsBridge>月经 Fluids 漏奶图桥</MilkCum.EnableMenstruationFluidsBridge>
+    <MilkCum.EnableMenstruationFluidsBridgeDesc>漏奶叠加层按双池满度比例显示（不再误读 Charge）。需 Menstruation Fluids。</MilkCum.EnableMenstruationFluidsBridgeDesc>
+    <MilkCum.EnableMenstruationWashCumflationDrain>清洗阴道→消退 Cumflation</MilkCum.EnableMenstruationWashCumflationDrain>
+    <MilkCum.EnableMenstruationWashCumflationDrainDesc>清洗排出宫腔 cums 时，按相同比例减轻 Cumflation 肚胀。需 RJW Menstruation。</MilkCum.EnableMenstruationWashCumflationDrainDesc>
+    <MilkCum.EnableDeflateDrainMenstrualCums>放气→排出宫腔 cums</MilkCum.EnableDeflateDrainMenstrualCums>
+    <MilkCum.EnableDeflateDrainMenstrualCumsDesc>放气/漏精消退 Cumflation 时，轻度强制排出月经宫腔 cums。需 RJW Menstruation。</MilkCum.EnableDeflateDrainMenstrualCumsDesc>
+    <MilkCum.EnableGonadzEstrogenFlowBridge>Gonadz 雌激素流速桥</MilkCum.EnableGonadzEstrogenFlowBridge>
+    <MilkCum.EnableGonadzEstrogenFlowBridgeDesc>根据 Gonadz 雌激素轻微调整产奶流速（约 1.10～0.90，雌激素越高流速越低）。需 Gonadz Reloaded。不含肚胀（肚≠乳）。</MilkCum.EnableGonadzEstrogenFlowBridgeDesc>
+    <MilkCum.EnableSexperienceMilkingXp>挤奶/哺乳给 Sexperience XP</MilkCum.EnableSexperienceMilkingXp>
+    <MilkCum.EnableSexperienceMilkingXpDesc>装有 Sexperience 时，挤奶与哺乳给予少量 Sex 技能经验。</MilkCum.EnableSexperienceMilkingXpDesc>
+    <MilkCum.EnableQuirksLactationBridge>Quirks 恋乳桥</MilkCum.EnableQuirksLactationBridge>
+    <MilkCum.EnableQuirksLactationBridgeDesc>检测到恋乳相关 Quirk 时略增挤奶 Sex XP。</MilkCum.EnableQuirksLactationBridgeDesc>
+    <MilkCum.EnableHotSpringHygieneBonus>温泉卫生加成</MilkCum.EnableHotSpringHygieneBonus>
+    <MilkCum.EnableHotSpringHygieneBonusDesc>房间内有温泉建筑时，基于房间清洁度的乳腺炎卫生风险减半。</MilkCum.EnableHotSpringHygieneBonusDesc>
+    <MilkCum.MilkPoolFull>奶池已满</MilkCum.MilkPoolFull>
+    <MilkCum.SettingsLoadError>设置加载失败，请查看日志。</MilkCum.SettingsLoadError>
+    <MilkCum.RiskHeader>乳腺炎风险：{0}</MilkCum.RiskHeader>
+    <MilkCum.RiskNone>当前无明显风险驱动因素。</MilkCum.RiskNone>
+    <MilkCum.RiskCauseLongFull>奶池过满过久（{0}）</MilkCum.RiskCauseLongFull>
+    <MilkCum.RiskCauseHygiene>卫生不佳（{0}）</MilkCum.RiskCauseHygiene>
+    <MilkCum.RiskCauseInjury>躯干/胸部受伤</MilkCum.RiskCauseInjury>
+    <MilkCum.RiskCauseInflammation>炎症累积：{0} / {1}</MilkCum.RiskCauseInflammation>
+    <MilkCum.RiskHasMastitis>已有乳腺炎</MilkCum.RiskHasMastitis>
+    <MilkCum.RiskAdvice>建议：{0}</MilkCum.RiskAdvice>
+    <MilkCum.RiskAdviceMilk>尽快挤奶</MilkCum.RiskAdviceMilk>
+    <MilkCum.RiskAdviceHygiene>改善卫生</MilkCum.RiskAdviceHygiene>
+    <MilkCum.RiskAdviceInjury>处理伤口</MilkCum.RiskAdviceInjury>
+    <MilkCum.RiskAdviceSalve>使用乳腺炎药膏</MilkCum.RiskAdviceSalve>
+    <MilkCum.WeirdMilkPressureLetterLabel>诡秘乳压</MilkCum.WeirdMilkPressureLetterLabel>
+    <MilkCum.WeirdMilkPressureLetterText>{PAWN_nameDef} 因长期胀满且未治乳腺炎，出现了诡异的压迫感。</MilkCum.WeirdMilkPressureLetterText>
+    <MilkCum.AlertNearOverflowLine>{0}：满度 {1}，风险 {2}</MilkCum.AlertNearOverflowLine>
     <MilkFullness>奶量</MilkFullness>
     <SomeonesRoom>{PAWN_labelShort} 的 {1}</SomeonesRoom>
     <Fluid_Multiplier_Zero>流体倍率为零</Fluid_Multiplier_Zero>
     <!-- HediffDef.description 为空时的 Keyed 兜底（通常由 DefInjected 提供） -->
-    <EM_Prolactin_Tolerance.description>对催乳素逐渐产生耐受。会减弱药效并加快泌乳严重度每日衰减；停止用药后耐受会随时间恢复。高度耐受（≥75%）时，长期使用可能导致肾脏损伤，平均约每 180 天有一次发生概率。</EM_Prolactin_Tolerance.description>
+    <MilkCum_Prolactin_Tolerance.description>对催乳素逐渐产生耐受。会减弱药效并加快泌乳严重度每日衰减；停止用药后耐受会随时间恢复。高度耐受（≥75%）时，长期使用可能导致肾脏损伤，平均约每 180 天有一次发生概率。</MilkCum_Prolactin_Tolerance.description>
     <LactatingStoppedBecauseHungry>饥饿，暂停产奶。</LactatingStoppedBecauseHungry>
     <!-- 中式精细家庭称谓 -->
-    <EM.ForceChineseKinshipLabels>强制启用中式家庭称谓</EM.ForceChineseKinshipLabels>
-    <EM.ForceChineseKinshipLabelsDesc>开启后，即使游戏语言不是中文，社交卡亲属称谓也使用精细中文称呼。简体/繁体中文下会自动启用，无需勾选。</EM.ForceChineseKinshipLabelsDesc>
-    <EM.Kin.OlderBrother>哥哥</EM.Kin.OlderBrother>
-    <EM.Kin.YoungerBrother>弟弟</EM.Kin.YoungerBrother>
-    <EM.Kin.OlderSister>姐姐</EM.Kin.OlderSister>
-    <EM.Kin.YoungerSister>妹妹</EM.Kin.YoungerSister>
-    <EM.Kin.PaternalGrandfather>爷爷</EM.Kin.PaternalGrandfather>
-    <EM.Kin.PaternalGrandmother>奶奶</EM.Kin.PaternalGrandmother>
-    <EM.Kin.MaternalGrandfather>外公</EM.Kin.MaternalGrandfather>
-    <EM.Kin.MaternalGrandmother>外婆</EM.Kin.MaternalGrandmother>
-    <EM.Kin.SonsSon>孙子</EM.Kin.SonsSon>
-    <EM.Kin.SonsDaughter>孙女</EM.Kin.SonsDaughter>
-    <EM.Kin.DaughtersSon>外孙</EM.Kin.DaughtersSon>
-    <EM.Kin.DaughtersDaughter>外孙女</EM.Kin.DaughtersDaughter>
-    <EM.Kin.FathersOlderBrother>伯父</EM.Kin.FathersOlderBrother>
-    <EM.Kin.FathersYoungerBrother>叔父</EM.Kin.FathersYoungerBrother>
-    <EM.Kin.FathersOlderSister>姑妈</EM.Kin.FathersOlderSister>
-    <EM.Kin.FathersYoungerSister>姑姑</EM.Kin.FathersYoungerSister>
-    <EM.Kin.MothersBrother>舅舅</EM.Kin.MothersBrother>
-    <EM.Kin.MothersOlderSister>姨妈</EM.Kin.MothersOlderSister>
-    <EM.Kin.MothersYoungerSister>阿姨</EM.Kin.MothersYoungerSister>
-    <EM.Kin.BrothersSon>侄子</EM.Kin.BrothersSon>
-    <EM.Kin.BrothersDaughter>侄女</EM.Kin.BrothersDaughter>
-    <EM.Kin.SistersSon>外甥</EM.Kin.SistersSon>
-    <EM.Kin.SistersDaughter>外甥女</EM.Kin.SistersDaughter>
-    <EM.Kin.TangOlderBrother>堂哥</EM.Kin.TangOlderBrother>
-    <EM.Kin.TangYoungerBrother>堂弟</EM.Kin.TangYoungerBrother>
-    <EM.Kin.TangOlderSister>堂姐</EM.Kin.TangOlderSister>
-    <EM.Kin.TangYoungerSister>堂妹</EM.Kin.TangYoungerSister>
-    <EM.Kin.BiaoOlderBrother>表哥</EM.Kin.BiaoOlderBrother>
-    <EM.Kin.BiaoYoungerBrother>表弟</EM.Kin.BiaoYoungerBrother>
-    <EM.Kin.BiaoOlderSister>表姐</EM.Kin.BiaoOlderSister>
-    <EM.Kin.BiaoYoungerSister>表妹</EM.Kin.BiaoYoungerSister>
-    <EM.Kin.HusbandFather>公公</EM.Kin.HusbandFather>
-    <EM.Kin.HusbandMother>婆婆</EM.Kin.HusbandMother>
-    <EM.Kin.WifeFather>岳父</EM.Kin.WifeFather>
-    <EM.Kin.WifeMother>岳母</EM.Kin.WifeMother>
-    <EM.Kin.SonInLaw>女婿</EM.Kin.SonInLaw>
-    <EM.Kin.DaughterInLaw>儿媳</EM.Kin.DaughterInLaw>
-    <EM.Kin.HusbandOlderBrother>大伯子</EM.Kin.HusbandOlderBrother>
-    <EM.Kin.HusbandYoungerBrother>小叔子</EM.Kin.HusbandYoungerBrother>
-    <EM.Kin.HusbandOlderSister>大姑子</EM.Kin.HusbandOlderSister>
-    <EM.Kin.HusbandYoungerSister>小姑子</EM.Kin.HusbandYoungerSister>
-    <EM.Kin.WifeOlderBrother>大舅子</EM.Kin.WifeOlderBrother>
-    <EM.Kin.WifeYoungerBrother>小舅子</EM.Kin.WifeYoungerBrother>
-    <EM.Kin.WifeOlderSister>大姨子</EM.Kin.WifeOlderSister>
-    <EM.Kin.WifeYoungerSister>小姨子</EM.Kin.WifeYoungerSister>
-    <EM.Kin.OlderBrothersWife>嫂子</EM.Kin.OlderBrothersWife>
-    <EM.Kin.YoungerBrothersWife>弟媳</EM.Kin.YoungerBrothersWife>
-    <EM.Kin.OlderSistersHusband>姐夫</EM.Kin.OlderSistersHusband>
-    <EM.Kin.YoungerSistersHusband>妹夫</EM.Kin.YoungerSistersHusband>
-    <EM.Kin.Father>父亲</EM.Kin.Father>
-    <EM.Kin.Mother>母亲</EM.Kin.Mother>
-    <EM.Kin.Son>儿子</EM.Kin.Son>
-    <EM.Kin.Daughter>女儿</EM.Kin.Daughter>
-    <EM.Kin.Husband>丈夫</EM.Kin.Husband>
-    <EM.Kin.Wife>妻子</EM.Kin.Wife>
-    <EM.Kin.FianceMale>未婚夫</EM.Kin.FianceMale>
-    <EM.Kin.FianceFemale>未婚妻</EM.Kin.FianceFemale>
-    <EM.Kin.Boyfriend>男友</EM.Kin.Boyfriend>
-    <EM.Kin.Girlfriend>女友</EM.Kin.Girlfriend>
-    <EM.Kin.Lover>恋人</EM.Kin.Lover>
-    <EM.Kin.ExHusband>前夫</EM.Kin.ExHusband>
-    <EM.Kin.ExWife>前妻</EM.Kin.ExWife>
-    <EM.Kin.ExBoyfriend>前男友</EM.Kin.ExBoyfriend>
-    <EM.Kin.ExGirlfriend>前女友</EM.Kin.ExGirlfriend>
-    <EM.Kin.ExLover>前任恋人</EM.Kin.ExLover>
-    <EM.Kin.Stepfather>继父</EM.Kin.Stepfather>
-    <EM.Kin.Stepmother>继母</EM.Kin.Stepmother>
-    <EM.Kin.Stepson>继子</EM.Kin.Stepson>
-    <EM.Kin.Stepdaughter>继女</EM.Kin.Stepdaughter>
-    <EM.Kin.PaternalGreatGrandfather>曾祖父</EM.Kin.PaternalGreatGrandfather>
-    <EM.Kin.PaternalGreatGrandmother>曾祖母</EM.Kin.PaternalGreatGrandmother>
-    <EM.Kin.MaternalGreatGrandfather>外曾祖父</EM.Kin.MaternalGreatGrandfather>
-    <EM.Kin.MaternalGreatGrandmother>外曾祖母</EM.Kin.MaternalGreatGrandmother>
-    <EM.Kin.GreatGrandsonViaSon>曾孙</EM.Kin.GreatGrandsonViaSon>
-    <EM.Kin.GreatGranddaughterViaSon>曾孙女</EM.Kin.GreatGranddaughterViaSon>
-    <EM.Kin.GreatGrandsonViaDaughter>外曾孙</EM.Kin.GreatGrandsonViaDaughter>
-    <EM.Kin.GreatGranddaughterViaDaughter>外曾孙女</EM.Kin.GreatGranddaughterViaDaughter>
-    <EM.Kin.PaternalGranduncleOlder>伯公</EM.Kin.PaternalGranduncleOlder>
-    <EM.Kin.PaternalGranduncleYounger>叔公</EM.Kin.PaternalGranduncleYounger>
-    <EM.Kin.PaternalGrandaunt>姑婆</EM.Kin.PaternalGrandaunt>
-    <EM.Kin.MaternalGranduncle>舅公</EM.Kin.MaternalGranduncle>
-    <EM.Kin.MaternalGrandaunt>姨婆</EM.Kin.MaternalGrandaunt>
-    <EM.Kin.BrothersGrandson>侄孙</EM.Kin.BrothersGrandson>
-    <EM.Kin.BrothersGranddaughter>侄孙女</EM.Kin.BrothersGranddaughter>
-    <EM.Kin.SistersGrandson>外甥孙</EM.Kin.SistersGrandson>
-    <EM.Kin.SistersGranddaughter>外甥孙女</EM.Kin.SistersGranddaughter>
-    <EM.Kin.TangNephew>堂侄</EM.Kin.TangNephew>
-    <EM.Kin.TangNiece>堂侄女</EM.Kin.TangNiece>
-    <EM.Kin.BiaoNephew>表侄</EM.Kin.BiaoNephew>
-    <EM.Kin.BiaoNiece>表侄女</EM.Kin.BiaoNiece>
-    <EM.Kin.TangOlderUncle>堂伯</EM.Kin.TangOlderUncle>
-    <EM.Kin.TangYoungerUncle>堂叔</EM.Kin.TangYoungerUncle>
-    <EM.Kin.TangAunt>堂姑</EM.Kin.TangAunt>
-    <EM.Kin.BiaoOlderUncle>表伯</EM.Kin.BiaoOlderUncle>
-    <EM.Kin.BiaoYoungerUncle>表叔</EM.Kin.BiaoYoungerUncle>
-    <EM.Kin.BiaoAunt>表姑</EM.Kin.BiaoAunt>
-    <EM.Kin.SecondCousinOlderBrother>远房表哥</EM.Kin.SecondCousinOlderBrother>
-    <EM.Kin.SecondCousinYoungerBrother>远房表弟</EM.Kin.SecondCousinYoungerBrother>
-    <EM.Kin.SecondCousinOlderSister>远房表姐</EM.Kin.SecondCousinOlderSister>
-    <EM.Kin.SecondCousinYoungerSister>远房表妹</EM.Kin.SecondCousinYoungerSister>
-    <EM.Kin.Kin>远亲</EM.Kin.Kin>
-    <EM.Kin.KinMale>远亲</EM.Kin.KinMale>
-    <EM.Kin.KinFemale>远亲</EM.Kin.KinFemale>
-    <EM.Kin.Bond>羁绊</EM.Kin.Bond>
-    <EM.Kin.BondMale>羁绊</EM.Kin.BondMale>
-    <EM.Kin.BondFemale>羁绊</EM.Kin.BondFemale>
-    <EM.Kin.WetNurseFemale>乳母</EM.Kin.WetNurseFemale>
-    <EM.Kin.WetNurseMale>奶娘</EM.Kin.WetNurseMale>
-    <EM.Kin.MilkSon>乳子</EM.Kin.MilkSon>
-    <EM.Kin.MilkDaughter>乳女</EM.Kin.MilkDaughter>
-    <EM.Kin.MilkOlderBrother>乳兄</EM.Kin.MilkOlderBrother>
-    <EM.Kin.MilkYoungerBrother>乳弟</EM.Kin.MilkYoungerBrother>
-    <EM.Kin.MilkOlderSister>乳姐</EM.Kin.MilkOlderSister>
-    <EM.Kin.MilkYoungerSister>乳妹</EM.Kin.MilkYoungerSister>
-    <EM.FlavorFungoidLabel>真菌风味{0}</EM.FlavorFungoidLabel>
-    <EM.FlavorPhytokinLabel>树液风味{0}</EM.FlavorPhytokinLabel>
-    <EM.FlavorAlienLabel>异常风味{0}</EM.FlavorAlienLabel>
-    <EM.FlavorFungoidInspect>真菌乳品：腐败更慢；食用可轻微减轻毒素堆积。</EM.FlavorFungoidInspect>
-    <EM.FlavorPhytokinInspect>植人树液乳品：食用有清香提神效果。</EM.FlavorPhytokinInspect>
-    <EM.FlavorAlienInspect>异常乳品：市价略高；多数人会感到诡异不适。</EM.FlavorAlienInspect>
-    <EM.FrozenMilkRequiresGood>冷冻母乳袋需要优质及以上盖章人奶。</EM.FrozenMilkRequiresGood>
-    <EM.FailBreastChastityLocked>胸部被密封（带锁泵已关），需要配对 Holokey。</EM.FailBreastChastityLocked>
-    <EM.FailGenitalChastityLocked>生殖器被密封（贞操带或关闭的带锁吸精/吸阴泵），需要配对 Holokey 开锁。</EM.FailGenitalChastityLocked>
-    <EM.FailArmbinderHands>双手被束臂带束缚，无法进行乳腺护理。</EM.FailArmbinderHands>
-    <EM.FM.Use>使用假阳具工位</EM.FM.Use>
-    <EM.FM.Reserved>已被占用</EM.FM.Reserved>
-    <EM.FM.Access>权限：{0}</EM.FM.Access>
-    <EM.FM.Public>公共</EM.FM.Public>
-    <EM.FM.Private>私人（房间主人）</EM.FM.Private>
-    <EM.FM.PrivateToggle>私人使用</EM.FM.PrivateToggle>
-    <EM.FM.PrivateToggleDesc>开启后仅房间主人可使用。</EM.FM.PrivateToggleDesc>
-    <EM.FM.IntensityLine>强度：{0}</EM.FM.IntensityLine>
-    <EM.FM.IntensityDesc>循环：标准 → 温和 → 强力（与挤奶台同思路）。</EM.FM.IntensityDesc>
-    <EM.FM.OrificeLine>偏好孔位：{0}</EM.FM.OrificeLine>
-    <EM.FM.OrificeVagina>阴道</EM.FM.OrificeVagina>
-    <EM.FM.OrificeBoth>双孔（阴+肛）</EM.FM.OrificeBoth>
-    <EM.FM.TankModeLine>精液罐模式：{0}</EM.FM.TankModeLine>
-    <EM.FM.TankModeToggle>罐模式：{0}</EM.FM.TankModeToggle>
-    <EM.FM.TankModeToggleDesc>在「灌精」（消耗储位精液瓶灌入体内）与「泻精」（将充盈精液排入储位并装瓶）之间切换。</EM.FM.TankModeToggleDesc>
-    <EM.FM.TankModeInject>灌精</EM.FM.TankModeInject>
-    <EM.FM.TankModeDrain>泻精</EM.FM.TankModeDrain>
-    <EM.FM.DrainCum>泻精到精液罐</EM.FM.DrainCum>
-    <EM.FM.Draining>{0} 正在泻精（已收集 {1} 瓶）</EM.FM.Draining>
-    <EM.FM.DrainDone>{0} 泻精完成，收集 {1} 瓶精液。</EM.FM.DrainDone>
-    <EM.FM.FailNotInflated>当前没有充盈精液可排</EM.FM.FailNotInflated>
-    <EM.FM.OrificeAnus>肛门</EM.FM.OrificeAnus>
-    <EM.FM.OrificeToggle>孔位：{0}</EM.FM.OrificeToggle>
-    <EM.FM.OrificeToggleDesc>有阴道时可在阴道/肛门间切换；无阴道固定肛门。被塞或贞操封住的孔不可用。</EM.FM.OrificeToggleDesc>
-    <EM.FM.InUseBy>{0} 使用中（{1}）</EM.FM.InUseBy>
-    <EM.FM.LastUsedBy>上次使用者：{0}</EM.FM.LastUsedBy>
-    <EM.FM.FailUnavailable>不可用</EM.FM.FailUnavailable>
-    <EM.FM.FailAccess>无法使用（私人/非主人）</EM.FM.FailAccess>
-    <EM.FM.FailForbidden>已禁止</EM.FM.FailForbidden>
-    <EM.FM.FailNoPower>未通电</EM.FM.FailNoPower>
-    <EM.FM.FailNoVagina>无阴道</EM.FM.FailNoVagina>
-    <EM.FM.FailNoAnus>无肛门</EM.FM.FailNoAnus>
-    <EM.FM.FailVaginaBlocked>阴道被挡（塞子或贞操）</EM.FM.FailVaginaBlocked>
-    <EM.FM.FailAnusBlocked>肛门被挡（塞子或贞操）</EM.FM.FailAnusBlocked>
-    <EM.FM.ReceiveInjectVagina>从精液罐灌入阴道</EM.FM.ReceiveInjectVagina>
-    <EM.FM.ReceiveInjectAnus>从精液罐灌入肛门</EM.FM.ReceiveInjectAnus>
-    <EM.FM.ReceiveInjectBoth>从精液罐双孔灌入</EM.FM.ReceiveInjectBoth>
-    <EM.Holokey.PickUp>收进随身物品栏（作为持钥人保管）</EM.Holokey.PickUp>
-    <EM.FM.AutoInjectToggle>允许自动灌入</EM.FM.AutoInjectToggle>
-    <EM.FM.AutoInjectToggleDesc>开启后，符合罐内瓶权限的殖民者可自动去坐灌（与骑乘同一套 AI 门槛）。</EM.FM.AutoInjectToggleDesc>
-    <EM.FM.AutoInjectOn>自动灌入：开</EM.FM.AutoInjectOn>
-    <EM.FM.AutoInjectOff>自动灌入：关</EM.FM.AutoInjectOff>
-    <EM.FM.Injecting>{0}：正在灌入{1}（已 {2} 瓶）</EM.FM.Injecting>
-    <EM.FM.InjectDone>{0}：已从自动椅精液罐接受 {1} 瓶。</EM.FM.InjectDone>
-    <EM.FM.FailNoTank>非带罐工位</EM.FM.FailNoTank>
-    <EM.FM.FailCannotInflate>无法灌入（胀腹/填塞不可用）</EM.FM.FailCannotInflate>
-    <EM.FM.FailNoAllowedBottle>罐内无可用精液瓶（请搬运盖章瓶入储位；检查产主可接受名单）</EM.FM.FailNoAllowedBottle>
-    <EM.EnableDbhThirstBladder>DBH 口渴与膀胱联动</EM.EnableDbhThirstBladder>
-    <EM.EnableDbhThirstBladderDesc>产奶微幅耗水、缺水降低流速、饮奶/乳制品补水，且如厕时顺带排出部分精液充盈。</EM.EnableDbhThirstBladderDesc>
-    <EM.EnableDbhHotSpringDeep>DBH 温泉深度联动</EM.EnableDbhHotSpringDeep>
-    <EM.EnableDbhHotSpringDeepDesc>泡温泉时加快乳腺炎症与喷乳恢复、暂缓带锁胀奶焦躁；极度胀奶/充盈无防护时有低概率漏液。</EM.EnableDbhHotSpringDeepDesc>
-    <EM.EnableDbhHygieneFeedback>DBH 卫生双向反馈</EM.EnableDbhHygieneFeedback>
-    <EM.EnableDbhHygieneFeedbackDesc>溢奶、漏精与踩到乳汁污物会微幅降低卫生值；淋浴/泡澡大幅提升卫生时顺带洗净体液污渍并减炎。</EM.EnableDbhHygieneFeedbackDesc>
-    <EM.EnableDbhSewagePush>DBH 污水管网排污</EM.EnableDbhSewagePush>
-    <EM.EnableDbhSewagePushDesc>在接入 DBH 管网的马桶/淋浴进行泄精或清洗时，将未装瓶废液推入污水管网。</EM.EnableDbhSewagePushDesc>
-    <EM.OpenAciSettings>打开 ACI（亲属恋爱与血统基因）设置…</EM.OpenAciSettings>
-    <EM.EnableBuiltInPipeSystem>启用内置奶管系统（VEF PipeSystem）</EM.EnableBuiltInPipeSystem>
-    <EM.EnableBuiltInPipeSystemDesc>关闭后隐藏本模组内置的奶管/储罐/水龙头建造栏，停用断管警报，并停止挤奶台/床边泵自动入管（适合改用其他管道模组或纯瓶装玩法；已有存档已造建筑不会报错）。</EM.EnableBuiltInPipeSystemDesc>
-    <EM.BedsideStationStorageInspect>储存：{0} / {1} 堆</EM.BedsideStationStorageInspect>
-    <EM.BedsideStationPreserving>已通电：冷藏保鲜（不腐败）</EM.BedsideStationPreserving>
-    <EM.BedsideStationChargingCold>已通电：预冷中（约 {0} 小时充满）</EM.BedsideStationChargingCold>
-    <EM.BedsideStationResidualCold>余冷：约还可保鲜 {0} 天</EM.BedsideStationResidualCold>
-    <EM.BedsideStationNotPreserving>未通电：内容物正常腐败</EM.BedsideStationNotPreserving>
-    <EM.BedsideStationDropAll>全部取出</EM.BedsideStationDropAll>
-    <EM.BedsideStationDropAllDesc>把床边集液站内储存的物品全部放到附近地面。</EM.BedsideStationDropAllDesc>
-    <EM.BedsideStationTake>取出 {0}</EM.BedsideStationTake>
-    <EM.BedsideStationEat>食用 {0}</EM.BedsideStationEat>
-    <EM.BedsideStationNotAllowed>不可食用（产主名单或食物限制）</EM.BedsideStationNotAllowed>
+    <MilkCum.ForceChineseKinshipLabels>强制启用中式家庭称谓</MilkCum.ForceChineseKinshipLabels>
+    <MilkCum.ForceChineseKinshipLabelsDesc>开启后，即使游戏语言不是中文，社交卡亲属称谓也使用精细中文称呼。简体/繁体中文下会自动启用，无需勾选。</MilkCum.ForceChineseKinshipLabelsDesc>
+    <MilkCum.Kin.OlderBrother>哥哥</MilkCum.Kin.OlderBrother>
+    <MilkCum.Kin.YoungerBrother>弟弟</MilkCum.Kin.YoungerBrother>
+    <MilkCum.Kin.OlderSister>姐姐</MilkCum.Kin.OlderSister>
+    <MilkCum.Kin.YoungerSister>妹妹</MilkCum.Kin.YoungerSister>
+    <MilkCum.Kin.PaternalGrandfather>爷爷</MilkCum.Kin.PaternalGrandfather>
+    <MilkCum.Kin.PaternalGrandmother>奶奶</MilkCum.Kin.PaternalGrandmother>
+    <MilkCum.Kin.MaternalGrandfather>外公</MilkCum.Kin.MaternalGrandfather>
+    <MilkCum.Kin.MaternalGrandmother>外婆</MilkCum.Kin.MaternalGrandmother>
+    <MilkCum.Kin.SonsSon>孙子</MilkCum.Kin.SonsSon>
+    <MilkCum.Kin.SonsDaughter>孙女</MilkCum.Kin.SonsDaughter>
+    <MilkCum.Kin.DaughtersSon>外孙</MilkCum.Kin.DaughtersSon>
+    <MilkCum.Kin.DaughtersDaughter>外孙女</MilkCum.Kin.DaughtersDaughter>
+    <MilkCum.Kin.FathersOlderBrother>伯父</MilkCum.Kin.FathersOlderBrother>
+    <MilkCum.Kin.FathersYoungerBrother>叔父</MilkCum.Kin.FathersYoungerBrother>
+    <MilkCum.Kin.FathersOlderSister>姑妈</MilkCum.Kin.FathersOlderSister>
+    <MilkCum.Kin.FathersYoungerSister>姑姑</MilkCum.Kin.FathersYoungerSister>
+    <MilkCum.Kin.MothersBrother>舅舅</MilkCum.Kin.MothersBrother>
+    <MilkCum.Kin.MothersOlderSister>姨妈</MilkCum.Kin.MothersOlderSister>
+    <MilkCum.Kin.MothersYoungerSister>阿姨</MilkCum.Kin.MothersYoungerSister>
+    <MilkCum.Kin.BrothersSon>侄子</MilkCum.Kin.BrothersSon>
+    <MilkCum.Kin.BrothersDaughter>侄女</MilkCum.Kin.BrothersDaughter>
+    <MilkCum.Kin.SistersSon>外甥</MilkCum.Kin.SistersSon>
+    <MilkCum.Kin.SistersDaughter>外甥女</MilkCum.Kin.SistersDaughter>
+    <MilkCum.Kin.TangOlderBrother>堂哥</MilkCum.Kin.TangOlderBrother>
+    <MilkCum.Kin.TangYoungerBrother>堂弟</MilkCum.Kin.TangYoungerBrother>
+    <MilkCum.Kin.TangOlderSister>堂姐</MilkCum.Kin.TangOlderSister>
+    <MilkCum.Kin.TangYoungerSister>堂妹</MilkCum.Kin.TangYoungerSister>
+    <MilkCum.Kin.BiaoOlderBrother>表哥</MilkCum.Kin.BiaoOlderBrother>
+    <MilkCum.Kin.BiaoYoungerBrother>表弟</MilkCum.Kin.BiaoYoungerBrother>
+    <MilkCum.Kin.BiaoOlderSister>表姐</MilkCum.Kin.BiaoOlderSister>
+    <MilkCum.Kin.BiaoYoungerSister>表妹</MilkCum.Kin.BiaoYoungerSister>
+    <MilkCum.Kin.HusbandFather>公公</MilkCum.Kin.HusbandFather>
+    <MilkCum.Kin.HusbandMother>婆婆</MilkCum.Kin.HusbandMother>
+    <MilkCum.Kin.WifeFather>岳父</MilkCum.Kin.WifeFather>
+    <MilkCum.Kin.WifeMother>岳母</MilkCum.Kin.WifeMother>
+    <MilkCum.Kin.SonInLaw>女婿</MilkCum.Kin.SonInLaw>
+    <MilkCum.Kin.DaughterInLaw>儿媳</MilkCum.Kin.DaughterInLaw>
+    <MilkCum.Kin.HusbandOlderBrother>大伯子</MilkCum.Kin.HusbandOlderBrother>
+    <MilkCum.Kin.HusbandYoungerBrother>小叔子</MilkCum.Kin.HusbandYoungerBrother>
+    <MilkCum.Kin.HusbandOlderSister>大姑子</MilkCum.Kin.HusbandOlderSister>
+    <MilkCum.Kin.HusbandYoungerSister>小姑子</MilkCum.Kin.HusbandYoungerSister>
+    <MilkCum.Kin.WifeOlderBrother>大舅子</MilkCum.Kin.WifeOlderBrother>
+    <MilkCum.Kin.WifeYoungerBrother>小舅子</MilkCum.Kin.WifeYoungerBrother>
+    <MilkCum.Kin.WifeOlderSister>大姨子</MilkCum.Kin.WifeOlderSister>
+    <MilkCum.Kin.WifeYoungerSister>小姨子</MilkCum.Kin.WifeYoungerSister>
+    <MilkCum.Kin.OlderBrothersWife>嫂子</MilkCum.Kin.OlderBrothersWife>
+    <MilkCum.Kin.YoungerBrothersWife>弟媳</MilkCum.Kin.YoungerBrothersWife>
+    <MilkCum.Kin.OlderSistersHusband>姐夫</MilkCum.Kin.OlderSistersHusband>
+    <MilkCum.Kin.YoungerSistersHusband>妹夫</MilkCum.Kin.YoungerSistersHusband>
+    <MilkCum.Kin.Father>父亲</MilkCum.Kin.Father>
+    <MilkCum.Kin.Mother>母亲</MilkCum.Kin.Mother>
+    <MilkCum.Kin.Son>儿子</MilkCum.Kin.Son>
+    <MilkCum.Kin.Daughter>女儿</MilkCum.Kin.Daughter>
+    <MilkCum.Kin.Husband>丈夫</MilkCum.Kin.Husband>
+    <MilkCum.Kin.Wife>妻子</MilkCum.Kin.Wife>
+    <MilkCum.Kin.FianceMale>未婚夫</MilkCum.Kin.FianceMale>
+    <MilkCum.Kin.FianceFemale>未婚妻</MilkCum.Kin.FianceFemale>
+    <MilkCum.Kin.Boyfriend>男友</MilkCum.Kin.Boyfriend>
+    <MilkCum.Kin.Girlfriend>女友</MilkCum.Kin.Girlfriend>
+    <MilkCum.Kin.Lover>恋人</MilkCum.Kin.Lover>
+    <MilkCum.Kin.ExHusband>前夫</MilkCum.Kin.ExHusband>
+    <MilkCum.Kin.ExWife>前妻</MilkCum.Kin.ExWife>
+    <MilkCum.Kin.ExBoyfriend>前男友</MilkCum.Kin.ExBoyfriend>
+    <MilkCum.Kin.ExGirlfriend>前女友</MilkCum.Kin.ExGirlfriend>
+    <MilkCum.Kin.ExLover>前任恋人</MilkCum.Kin.ExLover>
+    <MilkCum.Kin.Stepfather>继父</MilkCum.Kin.Stepfather>
+    <MilkCum.Kin.Stepmother>继母</MilkCum.Kin.Stepmother>
+    <MilkCum.Kin.Stepson>继子</MilkCum.Kin.Stepson>
+    <MilkCum.Kin.Stepdaughter>继女</MilkCum.Kin.Stepdaughter>
+    <MilkCum.Kin.PaternalGreatGrandfather>曾祖父</MilkCum.Kin.PaternalGreatGrandfather>
+    <MilkCum.Kin.PaternalGreatGrandmother>曾祖母</MilkCum.Kin.PaternalGreatGrandmother>
+    <MilkCum.Kin.MaternalGreatGrandfather>外曾祖父</MilkCum.Kin.MaternalGreatGrandfather>
+    <MilkCum.Kin.MaternalGreatGrandmother>外曾祖母</MilkCum.Kin.MaternalGreatGrandmother>
+    <MilkCum.Kin.GreatGrandsonViaSon>曾孙</MilkCum.Kin.GreatGrandsonViaSon>
+    <MilkCum.Kin.GreatGranddaughterViaSon>曾孙女</MilkCum.Kin.GreatGranddaughterViaSon>
+    <MilkCum.Kin.GreatGrandsonViaDaughter>外曾孙</MilkCum.Kin.GreatGrandsonViaDaughter>
+    <MilkCum.Kin.GreatGranddaughterViaDaughter>外曾孙女</MilkCum.Kin.GreatGranddaughterViaDaughter>
+    <MilkCum.Kin.PaternalGranduncleOlder>伯公</MilkCum.Kin.PaternalGranduncleOlder>
+    <MilkCum.Kin.PaternalGranduncleYounger>叔公</MilkCum.Kin.PaternalGranduncleYounger>
+    <MilkCum.Kin.PaternalGrandaunt>姑婆</MilkCum.Kin.PaternalGrandaunt>
+    <MilkCum.Kin.MaternalGranduncle>舅公</MilkCum.Kin.MaternalGranduncle>
+    <MilkCum.Kin.MaternalGrandaunt>姨婆</MilkCum.Kin.MaternalGrandaunt>
+    <MilkCum.Kin.BrothersGrandson>侄孙</MilkCum.Kin.BrothersGrandson>
+    <MilkCum.Kin.BrothersGranddaughter>侄孙女</MilkCum.Kin.BrothersGranddaughter>
+    <MilkCum.Kin.SistersGrandson>外甥孙</MilkCum.Kin.SistersGrandson>
+    <MilkCum.Kin.SistersGranddaughter>外甥孙女</MilkCum.Kin.SistersGranddaughter>
+    <MilkCum.Kin.TangNephew>堂侄</MilkCum.Kin.TangNephew>
+    <MilkCum.Kin.TangNiece>堂侄女</MilkCum.Kin.TangNiece>
+    <MilkCum.Kin.BiaoNephew>表侄</MilkCum.Kin.BiaoNephew>
+    <MilkCum.Kin.BiaoNiece>表侄女</MilkCum.Kin.BiaoNiece>
+    <MilkCum.Kin.TangOlderUncle>堂伯</MilkCum.Kin.TangOlderUncle>
+    <MilkCum.Kin.TangYoungerUncle>堂叔</MilkCum.Kin.TangYoungerUncle>
+    <MilkCum.Kin.TangAunt>堂姑</MilkCum.Kin.TangAunt>
+    <MilkCum.Kin.BiaoOlderUncle>表伯</MilkCum.Kin.BiaoOlderUncle>
+    <MilkCum.Kin.BiaoYoungerUncle>表叔</MilkCum.Kin.BiaoYoungerUncle>
+    <MilkCum.Kin.BiaoAunt>表姑</MilkCum.Kin.BiaoAunt>
+    <MilkCum.Kin.SecondCousinOlderBrother>远房表哥</MilkCum.Kin.SecondCousinOlderBrother>
+    <MilkCum.Kin.SecondCousinYoungerBrother>远房表弟</MilkCum.Kin.SecondCousinYoungerBrother>
+    <MilkCum.Kin.SecondCousinOlderSister>远房表姐</MilkCum.Kin.SecondCousinOlderSister>
+    <MilkCum.Kin.SecondCousinYoungerSister>远房表妹</MilkCum.Kin.SecondCousinYoungerSister>
+    <MilkCum.Kin.Kin>远亲</MilkCum.Kin.Kin>
+    <MilkCum.Kin.KinMale>远亲</MilkCum.Kin.KinMale>
+    <MilkCum.Kin.KinFemale>远亲</MilkCum.Kin.KinFemale>
+    <MilkCum.Kin.Bond>羁绊</MilkCum.Kin.Bond>
+    <MilkCum.Kin.BondMale>羁绊</MilkCum.Kin.BondMale>
+    <MilkCum.Kin.BondFemale>羁绊</MilkCum.Kin.BondFemale>
+    <MilkCum.Kin.WetNurseFemale>乳母</MilkCum.Kin.WetNurseFemale>
+    <MilkCum.Kin.WetNurseMale>奶娘</MilkCum.Kin.WetNurseMale>
+    <MilkCum.Kin.MilkSon>乳子</MilkCum.Kin.MilkSon>
+    <MilkCum.Kin.MilkDaughter>乳女</MilkCum.Kin.MilkDaughter>
+    <MilkCum.Kin.MilkOlderBrother>乳兄</MilkCum.Kin.MilkOlderBrother>
+    <MilkCum.Kin.MilkYoungerBrother>乳弟</MilkCum.Kin.MilkYoungerBrother>
+    <MilkCum.Kin.MilkOlderSister>乳姐</MilkCum.Kin.MilkOlderSister>
+    <MilkCum.Kin.MilkYoungerSister>乳妹</MilkCum.Kin.MilkYoungerSister>
+    <MilkCum.FlavorFungoidLabel>真菌风味{0}</MilkCum.FlavorFungoidLabel>
+    <MilkCum.FlavorPhytokinLabel>树液风味{0}</MilkCum.FlavorPhytokinLabel>
+    <MilkCum.FlavorAlienLabel>异常风味{0}</MilkCum.FlavorAlienLabel>
+    <MilkCum.FlavorFungoidInspect>真菌乳品：腐败更慢；食用可轻微减轻毒素堆积。</MilkCum.FlavorFungoidInspect>
+    <MilkCum.FlavorPhytokinInspect>植人树液乳品：食用有清香提神效果。</MilkCum.FlavorPhytokinInspect>
+    <MilkCum.FlavorAlienInspect>异常乳品：市价略高；多数人会感到诡异不适。</MilkCum.FlavorAlienInspect>
+    <MilkCum.FrozenMilkRequiresGood>冷冻母乳袋需要优质及以上盖章人奶。</MilkCum.FrozenMilkRequiresGood>
+    <MilkCum.FailBreastChastityLocked>胸部被密封（带锁泵已关），需要配对 Holokey。</MilkCum.FailBreastChastityLocked>
+    <MilkCum.FailGenitalChastityLocked>生殖器被密封（贞操带或关闭的带锁吸精/吸阴泵），需要配对 Holokey 开锁。</MilkCum.FailGenitalChastityLocked>
+    <MilkCum.FailArmbinderHands>双手被束臂带束缚，无法进行乳腺护理。</MilkCum.FailArmbinderHands>
+    <MilkCum.FM.Use>使用假阳具工位</MilkCum.FM.Use>
+    <MilkCum.FM.Reserved>已被占用</MilkCum.FM.Reserved>
+    <MilkCum.FM.Access>权限：{0}</MilkCum.FM.Access>
+    <MilkCum.FM.Public>公共</MilkCum.FM.Public>
+    <MilkCum.FM.Private>私人（房间主人）</MilkCum.FM.Private>
+    <MilkCum.FM.PrivateToggle>私人使用</MilkCum.FM.PrivateToggle>
+    <MilkCum.FM.PrivateToggleDesc>开启后仅房间主人可使用。</MilkCum.FM.PrivateToggleDesc>
+    <MilkCum.FM.IntensityLine>强度：{0}</MilkCum.FM.IntensityLine>
+    <MilkCum.FM.IntensityDesc>循环：标准 → 温和 → 强力（与挤奶台同思路）。</MilkCum.FM.IntensityDesc>
+    <MilkCum.FM.OrificeLine>偏好孔位：{0}</MilkCum.FM.OrificeLine>
+    <MilkCum.FM.OrificeVagina>阴道</MilkCum.FM.OrificeVagina>
+    <MilkCum.FM.OrificeBoth>双孔（阴+肛）</MilkCum.FM.OrificeBoth>
+    <MilkCum.FM.TankModeLine>精液罐模式：{0}</MilkCum.FM.TankModeLine>
+    <MilkCum.FM.TankModeToggle>罐模式：{0}</MilkCum.FM.TankModeToggle>
+    <MilkCum.FM.TankModeToggleDesc>在「灌精」（消耗储位精液瓶灌入体内）与「泻精」（将充盈精液排入储位并装瓶）之间切换。</MilkCum.FM.TankModeToggleDesc>
+    <MilkCum.FM.TankModeInject>灌精</MilkCum.FM.TankModeInject>
+    <MilkCum.FM.TankModeDrain>泻精</MilkCum.FM.TankModeDrain>
+    <MilkCum.FM.DrainCum>泻精到精液罐</MilkCum.FM.DrainCum>
+    <MilkCum.FM.Draining>{0} 正在泻精（已收集 {1} 瓶）</MilkCum.FM.Draining>
+    <MilkCum.FM.DrainDone>{0} 泻精完成，收集 {1} 瓶精液。</MilkCum.FM.DrainDone>
+    <MilkCum.FM.FailNotInflated>当前没有充盈精液可排</MilkCum.FM.FailNotInflated>
+    <MilkCum.FM.OrificeAnus>肛门</MilkCum.FM.OrificeAnus>
+    <MilkCum.FM.OrificeToggle>孔位：{0}</MilkCum.FM.OrificeToggle>
+    <MilkCum.FM.OrificeToggleDesc>有阴道时可在阴道/肛门间切换；无阴道固定肛门。被塞或贞操封住的孔不可用。</MilkCum.FM.OrificeToggleDesc>
+    <MilkCum.FM.InUseBy>{0} 使用中（{1}）</MilkCum.FM.InUseBy>
+    <MilkCum.FM.LastUsedBy>上次使用者：{0}</MilkCum.FM.LastUsedBy>
+    <MilkCum.FM.FailUnavailable>不可用</MilkCum.FM.FailUnavailable>
+    <MilkCum.FM.FailAccess>无法使用（私人/非主人）</MilkCum.FM.FailAccess>
+    <MilkCum.FM.FailForbidden>已禁止</MilkCum.FM.FailForbidden>
+    <MilkCum.FM.FailNoPower>未通电</MilkCum.FM.FailNoPower>
+    <MilkCum.FM.FailNoVagina>无阴道</MilkCum.FM.FailNoVagina>
+    <MilkCum.FM.FailNoAnus>无肛门</MilkCum.FM.FailNoAnus>
+    <MilkCum.FM.FailVaginaBlocked>阴道被挡（塞子或贞操）</MilkCum.FM.FailVaginaBlocked>
+    <MilkCum.FM.FailAnusBlocked>肛门被挡（塞子或贞操）</MilkCum.FM.FailAnusBlocked>
+    <MilkCum.FM.ReceiveInjectVagina>从精液罐灌入阴道</MilkCum.FM.ReceiveInjectVagina>
+    <MilkCum.FM.ReceiveInjectAnus>从精液罐灌入肛门</MilkCum.FM.ReceiveInjectAnus>
+    <MilkCum.FM.ReceiveInjectBoth>从精液罐双孔灌入</MilkCum.FM.ReceiveInjectBoth>
+    <MilkCum.Holokey.PickUp>收进随身物品栏（作为持钥人保管）</MilkCum.Holokey.PickUp>
+    <MilkCum.FM.AutoInjectToggle>允许自动灌入</MilkCum.FM.AutoInjectToggle>
+    <MilkCum.FM.AutoInjectToggleDesc>开启后，符合罐内瓶权限的殖民者可自动去坐灌（与骑乘同一套 AI 门槛）。</MilkCum.FM.AutoInjectToggleDesc>
+    <MilkCum.FM.AutoInjectOn>自动灌入：开</MilkCum.FM.AutoInjectOn>
+    <MilkCum.FM.AutoInjectOff>自动灌入：关</MilkCum.FM.AutoInjectOff>
+    <MilkCum.FM.Injecting>{0}：正在灌入{1}（已 {2} 瓶）</MilkCum.FM.Injecting>
+    <MilkCum.FM.InjectDone>{0}：已从自动椅精液罐接受 {1} 瓶。</MilkCum.FM.InjectDone>
+    <MilkCum.FM.FailNoTank>非带罐工位</MilkCum.FM.FailNoTank>
+    <MilkCum.FM.FailCannotInflate>无法灌入（胀腹/填塞不可用）</MilkCum.FM.FailCannotInflate>
+    <MilkCum.FM.FailNoAllowedBottle>罐内无可用精液瓶（请搬运盖章瓶入储位；检查产主可接受名单）</MilkCum.FM.FailNoAllowedBottle>
+    <MilkCum.EnableDbhThirstBladder>DBH 口渴与膀胱联动</MilkCum.EnableDbhThirstBladder>
+    <MilkCum.EnableDbhThirstBladderDesc>产奶微幅耗水、缺水降低流速、饮奶/乳制品补水，且如厕时顺带排出部分精液充盈。</MilkCum.EnableDbhThirstBladderDesc>
+    <MilkCum.EnableDbhHotSpringDeep>DBH 温泉深度联动</MilkCum.EnableDbhHotSpringDeep>
+    <MilkCum.EnableDbhHotSpringDeepDesc>泡温泉时加快乳腺炎症与喷乳恢复、暂缓带锁胀奶焦躁；极度胀奶/充盈无防护时有低概率漏液。</MilkCum.EnableDbhHotSpringDeepDesc>
+    <MilkCum.EnableDbhHygieneFeedback>DBH 卫生双向反馈</MilkCum.EnableDbhHygieneFeedback>
+    <MilkCum.EnableDbhHygieneFeedbackDesc>溢奶、漏精与踩到乳汁污物会微幅降低卫生值；淋浴/泡澡大幅提升卫生时顺带洗净体液污渍并减炎。</MilkCum.EnableDbhHygieneFeedbackDesc>
+    <MilkCum.EnableDbhSewagePush>DBH 污水管网排污</MilkCum.EnableDbhSewagePush>
+    <MilkCum.EnableDbhSewagePushDesc>在接入 DBH 管网的马桶/淋浴进行泄精或清洗时，将未装瓶废液推入污水管网。</MilkCum.EnableDbhSewagePushDesc>
+    <MilkCum.OpenAciSettings>打开 ACI（亲属恋爱与血统基因）设置…</MilkCum.OpenAciSettings>
+    <MilkCum.EnableBuiltInPipeSystem>启用内置奶管系统（VEF PipeSystem）</MilkCum.EnableBuiltInPipeSystem>
+    <MilkCum.EnableBuiltInPipeSystemDesc>关闭后隐藏本模组内置的奶管/储罐/水龙头建造栏，停用断管警报，并停止挤奶台/床边泵自动入管（适合改用其他管道模组或纯瓶装玩法；已有存档已造建筑不会报错）。</MilkCum.EnableBuiltInPipeSystemDesc>
+    <MilkCum.BedsideStationStorageInspect>储存：{0} / {1} 堆</MilkCum.BedsideStationStorageInspect>
+    <MilkCum.BedsideStationPreserving>已通电：冷藏保鲜（不腐败）</MilkCum.BedsideStationPreserving>
+    <MilkCum.BedsideStationChargingCold>已通电：预冷中（约 {0} 小时充满）</MilkCum.BedsideStationChargingCold>
+    <MilkCum.BedsideStationResidualCold>余冷：约还可保鲜 {0} 天</MilkCum.BedsideStationResidualCold>
+    <MilkCum.BedsideStationNotPreserving>未通电：内容物正常腐败</MilkCum.BedsideStationNotPreserving>
+    <MilkCum.BedsideStationDropAll>全部取出</MilkCum.BedsideStationDropAll>
+    <MilkCum.BedsideStationDropAllDesc>把床边集液站内储存的物品全部放到附近地面。</MilkCum.BedsideStationDropAllDesc>
+    <MilkCum.BedsideStationTake>取出 {0}</MilkCum.BedsideStationTake>
+    <MilkCum.BedsideStationEat>食用 {0}</MilkCum.BedsideStationEat>
+    <MilkCum.BedsideStationNotAllowed>不可食用（产主名单或食物限制）</MilkCum.BedsideStationNotAllowed>
 </LanguageData>

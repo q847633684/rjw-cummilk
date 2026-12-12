@@ -17,13 +17,13 @@ public class ThoughtWorker_HighToleranceLowMilk : ThoughtWorker
         if (p?.RaceProps?.Humanlike != true) return ThoughtState.Inactive;
         if (!p.IsLactating()) return ThoughtState.Inactive;
         var hediff = p.LactatingHediffWithComps();
-        var comp = hediff?.comps?.Find(c => c is HediffComp_EqualMilkingLactating) as HediffComp_EqualMilkingLactating;
+        var comp = hediff?.comps?.Find(c => c is HediffComp_MilkCumLactating) as HediffComp_MilkCumLactating;
         if (comp == null) return ThoughtState.Inactive;
         if (comp.IsPermanentLactation) return ThoughtState.Inactive;
-        float tolerance = EqualMilkingSettings.GetProlactinTolerance(p);
+        float tolerance = MilkCumSettings.GetProlactinTolerance(p);
         if (tolerance < ToleranceThreshold) return ThoughtState.Inactive;
         float severity = comp.Parent?.Severity ?? comp.CurrentLactationAmount;
-        float shortReserve = EqualMilkingSettings.baselineMilkDurationDays * 0.5f;
+        float shortReserve = MilkCumSettings.baselineMilkDurationDays * 0.5f;
         comp.EnsureReserveInitialized();
         bool lowReserve = comp.RemainingDays < shortReserve;
         bool lowYield = severity <= LowSeverityThreshold;

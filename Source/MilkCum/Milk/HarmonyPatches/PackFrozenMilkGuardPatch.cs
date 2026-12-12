@@ -19,17 +19,17 @@ public static class PackFrozenMilkGuardPatch
     [HarmonyPrefix]
     public static bool Prefix(RecipeDef recipeDef, Pawn worker, List<Thing> ingredients, ref IEnumerable<Thing> __result)
     {
-        if (recipeDef == null || EMDefOf.EM_PackFrozenBreastMilk == null
-            || recipeDef != EMDefOf.EM_PackFrozenBreastMilk)
+        if (recipeDef == null || MilkCumDefOf.MilkCum_PackFrozenBreastMilk == null
+            || recipeDef != MilkCumDefOf.MilkCum_PackFrozenBreastMilk)
             return true;
-        if (!EqualMilkingSettings.enableMilkQuality)
+        if (!MilkCumSettings.enableMilkQuality)
             return true;
 
         float q = MilkQualityHelper.MinIngredientQuality(ingredients);
         if (q >= 0f && MilkQualityHelper.IsGood(q))
             return true;
 
-        Messages.Message("EM.FrozenMilkRequiresGood".Translate(), MessageTypeDefOf.RejectInput, false);
+        Messages.Message("MilkCum.FrozenMilkRequiresGood".Translate(), MessageTypeDefOf.RejectInput, false);
         RefundIngredients(worker, ingredients);
         __result = Enumerable.Empty<Thing>();
         return false;

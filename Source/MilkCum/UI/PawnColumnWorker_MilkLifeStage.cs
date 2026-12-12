@@ -11,9 +11,9 @@ public class PawnColumnWorker_MilkLifeStage : PawnColumnWorker_MilkTextCenter
         DevelopmentalStage stage = StageOf(pawn);
         return stage switch
         {
-            DevelopmentalStage.Baby => "EM.LifeStageBaby".Translate(),
-            DevelopmentalStage.Child => "EM.LifeStageChild".Translate(),
-            _ => "EM.LifeStageAdult".Translate(),
+            DevelopmentalStage.Baby => "MilkCum.LifeStageBaby".Translate(),
+            DevelopmentalStage.Child => "MilkCum.LifeStageChild".Translate(),
+            _ => "MilkCum.LifeStageAdult".Translate(),
         };
     }
 

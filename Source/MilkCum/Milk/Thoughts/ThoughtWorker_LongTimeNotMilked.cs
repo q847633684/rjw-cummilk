@@ -13,7 +13,7 @@ public class ThoughtWorker_LongTimeNotMilked : ThoughtWorker
     protected override ThoughtState CurrentStateInternal(Pawn p)
     {
         if (p?.RaceProps?.Humanlike != true) return ThoughtState.Inactive;
-        var comp = p.CompEquallyMilkable();
+        var comp = p.CompMilkCumMilkable();
         if (comp == null || !p.IsLactating()) return ThoughtState.Inactive;
         float maxF = UnityEngine.Mathf.Max(0.01f, comp.maxFullness);
         if (comp.Fullness / maxF < 0.3f) return ThoughtState.Inactive;

@@ -40,13 +40,13 @@ public class JobDriver_UseFuckMachine : JobDriver
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_Values.Look(ref ticksElapsed, "EM.FM.ticksElapsed", 0);
-        Scribe_Values.Look(ref ticksDuration, "EM.FM.ticksDuration", 7500);
-        Scribe_Values.Look(ref ticksBetweenHearts, "EM.FM.hearts", 60);
-        Scribe_Values.Look(ref ticksBetweenThrusts, "EM.FM.thrusts", 60);
-        Scribe_Values.Look(ref restFallMult, "EM.FM.restFall", 1f);
-        Scribe_Values.Look(ref sexMult, "EM.FM.sexMult", 1f);
-        Scribe_Values.Look(ref orifice, "EM.FM.jobOrifice", FuckMachineOrifice.Anus);
+        Scribe_Values.Look(ref ticksElapsed, "MilkCum.FM.ticksElapsed", 0);
+        Scribe_Values.Look(ref ticksDuration, "MilkCum.FM.ticksDuration", 7500);
+        Scribe_Values.Look(ref ticksBetweenHearts, "MilkCum.FM.hearts", 60);
+        Scribe_Values.Look(ref ticksBetweenThrusts, "MilkCum.FM.thrusts", 60);
+        Scribe_Values.Look(ref restFallMult, "MilkCum.FM.restFall", 1f);
+        Scribe_Values.Look(ref sexMult, "MilkCum.FM.sexMult", 1f);
+        Scribe_Values.Look(ref orifice, "MilkCum.FM.jobOrifice", FuckMachineOrifice.Anus);
     }
 
     protected override IEnumerable<Toil> MakeNewToils()
@@ -79,7 +79,7 @@ public class JobDriver_UseFuckMachine : JobDriver
 
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.OnCell);
 
-        Toil riding = ToilMaker.MakeToil("EM_UseFuckMachine");
+        Toil riding = ToilMaker.MakeToil("MilkCum_UseFuckMachine");
         riding.initAction = () =>
         {
             pawn.rotationTracker?.FaceCell(fm.Position);
@@ -95,7 +95,7 @@ public class JobDriver_UseFuckMachine : JobDriver
             pawn.Drawer?.renderer?.renderTree?.SetDirty();
             GlobalTextureAtlasManager.TryMarkPawnFrameSetDirty(pawn);
             fm.currentRideInfo = "";
-            fm.lastRideInfo = "EM.FM.LastUsedBy".Translate(pawn.LabelShort);
+            fm.lastRideInfo = "MilkCum.FM.LastUsedBy".Translate(pawn.LabelShort);
 
             if (pawn != null && !pawn.Dead)
             {
@@ -142,7 +142,7 @@ public class JobDriver_UseFuckMachine : JobDriver
             if (needSex != null) needSex.CurLevel += sexGain;
             if (needJoy != null) needJoy.CurLevel += joy;
 
-            fm.currentRideInfo = "EM.FM.InUseBy".Translate(
+            fm.currentRideInfo = "MilkCum.FM.InUseBy".Translate(
                 pawn.LabelShort,
                 Building_FuckMachine.OrificeLabel(orifice));
         }

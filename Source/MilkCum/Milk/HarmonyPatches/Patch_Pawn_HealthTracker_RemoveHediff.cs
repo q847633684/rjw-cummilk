@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -26,7 +26,7 @@ public static class HediffSet_Remove_Patch
         if (hediff?.def != HediffDefOf.Lactating) return;
         Pawn pawn = hediff.pawn;
         if (pawn == null) return;
-        var comp = pawn.CompEquallyMilkable();
+        var comp = pawn.CompMilkCumMilkable();
         if (comp != null)
             comp.ClearPools();
         LactatingStateCache.ClearLactatingStateCache(pawn);

@@ -11,7 +11,7 @@ public static class FoodEnergyHelper
     /// <summary>设置「泌乳额外营养系数」相对 150 的倍率；与 Need_Food 补丁实扣一致。</summary>
     public static float LactationExtraNutritionBasisFactor()
     {
-        return Mathf.Clamp(EqualMilkingSettings.lactationExtraNutritionBasis, 0, 300) / 150f;
+        return Mathf.Clamp(MilkCumSettings.lactationExtraNutritionBasis, 0, 300) / 150f;
     }
 
     /// <summary>
@@ -23,7 +23,7 @@ public static class FoodEnergyHelper
         rawInstant = 0f;
         poolFull = true;
         if (pawn == null) return 0f;
-        var milkable = pawn.CompEquallyMilkable();
+        var milkable = pawn.CompMilkCumMilkable();
         var comp = pawn.LactatingHediffComp();
         if (milkable == null || comp == null) return 0f;
         // 与进水硬顶对齐：撑大满且关压力才停扣；开压力硬顶后仍有微量产奶则继续扣
@@ -36,7 +36,7 @@ public static class FoodEnergyHelper
     /// <summary>挤空再灌满一整池的约计营养（= maxFullness × PerPoolUnit × basis），与瞬时流速无关。</summary>
     public static float GetFillCycleNutritionEstimate(Pawn pawn)
     {
-        var milkable = pawn?.CompEquallyMilkable();
+        var milkable = pawn?.CompMilkCumMilkable();
         if (milkable == null) return 0f;
         return Mathf.Max(0f, milkable.maxFullness) * MilkNutrition.PerPoolUnit(pawn) * LactationExtraNutritionBasisFactor();
     }
@@ -76,7 +76,7 @@ public static class FoodEnergyHelper
         }
         else if (baby.needs.energy != null)
         {
-            consumed = hediffComp.GreedyConsume(amount / EqualMilkingSettings.nutritionToEnergyFactor) * EqualMilkingSettings.nutritionToEnergyFactor;
+            consumed = hediffComp.GreedyConsume(amount / MilkCumSettings.nutritionToEnergyFactor) * MilkCumSettings.nutritionToEnergyFactor;
             baby.needs.energy.CurLevel += consumed;
         }
         else

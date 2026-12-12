@@ -64,12 +64,12 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
         if (c.showMilk)
         {
             float badgeH = Mathf.Min(16f, inner.height - 4f);
-            float badgeW = Mathf.Max(16f, Text.CalcSize("EM.RestrictColSelfHandShort".Translate()).x + 6f);
-            float badgeW2 = Mathf.Max(16f, Text.CalcSize("EM.RestrictColSelfMachineShort".Translate()).x + 6f);
+            float badgeW = Mathf.Max(16f, Text.CalcSize("MilkCum.RestrictColSelfHandShort".Translate()).x + 6f);
+            float badgeW2 = Mathf.Max(16f, Text.CalcSize("MilkCum.RestrictColSelfMachineShort".Translate()).x + 6f);
             float by = inner.y + (inner.height - badgeH) * 0.5f;
-            DrawSelfBadge(new Rect(x, by, badgeW, badgeH), "EM.RestrictColSelfHandShort".Translate(), c.selfHand);
+            DrawSelfBadge(new Rect(x, by, badgeW, badgeH), "MilkCum.RestrictColSelfHandShort".Translate(), c.selfHand);
             x += badgeW + BadgeGap;
-            DrawSelfBadge(new Rect(x, by, badgeW2, badgeH), "EM.RestrictColSelfMachineShort".Translate(), c.selfMach);
+            DrawSelfBadge(new Rect(x, by, badgeW2, badgeH), "MilkCum.RestrictColSelfMachineShort".Translate(), c.selfMach);
             x += badgeW2 + BadgePad + 2f;
         }
 
@@ -84,7 +84,7 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
 
         if (Widgets.ButtonInvisible(rect))
         {
-            var comp = pawn.CompEquallyMilkable();
+            var comp = pawn.CompMilkCumMilkable();
             comp?.EnsureAllowedLists();
             comp?.EnsureMilkSettings();
             InvalidateCellCache(pawn);
@@ -95,22 +95,22 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
         {
             string listTip;
             if (c.showMilk)
-                listTip = string.Format("EM.RestrictColSummaryTip".Translate(), c.suck, c.hand, c.mach, c.eat);
+                listTip = string.Format("MilkCum.RestrictColSummaryTip".Translate(), c.suck, c.hand, c.mach, c.eat);
             else if (c.hasCum)
-                listTip = string.Format("EM.RestrictColSummaryEatOnlyCumTip".Translate(), c.eat);
+                listTip = string.Format("MilkCum.RestrictColSummaryEatOnlyCumTip".Translate(), c.eat);
             else
-                listTip = string.Format("EM.RestrictColSummaryEatOnlyTip".Translate(), c.eat);
-            string tip = "EM.ProducerRestrictionsColumnTip".Translate();
+                listTip = string.Format("MilkCum.RestrictColSummaryEatOnlyTip".Translate(), c.eat);
+            string tip = "MilkCum.ProducerRestrictionsColumnTip".Translate();
             if (c.showMilk)
             {
                 string selfTip = string.Format(
-                    "EM.RestrictColSelfTip".Translate(),
-                    c.selfHand ? "EM.RestrictColOn".Translate() : "EM.RestrictColOff".Translate(),
-                    c.selfMach ? "EM.RestrictColOn".Translate() : "EM.RestrictColOff".Translate());
+                    "MilkCum.RestrictColSelfTip".Translate(),
+                    c.selfHand ? "MilkCum.RestrictColOn".Translate() : "MilkCum.RestrictColOff".Translate(),
+                    c.selfMach ? "MilkCum.RestrictColOn".Translate() : "MilkCum.RestrictColOff".Translate());
                 tip += "\n" + selfTip;
             }
             if (c.hasCum && c.showMilk)
-                tip += "\n" + "EM.RestrictColBothPartsTip".Translate();
+                tip += "\n" + "MilkCum.RestrictColBothPartsTip".Translate();
             TooltipHandler.TipRegion(rect, tip + "\n\n" + listTip);
         }
     }
@@ -131,7 +131,7 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
             return false;
         }
 
-        CompEquallyMilkable comp = pawn.CompEquallyMilkable();
+        CompMilkCumMilkable comp = pawn.CompMilkCumMilkable();
         int suck = CountAlive(comp?.allowedSucklers);
         int hand = CountAlive(comp?.allowedHandMilkers);
         int mach = CountAlive(comp?.allowedMachineMilkers);
@@ -197,16 +197,16 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
     {
         if (!showMilk)
         {
-            if (eat <= 0) return "EM.RestrictColEmpty".Translate();
-            return string.Format("EM.RestrictColPartEat".Translate(), eat);
+            if (eat <= 0) return "MilkCum.RestrictColEmpty".Translate();
+            return string.Format("MilkCum.RestrictColPartEat".Translate(), eat);
         }
         var parts = new List<string>(4);
-        if (suck > 0) parts.Add(string.Format("EM.RestrictColPartSuckle".Translate(), suck));
-        if (hand > 0) parts.Add(string.Format("EM.RestrictColPartHand".Translate(), hand));
-        if (mach > 0) parts.Add(string.Format("EM.RestrictColPartMachine".Translate(), mach));
-        if (eat > 0) parts.Add(string.Format("EM.RestrictColPartEat".Translate(), eat));
-        if (parts.Count == 0) return "EM.RestrictColEmpty".Translate();
-        string sep = "EM.RestrictColSep".Translate();
+        if (suck > 0) parts.Add(string.Format("MilkCum.RestrictColPartSuckle".Translate(), suck));
+        if (hand > 0) parts.Add(string.Format("MilkCum.RestrictColPartHand".Translate(), hand));
+        if (mach > 0) parts.Add(string.Format("MilkCum.RestrictColPartMachine".Translate(), mach));
+        if (eat > 0) parts.Add(string.Format("MilkCum.RestrictColPartEat".Translate(), eat));
+        if (parts.Count == 0) return "MilkCum.RestrictColEmpty".Translate();
+        string sep = "MilkCum.RestrictColSep".Translate();
         var sb = new StringBuilder();
         for (int i = 0; i < parts.Count; i++)
         {
@@ -225,7 +225,7 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
     {
         showMilk = false;
         hasCum = false;
-        if (pawn?.CompEquallyMilkable() == null) return false;
+        if (pawn?.CompMilkCumMilkable() == null) return false;
 
         int id = pawn.thingIDNumber;
         int tick = Find.TickManager.TicksGame;
@@ -244,7 +244,7 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
     }
 
     protected override string GetHeaderTip(PawnTable table)
-        => "EM.ProducerRestrictionsColumnTip".Translate();
+        => "MilkCum.ProducerRestrictionsColumnTip".Translate();
 
     public override int GetMinWidth(PawnTable table) => 108;
     public override int GetOptimalWidth(PawnTable table) => 140;

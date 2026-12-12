@@ -1,0 +1,104 @@
+using MilkCum.Core;
+using MilkCum.Milk.Comps;
+using MilkCum.Milk.Helpers;
+using MilkCum.Milk.World;
+using RimWorld;
+using Verse;
+using UnityEngine;
+using System;
+using System.Text;
+using System.Collections.Generic;
+using System.Linq;
+using rjw;
+
+public partial class HediffWithComps_MilkCumLactating : HediffWithComps
+{
+
+    /// <summary>Granularity: 4 steps per severity (0.25). Stage table covers 0..MaxSeverityForStages; higher severity uses last stage. maxSteps=81, count=162; if future allows severity>20 (e.g. large dose), display stays at last stage—not a bug, just a note.</summary>
+    private const int SeverityStepsPerUnit = 4;
+    private const int MaxSeverityForStages = 20;
+    private HediffStage[] hediffStages;
+    private HediffStage vanillaStage;
+    private bool isDirty = true;
+    public override HediffStage CurStage => GetCurStage();
+    public override int CurStageIndex
+    {
+        get
+        {
+            try
+            {
+                // 与 GetCurStage 同口径：不可挤奶类人走 vanilla 档
+                if (!pawn.IsMilkable() && pawn.RaceProps.Humanlike)
+                    return 0;
+                var comp = pawn.CompMilkCumMilkable();
+                int raw = GetStageIndex(this.Severity, (comp?.Fullness ?? 0f) >= Mathf.Max(0.01f, comp?.maxFullness ?? 1f));
+                // 信息卡/原版会用 CurStageIndex 访问 def.stages[index]，必须落在 [0, def.stages.Count-1]，否则闪退
+                if (def.stages == null || def.stages.Count == 0)
+                    return 0;
+                return Mathf.Min(raw, def.stages.Count - 1);
+            }
+            catch (Exception ex)
+            {
+                Log.WarningOnce($"[MilkCum] CurStageIndex failed for {pawn?.LabelShort}: {ex.Message}", Gen.HashCombineInt(pawn?.thingIDNumber ?? 0, 0x4C53));
+                return 0;
+            }
+        }
+    }
+    public override void PostTick()
+    {
+        if (isDirty)
+        {
+            isDirty = false;
+            this.GenStages();
+        }
+        base.PostTick();
+        // 放在 base 之后：本 tick 内 CompPostTick 可能改 Severity，收尾再钳制
+        if (!pawn.IsMilkable() && pawn.RaceProps.Humanlike && this.Severity > 1f)
+            this.Severity = 0.9999f;
+    }
+    public override bool TryMergeWith(Hediff other)
+    {
+        if (other == null || other.def != this.def)
+            return false;
+        float severityBefore = this.Severity;
+        this.Severity += other.Severity;
+        if (this.Severity > 3f)
+            this.Severity = 3f;
+        if (other.Severity >= 1f || this.Severity >= 1f)
+            this.ageTicks = 0;
+        // 只合并 Severity，不加 U。记录合并前数值供补药结算。
+        if (comps != null)
+        {
+            foreach (var c in comps)
+                if (c is HediffComp_MilkCumLactating comp)
+                {
+                    comp.RecordAndApplyDrugMerge(other.Severity, severityBefore);
+                    break;
+                }
+        }
+        return true;
+    }
+    public void SetDirty()
+    {
+        isDirty = true;
+    }
+    private HediffComp_MilkCumLactating LactatingComp => this.TryGetComp<HediffComp_MilkCumLactating>();
+
+    public void OnGathered()
+    {
+        LactatingComp?.NotifySuckStimulus(0.35f);
+    }
+    public void OnGathered(float fullness)
+    {
+        LactatingComp?.NotifySuckStimulus(Mathf.Clamp(fullness, 0f, 0.35f));
+    }
+    /// <summary>挤奶/吸奶后按被扣量的池侧添加喷乳反射刺激（仅被操作的该侧 R 升高）。stimulusMult 供挤奶台温和/强力。</summary>
+    public void OnGatheredLetdownByKeys(IEnumerable<string> drainedKeys, float stimulusMult = 1f)
+    {
+        if (drainedKeys == null) return;
+        var comp = LactatingComp;
+        foreach (string key in drainedKeys)
+            comp?.AddLetdownReflexStimulus(key, stimulusMult);
+    }
+    public override bool Visible => pawn.IsMilkable() || pawn.RaceProps.Humanlike;
+}

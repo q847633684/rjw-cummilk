@@ -31,7 +31,7 @@ public static class MilkQualityHelper
     /// <summary>挤奶盖章用：基础 GetMilkQuality，若本次扣到带乳腺炎的乳对则压到劣质档。</summary>
     public static float QualityForGather(Pawn milked, System.Collections.Generic.List<string> drainedKeys)
     {
-        if (!EqualMilkingSettings.enableMilkQuality || milked == null) return -1f;
+        if (!MilkCumSettings.enableMilkQuality || milked == null) return -1f;
         float q = milked.LactatingHediffComp()?.GetMilkQuality() ?? 1f;
         if (DrainedMastiticPair(milked, drainedKeys))
             q = Mathf.Min(q, MastitisDrainQualityCap);
@@ -41,7 +41,7 @@ public static class MilkQualityHelper
     public static bool DrainedMastiticPair(Pawn milked, System.Collections.Generic.List<string> drainedKeys)
     {
         if (milked == null || drainedKeys == null || drainedKeys.Count == 0) return false;
-        if (EMDefOf.EM_Mastitis == null || milked.health?.hediffSet == null) return false;
+        if (MilkCumDefOf.MilkCum_Mastitis == null || milked.health?.hediffSet == null) return false;
         for (int i = 0; i < drainedKeys.Count; i++)
         {
             string poolKey = BreastPoolExtensions.GetPoolKeyFromSideKey(drainedKeys[i]);
@@ -56,28 +56,28 @@ public static class MilkQualityHelper
     /// <summary>母体任一对乳有乳腺炎（Conditions 惩罚）。亲喂无 drainedKeys 回退用。</summary>
     public static bool MotherHasMastiticPair(Pawn milked)
     {
-        if (milked == null || EMDefOf.EM_Mastitis == null) return false;
-        return milked.health?.hediffSet?.HasHediff(EMDefOf.EM_Mastitis) == true;
+        if (milked == null || MilkCumDefOf.MilkCum_Mastitis == null) return false;
+        return milked.health?.hediffSet?.HasHediff(MilkCumDefOf.MilkCum_Mastitis) == true;
     }
 
     /// <summary>食用/哺乳后按质量给心情；enableMilkQuality 关则 no-op。</summary>
     public static void ApplyIngestThoughts(Pawn ingester, float milkQuality)
     {
-        if (!EqualMilkingSettings.enableMilkQuality || ingester?.needs?.mood?.thoughts?.memories == null)
+        if (!MilkCumSettings.enableMilkQuality || ingester?.needs?.mood?.thoughts?.memories == null)
             return;
         if (milkQuality < 0f) return;
         if (IsPoor(milkQuality))
         {
-            if (EMDefOf.EM_PoorMilkIngested != null)
-                ingester.needs.mood.thoughts.memories.TryGainMemory(EMDefOf.EM_PoorMilkIngested);
+            if (MilkCumDefOf.MilkCum_PoorMilkIngested != null)
+                ingester.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_PoorMilkIngested);
             return;
         }
-        if (!IsGood(milkQuality) || EMDefOf.EM_GoodMilkIngested == null) return;
-        var thought = (Thought_Memory)ThoughtMaker.MakeThought(EMDefOf.EM_GoodMilkIngested);
+        if (!IsGood(milkQuality) || MilkCumDefOf.MilkCum_GoodMilkIngested == null) return;
+        var thought = (Thought_Memory)ThoughtMaker.MakeThought(MilkCumDefOf.MilkCum_GoodMilkIngested);
         if (thought == null) return;
         // stage0 优质；stage1 极优（ThoughtDefs 两档）
-        if (IsExcellent(milkQuality) && EMDefOf.EM_GoodMilkIngested.stages != null
-            && EMDefOf.EM_GoodMilkIngested.stages.Count > 1)
+        if (IsExcellent(milkQuality) && MilkCumDefOf.MilkCum_GoodMilkIngested.stages != null
+            && MilkCumDefOf.MilkCum_GoodMilkIngested.stages.Count > 1)
             thought.SetForcedStage(1);
         ingester.needs.mood.thoughts.memories.TryGainMemory(thought);
     }
@@ -108,13 +108,13 @@ public static class MilkQualityHelper
             case MilkFlavorOrigin.Phytokin:
                 if (ingester.needs?.rest != null)
                     ingester.needs.rest.CurLevel = Mathf.Min(ingester.needs.rest.MaxLevel, ingester.needs.rest.CurLevel + 0.05f);
-                if (EMDefOf.EM_PhytokinDairyRefresh != null)
-                    ingester.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_PhytokinDairyRefresh);
+                if (MilkCumDefOf.MilkCum_PhytokinDairyRefresh != null)
+                    ingester.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_PhytokinDairyRefresh);
                 break;
             case MilkFlavorOrigin.Alien:
-                if (EMDefOf.EM_AlienDairyEerie != null
-                    && !IdeoCompat.HasPrecept(ingester, "EM_Milking_RanchUtility"))
-                    ingester.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_AlienDairyEerie);
+                if (MilkCumDefOf.MilkCum_AlienDairyEerie != null
+                    && !IdeoCompat.HasPrecept(ingester, "MilkCum_Milking_RanchUtility"))
+                    ingester.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_AlienDairyEerie);
                 break;
         }
     }
@@ -122,7 +122,7 @@ public static class MilkQualityHelper
     /// <summary>婴儿/幼体不可食用已盖章的劣质奶制品。</summary>
     public static bool IsBabyBlockedByPoorMilk(Pawn consumer, Thing food)
     {
-        if (!EqualMilkingSettings.enableMilkQuality || consumer == null || food == null) return false;
+        if (!MilkCumSettings.enableMilkQuality || consumer == null || food == null) return false;
         if (!consumer.RaceProps.Humanlike) return false;
         if (!consumer.DevelopmentalStage.Baby() && !consumer.DevelopmentalStage.Child()) return false;
         return IsPoor(GetStampedQuality(food));

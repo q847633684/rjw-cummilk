@@ -20,12 +20,12 @@ public class PawnColumnWorker_MilkFullness : PawnColumnWorker_MilkTextCenter
     static float SortValue(Pawn pawn)
     {
         if (pawn == null || !pawn.IsLactating()) return -1f;
-        var comp = pawn.CompEquallyMilkable();
+        var comp = pawn.CompMilkCumMilkable();
         if (comp == null) return -1f;
         float maxF = Mathf.Max(0.01f, comp.maxFullness);
         return comp.Fullness / maxF;
     }
 
     protected override string GetHeaderTip(PawnTable table)
-        => "EM.MilkFullnessColumnTip".Translate();
+        => "MilkCum.MilkFullnessColumnTip".Translate();
 }

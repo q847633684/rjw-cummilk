@@ -13,15 +13,15 @@ public class Recipe_TreatMastitis : Recipe_Surgery
     public override bool AvailableOnNow(Thing thing, BodyPartRecord part = null)
     {
         if (thing is not Pawn pawn) return false;
-        if (EMDefOf.EM_Mastitis == null) return false;
-        if (!pawn.health.hediffSet.HasHediff(EMDefOf.EM_Mastitis)) return false;
+        if (MilkCumDefOf.MilkCum_Mastitis == null) return false;
+        if (!pawn.health.hediffSet.HasHediff(MilkCumDefOf.MilkCum_Mastitis)) return false;
         return base.AvailableOnNow(thing, part);
     }
 
     public override void ApplyOnPawn(Pawn pawn, BodyPartRecord part, Pawn billDoer, List<Thing> ingredients, Bill bill)
     {
         if (pawn == null) return;
-        var mastitis = pawn.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_Mastitis);
+        var mastitis = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_Mastitis);
         if (mastitis != null)
         {
             if (mastitis.Severity <= 0.35f)

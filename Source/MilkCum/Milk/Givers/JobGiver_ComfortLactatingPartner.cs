@@ -11,14 +11,14 @@ public class JobGiver_ComfortLactatingPartner : ThinkNode_JobGiver
 {
     protected override Job TryGiveJob(Pawn pawn)
     {
-        if (!LactationSocialHelper.Enabled || EMDefOf.EM_ComfortLactatingPartner == null) return null;
+        if (!LactationSocialHelper.Enabled || MilkCumDefOf.MilkCum_ComfortLactatingPartner == null) return null;
         if (!pawn.IsIdleOrRecreating()) return null;
         Pawn partner = LovePartnerRelationUtility.ExistingMostLikedLovePartner(pawn, false);
         if (partner == null || partner.Map != pawn.Map) return null;
         if (!LactationSocialHelper.CanOfferComfort(pawn, partner)) return null;
         // 不预约 partner（对方正忙于挤奶/哺乳）；仅检查可达
         if (!pawn.CanReach(partner, PathEndMode.Touch, Danger.None)) return null;
-        Job job = JobMaker.MakeJob(EMDefOf.EM_ComfortLactatingPartner, partner);
+        Job job = JobMaker.MakeJob(MilkCumDefOf.MilkCum_ComfortLactatingPartner, partner);
         job.expiryInterval = 2000;
         return job;
     }

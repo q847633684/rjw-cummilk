@@ -1,12 +1,12 @@
 <Defs>
-    <GeneDef Name="EM_MilkBase" Abstract="True">
+    <GeneDef Name="MilkCum_MilkBase" Abstract="True">
         <displayCategory>Milk</displayCategory>
         <exclusionTags>
             <li>Milk</li>
         </exclusionTags>
     </GeneDef>
-    <GeneDef ParentName="EM_MilkBase">
-        <defName>EM_Lactation_Enhanced</defName>
+    <GeneDef ParentName="MilkCum_MilkBase">
+        <defName>MilkCum_Lactation_Enhanced</defName>
         <label>enhanced lactation</label>
         <labelShortAdj>enhanced lactation</labelShortAdj>
         <description>Carrier of this gene has enhanced lactation ability</description>
@@ -14,8 +14,8 @@
         <displayOrderInCategory>10</displayOrderInCategory>
         <biostatMet>-1</biostatMet>
     </GeneDef>
-    <GeneDef ParentName="EM_MilkBase">
-        <defName>EM_Lactation_Poor</defName>
+    <GeneDef ParentName="MilkCum_MilkBase">
+        <defName>MilkCum_Lactation_Poor</defName>
         <label>poor lactation</label>
         <labelShortAdj>poor lactation</labelShortAdj>
         <description>Carrier of this gene has poor lactation ability</description>
@@ -25,7 +25,7 @@
     </GeneDef>
     <GeneDef>
         <displayCategory>Milk</displayCategory>
-        <defName>EM_Permanent_Lactation</defName>
+        <defName>MilkCum_Permanent_Lactation</defName>
         <label>permanent lactation</label>
         <labelShortAdj>permanent lactation</labelShortAdj>
         <description>Carrier of this gene has permanent lactation</description>
@@ -37,7 +37,7 @@
     <!-- 可与产奶量基因并存（不用 Milk exclusion） -->
     <GeneDef>
         <displayCategory>Milk</displayCategory>
-        <defName>EM_Mastitis_Resistant</defName>
+        <defName>MilkCum_Mastitis_Resistant</defName>
         <label>mastitis resistant</label>
         <labelShortAdj>mastitis-resistant</labelShortAdj>
         <description>Carrier resists breast clogging and inflammation; mastitis risk is much lower.</description>
@@ -46,12 +46,12 @@
         <biostatMet>-1</biostatMet>
         <biostatCpx>1</biostatCpx>
         <exclusionTags>
-            <li>EM_MastitisGene</li>
+            <li>MilkCum_MastitisGene</li>
         </exclusionTags>
     </GeneDef>
     <GeneDef>
         <displayCategory>Milk</displayCategory>
-        <defName>EM_Low_Prolactin_Tolerance</defName>
+        <defName>MilkCum_Low_Prolactin_Tolerance</defName>
         <label>stable prolactin response</label>
         <labelShortAdj>stable prolactin</labelShortAdj>
         <description>Carrier builds prolactin tolerance more slowly, keeping drug-driven lactation effective longer.</description>
@@ -60,14 +60,14 @@
         <biostatMet>-1</biostatMet>
     </GeneDef>
     <!-- 喷乳反射：互斥；直接影响挤奶后 R 抬升 -->
-    <GeneDef Name="EM_LetdownBase" Abstract="True">
+    <GeneDef Name="MilkCum_LetdownBase" Abstract="True">
         <displayCategory>Milk</displayCategory>
         <exclusionTags>
-            <li>EM_Letdown</li>
+            <li>MilkCum_Letdown</li>
         </exclusionTags>
     </GeneDef>
-    <GeneDef ParentName="EM_LetdownBase">
-        <defName>EM_Letdown_Keen</defName>
+    <GeneDef ParentName="MilkCum_LetdownBase">
+        <defName>MilkCum_Letdown_Keen</defName>
         <label>keen letdown</label>
         <labelShortAdj>keen letdown</labelShortAdj>
         <description>Milk ejection responds strongly to milking and nursing. Letdown reflex rises faster.</description>
@@ -75,8 +75,8 @@
         <displayOrderInCategory>30</displayOrderInCategory>
         <biostatMet>-1</biostatMet>
     </GeneDef>
-    <GeneDef ParentName="EM_LetdownBase">
-        <defName>EM_Letdown_Dull</defName>
+    <GeneDef ParentName="MilkCum_LetdownBase">
+        <defName>MilkCum_Letdown_Dull</defName>
         <label>dull letdown</label>
         <labelShortAdj>dull letdown</labelShortAdj>
         <description>Milk ejection is sluggish. Letdown reflex rises slowly after milking.</description>
@@ -87,7 +87,7 @@
     <!-- 与抗炎对位 -->
     <GeneDef>
         <displayCategory>Milk</displayCategory>
-        <defName>EM_Mastitis_Prone</defName>
+        <defName>MilkCum_Mastitis_Prone</defName>
         <label>mastitis prone</label>
         <labelShortAdj>mastitis-prone</labelShortAdj>
         <description>Carrier is prone to breast clogging and inflammation; mastitis risk is higher.</description>
@@ -95,18 +95,18 @@
         <displayOrderInCategory>22</displayOrderInCategory>
         <biostatMet>1</biostatMet>
         <exclusionTags>
-            <li>EM_MastitisGene</li>
+            <li>MilkCum_MastitisGene</li>
         </exclusionTags>
     </GeneDef>
     <!-- 胎生：分娩后 L/池初值 -->
-    <GeneDef Name="EM_BirthLactationBase" Abstract="True">
+    <GeneDef Name="MilkCum_BirthLactationBase" Abstract="True">
         <displayCategory>Milk</displayCategory>
         <exclusionTags>
-            <li>EM_BirthLactation</li>
+            <li>MilkCum_BirthLactation</li>
         </exclusionTags>
     </GeneDef>
-    <GeneDef ParentName="EM_BirthLactationBase">
-        <defName>EM_BirthLactation_Nurturing</defName>
+    <GeneDef ParentName="MilkCum_BirthLactationBase">
+        <defName>MilkCum_BirthLactation_Nurturing</defName>
         <label>nurturing birth lactation</label>
         <labelShortAdj>nurturing lactation</labelShortAdj>
         <description>After giving birth, lactation drive and initial milk stores are stronger.</description>
@@ -114,8 +114,8 @@
         <displayOrderInCategory>40</displayOrderInCategory>
         <biostatMet>-1</biostatMet>
     </GeneDef>
-    <GeneDef ParentName="EM_BirthLactationBase">
-        <defName>EM_BirthLactation_Depleted</defName>
+    <GeneDef ParentName="MilkCum_BirthLactationBase">
+        <defName>MilkCum_BirthLactation_Depleted</defName>
         <label>depleted birth lactation</label>
         <labelShortAdj>depleted lactation</labelShortAdj>
         <description>Birth leaves the carrier drained; lactation drive and initial milk stores are weaker.</description>

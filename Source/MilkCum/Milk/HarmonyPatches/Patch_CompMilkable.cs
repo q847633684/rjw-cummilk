@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -16,7 +16,7 @@ using Verse.AI;
 namespace MilkCum.Milk.HarmonyPatches;
 
 /// <summary>
-/// 禁用原版 CompMilkable.Active，并将 Gathered 重定向到 CompEquallyMilkable。
+/// 禁用原版 CompMilkable.Active，并将 Gathered 重定向到 CompMilkCumMilkable。
 /// RimWorld 1.7：Active 在 CompMilkable 上 override；Gathered 只声明在 CompHasGatherableBodyResource。
 /// 不走 PatchAll（属性/继承槽易成 null）；由 ApplyPatches 手动挂接。
 /// </summary>
@@ -56,7 +56,7 @@ public static class CompMilkable_Patch
 
     public static bool Get_Active_Prefix(CompHasGatherableBodyResource __instance, ref bool __result)
     {
-        // 仅压掉原版 CompMilkable 本类；本模 CompEquallyMilkable 与其它模组自定义子类放行
+        // 仅压掉原版 CompMilkable 本类；本模 CompMilkCumMilkable 与其它模组自定义子类放行
         if (__instance.GetType() == typeof(CompMilkable))
         {
             __result = false;
@@ -66,11 +66,11 @@ public static class CompMilkable_Patch
     }
 
     /// <summary>
-    /// CompEquallyMilkable.Gathered 为 new 隐藏：月经 UI LactateSelf 等经 CompMilkable 引用调用时会打到基类。
+    /// CompMilkCumMilkable.Gathered 为 new 隐藏：月经 UI LactateSelf 等经 CompMilkable 引用调用时会打到基类。
     /// </summary>
     public static bool Gathered_Prefix(CompHasGatherableBodyResource __instance, Pawn doer)
     {
-        if (__instance is CompEquallyMilkable eq)
+        if (__instance is CompMilkCumMilkable eq)
         {
             eq.Gathered(doer);
             return false;
