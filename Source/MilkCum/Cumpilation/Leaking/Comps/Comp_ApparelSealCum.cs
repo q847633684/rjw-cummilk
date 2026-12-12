@@ -13,20 +13,19 @@ using rjw;
 using Cumpilation.Cumflation;
 using MilkCum.Milk.Helpers;
 
-namespace Cumpilation.Leaking
+namespace Cumpilation.Leaking;
+
+public class Comp_ApparelSealCum : ThingComp
 {
-    public class Comp_ApparelSealCum : ThingComp
+    private CompProperties_ApparelSealCum Props => (CompProperties_ApparelSealCum)props;
+
+
+    public override void Notify_Equipped(Pawn pawn)
     {
-        private CompProperties_ApparelSealCum Props => (CompProperties_ApparelSealCum)props;
-
-
-        public override void Notify_Equipped(Pawn pawn)
-        {
-            pawn.health.AddHediff(DefOfs.Cumpilation_Sealed, pawn.GetGenitalsPart());
-        }
-        public override void Notify_Unequipped(Pawn pawn)
-        {
-            pawn.health.RemoveHediff(pawn.health.hediffSet.GetFirstHediffOfDef(DefOfs.Cumpilation_Sealed));
-        }
+        pawn.health.AddHediff(DefOfs.Cumpilation_Sealed, pawn.GetGenitalsPart());
+    }
+    public override void Notify_Unequipped(Pawn pawn)
+    {
+        pawn.health.RemoveHediff(pawn.health.hediffSet.GetFirstHediffOfDef(DefOfs.Cumpilation_Sealed));
     }
 }

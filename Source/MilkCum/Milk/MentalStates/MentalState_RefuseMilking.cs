@@ -10,5 +10,5 @@ namespace MilkCum.Milk.MentalStates;
 /// </summary>
 public class MentalState_RefuseMilking : MentalState
 {
-	public override RandomSocialMode SocialModeMax() => RandomSocialMode.Quiet;
+    public override RandomSocialMode SocialModeMax() => RandomSocialMode.Quiet;
 }

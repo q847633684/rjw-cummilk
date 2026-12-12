@@ -6,14 +6,13 @@ using System.Text;
 using System.Threading.Tasks;
 using Verse;
 
-namespace Cumpilation.Common
+namespace Cumpilation.Common;
+
+public class HediffCompProperties_FluidChangeWithPenalty : HediffCompProperties_FluidChange
 {
-    public class HediffCompProperties_FluidChangeWithPenalty : HediffCompProperties_FluidChange
-    {
-        public HediffDef penaltyHediff;
-        public float penaltySeverity;
+    public HediffDef penaltyHediff;
+    public float penaltySeverity;
 
-        public HediffCompProperties_FluidChangeWithPenalty() => this.compClass = typeof(HediffComp_FluidChangeWithPenalty);
+    public HediffCompProperties_FluidChangeWithPenalty() => this.compClass = typeof(HediffComp_FluidChangeWithPenalty);
 
-    }
 }

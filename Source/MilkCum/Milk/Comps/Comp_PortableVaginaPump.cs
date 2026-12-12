@@ -10,42 +10,42 @@ namespace MilkCum.Milk.Comps;
 [StaticConstructorOnStartup]
 public class Comp_PortableVaginaPump : Comp_PortableGenitalPumpBase
 {
-	static SexFluidDef _girlCum;
-	static SexFluidDef GirlCumFluid =>
-		_girlCum ??= DefDatabase<SexFluidDef>.GetNamedSilentFail("GirlCum");
+    static SexFluidDef _girlCum;
+    static SexFluidDef GirlCumFluid =>
+        _girlCum ??= DefDatabase<SexFluidDef>.GetNamedSilentFail("GirlCum");
 
-	protected override string AutoScribeKey => "EM.PortableVaginaPumpAuto";
-	protected override string StoredScribeKey => "EM.PortableVaginaPumpStored";
-	protected override string KeyPrefix => "EM.PortableVaginaPump";
+    protected override string AutoScribeKey => "EM.PortableVaginaPumpAuto";
+    protected override string StoredScribeKey => "EM.PortableVaginaPumpStored";
+    protected override string KeyPrefix => "EM.PortableVaginaPump";
 
-	protected override bool IsLockedPumpDef()
-		=> parent?.def != null
-			&& EMDefOf.EM_LockedPortableVaginaPump != null
-			&& parent.def == EMDefOf.EM_LockedPortableVaginaPump;
+    protected override bool IsLockedPumpDef()
+        => parent?.def != null
+            && EMDefOf.EM_LockedPortableVaginaPump != null
+            && parent.def == EMDefOf.EM_LockedPortableVaginaPump;
 
-	static Texture2D _gizmoIcon;
-	protected override Texture2D GizmoIcon =>
-		_gizmoIcon ??= ContentFinder<Texture2D>.Get("Things/Item/Apparel/PortableVaginaPump", reportFailure: false)
-			?? BaseContent.BadTex;
+    static Texture2D _gizmoIcon;
+    protected override Texture2D GizmoIcon =>
+        _gizmoIcon ??= ContentFinder<Texture2D>.Get("Things/Item/Apparel/PortableVaginaPump", reportFailure: false)
+            ?? BaseContent.BadTex;
 
-	protected override float SampleFluid(Pawn wearer, out SexFluidDef fluid)
-	{
-		fluid = GirlCumFluid;
-		if (fluid == null) return 0f;
-		BodyPartRecord genitalBpr = Genital_Helper.get_genitalsBPR(wearer);
-		if (genitalBpr == null) return 0f;
-		List<Hediff> parts = Genital_Helper.get_PartsHediffList(wearer, genitalBpr);
-		if (parts == null) return 0f;
+    protected override float SampleFluid(Pawn wearer, out SexFluidDef fluid)
+    {
+        fluid = GirlCumFluid;
+        if (fluid == null) return 0f;
+        BodyPartRecord genitalBpr = Genital_Helper.get_genitalsBPR(wearer);
+        if (genitalBpr == null) return 0f;
+        List<Hediff> parts = Genital_Helper.get_PartsHediffList(wearer, genitalBpr);
+        if (parts == null) return 0f;
 
-		float sum = 0f;
-		for (int i = 0; i < parts.Count; i++)
-		{
-			Hediff h = parts[i];
-			if (h is not ISexPartHediff isp || !Genital_Helper.is_vagina(h)) continue;
-			HediffComp_SexPart comp = isp.GetPartComp();
-			if (comp?.Fluid != fluid) continue;
-			sum += Mathf.Max(0f, comp.FluidAmount);
-		}
-		return sum;
-	}
+        float sum = 0f;
+        for (int i = 0; i < parts.Count; i++)
+        {
+            Hediff h = parts[i];
+            if (h is not ISexPartHediff isp || !Genital_Helper.is_vagina(h)) continue;
+            HediffComp_SexPart comp = isp.GetPartComp();
+            if (comp?.Fluid != fluid) continue;
+            sum += Mathf.Max(0f, comp.FluidAmount);
+        }
+        return sum;
+    }
 }

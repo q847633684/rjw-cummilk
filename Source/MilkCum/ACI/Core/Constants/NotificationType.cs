@@ -1,8 +1,8 @@
-﻿namespace MilkCum.ACI.Core.Constants;
+namespace MilkCum.ACI.Core.Constants;
 
 public enum NotificationType : byte
 {
-	StrongBlood,
-	Inbred,
-	Legacy
+    StrongBlood,
+    Inbred,
+    Legacy
 }

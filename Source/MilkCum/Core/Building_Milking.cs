@@ -7,114 +7,114 @@ namespace MilkCum.Core;
 /// <summary>挤奶强度：温和偏 R/低炎；强力偏速度产量、略抬炎症。见 记忆库/逻辑.md §12.10。</summary>
 public enum MilkingIntensityMode : byte
 {
-	Normal = 0,
-	Gentle = 1,
-	Force = 2
+    Normal = 0,
+    Gentle = 1,
+    Force = 2
 }
 
 public class Building_Milking : Building_Storage
 {
-	public MilkingIntensityMode intensityMode = MilkingIntensityMode.Normal;
+    public MilkingIntensityMode intensityMode = MilkingIntensityMode.Normal;
 
-	public bool IsPowered => this.TryGetComp<CompPowerTrader>()?.PowerOn ?? false;
-	public bool IsPoweredOrManual => this.TryGetComp<CompPowerTrader>()?.PowerOn ?? true;
+    public bool IsPowered => this.TryGetComp<CompPowerTrader>()?.PowerOn ?? false;
+    public bool IsPoweredOrManual => this.TryGetComp<CompPowerTrader>()?.PowerOn ?? true;
 
-	public void PlaceMilkThing(Thing milkThing)
-	{
-		GenPlace.TryPlaceThing(milkThing, this.Position, this.Map, ThingPlaceMode.Near);
-	}
+    public void PlaceMilkThing(Thing milkThing)
+    {
+        GenPlace.TryPlaceThing(milkThing, this.Position, this.Map, ThingPlaceMode.Near);
+    }
 
-	public bool CanBeUsedBy(Pawn pawn)
-	{
-		if (this.IsForbiddenHeld(pawn)) return false;
-		if (!IsPoweredOrManual) return false;
-		if (this.TryGetComp<CompPowerTrader>() != null)
-			return true;
-		return pawn.RaceProps.Humanlike && pawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation);
-	}
+    public bool CanBeUsedBy(Pawn pawn)
+    {
+        if (this.IsForbiddenHeld(pawn)) return false;
+        if (!IsPoweredOrManual) return false;
+        if (this.TryGetComp<CompPowerTrader>() != null)
+            return true;
+        return pawn.RaceProps.Humanlike && pawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation);
+    }
 
-	float ModeSpeedMult() => intensityMode switch
-	{
-		MilkingIntensityMode.Gentle => 0.75f,
-		MilkingIntensityMode.Force => 1.25f,
-		_ => 1f
-	};
+    float ModeSpeedMult() => intensityMode switch
+    {
+        MilkingIntensityMode.Gentle => 0.75f,
+        MilkingIntensityMode.Force => 1.25f,
+        _ => 1f
+    };
 
-	float ModeYieldMult() => intensityMode switch
-	{
-		MilkingIntensityMode.Gentle => 0.9f,
-		MilkingIntensityMode.Force => 1.1f,
-		_ => 1f
-	};
+    float ModeYieldMult() => intensityMode switch
+    {
+        MilkingIntensityMode.Gentle => 0.9f,
+        MilkingIntensityMode.Force => 1.1f,
+        _ => 1f
+    };
 
-	/// <summary>挤完后对炎症 I 的脉冲（温和负、强力正）；Normal=0。</summary>
-	public float InflammationPulse() => intensityMode switch
-	{
-		MilkingIntensityMode.Gentle => -0.02f,
-		MilkingIntensityMode.Force => 0.05f,
-		_ => 0f
-	};
+    /// <summary>挤完后对炎症 I 的脉冲（温和负、强力正）；Normal=0。</summary>
+    public float InflammationPulse() => intensityMode switch
+    {
+        MilkingIntensityMode.Gentle => -0.02f,
+        MilkingIntensityMode.Force => 0.05f,
+        _ => 0f
+    };
 
-	/// <summary>喷乳反射刺激倍率；温和抬高。</summary>
-	public float LetdownStimulusMult() => intensityMode switch
-	{
-		MilkingIntensityMode.Gentle => 1.35f,
-		MilkingIntensityMode.Force => 0.75f,
-		_ => 1f
-	};
+    /// <summary>喷乳反射刺激倍率；温和抬高。</summary>
+    public float LetdownStimulusMult() => intensityMode switch
+    {
+        MilkingIntensityMode.Gentle => 1.35f,
+        MilkingIntensityMode.Force => 0.75f,
+        _ => 1f
+    };
 
-	public float SpeedOffset()
-	{
-		if (!IsPoweredOrManual) return 0f;
-		float bas = this.def.equippedStatOffsets?.GetStatOffsetFromList(StatDefOf.AnimalGatherSpeed) ?? 0f;
-		return bas * ModeSpeedMult();
-	}
+    public float SpeedOffset()
+    {
+        if (!IsPoweredOrManual) return 0f;
+        float bas = this.def.equippedStatOffsets?.GetStatOffsetFromList(StatDefOf.AnimalGatherSpeed) ?? 0f;
+        return bas * ModeSpeedMult();
+    }
 
-	public float YieldOffset()
-	{
-		if (!IsPoweredOrManual) return 0f;
-		float bas = this.def.equippedStatOffsets?.GetStatOffsetFromList(StatDefOf.AnimalGatherYield) ?? 0f;
-		return bas * ModeYieldMult();
-	}
+    public float YieldOffset()
+    {
+        if (!IsPoweredOrManual) return 0f;
+        float bas = this.def.equippedStatOffsets?.GetStatOffsetFromList(StatDefOf.AnimalGatherYield) ?? 0f;
+        return bas * ModeYieldMult();
+    }
 
-	public override void ExposeData()
-	{
-		base.ExposeData();
-		Scribe_Values.Look(ref intensityMode, "EM.MilkingIntensityMode", MilkingIntensityMode.Normal);
-	}
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Values.Look(ref intensityMode, "EM.MilkingIntensityMode", MilkingIntensityMode.Normal);
+    }
 
-	public override IEnumerable<Gizmo> GetGizmos()
-	{
-		foreach (Gizmo gizmo in base.GetGizmos())
-		{
-			if (gizmo is Command_Action command_Action && (command_Action.defaultLabel == "CommandCopyZoneSettingsLabel".Translate()
-														|| command_Action.defaultLabel == "CommandPasteZoneSettingsLabel".Translate()
-														|| command_Action.defaultLabel == "LinkStorageSettings".Translate()))
-				continue;
-			yield return gizmo;
-		}
+    public override IEnumerable<Gizmo> GetGizmos()
+    {
+        foreach (Gizmo gizmo in base.GetGizmos())
+        {
+            if (gizmo is Command_Action command_Action && (command_Action.defaultLabel == "CommandCopyZoneSettingsLabel".Translate()
+                                                        || command_Action.defaultLabel == "CommandPasteZoneSettingsLabel".Translate()
+                                                        || command_Action.defaultLabel == "LinkStorageSettings".Translate()))
+                continue;
+            yield return gizmo;
+        }
 
-		yield return new Command_Action
-		{
-			defaultLabel = IntensityLabelKey().Translate(),
-			defaultDesc = "EM.MilkingModeDesc".Translate(),
-			icon = TexCommand.ForbidOff,
-			action = () =>
-			{
-				intensityMode = intensityMode switch
-				{
-					MilkingIntensityMode.Normal => MilkingIntensityMode.Gentle,
-					MilkingIntensityMode.Gentle => MilkingIntensityMode.Force,
-					_ => MilkingIntensityMode.Normal
-				};
-			}
-		};
-	}
+        yield return new Command_Action
+        {
+            defaultLabel = IntensityLabelKey().Translate(),
+            defaultDesc = "EM.MilkingModeDesc".Translate(),
+            icon = TexCommand.ForbidOff,
+            action = () =>
+            {
+                intensityMode = intensityMode switch
+                {
+                    MilkingIntensityMode.Normal => MilkingIntensityMode.Gentle,
+                    MilkingIntensityMode.Gentle => MilkingIntensityMode.Force,
+                    _ => MilkingIntensityMode.Normal
+                };
+            }
+        };
+    }
 
-	string IntensityLabelKey() => intensityMode switch
-	{
-		MilkingIntensityMode.Gentle => "EM.MilkingModeGentle",
-		MilkingIntensityMode.Force => "EM.MilkingModeForce",
-		_ => "EM.MilkingModeNormal"
-	};
+    string IntensityLabelKey() => intensityMode switch
+    {
+        MilkingIntensityMode.Gentle => "EM.MilkingModeGentle",
+        MilkingIntensityMode.Force => "EM.MilkingModeForce",
+        _ => "EM.MilkingModeNormal"
+    };
 }

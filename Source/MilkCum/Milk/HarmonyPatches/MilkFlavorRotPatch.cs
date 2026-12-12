@@ -13,24 +13,24 @@ namespace MilkCum.Milk.HarmonyPatches;
 [HarmonyPatch]
 public static class MilkFlavorRotPatch
 {
-	static MethodBase TargetMethod()
-		=> AccessTools.Method(typeof(CompRottable), "TickInterval", new[] { typeof(int) });
+    static MethodBase TargetMethod()
+        => AccessTools.Method(typeof(CompRottable), "TickInterval", new[] { typeof(int) });
 
-	static bool Prepare() => TargetMethod() != null;
+    static bool Prepare() => TargetMethod() != null;
 
-	[HarmonyPrefix]
-	static void Prefix(CompRottable __instance, out float __state)
-	{
-		__state = __instance.RotProgress;
-	}
+    [HarmonyPrefix]
+    static void Prefix(CompRottable __instance, out float __state)
+    {
+        __state = __instance.RotProgress;
+    }
 
-	[HarmonyPostfix]
-	static void Postfix(CompRottable __instance, float __state)
-	{
-		var show = __instance.parent?.TryGetComp<CompShowProducer>();
-		if (show?.flavorOrigin != MilkFlavorOrigin.Fungoid) return;
-		float delta = __instance.RotProgress - __state;
-		if (delta <= 0f) return;
-		__instance.RotProgress = __state + delta * 0.5f;
-	}
+    [HarmonyPostfix]
+    static void Postfix(CompRottable __instance, float __state)
+    {
+        var show = __instance.parent?.TryGetComp<CompShowProducer>();
+        if (show?.flavorOrigin != MilkFlavorOrigin.Fungoid) return;
+        float delta = __instance.RotProgress - __state;
+        if (delta <= 0f) return;
+        __instance.RotProgress = __state + delta * 0.5f;
+    }
 }

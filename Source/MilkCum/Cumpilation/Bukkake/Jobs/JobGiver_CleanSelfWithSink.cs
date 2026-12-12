@@ -11,38 +11,36 @@ using rjw;
 using Verse.Noise;
 using System.Net.Sockets;
 
-namespace Cumpilation.Bukkake
+namespace Cumpilation.Bukkake;
+
+internal class JobGiver_CleanSelfWithSink : ThinkNode_JobGiver
 {
-    internal class JobGiver_CleanSelfWithSink : ThinkNode_JobGiver
+
+    public const float MAX_DISTANCE_TO_SINK = 25.0f;
+
+    protected override Job TryGiveJob(Pawn pawn)
     {
+        ModLog.Debug($"Trying to Give Cumpilation_CleanSelfWithSink to {pawn}");
+        var splashes = pawn.health.hediffSet.hediffs.Where(x => BukkakeUtility.IsSplashHediff(x));
 
-        public const float MAX_DISTANCE_TO_SINK = 25.0f;
+        if (splashes.Count() == 0 ) return null;
 
-        protected override Job TryGiveJob(Pawn pawn)
+        IEnumerable<SexFluidDef> fluids = splashes
+            .Select(splash => BukkakeUtility.SplashToFluidAmount(splash.def, splash.Severity, pawn.BodySize).Item1)
+            .InRandomOrder();
+
+        ModLog.Debug($"Found {splashes.Count()} on {pawn}");
+        foreach (SexFluidDef fluid in fluids)
         {
-            ModLog.Debug($"Trying to Give Cumpilation_CleanSelfWithSink to {pawn}");
-            var splashes = pawn.health.hediffSet.hediffs.Where(x => BukkakeUtility.IsSplashHediff(x));
+            var sink = GatheringUtility.FindClosestFluidSink(pawn, fluid);
+            if (sink == null || !GatheringUtility.IsFluidSinkFor(sink, fluid)) continue;
+            if (pawn.Position.DistanceTo(sink.Position) > MAX_DISTANCE_TO_SINK) continue;
 
-            if (splashes.Count() == 0 ) return null;
+            ModLog.Debug($"Had a nearby sink {sink} for {fluid} near {pawn}, trying to Make Job");
 
-            IEnumerable<SexFluidDef> fluids = splashes
-                .Select(splash => BukkakeUtility.SplashToFluidAmount(splash.def, splash.Severity, pawn.BodySize).Item1)
-                .InRandomOrder();
-
-            ModLog.Debug($"Found {splashes.Count()} on {pawn}");
-            foreach (SexFluidDef fluid in fluids)
-            {
-                var sink = GatheringUtility.FindClosestFluidSink(pawn, fluid);
-                if (sink == null || !GatheringUtility.IsFluidSinkFor(sink, fluid)) continue;
-                if (pawn.Position.DistanceTo(sink.Position) > MAX_DISTANCE_TO_SINK) continue;
-
-                ModLog.Debug($"Had a nearby sink {sink} for {fluid} near {pawn}, trying to Make Job");
-
-                return JobMaker.MakeJob(DefOfs.Cumpilation_CleanSelfWithSink, pawn, sink);
-            }
-
-            return null;
+            return JobMaker.MakeJob(DefOfs.Cumpilation_CleanSelfWithSink, pawn, sink);
         }
-    }
 
+        return null;
+    }
 }

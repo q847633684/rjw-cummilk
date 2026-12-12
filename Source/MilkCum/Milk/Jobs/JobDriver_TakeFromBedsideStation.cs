@@ -14,57 +14,57 @@ namespace MilkCum.Milk.Jobs;
 /// </summary>
 public class JobDriver_TakeFromBedsideStation : JobDriver
 {
-	const int TakeDuration = 60;
+    const int TakeDuration = 60;
 
-	Thing Station => TargetA.Thing;
-	Thing Stored => TargetB.Thing;
+    Thing Station => TargetA.Thing;
+    Thing Stored => TargetB.Thing;
 
-	bool IsEat => job.def == EMDefOf.EM_EatFromBedsideStation;
+    bool IsEat => job.def == EMDefOf.EM_EatFromBedsideStation;
 
-	public override bool TryMakePreToilReservations(bool errorOnFailed) => true;
+    public override bool TryMakePreToilReservations(bool errorOnFailed) => true;
 
-	protected override IEnumerable<Toil> MakeNewToils()
-	{
-		this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
-		this.FailOn(() => !StillStored());
-		yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
-		Toil wait = Toils_General.Wait(TakeDuration);
-		wait.WithProgressBarToilDelay(TargetIndex.A);
-		yield return wait;
-		yield return Toils_General.Do(TakeOut);
-	}
+    protected override IEnumerable<Toil> MakeNewToils()
+    {
+        this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
+        this.FailOn(() => !StillStored());
+        yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
+        Toil wait = Toils_General.Wait(TakeDuration);
+        wait.WithProgressBarToilDelay(TargetIndex.A);
+        yield return wait;
+        yield return Toils_General.Do(TakeOut);
+    }
 
-	bool StillStored()
-	{
-		var storage = Station?.TryGetComp<Comp_BedsideStationStorage>();
-		return storage?.Container != null && Stored != null && storage.Container.Contains(Stored);
-	}
+    bool StillStored()
+    {
+        var storage = Station?.TryGetComp<Comp_BedsideStationStorage>();
+        return storage?.Container != null && Stored != null && storage.Container.Contains(Stored);
+    }
 
-	void TakeOut()
-	{
-		if (!StillStored() || pawn.inventory == null)
-			return;
-		var storage = Station.TryGetComp<Comp_BedsideStationStorage>();
-		Thing stored = Stored;
+    void TakeOut()
+    {
+        if (!StillStored() || pawn.inventory == null)
+            return;
+        var storage = Station.TryGetComp<Comp_BedsideStationStorage>();
+        Thing stored = Stored;
 
-		int count;
-		if (IsEat)
-		{
-			float nutrition = stored.GetStatValue(StatDefOf.Nutrition);
-			count = FoodUtility.WillIngestStackCountOf(pawn, stored.def, nutrition);
-		}
-		else
-			count = job.count > 0 ? job.count : stored.stackCount;
-		count = Mathf.Clamp(count, 1, stored.stackCount);
+        int count;
+        if (IsEat)
+        {
+            float nutrition = stored.GetStatValue(StatDefOf.Nutrition);
+            count = FoodUtility.WillIngestStackCountOf(pawn, stored.def, nutrition);
+        }
+        else
+            count = job.count > 0 ? job.count : stored.stackCount;
+        count = Mathf.Clamp(count, 1, stored.stackCount);
 
-		if (storage.Container.TryTransferToContainer(stored, pawn.inventory.innerContainer, count, out Thing taken) <= 0 || taken == null)
-			return;
+        if (storage.Container.TryTransferToContainer(stored, pawn.inventory.innerContainer, count, out Thing taken) <= 0 || taken == null)
+            return;
 
-		if (IsEat)
-		{
-			Job ingest = JobMaker.MakeJob(JobDefOf.Ingest, taken);
-			ingest.count = count;
-			pawn.jobs.jobQueue.EnqueueFirst(ingest, JobTag.SatisfyingNeeds);
-		}
-	}
+        if (IsEat)
+        {
+            Job ingest = JobMaker.MakeJob(JobDefOf.Ingest, taken);
+            ingest.count = count;
+            pawn.jobs.jobQueue.EnqueueFirst(ingest, JobTag.SatisfyingNeeds);
+        }
+    }
 }

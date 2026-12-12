@@ -16,52 +16,52 @@ namespace MilkCum.Milk.HarmonyPatches;
 /// </summary>
 public static class PortablePumpTransparentShaderPatch
 {
-	internal static bool HasSizedApparel;
+    internal static bool HasSizedApparel;
 
-	public static bool IsPortablePump(ThingDef def)
-	{
-		if (def == null) return false;
-		return def == EMDefOf.EM_PortableBreastPump
-			|| def == EMDefOf.EM_LockedPortableBreastPump
-			|| def == EMDefOf.EM_PortableCumPump
-			|| def == EMDefOf.EM_LockedPortableCumPump
-			|| def == EMDefOf.EM_PortableVaginaPump
-			|| def == EMDefOf.EM_LockedPortableVaginaPump;
-	}
+    public static bool IsPortablePump(ThingDef def)
+    {
+        if (def == null) return false;
+        return def == EMDefOf.EM_PortableBreastPump
+            || def == EMDefOf.EM_LockedPortableBreastPump
+            || def == EMDefOf.EM_PortableCumPump
+            || def == EMDefOf.EM_LockedPortableCumPump
+            || def == EMDefOf.EM_PortableVaginaPump
+            || def == EMDefOf.EM_LockedPortableVaginaPump;
+    }
 
-	internal static Graphic ToTransparent(Graphic g)
-	{
-		if (g == null || string.IsNullOrEmpty(g.path)) return g;
-		if (g.Shader == ShaderDatabase.Transparent) return g;
-		if (g is Graphic_Multi)
-		{
-			return GraphicDatabase.Get<Graphic_Multi>(
-				g.path,
-				ShaderDatabase.Transparent,
-				g.drawSize,
-				g.color,
-				g.colorTwo);
-		}
-		return g;
-	}
+    internal static Graphic ToTransparent(Graphic g)
+    {
+        if (g == null || string.IsNullOrEmpty(g.path)) return g;
+        if (g.Shader == ShaderDatabase.Transparent) return g;
+        if (g is Graphic_Multi)
+        {
+            return GraphicDatabase.Get<Graphic_Multi>(
+                g.path,
+                ShaderDatabase.Transparent,
+                g.drawSize,
+                g.color,
+                g.colorTwo);
+        }
+        return g;
+    }
 }
 
 [HarmonyPatch(typeof(ApparelGraphicRecordGetter), nameof(ApparelGraphicRecordGetter.TryGetGraphicApparel))]
 public static class Patch_ApparelGraphicRecordGetter_PortablePumpTransparent
 {
-	public static void Postfix(Apparel apparel, ref ApparelGraphicRecord rec, ref bool __result)
-	{
-		if (!__result || apparel == null || !PortablePumpTransparentShaderPatch.IsPortablePump(apparel.def))
-			return;
-		// 不能在此返回 false 跳过原版节点，否则 PawnRenderTree 不会生成 sourceApparelNode，
-		// SAR 也无法接管替换为 ApparelBodyParts 节点。SAR 目录含 Base 贴图时会自动移除原版节点。
-		if (rec.graphic != null)
-		{
-			rec = new ApparelGraphicRecord(
-				PortablePumpTransparentShaderPatch.ToTransparent(rec.graphic),
-				rec.sourceApparel);
-		}
-	}
+    public static void Postfix(Apparel apparel, ref ApparelGraphicRecord rec, ref bool __result)
+    {
+        if (!__result || apparel == null || !PortablePumpTransparentShaderPatch.IsPortablePump(apparel.def))
+            return;
+        // 不能在此返回 false 跳过原版节点，否则 PawnRenderTree 不会生成 sourceApparelNode，
+        // SAR 也无法接管替换为 ApparelBodyParts 节点。SAR 目录含 Base 贴图时会自动移除原版节点。
+        if (rec.graphic != null)
+        {
+            rec = new ApparelGraphicRecord(
+                PortablePumpTransparentShaderPatch.ToTransparent(rec.graphic),
+                rec.sourceApparel);
+        }
+    }
 }
 
 /// <summary>
@@ -70,29 +70,29 @@ public static class Patch_ApparelGraphicRecordGetter_PortablePumpTransparent
 [HarmonyPatch]
 public static class Patch_SizedApparel_PortablePumpTransparent
 {
-	private static MethodBase _target;
+    private static MethodBase _target;
 
-	public static bool Prepare()
-	{
-		Type t = AccessTools.TypeByName("SizedApparel.SizedApparelApparelRenderNode");
-		_target = t != null ? AccessTools.Method(t, "TryGetGraphicApparel") : null;
-		PortablePumpTransparentShaderPatch.HasSizedApparel = _target != null;
-		return _target != null;
-	}
+    public static bool Prepare()
+    {
+        Type t = AccessTools.TypeByName("SizedApparel.SizedApparelApparelRenderNode");
+        _target = t != null ? AccessTools.Method(t, "TryGetGraphicApparel") : null;
+        PortablePumpTransparentShaderPatch.HasSizedApparel = _target != null;
+        return _target != null;
+    }
 
-	public static MethodBase TargetMethod() => _target;
+    public static MethodBase TargetMethod() => _target;
 
-	public static void Postfix(ref ApparelGraphicRecord __result)
-	{
-		if (__result.sourceApparel == null || !PortablePumpTransparentShaderPatch.IsPortablePump(__result.sourceApparel.def))
-			return;
-		if (__result.graphic != null)
-		{
-			__result = new ApparelGraphicRecord(
-				PortablePumpTransparentShaderPatch.ToTransparent(__result.graphic),
-				__result.sourceApparel);
-		}
-	}
+    public static void Postfix(ref ApparelGraphicRecord __result)
+    {
+        if (__result.sourceApparel == null || !PortablePumpTransparentShaderPatch.IsPortablePump(__result.sourceApparel.def))
+            return;
+        if (__result.graphic != null)
+        {
+            __result = new ApparelGraphicRecord(
+                PortablePumpTransparentShaderPatch.ToTransparent(__result.graphic),
+                __result.sourceApparel);
+        }
+    }
 }
 
 /// <summary>
@@ -102,34 +102,34 @@ public static class Patch_SizedApparel_PortablePumpTransparent
 [HarmonyPatch]
 public static class Patch_SizedApparel_PortablePumpHideNorth
 {
-	private static MethodBase _target;
+    private static MethodBase _target;
 
-	public static bool Prepare()
-	{
-		Type t = AccessTools.TypeByName("SizedApparel.SizedApparelApparelRenderNodeWorker");
-		_target = t != null ? AccessTools.Method(t, "CanDrawNow") : null;
-		return _target != null;
-	}
+    public static bool Prepare()
+    {
+        Type t = AccessTools.TypeByName("SizedApparel.SizedApparelApparelRenderNodeWorker");
+        _target = t != null ? AccessTools.Method(t, "CanDrawNow") : null;
+        return _target != null;
+    }
 
-	public static MethodBase TargetMethod() => _target;
+    public static MethodBase TargetMethod() => _target;
 
-	public static void Postfix(PawnRenderNode node, PawnDrawParms parms, ref bool __result)
-	{
-		if (!__result || parms.facing != Rot4.North)
-			return;
-		if (node?.apparel == null || !PortablePumpTransparentShaderPatch.IsPortablePump(node.apparel.def))
-			return;
-		// 朝北（背面）时：下体泵（吸精/吸阴）完全被臀部遮挡，跳过绘制；
-		// 吸奶器（Breasts）保留绘制，以显示身体两侧露出的轮廓（*_north.png 已裁去背部遮挡区）。
-		ThingDef def = node.apparel.def;
-		if (def == EMDefOf.EM_PortableCumPump
-			|| def == EMDefOf.EM_LockedPortableCumPump
-			|| def == EMDefOf.EM_PortableVaginaPump
-			|| def == EMDefOf.EM_LockedPortableVaginaPump)
-		{
-			__result = false;
-		}
-	}
+    public static void Postfix(PawnRenderNode node, PawnDrawParms parms, ref bool __result)
+    {
+        if (!__result || parms.facing != Rot4.North)
+            return;
+        if (node?.apparel == null || !PortablePumpTransparentShaderPatch.IsPortablePump(node.apparel.def))
+            return;
+        // 朝北（背面）时：下体泵（吸精/吸阴）完全被臀部遮挡，跳过绘制；
+        // 吸奶器（Breasts）保留绘制，以显示身体两侧露出的轮廓（*_north.png 已裁去背部遮挡区）。
+        ThingDef def = node.apparel.def;
+        if (def == EMDefOf.EM_PortableCumPump
+            || def == EMDefOf.EM_LockedPortableCumPump
+            || def == EMDefOf.EM_PortableVaginaPump
+            || def == EMDefOf.EM_LockedPortableVaginaPump)
+        {
+            __result = false;
+        }
+    }
 }
 
 /// <summary>
@@ -142,117 +142,117 @@ public static class Patch_SizedApparel_PortablePumpHideNorth
 /// </summary>
 public static class PortablePumpDrawSync
 {
-	internal const float CupLift = 0.05f;
+    internal const float CupLift = 0.05f;
 
-	private static bool _ready;
-	private static FieldInfo _nodePart;
-	private static FieldInfo _nodeRenderPartName;
-	private static FieldInfo _partDrawData;
-	private static FieldInfo _fNorth, _fSouth, _fEast, _fWest, _fDefaultData, _fBodyTypeScales;
-	private static readonly ConditionalWeakTable<object, List<System.WeakReference<PawnRenderNode>>> PartNodes = new();
+    private static bool _ready;
+    private static FieldInfo _nodePart;
+    private static FieldInfo _nodeRenderPartName;
+    private static FieldInfo _partDrawData;
+    private static FieldInfo _fNorth, _fSouth, _fEast, _fWest, _fDefaultData, _fBodyTypeScales;
+    private static readonly ConditionalWeakTable<object, List<System.WeakReference<PawnRenderNode>>> PartNodes = new();
 
-	internal static bool Init()
-	{
-		if (_ready) return true;
-		Type nodeType = AccessTools.TypeByName("SizedApparel.SizedApparelApparelRenderNode");
-		Type partType = AccessTools.TypeByName("SizedApparel.SizedApparelBodyPart");
-		if (nodeType == null || partType == null) return false;
-		_nodePart = AccessTools.Field(nodeType, "part");
-		_nodeRenderPartName = AccessTools.Field(nodeType, "renderPartName");
-		_partDrawData = AccessTools.Field(partType, "drawData");
-		_fNorth = AccessTools.Field(typeof(DrawData), "dataNorth");
-		_fSouth = AccessTools.Field(typeof(DrawData), "dataSouth");
-		_fEast = AccessTools.Field(typeof(DrawData), "dataEast");
-		_fWest = AccessTools.Field(typeof(DrawData), "dataWest");
-		_fDefaultData = AccessTools.Field(typeof(DrawData), "defaultData");
-		_fBodyTypeScales = AccessTools.Field(typeof(DrawData), "bodyTypeScales");
-		_ready = _nodePart != null && _nodeRenderPartName != null && _partDrawData != null;
-		return _ready;
-	}
+    internal static bool Init()
+    {
+        if (_ready) return true;
+        Type nodeType = AccessTools.TypeByName("SizedApparel.SizedApparelApparelRenderNode");
+        Type partType = AccessTools.TypeByName("SizedApparel.SizedApparelBodyPart");
+        if (nodeType == null || partType == null) return false;
+        _nodePart = AccessTools.Field(nodeType, "part");
+        _nodeRenderPartName = AccessTools.Field(nodeType, "renderPartName");
+        _partDrawData = AccessTools.Field(partType, "drawData");
+        _fNorth = AccessTools.Field(typeof(DrawData), "dataNorth");
+        _fSouth = AccessTools.Field(typeof(DrawData), "dataSouth");
+        _fEast = AccessTools.Field(typeof(DrawData), "dataEast");
+        _fWest = AccessTools.Field(typeof(DrawData), "dataWest");
+        _fDefaultData = AccessTools.Field(typeof(DrawData), "defaultData");
+        _fBodyTypeScales = AccessTools.Field(typeof(DrawData), "bodyTypeScales");
+        _ready = _nodePart != null && _nodeRenderPartName != null && _partDrawData != null;
+        return _ready;
+    }
 
-	private static void CopyRot(FieldInfo field, DrawData dst, DrawData src, float? srcDefaultLayer, bool lift)
-	{
-		if (field == null) return;
-		var srcVal = (DrawData.RotationalData?)field.GetValue(src);
-		if (!srcVal.HasValue) return;
-		var dstVal = (DrawData.RotationalData?)field.GetValue(dst) ?? new DrawData.RotationalData();
-		dstVal.offset = srcVal.Value.offset;
-		dstVal.pivot = srcVal.Value.pivot;
-		if (lift)
-		{
-			float baseLayer = srcVal.Value.layer ?? srcDefaultLayer ?? dstVal.layer ?? 0f;
-			dstVal.layer = baseLayer + CupLift;
-		}
-		field.SetValue(dst, dstVal);
-	}
+    private static void CopyRot(FieldInfo field, DrawData dst, DrawData src, float? srcDefaultLayer, bool lift)
+    {
+        if (field == null) return;
+        var srcVal = (DrawData.RotationalData?)field.GetValue(src);
+        if (!srcVal.HasValue) return;
+        var dstVal = (DrawData.RotationalData?)field.GetValue(dst) ?? new DrawData.RotationalData();
+        dstVal.offset = srcVal.Value.offset;
+        dstVal.pivot = srcVal.Value.pivot;
+        if (lift)
+        {
+            float baseLayer = srcVal.Value.layer ?? srcDefaultLayer ?? dstVal.layer ?? 0f;
+            dstVal.layer = baseLayer + CupLift;
+        }
+        field.SetValue(dst, dstVal);
+    }
 
-	public static void RegisterAndSync(PawnRenderNode node)
-	{
-		if (node?.apparel == null || !PortablePumpTransparentShaderPatch.IsPortablePump(node.apparel.def))
-			return;
-		if (!Init())
-			return;
-		object part = _nodePart.GetValue(node);
-		if (part == null)
-			return; // Base 占位节点没有对应肉体部位
+    public static void RegisterAndSync(PawnRenderNode node)
+    {
+        if (node?.apparel == null || !PortablePumpTransparentShaderPatch.IsPortablePump(node.apparel.def))
+            return;
+        if (!Init())
+            return;
+        object part = _nodePart.GetValue(node);
+        if (part == null)
+            return; // Base 占位节点没有对应肉体部位
 
-		List<System.WeakReference<PawnRenderNode>> list = PartNodes.GetOrCreateValue(part);
-		bool exists = false;
-		for (int i = list.Count - 1; i >= 0; i--)
-		{
-			if (!list[i].TryGetTarget(out PawnRenderNode existing))
-			{
-				list.RemoveAt(i);
-			}
-			else if (ReferenceEquals(existing, node))
-			{
-				exists = true;
-			}
-		}
-		if (!exists)
-			list.Add(new System.WeakReference<PawnRenderNode>(node));
+        List<System.WeakReference<PawnRenderNode>> list = PartNodes.GetOrCreateValue(part);
+        bool exists = false;
+        for (int i = list.Count - 1; i >= 0; i--)
+        {
+            if (!list[i].TryGetTarget(out PawnRenderNode existing))
+            {
+                list.RemoveAt(i);
+            }
+            else if (ReferenceEquals(existing, node))
+            {
+                exists = true;
+            }
+        }
+        if (!exists)
+            list.Add(new System.WeakReference<PawnRenderNode>(node));
 
-		SyncNode(node, part);
-	}
+        SyncNode(node, part);
+    }
 
-	public static void SyncPart(object part)
-	{
-		if (part == null || !Init())
-			return;
-		if (!PartNodes.TryGetValue(part, out List<System.WeakReference<PawnRenderNode>> list) || list.Count == 0)
-			return;
-		for (int i = list.Count - 1; i >= 0; i--)
-		{
-			if (!list[i].TryGetTarget(out PawnRenderNode node))
-			{
-				list.RemoveAt(i);
-				continue;
-			}
-			SyncNode(node, part);
-		}
-	}
+    public static void SyncPart(object part)
+    {
+        if (part == null || !Init())
+            return;
+        if (!PartNodes.TryGetValue(part, out List<System.WeakReference<PawnRenderNode>> list) || list.Count == 0)
+            return;
+        for (int i = list.Count - 1; i >= 0; i--)
+        {
+            if (!list[i].TryGetTarget(out PawnRenderNode node))
+            {
+                list.RemoveAt(i);
+                continue;
+            }
+            SyncNode(node, part);
+        }
+    }
 
-	private static void SyncNode(PawnRenderNode node, object part)
-	{
-		DrawData dst = node.Props?.drawData;
-		if (dst == null)
-			return;
-		if (_partDrawData.GetValue(part) is not DrawData src || ReferenceEquals(dst, src))
-			return;
+    private static void SyncNode(PawnRenderNode node, object part)
+    {
+        DrawData dst = node.Props?.drawData;
+        if (dst == null)
+            return;
+        if (_partDrawData.GetValue(part) is not DrawData src || ReferenceEquals(dst, src))
+            return;
 
-		string partName = _nodeRenderPartName.GetValue(node) as string;
-		bool lift = partName == "Penis" || partName == "Balls";
-		float? srcDefaultLayer = _fDefaultData != null
-			? ((DrawData.RotationalData)_fDefaultData.GetValue(src)).layer
-			: null;
+        string partName = _nodeRenderPartName.GetValue(node) as string;
+        bool lift = partName == "Penis" || partName == "Balls";
+        float? srcDefaultLayer = _fDefaultData != null
+            ? ((DrawData.RotationalData)_fDefaultData.GetValue(src)).layer
+            : null;
 
-		CopyRot(_fNorth, dst, src, srcDefaultLayer, lift);
-		CopyRot(_fSouth, dst, src, srcDefaultLayer, lift);
-		CopyRot(_fEast, dst, src, srcDefaultLayer, lift);
-		CopyRot(_fWest, dst, src, srcDefaultLayer, lift);
-		dst.scale = src.scale;
-		_fBodyTypeScales?.SetValue(dst, null);
-	}
+        CopyRot(_fNorth, dst, src, srcDefaultLayer, lift);
+        CopyRot(_fSouth, dst, src, srcDefaultLayer, lift);
+        CopyRot(_fEast, dst, src, srcDefaultLayer, lift);
+        CopyRot(_fWest, dst, src, srcDefaultLayer, lift);
+        dst.scale = src.scale;
+        _fBodyTypeScales?.SetValue(dst, null);
+    }
 }
 
 /// <summary>
@@ -261,21 +261,21 @@ public static class PortablePumpDrawSync
 [HarmonyPatch]
 public static class Patch_SizedApparel_PortablePumpSyncBoneOffset
 {
-	private static MethodBase _target;
+    private static MethodBase _target;
 
-	public static bool Prepare()
-	{
-		Type compType = AccessTools.TypeByName("SizedApparel.SizedApparelComp");
-		_target = compType != null ? AccessTools.Method(compType, "MakeApparelPartRenderNode") : null;
-		return _target != null && PortablePumpDrawSync.Init();
-	}
+    public static bool Prepare()
+    {
+        Type compType = AccessTools.TypeByName("SizedApparel.SizedApparelComp");
+        _target = compType != null ? AccessTools.Method(compType, "MakeApparelPartRenderNode") : null;
+        return _target != null && PortablePumpDrawSync.Init();
+    }
 
-	public static MethodBase TargetMethod() => _target;
+    public static MethodBase TargetMethod() => _target;
 
-	public static void Postfix(PawnRenderNode __result)
-	{
-		PortablePumpDrawSync.RegisterAndSync(__result);
-	}
+    public static void Postfix(PawnRenderNode __result)
+    {
+        PortablePumpDrawSync.RegisterAndSync(__result);
+    }
 }
 
 /// <summary>
@@ -284,19 +284,19 @@ public static class Patch_SizedApparel_PortablePumpSyncBoneOffset
 [HarmonyPatch]
 public static class Patch_SizedApparel_PortablePumpSyncOnBodyPartUpdate
 {
-	private static MethodBase _target;
+    private static MethodBase _target;
 
-	public static bool Prepare()
-	{
-		Type partType = AccessTools.TypeByName("SizedApparel.SizedApparelBodyPart");
-		_target = partType != null ? AccessTools.Method(partType, "UpdateOffsetsAndLayers") : null;
-		return _target != null && PortablePumpDrawSync.Init();
-	}
+    public static bool Prepare()
+    {
+        Type partType = AccessTools.TypeByName("SizedApparel.SizedApparelBodyPart");
+        _target = partType != null ? AccessTools.Method(partType, "UpdateOffsetsAndLayers") : null;
+        return _target != null && PortablePumpDrawSync.Init();
+    }
 
-	public static MethodBase TargetMethod() => _target;
+    public static MethodBase TargetMethod() => _target;
 
-	public static void Postfix(object __instance)
-	{
-		PortablePumpDrawSync.SyncPart(__instance);
-	}
+    public static void Postfix(object __instance)
+    {
+        PortablePumpDrawSync.SyncPart(__instance);
+    }
 }

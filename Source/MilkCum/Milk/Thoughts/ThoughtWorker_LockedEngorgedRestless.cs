@@ -10,26 +10,26 @@ namespace MilkCum.Milk.Thoughts;
 /// <summary>胸部锁具高压或贞操带高胀腹时轻度焦躁。</summary>
 public class ThoughtWorker_LockedEngorgedRestless : ThoughtWorker
 {
-	protected override ThoughtState CurrentStateInternal(Pawn p)
-	{
-		if (p?.RaceProps?.Humanlike != true) return false;
-		if (DubsBadHygieneCompat.IsPawnInHotSpring(p)) return false;
-		if (RjwBondageHelper.IsBreastChastityLocked(p))
-		{
-			var milk = p.CompEquallyMilkable();
-			if (milk != null && milk.Fullness >= milk.maxFullness * 0.85f)
-				return ThoughtState.ActiveAtStage(0);
-		}
-		if (RjwBondageHelper.WearingGenitalChastity(p))
-		{
-			try
-			{
-				var cf = Cumpilation.Cumflation.CumflationUtility.TryGetCumflationHediff(p);
-				if (cf != null && cf.Severity >= 0.85f)
-					return ThoughtState.ActiveAtStage(0);
-			}
-			catch { /* ignore */ }
-		}
-		return false;
-	}
+    protected override ThoughtState CurrentStateInternal(Pawn p)
+    {
+        if (p?.RaceProps?.Humanlike != true) return false;
+        if (DubsBadHygieneCompat.IsPawnInHotSpring(p)) return false;
+        if (RjwBondageHelper.IsBreastChastityLocked(p))
+        {
+            var milk = p.CompEquallyMilkable();
+            if (milk != null && milk.Fullness >= milk.maxFullness * 0.85f)
+                return ThoughtState.ActiveAtStage(0);
+        }
+        if (RjwBondageHelper.WearingGenitalChastity(p))
+        {
+            try
+            {
+                var cf = Cumpilation.Cumflation.CumflationUtility.TryGetCumflationHediff(p);
+                if (cf != null && cf.Severity >= 0.85f)
+                    return ThoughtState.ActiveAtStage(0);
+            }
+            catch { /* ignore */ }
+        }
+        return false;
+    }
 }

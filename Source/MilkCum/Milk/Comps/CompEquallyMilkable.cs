@@ -184,32 +184,6 @@ public partial class CompEquallyMilkable : CompMilkable
     /// <summary>最近任意排奶 tick；供 ThoughtWorker_LongTimeNotMilked。</summary>
     public int LastGatheredTick => lastGatheredTick;
 
-    /// <summary>确保名单非 null、去掉已销毁引用；吸奶名单只预填一次（子女+伴侣）。</summary>
-    public void EnsureAllowedLists()
-    {
-        allowedSucklers ??= new List<Pawn>();
-        allowedHandMilkers ??= new List<Pawn>();
-        allowedMachineMilkers ??= new List<Pawn>();
-        allowedConsumers ??= new List<Pawn>();
-        allowedSucklers.RemoveAll(p => p == null || p.Destroyed);
-        allowedHandMilkers.RemoveAll(p => p == null || p.Destroyed);
-        allowedMachineMilkers.RemoveAll(p => p == null || p.Destroyed);
-        allowedConsumers.RemoveAll(p => p == null || p.Destroyed);
-
-        if (!sucklersDefaultsApplied && allowedSucklers.Count > 0)
-            sucklersDefaultsApplied = true;
-        if (!sucklersDefaultsApplied && allowedSucklers.Count == 0 && parent is Pawn p)
-        {
-            if (p.gender == Gender.Female)
-            {
-                var defaults = MilkPermissionExtensions.GetDefaultSucklers(p);
-                foreach (Pawn pawn in defaults)
-                    if (pawn != null && !pawn.Destroyed && !allowedSucklers.Contains(pawn))
-                        allowedSucklers.Add(pawn);
-            }
-            sucklersDefaultsApplied = true;
-        }
-    }
     /// <summary>仅做纯判断，不修改健康系统。无乳房（无乳池）时不执行泌乳逻辑，见 记忆库/要点.md。Hediff 的增删在 CompTick 的 EnsureLactatingHediffFromConditions 中执行。</summary>
     protected override bool Active
     {
@@ -301,56 +275,5 @@ public partial class CompEquallyMilkable : CompMilkable
             UpdateMilkPools(300, tickEntries, tickAdaptMult);
     }
 
-    /// <summary>根据基因/物种/设置维护 Lactating Hediff（增删与 Severity），仅在 CompTick 调用，避免 Active getter 产生副作用。</summary>
-    private void EnsureLactatingHediffFromConditions()
-    {
-        if (parent is not Pawn pawn || !pawn.SpawnedOrAnyParentSpawned || !pawn.IsColonyPawn() || pawn.Faction == null)
-            return;
-        // 永久泌乳基因：确保有 Lactating 并维持高 severity
-        if (pawn.genes?.HasActiveGene(EMDefOf.EM_Permanent_Lactation) == true)
-        {
-            Hediff lactating = pawn.health.GetOrAddHediff(HediffDefOf.Lactating, pawn.GetBreastOrChestPart());
-            lactating.Severity = Mathf.Max(lactating.Severity, 0.9999f);
-            return;
-        }
-        // 非人形且不可挤奶：移除 Lactating
-        if (!pawn.RaceProps.Humanlike && !pawn.IsMilkable())
-        {
-            if (pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating) is Hediff lactating)
-                pawn.health.RemoveHediff(lactating);
-            return;
-        }
-        // 设置：殖民地成年雌性动物始终泌乳
-        if (EqualMilkingSettings.femaleAnimalAdultAlwaysLactating && pawn.IsAdultFemaleAnimalOfColony())
-        {
-            Hediff lactating = pawn.health.GetOrAddHediff(HediffDefOf.Lactating, pawn.GetBreastOrChestPart());
-            lactating.Severity = Mathf.Max(lactating.Severity, 1f);
-        }
-    }
-
-    /// <summary>药物诱发泌乳时仅添加泌乳增益 Hediff。每 120 tick 检查一次，状态变化时才增删（有缓存，减少重复查找）。</summary>
-    private void ApplyDrugInducedLactationEffects()
-    {
-        if (Pawn == null || !Pawn.RaceProps.Humanlike) return;
-        bool nowLactatingWithDrug = Pawn.IsLactating() && Pawn.HasDrugInducedLactation();
-        if (cachedWasLactatingWithDrugInduced == nowLactatingWithDrug)
-            return;
-        cachedWasLactatingWithDrugInduced = nowLactatingWithDrug;
-
-        if (EMDefOf.EM_LactatingGain != null)
-        {
-            if (nowLactatingWithDrug)
-            {
-                if (Pawn.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_LactatingGain) == null)
-                    Pawn.health.AddHediff(EMDefOf.EM_LactatingGain, Pawn.GetBreastOrChestPart());
-            }
-            else if (Pawn.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_LactatingGain) is Hediff gain)
-                Pawn.health.RemoveHediff(gain);
-        }
-    }
-    /// <summary>是否允许被该泌乳者自动喂食。仅看 canBeFed 开关；不再使用「谁可以喂我」列表。</summary>
-    public bool AllowedToBeAutoFedBy(Pawn pawn)
-    {
-        return this.MilkSettings?.canBeFed == true;
-    }
 }
+

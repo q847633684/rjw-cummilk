@@ -14,16 +14,16 @@ namespace MilkCum.Milk.HarmonyPatches;
 [HarmonyPatch(nameof(StatWorker.ShouldShowFor))]
 public static class StatWorker_ShouldShowFor_Patch
 {
-	[HarmonyFinalizer]
-	public static Exception Finalizer(StatWorker __instance, Exception __exception, ref bool __result)
-	{
-		if (__exception == null) return null;
-		// 只吞本 Mod 自己的 StatWorker，不掩盖原版/其他 Mod
-		if (__instance != null && __instance.GetType().Assembly == typeof(StatWorker_ShouldShowFor_Patch).Assembly)
-		{
-			__result = false;
-			return null;
-		}
-		return __exception;
-	}
+    [HarmonyFinalizer]
+    public static Exception Finalizer(StatWorker __instance, Exception __exception, ref bool __result)
+    {
+        if (__exception == null) return null;
+        // 只吞本 Mod 自己的 StatWorker，不掩盖原版/其他 Mod
+        if (__instance != null && __instance.GetType().Assembly == typeof(StatWorker_ShouldShowFor_Patch).Assembly)
+        {
+            __result = false;
+            return null;
+        }
+        return __exception;
+    }
 }

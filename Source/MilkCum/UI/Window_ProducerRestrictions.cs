@@ -18,637 +18,637 @@ namespace MilkCum.UI;
 /// </summary>
 public class Window_ProducerRestrictions : Window
 {
-	const float RowH = 30f;
-	const float IconH = 28f;
-	const float CheckColW = 52f;
-	const float RelColW = 80f;
-	const float HeaderH = 22f;
-	const float HintH = 36f;
-	const float SelfBarH = 28f;
-	const float SelfCheckW = 156f;
-	const float ScrollGutter = 16f;
-	/// <summary>filterChipKinds: 0全部 1人形 2动物 3机械 4仅已勾选</summary>
-	const int KindCheckedOnly = 4;
+    const float RowH = 30f;
+    const float IconH = 28f;
+    const float CheckColW = 52f;
+    const float RelColW = 80f;
+    const float HeaderH = 22f;
+    const float HintH = 36f;
+    const float SelfBarH = 28f;
+    const float SelfCheckW = 156f;
+    const float ScrollGutter = 16f;
+    /// <summary>filterChipKinds: 0全部 1人形 2动物 3机械 4仅已勾选</summary>
+    const int KindCheckedOnly = 4;
 
-	readonly Pawn producer;
-	readonly CompEquallyMilkable comp;
-	readonly QuickSearchWidget searchWidget = new();
-	readonly List<string> filterChipLabels = new();
-	readonly List<int> filterChipKinds = new();
+    readonly Pawn producer;
+    readonly CompEquallyMilkable comp;
+    readonly QuickSearchWidget searchWidget = new();
+    readonly List<string> filterChipLabels = new();
+    readonly List<int> filterChipKinds = new();
 
-	Vector2 scrollPos;
-	int filterChipIndex;
-	List<Pawn> cachedRows;
-	string cachedRowsKey;
-	HashSet<Pawn> cachedCandidateSet;
+    Vector2 scrollPos;
+    int filterChipIndex;
+    List<Pawn> cachedRows;
+    string cachedRowsKey;
+    HashSet<Pawn> cachedCandidateSet;
 
-	public Window_ProducerRestrictions(Pawn pawn)
-	{
-		producer = pawn;
-		comp = pawn?.CompEquallyMilkable();
-		closeOnClickedOutside = true;
-		draggable = true;
-		doCloseX = true;
-		comp?.EnsureAllowedLists();
-		RebuildFilterChips();
-	}
+    public Window_ProducerRestrictions(Pawn pawn)
+    {
+        producer = pawn;
+        comp = pawn?.CompEquallyMilkable();
+        closeOnClickedOutside = true;
+        draggable = true;
+        doCloseX = true;
+        comp?.EnsureAllowedLists();
+        RebuildFilterChips();
+    }
 
-	bool chipLabelsDirty = true;
+    bool chipLabelsDirty = true;
 
-	void InvalidateRows()
-	{
-		cachedRows = null;
-		cachedRowsKey = null;
-		cachedCandidateSet = null;
-		chipLabelsDirty = true;
-	}
+    void InvalidateRows()
+    {
+        cachedRows = null;
+        cachedRowsKey = null;
+        cachedCandidateSet = null;
+        chipLabelsDirty = true;
+    }
 
-	string RowsCacheKey()
-	{
-		int kind = filterChipKinds.Count > 0
-			? filterChipKinds[Mathf.Clamp(filterChipIndex, 0, filterChipKinds.Count - 1)]
-			: 0;
-		string q = searchWidget.filter is { Active: true } ? (searchWidget.filter.Text ?? "") : "";
-		return kind.ToString() + "|" + q;
-	}
+    string RowsCacheKey()
+    {
+        int kind = filterChipKinds.Count > 0
+            ? filterChipKinds[Mathf.Clamp(filterChipIndex, 0, filterChipKinds.Count - 1)]
+            : 0;
+        string q = searchWidget.filter is { Active: true } ? (searchWidget.filter.Text ?? "") : "";
+        return kind.ToString() + "|" + q;
+    }
 
-	List<Pawn> GetRowsCached()
-	{
-		string key = RowsCacheKey();
-		if (cachedRows == null || cachedRowsKey != key)
-		{
-			cachedRows = BuildRows();
-			cachedRowsKey = key;
-		}
-		return cachedRows;
-	}
+    List<Pawn> GetRowsCached()
+    {
+        string key = RowsCacheKey();
+        if (cachedRows == null || cachedRowsKey != key)
+        {
+            cachedRows = BuildRows();
+            cachedRowsKey = key;
+        }
+        return cachedRows;
+    }
 
-	public override Vector2 InitialSize => new(720f, 640f);
+    public override Vector2 InitialSize => new(720f, 640f);
 
-	public override void PreClose()
-	{
-		PawnColumnWorker_ProducerRestrictions.InvalidateCellCache(producer);
-		base.PreClose();
-	}
+    public override void PreClose()
+    {
+        PawnColumnWorker_ProducerRestrictions.InvalidateCellCache(producer);
+        base.PreClose();
+    }
 
-	bool ShowMilkColumns =>
-		PawnColumnWorker_ProducerRestrictions.TryGetProducerFlags(producer, out bool showMilk, out _) && showMilk;
+    bool ShowMilkColumns =>
+        PawnColumnWorker_ProducerRestrictions.TryGetProducerFlags(producer, out bool showMilk, out _) && showMilk;
 
-	/// <summary>仅精液部位、无产奶列 → 吃精液；奶+精并存 → 吃奶/精；仅奶 → 吃制品。</summary>
-	enum ConsumeLabelMode { Milk, Cum, Both }
+    /// <summary>仅精液部位、无产奶列 → 吃精液；奶+精并存 → 吃奶/精；仅奶 → 吃制品。</summary>
+    enum ConsumeLabelMode { Milk, Cum, Both }
 
-	static Breastfeed PolicyFor(Pawn producer, out bool overseerBreastfeed)
-	{
-		overseerBreastfeed = false;
-		if (producer?.RaceProps == null) return null;
-		if (producer.RaceProps.Humanlike)
-		{
-			overseerBreastfeed = EqualMilkingSettings.humanlikeBreastfeed?.OverseerBreastfeed == true;
-			return EqualMilkingSettings.humanlikeBreastfeed;
-		}
-		if (producer.RaceProps.Animal)
-			return EqualMilkingSettings.animalBreastfeed;
-		if (producer.RaceProps.IsMechanoid)
-			return EqualMilkingSettings.mechanoidBreastfeed;
-		return null;
-	}
+    static Breastfeed PolicyFor(Pawn producer, out bool overseerBreastfeed)
+    {
+        overseerBreastfeed = false;
+        if (producer?.RaceProps == null) return null;
+        if (producer.RaceProps.Humanlike)
+        {
+            overseerBreastfeed = EqualMilkingSettings.humanlikeBreastfeed?.OverseerBreastfeed == true;
+            return EqualMilkingSettings.humanlikeBreastfeed;
+        }
+        if (producer.RaceProps.Animal)
+            return EqualMilkingSettings.animalBreastfeed;
+        if (producer.RaceProps.IsMechanoid)
+            return EqualMilkingSettings.mechanoidBreastfeed;
+        return null;
+    }
 
-	static IEnumerable<Pawn> EnumerateColonyPawns()
-	{
-		if (Find.Maps == null) yield break;
-		foreach (Map map in Find.Maps)
-		{
-			if (map?.mapPawns == null) continue;
-			foreach (Pawn p in map.mapPawns.PawnsInFaction(Faction.OfPlayer))
-			{
-				if (p != null && !p.Destroyed)
-					yield return p;
-			}
-			foreach (Pawn p in map.mapPawns.PrisonersOfColony)
-			{
-				if (p != null && !p.Destroyed)
-					yield return p;
-			}
-		}
-	}
+    static IEnumerable<Pawn> EnumerateColonyPawns()
+    {
+        if (Find.Maps == null) yield break;
+        foreach (Map map in Find.Maps)
+        {
+            if (map?.mapPawns == null) continue;
+            foreach (Pawn p in map.mapPawns.PawnsInFaction(Faction.OfPlayer))
+            {
+                if (p != null && !p.Destroyed)
+                    yield return p;
+            }
+            foreach (Pawn p in map.mapPawns.PrisonersOfColony)
+            {
+                if (p != null && !p.Destroyed)
+                    yield return p;
+            }
+        }
+    }
 
-	void RebuildFilterChips()
-	{
-		filterChipLabels.Clear();
-		filterChipKinds.Clear();
-		filterChipKinds.Add(0);
-		filterChipKinds.Add(1);
-		if (ShowMilkColumns)
-		{
-			Breastfeed bf = PolicyFor(producer, out bool overseerBf);
-			if (bf is { AllowBreastfeeding: true, BreastfeedAnimal: true })
-				filterChipKinds.Add(2);
-			if (bf is { AllowBreastfeeding: true, BreastfeedMechanoid: true } || overseerBf)
-				filterChipKinds.Add(3);
-		}
-		filterChipKinds.Add(KindCheckedOnly);
-		for (int i = 0; i < filterChipKinds.Count; i++)
-			filterChipLabels.Add(BaseFilterLabel(filterChipKinds[i]));
-		if (filterChipIndex >= filterChipLabels.Count)
-			filterChipIndex = 0;
-	}
+    void RebuildFilterChips()
+    {
+        filterChipLabels.Clear();
+        filterChipKinds.Clear();
+        filterChipKinds.Add(0);
+        filterChipKinds.Add(1);
+        if (ShowMilkColumns)
+        {
+            Breastfeed bf = PolicyFor(producer, out bool overseerBf);
+            if (bf is { AllowBreastfeeding: true, BreastfeedAnimal: true })
+                filterChipKinds.Add(2);
+            if (bf is { AllowBreastfeeding: true, BreastfeedMechanoid: true } || overseerBf)
+                filterChipKinds.Add(3);
+        }
+        filterChipKinds.Add(KindCheckedOnly);
+        for (int i = 0; i < filterChipKinds.Count; i++)
+            filterChipLabels.Add(BaseFilterLabel(filterChipKinds[i]));
+        if (filterChipIndex >= filterChipLabels.Count)
+            filterChipIndex = 0;
+    }
 
-	static string BaseFilterLabel(int kind) => kind switch
-	{
-		1 => "EM.RestrictFilterHumanlike".Translate(),
-		2 => "EM.RestrictFilterAnimal".Translate(),
-		3 => "EM.RestrictFilterMechanoid".Translate(),
-		KindCheckedOnly => "EM.RestrictFilterChecked".Translate(),
-		_ => "EM.RestrictFilterAll".Translate(),
-	};
+    static string BaseFilterLabel(int kind) => kind switch
+    {
+        1 => "EM.RestrictFilterHumanlike".Translate(),
+        2 => "EM.RestrictFilterAnimal".Translate(),
+        3 => "EM.RestrictFilterMechanoid".Translate(),
+        KindCheckedOnly => "EM.RestrictFilterChecked".Translate(),
+        _ => "EM.RestrictFilterAll".Translate(),
+    };
 
-	void SyncFilterChipLabels(bool showMilk)
-	{
-		if (!chipLabelsDirty) return;
-		chipLabelsDirty = false;
-		HashSet<Pawn> set = GetCandidateSet();
-		int all = set.Count;
-		int humanlike = 0, animal = 0, mechanoid = 0, checkedOnly = 0;
-		foreach (Pawn p in set)
-		{
-			switch (KindOf(p))
-			{
-				case 1: humanlike++; break;
-				case 2: animal++; break;
-				case 3: mechanoid++; break;
-			}
-			if (IsCheckedAny(p, showMilk)) checkedOnly++;
-		}
-		for (int i = 0; i < filterChipKinds.Count; i++)
-		{
-			int kind = filterChipKinds[i];
-			int count = kind switch
-			{
-				1 => humanlike,
-				2 => animal,
-				3 => mechanoid,
-				KindCheckedOnly => checkedOnly,
-				_ => all,
-			};
-			filterChipLabels[i] = BaseFilterLabel(kind) + "(" + count + ")";
-		}
-	}
+    void SyncFilterChipLabels(bool showMilk)
+    {
+        if (!chipLabelsDirty) return;
+        chipLabelsDirty = false;
+        HashSet<Pawn> set = GetCandidateSet();
+        int all = set.Count;
+        int humanlike = 0, animal = 0, mechanoid = 0, checkedOnly = 0;
+        foreach (Pawn p in set)
+        {
+            switch (KindOf(p))
+            {
+                case 1: humanlike++; break;
+                case 2: animal++; break;
+                case 3: mechanoid++; break;
+            }
+            if (IsCheckedAny(p, showMilk)) checkedOnly++;
+        }
+        for (int i = 0; i < filterChipKinds.Count; i++)
+        {
+            int kind = filterChipKinds[i];
+            int count = kind switch
+            {
+                1 => humanlike,
+                2 => animal,
+                3 => mechanoid,
+                KindCheckedOnly => checkedOnly,
+                _ => all,
+            };
+            filterChipLabels[i] = BaseFilterLabel(kind) + "(" + count + ")";
+        }
+    }
 
-	bool IsSucklerCandidate(Pawn p, Breastfeed bf, bool overseerBf)
-	{
-		if (p == null || bf == null || !bf.AllowBreastfeeding) return false;
-		if (p.RaceProps.Humanlike) return bf.BreastfeedHumanlike;
-		if (p.RaceProps.Animal) return bf.BreastfeedAnimal;
-		if (p.RaceProps.IsMechanoid)
-		{
-			if (bf.BreastfeedMechanoid) return true;
-			return overseerBf && MechanitorUtility.IsMechanitor(producer)
-				&& MechanitorUtility.GetOverseer(p) == producer;
-		}
-		return false;
-	}
+    bool IsSucklerCandidate(Pawn p, Breastfeed bf, bool overseerBf)
+    {
+        if (p == null || bf == null || !bf.AllowBreastfeeding) return false;
+        if (p.RaceProps.Humanlike) return bf.BreastfeedHumanlike;
+        if (p.RaceProps.Animal) return bf.BreastfeedAnimal;
+        if (p.RaceProps.IsMechanoid)
+        {
+            if (bf.BreastfeedMechanoid) return true;
+            return overseerBf && MechanitorUtility.IsMechanitor(producer)
+                && MechanitorUtility.GetOverseer(p) == producer;
+        }
+        return false;
+    }
 
-	static bool IsConsumerCandidate(Pawn p) => p?.RaceProps?.Humanlike == true;
+    static bool IsConsumerCandidate(Pawn p) => p?.RaceProps?.Humanlike == true;
 
-	static bool IsMilkerCandidate(Pawn p) => p?.RaceProps?.Humanlike == true;
+    static bool IsMilkerCandidate(Pawn p) => p?.RaceProps?.Humanlike == true;
 
-	static int KindOf(Pawn p)
-	{
-		if (p.RaceProps.Humanlike) return 1;
-		if (p.RaceProps.Animal) return 2;
-		if (p.RaceProps.IsMechanoid) return 3;
-		return 0;
-	}
+    static int KindOf(Pawn p)
+    {
+        if (p.RaceProps.Humanlike) return 1;
+        if (p.RaceProps.Animal) return 2;
+        if (p.RaceProps.IsMechanoid) return 3;
+        return 0;
+    }
 
-	bool IsCheckedAny(Pawn p, bool? showMilkOverride = null)
-	{
-		bool showMilk = showMilkOverride ?? ShowMilkColumns;
-		bool suck = showMilk && (comp.allowedSucklers?.Contains(p) ?? false);
-		bool hand = showMilk && (comp.allowedHandMilkers?.Contains(p) ?? false);
-		bool machine = showMilk && (comp.allowedMachineMilkers?.Contains(p) ?? false);
-		bool eat = comp.allowedConsumers != null && comp.allowedConsumers.Contains(p);
-		return suck || hand || machine || eat;
-	}
+    bool IsCheckedAny(Pawn p, bool? showMilkOverride = null)
+    {
+        bool showMilk = showMilkOverride ?? ShowMilkColumns;
+        bool suck = showMilk && (comp.allowedSucklers?.Contains(p) ?? false);
+        bool hand = showMilk && (comp.allowedHandMilkers?.Contains(p) ?? false);
+        bool machine = showMilk && (comp.allowedMachineMilkers?.Contains(p) ?? false);
+        bool eat = comp.allowedConsumers != null && comp.allowedConsumers.Contains(p);
+        return suck || hand || machine || eat;
+    }
 
-	void AddListMembers(HashSet<Pawn> set, List<Pawn> list)
-	{
-		if (list == null) return;
-		foreach (Pawn p in list)
-			if (p != null && !p.Destroyed && p != producer)
-				set.Add(p);
-	}
+    void AddListMembers(HashSet<Pawn> set, List<Pawn> list)
+    {
+        if (list == null) return;
+        foreach (Pawn p in list)
+            if (p != null && !p.Destroyed && p != producer)
+                set.Add(p);
+    }
 
-	HashSet<Pawn> GetCandidateSet()
-	{
-		if (cachedCandidateSet != null) return cachedCandidateSet;
-		Breastfeed bf = PolicyFor(producer, out bool overseerBf);
-		var set = new HashSet<Pawn>();
-		foreach (Pawn p in EnumerateColonyPawns())
-		{
-			if (p == producer) continue;
-			bool suckle = ShowMilkColumns && IsSucklerCandidate(p, bf, overseerBf);
-			bool milker = ShowMilkColumns && IsMilkerCandidate(p);
-			bool consume = IsConsumerCandidate(p);
-			if (suckle || milker || consume)
-				set.Add(p);
-		}
-		AddListMembers(set, comp.allowedSucklers);
-		AddListMembers(set, comp.allowedHandMilkers);
-		AddListMembers(set, comp.allowedMachineMilkers);
-		AddListMembers(set, comp.allowedConsumers);
-		cachedCandidateSet = set;
-		return set;
-	}
+    HashSet<Pawn> GetCandidateSet()
+    {
+        if (cachedCandidateSet != null) return cachedCandidateSet;
+        Breastfeed bf = PolicyFor(producer, out bool overseerBf);
+        var set = new HashSet<Pawn>();
+        foreach (Pawn p in EnumerateColonyPawns())
+        {
+            if (p == producer) continue;
+            bool suckle = ShowMilkColumns && IsSucklerCandidate(p, bf, overseerBf);
+            bool milker = ShowMilkColumns && IsMilkerCandidate(p);
+            bool consume = IsConsumerCandidate(p);
+            if (suckle || milker || consume)
+                set.Add(p);
+        }
+        AddListMembers(set, comp.allowedSucklers);
+        AddListMembers(set, comp.allowedHandMilkers);
+        AddListMembers(set, comp.allowedMachineMilkers);
+        AddListMembers(set, comp.allowedConsumers);
+        cachedCandidateSet = set;
+        return set;
+    }
 
-	List<Pawn> BuildRows()
-	{
-		HashSet<Pawn> set = GetCandidateSet();
-		int kindFilter = filterChipKinds.Count > 0
-			? filterChipKinds[Mathf.Clamp(filterChipIndex, 0, filterChipKinds.Count - 1)]
-			: 0;
-		QuickSearchFilter filter = searchWidget.filter;
+    List<Pawn> BuildRows()
+    {
+        HashSet<Pawn> set = GetCandidateSet();
+        int kindFilter = filterChipKinds.Count > 0
+            ? filterChipKinds[Mathf.Clamp(filterChipIndex, 0, filterChipKinds.Count - 1)]
+            : 0;
+        QuickSearchFilter filter = searchWidget.filter;
 
-		return set
-			.Where(p =>
-			{
-				if (kindFilter == KindCheckedOnly)
-				{
-					if (!IsCheckedAny(p)) return false;
-				}
-				else if (kindFilter != 0 && KindOf(p) != kindFilter)
-					return false;
-				if (filter is { Active: true })
-				{
-					string rel = RelationLabel(producer, p);
-					string role = RoleTag(p);
-					if (!filter.Matches(p.LabelCap) && !filter.Matches(p.LabelShort) && !filter.Matches(rel)
-						&& (role.NullOrEmpty() || !filter.Matches(role)))
-						return false;
-				}
-				return true;
-			})
-			.OrderBy(p => RelationLabel(producer, p))
-			.ThenBy(p => p.LabelShort ?? "")
-			.ToList();
-	}
+        return set
+            .Where(p =>
+            {
+                if (kindFilter == KindCheckedOnly)
+                {
+                    if (!IsCheckedAny(p)) return false;
+                }
+                else if (kindFilter != 0 && KindOf(p) != kindFilter)
+                    return false;
+                if (filter is { Active: true })
+                {
+                    string rel = RelationLabel(producer, p);
+                    string role = RoleTag(p);
+                    if (!filter.Matches(p.LabelCap) && !filter.Matches(p.LabelShort) && !filter.Matches(rel)
+                        && (role.NullOrEmpty() || !filter.Matches(role)))
+                        return false;
+                }
+                return true;
+            })
+            .OrderBy(p => RelationLabel(producer, p))
+            .ThenBy(p => p.LabelShort ?? "")
+            .ToList();
+    }
 
-	void SetInList(List<Pawn> list, Pawn p, bool on, bool playSound = true)
-	{
-		if (list == null || p == null) return;
-		if (on)
-		{
-			if (!list.Contains(p))
-			{
-				list.Add(p);
-				if (playSound) SoundDefOf.Click.PlayOneShotOnCamera();
-				InvalidateRows();
-			}
-		}
-		else if (list.Remove(p))
-		{
-			if (playSound) SoundDefOf.Click.PlayOneShotOnCamera();
-			InvalidateRows();
-		}
-	}
+    void SetInList(List<Pawn> list, Pawn p, bool on, bool playSound = true)
+    {
+        if (list == null || p == null) return;
+        if (on)
+        {
+            if (!list.Contains(p))
+            {
+                list.Add(p);
+                if (playSound) SoundDefOf.Click.PlayOneShotOnCamera();
+                InvalidateRows();
+            }
+        }
+        else if (list.Remove(p))
+        {
+            if (playSound) SoundDefOf.Click.PlayOneShotOnCamera();
+            InvalidateRows();
+        }
+    }
 
-	void BulkSetColumn(List<Pawn> list, bool on, Func<Pawn, bool> canToggle)
-	{
-		comp?.EnsureAllowedLists();
-		if (list == null || canToggle == null) return;
-		bool any = false;
-		foreach (Pawn p in GetRowsCached())
-		{
-			if (!canToggle(p)) continue;
-			if (on)
-			{
-				if (!list.Contains(p))
-				{
-					list.Add(p);
-					any = true;
-				}
-			}
-			else if (list.Remove(p))
-				any = true;
-		}
-		if (any)
-		{
-			SoundDefOf.Click.PlayOneShotOnCamera();
-			InvalidateRows();
-		}
-	}
+    void BulkSetColumn(List<Pawn> list, bool on, Func<Pawn, bool> canToggle)
+    {
+        comp?.EnsureAllowedLists();
+        if (list == null || canToggle == null) return;
+        bool any = false;
+        foreach (Pawn p in GetRowsCached())
+        {
+            if (!canToggle(p)) continue;
+            if (on)
+            {
+                if (!list.Contains(p))
+                {
+                    list.Add(p);
+                    any = true;
+                }
+            }
+            else if (list.Remove(p))
+                any = true;
+        }
+        if (any)
+        {
+            SoundDefOf.Click.PlayOneShotOnCamera();
+            InvalidateRows();
+        }
+    }
 
-	static string RelationLabel(Pawn producer, Pawn other)
-	{
-		if (producer?.relations == null || other == null)
-			return "EM.RestrictRelNone".Translate();
-		PawnRelationDef def = producer.GetMostImportantRelation(other);
-		if (def == null)
-			return "EM.RestrictRelNone".Translate();
-		if (ChineseKinshipHelper.ShouldApply
-			&& ChineseKinshipHelper.TryGetChineseRelationLabel(producer, other, def, out string zh)
-			&& !string.IsNullOrEmpty(zh))
-			return zh;
-		return def.GetGenderSpecificLabelCap(other);
-	}
+    static string RelationLabel(Pawn producer, Pawn other)
+    {
+        if (producer?.relations == null || other == null)
+            return "EM.RestrictRelNone".Translate();
+        PawnRelationDef def = producer.GetMostImportantRelation(other);
+        if (def == null)
+            return "EM.RestrictRelNone".Translate();
+        if (ChineseKinshipHelper.ShouldApply
+            && ChineseKinshipHelper.TryGetChineseRelationLabel(producer, other, def, out string zh)
+            && !string.IsNullOrEmpty(zh))
+            return zh;
+        return def.GetGenderSpecificLabelCap(other);
+    }
 
-	static string RoleTag(Pawn p)
-	{
-		if (p == null) return null;
-		if (p.IsPrisonerOfColony) return "EM.RestrictRolePrisoner".Translate();
-		if (p.IsSlaveOfColony) return "EM.RestrictRoleSlave".Translate();
-		if (p.IsColonist) return "EM.RestrictRoleColonist".Translate();
-		return null;
-	}
+    static string RoleTag(Pawn p)
+    {
+        if (p == null) return null;
+        if (p.IsPrisonerOfColony) return "EM.RestrictRolePrisoner".Translate();
+        if (p.IsSlaveOfColony) return "EM.RestrictRoleSlave".Translate();
+        if (p.IsColonist) return "EM.RestrictRoleColonist".Translate();
+        return null;
+    }
 
-	void DrawCheckColumn(Rect box, List<Pawn> list, Pawn p, bool enabled, string tip = null, bool lockOverride = false)
-	{
-		if (lockOverride)
-		{
-			// 灰勾仍显示底层白名单状态；悬停拼「无钥匙」+「白名单保留」
-			bool on = list != null && list.Contains(p);
-			bool display = on;
-			Widgets.Checkbox(box.position, ref display, 24f, disabled: true);
-			string tipText = tip;
-			if (on)
-			{
-				string keep = "EM.RestrictLockedKeepWhitelistTip".Translate();
-				tipText = tipText.NullOrEmpty() ? keep : tipText + "\n" + keep;
-			}
-			if (!tipText.NullOrEmpty())
-				TooltipHandler.TipRegion(box, tipText);
-			return;
-		}
-		if (enabled)
-		{
-			bool on = list != null && list.Contains(p);
-			bool prev = on;
-			Widgets.Checkbox(box.position, ref on, 24f, paintable: true);
-			if (on != prev)
-				SetInList(list, p, on);
-			if (!tip.NullOrEmpty())
-				TooltipHandler.TipRegion(box, tip);
-		}
-		else
-		{
-			bool off = false;
-			Widgets.Checkbox(box.position, ref off, 24f, disabled: true);
-			if (!tip.NullOrEmpty())
-				TooltipHandler.TipRegion(box, tip);
-		}
-	}
+    void DrawCheckColumn(Rect box, List<Pawn> list, Pawn p, bool enabled, string tip = null, bool lockOverride = false)
+    {
+        if (lockOverride)
+        {
+            // 灰勾仍显示底层白名单状态；悬停拼「无钥匙」+「白名单保留」
+            bool on = list != null && list.Contains(p);
+            bool display = on;
+            Widgets.Checkbox(box.position, ref display, 24f, disabled: true);
+            string tipText = tip;
+            if (on)
+            {
+                string keep = "EM.RestrictLockedKeepWhitelistTip".Translate();
+                tipText = tipText.NullOrEmpty() ? keep : tipText + "\n" + keep;
+            }
+            if (!tipText.NullOrEmpty())
+                TooltipHandler.TipRegion(box, tipText);
+            return;
+        }
+        if (enabled)
+        {
+            bool on = list != null && list.Contains(p);
+            bool prev = on;
+            Widgets.Checkbox(box.position, ref on, 24f, paintable: true);
+            if (on != prev)
+                SetInList(list, p, on);
+            if (!tip.NullOrEmpty())
+                TooltipHandler.TipRegion(box, tip);
+        }
+        else
+        {
+            bool off = false;
+            Widgets.Checkbox(box.position, ref off, 24f, disabled: true);
+            if (!tip.NullOrEmpty())
+                TooltipHandler.TipRegion(box, tip);
+        }
+    }
 
-	public override void DoWindowContents(Rect inRect)
-	{
-		if (comp == null) return;
+    public override void DoWindowContents(Rect inRect)
+    {
+        if (comp == null) return;
 
-		// 每帧各算一次部位口径，避免反复 GetBreastPoolEntries / GetGenitalsWithFluids
-		if (!PawnColumnWorker_ProducerRestrictions.TryGetProducerFlags(producer, out bool showMilk, out bool hasCum))
-			showMilk = hasCum = false;
-		ConsumeLabelMode mode = showMilk && hasCum
-			? ConsumeLabelMode.Both
-			: hasCum ? ConsumeLabelMode.Cum : ConsumeLabelMode.Milk;
+        // 每帧各算一次部位口径，避免反复 GetBreastPoolEntries / GetGenitalsWithFluids
+        if (!PawnColumnWorker_ProducerRestrictions.TryGetProducerFlags(producer, out bool showMilk, out bool hasCum))
+            showMilk = hasCum = false;
+        ConsumeLabelMode mode = showMilk && hasCum
+            ? ConsumeLabelMode.Both
+            : hasCum ? ConsumeLabelMode.Cum : ConsumeLabelMode.Milk;
 
-		float y = inRect.y;
-		Text.Font = GameFont.Medium;
-		Widgets.Label(new Rect(inRect.x, y, inRect.width, 32f), "EM.ProducerRestrictionsTitle".Translate(producer.LabelShort));
-		Text.Font = GameFont.Small;
-		y += 34f;
+        float y = inRect.y;
+        Text.Font = GameFont.Medium;
+        Widgets.Label(new Rect(inRect.x, y, inRect.width, 32f), "EM.ProducerRestrictionsTitle".Translate(producer.LabelShort));
+        Text.Font = GameFont.Small;
+        y += 34f;
 
-		if (showMilk)
-		{
-			comp.EnsureMilkSettings();
-			MilkSettings ms = comp.MilkSettings;
-			Rect handRect = new(inRect.x, y, SelfCheckW, SelfBarH);
-			Rect machRect = new(inRect.x + SelfCheckW + 16f, y, SelfCheckW, SelfBarH);
-			bool armBound = RjwBondageHelper.WearingArmbinder(producer);
-			bool selfCanAccess = BreastAccess.CanReachBreasts(producer, producer, out _);
-			bool handLockedUi = armBound || !selfCanAccess;
-			bool machLockedUi = !selfCanAccess;
-			bool hand = handLockedUi ? false : ms.allowSelfHand;
-			bool mach = machLockedUi ? false : ms.allowSelfMachine;
-			Widgets.CheckboxLabeled(handRect, "EM.RestrictSelfHand".Translate(), ref hand, disabled: handLockedUi);
-			Widgets.CheckboxLabeled(machRect, "EM.RestrictSelfMachine".Translate(), ref mach, disabled: machLockedUi);
-			if (!handLockedUi && hand != ms.allowSelfHand) ms.allowSelfHand = hand;
-			if (!machLockedUi && mach != ms.allowSelfMachine) ms.allowSelfMachine = mach;
-			string handTip = "EM.RestrictSelfHandTip".Translate();
-			if (armBound)
-				handTip += "\n" + "EM.RestrictSelfHandArmbinderTip".Translate();
-			else if (!selfCanAccess)
-				handTip += "\n" + "EM.RestrictSelfHandLockedTip".Translate();
-			string machTip = "EM.RestrictSelfMachineTip".Translate();
-			if (machLockedUi)
-				machTip += "\n" + "EM.RestrictSelfMachineLockedTip".Translate();
-			else if (selfCanAccess && BreastAccess.WearerHasAccessGate(producer))
-				machTip += "\n" + "EM.RestrictSelfMachineKeyTip".Translate();
-			TooltipHandler.TipRegion(handRect, handTip);
-			TooltipHandler.TipRegion(machRect, machTip);
-			y += SelfBarH + 4f;
-		}
+        if (showMilk)
+        {
+            comp.EnsureMilkSettings();
+            MilkSettings ms = comp.MilkSettings;
+            Rect handRect = new(inRect.x, y, SelfCheckW, SelfBarH);
+            Rect machRect = new(inRect.x + SelfCheckW + 16f, y, SelfCheckW, SelfBarH);
+            bool armBound = RjwBondageHelper.WearingArmbinder(producer);
+            bool selfCanAccess = BreastAccess.CanReachBreasts(producer, producer, out _);
+            bool handLockedUi = armBound || !selfCanAccess;
+            bool machLockedUi = !selfCanAccess;
+            bool hand = handLockedUi ? false : ms.allowSelfHand;
+            bool mach = machLockedUi ? false : ms.allowSelfMachine;
+            Widgets.CheckboxLabeled(handRect, "EM.RestrictSelfHand".Translate(), ref hand, disabled: handLockedUi);
+            Widgets.CheckboxLabeled(machRect, "EM.RestrictSelfMachine".Translate(), ref mach, disabled: machLockedUi);
+            if (!handLockedUi && hand != ms.allowSelfHand) ms.allowSelfHand = hand;
+            if (!machLockedUi && mach != ms.allowSelfMachine) ms.allowSelfMachine = mach;
+            string handTip = "EM.RestrictSelfHandTip".Translate();
+            if (armBound)
+                handTip += "\n" + "EM.RestrictSelfHandArmbinderTip".Translate();
+            else if (!selfCanAccess)
+                handTip += "\n" + "EM.RestrictSelfHandLockedTip".Translate();
+            string machTip = "EM.RestrictSelfMachineTip".Translate();
+            if (machLockedUi)
+                machTip += "\n" + "EM.RestrictSelfMachineLockedTip".Translate();
+            else if (selfCanAccess && BreastAccess.WearerHasAccessGate(producer))
+                machTip += "\n" + "EM.RestrictSelfMachineKeyTip".Translate();
+            TooltipHandler.TipRegion(handRect, handTip);
+            TooltipHandler.TipRegion(machRect, machTip);
+            y += SelfBarH + 4f;
+        }
 
-		GUI.color = Color.gray;
-		Rect hintRect = new(inRect.x, y, inRect.width, HintH);
-		string hintShort = mode switch
-		{
-			ConsumeLabelMode.Cum => "EM.RestrictUnifiedHintCumShort".Translate(),
-			ConsumeLabelMode.Both => "EM.RestrictUnifiedHintBothShort".Translate(),
-			_ => "EM.RestrictUnifiedHintShort".Translate(),
-		};
-		string hintFull = mode switch
-		{
-			ConsumeLabelMode.Cum => "EM.RestrictUnifiedHintCum".Translate(),
-			ConsumeLabelMode.Both => "EM.RestrictUnifiedHintBoth".Translate(),
-			_ => "EM.RestrictUnifiedHint".Translate(),
-		};
-		if (showMilk)
-			hintFull += "\n\n" + "EM.WhoCanSuckleFromMeDefault".Translate();
-		hintFull += "\n\n" + mode switch
-		{
-			ConsumeLabelMode.Cum => "EM.WhoCanUseMyCumProductsDefault".Translate(),
-			ConsumeLabelMode.Both => "EM.WhoCanUseMyBothProductsDefault".Translate(),
-			_ => "EM.WhoCanUseMyMilkProductsDefault".Translate(),
-		};
-		Widgets.Label(hintRect, hintShort);
-		TooltipHandler.TipRegion(hintRect, hintFull);
-		GUI.color = Color.white;
-		y += HintH + 4f;
+        GUI.color = Color.gray;
+        Rect hintRect = new(inRect.x, y, inRect.width, HintH);
+        string hintShort = mode switch
+        {
+            ConsumeLabelMode.Cum => "EM.RestrictUnifiedHintCumShort".Translate(),
+            ConsumeLabelMode.Both => "EM.RestrictUnifiedHintBothShort".Translate(),
+            _ => "EM.RestrictUnifiedHintShort".Translate(),
+        };
+        string hintFull = mode switch
+        {
+            ConsumeLabelMode.Cum => "EM.RestrictUnifiedHintCum".Translate(),
+            ConsumeLabelMode.Both => "EM.RestrictUnifiedHintBoth".Translate(),
+            _ => "EM.RestrictUnifiedHint".Translate(),
+        };
+        if (showMilk)
+            hintFull += "\n\n" + "EM.WhoCanSuckleFromMeDefault".Translate();
+        hintFull += "\n\n" + mode switch
+        {
+            ConsumeLabelMode.Cum => "EM.WhoCanUseMyCumProductsDefault".Translate(),
+            ConsumeLabelMode.Both => "EM.WhoCanUseMyBothProductsDefault".Translate(),
+            _ => "EM.WhoCanUseMyMilkProductsDefault".Translate(),
+        };
+        Widgets.Label(hintRect, hintShort);
+        TooltipHandler.TipRegion(hintRect, hintFull);
+        GUI.color = Color.white;
+        y += HintH + 4f;
 
-		SyncFilterChipLabels(showMilk);
-		float searchW = Mathf.Min(200f, inRect.width * 0.42f);
-		Rect searchRect = new(inRect.xMax - searchW, y, searchW, QuickSearchWidget.WidgetHeight);
-		float chipW = inRect.width - searchW - 8f;
-		float chipH = SettingsUi.ChipsHeight(filterChipLabels, chipW);
-		Rect chipRect = new(inRect.x, y, chipW, chipH);
-		int prevChip = filterChipIndex;
-		SettingsUi.DrawChips(chipRect, filterChipLabels, ref filterChipIndex);
-		searchWidget.OnGUI(searchRect);
-		if (filterChipIndex != prevChip)
-			InvalidateRows();
-		y += Mathf.Max(chipH, QuickSearchWidget.WidgetHeight) + 6f;
+        SyncFilterChipLabels(showMilk);
+        float searchW = Mathf.Min(200f, inRect.width * 0.42f);
+        Rect searchRect = new(inRect.xMax - searchW, y, searchW, QuickSearchWidget.WidgetHeight);
+        float chipW = inRect.width - searchW - 8f;
+        float chipH = SettingsUi.ChipsHeight(filterChipLabels, chipW);
+        Rect chipRect = new(inRect.x, y, chipW, chipH);
+        int prevChip = filterChipIndex;
+        SettingsUi.DrawChips(chipRect, filterChipLabels, ref filterChipIndex);
+        searchWidget.OnGUI(searchRect);
+        if (filterChipIndex != prevChip)
+            InvalidateRows();
+        y += Mathf.Max(chipH, QuickSearchWidget.WidgetHeight) + 6f;
 
-		int checkCols = showMilk ? 4 : 1;
-		float checksW = checkCols * CheckColW;
-		float rightFixed = RelColW + checksW;
-		// 表头与行统一按扣滚动条槽宽布局，避免标题相对红叉右偏
-		float contentW = inRect.width - ScrollGutter;
-		Rect head = new(inRect.x, y, contentW, HeaderH);
-		float nameW = head.width - rightFixed - IconH - 8f;
-		Widgets.Label(new Rect(head.x + IconH + 4f, head.y, nameW, HeaderH), "Name".Translate());
-		Rect relHead = new(head.xMax - rightFixed, head.y, RelColW, HeaderH);
-		Widgets.Label(relHead, "EM.RestrictColRelation".Translate());
-		TooltipHandler.TipRegion(relHead, "EM.RestrictColRelationTip".Translate());
-		float cx = head.xMax - checksW;
-		Text.Anchor = TextAnchor.MiddleCenter;
-		Breastfeed bfHead = PolicyFor(producer, out bool overseerBfHead);
-		if (showMilk)
-		{
-			bool ReachAllows(Pawn p) => BreastAccess.CanReachBreasts(p, producer, out _);
-			DrawHeaderCheck(ref cx, head.y,
-				"EM.RestrictColSuckle".Translate(), "EM.WhoCanSuckleFromMe".Translate(),
-				comp.allowedSucklers,
-				p => ReachAllows(p) && (IsSucklerCandidate(p, bfHead, overseerBfHead) || (comp.allowedSucklers?.Contains(p) ?? false)));
-			DrawHeaderCheck(ref cx, head.y,
-				"EM.RestrictColHand".Translate(), "EM.RestrictColHandTip".Translate(),
-				comp.allowedHandMilkers,
-				p => ReachAllows(p) && (IsMilkerCandidate(p)
-					|| (comp.allowedHandMilkers?.Contains(p) ?? false)
-					|| (comp.allowedMachineMilkers?.Contains(p) ?? false)));
-			DrawHeaderCheck(ref cx, head.y,
-				"EM.RestrictColMachine".Translate(), "EM.RestrictColMachineTip".Translate(),
-				comp.allowedMachineMilkers,
-				p => ReachAllows(p) && (IsMilkerCandidate(p)
-					|| (comp.allowedHandMilkers?.Contains(p) ?? false)
-					|| (comp.allowedMachineMilkers?.Contains(p) ?? false)));
-		}
-		string consumeLabel = mode switch
-		{
-			ConsumeLabelMode.Cum => "EM.RestrictColConsumeCum".Translate(),
-			ConsumeLabelMode.Both => "EM.RestrictColConsumeBoth".Translate(),
-			_ => "EM.RestrictColConsume".Translate(),
-		};
-		string consumeTip = mode switch
-		{
-			ConsumeLabelMode.Cum => "EM.WhoCanUseMyCumProducts".Translate(),
-			ConsumeLabelMode.Both => "EM.WhoCanUseMyBothProducts".Translate(),
-			_ => "EM.WhoCanUseMyMilkProducts".Translate(),
-		};
-		DrawHeaderCheck(ref cx, head.y, consumeLabel, consumeTip,
-			comp.allowedConsumers,
-			p => IsConsumerCandidate(p) || (comp.allowedConsumers?.Contains(p) ?? false));
-		Text.Anchor = TextAnchor.UpperLeft;
-		y += HeaderH + 2f;
-		Widgets.DrawLineHorizontal(inRect.x, y, contentW);
-		y += 4f;
+        int checkCols = showMilk ? 4 : 1;
+        float checksW = checkCols * CheckColW;
+        float rightFixed = RelColW + checksW;
+        // 表头与行统一按扣滚动条槽宽布局，避免标题相对红叉右偏
+        float contentW = inRect.width - ScrollGutter;
+        Rect head = new(inRect.x, y, contentW, HeaderH);
+        float nameW = head.width - rightFixed - IconH - 8f;
+        Widgets.Label(new Rect(head.x + IconH + 4f, head.y, nameW, HeaderH), "Name".Translate());
+        Rect relHead = new(head.xMax - rightFixed, head.y, RelColW, HeaderH);
+        Widgets.Label(relHead, "EM.RestrictColRelation".Translate());
+        TooltipHandler.TipRegion(relHead, "EM.RestrictColRelationTip".Translate());
+        float cx = head.xMax - checksW;
+        Text.Anchor = TextAnchor.MiddleCenter;
+        Breastfeed bfHead = PolicyFor(producer, out bool overseerBfHead);
+        if (showMilk)
+        {
+            bool ReachAllows(Pawn p) => BreastAccess.CanReachBreasts(p, producer, out _);
+            DrawHeaderCheck(ref cx, head.y,
+                "EM.RestrictColSuckle".Translate(), "EM.WhoCanSuckleFromMe".Translate(),
+                comp.allowedSucklers,
+                p => ReachAllows(p) && (IsSucklerCandidate(p, bfHead, overseerBfHead) || (comp.allowedSucklers?.Contains(p) ?? false)));
+            DrawHeaderCheck(ref cx, head.y,
+                "EM.RestrictColHand".Translate(), "EM.RestrictColHandTip".Translate(),
+                comp.allowedHandMilkers,
+                p => ReachAllows(p) && (IsMilkerCandidate(p)
+                    || (comp.allowedHandMilkers?.Contains(p) ?? false)
+                    || (comp.allowedMachineMilkers?.Contains(p) ?? false)));
+            DrawHeaderCheck(ref cx, head.y,
+                "EM.RestrictColMachine".Translate(), "EM.RestrictColMachineTip".Translate(),
+                comp.allowedMachineMilkers,
+                p => ReachAllows(p) && (IsMilkerCandidate(p)
+                    || (comp.allowedHandMilkers?.Contains(p) ?? false)
+                    || (comp.allowedMachineMilkers?.Contains(p) ?? false)));
+        }
+        string consumeLabel = mode switch
+        {
+            ConsumeLabelMode.Cum => "EM.RestrictColConsumeCum".Translate(),
+            ConsumeLabelMode.Both => "EM.RestrictColConsumeBoth".Translate(),
+            _ => "EM.RestrictColConsume".Translate(),
+        };
+        string consumeTip = mode switch
+        {
+            ConsumeLabelMode.Cum => "EM.WhoCanUseMyCumProducts".Translate(),
+            ConsumeLabelMode.Both => "EM.WhoCanUseMyBothProducts".Translate(),
+            _ => "EM.WhoCanUseMyMilkProducts".Translate(),
+        };
+        DrawHeaderCheck(ref cx, head.y, consumeLabel, consumeTip,
+            comp.allowedConsumers,
+            p => IsConsumerCandidate(p) || (comp.allowedConsumers?.Contains(p) ?? false));
+        Text.Anchor = TextAnchor.UpperLeft;
+        y += HeaderH + 2f;
+        Widgets.DrawLineHorizontal(inRect.x, y, contentW);
+        y += 4f;
 
-		List<Pawn> rows = GetRowsCached();
-		Breastfeed bf = PolicyFor(producer, out bool overseerBf);
-		Rect viewOuter = new(inRect.x, y, inRect.width, inRect.yMax - y);
-		float viewH = rows.Count * RowH + 8f;
-		Rect viewInner = new(0f, 0f, contentW, Mathf.Max(viewH, 1f));
-		Widgets.BeginScrollView(viewOuter, ref scrollPos, viewInner);
+        List<Pawn> rows = GetRowsCached();
+        Breastfeed bf = PolicyFor(producer, out bool overseerBf);
+        Rect viewOuter = new(inRect.x, y, inRect.width, inRect.yMax - y);
+        float viewH = rows.Count * RowH + 8f;
+        Rect viewInner = new(0f, 0f, contentW, Mathf.Max(viewH, 1f));
+        Widgets.BeginScrollView(viewOuter, ref scrollPos, viewInner);
 
-		float rowY = 0f;
-		foreach (Pawn p in rows)
-		{
-			Rect row = new(0f, rowY, viewInner.width, RowH);
-			if (rowY % (RowH * 2f) < RowH)
-				Widgets.DrawHighlight(row);
+        float rowY = 0f;
+        foreach (Pawn p in rows)
+        {
+            Rect row = new(0f, rowY, viewInner.width, RowH);
+            if (rowY % (RowH * 2f) < RowH)
+                Widgets.DrawHighlight(row);
 
-			float rowNameW = row.width - rightFixed - IconH - 8f;
-			Widgets.ThingIcon(new Rect(row.x, row.y + 1f, IconH, IconH), p);
-			Rect nameRect = new(row.x + IconH + 4f, row.y, rowNameW, RowH);
-			DrawNameWithRole(nameRect, p);
-			string rel = RelationLabel(producer, p);
-			Rect relRect = new(row.xMax - rightFixed, row.y, RelColW, RowH);
-			bool noRel = producer.GetMostImportantRelation(p) == null;
-			GUI.color = noRel ? Color.gray : Color.white;
-			Widgets.Label(relRect, rel);
-			GUI.color = Color.white;
+            float rowNameW = row.width - rightFixed - IconH - 8f;
+            Widgets.ThingIcon(new Rect(row.x, row.y + 1f, IconH, IconH), p);
+            Rect nameRect = new(row.x + IconH + 4f, row.y, rowNameW, RowH);
+            DrawNameWithRole(nameRect, p);
+            string rel = RelationLabel(producer, p);
+            Rect relRect = new(row.xMax - rightFixed, row.y, RelColW, RowH);
+            bool noRel = producer.GetMostImportantRelation(p) == null;
+            GUI.color = noRel ? Color.gray : Color.white;
+            Widgets.Label(relRect, rel);
+            GUI.color = Color.white;
 
-			float checkX = row.xMax - checksW;
-			if (showMilk)
-			{
-				bool sealPresent = BreastAccess.WearerHasAccessGate(producer);
-				bool braLockedRow = BreastAccess.UiLocksOther(producer, p);
-				bool hasKey = sealPresent && !braLockedRow;
-				string braTip = !sealPresent
-					? null
-					: braLockedRow
-						? "EM.RestrictOtherNoKeyTip".Translate()
-						: hasKey
-							? "EM.RestrictOtherHasKeyTip".Translate()
-							: null;
+            float checkX = row.xMax - checksW;
+            if (showMilk)
+            {
+                bool sealPresent = BreastAccess.WearerHasAccessGate(producer);
+                bool braLockedRow = BreastAccess.UiLocksOther(producer, p);
+                bool hasKey = sealPresent && !braLockedRow;
+                string braTip = !sealPresent
+                    ? null
+                    : braLockedRow
+                        ? "EM.RestrictOtherNoKeyTip".Translate()
+                        : hasKey
+                            ? "EM.RestrictOtherHasKeyTip".Translate()
+                            : null;
 
-				bool canSuckle = IsSucklerCandidate(p, bf, overseerBf)
-					|| (comp.allowedSucklers?.Contains(p) ?? false);
-				DrawCheckColumn(new Rect(checkX + (CheckColW - 24f) / 2f, row.y + 3f, 24f, 24f),
-					comp.allowedSucklers, p, canSuckle, braTip, braLockedRow);
-				checkX += CheckColW;
+                bool canSuckle = IsSucklerCandidate(p, bf, overseerBf)
+                    || (comp.allowedSucklers?.Contains(p) ?? false);
+                DrawCheckColumn(new Rect(checkX + (CheckColW - 24f) / 2f, row.y + 3f, 24f, 24f),
+                    comp.allowedSucklers, p, canSuckle, braTip, braLockedRow);
+                checkX += CheckColW;
 
-				bool canMilk = IsMilkerCandidate(p)
-					|| (comp.allowedHandMilkers?.Contains(p) ?? false)
-					|| (comp.allowedMachineMilkers?.Contains(p) ?? false);
-				DrawCheckColumn(new Rect(checkX + (CheckColW - 24f) / 2f, row.y + 3f, 24f, 24f),
-					comp.allowedHandMilkers, p, canMilk, braTip, braLockedRow);
-				checkX += CheckColW;
-				DrawCheckColumn(new Rect(checkX + (CheckColW - 24f) / 2f, row.y + 3f, 24f, 24f),
-					comp.allowedMachineMilkers, p, canMilk, braTip, braLockedRow);
-				checkX += CheckColW;
-			}
+                bool canMilk = IsMilkerCandidate(p)
+                    || (comp.allowedHandMilkers?.Contains(p) ?? false)
+                    || (comp.allowedMachineMilkers?.Contains(p) ?? false);
+                DrawCheckColumn(new Rect(checkX + (CheckColW - 24f) / 2f, row.y + 3f, 24f, 24f),
+                    comp.allowedHandMilkers, p, canMilk, braTip, braLockedRow);
+                checkX += CheckColW;
+                DrawCheckColumn(new Rect(checkX + (CheckColW - 24f) / 2f, row.y + 3f, 24f, 24f),
+                    comp.allowedMachineMilkers, p, canMilk, braTip, braLockedRow);
+                checkX += CheckColW;
+            }
 
-			bool canConsume = IsConsumerCandidate(p)
-				|| (comp.allowedConsumers?.Contains(p) ?? false);
-			DrawCheckColumn(new Rect(checkX + (CheckColW - 24f) / 2f, row.y + 3f, 24f, 24f),
-				comp.allowedConsumers, p, canConsume);
+            bool canConsume = IsConsumerCandidate(p)
+                || (comp.allowedConsumers?.Contains(p) ?? false);
+            DrawCheckColumn(new Rect(checkX + (CheckColW - 24f) / 2f, row.y + 3f, 24f, 24f),
+                comp.allowedConsumers, p, canConsume);
 
-			rowY += RowH;
-		}
+            rowY += RowH;
+        }
 
-		if (rows.Count == 0)
-		{
-			GUI.color = Color.gray;
-			Widgets.Label(new Rect(0f, 4f, viewInner.width, RowH), "EM.RestrictEmpty".Translate());
-			GUI.color = Color.white;
-		}
+        if (rows.Count == 0)
+        {
+            GUI.color = Color.gray;
+            Widgets.Label(new Rect(0f, 4f, viewInner.width, RowH), "EM.RestrictEmpty".Translate());
+            GUI.color = Color.white;
+        }
 
-		Widgets.EndScrollView();
-	}
+        Widgets.EndScrollView();
+    }
 
-	static void DrawNameWithRole(Rect nameRect, Pawn p)
-	{
-		string name = p.LabelCap;
-		string role = RoleTag(p);
-		Text.Anchor = TextAnchor.MiddleLeft;
-		if (role.NullOrEmpty())
-		{
-			Widgets.Label(nameRect, name);
-			Text.Anchor = TextAnchor.UpperLeft;
-			return;
-		}
-		float nameW = Mathf.Min(Text.CalcSize(name).x + 2f, nameRect.width * 0.72f);
-		Widgets.Label(new Rect(nameRect.x, nameRect.y, nameW, nameRect.height), name);
-		GameFont old = Text.Font;
-		Text.Font = GameFont.Tiny;
-		GUI.color = new Color(0.62f, 0.62f, 0.62f);
-		Widgets.Label(new Rect(nameRect.x + nameW + 4f, nameRect.y, nameRect.width - nameW - 4f, nameRect.height), role);
-		GUI.color = Color.white;
-		Text.Font = old;
-		Text.Anchor = TextAnchor.UpperLeft;
-	}
+    static void DrawNameWithRole(Rect nameRect, Pawn p)
+    {
+        string name = p.LabelCap;
+        string role = RoleTag(p);
+        Text.Anchor = TextAnchor.MiddleLeft;
+        if (role.NullOrEmpty())
+        {
+            Widgets.Label(nameRect, name);
+            Text.Anchor = TextAnchor.UpperLeft;
+            return;
+        }
+        float nameW = Mathf.Min(Text.CalcSize(name).x + 2f, nameRect.width * 0.72f);
+        Widgets.Label(new Rect(nameRect.x, nameRect.y, nameW, nameRect.height), name);
+        GameFont old = Text.Font;
+        Text.Font = GameFont.Tiny;
+        GUI.color = new Color(0.62f, 0.62f, 0.62f);
+        Widgets.Label(new Rect(nameRect.x + nameW + 4f, nameRect.y, nameRect.width - nameW - 4f, nameRect.height), role);
+        GUI.color = Color.white;
+        Text.Font = old;
+        Text.Anchor = TextAnchor.UpperLeft;
+    }
 
-	void DrawHeaderCheck(ref float cx, float y, string label, string tip, List<Pawn> list, Func<Pawn, bool> canToggle)
-	{
-		Rect c = new(cx, y, CheckColW, HeaderH);
-		Widgets.Label(c, label);
-		TooltipHandler.TipRegion(c, tip + "\n\n" + "EM.RestrictColBulkTip".Translate());
-		if (Widgets.ButtonInvisible(c))
-		{
-			var opts = new List<FloatMenuOption>
-			{
-				new("EM.RestrictColSelectAll".Translate(), () => BulkSetColumn(list, true, canToggle)),
-				new("EM.RestrictColClearAll".Translate(), () => BulkSetColumn(list, false, canToggle)),
-			};
-			Find.WindowStack.Add(new FloatMenu(opts));
-		}
-		cx += CheckColW;
-	}
+    void DrawHeaderCheck(ref float cx, float y, string label, string tip, List<Pawn> list, Func<Pawn, bool> canToggle)
+    {
+        Rect c = new(cx, y, CheckColW, HeaderH);
+        Widgets.Label(c, label);
+        TooltipHandler.TipRegion(c, tip + "\n\n" + "EM.RestrictColBulkTip".Translate());
+        if (Widgets.ButtonInvisible(c))
+        {
+            var opts = new List<FloatMenuOption>
+            {
+                new("EM.RestrictColSelectAll".Translate(), () => BulkSetColumn(list, true, canToggle)),
+                new("EM.RestrictColClearAll".Translate(), () => BulkSetColumn(list, false, canToggle)),
+            };
+            Find.WindowStack.Add(new FloatMenu(opts));
+        }
+        cx += CheckColW;
+    }
 }

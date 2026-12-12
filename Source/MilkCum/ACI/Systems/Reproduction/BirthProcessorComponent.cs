@@ -1,4 +1,4 @@
-﻿using System.Collections.Concurrent;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using MilkCum.ACI.Core.Constants;
@@ -11,143 +11,143 @@ namespace MilkCum.ACI.Systems.Reproduction;
 
 public class BirthProcessorComponent : GameComponent
 {
-	private ConcurrentQueue<PendingBirthProcessing> _pendingProcessing = new ConcurrentQueue<PendingBirthProcessing>();
+    private ConcurrentQueue<PendingBirthProcessing> _pendingProcessing = new ConcurrentQueue<PendingBirthProcessing>();
 
-	private ConcurrentDictionary<int, bool> _processedBabies = new ConcurrentDictionary<int, bool>();
+    private ConcurrentDictionary<int, bool> _processedBabies = new ConcurrentDictionary<int, bool>();
 
-	private int _lastProcessingTick;
+    private int _lastProcessingTick;
 
-	public BirthProcessorComponent(Game game)
-	{
-	}
+    public BirthProcessorComponent(Game game)
+    {
+    }
 
-	public override void GameComponentTick()
-	{
-		base.GameComponentTick();
-		int ticksGame = Find.TickManager.TicksGame;
-		if (ticksGame % 60 == 0 && ticksGame > _lastProcessingTick)
-		{
-			ProcessPendingBirths(ticksGame);
-			_lastProcessingTick = ticksGame;
-		}
-	}
+    public override void GameComponentTick()
+    {
+        base.GameComponentTick();
+        int ticksGame = Find.TickManager.TicksGame;
+        if (ticksGame % 60 == 0 && ticksGame > _lastProcessingTick)
+        {
+            ProcessPendingBirths(ticksGame);
+            _lastProcessingTick = ticksGame;
+        }
+    }
 
-	private void ProcessPendingBirths(int currentTick)
-	{
-		int num = 0;
-		PendingBirthProcessing result;
-		while (num < 3 && _pendingProcessing.TryPeek(out result))
-		{
-			if (result.IsExpired(currentTick))
-			{
-				_pendingProcessing.TryDequeue(out var _);
-				continue;
-			}
-			if (!result.IsReady(currentTick))
-			{
-				break;
-			}
-			if (_pendingProcessing.TryDequeue(out var result3) && !_processedBabies.ContainsKey(result3.babyId))
-			{
-				ProcessSingleBirth(result3);
-				_processedBabies.TryAdd(result3.babyId, value: true);
-				num++;
-			}
-		}
-		if (currentTick % 60000 != 0 || _processedBabies.Count <= GameConstants.Cache.MaxBirthCacheSize)
-		{
-			return;
-		}
-		foreach (int item in _processedBabies.Keys.Take(_processedBabies.Count - GameConstants.Cache.MaxBirthCacheSize).ToList())
-		{
-			_processedBabies.TryRemove(item, out var _);
-		}
-	}
+    private void ProcessPendingBirths(int currentTick)
+    {
+        int num = 0;
+        PendingBirthProcessing result;
+        while (num < 3 && _pendingProcessing.TryPeek(out result))
+        {
+            if (result.IsExpired(currentTick))
+            {
+                _pendingProcessing.TryDequeue(out var _);
+                continue;
+            }
+            if (!result.IsReady(currentTick))
+            {
+                break;
+            }
+            if (_pendingProcessing.TryDequeue(out var result3) && !_processedBabies.ContainsKey(result3.babyId))
+            {
+                ProcessSingleBirth(result3);
+                _processedBabies.TryAdd(result3.babyId, value: true);
+                num++;
+            }
+        }
+        if (currentTick % 60000 != 0 || _processedBabies.Count <= GameConstants.Cache.MaxBirthCacheSize)
+        {
+            return;
+        }
+        foreach (int item in _processedBabies.Keys.Take(_processedBabies.Count - GameConstants.Cache.MaxBirthCacheSize).ToList())
+        {
+            _processedBabies.TryRemove(item, out var _);
+        }
+    }
 
-	private void ProcessSingleBirth(PendingBirthProcessing pending)
-	{
-		FindBirthPawns(pending.babyId, pending.motherId, pending.fatherId, out Pawn pawn, out Pawn mother, out Pawn father);
-		if (pawn != null && !pawn.Dead)
-		{
-			BirthManager birthManager = ACIMod.BirthManager;
-			ACIModSettings settings = ACIMod.Settings;
-			birthManager.ProcessBabyGenes(pawn, mother, father, settings.enableBirthNotifications, settings.enableMoodThoughts);
-		}
-	}
+    private void ProcessSingleBirth(PendingBirthProcessing pending)
+    {
+        FindBirthPawns(pending.babyId, pending.motherId, pending.fatherId, out Pawn pawn, out Pawn mother, out Pawn father);
+        if (pawn != null && !pawn.Dead)
+        {
+            BirthManager birthManager = ACIMod.BirthManager;
+            ACIModSettings settings = ACIMod.Settings;
+            birthManager.ProcessBabyGenes(pawn, mother, father, settings.enableBirthNotifications, settings.enableMoodThoughts);
+        }
+    }
 
-	public void ScheduleBabyProcessing(int babyId, int motherId = -1, int fatherId = -1)
-	{
-		if (!_processedBabies.ContainsKey(babyId))
-		{
-			Pawn pawn = FindPawnById(babyId);
-			if (pawn == null || !VatDetectionUtility.ShouldSkipBloodlineProcessing(pawn))
-			{
-				int scheduledTick = Find.TickManager.TicksGame + 2500;
-				_pendingProcessing.Enqueue(new PendingBirthProcessing(babyId, motherId, fatherId, scheduledTick));
-			}
-		}
-	}
+    public void ScheduleBabyProcessing(int babyId, int motherId = -1, int fatherId = -1)
+    {
+        if (!_processedBabies.ContainsKey(babyId))
+        {
+            Pawn pawn = FindPawnById(babyId);
+            if (pawn == null || !VatDetectionUtility.ShouldSkipBloodlineProcessing(pawn))
+            {
+                int scheduledTick = Find.TickManager.TicksGame + 2500;
+                _pendingProcessing.Enqueue(new PendingBirthProcessing(babyId, motherId, fatherId, scheduledTick));
+            }
+        }
+    }
 
-	public override void ExposeData()
-	{
-		base.ExposeData();
-		List<PendingBirthProcessing> list = null;
-		List<int> list2 = null;
-		if (Scribe.mode == LoadSaveMode.Saving)
-		{
-			list = _pendingProcessing.ToList();
-			list2 = _processedBabies.Keys.ToList();
-		}
-		Scribe_Collections.Look(ref list, "pendingProcessing", LookMode.Deep);
-		Scribe_Collections.Look(ref list2, "processedBabies", LookMode.Value);
-		if (Scribe.mode == LoadSaveMode.LoadingVars)
-		{
-			_pendingProcessing = new ConcurrentQueue<PendingBirthProcessing>(list ?? new List<PendingBirthProcessing>());
-			_processedBabies = new ConcurrentDictionary<int, bool>();
-			if (list2 != null)
-			{
-				foreach (int id in list2.Distinct().Take(GameConstants.Cache.MaxBirthCacheSize))
-					_processedBabies.TryAdd(id, value: true);
-			}
-		}
-	}
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        List<PendingBirthProcessing> list = null;
+        List<int> list2 = null;
+        if (Scribe.mode == LoadSaveMode.Saving)
+        {
+            list = _pendingProcessing.ToList();
+            list2 = _processedBabies.Keys.ToList();
+        }
+        Scribe_Collections.Look(ref list, "pendingProcessing", LookMode.Deep);
+        Scribe_Collections.Look(ref list2, "processedBabies", LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.LoadingVars)
+        {
+            _pendingProcessing = new ConcurrentQueue<PendingBirthProcessing>(list ?? new List<PendingBirthProcessing>());
+            _processedBabies = new ConcurrentDictionary<int, bool>();
+            if (list2 != null)
+            {
+                foreach (int id in list2.Distinct().Take(GameConstants.Cache.MaxBirthCacheSize))
+                    _processedBabies.TryAdd(id, value: true);
+            }
+        }
+    }
 
-	private static Pawn? FindPawnById(int id)
-	{
-		if (id <= 0) return null;
-		foreach (Pawn p in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
-		{
-			if (p != null && p.thingIDNumber == id)
-				return p;
-		}
-		return null;
-	}
+    private static Pawn? FindPawnById(int id)
+    {
+        if (id <= 0) return null;
+        foreach (Pawn p in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
+        {
+            if (p != null && p.thingIDNumber == id)
+                return p;
+        }
+        return null;
+    }
 
-	/// <summary>一次遍历同时匹配 baby / mother / father，避免出生处理扫三遍全表。</summary>
-	private static void FindBirthPawns(int babyId, int motherId, int fatherId, out Pawn baby, out Pawn mother, out Pawn father)
-	{
-		baby = null;
-		mother = null;
-		father = null;
-		bool needBaby = babyId > 0;
-		bool needMother = motherId > 0;
-		bool needFather = fatherId > 0;
-		if (!needBaby && !needMother && !needFather) return;
-		foreach (Pawn p in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
-		{
-			if (p == null) continue;
-			int id = p.thingIDNumber;
-			if (needBaby && id == babyId) { baby = p; needBaby = false; }
-			else if (needMother && id == motherId) { mother = p; needMother = false; }
-			else if (needFather && id == fatherId) { father = p; needFather = false; }
-			if (!needBaby && !needMother && !needFather) break;
-		}
-	}
+    /// <summary>一次遍历同时匹配 baby / mother / father，避免出生处理扫三遍全表。</summary>
+    private static void FindBirthPawns(int babyId, int motherId, int fatherId, out Pawn baby, out Pawn mother, out Pawn father)
+    {
+        baby = null;
+        mother = null;
+        father = null;
+        bool needBaby = babyId > 0;
+        bool needMother = motherId > 0;
+        bool needFather = fatherId > 0;
+        if (!needBaby && !needMother && !needFather) return;
+        foreach (Pawn p in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
+        {
+            if (p == null) continue;
+            int id = p.thingIDNumber;
+            if (needBaby && id == babyId) { baby = p; needBaby = false; }
+            else if (needMother && id == motherId) { mother = p; needMother = false; }
+            else if (needFather && id == fatherId) { father = p; needFather = false; }
+            if (!needBaby && !needMother && !needFather) break;
+        }
+    }
 
-	public void Reset()
-	{
-		_pendingProcessing = new ConcurrentQueue<PendingBirthProcessing>();
-		_processedBabies.Clear();
-		_lastProcessingTick = 0;
-	}
+    public void Reset()
+    {
+        _pendingProcessing = new ConcurrentQueue<PendingBirthProcessing>();
+        _processedBabies.Clear();
+        _lastProcessingTick = 0;
+    }
 }

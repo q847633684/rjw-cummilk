@@ -11,55 +11,55 @@ namespace MilkCum.Milk.Helpers;
 /// <summary>会话级静态字典：周期修剪 + 读档/新局整表清空。</summary>
 public static class EmTransientCache
 {
-	const int PruneIntervalTicks = 2500;
-	static int _lastPruneTick = -99999;
+    const int PruneIntervalTicks = 2500;
+    static int _lastPruneTick = -99999;
 
-	public static void PruneIfDue()
-	{
-		int now = Find.TickManager?.TicksGame ?? 0;
-		// 读档/新开局 TicksGame 回退时强制再剪，避免 now - last 为负长期不修剪。
-		if (now >= _lastPruneTick && now - _lastPruneTick < PruneIntervalTicks) return;
-		_lastPruneTick = now;
-		LactationSocialHelper.PruneTransientCaches(now);
-		JobGiver_StealMilk.PruneTransientCaches(now);
-		RjwBondageHelper.PruneTransientCaches(now);
-		LactatingStateCache.PruneLactatingStateCache(now);
-		RJWLustIntegration.PruneTransientCaches(now);
-		DubsBadHygieneCompat.PruneTransientCaches(now);
-	}
+    public static void PruneIfDue()
+    {
+        int now = Find.TickManager?.TicksGame ?? 0;
+        // 读档/新开局 TicksGame 回退时强制再剪，避免 now - last 为负长期不修剪。
+        if (now >= _lastPruneTick && now - _lastPruneTick < PruneIntervalTicks) return;
+        _lastPruneTick = now;
+        LactationSocialHelper.PruneTransientCaches(now);
+        JobGiver_StealMilk.PruneTransientCaches(now);
+        RjwBondageHelper.PruneTransientCaches(now);
+        LactatingStateCache.PruneLactatingStateCache(now);
+        RJWLustIntegration.PruneTransientCaches(now);
+        DubsBadHygieneCompat.PruneTransientCaches(now);
+    }
 
-	/// <summary>新开局 / 读档：清空全部会话静态表，防止跨档串 tick 或残留 Pawn/Map 引用。</summary>
-	public static void ClearAll()
-	{
-		_lastPruneTick = -99999;
-		LactatingStateCache.ClearLactatingStateCache();
-		LactationSocialHelper.ClearTransientCaches();
-		JobGiver_StealMilk.ClearTransientCaches();
-		RjwBondageHelper.ClearTransientCaches();
-		RJWLustIntegration.ClearTransientCaches();
-		DubsBadHygieneCompat.ClearTransientCaches();
-		FilthProducerRegistry.Clear();
-		Alert_FluidMultiplier.Culprits.Clear();
-		PawnColumnWorker_ProducerRestrictions.ClearTransientCaches();
-		ListerAsync.ClearTransientCaches();
-		FuckMachineRegistry.ClearTransientCaches();
-	}
+    /// <summary>新开局 / 读档：清空全部会话静态表，防止跨档串 tick 或残留 Pawn/Map 引用。</summary>
+    public static void ClearAll()
+    {
+        _lastPruneTick = -99999;
+        LactatingStateCache.ClearLactatingStateCache();
+        LactationSocialHelper.ClearTransientCaches();
+        JobGiver_StealMilk.ClearTransientCaches();
+        RjwBondageHelper.ClearTransientCaches();
+        RJWLustIntegration.ClearTransientCaches();
+        DubsBadHygieneCompat.ClearTransientCaches();
+        FilthProducerRegistry.Clear();
+        Alert_FluidMultiplier.Culprits.Clear();
+        PawnColumnWorker_ProducerRestrictions.ClearTransientCaches();
+        ListerAsync.ClearTransientCaches();
+        FuckMachineRegistry.ClearTransientCaches();
+    }
 
-	/// <summary>按「记录 tick」清理：now - value &gt;= maxAge 则删；now &lt; value 视为回退亦删。</summary>
-	public static void PruneByLastTick(Dictionary<int, int> dict, int now, int maxAge)
-	{
-		if (dict == null || dict.Count == 0) return;
-		List<int> stale = null;
-		foreach (var kv in dict)
-		{
-			if (now < kv.Value || now - kv.Value >= maxAge)
-			{
-				stale ??= new List<int>();
-				stale.Add(kv.Key);
-			}
-		}
-		if (stale == null) return;
-		for (int i = 0; i < stale.Count; i++)
-			dict.Remove(stale[i]);
-	}
+    /// <summary>按「记录 tick」清理：now - value &gt;= maxAge 则删；now &lt; value 视为回退亦删。</summary>
+    public static void PruneByLastTick(Dictionary<int, int> dict, int now, int maxAge)
+    {
+        if (dict == null || dict.Count == 0) return;
+        List<int> stale = null;
+        foreach (var kv in dict)
+        {
+            if (now < kv.Value || now - kv.Value >= maxAge)
+            {
+                stale ??= new List<int>();
+                stale.Add(kv.Key);
+            }
+        }
+        if (stale == null) return;
+        for (int i = 0; i < stale.Count; i++)
+            dict.Remove(stale[i]);
+    }
 }

@@ -6,23 +6,21 @@ using System.Text;
 using System.Threading.Tasks;
 using Verse;
 
-namespace Cumpilation.Gathering
+namespace Cumpilation.Gathering;
+
+public class PassiveFluidGathererCompProperties : CompProperties
 {
-    public class PassiveFluidGathererCompProperties : CompProperties
+    public int range;
+    public List<SexFluidDef> supportedFluids;
+    public int tickIntervall;
+
+    public float cleanChance = 0.25f;
+    public bool cleanAtmostOne = false;
+
+    public PassiveFluidGathererCompProperties()
     {
-        public int range;
-        public List<SexFluidDef> supportedFluids;
-        public int tickIntervall;
-
-        public float cleanChance = 0.25f;
-        public bool cleanAtmostOne = false;
-
-        public PassiveFluidGathererCompProperties()
-        {
-            compClass= typeof(PassiveFluidGathererComp);
-        }
-
-    
+        compClass= typeof(PassiveFluidGathererComp);
     }
+
 
 }

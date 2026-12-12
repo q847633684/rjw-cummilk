@@ -5,10 +5,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Cumpilation.Fluids
+namespace Cumpilation.Fluids;
+
+public class CompProperties_BiosculpterPod_ResetFluidAmountCycle : CompProperties_BiosculpterPod_BaseCycle
 {
-    public class CompProperties_BiosculpterPod_ResetFluidAmountCycle : CompProperties_BiosculpterPod_BaseCycle
-    {
-        public CompProperties_BiosculpterPod_ResetFluidAmountCycle() => this.compClass = typeof(Comp_BiosculpterPod_ResetFluidAmountCycle);
-    }
+    public CompProperties_BiosculpterPod_ResetFluidAmountCycle() => this.compClass = typeof(Comp_BiosculpterPod_ResetFluidAmountCycle);
 }

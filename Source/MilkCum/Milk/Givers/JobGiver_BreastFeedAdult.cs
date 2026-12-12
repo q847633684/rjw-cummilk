@@ -10,7 +10,7 @@ namespace MilkCum.Milk.Givers;
 /// <summary>泌乳者主动喂成年殖民者（互喂）。</summary>
 public class JobGiver_BreastFeedAdult : JobGiver_EqualBreastfeed
 {
-	protected override bool AllowEmergencyWetNurse => false;
+    protected override bool AllowEmergencyWetNurse => false;
 
     protected override IEnumerable<Pawn> Babies(Pawn pawn)
     {
@@ -23,7 +23,7 @@ public class JobGiver_BreastFeedAdult : JobGiver_EqualBreastfeed
     protected override bool CanAutoFeed(Pawn mom, Pawn baby, out ChildcareUtility.BreastfeedFailReason? breastfeedFailReason)
     {
         breastfeedFailReason = null;
-		if (!baby.IsConsideredHungryForMom(mom))
+        if (!baby.IsConsideredHungryForMom(mom))
         {
             breastfeedFailReason = ChildcareUtility.BreastfeedFailReason.BabyNotHungry;
             return false;

@@ -22,409 +22,409 @@ namespace MilkCum.RJW;
 /// </summary>
 public static class FuckMachineTankInject
 {
-	public static bool HasInjectableBottles(Building_FuckMachine fm, Pawn recipient)
-	{
-		return TryFindInjectableBottle(fm, recipient, out _);
-	}
+    public static bool HasInjectableBottles(Building_FuckMachine fm, Pawn recipient)
+    {
+        return TryFindInjectableBottle(fm, recipient, out _);
+    }
 
-	public static bool TryFindInjectableBottle(Building_FuckMachine fm, Pawn recipient, out Thing bottle)
-	{
-		bottle = null;
-		if (fm?.Map == null || recipient == null || !fm.Props.collectCumToTank) return false;
+    public static bool TryFindInjectableBottle(Building_FuckMachine fm, Pawn recipient, out Thing bottle)
+    {
+        bottle = null;
+        if (fm?.Map == null || recipient == null || !fm.Props.collectCumToTank) return false;
 
-		foreach (IntVec3 cell in fm.AllSlotCells())
-		{
-			List<Thing> things = cell.GetThingList(fm.Map);
-			for (int i = 0; i < things.Count; i++)
-			{
-				Thing t = things[i];
-				if (t == null || t.Destroyed || t.stackCount < 1) continue;
-				if (!IsCumBottle(t)) continue;
-				if (!CanReceiveBottle(recipient, t)) continue;
-				bottle = t;
-				return true;
-			}
-		}
-		return false;
-	}
+        foreach (IntVec3 cell in fm.AllSlotCells())
+        {
+            List<Thing> things = cell.GetThingList(fm.Map);
+            for (int i = 0; i < things.Count; i++)
+            {
+                Thing t = things[i];
+                if (t == null || t.Destroyed || t.stackCount < 1) continue;
+                if (!IsCumBottle(t)) continue;
+                if (!CanReceiveBottle(recipient, t)) continue;
+                bottle = t;
+                return true;
+            }
+        }
+        return false;
+    }
 
-	public static bool CanReceiveBottle(Pawn recipient, Thing bottle)
-	{
-		if (recipient == null || bottle == null) return false;
-		CompShowProducer show = bottle.TryGetComp<CompShowProducer>();
-		Pawn producer = show?.producer;
-		return recipient.CanReceiveProducerFluid(producer);
-	}
+    public static bool CanReceiveBottle(Pawn recipient, Thing bottle)
+    {
+        if (recipient == null || bottle == null) return false;
+        CompShowProducer show = bottle.TryGetComp<CompShowProducer>();
+        Pawn producer = show?.producer;
+        return recipient.CanReceiveProducerFluid(producer);
+    }
 
-	/// <summary>可注入瓶：仅精液。妹汁可进自动椅储位，但不走灌入。</summary>
-	public static bool IsCumBottle(Thing t)
-		=> t?.def != null && t.def == DefOfs.Cumpilation_Cum;
+    /// <summary>可注入瓶：仅精液。妹汁可进自动椅储位，但不走灌入。</summary>
+    public static bool IsCumBottle(Thing t)
+        => t?.def != null && t.def == DefOfs.Cumpilation_Cum;
 
-	static Dictionary<ThingDef, SexFluidDef> _fluidByThing;
+    static Dictionary<ThingDef, SexFluidDef> _fluidByThing;
 
-	public static SexFluidDef FluidFromBottle(Thing bottle)
-	{
-		if (bottle?.def == null) return DefOfs.Cum;
-		EnsureFluidCache();
-		return _fluidByThing.TryGetValue(bottle.def, out SexFluidDef fluid) && fluid != null
-			? fluid
-			: DefOfs.Cum;
-	}
+    public static SexFluidDef FluidFromBottle(Thing bottle)
+    {
+        if (bottle?.def == null) return DefOfs.Cum;
+        EnsureFluidCache();
+        return _fluidByThing.TryGetValue(bottle.def, out SexFluidDef fluid) && fluid != null
+            ? fluid
+            : DefOfs.Cum;
+    }
 
-	static void EnsureFluidCache()
-	{
-		if (_fluidByThing != null) return;
-		_fluidByThing = new Dictionary<ThingDef, SexFluidDef>();
-		foreach (FluidGatheringDef g in DefDatabase<FluidGatheringDef>.AllDefs)
-		{
-			if (g?.thingDef == null || g.fluidDef == null) continue;
-			if (!_fluidByThing.ContainsKey(g.thingDef))
-				_fluidByThing[g.thingDef] = g.fluidDef;
-		}
-	}
+    static void EnsureFluidCache()
+    {
+        if (_fluidByThing != null) return;
+        _fluidByThing = new Dictionary<ThingDef, SexFluidDef>();
+        foreach (FluidGatheringDef g in DefDatabase<FluidGatheringDef>.AllDefs)
+        {
+            if (g?.thingDef == null || g.fluidDef == null) continue;
+            if (!_fluidByThing.ContainsKey(g.thingDef))
+                _fluidByThing[g.thingDef] = g.fluidDef;
+        }
+    }
 
-	/// <summary>菜单/作业里选定孔位的编码：job.count = Offset + 孔位值；未编码（默认 1）时回退到建筑偏好。</summary>
-	const int JobOrificeOffset = 10;
+    /// <summary>菜单/作业里选定孔位的编码：job.count = Offset + 孔位值；未编码（默认 1）时回退到建筑偏好。</summary>
+    const int JobOrificeOffset = 10;
 
-	public static Job MakeReceiveJob(JobDef def, Building_FuckMachine fm, FuckMachineOrifice orifice)
-	{
-		Job job = JobMaker.MakeJob(def, fm);
-		job.count = JobOrificeOffset + (int)orifice;
-		return job;
-	}
+    public static Job MakeReceiveJob(JobDef def, Building_FuckMachine fm, FuckMachineOrifice orifice)
+    {
+        Job job = JobMaker.MakeJob(def, fm);
+        job.count = JobOrificeOffset + (int)orifice;
+        return job;
+    }
 
-	public static FuckMachineOrifice ReadReceiveOrifice(Job job, Building_FuckMachine fm, Pawn pawn)
-	{
-		int code = job.count - JobOrificeOffset;
-		if (code >= 0 && code <= (int)FuckMachineOrifice.Both)
-			return (FuckMachineOrifice)code;
-		return fm.ResolveOrificeFor(pawn);
-	}
+    public static FuckMachineOrifice ReadReceiveOrifice(Job job, Building_FuckMachine fm, Pawn pawn)
+    {
+        int code = job.count - JobOrificeOffset;
+        if (code >= 0 && code <= (int)FuckMachineOrifice.Both)
+            return (FuckMachineOrifice)code;
+        return fm.ResolveOrificeFor(pawn);
+    }
 
-	public static bool CanStartInject(Pawn recipient, Building_FuckMachine fm, out string failKey)
-	{
-		FuckMachineOrifice orifice = (recipient != null && fm != null)
-			? fm.ResolveOrificeFor(recipient)
-			: FuckMachineOrifice.Anus;
-		return CanStartInject(recipient, fm, orifice, out failKey);
-	}
+    public static bool CanStartInject(Pawn recipient, Building_FuckMachine fm, out string failKey)
+    {
+        FuckMachineOrifice orifice = (recipient != null && fm != null)
+            ? fm.ResolveOrificeFor(recipient)
+            : FuckMachineOrifice.Anus;
+        return CanStartInject(recipient, fm, orifice, out failKey);
+    }
 
-	public static bool CanStartInject(Pawn recipient, Building_FuckMachine fm, FuckMachineOrifice orifice, out string failKey)
-	{
-		failKey = null;
-		if (recipient == null || fm == null)
-		{
-			failKey = "EM.FM.FailUnavailable";
-			return false;
-		}
-		if (!fm.Props.collectCumToTank)
-		{
-			failKey = "EM.FM.FailNoTank";
-			return false;
-		}
-		if (!fm.CanUse(recipient))
-		{
-			failKey = "EM.FM.FailAccess";
-			return false;
-		}
-		if (fm.IsForbidden(recipient))
-		{
-			failKey = "EM.FM.FailForbidden";
-			return false;
-		}
-		CompPowerTrader power = fm.TryGetComp<CompPowerTrader>();
-		if (power != null && !power.PowerOn)
-		{
-			failKey = "EM.FM.FailNoPower";
-			return false;
-		}
+    public static bool CanStartInject(Pawn recipient, Building_FuckMachine fm, FuckMachineOrifice orifice, out string failKey)
+    {
+        failKey = null;
+        if (recipient == null || fm == null)
+        {
+            failKey = "EM.FM.FailUnavailable";
+            return false;
+        }
+        if (!fm.Props.collectCumToTank)
+        {
+            failKey = "EM.FM.FailNoTank";
+            return false;
+        }
+        if (!fm.CanUse(recipient))
+        {
+            failKey = "EM.FM.FailAccess";
+            return false;
+        }
+        if (fm.IsForbidden(recipient))
+        {
+            failKey = "EM.FM.FailForbidden";
+            return false;
+        }
+        CompPowerTrader power = fm.TryGetComp<CompPowerTrader>();
+        if (power != null && !power.PowerOn)
+        {
+            failKey = "EM.FM.FailNoPower";
+            return false;
+        }
 
-		// 孔位解剖/塞具；封精走 GenitalAccess（持钥可 Prepare 临时开锁，见 逻辑.md §12.17）
-		if (orifice == FuckMachineOrifice.Both && !fm.Props.allowDualOrifice)
-		{
-			failKey = "EM.FM.FailUnavailable";
-			return false;
-		}
-		if (!FuckMachineAccess.CanUseOrifice(recipient, orifice, out failKey, requireAccessibleSeal: false))
-			return false;
+        // 孔位解剖/塞具；封精走 GenitalAccess（持钥可 Prepare 临时开锁，见 逻辑.md §12.17）
+        if (orifice == FuckMachineOrifice.Both && !fm.Props.allowDualOrifice)
+        {
+            failKey = "EM.FM.FailUnavailable";
+            return false;
+        }
+        if (!FuckMachineAccess.CanUseOrifice(recipient, orifice, out failKey, requireAccessibleSeal: false))
+            return false;
 
-		if (!GenitalAccess.Can(GenitalAccessKind.Contact, recipient, recipient, out failKey))
-			return false;
+        if (!GenitalAccess.Can(GenitalAccessKind.Contact, recipient, recipient, out failKey))
+            return false;
 
-		if (orifice == FuckMachineOrifice.Both)
-		{
-			if (!CumflationUtility.CanBeCumflated(recipient) && !StuffingUtility.CanBeStuffed(recipient))
-			{
-				failKey = "EM.FM.FailCannotInflate";
-				return false;
-			}
-		}
-		else if (orifice == FuckMachineOrifice.Vagina && !CumflationUtility.CanBeCumflated(recipient))
-		{
-			failKey = "EM.FM.FailCannotInflate";
-			return false;
-		}
-		else if (orifice == FuckMachineOrifice.Anus && !StuffingUtility.CanBeStuffed(recipient))
-		{
-			failKey = "EM.FM.FailCannotInflate";
-			return false;
-		}
+        if (orifice == FuckMachineOrifice.Both)
+        {
+            if (!CumflationUtility.CanBeCumflated(recipient) && !StuffingUtility.CanBeStuffed(recipient))
+            {
+                failKey = "EM.FM.FailCannotInflate";
+                return false;
+            }
+        }
+        else if (orifice == FuckMachineOrifice.Vagina && !CumflationUtility.CanBeCumflated(recipient))
+        {
+            failKey = "EM.FM.FailCannotInflate";
+            return false;
+        }
+        else if (orifice == FuckMachineOrifice.Anus && !StuffingUtility.CanBeStuffed(recipient))
+        {
+            failKey = "EM.FM.FailCannotInflate";
+            return false;
+        }
 
-		if (!TryFindInjectableBottle(fm, recipient, out _))
-		{
-			failKey = "EM.FM.FailNoAllowedBottle";
-			return false;
-		}
-		return true;
-	}
+        if (!TryFindInjectableBottle(fm, recipient, out _))
+        {
+            failKey = "EM.FM.FailNoAllowedBottle";
+            return false;
+        }
+        return true;
+    }
 
-	/// <summary>单步注入：双孔模式时阴+肛各尝试 1 瓶（最多 2 瓶）；返回实际消耗瓶数。</summary>
-	public static int TryInjectStep(Building_FuckMachine fm, Pawn recipient, FuckMachineOrifice orifice)
-	{
-		if (orifice == FuckMachineOrifice.Both)
-		{
-			int count = 0;
-			if (TryInjectOne(fm, recipient, FuckMachineOrifice.Vagina)) count++;
-			if (TryInjectOne(fm, recipient, FuckMachineOrifice.Anus)) count++;
-			return count;
-		}
-		return TryInjectOne(fm, recipient, orifice) ? 1 : 0;
-	}
+    /// <summary>单步注入：双孔模式时阴+肛各尝试 1 瓶（最多 2 瓶）；返回实际消耗瓶数。</summary>
+    public static int TryInjectStep(Building_FuckMachine fm, Pawn recipient, FuckMachineOrifice orifice)
+    {
+        if (orifice == FuckMachineOrifice.Both)
+        {
+            int count = 0;
+            if (TryInjectOne(fm, recipient, FuckMachineOrifice.Vagina)) count++;
+            if (TryInjectOne(fm, recipient, FuckMachineOrifice.Anus)) count++;
+            return count;
+        }
+        return TryInjectOne(fm, recipient, orifice) ? 1 : 0;
+    }
 
-	/// <summary>有效灌入才耗瓶；失败不消耗。成功返回 true。</summary>
-	public static bool TryInjectOne(Building_FuckMachine fm, Pawn recipient, FuckMachineOrifice orifice)
-	{
-		if (!FuckMachineAccess.CanUseOrifice(recipient, orifice, out _, requireAccessibleSeal: false))
-			return false;
-		if (GenitalAccess.ShouldFail(recipient, recipient))
-			return false;
-		if (!TryFindInjectableBottle(fm, recipient, out Thing bottle)) return false;
+    /// <summary>有效灌入才耗瓶；失败不消耗。成功返回 true。</summary>
+    public static bool TryInjectOne(Building_FuckMachine fm, Pawn recipient, FuckMachineOrifice orifice)
+    {
+        if (!FuckMachineAccess.CanUseOrifice(recipient, orifice, out _, requireAccessibleSeal: false))
+            return false;
+        if (GenitalAccess.ShouldFail(recipient, recipient))
+            return false;
+        if (!TryFindInjectableBottle(fm, recipient, out Thing bottle)) return false;
 
-		SexFluidDef fluid = FluidFromBottle(bottle);
-		CompShowProducer show = bottle.TryGetComp<CompShowProducer>();
-		Pawn producer = show?.producer ?? recipient;
+        SexFluidDef fluid = FluidFromBottle(bottle);
+        CompShowProducer show = bottle.TryGetComp<CompShowProducer>();
+        Pawn producer = show?.producer ?? recipient;
 
-		float fluidAmount = 1f;
-		if (GatheringUtility.TryGetItemStep(fluid, out float perItem, out _))
-			fluidAmount = perItem;
-		else
-			fluidAmount = CumflationUtility.FluidAmountRequiredToCumflatePawn(recipient, fluid) * 0.25f;
+        float fluidAmount = 1f;
+        if (GatheringUtility.TryGetItemStep(fluid, out float perItem, out _))
+            fluidAmount = perItem;
+        else
+            fluidAmount = CumflationUtility.FluidAmountRequiredToCumflatePawn(recipient, fluid) * 0.25f;
 
-		if (orifice == FuckMachineOrifice.Vagina)
-		{
-			if (!CanApplyCumflation(recipient, fluid, fluidAmount, out float sev))
-				return false;
-			ConsumeOne(bottle);
-			ApplyCumflation(recipient, producer, fluid, fluidAmount, sev);
-			return true;
-		}
+        if (orifice == FuckMachineOrifice.Vagina)
+        {
+            if (!CanApplyCumflation(recipient, fluid, fluidAmount, out float sev))
+                return false;
+            ConsumeOne(bottle);
+            ApplyCumflation(recipient, producer, fluid, fluidAmount, sev);
+            return true;
+        }
 
-		if (!CanApplyStuffing(recipient, fluid, fluidAmount, out float stuffSev, out Hediff hed))
-			return false;
-		ConsumeOne(bottle);
-		ApplyStuffing(recipient, producer, fluid, fluidAmount, stuffSev, hed);
-		return true;
-	}
+        if (!CanApplyStuffing(recipient, fluid, fluidAmount, out float stuffSev, out Hediff hed))
+            return false;
+        ConsumeOne(bottle);
+        ApplyStuffing(recipient, producer, fluid, fluidAmount, stuffSev, hed);
+        return true;
+    }
 
-	static void ConsumeOne(Thing bottle)
-	{
-		if (bottle.stackCount > 1)
-			bottle.SplitOff(1).Destroy();
-		else
-			bottle.Destroy();
-	}
+    static void ConsumeOne(Thing bottle)
+    {
+        if (bottle.stackCount > 1)
+            bottle.SplitOff(1).Destroy();
+        else
+            bottle.Destroy();
+    }
 
-	static bool CanApplyCumflation(Pawn recipient, SexFluidDef fluid, float fluidAmount, out float sev)
-	{
-		sev = 0f;
-		if (!CumflationUtility.CanBeCumflated(recipient)) return false;
-		sev = CumflationUtility.DetermineCumflationSeverity(recipient, fluidAmount, fluid);
-		return sev > 0f;
-	}
+    static bool CanApplyCumflation(Pawn recipient, SexFluidDef fluid, float fluidAmount, out float sev)
+    {
+        sev = 0f;
+        if (!CumflationUtility.CanBeCumflated(recipient)) return false;
+        sev = CumflationUtility.DetermineCumflationSeverity(recipient, fluidAmount, fluid);
+        return sev > 0f;
+    }
 
-	static void ApplyCumflation(Pawn recipient, Pawn producer, SexFluidDef fluid, float fluidAmount, float sev)
-	{
-		Hediff hed = CumflationUtility.GetOrCreateCumflationHediff(recipient);
-		hed.Severity += sev;
-		FluidUtility.StoreFluidSource(hed, producer, fluid, fluidAmount);
-		if (hed.Severity >= 0.6f)
-			CumflationUtility.GiveCumflationThoughts(recipient);
-		if (hed.Severity > 1.01f)
-			CumflationUtility.TryQueueOverflowingCumflation(recipient);
-	}
+    static void ApplyCumflation(Pawn recipient, Pawn producer, SexFluidDef fluid, float fluidAmount, float sev)
+    {
+        Hediff hed = CumflationUtility.GetOrCreateCumflationHediff(recipient);
+        hed.Severity += sev;
+        FluidUtility.StoreFluidSource(hed, producer, fluid, fluidAmount);
+        if (hed.Severity >= 0.6f)
+            CumflationUtility.GiveCumflationThoughts(recipient);
+        if (hed.Severity > 1.01f)
+            CumflationUtility.TryQueueOverflowingCumflation(recipient);
+    }
 
-	static bool CanApplyStuffing(Pawn recipient, SexFluidDef fluid, float fluidAmount, out float sev, out Hediff hed)
-	{
-		sev = 0f;
-		hed = null;
-		if (!StuffingUtility.CanBeStuffed(recipient)) return false;
-		sev = StuffingUtility.DetermineStuffingSeverity(recipient, fluidAmount, fluid);
-		if (sev <= 0f) return false;
-		hed = StuffingUtility.GetOrCreateStuffHediff(recipient, fluid);
-		if (hed == null) return false;
-		float next = Mathf.Min(1f, hed.Severity + Mathf.Min(1f, sev));
-		return next > hed.Severity + 1e-4f;
-	}
+    static bool CanApplyStuffing(Pawn recipient, SexFluidDef fluid, float fluidAmount, out float sev, out Hediff hed)
+    {
+        sev = 0f;
+        hed = null;
+        if (!StuffingUtility.CanBeStuffed(recipient)) return false;
+        sev = StuffingUtility.DetermineStuffingSeverity(recipient, fluidAmount, fluid);
+        if (sev <= 0f) return false;
+        hed = StuffingUtility.GetOrCreateStuffHediff(recipient, fluid);
+        if (hed == null) return false;
+        float next = Mathf.Min(1f, hed.Severity + Mathf.Min(1f, sev));
+        return next > hed.Severity + 1e-4f;
+    }
 
-	static void ApplyStuffing(Pawn recipient, Pawn producer, SexFluidDef fluid, float fluidAmount, float sev, Hediff hed)
-	{
-		hed.Severity = Mathf.Min(1f, hed.Severity + Mathf.Min(1f, sev));
-		FluidUtility.StoreFluidSource(hed, producer, fluid, fluidAmount);
-	}
+    static void ApplyStuffing(Pawn recipient, Pawn producer, SexFluidDef fluid, float fluidAmount, float sev, Hediff hed)
+    {
+        hed.Severity = Mathf.Min(1f, hed.Severity + Mathf.Min(1f, sev));
+        FluidUtility.StoreFluidSource(hed, producer, fluid, fluidAmount);
+    }
 
-	public static bool HasDrainableFluid(Pawn pawn, FuckMachineOrifice orifice, float minSeverity = 0.001f)
-		=> FindDrainableHediff(pawn, orifice, minSeverity, out _) != null;
+    public static bool HasDrainableFluid(Pawn pawn, FuckMachineOrifice orifice, float minSeverity = 0.001f)
+        => FindDrainableHediff(pawn, orifice, minSeverity, out _) != null;
 
-	static Hediff FindDrainableHediff(Pawn pawn, FuckMachineOrifice orifice, float minSeverity, out bool isStuffing)
-	{
-		isStuffing = false;
-		if (pawn?.health?.hediffSet == null) return null;
+    static Hediff FindDrainableHediff(Pawn pawn, FuckMachineOrifice orifice, float minSeverity, out bool isStuffing)
+    {
+        isStuffing = false;
+        if (pawn?.health?.hediffSet == null) return null;
 
-		bool checkVag = orifice == FuckMachineOrifice.Vagina
-			|| (orifice == FuckMachineOrifice.Both && FuckMachineAccess.CanUseOrifice(pawn, FuckMachineOrifice.Vagina, out _, requireAccessibleSeal: false));
-		bool checkAnus = orifice == FuckMachineOrifice.Anus
-			|| (orifice == FuckMachineOrifice.Both && FuckMachineAccess.CanUseOrifice(pawn, FuckMachineOrifice.Anus, out _, requireAccessibleSeal: false));
+        bool checkVag = orifice == FuckMachineOrifice.Vagina
+            || (orifice == FuckMachineOrifice.Both && FuckMachineAccess.CanUseOrifice(pawn, FuckMachineOrifice.Vagina, out _, requireAccessibleSeal: false));
+        bool checkAnus = orifice == FuckMachineOrifice.Anus
+            || (orifice == FuckMachineOrifice.Both && FuckMachineAccess.CanUseOrifice(pawn, FuckMachineOrifice.Anus, out _, requireAccessibleSeal: false));
 
-		if (checkVag)
-		{
-			Hediff cumf = pawn.health.hediffSet.GetFirstHediffOfDef(DefOfs.Cumpilation_Cumflation);
-			if (cumf != null && cumf.Severity > minSeverity) return cumf;
-		}
-		if (checkAnus)
-		{
-			Hediff stuff = StuffingUtility.GetAllSharedSeverityHediffsInPawn(pawn)
-				.FirstOrDefault(h => h != null && h.Severity > minSeverity);
-			if (stuff != null)
-			{
-				isStuffing = true;
-				return stuff;
-			}
-		}
-		return null;
-	}
+        if (checkVag)
+        {
+            Hediff cumf = pawn.health.hediffSet.GetFirstHediffOfDef(DefOfs.Cumpilation_Cumflation);
+            if (cumf != null && cumf.Severity > minSeverity) return cumf;
+        }
+        if (checkAnus)
+        {
+            Hediff stuff = StuffingUtility.GetAllSharedSeverityHediffsInPawn(pawn)
+                .FirstOrDefault(h => h != null && h.Severity > minSeverity);
+            if (stuff != null)
+            {
+                isStuffing = true;
+                return stuff;
+            }
+        }
+        return null;
+    }
 
-	/// <summary>泻精模式：检查是否可将充盈（Cumflation）或肛门填充（Stuffing）排入储位。</summary>
-	public static bool CanStartDrain(Pawn pawn, Building_FuckMachine fm, out string failKey)
-	{
-		failKey = null;
-		if (pawn == null || fm == null)
-		{
-			failKey = "EM.FM.FailUnavailable";
-			return false;
-		}
-		if (!fm.HasTank)
-		{
-			failKey = "EM.FM.FailNoTank";
-			return false;
-		}
-		if (!fm.CanUse(pawn))
-		{
-			failKey = "EM.FM.FailAccess";
-			return false;
-		}
-		if (fm.IsForbidden(pawn))
-		{
-			failKey = "EM.FM.FailForbidden";
-			return false;
-		}
-		CompPowerTrader power = fm.TryGetComp<CompPowerTrader>();
-		if (power != null && !power.PowerOn)
-		{
-			failKey = "EM.FM.FailNoPower";
-			return false;
-		}
-		FuckMachineOrifice orifice = fm.ResolveOrificeFor(pawn);
-		if (orifice == FuckMachineOrifice.Both)
-		{
-			bool canVag = FuckMachineAccess.CanUseOrifice(pawn, FuckMachineOrifice.Vagina, out string vagFail, requireAccessibleSeal: false);
-			bool canAnus = FuckMachineAccess.CanUseOrifice(pawn, FuckMachineOrifice.Anus, out string anusFail, requireAccessibleSeal: false);
-			if (!canVag && !canAnus)
-			{
-				failKey = vagFail ?? anusFail;
-				return false;
-			}
-		}
-		else if (!FuckMachineAccess.CanUseOrifice(pawn, orifice, out failKey, requireAccessibleSeal: false))
-		{
-			return false;
-		}
-		if (!GenitalAccess.Can(GenitalAccessKind.Deflate, pawn, pawn, out failKey))
-			return false;
-		if (!HasDrainableFluid(pawn, orifice, 0.01f))
-		{
-			failKey = "EM.FM.FailNotInflated";
-			return false;
-		}
-		return true;
-	}
+    /// <summary>泻精模式：检查是否可将充盈（Cumflation）或肛门填充（Stuffing）排入储位。</summary>
+    public static bool CanStartDrain(Pawn pawn, Building_FuckMachine fm, out string failKey)
+    {
+        failKey = null;
+        if (pawn == null || fm == null)
+        {
+            failKey = "EM.FM.FailUnavailable";
+            return false;
+        }
+        if (!fm.HasTank)
+        {
+            failKey = "EM.FM.FailNoTank";
+            return false;
+        }
+        if (!fm.CanUse(pawn))
+        {
+            failKey = "EM.FM.FailAccess";
+            return false;
+        }
+        if (fm.IsForbidden(pawn))
+        {
+            failKey = "EM.FM.FailForbidden";
+            return false;
+        }
+        CompPowerTrader power = fm.TryGetComp<CompPowerTrader>();
+        if (power != null && !power.PowerOn)
+        {
+            failKey = "EM.FM.FailNoPower";
+            return false;
+        }
+        FuckMachineOrifice orifice = fm.ResolveOrificeFor(pawn);
+        if (orifice == FuckMachineOrifice.Both)
+        {
+            bool canVag = FuckMachineAccess.CanUseOrifice(pawn, FuckMachineOrifice.Vagina, out string vagFail, requireAccessibleSeal: false);
+            bool canAnus = FuckMachineAccess.CanUseOrifice(pawn, FuckMachineOrifice.Anus, out string anusFail, requireAccessibleSeal: false);
+            if (!canVag && !canAnus)
+            {
+                failKey = vagFail ?? anusFail;
+                return false;
+            }
+        }
+        else if (!FuckMachineAccess.CanUseOrifice(pawn, orifice, out failKey, requireAccessibleSeal: false))
+        {
+            return false;
+        }
+        if (!GenitalAccess.Can(GenitalAccessKind.Deflate, pawn, pawn, out failKey))
+            return false;
+        if (!HasDrainableFluid(pawn, orifice, 0.01f))
+        {
+            failKey = "EM.FM.FailNotInflated";
+            return false;
+        }
+        return true;
+    }
 
-	/// <summary>泻精单步：降低 Cumflation / Stuffing 严重度并把排出的精液装瓶放进储位。</summary>
-	public static bool TryDrainStep(Building_FuckMachine fm, Pawn pawn, FuckMachineOrifice orifice, ref float fluidBuffer, out int bottlesSpawned)
-	{
-		bottlesSpawned = 0;
-		if (fm?.Map == null || pawn == null) return false;
-		if (GenitalAccess.ShouldFail(pawn, pawn)) return false;
+    /// <summary>泻精单步：降低 Cumflation / Stuffing 严重度并把排出的精液装瓶放进储位。</summary>
+    public static bool TryDrainStep(Building_FuckMachine fm, Pawn pawn, FuckMachineOrifice orifice, ref float fluidBuffer, out int bottlesSpawned)
+    {
+        bottlesSpawned = 0;
+        if (fm?.Map == null || pawn == null) return false;
+        if (GenitalAccess.ShouldFail(pawn, pawn)) return false;
 
-		Hediff target = FindDrainableHediff(pawn, orifice, 0.001f, out bool isStuffing);
-		if (target == null) return false;
+        Hediff target = FindDrainableHediff(pawn, orifice, 0.001f, out bool isStuffing);
+        if (target == null) return false;
 
-		float step = fm.intensityMode switch
-		{
-			MilkingIntensityMode.Gentle => 0.035f,
-			MilkingIntensityMode.Force => 0.08f,
-			_ => 0.05f
-		};
-		if (orifice == FuckMachineOrifice.Both) step *= 1.3f;
+        float step = fm.intensityMode switch
+        {
+            MilkingIntensityMode.Gentle => 0.035f,
+            MilkingIntensityMode.Force => 0.08f,
+            _ => 0.05f
+        };
+        if (orifice == FuckMachineOrifice.Both) step *= 1.3f;
 
-		float delta = Mathf.Min(step, target.Severity);
-		target.Severity = Mathf.Max(0f, target.Severity - delta);
+        float delta = Mathf.Min(step, target.Severity);
+        target.Severity = Mathf.Max(0f, target.Severity - delta);
 
-		SexFluidDef fluid = PickFluidFromCumflation(target, out Pawn producer);
-		float required = isStuffing
-			? StuffingUtility.FluidAmountRequiredToStuffPawn(pawn, fluid)
-			: CumflationUtility.FluidAmountRequiredToCumflatePawn(pawn, fluid);
-		fluidBuffer += required * delta * Cumpilation.Leaking.Settings.DeflateMult;
+        SexFluidDef fluid = PickFluidFromCumflation(target, out Pawn producer);
+        float required = isStuffing
+            ? StuffingUtility.FluidAmountRequiredToStuffPawn(pawn, fluid)
+            : CumflationUtility.FluidAmountRequiredToCumflatePawn(pawn, fluid);
+        fluidBuffer += required * delta * Cumpilation.Leaking.Settings.DeflateMult;
 
-		if (GatheringUtility.TryGetItemStep(fluid, out float perItem, out ThingDef itemDef) && perItem > 0f)
-		{
-			while (fluidBuffer >= perItem)
-			{
-				fluidBuffer -= perItem;
-				CumpilationIntegration.CumProducerForNextSpawn = producer;
-				try
-				{
-					Thing bottle = ThingMaker.MakeThing(itemDef);
-					bottle.stackCount = 1;
-					if (!GenPlace.TryPlaceThing(bottle, fm.Position, fm.Map, ThingPlaceMode.Direct))
-						GenPlace.TryPlaceThing(bottle, fm.Position, fm.Map, ThingPlaceMode.Near);
-					bottlesSpawned++;
-				}
-				finally
-				{
-					CumpilationIntegration.CumProducerForNextSpawn = null;
-				}
-			}
-		}
+        if (GatheringUtility.TryGetItemStep(fluid, out float perItem, out ThingDef itemDef) && perItem > 0f)
+        {
+            while (fluidBuffer >= perItem)
+            {
+                fluidBuffer -= perItem;
+                CumpilationIntegration.CumProducerForNextSpawn = producer;
+                try
+                {
+                    Thing bottle = ThingMaker.MakeThing(itemDef);
+                    bottle.stackCount = 1;
+                    if (!GenPlace.TryPlaceThing(bottle, fm.Position, fm.Map, ThingPlaceMode.Direct))
+                        GenPlace.TryPlaceThing(bottle, fm.Position, fm.Map, ThingPlaceMode.Near);
+                    bottlesSpawned++;
+                }
+                finally
+                {
+                    CumpilationIntegration.CumProducerForNextSpawn = null;
+                }
+            }
+        }
 
-		if (target.Severity <= 0.001f)
-			pawn.health?.RemoveHediff(target);
+        if (target.Severity <= 0.001f)
+            pawn.health?.RemoveHediff(target);
 
-		return true;
-	}
+        return true;
+    }
 
-	static SexFluidDef PickFluidFromCumflation(Hediff cumf, out Pawn producer)
-	{
-		producer = null;
-		var sources = cumf?.TryGetComp<HediffComp_SourceStorage>()?.sources;
-		if (sources != null && sources.Count > 0)
-		{
-			FluidSource chosen = sources.Where(s => s?.fluid != null).RandomElementByWeightWithFallback(s => Mathf.Max(0.01f, s.amount), null);
-			if (chosen != null)
-			{
-				producer = chosen.pawn;
-				return chosen.fluid;
-			}
-		}
-		return DefOfs.Cum;
-	}
+    static SexFluidDef PickFluidFromCumflation(Hediff cumf, out Pawn producer)
+    {
+        producer = null;
+        var sources = cumf?.TryGetComp<HediffComp_SourceStorage>()?.sources;
+        if (sources != null && sources.Count > 0)
+        {
+            FluidSource chosen = sources.Where(s => s?.fluid != null).RandomElementByWeightWithFallback(s => Mathf.Max(0.01f, s.amount), null);
+            if (chosen != null)
+            {
+                producer = chosen.pawn;
+                return chosen.fluid;
+            }
+        }
+        return DefOfs.Cum;
+    }
 }

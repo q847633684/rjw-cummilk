@@ -6,26 +6,24 @@ using System.Text;
 using System.Threading.Tasks;
 using Verse;
 
-namespace Cumpilation.Cumflation
+namespace Cumpilation.Cumflation;
+
+public class HediffComp_VomitFluidMtb : HediffComp
 {
-    public class HediffComp_VomitFluidMtb : HediffComp
+    public HediffCompProperties_VomitFluidMtb Props => (HediffCompProperties_VomitFluidMtb) this.props;
+
+    public override void CompPostTick(ref float severityAdjustment)
     {
-        public HediffCompProperties_VomitFluidMtb Props => (HediffCompProperties_VomitFluidMtb) this.props;
+        // Do nothing on very small stuffings
+        if (this.parent == null || this.parent.Severity <= 0.2) return;
 
-        public override void CompPostTick(ref float severityAdjustment)
+        float chance = Props.scaleWithSeverity ? Props.mtbDays * (1/this.parent.Severity) : Props.mtbDays;
+
+        if (chance > 0f && base.Pawn.IsHashIntervalTick(60) && Rand.MTBEventOccurs(chance, 60000f, 60f))
         {
-            // Do nothing on very small stuffings
-            if (this.parent == null || this.parent.Severity <= 0.2) return;
-
-            float chance = Props.scaleWithSeverity ? Props.mtbDays * (1/this.parent.Severity) : Props.mtbDays;
-
-            if (chance > 0f && base.Pawn.IsHashIntervalTick(60) && Rand.MTBEventOccurs(chance, 60000f, 60f))
-            {
-                // TODO: LicentiaLab has Extra behaviour that Likes_Cumflation won't throw up
-                this.Pawn.jobs.StartJob(JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("Cumpilation_VomitFluid")), lastJobEndCondition: Verse.AI.JobCondition.InterruptForced, resumeCurJobAfterwards: true);
-            }
+            // TODO: LicentiaLab has Extra behaviour that Likes_Cumflation won't throw up
+            this.Pawn.jobs.StartJob(JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("Cumpilation_VomitFluid")), lastJobEndCondition: Verse.AI.JobCondition.InterruptForced, resumeCurJobAfterwards: true);
         }
-
     }
 
 }

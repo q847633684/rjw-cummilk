@@ -6,12 +6,11 @@ using System.Text;
 using System.Threading.Tasks;
 using Verse;
 
-namespace Cumpilation.Common
-{
-    public class HediffCompProperties_FluidAmountChange : HediffCompProperties_PartTargetting
-    {
-        public float multiplier = 1.0f;
+namespace Cumpilation.Common;
 
-        public HediffCompProperties_FluidAmountChange() => this.compClass = typeof(HediffComp_FluidAmountChange);
-    }
+public class HediffCompProperties_FluidAmountChange : HediffCompProperties_PartTargetting
+{
+    public float multiplier = 1.0f;
+
+    public HediffCompProperties_FluidAmountChange() => this.compClass = typeof(HediffComp_FluidAmountChange);
 }

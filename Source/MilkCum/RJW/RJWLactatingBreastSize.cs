@@ -11,15 +11,15 @@ namespace MilkCum.RJW;
 /// </summary>
 public class RJWLactatingBreastSizeGameComponent : GameComponent
 {
-	/// <summary>与旧版「Severity +0.15」同量级的虚拟抬升（钳到 1 前加在读容量用的 severity 上）。</summary>
-	public const float LactatingSeverityBonus = 0.15f;
+    /// <summary>与旧版「Severity +0.15」同量级的虚拟抬升（钳到 1 前加在读容量用的 severity 上）。</summary>
+    public const float LactatingSeverityBonus = 0.15f;
 
-	public RJWLactatingBreastSizeGameComponent(Game game) : base() { }
+    public RJWLactatingBreastSizeGameComponent(Game game) : base() { }
 
-	/// <summary>是否应对该小人应用泌乳虚拟涨乳（不写 Hediff）。</summary>
-	public static bool ShouldApplyVirtualBonus(Pawn pawn)
-	{
-		if (!EqualMilkingSettings.rjwBreastSizeEnabled || pawn == null) return false;
-		return pawn.IsInLactatingState();
-	}
+    /// <summary>是否应对该小人应用泌乳虚拟涨乳（不写 Hediff）。</summary>
+    public static bool ShouldApplyVirtualBonus(Pawn pawn)
+    {
+        if (!EqualMilkingSettings.rjwBreastSizeEnabled || pawn == null) return false;
+        return pawn.IsInLactatingState();
+    }
 }

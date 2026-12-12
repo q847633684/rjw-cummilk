@@ -16,50 +16,50 @@ namespace MilkCum.Milk.HarmonyPatches;
 [HarmonyPatch(typeof(GenRecipe), nameof(GenRecipe.MakeRecipeProducts))]
 public static class PackFrozenMilkGuardPatch
 {
-	[HarmonyPrefix]
-	public static bool Prefix(RecipeDef recipeDef, Pawn worker, List<Thing> ingredients, ref IEnumerable<Thing> __result)
-	{
-		if (recipeDef == null || EMDefOf.EM_PackFrozenBreastMilk == null
-			|| recipeDef != EMDefOf.EM_PackFrozenBreastMilk)
-			return true;
-		if (!EqualMilkingSettings.enableMilkQuality)
-			return true;
+    [HarmonyPrefix]
+    public static bool Prefix(RecipeDef recipeDef, Pawn worker, List<Thing> ingredients, ref IEnumerable<Thing> __result)
+    {
+        if (recipeDef == null || EMDefOf.EM_PackFrozenBreastMilk == null
+            || recipeDef != EMDefOf.EM_PackFrozenBreastMilk)
+            return true;
+        if (!EqualMilkingSettings.enableMilkQuality)
+            return true;
 
-		float q = MilkQualityHelper.MinIngredientQuality(ingredients);
-		if (q >= 0f && MilkQualityHelper.IsGood(q))
-			return true;
+        float q = MilkQualityHelper.MinIngredientQuality(ingredients);
+        if (q >= 0f && MilkQualityHelper.IsGood(q))
+            return true;
 
-		Messages.Message("EM.FrozenMilkRequiresGood".Translate(), MessageTypeDefOf.RejectInput, false);
-		RefundIngredients(worker, ingredients);
-		__result = Enumerable.Empty<Thing>();
-		return false;
-	}
+        Messages.Message("EM.FrozenMilkRequiresGood".Translate(), MessageTypeDefOf.RejectInput, false);
+        RefundIngredients(worker, ingredients);
+        __result = Enumerable.Empty<Thing>();
+        return false;
+    }
 
-	static void RefundIngredients(Pawn worker, List<Thing> ingredients)
-	{
-		if (worker?.Map == null || ingredients == null) return;
-		IntVec3 cell = worker.Position;
-		for (int i = 0; i < ingredients.Count; i++)
-		{
-			Thing src = ingredients[i];
-			if (src?.def == null) continue;
-			int count = src.stackCount > 0 ? src.stackCount : 1;
-			Thing copy = ThingMaker.MakeThing(src.def, src.Stuff);
-			copy.stackCount = count;
-			var from = src.TryGetComp<CompShowProducer>();
-			var to = copy.TryGetComp<CompShowProducer>();
-			if (from != null && to != null)
-			{
-				to.producer = from.producer;
-				to.producerKind = from.producerKind;
-				to.milkQuality = from.milkQuality;
-				to.isColostrum = from.isColostrum;
-				to.craftedAtTick = from.craftedAtTick;
-				if (from.flavorOrigin != MilkFlavorOrigin.None)
-					to.ApplyFlavorStamp(from.flavorOrigin);
-			}
-			if (!GenPlace.TryPlaceThing(copy, cell, worker.Map, ThingPlaceMode.Near))
-				copy.Destroy();
-		}
-	}
+    static void RefundIngredients(Pawn worker, List<Thing> ingredients)
+    {
+        if (worker?.Map == null || ingredients == null) return;
+        IntVec3 cell = worker.Position;
+        for (int i = 0; i < ingredients.Count; i++)
+        {
+            Thing src = ingredients[i];
+            if (src?.def == null) continue;
+            int count = src.stackCount > 0 ? src.stackCount : 1;
+            Thing copy = ThingMaker.MakeThing(src.def, src.Stuff);
+            copy.stackCount = count;
+            var from = src.TryGetComp<CompShowProducer>();
+            var to = copy.TryGetComp<CompShowProducer>();
+            if (from != null && to != null)
+            {
+                to.producer = from.producer;
+                to.producerKind = from.producerKind;
+                to.milkQuality = from.milkQuality;
+                to.isColostrum = from.isColostrum;
+                to.craftedAtTick = from.craftedAtTick;
+                if (from.flavorOrigin != MilkFlavorOrigin.None)
+                    to.ApplyFlavorStamp(from.flavorOrigin);
+            }
+            if (!GenPlace.TryPlaceThing(copy, cell, worker.Map, ThingPlaceMode.Near))
+                copy.Destroy();
+        }
+    }
 }

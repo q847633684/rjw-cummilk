@@ -16,122 +16,121 @@ using Cumpilation.Gathering;
 using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
 
-namespace Cumpilation.Leaking
+namespace Cumpilation.Leaking;
+
+class JobDriver_DeflateClean : JobDriver
 {
-    class JobDriver_DeflateClean : JobDriver
+    public int ticksToDeflate = -1000;
+    public float deflateRate = 1f;
+    public Hediff cumflationHediff;
+    public List<Pawn> seenBy = new List<Pawn>();
+
+    public override bool TryMakePreToilReservations(bool errorOnFailed)
     {
-        public int ticksToDeflate = -1000;
-        public float deflateRate = 1f;
-        public Hediff cumflationHediff;
-        public List<Pawn> seenBy = new List<Pawn>();
+        return pawn.Reserve(job.GetTarget(TargetIndex.A).Thing, job, 1, -1, null, errorOnFailed);
+    }
 
-        public override bool TryMakePreToilReservations(bool errorOnFailed)
+    protected override IEnumerable<Toil> MakeNewToils()
+    {
+        this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
+        AddFinishAction(delegate
         {
-            return pawn.Reserve(job.GetTarget(TargetIndex.A).Thing, job, 1, -1, null, errorOnFailed);
-        }
-
-        protected override IEnumerable<Toil> MakeNewToils()
-        {
-            this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
-            AddFinishAction(delegate
+            if (pawn.health.hediffSet.HasHediff(DefOfs.Deflating))
             {
-                if (pawn.health.hediffSet.HasHediff(DefOfs.Deflating))
-                {
-                    pawn.health.RemoveHediff(pawn.health.hediffSet.GetFirstHediffOfDef(DefOfs.Deflating));
-                }
-            });
-            yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.OnCell);
-            this.FailOn(() => GenitalAccess.ShouldFail(pawn, pawn));
-            foreach (Toil prep in GenitalAccess.Prepare(pawn, pawn, this))
-                yield return prep;
-            cumflationHediff = CumflationUtility.GetOrCreateCumflationHediff(pawn);
-            float initialSeverity = Mathf.Max(0.01f, cumflationHediff?.Severity ?? 0.01f);
-            deflateRate = TargetA.Thing?.TryGetComp<Comp_DeflateClean>()?.deflateRate ?? 1f;
-            Toil deflate = ToilMaker.MakeToil("MakeNewToils");
-            seenBy = new List<Pawn>{pawn};
-            deflate.initAction = delegate
-            {
-                pawn.health.AddHediff(DefOfs.Deflating, pawn.GetGenitalsPart());
-            };
-            deflate.tickIntervalAction = delegate(int delta)
-            {
-                if (ShouldEnd())
-                {
-                    base.ReadyForNextToil();
-                    return;
-                }
-                if (ticksToDeflate < -100)
-                {
-                    ResetTicksToDeflate();
-                }
-                pawn.GainComfortFromCellIfPossible(delta);
-                ticksToDeflate -= delta;
-                if (ticksToDeflate <= 0 && cumflationHediff != null)
-                {
-                    cumflationHediff.Severity = Mathf.Max(0f, cumflationHediff.Severity - 0.01f);
-                    MilkCum.Compat.MenstruationCompat.NotifyCumflationSeverityReduced(pawn, 0.01f);
-                    MilkCum.Compat.DubsBadHygieneCompat.TryPushSewageToBuilding(TargetA.Thing as Building, 0.5f);
-                    if (Settings.EnablePrivacy) CheckPrivacy();
-                    DoDeflate();
-                    ResetTicksToDeflate();
-                }
-            };
-
-            deflate.defaultCompleteMode = ToilCompleteMode.Never;
-            deflate.PlaySustainerOrSound(() => SoundDefOf.Recipe_Surgery);
-            deflate.WithEffect(EffecterDefOf.Vomit, TargetIndex.A, new Color(100f, 100f, 100f, 0.5f));
-            deflate.WithProgressBar(TargetIndex.A, () => 1f - (cumflationHediff?.Severity ?? 0f) / initialSeverity);
-            yield return deflate;
-        }
-
-        protected void ResetTicksToDeflate()
-        {
-            float num = GetAverageLooseness() + CumflationUtility.GetOrCreateCumflationHediff(pawn).Severity + 0.5f;
-            num *= Settings.DeflateRate * deflateRate;
-            ModLog.Debug($"Deflate in {25f / num} ticks");
-            ticksToDeflate = (int)Math.Round(25f / num);
-        }
-
-        private float GetAverageLooseness()
-        {
-            float num = 0f;
-            int count = 1;
-            foreach (var part in rjw.Genital_Helper.get_AllPartsHediffList(pawn))
-            {
-                if (rjw.Genital_Helper.is_vagina(part))
-                {
-                    num += part.Severity;
-                    count++;
-                }
+                pawn.health.RemoveHediff(pawn.health.hediffSet.GetFirstHediffOfDef(DefOfs.Deflating));
             }
-            return num / count;
-        }
-
-        protected bool ShouldEnd()
+        });
+        yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.OnCell);
+        this.FailOn(() => GenitalAccess.ShouldFail(pawn, pawn));
+        foreach (Toil prep in GenitalAccess.Prepare(pawn, pawn, this))
+            yield return prep;
+        cumflationHediff = CumflationUtility.GetOrCreateCumflationHediff(pawn);
+        float initialSeverity = Mathf.Max(0.01f, cumflationHediff?.Severity ?? 0.01f);
+        deflateRate = TargetA.Thing?.TryGetComp<Comp_DeflateClean>()?.deflateRate ?? 1f;
+        Toil deflate = ToilMaker.MakeToil("MakeNewToils");
+        seenBy = new List<Pawn>{pawn};
+        deflate.initAction = delegate
         {
-            return cumflationHediff == null || cumflationHediff.Severity <= 0f;
-        }
-
-        public virtual void DoDeflate()
+            pawn.health.AddHediff(DefOfs.Deflating, pawn.GetGenitalsPart());
+        };
+        deflate.tickIntervalAction = delegate(int delta)
         {
-
-        }
-        public void CheckPrivacy()
-        {
-            if (pawn.IsPrisoner)
+            if (ShouldEnd())
             {
+                base.ReadyForNextToil();
                 return;
             }
-            if (pawn.AnimalOrWildMan())
+            if (ticksToDeflate < -100)
             {
-                return;
+                ResetTicksToDeflate();
             }
-            List<Pawn> list = new List<Pawn>{pawn};
-            if (LeakCum_PrivacyUtil.CanSeeDeflateSpot(seenBy ,pawn.Position, pawn.MapHeld, out Pawn peeker) && peeker != pawn && !seenBy.Contains(peeker))
+            pawn.GainComfortFromCellIfPossible(delta);
+            ticksToDeflate -= delta;
+            if (ticksToDeflate <= 0 && cumflationHediff != null)
             {
-                pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(DefOfs.Cumpilation_Thought_SeenWhenDeflating);
-                seenBy.Add(peeker);
+                cumflationHediff.Severity = Mathf.Max(0f, cumflationHediff.Severity - 0.01f);
+                MilkCum.Compat.MenstruationCompat.NotifyCumflationSeverityReduced(pawn, 0.01f);
+                MilkCum.Compat.DubsBadHygieneCompat.TryPushSewageToBuilding(TargetA.Thing as Building, 0.5f);
+                if (Settings.EnablePrivacy) CheckPrivacy();
+                DoDeflate();
+                ResetTicksToDeflate();
             }
+        };
+
+        deflate.defaultCompleteMode = ToilCompleteMode.Never;
+        deflate.PlaySustainerOrSound(() => SoundDefOf.Recipe_Surgery);
+        deflate.WithEffect(EffecterDefOf.Vomit, TargetIndex.A, new Color(100f, 100f, 100f, 0.5f));
+        deflate.WithProgressBar(TargetIndex.A, () => 1f - (cumflationHediff?.Severity ?? 0f) / initialSeverity);
+        yield return deflate;
+    }
+
+    protected void ResetTicksToDeflate()
+    {
+        float num = GetAverageLooseness() + CumflationUtility.GetOrCreateCumflationHediff(pawn).Severity + 0.5f;
+        num *= Settings.DeflateRate * deflateRate;
+        ModLog.Debug($"Deflate in {25f / num} ticks");
+        ticksToDeflate = (int)Math.Round(25f / num);
+    }
+
+    private float GetAverageLooseness()
+    {
+        float num = 0f;
+        int count = 1;
+        foreach (var part in rjw.Genital_Helper.get_AllPartsHediffList(pawn))
+        {
+            if (rjw.Genital_Helper.is_vagina(part))
+            {
+                num += part.Severity;
+                count++;
+            }
+        }
+        return num / count;
+    }
+
+    protected bool ShouldEnd()
+    {
+        return cumflationHediff == null || cumflationHediff.Severity <= 0f;
+    }
+
+    public virtual void DoDeflate()
+    {
+
+    }
+    public void CheckPrivacy()
+    {
+        if (pawn.IsPrisoner)
+        {
+            return;
+        }
+        if (pawn.AnimalOrWildMan())
+        {
+            return;
+        }
+        List<Pawn> list = new List<Pawn>{pawn};
+        if (LeakCum_PrivacyUtil.CanSeeDeflateSpot(seenBy ,pawn.Position, pawn.MapHeld, out Pawn peeker) && peeker != pawn && !seenBy.Contains(peeker))
+        {
+            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(DefOfs.Cumpilation_Thought_SeenWhenDeflating);
+            seenBy.Add(peeker);
         }
     }
 }

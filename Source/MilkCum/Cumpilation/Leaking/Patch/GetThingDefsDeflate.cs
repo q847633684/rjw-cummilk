@@ -13,32 +13,31 @@ using Cumpilation.Cumflation;
 using Cumpilation;
 using Cumpilation.Gathering;
 
-namespace Cumpilation.Leaking
+namespace Cumpilation.Leaking;
+
+[StaticConstructorOnStartup]
+public static class ThingDefsDeflate
 {
-    [StaticConstructorOnStartup]
-    public static class ThingDefsDeflate
+    public static List<ThingDef> bucketDefs = new List<ThingDef>();
+    public static List<ThingDef> cleanDefs = new List<ThingDef>();
+
+    static ThingDefsDeflate()
     {
-        public static List<ThingDef> bucketDefs = new List<ThingDef>();
-        public static List<ThingDef> cleanDefs = new List<ThingDef>();
+        GetThingDefsBucket();
+        GetThingDefsClean();
+    }
 
-        static ThingDefsDeflate()
-        {
-            GetThingDefsBucket();
-            GetThingDefsClean();
-        }
+    public static void GetThingDefsBucket()
+    {
+        foreach (ThingDef thingDef in DefDatabase<ThingDef>.AllDefs.Where(x => x.HasComp<Comp_DeflateBucket>()))
+            bucketDefs.Add(thingDef);
+    }
 
-        public static void GetThingDefsBucket()
+    public static void GetThingDefsClean()
+    {
+        foreach (ThingDef thingDef in DefDatabase<ThingDef>.AllDefs.Where(x => x.HasComp<Comp_DeflateClean>()))
         {
-            foreach (ThingDef thingDef in DefDatabase<ThingDef>.AllDefs.Where(x => x.HasComp<Comp_DeflateBucket>()))
-                bucketDefs.Add(thingDef);
-        }
-
-        public static void GetThingDefsClean()
-        {
-            foreach (ThingDef thingDef in DefDatabase<ThingDef>.AllDefs.Where(x => x.HasComp<Comp_DeflateClean>()))
-            {
-                cleanDefs.Add(thingDef);
-            }
+            cleanDefs.Add(thingDef);
         }
     }
 }

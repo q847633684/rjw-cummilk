@@ -15,54 +15,54 @@ namespace MilkCum.Milk.HarmonyPatches;
 /// </summary>
 public static class CumpilationIntegration
 {
-	[ThreadStatic]
-	internal static Pawn CumProducerForNextSpawn;
+    [ThreadStatic]
+    internal static Pawn CumProducerForNextSpawn;
 
-	public static void ApplyPatches(Harmony harmony)
-	{
-		// SpawnCum 为 private，仍用 AccessTools；同程序集公开方法可直接 typeof。
-		var spawnCumExtract = AccessTools.Method(typeof(Recipe_ExtractCum), "SpawnCum");
-		if (spawnCumExtract != null)
-		{
-			harmony.Patch(spawnCumExtract,
-				prefix: new HarmonyMethod(typeof(CumpilationIntegration), nameof(ExtractCum_SpawnCum_Prefix)),
-				finalizer: new HarmonyMethod(typeof(CumpilationIntegration), nameof(ClearCumProducer_Finalizer)));
-		}
+    public static void ApplyPatches(Harmony harmony)
+    {
+        // SpawnCum 为 private，仍用 AccessTools；同程序集公开方法可直接 typeof。
+        var spawnCumExtract = AccessTools.Method(typeof(Recipe_ExtractCum), "SpawnCum");
+        if (spawnCumExtract != null)
+        {
+            harmony.Patch(spawnCumExtract,
+                prefix: new HarmonyMethod(typeof(CumpilationIntegration), nameof(ExtractCum_SpawnCum_Prefix)),
+                finalizer: new HarmonyMethod(typeof(CumpilationIntegration), nameof(ClearCumProducer_Finalizer)));
+        }
 
-		var makeThing = AccessTools.Method(typeof(ThingMaker), nameof(ThingMaker.MakeThing), new[] { typeof(ThingDef), typeof(ThingDef) });
-		if (makeThing != null)
-			harmony.Patch(makeThing, postfix: new HarmonyMethod(typeof(CumpilationIntegration), nameof(ThingMaker_MakeThing_Postfix)));
-		else
-			Log.Warning("[MilkCum] ThingMaker.MakeThing(ThingDef, ThingDef) not found; cum producer tags skipped.");
+        var makeThing = AccessTools.Method(typeof(ThingMaker), nameof(ThingMaker.MakeThing), new[] { typeof(ThingDef), typeof(ThingDef) });
+        if (makeThing != null)
+            harmony.Patch(makeThing, postfix: new HarmonyMethod(typeof(CumpilationIntegration), nameof(ThingMaker_MakeThing_Postfix)));
+        else
+            Log.Warning("[MilkCum] ThingMaker.MakeThing(ThingDef, ThingDef) not found; cum producer tags skipped.");
 
-		harmony.Patch(
-			AccessTools.Method(typeof(GatheringUtility), nameof(GatheringUtility.HandleFluidGatherer)),
-			prefix: new HarmonyMethod(typeof(CumpilationIntegration), nameof(Gathering_HandleFluidGatherer_Prefix)),
-			finalizer: new HarmonyMethod(typeof(CumpilationIntegration), nameof(ClearCumProducer_Finalizer)));
-	}
+        harmony.Patch(
+            AccessTools.Method(typeof(GatheringUtility), nameof(GatheringUtility.HandleFluidGatherer)),
+            prefix: new HarmonyMethod(typeof(CumpilationIntegration), nameof(Gathering_HandleFluidGatherer_Prefix)),
+            finalizer: new HarmonyMethod(typeof(CumpilationIntegration), nameof(ClearCumProducer_Finalizer)));
+    }
 
-	/// <summary>集液：产主为性交方。</summary>
-	static void Gathering_HandleFluidGatherer_Prefix(SexProps props)
-	{
-		CumProducerForNextSpawn = props?.pawn;
-	}
+    /// <summary>集液：产主为性交方。</summary>
+    static void Gathering_HandleFluidGatherer_Prefix(SexProps props)
+    {
+        CumProducerForNextSpawn = props?.pawn;
+    }
 
-	static void ExtractCum_SpawnCum_Prefix(Pawn pawn)
-	{
-		CumProducerForNextSpawn = pawn;
-	}
+    static void ExtractCum_SpawnCum_Prefix(Pawn pawn)
+    {
+        CumProducerForNextSpawn = pawn;
+    }
 
-	/// <summary>异常也不残留产主污染下一件 MakeThing。</summary>
-	static void ClearCumProducer_Finalizer(Exception __exception)
-	{
-		CumProducerForNextSpawn = null;
-	}
+    /// <summary>异常也不残留产主污染下一件 MakeThing。</summary>
+    static void ClearCumProducer_Finalizer(Exception __exception)
+    {
+        CumProducerForNextSpawn = null;
+    }
 
-	static void ThingMaker_MakeThing_Postfix(Thing __result)
-	{
-		if (__result == null || CumProducerForNextSpawn == null) return;
-		var show = __result.TryGetComp<CompShowProducer>();
-		if (show != null)
-			show.producer = CumProducerForNextSpawn;
-	}
+    static void ThingMaker_MakeThing_Postfix(Thing __result)
+    {
+        if (__result == null || CumProducerForNextSpawn == null) return;
+        var show = __result.TryGetComp<CompShowProducer>();
+        if (show != null)
+            show.producer = CumProducerForNextSpawn;
+    }
 }

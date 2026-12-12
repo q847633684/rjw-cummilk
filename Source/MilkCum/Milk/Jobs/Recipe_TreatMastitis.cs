@@ -10,27 +10,27 @@ namespace MilkCum.Milk.Jobs;
 /// <summary>医生手术：治疗乳腺炎并降低炎症 I。</summary>
 public class Recipe_TreatMastitis : Recipe_Surgery
 {
-	public override bool AvailableOnNow(Thing thing, BodyPartRecord part = null)
-	{
-		if (thing is not Pawn pawn) return false;
-		if (EMDefOf.EM_Mastitis == null) return false;
-		if (!pawn.health.hediffSet.HasHediff(EMDefOf.EM_Mastitis)) return false;
-		return base.AvailableOnNow(thing, part);
-	}
+    public override bool AvailableOnNow(Thing thing, BodyPartRecord part = null)
+    {
+        if (thing is not Pawn pawn) return false;
+        if (EMDefOf.EM_Mastitis == null) return false;
+        if (!pawn.health.hediffSet.HasHediff(EMDefOf.EM_Mastitis)) return false;
+        return base.AvailableOnNow(thing, part);
+    }
 
-	public override void ApplyOnPawn(Pawn pawn, BodyPartRecord part, Pawn billDoer, List<Thing> ingredients, Bill bill)
-	{
-		if (pawn == null) return;
-		var mastitis = pawn.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_Mastitis);
-		if (mastitis != null)
-		{
-			if (mastitis.Severity <= 0.35f)
-				pawn.health.RemoveHediff(mastitis);
-			else
-				mastitis.Severity = Mathf.Max(0.05f, mastitis.Severity - 0.45f);
-		}
-		pawn.LactatingHediffComp()?.ReduceInflammation(0.4f);
-		if (billDoer != null)
-			TaleRecorder.RecordTale(TaleDefOf.DidSurgery, billDoer, pawn);
-	}
+    public override void ApplyOnPawn(Pawn pawn, BodyPartRecord part, Pawn billDoer, List<Thing> ingredients, Bill bill)
+    {
+        if (pawn == null) return;
+        var mastitis = pawn.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_Mastitis);
+        if (mastitis != null)
+        {
+            if (mastitis.Severity <= 0.35f)
+                pawn.health.RemoveHediff(mastitis);
+            else
+                mastitis.Severity = Mathf.Max(0.05f, mastitis.Severity - 0.45f);
+        }
+        pawn.LactatingHediffComp()?.ReduceInflammation(0.4f);
+        if (billDoer != null)
+            TaleRecorder.RecordTale(TaleDefOf.DidSurgery, billDoer, pawn);
+    }
 }

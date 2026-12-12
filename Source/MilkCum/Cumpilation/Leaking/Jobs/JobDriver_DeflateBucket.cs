@@ -14,39 +14,38 @@ using Cumpilation.Cumflation;
 using Cumpilation;
 using Cumpilation.Gathering;
 
-namespace Cumpilation.Leaking
+namespace Cumpilation.Leaking;
+
+class JobDriver_DeflateBucket : JobDriver_DeflateClean
 {
-    class JobDriver_DeflateBucket : JobDriver_DeflateClean
+    private float amountDeflated = 0f;
+
+    public override void DoDeflate()
     {
-        private float amountDeflated = 0f;
-
-        public override void DoDeflate()
+        base.DoDeflate();
+        IEnumerable<FluidSource> sources = cumflationHediff?.TryGetComp<HediffComp_SourceStorage>()?.sources;
+        if (sources != null && sources.TryRandomElementByWeight(source => source.amount, out FluidSource chosenFluid))
         {
-            base.DoDeflate();
-            IEnumerable<FluidSource> sources = cumflationHediff?.TryGetComp<HediffComp_SourceStorage>()?.sources;
-            if (sources != null && sources.TryRandomElementByWeight(source => source.amount, out FluidSource chosenFluid))
-            {
-                SpawnCum(chosenFluid.fluid);
-            }
-            else
-            {
-                SpawnCum(DefOfs.Cum);
-            }
+            SpawnCum(chosenFluid.fluid);
         }
-
-        private void SpawnCum(SexFluidDef fluid)
+        else
         {
-            float deflateMult = TargetA.Thing?.TryGetComp<Comp_DeflateBucket>()?.deflateMult ?? 1f;
-            amountDeflated += CumflationUtility.FluidAmountRequiredToCumflatePawn(pawn, fluid) * 0.01f * deflateMult * Settings.DeflateMult;
-            if (!GatheringUtility.TryGetItemStep(fluid, out float fluidPerItem, out ThingDef itemDef)) return;
-            while (amountDeflated >= fluidPerItem)
-            {
-                Thing thing = ThingMaker.MakeThing(itemDef);
-                GenPlace.TryPlaceThing(thing, job.GetTarget(TargetIndex.A).Cell , pawn.Map, ThingPlaceMode.Near);
-                pawn.Reserve(thing, job, 1, -1, null);
-                amountDeflated -= fluidPerItem;
-            }
+            SpawnCum(DefOfs.Cum);
         }
-
     }
+
+    private void SpawnCum(SexFluidDef fluid)
+    {
+        float deflateMult = TargetA.Thing?.TryGetComp<Comp_DeflateBucket>()?.deflateMult ?? 1f;
+        amountDeflated += CumflationUtility.FluidAmountRequiredToCumflatePawn(pawn, fluid) * 0.01f * deflateMult * Settings.DeflateMult;
+        if (!GatheringUtility.TryGetItemStep(fluid, out float fluidPerItem, out ThingDef itemDef)) return;
+        while (amountDeflated >= fluidPerItem)
+        {
+            Thing thing = ThingMaker.MakeThing(itemDef);
+            GenPlace.TryPlaceThing(thing, job.GetTarget(TargetIndex.A).Cell , pawn.Map, ThingPlaceMode.Near);
+            pawn.Reserve(thing, job, 1, -1, null);
+            amountDeflated -= fluidPerItem;
+        }
+    }
+
 }

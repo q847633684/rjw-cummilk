@@ -14,50 +14,50 @@ namespace MilkCum.RJW;
 [HarmonyPatch(typeof(ApparelGraphicRecordGetter), nameof(ApparelGraphicRecordGetter.TryGetGraphicApparel))]
 public static class GagApparelGraphicPatch
 {
-	static BodyPartGroupDef _teeth;
+    static BodyPartGroupDef _teeth;
 
-	static BodyPartGroupDef Teeth
-		=> _teeth ??= DefDatabase<BodyPartGroupDef>.GetNamedSilentFail("Teeth");
+    static BodyPartGroupDef Teeth
+        => _teeth ??= DefDatabase<BodyPartGroupDef>.GetNamedSilentFail("Teeth");
 
-	/// <summary>仅口塞（牙齿部位的 bondage_gear）走自定义路径；其余放行原版。形参勿绑未使用的 forStatue 名。</summary>
-	[HarmonyPrefix]
-	public static bool Prefix(Apparel apparel, ref bool __result, ref ApparelGraphicRecord rec)
-	{
-		if (Teeth == null
-			|| apparel is not bondage_gear
-			|| apparel.def?.apparel?.bodyPartGroups == null
-			|| !apparel.def.apparel.bodyPartGroups.Contains(Teeth))
-			return true;
+    /// <summary>仅口塞（牙齿部位的 bondage_gear）走自定义路径；其余放行原版。形参勿绑未使用的 forStatue 名。</summary>
+    [HarmonyPrefix]
+    public static bool Prefix(Apparel apparel, ref bool __result, ref ApparelGraphicRecord rec)
+    {
+        if (Teeth == null
+            || apparel is not bondage_gear
+            || apparel.def?.apparel?.bodyPartGroups == null
+            || !apparel.def.apparel.bodyPartGroups.Contains(Teeth))
+            return true;
 
-		Pawn pawn = apparel.Wearer;
-		if (pawn?.story?.headType == null)
-		{
-			rec = new ApparelGraphicRecord(null, null);
-			__result = false;
-			return false;
-		}
+        Pawn pawn = apparel.Wearer;
+        if (pawn?.story?.headType == null)
+        {
+            rec = new ApparelGraphicRecord(null, null);
+            __result = false;
+            return false;
+        }
 
-		string wornPath = apparel.def.apparel.wornGraphicPath;
-		string headPath = pawn.story.headType.graphicPath;
-		if (wornPath.NullOrEmpty() || headPath.NullOrEmpty())
-			return true;
+        string wornPath = apparel.def.apparel.wornGraphicPath;
+        string headPath = pawn.story.headType.graphicPath;
+        if (wornPath.NullOrEmpty() || headPath.NullOrEmpty())
+            return true;
 
-		string gender = pawn.gender == Gender.None ? "Female" : pawn.gender.ToString();
-		string crown = pawn.story.headType.narrow ? "Narrow" : "Average";
-		string face = headPath.Contains("Pointy") ? "Pointy"
-			: headPath.Contains("Wide") ? "Wide"
-			: "Normal";
+        string gender = pawn.gender == Gender.None ? "Female" : pawn.gender.ToString();
+        string crown = pawn.story.headType.narrow ? "Narrow" : "Average";
+        string face = headPath.Contains("Pointy") ? "Pointy"
+            : headPath.Contains("Wide") ? "Wide"
+            : "Normal";
 
-		string path = $"{wornPath}_{gender}_{crown}_{face}";
-		// 第三方口塞若无脸型拆分图，回退原版，避免粉红缺图。
-		if (ContentFinder<Texture2D>.Get($"{path}_south", reportFailure: false) == null)
-			return true;
+        string path = $"{wornPath}_{gender}_{crown}_{face}";
+        // 第三方口塞若无脸型拆分图，回退原版，避免粉红缺图。
+        if (ContentFinder<Texture2D>.Get($"{path}_south", reportFailure: false) == null)
+            return true;
 
-		Vector2 drawSize = apparel.def.graphicData?.drawSize ?? Vector2.one;
-		Graphic graphic = GraphicDatabase.Get<Graphic_Multi>(
-			path, ShaderDatabase.Cutout, drawSize, apparel.DrawColor);
-		rec = new ApparelGraphicRecord(graphic, apparel);
-		__result = true;
-		return false;
-	}
+        Vector2 drawSize = apparel.def.graphicData?.drawSize ?? Vector2.one;
+        Graphic graphic = GraphicDatabase.Get<Graphic_Multi>(
+            path, ShaderDatabase.Cutout, drawSize, apparel.DrawColor);
+        rec = new ApparelGraphicRecord(graphic, apparel);
+        __result = true;
+        return false;
+    }
 }

@@ -15,14 +15,14 @@ public class DefModExtension_BlocksLineOfSight : DefModExtension
 [StaticConstructorOnStartup]
 public static class SightBlockerCache
 {
-	public static readonly HashSet<ThingDef> LOSBlockingDefs = new();
+    public static readonly HashSet<ThingDef> LOSBlockingDefs = new();
 
-	static SightBlockerCache()
-	{
-		foreach (ThingDef def in DefDatabase<ThingDef>.AllDefs)
-		{
-			if (def.HasModExtension<DefModExtension_BlocksLineOfSight>())
-				LOSBlockingDefs.Add(def);
-		}
-	}
+    static SightBlockerCache()
+    {
+        foreach (ThingDef def in DefDatabase<ThingDef>.AllDefs)
+        {
+            if (def.HasModExtension<DefModExtension_BlocksLineOfSight>())
+                LOSBlockingDefs.Add(def);
+        }
+    }
 }

@@ -12,68 +12,68 @@ namespace MilkCum.UI;
 /// <summary>奶标签表：与产奶表相同的固定列对齐。</summary>
 public class Widget_MilkTagsTable
 {
-	const float ColIcon = 1f;
-	const float ColName = 9f;
-	const float ColRace = 3f;
-	const float ColPawn = 3f;
+    const float ColIcon = 1f;
+    const float ColName = 9f;
+    const float ColRace = 3f;
+    const float ColPawn = 3f;
 
-	readonly Dictionary<string, RaceMilkType> namesToProducts;
-	readonly Dictionary<string, MilkTag> productsToTags;
-	Vector2 scrollPosition = Vector2.zero;
+    readonly Dictionary<string, RaceMilkType> namesToProducts;
+    readonly Dictionary<string, MilkTag> productsToTags;
+    Vector2 scrollPosition = Vector2.zero;
 
-	public Widget_MilkTagsTable(Dictionary<string, RaceMilkType> namesToProducts, Dictionary<string, MilkTag> productsToTags)
-	{
-		this.namesToProducts = namesToProducts;
-		this.productsToTags = productsToTags;
-	}
+    public Widget_MilkTagsTable(Dictionary<string, RaceMilkType> namesToProducts, Dictionary<string, MilkTag> productsToTags)
+    {
+        this.namesToProducts = namesToProducts;
+        this.productsToTags = productsToTags;
+    }
 
-	static float ColX(float start, params float[] widthsBefore)
-	{
-		float x = start;
-		foreach (float w in widthsBefore)
-			x += w * UNIT_SIZE;
-		return x;
-	}
+    static float ColX(float start, params float[] widthsBefore)
+    {
+        float x = start;
+        foreach (float w in widthsBefore)
+            x += w * UNIT_SIZE;
+        return x;
+    }
 
-	public void Draw(Rect inRect)
-	{
-		List<MilkTag> tags = namesToProducts.Values
-			.Where(product => product != null && product.milkTypeDefName != null)
-			.Select(product => new MilkTag(product.milkTypeDefName))
-			.Distinct()
-			.ToList();
-		foreach (MilkTag tag in tags)
-		{
-			if (productsToTags.ContainsKey(tag.defName)) continue;
-			if (EqualMilkingSettings.DefaultTagPawn(tag.defName))
-				tag.TagPawn = true;
-			productsToTags.Add(tag.defName, tag);
-		}
+    public void Draw(Rect inRect)
+    {
+        List<MilkTag> tags = namesToProducts.Values
+            .Where(product => product != null && product.milkTypeDefName != null)
+            .Select(product => new MilkTag(product.milkTypeDefName))
+            .Distinct()
+            .ToList();
+        foreach (MilkTag tag in tags)
+        {
+            if (productsToTags.ContainsKey(tag.defName)) continue;
+            if (EqualMilkingSettings.DefaultTagPawn(tag.defName))
+                tag.TagPawn = true;
+            productsToTags.Add(tag.defName, tag);
+        }
 
-		Text.Font = GameFont.Tiny;
-		Widgets.Label(new Rect(inRect.x, inRect.y, (ColIcon + ColName) * UNIT_SIZE, UNIT_SIZE), Lang.Item);
-		Widgets.Label(new Rect(ColX(inRect.x, ColIcon, ColName), inRect.y, ColRace * UNIT_SIZE, UNIT_SIZE), Lang.Race);
-		Widgets.Label(new Rect(ColX(inRect.x, ColIcon, ColName, ColRace), inRect.y, ColPawn * UNIT_SIZE, UNIT_SIZE), Lang.ShowAnimalNames);
-		Text.Font = GameFont.Small;
+        Text.Font = GameFont.Tiny;
+        Widgets.Label(new Rect(inRect.x, inRect.y, (ColIcon + ColName) * UNIT_SIZE, UNIT_SIZE), Lang.Item);
+        Widgets.Label(new Rect(ColX(inRect.x, ColIcon, ColName), inRect.y, ColRace * UNIT_SIZE, UNIT_SIZE), Lang.Race);
+        Widgets.Label(new Rect(ColX(inRect.x, ColIcon, ColName, ColRace), inRect.y, ColPawn * UNIT_SIZE, UNIT_SIZE), Lang.ShowAnimalNames);
+        Text.Font = GameFont.Small;
 
-		Rect scrollOut = new(inRect.x, inRect.y + UNIT_SIZE, inRect.width, inRect.height - UNIT_SIZE);
-		Rect viewRect = new(0f, 0f, inRect.width - UNIT_SIZE, productsToTags.Count * UNIT_SIZE);
-		Widgets.BeginScrollView(scrollOut, ref scrollPosition, viewRect);
-		float y = 0f;
-		List<string> removedDefs = new();
-		foreach (string key in productsToTags.Keys)
-		{
-			MilkTag value = productsToTags[key];
-			ThingDef thingDef = DefDatabase<ThingDef>.GetNamedSilentFail(value.defName);
-			if (thingDef == null) { removedDefs.Add(key); continue; }
-			Widgets.ThingIcon(new Rect(0, y, UNIT_SIZE, UNIT_SIZE), thingDef, null, null, 1f, null, null);
-			Widgets.Label(new Rect(ColIcon * UNIT_SIZE, y, ColName * UNIT_SIZE, UNIT_SIZE), thingDef.DisplayText());
-			Widgets.Checkbox(new Vector2(ColX(0, ColIcon, ColName), y), ref value.TagRace, UNIT_SIZE);
-			Widgets.Checkbox(new Vector2(ColX(0, ColIcon, ColName, ColRace), y), ref value.TagPawn, UNIT_SIZE);
-			y += UNIT_SIZE;
-		}
-		foreach (string key in removedDefs)
-			productsToTags.Remove(key);
-		Widgets.EndScrollView();
-	}
+        Rect scrollOut = new(inRect.x, inRect.y + UNIT_SIZE, inRect.width, inRect.height - UNIT_SIZE);
+        Rect viewRect = new(0f, 0f, inRect.width - UNIT_SIZE, productsToTags.Count * UNIT_SIZE);
+        Widgets.BeginScrollView(scrollOut, ref scrollPosition, viewRect);
+        float y = 0f;
+        List<string> removedDefs = new();
+        foreach (string key in productsToTags.Keys)
+        {
+            MilkTag value = productsToTags[key];
+            ThingDef thingDef = DefDatabase<ThingDef>.GetNamedSilentFail(value.defName);
+            if (thingDef == null) { removedDefs.Add(key); continue; }
+            Widgets.ThingIcon(new Rect(0, y, UNIT_SIZE, UNIT_SIZE), thingDef, null, null, 1f, null, null);
+            Widgets.Label(new Rect(ColIcon * UNIT_SIZE, y, ColName * UNIT_SIZE, UNIT_SIZE), thingDef.DisplayText());
+            Widgets.Checkbox(new Vector2(ColX(0, ColIcon, ColName), y), ref value.TagRace, UNIT_SIZE);
+            Widgets.Checkbox(new Vector2(ColX(0, ColIcon, ColName, ColRace), y), ref value.TagPawn, UNIT_SIZE);
+            y += UNIT_SIZE;
+        }
+        foreach (string key in removedDefs)
+            productsToTags.Remove(key);
+        Widgets.EndScrollView();
+    }
 }

@@ -5,11 +5,9 @@ using System.Text;
 using System.Threading.Tasks;
 using Verse;
 
-namespace Cumpilation.Common
-{
-    public interface IPawnTargetter
-    {
-        public bool IsValidPawn(Pawn pawn);
-    }
+namespace Cumpilation.Common;
 
+public interface IPawnTargetter
+{
+    public bool IsValidPawn(Pawn pawn);
 }

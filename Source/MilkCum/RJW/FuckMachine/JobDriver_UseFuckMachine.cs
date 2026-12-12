@@ -13,170 +13,170 @@ namespace MilkCum.RJW;
 /// <summary>假阳具工位会话：抬性需求、娱乐，扣休息。见 记忆库/要点.md。</summary>
 public class JobDriver_UseFuckMachine : JobDriver
 {
-	const int TicksMin = 416;   // ~10 min
-	const int TicksMax = 15000; // ~6 h
-	const int TickStats = 60;
+    const int TicksMin = 416;   // ~10 min
+    const int TicksMax = 15000; // ~6 h
+    const int TickStats = 60;
 
-	const float RestFallTick = 1f / (2500f * 2f);
-	const float SexTick = 1f / 2500f;
+    const float RestFallTick = 1f / (2500f * 2f);
+    const float SexTick = 1f / 2500f;
 
-	Building_FuckMachine Machine => (Building_FuckMachine)job.GetTarget(TargetIndex.A).Thing;
+    Building_FuckMachine Machine => (Building_FuckMachine)job.GetTarget(TargetIndex.A).Thing;
 
-	int ticksElapsed;
-	int ticksDuration = 7500;
-	int ticksBetweenHearts = 60;
-	int ticksBetweenThrusts = 60;
-	float restFallMult = 1f;
-	float sexMult = 1f;
-	FuckMachineOrifice orifice;
+    int ticksElapsed;
+    int ticksDuration = 7500;
+    int ticksBetweenHearts = 60;
+    int ticksBetweenThrusts = 60;
+    float restFallMult = 1f;
+    float sexMult = 1f;
+    FuckMachineOrifice orifice;
 
-	Need_Rest needRest;
-	Need_Sex needSex;
-	Need_Joy needJoy;
+    Need_Rest needRest;
+    Need_Sex needSex;
+    Need_Joy needJoy;
 
-	public override bool TryMakePreToilReservations(bool errorOnFailed)
-		=> pawn.Reserve(Machine, job, 1, -1, null, errorOnFailed);
+    public override bool TryMakePreToilReservations(bool errorOnFailed)
+        => pawn.Reserve(Machine, job, 1, -1, null, errorOnFailed);
 
-	public override void ExposeData()
-	{
-		base.ExposeData();
-		Scribe_Values.Look(ref ticksElapsed, "EM.FM.ticksElapsed", 0);
-		Scribe_Values.Look(ref ticksDuration, "EM.FM.ticksDuration", 7500);
-		Scribe_Values.Look(ref ticksBetweenHearts, "EM.FM.hearts", 60);
-		Scribe_Values.Look(ref ticksBetweenThrusts, "EM.FM.thrusts", 60);
-		Scribe_Values.Look(ref restFallMult, "EM.FM.restFall", 1f);
-		Scribe_Values.Look(ref sexMult, "EM.FM.sexMult", 1f);
-		Scribe_Values.Look(ref orifice, "EM.FM.jobOrifice", FuckMachineOrifice.Anus);
-	}
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Values.Look(ref ticksElapsed, "EM.FM.ticksElapsed", 0);
+        Scribe_Values.Look(ref ticksDuration, "EM.FM.ticksDuration", 7500);
+        Scribe_Values.Look(ref ticksBetweenHearts, "EM.FM.hearts", 60);
+        Scribe_Values.Look(ref ticksBetweenThrusts, "EM.FM.thrusts", 60);
+        Scribe_Values.Look(ref restFallMult, "EM.FM.restFall", 1f);
+        Scribe_Values.Look(ref sexMult, "EM.FM.sexMult", 1f);
+        Scribe_Values.Look(ref orifice, "EM.FM.jobOrifice", FuckMachineOrifice.Anus);
+    }
 
-	protected override IEnumerable<Toil> MakeNewToils()
-	{
-		this.FailOnDespawnedOrNull(TargetIndex.A);
-		Building_FuckMachine fm = Machine;
-		FuckMachineProps props = fm.Props;
-		if (!props.forced)
-		{
-			this.FailOn(() => pawn.Drafted);
-			this.FailOn(() => pawn.IsFighting());
-		}
-		this.FailOn(() => !FuckMachineAccess.CanUseMachine(pawn, fm, out _));
+    protected override IEnumerable<Toil> MakeNewToils()
+    {
+        this.FailOnDespawnedOrNull(TargetIndex.A);
+        Building_FuckMachine fm = Machine;
+        FuckMachineProps props = fm.Props;
+        if (!props.forced)
+        {
+            this.FailOn(() => pawn.Drafted);
+            this.FailOn(() => pawn.IsFighting());
+        }
+        this.FailOn(() => !FuckMachineAccess.CanUseMachine(pawn, fm, out _));
 
-		orifice = fm.ResolveOrificeFor(pawn);
-		needRest = pawn.needs?.TryGetNeed<Need_Rest>();
-		needSex = pawn.needs?.TryGetNeed<Need_Sex>();
-		needJoy = pawn.needs?.TryGetNeed<Need_Joy>();
+        orifice = fm.ResolveOrificeFor(pawn);
+        needRest = pawn.needs?.TryGetNeed<Need_Rest>();
+        needSex = pawn.needs?.TryGetNeed<Need_Sex>();
+        needJoy = pawn.needs?.TryGetNeed<Need_Joy>();
 
-		restFallMult = fm.RestFallMult() * (orifice == FuckMachineOrifice.Both ? 1.25f : 1f);
-		sexMult = fm.SexMult() * (orifice == FuckMachineOrifice.Both ? 1.4f : 1f);
-		ticksDuration = fm.intensityMode switch
-		{
-			MilkingIntensityMode.Gentle => Rand.RangeInclusive(2500, 5000),
-			MilkingIntensityMode.Force => Rand.RangeInclusive(1000, 2500),
-			_ => Rand.RangeInclusive(1500, 4000)
-		};
-		ticksBetweenThrusts = fm.intensityMode == MilkingIntensityMode.Force ? 45 : 70;
-		ticksBetweenHearts = ticksBetweenThrusts;
+        restFallMult = fm.RestFallMult() * (orifice == FuckMachineOrifice.Both ? 1.25f : 1f);
+        sexMult = fm.SexMult() * (orifice == FuckMachineOrifice.Both ? 1.4f : 1f);
+        ticksDuration = fm.intensityMode switch
+        {
+            MilkingIntensityMode.Gentle => Rand.RangeInclusive(2500, 5000),
+            MilkingIntensityMode.Force => Rand.RangeInclusive(1000, 2500),
+            _ => Rand.RangeInclusive(1500, 4000)
+        };
+        ticksBetweenThrusts = fm.intensityMode == MilkingIntensityMode.Force ? 45 : 70;
+        ticksBetweenHearts = ticksBetweenThrusts;
 
-		yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.OnCell);
+        yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.OnCell);
 
-		Toil riding = ToilMaker.MakeToil("EM_UseFuckMachine");
-		riding.initAction = () =>
-		{
-			pawn.rotationTracker?.FaceCell(fm.Position);
-			pawn.Rotation = fm.Rotation;
-			SexUtility.DrawNude(pawn);
-			fm.currentRideInfo = "";
-			fm.lastRideInfo = "";
-		};
-		riding.tickAction = () => TickSession(fm, props);
-		riding.AddFinishAction(() =>
-		{
-			pawn.GetCompRJW()?.drawNude = false;
-			pawn.Drawer?.renderer?.renderTree?.SetDirty();
-			GlobalTextureAtlasManager.TryMarkPawnFrameSetDirty(pawn);
-			fm.currentRideInfo = "";
-			fm.lastRideInfo = "EM.FM.LastUsedBy".Translate(pawn.LabelShort);
+        Toil riding = ToilMaker.MakeToil("EM_UseFuckMachine");
+        riding.initAction = () =>
+        {
+            pawn.rotationTracker?.FaceCell(fm.Position);
+            pawn.Rotation = fm.Rotation;
+            SexUtility.DrawNude(pawn);
+            fm.currentRideInfo = "";
+            fm.lastRideInfo = "";
+        };
+        riding.tickAction = () => TickSession(fm, props);
+        riding.AddFinishAction(() =>
+        {
+            pawn.GetCompRJW()?.drawNude = false;
+            pawn.Drawer?.renderer?.renderTree?.SetDirty();
+            GlobalTextureAtlasManager.TryMarkPawnFrameSetDirty(pawn);
+            fm.currentRideInfo = "";
+            fm.lastRideInfo = "EM.FM.LastUsedBy".Translate(pawn.LabelShort);
 
-			if (pawn != null && !pawn.Dead)
-			{
-				int now = Find.TickManager.TicksGame;
-				if (pawn.mindState != null && pawn.mindState.canLovinTick <= now)
-					pawn.mindState.canLovinTick = now + SexUtility.GenerateMinTicksToNextLovin(pawn);
+            if (pawn != null && !pawn.Dead)
+            {
+                int now = Find.TickManager.TicksGame;
+                if (pawn.mindState != null && pawn.mindState.canLovinTick <= now)
+                    pawn.mindState.canLovinTick = now + SexUtility.GenerateMinTicksToNextLovin(pawn);
 
-				// 妹汁只收不灌：有 FluidGatheringBuilding 且有效会话时走 Gathering（须在 CumFilth 前，流体量仍在）。
-				TryGatherFluidsOnRideEnd(fm);
+                // 妹汁只收不灌：有 FluidGatheringBuilding 且有效会话时走 Gathering（须在 CumFilth 前，流体量仍在）。
+                TryGatherFluidsOnRideEnd(fm);
 
-				// 自动椅精液罐不再骑乘抽 Cumflation；骑乘仅娱乐。灌入见 ReceiveFM。
-				SexUtility.CumFilthGenerator(pawn, null);
-			}
-		});
-		riding.defaultCompleteMode = ToilCompleteMode.Never;
-		riding.socialMode = RandomSocialMode.Off;
-		riding.handlingFacing = true;
-		yield return riding;
-	}
+                // 自动椅精液罐不再骑乘抽 Cumflation；骑乘仅娱乐。灌入见 ReceiveFM。
+                SexUtility.CumFilthGenerator(pawn, null);
+            }
+        });
+        riding.defaultCompleteMode = ToilCompleteMode.Never;
+        riding.socialMode = RandomSocialMode.Off;
+        riding.handlingFacing = true;
+        yield return riding;
+    }
 
-	void TickSession(Building_FuckMachine fm, FuckMachineProps props)
-	{
-		pawn.GetCompRJW()?.drawNude = true;
-		ticksElapsed++;
+    void TickSession(Building_FuckMachine fm, FuckMachineProps props)
+    {
+        pawn.GetCompRJW()?.drawNude = true;
+        ticksElapsed++;
 
-		if (pawn.IsHashIntervalTick(ticksBetweenHearts))
-			FleckMaker.ThrowMetaIcon(pawn.Position, pawn.Map, FleckDefOf.Heart);
+        if (pawn.IsHashIntervalTick(ticksBetweenHearts))
+            FleckMaker.ThrowMetaIcon(pawn.Position, pawn.Map, FleckDefOf.Heart);
 
-		if (pawn.IsHashIntervalTick(ticksBetweenThrusts) && RJWSettings.sounds_enabled)
-		{
-			string sound = props.powered ? "FMThrust" : "Sex";
-			SoundDef sd = DefDatabase<SoundDef>.GetNamedSilentFail(sound);
-			sd?.PlayOneShot(new TargetInfo(pawn.Position, pawn.Map));
-		}
+        if (pawn.IsHashIntervalTick(ticksBetweenThrusts) && RJWSettings.sounds_enabled)
+        {
+            string sound = props.powered ? "FMThrust" : "Sex";
+            SoundDef sd = DefDatabase<SoundDef>.GetNamedSilentFail(sound);
+            sd?.PlayOneShot(new TargetInfo(pawn.Position, pawn.Map));
+        }
 
-		if (pawn.IsHashIntervalTick(TickStats))
-		{
-			float restFall = RestFallTick * restFallMult * TickStats
-				* MilkCum.Milk.Helpers.GirlCumDownstreamHelper.FuckMachineRestFallFactor(pawn);
-			float sexGain = SexTick * sexMult * TickStats;
-			float joy = Mathf.Max(sexGain - restFall, 0f) + sexGain * 0.25f;
+        if (pawn.IsHashIntervalTick(TickStats))
+        {
+            float restFall = RestFallTick * restFallMult * TickStats
+                * MilkCum.Milk.Helpers.GirlCumDownstreamHelper.FuckMachineRestFallFactor(pawn);
+            float sexGain = SexTick * sexMult * TickStats;
+            float joy = Mathf.Max(sexGain - restFall, 0f) + sexGain * 0.25f;
 
-			if (needRest != null) needRest.CurLevel -= restFall;
-			if (needSex != null) needSex.CurLevel += sexGain;
-			if (needJoy != null) needJoy.CurLevel += joy;
+            if (needRest != null) needRest.CurLevel -= restFall;
+            if (needSex != null) needSex.CurLevel += sexGain;
+            if (needJoy != null) needJoy.CurLevel += joy;
 
-			fm.currentRideInfo = "EM.FM.InUseBy".Translate(
-				pawn.LabelShort,
-				Building_FuckMachine.OrificeLabel(orifice));
-		}
+            fm.currentRideInfo = "EM.FM.InUseBy".Translate(
+                pawn.LabelShort,
+                Building_FuckMachine.OrificeLabel(orifice));
+        }
 
-		if (ticksElapsed <= TicksMin) return;
+        if (ticksElapsed <= TicksMin) return;
 
-		bool forced = props.forced;
-		float sexLevel = needSex?.CurLevel ?? 1f;
-		float restLevel = needRest?.CurLevel ?? 1f;
-		float ahegao = needSex?.thresh_ahegao() ?? 0.95f;
+        bool forced = props.forced;
+        float sexLevel = needSex?.CurLevel ?? 1f;
+        float restLevel = needRest?.CurLevel ?? 1f;
+        float ahegao = needSex?.thresh_ahegao() ?? 0.95f;
 
-		// forced：须达到时长且（高潮或累垮）才结束；勿把 ticksDuration 单独短路。
-		bool done = ticksElapsed > TicksMax
-			|| (!forced && (ticksElapsed >= ticksDuration || sexLevel >= ahegao || restLevel <= 0.2f))
-			|| (forced && ticksElapsed >= ticksDuration && (sexLevel >= ahegao || restLevel <= 0.2f));
-		if (done)
-			ReadyForNextToil();
-	}
+        // forced：须达到时长且（高潮或累垮）才结束；勿把 ticksDuration 单独短路。
+        bool done = ticksElapsed > TicksMax
+            || (!forced && (ticksElapsed >= ticksDuration || sexLevel >= ahegao || restLevel <= 0.2f))
+            || (forced && ticksElapsed >= ticksDuration && (sexLevel >= ahegao || restLevel <= 0.2f));
+        if (done)
+            ReadyForNextToil();
+    }
 
-	/// <summary>
-	/// 骑乘结束：若建筑带 FluidGatheringBuilding（如自动椅妹汁），在高潮/有效会话后装瓶。
-	/// 不经 SatisfyPersonal；直接 HandleFluidGatherer，复用 CumpilationIntegration 产主盖章。
-	/// </summary>
-	void TryGatherFluidsOnRideEnd(Building_FuckMachine fm)
-	{
-		if (fm?.def?.GetModExtension<FluidGatheringBuilding>() == null) return;
-		if (ticksElapsed <= TicksMin) return;
+    /// <summary>
+    /// 骑乘结束：若建筑带 FluidGatheringBuilding（如自动椅妹汁），在高潮/有效会话后装瓶。
+    /// 不经 SatisfyPersonal；直接 HandleFluidGatherer，复用 CumpilationIntegration 产主盖章。
+    /// </summary>
+    void TryGatherFluidsOnRideEnd(Building_FuckMachine fm)
+    {
+        if (fm?.def?.GetModExtension<FluidGatheringBuilding>() == null) return;
+        if (ticksElapsed <= TicksMin) return;
 
-		float sexLevel = needSex?.CurLevel ?? 0f;
-		float ahegao = needSex?.thresh_ahegao() ?? 0.95f;
-		bool climaxOrFullSession = sexLevel >= ahegao || ticksElapsed >= ticksDuration;
-		if (!climaxOrFullSession) return;
+        float sexLevel = needSex?.CurLevel ?? 0f;
+        float ahegao = needSex?.thresh_ahegao() ?? 0.95f;
+        bool climaxOrFullSession = sexLevel >= ahegao || ticksElapsed >= ticksDuration;
+        if (!climaxOrFullSession) return;
 
-		var props = new SexProps(pawn, pawn);
-		GatheringUtility.HandleFluidGatherer(fm, props, 1);
-	}
+        var props = new SexProps(pawn, pawn);
+        GatheringUtility.HandleFluidGatherer(fm, props, 1);
+    }
 }

@@ -1,12 +1,11 @@
 using Verse;
 
-namespace Cumpilation.Leaking
+namespace Cumpilation.Leaking;
+
+public class CompProperties_SealCum : CompProperties
 {
-	public class CompProperties_SealCum : CompProperties
-	{
-		public CompProperties_SealCum()
-		{
-			compClass = typeof(Comp_SealCum);
-		}
-	}
+    public CompProperties_SealCum()
+    {
+        compClass = typeof(Comp_SealCum);
+    }
 }

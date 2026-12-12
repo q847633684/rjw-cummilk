@@ -9,85 +9,84 @@ using Cumpilation.Gathering;
 using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
 
-namespace Cumpilation.Leaking
+namespace Cumpilation.Leaking;
+
+class JobDriver_DeflateDirty : JobDriver_DeflateClean
 {
-    class JobDriver_DeflateDirty : JobDriver_DeflateClean
+    private float amountDeflated = 0f;
+
+    public override bool TryMakePreToilReservations(bool errorOnFailed)
     {
-        private float amountDeflated = 0f;
+        return pawn.Reserve(job.GetTarget(TargetIndex.A).Cell, job, 1, -1, null, errorOnFailed);
+    }
 
-        public override bool TryMakePreToilReservations(bool errorOnFailed)
+    /// <summary>TargetA 是格子而非 Thing：不能 FailOnDespawned / GotoThing。</summary>
+    protected override IEnumerable<Toil> MakeNewToils()
+    {
+        AddFinishAction(delegate
         {
-            return pawn.Reserve(job.GetTarget(TargetIndex.A).Cell, job, 1, -1, null, errorOnFailed);
-        }
-
-        /// <summary>TargetA 是格子而非 Thing：不能 FailOnDespawned / GotoThing。</summary>
-        protected override IEnumerable<Toil> MakeNewToils()
+            if (pawn.health.hediffSet.HasHediff(DefOfs.Deflating))
+                pawn.health.RemoveHediff(pawn.health.hediffSet.GetFirstHediffOfDef(DefOfs.Deflating));
+        });
+        yield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.OnCell);
+        this.FailOn(() => GenitalAccess.ShouldFail(pawn, pawn));
+        foreach (Toil prep in GenitalAccess.Prepare(pawn, pawn, this))
+            yield return prep;
+        cumflationHediff = CumflationUtility.GetOrCreateCumflationHediff(pawn);
+        float initialSeverity = Mathf.Max(0.01f, cumflationHediff?.Severity ?? 0.01f);
+        deflateRate = 1f;
+        Toil deflate = ToilMaker.MakeToil("DeflateDirty");
+        seenBy = new List<Pawn> { pawn };
+        deflate.initAction = delegate
         {
-            AddFinishAction(delegate
-            {
-                if (pawn.health.hediffSet.HasHediff(DefOfs.Deflating))
-                    pawn.health.RemoveHediff(pawn.health.hediffSet.GetFirstHediffOfDef(DefOfs.Deflating));
-            });
-            yield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.OnCell);
-            this.FailOn(() => GenitalAccess.ShouldFail(pawn, pawn));
-            foreach (Toil prep in GenitalAccess.Prepare(pawn, pawn, this))
-                yield return prep;
-            cumflationHediff = CumflationUtility.GetOrCreateCumflationHediff(pawn);
-            float initialSeverity = Mathf.Max(0.01f, cumflationHediff?.Severity ?? 0.01f);
-            deflateRate = 1f;
-            Toil deflate = ToilMaker.MakeToil("DeflateDirty");
-            seenBy = new List<Pawn> { pawn };
-            deflate.initAction = delegate
-            {
-                pawn.health.AddHediff(DefOfs.Deflating, pawn.GetGenitalsPart());
-            };
-            deflate.tickIntervalAction = delegate (int delta)
-            {
-                if (ShouldEnd())
-                {
-                    ReadyForNextToil();
-                    return;
-                }
-                if (ticksToDeflate < -100)
-                    ResetTicksToDeflate();
-                pawn.GainComfortFromCellIfPossible(delta);
-                ticksToDeflate -= delta;
-                if (ticksToDeflate <= 0 && cumflationHediff != null)
-                {
-                    cumflationHediff.Severity = Mathf.Max(0f, cumflationHediff.Severity - 0.01f);
-                    MilkCum.Compat.MenstruationCompat.NotifyCumflationSeverityReduced(pawn, 0.01f);
-                    if (Settings.EnablePrivacy) CheckPrivacy();
-                    DoDeflate();
-                    ResetTicksToDeflate();
-                }
-            };
-            deflate.defaultCompleteMode = ToilCompleteMode.Never;
-            deflate.PlaySustainerOrSound(() => SoundDefOf.Recipe_Surgery);
-            deflate.WithEffect(EffecterDefOf.Vomit, TargetIndex.A, new Color(100f, 100f, 100f, 0.5f));
-            deflate.WithProgressBar(TargetIndex.A, () => 1f - (cumflationHediff?.Severity ?? 0f) / initialSeverity);
-            yield return deflate;
-        }
-
-        public override void DoDeflate()
+            pawn.health.AddHediff(DefOfs.Deflating, pawn.GetGenitalsPart());
+        };
+        deflate.tickIntervalAction = delegate (int delta)
         {
-            base.DoDeflate();
-            IEnumerable<FluidSource> sources = cumflationHediff?.TryGetComp<HediffComp_SourceStorage>()?.sources;
-            if (sources != null && sources.TryRandomElementByWeight(source => source.amount, out FluidSource chosenFluid))
-                SpawnFilth(chosenFluid.fluid);
-            else
-                SpawnFilth(DefOfs.Cum);
-        }
-
-        private void SpawnFilth(SexFluidDef fluid)
-        {
-            amountDeflated += CumflationUtility.FluidAmountRequiredToCumflatePawn(pawn, fluid) * 0.01f * Settings.LeakMult;
-            if (fluid?.filth == null || !GatheringUtility.TryGetFilthStep(fluid, out float fluidPerFilth)) return;
-            while (amountDeflated >= fluidPerFilth)
+            if (ShouldEnd())
             {
-                FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, fluid.filth);
-                FilthProducerRegistry.Record(pawn.Map, pawn.Position, fluid.filth, pawn);
-                amountDeflated -= fluidPerFilth;
+                ReadyForNextToil();
+                return;
             }
+            if (ticksToDeflate < -100)
+                ResetTicksToDeflate();
+            pawn.GainComfortFromCellIfPossible(delta);
+            ticksToDeflate -= delta;
+            if (ticksToDeflate <= 0 && cumflationHediff != null)
+            {
+                cumflationHediff.Severity = Mathf.Max(0f, cumflationHediff.Severity - 0.01f);
+                MilkCum.Compat.MenstruationCompat.NotifyCumflationSeverityReduced(pawn, 0.01f);
+                if (Settings.EnablePrivacy) CheckPrivacy();
+                DoDeflate();
+                ResetTicksToDeflate();
+            }
+        };
+        deflate.defaultCompleteMode = ToilCompleteMode.Never;
+        deflate.PlaySustainerOrSound(() => SoundDefOf.Recipe_Surgery);
+        deflate.WithEffect(EffecterDefOf.Vomit, TargetIndex.A, new Color(100f, 100f, 100f, 0.5f));
+        deflate.WithProgressBar(TargetIndex.A, () => 1f - (cumflationHediff?.Severity ?? 0f) / initialSeverity);
+        yield return deflate;
+    }
+
+    public override void DoDeflate()
+    {
+        base.DoDeflate();
+        IEnumerable<FluidSource> sources = cumflationHediff?.TryGetComp<HediffComp_SourceStorage>()?.sources;
+        if (sources != null && sources.TryRandomElementByWeight(source => source.amount, out FluidSource chosenFluid))
+            SpawnFilth(chosenFluid.fluid);
+        else
+            SpawnFilth(DefOfs.Cum);
+    }
+
+    private void SpawnFilth(SexFluidDef fluid)
+    {
+        amountDeflated += CumflationUtility.FluidAmountRequiredToCumflatePawn(pawn, fluid) * 0.01f * Settings.LeakMult;
+        if (fluid?.filth == null || !GatheringUtility.TryGetFilthStep(fluid, out float fluidPerFilth)) return;
+        while (amountDeflated >= fluidPerFilth)
+        {
+            FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, fluid.filth);
+            FilthProducerRegistry.Record(pawn.Map, pawn.Position, fluid.filth, pawn);
+            amountDeflated -= fluidPerFilth;
         }
     }
 }

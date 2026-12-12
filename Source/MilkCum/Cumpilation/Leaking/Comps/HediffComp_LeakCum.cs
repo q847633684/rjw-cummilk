@@ -8,78 +8,77 @@ using Cumpilation.Cumflation;
 using Cumpilation;
 using Cumpilation.Gathering;
 
-namespace Cumpilation.Leaking
+namespace Cumpilation.Leaking;
+
+public class HediffComp_LeakCum : HediffComp
 {
-	public class HediffComp_LeakCum : HediffComp
-	{
-		private HediffCompProperties_LeakCum Props => (HediffCompProperties_LeakCum)props;
-		private float amountLeaked = 0f;
+    private HediffCompProperties_LeakCum Props => (HediffCompProperties_LeakCum)props;
+    private float amountLeaked = 0f;
 
-		public override void CompPostTick(ref float severityAdjustment)
-		{
-			base.CompPostTick(ref severityAdjustment);
-			parent.pawn.TryGetComp(out Comp_SealCum seal);
-			bool chastity = MilkCum.RJW.RjwBondageHelper.WearingVaginaChastity(parent.pawn);
-			bool sealedShut = seal != null ? seal.IsEffectivelySealed() : chastity;
-			if (!sealedShut)
-			{
-				float num = (parent.Severity + GetAverageLooseness() + 0.05f) * Props.leakRate * Settings.LeakRate * 0.004f;
-				if (Rand.Chance(num))
-				{
-					parent.Severity -= 0.005f;
-					MilkCum.Compat.MenstruationCompat.NotifyCumflationSeverityReduced(parent.pawn, 0.005f);
-					if (parent.pawn.MapHeld == null) return;
-					DropCumFilth();
-				}
-				return;
-			}
-			// 贞操带：仅高胀腹临界渗漏（大幅降低自然漏出）
-			if (chastity && parent.Severity >= 0.95f
-				&& Rand.Chance((parent.Severity - 0.9f) * Props.leakRate * Settings.LeakRate * 0.0004f))
-			{
-				parent.Severity -= 0.002f;
-				MilkCum.Compat.MenstruationCompat.NotifyCumflationSeverityReduced(parent.pawn, 0.002f);
-				if (parent.pawn.MapHeld == null) return;
-				DropCumFilth();
-			}
-		}
+    public override void CompPostTick(ref float severityAdjustment)
+    {
+        base.CompPostTick(ref severityAdjustment);
+        parent.pawn.TryGetComp(out Comp_SealCum seal);
+        bool chastity = MilkCum.RJW.RjwBondageHelper.WearingVaginaChastity(parent.pawn);
+        bool sealedShut = seal != null ? seal.IsEffectivelySealed() : chastity;
+        if (!sealedShut)
+        {
+            float num = (parent.Severity + GetAverageLooseness() + 0.05f) * Props.leakRate * Settings.LeakRate * 0.004f;
+            if (Rand.Chance(num))
+            {
+                parent.Severity -= 0.005f;
+                MilkCum.Compat.MenstruationCompat.NotifyCumflationSeverityReduced(parent.pawn, 0.005f);
+                if (parent.pawn.MapHeld == null) return;
+                DropCumFilth();
+            }
+            return;
+        }
+        // 贞操带：仅高胀腹临界渗漏（大幅降低自然漏出）
+        if (chastity && parent.Severity >= 0.95f
+            && Rand.Chance((parent.Severity - 0.9f) * Props.leakRate * Settings.LeakRate * 0.0004f))
+        {
+            parent.Severity -= 0.002f;
+            MilkCum.Compat.MenstruationCompat.NotifyCumflationSeverityReduced(parent.pawn, 0.002f);
+            if (parent.pawn.MapHeld == null) return;
+            DropCumFilth();
+        }
+    }
 
-		private float GetAverageLooseness()
-		{
-			float num = 0f;
-			int count = 1;
-			foreach (var part in rjw.Genital_Helper.get_AllPartsHediffList(parent.pawn))
-			{
-				if (rjw.Genital_Helper.is_vagina(part))
-				{
-					num += part.Severity;
-					count++;
-				}
-			}
-			return num / count;
-		}
+    private float GetAverageLooseness()
+    {
+        float num = 0f;
+        int count = 1;
+        foreach (var part in rjw.Genital_Helper.get_AllPartsHediffList(parent.pawn))
+        {
+            if (rjw.Genital_Helper.is_vagina(part))
+            {
+                num += part.Severity;
+                count++;
+            }
+        }
+        return num / count;
+    }
 
-		private void DropCumFilth()
-		{
-			if (!Settings.EnableFilthGeneration) { return; }
-            rjw.SexFluidDef fluid;
-			IEnumerable<FluidSource> sources = parent.TryGetComp<HediffComp_SourceStorage>()?.sources;
-			if (sources != null && sources.TryRandomElementByWeight(source => source.amount, out FluidSource chosenFluid))
-			{
-				fluid = chosenFluid.fluid;
-			}
-			else
-			{
-				fluid = DefOfs.Cum;
-			}
-			amountLeaked += CumflationUtility.FluidAmountRequiredToCumflatePawn(parent.pawn, fluid) * 0.005f * Props.leakMult * Settings.LeakMult;
-			if (!GatheringUtility.TryGetFilthStep(fluid, out float fluidPerFilth)) return;
-			while (amountLeaked >= fluidPerFilth)
-			{
-				FilthMaker.TryMakeFilth(parent.pawn.PositionHeld, parent.pawn.MapHeld, fluid.filth);
-				FilthProducerRegistry.Record(parent.pawn.MapHeld, parent.pawn.PositionHeld, fluid.filth, parent.pawn);
-				amountLeaked -= fluidPerFilth;
-			}
-		}
-	}
+    private void DropCumFilth()
+    {
+        if (!Settings.EnableFilthGeneration) { return; }
+        rjw.SexFluidDef fluid;
+        IEnumerable<FluidSource> sources = parent.TryGetComp<HediffComp_SourceStorage>()?.sources;
+        if (sources != null && sources.TryRandomElementByWeight(source => source.amount, out FluidSource chosenFluid))
+        {
+            fluid = chosenFluid.fluid;
+        }
+        else
+        {
+            fluid = DefOfs.Cum;
+        }
+        amountLeaked += CumflationUtility.FluidAmountRequiredToCumflatePawn(parent.pawn, fluid) * 0.005f * Props.leakMult * Settings.LeakMult;
+        if (!GatheringUtility.TryGetFilthStep(fluid, out float fluidPerFilth)) return;
+        while (amountLeaked >= fluidPerFilth)
+        {
+            FilthMaker.TryMakeFilth(parent.pawn.PositionHeld, parent.pawn.MapHeld, fluid.filth);
+            FilthProducerRegistry.Record(parent.pawn.MapHeld, parent.pawn.PositionHeld, fluid.filth, parent.pawn);
+            amountLeaked -= fluidPerFilth;
+        }
+    }
 }

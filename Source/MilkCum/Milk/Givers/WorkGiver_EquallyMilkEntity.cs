@@ -9,27 +9,27 @@ namespace MilkCum.Milk.Givers;
 [StaticConstructorOnStartup]
 public class WorkGiver_EquallyMilkEntity : WorkGiver_EquallyMilk
 {
-	/// <summary>
-	/// Somehow potential work thing global just doesn't process entities, Must use potential work thing request
-	/// </summary>
-	public override ThingRequest PotentialWorkThingRequest => ThingRequest.ForGroup(ThingRequestGroup.EntityHolder);
+    /// <summary>
+    /// Somehow potential work thing global just doesn't process entities, Must use potential work thing request
+    /// </summary>
+    public override ThingRequest PotentialWorkThingRequest => ThingRequest.ForGroup(ThingRequestGroup.EntityHolder);
 
-	public override bool ShouldSkip(Pawn pawn, bool forced = false)
-	{
-		if (pawn?.Map == null) return true;
-		// 直接扫收容平台；勿依赖 AllColonyPawns 300-tick 缓存（且与 PotentialWorkThingRequest 同口径）
-		List<Thing> holders = pawn.Map.listerThings.ThingsInGroup(ThingRequestGroup.EntityHolder);
-		for (int i = 0; i < holders.Count; i++)
-		{
-			Pawn held = holders[i]?.TryGetComp<CompEntityHolder>()?.HeldPawn;
-			if (held?.CompEquallyMilkable()?.ActiveAndFull == true)
-				return false;
-		}
-		return true;
-	}
+    public override bool ShouldSkip(Pawn pawn, bool forced = false)
+    {
+        if (pawn?.Map == null) return true;
+        // 直接扫收容平台；勿依赖 AllColonyPawns 300-tick 缓存（且与 PotentialWorkThingRequest 同口径）
+        List<Thing> holders = pawn.Map.listerThings.ThingsInGroup(ThingRequestGroup.EntityHolder);
+        for (int i = 0; i < holders.Count; i++)
+        {
+            Pawn held = holders[i]?.TryGetComp<CompEntityHolder>()?.HeldPawn;
+            if (held?.CompEquallyMilkable()?.ActiveAndFull == true)
+                return false;
+        }
+        return true;
+    }
 
-	public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => null;
+    public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => null;
 
-	public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
-		=> base.JobOnThing(pawn, t?.TryGetComp<CompEntityHolder>()?.HeldPawn, forced);
+    public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
+        => base.JobOnThing(pawn, t?.TryGetComp<CompEntityHolder>()?.HeldPawn, forced);
 }

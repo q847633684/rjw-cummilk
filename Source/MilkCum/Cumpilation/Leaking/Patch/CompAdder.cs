@@ -14,21 +14,20 @@ using Cumpilation.Cumflation;
 using Cumpilation;
 using Cumpilation.Gathering;
 
-namespace Cumpilation.Leaking
+namespace Cumpilation.Leaking;
+
+[StaticConstructorOnStartup]
+public static class AddComp
 {
-    [StaticConstructorOnStartup]
-    public static class AddComp
+    static AddComp()
     {
-        static AddComp()
+        AddLeakCumComp();
+    }
+    public static void AddLeakCumComp()
+    {
+        foreach (ThingDef thingDef in DefDatabase<ThingDef>.AllDefs.Where(x => x.race != null && x.race.Humanlike && x.thingClass != typeof(Corpse)))
         {
-            AddLeakCumComp();
-        }
-        public static void AddLeakCumComp()
-        {
-            foreach (ThingDef thingDef in DefDatabase<ThingDef>.AllDefs.Where(x => x.race != null && x.race.Humanlike && x.thingClass != typeof(Corpse)))
-            {
-                thingDef.comps.Add(new CompProperties_SealCum());
-            }
+            thingDef.comps.Add(new CompProperties_SealCum());
         }
     }
 }

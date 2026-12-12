@@ -13,31 +13,30 @@ using rjw;
 using Cumpilation.Cumflation;
 using MilkCum.Milk.Helpers;
 
-namespace Cumpilation.Leaking
-{
-    public class Comp_DeflateClean : ThingComp
-    {
-        private CompProperties_DeflateClean Props => (CompProperties_DeflateClean)props;
-        public float deflateRate => Props.deflateRate;
+namespace Cumpilation.Leaking;
 
-        public override IEnumerable<FloatMenuOption> CompFloatMenuOptions(Pawn selPawn)
+public class Comp_DeflateClean : ThingComp
+{
+    private CompProperties_DeflateClean Props => (CompProperties_DeflateClean)props;
+    public float deflateRate => Props.deflateRate;
+
+    public override IEnumerable<FloatMenuOption> CompFloatMenuOptions(Pawn selPawn)
+    {
+        if (!selPawn.health.hediffSet.HasHediff(DefOfs.Cumpilation_Cumflation))
         {
-            if (!selPawn.health.hediffSet.HasHediff(DefOfs.Cumpilation_Cumflation))
-            {
-                yield return new FloatMenuOption("EM.DeflateIntoNotInflated".Translate(parent.Label), null);
-                yield break;
-            }
-            if (!GenitalAccess.Can(GenitalAccessKind.Deflate, selPawn, selPawn, out string fail))
-            {
-                yield return new FloatMenuOption(
-                    "EM.DeflateInto".Translate(parent.Label) + ": " + fail.Translate(), null);
-                yield break;
-            }
-            yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption("EM.DeflateInto".Translate(parent.Label), delegate
-            {
-                Job job = JobMaker.MakeJob(DefOfs.DeflateClean, parent);
-                selPawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
-            }), selPawn, parent);
+            yield return new FloatMenuOption("EM.DeflateIntoNotInflated".Translate(parent.Label), null);
+            yield break;
         }
+        if (!GenitalAccess.Can(GenitalAccessKind.Deflate, selPawn, selPawn, out string fail))
+        {
+            yield return new FloatMenuOption(
+                "EM.DeflateInto".Translate(parent.Label) + ": " + fail.Translate(), null);
+            yield break;
+        }
+        yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption("EM.DeflateInto".Translate(parent.Label), delegate
+        {
+            Job job = JobMaker.MakeJob(DefOfs.DeflateClean, parent);
+            selPawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
+        }), selPawn, parent);
     }
 }

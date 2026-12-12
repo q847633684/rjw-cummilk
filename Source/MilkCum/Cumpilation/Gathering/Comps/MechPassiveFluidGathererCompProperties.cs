@@ -6,15 +6,14 @@ using System.Text;
 using System.Threading.Tasks;
 using Verse;
 
-namespace Cumpilation.Gathering
+namespace Cumpilation.Gathering;
+
+public class MechPassiveFluidGathererCompProperties : PassiveFluidGathererCompProperties
 {
-    public class MechPassiveFluidGathererCompProperties : PassiveFluidGathererCompProperties
+
+    public MechPassiveFluidGathererCompProperties()
     {
-
-        public MechPassiveFluidGathererCompProperties()
-        {
-            compClass = typeof(MechPassiveFluidGathererComp);
-        }
-
+        compClass = typeof(MechPassiveFluidGathererComp);
     }
+
 }

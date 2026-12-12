@@ -6,19 +6,18 @@ using System.Text;
 using System.Threading.Tasks;
 using Verse;
 
-namespace Cumpilation.Fluids.Slug
+namespace Cumpilation.Fluids.Slug;
+
+public class HediffCompProperties_SlugExplosionOnDeath : HediffCompProperties
 {
-    public class HediffCompProperties_SlugExplosionOnDeath : HediffCompProperties
-    {
 
-        public float baseRadius = 4;
-        public bool radiusMultipliedByBodySize = false;
-        public bool radiusMultipliedBySeverity = true;
+    public float baseRadius = 4;
+    public bool radiusMultipliedByBodySize = false;
+    public bool radiusMultipliedBySeverity = true;
 
-        public bool doToxicCloud = true;
-        public bool doFireExplosion = true;
+    public bool doToxicCloud = true;
+    public bool doFireExplosion = true;
 
-        public HediffCompProperties_SlugExplosionOnDeath() => this.compClass = typeof(HediffComp_SlugExplosionOnDeath);
+    public HediffCompProperties_SlugExplosionOnDeath() => this.compClass = typeof(HediffComp_SlugExplosionOnDeath);
 
-    }
 }

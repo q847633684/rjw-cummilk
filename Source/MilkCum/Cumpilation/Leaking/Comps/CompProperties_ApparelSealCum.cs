@@ -12,13 +12,12 @@ using RimWorld.QuestGen;
 using rjw;
 using Cumpilation.Cumflation;
 
-namespace Cumpilation.Leaking
+namespace Cumpilation.Leaking;
+
+public class CompProperties_ApparelSealCum : CompProperties
 {
-	public class CompProperties_ApparelSealCum : CompProperties
-	{
-		public CompProperties_ApparelSealCum()
-		{
-			compClass = typeof(Comp_ApparelSealCum);
-		}
-	}
+    public CompProperties_ApparelSealCum()
+    {
+        compClass = typeof(Comp_ApparelSealCum);
+    }
 }

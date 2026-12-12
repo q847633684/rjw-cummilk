@@ -10,10 +10,10 @@ namespace MilkCum.Milk.Helpers;
 /// </summary>
 public static class BondagePumpToggleAuth
 {
-	public static bool CanOperate(Pawn actor, Pawn wearer, Apparel lockedPump)
-	{
-		if (actor == null || wearer == null || lockedPump == null || actor.Destroyed || wearer.Destroyed)
-			return false;
-		return RjwBondageHelper.HasMatchingHolokey(actor, lockedPump);
-	}
+    public static bool CanOperate(Pawn actor, Pawn wearer, Apparel lockedPump)
+    {
+        if (actor == null || wearer == null || lockedPump == null || actor.Destroyed || wearer.Destroyed)
+            return false;
+        return RjwBondageHelper.HasMatchingHolokey(actor, lockedPump);
+    }
 }

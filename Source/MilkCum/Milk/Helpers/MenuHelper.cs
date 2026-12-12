@@ -8,104 +8,104 @@ namespace MilkCum.Milk.Helpers;
 
 public static class MenuHelper
 {
-	internal static bool ShouldShowInjectMenu(this Thing thing)
-	{
-		Pawn pawn = thing as Pawn ?? (thing as Building_HoldingPlatform)?.HeldPawn;
-		if (pawn == null) { return false; }
-		if (!pawn.IsMilkable()) { return false; }
-		if (EqualMilkingSettings.showMechOptions && pawn.IsColonyMech && MechanitorUtility.IsMechanitor(pawn)) { return true; }
-		if (EqualMilkingSettings.showColonistOptions && pawn.IsFreeNonSlaveColonist) { return true; }
-		if (EqualMilkingSettings.showSlaveOptions && pawn.IsSlaveOfColony) { return true; }
-		if (EqualMilkingSettings.showPrisonerOptions && pawn.IsPrisonerOfColony) { return true; }
-		if (EqualMilkingSettings.showAnimalOptions && pawn.IsNormalAnimal() && pawn.Faction == Faction.OfPlayer) { return true; }
-		if (EqualMilkingSettings.showMiscOptions && (pawn.IsOnHoldingPlatform || pawn.Faction == Faction.OfPlayer)) { return true; }
-		return false;
-	}
+    internal static bool ShouldShowInjectMenu(this Thing thing)
+    {
+        Pawn pawn = thing as Pawn ?? (thing as Building_HoldingPlatform)?.HeldPawn;
+        if (pawn == null) { return false; }
+        if (!pawn.IsMilkable()) { return false; }
+        if (EqualMilkingSettings.showMechOptions && pawn.IsColonyMech && MechanitorUtility.IsMechanitor(pawn)) { return true; }
+        if (EqualMilkingSettings.showColonistOptions && pawn.IsFreeNonSlaveColonist) { return true; }
+        if (EqualMilkingSettings.showSlaveOptions && pawn.IsSlaveOfColony) { return true; }
+        if (EqualMilkingSettings.showPrisonerOptions && pawn.IsPrisonerOfColony) { return true; }
+        if (EqualMilkingSettings.showAnimalOptions && pawn.IsNormalAnimal() && pawn.Faction == Faction.OfPlayer) { return true; }
+        if (EqualMilkingSettings.showMiscOptions && (pawn.IsOnHoldingPlatform || pawn.Faction == Faction.OfPlayer)) { return true; }
+        return false;
+    }
 
-	/// <summary>
-	/// 找一份可供 actor 给目标注射的药：先背包，再地图上最近可达、未禁止、可预约的堆。
-	/// 不要求 IsInAnyStorage（地上/空投也可用）。见 记忆库/药品.md。
-	/// </summary>
-	internal static Thing FindInjectDrug(Pawn actor, ThingDef drugDef)
-	{
-		if (actor == null || drugDef == null) return null;
-		if (actor.inventory?.innerContainer != null)
-		{
-			foreach (Thing t in actor.inventory.innerContainer)
-			{
-				if (t?.def == drugDef && t.IngestibleNow)
-					return t;
-			}
-		}
-		Map map = actor.MapHeld;
-		if (map == null) return null;
-		// 地图上该 Def 一件都没有时跳过 GenClosest（右键每个小人否则会白跑 9999 寻路）
-		if (map.listerThings.ThingsOfDef(drugDef).Count == 0) return null;
-		return GenClosest.ClosestThingReachable(
-			actor.PositionHeld,
-			map,
-			ThingRequest.ForDef(drugDef),
-			PathEndMode.ClosestTouch,
-			TraverseParms.For(actor),
-			9999f,
-			t => t != null
-				&& !t.IsForbidden(actor)
-				&& t.IngestibleNow
-				&& actor.CanReserve(t, 10, 1));
-	}
+    /// <summary>
+    /// 找一份可供 actor 给目标注射的药：先背包，再地图上最近可达、未禁止、可预约的堆。
+    /// 不要求 IsInAnyStorage（地上/空投也可用）。见 记忆库/药品.md。
+    /// </summary>
+    internal static Thing FindInjectDrug(Pawn actor, ThingDef drugDef)
+    {
+        if (actor == null || drugDef == null) return null;
+        if (actor.inventory?.innerContainer != null)
+        {
+            foreach (Thing t in actor.inventory.innerContainer)
+            {
+                if (t?.def == drugDef && t.IngestibleNow)
+                    return t;
+            }
+        }
+        Map map = actor.MapHeld;
+        if (map == null) return null;
+        // 地图上该 Def 一件都没有时跳过 GenClosest（右键每个小人否则会白跑 9999 寻路）
+        if (map.listerThings.ThingsOfDef(drugDef).Count == 0) return null;
+        return GenClosest.ClosestThingReachable(
+            actor.PositionHeld,
+            map,
+            ThingRequest.ForDef(drugDef),
+            PathEndMode.ClosestTouch,
+            TraverseParms.For(actor),
+            9999f,
+            t => t != null
+                && !t.IsForbidden(actor)
+                && t.IngestibleNow
+                && actor.CanReserve(t, 10, 1));
+    }
 
-	internal static IEnumerable<FloatMenuOption> InjectMenuOptions(this Thing thing, Pawn actor)
-	{
-		Pawn pawn = thing as Pawn ?? (thing as Building_HoldingPlatform)?.HeldPawn;
-		if (pawn == null || actor == null) yield break;
+    internal static IEnumerable<FloatMenuOption> InjectMenuOptions(this Thing thing, Pawn actor)
+    {
+        Pawn pawn = thing as Pawn ?? (thing as Building_HoldingPlatform)?.HeldPawn;
+        if (pawn == null || actor == null) yield break;
 
-		FloatMenuOption prolactin = TryCreateInjectOption(thing, actor, pawn, EMDefOf.EM_Prolactin);
-		if (prolactin != null) yield return prolactin;
-		FloatMenuOption lucilactin = TryCreateInjectOption(thing, actor, pawn, EMDefOf.EM_Lucilactin);
-		if (lucilactin != null) yield return lucilactin;
-	}
+        FloatMenuOption prolactin = TryCreateInjectOption(thing, actor, pawn, EMDefOf.EM_Prolactin);
+        if (prolactin != null) yield return prolactin;
+        FloatMenuOption lucilactin = TryCreateInjectOption(thing, actor, pawn, EMDefOf.EM_Lucilactin);
+        if (lucilactin != null) yield return lucilactin;
+    }
 
-	private static FloatMenuOption TryCreateInjectOption(Thing thing, Pawn actor, Pawn target, ThingDef drugDef)
-	{
-		if (drugDef == null) return null;
-		Thing found = FindInjectDrug(actor, drugDef);
-		if (found == null) return null;
-		Thing snapshot = found;
-		return new FloatMenuOption(Lang.GiveTo(drugDef.label, thing.LabelShort), delegate
-		{
-			Thing chosen = FindInjectDrug(actor, drugDef) ?? snapshot;
-			if (chosen == null) return;
-			Job job = JobMaker.MakeJob(EMDefOf.EM_InjectLactatingDrug, chosen, target);
-			job.count = 1;
-			actor.jobs.TryTakeOrderedJob(job);
-		}, drugDef);
-	}
+    private static FloatMenuOption TryCreateInjectOption(Thing thing, Pawn actor, Pawn target, ThingDef drugDef)
+    {
+        if (drugDef == null) return null;
+        Thing found = FindInjectDrug(actor, drugDef);
+        if (found == null) return null;
+        Thing snapshot = found;
+        return new FloatMenuOption(Lang.GiveTo(drugDef.label, thing.LabelShort), delegate
+        {
+            Thing chosen = FindInjectDrug(actor, drugDef) ?? snapshot;
+            if (chosen == null) return;
+            Job job = JobMaker.MakeJob(EMDefOf.EM_InjectLactatingDrug, chosen, target);
+            job.count = 1;
+            actor.jobs.TryTakeOrderedJob(job);
+        }, drugDef);
+    }
 
-	internal static IEnumerable<FloatMenuOption> BreastfeedMenuOptions(this Thing thing, Pawn actor)
-	{
-		Pawn pawn = thing as Pawn ?? (thing as Building_HoldingPlatform)?.HeldPawn;
-		if (pawn == null) { yield break; }
-		// 右键哺乳：产主自钥（或未锁）；未开锁扣池仍由 DrainForConsume 兜底，派工带开锁 toil
-		if (actor.CanBreastfeedNow(pawn, out _)
-			&& BreastAccess.Can(BreastAccessKind.BreastfeedSelf, actor, actor, out _))
-		{
-			yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(Lang.Join(Lang.Breastfeed, pawn.LabelShort), delegate
-				{
-					actor.jobs.TryTakeOrderedJob(new Job(EMDefOf.EM_ForcedBreastfeed, pawn) { count = 1 });
-				}, actor.MilkDef()), actor, pawn);
-		}
-		string suckleText = Lang.Join(ThingDefOf.Beer.ingestible.ingestCommandString.Replace("{0}", "SomeonesRoom".Translate().Replace("{PAWN_labelShort}", pawn.LabelShort).Replace("{1}", Lang.Milk)));
-		// 主动吸奶：拒挤另拦；名单可被持钥强行跳过；锁具走 CanReachBreasts
-		bool keyOverride = BreastAccess.WearerHasAccessGate(pawn)
-			&& BreastAccess.CanReachBreasts(actor, pawn, out _);
-		if (!LactationSocialHelper.IsRefusingMilking(pawn)
-			&& pawn.CanBreastfeedNow(actor, out _, ignoreSucklerList: keyOverride)
-			&& BreastAccess.CanReachBreasts(actor, pawn, out _))
-		{
-			yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(suckleText, delegate
-			{
-				actor.jobs.TryTakeOrderedJob(new Job(EMDefOf.EM_ActiveSuckle, pawn) { count = 1 });
-			}, actor.MilkDef()), actor, pawn);
-		}
-	}
+    internal static IEnumerable<FloatMenuOption> BreastfeedMenuOptions(this Thing thing, Pawn actor)
+    {
+        Pawn pawn = thing as Pawn ?? (thing as Building_HoldingPlatform)?.HeldPawn;
+        if (pawn == null) { yield break; }
+        // 右键哺乳：产主自钥（或未锁）；未开锁扣池仍由 DrainForConsume 兜底，派工带开锁 toil
+        if (actor.CanBreastfeedNow(pawn, out _)
+            && BreastAccess.Can(BreastAccessKind.BreastfeedSelf, actor, actor, out _))
+        {
+            yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(Lang.Join(Lang.Breastfeed, pawn.LabelShort), delegate
+                {
+                    actor.jobs.TryTakeOrderedJob(new Job(EMDefOf.EM_ForcedBreastfeed, pawn) { count = 1 });
+                }, actor.MilkDef()), actor, pawn);
+        }
+        string suckleText = Lang.Join(ThingDefOf.Beer.ingestible.ingestCommandString.Replace("{0}", "SomeonesRoom".Translate().Replace("{PAWN_labelShort}", pawn.LabelShort).Replace("{1}", Lang.Milk)));
+        // 主动吸奶：拒挤另拦；名单可被持钥强行跳过；锁具走 CanReachBreasts
+        bool keyOverride = BreastAccess.WearerHasAccessGate(pawn)
+            && BreastAccess.CanReachBreasts(actor, pawn, out _);
+        if (!LactationSocialHelper.IsRefusingMilking(pawn)
+            && pawn.CanBreastfeedNow(actor, out _, ignoreSucklerList: keyOverride)
+            && BreastAccess.CanReachBreasts(actor, pawn, out _))
+        {
+            yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(suckleText, delegate
+            {
+                actor.jobs.TryTakeOrderedJob(new Job(EMDefOf.EM_ActiveSuckle, pawn) { count = 1 });
+            }, actor.MilkDef()), actor, pawn);
+        }
+    }
 }

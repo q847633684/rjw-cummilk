@@ -17,96 +17,96 @@ namespace MilkCum.Core;
 /// </summary>
 public static class PatchBootstrap
 {
-	public static void ApplyAll(Harmony harmony)
-	{
-		if (harmony == null) return;
+    public static void ApplyAll(Harmony harmony)
+    {
+        if (harmony == null) return;
 
-		// 1) PackageIdAlias 已在 EqualMilkingMod 构造期 ApplyEarly
+        // 1) PackageIdAlias 已在 EqualMilkingMod 构造期 ApplyEarly
 
-		// 2) Core Milk：[HarmonyPatch] 属性类（含 Comps 内嵌补丁；跳过需手动挂的 CompMilkable_Patch）
-		ApplyNamespaceBounded(harmony, typeof(EqualMilking).Assembly,
-			ns => ns == "MilkCum.Milk.HarmonyPatches"
-				|| ns.StartsWith("MilkCum.Milk.HarmonyPatches.")
-				|| ns == "MilkCum.Milk.Comps"
-				|| ns.StartsWith("MilkCum.Milk.Comps."),
-			skip: new HashSet<Type> { typeof(CompMilkable_Patch) });
+        // 2) Core Milk：[HarmonyPatch] 属性类（含 Comps 内嵌补丁；跳过需手动挂的 CompMilkable_Patch）
+        ApplyNamespaceBounded(harmony, typeof(EqualMilking).Assembly,
+            ns => ns == "MilkCum.Milk.HarmonyPatches"
+                || ns.StartsWith("MilkCum.Milk.HarmonyPatches.")
+                || ns == "MilkCum.Milk.Comps"
+                || ns.StartsWith("MilkCum.Milk.Comps."),
+            skip: new HashSet<Type> { typeof(CompMilkable_Patch) });
 
-		CompMilkable_Patch.ApplyPatches(harmony);
-		JobDriver_Ingest_MilkProductCheck.ApplyOptionalPatches(harmony);
-		ProlactinAddictionPatch.ApplyIfPossible(harmony);
+        CompMilkable_Patch.ApplyPatches(harmony);
+        JobDriver_Ingest_MilkProductCheck.ApplyOptionalPatches(harmony);
+        ProlactinAddictionPatch.ApplyIfPossible(harmony);
 
-		// 3) Cumpilation（历史命名空间 Cumpilation.*，Def 类名依赖；目录在 MilkCum/Cumpilation）
-		ApplyNamespaceBounded(harmony, typeof(EqualMilking).Assembly,
-			ns => ns == "Cumpilation" || ns.StartsWith("Cumpilation."));
-		try
-		{
-			CumpilationIntegration.ApplyPatches(harmony);
-		}
-		catch (Exception ex)
-		{
-			Log.Error($"[MilkCum] CumpilationIntegration.ApplyPatches failed (mod continues): {ex.Message}");
-		}
+        // 3) Cumpilation（历史命名空间 Cumpilation.*，Def 类名依赖；目录在 MilkCum/Cumpilation）
+        ApplyNamespaceBounded(harmony, typeof(EqualMilking).Assembly,
+            ns => ns == "Cumpilation" || ns.StartsWith("Cumpilation."));
+        try
+        {
+            CumpilationIntegration.ApplyPatches(harmony);
+        }
+        catch (Exception ex)
+        {
+            Log.Error($"[MilkCum] CumpilationIntegration.ApplyPatches failed (mod continues): {ex.Message}");
+        }
 
-		// 4) Compat（属性补丁 + 显式 Apply）
-		ApplyNamespaceBounded(harmony, typeof(EqualMilking).Assembly,
-			ns => ns == "MilkCum.Compat" || ns.StartsWith("MilkCum.Compat."));
-		MenstruationCompat.ApplyPatches(harmony);
-		VmeCompat.ApplyPatches(harmony);
+        // 4) Compat（属性补丁 + 显式 Apply）
+        ApplyNamespaceBounded(harmony, typeof(EqualMilking).Assembly,
+            ns => ns == "MilkCum.Compat" || ns.StartsWith("MilkCum.Compat."));
+        MenstruationCompat.ApplyPatches(harmony);
+        VmeCompat.ApplyPatches(harmony);
 
-		// 5) RJW（含需挂的类型；统一用主 Harmony id）
-		RjwPatchBootstrap.Apply(harmony);
+        // 5) RJW（含需挂的类型；统一用主 Harmony id）
+        RjwPatchBootstrap.Apply(harmony);
 
-		// 6) ACI（仅 Biotech）
-		if (ModsConfig.BiotechActive)
-			AciPatchBootstrap.Apply(harmony);
+        // 6) ACI（仅 Biotech）
+        if (ModsConfig.BiotechActive)
+            AciPatchBootstrap.Apply(harmony);
 
-		// 7) 自检
-		HarmonyPatchSelfCheck.RunAll(harmony);
-	}
+        // 7) 自检
+        HarmonyPatchSelfCheck.RunAll(harmony);
+    }
 
-	/// <summary>仅对本程序集中匹配命名空间且带 [HarmonyPatch] 的类型做 PatchClassProcessor。</summary>
-	public static void ApplyNamespaceBounded(Harmony harmony, Assembly asm, Func<string, bool> nsMatch, HashSet<Type> skip = null)
-	{
-		Type[] types;
-		try
-		{
-			types = asm.GetTypes();
-		}
-		catch (ReflectionTypeLoadException rtle)
-		{
-			types = rtle.Types ?? Array.Empty<Type>();
-		}
+    /// <summary>仅对本程序集中匹配命名空间且带 [HarmonyPatch] 的类型做 PatchClassProcessor。</summary>
+    public static void ApplyNamespaceBounded(Harmony harmony, Assembly asm, Func<string, bool> nsMatch, HashSet<Type> skip = null)
+    {
+        Type[] types;
+        try
+        {
+            types = asm.GetTypes();
+        }
+        catch (ReflectionTypeLoadException rtle)
+        {
+            types = rtle.Types ?? Array.Empty<Type>();
+        }
 
-		foreach (Type type in types)
-		{
-			if (type == null) continue;
-			if (skip != null && skip.Contains(type)) continue;
-			string ns = type.Namespace ?? "";
-			if (!nsMatch(ns)) continue;
+        foreach (Type type in types)
+        {
+            if (type == null) continue;
+            if (skip != null && skip.Contains(type)) continue;
+            string ns = type.Namespace ?? "";
+            if (!nsMatch(ns)) continue;
 
-			bool hasHarmonyPatch;
-			try
-			{
-				hasHarmonyPatch = type.GetCustomAttributes(typeof(HarmonyPatch), false).Length > 0;
-			}
-			catch (AmbiguousMatchException)
-			{
-				hasHarmonyPatch = true;
-			}
-			if (!hasHarmonyPatch) continue;
+            bool hasHarmonyPatch;
+            try
+            {
+                hasHarmonyPatch = type.GetCustomAttributes(typeof(HarmonyPatch), false).Length > 0;
+            }
+            catch (AmbiguousMatchException)
+            {
+                hasHarmonyPatch = true;
+            }
+            if (!hasHarmonyPatch) continue;
 
-			try
-			{
-				new PatchClassProcessor(harmony, type).Patch();
-			}
-			catch (AmbiguousMatchException)
-			{
-				Log.Warning($"[MilkCum] Type {type.FullName} has multiple [HarmonyPatch] attributes; skipping auto patch for this type.");
-			}
-			catch (Exception ex)
-			{
-				Log.Error($"[MilkCum] Patch failed for {type.FullName}: {ex.Message}");
-			}
-		}
-	}
+            try
+            {
+                new PatchClassProcessor(harmony, type).Patch();
+            }
+            catch (AmbiguousMatchException)
+            {
+                Log.Warning($"[MilkCum] Type {type.FullName} has multiple [HarmonyPatch] attributes; skipping auto patch for this type.");
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"[MilkCum] Patch failed for {type.FullName}: {ex.Message}");
+            }
+        }
+    }
 }

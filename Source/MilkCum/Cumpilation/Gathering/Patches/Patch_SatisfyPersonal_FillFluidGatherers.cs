@@ -6,14 +6,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Cumpilation.Gathering
+namespace Cumpilation.Gathering;
+
+[HarmonyPatch(typeof(SexUtility), nameof(SexUtility.SatisfyPersonal))] // Actual on orgasm method
+public static class Patch_SatisfyPersonal_FillFluidGatherers
 {
-    [HarmonyPatch(typeof(SexUtility), nameof(SexUtility.SatisfyPersonal))] // Actual on orgasm method
-    public static class Patch_SatisfyPersonal_FillFluidGatherers
+    public static void Postfix(SexProps props)
     {
-        public static void Postfix(SexProps props)
-        {
-            GatheringUtility.FillFluidGatherers(props);
-        }
+        GatheringUtility.FillFluidGatherers(props);
     }
 }

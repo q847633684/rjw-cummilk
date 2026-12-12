@@ -16,38 +16,38 @@ namespace MilkCum.Milk.HarmonyPatches;
 [HarmonyPatch]
 public static class Patch_ChineseKinship_GetRelationsString
 {
-	static FieldInfo _otherPawnField;
-	static FieldInfo _relationsField;
+    static FieldInfo _otherPawnField;
+    static FieldInfo _relationsField;
 
-	static MethodBase TargetMethod() =>
-		AccessTools.Method(typeof(SocialCardUtility), "GetRelationsString");
+    static MethodBase TargetMethod() =>
+        AccessTools.Method(typeof(SocialCardUtility), "GetRelationsString");
 
-	/// <summary>中式精细称谓；无论语言均附加乳母/乳兄弟姐妹标签。</summary>
-	public static void Postfix(object entry, Pawn selPawnForSocialInfo, ref string __result)
-	{
-		if (entry == null || selPawnForSocialInfo == null)
-			return;
+    /// <summary>中式精细称谓；无论语言均附加乳母/乳兄弟姐妹标签。</summary>
+    public static void Postfix(object entry, Pawn selPawnForSocialInfo, ref string __result)
+    {
+        if (entry == null || selPawnForSocialInfo == null)
+            return;
 
-		EnsureFields(entry.GetType());
-		if (_otherPawnField == null || _relationsField == null)
-			return;
+        EnsureFields(entry.GetType());
+        if (_otherPawnField == null || _relationsField == null)
+            return;
 
-		Pawn other = _otherPawnField.GetValue(entry) as Pawn;
-		var relations = _relationsField.GetValue(entry) as List<PawnRelationDef>;
-		if (other == null)
-			return;
+        Pawn other = _otherPawnField.GetValue(entry) as Pawn;
+        var relations = _relationsField.GetValue(entry) as List<PawnRelationDef>;
+        if (other == null)
+            return;
 
-		if (ChineseKinshipHelper.ShouldApply && relations != null && relations.Count > 0)
-			__result = ChineseKinshipHelper.FormatRelationsString(selPawnForSocialInfo, other, relations, __result);
-		else
-			__result = ChineseKinshipHelper.AppendMilkKinshipLabels(selPawnForSocialInfo, other, __result);
-	}
+        if (ChineseKinshipHelper.ShouldApply && relations != null && relations.Count > 0)
+            __result = ChineseKinshipHelper.FormatRelationsString(selPawnForSocialInfo, other, relations, __result);
+        else
+            __result = ChineseKinshipHelper.AppendMilkKinshipLabels(selPawnForSocialInfo, other, __result);
+    }
 
-	static void EnsureFields(System.Type entryType)
-	{
-		if (_otherPawnField != null && _relationsField != null)
-			return;
-		_otherPawnField = AccessTools.Field(entryType, "otherPawn");
-		_relationsField = AccessTools.Field(entryType, "relations");
-	}
+    static void EnsureFields(System.Type entryType)
+    {
+        if (_otherPawnField != null && _relationsField != null)
+            return;
+        _otherPawnField = AccessTools.Field(entryType, "otherPawn");
+        _relationsField = AccessTools.Field(entryType, "relations");
+    }
 }

@@ -1,11 +1,11 @@
-﻿namespace MilkCum.ACI.Core.Strings;
+namespace MilkCum.ACI.Core.Strings;
 
 public enum NotificationStringKey
 {
-	StrongBloodNotificationTitle,
-	StrongBloodNotificationText,
-	InbredNotificationTitle,
-	InbredNotificationText,
-	LegacyNotificationTitle,
-	LegacyNotificationText
+    StrongBloodNotificationTitle,
+    StrongBloodNotificationText,
+    InbredNotificationTitle,
+    InbredNotificationText,
+    LegacyNotificationTitle,
+    LegacyNotificationText
 }

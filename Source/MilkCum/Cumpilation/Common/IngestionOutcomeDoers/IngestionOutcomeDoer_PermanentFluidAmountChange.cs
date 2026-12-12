@@ -7,21 +7,20 @@ using System.Text;
 using System.Threading.Tasks;
 using Verse;
 
-namespace Cumpilation.Common
+namespace Cumpilation.Common;
+
+public class IngestionOutcomeDoer_PermanentFluidAmountChange : IngestionOutcomeDoer_PartTargetting
 {
-    public class IngestionOutcomeDoer_PermanentFluidAmountChange : IngestionOutcomeDoer_PartTargetting
+    float multiplier = 1.0f;
+
+    protected override void DoIngestionOutcomeSpecial(Pawn pawn, Thing ingested, int ingestedCount)
     {
-        float multiplier = 1.0f;
+        if (pawn == null) return;
+        ModLog.Debug($"{pawn} is consuming {ingestedCount} counts of {ingested}");
 
-        protected override void DoIngestionOutcomeSpecial(Pawn pawn, Thing ingested, int ingestedCount)
-        {
-            if (pawn == null) return;
-            ModLog.Debug($"{pawn} is consuming {ingestedCount} counts of {ingested}");
-
-            foreach (ISexPartHediff part in GetSexPartHediffs(pawn)){
-                part.GetPartComp().partFluidMultiplier *= multiplier;
-            }
-
+        foreach (ISexPartHediff part in GetSexPartHediffs(pawn)){
+            part.GetPartComp().partFluidMultiplier *= multiplier;
         }
+
     }
 }

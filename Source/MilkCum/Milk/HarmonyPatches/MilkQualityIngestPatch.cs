@@ -11,12 +11,12 @@ namespace MilkCum.Milk.HarmonyPatches;
 [HarmonyPatch(typeof(Thing), nameof(Thing.Ingested))]
 public static class MilkQualityIngestPatch
 {
-	[HarmonyPostfix]
-	public static void Postfix(Thing __instance, Pawn ingester)
-	{
-		if (ingester == null || __instance == null) return;
-		IdeoCompat.NotifyIngestedHumanMilkProduct(ingester, __instance);
-		MilkQualityHelper.ApplyIngestThoughtsFromThing(ingester, __instance);
-		DubsBadHygieneCompat.RestoreThirstFromMilkIngest(ingester, __instance);
-	}
+    [HarmonyPostfix]
+    public static void Postfix(Thing __instance, Pawn ingester)
+    {
+        if (ingester == null || __instance == null) return;
+        IdeoCompat.NotifyIngestedHumanMilkProduct(ingester, __instance);
+        MilkQualityHelper.ApplyIngestThoughtsFromThing(ingester, __instance);
+        DubsBadHygieneCompat.RestoreThirstFromMilkIngest(ingester, __instance);
+    }
 }

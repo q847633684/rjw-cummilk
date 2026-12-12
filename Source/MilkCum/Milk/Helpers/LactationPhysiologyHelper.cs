@@ -14,295 +14,295 @@ namespace MilkCum.Milk.Helpers;
 /// </summary>
 public static class LactationPhysiologyHelper
 {
-	public const int ColostrumDurationTicks = 3 * 60000;
-	public const float ColostrumQualityFloor = 0.85f;
-	public const int ColostrumImmunityDays = 3;
+    public const int ColostrumDurationTicks = 3 * 60000;
+    public const float ColostrumQualityFloor = 0.85f;
+    public const int ColostrumImmunityDays = 3;
 
-	static readonly string[] DepressantHediffNames =
-	{
-		"AlcoholHigh", "Hangover", "SmokeleafHigh", "PsychiteWithdrawal", "GoJuiceHigh"
-	};
+    static readonly string[] DepressantHediffNames =
+    {
+        "AlcoholHigh", "Hangover", "SmokeleafHigh", "PsychiteWithdrawal", "GoJuiceHigh"
+    };
 
-	static List<HediffDef> _depressantDefs;
-	static bool _depressantsResolved;
-	static HediffDef _cumstuffedDef;
-	static bool _cumstuffedResolved;
-	static ThoughtDef _ateLavishMeal;
-	static bool _ateLavishResolved;
+    static List<HediffDef> _depressantDefs;
+    static bool _depressantsResolved;
+    static HediffDef _cumstuffedDef;
+    static bool _cumstuffedResolved;
+    static ThoughtDef _ateLavishMeal;
+    static bool _ateLavishResolved;
 
-	public static bool IsInColostrumPeriod(CompEquallyMilkable milk)
-	{
-		if (milk == null || milk.lactationBirthTick < 0) return false;
-		return Find.TickManager.TicksGame - milk.lactationBirthTick < ColostrumDurationTicks;
-	}
+    public static bool IsInColostrumPeriod(CompEquallyMilkable milk)
+    {
+        if (milk == null || milk.lactationBirthTick < 0) return false;
+        return Find.TickManager.TicksGame - milk.lactationBirthTick < ColostrumDurationTicks;
+    }
 
-	public static void NotifyBirthLactation(Pawn mother)
-	{
-		var milk = mother?.CompEquallyMilkable();
-		if (milk == null) return;
-		milk.lactationBirthTick = Find.TickManager.TicksGame;
-		milk.weaningFactor = 1f;
-		milk.undrainedDayAccum = 0f;
-		milk.gentleReliefDayAccum = 0f;
-		milk.hardEngorgeDayAccum = 0f;
-	}
+    public static void NotifyBirthLactation(Pawn mother)
+    {
+        var milk = mother?.CompEquallyMilkable();
+        if (milk == null) return;
+        milk.lactationBirthTick = Find.TickManager.TicksGame;
+        milk.weaningFactor = 1f;
+        milk.undrainedDayAccum = 0f;
+        milk.gentleReliefDayAccum = 0f;
+        milk.hardEngorgeDayAccum = 0f;
+    }
 
-	/// <summary>流速外乘：退奶衰减 × 应激抑制 ×（可选）Cum 促泌乳 × 便携泵空吸促泌。</summary>
-	public static float GetFlowMultiplier(Pawn pawn, CompEquallyMilkable milk)
-	{
-		if (pawn == null || milk == null) return 1f;
-		float m = Mathf.Clamp(milk.weaningFactor, 0.05f, 1f);
-		m *= StressFlowMult(milk);
-		if (EqualMilkingSettings.enableCumMilkPhysiologyLoop)
-			m *= CumflationFlowMult(pawn);
-		m = Mathf.Clamp(m, 0.05f, 1.5f);
-		// 泵开着空吸：在钳制后再乘，允许略超 1.5
-		if (milk.PortablePumpStimActive)
-			m = Mathf.Min(2f, m * Comp_PortableBreastPump.EmptySuckFlowMult);
-		return m;
-	}
+    /// <summary>流速外乘：退奶衰减 × 应激抑制 ×（可选）Cum 促泌乳 × 便携泵空吸促泌。</summary>
+    public static float GetFlowMultiplier(Pawn pawn, CompEquallyMilkable milk)
+    {
+        if (pawn == null || milk == null) return 1f;
+        float m = Mathf.Clamp(milk.weaningFactor, 0.05f, 1f);
+        m *= StressFlowMult(milk);
+        if (EqualMilkingSettings.enableCumMilkPhysiologyLoop)
+            m *= CumflationFlowMult(pawn);
+        m = Mathf.Clamp(m, 0.05f, 1.5f);
+        // 泵开着空吸：在钳制后再乘，允许略超 1.5
+        if (milk.PortablePumpStimActive)
+            m = Mathf.Min(2f, m * Comp_PortableBreastPump.EmptySuckFlowMult);
+        return m;
+    }
 
-	/// <summary>喷乳刺激外乘：应激压低、Cum 抬高。</summary>
-	public static float GetLetdownStimulusMultiplier(Pawn pawn, CompEquallyMilkable milk)
-	{
-		float m = 1f;
-		if (milk != null)
-			m *= StressLetdownMult(milk);
-		if (EqualMilkingSettings.enableCumMilkPhysiologyLoop && pawn != null)
-			m *= CumflationLetdownMult(pawn);
-		return Mathf.Clamp(m, 0.25f, 1.75f);
-	}
+    /// <summary>喷乳刺激外乘：应激压低、Cum 抬高。</summary>
+    public static float GetLetdownStimulusMultiplier(Pawn pawn, CompEquallyMilkable milk)
+    {
+        float m = 1f;
+        if (milk != null)
+            m *= StressLetdownMult(milk);
+        if (EqualMilkingSettings.enableCumMilkPhysiologyLoop && pawn != null)
+            m *= CumflationLetdownMult(pawn);
+        return Mathf.Clamp(m, 0.25f, 1.75f);
+    }
 
-	/// <summary>质量加法修正（再 Clamp01）；初乳保底在盖章侧处理。</summary>
-	public static float GetQualityOffset(Pawn pawn)
-	{
-		if (pawn == null) return 0f;
-		float o = 0f;
-		float mood = pawn.needs?.mood?.CurLevelPercentage ?? 0.5f;
-		float rest = pawn.needs?.rest?.CurLevelPercentage ?? 0.5f;
-		if (mood >= 0.7f && rest >= 0.55f)
-			o += 0.08f;
-		else if (mood < 0.25f)
-			o -= 0.1f;
-		var memories = pawn.needs?.mood?.thoughts?.memories;
-		var lavish = AteLavishMealDef();
-		if (memories != null && lavish != null && memories.GetFirstMemoryOfDef(lavish) != null)
-			o += 0.05f;
-		if (HasDepressantEffect(pawn))
-			o -= 0.12f;
-		return o;
-	}
+    /// <summary>质量加法修正（再 Clamp01）；初乳保底在盖章侧处理。</summary>
+    public static float GetQualityOffset(Pawn pawn)
+    {
+        if (pawn == null) return 0f;
+        float o = 0f;
+        float mood = pawn.needs?.mood?.CurLevelPercentage ?? 0.5f;
+        float rest = pawn.needs?.rest?.CurLevelPercentage ?? 0.5f;
+        if (mood >= 0.7f && rest >= 0.55f)
+            o += 0.08f;
+        else if (mood < 0.25f)
+            o -= 0.1f;
+        var memories = pawn.needs?.mood?.thoughts?.memories;
+        var lavish = AteLavishMealDef();
+        if (memories != null && lavish != null && memories.GetFirstMemoryOfDef(lavish) != null)
+            o += 0.05f;
+        if (HasDepressantEffect(pawn))
+            o -= 0.12f;
+        return o;
+    }
 
-	/// <param name="force">缓冲期已采到初乳时跨窗产出仍盖章；品质保底仍不抬劣质。</param>
-	public static void ApplyColostrumStamp(CompShowProducer show, CompEquallyMilkable milk, bool force = false)
-	{
-		if (show == null || milk == null) return;
-		if (!force && !IsInColostrumPeriod(milk)) return;
-		show.isColostrum = true;
-		if (!EqualMilkingSettings.enableMilkQuality) return;
-		// 乳腺炎等劣质不得被抬成优质初乳
-		if (show.milkQuality >= 0f && MilkQualityHelper.IsPoor(show.milkQuality)) return;
-		show.milkQuality = Mathf.Max(show.milkQuality < 0f ? ColostrumQualityFloor : show.milkQuality, ColostrumQualityFloor);
-	}
+    /// <param name="force">缓冲期已采到初乳时跨窗产出仍盖章；品质保底仍不抬劣质。</param>
+    public static void ApplyColostrumStamp(CompShowProducer show, CompEquallyMilkable milk, bool force = false)
+    {
+        if (show == null || milk == null) return;
+        if (!force && !IsInColostrumPeriod(milk)) return;
+        show.isColostrum = true;
+        if (!EqualMilkingSettings.enableMilkQuality) return;
+        // 乳腺炎等劣质不得被抬成优质初乳
+        if (show.milkQuality >= 0f && MilkQualityHelper.IsPoor(show.milkQuality)) return;
+        show.milkQuality = Mathf.Max(show.milkQuality < 0f ? ColostrumQualityFloor : show.milkQuality, ColostrumQualityFloor);
+    }
 
-	public static void TryGiveColostrumImmunity(Pawn consumer, bool fromColostrum)
-	{
-		if (!fromColostrum || consumer?.health?.hediffSet == null) return;
-		if (!consumer.DevelopmentalStage.Baby() && !consumer.DevelopmentalStage.Child()) return;
-		if (EMDefOf.EM_ColostrumImmunity == null) return;
-		var h = consumer.health.GetOrAddHediff(EMDefOf.EM_ColostrumImmunity);
-		if (h == null) return;
-		h.Severity = 1f;
-		var disappears = h.TryGetComp<HediffComp_Disappears>();
-		if (disappears != null)
-			disappears.ticksToDisappear = ColostrumImmunityDays * 60000;
-	}
+    public static void TryGiveColostrumImmunity(Pawn consumer, bool fromColostrum)
+    {
+        if (!fromColostrum || consumer?.health?.hediffSet == null) return;
+        if (!consumer.DevelopmentalStage.Baby() && !consumer.DevelopmentalStage.Child()) return;
+        if (EMDefOf.EM_ColostrumImmunity == null) return;
+        var h = consumer.health.GetOrAddHediff(EMDefOf.EM_ColostrumImmunity);
+        if (h == null) return;
+        h.Severity = 1f;
+        var disappears = h.TryGetComp<HediffComp_Disappears>();
+        if (disappears != null)
+            disappears.ticksToDisappear = ColostrumImmunityDays * 60000;
+    }
 
-	/// <summary>每池更新步进调用（约 60 tick）。</summary>
-	public static void Tick(CompEquallyMilkable milk, int deltaTicks)
-	{
-		if (milk?.parent is not Pawn p || deltaTicks <= 0) return;
-		float days = deltaTicks / 60000f;
-		UpdateStress(milk, p, days);
-		UpdateWeaningAndEngorge(milk, p, days);
-		if (EqualMilkingSettings.enableCumMilkPhysiologyLoop)
-			TickHighPressureLust(milk, p, days);
-	}
+    /// <summary>每池更新步进调用（约 60 tick）。</summary>
+    public static void Tick(CompEquallyMilkable milk, int deltaTicks)
+    {
+        if (milk?.parent is not Pawn p || deltaTicks <= 0) return;
+        float days = deltaTicks / 60000f;
+        UpdateStress(milk, p, days);
+        UpdateWeaningAndEngorge(milk, p, days);
+        if (EqualMilkingSettings.enableCumMilkPhysiologyLoop)
+            TickHighPressureLust(milk, p, days);
+    }
 
-	public static void NotifyGatherIntensity(CompEquallyMilkable milk, MilkingIntensityMode mode, float drainedRatio)
-	{
-		if (milk == null) return;
-		milk.lastGatherWasGentle = mode == MilkingIntensityMode.Gentle;
-		if (drainedRatio >= 0.35f)
-		{
-			milk.undrainedDayAccum = Mathf.Max(0f, milk.undrainedDayAccum - 1.5f);
-			milk.hardEngorgeDayAccum = 0f;
-			if (mode != MilkingIntensityMode.Gentle)
-				milk.weaningFactor = Mathf.Min(1f, milk.weaningFactor + 0.05f);
-		}
-	}
+    public static void NotifyGatherIntensity(CompEquallyMilkable milk, MilkingIntensityMode mode, float drainedRatio)
+    {
+        if (milk == null) return;
+        milk.lastGatherWasGentle = mode == MilkingIntensityMode.Gentle;
+        if (drainedRatio >= 0.35f)
+        {
+            milk.undrainedDayAccum = Mathf.Max(0f, milk.undrainedDayAccum - 1.5f);
+            milk.hardEngorgeDayAccum = 0f;
+            if (mode != MilkingIntensityMode.Gentle)
+                milk.weaningFactor = Mathf.Min(1f, milk.weaningFactor + 0.05f);
+        }
+    }
 
-	static void UpdateStress(CompEquallyMilkable milk, Pawn p, float days)
-	{
-		bool stressed = false;
-		if (p.Drafted && p.IsFighting()) stressed = true;
-		float mood = p.needs?.mood?.CurLevelPercentage ?? 0.5f;
-		if (mood < 0.2f) stressed = true;
-		if (p.MentalState != null) stressed = true;
-		if (p.health?.hediffSet != null && p.health.hediffSet.PainTotal >= 0.4f) stressed = true;
+    static void UpdateStress(CompEquallyMilkable milk, Pawn p, float days)
+    {
+        bool stressed = false;
+        if (p.Drafted && p.IsFighting()) stressed = true;
+        float mood = p.needs?.mood?.CurLevelPercentage ?? 0.5f;
+        if (mood < 0.2f) stressed = true;
+        if (p.MentalState != null) stressed = true;
+        if (p.health?.hediffSet != null && p.health.hediffSet.PainTotal >= 0.4f) stressed = true;
 
-		if (stressed)
-			milk.combatStress = Mathf.Min(1f, milk.combatStress + days * 2.5f);
-		else
-		{
-			bool comfort = p.InBed() || (p.GetRoom()?.PsychologicallyOutdoors == false && mood >= 0.45f);
-			float decay = comfort ? 1.8f : 0.6f;
-			Pawn partner = p.relations?.GetFirstDirectRelationPawn(PawnRelationDefOf.Spouse)
-				?? p.relations?.GetFirstDirectRelationPawn(PawnRelationDefOf.Lover);
-			if (partner != null && p.Map != null && partner.Map == p.Map)
-				decay += 0.4f;
-			var memories = p.needs?.mood?.thoughts?.memories;
-			if (memories != null && ThoughtDefOf.GotSomeLovin != null
-				&& memories.GetFirstMemoryOfDef(ThoughtDefOf.GotSomeLovin) != null)
-				decay += 1.2f;
-			milk.combatStress = Mathf.Max(0f, milk.combatStress - days * decay);
-		}
-	}
+        if (stressed)
+            milk.combatStress = Mathf.Min(1f, milk.combatStress + days * 2.5f);
+        else
+        {
+            bool comfort = p.InBed() || (p.GetRoom()?.PsychologicallyOutdoors == false && mood >= 0.45f);
+            float decay = comfort ? 1.8f : 0.6f;
+            Pawn partner = p.relations?.GetFirstDirectRelationPawn(PawnRelationDefOf.Spouse)
+                ?? p.relations?.GetFirstDirectRelationPawn(PawnRelationDefOf.Lover);
+            if (partner != null && p.Map != null && partner.Map == p.Map)
+                decay += 0.4f;
+            var memories = p.needs?.mood?.thoughts?.memories;
+            if (memories != null && ThoughtDefOf.GotSomeLovin != null
+                && memories.GetFirstMemoryOfDef(ThoughtDefOf.GotSomeLovin) != null)
+                decay += 1.2f;
+            milk.combatStress = Mathf.Max(0f, milk.combatStress - days * decay);
+        }
+    }
 
-	static void UpdateWeaningAndEngorge(CompEquallyMilkable milk, Pawn p, float days)
-	{
-		float maxF = Mathf.Max(0.01f, milk.maxFullness);
-		float fill = milk.Fullness / maxF;
-		bool high = fill >= 0.85f;
-		bool gentlePath = TissueAdaptationExternalMods.WearingBreastBinding(p) || milk.lastGatherWasGentle;
+    static void UpdateWeaningAndEngorge(CompEquallyMilkable milk, Pawn p, float days)
+    {
+        float maxF = Mathf.Max(0.01f, milk.maxFullness);
+        float fill = milk.Fullness / maxF;
+        bool high = fill >= 0.85f;
+        bool gentlePath = TissueAdaptationExternalMods.WearingBreastBinding(p) || milk.lastGatherWasGentle;
 
-		if (high)
-		{
-			milk.undrainedDayAccum += days;
-			if (gentlePath)
-			{
-				milk.gentleReliefDayAccum += days;
-				milk.hardEngorgeDayAccum = Mathf.Max(0f, milk.hardEngorgeDayAccum - days);
-				// 温和减压 + 未充分排空：逐日平滑退奶
-				if (milk.undrainedDayAccum >= 1f)
-					milk.weaningFactor = Mathf.Max(0.05f, milk.weaningFactor - days * 0.2f);
-			}
-			else
-			{
-				milk.hardEngorgeDayAccum += days;
-				milk.gentleReliefDayAccum = Mathf.Max(0f, milk.gentleReliefDayAccum - days * 0.5f);
-				// 硬憋约第 0.5～2 日：抬炎症；其后不再叠加脉冲（胀痛靠满池/Engorged）
-				if (milk.hardEngorgeDayAccum >= 0.5f && milk.hardEngorgeDayAccum <= 2f
-					&& EqualMilkingSettings.enableInflammationModel)
-				{
-					var lact = p.LactatingHediffComp();
-					lact?.AddInflammationPulse(0.008f * days);
-				}
-				// 常驻淤积退奶（硬憋路径）
-				if (milk.undrainedDayAccum >= 1f)
-					milk.weaningFactor = Mathf.Max(0.05f, milk.weaningFactor - days * 0.12f);
-			}
-		}
-		else if (fill < 0.5f)
-		{
-			milk.undrainedDayAccum = Mathf.Max(0f, milk.undrainedDayAccum - days * 2f);
-			milk.hardEngorgeDayAccum = Mathf.Max(0f, milk.hardEngorgeDayAccum - days * 2f);
-		}
+        if (high)
+        {
+            milk.undrainedDayAccum += days;
+            if (gentlePath)
+            {
+                milk.gentleReliefDayAccum += days;
+                milk.hardEngorgeDayAccum = Mathf.Max(0f, milk.hardEngorgeDayAccum - days);
+                // 温和减压 + 未充分排空：逐日平滑退奶
+                if (milk.undrainedDayAccum >= 1f)
+                    milk.weaningFactor = Mathf.Max(0.05f, milk.weaningFactor - days * 0.2f);
+            }
+            else
+            {
+                milk.hardEngorgeDayAccum += days;
+                milk.gentleReliefDayAccum = Mathf.Max(0f, milk.gentleReliefDayAccum - days * 0.5f);
+                // 硬憋约第 0.5～2 日：抬炎症；其后不再叠加脉冲（胀痛靠满池/Engorged）
+                if (milk.hardEngorgeDayAccum >= 0.5f && milk.hardEngorgeDayAccum <= 2f
+                    && EqualMilkingSettings.enableInflammationModel)
+                {
+                    var lact = p.LactatingHediffComp();
+                    lact?.AddInflammationPulse(0.008f * days);
+                }
+                // 常驻淤积退奶（硬憋路径）
+                if (milk.undrainedDayAccum >= 1f)
+                    milk.weaningFactor = Mathf.Max(0.05f, milk.weaningFactor - days * 0.12f);
+            }
+        }
+        else if (fill < 0.5f)
+        {
+            milk.undrainedDayAccum = Mathf.Max(0f, milk.undrainedDayAccum - days * 2f);
+            milk.hardEngorgeDayAccum = Mathf.Max(0f, milk.hardEngorgeDayAccum - days * 2f);
+        }
 
-		// 泵开着 / 高 S：仅未涨满淤积时恢复，避免与 fill≥0.85 退奶同 tick 打架
-		float suckS = p.LactatingHediffComp()?.SuckStimulusLevel ?? 0f;
-		if ((milk.PortablePumpStimActive || suckS >= 0.5f) && fill < 0.85f)
-			milk.weaningFactor = Mathf.Min(1f, milk.weaningFactor + days * 0.15f);
-	}
+        // 泵开着 / 高 S：仅未涨满淤积时恢复，避免与 fill≥0.85 退奶同 tick 打架
+        float suckS = p.LactatingHediffComp()?.SuckStimulusLevel ?? 0f;
+        if ((milk.PortablePumpStimActive || suckS >= 0.5f) && fill < 0.85f)
+            milk.weaningFactor = Mathf.Min(1f, milk.weaningFactor + days * 0.15f);
+    }
 
-	static void TickHighPressureLust(CompEquallyMilkable milk, Pawn p, float days)
-	{
-		if (!EqualMilkingSettings.rjwLustFromNursingEnabled) return;
-		float maxF = Mathf.Max(0.01f, milk.maxFullness);
-		if (milk.Fullness / maxF <= 0.85f) return;
-		// 约每日 +0.04 性需求，按步进折算
-		RJWLustIntegration.AddSexNeed(p, 0.04f * days);
-	}
+    static void TickHighPressureLust(CompEquallyMilkable milk, Pawn p, float days)
+    {
+        if (!EqualMilkingSettings.rjwLustFromNursingEnabled) return;
+        float maxF = Mathf.Max(0.01f, milk.maxFullness);
+        if (milk.Fullness / maxF <= 0.85f) return;
+        // 约每日 +0.04 性需求，按步进折算
+        RJWLustIntegration.AddSexNeed(p, 0.04f * days);
+    }
 
-	static float StressFlowMult(CompEquallyMilkable milk) => Mathf.Lerp(1f, 0.55f, Mathf.Clamp01(milk.combatStress));
-	static float StressLetdownMult(CompEquallyMilkable milk) => Mathf.Lerp(1f, 0.4f, Mathf.Clamp01(milk.combatStress));
+    static float StressFlowMult(CompEquallyMilkable milk) => Mathf.Lerp(1f, 0.55f, Mathf.Clamp01(milk.combatStress));
+    static float StressLetdownMult(CompEquallyMilkable milk) => Mathf.Lerp(1f, 0.4f, Mathf.Clamp01(milk.combatStress));
 
-	static Hediff GetExistingCumflation(Pawn p)
-	{
-		if (p == null) return null;
-		try { return CumflationUtility.TryGetCumflationHediff(p); }
-		catch { return null; }
-	}
+    static Hediff GetExistingCumflation(Pawn p)
+    {
+        if (p == null) return null;
+        try { return CumflationUtility.TryGetCumflationHediff(p); }
+        catch { return null; }
+    }
 
-	static HediffDef CumstuffedDef()
-	{
-		if (!_cumstuffedResolved)
-		{
-			_cumstuffedResolved = true;
-			_cumstuffedDef = DefDatabase<HediffDef>.GetNamedSilentFail("Cumpilation_Cumstuffed");
-		}
-		return _cumstuffedDef;
-	}
+    static HediffDef CumstuffedDef()
+    {
+        if (!_cumstuffedResolved)
+        {
+            _cumstuffedResolved = true;
+            _cumstuffedDef = DefDatabase<HediffDef>.GetNamedSilentFail("Cumpilation_Cumstuffed");
+        }
+        return _cumstuffedDef;
+    }
 
-	static ThoughtDef AteLavishMealDef()
-	{
-		if (!_ateLavishResolved)
-		{
-			_ateLavishResolved = true;
-			_ateLavishMeal = DefDatabase<ThoughtDef>.GetNamedSilentFail("AteLavishMeal");
-		}
-		return _ateLavishMeal;
-	}
+    static ThoughtDef AteLavishMealDef()
+    {
+        if (!_ateLavishResolved)
+        {
+            _ateLavishResolved = true;
+            _ateLavishMeal = DefDatabase<ThoughtDef>.GetNamedSilentFail("AteLavishMeal");
+        }
+        return _ateLavishMeal;
+    }
 
-	static float CumAbsorptionSeverity(Pawn p)
-	{
-		float s = 0f;
-		var cumflation = GetExistingCumflation(p);
-		if (cumflation != null) s = Mathf.Max(s, cumflation.Severity);
-		var stuffedDef = CumstuffedDef();
-		if (stuffedDef != null && p?.health?.hediffSet != null)
-		{
-			var stuffed = p.health.hediffSet.GetFirstHediffOfDef(stuffedDef);
-			if (stuffed != null) s = Mathf.Max(s, stuffed.Severity);
-		}
-		return s;
-	}
+    static float CumAbsorptionSeverity(Pawn p)
+    {
+        float s = 0f;
+        var cumflation = GetExistingCumflation(p);
+        if (cumflation != null) s = Mathf.Max(s, cumflation.Severity);
+        var stuffedDef = CumstuffedDef();
+        if (stuffedDef != null && p?.health?.hediffSet != null)
+        {
+            var stuffed = p.health.hediffSet.GetFirstHediffOfDef(stuffedDef);
+            if (stuffed != null) s = Mathf.Max(s, stuffed.Severity);
+        }
+        return s;
+    }
 
-	static float CumflationFlowMult(Pawn p)
-	{
-		float s = CumAbsorptionSeverity(p);
-		if (s < 0.05f) return 1f;
-		return 1f + Mathf.Clamp01(s) * 0.2f;
-	}
+    static float CumflationFlowMult(Pawn p)
+    {
+        float s = CumAbsorptionSeverity(p);
+        if (s < 0.05f) return 1f;
+        return 1f + Mathf.Clamp01(s) * 0.2f;
+    }
 
-	static float CumflationLetdownMult(Pawn p)
-	{
-		float s = CumAbsorptionSeverity(p);
-		if (s < 0.05f) return 1f;
-		return 1f + Mathf.Clamp01(s) * 0.25f;
-	}
+    static float CumflationLetdownMult(Pawn p)
+    {
+        float s = CumAbsorptionSeverity(p);
+        if (s < 0.05f) return 1f;
+        return 1f + Mathf.Clamp01(s) * 0.25f;
+    }
 
-	static bool HasDepressantEffect(Pawn p)
-	{
-		EnsureDepressants();
-		if (_depressantDefs == null || p?.health?.hediffSet == null) return false;
-		for (int i = 0; i < _depressantDefs.Count; i++)
-		{
-			if (_depressantDefs[i] != null && p.health.hediffSet.HasHediff(_depressantDefs[i]))
-				return true;
-		}
-		return false;
-	}
+    static bool HasDepressantEffect(Pawn p)
+    {
+        EnsureDepressants();
+        if (_depressantDefs == null || p?.health?.hediffSet == null) return false;
+        for (int i = 0; i < _depressantDefs.Count; i++)
+        {
+            if (_depressantDefs[i] != null && p.health.hediffSet.HasHediff(_depressantDefs[i]))
+                return true;
+        }
+        return false;
+    }
 
-	static void EnsureDepressants()
-	{
-		if (_depressantsResolved) return;
-		_depressantsResolved = true;
-		_depressantDefs = new List<HediffDef>();
-		for (int i = 0; i < DepressantHediffNames.Length; i++)
-		{
-			var d = DefDatabase<HediffDef>.GetNamedSilentFail(DepressantHediffNames[i]);
-			if (d != null) _depressantDefs.Add(d);
-		}
-	}
+    static void EnsureDepressants()
+    {
+        if (_depressantsResolved) return;
+        _depressantsResolved = true;
+        _depressantDefs = new List<HediffDef>();
+        for (int i = 0; i < DepressantHediffNames.Length; i++)
+        {
+            var d = DefDatabase<HediffDef>.GetNamedSilentFail(DepressantHediffNames[i]);
+            if (d != null) _depressantDefs.Add(d);
+        }
+    }
 }

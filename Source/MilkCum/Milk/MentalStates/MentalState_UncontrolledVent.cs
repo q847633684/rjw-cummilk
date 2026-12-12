@@ -11,110 +11,110 @@ namespace MilkCum.Milk.MentalStates;
 /// <summary>失控泄压：冲去挤奶机或角落强行排空；锁罩时改罩内闷胀渗漏。见 记忆库/逻辑.md §12.15。</summary>
 public class MentalState_UncontrolledVent : MentalState
 {
-	bool didVent;
+    bool didVent;
 
-	public override void PreStart()
-	{
-		base.PreStart();
-		TryStartVentJob();
-	}
+    public override void PreStart()
+    {
+        base.PreStart();
+        TryStartVentJob();
+    }
 
-	public override void MentalStateTick(int delta)
-	{
-		base.MentalStateTick(delta);
-		if (!didVent && pawn.IsHashIntervalTick(60, delta))
-			TryStartVentJob();
-	}
+    public override void MentalStateTick(int delta)
+    {
+        base.MentalStateTick(delta);
+        if (!didVent && pawn.IsHashIntervalTick(60, delta))
+            TryStartVentJob();
+    }
 
-	public override void PostEnd()
-	{
-		base.PostEnd();
-		if (EMDefOf.EM_UncontrolledVentShame != null)
-			pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_UncontrolledVentShame);
-	}
+    public override void PostEnd()
+    {
+        base.PostEnd();
+        if (EMDefOf.EM_UncontrolledVentShame != null)
+            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_UncontrolledVentShame);
+    }
 
-	void TryStartVentJob()
-	{
-		if (pawn?.Map == null || didVent) return;
-		var milk = pawn.CompEquallyMilkable();
-		if (milk != null && milk.Fullness < milk.maxFullness * 0.25f)
-		{
-			didVent = true;
-			RecoverFromState();
-			return;
-		}
+    void TryStartVentJob()
+    {
+        if (pawn?.Map == null || didVent) return;
+        var milk = pawn.CompEquallyMilkable();
+        if (milk != null && milk.Fullness < milk.maxFullness * 0.25f)
+        {
+            didVent = true;
+            RecoverFromState();
+            return;
+        }
 
-		// 胸部锁：不强派挤奶，原地罩内闷胀渗漏（防失败循环）
-		if (RjwBondageHelper.IsBreastChastityLocked(pawn))
-		{
-			DoLockedBraMuffledVent();
-			return;
-		}
+        // 胸部锁：不强派挤奶，原地罩内闷胀渗漏（防失败循环）
+        if (RjwBondageHelper.IsBreastChastityLocked(pawn))
+        {
+            DoLockedBraMuffledVent();
+            return;
+        }
 
-		if (pawn.CurJobDef == JobDefOf.Milk || pawn.CurJobDef == JobDefOf.Goto)
-			return;
+        if (pawn.CurJobDef == JobDefOf.Milk || pawn.CurJobDef == JobDefOf.Goto)
+            return;
 
-		Building_Milking spot = NursingSpotHelper.FindUsableMilkingBuilding(pawn, pawn);
-		if (spot != null && pawn.CanReserveAndReach(spot, PathEndMode.OnCell, Danger.Deadly))
-		{
-			Job j = JobMaker.MakeJob(JobDefOf.Milk, pawn, spot);
-			j.expiryInterval = 8000;
-			pawn.jobs.StartJob(j, JobCondition.InterruptForced, null, false, true, null, null, false, false);
-			return;
-		}
-		IntVec3 cell = NursingSpotHelper.FindPrivateNursingSpot(pawn, null, pawn.Position);
-		if (!cell.IsValid) cell = pawn.Position;
-		if (pawn.Position != cell)
-		{
-			Job gotoJob = JobMaker.MakeJob(JobDefOf.Goto, cell);
-			gotoJob.expiryInterval = 4000;
-			pawn.jobs.StartJob(gotoJob, JobCondition.InterruptForced, null, false, true, null, null, false, false);
-			return;
-		}
-		DoManualVent();
-	}
+        Building_Milking spot = NursingSpotHelper.FindUsableMilkingBuilding(pawn, pawn);
+        if (spot != null && pawn.CanReserveAndReach(spot, PathEndMode.OnCell, Danger.Deadly))
+        {
+            Job j = JobMaker.MakeJob(JobDefOf.Milk, pawn, spot);
+            j.expiryInterval = 8000;
+            pawn.jobs.StartJob(j, JobCondition.InterruptForced, null, false, true, null, null, false, false);
+            return;
+        }
+        IntVec3 cell = NursingSpotHelper.FindPrivateNursingSpot(pawn, null, pawn.Position);
+        if (!cell.IsValid) cell = pawn.Position;
+        if (pawn.Position != cell)
+        {
+            Job gotoJob = JobMaker.MakeJob(JobDefOf.Goto, cell);
+            gotoJob.expiryInterval = 4000;
+            pawn.jobs.StartJob(gotoJob, JobCondition.InterruptForced, null, false, true, null, null, false, false);
+            return;
+        }
+        DoManualVent();
+    }
 
-	/// <summary>锁罩失控：少量渗漏泄压 + 污渍 + 闷胀 Thought，不派 Milk。</summary>
-	void DoLockedBraMuffledVent()
-	{
-		var milk = pawn.CompEquallyMilkable();
-		if (milk != null)
-		{
-			float seep = Mathf.Min(milk.Fullness, Mathf.Max(0.12f, milk.maxFullness * 0.08f));
-			if (seep > 0f)
-				milk.DrainForConsume(seep, ignoreBreastLock: true);
-		}
-		ThingDef filth = EMDefOf.EM_HumanMilkFilth
-			?? DefDatabase<ThingDef>.GetNamedSilentFail(EqualMilkingSettings.overflowFilthDefName)
-			?? ThingDefOf.Filth_Vomit;
-		if (filth != null && pawn.Map != null)
-			FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, filth, 1);
-		if (EMDefOf.EM_LockedBraVentMuffled != null)
-			pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_LockedBraVentMuffled);
-		else if (EMDefOf.EM_LockedEngorgedRestless != null)
-			pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_LockedEngorgedRestless);
-		didVent = true;
-		RecoverFromState();
-	}
+    /// <summary>锁罩失控：少量渗漏泄压 + 污渍 + 闷胀 Thought，不派 Milk。</summary>
+    void DoLockedBraMuffledVent()
+    {
+        var milk = pawn.CompEquallyMilkable();
+        if (milk != null)
+        {
+            float seep = Mathf.Min(milk.Fullness, Mathf.Max(0.12f, milk.maxFullness * 0.08f));
+            if (seep > 0f)
+                milk.DrainForConsume(seep, ignoreBreastLock: true);
+        }
+        ThingDef filth = EMDefOf.EM_HumanMilkFilth
+            ?? DefDatabase<ThingDef>.GetNamedSilentFail(EqualMilkingSettings.overflowFilthDefName)
+            ?? ThingDefOf.Filth_Vomit;
+        if (filth != null && pawn.Map != null)
+            FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, filth, 1);
+        if (EMDefOf.EM_LockedBraVentMuffled != null)
+            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_LockedBraVentMuffled);
+        else if (EMDefOf.EM_LockedEngorgedRestless != null)
+            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_LockedEngorgedRestless);
+        didVent = true;
+        RecoverFromState();
+    }
 
-	void DoManualVent()
-	{
-		var milk = pawn.CompEquallyMilkable();
-		if (milk == null) { didVent = true; return; }
-		float drain = Mathf.Min(milk.Fullness, Mathf.Max(0.5f, milk.maxFullness * 0.6f));
-		if (drain > 0f)
-		{
-			milk.DrainForConsume(drain);
-			milk.MarkGatheredNow();
-			LactationPhysiologyHelper.NotifyGatherIntensity(milk, MilkingIntensityMode.Normal,
-				drain / Mathf.Max(0.01f, milk.maxFullness));
-		}
-		ThingDef filth = EMDefOf.EM_HumanMilkFilth
-			?? DefDatabase<ThingDef>.GetNamedSilentFail(EqualMilkingSettings.overflowFilthDefName)
-			?? ThingDefOf.Filth_Vomit;
-		if (filth != null && pawn.Map != null)
-			FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, filth, 1);
-		didVent = true;
-		RecoverFromState();
-	}
+    void DoManualVent()
+    {
+        var milk = pawn.CompEquallyMilkable();
+        if (milk == null) { didVent = true; return; }
+        float drain = Mathf.Min(milk.Fullness, Mathf.Max(0.5f, milk.maxFullness * 0.6f));
+        if (drain > 0f)
+        {
+            milk.DrainForConsume(drain);
+            milk.MarkGatheredNow();
+            LactationPhysiologyHelper.NotifyGatherIntensity(milk, MilkingIntensityMode.Normal,
+                drain / Mathf.Max(0.01f, milk.maxFullness));
+        }
+        ThingDef filth = EMDefOf.EM_HumanMilkFilth
+            ?? DefDatabase<ThingDef>.GetNamedSilentFail(EqualMilkingSettings.overflowFilthDefName)
+            ?? ThingDefOf.Filth_Vomit;
+        if (filth != null && pawn.Map != null)
+            FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, filth, 1);
+        didVent = true;
+        RecoverFromState();
+    }
 }

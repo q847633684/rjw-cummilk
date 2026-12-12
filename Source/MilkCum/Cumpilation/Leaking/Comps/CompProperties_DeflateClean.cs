@@ -12,14 +12,13 @@ using RimWorld.QuestGen;
 using rjw;
 using Cumpilation.Cumflation;
 
-namespace Cumpilation.Leaking
+namespace Cumpilation.Leaking;
+
+public class CompProperties_DeflateClean : CompProperties
 {
-	public class CompProperties_DeflateClean : CompProperties
-	{
-		public float deflateRate = 1f;
-		public CompProperties_DeflateClean()
-		{
-			compClass = typeof(Comp_DeflateClean);
-		}
-	}
+    public float deflateRate = 1f;
+    public CompProperties_DeflateClean()
+    {
+        compClass = typeof(Comp_DeflateClean);
+    }
 }

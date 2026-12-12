@@ -12,23 +12,23 @@ namespace MilkCum.Milk.HarmonyPatches;
 [HarmonyPatch]
 public static class MilkQualityMarketPatch
 {
-	/// <summary>1.7：仅 GetStatValue(Thing, StatDef, bool, int) 这一重载。</summary>
-	static MethodBase TargetMethod()
-	{
-		return AccessTools.Method(typeof(StatExtension), nameof(StatExtension.GetStatValue),
-			new[] { typeof(Thing), typeof(StatDef), typeof(bool), typeof(int) });
-	}
+    /// <summary>1.7：仅 GetStatValue(Thing, StatDef, bool, int) 这一重载。</summary>
+    static MethodBase TargetMethod()
+    {
+        return AccessTools.Method(typeof(StatExtension), nameof(StatExtension.GetStatValue),
+            new[] { typeof(Thing), typeof(StatDef), typeof(bool), typeof(int) });
+    }
 
-	[HarmonyPostfix]
-	public static void Postfix(Thing thing, StatDef stat, bool applyPostProcess, int cacheStaleAfterTicks, ref float __result)
-	{
-		if (stat != StatDefOf.MarketValue)
-			return;
-		if (!EqualMilkingSettings.enableMilkQuality || thing == null)
-			return;
-		var show = thing.TryGetComp<CompShowProducer>();
-		if (show == null || show.milkQuality < 0f)
-			return;
-		__result *= 0.5f + 0.5f * Mathf.Clamp01(show.milkQuality);
-	}
+    [HarmonyPostfix]
+    public static void Postfix(Thing thing, StatDef stat, bool applyPostProcess, int cacheStaleAfterTicks, ref float __result)
+    {
+        if (stat != StatDefOf.MarketValue)
+            return;
+        if (!EqualMilkingSettings.enableMilkQuality || thing == null)
+            return;
+        var show = thing.TryGetComp<CompShowProducer>();
+        if (show == null || show.milkQuality < 0f)
+            return;
+        __result *= 0.5f + 0.5f * Mathf.Clamp01(show.milkQuality);
+    }
 }

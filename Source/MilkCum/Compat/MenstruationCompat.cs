@@ -19,265 +19,265 @@ namespace MilkCum.Compat;
 /// </summary>
 public static class MenstruationCompat
 {
-	static bool _resolved;
-	static MethodInfo _getFirstComp;
-	static FieldInfo _curStageField;
-	static MethodInfo _getBreastComp;
-	static MethodInfo _adjustNippleProgress;
-	static FieldInfo _maxNippleIncrementFactor;
+    static bool _resolved;
+    static MethodInfo _getFirstComp;
+    static FieldInfo _curStageField;
+    static MethodInfo _getBreastComp;
+    static MethodInfo _adjustNippleProgress;
+    static FieldInfo _maxNippleIncrementFactor;
 
-	static void Ensure()
-	{
-		if (_resolved) return;
-		_resolved = true;
-		if (!ModsConfig.IsActive("rjw.menstruation")) return;
+    static void Ensure()
+    {
+        if (_resolved) return;
+        _resolved = true;
+        if (!ModsConfig.IsActive("rjw.menstruation")) return;
 
-		var util = AccessTools.TypeByName("RJW_Menstruation.MenstruationUtility");
-		_getFirstComp = AccessTools.Method(util, "GetFirstMenstruationComp", new[] { typeof(Pawn) });
-		var compType = AccessTools.TypeByName("RJW_Menstruation.HediffComp_Menstruation");
-		_curStageField = AccessTools.Field(compType, "curStage");
+        var util = AccessTools.TypeByName("RJW_Menstruation.MenstruationUtility");
+        _getFirstComp = AccessTools.Method(util, "GetFirstMenstruationComp", new[] { typeof(Pawn) });
+        var compType = AccessTools.TypeByName("RJW_Menstruation.HediffComp_Menstruation");
+        _curStageField = AccessTools.Field(compType, "curStage");
 
-		// 1.7+：GetBreastComp 在 Utility；旧版曾在 MenstruationUtility。
-		var breastHost = AccessTools.TypeByName("RJW_Menstruation.Utility") ?? util;
-		_getBreastComp = AccessTools.Method(breastHost, "GetBreastComp", new[] { typeof(Pawn) })
-			?? AccessTools.Method(util, "GetBreastComp", new[] { typeof(Pawn) });
-		var breastCompType = AccessTools.TypeByName("RJW_Menstruation.HediffComp_Breast");
-		_adjustNippleProgress = AccessTools.Method(breastCompType, "AdjustNippleProgress", new[] { typeof(float) });
-		var configs = AccessTools.TypeByName("RJW_Menstruation.Configurations");
-		_maxNippleIncrementFactor = AccessTools.Field(configs, "MaxNippleIncrementFactor");
-	}
+        // 1.7+：GetBreastComp 在 Utility；旧版曾在 MenstruationUtility。
+        var breastHost = AccessTools.TypeByName("RJW_Menstruation.Utility") ?? util;
+        _getBreastComp = AccessTools.Method(breastHost, "GetBreastComp", new[] { typeof(Pawn) })
+            ?? AccessTools.Method(util, "GetBreastComp", new[] { typeof(Pawn) });
+        var breastCompType = AccessTools.TypeByName("RJW_Menstruation.HediffComp_Breast");
+        _adjustNippleProgress = AccessTools.Method(breastCompType, "AdjustNippleProgress", new[] { typeof(float) });
+        var configs = AccessTools.TypeByName("RJW_Menstruation.Configurations");
+        _maxNippleIncrementFactor = AccessTools.Field(configs, "MaxNippleIncrementFactor");
+    }
 
-	public static bool MenstruationLoaded
-	{
-		get
-		{
-			Ensure();
-			return _getFirstComp != null || _getBreastComp != null;
-		}
-	}
+    public static bool MenstruationLoaded
+    {
+        get
+        {
+            Ensure();
+            return _getFirstComp != null || _getBreastComp != null;
+        }
+    }
 
-	/// <summary>流速倍率：卵泡/排卵略升，出血略降，孕期升。无模组或关闭时 1。</summary>
-	public static float GetFlowMultiplier(Pawn pawn)
-	{
-		if (!EqualMilkingSettings.enableMenstruationFlowBridge || pawn == null) return 1f;
-		Ensure();
-		if (_getFirstComp == null || _curStageField == null) return 1f;
-		try
-		{
-			object comp = _getFirstComp.Invoke(null, new object[] { pawn });
-			if (comp == null) return 1f;
-			object stage = _curStageField.GetValue(comp);
-			if (stage == null) return 1f;
-			float m = stage.ToString() switch
-			{
-				"Follicular" => 1.05f,
-				"Ovulatory" => 1.08f,
-				"Luteal" => 1.0f,
-				"Bleeding" => 0.92f,
-				"Pregnant" => 1.12f,
-				"Recover" => 0.95f,
-				_ => 1f
-			};
-			return Mathf.Clamp(m, 0.85f, 1.2f);
-		}
-		catch (Exception ex)
-		{
-			Log.WarningOnce($"[MilkCum] Menstruation flow bridge failed: {ex.Message}", 0x4D454E53);
-			return 1f;
-		}
-	}
+    /// <summary>流速倍率：卵泡/排卵略升，出血略降，孕期升。无模组或关闭时 1。</summary>
+    public static float GetFlowMultiplier(Pawn pawn)
+    {
+        if (!EqualMilkingSettings.enableMenstruationFlowBridge || pawn == null) return 1f;
+        Ensure();
+        if (_getFirstComp == null || _curStageField == null) return 1f;
+        try
+        {
+            object comp = _getFirstComp.Invoke(null, new object[] { pawn });
+            if (comp == null) return 1f;
+            object stage = _curStageField.GetValue(comp);
+            if (stage == null) return 1f;
+            float m = stage.ToString() switch
+            {
+                "Follicular" => 1.05f,
+                "Ovulatory" => 1.08f,
+                "Luteal" => 1.0f,
+                "Bleeding" => 0.92f,
+                "Pregnant" => 1.12f,
+                "Recover" => 0.95f,
+                _ => 1f
+            };
+            return Mathf.Clamp(m, 0.85f, 1.2f);
+        }
+        catch (Exception ex)
+        {
+            Log.WarningOnce($"[MilkCum] Menstruation flow bridge failed: {ex.Message}", 0x4D454E53);
+            return 1f;
+        }
+    }
 
-	/// <summary>
-	/// 挤奶完成：推进月经模组乳头进度（对齐旧 MilkModule 对 Gathered 的 Postfix）。
-	/// amountScale：自行挤奶可用 1；工单挤奶略小。
-	/// </summary>
-	public static void NotifyGathered(Pawn milked, float amountScale = 1f)
-	{
-		if (!EqualMilkingSettings.enableMenstruationMilkBridge || milked == null) return;
-		Ensure();
-		if (_getBreastComp == null || _adjustNippleProgress == null) return;
-		try
-		{
-			object breast = _getBreastComp.Invoke(null, new object[] { milked });
-			if (breast == null) return;
-			float factor = 1f;
-			if (_maxNippleIncrementFactor != null)
-				factor = Convert.ToSingle(_maxNippleIncrementFactor.GetValue(null));
-			float delta = Rand.Range(0f, 0.005f) * Mathf.Max(0.1f, factor) * Mathf.Clamp(amountScale, 0.1f, 2f);
-			_adjustNippleProgress.Invoke(breast, new object[] { delta });
-		}
-		catch (Exception ex)
-		{
-			Log.WarningOnce($"[MilkCum] Menstruation nipple bridge failed: {ex.Message}", 0x4D454E54);
-		}
-	}
+    /// <summary>
+    /// 挤奶完成：推进月经模组乳头进度（对齐旧 MilkModule 对 Gathered 的 Postfix）。
+    /// amountScale：自行挤奶可用 1；工单挤奶略小。
+    /// </summary>
+    public static void NotifyGathered(Pawn milked, float amountScale = 1f)
+    {
+        if (!EqualMilkingSettings.enableMenstruationMilkBridge || milked == null) return;
+        Ensure();
+        if (_getBreastComp == null || _adjustNippleProgress == null) return;
+        try
+        {
+            object breast = _getBreastComp.Invoke(null, new object[] { milked });
+            if (breast == null) return;
+            float factor = 1f;
+            if (_maxNippleIncrementFactor != null)
+                factor = Convert.ToSingle(_maxNippleIncrementFactor.GetValue(null));
+            float delta = Rand.Range(0f, 0.005f) * Mathf.Max(0.1f, factor) * Mathf.Clamp(amountScale, 0.1f, 2f);
+            _adjustNippleProgress.Invoke(breast, new object[] { delta });
+        }
+        catch (Exception ex)
+        {
+            Log.WarningOnce($"[MilkCum] Menstruation nipple bridge failed: {ex.Message}", 0x4D454E54);
+        }
+    }
 
-	/// <summary>挂 Fluids 漏奶图 + 清洗阴道封堵 + cums↔Cumflation 轻度同步。</summary>
-	public static void ApplyPatches(Harmony harmony)
-	{
-		ApplyFluidsMilkFullnessPatch(harmony);
-		ApplyVaginaWashingSealPatch(harmony);
-		ApplyCumflationSyncPatches(harmony);
-	}
+    /// <summary>挂 Fluids 漏奶图 + 清洗阴道封堵 + cums↔Cumflation 轻度同步。</summary>
+    public static void ApplyPatches(Harmony harmony)
+    {
+        ApplyFluidsMilkFullnessPatch(harmony);
+        ApplyVaginaWashingSealPatch(harmony);
+        ApplyCumflationSyncPatches(harmony);
+    }
 
-	static void ApplyCumflationSyncPatches(Harmony harmony)
-	{
-		if (!ModsConfig.IsActive("rjw.menstruation")) return;
-		try
-		{
-			var compType = AccessTools.TypeByName("RJW_Menstruation.HediffComp_Menstruation");
-			var cumType = AccessTools.TypeByName("RJW_Menstruation.Cum");
-			var cumOutForce = compType != null && cumType != null
-				? AccessTools.Method(compType, "CumOut", new[] { cumType, typeof(float) })
-				: null;
-			if (cumOutForce != null)
-				harmony.Patch(cumOutForce, postfix: new HarmonyMethod(typeof(MenstruationCompat), nameof(CumOut_Force_Postfix)));
-			else
-				Log.WarningOnce("[MilkCum] HediffComp_Menstruation.CumOut(Cum,float) not found; wash→Cumflation sync skipped.", 0x5741534B);
-		}
-		catch (Exception ex)
-		{
-			Log.WarningOnce($"[MilkCum] Menstruation cums↔Cumflation sync bridge failed: {ex.Message}", 0x5741534C);
-		}
-	}
+    static void ApplyCumflationSyncPatches(Harmony harmony)
+    {
+        if (!ModsConfig.IsActive("rjw.menstruation")) return;
+        try
+        {
+            var compType = AccessTools.TypeByName("RJW_Menstruation.HediffComp_Menstruation");
+            var cumType = AccessTools.TypeByName("RJW_Menstruation.Cum");
+            var cumOutForce = compType != null && cumType != null
+                ? AccessTools.Method(compType, "CumOut", new[] { cumType, typeof(float) })
+                : null;
+            if (cumOutForce != null)
+                harmony.Patch(cumOutForce, postfix: new HarmonyMethod(typeof(MenstruationCompat), nameof(CumOut_Force_Postfix)));
+            else
+                Log.WarningOnce("[MilkCum] HediffComp_Menstruation.CumOut(Cum,float) not found; wash→Cumflation sync skipped.", 0x5741534B);
+        }
+        catch (Exception ex)
+        {
+            Log.WarningOnce($"[MilkCum] Menstruation cums↔Cumflation sync bridge failed: {ex.Message}", 0x5741534C);
+        }
+    }
 
-	/// <summary>放气→cums 路径调 CumOut 时置位，避免 CumOut_Force_Postfix 再扣 Cumflation。</summary>
-	[ThreadStatic]
-	static bool _suppressCumOutSync;
+    /// <summary>放气→cums 路径调 CumOut 时置位，避免 CumOut_Force_Postfix 再扣 Cumflation。</summary>
+    [ThreadStatic]
+    static bool _suppressCumOutSync;
 
-	/// <summary>清洗等强制 CumOut(portion) 后，按实际排出量消退已有 Cumflation（不创建）。</summary>
-	public static void CumOut_Force_Postfix(HediffComp __instance, float portion, float __result)
-	{
-		if (_suppressCumOutSync) return;
-		if (!EqualMilkingSettings.enableMenstruationWashCumflationDrain) return;
-		Pawn pawn = __instance?.parent?.pawn;
-		if (pawn == null || portion <= 0f || __result <= 0f) return;
-		try
-		{
-			var hed = Cumpilation.Cumflation.CumflationUtility.TryGetCumflationHediff(pawn);
-			if (hed == null || hed.Severity <= 0f) return;
-			float drain = Mathf.Clamp(portion, 0.05f, 1f) * 0.35f;
-			hed.Severity = Mathf.Max(0f, hed.Severity - drain);
-			if (hed.Severity <= 0.001f)
-				pawn.health.RemoveHediff(hed);
-		}
-		catch (Exception ex)
-		{
-			Log.WarningOnce($"[MilkCum] wash→Cumflation drain failed: {ex.Message}", 0x5741534D);
-		}
-	}
+    /// <summary>清洗等强制 CumOut(portion) 后，按实际排出量消退已有 Cumflation（不创建）。</summary>
+    public static void CumOut_Force_Postfix(HediffComp __instance, float portion, float __result)
+    {
+        if (_suppressCumOutSync) return;
+        if (!EqualMilkingSettings.enableMenstruationWashCumflationDrain) return;
+        Pawn pawn = __instance?.parent?.pawn;
+        if (pawn == null || portion <= 0f || __result <= 0f) return;
+        try
+        {
+            var hed = Cumpilation.Cumflation.CumflationUtility.TryGetCumflationHediff(pawn);
+            if (hed == null || hed.Severity <= 0f) return;
+            float drain = Mathf.Clamp(portion, 0.05f, 1f) * 0.35f;
+            hed.Severity = Mathf.Max(0f, hed.Severity - drain);
+            if (hed.Severity <= 0.001f)
+                pawn.health.RemoveHediff(hed);
+        }
+        catch (Exception ex)
+        {
+            Log.WarningOnce($"[MilkCum] wash→Cumflation drain failed: {ex.Message}", 0x5741534D);
+        }
+    }
 
-	/// <summary>Cumflation 减轻时轻度强制排出宫腔 cums（放气/漏精调用）。</summary>
-	public static void NotifyCumflationSeverityReduced(Pawn pawn, float severityDelta)
-	{
-		if (!EqualMilkingSettings.enableDeflateDrainMenstrualCums || pawn == null || severityDelta <= 0f) return;
-		if (!ModsConfig.IsActive("rjw.menstruation")) return;
-		_suppressCumOutSync = true;
-		try
-		{
-			float portion = Mathf.Clamp(severityDelta * 2.5f, 0.02f, 0.15f);
-			var util = AccessTools.TypeByName("RJW_Menstruation.MenstruationUtility");
-			var getAll = AccessTools.Method(util, "GetMenstruationComps", new[] { typeof(Pawn) });
-			var cumType = AccessTools.TypeByName("RJW_Menstruation.Cum");
-			if (getAll == null || cumType == null) return;
-			if (getAll.Invoke(null, new object[] { pawn }) is not System.Collections.IEnumerable all) return;
-			foreach (object c in all)
-			{
-				if (c == null) continue;
-				var cumOut = AccessTools.Method(c.GetType(), "CumOut", new[] { cumType, typeof(float) });
-				cumOut?.Invoke(c, new object[] { null, portion });
-			}
-		}
-		catch (Exception ex)
-		{
-			Log.WarningOnce($"[MilkCum] deflate→cums drain failed: {ex.Message}", 0x5741534E);
-		}
-		finally
-		{
-			_suppressCumOutSync = false;
-		}
-	}
+    /// <summary>Cumflation 减轻时轻度强制排出宫腔 cums（放气/漏精调用）。</summary>
+    public static void NotifyCumflationSeverityReduced(Pawn pawn, float severityDelta)
+    {
+        if (!EqualMilkingSettings.enableDeflateDrainMenstrualCums || pawn == null || severityDelta <= 0f) return;
+        if (!ModsConfig.IsActive("rjw.menstruation")) return;
+        _suppressCumOutSync = true;
+        try
+        {
+            float portion = Mathf.Clamp(severityDelta * 2.5f, 0.02f, 0.15f);
+            var util = AccessTools.TypeByName("RJW_Menstruation.MenstruationUtility");
+            var getAll = AccessTools.Method(util, "GetMenstruationComps", new[] { typeof(Pawn) });
+            var cumType = AccessTools.TypeByName("RJW_Menstruation.Cum");
+            if (getAll == null || cumType == null) return;
+            if (getAll.Invoke(null, new object[] { pawn }) is not System.Collections.IEnumerable all) return;
+            foreach (object c in all)
+            {
+                if (c == null) continue;
+                var cumOut = AccessTools.Method(c.GetType(), "CumOut", new[] { cumType, typeof(float) });
+                cumOut?.Invoke(c, new object[] { null, portion });
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.WarningOnce($"[MilkCum] deflate→cums drain failed: {ex.Message}", 0x5741534E);
+        }
+        finally
+        {
+            _suppressCumOutSync = false;
+        }
+    }
 
-	/// <summary>贞操 / 阴道塞 / 关着的带锁吸阴泵（及同类 blocks_vagina）。</summary>
-	public static bool IsVaginaWashBlocked(Pawn pawn)
-	{
-		if (pawn == null) return false;
-		if (FuckMachineAccess.VaginaBlocked(pawn, checkBondageSeal: true)) return true;
-		if (RjwBondageHelper.WearingVaginaChastity(pawn)) return true;
-		return false;
-	}
+    /// <summary>贞操 / 阴道塞 / 关着的带锁吸阴泵（及同类 blocks_vagina）。</summary>
+    public static bool IsVaginaWashBlocked(Pawn pawn)
+    {
+        if (pawn == null) return false;
+        if (FuckMachineAccess.VaginaBlocked(pawn, checkBondageSeal: true)) return true;
+        if (RjwBondageHelper.WearingVaginaChastity(pawn)) return true;
+        return false;
+    }
 
-	static void ApplyFluidsMilkFullnessPatch(Harmony harmony)
-	{
-		if (!ModsConfig.IsActive("eltoro.rjw.menstruation.fluids")) return;
-		try
-		{
-			var t = AccessTools.TypeByName("RJW_Menstruation_Fluids.Patch_Utility_DrawBreastIcon_MilkLeakOverlay");
-			var m = t != null ? AccessTools.Method(t, "MilkFullness", new[] { typeof(Pawn) }) : null;
-			if (m == null)
-			{
-				Log.WarningOnce("[MilkCum] Menstruation Fluids MilkFullness not found; milk drip overlay may ignore dual pools.", 0x464C5544);
-				return;
-			}
-			harmony.Patch(m, prefix: new HarmonyMethod(typeof(MenstruationCompat), nameof(MilkFullness_Prefix)));
-		}
-		catch (Exception ex)
-		{
-			Log.WarningOnce($"[MilkCum] Menstruation Fluids bridge failed: {ex.Message}", 0x464C5545);
-		}
-	}
+    static void ApplyFluidsMilkFullnessPatch(Harmony harmony)
+    {
+        if (!ModsConfig.IsActive("eltoro.rjw.menstruation.fluids")) return;
+        try
+        {
+            var t = AccessTools.TypeByName("RJW_Menstruation_Fluids.Patch_Utility_DrawBreastIcon_MilkLeakOverlay");
+            var m = t != null ? AccessTools.Method(t, "MilkFullness", new[] { typeof(Pawn) }) : null;
+            if (m == null)
+            {
+                Log.WarningOnce("[MilkCum] Menstruation Fluids MilkFullness not found; milk drip overlay may ignore dual pools.", 0x464C5544);
+                return;
+            }
+            harmony.Patch(m, prefix: new HarmonyMethod(typeof(MenstruationCompat), nameof(MilkFullness_Prefix)));
+        }
+        catch (Exception ex)
+        {
+            Log.WarningOnce($"[MilkCum] Menstruation Fluids bridge failed: {ex.Message}", 0x464C5545);
+        }
+    }
 
-	/// <summary>有双池时返回 0～1 满度比例，并跳过对方 Charge 算法。</summary>
-	public static bool MilkFullness_Prefix(Pawn pawn, ref float __result)
-	{
-		if (!EqualMilkingSettings.enableMenstruationFluidsBridge || pawn == null) return true;
-		var milk = pawn.CompEquallyMilkable();
-		if (milk == null || !pawn.IsLactating()) return true;
-		float maxF = Mathf.Max(0.01f, milk.maxFullness);
-		__result = Mathf.Clamp01(milk.Fullness / maxF);
-		return false;
-	}
+    /// <summary>有双池时返回 0～1 满度比例，并跳过对方 Charge 算法。</summary>
+    public static bool MilkFullness_Prefix(Pawn pawn, ref float __result)
+    {
+        if (!EqualMilkingSettings.enableMenstruationFluidsBridge || pawn == null) return true;
+        var milk = pawn.CompEquallyMilkable();
+        if (milk == null || !pawn.IsLactating()) return true;
+        float maxF = Mathf.Max(0.01f, milk.maxFullness);
+        __result = Mathf.Clamp01(milk.Fullness / maxF);
+        return false;
+    }
 
-	static void ApplyVaginaWashingSealPatch(Harmony harmony)
-	{
-		if (!ModsConfig.IsActive("rjw.menstruation")) return;
-		try
-		{
-			var driver = AccessTools.TypeByName("RJW_Menstruation.JobDriver_VaginaWashing");
-			var makeToils = driver != null ? AccessTools.Method(driver, "MakeNewToils") : null;
-			if (makeToils != null)
-				harmony.Patch(makeToils, postfix: new HarmonyMethod(typeof(MenstruationCompat), nameof(VaginaWashing_MakeNewToils_Postfix)));
-			else
-				Log.WarningOnce("[MilkCum] JobDriver_VaginaWashing.MakeNewToils not found; wash seal FailOn skipped.", 0x57415348);
+    static void ApplyVaginaWashingSealPatch(Harmony harmony)
+    {
+        if (!ModsConfig.IsActive("rjw.menstruation")) return;
+        try
+        {
+            var driver = AccessTools.TypeByName("RJW_Menstruation.JobDriver_VaginaWashing");
+            var makeToils = driver != null ? AccessTools.Method(driver, "MakeNewToils") : null;
+            if (makeToils != null)
+                harmony.Patch(makeToils, postfix: new HarmonyMethod(typeof(MenstruationCompat), nameof(VaginaWashing_MakeNewToils_Postfix)));
+            else
+                Log.WarningOnce("[MilkCum] JobDriver_VaginaWashing.MakeNewToils not found; wash seal FailOn skipped.", 0x57415348);
 
-			var menu = AccessTools.TypeByName("RJW_Menstruation.FloatMenuOptionVaginalWashing");
-			var getOpt = menu != null
-				? AccessTools.Method(menu, "GetSingleOptionFor", new[] { typeof(Pawn), typeof(FloatMenuContext) })
-				: null;
-			if (getOpt != null)
-				harmony.Patch(getOpt, postfix: new HarmonyMethod(typeof(MenstruationCompat), nameof(VaginaWashing_GetSingleOptionFor_Postfix)));
-			else
-				Log.WarningOnce("[MilkCum] FloatMenuOptionVaginalWashing.GetSingleOptionFor not found; wash menu greying skipped.", 0x5741534A);
-		}
-		catch (Exception ex)
-		{
-			Log.WarningOnce($"[MilkCum] Menstruation vagina wash seal bridge failed: {ex.Message}", 0x57415349);
-		}
-	}
+            var menu = AccessTools.TypeByName("RJW_Menstruation.FloatMenuOptionVaginalWashing");
+            var getOpt = menu != null
+                ? AccessTools.Method(menu, "GetSingleOptionFor", new[] { typeof(Pawn), typeof(FloatMenuContext) })
+                : null;
+            if (getOpt != null)
+                harmony.Patch(getOpt, postfix: new HarmonyMethod(typeof(MenstruationCompat), nameof(VaginaWashing_GetSingleOptionFor_Postfix)));
+            else
+                Log.WarningOnce("[MilkCum] FloatMenuOptionVaginalWashing.GetSingleOptionFor not found; wash menu greying skipped.", 0x5741534A);
+        }
+        catch (Exception ex)
+        {
+            Log.WarningOnce($"[MilkCum] Menstruation vagina wash seal bridge failed: {ex.Message}", 0x57415349);
+        }
+    }
 
-	/// <summary>贞操带 / 阴道塞 / 关着的带锁吸阴泵时 FailOn，避免绕过封堵清洗宫腔 cums。</summary>
-	public static void VaginaWashing_MakeNewToils_Postfix(JobDriver __instance)
-	{
-		if (__instance?.pawn == null) return;
-		Pawn p = __instance.pawn;
-		__instance.FailOn(() => IsVaginaWashBlocked(p));
-	}
+    /// <summary>贞操带 / 阴道塞 / 关着的带锁吸阴泵时 FailOn，避免绕过封堵清洗宫腔 cums。</summary>
+    public static void VaginaWashing_MakeNewToils_Postfix(JobDriver __instance)
+    {
+        if (__instance?.pawn == null) return;
+        Pawn p = __instance.pawn;
+        __instance.FailOn(() => IsVaginaWashBlocked(p));
+    }
 
-	/// <summary>右键「清洗阴道」在封堵时灰显并附原因，避免看起来还能点。</summary>
-	public static void VaginaWashing_GetSingleOptionFor_Postfix(Pawn clickedPawn, FloatMenuContext context, ref FloatMenuOption __result)
-	{
-		if (__result == null || clickedPawn == null || !IsVaginaWashBlocked(clickedPawn)) return;
-		string label = __result.Label;
-		__result = new FloatMenuOption(label + ": " + "EM.FM.FailVaginaBlocked".Translate(), null);
-	}
+    /// <summary>右键「清洗阴道」在封堵时灰显并附原因，避免看起来还能点。</summary>
+    public static void VaginaWashing_GetSingleOptionFor_Postfix(Pawn clickedPawn, FloatMenuContext context, ref FloatMenuOption __result)
+    {
+        if (__result == null || clickedPawn == null || !IsVaginaWashBlocked(clickedPawn)) return;
+        string label = __result.Label;
+        __result = new FloatMenuOption(label + ": " + "EM.FM.FailVaginaBlocked".Translate(), null);
+    }
 }

@@ -1,0 +1,26 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{cs,csproj,props,targets,sln}]
+indent_style = space
+indent_size = 4
+
+[*.cs]
+# 与 Directory.Build.props TreatWarningsAsErrors=true 对齐：本地 IDE 也应视警告为错误
+dotnet_analyzer_diagnostic.category-Style.severity = warning
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_prefer_braces = true:suggestion
+csharp_new_line_before_open_brace = all
+
+[*.{xml,md}]
+indent_size = 2
+
+[*.json]
+indent_size = 2
