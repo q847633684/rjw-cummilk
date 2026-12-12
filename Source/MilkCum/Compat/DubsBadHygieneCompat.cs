@@ -219,6 +219,18 @@ public static class DubsBadHygieneCompat
         thirst.CurLevelPercentage = Mathf.Clamp01(thirst.CurLevelPercentage - delta);
     }
 
+    /// <summary>回缩吸收返还口渴：与产奶扣水对称，units 已乘回缩效率。</summary>
+    public static void RestoreThirstForReabsorb(Pawn pawn, float milkUnits)
+    {
+        if (!MilkCumSettings.enableDbhThirstBladder || pawn?.needs == null || milkUnits <= 0f) return;
+        EnsureResolved();
+        if (_cachedThirstNeedDef == null) return;
+        Need thirst = pawn.needs.TryGetNeed(_cachedThirstNeedDef);
+        if (thirst == null) return;
+        float delta = Mathf.Min(0.03f, milkUnits * 0.015f);
+        thirst.CurLevelPercentage = Mathf.Clamp01(thirst.CurLevelPercentage + delta);
+    }
+
     /// <summary>缺水限速：Thirst &lt; 20% 时泌乳流速 ×0.75。</summary>
     public static float GetThirstFlowMultiplier(Pawn pawn)
     {

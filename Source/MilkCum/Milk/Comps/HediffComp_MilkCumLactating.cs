@@ -314,8 +314,7 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
             base.CompPostTickInterval(ref severityAdjustment, delta);
             return;
         }
-        // 保留基类灌充带来的饱食消耗；Charge 随后仍按池满度写回。
-        base.CompPostTickInterval(ref severityAdjustment, delta);
+        // 可挤奶时不走基类灌充：额外饥饿按实际产奶量在 UpdateMilkPools 结算，Charge 只镜像池满度。
         if (DrugInducedLactation)
             drugLactationAccumulatedTicks += delta;
         else
@@ -469,10 +468,14 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
                 else if (fillOnce > 1E-5f)
                     lines.Add("MilkCum.TipHungerFillOnly".Translate(fillStr));
             }
-            else if (growthSpeed > 0f && !flowStopped && Pawn.needs?.energy != null)
+            else if (Pawn.needs?.energy != null)
             {
-                lines.Add("MilkCum.TipMechEnergy".Translate(
-                    ExtraEnergyPerDay().ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
+                float energyPerDay = CompMilkCumMilkable != null && CompMilkCumMilkable.LastNutritionSettleTick >= 0
+                    ? CompMilkCumMilkable.LastAppliedEnergyPerDay
+                    : ExtraEnergyPerDay() * FoodEnergyHelper.LactationExtraNutritionBasisFactor();
+                if (growthSpeed > 0f && !flowStopped && energyPerDay > 1E-5f)
+                    lines.Add("MilkCum.TipMechEnergy".Translate(
+                        energyPerDay.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
             }
 
             if (!IsPermanentLactation)

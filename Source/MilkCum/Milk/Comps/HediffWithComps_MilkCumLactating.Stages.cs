@@ -36,7 +36,7 @@ public partial class HediffWithComps_MilkCumLactating : HediffWithComps
         _ = isPermanentLactation;
         if (stage == null) { stage = new HediffStage(); }
         stage.label = "";
-        // 额外饥饿/能量改为由 ExtraNutritionPerDay/GetFlowPerDay 与 Need_Food/Need 补丁 1:1 施加，此处不再用 offset 增加饥饿
+        // 额外饥饿/能量由 UpdateMilkPools 按实际产奶量结算，此处不再用 offset 增加饥饿
         stage.hungerRateFactorOffset = 0f;
         stage.fertilityFactor = pawn != null
             ? LactationPhysiologyHelper.GetLactationFertilityFactor(pawn)

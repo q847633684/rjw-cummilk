@@ -8,15 +8,15 @@ namespace MilkCum.Milk.Helpers;
 
 public static class FoodEnergyHelper
 {
-    /// <summary>设置「泌乳额外营养系数」相对 150 的倍率；与 Need_Food 补丁实扣一致。</summary>
+    /// <summary>设置「泌乳额外营养系数」相对 150 的倍率；与池步进实测扣粮一致。</summary>
     public static float LactationExtraNutritionBasisFactor()
     {
         return Mathf.Clamp(MilkCumSettings.lactationExtraNutritionBasis, 0, 300) / 150f;
     }
 
     /// <summary>
-    /// 当前实际从饱食度扣除的额外营养/天（已乘 basis，池满为 0）。
-    /// rawInstant = ExtraNutritionPerDay（未乘 basis）仅供对照。
+    /// 当前实际从饱食度扣除的额外营养/天（已乘 basis；优先读池步进实测）。
+    /// rawInstant 仅供对照；池满且无实测消耗时为 0。
     /// </summary>
     public static float GetAppliedLactationExtraNutritionPerDay(Pawn pawn, out float rawInstant, out bool poolFull)
     {
@@ -26,9 +26,11 @@ public static class FoodEnergyHelper
         var milkable = pawn.CompMilkCumMilkable();
         var comp = pawn.LactatingHediffComp();
         if (milkable == null || comp == null) return 0f;
-        // 与进水硬顶对齐：撑大满且关压力才停扣；开压力硬顶后仍有微量产奶则继续扣
         poolFull = milkable.IsPoolFullForNutrition();
         rawInstant = comp.ExtraNutritionPerDay();
+        // 有实测缓存时以实际产奶结算为准（含溢出产奶、压力抑制后的真产量）
+        if (milkable.LastNutritionSettleTick >= 0)
+            return milkable.LastAppliedNutritionPerDay;
         if (poolFull) return 0f;
         return rawInstant * LactationExtraNutritionBasisFactor();
     }

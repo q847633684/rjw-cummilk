@@ -58,16 +58,14 @@ public static class Need_Food_Patch
                 __result += "\n" + "StatsReport_FinalValue".Translate() + " " + (pawn.health.hediffSet.GetHungerRateFactor() * HungerLevelUtility.HungerMultiplier(pawn.needs.food.CurCategory)).ToStringPercent();
             }
 
-            // 泌乳额外：一行说清（瞬时/池满 + 灌满约计；有回缩再附带）
+            // 泌乳额外：读池步进实测日速率（与实扣 1:1）
             if (pawn.IsLactating())
             {
                 float applied = FoodEnergyHelper.GetAppliedLactationExtraNutritionPerDay(pawn, out _, out bool poolFull);
                 float fillOnce = FoodEnergyHelper.GetFillCycleNutritionEstimate(pawn);
                 string fillStr = fillOnce.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);
                 var milkable = pawn.CompMilkCumMilkable();
-                float reabsorbed = milkable != null
-                    ? milkable.GetReabsorbedNutritionPerDay() * FoodEnergyHelper.LactationExtraNutritionBasisFactor()
-                    : 0f;
+                float reabsorbed = milkable?.GetReabsorbedNutritionPerDay() ?? 0f;
                 if (poolFull)
                     __result += "\n" + "MilkCum.FoodTipLactationCompactFull".Translate(fillStr);
                 else if (applied > 1E-5f)

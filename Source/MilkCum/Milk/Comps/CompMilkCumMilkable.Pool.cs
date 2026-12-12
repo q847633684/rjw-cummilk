@@ -94,9 +94,18 @@ public partial class CompMilkCumMilkable : CompMilkable
         return breastFullness.TryGetValue(key, out float v) ? v : 0f;
     }
 
-    /// <summary>最近一次 UpdateMilkPools 按实际 deltaTicks 折算的回缩营养/天；同 tick 内 Tooltip 直读。</summary>
-    private float cachedReabsorbNutritionPerDay;
-    private int cachedReabsorbTick = -1;
+    /// <summary>最近一次 UpdateMilkPools 按实际产奶量结算的额外营养/天（已乘 basis）。</summary>
+    float lastAppliedNutritionPerDay;
+    /// <summary>最近一次 UpdateMilkPools 按实际产奶量结算的额外能量/天（已乘 basis）。</summary>
+    float lastAppliedEnergyPerDay;
+    /// <summary>最近一次 UpdateMilkPools 回缩返还营养/天（已乘效率与 basis）。</summary>
+    float lastReabsorbedNutritionPerDay;
+    int lastNutritionSettleTick = -1;
+
+    public float LastAppliedNutritionPerDay => lastAppliedNutritionPerDay;
+    public float LastAppliedEnergyPerDay => lastAppliedEnergyPerDay;
+    public float LastReabsorbedNutritionPerDay => lastReabsorbedNutritionPerDay;
+    public int LastNutritionSettleTick => lastNutritionSettleTick;
 
     /// <summary>回缩保留系数（每 60 tick 一步）：健康度作用于步长，低健康回缩更快。</summary>
     private static float GetShrinkRetentionPerStep(Pawn pawn)
@@ -125,12 +134,12 @@ public partial class CompMilkCumMilkable : CompMilkable
         return reabsorbed;
     }
 
-    /// <summary>回缩吸收：超基础容量部分回缩折算为每日补充营养。同 tick 内优先用 UpdateMilkPools 缓存（含 LOD 步进）。</summary>
+    /// <summary>回缩吸收：优先读池步进实测日速率（已乘 basis）；无缓存时按当前水位估算。</summary>
     public float GetReabsorbedNutritionPerDay()
     {
         if (!MilkCumSettings.reabsorbNutritionEnabled || Pawn == null || breastFullness == null) return 0f;
-        if (cachedReabsorbTick == Find.TickManager.TicksGame)
-            return cachedReabsorbNutritionPerDay;
+        if (lastNutritionSettleTick >= 0)
+            return lastReabsorbedNutritionPerDay;
         var entries = Pawn.GetBreastPoolEntries();
         if (entries.Count == 0) return 0f;
         float baseMax = SumEntryCapacity(entries, 0f);
@@ -139,7 +148,8 @@ public partial class CompMilkCumMilkable : CompMilkable
         float reabsorbedPoolPerStep = ComputeReabsorbPoolThisStep(entries, adaptMult, retention);
         if (reabsorbedPoolPerStep <= 0f) return 0f;
         return reabsorbedPoolPerStep * (60000f / 60f) * MilkNutrition.PerPoolUnit(Pawn)
-            * Mathf.Clamp01(MilkCumSettings.reabsorbNutritionEfficiency);
+            * Mathf.Clamp01(MilkCumSettings.reabsorbNutritionEfficiency)
+            * FoodEnergyHelper.LactationExtraNutritionBasisFactor();
     }
 
     /// <summary>池水位变化后把 Charge 写成当前满度，供互喂门槛读取。</summary>
@@ -284,19 +294,19 @@ public partial class CompMilkCumMilkable : CompMilkable
         SyncBaseFullness();
     }
 
-    /// <summary>水池模型：按对进水；每对仅当两侧都达基础容量后才允许撑大（见 记忆库/逻辑.md）。撑大后仍按压力曲线进水，超出撑大部分算溢出（持续微量溢出）；回缩仍执行（超出基础容量部分每 60 tick 乘 ShrinkPerStep 向基础容量收敛），回缩吸收由 GetReabsorbedNutritionPerDay 折算饱食度，与溢出不冲突。</summary>
+    /// <summary>水池模型：按对进水；每对仅当两侧都达基础容量后才允许撑大（见 记忆库/逻辑.md）。撑大后仍按压力曲线进水，超出撑大部分算溢出（持续微量溢出）；回缩仍执行（超出基础容量部分每 60 tick 乘 ShrinkPerStep 向基础容量收敛），回缩吸收由 SettleNutritionFromProduction 按毛产量结算，与溢出不冲突。</summary>
     /// <param name="deltaTicks">本步对应游戏 tick 数（当前地图 60；LOD 非当前地图 300）。进水/衰减/回缩/炎症均按此缩放。</param>
-    /// <param name="entries">可选；CompTick 已取过则传入，避免再扫。</param>
+    /// <param name="entries">可选；池间隔更新已取过则传入，避免再扫。</param>
     /// <param name="adaptMult">与 entries 配套的适应倍率；entries 非空时有效。</param>
     private void UpdateMilkPools(int deltaTicks = 60, IReadOnlyList<BreastPoolEntry> entries = null, float adaptMult = -1f)
     {
         if (deltaTicks <= 0) deltaTicks = 60;
         var lactatingComp = Pawn?.LactatingHediffComp();
-        if (lactatingComp == null) { return; }
+        if (lactatingComp == null) { ClearNutritionSettleCache(); return; }
         lactatingComp.EnsureReserveInitialized();
-        if (!lactatingComp.IsPermanentLactation && lactatingComp.RemainingDays <= 0f) { return; }
+        if (!lactatingComp.IsPermanentLactation && lactatingComp.RemainingDays <= 0f) { ClearNutritionSettleCache(); return; }
         float severity = lactatingComp.Parent?.Severity ?? lactatingComp.CurrentLactationAmount;
-        if (severity <= 0f && !lactatingComp.IsPermanentLactation) { return; }
+        if (severity <= 0f && !lactatingComp.IsPermanentLactation) { ClearNutritionSettleCache(); return; }
         float hungerFactor = PawnUtility.BodyResourceGrowthSpeed(Pawn);
         float drive = MilkCum.Milk.Data.LactationHormoneMath.Drive(severity);
         // Conditions 仅按侧乘算（GetConditionsForSide），勿再乘全局 GetMilkFlowMultiplierFromConditions，否则乳腺炎惩罚会平方且拖累健康侧
@@ -399,6 +409,9 @@ public partial class CompMilkCumMilkable : CompMilkable
                 }
             }
         }
+        // 毛产量在回缩前取：同 tick「先进水再回缩」时，回缩量不能从产奶成本里抹掉。
+        SyncLeftRightFromBreastFullness(entries);
+        float actualProduced = Mathf.Max(0f, (leftFullness + rightFullness) - beforePoolTotal) + overflowTotal;
         // 回缩：每 60 tick 一步；LOD 合并为 retention^n
         float steps = deltaTicks / 60f;
         float retentionPerStep = GetShrinkRetentionPerStep(Pawn);
@@ -415,22 +428,15 @@ public partial class CompMilkCumMilkable : CompMilkable
                     breastFullness[e.Key] = baseCap + (cur - baseCap) * shrinkFactor;
             }
         }
-        if (MilkCumSettings.reabsorbNutritionEnabled && reabsorbedThisStep > 0f)
-        {
-            cachedReabsorbNutritionPerDay = reabsorbedThisStep * (60000f / deltaTicks)
-                * MilkNutrition.PerPoolUnit(Pawn)
-                * Mathf.Clamp01(MilkCumSettings.reabsorbNutritionEfficiency);
-            cachedReabsorbTick = Find.TickManager.TicksGame;
-        }
-        else
-        {
-            cachedReabsorbNutritionPerDay = 0f;
-            cachedReabsorbTick = Find.TickManager.TicksGame;
-        }
         SyncLeftRightFromBreastFullness(entries);
-        float actualProduced = Mathf.Max(0f, (leftFullness + rightFullness) - beforePoolTotal) + overflowTotal;
+        SettleNutritionFromProduction(actualProduced, reabsorbedThisStep, deltaTicks);
         if (actualProduced > 0f)
             DubsBadHygieneCompat.ConsumeThirstForMilkProduction(Pawn, actualProduced);
+        if (MilkCumSettings.reabsorbNutritionEnabled && reabsorbedThisStep > 0f)
+        {
+            DubsBadHygieneCompat.RestoreThirstForReabsorb(Pawn,
+                reabsorbedThisStep * Mathf.Clamp01(MilkCumSettings.reabsorbNutritionEfficiency));
+        }
         if (overflowTotal > 0f)
             DubsBadHygieneCompat.ApplyFluidHygienePenalty(Pawn, 0.02f);
         // 舒适满 95%×maxFullness（含适应）；撑大硬顶另见 IsPoolFullForNutrition
@@ -445,6 +451,45 @@ public partial class CompMilkCumMilkable : CompMilkable
         }
         HandleOverflow(overflowTotal);
         TrySendFullPoolLetter();
+    }
+
+    /// <summary>按本步实际产奶量/回缩量结算饱食度与机械能量，并缓存日速率供悬停直读。</summary>
+    void SettleNutritionFromProduction(float actualProduced, float reabsorbedThisStep, int deltaTicks)
+    {
+        lastAppliedNutritionPerDay = 0f;
+        lastAppliedEnergyPerDay = 0f;
+        lastReabsorbedNutritionPerDay = 0f;
+        lastNutritionSettleTick = Find.TickManager?.TicksGame ?? -1;
+        if (Pawn == null || deltaTicks <= 0) return;
+
+        float basis = FoodEnergyHelper.LactationExtraNutritionBasisFactor();
+        float perUnit = MilkNutrition.PerPoolUnit(Pawn);
+        float dayScale = 60000f / deltaTicks;
+
+        if (actualProduced > 0f && basis > 0f && perUnit > 0f)
+        {
+            if (Pawn.needs?.food != null)
+            {
+                float cost = actualProduced * perUnit * basis;
+                Pawn.needs.food.CurLevel = Mathf.Max(0f, Pawn.needs.food.CurLevel - cost);
+                lastAppliedNutritionPerDay = cost * dayScale;
+            }
+            else if (Pawn.needs?.energy != null)
+            {
+                float cost = actualProduced * perUnit * MilkCumSettings.nutritionToEnergyFactor * basis;
+                Pawn.needs.energy.CurLevel = Mathf.Max(0f, Pawn.needs.energy.CurLevel - cost);
+                lastAppliedEnergyPerDay = cost * dayScale;
+            }
+        }
+
+        if (MilkCumSettings.reabsorbNutritionEnabled && reabsorbedThisStep > 0f && basis > 0f && perUnit > 0f
+            && Pawn.needs?.food != null)
+        {
+            float restore = reabsorbedThisStep * perUnit
+                * Mathf.Clamp01(MilkCumSettings.reabsorbNutritionEfficiency) * basis;
+            Pawn.needs.food.CurLevel = Mathf.Min(Pawn.needs.food.MaxLevel, Pawn.needs.food.CurLevel + restore);
+            lastReabsorbedNutritionPerDay = restore * dayScale;
+        }
     }
 
     /// <summary>3.3 满池事件：满池超过约 1 天且开启设置时，每 2 天最多发一封「需要挤奶」提醒信。见 记忆库/逻辑.md。</summary>
