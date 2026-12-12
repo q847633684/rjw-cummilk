@@ -31,6 +31,9 @@
     <li>akaster.vme.patch</li>
     <li>oskarpotocki.vanillafactionsexpanded.core</li>
     <li>rim.job.world</li>
+    <!-- 可选：月经周期软桥 / Fluids 漏奶贴图；未装时忽略 -->
+    <li>rjw.menstruation</li>
+    <li>eltoro.rjw.menstruation.fluids</li>
     <li>c0ffee.rimworld.animations</li>
     <!-- 贴图设计目标：Sized Apparel for RJW（SAR）；非硬依赖，无则回退无胸围后缀 -->
     <li>OTYOTY.SizedApparel</li>

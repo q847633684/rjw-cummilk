@@ -142,6 +142,10 @@ public static class CompAssignableToPawn_Box_Patch
 [HarmonyPatch(typeof(Hediff_BasePregnancy))]
 public static class Hediff_BasePregnancy_Patch
 {
+    /// <summary>同 tick 内多胎 PostBirth（月经 MultiplePregnancy）只做一次乳池/Lactating，避免反复 ApplyBirthPoolValues。</summary>
+    static int _lastBirthPoolTick = -1;
+    static int _lastBirthPoolMotherId = -1;
+
     /// <summary>RJW 分娩：与原版 DoBirthSpawn 一致，为母亲加 Lactating 并统一调用 ApplyBirthPoolValues（设计原则 2：分娩入口统一）。</summary>
     [HarmonyPrefix]
     [HarmonyPatch(nameof(Hediff_BasePregnancy.PostBirth))]
@@ -150,14 +154,22 @@ public static class Hediff_BasePregnancy_Patch
         if (mother?.health?.hediffSet == null) return;
         if (mother.IsMilkable())
         {
-            Hediff lactating = mother.health.GetOrAddHediff(HediffDefOf.Lactating, mother.GetBreastOrChestPart());
-            if (lactating != null)
-                lactating.Severity = Mathf.Max(lactating.Severity, 0.9999f);
-            PoolModelBirthHelper.ApplyBirthPoolValues(mother);
-            ExtensionHelper.TryGiveFirstLactationBirthMemory(mother);
-            LactationPhysiologyHelper.NotifyBirthLactation(mother);
+            int tick = Find.TickManager?.TicksGame ?? -1;
+            int motherId = mother.thingIDNumber;
+            bool firstThisTick = tick < 0 || motherId != _lastBirthPoolMotherId || tick != _lastBirthPoolTick;
+            if (firstThisTick)
+            {
+                _lastBirthPoolTick = tick;
+                _lastBirthPoolMotherId = motherId;
+                Hediff lactating = mother.health.GetOrAddHediff(HediffDefOf.Lactating, mother.GetBreastOrChestPart());
+                if (lactating != null)
+                    lactating.Severity = Mathf.Max(lactating.Severity, 0.9999f);
+                PoolModelBirthHelper.ApplyBirthPoolValues(mother);
+                ExtensionHelper.TryGiveFirstLactationBirthMemory(mother);
+                LactationPhysiologyHelper.NotifyBirthLactation(mother);
+            }
         }
-        // 新生儿进吸奶名单（EnsureAllowedLists 在已预填后不再回填子女）
+        // 新生儿进吸奶名单（每胎都要加；EnsureAllowedLists 在已预填后不再回填子女）
         if (baby != null && !baby.Destroyed
             && mother.CompEquallyMilkable() is CompEquallyMilkable comp
             && mother.CanBreastfeedEver(baby))
