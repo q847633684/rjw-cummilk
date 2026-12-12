@@ -31,9 +31,8 @@
     <li>akaster.vme.patch</li>
     <li>oskarpotocki.vanillafactionsexpanded.core</li>
     <li>rim.job.world</li>
-    <!-- 可选：月经周期软桥 / Fluids 漏奶贴图；未装时忽略 -->
+    <!-- 可选：月经周期软桥；未装时忽略 -->
     <li>rjw.menstruation</li>
-    <li>eltoro.rjw.menstruation.fluids</li>
     <li>c0ffee.rimworld.animations</li>
     <!-- 贴图设计目标：Sized Apparel for RJW（SAR）；非硬依赖，无则回退无胸围后缀 -->
     <li>OTYOTY.SizedApparel</li>
@@ -44,6 +43,8 @@
   </loadAfter>
   <loadBefore>
     <li>Vegapnk.rjw.genes</li>
+    <!-- Fluids 会按 vegapnk.cumpilation 加载其补丁，而空壳又排在本模之后。本模若再排到 Fluids 之后会形成循环。 -->
+    <li>eltoro.rjw.menstruation.fluids</li>
   </loadBefore>
   <incompatibleWith>
     <li>rjw.milk.humanoid</li>
