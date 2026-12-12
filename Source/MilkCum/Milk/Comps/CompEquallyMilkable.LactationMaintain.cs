@@ -29,7 +29,9 @@ public partial class CompEquallyMilkable
         if (EqualMilkingSettings.femaleAnimalAdultAlwaysLactating && pawn.IsAdultFemaleAnimalOfColony())
         {
             Hediff lactating = pawn.health.GetOrAddHediff(HediffDefOf.Lactating, pawn.GetBreastOrChestPart());
-            lactating.Severity = Mathf.Max(lactating.Severity, 1f);
+            // Severity 守卫留在写入侧：判定本身须稳定为真，供免衰减路径识别常开
+            if (lactating.Severity < 1f)
+                lactating.Severity = 1f;
         }
     }
 

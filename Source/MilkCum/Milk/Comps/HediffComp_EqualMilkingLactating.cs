@@ -1,5 +1,7 @@
+using MilkCum.Compat;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
 using MilkCum.Milk.World;
 using RimWorld;
@@ -10,7 +12,6 @@ using System.Text;
 using System.Collections.Generic;
 using System.Linq;
 using rjw;
-using MilkCum.Compat;
 
 public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
 {
@@ -49,6 +50,12 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     private int drugLactationAccumulatedTicks;
     /// <summary>上次判定时是否为永久泌乳，用于从非永久变为永久时 SetDirty 刷新阶段名。</summary>
     private bool cachedWasPermanentLactation;
+    /// <summary>最近一次 TryMergeWith 并入的 other.Severity（供补药 ΔL 校正）。</summary>
+    float lastMergedDrugSeverity;
+    /// <summary>最近一次 TryMergeWith 进水前的 L。</summary>
+    float lactationAmountBeforeLastMerge;
+    /// <summary>是否有尚未被 Postfix 消费的合并记录。</summary>
+    bool pendingDrugMerge;
 
     public CompEquallyMilkable CompEquallyMilkable => this.Pawn.CompEquallyMilkable();
     public HediffWithComps_EqualMilkingLactating Parent => this.parent as HediffWithComps_EqualMilkingLactating;
@@ -264,8 +271,7 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     public float GetDailyLactationDecay(float lactationAmount)
     {
         float a = GetDurationDecayBaseA();
-        if (a <= 0f) return 0f;
-        return a + PoolModelConstants.NegativeFeedbackK * lactationAmount;
+        return LactationAmountMath.DailyDecay(lactationAmount, a, PoolModelConstants.NegativeFeedbackK);
     }
 
     /// <summary>当前 L 下的每日衰减（用于显示）。</summary>
@@ -274,7 +280,40 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     /// <summary>吃药时进水：ΔL = Δs × C_dose。Δs 为本次实际生效的 Lactating 严重度增量（已包含一次耐受削弱）。允许负值校正，但 L 不下穿 0。</summary>
     public void AddFromDrug(float deltaSeverity)
     {
-        currentLactationAmount = Mathf.Max(0f, currentLactationAmount + deltaSeverity * PoolModelConstants.DoseToLFactor);
+        currentLactationAmount = LactationAmountMath.ApplyDrugDelta(
+            currentLactationAmount, deltaSeverity, PoolModelConstants.DoseToLFactor, floor: 0f);
+    }
+
+    /// <summary>TryMergeWith 路径：记录并入量与进水前 L，再 AddFromDrug。</summary>
+    public void RecordAndApplyDrugMerge(float mergedSeverity)
+    {
+        lactationAmountBeforeLastMerge = currentLactationAmount;
+        lastMergedDrugSeverity = Mathf.Max(0f, mergedSeverity);
+        pendingDrugMerge = true;
+        if (lastMergedDrugSeverity > 0f)
+            AddFromDrug(lastMergedDrugSeverity);
+    }
+
+    /// <summary>消费一次合并记录（供 ingestion Postfix）。无待消费记录时返回 false。</summary>
+    public bool TryConsumePendingDrugMerge(out float actualMergedSeverity, out float lBefore)
+    {
+        if (!pendingDrugMerge)
+        {
+            actualMergedSeverity = 0f;
+            lBefore = currentLactationAmount;
+            return false;
+        }
+        pendingDrugMerge = false;
+        actualMergedSeverity = lastMergedDrugSeverity;
+        lBefore = lactationAmountBeforeLastMerge;
+        return true;
+    }
+
+    /// <summary>补药校正后钳制：L 不低于 floor（通常为补药前 L）。</summary>
+    public void EnsureLactationAtLeast(float floor)
+    {
+        if (currentLactationAmount < floor)
+            currentLactationAmount = floor;
     }
 
     /// <summary>分娩时累加：L += 基础值 × 胎生基因（不乘有效药效系数）。</summary>
@@ -328,10 +367,9 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             {
                 cachedWasPermanentLactation = false;
                 float step = 200f / 60000f;
-                float dailyDecay = GetDailyLactationDecay(currentLactationAmount) * step;
-                currentLactationAmount = Mathf.Max(0f, currentLactationAmount - dailyDecay);
-                if (currentLactationAmount < PoolModelConstants.LactationEndEpsilon)
-                    currentLactationAmount = 0f;
+                float dailyDecay = GetDailyLactationDecay(currentLactationAmount);
+                currentLactationAmount = LactationAmountMath.ApplyDecayStep(
+                    currentLactationAmount, dailyDecay, step, PoolModelConstants.LactationEndEpsilon);
                 if (currentLactationAmount <= 0f)
                 {
                     ResetAndRemoveLactating();

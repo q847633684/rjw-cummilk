@@ -151,11 +151,11 @@ public static class PawnBodyUtilExtensions
 
     public static bool IsNormalAnimal(this Pawn pawn) => pawn.IsAnimal && !pawn.IsMutant;
 
+    /// <summary>殖民地成年可生育正常雌性动物（不含 Severity/泌乳状态；常开写入守卫在 LactationMaintain）。</summary>
     public static bool IsAdultFemaleAnimalOfColony(this Pawn pawn)
     {
         return pawn.Faction == Faction.OfPlayer
             && pawn.IsNormalAnimal()
-            && !(pawn.LactatingHediff()?.Severity >= 1)
             && pawn.gender != Gender.Male
             && pawn.ageTracker.CurLifeStage?.reproductive == true;
     }

@@ -5,6 +5,7 @@ using System.Reflection;
 using HarmonyLib;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
 using MilkCum.Milk.World;
 using RimWorld;
@@ -68,7 +69,7 @@ public static class ProlactinAddictionPatch
         float rawSeverity = giveHediff.severity * Mathf.Max(1, ingestedCount);
 
         // 已在产奶（L>ε）时再次注射：直接生效，不走吸收延迟。
-        // TryMergeWith 已按 other.Severity（常≈rawSeverity）AddFromDrug；此处校正到目标 Δs（耐受公式），差值可正可负但不得把 L 打穿。
+        // TryMergeWith 已按 actualMergedSeverity 进水；此处用 targetΔs−actual 校正，且 L 不低于补药前 lBefore。
         HediffComp_EqualMilkingLactating lactComp = null;
         if (hediff.comps != null)
             foreach (var c in hediff.comps)
@@ -76,12 +77,15 @@ public static class ProlactinAddictionPatch
         if (lactComp != null && lactComp.CurrentLactationAmount > PoolModelConstants.LactationEndEpsilon)
         {
             float deltaS = rawSeverity * EqualMilkingSettings.GetProlactinToleranceFactor(tBefore) * EqualMilkingSettings.GetRaceDrugDeltaSMultiplier(pawn);
-            float deltaLOnly = deltaS - rawSeverity;
-            float lBefore = lactComp.CurrentLactationAmount;
-            lactComp.AddFromDrug(deltaLOnly);
-            if (lactComp.CurrentLactationAmount < PoolModelConstants.LactationEndEpsilon
-                && lBefore > PoolModelConstants.LactationEndEpsilon)
-                lactComp.AddLactationBias(PoolModelConstants.LactationEndEpsilon + 0.01f - lactComp.CurrentLactationAmount);
+            // 有刚发生的合并：按 actual 校正；否则视为 L 侧尚未进水，整份 Δs 补入
+            if (!lactComp.TryConsumePendingDrugMerge(out float actualMerged, out float lBefore))
+            {
+                actualMerged = 0f;
+                lBefore = lactComp.CurrentLactationAmount;
+            }
+            float correction = LactationAmountMath.DrugCorrectionDeltaS(deltaS, actualMerged);
+            lactComp.AddFromDrug(correction);
+            lactComp.EnsureLactationAtLeast(lBefore);
             WorldComponent_EqualMilkingAbsorptionDelay.ApplyProlactinMoodEffects(pawn, rawSeverity);
             return;
         }

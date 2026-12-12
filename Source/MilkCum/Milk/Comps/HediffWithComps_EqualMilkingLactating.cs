@@ -67,11 +67,15 @@ public partial class HediffWithComps_EqualMilkingLactating : HediffWithComps
             this.Severity = Mathf.Floor(this.Severity);
         if (other.Severity >= 1f || this.Severity >= 1f)
             this.ageTicks = 0;
-        // 水池模型：合并进来的 Severity 也需同步进 L，否则仅吃药走 ingestion postfix 会令 L 增加，调试/基因/其他来源合并会导致 Severity 高但 L 低、产奶流速异常
-        if (other.Severity > 0f && comps != null)
+        // 水池模型：合并 Severity 同步进 L；记录实际并入量供 Postfix 用 targetΔs−actual 校正
+        if (comps != null)
         {
             foreach (var c in comps)
-                if (c is HediffComp_EqualMilkingLactating comp) { comp.AddFromDrug(other.Severity); break; }
+                if (c is HediffComp_EqualMilkingLactating comp)
+                {
+                    comp.RecordAndApplyDrugMerge(other.Severity);
+                    break;
+                }
         }
         return true;
     }
