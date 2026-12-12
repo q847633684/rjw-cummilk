@@ -56,7 +56,7 @@ public static class MenstruationCompat
         }
     }
 
-    /// <summary>流速倍率：卵泡/排卵略升，出血略降，孕期升。无模组或关闭时 1。</summary>
+    /// <summary>流速倍率：雌激素或孕激素偏高时略降，激素回落时回到基准。无模组或关闭时 1。</summary>
     public static float GetFlowMultiplier(Pawn pawn)
     {
         if (!EqualMilkingSettings.enableMenstruationFlowBridge || pawn == null) return 1f;
@@ -70,12 +70,12 @@ public static class MenstruationCompat
             if (stage == null) return 1f;
             float m = stage.ToString() switch
             {
-                "Follicular" => 1.05f,
-                "Ovulatory" => 1.08f,
-                "Luteal" => 1.0f,
-                "Bleeding" => 0.92f,
-                "Pregnant" => 1.12f,
-                "Recover" => 0.95f,
+                "Follicular" => 0.97f,
+                "Ovulatory" => 0.94f,
+                "Luteal" => 0.96f,
+                "Bleeding" => 1.00f,
+                "Pregnant" => 0.90f,
+                "Recover" => 1.00f,
                 _ => 1f
             };
             return Mathf.Clamp(m, 0.85f, 1.2f);

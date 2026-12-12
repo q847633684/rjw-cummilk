@@ -75,12 +75,11 @@ public static class PawnMilkQueryExtensions
         }
     }
 
-    /// <summary>是否有药物诱发的泌乳（催乳素耐受或成瘾），用于显示/添加「药物泌乳负担」等。</summary>
+    /// <summary>当前这次泌乳是否由催乳药维持。残留耐受或成瘾本身不算。</summary>
     public static bool HasDrugInducedLactation(this Pawn pawn)
     {
-        if (pawn?.health?.hediffSet == null) return false;
-        return (EMDefOf.EM_Prolactin_Tolerance != null && pawn.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_Prolactin_Tolerance) != null)
-            || (EMDefOf.EM_Prolactin_Addiction != null && pawn.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_Prolactin_Addiction) != null);
+        if (pawn?.health?.hediffSet == null || !pawn.IsLactating()) return false;
+        return pawn.LactatingHediffComp()?.DrugInducedLactation == true;
     }
 
     public static bool AllowToBeFed(this Pawn pawn) => pawn.CompEquallyMilkable()?.MilkSettings?.canBeFed ?? false;

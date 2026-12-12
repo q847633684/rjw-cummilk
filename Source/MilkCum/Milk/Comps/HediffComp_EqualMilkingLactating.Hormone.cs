@@ -24,6 +24,17 @@ public partial class HediffComp_EqualMilkingLactating
     bool existedBeforeIngest;
     float severityBeforeLastMerge;
     float uBeforeLastMerge;
+    bool drugInducedLactation;
+
+    public bool DrugInducedLactation => drugInducedLactation;
+
+    public void MarkDrugInducedLactation() => drugInducedLactation = true;
+
+    public void ClearDrugInducedLactation()
+    {
+        drugInducedLactation = false;
+        drugLactationAccumulatedTicks = 0;
+    }
 
     public bool ReserveInitialized => reserveInitialized;
     public int LastEffectiveEmptyTick => lastEffectiveEmptyTick;
@@ -171,6 +182,7 @@ public partial class HediffComp_EqualMilkingLactating
             lastEffectiveEmptyTick = Find.TickManager.TicksGame;
         if (parent.Severity > LactationHormoneMath.SeverityCap)
             parent.Severity = LactationHormoneMath.SeverityCap;
+        MarkDrugInducedLactation();
     }
 
     /// <summary>已在泌乳时的补药：Severity 用服药前剂量严重度，U 只加一次，且不低于补药前。</summary>
@@ -195,6 +207,7 @@ public partial class HediffComp_EqualMilkingLactating
         lastGrantedReserve = weaningReserveDays;
         grantRestoreAvailable = true;
         reserveInitialized = true;
+        MarkDrugInducedLactation();
     }
 
     void TickHormoneLayer()
@@ -267,6 +280,7 @@ public partial class HediffComp_EqualMilkingLactating
         Scribe_Values.Look(ref drainedToday, "EM.DrainedToday", 0f);
         Scribe_Collections.Look(ref drainAccumTicks, "EM.DrainAccumTicks", LookMode.Value);
         Scribe_Collections.Look(ref drainAccumAmounts, "EM.DrainAccumAmounts", LookMode.Value);
+        Scribe_Values.Look(ref drugInducedLactation, "EM.DrugInducedLactation", false);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             if (weaningReserveDays <= 0f)

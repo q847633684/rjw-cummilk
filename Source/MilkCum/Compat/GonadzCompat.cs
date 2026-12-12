@@ -36,7 +36,7 @@ public static class GonadzCompat
         }
     }
 
-    /// <summary>雌激素相对 MaxEstrogen 的流速乘数：约 0.9～1.15；无 Gonadz/关闭时 1。</summary>
+    /// <summary>雌激素相对 MaxEstrogen 的流速乘数：约 1.10～0.90；无 Gonadz/关闭时 1。</summary>
     public static float GetEstrogenFlowMultiplier(Pawn pawn)
     {
         if (!EqualMilkingSettings.enableGonadzEstrogenFlowBridge || pawn == null) return 1f;
@@ -46,7 +46,7 @@ public static class GonadzCompat
         {
             float e = Convert.ToSingle(_calcEstrogen.Invoke(null, new object[] { pawn }));
             float t = Mathf.Clamp01(e / Mathf.Max(1f, _maxEstrogen));
-            return Mathf.Clamp(0.9f + 0.25f * t, 0.85f, 1.15f);
+            return Mathf.Clamp(1.10f - 0.20f * t, 0.85f, 1.15f);
         }
         catch (Exception ex)
         {

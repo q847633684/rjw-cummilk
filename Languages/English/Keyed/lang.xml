@@ -353,7 +353,7 @@
     <EM.EnableMilkingPrivacyBridge>Milking privacy (Privacy Please)</EM.EnableMilkingPrivacyBridge>
     <EM.EnableMilkingPrivacyBridgeDesc>While milking, periodically run Privacy Please witness checks on the milked pawn.</EM.EnableMilkingPrivacyBridgeDesc>
     <EM.EnableMenstruationFlowBridge>Menstruation flow bridge</EM.EnableMenstruationFlowBridge>
-    <EM.EnableMenstruationFlowBridgeDesc>Cycle stage lightly adjusts milk flow (pregnant up, bleeding down). Requires RJW Menstruation.</EM.EnableMenstruationFlowBridgeDesc>
+    <EM.EnableMenstruationFlowBridgeDesc>Cycle stage lightly adjusts milk flow (slightly down while estrogen or progesterone is high, back to baseline during bleeding and recovery). Requires RJW Menstruation.</EM.EnableMenstruationFlowBridgeDesc>
     <EM.EnableMenstruationMilkBridge>Menstruation milk UI / nipple bridge</EM.EnableMenstruationMilkBridge>
     <EM.EnableMenstruationMilkBridgeDesc>Womb-status milk bottle self-milks via Equal Milking pools; milking advances menstruation nipple progress (replaces old MilkModule). Requires RJW Menstruation.</EM.EnableMenstruationMilkBridgeDesc>
     <EM.EnableMenstruationFluidsBridge>Menstruation Fluids drip bridge</EM.EnableMenstruationFluidsBridge>
@@ -363,7 +363,7 @@
     <EM.EnableDeflateDrainMenstrualCums>Deflate → drain uterine cums</EM.EnableDeflateDrainMenstrualCums>
     <EM.EnableDeflateDrainMenstrualCumsDesc>When Cumflation severity drops from deflate/leak, lightly force-excrete menstrual cums. Requires RJW Menstruation.</EM.EnableDeflateDrainMenstrualCumsDesc>
     <EM.EnableGonadzEstrogenFlowBridge>Gonadz estrogen flow bridge</EM.EnableGonadzEstrogenFlowBridge>
-    <EM.EnableGonadzEstrogenFlowBridgeDesc>Lightly scales milk flow from Gonadz estrogen (~0.9–1.15). Requires Gonadz Reloaded. No belly volume (belly ≠ breast).</EM.EnableGonadzEstrogenFlowBridgeDesc>
+    <EM.EnableGonadzEstrogenFlowBridgeDesc>Lightly scales milk flow from Gonadz estrogen (~1.10–0.90, higher estrogen lowers flow). Requires Gonadz Reloaded. No belly volume (belly ≠ breast).</EM.EnableGonadzEstrogenFlowBridgeDesc>
     <EM.EnableSexperienceMilkingXp>Sexperience XP from milking</EM.EnableSexperienceMilkingXp>
     <EM.EnableSexperienceMilkingXpDesc>Milking and nursing grant a little Sex skill XP when Sexperience is loaded.</EM.EnableSexperienceMilkingXpDesc>
     <EM.EnableQuirksLactationBridge>Quirks lactation bridge</EM.EnableQuirksLactationBridge>

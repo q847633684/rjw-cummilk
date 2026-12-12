@@ -229,6 +229,8 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         AddReserveDays(days, rememberGrant: true);
         if (parent != null && parent.Severity >= 0.5f)
             severityFloorActive = true;
+        if (deltaSeverity > 0f)
+            MarkDrugInducedLactation();
     }
 
     /// <summary>TryMergeWith 路径：只记录合并，不加 U。仅在服药吞服窗口内置 pending。</summary>
@@ -293,6 +295,7 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         if (parent != null && parent.Severity < 0.5f)
             parent.Severity = 0.5f;
         severityFloorActive = true;
+        ClearDrugInducedLactation();
     }
 
     /// <summary>雕塑周期等：只增加少量 U，不抬 Severity。</summary>
@@ -336,6 +339,7 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         weaningReserveDays = 0f;
         suckStimulusLevel = 0f;
         drugLactationAccumulatedTicks = 0;
+        drugInducedLactation = false;
         CompEquallyMilkable?.ClearPools();
         Pawn.health.RemoveHediff(parent);
     }
