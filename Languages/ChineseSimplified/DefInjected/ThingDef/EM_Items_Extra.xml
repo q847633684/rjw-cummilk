@@ -15,5 +15,5 @@
 	<EM_FungoidSporeMilk.label>菌人孢子奶</EM_FungoidSporeMilk.label>
 	<EM_FungoidSporeMilk.description>菌人泌乳产出的带有泥土气息、泛着微光的乳液。</EM_FungoidSporeMilk.description>
 	<EM_BedsidePumpStation.label>床边集液站</EM_BedsidePumpStation.label>
-	<EM_BedsidePumpStation.description>紧贴床边放置的小型电动抽吸与集液终端。仅在关联到床铺且通电运行时生效：自动将床上小人穿戴的便携吸奶/吸精/吸阴泵产出排入相连管网或堆放在集液站旁，并提升 20% 睡眠采集效率。</EM_BedsidePumpStation.description>
+	<EM_BedsidePumpStation.description>紧贴床边放置的小型电动抽吸与集液终端。仅在关联到床铺且通电运行时生效：自动将床上小人穿戴的便携吸奶/吸精/吸阴泵产出排入相连管网，或收入内置冷藏储存（12 堆；通电时不腐败，断电后约有 3 日余冷），储存满时堆放在集液站旁。保留产主印章与食用名单。搬运工不会放入或取走站内物品，可右键取出或食用。睡眠采集效率提升 20%。</EM_BedsidePumpStation.description>
 </LanguageData>

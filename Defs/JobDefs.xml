@@ -38,6 +38,18 @@
         <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
         <casualInterruptible>true</casualInterruptible>
     </JobDef>
+    <JobDef>
+        <defName>EM_TakeFromBedsideStation</defName>
+        <driverClass>MilkCum.Milk.Jobs.JobDriver_TakeFromBedsideStation</driverClass>
+        <reportString>taking TargetB from TargetA.</reportString>
+        <casualInterruptible>true</casualInterruptible>
+    </JobDef>
+    <JobDef>
+        <defName>EM_EatFromBedsideStation</defName>
+        <driverClass>MilkCum.Milk.Jobs.JobDriver_TakeFromBedsideStation</driverClass>
+        <reportString>taking TargetB from TargetA to eat.</reportString>
+        <casualInterruptible>true</casualInterruptible>
+    </JobDef>
 
     <WorkGiverDef>
         <defName>EM_BreastCareWork</defName>

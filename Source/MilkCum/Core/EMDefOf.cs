@@ -28,6 +28,8 @@ public static class EMDefOf
     public static JobDef EM_ComfortLactatingPartner;
     public static JobDef EM_BreastCare;
     public static JobDef EM_StealMilk;
+    public static JobDef EM_TakeFromBedsideStation;
+    public static JobDef EM_EatFromBedsideStation;
     public static WorkGiverDef EM_BreastCareWork;
     public static GeneDef EM_Lactation_Enhanced;
     public static GeneDef EM_Lactation_Poor;

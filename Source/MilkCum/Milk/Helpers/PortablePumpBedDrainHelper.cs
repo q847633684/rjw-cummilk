@@ -10,8 +10,9 @@ namespace MilkCum.Milk.Helpers;
 /// 便携泵睡梦/卧床自动排空辅助（方案 A：严格依赖已关联且通电的床边集液站 <c>EM_BedsidePumpStation</c>）。
 /// 穿戴便携吸奶/吸精/吸阴泵的小人躺在关联了通电床边集液站的床上时：
 /// 1. 优先将产出并入集液站自身或相邻格的管网（由 PipeSystem 程序集注入）；
-/// 2. 否则整齐堆叠在集液站同格或附近；
-/// 3. 同时向便携泵提供 20% 睡眠恒压采集加成（<see cref="BedsideStationFlowMult"/>）。
+/// 2. 否则收入集液站内置储存（<see cref="Comp_BedsideStationStorage"/>，通电保鲜）；
+/// 3. 储存满时整齐堆叠在集液站同格或附近；
+/// 4. 同时向便携泵提供 20% 睡眠恒压采集加成（<see cref="BedsideStationFlowMult"/>）。
 /// 未关联床边集液站或未通电时，不触发自动排空。
 /// </summary>
 public static class PortablePumpBedDrainHelper
@@ -77,7 +78,11 @@ public static class PortablePumpBedDrainHelper
 		if (TryRouteToPipeNet != null && TryRouteToPipeNet(wearer, station, thing))
 			return true;
 
-		// 2. 整齐堆叠在集液站同格，放不下则附近落地
+		// 2. 收入集液站内置储存（通电保鲜）
+		if (station.TryGetComp<Comp_BedsideStationStorage>()?.TryAccept(thing) == true)
+			return true;
+
+		// 3. 储存满：整齐堆叠在集液站同格，放不下则附近落地
 		if (GenPlace.TryPlaceThing(thing, station.Position, station.Map, ThingPlaceMode.Direct))
 			return true;
 		return GenPlace.TryPlaceThing(thing, station.Position, station.Map, ThingPlaceMode.Near);

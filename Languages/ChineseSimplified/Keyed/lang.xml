@@ -569,4 +569,13 @@
     <EM.OpenAciSettings>打开 ACI（亲属恋爱与血统基因）设置…</EM.OpenAciSettings>
     <EM.EnableBuiltInPipeSystem>启用内置奶管系统（VEF PipeSystem）</EM.EnableBuiltInPipeSystem>
     <EM.EnableBuiltInPipeSystemDesc>关闭后隐藏本模组内置的奶管/储罐/水龙头建造栏，停用断管警报，并停止挤奶台/床边泵自动入管（适合改用其他管道模组或纯瓶装玩法；已有存档已造建筑不会报错）。</EM.EnableBuiltInPipeSystemDesc>
+    <EM.BedsideStationStorageInspect>储存：{0} / {1} 堆</EM.BedsideStationStorageInspect>
+    <EM.BedsideStationPreserving>已通电：冷藏保鲜（不腐败）</EM.BedsideStationPreserving>
+    <EM.BedsideStationResidualCold>余冷：约还可保鲜 {0} 天</EM.BedsideStationResidualCold>
+    <EM.BedsideStationNotPreserving>未通电：内容物正常腐败</EM.BedsideStationNotPreserving>
+    <EM.BedsideStationDropAll>全部取出</EM.BedsideStationDropAll>
+    <EM.BedsideStationDropAllDesc>把床边集液站内储存的物品全部放到附近地面。</EM.BedsideStationDropAllDesc>
+    <EM.BedsideStationTake>取出 {0}</EM.BedsideStationTake>
+    <EM.BedsideStationEat>食用 {0}</EM.BedsideStationEat>
+    <EM.BedsideStationNotAllowed>不可食用（产主名单或食物限制）</EM.BedsideStationNotAllowed>
 </LanguageData>

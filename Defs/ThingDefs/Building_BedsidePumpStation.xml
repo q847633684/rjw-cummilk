@@ -3,7 +3,7 @@
 	<ThingDef ParentName="BuildingBase">
 		<defName>EM_BedsidePumpStation</defName>
 		<label>bedside pump station</label>
-		<description>A compact powered suction and drainage station placed adjacent to a bed. While linked to a bed and powered on, it automatically drains portable breast, cum, and vagina pumps worn by sleeping pawns into connected milk/fluid pipes or stack them beside the station, boosting pumping efficiency by 20%. Has no effect unless linked to a bed.</description>
+		<description>A compact powered suction and drainage station placed adjacent to a bed. While linked to a bed and powered on, it automatically drains portable breast, cum, and vagina pumps worn by sleeping pawns into connected milk/fluid pipes, or into its built-in refrigerated storage (12 stacks; contents do not spoil while powered, and residual cold lasts about 3 days after power loss). When storage is full, output is stacked beside the station. Producer stamps and consumer restrictions are kept. Haulers never move items in or out; take or eat stored items via right-click. Pumping efficiency +20%. Has no effect unless linked to a bed.</description>
 		<graphicData>
 			<texPath>Things/Building/Production/BedsidePumpStation</texPath>
 			<graphicClass>Graphic_Multi</graphicClass>
@@ -12,6 +12,7 @@
 				<volume>(0.45, 0.5, 0.45)</volume>
 			</shadowData>
 		</graphicData>
+		<tickerType>Rare</tickerType>
 		<altitudeLayer>Building</altitudeLayer>
 		<passability>PassThroughOnly</passability>
 		<fillPercent>0.45</fillPercent>
@@ -46,9 +47,15 @@
 		<comps>
 			<li Class="CompProperties_Power">
 				<compClass>CompPowerTrader</compClass>
-				<basePowerConsumption>50</basePowerConsumption>
+				<basePowerConsumption>80</basePowerConsumption>
 			</li>
 			<li Class="CompProperties_Flickable" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_BedsideStationStorage">
+				<maxStacks>12</maxStacks>
+				<poweredRotFactor>0</poweredRotFactor>
+				<coldBufferDays>3</coldBufferDays>
+				<coldChargeHours>2</coldChargeHours>
+			</li>
 			<li Class="CompProperties_Facility">
 				<maxSimultaneous>1</maxSimultaneous>
 				<mustBePlacedAdjacent>true</mustBePlacedAdjacent>

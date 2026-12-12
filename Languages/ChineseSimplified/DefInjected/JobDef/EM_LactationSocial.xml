@@ -3,4 +3,6 @@
   <EM_ComfortLactatingPartner.reportString>正在安抚 TargetA。</EM_ComfortLactatingPartner.reportString>
   <EM_BreastCare.reportString>正在缓解乳胀。</EM_BreastCare.reportString>
   <EM_StealMilk.reportString>正在偷喝 TargetA。</EM_StealMilk.reportString>
+  <EM_TakeFromBedsideStation.reportString>正在从 TargetA 取出 TargetB。</EM_TakeFromBedsideStation.reportString>
+  <EM_EatFromBedsideStation.reportString>正在从 TargetA 取出 TargetB 食用。</EM_EatFromBedsideStation.reportString>
 </LanguageData>
