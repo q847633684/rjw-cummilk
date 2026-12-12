@@ -15,6 +15,7 @@
 		<li IfModActive="vanillaexpanded.achievements">Mods/Achievements</li>
 		<li IfModActive="vanillaexpanded.outposts">Mods/Outposts</li>
 		<li IfModActive="vanillaracesexpanded.phytokin,vanillaracesexpanded.fungoid,vanillaracesexpanded.pigskin,pupa.insectgirls">Mods/VRE</li>
+		<li IfModActive="vanillaexpanded.vcooke">Mods/VCE</li>
 		<!-- Integrations/：本模自带大型可插拔模块 -->
 		<li IfModActive="rim.job.world">Integrations/RJW</li>
 		<!-- 本模自有妹汁线；与 Girl Cum Plus 硬互斥（About incompatibleWith） -->
