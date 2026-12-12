@@ -54,7 +54,7 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     float lastMergedDrugSeverity;
     /// <summary>最近一次 TryMergeWith 进水前的 L。</summary>
     float lactationAmountBeforeLastMerge;
-    /// <summary>是否有尚未被 Postfix 消费的合并记录。</summary>
+    /// <summary>是否有尚未被 Postfix 消费的合并记录（仅吞服 Lactating 窗口内可置位）。</summary>
     bool pendingDrugMerge;
 
     public CompEquallyMilkable CompEquallyMilkable => this.Pawn.CompEquallyMilkable();
@@ -284,14 +284,24 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             currentLactationAmount, deltaSeverity, PoolModelConstants.DoseToLFactor, floor: 0f);
     }
 
-    /// <summary>TryMergeWith 路径：记录并入量与进水前 L，再 AddFromDrug。</summary>
+    /// <summary>TryMergeWith 路径：同步 L；仅在服药吞服窗口内置 pending，供 Postfix 校正。</summary>
     public void RecordAndApplyDrugMerge(float mergedSeverity)
     {
         lactationAmountBeforeLastMerge = currentLactationAmount;
         lastMergedDrugSeverity = Mathf.Max(0f, mergedSeverity);
-        pendingDrugMerge = true;
+        // 基因/调试器等非吞服合并：仍进水，但不挂 pending，避免串到下次吃药
+        if (DrugMergeIngestionScope.IsActive)
+            pendingDrugMerge = true;
         if (lastMergedDrugSeverity > 0f)
             AddFromDrug(lastMergedDrugSeverity);
+    }
+
+    /// <summary>吞服 Prefix：清掉残留 pending，避免非服药合并串值。</summary>
+    public void ClearPendingDrugMerge()
+    {
+        pendingDrugMerge = false;
+        lastMergedDrugSeverity = 0f;
+        lactationAmountBeforeLastMerge = currentLactationAmount;
     }
 
     /// <summary>消费一次合并记录（供 ingestion Postfix）。无待消费记录时返回 false。</summary>

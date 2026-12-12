@@ -241,6 +241,7 @@
     <EM.MilkFlowSetting>Setting</EM.MilkFlowSetting>
     <EM.MilkFlowMenstruation>Cycle</EM.MilkFlowMenstruation>
     <EM.MilkFlowGonadz>Estrogen</EM.MilkFlowGonadz>
+    <EM.MilkFlowEnvironment>Environment</EM.MilkFlowEnvironment>
     <EM.MilkFlowPressure>Pressure</EM.MilkFlowPressure>
     <EM.MilkFlowLetdown>Letdown</EM.MilkFlowLetdown>
     <EM.MilkFlowFactorItem>{0}×{1}</EM.MilkFlowFactorItem>
@@ -331,6 +332,7 @@
     <EM.TipModGenes>Genes</EM.TipModGenes>
     <EM.TipModMenstruation>Cycle</EM.TipModMenstruation>
     <EM.TipModGonadz>Estrogen</EM.TipModGonadz>
+    <EM.TipModEnvironment>Environment</EM.TipModEnvironment>
     <EM.TipModItem>{0}×{1}</EM.TipModItem>
     <EM.FoodTipLactationCompactFilling>Lactation hunger −{0}/day (filling) · ≈{1} nutrition per full cycle</EM.FoodTipLactationCompactFilling>
     <EM.FoodTipLactationCompactFull>Lactation hunger 0 (full) · ≈{0} nutrition per full cycle</EM.FoodTipLactationCompactFull>

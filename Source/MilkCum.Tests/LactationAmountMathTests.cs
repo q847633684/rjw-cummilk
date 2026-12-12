@@ -81,4 +81,26 @@ public class LactationAmountMathTests
             doseToLFactor: 1f);
         Assert.Equal(1.5f, l, precision: 5);
     }
+
+    [Fact]
+    public void ApplyDrugMergeCorrection_Handshake_ActualZeroAppliesFullTarget()
+    {
+        // 无合并进水记录：actual=0 → 整份 Δs 补入
+        float l = LactationAmountMath.ApplyDrugMergeCorrection(
+            lBefore: 1.2f,
+            actualMergedSeverity: 0f,
+            targetDeltaS: 0.4f);
+        Assert.Equal(1.6f, l, precision: 5);
+    }
+
+    [Fact]
+    public void ApplyDrugMergeCorrection_Handshake_IdenticalActualNeedsNoCorrection()
+    {
+        float l = LactationAmountMath.ApplyDrugMergeCorrection(
+            lBefore: 2f,
+            actualMergedSeverity: 0.5f,
+            targetDeltaS: 0.5f);
+        Assert.Equal(2.5f, l, precision: 5);
+        Assert.Equal(0f, LactationAmountMath.DrugCorrectionDeltaS(0.5f, 0.5f), precision: 5);
+    }
 }

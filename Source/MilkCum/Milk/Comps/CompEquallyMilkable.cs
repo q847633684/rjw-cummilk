@@ -79,8 +79,10 @@ public partial class CompEquallyMilkable : CompMilkable
     private int lastFullPoolLetterTick = -1;
     /// <summary>四层模型（阶段3.2）：组织适应导致的容量增量 ≥0，maxFullness = 基础容量 + 本值。</summary>
     private float capacityAdaptation;
-    /// <summary>2.3：药物泌乳状态缓存；仅状态变化时增删 EM_LactatingGain，检查间隔 60 tick。</summary>
+    /// <summary>药物泌乳状态缓存（负担/增益组合 stamp 见 LactationMaintain）。</summary>
     private bool cachedWasLactatingWithDrugInduced = false;
+    /// <summary>bit0=药物泌乳，bit1=要挂增益；与 ApplyDrugInducedLactationEffects 同步。</summary>
+    int cachedDrugLactationEffectStamp = -1;
     /// <summary>满池溢出累计量（仅 Debug 显示用）。</summary>
     internal float OverflowAccumulator => overflowAccumulator;
     /// <summary>连续满池 tick，供风险提示（≥60000 参与乳腺炎）。</summary>

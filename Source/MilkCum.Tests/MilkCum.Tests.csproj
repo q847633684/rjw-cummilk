@@ -16,6 +16,7 @@
     <!-- 仅链纯公式文件，避免拉整模游戏逻辑进测试 -->
     <Compile Include="..\MilkCum\Milk\Data\LactationPoolState.cs" Link="LactationPoolState.cs" />
     <Compile Include="..\MilkCum\Milk\Data\LactationAmountMath.cs" Link="LactationAmountMath.cs" />
+    <Compile Include="..\MilkCum\Milk\Data\BreastDrainMath.cs" Link="BreastDrainMath.cs" />
   </ItemGroup>
 
   <ItemGroup>

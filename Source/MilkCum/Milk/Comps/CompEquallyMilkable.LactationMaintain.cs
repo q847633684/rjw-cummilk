@@ -6,7 +6,7 @@ using Verse;
 
 namespace MilkCum.Milk.Comps;
 
-/// <summary>Lactating / 药物增益 Hediff 维护（无序列化键变更）。</summary>
+/// <summary>Lactating / 药物增益与负担 Hediff 维护（无序列化键变更）。</summary>
 public partial class CompEquallyMilkable
 {
     /// <summary>根据基因/物种/设置维护 Lactating Hediff（增删与 Severity），仅在 CompTick 调用，避免 Active getter 产生副作用。</summary>
@@ -35,24 +35,34 @@ public partial class CompEquallyMilkable
         }
     }
 
-    /// <summary>药物诱发泌乳时仅添加泌乳增益 Hediff。每 120 tick 检查一次，状态变化时才增删（有缓存，减少重复查找）。</summary>
+    /// <summary>药物诱发泌乳时同步 EM_DrugLactationBurden；EM_LactatingGain 仅在设置开启时挂上。状态变化才增删。</summary>
     private void ApplyDrugInducedLactationEffects()
     {
         if (Pawn == null || !Pawn.RaceProps.Humanlike) return;
         bool nowLactatingWithDrug = Pawn.IsLactating() && Pawn.HasDrugInducedLactation();
-        if (cachedWasLactatingWithDrugInduced == nowLactatingWithDrug)
+        bool wantGain = nowLactatingWithDrug && EqualMilkingSettings.lactatingGainEnabled;
+        // 负担与增益开关独立：用组合缓存避免关增益后负担漏切
+        int stamp = (nowLactatingWithDrug ? 1 : 0) | (wantGain ? 2 : 0);
+        if (cachedDrugLactationEffectStamp == stamp)
             return;
+        cachedDrugLactationEffectStamp = stamp;
         cachedWasLactatingWithDrugInduced = nowLactatingWithDrug;
 
-        if (EMDefOf.EM_LactatingGain != null)
+        BodyPartRecord part = Pawn.GetBreastOrChestPart();
+        SyncDrugLactationHediff(EMDefOf.EM_DrugLactationBurden, nowLactatingWithDrug, part);
+        SyncDrugLactationHediff(EMDefOf.EM_LactatingGain, wantGain, part);
+    }
+
+    void SyncDrugLactationHediff(HediffDef def, bool want, BodyPartRecord part)
+    {
+        if (def == null) return;
+        Hediff existing = Pawn.health.hediffSet.GetFirstHediffOfDef(def);
+        if (want)
         {
-            if (nowLactatingWithDrug)
-            {
-                if (Pawn.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_LactatingGain) == null)
-                    Pawn.health.AddHediff(EMDefOf.EM_LactatingGain, Pawn.GetBreastOrChestPart());
-            }
-            else if (Pawn.health.hediffSet.GetFirstHediffOfDef(EMDefOf.EM_LactatingGain) is Hediff gain)
-                Pawn.health.RemoveHediff(gain);
+            if (existing == null)
+                Pawn.health.AddHediff(def, part);
         }
+        else if (existing != null)
+            Pawn.health.RemoveHediff(existing);
     }
 }

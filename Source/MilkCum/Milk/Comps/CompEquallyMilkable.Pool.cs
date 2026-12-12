@@ -284,8 +284,7 @@ public partial class CompEquallyMilkable : CompMilkable
             * MenstruationCompat.GetFlowMultiplier(Pawn)
             * GonadzCompat.GetEstrogenFlowMultiplier(Pawn)
             * EqualMilkingSettings.defaultFlowMultiplierForHumanlike
-            * LactationPhysiologyHelper.GetFlowMultiplier(Pawn, this)
-            * DubsBadHygieneCompat.GetThirstFlowMultiplier(Pawn);
+            * LactationPhysiologyHelper.GetEffectiveEnvironmentFlowMultiplier(Pawn, this);
         entries ??= Pawn.GetBreastPoolEntries();
         if (adaptMult < 0f)
         {

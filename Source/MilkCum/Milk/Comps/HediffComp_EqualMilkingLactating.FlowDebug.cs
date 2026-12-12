@@ -45,16 +45,17 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         r.Setting = EqualMilkingSettings.defaultFlowMultiplierForHumanlike;
         r.Menstruation = MenstruationCompat.GetFlowMultiplier(Pawn);
         r.Gonadz = GonadzCompat.GetEstrogenFlowMultiplier(Pawn);
+        var milkComp = CompEquallyMilkable;
+        r.Environment = LactationPhysiologyHelper.GetEffectiveEnvironmentFlowMultiplier(Pawn, milkComp);
         float flowLeftMult = Pawn.GetMilkFlowMultiplierFromRJW_Left();
         float flowRightMult = Pawn.GetMilkFlowMultiplierFromRJW_Right();
         r.RjwSum = flowLeftMult + flowRightMult;
-        float flow = r.Drive * r.Hunger * r.Conditions * r.Genes * r.Setting * r.Menstruation * r.Gonadz * r.RjwSum;
+        float flow = r.Drive * r.Hunger * r.Conditions * r.Genes * r.Setting * r.Menstruation * r.Gonadz * r.Environment * r.RjwSum;
         var entries = Pawn.GetBreastPoolEntries();
-        var milkComp = CompEquallyMilkable;
         // 压力、喷乳反射、状态（如乳腺炎）均按「哪对乳房的哪一侧」分别计算
         if (entries.Count > 0 && milkComp != null)
         {
-            float baseWithoutConditions = r.Drive * r.Hunger * r.Genes * r.Setting * r.Menstruation * r.Gonadz;
+            float baseWithoutConditions = r.Drive * r.Hunger * r.Genes * r.Setting * r.Menstruation * r.Gonadz * r.Environment;
             float flowWithAllFactors = 0f;
             float sumWeightedLetdown = 0f;
             float sumWeightedPressure = 0f;
@@ -90,7 +91,7 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
                 flow = baseWithoutConditions * flowWithAllFactors;
             else
             {
-                float basePerDayFallback = r.Drive * r.Hunger * r.Conditions * r.Genes * r.Setting * r.Menstruation * r.Gonadz;
+                float basePerDayFallback = r.Drive * r.Hunger * r.Conditions * r.Genes * r.Setting * r.Menstruation * r.Gonadz * r.Environment;
                 flow = basePerDayFallback * r.RjwSum;
                 // 回退支与实装一致：关压力时按撑大硬顶停，不用 maxFullness
                 if (!EqualMilkingSettings.enablePressureFactor && fullness >= stretchTotal) flow = 0f;
@@ -101,7 +102,7 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         else
         {
             float stretchTotal = milkComp != null ? milkComp.GetStretchTotalCapacity() : maxF;
-            float basePerDay = r.Drive * r.Hunger * r.Conditions * r.Genes * r.Setting * r.Menstruation * r.Gonadz;
+            float basePerDay = r.Drive * r.Hunger * r.Conditions * r.Genes * r.Setting * r.Menstruation * r.Gonadz * r.Environment;
             if (EqualMilkingSettings.enablePressureFactor)
             {
                 r.Pressure = EqualMilkingSettings.GetPressureFactor(fullness / Mathf.Max(0.001f, stretchTotal));
@@ -130,6 +131,8 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         public float Setting;
         public float Menstruation;
         public float Gonadz;
+        /// <summary>退奶/应激/Cum/泵 × 口渴；与 UpdateMilkPools 同调。</summary>
+        public float Environment;
         public float RjwSum;
         public float Pressure;
         public float Letdown;
@@ -151,6 +154,7 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         parts.Add("EM.MilkFlowFactorItem".Translate("EM.MilkFlowSetting".Translate(), FormatFlowFactor(b.Setting)));
         parts.Add("EM.MilkFlowFactorItem".Translate("EM.MilkFlowMenstruation".Translate(), FormatFlowFactor(b.Menstruation)));
         parts.Add("EM.MilkFlowFactorItem".Translate("EM.MilkFlowGonadz".Translate(), FormatFlowFactor(b.Gonadz)));
+        parts.Add("EM.MilkFlowFactorItem".Translate("EM.MilkFlowEnvironment".Translate(), FormatFlowFactor(b.Environment)));
         parts.Add("EM.MilkFlowFactorItem".Translate(leftSide ? "EM.PoolLeftBreast".Translate() : "EM.PoolRightBreast".Translate(), FormatFlowFactor(sideMult)));
         parts.Add("EM.MilkFlowFactorItem".Translate("EM.MilkFlowPressure".Translate(), FormatFlowFactor(pressure)));
         parts.Add("EM.MilkFlowFactorItem".Translate("EM.MilkFlowLetdown".Translate(), FormatFlowFactor(letdown)));
@@ -169,6 +173,7 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         list.Add("EM.MilkFlowFactorLine".Translate("EM.MilkFlowSetting".Translate(), FormatFlowFactor(b.Setting)));
         list.Add("EM.MilkFlowFactorLine".Translate("EM.MilkFlowMenstruation".Translate(), FormatFlowFactor(b.Menstruation)));
         list.Add("EM.MilkFlowFactorLine".Translate("EM.MilkFlowGonadz".Translate(), FormatFlowFactor(b.Gonadz)));
+        list.Add("EM.MilkFlowFactorLine".Translate("EM.MilkFlowEnvironment".Translate(), FormatFlowFactor(b.Environment)));
         list.Add("EM.MilkFlowFactorLine".Translate("EM.MilkFlowConditions".Translate(), FormatFlowFactor(conditions)));
         list.Add("EM.MilkFlowFactorLine".Translate("EM.MilkFlowDrive".Translate(), FormatFlowFactor(b.Drive)));
         list.Add("EM.MilkFlowFactorLine".Translate("EM.MilkFlowHunger".Translate(), FormatFlowFactor(b.Hunger)));
@@ -193,6 +198,7 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         AddIf("EM.TipModGenes", b.Genes);
         AddIf("EM.TipModMenstruation", b.Menstruation);
         AddIf("EM.TipModGonadz", b.Gonadz);
+        AddIf("EM.TipModEnvironment", b.Environment);
         return parts.Count == 0 ? null : string.Join(" · ", parts);
     }
     public override string CompDebugString()

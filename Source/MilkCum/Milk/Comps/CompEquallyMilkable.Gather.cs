@@ -119,7 +119,7 @@ public partial class CompEquallyMilkable : CompMilkable
                 return remaining;
             float leftF = GetFullnessForKey(leftE.Key);
             float rightF = GetFullnessForKey(rightE.Key);
-            bool drainLeftFirst = leftF > rightF || Mathf.Approximately(leftF, rightF);
+            bool drainLeftFirst = BreastDrainMath.PreferLeftFirst(leftF, rightF);
             string firstKey = drainLeftFirst ? leftE.Key : rightE.Key;
             string secondKey = drainLeftFirst ? rightE.Key : leftE.Key;
             float firstF = drainLeftFirst ? leftF : rightF;

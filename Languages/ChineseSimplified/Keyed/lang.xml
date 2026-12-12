@@ -241,6 +241,7 @@
     <EM.MilkFlowSetting>设置</EM.MilkFlowSetting>
     <EM.MilkFlowMenstruation>周期</EM.MilkFlowMenstruation>
     <EM.MilkFlowGonadz>雌激素</EM.MilkFlowGonadz>
+    <EM.MilkFlowEnvironment>环境</EM.MilkFlowEnvironment>
     <EM.MilkFlowPressure>压力</EM.MilkFlowPressure>
     <EM.MilkFlowLetdown>喷乳反射</EM.MilkFlowLetdown>
     <EM.MilkFlowFactorItem>{0}×{1}</EM.MilkFlowFactorItem>
@@ -331,6 +332,7 @@
     <EM.TipModGenes>基因</EM.TipModGenes>
     <EM.TipModMenstruation>经期</EM.TipModMenstruation>
     <EM.TipModGonadz>雌激素</EM.TipModGonadz>
+    <EM.TipModEnvironment>环境</EM.TipModEnvironment>
     <EM.TipModItem>{0}×{1}</EM.TipModItem>
     <EM.FoodTipLactationCompactFilling>泌乳耗粮 −{0}/天（灌满中）· 满池约 {1} 营养</EM.FoodTipLactationCompactFilling>
     <EM.FoodTipLactationCompactFull>泌乳耗粮 0（池满）· 满池约 {0} 营养</EM.FoodTipLactationCompactFull>

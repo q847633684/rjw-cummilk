@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Cumpilation.Cumflation;
+using MilkCum.Compat;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.RJW;
@@ -61,6 +62,13 @@ public static class LactationPhysiologyHelper
             m = Mathf.Min(2f, m * Comp_PortableBreastPump.EmptySuckFlowMult);
         return m;
     }
+
+    /// <summary>
+    /// 实际进水共用的环境倍率：生理外乘（退奶/应激/Cum/泵）× 口渴（Dubs）。
+    /// 进水、悬停流速、额外饥饿必须同调，避免「看着慢了但耗粮不降」。
+    /// </summary>
+    public static float GetEffectiveEnvironmentFlowMultiplier(Pawn pawn, CompEquallyMilkable milk)
+        => GetFlowMultiplier(pawn, milk) * DubsBadHygieneCompat.GetThirstFlowMultiplier(pawn);
 
     /// <summary>喷乳刺激外乘：应激压低、Cum 抬高。</summary>
     public static float GetLetdownStimulusMultiplier(Pawn pawn, CompEquallyMilkable milk)
