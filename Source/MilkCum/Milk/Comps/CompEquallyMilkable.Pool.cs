@@ -264,6 +264,7 @@ public partial class CompEquallyMilkable : CompMilkable
         leftFullness = 0f;
         rightFullness = 0f;
         breastFullness?.Clear();
+        ResetSideWeaning();
         SyncBaseFullness();
     }
 
@@ -341,8 +342,8 @@ public partial class CompEquallyMilkable : CompMilkable
                     : (curRight >= stretchRight ? 0f : 1f);
                 float conditionsLeft = Pawn.GetConditionsForSide(leftE.Key);
                 float conditionsRight = Pawn.GetConditionsForSide(rightE.Key);
-                float flowLeft = leftE.FlowMultiplier * flowPerTickScale * conditionsLeft * pressureLeft * (EqualMilkingSettings.enableLetdownReflex ? lactatingComp.GetLetdownReflexFlowMultiplier(leftE.Key) : 1f);
-                float flowRight = rightE.FlowMultiplier * flowPerTickScale * conditionsRight * pressureRight * (EqualMilkingSettings.enableLetdownReflex ? lactatingComp.GetLetdownReflexFlowMultiplier(rightE.Key) : 1f);
+                float flowLeft = leftE.FlowMultiplier * flowPerTickScale * conditionsLeft * pressureLeft * GetSideWeaningFlowRatio(leftE.Key) * (EqualMilkingSettings.enableLetdownReflex ? lactatingComp.GetLetdownReflexFlowMultiplier(leftE.Key) : 1f);
+                float flowRight = rightE.FlowMultiplier * flowPerTickScale * conditionsRight * pressureRight * GetSideWeaningFlowRatio(rightE.Key) * (EqualMilkingSettings.enableLetdownReflex ? lactatingComp.GetLetdownReflexFlowMultiplier(rightE.Key) : 1f);
                 var pairPool = new LactationPoolState();
                 pairPool.SetFrom(curLeft, curRight, 0);
                 float overflow = pairPool.TickGrowth(flowLeft, flowRight, leftCap, rightCap, stretchLeft, stretchRight);
@@ -361,7 +362,7 @@ public partial class CompEquallyMilkable : CompMilkable
                         ? EqualMilkingSettings.GetPressureFactor(current / Mathf.Max(0.001f, stretchCap))
                         : (current >= stretchCap ? 0f : 1f);
                     float conditionsE = Pawn.GetConditionsForSide(e.Key);
-                    float flowPerTick = e.FlowMultiplier * flowPerTickScale * conditionsE * pressure * (EqualMilkingSettings.enableLetdownReflex ? lactatingComp.GetLetdownReflexFlowMultiplier(e.Key) : 1f);
+                    float flowPerTick = e.FlowMultiplier * flowPerTickScale * conditionsE * pressure * GetSideWeaningFlowRatio(e.Key) * (EqualMilkingSettings.enableLetdownReflex ? lactatingComp.GetLetdownReflexFlowMultiplier(e.Key) : 1f);
                     var (newFullness, overflow) = LactationPoolState.SingleBreastTickGrowth(current, flowPerTick, baseCap, stretchCap);
                     breastFullness[e.Key] = newFullness;
                     overflowTotal += overflow;

@@ -75,7 +75,7 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
                     ? EqualMilkingSettings.GetPressureFactor(fullE / Mathf.Max(0.001f, stretch))
                     : (fullE >= stretch ? 0f : 1f);
                 float letdownE = EqualMilkingSettings.enableLetdownReflex ? GetLetdownReflexFlowMultiplier(e.Key) : 1f;
-                float weightSansConditions = e.FlowMultiplier * pressureE * letdownE;
+                float weightSansConditions = e.FlowMultiplier * pressureE * letdownE * milkComp.GetSideWeaningFlowRatio(e.Key);
                 float contrib = conditionsE * weightSansConditions;
                 flowWithAllFactors += contrib;
                 sumWeightedLetdown += e.FlowMultiplier * letdownE;
@@ -132,7 +132,7 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         public float Setting;
         public float Menstruation;
         public float Gonadz;
-        /// <summary>退奶/应激/Cum/泵 × 口渴；与 UpdateMilkPools 同调。</summary>
+        /// <summary>退奶平均值/应激/Cum/泵/产后曲线/昼夜/失血 × 口渴；与 UpdateMilkPools 同调。</summary>
         public float Environment;
         public float RjwSum;
         public float Pressure;

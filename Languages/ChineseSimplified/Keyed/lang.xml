@@ -156,11 +156,11 @@
     <EM.RjwSexSatisfactionAfterNursing>哺乳后性行为额外满足</EM.RjwSexSatisfactionAfterNursing>
     <EM.RjwSexSatisfactionAfterNursingDesc>刚哺乳后不久进行性行为获得额外满足。</EM.RjwSexSatisfactionAfterNursingDesc>
     <EM.RjwLactationFertility>泌乳期怀孕概率：{0}</EM.RjwLactationFertility>
-    <EM.RjwLactationFertilityDesc>简单和牧场：泌乳时 RJW 生育能力乘以此值（0～1），默认 85%。写实、标准、硬核改用原版泌乳的 5% 生育系数，此滑块不生效。</EM.RjwLactationFertilityDesc>
+    <EM.RjwLactationFertilityDesc>简单和牧场：泌乳时 RJW 生育能力乘以此值（0～1），默认 85%。维持泌乳期间会进一步压低，停止维持后随回乳储备下降逐渐恢复。写实、标准、硬核在维持期间为 5%，之后随储备下降逐渐恢复，此滑块不生效。</EM.RjwLactationFertilityDesc>
     <EM.RjwLactatingInSexDesc>性互动中显示泌乳状态</EM.RjwLactatingInSexDesc>
     <EM.RjwLactatingInSexDescDesc>泌乳期小人在 RJW 性互动中可能获得不同描述。</EM.RjwLactatingInSexDescDesc>
     <EM.RjwSexAddsLactationBoost>性行为后增加奶池</EM.RjwSexAddsLactationBoost>
-    <EM.RjwSexAddsLactationBoostDesc>开启后，参与性行为的泌乳者会获得少量奶池进水（ΔL），受耐受与种族倍率影响。</EM.RjwSexAddsLactationBoostDesc>
+    <EM.RjwSexAddsLactationBoostDesc>开启后，参与性行为的泌乳者会获得少量回乳储备，仅受种族倍率影响，不受耐受折扣。</EM.RjwSexAddsLactationBoostDesc>
     <EM.RjwSexLactationBoostDeltaS>性行为泌乳 Δs：{0}</EM.RjwSexLactationBoostDeltaS>
     <EM.DubsBadHygieneSection>--- Dubs Bad Hygiene（乳腺炎卫生触发）---</EM.DubsBadHygieneSection>
     <EM.UseDubsBadHygieneForMastitis>乳腺炎/堵塞使用 DBH 卫生需求</EM.UseDubsBadHygieneForMastitis>
@@ -182,7 +182,7 @@
     <EM.MastitisMtbDaysMultiplierAnimal>动物乳腺炎 MTB 乘数：{0}</EM.MastitisMtbDaysMultiplierAnimal>
     <EM.MastitisMtbDaysMultiplierAnimalDesc>非人形（动物）的乳腺炎基准 MTB 乘数。在启用动物乳腺炎时使用。</EM.MastitisMtbDaysMultiplierAnimalDesc>
     <EM.AllowToleranceAffectMilk>耐受影响泌乳效率</EM.AllowToleranceAffectMilk>
-    <EM.AllowToleranceAffectMilkDesc>关闭后，催乳素耐受不降低产奶流速或持续时间（E_tol = 1）。</EM.AllowToleranceAffectMilkDesc>
+    <EM.AllowToleranceAffectMilkDesc>关闭后，催乳素耐受不折扣服药写入的回乳储备天数（E_tol = 1）。</EM.AllowToleranceAffectMilkDesc>
     <EM.ToleranceFlowImpactExponent>耐受影响指数：{0}</EM.ToleranceFlowImpactExponent>
     <EM.OverflowFilthSection>溢出污物</EM.OverflowFilthSection>
     <EM.OverflowFilthDefName>满池溢出时生成的地面污物 Def 名称</EM.OverflowFilthDefName>
@@ -212,7 +212,7 @@
     <EM.AlertNearOverflowDesc>下列小人奶池接近撑满、已胀满或乳腺炎风险偏高，请尽快挤奶、改善卫生或治疗。</EM.AlertNearOverflowDesc>
     <EM.AlertPipeDisconnectedLabel>挤奶台未接通管道</EM.AlertPipeDisconnectedLabel>
     <EM.AlertPipeDisconnectedDesc>殖民地有泌乳动物，但下列挤奶台未接到牛奶管网储存。接通后动物奶可进管道。</EM.AlertPipeDisconnectedDesc>
-    <EM.ProlactinPoolDesc>提高泌乳严重度与回乳储备（经耐受 E_tol）。规律排空会维持泌乳。本身不会给予永久泌乳。作为化学品仍会叠加耐受/成瘾。</EM.ProlactinPoolDesc>
+    <EM.ProlactinPoolDesc>提高泌乳严重度，并增加回乳储备（回乳储备受耐受 E_tol 折扣）。规律排空会维持泌乳。本身不会给予永久泌乳。作为化学品仍会叠加耐受/成瘾。</EM.ProlactinPoolDesc>
     <EM.LucilactinPoolDesc>催乳素基础药效的 4 倍。高剂量、更长回乳储备，且不受耐受折扣。直接成瘾，需定期服用以维持需求。</EM.LucilactinPoolDesc>
     <EM.MilkQualityValueFactor>市价 ×{0}</EM.MilkQualityValueFactor>
     <EM.MilkQualityLabelGood>优 {0}</EM.MilkQualityLabelGood>
@@ -220,7 +220,7 @@
     <EM.AllowAnimalMastitis>允许动物乳腺炎</EM.AllowAnimalMastitis>
     <EM.AllowAnimalMastitisDesc>开启后，泌乳动物也会走乳腺炎判定（使用动物 MTB 乘数）。默认关闭。</EM.AllowAnimalMastitisDesc>
     <EM.RjwSexBoostLetdown>性爱提升喷乳反射（只抬 R）</EM.RjwSexBoostLetdown>
-    <EM.RjwSexBoostLetdownDesc>性行为结束后临时提高各乳侧喷乳反射 R，不改 L。需同时开启喷乳反射。</EM.RjwSexBoostLetdownDesc>
+    <EM.RjwSexBoostLetdownDesc>性行为结束后临时提高各乳侧喷乳反射 R，不改回乳储备。需同时开启喷乳反射。</EM.RjwSexBoostLetdownDesc>
     <EM.DefaultsDefLabel>精液和母乳默认值</EM.DefaultsDefLabel>
     <EM.MilkOverflowMote>奶水溢出</EM.MilkOverflowMote>
     <EM.FullPoolLetterTitle>需要挤奶</EM.FullPoolLetterTitle>

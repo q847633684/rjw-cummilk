@@ -57,7 +57,7 @@ public partial class CompEquallyMilkable : CompMilkable
     /// <param name="drainedAmounts">若非 null，按侧累加本次扣量（便携泵按侧分瓶用）</param>
     /// <returns>实际扣掉的量</returns>
     /// <param name="ignoreBreastLock">密封泵闷渗/泄压时 true，绕过胸部密封拦截。</param>
-    public float DrainForConsume(float amount, List<string> drainedKeys = null, bool ignoreBreastLock = false, Dictionary<string, float> drainedAmounts = null, bool countAsEmptying = true)
+    public float DrainForConsume(float amount, List<string> drainedKeys = null, bool ignoreBreastLock = false, Dictionary<string, float> drainedAmounts = null, bool countAsEmptying = true, bool recordSessionDrain = false)
     {
         if (amount <= 0f || Pawn == null) return 0f;
         float fullnessBefore = Fullness;
@@ -76,7 +76,7 @@ public partial class CompEquallyMilkable : CompMilkable
         if (entries.Count <= 2
             && (entries.Count == 1 || (entries.Count == 2 && entries[0].PairIndex == entries[1].PairIndex)))
         {
-            remaining = DrainPairEntries(entries, remaining, drainedKeys, drainedAmounts);
+            remaining = DrainPairEntries(entries, remaining, drainedKeys, drainedAmounts, countAsEmptying || recordSessionDrain);
         }
         else
         {
@@ -94,7 +94,7 @@ public partial class CompEquallyMilkable : CompMilkable
             foreach (var group in byPair)
             {
                 if (remaining <= 0f) break;
-                remaining = DrainPairEntries(group.ToList(), remaining, drainedKeys, drainedAmounts);
+                remaining = DrainPairEntries(group.ToList(), remaining, drainedKeys, drainedAmounts, countAsEmptying || recordSessionDrain);
             }
         }
         SyncLeftRightFromBreastFullness();
@@ -106,7 +106,7 @@ public partial class CompEquallyMilkable : CompMilkable
     }
 
     /// <summary>同对（或单侧）按满度扣减；返回剩余未扣量。</summary>
-    float DrainPairEntries(IReadOnlyList<BreastPoolEntry> list, float remaining, List<string> drainedKeys, Dictionary<string, float> drainedAmounts)
+    float DrainPairEntries(IReadOnlyList<BreastPoolEntry> list, float remaining, List<string> drainedKeys, Dictionary<string, float> drainedAmounts, bool countAsEmptying = true)
     {
         if (list == null || list.Count == 0 || remaining <= 0f) return remaining;
         if (list.Count == 2)
@@ -133,6 +133,7 @@ public partial class CompEquallyMilkable : CompMilkable
             {
                 breastFullness[firstKey] = Mathf.Max(0f, firstF - take1);
                 RecordDrain(firstKey, take1, drainedKeys, drainedAmounts);
+                if (countAsEmptying) RecordSessionDrain(firstKey, take1);
                 remaining -= take1;
             }
             if (remaining > 0f && secondF > 0f)
@@ -140,6 +141,7 @@ public partial class CompEquallyMilkable : CompMilkable
                 float take2 = Mathf.Min(remaining, secondF);
                 breastFullness[secondKey] = Mathf.Max(0f, secondF - take2);
                 RecordDrain(secondKey, take2, drainedKeys, drainedAmounts);
+                if (countAsEmptying) RecordSessionDrain(secondKey, take2);
                 remaining -= take2;
             }
             return remaining;
@@ -154,6 +156,7 @@ public partial class CompEquallyMilkable : CompMilkable
             {
                 breastFullness[e.Key] = Mathf.Max(0f, f - take);
                 RecordDrain(e.Key, take, drainedKeys, drainedAmounts);
+                if (countAsEmptying) RecordSessionDrain(e.Key, take);
                 remaining -= take;
             }
         }
@@ -188,6 +191,7 @@ public partial class CompEquallyMilkable : CompMilkable
             return;
         }
         float fullnessRatioBefore = Fullness / Mathf.Max(0.01f, maxFullness);
+        LactationPhysiologyHelper.ClearSessionDrain(this);
         var drainedKeys = new List<string>();
         var drainedAmounts = new Dictionary<string, float>();
         float drained = DrainForConsume(amountToTake, drainedKeys, ignoreBreastLock: false, drainedAmounts);
@@ -206,6 +210,7 @@ public partial class CompEquallyMilkable : CompMilkable
         float drainRatio = drained / Mathf.Max(0.01f, maxFullness);
         LactationPhysiologyHelper.NotifyGatherIntensity(this,
             milkingSpot?.intensityMode ?? MilkingIntensityMode.Normal, drainRatio);
+        LactationPhysiologyHelper.ClearSessionDrain(this);
         if (milkingSpot != null && EqualMilkingSettings.enableInflammationModel)
             lactHediff?.TryGetComp<HediffComp_EqualMilkingLactating>()?.AddInflammationPulse(milkingSpot.InflammationPulse());
         LactationSocialHelper.NotifyGatherAmbienceEffects(pawn, milkingSpot);

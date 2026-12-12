@@ -38,7 +38,9 @@ public partial class HediffWithComps_EqualMilkingLactating : HediffWithComps
         stage.label = "";
         // 额外饥饿/能量改为由 ExtraNutritionPerDay/GetFlowPerDay 与 Need_Food/Need 补丁 1:1 施加，此处不再用 offset 增加饥饿
         stage.hungerRateFactorOffset = 0f;
-        stage.fertilityFactor = EqualMilkingSettings.LactationStageFertilityFactor;
+        stage.fertilityFactor = pawn != null
+            ? LactationPhysiologyHelper.GetLactationFertilityFactor(pawn)
+            : EqualMilkingSettings.LactationStageFertilityFactor;
         if (stage.capMods != null) stage.capMods.Clear();
     }
     private int GetStageIndex(float severity, bool isFull)
@@ -63,7 +65,7 @@ public partial class HediffWithComps_EqualMilkingLactating : HediffWithComps
             int idx = Mathf.Clamp(raw, 0, hediffStages.Length - 1);
             HediffStage stage = hediffStages[idx];
             if (stage != null)
-                stage.fertilityFactor = EqualMilkingSettings.LactationStageFertilityFactor;
+                stage.fertilityFactor = LactationPhysiologyHelper.GetLactationFertilityFactor(pawn);
             return stage;
         }
         catch (Exception ex)

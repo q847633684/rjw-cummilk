@@ -156,11 +156,11 @@
     <EM.RjwSexSatisfactionAfterNursing>Sex after nursing gives extra satisfaction</EM.RjwSexSatisfactionAfterNursing>
     <EM.RjwSexSatisfactionAfterNursingDesc>Sex shortly after nursing gives additional Need_Sex.</EM.RjwSexSatisfactionAfterNursingDesc>
     <EM.RjwLactationFertility>Lactation fertility: {0}</EM.RjwLactationFertility>
-    <EM.RjwLactationFertilityDesc>Simple and Ranch: RJW fertility is multiplied by this while lactating (0-1), default 85%. Realistic, Standard, and Hardcore use the vanilla lactation factor of 5% instead, and this slider does nothing.</EM.RjwLactationFertilityDesc>
+    <EM.RjwLactationFertilityDesc>Simple and Ranch: RJW fertility is multiplied by this while lactating (0-1), default 85%. While lactation is maintained, fertility is suppressed further, then recovers as the weaning reserve falls. Realistic, Standard, and Hardcore use 5% while maintained and recover as the reserve falls; this slider does nothing.</EM.RjwLactationFertilityDesc>
     <EM.RjwLactatingInSexDesc>Show lactating in sex interactions</EM.RjwLactatingInSexDesc>
     <EM.RjwLactatingInSexDescDesc>Lactating pawns may get different RJW sex descriptions.</EM.RjwLactatingInSexDescDesc>
     <EM.RjwSexAddsLactationBoost>Sex adds lactation pool boost</EM.RjwSexAddsLactationBoost>
-    <EM.RjwSexAddsLactationBoostDesc>When enabled, lactating pawns who have sex gain a small milk pool increase (ΔL). Uses tolerance and race multiplier.</EM.RjwSexAddsLactationBoostDesc>
+    <EM.RjwSexAddsLactationBoostDesc>When enabled, lactating pawns who have sex gain a small weaning-reserve increase. Race multiplier only; not discounted by tolerance.</EM.RjwSexAddsLactationBoostDesc>
     <EM.RjwSexLactationBoostDeltaS>Sex lactation Δs: {0}</EM.RjwSexLactationBoostDeltaS>
     <EM.DubsBadHygieneSection>--- Dubs Bad Hygiene (mastitis hygiene trigger) ---</EM.DubsBadHygieneSection>
     <EM.UseDubsBadHygieneForMastitis>Use DBH Hygiene need for mastitis risk</EM.UseDubsBadHygieneForMastitis>
@@ -182,7 +182,7 @@
     <EM.MastitisMtbDaysMultiplierAnimal>Animal mastitis MTB multiplier: {0}</EM.MastitisMtbDaysMultiplierAnimal>
     <EM.MastitisMtbDaysMultiplierAnimalDesc>Multiply base mastitis MTB for non-humanlike (animals). Used when animal mastitis is enabled.</EM.MastitisMtbDaysMultiplierAnimalDesc>
     <EM.AllowToleranceAffectMilk>Tolerance affects milk efficiency</EM.AllowToleranceAffectMilk>
-    <EM.AllowToleranceAffectMilkDesc>When disabled, prolactin tolerance does not reduce lactation flow or duration (E_tol = 1).</EM.AllowToleranceAffectMilkDesc>
+    <EM.AllowToleranceAffectMilkDesc>When disabled, prolactin tolerance does not discount weaning-reserve days written by drugs (E_tol = 1).</EM.AllowToleranceAffectMilkDesc>
     <EM.ToleranceFlowImpactExponent>Tolerance impact exponent: {0}</EM.ToleranceFlowImpactExponent>
     <EM.OverflowFilthSection>Overflow filth</EM.OverflowFilthSection>
     <EM.OverflowFilthDefName>Filth def name when pool overflows</EM.OverflowFilthDefName>
@@ -212,7 +212,7 @@
     <EM.AlertNearOverflowDesc>These colonists are near full pool, engorged, or have elevated mastitis risk — milk soon, improve hygiene, or treat.</EM.AlertNearOverflowDesc>
     <EM.AlertPipeDisconnectedLabel>Milking station not piped</EM.AlertPipeDisconnectedLabel>
     <EM.AlertPipeDisconnectedDesc>Colony animals are lactating, but these milking stations are not connected to a milk pipe storage. Animal milk can go into the pipe network when connected.</EM.AlertPipeDisconnectedDesc>
-    <EM.ProlactinPoolDesc>Raises lactation severity and weaning reserve (after tolerance E_tol). Regular emptying maintains lactation. Does not by itself grant permanent lactation. Stacks with tolerance/addiction as chemical.</EM.ProlactinPoolDesc>
+    <EM.ProlactinPoolDesc>Raises lactation severity, and adds weaning reserve (weaning reserve is discounted by tolerance E_tol). Regular emptying maintains lactation. Does not by itself grant permanent lactation. Stacks with tolerance/addiction as chemical.</EM.ProlactinPoolDesc>
     <EM.LucilactinPoolDesc>Four times the base prolactin effect. High dose, longer weaning reserve, and not discounted by tolerance. Causes addiction directly and needs regular doses to meet the need.</EM.LucilactinPoolDesc>
     <EM.MilkQualityValueFactor>market ×{0}</EM.MilkQualityValueFactor>
     <EM.MilkQualityLabelGood>quality {0}</EM.MilkQualityLabelGood>
@@ -220,7 +220,7 @@
     <EM.AllowAnimalMastitis>Allow animal mastitis</EM.AllowAnimalMastitis>
     <EM.AllowAnimalMastitisDesc>When on, lactating animals can roll mastitis (uses animal MTB multiplier). Off by default.</EM.AllowAnimalMastitisDesc>
     <EM.RjwSexBoostLetdown>Sex boosts letdown reflex (R only)</EM.RjwSexBoostLetdown>
-    <EM.RjwSexBoostLetdownDesc>After sex, temporarily raise letdown reflex R on all breast sides. Does not change L. Requires Letdown Reflex enabled.</EM.RjwSexBoostLetdownDesc>
+    <EM.RjwSexBoostLetdownDesc>After sex, temporarily raise letdown reflex R on all breast sides. Does not change weaning reserve. Requires Letdown Reflex enabled.</EM.RjwSexBoostLetdownDesc>
     <EM.DefaultsDefLabel>MilkCum defaults</EM.DefaultsDefLabel>
     <EM.MilkOverflowMote>Milk overflow</EM.MilkOverflowMote>
     <EM.FullPoolLetterTitle>Needs milking</EM.FullPoolLetterTitle>

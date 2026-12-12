@@ -107,7 +107,7 @@
     <ThingDef ParentName="EM_DrugBase">
         <defName>EM_Lucilactin</defName>
         <label>Lucilactin</label>
-        <description>Prolactin 基础药效的 4 倍。高剂量、更长回乳储备，且不受耐受折扣。直接成瘾，需定期服用以维持需求。</description>
+        <description>Four times the base prolactin effect. High dose, longer weaning reserve, and not discounted by tolerance. Causes addiction directly and needs regular doses to meet the need.</description>
         <techLevel>Industrial</techLevel>
         <graphicData>
             <texPath>Things/Item/Ingestible/Lucilactin</texPath>

@@ -42,10 +42,7 @@ public static class LactationPhysiologyHelper
         var milk = mother?.CompEquallyMilkable();
         if (milk == null) return;
         milk.lactationBirthTick = Find.TickManager.TicksGame;
-        milk.weaningFactor = 1f;
-        milk.undrainedDayAccum = 0f;
-        milk.gentleReliefDayAccum = 0f;
-        milk.hardEngorgeDayAccum = 0f;
+        milk.ResetSideWeaning();
     }
 
     /// <summary>流速外乘：退奶衰减 × 应激抑制 ×（可选）Cum 促泌乳 × 便携泵空吸促泌。</summary>
@@ -54,9 +51,12 @@ public static class LactationPhysiologyHelper
         if (pawn == null || milk == null) return 1f;
         float m = Mathf.Clamp(milk.weaningFactor, 0.05f, 1f);
         m *= StressFlowMult(milk);
+        m *= PostpartumFlowMult(milk);
+        m *= CircadianFlowMult(pawn);
+        m *= BloodLossFlowMult(pawn);
         if (EqualMilkingSettings.enableCumMilkPhysiologyLoop)
             m *= CumflationFlowMult(pawn);
-        m = Mathf.Clamp(m, 0.05f, 1.5f);
+        m = Mathf.Clamp(m, 0.05f, 1.8f);
         // 泵开着空吸：在钳制后再乘，允许略超 1.5
         if (milk.PortablePumpStimActive)
             m = Mathf.Min(2f, m * Comp_PortableBreastPump.EmptySuckFlowMult);
@@ -64,11 +64,99 @@ public static class LactationPhysiologyHelper
     }
 
     /// <summary>
-    /// 实际进水共用的环境倍率：生理外乘（退奶/应激/Cum/泵）× 口渴（Dubs）。
+    /// 实际进水共用的环境倍率：生理外乘（退奶/应激/Cum/泵/产后曲线/昼夜/失血）× 口渴（Dubs）。
     /// 进水、悬停流速、额外饥饿必须同调，避免「看着慢了但耗粮不降」。
     /// </summary>
     public static float GetEffectiveEnvironmentFlowMultiplier(Pawn pawn, CompEquallyMilkable milk)
         => GetFlowMultiplier(pawn, milk) * DubsBadHygieneCompat.GetThirstFlowMultiplier(pawn);
+
+    public static float PostpartumFlowMult(CompEquallyMilkable milk)
+    {
+        if (milk == null || milk.lactationBirthTick < 0 || Find.TickManager == null) return 1f;
+        int elapsed = Find.TickManager.TicksGame - milk.lactationBirthTick;
+        if (elapsed < 0) return 1f;
+        if (elapsed < 60000) return 0.6f;
+        if (elapsed < 180000) return 1.3f;
+        return 1f;
+    }
+
+    public static float CircadianFlowMult(Pawn pawn)
+    {
+        if (pawn == null) return 1f;
+        if (!pawn.Awake()) return 1.12f;
+        int hour = pawn.MapHeld != null || pawn.Map != null ? GenLocalDate.HourOfDay(pawn) : 12;
+        if (hour >= 22 || hour < 6) return 1.06f;
+        return 0.95f;
+    }
+
+    public static float BloodLossFlowMult(Pawn pawn)
+    {
+        if (pawn?.health?.hediffSet == null || HediffDefOf.BloodLoss == null) return 1f;
+        Hediff loss = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss);
+        float severity = loss?.Severity ?? 0f;
+        if (severity <= 0.30f) return 1f;
+        float t = Mathf.Clamp01((severity - 0.30f) / 0.70f);
+        return Mathf.Lerp(1f, 0.30f, t);
+    }
+
+    static float FertilityRemainingRatio(Pawn pawn, out bool maintained)
+    {
+        var lact = pawn?.LactatingHediffComp();
+        maintained = lact != null && lact.IsMaintained;
+        float remaining = lact?.RemainingDays ?? 0f;
+        return Mathf.Clamp01(remaining / Mathf.Max(0.01f, EqualMilkingSettings.baselineMilkDurationDays));
+    }
+
+    /// <summary>泌乳期生育系数。维持窗口内压低，停排后按回乳储备逐渐恢复。</summary>
+    public static float GetLactationFertilityFactor(Pawn pawn)
+    {
+        float t = FertilityRemainingRatio(pawn, out bool maintained);
+        if (EqualMilkingSettings.LactationFertilityUsesVanillaFactor)
+        {
+            if (maintained) return EqualMilkingSettings.VanillaLactationFertilityFactor;
+            return Mathf.Lerp(1f, EqualMilkingSettings.VanillaLactationFertilityFactor, t);
+        }
+        float suppressed = 0.40f;
+        if (maintained) return suppressed;
+        return Mathf.Lerp(1f, suppressed, t);
+    }
+
+    /// <summary>RJW 生育再乘的系数。阶段系数已进入生育时，写实不再乘，简单和牧场只乘滑块。</summary>
+    public static float GetRjwLactationFertilityMultiplier(Pawn pawn, bool stageAlreadyApplied)
+    {
+        if (EqualMilkingSettings.LactationFertilityUsesVanillaFactor)
+            return stageAlreadyApplied ? 1f : GetLactationFertilityFactor(pawn);
+
+        float slider = Mathf.Clamp01(EqualMilkingSettings.rjwLactationFertilityFactor);
+        if (stageAlreadyApplied) return slider;
+
+        float t = FertilityRemainingRatio(pawn, out bool maintained);
+        float suppressed = Mathf.Max(0.05f, slider * 0.40f);
+        if (maintained) return suppressed;
+        return Mathf.Lerp(slider, suppressed, t);
+    }
+
+    public static void ApplyNursingOxytocin(Pawn pawn)
+    {
+        if (pawn == null) return;
+        var milk = pawn.CompEquallyMilkable();
+        if (milk != null)
+            milk.combatStress = Mathf.Max(0f, milk.combatStress - 0.06f);
+        HediffDef postpartum = DefDatabase<HediffDef>.GetNamedSilentFail("PostpartumExhaustion");
+        if (postpartum == null || pawn.health?.hediffSet == null) return;
+        Hediff h = pawn.health.hediffSet.GetFirstHediffOfDef(postpartum);
+        if (h == null) return;
+        h.Severity = Mathf.Max(0f, h.Severity - 0.05f);
+        HediffComp_Disappears disappears = h.TryGetComp<HediffComp_Disappears>();
+        if (disappears != null)
+        {
+            disappears.ticksToDisappear -= 1500;
+            if (disappears.ticksToDisappear <= 0 || h.Severity <= 0f)
+                pawn.health.RemoveHediff(h);
+        }
+        else if (h.Severity <= 0f)
+            pawn.health.RemoveHediff(h);
+    }
 
     /// <summary>喷乳刺激外乘：应激压低、Cum 抬高。</summary>
     public static float GetLetdownStimulusMultiplier(Pawn pawn, CompEquallyMilkable milk)
@@ -140,15 +228,34 @@ public static class LactationPhysiologyHelper
     public static void NotifyGatherIntensity(CompEquallyMilkable milk, MilkingIntensityMode mode, float drainedRatio)
     {
         if (milk == null) return;
-        milk.lastGatherWasGentle = mode == MilkingIntensityMode.Gentle;
-        if (drainedRatio >= 0.35f)
+        Dictionary<string, float> drained = milk.sessionDrainAmounts;
+        if (drained != null && drained.Count > 0)
         {
-            milk.undrainedDayAccum = Mathf.Max(0f, milk.undrainedDayAccum - 1.5f);
-            milk.hardEngorgeDayAccum = 0f;
-            if (mode != MilkingIntensityMode.Gentle)
-                milk.weaningFactor = Mathf.Min(1f, milk.weaningFactor + 0.05f);
+            bool gentle = mode == MilkingIntensityMode.Gentle;
+            foreach (var kv in drained)
+            {
+                if (string.IsNullOrEmpty(kv.Key) || kv.Value <= 0f) continue;
+                milk.SetSideLastGatherGentle(kv.Key, gentle);
+            }
         }
+        if (drainedRatio >= 0.35f && drained != null && drained.Count > 0)
+        {
+            foreach (var kv in drained)
+            {
+                if (string.IsNullOrEmpty(kv.Key) || kv.Value <= 0f) continue;
+                milk.SetSideUndrained(kv.Key, Mathf.Max(0f, milk.GetSideUndrained(kv.Key) - 1.5f));
+                milk.SetSideHardEngorge(kv.Key, 0f);
+                if (mode != MilkingIntensityMode.Gentle)
+                    milk.SetSideWeaningFactor(kv.Key, Mathf.Min(1f, milk.GetSideWeaningFactor(kv.Key) + 0.05f));
+            }
+            milk.RefreshAverageWeaning(milk.parent is Pawn p ? p.GetBreastPoolEntries() : null);
+            drained.Clear();
+        }
+        else if (drainedRatio >= 0.35f)
+            drained?.Clear();
     }
+
+    public static void ClearSessionDrain(CompEquallyMilkable milk) => milk?.sessionDrainAmounts?.Clear();
 
     static void UpdateStress(CompEquallyMilkable milk, Pawn p, float days)
     {
@@ -173,54 +280,83 @@ public static class LactationPhysiologyHelper
             if (memories != null && ThoughtDefOf.GotSomeLovin != null
                 && memories.GetFirstMemoryOfDef(ThoughtDefOf.GotSomeLovin) != null)
                 decay += 1.2f;
+            if (EqualMilkingSettings.enableLetdownReflex)
+            {
+                var lact = p.LactatingHediffComp();
+                var entries = p.GetBreastPoolEntries();
+                if (lact != null && entries != null && entries.Count > 0)
+                {
+                    float sumR = 0f;
+                    for (int i = 0; i < entries.Count; i++)
+                        sumR += lact.GetLetdownReflexForSide(entries[i].Key);
+                    if (sumR / entries.Count >= 0.6f)
+                        decay += 0.4f;
+                }
+            }
             milk.combatStress = Mathf.Max(0f, milk.combatStress - days * decay);
         }
     }
 
     static void UpdateWeaningAndEngorge(CompEquallyMilkable milk, Pawn p, float days)
     {
-        float maxF = Mathf.Max(0.01f, milk.maxFullness);
-        float fill = milk.Fullness / maxF;
-        bool high = fill >= 0.85f;
-        bool gentlePath = TissueAdaptationExternalMods.WearingBreastBinding(p) || milk.lastGatherWasGentle;
-
-        if (high)
-        {
-            milk.undrainedDayAccum += days;
-            if (gentlePath)
-            {
-                milk.gentleReliefDayAccum += days;
-                milk.hardEngorgeDayAccum = Mathf.Max(0f, milk.hardEngorgeDayAccum - days);
-                // 温和减压 + 未充分排空：逐日平滑退奶
-                if (milk.undrainedDayAccum >= 1f)
-                    milk.weaningFactor = Mathf.Max(0.05f, milk.weaningFactor - days * 0.2f);
-            }
-            else
-            {
-                milk.hardEngorgeDayAccum += days;
-                milk.gentleReliefDayAccum = Mathf.Max(0f, milk.gentleReliefDayAccum - days * 0.5f);
-                // 硬憋约第 0.5～2 日：抬炎症；其后不再叠加脉冲（胀痛靠满池/Engorged）
-                if (milk.hardEngorgeDayAccum >= 0.5f && milk.hardEngorgeDayAccum <= 2f
-                    && EqualMilkingSettings.enableInflammationModel)
-                {
-                    var lact = p.LactatingHediffComp();
-                    lact?.AddInflammationPulse(0.008f * days);
-                }
-                // 常驻淤积退奶（硬憋路径）
-                if (milk.undrainedDayAccum >= 1f)
-                    milk.weaningFactor = Mathf.Max(0.05f, milk.weaningFactor - days * 0.12f);
-            }
-        }
-        else if (fill < 0.5f)
-        {
-            milk.undrainedDayAccum = Mathf.Max(0f, milk.undrainedDayAccum - days * 2f);
-            milk.hardEngorgeDayAccum = Mathf.Max(0f, milk.hardEngorgeDayAccum - days * 2f);
-        }
-
-        // 泵开着 / 高 S：仅未涨满淤积时恢复，避免与 fill≥0.85 退奶同 tick 打架
+        var entries = p.GetBreastPoolEntries();
+        if (entries == null || entries.Count == 0) return;
+        float adaptMult = milk.GetAdaptationCapacityMultiplier();
+        bool binding = TissueAdaptationExternalMods.WearingBreastBinding(p);
         float suckS = p.LactatingHediffComp()?.SuckStimulusLevel ?? 0f;
-        if ((milk.PortablePumpStimActive || suckS >= 0.5f) && fill < 0.85f)
-            milk.weaningFactor = Mathf.Min(1f, milk.weaningFactor + days * 0.15f);
+        bool recover = milk.PortablePumpStimActive || suckS >= 0.5f;
+        bool pulsed = false;
+
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var e = entries[i];
+            if (string.IsNullOrEmpty(e.Key)) continue;
+            float cap = Mathf.Max(0.001f, e.Capacity * adaptMult);
+            float fill = milk.GetFullnessForKey(e.Key) / cap;
+            float undrained = milk.GetSideUndrained(e.Key);
+            float gentle = milk.GetSideGentleRelief(e.Key);
+            float hard = milk.GetSideHardEngorge(e.Key);
+            float factor = milk.GetSideWeaningFactor(e.Key);
+
+            bool gentlePath = binding || milk.GetSideLastGatherGentle(e.Key);
+            if (fill >= 0.85f)
+            {
+                undrained += days;
+                if (gentlePath)
+                {
+                    gentle += days;
+                    hard = Mathf.Max(0f, hard - days);
+                    if (undrained >= 1f)
+                        factor = Mathf.Max(0.05f, factor - days * 0.2f);
+                }
+                else
+                {
+                    hard += days;
+                    gentle = Mathf.Max(0f, gentle - days * 0.5f);
+                    if (!pulsed && hard >= 0.5f && hard <= 2f && EqualMilkingSettings.enableInflammationModel)
+                    {
+                        p.LactatingHediffComp()?.AddInflammationPulse(0.008f * days);
+                        pulsed = true;
+                    }
+                    if (undrained >= 1f)
+                        factor = Mathf.Max(0.05f, factor - days * 0.12f);
+                }
+            }
+            else if (fill < 0.5f)
+            {
+                undrained = Mathf.Max(0f, undrained - days * 2f);
+                hard = Mathf.Max(0f, hard - days * 2f);
+            }
+
+            if (recover && fill < 0.85f)
+                factor = Mathf.Min(1f, factor + days * 0.15f);
+
+            milk.SetSideUndrained(e.Key, undrained);
+            milk.SetSideGentleRelief(e.Key, gentle);
+            milk.SetSideHardEngorge(e.Key, hard);
+            milk.SetSideWeaningFactor(e.Key, factor);
+        }
+        milk.RefreshAverageWeaning(entries);
     }
 
     static void TickHighPressureLust(CompEquallyMilkable milk, Pawn p, float days)

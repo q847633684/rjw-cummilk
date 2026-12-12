@@ -31,6 +31,7 @@ public static class Hediff_Pregnant_Patch
         {
             mother.health.GetOrAddHediff(HediffDefOf.Lactating, mother.GetBreastOrChestPart());
             PoolModelBirthHelper.ApplyBirthPoolValues(mother);
+            LactationPhysiologyHelper.NotifyBirthLactation(mother);
             return;
         }
         if (mother.RaceProps?.Humanlike == true

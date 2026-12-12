@@ -95,11 +95,17 @@ public partial class CompEquallyMilkable : CompMilkable
 
     /// <summary>分娩触发泌乳的 tick；&lt;0 表示非产后初乳窗。</summary>
     public int lactationBirthTick = -1;
-    /// <summary>温和退奶流速系数 1→0.05。</summary>
+    /// <summary>温和退奶流速系数 1→0.05。按侧存储后，这里保存各侧平均值。</summary>
     public float weaningFactor = 1f;
     public float undrainedDayAccum;
     public float gentleReliefDayAccum;
     public float hardEngorgeDayAccum;
+    Dictionary<string, float> weaningFactorBySide;
+    Dictionary<string, float> undrainedDayAccumBySide;
+    Dictionary<string, float> gentleReliefDayAccumBySide;
+    Dictionary<string, float> hardEngorgeDayAccumBySide;
+    Dictionary<string, float> lastGatherGentleBySide;
+    internal Dictionary<string, float> sessionDrainAmounts;
     /// <summary>战乱应激 0~1。</summary>
     public float combatStress;
     public bool lastGatherWasGentle;
@@ -142,6 +148,11 @@ public partial class CompEquallyMilkable : CompMilkable
         Scribe_Values.Look(ref undrainedDayAccum, "EM.UndrainedDayAccum", 0f);
         Scribe_Values.Look(ref gentleReliefDayAccum, "EM.GentleReliefDayAccum", 0f);
         Scribe_Values.Look(ref hardEngorgeDayAccum, "EM.HardEngorgeDayAccum", 0f);
+        ExposeSideFloatMap(ref weaningFactorBySide, "EM.WeaningFactorSideKeys", "EM.WeaningFactorSideValues");
+        ExposeSideFloatMap(ref undrainedDayAccumBySide, "EM.UndrainedDayAccumSideKeys", "EM.UndrainedDayAccumSideValues");
+        ExposeSideFloatMap(ref gentleReliefDayAccumBySide, "EM.GentleReliefDayAccumSideKeys", "EM.GentleReliefDayAccumSideValues");
+        ExposeSideFloatMap(ref hardEngorgeDayAccumBySide, "EM.HardEngorgeDayAccumSideKeys", "EM.HardEngorgeDayAccumSideValues");
+        ExposeSideFloatMap(ref lastGatherGentleBySide, "EM.LastGatherGentleSideKeys", "EM.LastGatherGentleSideValues");
         Scribe_Values.Look(ref combatStress, "EM.CombatStress", 0f);
         Scribe_Values.Look(ref lastGatherWasGentle, "EM.LastGatherWasGentle", false);
         Scribe_Values.Look(ref lastSocialComfortTick, "EM.LastSocialComfortTick", -1);
@@ -181,6 +192,131 @@ public partial class CompEquallyMilkable : CompMilkable
             EnsureAllowedLists();
         }
         SyncBaseFullness();
+    }
+
+    static void ExposeSideFloatMap(ref Dictionary<string, float> map, string keysLabel, string valuesLabel)
+    {
+        List<string> keys = (Scribe.mode == LoadSaveMode.Saving && map != null) ? map.Keys.ToList() : new List<string>();
+        List<float> vals = (Scribe.mode == LoadSaveMode.Saving && map != null) ? map.Values.ToList() : new List<float>();
+        Scribe_Collections.Look(ref keys, keysLabel, LookMode.Value);
+        Scribe_Collections.Look(ref vals, valuesLabel, LookMode.Value);
+        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        map ??= new Dictionary<string, float>();
+        map.Clear();
+        if (keys == null || vals == null || keys.Count != vals.Count) return;
+        for (int i = 0; i < keys.Count; i++)
+            if (!string.IsNullOrEmpty(keys[i]))
+                map[keys[i]] = vals[i];
+    }
+
+    public float GetSideWeaningFactor(string key)
+    {
+        if (string.IsNullOrEmpty(key) || weaningFactorBySide == null || !weaningFactorBySide.TryGetValue(key, out float v))
+            return 1f;
+        return Mathf.Clamp(v, 0.05f, 1f);
+    }
+
+    public float GetSideWeaningFlowRatio(string key)
+    {
+        float avg = Mathf.Clamp(weaningFactor, 0.05f, 1f);
+        return GetSideWeaningFactor(key) / Mathf.Max(0.05f, avg);
+    }
+
+    internal float GetSideMapValue(Dictionary<string, float> map, string key, float fallback)
+    {
+        if (string.IsNullOrEmpty(key) || map == null || !map.TryGetValue(key, out float v))
+            return fallback;
+        return v;
+    }
+
+    internal void SetSideWeaningFactor(string key, float value)
+    {
+        if (string.IsNullOrEmpty(key)) return;
+        weaningFactorBySide ??= new Dictionary<string, float>();
+        weaningFactorBySide[key] = Mathf.Clamp(value, 0.05f, 1f);
+    }
+
+    internal float GetSideUndrained(string key) => GetSideMapValue(undrainedDayAccumBySide, key, 0f);
+    internal float GetSideGentleRelief(string key) => GetSideMapValue(gentleReliefDayAccumBySide, key, 0f);
+    internal float GetSideHardEngorge(string key) => GetSideMapValue(hardEngorgeDayAccumBySide, key, 0f);
+
+    internal void SetSideUndrained(string key, float value)
+    {
+        if (string.IsNullOrEmpty(key)) return;
+        undrainedDayAccumBySide ??= new Dictionary<string, float>();
+        undrainedDayAccumBySide[key] = Mathf.Max(0f, value);
+    }
+
+    internal void SetSideGentleRelief(string key, float value)
+    {
+        if (string.IsNullOrEmpty(key)) return;
+        gentleReliefDayAccumBySide ??= new Dictionary<string, float>();
+        gentleReliefDayAccumBySide[key] = Mathf.Max(0f, value);
+    }
+
+    internal void SetSideHardEngorge(string key, float value)
+    {
+        if (string.IsNullOrEmpty(key)) return;
+        hardEngorgeDayAccumBySide ??= new Dictionary<string, float>();
+        hardEngorgeDayAccumBySide[key] = Mathf.Max(0f, value);
+    }
+
+    internal bool GetSideLastGatherGentle(string key) => GetSideMapValue(lastGatherGentleBySide, key, 0f) > 0.5f;
+
+    internal void SetSideLastGatherGentle(string key, bool gentle)
+    {
+        if (string.IsNullOrEmpty(key)) return;
+        lastGatherGentleBySide ??= new Dictionary<string, float>();
+        lastGatherGentleBySide[key] = gentle ? 1f : 0f;
+    }
+
+    internal void RecordSessionDrain(string key, float take)
+    {
+        if (string.IsNullOrEmpty(key) || take <= 0f) return;
+        sessionDrainAmounts ??= new Dictionary<string, float>();
+        if (sessionDrainAmounts.TryGetValue(key, out float prev))
+            sessionDrainAmounts[key] = prev + take;
+        else
+            sessionDrainAmounts[key] = take;
+    }
+
+    public void ResetSideWeaning()
+    {
+        weaningFactor = 1f;
+        undrainedDayAccum = 0f;
+        gentleReliefDayAccum = 0f;
+        hardEngorgeDayAccum = 0f;
+        weaningFactorBySide?.Clear();
+        undrainedDayAccumBySide?.Clear();
+        gentleReliefDayAccumBySide?.Clear();
+        hardEngorgeDayAccumBySide?.Clear();
+        lastGatherGentleBySide?.Clear();
+        sessionDrainAmounts?.Clear();
+    }
+
+    internal void RefreshAverageWeaning(IReadOnlyList<BreastPoolEntry> entries)
+    {
+        if (entries == null || entries.Count == 0)
+        {
+            weaningFactor = 1f;
+            return;
+        }
+        float sum = 0f;
+        float undrained = 0f;
+        float gentle = 0f;
+        float hard = 0f;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            string key = entries[i].Key;
+            sum += GetSideWeaningFactor(key);
+            undrained += GetSideUndrained(key);
+            gentle += GetSideGentleRelief(key);
+            hard += GetSideHardEngorge(key);
+        }
+        weaningFactor = sum / entries.Count;
+        undrainedDayAccum = undrained / entries.Count;
+        gentleReliefDayAccum = gentle / entries.Count;
+        hardEngorgeDayAccum = hard / entries.Count;
     }
 
     /// <summary>最近任意排奶 tick；供 ThoughtWorker_LongTimeNotMilked。</summary>

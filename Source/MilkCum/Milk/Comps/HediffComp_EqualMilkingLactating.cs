@@ -338,8 +338,7 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     {
         weaningReserveDays = 0f;
         suckStimulusLevel = 0f;
-        drugLactationAccumulatedTicks = 0;
-        drugInducedLactation = false;
+        ClearDrugInducedLactation();
         CompEquallyMilkable?.ClearPools();
         Pawn.health.RemoveHediff(parent);
     }

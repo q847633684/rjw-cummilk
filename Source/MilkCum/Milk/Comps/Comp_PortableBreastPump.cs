@@ -137,7 +137,13 @@ public class Comp_PortableBreastPump : ThingComp
         if (drained <= 0f || drainedAmounts.Count == 0) return;
 
         bool colostrumNow = LactationPhysiologyHelper.IsInColostrumPeriod(eq);
-        float drainRatioVsPool = drained / Mathf.Max(0.01f, eq.maxFullness);
+        float sessionDrained = 0f;
+        if (eq.sessionDrainAmounts != null)
+        {
+            foreach (var kv in eq.sessionDrainAmounts)
+                sessionDrained += kv.Value;
+        }
+        float drainRatioVsPool = sessionDrained / Mathf.Max(0.01f, eq.maxFullness);
         LactationPhysiologyHelper.NotifyGatherIntensity(eq, MilkingIntensityMode.Gentle, drainRatioVsPool);
 
         if (EqualMilkingSettings.enableInflammationModel && !Mathf.Approximately(Props.inflammationPulse, 0f))
