@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-	<!-- 鞍式假阳具工位（仅泻精储位）：储位收妹汁瓶；骑乘高潮 Gathering。注入仍只认精液且鞍式无灌精。 -->
+	<!-- 鞍式假阳具工位（旧名 chair_with_cumbucket）：储位收妹汁瓶；骑乘高潮 Gathering。 -->
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThingDef[defName="FuckMachineSaddle"]</xpath>
+		<xpath>Defs/ThingDef[defName="chair_with_cumbucket"]</xpath>
 		<success>Always</success>
 		<match Class="PatchOperationSequence">
 			<operations>
 				<li Class="PatchOperationAdd">
-					<xpath>Defs/ThingDef[defName="FuckMachineSaddle"]/building/fixedStorageSettings/filter/thingDefs</xpath>
+					<xpath>Defs/ThingDef[defName="chair_with_cumbucket"]/building/fixedStorageSettings/filter/thingDefs</xpath>
 					<value>
 						<li>EM_GirlCum</li>
 					</value>
 				</li>
 				<li Class="PatchOperationAdd">
-					<xpath>Defs/ThingDef[defName="FuckMachineSaddle"]/building/defaultStorageSettings/filter/thingDefs</xpath>
+					<xpath>Defs/ThingDef[defName="chair_with_cumbucket"]/building/defaultStorageSettings/filter/thingDefs</xpath>
 					<value>
 						<li>EM_GirlCum</li>
 					</value>
 				</li>
 				<li Class="PatchOperationAdd">
-					<xpath>Defs/ThingDef[defName="FuckMachineSaddle"]/modExtensions</xpath>
+					<xpath>Defs/ThingDef[defName="chair_with_cumbucket"]/modExtensions</xpath>
 					<value>
 						<li Class="Cumpilation.Gathering.FluidGatheringBuilding">
 							<range>2</range>

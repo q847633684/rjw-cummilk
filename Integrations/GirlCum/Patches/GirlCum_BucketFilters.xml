@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- 精桶/带桶家具：储位与收集器接纳妹汁瓶 / GirlCum 流体 -->
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Cumpilation_CumBucket"]/building/fixedStorageSettings/filter/thingDefs</xpath>
+		<value>
+			<li>EM_GirlCum</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Cumpilation_CumBucket"]/building/defaultStorageSettings/filter/thingDefs</xpath>
+		<value>
+			<li>EM_GirlCum</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Cumpilation_CumBucket"]/modExtensions/li[@Class="Cumpilation.Gathering.FluidGatheringBuilding"]/supportedFluids</xpath>
+		<value>
+			<li>GirlCum</li>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Cumpilation_Advanced_Cum_Bucket"]/building/fixedStorageSettings/filter/thingDefs</xpath>
+		<value>
+			<li>EM_GirlCum</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Cumpilation_Advanced_Cum_Bucket"]/building/defaultStorageSettings/filter/thingDefs</xpath>
+		<value>
+			<li>EM_GirlCum</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Cumpilation_Advanced_Cum_Bucket"]/comps/li[@Class="Cumpilation.Gathering.PassiveFluidGathererCompProperties"]/supportedFluids</xpath>
+		<value>
+			<li>GirlCum</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Cumpilation_Advanced_Cum_Bucket"]/modExtensions/li[@Class="Cumpilation.Gathering.FluidGatheringBuilding"]/supportedFluids</xpath>
+		<value>
+			<li>GirlCum</li>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="stool_with_cumbucket"]/building/fixedStorageSettings/filter/thingDefs</xpath>
+		<value>
+			<li>EM_GirlCum</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="stool_with_cumbucket"]/building/defaultStorageSettings/filter/thingDefs</xpath>
+		<value>
+			<li>EM_GirlCum</li>
+		</value>
+	</Operation>
+</Patch>

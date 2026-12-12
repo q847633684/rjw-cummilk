@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-	<!-- 假阳具自动椅（无 rjw-ex 时本模才有该 Def）：储位收妹汁；骑乘高潮 Gathering。注入仍只认精液。 -->
+	<!-- 自动椅（旧名 autochair_with_cumtank）：储位收妹汁；骑乘高潮 Gathering。注入仍只认精液。 -->
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThingDef[defName="FuckMachineAutoChair"]</xpath>
+		<xpath>Defs/ThingDef[defName="autochair_with_cumtank"]</xpath>
 		<success>Always</success>
 		<match Class="PatchOperationSequence">
 			<operations>
 				<li Class="PatchOperationAdd">
-					<xpath>Defs/ThingDef[defName="FuckMachineAutoChair"]/building/fixedStorageSettings/filter/thingDefs</xpath>
+					<xpath>Defs/ThingDef[defName="autochair_with_cumtank"]/building/fixedStorageSettings/filter/thingDefs</xpath>
 					<value>
 						<li>EM_GirlCum</li>
 					</value>
 				</li>
 				<li Class="PatchOperationAdd">
-					<xpath>Defs/ThingDef[defName="FuckMachineAutoChair"]/building/defaultStorageSettings/filter/thingDefs</xpath>
+					<xpath>Defs/ThingDef[defName="autochair_with_cumtank"]/building/defaultStorageSettings/filter/thingDefs</xpath>
 					<value>
 						<li>EM_GirlCum</li>
 					</value>
 				</li>
 				<li Class="PatchOperationAdd">
-					<xpath>Defs/ThingDef[defName="FuckMachineAutoChair"]/modExtensions</xpath>
+					<xpath>Defs/ThingDef[defName="autochair_with_cumtank"]/modExtensions</xpath>
 					<value>
 						<li Class="Cumpilation.Gathering.FluidGatheringBuilding">
 							<range>2</range>

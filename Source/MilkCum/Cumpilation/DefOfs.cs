@@ -31,6 +31,7 @@ namespace Cumpilation
 
         public static readonly JobDef Cumpilation_CleanSelf;
         public static readonly JobDef Cumpilation_CleanSelfWithSink;
+        public static readonly JobDef DeflateBucket;
         public static readonly JobDef DeflateClean;
         public static readonly JobDef DeflateDirty;
         public static readonly ThoughtDef Cumpilation_Thought_SeenWhenDeflating;
