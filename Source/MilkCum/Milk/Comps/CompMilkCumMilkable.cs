@@ -83,6 +83,10 @@ public partial class CompMilkCumMilkable : CompMilkable
     private bool cachedWasLactatingWithDrugInduced = false;
     /// <summary>bit0=药物泌乳，bit1=要挂增益；与 ApplyDrugInducedLactationEffects 同步。</summary>
     int cachedDrugLactationEffectStamp = -1;
+    /// <summary>池更新复用的乳池条目缓冲，避免每 60 tick 新建 List。</summary>
+    List<BreastPoolEntry> breastPoolScratch;
+    /// <summary>Active 判定单独复用，避免和正在遍历的池缓冲互相覆盖。</summary>
+    List<BreastPoolEntry> activePoolScratch;
     /// <summary>满池溢出累计量（仅 Debug 显示用）。</summary>
     internal float OverflowAccumulator => overflowAccumulator;
     /// <summary>连续满池 tick，供风险提示（≥60000 参与乳腺炎）。</summary>
@@ -332,7 +336,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     /// <summary>最近任意排奶 tick；供 ThoughtWorker_LongTimeNotMilked。</summary>
     public int LastGatheredTick => lastGatheredTick;
 
-    /// <summary>仅做纯判断，不修改健康系统。无乳房（无乳池）时不执行泌乳逻辑，见 记忆库/要点.md。Hediff 的增删在 CompTick 的 EnsureLactatingHediffFromConditions 中执行。</summary>
+    /// <summary>仅做纯判断，不修改健康系统。无乳房（无乳池）时不执行泌乳逻辑，见 记忆库/要点.md。Hediff 的增删在池间隔更新的 EnsureLactatingHediffFromConditions 中执行。</summary>
     protected override bool Active
     {
         get
@@ -344,9 +348,19 @@ public partial class CompMilkCumMilkable : CompMilkable
                 cachedActive = false;
                 return false;
             }
-            var entries = pawn.GetBreastPoolEntries();
+            activePoolScratch ??= new List<BreastPoolEntry>(4);
+            pawn.GetBreastPoolEntries(activePoolScratch);
+            bool anyCapacity = false;
+            for (int i = 0; i < activePoolScratch.Count; i++)
+            {
+                if (activePoolScratch[i].Capacity > 1E-4f)
+                {
+                    anyCapacity = true;
+                    break;
+                }
+            }
             cachedActive = pawn.IsLactating() && pawn.IsMilkable()
-                && entries.Count > 0 && entries.Exists(e => e.Capacity > 1E-4f);
+                && activePoolScratch.Count > 0 && anyCapacity;
             updateTick = Find.TickManager.TicksGame + 500;
             return cachedActive;
         }
@@ -358,68 +372,92 @@ public partial class CompMilkCumMilkable : CompMilkable
     /// </summary>
     public new bool ActiveAndFull => Active && IsMilkReadyToGather();
 
+    /// <summary>压住基类按日增长 fullness。池水位由 CompTickInterval 维护。</summary>
     public override void CompTick()
     {
+    }
+
+    public override void CompTickInterval(int delta)
+    {
+        if (parent is not Pawn p) return;
+
+        // 如厕泄精、淋浴清覆盖与奶污卫生与是否正在泌乳无关。
+        if (p.IsHashIntervalTick(250, delta))
+            DubsBadHygieneCompat.OnPawnRareTick(p, this);
+
+        bool colonyReady = p.SpawnedOrAnyParentSpawned && p.Faction != null && p.IsColonyPawn();
+
+        // 基因/物种/设置驱动的 Lactating 维护必须在未泌乳时也能跑，否则永久泌乳和成年雌性动物常开会挂不上。
+        if (p.IsHashIntervalTick(120, delta))
+        {
+            if (colonyReady)
+                EnsureLactatingHediffFromConditions();
+            ApplyDrugInducedLactationEffects();
+        }
+
         // 乳腺炎 MTB 按 2000 tick 调用；须在 60-tick 早退之外，否则与 60 同 tick 才成立 → 实际 6000（审查 2.1）
-        if (parent.IsHashIntervalTick(2000))
+        if (p.IsHashIntervalTick(2000, delta))
         {
             TryTriggerMastitis();
             TryWeirdMilkPressureEvent();
-            if (parent is Pawn leakPawn)
-                MilkCum.RJW.RjwBondageHelper.TickLockedLeak(leakPawn);
+            MilkCum.RJW.RjwBondageHelper.TickLockedLeak(p);
         }
 
-        if (parent.IsHashIntervalTick(250) && parent is Pawn dbhPawn)
-            DubsBadHygieneCompat.OnPawnRareTick(dbhPawn, this);
+        if (!p.IsHashIntervalTick(60, delta)) return;
 
-        if (!parent.IsHashIntervalTick(60)) { return; }
-        // 每 60 tick：乳池条目只取一次，后续适应/硬顶/进水复用
-        List<BreastPoolEntry> tickEntries = null;
-        float tickAdaptMult = 1f;
-        if (parent is Pawn p)
+        bool active = colonyReady && Active;
+        // 未泌乳且没有适应余量、池里也没有奶时，跳过乳池扫描。有余量或残奶时仍做适应回落与硬顶钳制。
+        bool refreshCapacity = active || capacityAdaptation > 0f || leftFullness + rightFullness > 0f
+            || (!colonyReady && p.IsLactating());
+        if (!refreshCapacity)
         {
-            tickEntries = p.GetBreastPoolEntries();
-            float baseMax = tickEntries != null && tickEntries.Count > 0
-                ? Mathf.Max(0.01f, tickEntries.Sum(e => e.Capacity))
-                : Mathf.Max(0.01f, p.GetLeftBreastCapacityFactor() + p.GetRightBreastCapacityFactor());
-            if (MilkCumSettings.enableTissueAdaptation)
-            {
-                float effectiveMax = baseMax + capacityAdaptation;
-                float P = effectiveMax > 0f ? Mathf.Clamp01(Fullness / effectiveMax) : 0f;
-                float step = 60f / 60000f; // 每 60 tick = 0.001 游戏日
-                float theta = Mathf.Max(0f, MilkCumSettings.adaptationTheta);
-                float omega = Mathf.Max(0f, MilkCumSettings.adaptationOmega);
-                TissueAdaptationExternalMods.GetThetaOmegaMultipliers(p, out float extT, out float extO);
-                theta *= extT;
-                omega *= extO;
-                if (Find.TickManager.TicksGame < gatherAdaptBiasUntilTick)
-                    theta *= gatherAdaptThetaMult;
-                // 锁罩高压：加速组织适应（见 记忆库/逻辑.md §12.17）
-                if (MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(p) && P >= 0.85f)
-                    theta *= 1.4f;
-                capacityAdaptation += step * (theta * Mathf.Max(P - 0.85f, 0f) - omega * (1f - P));
-                capacityAdaptation = Mathf.Clamp(capacityAdaptation, 0f, GetAdaptationCapacityCap(baseMax));
-            }
-            maxFullness = baseMax + capacityAdaptation;
-            tickAdaptMult = GetAdaptationCapacityMultiplier(baseMax);
-            float stretchTotal = GetStretchTotalCapacity(tickEntries, tickAdaptMult);
-            if (leftFullness + rightFullness > stretchTotal + 1E-4f)
-                ClampBreastFullnessToStretchCaps(tickEntries, tickAdaptMult);
+            if (p.IsHashIntervalTick(120, delta))
+                UpdateHealthHediffs();
+            return;
         }
-        // 基因/物种/设置驱动的 Lactating 维护、药物泌乳增益、胀满 hediff 变化很慢，120 tick（2 秒）足够
-        // 名单 EnsureAllowedLists：只在生成/读档/打开指定窗时跑，勿全图每 2 秒扫
-        if (parent.IsHashIntervalTick(120))
+
+        breastPoolScratch ??= new List<BreastPoolEntry>(4);
+        p.GetBreastPoolEntries(breastPoolScratch);
+        List<BreastPoolEntry> tickEntries = breastPoolScratch;
+        float capacitySum = 0f;
+        for (int i = 0; i < tickEntries.Count; i++)
+            capacitySum += tickEntries[i].Capacity;
+        float baseMax = tickEntries.Count > 0
+            ? Mathf.Max(0.01f, capacitySum)
+            : Mathf.Max(0.01f, p.GetLeftBreastCapacityFactor() + p.GetRightBreastCapacityFactor());
+        if (MilkCumSettings.enableTissueAdaptation)
         {
-            EnsureLactatingHediffFromConditions();
-            ApplyDrugInducedLactationEffects();
+            float effectiveMax = baseMax + capacityAdaptation;
+            float P = effectiveMax > 0f ? Mathf.Clamp01(Fullness / effectiveMax) : 0f;
+            float step = 60f / 60000f; // 每 60 tick = 0.001 游戏日
+            float theta = Mathf.Max(0f, MilkCumSettings.adaptationTheta);
+            float omega = Mathf.Max(0f, MilkCumSettings.adaptationOmega);
+            TissueAdaptationExternalMods.GetThetaOmegaMultipliers(p, out float extT, out float extO);
+            theta *= extT;
+            omega *= extO;
+            if (Find.TickManager.TicksGame < gatherAdaptBiasUntilTick)
+                theta *= gatherAdaptThetaMult;
+            // 锁罩高压：加速组织适应（见 记忆库/逻辑.md §12.17）
+            if (MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(p) && P >= 0.85f)
+                theta *= 1.4f;
+            capacityAdaptation += step * (theta * Mathf.Max(P - 0.85f, 0f) - omega * (1f - P));
+            capacityAdaptation = Mathf.Clamp(capacityAdaptation, 0f, GetAdaptationCapacityCap(baseMax));
+        }
+        maxFullness = baseMax + capacityAdaptation;
+        float tickAdaptMult = GetAdaptationCapacityMultiplier(baseMax);
+        float stretchTotal = GetStretchTotalCapacity(tickEntries, tickAdaptMult);
+        if (leftFullness + rightFullness > stretchTotal + 1E-4f)
+            ClampBreastFullnessToStretchCaps(tickEntries, tickAdaptMult);
+
+        if (p.IsHashIntervalTick(120, delta))
             UpdateHealthHediffs();
-        }
-        if (!Active) { return; }
+
+        if (!active) return;
         // LOD：非当前地图每 300 tick 跑一次池，步进按实际间隔缩放，避免欠产。见 记忆库/要点.md
-        bool onCurrentMap = Pawn?.MapHeld == null || Pawn.MapHeld == Find.CurrentMap;
+        bool onCurrentMap = p.MapHeld == null || p.MapHeld == Find.CurrentMap;
         if (onCurrentMap)
             UpdateMilkPools(60, tickEntries, tickAdaptMult);
-        else if (parent.IsHashIntervalTick(300))
+        else if (p.IsHashIntervalTick(300, delta))
             UpdateMilkPools(300, tickEntries, tickAdaptMult);
     }
 

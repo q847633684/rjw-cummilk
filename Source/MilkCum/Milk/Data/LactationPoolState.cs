@@ -26,11 +26,21 @@ public class LactationPoolState
     public float TickGrowth(float flowLeftPerTick, float flowRightPerTick,
         float leftBaseCap, float rightBaseCap, float stretchCapLeft, float stretchCapRight)
     {
-        LeftFullness = Mathf.Clamp(LeftFullness, 0f, stretchCapLeft);
-        RightFullness = Mathf.Clamp(RightFullness, 0f, stretchCapRight);
+        float overflow = TickGrowth(ref LeftFullness, ref RightFullness, flowLeftPerTick, flowRightPerTick,
+            leftBaseCap, rightBaseCap, stretchCapLeft, stretchCapRight);
+        return overflow;
+    }
 
-        float roomLeftBase = Mathf.Max(0f, leftBaseCap - LeftFullness);
-        float roomRightBase = Mathf.Max(0f, rightBaseCap - RightFullness);
+    /// <summary>无状态双池进水。结果写回 left/right，返回本步溢出量。</summary>
+    public static float TickGrowth(ref float leftFullness, ref float rightFullness,
+        float flowLeftPerTick, float flowRightPerTick,
+        float leftBaseCap, float rightBaseCap, float stretchCapLeft, float stretchCapRight)
+    {
+        leftFullness = Mathf.Clamp(leftFullness, 0f, stretchCapLeft);
+        rightFullness = Mathf.Clamp(rightFullness, 0f, stretchCapRight);
+
+        float roomLeftBase = Mathf.Max(0f, leftBaseCap - leftFullness);
+        float roomRightBase = Mathf.Max(0f, rightBaseCap - rightFullness);
 
         float addLeft;
         float addRight;
@@ -78,8 +88,8 @@ public class LactationPoolState
         }
 
         float remainderAfterBase = flowLeftPerTick + flowRightPerTick - addLeft - addRight;
-        float newLeft = LeftFullness + addLeft;
-        float newRight = RightFullness + addRight;
+        float newLeft = leftFullness + addLeft;
+        float newRight = rightFullness + addRight;
 
         // 阶段二：本 tick 填完基础后两侧均达基础容量才允许撑大（用 new*，避免同 tick 跨基础时误溢）
         const float eps = 1E-5f;
@@ -100,8 +110,8 @@ public class LactationPoolState
         }
 
         float overflowTotal = flowLeftPerTick + flowRightPerTick - addLeft - addRight;
-        LeftFullness += addLeft;
-        RightFullness += addRight;
+        leftFullness += addLeft;
+        rightFullness += addRight;
         return Mathf.Max(0f, overflowTotal);
     }
 
@@ -121,10 +131,15 @@ public class LactationPoolState
     /// </summary>
     public void UpdateFullPoolCounter(float fullThreshold, int deltaTicks)
     {
-        if (TotalFullness >= fullThreshold)
-            TicksFullPool += deltaTicks;
-        else
-            TicksFullPool = 0;
+        TicksFullPool = NextTicksFullPool(TotalFullness, fullThreshold, TicksFullPool, deltaTicks);
+    }
+
+    /// <summary>连续满池计数：总水位达到阈值则累加，否则归零。</summary>
+    public static int NextTicksFullPool(float totalFullness, float fullThreshold, int ticksFullPool, int deltaTicks)
+    {
+        if (totalFullness >= fullThreshold)
+            return ticksFullPool + deltaTicks;
+        return 0;
     }
 
     /// <summary>单乳池进水：当前水位 + 本 tick 流速，先填至 baseCap 再允许撑大至 stretchCap，超出部分溢出。返回 (新水位, 本 tick 溢出量)。</summary>

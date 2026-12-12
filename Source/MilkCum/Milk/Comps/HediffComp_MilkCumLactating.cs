@@ -50,7 +50,16 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
     /// <summary>是否有尚未被 Postfix 消费的合并记录（仅吞服 Lactating 窗口内可置位）。</summary>
     bool pendingDrugMerge;
 
-    public CompMilkCumMilkable CompMilkCumMilkable => this.Pawn.CompMilkCumMilkable();
+    CompMilkCumMilkable cachedMilkable;
+    public CompMilkCumMilkable CompMilkCumMilkable
+    {
+        get
+        {
+            if (cachedMilkable == null || cachedMilkable.parent != Pawn)
+                cachedMilkable = Pawn.CompMilkCumMilkable();
+            return cachedMilkable;
+        }
+    }
     public HediffWithComps_MilkCumLactating Parent => this.parent as HediffWithComps_MilkCumLactating;
 
     /// <summary>停止有效排空后还剩的回乳储备天数。只读，不初始化储备。显示前先调用 EnsureReserveInitialized。</summary>
@@ -298,19 +307,21 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
     /// <summary>药物诱发泌乳已持续 tick（补药不重置）。</summary>
     public int DrugLactationAccumulatedTicks => drugLactationAccumulatedTicks;
 
-    public override void CompPostTick(ref float severityAdjustment)
+    public override void CompPostTickInterval(ref float severityAdjustment, int delta)
     {
         if (!Pawn.IsMilkable())
         {
-            base.CompPostTick(ref severityAdjustment);
+            base.CompPostTickInterval(ref severityAdjustment, delta);
             return;
         }
-        if (Pawn.HasDrugInducedLactation())
-            drugLactationAccumulatedTicks++;
+        // 保留基类灌充带来的饱食消耗；Charge 随后仍按池满度写回。
+        base.CompPostTickInterval(ref severityAdjustment, delta);
+        if (DrugInducedLactation)
+            drugLactationAccumulatedTicks += delta;
         else
             drugLactationAccumulatedTicks = 0;
         // 激素层：每 200 tick 维持或消耗回乳储备 U，并回落 Severity。永久旁路不因 U 结束。
-        if (Pawn.IsHashIntervalTick(200))
+        if (Pawn.IsHashIntervalTick(200, delta))
         {
             // S 衰减：约 12h 半衰期（30000 tick），永久泌乳亦衰减
             suckStimulusLevel *= Mathf.Exp(-200f / 30000f);
@@ -319,7 +330,14 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
             if (parent == null || Pawn.health?.hediffSet?.hediffs.Contains(parent) != true)
                 return;
         }
-        this.Charge = CompMilkCumMilkable != null ? CompMilkCumMilkable.Fullness : 0f;
+        var milk = CompMilkCumMilkable;
+        this.Charge = milk != null ? milk.Fullness : 0f;
+    }
+
+    /// <summary>池满度变化时写入 Charge。赋值仍走基类上限钳制。</summary>
+    internal void SetChargeFromPool(float fullness)
+    {
+        Charge = fullness;
     }
 
     /// <summary>泌乳结束：清空双池、移除 Lactating hediff。</summary>

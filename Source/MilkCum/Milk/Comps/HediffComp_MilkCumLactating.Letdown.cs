@@ -1,5 +1,6 @@
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
 using MilkCum.Milk.World;
 using RimWorld;
@@ -80,23 +81,47 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
         return entries.Count > 0 ? sum / entries.Count : 1f;
     }
 
+    List<string> letdownKeyScratch;
+    List<string> letdownRemoveScratch;
+    List<BreastPoolEntry> letdownEntryScratch;
+
+    static bool EntriesContainKey(IReadOnlyList<BreastPoolEntry> entries, string key)
+    {
+        if (entries == null) return false;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            if (entries[i].Key == key) return true;
+        }
+        return false;
+    }
+
     /// <summary>四层模型：各侧 R 指数衰减；仅保留当前池中存在的 key，避免字典无限增长。</summary>
-    /// <param name="validKeys">可选；UpdateMilkPools 已有 entries 时传入，避免再扫乳池。</param>
-    public void DecayLetdownReflex(float deltaTMinutes, HashSet<string> validKeys = null)
+    /// <param name="entries">可选；UpdateMilkPools 已有 entries 时传入，避免再扫乳池。</param>
+    public void DecayLetdownReflex(float deltaTMinutes, IReadOnlyList<BreastPoolEntry> entries = null)
     {
         if (!MilkCumSettings.enableLetdownReflex || deltaTMinutes <= 0f) return;
         if (letdownReflexByKey == null || letdownReflexByKey.Count == 0) return;
         float lambda = Mathf.Max(0.001f, MilkCumSettings.letdownReflexDecayLambda);
         bool boostMode = MilkCumSettings.letdownReflexBoostMultiplier > 1f;
         float minR = Mathf.Clamp01(MilkCumSettings.letdownReflexMin);
-        validKeys ??= Pawn?.GetBreastPoolEntries()?.Select(e => e.Key).ToHashSet();
-        var keys = letdownReflexByKey.Keys.ToList();
-        var toRemove = new List<string>();
-        foreach (string key in keys)
+        if (entries == null || entries.Count == 0)
         {
-            if (validKeys != null && !validKeys.Contains(key))
+            letdownEntryScratch ??= new List<BreastPoolEntry>(4);
+            Pawn?.GetBreastPoolEntries(letdownEntryScratch);
+            entries = letdownEntryScratch;
+        }
+        letdownKeyScratch ??= new List<string>();
+        letdownRemoveScratch ??= new List<string>();
+        letdownKeyScratch.Clear();
+        letdownRemoveScratch.Clear();
+        foreach (var kv in letdownReflexByKey)
+            letdownKeyScratch.Add(kv.Key);
+        for (int i = 0; i < letdownKeyScratch.Count; i++)
+        {
+            string key = letdownKeyScratch[i];
+            if (entries != null && !EntriesContainKey(entries, key))
             {
-                toRemove.Add(key);
+                letdownRemoveScratch.Add(key);
                 continue;
             }
             float r = letdownReflexByKey[key] * Mathf.Exp(-lambda * deltaTMinutes);
@@ -104,13 +129,13 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
             if (r < 1E-5f)
             {
                 // 加成模式：清掉 key，使倍率回到「无刺激=1」；旧模式保留 0 亦可
-                toRemove.Add(key);
+                letdownRemoveScratch.Add(key);
                 continue;
             }
             letdownReflexByKey[key] = r;
         }
-        foreach (string key in toRemove)
-            letdownReflexByKey.Remove(key);
+        for (int i = 0; i < letdownRemoveScratch.Count; i++)
+            letdownReflexByKey.Remove(letdownRemoveScratch[i]);
     }
 
     /// <summary>四层模型：挤奶/吸奶刺激该侧，R += ΔR，Clamp 至 1。stimulusMult 乘在 ΔR 上（温和台 &gt;1，强力台 &lt;1）。</summary>

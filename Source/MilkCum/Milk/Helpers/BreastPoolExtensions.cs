@@ -122,11 +122,25 @@ public static class BreastPoolExtensions
     public static List<BreastPoolEntry> GetBreastPoolEntries(this Pawn pawn)
     {
         var result = new List<BreastPoolEntry>();
-        if (pawn == null) return result;
+        FillBreastPoolEntries(pawn, result);
+        return result;
+    }
+
+    /// <summary>把池条目写入调用方列表，供 tick 复用，避免每步新建 List。</summary>
+    public static void GetBreastPoolEntries(this Pawn pawn, List<BreastPoolEntry> result)
+    {
+        if (result == null) return;
+        result.Clear();
+        FillBreastPoolEntries(pawn, result);
+    }
+
+    static void FillBreastPoolEntries(Pawn pawn, List<BreastPoolEntry> result)
+    {
+        if (pawn == null || result == null) return;
         try
         {
             var list = pawn.GetBreastList();
-            if (list == null || list.Count == 0) return result;
+            if (list == null || list.Count == 0) return;
             float coeff = MilkCumSettings.rjwBreastCapacityCoefficient;
             bool useRjwSize = MilkCumSettings.rjwBreastSizeEnabled;
             float geneCap = pawn.GetBreastCapacityMultiplierFromGenes();
@@ -168,7 +182,6 @@ public static class BreastPoolExtensions
             Log.WarningOnce($"[MilkCum] GetBreastPoolEntries failed: {e.Message}", 0x4D434603);
             result.Clear();
         }
-        return result;
     }
 
     /// <summary>规格：乳腺炎/堵塞等健康影响进水流速。返回 1f 减去乳房不适类 hediff 的惩罚（severity×0.5），最小 0.5。part 为 null 时按全身（任一乳腺炎即生效）；part 非空时仅当该部位的乳腺炎生效，对应「哪对乳房的哪一侧」。</summary>

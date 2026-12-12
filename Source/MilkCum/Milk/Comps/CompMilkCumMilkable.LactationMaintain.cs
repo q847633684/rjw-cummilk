@@ -9,7 +9,7 @@ namespace MilkCum.Milk.Comps;
 /// <summary>Lactating / 药物增益与负担 Hediff 维护（无序列化键变更）。</summary>
 public partial class CompMilkCumMilkable
 {
-    /// <summary>根据基因/物种/设置维护 Lactating Hediff（增删与 Severity），仅在 CompTick 调用，避免 Active getter 产生副作用。</summary>
+    /// <summary>根据基因/物种/设置维护 Lactating Hediff（增删与 Severity），仅在池间隔更新调用，避免 Active getter 产生副作用。</summary>
     private void EnsureLactatingHediffFromConditions()
     {
         if (parent is not Pawn pawn || !pawn.SpawnedOrAnyParentSpawned || !pawn.IsColonyPawn() || pawn.Faction == null)

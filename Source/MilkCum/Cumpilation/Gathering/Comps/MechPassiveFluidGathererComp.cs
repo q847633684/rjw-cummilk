@@ -14,10 +14,12 @@ namespace Cumpilation.Gathering;
 public class MechPassiveFluidGathererComp : PassiveFluidGathererComp
 {
 
-    public override void CompTick()
+    public override void CompTickInterval(int delta)
     {
-        if (this.parent is Pawn p) 
-            if (p.IsColonyMech && p.needs.TryGetNeed<Need_MechEnergy>() != null && p.needs.TryGetNeed<Need_MechEnergy>().CurLevel >= 0)
-                base.CompTick();
+        if (this.parent is not Pawn p) return;
+        if (!parent.IsHashIntervalTick(Props.tickIntervall, delta)) return;
+        Need_MechEnergy energy = p.needs?.TryGetNeed<Need_MechEnergy>();
+        if (p.IsColonyMech && energy != null && energy.CurLevel >= 0)
+            base.CompTickInterval(delta);
     }
 }

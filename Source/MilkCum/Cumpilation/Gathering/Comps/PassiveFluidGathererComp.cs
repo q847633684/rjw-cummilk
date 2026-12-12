@@ -26,17 +26,19 @@ public class PassiveFluidGathererComp : ThingComp
     /// </summary>
     public Dictionary<(ThingDef filthDef, Pawn producer), int> GatheredFilth = new Dictionary<(ThingDef filthDef, Pawn producer), int>();
 
-    private PassiveFluidGathererCompProperties Props
+    protected PassiveFluidGathererCompProperties Props
     {
         get { return (PassiveFluidGathererCompProperties)this.props;}
     }
 
-    //DevNote: I could also try to make a `CompTickRare`, then you need a `<tickerType>Rare</tickerType>` and the other Code is never run. But I don't know how that would go with HashIntervalTicks.
-    public override void CompTick()
-    {
-        base.CompTick();
+    List<(ThingDef filthDef, Pawn producer)> filthKeyScratch;
 
-        if (parent.IsHashIntervalTick(Props.tickIntervall))
+    //DevNote: I could also try to make a `CompTickRare`, then you need a `<tickerType>Rare</tickerType>` and the other Code is never run. But I don't know how that would go with HashIntervalTicks.
+    public override void CompTickInterval(int delta)
+    {
+        base.CompTickInterval(delta);
+
+        if (parent.IsHashIntervalTick(Props.tickIntervall, delta))
         {
             // onlyFluidFilth: false 以便同时吸收 MilkCum_HumanMilkFilth 等（由 FluidGatheringDef.filth 支持的污物），高级桶可收集母乳污物
             var sexFluidFilths = GatheringUtility.GetNearbyFilth(this.parent, false, Props.range);
@@ -52,13 +54,18 @@ public class PassiveFluidGathererComp : ThingComp
     /// </summary>
     public void FilthToItem()
     {
-        var copy = new Dictionary<(ThingDef filthDef, Pawn producer), int>(GatheredFilth);
+        if (GatheredFilth.Count == 0) return;
+        filthKeyScratch ??= new List<(ThingDef filthDef, Pawn producer)>();
+        filthKeyScratch.Clear();
+        foreach (var kv in GatheredFilth)
+            filthKeyScratch.Add(kv.Key);
 
-        foreach (var kv in copy)
+        for (int i = 0; i < filthKeyScratch.Count; i++)
         {
-            var fluidFilthType = kv.Key.filthDef;
-            var producer = kv.Key.producer;
-            var amount = kv.Value;
+            var key = filthKeyScratch[i];
+            if (!GatheredFilth.TryGetValue(key, out int amount)) continue;
+            var fluidFilthType = key.filthDef;
+            var producer = key.producer;
             var fgDef = GatheringUtility.LookupGatheringDef(fluidFilthType);
             if (fgDef == null || fgDef.filthNecessaryForOneUnit <= 0) continue;
 
@@ -78,7 +85,6 @@ public class PassiveFluidGathererComp : ThingComp
             }
 
             int remainder = amount % fgDef.filthNecessaryForOneUnit;
-            var key = (fluidFilthType, producer);
             if (remainder > 0)
                 GatheredFilth[key] = remainder;
             else

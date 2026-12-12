@@ -15,7 +15,16 @@ namespace MilkCum.Milk.Comps;
 public partial class CompMilkCumMilkable : CompMilkable
 {
 
-    /// <summary>组织适应容量硬顶（绝对量）；与 CompTick 共用钳制口径。</summary>
+    static float SumEntryCapacity(IReadOnlyList<BreastPoolEntry> entries, float emptyFallback)
+    {
+        if (entries == null || entries.Count == 0) return emptyFallback;
+        float sum = 0f;
+        for (int i = 0; i < entries.Count; i++)
+            sum += entries[i].Capacity;
+        return sum;
+    }
+
+    /// <summary>组织适应容量硬顶（绝对量）；与池间隔更新共用钳制口径。</summary>
     public static float GetAdaptationCapacityCap(float baseMax)
     {
         float ratio = Mathf.Clamp(MilkCumSettings.adaptationCapMaxRatio, 0f, 1f);
@@ -26,7 +35,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     public void AddCapacityAdaptation(float amount)
     {
         if (amount <= 0f) return;
-        float baseMax = Mathf.Max(0.01f, Pawn?.GetBreastPoolEntries()?.Sum(e => e.Capacity) ?? maxFullness);
+        float baseMax = Mathf.Max(0.01f, Pawn != null ? SumEntryCapacity(Pawn.GetBreastPoolEntries(), 0f) : maxFullness);
         float capMax = GetAdaptationCapacityCap(baseMax);
         capacityAdaptation = Mathf.Clamp(capacityAdaptation + amount, 0f, capMax);
         maxFullness = baseMax + capacityAdaptation;
@@ -36,7 +45,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     public float GetAdaptationCapacityMultiplier()
     {
         var entries = Pawn?.GetBreastPoolEntries();
-        float baseMax = entries != null && entries.Count > 0 ? entries.Sum(e => e.Capacity) : 0f;
+        float baseMax = SumEntryCapacity(entries, 0f);
         return GetAdaptationCapacityMultiplier(baseMax);
     }
 
@@ -53,7 +62,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         var entries = Pawn?.GetBreastPoolEntries();
         if (entries == null || entries.Count == 0)
             return Mathf.Max(0.01f, maxFullness * PoolModelConstants.StretchCapFactor);
-        float baseMax = entries.Sum(e => e.Capacity);
+        float baseMax = SumEntryCapacity(entries, 0f);
         return GetStretchTotalCapacity(entries, GetAdaptationCapacityMultiplier(baseMax));
     }
 
@@ -124,13 +133,19 @@ public partial class CompMilkCumMilkable : CompMilkable
             return cachedReabsorbNutritionPerDay;
         var entries = Pawn.GetBreastPoolEntries();
         if (entries.Count == 0) return 0f;
-        float baseMax = entries.Sum(e => e.Capacity);
+        float baseMax = SumEntryCapacity(entries, 0f);
         float adaptMult = GetAdaptationCapacityMultiplier(baseMax);
         float retention = GetShrinkRetentionPerStep(Pawn);
         float reabsorbedPoolPerStep = ComputeReabsorbPoolThisStep(entries, adaptMult, retention);
         if (reabsorbedPoolPerStep <= 0f) return 0f;
         return reabsorbedPoolPerStep * (60000f / 60f) * MilkNutrition.PerPoolUnit(Pawn)
             * Mathf.Clamp01(MilkCumSettings.reabsorbNutritionEfficiency);
+    }
+
+    /// <summary>池水位变化后把 Charge 写成当前满度，供互喂门槛读取。</summary>
+    void PushChargeFromPool()
+    {
+        Pawn?.LactatingHediffComp()?.SetChargeFromPool(Fullness);
     }
 
     /// <summary>
@@ -141,6 +156,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     {
         // 先对账：外部模组（任意直接写基类 fullness 的挤奶机等）若降低了基类值，按对应池量从双池扣除
         ReconcileExternalBaseDrain();
+        PushChargeFromPool();
 
         float cur = leftFullness + rightFullness;
         float maxF = Mathf.Max(0.01f, maxFullness);
@@ -294,7 +310,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         entries ??= Pawn.GetBreastPoolEntries();
         if (adaptMult < 0f)
         {
-            float baseMax = entries != null && entries.Count > 0 ? entries.Sum(e => e.Capacity) : 0f;
+            float baseMax = SumEntryCapacity(entries, 0f);
             adaptMult = GetAdaptationCapacityMultiplier(baseMax);
         }
         // Active 已保证有乳池才进入，此处不再判空
@@ -306,66 +322,80 @@ public partial class CompMilkCumMilkable : CompMilkable
         float beforePoolTotal = leftFullness + rightFullness;
         // 喷乳反射 R：按侧生效；Δt 分钟 = deltaTicks/60；validKeys 复用本步 entries
         if (MilkCumSettings.enableLetdownReflex)
-        {
-            HashSet<string> validKeys = null;
-            if (entries != null && entries.Count > 0)
-            {
-                validKeys = new HashSet<string>(entries.Count);
-                for (int i = 0; i < entries.Count; i++)
-                    validKeys.Add(entries[i].Key);
-            }
-            lactatingComp.DecayLetdownReflex(deltaTicks / 60f, validKeys);
-        }
+            lactatingComp.DecayLetdownReflex(deltaTicks / 60f, entries);
         if (MilkCumSettings.enableToleranceDynamic)
             lactatingComp.UpdateToleranceDynamic(severity, deltaTicks / 60000f);
-        // 按对分组、每对 TickGrowth。见 记忆库/逻辑.md。LOD 时合并步进。
-        var byPair = entries.GroupBy(e => e.PairIndex).OrderBy(g => g.Key).ToList();
-        foreach (var group in byPair)
+        // 按对推进。GetBreastPoolEntries 已按 PairIndex 递增，且同一对左右相邻。见 记忆库/逻辑.md。LOD 时合并步进。
+        if (entries != null)
         {
-            var list = group.ToList();
-            if (list.Count == 2)
+            int i = 0;
+            while (i < entries.Count)
             {
-                var leftE = list.FirstOrDefault(e => e.IsLeft);
-                var rightE = list.FirstOrDefault(e => !e.IsLeft);
-                if (string.IsNullOrEmpty(leftE.Key) || string.IsNullOrEmpty(rightE.Key)) continue;
-                float leftCap = leftE.Capacity * adaptMult;
-                float rightCap = rightE.Capacity * adaptMult;
-                float stretchLeft = leftCap * PoolModelConstants.StretchCapFactor;
-                float stretchRight = rightCap * PoolModelConstants.StretchCapFactor;
-                float curLeft = breastFullness.TryGetValue(leftE.Key, out float vl) ? vl : 0f;
-                float curRight = breastFullness.TryGetValue(rightE.Key, out float vr) ? vr : 0f;
-                float pressureLeft = MilkCumSettings.enablePressureFactor
-                    ? MilkCumSettings.GetPressureFactor(curLeft / Mathf.Max(0.001f, stretchLeft))
-                    : (curLeft >= stretchLeft ? 0f : 1f);
-                float pressureRight = MilkCumSettings.enablePressureFactor
-                    ? MilkCumSettings.GetPressureFactor(curRight / Mathf.Max(0.001f, stretchRight))
-                    : (curRight >= stretchRight ? 0f : 1f);
-                float conditionsLeft = Pawn.GetConditionsForSide(leftE.Key);
-                float conditionsRight = Pawn.GetConditionsForSide(rightE.Key);
-                float flowLeft = leftE.FlowMultiplier * flowPerTickScale * conditionsLeft * pressureLeft * GetSideWeaningFlowRatio(leftE.Key) * (MilkCumSettings.enableLetdownReflex ? lactatingComp.GetLetdownReflexFlowMultiplier(leftE.Key) : 1f);
-                float flowRight = rightE.FlowMultiplier * flowPerTickScale * conditionsRight * pressureRight * GetSideWeaningFlowRatio(rightE.Key) * (MilkCumSettings.enableLetdownReflex ? lactatingComp.GetLetdownReflexFlowMultiplier(rightE.Key) : 1f);
-                var pairPool = new LactationPoolState();
-                pairPool.SetFrom(curLeft, curRight, 0);
-                float overflow = pairPool.TickGrowth(flowLeft, flowRight, leftCap, rightCap, stretchLeft, stretchRight);
-                breastFullness[leftE.Key] = pairPool.LeftFullness;
-                breastFullness[rightE.Key] = pairPool.RightFullness;
-                overflowTotal += overflow;
-            }
-            else
-            {
-                foreach (var e in list)
+                int pair = entries[i].PairIndex;
+                int start = i;
+                i++;
+                while (i < entries.Count && entries[i].PairIndex == pair)
+                    i++;
+                int count = i - start;
+                if (count == 2)
                 {
-                    float baseCap = e.Capacity * adaptMult;
-                    float stretchCap = baseCap * PoolModelConstants.StretchCapFactor;
-                    float current = breastFullness.TryGetValue(e.Key, out float v) ? v : 0f;
-                    float pressure = MilkCumSettings.enablePressureFactor
-                        ? MilkCumSettings.GetPressureFactor(current / Mathf.Max(0.001f, stretchCap))
-                        : (current >= stretchCap ? 0f : 1f);
-                    float conditionsE = Pawn.GetConditionsForSide(e.Key);
-                    float flowPerTick = e.FlowMultiplier * flowPerTickScale * conditionsE * pressure * GetSideWeaningFlowRatio(e.Key) * (MilkCumSettings.enableLetdownReflex ? lactatingComp.GetLetdownReflexFlowMultiplier(e.Key) : 1f);
-                    var (newFullness, overflow) = LactationPoolState.SingleBreastTickGrowth(current, flowPerTick, baseCap, stretchCap);
-                    breastFullness[e.Key] = newFullness;
+                    BreastPoolEntry leftE = default;
+                    BreastPoolEntry rightE = default;
+                    bool hasLeft = false;
+                    bool hasRight = false;
+                    for (int k = start; k < i; k++)
+                    {
+                        if (entries[k].IsLeft)
+                        {
+                            leftE = entries[k];
+                            hasLeft = true;
+                        }
+                        else
+                        {
+                            rightE = entries[k];
+                            hasRight = true;
+                        }
+                    }
+                    if (!hasLeft || !hasRight || string.IsNullOrEmpty(leftE.Key) || string.IsNullOrEmpty(rightE.Key))
+                        continue;
+                    float leftCap = leftE.Capacity * adaptMult;
+                    float rightCap = rightE.Capacity * adaptMult;
+                    float stretchLeft = leftCap * PoolModelConstants.StretchCapFactor;
+                    float stretchRight = rightCap * PoolModelConstants.StretchCapFactor;
+                    float curLeft = breastFullness.TryGetValue(leftE.Key, out float vl) ? vl : 0f;
+                    float curRight = breastFullness.TryGetValue(rightE.Key, out float vr) ? vr : 0f;
+                    float pressureLeft = MilkCumSettings.enablePressureFactor
+                        ? MilkCumSettings.GetPressureFactor(curLeft / Mathf.Max(0.001f, stretchLeft))
+                        : (curLeft >= stretchLeft ? 0f : 1f);
+                    float pressureRight = MilkCumSettings.enablePressureFactor
+                        ? MilkCumSettings.GetPressureFactor(curRight / Mathf.Max(0.001f, stretchRight))
+                        : (curRight >= stretchRight ? 0f : 1f);
+                    float conditionsLeft = Pawn.GetConditionsForSide(leftE.Key);
+                    float conditionsRight = Pawn.GetConditionsForSide(rightE.Key);
+                    float flowLeft = leftE.FlowMultiplier * flowPerTickScale * conditionsLeft * pressureLeft * GetSideWeaningFlowRatio(leftE.Key) * (MilkCumSettings.enableLetdownReflex ? lactatingComp.GetLetdownReflexFlowMultiplier(leftE.Key) : 1f);
+                    float flowRight = rightE.FlowMultiplier * flowPerTickScale * conditionsRight * pressureRight * GetSideWeaningFlowRatio(rightE.Key) * (MilkCumSettings.enableLetdownReflex ? lactatingComp.GetLetdownReflexFlowMultiplier(rightE.Key) : 1f);
+                    float overflow = LactationPoolState.TickGrowth(ref curLeft, ref curRight, flowLeft, flowRight, leftCap, rightCap, stretchLeft, stretchRight);
+                    breastFullness[leftE.Key] = curLeft;
+                    breastFullness[rightE.Key] = curRight;
                     overflowTotal += overflow;
+                }
+                else
+                {
+                    for (int k = start; k < i; k++)
+                    {
+                        BreastPoolEntry e = entries[k];
+                        float baseCap = e.Capacity * adaptMult;
+                        float stretchCap = baseCap * PoolModelConstants.StretchCapFactor;
+                        float current = breastFullness.TryGetValue(e.Key, out float v) ? v : 0f;
+                        float pressure = MilkCumSettings.enablePressureFactor
+                            ? MilkCumSettings.GetPressureFactor(current / Mathf.Max(0.001f, stretchCap))
+                            : (current >= stretchCap ? 0f : 1f);
+                        float conditionsE = Pawn.GetConditionsForSide(e.Key);
+                        float flowPerTick = e.FlowMultiplier * flowPerTickScale * conditionsE * pressure * GetSideWeaningFlowRatio(e.Key) * (MilkCumSettings.enableLetdownReflex ? lactatingComp.GetLetdownReflexFlowMultiplier(e.Key) : 1f);
+                        var (newFullness, overflow) = LactationPoolState.SingleBreastTickGrowth(current, flowPerTick, baseCap, stretchCap);
+                        breastFullness[e.Key] = newFullness;
+                        overflowTotal += overflow;
+                    }
                 }
             }
         }
@@ -374,12 +404,16 @@ public partial class CompMilkCumMilkable : CompMilkable
         float retentionPerStep = GetShrinkRetentionPerStep(Pawn);
         float shrinkFactor = steps <= 1.01f ? retentionPerStep : Mathf.Pow(Mathf.Max(0.01f, retentionPerStep), steps);
         float reabsorbedThisStep = ComputeReabsorbPoolThisStep(entries, adaptMult, shrinkFactor);
-        foreach (var e in entries)
+        if (entries != null)
         {
-            if (!breastFullness.TryGetValue(e.Key, out float cur)) continue;
-            float baseCap = e.Capacity * adaptMult;
-            if (cur > baseCap)
-                breastFullness[e.Key] = baseCap + (cur - baseCap) * shrinkFactor;
+            for (int i = 0; i < entries.Count; i++)
+            {
+                BreastPoolEntry e = entries[i];
+                if (!breastFullness.TryGetValue(e.Key, out float cur)) continue;
+                float baseCap = e.Capacity * adaptMult;
+                if (cur > baseCap)
+                    breastFullness[e.Key] = baseCap + (cur - baseCap) * shrinkFactor;
+            }
         }
         if (MilkCumSettings.reabsorbNutritionEnabled && reabsorbedThisStep > 0f)
         {
@@ -399,11 +433,8 @@ public partial class CompMilkCumMilkable : CompMilkable
             DubsBadHygieneCompat.ConsumeThirstForMilkProduction(Pawn, actualProduced);
         if (overflowTotal > 0f)
             DubsBadHygieneCompat.ApplyFluidHygienePenalty(Pawn, 0.02f);
-        var pool = new LactationPoolState();
-        pool.SetFrom(leftFullness, rightFullness, ticksFullPool);
         // 舒适满 95%×maxFullness（含适应）；撑大硬顶另见 IsPoolFullForNutrition
-        pool.UpdateFullPoolCounter(ComfortFullThreshold, deltaTicks);
-        ticksFullPool = pool.TicksFullPool;
+        ticksFullPool = LactationPoolState.NextTicksFullPool(leftFullness + rightFullness, ComfortFullThreshold, ticksFullPool, deltaTicks);
         SyncBaseFullness();
         // 炎症 I：Δt 用游戏小时（2500 tick）；门控用 Fullness/maxFullness（可至撑大约 1.2）
         if (MilkCumSettings.enableInflammationModel)
@@ -481,7 +512,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (Pawn == null) return;
         var entries = Pawn.GetBreastPoolEntries();
         float baseMax = entries != null && entries.Count > 0
-            ? Mathf.Max(0.01f, entries.Sum(e => e.Capacity))
+            ? Mathf.Max(0.01f, SumEntryCapacity(entries, 0f))
             : Mathf.Max(0.01f, Pawn.GetLeftBreastCapacityFactor() + Pawn.GetRightBreastCapacityFactor());
         maxFullness = baseMax + capacityAdaptation;
     }
