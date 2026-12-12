@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
@@ -14,6 +13,9 @@ namespace MilkCum.Milk.Alerts;
 public class Alert_NearMilkOverflow : Alert
 {
     readonly List<Pawn> culprits = new();
+    int cachedTick = -1;
+    int cachedMapId = -1;
+    bool cachedActive;
 
     public Alert_NearMilkOverflow()
     {
@@ -33,25 +35,44 @@ public class Alert_NearMilkOverflow : Alert
 
     public override AlertReport GetReport()
     {
-        culprits.Clear();
-        if (Find.CurrentMap == null) return AlertReport.Inactive;
-        foreach (Pawn p in PawnsFinder.AllMaps_FreeColonistsSpawned
-            .Concat(PawnsFinder.AllMaps_PrisonersOfColonySpawned))
+        Map map = Find.CurrentMap;
+        if (map == null)
         {
-            if (!p.IsLactating() || !p.IsMilkable()) continue;
-            var comp = p.CompMilkCumMilkable();
-            if (comp == null) continue;
-            float maxF = Mathf.Max(0.01f, comp.maxFullness);
-            float ratio = comp.Fullness / maxF;
-            bool engorged = MilkCumDefOf.MilkCum_BreastsEngorged != null
-                && p.health?.hediffSet?.HasHediff(MilkCumDefOf.MilkCum_BreastsEngorged) == true;
-            float risk = MilkRiskTipHelper.EstimateRisk01(p, comp, p.LactatingHediffComp());
-            // 溢出累计量仅在仍偏满时参与警报，避免挤空后残留累计量永久挂警
-            bool overflowNear = ratio >= 0.5f
-                && comp.OverflowAccumulator >= PoolModelConstants.OverflowFilthThreshold * 0.5f;
-            if (ratio >= 0.9f || engorged || overflowNear || risk >= 0.55f)
-                culprits.Add(p);
+            culprits.Clear();
+            cachedTick = -1;
+            return AlertReport.Inactive;
         }
-        return AlertReport.CulpritsAre(culprits);
+        int now = Find.TickManager.TicksGame;
+        if (cachedTick >= 0 && now >= cachedTick && now - cachedTick < 120 && cachedMapId == map.uniqueID)
+            return cachedActive ? AlertReport.CulpritsAre(culprits) : AlertReport.Inactive;
+
+        culprits.Clear();
+        List<Pawn> colonists = PawnsFinder.AllMaps_FreeColonistsSpawned;
+        for (int i = 0; i < colonists.Count; i++)
+            Consider(colonists[i]);
+        List<Pawn> prisoners = PawnsFinder.AllMaps_PrisonersOfColonySpawned;
+        for (int i = 0; i < prisoners.Count; i++)
+            Consider(prisoners[i]);
+        cachedTick = now;
+        cachedMapId = map.uniqueID;
+        cachedActive = culprits.Count > 0;
+        return cachedActive ? AlertReport.CulpritsAre(culprits) : AlertReport.Inactive;
+    }
+
+    void Consider(Pawn p)
+    {
+        if (p == null || !p.IsLactating() || !p.IsMilkable()) return;
+        var comp = p.CompMilkCumMilkable();
+        if (comp == null) return;
+        float maxF = Mathf.Max(0.01f, comp.maxFullness);
+        float ratio = comp.Fullness / maxF;
+        bool engorged = MilkCumDefOf.MilkCum_BreastsEngorged != null
+            && p.health?.hediffSet?.HasHediff(MilkCumDefOf.MilkCum_BreastsEngorged) == true;
+        // 溢出累计量仅在仍偏满时参与警报，避免挤空后残留累计量永久挂警
+        bool overflowNear = ratio >= 0.5f
+            && comp.OverflowAccumulator >= PoolModelConstants.OverflowFilthThreshold * 0.5f;
+        if (ratio >= 0.9f || engorged || overflowNear
+            || MilkRiskTipHelper.EstimateRisk01(p, comp, p.LactatingHediffComp()) >= 0.55f)
+            culprits.Add(p);
     }
 }

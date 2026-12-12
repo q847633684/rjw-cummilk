@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
@@ -14,6 +13,8 @@ namespace MilkCum.Milk.Givers;
 [StaticConstructorOnStartup]
 public class WorkGiver_MilkCumMilk : WorkGiver_Milk
 {
+    readonly List<Thing> milkCandidates = new();
+
     protected override CompHasGatherableBodyResource GetComp(Pawn animal)
     {
         return animal.CompMilkCumMilkable();
@@ -82,6 +83,11 @@ public class WorkGiver_MilkCumMilk : WorkGiver_Milk
             return false;
         }
 
+        CompMilkCumMilkable comp = target.CompMilkCumMilkable();
+        // 强制指令保留原来的找点顺序，未满时仍先给出缺机器提示。
+        if (!forced && !CanAutoMilkNow(comp, target))
+            return false;
+
         spot = NursingSpotHelper.PickMilkingSpot(pawn, target, hand, machine);
         if (machine && !hand && spot == null)
         {
@@ -90,21 +96,24 @@ public class WorkGiver_MilkCumMilk : WorkGiver_Milk
             return false;
         }
 
-        CompMilkCumMilkable comp = target.CompMilkCumMilkable();
-        if (comp?.ActiveAndFull != true)
-            return false;
-
-        // maxFullness 已含组织适应；门槛按「舒适容量」比例，不用撑大硬顶
-        var cumflation = Cumpilation.Cumflation.CumflationUtility.TryGetCumflationHediff(target);
-        if (cumflation != null && cumflation.Severity > 0.75f && comp.Fullness < comp.maxFullness * 0.75f && !forced)
+        if (forced && comp?.ActiveAndFull != true)
             return false;
 
         return pawn.CanReserve(target, 1, -1, null, forced);
     }
 
+    static bool CanAutoMilkNow(CompMilkCumMilkable comp, Pawn target)
+    {
+        if (comp?.ActiveAndFull != true) return false;
+        var cumflation = Cumpilation.Cumflation.CumflationUtility.TryGetCumflationHediff(target);
+        if (cumflation != null && cumflation.Severity > 0.75f && comp.Fullness < comp.maxFullness * 0.75f)
+            return false;
+        return true;
+    }
+
     public override bool ShouldSkip(Pawn pawn, bool forced = false)
     {
-        // 勿走 PotentialWorkThingsGlobal（可能 OrderBy 分配）；仅探测是否有可挤目标
+        // 勿走 PotentialWorkThingsGlobal（可能排序）；仅探测是否有可挤目标
         foreach (Pawn target in pawn.Map.AllColonyPawns())
         {
             CompMilkCumMilkable comp = target.CompMilkCumMilkable();
@@ -116,16 +125,37 @@ public class WorkGiver_MilkCumMilk : WorkGiver_Milk
 
     public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
     {
-        IEnumerable<Thing> colony = pawn.Map.AllColonyPawns();
-        if (!MilkCumSettings.aiPreferHighFullnessTargets)
+        milkCandidates.Clear();
+        foreach (Pawn target in pawn.Map.AllColonyPawns())
         {
-            return colony;
+            if (target?.CompMilkCumMilkable()?.ActiveAndFull == true)
+                milkCandidates.Add(target);
         }
-        return colony
-            .OrderByDescending(t =>
+        if (MilkCumSettings.aiPreferHighFullnessTargets && milkCandidates.Count > 1)
+            SortByFullnessDescending(milkCandidates);
+        return milkCandidates;
+    }
+
+    static float FullnessOf(Thing thing)
+    {
+        Pawn p = thing as Pawn ?? thing?.TryGetComp<CompEntityHolder>()?.HeldPawn;
+        return p?.CompMilkCumMilkable()?.Fullness ?? 0f;
+    }
+
+    /// <summary>按满度降序，满度相同保持原顺序。</summary>
+    static void SortByFullnessDescending(List<Thing> list)
+    {
+        for (int i = 1; i < list.Count; i++)
+        {
+            Thing cur = list[i];
+            float curFullness = FullnessOf(cur);
+            int j = i - 1;
+            while (j >= 0 && FullnessOf(list[j]) < curFullness)
             {
-                Pawn p = t as Pawn ?? t?.TryGetComp<CompEntityHolder>()?.HeldPawn;
-                return p?.CompMilkCumMilkable()?.Fullness ?? 0f;
-            });
+                list[j + 1] = list[j];
+                j--;
+            }
+            list[j + 1] = cur;
+        }
     }
 }

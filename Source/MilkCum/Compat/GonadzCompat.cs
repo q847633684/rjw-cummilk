@@ -15,6 +15,7 @@ public static class GonadzCompat
 {
     static bool _triedResolve;
     static MethodInfo _calcEstrogen;
+    static Func<Pawn, float> _calcEstrogenDelegate;
     static float _maxEstrogen = 400f;
 
     static void Ensure()
@@ -26,6 +27,18 @@ public static class GonadzCompat
         {
             var hormones = AccessTools.TypeByName("Gonadz.ITab_Pawn_Hormones");
             _calcEstrogen = AccessTools.Method(hormones, "CalculateEstrogenStatic", new[] { typeof(Pawn) });
+            if (_calcEstrogen != null && _calcEstrogen.ReturnType == typeof(float))
+            {
+                try
+                {
+                    _calcEstrogenDelegate = (Func<Pawn, float>)Delegate.CreateDelegate(typeof(Func<Pawn, float>), _calcEstrogen);
+                }
+                catch (Exception ex)
+                {
+                    _calcEstrogenDelegate = null;
+                    Log.WarningOnce($"[MilkCum] Gonadz estrogen delegate bind failed: {ex.Message}", 0x474F4E43);
+                }
+            }
             var maxField = AccessTools.Field(hormones, "MaxEstrogen");
             if (maxField != null)
                 _maxEstrogen = Convert.ToSingle(maxField.GetValue(null));
@@ -41,10 +54,12 @@ public static class GonadzCompat
     {
         if (!MilkCumSettings.enableGonadzEstrogenFlowBridge || pawn == null) return 1f;
         Ensure();
-        if (_calcEstrogen == null) return 1f;
+        if (_calcEstrogenDelegate == null && _calcEstrogen == null) return 1f;
         try
         {
-            float e = Convert.ToSingle(_calcEstrogen.Invoke(null, new object[] { pawn }));
+            float e = _calcEstrogenDelegate != null
+                ? _calcEstrogenDelegate(pawn)
+                : Convert.ToSingle(_calcEstrogen.Invoke(null, new object[] { pawn }));
             float t = Mathf.Clamp01(e / Mathf.Max(1f, _maxEstrogen));
             return Mathf.Clamp(1.10f - 0.20f * t, 0.85f, 1.15f);
         }

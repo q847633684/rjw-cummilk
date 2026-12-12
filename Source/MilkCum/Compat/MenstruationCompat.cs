@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using System.Reflection;
 using HarmonyLib;
 using MilkCum.Core;
@@ -22,6 +23,9 @@ public static class MenstruationCompat
     static bool _resolved;
     static MethodInfo _getFirstComp;
     static FieldInfo _curStageField;
+    static Func<Pawn, object> _getFirstCompDelegate;
+    static Func<object, int> _curStageGetter;
+    static Dictionary<int, float> _stageFlow;
     static MethodInfo _getBreastComp;
     static MethodInfo _adjustNippleProgress;
     static FieldInfo _maxNippleIncrementFactor;
@@ -36,6 +40,7 @@ public static class MenstruationCompat
         _getFirstComp = AccessTools.Method(util, "GetFirstMenstruationComp", new[] { typeof(Pawn) });
         var compType = AccessTools.TypeByName("RJW_Menstruation.HediffComp_Menstruation");
         _curStageField = AccessTools.Field(compType, "curStage");
+        BindMenstruationFlowAccessors(compType);
 
         // 1.7+：GetBreastComp 在 Utility；旧版曾在 MenstruationUtility。
         var breastHost = AccessTools.TypeByName("RJW_Menstruation.Utility") ?? util;
@@ -56,6 +61,49 @@ public static class MenstruationCompat
         }
     }
 
+    static void BindMenstruationFlowAccessors(Type compType)
+    {
+        if (_getFirstComp == null || _curStageField == null || compType == null) return;
+        try
+        {
+            var pawnParam = Expression.Parameter(typeof(Pawn), "pawn");
+            var call = Expression.Call(_getFirstComp, pawnParam);
+            var asObject = Expression.Convert(call, typeof(object));
+            _getFirstCompDelegate = Expression.Lambda<Func<Pawn, object>>(asObject, pawnParam).Compile();
+
+            if (!_curStageField.FieldType.IsEnum) return;
+            var compParam = Expression.Parameter(typeof(object), "comp");
+            var typed = Expression.Convert(compParam, compType);
+            var field = Expression.Field(typed, _curStageField);
+            var asInt = Expression.Convert(field, typeof(int));
+            _curStageGetter = Expression.Lambda<Func<object, int>>(asInt, compParam).Compile();
+
+            _stageFlow = new Dictionary<int, float>();
+            foreach (object value in Enum.GetValues(_curStageField.FieldType))
+            {
+                string name = Enum.GetName(_curStageField.FieldType, value);
+                float flow = name switch
+                {
+                    "Follicular" => 0.97f,
+                    "Ovulatory" => 0.94f,
+                    "Luteal" => 0.96f,
+                    "Bleeding" => 1.00f,
+                    "Pregnant" => 0.90f,
+                    "Recover" => 1.00f,
+                    _ => 1f
+                };
+                _stageFlow[Convert.ToInt32(value)] = flow;
+            }
+        }
+        catch (Exception ex)
+        {
+            _getFirstCompDelegate = null;
+            _curStageGetter = null;
+            _stageFlow = null;
+            Log.WarningOnce($"[MilkCum] Menstruation flow bridge bind failed: {ex.Message}", 0x4D454E52);
+        }
+    }
+
     /// <summary>流速倍率：雌激素或孕激素偏高时略降，激素回落时回到基准。无模组或关闭时 1。</summary>
     public static float GetFlowMultiplier(Pawn pawn)
     {
@@ -64,11 +112,19 @@ public static class MenstruationCompat
         if (_getFirstComp == null || _curStageField == null) return 1f;
         try
         {
-            object comp = _getFirstComp.Invoke(null, new object[] { pawn });
+            object comp = _getFirstCompDelegate != null
+                ? _getFirstCompDelegate(pawn)
+                : _getFirstComp.Invoke(null, new object[] { pawn });
             if (comp == null) return 1f;
-            object stage = _curStageField.GetValue(comp);
-            if (stage == null) return 1f;
-            float m = stage.ToString() switch
+            if (_curStageGetter != null && _stageFlow != null)
+            {
+                int stage = _curStageGetter(comp);
+                float mapped = _stageFlow.TryGetValue(stage, out float found) ? found : 1f;
+                return Mathf.Clamp(mapped, 0.85f, 1.2f);
+            }
+            object stageValue = _curStageField.GetValue(comp);
+            if (stageValue == null) return 1f;
+            float m = stageValue.ToString() switch
             {
                 "Follicular" => 0.97f,
                 "Ovulatory" => 0.94f,
