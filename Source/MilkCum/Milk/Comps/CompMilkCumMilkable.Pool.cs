@@ -39,6 +39,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         float capMax = GetAdaptationCapacityCap(baseMax);
         capacityAdaptation = Mathf.Clamp(capacityAdaptation + amount, 0f, capMax);
         maxFullness = baseMax + capacityAdaptation;
+        RefreshLactationFoodMaxBonus();
     }
 
     /// <summary>组织适应后各侧容量乘数；条目 Capacity 为基因后基础，本乘数把适应摊进进水/撑大。</summary>
@@ -134,6 +135,36 @@ public partial class CompMilkCumMilkable : CompMilkable
         return reabsorbed;
     }
 
+    /// <summary>
+    /// 饥饿应急生理回吸收：仅 UrgentlyHungry/Starving 或 CurLevel≤0.15 时，从池抽刚好托到 0.20 所需量。
+    /// 返还走 SettleNutrition（含效率折损）；极度饥饿时 BodyResourceGrowthSpeed=0，不会边产边吸。
+    /// </summary>
+    /// <returns>本步实际从池扣掉的池单位（累加进 reabsorbedThisStep）。</returns>
+    float TryDrainEmergencyHungerReabsorb()
+    {
+        if (!MilkCumSettings.reabsorbNutritionEnabled || Pawn?.needs?.food == null) return 0f;
+        Need_Food food = Pawn.needs.food;
+        if (food.CurCategory < HungerCategory.UrgentlyHungry
+            && food.CurLevel > PoolModelConstants.EmergencyHungerTriggerLevel)
+            return 0f;
+        float target = PoolModelConstants.EmergencyHungerTargetLevel;
+        if (food.CurLevel >= target - 1E-4f) return 0f;
+
+        float perUnit = MilkNutrition.PerPoolUnit(Pawn);
+        float efficiency = Mathf.Clamp01(MilkCumSettings.reabsorbNutritionEfficiency);
+        float basis = FoodEnergyHelper.LactationExtraNutritionBasisFactor();
+        if (perUnit <= 1E-6f || efficiency <= 1E-6f || basis <= 1E-6f) return 0f;
+
+        // 净营养缺口 / (每池营养×效率×basis) = 需抽池量；效率折损防永动
+        float nutritionWanted = target - food.CurLevel;
+        float poolNeeded = nutritionWanted / (perUnit * efficiency * basis);
+        float toDrain = Mathf.Min(poolNeeded, Fullness);
+        if (toDrain <= 1E-6f) return 0f;
+
+        // 生理自吸收：绕过胸部锁；不计排空会话（不抬 S / 不刷挤奶心情）
+        return DrainForConsume(toDrain, ignoreBreastLock: true, countAsEmptying: false);
+    }
+
     /// <summary>回缩吸收：优先读池步进实测日速率（已乘 basis）；无缓存时按当前水位估算。</summary>
     public float GetReabsorbedNutritionPerDay()
     {
@@ -171,8 +202,10 @@ public partial class CompMilkCumMilkable : CompMilkable
         float cur = leftFullness + rightFullness;
         float maxF = Mathf.Max(0.01f, maxFullness);
         float minG = PoolModelConstants.MinGatherablePool;
-        float primary = Mathf.Max(minG, Mathf.Min(1f, maxF * PoolModelConstants.MilkReadyNearlyFullRatio));
-        // 与 IsMilkReadyToGather 同口径；勿用「maxF>1 && cur<1」否则大池微量奶也会标可挤
+        // 与 IsMilkReadyToGather 同口径：大乳整瓶门槛 1；极小乳房近满比
+        float primary = maxF >= 1f
+            ? 1f
+            : Mathf.Max(minG, maxF * PoolModelConstants.MilkReadyNearlyFullRatio);
         bool ready = IsMilkReadyToGather();
         float scale;
         if (ready)
@@ -290,8 +323,13 @@ public partial class CompMilkCumMilkable : CompMilkable
         leftFullness = 0f;
         rightFullness = 0f;
         breastFullness?.Clear();
+        cachedLactationFoodMaxBonus = 0f;
+        gatherCarryover = 0f;
         ResetSideWeaning();
         SyncBaseFullness();
+        // 胃扩容撤回后钳食量，避免 CurLevel 短暂超过新 MaxLevel
+        if (Pawn?.needs?.food is Need_Food food && food.CurLevel > food.MaxLevel)
+            food.CurLevel = food.MaxLevel;
     }
 
     /// <summary>水池模型：按对进水；每对仅当两侧都达基础容量后才允许撑大（见 记忆库/逻辑.md）。撑大后仍按压力曲线进水，超出撑大部分算溢出（持续微量溢出）；回缩仍执行（超出基础容量部分每 60 tick 乘 ShrinkPerStep 向基础容量收敛），回缩吸收由 SettleNutritionFromProduction 按毛产量结算，与溢出不冲突。</summary>
@@ -429,6 +467,8 @@ public partial class CompMilkCumMilkable : CompMilkable
             }
         }
         SyncLeftRightFromBreastFullness(entries);
+        // 极度饥饿应急：从池抽奶托底到 0.20，累加进同一 reabsorbedThisStep（与撑大回缩同轴）
+        reabsorbedThisStep += TryDrainEmergencyHungerReabsorb();
         SettleNutritionFromProduction(actualProduced, reabsorbedThisStep, deltaTicks);
         if (actualProduced > 0f)
             DubsBadHygieneCompat.ConsumeThirstForMilkProduction(Pawn, actualProduced);
@@ -575,6 +615,7 @@ public partial class CompMilkCumMilkable : CompMilkable
             ? Mathf.Max(0.01f, SumEntryCapacity(entries, 0f))
             : Mathf.Max(0.01f, Pawn.GetLeftBreastCapacityFactor() + Pawn.GetRightBreastCapacityFactor());
         maxFullness = baseMax + capacityAdaptation;
+        RefreshLactationFoodMaxBonus();
     }
 
     /// <summary>

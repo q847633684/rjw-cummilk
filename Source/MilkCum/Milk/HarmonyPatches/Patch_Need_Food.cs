@@ -1,19 +1,12 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
 using HarmonyLib;
-using MilkCum.Core;
-using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
-using MilkCum.Milk.World;
 using RimWorld;
-using rjw;
 using UnityEngine;
 using Verse;
-using Verse.AI;
 
 namespace MilkCum.Milk.HarmonyPatches;
+
 [HarmonyPatch(typeof(Need_Food))]
 public static class Need_Food_Patch
 {
@@ -84,5 +77,41 @@ public static class Need_Food_Patch
             Log.Warning($"[MilkCum] Need_Food.GetTipString postfix: {ex.Message}");
         }
     }
+
+    /// <summary>泌乳期胃容量按乳房基础可容纳营养动态扩容（O(1) 读缓存）。</summary>
+    [HarmonyPostfix]
+    [HarmonyPatch(nameof(Need_Food.MaxLevel), MethodType.Getter)]
+    public static void MaxLevel_Postfix(Need_Food __instance, ref float __result)
+    {
+        if (__instance?.pawn is not Pawn pawn) return;
+        var milkable = pawn.CompMilkCumMilkable();
+        if (milkable == null || milkable.LactationFoodMaxBonus <= 1E-4f) return;
+        __result += milkable.LactationFoodMaxBonus;
+    }
+
+    /// <summary>扩容后饥饿线钳到绝对值锚点，避免 MaxLevel 抬高后百分比饥饿线过晚触发。</summary>
+    [HarmonyPostfix]
+    [HarmonyPatch(nameof(Need_Food.PercentageThreshHungry), MethodType.Getter)]
+    public static void PercentageThreshHungry_Postfix(Need_Food __instance, ref float __result)
+    {
+        if (__instance?.pawn is not Pawn pawn) return;
+        var milkable = pawn.CompMilkCumMilkable();
+        if (milkable == null || milkable.LactationFoodMaxBonus <= 1E-4f) return;
+        __result = Mathf.Min(__result, PoolModelConstants.LactationHungryAbsoluteThreshold / Mathf.Max(0.01f, __instance.MaxLevel));
+    }
 }
 
+/// <summary>泌乳扩容时突破原版熟食 maxNumToIngestAtOnce=1，单次可连吃多份填胃。</summary>
+[HarmonyPatch(typeof(FoodUtility), nameof(FoodUtility.WillIngestStackCountOf))]
+public static class FoodUtility_WillIngestStackCountOf_Patch
+{
+    [HarmonyPostfix]
+    public static void Postfix(Pawn ingester, float singleFoodNutrition, ref int __result)
+    {
+        if (ingester?.needs?.food == null || singleFoodNutrition <= 1E-4f) return;
+        var milkable = ingester.CompMilkCumMilkable();
+        if (milkable == null || milkable.LactationFoodMaxBonus <= 1E-4f) return;
+        int wanted = Mathf.FloorToInt(ingester.needs.food.NutritionWanted / singleFoodNutrition);
+        __result = Mathf.Max(__result, Mathf.Clamp(wanted, 1, PoolModelConstants.LactationMaxMealsAtOnce));
+    }
+}

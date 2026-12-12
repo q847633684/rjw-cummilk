@@ -10,11 +10,11 @@
 		</graphicData>
 		<socialPropernessMatters>true</socialPropernessMatters>
 		<statBases>
-			<MarketValue>3.2</MarketValue>
-			<Mass>0.045</Mass>
+			<MarketValue>24</MarketValue>
+			<Mass>0.45</Mass>
 			<MaxHitPoints>60</MaxHitPoints>
 			<Flammability>0.2</Flammability>
-			<Nutrition>0.06</Nutrition>
+			<Nutrition>0.90</Nutrition>
 			<FoodPoisonChanceFixedHuman>0.02</FoodPoisonChanceFixedHuman>
 		</statBases>
 		<comps>
@@ -25,12 +25,13 @@
 			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
 		</comps>
 		<ingestible>
-			<preferability>RawBad</preferability>
+			<preferability>MealSimple</preferability>
 			<foodType>AnimalProduct, Fluid</foodType>
 			<babiesCanIngest>false</babiesCanIngest>
 		</ingestible>
+		<!-- FoodMeals：避免灶台把整瓶高营养当生料烧掉 -->
 		<thingCategories>
-			<li>AnimalProductRaw</li>
+			<li>FoodMeals</li>
 		</thingCategories>
 		<tradeTags>
 			<li>MilkCum_DairyProduct</li>

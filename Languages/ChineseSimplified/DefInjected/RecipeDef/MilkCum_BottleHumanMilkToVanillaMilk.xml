@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_BottleHumanMilkToVanillaMilk.label>分装人奶为原版牛奶</MilkCum_BottleHumanMilkToVanillaMilk.label>
+	<MilkCum_BottleHumanMilkToVanillaMilk.description>将一瓶人奶分装为十七份普通牛奶。营养严格守恒（0.85 = 17 × 0.05），便于兼容需要原版牛奶的食谱。</MilkCum_BottleHumanMilkToVanillaMilk.description>
+	<MilkCum_BottleHumanMilkToVanillaMilk.jobString>正在分装牛奶。</MilkCum_BottleHumanMilkToVanillaMilk.jobString>
+</LanguageData>

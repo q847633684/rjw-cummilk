@@ -8,11 +8,12 @@
         </graphicData>
         <socialPropernessMatters>true</socialPropernessMatters>
         <statBases>
-            <MarketValue>1.9</MarketValue> <!-- Can be used like meat in recipes -->
-            <Mass>0.045</Mass>
+            <!-- 1 瓶 ≈ 1 侧标准乳房 ≈ 0.85 营养（顶一顿成年人饭）；市价对标原版简单/精致食物 -->
+            <MarketValue>18</MarketValue>
+            <Mass>0.45</Mass>
             <MaxHitPoints>60</MaxHitPoints>
             <Flammability>0.2</Flammability>
-            <Nutrition>0.05</Nutrition>
+            <Nutrition>0.85</Nutrition>
             <FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
         </statBases>
         <comps>
@@ -22,12 +23,13 @@
             </li>
         </comps>
         <ingestible>
-            <preferability>RawTasty</preferability>
+            <preferability>MealSimple</preferability>
             <foodType>AnimalProduct, Fluid</foodType>
             <babiesCanIngest>true</babiesCanIngest>
         </ingestible>
+        <!-- FoodMeals：避免灶台把整瓶 0.85 营养当生料烧掉 -->
         <thingCategories>
-            <li>AnimalProductRaw</li>
+            <li>FoodMeals</li>
         </thingCategories>
         <allowedArchonexusCount>80</allowedArchonexusCount>
     </ThingDef>

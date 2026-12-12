@@ -131,8 +131,8 @@
     <MilkCum.RjwBreastSize>泌乳期增大 RJW 乳房</MilkCum.RjwBreastSize>
     <MilkCum.RjwBreastSizeDesc>开启时：池容量/流速按 RJW 乳房 Severity×系数与 Comp 流体倍率；泌乳期仅对容量虚拟 +0.15 Severity（不写回 RJW Hediff）。关闭时：仍需有乳房，但每对固定 0.5+0.5 对称双池。</MilkCum.RjwBreastSizeDesc>
     <MilkCum.RjwBreastCapacityCoefficient>乳房容量系数：{0}</MilkCum.RjwBreastCapacityCoefficient>
-    <MilkCum.RjwBreastCapacityCoefficientDescLong>左/右池容量 = RJW 乳房 Severity × 本系数；总容量 = 左+右。系数越大池越大，灌满需时越长；默认 2 时 Severity 0.5 双乳总容量=2。详见 Docs/乳房容量模拟计算.md。</MilkCum.RjwBreastCapacityCoefficientDescLong>
-    <MilkCum.DefaultFlowMultiplierForHumanlikeDescLong>产奶流速（池单位/天）的全局倍率；与容量系数、基准天数一起决定单次剂量下的灌满时间与剩余天数。默认 2 ≈ 单次剂量约 1 游戏日灌满。</MilkCum.DefaultFlowMultiplierForHumanlikeDescLong>
+    <MilkCum.RjwBreastCapacityCoefficientDescLong>左/右池容量 = RJW 乳房 Severity × 本系数；总容量 = 左+右。系数越大池越大，灌满需时越长；默认 1.5 时 Severity 0.50+0.15 ≈ 单侧 0.975 瓶（双侧约 1.95）。详见 Docs/乳房容量模拟计算.md。</MilkCum.RjwBreastCapacityCoefficientDescLong>
+    <MilkCum.DefaultFlowMultiplierForHumanlikeDescLong>产奶流速（池单位/天）的全局倍率；与容量系数、基准天数一起决定灌满时间。默认 1 ≈ BaseDrive 0.5 → 双侧约 1 瓶/天。</MilkCum.DefaultFlowMultiplierForHumanlikeDescLong>
     <MilkCum.BaselineMilkDurationDays>药物泌乳基准天数：{0} 日</MilkCum.BaselineMilkDurationDays>
     <MilkCum.BaselineMilkDurationDaysDesc>没有有效排空时，单次普通催乳素写入的回乳储备天数。默认 7。规律排空会维持泌乳，不消耗这份储备。</MilkCum.BaselineMilkDurationDaysDesc>
     <MilkCum.BirthInducedMilkDurationDays>分娩泌乳基准天数：{0} 日</MilkCum.BirthInducedMilkDurationDays>

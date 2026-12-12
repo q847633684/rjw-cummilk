@@ -1,31 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1 瓶人奶(0.85) → 17 份原版牛奶(17×0.05=0.85)，严格守恒；不再往 Milk 注入 1:1 costList。 -->
 <Patch>
     <Operation Class="PatchOperationAdd">
-        <xpath>
-            Defs/ThingDef[defName="Milk"]</xpath>
+        <xpath>Defs</xpath>
         <value>
-            <recipeMaker>
+            <RecipeDef>
+                <defName>MilkCum_BottleHumanMilkToVanillaMilk</defName>
+                <label>bottle human milk into milk</label>
+                <description>Portion one bottle of human milk into seventeen servings of ordinary milk. Nutrition is conserved (0.85 = 17 × 0.05).</description>
+                <jobString>Bottling milk.</jobString>
+                <workSpeedStat>CookSpeed</workSpeedStat>
+                <workSkill>Cooking</workSkill>
+                <effectWorking>Cook</effectWorking>
+                <soundWorking>Recipe_CookMeal</soundWorking>
+                <workAmount>40</workAmount>
+                <allowMixingIngredients>false</allowMixingIngredients>
                 <recipeUsers>
                     <li>CraftingSpot</li>
                     <li>Campfire</li>
                     <li>ElectricStove</li>
                     <li>FueledStove</li>
                 </recipeUsers>
-                <effectWorking>Cook</effectWorking>
-                <soundWorking>Recipe_CookMeal</soundWorking>
-                <bulkRecipeCount>4</bulkRecipeCount>
-                <workSpeedStat>CookSpeed</workSpeedStat>
-                <workSkill>Cooking</workSkill>
-                <workAmount>10</workAmount>
-            </recipeMaker>
-        </value>
-    </Operation>
-    <Operation Class="PatchOperationAdd">
-        <xpath>
-            Defs/ThingDef[defName="Milk"]</xpath>
-        <value>
-        <costList>
-            <MilkCum_HumanMilk>1</MilkCum_HumanMilk>
-        </costList>
+                <ingredients>
+                    <li>
+                        <filter>
+                            <thingDefs>
+                                <li>MilkCum_HumanMilk</li>
+                            </thingDefs>
+                        </filter>
+                        <count>1</count>
+                    </li>
+                </ingredients>
+                <fixedIngredientFilter>
+                    <thingDefs>
+                        <li>MilkCum_HumanMilk</li>
+                    </thingDefs>
+                </fixedIngredientFilter>
+                <products>
+                    <Milk>17</Milk>
+                </products>
+            </RecipeDef>
         </value>
     </Operation>
 </Patch>

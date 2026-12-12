@@ -10,8 +10,8 @@
 			<graphicClass>Graphic_StackCount</graphicClass>
 		</graphicData>
 		<statBases>
-			<MarketValue>4.5</MarketValue>
-			<Nutrition>0.12</Nutrition>
+			<MarketValue>22</MarketValue>
+			<Nutrition>0.90</Nutrition>
 			<FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
 		</statBases>
 		<tradeTags>
@@ -57,7 +57,7 @@
 						<li>MilkCum_AlienMilk</li>
 					</thingDefs>
 				</filter>
-				<count>8</count>
+				<count>1</count>
 			</li>
 		</ingredients>
 		<fixedIngredientFilter>
@@ -69,7 +69,7 @@
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<MilkCum_HumanMilkYogurt>4</MilkCum_HumanMilkYogurt>
+			<MilkCum_HumanMilkYogurt>1</MilkCum_HumanMilkYogurt>
 		</products>
 		<skillRequirements>
 			<Cooking>3</Cooking>
@@ -86,8 +86,8 @@
 			<graphicClass>Graphic_StackCount</graphicClass>
 		</graphicData>
 		<statBases>
-			<MarketValue>8</MarketValue>
-			<Nutrition>0.15</Nutrition>
+			<MarketValue>30</MarketValue>
+			<Nutrition>0.90</Nutrition>
 			<FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
 		</statBases>
 		<tradeTags>
@@ -133,7 +133,7 @@
 						<li>MilkCum_AlienMilk</li>
 					</thingDefs>
 				</filter>
-				<count>15</count>
+				<count>2</count>
 			</li>
 		</ingredients>
 		<fixedIngredientFilter>
@@ -145,7 +145,7 @@
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<MilkCum_HumanMilkCheese>3</MilkCum_HumanMilkCheese>
+			<MilkCum_HumanMilkCheese>2</MilkCum_HumanMilkCheese>
 		</products>
 		<skillRequirements>
 			<Cooking>5</Cooking>
@@ -195,7 +195,7 @@
 						<li>MilkCum_HumanMilk</li>
 					</thingDefs>
 				</filter>
-				<count>20</count>
+				<count>2</count>
 			</li>
 		</ingredients>
 		<fixedIngredientFilter>
@@ -231,7 +231,7 @@
 						<li>MilkCum_HumanMilk</li>
 					</thingDefs>
 				</filter>
-				<count>5</count>
+				<count>3</count>
 			</li>
 		</ingredients>
 		<fixedIngredientFilter>
@@ -240,7 +240,7 @@
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<MilkCum_HumanMilk>4</MilkCum_HumanMilk>
+			<MilkCum_HumanMilk>2</MilkCum_HumanMilk>
 		</products>
 		<skillRequirements>
 			<Cooking>2</Cooking>
@@ -258,19 +258,20 @@
 			<color>(180,220,255)</color>
 		</graphicData>
 		<statBases>
-			<MarketValue>2.8</MarketValue>
-			<Mass>0.05</Mass>
-			<Nutrition>0.05</Nutrition>
+			<!-- 与瓶装人奶 1:1 冻存/解冻严格守恒 -->
+			<MarketValue>22</MarketValue>
+			<Mass>0.45</Mass>
+			<Nutrition>0.85</Nutrition>
 			<FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
 		</statBases>
 		<socialPropernessMatters>true</socialPropernessMatters>
 		<ingestible>
-			<preferability>RawTasty</preferability>
+			<preferability>MealSimple</preferability>
 			<foodType>AnimalProduct, Fluid</foodType>
 			<babiesCanIngest>true</babiesCanIngest>
 		</ingestible>
 		<thingCategories>
-			<li>AnimalProductRaw</li>
+			<li>FoodMeals</li>
 		</thingCategories>
 		<tradeTags>
 			<li>MilkCum_DairyProduct</li>

@@ -36,13 +36,13 @@ public static class PoolModelConstants
     public const float DoseToLFactor = 1f;
     /// <summary>
     /// 回退值：与原版 <c>Milk</c> 的 Nutrition（0.05）一致。
-    /// 实际换算请用 <see cref="MilkNutrition.PerPoolUnit(Pawn)"/>——1 池单位 = 1 份奶物品 = 该物品 CachedNutrition。
+    /// 实际换算请用 <see cref="MilkNutrition.PerPoolUnit(Pawn)"/>——1 池单位 = 1 份奶物品 = 该物品 CachedNutrition（人奶默认 0.85）。
     /// </summary>
     public const float NutritionPerPoolUnit = 0.05f;
 
-    /// <summary>工单可挤的最低池量（约半件量级，RoundRandom 仍可能出 1）。避免浮点残渣触发挤奶。</summary>
+    /// <summary>工单可挤的最低池量。大乳整瓶门槛另见 IsMilkReadyToGather；本值防浮点残渣。</summary>
     public const float MinGatherablePool = 0.25f;
-    /// <summary>小乳「近满」比例：总容量&lt;1 时，达到 maxFullness×本值即可 ActiveAndFull（不再要求绝对 ≥1）。</summary>
+    /// <summary>极小乳房（maxFullness&lt;1）「近满」比例：达到 maxFullness×本值即可 ActiveAndFull。</summary>
     public const float MilkReadyNearlyFullRatio = 0.95f;
 
     /// <summary>流速弱同比参考 Severity（×容量系数 = 单侧参考容量）。标准 0.5×coeff → 单侧 ref；倍率 = √(cap/ref)，避免大乳流速/耗粮完全翻倍。</summary>
@@ -51,6 +51,18 @@ public static class PoolModelConstants
     public const float BreastSizeFlowScaleMin = 0.5f;
     /// <summary>容量→流速弱同比倍率上限（√4=2，再钳到此值防极端）。</summary>
     public const float BreastSizeFlowScaleMax = 2f;
+
+    /// <summary>泌乳期胃容量扩容上限（营养单位），防多对巨乳失控。</summary>
+    public const float LactationFoodMaxBonusCap = 5f;
+    /// <summary>扩容后饥饿线绝对值锚点（相对 MaxLevel 换算百分比）。</summary>
+    public const float LactationHungryAbsoluteThreshold = 0.40f;
+    /// <summary>泌乳扩容时单次进食允许连吃熟食的上限份数。</summary>
+    public const int LactationMaxMealsAtOnce = 4;
+
+    /// <summary>饥饿应急回吸收：CurLevel 绝对门槛（与 UrgentlyHungry 二选一触发）。勿用 0.30，否则会抢食堂。</summary>
+    public const float EmergencyHungerTriggerLevel = 0.15f;
+    /// <summary>饥饿应急回吸收：只托到此绝对营养（仍低于普通找饭线，不喂满）。</summary>
+    public const float EmergencyHungerTargetLevel = 0.20f;
 }
 
 /// <summary>

@@ -215,7 +215,8 @@ public static class DubsBadHygieneCompat
         if (_cachedThirstNeedDef == null) return;
         Need thirst = pawn.needs.TryGetNeed(_cachedThirstNeedDef);
         if (thirst == null) return;
-        float delta = Mathf.Min(0.03f, milkUnits * 0.015f);
+        // 1 池单位 ≈ 0.85 营养：产 1 瓶约扣 18% 口渴，单次封顶 6%
+        float delta = Mathf.Min(0.06f, milkUnits * 0.18f);
         thirst.CurLevelPercentage = Mathf.Clamp01(thirst.CurLevelPercentage - delta);
     }
 
@@ -227,7 +228,7 @@ public static class DubsBadHygieneCompat
         if (_cachedThirstNeedDef == null) return;
         Need thirst = pawn.needs.TryGetNeed(_cachedThirstNeedDef);
         if (thirst == null) return;
-        float delta = Mathf.Min(0.03f, milkUnits * 0.015f);
+        float delta = Mathf.Min(0.06f, milkUnits * 0.18f);
         thirst.CurLevelPercentage = Mathf.Clamp01(thirst.CurLevelPercentage + delta);
     }
 

@@ -14,23 +14,23 @@
 			<texPath>Things/Item/Ingestible/PhytokinSapMilk</texPath>
 		</graphicData>
 		<statBases>
-			<MarketValue>2.1</MarketValue>
-			<Mass>0.045</Mass>
-			<Nutrition>0.05</Nutrition>
+			<MarketValue>20</MarketValue>
+			<Mass>0.45</Mass>
+			<Nutrition>0.85</Nutrition>
 			<FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
 		</statBases>
 		<tradeTags>
 			<li>MilkCum_DairyProduct</li>
 			<li>ExoticMisc</li>
 		</tradeTags>
-		<!-- RawTasty > DesperateOnlyForHumanlikes 时必须 socialPropernessMatters，否则狱卒会在牢房里反复拿放食物 -->
+		<!-- MealSimple：瓶装即正餐；须 socialPropernessMatters，否则狱卒会在牢房里反复拿放食物 -->
 		<socialPropernessMatters>true</socialPropernessMatters>
 		<ingestible>
-			<preferability>RawTasty</preferability>
+			<preferability>MealSimple</preferability>
 			<foodType>AnimalProduct, Fluid</foodType>
 		</ingestible>
 		<thingCategories>
-			<li>AnimalProductRaw</li>
+			<li>FoodMeals</li>
 		</thingCategories>
 		<comps>
 			<li Class="CompProperties_Rottable">
@@ -50,9 +50,9 @@
 			<texPath>Things/Item/Ingestible/FungoidSporeMilk</texPath>
 		</graphicData>
 		<statBases>
-			<MarketValue>2.3</MarketValue>
-			<Mass>0.045</Mass>
-			<Nutrition>0.05</Nutrition>
+			<MarketValue>22</MarketValue>
+			<Mass>0.45</Mass>
+			<Nutrition>0.85</Nutrition>
 			<FoodPoisonChanceFixedHuman>0.02</FoodPoisonChanceFixedHuman>
 		</statBases>
 		<tradeTags>
@@ -61,11 +61,11 @@
 		</tradeTags>
 		<socialPropernessMatters>true</socialPropernessMatters>
 		<ingestible>
-			<preferability>RawTasty</preferability>
+			<preferability>MealSimple</preferability>
 			<foodType>AnimalProduct, Fluid</foodType>
 		</ingestible>
 		<thingCategories>
-			<li>AnimalProductRaw</li>
+			<li>FoodMeals</li>
 		</thingCategories>
 		<comps>
 			<li Class="CompProperties_Rottable">

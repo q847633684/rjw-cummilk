@@ -47,8 +47,8 @@ internal partial class MilkCumSettings : ModSettings
     public static float lactatingGainCapModPercent = 0.10f;
     // RJW 联动（仅当 rim.job.world 激活时生效）
     public static bool rjwBreastSizeEnabled = true;
-    /// <summary>乳房容量系数：左右乳容量 = RJW Severity × 本系数，2=默认，与泌乳效率等可调项对应。</summary>
-    public static float rjwBreastCapacityCoefficient = 2f;
+    /// <summary>乳房容量系数：左右乳容量 = RJW Severity × 本系数；默认 1.5（标准 0.50+0.15 → 单侧约 0.975 瓶）。</summary>
+    public static float rjwBreastCapacityCoefficient = 1.5f;
     public static bool rjwLustFromNursingEnabled = true;
     public static bool rjwSexNeedLactatingBonusEnabled = true;
     public static bool rjwSexSatisfactionAfterNursingEnabled = true;
@@ -136,8 +136,8 @@ internal partial class MilkCumSettings : ModSettings
     // 种族覆盖：白名单（defName 在此列表中视为可产奶）、黑名单（defName 在此列表中视为不可产奶）
     public static List<string> raceCanAlwaysLactate = new();
     public static List<string> raceCannotLactate = new();
-    // 全局流速倍率（字段名历史遗留含 Humanlike，实际对人形与动物均生效；2 = 单次剂量约 1 日灌满）
-    public static float defaultFlowMultiplierForHumanlike = 2f;
+    // 全局流速倍率（字段名历史遗留含 Humanlike，实际对人形与动物均生效；1 = BaseDrive0.5 → 双侧约 1 瓶/天）
+    public static float defaultFlowMultiplierForHumanlike = 1f;
     // 四层模型（阶段1）：压力软抑制。启用时流速乘 PressureFactor(P)；带下限 Logistic，默认 Pc=0.85、k=6、f_min=0.02，抑制约在膨胀阶段（P≈0.83～1）开始。
     public static bool enablePressureFactor = false;
     public static float pressureFactorPc = 0.85f;
@@ -243,7 +243,7 @@ internal partial class MilkCumSettings : ModSettings
         Scribe_Values.Look(ref lactatingGainEnabled, "MilkCum.LactatingGainEnabled", true);
         Scribe_Values.Look(ref lactatingGainCapModPercent, "MilkCum.LactatingGainCapModPercent", 0.10f);
         Scribe_Values.Look(ref rjwBreastSizeEnabled, "MilkCum.RjwBreastSizeEnabled", true);
-        Scribe_Values.Look(ref rjwBreastCapacityCoefficient, "MilkCum.RjwBreastCapacityCoefficient", 2f);
+        Scribe_Values.Look(ref rjwBreastCapacityCoefficient, "MilkCum.RjwBreastCapacityCoefficient", 1.5f);
         Scribe_Values.Look(ref rjwLustFromNursingEnabled, "MilkCum.RjwLustFromNursingEnabled", true);
         Scribe_Values.Look(ref rjwSexNeedLactatingBonusEnabled, "MilkCum.RjwSexNeedLactatingBonusEnabled", true);
         Scribe_Values.Look(ref rjwSexSatisfactionAfterNursingEnabled, "MilkCum.RjwSexSatisfactionAfterNursingEnabled", true);
@@ -282,7 +282,7 @@ internal partial class MilkCumSettings : ModSettings
         Scribe_Values.Look(ref aiPreferHighFullnessTargets, "MilkCum.AiPreferHighFullnessTargets", true);
         Scribe_Collections.Look(ref raceCanAlwaysLactate, "MilkCum.RaceCanAlwaysLactate", LookMode.Value);
         Scribe_Collections.Look(ref raceCannotLactate, "MilkCum.RaceCannotLactate", LookMode.Value);
-        Scribe_Values.Look(ref defaultFlowMultiplierForHumanlike, "MilkCum.DefaultFlowMultiplierForHumanlike", 2f);
+        Scribe_Values.Look(ref defaultFlowMultiplierForHumanlike, "MilkCum.DefaultFlowMultiplierForHumanlike", 1f);
         Scribe_Values.Look(ref enablePressureFactor, "MilkCum.EnablePressureFactor", false);
         Scribe_Values.Look(ref pressureFactorPc, "MilkCum.PressureFactorPc", 0.85f);
         Scribe_Values.Look(ref pressureFactorB, "MilkCum.PressureFactorB", 6f);
@@ -393,8 +393,8 @@ internal partial class MilkCumSettings : ModSettings
         lactatingGainEnabled = true;
         lactatingGainCapModPercent = 0.10f;
         rjwBreastSizeEnabled = true;
-        rjwBreastCapacityCoefficient = 2f;
-        defaultFlowMultiplierForHumanlike = 2f;
+        rjwBreastCapacityCoefficient = 1.5f;
+        defaultFlowMultiplierForHumanlike = 1f;
         baselineMilkDurationDays = 7f;
         birthInducedMilkDurationDays = 10f;
         rjwLustFromNursingEnabled = true;

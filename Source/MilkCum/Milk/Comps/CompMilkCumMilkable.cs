@@ -23,6 +23,13 @@ public partial class CompMilkCumMilkable : CompMilkable
     protected virtual float fResourceAmount => Pawn.MilkAmount();
     public float breastfedAmount = 0f;
     public float maxFullness = 1f;
+    /// <summary>挤奶产瓶小数累计（小乳排空 / yieldFactor 折损）；Floor 后余数入档。</summary>
+    float gatherCarryover;
+    /// <summary>泌乳期胃容量扩容缓存（= maxFullness×PerPoolUnit，不含撑大 1.2×）。</summary>
+    float cachedLactationFoodMaxBonus;
+    /// <summary>泌乳中返回胃容量扩容营养（不要求殖民地 Active，商队仍生效）；非泌乳为 0。</summary>
+    public float LactationFoodMaxBonus =>
+        Pawn != null && Pawn.IsLactating() ? cachedLactationFoodMaxBonus : 0f;
 
     /// <summary>水池模型：左乳水位（0～左乳容量），与右乳合计 0～maxFullness；总容量 = 左+右（正常人 1+1=2）。由 SyncLeftRightFromBreastFullness 从 breastFullness 汇总。</summary>
     private float leftFullness;
@@ -147,6 +154,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         Scribe_Values.Look(ref ticksFullPool, "PoolTicksFull", 0);
         Scribe_Values.Look(ref lastFullPoolLetterTick, "PoolLastFullPoolLetterTick", -1);
         Scribe_Values.Look(ref capacityAdaptation, "MilkCum.CapacityAdaptation", 0f);
+        Scribe_Values.Look(ref gatherCarryover, "MilkCum.GatherCarryover", 0f);
         Scribe_Values.Look(ref lactationBirthTick, "MilkCum.LactationBirthTick", -1);
         Scribe_Values.Look(ref weaningFactor, "MilkCum.WeaningFactor", 1f);
         Scribe_Values.Look(ref undrainedDayAccum, "MilkCum.UndrainedDayAccum", 0f);
@@ -179,8 +187,18 @@ public partial class CompMilkCumMilkable : CompMilkable
         {
             // lastGatheredTick<0 表示从未排奶；心情用 Lactating.ageTicks 回退。勿填成「刚挤过」
             EnsureAllowedLists();
+            // maxFullness 不入档：先从乳池条目还原，再刷胃扩容
+            EnsureMaxFullnessFromEntries();
         }
         SyncBaseFullness();
+    }
+
+    /// <summary>按基础容量（maxFullness，不含撑大）刷新胃扩容缓存。</summary>
+    public void RefreshLactationFoodMaxBonus()
+    {
+        cachedLactationFoodMaxBonus = Pawn != null
+            ? Mathf.Clamp(Mathf.Max(0f, maxFullness) * MilkNutrition.PerPoolUnit(Pawn), 0f, PoolModelConstants.LactationFoodMaxBonusCap)
+            : 0f;
     }
 
     public float GetSideWeaningFactor(string key)
@@ -367,8 +385,8 @@ public partial class CompMilkCumMilkable : CompMilkable
     }
 
     /// <summary>
-    /// 可挤判定（new：基类属性非 virtual）。小乳近满即可；大乳满到约 1 池单位可挤；
-    /// 大乳残量 ≥ MinGatherablePool 也可挤完。经基类引用时依赖 SyncBaseFullness 编码。见 记忆库/要点.md。
+    /// 可挤判定（new：基类属性非 virtual）。大乳 Fullness≥1 整瓶就绪；极小乳房近满可挤。
+    /// 经基类引用时依赖 SyncBaseFullness 编码。见 记忆库/要点.md。
     /// </summary>
     public new bool ActiveAndFull => Active && IsMilkReadyToGather();
 
@@ -444,6 +462,7 @@ public partial class CompMilkCumMilkable : CompMilkable
             capacityAdaptation = Mathf.Clamp(capacityAdaptation, 0f, GetAdaptationCapacityCap(baseMax));
         }
         maxFullness = baseMax + capacityAdaptation;
+        RefreshLactationFoodMaxBonus();
         float tickAdaptMult = GetAdaptationCapacityMultiplier(baseMax);
         float stretchTotal = GetStretchTotalCapacity(tickEntries, tickAdaptMult);
         if (leftFullness + rightFullness > stretchTotal + 1E-4f)

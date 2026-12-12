@@ -24,23 +24,16 @@ public partial class CompMilkCumMilkable : CompMilkable
         float minG = PoolModelConstants.MinGatherablePool;
         if (cur < minG) return false;
 
-        // 主阈值：min(1, maxFullness×近满比)——小乳按自身容量近满；大乳至少约 1 池单位
-        float primary = Mathf.Min(1f, maxF * PoolModelConstants.MilkReadyNearlyFullRatio);
-        if (cur + 1E-4f >= Mathf.Max(minG, primary))
-            return true;
+        // 大乳：整瓶门槛，Fullness≥1 才工单就绪（避免 0.25 残量反复触发）
+        if (maxF >= 1f)
+            return cur + 1E-4f >= 1f;
 
-        // 残量：仅工单挤后约 1 小时内可继续挤完；泵开着时不走工单残量窗。见 记忆库/要点.md
-        const int residualGatherWindowTicks = 2500;
-        int now = Find.TickManager.TicksGame;
-        return maxF > 1f + 1E-3f
-            && !PortablePumpStimActive
-            && cur < primary
-            && lastWorkGatherTick >= 0
-            && now >= lastWorkGatherTick
-            && now - lastWorkGatherTick <= residualGatherWindowTicks;
+        // 极小乳房：近满可挤排空
+        float primary = Mathf.Max(minG, maxF * PoolModelConstants.MilkReadyNearlyFullRatio);
+        return cur + 1E-4f >= primary;
     }
 
-    /// <summary>刷新排奶时刻。fromWorkGather：工单挤奶同时刷残量窗。</summary>
+    /// <summary>刷新排奶时刻。fromWorkGather：工单挤奶同时记 lastWorkGatherTick。</summary>
     internal void MarkGatheredNow(bool fromWorkGather = false)
     {
         int now = Find.TickManager.TicksGame;
@@ -175,7 +168,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     }
     /// <summary>
     /// 挤奶：按 DrainForConsume 扣池，再按实际扣量产出奶。<b>1 池单位 → 1 件</b>（与 MilkNutrition / 吸奶同口径）；
-    /// milkAmount（fResourceAmount）仅为单次可排池上限。
+    /// milkAmount（fResourceAmount）仅为单次可排池上限。大乳只扣整瓶；小数经 <see cref="gatherCarryover"/> 累计取整，杜绝 RoundRandom 刷/丢营养。
     /// </summary>
     new public void Gathered(Pawn doer)
     {
@@ -184,11 +177,28 @@ public partial class CompMilkCumMilkable : CompMilkable
             Log.Error(string.Concat(doer, " gathered body resources while not Active: ", parent));
         }
         Pawn pawn = parent as Pawn;
-        float amountToTake = Mathf.Min(fResourceAmount, Fullness);
-        if (amountToTake <= 0f)
+        float available = Mathf.Min(fResourceAmount, Fullness);
+        float amountToTake;
+        if (maxFullness >= 1f)
         {
-            SyncBaseFullness();
-            return;
+            // 大乳：只取整瓶，小数残量留池不白扣
+            int whole = Mathf.FloorToInt(available);
+            if (whole <= 0)
+            {
+                SyncBaseFullness();
+                return;
+            }
+            amountToTake = whole;
+        }
+        else
+        {
+            // 极小乳房：近满排空（可产生小数），靠 gatherCarryover 累计成瓶
+            if (available <= 0f)
+            {
+                SyncBaseFullness();
+                return;
+            }
+            amountToTake = available;
         }
         float fullnessRatioBefore = Fullness / Mathf.Max(0.01f, maxFullness);
         LactationPhysiologyHelper.BeginSessionDrain(this);
@@ -225,7 +235,10 @@ public partial class CompMilkCumMilkable : CompMilkable
         // AnimalGatherYield 仍封顶在扣掉的池量。产出倍率是与 Severity 无关的平坦倍率。
         float effectiveYield = Mathf.Min(drained, drained * Mathf.Max(0f, yieldFactor));
         effectiveYield *= MilkCumSettings.GetLactatingStackYieldMultiplier(pawn);
-        int num = GenMath.RoundRandom(effectiveYield);
+        // 累计取整：小乳残量与 yieldFactor 折损小数一律进 carryover，永不 RoundRandom
+        float total = effectiveYield + gatherCarryover;
+        int num = Mathf.FloorToInt(total);
+        gatherCarryover = total - num;
         // 扣到池即抬 S（产量取整为 0 也不漏）
         if (drained > 0f)
             lactHediff?.OnGathered();
