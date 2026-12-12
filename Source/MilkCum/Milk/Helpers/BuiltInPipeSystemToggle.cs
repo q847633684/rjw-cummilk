@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using MilkCum.Core;
 using RimWorld;
 using Verse;
@@ -18,28 +19,54 @@ public static class BuiltInPipeSystemToggle
 		"EM_MilkContainer"
 	};
 
+	/// <summary>各建筑在补丁合并后的原始建造栏（可能是 EM_PipeNetworks 或 VCHE_PipeNetworks）。</summary>
+	static readonly Dictionary<string, DesignationCategoryDef> _originalCategories = new();
+
 	static BuiltInPipeSystemToggle()
 	{
+		CacheOriginalCategories();
 		ApplyVisibility();
 	}
 
 	public static bool IsEnabled => EqualMilkingSettings.enableBuiltInPipeSystem;
 
+	/// <summary>仅当 Integrations/PipeSystem 实际加载了奶管建筑时为 true（根目录 EM_PipeNetworks 分类始终存在，不能用来判断）。</summary>
 	public static bool IsPipeSystemLoaded =>
-		DefDatabase<DesignationCategoryDef>.GetNamedSilentFail("EM_PipeNetworks") != null;
+		DefDatabase<ThingDef>.GetNamedSilentFail("EM_MilkPipe") != null;
 
-	public static void ApplyVisibility()
+	static void CacheOriginalCategories()
 	{
-		DesignationCategoryDef cat = DefDatabase<DesignationCategoryDef>.GetNamedSilentFail("EM_PipeNetworks");
-		if (cat == null) return;
-		DesignationCategoryDef targetCat = EqualMilkingSettings.enableBuiltInPipeSystem ? cat : null;
+		if (_originalCategories.Count > 0) return;
 		for (int i = 0; i < PipeDefNames.Length; i++)
 		{
 			ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(PipeDefNames[i]);
-			if (def != null)
-				def.designationCategory = targetCat;
+			if (def?.designationCategory != null)
+				_originalCategories[PipeDefNames[i]] = def.designationCategory;
 		}
-		cat.ResolveReferences();
+	}
+
+	public static void ApplyVisibility()
+	{
+		if (!IsPipeSystemLoaded) return;
+		CacheOriginalCategories();
+		bool enabled = EqualMilkingSettings.enableBuiltInPipeSystem;
+		HashSet<DesignationCategoryDef> touched = new();
+		for (int i = 0; i < PipeDefNames.Length; i++)
+		{
+			string name = PipeDefNames[i];
+			ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(name);
+			if (def == null) continue;
+			if (!_originalCategories.TryGetValue(name, out DesignationCategoryDef original) || original == null)
+				continue;
+			DesignationCategoryDef next = enabled ? original : null;
+			if (def.designationCategory == next) continue;
+			DesignationCategoryDef prev = def.designationCategory;
+			def.designationCategory = next;
+			if (prev != null) touched.Add(prev);
+			if (next != null) touched.Add(next);
+		}
+		foreach (DesignationCategoryDef cat in touched)
+			cat.ResolveReferences();
 		if (MainButtonDefOf.Architect?.TabWindow is MainTabWindow_Architect arch)
 			HarmonyLib.AccessTools.Method(typeof(MainTabWindow_Architect), "CacheDesPanels")?.Invoke(arch, null);
 	}
