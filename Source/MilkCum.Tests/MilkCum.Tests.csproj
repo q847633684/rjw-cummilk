@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>MilkCum.Tests</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- 勿输出到 Versions/1.7（模组加载目录） -->
+    <OutDir>../../Build/$(MSBuildProjectName)/bin/</OutDir>
+    <OutputPath>../../Build/$(MSBuildProjectName)/bin/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- 测试不需要 Publicizer / 游戏完整引用以外的东西；Directory.Build 仍会拉 UnityStubs -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 仅链纯公式文件，避免拉整模游戏逻辑进测试 -->
+    <Compile Include="..\MilkCum\Milk\Data\LactationPoolState.cs" Link="LactationPoolState.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!-- 覆盖 Directory.Build：测试不需要 Harmony / Assembly-CSharp / Waylith / Publicizer -->
+  <ItemGroup>
+    <PackageReference Remove="Krafs.Publicizer" />
+    <Reference Remove="0Harmony" />
+    <Reference Remove="Assembly-CSharp" />
+    <Reference Remove="Waylith" />
+    <!-- Directory.Build 里 UnityStubs Private=false；测试运行需拷到输出目录 -->
+    <Reference Remove="UnityStubs" />
+    <Reference Include="UnityStubs">
+      <HintPath>$(RimWorldRoot)\UnityStubs.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

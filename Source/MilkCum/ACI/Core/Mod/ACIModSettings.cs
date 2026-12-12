@@ -112,7 +112,7 @@ public class ACIModSettings : ModSettings
         // Debug Logging (Dev Mode only)
         if (Prefs.DevMode)
         {
-            listing.CheckboxLabeled("MilkCum.ACI.EnableAdvancedLogging".Translate(), ref enableAdvancedLogging, "MilkCum.ACI.EnableAdvancedLoggingDesc".Translate());
+            listing.CheckboxLabeled("ACI.EnableAdvancedLogging".Translate(), ref enableAdvancedLogging, "ACI.EnableAdvancedLoggingDesc".Translate());
             listing.Gap(10f);
         }
 
@@ -131,7 +131,7 @@ public class ACIModSettings : ModSettings
         Rect rect = listing.GetRect(30f);
         Rect buttonRect = new Rect(rect.x, rect.y, (rect.width / 2f) - 5f, rect.height);
 
-        if (Widgets.ButtonText(buttonRect, "MilkCum.ACI.ResetToBasicSettings".Translate()))
+        if (Widgets.ButtonText(buttonRect, "ACI.ResetToBasicSettings".Translate()))
         {
             ResetToDefault();
         }
@@ -223,14 +223,14 @@ public class ACIModSettings : ModSettings
 
             if (ModsConfig.IdeologyActive && RoyalSuccessionPatches.IsVIEMemesActive)
             {
-                listing.CheckboxLabeled("MilkCum.ACI.EnableBloodlineSuccession".Translate(), ref enableBloodlineSuccession, "MilkCum.ACI.EnableBloodlineSuccessionDesc".Translate());
+                listing.CheckboxLabeled("ACI.EnableBloodlineSuccession".Translate(), ref enableBloodlineSuccession, "ACI.EnableBloodlineSuccessionDesc".Translate());
             }
         }
 
         // https://steamcommunity.com/sharedfiles/filedetails/?id=3698779894
         if (ModsConfig.IsActive("Rycon.FamilyRelationsAdoption"))
         {
-            listing.CheckboxLabeled("MilkCum.ACI.EnableAdoptions".Translate(), ref enableAdoptions, "MilkCum.ACI.EnableAdoptionsDesc".Translate());
+            listing.CheckboxLabeled("ACI.EnableAdoptions".Translate(), ref enableAdoptions, "ACI.EnableAdoptionsDesc".Translate());
         }
 
         //if (ModsConfig.IsActive("rim.job.world"))

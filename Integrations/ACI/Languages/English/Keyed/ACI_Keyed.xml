@@ -8,6 +8,8 @@
 	<ACI.EnableBloodlineSuccessionDesc>If enabled, royal titles will be inherited by the child with the strongest bloodline, rather than the default (oldest).</ACI.EnableBloodlineSuccessionDesc>
 	<ACI.EnableAdoptions>Enable Adoptive relationships</ACI.EnableAdoptions>
 	<ACI.EnableAdoptionsDesc>If enabled, incest related attraction modifiers and precepts will also affect adoptive relationships.</ACI.EnableAdoptionsDesc>
+	<ACI.LoreThemeHeader>Lore Theme</ACI.LoreThemeHeader>
+	<ACI.LoreThemeDesc>Choose the narrative style for kin bonding and bloodline inheritance text.</ACI.LoreThemeDesc>
 
 	<ACI.SettingsAllowedRelationshipsHeader>Allowed Kin Relationships</ACI.SettingsAllowedRelationshipsHeader>
 	<ACI.SettingsBloodlineGeneHeader>Bloodline Genes</ACI.SettingsBloodlineGeneHeader>
@@ -41,6 +43,60 @@
 	<ACI.SettingsMeditationLabel>Enable bloodline meditation modifiers (Royalty)</ACI.SettingsMeditationLabel>
 	<ACI.SettingsMeditationTooltip>Allows Strong Blood and Inbred genes to affect psyfocus meditation.</ACI.SettingsMeditationTooltip>
 	<ACI.SettingsAtLeastOneRelationshipMessage>At least one kin relationship type must remain enabled.</ACI.SettingsAtLeastOneRelationshipMessage>
+
+	<!-- Genes -->
+	<ACI.InbredGeneLabel>Inbred (gen 1)</ACI.InbredGeneLabel>
+	<ACI.InbredGeneDesc>This person carries hereditary complications from one generation of kin pairing.</ACI.InbredGeneDesc>
+	<ACI.InbredGene2Label>Inbred (gen 2)</ACI.InbredGene2Label>
+	<ACI.InbredGene2Desc>Two generations of kin pairing have deepened hereditary complications.</ACI.InbredGene2Desc>
+	<ACI.InbredGene3Label>Inbred (gen 3)</ACI.InbredGene3Label>
+	<ACI.InbredGene3Desc>Three generations of kin pairing have produced severe hereditary issues.</ACI.InbredGene3Desc>
+	<ACI.StrongBloodGeneLabel>Strong Blood (gen 1)</ACI.StrongBloodGeneLabel>
+	<ACI.StrongBloodGeneDesc>Bloodline refinement has granted mild innate advantages.</ACI.StrongBloodGeneDesc>
+	<ACI.StrongBloodGene2Label>Strong Blood (gen 2)</ACI.StrongBloodGene2Label>
+	<ACI.StrongBloodGene2Desc>Two generations of refinement have produced notable physical and mental gains.</ACI.StrongBloodGene2Desc>
+	<ACI.StrongBloodGene3Label>Strong Blood (gen 3)</ACI.StrongBloodGene3Label>
+	<ACI.StrongBloodGene3Desc>Three generations of pure bloodline inheritance unlock exceptional potential.</ACI.StrongBloodGene3Desc>
+
+	<!-- Ideology -->
+	<ACI.InbredIssueLabel>Inbred bloodline</ACI.InbredIssueLabel>
+	<ACI.StrongBloodIssueLabel>Strong bloodline</ACI.StrongBloodIssueLabel>
+	<ACI.KinSeekingIssueLabel>Kin seeking</ACI.KinSeekingIssueLabel>
+	<ACI.KinSeekingRareLabel>Rare</ACI.KinSeekingRareLabel>
+	<ACI.KinSeekingRareDesc>Rarely seeks partners among blood kin.</ACI.KinSeekingRareDesc>
+	<ACI.KinSeekingUncommonLabel>Uncommon</ACI.KinSeekingUncommonLabel>
+	<ACI.KinSeekingUncommonDesc>Occasionally seeks partners among blood kin.</ACI.KinSeekingUncommonDesc>
+	<ACI.KinSeekingCommonLabel>Common</ACI.KinSeekingCommonLabel>
+	<ACI.KinSeekingCommonDesc>Seeking partners among blood kin is ordinary.</ACI.KinSeekingCommonDesc>
+	<ACI.KinSeekingFavoredLabel>Favored</ACI.KinSeekingFavoredLabel>
+	<ACI.KinSeekingFavoredDesc>Actively encourages and prefers partners among blood kin.</ACI.KinSeekingFavoredDesc>
+	<ACI.KinshipPreferenceIssueLabel>Kinship preference</ACI.KinshipPreferenceIssueLabel>
+	<ACI.KinshipPreferenceOpenLabel>Open</ACI.KinshipPreferenceOpenLabel>
+	<ACI.KinshipPreferenceOpenDesc>Treats all kinship types equally.</ACI.KinshipPreferenceOpenDesc>
+	<ACI.KinshipPreferenceCloseLabel>Close kin</ACI.KinshipPreferenceCloseLabel>
+	<ACI.KinshipPreferenceCloseDesc>Prefers intimate bonds with close blood relatives.</ACI.KinshipPreferenceCloseDesc>
+	<ACI.KinshipPreferenceDistantLabel>Distant kin</ACI.KinshipPreferenceDistantLabel>
+	<ACI.KinshipPreferenceDistantDesc>Prefers intimate bonds with distant or collateral kin.</ACI.KinshipPreferenceDistantDesc>
+	<ACI.KinshipPreferenceEqualLabel>Same generation</ACI.KinshipPreferenceEqualLabel>
+	<ACI.KinshipPreferenceEqualDesc>Prefers bonds with same-generation kin (siblings, cousins).</ACI.KinshipPreferenceEqualDesc>
+	<ACI.KinshipPreferenceGenerationalLabel>Cross-generation</ACI.KinshipPreferenceGenerationalLabel>
+	<ACI.KinshipPreferenceGenerationalDesc>Prefers bonds across generations (parent-child, uncle-niece, etc.).</ACI.KinshipPreferenceGenerationalDesc>
+
+	<!-- Thoughts -->
+	<ACI.StrongBloodChildThoughtLabel>Strong-blood child</ACI.StrongBloodChildThoughtLabel>
+	<ACI.StrongBloodChildThoughtDesc>Our child inherited a strong, refined bloodline.</ACI.StrongBloodChildThoughtDesc>
+	<ACI.InbredChildThoughtLabel>Inbred child</ACI.InbredChildThoughtLabel>
+	<ACI.InbredChildThoughtDesc>Our child was born with hereditary complications.</ACI.InbredChildThoughtDesc>
+	<ACI.SharedBloodlineThoughtLabel>Shared bloodline</ACI.SharedBloodlineThoughtLabel>
+	<ACI.SharedBloodlineThoughtDesc>We share the same family bloodline and feel closer for it.</ACI.SharedBloodlineThoughtDesc>
+	<ACI.BornStrongBloodThoughtLabel>Born of strong blood</ACI.BornStrongBloodThoughtLabel>
+	<ACI.BornStrongBloodThoughtDesc>I take pride in the refined blood that runs in my veins.</ACI.BornStrongBloodThoughtDesc>
+	<ACI.KinshipBondThoughtLabel>Kinship bond</ACI.KinshipBondThoughtLabel>
+	<ACI.KinshipBondThoughtDesc>Loving a blood relative deepens our bond.</ACI.KinshipBondThoughtDesc>
+	<ACI.MultiGenThoughtLabel>Three-gen strong blood</ACI.MultiGenThoughtLabel>
+	<ACI.MultiGenThoughtDesc>A three-generation refined bloodline flourishes in our family.</ACI.MultiGenThoughtDesc>
+	<ACI.MeditationLabel>Bloodline resonance</ACI.MeditationLabel>
+	<ACI.MeditationDesc>Pure bloodline clarity sharpens psyfocus meditation.</ACI.MeditationDesc>
 
 	<ACI.StrongBloodNotificationTitle>Strong Blood</ACI.StrongBloodNotificationTitle>
 	<ACI.StrongBloodNotificationText>{0} was born with strong blood.</ACI.StrongBloodNotificationText>

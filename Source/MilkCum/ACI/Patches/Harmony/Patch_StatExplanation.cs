@@ -35,7 +35,7 @@ public static class Patch_StatExplanation
 			string meditationBonusExplanation = MeditationCalculator.GetMeditationBonusExplanation(pawn, settings.enableMeditationModifiers, settings.selectedLoreTheme);
 			if (!string.IsNullOrEmpty(meditationBonusExplanation))
 			{
-				__result = __result + "\n\n" + "MilkCum.ACI.BloodlineEffects".Translate() + ": " + meditationBonusExplanation;
+				__result = __result + "\n\n" + "ACI.BloodlineEffects".Translate() + ": " + meditationBonusExplanation;
 			}
 		}
 	}

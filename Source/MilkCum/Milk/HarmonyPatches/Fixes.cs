@@ -17,7 +17,7 @@ public static class HaulAIUtility_Patch
         // Use safe try catch to avoid errors when other mods modify IsValidStorageFor
         try
         {
-            if (t?.MapHeld == null) { return true; }
+            if (t?.MapHeld == null || t.TryGetComp<MilkCum.Milk.Comps.CompShowProducer>() == null) return true;
             if (!storeCell.IsValidStorageFor(t.MapHeld, t))
             {
                 __result = null;
