@@ -175,17 +175,18 @@ public class Comp_BedsideStationStorage : ThingComp, IThingHolder
 		string s = "EM.BedsideStationStorageInspect".Translate(StackCount, Props.maxStacks);
 		if (StackCount <= 0)
 			return s;
+		// 通电满冷 → 通电预冷 → 断电余冷 → 断电无冷
 		if (IsPowered && coldCharge >= 0.99f)
 			s += "\n" + "EM.BedsideStationPreserving".Translate();
-		else if (coldCharge > 0.01f)
-		{
-			float daysLeft = coldCharge * Mathf.Max(0.01f, Props.coldBufferDays);
-			s += "\n" + "EM.BedsideStationResidualCold".Translate(daysLeft.ToString("0.0"));
-		}
 		else if (IsPowered)
 		{
 			float hoursLeft = (1f - coldCharge) * Mathf.Max(0.01f, Props.coldChargeHours);
 			s += "\n" + "EM.BedsideStationChargingCold".Translate(hoursLeft.ToString("0.0"));
+		}
+		else if (coldCharge > 0.01f)
+		{
+			float daysLeft = coldCharge * Mathf.Max(0.01f, Props.coldBufferDays);
+			s += "\n" + "EM.BedsideStationResidualCold".Translate(daysLeft.ToString("0.0"));
 		}
 		else
 			s += "\n" + "EM.BedsideStationNotPreserving".Translate();
