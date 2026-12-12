@@ -453,7 +453,15 @@ public partial class CompMilkCumMilkable : CompMilkable
         TrySendFullPoolLetter();
     }
 
-    /// <summary>按本步实际产奶量/回缩量结算饱食度与机械能量，并缓存日速率供悬停直读。</summary>
+    void ClearNutritionSettleCache()
+    {
+        lastAppliedNutritionPerDay = 0f;
+        lastAppliedEnergyPerDay = 0f;
+        lastReabsorbedNutritionPerDay = 0f;
+        lastNutritionSettleTick = -1;
+    }
+
+    /// <summary>按本步毛产量/回缩量结算饱食度与机械能量，并缓存日速率供悬停直读。</summary>
     void SettleNutritionFromProduction(float actualProduced, float reabsorbedThisStep, int deltaTicks)
     {
         lastAppliedNutritionPerDay = 0f;
@@ -465,6 +473,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         float basis = FoodEnergyHelper.LactationExtraNutritionBasisFactor();
         float perUnit = MilkNutrition.PerPoolUnit(Pawn);
         float dayScale = 60000f / deltaTicks;
+        float efficiency = Mathf.Clamp01(MilkCumSettings.reabsorbNutritionEfficiency);
 
         if (actualProduced > 0f && basis > 0f && perUnit > 0f)
         {
@@ -482,12 +491,18 @@ public partial class CompMilkCumMilkable : CompMilkable
             }
         }
 
-        if (MilkCumSettings.reabsorbNutritionEnabled && reabsorbedThisStep > 0f && basis > 0f && perUnit > 0f
-            && Pawn.needs?.food != null)
+        if (!MilkCumSettings.reabsorbNutritionEnabled || reabsorbedThisStep <= 0f || basis <= 0f || perUnit <= 0f)
+            return;
+        if (Pawn.needs?.food != null)
         {
-            float restore = reabsorbedThisStep * perUnit
-                * Mathf.Clamp01(MilkCumSettings.reabsorbNutritionEfficiency) * basis;
+            float restore = reabsorbedThisStep * perUnit * efficiency * basis;
             Pawn.needs.food.CurLevel = Mathf.Min(Pawn.needs.food.MaxLevel, Pawn.needs.food.CurLevel + restore);
+            lastReabsorbedNutritionPerDay = restore * dayScale;
+        }
+        else if (Pawn.needs?.energy != null)
+        {
+            float restore = reabsorbedThisStep * perUnit * MilkCumSettings.nutritionToEnergyFactor * efficiency * basis;
+            Pawn.needs.energy.CurLevel = Mathf.Min(Pawn.needs.energy.MaxLevel, Pawn.needs.energy.CurLevel + restore);
             lastReabsorbedNutritionPerDay = restore * dayScale;
         }
     }

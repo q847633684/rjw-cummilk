@@ -348,14 +348,14 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
         CompMilkCumMilkable?.ClearPools();
         Pawn.health.RemoveHediff(parent);
     }
-    /// <summary>灌满期间额外营养/天：与产奶流速平衡，flow（池单位/天）× 奶物品 Nutrition（1 池=1 件）；满池后不额外消耗。</summary>
+    /// <summary>流速估算的额外营养/天（未乘 basis）。实扣以 UpdateMilkPools 实测为准；本方法仅作无缓存回退。</summary>
     public float ExtraNutritionPerDay()
     {
         if (Pawn.needs?.food == null) return 0f;
         float flow = GetFlowPerDay();
         return flow * MilkNutrition.PerPoolUnit(Pawn);
     }
-    /// <summary>机械体灌满期间额外能量/天：flow × 奶 Nutrition × nutritionToEnergyFactor（与人形营养 1:1 同口径）；满池后不额外消耗。</summary>
+    /// <summary>流速估算的额外能量/天（未乘 basis）。实扣以 UpdateMilkPools 实测为准；本方法仅作无缓存回退。</summary>
     public float ExtraEnergyPerDay()
     {
         if (Pawn.needs?.energy == null) return 0f;

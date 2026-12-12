@@ -18,7 +18,7 @@ namespace MilkCum.Milk.HarmonyPatches;
 public static class Need_Food_Patch
 {
     /// <summary>
-    /// 饱食度悬停：原版饥饿倍率段（若尚未有）+ 泌乳 CurLevel 额外扣除（与 NeedInterval 补丁同口径）。
+    /// 饱食度悬停：原版饥饿倍率段（若尚未有）+ 泌乳实测额外扣除（与 UpdateMilkPools 结算同口径）。
     /// </summary>
     [HarmonyPostfix]
     [HarmonyPatch(nameof(Need_Food.GetTipString))]
