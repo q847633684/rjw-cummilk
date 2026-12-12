@@ -21,7 +21,7 @@
     </apparel>
 		<plug_size>0</plug_size>
 		<comps>	
-			<li Class="rjw.Modules.Bondage.CompProperties_HoloCryptoStamped" />
+			<li Class="rjw.CompProperties_HoloCryptoStamped" />
 		</comps>
 		<stuffCategories>
 			<li>Leathery</li>

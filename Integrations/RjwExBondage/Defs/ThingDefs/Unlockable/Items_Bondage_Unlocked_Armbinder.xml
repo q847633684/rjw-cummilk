@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 
 <Defs>
-	<rjw.Modules.Bondage.bondage_gear_def ParentName="UnlockableBase">
+	<rjw.bondage_gear_def ParentName="UnlockableBase">
 		<defName>UnlockedArmbinder</defName>
 		<label>unlocked armbinder</label>
 		<description>An unlocked armbinder that prevents any pawn it's attached to from using their arms.</description>
@@ -35,7 +35,7 @@
 				<li>ArmsOuterBondage</li>
 			</layers>
 		</apparel>
-		<soul_type>rjw.Modules.Bondage.bondage_gear_soul</soul_type>
+		<soul_type>rjw.bondage_gear_soul</soul_type>
 		<equipped_hediff>Armbinder</equipped_hediff>
 		<gives_bound_moodlet>true</gives_bound_moodlet>
 		<blocks_hands>true</blocks_hands>
@@ -46,6 +46,6 @@
 			<li>LeftHand</li>
 			<li>RightHand</li>
 		</BoundBodyPartGroupDefs>
-	</rjw.Modules.Bondage.bondage_gear_def>
+	</rjw.bondage_gear_def>
 
 </Defs>

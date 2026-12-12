@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 
 <Defs>
-	<rjw.Modules.Bondage.bondage_gear_def ParentName="UnlockableBase">
+	<rjw.bondage_gear_def ParentName="UnlockableBase">
 		<defName>UnlockedChastityBeltO</defName>
 		<label>unlocked chastity belt(Open)</label>
 		<description>An unlocked chastity belt which allows anal sex.</description>
@@ -27,7 +27,7 @@
         <li>BeltsOnSkinBondage</li>
 			</layers>
 		</apparel>
-		<soul_type>rjw.Modules.Bondage.bondage_gear_soul</soul_type>
+		<soul_type>rjw.bondage_gear_soul</soul_type>
 		<gives_bound_moodlet>true</gives_bound_moodlet>
 		<blocks_penis>true</blocks_penis>
 		<blocks_vagina>true</blocks_vagina>
@@ -36,5 +36,5 @@
 			<li>Genitals</li>
 			<li>Anus</li>
 		</HediffTargetBodyPartDefs>
-	</rjw.Modules.Bondage.bondage_gear_def>
+	</rjw.bondage_gear_def>
 </Defs>

@@ -2,7 +2,7 @@ using System.Linq;
 using RimWorld;
 using Verse;
 using rjw;
-using rjw.Modules.Bondage;
+using rjw;
 using UnityEngine;
 
 namespace rjwex;

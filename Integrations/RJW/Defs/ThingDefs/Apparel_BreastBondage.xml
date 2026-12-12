@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<!-- 带锁强制吸奶背带：便携泵 + Hololock；关=胸部密封。 -->
-	<rjw.Modules.Bondage.bondage_gear_def ParentName="BondageGearBase">
+	<rjw.bondage_gear_def ParentName="BondageGearBase">
 		<defName>EM_LockedPortableBreastPump</defName>
 		<label>locked portable breast pump</label>
 		<description>Hololocked wearable pump on bare skin (conflicts with bras and other breast devices; T-shirts and coats still fit). Wearer cannot remove it. Toggle requires a matching Holokey. On: keeps sucking even when empty (boosts production). Off: seals breasts (blocks all milking/suckling) with engorgement risk. Reinforces dairy-livestock feel.</description>
@@ -54,7 +54,7 @@
 			</tags>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
-		<soul_type>rjw.Modules.Bondage.bondage_gear_soul</soul_type>
+		<soul_type>rjw.bondage_gear_soul</soul_type>
 		<blocks_breasts>true</blocks_breasts>
 		<gives_bound_moodlet>true</gives_bound_moodlet>
 		<comps>
@@ -65,10 +65,10 @@
 				<inflammationPulse>-0.004</inflammationPulse>
 			</li>
 		</comps>
-	</rjw.Modules.Bondage.bondage_gear_def>
+	</rjw.bondage_gear_def>
 
 	<!-- 带锁强制吸精背带：与带锁吸奶泵对称；关=贞操封精，开=强制抽 Cumflation。 -->
-	<rjw.Modules.Bondage.bondage_gear_def ParentName="BondageGearBase">
+	<rjw.bondage_gear_def ParentName="BondageGearBase">
 		<defName>EM_LockedPortableCumPump</defName>
 		<label>locked portable cum pump</label>
 		<description>Hololocked wearable cum pump on bare skin (conflicts with chastity belts/cages and vagina pumps; outer pants can go over it). Wearer cannot remove it. Toggle requires a matching Holokey. On: draws penile cum into bottles. Off: seals genitals like a chastity belt (blocks deflate). Reinforces restraint feel.</description>
@@ -123,7 +123,7 @@
 			</tags>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
-		<soul_type>rjw.Modules.Bondage.bondage_gear_soul</soul_type>
+		<soul_type>rjw.bondage_gear_soul</soul_type>
 		<blocks_penis>true</blocks_penis>
 		<blocks_vagina>false</blocks_vagina>
 		<gives_bound_moodlet>true</gives_bound_moodlet>
@@ -133,10 +133,10 @@
 				<minFluid>1</minFluid>
 			</li>
 		</comps>
-	</rjw.Modules.Bondage.bondage_gear_def>
+	</rjw.bondage_gear_def>
 
 	<!-- 带锁强制吸阴背带：关=贞操封阴，开=强制抽 GirlCum。 -->
-	<rjw.Modules.Bondage.bondage_gear_def ParentName="BondageGearBase">
+	<rjw.bondage_gear_def ParentName="BondageGearBase">
 		<defName>EM_LockedPortableVaginaPump</defName>
 		<label>locked portable vagina pump</label>
 		<description>Hololocked wearable vagina pump on bare skin (conflicts with chastity belts/cages and cum pumps; outer pants can go over it). Wearer cannot remove it. Toggle requires a matching Holokey. On: drains vaginal GirlCum into bottles. Off: seals genitals like a chastity belt. Reinforces restraint feel.</description>
@@ -191,7 +191,7 @@
 			</tags>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
-		<soul_type>rjw.Modules.Bondage.bondage_gear_soul</soul_type>
+		<soul_type>rjw.bondage_gear_soul</soul_type>
 		<blocks_penis>false</blocks_penis>
 		<blocks_vagina>true</blocks_vagina>
 		<gives_bound_moodlet>true</gives_bound_moodlet>
@@ -201,5 +201,5 @@
 				<minFluid>1</minFluid>
 			</li>
 		</comps>
-	</rjw.Modules.Bondage.bondage_gear_def>
+	</rjw.bondage_gear_def>
 </Defs>

@@ -3,7 +3,7 @@ using Cumpilation;
 using MilkCum.Milk.Comps;
 using RimWorld;
 using rjw;
-using rjw.Modules.Bondage;
+using rjw;
 using rjwex;
 using Verse;
 

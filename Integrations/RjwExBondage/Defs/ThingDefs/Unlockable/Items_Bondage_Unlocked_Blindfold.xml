@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 
 <Defs>
-	<rjw.Modules.Bondage.bondage_gear_def ParentName="UnlockableBase">
+	<rjw.bondage_gear_def ParentName="UnlockableBase">
 		<defName>UnlockedBlindfold</defName>
 		<label>unlocked blindfold</label>
 		<description>An unlocked blindfold which blocks the wearer's vision.</description>
@@ -31,7 +31,7 @@
 			</layers>
 			<!-- <commonality>0</commonality> -->
 		</apparel>
-		<soul_type>rjw.Modules.Bondage.bondage_gear_soul</soul_type>
+		<soul_type>rjw.bondage_gear_soul</soul_type>
 		<equipped_hediff>RJW_Blindfold</equipped_hediff>
 		<gives_bound_moodlet>true</gives_bound_moodlet>
 		<blocks_hands>false</blocks_hands>
@@ -41,5 +41,5 @@
 		<BoundBodyPartGroupDefs>
 			<li>Eyes</li>
 		</BoundBodyPartGroupDefs>
-	</rjw.Modules.Bondage.bondage_gear_def>
+	</rjw.bondage_gear_def>
 </Defs>

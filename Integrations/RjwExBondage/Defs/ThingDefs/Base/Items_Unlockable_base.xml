@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<!-- 无 Hololock 的拘束基类（与带锁 BondageGearBase 同外形）。原 rjw-ex 误用 anal_plug_def 作父；此处改为 bondage_gear_def。 -->
-	<rjw.Modules.Bondage.bondage_gear_def Name="UnlockableBase" Abstract="True">
+	<rjw.bondage_gear_def Name="UnlockableBase" Abstract="True">
 		<thingClass>rjwex.unlocked</thingClass>
 		<category>Item</category>
 		<thingCategories>
@@ -30,12 +30,12 @@
 		</tradeTags>
 		<comps>
 			<li Class="CompProperties_Usable">
-				<compClass>rjw.Modules.Bondage.CompBondageGear</compClass>
+				<compClass>rjw.CompBondageGear</compClass>
 				<useJob>GiveBondageGear</useJob>
 				<useLabel>Equip</useLabel>
 			</li>
 			<li Class="CompProperties_UseEffect">
-				<compClass>rjw.Modules.Bondage.CompGetBondageGear</compClass>
+				<compClass>rjw.CompGetBondageGear</compClass>
 			</li>
 			<li Class="CompProperties_Forbiddable" />
 			<li>
@@ -49,5 +49,5 @@
 			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
 			<countsAsClothingForNudity>false</countsAsClothingForNudity>
 		</apparel>
-	</rjw.Modules.Bondage.bondage_gear_def>
+	</rjw.bondage_gear_def>
 </Defs>

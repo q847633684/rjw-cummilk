@@ -1,7 +1,7 @@
 using RimWorld;
 using Verse;
 using rjw;
-using rjw.Modules.Bondage;
+using rjw;
 
 namespace rjwex;
 

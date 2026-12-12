@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8" ?>
 
 <Defs>
-	<rjw.Modules.Bondage.bondage_gear_def ParentName="BondageGearBase">
+	<rjw.bondage_gear_def ParentName="BondageGearBase">
 		<defName>ChastityBelt</defName>
 		<label>chastity belt</label>
 		<description>A chastity belt that prevents sex and masturbation.</description>
-		<thingClass>rjw.Modules.Bondage.bondage_gear</thingClass>
+		<thingClass>rjw.bondage_gear</thingClass>
 		<graphicData>
 			<texPath>Items/ChastityBelt/chastity_belt</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -33,7 +33,7 @@
         <li>BeltsOnSkinBondage</li>
       </layers>
     </apparel>
-		<soul_type>rjw.Modules.Bondage.bondage_gear_soul</soul_type>
+		<soul_type>rjw.bondage_gear_soul</soul_type>
 		<gives_bound_moodlet>true</gives_bound_moodlet>
 		<blocks_penis>true</blocks_penis>
 		<blocks_vagina>true</blocks_vagina>
@@ -43,5 +43,5 @@
 			<li>Genitals</li>
 			<li>Anus</li>
 		</HediffTargetBodyPartDefs>
-	</rjw.Modules.Bondage.bondage_gear_def>
+	</rjw.bondage_gear_def>
 </Defs>

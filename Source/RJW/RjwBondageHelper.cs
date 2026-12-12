@@ -6,7 +6,6 @@ using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
 using RimWorld;
 using rjw;
-using rjw.Modules.Bondage;
 using UnityEngine;
 using Verse;
 

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8" ?>
 
 <Defs>
-	<rjw.Modules.Bondage.bondage_gear_def ParentName="BondageGearBase">
+	<rjw.bondage_gear_def ParentName="BondageGearBase">
 		<defName>GagRing</defName>
 		<label>ring gag</label>
 		<description>A ring gag that prevents talking and allows oral interaction.</description>
-		<thingClass>rjw.Modules.Bondage.bondage_gear</thingClass>
+		<thingClass>rjw.bondage_gear</thingClass>
 		<graphicData>
 			<texPath>Items/GagRing/gag_ring</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -30,7 +30,7 @@
 				<!-- <li>OnSkin</li> -->
 			</layers>
 		</apparel>
-		<soul_type>rjw.Modules.Bondage.bondage_gear_soul</soul_type>
+		<soul_type>rjw.bondage_gear_soul</soul_type>
 		<equipped_hediff>OpenGag</equipped_hediff>
 		<gives_gagged_moodlet>true</gives_gagged_moodlet>
 		<HediffTargetBodyPartDefs>
@@ -46,5 +46,5 @@
 			<li>Beak</li>
 			<li>Mouth</li>
 		</BoundBodyPartGroupDefs>
-	</rjw.Modules.Bondage.bondage_gear_def>
+	</rjw.bondage_gear_def>
 </Defs>
