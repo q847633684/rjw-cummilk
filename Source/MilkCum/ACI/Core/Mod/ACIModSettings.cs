@@ -198,18 +198,20 @@ public class ACIModSettings : ModSettings
         listing.Gap(10f);
 
         // Fixed % format string (Removed trailing %)
-        inbredChance = listing.SliderLabeled(
+        float previousInbredChance = inbredChance;
+        inbredChance = MilkCum.UI.SettingsUi.KeepRounded(previousInbredChance, listing.SliderLabeled(
             StringRepository.GetString(SettingsStringKey.SettingsInbredChanceLabel) + $" ({inbredChance:P0})",
             inbredChance, 0.0f, 1.0f - strongBloodChance, 0.3f,
             StringRepository.GetString(SettingsStringKey.SettingsInbredChanceTooltip)
-        );
+        ), 0f);
         listing.Gap(5f);
 
-        strongBloodChance = listing.SliderLabeled(
+        float previousStrongBloodChance = strongBloodChance;
+        strongBloodChance = MilkCum.UI.SettingsUi.KeepRounded(previousStrongBloodChance, listing.SliderLabeled(
             StringRepository.GetString(SettingsStringKey.SettingsStrongbloodChangeLabel) + $" ({strongBloodChance:P0})",
             strongBloodChance, 0.0f, 1.0f - inbredChance, 0.3f,
             StringRepository.GetString(SettingsStringKey.SettingsStrongbloodChangeTooltip)
-        );
+        ), 0f);
         listing.Gap(15f);
 
         // Notifications Section

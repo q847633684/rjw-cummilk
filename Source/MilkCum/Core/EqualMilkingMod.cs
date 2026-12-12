@@ -61,6 +61,7 @@ public class EqualMilkingMod : Mod
         {
             Log.Warning($"[MilkCum] UpdateEqualMilkingSettings on WriteSettings: {ex.Message}");
         }
+        EqualMilkingSettings.ForgetSettingsEditBaseline();
         base.WriteSettings();
     }
 

@@ -29,8 +29,10 @@ internal partial class EqualMilkingSettings : ModSettings
     /// <summary>关闭设置窗时提交跨帧输入 buffer（种族名单等）。</summary>
     internal void CommitUiBuffers()
     {
+        string before = CaptureSettingsFingerprint();
         raceOverridesWidget?.CommitBuffers();
         advancedSettings?.CommitBuffers();
+        MarkCustomIfBuffersChanged(before);
     }
 
     public void DoWindowContents(Rect inRect)
@@ -46,6 +48,7 @@ internal partial class EqualMilkingSettings : ModSettings
         animalBreastfeed ??= new AnimalBreastfeed();
         mechanoidBreastfeed ??= new MechanoidBreastfeed();
         advancedSettings ??= new Widget_AdvancedSettings();
+        BeginSettingsEditCheck();
 
         float headerH = 22f;
         Rect titleRect = new(inRect.x, inRect.y, inRect.width, headerH);
@@ -126,6 +129,7 @@ internal partial class EqualMilkingSettings : ModSettings
                 advancedSettings.DrawModsPage(contentRect, geneSetting);
                 break;
         }
+        EndSettingsEditCheck();
     }
 
     private static List<SettingsTabSpec> BuildMainTabSpecs()
@@ -167,7 +171,7 @@ internal partial class EqualMilkingSettings : ModSettings
         },
         4 => new List<string>
         {
-            "EM.Tab.IntegrationAndAdvanced".Translate(),
+            "EM.SubTab.Bridges".Translate(),
             "EM.SubTab.Fluids".Translate()
         },
         _ => new List<string>()

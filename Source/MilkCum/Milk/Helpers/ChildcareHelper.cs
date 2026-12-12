@@ -204,11 +204,14 @@ public static class ChildcareHelper
     {
         return delegate
         {
-            float amountFed = pawn.CompEquallyMilkable().breastfedAmount * pawn.MilkAmount();
-            pawn.CompEquallyMilkable().breastfedAmount = 0f;
-            if (amountFed < 1f - float.Epsilon)
-                LactationPhysiologyHelper.EndSessionDrain(pawn.CompEquallyMilkable());
-            if (amountFed >= 1f - float.Epsilon)
+            var milkCompEarly = pawn.CompEquallyMilkable();
+            float amountFed = milkCompEarly.breastfedAmount * pawn.MilkAmount();
+            milkCompEarly.breastfedAmount = 0f;
+            // 小胸 maxFullness<1 时：吸干整池也达不到绝对 1，改用 Min(1, maxFullness) 作为完整哺乳门槛
+            float completeThreshold = Mathf.Min(1f, Mathf.Max(0.001f, milkCompEarly.maxFullness));
+            if (amountFed < completeThreshold - float.Epsilon)
+                LactationPhysiologyHelper.EndSessionDrain(milkCompEarly);
+            if (amountFed >= completeThreshold - float.Epsilon)
             {
                 // ActiveSuckle + 不在吸奶名单 = 持钥强行；勿与亲喂/紧急奶妈路径混用
                 bool forcedSuckle = isActiveSuckle

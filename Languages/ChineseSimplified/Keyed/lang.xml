@@ -27,6 +27,7 @@
     <EM.SubTab.Milk>挤奶表</EM.SubTab.Milk>
     <EM.SubTab.MilkTags>乳汁标签</EM.SubTab.MilkTags>
     <EM.SubTab.RaceOverrides>种族覆盖</EM.SubTab.RaceOverrides>
+    <EM.SubTab.Bridges>桥接</EM.SubTab.Bridges>
     <EM.SubTab.Fluids>体液</EM.SubTab.Fluids>
     <EM.SubTab.BreastfeedOverview>总览</EM.SubTab.BreastfeedOverview>
     <EM.SubTab.Mastitis>乳腺炎</EM.SubTab.Mastitis>
@@ -137,7 +138,7 @@
     <EM.BirthInducedMilkDurationDays>分娩泌乳基准天数：{0} 日</EM.BirthInducedMilkDurationDays>
     <EM.BirthInducedMilkDurationDaysDesc>分娩时写入或叠加的回乳储备天数。默认 10。分娩后规律排空会维持泌乳。</EM.BirthInducedMilkDurationDaysDesc>
     <EM.BreastPoolParamsHint>容量、灌满时间、剩余天数由上方参数共同决定；详见 参数联动表 与 乳房容量模拟计算。</EM.BreastPoolParamsHint>
-    <EM.BreastPoolParamsInToleranceHint>药物/分娩基准天数、容量与流速在「常规」页的乳房与池分区调节。</EM.BreastPoolParamsInToleranceHint>
+    <EM.BreastPoolParamsInToleranceHint>药物/分娩基准天数、容量与流速在「基础设置」页的乳房与池分区调节。</EM.BreastPoolParamsInToleranceHint>
     <EM.EnableCumMilkPhysiologyLoop>Cum × Milk 生理闭环</EM.EnableCumMilkPhysiologyLoop>
     <EM.EnableCumMilkPhysiologyLoopDesc>开启时：Cumflation/精液制品吸收期短时微促产奶与喷乳；奶池长期高压经 RJW 性欲桥缓慢推高性需求。默认开。</EM.EnableCumMilkPhysiologyLoopDesc>
     <EM.EnableLactationSocial>泌乳社交与房间氛围</EM.EnableLactationSocial>
@@ -154,6 +155,21 @@
     <EM.RjwSexSatisfactionAfterNursingDesc>刚哺乳后不久进行性行为获得额外满足。</EM.RjwSexSatisfactionAfterNursingDesc>
     <EM.RjwLactationFertility>泌乳期怀孕概率：{0}</EM.RjwLactationFertility>
     <EM.RjwLactationFertilityDesc>简单和牧场：泌乳时 RJW 生育能力乘以此值（0～1），默认 85%。维持泌乳期间会进一步压低，停止维持后随回乳储备下降逐渐恢复。写实在维持期间为 5%，之后随储备下降逐渐恢复，此滑块不生效。</EM.RjwLactationFertilityDesc>
+    <EM.RjwLactationFertilityRealisticHint>当前生育跟随泌乳阶段，此滑块不生效。</EM.RjwLactationFertilityRealisticHint>
+    <EM.SectionModules>功能模块</EM.SectionModules>
+    <EM.SectionModulesDesc>预设会开关这些模块。关闭后，相关附属项不可用。</EM.SectionModulesDesc>
+    <EM.EnablePressureFactor>压力软抑制</EM.EnablePressureFactor>
+    <EM.EnablePressureFactorDesc>满度升高时平滑降低流速，满池时仍保留下限。</EM.EnablePressureFactorDesc>
+    <EM.EnableLetdownReflex>喷乳反射</EM.EnableLetdownReflex>
+    <EM.EnableLetdownReflexDesc>挤奶和吸奶抬高该侧喷乳反射，随后逐渐回落。</EM.EnableLetdownReflexDesc>
+    <EM.EnableInflammationModel>炎症</EM.EnableInflammationModel>
+    <EM.EnableInflammationModelDesc>按满池、伤病和卫生更新炎症，过高时触发乳腺炎。</EM.EnableInflammationModelDesc>
+    <EM.EnableTissueAdaptation>组织适应</EM.EnableTissueAdaptation>
+    <EM.EnableTissueAdaptationDesc>长期偏满时扩大容量，长期偏空时回缩。</EM.EnableTissueAdaptationDesc>
+    <EM.EnableMilkQuality>乳汁质量</EM.EnableMilkQuality>
+    <EM.EnableMilkQualityDesc>按饥饿和炎症计算奶质，并影响乳腺炎阈值、食用心情和喂养选择。</EM.EnableMilkQualityDesc>
+    <EM.EnableToleranceDynamic>耐受动态</EM.EnableToleranceDynamic>
+    <EM.EnableToleranceDynamicDesc>按泌乳强度累积耐受，并随时间回落。</EM.EnableToleranceDynamicDesc>
     <EM.RjwLactatingInSexDesc>性互动中显示泌乳状态</EM.RjwLactatingInSexDesc>
     <EM.RjwLactatingInSexDescDesc>泌乳期小人在 RJW 性互动中可能获得不同描述。</EM.RjwLactatingInSexDescDesc>
     <EM.RjwSexAddsLactationBoost>性行为后增加奶池</EM.RjwSexAddsLactationBoost>
@@ -196,7 +212,7 @@
     <EM.PresetSimpleDesc>推荐默认。双池泌乳照常；关掉复杂写实（压力、喷乳、炎症等）和额外心情。适合先玩起来。</EM.PresetSimpleDesc>
     <EM.PresetSimpleApplied>已应用「简单」预设。</EM.PresetSimpleApplied>
     <EM.PresetRealistic>写实</EM.PresetRealistic>
-    <EM.PresetRealisticDesc>打开完整泌乳写实：压力、喷乳反射、炎症、激素、组织适应、奶质量、耐受等。适合想精细模拟时。</EM.PresetRealisticDesc>
+    <EM.PresetRealisticDesc>打开完整泌乳写实：压力、喷乳反射、炎症、组织适应、奶质量、耐受等。适合想精细模拟时。</EM.PresetRealisticDesc>
     <EM.PresetRealisticApplied>已应用「写实」预设。</EM.PresetRealisticApplied>
     <EM.PresetRanch>牧场</EM.PresetRanch>
     <EM.PresetRanchDesc>工业挤奶向：系统保持简单，但优先挤满池目标，并允许动物乳腺炎。适合挤奶台/管道玩法。</EM.PresetRanchDesc>

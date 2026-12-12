@@ -163,12 +163,6 @@ internal partial class EqualMilkingSettings : ModSettings
     public static float inflammationCrit = 1f;
     /// <summary>炎症加快回乳储备下降的系数 η。开启炎症时，U 每天下降再乘 (1 + η·I)。</summary>
     public static float lactationDecayInflammationEta = 0.1f;
-    // 四层模型（阶段3）：激素饱和。enableHormoneSaturation 不再改 drive。drive = 0.5 × yieldMult(Severity)。
-    public static bool enableHormoneSaturation = false;
-    /// <summary>旧激素饱和系数。enableHormoneSaturation 不再改 drive，此值不参与现行流速。</summary>
-    public static float hormoneSaturationA = 1f;
-    /// <summary>旧激素饱和参考值。enableHormoneSaturation 不再改 drive，此值不参与现行流速。</summary>
-    public static float hormoneSaturationLRef = 1f;
     // 四层模型（阶段3.2）：组织适应。长期高 P 扩容、长期低 P 回缩；dF_max/dt = θ·max(P−0.85,0) − ω·(1−P)，每 60 tick 更新，叠加到基础容量上。
     public static bool enableTissueAdaptation = false;
     /// <summary>扩容率 θ（每游戏日）；P 大于 0.85 时容量增加。</summary>
@@ -197,6 +191,8 @@ internal partial class EqualMilkingSettings : ModSettings
     /// <summary>玩法预设：三选一（非复选）。None=未选/已手改。</summary>
     public enum PlaystylePreset : byte { None = 0, Simple = 1, Realistic = 2, Ranch = 3 }
     public static PlaystylePreset selectedPlaystylePreset = PlaystylePreset.Simple;
+    /// <summary>最后一次套用的预设是否让泌乳生育走阶段系数。手改成自定义后仍保留。</summary>
+    public static bool fertilityUsesStageFactor = false;
     // 3.3 动物差异化：种族 defName 对应药物进水倍率（未列出的种族为 1）。与参数联动表一致。
     public static Dictionary<string, float> raceDrugDeltaSMultiplierByDefName = new();
     // Cumpilation：真实存储是 Cumpilation.Settings / Leaking.Settings 的字段（外部模组按字段写入）。
@@ -303,9 +299,6 @@ internal partial class EqualMilkingSettings : ModSettings
         Scribe_Values.Look(ref inflammationRho, "EM.InflammationRho", 0.05f);
         Scribe_Values.Look(ref inflammationCrit, "EM.InflammationCrit", 1f);
         Scribe_Values.Look(ref lactationDecayInflammationEta, "EM.LactationDecayInflammationEta", 0.1f);
-        Scribe_Values.Look(ref enableHormoneSaturation, "EM.EnableHormoneSaturation", false);
-        Scribe_Values.Look(ref hormoneSaturationA, "EM.HormoneSaturationA", 1f);
-        Scribe_Values.Look(ref hormoneSaturationLRef, "EM.HormoneSaturationLRef", 1f);
         Scribe_Values.Look(ref enableTissueAdaptation, "EM.EnableTissueAdaptation", false);
         Scribe_Values.Look(ref adaptationTheta, "EM.AdaptationTheta", 0.002f);
         Scribe_Values.Look(ref adaptationOmega, "EM.AdaptationOmega", 0.001f);
@@ -319,6 +312,7 @@ internal partial class EqualMilkingSettings : ModSettings
         Scribe_Values.Look(ref milkQualityProtectionFactor, "EM.MilkQualityProtectionFactor", 0.5f);
         Scribe_Values.Look(ref enableFullPoolLetter, "EM.EnableFullPoolLetter", true);
         Scribe_Values.Look(ref selectedPlaystylePreset, "EM.SelectedPlaystylePreset", PlaystylePreset.Simple);
+        Scribe_Values.Look(ref fertilityUsesStageFactor, "EM.FertilityUsesStageFactor", false);
         Scribe_Collections.Look(ref raceDrugDeltaSMultiplierByDefName, "EM.RaceDrugDeltaSMultiplierByDefName", LookMode.Value, LookMode.Value);
         raceDrugDeltaSMultiplierByDefName ??= new Dictionary<string, float>();
         Scribe_Values.Look(ref Cumpilation.Settings.EnableCumflation, "Cumpilation.EnableCumflation", true);
@@ -376,9 +370,10 @@ internal partial class EqualMilkingSettings : ModSettings
         namesToProducts ??= new Dictionary<string, RaceMilkType>();
         productsToTags ??= new Dictionary<string, MilkTag>();
     }
-    /// <summary>写实预设（标准、硬核也会把预设记成写实）：泌乳生育走原版 5%。简单和牧场用滑块。</summary>
+    /// <summary>写实预设让泌乳生育走阶段系数。手改成自定义后仍跟随最后一次套用的预设。简单和牧场用滑块。</summary>
     internal static bool LactationFertilityUsesVanillaFactor =>
-        selectedPlaystylePreset == PlaystylePreset.Realistic;
+        selectedPlaystylePreset == PlaystylePreset.Realistic
+        || (selectedPlaystylePreset == PlaystylePreset.None && fertilityUsesStageFactor);
 
     internal static float LactationStageFertilityFactor =>
         LactationFertilityUsesVanillaFactor ? VanillaLactationFertilityFactor : 1f;
@@ -432,6 +427,8 @@ internal partial class EqualMilkingSettings : ModSettings
         allowAnimalMastitis = false;
         mastitisBaseMtbDays = 30f;
         selectedPlaystylePreset = PlaystylePreset.Simple;
+        fertilityUsesStageFactor = false;
+        NotePresetApplied();
         if (showMessage)
             Messages.Message("EM.PresetSimpleApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
     }
@@ -449,6 +446,8 @@ internal partial class EqualMilkingSettings : ModSettings
         allowAnimalMastitis = false;
         aiPreferHighFullnessTargets = true;
         selectedPlaystylePreset = PlaystylePreset.Realistic;
+        fertilityUsesStageFactor = true;
+        NotePresetApplied();
         if (showMessage)
             Messages.Message("EM.PresetRealisticApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
     }
@@ -464,6 +463,8 @@ internal partial class EqualMilkingSettings : ModSettings
         allowAnimalMastitis = true;
         aiPreferHighFullnessTargets = true;
         selectedPlaystylePreset = PlaystylePreset.Ranch;
+        fertilityUsesStageFactor = false;
+        NotePresetApplied();
         Messages.Message("EM.PresetRanchApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
     }
 
@@ -472,7 +473,6 @@ internal partial class EqualMilkingSettings : ModSettings
         enablePressureFactor = on;
         enableLetdownReflex = on;
         enableInflammationModel = on;
-        enableHormoneSaturation = on;
         enableTissueAdaptation = on;
         enableMilkQuality = on;
     }

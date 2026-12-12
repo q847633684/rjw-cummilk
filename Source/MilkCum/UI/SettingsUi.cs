@@ -163,20 +163,42 @@ public static class SettingsUi
         list.Gap(2f);
     }
 
-    public static void Checkbox(Listing_Standard list, string labelKey, ref bool value, string tipKey = null)
+    /// <summary>滑块绘制时的取整噪声不算改动。真正拖动至少跨过半个步进。</summary>
+    public static float KeepRounded(float previous, float next, float roundTo)
+    {
+        if (Mathf.Abs(next - previous) <= 0.0000001f)
+            return previous;
+        if (roundTo > 0f && Mathf.Abs(next - previous) <= roundTo * 0.5f + 0.00001f)
+            return previous;
+        if (roundTo <= 0f && Mathf.Abs(next - previous) < 0.0001f)
+            return previous;
+        return next;
+    }
+
+    public static void Checkbox(Listing_Standard list, string labelKey, ref bool value, string tipKey = null, bool enabled = true)
     {
         Rect r = list.GetRect(Row);
-        Widgets.CheckboxLabeled(r, labelKey.Translate(), ref value, false);
+        bool previous = value;
+        Widgets.CheckboxLabeled(r, labelKey.Translate(), ref value, !enabled);
+        if (!enabled)
+            value = previous;
         if (!string.IsNullOrEmpty(tipKey))
             TooltipHandler.TipRegion(r, tipKey.Translate());
         list.Gap(1f);
     }
 
-    public static void Slider(Listing_Standard list, string labelKey, ref float value, FloatRange range, float roundTo, string tipKey = null, Func<float, string> labelFmt = null)
+    public static void Slider(Listing_Standard list, string labelKey, ref float value, FloatRange range, float roundTo, string tipKey = null, Func<float, string> labelFmt = null, bool enabled = true)
     {
         string label = labelFmt != null ? labelFmt(value) : labelKey.Translate(value);
         Rect r = list.GetRect(Row);
+        float previous = value;
+        bool wasEnabled = GUI.enabled;
+        GUI.enabled = wasEnabled && enabled;
         Widgets.HorizontalSlider(r, ref value, range, label, roundTo);
+        GUI.enabled = wasEnabled;
+        value = KeepRounded(previous, value, roundTo);
+        if (!enabled)
+            value = previous;
         if (!string.IsNullOrEmpty(tipKey))
             TooltipHandler.TipRegion(r, tipKey.Translate());
         list.Gap(1f);

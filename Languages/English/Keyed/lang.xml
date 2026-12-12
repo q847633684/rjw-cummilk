@@ -27,6 +27,7 @@
     <EM.SubTab.Milk>Milk table</EM.SubTab.Milk>
     <EM.SubTab.MilkTags>Milk tags</EM.SubTab.MilkTags>
     <EM.SubTab.RaceOverrides>Race overrides</EM.SubTab.RaceOverrides>
+    <EM.SubTab.Bridges>Bridges</EM.SubTab.Bridges>
     <EM.SubTab.Fluids>Fluids</EM.SubTab.Fluids>
     <EM.SubTab.BreastfeedOverview>Overview</EM.SubTab.BreastfeedOverview>
     <EM.SubTab.Mastitis>Mastitis</EM.SubTab.Mastitis>
@@ -137,7 +138,7 @@
     <EM.BirthInducedMilkDurationDays>Birth-induced baseline days: {0}</EM.BirthInducedMilkDurationDays>
     <EM.BirthInducedMilkDurationDaysDesc>Weaning reserve written or added at birth. Default 10. Regular emptying keeps lactation going after birth.</EM.BirthInducedMilkDurationDaysDesc>
     <EM.BreastPoolParamsHint>Capacity, fill time and remaining days are determined by the sliders above; see parameter table and breast capacity doc.</EM.BreastPoolParamsHint>
-    <EM.BreastPoolParamsInToleranceHint>Drug/birth baseline days, capacity and flow are under the General tab (Breast &amp; pool section).</EM.BreastPoolParamsInToleranceHint>
+    <EM.BreastPoolParamsInToleranceHint>Drug/birth baseline days, capacity and flow are under the Basics tab (Breast &amp; pool section).</EM.BreastPoolParamsInToleranceHint>
     <EM.EnableCumMilkPhysiologyLoop>Cum × Milk physiology loop</EM.EnableCumMilkPhysiologyLoop>
     <EM.EnableCumMilkPhysiologyLoopDesc>When on: Cumflation/cumstuffed briefly boosts milk flow and letdown; long high pool pressure slowly raises Need_Sex via RJW lust integration. Default on.</EM.EnableCumMilkPhysiologyLoopDesc>
     <EM.EnableLactationSocial>Lactation social &amp; room ambience</EM.EnableLactationSocial>
@@ -154,6 +155,21 @@
     <EM.RjwSexSatisfactionAfterNursingDesc>Sex shortly after nursing gives additional Need_Sex.</EM.RjwSexSatisfactionAfterNursingDesc>
     <EM.RjwLactationFertility>Lactation fertility: {0}</EM.RjwLactationFertility>
     <EM.RjwLactationFertilityDesc>Simple and Ranch: RJW fertility is multiplied by this while lactating (0-1), default 85%. While lactation is maintained, fertility is suppressed further, then recovers as the weaning reserve falls. Realistic uses 5% while maintained and recovers as the reserve falls; this slider does nothing.</EM.RjwLactationFertilityDesc>
+    <EM.RjwLactationFertilityRealisticHint>Fertility currently follows the lactation stage. This slider has no effect.</EM.RjwLactationFertilityRealisticHint>
+    <EM.SectionModules>Modules</EM.SectionModules>
+    <EM.SectionModulesDesc>Presets toggle these modules. Dependent options stay unavailable while a module is off.</EM.SectionModulesDesc>
+    <EM.EnablePressureFactor>Pressure soft suppression</EM.EnablePressureFactor>
+    <EM.EnablePressureFactorDesc>Smoothly lowers flow as fullness rises, with a floor when full.</EM.EnablePressureFactorDesc>
+    <EM.EnableLetdownReflex>Letdown reflex</EM.EnableLetdownReflex>
+    <EM.EnableLetdownReflexDesc>Milking and suckling raise that side's letdown reflex, which then decays.</EM.EnableLetdownReflexDesc>
+    <EM.EnableInflammationModel>Inflammation</EM.EnableInflammationModel>
+    <EM.EnableInflammationModelDesc>Updates inflammation from fullness, injury and hygiene, and can trigger mastitis when high.</EM.EnableInflammationModelDesc>
+    <EM.EnableTissueAdaptation>Tissue adaptation</EM.EnableTissueAdaptation>
+    <EM.EnableTissueAdaptationDesc>Expands capacity after prolonged fullness and shrinks it after prolonged emptiness.</EM.EnableTissueAdaptationDesc>
+    <EM.EnableMilkQuality>Milk quality</EM.EnableMilkQuality>
+    <EM.EnableMilkQualityDesc>Computes milk quality from hunger and inflammation, and affects mastitis threshold, eating mood and feeding choice.</EM.EnableMilkQualityDesc>
+    <EM.EnableToleranceDynamic>Dynamic tolerance</EM.EnableToleranceDynamic>
+    <EM.EnableToleranceDynamicDesc>Accumulates tolerance from lactation intensity and lets it fall over time.</EM.EnableToleranceDynamicDesc>
     <EM.RjwLactatingInSexDesc>Show lactating in sex interactions</EM.RjwLactatingInSexDesc>
     <EM.RjwLactatingInSexDescDesc>Lactating pawns may get different RJW sex descriptions.</EM.RjwLactatingInSexDescDesc>
     <EM.RjwSexAddsLactationBoost>Sex adds lactation pool boost</EM.RjwSexAddsLactationBoost>
@@ -196,7 +212,7 @@
     <EM.PresetSimpleDesc>Recommended default. Dual-pool lactation on; complex realism (pressure, letdown, inflammation, etc.) and extra thoughts off. Best for getting started.</EM.PresetSimpleDesc>
     <EM.PresetSimpleApplied>Applied Simple preset.</EM.PresetSimpleApplied>
     <EM.PresetRealistic>Realistic</EM.PresetRealistic>
-    <EM.PresetRealisticDesc>Full lactation realism: pressure, letdown, inflammation, hormones, tissue adaptation, milk quality, tolerance, and more. Use when you want the detailed sim.</EM.PresetRealisticDesc>
+    <EM.PresetRealisticDesc>Full lactation realism: pressure, letdown, inflammation, tissue adaptation, milk quality, tolerance, and more. Use when you want the detailed sim.</EM.PresetRealisticDesc>
     <EM.PresetRealisticApplied>Applied Realistic preset.</EM.PresetRealisticApplied>
     <EM.PresetRanch>Ranch</EM.PresetRanch>
     <EM.PresetRanchDesc>Industrial milking: keeps systems simple, prefers milking fuller pools, allows animal mastitis. Good with milking stations and pipes.</EM.PresetRanchDesc>

@@ -40,6 +40,7 @@ public class Widget_AdvancedSettings
         DrawDualColumnScroll(inRect, ref _scrollHealth, ref _heightHealth, list =>
         {
             DrawMastitisBlock(list);
+            DrawModulesBlock(list);
             list.NewColumn();
             DrawToleranceOverflowBlock(list);
             if (DubsBadHygieneCompat.IsDubsBadHygieneActive())
@@ -186,7 +187,8 @@ public class Widget_AdvancedSettings
         bool allowMastitis = EqualMilkingSettings.allowMastitis;
         SettingsUi.Checkbox(list, "EM.AllowMastitis", ref allowMastitis, "EM.AllowMastitisDesc");
         EqualMilkingSettings.allowMastitis = allowMastitis;
-        SettingsUi.Checkbox(list, "EM.AllowAnimalMastitis", ref EqualMilkingSettings.allowAnimalMastitis, "EM.AllowAnimalMastitisDesc");
+        SettingsUi.Checkbox(list, "EM.AllowAnimalMastitis", ref EqualMilkingSettings.allowAnimalMastitis, "EM.AllowAnimalMastitisDesc",
+            enabled: EqualMilkingSettings.allowMastitis);
         float mastitisBaseMtbDays = EqualMilkingSettings.mastitisBaseMtbDays;
         // 上限需盖住轻松预设 ≥45；旧 10 会在打开本页时把预设写回钳死。
         SettingsUi.Slider(list, "EM.MastitisBaseMtbDays", ref mastitisBaseMtbDays, new FloatRange(0.2f, 60f), 0.1f,
@@ -206,8 +208,20 @@ public class Widget_AdvancedSettings
         EqualMilkingSettings.mastitisMtbDaysMultiplierHumanlike = mastitisMtbDaysMultiplierHumanlike;
         float mastitisMtbDaysMultiplierAnimal = EqualMilkingSettings.mastitisMtbDaysMultiplierAnimal;
         SettingsUi.Slider(list, "EM.MastitisMtbDaysMultiplierAnimal", ref mastitisMtbDaysMultiplierAnimal, new FloatRange(0.1f, 3f), 0.05f,
-            "EM.MastitisMtbDaysMultiplierAnimalDesc", v => "EM.MastitisMtbDaysMultiplierAnimal".Translate(v.ToString("F2")));
+            "EM.MastitisMtbDaysMultiplierAnimalDesc", v => "EM.MastitisMtbDaysMultiplierAnimal".Translate(v.ToString("F2")),
+            enabled: EqualMilkingSettings.allowMastitis && EqualMilkingSettings.allowAnimalMastitis);
         EqualMilkingSettings.mastitisMtbDaysMultiplierAnimal = mastitisMtbDaysMultiplierAnimal;
+    }
+
+    private static void DrawModulesBlock(Listing_Standard list)
+    {
+        SettingsUi.SectionHeader(list, "EM.SectionModules", "EM.SectionModulesDesc");
+        SettingsUi.Checkbox(list, "EM.EnablePressureFactor", ref EqualMilkingSettings.enablePressureFactor, "EM.EnablePressureFactorDesc");
+        SettingsUi.Checkbox(list, "EM.EnableLetdownReflex", ref EqualMilkingSettings.enableLetdownReflex, "EM.EnableLetdownReflexDesc");
+        SettingsUi.Checkbox(list, "EM.EnableInflammationModel", ref EqualMilkingSettings.enableInflammationModel, "EM.EnableInflammationModelDesc");
+        SettingsUi.Checkbox(list, "EM.EnableTissueAdaptation", ref EqualMilkingSettings.enableTissueAdaptation, "EM.EnableTissueAdaptationDesc");
+        SettingsUi.Checkbox(list, "EM.EnableMilkQuality", ref EqualMilkingSettings.enableMilkQuality, "EM.EnableMilkQualityDesc");
+        SettingsUi.Checkbox(list, "EM.EnableToleranceDynamic", ref EqualMilkingSettings.enableToleranceDynamic, "EM.EnableToleranceDynamicDesc");
     }
 
     private void DrawDbhBlock(Listing_Standard list)
@@ -243,7 +257,8 @@ public class Widget_AdvancedSettings
         EqualMilkingSettings.allowToleranceAffectMilk = allowToleranceAffectMilk;
         float toleranceFlowImpactExponent = EqualMilkingSettings.toleranceFlowImpactExponent;
         SettingsUi.Slider(list, "EM.ToleranceFlowImpactExponent", ref toleranceFlowImpactExponent, new FloatRange(0.1f, 3f), 0.1f,
-            labelFmt: v => "EM.ToleranceFlowImpactExponent".Translate(v.ToString("F1")));
+            labelFmt: v => "EM.ToleranceFlowImpactExponent".Translate(v.ToString("F1")),
+            enabled: EqualMilkingSettings.allowToleranceAffectMilk);
         EqualMilkingSettings.toleranceFlowImpactExponent = toleranceFlowImpactExponent;
 
         list.Gap(4f);
@@ -251,10 +266,14 @@ public class Widget_AdvancedSettings
         overflowFilthBuffer ??= EqualMilkingSettings.overflowFilthDefName ?? "Filth_Vomit";
         Rect rFilth = list.GetRect(SettingsUi.Row);
         Widgets.Label(rFilth.LeftHalf(), "EM.OverflowFilthDefName".Translate());
+        string previousFilth = overflowFilthBuffer;
         overflowFilthBuffer = Widgets.TextField(rFilth.RightHalf(), overflowFilthBuffer, 64);
-        string trimmed = overflowFilthBuffer?.Trim() ?? "";
-        if (!string.IsNullOrEmpty(trimmed))
-            EqualMilkingSettings.overflowFilthDefName = trimmed;
+        if (overflowFilthBuffer != previousFilth)
+        {
+            string trimmed = overflowFilthBuffer?.Trim() ?? "";
+            if (!string.IsNullOrEmpty(trimmed))
+                EqualMilkingSettings.overflowFilthDefName = trimmed;
+        }
         list.Gap(2f);
         GUI.color = Color.gray;
         list.Label("EM.BreastPoolParamsInToleranceHint".Translate());
@@ -299,7 +318,8 @@ public class Widget_AdvancedSettings
         SettingsUi.Checkbox(list, "EM.LactatingGain", ref EqualMilkingSettings.lactatingGainEnabled, "EM.LactatingGainDesc");
         float pct = EqualMilkingSettings.lactatingGainCapModPercent;
         SettingsUi.Slider(list, "EM.LactatingGainPercent", ref pct, new FloatRange(0f, 0.20f), 0.01f,
-            labelFmt: v => "EM.LactatingGainPercent".Translate(v.ToStringPercent()));
+            labelFmt: v => "EM.LactatingGainPercent".Translate(v.ToStringPercent()),
+            enabled: EqualMilkingSettings.lactatingGainEnabled);
         EqualMilkingSettings.lactatingGainCapModPercent = pct;
         GUI.color = Color.gray;
         list.Label("EM.BreastPoolParamsHint".Translate());
@@ -359,24 +379,38 @@ public class Widget_AdvancedSettings
         SettingsUi.SectionHeader(list, "EM.SubTab.RJW", "EM.SectionDesc_RJW");
         SettingsUi.Checkbox(list, "EM.EnableCumMilkPhysiologyLoop", ref EqualMilkingSettings.enableCumMilkPhysiologyLoop, "EM.EnableCumMilkPhysiologyLoopDesc");
         SettingsUi.Checkbox(list, "EM.EnableLactationSocial", ref EqualMilkingSettings.enableLactationSocial, "EM.EnableLactationSocialDesc");
-        SettingsUi.Checkbox(list, "EM.AllowEmergencyWetNursing", ref EqualMilkingSettings.allowEmergencyWetNursing, "EM.AllowEmergencyWetNursingDesc");
-        SettingsUi.Checkbox(list, "EM.EnableMilkTheft", ref EqualMilkingSettings.enableMilkTheft, "EM.EnableMilkTheftDesc");
+        SettingsUi.Checkbox(list, "EM.AllowEmergencyWetNursing", ref EqualMilkingSettings.allowEmergencyWetNursing, "EM.AllowEmergencyWetNursingDesc",
+            enabled: EqualMilkingSettings.enableLactationSocial);
+        SettingsUi.Checkbox(list, "EM.EnableMilkTheft", ref EqualMilkingSettings.enableMilkTheft, "EM.EnableMilkTheftDesc",
+            enabled: EqualMilkingSettings.enableLactationSocial);
         SettingsUi.Checkbox(list, "EM.RjwLustFromNursing", ref EqualMilkingSettings.rjwLustFromNursingEnabled, "EM.RjwLustFromNursingDesc");
         SettingsUi.Checkbox(list, "EM.RjwSexNeedLactatingBonus", ref EqualMilkingSettings.rjwSexNeedLactatingBonusEnabled, "EM.RjwSexNeedLactatingBonusDesc");
         SettingsUi.Checkbox(list, "EM.RjwSexSatisfactionAfterNursing", ref EqualMilkingSettings.rjwSexSatisfactionAfterNursingEnabled, "EM.RjwSexSatisfactionAfterNursingDesc");
+        bool fertilitySliderEnabled = !EqualMilkingSettings.LactationFertilityUsesVanillaFactor;
         float fert = EqualMilkingSettings.rjwLactationFertilityFactor;
         SettingsUi.Slider(list, "EM.RjwLactationFertility", ref fert, new FloatRange(0f, 1f), 0.05f,
             tipKey: "EM.RjwLactationFertilityDesc",
-            labelFmt: v => "EM.RjwLactationFertility".Translate(v.ToStringPercent()));
+            labelFmt: v => "EM.RjwLactationFertility".Translate(v.ToStringPercent()),
+            enabled: fertilitySliderEnabled);
         EqualMilkingSettings.rjwLactationFertilityFactor = fert;
+        if (!fertilitySliderEnabled)
+        {
+            GUI.color = Color.gray;
+            list.Label("EM.RjwLactationFertilityRealisticHint".Translate());
+            GUI.color = Color.white;
+            list.Gap(2f);
+        }
         SettingsUi.Checkbox(list, "EM.RjwLactatingInSexDesc", ref EqualMilkingSettings.rjwLactatingInSexDescriptionEnabled, "EM.RjwLactatingInSexDescDesc");
-        SettingsUi.Checkbox(list, "EM.RjwSexBoostLetdown", ref EqualMilkingSettings.rjwSexBoostLetdown, "EM.RjwSexBoostLetdownDesc");
+        SettingsUi.Checkbox(list, "EM.RjwSexBoostLetdown", ref EqualMilkingSettings.rjwSexBoostLetdown, "EM.RjwSexBoostLetdownDesc",
+            enabled: EqualMilkingSettings.enableLetdownReflex);
         SettingsUi.Checkbox(list, "EM.RjwSexAddsLactationBoost", ref EqualMilkingSettings.rjwSexAddsLactationBoost, "EM.RjwSexAddsLactationBoostDesc");
         if (EqualMilkingSettings.rjwSexAddsLactationBoost)
         {
             Rect rDeltaS = list.GetRect(SettingsUi.Row);
             Widgets.Label(rDeltaS.LeftHalf(), "EM.RjwSexLactationBoostDeltaS".Translate(EqualMilkingSettings.rjwSexLactationBoostDeltaS.ToString("F2")));
-            EqualMilkingSettings.rjwSexLactationBoostDeltaS = Widgets.HorizontalSlider(rDeltaS.RightHalf(), EqualMilkingSettings.rjwSexLactationBoostDeltaS, 0.05f, 0.5f, true);
+            float previousDeltaS = EqualMilkingSettings.rjwSexLactationBoostDeltaS;
+            float nextDeltaS = Widgets.HorizontalSlider(rDeltaS.RightHalf(), previousDeltaS, 0.05f, 0.5f, true);
+            EqualMilkingSettings.rjwSexLactationBoostDeltaS = SettingsUi.KeepRounded(previousDeltaS, nextDeltaS, 0f);
             list.Gap(2f);
         }
     }

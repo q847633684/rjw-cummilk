@@ -60,8 +60,10 @@ public class Widget_BreastfeedSettings
         list.Gap(2f);
 
         float basisOverview = EqualMilkingSettings.lactationExtraNutritionBasis;
+        float previousBasis = basisOverview;
         Widgets.HorizontalSlider(list.GetRect(SettingsUi.Row), ref basisOverview, new FloatRange(0f, 300f),
             "EM.LactationExtraNutritionFactor".Translate(EqualMilkingSettings.lactationExtraNutritionBasis.ToString()), 5f);
+        basisOverview = SettingsUi.KeepRounded(previousBasis, basisOverview, 5f);
         EqualMilkingSettings.lactationExtraNutritionBasis = Mathf.RoundToInt(basisOverview);
         list.Gap(2f);
 
@@ -70,9 +72,10 @@ public class Widget_BreastfeedSettings
         list.Gap(2f);
 
         float effOverview = EqualMilkingSettings.reabsorbNutritionEfficiency;
+        float previousEff = effOverview;
         Widgets.HorizontalSlider(list.GetRect(SettingsUi.Row), ref effOverview, new FloatRange(0f, 1f),
             "EM.ReabsorbNutritionEfficiencyLabel".Translate((EqualMilkingSettings.reabsorbNutritionEfficiency * 100f).ToString("F0") + "%"), 0.05f);
-        EqualMilkingSettings.reabsorbNutritionEfficiency = Mathf.Clamp01(effOverview);
+        EqualMilkingSettings.reabsorbNutritionEfficiency = Mathf.Clamp01(SettingsUi.KeepRounded(previousEff, effOverview, 0.05f));
         list.Gap(4f);
 
         SyncBuffer(ref bufferTime, ref lastTime, EqualMilkingSettings.breastfeedTime);
