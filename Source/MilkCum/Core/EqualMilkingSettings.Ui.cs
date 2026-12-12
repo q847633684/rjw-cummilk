@@ -15,7 +15,6 @@ internal partial class EqualMilkingSettings : ModSettings
     /// <summary>0=常规(默认) 1=按种族 2=哺乳 3=健康 4=联动。见 记忆库/要点.md。</summary>
     private int mainTabIndex = 0;
     private int subTabIndex = 0;
-    private readonly QuickSearchWidget searchWidget = new();
     public static IEnumerable<ThingDef> pawnDefs;
     public static IEnumerable<ThingDef> productDefs;
     public static Dictionary<ThingDef, RaceMilkType> defaultMilkProducts;
@@ -48,20 +47,14 @@ internal partial class EqualMilkingSettings : ModSettings
         mechanoidBreastfeed ??= new MechanoidBreastfeed();
         advancedSettings ??= new Widget_AdvancedSettings();
 
-        // 顶栏：副标题（Tiny）+ 搜索；表格页搜索不生效但占位，避免切 Tab 时顶栏跳动
-        float headerH = QuickSearchWidget.WidgetHeight;
-        Rect headerRect = new(inRect.x, inRect.y, inRect.width, headerH);
-        float searchW = Mathf.Min(220f, inRect.width * 0.34f);
-        Rect searchRect = new(headerRect.xMax - searchW, headerRect.y, searchW, headerH);
-        searchWidget.OnGUI(searchRect);
-        Rect titleRect = new(headerRect.x, headerRect.y, headerRect.width - searchW - 8f, headerRect.height);
+        float headerH = 22f;
+        Rect titleRect = new(inRect.x, inRect.y, inRect.width, headerH);
         GUI.color = new Color(0.65f, 0.65f, 0.65f);
         Text.Font = GameFont.Tiny;
         Widgets.LabelFit(titleRect, "EM.SettingsSubtitle".Translate());
         Text.Font = GameFont.Small;
         GUI.color = Color.white;
 
-        // 图标主 Tab（先切 Tab，再决定本帧是否应用搜索）
         Rect tabsRect = new(inRect.x, inRect.y + headerH + 2f, inRect.width, SettingsUi.TabHeight + 2f);
         int prevTab = mainTabIndex;
         SettingsUi.DrawIconTabs(tabsRect, BuildMainTabSpecs(), ref mainTabIndex);
@@ -70,9 +63,6 @@ internal partial class EqualMilkingSettings : ModSettings
             CommitUiBuffers();
             subTabIndex = 0;
         }
-        // 仅 Listing 页应用搜索；表格/哺乳忽略
-        QuickSearchFilter filter = mainTabIndex is 0 or 3 or 4 ? searchWidget.filter : null;
-
         float contentTop = tabsRect.yMax + 3f;
         List<string> chips = GetChipLabels();
         if (chips.Count > 0)
@@ -95,7 +85,7 @@ internal partial class EqualMilkingSettings : ModSettings
         switch (mainTabIndex)
         {
             case 0: // 常规：RJW 式双栏整页滚动（预设/池 | 身份菜单）；自我挤奶/被喂食改在产奶表
-                advancedSettings.DrawGeneralPage(contentRect, filter);
+                advancedSettings.DrawGeneralPage(contentRect);
                 break;
             case 1: // 按种族
                 switch (subTabIndex)
@@ -112,10 +102,6 @@ internal partial class EqualMilkingSettings : ModSettings
                         raceOverridesWidget ??= new Widget_RaceOverrides();
                         raceOverridesWidget.Draw(contentRect);
                         break;
-                    case 3:
-                        cumpilationSettings ??= new Widget_CumpilationSettings();
-                        cumpilationSettings.Draw(contentRect);
-                        break;
                 }
                 break;
             case 2: // 哺乳
@@ -126,12 +112,18 @@ internal partial class EqualMilkingSettings : ModSettings
                     breastfeedSettings.DrawTab(contentRect, subTabIndex - 1);
                 break;
             case 3: // 健康：双栏整页滚动
-                advancedSettings.DrawHealthPage(contentRect, filter);
+                advancedSettings.DrawHealthPage(contentRect);
                 break;
             case 4: // 联动：双栏整页滚动（桥接/RJW | 基因/Dev）
+                if (subTabIndex == 1)
+                {
+                    cumpilationSettings ??= new Widget_CumpilationSettings();
+                    cumpilationSettings.Draw(contentRect);
+                    break;
+                }
                 genes ??= new List<Gene_MilkTypeData>();
                 geneSetting ??= new Widget_GeneSetting(genes);
-                advancedSettings.DrawModsPage(contentRect, filter, geneSetting);
+                advancedSettings.DrawModsPage(contentRect, geneSetting);
                 break;
         }
     }
@@ -164,8 +156,7 @@ internal partial class EqualMilkingSettings : ModSettings
         {
             "EM.SubTab.Milk".Translate(),
             "EM.SubTab.MilkTags".Translate(),
-            "EM.SubTab.RaceOverrides".Translate(),
-            "EM.SubTab.Fluids".Translate()
+            "EM.SubTab.RaceOverrides".Translate()
         },
         2 => new List<string>
         {
@@ -173,6 +164,11 @@ internal partial class EqualMilkingSettings : ModSettings
             Lang.Colonist.CapitalizeFirst(),
             Lang.Animal.CapitalizeFirst(),
             Lang.Mechanoid.CapitalizeFirst()
+        },
+        4 => new List<string>
+        {
+            "EM.Tab.IntegrationAndAdvanced".Translate(),
+            "EM.SubTab.Fluids".Translate()
         },
         _ => new List<string>()
     };

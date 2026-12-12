@@ -75,6 +75,7 @@ public class Comp_PortableBreastPump : ThingComp
         wasOn = true;
         comp.autoPump = false;
         ClearPumpStim(wearer);
+        LactationPhysiologyHelper.ClearSessionDrain(wearer?.CompEquallyMilkable());
         return true;
     }
 
@@ -110,7 +111,9 @@ public class Comp_PortableBreastPump : ThingComp
 
         if (!autoPump)
         {
-            ClearPumpStim(wearer);
+            CompEquallyMilkable idle = wearer.CompEquallyMilkable();
+            if (idle != null && Find.TickManager != null && idle.portablePumpStimUntilTick > Find.TickManager.TicksGame)
+                idle.portablePumpStimUntilTick = 0;
             return;
         }
 
@@ -193,7 +196,7 @@ public class Comp_PortableBreastPump : ThingComp
     static void ClearPumpStim(Pawn wearer)
     {
         CompEquallyMilkable eq = wearer?.CompEquallyMilkable();
-        if (eq != null && eq.portablePumpStimUntilTick > Find.TickManager.TicksGame)
+        if (eq != null && Find.TickManager != null && eq.portablePumpStimUntilTick > Find.TickManager.TicksGame)
             eq.portablePumpStimUntilTick = 0;
     }
 
@@ -382,7 +385,10 @@ public class Comp_PortableBreastPump : ThingComp
                 }
                 autoPump = !autoPump;
                 if (!autoPump && wearer != null)
+                {
                     ClearPumpStim(wearer);
+                    LactationPhysiologyHelper.ClearSessionDrain(wearer.CompEquallyMilkable());
+                }
             }
         };
         if (wearer != null && !TryAuthorizeToggle(wearer, out string reasonKey))

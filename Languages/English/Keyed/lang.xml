@@ -14,7 +14,7 @@
     <EM.FilterCount>{0} shown</EM.FilterCount>
     <EM.FilterEmpty>No races match this filter.</EM.FilterEmpty>
     <!-- Main / Sub tab labels -->
-    <EM.SettingsSubtitle>Presets, pool, health and race milk table — search filters option pages</EM.SettingsSubtitle>
+    <EM.SettingsSubtitle>Presets, pool, health and race milk table</EM.SettingsSubtitle>
     <EM.SectionPresets>Playstyle (pick one)</EM.SectionPresets>
     <EM.PresetsHint>Radio choice, not checkboxes. Picking one applies that full set; hover for details. You can still tweak options below.</EM.PresetsHint>
     <EM.PresetCustomHint>Custom (manual tweaks). Pick a preset above to re-apply.</EM.PresetCustomHint>
@@ -32,10 +32,8 @@
     <EM.SubTab.Mastitis>Mastitis</EM.SubTab.Mastitis>
     <EM.SubTab.DBH>DBH</EM.SubTab.DBH>
     <EM.SubTab.ToleranceOverflow>Tolerance &amp; overflow</EM.SubTab.ToleranceOverflow>
-    <EM.SubTab.LoadFromDef>Load from Def</EM.SubTab.LoadFromDef>
     <EM.SectionDesc_Mastitis>Mastitis/clog: master switch enables the mechanic; sliders set base MTB, over-fullness and hygiene risk multipliers, and humanlike/animal multipliers. Hygiene data source (DBH bar / room) is chosen in the DBH block below on this page.</EM.SectionDesc_Mastitis>
     <EM.SectionDesc_DBH>When Dubs Bad Hygiene is installed, choose whether mastitis/clog hygiene risk uses DBH's Hygiene need (pawn hygiene bar) or vanilla room cleanliness. Checked = DBH; unchecked = room cleanliness.</EM.SectionDesc_DBH>
-    <EM.SectionDesc_LoadFromDef>Click to apply key defaults from the EM_Defaults Def (mastitis, tolerance, baseline milk days, etc.) to current save. Does not overwrite race whitelist/blacklist. Other mods can patch that Def to change defaults.</EM.SectionDesc_LoadFromDef>
     <EM.SectionDesc_ToleranceOverflow>Whether tolerance affects milk efficiency and the impact exponent; which filth def spawns when pool overflows; whether milking AI prefers fuller targets. Reference line shows pool model baselines.</EM.SectionDesc_ToleranceOverflow>
     <EM.SectionDesc_IdentityAndMenu>Controls whether right-clicking a pawn of each type shows "Give prolactin", "Breastfeed/suckle", etc. in the float menu. Check by target identity (mechanoid/colonist/slave/prisoner/animal/misc) to reduce clutter.</EM.SectionDesc_IdentityAndMenu>
     <EM.LifeStageBaby>Bb</EM.LifeStageBaby>
@@ -129,7 +127,6 @@
     <EM.DrugRoleHint>To enter lactation: Prolactin or Lucilactin. To boost milk output when already lactating: Galactogogues.</EM.DrugRoleHint>
     <EM.AnimalAdultFemaleAlwaysLactating>Animals: adult females always lactating</EM.AnimalAdultFemaleAlwaysLactating>
     <EM.MenuProlactinShow>Menu: show give prolactin to {0}</EM.MenuProlactinShow>
-    <EM.RJWSection>--- RJW (when rim.job.world active) ---</EM.RJWSection>
     <EM.RjwBreastSize>Lactating enlarges RJW breasts</EM.RjwBreastSize>
     <EM.RjwBreastSizeDesc>When on: pool capacity/flow use RJW breast Severity × coefficient and Comp fluid multiplier; lactating adds a virtual +0.15 severity for capacity only (does not rewrite RJW Hediff). When off: still requires breasts, but each pair uses a fixed 0.5+0.5 symmetric dual pool.</EM.RjwBreastSizeDesc>
     <EM.RjwBreastCapacityCoefficient>Breast capacity coefficient: {0}</EM.RjwBreastCapacityCoefficient>
@@ -156,13 +153,12 @@
     <EM.RjwSexSatisfactionAfterNursing>Sex after nursing gives extra satisfaction</EM.RjwSexSatisfactionAfterNursing>
     <EM.RjwSexSatisfactionAfterNursingDesc>Sex shortly after nursing gives additional Need_Sex.</EM.RjwSexSatisfactionAfterNursingDesc>
     <EM.RjwLactationFertility>Lactation fertility: {0}</EM.RjwLactationFertility>
-    <EM.RjwLactationFertilityDesc>Simple and Ranch: RJW fertility is multiplied by this while lactating (0-1), default 85%. While lactation is maintained, fertility is suppressed further, then recovers as the weaning reserve falls. Realistic, Standard, and Hardcore use 5% while maintained and recover as the reserve falls; this slider does nothing.</EM.RjwLactationFertilityDesc>
+    <EM.RjwLactationFertilityDesc>Simple and Ranch: RJW fertility is multiplied by this while lactating (0-1), default 85%. While lactation is maintained, fertility is suppressed further, then recovers as the weaning reserve falls. Realistic uses 5% while maintained and recovers as the reserve falls; this slider does nothing.</EM.RjwLactationFertilityDesc>
     <EM.RjwLactatingInSexDesc>Show lactating in sex interactions</EM.RjwLactatingInSexDesc>
     <EM.RjwLactatingInSexDescDesc>Lactating pawns may get different RJW sex descriptions.</EM.RjwLactatingInSexDescDesc>
     <EM.RjwSexAddsLactationBoost>Sex adds lactation pool boost</EM.RjwSexAddsLactationBoost>
     <EM.RjwSexAddsLactationBoostDesc>When enabled, lactating pawns who have sex gain a small weaning-reserve increase. Race multiplier only; not discounted by tolerance.</EM.RjwSexAddsLactationBoostDesc>
     <EM.RjwSexLactationBoostDeltaS>Sex lactation Δs: {0}</EM.RjwSexLactationBoostDeltaS>
-    <EM.DubsBadHygieneSection>--- Dubs Bad Hygiene (mastitis hygiene trigger) ---</EM.DubsBadHygieneSection>
     <EM.UseDubsBadHygieneForMastitis>Use DBH Hygiene need for mastitis risk</EM.UseDubsBadHygieneForMastitis>
     <EM.UseDubsBadHygieneForMastitisDesc>When enabled, low Hygiene (from Dubs Bad Hygiene) increases mastitis/clog risk. When disabled, room cleanliness is used instead. If Hygiene NeedDef is missing, room cleanliness is used automatically.</EM.UseDubsBadHygieneForMastitisDesc>
     <EM.DbhActiveSource>Active hygiene source: {0}</EM.DbhActiveSource>
@@ -171,7 +167,6 @@
     <EM.DbhSource_FallbackRoom>Room cleanliness (DBH NeedDef not found)</EM.DbhSource_FallbackRoom>
     <EM.DbhNeedMissingHint>Hygiene NeedDef was not found — mastitis hygiene falls back to room cleanliness even if the checkbox is on.</EM.DbhNeedMissingHint>
     <EM.DbhMtbHygieneThresholdHint>Note: simple mastitis MTB only counts hygiene when risk ≥ 0.4; realistic inflammation uses continuous hygiene. Full-pool pressure on I only accumulates after ~1 day continuously full without milking.</EM.DbhMtbHygieneThresholdHint>
-    <EM.MastitisAndToleranceSection>Mastitis &amp; tolerance (tunable)</EM.MastitisAndToleranceSection>
     <EM.AllowMastitis>Allow mastitis / clog risk</EM.AllowMastitis>
     <EM.AllowMastitisDesc>When disabled, mastitis will not be triggered by full pool, hygiene or injury.</EM.AllowMastitisDesc>
     <EM.MastitisBaseMtbDays>Mastitis base MTB (days): {0}</EM.MastitisBaseMtbDays>
@@ -197,8 +192,6 @@
     <EM.DevModeNoPawnSelected>No pawn selected. Select a pawn in-game to see L, pool L/R, E, hygiene risk, overflow.</EM.DevModeNoPawnSelected>
     <EM.DevModeNotLactating>{0} is not lactating (no MilkCum lactation hediff).</EM.DevModeNotLactating>
     <EM.DevModeNoGame>Not in play. Open a save to see selected pawn lactation info.</EM.DevModeNoGame>
-    <EM.LoadDefaultsFromDef>Load defaults from Def</EM.LoadDefaultsFromDef>
-    <EM.LoadDefaultsFromDefDesc>Apply key default values from the EM_Defaults Def (other mods can patch that Def to change defaults). Does not overwrite race lists.</EM.LoadDefaultsFromDefDesc>
     <EM.PresetSimple>Simple</EM.PresetSimple>
     <EM.PresetSimpleDesc>Recommended default. Dual-pool lactation on; complex realism (pressure, letdown, inflammation, etc.) and extra thoughts off. Best for getting started.</EM.PresetSimpleDesc>
     <EM.PresetSimpleApplied>Applied Simple preset.</EM.PresetSimpleApplied>
@@ -221,7 +214,6 @@
     <EM.AllowAnimalMastitisDesc>When on, lactating animals can roll mastitis (uses animal MTB multiplier). Off by default.</EM.AllowAnimalMastitisDesc>
     <EM.RjwSexBoostLetdown>Sex boosts letdown reflex (R only)</EM.RjwSexBoostLetdown>
     <EM.RjwSexBoostLetdownDesc>After sex, temporarily raise letdown reflex R on all breast sides. Does not change weaning reserve. Requires Letdown Reflex enabled.</EM.RjwSexBoostLetdownDesc>
-    <EM.DefaultsDefLabel>MilkCum defaults</EM.DefaultsDefLabel>
     <EM.MilkOverflowMote>Milk overflow</EM.MilkOverflowMote>
     <EM.FullPoolLetterTitle>Needs milking</EM.FullPoolLetterTitle>
     <EM.FullPoolLetterText>{0} has been at full milk pool for over a day; consider milking to avoid discomfort or overflow.</EM.FullPoolLetterText>

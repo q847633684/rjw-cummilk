@@ -57,7 +57,7 @@ public static class LactationPhysiologyHelper
         if (EqualMilkingSettings.enableCumMilkPhysiologyLoop)
             m *= CumflationFlowMult(pawn);
         m = Mathf.Clamp(m, 0.05f, 1.8f);
-        // 泵开着空吸：在钳制后再乘，允许略超 1.5
+        // 泵开着空吸：在钳制后再乘，结果不超过 2
         if (milk.PortablePumpStimActive)
             m = Mathf.Min(2f, m * Comp_PortableBreastPump.EmptySuckFlowMult);
         return m;
@@ -84,7 +84,9 @@ public static class LactationPhysiologyHelper
     {
         if (pawn == null) return 1f;
         if (!pawn.Awake()) return 1.12f;
-        int hour = pawn.MapHeld != null || pawn.Map != null ? GenLocalDate.HourOfDay(pawn) : 12;
+        int hour = pawn.MapHeld != null || pawn.Map != null || pawn.Tile.Valid
+            ? GenLocalDate.HourOfDay(pawn)
+            : 12;
         if (hour >= 22 || hour < 6) return 1.06f;
         return 0.95f;
     }
@@ -102,9 +104,19 @@ public static class LactationPhysiologyHelper
     static float FertilityRemainingRatio(Pawn pawn, out bool maintained)
     {
         var lact = pawn?.LactatingHediffComp();
-        maintained = lact != null && lact.IsMaintained;
-        float remaining = lact?.RemainingDays ?? 0f;
-        return Mathf.Clamp01(remaining / Mathf.Max(0.01f, EqualMilkingSettings.baselineMilkDurationDays));
+        if (lact == null)
+        {
+            maintained = false;
+            return 0f;
+        }
+        // 只读储备。GetCurStage 会在给药或分娩写入前被调用，这里不能初始化 U。
+        if (!lact.ReserveInitialized)
+        {
+            maintained = true;
+            return 1f;
+        }
+        maintained = lact.IsMaintained;
+        return Mathf.Clamp01(lact.WeaningReserveDays / Mathf.Max(0.01f, EqualMilkingSettings.baselineMilkDurationDays));
     }
 
     /// <summary>泌乳期生育系数。维持窗口内压低，停排后按回乳储备逐渐恢复。</summary>
@@ -128,7 +140,16 @@ public static class LactationPhysiologyHelper
             return stageAlreadyApplied ? 1f : GetLactationFertilityFactor(pawn);
 
         float slider = Mathf.Clamp01(EqualMilkingSettings.rjwLactationFertilityFactor);
-        if (stageAlreadyApplied) return slider;
+        if (stageAlreadyApplied)
+        {
+            float stage = pawn != null && !pawn.IsMilkable() && pawn.RaceProps.Humanlike
+                ? 0.05f
+                : GetLactationFertilityFactor(pawn);
+            FertilityRemainingRatio(pawn, out bool maintainedNow);
+            if (maintainedNow && stage > 0.0001f && stage * slider < 0.05f)
+                return 0.05f / stage;
+            return slider;
+        }
 
         float t = FertilityRemainingRatio(pawn, out bool maintained);
         float suppressed = Mathf.Max(0.05f, slider * 0.40f);
@@ -142,19 +163,23 @@ public static class LactationPhysiologyHelper
         var milk = pawn.CompEquallyMilkable();
         if (milk != null)
             milk.combatStress = Mathf.Max(0f, milk.combatStress - 0.06f);
-        HediffDef postpartum = DefDatabase<HediffDef>.GetNamedSilentFail("PostpartumExhaustion");
-        if (postpartum == null || pawn.health?.hediffSet == null) return;
+        if (pawn.health?.hediffSet == null) return;
+        RelievePostpartum(pawn, "PostpartumExhaustion");
+        RelievePostpartum(pawn, "PostpartumExhaustionRJWMR");
+        RelievePostpartum(pawn, "PostpartumExhaustionAnimalRJWMR");
+    }
+
+    static void RelievePostpartum(Pawn pawn, string defName)
+    {
+        HediffDef postpartum = DefDatabase<HediffDef>.GetNamedSilentFail(defName);
+        if (postpartum == null) return;
         Hediff h = pawn.health.hediffSet.GetFirstHediffOfDef(postpartum);
         if (h == null) return;
-        h.Severity = Mathf.Max(0f, h.Severity - 0.05f);
+        h.Severity = Mathf.Max(Mathf.Min(h.Severity, 0.001f), h.Severity - 0.05f);
         HediffComp_Disappears disappears = h.TryGetComp<HediffComp_Disappears>();
-        if (disappears != null)
-        {
-            disappears.ticksToDisappear -= 1500;
-            if (disappears.ticksToDisappear <= 0 || h.Severity <= 0f)
-                pawn.health.RemoveHediff(h);
-        }
-        else if (h.Severity <= 0f)
+        if (disappears == null) return;
+        disappears.ticksToDisappear -= 1500;
+        if (disappears.ticksToDisappear <= 0)
             pawn.health.RemoveHediff(h);
     }
 

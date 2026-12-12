@@ -14,7 +14,7 @@
     <EM.FilterCount>显示 {0} 条</EM.FilterCount>
     <EM.FilterEmpty>没有符合筛选的种族。</EM.FilterEmpty>
     <!-- 主 Tab / 子 Tab 标签 -->
-    <EM.SettingsSubtitle>预设、乳池、健康与种族挤奶表 — 搜索可筛选选项</EM.SettingsSubtitle>
+    <EM.SettingsSubtitle>预设、乳池、健康与种族挤奶表</EM.SettingsSubtitle>
     <EM.SectionPresets>玩法预设（三选一）</EM.SectionPresets>
     <EM.PresetsHint>单选，不是勾选。选一项即套用对应整套开关；悬停可看说明。下方其它选项仍可再手改。</EM.PresetsHint>
     <EM.PresetCustomHint>当前为自定义（已手改）。再点上方某一项可重新套用预设。</EM.PresetCustomHint>
@@ -32,10 +32,8 @@
     <EM.SubTab.Mastitis>乳腺炎</EM.SubTab.Mastitis>
     <EM.SubTab.DBH>DBH</EM.SubTab.DBH>
     <EM.SubTab.ToleranceOverflow>耐受与溢出</EM.SubTab.ToleranceOverflow>
-    <EM.SubTab.LoadFromDef>从 Def 加载</EM.SubTab.LoadFromDef>
     <EM.SectionDesc_Mastitis>乳腺炎/堵塞：总开关决定是否启用；下方参数控制基准 MTB、满池过久与卫生的风险系数、人形/动物乘数。卫生数据来源（DBH 条 / 房间清洁度）在本页下方 DBH 区块选择。</EM.SectionDesc_Mastitis>
     <EM.SectionDesc_DBH>当已安装 Dubs Bad Hygiene 时，此处可选乳腺炎/堵塞的「卫生」风险用 DBH 的卫生需求（小人卫生条）还是原版房间清洁度。勾选=用 DBH；不勾=用房间清洁度。</EM.SectionDesc_DBH>
-    <EM.SectionDesc_LoadFromDef>点击后，将 EM_Defaults Def 中的关键默认值（乳腺炎、耐受、基准泌乳天数等）写入当前存档设置。不会覆盖种族白名单/黑名单。其他 mod 可 patch 该 Def 修改默认值。</EM.SectionDesc_LoadFromDef>
     <EM.SectionDesc_ToleranceOverflow>耐受是否影响泌乳效率、影响曲线的指数；满池溢出时生成的地面污物 Def；挤奶 AI 是否优先更满的目标。下方为池模型参考显示。</EM.SectionDesc_ToleranceOverflow>
     <EM.SectionDesc_IdentityAndMenu>控制右键点击某类单位时，是否在浮动菜单中显示「给催乳素」「哺乳/吸奶」等选项。按目标的身份（机械体/殖民者/奴隶/囚犯/动物/其它）分别勾选，可减少无关菜单项。</EM.SectionDesc_IdentityAndMenu>
     <EM.LifeStageBaby>婴</EM.LifeStageBaby>
@@ -129,7 +127,6 @@
     <EM.DrugRoleHint>进入泌乳期用 Prolactin / Lucilactin；已有泌乳时提高产奶量用 Galactogogues。</EM.DrugRoleHint>
     <EM.AnimalAdultFemaleAlwaysLactating>动物：成年雌性常乳</EM.AnimalAdultFemaleAlwaysLactating>
     <EM.MenuProlactinShow>菜单：催乳素→{0}</EM.MenuProlactinShow>
-    <EM.RJWSection>--- RJW 联动（启用 rim.job.world 时生效）---</EM.RJWSection>
     <EM.RjwBreastSize>泌乳期增大 RJW 乳房</EM.RjwBreastSize>
     <EM.RjwBreastSizeDesc>开启时：池容量/流速按 RJW 乳房 Severity×系数与 Comp 流体倍率；泌乳期仅对容量虚拟 +0.15 Severity（不写回 RJW Hediff）。关闭时：仍需有乳房，但每对固定 0.5+0.5 对称双池。</EM.RjwBreastSizeDesc>
     <EM.RjwBreastCapacityCoefficient>乳房容量系数：{0}</EM.RjwBreastCapacityCoefficient>
@@ -156,13 +153,12 @@
     <EM.RjwSexSatisfactionAfterNursing>哺乳后性行为额外满足</EM.RjwSexSatisfactionAfterNursing>
     <EM.RjwSexSatisfactionAfterNursingDesc>刚哺乳后不久进行性行为获得额外满足。</EM.RjwSexSatisfactionAfterNursingDesc>
     <EM.RjwLactationFertility>泌乳期怀孕概率：{0}</EM.RjwLactationFertility>
-    <EM.RjwLactationFertilityDesc>简单和牧场：泌乳时 RJW 生育能力乘以此值（0～1），默认 85%。维持泌乳期间会进一步压低，停止维持后随回乳储备下降逐渐恢复。写实、标准、硬核在维持期间为 5%，之后随储备下降逐渐恢复，此滑块不生效。</EM.RjwLactationFertilityDesc>
+    <EM.RjwLactationFertilityDesc>简单和牧场：泌乳时 RJW 生育能力乘以此值（0～1），默认 85%。维持泌乳期间会进一步压低，停止维持后随回乳储备下降逐渐恢复。写实在维持期间为 5%，之后随储备下降逐渐恢复，此滑块不生效。</EM.RjwLactationFertilityDesc>
     <EM.RjwLactatingInSexDesc>性互动中显示泌乳状态</EM.RjwLactatingInSexDesc>
     <EM.RjwLactatingInSexDescDesc>泌乳期小人在 RJW 性互动中可能获得不同描述。</EM.RjwLactatingInSexDescDesc>
     <EM.RjwSexAddsLactationBoost>性行为后增加奶池</EM.RjwSexAddsLactationBoost>
     <EM.RjwSexAddsLactationBoostDesc>开启后，参与性行为的泌乳者会获得少量回乳储备，仅受种族倍率影响，不受耐受折扣。</EM.RjwSexAddsLactationBoostDesc>
     <EM.RjwSexLactationBoostDeltaS>性行为泌乳 Δs：{0}</EM.RjwSexLactationBoostDeltaS>
-    <EM.DubsBadHygieneSection>--- Dubs Bad Hygiene（乳腺炎卫生触发）---</EM.DubsBadHygieneSection>
     <EM.UseDubsBadHygieneForMastitis>乳腺炎/堵塞使用 DBH 卫生需求</EM.UseDubsBadHygieneForMastitis>
     <EM.UseDubsBadHygieneForMastitisDesc>开启时，Dubs Bad Hygiene 的卫生需求过低会提高乳腺炎/堵塞风险；关闭则改用房间清洁度。若找不到 Hygiene NeedDef，会自动回退房间清洁度。</EM.UseDubsBadHygieneForMastitisDesc>
     <EM.DbhActiveSource>当前卫生数据源：{0}</EM.DbhActiveSource>
@@ -171,7 +167,6 @@
     <EM.DbhSource_FallbackRoom>房间清洁度（未找到 DBH NeedDef）</EM.DbhSource_FallbackRoom>
     <EM.DbhNeedMissingHint>未找到 Hygiene NeedDef — 即使勾选联动，乳腺炎卫生仍按房间清洁度计算。</EM.DbhNeedMissingHint>
     <EM.DbhMtbHygieneThresholdHint>说明：简单乳腺炎 MTB 仅在卫生风险 ≥ 0.4 时计入；写实炎症模型用连续卫生值。满池对炎症 I 的压力项：仅在连续满池约 1 日未挤后才累积。</EM.DbhMtbHygieneThresholdHint>
-    <EM.MastitisAndToleranceSection>乳腺炎与耐受（可调）</EM.MastitisAndToleranceSection>
     <EM.AllowMastitis>允许乳腺炎/堵塞风险</EM.AllowMastitis>
     <EM.AllowMastitisDesc>关闭后，满池、卫生或受伤不再触发乳腺炎。</EM.AllowMastitisDesc>
     <EM.MastitisBaseMtbDays>乳腺炎基准 MTB（天）：{0}</EM.MastitisBaseMtbDays>
@@ -197,8 +192,6 @@
     <EM.DevModeNoPawnSelected>未选中小人。在游戏中选中一名小人可查看 L、左/右池、E、卫生风险、溢出累计。</EM.DevModeNoPawnSelected>
     <EM.DevModeNotLactating>{0} 未处于泌乳期（无本模泌乳 hediff）。</EM.DevModeNotLactating>
     <EM.DevModeNoGame>未在游戏中。请载入存档后再查看选中小人的泌乳信息。</EM.DevModeNoGame>
-    <EM.LoadDefaultsFromDef>从 Def 加载默认</EM.LoadDefaultsFromDef>
-    <EM.LoadDefaultsFromDefDesc>将 EM_Defaults Def 中的关键默认值应用到当前设置（其他 mod 可 patch 该 Def 以修改默认值）。不会覆盖种族白名单/黑名单。</EM.LoadDefaultsFromDefDesc>
     <EM.PresetSimple>简单</EM.PresetSimple>
     <EM.PresetSimpleDesc>推荐默认。双池泌乳照常；关掉复杂写实（压力、喷乳、炎症等）和额外心情。适合先玩起来。</EM.PresetSimpleDesc>
     <EM.PresetSimpleApplied>已应用「简单」预设。</EM.PresetSimpleApplied>
@@ -221,7 +214,6 @@
     <EM.AllowAnimalMastitisDesc>开启后，泌乳动物也会走乳腺炎判定（使用动物 MTB 乘数）。默认关闭。</EM.AllowAnimalMastitisDesc>
     <EM.RjwSexBoostLetdown>性爱提升喷乳反射（只抬 R）</EM.RjwSexBoostLetdown>
     <EM.RjwSexBoostLetdownDesc>性行为结束后临时提高各乳侧喷乳反射 R，不改回乳储备。需同时开启喷乳反射。</EM.RjwSexBoostLetdownDesc>
-    <EM.DefaultsDefLabel>精液和母乳默认值</EM.DefaultsDefLabel>
     <EM.MilkOverflowMote>奶水溢出</EM.MilkOverflowMote>
     <EM.FullPoolLetterTitle>需要挤奶</EM.FullPoolLetterTitle>
     <EM.FullPoolLetterText>{0} 的奶池已满超过一天，建议挤奶以免不适或溢出。</EM.FullPoolLetterText>

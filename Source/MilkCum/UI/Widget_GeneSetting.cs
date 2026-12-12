@@ -13,7 +13,6 @@ public class Widget_GeneSetting
     private readonly List<Gene_MilkTypeData> gene_MilkTypes;
     private const float LINE_HEIGHT = 45f;
     private const float ELEMENT_HEIGHT = 30f;
-    private Vector2 scrollPosition = Vector2.zero;
 
     public Widget_GeneSetting(List<Gene_MilkTypeData> gene_MilkTypes)
     {
@@ -21,10 +20,8 @@ public class Widget_GeneSetting
     }
 
     /// <summary>嵌在双栏 Listing：无内层 ScrollView，随外层滚动。</summary>
-    public void DrawInListing(Listing_Standard list, QuickSearchFilter filter)
+    public void DrawInListing(Listing_Standard list)
     {
-        if (!SettingsUi.MatchesKeys(filter, "EM.SubTab.GenesAndAdvanced"))
-            return;
         SettingsUi.SectionHeader(list, "EM.SubTab.GenesAndAdvanced");
         for (int i = 0; i < gene_MilkTypes.Count; i++)
         {
@@ -34,26 +31,6 @@ public class Widget_GeneSetting
             list.Gap(2f);
         }
         if (Widgets.ButtonText(list.GetRect(ELEMENT_HEIGHT), "+"))
-            Find.WindowStack.Add(new Dialog_GeneConfig(AddGene));
-    }
-
-    public void Draw(Rect inRect)
-    {
-        Rect scrollViewRect = new(inRect.x, inRect.y, inRect.width, inRect.height - ELEMENT_HEIGHT);
-        Rect viewRect = new(0f, 0f, inRect.width - 16f, Mathf.Max(LINE_HEIGHT, gene_MilkTypes.Count * LINE_HEIGHT));
-
-        Widgets.BeginScrollView(scrollViewRect, ref scrollPosition, viewRect);
-
-        for (int i = 0; i < gene_MilkTypes.Count; i++)
-        {
-            Rect rowRect = new(0f, i * LINE_HEIGHT, viewRect.width, LINE_HEIGHT);
-            if (!DrawGeneRow(rowRect, i))
-                i--;
-        }
-        Widgets.EndScrollView();
-
-        Rect addButtonRect = new(inRect.x, inRect.yMax - ELEMENT_HEIGHT, inRect.width, ELEMENT_HEIGHT);
-        if (Widgets.ButtonText(addButtonRect, "+"))
             Find.WindowStack.Add(new Dialog_GeneConfig(AddGene));
     }
 

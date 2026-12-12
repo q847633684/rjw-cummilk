@@ -139,8 +139,6 @@ public static class EMDefOf
     public static MentalStateDef EM_UncontrolledVent;
     public static MentalStateDef EM_RefuseMilking;
 
-    // EM_Defaults 不参与 DefOf 绑定，避免 Def 未加载时启动崩溃；使用处通过 GetNamedSilentFail 获取
-
     // 管道系统（VE Framework 可选）；未装 VEF 时 Def 不加载，须 MayRequire 避免启动红字
     [MayRequire("oskarpotocki.vanillafactionsexpanded.core")]
     public static DesignationCategoryDef EM_PipeNetworks;

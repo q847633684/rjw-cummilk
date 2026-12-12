@@ -275,10 +275,9 @@ internal partial class EqualMilkingSettings : ModSettings
     /// <summary>3.3 动物差异化：种族对催乳药物进水倍率，未配置则 1。</summary>
     internal static float GetRaceDrugDeltaSMultiplier(Pawn pawn)
     {
-        if (pawn?.def?.defName == null || raceDrugDeltaSMultiplierDefNames == null || raceDrugDeltaSMultiplierValues == null) return 1f;
-        int i = raceDrugDeltaSMultiplierDefNames.IndexOf(pawn.def.defName);
-        if (i < 0 || i >= raceDrugDeltaSMultiplierValues.Count) return 1f;
-        return Mathf.Clamp(raceDrugDeltaSMultiplierValues[i], 0.1f, 3f);
+        if (pawn?.def?.defName == null || raceDrugDeltaSMultiplierByDefName == null) return 1f;
+        if (!raceDrugDeltaSMultiplierByDefName.TryGetValue(pawn.def.defName, out float value)) return 1f;
+        return Mathf.Clamp(value, 0.1f, 3f);
     }
 
     internal static float GetProlactinTolerance(Pawn pawn)

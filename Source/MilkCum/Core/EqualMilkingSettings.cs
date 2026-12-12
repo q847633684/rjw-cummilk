@@ -131,11 +131,6 @@ internal partial class EqualMilkingSettings : ModSettings
         float logistic = 1f / (1f + Mathf.Exp(k * (P - pc)));
         return fMin + (1f - fMin) * logistic;
     }
-    /// <summary>激素饱和不再改 drive。保留函数供旧调用，直接返回传入值。</summary>
-    public static float GetEffectiveDrive(float L)
-    {
-        return L;
-    }
     // 挤奶工作：是否优先选择满度更高的目标（殖民者会先挤更满的）
     public static bool aiPreferHighFullnessTargets = true;
     // 种族覆盖：白名单（defName 在此列表中视为可产奶）、黑名单（defName 在此列表中视为不可产奶）
@@ -203,8 +198,7 @@ internal partial class EqualMilkingSettings : ModSettings
     public enum PlaystylePreset : byte { None = 0, Simple = 1, Realistic = 2, Ranch = 3 }
     public static PlaystylePreset selectedPlaystylePreset = PlaystylePreset.Simple;
     // 3.3 动物差异化：种族 defName 对应药物进水倍率（未列出的种族为 1）。与参数联动表一致。
-    public static List<string> raceDrugDeltaSMultiplierDefNames = new();
-    public static List<float> raceDrugDeltaSMultiplierValues = new();
+    public static Dictionary<string, float> raceDrugDeltaSMultiplierByDefName = new();
     // Cumpilation：真实存储是 Cumpilation.Settings / Leaking.Settings 的字段（外部模组按字段写入）。
     public static bool Cumpilation_EnableCumflation { get => Cumpilation.Settings.EnableCumflation; set => Cumpilation.Settings.EnableCumflation = value; }
     public static float Cumpilation_GlobalCumflationModifier { get => Cumpilation.Settings.GlobalCumflationModifier; set => Cumpilation.Settings.GlobalCumflationModifier = value; }
@@ -325,13 +319,8 @@ internal partial class EqualMilkingSettings : ModSettings
         Scribe_Values.Look(ref milkQualityProtectionFactor, "EM.MilkQualityProtectionFactor", 0.5f);
         Scribe_Values.Look(ref enableFullPoolLetter, "EM.EnableFullPoolLetter", true);
         Scribe_Values.Look(ref selectedPlaystylePreset, "EM.SelectedPlaystylePreset", PlaystylePreset.Simple);
-        Scribe_Collections.Look(ref raceDrugDeltaSMultiplierDefNames, "EM.RaceDrugDeltaSMultiplierDefNames", LookMode.Value);
-        Scribe_Collections.Look(ref raceDrugDeltaSMultiplierValues, "EM.RaceDrugDeltaSMultiplierValues", LookMode.Value);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit)
-        {
-            raceDrugDeltaSMultiplierDefNames ??= new List<string>();
-            raceDrugDeltaSMultiplierValues ??= new List<float>();
-        }
+        Scribe_Collections.Look(ref raceDrugDeltaSMultiplierByDefName, "EM.RaceDrugDeltaSMultiplierByDefName", LookMode.Value, LookMode.Value);
+        raceDrugDeltaSMultiplierByDefName ??= new Dictionary<string, float>();
         Scribe_Values.Look(ref Cumpilation.Settings.EnableCumflation, "Cumpilation.EnableCumflation", true);
         Scribe_Values.Look(ref Cumpilation.Settings.GlobalCumflationModifier, "Cumpilation.GlobalCumflationModifier", 1.0f);
         Scribe_Values.Look(ref Cumpilation.Settings.EnableStuffing, "Cumpilation.EnableStuffing", true);
@@ -387,24 +376,6 @@ internal partial class EqualMilkingSettings : ModSettings
         namesToProducts ??= new Dictionary<string, RaceMilkType>();
         productsToTags ??= new Dictionary<string, MilkTag>();
     }
-    /// <summary>建议 22：从 EqualMilkingDefaultsDef 加载关键默认值到当前设置；若 XML 未加载则使用内置默认值（其他 mod 可 patch GetBuiltinDefaults）。</summary>
-    public static void ApplyDefaultsFromDef()
-    {
-        var def = DefDatabase<EqualMilkingDefaultsDef>.GetNamedSilentFail("EM_Defaults") ?? EqualMilkingDefaultsDef.GetBuiltinDefaults();
-        if (def == null) return;
-        baselineMilkDurationDays = def.baselineMilkDurationDays;
-        birthInducedMilkDurationDays = def.birthInducedMilkDurationDays;
-        allowMastitis = def.allowMastitis;
-        mastitisBaseMtbDays = def.mastitisBaseMtbDays;
-        overFullnessRiskMultiplier = def.overFullnessRiskMultiplier;
-        hygieneRiskMultiplier = def.hygieneRiskMultiplier;
-        allowToleranceAffectMilk = def.allowToleranceAffectMilk;
-        toleranceFlowImpactExponent = def.toleranceFlowImpactExponent;
-        overflowFilthDefName = def.overflowFilthDefName ?? "Filth_Vomit";
-        aiPreferHighFullnessTargets = def.aiPreferHighFullnessTargets;
-        defaultFlowMultiplierForHumanlike = def.defaultFlowMultiplierForHumanlike;
-    }
-
     /// <summary>写实预设（标准、硬核也会把预设记成写实）：泌乳生育走原版 5%。简单和牧场用滑块。</summary>
     internal static bool LactationFertilityUsesVanillaFactor =>
         selectedPlaystylePreset == PlaystylePreset.Realistic;

@@ -106,7 +106,7 @@ public partial class CompEquallyMilkable : CompMilkable
     }
 
     /// <summary>同对（或单侧）按满度扣减；返回剩余未扣量。</summary>
-    float DrainPairEntries(IReadOnlyList<BreastPoolEntry> list, float remaining, List<string> drainedKeys, Dictionary<string, float> drainedAmounts, bool countAsEmptying = true)
+    float DrainPairEntries(IReadOnlyList<BreastPoolEntry> list, float remaining, List<string> drainedKeys, Dictionary<string, float> drainedAmounts, bool recordSessionDrain = true)
     {
         if (list == null || list.Count == 0 || remaining <= 0f) return remaining;
         if (list.Count == 2)
@@ -133,7 +133,7 @@ public partial class CompEquallyMilkable : CompMilkable
             {
                 breastFullness[firstKey] = Mathf.Max(0f, firstF - take1);
                 RecordDrain(firstKey, take1, drainedKeys, drainedAmounts);
-                if (countAsEmptying) RecordSessionDrain(firstKey, take1);
+                if (recordSessionDrain) RecordSessionDrain(firstKey, take1);
                 remaining -= take1;
             }
             if (remaining > 0f && secondF > 0f)
@@ -141,7 +141,7 @@ public partial class CompEquallyMilkable : CompMilkable
                 float take2 = Mathf.Min(remaining, secondF);
                 breastFullness[secondKey] = Mathf.Max(0f, secondF - take2);
                 RecordDrain(secondKey, take2, drainedKeys, drainedAmounts);
-                if (countAsEmptying) RecordSessionDrain(secondKey, take2);
+                if (recordSessionDrain) RecordSessionDrain(secondKey, take2);
                 remaining -= take2;
             }
             return remaining;
@@ -156,7 +156,7 @@ public partial class CompEquallyMilkable : CompMilkable
             {
                 breastFullness[e.Key] = Mathf.Max(0f, f - take);
                 RecordDrain(e.Key, take, drainedKeys, drainedAmounts);
-                if (countAsEmptying) RecordSessionDrain(e.Key, take);
+                if (recordSessionDrain) RecordSessionDrain(e.Key, take);
                 remaining -= take;
             }
         }

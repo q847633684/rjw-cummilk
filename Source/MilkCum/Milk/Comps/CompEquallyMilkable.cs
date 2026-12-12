@@ -108,7 +108,6 @@ public partial class CompEquallyMilkable : CompMilkable
     internal Dictionary<string, float> sessionDrainAmounts;
     /// <summary>战乱应激 0~1。</summary>
     public float combatStress;
-    public bool lastGatherWasGentle;
     /// <summary>Batch 2：上次伴侣陪护 tick。</summary>
     public int lastSocialComfortTick = -1;
     /// <summary>Batch 2：上次乳腺照护 tick。</summary>
@@ -154,7 +153,6 @@ public partial class CompEquallyMilkable : CompMilkable
         Scribe_Collections.Look(ref hardEngorgeDayAccumBySide, "EM.HardEngorgeDayAccumBySide", LookMode.Value, LookMode.Value);
         Scribe_Collections.Look(ref lastGatherGentleBySide, "EM.LastGatherGentleBySide", LookMode.Value, LookMode.Value);
         Scribe_Values.Look(ref combatStress, "EM.CombatStress", 0f);
-        Scribe_Values.Look(ref lastGatherWasGentle, "EM.LastGatherWasGentle", false);
         Scribe_Values.Look(ref lastSocialComfortTick, "EM.LastSocialComfortTick", -1);
         Scribe_Values.Look(ref lastBreastCareTick, "EM.LastBreastCareTick", -1);
         Scribe_Values.Look(ref nursingBondPoints, "EM.NursingBondPoints", 0);
@@ -288,6 +286,37 @@ public partial class CompEquallyMilkable : CompMilkable
         undrainedDayAccum = undrained / entries.Count;
         gentleReliefDayAccum = gentle / entries.Count;
         hardEngorgeDayAccum = hard / entries.Count;
+        PruneStaleSideKeys(entries);
+    }
+
+    void PruneStaleSideKeys(IReadOnlyList<BreastPoolEntry> entries)
+    {
+        var keep = new HashSet<string>();
+        for (int i = 0; i < entries.Count; i++)
+        {
+            if (!string.IsNullOrEmpty(entries[i].Key))
+                keep.Add(entries[i].Key);
+        }
+        PruneSideMap(weaningFactorBySide, keep);
+        PruneSideMap(undrainedDayAccumBySide, keep);
+        PruneSideMap(gentleReliefDayAccumBySide, keep);
+        PruneSideMap(hardEngorgeDayAccumBySide, keep);
+        PruneSideMap(lastGatherGentleBySide, keep);
+    }
+
+    static void PruneSideMap(Dictionary<string, float> map, HashSet<string> keep)
+    {
+        if (map == null || map.Count == 0) return;
+        List<string> drop = null;
+        foreach (var kv in map)
+        {
+            if (keep.Contains(kv.Key)) continue;
+            drop ??= new List<string>();
+            drop.Add(kv.Key);
+        }
+        if (drop == null) return;
+        for (int i = 0; i < drop.Count; i++)
+            map.Remove(drop[i]);
     }
 
     /// <summary>最近任意排奶 tick；供 ThoughtWorker_LongTimeNotMilked。</summary>

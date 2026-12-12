@@ -8,7 +8,7 @@ using Verse.Sound;
 namespace MilkCum.UI;
 
 /// <summary>
-/// 设置窗共用绘制：图标主 Tab、芯片子导航、可搜索 Listing 行。风格对齐 RJW（搜索 + 一行一项 + Tooltip）。
+/// 设置窗共用绘制：图标主 Tab、芯片子导航、Listing 行。风格对齐 RJW（一行一项 + Tooltip）。
 /// 见 记忆库/要点.md。
 /// </summary>
 public static class SettingsUi
@@ -19,34 +19,6 @@ public static class SettingsUi
     public const float PanePad = 6f;
     const float TabIcon = 18f;
     const float NarrowTabW = 88f;
-
-    public static bool Matches(QuickSearchFilter filter, params string[] texts)
-    {
-        if (filter == null || !filter.Active)
-            return true;
-        foreach (string t in texts)
-        {
-            if (string.IsNullOrEmpty(t))
-                continue;
-            if (filter.Matches(t))
-                return true;
-        }
-        return false;
-    }
-
-    public static bool MatchesKeys(QuickSearchFilter filter, params string[] translateKeys)
-    {
-        if (filter == null || !filter.Active)
-            return true;
-        foreach (string key in translateKeys)
-        {
-            if (string.IsNullOrEmpty(key))
-                continue;
-            if (Matches(filter, key.Translate()))
-                return true;
-        }
-        return false;
-    }
 
     /// <summary>等宽图标 Tab。窄宽度时仅图标 + 悬停显示文字，避免 LabelFit 挤成省略号墙。</summary>
     public static void DrawIconTabs(Rect inRect, IReadOnlyList<SettingsTabSpec> tabs, ref int selected)
@@ -191,42 +163,23 @@ public static class SettingsUi
         list.Gap(2f);
     }
 
-    /// <summary>内容区顶部短标题（非 Listing），长说明进悬停。</summary>
-    public static float DrawPaneTitle(Rect rect, string titleKey, string tipKey = null)
+    public static void Checkbox(Listing_Standard list, string labelKey, ref bool value, string tipKey = null)
     {
-        const float h = 22f;
-        Rect r = new(rect.x, rect.y, rect.width, h);
-        GUI.color = new Color(0.75f, 0.75f, 0.75f);
-        Widgets.Label(r, titleKey.Translate());
-        GUI.color = Color.white;
-        if (!string.IsNullOrEmpty(tipKey))
-            TooltipHandler.TipRegion(r, tipKey.Translate());
-        return h;
-    }
-
-    public static bool Checkbox(Listing_Standard list, QuickSearchFilter filter, string labelKey, ref bool value, string tipKey = null)
-    {
-        if (!MatchesKeys(filter, labelKey, tipKey))
-            return false;
         Rect r = list.GetRect(Row);
         Widgets.CheckboxLabeled(r, labelKey.Translate(), ref value, false);
         if (!string.IsNullOrEmpty(tipKey))
             TooltipHandler.TipRegion(r, tipKey.Translate());
         list.Gap(1f);
-        return true;
     }
 
-    public static bool Slider(Listing_Standard list, QuickSearchFilter filter, string labelKey, ref float value, FloatRange range, float roundTo, string tipKey = null, Func<float, string> labelFmt = null)
+    public static void Slider(Listing_Standard list, string labelKey, ref float value, FloatRange range, float roundTo, string tipKey = null, Func<float, string> labelFmt = null)
     {
-        if (!MatchesKeys(filter, labelKey, tipKey))
-            return false;
         string label = labelFmt != null ? labelFmt(value) : labelKey.Translate(value);
         Rect r = list.GetRect(Row);
         Widgets.HorizontalSlider(r, ref value, range, label, roundTo);
         if (!string.IsNullOrEmpty(tipKey))
             TooltipHandler.TipRegion(r, tipKey.Translate());
         list.Gap(1f);
-        return true;
     }
 
     static readonly Dictionary<string, Texture2D> iconCache = new();
