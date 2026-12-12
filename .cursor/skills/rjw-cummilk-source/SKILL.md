@@ -7,6 +7,10 @@ description: Apply rjw-cummilk (Equal Milking) C# source conventions when editin
 
 在编辑 rjw-cummilk 的 `Source/` 下 C# 代码时，按下列规范检查与实现。
 
+## 0. 先找入口
+
+改代码前先打开 `记忆库/要点.md` 的「代码位置」表，按要改的行为进入对应文件。公式仍看 `记忆库/逻辑.md`。改了 `Milk/Data` 里的纯计算后，运行 `dotnet test Source/MilkCum.Tests/MilkCum.Tests.csproj -c 1.7`。
+
 ## 1. 命名空间与目录
 
 - **命名空间**与文件夹一一对应，使用 **file-scoped namespace**（`namespace X;`，无花括号包裹）。
@@ -57,6 +61,7 @@ description: Apply rjw-cummilk (Equal Milking) C# source conventions when editin
 - [ ] Keyed EN/ZH 同步；ACI 键前缀勿误改成 `MilkCum.ACI.`
 - [ ] Harmony 只经 Bootstrap；SelfCheck 覆盖新反射目标
 - [ ] `dotnet build Source/MilkCum.sln -c 1.7` 零警告
+- [ ] 改了纯计算后，`dotnet test Source/MilkCum.Tests/MilkCum.Tests.csproj -c 1.7` 通过
 
 ## 补充参考
 
