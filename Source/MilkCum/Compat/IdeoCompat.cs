@@ -1,13 +1,14 @@
 using System.Linq;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
 
-namespace MilkCum.Milk.Helpers;
+namespace MilkCum.Compat;
 
 /// <summary>Ideology 软读 precept / 角色（无硬依赖 Issue 流程之外的 API）。</summary>
-public static class IdeoIntegration
+public static class IdeoCompat
 {
 	public static bool HasPrecept(Pawn pawn, string preceptDefName)
 	{

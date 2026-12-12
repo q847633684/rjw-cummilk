@@ -8,6 +8,7 @@ using UnityEngine;
 using Verse;
 using Verse.AI;
 using Verse.Sound;
+using MilkCum.Compat;
 
 namespace MilkCum.Milk.Jobs;
 public class JobDriver_EquallyMilk : JobDriver_Milk
@@ -117,7 +118,7 @@ public class JobDriver_EquallyMilk : JobDriver_Milk
             Pawn actor = wait.actor;
             actor.skills?.Learn(SkillDefOf.Animals, 0.13f);
             if (Target != null && Target.IsHashIntervalTick(60))
-                PrivacyPleaseIntegration.CheckMilkingPrivacy(Target);
+                PrivacyPleaseCompat.CheckMilkingPrivacy(Target);
             if (MilkBuilding != null && !MilkBuilding.IsPoweredOrManual)
             {
                 actor.jobs.EndCurrentJob(JobCondition.Incompletable);

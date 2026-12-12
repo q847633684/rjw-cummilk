@@ -8,20 +8,20 @@ using RimWorld;
 using Verse;
 using Verse.AI;
 
-namespace MilkCum.Integrations;
+namespace MilkCum.Compat;
 
 /// <summary>
 /// Vanilla Milk Expanded 软桥：不引用 Building_Milk.dll，按类型名挂补丁。
 /// 审查 3.2：旧 EqualMilking_VME_HarmonyPatch.dll 依赖已更名的 EqualMilking 程序集，已失效。
 /// </summary>
 [StaticConstructorOnStartup]
-internal static class VmeBridge
+internal static class VmeCompat
 {
 	// LoadFolders / About 用大写；ModsConfig 通常不区分大小写，双检更稳（复审 N6）
 	const string VmePackageId = "DRILLEDHEAD.MILKEXPANDED";
 	const string VmePackageIdLower = "drilledhead.milkexpanded";
 
-	static VmeBridge()
+	static VmeCompat()
 	{
 		if (!ModsConfig.IsActive(VmePackageId) && !ModsConfig.IsActive(VmePackageIdLower))
 			return;
@@ -64,7 +64,7 @@ internal static class VmeBridge
 			return;
 		}
 		harmony.Patch(getter,
-			prefix: new HarmonyMethod(typeof(VmeBridge), nameof(AssigningCandidates_Prefix)));
+			prefix: new HarmonyMethod(typeof(VmeCompat), nameof(AssigningCandidates_Prefix)));
 	}
 
 	static void PatchLayMilk(Harmony harmony)
@@ -82,7 +82,7 @@ internal static class VmeBridge
 			return;
 		}
 		harmony.Patch(tryGive,
-			prefix: new HarmonyMethod(typeof(VmeBridge), nameof(TryGiveJob_Prefix)));
+			prefix: new HarmonyMethod(typeof(VmeCompat), nameof(TryGiveJob_Prefix)));
 	}
 
 	/// <summary>奶箱候选人：非人形床 → 本殖民地可挤且在泌乳的单位。</summary>

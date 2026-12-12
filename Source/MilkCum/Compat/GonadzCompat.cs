@@ -5,13 +5,13 @@ using MilkCum.Core;
 using UnityEngine;
 using Verse;
 
-namespace MilkCum.Milk.Helpers;
+namespace MilkCum.Compat;
 
 /// <summary>
 /// Gonadz Reloaded 软桥：仅雌激素微调流速（生殖内分泌轴，非部位错挂）。
 /// 不注册肚胀体积（肚 ≠ 乳）。分娩仍走 RJW PostBirth。
 /// </summary>
-public static class GonadzIntegration
+public static class GonadzCompat
 {
 	static bool _triedResolve;
 	static MethodInfo _calcEstrogen;

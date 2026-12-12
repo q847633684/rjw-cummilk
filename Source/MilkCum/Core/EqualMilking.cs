@@ -8,6 +8,7 @@ using MilkCum.Milk.HarmonyPatches;
 using MilkCum.Milk.Jobs;
 using MilkCum.Milk.Givers;
 using MilkCum.Milk.Comps;
+using MilkCum.Compat;
 
 namespace MilkCum.Core;
 
@@ -38,10 +39,10 @@ public static class EqualMilking
         foreach (Type type in types)
         {
             if (type == null) continue;
-            // RJW / 可选联动有各自的 ApplyPatches；VmeBridge 自挂
+            // RJW 有独立 ApplyPatches；Compat 里带 [HarmonyPatch] 的（如 VanillaChildcareCompat）走这里，
+            // VmeCompat / MenstruationCompat 无类级属性，靠 StaticConstructor 或下方 ApplyPatches 自挂
             string ns = type.Namespace ?? "";
-            if (ns == "MilkCum.RJW" || ns.StartsWith("MilkCum.RJW.")
-                || ns == "MilkCum.Integrations" || ns.StartsWith("MilkCum.Integrations."))
+            if (ns == "MilkCum.RJW" || ns.StartsWith("MilkCum.RJW."))
                 continue;
             // ACI C# 编进主 DLL，但 XML 仅 Biotech 加载；无 Biotech 时跳过 ACI / RJW 血统补丁
             if (!ModsConfig.BiotechActive
@@ -84,7 +85,7 @@ public static class EqualMilking
         {
             Log.Error($"[MilkCum] CumpilationIntegration.ApplyPatches failed (mod continues): {ex.Message}");
         }
-        MenstruationFluidsIntegration.ApplyPatches(EqualMilkingMod.Harmony);
+        MenstruationCompat.ApplyPatches(EqualMilkingMod.Harmony);
         PackageIdAliasPatch.WarnIfRealCumpilationPresent();
         HarmonyPatchSelfCheck.RunCore(EqualMilkingMod.Harmony);
     }

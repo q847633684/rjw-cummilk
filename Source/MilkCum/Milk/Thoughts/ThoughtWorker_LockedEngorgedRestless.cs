@@ -3,6 +3,7 @@ using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
 using RimWorld;
 using Verse;
+using MilkCum.Compat;
 
 namespace MilkCum.Milk.Thoughts;
 
@@ -12,7 +13,7 @@ public class ThoughtWorker_LockedEngorgedRestless : ThoughtWorker
 	protected override ThoughtState CurrentStateInternal(Pawn p)
 	{
 		if (p?.RaceProps?.Humanlike != true) return false;
-		if (DubsBadHygieneIntegration.IsPawnInHotSpring(p)) return false;
+		if (DubsBadHygieneCompat.IsPawnInHotSpring(p)) return false;
 		if (RjwBondageHelper.IsBreastChastityLocked(p))
 		{
 			var milk = p.CompEquallyMilkable();

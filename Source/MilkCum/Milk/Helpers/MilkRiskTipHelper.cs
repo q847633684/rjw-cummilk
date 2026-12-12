@@ -5,6 +5,7 @@ using MilkCum.Milk.Comps;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using MilkCum.Compat;
 
 namespace MilkCum.Milk.Helpers;
 
@@ -20,7 +21,7 @@ public static class MilkRiskTipHelper
 	}
 
 	public static float GetHygieneRisk(Pawn pawn) =>
-		pawn == null ? 0f : DubsBadHygieneIntegration.GetHygieneRiskFactorForMastitis(pawn);
+		pawn == null ? 0f : DubsBadHygieneCompat.GetHygieneRiskFactorForMastitis(pawn);
 
 	public static bool HasBreastInjury(Pawn pawn) =>
 		CompEquallyMilkable.HasTorsoOrBreastInjury(pawn);

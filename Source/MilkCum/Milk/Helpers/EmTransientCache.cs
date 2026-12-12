@@ -4,6 +4,7 @@ using MilkCum.Milk.Givers;
 using MilkCum.RJW;
 using MilkCum.UI;
 using Verse;
+using MilkCum.Compat;
 
 namespace MilkCum.Milk.Helpers;
 
@@ -24,7 +25,7 @@ public static class EmTransientCache
 		RjwBondageHelper.PruneTransientCaches(now);
 		ExtensionHelper.PruneLactatingStateCache(now);
 		RJWLustIntegration.PruneTransientCaches(now);
-		DubsBadHygieneIntegration.PruneTransientCaches(now);
+		DubsBadHygieneCompat.PruneTransientCaches(now);
 	}
 
 	/// <summary>新开局 / 读档：清空全部会话静态表，防止跨档串 tick 或残留 Pawn/Map 引用。</summary>
@@ -36,7 +37,7 @@ public static class EmTransientCache
 		JobGiver_StealMilk.ClearTransientCaches();
 		RjwBondageHelper.ClearTransientCaches();
 		RJWLustIntegration.ClearTransientCaches();
-		DubsBadHygieneIntegration.ClearTransientCaches();
+		DubsBadHygieneCompat.ClearTransientCaches();
 		FilthProducerRegistry.Clear();
 		Alert_FluidMultiplier.Culprits.Clear();
 		PawnColumnWorker_ProducerRestrictions.ClearTransientCaches();

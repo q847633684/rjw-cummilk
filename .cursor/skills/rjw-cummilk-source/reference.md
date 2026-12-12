@@ -6,6 +6,7 @@
 |------------------|----------|
 | MilkCum/Core | MilkCum.Core |
 | MilkCum/UI | MilkCum.UI |
+| MilkCum/Compat | MilkCum.Compat |
 | MilkCum/Milk/Comps | MilkCum.Milk.Comps |
 | MilkCum/Milk/Data | MilkCum.Milk.Data |
 | MilkCum/Milk/Givers | MilkCum.Milk.Givers |

@@ -4,10 +4,10 @@ using HarmonyLib;
 using MilkCum.Core;
 using Verse;
 
-namespace MilkCum.Milk.Helpers;
+namespace MilkCum.Compat;
 
 /// <summary>Privacy Please 软联动：挤奶/哺乳进行中按半径触发 PrivacyCheckForPawn。</summary>
-public static class PrivacyPleaseIntegration
+public static class PrivacyPleaseCompat
 {
 	static bool _resolved;
 	static MethodInfo _privacyCheck;

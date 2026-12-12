@@ -5,10 +5,10 @@ using HarmonyLib;
 using MilkCum.Core;
 using Verse;
 
-namespace MilkCum.Milk.Helpers;
+namespace MilkCum.Compat;
 
 /// <summary>RJW Quirks：恋乳相关 quirk 时心情倍率只读（挤奶/吸奶 Thought 强度）。</summary>
-public static class QuirksIntegration
+public static class QuirksCompat
 {
 	static bool _resolved;
 	static MethodInfo _hasQuirk;
@@ -45,7 +45,7 @@ public static class QuirksIntegration
 		}
 		catch (Exception e)
 		{
-			Log.WarningOnce($"[MilkCum] QuirksIntegration.HasLactationQuirk failed: {e.Message}", 0x4D434606);
+			Log.WarningOnce($"[MilkCum] QuirksCompat.HasLactationQuirk failed: {e.Message}", 0x4D434606);
 		}
 		return false;
 	}

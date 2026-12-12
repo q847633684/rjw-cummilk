@@ -10,6 +10,7 @@ using System.Text;
 using System.Collections.Generic;
 using System.Linq;
 using rjw;
+using MilkCum.Compat;
 
 public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
 {
@@ -170,7 +171,7 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         float gamma = Mathf.Max(0f, EqualMilkingSettings.inflammationGamma);
         float rho = Mathf.Max(0.001f, EqualMilkingSettings.inflammationRho);
         float injury = CompEquallyMilkable != null && CompEquallyMilkable.HasTorsoOrBreastInjury(Pawn) ? 1f : 0f;
-        float badHygiene = Pawn != null ? DubsBadHygieneIntegration.GetHygieneRiskFactorForMastitis(Pawn) : 0f;
+        float badHygiene = Pawn != null ? DubsBadHygieneCompat.GetHygieneRiskFactorForMastitis(Pawn) : 0f;
         // 满池压力：池满一段时间未挤才开闸；未满或刚满时只靠伤/卫生推 I，且 ρ 仍可恢复
         float pressureTerm = ticksFullPool >= MilkRiskTipHelper.LongFullTicksThreshold
             ? alpha * P * P

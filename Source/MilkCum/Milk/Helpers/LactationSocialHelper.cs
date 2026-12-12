@@ -7,6 +7,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.AI;
+using MilkCum.Compat;
 
 namespace MilkCum.Milk.Helpers;
 
@@ -158,7 +159,7 @@ public static class LactationSocialHelper
 		if (p?.story?.traits == null) return false;
 		TraitDef masochist = DefDatabase<TraitDef>.GetNamedSilentFail("Masochist");
 		if (masochist != null && p.story.traits.HasTrait(masochist)) return true;
-		return IdeoIntegration.HasPrecept(p, "EM_Milking_RanchUtility");
+		return IdeoCompat.HasPrecept(p, "EM_Milking_RanchUtility");
 	}
 
 	public static bool IndustrialLowersLivestockThreshold(Pawn p)
@@ -417,8 +418,8 @@ public static class LactationSocialHelper
 	public static bool TryMilkEthicsAwkward(Pawn producer, Pawn other, bool isSuckle)
 	{
 		if (!Enabled || producer == null || other == null || producer == other) return false;
-		if (IdeoIntegration.HasPrecept(producer, "EM_Milking_RanchUtility")
-			|| IdeoIntegration.HasPrecept(other, "EM_Milking_RanchUtility"))
+		if (IdeoCompat.HasPrecept(producer, "EM_Milking_RanchUtility")
+			|| IdeoCompat.HasPrecept(other, "EM_Milking_RanchUtility"))
 			return false;
 		if (LovePartnerRelationUtility.LovePartnerRelationExists(producer, other))
 			return false;

@@ -6,6 +6,7 @@ using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
 using Verse.AI;
+using MilkCum.Compat;
 
 namespace MilkCum.Milk.Givers;
 
@@ -81,6 +82,6 @@ public class JobGiver_StealMilk : ThinkNode_JobGiver
 		TraitDef gourmand = DefDatabase<TraitDef>.GetNamedSilentFail("Gourmand");
 		if (gourmand != null && p.story?.traits?.HasTrait(gourmand) == true) return true;
 		if (p.needs?.food != null && p.needs.food.CurLevelPercentage < 0.2f) return true;
-		return QuirksIntegration.HasLactationQuirk(p);
+		return QuirksCompat.HasLactationQuirk(p);
 	}
 }

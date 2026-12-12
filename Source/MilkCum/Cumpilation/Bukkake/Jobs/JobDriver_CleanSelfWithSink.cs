@@ -98,7 +98,7 @@ namespace Cumpilation.Bukkake
                 try
                 {
                     GatheringUtility.AddFluidToSink(splashItems.Item1, splashItems.Item2, FluidSink);
-                    MilkCum.Milk.Helpers.DubsBadHygieneIntegration.TryPushSewageToBuilding(FluidSink, UnityEngine.Mathf.Max(0.5f, splashItems.Item2));
+                    MilkCum.Compat.DubsBadHygieneCompat.TryPushSewageToBuilding(FluidSink, UnityEngine.Mathf.Max(0.5f, splashItems.Item2));
                 }
                 finally
                 {

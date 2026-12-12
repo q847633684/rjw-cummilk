@@ -8,6 +8,7 @@ using RimWorld;
 using rjw;
 using UnityEngine;
 using Verse;
+using MilkCum.Compat;
 
 namespace MilkCum.Milk.Comps;
 
@@ -280,11 +281,11 @@ public partial class CompEquallyMilkable : CompMilkable
         LactationPhysiologyHelper.Tick(this, deltaTicks);
         float basePerDay = drive * Mathf.Max(0f, hungerFactor)
             * Pawn.GetMilkFlowMultiplierFromGenes()
-            * MenstruationIntegration.GetFlowMultiplier(Pawn)
-            * GonadzIntegration.GetEstrogenFlowMultiplier(Pawn)
+            * MenstruationCompat.GetFlowMultiplier(Pawn)
+            * GonadzCompat.GetEstrogenFlowMultiplier(Pawn)
             * EqualMilkingSettings.defaultFlowMultiplierForHumanlike
             * LactationPhysiologyHelper.GetFlowMultiplier(Pawn, this)
-            * DubsBadHygieneIntegration.GetThirstFlowMultiplier(Pawn);
+            * DubsBadHygieneCompat.GetThirstFlowMultiplier(Pawn);
         entries ??= Pawn.GetBreastPoolEntries();
         if (adaptMult < 0f)
         {
@@ -390,9 +391,9 @@ public partial class CompEquallyMilkable : CompMilkable
         SyncLeftRightFromBreastFullness(entries);
         float actualProduced = Mathf.Max(0f, (leftFullness + rightFullness) - beforePoolTotal) + overflowTotal;
         if (actualProduced > 0f)
-            DubsBadHygieneIntegration.ConsumeThirstForMilkProduction(Pawn, actualProduced);
+            DubsBadHygieneCompat.ConsumeThirstForMilkProduction(Pawn, actualProduced);
         if (overflowTotal > 0f)
-            DubsBadHygieneIntegration.ApplyFluidHygienePenalty(Pawn, 0.02f);
+            DubsBadHygieneCompat.ApplyFluidHygienePenalty(Pawn, 0.02f);
         var pool = new LactationPoolState();
         pool.SetFrom(leftFullness, rightFullness, ticksFullPool);
         // 舒适满 95%×maxFullness（含适应）；撑大硬顶另见 IsPoolFullForNutrition

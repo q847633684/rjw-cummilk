@@ -2,10 +2,10 @@ using HarmonyLib;
 using Verse;
 using Verse.AI;
 using RimWorld;
-namespace MilkCum.Milk.HarmonyPatches;
+namespace MilkCum.Compat;
 
 [HarmonyPatch]
-public static class WorkGiverPatches
+public static class VanillaChildcareCompat
 {
     /// <summary>
     /// Childcare-capable mech/animal don't play with themselves as babies

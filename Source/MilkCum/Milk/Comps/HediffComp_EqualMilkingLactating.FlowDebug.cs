@@ -10,6 +10,7 @@ using System.Text;
 using System.Collections.Generic;
 using System.Linq;
 using rjw;
+using MilkCum.Compat;
 
 public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
 {
@@ -42,8 +43,8 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         r.Conditions = Pawn.GetMilkFlowMultiplierFromConditions();
         r.Genes = Pawn.GetMilkFlowMultiplierFromGenes();
         r.Setting = EqualMilkingSettings.defaultFlowMultiplierForHumanlike;
-        r.Menstruation = MenstruationIntegration.GetFlowMultiplier(Pawn);
-        r.Gonadz = GonadzIntegration.GetEstrogenFlowMultiplier(Pawn);
+        r.Menstruation = MenstruationCompat.GetFlowMultiplier(Pawn);
+        r.Gonadz = GonadzCompat.GetEstrogenFlowMultiplier(Pawn);
         float flowLeftMult = Pawn.GetMilkFlowMultiplierFromRJW_Left();
         float flowRightMult = Pawn.GetMilkFlowMultiplierFromRJW_Right();
         r.RjwSum = flowLeftMult + flowRightMult;
@@ -211,7 +212,7 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
             }
             if (Pawn?.RaceProps?.Humanlike == true)
             {
-                float hygieneRisk = DubsBadHygieneIntegration.GetHygieneRiskFactorForMastitis(Pawn);
+                float hygieneRisk = DubsBadHygieneCompat.GetHygieneRiskFactorForMastitis(Pawn);
                 stringBuilder.AppendLine("hygieneRisk(mastitis): " + hygieneRisk.ToString("F2"));
             }
         }

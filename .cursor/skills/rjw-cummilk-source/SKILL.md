@@ -10,13 +10,14 @@ description: Apply rjw-cummilk (Equal Milking) C# source conventions when editin
 ## 1. 命名空间与目录
 
 - **命名空间**与文件夹一一对应，使用 **file-scoped namespace**（`namespace X;`，无花括号包裹）。
-- 映射：`Source/MilkCum/Core` → `MilkCum.Core`；`Source/MilkCum/UI` → `MilkCum.UI`；`Source/MilkCum/Milk/Comps` → `MilkCum.Milk.Comps`；`Source/MilkCum/Milk/Helpers` → `MilkCum.Milk.Helpers`；`Source/MilkCum/Milk/Data` → `MilkCum.Milk.Data`；`Source/MilkCum/Milk/Givers` → `MilkCum.Milk.Givers`；`Source/MilkCum/Milk/Jobs` → `MilkCum.Milk.Jobs`；`Source/MilkCum/Milk/Thoughts` → `MilkCum.Milk.Thoughts`；`Source/MilkCum/Milk/HarmonyPatches` → `MilkCum.Milk.HarmonyPatches`；`Source/RJW` → `MilkCum.RJW`；`Source/PipeSystem` → `MilkCum.PipeSystem`。
+- 映射：`Source/MilkCum/Core` → `MilkCum.Core`；`Source/MilkCum/UI` → `MilkCum.UI`；`Source/MilkCum/Compat` → `MilkCum.Compat`；`Source/MilkCum/Milk/Comps` → `MilkCum.Milk.Comps`；`Source/MilkCum/Milk/Helpers` → `MilkCum.Milk.Helpers`；`Source/MilkCum/Milk/Data` → `MilkCum.Milk.Data`；`Source/MilkCum/Milk/Givers` → `MilkCum.Milk.Givers`；`Source/MilkCum/Milk/Jobs` → `MilkCum.Milk.Jobs`；`Source/MilkCum/Milk/Thoughts` → `MilkCum.Milk.Thoughts`；`Source/MilkCum/Milk/HarmonyPatches` → `MilkCum.Milk.HarmonyPatches`；`Source/RJW` → `MilkCum.RJW`；`Source/PipeSystem` → `MilkCum.PipeSystem`。
 - 新增类型放在与命名空间匹配的目录下；跨模块引用用 `using MilkCum.Core;` 等，不破坏分层。
+- **外部软兼容**只放 `Source/MilkCum/Compat/<Mod>Compat.cs`（静态工具/可选 Harmony，不引用对方 DLL、不 Scribe）。XML 兼容放顶层 `Mods/`；本模大模块放 `Integrations/`。见 `记忆库/兼容.md`「目录边界」。
 
 ## 2. Def 引用
 
 - **必载的本 mod Def** 一律通过 **EMDefOf**（`MilkCum.Core.EMDefOf`）访问，例如 `EMDefOf.EM_Prolactin`、`EMDefOf.EM_ForcedBreastfeed`。新增必载 Def 时在 `EMDefOf.cs` 增加字段并保证 Defs 有同名 defName。
-- **可选集成例外**：条件加载（`Mods/` / `Integrations/`、VRE 奶、PipeSystem、Biosculpter 等）的 `EM_` Def 可用 `GetNamedSilentFail` 或 `[MayRequire]` 字段，不必进 EMDefOf。
+- **可选集成例外**：条件加载（`Mods/` 外部 XML、`Integrations/` 自带模块、PipeSystem、Biosculpter 等）的 `EM_` Def 可用 `GetNamedSilentFail` 或 `[MayRequire]` 字段，不必进 EMDefOf。
 - **原版 / 其他 mod 的 Def** 使用 `DefOf` 或 `DefDatabase<T>.GetNamed`；label/description 可用 `"Milk".DefLabel<ThingDef>()` 等（见 Lang.cs）。
 
 ## 3. 翻译与文案

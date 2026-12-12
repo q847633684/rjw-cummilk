@@ -1,6 +1,7 @@
 using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
+using MilkCum.Compat;
 
 namespace MilkCum.Milk.Thoughts;
 
@@ -11,7 +12,7 @@ public class ThoughtWorker_MilkingTaboo : ThoughtWorker
 	{
 		if (p?.Ideo == null || !ModsConfig.IdeologyActive) return ThoughtState.Inactive;
 		if (!p.IsLactating()) return ThoughtState.Inactive;
-		if (!IdeoIntegration.HasPrecept(p, "EM_Milking_Taboo")) return ThoughtState.Inactive;
+		if (!IdeoCompat.HasPrecept(p, "EM_Milking_Taboo")) return ThoughtState.Inactive;
 		return ThoughtState.ActiveAtStage(0);
 	}
 }

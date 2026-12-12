@@ -6,18 +6,19 @@ using Cumpilation.Bukkake;
 using Cumpilation.Cumflation;
 using Cumpilation.Leaking;
 using MilkCum.Core;
+using MilkCum.Milk.Helpers;
 using MilkCum.Milk.Comps;
 using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace MilkCum.Milk.Helpers;
+namespace MilkCum.Compat;
 
 /// <summary>
 /// 可选联动：Dubs Bad Hygiene。乳腺炎/炎症的「卫生」可读 DBH Hygiene Need，否则用房间清洁度。
 /// 见 记忆库/兼容.md。
 /// </summary>
-public static class DubsBadHygieneIntegration
+public static class DubsBadHygieneCompat
 {
 	public enum HygieneDataSource
 	{

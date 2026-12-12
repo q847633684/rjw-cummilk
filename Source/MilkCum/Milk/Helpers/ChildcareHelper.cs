@@ -9,6 +9,7 @@ using RimWorld.Planet;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using static RimWorld.ChildcareUtility;
+using MilkCum.Compat;
 
 namespace MilkCum.Milk.Helpers;
 
@@ -166,7 +167,7 @@ public static class ChildcareHelper
             if (now >= nextPrivacyCheck)
             {
                 nextPrivacyCheck = now + 60;
-                PrivacyPleaseIntegration.CheckMilkingPrivacy(pawn);
+                PrivacyPleaseCompat.CheckMilkingPrivacy(pawn);
             }
 
             pawn.GainComfortFromCellIfPossible(interval);
@@ -219,10 +220,10 @@ public static class ChildcareHelper
                         baby.needs?.mood?.thoughts.memories.TryGainMemory(EMDefOf.EM_NursedBy, pawn, null);
                     if (EMDefOf.EM_NursedSomeone != null)
                         pawn.needs?.mood?.thoughts.memories.TryGainMemory(EMDefOf.EM_NursedSomeone, baby, null);
-                    IdeoIntegration.NotifyConsensualNursing(pawn);
+                    IdeoCompat.NotifyConsensualNursing(pawn);
                     TryExclusiveNursingBond(pawn, baby);
                 }
-                SexperienceIntegration.LearnFromMilking(pawn, 25f);
+                SexperienceCompat.LearnFromMilking(pawn, 25f);
                 var milkComp = pawn.CompEquallyMilkable();
                 // 与挤奶盖章同口径：优先用吸奶 Drain 写入的 lastSuckleMilkQuality（已含病对封顶）
                 if (EqualMilkingSettings.enableMilkQuality)

@@ -3,6 +3,7 @@ using MilkCum.Milk.Comps;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using MilkCum.Compat;
 
 namespace MilkCum.Milk.Helpers;
 
@@ -112,7 +113,7 @@ public static class MilkQualityHelper
 				break;
 			case MilkFlavorOrigin.Alien:
 				if (EMDefOf.EM_AlienDairyEerie != null
-					&& !IdeoIntegration.HasPrecept(ingester, "EM_Milking_RanchUtility"))
+					&& !IdeoCompat.HasPrecept(ingester, "EM_Milking_RanchUtility"))
 					ingester.needs?.mood?.thoughts?.memories?.TryGainMemory(EMDefOf.EM_AlienDairyEerie);
 				break;
 		}

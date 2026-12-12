@@ -8,6 +8,7 @@ using RimWorld;
 using rjw;
 using UnityEngine;
 using Verse;
+using MilkCum.Compat;
 
 namespace MilkCum.Milk.Comps;
 
@@ -227,8 +228,8 @@ public partial class CompEquallyMilkable : CompMilkable
         {
             // 挤奶「允许」看手/机名单（自挤始终允许）；吃制品/吸奶不授予工业挤奶权
             bool allowed = doer == pawn || ExtensionHelper.IsAllowedAnyMilker(pawn, doer);
-            IdeoIntegration.NotifyMilked(pawn, doer, allowed, fullnessRatioBefore);
-            SexperienceIntegration.LearnFromMilking(doer, QuirksIntegration.HasLactationQuirk(doer) ? 55f : 40f);
+            IdeoCompat.NotifyMilked(pawn, doer, allowed, fullnessRatioBefore);
+            SexperienceCompat.LearnFromMilking(doer, QuirksCompat.HasLactationQuirk(doer) ? 55f : 40f);
             // 按侧分摊件数，各侧独立盖章（与便携泵同口径）
             EmitGatheredBySide(doer, milkingSpot, drainedAmounts, drained, num);
         }
@@ -262,7 +263,7 @@ public partial class CompEquallyMilkable : CompMilkable
         }
         // RJW Menstruation：挤奶推进乳头进度（替代对方旧 MilkModule）
         if (pawn != null)
-            MenstruationIntegration.NotifyGathered(pawn, doer == pawn ? 1f : 0.7f);
+            MenstruationCompat.NotifyGathered(pawn, doer == pawn ? 1f : 0.7f);
     }
 
     /// <summary>规格：乳腺炎/堵塞可由长时间满池、卫生、受伤等触发。每 2000 tick 判定一次；参数由 EqualMilkingSettings 可调；营养好则 MTB 延长（风险降低）。</summary>
@@ -272,7 +273,7 @@ public partial class CompEquallyMilkable : CompMilkable
         if (!EqualMilkingSettings.allowMastitis) return;
         if (!Pawn.RaceProps.Humanlike && !EqualMilkingSettings.allowAnimalMastitis) return;
         bool longFull = ticksFullPool >= 60000;
-        float hygieneRisk = DubsBadHygieneIntegration.GetHygieneRiskFactorForMastitis(Pawn);
+        float hygieneRisk = DubsBadHygieneCompat.GetHygieneRiskFactorForMastitis(Pawn);
         // MTB 路径门槛：仅简单乳腺炎触发用 ≥0.4；四层炎症 I 用连续 hygieneRisk，无此门槛
         bool badHygiene = hygieneRisk >= 0.4f;
         bool torsoInjury = HasTorsoOrBreastInjury(Pawn);

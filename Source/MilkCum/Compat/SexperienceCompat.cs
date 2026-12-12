@@ -5,10 +5,10 @@ using MilkCum.Core;
 using RimWorld;
 using Verse;
 
-namespace MilkCum.Milk.Helpers;
+namespace MilkCum.Compat;
 
 /// <summary>Sexperience：挤奶/允许吸奶完成时给 Sex 技能少量 XP。</summary>
-public static class SexperienceIntegration
+public static class SexperienceCompat
 {
 	static bool _resolved;
 	static SkillDef _sexSkill;

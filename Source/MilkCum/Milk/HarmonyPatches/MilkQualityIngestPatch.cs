@@ -3,6 +3,7 @@ using MilkCum.Core;
 using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
+using MilkCum.Compat;
 
 namespace MilkCum.Milk.HarmonyPatches;
 
@@ -14,8 +15,8 @@ public static class MilkQualityIngestPatch
 	public static void Postfix(Thing __instance, Pawn ingester)
 	{
 		if (ingester == null || __instance == null) return;
-		IdeoIntegration.NotifyIngestedHumanMilkProduct(ingester, __instance);
+		IdeoCompat.NotifyIngestedHumanMilkProduct(ingester, __instance);
 		MilkQualityHelper.ApplyIngestThoughtsFromThing(ingester, __instance);
-		DubsBadHygieneIntegration.RestoreThirstFromMilkIngest(ingester, __instance);
+		DubsBadHygieneCompat.RestoreThirstFromMilkIngest(ingester, __instance);
 	}
 }

@@ -6,6 +6,7 @@ using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
 using Verse.AI;
+using MilkCum.Compat;
 
 namespace MilkCum.Milk.Jobs;
 
@@ -44,7 +45,7 @@ public class JobDriver_StealMilk : JobDriver
 		if (Milk.def.ingestible != null)
 		{
 			MilkQualityHelper.ApplyIngestThoughtsFromThing(pawn, Milk);
-			IdeoIntegration.NotifyIngestedHumanMilkProduct(pawn, Milk);
+			IdeoCompat.NotifyIngestedHumanMilkProduct(pawn, Milk);
 			if (producer != null)
 				LactationSocialHelper.NotifyMilkConsumed(pawn, producer);
 		}

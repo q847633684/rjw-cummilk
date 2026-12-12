@@ -6,6 +6,7 @@ using MilkCum.Milk.Helpers;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using MilkCum.Compat;
 
 namespace MilkCum.UI;
 
@@ -51,7 +52,7 @@ public class Widget_AdvancedSettings
 			if (!filtering)
 				list.NewColumn();
 			DrawToleranceOverflowBlock(list, filter);
-			if (DubsBadHygieneIntegration.IsDubsBadHygieneActive())
+			if (DubsBadHygieneCompat.IsDubsBadHygieneActive())
 				DrawDbhBlock(list, filter);
 		});
 	}
@@ -259,16 +260,16 @@ public class Widget_AdvancedSettings
 
 	private void DrawDbhBlock(Listing_Standard list, QuickSearchFilter filter)
 	{
-		if (!DubsBadHygieneIntegration.IsDubsBadHygieneActive()) return;
+		if (!DubsBadHygieneCompat.IsDubsBadHygieneActive()) return;
 		if (!SettingsUi.MatchesKeys(filter, "EM.SectionDesc_DBH", "EM.DubsBadHygieneSection", "EM.UseDubsBadHygieneForMastitis", "EM.DbhSource_Need", "EM.DbhSource_Room", "EM.DbhSource_FallbackRoom", "EM.DbhMtbHygieneThresholdHint",
 			"EM.EnableDbhThirstBladder", "EM.EnableDbhHotSpringDeep", "EM.EnableDbhHygieneFeedback", "EM.EnableDbhSewagePush"))
 			return;
 		SettingsUi.SectionHeader(list, "EM.SubTab.DBH", "EM.SectionDesc_DBH");
 		GUI.color = Color.gray;
-		list.Label("EM.DbhActiveSource".Translate(DubsBadHygieneIntegration.GetDataSourceStatusLabel()));
+		list.Label("EM.DbhActiveSource".Translate(DubsBadHygieneCompat.GetDataSourceStatusLabel()));
 		GUI.color = Color.white;
 		list.Gap(2f);
-		if (!DubsBadHygieneIntegration.HasHygieneNeedDef)
+		if (!DubsBadHygieneCompat.HasHygieneNeedDef)
 		{
 			GUI.color = new Color(1f, 0.85f, 0.4f);
 			list.Label("EM.DbhNeedMissingHint".Translate());
