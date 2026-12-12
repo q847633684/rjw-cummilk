@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using MilkCum.Core;
 using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
@@ -13,11 +14,13 @@ public partial class HediffComp_EqualMilkingLactating
     int lastEffectiveEmptyTick = -1;
     /// <summary>最近一次给药或分娩写入后的储备，回乳后再有效排空时恢复到此值。</summary>
     float lastGrantedReserve;
+    bool grantRestoreAvailable = true;
     bool reserveInitialized;
     bool severityFloorActive;
     bool wasPermanentBypass;
     float drainedToday;
-    int drainAccumDay = -1;
+    List<int> drainAccumTicks;
+    List<float> drainAccumAmounts;
     bool existedBeforeIngest;
     float severityBeforeLastMerge;
     float uBeforeLastMerge;
@@ -74,15 +77,42 @@ public partial class HediffComp_EqualMilkingLactating
         if (drained <= 0f || fullnessBefore <= 0.01f) return;
         EnsureReserveInitialized();
         int now = Find.TickManager?.TicksGame ?? 0;
-        int day = now / 60000;
-        if (day != drainAccumDay)
-        {
-            drainAccumDay = day;
-            drainedToday = 0f;
-        }
-        drainedToday += drained;
+        drainedToday = RecordDrainAndSumRecent(now, drained);
         if (LactationHormoneMath.IsEffectiveEmptying(drainedToday, maxFullness, fullnessBefore, drained))
             RegisterEffectiveEmptying();
+    }
+
+    /// <summary>记下本次排出，并返回当前 tick 往前 60000 tick 内的累计排出。</summary>
+    float RecordDrainAndSumRecent(int now, float drained)
+    {
+        drainAccumTicks ??= new List<int>();
+        drainAccumAmounts ??= new List<float>();
+        if (drainAccumTicks.Count != drainAccumAmounts.Count)
+        {
+            drainAccumTicks.Clear();
+            drainAccumAmounts.Clear();
+        }
+        for (int i = drainAccumTicks.Count - 1; i >= 0; i--)
+        {
+            int age = now - drainAccumTicks[i];
+            if (now < drainAccumTicks[i] || age > 60000)
+            {
+                drainAccumTicks.RemoveAt(i);
+                drainAccumAmounts.RemoveAt(i);
+            }
+        }
+        drainAccumTicks.Add(now);
+        drainAccumAmounts.Add(drained);
+        while (drainAccumTicks.Count > 512)
+        {
+            drainAccumAmounts[1] += drainAccumAmounts[0];
+            drainAccumTicks.RemoveAt(0);
+            drainAccumAmounts.RemoveAt(0);
+        }
+        float sum = 0f;
+        for (int i = 0; i < drainAccumAmounts.Count; i++)
+            sum += drainAccumAmounts[i];
+        return sum;
     }
 
     /// <summary>完整亲喂会话按已有效排空计。</summary>
@@ -96,8 +126,11 @@ public partial class HediffComp_EqualMilkingLactating
     {
         if (Find.TickManager != null)
             lastEffectiveEmptyTick = Find.TickManager.TicksGame;
-        if (lastGrantedReserve > 0f && weaningReserveDays < lastGrantedReserve)
+        if (grantRestoreAvailable && lastGrantedReserve > 0f && weaningReserveDays < lastGrantedReserve)
+        {
             weaningReserveDays = lastGrantedReserve;
+            grantRestoreAvailable = false;
+        }
     }
 
     public void AddReserveDays(float days, bool rememberGrant = false)
@@ -105,7 +138,10 @@ public partial class HediffComp_EqualMilkingLactating
         EnsureReserveInitialized();
         weaningReserveDays = Mathf.Max(0f, weaningReserveDays + days);
         if (rememberGrant && days > 0f)
+        {
             lastGrantedReserve = weaningReserveDays;
+            grantRestoreAvailable = true;
+        }
     }
 
     /// <summary>新挂上或延迟生效的一剂：写入 Severity 与 U。已在泌乳时叠加。</summary>
@@ -129,6 +165,7 @@ public partial class HediffComp_EqualMilkingLactating
 
         weaningReserveDays = Mathf.Max(0f, weaningReserveDays) + Mathf.Max(0f, deltaU);
         lastGrantedReserve = weaningReserveDays;
+        grantRestoreAvailable = true;
         reserveInitialized = true;
         if (lastEffectiveEmptyTick < 0 && Find.TickManager != null)
             lastEffectiveEmptyTick = Find.TickManager.TicksGame;
@@ -156,6 +193,7 @@ public partial class HediffComp_EqualMilkingLactating
         if (weaningReserveDays < uBefore)
             weaningReserveDays = uBefore;
         lastGrantedReserve = weaningReserveDays;
+        grantRestoreAvailable = true;
         reserveInitialized = true;
     }
 
@@ -168,6 +206,7 @@ public partial class HediffComp_EqualMilkingLactating
         {
             weaningReserveDays = Mathf.Max(0.01f, EqualMilkingSettings.baselineMilkDurationDays);
             lastGrantedReserve = weaningReserveDays;
+            grantRestoreAvailable = true;
             lastEffectiveEmptyTick = now;
             cachedWasPermanentLactation = false;
             Parent?.SetDirty();
@@ -221,11 +260,13 @@ public partial class HediffComp_EqualMilkingLactating
         Scribe_Values.Look(ref weaningReserveDays, "EM.WeaningReserveDays", 0f);
         Scribe_Values.Look(ref lastEffectiveEmptyTick, "EM.LastEffectiveEmptyTick", -1);
         Scribe_Values.Look(ref lastGrantedReserve, "EM.LastGrantedReserve", 0f);
+        Scribe_Values.Look(ref grantRestoreAvailable, "EM.GrantRestoreAvailable", true);
         Scribe_Values.Look(ref reserveInitialized, "EM.ReserveInitialized", false);
         Scribe_Values.Look(ref severityFloorActive, "EM.SeverityFloorActive", false);
         Scribe_Values.Look(ref wasPermanentBypass, "EM.WasPermanentBypass", false);
         Scribe_Values.Look(ref drainedToday, "EM.DrainedToday", 0f);
-        Scribe_Values.Look(ref drainAccumDay, "EM.DrainAccumDay", -1);
+        Scribe_Collections.Look(ref drainAccumTicks, "EM.DrainAccumTicks", LookMode.Value);
+        Scribe_Collections.Look(ref drainAccumAmounts, "EM.DrainAccumAmounts", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             if (weaningReserveDays <= 0f)
@@ -235,6 +276,10 @@ public partial class HediffComp_EqualMilkingLactating
             reserveInitialized = true;
             weaningReserveDays = Mathf.Max(0f, weaningReserveDays);
             drainedToday = Mathf.Max(0f, drainedToday);
+            drainAccumTicks ??= new List<int>();
+            drainAccumAmounts ??= new List<float>();
+            if (parent != null && parent.Severity >= 0.5f)
+                severityFloorActive = true;
         }
     }
 }

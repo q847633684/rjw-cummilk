@@ -116,15 +116,6 @@ internal partial class EqualMilkingSettings : ModSettings
     /// <summary>催乳素单剂在 XML 中对耐受 Hediff 的 Severity 增量（与 Lactating 同剂叠加一致，默认 0.044）；改 XML 时需同步。</summary>
     public static float ProlactinToleranceGainPerDose = 0.044f;
 
-    /// <summary>药物泌乳衰减用有效 B_T：由 baselineMilkDurationDays 反推，使单次剂量（L≈0.5、E=1）时剩余天数 ≈ 基准天数。D=0.5/baseline ⇒ B_T_eff=1/(0.5/baseline−k×0.5)。</summary>
-    public static float GetEffectiveBaseValueTForDecay()
-    {
-        float baseline = baselineMilkDurationDays;
-        if (baseline <= 0f) return PoolModelConstants.BaseValueT;
-        float denom = 0.5f / baseline - PoolModelConstants.NegativeFeedbackK * 0.5f;
-        if (denom <= 0.01f) return 100f;
-        return 1f / denom;
-    }
     /// <summary>带下限 Logistic：f(P)=f_min+(1−f_min)×1/(1+exp(k×(P−Pc)))，P 大时平滑降速，最低 f_min 永不归零。默认 k=6、Pc=0.85、f_min=0.02，抑制约在膨胀阶段（P≈基础满/撑大≈0.83～1）开始。</summary>
     /// <param name="P">该侧满度/该侧撑大容量，0～1（可略大于 1 时仍按公式算）。</param>
     public static float GetPressureFactor(float P)
@@ -177,10 +168,6 @@ internal partial class EqualMilkingSettings : ModSettings
     public static float inflammationCrit = 1f;
     /// <summary>炎症对 L 衰减的抑制因子 η：D += η·I。</summary>
     public static float lactationDecayInflammationEta = 0.1f;
-    // 四层模型（阶段2）：挤奶/吸奶时 L 微幅刺激（带上限，防无限循环）。
-    public static float milkingLStimulusPerEvent = 0.03f;
-    public static float milkingLStimulusCapPerEvent = 0.05f;
-    public static float milkingLStimulusCapPerDay = 0.2f;
     // 四层模型（阶段3）：激素饱和 H(L)=1−exp(−a·L)，D_eff=L·H(L)。启用时流速由 D_eff 驱动，低 L 低产、高 L 饱和。
     public static bool enableHormoneSaturation = false;
     /// <summary>H(L) 饱和系数 a；建议 0.5～1.5。</summary>
@@ -322,9 +309,6 @@ internal partial class EqualMilkingSettings : ModSettings
         Scribe_Values.Look(ref inflammationRho, "EM.InflammationRho", 0.05f);
         Scribe_Values.Look(ref inflammationCrit, "EM.InflammationCrit", 1f);
         Scribe_Values.Look(ref lactationDecayInflammationEta, "EM.LactationDecayInflammationEta", 0.1f);
-        Scribe_Values.Look(ref milkingLStimulusPerEvent, "EM.MilkingLStimulusPerEvent", 0.03f);
-        Scribe_Values.Look(ref milkingLStimulusCapPerEvent, "EM.MilkingLStimulusCapPerEvent", 0.05f);
-        Scribe_Values.Look(ref milkingLStimulusCapPerDay, "EM.MilkingLStimulusCapPerDay", 0.2f);
         Scribe_Values.Look(ref enableHormoneSaturation, "EM.EnableHormoneSaturation", false);
         Scribe_Values.Look(ref hormoneSaturationA, "EM.HormoneSaturationA", 1f);
         Scribe_Values.Look(ref hormoneSaturationLRef, "EM.HormoneSaturationLRef", 1f);

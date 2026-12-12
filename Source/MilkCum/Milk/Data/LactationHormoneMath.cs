@@ -44,9 +44,10 @@ public static class LactationHormoneMath
     public static bool IsEffectiveEmptying(float drainedToday, float maxFullness, float fullnessBefore, float drainedNow)
     {
         if (drainedNow <= 0f && drainedToday <= 0f) return false;
-        if (fullnessBefore > 0.01f && drainedNow >= fullnessBefore * 0.95f)
-            return true;
         float cap = Math.Max(0.01f, maxFullness);
+        float minPresent = Math.Max(0.1f, cap * 0.1f);
+        if (fullnessBefore >= minPresent && drainedNow >= fullnessBefore * 0.95f)
+            return true;
         return drainedToday >= cap * 0.35f;
     }
 

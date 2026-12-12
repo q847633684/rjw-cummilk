@@ -54,5 +54,9 @@ public class LactationHormoneMathTests
         Assert.True(LactationHormoneMath.IsEffectiveEmptying(0.4f, 1f, 0.4f, 0.2f));
         Assert.True(LactationHormoneMath.IsEffectiveEmptying(0.2f, 1f, 0.2f, 0.2f));
         Assert.False(LactationHormoneMath.IsEffectiveEmptying(0.1f, 1f, 0.8f, 0.1f));
+        Assert.False(LactationHormoneMath.IsEffectiveEmptying(0.02f, 1f, 0.02f, 0.02f));
+        Assert.False(LactationHormoneMath.IsEffectiveEmptying(0.15f, 2f, 0.15f, 0.15f));
+        Assert.True(LactationHormoneMath.IsEffectiveEmptying(0.2f, 2f, 0.2f, 0.2f));
+        Assert.True(LactationHormoneMath.IsEffectiveEmptying(0.1f, 1f, 0.1f, 0.1f));
     }
 }

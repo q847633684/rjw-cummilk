@@ -227,6 +227,8 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
                 lastEffectiveEmptyTick = Find.TickManager.TicksGame;
         }
         AddReserveDays(days, rememberGrant: true);
+        if (parent != null && parent.Severity >= 0.5f)
+            severityFloorActive = true;
     }
 
     /// <summary>TryMergeWith 路径：只记录合并，不加 U。仅在服药吞服窗口内置 pending。</summary>
@@ -287,6 +289,7 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
         }
         weaningReserveDays += Mathf.Max(0f, days);
         lastGrantedReserve = weaningReserveDays;
+        grantRestoreAvailable = true;
         if (parent != null && parent.Severity < 0.5f)
             parent.Severity = 0.5f;
         severityFloorActive = true;

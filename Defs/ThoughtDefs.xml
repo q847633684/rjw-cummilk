@@ -207,14 +207,14 @@
             </li>
         </stages>
     </ThoughtDef>
-    <!-- 建议 9：高耐受且泌乳量(L)偏低时轻微挫败感 -->
+    <!-- 建议 9：高耐受且回乳储备或产量偏低时轻微挫败感 -->
     <ThoughtDef>
         <defName>EM_HighToleranceLowMilk</defName>
         <workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_HighToleranceLowMilk</workerClass>
         <stages>
             <li>
-                <label>high tolerance, low milk</label>
-                <description>Prolactin tolerance is high but milk is low. Frustrating.</description>
+                <label>high tolerance, short reserve</label>
+                <description>Prolactin tolerance is high, and the lactation reserve or yield is low. Frustrating.</description>
                 <baseMoodEffect>-2</baseMoodEffect>
             </li>
         </stages>
