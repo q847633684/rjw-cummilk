@@ -81,7 +81,8 @@ public class JobGiver_StealMilk : ThinkNode_JobGiver
     {
         TraitDef gourmand = DefDatabase<TraitDef>.GetNamedSilentFail("Gourmand");
         if (gourmand != null && p.story?.traits?.HasTrait(gourmand) == true) return true;
-        if (p.needs?.food != null && p.needs.food.CurLevelPercentage < 0.2f) return true;
+        // 用类别而非百分比：扩容后 20% 仍可能半饱
+        if (p.needs?.food != null && FeedPatientUtility.IsHungry(p)) return true;
         return QuirksCompat.HasLactationQuirk(p);
     }
 }

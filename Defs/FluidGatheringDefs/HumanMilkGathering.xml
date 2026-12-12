@@ -6,6 +6,7 @@
 		<thingDef>MilkCum_HumanMilk</thingDef>
 		<canBeRetrievedFromFilth>true</canBeRetrievedFromFilth>
 		<filth>MilkCum_HumanMilkFilth</filth>
-		<filthNecessaryForOneUnit>10</filthNecessaryForOneUnit>
+		<!-- 12 × OverflowFilthThreshold(0.10) = 1.20 瓶原料 → 1 瓶产物，约 83% 回收，防刷营养 -->
+		<filthNecessaryForOneUnit>12</filthNecessaryForOneUnit>
 	</Cumpilation.Gathering.FluidGatheringDef>
 </Defs>

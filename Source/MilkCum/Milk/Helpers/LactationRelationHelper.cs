@@ -21,7 +21,8 @@ public static class LactationRelationHelper
     {
         if (p == null || p.Dead || p.Downed || p.Drafted) return true;
         if (p.IsFighting()) return true;
-        if (checkHungry && p.needs?.food != null && p.needs.food.CurLevelPercentage < 0.15f)
+        // 用类别而非百分比：扩容后 15% 可能仍半饱；与锚定后的饥饿线对齐
+        if (checkHungry && p.needs?.food != null && FeedPatientUtility.IsHungry(p))
             return true;
         if (p.needs?.rest != null && p.needs.rest.CurLevelPercentage < 0.1f)
             return true;

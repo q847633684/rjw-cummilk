@@ -10,9 +10,10 @@
 		<permitPointCost>1</permitPointCost>
 		<uiPosition>(2, 1)</uiPosition>
 		<royalAid>
+			<!-- 重标后约 10 顿饭 / 252 银，对齐同级资源空投量级 -->
 			<itemsToDrop>
-				<MilkCum_HumanMilkCheese>12</MilkCum_HumanMilkCheese>
-				<MilkCum_HumanMilkYogurt>16</MilkCum_HumanMilkYogurt>
+				<MilkCum_HumanMilkCheese>4</MilkCum_HumanMilkCheese>
+				<MilkCum_HumanMilkYogurt>6</MilkCum_HumanMilkYogurt>
 			</itemsToDrop>
 			<favorCost>5</favorCost>
 		</royalAid>

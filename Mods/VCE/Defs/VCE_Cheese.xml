@@ -56,15 +56,16 @@
 	<PipeSystem.ProcessDef MayRequire="vanillaexpanded.vcooke">
 		<defName>VCE_HumanMilkIntoCheese</defName>
 		<label>Human milk into cheese</label>
-		<description>Turns 50 human milk into 25 cheese.</description>
-		<labelOverride>Turn 50 human milk into 25 cheese.</labelOverride>
+		<!-- 5 瓶×0.85=4.25 营养 → 25×0.15=3.75（长保质溢价）；旧 50 瓶在 0.85 重标后会亏九成 -->
+		<description>Turns 5 bottles of human milk into 25 cheese.</description>
+		<labelOverride>Turn 5 human milk into 25 cheese.</labelOverride>
 		<priorityInBillList>0</priorityInBillList>
 		<spawnOnInteractionCell>true</spawnOnInteractionCell>
 		<useIngredients>true</useIngredients>
 		<ingredients>
 			<li>
 				<thing>MilkCum_HumanMilk</thing>
-				<countNeeded>50</countNeeded>
+				<countNeeded>5</countNeeded>
 			</li>
 		</ingredients>
 		<ticksQuality>
