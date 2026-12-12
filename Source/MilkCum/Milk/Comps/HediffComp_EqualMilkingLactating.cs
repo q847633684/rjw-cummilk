@@ -93,22 +93,18 @@ public partial class HediffComp_EqualMilkingLactating : HediffComp_Lactating
     {
         base.CompExposeData();
         ExposeHormoneData();
-        List<string> letdownKeys = null;
-        List<float> letdownVals = null;
-        if (Scribe.mode == LoadSaveMode.Saving && letdownReflexByKey != null && letdownReflexByKey.Count > 0)
+        Scribe_Collections.Look(ref letdownReflexByKey, "EM.LetdownReflexByKey", LookMode.Value, LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit && letdownReflexByKey != null)
         {
-            letdownKeys = letdownReflexByKey.Keys.ToList();
-            letdownVals = letdownReflexByKey.Values.ToList();
-        }
-        Scribe_Collections.Look(ref letdownKeys, "EM.LetdownReflexKeys", LookMode.Value);
-        Scribe_Collections.Look(ref letdownVals, "EM.LetdownReflexVals", LookMode.Value);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit && letdownKeys != null && letdownVals != null && letdownKeys.Count == letdownVals.Count)
-        {
-            letdownReflexByKey ??= new Dictionary<string, float>();
-            letdownReflexByKey.Clear();
-            for (int i = 0; i < letdownKeys.Count; i++)
-                if (!string.IsNullOrEmpty(letdownKeys[i]))
-                    letdownReflexByKey[letdownKeys[i]] = Mathf.Clamp01(letdownVals[i]);
+            var keys = new List<string>(letdownReflexByKey.Keys);
+            for (int i = 0; i < keys.Count; i++)
+            {
+                string key = keys[i];
+                if (string.IsNullOrEmpty(key))
+                    letdownReflexByKey.Remove(key);
+                else
+                    letdownReflexByKey[key] = Mathf.Clamp01(letdownReflexByKey[key]);
+            }
         }
         Scribe_Values.Look(ref currentInflammation, "EM.Inflammation", 0f);
         Scribe_Values.Look(ref effectiveToleranceE, "EM.EffectiveToleranceE", 0f);

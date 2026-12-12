@@ -148,35 +148,21 @@ public partial class CompEquallyMilkable : CompMilkable
         Scribe_Values.Look(ref undrainedDayAccum, "EM.UndrainedDayAccum", 0f);
         Scribe_Values.Look(ref gentleReliefDayAccum, "EM.GentleReliefDayAccum", 0f);
         Scribe_Values.Look(ref hardEngorgeDayAccum, "EM.HardEngorgeDayAccum", 0f);
-        ExposeSideFloatMap(ref weaningFactorBySide, "EM.WeaningFactorSideKeys", "EM.WeaningFactorSideValues");
-        ExposeSideFloatMap(ref undrainedDayAccumBySide, "EM.UndrainedDayAccumSideKeys", "EM.UndrainedDayAccumSideValues");
-        ExposeSideFloatMap(ref gentleReliefDayAccumBySide, "EM.GentleReliefDayAccumSideKeys", "EM.GentleReliefDayAccumSideValues");
-        ExposeSideFloatMap(ref hardEngorgeDayAccumBySide, "EM.HardEngorgeDayAccumSideKeys", "EM.HardEngorgeDayAccumSideValues");
-        ExposeSideFloatMap(ref lastGatherGentleBySide, "EM.LastGatherGentleSideKeys", "EM.LastGatherGentleSideValues");
+        Scribe_Collections.Look(ref weaningFactorBySide, "EM.WeaningFactorBySide", LookMode.Value, LookMode.Value);
+        Scribe_Collections.Look(ref undrainedDayAccumBySide, "EM.UndrainedDayAccumBySide", LookMode.Value, LookMode.Value);
+        Scribe_Collections.Look(ref gentleReliefDayAccumBySide, "EM.GentleReliefDayAccumBySide", LookMode.Value, LookMode.Value);
+        Scribe_Collections.Look(ref hardEngorgeDayAccumBySide, "EM.HardEngorgeDayAccumBySide", LookMode.Value, LookMode.Value);
+        Scribe_Collections.Look(ref lastGatherGentleBySide, "EM.LastGatherGentleBySide", LookMode.Value, LookMode.Value);
         Scribe_Values.Look(ref combatStress, "EM.CombatStress", 0f);
         Scribe_Values.Look(ref lastGatherWasGentle, "EM.LastGatherWasGentle", false);
         Scribe_Values.Look(ref lastSocialComfortTick, "EM.LastSocialComfortTick", -1);
         Scribe_Values.Look(ref lastBreastCareTick, "EM.LastBreastCareTick", -1);
         Scribe_Values.Look(ref nursingBondPoints, "EM.NursingBondPoints", 0);
         Scribe_Values.Look(ref nursingBondPartnerId, "EM.NursingBondPartnerId", -1);
-        List<string> breastKeys = (Scribe.mode == LoadSaveMode.Saving && breastFullness != null)
-            ? breastFullness.Keys.ToList()
-            : new List<string>();
-        List<float> breastVals = (Scribe.mode == LoadSaveMode.Saving && breastFullness != null)
-            ? breastFullness.Values.ToList()
-            : new List<float>();
-        Scribe_Collections.Look(ref breastKeys, "BreastFullnessKeys", LookMode.Value);
-        Scribe_Collections.Look(ref breastVals, "BreastFullnessValues", LookMode.Value);
+        Scribe_Collections.Look(ref breastFullness, "EM.BreastFullness", LookMode.Value, LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             breastFullness ??= new Dictionary<string, float>();
-            breastFullness.Clear();
-            if (breastKeys != null && breastVals != null && breastKeys.Count == breastVals.Count)
-            {
-                for (int i = 0; i < breastKeys.Count; i++)
-                    if (!string.IsNullOrEmpty(breastKeys[i]))
-                        breastFullness[breastKeys[i]] = breastVals[i];
-            }
             // 胸部 Hediff 读档顺序不保证：有字典水位时再汇总；条目暂空则保留已 scribe 的 left/right
             SyncLeftRightFromBreastFullness();
         }
@@ -192,21 +178,6 @@ public partial class CompEquallyMilkable : CompMilkable
             EnsureAllowedLists();
         }
         SyncBaseFullness();
-    }
-
-    static void ExposeSideFloatMap(ref Dictionary<string, float> map, string keysLabel, string valuesLabel)
-    {
-        List<string> keys = (Scribe.mode == LoadSaveMode.Saving && map != null) ? map.Keys.ToList() : new List<string>();
-        List<float> vals = (Scribe.mode == LoadSaveMode.Saving && map != null) ? map.Values.ToList() : new List<float>();
-        Scribe_Collections.Look(ref keys, keysLabel, LookMode.Value);
-        Scribe_Collections.Look(ref vals, valuesLabel, LookMode.Value);
-        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
-        map ??= new Dictionary<string, float>();
-        map.Clear();
-        if (keys == null || vals == null || keys.Count != vals.Count) return;
-        for (int i = 0; i < keys.Count; i++)
-            if (!string.IsNullOrEmpty(keys[i]))
-                map[keys[i]] = vals[i];
     }
 
     public float GetSideWeaningFactor(string key)
