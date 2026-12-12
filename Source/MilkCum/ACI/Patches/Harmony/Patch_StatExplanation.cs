@@ -1,12 +1,12 @@
-using System;
+﻿using System;
 using System.Reflection;
-using ACI.Core.Mod;
-using ACI.Systems.Royalty;
+using MilkCum.ACI.Core.Mod;
+using MilkCum.ACI.Systems.Royalty;
 using HarmonyLib;
 using RimWorld;
 using Verse;
 
-namespace ACI.Patches.Harmony;
+namespace MilkCum.ACI.Patches.Harmony;
 
 [HarmonyPatch]
 public static class Patch_StatExplanation
@@ -35,7 +35,7 @@ public static class Patch_StatExplanation
 			string meditationBonusExplanation = MeditationCalculator.GetMeditationBonusExplanation(pawn, settings.enableMeditationModifiers, settings.selectedLoreTheme);
 			if (!string.IsNullOrEmpty(meditationBonusExplanation))
 			{
-				__result = __result + "\n\n" + "ACI.BloodlineEffects".Translate() + ": " + meditationBonusExplanation;
+				__result = __result + "\n\n" + "MilkCum.ACI.BloodlineEffects".Translate() + ": " + meditationBonusExplanation;
 			}
 		}
 	}

@@ -1,8 +1,8 @@
-using System;
+﻿using System;
 using System.Reflection;
 using Verse;
 
-namespace ACI.Core.Utilities;
+namespace MilkCum.ACI.Core.Utilities;
 
 public static class PlanetTileUtility
 {

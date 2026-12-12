@@ -1,13 +1,13 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using ACI.Core.Constants;
-using ACI.Core.Mod;
-using ACI.Systems.Relationships;
+using MilkCum.ACI.Core.Constants;
+using MilkCum.ACI.Core.Mod;
+using MilkCum.ACI.Systems.Relationships;
 using RimWorld;
 using Verse;
 
-namespace ACI.Core.Utilities;
+namespace MilkCum.ACI.Core.Utilities;
 
 public static class FamilyUtility
 {

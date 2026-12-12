@@ -7,8 +7,8 @@ namespace MilkCum.Milk.Comps;
 /// <summary>Provides safe tooltip for 催乳素耐受; avoids "Error getting tip text" from vanilla DrugEffectFactor comp.</summary>
 public class Hediff_ProlactinTolerance : HediffWithComps
 {
-    /// <summary>RimWorld 部分版本中 Hediff.TipString 非 virtual，用 new 隐藏基类成员以避免编译错误；悬停时仍会显示安全文案。</summary>
-    public new string TipString => GetTipStringSafe();
+    /// <summary>安全悬停文案（供本模调用；不覆盖基类不可隐藏成员）。</summary>
+    public string TipStringSafe => GetTipStringSafe();
 
     private string GetTipStringSafe()
     {

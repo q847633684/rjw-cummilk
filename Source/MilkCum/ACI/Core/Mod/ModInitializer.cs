@@ -1,12 +1,12 @@
-using ACI.Core.Strings;
-using ACI.Core.Utilities;
+﻿using MilkCum.ACI.Core.Strings;
+using MilkCum.ACI.Core.Utilities;
 using HarmonyLib;
 using RimWorld;
 using System;
 using System.Linq;
 using Verse;
 
-namespace ACI.Core.Mod;
+namespace MilkCum.ACI.Core.Mod;
 
 [StaticConstructorOnStartup]
 public static class ModInitializer
@@ -43,7 +43,7 @@ public static class ModInitializer
 
     private static void InitializeCore()
     {
-        ACI.Systems.Ideology.PreceptVisibilityManager.Initialize();
+        MilkCum.ACI.Systems.Ideology.PreceptVisibilityManager.Initialize();
     }
 
     private static bool AreDefsLoaded()

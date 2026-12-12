@@ -1,14 +1,14 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using ACI.Core.Mod;
-using ACI.Core.Utilities;
+using MilkCum.ACI.Core.Mod;
+using MilkCum.ACI.Core.Utilities;
 using HarmonyLib;
 using RimWorld;
 using Verse;
 
-namespace ACI.Patches.Harmony;
+namespace MilkCum.ACI.Patches.Harmony;
 
 public static class RoyalSuccessionPatches
 {

@@ -105,7 +105,7 @@ public static class BreastAccess
 				return true;
 			case BreastAccessKind.Suckle:
 				if (actor == wearer) return true;
-				if (!ExtensionHelper.IsAllowedSuckler(wearer, actor))
+				if (!MilkPermissionExtensions.IsAllowedSuckler(wearer, actor))
 				{
 					failKey = "EM.FailNotOnMilkList";
 					return false;
@@ -121,7 +121,7 @@ public static class BreastAccess
 					}
 					return true;
 				}
-				if (!ExtensionHelper.IsAllowedHandMilker(wearer, actor))
+				if (!MilkPermissionExtensions.IsAllowedHandMilker(wearer, actor))
 				{
 					failKey = "EM.FailNotOnMilkList";
 					return false;
@@ -137,7 +137,7 @@ public static class BreastAccess
 					}
 					return true;
 				}
-				if (!ExtensionHelper.IsAllowedMachineMilker(wearer, actor))
+				if (!MilkPermissionExtensions.IsAllowedMachineMilker(wearer, actor))
 				{
 					failKey = "EM.FailNotOnMilkList";
 					return false;
@@ -149,8 +149,8 @@ public static class BreastAccess
 					failKey = "EM.FailNotOnMilkList";
 					return false;
 				}
-				if (!ExtensionHelper.IsAllowedHandMilker(wearer, actor)
-					&& !ExtensionHelper.IsAllowedMachineMilker(wearer, actor))
+				if (!MilkPermissionExtensions.IsAllowedHandMilker(wearer, actor)
+					&& !MilkPermissionExtensions.IsAllowedMachineMilker(wearer, actor))
 				{
 					failKey = "EM.FailNotOnMilkList";
 					return false;

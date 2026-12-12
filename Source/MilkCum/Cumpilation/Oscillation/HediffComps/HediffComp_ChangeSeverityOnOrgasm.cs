@@ -9,7 +9,7 @@ namespace Cumpilation.Oscillation
 {
     public class HediffComp_ChangeSeverityOnOrgasm : HediffComp
     {
-        public new HediffCompProperties_ChangeSeverityOnOrgasm Props => (HediffCompProperties_ChangeSeverityOnOrgasm) this.props;
+        public HediffCompProperties_ChangeSeverityOnOrgasm Props => (HediffCompProperties_ChangeSeverityOnOrgasm) this.props;
 
     }
 

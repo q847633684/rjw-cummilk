@@ -1,6 +1,6 @@
-using Verse;
+﻿using Verse;
 
-namespace ACI.Patches.Harmony;
+namespace MilkCum.ACI.Patches.Harmony;
 
 public class ModCompatibilityDetector
 {

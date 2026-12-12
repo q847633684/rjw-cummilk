@@ -1,9 +1,9 @@
-using System.Collections.Generic;
-using ACI.Core.Utilities;
+﻿using System.Collections.Generic;
+using MilkCum.ACI.Core.Utilities;
 using RimWorld.Planet;
 using Verse;
 
-namespace ACI.Systems.Genetics;
+namespace MilkCum.ACI.Systems.Genetics;
 
 public class BloodlineGeneWorldData : WorldComponent
 {

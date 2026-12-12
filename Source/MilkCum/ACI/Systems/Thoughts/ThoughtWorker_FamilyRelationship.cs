@@ -1,10 +1,10 @@
-using ACI.Core.Mod;
-using ACI.Core.Utilities;
-using ACI.Systems.Ideology;
+﻿using MilkCum.ACI.Core.Mod;
+using MilkCum.ACI.Core.Utilities;
+using MilkCum.ACI.Systems.Ideology;
 using RimWorld;
 using Verse;
 
-namespace ACI.Systems.Thoughts;
+namespace MilkCum.ACI.Systems.Thoughts;
 
 public class ThoughtWorker_FamilyRelationship : ThoughtWorker
 {

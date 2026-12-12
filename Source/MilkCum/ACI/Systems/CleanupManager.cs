@@ -1,12 +1,12 @@
-using System;
-using ACI.Core.Mod;
-using ACI.Core.Utilities;
-using ACI.Systems.Genetics;
-using ACI.Systems.Reproduction;
+﻿using System;
+using MilkCum.ACI.Core.Mod;
+using MilkCum.ACI.Core.Utilities;
+using MilkCum.ACI.Systems.Genetics;
+using MilkCum.ACI.Systems.Reproduction;
 using RimWorld.Planet;
 using Verse;
 
-namespace ACI.Systems;
+namespace MilkCum.ACI.Systems;
 
 public class CleanupManager : WorldComponent
 {

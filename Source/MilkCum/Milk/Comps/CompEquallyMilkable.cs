@@ -202,7 +202,7 @@ public partial class CompEquallyMilkable : CompMilkable
         {
             if (p.gender == Gender.Female)
             {
-                var defaults = ExtensionHelper.GetDefaultSucklers(p);
+                var defaults = MilkPermissionExtensions.GetDefaultSucklers(p);
                 foreach (Pawn pawn in defaults)
                     if (pawn != null && !pawn.Destroyed && !allowedSucklers.Contains(pawn))
                         allowedSucklers.Add(pawn);

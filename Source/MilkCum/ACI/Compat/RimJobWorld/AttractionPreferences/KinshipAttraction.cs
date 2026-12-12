@@ -1,8 +1,8 @@
-﻿using ACI.Core.Mod;
-using ACI.Core.Utilities;
-using ACI.Systems;
-using ACI.Systems.Ideology;
-using ACI.Systems.Relationships;
+﻿using MilkCum.ACI.Core.Mod;
+using MilkCum.ACI.Core.Utilities;
+using MilkCum.ACI.Systems;
+using MilkCum.ACI.Systems.Ideology;
+using MilkCum.ACI.Systems.Relationships;
 using RimWorld;
 using rjw;
 using rjw.Modules.Attraction;
@@ -10,7 +10,7 @@ using rjw.Modules.Shared;
 using UnityEngine;
 using Verse;
 
-namespace RimJobWorld;
+namespace MilkCum.ACI.Compat.RimJobWorld;
 
 // Phisical attraction toward relatives
 public class KinshipAttraction : AttractionPreference

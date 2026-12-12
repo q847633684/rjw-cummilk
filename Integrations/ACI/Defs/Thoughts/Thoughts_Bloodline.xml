@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
     <ThoughtDef>
         <defName>ACI_Strong_Blood_Child_Born</defName>
@@ -35,7 +35,7 @@
     <ThoughtDef>
         <defName>ACI_Shared_Bloodline</defName>
         <thoughtClass>Thought_SituationalSocial</thoughtClass>
-        <workerClass>ACI.Systems.Thoughts.ThoughtWorker_SharedBloodline</workerClass>
+        <workerClass>MilkCum.ACI.Systems.Thoughts.ThoughtWorker_SharedBloodline</workerClass>
         <validWhileDespawned>true</validWhileDespawned>
         <stages>
             <li>
@@ -65,7 +65,7 @@
 
     <ThoughtDef>
         <defName>ACI_Born_Strong_Blood</defName>
-        <workerClass>ACI.Systems.Thoughts.ThoughtWorker_BornStrongBlood</workerClass>
+        <workerClass>MilkCum.ACI.Systems.Thoughts.ThoughtWorker_BornStrongBlood</workerClass>
         <stages>
             <li>
                 <label>Born of strong blood</label>

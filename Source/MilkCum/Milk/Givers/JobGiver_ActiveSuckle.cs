@@ -74,7 +74,7 @@ public class JobGiver_ActiveSuckle : JobGiver_GetFood
 		if (best != null && EMDefOf.EM_ActiveSuckle != null)
 		{
 			Job job = JobMaker.MakeJob(EMDefOf.EM_ActiveSuckle, best);
-			IntVec3 priv = ExtensionHelper.FindPrivateNursingSpot(pawn, best, best.Position);
+			IntVec3 priv = NursingSpotHelper.FindPrivateNursingSpot(pawn, best, best.Position);
 			if (priv.IsValid && priv != best.Position && priv.DistanceTo(best.Position) > 1.5f)
 				job.targetB = priv;
 			return job;

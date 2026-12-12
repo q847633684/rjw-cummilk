@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
@@ -382,6 +382,7 @@ public class Widget_AdvancedSettings
 		if (!SettingsUi.MatchesKeys(filter,
 			"EM.SectionDesc_OptionalBridges", "EM.EnableMilkingPrivacyBridge", "EM.EnableMenstruationFlowBridge",
 			"EM.EnableMenstruationMilkBridge", "EM.EnableMenstruationFluidsBridge",
+			"EM.EnableMenstruationWashCumflationDrain", "EM.EnableDeflateDrainMenstrualCums",
 			"EM.EnableGonadzEstrogenFlowBridge",
 			"EM.EnableSexperienceMilkingXp", "EM.EnableQuirksLactationBridge", "EM.EnableHotSpringHygieneBonus", "EM.EnableBuiltInPipeSystem"))
 			return;
@@ -397,6 +398,8 @@ public class Widget_AdvancedSettings
 		SettingsUi.Checkbox(list, filter, "EM.EnableMenstruationFlowBridge", ref EqualMilkingSettings.enableMenstruationFlowBridge, "EM.EnableMenstruationFlowBridgeDesc");
 		SettingsUi.Checkbox(list, filter, "EM.EnableMenstruationMilkBridge", ref EqualMilkingSettings.enableMenstruationMilkBridge, "EM.EnableMenstruationMilkBridgeDesc");
 		SettingsUi.Checkbox(list, filter, "EM.EnableMenstruationFluidsBridge", ref EqualMilkingSettings.enableMenstruationFluidsBridge, "EM.EnableMenstruationFluidsBridgeDesc");
+		SettingsUi.Checkbox(list, filter, "EM.EnableMenstruationWashCumflationDrain", ref EqualMilkingSettings.enableMenstruationWashCumflationDrain, "EM.EnableMenstruationWashCumflationDrainDesc");
+		SettingsUi.Checkbox(list, filter, "EM.EnableDeflateDrainMenstrualCums", ref EqualMilkingSettings.enableDeflateDrainMenstrualCums, "EM.EnableDeflateDrainMenstrualCumsDesc");
 		SettingsUi.Checkbox(list, filter, "EM.EnableGonadzEstrogenFlowBridge", ref EqualMilkingSettings.enableGonadzEstrogenFlowBridge, "EM.EnableGonadzEstrogenFlowBridgeDesc");
 		SettingsUi.Checkbox(list, filter, "EM.EnableSexperienceMilkingXp", ref EqualMilkingSettings.enableSexperienceMilkingXp, "EM.EnableSexperienceMilkingXpDesc");
 		SettingsUi.Checkbox(list, filter, "EM.EnableQuirksLactationBridge", ref EqualMilkingSettings.enableQuirksLactationBridge, "EM.EnableQuirksLactationBridgeDesc");
@@ -420,12 +423,12 @@ public class Widget_AdvancedSettings
 		public override void DoWindowContents(Rect inRect)
 		{
 			Rect content = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - 45f);
-			ACI.Core.Mod.ACIMod.Settings.DoWindowContents(content);
+			MilkCum.ACI.Core.Mod.ACIMod.Settings.DoWindowContents(content);
 		}
 		public override void PostClose()
 		{
 			base.PostClose();
-			ACI.Systems.Ideology.PreceptVisibilityManager.Refresh();
+			MilkCum.ACI.Systems.Ideology.PreceptVisibilityManager.Refresh();
 		}
 	}
 

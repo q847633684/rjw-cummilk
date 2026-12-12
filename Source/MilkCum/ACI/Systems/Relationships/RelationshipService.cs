@@ -1,6 +1,6 @@
-using ACI.Core.Constants;
-using ACI.Core.Utilities;
-using ACI.Patches.Harmony;
+﻿using MilkCum.ACI.Core.Constants;
+using MilkCum.ACI.Core.Utilities;
+using MilkCum.ACI.Patches.Harmony;
 using RimWorld;
 using System;
 using System.Collections.Generic;
@@ -8,7 +8,7 @@ using System.Linq;
 using System.Threading;
 using Verse;
 
-namespace ACI.Systems.Relationships;
+namespace MilkCum.ACI.Systems.Relationships;
 
 public class RelationshipService
 {
@@ -52,14 +52,14 @@ public class RelationshipService
         }
     }
 
-    private readonly ACI.Core.Utilities.LRUCache<long, RelationshipCacheEntry> _cache;
+    private readonly MilkCum.ACI.Core.Utilities.LRUCache<long, RelationshipCacheEntry> _cache;
 
     private static readonly IReadOnlyList<PawnRelationDef> _emptyRelations = new List<PawnRelationDef>(0);
 
     public RelationshipService()
     {
         GameConstants.Cache.Initialize();
-        _cache = new ACI.Core.Utilities.LRUCache<long, RelationshipCacheEntry>(GameConstants.Cache.MaxRelationshipCacheSize, delegate
+        _cache = new MilkCum.ACI.Core.Utilities.LRUCache<long, RelationshipCacheEntry>(GameConstants.Cache.MaxRelationshipCacheSize, delegate
         {
         });
     }

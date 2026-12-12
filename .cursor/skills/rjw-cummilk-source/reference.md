@@ -14,43 +14,51 @@
 | MilkCum/Milk/Helpers | MilkCum.Milk.Helpers |
 | MilkCum/Milk/Thoughts | MilkCum.Milk.Thoughts |
 | MilkCum/Milk/HarmonyPatches | MilkCum.Milk.HarmonyPatches |
-| RJW | MilkCum.RJW |
-| PipeSystem | MilkCum.PipeSystem |
+| MilkCum/Cumpilation/** | `Cumpilation.*`（历史；Def 依赖） |
+| MilkCum/RJW | MilkCum.RJW |
+| MilkCum/RJW/RjwEx | **rjwex**（例外） |
+| MilkCum/ACI/** | MilkCum.ACI.* |
+| PipeSystem | MilkCum.PipeSystem（独立 DLL） |
+
+构建：`Source/MilkCum.sln`，`-c 1.7` → `Versions/1.7/Assemblies/MilkCum.dll` + `Versions/1.7/Integrations/PipeSystem/Assemblies/MilkCum_PipeSystem.dll`。
+
+## Harmony Bootstrap 顺序
+
+1. PackageIdAlias（Mod 构造期）
+2. `MilkCum.Milk.HarmonyPatches` + `MilkCum.Milk.Comps` 属性补丁；手动 CompMilkable / Ingest / Prolactin
+3. `Cumpilation.*` + `CumpilationIntegration.ApplyPatches`
+4. `MilkCum.Compat` 属性补丁 + MenstruationCompat / VmeCompat.ApplyPatches
+5. `RjwPatchBootstrap`（`MilkCum.RJW` + `rjwex`）
+6. `AciPatchBootstrap`（仅 Biotech）
+7. `HarmonyPatchSelfCheck.RunAll`
+
+## Helpers 拆分（原 ExtensionHelper）
+
+| 类型 | 职责 |
+|------|------|
+| PawnMilkQueryExtensions | IsMilkable / MilkDef / MilkAmount / 乳状态查询 |
+| MilkPermissionExtensions | 挤奶/吸奶权限与名单 |
+| LactationRelationHelper | 伴侣/忙碌判定 |
+| NursingSpotHelper | 隐私点与挤奶建筑选取 |
+| LactatingStateCache | 泌乳状态缓存 |
+| BreastPoolExtensions | 双池容量/流速 |
+| PawnBodyUtilExtensions | 部位 / CompEquallyMilkable / 初乳记忆 |
 
 ## EMDefOf 常用项（示例）
 
 - ThingDef: EM_Prolactin, EM_Lucilactin, EM_HumanMilk, EM_MilkingPump, EM_MilkingElectric
-- HediffDef: EM_Prolactin_Tolerance, EM_Prolactin_Addiction, EM_Prolactin_High, EM_Mastitis, EM_BreastsEngorged, EM_LactatingGain, EM_AbsorptionDelay
+- HediffDef: EM_Prolactin_Tolerance, EM_Mastitis, EM_LactatingGain 等
 - JobDef: EM_InjectLactatingDrug, EM_ForcedBreastfeed, EM_ActiveSuckle
-- WorkGiverDef: EM_MilkEntity
-- ChemicalDef: EM_Prolactin_Chemical；NeedDef: Chemical_EM_Prolactin_Chemical（defName = "Chemical_" + ChemicalDef.defName，供物品信息成瘾区块显示）
-- ThoughtDef: EM_Prolactin_Joy, EM_Prolactin_Withdrawal, EM_ForcedMilking, EM_MilkPoolFull 等
-- PawnTableDef / PawnColumnDef: Milk_PawnTable, Milk_Lactating, Milk_Fullness, Milk_RemainingDays, Milk_MainButton
-- StatDef：已移除 EM_Milk_Amount_Factor、EM_Lactating_Efficiency_Factor。
-
-原版常用：HediffDefOf.Lactating, JobDefOf.Milk, JobDefOf.Breastfeed, JobDefOf.BabySuckle, ThingDefOf.Human, RaceProps.Humanlike。
 
 ## 翻译与 Lang
 
-- Keyed: `"Equal_Milking".Translate()`、`"EM.LactatingGainPercent".Translate(value)`；占位符 {0} 与参数顺序一致。
-- Def 默认文案：`def.SetDefaultLabel(text)`、`def.SetDefaultDesc(text)`（Lang 扩展）；若 DefInjected 已存在则跳过。
-- 组合词：`Lang.Join(Lang.Milk, Lang.Pump)` 等；原版词可用 `"Milk".DefLabel<ThingDef>()`、`HediffDefOf.Lactating.label`。
-- 新增 Keyed 键：在 Languages/English/Keyed 与 Languages/ChineseSimplified/Keyed 中同时添加同名键。
+- Keyed: English + ChineseSimplified 同步。
+- ACI Keyed 前缀保持 `ACI.`（代码 `StringRepository`）。
 
 ## 设置与 Scribe 键
 
-- 存档键前缀：`"EM.XXX"`（如 `"EM.MaxLactationStacks"`、`"EM.AllowMastitis"`）；修改会影响存档，需谨慎。
-- 委托到子对象时（如 MilkRiskSettings），对外仍用 EqualMilkingSettings 的静态属性，内部 Scribe 可复用子对象序列化。
+- 前缀 `"EM.XXX"`；月经同步：`EM.EnableMenstruationWashCumflationDrain`、`EM.EnableDeflateDrainMenstrualCums`。
 
-## Harmony 约定
+## Docs
 
-- 补丁类：`[HarmonyPatch(typeof(CompMilkable))]`、`[HarmonyPatch("Active", MethodType.Getter)]`。
-- 方法：`[HarmonyPrefix]` / `[HarmonyPostfix]`，`public static`；返回 bool 的 Prefix 中 `return false` 表示跳过原方法。
-- 替换 comp/driver：在 Constructor 或合适入口的 Prefix 中改 `__instance.compClass` / `driverClass` 等并 `return false`（或按需执行原逻辑）。
-- 注释注明设计来源（如「规格 7.8」「水池模型」「游戏已接管」）。
-
-## Docs 与逻辑分工
-
-- **游戏已接管**：成瘾/耐受数值、Need 升降、SeverityPerDay、分娩事件、体型/种族判定等由原版或 Def 驱动；C# 只读或挂接。
-- **参数联动**：baselineMilkDurationDays、allowMastitis、toleranceFlowImpactExponent 等与 `记忆库/参数.md` 一致。
-- **泌乳逻辑**：与 `记忆库/逻辑.md` 一致。目录见 `记忆库/README.md`。
+- 兼容/目录边界：`记忆库/兼容.md`；参数：`记忆库/参数.md`；逻辑：`记忆库/逻辑.md`。

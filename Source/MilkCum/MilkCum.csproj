@@ -18,10 +18,7 @@
   <ItemGroup>
     <!-- 排除 Cumpilation 自带的 AssemblyInfo，避免与 SDK 自动生成的重复 -->
     <Compile Remove="Cumpilation\Properties\AssemblyInfo.cs" />
-    <!-- RJW 硬依赖：合并进主程序集；PipeSystem 改为独立 Integrations DLL（审查 3.3） -->
-    <Compile Include="..\RJW\**\*.cs" />
-    <!-- ACI（Allow Consensual Incest - RJW Edition）合并进主程序集 -->
-    <Compile Include="..\ACI\**\*.cs" />
+    <!-- RJW / ACI 已收编到 Source/MilkCum/RJW 与 Source/MilkCum/ACI，由 SDK 默认收录 -->
   </ItemGroup>
   
   <ItemGroup>

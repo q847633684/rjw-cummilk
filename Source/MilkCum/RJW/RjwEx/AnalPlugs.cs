@@ -2,7 +2,6 @@ using System.Linq;
 using RimWorld;
 using Verse;
 using rjw;
-using rjw;
 using UnityEngine;
 
 namespace rjwex;

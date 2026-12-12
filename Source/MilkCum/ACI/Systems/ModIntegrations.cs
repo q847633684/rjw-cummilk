@@ -1,5 +1,5 @@
-﻿using ACI.Core.Constants;
-using ACI.Core.Mod;
+﻿using MilkCum.ACI.Core.Constants;
+using MilkCum.ACI.Core.Mod;
 using RimWorld;
 using System;
 using System.Collections.Generic;
@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using Verse;
 
-namespace ACI.Systems;
+namespace MilkCum.ACI.Systems;
 
 public static class AdoptionIntegration
 {

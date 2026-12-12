@@ -353,6 +353,10 @@
     <EM.EnableMenstruationMilkBridgeDesc>Womb-status milk bottle self-milks via Equal Milking pools; milking advances menstruation nipple progress (replaces old MilkModule). Requires RJW Menstruation.</EM.EnableMenstruationMilkBridgeDesc>
     <EM.EnableMenstruationFluidsBridge>Menstruation Fluids drip bridge</EM.EnableMenstruationFluidsBridge>
     <EM.EnableMenstruationFluidsBridgeDesc>Milk-drip overlay uses dual-pool fullness ratio (not vanilla Charge). Requires Menstruation Fluids.</EM.EnableMenstruationFluidsBridgeDesc>
+    <EM.EnableMenstruationWashCumflationDrain>Wash vagina → drain Cumflation</EM.EnableMenstruationWashCumflationDrain>
+    <EM.EnableMenstruationWashCumflationDrainDesc>When washing clears uterine cums, also reduce Cumflation severity by a matching fraction. Requires RJW Menstruation.</EM.EnableMenstruationWashCumflationDrainDesc>
+    <EM.EnableDeflateDrainMenstrualCums>Deflate → drain uterine cums</EM.EnableDeflateDrainMenstrualCums>
+    <EM.EnableDeflateDrainMenstrualCumsDesc>When Cumflation severity drops from deflate/leak, lightly force-excrete menstrual cums. Requires RJW Menstruation.</EM.EnableDeflateDrainMenstrualCumsDesc>
     <EM.EnableGonadzEstrogenFlowBridge>Gonadz estrogen flow bridge</EM.EnableGonadzEstrogenFlowBridge>
     <EM.EnableGonadzEstrogenFlowBridgeDesc>Lightly scales milk flow from Gonadz estrogen (~0.9–1.15). Requires Gonadz Reloaded. No belly volume (belly ≠ breast).</EM.EnableGonadzEstrogenFlowBridgeDesc>
     <EM.EnableSexperienceMilkingXp>Sexperience XP from milking</EM.EnableSexperienceMilkingXp>

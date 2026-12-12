@@ -1,6 +1,6 @@
-using Verse;
+﻿using Verse;
 
-namespace ACI.Systems.Reproduction;
+namespace MilkCum.ACI.Systems.Reproduction;
 
 public class HediffCompProperties_ACI_Bloodline : HediffCompProperties
 {

@@ -1,44 +1,16 @@
 using System.Collections.Generic;
 using System.Linq;
-using Cumpilation.Leaking;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
 using RimWorld;
 using rjw;
-using UnityEngine;
 using Verse;
-using Verse.AI;
-
-using static MilkCum.Milk.Helpers.Categories;
 
 namespace MilkCum.Milk.Helpers;
 
-public static partial class ExtensionHelper
+public static class PawnBodyUtilExtensions
 {
-
-    /// <summary>指定谁可以使用产出的奶/精液制品：无 producer 允许；自己始终允许；否则看产主 allowedConsumers，空=仅产主本人（囚犯/奴隶亦同，不默认允许殖民者，见 7.4）。劣质奶禁婴儿/幼体。</summary>
-    public static bool CanConsumeMilkProduct(this Pawn consumer, Thing food)
-    {
-        if (consumer == null || food == null) return true;
-        if (MilkQualityHelper.IsBabyBlockedByPoorMilk(consumer, food)) return false;
-        var comp = food.TryGetComp<CompShowProducer>();
-        if (comp?.producer == null) return true;
-        return consumer.CanReceiveProducerFluid(comp.producer);
-    }
-
-    /// <summary>接受指定产主的精/流体（自动椅灌入等同吃制品权限）：无产主允许；自己始终允许；否则看产主 allowedConsumers，空=仅产主本人。</summary>
-    public static bool CanReceiveProducerFluid(this Pawn consumer, Pawn producer)
-    {
-        if (consumer == null) return false;
-        if (producer == null) return true;
-        if (producer == consumer) return true;
-        var producerComp = producer.CompEquallyMilkable();
-        if (producerComp?.allowedConsumers == null || producerComp.allowedConsumers.Count == 0)
-            return false;
-        return producerComp.allowedConsumers.Contains(consumer);
-    }
-
     /// <summary>床的分配对象（床主）。兼容无 AssigningPawn 的 RimWorld 版本，通过 CompAssignableToPawn 获取。</summary>
     public static Pawn GetBedOwner(this Building_Bed bed)
     {
@@ -64,13 +36,6 @@ public static partial class ExtensionHelper
     {
         if (bed == null || pawn == null) return false;
         return bed.GetBedOwners().Contains(pawn);
-    }
-
-    public static bool AllowedToAutoBreastFeed(this Pawn pawn, Pawn baby)
-    {
-        if (!pawn.AllowedToBreastFeed(baby)) { return false; }
-        if (!baby.CompEquallyMilkable().AllowedToBeAutoFedBy(pawn)) { return false; }
-        return true;
     }
 
     /// <summary>分娩后首次泌乳成就类记忆；仅当尚未拥有该记忆时发放，供原版/RJW 分娩入口统一调用。</summary>
@@ -100,32 +65,7 @@ public static partial class ExtensionHelper
         }
         return true;
     }
-    public static bool CanBreastfeedButNotChildcare(this Pawn pawn, Pawn baby)
-    {
-        if (pawn.AllowedToAutoBreastFeed(baby) && pawn.IsLactating() // Can breastfeed
-            && (pawn.WorkTypeIsDisabled(WorkTypeDefOf.Childcare) || pawn.IsWorkTypeDisabledByAge(WorkTypeDefOf.Childcare, out _))) // But not childcare
-        {
-            return true;
-        }
-        return false;
-    }
-    public static string ChildcareText(this Pawn pawn, Pawn baby)
-    {
-        if (pawn.CanBreastfeedButNotChildcare(baby))
-        {
-            return Lang.Breastfeed;
-        }
-        if (pawn.AllowedToAutoBreastFeed(baby) && pawn.IsLactating())
-        {
-            return AutofeedMode.Childcare.Translate().CapitalizeFirst() + " & " + Lang.Breastfeed;
-        }
-        return AutofeedMode.Childcare.Translate().CapitalizeFirst();
-    }
-    public static ThingDef MilkDef(this Pawn pawn) => EqualMilkingSettings.GetMilkProductDef(pawn);
-    public static float MilkAmount(this Pawn pawn) => EqualMilkingSettings.GetMilkAmount(pawn);
-    public static float MilkMarketValue(this Pawn pawn) => pawn.MilkDef()?.BaseMarketValue ?? 0;
-    public static bool MilkTypeCanBreastfeed(this Pawn mom) => EqualMilkingSettings.MilkTypeCanBreastfeed(mom);
-    public static bool CanBreastfeedEver(this Pawn mom, Pawn baby) => EqualMilkingSettings.CanBreastfeedEver(mom, baby);
+
     public static HediffComp_EqualMilkingLactating LactatingHediffComp(this Pawn pawn) => pawn.health.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Lactating)?.TryGetComp<HediffComp_EqualMilkingLactating>();
     public static Hediff LactatingHediff(this Pawn pawn) => pawn.health.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Lactating);
     public static HediffWithComps_EqualMilkingLactating LactatingHediffWithComps(this Pawn pawn) => pawn.LactatingHediff() as HediffWithComps_EqualMilkingLactating;
@@ -153,7 +93,7 @@ public static partial class ExtensionHelper
         if (pawn == null) return null;
         try
         {
-            var bpr = rjw.Genital_Helper.get_genitalsBPR(pawn);
+            var bpr = Genital_Helper.get_genitalsBPR(pawn);
             if (bpr != null) return bpr;
         }
         catch (System.Exception e)
@@ -177,6 +117,7 @@ public static partial class ExtensionHelper
         if (pawn.Map != other.Map || pawn.Map == null || other.Map == null) return float.MaxValue;
         return pawn.Position.DistanceTo(other.Position);
     }
+
     public static void Set(this CompProperties_Milkable comp, RaceMilkType value)
     {
         comp.milkDef = DefDatabase<ThingDef>.GetNamed(value.milkTypeDefName, true);
@@ -184,13 +125,13 @@ public static partial class ExtensionHelper
         comp.milkIntervalDays = 1;
         comp.milkFemaleOnly = false;
     }
+
     public static CompEquallyMilkable CompEquallyMilkable(this ThingWithComps thing)
     {
         if (thing is not Pawn pawn) { return null; }
         CompEquallyMilkable comp = pawn.TryGetComp<CompEquallyMilkable>();
         if (comp == null)
         {
-            // 构造期勿调 MilkDef/MilkAmount（可能早于 RJW 部件）；运行时由 ResourceDef/ResourceAmount 动态取
             comp = new CompEquallyMilkable
             {
                 parent = pawn,
@@ -207,7 +148,9 @@ public static partial class ExtensionHelper
         }
         return comp;
     }
+
     public static bool IsNormalAnimal(this Pawn pawn) => pawn.IsAnimal && !pawn.IsMutant;
+
     public static bool IsAdultFemaleAnimalOfColony(this Pawn pawn)
     {
         return pawn.Faction == Faction.OfPlayer

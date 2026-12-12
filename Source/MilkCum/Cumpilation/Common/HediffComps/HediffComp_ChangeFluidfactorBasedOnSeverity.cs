@@ -24,7 +24,7 @@ namespace Cumpilation.Common
 
         protected float lastMultiplier = 1.0f;
 
-        public new HediffCompProperties_ChangeFluidfactorBasedOnSeverity Props => (HediffCompProperties_ChangeFluidfactorBasedOnSeverity)this.props;
+        public HediffCompProperties_ChangeFluidfactorBasedOnSeverity Props => (HediffCompProperties_ChangeFluidfactorBasedOnSeverity)this.props;
 
         public override void CompPostTick(ref float severityAdjustment)
         {

@@ -1,6 +1,6 @@
-using RimWorld;
+﻿using RimWorld;
 
-namespace ACI.Core.Constants;
+namespace MilkCum.ACI.Core.Constants;
 
 [DefOf]
 public static class ACITraitDefOf

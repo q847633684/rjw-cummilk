@@ -1,11 +1,11 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
-using ACI.Core.Mod;
-using ACI.Core.Utilities;
+using MilkCum.ACI.Core.Mod;
+using MilkCum.ACI.Core.Utilities;
 using RimWorld;
 using Verse;
 
-namespace ACI.Systems.Ideology;
+namespace MilkCum.ACI.Systems.Ideology;
 
 public static class PreceptVisibilityManager
 {

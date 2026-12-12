@@ -1,7 +1,7 @@
-using ACI.Core.Mod;
-using ACI.Core.Utilities;
-using ACI.Systems.Genetics;
-using ACI.Systems.Reproduction;
+﻿using MilkCum.ACI.Core.Mod;
+using MilkCum.ACI.Core.Utilities;
+using MilkCum.ACI.Systems.Genetics;
+using MilkCum.ACI.Systems.Reproduction;
 using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
@@ -12,7 +12,7 @@ using System.Reflection.Emit;
 using Verse;
 using Verse.Noise;
 
-namespace ACI.Patches.Harmony;
+namespace MilkCum.ACI.Patches.Harmony;
 
 public static class GeneticPatches
 {

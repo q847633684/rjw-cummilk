@@ -1,12 +1,12 @@
-using ACI.Core.Constants;
-using ACI.Core.Mod;
-using ACI.Core.Utilities;
-using ACI.Systems.Ideology;
+﻿using MilkCum.ACI.Core.Constants;
+using MilkCum.ACI.Core.Mod;
+using MilkCum.ACI.Core.Utilities;
+using MilkCum.ACI.Systems.Ideology;
 using RimWorld;
 using System.Collections.Generic;
 using Verse;
 
-namespace ACI.Systems.Relationships;
+namespace MilkCum.ACI.Systems.Relationships;
 
 public static class KinshipPreferenceValidator
 {

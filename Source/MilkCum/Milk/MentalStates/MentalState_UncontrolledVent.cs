@@ -54,7 +54,7 @@ public class MentalState_UncontrolledVent : MentalState
 		if (pawn.CurJobDef == JobDefOf.Milk || pawn.CurJobDef == JobDefOf.Goto)
 			return;
 
-		Building_Milking spot = ExtensionHelper.FindUsableMilkingBuilding(pawn, pawn);
+		Building_Milking spot = NursingSpotHelper.FindUsableMilkingBuilding(pawn, pawn);
 		if (spot != null && pawn.CanReserveAndReach(spot, PathEndMode.OnCell, Danger.Deadly))
 		{
 			Job j = JobMaker.MakeJob(JobDefOf.Milk, pawn, spot);
@@ -62,7 +62,7 @@ public class MentalState_UncontrolledVent : MentalState
 			pawn.jobs.StartJob(j, JobCondition.InterruptForced, null, false, true, null, null, false, false);
 			return;
 		}
-		IntVec3 cell = ExtensionHelper.FindPrivateNursingSpot(pawn, null, pawn.Position);
+		IntVec3 cell = NursingSpotHelper.FindPrivateNursingSpot(pawn, null, pawn.Position);
 		if (!cell.IsValid) cell = pawn.Position;
 		if (pawn.Position != cell)
 		{

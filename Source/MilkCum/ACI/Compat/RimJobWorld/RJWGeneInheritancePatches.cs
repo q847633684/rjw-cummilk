@@ -1,6 +1,6 @@
-﻿using ACI.Core.Mod;
-using ACI.Core.Utilities;
-using ACI.Systems.Genetics;
+﻿using MilkCum.ACI.Core.Mod;
+using MilkCum.ACI.Core.Utilities;
+using MilkCum.ACI.Systems.Genetics;
 using HarmonyLib;
 using RimWorld;
 using rjw;
@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Verse;
 
-namespace RimJobWorld_Integration
+namespace MilkCum.ACI.Compat.RimJobWorld
 {
     [HarmonyPatch(typeof(Hediff_BasePregnancy), "Initialize")]
     public static class RJWGeneInheritancePatches

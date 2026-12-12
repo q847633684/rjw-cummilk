@@ -24,7 +24,8 @@
         <DebugType>none</DebugType>
         <Optimize>true</Optimize>
         <ErrorReport>prompt</ErrorReport>
-        <WarningLevel>3</WarningLevel>
+        <WarningLevel>5</WarningLevel>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
         <Prefer32Bit>false</Prefer32Bit>
         <DefineConstants>TRACE</DefineConstants>
         <OutDirBase>../../Versions/$(Configuration)</OutDirBase>

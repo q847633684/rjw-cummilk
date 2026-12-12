@@ -1,14 +1,14 @@
-using System;
+﻿using System;
 using System.Reflection;
-using ACI.Core.Mod;
-using ACI.Core.Utilities;
-using ACI.Systems.Ideology;
-using ACI.Systems.Relationships;
+using MilkCum.ACI.Core.Mod;
+using MilkCum.ACI.Core.Utilities;
+using MilkCum.ACI.Systems.Ideology;
+using MilkCum.ACI.Systems.Relationships;
 using HarmonyLib;
 using RimWorld;
 using Verse;
 
-namespace ACI.Patches.Harmony;
+namespace MilkCum.ACI.Patches.Harmony;
 
 public static class RomanceCompatibilityPatches
 {

@@ -1,7 +1,7 @@
-using System;
+﻿using System;
 using Verse;
 
-namespace ACI.Core.Constants;
+namespace MilkCum.ACI.Core.Constants;
 
 public static class GameConstants
 {

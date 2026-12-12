@@ -23,7 +23,7 @@ public static class EmTransientCache
 		LactationSocialHelper.PruneTransientCaches(now);
 		JobGiver_StealMilk.PruneTransientCaches(now);
 		RjwBondageHelper.PruneTransientCaches(now);
-		ExtensionHelper.PruneLactatingStateCache(now);
+		LactatingStateCache.PruneLactatingStateCache(now);
 		RJWLustIntegration.PruneTransientCaches(now);
 		DubsBadHygieneCompat.PruneTransientCaches(now);
 	}
@@ -32,7 +32,7 @@ public static class EmTransientCache
 	public static void ClearAll()
 	{
 		_lastPruneTick = -99999;
-		ExtensionHelper.ClearLactatingStateCache();
+		LactatingStateCache.ClearLactatingStateCache();
 		LactationSocialHelper.ClearTransientCaches();
 		JobGiver_StealMilk.ClearTransientCaches();
 		RjwBondageHelper.ClearTransientCaches();

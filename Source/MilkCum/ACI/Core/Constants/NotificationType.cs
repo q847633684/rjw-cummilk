@@ -1,4 +1,4 @@
-namespace ACI.Core.Constants;
+﻿namespace MilkCum.ACI.Core.Constants;
 
 public enum NotificationType : byte
 {

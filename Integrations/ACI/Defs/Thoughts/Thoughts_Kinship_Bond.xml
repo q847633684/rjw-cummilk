@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
     <ThoughtDef>
         <defName>ACI_Kinship_Bond</defName>
         <thoughtClass>Thought_SituationalSocial</thoughtClass>
-        <workerClass>ACI.Systems.Thoughts.ThoughtWorker_FamilyRelationship</workerClass>
+        <workerClass>MilkCum.ACI.Systems.Thoughts.ThoughtWorker_FamilyRelationship</workerClass>
         <validWhileDespawned>true</validWhileDespawned>
         <stages>
             <li>

@@ -12,21 +12,19 @@ namespace MilkCum.Compat;
 
 /// <summary>
 /// Vanilla Milk Expanded 软桥：不引用 Building_Milk.dll，按类型名挂补丁。
-/// 审查 3.2：旧 EqualMilking_VME_HarmonyPatch.dll 依赖已更名的 EqualMilking 程序集，已失效。
+/// 由 <see cref="MilkCum.Core.PatchBootstrap"/> 显式调用；无独立 Harmony id / StaticConstructor。
 /// </summary>
-[StaticConstructorOnStartup]
-internal static class VmeCompat
+public static class VmeCompat
 {
 	// LoadFolders / About 用大写；ModsConfig 通常不区分大小写，双检更稳（复审 N6）
 	const string VmePackageId = "DRILLEDHEAD.MILKEXPANDED";
 	const string VmePackageIdLower = "drilledhead.milkexpanded";
 
-	static VmeCompat()
+	public static void ApplyPatches(Harmony harmony)
 	{
+		if (harmony == null) return;
 		if (!ModsConfig.IsActive(VmePackageId) && !ModsConfig.IsActive(VmePackageIdLower))
 			return;
-
-		var harmony = new Harmony("TianTian.MilkCum.vme");
 		try
 		{
 			PatchAssigningCandidates(harmony);

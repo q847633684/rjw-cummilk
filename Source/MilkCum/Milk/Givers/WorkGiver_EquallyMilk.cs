@@ -54,8 +54,8 @@ public class WorkGiver_EquallyMilk : WorkGiver_Milk
 			return false;
 		}
 
-		bool hand = ExtensionHelper.IsAllowedHandMilker(target, pawn);
-		bool machine = ExtensionHelper.IsAllowedMachineMilker(target, pawn);
+		bool hand = MilkPermissionExtensions.IsAllowedHandMilker(target, pawn);
+		bool machine = MilkPermissionExtensions.IsAllowedMachineMilker(target, pawn);
 		if (!hand && !machine)
 		{
 			// 持钥强行：右键强制；囚犯/奴隶可由 AI 自动。自由殖民者不自动强挤。
@@ -82,7 +82,7 @@ public class WorkGiver_EquallyMilk : WorkGiver_Milk
 			return false;
 		}
 
-		spot = ExtensionHelper.PickMilkingSpot(pawn, target, hand, machine);
+		spot = NursingSpotHelper.PickMilkingSpot(pawn, target, hand, machine);
 		if (machine && !hand && spot == null)
 		{
 			if (forced)

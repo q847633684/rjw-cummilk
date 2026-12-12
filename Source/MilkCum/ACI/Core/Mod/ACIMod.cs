@@ -1,11 +1,11 @@
-using System;
-using ACI.Patches.Harmony;
-using ACI.Systems.Ideology;
-using ACI.Systems.Relationships;
-using ACI.Systems.Reproduction;
+﻿using System;
+using MilkCum.ACI.Patches.Harmony;
+using MilkCum.ACI.Systems.Ideology;
+using MilkCum.ACI.Systems.Relationships;
+using MilkCum.ACI.Systems.Reproduction;
 using MilkCum.Core;
 
-namespace ACI.Core.Mod;
+namespace MilkCum.ACI.Core.Mod;
 
 /// <summary>
 /// Built-in ACI facade (merged into MilkCum.dll; settings stored in EqualMilkingSettings).

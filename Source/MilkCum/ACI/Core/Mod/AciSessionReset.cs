@@ -1,8 +1,8 @@
-using ACI.Systems.Reproduction;
+﻿using MilkCum.ACI.Systems.Reproduction;
 using MilkCum.Milk.Helpers;
 using Verse;
 
-namespace ACI.Core.Mod;
+namespace MilkCum.ACI.Core.Mod;
 
 /// <summary>挂 EventHelper：切档 / 开新档时清空 ACI 进程级静态缓存。</summary>
 [StaticConstructorOnStartup]

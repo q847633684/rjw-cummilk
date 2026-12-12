@@ -206,7 +206,7 @@ public static class ChildcareHelper
                 bool forcedSuckle = isActiveSuckle
                     && pawn.RaceProps.Humanlike
                     && baby != null
-                    && !ExtensionHelper.IsAllowedSuckler(pawn, baby);
+                    && !MilkPermissionExtensions.IsAllowedSuckler(pawn, baby);
                 if (forcedSuckle)
                 {
                     if (EMDefOf.EM_ForcedMilking != null)

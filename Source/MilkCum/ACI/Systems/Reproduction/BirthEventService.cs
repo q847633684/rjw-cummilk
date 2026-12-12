@@ -1,13 +1,13 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using ACI.Core.Constants;
-using ACI.Core.Strings;
-using ACI.Core.Utilities;
+using MilkCum.ACI.Core.Constants;
+using MilkCum.ACI.Core.Strings;
+using MilkCum.ACI.Core.Utilities;
 using RimWorld;
 using Verse;
 
-namespace ACI.Systems.Reproduction;
+namespace MilkCum.ACI.Systems.Reproduction;
 
 public static class BirthEventService
 {

@@ -1,8 +1,8 @@
-using ACI.Core.Utilities;
+﻿using MilkCum.ACI.Core.Utilities;
 using RimWorld;
 using Verse;
 
-namespace ACI.Systems.Thoughts;
+namespace MilkCum.ACI.Systems.Thoughts;
 
 public class ThoughtWorker_SharedBloodline : ThoughtWorker
 {

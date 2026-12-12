@@ -23,7 +23,7 @@ public class JobGiver_MilkSelf : ThinkNode_JobGiver
 			|| pawn.CompEquallyMilkable()?.ActiveAndFull != true)
 			return null;
 
-		Building_Milking milkingSpot = ExtensionHelper.PickMilkingSpot(pawn, pawn, hand, machine);
+		Building_Milking milkingSpot = NursingSpotHelper.PickMilkingSpot(pawn, pawn, hand, machine);
 		if (machine && !hand && milkingSpot == null) return null;
 
 		float yieldFactor = pawn.GetStatValue(StatDefOf.AnimalGatherYield) + (milkingSpot?.YieldOffset() ?? 0f);
@@ -33,7 +33,7 @@ public class JobGiver_MilkSelf : ThinkNode_JobGiver
 		// 仅手挤（无台）：当前位置不私密时把 TargetB 设为私密格
 		if (milkingSpot == null && hand)
 		{
-			IntVec3 priv = ExtensionHelper.FindPrivateNursingSpot(pawn, null, pawn.Position);
+			IntVec3 priv = NursingSpotHelper.FindPrivateNursingSpot(pawn, null, pawn.Position);
 			if (priv.IsValid && priv != pawn.Position)
 				job.targetB = priv;
 		}

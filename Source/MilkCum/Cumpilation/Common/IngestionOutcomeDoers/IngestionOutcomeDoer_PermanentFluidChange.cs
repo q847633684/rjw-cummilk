@@ -12,7 +12,7 @@ namespace Cumpilation.Common
     public class IngestionOutcomeDoer_PermanentFluidChange : IngestionOutcomeDoer_PartTargetting
     {
 
-        SexFluidDef fluid;
+        public SexFluidDef fluid;
 
         protected bool wasApplied = false; // internal note to enable the "Ingestion With Penalty on Failure"
 

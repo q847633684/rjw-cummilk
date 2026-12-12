@@ -1,10 +1,10 @@
-using System;
-using ACI.Core.Constants;
-using ACI.Core.Utilities;
+﻿using System;
+using MilkCum.ACI.Core.Constants;
+using MilkCum.ACI.Core.Utilities;
 using RimWorld;
 using Verse;
 
-namespace ACI.Systems.Reproduction;
+namespace MilkCum.ACI.Systems.Reproduction;
 
 public class BirthManager
 {

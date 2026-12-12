@@ -44,7 +44,7 @@ public static class MilkQualityHelper
 		if (EMDefOf.EM_Mastitis == null || milked.health?.hediffSet == null) return false;
 		for (int i = 0; i < drainedKeys.Count; i++)
 		{
-			string poolKey = ExtensionHelper.GetPoolKeyFromSideKey(drainedKeys[i]);
+			string poolKey = BreastPoolExtensions.GetPoolKeyFromSideKey(drainedKeys[i]);
 			BodyPartRecord part = milked.GetPartForPoolKey(poolKey);
 			if (part == null) continue;
 			if (milked.GetMilkFlowMultiplierFromConditions(part) < 0.999f)

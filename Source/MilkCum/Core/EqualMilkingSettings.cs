@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
@@ -70,6 +70,10 @@ internal partial class EqualMilkingSettings : ModSettings
 	public static bool enableMenstruationMilkBridge = true;
 	/// <summary>Menstruation Fluids 漏奶图用双池满度比例。</summary>
 	public static bool enableMenstruationFluidsBridge = true;
+	/// <summary>清洗阴道排出宫腔 cums 时，按比例消退 Cumflation（可关）。</summary>
+	public static bool enableMenstruationWashCumflationDrain = true;
+	/// <summary>放气/漏精消退 Cumflation 时，轻度排出月经宫腔 cums（可关）。</summary>
+	public static bool enableDeflateDrainMenstrualCums = true;
 	/// <summary>Gonadz 雌激素轻微调整流速（生殖内分泌；不含肚胀——肚≠乳）。</summary>
 	public static bool enableGonadzEstrogenFlowBridge = true;
 	public static bool enableSexperienceMilkingXp = true;
@@ -82,8 +86,8 @@ internal partial class EqualMilkingSettings : ModSettings
 	public static bool enableDbhHygieneFeedback = true;
 	public static bool enableDbhSewagePush = true;
 	public static bool enableBuiltInPipeSystem = true;
-	private static ACI.Core.Mod.ACIModSettings _aciSettings;
-	public static ACI.Core.Mod.ACIModSettings AciSettings => _aciSettings ??= new ACI.Core.Mod.ACIModSettings();
+	private static MilkCum.ACI.Core.Mod.ACIModSettings _aciSettings;
+	public static MilkCum.ACI.Core.Mod.ACIModSettings AciSettings => _aciSettings ??= new MilkCum.ACI.Core.Mod.ACIModSettings();
 	// 乳腺炎可配置：是否启用、基准 MTB（天）、满池过久风险系数、卫生风险系数
 	// 耐受对泌乳效率的影响：关闭则 E_tol 恒为 1；指数控制曲线（1=线性）
 	// 建议 13：收拢为 MilkRiskSettings，便于序列化与 UI 分组；对外仍用静态属性
@@ -286,6 +290,8 @@ internal partial class EqualMilkingSettings : ModSettings
 		Scribe_Values.Look(ref enableMenstruationFlowBridge, "EM.EnableMenstruationFlowBridge", true);
 		Scribe_Values.Look(ref enableMenstruationMilkBridge, "EM.EnableMenstruationMilkBridge", true);
 		Scribe_Values.Look(ref enableMenstruationFluidsBridge, "EM.EnableMenstruationFluidsBridge", true);
+		Scribe_Values.Look(ref enableMenstruationWashCumflationDrain, "EM.EnableMenstruationWashCumflationDrain", true);
+		Scribe_Values.Look(ref enableDeflateDrainMenstrualCums, "EM.EnableDeflateDrainMenstrualCums", true);
 		Scribe_Values.Look(ref enableGonadzEstrogenFlowBridge, "EM.EnableGonadzEstrogenFlowBridge", true);
 		Scribe_Values.Look(ref enableSexperienceMilkingXp, "EM.EnableSexperienceMilkingXp", true);
 		Scribe_Values.Look(ref enableQuirksLactationBridge, "EM.EnableQuirksLactationBridge", true);
@@ -297,7 +303,7 @@ internal partial class EqualMilkingSettings : ModSettings
 		Scribe_Values.Look(ref enableDbhSewagePush, "EM.EnableDbhSewagePush", true);
 		Scribe_Values.Look(ref enableBuiltInPipeSystem, "EM.EnableBuiltInPipeSystem", true);
 		Scribe_Deep.Look(ref _aciSettings, "EM.AciSettings");
-		_aciSettings ??= new ACI.Core.Mod.ACIModSettings();
+		_aciSettings ??= new MilkCum.ACI.Core.Mod.ACIModSettings();
 		Scribe_Deep.Look(ref _risk, "EM.MilkRiskSettings");
 		if (_risk == null) _risk = new MilkRiskSettings();
 		Scribe_Values.Look(ref enableToleranceDynamic, "EM.EnableToleranceDynamic", false);

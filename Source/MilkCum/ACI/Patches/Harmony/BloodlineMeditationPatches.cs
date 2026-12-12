@@ -1,10 +1,10 @@
-using ACI.Core.Mod;
-using ACI.Systems.Royalty;
+﻿using MilkCum.ACI.Core.Mod;
+using MilkCum.ACI.Systems.Royalty;
 using HarmonyLib;
 using RimWorld;
 using Verse;
 
-namespace ACI.Patches.Harmony;
+namespace MilkCum.ACI.Patches.Harmony;
 
 public static class BloodlineMeditationPatches
 {

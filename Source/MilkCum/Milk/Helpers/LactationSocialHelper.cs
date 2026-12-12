@@ -437,7 +437,7 @@ public static class LactationSocialHelper
 			&& (IsParentChildRelation(producer, other) || IsSiblingRelation(producer, other)))
 		{
 			bool authorized = isSuckle
-				? ExtensionHelper.IsAllowedSuckler(producer, other)
+				? MilkPermissionExtensions.IsAllowedSuckler(producer, other)
 				: producer.CompEquallyMilkable()?.allowedConsumers?.Contains(other) == true;
 			if (!authorized) awkward = true;
 		}
@@ -454,7 +454,7 @@ public static class LactationSocialHelper
 		}
 
 		// 未经授权的成人吸奶（饮用制品：非直系未授权走陌生人羞耻，不在此叠）
-		if (!awkward && isSuckle && otherAdult && !ExtensionHelper.IsAllowedSuckler(producer, other))
+		if (!awkward && isSuckle && otherAdult && !MilkPermissionExtensions.IsAllowedSuckler(producer, other))
 			awkward = true;
 
 		if (!awkward || EMDefOf.EM_KinshipMilkAwkward == null) return false;

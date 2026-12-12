@@ -1,8 +1,8 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace ACI.Core.Utilities;
+namespace MilkCum.ACI.Core.Utilities;
 
 public class LRUCache<TKey, TValue> where TKey : notnull where TValue : notnull
 {

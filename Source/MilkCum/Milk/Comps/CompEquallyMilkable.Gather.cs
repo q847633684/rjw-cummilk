@@ -84,7 +84,7 @@ public partial class CompEquallyMilkable : CompMilkable
                 .OrderBy(g =>
                 {
                     string anyKey = g.First().Key;
-                    string poolKey = ExtensionHelper.GetPoolKeyFromSideKey(anyKey);
+                    string poolKey = BreastPoolExtensions.GetPoolKeyFromSideKey(anyKey);
                     BodyPartRecord part = Pawn.GetPartForPoolKey(poolKey);
                     return Pawn.GetMilkFlowMultiplierFromConditions(part) < 0.999f ? 1 : 0;
                 })
@@ -227,7 +227,7 @@ public partial class CompEquallyMilkable : CompMilkable
         else if (num > 0)
         {
             // 挤奶「允许」看手/机名单（自挤始终允许）；吃制品/吸奶不授予工业挤奶权
-            bool allowed = doer == pawn || ExtensionHelper.IsAllowedAnyMilker(pawn, doer);
+            bool allowed = doer == pawn || MilkPermissionExtensions.IsAllowedAnyMilker(pawn, doer);
             IdeoCompat.NotifyMilked(pawn, doer, allowed, fullnessRatioBefore);
             SexperienceCompat.LearnFromMilking(doer, QuirksCompat.HasLactationQuirk(doer) ? 55f : 40f);
             // 按侧分摊件数，各侧独立盖章（与便携泵同口径）
@@ -237,7 +237,7 @@ public partial class CompEquallyMilkable : CompMilkable
         // 10.8-5：挤奶心情细分 — 被允许的人挤奶给正面记忆，否则给强制挤奶负面记忆
         if (drained > 0f && parent is Pawn milkedPawn && milkedPawn.RaceProps.Humanlike && milkedPawn.needs?.mood?.thoughts?.memories != null)
         {
-            if (doer == milkedPawn || ExtensionHelper.IsAllowedAnyMilker(milkedPawn, doer))
+            if (doer == milkedPawn || MilkPermissionExtensions.IsAllowedAnyMilker(milkedPawn, doer))
             {
                 if (EMDefOf.EM_AllowedMilking != null)
                     milkedPawn.needs.mood.thoughts.memories.TryGainMemory(EMDefOf.EM_AllowedMilking);
@@ -432,7 +432,7 @@ public partial class CompEquallyMilkable : CompMilkable
                 bestKey = entries[i].Key;
             }
         }
-        BodyPartRecord part = Pawn.GetPartForPoolKey(ExtensionHelper.GetPoolKeyFromSideKey(bestKey));
+        BodyPartRecord part = Pawn.GetPartForPoolKey(BreastPoolExtensions.GetPoolKeyFromSideKey(bestKey));
         return part ?? Pawn.GetBreastOrChestPart();
     }
 

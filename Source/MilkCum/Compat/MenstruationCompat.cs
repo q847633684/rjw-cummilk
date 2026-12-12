@@ -112,11 +112,80 @@ public static class MenstruationCompat
 		}
 	}
 
-	/// <summary>挂 Fluids 漏奶图 + 清洗阴道封堵（浮菜单灰显 + Job FailOn）。</summary>
+	/// <summary>挂 Fluids 漏奶图 + 清洗阴道封堵 + cums↔Cumflation 轻度同步。</summary>
 	public static void ApplyPatches(Harmony harmony)
 	{
 		ApplyFluidsMilkFullnessPatch(harmony);
 		ApplyVaginaWashingSealPatch(harmony);
+		ApplyCumflationSyncPatches(harmony);
+	}
+
+	static void ApplyCumflationSyncPatches(Harmony harmony)
+	{
+		if (!ModsConfig.IsActive("rjw.menstruation")) return;
+		try
+		{
+			var compType = AccessTools.TypeByName("RJW_Menstruation.HediffComp_Menstruation");
+			var cumType = AccessTools.TypeByName("RJW_Menstruation.Cum");
+			var cumOutForce = compType != null && cumType != null
+				? AccessTools.Method(compType, "CumOut", new[] { cumType, typeof(float) })
+				: null;
+			if (cumOutForce != null)
+				harmony.Patch(cumOutForce, postfix: new HarmonyMethod(typeof(MenstruationCompat), nameof(CumOut_Force_Postfix)));
+			else
+				Log.WarningOnce("[MilkCum] HediffComp_Menstruation.CumOut(Cum,float) not found; wash→Cumflation sync skipped.", 0x5741534B);
+		}
+		catch (Exception ex)
+		{
+			Log.WarningOnce($"[MilkCum] Menstruation cums↔Cumflation sync bridge failed: {ex.Message}", 0x5741534C);
+		}
+	}
+
+	/// <summary>清洗等强制 CumOut(portion) 后，按 portion 消退 Cumflation。</summary>
+	public static void CumOut_Force_Postfix(HediffComp __instance, float portion)
+	{
+		if (!EqualMilkingSettings.enableMenstruationWashCumflationDrain) return;
+		Pawn pawn = __instance?.parent?.pawn;
+		if (pawn == null || portion <= 0f) return;
+		try
+		{
+			var hed = Cumpilation.Cumflation.CumflationUtility.GetOrCreateCumflationHediff(pawn);
+			if (hed == null || hed.Severity <= 0f) return;
+			float drain = Mathf.Clamp(portion, 0.05f, 1f) * 0.35f;
+			hed.Severity = Mathf.Max(0f, hed.Severity - drain);
+			if (hed.Severity <= 0.001f)
+				pawn.health.RemoveHediff(hed);
+		}
+		catch (Exception ex)
+		{
+			Log.WarningOnce($"[MilkCum] wash→Cumflation drain failed: {ex.Message}", 0x5741534D);
+		}
+	}
+
+	/// <summary>Cumflation 减轻时轻度强制排出宫腔 cums（放气/漏精调用）。</summary>
+	public static void NotifyCumflationSeverityReduced(Pawn pawn, float severityDelta)
+	{
+		if (!EqualMilkingSettings.enableDeflateDrainMenstrualCums || pawn == null || severityDelta <= 0f) return;
+		if (!ModsConfig.IsActive("rjw.menstruation")) return;
+		try
+		{
+			float portion = Mathf.Clamp(severityDelta * 2.5f, 0.02f, 0.15f);
+			var util = AccessTools.TypeByName("RJW_Menstruation.MenstruationUtility");
+			var getAll = AccessTools.Method(util, "GetMenstruationComps", new[] { typeof(Pawn) });
+			var cumType = AccessTools.TypeByName("RJW_Menstruation.Cum");
+			if (getAll == null || cumType == null) return;
+			if (getAll.Invoke(null, new object[] { pawn }) is not System.Collections.IEnumerable all) return;
+			foreach (object c in all)
+			{
+				if (c == null) continue;
+				var cumOut = AccessTools.Method(c.GetType(), "CumOut", new[] { cumType, typeof(float) });
+				cumOut?.Invoke(c, new object[] { null, portion });
+			}
+		}
+		catch (Exception ex)
+		{
+			Log.WarningOnce($"[MilkCum] deflate→cums drain failed: {ex.Message}", 0x5741534E);
+		}
 	}
 
 	/// <summary>贞操 / 阴道塞 / 关着的带锁吸阴泵（及同类 blocks_vagina）。</summary>
@@ -187,7 +256,7 @@ public static class MenstruationCompat
 	}
 
 	/// <summary>贞操带 / 阴道塞 / 关着的带锁吸阴泵时 FailOn，避免绕过封堵清洗宫腔 cums。</summary>
-	public static void VaginaWashing_MakeNewToils_Postfix(JobDriver __instance, ref IEnumerable<Toil> __result)
+	public static void VaginaWashing_MakeNewToils_Postfix(JobDriver __instance)
 	{
 		if (__instance?.pawn == null) return;
 		Pawn p = __instance.pawn;

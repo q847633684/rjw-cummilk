@@ -1,9 +1,9 @@
-using ACI.Core.Mod;
-using ACI.Core.Utilities;
+﻿using MilkCum.ACI.Core.Mod;
+using MilkCum.ACI.Core.Utilities;
 using HarmonyLib;
 using Verse;
 
-namespace ACI.Patches.Harmony;
+namespace MilkCum.ACI.Patches.Harmony;
 
 public static class BloodlineCleanupPatches
 {

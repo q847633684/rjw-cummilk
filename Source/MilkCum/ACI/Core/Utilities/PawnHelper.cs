@@ -1,7 +1,7 @@
-using RimWorld;
+﻿using RimWorld;
 using Verse;
 
-namespace ACI.Core.Utilities;
+namespace MilkCum.ACI.Core.Utilities;
 
 public static class PawnHelper
 {

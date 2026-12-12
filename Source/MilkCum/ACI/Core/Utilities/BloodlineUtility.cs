@@ -1,11 +1,11 @@
-using ACI.Core.Constants;
-using ACI.Systems.Genetics;
+﻿using MilkCum.ACI.Core.Constants;
+using MilkCum.ACI.Systems.Genetics;
 using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
 using Verse;
 
-namespace ACI.Core.Utilities;
+namespace MilkCum.ACI.Core.Utilities;
 
 [StaticConstructorOnStartup]
 public static class BloodlineUtility

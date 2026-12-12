@@ -14,7 +14,7 @@ public class JobGiver_BreastCare : ThinkNode_JobGiver
 		if (!LactationSocialHelper.CanSelfBreastCare(pawn)) return null;
 		if (!BreastAccess.Can(BreastAccessKind.BreastCare, pawn, pawn, out _)) return null;
 		if (!pawn.CanReserve(pawn)) return null;
-		IntVec3 spot = ExtensionHelper.FindPrivateNursingSpot(pawn, null, pawn.Position);
+		IntVec3 spot = NursingSpotHelper.FindPrivateNursingSpot(pawn, null, pawn.Position);
 		Job job = JobMaker.MakeJob(EMDefOf.EM_BreastCare, pawn);
 		if (spot.IsValid && spot != pawn.Position)
 			job.targetB = spot;

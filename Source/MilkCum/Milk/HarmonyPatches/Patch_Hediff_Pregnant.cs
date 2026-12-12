@@ -1,0 +1,48 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using HarmonyLib;
+using MilkCum.Core;
+using MilkCum.Milk.Comps;
+using MilkCum.Milk.Helpers;
+using MilkCum.Milk.World;
+using RimWorld;
+using rjw;
+using UnityEngine;
+using Verse;
+using Verse.AI;
+
+namespace MilkCum.Milk.HarmonyPatches;
+/// <summary>1.7：Hediff_Pregnant 在 Verse（不再在 RimWorld）。</summary>
+[HarmonyPatch(typeof(Hediff_Pregnant))]
+public static class Hediff_Pregnant_Patch
+{
+    /// <summary>
+    /// 设计原则 2/7：仅 Postfix 挂接，不替换原版 DoBirthSpawn。分娩成功结束后再为母亲添加 Lactating / 初始化水池，避免 Prefix 在中途被其它模组拦截时误加，也减少与原版事后 AddHediff 的双次合并。
+    /// 1.7 签名：DoBirthSpawn(Pawn mother, Pawn father)。
+    /// </summary>
+    [HarmonyPostfix]
+    [HarmonyPatch(nameof(Hediff_Pregnant.DoBirthSpawn))]
+    public static void DoBirthSpawn_Postfix(Pawn mother, Pawn father)
+    {
+        if (mother?.health?.hediffSet == null) return;
+        if (mother.IsNormalAnimal())
+        {
+            mother.health.GetOrAddHediff(HediffDefOf.Lactating, mother.GetBreastOrChestPart());
+            PoolModelBirthHelper.ApplyBirthPoolValues(mother);
+            return;
+        }
+        if (mother.RaceProps?.Humanlike == true
+            && !mother.health.hediffSet.HasHediff(HediffDefOf.Lactating))
+        {
+            mother.health.GetOrAddHediff(HediffDefOf.Lactating, mother.GetBreastOrChestPart());
+        }
+        // 人类分娩：若已有 Lactating（如药物）也叠加剩余天数+10、当前泌乳量+基础值
+        if (mother.RaceProps?.Humanlike == true)
+            PoolModelBirthHelper.ApplyBirthPoolValues(mother);
+        PawnBodyUtilExtensions.TryGiveFirstLactationBirthMemory(mother);
+        LactationPhysiologyHelper.NotifyBirthLactation(mother);
+    }
+}
+

@@ -87,7 +87,7 @@
 				<li Class="PatchOperationAdd">
 					<xpath>Defs/HediffDef[defName="PregnantHuman"]/comps</xpath>
 					<value>
-						<li Class="ACI.Systems.Reproduction.HediffCompProperties_ACI_Bloodline"/>
+						<li Class="MilkCum.ACI.Systems.Reproduction.HediffCompProperties_ACI_Bloodline"/>
 					</value>
 				</li>
 			</operations>

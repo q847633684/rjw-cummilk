@@ -1,13 +1,13 @@
-using ACI.Core.Constants;
-using ACI.Core.Mod;
-using ACI.Core.Utilities;
+﻿using MilkCum.ACI.Core.Constants;
+using MilkCum.ACI.Core.Mod;
+using MilkCum.ACI.Core.Utilities;
 using RimWorld;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using Verse;
 
-namespace ACI.Systems.Relationships;
+namespace MilkCum.ACI.Systems.Relationships;
 
 public class RelationshipValidator
 {

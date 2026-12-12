@@ -350,9 +350,9 @@ public static class RjwBondageHelper
 		if (keyholder != locked)
 		{
 			JobDef cur = keyholder.CurJobDef;
-			if (cur == JobDefOf.Milk && !ExtensionHelper.IsAllowedAnyMilker(locked, keyholder))
+			if (cur == JobDefOf.Milk && !MilkPermissionExtensions.IsAllowedAnyMilker(locked, keyholder))
 				return;
-			if (cur == EMDefOf.EM_ActiveSuckle && !ExtensionHelper.IsAllowedSuckler(locked, keyholder))
+			if (cur == EMDefOf.EM_ActiveSuckle && !MilkPermissionExtensions.IsAllowedSuckler(locked, keyholder))
 				return;
 		}
 		bool bond = keyholder.IsLovePartnerOf(locked);

@@ -1,6 +1,6 @@
-using ACI.Core.Constants;
-using ACI.Core.Strings;
-using ACI.Patches.Harmony;
+﻿using MilkCum.ACI.Core.Constants;
+using MilkCum.ACI.Core.Strings;
+using MilkCum.ACI.Patches.Harmony;
 using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,7 +8,7 @@ using System.Reflection;
 using UnityEngine;
 using Verse;
 
-namespace ACI.Core.Mod;
+namespace MilkCum.ACI.Core.Mod;
 
 public class ACIModSettings : ModSettings
 {
@@ -112,7 +112,7 @@ public class ACIModSettings : ModSettings
         // Debug Logging (Dev Mode only)
         if (Prefs.DevMode)
         {
-            listing.CheckboxLabeled("ACI.EnableAdvancedLogging".Translate(), ref enableAdvancedLogging, "ACI.EnableAdvancedLoggingDesc".Translate());
+            listing.CheckboxLabeled("MilkCum.ACI.EnableAdvancedLogging".Translate(), ref enableAdvancedLogging, "MilkCum.ACI.EnableAdvancedLoggingDesc".Translate());
             listing.Gap(10f);
         }
 
@@ -131,7 +131,7 @@ public class ACIModSettings : ModSettings
         Rect rect = listing.GetRect(30f);
         Rect buttonRect = new Rect(rect.x, rect.y, (rect.width / 2f) - 5f, rect.height);
 
-        if (Widgets.ButtonText(buttonRect, "ACI.ResetToBasicSettings".Translate()))
+        if (Widgets.ButtonText(buttonRect, "MilkCum.ACI.ResetToBasicSettings".Translate()))
         {
             ResetToDefault();
         }
@@ -223,14 +223,14 @@ public class ACIModSettings : ModSettings
 
             if (ModsConfig.IdeologyActive && RoyalSuccessionPatches.IsVIEMemesActive)
             {
-                listing.CheckboxLabeled("ACI.EnableBloodlineSuccession".Translate(), ref enableBloodlineSuccession, "ACI.EnableBloodlineSuccessionDesc".Translate());
+                listing.CheckboxLabeled("MilkCum.ACI.EnableBloodlineSuccession".Translate(), ref enableBloodlineSuccession, "MilkCum.ACI.EnableBloodlineSuccessionDesc".Translate());
             }
         }
 
         // https://steamcommunity.com/sharedfiles/filedetails/?id=3698779894
         if (ModsConfig.IsActive("Rycon.FamilyRelationsAdoption"))
         {
-            listing.CheckboxLabeled("ACI.EnableAdoptions".Translate(), ref enableAdoptions, "ACI.EnableAdoptionsDesc".Translate());
+            listing.CheckboxLabeled("MilkCum.ACI.EnableAdoptions".Translate(), ref enableAdoptions, "MilkCum.ACI.EnableAdoptionsDesc".Translate());
         }
 
         //if (ModsConfig.IsActive("rim.job.world"))

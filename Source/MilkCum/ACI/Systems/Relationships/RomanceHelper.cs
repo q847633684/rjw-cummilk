@@ -1,9 +1,9 @@
-using ACI.Core.Mod;
-using ACI.Core.Utilities;
-using ACI.Systems.Ideology;
+﻿using MilkCum.ACI.Core.Mod;
+using MilkCum.ACI.Core.Utilities;
+using MilkCum.ACI.Systems.Ideology;
 using Verse;
 
-namespace ACI.Systems.Relationships;
+namespace MilkCum.ACI.Systems.Relationships;
 
 public class RomanceHelper
 {

@@ -27,6 +27,7 @@ namespace Cumpilation.Leaking
 				if (Rand.Chance(num))
 				{
 					parent.Severity -= 0.005f;
+					MilkCum.Compat.MenstruationCompat.NotifyCumflationSeverityReduced(parent.pawn, 0.005f);
 					if (parent.pawn.MapHeld == null) return;
 					DropCumFilth();
 				}
@@ -37,6 +38,7 @@ namespace Cumpilation.Leaking
 				&& Rand.Chance((parent.Severity - 0.9f) * Props.leakRate * Settings.LeakRate * 0.0004f))
 			{
 				parent.Severity -= 0.002f;
+				MilkCum.Compat.MenstruationCompat.NotifyCumflationSeverityReduced(parent.pawn, 0.002f);
 				if (parent.pawn.MapHeld == null) return;
 				DropCumFilth();
 			}

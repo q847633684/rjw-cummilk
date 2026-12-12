@@ -1,15 +1,15 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using ACI.Core.Constants;
-using ACI.Core.Mod;
-using ACI.Core.Utilities;
-using ACI.Systems.Ideology;
+using MilkCum.ACI.Core.Constants;
+using MilkCum.ACI.Core.Mod;
+using MilkCum.ACI.Core.Utilities;
+using MilkCum.ACI.Systems.Ideology;
 using RimWorld;
 using Verse;
 
-namespace ACI.Systems.Royalty;
+namespace MilkCum.ACI.Systems.Royalty;
 
 public static class MeditationCalculator
 {

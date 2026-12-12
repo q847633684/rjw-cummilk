@@ -353,6 +353,10 @@
     <EM.EnableMenstruationMilkBridgeDesc>月经窗口奶瓶自行挤奶走本 mod 双池；挤奶后推进对方乳头进度（替代旧 MilkModule）。需 RJW Menstruation。</EM.EnableMenstruationMilkBridgeDesc>
     <EM.EnableMenstruationFluidsBridge>月经 Fluids 漏奶图桥</EM.EnableMenstruationFluidsBridge>
     <EM.EnableMenstruationFluidsBridgeDesc>漏奶叠加层按双池满度比例显示（不再误读 Charge）。需 Menstruation Fluids。</EM.EnableMenstruationFluidsBridgeDesc>
+    <EM.EnableMenstruationWashCumflationDrain>清洗阴道→消退 Cumflation</EM.EnableMenstruationWashCumflationDrain>
+    <EM.EnableMenstruationWashCumflationDrainDesc>清洗排出宫腔 cums 时，按相同比例减轻 Cumflation 肚胀。需 RJW Menstruation。</EM.EnableMenstruationWashCumflationDrainDesc>
+    <EM.EnableDeflateDrainMenstrualCums>放气→排出宫腔 cums</EM.EnableDeflateDrainMenstrualCums>
+    <EM.EnableDeflateDrainMenstrualCumsDesc>放气/漏精消退 Cumflation 时，轻度强制排出月经宫腔 cums。需 RJW Menstruation。</EM.EnableDeflateDrainMenstrualCumsDesc>
     <EM.EnableGonadzEstrogenFlowBridge>Gonadz 雌激素流速桥</EM.EnableGonadzEstrogenFlowBridge>
     <EM.EnableGonadzEstrogenFlowBridgeDesc>根据 Gonadz 雌激素轻微调整产奶流速（约 0.9～1.15）。需 Gonadz Reloaded。不含肚胀（肚≠乳）。</EM.EnableGonadzEstrogenFlowBridgeDesc>
     <EM.EnableSexperienceMilkingXp>挤奶/哺乳给 Sexperience XP</EM.EnableSexperienceMilkingXp>

@@ -1,4 +1,4 @@
-namespace ACI.Systems.Relationships;
+﻿namespace MilkCum.ACI.Systems.Relationships;
 
 public enum KinshipPreferenceType
 {

@@ -1,11 +1,11 @@
-using System;
+﻿using System;
 using System.Reflection;
-using ACI.Core.Mod;
+using MilkCum.ACI.Core.Mod;
 using HarmonyLib;
 using RimWorld;
 using Verse;
 
-namespace ACI.Patches.Harmony;
+namespace MilkCum.ACI.Patches.Harmony;
 
 public static class PreceptCleanupPatches
 {

@@ -6,7 +6,7 @@ namespace MilkCum.RJW;
 
 /// <summary>
 /// 泌乳期乳房「变大」改为虚拟容量加成，不写回 RJW Hediff.Severity（避免与 HediffComp_SexPart 抢字段）。
-/// 实际乘数见 <see cref="ExtensionHelper.GetLactatingBreastSeverityVirtual"/>。
+/// 实际乘数见 <see cref="BreastPoolExtensions.GetLactatingBreastSeverityVirtual"/>。
 /// 原版 Game.FillComponents 会自动实例化 GameComponent 子类，无需再 Harmony 挂 FinalizeInit。
 /// </summary>
 public class RJWLactatingBreastSizeGameComponent : GameComponent

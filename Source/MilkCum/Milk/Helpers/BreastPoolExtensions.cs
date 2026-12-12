@@ -14,7 +14,7 @@ using static MilkCum.Milk.Helpers.Categories;
 
 namespace MilkCum.Milk.Helpers;
 
-public static partial class ExtensionHelper
+public static class BreastPoolExtensions
 {
     #region Milk
     /// <summary>

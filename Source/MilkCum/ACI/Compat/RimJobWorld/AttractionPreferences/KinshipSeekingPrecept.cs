@@ -1,14 +1,14 @@
-﻿using ACI.Core.Mod;
-using ACI.Core.Utilities;
-using ACI.Systems;
-using ACI.Systems.Ideology;
-using ACI.Systems.Relationships;
+﻿using MilkCum.ACI.Core.Mod;
+using MilkCum.ACI.Core.Utilities;
+using MilkCum.ACI.Systems;
+using MilkCum.ACI.Systems.Ideology;
+using MilkCum.ACI.Systems.Relationships;
 using rjw;
 using rjw.Modules.Attraction;
 using UnityEngine;
 using Verse;
 
-namespace RimJobWorld;
+namespace MilkCum.ACI.Compat.RimJobWorld;
 
 // Romantic attraction toward relatives
 public class KinshipSeekingPrecept : AttractionPreference

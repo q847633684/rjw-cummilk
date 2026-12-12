@@ -1,7 +1,6 @@
 using System;
 using System.Reflection;
 using HarmonyLib;
-using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
 using RimWorld;
 using Verse;
@@ -15,7 +14,13 @@ namespace MilkCum.Milk.HarmonyPatches;
 public static class HarmonyPatchSelfCheck
 {
 	const string HarmonyId = "com.akaster.rimworld.mod.milkcum";
-	const string HarmonyIdRjw = "com.akaster.rimworld.mod.equalmilking.rjw";
+
+	public static void RunAll(Harmony harmony)
+	{
+		RunCore(harmony);
+		RunRjw();
+		RunMenstruationBridges();
+	}
 
 	public static void RunCore(Harmony harmony)
 	{
@@ -83,16 +88,6 @@ public static class HarmonyPatchSelfCheck
 					return null;
 				},
 				"RJW Quirks.HasQuirk(Pawn,string)");
-
-			WarnOptionalBridge(
-				new[] { "rjw.menstruation" },
-				() =>
-				{
-					var util = AccessTools.TypeByName("RJW_Menstruation.MenstruationUtility");
-					return AccessTools.Method(util, "GetFirstMenstruationComp", new[] { typeof(Pawn) })
-						?? AccessTools.Method(util, "GetBreastComp", new[] { typeof(Pawn) });
-				},
-				"RJW_Menstruation MenstruationUtility");
 		}
 		catch (Exception ex)
 		{
@@ -100,7 +95,7 @@ public static class HarmonyPatchSelfCheck
 		}
 	}
 
-	/// <summary>RJW 程序集补丁跑完后调用。</summary>
+	/// <summary>RJW 补丁注册后调用。</summary>
 	public static void RunRjw()
 	{
 		try
@@ -120,6 +115,63 @@ public static class HarmonyPatchSelfCheck
 		catch (Exception ex)
 		{
 			Log.Warning($"[MilkCum] RJW self-check failed: {ex.Message}");
+		}
+	}
+
+	static void RunMenstruationBridges()
+	{
+		try
+		{
+			WarnOptionalBridge(
+				new[] { "rjw.menstruation" },
+				() =>
+				{
+					var util = AccessTools.TypeByName("RJW_Menstruation.MenstruationUtility");
+					return AccessTools.Method(util, "GetFirstMenstruationComp", new[] { typeof(Pawn) });
+				},
+				"RJW_Menstruation.MenstruationUtility.GetFirstMenstruationComp");
+
+			WarnOptionalBridge(
+				new[] { "rjw.menstruation" },
+				() =>
+				{
+					var utility = AccessTools.TypeByName("RJW_Menstruation.Utility");
+					var menstruUtil = AccessTools.TypeByName("RJW_Menstruation.MenstruationUtility");
+					return AccessTools.Method(utility, "GetBreastComp", new[] { typeof(Pawn) })
+						?? AccessTools.Method(menstruUtil, "GetBreastComp", new[] { typeof(Pawn) });
+				},
+				"RJW_Menstruation GetBreastComp");
+
+			WarnOptionalBridge(
+				new[] { "rjw.menstruation" },
+				() =>
+				{
+					var t = AccessTools.TypeByName("RJW_Menstruation.JobDriver_VaginaWashing");
+					return AccessTools.Method(t, "MakeNewToils");
+				},
+				"JobDriver_VaginaWashing.MakeNewToils");
+
+			WarnOptionalBridge(
+				new[] { "rjw.menstruation" },
+				() =>
+				{
+					var t = AccessTools.TypeByName("RJW_Menstruation.FloatMenuOptionVaginalWashing");
+					return AccessTools.Method(t, "GetSingleOptionFor", new[] { typeof(Pawn), typeof(FloatMenuContext) });
+				},
+				"FloatMenuOptionVaginalWashing.GetSingleOptionFor");
+
+			WarnOptionalBridge(
+				new[] { "eltoro.rjw.menstruation.fluids" },
+				() =>
+				{
+					var t = AccessTools.TypeByName("RJW_Menstruation_Fluids.Patch_Utility_DrawBreastIcon_MilkLeakOverlay");
+					return AccessTools.Method(t, "MilkFullness", new[] { typeof(Pawn) });
+				},
+				"Menstruation Fluids MilkFullness");
+		}
+		catch (Exception ex)
+		{
+			Log.Warning($"[MilkCum] Menstruation self-check failed: {ex.Message}");
 		}
 	}
 
@@ -162,7 +214,6 @@ public static class HarmonyPatchSelfCheck
 	{
 		if (string.IsNullOrEmpty(owner)) return false;
 		return owner.IndexOf(HarmonyId, StringComparison.OrdinalIgnoreCase) >= 0
-			|| owner.IndexOf(HarmonyIdRjw, StringComparison.OrdinalIgnoreCase) >= 0
 			|| owner.IndexOf("equalmilking", StringComparison.OrdinalIgnoreCase) >= 0
 			|| owner.IndexOf("milkcum", StringComparison.OrdinalIgnoreCase) >= 0;
 	}

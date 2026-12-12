@@ -1,12 +1,12 @@
-using System.Reflection;
-using ACI.Core.Mod;
-using ACI.Systems.Royalty;
+﻿using System.Reflection;
+using MilkCum.ACI.Core.Mod;
+using MilkCum.ACI.Systems.Royalty;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace ACI.Patches.Harmony;
+namespace MilkCum.ACI.Patches.Harmony;
 
 [HarmonyPatch(typeof(ITab_Pawn_Character), "FillTab")]
 [HarmonyPriority(200)]

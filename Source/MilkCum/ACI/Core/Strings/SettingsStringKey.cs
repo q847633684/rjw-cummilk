@@ -1,4 +1,4 @@
-namespace ACI.Core.Strings;
+﻿namespace MilkCum.ACI.Core.Strings;
 
 public enum SettingsStringKey
 {

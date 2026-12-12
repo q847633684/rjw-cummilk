@@ -1,7 +1,6 @@
 using RimWorld;
 using Verse;
 using rjw;
-using rjw;
 
 namespace rjwex;
 

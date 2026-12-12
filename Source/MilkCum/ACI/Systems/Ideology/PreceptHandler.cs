@@ -1,20 +1,20 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using ACI.Core.Constants;
-using ACI.Core.Utilities;
+using MilkCum.ACI.Core.Constants;
+using MilkCum.ACI.Core.Utilities;
 using RimWorld;
 using Verse;
 
-namespace ACI.Systems.Ideology;
+namespace MilkCum.ACI.Systems.Ideology;
 
 public sealed class PreceptHandler
 {
-	private readonly ACI.Core.Utilities.LRUCache<(int pawnId, string preceptDefName), bool> _cache;
+	private readonly MilkCum.ACI.Core.Utilities.LRUCache<(int pawnId, string preceptDefName), bool> _cache;
 
 	public PreceptHandler()
 	{
 		GameConstants.Cache.Initialize();
-		_cache = new ACI.Core.Utilities.LRUCache<(int, string), bool>(GameConstants.Cache.MaxPreceptCacheSize);
+		_cache = new MilkCum.ACI.Core.Utilities.LRUCache<(int, string), bool>(GameConstants.Cache.MaxPreceptCacheSize);
 	}
 
 	public bool PawnHasPrecept(Pawn pawn, string preceptDefName)

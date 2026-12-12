@@ -1,8 +1,8 @@
-using System.Collections.Generic;
-using ACI.Core.Utilities;
+﻿using System.Collections.Generic;
+using MilkCum.ACI.Core.Utilities;
 using Verse;
 
-namespace ACI.Systems.Reproduction;
+namespace MilkCum.ACI.Systems.Reproduction;
 
 public static class MultiGenerationDetector
 {

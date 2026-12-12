@@ -1,8 +1,8 @@
-using ACI.Core.Mod;
+﻿using MilkCum.ACI.Core.Mod;
 using System;
 using Verse;
 
-namespace ACI.Core.Utilities;
+namespace MilkCum.ACI.Core.Utilities;
 
 public static class LogUtility
 {
