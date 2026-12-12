@@ -25,7 +25,8 @@
         <ingestible>
             <preferability>MealSimple</preferability>
             <foodType>AnimalProduct, Fluid</foodType>
-            <babiesCanIngest>true</babiesCanIngest>
+            <!-- 整瓶 0.85 营养，勿给婴儿瓶喂（会浪费）；瓶喂请分装为原版牛奶 0.05 小份 -->
+            <babiesCanIngest>false</babiesCanIngest>
         </ingestible>
         <!-- FoodMeals：避免灶台把整瓶 0.85 营养当生料烧掉 -->
         <thingCategories>

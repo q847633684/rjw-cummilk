@@ -51,13 +51,20 @@ public static class Need_Food_Patch
                 __result += "\n" + "StatsReport_FinalValue".Translate() + " " + (pawn.health.hediffSet.GetHungerRateFactor() * HungerLevelUtility.HungerMultiplier(pawn.needs.food.CurCategory)).ToStringPercent();
             }
 
+            var milkable = pawn.CompMilkCumMilkable();
+            float stomachBonus = milkable?.LactationFoodMaxBonus ?? 0f;
+            if (stomachBonus > 1E-4f)
+            {
+                __result += "\n" + "MilkCum.FoodTipLactationStomachBonus".Translate(
+                    stomachBonus.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));
+            }
+
             // 泌乳额外：读池步进实测日速率（与实扣 1:1）
             if (pawn.IsLactating())
             {
                 float applied = FoodEnergyHelper.GetAppliedLactationExtraNutritionPerDay(pawn, out _, out bool poolFull);
                 float fillOnce = FoodEnergyHelper.GetFillCycleNutritionEstimate(pawn);
                 string fillStr = fillOnce.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);
-                var milkable = pawn.CompMilkCumMilkable();
                 float reabsorbed = milkable?.GetReabsorbedNutritionPerDay() ?? 0f;
                 if (poolFull)
                     __result += "\n" + "MilkCum.FoodTipLactationCompactFull".Translate(fillStr);
@@ -99,16 +106,31 @@ public static class Need_Food_Patch
         if (milkable == null || milkable.LactationFoodMaxBonus <= 1E-4f) return;
         __result = Mathf.Min(__result, PoolModelConstants.LactationHungryAbsoluteThreshold / Mathf.Max(0.01f, __instance.MaxLevel));
     }
+
+    /// <summary>扩容后极度饥饿线锚 0.15/MaxLevel，保证永远低于饥饿线（避免 MaxLevel&gt;4 时 8% 饥饿 &lt; 10% 极度饥饿倒挂）。</summary>
+    [HarmonyPostfix]
+    [HarmonyPatch(nameof(Need_Food.PercentageThreshUrgentlyHungry), MethodType.Getter)]
+    public static void PercentageThreshUrgentlyHungry_Postfix(Need_Food __instance, ref float __result)
+    {
+        if (__instance?.pawn is not Pawn pawn) return;
+        var milkable = pawn.CompMilkCumMilkable();
+        if (milkable == null || milkable.LactationFoodMaxBonus <= 1E-4f) return;
+        __result = Mathf.Min(__result, PoolModelConstants.EmergencyHungerTriggerLevel / Mathf.Max(0.01f, __instance.MaxLevel));
+    }
 }
 
-/// <summary>泌乳扩容时突破原版熟食 maxNumToIngestAtOnce=1，单次可连吃多份填胃。</summary>
+/// <summary>泌乳扩容时突破原版熟食 maxNumToIngestAtOnce=1，单次可连吃多份填胃（不含酒/药/零食）。</summary>
 [HarmonyPatch(typeof(FoodUtility), nameof(FoodUtility.WillIngestStackCountOf))]
 public static class FoodUtility_WillIngestStackCountOf_Patch
 {
     [HarmonyPostfix]
-    public static void Postfix(Pawn ingester, float singleFoodNutrition, ref int __result)
+    public static void Postfix(Pawn ingester, ThingDef def, float singleFoodNutrition, ref int __result)
     {
-        if (ingester?.needs?.food == null || singleFoodNutrition <= 1E-4f) return;
+        if (ingester?.needs?.food == null || def?.ingestible == null) return;
+        // 仅正餐/瓶装奶：排除药物与酒水；原版限制一次 1 份且单份营养够一顿
+        if (def.IsDrug) return;
+        if (def.ingestible.maxNumToIngestAtOnce != 1) return;
+        if (singleFoodNutrition < 0.45f) return;
         var milkable = ingester.CompMilkCumMilkable();
         if (milkable == null || milkable.LactationFoodMaxBonus <= 1E-4f) return;
         int wanted = Mathf.FloorToInt(ingester.needs.food.NutritionWanted / singleFoodNutrition);

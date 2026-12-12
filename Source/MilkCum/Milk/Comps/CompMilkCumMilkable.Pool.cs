@@ -136,18 +136,22 @@ public partial class CompMilkCumMilkable : CompMilkable
     }
 
     /// <summary>
-    /// 饥饿应急生理回吸收：仅 UrgentlyHungry/Starving 或 CurLevel≤0.15 时，从池抽刚好托到 0.20 所需量。
-    /// 返还走 SettleNutrition（含效率折损）；极度饥饿时 BodyResourceGrowthSpeed=0，不会边产边吸。
+    /// 饥饿应急生理回吸收：仅 UrgentlyHungry/Starving 或 CurLevel≤trigger 时，从池抽刚好托到 target 所需量。
+    /// trigger/target 对小体型按 MaxLevel×0.15/0.20 取小；返还走 SettleNutrition（含效率折损）。
     /// </summary>
     /// <returns>本步实际从池扣掉的池单位（累加进 reabsorbedThisStep）。</returns>
     float TryDrainEmergencyHungerReabsorb()
     {
         if (!MilkCumSettings.reabsorbNutritionEnabled || Pawn?.needs?.food == null) return 0f;
         Need_Food food = Pawn.needs.food;
-        if (food.CurCategory < HungerCategory.UrgentlyHungry
-            && food.CurLevel > PoolModelConstants.EmergencyHungerTriggerLevel)
+        float maxLevel = Mathf.Max(0.01f, food.MaxLevel);
+        // 小体型：绝对锚点按胃容量比例缩小，避免婴儿体型用成人体力阈值
+        float trigger = Mathf.Min(PoolModelConstants.EmergencyHungerTriggerLevel, maxLevel * 0.15f);
+        float target = Mathf.Min(PoolModelConstants.EmergencyHungerTargetLevel, maxLevel * 0.20f);
+        if (target <= trigger + 1E-4f)
+            target = Mathf.Min(maxLevel, trigger + 0.05f);
+        if (food.CurCategory < HungerCategory.UrgentlyHungry && food.CurLevel > trigger)
             return 0f;
-        float target = PoolModelConstants.EmergencyHungerTargetLevel;
         if (food.CurLevel >= target - 1E-4f) return 0f;
 
         float perUnit = MilkNutrition.PerPoolUnit(Pawn);

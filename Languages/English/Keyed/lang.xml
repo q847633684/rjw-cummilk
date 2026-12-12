@@ -349,6 +349,7 @@
     <MilkCum.FoodTipLactationCompactFull>Lactation hunger 0 (full) · ≈{0} nutrition per full cycle</MilkCum.FoodTipLactationCompactFull>
     <MilkCum.FoodTipLactationCompactIdle>Lactation · ≈{0} nutrition per full cycle</MilkCum.FoodTipLactationCompactIdle>
     <MilkCum.FoodTipLactationReabsorbShort>reabsorb +{0}/day</MilkCum.FoodTipLactationReabsorbShort>
+    <MilkCum.FoodTipLactationStomachBonus>Lactation stomach capacity: +{0}</MilkCum.FoodTipLactationStomachBonus>
     <MilkCum.AbsorptionDelayRemaining>Time remaining: {0}</MilkCum.AbsorptionDelayRemaining>
     <MilkCum.AbsorptionDelayMinutes>{0} minutes</MilkCum.AbsorptionDelayMinutes>
     <MilkCum.AbsorptionDelayHours>{0} hours</MilkCum.AbsorptionDelayHours>

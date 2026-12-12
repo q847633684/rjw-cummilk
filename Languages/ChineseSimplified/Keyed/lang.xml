@@ -349,6 +349,7 @@
     <MilkCum.FoodTipLactationCompactFull>泌乳耗粮 0（池满）· 满池约 {0} 营养</MilkCum.FoodTipLactationCompactFull>
     <MilkCum.FoodTipLactationCompactIdle>泌乳 · 满池约 {0} 营养</MilkCum.FoodTipLactationCompactIdle>
     <MilkCum.FoodTipLactationReabsorbShort>回缩 +{0}/天</MilkCum.FoodTipLactationReabsorbShort>
+    <MilkCum.FoodTipLactationStomachBonus>泌乳胃容量: +{0}</MilkCum.FoodTipLactationStomachBonus>
     <MilkCum.AbsorptionDelayRemaining>剩余时间：{0}</MilkCum.AbsorptionDelayRemaining>
     <MilkCum.AbsorptionDelayMinutes>{0} 分钟</MilkCum.AbsorptionDelayMinutes>
     <MilkCum.AbsorptionDelayHours>{0} 小时</MilkCum.AbsorptionDelayHours>
