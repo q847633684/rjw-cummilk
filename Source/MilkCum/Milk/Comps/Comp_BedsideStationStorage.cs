@@ -182,6 +182,11 @@ public class Comp_BedsideStationStorage : ThingComp, IThingHolder
 			float daysLeft = coldCharge * Mathf.Max(0.01f, Props.coldBufferDays);
 			s += "\n" + "EM.BedsideStationResidualCold".Translate(daysLeft.ToString("0.0"));
 		}
+		else if (IsPowered)
+		{
+			float hoursLeft = (1f - coldCharge) * Mathf.Max(0.01f, Props.coldChargeHours);
+			s += "\n" + "EM.BedsideStationChargingCold".Translate(hoursLeft.ToString("0.0"));
+		}
 		else
 			s += "\n" + "EM.BedsideStationNotPreserving".Translate();
 		return s;

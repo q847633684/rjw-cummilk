@@ -571,6 +571,7 @@
     <EM.EnableBuiltInPipeSystemDesc>When off, hides this mod's milk pipes/tanks/taps from the Architect menu, disables the disconnected pipe alert, and stops milking benches / bedside pumps from auto-routing into the built-in net (useful if using another pipe mod or bottles only; safe for existing saves).</EM.EnableBuiltInPipeSystemDesc>
     <EM.BedsideStationStorageInspect>Stored: {0} / {1} stacks</EM.BedsideStationStorageInspect>
     <EM.BedsideStationPreserving>Powered: refrigerated (does not spoil)</EM.BedsideStationPreserving>
+    <EM.BedsideStationChargingCold>Powered: chilling (~{0} h until full cold)</EM.BedsideStationChargingCold>
     <EM.BedsideStationResidualCold>Residual cold: ~{0} days of preservation left</EM.BedsideStationResidualCold>
     <EM.BedsideStationNotPreserving>Unpowered: contents spoil normally</EM.BedsideStationNotPreserving>
     <EM.BedsideStationDropAll>Eject all</EM.BedsideStationDropAll>

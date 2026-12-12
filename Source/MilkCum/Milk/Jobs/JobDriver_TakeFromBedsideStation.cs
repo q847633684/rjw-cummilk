@@ -63,7 +63,7 @@ public class JobDriver_TakeFromBedsideStation : JobDriver
 		if (IsEat)
 		{
 			Job ingest = JobMaker.MakeJob(JobDefOf.Ingest, taken);
-			ingest.count = taken.stackCount;
+			ingest.count = count;
 			pawn.jobs.jobQueue.EnqueueFirst(ingest, JobTag.SatisfyingNeeds);
 		}
 	}
