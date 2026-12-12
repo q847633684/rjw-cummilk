@@ -27,6 +27,46 @@ public class Widget_BreastfeedSettings
         this.mechanoidBreastfeed = mechanoidBreastfeed;
     }
 
+    /// <summary>切页或关窗时收口哺乳页数字缓冲，并钳到可用范围。</summary>
+    internal void CommitBuffers()
+    {
+        MilkCumSettings.nutritionToEnergyFactor = ReadCommitted(bufferEnergy, MilkCumSettings.nutritionToEnergyFactor, 1f, 100f, belowMinUsesFallback: false);
+        MilkCumSettings.breastfeedTime = ReadCommitted(bufferTime, MilkCumSettings.breastfeedTime, 1f, 300f, belowMinUsesFallback: true);
+        if (animalBreastfeed != null)
+            animalBreastfeed.BabyAge = ReadCommitted(bufferAnimalBabyAge, animalBreastfeed.BabyAge, 0f, 0.2f, belowMinUsesFallback: false);
+        if (mechanoidBreastfeed != null)
+            mechanoidBreastfeed.BabyAge = ReadCommitted(bufferMechBabyAge, mechanoidBreastfeed.BabyAge, 0f, 99999f, belowMinUsesFallback: false);
+        Resync(ref bufferEnergy, ref lastEnergy, MilkCumSettings.nutritionToEnergyFactor);
+        Resync(ref bufferTime, ref lastTime, MilkCumSettings.breastfeedTime);
+        if (animalBreastfeed != null)
+            Resync(ref bufferAnimalBabyAge, ref lastAnimalBabyAge, animalBreastfeed.BabyAge);
+        if (mechanoidBreastfeed != null)
+            Resync(ref bufferMechBabyAge, ref lastMechBabyAge, mechanoidBreastfeed.BabyAge);
+    }
+
+    static float ReadCommitted(string buffer, float current, float min, float fallback, bool belowMinUsesFallback)
+    {
+        float value = current;
+        if (!string.IsNullOrWhiteSpace(buffer)
+            && (float.TryParse(buffer, out float parsed) || float.TryParse(buffer, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out parsed)))
+        {
+            value = parsed;
+        }
+        if (float.IsNaN(value) || float.IsInfinity(value))
+            return fallback;
+        if (value < min)
+            return belowMinUsesFallback ? fallback : min;
+        return value;
+    }
+
+    static void Resync(ref string buffer, ref float lastSynced, float value)
+    {
+        if (buffer == null)
+            return;
+        buffer = value.ToString();
+        lastSynced = value;
+    }
+
     /// <summary>外部改值（预设/重置）后重拉 buffer；玩家输入时 last 与 value 同步，不会打断编辑。</summary>
     static void SyncBuffer(ref string buffer, ref float lastSynced, float value)
     {
@@ -60,8 +100,8 @@ public class Widget_BreastfeedSettings
         list.Gap(2f);
 
         float basisOverview = MilkCumSettings.lactationExtraNutritionBasis;
-        SettingsUi.DrawHorizontalSlider(list.GetRect(SettingsUi.Row), ref basisOverview, new FloatRange(0f, 300f),
-            "MilkCum.LactationExtraNutritionFactor".Translate(MilkCumSettings.lactationExtraNutritionBasis.ToString()), 5f);
+        SettingsUi.Slider(list.GetRect(SettingsUi.Row), ref basisOverview, new FloatRange(0f, 300f), 5f,
+            "MilkCum.LactationExtraNutritionFactor".Translate(MilkCumSettings.lactationExtraNutritionBasis.ToString()));
         MilkCumSettings.lactationExtraNutritionBasis = Mathf.RoundToInt(basisOverview);
         list.Gap(2f);
 
@@ -70,8 +110,9 @@ public class Widget_BreastfeedSettings
         list.Gap(2f);
 
         float effOverview = MilkCumSettings.reabsorbNutritionEfficiency;
-        SettingsUi.DrawHorizontalSlider(list.GetRect(SettingsUi.Row), ref effOverview, new FloatRange(0f, 1f),
-            "MilkCum.ReabsorbNutritionEfficiencyLabel".Translate((MilkCumSettings.reabsorbNutritionEfficiency * 100f).ToString("F0") + "%"), 0.05f);
+        SettingsUi.Slider(list.GetRect(SettingsUi.Row), ref effOverview, new FloatRange(0f, 1f), 0.05f,
+            "MilkCum.ReabsorbNutritionEfficiencyLabel".Translate((MilkCumSettings.reabsorbNutritionEfficiency * 100f).ToString("F0") + "%"),
+            enabled: MilkCumSettings.reabsorbNutritionEnabled);
         if (effOverview != MilkCumSettings.reabsorbNutritionEfficiency)
             MilkCumSettings.reabsorbNutritionEfficiency = Mathf.Clamp01(effOverview);
         list.Gap(4f);

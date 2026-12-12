@@ -65,15 +65,15 @@ public class Dialog_GeneConfig : Window
         Rect lineRect = new(inRect.x, iconSideRect.yMax, inRect.width, ButtonSize.y);
         Widgets.Label(lineRect, Lang.MilkAmount);
         lineRect.y += ButtonSize.y;
-        SettingsUi.DrawHorizontalSlider(lineRect, ref this.gene_MilkType.milkAmountOffset, new FloatRange(-5f, 5f), (this.gene_MilkType.milkAmountOffset >= 0f ? "+" : "") + this.gene_MilkType.milkAmountOffset.ToStringByStyle(ToStringStyle.PercentOne));
+        SettingsUi.Slider(lineRect, ref this.gene_MilkType.milkAmountOffset, new FloatRange(-5f, 5f), -1f, (this.gene_MilkType.milkAmountOffset >= 0f ? "+" : "") + this.gene_MilkType.milkAmountOffset.ToStringByStyle(ToStringStyle.PercentOne));
         lineRect.y += ButtonSize.y;
-        SettingsUi.DrawHorizontalSlider(lineRect, ref this.gene_MilkType.milkAmountFactor, new FloatRange(0f, 5f), "x" + this.gene_MilkType.milkAmountFactor.ToStringByStyle(ToStringStyle.PercentZero), 0.01f);
+        SettingsUi.Slider(lineRect, ref this.gene_MilkType.milkAmountFactor, new FloatRange(0f, 5f), 0.01f, "x" + this.gene_MilkType.milkAmountFactor.ToStringByStyle(ToStringStyle.PercentZero));
         lineRect.y += ButtonSize.y;
         Widgets.Label(lineRect, Lang.Join(Lang.Lactating, Lang.Efficiency));
         lineRect.y += ButtonSize.y;
-        SettingsUi.DrawHorizontalSlider(lineRect, ref this.gene_MilkType.milkEfficiencyOffset, new FloatRange(-5f, 5f), (this.gene_MilkType.milkEfficiencyOffset >= 0f ? "+" : "") + this.gene_MilkType.milkEfficiencyOffset.ToStringByStyle(ToStringStyle.PercentOne));
+        SettingsUi.Slider(lineRect, ref this.gene_MilkType.milkEfficiencyOffset, new FloatRange(-5f, 5f), -1f, (this.gene_MilkType.milkEfficiencyOffset >= 0f ? "+" : "") + this.gene_MilkType.milkEfficiencyOffset.ToStringByStyle(ToStringStyle.PercentOne));
         lineRect.y += ButtonSize.y;
-        SettingsUi.DrawHorizontalSlider(lineRect, ref this.gene_MilkType.milkEfficiencyFactor, new FloatRange(0f, 5f), "x" + this.gene_MilkType.milkEfficiencyFactor.ToStringByStyle(ToStringStyle.PercentZero), 0.01f);
+        SettingsUi.Slider(lineRect, ref this.gene_MilkType.milkEfficiencyFactor, new FloatRange(0f, 5f), 0.01f, "x" + this.gene_MilkType.milkEfficiencyFactor.ToStringByStyle(ToStringStyle.PercentZero));
 
         Rect cancelRect = inRect;
         cancelRect.width = inRect.width / 2f - 5f;

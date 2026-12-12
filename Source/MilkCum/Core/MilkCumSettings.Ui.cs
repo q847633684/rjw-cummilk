@@ -33,6 +33,7 @@ internal partial class MilkCumSettings : ModSettings
         string before = CaptureSettingsFingerprint();
         raceOverridesWidget?.CommitBuffers();
         advancedSettings?.CommitBuffers();
+        breastfeedSettings?.CommitBuffers();
         MarkCustomIfBuffersChanged(before);
     }
 

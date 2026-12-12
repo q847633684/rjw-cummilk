@@ -53,6 +53,7 @@ public class Widget_AdvancedSettings
         DrawDualColumnScroll(inRect, ref _scrollMods, ref _heightMods, list =>
         {
             DrawOptionalBridgesBlock(list);
+            list.NewColumn();
             if (ModsConfig.IsActive("rim.job.world"))
                 DrawRjwBlock(list);
             else
@@ -62,7 +63,6 @@ public class Widget_AdvancedSettings
                 list.Label("MilkCum.RjwNotActive".Translate());
                 GUI.color = Color.white;
             }
-            list.NewColumn();
             geneSetting?.DrawInListing(list);
             DrawDevModeInListing(list);
         });
@@ -382,8 +382,7 @@ public class Widget_AdvancedSettings
         {
             Rect rDeltaS = list.GetRect(SettingsUi.Row);
             Widgets.Label(rDeltaS.LeftHalf(), "MilkCum.RjwSexLactationBoostDeltaS".Translate(MilkCumSettings.rjwSexLactationBoostDeltaS.ToString("F2")));
-            MilkCumSettings.rjwSexLactationBoostDeltaS = SettingsUi.DrawHorizontalSlider(
-                rDeltaS.RightHalf(), MilkCumSettings.rjwSexLactationBoostDeltaS, 0.05f, 0.5f, true);
+            SettingsUi.Slider(rDeltaS.RightHalf(), ref MilkCumSettings.rjwSexLactationBoostDeltaS, new FloatRange(0.05f, 0.5f), 0.05f, middleAlignment: true);
             list.Gap(2f);
         }
     }

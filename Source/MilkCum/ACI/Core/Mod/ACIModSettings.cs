@@ -198,20 +198,16 @@ public class ACIModSettings : ModSettings
         listing.Gap(10f);
 
         // Fixed % format string (Removed trailing %)
-        float snappedInbredChance = MilkCum.UI.SettingsUi.SnapForSlider(inbredChance, 0f);
-        inbredChance = MilkCum.UI.SettingsUi.AcceptSliderChange(inbredChance, listing.SliderLabeled(
+        DrawChanceSlider(listing,
             StringRepository.GetString(SettingsStringKey.SettingsInbredChanceLabel) + $" ({inbredChance:P0})",
-            snappedInbredChance, 0.0f, 1.0f - strongBloodChance, 0.3f,
-            StringRepository.GetString(SettingsStringKey.SettingsInbredChanceTooltip)
-        ), snappedInbredChance, 0f);
+            ref inbredChance, 0.0f, 1.0f - strongBloodChance,
+            StringRepository.GetString(SettingsStringKey.SettingsInbredChanceTooltip));
         listing.Gap(5f);
 
-        float snappedStrongBloodChance = MilkCum.UI.SettingsUi.SnapForSlider(strongBloodChance, 0f);
-        strongBloodChance = MilkCum.UI.SettingsUi.AcceptSliderChange(strongBloodChance, listing.SliderLabeled(
+        DrawChanceSlider(listing,
             StringRepository.GetString(SettingsStringKey.SettingsStrongbloodChangeLabel) + $" ({strongBloodChance:P0})",
-            snappedStrongBloodChance, 0.0f, 1.0f - inbredChance, 0.3f,
-            StringRepository.GetString(SettingsStringKey.SettingsStrongbloodChangeTooltip)
-        ), snappedStrongBloodChance, 0f);
+            ref strongBloodChance, 0.0f, 1.0f - inbredChance,
+            StringRepository.GetString(SettingsStringKey.SettingsStrongbloodChangeTooltip));
         listing.Gap(15f);
 
         // Notifications Section
@@ -240,6 +236,18 @@ public class ACIModSettings : ModSettings
         //    listing.Gap(10f);
         //    DrawSectionHeader(listing, StringRepository.GetString(SettingsStringKey.SettingsRJWHeader));
         //}
+    }
+
+    static void DrawChanceSlider(Listing_Standard listing, string label, ref float value, float min, float max, string tooltip)
+    {
+        Rect rect = listing.GetRect(30f);
+        Text.Anchor = TextAnchor.MiddleLeft;
+        Widgets.Label(rect.LeftPart(0.5f), label);
+        if (tooltip != null)
+            TooltipHandler.TipRegion(rect.LeftPart(0.5f), tooltip);
+        Text.Anchor = TextAnchor.UpperLeft;
+        MilkCum.UI.SettingsUi.Slider(rect.RightPart(0.5f), ref value, new FloatRange(min, max), 0.01f, middleAlignment: true);
+        listing.Gap(listing.verticalSpacing);
     }
 
     private void DrawSectionHeader(Listing_Standard listing, string? text)

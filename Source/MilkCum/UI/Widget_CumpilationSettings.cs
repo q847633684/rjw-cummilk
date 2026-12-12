@@ -28,7 +28,7 @@ public class Widget_CumpilationSettings
         {
             listing.Gap(Gap);
             listing.Label("cumpilation_settings_cumflation_modifier_key".Translate() + ": " + MilkCumSettings.Cumpilation_GlobalCumflationModifier.ToString("F1"));
-            MilkCumSettings.Cumpilation_GlobalCumflationModifier = AcceptListingSlider(MilkCumSettings.Cumpilation_GlobalCumflationModifier, listing, 0.1f, 5f);
+            MilkCumSettings.Cumpilation_GlobalCumflationModifier = DrawSlider(listing, MilkCumSettings.Cumpilation_GlobalCumflationModifier, 0.1f, 5f, 0.1f);
         }
         listing.Gap(Gap);
 
@@ -37,7 +37,7 @@ public class Widget_CumpilationSettings
         {
             listing.Gap(Gap);
             listing.Label("cumpilation_settings_stuffing_modifier_key".Translate() + ": " + MilkCumSettings.Cumpilation_GlobalStuffingModifier.ToString("F1"));
-            MilkCumSettings.Cumpilation_GlobalStuffingModifier = AcceptListingSlider(MilkCumSettings.Cumpilation_GlobalStuffingModifier, listing, 0.1f, 5f);
+            MilkCumSettings.Cumpilation_GlobalStuffingModifier = DrawSlider(listing, MilkCumSettings.Cumpilation_GlobalStuffingModifier, 0.1f, 5f, 0.1f);
         }
         listing.Gap(Gap);
 
@@ -46,12 +46,12 @@ public class Widget_CumpilationSettings
         {
             listing.Gap(Gap);
             listing.Label("cumpilation_settings_bukkake_modifier_key".Translate() + ": " + MilkCumSettings.Cumpilation_GlobalBukkakeModifier.ToString("F1"));
-            MilkCumSettings.Cumpilation_GlobalBukkakeModifier = AcceptListingSlider(MilkCumSettings.Cumpilation_GlobalBukkakeModifier, listing, 0.1f, 5f);
+            MilkCumSettings.Cumpilation_GlobalBukkakeModifier = DrawSlider(listing, MilkCumSettings.Cumpilation_GlobalBukkakeModifier, 0.1f, 5f, 0.1f);
         }
         listing.CheckboxLabeled("cumpilation_settings_enable_fluid_gathering_while_cleaning_key".Translate() + ": ", ref Cumpilation.Settings.EnableFluidGatheringWhileCleaning);
         listing.Gap(Gap);
         listing.Label("cumpilation_settings_max_gathering_check_distance_key".Translate() + ": " + MilkCumSettings.Cumpilation_MaxGatheringCheckDistance.ToString("F1"));
-        MilkCumSettings.Cumpilation_MaxGatheringCheckDistance = AcceptListingSlider(MilkCumSettings.Cumpilation_MaxGatheringCheckDistance, listing, 3f, 50f);
+        MilkCumSettings.Cumpilation_MaxGatheringCheckDistance = DrawSlider(listing, MilkCumSettings.Cumpilation_MaxGatheringCheckDistance, 3f, 50f, 0.1f);
         listing.Gap(Gap);
         listing.CheckboxLabeled("cumpilation_settings_enable_progressing_consumption_thoughts_key".Translate() + ": ", ref Cumpilation.Settings.EnableProgressingConsumptionThoughts);
         listing.Gap(GapSection);
@@ -76,22 +76,22 @@ public class Widget_CumpilationSettings
         listing.CheckboxLabeled("cumpilation_cumsettings_enable_privacy_key".Translate(), ref Cumpilation.Leaking.Settings.EnablePrivacy);
         listing.Gap(Gap);
         listing.Label("cumpilation_cumsettings_min_autodeflate_key".Translate() + MilkCumSettings.CumpilationLeak_AutoDeflateMinSeverity.ToString("F2"));
-        MilkCumSettings.CumpilationLeak_AutoDeflateMinSeverity = AcceptListingSlider(MilkCumSettings.CumpilationLeak_AutoDeflateMinSeverity, listing, 0f, 3f);
+        MilkCumSettings.CumpilationLeak_AutoDeflateMinSeverity = DrawSlider(listing, MilkCumSettings.CumpilationLeak_AutoDeflateMinSeverity, 0f, 3f, 0.01f);
         listing.Gap(Gap);
         listing.Label("cumpilation_cumsettings_max_deflatedistance_key".Translate() + MilkCumSettings.CumpilationLeak_AutoDeflateMaxDistance.ToString("F1"));
-        MilkCumSettings.CumpilationLeak_AutoDeflateMaxDistance = AcceptListingSlider(MilkCumSettings.CumpilationLeak_AutoDeflateMaxDistance, listing, 0f, 1000f);
+        MilkCumSettings.CumpilationLeak_AutoDeflateMaxDistance = DrawSlider(listing, MilkCumSettings.CumpilationLeak_AutoDeflateMaxDistance, 0f, 1000f, 1f);
         listing.Gap(Gap);
         listing.Label("cumpilation_cumsettings_leak_amount_multi_key".Translate() + MilkCumSettings.CumpilationLeak_LeakMult.ToString("F1"));
-        MilkCumSettings.CumpilationLeak_LeakMult = AcceptListingSlider(MilkCumSettings.CumpilationLeak_LeakMult, listing, 0.1f, 10f);
+        MilkCumSettings.CumpilationLeak_LeakMult = DrawSlider(listing, MilkCumSettings.CumpilationLeak_LeakMult, 0.1f, 10f, 0.1f);
         listing.Gap(Gap);
         listing.Label("cumpilation_cumsettings_leak_speed_multi_key".Translate() + MilkCumSettings.CumpilationLeak_LeakRate.ToString("F1"));
-        MilkCumSettings.CumpilationLeak_LeakRate = AcceptListingSlider(MilkCumSettings.CumpilationLeak_LeakRate, listing, 0.1f, 10f);
+        MilkCumSettings.CumpilationLeak_LeakRate = DrawSlider(listing, MilkCumSettings.CumpilationLeak_LeakRate, 0.1f, 10f, 0.1f);
         listing.Gap(Gap);
         listing.Label("cumpilation_cumsettings_deflate_amount_multi_key".Translate() + MilkCumSettings.CumpilationLeak_DeflateMult.ToString("F1"));
-        MilkCumSettings.CumpilationLeak_DeflateMult = AcceptListingSlider(MilkCumSettings.CumpilationLeak_DeflateMult, listing, 0.1f, 10f);
+        MilkCumSettings.CumpilationLeak_DeflateMult = DrawSlider(listing, MilkCumSettings.CumpilationLeak_DeflateMult, 0.1f, 10f, 0.1f);
         listing.Gap(Gap);
         listing.Label("cumpilation_cumsettings_deflate_speed_multi_key".Translate() + MilkCumSettings.CumpilationLeak_DeflateRate.ToString("F1"));
-        MilkCumSettings.CumpilationLeak_DeflateRate = AcceptListingSlider(MilkCumSettings.CumpilationLeak_DeflateRate, listing, 0.1f, 10f);
+        MilkCumSettings.CumpilationLeak_DeflateRate = DrawSlider(listing, MilkCumSettings.CumpilationLeak_DeflateRate, 0.1f, 10f, 0.1f);
 
         // 外层 DoWindowContents 在 Layout 直接 return，此处用 Repaint/CurHeight 更新滚动高度
         float h = listing.CurHeight;
@@ -101,9 +101,10 @@ public class Widget_CumpilationSettings
         Widgets.EndScrollView();
     }
 
-    static float AcceptListingSlider(float value, Listing_Standard listing, float min, float max)
+    static float DrawSlider(Listing_Standard listing, float value, float min, float max, float roundTo)
     {
-        float snapped = SettingsUi.SnapForSlider(value, 0f);
-        return SettingsUi.AcceptSliderChange(value, listing.Slider(snapped, min, max), snapped, 0f);
+        SettingsUi.Slider(listing.GetRect(22f), ref value, new FloatRange(min, max), roundTo);
+        listing.Gap(listing.verticalSpacing);
+        return value;
     }
 }
