@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using HarmonyLib;
 using Verse;
 using Verse.AI;
@@ -30,6 +31,11 @@ public static class ChildcareHelper
             return false;
         }
         else if (!mom.IsLactating())
+        {
+            reason = BreastfeedFailReason.MomNotEnoughMilk;
+            return false;
+        }
+        else if (mom.CompMilkCumMilkable() is CompMilkCumMilkable adultMilk && !adultMilk.HasSuckleSource())
         {
             reason = BreastfeedFailReason.MomNotEnoughMilk;
             return false;
@@ -206,6 +212,14 @@ public static class ChildcareHelper
         {
             var milkCompEarly = pawn.CompMilkCumMilkable();
             float amountFed = milkCompEarly.breastfedAmount * pawn.MilkAmount();
+            // 成人吸奶碰到炎侧：疼痛+炎症；婴儿路径不记
+            if ((isActiveSuckle || baby.IsAdult())
+                && milkCompEarly.qualityPoolDrainedKeysValid
+                && milkCompEarly.qualityPoolDrainedKeys.Count > 0)
+            {
+                LactationSocialHelper.NotifyInflamedSideContact(
+                    pawn, milkCompEarly.qualityPoolDrainedKeys.ToList());
+            }
             milkCompEarly.breastfedAmount = 0f;
             // 小胸 maxFullness<1 时：吸干整池也达不到绝对 1，改用 Min(1, maxFullness) 作为完整哺乳门槛
             float completeThreshold = Mathf.Min(1f, Mathf.Max(0.001f, milkCompEarly.maxFullness));
@@ -233,8 +247,12 @@ public static class ChildcareHelper
                         pawn.needs?.mood?.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_NursedSomeone, baby, null);
                     IdeoCompat.NotifyConsensualNursing(pawn);
                     TryExclusiveNursingBond(pawn, baby);
+                    MilkCum.Compat.AciLactationCompat.NotifyBloodKinBreastfeed(pawn, baby);
                 }
                 SexperienceCompat.LearnFromMilking(pawn, 25f);
+                // 成人主动吸奶完成时才可能触发伴侣嫉妒（婴儿亲喂不算）
+                if (baby != null && baby.IsAdult())
+                    EcoSocialHelper.NotifyPartnerJealousy(baby, pawn);
                 var milkComp = pawn.CompMilkCumMilkable();
                 // 与挤奶盖章同口径：优先用吸奶 Drain 写入的 lastSuckleMilkQuality（已含病对封顶）
                 if (MilkCumSettings.enableMilkQuality)
@@ -268,6 +286,7 @@ public static class ChildcareHelper
                 LactationSocialHelper.TryMomTeaChatOnActivity(pawn);
                 MilkCum.Milk.World.GameComponent_MilkFlavorMemory.Get()?.RecordNonBioNurse(pawn, baby);
                 LactationSocialHelper.TryMilkEthicsAwkward(pawn, baby, isSuckle: true);
+                LactationSocialHelper.NotifyDairyWetNurseEthics(pawn, baby);
                 ThingDef milkDef = pawn.MilkDef();
                 if (milkDef.ingestible.outcomeDoers != null)
                 {

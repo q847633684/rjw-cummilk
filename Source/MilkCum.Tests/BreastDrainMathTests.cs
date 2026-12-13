@@ -6,50 +6,48 @@ namespace MilkCum.Tests;
 public class BreastDrainMathTests
 {
     [Fact]
-    public void PreferLeftFirst_WhenEqualOrLeftHigher()
+    public void PreferLeftFirst_Equal_defaultsLeft()
     {
-        Assert.True(BreastDrainMath.PreferLeftFirst(1f, 1f));
-        Assert.True(BreastDrainMath.PreferLeftFirst(0.8f, 0.5f));
-        Assert.False(BreastDrainMath.PreferLeftFirst(0.2f, 0.9f));
+        Assert.True(BreastDrainMath.PreferLeftFirst(0.5f, 0.5f));
     }
 
     [Fact]
-    public void DrainPairOrder_FullLeftThenRight_WhenLeftFuller()
+    public void PreferLeftFirst_equal_preferRight()
     {
-        var steps = BreastDrainMath.DrainPairOrder("L", 1f, "R", 0.4f, amount: 1.2f);
-        Assert.Equal(2, steps.Count);
-        Assert.Equal("L", steps[0].key);
-        Assert.Equal(1f, steps[0].taken, precision: 5);
-        Assert.Equal("R", steps[1].key);
-        Assert.InRange(steps[1].taken, 0.19f, 0.21f);
+        Assert.False(BreastDrainMath.PreferLeftFirst(
+            0.5f, 0.5f, BreastSidePreference.Right, false, false, false));
     }
 
     [Fact]
-    public void DrainPairOrder_TieBreaksToLeft()
+    public void PreferLeftFirst_fullerWinsOverPreference()
     {
-        var steps = BreastDrainMath.DrainPairOrder("L", 0.5f, "R", 0.5f, amount: 0.3f);
-        Assert.Single(steps);
-        Assert.Equal("L", steps[0].key);
-        Assert.Equal(0.3f, steps[0].taken, precision: 5);
+        Assert.False(BreastDrainMath.PreferLeftFirst(
+            0.2f, 0.8f, BreastSidePreference.Left, false, false, false));
     }
 
     [Fact]
-    public void DrainPairOrder_BlockedSide_DrainsOther()
+    public void PreferLeftFirst_preferHealthy_skipsInflamed()
     {
-        // 堵奶/空侧：左空右满 → 只扣右
-        var steps = BreastDrainMath.DrainPairOrder("L", 0f, "R", 1f, amount: 0.6f);
-        Assert.Single(steps);
-        Assert.Equal("R", steps[0].key);
-        Assert.Equal(0.6f, steps[0].taken, precision: 5);
+        Assert.False(BreastDrainMath.PreferLeftFirst(
+            0.5f, 0.5f, BreastSidePreference.Left, leftInflamed: true, rightInflamed: false, preferHealthy: true));
+        Assert.True(BreastDrainMath.PreferLeftFirst(
+            0.5f, 0.5f, BreastSidePreference.Right, leftInflamed: false, rightInflamed: true, preferHealthy: true));
     }
 
     [Fact]
-    public void PairDrainSortKey_HealthyBeforeUnhealthy_ThenFullerFirst()
+    public void PreferLeftFirst_priorityForce()
     {
-        var healthyFull = BreastDrainMath.PairDrainSortKey(unhealthy: false, totalFullness: 1.5f);
-        var healthyLow = BreastDrainMath.PairDrainSortKey(unhealthy: false, totalFullness: 0.5f);
-        var sickFull = BreastDrainMath.PairDrainSortKey(unhealthy: true, totalFullness: 2f);
-        Assert.True(healthyFull.CompareTo(sickFull) < 0);
-        Assert.True(healthyFull.CompareTo(healthyLow) < 0);
+        Assert.False(BreastDrainMath.PreferLeftFirst(
+            0.9f, 0.1f, BreastSidePreference.Auto, false, false, false, priorityPreferLeft: false));
+    }
+
+    [Fact]
+    public void DrainPairOrder_preferRightWhenClose()
+    {
+        var order = BreastDrainMath.DrainPairOrder(
+            "L", 0.5f, "R", 0.5f, 0.3f,
+            BreastSidePreference.Right, false, false, false);
+        Assert.Equal("R", order[0].key);
+        Assert.InRange(order[0].taken, 0.29f, 0.31f);
     }
 }

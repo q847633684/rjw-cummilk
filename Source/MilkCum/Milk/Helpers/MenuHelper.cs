@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using MilkCum.Core;
+using MilkCum.Milk.Comps;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -98,7 +99,25 @@ public static class MenuHelper
         // 主动吸奶：拒挤另拦；名单可被持钥强行跳过；锁具走 CanReachBreasts
         bool keyOverride = BreastAccess.WearerHasAccessGate(pawn)
             && BreastAccess.CanReachBreasts(actor, pawn, out _);
-        if (!LactationSocialHelper.IsRefusingMilking(pawn)
+        bool lockedEngorged = MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(pawn)
+            && (pawn.CompMilkCumMilkable()?.Fullness ?? 0f)
+                >= (pawn.CompMilkCumMilkable()?.maxFullness ?? 1f) * 0.75f;
+        // 持钥短排解：锁着且偏满时，持钥者可开锁吸/挤一截（名单或强制囚奴）
+        bool forceOk = pawn.IsPrisonerOfColony || pawn.IsSlaveOfColony;
+        bool listOk = pawn.CompMilkCumMilkable()?.allowedSucklers?.Contains(actor) == true
+            || actor == pawn;
+        if (lockedEngorged && keyOverride && (listOk || forceOk)
+            && !LactationSocialHelper.IsRefusingMilking(pawn)
+            && BreastAccess.CanReachBreasts(actor, pawn, out _))
+        {
+            yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(
+                "MilkCum.KeyholderReliefSuckle".Translate(pawn.LabelShort),
+                delegate
+                {
+                    actor.jobs.TryTakeOrderedJob(new Job(MilkCumDefOf.MilkCum_ActiveSuckle, pawn) { count = 1 });
+                }, pawn.MilkDef()), actor, pawn);
+        }
+        else if (!LactationSocialHelper.IsRefusingMilking(pawn)
             && pawn.CanBreastfeedNow(actor, out _, ignoreSucklerList: keyOverride)
             && BreastAccess.CanReachBreasts(actor, pawn, out _))
         {
@@ -106,6 +125,18 @@ public static class MenuHelper
             {
                 actor.jobs.TryTakeOrderedJob(new Job(MilkCumDefOf.MilkCum_ActiveSuckle, pawn) { count = 1 });
             }, actor.MilkDef()), actor, pawn);
+        }
+
+        if (MilkCumDefOf.MilkCum_PartnerEmptyAssist != null
+            && LactationSocialHelper.CanOfferPartnerEmptyAssist(actor, pawn)
+            && BreastAccess.CanReachBreasts(actor, pawn, out _))
+        {
+            yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(
+                "MilkCum.PartnerEmptyAssistMenu".Translate(pawn.LabelShort),
+                delegate
+                {
+                    actor.jobs.TryTakeOrderedJob(new Job(MilkCumDefOf.MilkCum_PartnerEmptyAssist, pawn) { count = 1 });
+                }, pawn.MilkDef()), actor, pawn);
         }
     }
 }

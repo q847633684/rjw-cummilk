@@ -41,6 +41,12 @@
   <MilkCum_ColostrumImmunity.label>初乳免疫</MilkCum_ColostrumImmunity.label>
   <MilkCum_ColostrumImmunity.description>近期摄入初乳带来的轻度免疫支持，抗病速度略有提升。</MilkCum_ColostrumImmunity.description>
   <MilkCum_ColostrumImmunity.stages.0.label>增强</MilkCum_ColostrumImmunity.stages.0.label>
+  <MilkCum_OxytocinLetdown.label>催产素喷乳</MilkCum_OxytocinLetdown.label>
+  <MilkCum_OxytocinLetdown.description>短时抬高喷乳，不增加催乳素耐受。</MilkCum_OxytocinLetdown.description>
+  <MilkCum_OxytocinLetdown.stages.0.label>喷乳就绪</MilkCum_OxytocinLetdown.stages.0.label>
+  <MilkCum_RitualLetdownBoost.label>仪式喷乳</MilkCum_RitualLetdownBoost.label>
+  <MilkCum_RitualLetdownBoost.description>集体挤奶仪式后的短时喷乳增益。</MilkCum_RitualLetdownBoost.description>
+  <MilkCum_RitualLetdownBoost.stages.0.label>赐福喷乳</MilkCum_RitualLetdownBoost.stages.0.label>
   <Lactating_Drug.label>药物泌乳</Lactating_Drug.label>
   <Lactating_Drug.stages.0.label>泌乳中</Lactating_Drug.stages.0.label>
   <Lactating_Permanent.label>永久泌乳</Lactating_Permanent.label>

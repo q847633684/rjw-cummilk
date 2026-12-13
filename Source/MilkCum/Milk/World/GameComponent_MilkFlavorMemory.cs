@@ -105,18 +105,24 @@ public class GameComponent_MilkFlavorMemory : GameComponent
         pair.nurseCount++;
     }
 
-    public bool IsWetNurseOf(Pawn nurse, Pawn child)
+    public int GetNonBioNurseCount(Pawn wetNurse, Pawn baby)
     {
-        if (nurse == null || child == null) return false;
-        int nid = nurse.thingIDNumber;
-        int bid = child.thingIDNumber;
+        if (wetNurse == null || baby == null) return 0;
+        int nid = wetNurse.thingIDNumber;
+        int bid = baby.thingIDNumber;
         for (int i = 0; i < wetNursePairs.Count; i++)
         {
             var p = wetNursePairs[i];
-            if (p.nurseId == nid && p.babyId == bid && p.nurseCount >= WetNurseThreshold)
-                return true;
+            if (p.nurseId == nid && p.babyId == bid)
+                return p.nurseCount;
         }
-        return false;
+        return 0;
+    }
+
+    public bool IsWetNurseOf(Pawn nurse, Pawn child)
+    {
+        if (nurse == null || child == null) return false;
+        return GetNonBioNurseCount(nurse, child) >= WetNurseThreshold;
     }
 
     public bool AreMilkSiblings(Pawn a, Pawn b)

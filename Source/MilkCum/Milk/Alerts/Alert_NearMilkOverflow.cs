@@ -68,21 +68,29 @@ public class Alert_NearMilkOverflow : Alert
         float maxF = Mathf.Max(0.01f, comp.maxFullness);
         float ratio = comp.Fullness / maxF;
         var entries = p.GetBreastPoolEntries();
-        bool allAutoStop = entries.Count > 0;
-        for (int i = 0; i < entries.Count && allAutoStop; i++)
+        bool anyOverflowSide = false;
+        for (int i = 0; i < entries.Count; i++)
         {
+            if (entries[i].Capacity <= 1e-4f) continue;
             if (!entries[i].AutoStopWithoutOverflow)
-                allAutoStop = false;
+            {
+                anyOverflowSide = true;
+                break;
+            }
         }
         bool engorged = MilkCumDefOf.MilkCum_BreastsEngorged != null
             && p.health?.hediffSet?.HasHediff(MilkCumDefOf.MilkCum_BreastsEngorged) == true;
         // 溢出累计量仅在仍偏满时参与警报，避免挤空后残留累计量永久挂警
         bool overflowNear = ratio >= 0.5f
             && comp.OverflowAccumulator >= PoolModelConstants.OverflowFilthThreshold * 0.5f;
-        // 全部有效侧都硬顶停流时没有溢出风险；仍有易感侧时保留乳腺炎风险提示
-        bool overflowRisk = !allAutoStop && (ratio >= 0.9f || engorged || overflowNear);
-        bool mastitisRisk = RJWBreastTypeProfile.AggregateAnyMastitisSusceptible(entries)
-            && MilkRiskTipHelper.EstimateRisk01(p, comp, p.LactatingHediffComp()) >= 0.55f;
+        // 没有会溢出的有效侧时不报溢出项；仍有易感侧时保留乳腺炎风险提示
+        bool overflowRisk = anyOverflowSide && (ratio >= 0.9f || engorged || overflowNear);
+        bool hasMastitis = MilkCumDefOf.MilkCum_Mastitis != null
+            && p.health?.hediffSet?.HasHediff(MilkCumDefOf.MilkCum_Mastitis) == true;
+        bool mastitisRisk = hasMastitis
+            || (entries.Count > 0
+                && RJWBreastTypeProfile.AggregateAnyMastitisSusceptible(entries)
+                && MilkRiskTipHelper.EstimateRisk01(p, comp, p.LactatingHediffComp()) >= 0.55f);
         if (overflowRisk || mastitisRisk)
             culprits.Add(p);
     }

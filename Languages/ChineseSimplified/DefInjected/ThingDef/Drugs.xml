@@ -2,4 +2,6 @@
 <LanguageData>
     <MilkCum_Lucilactin.label>催乳魔鬼素</MilkCum_Lucilactin.label>
     <MilkCum_Prolactin.label>催乳素</MilkCum_Prolactin.label>
+    <MilkCum_OxytocinSpray.label>催产素喷雾</MilkCum_OxytocinSpray.label>
+    <MilkCum_OxytocinSpray.description>短效鼻喷，触发喷乳反射，不抬催乳素耐受，也不单独开奶。</MilkCum_OxytocinSpray.description>
 </LanguageData>

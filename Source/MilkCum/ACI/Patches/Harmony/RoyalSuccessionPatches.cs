@@ -81,7 +81,7 @@ public static class RoyalSuccessionPatches
 
         /// <summary>
         /// VME 原逻辑：存活子女按年龄取最年长。开启血脉继承且理念有 Inherited 戒律时，
-        /// 若子女中有人带强血脉基因，则按血脉世代/基因优先，不再纯长子。
+        /// 若子女中有人带强血脉基因，则按强血、近亲、血脉世代、社交、年龄优先，不再纯长子。
         /// </summary>
         [HarmonyPrefix]
         public static bool Prefix(Pawn pawn, ref Pawn __result)
@@ -117,9 +117,9 @@ public static class RoyalSuccessionPatches
                     Age = c.ageTracker?.AgeBiologicalYears ?? 0,
                     Social = c.skills?.GetSkill(SkillDefOf.Social)?.Level ?? 0
                 })
-                .OrderByDescending(c => c.Generation)
-                .ThenByDescending(c => c.HasStrongBlood)
+                .OrderByDescending(c => c.HasStrongBlood)
                 .ThenBy(c => c.HasInbred)
+                .ThenByDescending(c => c.Generation)
                 .ThenByDescending(c => c.Social)
                 .ThenByDescending(c => c.Age)
                 .First().Pawn;

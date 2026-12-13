@@ -188,6 +188,53 @@
         </comps>
     </ThingDef>
 
+    <!-- 促排剂：不涨耐受、专门抬喷乳（不写开奶 Severity） -->
+    <ThingDef ParentName="MilkCum_DrugBase">
+        <defName>MilkCum_OxytocinSpray</defName>
+        <label>oxytocin spray</label>
+        <description>A short-acting nasal spray that triggers milk ejection without raising prolactin tolerance or inducing lactation on its own.</description>
+        <techLevel>Industrial</techLevel>
+        <graphicData>
+            <texPath>Things/Item/Ingestible/MilkCum_Prolactin</texPath>
+        </graphicData>
+        <statBases>
+            <MarketValue>45</MarketValue>
+            <WorkToMake>80</WorkToMake>
+        </statBases>
+        <tradeTags>
+            <li>MilkCum_LactationDrug</li>
+        </tradeTags>
+        <ingestible>
+            <drugCategory>Medical</drugCategory>
+            <baseIngestTicks>60</baseIngestTicks>
+            <ingestCommandString>Use {0}</ingestCommandString>
+            <ingestReportString>Using {0}.</ingestReportString>
+            <outcomeDoers>
+                <li Class="IngestionOutcomeDoer_GiveHediff">
+                    <hediffDef>MilkCum_OxytocinLetdown</hediffDef>
+                    <severity>1</severity>
+                </li>
+            </outcomeDoers>
+        </ingestible>
+        <costList>
+            <MedicineIndustrial>1</MedicineIndustrial>
+            <Milk>1</Milk>
+        </costList>
+        <comps>
+            <li Class="CompProperties_Drug">
+                <addictiveness>0</addictiveness>
+                <listOrder>1002</listOrder>
+                <isCombatEnhancingDrug>false</isCombatEnhancingDrug>
+            </li>
+        </comps>
+        <modExtensions>
+            <li Class="MilkCum.Milk.Defs.MilkCumLactatingDrugExtension">
+                <marksDrugInduced>false</marksDrugInduced>
+                <appliesDrugLactationBurden>false</appliesDrugLactationBurden>
+            </li>
+        </modExtensions>
+    </ThingDef>
+
     <!-- 乳腺炎药膏：降低炎症与乳腺炎严重度 -->
     <ThingDef ParentName="MedicineBase">
         <defName>MilkCum_MastitisSalve</defName>

@@ -11,6 +11,8 @@ namespace MilkCum.ACI.Patches.Harmony;
 [HarmonyPatch]
 public static class Patch_StatExplanation
 {
+    static readonly FieldInfo StatField = AccessTools.Field(typeof(StatWorker), "stat");
+
     private static MethodBase TargetMethod()
     {
         return AccessTools.Method(typeof(StatWorker), "GetExplanationUnfinalized", new Type[2]
@@ -27,8 +29,7 @@ public static class Patch_StatExplanation
         {
             return;
         }
-        FieldInfo fieldInfo = AccessTools.Field(typeof(StatWorker), "stat");
-        if (!(fieldInfo == null) && fieldInfo.GetValue(__instance) is StatDef statDef && statDef == StatDefOf.MeditationFocusStrength && req.Thing is Pawn pawn)
+        if (StatField != null && StatField.GetValue(__instance) is StatDef statDef && statDef == StatDefOf.MeditationFocusStrength && req.Thing is Pawn pawn)
         {
             ACIModSettings settings = ACIMod.Settings;
             if (settings == null) return;

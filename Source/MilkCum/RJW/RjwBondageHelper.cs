@@ -265,6 +265,35 @@ public static class RjwBondageHelper
     public static bool IsBreastChastityLocked(Pawn wearer)
         => IsLockedPumpSealed(wearer);
 
+    /// <summary>多重拘束：手/生殖器被挡，或穿 ≥2 件带锁拘束（全面榨取梯度）。</summary>
+    public static bool IsHeavilyRestrained(Pawn pawn)
+    {
+        if (pawn == null) return false;
+        int locks = 0;
+        if (IsLockedPumpSealed(pawn)) locks++;
+        try
+        {
+            if (Genital_Helper.hands_blocked(pawn)) locks++;
+            if (Genital_Helper.genitals_blocked(pawn)) locks++;
+        }
+        catch
+        {
+            // RJW API 变动时 no-op
+        }
+        if (pawn.apparel?.WornApparel != null)
+        {
+            var worn = pawn.apparel.WornApparel;
+            for (int i = 0; i < worn.Count; i++)
+            {
+                Apparel a = worn[i];
+                if (a == null) continue;
+                if (a.def is bondage_gear_def && a.has_lock())
+                    locks++;
+            }
+        }
+        return locks >= 2;
+    }
+
     /// <summary>actor 对单件锁具是否过密封门（临时开锁或持配对钥匙）。</summary>
     static bool PassesSealGate(Apparel gear, Pawn actor)
     {

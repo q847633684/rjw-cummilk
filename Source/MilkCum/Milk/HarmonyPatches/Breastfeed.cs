@@ -6,6 +6,7 @@ using System.Reflection.Emit;
 using HarmonyLib;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
 using RimWorld;
 using UnityEngine;
@@ -76,6 +77,7 @@ public static class ITab_Pawn_Feeding_Patch
         {
         if (setting == AutofeedMode.Childcare)
         {
+            if (pair.feeder == null || pair.baby == null) return;
             __result.Label = pair.feeder.ChildcareText(pair.baby);
         }
         }
@@ -218,21 +220,31 @@ public static class ChildcareUtility_Patch
         List<CodeInstruction> codes = new(instructions);
         MethodInfo original = AccessTools.Method(typeof(MapPawns), nameof(MapPawns.FreeHumanlikesOfFaction), new[] { typeof(Faction) });
         MethodInfo getBreastfeedablePawns = AccessTools.Method(typeof(MilkCumSettings), nameof(MilkCumSettings.GetAutoBreastfeedablePawnsList));
+        if (original == null || getBreastfeedablePawns == null)
+            return codes;
 
         for (int i = 0; i < codes.Count; i++)
         {
-            if (codes[i].Calls(original))
+            if (!codes[i].Calls(original)) continue;
+            // 调用前栈为 [MapPawns, Faction]。保留前面的取图/阵营指令和其上的标签，
+            // 弹出这两个参数后再压入 mom，改调 GetAutoBreastfeedablePawnsList(Pawn)。
+            CodeInstruction call = codes[i];
+            var popFaction = new CodeInstruction(OpCodes.Pop);
+            popFaction.labels.AddRange(call.labels);
+            popFaction.blocks.AddRange(call.blocks);
+            call.labels.Clear();
+            call.blocks.Clear();
+            codes.Insert(i, popFaction);
+            codes.Insert(i + 1, new CodeInstruction(OpCodes.Pop));
+            codes.Insert(i + 2, new CodeInstruction(OpCodes.Ldarg_0));
+            codes[i + 3] = new CodeInstruction(OpCodes.Call, getBreastfeedablePawns)
             {
-                codes[i] = new CodeInstruction(OpCodes.Call, getBreastfeedablePawns);
-                codes.RemoveAt(i - 4);//Remove unnecessary gets
-                codes.RemoveAt(i - 4);
-                codes.RemoveAt(i - 4);
-                codes.RemoveAt(i - 4);
-                //codes.Insert(i, new CodeInstruction(OpCodes.Ldarg_0));// Pass the mom to the custom method
-                break;
-            }
+                labels = call.labels,
+                blocks = call.blocks
+            };
+            break;
         }
-        return codes.AsEnumerable();
+        return codes;
     }
     // CanFeedBaby 同时覆盖瓶喂与亲喂；吸奶名单限制放在 ChildcareHelper / CanMomBreastfeedBabyNow，勿在此拦截瓶喂。
 
@@ -335,8 +347,13 @@ public static class HediffComp_Chargeable_Patch
             if (comp != null)
             {
                 GreedyConsumeDrainedKeys.Clear();
+                var sideOpts = new DrainSideOptions
+                {
+                    SidePreference = comp.MilkSettings?.preferBreastfeedSide ?? BreastSidePreference.Auto,
+                    PreferHealthy = true
+                };
                 drainedNutrition = comp.DrainDualStore(
-                    nutritionWanted, GreedyConsumeDrainedKeys, wantIsNutrition: true);
+                    nutritionWanted, GreedyConsumeDrainedKeys, wantIsNutrition: true, sideOptions: sideOpts);
                 (__instance.parent as HediffWithComps_MilkCumLactating)?.OnGatheredLetdownByKeys(GreedyConsumeDrainedKeys);
                 if (drainedNutrition > 0f)
                     comp.lastSuckleMilkQuality = MilkQualityHelper.QualityForGather(__instance.Pawn, GreedyConsumeDrainedKeys);

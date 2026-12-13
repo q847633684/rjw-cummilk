@@ -195,6 +195,29 @@
         </stages>
     </HediffDef>
 
+    <!-- 促排：不涨耐受，只抬喷乳（短时）。 -->
+    <HediffDef>
+        <defName>MilkCum_OxytocinLetdown</defName>
+        <label>oxytocin letdown</label>
+        <description>A short pulse that eases milk ejection without raising prolactin tolerance.</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <defaultLabelColor>(0.85,0.9,1)</defaultLabelColor>
+        <isBad>false</isBad>
+        <initialSeverity>1</initialSeverity>
+        <maxSeverity>1</maxSeverity>
+        <comps>
+            <li Class="HediffCompProperties_Disappears">
+                <disappearsAfterTicks>18000</disappearsAfterTicks>
+                <showRemainingTime>true</showRemainingTime>
+            </li>
+        </comps>
+        <stages>
+            <li>
+                <label>let-down ready</label>
+            </li>
+        </stages>
+    </HediffDef>
+
     <!-- 满池时身体影响：行动不便，移动与操作略降。Fullness>=0.95 时由 CompMilkCumMilkable 添加，<0.9 时移除。 -->
     <HediffDef>
         <defName>MilkCum_BreastsEngorged</defName>

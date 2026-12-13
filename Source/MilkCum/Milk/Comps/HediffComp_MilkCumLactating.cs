@@ -155,6 +155,8 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
             float clogPressure = milk != null
                 ? MilkCum.RJW.RJWBreastTypeProfile.AggregateClogPressure(poolEntries, milk.GetFullnessForKey, milk.GetAdaptationCapacityMultiplier())
                 : P * P * MilkCum.RJW.RJWBreastTypeProfile.AggregateClogGainMult(poolEntries);
+            if (milk != null && milk.InPostDrugWithdrawalWindow)
+                clogPressure *= 1.35f; // 停药大池：满池压力更易推堵塞
             pressureTerm = alpha * clogPressure;
         }
         float dI = (pressureTerm + beta * injury + gamma * badHygiene - rho * currentInflammation) * deltaTHours;
@@ -300,7 +302,9 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
         if (parent != null && parent.Severity < 0.5f)
             parent.Severity = 0.5f;
         severityFloorActive = true;
+        // 分娩清诱导标志：同步 Comp 缓存，避免误开「停药退奶」整包
         ClearDrugInducedLactation();
+        CompMilkCumMilkable?.AcknowledgeDrugInducedClearedWithoutWithdrawal();
     }
 
     /// <summary>雕塑周期等：只增加少量 U，不抬 Severity。</summary>
@@ -506,6 +510,10 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
                     productLine += " · " + "MilkCum.TipQualityShort".Translate(GetMilkQuality().ToStringPercent());
                 lines.Add(productLine);
             }
+
+            float fert = LactationPhysiologyHelper.GetRjwLactationFertilityMultiplier(Pawn, stageAlreadyApplied: false);
+            if (Mathf.Abs(fert - 1f) >= 0.02f)
+                lines.Add("MilkCum.TipFertilityLactating".Translate(fert.ToStringPercent()));
 
             if (Pawn.needs?.food != null)
             {

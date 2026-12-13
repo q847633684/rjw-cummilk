@@ -3,7 +3,9 @@ using System.Reflection;
 using HarmonyLib;
 using MilkCum.RJW;
 using RimWorld;
+using rjw;
 using Verse;
+using Verse.AI;
 
 namespace MilkCum.Milk.HarmonyPatches;
 
@@ -30,6 +32,9 @@ public static class HarmonyPatchSelfCheck
             CheckPatched(harmony,
                 AccessTools.PropertyGetter(typeof(CompMilkable), "Active"),
                 "CompMilkable.Active");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(CompHasGatherableBodyResource), nameof(CompHasGatherableBodyResource.Gathered), new[] { typeof(Pawn) }),
+                "CompHasGatherableBodyResource.Gathered");
 
             CheckPatched(harmony,
                 AccessTools.Method(typeof(HediffComp_Lactating), nameof(HediffComp_Lactating.AddedNutritionPerDay)),
@@ -37,6 +42,102 @@ public static class HarmonyPatchSelfCheck
             CheckPatched(harmony,
                 AccessTools.PropertyGetter(typeof(HediffComp_Chargeable), nameof(HediffComp_Chargeable.CanActivate)),
                 "HediffComp_Chargeable.CanActivate");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(HediffComp_Chargeable), nameof(HediffComp_Chargeable.GreedyConsume)),
+                "HediffComp_Chargeable.GreedyConsume");
+
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(ChildcareUtility), nameof(ChildcareUtility.FindAutofeedBaby)),
+                "ChildcareUtility.FindAutofeedBaby");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(ChildcareUtility), nameof(ChildcareUtility.CanFeed)),
+                "ChildcareUtility.CanFeed");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(ChildcareUtility), nameof(ChildcareUtility.CanSuckle)),
+                "ChildcareUtility.CanSuckle");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(ChildcareUtility), nameof(ChildcareUtility.SuckleFromLactatingPawn)),
+                "ChildcareUtility.SuckleFromLactatingPawn");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(ChildcareUtility), nameof(ChildcareUtility.CanMomBreastfeedBabyNow)),
+                "ChildcareUtility.CanMomBreastfeedBabyNow");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(ChildcareUtility), nameof(ChildcareUtility.Translate)),
+                "ChildcareUtility.Translate");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(JobDriver_Breastfeed), "Breastfeed"),
+                "JobDriver_Breastfeed.Breastfeed");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(ITab_Pawn_Feeding), nameof(ITab_Pawn_Feeding.FillTab),
+                    new[] { typeof(Pawn), typeof(UnityEngine.Rect), typeof(UnityEngine.Vector2).MakeByRefType(), typeof(UnityEngine.Vector2).MakeByRefType(), typeof(System.Collections.Generic.List<Pawn>) }),
+                "ITab_Pawn_Feeding.FillTab");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(ITab_Pawn_Feeding), nameof(ITab_Pawn_Feeding.GenerateFloatMenuOption)),
+                "ITab_Pawn_Feeding.GenerateFloatMenuOption");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(Pawn_MindState), nameof(Pawn_MindState.AutofeedSetting)),
+                "Pawn_MindState.AutofeedSetting");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(Pawn_MindState), nameof(Pawn_MindState.SetAutofeeder)),
+                "Pawn_MindState.SetAutofeeder");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(WorkGiver_Breastfeed), nameof(WorkGiver_Breastfeed.PotentialWorkThingsGlobal)),
+                "WorkGiver_Breastfeed.PotentialWorkThingsGlobal");
+
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(MilkCum.Milk.Helpers.PawnMilkQueryExtensions), nameof(MilkCum.Milk.Helpers.PawnMilkQueryExtensions.MilkAmount)),
+                "PawnMilkQueryExtensions.MilkAmount");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(MilkCum.Milk.Helpers.PawnMilkQueryExtensions), nameof(MilkCum.Milk.Helpers.PawnMilkQueryExtensions.MilkDef)),
+                "PawnMilkQueryExtensions.MilkDef");
+
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(Need_Food), nameof(Need_Food.GetTipString)),
+                "Need_Food.GetTipString");
+            CheckPatched(harmony,
+                AccessTools.PropertyGetter(typeof(Need_Food), nameof(Need_Food.MaxLevel)),
+                "Need_Food.MaxLevel");
+            CheckPatched(harmony,
+                AccessTools.PropertyGetter(typeof(Need_Food), nameof(Need_Food.PercentageThreshHungry)),
+                "Need_Food.PercentageThreshHungry");
+            CheckPatched(harmony,
+                AccessTools.PropertyGetter(typeof(Need_Food), nameof(Need_Food.PercentageThreshUrgentlyHungry)),
+                "Need_Food.PercentageThreshUrgentlyHungry");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(FoodUtility), nameof(FoodUtility.WillIngestStackCountOf)),
+                "FoodUtility.WillIngestStackCountOf");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(Thing), "IngestedCalculateAmounts"),
+                "Thing.IngestedCalculateAmounts");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(Thing), nameof(Thing.Ingested)),
+                "Thing.Ingested");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(ThingWithComps), nameof(ThingWithComps.InitializeComps)),
+                "ThingWithComps.InitializeComps");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.RemoveHediff)),
+                "Pawn_HealthTracker.RemoveHediff");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(Hediff_Pregnant), nameof(Hediff_Pregnant.DoBirthSpawn)),
+                "Hediff_Pregnant.DoBirthSpawn");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(PawnRenderer), "GetDrawParms"),
+                "PawnRenderer.GetDrawParms");
+            CheckPatched(harmony,
+                AccessTools.PropertyGetter(typeof(HediffComp_SexPart), "CompTipStringExtra")
+                    ?? AccessTools.Method(typeof(HediffComp_SexPart), "get_CompTipStringExtra"),
+                "HediffComp_SexPart.CompTipStringExtra");
+
+            if (ModsConfig.BiotechActive)
+            {
+                CheckPatched(harmony,
+                    AccessTools.Method(typeof(StatWorker), "GetExplanationUnfinalized", new[] { typeof(StatRequest), typeof(ToStringNumberSense) }),
+                    "StatWorker.GetExplanationUnfinalized");
+                CheckPatched(harmony,
+                    AccessTools.Method(typeof(MeditationUtility), "PsyfocusGainPerTick"),
+                    "MeditationUtility.PsyfocusGainPerTick");
+            }
 
             MethodInfo getRelationsString = AccessTools.Method(typeof(SocialCardUtility), "GetRelationsString");
             CheckMethodExists(getRelationsString, "SocialCardUtility.GetRelationsString", core: true);

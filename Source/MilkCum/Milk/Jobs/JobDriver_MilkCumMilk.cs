@@ -40,7 +40,11 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
         float milkAmt = Target.MilkAmount();
         float capMult = Mathf.Clamp(1f + MilkCumSettings.milkingCapacityFactor * (milkAmt - 1f), 0.5f, 2.5f);
         float fullMult = 0.5f + 0.5f * Mathf.Clamp01(comp.Fullness / Mathf.Max(0.01f, comp.maxFullness));
-        return MilkCumSettings.milkingWorkTotalBase * capMult * fullMult;
+        // Udder 等 GatherSpeedMult：缩短工时（牧场机挤手感）
+        float speed = Mathf.Clamp(
+            MilkCum.RJW.RJWBreastTypeProfile.AggregateGatherSpeedMult(Target.GetBreastPoolEntries()),
+            0.5f, 2.5f);
+        return MilkCumSettings.milkingWorkTotalBase * capMult * fullMult / speed;
     }
 
     public override bool TryMakePreToilReservations(bool errorOnFailed)

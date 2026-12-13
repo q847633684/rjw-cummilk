@@ -416,10 +416,6 @@ public class Widget_AdvancedSettings
         SettingsUi.Slider(list, "MilkCum.BreastfeedCapacityFactor", ref feedCapF, new FloatRange(0f, 1f), 0.05f,
             "MilkCum.BreastfeedCapacityFactorDesc", v => "MilkCum.BreastfeedCapacityFactor".Translate(v.ToString("F2")));
         MilkCumSettings.breastfeedCapacityFactor = feedCapF;
-        float tolGain = MilkCumSettings.ProlactinToleranceGainPerDose;
-        SettingsUi.Slider(list, "MilkCum.ProlactinToleranceGainPerDose", ref tolGain, new FloatRange(0.01f, 0.15f), 0.002f,
-            "MilkCum.ProlactinToleranceGainPerDoseDesc", v => "MilkCum.ProlactinToleranceGainPerDose".Translate(v.ToString("F3")));
-        MilkCumSettings.ProlactinToleranceGainPerDose = tolGain;
     }
 
     private void DrawBreastPoolBlock(Listing_Standard list)
@@ -500,6 +496,17 @@ public class Widget_AdvancedSettings
             enabled: MilkCumSettings.enableLactationSocial);
         SettingsUi.Checkbox(list, "MilkCum.EnableMilkTheft", ref MilkCumSettings.enableMilkTheft, "MilkCum.EnableMilkTheftDesc",
             enabled: MilkCumSettings.enableLactationSocial);
+        SettingsUi.Checkbox(list, "MilkCum.EnablePartnerJealousy", ref MilkCumSettings.enablePartnerJealousy, "MilkCum.EnablePartnerJealousyDesc",
+            enabled: MilkCumSettings.enableLactationSocial);
+        SettingsUi.Checkbox(list, "MilkCum.EnableCelebrityMilkPremium", ref MilkCumSettings.enableCelebrityMilkPremium, "MilkCum.EnableCelebrityMilkPremiumDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableWeatherLactationMods", ref MilkCumSettings.enableWeatherLactationMods, "MilkCum.EnableWeatherLactationModsDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableWarmMilkDrinkThought", ref MilkCumSettings.enableWarmMilkDrinkThought, "MilkCum.EnableWarmMilkDrinkThoughtDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableSlaveMilkingSuppression", ref MilkCumSettings.enableSlaveMilkingSuppression, "MilkCum.EnableSlaveMilkingSuppressionDesc");
+        bool wetClothes = MilkCumSettings.apparelOverflowMode == MilkCumSettings.ApparelOverflowMode.WetClothes;
+        SettingsUi.Checkbox(list, "MilkCum.ApparelOverflowWetClothes", ref wetClothes, "MilkCum.ApparelOverflowWetClothesDesc");
+        MilkCumSettings.apparelOverflowMode = wetClothes
+            ? MilkCumSettings.ApparelOverflowMode.WetClothes
+            : MilkCumSettings.ApparelOverflowMode.ArmorClog;
         SettingsUi.Checkbox(list, "MilkCum.RjwLustFromNursing", ref MilkCumSettings.rjwLustFromNursingEnabled, "MilkCum.RjwLustFromNursingDesc");
         SettingsUi.Checkbox(list, "MilkCum.RjwSexNeedLactatingBonus", ref MilkCumSettings.rjwSexNeedLactatingBonusEnabled, "MilkCum.RjwSexNeedLactatingBonusDesc");
         SettingsUi.Checkbox(list, "MilkCum.RjwSexSatisfactionAfterNursing", ref MilkCumSettings.rjwSexSatisfactionAfterNursingEnabled, "MilkCum.RjwSexSatisfactionAfterNursingDesc");

@@ -8,6 +8,10 @@ public static class LactationPhysiologyMath
     public const float SimpleRanchMaintainedStage = 0.40f;
     public const float RealisticMaintainedStage = 0.05f;
     public const float SufficientEmptyRatio = 0.35f;
+    /// <summary>停药大池期：更难算「排干净」。</summary>
+    public const float WithdrawalSufficientEmptyRatio = 0.50f;
+    /// <summary>停药大池期：同一次抽只能带走这么多（余量粘在池里）。</summary>
+    public const float WithdrawalDrainEfficiency = 0.85f;
     public const float NonGentleWeaningBump = 0.05f;
 
     public static float PostpartumFlowMult(int lactationBirthTick, int nowTick)
@@ -88,7 +92,11 @@ public static class LactationPhysiologyMath
 
     public static bool ShouldRemovePostpartum(int ticksToDisappear) => ticksToDisappear <= 0;
 
-    public static bool SessionReachedEmptying(float drainedRatio) => drainedRatio >= SufficientEmptyRatio;
+    public static bool SessionReachedEmptying(float drainedRatio, bool postDrugWithdrawal = false)
+        => drainedRatio >= (postDrugWithdrawal ? WithdrawalSufficientEmptyRatio : SufficientEmptyRatio);
+
+    public static float ApplyWithdrawalDrainEfficiency(float want, bool postDrugWithdrawal)
+        => postDrugWithdrawal && want > 0f ? want * WithdrawalDrainEfficiency : want;
 
     public static float WeaningFactorAfterRecovery(float factor, bool gentle)
     {

@@ -62,15 +62,19 @@ public class StuffingUtility
 
                 if (overflow > 0)
                 {
-                    var others = GetAllSharedSeverityHediffsInPawn(inflated)
-                        .Where(h => h != null && h.def != stuffedHediff.def)
-                        .ToList();
+                    var others = new List<Hediff>();
+                    foreach (Hediff shared in GetAllSharedSeverityHediffsInPawn(inflated))
+                    {
+                        if (shared != null && shared.def != stuffedHediff.def)
+                            others.Add(shared);
+                    }
                     int otherCount = others.Count;
                     if (otherCount > 0)
                     {
                         float reduction = overflow / otherCount;
-                        foreach (Hediff sharedSeverityHediff in others)
+                        for (int oi = 0; oi < others.Count; oi++)
                         {
+                            Hediff sharedSeverityHediff = others[oi];
                             ModLog.Debug($"Overflow {overflow}: reducing {sharedSeverityHediff} by {reduction}");
                             sharedSeverityHediff.Severity = Math.Max(0f, sharedSeverityHediff.Severity - reduction);
                         }
@@ -109,12 +113,25 @@ public class StuffingUtility
 
     public static IEnumerable<Hediff> GetAllSharedSeverityHediffsInPawn(Pawn pawn)
     {
-        return pawn.health
-            .hediffSet.hediffs.Where(
-            hediff => hediff.TryGetComp<HediffComp_SharedSeverityPerDay>() != null);
+        var result = new List<Hediff>();
+        var hediffs = pawn?.health?.hediffSet?.hediffs;
+        if (hediffs == null) return result;
+        for (int i = 0; i < hediffs.Count; i++)
+        {
+            Hediff hediff = hediffs[i];
+            if (hediff != null && hediff.TryGetComp<HediffComp_SharedSeverityPerDay>() != null)
+                result.Add(hediff);
+        }
+        return result;
     }
 
-    public static float SumUpAllStuffingSeverities(Pawn pawn) => GetAllSharedSeverityHediffsInPawn(pawn).Sum(hediff => hediff.Severity);
+    public static float SumUpAllStuffingSeverities(Pawn pawn)
+    {
+        float sum = 0f;
+        foreach (Hediff hediff in GetAllSharedSeverityHediffsInPawn(pawn))
+            sum += hediff.Severity;
+        return sum;
+    }
 
     /// <summary>
     /// Mod-Hook, no initial behaviour planned. 

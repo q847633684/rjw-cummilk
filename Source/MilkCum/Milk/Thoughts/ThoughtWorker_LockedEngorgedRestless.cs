@@ -17,7 +17,9 @@ public class ThoughtWorker_LockedEngorgedRestless : ThoughtWorker
         if (RjwBondageHelper.IsBreastChastityLocked(p))
         {
             var milk = p.CompMilkCumMilkable();
-            if (milk != null && milk.Fullness >= milk.maxFullness * 0.85f)
+            var entries = p.GetBreastPoolEntries();
+            if (milk != null && milk.Fullness >= milk.maxFullness * 0.85f
+                && entries.Count > 0 && RJWBreastTypeProfile.AggregateAllowEngorgedHediff(entries))
                 return ThoughtState.ActiveAtStage(0);
         }
         if (RjwBondageHelper.WearingGenitalChastity(p))

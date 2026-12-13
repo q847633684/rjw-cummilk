@@ -66,6 +66,27 @@
     <MilkCum.ProducerRestrictionsTitle>{0}'s restrictions</MilkCum.ProducerRestrictionsTitle>
     <MilkCum.WhoCanSuckleFromMe>Who can suckle my milk</MilkCum.WhoCanSuckleFromMe>
     <MilkCum.WhoCanSuckleFromMeDefault>First open pre-fills children and partner on suckle only; clearing does not auto-refill. Hand/machine/eat are never pre-filled. Candidates follow Settings → Breastfeed for suckle.</MilkCum.WhoCanSuckleFromMeDefault>
+    <MilkCum.PreferBreastfeedSide>Prefer nursing side</MilkCum.PreferBreastfeedSide>
+    <MilkCum.PreferBreastfeedSideTip>When both sides are about equally full, nursing and adult suckling prefer this side. Not a lock. Auto milking still prefers healthy pairs.</MilkCum.PreferBreastfeedSideTip>
+    <MilkCum.PreferMilkSide>Prefer milking side</MilkCum.PreferMilkSide>
+    <MilkCum.PreferMilkSideTip>When both sides are about equally full, player-ordered milking prefers this side. Auto milking jobs still prefer healthy pairs first.</MilkCum.PreferMilkSideTip>
+    <MilkCum.SidePrefAuto>Auto</MilkCum.SidePrefAuto>
+    <MilkCum.SidePrefLeft>Left</MilkCum.SidePrefLeft>
+    <MilkCum.SidePrefRight>Right</MilkCum.SidePrefRight>
+    <MilkCum.TipFertilityLactating>Fertility while lactating: {0}</MilkCum.TipFertilityLactating>
+    <MilkCum.PreferPair>Prefer breast pair</MilkCum.PreferPair>
+    <MilkCum.PreferPairTip>When multiple pairs exist, milking prefers this pair first (not a lock). Auto still prefers healthy pairs.</MilkCum.PreferPairTip>
+    <MilkCum.PreferPairN>Pair {0}</MilkCum.PreferPairN>
+    <MilkCum.GentleSideWean>Gentle side wean</MilkCum.GentleSideWean>
+    <MilkCum.GentleSideWeanTip>Start gentle weaning on one side (flow down for recovery, e.g. inflamed side). Other side keeps producing. Cancel restores that side's flow factor.</MilkCum.GentleSideWeanTip>
+    <MilkCum.GentleSideWeanLeft>Wean left</MilkCum.GentleSideWeanLeft>
+    <MilkCum.GentleSideWeanRight>Wean right</MilkCum.GentleSideWeanRight>
+    <MilkCum.GentleSideWeanCancelLeft>Cancel L ({0})</MilkCum.GentleSideWeanCancelLeft>
+    <MilkCum.GentleSideWeanCancelRight>Cancel R ({0})</MilkCum.GentleSideWeanCancelRight>
+    <MilkCum.BreastCareSideRelief>{0} got unilateral relief from breast care.</MilkCum.BreastCareSideRelief>
+    <MilkCum.PartnerEmptyAssistMenu>Help empty milk ({0})</MilkCum.PartnerEmptyAssistMenu>
+    <MilkCum.PartnerEmptyAssistDone>{0} helped {1} empty their milk.</MilkCum.PartnerEmptyAssistDone>
+    <MilkCum.KeyholderReliefSuckle>Keyholder relief suckle ({0})</MilkCum.KeyholderReliefSuckle>
     <MilkCum.RestrictSelfHand>Self · hand</MilkCum.RestrictSelfHand>
     <MilkCum.RestrictSelfHandTip>Allow this pawn to milk themselves by hand (no milking bench).</MilkCum.RestrictSelfHandTip>
     <MilkCum.RestrictSelfHandArmbinderTip>Armbinder / blocked hands: self hand milking is unavailable (whitelist kept).</MilkCum.RestrictSelfHandArmbinderTip>
@@ -188,8 +209,6 @@
     <MilkCum.MilkingCapacityFactorDesc>How much larger pools lengthen milking jobs.</MilkCum.MilkingCapacityFactorDesc>
     <MilkCum.BreastfeedCapacityFactor>Breastfeed capacity weight {0}</MilkCum.BreastfeedCapacityFactor>
     <MilkCum.BreastfeedCapacityFactorDesc>How much larger pools lengthen nursing sessions.</MilkCum.BreastfeedCapacityFactorDesc>
-    <MilkCum.ProlactinToleranceGainPerDose>Tolerance per dose {0}</MilkCum.ProlactinToleranceGainPerDose>
-    <MilkCum.ProlactinToleranceGainPerDoseDesc>Chemical tolerance severity added per prolactin dose (before genes).</MilkCum.ProlactinToleranceGainPerDoseDesc>
     <MilkCum.EnableSexStretchMilkRelief>Sex relieves stretch milk</MilkCum.EnableSexStretchMilkRelief>
     <MilkCum.EnableSexStretchMilkReliefDesc>After sex, drain only per-side overflow above base capacity (not a full emptying). Raises letdown on drained sides; lactation quirks get a small Need_Sex satisfaction. Default on.</MilkCum.EnableSexStretchMilkReliefDesc>
     <MilkCum.BreastFlowSizeModeHeader>How breast size affects milk flow:</MilkCum.BreastFlowSizeModeHeader>
@@ -214,6 +233,18 @@
     <MilkCum.AllowEmergencyWetNursingDesc>When a baby's mother is downed, badly hurt, or off-map, a friendly lactating colonist may step in. Still respects autofeed/whitelist rules where applicable. Default on.</MilkCum.AllowEmergencyWetNursingDesc>
     <MilkCum.EnableMilkTheft>Allow sneaky milk sips</MilkCum.EnableMilkTheft>
     <MilkCum.EnableMilkTheftDesc>Gourmands, starving pawns, or lactation-quirk pawns may occasionally sneak a sip of high-quality stamped milk when unobserved. Default on.</MilkCum.EnableMilkTheftDesc>
+    <MilkCum.EnablePartnerJealousy>Partner jealousy on adult suckling</MilkCum.EnablePartnerJealousy>
+    <MilkCum.EnablePartnerJealousyDesc>Love partners who witness their lover suckling another adult may gain a short jealousy memory. Default on.</MilkCum.EnablePartnerJealousyDesc>
+    <MilkCum.EnableCelebrityMilkPremium>Celebrity milk market premium</MilkCum.EnableCelebrityMilkPremium>
+    <MilkCum.EnableCelebrityMilkPremiumDesc>Stamped milk from beautiful, titled, or strong-blood producers sells for a light premium. Default on.</MilkCum.EnableCelebrityMilkPremiumDesc>
+    <MilkCum.EnableWeatherLactationMods>Weather lactation mods</MilkCum.EnableWeatherLactationMods>
+    <MilkCum.EnableWeatherLactationModsDesc>Cold snaps slightly slow milk flow; heat waves slightly raise mastitis risk. Default on.</MilkCum.EnableWeatherLactationModsDesc>
+    <MilkCum.EnableWarmMilkDrinkThought>Warm milk drink mood</MilkCum.EnableWarmMilkDrinkThought>
+    <MilkCum.EnableWarmMilkDrinkThoughtDesc>Drinking stamped milk outside cold storage can grant a brief warm-drink mood. Default on.</MilkCum.EnableWarmMilkDrinkThoughtDesc>
+    <MilkCum.EnableSlaveMilkingSuppression>Slave milking suppression</MilkCum.EnableSlaveMilkingSuppression>
+    <MilkCum.EnableSlaveMilkingSuppressionDesc>Optional light Suppression need bump when milking colony slaves. Off by default; never a training economy.</MilkCum.EnableSlaveMilkingSuppressionDesc>
+    <MilkCum.ApparelOverflowWetClothes>Apparel overflow: wet clothes (not armor)</MilkCum.ApparelOverflowWetClothes>
+    <MilkCum.ApparelOverflowWetClothesDesc>One layer only: checked = soaked-clothes mood on overflow; unchecked = heavy armor increases clog pressure instead. Never both.</MilkCum.ApparelOverflowWetClothesDesc>
     <MilkCum.RjwLustFromNursing>Nursing adds lust (Need_Sex)</MilkCum.RjwLustFromNursing>
     <MilkCum.RjwLustFromNursingDesc>After nursing, mother and baby gain sex need satisfaction.</MilkCum.RjwLustFromNursingDesc>
     <MilkCum.RjwSexNeedLactatingBonus>Lactating boosts sex need over time</MilkCum.RjwSexNeedLactatingBonus>

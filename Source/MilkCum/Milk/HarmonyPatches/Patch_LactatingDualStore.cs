@@ -26,6 +26,11 @@ public static class Patch_LactatingDualStore
         if (__instance is not HediffComp_MilkCumLactating lact) return;
         var milk = lact.Pawn?.CompMilkCumMilkable();
         if (milk == null) return;
+        if (!milk.HasSuckleSource())
+        {
+            __result = false;
+            return;
+        }
         float min = lact.Props?.minChargeToActivate ?? 0.248f;
         __result = milk.TotalNutrition() + DualMilkStoreMath.Epsilon >= min;
     }

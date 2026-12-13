@@ -30,5 +30,6 @@ public static class MilkQualityMarketPatch
         if (show == null || show.milkQuality < 0f)
             return;
         __result *= 0.5f + 0.5f * Mathf.Clamp01(show.milkQuality);
+        __result *= MilkCum.Milk.Helpers.EcoSocialHelper.GetCelebrityMarketMult(thing);
     }
 }

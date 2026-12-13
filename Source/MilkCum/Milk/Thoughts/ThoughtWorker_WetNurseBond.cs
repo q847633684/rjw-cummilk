@@ -16,8 +16,12 @@ public class ThoughtWorker_WetNurseBond : ThoughtWorker
         if (p.HostileTo(other)) return false;
         var gc = GameComponent_MilkFlavorMemory.Get();
         if (gc == null) return false;
-        if (gc.IsWetNurseOf(p, other) || gc.IsWetNurseOf(other, p))
-            return ThoughtState.ActiveAtStage(0);
-        return false;
+        bool bond = gc.IsWetNurseOf(p, other) || gc.IsWetNurseOf(other, p);
+        if (!bond) return false;
+        // 贵族/强血乳子：更高档奶妈羁绊
+        Pawn child = gc.IsWetNurseOf(p, other) ? other : p;
+        bool noble = (ModsConfig.RoyaltyActive && child.royalty?.MostSeniorTitle != null)
+            || MilkCum.Compat.AciLactationCompat.HasStrongBlood(child);
+        return ThoughtState.ActiveAtStage(noble ? 1 : 0);
     }
 }

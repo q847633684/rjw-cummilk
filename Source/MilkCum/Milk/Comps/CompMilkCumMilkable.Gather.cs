@@ -43,11 +43,15 @@ public partial class CompMilkCumMilkable : CompMilkable
         Dictionary<string, float> drainedAmounts = null,
         bool countAsEmptying = true,
         bool wantIsNutrition = false,
-        bool recordSessionDrain = false)
+        bool recordSessionDrain = false,
+        DrainSideOptions sideOptions = default)
     {
         if (want <= DualMilkStoreMath.Epsilon || Pawn == null) return 0f;
         if (!ignoreBreastLock && MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(Pawn))
             return 0f;
+
+        // 停药大池：同一次抽带不走那么多，余量粘在池里
+        want = LactationPhysiologyMath.ApplyWithdrawalDrainEfficiency(want, InPostDrugWithdrawalWindow);
 
         var lact = Pawn.LactatingHediffComp();
         float charge = lact?.Charge ?? 0f;
@@ -74,7 +78,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         {
             poolDrained = DrainForConsume(
                 poolTake, drainedKeys, ignoreBreastLock: true, drainedAmounts,
-                countAsEmptying: false, recordSessionDrain: recordSession);
+                countAsEmptying: false, recordSessionDrain: recordSession, sideOptions: sideOptions);
         }
         else
         {
@@ -151,7 +155,14 @@ public partial class CompMilkCumMilkable : CompMilkable
     /// <param name="drainedAmounts">若非 null，按侧累加本次扣量（便携泵按侧分瓶用）</param>
     /// <returns>实际扣掉的量</returns>
     /// <param name="ignoreBreastLock">密封泵闷渗/泄压时 true，绕过胸部密封拦截。</param>
-    public float DrainForConsume(float amount, List<string> drainedKeys = null, bool ignoreBreastLock = false, Dictionary<string, float> drainedAmounts = null, bool countAsEmptying = true, bool recordSessionDrain = false)
+    public float DrainForConsume(
+        float amount,
+        List<string> drainedKeys = null,
+        bool ignoreBreastLock = false,
+        Dictionary<string, float> drainedAmounts = null,
+        bool countAsEmptying = true,
+        bool recordSessionDrain = false,
+        DrainSideOptions sideOptions = default)
     {
         if (amount <= 0f || Pawn == null) return 0f;
         float fullnessBefore = Fullness;
@@ -177,20 +188,21 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (entries.Count <= 2
             && (entries.Count == 1 || (entries.Count == 2 && entries[0].PairIndex == entries[1].PairIndex)))
         {
-            remaining = DrainPairEntries(entries, remaining, drainedKeys, drainedAmounts, recordSession, qualityKeysThisDrain);
+            remaining = DrainPairEntries(entries, remaining, drainedKeys, drainedAmounts, recordSession, qualityKeysThisDrain, sideOptions);
         }
         else
         {
-            // 健康对优先于病对（命中侧），同档再按总满度；同对内仍按满度选侧
+            // 健康对优先于病对，同档再按总满度；PreferHealthy 时同对内亦优先健侧
+            // PriorityKeys 命中的对提到最前
             PruneMastitisInflamedSides();
             var byPair = entries.GroupBy(e => e.PairIndex)
-                .OrderBy(g => PairHasInflamedSide(g) ? 1 : 0)
+                .OrderBy(g => PairDrainPriorityRank(g, sideOptions))
                 .ThenByDescending(g => g.Sum(e => GetFullnessForKey(e.Key)))
                 .ToList();
             foreach (var group in byPair)
             {
                 if (remaining <= 0f) break;
-                remaining = DrainPairEntries(group.ToList(), remaining, drainedKeys, drainedAmounts, recordSession, qualityKeysThisDrain);
+                remaining = DrainPairEntries(group.ToList(), remaining, drainedKeys, drainedAmounts, recordSession, qualityKeysThisDrain, sideOptions);
             }
         }
         SyncLeftRightFromBreastFullness();
@@ -209,13 +221,16 @@ public partial class CompMilkCumMilkable : CompMilkable
     }
 
     /// <summary>
-    /// 性爱泄压：只扣各侧超出基础容量（条目 Capacity，不含撑大）的部分。
-    /// 不刷新维持窗（countAsEmptying 语义）；可抬喷乳。胸部锁则 0。
+    /// 性爱泄压：扣各侧超出基础容量的撑大余量。
+    /// amountMult&gt;1（塞子/恶魔）可略切入基础容量；&lt;1 只泄部分撑大。
+    /// 不刷新维持窗；可抬喷乳。胸部锁则 0。
     /// </summary>
-    public float DrainStretchOverflowOnly(List<string> drainedKeys = null)
+    /// <param name="onlyKeys">非空时只泄这些侧（胸部接触限定碰到侧）。</param>
+    public float DrainStretchOverflowOnly(List<string> drainedKeys = null, ICollection<string> onlyKeys = null, float amountMult = 1f)
     {
         if (Pawn == null) return 0f;
         if (MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(Pawn)) return 0f;
+        if (amountMult <= 0f) return 0f;
         breastFullness ??= new Dictionary<string, float>();
         var entries = Pawn.GetBreastPoolEntries();
         if (entries == null || entries.Count == 0) return 0f;
@@ -225,13 +240,17 @@ public partial class CompMilkCumMilkable : CompMilkable
         {
             BreastPoolEntry e = entries[i];
             if (string.IsNullOrEmpty(e.Key)) continue;
+            if (onlyKeys != null && onlyKeys.Count > 0 && !onlyKeys.Contains(e.Key)) continue;
             float cur = GetFullnessForKey(e.Key);
             float baseCap = e.Capacity * adaptMult;
             float overflow = Mathf.Max(0f, cur - baseCap);
             if (overflow <= 1e-4f) continue;
-            breastFullness[e.Key] = cur - overflow;
-            RecordDrain(e.Key, overflow, drainedKeys, null);
-            drained += overflow;
+            // mult>1：撑大余量放大切入基础容量，仍不抽成负
+            float take = Mathf.Min(cur, overflow * amountMult);
+            if (take <= 1e-4f) continue;
+            breastFullness[e.Key] = cur - take;
+            RecordDrain(e.Key, take, drainedKeys, null);
+            drained += take;
         }
         if (drained <= 0f) return 0f;
         SyncLeftRightFromBreastFullness(entries);
@@ -247,8 +266,28 @@ public partial class CompMilkCumMilkable : CompMilkable
         qualityPoolDrainedKeysValid = true;
     }
 
+    int PairDrainPriorityRank(IGrouping<int, BreastPoolEntry> group, DrainSideOptions opts)
+    {
+        if (opts.PriorityKeys != null && opts.PriorityKeys.Count > 0)
+        {
+            foreach (var e in group)
+            {
+                if (!string.IsNullOrEmpty(e.Key) && opts.PriorityKeys.Contains(e.Key))
+                    return -1; // 护理目标对最前
+            }
+        }
+        return PairHasInflamedSide(group) ? 1 : 0;
+    }
+
     /// <summary>同对（或单侧）按满度扣减；返回剩余未扣量。</summary>
-    float DrainPairEntries(IReadOnlyList<BreastPoolEntry> list, float remaining, List<string> drainedKeys, Dictionary<string, float> drainedAmounts, bool recordSessionDrain = true, List<string> qualityKeysThisDrain = null)
+    float DrainPairEntries(
+        IReadOnlyList<BreastPoolEntry> list,
+        float remaining,
+        List<string> drainedKeys,
+        Dictionary<string, float> drainedAmounts,
+        bool recordSessionDrain = true,
+        List<string> qualityKeysThisDrain = null,
+        DrainSideOptions sideOptions = default)
     {
         if (list == null || list.Count == 0 || remaining <= 0f) return remaining;
         if (list.Count == 2)
@@ -265,7 +304,18 @@ public partial class CompMilkCumMilkable : CompMilkable
                 return remaining;
             float leftF = GetFullnessForKey(leftE.Key);
             float rightF = GetFullnessForKey(rightE.Key);
-            bool drainLeftFirst = BreastDrainMath.PreferLeftFirst(leftF, rightF);
+            bool leftInf = mastitisInflamedSides != null && mastitisInflamedSides.Contains(leftE.Key);
+            bool rightInf = mastitisInflamedSides != null && mastitisInflamedSides.Contains(rightE.Key);
+            bool? forceLeft = null;
+            if (sideOptions.PriorityKeys != null && sideOptions.PriorityKeys.Count > 0)
+            {
+                bool priL = sideOptions.PriorityKeys.Contains(leftE.Key);
+                bool priR = sideOptions.PriorityKeys.Contains(rightE.Key);
+                if (priL != priR)
+                    forceLeft = priL;
+            }
+            bool drainLeftFirst = BreastDrainMath.PreferLeftFirst(
+                leftF, rightF, sideOptions.SidePreference, leftInf, rightInf, sideOptions.PreferHealthy, forceLeft);
             string firstKey = drainLeftFirst ? leftE.Key : rightE.Key;
             string secondKey = drainLeftFirst ? rightE.Key : leftE.Key;
             float firstF = drainLeftFirst ? leftF : rightF;
@@ -359,15 +409,36 @@ public partial class CompMilkCumMilkable : CompMilkable
         LactationPhysiologyHelper.BeginSessionDrain(this);
         GatheredDrainedKeysScratch.Clear();
         GatheredDrainedAmountsScratch.Clear();
-        float drained = DrainDualStore(amountToTake, GatheredDrainedKeysScratch, ignoreBreastLock: false, GatheredDrainedAmountsScratch, wantIsNutrition: false);
+        var milkSideOpts = DrainSideOptions.ForMilking(
+            MilkSettings?.preferMilkSide ?? BreastSidePreference.Auto);
+        // 指定对：将该对两侧列为 PriorityKeys（仍 PreferHealthy）
+        int preferPair = MilkSettings?.preferPairIndex ?? -1;
+        if (preferPair >= 0)
+        {
+            var entries = Pawn.GetBreastPoolEntries();
+            if (entries != null)
+            {
+                var keys = new List<string>(2);
+                for (int i = 0; i < entries.Count; i++)
+                {
+                    if (entries[i].PairIndex == preferPair && !string.IsNullOrEmpty(entries[i].Key))
+                        keys.Add(entries[i].Key);
+                }
+                if (keys.Count > 0)
+                    milkSideOpts.PriorityKeys = keys;
+            }
+        }
+        float drained = DrainDualStore(
+            amountToTake, GatheredDrainedKeysScratch, ignoreBreastLock: false, GatheredDrainedAmountsScratch,
+            wantIsNutrition: false, sideOptions: milkSideOpts);
         // 挤空/明显排池后清掉溢出累计量，避免 Alert 挤干仍常驻
         if (Fullness < maxFullness * 0.5f)
             overflowAccumulator = 0f;
         else if (drained > 0f)
             overflowAccumulator = Mathf.Max(0f, overflowAccumulator - drained);
         Building_Milking milkingSpot = (doer.jobs?.curDriver as JobDriver_MilkCumMilk)?.MilkBuilding;
+        // 停药/应激外乘已在 AddLetdownReflexStimulus 内；此处只乘台与氛围
         float letdownMult = (milkingSpot?.LetdownStimulusMult() ?? 1f)
-            * LactationPhysiologyHelper.GetLetdownStimulusMultiplier(pawn, this)
             * LactationSocialHelper.GatherLetdownAmbienceMult(pawn);
         var lactHediff = pawn.LactatingHediffWithComps();
         lactHediff?.OnGatheredLetdownByKeys(GatheredDrainedKeysScratch, letdownMult);
@@ -408,6 +479,7 @@ public partial class CompMilkCumMilkable : CompMilkable
             bool allowed = doer == pawn || MilkPermissionExtensions.IsAllowedAnyMilker(pawn, doer);
             IdeoCompat.NotifyMilked(pawn, doer, allowed, fullnessRatioBefore);
             SexperienceCompat.LearnFromMilking(doer, QuirksCompat.HasLactationQuirk(doer) ? 55f : 40f);
+            EcoSocialHelper.NotifyMilkedSuppression(pawn, doer);
             // 按侧分摊件数，各侧独立盖章（与便携泵同口径）
             EmitGatheredBySide(doer, milkingSpot, GatheredDrainedAmountsScratch, drained, num);
         }
@@ -424,6 +496,23 @@ public partial class CompMilkCumMilkable : CompMilkable
             }
             else if (MilkCumDefOf.MilkCum_ForcedMilking != null)
                 milkedPawn.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_ForcedMilking);
+            // 束缚全面榨取梯度：多重拘束时给记忆；Masochist/Cumslut 反转档
+            if (drained > 0f && MilkCum.RJW.RjwBondageHelper.IsHeavilyRestrained(milkedPawn))
+            {
+                ThoughtDef bound = DefDatabase<ThoughtDef>.GetNamedSilentFail("MilkCum_BondageFullExtract");
+                if (bound != null)
+                {
+                    var mem = (Thought_Memory)ThoughtMaker.MakeThought(bound);
+                    if (mem != null)
+                    {
+                        if (bound.stages != null && bound.stages.Count > 1
+                            && (QuirksCompat.HasNamedQuirk(milkedPawn, "Masochist")
+                                || QuirksCompat.HasNamedQuirk(milkedPawn, "Cumslut")))
+                            mem.SetForcedStage(1);
+                        milkedPawn.needs.mood.thoughts.memories.TryGainMemory(mem);
+                    }
+                }
+            }
         }
         // 工单挤奶：刷心情计时 + 残量窗
         if (drained > 0f)
@@ -473,6 +562,10 @@ public partial class CompMilkCumMilkable : CompMilkable
         float raceMultiplier = Pawn.RaceProps.Humanlike ? MilkCumSettings.mastitisMtbDaysMultiplierHumanlike : MilkCumSettings.mastitisMtbDaysMultiplierAnimal;
         mtbDays *= Mathf.Max(0.01f, raceMultiplier);
         mtbDays *= Mathf.Max(0.01f, Pawn.GetMastitisMtbGeneMultiplier());
+        mtbDays *= Mathf.Max(0.5f, EcoSocialHelper.GetWeatherMastitisMtbMult(Pawn));
+        // 停药大池期：更容易堵塞/炎
+        if (InPostDrugWithdrawalWindow)
+            mtbDays *= 0.65f;
         mtbDays /= Mathf.Max(0.1f, MilkCum.RJW.RjwBondageHelper.LockedBraRiskMult(Pawn));
         if (!Rand.MTBEventOccurs(mtbDays, 60000f, 2000f)) return;
         if (!TryPickMastitisTarget(out BodyPartRecord targetPart, out string sideKey)) return;

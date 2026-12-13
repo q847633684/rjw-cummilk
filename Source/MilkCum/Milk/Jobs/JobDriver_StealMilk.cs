@@ -30,6 +30,9 @@ public class JobDriver_StealMilk : JobDriver
     void FinishTheft()
     {
         if (Milk == null || Milk.Destroyed) return;
+        // 夜间限制：白天偷喝不给刺激/双情绪，直接吃完
+        int hour = GenLocalDate.HourOfDay(pawn);
+        bool night = hour >= 20 || hour < 5;
         var show = Milk.TryGetComp<CompShowProducer>();
         Pawn producer = show?.producer;
         var excludes = new List<Pawn> { pawn };
@@ -55,12 +58,28 @@ public class JobDriver_StealMilk : JobDriver
         if (Milk.stackCount > 1) Milk.stackCount--;
         else Milk.Destroy();
 
+        // 刺激/双情绪仅夜间；锁乳胀满时产主释压+羞耻
+        bool lockedEngorged = producer != null
+            && MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(producer)
+            && (producer.needs?.mood?.thoughts?.memories?.GetFirstMemoryOfDef(MilkCumDefOf.MilkCum_LockedEngorgedRestless) != null
+                || (producer.CompMilkCumMilkable()?.Fullness ?? 0f)
+                    >= (producer.CompMilkCumMilkable()?.maxFullness ?? 1f) * 0.85f);
+        if (night && lockedEngorged && producer != null)
+        {
+            if (MilkCumDefOf.MilkCum_BreastCareRelief != null)
+                producer.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_BreastCareRelief);
+            if (MilkCumDefOf.MilkCum_StrangerAteMyProduct != null)
+                producer.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_StrangerAteMyProduct, pawn);
+        }
+
+        if (!night) return;
+
         if (!seen)
             pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_MilkTheftThrill);
         else
         {
             Pawn offended = witness ?? producer;
-            if (producer != null && MilkCumDefOf.MilkCum_StrangerAteMyProduct != null)
+            if (producer != null && MilkCumDefOf.MilkCum_StrangerAteMyProduct != null && !lockedEngorged)
                 producer.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_StrangerAteMyProduct, pawn);
             if (offended != null && pawn.relations != null)
                 pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_AteStrangersMilk, offended);

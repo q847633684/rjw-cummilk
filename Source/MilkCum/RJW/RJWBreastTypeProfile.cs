@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
@@ -55,12 +56,17 @@ public static class RJWBreastTypeProfile
             clogGainMult: 0.75f),
     };
 
+    static readonly Dictionary<HediffDef, BreastTraitProfile> ByDef = new();
+    static readonly Dictionary<string, BreastTraitProfile> ByName = new(StringComparer.Ordinal);
+
     public static BreastTraitProfile Get(HediffDef def)
     {
         if (def == null) return BreastTraitProfile.Natural;
+        if (ByDef.TryGetValue(def, out var cached)) return cached;
         var ext = def.GetModExtension<MilkCumBreastTraitExtension>();
-        if (ext != null) return ext.ToProfile();
-        return GetByDefName(def.defName);
+        BreastTraitProfile profile = ext != null ? ext.ToProfile() : GetByDefName(def.defName);
+        ByDef[def] = profile;
+        return profile;
     }
 
     public static BreastTraitProfile Get(Hediff hediff) => Get(hediff?.def);
@@ -68,8 +74,10 @@ public static class RJWBreastTypeProfile
     public static BreastTraitProfile GetByDefName(string defName)
     {
         if (string.IsNullOrEmpty(defName)) return BreastTraitProfile.Natural;
-        if (Exact.TryGetValue(defName, out var exact)) return exact;
-        return ResolveByKeyword(defName);
+        if (ByName.TryGetValue(defName, out var cached)) return cached;
+        BreastTraitProfile profile = Exact.TryGetValue(defName, out var exact) ? exact : ResolveByKeyword(defName);
+        ByName[defName] = profile;
+        return profile;
     }
 
     static BreastTraitProfile ResolveByKeyword(string defName)

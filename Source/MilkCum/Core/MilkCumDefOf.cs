@@ -26,6 +26,7 @@ public static class MilkCumDefOf
     public static JobDef MilkCum_ForcedBreastfeed;
     public static JobDef MilkCum_ActiveSuckle;
     public static JobDef MilkCum_ComfortLactatingPartner;
+    public static JobDef MilkCum_PartnerEmptyAssist;
     public static JobDef MilkCum_BreastCare;
     public static JobDef MilkCum_StealMilk;
     public static JobDef MilkCum_TakeFromBedsideStation;
@@ -42,6 +43,8 @@ public static class MilkCumDefOf
     public static GeneDef MilkCum_BirthLactation_Nurturing;
     public static GeneDef MilkCum_BirthLactation_Depleted;
     public static HediffDef MilkCum_RitualLetdownBoost;
+    public static HediffDef MilkCum_OxytocinLetdown;
+    public static ThingDef MilkCum_OxytocinSpray;
     [MayRequireAnomaly]
     public static ThingDef MilkCum_AlienMilk;
     [MayRequireAnomaly]
@@ -120,6 +123,9 @@ public static class MilkCumDefOf
     public static ThoughtDef MilkCum_CozyNursingAmbience;
     public static ThoughtDef MilkCum_IndustrialMilkingShame;
     public static ThoughtDef MilkCum_PartnerComfortedNursing;
+    public static ThoughtDef MilkCum_PartnerEmptyAssistBond;
+    public static ThoughtDef MilkCum_DairyWetNurseGuilt;
+    public static ThoughtDef MilkCum_ColonyBabyFedByDairy;
     public static ThoughtDef MilkCum_EmergencyWetNurse;
     public static ThoughtDef MilkCum_MomTeaChat;
     public static ThoughtDef MilkCum_BreastCareRelief;

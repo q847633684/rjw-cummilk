@@ -2,18 +2,27 @@ using Verse;
 
 namespace MilkCum.Milk.Data;
 
-/// <summary>逐人：自挤手/机、被喂食。他人名单在 Comp。见 记忆库/要点.md。</summary>
+/// <summary>逐人：自挤手/机、被喂食、亲喂/挤奶优先侧。他人名单在 Comp。见 记忆库/要点.md。</summary>
 public class MilkSettings : IExposable
 {
     public bool allowSelfHand = true;
     public bool allowSelfMachine = true;
     public bool canBeFed = true;
+    /// <summary>亲喂/主动吸奶近满度时偏向；非锁侧。</summary>
+    public BreastSidePreference preferBreastfeedSide = BreastSidePreference.Auto;
+    /// <summary>玩家点的挤/吸近满度时偏向；自动挤奶也 PreferHealthy。</summary>
+    public BreastSidePreference preferMilkSide = BreastSidePreference.Auto;
+    /// <summary>优先乳对：-1=自动；0=第一对… 非锁对，只影响扣池排序。</summary>
+    public int preferPairIndex = -1;
 
     public void ExposeData()
     {
         Scribe_Values.Look(ref allowSelfHand, "allowSelfHand", true, false);
         Scribe_Values.Look(ref allowSelfMachine, "allowSelfMachine", true, false);
         Scribe_Values.Look(ref canBeFed, "canBeFed", true, false);
+        Scribe_Values.Look(ref preferBreastfeedSide, "MilkCum.PreferBreastfeedSide", BreastSidePreference.Auto);
+        Scribe_Values.Look(ref preferMilkSide, "MilkCum.PreferMilkSide", BreastSidePreference.Auto);
+        Scribe_Values.Look(ref preferPairIndex, "MilkCum.PreferPairIndex", -1);
     }
 
     public MilkSettings Copy()
@@ -22,7 +31,10 @@ public class MilkSettings : IExposable
         {
             allowSelfHand = allowSelfHand,
             allowSelfMachine = allowSelfMachine,
-            canBeFed = canBeFed
+            canBeFed = canBeFed,
+            preferBreastfeedSide = preferBreastfeedSide,
+            preferMilkSide = preferMilkSide,
+            preferPairIndex = preferPairIndex
         };
     }
 }

@@ -16,6 +16,8 @@ public static class BreastPoolTooltipHelper
 {
     private const string Tab = "  ";
     private const float ModEps = 0.02f;
+    /// <summary>悬停复用，避免同一次提示多次新建池条目列表。</summary>
+    static readonly List<BreastPoolEntry> TooltipPoolScratch = new();
 
     /// <summary>侧状态 Hediff 悬停：仅本侧奶量/流速/修正（不含对侧与对总览）。</summary>
     public static string BuildBreastSideTip(Pawn pawn, Hediff_MilkCumBreastSide side)
@@ -36,7 +38,8 @@ public static class BreastPoolTooltipHelper
 
         float full = target.capacity >= 0.001f ? target.fullness : 0f;
         float cap = Mathf.Max(0.001f, target.capacity);
-        float stretchFactor = ResolveStretchCapFactor(pawn, target.key);
+        pawn.GetBreastPoolEntries(TooltipPoolScratch);
+        float stretchFactor = ResolveStretchCapFactor(TooltipPoolScratch, target.key);
         float stretchCap = cap * stretchFactor;
         string percent = (full / cap).ToStringPercent();
 
@@ -45,7 +48,7 @@ public static class BreastPoolTooltipHelper
         bool sideIsLeft = side.sideKey.EndsWith("_L");
 
         float letdown = comp.GetLetdownReflexFlowMultiplier(side.sideKey);
-        float pressure = CompMilkCumMilkable.SidePressureFactor(SideAutoStops(pawn, side.sideKey), full, stretchCap);
+        float pressure = CompMilkCumMilkable.SidePressureFactor(SideAutoStops(TooltipPoolScratch, side.sideKey), full, stretchCap);
         float conditions = pawn.GetConditionsForSide(side.sideKey);
 
         var sb = new System.Text.StringBuilder();
@@ -65,11 +68,10 @@ public static class BreastPoolTooltipHelper
         if (milk?.MastitisInflamedSides != null && milk.MastitisInflamedSides.Contains(side.sideKey))
             sb.AppendLine("MilkCum.BreastSideTipMastitisHere".Translate());
 
-        var poolEntries = pawn.GetBreastPoolEntries();
-        for (int i = 0; i < poolEntries.Count; i++)
+        for (int i = 0; i < TooltipPoolScratch.Count; i++)
         {
-            if (poolEntries[i].Key != side.sideKey) continue;
-            string traitLine = MilkCum.RJW.RJWBreastTypeProfile.BuildTraitSummaryFromEntry(poolEntries[i]);
+            if (TooltipPoolScratch[i].Key != side.sideKey) continue;
+            string traitLine = MilkCum.RJW.RJWBreastTypeProfile.BuildTraitSummaryFromEntry(TooltipPoolScratch[i]);
             if (!string.IsNullOrEmpty(traitLine))
                 sb.AppendLine(traitLine);
             break;
@@ -104,8 +106,9 @@ public static class BreastPoolTooltipHelper
         float totalMilk = leftFull + rightFull;
         float totalBaseCap = leftCap + rightCap;
 
-        float stretchL = ResolveStretchCapFactor(pawn, left.key);
-        float stretchR = ResolveStretchCapFactor(pawn, right.key);
+        pawn.GetBreastPoolEntries(TooltipPoolScratch);
+        float stretchL = ResolveStretchCapFactor(TooltipPoolScratch, left.key);
+        float stretchR = ResolveStretchCapFactor(TooltipPoolScratch, right.key);
         float leftStretch = leftCap * stretchL;
         float rightStretch = rightCap * stretchR;
         float totalStretchCap = leftStretch + rightStretch;
@@ -119,8 +122,8 @@ public static class BreastPoolTooltipHelper
 
         float letdownL = comp.GetLetdownReflexFlowMultiplier(keyL);
         float letdownR = comp.GetLetdownReflexFlowMultiplier(keyR);
-        float pressureL = CompMilkCumMilkable.SidePressureFactor(SideAutoStops(pawn, keyL), leftFull, leftStretch);
-        float pressureR = CompMilkCumMilkable.SidePressureFactor(SideAutoStops(pawn, keyR), rightFull, rightStretch);
+        float pressureL = CompMilkCumMilkable.SidePressureFactor(SideAutoStops(TooltipPoolScratch, keyL), leftFull, leftStretch);
+        float pressureR = CompMilkCumMilkable.SidePressureFactor(SideAutoStops(TooltipPoolScratch, keyR), rightFull, rightStretch);
         float conditionsL = pawn.GetConditionsForSide(keyL);
         float conditionsR = pawn.GetConditionsForSide(keyR);
         string leftPercent = leftCap >= 0.001f ? (leftFull / leftCap).ToStringPercent() : "0%";
@@ -144,12 +147,11 @@ public static class BreastPoolTooltipHelper
             rightFull, rightCap, rightPercent, flowR,
             letdownR, pressureR, conditionsR, MilkWeaningRatio(pawn, keyR)));
 
-        var poolEntries = pawn.GetBreastPoolEntries();
         BreastPoolEntry traitEntry = default;
         bool foundTrait = false;
-        for (int i = 0; i < poolEntries.Count; i++)
+        for (int i = 0; i < TooltipPoolScratch.Count; i++)
         {
-            var e = poolEntries[i];
+            var e = TooltipPoolScratch[i];
             if ((!string.IsNullOrEmpty(left.key) && e.Key == left.key)
                 || (!string.IsNullOrEmpty(right.key) && e.Key == right.key))
             {
@@ -181,10 +183,9 @@ public static class BreastPoolTooltipHelper
         return sb.ToString().TrimEnd();
     }
 
-    static bool SideAutoStops(Pawn pawn, string entryKey)
+    static bool SideAutoStops(List<BreastPoolEntry> poolEntries, string entryKey)
     {
-        if (pawn == null || string.IsNullOrEmpty(entryKey)) return false;
-        var poolEntries = pawn.GetBreastPoolEntries();
+        if (poolEntries == null || string.IsNullOrEmpty(entryKey)) return false;
         for (int i = 0; i < poolEntries.Count; i++)
         {
             if (poolEntries[i].Key == entryKey) return poolEntries[i].AutoStopWithoutOverflow;
@@ -192,11 +193,10 @@ public static class BreastPoolTooltipHelper
         return false;
     }
 
-    private static float ResolveStretchCapFactor(Pawn pawn, string entryKey)
+    private static float ResolveStretchCapFactor(List<BreastPoolEntry> poolEntries, string entryKey)
     {
         float stretch = PoolModelConstants.StretchCapFactor;
-        if (pawn == null || string.IsNullOrEmpty(entryKey)) return stretch;
-        var poolEntries = pawn.GetBreastPoolEntries();
+        if (poolEntries == null || string.IsNullOrEmpty(entryKey)) return stretch;
         for (int i = 0; i < poolEntries.Count; i++)
         {
             var e = poolEntries[i];

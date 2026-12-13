@@ -88,6 +88,8 @@ public partial class CompMilkCumMilkable : CompMilkable
     private float capacityAdaptation;
     /// <summary>药物泌乳状态缓存（负担/增益组合 stamp 见 LactationMaintain）。</summary>
     private bool cachedWasLactatingWithDrugInduced = false;
+    /// <summary>增产药 ActiveMammaries 缓存；消退且仍泌乳 → 停药窗。</summary>
+    private bool cachedHadActiveMammaries;
     /// <summary>bit0=药物泌乳，bit1=要挂增益；与 ApplyDrugInducedLactationEffects 同步。</summary>
     int cachedDrugLactationEffectStamp = -1;
     /// <summary>池更新复用的乳池条目缓冲，避免每 60 tick 新建 List。</summary>
@@ -109,6 +111,8 @@ public partial class CompMilkCumMilkable : CompMilkable
     internal Dictionary<int, float> visualLastAppliedDelta;
     /// <summary>当前乳腺炎绑定的池侧 key（可多对）；无炎 hediff 时清空。</summary>
     internal HashSet<string> mastitisInflamedSides;
+    /// <summary>护理热敷：侧 key → 堵塞缓释结束 tick。</summary>
+    Dictionary<string, int> clogReliefUntilTickBySide;
     /// <summary>最近一次乳池扣量里实际扣到的侧。Charge 分摊不写入这里。直接 DrainForConsume 也会刷新。</summary>
     internal readonly HashSet<string> qualityPoolDrainedKeys = new();
     internal bool qualityPoolDrainedKeysValid;
@@ -131,6 +135,36 @@ public partial class CompMilkCumMilkable : CompMilkable
     internal void EnsureMastitisSideSet()
     {
         mastitisInflamedSides ??= new HashSet<string>();
+    }
+
+    /// <summary>护理热敷：目标侧堵塞缓释至 untilTick（条件系数向 1 靠拢）。</summary>
+    public void ApplyClogRelief(IEnumerable<string> sideKeys, int durationTicks)
+    {
+        if (sideKeys == null || durationTicks <= 0 || Find.TickManager == null) return;
+        clogReliefUntilTickBySide ??= new Dictionary<string, int>();
+        int until = Find.TickManager.TicksGame + durationTicks;
+        foreach (string key in sideKeys)
+        {
+            if (string.IsNullOrEmpty(key)) continue;
+            if (clogReliefUntilTickBySide.TryGetValue(key, out int prev) && prev > until)
+                continue;
+            clogReliefUntilTickBySide[key] = until;
+        }
+    }
+
+    /// <summary>1=无缓释；缓释中返回 &gt;1 以减轻堵塞/炎对流速惩罚（乘在 GetConditionsForSide）。</summary>
+    public float GetClogReliefBoost(string sideKey)
+    {
+        if (string.IsNullOrEmpty(sideKey) || clogReliefUntilTickBySide == null || Find.TickManager == null)
+            return 1f;
+        if (!clogReliefUntilTickBySide.TryGetValue(sideKey, out int until))
+            return 1f;
+        if (Find.TickManager.TicksGame >= until)
+        {
+            clogReliefUntilTickBySide.Remove(sideKey);
+            return 1f;
+        }
+        return 1.25f;
     }
 
     /// <summary>无乳腺炎时清空侧炎绑定；某一部位的炎已消失时，只去掉该部位对应的侧键。</summary>
@@ -252,8 +286,14 @@ public partial class CompMilkCumMilkable : CompMilkable
     public float combatStress;
     /// <summary>Batch 2：上次伴侣陪护 tick。</summary>
     public int lastSocialComfortTick = -1;
+    /// <summary>伴侣协助排奶冷却。</summary>
+    public int lastPartnerEmptyAssistTick = -1;
     /// <summary>Batch 2：上次乳腺照护 tick。</summary>
     public int lastBreastCareTick = -1;
+    /// <summary>Demon 乳交后短暂奶质抬升结束 tick。</summary>
+    public int demonClimaxQualityBoostUntilTick = -1;
+    /// <summary>停药后大适应池期：喷乳↓、堵塞易发，至该 tick。</summary>
+    public int postDrugWithdrawalUntilTick = -1;
     /// <summary>Batch 2：对 nursingBondPartnerId 的依恋累计点。</summary>
     public int nursingBondPoints;
     public int nursingBondPartnerId = -1;
@@ -298,7 +338,10 @@ public partial class CompMilkCumMilkable : CompMilkable
         Scribe_Collections.Look(ref lastGatherGentleBySide, "MilkCum.LastGatherGentleBySide", LookMode.Value, LookMode.Value);
         Scribe_Values.Look(ref combatStress, "MilkCum.CombatStress", 0f);
         Scribe_Values.Look(ref lastSocialComfortTick, "MilkCum.LastSocialComfortTick", -1);
+        Scribe_Values.Look(ref lastPartnerEmptyAssistTick, "MilkCum.LastPartnerEmptyAssistTick", -1);
         Scribe_Values.Look(ref lastBreastCareTick, "MilkCum.LastBreastCareTick", -1);
+        Scribe_Values.Look(ref demonClimaxQualityBoostUntilTick, "MilkCum.DemonClimaxQualityBoostUntil", -1);
+        Scribe_Values.Look(ref postDrugWithdrawalUntilTick, "MilkCum.PostDrugWithdrawalUntil", -1);
         Scribe_Values.Look(ref nursingBondPoints, "MilkCum.NursingBondPoints", 0);
         Scribe_Values.Look(ref nursingBondPartnerId, "MilkCum.NursingBondPartnerId", -1);
         Scribe_Collections.Look(ref breastFullness, "MilkCum.BreastFullness", LookMode.Value, LookMode.Value);
@@ -363,6 +406,69 @@ public partial class CompMilkCumMilkable : CompMilkable
         weaningFactorBySide ??= new Dictionary<string, float>();
         weaningFactorBySide[key] = Mathf.Clamp(value, 0.05f, 1f);
     }
+
+    /// <summary>玩家指定侧温和断奶：走 Gentle 路径并开闸 undrained，炎侧恢复用。</summary>
+    public bool BeginGentleSideWean(bool left)
+    {
+        var entries = Pawn?.GetBreastPoolEntries();
+        if (entries == null || entries.Count == 0) return false;
+        int hit = 0;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var e = entries[i];
+            if (e.IsLeft != left) continue;
+            SetSideLastGatherGentle(e.Key, true);
+            SetSideUndrained(e.Key, Mathf.Max(GetSideUndrained(e.Key), 1f));
+            float f = GetSideWeaningFactor(e.Key);
+            if (f > 0.92f)
+                SetSideWeaningFactor(e.Key, 0.92f);
+            hit++;
+        }
+        if (hit == 0) return false;
+        RefreshAverageWeaning(entries);
+        return true;
+    }
+
+    /// <summary>取消该侧温和断奶：流速系数回满，清淤积计时。</summary>
+    public bool CancelGentleSideWean(bool left)
+    {
+        var entries = Pawn?.GetBreastPoolEntries();
+        if (entries == null || entries.Count == 0) return false;
+        int hit = 0;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var e = entries[i];
+            if (e.IsLeft != left) continue;
+            SetSideWeaningFactor(e.Key, 1f);
+            SetSideUndrained(e.Key, 0f);
+            SetSideGentleRelief(e.Key, 0f);
+            SetSideHardEngorge(e.Key, 0f);
+            SetSideLastGatherGentle(e.Key, false);
+            hit++;
+        }
+        if (hit == 0) return false;
+        RefreshAverageWeaning(entries);
+        return true;
+    }
+
+    /// <summary>该侧平均 weaningFactor（1=正常产奶）。</summary>
+    public float GetAverageSideWeaningFactor(bool left)
+    {
+        var entries = Pawn?.GetBreastPoolEntries();
+        if (entries == null || entries.Count == 0) return 1f;
+        float sum = 0f;
+        int n = 0;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            if (entries[i].IsLeft != left) continue;
+            sum += GetSideWeaningFactor(entries[i].Key);
+            n++;
+        }
+        return n == 0 ? 1f : sum / n;
+    }
+
+    public bool IsGentleSideWeaning(bool left)
+        => GetAverageSideWeaningFactor(left) < 0.985f;
 
     internal float GetSideUndrained(string key) => GetSideMapValue(undrainedDayAccumBySide, key, 0f);
     internal float GetSideGentleRelief(string key) => GetSideMapValue(gentleReliefDayAccumBySide, key, 0f);
@@ -547,6 +653,8 @@ public partial class CompMilkCumMilkable : CompMilkable
             if (colonyReady)
                 EnsureLactatingHediffFromConditions();
             ApplyDrugInducedLactationEffects();
+            if (colonyReady)
+                LactationPhysiologyHelper.TryPrenatalColostrumWarmup(p);
         }
 
         // 乳腺炎 MTB 按 2000 tick 调用；须在 60-tick 早退之外，否则与 60 同 tick 才成立 → 实际 6000（审查 2.1）

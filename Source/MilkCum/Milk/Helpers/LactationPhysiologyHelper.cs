@@ -38,6 +38,29 @@ public static class LactationPhysiologyHelper
         return Find.TickManager.TicksGame - milk.lactationBirthTick < ColostrumDurationTicks;
     }
 
+    /// <summary>孕晚期约末 2 日：低强度挂泌乳并略积奶；不写 lactationBirthTick，不套产后流速。</summary>
+    public static void TryPrenatalColostrumWarmup(Pawn mother)
+    {
+        if (mother?.health?.hediffSet == null || !mother.RaceProps.Humanlike) return;
+        Hediff pregnant = mother.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.PregnantHuman);
+        if (pregnant == null || pregnant.Severity < 0.89f) return;
+        BodyPartRecord part = mother.GetBreastOrChestPart();
+        Hediff lact = mother.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating);
+        if (lact == null)
+        {
+            lact = mother.health.GetOrAddHediff(HediffDefOf.Lactating, part);
+            lact.Severity = 0.25f;
+        }
+        else if (lact.Severity < 0.25f)
+            lact.Severity = 0.25f;
+        var milk = mother.CompMilkCumMilkable();
+        if (milk == null) return;
+        milk.EnsureMaxFullnessFromEntries();
+        float target = Mathf.Min(milk.maxFullness * 0.12f, 0.35f);
+        if (target > 0.05f && milk.Fullness < target)
+            milk.SetFullness(target);
+    }
+
     public static void NotifyBirthLactation(Pawn mother)
     {
         var milk = mother?.CompMilkCumMilkable();
@@ -57,6 +80,7 @@ public static class LactationPhysiologyHelper
         m *= BloodLossFlowMult(pawn);
         if (MilkCumSettings.enableCumMilkPhysiologyLoop)
             m *= CumflationFlowMult(pawn);
+        m *= EcoSocialHelper.GetWeatherFlowMult(pawn);
         m = Mathf.Clamp(m, 0.05f, 1.8f);
         // 泵开着空吸：在钳制后再乘，结果不超过 2
         if (milk.PortablePumpStimActive)
@@ -172,6 +196,8 @@ public static class LactationPhysiologyHelper
         float m = 1f;
         if (milk != null)
             m *= StressLetdownMult(milk);
+        if (milk != null && milk.InPostDrugWithdrawalWindow)
+            m *= 0.55f; // 停药大池期喷乳变慢
         if (MilkCumSettings.enableCumMilkPhysiologyLoop && pawn != null)
             m *= CumflationLetdownMult(pawn);
         return Mathf.Clamp(m, 0.25f, 1.75f);
@@ -209,17 +235,22 @@ public static class LactationPhysiologyHelper
         show.milkQuality = Mathf.Max(show.milkQuality < 0f ? ColostrumQualityFloor : show.milkQuality, ColostrumQualityFloor);
     }
 
+    /// <param name="fromColostrum">真·初乳；假=高质冻奶等轻量免疫（较短）。</param>
     public static void TryGiveColostrumImmunity(Pawn consumer, bool fromColostrum)
     {
-        if (!fromColostrum || consumer?.health?.hediffSet == null) return;
+        if (consumer?.health?.hediffSet == null) return;
         if (!consumer.DevelopmentalStage.Baby() && !consumer.DevelopmentalStage.Child()) return;
         if (MilkCumDefOf.MilkCum_ColostrumImmunity == null) return;
         var h = consumer.health.GetOrAddHediff(MilkCumDefOf.MilkCum_ColostrumImmunity);
         if (h == null) return;
-        h.Severity = 1f;
+        h.Severity = fromColostrum ? 1f : Mathf.Max(h.Severity, 0.55f);
         var disappears = h.TryGetComp<HediffComp_Disappears>();
         if (disappears != null)
-            disappears.ticksToDisappear = ColostrumImmunityDays * 60000;
+        {
+            int want = (fromColostrum ? ColostrumImmunityDays : ColostrumImmunityDays / 2) * 60000;
+            if (disappears.ticksToDisappear < want)
+                disappears.ticksToDisappear = want;
+        }
     }
 
     /// <summary>每池更新步进调用（约 60 tick）。</summary>
@@ -246,7 +277,8 @@ public static class LactationPhysiologyHelper
                 milk.SetSideLastGatherGentle(kv.Key, gentle);
             }
         }
-        if (LactationPhysiologyMath.SessionReachedEmptying(drainedRatio) && drained != null && drained.Count > 0)
+        bool withdrawal = milk.InPostDrugWithdrawalWindow;
+        if (LactationPhysiologyMath.SessionReachedEmptying(drainedRatio, withdrawal) && drained != null && drained.Count > 0)
         {
             bool gentle = mode == MilkingIntensityMode.Gentle;
             foreach (var kv in drained)
@@ -260,8 +292,17 @@ public static class LactationPhysiologyHelper
             milk.RefreshAverageWeaning(milk.parent is Pawn p ? p.GetBreastPoolEntries() : null);
             drained.Clear();
         }
-        else if (LactationPhysiologyMath.SessionReachedEmptying(drainedRatio))
+        else if (LactationPhysiologyMath.SessionReachedEmptying(drainedRatio, withdrawal))
             drained?.Clear();
+        else if (withdrawal && drained != null && drained.Count > 0)
+        {
+            // 停药大池：排不净 → 各侧淤积加速累积
+            foreach (var kv in drained)
+            {
+                if (string.IsNullOrEmpty(kv.Key) || kv.Value <= 0f) continue;
+                milk.SetSideUndrained(kv.Key, milk.GetSideUndrained(kv.Key) + 0.35f);
+            }
+        }
     }
 
     /// <summary>开始一段会按侧结算的排空。清掉上一段留下的会话扣量。</summary>

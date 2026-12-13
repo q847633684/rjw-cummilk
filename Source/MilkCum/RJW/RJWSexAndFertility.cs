@@ -1,22 +1,27 @@
+using System;
 using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
-using RimWorld;
-using Verse;
-using Verse.AI;
-using UnityEngine;
 using MilkCum.Compat;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
+using RimWorld;
+using rjw;
+using UnityEngine;
+using Verse;
+using Verse.AI;
 
 namespace MilkCum.RJW;
 
-/// <summary>哺乳后性行为额外满足 Need_Sex；泌乳期怀孕概率乘数；性互动中泌乳状态（Thought）。3.2：性交后可选增加少量泌乳池进水；撑大泄压。</summary>
+/// <summary>哺乳后性爱额外满足 Need_Sex；泌乳期怀孕概率乘数；性互动中泌乳状态（Thought）。P2a：按 sexType 分型。</summary>
 public static class RJWSexAndFertility
 {
     private const float SexSatisfactionBonusAfterNursing = 0.06f;
     private const float SexStretchReliefQuirkSexNeed = 0.05f;
+    private const float SexStretchReliefQuirkBreastSexNeed = 0.08f;
+    private const float BreastContactQuirkLetdownMult = 1.3f;
 
     /// <summary>3.2：性交后为泌乳者增加少量回乳储备 U（若设置开启）。不抬 Severity，默认关。</summary>
     public static void ApplyPostSexLactationBoost(Pawn pawn)
@@ -25,23 +30,46 @@ public static class RJWSexAndFertility
             || MilkCumSettings.rjwSexLactationBoostDeltaS <= 0f) return;
         var comp = pawn.LactatingHediffComp();
         if (comp == null) return;
-        // 生理性刺激：不乘催乳素药物耐受，仅种族倍率。只加 U。
         float deltaS = MilkCumSettings.rjwSexLactationBoostDeltaS * MilkCumSettings.GetRaceDrugDeltaSMultiplier(pawn);
         comp.AddReserveDays(deltaS / 0.5f);
     }
 
-    /// <summary>性交后仅抬各乳侧喷乳反射 R（不改 L）；需 rjwSexBoostLetdown + enableLetdownReflex。</summary>
-    public static void ApplyPostSexLetdownBoost(Pawn pawn)
+    /// <summary>性交后抬喷乳 R。胸部接触只抬更满侧；其它行为轻抬全侧。</summary>
+    public static void ApplyPostSexLetdownBoost(Pawn pawn, bool breastContact, float stimulusMult = 1f)
     {
         if (pawn?.health?.hediffSet == null || !MilkCumSettings.rjwSexBoostLetdown
             || !MilkCumSettings.enableLetdownReflex) return;
-        var hediff = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating) as HediffWithComps;
-        var comp = hediff?.TryGetComp<HediffComp_MilkCumLactating>();
+        var comp = pawn.LactatingHediffComp();
         if (comp == null) return;
         var entries = pawn.GetBreastPoolEntries();
-        if (entries == null) return;
-        foreach (var e in entries)
-            comp.AddLetdownReflexStimulus(e.Key);
+        if (entries == null || entries.Count == 0) return;
+        float quirkBoost = breastContact && QuirksCompat.HasLactationQuirk(pawn)
+            ? BreastContactQuirkLetdownMult
+            : 1f;
+        if (!breastContact)
+        {
+            foreach (var e in entries)
+                comp.AddLetdownReflexStimulus(e.Key, stimulusMult * 0.65f * quirkBoost);
+            return;
+        }
+        var milk = pawn.CompMilkCumMilkable();
+        string best = null;
+        float bestF = -1f;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            float f = milk?.GetFullnessForKey(entries[i].Key) ?? 0f;
+            if (f > bestF) { bestF = f; best = entries[i].Key; }
+        }
+        if (!string.IsNullOrEmpty(best))
+            comp.AddLetdownReflexStimulus(best, stimulusMult * quirkBoost);
+        for (int i = 0; i < entries.Count; i++)
+        {
+            string key = entries[i].Key;
+            if (key == best) continue;
+            float f = milk?.GetFullnessForKey(key) ?? 0f;
+            if (Mathf.Abs(f - bestF) <= 0.05f)
+                comp.AddLetdownReflexStimulus(key, stimulusMult * 0.75f * quirkBoost);
+        }
     }
 
     public static void GiveSexSatisfactionAfterNursing(Pawn pawn)
@@ -51,20 +79,79 @@ public static class RJWSexAndFertility
         RJWLustIntegration.AddSexNeed(pawn, SexSatisfactionBonusAfterNursing);
     }
 
-    /// <summary>性爱按侧泄撑大余量；不刷新维持窗；抬被扣侧 R；恋乳 quirk 额外满足。</summary>
-    public static void TrySexStretchRelief(Pawn pawn)
+    /// <summary>性爱按侧泄撑大余量；锁胸不排；不算完整排空；抬被扣侧 R。</summary>
+    public static void TrySexStretchRelief(Pawn pawn, bool breastContact)
     {
         if (pawn == null || !MilkCumSettings.enableSexStretchMilkRelief) return;
         if (!pawn.IsInLactatingState()) return;
+        if (RjwBondageHelper.IsBreastChastityLocked(pawn))
+            return;
         var milk = pawn.TryGetComp<CompMilkCumMilkable>();
         if (milk == null) return;
         var drainedKeys = new List<string>(4);
-        float drained = milk.DrainStretchOverflowOnly(drainedKeys);
+        // 胸部接触：只泄更满侧（及近满同档）；其它行为才泄全侧撑大
+        List<string> onlyKeys = null;
+        if (breastContact)
+            onlyKeys = CollectBreastContactSideKeys(pawn, milk);
+        bool demon = HasDemonBreasts(pawn);
+        float plugMult = MilkCum.Milk.Helpers.PlugEngorgementHelper.GetSexReliefDrainMult(pawn);
+        // 一次扣量：塞子/恶魔放大可切入基础容量（勿二次 Drain，撑大余量已空）
+        float amountMult = plugMult;
+        if (demon && breastContact)
+            amountMult *= 1.15f;
+        float drained = milk.DrainStretchOverflowOnly(drainedKeys, onlyKeys, amountMult);
         if (drained <= 1e-4f) return;
+        float letdownMult = breastContact ? (demon ? 1.7f : 1.35f) : 1f;
+        letdownMult *= Mathf.Lerp(1f, plugMult, 0.5f);
+        if (breastContact && QuirksCompat.HasLactationQuirk(pawn))
+            letdownMult *= BreastContactQuirkLetdownMult;
         if (MilkCumSettings.enableLetdownReflex && drainedKeys.Count > 0)
-            pawn.LactatingHediffWithComps()?.OnGatheredLetdownByKeys(drainedKeys);
+            pawn.LactatingHediffWithComps()?.OnGatheredLetdownByKeys(drainedKeys, letdownMult);
         if (QuirksCompat.HasLactationQuirk(pawn))
-            RJWLustIntegration.AddSexNeed(pawn, SexStretchReliefQuirkSexNeed);
+        {
+            float sexNeed = breastContact ? SexStretchReliefQuirkBreastSexNeed : SexStretchReliefQuirkSexNeed;
+            RJWLustIntegration.AddSexNeed(pawn, sexNeed);
+        }
+        // Demon 乳交：短暂抬奶质（盖章用 lastSuckle 口径旁路）
+        if (demon && breastContact && drained > 1e-4f && MilkCumSettings.enableMilkQuality)
+            milk.demonClimaxQualityBoostUntilTick = Find.TickManager.TicksGame + 2500;
+    }
+
+    static List<string> CollectBreastContactSideKeys(Pawn pawn, CompMilkCumMilkable milk)
+    {
+        var entries = pawn.GetBreastPoolEntries();
+        var keys = new List<string>(2);
+        if (entries == null || entries.Count == 0) return keys;
+        string best = null;
+        float bestF = -1f;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            float f = milk.GetFullnessForKey(entries[i].Key);
+            if (f > bestF) { bestF = f; best = entries[i].Key; }
+        }
+        if (!string.IsNullOrEmpty(best))
+            keys.Add(best);
+        for (int i = 0; i < entries.Count; i++)
+        {
+            string key = entries[i].Key;
+            if (key == best) continue;
+            float f = milk.GetFullnessForKey(key);
+            if (Mathf.Abs(f - bestF) <= 0.05f)
+                keys.Add(key);
+        }
+        return keys;
+    }
+
+    static bool HasDemonBreasts(Pawn pawn)
+    {
+        var entries = pawn?.GetBreastPoolEntries();
+        if (entries == null) return false;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            if (entries[i].LustCatalystMult >= 1.55f)
+                return true;
+        }
+        return false;
     }
 
     static void TryGainLactatingSexMemory(Pawn pawn)
@@ -76,22 +163,106 @@ public static class RJWSexAndFertility
         pawn.needs.mood.thoughts.memories.TryGainMemory(mem);
     }
 
-    internal static void ApplyForPair(Pawn initiator, Pawn partner)
+    /// <summary>胸部接触：Boobjob + 枚举名含 Breast/Boob + SexProps 交互键提示。</summary>
+    public static bool IsBreastContactSex(xxx.rjwSextype sexType, object sexProps = null)
+    {
+        if (sexType == xxx.rjwSextype.Boobjob)
+            return true;
+        string n = sexType.ToString();
+        if (n.IndexOf("Boob", StringComparison.OrdinalIgnoreCase) >= 0
+            || n.IndexOf("Breast", StringComparison.OrdinalIgnoreCase) >= 0)
+            return true;
+        return SexPropsHintsBreastContact(sexProps);
+    }
+
+    /// <summary>胸部接触刺激倍率：Boobjob / 明确乳交类 1.5；其它胸部提示 1.35。</summary>
+    public static float GetBreastContactStimulusMult(xxx.rjwSextype sexType, object sexProps = null)
+    {
+        if (!IsBreastContactSex(sexType, sexProps)) return 1f;
+        if (sexType == xxx.rjwSextype.Boobjob)
+            return 1.5f;
+        string n = sexType.ToString();
+        if (n.IndexOf("Boob", StringComparison.OrdinalIgnoreCase) >= 0
+            || n.IndexOf("Breast", StringComparison.OrdinalIgnoreCase) >= 0)
+            return 1.5f;
+        return 1.35f;
+    }
+
+    static FieldInfo _dictKeyField;
+    static FieldInfo _rulePackField;
+    static PropertyInfo _dictKeyProp;
+    static PropertyInfo _rulePackProp;
+    static Type _cachedPropsTypeForHints;
+
+    static bool SexPropsHintsBreastContact(object sexProps)
+    {
+        if (sexProps == null) return false;
+        Type t = sexProps.GetType();
+        if (t != _cachedPropsTypeForHints)
+        {
+            _cachedPropsTypeForHints = t;
+            _dictKeyField = AccessTools.Field(t, "dictionaryKey") ?? AccessTools.Field(t, "DictionaryKey");
+            _rulePackField = AccessTools.Field(t, "rulePack") ?? AccessTools.Field(t, "RulePack");
+            _dictKeyProp = AccessTools.Property(t, "dictionaryKey") ?? AccessTools.Property(t, "DictionaryKey");
+            _rulePackProp = AccessTools.Property(t, "rulePack") ?? AccessTools.Property(t, "RulePack");
+        }
+        return StringHintsBreast(_dictKeyField?.GetValue(sexProps) ?? _dictKeyProp?.GetValue(sexProps))
+            || StringHintsBreast(_rulePackField?.GetValue(sexProps) ?? _rulePackProp?.GetValue(sexProps));
+    }
+
+    static bool StringHintsBreast(object raw)
+    {
+        if (raw == null) return false;
+        string s = raw as string ?? (raw as Def)?.defName;
+        if (string.IsNullOrEmpty(s))
+            s = raw.ToString();
+        if (string.IsNullOrEmpty(s)) return false;
+        return s.IndexOf("Boob", StringComparison.OrdinalIgnoreCase) >= 0
+            || s.IndexOf("Breast", StringComparison.OrdinalIgnoreCase) >= 0
+            || s.IndexOf("Tit", StringComparison.OrdinalIgnoreCase) >= 0
+            || s.IndexOf("乳", StringComparison.Ordinal) >= 0;
+    }
+
+    internal static void ApplyForPair(Pawn initiator, Pawn partner, xxx.rjwSextype sexType = xxx.rjwSextype.None, object sexProps = null)
     {
         if (initiator == null) return;
+        bool breast = IsBreastContactSex(sexType, sexProps);
+        float letdownMult = GetBreastContactStimulusMult(sexType, sexProps);
         GiveSexSatisfactionAfterNursing(initiator);
         if (partner != null) GiveSexSatisfactionAfterNursing(partner);
         ApplyPostSexLactationBoost(initiator);
         if (partner != null) ApplyPostSexLactationBoost(partner);
-        ApplyPostSexLetdownBoost(initiator);
-        if (partner != null) ApplyPostSexLetdownBoost(partner);
-        TrySexStretchRelief(initiator);
-        if (partner != null) TrySexStretchRelief(partner);
+        ApplyPostSexLetdownBoost(initiator, breast, letdownMult);
+        if (partner != null) ApplyPostSexLetdownBoost(partner, breast, letdownMult);
+        TrySexStretchRelief(initiator, breast);
+        if (partner != null) TrySexStretchRelief(partner, breast);
+        // 床后小口吸：白名单且未锁；非完整 RJW 性行为
+        TryPostSexWhitelistNibble(initiator, partner);
+        TryPostSexWhitelistNibble(partner, initiator);
         if (MilkCumSettings.rjwLactatingInSexDescriptionEnabled)
         {
             TryGainLactatingSexMemory(initiator);
             if (partner != null) TryGainLactatingSexMemory(partner);
         }
+    }
+
+    /// <summary>性爱结束后：吸吮方在产主白名单且产主未锁胸时，轻扣一点奶抬 R。</summary>
+    static void TryPostSexWhitelistNibble(Pawn sucker, Pawn feeder)
+    {
+        if (sucker == null || feeder == null || sucker == feeder) return;
+        if (!feeder.IsInLactatingState()) return;
+        if (RjwBondageHelper.IsBreastChastityLocked(feeder)) return;
+        if (feeder.CompMilkCumMilkable()?.allowedSucklers?.Contains(sucker) != true) return;
+        var milk = feeder.CompMilkCumMilkable();
+        if (milk == null || milk.TotalPoolEquivalent() < 0.15f) return;
+        var keys = new List<string>(2);
+        float take = milk.DrainDualStore(0.08f, keys, wantIsNutrition: false,
+            sideOptions: DrainSideOptions.PreferHealthySides());
+        if (take <= 1e-4f) return;
+        if (MilkCumSettings.enableLetdownReflex && keys.Count > 0)
+            feeder.LactatingHediffWithComps()?.OnGatheredLetdownByKeys(keys, 0.55f);
+        if (MilkCumSettings.enableInflammationModel)
+            LactationSocialHelper.NotifyInflamedSideContact(feeder, keys);
     }
 
     internal static MethodBase FindAftersexMethod()
@@ -122,16 +293,42 @@ public static class SexAftersex_Patch
 
     static MethodBase TargetMethod() => RJWSexAndFertility.FindAftersexMethod();
 
+    static Type _propsType;
+    static FieldInfo _pawnField;
+    static FieldInfo _partnerField;
+    static FieldInfo _sexTypeField;
+    static PropertyInfo _pawnProp;
+    static PropertyInfo _partnerProp;
+    static PropertyInfo _sexTypeProp;
+
+    static void CachePropsAccess(Type t)
+    {
+        if (t == _propsType) return;
+        _propsType = t;
+        _pawnField = AccessTools.Field(t, "pawn");
+        _partnerField = AccessTools.Field(t, "partner");
+        _sexTypeField = AccessTools.Field(t, "sexType");
+        _pawnProp = AccessTools.Property(t, "pawn");
+        _partnerProp = AccessTools.Property(t, "partner");
+        _sexTypeProp = AccessTools.Property(t, "sexType");
+    }
+
     [HarmonyPostfix]
     static void Postfix(object __0)
     {
         if (__0 == null) return;
         var t = __0.GetType();
-        var initiator = AccessTools.Field(t, "pawn")?.GetValue(__0) as Pawn
-            ?? AccessTools.Property(t, "pawn")?.GetValue(__0) as Pawn;
-        var partner = AccessTools.Field(t, "partner")?.GetValue(__0) as Pawn
-            ?? AccessTools.Property(t, "partner")?.GetValue(__0) as Pawn;
-        RJWSexAndFertility.ApplyForPair(initiator, partner);
+        CachePropsAccess(t);
+        var initiator = _pawnField?.GetValue(__0) as Pawn
+            ?? _pawnProp?.GetValue(__0) as Pawn;
+        var partner = _partnerField?.GetValue(__0) as Pawn
+            ?? _partnerProp?.GetValue(__0) as Pawn;
+        xxx.rjwSextype sexType = xxx.rjwSextype.None;
+        var sexTypeObj = _sexTypeField?.GetValue(__0)
+            ?? _sexTypeProp?.GetValue(__0);
+        if (sexTypeObj is xxx.rjwSextype st)
+            sexType = st;
+        RJWSexAndFertility.ApplyForPair(initiator, partner, sexType, __0);
     }
 }
 
@@ -145,12 +342,21 @@ public static class SexEnd_Fallback_Patch
 
     static MethodBase TargetMethod() => RJWSexAndFertility.FindSexEndFallbackMethod();
 
+    static Type _endType;
+    static PropertyInfo _partnerProp;
+
     [HarmonyPostfix]
     static void Postfix(JobDriver __instance)
     {
         if (__instance == null) return;
         var initiator = __instance.pawn;
-        var partner = AccessTools.Property(__instance.GetType(), "Partner")?.GetValue(__instance) as Pawn;
+        Type t = __instance.GetType();
+        if (t != _endType)
+        {
+            _endType = t;
+            _partnerProp = AccessTools.Property(t, "Partner");
+        }
+        var partner = _partnerProp?.GetValue(__instance) as Pawn;
         RJWSexAndFertility.ApplyForPair(initiator, partner);
     }
 }
@@ -169,8 +375,7 @@ public static class PawnCapacityWorker_Fertility_Lactating_Patch
         Pawn pawn = diffSet?.pawn;
         if (pawn == null || __result <= 0f) return;
         if (!pawn.IsInLactatingState()) return;
-        // RJW 只在原版怀孕开启且为人形时，把阶段 fertilityFactor 乘进生育。
-        bool stageAlreadyApplied = rjw.RJWPregnancySettings.UseVanillaPregnancy && pawn.RaceProps.Humanlike;
+        bool stageAlreadyApplied = RJWPregnancySettings.UseVanillaPregnancy && pawn.RaceProps.Humanlike;
         __result *= LactationPhysiologyHelper.GetRjwLactationFertilityMultiplier(pawn, stageAlreadyApplied);
     }
 }

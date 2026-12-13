@@ -8,12 +8,35 @@ namespace MilkCum.Milk.Data;
 /// </summary>
 public static class BreastDrainMath
 {
-    /// <summary>同对内是否先扣左：左更满，或两侧相等。</summary>
+    public const float FullnessCloseEps = 1E-5f;
+
+    /// <summary>同对内是否先扣左：左更满，或两侧相等（可被偏好覆盖）。</summary>
     public static bool PreferLeftFirst(float leftFullness, float rightFullness)
+        => PreferLeftFirst(leftFullness, rightFullness, BreastSidePreference.Auto, leftInflamed: false, rightInflamed: false, preferHealthy: false);
+
+    /// <summary>
+    /// 同对选侧：明显更满者优先；接近时用 SidePreference；preferHealthy 且仅一侧炎时优先健侧。
+    /// priorityPreferLeft 非 null 时强制该侧先（护理强制炎侧）。
+    /// </summary>
+    public static bool PreferLeftFirst(
+        float leftFullness,
+        float rightFullness,
+        BreastSidePreference sidePreference,
+        bool leftInflamed,
+        bool rightInflamed,
+        bool preferHealthy,
+        bool? priorityPreferLeft = null)
     {
-        const float eps = 1E-5f;
-        return leftFullness > rightFullness + eps
-            || Math.Abs(leftFullness - rightFullness) <= eps;
+        if (priorityPreferLeft.HasValue)
+            return priorityPreferLeft.Value;
+
+        if (preferHealthy && leftInflamed != rightInflamed)
+            return !leftInflamed;
+
+        if (leftFullness > rightFullness + FullnessCloseEps) return true;
+        if (rightFullness > leftFullness + FullnessCloseEps) return false;
+
+        return sidePreference != BreastSidePreference.Right;
     }
 
     /// <summary>
@@ -23,10 +46,22 @@ public static class BreastDrainMath
         string leftKey, float leftFullness,
         string rightKey, float rightFullness,
         float amount)
+        => DrainPairOrder(leftKey, leftFullness, rightKey, rightFullness, amount,
+            BreastSidePreference.Auto, leftInflamed: false, rightInflamed: false, preferHealthy: false);
+
+    public static List<(string key, float taken)> DrainPairOrder(
+        string leftKey, float leftFullness,
+        string rightKey, float rightFullness,
+        float amount,
+        BreastSidePreference sidePreference,
+        bool leftInflamed,
+        bool rightInflamed,
+        bool preferHealthy,
+        bool? priorityPreferLeft = null)
     {
         var result = new List<(string key, float taken)>(2);
         if (amount <= 0f) return result;
-        bool leftFirst = PreferLeftFirst(leftFullness, rightFullness);
+        bool leftFirst = PreferLeftFirst(leftFullness, rightFullness, sidePreference, leftInflamed, rightInflamed, preferHealthy, priorityPreferLeft);
         string firstKey = leftFirst ? leftKey : rightKey;
         string secondKey = leftFirst ? rightKey : leftKey;
         float firstF = leftFirst ? leftFullness : rightFullness;
@@ -49,7 +84,6 @@ public static class BreastDrainMath
 
     /// <summary>
     /// 多对排序键：unhealthy 越大越后；同档 totalFullness 越大越前。
-    /// 返回比较用元组，可用于 OrderBy。
     /// </summary>
     public static (int unhealthyRank, float negTotalFullness) PairDrainSortKey(bool unhealthy, float totalFullness)
         => (unhealthy ? 1 : 0, -totalFullness);

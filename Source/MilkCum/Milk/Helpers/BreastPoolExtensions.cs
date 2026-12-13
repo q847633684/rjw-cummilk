@@ -319,19 +319,31 @@ public static class BreastPoolExtensions
                     h = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_Mastitis);
                 if (h == null) return 1f;
                 float penalty = h.Severity * 0.5f;
-                return Mathf.Clamp(1f - penalty, 0.5f, 1f);
+                float cond = Mathf.Clamp(1f - penalty, 0.5f, 1f);
+                float boost = milk.GetClogReliefBoost(sideKey);
+                return Mathf.Clamp(cond * boost, 0.5f, 1f);
             }
         }
         string poolKey = GetPoolKeyFromSideKey(sideKey);
         BodyPartRecord part = pawn.GetPartForPoolKey(poolKey);
-        return pawn.GetMilkFlowMultiplierFromConditions(part);
+        float baseCond = pawn.GetMilkFlowMultiplierFromConditions(part);
+        if (milk != null)
+            baseCond = Mathf.Clamp(baseCond * milk.GetClogReliefBoost(sideKey), 0.5f, 1.25f);
+        baseCond *= EcoSocialHelper.GetArmorClogConditionMult(pawn);
+        return Mathf.Clamp(baseCond, 0.5f, 1.25f);
     }
 
-    /// <summary>本 mod + RJW-Genes：基因对泌乳流速的倍率；钳制 0.5～1.5。</summary>
+    /// <summary>本 mod + RJW-Genes / ACI：基因对泌乳流速的倍率；钳制 0.5～1.5。
+    /// ACI 与 Biotech/本模泌乳基因簇同乘区互斥（有 ACI 血脉则只乘 ACI）。</summary>
     public static float GetMilkFlowMultiplierFromGenes(this Pawn pawn)
     {
         if (pawn?.genes == null || !pawn.RaceProps.Humanlike) return 1f;
         float mult = 1f;
+        if (MilkCum.Compat.AciLactationCompat.OccupiesLactationGeneSlot(pawn))
+        {
+            mult *= MilkCum.Compat.AciLactationCompat.GetFlowMultiplier(pawn);
+            return Mathf.Clamp(mult, 0.5f, 1.5f);
+        }
         if (MilkCumDefOf.MilkCum_Lactation_Enhanced != null && pawn.genes.HasActiveGene(MilkCumDefOf.MilkCum_Lactation_Enhanced))
             mult *= 1.25f;
         if (MilkCumDefOf.MilkCum_Lactation_Poor != null && pawn.genes.HasActiveGene(MilkCumDefOf.MilkCum_Lactation_Poor))
@@ -348,10 +360,12 @@ public static class BreastPoolExtensions
         return Mathf.Clamp(mult, 0.5f, 1.5f);
     }
 
-    /// <summary>乳腺炎 MTB 乘数：抗炎拉长、易感缩短。</summary>
+    /// <summary>乳腺炎 MTB 乘数：抗炎拉长、易感缩短；ACI 同乘区互斥。</summary>
     public static float GetMastitisMtbGeneMultiplier(this Pawn pawn)
     {
         if (pawn?.genes == null) return 1f;
+        if (MilkCum.Compat.AciLactationCompat.OccupiesLactationGeneSlot(pawn))
+            return MilkCum.Compat.AciLactationCompat.GetMastitisMtbMultiplier(pawn);
         if (MilkCumDefOf.MilkCum_Mastitis_Resistant != null && pawn.genes.HasActiveGene(MilkCumDefOf.MilkCum_Mastitis_Resistant))
             return 2.5f;
         if (MilkCumDefOf.MilkCum_Mastitis_Prone != null && pawn.genes.HasActiveGene(MilkCumDefOf.MilkCum_Mastitis_Prone))

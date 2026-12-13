@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -47,15 +46,23 @@ public class HediffComp_SharedSeverityPerDay : HediffComp_SeverityModifierBase
         double num1 = curStage != null ? (double)curStage.severityGainFactor : 1.0;
         float num2 = (float)(severityPerDay * num1);
 
-        return num2 / ((float)GetNumberOfHediffsWithSharedSeverity());
+        int sharedCount = GetNumberOfHediffsWithSharedSeverity();
+        if (sharedCount <= 0) return 0.0f;
+        return num2 / sharedCount;
     }
 
     private int GetNumberOfHediffsWithSharedSeverity()
     {
-        return this.Pawn.health
-            .hediffSet.hediffs.Where(
-            hediff => hediff.TryGetComp<HediffComp_SharedSeverityPerDay>() != null)
-            .Count();
+        var hediffs = this.Pawn?.health?.hediffSet?.hediffs;
+        if (hediffs == null) return 0;
+        int count = 0;
+        for (int i = 0; i < hediffs.Count; i++)
+        {
+            Hediff hediff = hediffs[i];
+            if (hediff != null && hediff.TryGetComp<HediffComp_SharedSeverityPerDay>() != null)
+                count++;
+        }
+        return count;
     }
 
     public override string CompLabelInBracketsExtra => this.Props.showHoursToRecover && (double)this.SeverityChangePerDay() < 0.0 ? Mathf.RoundToInt((float)((double)this.parent.Severity / (double)Mathf.Abs(this.SeverityChangePerDay()) * 24.0)).ToString() + (string)"LetterHour".Translate() : (string)null;

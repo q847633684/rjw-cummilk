@@ -36,6 +36,11 @@ public static class MilkQualityHelper
         float q = milked.LactatingHediffComp()?.GetMilkQuality() ?? 1f;
         if (DrainedMastiticPair(milked, drainedKeys))
             q = Mathf.Min(q, MastitisDrainQualityCap);
+        var milk = milked.CompMilkCumMilkable();
+        if (milk != null && milk.demonClimaxQualityBoostUntilTick > 0
+            && Find.TickManager != null
+            && Find.TickManager.TicksGame < milk.demonClimaxQualityBoostUntilTick)
+            q = Mathf.Min(1f, q + 0.08f);
         return q;
     }
 
@@ -83,7 +88,8 @@ public static class MilkQualityHelper
         if (milkQuality < 0f) return;
         if (IsPoor(milkQuality))
         {
-            if (MilkCumDefOf.MilkCum_PoorMilkIngested != null)
+            // 劣质负心情：婴儿/幼童；成人不叠惩罚（避免人人喝一口都崩）
+            if (!ingester.IsAdult() && MilkCumDefOf.MilkCum_PoorMilkIngested != null)
                 ingester.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_PoorMilkIngested);
             return;
         }
@@ -104,7 +110,22 @@ public static class MilkQualityHelper
         var show = food.TryGetComp<CompShowProducer>();
         if (show != null && show.isColostrum)
             LactationPhysiologyHelper.TryGiveColostrumImmunity(ingester, true);
+        // 高质冻奶：额外婴儿免疫（仅冻奶袋；勿用 CompRottable 误伤瓶装人奶）
+        if (show != null && IsExcellent(show.milkQuality)
+            && MilkCumDefOf.MilkCum_FrozenBreastMilk != null
+            && food.def == MilkCumDefOf.MilkCum_FrozenBreastMilk
+            && !ingester.IsAdult())
+            LactationPhysiologyHelper.TryGiveColostrumImmunity(ingester, false);
         ApplyFlavorIngestEffects(ingester, show);
+        EcoSocialHelper.NotifyWarmMilkDrink(ingester, food);
+        // Royalty：贵族饮用优质奶额外满意
+        if (MilkCumSettings.enableMilkQuality && show != null && IsGood(show.milkQuality)
+            && ModsConfig.RoyaltyActive && ingester?.royalty?.MostSeniorTitle != null)
+        {
+            ThoughtDef royal = DefDatabase<ThoughtDef>.GetNamedSilentFail("MilkCum_RoyalFineDairy");
+            if (royal != null)
+                ingester.needs?.mood?.thoughts?.memories?.TryGainMemory(royal);
+        }
     }
 
     /// <summary>异种风味饮用效果。见 记忆库/逻辑.md §12.16。</summary>

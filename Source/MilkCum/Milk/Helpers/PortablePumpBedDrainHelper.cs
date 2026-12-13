@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using MilkCum.Milk.Comps;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace MilkCum.Milk.Helpers;
 
@@ -19,6 +20,34 @@ public static class PortablePumpBedDrainHelper
 {
     public const string BedsideStationDefName = "MilkCum_BedsidePumpStation";
     public const float BedsideStationFlowMult = 1.2f;
+    public const float UdderBedsideExtraMult = 1.25f; // Udder 在床边再乘（相对统一 1.2）
+
+    /// <summary>深度睡眠：LayDown.asleep，或 Rest 高且未醒。</summary>
+    public static bool IsDeepSleeping(Pawn pawn)
+    {
+        if (pawn == null) return false;
+        if (pawn.jobs?.curDriver is JobDriver_LayDown lay)
+        {
+            try
+            {
+                if (lay.asleep) return true;
+            }
+            catch { /* API */ }
+        }
+        if (pawn.Awake()) return false;
+        return (pawn.needs?.rest?.CurLevelPercentage ?? 0f) >= 0.65f;
+    }
+
+    /// <summary>床边流速：基础 1.2；Udder 胸型再 ×1.25。</summary>
+    public static float GetBedsideFlowMult(Pawn wearer)
+    {
+        if (!HasActiveBedsideStation(wearer)) return 1f;
+        float m = BedsideStationFlowMult;
+        var entries = wearer.GetBreastPoolEntries();
+        if (entries != null && MilkCum.RJW.RJWBreastTypeProfile.AggregateGatherSpeedMult(entries) >= 1.15f)
+            m *= UdderBedsideExtraMult;
+        return m;
+    }
 
     /// <summary>
     /// 可选软桥：由 PipeSystem 程序集启动时注册。

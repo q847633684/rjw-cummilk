@@ -37,25 +37,80 @@ public partial class CompMilkCumMilkable
             lactating.Severity = 0.5f;
     }
 
-    /// <summary>药物诱发泌乳时同步 MilkCum_DrugLactationBurden；MilkCum_LactatingGain 仅在设置开启时挂上。状态变化才增删。</summary>
+    /// <summary>药物诱发泌乳时同步 MilkCum_DrugLactationBurden；MilkCum_LactatingGain 仅在设置开启时挂上。</summary>
     private void ApplyDrugInducedLactationEffects()
     {
         if (Pawn == null || !Pawn.RaceProps.Humanlike) return;
         var lactComp = Pawn.LactatingHediffComp();
-        bool nowLactatingWithDrug = Pawn.IsLactating() && lactComp?.DrugInducedLactation == true;
+        bool lactating = Pawn.IsLactating();
+        bool nowLactatingWithDrug = lactating && lactComp?.DrugInducedLactation == true;
         bool wantBurden = nowLactatingWithDrug && (lactComp?.DrugLactationApplyBurden ?? true);
         float gainPct = lactComp?.ResolvedDrugLactationGainCapModPercent() ?? 0f;
         bool wantGain = nowLactatingWithDrug && MilkCumSettings.lactatingGainEnabled && gainPct > 0f;
-        // 负担与增益开关独立：用组合缓存避免关增益后负担漏切
+
+        // 增产型 / 诱导标志：仍泌乳时开停药窗（同 tick 只脉冲一次）；断奶后跳过
+        bool hasMammaries = HasActiveMammariesHediff(Pawn);
+        bool wantWithdraw = cachedHadActiveMammaries && !hasMammaries && lactating;
+        cachedHadActiveMammaries = hasMammaries;
+
         int stamp = (nowLactatingWithDrug ? 1 : 0) | (wantBurden ? 2 : 0) | (wantGain ? 4 : 0);
-        if (cachedDrugLactationEffectStamp == stamp)
-            return;
-        cachedDrugLactationEffectStamp = stamp;
-        cachedWasLactatingWithDrugInduced = nowLactatingWithDrug;
+        if (cachedDrugLactationEffectStamp != stamp)
+        {
+            if (cachedWasLactatingWithDrugInduced && !nowLactatingWithDrug && lactating)
+                wantWithdraw = true;
+            cachedDrugLactationEffectStamp = stamp;
+            cachedWasLactatingWithDrugInduced = nowLactatingWithDrug;
+        }
+        if (wantWithdraw)
+            NotifyDrugLactationWithdrawal();
 
         BodyPartRecord part = Pawn.GetBreastOrChestPart();
         SyncDrugLactationHediff(MilkCumDefOf.MilkCum_DrugLactationBurden, wantBurden, part);
         SyncDrugLactationHediff(MilkCumDefOf.MilkCum_LactatingGain, wantGain, part);
+    }
+
+    static bool HasActiveMammariesHediff(Pawn pawn)
+    {
+        if (pawn?.health?.hediffSet == null) return false;
+        HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail("Cumpilation_ActiveMammaries");
+        return def != null && pawn.health.hediffSet.HasHediff(def);
+    }
+
+    /// <summary>停药后：容量已撑大、喷乳立刻压低、淤积开闸、炎症脉冲；窗口内排不净/易堵。</summary>
+    void NotifyDrugLactationWithdrawal()
+    {
+        if (Find.TickManager == null) return;
+        AddCapacityAdaptation(GetAdaptationCapacityCap(SumEntryCapacity(Pawn.GetBreastPoolEntries(), maxFullness)) * 0.35f);
+        postDrugWithdrawalUntilTick = Find.TickManager.TicksGame + 60000; // ~1 日
+        Pawn.LactatingHediffComp()?.ScaleAllLetdownReflex(0.45f);
+        var entries = Pawn.GetBreastPoolEntries();
+        if (entries != null)
+        {
+            for (int i = 0; i < entries.Count; i++)
+            {
+                string key = entries[i].Key;
+                if (string.IsNullOrEmpty(key)) continue;
+                SetSideUndrained(key, GetSideUndrained(key) + 0.6f);
+            }
+            RefreshAverageWeaning(entries);
+        }
+        if (MilkCumSettings.enableInflammationModel)
+            Pawn.LactatingHediffComp()?.AddInflammationPulse(0.08f);
+        // 窗口内：ΔR×0.55、抽吸效率 0.85、排空门槛 0.50、MTB×0.65、炎症压力×1.35
+    }
+
+    public bool InPostDrugWithdrawalWindow
+        => postDrugWithdrawalUntilTick > 0
+           && Find.TickManager != null
+           && Find.TickManager.TicksGame < postDrugWithdrawalUntilTick;
+
+    /// <summary>分娩等主动清诱导标志：对齐缓存，不触发停药脉冲。</summary>
+    internal void AcknowledgeDrugInducedClearedWithoutWithdrawal()
+    {
+        cachedWasLactatingWithDrugInduced = false;
+        int stamp = cachedDrugLactationEffectStamp;
+        // 清 bit0（药物泌乳），保留负担/增益位由下次 Apply 纠正
+        cachedDrugLactationEffectStamp = stamp & ~1;
     }
 
     void SyncDrugLactationHediff(HediffDef def, bool want, BodyPartRecord part)

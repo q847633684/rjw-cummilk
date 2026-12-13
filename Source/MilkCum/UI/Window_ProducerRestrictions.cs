@@ -360,6 +360,107 @@ public class Window_ProducerRestrictions : Window
         return null;
     }
 
+    float DrawSidePreferenceRow(Rect inRect, float y, string labelKey, ref BreastSidePreference prefer, string tipKey)
+    {
+        Rect row = new(inRect.x, y, inRect.width, SelfBarH);
+        Widgets.Label(new Rect(row.x, row.y, 160f, row.height), labelKey.Translate());
+        float x = row.x + 168f;
+        float chipW = 72f;
+        prefer = DrawSideChip(new Rect(x, row.y, chipW, row.height), prefer, BreastSidePreference.Auto, "MilkCum.SidePrefAuto");
+        x += chipW + 6f;
+        prefer = DrawSideChip(new Rect(x, row.y, chipW, row.height), prefer, BreastSidePreference.Left, "MilkCum.SidePrefLeft");
+        x += chipW + 6f;
+        prefer = DrawSideChip(new Rect(x, row.y, chipW, row.height), prefer, BreastSidePreference.Right, "MilkCum.SidePrefRight");
+        TooltipHandler.TipRegion(row, tipKey.Translate());
+        return y + SelfBarH + 4f;
+    }
+
+    float DrawPreferPairRow(Rect inRect, float y, MilkSettings ms)
+    {
+        if (comp == null) return y;
+        var entries = producer.GetBreastPoolEntries();
+        int maxPair = -1;
+        if (entries != null)
+        {
+            for (int i = 0; i < entries.Count; i++)
+                maxPair = Mathf.Max(maxPair, entries[i].PairIndex);
+        }
+        if (maxPair < 1) return y; // 仅一对时无需指定对
+        Rect row = new(inRect.x, y, inRect.width, SelfBarH);
+        Widgets.Label(new Rect(row.x, row.y, 160f, row.height), "MilkCum.PreferPair".Translate());
+        float x = row.x + 168f;
+        float chipW = 72f;
+        if (Widgets.ButtonText(new Rect(x, row.y, chipW, row.height), "MilkCum.SidePrefAuto".Translate()))
+            ms.preferPairIndex = -1;
+        if (ms.preferPairIndex < 0)
+            Widgets.DrawHighlightSelected(new Rect(x, row.y, chipW, row.height));
+        x += chipW + 6f;
+        for (int p = 0; p <= maxPair && p < 4; p++)
+        {
+            int pair = p;
+            string label = "MilkCum.PreferPairN".Translate(pair + 1);
+            Rect r = new(x, row.y, chipW, row.height);
+            if (Widgets.ButtonText(r, label))
+                ms.preferPairIndex = pair;
+            if (ms.preferPairIndex == pair)
+                Widgets.DrawHighlightSelected(r);
+            x += chipW + 6f;
+        }
+        TooltipHandler.TipRegion(row, "MilkCum.PreferPairTip".Translate());
+        return y + SelfBarH + 4f;
+    }
+
+    float DrawSideWeanRow(Rect inRect, float y)
+    {
+        if (comp == null || !producer.IsInLactatingState()) return y;
+        Rect row = new(inRect.x, y, inRect.width, SelfBarH);
+        Widgets.Label(new Rect(row.x, row.y, 160f, row.height), "MilkCum.GentleSideWean".Translate());
+        float x = row.x + 168f;
+        float btnW = 96f;
+        float leftFactor = comp.GetAverageSideWeaningFactor(left: true);
+        float rightFactor = comp.GetAverageSideWeaningFactor(left: false);
+        bool leftWeaning = comp.IsGentleSideWeaning(left: true);
+        bool rightWeaning = comp.IsGentleSideWeaning(left: false);
+
+        Rect leftBtn = new(x, row.y, btnW, row.height);
+        string leftLabel = leftWeaning
+            ? "MilkCum.GentleSideWeanCancelLeft".Translate(leftFactor.ToStringPercent())
+            : "MilkCum.GentleSideWeanLeft".Translate();
+        if (Widgets.ButtonText(leftBtn, leftLabel))
+        {
+            if (leftWeaning)
+                comp.CancelGentleSideWean(left: true);
+            else
+                comp.BeginGentleSideWean(left: true);
+            SoundDefOf.Click.PlayOneShotOnCamera();
+        }
+        x += btnW + 6f;
+        Rect rightBtn = new(x, row.y, btnW, row.height);
+        string rightLabel = rightWeaning
+            ? "MilkCum.GentleSideWeanCancelRight".Translate(rightFactor.ToStringPercent())
+            : "MilkCum.GentleSideWeanRight".Translate();
+        if (Widgets.ButtonText(rightBtn, rightLabel))
+        {
+            if (rightWeaning)
+                comp.CancelGentleSideWean(left: false);
+            else
+                comp.BeginGentleSideWean(left: false);
+            SoundDefOf.Click.PlayOneShotOnCamera();
+        }
+        TooltipHandler.TipRegion(row, "MilkCum.GentleSideWeanTip".Translate());
+        return y + SelfBarH + 4f;
+    }
+
+    static BreastSidePreference DrawSideChip(Rect r, BreastSidePreference current, BreastSidePreference value, string labelKey)
+    {
+        bool on = current == value;
+        if (Widgets.ButtonText(r, labelKey.Translate(), drawBackground: true, doMouseoverSound: true, active: true))
+            return value;
+        if (on)
+            Widgets.DrawHighlightSelected(r);
+        return current;
+    }
+
     void DrawCheckColumn(Rect box, List<Pawn> list, Pawn p, bool enabled, string tip = null, bool lockOverride = false)
     {
         if (lockOverride)
@@ -443,6 +544,12 @@ public class Window_ProducerRestrictions : Window
             TooltipHandler.TipRegion(handRect, handTip);
             TooltipHandler.TipRegion(machRect, machTip);
             y += SelfBarH + 4f;
+            y = DrawSidePreferenceRow(inRect, y, "MilkCum.PreferBreastfeedSide", ref ms.preferBreastfeedSide,
+                "MilkCum.PreferBreastfeedSideTip");
+            y = DrawSidePreferenceRow(inRect, y, "MilkCum.PreferMilkSide", ref ms.preferMilkSide,
+                "MilkCum.PreferMilkSideTip");
+            y = DrawPreferPairRow(inRect, y, ms);
+            y = DrawSideWeanRow(inRect, y);
         }
 
         GUI.color = Color.gray;

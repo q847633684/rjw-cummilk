@@ -130,9 +130,6 @@ internal partial class MilkCumSettings : ModSettings
     public static float baselineMilkDurationDays = 7f;
     // 分娩写入或叠加的回乳储备天数。默认 10。
     public static float birthInducedMilkDurationDays = 10f;
-    /// <summary>催乳素单剂在 XML 中对耐受 Hediff 的 Severity 增量（与 Lactating 同剂叠加一致，默认 0.044）；改 XML 时需同步。</summary>
-    public static float ProlactinToleranceGainPerDose = 0.044f;
-
     /// <summary>带下限 Logistic：f(P)=f_min+(1−f_min)×1/(1+exp(k×(P−Pc)))，P 大时平滑降速，最低 f_min 永不归零。默认 k=6、Pc=0.85、f_min=0.02，抑制约在膨胀阶段（P≈基础满/撑大≈0.83～1）开始。</summary>
     /// <param name="P">该侧满度/该侧撑大容量，0～1（可略大于 1 时仍按公式算）。</param>
     public static float GetPressureFactor(float P)
@@ -198,6 +195,19 @@ internal partial class MilkCumSettings : ModSettings
     public static bool allowEmergencyWetNursing = true;
     /// <summary>仓库偷喝高品质盖章奶小剧场。默认开。</summary>
     public static bool enableMilkTheft = true;
+    /// <summary>服装×溢奶单层：湿衣心情或重甲压迫堵塞（互斥）。</summary>
+    public enum ApparelOverflowMode : byte { WetClothes = 0, ArmorClog = 1 }
+    public static ApparelOverflowMode apparelOverflowMode = ApparelOverflowMode.WetClothes;
+    /// <summary>奴隶挤奶轻度镇压（可关）。</summary>
+    public static bool enableSlaveMilkingSuppression = false;
+    /// <summary>伴侣撞见爱人吸吮他人嫉妒。</summary>
+    public static bool enablePartnerJealousy = true;
+    /// <summary>ShowProducer 名人溢价。</summary>
+    public static bool enableCelebrityMilkPremium = true;
+    /// <summary>天气对流速/乳腺炎 MTB 轻修正。</summary>
+    public static bool enableWeatherLactationMods = true;
+    /// <summary>温热奶饮心情。</summary>
+    public static bool enableWarmMilkDrinkThought = true;
     /// <summary>炎症对质量的抑制系数；质量 ∝ (1 − 本值×I)，I 大则质量降。</summary>
     public static float milkQualityInflammationWeight = 0.5f;
     /// <summary>质量对乳腺炎阈值的保护系数；有效 I_crit = I_crit×(1 + 本值×MilkQuality)。</summary>
@@ -329,6 +339,12 @@ internal partial class MilkCumSettings : ModSettings
         Scribe_Values.Look(ref enableLactationSocial, "MilkCum.EnableLactationSocial", true);
         Scribe_Values.Look(ref allowEmergencyWetNursing, "MilkCum.AllowEmergencyWetNursing", true);
         Scribe_Values.Look(ref enableMilkTheft, "MilkCum.EnableMilkTheft", true);
+        Scribe_Values.Look(ref apparelOverflowMode, "MilkCum.ApparelOverflowMode", ApparelOverflowMode.WetClothes);
+        Scribe_Values.Look(ref enableSlaveMilkingSuppression, "MilkCum.EnableSlaveMilkingSuppression", false);
+        Scribe_Values.Look(ref enablePartnerJealousy, "MilkCum.EnablePartnerJealousy", true);
+        Scribe_Values.Look(ref enableCelebrityMilkPremium, "MilkCum.EnableCelebrityMilkPremium", true);
+        Scribe_Values.Look(ref enableWeatherLactationMods, "MilkCum.EnableWeatherLactationMods", true);
+        Scribe_Values.Look(ref enableWarmMilkDrinkThought, "MilkCum.EnableWarmMilkDrinkThought", true);
         Scribe_Values.Look(ref milkQualityInflammationWeight, "MilkCum.MilkQualityInflammationWeight", 0.5f);
         Scribe_Values.Look(ref milkQualityProtectionFactor, "MilkCum.MilkQualityProtectionFactor", 0.5f);
         Scribe_Values.Look(ref enableFullPoolLetter, "MilkCum.EnableFullPoolLetter", true);
@@ -434,6 +450,12 @@ internal partial class MilkCumSettings : ModSettings
         enableLactationSocial = true;
         allowEmergencyWetNursing = true;
         enableMilkTheft = true;
+        apparelOverflowMode = ApparelOverflowMode.WetClothes;
+        enableSlaveMilkingSuppression = false;
+        enablePartnerJealousy = true;
+        enableCelebrityMilkPremium = true;
+        enableWeatherLactationMods = true;
+        enableWarmMilkDrinkThought = true;
         allowAnimalMastitis = false;
         allowMastitis = true;
         mastitisBaseMtbDays = 18f;

@@ -25,6 +25,13 @@
         <casualInterruptible>true</casualInterruptible>
     </JobDef>
     <JobDef>
+        <defName>MilkCum_PartnerEmptyAssist</defName>
+        <driverClass>MilkCum.Milk.Jobs.JobDriver_PartnerEmptyAssist</driverClass>
+        <reportString>helping TargetA empty their milk.</reportString>
+        <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+        <casualInterruptible>true</casualInterruptible>
+    </JobDef>
+    <JobDef>
         <defName>MilkCum_BreastCare</defName>
         <driverClass>MilkCum.Milk.Jobs.JobDriver_BreastCare</driverClass>
         <reportString>easing breast pressure.</reportString>

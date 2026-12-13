@@ -156,6 +156,18 @@ public partial class CompMilkCumMilkable : CompMilkable
         return Mathf.Max(0f, Pawn?.LactatingHediffComp()?.Charge ?? 0f);
     }
 
+    /// <summary>吸奶/哺乳可用：有 Charge，或乳池容量未空。两者都空时不能作为目标。</summary>
+    public bool HasSuckleSource()
+    {
+        if (GetChargeNutrition() > DualMilkStoreMath.Epsilon) return true;
+        if (Pawn == null) return false;
+        var entries = Pawn.GetBreastPoolEntries();
+        float cap = 0f;
+        for (int i = 0; i < entries.Count; i++)
+            cap += Mathf.Max(0f, entries[i].Capacity);
+        return cap > 1e-4f;
+    }
+
     public float TotalNutrition()
     {
         float per = MilkNutrition.PerPoolUnit(Pawn);
@@ -707,7 +719,9 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (actualProduced > 0f && basis > 0f && perUnit > 0f)
         {
             float foodCost = actualProduced * perUnit * basis;
-            // 机械体无 AddedNutrition pending，全额扣能量
+            // Mech 胸：仅高产（Severity≥0.75 或日产量偏高）加维护代价
+            if (HasMechBreastTrait() && IsMechHighYield())
+                foodCost *= 1.15f;
             float energyCost = foodCost * MilkCumSettings.nutritionToEnergyFactor;
             ApplyNeedDebit(foodCost, energyCost, dayScale, usePendingCredit: true);
         }
@@ -732,6 +746,27 @@ public partial class CompMilkCumMilkable : CompMilkable
             Pawn.needs.energy.CurLevel = Mathf.Max(0f, Pawn.needs.energy.CurLevel - energyCost);
             lastAppliedEnergyPerDay = energyCost * dayScale;
         }
+    }
+
+    bool HasMechBreastTrait()
+    {
+        var entries = Pawn?.GetBreastPoolEntries();
+        if (entries == null || entries.Count == 0) return false;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            if (entries[i].ImmuneToMastitis && entries[i].AutoStopWithoutOverflow
+                && entries[i].MinQualityFloor >= 0.69f && entries[i].MaxQualityCap <= 0.91f)
+                return true;
+        }
+        return false;
+    }
+
+    /// <summary>机械胸高产维护：Severity≥0.75 或满度持续高压。</summary>
+    bool IsMechHighYield()
+    {
+        float sev = Pawn?.health?.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Lactating)?.Severity ?? 0f;
+        if (sev >= 0.75f) return true;
+        return maxFullness > 1e-4f && Fullness >= maxFullness * 0.85f;
     }
 
     void ApplyNeedCredit(float foodRestore, float energyRestore, float dayScale)
@@ -767,6 +802,16 @@ public partial class CompMilkCumMilkable : CompMilkable
     private void HandleOverflow(float overflowThisTick)
     {
         if (overflowThisTick <= 0f || Pawn == null || !Pawn.Spawned || Pawn.Map == null) { return; }
+        overflowThisTick *= EcoSocialHelper.GetApparelOverflowAmountMult(Pawn);
+        // Hydraulic + 便携泵/床边站：截留一部分溢奶为低质奶（&lt;污物回收约八成，默认 0.5）
+        float captureFrac = HydraulicOverflowCaptureFraction();
+        if (captureFrac > 0f)
+        {
+            float captured = overflowThisTick * captureFrac;
+            overflowThisTick -= captured;
+            TryEmitLowQualityOverflowMilk(captured);
+        }
+        if (overflowThisTick <= 0f) return;
         overflowAccumulator += overflowThisTick;
         var filthDef = !string.IsNullOrEmpty(MilkCumSettings.overflowFilthDefName)
             ? DefDatabase<ThingDef>.GetNamedSilentFail(MilkCumSettings.overflowFilthDefName)
@@ -785,6 +830,8 @@ public partial class CompMilkCumMilkable : CompMilkable
             if (filthSpawned > 0 && Pawn.RaceProps.Humanlike && Pawn.needs?.mood?.thoughts?.memories != null
                 && MilkCumDefOf.MilkCum_MilkOverflow != null)
                 Pawn.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_MilkOverflow);
+            if (filthSpawned > 0)
+                MilkCum.Milk.Helpers.EcoSocialHelper.NotifyOverflowFilth(Pawn, filthSpawned);
             if (filthSpawned > 0 && Pawn.Spawned && Pawn.Map != null)
             {
                 string moteText = "MilkCum.MilkOverflowMote".Translate();
@@ -793,6 +840,49 @@ public partial class CompMilkCumMilkable : CompMilkable
             }
         }
         overflowAccumulator = Mathf.Min(overflowAccumulator, PoolModelConstants.OverflowFilthThreshold * 2f);
+    }
+
+    /// <summary>穿便携泵或接床边站时，Hydraulic 溢漏截留比例（须低于污物回收约 0.8）。</summary>
+    float HydraulicOverflowCaptureFraction()
+    {
+        var entries = Pawn?.GetBreastPoolEntries();
+        if (entries == null || entries.Count == 0) return 0f;
+        bool hydraulic = false;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            if (entries[i].OverflowSensitivity >= 1.55f)
+            {
+                hydraulic = true;
+                break;
+            }
+        }
+        if (!hydraulic) return 0f;
+        bool pump = Comp_PortableBreastPump.GetWornBreastPump(Pawn) != null;
+        bool bedside = PortablePumpBedDrainHelper.HasActiveBedsideStation(Pawn);
+        if (!pump && !bedside) return 0f;
+        return 0.5f;
+    }
+
+    void TryEmitLowQualityOverflowMilk(float poolUnits)
+    {
+        if (poolUnits < 0.95f || Pawn?.Map == null) return;
+        ThingDef milkDef = Pawn.MilkDef();
+        if (milkDef == null) return;
+        int count = Mathf.FloorToInt(poolUnits);
+        if (count <= 0) return;
+        Thing thing = ThingMaker.MakeThing(milkDef);
+        thing.stackCount = count;
+        if (thing.TryGetComp<CompShowProducer>() is CompShowProducer show)
+        {
+            if (Pawn.RaceProps.Humanlike)
+            {
+                show.producer = Pawn;
+                show.producerKind = Pawn.kindDef;
+            }
+            show.milkQuality = 0.35f;
+        }
+        if (!PortablePumpBedDrainHelper.TryRouteFromBed(Pawn, thing))
+            GenPlace.TryPlaceThing(thing, Pawn.Position, Pawn.Map, ThingPlaceMode.Near);
     }
 
     /// <summary>满池时添加「乳房胀满」hediff；低于 90% maxFullness 时移除（滞后避免抖动）。全仿生/远古等免疫对不挂。</summary>

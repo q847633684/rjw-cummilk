@@ -13,6 +13,12 @@ public class ThoughtWorker_MilkSiblingBond : ThoughtWorker
         if (!p.RaceProps.Humanlike || !other.RaceProps.Humanlike) return false;
         var gc = GameComponent_MilkFlavorMemory.Get();
         if (gc == null) return false;
-        return gc.AreMilkSiblings(p, other) ? ThoughtState.ActiveAtStage(0) : false;
+        if (!gc.AreMilkSiblings(p, other)) return false;
+        // 同房间工作/战斗：互助档
+        bool together = p.Spawned && other.Spawned && p.Map == other.Map
+            && p.GetRoom() != null && p.GetRoom() == other.GetRoom()
+            && (p.Drafted || other.Drafted
+                || (p.CurJob != null && other.CurJob != null && p.CurJob.def == other.CurJob.def));
+        return ThoughtState.ActiveAtStage(together ? 1 : 0);
     }
 }

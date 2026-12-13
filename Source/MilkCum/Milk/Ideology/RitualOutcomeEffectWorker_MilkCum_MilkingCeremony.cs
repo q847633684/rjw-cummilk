@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using MilkCum.Core;
+using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace MilkCum.Milk.Ideology;
@@ -27,6 +29,14 @@ public class RitualOutcomeEffectWorker_MilkCum_MilkingCeremony : RitualOutcomeEf
             p.LactatingHediffComp()?.ApplyLetdownStimulusToAllSides(scale);
             if (MilkCumDefOf.MilkCum_RitualLetdownBoost != null && !p.health.hediffSet.HasHediff(MilkCumDefOf.MilkCum_RitualLetdownBoost))
                 p.health.AddHediff(MilkCumDefOf.MilkCum_RitualLetdownBoost);
+            // 仪式额外排一点奶（非完整排空）
+            var milk = p.CompMilkCumMilkable();
+            if (milk != null)
+            {
+                float take = Mathf.Min(0.15f * scale, milk.TotalPoolEquivalent() * 0.12f);
+                if (take > 0.02f)
+                    milk.DrainForConsume(take, countAsEmptying: false);
+            }
         }
     }
 }

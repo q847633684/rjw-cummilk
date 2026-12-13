@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Text;
 using MilkCum.Core;
+using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
 using RimWorld;
@@ -122,16 +123,24 @@ public class Comp_PortableBreastPump : ThingComp
 
         float hours = GenTicks.TickRareInterval / (float)GenDate.TicksPerHour;
         float health = Mathf.Clamp(wearer.HealthScale, 0.25f, 1f);
-        float stationMult = PortablePumpBedDrainHelper.HasActiveBedsideStation(wearer)
-            ? PortablePumpBedDrainHelper.BedsideStationFlowMult
-            : 1f;
-        float want = Mathf.Max(0f, Props.unitsPerHour) * hours * health * stationMult;
+        float stationMult = PortablePumpBedDrainHelper.GetBedsideFlowMult(wearer);
+        float decompress = StretchDecompressMult(eq);
+        // 深度睡眠+通电床边：一律 skim（可为 0），勿回落到全速
+        float want;
+        if (TryBedsideSleepSkimWant(wearer, eq, hours, out float skimWant))
+            want = skimWant;
+        else
+            want = Mathf.Max(0f, Props.unitsPerHour) * hours * health * stationMult * decompress;
 
         drainedKeys.Clear();
         drainedAmounts.Clear();
         float drained = 0f;
         if (want > 0f && eq.TotalPoolEquivalent() >= Props.minFullness)
-            drained = eq.DrainDualStore(want, drainedKeys, ignoreBreastLock: false, drainedAmounts, wantIsNutrition: false);
+        {
+            drained = eq.DrainDualStore(
+                want, drainedKeys, ignoreBreastLock: false, drainedAmounts, wantIsNutrition: false,
+                sideOptions: DrainSideOptions.PreferHealthySides());
+        }
 
         ApplyRunningStimulus(wearer, eq, drained);
         if (drained > 0f)
@@ -185,6 +194,50 @@ public class Comp_PortableBreastPump : ThingComp
         }
         else
             storedBySide[sideKey] = buf;
+    }
+
+    /// <summary>深度睡眠 + 通电床边站：只抽超 85% 满度；适用时返回 true（want 可为 0）。</summary>
+    static bool TryBedsideSleepSkimWant(Pawn wearer, CompMilkCumMilkable eq, float hours, out float want)
+    {
+        want = 0f;
+        if (eq == null || wearer?.CurrentBed() == null) return false;
+        if (!PortablePumpBedDrainHelper.HasActiveBedsideStation(wearer)) return false;
+        if (!PortablePumpBedDrainHelper.IsDeepSleeping(wearer)) return false;
+        float comfort = eq.maxFullness * 0.85f;
+        float excess = eq.TotalPoolEquivalent() - comfort;
+        if (excess > 0.05f)
+        {
+            float mult = PortablePumpBedDrainHelper.GetBedsideFlowMult(wearer);
+            want = Mathf.Min(excess, 0.12f * hours * mult);
+        }
+        return true;
+    }
+
+    /// <summary>Slime/Resin：平时基础抽速更慢；超过基础容量后减压档 1.75×。</summary>
+    static float StretchDecompressMult(CompMilkCumMilkable eq)
+    {
+        Pawn p = eq?.parent as Pawn;
+        if (p == null) return 1f;
+        var entries = p.GetBreastPoolEntries();
+        if (entries == null || entries.Count == 0) return 1f;
+        float maxStretch = 1f;
+        float baseCap = 0f;
+        bool slimeOrResin = false;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            maxStretch = Mathf.Max(maxStretch, entries[i].StretchCapFactor);
+            baseCap += entries[i].Capacity;
+            if (entries[i].StretchCapFactor >= 1.34f)
+                slimeOrResin = true;
+        }
+        if (!slimeOrResin) return 1f;
+        float adaptMult = eq.GetAdaptationCapacityMultiplier(baseCap);
+        float baseMax = baseCap * adaptMult;
+        if (baseMax <= 0.01f) return 1f;
+        // 平时更慢；超基础容量后减压加速
+        if (eq.Fullness <= baseMax + 0.01f)
+            return 0.72f;
+        return 1.75f;
     }
 
     static void ClearPumpStim(Pawn wearer)

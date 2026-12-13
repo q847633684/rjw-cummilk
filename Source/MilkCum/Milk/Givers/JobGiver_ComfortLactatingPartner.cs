@@ -15,10 +15,13 @@ public class JobGiver_ComfortLactatingPartner : ThinkNode_JobGiver
         if (!pawn.IsIdleOrRecreating()) return null;
         Pawn partner = LovePartnerRelationUtility.ExistingMostLikedLovePartner(pawn, false);
         if (partner == null || partner.Map != pawn.Map) return null;
-        if (!LactationSocialHelper.CanOfferComfort(pawn, partner)) return null;
-        // 不预约 partner（对方正忙于挤奶/哺乳）；仅检查可达
-        if (!pawn.CanReach(partner, PathEndMode.Touch, Danger.None)) return null;
-        Job job = JobMaker.MakeJob(MilkCumDefOf.MilkCum_ComfortLactatingPartner, partner);
+        // 正向：空闲者安抚高压泌乳伴侣；反向：泌乳者安抚低心情伴侣
+        bool forward = LactationSocialHelper.CanOfferComfort(pawn, partner);
+        bool reverse = !forward && LactationSocialHelper.CanOfferReverseComfort(pawn, partner);
+        if (!forward && !reverse) return null;
+        Pawn target = reverse ? partner : partner;
+        if (!pawn.CanReach(target, PathEndMode.Touch, Danger.None)) return null;
+        Job job = JobMaker.MakeJob(MilkCumDefOf.MilkCum_ComfortLactatingPartner, target);
         job.expiryInterval = 2000;
         return job;
     }

@@ -66,6 +66,27 @@
     <MilkCum.ProducerRestrictionsTitle>{0} 的指定</MilkCum.ProducerRestrictionsTitle>
     <MilkCum.WhoCanSuckleFromMe>谁可以吸我的奶</MilkCum.WhoCanSuckleFromMe>
     <MilkCum.WhoCanSuckleFromMeDefault>首次仅预填子女与伴侣到「吸奶」；清空后不回填。手挤/机挤/吃制品永不预填。吸奶候选随「设置·哺乳」。</MilkCum.WhoCanSuckleFromMeDefault>
+    <MilkCum.PreferBreastfeedSide>亲喂优先侧</MilkCum.PreferBreastfeedSide>
+    <MilkCum.PreferBreastfeedSideTip>两侧接近满时，亲喂与成人吸奶偏向该侧。不是锁侧。自动挤奶仍优先健康对。</MilkCum.PreferBreastfeedSideTip>
+    <MilkCum.PreferMilkSide>挤奶优先侧</MilkCum.PreferMilkSide>
+    <MilkCum.PreferMilkSideTip>两侧接近满时，玩家点的挤奶偏向该侧。自动挤奶工单仍优先健康对。</MilkCum.PreferMilkSideTip>
+    <MilkCum.SidePrefAuto>自动</MilkCum.SidePrefAuto>
+    <MilkCum.SidePrefLeft>左</MilkCum.SidePrefLeft>
+    <MilkCum.SidePrefRight>右</MilkCum.SidePrefRight>
+    <MilkCum.TipFertilityLactating>泌乳期生育：{0}</MilkCum.TipFertilityLactating>
+    <MilkCum.PreferPair>优先乳对</MilkCum.PreferPair>
+    <MilkCum.PreferPairTip>多对时挤奶优先扣这一对（非锁对）。自动仍优先健康对。</MilkCum.PreferPairTip>
+    <MilkCum.PreferPairN>第{0}对</MilkCum.PreferPairN>
+    <MilkCum.GentleSideWean>按侧温和断奶</MilkCum.GentleSideWean>
+    <MilkCum.GentleSideWeanTip>对一侧开始温和断奶（流速下降，便于炎侧恢复）；另一侧继续产奶。再点同一侧可取消并恢复流速系数。</MilkCum.GentleSideWeanTip>
+    <MilkCum.GentleSideWeanLeft>断左</MilkCum.GentleSideWeanLeft>
+    <MilkCum.GentleSideWeanRight>断右</MilkCum.GentleSideWeanRight>
+    <MilkCum.GentleSideWeanCancelLeft>取消左（{0}）</MilkCum.GentleSideWeanCancelLeft>
+    <MilkCum.GentleSideWeanCancelRight>取消右（{0}）</MilkCum.GentleSideWeanCancelRight>
+    <MilkCum.BreastCareSideRelief>{0} 经护理得到单侧释压。</MilkCum.BreastCareSideRelief>
+    <MilkCum.PartnerEmptyAssistMenu>协助排奶（{0}）</MilkCum.PartnerEmptyAssistMenu>
+    <MilkCum.PartnerEmptyAssistDone>{0} 帮 {1} 排了奶。</MilkCum.PartnerEmptyAssistDone>
+    <MilkCum.KeyholderReliefSuckle>持钥短排解·吸奶（{0}）</MilkCum.KeyholderReliefSuckle>
     <MilkCum.RestrictSelfHand>自己·手挤</MilkCum.RestrictSelfHand>
     <MilkCum.RestrictSelfHandTip>允许自己徒手挤奶（不上挤奶台）。</MilkCum.RestrictSelfHandTip>
     <MilkCum.RestrictSelfHandArmbinderTip>束臂带/双手受限：自己手挤不可用（底层白名单保留）。</MilkCum.RestrictSelfHandArmbinderTip>
@@ -188,8 +209,6 @@
     <MilkCum.MilkingCapacityFactorDesc>池越大挤奶工单越久的程度。</MilkCum.MilkingCapacityFactorDesc>
     <MilkCum.BreastfeedCapacityFactor>亲喂容量权重 {0}</MilkCum.BreastfeedCapacityFactor>
     <MilkCum.BreastfeedCapacityFactorDesc>池越大亲喂越久的程度。</MilkCum.BreastfeedCapacityFactorDesc>
-    <MilkCum.ProlactinToleranceGainPerDose>每剂耐受 {0}</MilkCum.ProlactinToleranceGainPerDose>
-    <MilkCum.ProlactinToleranceGainPerDoseDesc>每剂催乳药增加的化学耐受（基因前）。</MilkCum.ProlactinToleranceGainPerDoseDesc>
     <MilkCum.EnableSexStretchMilkRelief>性爱泄撑大余奶</MilkCum.EnableSexStretchMilkRelief>
     <MilkCum.EnableSexStretchMilkReliefDesc>性爱后只按侧扣掉超出基础容量的撑大部分（不算完整排空）。抬被扣侧喷乳；恋乳癖好额外略满足 Need_Sex。默认开。</MilkCum.EnableSexStretchMilkReliefDesc>
     <MilkCum.BreastFlowSizeModeHeader>乳房尺寸如何影响流速：</MilkCum.BreastFlowSizeModeHeader>
@@ -214,6 +233,18 @@
     <MilkCum.AllowEmergencyWetNursingDesc>婴儿生母倒地、重伤或不在图时，关系良好的其他泌乳殖民者可代喂；仍尽量尊重自动哺乳/名单规则。默认开。</MilkCum.AllowEmergencyWetNursingDesc>
     <MilkCum.EnableMilkTheft>允许偷喝盖章奶</MilkCum.EnableMilkTheft>
     <MilkCum.EnableMilkTheftDesc>美食家、极度饥饿或有泌乳癖好的小人，在无人看见时可能偷喝高品质盖章奶。默认开。</MilkCum.EnableMilkTheftDesc>
+    <MilkCum.EnablePartnerJealousy>伴侣嫉妒（成人吸吮）</MilkCum.EnablePartnerJealousy>
+    <MilkCum.EnablePartnerJealousyDesc>恋爱伴侣目击爱人吸吮其他成人时，可能获得短暂嫉妒记忆。默认开。</MilkCum.EnablePartnerJealousyDesc>
+    <MilkCum.EnableCelebrityMilkPremium>名人奶溢价</MilkCum.EnableCelebrityMilkPremium>
+    <MilkCum.EnableCelebrityMilkPremiumDesc>高魅力、有头衔或强血脉产主的盖章奶市价略高。默认开。</MilkCum.EnableCelebrityMilkPremiumDesc>
+    <MilkCum.EnableWeatherLactationMods>天气泌乳修正</MilkCum.EnableWeatherLactationMods>
+    <MilkCum.EnableWeatherLactationModsDesc>寒流略降流速；热浪略抬乳腺炎风险。默认开。</MilkCum.EnableWeatherLactationModsDesc>
+    <MilkCum.EnableWarmMilkDrinkThought>温热奶饮心情</MilkCum.EnableWarmMilkDrinkThought>
+    <MilkCum.EnableWarmMilkDrinkThoughtDesc>在非冷藏环境饮用盖章奶可获得短暂温热饮用心情。默认开。</MilkCum.EnableWarmMilkDrinkThoughtDesc>
+    <MilkCum.EnableSlaveMilkingSuppression>奴隶挤奶镇压</MilkCum.EnableSlaveMilkingSuppression>
+    <MilkCum.EnableSlaveMilkingSuppressionDesc>可选：挤殖民地奴隶时轻度抬升镇压需求。默认关；不会做成调教经济。</MilkCum.EnableSlaveMilkingSuppressionDesc>
+    <MilkCum.ApparelOverflowWetClothes>服装溢奶：湿衣（非重甲）</MilkCum.ApparelOverflowWetClothes>
+    <MilkCum.ApparelOverflowWetClothesDesc>只做一层：勾选=溢奶湿衣心情；不勾选=重甲加重堵塞压力。二者互斥。</MilkCum.ApparelOverflowWetClothesDesc>
     <MilkCum.RjwLustFromNursing>哺乳/吸奶增加性需求</MilkCum.RjwLustFromNursing>
     <MilkCum.RjwLustFromNursingDesc>哺乳或刚被哺乳后，母亲与婴儿获得少量性需求满足。</MilkCum.RjwLustFromNursingDesc>
     <MilkCum.RjwSexNeedLactatingBonus>泌乳期性需求随时间小幅提升</MilkCum.RjwSexNeedLactatingBonus>

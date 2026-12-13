@@ -97,6 +97,10 @@ public class LactationPhysiologyMathTests
     {
         Assert.False(LactationPhysiologyMath.SessionReachedEmptying(0.34f));
         Assert.True(LactationPhysiologyMath.SessionReachedEmptying(0.35f));
+        Assert.False(LactationPhysiologyMath.SessionReachedEmptying(0.45f, postDrugWithdrawal: true));
+        Assert.True(LactationPhysiologyMath.SessionReachedEmptying(0.50f, postDrugWithdrawal: true));
+        Assert.Equal(0.85f, LactationPhysiologyMath.ApplyWithdrawalDrainEfficiency(1f, true), precision: 4);
+        Assert.Equal(1f, LactationPhysiologyMath.ApplyWithdrawalDrainEfficiency(1f, false), precision: 4);
         Assert.Equal(0.80f, LactationPhysiologyMath.WeaningFactorAfterRecovery(0.80f, true), precision: 4);
         Assert.Equal(0.85f, LactationPhysiologyMath.WeaningFactorAfterRecovery(0.80f, false), precision: 4);
         Assert.Equal(1f, LactationPhysiologyMath.WeaningFactorAfterRecovery(0.98f, false), precision: 4);

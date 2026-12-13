@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MilkCum.Compat;
 using MilkCum.Core;
 using MilkCum.Milk.Helpers;
 using RimWorld;
@@ -20,6 +21,18 @@ public class WorkGiver_BreastCare : WorkGiver_Scanner
             yield return p;
     }
 
+    /// <summary>恋乳 quirk 更优先接手护理（仍须过 HasJob 门槛）。</summary>
+    public override float GetPriority(Pawn pawn, TargetInfo t)
+    {
+        float prio = base.GetPriority(pawn, t);
+        if (QuirksCompat.HasLactationQuirk(pawn))
+            prio += 2.5f;
+        if (t.Thing is Pawn patient
+            && LovePartnerRelationUtility.LovePartnerRelationExists(pawn, patient))
+            prio += 1f;
+        return prio;
+    }
+
     public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
         if (!LactationSocialHelper.Enabled || MilkCumDefOf.MilkCum_BreastCare == null) return false;
@@ -28,7 +41,9 @@ public class WorkGiver_BreastCare : WorkGiver_Scanner
         if (patient.InAggroMentalState || patient.IsForbidden(pawn)) return false;
         bool partner = LovePartnerRelationUtility.LovePartnerRelationExists(pawn, patient);
         bool canDoctor = !pawn.WorkTypeIsDisabled(WorkTypeDefOf.Doctor);
-        if (!partner && !canDoctor && !forced) return false;
+        bool quirk = QuirksCompat.HasLactationQuirk(pawn);
+        // 恋乳 quirk：可不靠医生职务去护理（伴侣/医生门槛之外的第三条入口）
+        if (!partner && !canDoctor && !quirk && !forced) return false;
         if (!BreastAccess.Can(BreastAccessKind.BreastCare, pawn, patient, out string careFail))
         {
             if (forced && !careFail.NullOrEmpty())

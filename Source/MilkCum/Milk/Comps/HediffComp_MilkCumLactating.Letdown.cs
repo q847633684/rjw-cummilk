@@ -147,9 +147,29 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
         deltaR *= Pawn.GetLetdownStimulusGeneMultiplier();
         if (MilkCumDefOf.MilkCum_RitualLetdownBoost != null && Pawn.health?.hediffSet?.HasHediff(MilkCumDefOf.MilkCum_RitualLetdownBoost) == true)
             deltaR *= 1.5f;
+        if (MilkCumDefOf.MilkCum_OxytocinLetdown != null && Pawn.health?.hediffSet?.HasHediff(MilkCumDefOf.MilkCum_OxytocinLetdown) == true)
+            deltaR *= 1.65f;
+        // 吸/哺/泵/护理路径统一吃停药与应激外乘（Gather 仍会再乘台/氛围）
+        deltaR *= LactationPhysiologyHelper.GetLetdownStimulusMultiplier(Pawn, CompMilkCumMilkable);
         deltaR *= Mathf.Max(0f, stimulusMult);
         float r = GetLetdownReflexRaw(sideKey);
         letdownReflexByKey[sideKey] = Mathf.Min(1f, r + Mathf.Clamp(deltaR, 0f, 1f));
+    }
+
+    /// <summary>停药等：各侧 R 乘 scale（&lt;1 压低喷乳）。</summary>
+    public void ScaleAllLetdownReflex(float scale)
+    {
+        if (letdownReflexByKey == null || letdownReflexByKey.Count == 0) return;
+        scale = Mathf.Clamp(scale, 0f, 2f);
+        letdownKeyScratch ??= new List<string>();
+        letdownKeyScratch.Clear();
+        foreach (var kv in letdownReflexByKey)
+            letdownKeyScratch.Add(kv.Key);
+        for (int i = 0; i < letdownKeyScratch.Count; i++)
+        {
+            string key = letdownKeyScratch[i];
+            letdownReflexByKey[key] = Mathf.Clamp01(letdownReflexByKey[key] * scale);
+        }
     }
 
     /// <summary>对当前所有池侧施加一次喷乳刺激（仪式等）；scale 乘在设置 ΔR 上。</summary>

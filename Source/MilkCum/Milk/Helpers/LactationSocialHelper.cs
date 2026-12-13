@@ -1,13 +1,14 @@
 using System.Collections.Generic;
 using System.Linq;
+using MilkCum.Compat;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
 using MilkCum.Milk.Jobs;
 using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.AI;
-using MilkCum.Compat;
 
 namespace MilkCum.Milk.Helpers;
 
@@ -20,6 +21,7 @@ public static class LactationSocialHelper
 
     const int AmbienceCacheTicks = 120;
     const int ComfortCooldownTicks = 6000;
+    const int PartnerEmptyAssistCooldownTicks = 9000;
     const int BreastCareCooldownTicks = 8000;
     const int TeaGatherCooldownTicks = 120000;
     const int EmergencyWetNursePerBabyCooldown = 60000;
@@ -179,12 +181,27 @@ public static class LactationSocialHelper
         int now = Find.TickManager.TicksGame;
         if (milk.lastSocialComfortTick >= 0 && now - milk.lastSocialComfortTick < ComfortCooldownTicks)
             return false;
+        if (!lactating.IsLactating()) return false;
         float fill = milk.Fullness / Mathf.Max(0.01f, milk.maxFullness);
         bool livestock = MilkCumDefOf.MilkCum_TreatedAsMilkLivestock?.Worker?.CurrentState(lactating).Active == true;
         bool needy = milk.combatStress >= 0.2f || fill >= 0.75f || livestock;
         if (!needy) return false;
-        if (!lactating.IsLactating()) return false;
         return IsActivelyNursingOrMilking(lactating) || fill >= 0.75f;
+    }
+
+    /// <summary>泌乳者去安抚低心情伴侣（与 CanOfferComfort 正向对偶）。</summary>
+    public static bool CanOfferReverseComfort(Pawn lactating, Pawn partner)
+    {
+        if (!Enabled || lactating == null || partner == null) return false;
+        if (lactating == partner || lactating.Map != partner.Map) return false;
+        if (!lactating.IsIdleOrRecreating() || !lactating.IsLactating()) return false;
+        if (!LovePartnerRelationUtility.LovePartnerRelationExists(lactating, partner)) return false;
+        var milk = lactating.CompMilkCumMilkable();
+        if (milk == null) return false;
+        int now = Find.TickManager.TicksGame;
+        if (milk.lastSocialComfortTick >= 0 && now - milk.lastSocialComfortTick < ComfortCooldownTicks)
+            return false;
+        return (partner.needs?.mood?.CurLevelPercentage ?? 1f) < 0.25f;
     }
 
     public static bool IsActivelyNursingOrMilking(Pawn p)
@@ -196,22 +213,177 @@ public static class LactationSocialHelper
         return p.jobs?.curDriver is JobDriver_MilkCumMilk;
     }
 
-    public static void ComfortPartnerFinish(Pawn comforter, Pawn lactating)
+    public static void ComfortPartnerFinish(Pawn actor, Pawn target)
     {
-        if (!Enabled || comforter == null || lactating == null) return;
-        // 不调 CanOfferComfort：接任务后自身非空闲；只校验伴侣关系与泌乳
-        if (comforter == lactating || comforter.Map != lactating.Map) return;
-        if (!LovePartnerRelationUtility.LovePartnerRelationExists(comforter, lactating)) return;
-        if (!lactating.IsLactating()) return;
+        if (!Enabled || actor == null || target == null) return;
+        if (actor == target || actor.Map != target.Map) return;
+        if (!LovePartnerRelationUtility.LovePartnerRelationExists(actor, target)) return;
+        Pawn lactating = actor.IsLactating() ? actor : (target.IsLactating() ? target : null);
+        if (lactating == null) return;
+        Pawn other = lactating == actor ? target : actor;
         var milk = lactating.CompMilkCumMilkable();
         if (milk != null)
         {
             milk.lastSocialComfortTick = Find.TickManager.TicksGame;
             milk.combatStress = Mathf.Max(0f, milk.combatStress - 0.12f);
+            var careKeys = ResolveCareTargetSides(milk);
+            if (careKeys.Count > 0)
+            {
+                milk.ApplyClogRelief(careKeys, durationTicks: 7500);
+                ApplySoftLetdownOnKeys(lactating, careKeys, 0.4f);
+            }
+            else
+                ApplySoftLetdown(lactating, 0.4f);
         }
-        ApplySoftLetdown(lactating, 0.35f);
-        TryGainSocial(comforter, MilkCumDefOf.MilkCum_PartnerComfortedNursing, lactating);
-        TryGainSocial(lactating, MilkCumDefOf.MilkCum_PartnerComfortedNursing, comforter);
+        else
+            ApplySoftLetdown(lactating, 0.4f);
+        if (MilkCumSettings.enableInflammationModel)
+            lactating.LactatingHediffComp()?.ReduceInflammation(0.05f);
+        TryGainSocial(actor, MilkCumDefOf.MilkCum_PartnerComfortedNursing, other);
+        TryGainSocial(other, MilkCumDefOf.MilkCum_PartnerComfortedNursing, actor);
+    }
+
+    /// <summary>空闲伴侣协助胀满产主排奶（真扣池）。留婴儿奶：名单有饿婴时保留约 0.5。</summary>
+    public static bool CanOfferPartnerEmptyAssist(Pawn helper, Pawn lactating)
+    {
+        if (!Enabled || helper == null || lactating == null || helper == lactating) return false;
+        if (helper.Map != lactating.Map) return false;
+        if (!LovePartnerRelationUtility.LovePartnerRelationExists(helper, lactating)) return false;
+        if (!lactating.IsLactating() || lactating.Downed || lactating.Drafted) return false;
+        if (IsRefusingMilking(lactating)) return false;
+        var milk = lactating.CompMilkCumMilkable();
+        if (milk == null) return false;
+        int now = Find.TickManager.TicksGame;
+        if (milk.lastPartnerEmptyAssistTick >= 0 && now - milk.lastPartnerEmptyAssistTick < PartnerEmptyAssistCooldownTicks)
+            return false;
+        float max = Mathf.Max(0.01f, milk.maxFullness);
+        float fill = milk.Fullness;
+        bool hungryBaby = MilkCum.Milk.Givers.JobGiver_ActiveSuckle.HasHungryBabySuckler(lactating);
+        float minFill = hungryBaby ? max * 0.85f : max * 0.70f;
+        if (milk.InPostDrugWithdrawalWindow)
+            minFill = Mathf.Min(minFill, max * 0.55f);
+        return fill >= minFill;
+    }
+
+    public static void PartnerEmptyAssistFinish(Pawn helper, Pawn lactating)
+    {
+        if (!Enabled || helper == null || lactating == null) return;
+        if (!LovePartnerRelationUtility.LovePartnerRelationExists(helper, lactating)) return;
+        if (!lactating.IsLactating()) return;
+        if (!CanOfferPartnerEmptyAssist(helper, lactating)) return;
+        var milk = lactating.CompMilkCumMilkable();
+        if (milk == null) return;
+
+        float max = Mathf.Max(0.01f, milk.maxFullness);
+        bool hungryBaby = MilkCum.Milk.Givers.JobGiver_ActiveSuckle.HasHungryBabySuckler(lactating);
+        // 与 ActiveSuckle 饿婴门槛对齐：尽量留绝对 0.5 池当量
+        float reserve = hungryBaby ? 0.5f : max * 0.12f;
+        float want = Mathf.Max(0f, milk.Fullness - reserve);
+        want = Mathf.Min(want, milk.Fullness * 0.75f);
+        if (want < 0.05f) return;
+
+        LactationPhysiologyHelper.BeginSessionDrain(milk);
+        var drainedKeys = new List<string>(4);
+        float drained = milk.DrainDualStore(
+            want,
+            drainedKeys,
+            ignoreBreastLock: false,
+            wantIsNutrition: false,
+            countAsEmptying: true,
+            sideOptions: DrainSideOptions.PreferHealthySides());
+        float drainRatio = drained / max;
+        LactationPhysiologyHelper.NotifyGatherIntensity(milk, MilkingIntensityMode.Gentle, drainRatio);
+        LactationPhysiologyHelper.EndSessionDrain(milk);
+        if (drained <= 0f) return;
+
+        milk.lastPartnerEmptyAssistTick = Find.TickManager.TicksGame;
+        milk.MarkGatheredNow();
+        if (drainedKeys.Count > 0)
+            lactating.LactatingHediffWithComps()?.OnGatheredLetdownByKeys(drainedKeys, 0.85f);
+        milk.ApplyClogRelief(drainedKeys.Count > 0 ? drainedKeys : ResolveCareTargetSides(milk), durationTicks: 10000);
+        milk.combatStress = Mathf.Max(0f, milk.combatStress - 0.10f);
+        if (MilkCumSettings.enableInflammationModel)
+            lactating.LactatingHediffComp()?.ReduceInflammation(0.06f);
+
+        float nutri = drained * MilkNutrition.PerPoolUnit(lactating) * 0.35f;
+        if (nutri > 0.02f && helper.needs?.food != null)
+            helper.needs.food.CurLevel = Mathf.Min(helper.needs.food.MaxLevel, helper.needs.food.CurLevel + nutri);
+
+        TryGainSocial(helper, MilkCumDefOf.MilkCum_PartnerEmptyAssistBond, lactating);
+        TryGainSocial(lactating, MilkCumDefOf.MilkCum_PartnerEmptyAssistBond, helper);
+        if (drained >= 0.15f)
+            Messages.Message("MilkCum.PartnerEmptyAssistDone".Translate(helper.LabelShort, lactating.LabelShort),
+                new LookTargets(new Thing[] { helper, lactating }), MessageTypeDefOf.PositiveEvent, historical: false);
+    }
+
+    /// <summary>囚犯/奴隶长期当奶牛喂殖民地婴儿：双方伦理心情。</summary>
+    public static void NotifyDairyWetNurseEthics(Pawn dairy, Pawn baby)
+    {
+        if (!Enabled || dairy == null || baby == null) return;
+        if (baby.IsAdult()) return;
+        if (!dairy.IsPrisonerOfColony && !dairy.IsSlaveOfColony) return;
+        // 只对「殖民地自由婴儿」叠伦理；囚犯子女不算
+        if (!baby.IsColonist || baby.IsPrisonerOfColony || baby.IsSlaveOfColony) return;
+        // 生母囚犯喂亲生：不算「当奶牛」伦理
+        if (baby.GetMother() == dairy) return;
+        if (IdeoCompat.HasPrecept(dairy, "MilkCum_Milking_RanchUtility")
+            || IdeoCompat.HasPrecept(baby, "MilkCum_Milking_RanchUtility"))
+            return;
+
+        var gc = MilkCum.Milk.World.GameComponent_MilkFlavorMemory.Get();
+        int count = gc?.GetNonBioNurseCount(dairy, baby) ?? 0;
+        int stage = count >= MilkCum.Milk.World.GameComponent_MilkFlavorMemory.WetNurseThreshold
+            || (gc != null && gc.IsWetNurseOf(dairy, baby))
+            ? 1 : 0;
+
+        GainStagedSocial(dairy, baby, MilkCumDefOf.MilkCum_DairyWetNurseGuilt, stage);
+
+        if (MilkCumDefOf.MilkCum_ColonyBabyFedByDairy == null) return;
+        void GainObserver(Pawn observer)
+        {
+            if (observer == null || observer == dairy || observer.Destroyed || observer.Dead) return;
+            if (!observer.RaceProps.Humanlike || !observer.IsColonist) return;
+            if (observer.IsPrisonerOfColony || observer.IsSlaveOfColony) return;
+            if (IdeoCompat.HasPrecept(observer, "MilkCum_Milking_RanchUtility")) return;
+            GainStagedSocial(observer, dairy, MilkCumDefOf.MilkCum_ColonyBabyFedByDairy, stage);
+        }
+
+        GainObserver(baby.GetMother());
+        GainObserver(baby.GetFather());
+        if (dairy.Map == null) return;
+        Room room = dairy.GetRoom();
+        if (room == null) return;
+        foreach (Pawn p in dairy.Map.mapPawns.FreeColonistsSpawned)
+        {
+            if (p.GetRoom() != room) continue;
+            if (p == baby.GetMother() || p == baby.GetFather()) continue;
+            GainObserver(p);
+        }
+    }
+
+    /// <summary>社交记忆升档：已有同 other 则 SetForcedStage，否则新建（避免 stackLimit 吞掉 stage）。</summary>
+    static void GainStagedSocial(Pawn self, Pawn other, ThoughtDef def, int stage)
+    {
+        if (self?.needs?.mood?.thoughts?.memories == null || other == null || def == null) return;
+        if (!self.RaceProps.Humanlike) return;
+        var memories = self.needs.mood.thoughts.memories;
+        int maxStage = (def.stages?.Count ?? 1) - 1;
+        if (maxStage < 0) maxStage = 0;
+        stage = Mathf.Clamp(stage, 0, maxStage);
+        var existing = memories.GetFirstMemoryOfDef(def) as Thought_MemorySocial;
+        if (existing != null && existing.otherPawn == other)
+        {
+            if (existing.CurStageIndex < stage)
+                existing.SetForcedStage(stage);
+            existing.Renew();
+            return;
+        }
+        if (existing != null && existing.otherPawn != other)
+            memories.RemoveMemory(existing);
+        var thought = (Thought_MemorySocial)ThoughtMaker.MakeThought(def);
+        if (thought == null) return;
+        thought.SetForcedStage(stage);
+        memories.TryGainMemory(thought, other);
     }
 
     public static Pawn TryFindEmergencyWetNurse(Pawn baby, Pawn bioMom)
@@ -320,7 +492,10 @@ public static class LactationSocialHelper
                 }
             }
         }
-        return inflamed || mildMastitis;
+        // 停药大池期 + 偏满：引导护理疏通
+        bool withdrawalEngorged = milk.InPostDrugWithdrawalWindow
+            && milk.Fullness >= milk.maxFullness * 0.55f;
+        return inflamed || mildMastitis || withdrawalEngorged;
     }
 
     public static bool CanSelfBreastCare(Pawn pawn)
@@ -330,17 +505,39 @@ public static class LactationSocialHelper
     {
         if (!Enabled || subject == null) return;
         var milk = subject.CompMilkCumMilkable();
+        var careKeys = ResolveCareTargetSides(milk);
+        bool hitInflamed = false;
+        bool hitFull = careKeys.Count > 0;
         if (milk != null)
         {
             milk.lastBreastCareTick = Find.TickManager.TicksGame;
             milk.combatStress = Mathf.Max(0f, milk.combatStress - 0.08f);
-            // 安全排出少量淤积：不产出可食用奶
+            if (milk.MastitisInflamedSides != null)
+            {
+                for (int i = 0; i < careKeys.Count; i++)
+                {
+                    if (milk.MastitisInflamedSides.Contains(careKeys[i]))
+                    {
+                        hitInflamed = true;
+                        break;
+                    }
+                }
+            }
+            // 安全排出少量淤积：优先护理目标侧
             float waste = Mathf.Min(0.2f, milk.Fullness);
             if (waste > 0f)
-                milk.DrainForConsume(waste, countAsEmptying: false);
+            {
+                milk.DrainForConsume(
+                    waste,
+                    countAsEmptying: false,
+                    sideOptions: DrainSideOptions.WithPriorityKeys(careKeys));
+            }
+            if (hitInflamed)
+                milk.ApplyClogRelief(careKeys, durationTicks: 15000); // ~6h
         }
         if (MilkCumSettings.enableInflammationModel)
             subject.LactatingHediffComp()?.ReduceInflammation(0.12f);
+        float mastitisDrop = hitInflamed ? 0.28f : 0.2f;
         if (MilkCumDefOf.MilkCum_Mastitis != null && subject.health?.hediffSet != null)
         {
             var hediffs = subject.health.hediffSet.hediffs;
@@ -348,14 +545,22 @@ public static class LactationSocialHelper
             {
                 Hediff mastitis = hediffs[i];
                 if (mastitis.def != MilkCumDefOf.MilkCum_Mastitis || mastitis.Severity >= 0.55f) continue;
-                mastitis.Severity = Mathf.Max(0f, mastitis.Severity - 0.2f);
+                if (careKeys.Count > 0 && milk?.MastitisInflamedSides != null && milk.MastitisInflamedSides.Count > 0)
+                {
+                    // 有炎侧绑定时：只处理仍绑定的轻度炎（部位与集合 prune 后对齐）
+                    if (!MilkCareTargetsBoundMastitis(milk, mastitis))
+                        continue;
+                }
+                mastitis.Severity = Mathf.Max(0f, mastitis.Severity - mastitisDrop);
                 if (mastitis.Severity <= 0.01f)
                     subject.health.RemoveHediff(mastitis);
             }
             milk?.PruneMastitisInflamedSides();
         }
-        ApplySoftLetdown(subject, 0.25f);
+        ApplySoftLetdownOnKeys(subject, careKeys, hitInflamed ? 0.35f : 0.25f);
         TryGain(subject, MilkCumDefOf.MilkCum_BreastCareRelief);
+        if (hitInflamed || hitFull)
+            Messages.Message("MilkCum.BreastCareSideRelief".Translate(subject.LabelShort), subject, MessageTypeDefOf.PositiveEvent, historical: false);
         if (caregiver != null && caregiver != subject)
         {
             TryGain(caregiver, MilkCumDefOf.MilkCum_BreastCareRelief);
@@ -365,6 +570,60 @@ public static class LactationSocialHelper
                 TryGainSocial(subject, MilkCumDefOf.MilkCum_BreastCarePartner, caregiver);
             }
         }
+    }
+
+    /// <summary>护理目标侧：炎侧优先，否则最满一侧（可多对各取最满）。</summary>
+    public static List<string> ResolveCareTargetSides(CompMilkCumMilkable milk)
+    {
+        var result = new List<string>(2);
+        Pawn milkPawn = milk?.parent as Pawn;
+        if (milkPawn == null) return result;
+        milk.PruneMastitisInflamedSides();
+        if (milk.MastitisInflamedSides != null && milk.MastitisInflamedSides.Count > 0)
+        {
+            foreach (string k in milk.MastitisInflamedSides)
+            {
+                if (!string.IsNullOrEmpty(k))
+                    result.Add(k);
+            }
+            return result;
+        }
+        var entries = milkPawn.GetBreastPoolEntries();
+        if (entries == null || entries.Count == 0) return result;
+        string best = null;
+        float bestF = -1f;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            string key = entries[i].Key;
+            if (string.IsNullOrEmpty(key)) continue;
+            float f = milk.GetFullnessForKey(key);
+            if (f > bestF)
+            {
+                bestF = f;
+                best = key;
+            }
+        }
+        if (!string.IsNullOrEmpty(best))
+            result.Add(best);
+        return result;
+    }
+
+    static bool MilkCareTargetsBoundMastitis(CompMilkCumMilkable milk, Hediff mastitis)
+    {
+        if (milk?.MastitisInflamedSides == null || milk.MastitisInflamedSides.Count == 0)
+            return true;
+        if (mastitis?.Part == null) return true;
+        Pawn milkPawn = milk.parent as Pawn;
+        var entries = milkPawn?.GetBreastPoolEntries();
+        if (entries == null) return true;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var e = entries[i];
+            if (!milk.MastitisInflamedSides.Contains(e.Key)) continue;
+            BodyPartRecord part = milkPawn.GetPartForPoolKey(BreastPoolExtensions.GetPoolKeyFromSideKey(e.Key));
+            if (part == mastitis.Part) return true;
+        }
+        return false;
     }
 
     /// <summary>饮用/亲喂结算认奶：连续同产主 → 熟悉；更换 → 轻度挑食。</summary>
@@ -535,7 +794,42 @@ public static class LactationSocialHelper
         var keys = new List<string>(entries.Count);
         for (int i = 0; i < entries.Count; i++)
             keys.Add(entries[i].Key);
+        ApplySoftLetdownOnKeys(p, keys, mult);
+    }
+
+    static void ApplySoftLetdownOnKeys(Pawn p, List<string> keys, float mult)
+    {
+        if (p == null || keys == null || keys.Count == 0) return;
         p.LactatingHediffWithComps()?.OnGatheredLetdownByKeys(keys, mult);
+    }
+
+    /// <summary>成人吸奶/胸接触扣到炎侧：疼痛 + 少量炎症；不禁止行为。</summary>
+    public static void NotifyInflamedSideContact(Pawn subject, ICollection<string> drainedKeys)
+    {
+        if (subject?.health == null || drainedKeys == null || drainedKeys.Count == 0) return;
+        var milk = subject.CompMilkCumMilkable();
+        if (milk?.MastitisInflamedSides == null || milk.MastitisInflamedSides.Count == 0) return;
+        bool hit = false;
+        foreach (string key in drainedKeys)
+        {
+            if (milk.MastitisInflamedSides.Contains(key))
+            {
+                hit = true;
+                break;
+            }
+        }
+        if (!hit) return;
+        if (MilkCumSettings.enableInflammationModel)
+            subject.LactatingHediffComp()?.AddInflammationPulse(0.04f);
+        // 轻挫伤作痛感：极低 Severity，挂在胸/胸腔
+        BodyPartRecord part = subject.GetBreastOrChestPart();
+        HediffDef bruiseDef = DefDatabase<HediffDef>.GetNamedSilentFail("Bruise");
+        if (bruiseDef != null && part != null)
+        {
+            Hediff bruise = HediffMaker.MakeHediff(bruiseDef, subject, part);
+            bruise.Severity = 0.08f;
+            subject.health.AddHediff(bruise, part);
+        }
     }
 
     static void TryGain(Pawn p, ThoughtDef def)

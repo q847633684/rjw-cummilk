@@ -9,6 +9,24 @@ namespace MilkCum.UI;
 public class PawnColumnWorker_MilkFullness : PawnColumnWorker_MilkTextCenter
 {
     const float ImbalanceEps = 0.05f;
+    static readonly Color StretchTint = new(1f, 0.72f, 0.25f, 0.28f);
+    static readonly Color InflamedTint = new(1f, 0.35f, 0.35f, 0.32f);
+
+    public override void DoCell(Rect rect, Pawn pawn, PawnTable table)
+    {
+        Rect cell = new(rect.x, rect.y, rect.width, Mathf.Min(rect.height, 30f));
+        var comp = pawn?.CompMilkCumMilkable();
+        if (comp != null && pawn.IsLactating())
+        {
+            bool inflamed = comp.MastitisInflamedSides != null && comp.MastitisInflamedSides.Count > 0;
+            float ratio = SortValue(pawn);
+            if (inflamed)
+                Widgets.DrawBoxSolid(cell, InflamedTint);
+            else if (ratio > 1.001f)
+                Widgets.DrawBoxSolid(cell, StretchTint);
+        }
+        base.DoCell(rect, pawn, table);
+    }
 
     protected override string GetTextFor(Pawn pawn)
     {

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using System.Reflection;
 using HarmonyLib;
 using MilkCum.Core;
@@ -18,6 +19,8 @@ public static class QuirksCompat
     static Type _quirkDefType;
     static Type _trackerType;
     static MethodInfo _trackerHasQuirk;
+    static Func<object, Def, bool> _hasQuirk;
+    static readonly object[] _hasQuirkArgs = new object[1];
     /// <summary>Ensure 时一次性收集的恋乳/体液相关 QuirkDef；高频 HasLactationQuirk 只扫此表。</summary>
     static Def[] _lactationQuirkDefs = Array.Empty<Def>();
 
@@ -56,6 +59,7 @@ public static class QuirksCompat
                     _resolved = true;
                     return;
                 }
+                _hasQuirk = BindHasQuirk(_trackerHasQuirk);
 
                 // Def 库尚未就绪时不要把空表当成最终结果
                 bool anyDef = false;
@@ -72,6 +76,7 @@ public static class QuirksCompat
             catch (Exception e)
             {
                 _trackerHasQuirk = null;
+                _hasQuirk = null;
                 _lactationQuirkDefs = Array.Empty<Def>();
                 _resolved = true;
                 Log.WarningOnce($"[MilkCum] QuirksCompat.Ensure failed: {e.Message}", 0x4D434606);
@@ -150,17 +155,38 @@ public static class QuirksCompat
         return false;
     }
 
-    static bool InvokeHasQuirk(object tracker, Def def)
+    static Func<object, Def, bool> BindHasQuirk(MethodInfo method)
     {
-        object[] args = { def };
         try
         {
-            object r = _trackerHasQuirk.Invoke(tracker, args);
+            var trackerParam = Expression.Parameter(typeof(object), "tracker");
+            var defParam = Expression.Parameter(typeof(Def), "def");
+            var call = Expression.Call(
+                Expression.Convert(trackerParam, _trackerType),
+                method,
+                Expression.Convert(defParam, _quirkDefType));
+            return Expression.Lambda<Func<object, Def, bool>>(call, trackerParam, defParam).Compile();
+        }
+        catch (Exception e)
+        {
+            Log.WarningOnce($"[MilkCum] QuirksCompat.BindHasQuirk failed: {e.Message}", 0x4D434607);
+            return null;
+        }
+    }
+
+    static bool InvokeHasQuirk(object tracker, Def def)
+    {
+        if (_hasQuirk != null)
+            return _hasQuirk(tracker, def);
+        _hasQuirkArgs[0] = def;
+        try
+        {
+            object r = _trackerHasQuirk.Invoke(tracker, _hasQuirkArgs);
             return r is bool b && b;
         }
         finally
         {
-            args[0] = null;
+            _hasQuirkArgs[0] = null;
         }
     }
 
@@ -169,5 +195,35 @@ public static class QuirksCompat
     {
         if (!HasLactationQuirk(pawn)) return 1f;
         return positive ? 1.25f : 0.85f;
+    }
+
+    /// <summary>按 defName 软查单个 quirk（Messy / Breeder 等）。</summary>
+    public static bool HasNamedQuirk(Pawn pawn, string defName)
+    {
+        if (!MilkCumSettings.enableQuirksLactationBridge || pawn == null || string.IsNullOrEmpty(defName))
+            return false;
+        Ensure();
+        if (_trackerHasQuirk == null || _quirkDefType == null) return false;
+        Def def = GenDefDatabase.GetDef(_quirkDefType, defName, errorOnFail: false);
+        if (def == null) return false;
+        try
+        {
+            object tracker = null;
+            var comps = pawn.AllComps;
+            if (comps == null) return false;
+            for (int i = 0; i < comps.Count; i++)
+            {
+                if (_trackerType.IsInstanceOfType(comps[i]))
+                {
+                    tracker = comps[i];
+                    break;
+                }
+            }
+            return tracker != null && InvokeHasQuirk(tracker, def);
+        }
+        catch
+        {
+            return false;
+        }
     }
 }

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MilkCum.Compat;
 using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
 using Verse;
@@ -34,6 +35,10 @@ public class JobDriver_BreastCare : JobDriver
         Toil wait = Toils_General.Wait(1500);
         wait.WithProgressBarToilDelay(TargetIndex.A);
         yield return wait;
-        yield return Toils_General.Do(() => LactationSocialHelper.BreastCareFinish(pawn, Patient));
+        yield return Toils_General.Do(() =>
+        {
+            LactationSocialHelper.BreastCareFinish(pawn, Patient);
+            MilkCum.Compat.SexperienceCompat.LearnFromMilking(pawn, QuirksCompat.HasLactationQuirk(pawn) ? 35f : 22f);
+        });
     }
 }
