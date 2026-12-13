@@ -134,8 +134,8 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
     /// <summary>耐受动态：当前 E，供 GetProlactinToleranceFactor 使用。</summary>
     public float GetEffectiveToleranceE() => Mathf.Clamp01(effectiveToleranceE);
 
-    /// <summary>四层模型：炎症 I 离散更新。dI/dt = α·P²·FullGate + β·Injury + γ·BadHygiene − ρ·I；Δt 单位：小时。
-    /// FullGate：仅当连续满池（≥95%）达到 LongFullTicksThreshold（与 MTB/满池信同一阈值，约 1 游戏日）后，满池压力项才计入；挤奶使满度跌破阈值会清零计时。见 记忆库/逻辑.md 12.8。</summary>
+    /// <summary>四层模型：炎症 I 离散更新。dI/dt = α·P²·clogScale·FullGate + β·Injury + γ·BadHygiene − ρ·I；Δt 单位：小时。
+    /// FullGate：连续满池达 LongFullTicksThreshold 后才计入压力项；全免疫乳腺炎时压力项为 0；clogScale 为容量加权堵塞倍率（ImmuneToClog→0）。见 记忆库/逻辑.md 12.8。</summary>
     public void UpdateInflammation(float P, float deltaTHours, int ticksFullPool = 0)
     {
         if (!MilkCumSettings.enableInflammationModel || deltaTHours <= 0f) return;
@@ -145,9 +145,14 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
         float rho = Mathf.Max(0.001f, MilkCumSettings.inflammationRho);
         float injury = CompMilkCumMilkable != null && CompMilkCumMilkable.HasTorsoOrBreastInjury(Pawn) ? 1f : 0f;
         float badHygiene = Pawn != null ? DubsBadHygieneCompat.GetHygieneRiskFactorForMastitis(Pawn) : 0f;
-        // 满池压力：池满一段时间未挤才开闸；未满或刚满时只靠伤/卫生推 I，且 ρ 仍可恢复
-        float pressureTerm = ticksFullPool >= MilkRiskTipHelper.LongFullTicksThreshold
-            ? alpha * P * P
+        var poolEntries = Pawn?.GetBreastPoolEntries();
+        bool mastitisOk = MilkCum.RJW.RJWBreastTypeProfile.AggregateAnyMastitisSusceptible(poolEntries);
+        float clogScale = mastitisOk
+            ? MilkCum.RJW.RJWBreastTypeProfile.AggregateClogGainMult(poolEntries)
+            : 0f;
+        // 满池压力：池满一段时间未挤才开闸；全免疫乳腺炎则跳过；堵塞倍率缩放（ImmuneToClog→0）
+        float pressureTerm = mastitisOk && ticksFullPool >= MilkRiskTipHelper.LongFullTicksThreshold
+            ? alpha * P * P * clogScale
             : 0f;
         float dI = (pressureTerm + beta * injury + gamma * badHygiene - rho * currentInflammation) * deltaTHours;
         currentInflammation = Mathf.Max(0f, currentInflammation + dI);
@@ -169,19 +174,24 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
     {
         if (!MilkCumSettings.enableInflammationModel || !MilkCumSettings.allowMastitis) return;
         if (MilkCumDefOf.MilkCum_Mastitis == null || Pawn == null || !Pawn.RaceProps.Humanlike || !Pawn.IsLactating()) return;
+        if (!MilkCum.RJW.RJWBreastTypeProfile.AggregateAnyMastitisSusceptible(Pawn.GetBreastPoolEntries())) return;
         float crit = GetEffectiveInflammationCrit();
         if (currentInflammation < crit) return;
-        BodyPartRecord targetPart = Pawn.CompMilkCumMilkable()?.PickMastitisPart()
-            ?? Pawn.GetBreastOrChestPart();
+        var milk = Pawn.CompMilkCumMilkable();
+        if (milk == null || !milk.TryPickMastitisTarget(out BodyPartRecord targetPart, out string sideKey)) return;
         var existing = Pawn.health.hediffSet.hediffs.FirstOrDefault(h =>
-            h.def == MilkCumDefOf.MilkCum_Mastitis && (targetPart == null || h.Part == targetPart));
+            h.def == MilkCumDefOf.MilkCum_Mastitis && h.Part == targetPart);
         if (existing != null)
         {
             if (existing.Severity < 0.99f)
                 existing.Severity = Mathf.Min(1f, existing.Severity + 0.1f);
         }
         else
-            Pawn.health.AddHediff(MilkCumDefOf.MilkCum_Mastitis, targetPart ?? Pawn.GetBreastOrChestPart());
+        {
+            milk.ClearMastitisSides();
+            milk.MarkMastitisSide(sideKey);
+            Pawn.health.AddHediff(MilkCumDefOf.MilkCum_Mastitis, targetPart);
+        }
         currentInflammation = Mathf.Max(0f, currentInflammation - crit * 0.5f);
     }
 
@@ -201,7 +211,12 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
         if (milk != null && LactationPhysiologyHelper.IsInColostrumPeriod(milk)
             && !MilkQualityHelper.IsPoor(q))
             q = Mathf.Max(q, LactationPhysiologyHelper.ColostrumQualityFloor);
-        return Mathf.Clamp01(q);
+        q = Mathf.Clamp01(q);
+        var entries = Pawn.GetBreastPoolEntries();
+        float floor = MilkCum.RJW.RJWBreastTypeProfile.AggregateMinQualityFloor(entries);
+        float cap = MilkCum.RJW.RJWBreastTypeProfile.AggregateMaxQualityCap(entries);
+        if (cap < floor) cap = floor;
+        return Mathf.Clamp(q, floor, cap);
     }
 
     /// <summary>归一化基础值 = 总容量（规格：基础值 = 总容量），当前实现为 1。</summary>

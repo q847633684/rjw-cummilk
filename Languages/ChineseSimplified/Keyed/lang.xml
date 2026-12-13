@@ -56,7 +56,13 @@
     <MilkCum.LactatingEfficiencyMultiplier>挤奶与吸奶产出倍率：{0}</MilkCum.LactatingEfficiencyMultiplier>
     <MilkCum.LactatingEfficiencyMultiplierDesc>挤奶或吸奶产出的平坦倍率，默认 1.0。不按 Lactating 严重度叠乘。产量流速由严重度决定。不影响池子灌满速度。</MilkCum.LactatingEfficiencyMultiplierDesc>
     <MilkCum.ProducerRestrictionsColumnTip>顶栏：自己手挤/机挤。表：吸奶、手挤、机挤、吃制品（奶与精液共用吃制品）。与「被喂食」列（被喂者侧）不同。</MilkCum.ProducerRestrictionsColumnTip>
-    <MilkCum.MilkFullnessColumnTip>相对基础+适应容量的满度；撑大期可超过 100%（最高约 120%）。</MilkCum.MilkFullnessColumnTip>
+    <MilkCum.MilkFullnessColumnTip>相对基础+适应容量的满度；撑大期可超过 100%。悬停单元格可看左右差。</MilkCum.MilkFullnessColumnTip>
+    <MilkCum.MilkFullnessColumnTipBody>总满度：{0}</MilkCum.MilkFullnessColumnTipBody>
+    <MilkCum.MilkFullnessColumnTipSides>左 {0} · 右 {1}</MilkCum.MilkFullnessColumnTipSides>
+    <MilkCum.MilkFullnessColumnTipMastitis>炎侧：{0}</MilkCum.MilkFullnessColumnTipMastitis>
+    <MilkCum.BreastSideTipNotLactating>未在泌乳。</MilkCum.BreastSideTipNotLactating>
+    <MilkCum.BreastSideTipMastitisHere>乳腺炎正在影响这一侧。</MilkCum.BreastSideTipMastitisHere>
+    <MilkCum.RiskHasMastitisSide>已有乳腺炎（{0}）</MilkCum.RiskHasMastitisSide>
     <MilkCum.ProducerRestrictionsTitle>{0} 的指定</MilkCum.ProducerRestrictionsTitle>
     <MilkCum.WhoCanSuckleFromMe>谁可以吸我的奶</MilkCum.WhoCanSuckleFromMe>
     <MilkCum.WhoCanSuckleFromMeDefault>首次仅预填子女与伴侣到「吸奶」；清空后不回填。手挤/机挤/吃制品永不预填。吸奶候选随「设置·哺乳」。</MilkCum.WhoCanSuckleFromMeDefault>
@@ -132,6 +138,58 @@
     <MilkCum.RjwBreastSizeDesc>开启时：池容量按静息尺寸（baseSize/BodySize）×系数；泌乳期虚拟 +0.15（不钳到 1；SoftSqrt 经 √；Full 用 Comp.FM；不永久改 Hediff）。尺寸如何影响流速见下方选项。关闭时：仍需有乳房；每对固定 0.5+0.5 容量与流速×1（挤奶上限同口径）。</MilkCum.RjwBreastSizeDesc>
     <MilkCum.EnableRjwBreastVisualSync>涨奶同步 RJW 视觉胸围</MilkCum.EnableRjwBreastVisualSync>
     <MilkCum.EnableRjwBreastVisualSyncDesc>用可逆 ForceSize：基础满度 30%～100% 渐涨至约 +0.10 Severity；撑大至 120% 再叠到约 +0.25～0.30。容量仍读 baseSize。关闭设置会还原。默认开。</MilkCum.EnableRjwBreastVisualSyncDesc>
+    <MilkCum.EnableBreastAsymmetry>天然左右乳容量不对称</MilkCum.EnableBreastAsymmetry>
+    <MilkCum.EnableBreastAsymmetryDesc>每对按稳定种子把容量拆成约 85%～115% 左侧重权（右=2−左），总容量不变。写实预设开；简单/牧场关。人形泌乳时健康页显示左右乳状态。</MilkCum.EnableBreastAsymmetryDesc>
+    <MilkCum.PressureFactorPc>压力中点 {0}</MilkCum.PressureFactorPc>
+    <MilkCum.PressureFactorPcDesc>软压力曲线中点 Pc，越高越晚开始抑制。</MilkCum.PressureFactorPcDesc>
+    <MilkCum.PressureFactorB>压力陡度 {0}</MilkCum.PressureFactorB>
+    <MilkCum.PressureFactorBDesc>中点附近的曲线陡度 k。</MilkCum.PressureFactorBDesc>
+    <MilkCum.PressureFactorMin>压力下限 {0}</MilkCum.PressureFactorMin>
+    <MilkCum.PressureFactorMinDesc>撑满时最低产奶倍率，永不归零。</MilkCum.PressureFactorMinDesc>
+    <MilkCum.LetdownReflexDecayLambda>喷乳衰减 λ {0}</MilkCum.LetdownReflexDecayLambda>
+    <MilkCum.LetdownReflexDecayLambdaDesc>喷乳反射 R 每分钟指数衰减。</MilkCum.LetdownReflexDecayLambdaDesc>
+    <MilkCum.LetdownReflexStimulusDeltaR>喷乳刺激 ΔR {0}</MilkCum.LetdownReflexStimulusDeltaR>
+    <MilkCum.LetdownReflexStimulusDeltaRDesc>挤奶/吸奶该侧时 R 的增量。</MilkCum.LetdownReflexStimulusDeltaRDesc>
+    <MilkCum.LetdownReflexMin>喷乳下限 {0}</MilkCum.LetdownReflexMin>
+    <MilkCum.LetdownReflexMinDesc>非加成模式下 R 的下限。</MilkCum.LetdownReflexMinDesc>
+    <MilkCum.LetdownReflexBoostMultiplier>喷乳加成 ×{0}</MilkCum.LetdownReflexBoostMultiplier>
+    <MilkCum.LetdownReflexBoostMultiplierDesc>R=1 时进水×本值；R=0 时×1。</MilkCum.LetdownReflexBoostMultiplierDesc>
+    <MilkCum.InflammationAlpha>炎症 α {0}</MilkCum.InflammationAlpha>
+    <MilkCum.InflammationAlphaDesc>满池压力推高炎症 I 的系数。</MilkCum.InflammationAlphaDesc>
+    <MilkCum.InflammationBeta>炎症 β {0}</MilkCum.InflammationBeta>
+    <MilkCum.InflammationBetaDesc>受伤对 I 的贡献。</MilkCum.InflammationBetaDesc>
+    <MilkCum.InflammationGamma>炎症 γ {0}</MilkCum.InflammationGamma>
+    <MilkCum.InflammationGammaDesc>卫生对 I 的贡献。</MilkCum.InflammationGammaDesc>
+    <MilkCum.InflammationRho>炎症 ρ {0}</MilkCum.InflammationRho>
+    <MilkCum.InflammationRhoDesc>I 的自然恢复速率。</MilkCum.InflammationRhoDesc>
+    <MilkCum.InflammationCrit>炎症临界 I_crit {0}</MilkCum.InflammationCrit>
+    <MilkCum.InflammationCritDesc>超过则触发乳腺炎（质量保护前）。</MilkCum.InflammationCritDesc>
+    <MilkCum.LactationDecayInflammationEta>回乳衰减 η {0}</MilkCum.LactationDecayInflammationEta>
+    <MilkCum.LactationDecayInflammationEtaDesc>炎症额外加快回乳储备下降。</MilkCum.LactationDecayInflammationEtaDesc>
+    <MilkCum.AdaptationTheta>适应扩容 θ {0}</MilkCum.AdaptationTheta>
+    <MilkCum.AdaptationThetaDesc>偏满时每日扩容率。</MilkCum.AdaptationThetaDesc>
+    <MilkCum.AdaptationOmega>适应回缩 ω {0}</MilkCum.AdaptationOmega>
+    <MilkCum.AdaptationOmegaDesc>偏空时每日回缩率。</MilkCum.AdaptationOmegaDesc>
+    <MilkCum.AdaptationCapMaxRatio>适应上限 {0}</MilkCum.AdaptationCapMaxRatio>
+    <MilkCum.AdaptationCapMaxRatioDesc>相对基础容量最多再加多少。</MilkCum.AdaptationCapMaxRatioDesc>
+    <MilkCum.MilkQualityInflammationWeight>质量对 I 权重 {0}</MilkCum.MilkQualityInflammationWeight>
+    <MilkCum.MilkQualityInflammationWeightDesc>炎症拉低奶质的强度。</MilkCum.MilkQualityInflammationWeightDesc>
+    <MilkCum.MilkQualityProtectionFactor>质量护炎 {0}</MilkCum.MilkQualityProtectionFactor>
+    <MilkCum.MilkQualityProtectionFactorDesc>优质奶提高有效 I_crit。</MilkCum.MilkQualityProtectionFactorDesc>
+    <MilkCum.ToleranceDynamicMu>耐受 μ {0}</MilkCum.ToleranceDynamicMu>
+    <MilkCum.ToleranceDynamicMuDesc>有效耐受 E 随催乳严重度上升的速度。</MilkCum.ToleranceDynamicMuDesc>
+    <MilkCum.ToleranceDynamicNu>耐受 ν {0}</MilkCum.ToleranceDynamicNu>
+    <MilkCum.ToleranceDynamicNuDesc>无刺激时 E 衰减速度。</MilkCum.ToleranceDynamicNuDesc>
+    <MilkCum.EnableFullPoolLetter>满池提醒信</MilkCum.EnableFullPoolLetter>
+    <MilkCum.EnableFullPoolLetterDesc>连续满池约一天后发信。默认开。</MilkCum.EnableFullPoolLetterDesc>
+    <MilkCum.MilkingWorkTotalBase>挤奶工时基数 {0}</MilkCum.MilkingWorkTotalBase>
+    <MilkCum.MilkingWorkTotalBaseDesc>挤奶工单基础工作量（容量/满度修正前）。</MilkCum.MilkingWorkTotalBaseDesc>
+    <MilkCum.MilkingCapacityFactor>挤奶容量权重 {0}</MilkCum.MilkingCapacityFactor>
+    <MilkCum.MilkingCapacityFactorDesc>池越大挤奶工单越久的程度。</MilkCum.MilkingCapacityFactorDesc>
+    <MilkCum.BreastfeedCapacityFactor>亲喂容量权重 {0}</MilkCum.BreastfeedCapacityFactor>
+    <MilkCum.BreastfeedCapacityFactorDesc>池越大亲喂越久的程度。</MilkCum.BreastfeedCapacityFactorDesc>
+    <MilkCum.ProlactinToleranceGainPerDose>每剂耐受 {0}</MilkCum.ProlactinToleranceGainPerDose>
+    <MilkCum.ProlactinToleranceGainPerDoseDesc>每剂催乳药增加的化学耐受（基因前）。</MilkCum.ProlactinToleranceGainPerDoseDesc>
     <MilkCum.EnableSexStretchMilkRelief>性爱泄撑大余奶</MilkCum.EnableSexStretchMilkRelief>
     <MilkCum.EnableSexStretchMilkReliefDesc>性爱后只按侧扣掉超出基础容量的撑大部分（不算完整排空）。抬被扣侧喷乳；恋乳癖好额外略满足 Need_Sex。默认开。</MilkCum.EnableSexStretchMilkReliefDesc>
     <MilkCum.BreastFlowSizeModeHeader>乳房尺寸如何影响流速：</MilkCum.BreastFlowSizeModeHeader>
@@ -271,6 +329,18 @@
     <MilkCum.PoolBreastCompactMilk>奶池：{0} / {1}（{2}）· 上限 {3}</MilkCum.PoolBreastCompactMilk>
     <MilkCum.PoolBreastCompactFlow>流速：{0} / 天</MilkCum.PoolBreastCompactFlow>
     <MilkCum.PoolBreastCompactSide>{0}：{1} / {2}（{3}）· {4}/天</MilkCum.PoolBreastCompactSide>
+    <MilkCum.BreastTraitSummary>胸型特性：{0}</MilkCum.BreastTraitSummary>
+    <MilkCum.BreastTrait.ImmuneMastitis>免疫乳腺炎</MilkCum.BreastTrait.ImmuneMastitis>
+    <MilkCum.BreastTrait.ImmuneClog>免疫堵塞</MilkCum.BreastTrait.ImmuneClog>
+    <MilkCum.BreastTrait.ClogMult>堵塞 ×{0}</MilkCum.BreastTrait.ClogMult>
+    <MilkCum.BreastTrait.NoEngorged>无胀痛</MilkCum.BreastTrait.NoEngorged>
+    <MilkCum.BreastTrait.AutoStop>自动停流（无溢奶污物）</MilkCum.BreastTrait.AutoStop>
+    <MilkCum.BreastTrait.Stretch>弹性撑大 {0}</MilkCum.BreastTrait.Stretch>
+    <MilkCum.BreastTrait.OverflowSens>易漏 ×{0}</MilkCum.BreastTrait.OverflowSens>
+    <MilkCum.BreastTrait.ReabsorbFull>100% 无损回吸收</MilkCum.BreastTrait.ReabsorbFull>
+    <MilkCum.BreastTrait.QualityRange>奶质 {0}～{1}</MilkCum.BreastTrait.QualityRange>
+    <MilkCum.BreastTrait.GatherSpeed>挤奶 ×{0}</MilkCum.BreastTrait.GatherSpeed>
+    <MilkCum.BreastTrait.LustCatalyst>性欲催化 ×{0}</MilkCum.BreastTrait.LustCatalyst>
     <MilkCum.PoolBreastDevModeOnly>只有 DevMode 才显示</MilkCum.PoolBreastDevModeOnly>
     <MilkCum.MilkFlowBreastVolume>乳房体积</MilkCum.MilkFlowBreastVolume>
     <MilkCum.MilkFlowFactorLine>{0} ×{1}</MilkCum.MilkFlowFactorLine>

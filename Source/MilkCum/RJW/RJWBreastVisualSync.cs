@@ -11,7 +11,7 @@ namespace MilkCum.RJW;
 
 /// <summary>
 /// 涨奶/撑大 → RJW ForceSize 可逆视觉差值。容量仍读 baseSize；关开关/断奶 Unforce。
-/// 热路径用 int 键 + static scratch，避免 60-tick 托管分配。
+/// 热路径用 int 键 + static scratch，避免 60-tick 托管分配。按对 StretchCapFactor（Slime 1.5×）。
 /// </summary>
 public static class RJWBreastVisualSync
 {
@@ -19,9 +19,11 @@ public static class RJWBreastVisualSync
 
     static readonly HashSet<int> ScratchSeenIds = new();
     static readonly List<int> ScratchOrphanIds = new();
+    static readonly List<BreastPoolEntry> ScratchPoolEntries = new(4);
 
     /// <summary>池步进末或设置变更时调用：按满度 ForceSize，或清本模拥有的 Force。</summary>
-    public static void Sync(CompMilkCumMilkable milk)
+    /// <param name="entries">可选；UpdateMilkPools 已取过则传入，避免再扫/再分配。</param>
+    public static void Sync(CompMilkCumMilkable milk, IReadOnlyList<BreastPoolEntry> entries = null)
     {
         if (milk?.parent is not Pawn pawn) return;
         bool allow = MilkCumSettings.enableRjwBreastVisualSync
@@ -33,10 +35,6 @@ public static class RJWBreastVisualSync
             return;
         }
 
-        float maxF = Mathf.Max(0.01f, milk.maxFullness);
-        float fill = milk.Fullness / maxF;
-        float targetDelta = LactationPhysiologyMath.BreastVisualSeverityDelta(fill, PoolModelConstants.StretchCapFactor);
-
         var list = pawn.GetBreastList();
         if (list == null || list.Count == 0)
         {
@@ -44,20 +42,64 @@ public static class RJWBreastVisualSync
             return;
         }
 
+        if (entries == null)
+        {
+            pawn.GetBreastPoolEntries(ScratchPoolEntries);
+            entries = ScratchPoolEntries;
+        }
+
+        float adaptMult = 1f;
+        if (entries.Count > 0)
+        {
+            float baseMax = 0f;
+            for (int i = 0; i < entries.Count; i++)
+                baseMax += entries[i].Capacity;
+            adaptMult = milk.GetAdaptationCapacityMultiplier(baseMax);
+        }
+
         milk.EnsureVisualSyncMaps();
         bool anyDirty = false;
         ScratchSeenIds.Clear();
 
+        // 与 FillBreastPoolEntries 同序：有 def 且非 Exclude 才占一个 PairIndex；缺 SexPartComp 仍推进序号以免错位
+        int poolPair = 0;
         for (int i = 0; i < list.Count; i++)
         {
             Hediff h = list[i];
-            if (h?.def == null || h is not ISexPartHediff isp) continue;
+            if (h?.def == null) continue;
+
+            var trait = RJWBreastTypeProfile.Get(h.def);
+            int id = BreastForceId(h, i);
+
+            if (trait.ExcludeFromMilkPool)
+            {
+                if (h is ISexPartHediff ispEx)
+                {
+                    var cEx = ispEx.GetPartComp();
+                    milk.visualLastAppliedDelta.TryGetValue(id, out float lastEx);
+                    if (cEx != null && (milk.visualForcedBreastIds.Contains(id) || lastEx > 0f))
+                    {
+                        if (cEx.HasForcedSize)
+                            cEx.UnforceSize();
+                        milk.visualForcedBreastIds.Remove(id);
+                        milk.visualLastAppliedDelta.Remove(id);
+                        anyDirty = true;
+                    }
+                }
+                continue;
+            }
+
+            int pairIndex = poolPair++;
+            if (h is not ISexPartHediff isp) continue;
             HediffComp_SexPart comp = isp.GetPartComp();
             if (comp == null) continue;
 
-            int id = BreastForceId(h, i);
             ScratchSeenIds.Add(id);
             milk.visualLastAppliedDelta.TryGetValue(id, out float lastDelta);
+
+            float stretchCap = trait.StretchCapFactor > 0.01f ? trait.StretchCapFactor : PoolModelConstants.StretchCapFactor;
+            float fill = ResolvePairFill(milk, entries, pairIndex, adaptMult);
+            float targetDelta = LactationPhysiologyMath.BreastVisualSeverityDelta(fill, stretchCap);
 
             if (targetDelta <= 1e-4f)
             {
@@ -104,6 +146,24 @@ public static class RJWBreastVisualSync
 
         if (anyDirty)
             DirtyGraphics(pawn);
+    }
+
+    /// <summary>该对相对适应后基础容量的满度（1=满基础；可至 StretchCap）。</summary>
+    static float ResolvePairFill(CompMilkCumMilkable milk, IReadOnlyList<BreastPoolEntry> entries, int pairIndex, float adaptMult)
+    {
+        if (milk == null || entries == null || entries.Count == 0)
+            return milk != null ? milk.Fullness / Mathf.Max(0.01f, milk.maxFullness) : 0f;
+        float full = 0f, baseCap = 0f;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var e = entries[i];
+            if (e.PairIndex != pairIndex) continue;
+            full += milk.GetFullnessForKey(e.Key);
+            baseCap += e.Capacity * adaptMult;
+        }
+        if (baseCap < 1e-4f)
+            return milk.Fullness / Mathf.Max(0.01f, milk.maxFullness);
+        return full / baseCap;
     }
 
     /// <summary>断奶 / 关开关：还原本模 Force。</summary>

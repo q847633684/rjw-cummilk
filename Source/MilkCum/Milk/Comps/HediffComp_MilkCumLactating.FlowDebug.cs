@@ -69,7 +69,7 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
             foreach (var e in entries)
             {
                 float conditionsE = Pawn.GetConditionsForSide(e.Key);
-                float stretch = e.Capacity * adaptMult * PoolModelConstants.StretchCapFactor;
+                float stretch = e.Capacity * adaptMult * e.StretchCapFactor;
                 float fullE = milkComp.GetFullnessForKey(e.Key);
                 float pressureE = MilkCumSettings.enablePressureFactor
                     ? MilkCumSettings.GetPressureFactor(fullE / Mathf.Max(0.001f, stretch))

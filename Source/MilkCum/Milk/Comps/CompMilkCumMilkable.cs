@@ -107,11 +107,42 @@ public partial class CompMilkCumMilkable : CompMilkable
     internal HashSet<int> visualForcedBreastIds;
     /// <summary>上次施加的视觉 Severity 增量（运行态防抖，不必入档）。</summary>
     internal Dictionary<int, float> visualLastAppliedDelta;
+    /// <summary>当前乳腺炎绑定的池侧 key（可多对）；无炎 hediff 时清空。</summary>
+    internal HashSet<string> mastitisInflamedSides;
+
+    internal HashSet<string> MastitisInflamedSides => mastitisInflamedSides;
 
     internal void EnsureVisualSyncMaps()
     {
         visualForcedBreastIds ??= new HashSet<int>();
         visualLastAppliedDelta ??= new Dictionary<int, float>();
+    }
+
+    internal void EnsureMastitisSideSet()
+    {
+        mastitisInflamedSides ??= new HashSet<string>();
+    }
+
+    /// <summary>无 MilkCum_Mastitis 时清空侧炎绑定。</summary>
+    internal void PruneMastitisInflamedSides()
+    {
+        if (mastitisInflamedSides == null || mastitisInflamedSides.Count == 0) return;
+        if (Pawn?.health?.hediffSet == null
+            || MilkCumDefOf.MilkCum_Mastitis == null
+            || !Pawn.health.hediffSet.HasHediff(MilkCumDefOf.MilkCum_Mastitis))
+            mastitisInflamedSides.Clear();
+    }
+
+    internal void MarkMastitisSide(string sideKey)
+    {
+        if (string.IsNullOrEmpty(sideKey)) return;
+        EnsureMastitisSideSet();
+        mastitisInflamedSides.Add(sideKey);
+    }
+
+    internal void ClearMastitisSides()
+    {
+        mastitisInflamedSides?.Clear();
     }
 
     /// <summary>分娩触发泌乳的 tick；&lt;0 表示非产后初乳窗。</summary>
@@ -182,11 +213,13 @@ public partial class CompMilkCumMilkable : CompMilkable
         Scribe_Values.Look(ref nursingBondPartnerId, "MilkCum.NursingBondPartnerId", -1);
         Scribe_Collections.Look(ref breastFullness, "MilkCum.BreastFullness", LookMode.Value, LookMode.Value);
         Scribe_Collections.Look(ref visualForcedBreastIds, "MilkCum.VisualForcedBreastLoadIds", LookMode.Value);
+        Scribe_Collections.Look(ref mastitisInflamedSides, "MilkCum.MastitisInflamedSides", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             breastFullness ??= new Dictionary<string, float>();
             visualForcedBreastIds ??= new HashSet<int>();
             visualLastAppliedDelta ??= new Dictionary<int, float>();
+            mastitisInflamedSides ??= new HashSet<string>();
             // 胸部 Hediff 读档顺序不保证：有字典水位时再汇总；条目暂空则保留已 scribe 的 left/right
             SyncLeftRightFromBreastFullness();
         }

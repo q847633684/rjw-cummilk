@@ -74,6 +74,8 @@ internal partial class MilkCumSettings : ModSettings
     public static bool rjwSexBoostLetdown = false;
     /// <summary>涨奶/撑大用 ForceSize 可逆同步 RJW 视觉胸围；容量仍读 baseSize。</summary>
     public static bool enableRjwBreastVisualSync = true;
+    /// <summary>固有左右容量不对称（loadID 种子；总容量守恒）。写实预设开。</summary>
+    public static bool enableBreastAsymmetry = false;
     /// <summary>性爱结束后按侧泄掉撑大超出基础容量的部分（不刷新维持窗）。</summary>
     public static bool enableSexStretchMilkRelief = true;
     /// <summary>是否允许动物走乳腺炎 MTB（默认关；人形始终受 allowMastitis 约束）。</summary>
@@ -269,6 +271,7 @@ internal partial class MilkCumSettings : ModSettings
         Scribe_Values.Look(ref rjwSexLactationBoostDeltaS, "MilkCum.RjwSexLactationBoostDeltaS", 0.15f);
         Scribe_Values.Look(ref rjwSexBoostLetdown, "MilkCum.RjwSexBoostLetdown", false);
         Scribe_Values.Look(ref enableRjwBreastVisualSync, "MilkCum.EnableRjwBreastVisualSync", true);
+        Scribe_Values.Look(ref enableBreastAsymmetry, "MilkCum.EnableBreastAsymmetry", false);
         Scribe_Values.Look(ref enableSexStretchMilkRelief, "MilkCum.EnableSexStretchMilkRelief", true);
         Scribe_Values.Look(ref allowAnimalMastitis, "MilkCum.AllowAnimalMastitis", false);
         Scribe_Values.Look(ref enableMilkingPrivacyBridge, "MilkCum.EnableMilkingPrivacyBridge", true);
@@ -426,6 +429,7 @@ internal partial class MilkCumSettings : ModSettings
         rjwSexBoostLetdown = false;
         enableRjwBreastVisualSync = true;
         enableSexStretchMilkRelief = true;
+        enableBreastAsymmetry = false;
         enableCumMilkPhysiologyLoop = true;
         enableLactationSocial = true;
         allowEmergencyWetNursing = true;
@@ -554,6 +558,7 @@ internal partial class MilkCumSettings : ModSettings
         rjwSexAddsLactationBoost = sexAddsBoost;
         enableRjwBreastVisualSync = true;
         enableSexStretchMilkRelief = true;
+        enableBreastAsymmetry = preset == PlaystylePreset.Realistic;
         Cumpilation_EnableOscillationMechanics = oscillation;
         Cumpilation_EnableOscillationMechanicsForAnimals = false;
         allowAnimalMastitis = animalMastitis;

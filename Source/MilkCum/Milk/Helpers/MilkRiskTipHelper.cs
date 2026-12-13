@@ -75,7 +75,12 @@ public static class MilkRiskTipHelper
                 crit.ToString("F2")));
         }
         if (hasMastitis)
-            causes.Add("MilkCum.RiskHasMastitis".Translate());
+        {
+            string sideLabel = FormatInflamedSides(comp);
+            causes.Add(string.IsNullOrEmpty(sideLabel)
+                ? "MilkCum.RiskHasMastitis".Translate()
+                : "MilkCum.RiskHasMastitisSide".Translate(sideLabel));
+        }
 
         float risk = EstimateRisk01(pawn, comp, lact);
         // 无因、无乳腺炎、风险≈0：不占悬停行预算
@@ -114,6 +119,27 @@ public static class MilkRiskTipHelper
         }
 
         return sb.ToString().TrimEnd();
+    }
+
+    /// <summary>炎侧短标签：左 / 右 / 左·右(2)…</summary>
+    public static string FormatInflamedSides(CompMilkCumMilkable comp)
+    {
+        if (comp?.MastitisInflamedSides == null || comp.MastitisInflamedSides.Count == 0) return null;
+        var parts = new List<string>();
+        foreach (string key in comp.MastitisInflamedSides)
+        {
+            if (string.IsNullOrEmpty(key)) continue;
+            bool left = key.EndsWith("_L");
+            string pool = BreastPoolExtensions.GetPoolKeyFromSideKey(key);
+            // 从 key 尾缀前的 _index 粗提对号（Chest_0_L → 0）
+            int pairNum = 0;
+            int u = pool.LastIndexOf('_');
+            if (u >= 0 && int.TryParse(pool.Substring(u + 1), out int idx))
+                pairNum = idx;
+            string side = left ? "MilkCum.PoolLeftBreast".Translate() : "MilkCum.PoolRightBreast".Translate();
+            parts.Add(pairNum > 0 ? side + " (" + (pairNum + 1) + ")" : side.ToString());
+        }
+        return parts.Count == 0 ? null : string.Join(" · ", parts);
     }
 
     public static string BuildAlertLine(Pawn p)

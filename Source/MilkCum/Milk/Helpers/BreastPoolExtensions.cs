@@ -141,41 +141,21 @@ public static class BreastPoolExtensions
         GetBreastCapacityFactors(pawn, out _, out float right);
         return right;
     }
-    /// <summary>左池/右池容量。仅计算层虚拟左右池：无 RJW 乳房 hediff 时不创建乳池，返回 0；关「RJW 乳房尺寸」时对称 0.5+0.5（有乳才建）。不调用 AddHediff/RemoveHediff。</summary>
+    /// <summary>左池/右池容量：与 GetBreastPoolEntries 同源（含不对称），按 IsLeft 汇总。</summary>
     private static void GetBreastCapacityFactors(Pawn pawn, out float leftFactor, out float rightFactor)
     {
         leftFactor = 0f;
         rightFactor = 0f;
         if (pawn == null) return;
-        var list = pawn.GetBreastList();
-        if (list == null || list.Count == 0) return;
         try
         {
-            if (!MilkCumSettings.rjwBreastSizeEnabled)
+            var entries = pawn.GetBreastPoolEntries();
+            if (entries == null || entries.Count == 0) return;
+            for (int i = 0; i < entries.Count; i++)
             {
-                // 文档：关尺寸 → 对称双池 0.5+0.5（每对）；多对则每对各 0.5
-                float total = 0.5f * list.Count(h => h?.def != null);
-                if (total <= 0f) return;
-                float geneCap = pawn.GetBreastCapacityMultiplierFromGenes();
-                leftFactor = total * geneCap;
-                rightFactor = total * geneCap;
-                return;
-            }
-            float coeff = MilkCumSettings.rjwBreastCapacityCoefficient;
-            float totalCap = 0f;
-            for (int i = 0; i < list.Count; i++)
-            {
-                var h = list[i];
-                if (h?.def == null) continue;
-                float sev = GetLactatingBreastSeverityVirtual(pawn, h);
-                totalCap += Mathf.Clamp(sev * coeff, 0f, 10f);
-            }
-            // 与 GetBreastPoolEntries 一致：有容量即计入，无 0.01 早退门槛
-            if (totalCap > 0f)
-            {
-                float geneCap = pawn.GetBreastCapacityMultiplierFromGenes();
-                leftFactor = totalCap * geneCap;
-                rightFactor = totalCap * geneCap;
+                var e = entries[i];
+                if (e.IsLeft) leftFactor += e.Capacity;
+                else rightFactor += e.Capacity;
             }
         }
         catch (System.Exception e)
@@ -216,6 +196,8 @@ public static class BreastPoolExtensions
             {
                 var h = list[i];
                 if (h?.def == null) continue;
+                var trait = MilkCum.RJW.RJWBreastTypeProfile.Get(h.def);
+                if (trait.ExcludeFromMilkPool) continue;
                 string partName = h.Part?.def?.defName;
                 string baseKey = !string.IsNullOrEmpty(partName) ? partName : h.def.defName;
                 string key = baseKey + "_" + i;
@@ -242,8 +224,15 @@ public static class BreastPoolExtensions
                     mult = fluid * sizeScale;
                 }
                 cap *= geneCap;
-                result.Add(new BreastPoolEntry(key + "_L", cap, mult, true, currentPair));
-                result.Add(new BreastPoolEntry(key + "_R", cap, mult, false, currentPair));
+                float leftW = 1f;
+                if (MilkCumSettings.enableBreastAsymmetry)
+                {
+                    int seed = h.loadID >= 0 ? h.loadID : unchecked(h.def.defName.GetHashCode() * 397 ^ i);
+                    leftW = BreastAsymmetryMath.LeftWeightFromSeed(seed);
+                }
+                BreastAsymmetryMath.SplitCapacity(cap, leftW, out float capL, out float capR);
+                result.Add(new BreastPoolEntry(key + "_L", capL, mult, true, currentPair, trait));
+                result.Add(new BreastPoolEntry(key + "_R", capR, mult, false, currentPair, trait));
                 currentPair++;
             }
         }
@@ -289,10 +278,24 @@ public static class BreastPoolExtensions
         return null;
     }
 
-    /// <summary>指定侧（sideKey，如 poolKey_L）的状态系数，用于流速与 UI 按「该乳房该侧」显示。</summary>
+    /// <summary>指定侧（sideKey，如 poolKey_L）的状态系数；有侧炎集合时仅罚命中侧。</summary>
     public static float GetConditionsForSide(this Pawn pawn, string sideKey)
     {
         if (pawn == null || string.IsNullOrEmpty(sideKey)) return 1f;
+        var milk = pawn.CompMilkCumMilkable();
+        if (milk != null)
+        {
+            milk.PruneMastitisInflamedSides();
+            if (milk.MastitisInflamedSides != null && milk.MastitisInflamedSides.Count > 0)
+            {
+                if (!milk.MastitisInflamedSides.Contains(sideKey)) return 1f;
+                if (MilkCumDefOf.MilkCum_Mastitis == null || pawn.health?.hediffSet == null) return 1f;
+                var h = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_Mastitis);
+                if (h == null) return 1f;
+                float penalty = h.Severity * 0.5f;
+                return Mathf.Clamp(1f - penalty, 0.5f, 1f);
+            }
+        }
         string poolKey = GetPoolKeyFromSideKey(sideKey);
         BodyPartRecord part = pawn.GetPartForPoolKey(poolKey);
         return pawn.GetMilkFlowMultiplierFromConditions(part);
@@ -470,7 +473,7 @@ public static class BreastPoolExtensions
         if (entries.Count == 0) return 1f;
         var e = entries.FirstOrDefault(x => x.Key == sideKey);
         if (string.IsNullOrEmpty(e.Key)) return 1f;
-        float stretch = e.Capacity * milkComp.GetAdaptationCapacityMultiplier() * PoolModelConstants.StretchCapFactor;
+        float stretch = e.Capacity * milkComp.GetAdaptationCapacityMultiplier() * e.StretchCapFactor;
         float fullE = milkComp.GetFullnessForKey(sideKey);
         return MilkCumSettings.enablePressureFactor
             ? MilkCumSettings.GetPressureFactor(fullE / Mathf.Max(0.001f, stretch))

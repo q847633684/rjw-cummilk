@@ -241,11 +241,109 @@ public class Widget_AdvancedSettings
     {
         SettingsUi.SectionHeader(list, "MilkCum.SectionModules", "MilkCum.SectionModulesDesc");
         SettingsUi.Checkbox(list, "MilkCum.EnablePressureFactor", ref MilkCumSettings.enablePressureFactor, "MilkCum.EnablePressureFactorDesc");
+        if (MilkCumSettings.enablePressureFactor)
+        {
+            float pc = MilkCumSettings.pressureFactorPc;
+            SettingsUi.Slider(list, "MilkCum.PressureFactorPc", ref pc, new FloatRange(0.3f, 1f), 0.01f,
+                "MilkCum.PressureFactorPcDesc", v => "MilkCum.PressureFactorPc".Translate(v.ToString("F2")));
+            MilkCumSettings.pressureFactorPc = pc;
+            float pb = MilkCumSettings.pressureFactorB;
+            SettingsUi.Slider(list, "MilkCum.PressureFactorB", ref pb, new FloatRange(1f, 12f), 0.5f,
+                "MilkCum.PressureFactorBDesc", v => "MilkCum.PressureFactorB".Translate(v.ToString("F1")));
+            MilkCumSettings.pressureFactorB = pb;
+            float pmin = MilkCumSettings.pressureFactorMin;
+            SettingsUi.Slider(list, "MilkCum.PressureFactorMin", ref pmin, new FloatRange(0f, 0.2f), 0.01f,
+                "MilkCum.PressureFactorMinDesc", v => "MilkCum.PressureFactorMin".Translate(v.ToString("F2")));
+            MilkCumSettings.pressureFactorMin = pmin;
+        }
         SettingsUi.Checkbox(list, "MilkCum.EnableLetdownReflex", ref MilkCumSettings.enableLetdownReflex, "MilkCum.EnableLetdownReflexDesc");
+        if (MilkCumSettings.enableLetdownReflex)
+        {
+            float decay = MilkCumSettings.letdownReflexDecayLambda;
+            SettingsUi.Slider(list, "MilkCum.LetdownReflexDecayLambda", ref decay, new FloatRange(0.005f, 0.1f), 0.005f,
+                "MilkCum.LetdownReflexDecayLambdaDesc", v => "MilkCum.LetdownReflexDecayLambda".Translate(v.ToString("F3")));
+            MilkCumSettings.letdownReflexDecayLambda = decay;
+            float dR = MilkCumSettings.letdownReflexStimulusDeltaR;
+            SettingsUi.Slider(list, "MilkCum.LetdownReflexStimulusDeltaR", ref dR, new FloatRange(0.1f, 1f), 0.05f,
+                "MilkCum.LetdownReflexStimulusDeltaRDesc", v => "MilkCum.LetdownReflexStimulusDeltaR".Translate(v.ToString("F2")));
+            MilkCumSettings.letdownReflexStimulusDeltaR = dR;
+            float rMin = MilkCumSettings.letdownReflexMin;
+            SettingsUi.Slider(list, "MilkCum.LetdownReflexMin", ref rMin, new FloatRange(0f, 0.5f), 0.05f,
+                "MilkCum.LetdownReflexMinDesc", v => "MilkCum.LetdownReflexMin".Translate(v.ToString("F2")));
+            MilkCumSettings.letdownReflexMin = rMin;
+            float boost = MilkCumSettings.letdownReflexBoostMultiplier;
+            SettingsUi.Slider(list, "MilkCum.LetdownReflexBoostMultiplier", ref boost, new FloatRange(1f, 3f), 0.1f,
+                "MilkCum.LetdownReflexBoostMultiplierDesc", v => "MilkCum.LetdownReflexBoostMultiplier".Translate(v.ToString("F1")));
+            MilkCumSettings.letdownReflexBoostMultiplier = boost;
+        }
         SettingsUi.Checkbox(list, "MilkCum.EnableInflammationModel", ref MilkCumSettings.enableInflammationModel, "MilkCum.EnableInflammationModelDesc");
+        if (MilkCumSettings.enableInflammationModel)
+        {
+            float a = MilkCumSettings.inflammationAlpha;
+            SettingsUi.Slider(list, "MilkCum.InflammationAlpha", ref a, new FloatRange(0f, 0.5f), 0.01f,
+                "MilkCum.InflammationAlphaDesc", v => "MilkCum.InflammationAlpha".Translate(v.ToString("F2")));
+            MilkCumSettings.inflammationAlpha = a;
+            float b = MilkCumSettings.inflammationBeta;
+            SettingsUi.Slider(list, "MilkCum.InflammationBeta", ref b, new FloatRange(0f, 0.5f), 0.01f,
+                "MilkCum.InflammationBetaDesc", v => "MilkCum.InflammationBeta".Translate(v.ToString("F2")));
+            MilkCumSettings.inflammationBeta = b;
+            float g = MilkCumSettings.inflammationGamma;
+            SettingsUi.Slider(list, "MilkCum.InflammationGamma", ref g, new FloatRange(0f, 0.5f), 0.01f,
+                "MilkCum.InflammationGammaDesc", v => "MilkCum.InflammationGamma".Translate(v.ToString("F2")));
+            MilkCumSettings.inflammationGamma = g;
+            float rho = MilkCumSettings.inflammationRho;
+            SettingsUi.Slider(list, "MilkCum.InflammationRho", ref rho, new FloatRange(0.01f, 0.2f), 0.01f,
+                "MilkCum.InflammationRhoDesc", v => "MilkCum.InflammationRho".Translate(v.ToString("F2")));
+            MilkCumSettings.inflammationRho = rho;
+            float crit = MilkCumSettings.inflammationCrit;
+            SettingsUi.Slider(list, "MilkCum.InflammationCrit", ref crit, new FloatRange(0.2f, 3f), 0.1f,
+                "MilkCum.InflammationCritDesc", v => "MilkCum.InflammationCrit".Translate(v.ToString("F1")));
+            MilkCumSettings.inflammationCrit = crit;
+            float eta = MilkCumSettings.lactationDecayInflammationEta;
+            SettingsUi.Slider(list, "MilkCum.LactationDecayInflammationEta", ref eta, new FloatRange(0f, 0.5f), 0.01f,
+                "MilkCum.LactationDecayInflammationEtaDesc", v => "MilkCum.LactationDecayInflammationEta".Translate(v.ToString("F2")));
+            MilkCumSettings.lactationDecayInflammationEta = eta;
+        }
         SettingsUi.Checkbox(list, "MilkCum.EnableTissueAdaptation", ref MilkCumSettings.enableTissueAdaptation, "MilkCum.EnableTissueAdaptationDesc");
+        if (MilkCumSettings.enableTissueAdaptation)
+        {
+            float th = MilkCumSettings.adaptationTheta;
+            SettingsUi.Slider(list, "MilkCum.AdaptationTheta", ref th, new FloatRange(0.0005f, 0.01f), 0.0005f,
+                "MilkCum.AdaptationThetaDesc", v => "MilkCum.AdaptationTheta".Translate(v.ToString("F4")));
+            MilkCumSettings.adaptationTheta = th;
+            float om = MilkCumSettings.adaptationOmega;
+            SettingsUi.Slider(list, "MilkCum.AdaptationOmega", ref om, new FloatRange(0.0002f, 0.005f), 0.0002f,
+                "MilkCum.AdaptationOmegaDesc", v => "MilkCum.AdaptationOmega".Translate(v.ToString("F4")));
+            MilkCumSettings.adaptationOmega = om;
+            float capR = MilkCumSettings.adaptationCapMaxRatio;
+            SettingsUi.Slider(list, "MilkCum.AdaptationCapMaxRatio", ref capR, new FloatRange(0.05f, 0.5f), 0.05f,
+                "MilkCum.AdaptationCapMaxRatioDesc", v => "MilkCum.AdaptationCapMaxRatio".Translate(v.ToStringPercent()));
+            MilkCumSettings.adaptationCapMaxRatio = capR;
+        }
         SettingsUi.Checkbox(list, "MilkCum.EnableMilkQuality", ref MilkCumSettings.enableMilkQuality, "MilkCum.EnableMilkQualityDesc");
+        if (MilkCumSettings.enableMilkQuality)
+        {
+            float w = MilkCumSettings.milkQualityInflammationWeight;
+            SettingsUi.Slider(list, "MilkCum.MilkQualityInflammationWeight", ref w, new FloatRange(0f, 2f), 0.05f,
+                "MilkCum.MilkQualityInflammationWeightDesc", v => "MilkCum.MilkQualityInflammationWeight".Translate(v.ToString("F2")));
+            MilkCumSettings.milkQualityInflammationWeight = w;
+            float prot = MilkCumSettings.milkQualityProtectionFactor;
+            SettingsUi.Slider(list, "MilkCum.MilkQualityProtectionFactor", ref prot, new FloatRange(0f, 1f), 0.05f,
+                "MilkCum.MilkQualityProtectionFactorDesc", v => "MilkCum.MilkQualityProtectionFactor".Translate(v.ToString("F2")));
+            MilkCumSettings.milkQualityProtectionFactor = prot;
+        }
         SettingsUi.Checkbox(list, "MilkCum.EnableToleranceDynamic", ref MilkCumSettings.enableToleranceDynamic, "MilkCum.EnableToleranceDynamicDesc");
+        if (MilkCumSettings.enableToleranceDynamic)
+        {
+            float mu = MilkCumSettings.toleranceDynamicMu;
+            SettingsUi.Slider(list, "MilkCum.ToleranceDynamicMu", ref mu, new FloatRange(0.005f, 0.1f), 0.005f,
+                "MilkCum.ToleranceDynamicMuDesc", v => "MilkCum.ToleranceDynamicMu".Translate(v.ToString("F3")));
+            MilkCumSettings.toleranceDynamicMu = mu;
+            float nu = MilkCumSettings.toleranceDynamicNu;
+            SettingsUi.Slider(list, "MilkCum.ToleranceDynamicNu", ref nu, new FloatRange(0.005f, 0.1f), 0.005f,
+                "MilkCum.ToleranceDynamicNuDesc", v => "MilkCum.ToleranceDynamicNu".Translate(v.ToString("F3")));
+            MilkCumSettings.toleranceDynamicNu = nu;
+        }
     }
 
     private void DrawDbhBlock(Listing_Standard list)
@@ -305,6 +403,23 @@ public class Widget_AdvancedSettings
         bool aiPreferHighFullnessTargets = MilkCumSettings.aiPreferHighFullnessTargets;
         SettingsUi.Checkbox(list, "MilkCum.AiPreferHighFullnessTargets", ref aiPreferHighFullnessTargets, "MilkCum.AiPreferHighFullnessTargetsDesc");
         MilkCumSettings.aiPreferHighFullnessTargets = aiPreferHighFullnessTargets;
+        SettingsUi.Checkbox(list, "MilkCum.EnableFullPoolLetter", ref MilkCumSettings.enableFullPoolLetter, "MilkCum.EnableFullPoolLetterDesc");
+        float workBase = MilkCumSettings.milkingWorkTotalBase;
+        SettingsUi.Slider(list, "MilkCum.MilkingWorkTotalBase", ref workBase, new FloatRange(100f, 1200f), 25f,
+            "MilkCum.MilkingWorkTotalBaseDesc", v => "MilkCum.MilkingWorkTotalBase".Translate(v.ToString("F0")));
+        MilkCumSettings.milkingWorkTotalBase = workBase;
+        float milkCapF = MilkCumSettings.milkingCapacityFactor;
+        SettingsUi.Slider(list, "MilkCum.MilkingCapacityFactor", ref milkCapF, new FloatRange(0f, 1f), 0.05f,
+            "MilkCum.MilkingCapacityFactorDesc", v => "MilkCum.MilkingCapacityFactor".Translate(v.ToString("F2")));
+        MilkCumSettings.milkingCapacityFactor = milkCapF;
+        float feedCapF = MilkCumSettings.breastfeedCapacityFactor;
+        SettingsUi.Slider(list, "MilkCum.BreastfeedCapacityFactor", ref feedCapF, new FloatRange(0f, 1f), 0.05f,
+            "MilkCum.BreastfeedCapacityFactorDesc", v => "MilkCum.BreastfeedCapacityFactor".Translate(v.ToString("F2")));
+        MilkCumSettings.breastfeedCapacityFactor = feedCapF;
+        float tolGain = MilkCumSettings.ProlactinToleranceGainPerDose;
+        SettingsUi.Slider(list, "MilkCum.ProlactinToleranceGainPerDose", ref tolGain, new FloatRange(0.01f, 0.15f), 0.002f,
+            "MilkCum.ProlactinToleranceGainPerDoseDesc", v => "MilkCum.ProlactinToleranceGainPerDose".Translate(v.ToString("F3")));
+        MilkCumSettings.ProlactinToleranceGainPerDose = tolGain;
     }
 
     private void DrawBreastPoolBlock(Listing_Standard list)
@@ -317,6 +432,7 @@ public class Widget_AdvancedSettings
         SettingsUi.Checkbox(list, "MilkCum.RjwBreastSize", ref MilkCumSettings.rjwBreastSizeEnabled, "MilkCum.RjwBreastSizeDesc");
         SettingsUi.Checkbox(list, "MilkCum.EnableRjwBreastVisualSync", ref MilkCumSettings.enableRjwBreastVisualSync, "MilkCum.EnableRjwBreastVisualSyncDesc",
             enabled: MilkCumSettings.rjwBreastSizeEnabled);
+        SettingsUi.Checkbox(list, "MilkCum.EnableBreastAsymmetry", ref MilkCumSettings.enableBreastAsymmetry, "MilkCum.EnableBreastAsymmetryDesc");
         float capCoeff = MilkCumSettings.rjwBreastCapacityCoefficient;
         SettingsUi.Slider(list, "MilkCum.RjwBreastCapacityCoefficient", ref capCoeff, new FloatRange(0.25f, 4f), 0.05f,
             "MilkCum.RjwBreastCapacityCoefficientDescLong", v => "MilkCum.RjwBreastCapacityCoefficient".Translate(v.ToString("F2")));

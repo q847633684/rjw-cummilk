@@ -1,18 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 独立左右乳 HediffDef，供 rjw-cummilk 按 defName 区分左/右池容量与流速。RJW 原版仅有一对“Breasts”时可通过兼容逻辑拆分为本 Def。 -->
+<!-- 健康页物化左右：非 SexPart 状态 Hediff，与虚拟 _L/_R 池同步。勿再做成 rjw SexPart。 -->
 <Defs>
-	<rjw.HediffDef_SexPart ParentName="NaturalPrivatePartBreast">
-		<defName>Breast_Left</defName>
+	<HediffDef>
+		<defName>MilkCum_BreastSideLeft</defName>
+		<hediffClass>MilkCum.Milk.Comps.Hediff_MilkCumBreastSide</hediffClass>
 		<label>left breast</label>
-		<labelNoun>left breast</labelNoun>
-		<description>Left breast. Used by MilkCum for independent left/right milk pool.</description>
+		<description>Lactation fill of the left breast. Virtual side for the milk pool—not a separate body part or sex part.</description>
+		<defaultLabelColor>(0.95,0.8,0.85)</defaultLabelColor>
 		<defaultBodyPart>Chest</defaultBodyPart>
-	</rjw.HediffDef_SexPart>
-	<rjw.HediffDef_SexPart ParentName="NaturalPrivatePartBreast">
-		<defName>Breast_Right</defName>
+		<isBad>false</isBad>
+		<initialSeverity>0.01</initialSeverity>
+		<maxSeverity>1.0</maxSeverity>
+		<tendable>false</tendable>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<label>dry</label>
+			</li>
+			<li>
+				<minSeverity>0.08</minSeverity>
+				<label>filling</label>
+			</li>
+			<li>
+				<minSeverity>0.55</minSeverity>
+				<label>full</label>
+			</li>
+			<li>
+				<minSeverity>0.82</minSeverity>
+				<label>stretched</label>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>MilkCum_BreastSideRight</defName>
+		<hediffClass>MilkCum.Milk.Comps.Hediff_MilkCumBreastSide</hediffClass>
 		<label>right breast</label>
-		<labelNoun>right breast</labelNoun>
-		<description>Right breast. Used by MilkCum for independent left/right milk pool.</description>
+		<description>Lactation fill of the right breast. Virtual side for the milk pool—not a separate body part or sex part.</description>
+		<defaultLabelColor>(0.95,0.8,0.85)</defaultLabelColor>
 		<defaultBodyPart>Chest</defaultBodyPart>
-	</rjw.HediffDef_SexPart>
+		<isBad>false</isBad>
+		<initialSeverity>0.01</initialSeverity>
+		<maxSeverity>1.0</maxSeverity>
+		<tendable>false</tendable>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<label>dry</label>
+			</li>
+			<li>
+				<minSeverity>0.08</minSeverity>
+				<label>filling</label>
+			</li>
+			<li>
+				<minSeverity>0.55</minSeverity>
+				<label>full</label>
+			</li>
+			<li>
+				<minSeverity>0.82</minSeverity>
+				<label>stretched</label>
+			</li>
+		</stages>
+	</HediffDef>
 </Defs>

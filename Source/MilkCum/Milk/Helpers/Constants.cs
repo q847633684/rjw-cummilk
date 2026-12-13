@@ -26,7 +26,7 @@ public static class PoolModelConstants
     /// <summary>吸收延迟：基准 tick 数（≈1 游戏小时）。实际延迟 = BaseAbsorptionDelayTicks × factor，factor = Lerp(1.5, 0.5, InverseLerp(0.25, 2, Clamp(BodyResourceGrowthSpeed, 0.25, 2)))，不做除法避免爆炸。见 记忆库/逻辑.md。</summary>
     public const int BaseAbsorptionDelayTicks = 2500;
 
-    /// <summary>满池撑大：单侧最大水位 = HalfPool × StretchCapFactor（规格：暂时允许超过基础容量）。</summary>
+    /// <summary>满池撑大默认倍率（自然胸）。实际按对读 <see cref="MilkCum.Milk.Data.BreastPoolEntry.StretchCapFactor"/>（Slime 1.5 等）。</summary>
     public const float StretchCapFactor = 1.2f;
     /// <summary>溢出污物：累计溢出量达到此阈值时生成 1 格地面污物（不扣水位）。0.10 配 filthNecessaryForOneUnit=12 → 溢出约 1.2 瓶最多回收 1 瓶（≈83%），防刷营养。</summary>
     public const float OverflowFilthThreshold = 0.10f;

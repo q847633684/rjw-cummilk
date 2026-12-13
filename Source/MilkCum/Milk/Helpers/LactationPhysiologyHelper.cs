@@ -383,7 +383,8 @@ public static class LactationPhysiologyHelper
         float pFill = milk.Fullness / stretch;
         float decayPerDay = LactationPhysiologyMath.HighPressureLustDecayPerDay(pFill);
         if (decayPerDay <= 0f) return;
-        RJWLustIntegration.AddSexNeed(p, -decayPerDay * days);
+        float lustMult = MilkCum.RJW.RJWBreastTypeProfile.AggregateLustCatalystMult(p.GetBreastPoolEntries());
+        RJWLustIntegration.AddSexNeed(p, -decayPerDay * days * Mathf.Max(0f, lustMult));
     }
 
     static float StressFlowMult(CompMilkCumMilkable milk) => Mathf.Lerp(1f, 0.55f, Mathf.Clamp01(milk.combatStress));

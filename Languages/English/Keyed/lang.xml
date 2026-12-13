@@ -56,7 +56,13 @@
     <MilkCum.LactatingEfficiencyMultiplier>Milking &amp; nursing yield multiplier: {0}</MilkCum.LactatingEfficiencyMultiplier>
     <MilkCum.LactatingEfficiencyMultiplierDesc>Flat multiplier for milk from one milking or one nursing/suckling (default 1.0). It does not stack with Lactating severity. Yield rate is driven by severity. Does not change how fast the pool fills.</MilkCum.LactatingEfficiencyMultiplierDesc>
     <MilkCum.ProducerRestrictionsColumnTip>Top: self hand/machine milking. Table: suckle, hand milk, machine milk, eat products (milk &amp; cum share eat). Different from "Can be fed" on the baby.</MilkCum.ProducerRestrictionsColumnTip>
-    <MilkCum.MilkFullnessColumnTip>Fullness vs base+adapted capacity; can exceed 100% while stretching (up to ~120%).</MilkCum.MilkFullnessColumnTip>
+    <MilkCum.MilkFullnessColumnTip>Fullness vs base+adapted capacity; can exceed 100% while stretching. Hover a cell for left/right when uneven.</MilkCum.MilkFullnessColumnTip>
+    <MilkCum.MilkFullnessColumnTipBody>Total fill: {0}</MilkCum.MilkFullnessColumnTipBody>
+    <MilkCum.MilkFullnessColumnTipSides>Left {0} · Right {1}</MilkCum.MilkFullnessColumnTipSides>
+    <MilkCum.MilkFullnessColumnTipMastitis>Mastitis side: {0}</MilkCum.MilkFullnessColumnTipMastitis>
+    <MilkCum.BreastSideTipNotLactating>Not lactating.</MilkCum.BreastSideTipNotLactating>
+    <MilkCum.BreastSideTipMastitisHere>Mastitis is affecting this side.</MilkCum.BreastSideTipMastitisHere>
+    <MilkCum.RiskHasMastitisSide>Has mastitis ({0})</MilkCum.RiskHasMastitisSide>
     <MilkCum.ProducerRestrictionsTitle>{0}'s restrictions</MilkCum.ProducerRestrictionsTitle>
     <MilkCum.WhoCanSuckleFromMe>Who can suckle my milk</MilkCum.WhoCanSuckleFromMe>
     <MilkCum.WhoCanSuckleFromMeDefault>First open pre-fills children and partner on suckle only; clearing does not auto-refill. Hand/machine/eat are never pre-filled. Candidates follow Settings → Breastfeed for suckle.</MilkCum.WhoCanSuckleFromMeDefault>
@@ -132,6 +138,58 @@
     <MilkCum.RjwBreastSizeDesc>When on: pool capacity uses resting RJW size (baseSize/BodySize) × coefficient; lactating adds virtual +0.15 (not capped at 1; SoftSqrt via √; Full uses Comp.FM — does not permanently rewrite Hediff). Flow size scaling is chosen below. When off: still requires breasts; each pair uses fixed 0.5+0.5 capacity and flow×1 (MilkAmount same).</MilkCum.RjwBreastSizeDesc>
     <MilkCum.EnableRjwBreastVisualSync>Engorgement syncs RJW breast visuals</MilkCum.EnableRjwBreastVisualSync>
     <MilkCum.EnableRjwBreastVisualSyncDesc>Uses reversible ForceSize from fill: 30–100% base → up to +0.10 severity; stretch to 120% → about +0.25–0.30. Capacity still reads baseSize. Turning off restores size. Default on.</MilkCum.EnableRjwBreastVisualSyncDesc>
+    <MilkCum.EnableBreastAsymmetry>Natural left/right breast asymmetry</MilkCum.EnableBreastAsymmetry>
+    <MilkCum.EnableBreastAsymmetryDesc>Splits each pair's capacity unevenly (about 85–115% left, right = 2−left) from a stable hediff seed. Total capacity unchanged. Realistic preset on; Simple/Ranch off. Health tab shows left/right status hediffs while lactating.</MilkCum.EnableBreastAsymmetryDesc>
+    <MilkCum.PressureFactorPc>Pressure midpoint {0}</MilkCum.PressureFactorPc>
+    <MilkCum.PressureFactorPcDesc>Logistic midpoint Pc for soft pressure suppression (higher = starts later).</MilkCum.PressureFactorPcDesc>
+    <MilkCum.PressureFactorB>Pressure steepness {0}</MilkCum.PressureFactorB>
+    <MilkCum.PressureFactorBDesc>Curve steepness k around the midpoint.</MilkCum.PressureFactorBDesc>
+    <MilkCum.PressureFactorMin>Pressure floor {0}</MilkCum.PressureFactorMin>
+    <MilkCum.PressureFactorMinDesc>Minimum production multiplier at full stretch; never zero.</MilkCum.PressureFactorMinDesc>
+    <MilkCum.LetdownReflexDecayLambda>Letdown decay λ {0}</MilkCum.LetdownReflexDecayLambda>
+    <MilkCum.LetdownReflexDecayLambdaDesc>Per-minute exponential decay of letdown reflex R.</MilkCum.LetdownReflexDecayLambdaDesc>
+    <MilkCum.LetdownReflexStimulusDeltaR>Letdown stimulus ΔR {0}</MilkCum.LetdownReflexStimulusDeltaR>
+    <MilkCum.LetdownReflexStimulusDeltaRDesc>R increase when milking or nursing a side.</MilkCum.LetdownReflexStimulusDeltaRDesc>
+    <MilkCum.LetdownReflexMin>Letdown floor {0}</MilkCum.LetdownReflexMin>
+    <MilkCum.LetdownReflexMinDesc>Minimum R when boost mode is off.</MilkCum.LetdownReflexMinDesc>
+    <MilkCum.LetdownReflexBoostMultiplier>Letdown boost ×{0}</MilkCum.LetdownReflexBoostMultiplier>
+    <MilkCum.LetdownReflexBoostMultiplierDesc>At R=1, inflow × this; at R=0, ×1.</MilkCum.LetdownReflexBoostMultiplierDesc>
+    <MilkCum.InflammationAlpha>Inflammation α {0}</MilkCum.InflammationAlpha>
+    <MilkCum.InflammationAlphaDesc>Full-pool pressure gain for inflammation I.</MilkCum.InflammationAlphaDesc>
+    <MilkCum.InflammationBeta>Inflammation β {0}</MilkCum.InflammationBeta>
+    <MilkCum.InflammationBetaDesc>Injury contribution to I.</MilkCum.InflammationBetaDesc>
+    <MilkCum.InflammationGamma>Inflammation γ {0}</MilkCum.InflammationGamma>
+    <MilkCum.InflammationGammaDesc>Hygiene contribution to I.</MilkCum.InflammationGammaDesc>
+    <MilkCum.InflammationRho>Inflammation ρ {0}</MilkCum.InflammationRho>
+    <MilkCum.InflammationRhoDesc>Natural recovery rate of I.</MilkCum.InflammationRhoDesc>
+    <MilkCum.InflammationCrit>Inflammation I_crit {0}</MilkCum.InflammationCrit>
+    <MilkCum.InflammationCritDesc>I above this triggers mastitis (before quality protection).</MilkCum.InflammationCritDesc>
+    <MilkCum.LactationDecayInflammationEta>U decay η {0}</MilkCum.LactationDecayInflammationEta>
+    <MilkCum.LactationDecayInflammationEtaDesc>Extra lactation reserve drain from inflammation.</MilkCum.LactationDecayInflammationEtaDesc>
+    <MilkCum.AdaptationTheta>Adapt expand θ {0}</MilkCum.AdaptationTheta>
+    <MilkCum.AdaptationThetaDesc>Capacity growth per day when over-full.</MilkCum.AdaptationThetaDesc>
+    <MilkCum.AdaptationOmega>Adapt shrink ω {0}</MilkCum.AdaptationOmega>
+    <MilkCum.AdaptationOmegaDesc>Capacity shrink per day when under-full.</MilkCum.AdaptationOmegaDesc>
+    <MilkCum.AdaptationCapMaxRatio>Adapt cap {0}</MilkCum.AdaptationCapMaxRatio>
+    <MilkCum.AdaptationCapMaxRatioDesc>Max added capacity as a fraction of base.</MilkCum.AdaptationCapMaxRatioDesc>
+    <MilkCum.MilkQualityInflammationWeight>Quality vs I weight {0}</MilkCum.MilkQualityInflammationWeight>
+    <MilkCum.MilkQualityInflammationWeightDesc>How strongly inflammation lowers milk quality.</MilkCum.MilkQualityInflammationWeightDesc>
+    <MilkCum.MilkQualityProtectionFactor>Quality mastitis shield {0}</MilkCum.MilkQualityProtectionFactor>
+    <MilkCum.MilkQualityProtectionFactorDesc>Higher quality raises effective I_crit.</MilkCum.MilkQualityProtectionFactorDesc>
+    <MilkCum.ToleranceDynamicMu>Tolerance μ {0}</MilkCum.ToleranceDynamicMu>
+    <MilkCum.ToleranceDynamicMuDesc>How fast effective tolerance E rises with prolactin severity.</MilkCum.ToleranceDynamicMuDesc>
+    <MilkCum.ToleranceDynamicNu>Tolerance ν {0}</MilkCum.ToleranceDynamicNu>
+    <MilkCum.ToleranceDynamicNuDesc>How fast E decays without stimulus.</MilkCum.ToleranceDynamicNuDesc>
+    <MilkCum.EnableFullPoolLetter>Full-pool reminder letter</MilkCum.EnableFullPoolLetter>
+    <MilkCum.EnableFullPoolLetterDesc>Letter after about one day continuously full. Default on.</MilkCum.EnableFullPoolLetterDesc>
+    <MilkCum.MilkingWorkTotalBase>Milking work base {0}</MilkCum.MilkingWorkTotalBase>
+    <MilkCum.MilkingWorkTotalBaseDesc>Base work ticks for a milking job before capacity/fullness modifiers.</MilkCum.MilkingWorkTotalBaseDesc>
+    <MilkCum.MilkingCapacityFactor>Milking capacity weight {0}</MilkCum.MilkingCapacityFactor>
+    <MilkCum.MilkingCapacityFactorDesc>How much larger pools lengthen milking jobs.</MilkCum.MilkingCapacityFactorDesc>
+    <MilkCum.BreastfeedCapacityFactor>Breastfeed capacity weight {0}</MilkCum.BreastfeedCapacityFactor>
+    <MilkCum.BreastfeedCapacityFactorDesc>How much larger pools lengthen nursing sessions.</MilkCum.BreastfeedCapacityFactorDesc>
+    <MilkCum.ProlactinToleranceGainPerDose>Tolerance per dose {0}</MilkCum.ProlactinToleranceGainPerDose>
+    <MilkCum.ProlactinToleranceGainPerDoseDesc>Chemical tolerance severity added per prolactin dose (before genes).</MilkCum.ProlactinToleranceGainPerDoseDesc>
     <MilkCum.EnableSexStretchMilkRelief>Sex relieves stretch milk</MilkCum.EnableSexStretchMilkRelief>
     <MilkCum.EnableSexStretchMilkReliefDesc>After sex, drain only per-side overflow above base capacity (not a full emptying). Raises letdown on drained sides; lactation quirks get a small Need_Sex satisfaction. Default on.</MilkCum.EnableSexStretchMilkReliefDesc>
     <MilkCum.BreastFlowSizeModeHeader>How breast size affects milk flow:</MilkCum.BreastFlowSizeModeHeader>
@@ -271,6 +329,18 @@
     <MilkCum.PoolBreastCompactMilk>Pool: {0} / {1} ({2}) · cap {3}</MilkCum.PoolBreastCompactMilk>
     <MilkCum.PoolBreastCompactFlow>Flow: {0} / day</MilkCum.PoolBreastCompactFlow>
     <MilkCum.PoolBreastCompactSide>{0}: {1} / {2} ({3}) · {4}/day</MilkCum.PoolBreastCompactSide>
+    <MilkCum.BreastTraitSummary>Breast traits: {0}</MilkCum.BreastTraitSummary>
+    <MilkCum.BreastTrait.ImmuneMastitis>mastitis immune</MilkCum.BreastTrait.ImmuneMastitis>
+    <MilkCum.BreastTrait.ImmuneClog>clog immune</MilkCum.BreastTrait.ImmuneClog>
+    <MilkCum.BreastTrait.ClogMult>clog ×{0}</MilkCum.BreastTrait.ClogMult>
+    <MilkCum.BreastTrait.NoEngorged>no engorgement pain</MilkCum.BreastTrait.NoEngorged>
+    <MilkCum.BreastTrait.AutoStop>auto-stop (no overflow filth)</MilkCum.BreastTrait.AutoStop>
+    <MilkCum.BreastTrait.Stretch>stretch {0}</MilkCum.BreastTrait.Stretch>
+    <MilkCum.BreastTrait.OverflowSens>leak ×{0}</MilkCum.BreastTrait.OverflowSens>
+    <MilkCum.BreastTrait.ReabsorbFull>100% reabsorb</MilkCum.BreastTrait.ReabsorbFull>
+    <MilkCum.BreastTrait.QualityRange>quality {0}–{1}</MilkCum.BreastTrait.QualityRange>
+    <MilkCum.BreastTrait.GatherSpeed>gather ×{0}</MilkCum.BreastTrait.GatherSpeed>
+    <MilkCum.BreastTrait.LustCatalyst>lust ×{0}</MilkCum.BreastTrait.LustCatalyst>
     <MilkCum.PoolBreastDevModeOnly>DevMode only</MilkCum.PoolBreastDevModeOnly>
     <MilkCum.MilkFlowBreastVolume>Breast volume</MilkCum.MilkFlowBreastVolume>
     <MilkCum.MilkFlowFactorLine>{0} ×{1}</MilkCum.MilkFlowFactorLine>

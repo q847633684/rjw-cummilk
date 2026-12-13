@@ -368,6 +368,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (milkingSpot != null)
             yieldFactor += milkingSpot.YieldOffset();
         yieldFactor *= LactationSocialHelper.GatherYieldAmbienceMult(pawn, milkingSpot);
+        yieldFactor *= MilkCum.RJW.RJWBreastTypeProfile.AggregateGatherSpeedMult(pawn.GetBreastPoolEntries());
         // AnimalGatherYield 仍封顶在扣掉的池量。产出倍率是与 Severity 无关的平坦倍率。
         float effectiveYield = Mathf.Min(drained, drained * Mathf.Max(0f, yieldFactor));
         effectiveYield *= MilkCumSettings.GetLactatingStackYieldMultiplier(pawn);
@@ -416,7 +417,10 @@ public partial class CompMilkCumMilkable : CompMilkable
             {
                 mastitis.Severity = Mathf.Max(0f, mastitis.Severity - 0.05f);
                 if (mastitis.Severity <= 0f)
+                {
                     pawnForMastitis.health.RemoveHediff(mastitis);
+                    ClearMastitisSides();
+                }
             }
         }
         // RJW Menstruation：挤奶推进乳头进度（替代对方旧 MilkModule）
@@ -430,6 +434,8 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (MilkCumDefOf.MilkCum_Mastitis == null || Pawn == null || !Pawn.IsLactating()) return;
         if (!MilkCumSettings.allowMastitis) return;
         if (!Pawn.RaceProps.Humanlike && !MilkCumSettings.allowAnimalMastitis) return;
+        var poolEntries = Pawn.GetBreastPoolEntries();
+        if (!MilkCum.RJW.RJWBreastTypeProfile.AggregateAnyMastitisSusceptible(poolEntries)) return;
         bool longFull = ticksFullPool >= 60000;
         float hygieneRisk = DubsBadHygieneCompat.GetHygieneRiskFactorForMastitis(Pawn);
         // MTB 路径门槛：仅简单乳腺炎触发用 ≥0.4；四层炎症 I 用连续 hygieneRisk，无此门槛
@@ -449,16 +455,21 @@ public partial class CompMilkCumMilkable : CompMilkable
         mtbDays *= Mathf.Max(0.01f, Pawn.GetMastitisMtbGeneMultiplier());
         mtbDays /= Mathf.Max(0.1f, MilkCum.RJW.RjwBondageHelper.LockedBraRiskMult(Pawn));
         if (!Rand.MTBEventOccurs(mtbDays, 60000f, 2000f)) return;
-        BodyPartRecord targetPart = PickMastitisPart();
+        if (!TryPickMastitisTarget(out BodyPartRecord targetPart, out string sideKey)) return;
         var existing = Pawn.health.hediffSet.hediffs.FirstOrDefault(h =>
-            h.def == MilkCumDefOf.MilkCum_Mastitis && (targetPart == null || h.Part == targetPart));
+            h.def == MilkCumDefOf.MilkCum_Mastitis && h.Part == targetPart);
         if (existing != null)
         {
+            // 已有炎：只抬 Severity，不把新侧并进罚流集合
             if (existing.Severity < 0.99f)
                 existing.Severity = Mathf.Min(1f, existing.Severity + 0.15f);
         }
         else
-            Pawn.health.AddHediff(MilkCumDefOf.MilkCum_Mastitis, targetPart ?? Pawn.GetBreastOrChestPart());
+        {
+            ClearMastitisSides();
+            MarkMastitisSide(sideKey);
+            Pawn.health.AddHediff(MilkCumDefOf.MilkCum_Mastitis, targetPart);
+        }
     }
 
     /// <summary>按侧分摊 Gathered 件数并各自盖章（与便携泵同口径）。见 记忆库/逻辑.md §12.10。</summary>
@@ -573,26 +584,38 @@ public partial class CompMilkCumMilkable : CompMilkable
         gatherAdaptBiasUntilTick = Find.TickManager.TicksGame + 6000;
     }
 
-    /// <summary>乳腺炎挂在当前最满乳对的 Part，使 Conditions 只罚该对。</summary>
-    public BodyPartRecord PickMastitisPart()
+    /// <summary>选当前最满、非免疫侧；不改炎侧集合（由调用方在新挂炎时 Clear+Mark）。</summary>
+    public bool TryPickMastitisTarget(out BodyPartRecord part, out string sideKey)
     {
+        part = null;
+        sideKey = null;
         var entries = Pawn.GetBreastPoolEntries();
         if (entries == null || entries.Count == 0)
-            return Pawn.GetBreastOrChestPart();
-        string bestKey = null;
+        {
+            part = Pawn.GetBreastOrChestPart();
+            return part != null;
+        }
         float bestFull = -1f;
         for (int i = 0; i < entries.Count; i++)
         {
+            if (entries[i].ImmuneToMastitis) continue;
             float f = GetFullnessForKey(entries[i].Key);
             if (f > bestFull)
             {
                 bestFull = f;
-                bestKey = entries[i].Key;
+                sideKey = entries[i].Key;
             }
         }
-        BodyPartRecord part = Pawn.GetPartForPoolKey(BreastPoolExtensions.GetPoolKeyFromSideKey(bestKey));
-        return part ?? Pawn.GetBreastOrChestPart();
+        if (string.IsNullOrEmpty(sideKey))
+            return false;
+        part = Pawn.GetPartForPoolKey(BreastPoolExtensions.GetPoolKeyFromSideKey(sideKey))
+            ?? Pawn.GetBreastOrChestPart();
+        return part != null;
     }
+
+    /// <summary>兼容入口：只选部位，不绑定侧炎。</summary>
+    public BodyPartRecord PickMastitisPart()
+        => TryPickMastitisTarget(out BodyPartRecord part, out _) ? part : null;
 
     /// <summary>Anomaly 可选：长期胀满且未治乳腺炎时，低概率挂诡秘压力 hediff 并发信。</summary>
     private void TryWeirdMilkPressureEvent()
