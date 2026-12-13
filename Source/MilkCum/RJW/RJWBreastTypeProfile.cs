@@ -97,9 +97,12 @@ public static class RJWBreastTypeProfile
             return Exact["SlimeBreasts"];
         if (BreastTraitKeywordMath.Matches(defName, "Demon"))
             return Exact["DemonBreasts"];
-        if (BreastTraitKeywordMath.Matches(defName, "MechBreast"))
+        if (BreastTraitKeywordMath.Matches(defName, "MechBreast")
+            || BreastTraitKeywordMath.Matches(defName, "MechanoidBreast")
+            || BreastTraitKeywordMath.Matches(defName, "MechanicalBreast"))
             return Exact["MechBreasts"];
-        if (BreastTraitKeywordMath.Matches(defName, "ResinBreast"))
+        if (BreastTraitKeywordMath.Matches(defName, "ResinBreast")
+            || BreastTraitKeywordMath.Matches(defName, "ResinousBreast"))
             return Exact["ResinBreasts"];
         return BreastTraitProfile.Natural;
     }

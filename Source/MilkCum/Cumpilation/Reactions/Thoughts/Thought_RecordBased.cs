@@ -1,7 +1,6 @@
 using RimWorld;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Verse;
@@ -36,16 +35,13 @@ public class Thought_Recordbased : Thought_Memory
     {
         if (pawn == null) return;
         ModLog.Debug($"Trying to add / update thought {this.def.defName} for {pawn}");
-        if(extension == null)
+        ThoughtDefExtension_StageFromConsumption ext = Extension;
+        if (ext == null)
         {
-            if (def.modExtensions.Count > 0) {
-                extension = def.modExtensions.Where(ext => ext is ThoughtDefExtension_StageFromConsumption).Cast<ThoughtDefExtension_StageFromConsumption>().FirstOrDefault();
-            }
-            if (extension == null)
-                ModLog.Debug($"Did not have a Extension for {this.GetType().FullName} ");
+            ModLog.Debug($"Did not have a Extension for {this.GetType().FullName} ");
+            return;
         }
-        if (Extension == null) return;
-        SetForcedStage(Extension.GetStageIndex(pawn));
+        SetForcedStage(ext.GetStageIndex(pawn));
     }
 
     public override void Init()

@@ -17,5 +17,12 @@ public class BreastTraitKeywordMathTests
         Assert.False(BreastTraitKeywordMath.Matches("DemonicBreasts", "Demon"));
         Assert.False(BreastTraitKeywordMath.Matches("Bionics", "Bionic"));
         Assert.False(BreastTraitKeywordMath.Matches("Academic", "Demon"));
+        Assert.False(BreastTraitKeywordMath.Matches("MechanoidBreasts", "MechBreast"));
+        Assert.True(BreastTraitKeywordMath.Matches("MechanoidBreasts", "MechanoidBreast"));
+        Assert.True(BreastTraitKeywordMath.Matches("MechanicalBreasts", "MechanicalBreast"));
+        Assert.False(BreastTraitKeywordMath.Matches("ResinousBreasts", "ResinBreast"));
+        Assert.True(BreastTraitKeywordMath.Matches("ResinousBreasts", "ResinousBreast"));
+        Assert.False(BreastTraitKeywordMath.Matches("MechArm", "MechBreast"));
+        Assert.False(BreastTraitKeywordMath.Matches("Resin", "ResinBreast"));
     }
 }
