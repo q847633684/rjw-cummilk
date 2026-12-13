@@ -91,6 +91,8 @@ internal partial class MilkCumSettings
         B(rjwSexAddsLactationBoost);
         F(rjwSexLactationBoostDeltaS);
         B(rjwSexBoostLetdown);
+        B(enableRjwBreastVisualSync);
+        B(enableSexStretchMilkRelief);
         B(enableCumMilkPhysiologyLoop);
         B(enableLactationSocial);
         B(allowEmergencyWetNursing);

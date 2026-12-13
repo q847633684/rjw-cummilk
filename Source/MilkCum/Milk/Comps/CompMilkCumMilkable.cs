@@ -103,6 +103,16 @@ public partial class CompMilkCumMilkable : CompMilkable
     /// <summary>挤奶后组织适应 θ 会话倍率（至 gatherAdaptBiasUntilTick）。</summary>
     float gatherAdaptThetaMult = 1f;
     int gatherAdaptBiasUntilTick = -1;
+    /// <summary>本模 ForceSize 过的乳房 id（入档，关开关/断奶只 Unforce 这些）。</summary>
+    internal HashSet<string> visualForcedBreastIds;
+    /// <summary>上次施加的视觉 Severity 增量（运行态防抖，不必入档）。</summary>
+    internal Dictionary<string, float> visualLastAppliedDelta;
+
+    internal void EnsureVisualSyncMaps()
+    {
+        visualForcedBreastIds ??= new HashSet<string>();
+        visualLastAppliedDelta ??= new Dictionary<string, float>();
+    }
 
     /// <summary>分娩触发泌乳的 tick；&lt;0 表示非产后初乳窗。</summary>
     public int lactationBirthTick = -1;
@@ -171,9 +181,12 @@ public partial class CompMilkCumMilkable : CompMilkable
         Scribe_Values.Look(ref nursingBondPoints, "MilkCum.NursingBondPoints", 0);
         Scribe_Values.Look(ref nursingBondPartnerId, "MilkCum.NursingBondPartnerId", -1);
         Scribe_Collections.Look(ref breastFullness, "MilkCum.BreastFullness", LookMode.Value, LookMode.Value);
+        Scribe_Collections.Look(ref visualForcedBreastIds, "MilkCum.VisualForcedBreastIds", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             breastFullness ??= new Dictionary<string, float>();
+            visualForcedBreastIds ??= new HashSet<string>();
+            visualLastAppliedDelta ??= new Dictionary<string, float>();
             // 胸部 Hediff 读档顺序不保证：有字典水位时再汇总；条目暂空则保留已 scribe 的 left/right
             SyncLeftRightFromBreastFullness();
         }
@@ -471,7 +484,13 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (p.IsHashIntervalTick(120, delta))
             UpdateHealthHediffs();
 
-        if (!active) return;
+        if (!active)
+        {
+            // 非殖民地 Active 仍可能泌乳（商队）；仅断奶或关开关时清 Force
+            if (!p.IsLactating() || !MilkCumSettings.enableRjwBreastVisualSync || !MilkCumSettings.rjwBreastSizeEnabled)
+                MilkCum.RJW.RJWBreastVisualSync.ClearOwnedForces(this, dirty: true);
+            return;
+        }
         // LOD：非当前地图每 300 tick 跑一次池，步进按实际间隔缩放，避免欠产。见 记忆库/要点.md
         bool onCurrentMap = p.MapHeld == null || p.MapHeld == Find.CurrentMap;
         if (onCurrentMap)

@@ -129,7 +129,11 @@
     <MilkCum.AnimalAdultFemaleAlwaysLactating>动物：成年雌性常乳</MilkCum.AnimalAdultFemaleAlwaysLactating>
     <MilkCum.MenuProlactinShow>菜单：催乳素→{0}</MilkCum.MenuProlactinShow>
     <MilkCum.RjwBreastSize>泌乳期增大 RJW 乳房</MilkCum.RjwBreastSize>
-    <MilkCum.RjwBreastSizeDesc>开启时：池容量按 RJW 乳房 Severity×系数；泌乳期虚拟 +0.15 Severity（容量始终含；SoftSqrt 仅经 √ 影响流速；Full 流速只用 Comp.FM；不写回 RJW Hediff）。尺寸如何影响流速见下方选项。关闭时：仍需有乳房；每对固定 0.5+0.5 容量与流速×1（挤奶上限同口径）。</MilkCum.RjwBreastSizeDesc>
+    <MilkCum.RjwBreastSizeDesc>开启时：池容量按静息尺寸（baseSize/BodySize）×系数；泌乳期虚拟 +0.15（不钳到 1；SoftSqrt 经 √；Full 用 Comp.FM；不永久改 Hediff）。尺寸如何影响流速见下方选项。关闭时：仍需有乳房；每对固定 0.5+0.5 容量与流速×1（挤奶上限同口径）。</MilkCum.RjwBreastSizeDesc>
+    <MilkCum.EnableRjwBreastVisualSync>涨奶同步 RJW 视觉胸围</MilkCum.EnableRjwBreastVisualSync>
+    <MilkCum.EnableRjwBreastVisualSyncDesc>用可逆 ForceSize：基础满度 30%～100% 渐涨至约 +0.10 Severity；撑大至 120% 再叠到约 +0.25～0.30。容量仍读 baseSize。关闭设置会还原。默认开。</MilkCum.EnableRjwBreastVisualSyncDesc>
+    <MilkCum.EnableSexStretchMilkRelief>性爱泄撑大余奶</MilkCum.EnableSexStretchMilkRelief>
+    <MilkCum.EnableSexStretchMilkReliefDesc>性爱后只按侧扣掉超出基础容量的撑大部分（不算完整排空）。抬被扣侧喷乳；恋乳癖好额外略满足 Need_Sex。默认开。</MilkCum.EnableSexStretchMilkReliefDesc>
     <MilkCum.BreastFlowSizeModeHeader>乳房尺寸如何影响流速：</MilkCum.BreastFlowSizeModeHeader>
     <MilkCum.BreastFlowSizeMode_SoftSqrt>写实（弱同比 √）：尺寸主要进容量；流速 = Def×partFluid × √(容量/标准)</MilkCum.BreastFlowSizeMode_SoftSqrt>
     <MilkCum.BreastFlowSizeMode_SoftSqrtDesc>更贴近生理：大胸多存奶，日涨速只略快。不使用已含尺寸的 RJW Comp.FluidMultiplier。默认。</MilkCum.BreastFlowSizeMode_SoftSqrtDesc>
@@ -145,7 +149,7 @@
     <MilkCum.BreastPoolParamsHint>容量、灌满时间、剩余天数由上方参数共同决定；详见 参数联动表 与 乳房容量模拟计算。</MilkCum.BreastPoolParamsHint>
     <MilkCum.BreastPoolParamsInToleranceHint>药物/分娩基准天数、容量与流速在「基础设置」页的乳房与池分区调节。</MilkCum.BreastPoolParamsInToleranceHint>
     <MilkCum.EnableCumMilkPhysiologyLoop>Cum × Milk 生理闭环</MilkCum.EnableCumMilkPhysiologyLoop>
-    <MilkCum.EnableCumMilkPhysiologyLoopDesc>开启时：Cumflation/精液制品吸收期短时微促产奶与喷乳；奶池长期高压经 RJW 性欲桥缓慢推高性需求。默认开。</MilkCum.EnableCumMilkPhysiologyLoopDesc>
+    <MilkCum.EnableCumMilkPhysiologyLoopDesc>开启时：Cumflation/精液制品吸收期短时微促产奶与喷乳；奶池长期高压经 RJW 性欲桥缓慢降低 Need_Sex（更易发情）。默认开。</MilkCum.EnableCumMilkPhysiologyLoopDesc>
     <MilkCum.EnableLactationSocial>泌乳社交与房间氛围</MilkCum.EnableLactationSocial>
     <MilkCum.EnableLactationSocialDesc>温馨/工业房间、伴侣陪护、紧急代哺、泌乳茶话、乳腺照护、哺乳依恋与泌乳主题崩溃。默认开。</MilkCum.EnableLactationSocialDesc>
     <MilkCum.AllowEmergencyWetNursing>允许紧急代哺</MilkCum.AllowEmergencyWetNursing>

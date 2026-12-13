@@ -315,6 +315,8 @@ public class Widget_AdvancedSettings
         GUI.color = Color.white;
         list.Gap(2f);
         SettingsUi.Checkbox(list, "MilkCum.RjwBreastSize", ref MilkCumSettings.rjwBreastSizeEnabled, "MilkCum.RjwBreastSizeDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableRjwBreastVisualSync", ref MilkCumSettings.enableRjwBreastVisualSync, "MilkCum.EnableRjwBreastVisualSyncDesc",
+            enabled: MilkCumSettings.rjwBreastSizeEnabled);
         float capCoeff = MilkCumSettings.rjwBreastCapacityCoefficient;
         SettingsUi.Slider(list, "MilkCum.RjwBreastCapacityCoefficient", ref capCoeff, new FloatRange(0.25f, 4f), 0.05f,
             "MilkCum.RjwBreastCapacityCoefficientDescLong", v => "MilkCum.RjwBreastCapacityCoefficient".Translate(v.ToString("F2")));
@@ -402,6 +404,7 @@ public class Widget_AdvancedSettings
         SettingsUi.Checkbox(list, "MilkCum.RjwLactatingInSexDesc", ref MilkCumSettings.rjwLactatingInSexDescriptionEnabled, "MilkCum.RjwLactatingInSexDescDesc");
         SettingsUi.Checkbox(list, "MilkCum.RjwSexBoostLetdown", ref MilkCumSettings.rjwSexBoostLetdown, "MilkCum.RjwSexBoostLetdownDesc",
             enabled: MilkCumSettings.enableLetdownReflex);
+        SettingsUi.Checkbox(list, "MilkCum.EnableSexStretchMilkRelief", ref MilkCumSettings.enableSexStretchMilkRelief, "MilkCum.EnableSexStretchMilkReliefDesc");
         SettingsUi.Checkbox(list, "MilkCum.RjwSexAddsLactationBoost", ref MilkCumSettings.rjwSexAddsLactationBoost, "MilkCum.RjwSexAddsLactationBoostDesc");
         if (MilkCumSettings.rjwSexAddsLactationBoost)
         {

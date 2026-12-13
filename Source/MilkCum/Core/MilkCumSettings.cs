@@ -72,6 +72,10 @@ internal partial class MilkCumSettings : ModSettings
     public static float rjwSexLactationBoostDeltaS = 0.15f;
     /// <summary>性行为结束后仅抬喷乳反射 R，不改 U 或 Severity；需同时开启 enableLetdownReflex。</summary>
     public static bool rjwSexBoostLetdown = false;
+    /// <summary>涨奶/撑大用 ForceSize 可逆同步 RJW 视觉胸围；容量仍读 baseSize。</summary>
+    public static bool enableRjwBreastVisualSync = true;
+    /// <summary>性爱结束后按侧泄掉撑大超出基础容量的部分（不刷新维持窗）。</summary>
+    public static bool enableSexStretchMilkRelief = true;
     /// <summary>是否允许动物走乳腺炎 MTB（默认关；人形始终受 allowMastitis 约束）。</summary>
     public static bool allowAnimalMastitis = false;
     /// <summary>可选联动总开关：Privacy Please 挤奶隐私 / Menstruation 流速 / Sexperience XP / Quirks / 温泉卫生。</summary>
@@ -264,6 +268,8 @@ internal partial class MilkCumSettings : ModSettings
         Scribe_Values.Look(ref rjwSexAddsLactationBoost, "MilkCum.RjwSexAddsLactationBoost", false);
         Scribe_Values.Look(ref rjwSexLactationBoostDeltaS, "MilkCum.RjwSexLactationBoostDeltaS", 0.15f);
         Scribe_Values.Look(ref rjwSexBoostLetdown, "MilkCum.RjwSexBoostLetdown", false);
+        Scribe_Values.Look(ref enableRjwBreastVisualSync, "MilkCum.EnableRjwBreastVisualSync", true);
+        Scribe_Values.Look(ref enableSexStretchMilkRelief, "MilkCum.EnableSexStretchMilkRelief", true);
         Scribe_Values.Look(ref allowAnimalMastitis, "MilkCum.AllowAnimalMastitis", false);
         Scribe_Values.Look(ref enableMilkingPrivacyBridge, "MilkCum.EnableMilkingPrivacyBridge", true);
         Scribe_Values.Look(ref enableMenstruationFlowBridge, "MilkCum.EnableMenstruationFlowBridge", true);
@@ -418,6 +424,8 @@ internal partial class MilkCumSettings : ModSettings
         rjwSexAddsLactationBoost = false;
         rjwSexLactationBoostDeltaS = 0.15f;
         rjwSexBoostLetdown = false;
+        enableRjwBreastVisualSync = true;
+        enableSexStretchMilkRelief = true;
         enableCumMilkPhysiologyLoop = true;
         enableLactationSocial = true;
         allowEmergencyWetNursing = true;
@@ -510,6 +518,8 @@ internal partial class MilkCumSettings : ModSettings
         enableToleranceDynamic = false;
         rjwSexBoostLetdown = false;
         rjwSexAddsLactationBoost = false;
+        enableRjwBreastVisualSync = true;
+        enableSexStretchMilkRelief = true;
         allowAnimalMastitis = false;
         mastitisBaseMtbDays = 30f;
         aiPreferHighFullnessTargets = true;
@@ -528,6 +538,8 @@ internal partial class MilkCumSettings : ModSettings
         enableToleranceDynamic = true;
         rjwSexBoostLetdown = true;
         rjwSexAddsLactationBoost = true;
+        enableRjwBreastVisualSync = true;
+        enableSexStretchMilkRelief = true;
         Cumpilation_EnableOscillationMechanics = true;
         Cumpilation_EnableOscillationMechanicsForAnimals = false;
         allowAnimalMastitis = false;
@@ -547,6 +559,8 @@ internal partial class MilkCumSettings : ModSettings
         enableToleranceDynamic = false;
         rjwSexBoostLetdown = false;
         rjwSexAddsLactationBoost = false;
+        enableRjwBreastVisualSync = true;
+        enableSexStretchMilkRelief = true;
         allowAnimalMastitis = true;
         aiPreferHighFullnessTargets = true;
         selectedPlaystylePreset = PlaystylePreset.Ranch;

@@ -88,9 +88,10 @@ public static class RJWLustIntegration
         }
     }
 
+    /// <summary>调整 Need_Sex：正=满足，负=加剧饥渴/发情（RJW：1 满足、0 饥渴）。</summary>
     public static void AddSexNeed(Pawn pawn, float amount)
     {
-        if (pawn?.needs == null || amount <= 0f) return;
+        if (pawn?.needs == null || amount == 0f) return;
         NeedDef sexDef = SexNeedDef;
         if (sexDef == null) return;
         Need need = pawn.needs.TryGetNeed(sexDef);

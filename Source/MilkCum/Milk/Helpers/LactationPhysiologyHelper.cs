@@ -377,11 +377,13 @@ public static class LactationPhysiologyHelper
 
     static void TickHighPressureLust(CompMilkCumMilkable milk, Pawn p, float days)
     {
+        // 胀满 → 加剧发情（降低 Need_Sex）；与哺乳满足（+）分开
         if (!MilkCumSettings.rjwLustFromNursingEnabled) return;
-        float maxF = Mathf.Max(0.01f, milk.maxFullness);
-        if (milk.Fullness / maxF <= 0.85f) return;
-        // 约每日 +0.04 性需求，按步进折算
-        RJWLustIntegration.AddSexNeed(p, 0.04f * days);
+        float stretch = Mathf.Max(0.01f, milk.GetStretchTotalCapacity());
+        float pFill = milk.Fullness / stretch;
+        float decayPerDay = LactationPhysiologyMath.HighPressureLustDecayPerDay(pFill);
+        if (decayPerDay <= 0f) return;
+        RJWLustIntegration.AddSexNeed(p, -decayPerDay * days);
     }
 
     static float StressFlowMult(CompMilkCumMilkable milk) => Mathf.Lerp(1f, 0.55f, Mathf.Clamp01(milk.combatStress));

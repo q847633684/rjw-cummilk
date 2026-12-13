@@ -129,7 +129,11 @@
     <MilkCum.AnimalAdultFemaleAlwaysLactating>Animals: adult females always lactating</MilkCum.AnimalAdultFemaleAlwaysLactating>
     <MilkCum.MenuProlactinShow>Menu: show give prolactin to {0}</MilkCum.MenuProlactinShow>
     <MilkCum.RjwBreastSize>Lactating enlarges RJW breasts</MilkCum.RjwBreastSize>
-    <MilkCum.RjwBreastSizeDesc>When on: pool capacity uses RJW breast Severity × coefficient; lactating adds a virtual +0.15 severity (capacity always; SoftSqrt flow via √ only; Full flow uses Comp.FM only — does not rewrite RJW Hediff). Flow size scaling is chosen below. When off: still requires breasts; each pair uses fixed 0.5+0.5 capacity and flow×1 (MilkAmount same).</MilkCum.RjwBreastSizeDesc>
+    <MilkCum.RjwBreastSizeDesc>When on: pool capacity uses resting RJW size (baseSize/BodySize) × coefficient; lactating adds virtual +0.15 (not capped at 1; SoftSqrt via √; Full uses Comp.FM — does not permanently rewrite Hediff). Flow size scaling is chosen below. When off: still requires breasts; each pair uses fixed 0.5+0.5 capacity and flow×1 (MilkAmount same).</MilkCum.RjwBreastSizeDesc>
+    <MilkCum.EnableRjwBreastVisualSync>Engorgement syncs RJW breast visuals</MilkCum.EnableRjwBreastVisualSync>
+    <MilkCum.EnableRjwBreastVisualSyncDesc>Uses reversible ForceSize from fill: 30–100% base → up to +0.10 severity; stretch to 120% → about +0.25–0.30. Capacity still reads baseSize. Turning off restores size. Default on.</MilkCum.EnableRjwBreastVisualSyncDesc>
+    <MilkCum.EnableSexStretchMilkRelief>Sex relieves stretch milk</MilkCum.EnableSexStretchMilkRelief>
+    <MilkCum.EnableSexStretchMilkReliefDesc>After sex, drain only per-side overflow above base capacity (not a full emptying). Raises letdown on drained sides; lactation quirks get a small Need_Sex satisfaction. Default on.</MilkCum.EnableSexStretchMilkReliefDesc>
     <MilkCum.BreastFlowSizeModeHeader>How breast size affects milk flow:</MilkCum.BreastFlowSizeModeHeader>
     <MilkCum.BreastFlowSizeMode_SoftSqrt>Realistic (soft √): size mainly grows capacity; flow uses Def×partFluid × √(cap/ref)</MilkCum.BreastFlowSizeMode_SoftSqrt>
     <MilkCum.BreastFlowSizeMode_SoftSqrtDesc>Closer to biology: larger breasts store more, but daily fill rate rises only gently. Does not use RJW Comp.FluidMultiplier (which already includes size). Default.</MilkCum.BreastFlowSizeMode_SoftSqrtDesc>
@@ -145,7 +149,7 @@
     <MilkCum.BreastPoolParamsHint>Capacity, fill time and remaining days are determined by the sliders above; see parameter table and breast capacity doc.</MilkCum.BreastPoolParamsHint>
     <MilkCum.BreastPoolParamsInToleranceHint>Drug/birth baseline days, capacity and flow are under the Basics tab (Breast &amp; pool section).</MilkCum.BreastPoolParamsInToleranceHint>
     <MilkCum.EnableCumMilkPhysiologyLoop>Cum × Milk physiology loop</MilkCum.EnableCumMilkPhysiologyLoop>
-    <MilkCum.EnableCumMilkPhysiologyLoopDesc>When on: Cumflation/cumstuffed briefly boosts milk flow and letdown; long high pool pressure slowly raises Need_Sex via RJW lust integration. Default on.</MilkCum.EnableCumMilkPhysiologyLoopDesc>
+    <MilkCum.EnableCumMilkPhysiologyLoopDesc>When on: Cumflation/cumstuffed briefly boosts milk flow and letdown; long high pool pressure slowly lowers Need_Sex (more horny) via RJW lust integration. Default on.</MilkCum.EnableCumMilkPhysiologyLoopDesc>
     <MilkCum.EnableLactationSocial>Lactation social &amp; room ambience</MilkCum.EnableLactationSocial>
     <MilkCum.EnableLactationSocialDesc>Cozy vs industrial rooms, partner comfort, emergency wet-nurse, lactating chat, breast care, nursing attachment, and lactation-distress breaks. Default on.</MilkCum.EnableLactationSocialDesc>
     <MilkCum.AllowEmergencyWetNursing>Allow emergency wet-nursing</MilkCum.AllowEmergencyWetNursing>

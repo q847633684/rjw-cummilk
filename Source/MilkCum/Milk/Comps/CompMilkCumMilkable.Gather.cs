@@ -98,6 +98,37 @@ public partial class CompMilkCumMilkable : CompMilkable
         return drained;
     }
 
+    /// <summary>
+    /// 性爱泄压：只扣各侧超出基础容量（条目 Capacity，不含撑大）的部分。
+    /// 不刷新维持窗（countAsEmptying 语义）；可抬喷乳。胸部锁则 0。
+    /// </summary>
+    public float DrainStretchOverflowOnly(List<string> drainedKeys = null)
+    {
+        if (Pawn == null) return 0f;
+        if (MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(Pawn)) return 0f;
+        breastFullness ??= new Dictionary<string, float>();
+        var entries = Pawn.GetBreastPoolEntries();
+        if (entries == null || entries.Count == 0) return 0f;
+        float adaptMult = GetAdaptationCapacityMultiplier(SumEntryCapacity(entries, 0f));
+        float drained = 0f;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            BreastPoolEntry e = entries[i];
+            if (string.IsNullOrEmpty(e.Key)) continue;
+            float cur = GetFullnessForKey(e.Key);
+            float baseCap = e.Capacity * adaptMult;
+            float overflow = Mathf.Max(0f, cur - baseCap);
+            if (overflow <= 1e-4f) continue;
+            breastFullness[e.Key] = cur - overflow;
+            RecordDrain(e.Key, overflow, drainedKeys, null);
+            drained += overflow;
+        }
+        if (drained <= 0f) return 0f;
+        SyncLeftRightFromBreastFullness(entries);
+        SyncBaseFullness();
+        return drained;
+    }
+
     /// <summary>同对（或单侧）按满度扣减；返回剩余未扣量。</summary>
     float DrainPairEntries(IReadOnlyList<BreastPoolEntry> list, float remaining, List<string> drainedKeys, Dictionary<string, float> drainedAmounts, bool recordSessionDrain = true)
     {

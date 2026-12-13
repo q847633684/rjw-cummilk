@@ -1,19 +1,22 @@
+using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
 using Verse;
 using Verse.AI;
 using UnityEngine;
+using MilkCum.Compat;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
 
 namespace MilkCum.RJW;
 
-/// <summary>哺乳后性行为额外满足 Need_Sex；泌乳期怀孕概率乘数；性互动中泌乳状态（Thought）。3.2：性交后可选增加少量泌乳池进水。</summary>
+/// <summary>哺乳后性行为额外满足 Need_Sex；泌乳期怀孕概率乘数；性互动中泌乳状态（Thought）。3.2：性交后可选增加少量泌乳池进水；撑大泄压。</summary>
 public static class RJWSexAndFertility
 {
     private const float SexSatisfactionBonusAfterNursing = 0.06f;
+    private const float SexStretchReliefQuirkSexNeed = 0.05f;
 
     /// <summary>3.2：性交后为泌乳者增加少量回乳储备 U（若设置开启）。不抬 Severity，默认关。</summary>
     public static void ApplyPostSexLactationBoost(Pawn pawn)
@@ -55,6 +58,31 @@ public static class RJWSexAndFertility
         RJWLustIntegration.AddSexNeed(pawn, SexSatisfactionBonusAfterNursing);
     }
 
+    /// <summary>性爱按侧泄撑大余量；不刷新维持窗；抬被扣侧 R；恋乳 quirk 额外满足。</summary>
+    public static void TrySexStretchRelief(Pawn pawn)
+    {
+        if (pawn == null || !MilkCumSettings.enableSexStretchMilkRelief) return;
+        if (!pawn.IsInLactatingState()) return;
+        var milk = pawn.TryGetComp<CompMilkCumMilkable>();
+        if (milk == null) return;
+        var drainedKeys = new List<string>(4);
+        float drained = milk.DrainStretchOverflowOnly(drainedKeys);
+        if (drained <= 1e-4f) return;
+        if (MilkCumSettings.enableLetdownReflex && drainedKeys.Count > 0)
+            pawn.LactatingHediffWithComps()?.OnGatheredLetdownByKeys(drainedKeys);
+        if (QuirksCompat.HasLactationQuirk(pawn))
+            RJWLustIntegration.AddSexNeed(pawn, SexStretchReliefQuirkSexNeed);
+    }
+
+    static void TryGainLactatingSexMemory(Pawn pawn)
+    {
+        if (pawn?.needs?.mood?.thoughts?.memories == null || !pawn.IsInLactatingState()) return;
+        if (MilkCumDefOf.MilkCum_HadSexWhileLactating == null) return;
+        Thought_Memory mem = (Thought_Memory)ThoughtMaker.MakeThought(MilkCumDefOf.MilkCum_HadSexWhileLactating);
+        mem.moodPowerFactor = QuirksCompat.MoodFactor(pawn, positive: true);
+        pawn.needs.mood.thoughts.memories.TryGainMemory(mem);
+    }
+
     internal static void ApplyForPair(Pawn initiator, Pawn partner)
     {
         if (initiator == null) return;
@@ -64,12 +92,12 @@ public static class RJWSexAndFertility
         if (partner != null) ApplyPostSexLactationBoost(partner);
         ApplyPostSexLetdownBoost(initiator);
         if (partner != null) ApplyPostSexLetdownBoost(partner);
-        if (MilkCumSettings.rjwLactatingInSexDescriptionEnabled && MilkCumDefOf.MilkCum_HadSexWhileLactating != null)
+        TrySexStretchRelief(initiator);
+        if (partner != null) TrySexStretchRelief(partner);
+        if (MilkCumSettings.rjwLactatingInSexDescriptionEnabled)
         {
-            if (initiator.needs?.mood?.thoughts?.memories != null && initiator.IsInLactatingState())
-                initiator.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_HadSexWhileLactating);
-            if (partner?.needs?.mood?.thoughts?.memories != null && partner.IsInLactatingState())
-                partner.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_HadSexWhileLactating);
+            TryGainLactatingSexMemory(initiator);
+            if (partner != null) TryGainLactatingSexMemory(partner);
         }
     }
 

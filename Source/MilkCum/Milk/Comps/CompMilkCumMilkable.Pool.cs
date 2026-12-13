@@ -331,6 +331,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         gatherCarryover = 0f;
         ResetSideWeaning();
         SyncBaseFullness();
+        MilkCum.RJW.RJWBreastVisualSync.ClearOwnedForces(this, dirty: true);
         // 胃扩容撤回后钳食量，避免 CurLevel 短暂超过新 MaxLevel
         if (Pawn?.needs?.food is Need_Food food && food.CurLevel > food.MaxLevel)
             food.CurLevel = food.MaxLevel;
@@ -495,6 +496,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         }
         HandleOverflow(overflowTotal);
         TrySendFullPoolLetter();
+        MilkCum.RJW.RJWBreastVisualSync.Sync(this);
     }
 
     void ClearNutritionSettleCache()

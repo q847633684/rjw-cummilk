@@ -86,13 +86,39 @@ public static class BreastPoolExtensions
     public static float ClampFluidMultiplier(float raw)
         => Mathf.Clamp(float.IsFinite(raw) ? raw : 1f, 0f, 3f);
 
-    /// <summary>读容量用的虚拟 Severity：泌乳期可 +0.15（不写回 Hediff）。见 RJWLactatingBreastSize。</summary>
+    /// <summary>
+    /// 静息 Severity = baseSize/BodySize（不读 ForceSize 后的 parent.Severity，避免视觉涨乳反馈进容量）。
+    /// </summary>
+    public static float GetRestingBreastSeverity(Hediff breastHediff)
+    {
+        if (breastHediff == null) return 0f;
+        try
+        {
+            if (breastHediff is ISexPartHediff isp)
+            {
+                var comp = isp.GetPartComp();
+                Pawn p = breastHediff.pawn;
+                if (comp != null && p != null)
+                {
+                    float body = Mathf.Max(0.01f, p.BodySize);
+                    return Mathf.Max(0f, comp.baseSize / body);
+                }
+            }
+        }
+        catch (System.Exception e)
+        {
+            Log.WarningOnce($"[MilkCum] GetRestingBreastSeverity failed: {e.Message}", 0x4D434607);
+        }
+        return breastHediff.Severity;
+    }
+
+    /// <summary>读容量用的虚拟 Severity：静息 + 泌乳期 +0.15（不写回 Hediff；不钳到 1，允许 Enormous+）。见 RJWLactatingBreastSize。</summary>
     public static float GetLactatingBreastSeverityVirtual(Pawn pawn, Hediff breastHediff)
     {
         if (breastHediff == null) return 0f;
-        float sev = breastHediff.Severity;
+        float sev = GetRestingBreastSeverity(breastHediff);
         if (MilkCum.RJW.RJWLactatingBreastSizeGameComponent.ShouldApplyVirtualBonus(pawn))
-            sev = Mathf.Min(1f, sev + MilkCum.RJW.RJWLactatingBreastSizeGameComponent.LactatingSeverityBonus);
+            sev += MilkCum.RJW.RJWLactatingBreastSizeGameComponent.LactatingSeverityBonus;
         return sev;
     }
 

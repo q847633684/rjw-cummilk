@@ -101,4 +101,25 @@ public class LactationPhysiologyMathTests
         Assert.Equal(0.85f, LactationPhysiologyMath.WeaningFactorAfterRecovery(0.80f, false), precision: 4);
         Assert.Equal(1f, LactationPhysiologyMath.WeaningFactorAfterRecovery(0.98f, false), precision: 4);
     }
+
+    [Fact]
+    public void BreastVisualSeverityDelta_TwoSegments()
+    {
+        Assert.Equal(0f, LactationPhysiologyMath.BreastVisualSeverityDelta(0.29f), precision: 4);
+        Assert.Equal(0f, LactationPhysiologyMath.BreastVisualSeverityDelta(0.30f), precision: 4);
+        Assert.InRange(LactationPhysiologyMath.BreastVisualSeverityDelta(0.65f), 0.04f, 0.06f);
+        Assert.Equal(0.10f, LactationPhysiologyMath.BreastVisualSeverityDelta(1.0f), precision: 4);
+        Assert.InRange(LactationPhysiologyMath.BreastVisualSeverityDelta(1.1f), 0.18f, 0.20f);
+        Assert.Equal(0.28f, LactationPhysiologyMath.BreastVisualSeverityDelta(1.2f), precision: 4);
+    }
+
+    [Fact]
+    public void HighPressureLustDecay_Gradient()
+    {
+        Assert.Equal(0f, LactationPhysiologyMath.HighPressureLustDecayPerDay(0.49f), precision: 4);
+        Assert.Equal(0f, LactationPhysiologyMath.HighPressureLustDecayPerDay(0.5f), precision: 4);
+        Assert.InRange(LactationPhysiologyMath.HighPressureLustDecayPerDay(0.75f), 0.025f, 0.035f);
+        Assert.Equal(0.06f, LactationPhysiologyMath.HighPressureLustDecayPerDay(1.0f), precision: 4);
+        Assert.Equal(0.06f, LactationPhysiologyMath.HighPressureLustDecayPerDay(1.2f), precision: 4);
+    }
 }

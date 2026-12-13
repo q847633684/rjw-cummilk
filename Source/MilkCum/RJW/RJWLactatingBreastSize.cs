@@ -5,13 +5,12 @@ using Verse;
 namespace MilkCum.RJW;
 
 /// <summary>
-/// 泌乳期乳房「变大」改为虚拟容量加成，不写回 RJW Hediff.Severity（避免与 HediffComp_SexPart 抢字段）。
+/// 泌乳期容量虚拟 +0.15（读 baseSize，不写回 Severity）。视觉涨乳见 <see cref="RJWBreastVisualSync"/>。
 /// 实际乘数见 <see cref="BreastPoolExtensions.GetLactatingBreastSeverityVirtual"/>。
-/// 原版 Game.FillComponents 会自动实例化 GameComponent 子类，无需再 Harmony 挂 FinalizeInit。
 /// </summary>
 public class RJWLactatingBreastSizeGameComponent : GameComponent
 {
-    /// <summary>与旧版「Severity +0.15」同量级的虚拟抬升（钳到 1 前加在读容量用的 severity 上）。</summary>
+    /// <summary>泌乳期读容量用的虚拟 Severity 抬升（加在静息 baseSize/BodySize 上，不钳到 1）。</summary>
     public const float LactatingSeverityBonus = 0.15f;
 
     public RJWLactatingBreastSizeGameComponent(Game game) : base() { }
