@@ -73,6 +73,7 @@ public static class DualMilkStoreMath
 
         float poolNut = poolFullness * perUnit;
         SplitProportional(want, charge, poolNut, out chargeTake, out float poolNutTake);
-        poolTake = perUnit > Epsilon ? poolNutTake / perUnit : 0f;
+        // 非 2 的幂 perUnit 时除法可能 1e-7 级超界，钳回库存
+        poolTake = perUnit > Epsilon ? Mathf.Min(poolFullness, poolNutTake / perUnit) : 0f;
     }
 }

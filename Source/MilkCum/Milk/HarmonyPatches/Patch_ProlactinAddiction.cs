@@ -94,7 +94,9 @@ public static class ProlactinAddictionPatch
                 float deltaU = MilkCumSettings.ComputeDoseReserveDays(
                     pawn, rawSeverity, tBefore, ignoreTolerance, dose.BaselineReserveDays);
                 lactComp.ApplyExistingDose(rawSeverity, deltaU, dose);
-                WorldComponent_MilkCumAbsorptionDelay.ApplyProlactinMoodEffects(pawn, rawSeverity, dose.HighMoodSeverityThreshold);
+                // 兴奋门槛按合并后 Lactating.Severity，与延迟队列同批 rawSum 口径一致
+                WorldComponent_MilkCumAbsorptionDelay.ApplyProlactinMoodEffects(
+                    pawn, lactComp.parent.Severity, dose.HighMoodSeverityThreshold, dose.MarksDrugInduced);
                 return;
             }
 
@@ -116,7 +118,9 @@ public static class ProlactinAddictionPatch
                 var comp = reapply?.TryGetComp<HediffComp_MilkCumLactating>();
                 if (comp != null)
                     comp.ApplySettledDose(rawSeverity, deltaU, newlyCreated: !comp.ReserveInitialized, dose);
-                WorldComponent_MilkCumAbsorptionDelay.ApplyProlactinMoodEffects(pawn, rawSeverity, dose.HighMoodSeverityThreshold);
+                float moodSeverity = comp?.parent?.Severity ?? rawSeverity;
+                WorldComponent_MilkCumAbsorptionDelay.ApplyProlactinMoodEffects(
+                    pawn, moodSeverity, dose.HighMoodSeverityThreshold, dose.MarksDrugInduced);
             }
         }
         finally

@@ -59,4 +59,13 @@ public class DualMilkStoreMathTests
         float nut = DualMilkStoreMath.TotalNutrition(0.1f, poolFullness: 0.9f, perUnit: 0.05f, nonFood: true);
         Assert.Equal(1f, nut, precision: 5);
     }
+
+    [Fact]
+    public void SplitDrain_Food_PoolTakeNeverExceedsFullness()
+    {
+        DualMilkStoreMath.SplitDrain(10f, charge: 0f, poolFullness: 0.01f, perUnit: 0.85f, nonFood: false,
+            out float c, out float p);
+        Assert.Equal(0f, c, precision: 5);
+        Assert.True(p <= 0.01f + DualMilkStoreMath.Epsilon);
+    }
 }

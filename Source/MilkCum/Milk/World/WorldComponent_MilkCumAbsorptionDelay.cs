@@ -160,7 +160,9 @@ public class WorldComponent_MilkCumAbsorptionDelay : WorldComponent
         var lactComp = hediff?.TryGetComp<HediffComp_MilkCumLactating>();
         if (lactComp == null) return;
         lactComp.ApplySettledDose(rawSum, deltaU, newlyCreated: !existed, flags);
-        ApplyProlactinMoodEffects(pawn, rawSum, flags.HighMoodSeverityThreshold);
+        // 兴奋门槛用合并后 Severity（与补药路径一致）；同批 rawSum 写入后通常相等，有并发挂上时以 parent 为准
+        ApplyProlactinMoodEffects(
+            pawn, lactComp.parent.Severity, flags.HighMoodSeverityThreshold, flags.MarksDrugInduced);
         if (flags.MarksDrugInduced
             && MilkCumDefOf.MilkCum_FirstLactationDrug != null
             && pawn.needs?.mood?.thoughts?.memories != null
@@ -168,11 +170,17 @@ public class WorldComponent_MilkCumAbsorptionDelay : WorldComponent
             pawn.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_FirstLactationDrug);
     }
 
-    /// <summary>药物生效后的心情：愉悦记忆 + 达到门槛时兴奋 hediff。</summary>
-    public static void ApplyProlactinMoodEffects(Pawn pawn, float severity, float highMoodSeverityThreshold = 2f)
+    /// <summary>药物生效后的心情：marksDrugInduced 时愉悦记忆；severity 达门槛时兴奋 hediff（severity 应为合并后总严重度）。</summary>
+    public static void ApplyProlactinMoodEffects(
+        Pawn pawn,
+        float severity,
+        float highMoodSeverityThreshold = 2f,
+        bool marksDrugInduced = true)
     {
         if (pawn == null) return;
-        if (pawn.needs?.mood?.thoughts?.memories != null && MilkCumDefOf.MilkCum_Prolactin_Joy != null)
+        if (marksDrugInduced
+            && pawn.needs?.mood?.thoughts?.memories != null
+            && MilkCumDefOf.MilkCum_Prolactin_Joy != null)
             pawn.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_Prolactin_Joy);
         if (highMoodSeverityThreshold > 0f
             && severity + 1e-4f >= highMoodSeverityThreshold
