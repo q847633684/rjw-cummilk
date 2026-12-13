@@ -18,8 +18,7 @@ public static class BreastPoolExtensions
 {
     #region Milk
     /// <summary>
-    /// 统一乳房流体倍率：优先 Comp.FluidMultiplier（含 severity/部位运行时），否则 Def.fluidMultiplier。
-    /// 钳制 0.1～3，供双池流速与产量口径一致。
+    /// RJW 完整 FluidMultiplier（已含 Severity/BodySize/年龄/partFluid）。仅 FullFluidMultiplier 模式用。
     /// </summary>
     public static float GetEffectiveBreastFluidMultiplier(Hediff breastHediff)
     {
@@ -42,9 +41,45 @@ public static class BreastPoolExtensions
         return 1f;
     }
 
-    /// <summary>其它 mod 可能把 FluidMultiplier 打到 ≤0 或极大；钳住避免流速/产奶量归零或爆炸。</summary>
+    /// <summary>
+    /// SoftSqrt 模式：不含尺寸的流体基倍 = Def.fluidMultiplier × partFluidMultiplier。
+    /// 尺寸只经 √(cap/ref) 弱同比进入流速。
+    /// </summary>
+    public static float GetSizeIndependentBreastFluidBase(Hediff breastHediff)
+    {
+        if (breastHediff == null) return 1f;
+        float defFm = 1f;
+        float partFm = 1f;
+        try
+        {
+            if (breastHediff.def is HediffDef_SexPart d)
+                defFm = d.fluidMultiplier;
+            if (breastHediff is ISexPartHediff isp)
+            {
+                var comp = isp.GetPartComp();
+                // ≥0：含故意为 0；&lt;0（RJW 未初始化 -1）仍当 1，与 Full 读真实 partFluid 对齐
+                if (comp != null && comp.partFluidMultiplier >= 0f)
+                    partFm = comp.partFluidMultiplier;
+            }
+        }
+        catch (System.Exception e)
+        {
+            Log.WarningOnce($"[MilkCum] GetSizeIndependentBreastFluidBase failed: {e.Message}", 0x4D434605);
+        }
+        return ClampFluidMultiplier(defFm * partFm);
+    }
+
+    /// <summary>按设置模式取流速用的流体分量（SoftSqrt 时尚不含 √；Full 则为完整 FM）。</summary>
+    public static float GetBreastFlowFluidComponent(Hediff breastHediff)
+    {
+        if (MilkCumSettings.breastFlowSizeMode == BreastFlowSizeMode.FullFluidMultiplier)
+            return GetEffectiveBreastFluidMultiplier(breastHediff);
+        return GetSizeIndependentBreastFluidBase(breastHediff);
+    }
+
+    /// <summary>非有限→1；上限 3。下限允许 0（RJW Hydraulic 等 Def.fluidMultiplier=0 表示无流体），勿再抬成 0.1。</summary>
     public static float ClampFluidMultiplier(float raw)
-        => Mathf.Clamp(float.IsFinite(raw) ? raw : 1f, 0.1f, 3f);
+        => Mathf.Clamp(float.IsFinite(raw) ? raw : 1f, 0f, 3f);
 
     /// <summary>读容量用的虚拟 Severity：泌乳期可 +0.15（不写回 Hediff）。见 RJWLactatingBreastSize。</summary>
     public static float GetLactatingBreastSeverityVirtual(Pawn pawn, Hediff breastHediff)
@@ -159,7 +194,7 @@ public static class BreastPoolExtensions
                 {
                     float sev = GetLactatingBreastSeverityVirtual(pawn, h);
                     cap = Mathf.Clamp(sev * coeff, 0f, 10f);
-                    fluid = GetEffectiveBreastFluidMultiplier(h);
+                    fluid = GetBreastFlowFluidComponent(h);
                 }
                 else
                 {
@@ -167,11 +202,15 @@ public static class BreastPoolExtensions
                     cap = 0.5f;
                     fluid = 1f;
                 }
-                // sizeScale 用基因前基础容量（容量基因与流速分离）；容量本身再乘 geneCap，与 GetBreastCapacityFactors / maxFullness 对齐
-                float ratio = Mathf.Max(0f, cap / refCap);
-                float sizeScale = Mathf.Clamp(Mathf.Sqrt(ratio), PoolModelConstants.BreastSizeFlowScaleMin, PoolModelConstants.BreastSizeFlowScaleMax);
+                // SoftSqrt：尺寸只经 √ 弱同比；FullFluidMultiplier：FM 已含尺寸，不再乘 √
+                float mult = fluid;
+                if (useRjwSize && MilkCumSettings.breastFlowSizeMode == BreastFlowSizeMode.SoftSqrt)
+                {
+                    float ratio = Mathf.Max(0f, cap / refCap);
+                    float sizeScale = Mathf.Clamp(Mathf.Sqrt(ratio), PoolModelConstants.BreastSizeFlowScaleMin, PoolModelConstants.BreastSizeFlowScaleMax);
+                    mult = fluid * sizeScale;
+                }
                 cap *= geneCap;
-                float mult = fluid * sizeScale;
                 result.Add(new BreastPoolEntry(key + "_L", cap, mult, true, currentPair));
                 result.Add(new BreastPoolEntry(key + "_R", cap, mult, false, currentPair));
                 currentPair++;

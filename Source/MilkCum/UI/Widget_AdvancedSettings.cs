@@ -154,6 +154,30 @@ public class Widget_AdvancedSettings
         list.Gap(1f);
     }
 
+    static void DrawBreastFlowSizeModeRadios(Listing_Standard list)
+    {
+        GUI.color = Color.gray;
+        list.Label("MilkCum.BreastFlowSizeModeHeader".Translate());
+        GUI.color = Color.white;
+        list.Gap(2f);
+        DrawBreastFlowSizeModeRadio(list, BreastFlowSizeMode.SoftSqrt,
+            "MilkCum.BreastFlowSizeMode_SoftSqrt", "MilkCum.BreastFlowSizeMode_SoftSqrtDesc");
+        DrawBreastFlowSizeModeRadio(list, BreastFlowSizeMode.FullFluidMultiplier,
+            "MilkCum.BreastFlowSizeMode_FullFluidMultiplier", "MilkCum.BreastFlowSizeMode_FullFluidMultiplierDesc");
+        list.Gap(2f);
+    }
+
+    static void DrawBreastFlowSizeModeRadio(Listing_Standard list, BreastFlowSizeMode option, string labelKey, string tipKey)
+    {
+        Rect r = list.GetRect(SettingsUi.Row);
+        bool on = MilkCumSettings.breastFlowSizeMode == option;
+        bool clicked = Widgets.RadioButtonLabeled(r, labelKey.Translate(), on);
+        TooltipHandler.TipRegion(r, tipKey.Translate());
+        if (clicked && !on)
+            MilkCumSettings.breastFlowSizeMode = option;
+        list.Gap(1f);
+    }
+
     private static void DrawIdentityMenuBlock(Listing_Standard list)
     {
         SettingsUi.SectionHeader(list, "MilkCum.SubTab.IdentityAndMenu", "MilkCum.SectionDesc_IdentityAndMenu");
@@ -295,6 +319,7 @@ public class Widget_AdvancedSettings
         SettingsUi.Slider(list, "MilkCum.RjwBreastCapacityCoefficient", ref capCoeff, new FloatRange(0.25f, 4f), 0.05f,
             "MilkCum.RjwBreastCapacityCoefficientDescLong", v => "MilkCum.RjwBreastCapacityCoefficient".Translate(v.ToString("F2")));
         MilkCumSettings.rjwBreastCapacityCoefficient = capCoeff;
+        DrawBreastFlowSizeModeRadios(list);
         float defaultFlowMultiplierForHumanlike = MilkCumSettings.defaultFlowMultiplierForHumanlike;
         SettingsUi.Slider(list, "MilkCum.DefaultFlowMultiplierForHumanlike", ref defaultFlowMultiplierForHumanlike, new FloatRange(0.25f, 2f), 0.05f,
             "MilkCum.DefaultFlowMultiplierForHumanlikeDescLong", v => "MilkCum.DefaultFlowMultiplierForHumanlike".Translate(v.ToString("F2")));

@@ -129,7 +129,12 @@
     <MilkCum.AnimalAdultFemaleAlwaysLactating>Animals: adult females always lactating</MilkCum.AnimalAdultFemaleAlwaysLactating>
     <MilkCum.MenuProlactinShow>Menu: show give prolactin to {0}</MilkCum.MenuProlactinShow>
     <MilkCum.RjwBreastSize>Lactating enlarges RJW breasts</MilkCum.RjwBreastSize>
-    <MilkCum.RjwBreastSizeDesc>When on: pool capacity/flow use RJW breast Severity × coefficient and Comp fluid multiplier; lactating adds a virtual +0.15 severity for capacity only (does not rewrite RJW Hediff). When off: still requires breasts, but each pair uses a fixed 0.5+0.5 symmetric dual pool.</MilkCum.RjwBreastSizeDesc>
+    <MilkCum.RjwBreastSizeDesc>When on: pool capacity uses RJW breast Severity × coefficient; lactating adds a virtual +0.15 severity for capacity only (does not rewrite RJW Hediff). Flow size scaling is chosen below. When off: still requires breasts, but each pair uses a fixed 0.5+0.5 symmetric dual pool.</MilkCum.RjwBreastSizeDesc>
+    <MilkCum.BreastFlowSizeModeHeader>How breast size affects milk flow:</MilkCum.BreastFlowSizeModeHeader>
+    <MilkCum.BreastFlowSizeMode_SoftSqrt>Realistic (soft √): size mainly grows capacity; flow uses Def×partFluid × √(cap/ref)</MilkCum.BreastFlowSizeMode_SoftSqrt>
+    <MilkCum.BreastFlowSizeMode_SoftSqrtDesc>Closer to biology: larger breasts store more, but daily fill rate rises only gently. Does not use RJW Comp.FluidMultiplier (which already includes size). Default.</MilkCum.BreastFlowSizeMode_SoftSqrtDesc>
+    <MilkCum.BreastFlowSizeMode_FullFluidMultiplier>Gameplay (full FluidMultiplier): flow = Comp.FluidMultiplier; no extra √</MilkCum.BreastFlowSizeMode_FullFluidMultiplier>
+    <MilkCum.BreastFlowSizeMode_FullFluidMultiplierDesc>Follows RJW's fluid formula (already includes Severity, body size, age, partFluid). Larger breasts fill faster on a steeper curve. Do not also apply √ — that would double-count size.</MilkCum.BreastFlowSizeMode_FullFluidMultiplierDesc>
     <MilkCum.RjwBreastCapacityCoefficient>Breast capacity coefficient: {0}</MilkCum.RjwBreastCapacityCoefficient>
     <MilkCum.RjwBreastCapacityCoefficientDescLong>Left/right pool capacity = RJW breast Severity × this value; total capacity = left + right. Higher = larger pool, longer to fill; default 1.5 with Severity 0.50+0.15 ≈ 0.975 bottles per side (~1.95 total). See Docs.</MilkCum.RjwBreastCapacityCoefficientDescLong>
     <MilkCum.DefaultFlowMultiplierForHumanlikeDescLong>Global multiplier for milk flow (pool units/day). With capacity and baseline days, determines fill time. Default 1 ≈ BaseDrive 0.5 → about 1 bottle/day for both sides.</MilkCum.DefaultFlowMultiplierForHumanlikeDescLong>

@@ -10,6 +10,15 @@ using Verse;
 
 namespace MilkCum.Core;
 
+/// <summary>乳房尺寸如何进入池流速（容量始终用 Severity×系数）。</summary>
+public enum BreastFlowSizeMode : byte
+{
+    /// <summary>写实：Def.fluidMultiplier×partFluid × √(cap/ref)；尺寸主要进容量。</summary>
+    SoftSqrt = 0,
+    /// <summary>玩法：直接用 Comp.FluidMultiplier（RJW 已含尺寸），不再乘 √。</summary>
+    FullFluidMultiplier = 1,
+}
+
 internal partial class MilkCumSettings : ModSettings
 {
 
@@ -49,6 +58,8 @@ internal partial class MilkCumSettings : ModSettings
     public static bool rjwBreastSizeEnabled = true;
     /// <summary>乳房容量系数：左右乳容量 = RJW Severity × 本系数；默认 1.5（标准 0.50+0.15 → 单侧约 0.975 瓶）。</summary>
     public static float rjwBreastCapacityCoefficient = 1.5f;
+    /// <summary>尺寸→流速：默认 SoftSqrt（写实）；FullFluidMultiplier 跟 RJW 全量 FM。</summary>
+    public static BreastFlowSizeMode breastFlowSizeMode = BreastFlowSizeMode.SoftSqrt;
     public static bool rjwLustFromNursingEnabled = true;
     public static bool rjwSexNeedLactatingBonusEnabled = true;
     public static bool rjwSexSatisfactionAfterNursingEnabled = true;
@@ -244,6 +255,7 @@ internal partial class MilkCumSettings : ModSettings
         Scribe_Values.Look(ref lactatingGainCapModPercent, "MilkCum.LactatingGainCapModPercent", 0.10f);
         Scribe_Values.Look(ref rjwBreastSizeEnabled, "MilkCum.RjwBreastSizeEnabled", true);
         Scribe_Values.Look(ref rjwBreastCapacityCoefficient, "MilkCum.RjwBreastCapacityCoefficient", 1.5f);
+        Scribe_Values.Look(ref breastFlowSizeMode, "MilkCum.BreastFlowSizeMode", BreastFlowSizeMode.SoftSqrt);
         Scribe_Values.Look(ref rjwLustFromNursingEnabled, "MilkCum.RjwLustFromNursingEnabled", true);
         Scribe_Values.Look(ref rjwSexNeedLactatingBonusEnabled, "MilkCum.RjwSexNeedLactatingBonusEnabled", true);
         Scribe_Values.Look(ref rjwSexSatisfactionAfterNursingEnabled, "MilkCum.RjwSexSatisfactionAfterNursingEnabled", true);
@@ -394,6 +406,7 @@ internal partial class MilkCumSettings : ModSettings
         lactatingGainCapModPercent = 0.10f;
         rjwBreastSizeEnabled = true;
         rjwBreastCapacityCoefficient = 1.5f;
+        breastFlowSizeMode = BreastFlowSizeMode.SoftSqrt;
         defaultFlowMultiplierForHumanlike = 1f;
         baselineMilkDurationDays = 7f;
         birthInducedMilkDurationDays = 10f;

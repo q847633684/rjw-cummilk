@@ -129,7 +129,12 @@
     <MilkCum.AnimalAdultFemaleAlwaysLactating>动物：成年雌性常乳</MilkCum.AnimalAdultFemaleAlwaysLactating>
     <MilkCum.MenuProlactinShow>菜单：催乳素→{0}</MilkCum.MenuProlactinShow>
     <MilkCum.RjwBreastSize>泌乳期增大 RJW 乳房</MilkCum.RjwBreastSize>
-    <MilkCum.RjwBreastSizeDesc>开启时：池容量/流速按 RJW 乳房 Severity×系数与 Comp 流体倍率；泌乳期仅对容量虚拟 +0.15 Severity（不写回 RJW Hediff）。关闭时：仍需有乳房，但每对固定 0.5+0.5 对称双池。</MilkCum.RjwBreastSizeDesc>
+    <MilkCum.RjwBreastSizeDesc>开启时：池容量按 RJW 乳房 Severity×系数；泌乳期仅对容量虚拟 +0.15 Severity（不写回 RJW Hediff）。尺寸如何影响流速见下方选项。关闭时：仍需有乳房，但每对固定 0.5+0.5 对称双池。</MilkCum.RjwBreastSizeDesc>
+    <MilkCum.BreastFlowSizeModeHeader>乳房尺寸如何影响流速：</MilkCum.BreastFlowSizeModeHeader>
+    <MilkCum.BreastFlowSizeMode_SoftSqrt>写实（弱同比 √）：尺寸主要进容量；流速 = Def×partFluid × √(容量/标准)</MilkCum.BreastFlowSizeMode_SoftSqrt>
+    <MilkCum.BreastFlowSizeMode_SoftSqrtDesc>更贴近生理：大胸多存奶，日涨速只略快。不使用已含尺寸的 RJW Comp.FluidMultiplier。默认。</MilkCum.BreastFlowSizeMode_SoftSqrtDesc>
+    <MilkCum.BreastFlowSizeMode_FullFluidMultiplier>玩法（完整 FluidMultiplier）：流速 = Comp.FluidMultiplier，不再乘 √</MilkCum.BreastFlowSizeMode_FullFluidMultiplier>
+    <MilkCum.BreastFlowSizeMode_FullFluidMultiplierDesc>跟随 RJW 流体公式（已含 Severity、体型、年龄、partFluid）。大胸涨得更陡。不要再乘 √，否则尺寸会算两遍。</MilkCum.BreastFlowSizeMode_FullFluidMultiplierDesc>
     <MilkCum.RjwBreastCapacityCoefficient>乳房容量系数：{0}</MilkCum.RjwBreastCapacityCoefficient>
     <MilkCum.RjwBreastCapacityCoefficientDescLong>左/右池容量 = RJW 乳房 Severity × 本系数；总容量 = 左+右。系数越大池越大，灌满需时越长；默认 1.5 时 Severity 0.50+0.15 ≈ 单侧 0.975 瓶（双侧约 1.95）。详见 Docs/乳房容量模拟计算.md。</MilkCum.RjwBreastCapacityCoefficientDescLong>
     <MilkCum.DefaultFlowMultiplierForHumanlikeDescLong>产奶流速（池单位/天）的全局倍率；与容量系数、基准天数一起决定灌满时间。默认 1 ≈ BaseDrive 0.5 → 双侧约 1 瓶/天。</MilkCum.DefaultFlowMultiplierForHumanlikeDescLong>

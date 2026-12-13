@@ -10,7 +10,10 @@ using Verse;
 
 namespace MilkCum.RJW;
 
-/// <summary>RJW 乳房 FluidMultiplier 乘入挤奶量；Fluid.consumable 可覆盖奶 Def（基因/异种优先）。</summary>
+/// <summary>
+/// 挤奶上限乘乳房流体分量：SoftSqrt 用 Def×partFluid（不含尺寸）；
+/// FullFluidMultiplier 用完整 Comp.FluidMultiplier。Fluid.consumable 可覆盖奶 Def。
+/// </summary>
 [HarmonyPatch]
 public static class Patch_ExtensionHelper_MilkAmount
 {
@@ -21,14 +24,30 @@ public static class Patch_ExtensionHelper_MilkAmount
         IEnumerable<ISexPartHediff> breasts = BreastsOf(pawn);
         if (breasts.EnumerableNullOrEmpty()) return;
 
+        // 关尺寸：与池 fluid=1 对齐，每对贡献 1，不吃 FM；不挂流体为零警报
+        if (!MilkCumSettings.rjwBreastSizeEnabled)
+        {
+            int pairs = 0;
+            foreach (var b in breasts)
+                if (b != null) pairs++;
+            if (pairs <= 0) return;
+            Alert_FluidMultiplier.Culprits.Remove(pawn);
+            __result *= pairs;
+            return;
+        }
+
         float multiplier = 0f;
         float rawSum = 0f;
         int n = 0;
+        bool fullFm = MilkCumSettings.breastFlowSizeMode == BreastFlowSizeMode.FullFluidMultiplier;
         foreach (var b in breasts)
         {
-            float m = b?.GetPartComp()?.FluidMultiplier ?? 0f;
+            Hediff hed = b as Hediff;
+            float m = fullFm
+                ? (b?.GetPartComp()?.FluidMultiplier ?? 0f)
+                : BreastPoolExtensions.GetSizeIndependentBreastFluidBase(hed);
             rawSum += m;
-            multiplier += Mathf.Clamp(m, 0.1f, 3f);
+            multiplier += BreastPoolExtensions.ClampFluidMultiplier(m);
             n++;
         }
         if (n <= 0) return;
