@@ -7,7 +7,6 @@
 		<label>left breast</label>
 		<description>Lactation fill of the left breast. Virtual side for the milk pool—not a separate body part or sex part.</description>
 		<defaultLabelColor>(0.95,0.8,0.85)</defaultLabelColor>
-		<defaultBodyPart>Chest</defaultBodyPart>
 		<isBad>false</isBad>
 		<initialSeverity>0.01</initialSeverity>
 		<maxSeverity>1.0</maxSeverity>
@@ -37,7 +36,6 @@
 		<label>right breast</label>
 		<description>Lactation fill of the right breast. Virtual side for the milk pool—not a separate body part or sex part.</description>
 		<defaultLabelColor>(0.95,0.8,0.85)</defaultLabelColor>
-		<defaultBodyPart>Chest</defaultBodyPart>
 		<isBad>false</isBad>
 		<initialSeverity>0.01</initialSeverity>
 		<maxSeverity>1.0</maxSeverity>

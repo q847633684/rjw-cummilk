@@ -195,7 +195,8 @@
         <description>A short-acting nasal spray that triggers milk ejection without raising prolactin tolerance or inducing lactation on its own.</description>
         <techLevel>Industrial</techLevel>
         <graphicData>
-            <texPath>Things/Item/Ingestible/MilkCum_Prolactin</texPath>
+            <texPath>Things/Item/Ingestible/MilkCum_OxytocinSpray</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
             <MarketValue>45</MarketValue>
