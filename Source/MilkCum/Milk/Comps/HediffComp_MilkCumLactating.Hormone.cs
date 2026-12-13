@@ -25,14 +25,43 @@ public partial class HediffComp_MilkCumLactating
     float severityBeforeLastMerge;
     float uBeforeLastMerge;
     bool drugInducedLactation;
+    bool drugLactationApplyBurden;
+    /// <summary>本轮药物泌乳记下的增益幅度；&lt;0 表示尚未按药写入，读设置。</summary>
+    float drugLactationGainCapModPercent = -1f;
 
     public bool DrugInducedLactation => drugInducedLactation;
+    /// <summary>药物诱发且本剂允许时挂负担；与 marksDrugInduced 独立存档。</summary>
+    public bool DrugLactationApplyBurden => drugLactationApplyBurden;
 
-    public void MarkDrugInducedLactation() => drugInducedLactation = true;
+    /// <summary>当前药物泌乳增益幅度（已按药取最大并夹紧）；无药记录时回退设置。</summary>
+    public float ResolvedDrugLactationGainCapModPercent()
+    {
+        float pct = drugLactationGainCapModPercent >= 0f
+            ? drugLactationGainCapModPercent
+            : MilkCumSettings.lactatingGainCapModPercent;
+        return Mathf.Clamp(pct, 0f, 0.20f);
+    }
+
+    public void MarkDrugInducedLactation() => NotifyDrugDoseFlags(marksDrugInduced: true, appliesBurden: true);
+
+    /// <summary>按药扩展写入诱发/负担/增益；marks=false 不改已有状态。增益取各剂最大值。</summary>
+    public void NotifyDrugDoseFlags(bool marksDrugInduced, bool appliesBurden, float gainCapModPercent = -1f)
+    {
+        if (!marksDrugInduced) return;
+        drugInducedLactation = true;
+        if (appliesBurden)
+            drugLactationApplyBurden = true;
+        if (gainCapModPercent >= 0f)
+            drugLactationGainCapModPercent = Mathf.Max(
+                drugLactationGainCapModPercent < 0f ? 0f : drugLactationGainCapModPercent,
+                gainCapModPercent);
+    }
 
     public void ClearDrugInducedLactation()
     {
         drugInducedLactation = false;
+        drugLactationApplyBurden = false;
+        drugLactationGainCapModPercent = -1f;
         drugLactationAccumulatedTicks = 0;
     }
 
@@ -156,7 +185,13 @@ public partial class HediffComp_MilkCumLactating
     }
 
     /// <summary>新挂上或延迟生效的一剂：写入 Severity 与 U。已在泌乳时叠加。</summary>
-    public void ApplySettledDose(float intendedSeverity, float deltaU, bool newlyCreated)
+    public void ApplySettledDose(
+        float intendedSeverity,
+        float deltaU,
+        bool newlyCreated,
+        bool marksDrugInduced = true,
+        bool appliesBurden = true,
+        float gainCapModPercent = -1f)
     {
         if (parent == null) return;
         float intended = Mathf.Max(0f, intendedSeverity);
@@ -182,11 +217,16 @@ public partial class HediffComp_MilkCumLactating
             lastEffectiveEmptyTick = Find.TickManager.TicksGame;
         if (parent.Severity > LactationHormoneMath.SeverityCap)
             parent.Severity = LactationHormoneMath.SeverityCap;
-        MarkDrugInducedLactation();
+        NotifyDrugDoseFlags(marksDrugInduced, appliesBurden, gainCapModPercent);
     }
 
     /// <summary>已在泌乳时的补药：Severity 用服药前剂量严重度，U 只加一次，且不低于补药前。</summary>
-    public void ApplyExistingDose(float intendedSeverity, float deltaU)
+    public void ApplyExistingDose(
+        float intendedSeverity,
+        float deltaU,
+        bool marksDrugInduced = true,
+        bool appliesBurden = true,
+        float gainCapModPercent = -1f)
     {
         if (parent == null) return;
         EnsureReserveInitialized();
@@ -207,7 +247,7 @@ public partial class HediffComp_MilkCumLactating
         lastGrantedReserve = weaningReserveDays;
         grantRestoreAvailable = true;
         reserveInitialized = true;
-        MarkDrugInducedLactation();
+        NotifyDrugDoseFlags(marksDrugInduced, appliesBurden, gainCapModPercent);
     }
 
     void TickHormoneLayer()
@@ -281,6 +321,9 @@ public partial class HediffComp_MilkCumLactating
         Scribe_Collections.Look(ref drainAccumTicks, "MilkCum.DrainAccumTicks", LookMode.Value);
         Scribe_Collections.Look(ref drainAccumAmounts, "MilkCum.DrainAccumAmounts", LookMode.Value);
         Scribe_Values.Look(ref drugInducedLactation, "MilkCum.DrugInducedLactation", false);
+        // 缺键默认 true：与「药物诱发即挂负担」同口径
+        Scribe_Values.Look(ref drugLactationApplyBurden, "MilkCum.DrugLactationApplyBurden", true);
+        Scribe_Values.Look(ref drugLactationGainCapModPercent, "MilkCum.DrugLactationGainCapModPercent", -1f);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             if (weaningReserveDays <= 0f)

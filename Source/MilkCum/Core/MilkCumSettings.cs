@@ -496,12 +496,18 @@ internal partial class MilkCumSettings : ModSettings
         return Mathf.Max(0f, lactatingEfficiencyMultiplierPerStack);
     }
 
-    /// <summary>一剂写入的回乳储备。有耐受字段时乘 E_tol；豁免时按 1。</summary>
-    internal static float ComputeDoseReserveDays(Pawn pawn, float rawSeverity, float toleranceBefore, bool ignoreTolerance)
+    /// <summary>一剂写入的回乳储备。有耐受字段时乘 E_tol；豁免时按 1。baselineOverride&gt;0 时覆盖全局/药默认。</summary>
+    internal static float ComputeDoseReserveDays(
+        Pawn pawn,
+        float rawSeverity,
+        float toleranceBefore,
+        bool ignoreTolerance,
+        float baselineOverride = -1f)
     {
+        float baseline = baselineOverride > 0f ? baselineOverride : baselineMilkDurationDays;
         float tol = ignoreTolerance ? 1f : GetProlactinToleranceFactor(toleranceBefore);
         float race = GetRaceDrugDeltaSMultiplier(pawn);
-        return MilkCum.Milk.Data.LactationHormoneMath.DoseReserveDays(baselineMilkDurationDays, rawSeverity, tol, race);
+        return MilkCum.Milk.Data.LactationHormoneMath.DoseReserveDays(baseline, rawSeverity, tol, race);
     }
 
     /// <summary>玩法预设公共主干：先把管辖字段全部写回默认，再由各预设覆盖差异。</summary>

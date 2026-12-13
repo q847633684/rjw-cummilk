@@ -2,6 +2,7 @@ using System.Reflection;
 using HarmonyLib;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Defs;
 using MilkCum.Milk.Helpers;
 using MilkCum.Milk.World;
 using RimWorld;
@@ -96,35 +97,51 @@ public static class ProlactinAddictionPatch
                 foreach (var c in hediff.comps)
                     if (c is HediffComp_MilkCumLactating lc) { lactComp = lc; break; }
             bool ignoreTolerance = giveHediff.toleranceChemical == null;
+            var drugExt = MilkCumLactatingDrugExtension.Get(ingested?.def);
+            float baselineDays = drugExt?.ResolvedBaseline(MilkCumSettings.baselineMilkDurationDays)
+                ?? MilkCumSettings.baselineMilkDurationDays;
+            bool marksInduced = drugExt?.marksDrugInduced ?? true;
+            bool appliesBurden = drugExt?.appliesDrugLactationBurden ?? true;
+            float highMoodTh = drugExt?.ResolvedHighMoodThreshold() ?? 2f;
+            float gainPct = drugExt?.ResolvedLactatingGainCapModPercent(MilkCumSettings.lactatingGainCapModPercent)
+                ?? MilkCumSettings.lactatingGainCapModPercent;
+            bool skipDelay = drugExt?.skipAbsorptionDelay ?? false;
+            float delayFactor = drugExt?.ResolvedAbsorptionDelayFactor() ?? 1f;
+
             if (lactComp != null && lactComp.ConsumeExistedBeforeIngest())
             {
-                float deltaU = MilkCumSettings.ComputeDoseReserveDays(pawn, rawSeverity, tBefore, ignoreTolerance);
-                lactComp.ApplyExistingDose(rawSeverity, deltaU);
-                WorldComponent_MilkCumAbsorptionDelay.ApplyProlactinMoodEffects(pawn, rawSeverity);
+                float deltaU = MilkCumSettings.ComputeDoseReserveDays(pawn, rawSeverity, tBefore, ignoreTolerance, baselineDays);
+                lactComp.ApplyExistingDose(rawSeverity, deltaU, marksInduced, appliesBurden, gainPct);
+                WorldComponent_MilkCumAbsorptionDelay.ApplyProlactinMoodEffects(pawn, rawSeverity, highMoodTh);
                 return;
             }
 
-            // 吸收延迟：先移除刚加的 Lactating，到点时再挂并写入 Severity 与 U。
+            // 吸收延迟：先移除刚加的 Lactating，到点时再挂并写入 Severity 与 U（药可跳过延迟）。
             pawn.health.RemoveHediff(hediff);
             var world = Find.World;
             var delayComp = world?.GetComponent<WorldComponent_MilkCumAbsorptionDelay>();
-            if (delayComp != null)
+            if (!skipDelay && delayComp != null)
             {
-                int endTick = Find.TickManager.TicksGame + WorldComponent_MilkCumAbsorptionDelay.GetAbsorptionDelayTicks(pawn);
-                delayComp.ScheduleLactating(pawn, rawSeverity, endTick, tBefore, ignoreTolerance);
+                int delayTicks = WorldComponent_MilkCumAbsorptionDelay.GetAbsorptionDelayTicks(pawn, delayFactor);
+                int endTick = Find.TickManager.TicksGame + delayTicks;
+                delayComp.ScheduleLactating(
+                    pawn, rawSeverity, endTick, tBefore, ignoreTolerance, baselineDays,
+                    marksInduced, appliesBurden, highMoodTh, gainPct);
             }
             else
             {
-                float deltaU = MilkCumSettings.ComputeDoseReserveDays(pawn, rawSeverity, tBefore, ignoreTolerance);
+                float deltaU = MilkCumSettings.ComputeDoseReserveDays(pawn, rawSeverity, tBefore, ignoreTolerance, baselineDays);
                 var reapply = pawn.health.GetOrAddHediff(HediffDefOf.Lactating, pawn.GetBreastOrChestPart()) as HediffWithComps;
                 if (reapply?.comps != null)
                     foreach (var c in reapply.comps)
                         if (c is HediffComp_MilkCumLactating comp)
                         {
-                            comp.ApplySettledDose(rawSeverity, deltaU, newlyCreated: !comp.ReserveInitialized);
+                            comp.ApplySettledDose(
+                                rawSeverity, deltaU, newlyCreated: !comp.ReserveInitialized,
+                                marksInduced, appliesBurden, gainPct);
                             break;
                         }
-                WorldComponent_MilkCumAbsorptionDelay.ApplyProlactinMoodEffects(pawn, rawSeverity);
+                WorldComponent_MilkCumAbsorptionDelay.ApplyProlactinMoodEffects(pawn, rawSeverity, highMoodTh);
             }
         }
         finally

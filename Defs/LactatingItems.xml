@@ -86,6 +86,18 @@
             <MedicineHerbal>1</MedicineHerbal>
             <HumpShroom>4</HumpShroom>
         </costList>
+        <modExtensions>
+            <!-- 普通催乳素：标准吸收、约 7 日 U、单剂不触发兴奋、泌乳期弱增益 -->
+            <li Class="MilkCum.Milk.Defs.MilkCumLactatingDrugExtension">
+                <baselineReserveDays>7</baselineReserveDays>
+                <absorptionDelayFactor>1</absorptionDelayFactor>
+                <skipAbsorptionDelay>false</skipAbsorptionDelay>
+                <highMoodSeverityThreshold>2</highMoodSeverityThreshold>
+                <marksDrugInduced>true</marksDrugInduced>
+                <appliesDrugLactationBurden>true</appliesDrugLactationBurden>
+                <lactatingGainCapModPercent>0.05</lactatingGainCapModPercent>
+            </li>
+        </modExtensions>
         <comps>
             <li Class="CompProperties_Drug">
                 <chemical>MilkCum_Prolactin_Chemical</chemical>
@@ -146,6 +158,18 @@
             <MilkCum_Prolactin>1</MilkCum_Prolactin>
             <Luciferium>2</Luciferium>
         </costList>
+        <modExtensions>
+            <!-- 强效：更快吸收、更长 U、severity 2 触兴奋、泌乳期强增益 -->
+            <li Class="MilkCum.Milk.Defs.MilkCumLactatingDrugExtension">
+                <baselineReserveDays>14</baselineReserveDays>
+                <absorptionDelayFactor>0.5</absorptionDelayFactor>
+                <skipAbsorptionDelay>false</skipAbsorptionDelay>
+                <highMoodSeverityThreshold>2</highMoodSeverityThreshold>
+                <marksDrugInduced>true</marksDrugInduced>
+                <appliesDrugLactationBurden>true</appliesDrugLactationBurden>
+                <lactatingGainCapModPercent>0.15</lactatingGainCapModPercent>
+            </li>
+        </modExtensions>
         <comps>
             <li Class="CompProperties_Drug">
                 <chemical>MilkCum_Prolactin_Chemical</chemical>

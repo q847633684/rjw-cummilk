@@ -51,7 +51,7 @@
     <MilkCum.BreastfeedOverviewDesc>Three layers: (1) this page — race feed targets; (2) Milk table — Can be fed; (3) Specify — self hand/machine and others suckle / hand / machine / eat. Industrial milking uses hand/machine lists; suckling uses suckle list.</MilkCum.BreastfeedOverviewDesc>
     <MilkCum.LactationExtraNutritionFactor>Lactation extra hunger: {0} (0=off, 150=1:1, 300=double)</MilkCum.LactationExtraNutritionFactor>
     <MilkCum.LactatingGain>Lactating gain (Consciousness / Manipulation / Moving)</MilkCum.LactatingGain>
-    <MilkCum.LactatingGainDesc>When enabled, drug-induced lactation gives a small bonus. Percentage sets strength (0-20%).</MilkCum.LactatingGainDesc>
+    <MilkCum.LactatingGainDesc>Master switch for MilkCum_LactatingGain. Per-drug strength is set on each drug Def; the slider is the fallback when a drug has no override (0-20%).</MilkCum.LactatingGainDesc>
     <MilkCum.LactatingGainPercent>Gain offset: {0}</MilkCum.LactatingGainPercent>
     <MilkCum.LactatingEfficiencyMultiplier>Milking &amp; nursing yield multiplier: {0}</MilkCum.LactatingEfficiencyMultiplier>
     <MilkCum.LactatingEfficiencyMultiplierDesc>Flat multiplier for milk from one milking or one nursing/suckling (default 1.0). It does not stack with Lactating severity. Yield rate is driven by severity. Does not change how fast the pool fills.</MilkCum.LactatingEfficiencyMultiplierDesc>

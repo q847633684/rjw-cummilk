@@ -19,6 +19,13 @@ public class PendingLactatingEntry : IExposable
     public float toleranceBefore;
     /// <summary>本次 Lactating GiveHediff 没有 toleranceChemical 时豁免耐受折扣。</summary>
     public bool ignoreTolerance;
+    /// <summary>该剂药的回乳基准日；≤0 表示到点时用全局设置。</summary>
+    public float baselineReserveDays;
+    public bool marksDrugInduced = true;
+    public bool appliesDrugLactationBurden = true;
+    public float highMoodSeverityThreshold = 2f;
+    /// <summary>本剂增益幅度；&lt;0 到点用设置。</summary>
+    public float lactatingGainCapModPercent = -1f;
 
     public void ExposeData()
     {
@@ -27,6 +34,11 @@ public class PendingLactatingEntry : IExposable
         Scribe_Values.Look(ref endTick, "endTick", 0);
         Scribe_Values.Look(ref toleranceBefore, "toleranceBefore", 0f);
         Scribe_Values.Look(ref ignoreTolerance, "ignoreTolerance", false);
+        Scribe_Values.Look(ref baselineReserveDays, "baselineReserveDays", -1f);
+        Scribe_Values.Look(ref marksDrugInduced, "marksDrugInduced", true);
+        Scribe_Values.Look(ref appliesDrugLactationBurden, "appliesDrugLactationBurden", true);
+        Scribe_Values.Look(ref highMoodSeverityThreshold, "highMoodSeverityThreshold", 2f);
+        Scribe_Values.Look(ref lactatingGainCapModPercent, "lactatingGainCapModPercent", -1f);
     }
 }
 
@@ -60,7 +72,17 @@ public class WorldComponent_MilkCumAbsorptionDelay : WorldComponent
         }
     }
 
-    public void ScheduleLactating(Pawn p, float rawSeverity, int endTick, float toleranceBefore, bool ignoreTolerance = false)
+    public void ScheduleLactating(
+        Pawn p,
+        float rawSeverity,
+        int endTick,
+        float toleranceBefore,
+        bool ignoreTolerance = false,
+        float baselineReserveDays = -1f,
+        bool marksDrugInduced = true,
+        bool appliesDrugLactationBurden = true,
+        float highMoodSeverityThreshold = 2f,
+        float lactatingGainCapModPercent = -1f)
     {
         if (p == null || endTick <= 0) return;
         if (pending == null) pending = new List<PendingLactatingEntry>();
@@ -82,7 +104,12 @@ public class WorldComponent_MilkCumAbsorptionDelay : WorldComponent
             rawSeverity = rawSeverity,
             endTick = endTick,
             toleranceBefore = toleranceBefore,
-            ignoreTolerance = ignoreTolerance
+            ignoreTolerance = ignoreTolerance,
+            baselineReserveDays = baselineReserveDays,
+            marksDrugInduced = marksDrugInduced,
+            appliesDrugLactationBurden = appliesDrugLactationBurden,
+            highMoodSeverityThreshold = highMoodSeverityThreshold,
+            lactatingGainCapModPercent = lactatingGainCapModPercent
         });
         if (MilkCumDefOf.MilkCum_AbsorptionDelay != null && p.health?.hediffSet?.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_AbsorptionDelay) == null)
             p.health.AddHediff(MilkCumDefOf.MilkCum_AbsorptionDelay, p.GetBreastOrChestPart());
@@ -126,12 +153,29 @@ public class WorldComponent_MilkCumAbsorptionDelay : WorldComponent
             pawn.health.RemoveHediff(absorptionHediff);
         float rawSum = 0f;
         float deltaU = 0f;
+        bool marks = false;
+        bool burden = false;
+        float highMoodThreshold = float.MaxValue;
+        float gainPct = -1f;
         for (int i = 0; i < doses.Count; i++)
         {
             var dose = doses[i];
             rawSum += dose.rawSeverity;
-            deltaU += MilkCumSettings.ComputeDoseReserveDays(pawn, dose.rawSeverity, dose.toleranceBefore, dose.ignoreTolerance);
+            deltaU += MilkCumSettings.ComputeDoseReserveDays(
+                pawn, dose.rawSeverity, dose.toleranceBefore, dose.ignoreTolerance, dose.baselineReserveDays);
+            if (dose.marksDrugInduced) marks = true;
+            if (dose.appliesDrugLactationBurden) burden = true;
+            if (dose.highMoodSeverityThreshold > 0f)
+                highMoodThreshold = Mathf.Min(highMoodThreshold, dose.highMoodSeverityThreshold);
+            float resolvedGain = dose.lactatingGainCapModPercent < 0f
+                ? MilkCumSettings.lactatingGainCapModPercent
+                : dose.lactatingGainCapModPercent;
+            gainPct = gainPct < 0f ? resolvedGain : Mathf.Max(gainPct, resolvedGain);
         }
+        if (highMoodThreshold >= float.MaxValue * 0.5f)
+            highMoodThreshold = 2f;
+        if (gainPct < 0f)
+            gainPct = MilkCumSettings.lactatingGainCapModPercent;
         bool existed = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating) != null;
         var hediff = pawn.health.GetOrAddHediff(HediffDefOf.Lactating, pawn.GetBreastOrChestPart()) as HediffWithComps;
         if (hediff?.comps == null) return;
@@ -139,37 +183,40 @@ public class WorldComponent_MilkCumAbsorptionDelay : WorldComponent
         {
             if (c is HediffComp_MilkCumLactating comp)
             {
-                comp.ApplySettledDose(rawSum, deltaU, newlyCreated: !existed);
+                comp.ApplySettledDose(rawSum, deltaU, newlyCreated: !existed, marks, burden, gainPct);
                 break;
             }
         }
-        // 10.8-4：药物生效时给愉悦记忆；大剂量时挂催乳素兴奋（高量心情由 MilkCum_Prolactin_HighThought 显示）
-        ApplyProlactinMoodEffects(pawn, rawSum);
-        // 首次药物泌乳成就类记忆（仅一次）
-        if (MilkCumDefOf.MilkCum_FirstLactationDrug != null && pawn.needs?.mood?.thoughts?.memories != null
+        ApplyProlactinMoodEffects(pawn, rawSum, highMoodThreshold);
+        if (marks
+            && MilkCumDefOf.MilkCum_FirstLactationDrug != null
+            && pawn.needs?.mood?.thoughts?.memories != null
             && !pawn.needs.mood.thoughts.memories.Memories.Any(m => m.def == MilkCumDefOf.MilkCum_FirstLactationDrug))
             pawn.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_FirstLactationDrug);
     }
 
-    /// <summary>10.8-4：药物生效后的心情效果（愉悦记忆 + 大剂量兴奋 hediff），供延迟生效与无 World 立即生效共用。</summary>
-    public static void ApplyProlactinMoodEffects(Pawn pawn, float severity)
+    /// <summary>药物生效后的心情：愉悦记忆 + 达到门槛时兴奋 hediff。</summary>
+    public static void ApplyProlactinMoodEffects(Pawn pawn, float severity, float highMoodSeverityThreshold = 2f)
     {
         if (pawn == null) return;
         if (pawn.needs?.mood?.thoughts?.memories != null && MilkCumDefOf.MilkCum_Prolactin_Joy != null)
             pawn.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_Prolactin_Joy);
-        if (severity >= 2f && MilkCumDefOf.MilkCum_Prolactin_High != null)
+        if (highMoodSeverityThreshold > 0f
+            && severity + 1e-4f >= highMoodSeverityThreshold
+            && MilkCumDefOf.MilkCum_Prolactin_High != null)
         {
             var high = pawn.health.GetOrAddHediff(MilkCumDefOf.MilkCum_Prolactin_High, pawn.GetBreastOrChestPart());
             if (high.Severity < 1f) high.Severity = 1f;
         }
     }
 
-    /// <summary>根据代谢率计算吸收延迟 tick。用 Lerp 映射 rate→倍率(0.5~1.5)，不做除法，避免 rate 极小或负值时爆炸。</summary>
-    public static int GetAbsorptionDelayTicks(Pawn pawn)
+    /// <summary>代谢率延迟 × 药吸收倍率。drugFactor≤0 时按 1。</summary>
+    public static int GetAbsorptionDelayTicks(Pawn pawn, float drugAbsorptionDelayFactor = 1f)
     {
         float rate = Mathf.Clamp(GetMetabolicRate(pawn), 0.25f, 2f);
         float factor = Mathf.Lerp(1.5f, 0.5f, Mathf.InverseLerp(0.25f, 2f, rate));
-        return Mathf.Max(1, Mathf.RoundToInt(PoolModelConstants.BaseAbsorptionDelayTicks * factor));
+        float drug = drugAbsorptionDelayFactor < 0f ? 1f : drugAbsorptionDelayFactor;
+        return Mathf.Max(1, Mathf.RoundToInt(PoolModelConstants.BaseAbsorptionDelayTicks * factor * drug));
     }
 
     /// <summary>该小人在待生效队列中最早一批的剩余 tick（用于悬停显示）。无待生效则返回 0。</summary>

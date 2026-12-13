@@ -40,17 +40,20 @@ public partial class CompMilkCumMilkable
     private void ApplyDrugInducedLactationEffects()
     {
         if (Pawn == null || !Pawn.RaceProps.Humanlike) return;
-        bool nowLactatingWithDrug = Pawn.IsLactating() && Pawn.HasDrugInducedLactation();
-        bool wantGain = nowLactatingWithDrug && MilkCumSettings.lactatingGainEnabled;
+        var lactComp = Pawn.LactatingHediffComp();
+        bool nowLactatingWithDrug = Pawn.IsLactating() && lactComp?.DrugInducedLactation == true;
+        bool wantBurden = nowLactatingWithDrug && (lactComp?.DrugLactationApplyBurden ?? true);
+        float gainPct = lactComp?.ResolvedDrugLactationGainCapModPercent() ?? 0f;
+        bool wantGain = nowLactatingWithDrug && MilkCumSettings.lactatingGainEnabled && gainPct > 0f;
         // 负担与增益开关独立：用组合缓存避免关增益后负担漏切
-        int stamp = (nowLactatingWithDrug ? 1 : 0) | (wantGain ? 2 : 0);
+        int stamp = (nowLactatingWithDrug ? 1 : 0) | (wantBurden ? 2 : 0) | (wantGain ? 4 : 0);
         if (cachedDrugLactationEffectStamp == stamp)
             return;
         cachedDrugLactationEffectStamp = stamp;
         cachedWasLactatingWithDrugInduced = nowLactatingWithDrug;
 
         BodyPartRecord part = Pawn.GetBreastOrChestPart();
-        SyncDrugLactationHediff(MilkCumDefOf.MilkCum_DrugLactationBurden, nowLactatingWithDrug, part);
+        SyncDrugLactationHediff(MilkCumDefOf.MilkCum_DrugLactationBurden, wantBurden, part);
         SyncDrugLactationHediff(MilkCumDefOf.MilkCum_LactatingGain, wantGain, part);
     }
 
