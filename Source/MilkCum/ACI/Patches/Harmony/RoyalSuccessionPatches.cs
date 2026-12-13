@@ -49,6 +49,14 @@ public static class RoyalSuccessionPatches
                 return;
             }
             _checkFirstBorn = AccessTools.Method(mapComp, "CheckFirstBorn", new[] { typeof(Pawn) });
+            // 1.7 VME 确认为 Pawn CheckFirstBorn(Pawn)；若改版变 void/其它，禁补丁以免 HarmonyException 拖垮 ACI
+            if (_checkFirstBorn != null && _checkFirstBorn.ReturnType != typeof(Pawn))
+            {
+                LogUtility.Warning(
+                    $"VIE CheckFirstBorn return type is {_checkFirstBorn.ReturnType.Name}, expected Pawn; royalty bridge skipped",
+                    LogUtility.LogCategory.Compatibility);
+                _checkFirstBorn = null;
+            }
         }
         catch (Exception ex)
         {

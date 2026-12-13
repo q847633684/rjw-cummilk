@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
@@ -26,10 +27,8 @@ public static class BreastPoolTooltipHelper
         var entries = pawn.GetPoolEntriesForPoolKey(poolKey);
         if (entries == null || entries.Count == 0) return null;
 
-        var left = entries.FirstOrDefault(e => e.isLeft);
-        var right = entries.FirstOrDefault(e => !e.isLeft);
-        var target = side.isLeft ? left : right;
-        if (string.IsNullOrEmpty(target.key) && target.capacity < 0.001f && target.fullness < 0.001f)
+        var target = entries.FirstOrDefault(e => e.key == side.sideKey);
+        if (string.IsNullOrEmpty(target.key))
             return null;
 
         var comp = pawn.LactatingHediffComp();
@@ -46,12 +45,11 @@ public static class BreastPoolTooltipHelper
         float flow = side.isLeft ? flowL : flowR;
         float mult = side.isLeft ? multL : multR;
 
-        string sideKey = side.isLeft ? poolKey + "_L" : poolKey + "_R";
-        float letdown = comp.GetLetdownReflexFlowMultiplier(sideKey);
+        float letdown = comp.GetLetdownReflexFlowMultiplier(side.sideKey);
         float pressure = MilkCumSettings.enablePressureFactor
             ? MilkCumSettings.GetPressureFactor(full / Mathf.Max(0.001f, stretchCap))
             : (full >= stretchCap ? 0f : 1f);
-        float conditions = pawn.GetConditionsForSide(sideKey);
+        float conditions = pawn.GetConditionsForSide(side.sideKey);
 
         var sb = new System.Text.StringBuilder();
         sb.AppendLine("MilkCum.PoolBreastCompactMilk".Translate(

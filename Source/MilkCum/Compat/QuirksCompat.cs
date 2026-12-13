@@ -17,6 +17,9 @@ public static class QuirksCompat
     static Type _quirkDefType;
     static Type _trackerType;
     static MethodInfo _trackerHasQuirk;
+    /// <summary>Ensure 时一次性收集的恋乳/体液相关 QuirkDef；高频 HasLactationQuirk 只扫此表。</summary>
+    static Def[] _lactationQuirkDefs = Array.Empty<Def>();
+    static readonly object[] _invokeArg = new object[1];
 
     /// <summary>优先按 defName；含旧恋乳名 + 现行体液相关 quirk。</summary>
     static readonly string[] PreferredDefNames =
@@ -36,6 +39,37 @@ public static class QuirksCompat
         if (_quirkDefType == null || _trackerType == null) return;
 
         _trackerHasQuirk = AccessTools.Method(_trackerType, "HasQuirk", new[] { _quirkDefType });
+        if (_trackerHasQuirk == null) return;
+
+        BuildLactationQuirkDefs();
+    }
+
+    static void BuildLactationQuirkDefs()
+    {
+        var list = new List<Def>(PreferredDefNames.Length + 8);
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (string name in PreferredDefNames)
+        {
+            if (!seen.Add(name)) continue;
+            Def def = GenDefDatabase.GetDef(_quirkDefType, name, errorOnFail: false);
+            if (def != null) list.Add(def);
+        }
+
+        // 扩展包可能另加恋乳 quirk：按 defName 子串扫一遍（仅 Ensure 时）
+        foreach (Def d in GenDefDatabase.GetAllDefsInDatabaseForDef(_quirkDefType))
+        {
+            if (d == null || string.IsNullOrEmpty(d.defName)) continue;
+            string n = d.defName;
+            if (!seen.Add(n)) continue;
+            if (n.IndexOf("Breast", StringComparison.OrdinalIgnoreCase) < 0
+                && n.IndexOf("Lactat", StringComparison.OrdinalIgnoreCase) < 0
+                && n.IndexOf("Milk", StringComparison.OrdinalIgnoreCase) < 0)
+                continue;
+            list.Add(d);
+        }
+
+        _lactationQuirkDefs = list.ToArray();
     }
 
     public static bool ApiAvailable
@@ -51,7 +85,7 @@ public static class QuirksCompat
     {
         if (!MilkCumSettings.enableQuirksLactationBridge || pawn == null) return false;
         Ensure();
-        if (_trackerHasQuirk == null) return false;
+        if (_trackerHasQuirk == null || _lactationQuirkDefs.Length == 0) return false;
 
         try
         {
@@ -68,24 +102,10 @@ public static class QuirksCompat
             }
             if (tracker == null) return false;
 
-            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            foreach (string name in PreferredDefNames)
+            for (int i = 0; i < _lactationQuirkDefs.Length; i++)
             {
-                if (!seen.Add(name)) continue;
-                if (HasNamedQuirk(tracker, name)) return true;
-            }
-
-            // 扩展包可能另加恋乳 quirk：按 defName 子串扫一遍
-            foreach (Def d in GenDefDatabase.GetAllDefsInDatabaseForDef(_quirkDefType))
-            {
-                if (d == null || string.IsNullOrEmpty(d.defName)) continue;
-                string n = d.defName;
-                if (!seen.Add(n)) continue;
-                if (n.IndexOf("Breast", StringComparison.OrdinalIgnoreCase) < 0
-                    && n.IndexOf("Lactat", StringComparison.OrdinalIgnoreCase) < 0
-                    && n.IndexOf("Milk", StringComparison.OrdinalIgnoreCase) < 0)
-                    continue;
-                if (InvokeHasQuirk(tracker, d)) return true;
+                if (InvokeHasQuirk(tracker, _lactationQuirkDefs[i]))
+                    return true;
             }
         }
         catch (Exception e)
@@ -95,15 +115,11 @@ public static class QuirksCompat
         return false;
     }
 
-    static bool HasNamedQuirk(object tracker, string defName)
-    {
-        Def def = GenDefDatabase.GetDef(_quirkDefType, defName, errorOnFail: false);
-        return def != null && InvokeHasQuirk(tracker, def);
-    }
-
     static bool InvokeHasQuirk(object tracker, Def def)
     {
-        object r = _trackerHasQuirk.Invoke(tracker, new object[] { def });
+        _invokeArg[0] = def;
+        object r = _trackerHasQuirk.Invoke(tracker, _invokeArg);
+        _invokeArg[0] = null;
         return r is bool b && b;
     }
 
