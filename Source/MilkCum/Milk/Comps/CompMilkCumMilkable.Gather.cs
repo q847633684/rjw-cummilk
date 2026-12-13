@@ -56,28 +56,12 @@ public partial class CompMilkCumMilkable : CompMilkable
         bool nonFood = IsNonFoodMilk();
         float fullnessBefore = DualMilkStoreMath.TotalPoolEquivalent(charge, pool, perUnit, nonFood);
 
-        float wantSplit = want;
-        if (wantIsNutrition && !nonFood && perUnit > DualMilkStoreMath.Epsilon)
-            wantSplit = want; // already nutrition
-        else if (wantIsNutrition && (nonFood || perUnit <= DualMilkStoreMath.Epsilon))
-            wantSplit = want; // treat as pool-eq for nonFood
-        else if (!wantIsNutrition && !nonFood && perUnit > DualMilkStoreMath.Epsilon)
-            wantSplit = want * perUnit; // pool-eq → nutrition for SplitDrain food path
+        // 食物奶且 want 为池当量 → 折营养；其余（营养 want / nonFood）原样进 SplitDrain
+        float wantSplit = (!wantIsNutrition && !nonFood && perUnit > DualMilkStoreMath.Epsilon)
+            ? want * perUnit
+            : want;
 
         DualMilkStoreMath.SplitDrain(wantSplit, charge, pool, perUnit, nonFood, out float chargeTake, out float poolTake);
-
-        // nonFood SplitDrain: wantSplit is pool-eq; chargeTake/poolTake are pool-eq
-        // food + wantIsNutrition: chargeTake nutrition, poolTake pool units
-        // food + !wantIsNutrition: we converted want→nutrition; poolTake is pool units, chargeTake nutrition
-
-        if (nonFood || perUnit <= DualMilkStoreMath.Epsilon)
-        {
-            // chargeTake is pool-eq units matching Charge numeric
-        }
-        else if (!wantIsNutrition)
-        {
-            // already correct from nutrition split
-        }
 
         bool recordSession = countAsEmptying || recordSessionDrain;
 
@@ -134,7 +118,8 @@ public partial class CompMilkCumMilkable : CompMilkable
             float w = Mathf.Max(0.01f, GetFullnessForKey(key)) / weightSum;
             float part = chargePoolEq * w;
             if (part <= DualMilkStoreMath.Epsilon) continue;
-            drainedKeys?.Add(key);
+            if (drainedKeys != null && !drainedKeys.Contains(key))
+                drainedKeys.Add(key);
             if (drainedAmounts != null)
             {
                 if (drainedAmounts.TryGetValue(key, out float prev))

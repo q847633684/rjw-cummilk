@@ -22,10 +22,9 @@ public static class LactatingAddedNutrition
         return Mathf.Max(0f, vanillaBase) * basis;
     }
 
+    /// <summary>与 Need_Food 同源：走实例 AddedNutritionPerDay（含 Postfix），勿手写原版公式。</summary>
     public static float GetEffectivePerDay(HediffComp_MilkCumLactating lact)
     {
-        if (lact?.Props == null || lact.Props.ticksToFullCharge <= 0) return 0f;
-        float vanilla = lact.Props.fullChargeAmount * 60000f / lact.Props.ticksToFullCharge;
-        return ComputeEffective(lact, vanilla);
+        return lact?.AddedNutritionPerDay() ?? 0f;
     }
 }

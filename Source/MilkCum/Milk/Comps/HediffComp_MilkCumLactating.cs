@@ -523,7 +523,7 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
                     if (reabsorb > 1E-5f)
                         lines.Add("MilkCum.TipHungerReabsorb".Translate(
                             reabsorb.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
-                    if (total > 1E-5f || fillOnce > 1E-5f)
+                    if (total > 1E-5f)
                         lines.Add("MilkCum.TipHungerTotal".Translate(
                             total.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
                             fillStr));
