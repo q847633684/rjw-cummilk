@@ -43,10 +43,11 @@ public static class Patch_ExtensionHelper_MilkAmount
         foreach (var b in breasts)
         {
             Hediff hed = b as Hediff;
+            // SoftSqrt：未钳 Def×part（与流速基倍同源）；Full：原始 Comp.FM。Alert 看 rawSum，乘子再 Clamp 0～3。
             float m = fullFm
                 ? (b?.GetPartComp()?.FluidMultiplier ?? 0f)
-                : BreastPoolExtensions.GetSizeIndependentBreastFluidBase(hed);
-            rawSum += m;
+                : BreastPoolExtensions.GetSizeIndependentBreastFluidBaseRaw(hed);
+            rawSum += float.IsFinite(m) ? m : 0f;
             multiplier += BreastPoolExtensions.ClampFluidMultiplier(m);
             n++;
         }

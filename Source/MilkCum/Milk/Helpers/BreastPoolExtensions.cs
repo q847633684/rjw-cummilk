@@ -42,10 +42,10 @@ public static class BreastPoolExtensions
     }
 
     /// <summary>
-    /// SoftSqrt 模式：不含尺寸的流体基倍 = Def.fluidMultiplier × partFluidMultiplier。
+    /// SoftSqrt 模式：不含尺寸的流体基倍 = Def.fluidMultiplier × partFluidMultiplier（未钳）。
     /// 尺寸只经 √(cap/ref) 弱同比进入流速。
     /// </summary>
-    public static float GetSizeIndependentBreastFluidBase(Hediff breastHediff)
+    public static float GetSizeIndependentBreastFluidBaseRaw(Hediff breastHediff)
     {
         if (breastHediff == null) return 1f;
         float defFm = 1f;
@@ -57,7 +57,7 @@ public static class BreastPoolExtensions
             if (breastHediff is ISexPartHediff isp)
             {
                 var comp = isp.GetPartComp();
-                // ≥0：含故意为 0；&lt;0（RJW 未初始化 -1）仍当 1，与 Full 读真实 partFluid 对齐
+                // ≥0：含故意为 0；<0（RJW 未初始化 -1）仍当 1，与 Full 读真实 partFluid 对齐
                 if (comp != null && comp.partFluidMultiplier >= 0f)
                     partFm = comp.partFluidMultiplier;
             }
@@ -66,8 +66,13 @@ public static class BreastPoolExtensions
         {
             Log.WarningOnce($"[MilkCum] GetSizeIndependentBreastFluidBase failed: {e.Message}", 0x4D434605);
         }
-        return ClampFluidMultiplier(defFm * partFm);
+        float product = defFm * partFm;
+        return float.IsFinite(product) ? product : 1f;
     }
+
+    /// <summary>SoftSqrt 流体基倍（已 Clamp 0～3）。</summary>
+    public static float GetSizeIndependentBreastFluidBase(Hediff breastHediff)
+        => ClampFluidMultiplier(GetSizeIndependentBreastFluidBaseRaw(breastHediff));
 
     /// <summary>按设置模式取流速用的流体分量（SoftSqrt 时尚不含 √；Full 则为完整 FM）。</summary>
     public static float GetBreastFlowFluidComponent(Hediff breastHediff)

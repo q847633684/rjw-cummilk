@@ -42,7 +42,7 @@
     <MilkCum.LifeStageAdult>Ad</MilkCum.LifeStageAdult>
     <MilkCum.Milk_CanBeFedTip>Allow auto nursing: caregivers may auto-breastfeed this baby/young pawn. Adults only show a checkbox while that race's breastfeeding is enabled; new adults default off. Different from "Specify" (producer whitelist of who may use my milk).</MilkCum.Milk_CanBeFedTip>
     <MilkCum.SectionDesc_RJW>Active when rim.job.world (RJW) is enabled. Controls lactation–breast size, sex need, post-nursing satisfaction, fertility, sex description, and post-sex milk pool boost.</MilkCum.SectionDesc_RJW>
-    <MilkCum.SectionDesc_BreastPool>The first option "Lactating enlarges RJW breasts" controls left/right pool capacity and flow source (on = RJW breast data, off = symmetric dual pool, both sides fill together). Below: capacity coefficient, flow multiplier, remaining days, lactation efficiency and gain. See Docs for multi-dose or larger breasts.</MilkCum.SectionDesc_BreastPool>
+    <MilkCum.SectionDesc_BreastPool>The first option "Lactating enlarges RJW breasts" controls left/right pool capacity and flow source (on = RJW breast data; off = if breasts exist, symmetric 0.5+0.5 pools with flow×1). Below: capacity coefficient, flow multiplier, remaining days, lactation efficiency and gain.</MilkCum.SectionDesc_BreastPool>
     <MilkCum.RjwBreastSizeSectionHint>Dual-pool data source (checkbox below; check to enable):</MilkCum.RjwBreastSizeSectionHint>
     <MilkCum.SubTab.IdentityAndMenu>Identity &amp; menu</MilkCum.SubTab.IdentityAndMenu>
     <MilkCum.SubTab.RJW>RJW</MilkCum.SubTab.RJW>
@@ -129,14 +129,14 @@
     <MilkCum.AnimalAdultFemaleAlwaysLactating>Animals: adult females always lactating</MilkCum.AnimalAdultFemaleAlwaysLactating>
     <MilkCum.MenuProlactinShow>Menu: show give prolactin to {0}</MilkCum.MenuProlactinShow>
     <MilkCum.RjwBreastSize>Lactating enlarges RJW breasts</MilkCum.RjwBreastSize>
-    <MilkCum.RjwBreastSizeDesc>When on: pool capacity uses RJW breast Severity × coefficient; lactating adds a virtual +0.15 severity for capacity only (does not rewrite RJW Hediff). Flow size scaling is chosen below. When off: still requires breasts, but each pair uses a fixed 0.5+0.5 symmetric dual pool.</MilkCum.RjwBreastSizeDesc>
+    <MilkCum.RjwBreastSizeDesc>When on: pool capacity uses RJW breast Severity × coefficient; lactating adds a virtual +0.15 severity (capacity always; SoftSqrt flow via √ only; Full flow uses Comp.FM only — does not rewrite RJW Hediff). Flow size scaling is chosen below. When off: still requires breasts; each pair uses fixed 0.5+0.5 capacity and flow×1 (MilkAmount same).</MilkCum.RjwBreastSizeDesc>
     <MilkCum.BreastFlowSizeModeHeader>How breast size affects milk flow:</MilkCum.BreastFlowSizeModeHeader>
     <MilkCum.BreastFlowSizeMode_SoftSqrt>Realistic (soft √): size mainly grows capacity; flow uses Def×partFluid × √(cap/ref)</MilkCum.BreastFlowSizeMode_SoftSqrt>
     <MilkCum.BreastFlowSizeMode_SoftSqrtDesc>Closer to biology: larger breasts store more, but daily fill rate rises only gently. Does not use RJW Comp.FluidMultiplier (which already includes size). Default.</MilkCum.BreastFlowSizeMode_SoftSqrtDesc>
     <MilkCum.BreastFlowSizeMode_FullFluidMultiplier>Gameplay (full FluidMultiplier): flow = Comp.FluidMultiplier; no extra √</MilkCum.BreastFlowSizeMode_FullFluidMultiplier>
     <MilkCum.BreastFlowSizeMode_FullFluidMultiplierDesc>Follows RJW's fluid formula (already includes Severity, body size, age, partFluid). Larger breasts fill faster on a steeper curve. Do not also apply √ — that would double-count size.</MilkCum.BreastFlowSizeMode_FullFluidMultiplierDesc>
     <MilkCum.RjwBreastCapacityCoefficient>Breast capacity coefficient: {0}</MilkCum.RjwBreastCapacityCoefficient>
-    <MilkCum.RjwBreastCapacityCoefficientDescLong>Left/right pool capacity = RJW breast Severity × this value; total capacity = left + right. Higher = larger pool, longer to fill; default 1.5 with Severity 0.50+0.15 ≈ 0.975 bottles per side (~1.95 total). See Docs.</MilkCum.RjwBreastCapacityCoefficientDescLong>
+    <MilkCum.RjwBreastCapacityCoefficientDescLong>Left/right pool capacity = RJW breast Severity × this value; total capacity = left + right. Higher = larger pool, longer to fill; default 1.5 with Severity 0.50+0.15 ≈ 0.975 bottles per side (~1.95 total).</MilkCum.RjwBreastCapacityCoefficientDescLong>
     <MilkCum.DefaultFlowMultiplierForHumanlikeDescLong>Global multiplier for milk flow (pool units/day). With capacity and baseline days, determines fill time. Default 1 ≈ BaseDrive 0.5 → about 1 bottle/day for both sides.</MilkCum.DefaultFlowMultiplierForHumanlikeDescLong>
     <MilkCum.BaselineMilkDurationDays>Drug-induced baseline days: {0}</MilkCum.BaselineMilkDurationDays>
     <MilkCum.BaselineMilkDurationDaysDesc>Weaning reserve written by one ordinary prolactin dose when there is no effective emptying. Default 7. Regular emptying keeps lactation going and does not spend this reserve.</MilkCum.BaselineMilkDurationDaysDesc>
@@ -238,7 +238,7 @@
     <MilkCum.MilkOverflowMote>Milk overflow</MilkCum.MilkOverflowMote>
     <MilkCum.FullPoolLetterTitle>Needs milking</MilkCum.FullPoolLetterTitle>
     <MilkCum.FullPoolLetterText>{0} has been at full milk pool for over a day; consider milking to avoid discomfort or overflow.</MilkCum.FullPoolLetterText>
-    <MilkCum.AlertLactatingButFluidZero>Lactating but RJW breast fluid multiplier 0; use Dev Mode, RJW: Edit parts.</MilkCum.AlertLactatingButFluidZero>
+    <MilkCum.AlertLactatingButFluidZero>Lactating but breast fluid multiplier is 0 (no milk flow/MilkAmount from those parts). Hydraulic/Lotech implants may be intentional; otherwise use Dev Mode → RJW: Edit parts.</MilkCum.AlertLactatingButFluidZero>
     <!-- 水池模型 hediff 悬停 -->
     <MilkCum.PoolRemainingDays>Remaining days</MilkCum.PoolRemainingDays>
     <MilkCum.ItemProducer>Producer: {0}</MilkCum.ItemProducer>
