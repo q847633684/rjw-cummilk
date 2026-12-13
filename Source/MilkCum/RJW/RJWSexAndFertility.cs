@@ -72,6 +72,7 @@ public static class RJWSexAndFertility
             pawn.LactatingHediffWithComps()?.OnGatheredLetdownByKeys(drainedKeys);
         if (QuirksCompat.HasLactationQuirk(pawn))
             RJWLustIntegration.AddSexNeed(pawn, SexStretchReliefQuirkSexNeed);
+        RJWBreastVisualSync.Sync(milk);
     }
 
     static void TryGainLactatingSexMemory(Pawn pawn)
