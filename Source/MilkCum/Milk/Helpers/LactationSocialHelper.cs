@@ -307,10 +307,19 @@ public static class LactationSocialHelper
         var lact = subject.LactatingHediffComp();
         float crit = lact?.GetEffectiveInflammationCrit() ?? 1f;
         bool inflamed = lact != null && lact.CurrentInflammation >= crit * 0.35f;
-        var mastitis = MilkCumDefOf.MilkCum_Mastitis != null
-            ? subject.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_Mastitis)
-            : null;
-        bool mildMastitis = mastitis != null && mastitis.Severity < 0.55f;
+        bool mildMastitis = false;
+        if (MilkCumDefOf.MilkCum_Mastitis != null && subject.health?.hediffSet != null)
+        {
+            var hediffs = subject.health.hediffSet.hediffs;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                if (hediffs[i].def == MilkCumDefOf.MilkCum_Mastitis && hediffs[i].Severity < 0.55f)
+                {
+                    mildMastitis = true;
+                    break;
+                }
+            }
+        }
         return inflamed || mildMastitis;
     }
 
@@ -332,14 +341,18 @@ public static class LactationSocialHelper
         }
         if (MilkCumSettings.enableInflammationModel)
             subject.LactatingHediffComp()?.ReduceInflammation(0.12f);
-        var mastitis = MilkCumDefOf.MilkCum_Mastitis != null
-            ? subject.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_Mastitis)
-            : null;
-        if (mastitis != null && mastitis.Severity < 0.55f)
+        if (MilkCumDefOf.MilkCum_Mastitis != null && subject.health?.hediffSet != null)
         {
-            mastitis.Severity = Mathf.Max(0f, mastitis.Severity - 0.2f);
-            if (mastitis.Severity <= 0.01f)
-                subject.health.RemoveHediff(mastitis);
+            var hediffs = subject.health.hediffSet.hediffs;
+            for (int i = hediffs.Count - 1; i >= 0; i--)
+            {
+                Hediff mastitis = hediffs[i];
+                if (mastitis.def != MilkCumDefOf.MilkCum_Mastitis || mastitis.Severity >= 0.55f) continue;
+                mastitis.Severity = Mathf.Max(0f, mastitis.Severity - 0.2f);
+                if (mastitis.Severity <= 0.01f)
+                    subject.health.RemoveHediff(mastitis);
+            }
+            milk?.PruneMastitisInflamedSides();
         }
         ApplySoftLetdown(subject, 0.25f);
         TryGain(subject, MilkCumDefOf.MilkCum_BreastCareRelief);

@@ -58,7 +58,7 @@ public static class BreastPoolTooltipHelper
             stretchCap.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
         sb.AppendLine("MilkCum.PoolBreastCompactFlow".Translate(
             flow.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
-        float weaning = milkWeaningRatio(pawn, side.sideKey);
+        float weaning = MilkWeaningRatio(pawn, side.sideKey);
         string note = BuildSideModNote(letdown, pressure, conditions, weaning);
         if (!string.IsNullOrEmpty(note))
             sb.AppendLine("MilkCum.PoolEfficiencyFactorsBracket".Translate(note));
@@ -144,11 +144,11 @@ public static class BreastPoolTooltipHelper
         sb.AppendLine(Tab + BuildSideLine(
             "MilkCum.PoolLeftBreast".Translate(),
             leftFull, leftCap, leftPercent, flowL,
-            letdownL, pressureL, conditionsL, milkWeaningRatio(pawn, keyL)));
+            letdownL, pressureL, conditionsL, MilkWeaningRatio(pawn, keyL)));
         sb.AppendLine(Tab + BuildSideLine(
             "MilkCum.PoolRightBreast".Translate(),
             rightFull, rightCap, rightPercent, flowR,
-            letdownR, pressureR, conditionsR, milkWeaningRatio(pawn, keyR)));
+            letdownR, pressureR, conditionsR, MilkWeaningRatio(pawn, keyR)));
 
         var poolEntries = pawn.GetBreastPoolEntries();
         BreastPoolEntry traitEntry = default;
@@ -215,7 +215,7 @@ public static class BreastPoolTooltipHelper
         flow = b.TotalFlow * wSide / sumW;
     }
 
-    static float milkWeaningRatio(Pawn pawn, string sideKey)
+    static float MilkWeaningRatio(Pawn pawn, string sideKey)
     {
         var milk = pawn?.CompMilkCumMilkable();
         return milk == null ? 1f : milk.GetSideWeaningFlowRatio(sideKey);

@@ -153,7 +153,7 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
         {
             var milk = Pawn?.CompMilkCumMilkable();
             float clogPressure = milk != null
-                ? MilkCum.RJW.RJWBreastTypeProfile.AggregateClogPressure(poolEntries, milk.GetFullnessForKey)
+                ? MilkCum.RJW.RJWBreastTypeProfile.AggregateClogPressure(poolEntries, milk.GetFullnessForKey, milk.GetAdaptationCapacityMultiplier())
                 : P * P * MilkCum.RJW.RJWBreastTypeProfile.AggregateClogGainMult(poolEntries);
             pressureTerm = alpha * clogPressure;
         }

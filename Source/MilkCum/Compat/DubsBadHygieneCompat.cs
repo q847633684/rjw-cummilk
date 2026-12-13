@@ -425,12 +425,16 @@ public static class DubsBadHygieneCompat
     static void EaseMastitisSlightly(Pawn pawn, float delta)
     {
         if (pawn?.health?.hediffSet == null || MilkCumDefOf.MilkCum_Mastitis == null) return;
-        Hediff mastitis = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_Mastitis);
-        if (mastitis != null && mastitis.Severity > 0f && mastitis.Severity < 0.7f)
+        var hediffs = pawn.health.hediffSet.hediffs;
+        for (int i = hediffs.Count - 1; i >= 0; i--)
         {
+            Hediff mastitis = hediffs[i];
+            if (mastitis.def != MilkCumDefOf.MilkCum_Mastitis) continue;
+            if (mastitis.Severity <= 0f || mastitis.Severity >= 0.7f) continue;
             mastitis.Severity = Mathf.Max(0f, mastitis.Severity - delta);
             if (mastitis.Severity <= 0.001f) pawn.health.RemoveHediff(mastitis);
         }
+        pawn.CompMilkCumMilkable()?.PruneMastitisInflamedSides();
     }
 
     // ─── 模块 D：污水管网排污反射软桥 ────────────────────────────────────────

@@ -49,7 +49,10 @@ public static class MilkQualityHelper
         {
             for (int i = 0; i < drainedKeys.Count; i++)
             {
-                if (inflamed.Contains(drainedKeys[i])) return true;
+                string key = drainedKeys[i];
+                if (milk.qualityPoolDrainedKeysValid && !milk.qualityPoolDrainedKeys.Contains(key))
+                    continue;
+                if (inflamed.Contains(key)) return true;
             }
             return false;
         }

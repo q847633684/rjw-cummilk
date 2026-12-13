@@ -69,12 +69,22 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (lact != null && chargeTake > DualMilkStoreMath.Epsilon)
             charged = lact.DrainChargeNutrition(chargeTake);
 
+        qualityPoolDrainedKeys.Clear();
+        qualityPoolDrainedKeysValid = true;
         float poolDrained = 0f;
         if (poolTake > DualMilkStoreMath.Epsilon)
         {
             poolDrained = DrainForConsume(
                 poolTake, drainedKeys, ignoreBreastLock: true, drainedAmounts,
                 countAsEmptying: false, recordSessionDrain: recordSession);
+            if (drainedKeys != null)
+            {
+                for (int i = 0; i < drainedKeys.Count; i++)
+                {
+                    if (!string.IsNullOrEmpty(drainedKeys[i]))
+                        qualityPoolDrainedKeys.Add(drainedKeys[i]);
+                }
+            }
         }
         else
         {
@@ -405,18 +415,19 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (drained > 0f)
             MarkGatheredNow(fromWorkGather: true);
         // 规格：挤奶时略微缓解乳房不适/乳腺炎
-        if (parent is Pawn pawnForMastitis && MilkCumDefOf.MilkCum_Mastitis != null)
+        if (parent is Pawn pawnForMastitis && MilkCumDefOf.MilkCum_Mastitis != null
+            && pawnForMastitis.health?.hediffSet != null)
         {
-            var mastitis = pawnForMastitis.health?.hediffSet?.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_Mastitis);
-            if (mastitis != null && mastitis.Severity > 0.01f)
+            var hediffs = pawnForMastitis.health.hediffSet.hediffs;
+            for (int i = hediffs.Count - 1; i >= 0; i--)
             {
+                Hediff mastitis = hediffs[i];
+                if (mastitis.def != MilkCumDefOf.MilkCum_Mastitis || mastitis.Severity <= 0.01f) continue;
                 mastitis.Severity = Mathf.Max(0f, mastitis.Severity - 0.05f);
                 if (mastitis.Severity <= 0f)
-                {
                     pawnForMastitis.health.RemoveHediff(mastitis);
-                    ClearMastitisSides();
-                }
             }
+            PruneMastitisInflamedSides();
         }
         // RJW Menstruation：挤奶推进乳头进度（替代对方旧 MilkModule）
         if (pawn != null)

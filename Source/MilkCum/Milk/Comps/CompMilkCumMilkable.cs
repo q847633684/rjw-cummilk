@@ -109,8 +109,18 @@ public partial class CompMilkCumMilkable : CompMilkable
     internal Dictionary<int, float> visualLastAppliedDelta;
     /// <summary>当前乳腺炎绑定的池侧 key（可多对）；无炎 hediff 时清空。</summary>
     internal HashSet<string> mastitisInflamedSides;
+    /// <summary>最近一次双库扣量里，实际从乳池扣到的侧。Charge 分摊不写入这里。</summary>
+    internal readonly HashSet<string> qualityPoolDrainedKeys = new();
+    internal bool qualityPoolDrainedKeysValid;
 
-    internal HashSet<string> MastitisInflamedSides => mastitisInflamedSides;
+    internal HashSet<string> MastitisInflamedSides
+    {
+        get
+        {
+            PruneMastitisInflamedSides();
+            return mastitisInflamedSides;
+        }
+    }
 
     internal void EnsureVisualSyncMaps()
     {
@@ -123,14 +133,40 @@ public partial class CompMilkCumMilkable : CompMilkable
         mastitisInflamedSides ??= new HashSet<string>();
     }
 
-    /// <summary>无 MilkCum_Mastitis 时清空侧炎绑定。</summary>
+    /// <summary>无乳腺炎时清空侧炎绑定；某一部位的炎已消失时，只去掉该部位对应的侧键。</summary>
     internal void PruneMastitisInflamedSides()
     {
         if (mastitisInflamedSides == null || mastitisInflamedSides.Count == 0) return;
         if (Pawn?.health?.hediffSet == null
             || MilkCumDefOf.MilkCum_Mastitis == null
             || !Pawn.health.hediffSet.HasHediff(MilkCumDefOf.MilkCum_Mastitis))
+        {
             mastitisInflamedSides.Clear();
+            return;
+        }
+        List<string> drop = null;
+        foreach (string key in mastitisInflamedSides)
+        {
+            string poolKey = BreastPoolExtensions.GetPoolKeyFromSideKey(key);
+            BodyPartRecord part = Pawn.GetPartForPoolKey(poolKey);
+            if (part == null) continue;
+            bool still = false;
+            var hediffs = Pawn.health.hediffSet.hediffs;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                if (hediffs[i].def == MilkCumDefOf.MilkCum_Mastitis && hediffs[i].Part == part)
+                {
+                    still = true;
+                    break;
+                }
+            }
+            if (still) continue;
+            drop ??= new List<string>();
+            drop.Add(key);
+        }
+        if (drop == null) return;
+        for (int i = 0; i < drop.Count; i++)
+            mastitisInflamedSides.Remove(drop[i]);
     }
 
     internal bool PairHasInflamedSide(System.Collections.Generic.IEnumerable<MilkCum.Milk.Data.BreastPoolEntry> group)
@@ -530,6 +566,12 @@ public partial class CompMilkCumMilkable : CompMilkable
         {
             if (!p.IsLactating())
                 BreastSideSync.ClearAll(p);
+            else
+            {
+                breastPoolScratch ??= new List<BreastPoolEntry>(4);
+                p.GetBreastPoolEntries(breastPoolScratch);
+                BreastSideSync.Sync(this, breastPoolScratch);
+            }
             if (p.IsHashIntervalTick(120, delta))
                 UpdateHealthHediffs();
             return;

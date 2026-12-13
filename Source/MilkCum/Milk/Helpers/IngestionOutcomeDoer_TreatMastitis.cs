@@ -16,10 +16,16 @@ public class IngestionOutcomeDoer_TreatMastitis : IngestionOutcomeDoer
         if (pawn?.health?.hediffSet == null) return;
         pawn.LactatingHediffComp()?.ReduceInflammation(inflammationReduce * Mathf.Max(1, ingestedCount));
         if (MilkCumDefOf.MilkCum_Mastitis == null) return;
-        var h = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_Mastitis);
-        if (h == null) return;
-        h.Severity = Mathf.Max(0f, h.Severity - mastitisSeverityReduce * Mathf.Max(1, ingestedCount));
-        if (h.Severity < 0.05f)
-            pawn.health.RemoveHediff(h);
+        var hediffs = pawn.health.hediffSet.hediffs;
+        float reduce = mastitisSeverityReduce * Mathf.Max(1, ingestedCount);
+        for (int i = hediffs.Count - 1; i >= 0; i--)
+        {
+            Hediff h = hediffs[i];
+            if (h.def != MilkCumDefOf.MilkCum_Mastitis) continue;
+            h.Severity = Mathf.Max(0f, h.Severity - reduce);
+            if (h.Severity < 0.05f)
+                pawn.health.RemoveHediff(h);
+        }
+        pawn.CompMilkCumMilkable()?.PruneMastitisInflamedSides();
     }
 }

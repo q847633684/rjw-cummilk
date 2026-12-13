@@ -21,14 +21,17 @@ public class Recipe_TreatMastitis : Recipe_Surgery
     public override void ApplyOnPawn(Pawn pawn, BodyPartRecord part, Pawn billDoer, List<Thing> ingredients, Bill bill)
     {
         if (pawn == null) return;
-        var mastitis = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_Mastitis);
-        if (mastitis != null)
+        var hediffs = pawn.health.hediffSet.hediffs;
+        for (int i = hediffs.Count - 1; i >= 0; i--)
         {
+            Hediff mastitis = hediffs[i];
+            if (mastitis.def != MilkCumDefOf.MilkCum_Mastitis) continue;
             if (mastitis.Severity <= 0.35f)
                 pawn.health.RemoveHediff(mastitis);
             else
                 mastitis.Severity = Mathf.Max(0.05f, mastitis.Severity - 0.45f);
         }
+        pawn.CompMilkCumMilkable()?.PruneMastitisInflamedSides();
         pawn.LactatingHediffComp()?.ReduceInflammation(0.4f);
         if (billDoer != null)
             TaleRecorder.RecordTale(TaleDefOf.DidSurgery, billDoer, pawn);

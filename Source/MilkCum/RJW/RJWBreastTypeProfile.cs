@@ -143,16 +143,18 @@ public static class RJWBreastTypeProfile
     }
 
     /// <summary>按侧满度计算堵塞压力：每侧用自身满度平方 × 该侧堵塞倍率，再按容量加权。ImmuneToClog 的侧贡献 0。</summary>
-    public static float AggregateClogPressure(IReadOnlyList<BreastPoolEntry> entries, System.Func<string, float> fullnessOf)
+    public static float AggregateClogPressure(IReadOnlyList<BreastPoolEntry> entries, System.Func<string, float> fullnessOf, float adaptMult)
     {
         if (entries == null || entries.Count == 0 || fullnessOf == null) return 0f;
+        float adapt = Mathf.Max(0.001f, adaptMult);
         float sumW = 0f, sum = 0f;
         for (int i = 0; i < entries.Count; i++)
         {
             var e = entries[i];
             float w = Mathf.Max(0f, e.Capacity);
             if (w <= 0f) continue;
-            float p = Mathf.Clamp01(fullnessOf(e.Key) / Mathf.Max(0.001f, e.Capacity));
+            float stretchCap = e.Capacity * adapt * Mathf.Max(0.01f, e.StretchCapFactor);
+            float p = Mathf.Clamp01(fullnessOf(e.Key) / Mathf.Max(0.001f, stretchCap));
             sumW += w;
             sum += w * p * p * e.EffectiveClogGainMult;
         }

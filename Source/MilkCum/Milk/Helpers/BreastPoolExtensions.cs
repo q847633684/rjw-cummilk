@@ -302,7 +302,8 @@ public static class BreastPoolExtensions
                     h = candidate;
                     break;
                 }
-                h ??= pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_Mastitis);
+                if (h == null && sidePart == null)
+                    h = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_Mastitis);
                 if (h == null) return 1f;
                 float penalty = h.Severity * 0.5f;
                 return Mathf.Clamp(1f - penalty, 0.5f, 1f);
