@@ -59,24 +59,37 @@ public static class Need_Food_Patch
                     stomachBonus.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));
             }
 
-            // 泌乳额外：读池步进实测日速率（与实扣 1:1）
+            // 泌乳额外：常驻 / Charge 净 / 池净 三行，合计=真实掉饿
             if (pawn.IsLactating())
             {
-                float applied = FoodEnergyHelper.GetAppliedLactationExtraNutritionPerDay(pawn, out _, out bool poolFull);
+                FoodEnergyHelper.GetLactationHungerBreakdown(pawn,
+                    out float resident, out float chargeNet, out float poolNet, out float reabsorb, out bool dualFull);
                 float fillOnce = FoodEnergyHelper.GetFillCycleNutritionEstimate(pawn);
                 string fillStr = fillOnce.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);
-                float reabsorbed = milkable?.GetReabsorbedNutritionPerDay() ?? 0f;
-                if (poolFull)
+                float total = Mathf.Max(0f, resident + chargeNet + poolNet - reabsorb);
+                if (dualFull && total <= 1E-5f)
                     __result += "\n" + "MilkCum.FoodTipLactationCompactFull".Translate(fillStr);
-                else if (applied > 1E-5f)
-                    __result += "\n" + "MilkCum.FoodTipLactationCompactFilling".Translate(
-                        applied.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
-                        fillStr);
-                else if (fillOnce > 1E-5f)
-                    __result += "\n" + "MilkCum.FoodTipLactationCompactIdle".Translate(fillStr);
-                if (reabsorbed > 1E-5f)
-                    __result += " · " + "MilkCum.FoodTipLactationReabsorbShort".Translate(
-                        reabsorbed.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));
+                else
+                {
+                    if (resident > 1E-5f)
+                        __result += "\n" + "MilkCum.FoodTipHungerResident".Translate(
+                            resident.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));
+                    if (chargeNet > 1E-5f)
+                        __result += "\n" + "MilkCum.FoodTipHungerCharge".Translate(
+                            chargeNet.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));
+                    if (poolNet > 1E-5f)
+                        __result += "\n" + "MilkCum.FoodTipHungerPool".Translate(
+                            poolNet.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));
+                    if (reabsorb > 1E-5f)
+                        __result += "\n" + "MilkCum.FoodTipLactationReabsorbShort".Translate(
+                            reabsorb.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));
+                    if (total > 1E-5f)
+                        __result += "\n" + "MilkCum.FoodTipHungerTotal".Translate(
+                            total.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
+                            fillStr);
+                    else if (fillOnce > 1E-5f)
+                        __result += "\n" + "MilkCum.FoodTipLactationCompactIdle".Translate(fillStr);
+                }
             }
         }
         catch (Exception ex)

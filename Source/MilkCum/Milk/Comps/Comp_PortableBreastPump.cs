@@ -130,8 +130,8 @@ public class Comp_PortableBreastPump : ThingComp
         drainedKeys.Clear();
         drainedAmounts.Clear();
         float drained = 0f;
-        if (want > 0f && eq.Fullness >= Props.minFullness)
-            drained = eq.DrainForConsume(want, drainedKeys, ignoreBreastLock: false, drainedAmounts);
+        if (want > 0f && eq.TotalPoolEquivalent() >= Props.minFullness)
+            drained = eq.DrainDualStore(want, drainedKeys, ignoreBreastLock: false, drainedAmounts, wantIsNutrition: false);
 
         ApplyRunningStimulus(wearer, eq, drained);
         if (drained > 0f)
@@ -207,7 +207,6 @@ public class Comp_PortableBreastPump : ThingComp
         if (drained > 0f && drainedKeys.Count > 0)
         {
             lact.OnGatheredLetdownByKeys(drainedKeys, Props.letdownMult);
-            lactComp?.SyncChargeFromPool(triggerGathered: false);
             return;
         }
 
@@ -217,7 +216,6 @@ public class Comp_PortableBreastPump : ThingComp
         for (int i = 0; i < entries.Count; i++)
             keys.Add(entries[i].Key);
         lact.OnGatheredLetdownByKeys(keys, Props.letdownMult * 0.55f);
-        lactComp?.SyncChargeFromPool(triggerGathered: false);
     }
 
     void TryEmitOneUnit(Pawn wearer, string sideKey)

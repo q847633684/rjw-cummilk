@@ -326,35 +326,28 @@ public static class HediffComp_Chargeable_Patch
         if (__instance is HediffComp_MilkCumLactating lactating && __instance.Pawn.IsMilkable())
         {
             float nutriPerPool = MilkNutrition.PerPoolUnit(__instance.Pawn);
-            // 无营养奶（药物等）：按池单位直接扣，返回扣掉的池量供进度用
             bool nonFood = (__instance.Pawn.MilkDef()?.ingestible?.CachedNutrition ?? 0f) <= 1E-6f;
             float stackMult = Mathf.Max(0.01f, MilkCumSettings.GetLactatingStackYieldMultiplier(__instance.Pawn));
-            // 堆叠倍率抬的是「喂给婴儿的营养」，池仍按未乘倍率扣；先除倍率再算 poolWanted，使返回值≈desiredCharge
+            // 堆叠倍率抬喂给量；双库按未乘倍率扣
             float nutritionWanted = desiredCharge / stackMult;
-            float poolWanted = nonFood || nutriPerPool <= 1E-6f
-                ? nutritionWanted
-                : nutritionWanted / nutriPerPool;
-            float drained;
+            float drainedNutrition;
             var comp = __instance.Pawn.CompMilkCumMilkable();
             if (comp != null)
             {
-                // DrainForConsume 自带水位截断；勿用可能滞后的 Charge 再截一次
                 GreedyConsumeDrainedKeys.Clear();
-                drained = comp.DrainForConsume(poolWanted, GreedyConsumeDrainedKeys);
+                drainedNutrition = comp.DrainDualStore(
+                    nutritionWanted, GreedyConsumeDrainedKeys, wantIsNutrition: true);
                 (__instance.parent as HediffWithComps_MilkCumLactating)?.OnGatheredLetdownByKeys(GreedyConsumeDrainedKeys);
-                // 亲喂心情与挤奶盖章同口径（含病对 ≤0.35）
-                if (drained > 0f)
+                if (drainedNutrition > 0f)
                     comp.lastSuckleMilkQuality = MilkQualityHelper.QualityForGather(__instance.Pawn, GreedyConsumeDrainedKeys);
-                // 只同步 Charge，勿每 tick OnGathered（否则瞬间打满当日 L 刺激与 Severity）
-                lactating.SyncChargeFromPool(triggerGathered: false);
             }
             else
             {
-                drained = Mathf.Min(poolWanted, __instance.Charge);
-                lactating.SetMilkFullness(Mathf.Max(0f, __instance.Charge - drained));
+                float take = Mathf.Min(nutritionWanted, lactating.Charge);
+                lactating.DrainChargeNutrition(take);
+                drainedNutrition = nonFood ? take : take;
             }
-            float yielded = nonFood ? drained : drained * nutriPerPool;
-            __result = Mathf.Min(desiredCharge, yielded * stackMult);
+            __result = Mathf.Min(desiredCharge, drainedNutrition * stackMult);
             return false;
         }
         return true;

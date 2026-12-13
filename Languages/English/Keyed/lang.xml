@@ -323,8 +323,15 @@
     <MilkCum.TipFlowFull>Flow: 0 (full)</MilkCum.TipFlowFull>
     <MilkCum.TipFlowFullReabsorb>Flow: 0 (full) · reabsorb +{0}/day</MilkCum.TipFlowFullReabsorb>
     <MilkCum.TipHungerFilling>Hunger: −{0}/day (filling) · ≈{1} nutrition per full cycle</MilkCum.TipHungerFilling>
-    <MilkCum.TipHungerFull>Hunger: 0 (full) · ≈{0} nutrition per full cycle</MilkCum.TipHungerFull>
+    <MilkCum.TipHungerFull>Hunger: 0 (both stores full) · ≈{0} nutrition per full cycle</MilkCum.TipHungerFull>
     <MilkCum.TipHungerFillOnly>≈ {0} nutrition per full cycle</MilkCum.TipHungerFillOnly>
+    <MilkCum.TipHungerResident>Hunger (resident): −{0}/day</MilkCum.TipHungerResident>
+    <MilkCum.TipHungerCharge>Hunger (Charge net): −{0}/day</MilkCum.TipHungerCharge>
+    <MilkCum.TipHungerPool>Hunger (pool net): −{0}/day</MilkCum.TipHungerPool>
+    <MilkCum.TipHungerReabsorb>Reabsorb: +{0}/day</MilkCum.TipHungerReabsorb>
+    <MilkCum.TipHungerTotal>Hunger total: −{0}/day · ≈{1} nutrition per full cycle</MilkCum.TipHungerTotal>
+    <MilkCum.TipDualStore>Stores: Charge {0} · pool {1} · total nutrition {2}</MilkCum.TipDualStore>
+    <MilkCum.TipDualStoreMech>Milk pool: {0}</MilkCum.TipDualStoreMech>
     <MilkCum.TipCycle>Cycle: {0}</MilkCum.TipCycle>
     <MilkCum.TipCycleDose>Cycle: {0} · ≈{1} doses</MilkCum.TipCycleDose>
     <MilkCum.TipCycleDoseTol>Cycle: {0} · ≈{1} doses (drug effect {2})</MilkCum.TipCycleDoseTol>
@@ -355,9 +362,13 @@
     <MilkCum.TipModEnvironment>Environment</MilkCum.TipModEnvironment>
     <MilkCum.TipModItem>{0}×{1}</MilkCum.TipModItem>
     <MilkCum.FoodTipLactationCompactFilling>Lactation hunger −{0}/day (filling) · ≈{1} nutrition per full cycle</MilkCum.FoodTipLactationCompactFilling>
-    <MilkCum.FoodTipLactationCompactFull>Lactation hunger 0 (full) · ≈{0} nutrition per full cycle</MilkCum.FoodTipLactationCompactFull>
+    <MilkCum.FoodTipLactationCompactFull>Lactation hunger 0 (both stores full) · ≈{0} nutrition per full cycle</MilkCum.FoodTipLactationCompactFull>
     <MilkCum.FoodTipLactationCompactIdle>Lactation · ≈{0} nutrition per full cycle</MilkCum.FoodTipLactationCompactIdle>
     <MilkCum.FoodTipLactationReabsorbShort>reabsorb +{0}/day</MilkCum.FoodTipLactationReabsorbShort>
+    <MilkCum.FoodTipHungerResident>Lactation resident: −{0}/day</MilkCum.FoodTipHungerResident>
+    <MilkCum.FoodTipHungerCharge>Lactation Charge net: −{0}/day</MilkCum.FoodTipHungerCharge>
+    <MilkCum.FoodTipHungerPool>Lactation pool net: −{0}/day</MilkCum.FoodTipHungerPool>
+    <MilkCum.FoodTipHungerTotal>Lactation hunger total: −{0}/day · ≈{1} nutrition per full cycle</MilkCum.FoodTipHungerTotal>
     <MilkCum.FoodTipLactationStomachBonus>Lactation stomach capacity: +{0}</MilkCum.FoodTipLactationStomachBonus>
     <MilkCum.AbsorptionDelayRemaining>Time remaining: {0}</MilkCum.AbsorptionDelayRemaining>
     <MilkCum.AbsorptionDelayMinutes>{0} minutes</MilkCum.AbsorptionDelayMinutes>

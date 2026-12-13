@@ -42,7 +42,8 @@ public class JobGiver_ActiveSuckle : JobGiver_GetFood
                 continue;
             if (!lactatingHediff.CanActivate) continue;
 
-            float fullness = colonyPawn.CompMilkCumMilkable()?.Fullness ?? 0f;
+            float fullness = colonyPawn.CompMilkCumMilkable()?.TotalPoolEquivalent()
+                ?? colonyPawn.LactatingHediffComp()?.Charge ?? 0f;
             bool hungryBabyOnList = HasHungryBabySuckler(colonyPawn);
             float minNeed = hungryBabyOnList ? MinFullnessWhenHungryBaby : MinFullness;
             if (fullness < minNeed) continue;

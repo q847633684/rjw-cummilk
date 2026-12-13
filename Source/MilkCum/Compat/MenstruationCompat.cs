@@ -283,14 +283,13 @@ public static class MenstruationCompat
         }
     }
 
-    /// <summary>有双池时返回 0～1 满度比例，并跳过对方 Charge 算法。</summary>
+    /// <summary>有双池时返回 0～1 合计满度（含 Charge 池当量容量），跳过对方算法。视觉仍只读池。</summary>
     public static bool MilkFullness_Prefix(Pawn pawn, ref float __result)
     {
         if (!MilkCumSettings.enableMenstruationFluidsBridge || pawn == null) return true;
         var milk = pawn.CompMilkCumMilkable();
         if (milk == null || !pawn.IsLactating()) return true;
-        float maxF = Mathf.Max(0.01f, milk.maxFullness);
-        __result = Mathf.Clamp01(milk.Fullness / maxF);
+        __result = milk.GetCombinedFill01();
         return false;
     }
 

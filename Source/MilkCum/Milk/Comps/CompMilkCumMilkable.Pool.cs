@@ -95,18 +95,118 @@ public partial class CompMilkCumMilkable : CompMilkable
         return breastFullness.TryGetValue(key, out float v) ? v : 0f;
     }
 
-    /// <summary>最近一次 UpdateMilkPools 按实际产奶量结算的额外营养/天（已乘 basis）。</summary>
+    /// <summary>最近一次 UpdateMilkPools 按实际产奶量结算的额外营养/天（净扣，已乘 basis）。</summary>
     float lastAppliedNutritionPerDay;
     /// <summary>最近一次 UpdateMilkPools 按实际产奶量结算的额外能量/天（已乘 basis）。</summary>
     float lastAppliedEnergyPerDay;
     /// <summary>最近一次 UpdateMilkPools 回缩返还营养/天（已乘效率与 basis）。</summary>
     float lastReabsorbedNutritionPerDay;
     int lastNutritionSettleTick = -1;
+    /// <summary>Charge 净扣粮日速率（不入档）。</summary>
+    float lastAppliedChargeNutritionPerDay;
+    /// <summary>常驻 AddedNutrition 跨 tick 冲抵钱包（不入档）。</summary>
+    float pendingAddedNutritionCredit;
+    const float PendingAddedNutritionCreditCap = 0.05f;
 
     public float LastAppliedNutritionPerDay => lastAppliedNutritionPerDay;
     public float LastAppliedEnergyPerDay => lastAppliedEnergyPerDay;
     public float LastReabsorbedNutritionPerDay => lastReabsorbedNutritionPerDay;
     public int LastNutritionSettleTick => lastNutritionSettleTick;
+    public float LastAppliedChargeNutritionPerDay => lastAppliedChargeNutritionPerDay;
+    public float PendingAddedNutritionCredit => pendingAddedNutritionCredit;
+
+    /// <summary>是否食物奶（CachedNutrition≤ε → nonFood）。</summary>
+    public bool IsNonFoodMilk()
+    {
+        return (Pawn?.MilkDef()?.ingestible?.CachedNutrition ?? 0f) <= DualMilkStoreMath.Epsilon;
+    }
+
+    public float GetChargeNutrition()
+    {
+        return Mathf.Max(0f, Pawn?.LactatingHediffComp()?.Charge ?? 0f);
+    }
+
+    public float TotalNutrition()
+    {
+        float per = MilkNutrition.PerPoolUnit(Pawn);
+        return DualMilkStoreMath.TotalNutrition(GetChargeNutrition(), Fullness, per, IsNonFoodMilk());
+    }
+
+    public float TotalPoolEquivalent()
+    {
+        float per = MilkNutrition.PerPoolUnit(Pawn);
+        return DualMilkStoreMath.TotalPoolEquivalent(GetChargeNutrition(), Fullness, per, IsNonFoodMilk());
+    }
+
+    /// <summary>Charge 满且池达撑大硬顶停产口径 → 双库皆满（常驻归零）。</summary>
+    public bool IsDualStoreFullForNutrition()
+    {
+        var lact = Pawn?.LactatingHediffComp();
+        if (lact == null) return IsPoolFullForNutrition();
+        float full = lact.Props?.fullChargeAmount ?? 1f;
+        return lact.Charge >= full - 1e-4f && IsPoolFullForNutrition();
+    }
+
+    /// <summary>月经/漏奶 0..1：合计当量 / (maxFullness + Charge 池当量容量)。</summary>
+    public float GetCombinedFill01()
+    {
+        float maxF = Mathf.Max(0.01f, maxFullness);
+        float per = MilkNutrition.PerPoolUnit(Pawn);
+        bool nonFood = IsNonFoodMilk();
+        float chargeCap = Pawn?.LactatingHediffComp()?.Props?.fullChargeAmount ?? 1f;
+        float chargePoolEq = nonFood || per <= DualMilkStoreMath.Epsilon ? chargeCap : chargeCap / per;
+        float denom = maxF + Mathf.Max(0f, chargePoolEq);
+        return Mathf.Clamp01(TotalPoolEquivalent() / Mathf.Max(0.01f, denom));
+    }
+
+    public void AccumulateAddedNutritionCredit(int delta)
+    {
+        if (delta <= 0 || Pawn?.needs?.food == null)
+        {
+            pendingAddedNutritionCredit = 0f;
+            return;
+        }
+        var lact = Pawn.LactatingHediffComp();
+        if (lact == null)
+        {
+            pendingAddedNutritionCredit = 0f;
+            return;
+        }
+        float perDay = LactatingAddedNutrition.GetEffectivePerDay(lact);
+        if (perDay <= DualMilkStoreMath.Epsilon)
+        {
+            pendingAddedNutritionCredit = 0f;
+            return;
+        }
+        pendingAddedNutritionCredit = Mathf.Min(
+            PendingAddedNutritionCreditCap,
+            pendingAddedNutritionCredit + perDay * delta / 60000f);
+    }
+
+    public void ClearChargeNutritionRateCache()
+    {
+        lastAppliedChargeNutritionPerDay = 0f;
+    }
+
+    /// <summary>Charge 应扣粮：先冲 pending，净额扣 CurLevel；缓存净日速率。</summary>
+    public void PayChargeFoodCost(float foodCost, int delta)
+    {
+        lastAppliedChargeNutritionPerDay = 0f;
+        if (foodCost <= DualMilkStoreMath.Epsilon || Pawn?.needs?.food == null) return;
+        float net = ConsumePendingCredit(foodCost);
+        if (net > DualMilkStoreMath.Epsilon)
+            Pawn.needs.food.CurLevel = Mathf.Max(0f, Pawn.needs.food.CurLevel - net);
+        if (delta > 0)
+            lastAppliedChargeNutritionPerDay = net * (60000f / delta);
+    }
+
+    float ConsumePendingCredit(float cost)
+    {
+        if (cost <= DualMilkStoreMath.Epsilon) return 0f;
+        float credit = Mathf.Min(pendingAddedNutritionCredit, cost);
+        pendingAddedNutritionCredit -= credit;
+        return cost - credit;
+    }
 
     /// <summary>回缩保留系数（每 60 tick 一步）：健康度作用于步长，低健康回缩更快。</summary>
     private static float GetShrinkRetentionPerStep(Pawn pawn)
@@ -187,26 +287,33 @@ public partial class CompMilkCumMilkable : CompMilkable
             * FoodEnergyHelper.LactationExtraNutritionBasisFactor();
     }
 
-    /// <summary>池水位变化后把 Charge 写成当前满度，供互喂门槛读取。</summary>
-    void PushChargeFromPool()
-    {
-        Pawn?.LactatingHediffComp()?.SetChargeFromPool(Fullness);
-    }
-
     /// <summary>
     /// 同步基类 fullness：原版 ActiveAndFull 为「Active &amp;&amp; fullness≥1」且不可 override，
-    /// 故将「可挤就绪」编码为 fullness≥1，未就绪时写入 &lt;1 的相对进度。池真实水位仍用 Fullness/left/right。
+    /// 故将「可挤就绪」编码为 fullness≥1，未就绪时写入 &lt;1 的相对进度。
+    /// 就绪条件用合计池当量；编码仍用池水位 cur（禁止把 TotalNutrition 原样写入）。
     /// </summary>
     private void SyncBaseFullness()
     {
-        // 先对账：外部模组（任意直接写基类 fullness 的挤奶机等）若降低了基类值，按对应池量从双池扣除
-        ReconcileExternalBaseDrain();
-        PushChargeFromPool();
+        if (_inSyncBaseFullness) return;
+        _inSyncBaseFullness = true;
+        try
+        {
+            SyncBaseFullnessCore();
+        }
+        finally
+        {
+            _inSyncBaseFullness = false;
+        }
+    }
 
-        float cur = leftFullness + rightFullness;
+    void SyncBaseFullnessCore()
+    {
+        // 先对账：外部模组若降低了基类值，按 scale 换成池当量后走 DrainDualStore
+        ReconcileExternalBaseDrain();
+
+        float eq = TotalPoolEquivalent();
         float maxF = Mathf.Max(0.01f, maxFullness);
         float minG = PoolModelConstants.MinGatherablePool;
-        // 与 IsMilkReadyToGather 同口径：大乳整瓶门槛 1；极小乳房近满比
         float primary = maxF >= 1f
             ? 1f
             : Mathf.Max(minG, maxF * PoolModelConstants.MilkReadyNearlyFullRatio);
@@ -214,13 +321,13 @@ public partial class CompMilkCumMilkable : CompMilkable
         float scale;
         if (ready)
         {
-            fullness = Mathf.Max(1f, cur);
-            // 小容量抬写到 1f 时 scale=cur，避免外部按基类比例分次扣减时多扣池量
-            scale = cur < 1f ? cur : 1f;
+            // 就绪编码用合计当量（可 >1）；scale 避免 Charge 独撑就绪时为 0
+            fullness = Mathf.Max(1f, eq);
+            scale = eq < 1f ? Mathf.Max(eq, 1e-4f) : 1f;
         }
         else
         {
-            fullness = Mathf.Clamp(primary > 1E-6f ? cur / primary : 0f, 0f, 0.999f);
+            fullness = Mathf.Clamp(primary > 1E-6f ? eq / primary : 0f, 0f, 0.999f);
             scale = primary > 1E-6f ? primary : 0f;
         }
         _lastWrittenBaseFullness = fullness;
@@ -230,6 +337,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     // 对账状态（不存档：读档后首次同步前 _lastWrittenBaseFullness 为 NaN，跳过对账）
     private float _lastWrittenBaseFullness = float.NaN;
     private float _lastWrittenBaseScale = 0f;
+    bool _inSyncBaseFullness;
 
     /// <summary>
     /// 基类 fullness 相对上次本模组写入值被降低 → 视为外部抽取，按 scale 换算成池量从双池扣除。
@@ -240,8 +348,10 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (float.IsNaN(_lastWrittenBaseFullness) || _lastWrittenBaseScale <= 0f) return;
         float drop = _lastWrittenBaseFullness - fullness;
         if (drop <= 1E-4f) return;
-        float poolUnits = Mathf.Min(drop * _lastWrittenBaseScale, leftFullness + rightFullness);
-        SubtractFromPoolProportionally(poolUnits);
+        float poolEqWanted = drop * _lastWrittenBaseScale;
+        if (poolEqWanted <= DualMilkStoreMath.Epsilon) return;
+        // 外部按基类 fullness 抽：按合计当量走双库比例扣（胸锁外设已抽到，绕过）
+        DrainDualStore(poolEqWanted, wantIsNutrition: false, ignoreBreastLock: true, countAsEmptying: true);
     }
 
     /// <summary>按各侧现有水位等比例扣减，不调用 DrainForConsume（避免递归 SyncBaseFullness）。</summary>
@@ -507,7 +617,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         lastNutritionSettleTick = -1;
     }
 
-    /// <summary>按本步毛产量/回缩量结算饱食度与机械能量，并缓存日速率供悬停直读。</summary>
+    /// <summary>按本步毛产量/回缩量结算饱食度与机械能量；food 路径经 pendingCredit 冲抵后只扣净额。</summary>
     void SettleNutritionFromProduction(float actualProduced, float reabsorbedThisStep, int deltaTicks)
     {
         lastAppliedNutritionPerDay = 0f;
@@ -526,11 +636,14 @@ public partial class CompMilkCumMilkable : CompMilkable
             if (Pawn.needs?.food != null)
             {
                 float cost = actualProduced * perUnit * basis;
-                Pawn.needs.food.CurLevel = Mathf.Max(0f, Pawn.needs.food.CurLevel - cost);
-                lastAppliedNutritionPerDay = cost * dayScale;
+                float net = ConsumePendingCredit(cost);
+                if (net > DualMilkStoreMath.Epsilon)
+                    Pawn.needs.food.CurLevel = Mathf.Max(0f, Pawn.needs.food.CurLevel - net);
+                lastAppliedNutritionPerDay = net * dayScale;
             }
             else if (Pawn.needs?.energy != null)
             {
+                // 机械体无 AddedNutrition pending，全额扣能量
                 float cost = actualProduced * perUnit * MilkCumSettings.nutritionToEnergyFactor * basis;
                 Pawn.needs.energy.CurLevel = Mathf.Max(0f, Pawn.needs.energy.CurLevel - cost);
                 lastAppliedEnergyPerDay = cost * dayScale;

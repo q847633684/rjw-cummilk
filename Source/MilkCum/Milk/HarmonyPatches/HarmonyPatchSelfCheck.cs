@@ -31,6 +31,13 @@ public static class HarmonyPatchSelfCheck
                 AccessTools.PropertyGetter(typeof(CompMilkable), "Active"),
                 "CompMilkable.Active");
 
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(HediffComp_Lactating), nameof(HediffComp_Lactating.AddedNutritionPerDay)),
+                "HediffComp_Lactating.AddedNutritionPerDay");
+            CheckPatched(harmony,
+                AccessTools.PropertyGetter(typeof(HediffComp_Chargeable), nameof(HediffComp_Chargeable.CanActivate)),
+                "HediffComp_Chargeable.CanActivate");
+
             MethodInfo getRelationsString = AccessTools.Method(typeof(SocialCardUtility), "GetRelationsString");
             CheckMethodExists(getRelationsString, "SocialCardUtility.GetRelationsString", core: true);
             CheckPatched(harmony, getRelationsString, "SocialCardUtility.GetRelationsString");

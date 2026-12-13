@@ -82,7 +82,7 @@ public partial class HediffComp_MilkCumLactating
         return value;
     }
 
-    /// <summary>计入有效排空的扣池。空池尝试不刷新维持。</summary>
+    /// <summary>计入有效排空。fullnessBefore 用合计池当量，池空只挤 Charge 仍可刷新维持。</summary>
     public void NotifyCountedDrain(float drained, float fullnessBefore, float maxFullness)
     {
         if (drained <= 0f || fullnessBefore <= 0.01f) return;

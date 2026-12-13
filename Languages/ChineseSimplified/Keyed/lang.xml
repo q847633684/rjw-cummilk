@@ -323,8 +323,15 @@
     <MilkCum.TipFlowFull>流速：0（池满）</MilkCum.TipFlowFull>
     <MilkCum.TipFlowFullReabsorb>流速：0（池满）· 回缩 +{0}/天</MilkCum.TipFlowFullReabsorb>
     <MilkCum.TipHungerFilling>耗粮：−{0}/天（灌满中）· 满池约 {1} 营养</MilkCum.TipHungerFilling>
-    <MilkCum.TipHungerFull>耗粮：0（池满）· 满池约 {0} 营养</MilkCum.TipHungerFull>
-    <MilkCum.TipHungerFillOnly>满池约 {0} 营养</MilkCum.TipHungerFillOnly>
+    <MilkCum.TipHungerFull>耗粮：0（双库皆满）· 满库约 {0} 营养</MilkCum.TipHungerFull>
+    <MilkCum.TipHungerFillOnly>满库约 {0} 营养</MilkCum.TipHungerFillOnly>
+    <MilkCum.TipHungerResident>耗粮（常驻）：−{0}/天</MilkCum.TipHungerResident>
+    <MilkCum.TipHungerCharge>耗粮（Charge 净）：−{0}/天</MilkCum.TipHungerCharge>
+    <MilkCum.TipHungerPool>耗粮（池净）：−{0}/天</MilkCum.TipHungerPool>
+    <MilkCum.TipHungerReabsorb>回缩：+{0}/天</MilkCum.TipHungerReabsorb>
+    <MilkCum.TipHungerTotal>耗粮合计：−{0}/天 · 满库约 {1} 营养</MilkCum.TipHungerTotal>
+    <MilkCum.TipDualStore>库存：Charge {0} · 池 {1} · 合计营养 {2}</MilkCum.TipDualStore>
+    <MilkCum.TipDualStoreMech>乳池：{0}</MilkCum.TipDualStoreMech>
     <MilkCum.TipCycle>周期：{0}</MilkCum.TipCycle>
     <MilkCum.TipCycleDose>周期：{0} · ≈{1} 剂</MilkCum.TipCycleDose>
     <MilkCum.TipCycleDoseTol>周期：{0} · ≈{1} 剂（耐受效用 {2}）</MilkCum.TipCycleDoseTol>
@@ -355,9 +362,13 @@
     <MilkCum.TipModEnvironment>环境</MilkCum.TipModEnvironment>
     <MilkCum.TipModItem>{0}×{1}</MilkCum.TipModItem>
     <MilkCum.FoodTipLactationCompactFilling>泌乳耗粮 −{0}/天（灌满中）· 满池约 {1} 营养</MilkCum.FoodTipLactationCompactFilling>
-    <MilkCum.FoodTipLactationCompactFull>泌乳耗粮 0（池满）· 满池约 {0} 营养</MilkCum.FoodTipLactationCompactFull>
-    <MilkCum.FoodTipLactationCompactIdle>泌乳 · 满池约 {0} 营养</MilkCum.FoodTipLactationCompactIdle>
+    <MilkCum.FoodTipLactationCompactFull>泌乳耗粮 0（双库皆满）· 满库约 {0} 营养</MilkCum.FoodTipLactationCompactFull>
+    <MilkCum.FoodTipLactationCompactIdle>泌乳 · 满库约 {0} 营养</MilkCum.FoodTipLactationCompactIdle>
     <MilkCum.FoodTipLactationReabsorbShort>回缩 +{0}/天</MilkCum.FoodTipLactationReabsorbShort>
+    <MilkCum.FoodTipHungerResident>泌乳常驻：−{0}/天</MilkCum.FoodTipHungerResident>
+    <MilkCum.FoodTipHungerCharge>泌乳 Charge 净：−{0}/天</MilkCum.FoodTipHungerCharge>
+    <MilkCum.FoodTipHungerPool>泌乳池净：−{0}/天</MilkCum.FoodTipHungerPool>
+    <MilkCum.FoodTipHungerTotal>泌乳耗粮合计：−{0}/天 · 满库约 {1} 营养</MilkCum.FoodTipHungerTotal>
     <MilkCum.FoodTipLactationStomachBonus>泌乳胃容量: +{0}</MilkCum.FoodTipLactationStomachBonus>
     <MilkCum.AbsorptionDelayRemaining>剩余时间：{0}</MilkCum.AbsorptionDelayRemaining>
     <MilkCum.AbsorptionDelayMinutes>{0} 分钟</MilkCum.AbsorptionDelayMinutes>

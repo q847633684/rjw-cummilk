@@ -15,22 +15,136 @@ namespace MilkCum.Milk.Comps;
 public partial class CompMilkCumMilkable : CompMilkable
 {
 
-    /// <summary>当前池量是否达到工单可挤阈值（与 <see cref="ActiveAndFull"/> 同口径，供 UI/调试）。</summary>
+    /// <summary>合计池当量是否达到工单可挤阈值（与 <see cref="ActiveAndFull"/> 同口径）。</summary>
     public bool IsMilkReadyToGather()
     {
         float maxF = Mathf.Max(0f, maxFullness);
         if (maxF < 1E-4f) return false;
-        float cur = Fullness;
+        float cur = TotalPoolEquivalent();
         float minG = PoolModelConstants.MinGatherablePool;
         if (cur < minG) return false;
 
-        // 大乳：整瓶门槛，Fullness≥1 才工单就绪（避免 0.25 残量反复触发）
+        // 大乳：整瓶门槛（合计当量≥1）
         if (maxF >= 1f)
             return cur + 1E-4f >= 1f;
 
-        // 极小乳房：近满可挤排空
         float primary = Mathf.Max(minG, maxF * PoolModelConstants.MilkReadyNearlyFullRatio);
         return cur + 1E-4f >= primary;
+    }
+
+    /// <summary>
+    /// 双库统一取奶。wantIsNutrition=true 时 want 为营养（吸奶）；false 时为池当量（挤奶/泵）。
+    /// 返回与 want 同单位的实得量。
+    /// </summary>
+    public float DrainDualStore(
+        float want,
+        List<string> drainedKeys = null,
+        bool ignoreBreastLock = false,
+        Dictionary<string, float> drainedAmounts = null,
+        bool countAsEmptying = true,
+        bool wantIsNutrition = false,
+        bool recordSessionDrain = false)
+    {
+        if (want <= DualMilkStoreMath.Epsilon || Pawn == null) return 0f;
+        if (!ignoreBreastLock && MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(Pawn))
+            return 0f;
+
+        var lact = Pawn.LactatingHediffComp();
+        float charge = lact?.Charge ?? 0f;
+        float pool = Fullness;
+        float perUnit = MilkNutrition.PerPoolUnit(Pawn);
+        bool nonFood = IsNonFoodMilk();
+        float fullnessBefore = DualMilkStoreMath.TotalPoolEquivalent(charge, pool, perUnit, nonFood);
+
+        float wantSplit = want;
+        if (wantIsNutrition && !nonFood && perUnit > DualMilkStoreMath.Epsilon)
+            wantSplit = want; // already nutrition
+        else if (wantIsNutrition && (nonFood || perUnit <= DualMilkStoreMath.Epsilon))
+            wantSplit = want; // treat as pool-eq for nonFood
+        else if (!wantIsNutrition && !nonFood && perUnit > DualMilkStoreMath.Epsilon)
+            wantSplit = want * perUnit; // pool-eq → nutrition for SplitDrain food path
+
+        DualMilkStoreMath.SplitDrain(wantSplit, charge, pool, perUnit, nonFood, out float chargeTake, out float poolTake);
+
+        // nonFood SplitDrain: wantSplit is pool-eq; chargeTake/poolTake are pool-eq
+        // food + wantIsNutrition: chargeTake nutrition, poolTake pool units
+        // food + !wantIsNutrition: we converted want→nutrition; poolTake is pool units, chargeTake nutrition
+
+        if (nonFood || perUnit <= DualMilkStoreMath.Epsilon)
+        {
+            // chargeTake is pool-eq units matching Charge numeric
+        }
+        else if (!wantIsNutrition)
+        {
+            // already correct from nutrition split
+        }
+
+        bool recordSession = countAsEmptying || recordSessionDrain;
+
+        float charged = 0f;
+        if (lact != null && chargeTake > DualMilkStoreMath.Epsilon)
+            charged = lact.DrainChargeNutrition(chargeTake);
+
+        float poolDrained = 0f;
+        if (poolTake > DualMilkStoreMath.Epsilon)
+        {
+            poolDrained = DrainForConsume(
+                poolTake, drainedKeys, ignoreBreastLock: true, drainedAmounts,
+                countAsEmptying: false, recordSessionDrain: recordSession);
+        }
+        else
+        {
+            SyncLeftRightFromBreastFullness();
+            SyncBaseFullness();
+        }
+
+        float chargePoolEq = nonFood || perUnit <= DualMilkStoreMath.Epsilon
+            ? charged
+            : charged / perUnit;
+        // Charge 份额摊到现有侧，供泵/挤奶按侧分瓶与会话退奶；无侧时仅靠 total 回退
+        if (chargePoolEq > DualMilkStoreMath.Epsilon)
+        {
+            AttributeChargeDrainToSides(chargePoolEq, drainedKeys, drainedAmounts, recordSession);
+        }
+
+        float effectivePool = chargePoolEq + poolDrained;
+        if (countAsEmptying && effectivePool > DualMilkStoreMath.Epsilon)
+            lact?.NotifyCountedDrain(effectivePool, fullnessBefore, maxFullness);
+
+        if (wantIsNutrition)
+        {
+            if (nonFood || perUnit <= DualMilkStoreMath.Epsilon)
+                return Mathf.Min(want, effectivePool);
+            return Mathf.Min(want, effectivePool * perUnit);
+        }
+        return Mathf.Min(want, effectivePool);
+    }
+
+    void AttributeChargeDrainToSides(float chargePoolEq, List<string> drainedKeys, Dictionary<string, float> drainedAmounts, bool recordSession)
+    {
+        var entries = Pawn?.GetBreastPoolEntries();
+        if (entries == null || entries.Count == 0) return;
+        float weightSum = 0f;
+        for (int i = 0; i < entries.Count; i++)
+            weightSum += Mathf.Max(0.01f, GetFullnessForKey(entries[i].Key));
+        for (int i = 0; i < entries.Count; i++)
+        {
+            string key = entries[i].Key;
+            if (string.IsNullOrEmpty(key)) continue;
+            float w = Mathf.Max(0.01f, GetFullnessForKey(key)) / weightSum;
+            float part = chargePoolEq * w;
+            if (part <= DualMilkStoreMath.Epsilon) continue;
+            drainedKeys?.Add(key);
+            if (drainedAmounts != null)
+            {
+                if (drainedAmounts.TryGetValue(key, out float prev))
+                    drainedAmounts[key] = prev + part;
+                else
+                    drainedAmounts[key] = part;
+            }
+            if (recordSession)
+                RecordSessionDrain(key, part);
+        }
     }
 
     /// <summary>刷新排奶时刻。fromWorkGather：工单挤奶同时记 lastWorkGatherTick。</summary>
@@ -211,7 +325,7 @@ public partial class CompMilkCumMilkable : CompMilkable
             Log.Error(string.Concat(doer, " gathered body resources while not Active: ", parent));
         }
         Pawn pawn = parent as Pawn;
-        float available = Mathf.Min(fResourceAmount, Fullness);
+        float available = Mathf.Min(fResourceAmount, TotalPoolEquivalent());
         float amountToTake;
         if (maxFullness >= 1f)
         {
@@ -234,11 +348,11 @@ public partial class CompMilkCumMilkable : CompMilkable
             }
             amountToTake = available;
         }
-        float fullnessRatioBefore = Fullness / Mathf.Max(0.01f, maxFullness);
+        float fullnessRatioBefore = Mathf.Clamp01(TotalPoolEquivalent() / Mathf.Max(0.01f, maxFullness));
         LactationPhysiologyHelper.BeginSessionDrain(this);
         var drainedKeys = new List<string>();
         var drainedAmounts = new Dictionary<string, float>();
-        float drained = DrainForConsume(amountToTake, drainedKeys, ignoreBreastLock: false, drainedAmounts);
+        float drained = DrainDualStore(amountToTake, drainedKeys, ignoreBreastLock: false, drainedAmounts, wantIsNutrition: false);
         // 挤空/明显排池后清掉溢出累计量，避免 Alert 挤干仍常驻
         if (Fullness < maxFullness * 0.5f)
             overflowAccumulator = 0f;

@@ -314,7 +314,7 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
             base.CompPostTickInterval(ref severityAdjustment, delta);
             return;
         }
-        // 可挤奶时不走基类灌充：额外饥饿按实际产奶量在 UpdateMilkPools 结算，Charge 只镜像池满度。
+        // 可挤奶：不调 base 灌充（避免原版 TryCharge 与自写双扣）。Charge 独立于乳池。
         if (DrugInducedLactation)
             drugLactationAccumulatedTicks += delta;
         else
@@ -330,13 +330,59 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
                 return;
         }
         var milk = CompMilkCumMilkable;
-        this.Charge = milk != null ? milk.Fullness : 0f;
+        milk?.AccumulateAddedNutritionCredit(delta);
+        TickIndependentCharge(delta, milk);
     }
 
-    /// <summary>池满度变化时写入 Charge。赋值仍走基类上限钳制。</summary>
-    internal void SetChargeFromPool(float fullness)
+    /// <summary>
+    /// 原版速率灌 Charge（×BodyResourceGrowthSpeed）；foodCost=gain×basis，经 pendingCredit 冲抵后净扣。
+    /// basis=0 仍灌不扣；停产或满槽跳过。
+    /// </summary>
+    void TickIndependentCharge(int delta, CompMilkCumMilkable milk)
     {
-        Charge = fullness;
+        if (delta <= 0 || Props.ticksToFullCharge <= 0) return;
+        if (Pawn?.needs?.food == null)
+        {
+            milk?.ClearChargeNutritionRateCache();
+            return;
+        }
+
+        float growth = PawnUtility.BodyResourceGrowthSpeed(Pawn);
+        if (growth <= 0f)
+        {
+            milk?.ClearChargeNutritionRateCache();
+            return;
+        }
+
+        float full = Props.fullChargeAmount;
+        float room = full - Charge;
+        if (room <= 1e-4f)
+        {
+            milk?.ClearChargeNutritionRateCache();
+            return;
+        }
+
+        float desired = full / Props.ticksToFullCharge * delta * growth;
+        if (desired <= 1e-8f) return;
+
+        float basis = FoodEnergyHelper.LactationExtraNutritionBasisFactor();
+        float foodCostDesired = desired * basis;
+        // 已被 pending 盖住的部分不再二次卡 CurLevel；仅净扣受饱食限制
+        float credit = milk?.PendingAddedNutritionCredit ?? 0f;
+        float netNeed = Mathf.Max(0f, foodCostDesired - credit);
+        float affordableDesired = basis > 1e-8f
+            ? Mathf.Min(desired, netNeed <= 1e-8f ? desired : (credit + Mathf.Min(netNeed, Pawn.needs.food.CurLevel)) / basis)
+            : desired;
+        float actualGain = Mathf.Min(affordableDesired, room);
+        if (actualGain <= 1e-8f)
+        {
+            milk?.ClearChargeNutritionRateCache();
+            return;
+        }
+
+        Charge = Charge + actualGain;
+        float foodCost = actualGain * basis;
+        milk?.PayChargeFoodCost(foodCost, delta);
     }
 
     /// <summary>泌乳结束：清空双池、移除 Lactating hediff。</summary>
@@ -456,17 +502,42 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
 
             if (Pawn.needs?.food != null)
             {
-                float applied = FoodEnergyHelper.GetAppliedLactationExtraNutritionPerDay(Pawn, out _, out bool poolFullNow);
+                FoodEnergyHelper.GetLactationHungerBreakdown(Pawn,
+                    out float resident, out float chargeNet, out float poolNet, out float reabsorb, out bool dualFull);
                 float fillOnce = FoodEnergyHelper.GetFillCycleNutritionEstimate(Pawn);
                 string fillStr = fillOnce.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);
-                if (poolFullNow)
+                float total = Mathf.Max(0f, resident + chargeNet + poolNet - reabsorb);
+                if (dualFull && total <= 1E-5f)
                     lines.Add("MilkCum.TipHungerFull".Translate(fillStr));
-                else if (growthSpeed > 0f && applied > 1E-5f)
-                    lines.Add("MilkCum.TipHungerFilling".Translate(
-                        applied.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
-                        fillStr));
-                else if (fillOnce > 1E-5f)
-                    lines.Add("MilkCum.TipHungerFillOnly".Translate(fillStr));
+                else
+                {
+                    if (resident > 1E-5f)
+                        lines.Add("MilkCum.TipHungerResident".Translate(
+                            resident.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
+                    if (chargeNet > 1E-5f)
+                        lines.Add("MilkCum.TipHungerCharge".Translate(
+                            chargeNet.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
+                    if (poolNet > 1E-5f)
+                        lines.Add("MilkCum.TipHungerPool".Translate(
+                            poolNet.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
+                    if (reabsorb > 1E-5f)
+                        lines.Add("MilkCum.TipHungerReabsorb".Translate(
+                            reabsorb.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
+                    if (total > 1E-5f || fillOnce > 1E-5f)
+                        lines.Add("MilkCum.TipHungerTotal".Translate(
+                            total.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
+                            fillStr));
+                    else if (fillOnce > 1E-5f)
+                        lines.Add("MilkCum.TipHungerFillOnly".Translate(fillStr));
+                }
+                // 库存：Charge | 池 | 合计
+                float charge = Charge;
+                float pool = CompMilkCumMilkable?.Fullness ?? 0f;
+                float totalNut = CompMilkCumMilkable?.TotalNutrition() ?? charge;
+                lines.Add("MilkCum.TipDualStore".Translate(
+                    charge.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
+                    pool.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
+                    totalNut.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
             }
             else if (Pawn.needs?.energy != null)
             {
@@ -476,6 +547,9 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
                 if (growthSpeed > 0f && !flowStopped && energyPerDay > 1E-5f)
                     lines.Add("MilkCum.TipMechEnergy".Translate(
                         energyPerDay.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
+                float pool = CompMilkCumMilkable?.Fullness ?? 0f;
+                lines.Add("MilkCum.TipDualStoreMech".Translate(
+                    pool.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
             }
 
             if (!IsPermanentLactation)
@@ -548,16 +622,21 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
     public void SetMilkFullness(float fullness)
     {
         CompMilkCumMilkable?.SetFullness(fullness);
-        if (fullness < Charge) Parent?.OnGathered(Charge - fullness);
-        this.Charge = fullness;
     }
-    /// <summary>吸奶/消费后：将 Charge 同步为当前池总满度。triggerGathered 默认 true；逐 tick 吸奶应传 false，避免反复抬 S。</summary>
-    public void SyncChargeFromPool(bool triggerGathered = true)
+
+    /// <summary>历史 API：双库并行后 Charge 不再镜像池满度；保留空实现以免外部调用崩。</summary>
+    public void SyncChargeFromPool(bool triggerGathered = true) { }
+
+    /// <summary>历史 API：不再把池水位写入 Charge。</summary>
+    internal void SetChargeFromPool(float fullness) { }
+
+    /// <summary>从 Charge 扣营养量（双库取奶用）；返回实际扣除。</summary>
+    internal float DrainChargeNutrition(float want)
     {
-        float oldCharge = Charge;
-        Charge = CompMilkCumMilkable != null ? CompMilkCumMilkable.Fullness : 0f;
-        if (triggerGathered && CompMilkCumMilkable != null && oldCharge > Charge)
-            Parent?.OnGathered(oldCharge - Charge);
+        if (want <= 1e-8f || Charge <= 1e-8f) return 0f;
+        float take = Mathf.Min(want, Charge);
+        Charge = Charge - take;
+        return take;
     }
     new public HediffCompProperties_MilkCumLactating Props
     {
