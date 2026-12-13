@@ -1,5 +1,5 @@
 using System;
-using System.Linq;
+using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using MilkCum.Core;
@@ -7,24 +7,43 @@ using Verse;
 
 namespace MilkCum.Compat;
 
-/// <summary>RJW Quirks：恋乳相关 quirk 时心情倍率只读（挤奶/吸奶 Thought 强度）。</summary>
+/// <summary>
+/// RJW Quirks（rjw.quirks）：恋乳/体液相关 quirk 时心情倍率只读。
+/// 现行 API 为 <c>ThingComp_QuirkTracker.HasQuirk(QuirkDef)</c>（非旧 QuirkUtility(Pawn,string)）。
+/// </summary>
 public static class QuirksCompat
 {
     static bool _resolved;
-    static MethodInfo _hasQuirk;
+    static Type _quirkDefType;
+    static Type _trackerType;
+    static MethodInfo _trackerHasQuirk;
+
+    /// <summary>优先按 defName；含旧恋乳名 + 现行体液相关 quirk。</summary>
+    static readonly string[] PreferredDefNames =
+    {
+        "Breasts", "Lactation", "Milk", "Breastplay",
+        "Cumslut", "Buttslut", "Messy",
+    };
 
     static void Ensure()
     {
         if (_resolved) return;
         _resolved = true;
         if (!ModsConfig.IsActive("rjw.quirks")) return;
-        // 仅绑 (Pawn, string)；勿回退到 (Pawn, Quirk) 以免每帧 ArgumentException
-        foreach (var typeName in new[] { "rjw.QuirkUtility", "RJW_Quirks.QuirkUtility", "rjw.Modules.Quirks.QuirkUtility" })
+
+        _quirkDefType = AccessTools.TypeByName("RJWQuirks.QuirkDef");
+        _trackerType = AccessTools.TypeByName("RJWQuirks.ThingComp_QuirkTracker");
+        if (_quirkDefType == null || _trackerType == null) return;
+
+        _trackerHasQuirk = AccessTools.Method(_trackerType, "HasQuirk", new[] { _quirkDefType });
+    }
+
+    public static bool ApiAvailable
+    {
+        get
         {
-            var t = AccessTools.TypeByName(typeName);
-            if (t == null) continue;
-            _hasQuirk = AccessTools.Method(t, "HasQuirk", new[] { typeof(Pawn), typeof(string) });
-            if (_hasQuirk != null) break;
+            Ensure();
+            return _trackerHasQuirk != null && _quirkDefType != null && _trackerType != null;
         }
     }
 
@@ -32,15 +51,41 @@ public static class QuirksCompat
     {
         if (!MilkCumSettings.enableQuirksLactationBridge || pawn == null) return false;
         Ensure();
-        if (_hasQuirk == null) return false;
+        if (_trackerHasQuirk == null) return false;
+
         try
         {
-            foreach (var q in new[] { "Breasts", "Lactation", "Milk", "Breastplay" })
+            object tracker = null;
+            var comps = pawn.AllComps;
+            if (comps == null) return false;
+            for (int i = 0; i < comps.Count; i++)
             {
-                object r = _hasQuirk.GetParameters().Length == 2
-                    ? _hasQuirk.Invoke(null, new object[] { pawn, q })
-                    : null;
-                if (r is bool b && b) return true;
+                if (_trackerType.IsInstanceOfType(comps[i]))
+                {
+                    tracker = comps[i];
+                    break;
+                }
+            }
+            if (tracker == null) return false;
+
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string name in PreferredDefNames)
+            {
+                if (!seen.Add(name)) continue;
+                if (HasNamedQuirk(tracker, name)) return true;
+            }
+
+            // 扩展包可能另加恋乳 quirk：按 defName 子串扫一遍
+            foreach (Def d in GenDefDatabase.GetAllDefsInDatabaseForDef(_quirkDefType))
+            {
+                if (d == null || string.IsNullOrEmpty(d.defName)) continue;
+                string n = d.defName;
+                if (!seen.Add(n)) continue;
+                if (n.IndexOf("Breast", StringComparison.OrdinalIgnoreCase) < 0
+                    && n.IndexOf("Lactat", StringComparison.OrdinalIgnoreCase) < 0
+                    && n.IndexOf("Milk", StringComparison.OrdinalIgnoreCase) < 0)
+                    continue;
+                if (InvokeHasQuirk(tracker, d)) return true;
             }
         }
         catch (Exception e)
@@ -50,7 +95,19 @@ public static class QuirksCompat
         return false;
     }
 
-    /// <summary>心情效果倍率：有恋乳 quirk 时轻微放大正面、缩小负面挤奶相关（调用方可选用）。</summary>
+    static bool HasNamedQuirk(object tracker, string defName)
+    {
+        Def def = GenDefDatabase.GetDef(_quirkDefType, defName, errorOnFail: false);
+        return def != null && InvokeHasQuirk(tracker, def);
+    }
+
+    static bool InvokeHasQuirk(object tracker, Def def)
+    {
+        object r = _trackerHasQuirk.Invoke(tracker, new object[] { def });
+        return r is bool b && b;
+    }
+
+    /// <summary>心情效果倍率：有相关 quirk 时轻微放大正面、缩小负面挤奶相关。</summary>
     public static float MoodFactor(Pawn pawn, bool positive)
     {
         if (!HasLactationQuirk(pawn)) return 1f;

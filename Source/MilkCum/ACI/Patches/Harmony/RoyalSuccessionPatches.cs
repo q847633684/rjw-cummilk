@@ -10,134 +10,27 @@ using Verse;
 
 namespace MilkCum.ACI.Patches.Harmony;
 
+/// <summary>
+/// Vanilla Ideology Expanded - Memes（packageId VanillaExpanded.VMemesE，程序集 VanillaMemesExpanded）。
+/// 旧 API <c>VanillaIdeologyExpanded_Memes.RoyalSuccessionUtility.GetSuccessor</c> 已移除；
+/// 现版在 <c>MapComponent_RoyaltyInheritance.CheckFirstBorn</c> 里给王权称号指定继承人（长子优先）。
+/// 开启 ACI 血脉继承时，在子女中优先强血脉基因持有者。
+/// </summary>
 public static class RoyalSuccessionPatches
 {
     private static bool _initialized;
-
-    [HarmonyPatch]
-    public static class Patch_GetSuccessor
-    {
-        public static bool Prepare()
-        {
-            if (!_initialized)
-            {
-                _initialized = true;
-                Initialize();
-            }
-            if (IsVIEMemesActive)
-            {
-                return _getSuccessorMethod != null;
-            }
-            return false;
-        }
-
-        public static MethodBase? TargetMethod()
-        {
-            return _getSuccessorMethod;
-        }
-
-        [HarmonyPrefix]
-        public static bool Prefix(Pawn pawn, ref Pawn? __result, Precept_Role ___role)
-        {
-            if (ACIMod.Settings?.enableBloodlineSuccession != true)
-            {
-                return true;
-            }
-            if (pawn?.Ideo == null)
-            {
-                return true;
-            }
-            if (!HasInheritedTitlesPrecept(pawn.Ideo))
-            {
-                return true;
-            }
-            List<Pawn> list = GetSuccessionCandidates(pawn, ___role).ToList();
-            if (!list.Any())
-            {
-                return true;
-            }
-            if (!list.Any(BloodlineUtility.HasStrongBloodGene))
-            {
-                return true;
-            }
-            __result = FindStrongestSuccessorFromList(list);
-            return false;
-        }
-
-        private static Pawn? FindStrongestSuccessorFromList(List<Pawn> candidates)
-        {
-            return (from c in candidates
-                select new
-                {
-                    Pawn = c,
-                    Generation = BloodlineUtility.GetBloodlineGeneration(c),
-                    HasStrongBlood = BloodlineUtility.HasStrongBloodGene(c),
-                    HasInbred = BloodlineUtility.HasInbredGene(c),
-                    Age = c.ageTracker.AgeBiologicalYears,
-                    Social = (c.skills?.GetSkill(SkillDefOf.Social)?.Level).GetValueOrDefault()
-                } into c
-                orderby c.Generation descending, c.HasStrongBlood descending, c.HasInbred, c.Social descending, c.Age descending
-                select c).ToList().FirstOrDefault()?.Pawn;
-        }
-
-        public static bool HasInheritedTitlesPrecept(Ideo ideo)
-        {
-            if (ideo?.PreceptsListForReading == null)
-            {
-                return false;
-            }
-            return ideo.PreceptsListForReading.Any((Precept p) => p.def?.defName == "VME_TitleInheritance_Inherited");
-        }
-
-        public static IEnumerable<Pawn> GetSuccessionCandidates(Pawn currentRuler, Precept_Role role)
-        {
-            if (currentRuler?.Map?.mapPawns == null)
-                return Enumerable.Empty<Pawn>();
-            return from p in currentRuler.Map.mapPawns.FreeColonistsAndPrisonersSpawned
-                where p != null && p != currentRuler && p.Ideo == currentRuler.Ideo && !p.Dead && p.RaceProps?.Humanlike == true && CanHoldRole(p, role)
-                where FamilyUtility.IsParentOf(currentRuler, p)
-                select p;
-        }
-
-        private static bool CanHoldRole(Pawn pawn, Precept_Role role)
-        {
-            if (role == null || pawn.Ideo == null)
-            {
-                return false;
-            }
-            if (role.def.roleRequirements != null)
-            {
-                foreach (RoleRequirement roleRequirement in role.def.roleRequirements)
-                {
-                    if (!roleRequirement.Met(pawn, role))
-                    {
-                        return false;
-                    }
-                }
-            }
-            if (pawn.Ideo.GetRole(pawn) != null)
-            {
-                return false;
-            }
-            return true;
-        }
-    }
-
     private static bool? _vieModDetected;
-
-    private static Type? _successionUtilityType;
-
-    private static MethodInfo? _getSuccessorMethod;
+    private static MethodInfo _checkFirstBorn;
 
     public static bool IsVIEMemesActive
     {
         get
         {
-            bool valueOrDefault = _vieModDetected == true;
             if (!_vieModDetected.HasValue)
             {
-                valueOrDefault = ModsConfig.IsActive("vanillaexpanded.vmemese");
-                _vieModDetected = valueOrDefault;
+                // About 为 VanillaExpanded.VMemesE；IsActive 大小写不敏感
+                _vieModDetected = ModsConfig.IsActive("VanillaExpanded.VMemesE")
+                    || ModsConfig.IsActive("vanillaexpanded.vmemese");
             }
             return _vieModDetected.Value;
         }
@@ -146,29 +39,89 @@ public static class RoyalSuccessionPatches
     public static void Initialize()
     {
         if (!IsVIEMemesActive)
-        {
             return;
-        }
         try
         {
-            Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
-            for (int i = 0; i < assemblies.Length; i++)
+            Type mapComp = AccessTools.TypeByName("VanillaMemesExpanded.MapComponent_RoyaltyInheritance");
+            if (mapComp == null)
             {
-                _successionUtilityType = assemblies[i].GetType("VanillaIdeologyExpanded_Memes.RoyalSuccessionUtility");
-                if (_successionUtilityType != null)
-                {
-                    _getSuccessorMethod = _successionUtilityType.GetMethod("GetSuccessor", BindingFlags.Static | BindingFlags.Public);
-                    break;
-                }
+                // 静默：模组在但类型改名时跳过
+                return;
             }
-            if (_successionUtilityType == null)
-            {
-                LogUtility.Warning("VIE Memes detected but RoyalSuccessionUtility not found", LogUtility.LogCategory.Compatibility);
-            }
+            _checkFirstBorn = AccessTools.Method(mapComp, "CheckFirstBorn", new[] { typeof(Pawn) });
         }
         catch (Exception ex)
         {
-            LogUtility.LogException("Error initializing VIE compatibility", ex, LogUtility.LogCategory.Compatibility);
+            LogUtility.LogException("Error initializing VIE Memes royalty inheritance bridge", ex, LogUtility.LogCategory.Compatibility);
         }
+    }
+
+    [HarmonyPatch]
+    public static class Patch_CheckFirstBorn
+    {
+        public static bool Prepare()
+        {
+            if (!_initialized)
+            {
+                _initialized = true;
+                Initialize();
+            }
+            return IsVIEMemesActive && _checkFirstBorn != null;
+        }
+
+        public static MethodBase TargetMethod() => _checkFirstBorn;
+
+        /// <summary>
+        /// VME 原逻辑：存活子女按年龄取最年长。开启血脉继承且理念有 Inherited 戒律时，
+        /// 若子女中有人带强血脉基因，则按血脉世代/基因优先，不再纯长子。
+        /// </summary>
+        [HarmonyPrefix]
+        public static bool Prefix(Pawn pawn, ref Pawn __result)
+        {
+            if (ACIMod.Settings?.enableBloodlineSuccession != true)
+                return true;
+            if (pawn?.Ideo == null || !HasInheritedTitlesPrecept(pawn.Ideo))
+                return true;
+            if (pawn.relations == null)
+                return true;
+
+            List<Pawn> children = pawn.relations.Children
+                .Where(c => c != null && !c.Dead && c.RaceProps?.Humanlike == true)
+                .ToList();
+            if (children.Count == 0)
+                return true;
+            if (!children.Any(BloodlineUtility.HasStrongBloodGene))
+                return true;
+
+            __result = PickBloodlineHeir(children);
+            return false;
+        }
+
+        static Pawn PickBloodlineHeir(List<Pawn> candidates)
+        {
+            return candidates
+                .Select(c => new
+                {
+                    Pawn = c,
+                    Generation = BloodlineUtility.GetBloodlineGeneration(c),
+                    HasStrongBlood = BloodlineUtility.HasStrongBloodGene(c),
+                    HasInbred = BloodlineUtility.HasInbredGene(c),
+                    Age = c.ageTracker?.AgeBiologicalYears ?? 0,
+                    Social = c.skills?.GetSkill(SkillDefOf.Social)?.Level ?? 0
+                })
+                .OrderByDescending(c => c.Generation)
+                .ThenByDescending(c => c.HasStrongBlood)
+                .ThenBy(c => c.HasInbred)
+                .ThenByDescending(c => c.Social)
+                .ThenByDescending(c => c.Age)
+                .First().Pawn;
+        }
+    }
+
+    public static bool HasInheritedTitlesPrecept(Ideo ideo)
+    {
+        if (ideo?.PreceptsListForReading == null)
+            return false;
+        return ideo.PreceptsListForReading.Any(p => p.def?.defName == "VME_TitleInheritance_Inherited");
     }
 }

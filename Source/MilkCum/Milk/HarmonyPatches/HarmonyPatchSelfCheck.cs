@@ -86,15 +86,13 @@ public static class HarmonyPatchSelfCheck
                 new[] { "rjw.quirks" },
                 () =>
                 {
-                    foreach (var typeName in new[] { "rjw.QuirkUtility", "RJW_Quirks.QuirkUtility", "rjw.Modules.Quirks.QuirkUtility" })
-                    {
-                        var t = AccessTools.TypeByName(typeName);
-                        var m = AccessTools.Method(t, "HasQuirk", new[] { typeof(Pawn), typeof(string) });
-                        if (m != null) return m;
-                    }
-                    return null;
+                    // 现行 rjw-quirks：ThingComp_QuirkTracker.HasQuirk(QuirkDef)
+                    var quirkDef = AccessTools.TypeByName("RJWQuirks.QuirkDef");
+                    var tracker = AccessTools.TypeByName("RJWQuirks.ThingComp_QuirkTracker");
+                    if (quirkDef == null || tracker == null) return null;
+                    return AccessTools.Method(tracker, "HasQuirk", new[] { quirkDef });
                 },
-                "RJW Quirks.HasQuirk(Pawn,string)");
+                "RJW Quirks.ThingComp_QuirkTracker.HasQuirk(QuirkDef)");
         }
         catch (Exception ex)
         {
