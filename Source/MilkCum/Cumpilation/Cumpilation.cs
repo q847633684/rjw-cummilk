@@ -11,7 +11,8 @@ public static class Cumpilation
 {
     static Cumpilation()
     {
-        ModLog.Message("Cumpilation Loaded - Let's go you cumsluts");
+        if (Prefs.DevMode)
+            ModLog.Message("Cumpilation loaded.");
 
         // Print* → ModLog.Debug，已受 EnableCumpilationDebugLogging 门控；此处再跳过枚举，避免关调试时白扫 DefDatabase
         if (Settings.EnableCumpilationDebugLogging || Prefs.DevMode)

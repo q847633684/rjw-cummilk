@@ -23,7 +23,7 @@ public static class LogUtility
     private static string FormatMessage(string message, LogCategory category)
     {
         string text = ((category == LogCategory.None) ? "" : $"[{category}] ");
-        return "[A.C.I. Debug] " + text + message;
+        return "[MilkCum][ACI] " + text + message;
     }
 
     public static void DebugMessage(string message)

@@ -23,7 +23,8 @@ internal static class ApplyPatches
     static ApplyPatches()
     {
         Harmony = new Harmony("com.akaster.rimworld.mod.milkcum.pipe");
-        Log.Message("[MilkCum]: Vanilla Expanded Framework Loaded, Adding Pipe Systems...");
+        if (Prefs.DevMode)
+            Log.Message("[MilkCum] Vanilla Expanded Framework loaded; adding pipe systems.");
         AddResourceConversions();
         EventHelper.OnPostLoadLong += RegisterPipeNets;
         EventHelper.OnPostLoadLong += ResolveLang;

@@ -34,7 +34,7 @@ public static class BirthEventService
     {
         if (!PawnHelper.IsValidBaby(baby))
         {
-            Log.Warning("[ACI-Test-Diag] BirthEventService: Invalid baby " + baby.LabelShort + ". Skipping special birth handling.");
+            Log.Warning("[MilkCum][ACI] BirthEventService: invalid baby " + baby.LabelShort + ". Skipping special birth handling.");
             return;
         }
         bool flag = BloodlineUtility.HasStrongBloodGene(baby);

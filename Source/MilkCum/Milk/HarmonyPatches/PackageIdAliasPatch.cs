@@ -51,7 +51,7 @@ public static class PackageIdAliasPatch
             }
             harmony.Patch(method, prefix: new HarmonyMethod(typeof(PackageIdAliasPatch), nameof(IsActive_Prefix)));
             applied = true;
-            Log.Message($"[MilkCum] PackageId alias active: {CumpilationId} / {EqualMilkingId} → {SelfId}");
+            MilkCumLog.DevMessage($"[MilkCum] PackageId alias active: {CumpilationId} / {EqualMilkingId} → {SelfId}");
         }
         catch (Exception ex)
         {
@@ -70,7 +70,7 @@ public static class PackageIdAliasPatch
         try
         {
             AppDomain.CurrentDomain.AssemblyResolve += ResolveMergedAssembly;
-            Log.Message($"[MilkCum] AssemblyResolve: {CumpilationAssemblyName} / {EqualMilkingAssemblyName} → MilkCum");
+            MilkCumLog.DevMessage($"[MilkCum] AssemblyResolve: {CumpilationAssemblyName} / {EqualMilkingAssemblyName} → MilkCum");
         }
         catch (Exception ex)
         {

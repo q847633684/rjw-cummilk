@@ -23,7 +23,7 @@ public static class ModInitializer
         {
             if (!AreDefsLoaded())
             {
-                Log.Warning("[ACI] Defs not loaded yet, initialization will retry.");
+                Log.Warning("[MilkCum][ACI] Defs not loaded yet, initialization will retry.");
                 return;
             }
             if (!ModsConfig.BiotechActive)
@@ -33,7 +33,7 @@ public static class ModInitializer
             }
             InitializeCore();
             _initialized = true;
-            Log.Message("[Allow Consensual Incest] Mod initialized successfully!");
+            MilkCum.Core.MilkCumLog.DevMessage("[MilkCum][ACI] initialized.");
         }
         catch (Exception ex)
         {

@@ -145,7 +145,7 @@ public static class DubsBadHygieneCompat
             if (!_warnedMissingPawnNeed)
             {
                 _warnedMissingPawnNeed = true;
-                Log.Warning("[MilkCum] DBH Hygiene NeedDef 存在，但该 pawn 无此 Need，乳腺炎卫生已回退房间清洁度。");
+                Log.Warning("[MilkCum] DBH Hygiene NeedDef exists but this pawn has no Hygiene need; mastitis hygiene fell back to room cleanliness.");
             }
         }
         else if (MilkCumSettings.useDubsBadHygieneForMastitis
@@ -154,7 +154,7 @@ public static class DubsBadHygieneCompat
                  && !_warnedMissingNeed)
         {
             _warnedMissingNeed = true;
-            Log.Warning("[MilkCum] 已装 Dubs Bad Hygiene，但未找到 Hygiene NeedDef；乳腺炎卫生使用房间清洁度。");
+            Log.Warning("[MilkCum] Dubs Bad Hygiene is active but Hygiene NeedDef was not found; mastitis hygiene uses room cleanliness.");
         }
 
         return GetRoomCleanlinessRisk(pawn);
@@ -478,7 +478,7 @@ public static class DubsBadHygieneCompat
                     }
                 }
                 if (_cachedPushSewageMethod == null)
-                    Log.WarningOnce("[MilkCum] 检测到 DBH CompPipe，但未匹配到 pipeNet.PushSewage(float)，污水管网排污已跳过。", 78431201);
+                    Log.WarningOnce("[MilkCum] Found DBH CompPipe but no matching pipeNet.PushSewage(float); sewage push skipped.", 78431201);
             }
 
             if (_cachedPushSewageMethod == null) return;
@@ -488,7 +488,7 @@ public static class DubsBadHygieneCompat
         }
         catch (Exception ex)
         {
-            Log.WarningOnce($"[MilkCum] DBH 污水管网推送异常（已安全跳过）：{ex.Message}", 78431202);
+            Log.WarningOnce($"[MilkCum] DBH sewage push failed (skipped safely): {ex.Message}", 78431202);
         }
     }
 }

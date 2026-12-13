@@ -26,7 +26,7 @@
     <xpath>Defs/HediffDef[defName="Lactating"]/stages</xpath>
     <value>
       <stages>
-        <li><minSeverity>0</minSeverity><label>泌乳中</label></li>
+        <li><minSeverity>0</minSeverity><label>lactating</label></li>
       </stages>
     </value>
   </Operation>

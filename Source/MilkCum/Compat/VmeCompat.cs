@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using HarmonyLib;
+using MilkCum.Core;
 using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
@@ -29,7 +30,7 @@ public static class VmeCompat
         {
             PatchAssigningCandidates(harmony);
             PatchLayMilk(harmony);
-            Log.Message("[MilkCum] Vanilla Milk Expanded bridge active.");
+            MilkCumLog.DevMessage("[MilkCum] Vanilla Milk Expanded bridge active.");
         }
         catch (Exception ex)
         {
@@ -52,7 +53,7 @@ public static class VmeCompat
         Type box = FindType("CompAssignableToPawn_Box", "Building_Milk.CompAssignableToPawn_Box");
         if (box == null)
         {
-            Log.Message("[MilkCum] VME CompAssignableToPawn_Box not found; skip AssigningCandidates patch.");
+            MilkCumLog.DevMessage("[MilkCum] VME CompAssignableToPawn_Box not found; skip AssigningCandidates patch.");
             return;
         }
         MethodInfo getter = AccessTools.PropertyGetter(box, "AssigningCandidates");
@@ -70,7 +71,7 @@ public static class VmeCompat
         Type giver = FindType("JobGiver_LayMilk", "Building_Milk.JobGiver_LayMilk", "VJobGiver_LayMilk");
         if (giver == null)
         {
-            Log.Message("[MilkCum] VME JobGiver_LayMilk not found; skip TryGiveJob patch.");
+            MilkCumLog.DevMessage("[MilkCum] VME JobGiver_LayMilk not found; skip TryGiveJob patch.");
             return;
         }
         MethodInfo tryGive = AccessTools.Method(giver, "TryGiveJob");

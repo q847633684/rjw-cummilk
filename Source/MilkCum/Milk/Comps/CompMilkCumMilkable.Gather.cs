@@ -289,6 +289,9 @@ public partial class CompMilkCumMilkable : CompMilkable
         return remaining;
     }
 
+    static readonly List<string> GatheredDrainedKeysScratch = new();
+    static readonly Dictionary<string, float> GatheredDrainedAmountsScratch = new();
+
     static void RecordDrain(string key, float take, List<string> drainedKeys, Dictionary<string, float> drainedAmounts)
     {
         if (string.IsNullOrEmpty(key) || take <= 0f) return;
@@ -335,9 +338,9 @@ public partial class CompMilkCumMilkable : CompMilkable
         }
         float fullnessRatioBefore = Mathf.Clamp01(TotalPoolEquivalent() / Mathf.Max(0.01f, maxFullness));
         LactationPhysiologyHelper.BeginSessionDrain(this);
-        var drainedKeys = new List<string>();
-        var drainedAmounts = new Dictionary<string, float>();
-        float drained = DrainDualStore(amountToTake, drainedKeys, ignoreBreastLock: false, drainedAmounts, wantIsNutrition: false);
+        GatheredDrainedKeysScratch.Clear();
+        GatheredDrainedAmountsScratch.Clear();
+        float drained = DrainDualStore(amountToTake, GatheredDrainedKeysScratch, ignoreBreastLock: false, GatheredDrainedAmountsScratch, wantIsNutrition: false);
         // 挤空/明显排池后清掉溢出累计量，避免 Alert 挤干仍常驻
         if (Fullness < maxFullness * 0.5f)
             overflowAccumulator = 0f;
@@ -348,7 +351,7 @@ public partial class CompMilkCumMilkable : CompMilkable
             * LactationPhysiologyHelper.GetLetdownStimulusMultiplier(pawn, this)
             * LactationSocialHelper.GatherLetdownAmbienceMult(pawn);
         var lactHediff = pawn.LactatingHediffWithComps();
-        lactHediff?.OnGatheredLetdownByKeys(drainedKeys, letdownMult);
+        lactHediff?.OnGatheredLetdownByKeys(GatheredDrainedKeysScratch, letdownMult);
         // 与便携泵同口径：相对整池容量，避免 drained/amountToTake≈1 几乎每次都清 undrained
         float drainRatio = drained / Mathf.Max(0.01f, maxFullness);
         LactationPhysiologyHelper.NotifyGatherIntensity(this,
@@ -386,7 +389,7 @@ public partial class CompMilkCumMilkable : CompMilkable
             IdeoCompat.NotifyMilked(pawn, doer, allowed, fullnessRatioBefore);
             SexperienceCompat.LearnFromMilking(doer, QuirksCompat.HasLactationQuirk(doer) ? 55f : 40f);
             // 按侧分摊件数，各侧独立盖章（与便携泵同口径）
-            EmitGatheredBySide(doer, milkingSpot, drainedAmounts, drained, num);
+            EmitGatheredBySide(doer, milkingSpot, GatheredDrainedAmountsScratch, drained, num);
         }
         SyncBaseFullness();
         // 10.8-5：挤奶心情细分 — 被允许的人挤奶给正面记忆，否则给强制挤奶负面记忆

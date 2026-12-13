@@ -12,6 +12,6 @@ public static class AciPatchBootstrap
         if (harmony == null) return;
         PatchBootstrap.ApplyNamespaceBounded(harmony, typeof(AciPatchBootstrap).Assembly,
             ns => ns == "MilkCum.ACI" || ns.StartsWith("MilkCum.ACI."));
-        Log.Message("[MilkCum] ACI Harmony patches applied.");
+        MilkCumLog.DevMessage("[MilkCum] ACI Harmony patches applied.");
     }
 }
