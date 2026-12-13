@@ -77,7 +77,7 @@ public class JobDriver_OverflowingCumflation : JobDriver
         if (chosenFluid?.fluid?.filth == null) { return; }
 
         // Currently, the Hediff can have atmost 3 Severity. This should also be the Max-Distance.
-        int maxDistance = (int) ((cumflationHediff.Severity - 1.0f) / 0.5f);
+        int maxDistance = Math.Max(1, (int) ((cumflationHediff.Severity - 1.0f) / 0.5f));
         IntVec3 filthPosition = GetRandomNearbyPosition(maxDistance);
 
         FilthMaker.TryMakeFilth(filthPosition, pawn.Map, chosenFluid.fluid.filth);
@@ -86,18 +86,18 @@ public class JobDriver_OverflowingCumflation : JobDriver
 
     private IntVec3 GetRandomNearbyPosition(int maxDistance = 3, int retries = 6)
     {
+        if (maxDistance < 1) maxDistance = 1;
         IntVec3 offset = orientation * random.Next(0, maxDistance);
         IntVec3 positionCandidate = pawn.PositionHeld + offset;
-        if (retries <= 0) { 
-            // In case we are unable to spawn things for too many times, we just put it below the pawn. That should always be fine. 
-            return positionCandidate;
-        }
+        Map map = pawn.MapHeld;
+        bool inBounds = map != null && positionCandidate.InBounds(map);
+        if (retries <= 0)
+            return inBounds ? positionCandidate : pawn.PositionHeld;
         // Quick Check whether the cell is in the room, not to spawn through walls etc. 
         Room room = pawn.GetRoom();
-        if (room == null || room.ContainsCell(positionCandidate))
+        if (inBounds && (room == null || room.ContainsCell(positionCandidate)))
             return positionCandidate;
-        else 
-            return GetRandomNearbyPosition(maxDistance, retries-1);
+        return GetRandomNearbyPosition(maxDistance, retries-1);
     }
 
     public override bool CanBeginNowWhileLyingDown() => true;

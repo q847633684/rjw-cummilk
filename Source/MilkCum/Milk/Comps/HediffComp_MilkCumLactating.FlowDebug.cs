@@ -71,9 +71,7 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
                 float conditionsE = Pawn.GetConditionsForSide(e.Key);
                 float stretch = e.Capacity * adaptMult * e.StretchCapFactor;
                 float fullE = milkComp.GetFullnessForKey(e.Key);
-                float pressureE = MilkCumSettings.enablePressureFactor
-                    ? MilkCumSettings.GetPressureFactor(fullE / Mathf.Max(0.001f, stretch))
-                    : (fullE >= stretch ? 0f : 1f);
+                float pressureE = CompMilkCumMilkable.SidePressureFactor(e.AutoStopWithoutOverflow, fullE, stretch);
                 float letdownE = MilkCumSettings.enableLetdownReflex ? GetLetdownReflexFlowMultiplier(e.Key) : 1f;
                 float weightSansConditions = e.FlowMultiplier * pressureE * letdownE * milkComp.GetSideWeaningFlowRatio(e.Key);
                 float contrib = conditionsE * weightSansConditions;
@@ -95,7 +93,8 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
                 float basePerDayFallback = r.Drive * r.Hunger * r.Conditions * r.Genes * r.Setting * r.Menstruation * r.Gonadz * r.Environment;
                 flow = basePerDayFallback * r.RjwSum;
                 // 回退支与实装一致：关压力时按撑大硬顶停，不用 maxFullness
-                if (!MilkCumSettings.enablePressureFactor && fullness >= stretchTotal) flow = 0f;
+                if (milkComp.IsPoolFullForNutrition()) flow = 0f;
+                else if (!MilkCumSettings.enablePressureFactor && fullness >= stretchTotal) flow = 0f;
                 else if (MilkCumSettings.enablePressureFactor) flow *= r.Pressure;
                 if (MilkCumSettings.enableLetdownReflex) flow *= r.Letdown;
             }

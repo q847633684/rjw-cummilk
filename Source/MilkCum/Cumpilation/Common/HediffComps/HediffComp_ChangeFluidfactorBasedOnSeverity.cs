@@ -31,16 +31,19 @@ public class HediffComp_ChangeFluidfactorBasedOnSeverity : HediffComp
         base.CompPostTick(ref severityAdjustment);
 
         if (parent.pawn.IsHashIntervalTick(2000)) {
+            float nextMultiplier = CalculateOutput();
             foreach (ISexPartHediff sexPart in Props.GetSexPartHediffs(parent.pawn)) {
+                var partComp = sexPart?.GetPartComp();
+                if (partComp == null) continue;
                 // Adjust back to before this Comp
                 if ( (lastMultiplier != float.MinValue) && lastMultiplier > 0) 
                 {
-                    sexPart.GetPartComp().partFluidMultiplier /= lastMultiplier;
+                    partComp.partFluidMultiplier /= lastMultiplier;
                 }
                 // Re-Adjust based on the new change by this Hediff
-                sexPart.GetPartComp().partFluidMultiplier *= CalculateOutput();
-                lastMultiplier = CalculateOutput();
+                partComp.partFluidMultiplier *= nextMultiplier;
             }
+            lastMultiplier = nextMultiplier;
         }
     }
 
@@ -52,7 +55,9 @@ public class HediffComp_ChangeFluidfactorBasedOnSeverity : HediffComp
         if (Pawn != null && !Pawn.Dead && lastMultiplier != float.MinValue && lastMultiplier > 0.0) { 
             foreach(ISexPartHediff sexPart in Props.GetSexPartHediffs(Pawn))
             {
-                sexPart.GetPartComp().partFluidMultiplier /= lastMultiplier;
+                var partComp = sexPart?.GetPartComp();
+                if (partComp == null) continue;
+                partComp.partFluidMultiplier /= lastMultiplier;
             }
         }
     }

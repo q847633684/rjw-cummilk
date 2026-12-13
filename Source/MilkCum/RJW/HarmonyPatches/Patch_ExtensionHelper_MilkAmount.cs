@@ -34,7 +34,12 @@ public static class Patch_ExtensionHelper_MilkAmount
                 if (b is Hediff excluded && RJWBreastTypeProfile.Get(excluded.def).ExcludeFromMilkPool) continue;
                 pairs++;
             }
-            if (pairs <= 0) return;
+            if (pairs <= 0)
+            {
+                Alert_FluidMultiplier.Culprits.Remove(pawn);
+                __result = 0f;
+                return;
+            }
             Alert_FluidMultiplier.Culprits.Remove(pawn);
             __result *= pairs;
             return;
@@ -56,7 +61,12 @@ public static class Patch_ExtensionHelper_MilkAmount
             multiplier += BreastPoolExtensions.ClampFluidMultiplier(m);
             n++;
         }
-        if (n <= 0) return;
+        if (n <= 0)
+        {
+            Alert_FluidMultiplier.Culprits.Remove(pawn);
+            __result = 0f;
+            return;
+        }
         if (rawSum <= 0f)
             Alert_FluidMultiplier.Culprits.Add(pawn);
         else
@@ -68,6 +78,7 @@ public static class Patch_ExtensionHelper_MilkAmount
     [HarmonyPatch(typeof(PawnMilkQueryExtensions), nameof(PawnMilkQueryExtensions.MilkDef))]
     public static bool MilkDef_Prefix(Pawn pawn, ref ThingDef __result)
     {
+        if (pawn == null) return true;
         if (ModsConfig.AnomalyActive && pawn.IsEntity && MilkCumDefOf.MilkCum_AlienMilk != null)
             return true;
         if (pawn.genes?.GenesListForReading.Any(x => x.Active && x.def.defName.StartsWith(Constants.MILK_TYPE_PREFIX)) == true)
@@ -79,6 +90,7 @@ public static class Patch_ExtensionHelper_MilkAmount
 
         foreach (ISexPartHediff breast in breasts)
         {
+            if (breast is Hediff excluded && RJWBreastTypeProfile.Get(excluded.def).ExcludeFromMilkPool) continue;
             if (breast.GetPartComp()?.Fluid?.consumable is ThingDef consumable && consumable.defName != "Milk")
             {
                 __result = consumable;

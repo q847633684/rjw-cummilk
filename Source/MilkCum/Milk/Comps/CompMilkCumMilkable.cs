@@ -109,7 +109,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     internal Dictionary<int, float> visualLastAppliedDelta;
     /// <summary>当前乳腺炎绑定的池侧 key（可多对）；无炎 hediff 时清空。</summary>
     internal HashSet<string> mastitisInflamedSides;
-    /// <summary>最近一次双库扣量里，实际从乳池扣到的侧。Charge 分摊不写入这里。</summary>
+    /// <summary>最近一次乳池扣量里实际扣到的侧。Charge 分摊不写入这里。直接 DrainForConsume 也会刷新。</summary>
     internal readonly HashSet<string> qualityPoolDrainedKeys = new();
     internal bool qualityPoolDrainedKeysValid;
 
@@ -285,6 +285,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         Scribe_Values.Look(ref lastFullPoolLetterTick, "PoolLastFullPoolLetterTick", -1);
         Scribe_Values.Look(ref capacityAdaptation, "MilkCum.CapacityAdaptation", 0f);
         Scribe_Values.Look(ref gatherCarryover, "MilkCum.GatherCarryover", 0f);
+        Scribe_Values.Look(ref pendingAddedNutritionCredit, "MilkCum.PendingAddedNutritionCredit", 0f);
         Scribe_Values.Look(ref lactationBirthTick, "MilkCum.LactationBirthTick", -1);
         Scribe_Values.Look(ref weaningFactor, "MilkCum.WeaningFactor", 1f);
         Scribe_Values.Look(ref undrainedDayAccum, "MilkCum.UndrainedDayAccum", 0f);
@@ -607,9 +608,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         maxFullness = baseMax + capacityAdaptation;
         RefreshLactationFoodMaxBonus();
         float tickAdaptMult = GetAdaptationCapacityMultiplier(baseMax);
-        float stretchTotal = GetStretchTotalCapacity(tickEntries, tickAdaptMult);
-        if (leftFullness + rightFullness > stretchTotal + 1E-4f)
-            ClampBreastFullnessToStretchCaps(tickEntries, tickAdaptMult);
+        ClampBreastFullnessToStretchCaps(tickEntries, tickAdaptMult);
 
         if (p.IsHashIntervalTick(120, delta))
             UpdateHealthHediffs();

@@ -1,5 +1,6 @@
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -50,7 +51,7 @@ public static class MilkQualityHelper
             for (int i = 0; i < drainedKeys.Count; i++)
             {
                 string key = drainedKeys[i];
-                if (milk.qualityPoolDrainedKeysValid && !milk.qualityPoolDrainedKeys.Contains(key))
+                if (!QualityPoolDrainMath.CountsTowardMastitisCap(milk.qualityPoolDrainedKeysValid, milk.qualityPoolDrainedKeys, key))
                     continue;
                 if (inflamed.Contains(key)) return true;
             }

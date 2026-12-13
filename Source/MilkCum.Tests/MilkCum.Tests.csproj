@@ -21,7 +21,9 @@
     <Compile Include="..\MilkCum\Milk\Data\LactationPhysiologyMath.cs" Link="LactationPhysiologyMath.cs" />
     <Compile Include="..\MilkCum\Milk\Data\DualMilkStoreMath.cs" Link="DualMilkStoreMath.cs" />
     <Compile Include="..\MilkCum\Milk\Data\BreastTraitAggregateMath.cs" Link="BreastTraitAggregateMath.cs" />
+    <Compile Include="..\MilkCum\Milk\Data\BreastTraitKeywordMath.cs" Link="BreastTraitKeywordMath.cs" />
     <Compile Include="..\MilkCum\Milk\Data\BreastAsymmetryMath.cs" Link="BreastAsymmetryMath.cs" />
+    <Compile Include="..\MilkCum\Milk\Data\QualityPoolDrainMath.cs" Link="QualityPoolDrainMath.cs" />
   </ItemGroup>
 
   <ItemGroup>

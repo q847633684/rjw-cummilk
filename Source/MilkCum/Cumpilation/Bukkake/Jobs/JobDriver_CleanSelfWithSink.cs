@@ -51,18 +51,27 @@ public class JobDriver_CleanSelfWithSink : JobDriver
             defaultCompleteMode = ToilCompleteMode.Never
         };
         cleaning.AddFinishAction(Finish);
-        cleaning.WithProgressBar(TargetIndex.A, () => progress / CleaningTime);
+        cleaning.WithProgressBar(TargetIndex.A, () => progress / UnityEngine.Mathf.Max(1f, CleaningTime));
 
         yield return cleaning;
     }
 
     protected void CleaningInit()
     {
+        if (FluidSink == null)
+        {
+            pawn.jobs.EndCurrentJob(JobCondition.Errored);
+            return;
+        }
         hediffcache = pawn.health.hediffSet.hediffs.Find(x => BukkakeUtility.IsSplashHediff(x) && BukkakeUtility.IsSupportedSink(x.def,FluidSink));
         controllers = pawn.health.hediffSet.hediffs.Where(c => c is Hediff_CoverageController).Cast<Hediff_CoverageController>().ToList();
 
         GatherBuilding = FluidSink.def.GetModExtension<FluidGatheringBuilding>();
-        if (GatherBuilding == null) pawn.jobs.EndCurrentJob(JobCondition.Errored);
+        if (GatherBuilding == null)
+        {
+            pawn.jobs.EndCurrentJob(JobCondition.Errored);
+            return;
+        }
         if (hediffcache == null)
         {
             pawn.jobs.EndCurrentJob(JobCondition.Succeeded);

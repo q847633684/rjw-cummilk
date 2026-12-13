@@ -3,20 +3,32 @@ namespace MilkCum.Milk.Data;
 /// <summary>胸型特性容量加权聚合（纯计算，可单测）。</summary>
 public static class BreastTraitAggregateMath
 {
+    /// <summary>容量加权累加。运行时逐条加入，避免为聚合再分配数组。</summary>
+    public struct WeightedAcc
+    {
+        public float SumW;
+        public float Sum;
+
+        public void Add(float capacity, float value)
+        {
+            if (capacity <= 0f) return;
+            SumW += capacity;
+            Sum += capacity * value;
+        }
+
+        public float Average(float fallback)
+            => SumW > 1e-5f ? Sum / SumW : fallback;
+    }
+
     /// <summary>按容量加权平均；权重全 0 时返回 fallback。</summary>
     public static float CapacityWeightedAverage(float[] capacities, float[] values, float fallback)
     {
         if (capacities == null || values == null || capacities.Length == 0 || capacities.Length != values.Length)
             return fallback;
-        float sumW = 0f, sum = 0f;
+        var acc = new WeightedAcc();
         for (int i = 0; i < capacities.Length; i++)
-        {
-            float w = capacities[i];
-            if (w <= 0f) continue;
-            sumW += w;
-            sum += w * values[i];
-        }
-        return sumW > 1e-5f ? sum / sumW : fallback;
+            acc.Add(capacities[i], values[i]);
+        return acc.Average(fallback);
     }
 
     /// <summary>

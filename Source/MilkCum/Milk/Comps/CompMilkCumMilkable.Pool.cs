@@ -81,11 +81,41 @@ public partial class CompMilkCumMilkable : CompMilkable
     /// <summary>舒适满阈值（胀满 hediff / ticksFullPool）：0.95 × maxFullness（含适应，不含撑大）。</summary>
     public float ComfortFullThreshold => 0.95f * maxFullness;
 
-    /// <summary>扣粮/悬停「池满停产」：已达撑大硬顶，且关压力（开压力时硬顶后仍有微量溢出产奶，继续扣粮）。</summary>
+    /// <summary>扣粮/悬停「池满停产」：已达撑大硬顶，且关压力（开压力时硬顶后仍有微量溢出产奶，继续扣粮）。全部有效侧都是自动停流且各自到硬顶时，即使开着压力也视为停产。</summary>
     public bool IsPoolFullForNutrition()
     {
+        if (AreAutoStopSidesAtHardCap()) return true;
         if (Fullness < GetStretchTotalCapacity() - 1E-4f) return false;
         return !MilkCumSettings.enablePressureFactor;
+    }
+
+    /// <summary>自动停流侧到达硬顶后流速为 0；其余侧仍按压力曲线或关压力时的硬顶停流。</summary>
+    internal static float SidePressureFactor(bool autoStopWithoutOverflow, float fullness, float stretchCap)
+    {
+        if (autoStopWithoutOverflow && fullness >= stretchCap - 1e-4f)
+            return 0f;
+        if (MilkCumSettings.enablePressureFactor)
+            return MilkCumSettings.GetPressureFactor(fullness / Mathf.Max(0.001f, stretchCap));
+        return fullness >= stretchCap ? 0f : 1f;
+    }
+
+    bool AreAutoStopSidesAtHardCap()
+    {
+        if (Pawn == null) return false;
+        var entries = Pawn.GetBreastPoolEntries();
+        if (entries == null || entries.Count == 0) return false;
+        float adapt = GetAdaptationCapacityMultiplier(SumEntryCapacity(entries, 0f));
+        bool any = false;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            BreastPoolEntry e = entries[i];
+            if (e.Capacity <= 1e-4f) continue;
+            if (!e.AutoStopWithoutOverflow) return false;
+            float stretch = e.Capacity * adapt * e.StretchCapFactor;
+            if (GetFullnessForKey(e.Key) < stretch - 1e-4f) return false;
+            any = true;
+        }
+        return any;
     }
 
     /// <summary>按 key 取该乳当前水位，用于健康页悬停等；无该 key 时返回 0。</summary>
@@ -161,7 +191,8 @@ public partial class CompMilkCumMilkable : CompMilkable
 
     public void AccumulateAddedNutritionCredit(int delta)
     {
-        if (delta <= 0 || Pawn?.needs?.food == null)
+        if (delta <= 0) return;
+        if (Pawn?.needs?.food == null)
         {
             pendingAddedNutritionCredit = 0f;
             return;
@@ -173,11 +204,9 @@ public partial class CompMilkCumMilkable : CompMilkable
             return;
         }
         float perDay = LactatingAddedNutrition.GetEffectivePerDay(lact);
+        // 常驻营养已预扣时保留额度，等产奶结算冲抵；停产当帧不能清掉，否则会重复扣粮。
         if (perDay <= DualMilkStoreMath.Epsilon)
-        {
-            pendingAddedNutritionCredit = 0f;
             return;
-        }
         pendingAddedNutritionCredit = Mathf.Min(
             PendingAddedNutritionCreditCap,
             pendingAddedNutritionCredit + perDay * delta / 60000f);
@@ -313,6 +342,21 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (overflow <= 0f) return 0f;
         if (e.AutoStopWithoutOverflow) return 0f;
         return overflow * Mathf.Max(0f, e.OverflowSensitivity);
+    }
+
+    /// <summary>营养/口渴按实际溢出量结算；自动停流侧丢掉的溢出不计。灵敏度只放大污物。</summary>
+    static float PairOverflowForNutrition(float overflow, BreastPoolEntry left, BreastPoolEntry right)
+    {
+        if (overflow <= 0f) return 0f;
+        if (left.AutoStopWithoutOverflow && right.AutoStopWithoutOverflow) return 0f;
+        if (left.AutoStopWithoutOverflow || right.AutoStopWithoutOverflow) return overflow * 0.5f;
+        return overflow;
+    }
+
+    static float SingleOverflowForNutrition(float overflow, BreastPoolEntry e)
+    {
+        if (overflow <= 0f || e.AutoStopWithoutOverflow) return 0f;
+        return overflow;
     }
 
     /// <summary>
@@ -467,6 +511,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         breastFullness?.Clear();
         cachedLactationFoodMaxBonus = 0f;
         gatherCarryover = 0f;
+        pendingAddedNutritionCredit = 0f;
         ClearMastitisSides();
         ResetSideWeaning();
         SyncBaseFullness();
@@ -509,6 +554,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         // Active 已保证有乳池才进入，此处不再判空
         breastFullness ??= new Dictionary<string, float>();
         float overflowTotal = 0f;
+        float nutritionOverflowTotal = 0f;
         // 饥饿停产：停进水，不冻死后台生理（回缩/喷乳/耐受/满池/炎症/退奶）
         float flowPerTickScale = hungerFactor <= 0f ? 0f : basePerDay / 60000f * deltaTicks;
         SyncLeftRightFromBreastFullness(entries);
@@ -557,12 +603,8 @@ public partial class CompMilkCumMilkable : CompMilkable
                     float stretchRight = rightCap * rightE.StretchCapFactor;
                     float curLeft = breastFullness.TryGetValue(leftE.Key, out float vl) ? vl : 0f;
                     float curRight = breastFullness.TryGetValue(rightE.Key, out float vr) ? vr : 0f;
-                    float pressureLeft = MilkCumSettings.enablePressureFactor
-                        ? MilkCumSettings.GetPressureFactor(curLeft / Mathf.Max(0.001f, stretchLeft))
-                        : (curLeft >= stretchLeft ? 0f : 1f);
-                    float pressureRight = MilkCumSettings.enablePressureFactor
-                        ? MilkCumSettings.GetPressureFactor(curRight / Mathf.Max(0.001f, stretchRight))
-                        : (curRight >= stretchRight ? 0f : 1f);
+                    float pressureLeft = SidePressureFactor(leftE.AutoStopWithoutOverflow, curLeft, stretchLeft);
+                    float pressureRight = SidePressureFactor(rightE.AutoStopWithoutOverflow, curRight, stretchRight);
                     float conditionsLeft = Pawn.GetConditionsForSide(leftE.Key);
                     float conditionsRight = Pawn.GetConditionsForSide(rightE.Key);
                     float flowLeft = leftE.FlowMultiplier * flowPerTickScale * conditionsLeft * pressureLeft * GetSideWeaningFlowRatio(leftE.Key) * (MilkCumSettings.enableLetdownReflex ? lactatingComp.GetLetdownReflexFlowMultiplier(leftE.Key) : 1f);
@@ -571,6 +613,7 @@ public partial class CompMilkCumMilkable : CompMilkable
                     breastFullness[leftE.Key] = curLeft;
                     breastFullness[rightE.Key] = curRight;
                     overflowTotal += ApplyPairOverflowTraits(overflow, leftE, rightE);
+                    nutritionOverflowTotal += PairOverflowForNutrition(overflow, leftE, rightE);
                 }
                 else
                 {
@@ -580,21 +623,20 @@ public partial class CompMilkCumMilkable : CompMilkable
                         float baseCap = e.Capacity * adaptMult;
                         float stretchCap = baseCap * e.StretchCapFactor;
                         float current = breastFullness.TryGetValue(e.Key, out float v) ? v : 0f;
-                        float pressure = MilkCumSettings.enablePressureFactor
-                            ? MilkCumSettings.GetPressureFactor(current / Mathf.Max(0.001f, stretchCap))
-                            : (current >= stretchCap ? 0f : 1f);
+                        float pressure = SidePressureFactor(e.AutoStopWithoutOverflow, current, stretchCap);
                         float conditionsE = Pawn.GetConditionsForSide(e.Key);
                         float flowPerTick = e.FlowMultiplier * flowPerTickScale * conditionsE * pressure * GetSideWeaningFlowRatio(e.Key) * (MilkCumSettings.enableLetdownReflex ? lactatingComp.GetLetdownReflexFlowMultiplier(e.Key) : 1f);
                         var (newFullness, overflow) = LactationPoolState.SingleBreastTickGrowth(current, flowPerTick, baseCap, stretchCap);
                         breastFullness[e.Key] = newFullness;
                         overflowTotal += ApplySingleOverflowTraits(overflow, e);
+                        nutritionOverflowTotal += SingleOverflowForNutrition(overflow, e);
                     }
                 }
             }
         }
         // 毛产量在回缩前取：同 tick「先进水再回缩」时，回缩量不能从产奶成本里抹掉。
         SyncLeftRightFromBreastFullness(entries);
-        float actualProduced = Mathf.Max(0f, (leftFullness + rightFullness) - beforePoolTotal) + overflowTotal;
+        float actualProduced = Mathf.Max(0f, (leftFullness + rightFullness) - beforePoolTotal) + nutritionOverflowTotal;
         // 回缩：每 60 tick 一步；LOD 合并为 retention^n
         float steps = deltaTicks / 60f;
         float retentionPerStep = GetShrinkRetentionPerStep(Pawn);
@@ -809,6 +851,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         leftFullness *= factor;
         rightFullness *= factor;
         SyncBaseFullness();
+        BreastSideSync.Sync(this);
     }
 
     /// <summary>空池灌到目标总量：按 entries 容量占比写入各侧；无条目时左右各半。</summary>
@@ -827,6 +870,7 @@ public partial class CompMilkCumMilkable : CompMilkable
             leftFullness = target * 0.5f;
             rightFullness = target * 0.5f;
             SyncBaseFullness();
+            BreastSideSync.Sync(this);
             return;
         }
         float sumCap = 0f;
@@ -837,6 +881,7 @@ public partial class CompMilkCumMilkable : CompMilkable
             leftFullness = target * 0.5f;
             rightFullness = target * 0.5f;
             SyncBaseFullness();
+            BreastSideSync.Sync(this);
             return;
         }
         for (int i = 0; i < entries.Count; i++)
@@ -846,5 +891,6 @@ public partial class CompMilkCumMilkable : CompMilkable
         }
         SyncLeftRightFromBreastFullness(entries);
         SyncBaseFullness();
+        BreastSideSync.Sync(this, entries);
     }
 }

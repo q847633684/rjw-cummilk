@@ -24,7 +24,7 @@ public struct LactatingDosePayload
             BaselineReserveDays = ext?.ResolvedBaseline(MilkCumSettings.baselineMilkDurationDays)
                 ?? MilkCumSettings.baselineMilkDurationDays,
             MarksDrugInduced = ext?.marksDrugInduced ?? true,
-            AppliesDrugLactationBurden = ext?.appliesDrugLactationBurden ?? true,
+            AppliesDrugLactationBurden = (ext?.marksDrugInduced ?? true) && (ext?.appliesDrugLactationBurden ?? true),
             HighMoodSeverityThreshold = ext?.ResolvedHighMoodThreshold() ?? 2f,
             LactatingGainCapModPercent = ext?.ResolvedLactatingGainCapModPercent(gainFallback) ?? gainFallback,
             SkipAbsorptionDelay = ext?.skipAbsorptionDelay ?? false,
@@ -45,7 +45,8 @@ public struct LactatingDosePayload
         {
             BaselineReserveDays = a.BaselineReserveDays,
             MarksDrugInduced = a.MarksDrugInduced || b.MarksDrugInduced,
-            AppliesDrugLactationBurden = a.AppliesDrugLactationBurden || b.AppliesDrugLactationBurden,
+            AppliesDrugLactationBurden = (a.MarksDrugInduced && a.AppliesDrugLactationBurden)
+                || (b.MarksDrugInduced && b.AppliesDrugLactationBurden),
             HighMoodSeverityThreshold = high,
             LactatingGainCapModPercent = Mathf.Max(a.LactatingGainCapModPercent, b.LactatingGainCapModPercent),
             SkipAbsorptionDelay = a.SkipAbsorptionDelay,

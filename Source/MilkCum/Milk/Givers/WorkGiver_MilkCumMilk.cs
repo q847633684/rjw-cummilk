@@ -4,6 +4,7 @@ using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
 using RimWorld;
+using UnityEngine;
 using RimWorld.Planet;
 using Verse;
 using Verse.AI;
@@ -139,7 +140,9 @@ public class WorkGiver_MilkCumMilk : WorkGiver_Milk
     static float FullnessOf(Thing thing)
     {
         Pawn p = thing as Pawn ?? thing?.TryGetComp<CompEntityHolder>()?.HeldPawn;
-        return p?.CompMilkCumMilkable()?.Fullness ?? 0f;
+        CompMilkCumMilkable comp = p?.CompMilkCumMilkable();
+        if (comp == null) return 0f;
+        return comp.Fullness / Mathf.Max(0.01f, comp.maxFullness);
     }
 
     /// <summary>按满度降序，满度相同保持原顺序。</summary>

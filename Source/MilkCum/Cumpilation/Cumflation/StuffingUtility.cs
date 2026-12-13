@@ -192,6 +192,7 @@ public class StuffingUtility
     public static float FluidAmountRequiredToStuffPawn(Pawn pawn, SexFluidDef fluid)
     {
         StuffingDef sDef = DefDatabase<StuffingDef>.AllDefs.FirstOrDefault(stuffingDef => stuffingDef.fluid == fluid);
+        if (sDef == null) return 0f;
         if (pawn != null)
             return sDef.amountOfFluidForFullStuffing * pawn.BodySize * Settings.GlobalStuffingModifier;
 

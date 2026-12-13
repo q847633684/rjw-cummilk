@@ -13,6 +13,7 @@ using rjw;
 using Cumpilation.Cumflation;
 using Cumpilation;
 using Cumpilation.Gathering;
+using MilkCum.Milk.HarmonyPatches;
 
 namespace Cumpilation.Leaking;
 
@@ -41,7 +42,16 @@ class JobDriver_DeflateBucket : JobDriver_DeflateClean
         if (!GatheringUtility.TryGetItemStep(fluid, out float fluidPerItem, out ThingDef itemDef)) return;
         while (amountDeflated >= fluidPerItem)
         {
-            Thing thing = ThingMaker.MakeThing(itemDef);
+            CumpilationIntegration.CumProducerForNextSpawn = pawn;
+            Thing thing;
+            try
+            {
+                thing = ThingMaker.MakeThing(itemDef);
+            }
+            finally
+            {
+                CumpilationIntegration.CumProducerForNextSpawn = null;
+            }
             GenPlace.TryPlaceThing(thing, job.GetTarget(TargetIndex.A).Cell , pawn.Map, ThingPlaceMode.Near);
             pawn.Reserve(thing, job, 1, -1, null);
             amountDeflated -= fluidPerItem;

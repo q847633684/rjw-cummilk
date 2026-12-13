@@ -69,27 +69,19 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (lact != null && chargeTake > DualMilkStoreMath.Epsilon)
             charged = lact.DrainChargeNutrition(chargeTake);
 
-        qualityPoolDrainedKeys.Clear();
-        qualityPoolDrainedKeysValid = true;
         float poolDrained = 0f;
         if (poolTake > DualMilkStoreMath.Epsilon)
         {
             poolDrained = DrainForConsume(
                 poolTake, drainedKeys, ignoreBreastLock: true, drainedAmounts,
                 countAsEmptying: false, recordSessionDrain: recordSession);
-            if (drainedKeys != null)
-            {
-                for (int i = 0; i < drainedKeys.Count; i++)
-                {
-                    if (!string.IsNullOrEmpty(drainedKeys[i]))
-                        qualityPoolDrainedKeys.Add(drainedKeys[i]);
-                }
-            }
         }
         else
         {
             SyncLeftRightFromBreastFullness();
             SyncBaseFullness();
+            // 只扣 Charge：实扣侧为空，分摊到各侧的 key 不参与病侧压质
+            CommitQualityPoolDrainedKeys(null);
         }
 
         float chargePoolEq = nonFood || perUnit <= DualMilkStoreMath.Epsilon
@@ -164,21 +156,28 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (amount <= 0f || Pawn == null) return 0f;
         float fullnessBefore = Fullness;
         // 胸部密封（关着的带锁泵）禁止常规扣池；临时开锁后 IsBreastChastityLocked=false
-        if (!ignoreBreastLock && MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(Pawn)) return 0f;
+        if (!ignoreBreastLock && MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(Pawn))
+        {
+            CommitQualityPoolDrainedKeys(null);
+            return 0f;
+        }
         breastFullness ??= new Dictionary<string, float>();
         var entries = Pawn.GetBreastPoolEntries();
         if (entries.Count == 0)
         {
             SyncLeftRightFromBreastFullness();
             SyncBaseFullness();
+            CommitQualityPoolDrainedKeys(null);
             return 0f;
         }
         float remaining = amount;
+        var qualityKeysThisDrain = new List<string>(4);
+        bool recordSession = countAsEmptying || recordSessionDrain;
         // 单对快路径：绝大多数角色只有 1 对乳房，避免每 tick GroupBy/OrderBy/ToList 分配
         if (entries.Count <= 2
             && (entries.Count == 1 || (entries.Count == 2 && entries[0].PairIndex == entries[1].PairIndex)))
         {
-            remaining = DrainPairEntries(entries, remaining, drainedKeys, drainedAmounts, countAsEmptying || recordSessionDrain);
+            remaining = DrainPairEntries(entries, remaining, drainedKeys, drainedAmounts, recordSession, qualityKeysThisDrain);
         }
         else
         {
@@ -191,16 +190,21 @@ public partial class CompMilkCumMilkable : CompMilkable
             foreach (var group in byPair)
             {
                 if (remaining <= 0f) break;
-                remaining = DrainPairEntries(group.ToList(), remaining, drainedKeys, drainedAmounts, countAsEmptying || recordSessionDrain);
+                remaining = DrainPairEntries(group.ToList(), remaining, drainedKeys, drainedAmounts, recordSession, qualityKeysThisDrain);
             }
         }
         SyncLeftRightFromBreastFullness();
         SyncBaseFullness();
+        // 写在 SyncBaseFullness 之后：对账可能再入 DrainDualStore / DrainForConsume，不能留下那一次的侧集
+        CommitQualityPoolDrainedKeys(qualityKeysThisDrain);
         float drained = amount - remaining;
         if (countAsEmptying && drained > 0f)
             Pawn.LactatingHediffComp()?.NotifyCountedDrain(drained, fullnessBefore, maxFullness);
         if (drained > 0f)
+        {
             MilkCum.RJW.RJWBreastVisualSync.Sync(this);
+            BreastSideSync.Sync(this);
+        }
         return drained;
     }
 
@@ -233,11 +237,18 @@ public partial class CompMilkCumMilkable : CompMilkable
         SyncLeftRightFromBreastFullness(entries);
         SyncBaseFullness();
         MilkCum.RJW.RJWBreastVisualSync.Sync(this);
+        BreastSideSync.Sync(this, entries);
         return drained;
     }
 
+    void CommitQualityPoolDrainedKeys(List<string> drainedThisCall)
+    {
+        QualityPoolDrainMath.Replace(qualityPoolDrainedKeys, drainedThisCall);
+        qualityPoolDrainedKeysValid = true;
+    }
+
     /// <summary>同对（或单侧）按满度扣减；返回剩余未扣量。</summary>
-    float DrainPairEntries(IReadOnlyList<BreastPoolEntry> list, float remaining, List<string> drainedKeys, Dictionary<string, float> drainedAmounts, bool recordSessionDrain = true)
+    float DrainPairEntries(IReadOnlyList<BreastPoolEntry> list, float remaining, List<string> drainedKeys, Dictionary<string, float> drainedAmounts, bool recordSessionDrain = true, List<string> qualityKeysThisDrain = null)
     {
         if (list == null || list.Count == 0 || remaining <= 0f) return remaining;
         if (list.Count == 2)
@@ -264,6 +275,7 @@ public partial class CompMilkCumMilkable : CompMilkable
             {
                 breastFullness[firstKey] = Mathf.Max(0f, firstF - take1);
                 RecordDrain(firstKey, take1, drainedKeys, drainedAmounts);
+                qualityKeysThisDrain?.Add(firstKey);
                 if (recordSessionDrain) RecordSessionDrain(firstKey, take1);
                 remaining -= take1;
             }
@@ -272,6 +284,7 @@ public partial class CompMilkCumMilkable : CompMilkable
                 float take2 = Mathf.Min(remaining, secondF);
                 breastFullness[secondKey] = Mathf.Max(0f, secondF - take2);
                 RecordDrain(secondKey, take2, drainedKeys, drainedAmounts);
+                qualityKeysThisDrain?.Add(secondKey);
                 if (recordSessionDrain) RecordSessionDrain(secondKey, take2);
                 remaining -= take2;
             }
@@ -287,6 +300,7 @@ public partial class CompMilkCumMilkable : CompMilkable
             {
                 breastFullness[e.Key] = Mathf.Max(0f, f - take);
                 RecordDrain(e.Key, take, drainedKeys, drainedAmounts);
+                qualityKeysThisDrain?.Add(e.Key);
                 if (recordSessionDrain) RecordSessionDrain(e.Key, take);
                 remaining -= take;
             }

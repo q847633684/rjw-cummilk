@@ -255,6 +255,17 @@ public static class BreastPoolExtensions
         return Mathf.Clamp(1f - penalty, 0.5f, 1f);
     }
 
+    static bool SideImmuneToMastitis(Pawn pawn, string sideKey)
+    {
+        string poolKey = GetPoolKeyFromSideKey(sideKey);
+        int u = poolKey?.LastIndexOf('_') ?? -1;
+        if (u < 0 || !int.TryParse(poolKey.Substring(u + 1), out int idx)) return false;
+        var list = pawn.GetBreastList();
+        if (list == null || idx < 0 || idx >= list.Count) return false;
+        Hediff h = list[idx];
+        return h?.def != null && MilkCum.RJW.RJWBreastTypeProfile.Get(h.def).ImmuneToMastitis;
+    }
+
     /// <summary>从侧 key（如 HumanBreast_L）得到池 key（HumanBreast）。</summary>
     public static string GetPoolKeyFromSideKey(string sideKey)
     {
@@ -284,8 +295,10 @@ public static class BreastPoolExtensions
         if (pawn == null || string.IsNullOrEmpty(sideKey)) return 1f;
         var milk = pawn.CompMilkCumMilkable();
         if (milk != null)
-        {
             milk.PruneMastitisInflamedSides();
+        if (SideImmuneToMastitis(pawn, sideKey)) return 1f;
+        if (milk != null)
+        {
             if (milk.MastitisInflamedSides != null && milk.MastitisInflamedSides.Count > 0)
             {
                 if (!milk.MastitisInflamedSides.Contains(sideKey)) return 1f;
@@ -495,9 +508,7 @@ public static class BreastPoolExtensions
         if (string.IsNullOrEmpty(e.Key)) return 1f;
         float stretch = e.Capacity * milkComp.GetAdaptationCapacityMultiplier() * e.StretchCapFactor;
         float fullE = milkComp.GetFullnessForKey(sideKey);
-        return MilkCumSettings.enablePressureFactor
-            ? MilkCumSettings.GetPressureFactor(fullE / Mathf.Max(0.001f, stretch))
-            : (fullE >= stretch ? 0f : 1f);
+        return CompMilkCumMilkable.SidePressureFactor(e.AutoStopWithoutOverflow, fullE, stretch);
     }
 
     /// <summary>健康页悬停（多乳）：返回该 hediff 对应的所有池条目（1 条为单侧乳，2 条为拆成 _L/_R 的一对），用于显示「左乳：奶量/容量, 右乳：奶量/容量」。</summary>
@@ -521,23 +532,30 @@ public static class BreastPoolExtensions
     /// <summary>健康页悬停（身体部位）：只取该部位上 PairIndex 最小的一对，避免多对混进对总览。</summary>
     public static List<(string key, float fullness, float capacity, bool isLeft)> GetPoolEntriesForBreastPart(this Pawn pawn, BodyPartRecord part)
     {
-        string partDefName = part?.def?.defName;
-        if (string.IsNullOrEmpty(partDefName)) return new List<(string key, float fullness, float capacity, bool isLeft)>();
-        string prefix = partDefName + "_";
-        var entries = pawn?.GetBreastPoolEntries();
-        int pair = int.MaxValue;
-        if (entries != null)
+        if (pawn == null || part == null) return new List<(string key, float fullness, float capacity, bool isLeft)>();
+        var breasts = pawn.GetBreastList();
+        if (breasts == null || breasts.Count == 0) return new List<(string key, float fullness, float capacity, bool isLeft)>();
+        var poolKeys = new HashSet<string>();
+        for (int i = 0; i < breasts.Count; i++)
         {
-            for (int i = 0; i < entries.Count; i++)
-            {
-                var e = entries[i];
-                if (e.Key == null || !e.Key.StartsWith(prefix)) continue;
-                if (e.PairIndex < pair) pair = e.PairIndex;
-            }
+            Hediff h = breasts[i];
+            if (h?.Part != part) continue;
+            if (MilkCum.RJW.RJWBreastTypeProfile.Get(h.def).ExcludeFromMilkPool) continue;
+            string poolKey = pawn.GetPoolKeyForBreastHediff(h);
+            if (!string.IsNullOrEmpty(poolKey)) poolKeys.Add(poolKey);
+        }
+        if (poolKeys.Count == 0) return new List<(string key, float fullness, float capacity, bool isLeft)>();
+        var entries = pawn.GetBreastPoolEntries();
+        int pair = int.MaxValue;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var e = entries[i];
+            if (e.Key == null || !poolKeys.Contains(GetPoolKeyFromSideKey(e.Key))) continue;
+            if (e.PairIndex < pair) pair = e.PairIndex;
         }
         if (pair == int.MaxValue) return new List<(string key, float fullness, float capacity, bool isLeft)>();
         int chosen = pair;
-        return AggregatePoolPair(pawn, e => e.Key != null && e.Key.StartsWith(prefix) && e.PairIndex == chosen);
+        return AggregatePoolPair(pawn, e => e.Key != null && poolKeys.Contains(GetPoolKeyFromSideKey(e.Key)) && e.PairIndex == chosen);
     }
 
     /// <summary>按谓词汇总左右乳满度/适应后容量，供 Hediff 与 BodyPart 悬停共用。</summary>

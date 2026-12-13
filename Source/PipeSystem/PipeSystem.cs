@@ -219,8 +219,13 @@ internal static class ApplyPatches
                 return true;
             if (__instance.GetPipeNetForThing(milkThing.def) is PipeNet pipeNet)
             {
-                pipeNet.DistributeAmongStorage(milkThing.stackCount, out float stored);
-                milkThing.stackCount -= Mathf.RoundToInt(stored);
+                int offer = Mathf.Min(milkThing.stackCount, Mathf.Max(0, Mathf.FloorToInt(pipeNet.AvailableCapacity + 1e-4f)));
+                if (offer > 0)
+                {
+                    pipeNet.DistributeAmongStorage(offer, out float stored);
+                    int taken = Mathf.Clamp(Mathf.FloorToInt(stored + 1e-4f), 0, offer);
+                    milkThing.stackCount -= taken;
+                }
                 if (milkThing.stackCount <= 0) { milkThing.Destroy(DestroyMode.Vanish); return false; }
             }
             return true;
@@ -260,11 +265,11 @@ public class CompMultiResourceStorage : CompResourceStorage
 {
     public override void PostExposeData()
     {
-        if (this.amountStored > this.Props.storageCapacity)
-            this.amountStored = this.Props.storageCapacity;
         // 键用管网 defName（勿用本地化 Resource.name）。不做旧键回填。
         string stableKey = "storedResource_" + (Props.pipeNet != null ? Props.pipeNet.defName : "Milk");
         Scribe_Values.Look(ref this.amountStored, stableKey, 0f, false);
+        if (this.amountStored > this.Props.storageCapacity)
+            this.amountStored = this.Props.storageCapacity;
         Scribe_Values.Look(ref this.ticksWithoutPower, "tickWithoutPower", 0, false);
         Scribe_Values.Look(ref this.markedForExtract, "markedForExtract", false, false);
         Scribe_Values.Look(ref this.markedForTransfer, "markedForTransfer", false, false);

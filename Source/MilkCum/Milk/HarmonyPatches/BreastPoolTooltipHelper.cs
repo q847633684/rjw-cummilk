@@ -45,9 +45,7 @@ public static class BreastPoolTooltipHelper
         bool sideIsLeft = side.sideKey.EndsWith("_L");
 
         float letdown = comp.GetLetdownReflexFlowMultiplier(side.sideKey);
-        float pressure = MilkCumSettings.enablePressureFactor
-            ? MilkCumSettings.GetPressureFactor(full / Mathf.Max(0.001f, stretchCap))
-            : (full >= stretchCap ? 0f : 1f);
+        float pressure = CompMilkCumMilkable.SidePressureFactor(SideAutoStops(pawn, side.sideKey), full, stretchCap);
         float conditions = pawn.GetConditionsForSide(side.sideKey);
 
         var sb = new System.Text.StringBuilder();
@@ -121,12 +119,8 @@ public static class BreastPoolTooltipHelper
 
         float letdownL = comp.GetLetdownReflexFlowMultiplier(keyL);
         float letdownR = comp.GetLetdownReflexFlowMultiplier(keyR);
-        float pressureL = MilkCumSettings.enablePressureFactor
-            ? MilkCumSettings.GetPressureFactor(leftFull / Mathf.Max(0.001f, leftStretch))
-            : (leftFull >= leftStretch ? 0f : 1f);
-        float pressureR = MilkCumSettings.enablePressureFactor
-            ? MilkCumSettings.GetPressureFactor(rightFull / Mathf.Max(0.001f, rightStretch))
-            : (rightFull >= rightStretch ? 0f : 1f);
+        float pressureL = CompMilkCumMilkable.SidePressureFactor(SideAutoStops(pawn, keyL), leftFull, leftStretch);
+        float pressureR = CompMilkCumMilkable.SidePressureFactor(SideAutoStops(pawn, keyR), rightFull, rightStretch);
         float conditionsL = pawn.GetConditionsForSide(keyL);
         float conditionsR = pawn.GetConditionsForSide(keyR);
         string leftPercent = leftCap >= 0.001f ? (leftFull / leftCap).ToStringPercent() : "0%";
@@ -185,6 +179,17 @@ public static class BreastPoolTooltipHelper
         }
 
         return sb.ToString().TrimEnd();
+    }
+
+    static bool SideAutoStops(Pawn pawn, string entryKey)
+    {
+        if (pawn == null || string.IsNullOrEmpty(entryKey)) return false;
+        var poolEntries = pawn.GetBreastPoolEntries();
+        for (int i = 0; i < poolEntries.Count; i++)
+        {
+            if (poolEntries[i].Key == entryKey) return poolEntries[i].AutoStopWithoutOverflow;
+        }
+        return false;
     }
 
     private static float ResolveStretchCapFactor(Pawn pawn, string entryKey)

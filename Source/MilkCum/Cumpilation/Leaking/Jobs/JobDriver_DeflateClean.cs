@@ -88,8 +88,9 @@ class JobDriver_DeflateClean : JobDriver
     {
         float num = GetAverageLooseness() + CumflationUtility.GetOrCreateCumflationHediff(pawn).Severity + 0.5f;
         num *= Settings.DeflateRate * deflateRate;
+        num = Mathf.Max(0.01f, num);
         ModLog.Debug($"Deflate in {25f / num} ticks");
-        ticksToDeflate = (int)Math.Round(25f / num);
+        ticksToDeflate = Mathf.Clamp((int)Math.Round(25f / num), 1, 2500);
     }
 
     private float GetAverageLooseness()
@@ -126,7 +127,6 @@ class JobDriver_DeflateClean : JobDriver
         {
             return;
         }
-        List<Pawn> list = new List<Pawn>{pawn};
         if (LeakCum_PrivacyUtil.CanSeeDeflateSpot(seenBy ,pawn.Position, pawn.MapHeld, out Pawn peeker) && peeker != pawn && !seenBy.Contains(peeker))
         {
             pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(DefOfs.Cumpilation_Thought_SeenWhenDeflating);

@@ -39,11 +39,12 @@ public class Thought_Recordbased : Thought_Memory
         if(extension == null)
         {
             if (def.modExtensions.Count > 0) {
-                extension = def.modExtensions.Where(ext => ext is ThoughtDefExtension_StageFromConsumption).Cast<ThoughtDefExtension_StageFromConsumption>().First();
+                extension = def.modExtensions.Where(ext => ext is ThoughtDefExtension_StageFromConsumption).Cast<ThoughtDefExtension_StageFromConsumption>().FirstOrDefault();
             }
             if (extension == null)
                 ModLog.Debug($"Did not have a Extension for {this.GetType().FullName} ");
         }
+        if (Extension == null) return;
         SetForcedStage(Extension.GetStageIndex(pawn));
     }
 

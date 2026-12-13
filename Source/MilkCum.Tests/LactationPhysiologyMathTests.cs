@@ -111,6 +111,8 @@ public class LactationPhysiologyMathTests
         Assert.Equal(0.10f, LactationPhysiologyMath.BreastVisualSeverityDelta(1.0f), precision: 4);
         Assert.InRange(LactationPhysiologyMath.BreastVisualSeverityDelta(1.1f), 0.18f, 0.20f);
         Assert.Equal(0.28f, LactationPhysiologyMath.BreastVisualSeverityDelta(1.2f), precision: 4);
+        Assert.Equal(0.10f, LactationPhysiologyMath.BreastVisualSeverityDelta(1.2f, 1f), precision: 4);
+        Assert.Equal(0.10f, LactationPhysiologyMath.BreastVisualSeverityDelta(1.05f, 0.8f), precision: 4);
     }
 
     [Fact]

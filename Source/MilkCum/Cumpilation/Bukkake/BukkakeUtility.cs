@@ -160,21 +160,23 @@ public class BukkakeUtility
             float substract_severity = 
                 (float) (random.NextDouble() *initialSeverity); 
             substract_severity = Math.Min(substract_severity, max_severity_on_part);
+            substract_severity = Math.Min(substract_severity, Math.Max(0f, remaining_severity));
             results.Add(substract_severity);
             remaining_severity -= substract_severity;
+            if (remaining_severity < 0f) remaining_severity = 0f;
         }
-        results.Add(remaining_severity);
+        results.Add(Math.Max(0f, remaining_severity));
         results.Shuffle();
         return results;
     }
 
 
     //get defs of the rjw parts
-    public static BodyPartDef genitalsDef = BodyDefOf.Human.AllParts.Find(bpr => string.Equals(bpr.def.defName, "Genitals")).def;
-    public static BodyPartDef anusDef = BodyDefOf.Human.AllParts.Find(bpr => string.Equals(bpr.def.defName, "Anus")).def;
-    public static BodyPartDef chestDef = BodyDefOf.Human.AllParts.Find(bpr => string.Equals(bpr.def.defName, "Chest")).def;
-    public static BodyPartDef JawDef = BodyDefOf.Human.AllParts.Find(bpr => string.Equals(bpr.def.defName, "Jaw")).def;
-    public static BodyPartDef NeckDef = BodyDefOf.Human.AllParts.Find(bpr => string.Equals(bpr.def.defName, "Neck")).def;
+    public static BodyPartDef genitalsDef = BodyDefOf.Human.AllParts.Find(bpr => string.Equals(bpr.def.defName, "Genitals"))?.def;
+    public static BodyPartDef anusDef = BodyDefOf.Human.AllParts.Find(bpr => string.Equals(bpr.def.defName, "Anus"))?.def;
+    public static BodyPartDef chestDef = BodyDefOf.Human.AllParts.Find(bpr => string.Equals(bpr.def.defName, "Chest"))?.def;
+    public static BodyPartDef JawDef = BodyDefOf.Human.AllParts.Find(bpr => string.Equals(bpr.def.defName, "Jaw"))?.def;
+    public static BodyPartDef NeckDef = BodyDefOf.Human.AllParts.Find(bpr => string.Equals(bpr.def.defName, "Neck"))?.def;
 
 
 
@@ -182,11 +184,13 @@ public class BukkakeUtility
     // DevNote: Intentionally a method, so that other mods could add parts to be bukkakee`d
     public static List<BodyPartDef> GetAllowedBodyParts()
     {
-        return new List<BodyPartDef>()
+        var parts = new List<BodyPartDef>()
         {BodyPartDefOf.Arm, BodyPartDefOf.Leg,BodyPartDefOf.Head,
             JawDef, NeckDef, BodyPartDefOf.Torso,
             genitalsDef, anusDef, chestDef
         };
+        parts.RemoveAll(p => p == null);
+        return parts;
     }
 
     //get valid body parts for a specific pawn
@@ -234,7 +238,7 @@ public class BukkakeUtility
             case rjw.xxx.rjwSextype.Handjob:
             case rjw.xxx.rjwSextype.MutualMasturbation:
                 //random part:
-                targetParts.Add(availableParts.RandomElement());
+                targetParts.Add(availableParts.RandomElementWithFallback(null));
                 break;
 
             case rjw.xxx.rjwSextype.Sixtynine:
@@ -297,6 +301,6 @@ public class BukkakeUtility
         var fluid = SplashToFluidAmount(splash.def, 1, 1).Item1;
         if (fluid == null || fluid.filth == null) return 240;
 
-        return (int) (fluid.filth.filth.cleaningWorkToReduceThickness * splash.Severity * globalFactor);
+        return Math.Max(1, (int) (fluid.filth.filth.cleaningWorkToReduceThickness * splash.Severity * globalFactor));
     }
 }

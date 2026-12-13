@@ -48,12 +48,11 @@ public static class RJWBreastTypeProfile
             immuneToMastitis: true,
             allowEngorgedHediff: false,
             autoStopWithoutOverflow: true,
-            clogGainMult: 0.4f,
-            minQualityFloor: 0.65f,
-            maxQualityCap: 0.85f),
+            minQualityFloor: 0.70f,
+            maxQualityCap: 0.90f),
         ["ResinBreasts"] = new BreastTraitProfile(
-            immuneToClog: true,
-            stretchCapFactor: 1.5f),
+            stretchCapFactor: 1.35f,
+            clogGainMult: 0.75f),
     };
 
     public static BreastTraitProfile Get(HediffDef def)
@@ -76,44 +75,41 @@ public static class RJWBreastTypeProfile
     static BreastTraitProfile ResolveByKeyword(string defName)
     {
         // 第三方变体：含关键字即命中（先排除，再特殊材质）
-        if (Contains(defName, "Featureless") || Contains(defName, "PegBreast"))
+        if (BreastTraitKeywordMath.Matches(defName, "Featureless") || BreastTraitKeywordMath.Matches(defName, "PegBreast"))
             return BreastTraitProfile.Excluded;
-        if (Contains(defName, "Archotech"))
+        if (BreastTraitKeywordMath.Matches(defName, "Archotech"))
             return Exact["ArchotechBreasts"];
-        if (Contains(defName, "Bionic"))
+        if (BreastTraitKeywordMath.Matches(defName, "Bionic"))
             return Exact["BionicBreasts"];
-        if (Contains(defName, "Hydraulic"))
+        if (BreastTraitKeywordMath.Matches(defName, "Hydraulic"))
             return Exact["HydraulicBreasts"];
-        if (Contains(defName, "Udder") || Contains(defName, "CowBreast"))
+        if (BreastTraitKeywordMath.Matches(defName, "Udder") || BreastTraitKeywordMath.Matches(defName, "CowBreast"))
             return Exact["UdderBreasts"];
-        if (Contains(defName, "Slime"))
+        if (BreastTraitKeywordMath.Matches(defName, "Slime"))
             return Exact["SlimeBreasts"];
-        if (Contains(defName, "Demon"))
+        if (BreastTraitKeywordMath.Matches(defName, "Demon"))
             return Exact["DemonBreasts"];
-        if (Contains(defName, "MechBreast"))
+        if (BreastTraitKeywordMath.Matches(defName, "MechBreast"))
             return Exact["MechBreasts"];
-        if (Contains(defName, "ResinBreast"))
+        if (BreastTraitKeywordMath.Matches(defName, "ResinBreast"))
             return Exact["ResinBreasts"];
         return BreastTraitProfile.Natural;
     }
-
-    static bool Contains(string haystack, string needle)
-        => haystack.IndexOf(needle, System.StringComparison.OrdinalIgnoreCase) >= 0;
 
     /// <summary>允许胀痛的容量占比达到一半时才挂全身胀满。</summary>
     public static bool AggregateAllowEngorgedHediff(IReadOnlyList<BreastPoolEntry> entries)
     {
         if (entries == null || entries.Count == 0) return true;
-        float sumW = 0f, allowW = 0f;
+        var allow = new BreastTraitAggregateMath.WeightedAcc();
+        var total = new BreastTraitAggregateMath.WeightedAcc();
         for (int i = 0; i < entries.Count; i++)
         {
             float w = Mathf.Max(0f, entries[i].Capacity);
-            if (w <= 0f) continue;
-            sumW += w;
-            if (entries[i].AllowEngorgedHediff) allowW += w;
+            total.Add(w, 1f);
+            allow.Add(w, entries[i].AllowEngorgedHediff ? 1f : 0f);
         }
-        if (sumW <= 1e-5f) return true;
-        return allowW / sumW >= 0.5f;
+        if (total.SumW <= 1e-5f) return true;
+        return allow.Sum / total.SumW >= 0.5f;
     }
 
     /// <summary>存在至少一对非免疫乳腺炎的乳房。</summary>
@@ -131,15 +127,10 @@ public static class RJWBreastTypeProfile
     public static float AggregateClogGainMult(IReadOnlyList<BreastPoolEntry> entries)
     {
         if (entries == null || entries.Count == 0) return 1f;
-        float sumW = 0f, sum = 0f;
+        var acc = new BreastTraitAggregateMath.WeightedAcc();
         for (int i = 0; i < entries.Count; i++)
-        {
-            float w = Mathf.Max(0f, entries[i].Capacity);
-            if (w <= 0f) continue;
-            sumW += w;
-            sum += w * entries[i].EffectiveClogGainMult;
-        }
-        return sumW > 1e-5f ? sum / sumW : 1f;
+            acc.Add(Mathf.Max(0f, entries[i].Capacity), entries[i].EffectiveClogGainMult);
+        return acc.Average(1f);
     }
 
     /// <summary>按侧满度计算堵塞压力：每侧用自身满度平方 × 该侧堵塞倍率，再按容量加权。ImmuneToClog 的侧贡献 0。</summary>
@@ -173,20 +164,18 @@ public static class RJWBreastTypeProfile
     public static float AggregateReabsorbEfficiencyOverride(IReadOnlyList<BreastPoolEntry> entries, float fallback)
     {
         if (entries == null || entries.Count == 0) return -1f;
-        float sumW = 0f, sum = 0f;
+        var acc = new BreastTraitAggregateMath.WeightedAcc();
         bool any = false;
         for (int i = 0; i < entries.Count; i++)
         {
             var e = entries[i];
             float w = Mathf.Max(0f, e.Capacity);
-            if (w <= 0f) continue;
             float v = e.ReabsorbEfficiencyOverride;
             if (v >= 0f) any = true;
             else v = fallback;
-            sumW += w;
-            sum += w * v;
+            acc.Add(w, v);
         }
-        return any && sumW > 1e-5f ? sum / sumW : -1f;
+        return any && acc.SumW > 1e-5f ? acc.Average(-1f) : -1f;
     }
 
     public static float AggregateMinQualityFloor(IReadOnlyList<BreastPoolEntry> entries)
@@ -198,15 +187,10 @@ public static class RJWBreastTypeProfile
     static float CapacityWeightedNoAlloc(IReadOnlyList<BreastPoolEntry> entries, System.Func<BreastPoolEntry, float> pick, float fallback)
     {
         if (entries == null || entries.Count == 0) return fallback;
-        float sumW = 0f, sum = 0f;
+        var acc = new BreastTraitAggregateMath.WeightedAcc();
         for (int i = 0; i < entries.Count; i++)
-        {
-            float w = Mathf.Max(0f, entries[i].Capacity);
-            if (w <= 0f) continue;
-            sumW += w;
-            sum += w * pick(entries[i]);
-        }
-        return sumW > 1e-5f ? sum / sumW : fallback;
+            acc.Add(Mathf.Max(0f, entries[i].Capacity), pick(entries[i]));
+        return acc.Average(fallback);
     }
 
     /// <summary>相对自然胸是否有任何非默认特性（悬停摘要门控）。</summary>

@@ -1,6 +1,7 @@
 using RimWorld;
 using Verse;
 using MilkCum.Milk.Helpers;
+using MilkCum.RJW;
 
 namespace MilkCum.Milk.Thoughts;
 
@@ -15,6 +16,9 @@ public class ThoughtWorker_LongTimeNotMilked : ThoughtWorker
         if (p?.RaceProps?.Humanlike != true) return ThoughtState.Inactive;
         var comp = p.CompMilkCumMilkable();
         if (comp == null || !p.IsLactating()) return ThoughtState.Inactive;
+        var entries = p.GetBreastPoolEntries();
+        if (entries.Count == 0 || !RJWBreastTypeProfile.AggregateAllowEngorgedHediff(entries))
+            return ThoughtState.Inactive;
         float maxF = UnityEngine.Mathf.Max(0.01f, comp.maxFullness);
         if (comp.Fullness / maxF < 0.3f) return ThoughtState.Inactive;
         var lact = p.LactatingHediffComp();

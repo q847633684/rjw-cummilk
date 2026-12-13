@@ -50,8 +50,13 @@ public class Recipe_ExtractCum : Recipe_Surgery
                 float amountTotal = 0f;
                 foreach (FluidSource source in sources)
                     amountTotal += source.amount;
-                foreach (FluidSource source in sources)
-                    SpawnCum(pawn, billDoer, source.fluid, cumflationHediff.Severity * (source.amount / amountTotal));
+                if (amountTotal <= 0f)
+                    SpawnCum(pawn, billDoer, DefOfs.Cum, cumflationHediff.Severity);
+                else
+                {
+                    foreach (FluidSource source in sources)
+                        SpawnCum(pawn, billDoer, source.fluid, cumflationHediff.Severity * (source.amount / amountTotal));
+                }
             }
             else
             {

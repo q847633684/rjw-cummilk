@@ -162,7 +162,7 @@ public static class RJWBreastVisualSync
             baseCap += e.Capacity * adaptMult;
         }
         if (baseCap < 1e-4f)
-            return milk.Fullness / Mathf.Max(0.01f, milk.maxFullness);
+            return 0f;
         return full / baseCap;
     }
 
