@@ -11,10 +11,14 @@ namespace MilkCum.RJW;
 
 /// <summary>
 /// 涨奶/撑大 → RJW ForceSize 可逆视觉差值。容量仍读 baseSize；关开关/断奶 Unforce。
+/// 热路径用 int 键 + static scratch，避免 60-tick 托管分配。
 /// </summary>
 public static class RJWBreastVisualSync
 {
     public const float DeltaApplyThreshold = 0.01f;
+
+    static readonly HashSet<int> ScratchSeenIds = new();
+    static readonly List<int> ScratchOrphanIds = new();
 
     /// <summary>池步进末或设置变更时调用：按满度 ForceSize，或清本模拥有的 Force。</summary>
     public static void Sync(CompMilkCumMilkable milk)
@@ -42,7 +46,7 @@ public static class RJWBreastVisualSync
 
         milk.EnsureVisualSyncMaps();
         bool anyDirty = false;
-        var seenIds = new HashSet<string>();
+        ScratchSeenIds.Clear();
 
         for (int i = 0; i < list.Count; i++)
         {
@@ -51,8 +55,8 @@ public static class RJWBreastVisualSync
             HediffComp_SexPart comp = isp.GetPartComp();
             if (comp == null) continue;
 
-            string id = BreastForceId(h, i);
-            seenIds.Add(id);
+            int id = BreastForceId(h, i);
+            ScratchSeenIds.Add(id);
             milk.visualLastAppliedDelta.TryGetValue(id, out float lastDelta);
 
             if (targetDelta <= 1e-4f)
@@ -82,15 +86,15 @@ public static class RJWBreastVisualSync
 
         if (milk.visualForcedBreastIds.Count > 0)
         {
-            var orphan = new List<string>();
-            foreach (string id in milk.visualForcedBreastIds)
+            ScratchOrphanIds.Clear();
+            foreach (int id in milk.visualForcedBreastIds)
             {
-                if (!seenIds.Contains(id))
-                    orphan.Add(id);
+                if (!ScratchSeenIds.Contains(id))
+                    ScratchOrphanIds.Add(id);
             }
-            for (int o = 0; o < orphan.Count; o++)
+            for (int o = 0; o < ScratchOrphanIds.Count; o++)
             {
-                string id = orphan[o];
+                int id = ScratchOrphanIds[o];
                 TryUnforceById(pawn, id, list);
                 milk.visualForcedBreastIds.Remove(id);
                 milk.visualLastAppliedDelta.Remove(id);
@@ -113,7 +117,7 @@ public static class RJWBreastVisualSync
             return;
         }
         var list = pawn.GetBreastList();
-        foreach (string id in milk.visualForcedBreastIds)
+        foreach (int id in milk.visualForcedBreastIds)
             TryUnforceById(pawn, id, list);
         milk.visualForcedBreastIds.Clear();
         milk.visualLastAppliedDelta?.Clear();
@@ -121,7 +125,7 @@ public static class RJWBreastVisualSync
             DirtyGraphics(pawn);
     }
 
-    static void TryUnforceById(Pawn pawn, string id, List<Hediff> list = null)
+    static void TryUnforceById(Pawn pawn, int id, List<Hediff> list = null)
     {
         list ??= pawn.GetBreastList();
         if (list == null) return;
@@ -139,12 +143,11 @@ public static class RJWBreastVisualSync
         }
     }
 
-    public static string BreastForceId(Hediff h, int index)
+    /// <summary>loadID≥0 直接用；未注册用 -1-index（与正 loadID 不撞）。</summary>
+    public static int BreastForceId(Hediff h, int index)
     {
-        if (h == null) return "null_" + index;
-        if (h.loadID >= 0) return "L" + h.loadID;
-        string part = h.Part?.def?.defName ?? "nopart";
-        return h.def.defName + "_" + part + "_" + index;
+        if (h != null && h.loadID >= 0) return h.loadID;
+        return -1 - index;
     }
 
     static void DirtyGraphics(Pawn pawn)

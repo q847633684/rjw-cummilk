@@ -95,6 +95,8 @@ public partial class CompMilkCumMilkable : CompMilkable
         float drained = amount - remaining;
         if (countAsEmptying && drained > 0f)
             Pawn.LactatingHediffComp()?.NotifyCountedDrain(drained, fullnessBefore, maxFullness);
+        if (drained > 0f)
+            MilkCum.RJW.RJWBreastVisualSync.Sync(this);
         return drained;
     }
 
@@ -126,6 +128,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (drained <= 0f) return 0f;
         SyncLeftRightFromBreastFullness(entries);
         SyncBaseFullness();
+        MilkCum.RJW.RJWBreastVisualSync.Sync(this);
         return drained;
     }
 
