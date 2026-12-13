@@ -29,7 +29,11 @@ public static class Patch_ExtensionHelper_MilkAmount
         {
             int pairs = 0;
             foreach (var b in breasts)
-                if (b != null) pairs++;
+            {
+                if (b == null) continue;
+                if (b is Hediff excluded && RJWBreastTypeProfile.Get(excluded.def).ExcludeFromMilkPool) continue;
+                pairs++;
+            }
             if (pairs <= 0) return;
             Alert_FluidMultiplier.Culprits.Remove(pawn);
             __result *= pairs;
@@ -43,6 +47,7 @@ public static class Patch_ExtensionHelper_MilkAmount
         foreach (var b in breasts)
         {
             Hediff hed = b as Hediff;
+            if (hed != null && RJWBreastTypeProfile.Get(hed.def).ExcludeFromMilkPool) continue;
             // SoftSqrt：未钳 Def×part（与流速基倍同源）；Full：原始 Comp.FM。Alert 看 rawSum，乘子再 Clamp 0～3。
             float m = fullFm
                 ? (b?.GetPartComp()?.FluidMultiplier ?? 0f)

@@ -23,6 +23,18 @@ public class Hediff_MilkCumBreastSide : Hediff
 
     public override bool ShouldRemove => false;
 
+    /// <summary>同 Def、同部位的多对左右状态必须各自保留，不能按默认规则合并。</summary>
+    public override bool TryMergeWith(Hediff other) => false;
+
+    public override bool Visible
+    {
+        get
+        {
+            if (!base.Visible) return false;
+            return BreastSideSync.IsSideVisible(pawn, sideKey);
+        }
+    }
+
     public override string TipStringExtra
     {
         get

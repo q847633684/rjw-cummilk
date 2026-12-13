@@ -1,5 +1,3 @@
-using MilkCum.Milk.Helpers;
-
 namespace MilkCum.Milk.Data;
 
 /// <summary>单乳池条目：稳定 key、容量、流速倍率、左右、对序号，以及该对胸型特性快照。</summary>
@@ -40,7 +38,7 @@ public readonly struct BreastPoolEntry
         FlowMultiplier = flowMultiplier;
         IsLeft = isLeft;
         PairIndex = pairIndex;
-        StretchCapFactor = trait.StretchCapFactor > 0.01f ? trait.StretchCapFactor : PoolModelConstants.StretchCapFactor;
+        StretchCapFactor = trait.StretchCapFactor > 0.01f ? trait.StretchCapFactor : 1.2f;
         ImmuneToMastitis = trait.ImmuneToMastitis;
         ImmuneToClog = trait.ImmuneToClog;
         ClogGainMult = trait.ClogGainMult;

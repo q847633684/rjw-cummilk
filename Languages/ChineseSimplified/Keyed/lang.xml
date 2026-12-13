@@ -139,7 +139,7 @@
     <MilkCum.EnableRjwBreastVisualSync>涨奶同步 RJW 视觉胸围</MilkCum.EnableRjwBreastVisualSync>
     <MilkCum.EnableRjwBreastVisualSyncDesc>用可逆 ForceSize：基础满度 30%～100% 渐涨至约 +0.10 Severity；撑大至 120% 再叠到约 +0.25～0.30。容量仍读 baseSize。关闭设置会还原。默认开。</MilkCum.EnableRjwBreastVisualSyncDesc>
     <MilkCum.EnableBreastAsymmetry>天然左右乳容量不对称</MilkCum.EnableBreastAsymmetry>
-    <MilkCum.EnableBreastAsymmetryDesc>每对按稳定种子把容量拆成约 85%～115% 左侧重权（右=2−左），总容量不变。写实预设开；简单/牧场关。人形泌乳时健康页显示左右乳状态。</MilkCum.EnableBreastAsymmetryDesc>
+    <MilkCum.EnableBreastAsymmetryDesc>每对按稳定种子把容量拆成约 85%～115% 左侧重权（右=2−左），总容量不变。写实预设开；简单/牧场关。开启 RJW 乳房尺寸时生效。</MilkCum.EnableBreastAsymmetryDesc>
     <MilkCum.PressureFactorPc>压力中点 {0}</MilkCum.PressureFactorPc>
     <MilkCum.PressureFactorPcDesc>软压力曲线中点 Pc，越高越晚开始抑制。</MilkCum.PressureFactorPcDesc>
     <MilkCum.PressureFactorB>压力陡度 {0}</MilkCum.PressureFactorB>
@@ -426,6 +426,7 @@
     <MilkCum.TipModLetdown>喷乳</MilkCum.TipModLetdown>
     <MilkCum.TipModPressure>压迫</MilkCum.TipModPressure>
     <MilkCum.TipModConditions>状态</MilkCum.TipModConditions>
+    <MilkCum.TipModWeaning>断奶</MilkCum.TipModWeaning>
     <MilkCum.TipModGenes>基因</MilkCum.TipModGenes>
     <MilkCum.TipModMenstruation>经期</MilkCum.TipModMenstruation>
     <MilkCum.TipModGonadz>雌激素</MilkCum.TipModGonadz>

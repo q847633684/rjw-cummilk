@@ -130,12 +130,18 @@ public static class MilkRiskTipHelper
         {
             if (string.IsNullOrEmpty(key)) continue;
             bool left = key.EndsWith("_L");
-            string pool = BreastPoolExtensions.GetPoolKeyFromSideKey(key);
-            // 从 key 尾缀前的 _index 粗提对号（Chest_0_L → 0）
             int pairNum = 0;
-            int u = pool.LastIndexOf('_');
-            if (u >= 0 && int.TryParse(pool.Substring(u + 1), out int idx))
-                pairNum = idx;
+            var pawn = comp.parent as Pawn;
+            var entries = pawn?.GetBreastPoolEntries();
+            if (entries != null)
+            {
+                for (int i = 0; i < entries.Count; i++)
+                {
+                    if (entries[i].Key != key) continue;
+                    pairNum = entries[i].PairIndex;
+                    break;
+                }
+            }
             string side = left ? "MilkCum.PoolLeftBreast".Translate() : "MilkCum.PoolRightBreast".Translate();
             parts.Add(pairNum > 0 ? side + " (" + (pairNum + 1) + ")" : side.ToString());
         }

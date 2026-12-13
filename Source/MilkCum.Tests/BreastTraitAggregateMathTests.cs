@@ -15,14 +15,22 @@ public class BreastTraitAggregateMathTests
     }
 
     [Fact]
-    public void CapacityWeightedReabsorbOverride_IgnoresNegativeAndReturnsMinusOneWhenNone()
+    public void CapacityWeightedReabsorbOverride_BlendsFallbackAndReturnsMinusOneWhenNone()
     {
         float[] caps = { 1f, 1f };
         float[] none = { -1f, -1f };
-        Assert.Equal(-1f, BreastTraitAggregateMath.CapacityWeightedReabsorbOverride(caps, none));
+        Assert.Equal(-1f, BreastTraitAggregateMath.CapacityWeightedReabsorbOverride(caps, none, 0.5f));
 
         float[] mixed = { -1f, 1f };
-        Assert.Equal(1f, BreastTraitAggregateMath.CapacityWeightedReabsorbOverride(caps, mixed), precision: 4);
+        Assert.Equal(0.75f, BreastTraitAggregateMath.CapacityWeightedReabsorbOverride(caps, mixed, 0.5f), precision: 4);
+    }
+
+    [Fact]
+    public void CapacityWeightedAllow_RequiresHalfCapacity()
+    {
+        Assert.True(BreastTraitAggregateMath.CapacityWeightedAllow(new[] { 1f, 1f }, new[] { true, false }));
+        Assert.False(BreastTraitAggregateMath.CapacityWeightedAllow(new[] { 1f, 3f }, new[] { true, false }));
+        Assert.False(BreastTraitAggregateMath.CapacityWeightedAllow(new[] { 2f, 2f }, new[] { false, false }));
     }
 
     [Fact]

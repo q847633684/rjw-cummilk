@@ -49,11 +49,11 @@ public static class RoyalSuccessionPatches
                 return;
             }
             _checkFirstBorn = AccessTools.Method(mapComp, "CheckFirstBorn", new[] { typeof(Pawn) });
-            // 1.7 VME 确认为 Pawn CheckFirstBorn(Pawn)；若改版变 void/其它，禁补丁以免 HarmonyException 拖垮 ACI
-            if (_checkFirstBorn != null && _checkFirstBorn.ReturnType != typeof(Pawn))
+            // 1.7 VME 确认为实例方法 Pawn CheckFirstBorn(Pawn)；签名不符时跳过，避免 Harmony 失败丢掉本补丁类
+            if (_checkFirstBorn != null && !IsSupportedCheckFirstBorn(_checkFirstBorn))
             {
                 LogUtility.Warning(
-                    $"VIE CheckFirstBorn return type is {_checkFirstBorn.ReturnType.Name}, expected Pawn; royalty bridge skipped",
+                    $"VIE CheckFirstBorn signature is not Pawn CheckFirstBorn(Pawn); royalty bridge skipped",
                     LogUtility.LogCategory.Compatibility);
                 _checkFirstBorn = null;
             }
@@ -124,6 +124,13 @@ public static class RoyalSuccessionPatches
                 .ThenByDescending(c => c.Age)
                 .First().Pawn;
         }
+    }
+
+    static bool IsSupportedCheckFirstBorn(MethodInfo method)
+    {
+        if (method == null || method.IsStatic || method.ReturnType != typeof(Pawn)) return false;
+        ParameterInfo[] ps = method.GetParameters();
+        return ps.Length == 1 && ps[0].ParameterType == typeof(Pawn);
     }
 
     public static bool HasInheritedTitlesPrecept(Ideo ideo)

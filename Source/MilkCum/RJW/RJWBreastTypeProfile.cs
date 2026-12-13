@@ -44,6 +44,16 @@ public static class RJWBreastTypeProfile
             stretchCapFactor: 1.5f),
         ["DemonBreasts"] = new BreastTraitProfile(
             lustCatalystMult: 1.6f),
+        ["MechBreasts"] = new BreastTraitProfile(
+            immuneToMastitis: true,
+            allowEngorgedHediff: false,
+            autoStopWithoutOverflow: true,
+            clogGainMult: 0.4f,
+            minQualityFloor: 0.65f,
+            maxQualityCap: 0.85f),
+        ["ResinBreasts"] = new BreastTraitProfile(
+            immuneToClog: true,
+            stretchCapFactor: 1.5f),
     };
 
     public static BreastTraitProfile Get(HediffDef def)
@@ -80,21 +90,30 @@ public static class RJWBreastTypeProfile
             return Exact["SlimeBreasts"];
         if (Contains(defName, "Demon"))
             return Exact["DemonBreasts"];
+        if (Contains(defName, "MechBreast"))
+            return Exact["MechBreasts"];
+        if (Contains(defName, "ResinBreast"))
+            return Exact["ResinBreasts"];
         return BreastTraitProfile.Natural;
     }
 
     static bool Contains(string haystack, string needle)
         => haystack.IndexOf(needle, System.StringComparison.OrdinalIgnoreCase) >= 0;
 
-    /// <summary>只要存在至少一对非免疫乳房才允许挂胀痛。</summary>
+    /// <summary>允许胀痛的容量占比达到一半时才挂全身胀满。</summary>
     public static bool AggregateAllowEngorgedHediff(IReadOnlyList<BreastPoolEntry> entries)
     {
         if (entries == null || entries.Count == 0) return true;
+        float sumW = 0f, allowW = 0f;
         for (int i = 0; i < entries.Count; i++)
         {
-            if (entries[i].AllowEngorgedHediff) return true;
+            float w = Mathf.Max(0f, entries[i].Capacity);
+            if (w <= 0f) continue;
+            sumW += w;
+            if (entries[i].AllowEngorgedHediff) allowW += w;
         }
-        return false;
+        if (sumW <= 1e-5f) return true;
+        return allowW / sumW >= 0.5f;
     }
 
     /// <summary>存在至少一对非免疫乳腺炎的乳房。</summary>
@@ -123,6 +142,23 @@ public static class RJWBreastTypeProfile
         return sumW > 1e-5f ? sum / sumW : 1f;
     }
 
+    /// <summary>按侧满度计算堵塞压力：每侧用自身满度平方 × 该侧堵塞倍率，再按容量加权。ImmuneToClog 的侧贡献 0。</summary>
+    public static float AggregateClogPressure(IReadOnlyList<BreastPoolEntry> entries, System.Func<string, float> fullnessOf)
+    {
+        if (entries == null || entries.Count == 0 || fullnessOf == null) return 0f;
+        float sumW = 0f, sum = 0f;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var e = entries[i];
+            float w = Mathf.Max(0f, e.Capacity);
+            if (w <= 0f) continue;
+            float p = Mathf.Clamp01(fullnessOf(e.Key) / Mathf.Max(0.001f, e.Capacity));
+            sumW += w;
+            sum += w * p * p * e.EffectiveClogGainMult;
+        }
+        return sumW > 1e-5f ? sum / sumW : 0f;
+    }
+
     /// <summary>容量加权 GatherSpeedMult。</summary>
     public static float AggregateGatherSpeedMult(IReadOnlyList<BreastPoolEntry> entries)
         => CapacityWeightedNoAlloc(entries, e => e.GatherSpeedMult, 1f);
@@ -131,8 +167,8 @@ public static class RJWBreastTypeProfile
     public static float AggregateLustCatalystMult(IReadOnlyList<BreastPoolEntry> entries)
         => CapacityWeightedNoAlloc(entries, e => e.LustCatalystMult, 1f);
 
-    /// <summary>容量加权回吸收覆盖；全 &lt;0 返回 -1（读设置）。</summary>
-    public static float AggregateReabsorbEfficiencyOverride(IReadOnlyList<BreastPoolEntry> entries)
+    /// <summary>容量加权回吸收覆盖；无覆盖项的一侧按 fallback 计入。全 &lt;0 返回 -1（读设置）。</summary>
+    public static float AggregateReabsorbEfficiencyOverride(IReadOnlyList<BreastPoolEntry> entries, float fallback)
     {
         if (entries == null || entries.Count == 0) return -1f;
         float sumW = 0f, sum = 0f;
@@ -140,12 +176,13 @@ public static class RJWBreastTypeProfile
         for (int i = 0; i < entries.Count; i++)
         {
             var e = entries[i];
-            if (e.ReabsorbEfficiencyOverride < 0f) continue;
             float w = Mathf.Max(0f, e.Capacity);
             if (w <= 0f) continue;
-            any = true;
+            float v = e.ReabsorbEfficiencyOverride;
+            if (v >= 0f) any = true;
+            else v = fallback;
             sumW += w;
-            sum += w * e.ReabsorbEfficiencyOverride;
+            sum += w * v;
         }
         return any && sumW > 1e-5f ? sum / sumW : -1f;
     }

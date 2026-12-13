@@ -41,9 +41,8 @@ public static class BreastPoolTooltipHelper
         string percent = (full / cap).ToStringPercent();
 
         var breakdown = comp.GetFlowPerDayBreakdown();
-        ResolveSideFlows(breakdown, poolKey, out float flowL, out float flowR, out float multL, out float multR);
-        float flow = side.isLeft ? flowL : flowR;
-        float mult = side.isLeft ? multL : multR;
+        ResolveSideFlow(breakdown, side.sideKey, out float flow, out float mult);
+        bool sideIsLeft = side.sideKey.EndsWith("_L");
 
         float letdown = comp.GetLetdownReflexFlowMultiplier(side.sideKey);
         float pressure = MilkCumSettings.enablePressureFactor
@@ -59,7 +58,8 @@ public static class BreastPoolTooltipHelper
             stretchCap.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
         sb.AppendLine("MilkCum.PoolBreastCompactFlow".Translate(
             flow.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
-        string note = BuildSideModNote(letdown, pressure, conditions);
+        float weaning = milkWeaningRatio(pawn, side.sideKey);
+        string note = BuildSideModNote(letdown, pressure, conditions, weaning);
         if (!string.IsNullOrEmpty(note))
             sb.AppendLine("MilkCum.PoolEfficiencyFactorsBracket".Translate(note));
 
@@ -67,10 +67,20 @@ public static class BreastPoolTooltipHelper
         if (milk?.MastitisInflamedSides != null && milk.MastitisInflamedSides.Contains(side.sideKey))
             sb.AppendLine("MilkCum.BreastSideTipMastitisHere".Translate());
 
+        var poolEntries = pawn.GetBreastPoolEntries();
+        for (int i = 0; i < poolEntries.Count; i++)
+        {
+            if (poolEntries[i].Key != side.sideKey) continue;
+            string traitLine = MilkCum.RJW.RJWBreastTypeProfile.BuildTraitSummaryFromEntry(poolEntries[i]);
+            if (!string.IsNullOrEmpty(traitLine))
+                sb.AppendLine(traitLine);
+            break;
+        }
+
         if (Prefs.DevMode)
         {
             var factorLines = HediffComp_MilkCumLactating.BuildBreastEfficiencyFactorLinesForDevMode(
-                breakdown, mult, side.isLeft, letdown, pressure, conditions);
+                breakdown, mult, sideIsLeft, letdown, pressure, conditions);
             sb.AppendLine("MilkCum.PoolBreastDevModeOnly".Translate());
             foreach (string line in factorLines)
                 sb.Append(Tab).AppendLine(line);
@@ -103,19 +113,22 @@ public static class BreastPoolTooltipHelper
         float totalStretchCap = leftStretch + rightStretch;
 
         var breakdown = comp.GetFlowPerDayBreakdown();
-        ResolveSideFlows(breakdown, poolKey, out float flowL, out float flowR, out float multL, out float multR);
+        string keyL = !string.IsNullOrEmpty(left.key) ? left.key : poolKey + "_L";
+        string keyR = !string.IsNullOrEmpty(right.key) ? right.key : poolKey + "_R";
+        ResolveSideFlow(breakdown, keyL, out float flowL, out float multL);
+        ResolveSideFlow(breakdown, keyR, out float flowR, out float multR);
         float flowPair = flowL + flowR;
 
-        float letdownL = comp.GetLetdownReflexFlowMultiplier(poolKey + "_L");
-        float letdownR = comp.GetLetdownReflexFlowMultiplier(poolKey + "_R");
+        float letdownL = comp.GetLetdownReflexFlowMultiplier(keyL);
+        float letdownR = comp.GetLetdownReflexFlowMultiplier(keyR);
         float pressureL = MilkCumSettings.enablePressureFactor
             ? MilkCumSettings.GetPressureFactor(leftFull / Mathf.Max(0.001f, leftStretch))
             : (leftFull >= leftStretch ? 0f : 1f);
         float pressureR = MilkCumSettings.enablePressureFactor
             ? MilkCumSettings.GetPressureFactor(rightFull / Mathf.Max(0.001f, rightStretch))
             : (rightFull >= rightStretch ? 0f : 1f);
-        float conditionsL = pawn.GetConditionsForSide(poolKey + "_L");
-        float conditionsR = pawn.GetConditionsForSide(poolKey + "_R");
+        float conditionsL = pawn.GetConditionsForSide(keyL);
+        float conditionsR = pawn.GetConditionsForSide(keyR);
         string leftPercent = leftCap >= 0.001f ? (leftFull / leftCap).ToStringPercent() : "0%";
         string rightPercent = rightCap >= 0.001f ? (rightFull / rightCap).ToStringPercent() : "0%";
         string totalPercent = totalBaseCap >= 0.001f ? (totalMilk / totalBaseCap).ToStringPercent() : "0%";
@@ -131,11 +144,11 @@ public static class BreastPoolTooltipHelper
         sb.AppendLine(Tab + BuildSideLine(
             "MilkCum.PoolLeftBreast".Translate(),
             leftFull, leftCap, leftPercent, flowL,
-            letdownL, pressureL, conditionsL));
+            letdownL, pressureL, conditionsL, milkWeaningRatio(pawn, keyL)));
         sb.AppendLine(Tab + BuildSideLine(
             "MilkCum.PoolRightBreast".Translate(),
             rightFull, rightCap, rightPercent, flowR,
-            letdownR, pressureR, conditionsR));
+            letdownR, pressureR, conditionsR, milkWeaningRatio(pawn, keyR)));
 
         var poolEntries = pawn.GetBreastPoolEntries();
         BreastPoolEntry traitEntry = default;
@@ -187,27 +200,29 @@ public static class BreastPoolTooltipHelper
         return stretch;
     }
 
-    private static void ResolveSideFlows(HediffComp_MilkCumLactating.FlowBreakdown b, string poolKey, out float flowL, out float flowR, out float multL, out float multR)
+    private static void ResolveSideFlow(HediffComp_MilkCumLactating.FlowBreakdown b, string sideKey, out float flow, out float mult)
     {
-        flowL = flowR = multL = multR = 0f;
-        if (string.IsNullOrEmpty(poolKey) || b.SideWeights == null || b.SideWeights.Count == 0 || b.TotalFlow <= 0f) return;
-        string keyL = poolKey + "_L";
-        string keyR = poolKey + "_R";
-        float sumW = 0f, wL = 0f, wR = 0f;
+        flow = mult = 0f;
+        if (string.IsNullOrEmpty(sideKey) || b.SideWeights == null || b.SideWeights.Count == 0 || b.TotalFlow <= 0f) return;
+        float sumW = 0f, wSide = 0f;
         for (int i = 0; i < b.SideWeights.Count; i++)
         {
             var sw = b.SideWeights[i];
             sumW += sw.weight;
-            if (sw.key == keyL) { wL = sw.weight; multL = sw.flowMult; }
-            else if (sw.key == keyR) { wR = sw.weight; multR = sw.flowMult; }
+            if (sw.key == sideKey) { wSide = sw.weight; mult = sw.flowMult; }
         }
         if (sumW < 1E-5f) return;
-        flowL = b.TotalFlow * wL / sumW;
-        flowR = b.TotalFlow * wR / sumW;
+        flow = b.TotalFlow * wSide / sumW;
+    }
+
+    static float milkWeaningRatio(Pawn pawn, string sideKey)
+    {
+        var milk = pawn?.CompMilkCumMilkable();
+        return milk == null ? 1f : milk.GetSideWeaningFlowRatio(sideKey);
     }
 
     private static string BuildSideLine(TaggedString sideLabel, float full, float cap, string percent, float flow,
-        float letdown, float pressure, float conditions)
+        float letdown, float pressure, float conditions, float weaning)
     {
         string line = "MilkCum.PoolBreastCompactSide".Translate(
             sideLabel,
@@ -215,14 +230,14 @@ public static class BreastPoolTooltipHelper
             cap.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
             percent,
             flow.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));
-        string note = BuildSideModNote(letdown, pressure, conditions);
+        string note = BuildSideModNote(letdown, pressure, conditions, weaning);
         if (!string.IsNullOrEmpty(note))
             line += "MilkCum.PoolEfficiencyFactorsBracket".Translate(note);
         return line;
     }
 
-    /// <summary>侧向非 1.0 短注：喷乳 / 压迫 / 状态（|x-1|≥0.02）。</summary>
-    private static string BuildSideModNote(float letdown, float pressure, float conditions)
+    /// <summary>侧向非 1.0 短注：喷乳 / 压迫 / 状态 / 断奶（|x-1|≥0.02）。</summary>
+    private static string BuildSideModNote(float letdown, float pressure, float conditions, float weaning)
     {
         var parts = new List<string>();
         void AddIf(string key, float v)
@@ -233,6 +248,7 @@ public static class BreastPoolTooltipHelper
         AddIf("MilkCum.TipModLetdown", letdown);
         AddIf("MilkCum.TipModPressure", pressure);
         AddIf("MilkCum.TipModConditions", conditions);
+        AddIf("MilkCum.TipModWeaning", weaning);
         return parts.Count == 0 ? null : string.Join(" · ", parts);
     }
 

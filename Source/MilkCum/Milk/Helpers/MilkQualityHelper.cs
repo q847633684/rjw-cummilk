@@ -42,6 +42,17 @@ public static class MilkQualityHelper
     {
         if (milked == null || drainedKeys == null || drainedKeys.Count == 0) return false;
         if (MilkCumDefOf.MilkCum_Mastitis == null || milked.health?.hediffSet == null) return false;
+        var milk = milked.CompMilkCumMilkable();
+        milk?.PruneMastitisInflamedSides();
+        var inflamed = milk?.MastitisInflamedSides;
+        if (inflamed != null && inflamed.Count > 0)
+        {
+            for (int i = 0; i < drainedKeys.Count; i++)
+            {
+                if (inflamed.Contains(drainedKeys[i])) return true;
+            }
+            return false;
+        }
         for (int i = 0; i < drainedKeys.Count; i++)
         {
             string poolKey = BreastPoolExtensions.GetPoolKeyFromSideKey(drainedKeys[i]);

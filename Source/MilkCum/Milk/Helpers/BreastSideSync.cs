@@ -3,6 +3,7 @@ using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
 using RimWorld;
+using rjw;
 using UnityEngine;
 using Verse;
 
@@ -13,8 +14,25 @@ public static class BreastSideSync
 {
     const float SeverityEps = 0.02f;
 
-    static readonly List<Hediff> ScratchToRemove = new();
-    static readonly HashSet<string> ScratchWantKeys = new();
+    [System.ThreadStatic] static List<Hediff> scratchToRemove;
+    [System.ThreadStatic] static HashSet<string> scratchWantKeys;
+
+    static List<Hediff> ScratchToRemove => scratchToRemove ??= new List<Hediff>();
+    static HashSet<string> ScratchWantKeys => scratchWantKeys ??= new HashSet<string>();
+
+    /// <summary>左右状态跟随对应 RJW 乳房的可见性（隐藏或未发现时不显示）。</summary>
+    public static bool IsSideVisible(Pawn pawn, string sideKey)
+    {
+        if (pawn == null || string.IsNullOrEmpty(sideKey)) return true;
+        var list = pawn.GetBreastList();
+        if (list == null || list.Count == 0) return true;
+        string pool = BreastPoolExtensions.GetPoolKeyFromSideKey(sideKey);
+        int u = pool.LastIndexOf('_');
+        if (u < 0 || !int.TryParse(pool.Substring(u + 1), out int idx)) return true;
+        if (idx < 0 || idx >= list.Count) return true;
+        Hediff breast = list[idx];
+        return breast == null || breast.Visible;
+    }
 
     public static void Sync(CompMilkCumMilkable milk, IReadOnlyList<BreastPoolEntry> entries = null)
     {

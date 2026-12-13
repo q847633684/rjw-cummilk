@@ -93,6 +93,18 @@ public static class HarmonyPatchSelfCheck
                     return AccessTools.Method(tracker, "HasQuirk", new[] { quirkDef });
                 },
                 "RJW Quirks.ThingComp_QuirkTracker.HasQuirk(QuirkDef)");
+
+            WarnOptionalBridge(
+                new[] { "VanillaExpanded.VMemesE", "vanillaexpanded.vmemese" },
+                () =>
+                {
+                    var t = AccessTools.TypeByName("VanillaMemesExpanded.MapComponent_RoyaltyInheritance");
+                    if (t == null) return null;
+                    var m = AccessTools.Method(t, "CheckFirstBorn", new[] { typeof(Pawn) });
+                    if (m == null || m.IsStatic || m.ReturnType != typeof(Pawn)) return null;
+                    return m;
+                },
+                "VME.MapComponent_RoyaltyInheritance.CheckFirstBorn");
         }
         catch (Exception ex)
         {

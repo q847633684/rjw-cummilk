@@ -147,13 +147,16 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
         float badHygiene = Pawn != null ? DubsBadHygieneCompat.GetHygieneRiskFactorForMastitis(Pawn) : 0f;
         var poolEntries = Pawn?.GetBreastPoolEntries();
         bool mastitisOk = MilkCum.RJW.RJWBreastTypeProfile.AggregateAnyMastitisSusceptible(poolEntries);
-        float clogScale = mastitisOk
-            ? MilkCum.RJW.RJWBreastTypeProfile.AggregateClogGainMult(poolEntries)
-            : 0f;
-        // 满池压力：池满一段时间未挤才开闸；全免疫乳腺炎则跳过；堵塞倍率缩放（ImmuneToClog→0）
-        float pressureTerm = mastitisOk && ticksFullPool >= MilkRiskTipHelper.LongFullTicksThreshold
-            ? alpha * P * P * clogScale
-            : 0f;
+        // 满池压力：池满一段时间未挤才开闸；全免疫乳腺炎则跳过；堵塞按侧满度与该侧倍率计入（ImmuneToClog→0）
+        float pressureTerm = 0f;
+        if (mastitisOk && ticksFullPool >= MilkRiskTipHelper.LongFullTicksThreshold)
+        {
+            var milk = Pawn?.CompMilkCumMilkable();
+            float clogPressure = milk != null
+                ? MilkCum.RJW.RJWBreastTypeProfile.AggregateClogPressure(poolEntries, milk.GetFullnessForKey)
+                : P * P * MilkCum.RJW.RJWBreastTypeProfile.AggregateClogGainMult(poolEntries);
+            pressureTerm = alpha * clogPressure;
+        }
         float dI = (pressureTerm + beta * injury + gamma * badHygiene - rho * currentInflammation) * deltaTHours;
         currentInflammation = Mathf.Max(0f, currentInflammation + dI);
     }
@@ -179,19 +182,8 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
         if (currentInflammation < crit) return;
         var milk = Pawn.CompMilkCumMilkable();
         if (milk == null || !milk.TryPickMastitisTarget(out BodyPartRecord targetPart, out string sideKey)) return;
-        var existing = Pawn.health.hediffSet.hediffs.FirstOrDefault(h =>
-            h.def == MilkCumDefOf.MilkCum_Mastitis && h.Part == targetPart);
-        if (existing != null)
-        {
-            if (existing.Severity < 0.99f)
-                existing.Severity = Mathf.Min(1f, existing.Severity + 0.1f);
-        }
-        else
-        {
-            milk.ClearMastitisSides();
-            milk.MarkMastitisSide(sideKey);
-            Pawn.health.AddHediff(MilkCumDefOf.MilkCum_Mastitis, targetPart);
-        }
+        if (string.IsNullOrEmpty(sideKey)) return;
+        milk.ApplyMastitisHit(targetPart, sideKey, 0.1f);
         currentInflammation = Mathf.Max(0f, currentInflammation - crit * 0.5f);
     }
 

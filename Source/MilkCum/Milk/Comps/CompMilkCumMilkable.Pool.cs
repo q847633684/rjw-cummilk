@@ -291,9 +291,10 @@ public partial class CompMilkCumMilkable : CompMilkable
     public float GetEffectiveReabsorbEfficiency()
     {
         var entries = Pawn?.GetBreastPoolEntries();
-        float ov = MilkCum.RJW.RJWBreastTypeProfile.AggregateReabsorbEfficiencyOverride(entries);
+        float setting = MilkCumSettings.reabsorbNutritionEfficiency;
+        float ov = MilkCum.RJW.RJWBreastTypeProfile.AggregateReabsorbEfficiencyOverride(entries, setting);
         if (ov >= 0f) return Mathf.Clamp01(ov);
-        return Mathf.Clamp01(MilkCumSettings.reabsorbNutritionEfficiency);
+        return Mathf.Clamp01(setting);
     }
 
     /// <summary>AutoStop 对丢弃溢漏；否则乘 OverflowSensitivity。</summary>

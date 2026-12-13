@@ -139,7 +139,7 @@
     <MilkCum.EnableRjwBreastVisualSync>Engorgement syncs RJW breast visuals</MilkCum.EnableRjwBreastVisualSync>
     <MilkCum.EnableRjwBreastVisualSyncDesc>Uses reversible ForceSize from fill: 30–100% base → up to +0.10 severity; stretch to 120% → about +0.25–0.30. Capacity still reads baseSize. Turning off restores size. Default on.</MilkCum.EnableRjwBreastVisualSyncDesc>
     <MilkCum.EnableBreastAsymmetry>Natural left/right breast asymmetry</MilkCum.EnableBreastAsymmetry>
-    <MilkCum.EnableBreastAsymmetryDesc>Splits each pair's capacity unevenly (about 85–115% left, right = 2−left) from a stable hediff seed. Total capacity unchanged. Realistic preset on; Simple/Ranch off. Health tab shows left/right status hediffs while lactating.</MilkCum.EnableBreastAsymmetryDesc>
+    <MilkCum.EnableBreastAsymmetryDesc>Splits each pair's capacity unevenly (about 85–115% left, right = 2−left) from a stable hediff seed. Total capacity unchanged. Realistic preset on; Simple/Ranch off. Applies when RJW breast size is enabled.</MilkCum.EnableBreastAsymmetryDesc>
     <MilkCum.PressureFactorPc>Pressure midpoint {0}</MilkCum.PressureFactorPc>
     <MilkCum.PressureFactorPcDesc>Logistic midpoint Pc for soft pressure suppression (higher = starts later).</MilkCum.PressureFactorPcDesc>
     <MilkCum.PressureFactorB>Pressure steepness {0}</MilkCum.PressureFactorB>
@@ -426,6 +426,7 @@
     <MilkCum.TipModLetdown>Letdown</MilkCum.TipModLetdown>
     <MilkCum.TipModPressure>Pressure</MilkCum.TipModPressure>
     <MilkCum.TipModConditions>Conditions</MilkCum.TipModConditions>
+    <MilkCum.TipModWeaning>Weaning</MilkCum.TipModWeaning>
     <MilkCum.TipModGenes>Genes</MilkCum.TipModGenes>
     <MilkCum.TipModMenstruation>Cycle</MilkCum.TipModMenstruation>
     <MilkCum.TipModGonadz>Estrogen</MilkCum.TipModGonadz>

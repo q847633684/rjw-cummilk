@@ -133,6 +133,59 @@ public partial class CompMilkCumMilkable : CompMilkable
             mastitisInflamedSides.Clear();
     }
 
+    internal bool PairHasInflamedSide(System.Collections.Generic.IEnumerable<MilkCum.Milk.Data.BreastPoolEntry> group)
+    {
+        if (group == null) return false;
+        if (mastitisInflamedSides != null && mastitisInflamedSides.Count > 0)
+        {
+            foreach (var e in group)
+            {
+                if (mastitisInflamedSides.Contains(e.Key)) return true;
+            }
+            return false;
+        }
+        foreach (var e in group)
+        {
+            string poolKey = BreastPoolExtensions.GetPoolKeyFromSideKey(e.Key);
+            BodyPartRecord part = Pawn?.GetPartForPoolKey(poolKey);
+            if (Pawn != null && Pawn.GetMilkFlowMultiplierFromConditions(part) < 0.999f)
+                return true;
+            break;
+        }
+        return false;
+    }
+
+    /// <summary>同部位已有炎只抬严重度；新部位另挂炎并保留已有侧绑定。空侧键不挂炎。</summary>
+    internal void ApplyMastitisHit(BodyPartRecord targetPart, string sideKey, float severityGain)
+    {
+        if (Pawn?.health?.hediffSet == null || targetPart == null || string.IsNullOrEmpty(sideKey)) return;
+        if (MilkCumDefOf.MilkCum_Mastitis == null) return;
+        Hediff existing = null;
+        var hediffs = Pawn.health.hediffSet.hediffs;
+        bool anyMastitis = false;
+        for (int i = 0; i < hediffs.Count; i++)
+        {
+            Hediff h = hediffs[i];
+            if (h.def != MilkCumDefOf.MilkCum_Mastitis) continue;
+            anyMastitis = true;
+            if (h.Part == targetPart)
+            {
+                existing = h;
+                break;
+            }
+        }
+        if (existing != null)
+        {
+            if (existing.Severity < 0.99f)
+                existing.Severity = Mathf.Min(1f, existing.Severity + severityGain);
+            return;
+        }
+        if (!anyMastitis)
+            ClearMastitisSides();
+        MarkMastitisSide(sideKey);
+        Pawn.health.AddHediff(MilkCumDefOf.MilkCum_Mastitis, targetPart);
+    }
+
     internal void MarkMastitisSide(string sideKey)
     {
         if (string.IsNullOrEmpty(sideKey)) return;
@@ -475,6 +528,8 @@ public partial class CompMilkCumMilkable : CompMilkable
             || (!colonyReady && p.IsLactating());
         if (!refreshCapacity)
         {
+            if (!p.IsLactating())
+                BreastSideSync.ClearAll(p);
             if (p.IsHashIntervalTick(120, delta))
                 UpdateHealthHediffs();
             return;
@@ -522,6 +577,7 @@ public partial class CompMilkCumMilkable : CompMilkable
             // 非殖民地 Active 仍可能泌乳（商队）；仅断奶或关开关时清 Force
             if (!p.IsLactating() || !MilkCumSettings.enableRjwBreastVisualSync || !MilkCumSettings.rjwBreastSizeEnabled)
                 MilkCum.RJW.RJWBreastVisualSync.ClearOwnedForces(this, dirty: true);
+            BreastSideSync.Sync(this, tickEntries);
             return;
         }
         // LOD：非当前地图每 300 tick 跑一次池，步进按实际间隔缩放，避免欠产。见 记忆库/要点.md

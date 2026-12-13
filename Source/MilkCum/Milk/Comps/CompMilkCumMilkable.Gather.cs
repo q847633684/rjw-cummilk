@@ -172,15 +172,10 @@ public partial class CompMilkCumMilkable : CompMilkable
         }
         else
         {
-            // 健康对优先于病对（乳腺炎 Part），同档再按总满度；同对内仍按满度选侧
+            // 健康对优先于病对（命中侧），同档再按总满度；同对内仍按满度选侧
+            PruneMastitisInflamedSides();
             var byPair = entries.GroupBy(e => e.PairIndex)
-                .OrderBy(g =>
-                {
-                    string anyKey = g.First().Key;
-                    string poolKey = BreastPoolExtensions.GetPoolKeyFromSideKey(anyKey);
-                    BodyPartRecord part = Pawn.GetPartForPoolKey(poolKey);
-                    return Pawn.GetMilkFlowMultiplierFromConditions(part) < 0.999f ? 1 : 0;
-                })
+                .OrderBy(g => PairHasInflamedSide(g) ? 1 : 0)
                 .ThenByDescending(g => g.Sum(e => GetFullnessForKey(e.Key)))
                 .ToList();
             foreach (var group in byPair)
@@ -368,9 +363,9 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (milkingSpot != null)
             yieldFactor += milkingSpot.YieldOffset();
         yieldFactor *= LactationSocialHelper.GatherYieldAmbienceMult(pawn, milkingSpot);
-        yieldFactor *= MilkCum.RJW.RJWBreastTypeProfile.AggregateGatherSpeedMult(pawn.GetBreastPoolEntries());
-        // AnimalGatherYield 仍封顶在扣掉的池量。产出倍率是与 Severity 无关的平坦倍率。
+        // AnimalGatherYield 仍封顶在扣掉的池量。胸型 GatherSpeedMult 在封顶之后乘，大于 1 的加成才能生效。
         float effectiveYield = Mathf.Min(drained, drained * Mathf.Max(0f, yieldFactor));
+        effectiveYield *= MilkCum.RJW.RJWBreastTypeProfile.AggregateGatherSpeedMult(pawn.GetBreastPoolEntries());
         effectiveYield *= MilkCumSettings.GetLactatingStackYieldMultiplier(pawn);
         // 累计取整：小乳残量与 yieldFactor 折损小数一律进 carryover，永不 RoundRandom
         float total = effectiveYield + gatherCarryover;
@@ -456,20 +451,8 @@ public partial class CompMilkCumMilkable : CompMilkable
         mtbDays /= Mathf.Max(0.1f, MilkCum.RJW.RjwBondageHelper.LockedBraRiskMult(Pawn));
         if (!Rand.MTBEventOccurs(mtbDays, 60000f, 2000f)) return;
         if (!TryPickMastitisTarget(out BodyPartRecord targetPart, out string sideKey)) return;
-        var existing = Pawn.health.hediffSet.hediffs.FirstOrDefault(h =>
-            h.def == MilkCumDefOf.MilkCum_Mastitis && h.Part == targetPart);
-        if (existing != null)
-        {
-            // 已有炎：只抬 Severity，不把新侧并进罚流集合
-            if (existing.Severity < 0.99f)
-                existing.Severity = Mathf.Min(1f, existing.Severity + 0.15f);
-        }
-        else
-        {
-            ClearMastitisSides();
-            MarkMastitisSide(sideKey);
-            Pawn.health.AddHediff(MilkCumDefOf.MilkCum_Mastitis, targetPart);
-        }
+        if (string.IsNullOrEmpty(sideKey)) return;
+        ApplyMastitisHit(targetPart, sideKey, 0.15f);
     }
 
     /// <summary>按侧分摊 Gathered 件数并各自盖章（与便携泵同口径）。见 记忆库/逻辑.md §12.10。</summary>

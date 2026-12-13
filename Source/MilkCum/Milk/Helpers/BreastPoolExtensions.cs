@@ -225,9 +225,9 @@ public static class BreastPoolExtensions
                 }
                 cap *= geneCap;
                 float leftW = 1f;
-                if (MilkCumSettings.enableBreastAsymmetry)
+                if (useRjwSize && MilkCumSettings.enableBreastAsymmetry)
                 {
-                    int seed = h.loadID >= 0 ? h.loadID : unchecked(h.def.defName.GetHashCode() * 397 ^ i);
+                    int seed = h.loadID >= 0 ? h.loadID : BreastAsymmetryMath.StableSeed(h.def.defName, i);
                     leftW = BreastAsymmetryMath.LeftWeightFromSeed(seed);
                 }
                 BreastAsymmetryMath.SplitCapacity(cap, leftW, out float capL, out float capR);
@@ -290,7 +290,19 @@ public static class BreastPoolExtensions
             {
                 if (!milk.MastitisInflamedSides.Contains(sideKey)) return 1f;
                 if (MilkCumDefOf.MilkCum_Mastitis == null || pawn.health?.hediffSet == null) return 1f;
-                var h = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_Mastitis);
+                string poolKeyForSide = GetPoolKeyFromSideKey(sideKey);
+                BodyPartRecord sidePart = pawn.GetPartForPoolKey(poolKeyForSide);
+                Hediff h = null;
+                var hediffs = pawn.health.hediffSet.hediffs;
+                for (int hi = 0; hi < hediffs.Count; hi++)
+                {
+                    Hediff candidate = hediffs[hi];
+                    if (candidate.def != MilkCumDefOf.MilkCum_Mastitis) continue;
+                    if (sidePart != null && candidate.Part != sidePart) continue;
+                    h = candidate;
+                    break;
+                }
+                h ??= pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_Mastitis);
                 if (h == null) return 1f;
                 float penalty = h.Severity * 0.5f;
                 return Mathf.Clamp(1f - penalty, 0.5f, 1f);
@@ -426,15 +438,22 @@ public static class BreastPoolExtensions
         int i = list.IndexOf(breastHediff);
         if (i < 0)
         {
+            int found = -1;
+            int matches = 0;
             for (int j = 0; j < list.Count; j++)
             {
                 var h = list[j];
-                if (h?.def == breastHediff.def && h.Part == breastHediff.Part)
+                if (h?.def != breastHediff.def || h.Part != breastHediff.Part) continue;
+                if (breastHediff.loadID >= 0 && h.loadID == breastHediff.loadID)
                 {
-                    i = j;
+                    found = j;
+                    matches = 1;
                     break;
                 }
+                matches++;
+                if (found < 0) found = j;
             }
+            if (matches == 1) i = found;
         }
         if (i < 0) return null;
         string baseKey = !string.IsNullOrEmpty(breastHediff.Part?.def?.defName) ? breastHediff.Part.def.defName : breastHediff.def.defName;
@@ -498,13 +517,26 @@ public static class BreastPoolExtensions
             e.Key == poolKey || e.Key == poolKey + "_L" || e.Key == poolKey + "_R");
     }
 
-    /// <summary>健康页悬停（身体部位）：匹配 baseKey_i_L/R（前缀 part.def.defName）。</summary>
+    /// <summary>健康页悬停（身体部位）：只取该部位上 PairIndex 最小的一对，避免多对混进对总览。</summary>
     public static List<(string key, float fullness, float capacity, bool isLeft)> GetPoolEntriesForBreastPart(this Pawn pawn, BodyPartRecord part)
     {
         string partDefName = part?.def?.defName;
         if (string.IsNullOrEmpty(partDefName)) return new List<(string key, float fullness, float capacity, bool isLeft)>();
         string prefix = partDefName + "_";
-        return AggregatePoolPair(pawn, e => e.Key != null && e.Key.StartsWith(prefix));
+        var entries = pawn?.GetBreastPoolEntries();
+        int pair = int.MaxValue;
+        if (entries != null)
+        {
+            for (int i = 0; i < entries.Count; i++)
+            {
+                var e = entries[i];
+                if (e.Key == null || !e.Key.StartsWith(prefix)) continue;
+                if (e.PairIndex < pair) pair = e.PairIndex;
+            }
+        }
+        if (pair == int.MaxValue) return new List<(string key, float fullness, float capacity, bool isLeft)>();
+        int chosen = pair;
+        return AggregatePoolPair(pawn, e => e.Key != null && e.Key.StartsWith(prefix) && e.PairIndex == chosen);
     }
 
     /// <summary>按谓词汇总左右乳满度/适应后容量，供 Hediff 与 BodyPart 悬停共用。</summary>

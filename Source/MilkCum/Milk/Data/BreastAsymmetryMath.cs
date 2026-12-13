@@ -6,6 +6,21 @@ public static class BreastAsymmetryMath
     public const float MinLeftWeight = 0.85f;
     public const float MaxLeftWeight = 1.15f;
 
+    /// <summary>loadID 尚未分配时的稳定种子：按 defName 字符与列表下标计算，不依赖进程内字符串哈希。</summary>
+    public static int StableSeed(string defName, int index)
+    {
+        unchecked
+        {
+            int hash = 17;
+            if (defName != null)
+            {
+                for (int i = 0; i < defName.Length; i++)
+                    hash = hash * 31 + defName[i];
+            }
+            return hash * 397 ^ index;
+        }
+    }
+
     /// <summary>由稳定种子得到左侧重权 ∈ [0.85, 1.15]；右侧重权 = 2 − left，总容量守恒。</summary>
     public static float LeftWeightFromSeed(int seed)
     {
