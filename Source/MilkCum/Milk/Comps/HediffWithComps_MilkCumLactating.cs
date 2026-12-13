@@ -67,15 +67,7 @@ public partial class HediffWithComps_MilkCumLactating : HediffWithComps
         if (other.Severity >= 1f || this.Severity >= 1f)
             this.ageTicks = 0;
         // 只合并 Severity，不加 U。记录合并前数值供补药结算。
-        if (comps != null)
-        {
-            foreach (var c in comps)
-                if (c is HediffComp_MilkCumLactating comp)
-                {
-                    comp.RecordAndApplyDrugMerge(other.Severity, severityBefore);
-                    break;
-                }
-        }
+        LactatingComp?.RecordAndApplyDrugMerge(other.Severity, severityBefore);
         return true;
     }
     public void SetDirty()

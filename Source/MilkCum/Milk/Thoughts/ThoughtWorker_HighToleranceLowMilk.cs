@@ -2,7 +2,6 @@ using RimWorld;
 using Verse;
 using MilkCum.Core;
 using MilkCum.Milk.Helpers;
-using MilkCum.Milk.Comps;
 
 namespace MilkCum.Milk.Thoughts;
 
@@ -16,8 +15,7 @@ public class ThoughtWorker_HighToleranceLowMilk : ThoughtWorker
     {
         if (p?.RaceProps?.Humanlike != true) return ThoughtState.Inactive;
         if (!p.IsLactating()) return ThoughtState.Inactive;
-        var hediff = p.LactatingHediffWithComps();
-        var comp = hediff?.comps?.Find(c => c is HediffComp_MilkCumLactating) as HediffComp_MilkCumLactating;
+        var comp = p.LactatingHediffComp();
         if (comp == null) return ThoughtState.Inactive;
         if (comp.IsPermanentLactation) return ThoughtState.Inactive;
         float tolerance = MilkCumSettings.GetProlactinTolerance(p);

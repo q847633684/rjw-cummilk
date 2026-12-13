@@ -20,23 +20,14 @@ public abstract class PawnColumnWorker_MilkProducer : PawnColumnWorker_Checkbox
     {
         if (IsDisabled(pawn))
         {
-            Vector2 topLeft = new(rect.x + ((rect.width - 24f) / 2f), rect.y + 3f);
-            //SetValue(pawn, false, table);
-            bool checkOn = GetValue(pawn);
-            Widgets.Checkbox(topLeft, ref checkOn, 24f, disabled: true, def.paintable);
-
-            Rect tipRect = new(topLeft.x, topLeft.y, 24f, 24f);
-            if (Mouse.IsOver(tipRect))
-            {
-                string tip = GetTip(pawn);
-                if (!tip.NullOrEmpty())
-                    TooltipHandler.TipRegion(tipRect, tip);
-            }
-            // 禁用态勿再叠 ButtonInvisible，否则灰色框仍可点
+            MilkColumnUi.DoDisabledCheckbox(rect, def, GetValue(pawn), GetTip(pawn));
             return;
         }
         base.DoCell(rect, pawn, table);
     }
+
+    public override int GetMinWidth(PawnTable table)
+        => MilkColumnUi.MinWidthOrDef(base.GetMinWidth(table), def, 72);
     protected override string GetTip(Pawn pawn)
     {
         if (!pawn.IsLactating())

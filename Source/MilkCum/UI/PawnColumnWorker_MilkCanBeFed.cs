@@ -36,5 +36,5 @@ public class PawnColumnWorker_MilkCanBeFed : PawnColumnWorker_Checkbox
         => "MilkCum.Milk_CanBeFedTip".Translate();
 
     public override int GetMinWidth(PawnTable table)
-        => Mathf.Max(base.GetMinWidth(table), def.width > 0 ? def.width : 72);
+        => MilkColumnUi.MinWidthOrDef(base.GetMinWidth(table), def, 72);
 }

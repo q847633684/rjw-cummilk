@@ -29,6 +29,23 @@ public static class DualMilkStoreMath
         return poolFullness + charge / perUnit;
     }
 
+    /// <summary>按两库存量比例拆 want；takeA/takeB 不超出库存。</summary>
+    public static void SplitProportional(float want, float a, float b, out float takeA, out float takeB)
+    {
+        takeA = 0f;
+        takeB = 0f;
+        if (want <= Epsilon) return;
+        a = Mathf.Max(0f, a);
+        b = Mathf.Max(0f, b);
+        float total = a + b;
+        if (total <= Epsilon) return;
+        float take = Mathf.Min(want, total);
+        takeA = take * (a / total);
+        takeB = take - takeA;
+        if (takeA > a) { takeB += takeA - a; takeA = a; }
+        if (takeB > b) { takeA = Mathf.Min(a, takeA + (takeB - b)); takeB = b; }
+    }
+
     /// <summary>
     /// 按存量比例拆分要扣除的量。
     /// food：want 为营养；nonFood / perUnit≤ε：want、charge、pool 均按池当量。
@@ -50,34 +67,12 @@ public static class DualMilkStoreMath
 
         if (nonFood || perUnit <= Epsilon)
         {
-            float total = charge + poolFullness;
-            if (total <= Epsilon) return;
-            float take = Mathf.Min(want, total);
-            chargeTake = take * (charge / total);
-            poolTake = take - chargeTake;
-            if (chargeTake > charge) { poolTake += chargeTake - charge; chargeTake = charge; }
-            if (poolTake > poolFullness) { chargeTake = Mathf.Min(charge, chargeTake + (poolTake - poolFullness)); poolTake = poolFullness; }
+            SplitProportional(want, charge, poolFullness, out chargeTake, out poolTake);
             return;
         }
 
         float poolNut = poolFullness * perUnit;
-        float totalNut = charge + poolNut;
-        if (totalNut <= Epsilon) return;
-        float takeNut = Mathf.Min(want, totalNut);
-        chargeTake = takeNut * (charge / totalNut);
-        float poolNutTake = takeNut - chargeTake;
-        poolTake = poolNutTake / perUnit;
-        if (chargeTake > charge)
-        {
-            poolNutTake += chargeTake - charge;
-            chargeTake = charge;
-            poolTake = poolNutTake / perUnit;
-        }
-        if (poolTake > poolFullness)
-        {
-            float overflowNut = (poolTake - poolFullness) * perUnit;
-            poolTake = poolFullness;
-            chargeTake = Mathf.Min(charge, chargeTake + overflowNut);
-        }
+        SplitProportional(want, charge, poolNut, out chargeTake, out float poolNutTake);
+        poolTake = perUnit > Epsilon ? poolNutTake / perUnit : 0f;
     }
 }

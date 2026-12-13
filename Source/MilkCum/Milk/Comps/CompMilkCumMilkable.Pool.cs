@@ -633,36 +633,45 @@ public partial class CompMilkCumMilkable : CompMilkable
 
         if (actualProduced > 0f && basis > 0f && perUnit > 0f)
         {
-            if (Pawn.needs?.food != null)
-            {
-                float cost = actualProduced * perUnit * basis;
-                float net = ConsumePendingCredit(cost);
-                if (net > DualMilkStoreMath.Epsilon)
-                    Pawn.needs.food.CurLevel = Mathf.Max(0f, Pawn.needs.food.CurLevel - net);
-                lastAppliedNutritionPerDay = net * dayScale;
-            }
-            else if (Pawn.needs?.energy != null)
-            {
-                // 机械体无 AddedNutrition pending，全额扣能量
-                float cost = actualProduced * perUnit * MilkCumSettings.nutritionToEnergyFactor * basis;
-                Pawn.needs.energy.CurLevel = Mathf.Max(0f, Pawn.needs.energy.CurLevel - cost);
-                lastAppliedEnergyPerDay = cost * dayScale;
-            }
+            float foodCost = actualProduced * perUnit * basis;
+            // 机械体无 AddedNutrition pending，全额扣能量
+            float energyCost = foodCost * MilkCumSettings.nutritionToEnergyFactor;
+            ApplyNeedDebit(foodCost, energyCost, dayScale, usePendingCredit: true);
         }
 
         if (!MilkCumSettings.reabsorbNutritionEnabled || reabsorbedThisStep <= 0f || basis <= 0f || perUnit <= 0f)
             return;
+        float foodRestore = reabsorbedThisStep * perUnit * efficiency * basis;
+        ApplyNeedCredit(foodRestore, foodRestore * MilkCumSettings.nutritionToEnergyFactor, dayScale);
+    }
+
+    void ApplyNeedDebit(float foodCost, float energyCost, float dayScale, bool usePendingCredit)
+    {
         if (Pawn.needs?.food != null)
         {
-            float restore = reabsorbedThisStep * perUnit * efficiency * basis;
-            Pawn.needs.food.CurLevel = Mathf.Min(Pawn.needs.food.MaxLevel, Pawn.needs.food.CurLevel + restore);
-            lastReabsorbedNutritionPerDay = restore * dayScale;
+            float net = usePendingCredit ? ConsumePendingCredit(foodCost) : foodCost;
+            if (net > DualMilkStoreMath.Epsilon)
+                Pawn.needs.food.CurLevel = Mathf.Max(0f, Pawn.needs.food.CurLevel - net);
+            lastAppliedNutritionPerDay = net * dayScale;
         }
         else if (Pawn.needs?.energy != null)
         {
-            float restore = reabsorbedThisStep * perUnit * MilkCumSettings.nutritionToEnergyFactor * efficiency * basis;
-            Pawn.needs.energy.CurLevel = Mathf.Min(Pawn.needs.energy.MaxLevel, Pawn.needs.energy.CurLevel + restore);
-            lastReabsorbedNutritionPerDay = restore * dayScale;
+            Pawn.needs.energy.CurLevel = Mathf.Max(0f, Pawn.needs.energy.CurLevel - energyCost);
+            lastAppliedEnergyPerDay = energyCost * dayScale;
+        }
+    }
+
+    void ApplyNeedCredit(float foodRestore, float energyRestore, float dayScale)
+    {
+        if (Pawn.needs?.food != null)
+        {
+            Pawn.needs.food.CurLevel = Mathf.Min(Pawn.needs.food.MaxLevel, Pawn.needs.food.CurLevel + foodRestore);
+            lastReabsorbedNutritionPerDay = foodRestore * dayScale;
+        }
+        else if (Pawn.needs?.energy != null)
+        {
+            Pawn.needs.energy.CurLevel = Mathf.Min(Pawn.needs.energy.MaxLevel, Pawn.needs.energy.CurLevel + energyRestore);
+            lastReabsorbedNutritionPerDay = energyRestore * dayScale;
         }
     }
 

@@ -31,37 +31,23 @@ public class PawnColumnWorker_MilkSealCum : PawnColumnWorker_Checkbox
     }
 
     protected override string GetHeaderTip(PawnTable table)
-    {
-        return "MilkCum.Milk_SealCumTip".Translate();
-    }
+        => "MilkCum.Milk_SealCumTip".Translate();
 
     protected override string GetTip(Pawn pawn)
-    {
-        if (RjwBondageHelper.WearingVaginaChastity(pawn))
-            return "MilkCum.Milk_SealCumChastityTip".Translate();
-        return base.GetTip(pawn);
-    }
+        => RjwBondageHelper.WearingVaginaChastity(pawn)
+            ? "MilkCum.Milk_SealCumChastityTip".Translate()
+            : base.GetTip(pawn);
 
     public override void DoCell(Rect rect, Pawn pawn, PawnTable table)
     {
-        if (!HasCheckbox(pawn))
+        if (HasCheckbox(pawn) && RjwBondageHelper.WearingVaginaChastity(pawn))
         {
-            base.DoCell(rect, pawn, table);
-            return;
-        }
-        if (RjwBondageHelper.WearingVaginaChastity(pawn))
-        {
-            Vector2 topLeft = new(rect.x + ((rect.width - 24f) / 2f), rect.y + 3f);
-            bool checkOn = true;
-            Widgets.Checkbox(topLeft, ref checkOn, 24f, disabled: true, def.paintable);
-            Rect tipRect = new(topLeft.x, topLeft.y, 24f, 24f);
-            if (Mouse.IsOver(tipRect))
-                TooltipHandler.TipRegion(tipRect, "MilkCum.Milk_SealCumChastityTip".Translate());
+            MilkColumnUi.DoDisabledCheckbox(rect, def, checkOn: true, "MilkCum.Milk_SealCumChastityTip".Translate());
             return;
         }
         base.DoCell(rect, pawn, table);
     }
 
     public override int GetMinWidth(PawnTable table)
-        => Mathf.Max(base.GetMinWidth(table), def.width > 0 ? def.width : 72);
+        => MilkColumnUi.MinWidthOrDef(base.GetMinWidth(table), def, 72);
 }

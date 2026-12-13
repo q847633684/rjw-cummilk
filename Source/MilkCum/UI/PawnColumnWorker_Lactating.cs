@@ -40,5 +40,5 @@ public class PawnColumnWorker_Lactating : PawnColumnWorker_Icon
     }
 
     public override int GetMinWidth(PawnTable table)
-        => Mathf.Max(base.GetMinWidth(table), def.width > 0 ? def.width : 64);
+        => MilkColumnUi.MinWidthOrDef(base.GetMinWidth(table), def, 64);
 }

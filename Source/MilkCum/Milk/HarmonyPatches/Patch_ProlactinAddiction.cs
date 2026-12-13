@@ -42,17 +42,11 @@ public static class ProlactinAddictionPatch
     {
         if (__instance is not IngestionOutcomeDoer_GiveHediff give || give.hediffDef != HediffDefOf.Lactating)
             return;
-        if (pawn?.health?.hediffSet != null
-            && pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating) is HediffWithComps existing
-            && existing.comps != null)
+        var lc = pawn?.LactatingHediffComp();
+        if (lc != null)
         {
-            foreach (var c in existing.comps)
-                if (c is HediffComp_MilkCumLactating lc)
-                {
-                    lc.ClearPendingDrugMerge();
-                    lc.MarkExistedBeforeIngest();
-                    break;
-                }
+            lc.ClearPendingDrugMerge();
+            lc.MarkExistedBeforeIngest();
         }
         DrugMergeIngestionScope.Enter();
     }
@@ -91,28 +85,16 @@ public static class ProlactinAddictionPatch
             // 与耐受退回同口径：多份吞服时乘 ingestedCount
             float rawSeverity = giveHediff.severity * Mathf.Max(1, ingestedCount);
 
-            // 已在泌乳时再次注射：直接生效，不走吸收延迟。U 只在此处加一次。
-            HediffComp_MilkCumLactating lactComp = null;
-            if (hediff.comps != null)
-                foreach (var c in hediff.comps)
-                    if (c is HediffComp_MilkCumLactating lc) { lactComp = lc; break; }
+            var lactComp = hediff.TryGetComp<HediffComp_MilkCumLactating>();
             bool ignoreTolerance = giveHediff.toleranceChemical == null;
-            var drugExt = MilkCumLactatingDrugExtension.Get(ingested?.def);
-            float baselineDays = drugExt?.ResolvedBaseline(MilkCumSettings.baselineMilkDurationDays)
-                ?? MilkCumSettings.baselineMilkDurationDays;
-            bool marksInduced = drugExt?.marksDrugInduced ?? true;
-            bool appliesBurden = drugExt?.appliesDrugLactationBurden ?? true;
-            float highMoodTh = drugExt?.ResolvedHighMoodThreshold() ?? 2f;
-            float gainPct = drugExt?.ResolvedLactatingGainCapModPercent(MilkCumSettings.lactatingGainCapModPercent)
-                ?? MilkCumSettings.lactatingGainCapModPercent;
-            bool skipDelay = drugExt?.skipAbsorptionDelay ?? false;
-            float delayFactor = drugExt?.ResolvedAbsorptionDelayFactor() ?? 1f;
+            var dose = LactatingDosePayload.FromDrug(ingested?.def);
 
             if (lactComp != null && lactComp.ConsumeExistedBeforeIngest())
             {
-                float deltaU = MilkCumSettings.ComputeDoseReserveDays(pawn, rawSeverity, tBefore, ignoreTolerance, baselineDays);
-                lactComp.ApplyExistingDose(rawSeverity, deltaU, marksInduced, appliesBurden, gainPct);
-                WorldComponent_MilkCumAbsorptionDelay.ApplyProlactinMoodEffects(pawn, rawSeverity, highMoodTh);
+                float deltaU = MilkCumSettings.ComputeDoseReserveDays(
+                    pawn, rawSeverity, tBefore, ignoreTolerance, dose.BaselineReserveDays);
+                lactComp.ApplyExistingDose(rawSeverity, deltaU, dose);
+                WorldComponent_MilkCumAbsorptionDelay.ApplyProlactinMoodEffects(pawn, rawSeverity, dose.HighMoodSeverityThreshold);
                 return;
             }
 
@@ -120,28 +102,21 @@ public static class ProlactinAddictionPatch
             pawn.health.RemoveHediff(hediff);
             var world = Find.World;
             var delayComp = world?.GetComponent<WorldComponent_MilkCumAbsorptionDelay>();
-            if (!skipDelay && delayComp != null)
+            if (!dose.SkipAbsorptionDelay && delayComp != null)
             {
-                int delayTicks = WorldComponent_MilkCumAbsorptionDelay.GetAbsorptionDelayTicks(pawn, delayFactor);
+                int delayTicks = WorldComponent_MilkCumAbsorptionDelay.GetAbsorptionDelayTicks(pawn, dose.AbsorptionDelayFactor);
                 int endTick = Find.TickManager.TicksGame + delayTicks;
-                delayComp.ScheduleLactating(
-                    pawn, rawSeverity, endTick, tBefore, ignoreTolerance, baselineDays,
-                    marksInduced, appliesBurden, highMoodTh, gainPct);
+                delayComp.ScheduleLactating(pawn, rawSeverity, endTick, tBefore, ignoreTolerance, dose);
             }
             else
             {
-                float deltaU = MilkCumSettings.ComputeDoseReserveDays(pawn, rawSeverity, tBefore, ignoreTolerance, baselineDays);
+                float deltaU = MilkCumSettings.ComputeDoseReserveDays(
+                    pawn, rawSeverity, tBefore, ignoreTolerance, dose.BaselineReserveDays);
                 var reapply = pawn.health.GetOrAddHediff(HediffDefOf.Lactating, pawn.GetBreastOrChestPart()) as HediffWithComps;
-                if (reapply?.comps != null)
-                    foreach (var c in reapply.comps)
-                        if (c is HediffComp_MilkCumLactating comp)
-                        {
-                            comp.ApplySettledDose(
-                                rawSeverity, deltaU, newlyCreated: !comp.ReserveInitialized,
-                                marksInduced, appliesBurden, gainPct);
-                            break;
-                        }
-                WorldComponent_MilkCumAbsorptionDelay.ApplyProlactinMoodEffects(pawn, rawSeverity, highMoodTh);
+                var comp = reapply?.TryGetComp<HediffComp_MilkCumLactating>();
+                if (comp != null)
+                    comp.ApplySettledDose(rawSeverity, deltaU, newlyCreated: !comp.ReserveInitialized, dose);
+                WorldComponent_MilkCumAbsorptionDelay.ApplyProlactinMoodEffects(pawn, rawSeverity, dose.HighMoodSeverityThreshold);
             }
         }
         finally

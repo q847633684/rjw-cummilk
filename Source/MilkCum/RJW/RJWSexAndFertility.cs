@@ -23,18 +23,11 @@ public static class RJWSexAndFertility
     {
         if (pawn?.health?.hediffSet == null || !MilkCumSettings.rjwSexAddsLactationBoost
             || MilkCumSettings.rjwSexLactationBoostDeltaS <= 0f) return;
-        var hediff = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating) as HediffWithComps;
-        if (hediff?.comps == null) return;
-        foreach (var c in hediff.comps)
-        {
-            if (c is HediffComp_MilkCumLactating comp)
-            {
-                // 生理性刺激：不乘催乳素药物耐受，仅种族倍率。只加 U。
-                float deltaS = MilkCumSettings.rjwSexLactationBoostDeltaS * MilkCumSettings.GetRaceDrugDeltaSMultiplier(pawn);
-                comp.AddReserveDays(deltaS / 0.5f);
-                break;
-            }
-        }
+        var comp = pawn.LactatingHediffComp();
+        if (comp == null) return;
+        // 生理性刺激：不乘催乳素药物耐受，仅种族倍率。只加 U。
+        float deltaS = MilkCumSettings.rjwSexLactationBoostDeltaS * MilkCumSettings.GetRaceDrugDeltaSMultiplier(pawn);
+        comp.AddReserveDays(deltaS / 0.5f);
     }
 
     /// <summary>性交后仅抬各乳侧喷乳反射 R（不改 L）；需 rjwSexBoostLetdown + enableLetdownReflex。</summary>

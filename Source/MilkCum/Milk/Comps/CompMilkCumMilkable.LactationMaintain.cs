@@ -16,9 +16,7 @@ public partial class CompMilkCumMilkable
             return;
         if (pawn.genes?.HasActiveGene(MilkCumDefOf.MilkCum_Permanent_Lactation) == true)
         {
-            Hediff lactating = pawn.health.GetOrAddHediff(HediffDefOf.Lactating, pawn.GetBreastOrChestPart());
-            if (lactating.Severity < 0.5f)
-                lactating.Severity = 0.5f;
+            EnsureLactatingSeverityFloor(pawn);
             return;
         }
         if (!pawn.RaceProps.Humanlike && !pawn.IsMilkable())
@@ -27,13 +25,16 @@ public partial class CompMilkCumMilkable
                 pawn.health.RemoveHediff(lactating);
             return;
         }
+        // Severity 守卫留在写入侧：判定本身须稳定为真，供免衰减路径识别常开
         if (MilkCumSettings.femaleAnimalAdultAlwaysLactating && pawn.IsAdultFemaleAnimalOfColony())
-        {
-            Hediff lactating = pawn.health.GetOrAddHediff(HediffDefOf.Lactating, pawn.GetBreastOrChestPart());
-            // Severity 守卫留在写入侧：判定本身须稳定为真，供免衰减路径识别常开
-            if (lactating.Severity < 0.5f)
-                lactating.Severity = 0.5f;
-        }
+            EnsureLactatingSeverityFloor(pawn);
+    }
+
+    static void EnsureLactatingSeverityFloor(Pawn pawn)
+    {
+        Hediff lactating = pawn.health.GetOrAddHediff(HediffDefOf.Lactating, pawn.GetBreastOrChestPart());
+        if (lactating.Severity < 0.5f)
+            lactating.Severity = 0.5f;
     }
 
     /// <summary>药物诱发泌乳时同步 MilkCum_DrugLactationBurden；MilkCum_LactatingGain 仅在设置开启时挂上。状态变化才增删。</summary>

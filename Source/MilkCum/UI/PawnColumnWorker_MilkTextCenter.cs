@@ -24,5 +24,5 @@ public abstract class PawnColumnWorker_MilkTextCenter : PawnColumnWorker_Text
     }
 
     public override int GetMinWidth(PawnTable table)
-        => Mathf.Max(base.GetMinWidth(table), def.width > 0 ? def.width : 56);
+        => MilkColumnUi.MinWidthOrDef(base.GetMinWidth(table), def, 56);
 }

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MilkCum.Core;
 using MilkCum.Milk.Data;
+using MilkCum.Milk.Defs;
 using MilkCum.Milk.Helpers;
 using RimWorld;
 using UnityEngine;
@@ -189,9 +190,7 @@ public partial class HediffComp_MilkCumLactating
         float intendedSeverity,
         float deltaU,
         bool newlyCreated,
-        bool marksDrugInduced = true,
-        bool appliesBurden = true,
-        float gainCapModPercent = -1f)
+        LactatingDosePayload dose)
     {
         if (parent == null) return;
         float intended = Mathf.Max(0f, intendedSeverity);
@@ -210,23 +209,14 @@ public partial class HediffComp_MilkCumLactating
             severityFloorActive = parent.Severity >= 0.5f;
 
         weaningReserveDays = Mathf.Max(0f, weaningReserveDays) + Mathf.Max(0f, deltaU);
-        lastGrantedReserve = weaningReserveDays;
-        grantRestoreAvailable = true;
-        reserveInitialized = true;
-        if (lastEffectiveEmptyTick < 0 && Find.TickManager != null)
-            lastEffectiveEmptyTick = Find.TickManager.TicksGame;
-        if (parent.Severity > LactationHormoneMath.SeverityCap)
-            parent.Severity = LactationHormoneMath.SeverityCap;
-        NotifyDrugDoseFlags(marksDrugInduced, appliesBurden, gainCapModPercent);
+        FinalizeDoseGrant(dose, ensureEmptyTick: true);
     }
 
     /// <summary>已在泌乳时的补药：Severity 用服药前剂量严重度，U 只加一次，且不低于补药前。</summary>
     public void ApplyExistingDose(
         float intendedSeverity,
         float deltaU,
-        bool marksDrugInduced = true,
-        bool appliesBurden = true,
-        float gainCapModPercent = -1f)
+        LactatingDosePayload dose)
     {
         if (parent == null) return;
         EnsureReserveInitialized();
@@ -244,10 +234,19 @@ public partial class HediffComp_MilkCumLactating
         weaningReserveDays = uBefore + Mathf.Max(0f, deltaU);
         if (weaningReserveDays < uBefore)
             weaningReserveDays = uBefore;
+        FinalizeDoseGrant(dose, ensureEmptyTick: false);
+    }
+
+    void FinalizeDoseGrant(LactatingDosePayload dose, bool ensureEmptyTick)
+    {
         lastGrantedReserve = weaningReserveDays;
         grantRestoreAvailable = true;
         reserveInitialized = true;
-        NotifyDrugDoseFlags(marksDrugInduced, appliesBurden, gainCapModPercent);
+        if (ensureEmptyTick && lastEffectiveEmptyTick < 0 && Find.TickManager != null)
+            lastEffectiveEmptyTick = Find.TickManager.TicksGame;
+        if (parent != null && parent.Severity > LactationHormoneMath.SeverityCap)
+            parent.Severity = LactationHormoneMath.SeverityCap;
+        NotifyDrugDoseFlags(dose.MarksDrugInduced, dose.AppliesDrugLactationBurden, dose.LactatingGainCapModPercent);
     }
 
     void TickHormoneLayer()

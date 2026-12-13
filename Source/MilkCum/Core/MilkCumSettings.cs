@@ -518,61 +518,53 @@ internal partial class MilkCumSettings : ModSettings
 
     /// <summary>推荐预设：简单——双池 + 产主 + 膨胀/收集主干；四层外围与 Oscillation/细心情关闭；乳腺炎较标准更缓。</summary>
     public static void ApplyPresetSimple(bool showMessage = true)
-    {
-        ApplyCommonPlaystyleDefaults();
-        SetFourLayerEnabled(false);
-        enableToleranceDynamic = false;
-        rjwSexBoostLetdown = false;
-        rjwSexAddsLactationBoost = false;
-        enableRjwBreastVisualSync = true;
-        enableSexStretchMilkRelief = true;
-        allowAnimalMastitis = false;
-        mastitisBaseMtbDays = 30f;
-        aiPreferHighFullnessTargets = true;
-        selectedPlaystylePreset = PlaystylePreset.Simple;
-        fertilityUsesStageFactor = false;
-        NotePresetApplied();
-        if (showMessage)
-            Messages.Message("MilkCum.PresetSimpleApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
-    }
+        => ApplyPlaystylePreset(PlaystylePreset.Simple, fourLayer: false, toleranceDynamic: false,
+            sexBoostLetdown: false, sexAddsBoost: false, animalMastitis: false, mastitisMtbDays: 30f,
+            oscillation: false, fertilityStage: false, "MilkCum.PresetSimpleApplied", showMessage);
 
     /// <summary>推荐预设：写实——四层模型 + 高潮液波动（仅人）+ 性爱促泌。</summary>
     public static void ApplyPresetRealistic(bool showMessage = true)
-    {
-        ApplyCommonPlaystyleDefaults();
-        SetFourLayerEnabled(true);
-        enableToleranceDynamic = true;
-        rjwSexBoostLetdown = true;
-        rjwSexAddsLactationBoost = true;
-        enableRjwBreastVisualSync = true;
-        enableSexStretchMilkRelief = true;
-        Cumpilation_EnableOscillationMechanics = true;
-        Cumpilation_EnableOscillationMechanicsForAnimals = false;
-        allowAnimalMastitis = false;
-        aiPreferHighFullnessTargets = true;
-        selectedPlaystylePreset = PlaystylePreset.Realistic;
-        fertilityUsesStageFactor = true;
-        NotePresetApplied();
-        if (showMessage)
-            Messages.Message("MilkCum.PresetRealisticApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
-    }
+        => ApplyPlaystylePreset(PlaystylePreset.Realistic, fourLayer: true, toleranceDynamic: true,
+            sexBoostLetdown: true, sexAddsBoost: true, animalMastitis: false, mastitisMtbDays: null,
+            oscillation: true, fertilityStage: true, "MilkCum.PresetRealisticApplied", showMessage);
 
     /// <summary>推荐预设：牧场/工业——四层关闭；优先高满度挤奶、动物乳腺炎开；性爱→R 关；Oscillation 关。</summary>
     public static void ApplyPresetRanch()
+        => ApplyPlaystylePreset(PlaystylePreset.Ranch, fourLayer: false, toleranceDynamic: false,
+            sexBoostLetdown: false, sexAddsBoost: false, animalMastitis: true, mastitisMtbDays: null,
+            oscillation: false, fertilityStage: false, "MilkCum.PresetRanchApplied", showMessage: true);
+
+    static void ApplyPlaystylePreset(
+        PlaystylePreset preset,
+        bool fourLayer,
+        bool toleranceDynamic,
+        bool sexBoostLetdown,
+        bool sexAddsBoost,
+        bool animalMastitis,
+        float? mastitisMtbDays,
+        bool oscillation,
+        bool fertilityStage,
+        string messageKey,
+        bool showMessage)
     {
         ApplyCommonPlaystyleDefaults();
-        SetFourLayerEnabled(false);
-        enableToleranceDynamic = false;
-        rjwSexBoostLetdown = false;
-        rjwSexAddsLactationBoost = false;
+        SetFourLayerEnabled(fourLayer);
+        enableToleranceDynamic = toleranceDynamic;
+        rjwSexBoostLetdown = sexBoostLetdown;
+        rjwSexAddsLactationBoost = sexAddsBoost;
         enableRjwBreastVisualSync = true;
         enableSexStretchMilkRelief = true;
-        allowAnimalMastitis = true;
+        Cumpilation_EnableOscillationMechanics = oscillation;
+        Cumpilation_EnableOscillationMechanicsForAnimals = false;
+        allowAnimalMastitis = animalMastitis;
+        if (mastitisMtbDays.HasValue)
+            mastitisBaseMtbDays = mastitisMtbDays.Value;
         aiPreferHighFullnessTargets = true;
-        selectedPlaystylePreset = PlaystylePreset.Ranch;
-        fertilityUsesStageFactor = false;
+        selectedPlaystylePreset = preset;
+        fertilityUsesStageFactor = fertilityStage;
         NotePresetApplied();
-        Messages.Message("MilkCum.PresetRanchApplied".Translate(), MessageTypeDefOf.TaskCompletion, false);
+        if (showMessage)
+            Messages.Message(messageKey.Translate(), MessageTypeDefOf.TaskCompletion, false);
     }
 
     static void SetFourLayerEnabled(bool on)
