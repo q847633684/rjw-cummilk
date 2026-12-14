@@ -295,6 +295,7 @@
     <MilkCum.ToleranceFlowImpactExponent>耐受影响指数：{0}</MilkCum.ToleranceFlowImpactExponent>
     <MilkCum.OverflowFilthSection>溢出污物</MilkCum.OverflowFilthSection>
     <MilkCum.OverflowFilthDefName>满池溢出时生成的地面污物 Def 名称</MilkCum.OverflowFilthDefName>
+    <MilkCum.OverflowFilthInvalid>无效的污物 Def 名称——找不到对应 ThingDef。</MilkCum.OverflowFilthInvalid>
     <MilkCum.BaselineMilkDurationReference>参考：药物回乳储备 {0} 天，分娩储备 {1} 天。</MilkCum.BaselineMilkDurationReference>
     <MilkCum.AiPreferHighFullnessTargets>挤奶时优先满度更高的目标</MilkCum.AiPreferHighFullnessTargets>
     <MilkCum.AiPreferHighFullnessTargetsDesc>开启时，殖民者会优先挤满度更高的小人（降低溢出风险）。</MilkCum.AiPreferHighFullnessTargetsDesc>
@@ -689,6 +690,7 @@
     <MilkCum.FM.ReceiveInjectAnus>从精液罐灌入肛门</MilkCum.FM.ReceiveInjectAnus>
     <MilkCum.FM.ReceiveInjectBoth>从精液罐双孔灌入</MilkCum.FM.ReceiveInjectBoth>
     <MilkCum.Holokey.PickUp>收进随身物品栏（作为持钥人保管）</MilkCum.Holokey.PickUp>
+    <MilkCum.Holokey.TakeOff>取下 Holokey</MilkCum.Holokey.TakeOff>
     <MilkCum.FM.AutoInjectToggle>允许自动灌入</MilkCum.FM.AutoInjectToggle>
     <MilkCum.FM.AutoInjectToggleDesc>开启后，符合罐内瓶权限的殖民者可自动去坐灌（与骑乘同一套 AI 门槛）。</MilkCum.FM.AutoInjectToggleDesc>
     <MilkCum.FM.AutoInjectOn>自动灌入：开</MilkCum.FM.AutoInjectOn>

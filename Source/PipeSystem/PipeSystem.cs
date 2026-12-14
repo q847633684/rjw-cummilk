@@ -86,11 +86,13 @@ internal static class ApplyPatches
     public static void RegisterPipeNets()
     {
         List<ThingDef> milkingBuilding = DefDatabase<ThingDef>.AllDefs.Where(x => x.thingClass == typeof(Building_Milking)).ToList();
+        // BUG-01：仅白名单管网注入 Building_Milking。原实现把除两个奶网外的全部第三方
+        // PipeNetDef（水、燃料等）塞进所有挤奶建筑，污染第三方管网建筑组件。
         foreach (PipeNetDef def in DefDatabase<PipeNetDef>.AllDefs)
         {
+            if (def.defName != "MilkCum_MilkNet" && def.defName != "MilkCum_HumanMilkNet") continue;
             foreach (ThingDef thingDef in milkingBuilding)
             {
-                if (def.defName == "MilkCum_MilkNet" || def.defName == "MilkCum_HumanMilkNet") { continue; }
                 if (thingDef.comps.OfType<CompProperties_Resource>().Any(c => c.pipeNet == def)) continue;
                 thingDef.comps.Add(new CompProperties_Resource { pipeNet = def });
             }
@@ -147,8 +149,14 @@ internal static class ApplyPatches
     }
     public static PipeNet GetPipeNetForThing(this ThingWithComps thing, ThingDef thingDef)
     {
-        if (!pipeNets.ContainsKey(thingDef)) { return null; }
-        return thing.GetComps<CompResource>().FirstOrDefault(x => x.PipeNet?.AvailableCapacity > 0 && pipeNets[thingDef]?.Contains(x.PipeNet.def) == true)?.PipeNet;
+        if (!pipeNets.TryGetValue(thingDef, out List<PipeNetDef> allowedNets)) { return null; }
+        // OPT-06：热路径避免 FirstOrDefault 闭包分配。
+        foreach (CompResource res in thing.GetComps<CompResource>())
+        {
+            if (res.PipeNet == null || res.PipeNet.AvailableCapacity <= 0) continue;
+            if (allowedNets?.Contains(res.PipeNet.def) == true) return res.PipeNet;
+        }
+        return null;
     }
     /// <summary>管网出液 ThingMaker 时盖中性质量 0.65（管网无质量轴）。见 记忆库/兼容.md。</summary>
     public static class PipeConvertMilkQualityStamp

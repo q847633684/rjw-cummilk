@@ -295,6 +295,7 @@
     <MilkCum.ToleranceFlowImpactExponent>Tolerance impact exponent: {0}</MilkCum.ToleranceFlowImpactExponent>
     <MilkCum.OverflowFilthSection>Overflow filth</MilkCum.OverflowFilthSection>
     <MilkCum.OverflowFilthDefName>Filth def name when pool overflows</MilkCum.OverflowFilthDefName>
+    <MilkCum.OverflowFilthInvalid>Invalid filth def name — no matching ThingDef.</MilkCum.OverflowFilthInvalid>
     <MilkCum.BaselineMilkDurationReference>Reference: drug-induced reserve {0} days, birth-induced reserve {1} days.</MilkCum.BaselineMilkDurationReference>
     <MilkCum.AiPreferHighFullnessTargets>Prioritize fuller targets when milking</MilkCum.AiPreferHighFullnessTargets>
     <MilkCum.AiPreferHighFullnessTargetsDesc>When enabled, colonists will prefer to milk pawns with higher pool fullness first (reduces overflow risk).</MilkCum.AiPreferHighFullnessTargetsDesc>
@@ -689,6 +690,7 @@
     <MilkCum.FM.ReceiveInjectAnus>Receive cum from tank into anus</MilkCum.FM.ReceiveInjectAnus>
     <MilkCum.FM.ReceiveInjectBoth>Receive cum from tank into both</MilkCum.FM.ReceiveInjectBoth>
     <MilkCum.Holokey.PickUp>Pick up into inventory (keep as keyholder)</MilkCum.Holokey.PickUp>
+    <MilkCum.Holokey.TakeOff>Take off Holokey</MilkCum.Holokey.TakeOff>
     <MilkCum.FM.AutoInjectToggle>Allow auto-inject</MilkCum.FM.AutoInjectToggle>
     <MilkCum.FM.AutoInjectToggleDesc>When on, colonists who may receive allowed tank bottles can auto-sit for injection (same AI gate as riding).</MilkCum.FM.AutoInjectToggleDesc>
     <MilkCum.FM.AutoInjectOn>Auto-inject: on</MilkCum.FM.AutoInjectOn>

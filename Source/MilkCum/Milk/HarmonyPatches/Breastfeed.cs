@@ -42,18 +42,29 @@ public static class FillTabPatch
         return AccessTools.Method(typeof(ITab_Pawn_Feeding), nameof(ITab_Pawn_Feeding.FillTab),
             new Type[] { typeof(Pawn), typeof(Rect), typeof(Vector2).MakeByRefType(), typeof(Vector2).MakeByRefType(), typeof(List<Pawn>) });
     }
+
+    /// <summary>目标方法签名变动（未来版本）时静默跳过补丁，避免 Transpiler 崩。</summary>
+    static bool Prepare() => TargetMethod() != null;
+
     static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
     {
         List<CodeInstruction> codes = new(instructions);
         MethodInfo original = AccessTools.Method(typeof(List<Pawn>), nameof(List<Pawn>.RemoveAll), new[] { typeof(Predicate<Pawn>) });
         MethodInfo hideInAutoFeed = AccessTools.Method(typeof(FillTab_Delegate), nameof(FillTab_Delegate.RemoveAllHidden));
+        if (original == null || hideInAutoFeed == null)
+            return codes;
 
         for (int i = 0; i < codes.Count; i++)
         {
             if (!codes[i].Calls(original)) continue;
-            // 栈上 [list, predicate]：predicate 可能来自 newobj/ldsfld/ldftn，不假定前一条是 ldftn
+            // 栈上 [list, predicate]：predicate 可能来自 newobj/ldsfld/ldftn，不假定前一条是 ldftn。
+            // FillTab 为 static(Pawn baby, ...)，Ldarg_0 即 baby（由 Prepare 的精确签名保证）。
             if (i < 1) break;
-            codes[i] = new CodeInstruction(OpCodes.Pop);
+            // RISK-02：替换指令须继承原调用的 labels/blocks，避免分支目标丢失。
+            CodeInstruction pop = new(OpCodes.Pop);
+            pop.labels.AddRange(codes[i].labels);
+            pop.blocks.AddRange(codes[i].blocks);
+            codes[i] = pop;
             codes.Insert(i + 1, new CodeInstruction(OpCodes.Ldarg_0));
             codes.Insert(i + 2, new CodeInstruction(OpCodes.Call, hideInAutoFeed));
             break;

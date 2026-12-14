@@ -67,7 +67,7 @@
   - 精液：膨胀、放气（桶/泵）、收集；产主/消费者规则与奶共用。
   - 设置顶部「简单 / 写实」预设：默认取向为简单；写实一键打开四层模型。
   - 其它模组硬依赖旧 id（akaster.equalmilking / vegapnk.cumpilation）：用 CompatStubs 空壳；勿装带 DLL 的独立 Cumpilation。不能替代 Human Cattle。
-  - 可选 Dubs Bad Hygiene：乳腺炎卫生可走 Hygiene 条（否则房间清洁度）；精液放气可对马桶/淋浴；隔间门挡泄精隐私视线。不接污水管网/温泉玩法。
+  - Optional Dubs Bad Hygiene: mastitis hygiene reads the Hygiene need (else room cleanliness); milking drains Thirst and milk restores it; toilets may trigger passive deflation and bathing washes off bukkake; hot springs ease mastitis and halve hygiene risk; released fluids push sewage into connected DBH pipes.
   - 仅支持 RimWorld 1.7；依赖 Harmony、Biotech、RJW。
   - 本 mod 程序化重绘（浅色玻璃罩+银灰吸口，不再复用 PM 像素）；无锁/带锁同外形（同 RJW）。
   - 强烈建议搭配 Sized Apparel for RJW（OTYOTY.SizedApparel / SAR）：便携泵胸围档按 SAR 制作；非硬依赖，未装时回退普通体型图。

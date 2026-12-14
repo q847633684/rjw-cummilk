@@ -243,11 +243,19 @@ internal partial class MilkCumSettings : ModSettings
         // Anomaly：羁押实体产异形奶（有 Def 时）
         if (ModsConfig.AnomalyActive && pawn.IsEntity && MilkCumDefOf.MilkCum_AlienMilk != null)
             return MilkCumDefOf.MilkCum_AlienMilk;
-        if (pawn.genes?.GenesListForReading.Where(x => x.Active && x.def.defName.StartsWith(Constants.MILK_TYPE_PREFIX)).FirstOrDefault()?.def is GeneDef geneDef)
+        // OPT-05：热路径去 LINQ 闭包分配，手写循环找活动奶型基因。
+        if (pawn.genes?.GenesListForReading != null)
         {
-            ThingDef thingDef = DefDatabase<ThingDef>.GetNamedSilentFail(geneDef.defName.Replace(Constants.MILK_TYPE_PREFIX, ""));
-            if (thingDef != null)
-                return thingDef;
+            var genes = pawn.genes.GenesListForReading;
+            for (int i = 0; i < genes.Count; i++)
+            {
+                var g = genes[i];
+                if (g == null || !g.Active || g.def?.defName == null) continue;
+                if (!g.def.defName.StartsWith(Constants.MILK_TYPE_PREFIX)) continue;
+                ThingDef thingDef = DefDatabase<ThingDef>.GetNamedSilentFail(g.def.defName.Replace(Constants.MILK_TYPE_PREFIX, ""));
+                if (thingDef != null)
+                    return thingDef;
+            }
         }
         var xenoMilk = MilkCum.Milk.Helpers.RaceMilkDefaultsBootstrap.TryGetXenotypeMilk(pawn);
         if (xenoMilk != null) return xenoMilk;

@@ -17,9 +17,14 @@ public class anal_plug_def : bondage_gear_def
 public static class PluggedHediffUtil
 {
     static HediffDef _plugged;
+    static ThingDef _holokey;
 
     public static HediffDef Def
         => _plugged ??= DefDatabase<HediffDef>.GetNamedSilentFail("Plugged");
+
+    /// <summary>BUG-07：Holokey Def 缓存（原 ThingDef.Named 在缺 Def 时直接抛异常）。</summary>
+    public static ThingDef HolokeyDef
+        => _holokey ??= DefDatabase<ThingDef>.GetNamedSilentFail("Holokey");
 }
 
 public class anal_plug_soul : bondage_gear_soul
@@ -64,11 +69,14 @@ public class anal_plug_soul : bondage_gear_soul
         var gearStamp = gear.TryGetComp<CompHoloCryptoStamped>();
         if (gearStamp == null) return;
 
-        Thing key = ThingMaker.MakeThing(ThingDef.Named("Holokey"));
+        // BUG-07：Holokey Def 判空；inventory 判空（动物等无背包时不再 NRE）。
+        ThingDef holokeyDef = PluggedHediffUtil.HolokeyDef;
+        if (holokeyDef == null) return;
+        Thing key = ThingMaker.MakeThing(holokeyDef);
         key.TryGetComp<CompHoloCryptoStamped>()?.copy_stamp_from(gearStamp);
         if (wearer.Map != null)
             GenSpawn.Spawn(key, wearer.Position, wearer.Map);
-        else
+        else if (wearer.inventory != null)
             wearer.inventory.TryAddItemNotForSale(key);
     }
 

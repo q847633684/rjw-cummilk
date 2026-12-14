@@ -4,7 +4,7 @@
     <HediffDef>
         <defName>Cumpilation_Sealed</defName>
         <label>cum seal</label>
-        <description>description</description>
+        <description>Fluids are sealed inside this pawn's body; leaking and deflation are prevented while the seal holds.</description>
         <scenarioCanAdd>false</scenarioCanAdd>
         <isBad>false</isBad>
         <tendable>false</tendable>
@@ -18,7 +18,7 @@
     <HediffDef>
         <defName>Deflating</defName>
         <label>deflating</label>
-        <description>description</description>
+        <description>This pawn is actively deflating, releasing stored fluids.</description>
         <scenarioCanAdd>false</scenarioCanAdd>
         <isBad>false</isBad>
         <tendable>false</tendable>

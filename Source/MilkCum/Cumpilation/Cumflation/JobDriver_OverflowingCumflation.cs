@@ -17,7 +17,6 @@ namespace Cumpilation.Cumflation;
 public class JobDriver_OverflowingCumflation : JobDriver
 {
     IntVec3 orientation = new IntVec3();
-    Random random = new Random();
     public override bool TryMakePreToilReservations(bool errorOnFailed) => true;
 
     protected override IEnumerable<Toil> MakeNewToils()
@@ -43,8 +42,10 @@ public class JobDriver_OverflowingCumflation : JobDriver
                 {
                     //ModLog.Debug("Spawning Filth from Emptying Cumflation");
                     SpawnFilth();
-                    Hediff cumflationHediff = CumflationUtility.GetOrCreateCumflationHediff(pawn);
-                    cumflationHediff.Severity -= 0.075f;
+                    // RISK-03/BUG-10：只读获取并判空，避免凭空创建或 NRE。
+                    Hediff cumflationHediff = CumflationUtility.TryGetCumflationHediff(pawn);
+                    if (cumflationHediff != null)
+                        cumflationHediff.Severity -= 0.075f;
                     spawned_filth++;
                 }
             }
@@ -56,7 +57,7 @@ public class JobDriver_OverflowingCumflation : JobDriver
 
     private bool ShouldEnd()
     {
-        Hediff cumflationHediff = CumflationUtility.GetOrCreateCumflationHediff(pawn);
+        Hediff cumflationHediff = CumflationUtility.TryGetCumflationHediff(pawn);
         return cumflationHediff == null || cumflationHediff.Severity <= 1.0;
     }
 
@@ -69,7 +70,8 @@ public class JobDriver_OverflowingCumflation : JobDriver
 
     private void SpawnFilth()
     {
-        Hediff cumflationHediff = CumflationUtility.GetOrCreateCumflationHediff(pawn);
+        if (pawn.Map == null) return; // BUG-10：无地图（商队等）不生成污物。
+        Hediff cumflationHediff = CumflationUtility.TryGetCumflationHediff(pawn);
 
         var storage = cumflationHediff?.TryGetComp<HediffComp_SourceStorage>();
         if (storage?.sources == null || !storage.sources.Any()) { return; }
@@ -87,7 +89,8 @@ public class JobDriver_OverflowingCumflation : JobDriver
     private IntVec3 GetRandomNearbyPosition(int maxDistance = 3, int retries = 6)
     {
         if (maxDistance < 1) maxDistance = 1;
-        IntVec3 offset = orientation * random.Next(0, maxDistance);
+        // RISK-03：改用 Verse.Rand，避免每实例 System.Random。
+        IntVec3 offset = orientation * Rand.Range(0, maxDistance);
         IntVec3 positionCandidate = pawn.PositionHeld + offset;
         Map map = pawn.MapHeld;
         bool inBounds = map != null && positionCandidate.InBounds(map);

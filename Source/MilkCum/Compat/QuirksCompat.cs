@@ -20,7 +20,6 @@ public static class QuirksCompat
     static Type _trackerType;
     static MethodInfo _trackerHasQuirk;
     static Func<object, Def, bool> _hasQuirk;
-    static readonly object[] _hasQuirkArgs = new object[1];
     /// <summary>Ensure 时一次性收集的恋乳/体液相关 QuirkDef；高频 HasLactationQuirk 只扫此表。</summary>
     static Def[] _lactationQuirkDefs = Array.Empty<Def>();
 
@@ -178,15 +177,16 @@ public static class QuirksCompat
     {
         if (_hasQuirk != null)
             return _hasQuirk(tracker, def);
-        _hasQuirkArgs[0] = def;
+        // RISK-03：不再共享静态可变数组，改用局部数组，避免跨线程/重入串值。
+        object[] args = { def };
         try
         {
-            object r = _trackerHasQuirk.Invoke(tracker, _hasQuirkArgs);
+            object r = _trackerHasQuirk.Invoke(tracker, args);
             return r is bool b && b;
         }
         finally
         {
-            _hasQuirkArgs[0] = null;
+            args[0] = null;
         }
     }
 

@@ -28,6 +28,81 @@ public class CompShowProducer : ThingComp
     /// <summary>生成/拆分时的 TicksGame；冻存失败销毁只动「本 tick 新件」，避免误删同格旧无盖章袋。</summary>
     public int craftedAtTick = -1;
 
+    public override void PostIngested(Pawn ingester)
+    {
+        base.PostIngested(ingester);
+        // OPT-03：原 Patch_PostIngested_PartnerAteMyProduct 全局补丁收敛为 CompShowProducer 原生重写。
+        if (ingester == null) return;
+        // 动物舔食不触发人类产主「陌生人喝了我的奶」社交羞耻
+        if (!ingester.RaceProps.Humanlike) return;
+        Pawn p = producer;
+        if (p == null || p.Destroyed || p == ingester) return;
+        LactationSocialHelper.NotifyMilkConsumed(ingester, p);
+        if (!CanHaveSocialFoodThought(p) && !CanHaveSocialFoodThought(ingester)) return;
+
+        // 伴侣（Lover / Fiance / Spouse）
+        if (p.IsLovePartnerOf(ingester))
+        {
+            if (CanHaveSocialFoodThought(p) && MilkCumDefOf.MilkCum_PartnerAteMyProduct != null)
+                p.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_PartnerAteMyProduct);
+            return;
+        }
+
+        // 伦理尴尬（姻亲/成年直系/成年乳母）；命中则不再叠陌生人羞耻
+        if (LactationSocialHelper.TryMilkEthicsAwkward(p, ingester, isSuckle: false))
+            return;
+
+        // 直系血亲/子女/兄弟姐妹：不触发陌生人羞耻（名单只控能不能吃）
+        if (IsCloseBloodKin(p, ingester)) return;
+
+        // 无关系者，或好感度 ≤0 / 敌对（有其它直接关系且好感>0 的熟人放过）
+        int opinion = p.relations?.OpinionOf(ingester) ?? 0;
+        bool hostile = p.HostileTo(ingester);
+        bool unrelated = !HasAnyDirectRelation(p, ingester);
+        if (!unrelated && opinion > 0 && !hostile) return;
+
+        if (CanHaveSocialFoodThought(p) && MilkCumDefOf.MilkCum_StrangerAteMyProduct != null)
+            p.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_StrangerAteMyProduct, ingester);
+        if (CanHaveSocialFoodThought(ingester) && MilkCumDefOf.MilkCum_AteStrangersMilk != null)
+            ingester.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_AteStrangersMilk, p);
+    }
+
+    static bool CanHaveSocialFoodThought(Pawn p)
+    {
+        if (p == null || p.Dead || p.Destroyed) return false;
+        if (!p.RaceProps.Humanlike) return false;
+        if (p.needs?.mood?.thoughts?.memories == null) return false;
+        // 彻底失去自我意识则不产情绪
+        if (p.health?.capacities != null && !p.health.capacities.CapableOf(PawnCapacityDefOf.Consciousness))
+            return false;
+        return true;
+    }
+
+    static bool IsCloseBloodKin(Pawn a, Pawn b)
+    {
+        if (a?.relations == null || b?.relations == null) return false;
+        return a.relations.DirectRelationExists(PawnRelationDefOf.Parent, b)
+            || a.relations.DirectRelationExists(PawnRelationDefOf.Child, b)
+            || a.relations.DirectRelationExists(PawnRelationDefOf.Sibling, b)
+            || a.relations.DirectRelationExists(PawnRelationDefOf.HalfSibling, b)
+            || b.relations.DirectRelationExists(PawnRelationDefOf.Parent, a)
+            || b.relations.DirectRelationExists(PawnRelationDefOf.Child, a)
+            || b.relations.DirectRelationExists(PawnRelationDefOf.Sibling, a)
+            || b.relations.DirectRelationExists(PawnRelationDefOf.HalfSibling, a);
+    }
+
+    static bool HasAnyDirectRelation(Pawn a, Pawn b)
+    {
+        if (a?.relations == null || b == null) return false;
+        var list = a.relations.DirectRelations;
+        if (list == null) return false;
+        for (int i = 0; i < list.Count; i++)
+        {
+            if (list[i]?.otherPawn == b) return true;
+        }
+        return false;
+    }
+
     public override void PostPostMake()
     {
         base.PostPostMake();
@@ -38,7 +113,8 @@ public class CompShowProducer : ThingComp
     public override void PostExposeData()
     {
         base.PostExposeData();
-        Scribe_References.Look(ref producer, "ProducerPawn");
+        // RISK-04：保留已销毁产主引用（saveDestroyedThings），避免读档时引用解析报错丢盖章。
+        Scribe_References.Look(ref producer, "ProducerPawn", saveDestroyedThings: true);
         Scribe_Defs.Look(ref producerKind, "ProducerKind");
         Scribe_Values.Look(ref milkQuality, "MilkCum.MilkQuality", -1f);
         Scribe_Values.Look(ref isColostrum, "MilkCum.IsColostrum", false);
@@ -70,7 +146,7 @@ public class CompShowProducer : ThingComp
     public override string TransformLabel(string label)
     {
         label = base.TransformLabel(label);
-        if (producerKind != null && MilkCumSettings.HasRaceTag(this.parent))
+        if (producerKind != null && this.parent != null && MilkCumSettings.HasRaceTag(this.parent))
             label = Lang.Join(producerKind.race.label, label);
         if (producer != null && MilkCumSettings.HasPawnTag(this.parent))
             label = "SomeonesRoom".Translate().Replace("{PAWN_labelShort}", producer.LabelShort).Replace("{1}", label);

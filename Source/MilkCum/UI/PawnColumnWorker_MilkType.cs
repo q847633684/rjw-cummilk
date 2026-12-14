@@ -9,6 +9,9 @@ public class PawnColumnWorker_MilkType : PawnColumnWorker_Icon
 {
     /// <summary>按 thingIDNumber 缓存，避免强引用 Pawn 导致换档/死亡泄漏。</summary>
     private static readonly Dictionary<int, Texture2D> IconCache = new();
+
+    /// <summary>RISK-04：新开局/读档时清空静态图标缓存，防止跨档 thingID 碰撞。</summary>
+    internal static void ClearTransientCaches() => IconCache.Clear();
     protected override Texture2D GetIconFor(Pawn pawn)
     {
         if (pawn == null) return null;

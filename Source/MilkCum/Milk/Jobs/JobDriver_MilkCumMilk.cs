@@ -135,9 +135,8 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
                 {
                     if (this.milkSustainer == null || this.milkSustainer.Ended)
                     {
-                        Thing soundTarget = (Thing)MilkBuilding;
-                        if (soundTarget == null && Target?.Spawned == true)
-                            soundTarget = Target;
+                        // BUG-13：删除永远为真的空判断与冗余回退（此块已保证 MilkBuilding != null）。
+                        Thing soundTarget = MilkBuilding;
                         if (soundTarget != null)
                             this.milkSustainer = SoundDefOf.Recipe_Surgery.TrySpawnSustainer(SoundInfo.InMap(soundTarget, MaintenanceType.None));
                     }

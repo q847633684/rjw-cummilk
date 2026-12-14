@@ -1,4 +1,4 @@
-﻿using MilkCum.ACI.Core.Mod;
+using MilkCum.ACI.Core.Mod;
 using MilkCum.ACI.Core.Utilities;
 using MilkCum.ACI.Systems.Genetics;
 using MilkCum.ACI.Systems.Reproduction;
@@ -122,6 +122,11 @@ public static class GeneticPatches
                 typeof(Pawn),
                 typeof(bool).MakeByRefType()
             }, (Type[])null);
+        }
+
+        public static bool Prepare()
+        {
+            return TargetMethod() != null;
         }
 
         public static void Postfix(ref GeneSet __result, Pawn father, Pawn mother)

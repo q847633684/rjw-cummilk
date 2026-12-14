@@ -19,6 +19,9 @@ public static class MilkQualityMarketPatch
             new[] { typeof(Thing), typeof(StatDef), typeof(bool), typeof(int) });
     }
 
+    /// <summary>目标重载不存在（未来版本变动）时静默跳过补丁。</summary>
+    static bool Prepare() => TargetMethod() != null;
+
     [HarmonyPostfix]
     public static void Postfix(Thing thing, StatDef stat, bool applyPostProcess, int cacheStaleAfterTicks, ref float __result)
     {

@@ -1,4 +1,5 @@
 using System.Linq;
+using System;
 using Verse;
 using rjw;
 
@@ -32,7 +33,8 @@ public class ChastityCage : HediffWithComps
     {
         var list = pawn.GetGenitalsList();
         if (list.NullOrEmpty()) return null;
+        // OPT-05：避免 ToLower() 分配。
         return list.FirstOrDefault(hed =>
-            hed is Hediff_NaturalSexPart && hed.def.defName.ToLower().Contains("penis"));
+            hed is Hediff_NaturalSexPart && hed.def.defName.IndexOf("penis", StringComparison.OrdinalIgnoreCase) >= 0);
     }
 }

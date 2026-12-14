@@ -369,6 +369,9 @@ public static class PawnCapacityWorker_Fertility_Lactating_Patch
         return AccessTools.Method(AccessTools.TypeByName("rjw.PawnCapacityWorker_Fertility"), "CalculateCapacityLevel");
     }
 
+    /// <summary>RJW 未加载或 CalculateCapacityLevel 不存在时静默跳过补丁。</summary>
+    static bool Prepare() => TargetMethod() != null;
+
     [HarmonyPostfix]
     static void Postfix(HediffSet diffSet, ref float __result)
     {

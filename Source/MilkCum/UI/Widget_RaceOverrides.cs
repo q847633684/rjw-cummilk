@@ -40,7 +40,8 @@ public class Widget_RaceOverrides
         Rect rAlways = list.GetRect(UNIT_SIZE);
         Widgets.Label(rAlways.LeftHalf(), "MilkCum.RaceCanAlwaysLactate".Translate());
         Rect fieldAlways = rAlways.RightHalf();
-        bool focusAlways = Mouse.IsOver(fieldAlways) || GUI.GetNameOfFocusedControl() == "MilkCum_RaceAlways";
+        // BUG-13：只用焦点控件名判焦点，去掉 Mouse.IsOver 抖动。
+        bool focusAlways = GUI.GetNameOfFocusedControl() == "MilkCum_RaceAlways";
         if (!alwaysFocused)
             raceAlwaysBuffer = JoinList(MilkCumSettings.raceCanAlwaysLactate);
         GUI.SetNextControlName("MilkCum_RaceAlways");
@@ -53,7 +54,8 @@ public class Widget_RaceOverrides
         Rect rNever = list.GetRect(UNIT_SIZE);
         Widgets.Label(rNever.LeftHalf(), "MilkCum.RaceCannotLactate".Translate());
         Rect fieldNever = rNever.RightHalf();
-        bool focusNever = Mouse.IsOver(fieldNever) || GUI.GetNameOfFocusedControl() == "MilkCum_RaceNever";
+        // BUG-13：只用焦点控件名判焦点，去掉 Mouse.IsOver 抖动。
+        bool focusNever = GUI.GetNameOfFocusedControl() == "MilkCum_RaceNever";
         if (!neverFocused)
             raceNeverBuffer = JoinList(MilkCumSettings.raceCannotLactate);
         GUI.SetNextControlName("MilkCum_RaceNever");

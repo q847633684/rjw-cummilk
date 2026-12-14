@@ -12,6 +12,10 @@
         <RJWPath Condition="'$(RJWPath)'==''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\rjw\1.6\Assemblies\RJW.dll</RJWPath>
         <PipeSystemPath Condition="'$(PipeSystemPath)'==''">C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2023507013\1.7\Assemblies\PipeSystem.dll</PipeSystemPath>
     </PropertyGroup>
+    <!-- RISK-05：缺 RJW 1.7 DLL 回退 1.6 时输出高可见提示（勿用 warning，TreatWarningsAsErrors 会打断构建）。 -->
+    <Target Name="MilkCumCheckRjwFallback" BeforeTargets="CoreCompile">
+        <Message Importance="high" Text="[MilkCum] RJW 1.7 DLL not found; compiling against RJW 1.6 assembly (API drift risk). Install RJW 1.7 for accurate verification." Condition="'$(RJWPath)' != '' and $(RJWPath.Contains('1.6')) and !Exists('C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\rjw\1.7\Assemblies\RJW.dll')" />
+    </Target>
     <PropertyGroup>
         <BaseIntermediateOutputPath>..\..\Build\$(MSBuildProjectName)\obj\</BaseIntermediateOutputPath>
         <Configurations>1.7</Configurations>

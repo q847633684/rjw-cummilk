@@ -54,6 +54,9 @@ public class Alert_NearMilkOverflow : Alert
         List<Pawn> prisoners = PawnsFinder.AllMaps_PrisonersOfColonySpawned;
         for (int i = 0; i < prisoners.Count; i++)
             Consider(prisoners[i]);
+        // BUG-10：补充殖民地奴隶（1.7 无 AllMaps_SlavesOfColonySpawned，改为过滤 IsSlaveOfColony）。
+        foreach (Pawn p in PawnsFinder.AllMaps_Spawned)
+            if (p.IsSlaveOfColony) Consider(p);
         cachedTick = now;
         cachedMapId = map.uniqueID;
         cachedActive = culprits.Count > 0;

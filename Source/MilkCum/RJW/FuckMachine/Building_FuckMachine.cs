@@ -36,7 +36,9 @@ public class Building_FuckMachine : Building_Storage
     public string lastRideInfo = "";
     public string currentRideInfo = "";
 
-    public FuckMachineProps Props => def.GetModExtension<FuckMachineProps>() ?? new FuckMachineProps();
+    // OPT-05：无扩展时共用默认实例，避免每次访问都 new FuckMachineProps()。
+    static readonly FuckMachineProps DefaultProps = new FuckMachineProps();
+    public FuckMachineProps Props => def.GetModExtension<FuckMachineProps>() ?? DefaultProps;
 
     /// <summary>私人模式：是否房间主人。直接扫 Room.Owners，不 new List。</summary>
     public bool IsOwner(Pawn pawn)

@@ -76,6 +76,8 @@ public partial class CompMilkCumMilkable : CompMilkable
     private bool cachedActive = false;
     /// <summary>满池溢出：累计溢出量，达到阈值时生成地面污物（不扣水位）。</summary>
     private float overflowAccumulator = 0f;
+    /// <summary>BUG-05：Hydraulic 溢奶捕获缓冲。每 tick 捕获量远小于一瓶，累积到整瓶再产出，避免静默蒸发。</summary>
+    private float overflowCapturedBuffer = 0f;
     /// <summary>任意途径排奶时刻（工单/泵/亲喂），专供「长时间未挤奶」心情。</summary>
     private int lastGatheredTick = -1;
     /// <summary>仅工单挤奶时刻，专供大池残量可挤时间窗。</summary>
@@ -94,6 +96,8 @@ public partial class CompMilkCumMilkable : CompMilkable
     int cachedDrugLactationEffectStamp = -1;
     /// <summary>池更新复用的乳池条目缓冲，避免每 60 tick 新建 List。</summary>
     List<BreastPoolEntry> breastPoolScratch;
+    /// <summary>OPT-02：溢出截留/胀痛判定复用的条目缓冲，避免这些 60/120-tick 路径各自新建 List。</summary>
+    List<BreastPoolEntry> auxPoolScratch;
     /// <summary>Active 判定单独复用，避免和正在遍历的池缓冲互相覆盖。</summary>
     List<BreastPoolEntry> activePoolScratch;
     /// <summary>满池溢出累计量（仅 Debug 显示用）。</summary>
@@ -121,7 +125,8 @@ public partial class CompMilkCumMilkable : CompMilkable
     {
         get
         {
-            PruneMastitisInflamedSides();
+            // OPT-01：绘制/悬停路径只读，不再触发 PruneMastitisInflamedSides 写副作用；
+            // 清理统一在 tick/治疗路径（DubsBadHygieneCompat.OnPawnRareTick、Recipe_TreatMastitis 等）执行。
             return mastitisInflamedSides;
         }
     }
@@ -319,6 +324,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         Scribe_Values.Look(ref leftFullness, "PoolLeftFullness", 0f);
         Scribe_Values.Look(ref rightFullness, "PoolRightFullness", 0f);
         Scribe_Values.Look(ref overflowAccumulator, "PoolOverflowAccumulator", 0f);
+        Scribe_Values.Look(ref overflowCapturedBuffer, "MilkCum.OverflowCapturedBuffer", 0f);
         Scribe_Values.Look(ref lastGatheredTick, "PoolLastGatheredTick", -1);
         Scribe_Values.Look(ref lastWorkGatherTick, "PoolLastWorkGatherTick", -1);
         Scribe_Values.Look(ref ticksFullPool, "PoolTicksFull", 0);
@@ -738,4 +744,3 @@ public partial class CompMilkCumMilkable : CompMilkable
     }
 
 }
-

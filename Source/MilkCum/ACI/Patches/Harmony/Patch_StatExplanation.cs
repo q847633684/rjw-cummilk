@@ -22,6 +22,11 @@ public static class Patch_StatExplanation
         }, (Type[])null);
     }
 
+    private static bool Prepare()
+    {
+        return TargetMethod() != null;
+    }
+
     [HarmonyPriority(200)]
     private static void Postfix(StatWorker __instance, StatRequest req, ref string __result)
     {

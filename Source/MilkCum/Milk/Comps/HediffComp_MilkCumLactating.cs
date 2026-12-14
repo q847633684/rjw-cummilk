@@ -240,6 +240,16 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
             MarkDrugInducedLactation();
     }
 
+    /// <summary>BUG-13：Dev 面板统一经此调整泌乳档位与储备，避免 UI 直接改写 Severity 绕过领域逻辑。</summary>
+    public void DevAdjustLactation(float severityDelta)
+    {
+        if (parent == null) return;
+        parent.Severity = Mathf.Max(0f, parent.Severity + severityDelta);
+        AddFromDrug(severityDelta);
+        if (parent.Severity <= 0f && Pawn?.health != null)
+            Pawn.health.RemoveHediff(parent);
+    }
+
     /// <summary>TryMergeWith 路径：只记录合并，不加 U。仅在服药吞服窗口内置 pending。</summary>
     public void RecordAndApplyDrugMerge(float mergedSeverity, float severityBefore)
     {
@@ -289,7 +299,18 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
     {
         float gene = Pawn != null ? Pawn.GetBirthLactationGeneMultiplier() : 1f;
         float days = MilkCumSettings.birthInducedMilkDurationDays * gene;
-        if (!reserveInitialized)
+        // BUG-09：产前热身写的短储备不参与叠加，分娩重置为出生储备（避免 7 天全额 + 出生储备叠到 17 天）。
+        if (prenatalWarmupActive)
+        {
+            prenatalWarmupActive = false;
+            weaningReserveDays = 0f;
+            lastGrantedReserve = 0f;
+            grantRestoreAvailable = false;
+            reserveInitialized = true;
+            if (Find.TickManager != null)
+                lastEffectiveEmptyTick = Find.TickManager.TicksGame;
+        }
+        else if (!reserveInitialized)
         {
             weaningReserveDays = 0f;
             reserveInitialized = true;

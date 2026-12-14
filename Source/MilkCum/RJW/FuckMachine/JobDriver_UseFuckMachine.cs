@@ -33,6 +33,8 @@ public class JobDriver_UseFuckMachine : JobDriver
     Need_Rest needRest;
     Need_Sex needSex;
     Need_Joy needJoy;
+    /// <summary>BUG-08：会话随机参数仅首次初始化；读档后保留已序列化的时长/孔位。</summary>
+    bool sessionSetupDone;
 
     public override bool TryMakePreToilReservations(bool errorOnFailed)
         => pawn.Reserve(Machine, job, 1, -1, null, errorOnFailed);
@@ -47,12 +49,15 @@ public class JobDriver_UseFuckMachine : JobDriver
         Scribe_Values.Look(ref restFallMult, "MilkCum.FM.restFall", 1f);
         Scribe_Values.Look(ref sexMult, "MilkCum.FM.sexMult", 1f);
         Scribe_Values.Look(ref orifice, "MilkCum.FM.jobOrifice", FuckMachineOrifice.Anus);
+        Scribe_Values.Look(ref sessionSetupDone, "MilkCum.FM.sessionSetupDone", false);
     }
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOnDespawnedOrNull(TargetIndex.A);
         Building_FuckMachine fm = Machine;
+        if (fm == null)
+            yield break; // BUG-08：机器被毁瞬间防御，避免 fm.Props 空引用。
         FuckMachineProps props = fm.Props;
         if (!props.forced)
         {
@@ -61,21 +66,26 @@ public class JobDriver_UseFuckMachine : JobDriver
         }
         this.FailOn(() => !FuckMachineAccess.CanUseMachine(pawn, fm, out _));
 
-        orifice = fm.ResolveOrificeFor(pawn);
+        // BUG-08：仅首次启动随机初始化；读档后保留 ExposeData 读回的 ticksDuration/orifice 等。
+        if (!sessionSetupDone)
+        {
+            orifice = fm.ResolveOrificeFor(pawn);
+            restFallMult = fm.RestFallMult() * (orifice == FuckMachineOrifice.Both ? 1.25f : 1f);
+            sexMult = fm.SexMult() * (orifice == FuckMachineOrifice.Both ? 1.4f : 1f);
+            ticksDuration = fm.intensityMode switch
+            {
+                MilkingIntensityMode.Gentle => Rand.RangeInclusive(2500, 5000),
+                MilkingIntensityMode.Force => Rand.RangeInclusive(1000, 2500),
+                _ => Rand.RangeInclusive(1500, 4000)
+            };
+            ticksBetweenThrusts = fm.intensityMode == MilkingIntensityMode.Force ? 45 : 70;
+            ticksBetweenHearts = ticksBetweenThrusts;
+            sessionSetupDone = true;
+        }
+
         needRest = pawn.needs?.TryGetNeed<Need_Rest>();
         needSex = pawn.needs?.TryGetNeed<Need_Sex>();
         needJoy = pawn.needs?.TryGetNeed<Need_Joy>();
-
-        restFallMult = fm.RestFallMult() * (orifice == FuckMachineOrifice.Both ? 1.25f : 1f);
-        sexMult = fm.SexMult() * (orifice == FuckMachineOrifice.Both ? 1.4f : 1f);
-        ticksDuration = fm.intensityMode switch
-        {
-            MilkingIntensityMode.Gentle => Rand.RangeInclusive(2500, 5000),
-            MilkingIntensityMode.Force => Rand.RangeInclusive(1000, 2500),
-            _ => Rand.RangeInclusive(1500, 4000)
-        };
-        ticksBetweenThrusts = fm.intensityMode == MilkingIntensityMode.Force ? 45 : 70;
-        ticksBetweenHearts = ticksBetweenThrusts;
 
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.OnCell);
 

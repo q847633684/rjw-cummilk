@@ -31,7 +31,8 @@ public class Window_Search : Window
     public override void PreClose()
     {
         base.PreClose();
-        this.onClose.Invoke(this.selectedDef);
+        // 取消关闭（未选中）也回调 null 由各调用方判空处理；回调本身判空防御。
+        this.onClose?.Invoke(this.selectedDef);
     }
 
     public override void DoWindowContents(Rect inRect)
@@ -76,6 +77,7 @@ public class Window_Search : Window
                 where
         def.category == ThingCategory.Item
         && def.stackLimit > 1
+        && def.ingestible != null // 只列可食用/可摄入物品（本窗用于选奶制品）
         && !def.HasComp<CompQuality>()
         && !def.IsArt
         && !def.IsApparel
@@ -87,7 +89,6 @@ public class Window_Search : Window
         && !def.IsPlant
                 select def).Distinct()
                 .OrderBy(def => !def.IsAnimalProduct)
-                .ThenBy(def => def.ingestible == null)
                 .ThenBy(def => def.defName).ToList();
     }
 }

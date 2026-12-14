@@ -20,6 +20,10 @@ public class Widget_MilkTagsTable
     readonly Dictionary<string, RaceMilkType> namesToProducts;
     readonly Dictionary<string, MilkTag> productsToTags;
     Vector2 scrollPosition = Vector2.zero;
+    // OPT-01：标签列表与 Def 查找缓存，仅在源字典数量变化时重建，避免每帧 LINQ + DefDatabase 查找。
+    List<MilkTag> _tagsCache;
+    int _tagsCacheKey = -1;
+    readonly Dictionary<string, ThingDef> _defCache = new();
 
     public Widget_MilkTagsTable(Dictionary<string, RaceMilkType> namesToProducts, Dictionary<string, MilkTag> productsToTags)
     {
@@ -37,12 +41,16 @@ public class Widget_MilkTagsTable
 
     public void Draw(Rect inRect)
     {
-        List<MilkTag> tags = namesToProducts.Values
-            .Where(product => product != null && product.milkTypeDefName != null)
-            .Select(product => new MilkTag(product.milkTypeDefName))
-            .Distinct()
-            .ToList();
-        foreach (MilkTag tag in tags)
+        if (_tagsCache == null || _tagsCacheKey != namesToProducts.Count)
+        {
+            _tagsCacheKey = namesToProducts.Count;
+            _tagsCache = namesToProducts.Values
+                .Where(product => product != null && product.milkTypeDefName != null)
+                .Select(product => new MilkTag(product.milkTypeDefName))
+                .Distinct()
+                .ToList();
+        }
+        foreach (MilkTag tag in _tagsCache)
         {
             if (productsToTags.ContainsKey(tag.defName)) continue;
             if (MilkCumSettings.DefaultTagPawn(tag.defName))
@@ -64,7 +72,11 @@ public class Widget_MilkTagsTable
         foreach (string key in productsToTags.Keys)
         {
             MilkTag value = productsToTags[key];
-            ThingDef thingDef = DefDatabase<ThingDef>.GetNamedSilentFail(value.defName);
+            if (!_defCache.TryGetValue(value.defName, out ThingDef thingDef))
+            {
+                thingDef = DefDatabase<ThingDef>.GetNamedSilentFail(value.defName);
+                _defCache[value.defName] = thingDef;
+            }
             if (thingDef == null) { removedDefs.Add(key); continue; }
             Widgets.ThingIcon(new Rect(0, y, UNIT_SIZE, UNIT_SIZE), thingDef, null, null, 1f, null, null);
             Widgets.Label(new Rect(ColIcon * UNIT_SIZE, y, ColName * UNIT_SIZE, UNIT_SIZE), thingDef.DisplayText());

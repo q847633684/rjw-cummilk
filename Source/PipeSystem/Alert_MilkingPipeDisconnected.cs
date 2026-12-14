@@ -39,6 +39,14 @@ public class Alert_MilkingPipeDisconnected : Alert
         PipeNetDef milkNet = DefDatabase<PipeNetDef>.GetNamedSilentFail("MilkCum_MilkNet");
         if (milkNet == null) return AlertReport.Inactive;
 
+        // OPT-06：先检查挤奶台数量（便宜），无台直接不活跃，避免白扫全图 Pawn。
+        bool anyMilking = false;
+        foreach (Building_Milking milking in map.listerBuildings.AllBuildingsColonistOfClass<Building_Milking>())
+        {
+            if (milking.Spawned) { anyMilking = true; break; }
+        }
+        if (!anyMilking) return AlertReport.Inactive;
+
         // 仅当存在会产「动物奶管网」产物的可挤单位时才警报（排除人类/机械体；人奶本就不进 MilkCum_MilkNet）
         bool anyPipeMilkAnimal = false;
         foreach (Pawn p in map.mapPawns.AllPawnsSpawned)

@@ -118,7 +118,9 @@ public class PartUtility
 
         if (blockingTraits != null && blockingTraits.Count() > 0)
         {
-            if (blockingTraits.Any(trait => pawn.story.traits.allTraits.Any(pTrait => pTrait.def == trait)))
+            // RISK-03：动物等无 story/traits 时判空，避免 NRE。
+            if (pawn.story?.traits?.allTraits != null
+                && blockingTraits.Any(trait => pawn.story.traits.allTraits.Any(pTrait => pTrait.def == trait)))
                 return false;
         }
 

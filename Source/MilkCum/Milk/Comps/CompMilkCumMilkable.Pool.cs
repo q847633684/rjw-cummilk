@@ -529,6 +529,13 @@ public partial class CompMilkCumMilkable : CompMilkable
         SyncBaseFullness();
         BreastSideSync.ClearAll(Pawn);
         MilkCum.RJW.RJWBreastVisualSync.ClearOwnedForces(this, dirty: true);
+        // BUG-06：断奶/停奶清池时同步移除胀痛 Hediff，避免永久残留。
+        if (MilkCumDefOf.MilkCum_BreastsEngorged != null && Pawn?.health?.hediffSet != null)
+        {
+            var engorged = Pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_BreastsEngorged);
+            if (engorged != null)
+                Pawn.health.RemoveHediff(engorged);
+        }
         // 胃扩容撤回后钳食量，避免 CurLevel 短暂超过新 MaxLevel
         if (Pawn?.needs?.food is Need_Food food && food.CurLevel > food.MaxLevel)
             food.CurLevel = food.MaxLevel;
@@ -809,7 +816,9 @@ public partial class CompMilkCumMilkable : CompMilkable
         {
             float captured = overflowThisTick * captureFrac;
             overflowThisTick -= captured;
-            TryEmitLowQualityOverflowMilk(captured);
+            // BUG-05：每 tick 捕获量远小于一瓶，直接 emit 会因不足整瓶被丢弃；累积到整瓶再产出。
+            overflowCapturedBuffer = Mathf.Min(overflowCapturedBuffer + captured, 25f);
+            TryEmitLowQualityOverflowMilk();
         }
         if (overflowThisTick <= 0f) return;
         overflowAccumulator += overflowThisTick;
@@ -845,12 +854,14 @@ public partial class CompMilkCumMilkable : CompMilkable
     /// <summary>穿便携泵或接床边站时，Hydraulic 溢漏截留比例（须低于污物回收约 0.8）。</summary>
     float HydraulicOverflowCaptureFraction()
     {
-        var entries = Pawn?.GetBreastPoolEntries();
-        if (entries == null || entries.Count == 0) return 0f;
+        // OPT-02：复用条目缓冲，避免每 60 tick 新建 List。
+        auxPoolScratch ??= new List<BreastPoolEntry>(4);
+        Pawn?.GetBreastPoolEntries(auxPoolScratch);
+        if (auxPoolScratch.Count == 0) return 0f;
         bool hydraulic = false;
-        for (int i = 0; i < entries.Count; i++)
+        for (int i = 0; i < auxPoolScratch.Count; i++)
         {
-            if (entries[i].OverflowSensitivity >= 1.55f)
+            if (auxPoolScratch[i].OverflowSensitivity >= 1.55f)
             {
                 hydraulic = true;
                 break;
@@ -863,13 +874,15 @@ public partial class CompMilkCumMilkable : CompMilkable
         return 0.5f;
     }
 
-    void TryEmitLowQualityOverflowMilk(float poolUnits)
+    /// <summary>BUG-05：从捕获缓冲累积量产出低质溢奶瓶；不足整瓶的余量留在缓冲，避免每 tick 静默蒸发。</summary>
+    void TryEmitLowQualityOverflowMilk()
     {
-        if (poolUnits < 0.95f || Pawn?.Map == null) return;
+        if (Pawn?.Map == null || overflowCapturedBuffer < 1f) return;
         ThingDef milkDef = Pawn.MilkDef();
         if (milkDef == null) return;
-        int count = Mathf.FloorToInt(poolUnits);
+        int count = Mathf.FloorToInt(overflowCapturedBuffer);
         if (count <= 0) return;
+        overflowCapturedBuffer -= count;
         Thing thing = ThingMaker.MakeThing(milkDef);
         thing.stackCount = count;
         if (thing.TryGetComp<CompShowProducer>() is CompShowProducer show)
@@ -888,9 +901,19 @@ public partial class CompMilkCumMilkable : CompMilkable
     /// <summary>满池时添加「乳房胀满」hediff；低于 90% maxFullness 时移除（滞后避免抖动）。全仿生/远古等免疫对不挂。</summary>
     private void UpdateHealthHediffs()
     {
-        if (MilkCumDefOf.MilkCum_BreastsEngorged == null || Pawn == null || !Pawn.RaceProps.Humanlike || !Pawn.IsLactating()) return;
+        if (MilkCumDefOf.MilkCum_BreastsEngorged == null || Pawn == null || !Pawn.RaceProps.Humanlike) return;
         var engorged = Pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_BreastsEngorged);
-        var entries = Pawn.GetBreastPoolEntries();
+        // BUG-06：断奶/停奶（非泌乳）后胀痛 Hediff 立即移除，不再永久残留。
+        if (!Pawn.IsLactating())
+        {
+            if (engorged != null)
+                Pawn.health.RemoveHediff(engorged);
+            return;
+        }
+        // OPT-02：复用条目缓冲（120 tick 热路径）。
+        auxPoolScratch ??= new List<BreastPoolEntry>(4);
+        var entries = auxPoolScratch;
+        Pawn.GetBreastPoolEntries(entries);
         if (!MilkCum.RJW.RJWBreastTypeProfile.AggregateAllowEngorgedHediff(entries))
         {
             if (engorged != null)

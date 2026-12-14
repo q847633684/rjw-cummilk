@@ -31,6 +31,8 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
     Need_Rest needRest;
     Need_Sex needSex;
     Need_Joy needJoy;
+    /// <summary>BUG-08：会话随机参数仅首次初始化；读档后保留已序列化的时长/孔位。</summary>
+    bool sessionSetupDone;
 
     public override bool TryMakePreToilReservations(bool errorOnFailed)
         => pawn.Reserve(Machine, job, 1, -1, null, errorOnFailed);
@@ -44,12 +46,15 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
         Scribe_Values.Look(ref drainBuffer, "MilkCum.FM.inj.drainBuf", 0f);
         Scribe_Values.Look(ref isDrainMode, "MilkCum.FM.inj.isDrain", false);
         Scribe_Values.Look(ref orifice, "MilkCum.FM.inj.orifice", FuckMachineOrifice.Vagina);
+        Scribe_Values.Look(ref sessionSetupDone, "MilkCum.FM.inj.sessionSetupDone", false);
     }
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOnDespawnedOrNull(TargetIndex.A);
         Building_FuckMachine fm = Machine;
+        if (fm == null)
+            yield break; // BUG-08：机器被毁瞬间防御，避免 fm.Props 空引用。
         FuckMachineProps props = fm.Props;
         if (!props.forced)
         {
@@ -57,20 +62,24 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
             this.FailOn(() => pawn.IsFighting());
         }
 
-        isDrainMode = fm.EffectiveTankMode == FuckMachineTankMode.Drain;
-        orifice = FuckMachineTankInject.ReadReceiveOrifice(job, fm, pawn);
+        // BUG-08：仅首次启动初始化；读档后保留 ExposeData 读回的 isDrainMode/orifice/ticksDuration。
+        if (!sessionSetupDone)
+        {
+            isDrainMode = fm.EffectiveTankMode == FuckMachineTankMode.Drain;
+            orifice = FuckMachineTankInject.ReadReceiveOrifice(job, fm, pawn);
+            ticksDuration = fm.intensityMode switch
+            {
+                MilkingIntensityMode.Gentle => Rand.RangeInclusive(2500, 4500),
+                MilkingIntensityMode.Force => Rand.RangeInclusive(1200, 2500),
+                _ => Rand.RangeInclusive(1800, 3500)
+            };
+            sessionSetupDone = true;
+        }
         // 断电/禁孔/封精/无瓶：TickInject 里 ReadyForNextToil（保留已灌瓶数与完成文案），不 FailOn。
 
         needRest = pawn.needs?.TryGetNeed<Need_Rest>();
         needSex = pawn.needs?.TryGetNeed<Need_Sex>();
         needJoy = pawn.needs?.TryGetNeed<Need_Joy>();
-
-        ticksDuration = fm.intensityMode switch
-        {
-            MilkingIntensityMode.Gentle => Rand.RangeInclusive(2500, 4500),
-            MilkingIntensityMode.Force => Rand.RangeInclusive(1200, 2500),
-            _ => Rand.RangeInclusive(1800, 3500)
-        };
 
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.OnCell);
 

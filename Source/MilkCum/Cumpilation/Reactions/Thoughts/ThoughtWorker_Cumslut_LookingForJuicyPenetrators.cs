@@ -33,9 +33,6 @@ public class ThoughtWorker_Cumslut_LookingForJuicyPenetrators : ThoughtWorker
             return (ThoughtState)false;
         if (!other.ageTracker.Adult)
             return (ThoughtState)false;
-        // Only check if they are spawned humans
-        if (!pawn.Spawned || !other.Spawned)
-            return (ThoughtState)false;
         if (!pawn.RaceProps.Humanlike)
             return (ThoughtState)false;
         if (!other.RaceProps.Humanlike)

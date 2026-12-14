@@ -420,7 +420,12 @@ public static class RjwBondageHelper
         if (cumflation == null || cumflation.Severity < 0.05f) return;
 
         float drop = Mathf.Min(cumflation.Severity, 0.2f + cumflation.Severity * 0.25f);
-        cumflation.Severity = Mathf.Max(0f, cumflation.Severity - drop);
+        // BUG-10：排空后低于 0.05 时移除膨胀 Hediff，不留 0 严重度残留。
+        float newSeverity = cumflation.Severity - drop;
+        if (newSeverity < 0.05f)
+            pawn.health?.RemoveHediff(cumflation);
+        else
+            cumflation.Severity = Mathf.Max(0f, newSeverity);
         if (pawn.MapHeld == null) return;
         ThingDef filth = DefDatabase<ThingDef>.GetNamedSilentFail("FilthCum")
             ?? DefDatabase<ThingDef>.GetNamedSilentFail("Filth_Cum")

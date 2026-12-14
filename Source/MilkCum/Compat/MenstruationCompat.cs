@@ -30,6 +30,22 @@ public static class MenstruationCompat
     static MethodInfo _adjustNippleProgress;
     static FieldInfo _maxNippleIncrementFactor;
 
+    // OPT-05：放气/漏精路径（60Hz 热路径）的反射一次性解析缓存。
+    static bool _drainResolved;
+    static MethodInfo _getMenstruationComps;
+    static Type _menstruationCumType;
+    static readonly Dictionary<Type, MethodInfo> _cumOutByCompType = new();
+
+    static bool ResolveDrainReflection()
+    {
+        if (_drainResolved) return _getMenstruationComps != null && _menstruationCumType != null;
+        _drainResolved = true;
+        var util = AccessTools.TypeByName("RJW_Menstruation.MenstruationUtility");
+        _getMenstruationComps = AccessTools.Method(util, "GetMenstruationComps", new[] { typeof(Pawn) });
+        _menstruationCumType = AccessTools.TypeByName("RJW_Menstruation.Cum");
+        return _getMenstruationComps != null && _menstruationCumType != null;
+    }
+
     static void Ensure()
     {
         if (_resolved) return;
@@ -228,19 +244,22 @@ public static class MenstruationCompat
     {
         if (!MilkCumSettings.enableDeflateDrainMenstrualCums || pawn == null || severityDelta <= 0f) return;
         if (!ModsConfig.IsActive("rjw.menstruation")) return;
+        // OPT-05：反射一次性解析（60Hz 热路径不再逐调用 TypeByName/Method）。
+        if (!ResolveDrainReflection()) return;
         _suppressCumOutSync = true;
         try
         {
             float portion = Mathf.Clamp(severityDelta * 2.5f, 0.02f, 0.15f);
-            var util = AccessTools.TypeByName("RJW_Menstruation.MenstruationUtility");
-            var getAll = AccessTools.Method(util, "GetMenstruationComps", new[] { typeof(Pawn) });
-            var cumType = AccessTools.TypeByName("RJW_Menstruation.Cum");
-            if (getAll == null || cumType == null) return;
-            if (getAll.Invoke(null, new object[] { pawn }) is not System.Collections.IEnumerable all) return;
+            if (_getMenstruationComps.Invoke(null, new object[] { pawn }) is not System.Collections.IEnumerable all) return;
             foreach (object c in all)
             {
                 if (c == null) continue;
-                var cumOut = AccessTools.Method(c.GetType(), "CumOut", new[] { cumType, typeof(float) });
+                Type compType = c.GetType();
+                if (!_cumOutByCompType.TryGetValue(compType, out MethodInfo cumOut))
+                {
+                    cumOut = AccessTools.Method(compType, "CumOut", new[] { _menstruationCumType, typeof(float) });
+                    _cumOutByCompType[compType] = cumOut;
+                }
                 cumOut?.Invoke(c, new object[] { null, portion });
             }
         }

@@ -10,6 +10,12 @@ namespace Cumpilation.Gathering;
 [HarmonyPatch(typeof(JobDriver), nameof(JobDriver.Cleanup))]
 public class Patch_JobDriverCleaning_TrySpawnItem
 {
+    /// <summary>OPT-05：Filth 属性反射只解析一次，避免每次清理收尾都反射查找。</summary>
+    static PropertyInfo _filthProp;
+    static PropertyInfo FilthProp
+        => _filthProp ??= typeof(JobDriver_CleanFilth).GetProperty("Filth",
+            BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.IgnoreCase);
+
     /// <summary>清理成功时按概率刷收集物；有 FilthProducerRegistry 记录则盖产主。</summary>
     public static void Postfix(JobDriver __instance, JobCondition condition)
     {
@@ -17,7 +23,7 @@ public class Patch_JobDriverCleaning_TrySpawnItem
         if (condition != JobCondition.Succeeded) return;
         if (__instance is not JobDriver_CleanFilth cleanJob) return;
 
-        var property = cleanJob.GetType().GetProperty("Filth", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.IgnoreCase);
+        var property = FilthProp;
         if (property == null) return;
         if (property.GetValue(cleanJob, null) is not Filth filth) return;
 

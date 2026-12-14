@@ -196,6 +196,28 @@ public class GameComponent_MilkFlavorMemory : GameComponent
     {
         base.GameComponentTick();
         EmTransientCache.PruneIfDue();
+        // RISK-04：周期淘汰已销毁 Pawn 的条目，防长局 byConsumer/wetNursePairs/nursingBondPairs 无界膨胀。
+        if (Find.TickManager.TicksGame % 180000 == 0)
+            PruneStaleIds();
+    }
+
+    void PruneStaleIds()
+    {
+        var alive = new HashSet<int>();
+        foreach (Pawn p in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
+            alive.Add(p.thingIDNumber);
+        List<int> dead = null;
+        foreach (int k in byConsumer.Keys)
+        {
+            if (alive.Contains(k)) continue;
+            dead ??= new List<int>();
+            dead.Add(k);
+        }
+        if (dead != null)
+            for (int i = 0; i < dead.Count; i++)
+                byConsumer.Remove(dead[i]);
+        wetNursePairs.RemoveAll(p => !alive.Contains(p.nurseId) || !alive.Contains(p.babyId));
+        nursingBondPairs.RemoveAll(p => !alive.Contains(p.feederId) || !alive.Contains(p.babyId));
     }
 
     public override void ExposeData()

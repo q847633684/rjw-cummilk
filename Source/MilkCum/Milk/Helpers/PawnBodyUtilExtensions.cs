@@ -51,7 +51,9 @@ public static class PawnBodyUtilExtensions
         if (pawn.ageTracker == null) { return true; }
         if (pawn.RaceProps.Humanlike)
         {
-            return (pawn.ageTracker.CurLifeStage?.developmentalStage ?? DevelopmentalStage.Adult) > DevelopmentalStage.Baby;
+            // BUG-04：原 `> Baby` 会把 Toddler/Child 误判为成人，导致儿童吃不到冻奶免疫等；
+            // 修正为仅 Adult 计为成人（婴儿/幼童/儿童均非成人）。
+            return (pawn.ageTracker.CurLifeStage?.developmentalStage ?? DevelopmentalStage.Adult) >= DevelopmentalStage.Adult;
         }
         if (pawn.IsNormalAnimal())
         {
@@ -129,24 +131,9 @@ public static class PawnBodyUtilExtensions
     public static CompMilkCumMilkable CompMilkCumMilkable(this ThingWithComps thing)
     {
         if (thing is not Pawn pawn) { return null; }
-        CompMilkCumMilkable comp = pawn.TryGetComp<CompMilkCumMilkable>();
-        if (comp == null)
-        {
-            comp = new CompMilkCumMilkable
-            {
-                parent = pawn,
-                props = pawn.def.GetCompProperties<CompProperties_Milkable>() ??
-                    new CompProperties_Milkable()
-                    {
-                        milkDef = DefDatabase<ThingDef>.GetNamedSilentFail("Milk") ?? ThingDefOf.MealSimple,
-                        milkAmount = 1,
-                        milkIntervalDays = 1,
-                        milkFemaleOnly = false
-                    }
-            };
-            pawn.AllComps.Add(comp);
-        }
-        return comp;
+        // BUG-02：不再运行期 AllComps.Add（绕过 Initialize/PostSpawnSetup）；
+        // 启动期 CompMilkCumMilkableInjector 已向所有种族注入 CompProperties_MilkCumMilkable。
+        return pawn.TryGetComp<CompMilkCumMilkable>();
     }
 
     public static bool IsNormalAnimal(this Pawn pawn) => pawn.IsAnimal && !pawn.IsMutant;

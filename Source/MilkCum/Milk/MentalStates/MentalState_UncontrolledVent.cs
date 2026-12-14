@@ -13,6 +13,13 @@ public class MentalState_UncontrolledVent : MentalState
 {
     bool didVent;
 
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        // RISK-04：didVent 入档，避免状态期间存读档后重复触发泄压。
+        Scribe_Values.Look(ref didVent, "MilkCum.DidVent", false);
+    }
+
     public override void PreStart()
     {
         base.PreStart();

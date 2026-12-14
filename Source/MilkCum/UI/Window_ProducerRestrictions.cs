@@ -654,8 +654,15 @@ public class Window_ProducerRestrictions : Window
         Widgets.BeginScrollView(viewOuter, ref scrollPos, viewInner);
 
         float rowY = 0f;
-        foreach (Pawn p in rows)
+        // OPT-01：视口裁剪——只绘制可见行；跳过已销毁 Pawn（BUG-10/§六 判空）。
+        float cullTop = scrollPos.y - RowH;
+        float cullBottom = scrollPos.y + viewOuter.height + RowH;
+        for (int i = 0; i < rows.Count; i++)
         {
+            Pawn p = rows[i];
+            if (p == null || p.Destroyed) continue;
+            rowY = i * RowH;
+            if (rowY + RowH < cullTop || rowY > cullBottom) continue;
             Rect row = new(0f, rowY, viewInner.width, RowH);
             if (rowY % (RowH * 2f) < RowH)
                 Widgets.DrawHighlight(row);
@@ -706,8 +713,6 @@ public class Window_ProducerRestrictions : Window
                 || (comp.allowedConsumers?.Contains(p) ?? false);
             DrawCheckColumn(new Rect(checkX + (CheckColW - 24f) / 2f, row.y + 3f, 24f, 24f),
                 comp.allowedConsumers, p, canConsume);
-
-            rowY += RowH;
         }
 
         if (rows.Count == 0)

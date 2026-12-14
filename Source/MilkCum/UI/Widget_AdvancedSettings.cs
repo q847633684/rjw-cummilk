@@ -394,7 +394,17 @@ public class Widget_AdvancedSettings
         {
             string trimmed = overflowFilthBuffer?.Trim() ?? "";
             if (!string.IsNullOrEmpty(trimmed))
-                MilkCumSettings.overflowFilthDefName = trimmed;
+            {
+                // BUG-13：defName 校验，无效输入不落盘并提示。
+                if (DefDatabase<ThingDef>.GetNamedSilentFail(trimmed) != null)
+                    MilkCumSettings.overflowFilthDefName = trimmed;
+                else
+                {
+                    GUI.color = Color.red;
+                    list.Label("MilkCum.OverflowFilthInvalid".Translate());
+                    GUI.color = Color.white;
+                }
+            }
         }
         list.Gap(2f);
         GUI.color = Color.gray;

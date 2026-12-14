@@ -29,6 +29,10 @@ public partial class HediffComp_MilkCumLactating
     bool drugLactationApplyBurden;
     /// <summary>本轮药物泌乳记下的增益幅度；&lt;0 表示尚未按药写入，读设置。</summary>
     float drugLactationGainCapModPercent = -1f;
+    /// <summary>BUG-09：产前初乳热身创建的短储备泌乳；分娩时重置为出生储备，不再叠加全额储备。</summary>
+    bool prenatalWarmupActive;
+    /// <summary>产前热身短储备天数：略长于热身窗口（约末 2 日），保证分娩前泌乳不因储备耗尽被移除。</summary>
+    const float PrenatalWarmupReserveDays = 3f;
 
     public bool DrugInducedLactation => drugInducedLactation;
     /// <summary>药物诱发且本剂允许时挂负担；与 marksDrugInduced 独立存档。</summary>
@@ -69,6 +73,18 @@ public partial class HediffComp_MilkCumLactating
     public bool ReserveInitialized => reserveInitialized;
     public int LastEffectiveEmptyTick => lastEffectiveEmptyTick;
     public float WeaningReserveDays => Mathf.Max(0f, weaningReserveDays);
+
+    /// <summary>BUG-09：热身新建的泌乳写短储备并标记；已有泌乳（如药物）不动其储备。</summary>
+    public void MarkPrenatalWarmup()
+    {
+        if (reserveInitialized) return;
+        prenatalWarmupActive = true;
+        weaningReserveDays = PrenatalWarmupReserveDays;
+        lastGrantedReserve = weaningReserveDays;
+        reserveInitialized = true;
+        if (Find.TickManager != null)
+            lastEffectiveEmptyTick = Find.TickManager.TicksGame;
+    }
 
     public bool IsMaintained
     {
@@ -320,6 +336,7 @@ public partial class HediffComp_MilkCumLactating
         Scribe_Collections.Look(ref drainAccumTicks, "MilkCum.DrainAccumTicks", LookMode.Value);
         Scribe_Collections.Look(ref drainAccumAmounts, "MilkCum.DrainAccumAmounts", LookMode.Value);
         Scribe_Values.Look(ref drugInducedLactation, "MilkCum.DrugInducedLactation", false);
+        Scribe_Values.Look(ref prenatalWarmupActive, "MilkCum.PrenatalWarmupActive", false);
         // 缺键默认 true：与「药物诱发即挂负担」同口径
         Scribe_Values.Look(ref drugLactationApplyBurden, "MilkCum.DrugLactationApplyBurden", true);
         Scribe_Values.Look(ref drugLactationGainCapModPercent, "MilkCum.DrugLactationGainCapModPercent", -1f);

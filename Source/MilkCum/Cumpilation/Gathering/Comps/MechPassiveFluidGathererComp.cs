@@ -19,7 +19,8 @@ public class MechPassiveFluidGathererComp : PassiveFluidGathererComp
         if (this.parent is not Pawn p) return;
         if (!parent.IsHashIntervalTick(Props.tickIntervall, delta)) return;
         Need_MechEnergy energy = p.needs?.TryGetNeed<Need_MechEnergy>();
-        if (p.IsColonyMech && energy != null && energy.CurLevel >= 0)
+        // BUG-10：无电机械体（CurLevel<=0）不采集；原 >= 0 恒真。
+        if (p.IsColonyMech && energy != null && energy.CurLevel > 0)
             base.CompTickInterval(delta);
     }
 }

@@ -36,29 +36,34 @@ public class JobDriver_StealMilk : JobDriver
         var show = Milk.TryGetComp<CompShowProducer>();
         Pawn producer = show?.producer;
         var excludes = new List<Pawn> { pawn };
-        bool seen = LeakCum_PrivacyUtil.CanSeeDeflateSpot(excludes, pawn.Position, pawn.Map, out Pawn witness);
+        bool seen = LeakCum_PrivacyUtil.CanSeeDeflateSpot(excludes, pawn.Position, pawn.Map, out _);
         if (!seen && producer != null && producer.Spawned && producer.Map == pawn.Map
             && producer.Position.DistanceTo(pawn.Position) <= 8f
             && GenSight.LineOfSight(producer.Position, pawn.Position, pawn.Map))
         {
             seen = true;
-            witness = producer;
         }
 
         if (Milk.def.ingestible != null)
         {
-            MilkQualityHelper.ApplyIngestThoughtsFromThing(pawn, Milk);
-            IdeoCompat.NotifyIngestedHumanMilkProduct(pawn, Milk);
-            if (producer != null)
-                LactationSocialHelper.NotifyMilkConsumed(pawn, producer);
+            // BUG-10：改走标准 Ingested 链路。质量心情/理念/DBH 补水由 MilkQualityIngestPatch 全局 Postfix、
+            // 社交（NotifyMilkConsumed/陌生人羞耻）由 Patch_PostIngested_PartnerAteMyProduct 统一处理，
+            // 此处不再手动重复，避免双倍心情。
+            float nutri = Milk.GetStatValue(StatDefOf.Nutrition);
+            if (nutri > 0f)
+                Milk.Ingested(pawn, nutri);
         }
-        float nutri = Milk.GetStatValue(StatDefOf.Nutrition);
-        if (pawn.needs?.food != null && nutri > 0f)
-            pawn.needs.food.CurLevel = UnityEngine.Mathf.Min(pawn.needs.food.MaxLevel, pawn.needs.food.CurLevel + nutri);
+        else
+        {
+            // 无 ingestible 的物无法走 Ingested，保留旧直灌（并判空）。
+            float nutri = Milk.GetStatValue(StatDefOf.Nutrition);
+            if (pawn.needs?.food != null && nutri > 0f)
+                pawn.needs.food.CurLevel = UnityEngine.Mathf.Min(pawn.needs.food.MaxLevel, pawn.needs.food.CurLevel + nutri);
+        }
         if (Milk.stackCount > 1) Milk.stackCount--;
         else Milk.Destroy();
 
-        // 刺激/双情绪仅夜间；锁乳胀满时产主释压+羞耻
+        // 刺激/双情绪仅夜间；锁乳胀满时产主释压+羞耻（偷喝特有，不与 PostIngested 重复）
         bool lockedEngorged = producer != null
             && MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(producer)
             && (producer.needs?.mood?.thoughts?.memories?.GetFirstMemoryOfDef(MilkCumDefOf.MilkCum_LockedEngorgedRestless) != null
@@ -68,21 +73,12 @@ public class JobDriver_StealMilk : JobDriver
         {
             if (MilkCumDefOf.MilkCum_BreastCareRelief != null)
                 producer.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_BreastCareRelief);
-            if (MilkCumDefOf.MilkCum_StrangerAteMyProduct != null)
-                producer.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_StrangerAteMyProduct, pawn);
         }
 
         if (!night) return;
 
-        if (!seen)
+        // 未被目击的偷喝刺激（社交羞耻已由 PostIngested 补丁处理）
+        if (!seen && MilkCumDefOf.MilkCum_MilkTheftThrill != null)
             pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_MilkTheftThrill);
-        else
-        {
-            Pawn offended = witness ?? producer;
-            if (producer != null && MilkCumDefOf.MilkCum_StrangerAteMyProduct != null && !lockedEngorged)
-                producer.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_StrangerAteMyProduct, pawn);
-            if (offended != null && pawn.relations != null)
-                pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_AteStrangersMilk, offended);
-        }
     }
 }

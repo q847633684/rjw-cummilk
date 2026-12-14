@@ -154,11 +154,10 @@ public class BukkakeUtility
         int parts = Math.Min( Convert.ToInt32(initialSeverity) * 3 + 1, max_parts);
         List<float> results = new List<float>();
         float remaining_severity = initialSeverity;
-        var random = new System.Random();
         for (int i = 0; i < parts; i++)
         {
             float substract_severity = 
-                (float) (random.NextDouble() *initialSeverity); 
+                Rand.Value * initialSeverity; // RISK-03：改用 Verse.Rand，避免实例化 System.Random。
             substract_severity = Math.Min(substract_severity, max_severity_on_part);
             substract_severity = Math.Min(substract_severity, Math.Max(0f, remaining_severity));
             results.Add(substract_severity);

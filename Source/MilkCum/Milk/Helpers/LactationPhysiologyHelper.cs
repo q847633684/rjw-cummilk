@@ -53,6 +53,8 @@ public static class LactationPhysiologyHelper
         }
         else if (lact.Severity < 0.25f)
             lact.Severity = 0.25f;
+        // BUG-09：热身期写短储备并标记，分娩时重置为出生储备（不再叠 7 天全额）。
+        lact.TryGetComp<HediffComp_MilkCumLactating>()?.MarkPrenatalWarmup();
         var milk = mother.CompMilkCumMilkable();
         if (milk == null) return;
         milk.EnsureMaxFullnessFromEntries();

@@ -39,7 +39,7 @@ public class BloodlineTracker : WorldComponent
         {
             int val = CalculateGenerationOptimized(pawn);
             val = Math.Max(0, Math.Min(val, 3));
-            SetGeneration(thingIDNumber, val);
+            SetGeneration(pawn, val); // OPT-04：按实例写入，免去 O(N) 全世界查找。
             return val;
         }
         if (!pawnGenerations.TryGetValue(thingIDNumber, out var value2))
@@ -89,20 +89,32 @@ public class BloodlineTracker : WorldComponent
             _generationCache.Set(parent.thingIDNumber, 0);
             return 0;
         }
-        int num = Math.Min(GetParentGeneration(mother, depth + 1) + 1, 3);
+        // BUG-14：父系祖先世代一并计入（与 CalculateGenerationOptimized 取父母最大值口径一致），封顶 3。
+        int num = Math.Min(Math.Max(GetParentGeneration(mother, depth + 1), GetParentGeneration(father, depth + 1)) + 1, 3);
         _generationCache.Set(parent.thingIDNumber, num);
         return num;
     }
 
-    public void SetGeneration(int pawnId, int generation)
+    /// <summary>OPT-04：按实例写入，避免 FindPawnById 全图/全世界 O(N) 扫描。</summary>
+    public void SetGeneration(Pawn pawn, int generation)
     {
-        Pawn pawn = FindPawnById(pawnId);
         if (pawn != null && ShouldTrackPawn(pawn))
         {
+            int pawnId = pawn.thingIDNumber;
             int value = Math.Max(0, Math.Min(generation, 3));
             pawnGenerations[pawnId] = value;
             lastCalculatedTicks[pawnId] = Find.TickManager.TicksGame;
             _generationCache.Set(pawnId, value);
+        }
+    }
+
+    /// <summary>保留旧签名（兼容外部按 ID 调用）；有实例时走实例版。</summary>
+    public void SetGeneration(int pawnId, int generation)
+    {
+        Pawn pawn = FindPawnById(pawnId);
+        if (pawn != null)
+        {
+            SetGeneration(pawn, generation);
         }
     }
 

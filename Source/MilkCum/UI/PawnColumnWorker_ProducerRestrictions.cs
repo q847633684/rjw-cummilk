@@ -43,6 +43,16 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
     static readonly Dictionary<int, CellCache> CellCaches = new();
     static readonly Dictionary<int, FlagsCache> FlagsCaches = new();
 
+    // OPT-01：徽章文案与宽度只译/量一次（Tiny 字号恒定）。
+    static string _selfHandShort;
+    static string SelfHandShort => _selfHandShort ??= "MilkCum.RestrictColSelfHandShort".Translate();
+    static string _selfMachineShort;
+    static string SelfMachineShort => _selfMachineShort ??= "MilkCum.RestrictColSelfMachineShort".Translate();
+    static float? _selfHandShortW;
+    static float SelfHandShortW => _selfHandShortW ??= Text.CalcSize(SelfHandShort).x + 6f;
+    static float? _selfMachineShortW;
+    static float SelfMachineShortW => _selfMachineShortW ??= Text.CalcSize(SelfMachineShort).x + 6f;
+
     public override void DoCell(Rect rect, Pawn pawn, PawnTable table)
     {
         if (!TryGetCellCache(pawn, out CellCache c)) return;
@@ -64,12 +74,12 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
         if (c.showMilk)
         {
             float badgeH = Mathf.Min(16f, inner.height - 4f);
-            float badgeW = Mathf.Max(16f, Text.CalcSize("MilkCum.RestrictColSelfHandShort".Translate()).x + 6f);
-            float badgeW2 = Mathf.Max(16f, Text.CalcSize("MilkCum.RestrictColSelfMachineShort".Translate()).x + 6f);
+            float badgeW = Mathf.Max(16f, SelfHandShortW);
+            float badgeW2 = Mathf.Max(16f, SelfMachineShortW);
             float by = inner.y + (inner.height - badgeH) * 0.5f;
-            DrawSelfBadge(new Rect(x, by, badgeW, badgeH), "MilkCum.RestrictColSelfHandShort".Translate(), c.selfHand);
+            DrawSelfBadge(new Rect(x, by, badgeW, badgeH), SelfHandShort, c.selfHand);
             x += badgeW + BadgeGap;
-            DrawSelfBadge(new Rect(x, by, badgeW2, badgeH), "MilkCum.RestrictColSelfMachineShort".Translate(), c.selfMach);
+            DrawSelfBadge(new Rect(x, by, badgeW2, badgeH), SelfMachineShort, c.selfMach);
             x += badgeW2 + BadgePad + 2f;
         }
 

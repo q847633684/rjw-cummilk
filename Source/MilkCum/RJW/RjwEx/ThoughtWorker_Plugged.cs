@@ -13,7 +13,8 @@ public class ThoughtWorker_Plugged : ThoughtWorker
         HediffDef pluggedDef = PluggedHediffUtil.Def;
         if (pluggedDef == null) return ThoughtState.Inactive;
 
-        Hediff hed = pawn.health.hediffSet.GetFirstHediffOfDef(pluggedDef);
+        // RISK-03：health/hediffSet 判空防御。
+        Hediff hed = pawn.health?.hediffSet?.GetFirstHediffOfDef(pluggedDef);
         if (hed == null) return ThoughtState.Inactive;
 
         int stage;

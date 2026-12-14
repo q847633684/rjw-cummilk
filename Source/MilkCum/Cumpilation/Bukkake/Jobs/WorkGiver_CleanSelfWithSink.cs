@@ -15,10 +15,9 @@ public class WorkGiver_CleanSelfWithSink : WorkGiver_Scanner
 
     public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
     {
-
-        DefDatabase<ThingDef>.AllDefs.Where(def => def.HasModExtension<FluidGatheringBuilding>());
-        
-        return pawn.Map.spawnedThings.Where(thing => thing.def.HasModExtension<FluidGatheringBuilding>());
+        // BUG-13/OPT-06：删除无用的 DefDatabase 死语句；改 listerBuildings，避免全图 spawnedThings 扫描。
+        return pawn.Map.listerBuildings.allBuildingsColonist
+            .Where(thing => thing.def.HasModExtension<FluidGatheringBuilding>());
     }
 
     public override PathEndMode PathEndMode => PathEndMode.ClosestTouch;
@@ -29,16 +28,13 @@ public class WorkGiver_CleanSelfWithSink : WorkGiver_Scanner
 
     public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
-        if (t is Building potentialSink)
-            if (!GatheringUtility.IsFluidSink(potentialSink))
-                return false;
-            else
-            {
-                return BukkakeUtility.SplashesOnPawn(pawn)
-                    .Any(hed => BukkakeUtility.IsSupportedSink(hed.def, potentialSink));
-                //TODO: Check also on the "is sink already full"
-            }
-        return true;
+        // BUG-13：非建筑不再兜底 true；补 IsForbidden / CanReserve / CanReach 前置校验。
+        if (t is not Building potentialSink) return false;
+        if (t.IsForbidden(pawn)) return false;
+        if (!pawn.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.None)) return false;
+        if (!GatheringUtility.IsFluidSink(potentialSink)) return false;
+        return BukkakeUtility.SplashesOnPawn(pawn)
+            .Any(hed => BukkakeUtility.IsSupportedSink(hed.def, potentialSink));
     }
 
     public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
@@ -46,9 +42,4 @@ public class WorkGiver_CleanSelfWithSink : WorkGiver_Scanner
         return JobMaker.MakeJob(DefOfs.Cumpilation_CleanSelfWithSink, pawn, t);
     }
 
-    public ThingRequest RequestSink()
-    {
-        return ThingRequest.ForUndefined();
-    }
-    
 }

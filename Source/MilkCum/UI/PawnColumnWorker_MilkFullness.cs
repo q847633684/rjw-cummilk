@@ -12,6 +12,22 @@ public class PawnColumnWorker_MilkFullness : PawnColumnWorker_MilkTextCenter
     static readonly Color StretchTint = new(1f, 0.72f, 0.25f, 0.28f);
     static readonly Color InflamedTint = new(1f, 0.35f, 0.35f, 0.32f);
 
+    /// <summary>OPT-01：同帧 DoCell/GetTextFor 只算一次 SortValue（键为 Pawn+tick）。</summary>
+    static Pawn _cachePawn;
+    static int _cacheTick = -1;
+    static float _cacheValue;
+
+    static float SortValueCached(Pawn pawn)
+    {
+        int tick = Find.TickManager.TicksGame;
+        if (pawn == _cachePawn && tick == _cacheTick)
+            return _cacheValue;
+        _cachePawn = pawn;
+        _cacheTick = tick;
+        _cacheValue = SortValue(pawn);
+        return _cacheValue;
+    }
+
     public override void DoCell(Rect rect, Pawn pawn, PawnTable table)
     {
         Rect cell = new(rect.x, rect.y, rect.width, Mathf.Min(rect.height, 30f));
@@ -19,7 +35,7 @@ public class PawnColumnWorker_MilkFullness : PawnColumnWorker_MilkTextCenter
         if (comp != null && pawn.IsLactating())
         {
             bool inflamed = comp.MastitisInflamedSides != null && comp.MastitisInflamedSides.Count > 0;
-            float ratio = SortValue(pawn);
+            float ratio = SortValueCached(pawn);
             if (inflamed)
                 Widgets.DrawBoxSolid(cell, InflamedTint);
             else if (ratio > 1.001f)
@@ -30,7 +46,7 @@ public class PawnColumnWorker_MilkFullness : PawnColumnWorker_MilkTextCenter
 
     protected override string GetTextFor(Pawn pawn)
     {
-        float v = SortValue(pawn);
+        float v = SortValueCached(pawn);
         if (v < 0f) return "-";
         return v.ToStringPercent();
     }

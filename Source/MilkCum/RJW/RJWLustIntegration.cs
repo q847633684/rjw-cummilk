@@ -140,6 +140,9 @@ public static class Need_Sex_NeedInterval_Patch
         return AccessTools.Method(AccessTools.TypeByName("rjw.Need_Sex"), "NeedInterval");
     }
 
+    /// <summary>RJW 未加载或 Need_Sex.NeedInterval 不存在时静默跳过补丁。</summary>
+    static bool Prepare() => TargetMethod() != null;
+
     [HarmonyPostfix]
     static void Postfix(Need __instance)
     {

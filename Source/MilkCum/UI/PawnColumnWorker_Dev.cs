@@ -10,28 +10,21 @@ public class PawnColumnWorker_Dev : PawnColumnWorker
     {
         if (Widgets.ButtonText(rect.LeftHalf(), "+"))
         {
-            bool had = pawn.health.hediffSet.HasHediff(HediffDefOf.Lactating);
-            if (!had)
-                pawn.health.AddHediff(HediffDefOf.Lactating, pawn.GetBreastOrChestPart());
-            var hediff = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating) as HediffWithComps;
-            var lactComp = hediff?.TryGetComp<HediffComp_MilkCumLactating>();
-            if (had)
+            // BUG-13：Dev 面板经领域方法调整，不再直接改写 Severity。
+            Hediff lactating = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating);
+            if (lactating == null)
             {
-                hediff.Severity += 1f;
-                lactComp?.AddFromDrug(1f);
+                lactating = pawn.health.AddHediff(HediffDefOf.Lactating, pawn.GetBreastOrChestPart());
+                lactating?.TryGetComp<HediffComp_MilkCumLactating>()?.AddFromDrug(Mathf.Max(0.01f, lactating.Severity));
             }
-            else if (hediff != null)
-                lactComp?.AddFromDrug(Mathf.Max(0.01f, hediff.Severity));
+            else
+                lactating.TryGetComp<HediffComp_MilkCumLactating>()?.DevAdjustLactation(1f);
         }
         if (Widgets.ButtonText(rect.RightHalf(), "-"))
         {
-            if (pawn.health.hediffSet.HasHediff(HediffDefOf.Lactating))
-            {
-                Hediff lactating = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating);
-                lactating.TryGetComp<HediffComp_MilkCumLactating>()?.AddFromDrug(-1f);
-                lactating.Severity -= 1f;
-                if (lactating.Severity <= 0) { pawn.health.RemoveHediff(lactating); }
-            }
+            Hediff lactating = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating);
+            if (lactating != null)
+                lactating.TryGetComp<HediffComp_MilkCumLactating>()?.DevAdjustLactation(-1f);
         }
     }
     public override bool VisibleCurrently => Prefs.DevMode && DebugSettings.godMode;

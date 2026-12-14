@@ -38,6 +38,8 @@ public class Gene_MilkTypeData : IExposable
     }
     public GeneDef GenGeneDef()
     {
+        // RISK-03：ThingDef 未就绪时直接返回，避免 null.defName NRE。
+        if (ThingDef == null) return null;
         string defName = Constants.MILK_TYPE_PREFIX + ThingDef.defName;
         GeneDef geneDef = DefDatabase<GeneDef>.GetNamed(defName, errorOnFail: false) ?? new GeneDef();
         geneDef.defName = defName;

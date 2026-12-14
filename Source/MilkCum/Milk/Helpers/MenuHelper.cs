@@ -95,7 +95,11 @@ public static class MenuHelper
                     actor.jobs.TryTakeOrderedJob(new Job(MilkCumDefOf.MilkCum_ForcedBreastfeed, pawn) { count = 1 });
                 }, actor.MilkDef()), actor, pawn);
         }
-        string suckleText = Lang.Join(ThingDefOf.Beer.ingestible.ingestCommandString.Replace("{0}", "SomeonesRoom".Translate().Replace("{PAWN_labelShort}", pawn.LabelShort).Replace("{1}", Lang.Milk)));
+        // RISK-03：Beer.ingestible 判空（其它 Mod 改动 Def 时避免 NRE）。
+        string roomName = "SomeonesRoom".Translate().Replace("{PAWN_labelShort}", pawn.LabelShort).Replace("{1}", Lang.Milk);
+        string suckleText = Lang.Join(ThingDefOf.Beer?.ingestible != null
+            ? ThingDefOf.Beer.ingestible.ingestCommandString.Replace("{0}", roomName)
+            : roomName);
         // 主动吸奶：拒挤另拦；名单可被持钥强行跳过；锁具走 CanReachBreasts
         bool keyOverride = BreastAccess.WearerHasAccessGate(pawn)
             && BreastAccess.CanReachBreasts(actor, pawn, out _);

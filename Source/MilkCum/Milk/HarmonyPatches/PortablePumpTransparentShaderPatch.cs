@@ -242,8 +242,9 @@ public static class PortablePumpDrawSync
 
         string partName = _nodeRenderPartName.GetValue(node) as string;
         bool lift = partName == "Penis" || partName == "Balls";
-        float? srcDefaultLayer = _fDefaultData != null
-            ? ((DrawData.RotationalData)_fDefaultData.GetValue(src)).layer
+        // defaultData 可能为 null（骨骼数据未就绪），对 null 拆箱为值类型会抛 NRE
+        float? srcDefaultLayer = _fDefaultData?.GetValue(src) is DrawData.RotationalData defaultData
+            ? defaultData.layer
             : null;
 
         CopyRot(_fNorth, dst, src, srcDefaultLayer, lift);

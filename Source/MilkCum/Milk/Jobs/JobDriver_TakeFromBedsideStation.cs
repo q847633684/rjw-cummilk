@@ -21,7 +21,17 @@ public class JobDriver_TakeFromBedsideStation : JobDriver
 
     bool IsEat => job.def == MilkCumDefOf.MilkCum_EatFromBedsideStation;
 
-    public override bool TryMakePreToilReservations(bool errorOnFailed) => true;
+    public override bool TryMakePreToilReservations(bool errorOnFailed)
+    {
+        // BUG-10：补上并发预约，避免多 Pawn 同时取同一站内物品。
+        Thing station = Station;
+        Thing stored = Stored;
+        if (station != null && !pawn.Reserve(station, job, 1, -1, null, errorOnFailed))
+            return false;
+        if (stored != null && !pawn.Reserve(stored, job, 1, -1, null, errorOnFailed))
+            return false;
+        return true;
+    }
 
     protected override IEnumerable<Toil> MakeNewToils()
     {

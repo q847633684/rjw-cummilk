@@ -22,11 +22,19 @@ public static class MeditationCalculator
         public int CachedFamilyCount { get; set; }
 
         public IntVec3 LastPosition { get; set; } = IntVec3.Invalid;
+
+        // OPT-04：主题加成（含全图扫描）按 tick 缓存，避免渲染帧/每 tick 重复扫描。
+        public int LastThemeBonusTick { get; set; } = -1;
+
+        public float CachedThemeBonus { get; set; } = 1f;
+
+        public LoreTheme CachedTheme { get; set; }
     }
 
     private static readonly ConditionalWeakTable<Pawn, PawnMeditationCache> _pawnCache = new ConditionalWeakTable<Pawn, PawnMeditationCache>();
 
-    public static float GetBloodlineMeditationMultiplier(Pawn pawn, bool meditationBonusesEnabled, LoreTheme currentLoreTheme)
+    /// <summary>血统冥想倍率。allowMoodlet 仅在非渲染路径（冥想 tick）为 true，避免 OnGUI 触发心情副作用。</summary>
+    public static float GetBloodlineMeditationMultiplier(Pawn pawn, bool meditationBonusesEnabled, LoreTheme currentLoreTheme, bool allowMoodlet = true)
     {
         if (!ModsConfig.RoyaltyActive || !MeetsBaseRequirements(pawn, meditationBonusesEnabled))
         {
@@ -34,9 +42,25 @@ public static class MeditationCalculator
         }
         float geneBasedMultiplier = GetGeneBasedMultiplier(pawn);
         float familyProximityBonus = GetFamilyProximityBonus(pawn);
-        float themeSpecificBonus = GetThemeSpecificBonus(pawn, currentLoreTheme);
-        TryApplyThemeMoodlet(pawn, currentLoreTheme);
+        // OPT-04：主题加成缓存（≤625 tick 复用一次全图扫描），并与心情共用同一判定结果。
+        float themeSpecificBonus = GetThemeSpecificBonusCached(pawn, currentLoreTheme);
+        if (allowMoodlet && themeSpecificBonus > 1f)
+            TryApplyThemeMoodlet(pawn, currentLoreTheme);
         return geneBasedMultiplier * familyProximityBonus * themeSpecificBonus;
+    }
+
+    /// <summary>OPT-04：主题加成按 (Pawn, tick) 缓存；同 tick 内 OnGUI/每 tick 调用只做一次全图扫描。</summary>
+    private static float GetThemeSpecificBonusCached(Pawn pawn, LoreTheme currentTheme)
+    {
+        PawnMeditationCache cache = _pawnCache.GetOrCreateValue(pawn);
+        int now = Find.TickManager.TicksGame;
+        if (now - cache.LastThemeBonusTick < 625 && cache.CachedTheme == currentTheme)
+            return cache.CachedThemeBonus;
+        float bonus = GetThemeSpecificBonus(pawn, currentTheme);
+        cache.LastThemeBonusTick = now;
+        cache.CachedTheme = currentTheme;
+        cache.CachedThemeBonus = bonus;
+        return bonus;
     }
 
     private static bool MeetsBaseRequirements(Pawn pawn, bool meditationBonusesEnabled)
@@ -257,14 +281,8 @@ public static class MeditationCalculator
 
     private static void TryApplyThemeMoodlet(Pawn pawn, LoreTheme currentTheme)
     {
-        if (!PawnHelper.CanReceiveThoughts(pawn) || currentTheme == LoreTheme.None || BloodlineUtility.HasInbredGene(pawn) || currentTheme switch
-        {
-            LoreTheme.Medieval => (HasNearbyThrone(pawn) || HasNearbyArt(pawn)) ? 1 : 0, 
-            LoreTheme.Tribal => (IsOutdoors(pawn) || HasNearbyPlants(pawn)) ? 1 : 0, 
-            LoreTheme.Dynasty => (BloodlineUtility.GetBloodlineGeneration(pawn) > 0) ? 1 : 0, 
-            LoreTheme.Biotech => HasNearbyTech(pawn) ? 1 : 0, 
-            _ => 0, 
-        } == 0)
+        // OPT-04：激活判定已由调用方（缓存后的主题加成 > 1f）完成，这里不再二次全图扫描。
+        if (!PawnHelper.CanReceiveThoughts(pawn) || currentTheme == LoreTheme.None || BloodlineUtility.HasInbredGene(pawn))
         {
             return;
         }
@@ -365,7 +383,8 @@ public static class MeditationCalculator
         {
             return "";
         }
-        float bloodlineMeditationMultiplier = GetBloodlineMeditationMultiplier(pawn, meditationBonusesEnabled, currentLoreTheme);
+        // OPT-04：OnGUI/悬停说明只读数值，不触发心情副作用。
+        float bloodlineMeditationMultiplier = GetBloodlineMeditationMultiplier(pawn, meditationBonusesEnabled, currentLoreTheme, allowMoodlet: false);
         if (Math.Abs(bloodlineMeditationMultiplier - 1f) < 0.01f)
         {
             return "";

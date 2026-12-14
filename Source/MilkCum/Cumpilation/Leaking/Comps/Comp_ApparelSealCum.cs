@@ -26,6 +26,9 @@ public class Comp_ApparelSealCum : ThingComp
     }
     public override void Notify_Unequipped(Pawn pawn)
     {
-        pawn.health.RemoveHediff(pawn.health.hediffSet.GetFirstHediffOfDef(DefOfs.Cumpilation_Sealed));
+        // BUG-03：Cumpilation_Sealed 可能已被提前移除（DevMode/其它机制），判空后再移除，避免 RemoveHediff(null) NRE。
+        Hediff sealedHediff = pawn?.health?.hediffSet?.GetFirstHediffOfDef(DefOfs.Cumpilation_Sealed);
+        if (sealedHediff != null)
+            pawn.health.RemoveHediff(sealedHediff);
     }
 }

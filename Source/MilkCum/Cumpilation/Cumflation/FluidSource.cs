@@ -16,7 +16,8 @@ public class FluidSource : IExposable
 
     public void ExposeData()
     {
-        Scribe_References.Look<Pawn>(ref this.pawn, "pawn");
+        // RISK-04：保留已销毁产主引用，读档不丢 FluidSource 关联。
+        Scribe_References.Look<Pawn>(ref this.pawn, "pawn", saveDestroyedThings: true);
         Scribe_Defs.Look<SexFluidDef>(ref this.fluid, "fluid");
         Scribe_Values.Look<float>(ref this.amount, "amount");
     }

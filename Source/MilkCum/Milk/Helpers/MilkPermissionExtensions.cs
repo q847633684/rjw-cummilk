@@ -109,7 +109,8 @@ public static class MilkPermissionExtensions
     public static bool AllowedToAutoBreastFeed(this Pawn pawn, Pawn baby)
     {
         if (!pawn.AllowedToBreastFeed(baby)) { return false; }
-        if (!baby.CompMilkCumMilkable().AllowedToBeAutoFedBy(pawn)) { return false; }
+        // RISK-03：Comp 可能不存在，判空。
+        if (baby.CompMilkCumMilkable()?.AllowedToBeAutoFedBy(pawn) != true) { return false; }
         return true;
     }
 

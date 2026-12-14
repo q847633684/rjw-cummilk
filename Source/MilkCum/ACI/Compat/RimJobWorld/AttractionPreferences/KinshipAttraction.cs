@@ -1,4 +1,4 @@
-﻿using MilkCum.ACI.Core.Mod;
+using MilkCum.ACI.Core.Mod;
 using MilkCum.ACI.Core.Utilities;
 using MilkCum.ACI.Systems;
 using MilkCum.ACI.Systems.Ideology;
@@ -78,7 +78,10 @@ public class KinshipAttraction : AttractionPreference
 
     private static float CalculateKinshipSeekingFactor(Pawn initiator, Pawn target)
     {
+        // RISK-03：PreceptHandler/Pawn 判空防御。
+        if (initiator == null || target == null) return 1f;
         var preceptHandler = ACIMod.PreceptHandler;
+        if (preceptHandler == null) return 1f;
         float rapistMultiplier = CalculateRapistMultiplier();
 
         if (preceptHandler.PawnHasPrecept(initiator, "ACI_Kin_Seeking_Favored"))
@@ -113,7 +116,7 @@ public class KinshipAttraction : AttractionPreference
         // Check for rapist meme
         MemeDef rapistMeme = DefDatabase<MemeDef>.GetNamed("Rapist", false);
         if (rapistMeme != null && playerIdeo.HasMeme(rapistMeme))
-            return 1f;
+            return 1.25f; // BUG-10：强奸理念视为「可接受」同级；不再提前返回导致跳过 precept 检查。
 
         // Shouldn't be necessary, but check for rapist precept
         PreceptDef rapeAccepted = DefDatabase<PreceptDef>.GetNamed("Rape_Acceptable", false);
@@ -124,12 +127,12 @@ public class KinshipAttraction : AttractionPreference
         {
             if (rapeAccepted != null && precepts[i].def == rapeAccepted)
             {
-                return 1.5f;
+                return 1.25f; // BUG-10：可接受 < 光荣，修正倍率倒置。
             }
 
             if (rapeHonorable != null && precepts[i].def == rapeHonorable)
             {
-                return 1.25f;
+                return 1.5f;
             }
         }
         return 1f;

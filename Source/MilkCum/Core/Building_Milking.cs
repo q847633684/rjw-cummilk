@@ -66,14 +66,16 @@ public class Building_Milking : Building_Storage
     public float SpeedOffset()
     {
         if (!IsPoweredOrManual) return 0f;
-        float bas = this.def.equippedStatOffsets?.GetStatOffsetFromList(StatDefOf.AnimalGatherSpeed) ?? 0f;
+        // BUG-11：原读 equippedStatOffsets（仅装备生效字段）；已迁移至 statBases。
+        float bas = this.def.statBases?.GetStatValueFromList(StatDefOf.AnimalGatherSpeed, 0f) ?? 0f;
         return bas * ModeSpeedMult();
     }
 
     public float YieldOffset()
     {
         if (!IsPoweredOrManual) return 0f;
-        float bas = this.def.equippedStatOffsets?.GetStatOffsetFromList(StatDefOf.AnimalGatherYield) ?? 0f;
+        // BUG-11：原读 equippedStatOffsets；已迁移至 statBases。
+        float bas = this.def.statBases?.GetStatValueFromList(StatDefOf.AnimalGatherYield, 0f) ?? 0f;
         return bas * ModeYieldMult();
     }
 

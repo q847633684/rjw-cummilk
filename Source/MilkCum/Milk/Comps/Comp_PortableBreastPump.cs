@@ -183,8 +183,7 @@ public class Comp_PortableBreastPump : ThingComp
             buf -= 1f;
             if (buf < 0f) buf = 0f;
             TryEmitOneUnit(wearer, sideKey);
-            LactationPhysiologyHelper.NotifyGatherIntensity(
-                wearer.CompMilkCumMilkable(), MilkingIntensityMode.Gentle, 1f);
+            // BUG-09：CompTickRare 已按真实排空比调用 NotifyGatherIntensity，此处每瓶 1f 为双重计次，已移除。
         }
         if (buf <= 1e-4f)
         {

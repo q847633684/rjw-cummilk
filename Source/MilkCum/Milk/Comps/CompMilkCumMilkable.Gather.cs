@@ -380,6 +380,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (!Active)
         {
             Log.Error(string.Concat(doer, " gathered body resources while not Active: ", parent));
+            return; // BUG-09：报错后早退，不再继续扣池与结算。
         }
         Pawn pawn = parent as Pawn;
         float available = Mathf.Min(fResourceAmount, TotalPoolEquivalent());

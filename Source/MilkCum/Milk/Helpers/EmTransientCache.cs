@@ -41,6 +41,7 @@ public static class EmTransientCache
         FilthProducerRegistry.Clear();
         Alert_FluidMultiplier.Culprits.Clear();
         PawnColumnWorker_ProducerRestrictions.ClearTransientCaches();
+        PawnColumnWorker_MilkType.ClearTransientCaches();
         ListerAsync.ClearTransientCaches();
         FuckMachineRegistry.ClearTransientCaches();
     }

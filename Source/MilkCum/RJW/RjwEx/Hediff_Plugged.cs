@@ -1,4 +1,5 @@
 using System.Linq;
+using UnityEngine;
 using Verse;
 using rjw;
 
@@ -19,7 +20,8 @@ public class Plugged : HediffWithComps
 
         float diff = 0.01f * index;
         anusHd.Severity += diff;
-        Severity -= diff;
+        // BUG-10：塞子严重度下限钳到 0.05，避免 0 严重度残留。
+        Severity = Mathf.Max(0.05f, Severity - diff);
     }
 
     Hediff GetAnus()

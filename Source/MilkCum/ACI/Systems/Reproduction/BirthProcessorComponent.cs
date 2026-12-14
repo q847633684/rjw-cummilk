@@ -71,6 +71,7 @@ public class BirthProcessorComponent : GameComponent
         {
             BirthManager birthManager = ACIMod.BirthManager;
             ACIModSettings settings = ACIMod.Settings;
+            if (birthManager == null || settings == null) return; // RISK-06：判空防御。
             birthManager.ProcessBabyGenes(pawn, mother, father, settings.enableBirthNotifications, settings.enableMoodThoughts);
         }
     }

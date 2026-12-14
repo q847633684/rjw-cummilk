@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Patch>
-	<Operation Class="PatchOperationAdd">
-		<xpath>Defs/ThingDef[defName="InsectJelly"]/ingestible</xpath>
-		<value>
+	<!-- BUG-11: guarded add; only insert outcomeDoers if the target does not already have it -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="InsectJelly"]/ingestible/outcomeDoers</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="InsectJelly"]/ingestible</xpath>
+			<value>
             <outcomeDoers>
-				<li Class="Cumpilation.Reactions.IngestionOutcomeDoer_RecordEatenFluid">
-					<fluid>InsectSpunk</fluid>
-					<unitAmount>2</unitAmount>
-				</li>
-			</outcomeDoers>
-		</value>
+					<li Class="Cumpilation.Reactions.IngestionOutcomeDoer_RecordEatenFluid">
+						<fluid>InsectSpunk</fluid>
+						<unitAmount>2</unitAmount>
+					</li>
+				</outcomeDoers>
+			</value>
+		</nomatch>
 	</Operation>
 
 </Patch>

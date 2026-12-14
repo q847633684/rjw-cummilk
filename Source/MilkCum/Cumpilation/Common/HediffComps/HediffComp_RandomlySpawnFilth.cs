@@ -24,16 +24,16 @@ public class HediffComp_RandomlySpawnFilth : HediffComp
         if (parent.pawn == null || parent.pawn.Map == null) return;
         if (!parent.pawn.IsHashIntervalTick(Props.ticksBetweenCheck,delta)) return;
 
-        if (parent.def.stages.Count > 0 || Props.onlyAtStagesHigherThan > 0)
+        // RISK-03：stages 可能为 null；随机数改用 Verse.Rand。
+        if ((parent.def.stages?.Count ?? 0) > 0 || Props.onlyAtStagesHigherThan > 0)
             if (parent.CurStageIndex <= Props.onlyAtStagesHigherThan)
                 return;
 
-        var rand = new Random();
         foreach (var sexPart in Props.GetSexPartHediffs(parent.pawn))
         {
             float chance = Props.chanceToSpawn * (Props.chanceBasedOnSeverity ? parent.Severity : 1.0f);
 
-            if (rand.NextDouble() < chance 
+            if (Rand.Value < chance 
                 && sexPart.GetPartComp().Fluid != null 
                 && sexPart.GetPartComp().Fluid.filth != null)
             {

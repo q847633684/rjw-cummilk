@@ -134,10 +134,19 @@ public class Widget_MilkableTable
             }
             else
             {
+                // OPT-01：视口裁剪，只绘制可见行。
+                float cullTop = scrollPosition.y - UNIT_SIZE;
+                float cullBottom = scrollPosition.y + scrollOut.height + UNIT_SIZE;
                 float y = 0f;
                 int i = 0;
                 foreach (ThingDef pawnDef in list)
                 {
+                    if (y + UNIT_SIZE < cullTop || y > cullBottom)
+                    {
+                        y += UNIT_SIZE;
+                        i++;
+                        continue;
+                    }
                     if (!namesToProducts.TryGetValue(pawnDef.defName, out RaceMilkType product))
                     {
                         product = MilkCumSettings.GetDefaultMilkProduct(pawnDef);

@@ -14,6 +14,9 @@ public class HediffComp_LeakCum : HediffComp
 {
     private HediffCompProperties_LeakCum Props => (HediffCompProperties_LeakCum)props;
     private float amountLeaked = 0f;
+    // OPT-04：60Hz CompPostTick 不再每 tick 拉 RJW 部位列表；松紧度每 250 tick 刷新一次。
+    private float _cachedLooseness;
+    private int _loosenessTick = -1;
 
     public override void CompPostTick(ref float severityAdjustment)
     {
@@ -46,6 +49,10 @@ public class HediffComp_LeakCum : HediffComp
 
     private float GetAverageLooseness()
     {
+        int now = Find.TickManager.TicksGame;
+        if (_loosenessTick >= 0 && now - _loosenessTick < 250)
+            return _cachedLooseness;
+        _loosenessTick = now;
         float num = 0f;
         int count = 1;
         foreach (var part in rjw.Genital_Helper.get_AllPartsHediffList(parent.pawn))
@@ -56,7 +63,8 @@ public class HediffComp_LeakCum : HediffComp
                 count++;
             }
         }
-        return num / count;
+        _cachedLooseness = num / count;
+        return _cachedLooseness;
     }
 
     private void DropCumFilth()

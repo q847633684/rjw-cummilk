@@ -48,14 +48,13 @@
             <texPath>Things/Building/Production/MilkingPump</texPath>
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
-        <statBases>
-            <WorkToBuild>50</WorkToBuild>
-        </statBases>
-        <equippedStatOffsets>
-            <AnimalGatherYield>0.25</AnimalGatherYield>
-            <AnimalGatherSpeed>0.25</AnimalGatherSpeed>
-        </equippedStatOffsets>
-        <costList>
+		<statBases>
+			<WorkToBuild>50</WorkToBuild>
+			<!-- BUG-11：原在 equippedStatOffsets（仅装备生效），迁移至 statBases；由 Building_Milking.SpeedOffset/YieldOffset 直接读取。 -->
+			<AnimalGatherYield>0.25</AnimalGatherYield>
+			<AnimalGatherSpeed>0.25</AnimalGatherSpeed>
+		</statBases>
+		<costList>
             <Steel>20</Steel>
         </costList>
         <researchPrerequisites>
@@ -70,14 +69,13 @@
             <texPath>Things/Building/Production/MilkingPumpElectric</texPath>
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
-        <statBases>
-            <WorkToBuild>100</WorkToBuild>
-        </statBases>
-        <equippedStatOffsets>
-            <AnimalGatherYield>1</AnimalGatherYield>
-            <AnimalGatherSpeed>1</AnimalGatherSpeed>
-        </equippedStatOffsets>
-        <comps>
+		<statBases>
+			<WorkToBuild>100</WorkToBuild>
+			<!-- BUG-11：同 MilkCum_MilkingPump，迁移至 statBases。 -->
+			<AnimalGatherYield>1</AnimalGatherYield>
+			<AnimalGatherSpeed>1</AnimalGatherSpeed>
+		</statBases>
+		<comps>
             <li Class="CompProperties_Power">
                 <compClass>CompPowerTrader</compClass>
                 <shortCircuitInRain>false</shortCircuitInRain>

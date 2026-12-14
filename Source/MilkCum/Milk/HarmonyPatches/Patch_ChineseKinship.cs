@@ -22,6 +22,9 @@ public static class Patch_ChineseKinship_GetRelationsString
     static MethodBase TargetMethod() =>
         AccessTools.Method(typeof(SocialCardUtility), "GetRelationsString");
 
+    /// <summary>目标方法不存在（未来版本改名）时静默跳过补丁。</summary>
+    static bool Prepare() => TargetMethod() != null;
+
     /// <summary>中式精细称谓；无论语言均附加乳母/乳兄弟姐妹标签。</summary>
     public static void Postfix(object entry, Pawn selPawnForSocialInfo, ref string __result)
     {

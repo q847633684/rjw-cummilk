@@ -58,12 +58,15 @@ public static class Patch_OnOrgasm_SpawnHediffs_And_ChangeSeverityOfHediffs
             if (pawn.health.hediffSet.HasHediff(hediffDef)) continue;
 
             HediffDefModExtension_SpawnOnOrgasm spawnExt = hediffDef.GetModExtension<HediffDefModExtension_SpawnOnOrgasm>();
-            if (spawnExt != null && spawnExt.IsValidPawn(pawn) && spawnExt.GetSexPartHediffs(pawn).Count() > 0)
+            List<ISexPartHediff> sexParts = spawnExt?.GetSexPartHediffs(pawn)?.ToList();
+            if (spawnExt != null && spawnExt.IsValidPawn(pawn) && sexParts != null && sexParts.Count > 0)
             {
                 // Otherwise: Spawn the Hediff with Severity 0
                 Hediff spawned = pawn.health.AddHediff(hediffDef, bodyPartRecord);
                 spawned.Severity = 0;
-                ModLog.Debug($"Spawned {spawned.def.defName} on {pawn} because of orgasm. {pawn} was valid because of Part(s): {spawnExt.GetSexPartHediffs(pawn).Select(hed => hed.Def.defName).Cast<String>().Join()}");
+                // BUG-13：调试串只在开关打开时计算，避免无条件 LINQ/字符串分配。
+                if (Settings.EnableCumpilationDebugLogging)
+                    ModLog.Debug($"Spawned {spawned.def.defName} on {pawn} because of orgasm. {pawn} was valid because of Part(s): {sexParts.Select(hed => hed.Def.defName).Cast<string>().Join()}");
             }
         }
 
@@ -72,9 +75,9 @@ public static class Patch_OnOrgasm_SpawnHediffs_And_ChangeSeverityOfHediffs
         // Second: Increase all Relevant Hediffs
         foreach (Hediff hediff in pawn.health.hediffSet.hediffs)
         {
-            if (hediff != null && hediff.TryGetComp<HediffComp_ChangeSeverityOnOrgasm>() != null)
+            var comp = hediff?.TryGetComp<HediffComp_ChangeSeverityOnOrgasm>();
+            if (hediff != null && comp != null)
             {
-                var comp = hediff.TryGetComp<HediffComp_ChangeSeverityOnOrgasm>();
                 hediff.Severity += comp.Props.severityChange;
 
                 ModLog.Debug($"Changed Severity for  {hediff.def.defName} on {pawn} by {comp.Props.severityChange} because of orgasm.");
