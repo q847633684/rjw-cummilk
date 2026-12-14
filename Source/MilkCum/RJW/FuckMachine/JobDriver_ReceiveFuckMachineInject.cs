@@ -120,7 +120,6 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
 
     void TickInject(Building_FuckMachine fm, FuckMachineProps props)
     {
-        pawn.GetCompRJW()?.drawNude = true;
         ticksElapsed++;
 
         if (pawn.IsHashIntervalTick(InjectInterval) && CanKeepWorking(fm))

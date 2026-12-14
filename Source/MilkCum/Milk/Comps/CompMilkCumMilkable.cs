@@ -359,6 +359,8 @@ public partial class CompMilkCumMilkable : CompMilkable
             visualForcedBreastIds ??= new HashSet<int>();
             visualLastAppliedDelta ??= new Dictionary<int, float>();
             mastitisInflamedSides ??= new HashSet<string>();
+            // RISK-03：负临时 ID 是运行期位置编号，跨档无效，读档即剔除（视觉涨乳拥有标记只认正 loadID）。
+            visualForcedBreastIds.RemoveWhere(id => id < 0);
             // 胸部 Hediff 读档顺序不保证：有字典水位时再汇总；条目暂空则保留已 scribe 的 left/right
             SyncLeftRightFromBreastFullness();
         }

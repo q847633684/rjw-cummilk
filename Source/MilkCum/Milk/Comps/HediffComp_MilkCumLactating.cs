@@ -441,14 +441,22 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
         return flow * MilkNutrition.PerPoolUnit(Pawn) * MilkCumSettings.nutritionToEnergyFactor;
     }
 
+    // OPT-01：悬停文案按 tick 快照缓存，同 tick 内重复查询（每帧渲染）直接复用。
+    int _tipCacheTick = -1;
+    string _tipCache;
+
     public override string CompTipStringExtra
     {
         get
         {
+            int now = Find.TickManager != null ? Find.TickManager.TicksGame : -1;
+            if (now == _tipCacheTick)
+                return _tipCache ?? base.CompTipStringExtra;
+            _tipCacheTick = now;
             try
             {
             if (!Pawn.IsMilkable())
-                return base.CompTipStringExtra;
+                return _tipCache = base.CompTipStringExtra;
             var lines = new List<string>();
             float maxF = Mathf.Max(0.01f, CompMilkCumMilkable?.maxFullness ?? 1f);
             float totalMilk = CompMilkCumMilkable != null ? CompMilkCumMilkable.Fullness : Charge;
@@ -629,12 +637,12 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
                 lines.Add(riskBlock);
             }
 
-            return lines.Count > 0 ? string.Join("\n", lines) : base.CompTipStringExtra;
+            return _tipCache = lines.Count > 0 ? string.Join("\n", lines) : base.CompTipStringExtra;
             }
             catch (Exception ex)
             {
                 Log.Warning($"[MilkCum] HediffWithComps_MilkCumLactating.CompTipStringExtra: {ex.Message}");
-                return base.CompTipStringExtra;
+                return _tipCache = base.CompTipStringExtra;
             }
         }
     }

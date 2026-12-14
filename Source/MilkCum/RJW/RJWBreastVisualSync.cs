@@ -70,6 +70,10 @@ public static class RJWBreastVisualSync
 
             var trait = RJWBreastTypeProfile.Get(h.def);
             int id = BreastForceId(h, i);
+            // RISK-03 残余：未注册 loadID（<0）的 Hediff 不做视觉强制同步——
+            // 负临时 ID 是位置编号，入档后跨档/列表顺序变化会漂移导致 UnforceSize 失效。
+            if (h.loadID < 0)
+                continue;
 
             if (trait.ExcludeFromMilkPool)
             {

@@ -18,9 +18,31 @@ public static class BreastPoolTooltipHelper
     private const float ModEps = 0.02f;
     /// <summary>悬停复用，避免同一次提示多次新建池条目列表。</summary>
     static readonly List<BreastPoolEntry> TooltipPoolScratch = new();
+    // OPT-01：按 (Pawn, 键, tick) 快照缓存，悬停帧内复用（侧/对两条独立缓存）。
+    static Pawn _sideCachePawn;
+    static string _sideCacheKey;
+    static int _sideCacheTick = -1;
+    static string _sideCacheResult;
+    static Pawn _pairCachePawn;
+    static string _pairCacheKey;
+    static int _pairCacheTick = -1;
+    static string _pairCacheResult;
 
     /// <summary>侧状态 Hediff 悬停：仅本侧奶量/流速/修正（不含对侧与对总览）。</summary>
     public static string BuildBreastSideTip(Pawn pawn, Hediff_MilkCumBreastSide side)
+    {
+        int now = Find.TickManager != null ? Find.TickManager.TicksGame : -1;
+        string key = side?.sideKey;
+        if (pawn == _sideCachePawn && key == _sideCacheKey && now == _sideCacheTick)
+            return _sideCacheResult;
+        _sideCachePawn = pawn;
+        _sideCacheKey = key;
+        _sideCacheTick = now;
+        _sideCacheResult = BuildBreastSideTipInner(pawn, side);
+        return _sideCacheResult;
+    }
+
+    static string BuildBreastSideTipInner(Pawn pawn, Hediff_MilkCumBreastSide side)
     {
         if (pawn == null || side == null || string.IsNullOrEmpty(side.sideKey)) return null;
         if (!pawn.IsLactating()) return "MilkCum.BreastSideTipNotLactating".Translate();
@@ -91,6 +113,18 @@ public static class BreastPoolTooltipHelper
 
     /// <summary>构建一对乳房的 tooltip 块。sectionLabel 保留兼容，正文不再重复标题。</summary>
     public static string BuildBreastPairBlock(string sectionLabel, List<(string key, float fullness, float capacity, bool isLeft)> entries, string poolKey, Pawn pawn)
+    {
+        int now = Find.TickManager != null ? Find.TickManager.TicksGame : -1;
+        if (pawn == _pairCachePawn && poolKey == _pairCacheKey && now == _pairCacheTick)
+            return _pairCacheResult;
+        _pairCachePawn = pawn;
+        _pairCacheKey = poolKey;
+        _pairCacheTick = now;
+        _pairCacheResult = BuildBreastPairBlockInner(sectionLabel, entries, poolKey, pawn);
+        return _pairCacheResult;
+    }
+
+    static string BuildBreastPairBlockInner(string sectionLabel, List<(string key, float fullness, float capacity, bool isLeft)> entries, string poolKey, Pawn pawn)
     {
         _ = sectionLabel;
         if ((entries?.Count ?? 0) == 0 || string.IsNullOrEmpty(poolKey) || pawn == null) return "";

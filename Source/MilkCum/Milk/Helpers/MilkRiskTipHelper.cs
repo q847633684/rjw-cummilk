@@ -47,7 +47,24 @@ public static class MilkRiskTipHelper
         return Mathf.Clamp01(r);
     }
 
+    static Pawn _riskCachePawn;
+    static int _riskCacheTick = -1;
+    static string _riskCacheResult;
+
+    /// <summary>OPT-01：按 (Pawn, tick) 快照缓存，悬停帧内复用。</summary>
     public static string BuildRiskTipBlock(Pawn pawn)
+    {
+        if (pawn == null) return null;
+        int now = Find.TickManager != null ? Find.TickManager.TicksGame : -1;
+        if (pawn == _riskCachePawn && now == _riskCacheTick)
+            return _riskCacheResult;
+        _riskCachePawn = pawn;
+        _riskCacheTick = now;
+        _riskCacheResult = BuildRiskTipBlockInner(pawn);
+        return _riskCacheResult;
+    }
+
+    static string BuildRiskTipBlockInner(Pawn pawn)
     {
         if (pawn == null || !MilkCumSettings.allowMastitis || !pawn.IsLactating())
             return null;

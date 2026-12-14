@@ -30,12 +30,16 @@ public class StatPart_MilkCumProductValue : StatPart
     public override string ExplanationPart(StatRequest req)
     {
         if (req.Thing?.TryGetComp<CompShowProducer>() is not CompShowProducer show) return null;
-        var parts = new List<string>(2);
+        var parts = new List<string>(3);
         if (MilkCumSettings.enableMilkQuality && show.milkQuality >= 0f)
             parts.Add("MilkCum.MarketValueQualityPart".Translate(
                 (0.5f + 0.5f * Mathf.Clamp01(show.milkQuality)).ToStringPercent()));
         if (show.flavorOrigin == MilkFlavorOrigin.Alien)
             parts.Add("MilkCum.MarketValueAlienPart".Translate());
+        // P3：名人溢价与 TransformValue 对齐展示，信息卡明细与实际市价一致。
+        float celebMult = EcoSocialHelper.GetCelebrityMarketMult(req.Thing);
+        if (Mathf.Abs(celebMult - 1f) > 0.001f)
+            parts.Add("MilkCum.MarketValueCelebrityPart".Translate(celebMult.ToStringPercent()));
         if (parts.Count == 0) return null;
         return string.Join(", ", parts);
     }

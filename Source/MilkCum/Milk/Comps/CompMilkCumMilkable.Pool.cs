@@ -557,7 +557,8 @@ public partial class CompMilkCumMilkable : CompMilkable
         float hungerFactor = PawnUtility.BodyResourceGrowthSpeed(Pawn);
         float drive = MilkCum.Milk.Data.LactationHormoneMath.Drive(severity);
         // Conditions 仅按侧乘算（GetConditionsForSide），勿再乘全局 GetMilkFlowMultiplierFromConditions，否则乳腺炎惩罚会平方且拖累健康侧
-        LactationPhysiologyHelper.Tick(this, deltaTicks);
+        // OPT-02：透传本步已取的乳池条目，60-tick 链不再重复分配。
+        LactationPhysiologyHelper.Tick(this, deltaTicks, entries);
         float basePerDay = drive * Mathf.Max(0f, hungerFactor)
             * Pawn.GetMilkFlowMultiplierFromGenes()
             * MenstruationCompat.GetFlowMultiplier(Pawn)
@@ -957,8 +958,8 @@ public partial class CompMilkCumMilkable : CompMilkable
         float factor = target / total;
         if (breastFullness != null)
         {
-            var keys = breastFullness.Keys.ToList();
-            foreach (var k in keys)
+            // OPT-05：遍历 Keys 直接改值（无结构变更，枚举合法），免 ToList 分配。
+            foreach (var k in breastFullness.Keys)
                 breastFullness[k] = Mathf.Max(0f, breastFullness[k] * factor);
         }
         leftFullness *= factor;

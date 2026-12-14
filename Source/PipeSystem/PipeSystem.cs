@@ -54,10 +54,20 @@ internal static class ApplyPatches
             {
                 if (things[i] is not ThingWithComps twc) continue;
                 PipeNet net = twc.GetPipeNetForThing(thing.def);
-                if (net == null || net.AvailableCapacity < thing.stackCount) continue;
-                net.DistributeAmongStorage(thing.stackCount);
-                thing.Destroy();
-                return true;
+                if (net == null) continue;
+                // BUG-10 残余：管网余量不足时按可容纳量部分入管（与 PlaceMilkThing 同口径），
+                // 剩余堆叠交还调用方走站内储存/落地，不再整堆掉地上。
+                int offer = Mathf.Min(thing.stackCount, Mathf.Max(0, Mathf.FloorToInt(net.AvailableCapacity + 1e-4f)));
+                if (offer <= 0) continue;
+                net.DistributeAmongStorage(offer, out float stored);
+                int taken = Mathf.Clamp(Mathf.FloorToInt(stored + 1e-4f), 0, offer);
+                thing.stackCount -= taken;
+                if (thing.stackCount <= 0)
+                {
+                    thing.Destroy(DestroyMode.Vanish);
+                    return true;
+                }
+                return false;
             }
         }
         return false;

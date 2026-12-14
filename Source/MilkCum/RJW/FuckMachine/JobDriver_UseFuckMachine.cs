@@ -128,7 +128,6 @@ public class JobDriver_UseFuckMachine : JobDriver
 
     void TickSession(Building_FuckMachine fm, FuckMachineProps props)
     {
-        pawn.GetCompRJW()?.drawNude = true;
         ticksElapsed++;
 
         if (pawn.IsHashIntervalTick(ticksBetweenHearts))

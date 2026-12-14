@@ -693,6 +693,7 @@
     <MilkCum.Holokey.TakeOff>Take off Holokey</MilkCum.Holokey.TakeOff>
     <MilkCum.MarketValueQualityPart>milk quality: ×{0}</MilkCum.MarketValueQualityPart>
     <MilkCum.MarketValueAlienPart>alien flavor: ×1.15</MilkCum.MarketValueAlienPart>
+    <MilkCum.MarketValueCelebrityPart>celebrity producer: ×{0}</MilkCum.MarketValueCelebrityPart>
     <MilkCum.FM.AutoInjectToggle>Allow auto-inject</MilkCum.FM.AutoInjectToggle>
     <MilkCum.FM.AutoInjectToggleDesc>When on, colonists who may receive allowed tank bottles can auto-sit for injection (same AI gate as riding).</MilkCum.FM.AutoInjectToggleDesc>
     <MilkCum.FM.AutoInjectOn>Auto-inject: on</MilkCum.FM.AutoInjectOn>

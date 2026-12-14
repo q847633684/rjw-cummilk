@@ -14,6 +14,9 @@ namespace MilkCum.Milk.Jobs;
 public class JobDriver_MilkCumMilk : JobDriver_Milk
 {
     private float gatherProgress;
+    // OPT-05：AnimalGatherSpeed 每 120 tick 刷新一次，避免 tickAction 每 tick 查属性链。
+    private float gatherSpeedCache;
+    private int gatherSpeedTick = -1;
     /// <summary>按容量量化：本次挤奶所需工作量，由 MilkAmount 与池满度计算。</summary>
     private float workTotal = 400f;
     private Sustainer milkSustainer;
@@ -128,7 +131,13 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
                 actor.jobs.EndCurrentJob(JobCondition.Incompletable);
                 return;
             }
-            gatherProgress += actor.GetStatValue(StatDefOf.AnimalGatherSpeed) + (MilkBuilding?.SpeedOffset() ?? 0f);
+            int now = Find.TickManager.TicksGame;
+            if (now / 120 != gatherSpeedTick)
+            {
+                gatherSpeedTick = now / 120;
+                gatherSpeedCache = actor.GetStatValue(StatDefOf.AnimalGatherSpeed);
+            }
+            gatherProgress += gatherSpeedCache + (MilkBuilding?.SpeedOffset() ?? 0f);
             if (!(gatherProgress >= workTotal))
             {
                 if (MilkBuilding != null)

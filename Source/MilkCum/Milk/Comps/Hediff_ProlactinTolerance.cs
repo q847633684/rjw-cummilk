@@ -10,6 +10,9 @@ public class Hediff_ProlactinTolerance : HediffWithComps
     /// <summary>安全悬停文案（供本模调用；不覆盖基类不可隐藏成员）。</summary>
     public string TipStringSafe => GetTipStringSafe();
 
+    /// <summary>RISK-03 残余：接管健康页悬停文案，避免原版 DrugEffectFactor 类 Comp 的 CompTipStringExtra 抛「Error getting tip text」。</summary>
+    public override string TipStringExtra => GetTipStringSafe();
+
     private string GetTipStringSafe()
     {
         try

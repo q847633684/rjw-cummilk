@@ -256,14 +256,15 @@ public static class LactationPhysiologyHelper
     }
 
     /// <summary>每池更新步进调用（约 60 tick）。</summary>
-    public static void Tick(CompMilkCumMilkable milk, int deltaTicks)
+    /// <param name="entries">OPT-02：调用方已取的乳池条目透传，避免 60-tick 链内重复 GetBreastPoolEntries() 分配；传 null 时按需回退。</param>
+    public static void Tick(CompMilkCumMilkable milk, int deltaTicks, IReadOnlyList<BreastPoolEntry> entries = null)
     {
         if (milk?.parent is not Pawn p || deltaTicks <= 0) return;
         float days = deltaTicks / 60000f;
-        UpdateStress(milk, p, days);
-        UpdateWeaningAndEngorge(milk, p, days);
+        UpdateStress(milk, p, days, entries);
+        UpdateWeaningAndEngorge(milk, p, days, entries);
         if (MilkCumSettings.enableCumMilkPhysiologyLoop)
-            TickHighPressureLust(milk, p, days);
+            TickHighPressureLust(milk, p, days, entries);
     }
 
     public static void NotifyGatherIntensity(CompMilkCumMilkable milk, MilkingIntensityMode mode, float drainedRatio)
@@ -316,7 +317,7 @@ public static class LactationPhysiologyHelper
     /// <summary>清掉当前会话扣量。新代码走 BeginSessionDrain 或 EndSessionDrain。</summary>
     public static void ClearSessionDrain(CompMilkCumMilkable milk) => milk?.sessionDrainAmounts?.Clear();
 
-    static void UpdateStress(CompMilkCumMilkable milk, Pawn p, float days)
+    static void UpdateStress(CompMilkCumMilkable milk, Pawn p, float days, IReadOnlyList<BreastPoolEntry> entries)
     {
         bool stressed = false;
         if (p.Drafted && p.IsFighting()) stressed = true;
@@ -342,13 +343,13 @@ public static class LactationPhysiologyHelper
             if (MilkCumSettings.enableLetdownReflex)
             {
                 var lact = p.LactatingHediffComp();
-                var entries = p.GetBreastPoolEntries();
-                if (lact != null && entries != null && entries.Count > 0)
+                var es = entries ?? p.GetBreastPoolEntries();
+                if (lact != null && es != null && es.Count > 0)
                 {
                     float sumR = 0f;
-                    for (int i = 0; i < entries.Count; i++)
-                        sumR += lact.GetLetdownReflexForSide(entries[i].Key);
-                    if (sumR / entries.Count >= 0.6f)
+                    for (int i = 0; i < es.Count; i++)
+                        sumR += lact.GetLetdownReflexForSide(es[i].Key);
+                    if (sumR / es.Count >= 0.6f)
                         decay += 0.4f;
                 }
             }
@@ -356,9 +357,9 @@ public static class LactationPhysiologyHelper
         }
     }
 
-    static void UpdateWeaningAndEngorge(CompMilkCumMilkable milk, Pawn p, float days)
+    static void UpdateWeaningAndEngorge(CompMilkCumMilkable milk, Pawn p, float days, IReadOnlyList<BreastPoolEntry> entries)
     {
-        var entries = p.GetBreastPoolEntries();
+        entries ??= p.GetBreastPoolEntries();
         if (entries == null || entries.Count == 0) return;
         float adaptMult = milk.GetAdaptationCapacityMultiplier();
         bool binding = TissueAdaptationExternalMods.WearingBreastBinding(p);
@@ -418,7 +419,7 @@ public static class LactationPhysiologyHelper
         milk.RefreshAverageWeaning(entries);
     }
 
-    static void TickHighPressureLust(CompMilkCumMilkable milk, Pawn p, float days)
+    static void TickHighPressureLust(CompMilkCumMilkable milk, Pawn p, float days, IReadOnlyList<BreastPoolEntry> entries)
     {
         // 胀满 → 加剧发情（降低 Need_Sex）；与哺乳满足（+）分开
         if (!MilkCumSettings.rjwLustFromNursingEnabled) return;
@@ -426,7 +427,7 @@ public static class LactationPhysiologyHelper
         float pFill = milk.Fullness / stretch;
         float decayPerDay = LactationPhysiologyMath.HighPressureLustDecayPerDay(pFill);
         if (decayPerDay <= 0f) return;
-        float lustMult = MilkCum.RJW.RJWBreastTypeProfile.AggregateLustCatalystMult(p.GetBreastPoolEntries());
+        float lustMult = MilkCum.RJW.RJWBreastTypeProfile.AggregateLustCatalystMult(entries ?? p.GetBreastPoolEntries());
         RJWLustIntegration.AddSexNeed(p, -decayPerDay * days * Mathf.Max(0f, lustMult));
     }
 
