@@ -1,6 +1,5 @@
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
-using MilkCum.Milk.HarmonyPatches;
 using RimWorld;
 using Verse;
 

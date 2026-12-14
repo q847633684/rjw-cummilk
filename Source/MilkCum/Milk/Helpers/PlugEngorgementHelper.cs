@@ -66,7 +66,8 @@ public static class PlugEngorgementHelper
         }
         if (h == null)
             h = pawn.health.AddHediff(MilkCumDefOf.MilkCum_PlugEngorged);
-        h.Severity = p >= 0.8f ? 1f : 0f;
+        // 0.5 = 轻档（stage0，minSeverity 0）；1 = 重档（stage1，minSeverity 0.8）。勿写 0（可能被引擎按零严重度清除）。
+        h.Severity = p >= 0.8f ? 1f : 0.5f;
     }
 
     /// <summary>性爱撑大泄压幅度倍率（塞着高压时略放大本次抽撑大余量）。</summary>

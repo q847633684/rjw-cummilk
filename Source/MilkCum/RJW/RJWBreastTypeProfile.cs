@@ -63,8 +63,11 @@ public static class RJWBreastTypeProfile
     {
         if (def == null) return BreastTraitProfile.Natural;
         if (ByDef.TryGetValue(def, out var cached)) return cached;
+        // OPT-07：扩展按字段可空覆盖内建/关键字结果（未写字段继承）。
+        BreastTraitProfile profile = GetByDefName(def.defName);
         var ext = def.GetModExtension<MilkCumBreastTraitExtension>();
-        BreastTraitProfile profile = ext != null ? ext.ToProfile() : GetByDefName(def.defName);
+        if (ext != null)
+            profile = ext.ApplyTo(profile);
         ByDef[def] = profile;
         return profile;
     }

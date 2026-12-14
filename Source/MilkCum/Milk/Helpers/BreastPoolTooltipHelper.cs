@@ -9,7 +9,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace MilkCum.Milk.HarmonyPatches;
+namespace MilkCum.Milk.Helpers;
 
 /// <summary>健康页乳房悬停：对总览 / 单侧明细 / DevMode 乘数。</summary>
 public static class BreastPoolTooltipHelper

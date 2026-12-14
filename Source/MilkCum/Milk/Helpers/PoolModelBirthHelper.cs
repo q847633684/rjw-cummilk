@@ -4,7 +4,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace MilkCum.Milk.HarmonyPatches;
+namespace MilkCum.Milk.Helpers;
 
 /// <summary>分娩时给 Lactating 写入或叠加分娩回乳储备，并把 Severity 至少抬到 0.5。</summary>
 internal static class PoolModelBirthHelper

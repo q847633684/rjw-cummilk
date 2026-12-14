@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using Cumpilation.Bukkake;
 using Cumpilation.Cumflation;
 using Cumpilation.Leaking;
@@ -18,7 +17,7 @@ namespace MilkCum.Compat;
 /// 可选联动：Dubs Bad Hygiene。乳腺炎/炎症的「卫生」可读 DBH Hygiene Need，否则用房间清洁度。
 /// 见 记忆库/兼容.md。
 /// </summary>
-public static class DubsBadHygieneCompat
+public static partial class DubsBadHygieneCompat
 {
     public enum HygieneDataSource
     {
@@ -41,12 +40,6 @@ public static class DubsBadHygieneCompat
     private static readonly Dictionary<int, float> _lastBladderPct = new();
     private static readonly Dictionary<int, float> _lastHygienePct = new();
     private static readonly Dictionary<int, int> _lastHygienePenaltyTick = new();
-
-    private static Type _cachedCompPipeType;
-    private static PropertyInfo _cachedPipeNetProp;
-    private static FieldInfo _cachedPipeNetField;
-    private static MethodInfo _cachedPushSewageMethod;
-    private static bool _sewageReflectionResolved;
 
     internal static void ClearTransientCaches()
     {
@@ -174,20 +167,6 @@ public static class DubsBadHygieneCompat
         return risk;
     }
 
-    static bool RoomHasHotSpring(Room room)
-    {
-        if (room?.ContainedAndAdjacentThings == null) return false;
-        foreach (Thing t in room.ContainedAndAdjacentThings)
-        {
-            string n = t?.def?.defName;
-            if (n == null) continue;
-            if (n.IndexOf("HotSpring", System.StringComparison.OrdinalIgnoreCase) >= 0
-                || n.IndexOf("Hotspring", System.StringComparison.OrdinalIgnoreCase) >= 0)
-                return true;
-        }
-        return false;
-    }
-
     static void EnsureResolved()
     {
         if (_cachedResolved) return;
@@ -267,36 +246,6 @@ public static class DubsBadHygieneCompat
     }
 
     // ─── 模块 B：温泉深度联动 ────────────────────────────────────────────────
-
-    /// <summary>小人是否正处于温泉房内并正在泡温泉（或站在温泉格上）。先 O(1) 判 Job 与脚下格，再查房间。</summary>
-    public static bool IsPawnInHotSpring(Pawn pawn)
-    {
-        if (!MilkCumSettings.enableDbhHotSpringDeep || pawn == null || !pawn.Spawned) return false;
-        bool likelySoaking = false;
-        string jobName = pawn.CurJobDef?.defName;
-        if (jobName != null && (jobName.IndexOf("HotSpring", StringComparison.OrdinalIgnoreCase) >= 0
-            || jobName.IndexOf("Bath", StringComparison.OrdinalIgnoreCase) >= 0
-            || jobName.IndexOf("Soak", StringComparison.OrdinalIgnoreCase) >= 0))
-        {
-            likelySoaking = true;
-        }
-        else if (pawn.Map != null)
-        {
-            List<Thing> things = pawn.Position.GetThingList(pawn.Map);
-            for (int i = 0; i < things.Count; i++)
-            {
-                string dn = things[i]?.def?.defName;
-                if (dn != null && dn.IndexOf("HotSpring", StringComparison.OrdinalIgnoreCase) >= 0)
-                {
-                    likelySoaking = true;
-                    break;
-                }
-            }
-        }
-        if (!likelySoaking) return false;
-        Room room = pawn.GetRoom();
-        return room != null && RoomHasHotSpring(room);
-    }
 
     // ─── 模块 C：卫生双向反馈 + RareTick 统一调度 ────────────────────────────
 
@@ -439,60 +388,4 @@ public static class DubsBadHygieneCompat
 
     // ─── 模块 D：污水管网排污反射软桥 ────────────────────────────────────────
 
-    /// <summary>向接入 DBH 管网的马桶/淋浴/水槽推送等量污水（Sewage）；缓存反射签名，缺签名时 WarningOnce。</summary>
-    public static void TryPushSewageToBuilding(Building building, float sewageAmount)
-    {
-        if (!MilkCumSettings.enableDbhSewagePush || building?.AllComps == null || sewageAmount <= 0f || !IsDubsBadHygieneModPresent())
-            return;
-        try
-        {
-            ThingComp pipeComp = null;
-            for (int i = 0; i < building.AllComps.Count; i++)
-            {
-                ThingComp comp = building.AllComps[i];
-                if (comp == null) continue;
-                if (_cachedCompPipeType != null)
-                {
-                    if (_cachedCompPipeType.IsInstanceOfType(comp)) { pipeComp = comp; break; }
-                }
-                else if (comp.GetType().Name.IndexOf("CompPipe", StringComparison.OrdinalIgnoreCase) >= 0)
-                {
-                    pipeComp = comp;
-                    break;
-                }
-            }
-            if (pipeComp == null) return;
-
-            if (!_sewageReflectionResolved)
-            {
-                _sewageReflectionResolved = true;
-                _cachedCompPipeType = pipeComp.GetType();
-                const BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
-                _cachedPipeNetProp = _cachedCompPipeType.GetProperty("pipeNet", flags);
-                _cachedPipeNetField = _cachedPipeNetProp == null ? _cachedCompPipeType.GetField("pipeNet", flags) : null;
-                Type netType = _cachedPipeNetProp?.PropertyType ?? _cachedPipeNetField?.FieldType;
-                if (netType != null)
-                {
-                    MethodInfo m = netType.GetMethod("PushSewage", flags);
-                    if (m != null)
-                    {
-                        ParameterInfo[] ps = m.GetParameters();
-                        if (ps.Length == 1 && ps[0].ParameterType == typeof(float))
-                            _cachedPushSewageMethod = m;
-                    }
-                }
-                if (_cachedPushSewageMethod == null)
-                    Log.WarningOnce("[MilkCum] Found DBH CompPipe but no matching pipeNet.PushSewage(float); sewage push skipped.", 78431201);
-            }
-
-            if (_cachedPushSewageMethod == null) return;
-            object pipeNet = _cachedPipeNetProp != null ? _cachedPipeNetProp.GetValue(pipeComp) : _cachedPipeNetField?.GetValue(pipeComp);
-            if (pipeNet == null) return;
-            _cachedPushSewageMethod.Invoke(pipeNet, new object[] { sewageAmount });
-        }
-        catch (Exception ex)
-        {
-            Log.WarningOnce($"[MilkCum] DBH sewage push failed (skipped safely): {ex.Message}", 78431202);
-        }
-    }
 }

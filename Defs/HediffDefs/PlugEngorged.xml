@@ -9,6 +9,7 @@
 		<scenarioCanAdd>false</scenarioCanAdd>
 		<isBad>true</isBad>
 		<maxSeverity>1</maxSeverity>
+		<initialSeverity>0.5</initialSeverity>
 		<stages>
 			<li>
 				<becomeVisible>false</becomeVisible>
@@ -17,6 +18,8 @@
 				</statFactors>
 			</li>
 			<li>
+				<!-- 关键：StageAtSeverity 从后往前匹配 severity >= minSeverity；不设则两档都默认 0，轻档永远不可达。 -->
+				<minSeverity>0.8</minSeverity>
 				<becomeVisible>false</becomeVisible>
 				<statFactors>
 					<MoveSpeed>0.96</MoveSpeed>

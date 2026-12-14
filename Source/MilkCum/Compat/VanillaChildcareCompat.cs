@@ -64,20 +64,4 @@ public static class VanillaChildcareCompat
         }
         return true;
     }
-    /// <summary>
-    /// Fix null reference when used with VEF
-    /// </summary>
-    /// <param name="__instance"></param>
-    /// <param name="other"></param>
-    /// <returns></returns>
-    [HarmonyPatch(typeof(StorageSettings), nameof(StorageSettings.CopyFrom))]
-    [HarmonyPrefix]
-    public static bool CopyFrom_Prefix(StorageSettings __instance, StorageSettings other)
-    {
-        if (other == null || __instance == null)
-        {
-            return false;
-        }
-        return true;
-    }
 }
