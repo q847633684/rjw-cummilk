@@ -237,22 +237,17 @@ public static class ChildcareUtility_Patch
         for (int i = 0; i < codes.Count; i++)
         {
             if (!codes[i].Calls(original)) continue;
-            // 调用前栈为 [MapPawns, Faction]。保留前面的取图/阵营指令和其上的标签，
-            // 弹出这两个参数后再压入 mom，改调 GetAutoBreastfeedablePawnsList(Pawn)。
+            // 调用前栈为 [MapPawns, Faction]。弹出这两个参数后再压入 mom，改调 GetAutoBreastfeedablePawnsList(Pawn)。
+            // RISK-02：原调用的 labels/blocks 必须整体移到替换序列的【第一条】指令（Pop Faction）上——
+            // 若留在中间或新的 call 上，分支目标会跳过两次 Pop 造成栈错乱；新 call 不再赋空标签。
             CodeInstruction call = codes[i];
             var popFaction = new CodeInstruction(OpCodes.Pop);
             popFaction.labels.AddRange(call.labels);
             popFaction.blocks.AddRange(call.blocks);
-            call.labels.Clear();
-            call.blocks.Clear();
             codes.Insert(i, popFaction);
             codes.Insert(i + 1, new CodeInstruction(OpCodes.Pop));
             codes.Insert(i + 2, new CodeInstruction(OpCodes.Ldarg_0));
-            codes[i + 3] = new CodeInstruction(OpCodes.Call, getBreastfeedablePawns)
-            {
-                labels = call.labels,
-                blocks = call.blocks
-            };
+            codes[i + 3] = new CodeInstruction(OpCodes.Call, getBreastfeedablePawns);
             break;
         }
         return codes;

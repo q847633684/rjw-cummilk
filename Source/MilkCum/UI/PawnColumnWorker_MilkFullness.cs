@@ -19,13 +19,20 @@ public class PawnColumnWorker_MilkFullness : PawnColumnWorker_MilkTextCenter
 
     static float SortValueCached(Pawn pawn)
     {
-        int tick = Find.TickManager.TicksGame;
+        int tick = Find.TickManager != null ? Find.TickManager.TicksGame : -1;
         if (pawn == _cachePawn && tick == _cacheTick)
             return _cacheValue;
         _cachePawn = pawn;
         _cacheTick = tick;
         _cacheValue = SortValue(pawn);
         return _cacheValue;
+    }
+
+    /// <summary>P3：新开局/读档时清空缓存引用，避免跨存档滞留上一个存档的 Pawn 强引用。</summary>
+    internal static void ClearTransientCaches()
+    {
+        _cachePawn = null;
+        _cacheTick = -1;
     }
 
     public override void DoCell(Rect rect, Pawn pawn, PawnTable table)

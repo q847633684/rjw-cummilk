@@ -500,7 +500,12 @@ public class Window_ProducerRestrictions : Window
 
     public override void DoWindowContents(Rect inRect)
     {
-        if (comp == null) return;
+        // P3：产主被销毁/消失时关窗，避免后续 LabelShort 等访问崩溃。
+        if (comp == null || producer == null || producer.Destroyed)
+        {
+            Close();
+            return;
+        }
 
         // 每帧各算一次部位口径，避免反复 GetBreastPoolEntries / GetGenitalsWithFluids
         if (!PawnColumnWorker_ProducerRestrictions.TryGetProducerFlags(producer, out bool showMilk, out bool hasCum))

@@ -113,28 +113,28 @@ public class KinshipAttraction : AttractionPreference
         Ideo playerIdeo = Faction.OfPlayer?.ideos?.PrimaryIdeo;
         if (playerIdeo == null) return 1f;
 
-        // Check for rapist meme
-        MemeDef rapistMeme = DefDatabase<MemeDef>.GetNamed("Rapist", false);
-        if (rapistMeme != null && playerIdeo.HasMeme(rapistMeme))
-            return 1.25f; // BUG-10：强奸理念视为「可接受」同级；不再提前返回导致跳过 precept 检查。
-
-        // Shouldn't be necessary, but check for rapist precept
+        // BUG-10：先查戒律（光荣 1.5 > 可接受 1.25），未命中再回退 Rapist Meme（1.25），
+        // 避免 Meme 提前返回导致「Rapist Meme + Rape_Honorable 戒律」拿不到 1.5。
         PreceptDef rapeAccepted = DefDatabase<PreceptDef>.GetNamed("Rape_Acceptable", false);
         PreceptDef rapeHonorable = DefDatabase<PreceptDef>.GetNamed("Rape_Honorable", false);
 
         var precepts = playerIdeo.PreceptsListForReading;
         for (int i = 0; i < precepts.Count; i++)
         {
-            if (rapeAccepted != null && precepts[i].def == rapeAccepted)
-            {
-                return 1.25f; // BUG-10：可接受 < 光荣，修正倍率倒置。
-            }
-
             if (rapeHonorable != null && precepts[i].def == rapeHonorable)
             {
                 return 1.5f;
             }
+
+            if (rapeAccepted != null && precepts[i].def == rapeAccepted)
+            {
+                return 1.25f;
+            }
         }
+        // Rapist Meme 视为「可接受」同级。
+        MemeDef rapistMeme = DefDatabase<MemeDef>.GetNamed("Rapist", false);
+        if (rapistMeme != null && playerIdeo.HasMeme(rapistMeme))
+            return 1.25f;
         return 1f;
     }
 }

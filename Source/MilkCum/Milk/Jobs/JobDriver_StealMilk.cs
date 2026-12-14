@@ -46,22 +46,26 @@ public class JobDriver_StealMilk : JobDriver
 
         if (Milk.def.ingestible != null)
         {
-            // BUG-10：改走标准 Ingested 链路。质量心情/理念/DBH 补水由 MilkQualityIngestPatch 全局 Postfix、
-            // 社交（NotifyMilkConsumed/陌生人羞耻）由 Patch_PostIngested_PartnerAteMyProduct 统一处理，
-            // 此处不再手动重复，避免双倍心情。
+            // BUG-10 + BUG-15：走标准 Ingested 链路。1.7 的 Thing.Ingested 自带堆叠处理（SplitOff/Destroy）
+            // 但【不】写饱食度——返回值须由调用方累加（与 Toils_Ingest.FinalizeIngest 同口径），且不得再手动扣堆叠。
+            // 质量心情/理念/DBH 补水由 MilkQualityIngestPatch、社交由 CompShowProducer.PostIngested 统一处理。
             float nutri = Milk.GetStatValue(StatDefOf.Nutrition);
             if (nutri > 0f)
-                Milk.Ingested(pawn, nutri);
+            {
+                float gained = Milk.Ingested(pawn, nutri);
+                if (pawn.needs?.food != null)
+                    pawn.needs.food.CurLevel = UnityEngine.Mathf.Min(pawn.needs.food.MaxLevel, pawn.needs.food.CurLevel + gained);
+            }
         }
         else
         {
-            // 无 ingestible 的物无法走 Ingested，保留旧直灌（并判空）。
+            // 无 ingestible 的物无法走 Ingested，保留旧直灌，并仅在此时手动扣堆叠。
             float nutri = Milk.GetStatValue(StatDefOf.Nutrition);
             if (pawn.needs?.food != null && nutri > 0f)
                 pawn.needs.food.CurLevel = UnityEngine.Mathf.Min(pawn.needs.food.MaxLevel, pawn.needs.food.CurLevel + nutri);
+            if (Milk.stackCount > 1) Milk.stackCount--;
+            else Milk.Destroy();
         }
-        if (Milk.stackCount > 1) Milk.stackCount--;
-        else Milk.Destroy();
 
         // 刺激/双情绪仅夜间；锁乳胀满时产主释压+羞耻（偷喝特有，不与 PostIngested 重复）
         bool lockedEngorged = producer != null

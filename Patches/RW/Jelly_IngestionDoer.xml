@@ -3,6 +3,16 @@
 	<!-- BUG-11: guarded add; only insert outcomeDoers if the target does not already have it -->
 	<Operation Class="PatchOperationConditional">
 		<xpath>Defs/ThingDef[defName="InsectJelly"]/ingestible/outcomeDoers</xpath>
+		<!-- 已存在 outcomeDoers：向现有列表追加，不再静默跳过（BUG-11 修复补全）。 -->
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="InsectJelly"]/ingestible/outcomeDoers</xpath>
+			<value>
+				<li Class="Cumpilation.Reactions.IngestionOutcomeDoer_RecordEatenFluid">
+					<fluid>InsectSpunk</fluid>
+					<unitAmount>2</unitAmount>
+				</li>
+			</value>
+		</match>
 		<nomatch Class="PatchOperationAdd">
 			<xpath>Defs/ThingDef[defName="InsectJelly"]/ingestible</xpath>
 			<value>

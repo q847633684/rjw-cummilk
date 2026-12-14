@@ -1,0 +1,42 @@
+using System.Collections.Generic;
+using MilkCum.Core;
+using MilkCum.Milk.Helpers;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace MilkCum.Milk.Comps;
+
+/// <summary>
+/// OPT-03：市价原生 StatPart，替换 MilkQualityMarketPatch 与 MilkFlavorMarketPatch 两个全局
+/// GetStatValue 补丁（挂在 StatDef MarketValue.parts，覆盖所有取值路径并带信息卡说明）。
+/// </summary>
+public class StatPart_MilkCumProductValue : StatPart
+{
+    public override void TransformValue(StatRequest req, ref float val)
+    {
+        if (req.Thing?.TryGetComp<CompShowProducer>() is not CompShowProducer show) return;
+        // 与旧 MilkQualityMarketPatch 同口径：仅开质量且已盖章时乘质量倍率与名流倍率。
+        if (MilkCumSettings.enableMilkQuality && show.milkQuality >= 0f)
+        {
+            val *= 0.5f + 0.5f * Mathf.Clamp01(show.milkQuality);
+            val *= EcoSocialHelper.GetCelebrityMarketMult(req.Thing);
+        }
+        // 旧 MilkFlavorMarketPatch：Alien 风味 ×1.15。
+        if (show.flavorOrigin == MilkFlavorOrigin.Alien)
+            val *= 1.15f;
+    }
+
+    public override string ExplanationPart(StatRequest req)
+    {
+        if (req.Thing?.TryGetComp<CompShowProducer>() is not CompShowProducer show) return null;
+        var parts = new List<string>(2);
+        if (MilkCumSettings.enableMilkQuality && show.milkQuality >= 0f)
+            parts.Add("MilkCum.MarketValueQualityPart".Translate(
+                (0.5f + 0.5f * Mathf.Clamp01(show.milkQuality)).ToStringPercent()));
+        if (show.flavorOrigin == MilkFlavorOrigin.Alien)
+            parts.Add("MilkCum.MarketValueAlienPart".Translate());
+        if (parts.Count == 0) return null;
+        return string.Join(", ", parts);
+    }
+}

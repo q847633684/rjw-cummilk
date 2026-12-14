@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- OPT-03：市价质量/风味乘数改为原生 StatPart（替换 MilkQualityMarketPatch / MilkFlavorMarketPatch）。 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/StatDef[defName="MarketValue"]/parts</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/StatDef[defName="MarketValue"]/parts</xpath>
+			<value>
+				<li Class="MilkCum.Milk.Comps.StatPart_MilkCumProductValue" />
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/StatDef[defName="MarketValue"]</xpath>
+			<value>
+				<parts>
+					<li Class="MilkCum.Milk.Comps.StatPart_MilkCumProductValue" />
+				</parts>
+			</value>
+		</nomatch>
+	</Operation>
+</Patch>

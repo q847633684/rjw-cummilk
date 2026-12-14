@@ -2,7 +2,9 @@
 <Defs>
     <ThoughtDef>
         <defName>Cumpilation_Thought_WearingPlug</defName>
-        <workerClass>Cumpilation.Leaking.ThoughtWorker_WearingPlug</workerClass>
+        <!-- OPT-03：原生 ThoughtWorker_Hediff 绑定 Cumpilation_Sealed（穿戴塞子即挂该 Hediff）。 -->
+        <workerClass>ThoughtWorker_Hediff</workerClass>
+        <hediff>Cumpilation_Sealed</hediff>
         <nullifyingTraits>
             <li>Masochist</li>
         </nullifyingTraits>
@@ -17,7 +19,8 @@
 
     <ThoughtDef>
         <defName>Cumpilation_Thought_WearingPlugMasochist</defName>
-        <workerClass>Cumpilation.Leaking.ThoughtWorker_WearingPlug</workerClass>
+        <workerClass>ThoughtWorker_Hediff</workerClass>
+        <hediff>Cumpilation_Sealed</hediff>
         <requiredTraits>
             <li>Masochist</li>
         </requiredTraits>

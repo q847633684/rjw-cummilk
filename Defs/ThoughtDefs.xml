@@ -26,11 +26,18 @@
         </stages>
     </ThoughtDef>
     
+    <!-- OPT-03：成瘾满足/戒断合并为单 def，原生 ThoughtWorker_Hediff 绑定 MilkCum_Prolactin_Addiction（stage0=满足, stage1=戒断），替换两个 C# ThoughtWorker。 -->
     <ThoughtDef>
-        <defName>MilkCum_Prolactin_Withdrawal</defName>
-        <workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_ProlactinWithdrawal</workerClass>
+        <defName>MilkCum_AddictionState</defName>
+        <workerClass>ThoughtWorker_Hediff</workerClass>
+        <hediff>MilkCum_Prolactin_Addiction</hediff>
         <validWhileDespawned>true</validWhileDespawned>
         <stages>
+            <li>
+                <label>prolactin satisfied</label>
+                <description>I have enough prolactin; I feel steady.</description>
+                <baseMoodEffect>1</baseMoodEffect>
+            </li>
             <li>
                 <label>prolactin withdrawal</label>
                 <description>I really need another dose. Without it my body feels incomplete.</description>
@@ -119,23 +126,12 @@
             </li>
         </stages>
     </ThoughtDef>
-    <!-- 10.8-5：成瘾满足时的小幅正面心情 -->
-    <ThoughtDef>
-        <defName>MilkCum_AddictionSatisfied</defName>
-        <workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_AddictionSatisfied</workerClass>
-        <validWhileDespawned>true</validWhileDespawned>
-        <stages>
-            <li>
-                <label>prolactin satisfied</label>
-                <description>I have enough prolactin; I feel steady.</description>
-                <baseMoodEffect>1</baseMoodEffect>
-            </li>
-        </stages>
-    </ThoughtDef>
     <!-- 10.8-6：满池时轻微不适 -->
     <ThoughtDef>
         <defName>MilkCum_MilkPoolFull</defName>
-        <workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_MilkPoolFull</workerClass>
+        <!-- OPT-03：原生 ThoughtWorker_Hediff 绑定胀满 Hediff（挂摘条件与旧 worker 一致）。 -->
+        <workerClass>ThoughtWorker_Hediff</workerClass>
+        <hediff>MilkCum_BreastsEngorged</hediff>
         <stages>
             <li>
                 <label>milk pool too full</label>

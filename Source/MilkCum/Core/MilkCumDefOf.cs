@@ -80,7 +80,6 @@ public static class MilkCumDefOf
     public static HediffDef MilkCum_Prolactin_Addiction;
     public static NeedDef Chemical_MilkCum_Prolactin_Chemical;
     public static ThoughtDef MilkCum_Prolactin_Joy;
-    public static ThoughtDef MilkCum_Prolactin_Withdrawal;
     public static HediffDef MilkCum_Prolactin_High;
     public static ThoughtDef MilkCum_Prolactin_HighThought;
     public static ThoughtDef MilkCum_HadSexWhileLactating;
@@ -89,7 +88,7 @@ public static class MilkCumDefOf
     public static ThoughtDef MilkCum_StrangerAteMyProduct;
     public static ThoughtDef MilkCum_AteStrangersMilk;
     public static ThoughtDef MilkCum_AllowedMilking;
-    public static ThoughtDef MilkCum_AddictionSatisfied;
+    public static ThoughtDef MilkCum_AddictionState;
     public static ThoughtDef MilkCum_MilkPoolFull;
     public static ThoughtDef MilkCum_LongTimeNotMilked;
     public static HediffDef MilkCum_Mastitis;
