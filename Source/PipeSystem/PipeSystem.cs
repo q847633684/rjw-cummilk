@@ -31,11 +31,36 @@ internal static class ApplyPatches
         EventHelper.OnPostLoadGame += AdjustContainerSize;
         EventHelper.OnPostNewGame += AdjustContainerSize;
         // 只挂本文件内的管道补丁，禁止 PatchAll 整个 MilkCum 程序集（避免与主入口重复挂载）
-        new PatchClassProcessor(Harmony, typeof(Building_Milking_PlaceMilkThing_Patch)).Patch();
         new PatchClassProcessor(Harmony, typeof(ThingWithComps_DrawAt_Patch)).Patch();
         new PatchClassProcessor(Harmony, typeof(Alert_NoStorage_Patch)).Patch();
+        // 委托桥：入管逻辑直接挂到主程序集 Building_Milking.PlaceMilkThing（替换原 Harmony 补丁）。
+        Building_Milking.TryPlaceMilkToPipeNet = RouteMilkingMilkToPipeNet;
         PipeConvertMilkQualityStamp.TryApply(Harmony);
         PortablePumpBedDrainHelper.TryRouteToPipeNet = TryRouteBedsidePumpToPipeNet;
+    }
+
+    /// <summary>挤奶台产出：动物奶进管道（部分入管），人奶/精液/人形产主仍落格。返回 true = 已处理（不再落地）。</summary>
+    private static bool RouteMilkingMilkToPipeNet(Building_Milking building, Thing milkThing)
+    {
+        if (milkThing == null) return false;
+        if (!BuiltInPipeSystemToggle.IsEnabled) return false;
+        if (milkThing.def == MilkCumDefOf.MilkCum_HumanMilk) return false;
+        if (milkThing.def?.defName == "Cumpilation_Cum") return false;
+        if (milkThing.TryGetComp<CompShowProducer>() is CompShowProducer comp
+            && comp.producer != null && comp.producer.RaceProps.Humanlike)
+            return false;
+        if (building.GetPipeNetForThing(milkThing.def) is PipeNet pipeNet)
+        {
+            int offer = Mathf.Min(milkThing.stackCount, Mathf.Max(0, Mathf.FloorToInt(pipeNet.AvailableCapacity + 1e-4f)));
+            if (offer > 0)
+            {
+                pipeNet.DistributeAmongStorage(offer, out float stored);
+                int taken = Mathf.Clamp(Mathf.FloorToInt(stored + 1e-4f), 0, offer);
+                milkThing.stackCount -= taken;
+            }
+            if (milkThing.stackCount <= 0) { milkThing.Destroy(DestroyMode.Vanish); return true; }
+        }
+        return false;
     }
 
     private static bool TryRouteBedsidePumpToPipeNet(Pawn wearer, Thing station, Thing thing)
@@ -222,33 +247,6 @@ internal static class ApplyPatches
         }
     }
 
-    [HarmonyPatch(typeof(Building_Milking), nameof(Building_Milking.PlaceMilkThing))]
-    public static class Building_Milking_PlaceMilkThing_Patch
-    {
-        /// <summary>人奶/精液不进管道（含关产主标签时）；动物奶才进管道。</summary>
-        public static bool Prefix(Building_Milking __instance, ref Thing milkThing)
-        {
-            if (milkThing == null) return true;
-            if (!BuiltInPipeSystemToggle.IsEnabled) return true;
-            if (milkThing.def == MilkCumDefOf.MilkCum_HumanMilk) return true;
-            if (milkThing.def?.defName == "Cumpilation_Cum") return true;
-            if (milkThing.TryGetComp<CompShowProducer>() is CompShowProducer comp
-                && comp.producer != null && comp.producer.RaceProps.Humanlike)
-                return true;
-            if (__instance.GetPipeNetForThing(milkThing.def) is PipeNet pipeNet)
-            {
-                int offer = Mathf.Min(milkThing.stackCount, Mathf.Max(0, Mathf.FloorToInt(pipeNet.AvailableCapacity + 1e-4f)));
-                if (offer > 0)
-                {
-                    pipeNet.DistributeAmongStorage(offer, out float stored);
-                    int taken = Mathf.Clamp(Mathf.FloorToInt(stored + 1e-4f), 0, offer);
-                    milkThing.stackCount -= taken;
-                }
-                if (milkThing.stackCount <= 0) { milkThing.Destroy(DestroyMode.Vanish); return false; }
-            }
-            return true;
-        }
-    }
     /// <summary>为本模带 attachments 的建筑画附加图；用 Def 集合 O(1) 判重，避免每帧字符串比较。</summary>
     [HarmonyPatch(typeof(ThingWithComps), "DrawAt")]
     public static class ThingWithComps_DrawAt_Patch

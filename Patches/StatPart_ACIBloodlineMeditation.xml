@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- OPT-03：血统冥想说明挂到原版 MeditationFocusStrength（原生 StatPart），替换 Patch_StatExplanation。 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/StatDef[defName="MeditationFocusStrength"]/parts</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/StatDef[defName="MeditationFocusStrength"]/parts</xpath>
+			<value>
+				<li Class="MilkCum.ACI.Systems.Royalty.StatPart_ACIBloodlineMeditation" />
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/StatDef[defName="MeditationFocusStrength"]</xpath>
+			<value>
+				<parts>
+					<li Class="MilkCum.ACI.Systems.Royalty.StatPart_ACIBloodlineMeditation" />
+				</parts>
+			</value>
+		</nomatch>
+	</Operation>
+</Patch>
