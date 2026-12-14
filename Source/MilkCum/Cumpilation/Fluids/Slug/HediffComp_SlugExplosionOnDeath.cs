@@ -13,6 +13,14 @@ public class HediffComp_SlugExplosionOnDeath : HediffComp
 {
     public HediffCompProperties_SlugExplosionOnDeath Props => (HediffCompProperties_SlugExplosionOnDeath)this.props;
 
+    /// <summary>原生生命周期：死亡时由 HediffWithComps.Notify_PawnDied 逐个回调（替换原全局 Pawn.Kill 补丁）。</summary>
+    public override void Notify_PawnDied(DamageInfo? dinfo, Hediff culprit = null)
+    {
+        Pawn pawn = parent?.pawn;
+        if (pawn == null || pawn.health == null || pawn.Corpse == null) return;
+        TriggerExplosion();
+    }
+
     public void TriggerExplosion()
     {
         Pawn pawn = this.parent.pawn;

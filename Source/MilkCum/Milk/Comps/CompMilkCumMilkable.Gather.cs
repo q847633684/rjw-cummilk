@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using MilkCum.Core;
@@ -192,17 +193,41 @@ public partial class CompMilkCumMilkable : CompMilkable
         }
         else
         {
-            // 健康对优先于病对，同档再按总满度；PreferHealthy 时同对内亦优先健侧
-            // PriorityKeys 命中的对提到最前
+            // 健康对优先于病对，同档再按总满度；PriorityKeys 命中的对提到最前
+            // OPT-05：手工分组排序替代 GroupBy/OrderBy/ToList（仅多对乳房路径，罕见）。
             PruneMastitisInflamedSides();
-            var byPair = entries.GroupBy(e => e.PairIndex)
-                .OrderBy(g => PairDrainPriorityRank(g, sideOptions))
-                .ThenByDescending(g => g.Sum(e => GetFullnessForKey(e.Key)))
-                .ToList();
-            foreach (var group in byPair)
+            var groupEntries = new List<List<BreastPoolEntry>>();
+            var groupPairs = new List<int>();
+            foreach (var e in entries)
+            {
+                int gi = groupPairs.IndexOf(e.PairIndex);
+                if (gi < 0)
+                {
+                    groupPairs.Add(e.PairIndex);
+                    groupEntries.Add(new List<BreastPoolEntry> { e });
+                }
+                else
+                {
+                    groupEntries[gi].Add(e);
+                }
+            }
+            var order = new int[groupPairs.Count];
+            for (int i = 0; i < order.Length; i++) order[i] = i;
+            Array.Sort(order, (a, b) =>
+            {
+                int ra = PairDrainPriorityRank(groupEntries[a], sideOptions);
+                int rb = PairDrainPriorityRank(groupEntries[b], sideOptions);
+                if (ra != rb) return ra.CompareTo(rb);
+                float fa = 0f, fb = 0f;
+                for (int i = 0; i < groupEntries[a].Count; i++) fa += GetFullnessForKey(groupEntries[a][i].Key);
+                for (int i = 0; i < groupEntries[b].Count; i++) fb += GetFullnessForKey(groupEntries[b][i].Key);
+                int cmp = fb.CompareTo(fa);
+                return cmp != 0 ? cmp : a.CompareTo(b); // 同档同满度按首见顺序（稳定）
+            });
+            for (int oi = 0; oi < order.Length; oi++)
             {
                 if (remaining <= 0f) break;
-                remaining = DrainPairEntries(group.ToList(), remaining, drainedKeys, drainedAmounts, recordSession, qualityKeysThisDrain, sideOptions);
+                remaining = DrainPairEntries(groupEntries[order[oi]], remaining, drainedKeys, drainedAmounts, recordSession, qualityKeysThisDrain, sideOptions);
             }
         }
         SyncLeftRightFromBreastFullness();
@@ -266,13 +291,13 @@ public partial class CompMilkCumMilkable : CompMilkable
         qualityPoolDrainedKeysValid = true;
     }
 
-    int PairDrainPriorityRank(IGrouping<int, BreastPoolEntry> group, DrainSideOptions opts)
+    int PairDrainPriorityRank(IReadOnlyList<BreastPoolEntry> group, DrainSideOptions opts)
     {
         if (opts.PriorityKeys != null && opts.PriorityKeys.Count > 0)
         {
-            foreach (var e in group)
+            for (int i = 0; i < group.Count; i++)
             {
-                if (!string.IsNullOrEmpty(e.Key) && opts.PriorityKeys.Contains(e.Key))
+                if (!string.IsNullOrEmpty(group[i].Key) && opts.PriorityKeys.Contains(group[i].Key))
                     return -1; // 护理目标对最前
             }
         }

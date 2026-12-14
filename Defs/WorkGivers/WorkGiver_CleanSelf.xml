@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<WorkGiverDef>
-		<defName>Cumpilation_CleanSelf</defName>
+		<!-- 加 WorkGiver_ 前缀与同名 JobDef 区分（WorkGiverDef 不入存档，无代码/补丁按名引用）。 -->
+		<defName>WorkGiver_Cumpilation_CleanSelf</defName>
 		<label>clean self</label>
 		<giverClass>Cumpilation.Bukkake.WorkGiver_CleanSelf</giverClass>
 		<workType>Cleaning</workType>
@@ -16,7 +17,7 @@
 	</WorkGiverDef>
 
 	<WorkGiverDef>
-		<defName>Cumpilation_CleanSelfWithSink</defName>
+		<defName>WorkGiver_Cumpilation_CleanSelfWithSink</defName>
 		<label>collect cum into a sink</label>
 		<giverClass>Cumpilation.Bukkake.WorkGiver_CleanSelfWithSink</giverClass>
 		<workType>BasicWorker</workType>

@@ -1,4 +1,5 @@
 using Cumpilation.Cumflation;
+using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using RimWorld;
 using UnityEngine;
@@ -47,22 +48,25 @@ public static class PlugEngorgementHelper
         return Mathf.Clamp01(0.65f * breast + 0.35f * belly);
     }
 
-    /// <summary>移动能力偏移（负值减速）。未塞或低压时 0。</summary>
-    public static float GetMovingOffset(Pawn pawn)
+    /// <summary>OPT-03：按当前压力挂摘/调档 MilkCum_PlugEngorged（0=轻 / 1=重；MoveSpeed 惩罚与心情由 Hediff 原生 stage 提供）。</summary>
+    public static void UpdatePlugEngorgedHediff(Pawn pawn)
     {
-        if (!IsPlugged(pawn)) return 0f;
+        if (pawn?.health?.hediffSet == null || MilkCumDefOf.MilkCum_PlugEngorged == null) return;
+        var h = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_PlugEngorged);
+        if (!IsPlugged(pawn))
+        {
+            if (h != null) pawn.health.RemoveHediff(h);
+            return;
+        }
         float p = EngorgePressure01(pawn);
-        if (p < 0.55f) return 0f;
-        return -0.04f * Mathf.InverseLerp(0.55f, 1f, p);
-    }
-
-    /// <summary>舒适偏移。</summary>
-    public static float GetComfortOffset(Pawn pawn)
-    {
-        if (!IsPlugged(pawn)) return 0f;
-        float p = EngorgePressure01(pawn);
-        if (p < 0.45f) return 0f;
-        return -0.05f * Mathf.InverseLerp(0.45f, 1f, p);
+        if (p < 0.45f)
+        {
+            if (h != null) pawn.health.RemoveHediff(h);
+            return;
+        }
+        if (h == null)
+            h = pawn.health.AddHediff(MilkCumDefOf.MilkCum_PlugEngorged);
+        h.Severity = p >= 0.8f ? 1f : 0f;
     }
 
     /// <summary>性爱撑大泄压幅度倍率（塞着高压时略放大本次抽撑大余量）。</summary>

@@ -26,11 +26,12 @@ public class HediffComp_ChangeFluidfactorBasedOnSeverity : HediffComp
 
     public HediffCompProperties_ChangeFluidfactorBasedOnSeverity Props => (HediffCompProperties_ChangeFluidfactorBasedOnSeverity)this.props;
 
-    public override void CompPostTick(ref float severityAdjustment)
+    // 1.7 原生变步长节拍。
+    public override void CompPostTickInterval(ref float severityAdjustment, int delta)
     {
-        base.CompPostTick(ref severityAdjustment);
+        base.CompPostTickInterval(ref severityAdjustment, delta);
 
-        if (parent.pawn.IsHashIntervalTick(2000)) {
+        if (parent.pawn.IsHashIntervalTick(2000, delta)) {
             float nextMultiplier = CalculateOutput();
             foreach (ISexPartHediff sexPart in Props.GetSexPartHediffs(parent.pawn)) {
                 var partComp = sexPart?.GetPartComp();

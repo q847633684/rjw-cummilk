@@ -69,31 +69,32 @@ public static class RJWBreastVisualSync
             if (h?.def == null) continue;
 
             var trait = RJWBreastTypeProfile.Get(h.def);
-            int id = BreastForceId(h, i);
-            // RISK-03 残余：未注册 loadID（<0）的 Hediff 不做视觉强制同步——
-            // 负临时 ID 是位置编号，入档后跨档/列表顺序变化会漂移导致 UnforceSize 失效。
-            if (h.loadID < 0)
-                continue;
-
             if (trait.ExcludeFromMilkPool)
             {
-                if (h is ISexPartHediff ispEx)
+                // 排除胸型不占 PairIndex（与 FillBreastPoolEntries 同序）；仅已注册 loadID 才清理本模 Force。
+                if (h.loadID >= 0 && h is ISexPartHediff ispEx)
                 {
+                    int idEx = BreastForceId(h, i);
                     var cEx = ispEx.GetPartComp();
-                    milk.visualLastAppliedDelta.TryGetValue(id, out float lastEx);
-                    if (cEx != null && (milk.visualForcedBreastIds.Contains(id) || lastEx > 0f))
+                    milk.visualLastAppliedDelta.TryGetValue(idEx, out float lastEx);
+                    if (cEx != null && (milk.visualForcedBreastIds.Contains(idEx) || lastEx > 0f))
                     {
                         if (cEx.HasForcedSize)
                             cEx.UnforceSize();
-                        milk.visualForcedBreastIds.Remove(id);
-                        milk.visualLastAppliedDelta.Remove(id);
+                        milk.visualForcedBreastIds.Remove(idEx);
+                        milk.visualLastAppliedDelta.Remove(idEx);
                         anyDirty = true;
                     }
                 }
                 continue;
             }
 
+            // 与 FillBreastPoolEntries 严格同序：非排除即占一个 PairIndex，再跳过未注册 loadID 的 Hediff，
+            // 避免 poolPair 与池条目序号错位（RISK-03 残余复核）。
             int pairIndex = poolPair++;
+            if (h.loadID < 0)
+                continue;
+            int id = BreastForceId(h, i);
             if (h is not ISexPartHediff isp) continue;
             HediffComp_SexPart comp = isp.GetPartComp();
             if (comp == null) continue;

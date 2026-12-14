@@ -111,6 +111,14 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
                     doneKey.Translate(pawn.LabelShort, bottlesInjected),
                     fm,
                     MessageTypeDefOf.PositiveEvent);
+            // 自动椅会话结束：有效会话（高潮或满时长）触发性爱后泌乳联动（非胸部接触口径，设置门控）。
+            if (ticksElapsed > TicksMin && !pawn.Dead)
+            {
+                float sexLevel = needSex?.CurLevel ?? 0f;
+                float ahegao = needSex?.thresh_ahegao() ?? 0.95f;
+                if (sexLevel >= ahegao || ticksElapsed >= ticksDuration)
+                    RJWSexAndFertility.ApplyForPair(pawn, null);
+            }
         });
         sitting.defaultCompleteMode = ToilCompleteMode.Never;
         sitting.socialMode = RandomSocialMode.Off;

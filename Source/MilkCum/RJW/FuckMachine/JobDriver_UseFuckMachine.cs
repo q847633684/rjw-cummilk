@@ -116,7 +116,16 @@ public class JobDriver_UseFuckMachine : JobDriver
                 // 妹汁只收不灌：有 FluidGatheringBuilding 且有效会话时走 Gathering（须在 CumFilth 前，流体量仍在）。
                 TryGatherFluidsOnRideEnd(fm);
 
-                // 自动椅精液罐不再骑乘抽 Cumflation；骑乘仅娱乐。灌入见 ReceiveFM。
+                // 骑乘会话结束：有效会话（高潮或满时长，与流体收集同口径）按「非胸部接触」触发性爱后泌乳联动（设置门控）。
+                if (ticksElapsed > TicksMin)
+                {
+                    float sexLevel = needSex?.CurLevel ?? 0f;
+                    float ahegao = needSex?.thresh_ahegao() ?? 0.95f;
+                    if (sexLevel >= ahegao || ticksElapsed >= ticksDuration)
+                        RJWSexAndFertility.ApplyForPair(pawn, null);
+                }
+
+                // 自动椅精液罐不再骑乘抽 Cumflation。灌入见 ReceiveFM。
                 SexUtility.CumFilthGenerator(pawn, null);
             }
         });

@@ -81,6 +81,7 @@ public static class MilkCumDefOf
     public static NeedDef Chemical_MilkCum_Prolactin_Chemical;
     public static ThoughtDef MilkCum_Prolactin_Joy;
     public static HediffDef MilkCum_Prolactin_High;
+    public static HediffDef MilkCum_PlugEngorged;
     public static ThoughtDef MilkCum_Prolactin_HighThought;
     public static ThoughtDef MilkCum_HadSexWhileLactating;
     public static ThoughtDef MilkCum_ForcedMilking;

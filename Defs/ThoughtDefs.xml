@@ -819,7 +819,9 @@
     </ThoughtDef>
     <ThoughtDef>
         <defName>MilkCum_PlugEngorgeComfort</defName>
-        <workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_PlugEngorgeComfort</workerClass>
+        <!-- OPT-03：原生 ThoughtWorker_Hediff 绑定两档状态 Hediff，替换轮询 C# worker。 -->
+        <workerClass>ThoughtWorker_Hediff</workerClass>
+        <hediff>MilkCum_PlugEngorged</hediff>
         <stages>
             <li>
                 <label>plugged and engorged</label>

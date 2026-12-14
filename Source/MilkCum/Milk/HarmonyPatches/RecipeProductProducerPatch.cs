@@ -11,11 +11,59 @@ namespace MilkCum.Milk.HarmonyPatches;
 
 /// <summary>
 /// 配方产出盖章：挂 MakeRecipeProducts Postfix，直接遍历本轮产物，避免 Notify 时未落地扫格漏盖/覆写旧件。
-/// 冻存劣质由选料 + PackFrozenMilkGuardPatch 拦截。见 记忆库/逻辑.md §12.16。
+/// 冻存劣质由选料（Bill.IsFixedOrAllowedIngredient）+ 本类 Prefix 退料拦截。见 记忆库/逻辑.md §12.16。
 /// </summary>
 [HarmonyPatch(typeof(GenRecipe), nameof(GenRecipe.MakeRecipeProducts))]
 public static class RecipeProductProducerPatch
 {
+    /// <summary>冻存封装安全网（原 PackFrozenMilkGuardPatch 合并）：MakeRecipeProducts 阶段原料不合格则不出货并退回原料。</summary>
+    [HarmonyPrefix]
+    public static bool Prefix(RecipeDef recipeDef, Pawn worker, List<Thing> ingredients, ref IEnumerable<Thing> __result)
+    {
+        if (recipeDef == null || MilkCumDefOf.MilkCum_PackFrozenBreastMilk == null
+            || recipeDef != MilkCumDefOf.MilkCum_PackFrozenBreastMilk)
+            return true;
+        if (!MilkCumSettings.enableMilkQuality)
+            return true;
+
+        float q = MilkQualityHelper.MinIngredientQuality(ingredients);
+        if (q >= 0f && MilkQualityHelper.IsGood(q))
+            return true;
+
+        Messages.Message("MilkCum.FrozenMilkRequiresGood".Translate(), MessageTypeDefOf.RejectInput, false);
+        RefundIngredients(worker, ingredients);
+        __result = Enumerable.Empty<Thing>();
+        return false;
+    }
+
+    static void RefundIngredients(Pawn worker, List<Thing> ingredients)
+    {
+        if (worker?.Map == null || ingredients == null) return;
+        IntVec3 cell = worker.Position;
+        for (int i = 0; i < ingredients.Count; i++)
+        {
+            Thing src = ingredients[i];
+            if (src?.def == null) continue;
+            int count = src.stackCount > 0 ? src.stackCount : 1;
+            Thing copy = ThingMaker.MakeThing(src.def, src.Stuff);
+            copy.stackCount = count;
+            var from = src.TryGetComp<CompShowProducer>();
+            var to = copy.TryGetComp<CompShowProducer>();
+            if (from != null && to != null)
+            {
+                to.producer = from.producer;
+                to.producerKind = from.producerKind;
+                to.milkQuality = from.milkQuality;
+                to.isColostrum = from.isColostrum;
+                to.craftedAtTick = from.craftedAtTick;
+                if (from.flavorOrigin != MilkFlavorOrigin.None)
+                    to.ApplyFlavorStamp(from.flavorOrigin);
+            }
+            if (!GenPlace.TryPlaceThing(copy, cell, worker.Map, ThingPlaceMode.Near))
+                copy.Destroy();
+        }
+    }
+
     [HarmonyPostfix]
     public static void Postfix(RecipeDef recipeDef, Pawn worker, List<Thing> ingredients, ref IEnumerable<Thing> __result)
     {

@@ -4,25 +4,8 @@ using MilkCum.Milk.Helpers;
 using RimWorld;
 namespace MilkCum.Milk.HarmonyPatches;
 
-[HarmonyPatch(typeof(Game))]
-public static class Game_Patch
-{
-    // Add Custom Comps to Defs at game start
-    [HarmonyPrefix]
-    [HarmonyPatch(nameof(Game.InitNewGame))]
-    public static void InitNewGame_Prefix()
-    {
-        EventHelper.TriggerPostNewGame();
-
-    }
-    // Postfix：地图/pawn 已读档后再刷新设置（Prefix 时 PawnsFinder 为空）
-    [HarmonyPostfix]
-    [HarmonyPatch(nameof(Game.LoadGame))]
-    public static void LoadGame_Postfix()
-    {
-        EventHelper.TriggerPostLoadGame();
-    }
-}
+// 新开局/读档事件已迁至 GameComponent_MilkCumLifecycle（原生 StartedNewGame/LoadedGame）。
+// 这里仅保留 PreResolve 时机（Def 解析前）必须的 DefGenerator 补丁。
 [HarmonyPatch(typeof(DefGenerator))]
 public static class DefGenerator_Patch
 {

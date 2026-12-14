@@ -121,6 +121,15 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
         }
     }
 
+    /// <summary>Lactating 被任意方式移除时同步清空双池与缓存（原全局 RemoveHediff 补丁的原生化）。</summary>
+    public override void CompPostPostRemoved()
+    {
+        Pawn p = Pawn;
+        if (p == null) return;
+        p.CompMilkCumMilkable()?.ClearPools();
+        LactatingStateCache.ClearLactatingStateCache(p);
+    }
+
     /// <summary>耐受动态：dE/dt = μ·Severity − ν·E。Δt 单位：游戏日。</summary>
     public void UpdateToleranceDynamic(float severity, float deltaTDays)
     {

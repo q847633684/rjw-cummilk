@@ -16,7 +16,10 @@ public class JobGiver_MilkCumBreastfeed : ThinkNode_JobGiver
     private readonly List<Pawn> tmpBabies = new();
     protected virtual IEnumerable<Pawn> Babies(Pawn pawn)
     {
-        return pawn.Map.AllColonyPawns().Where(p => p != pawn && !p.IsAdult());
+        // OPT-05：手写枚举替代 LINQ 闭包（AI 寻工路径）。
+        var all = pawn.Map.AllColonyPawns();
+        foreach (Pawn p in all)
+            if (p != pawn && !p.IsAdult()) yield return p;
     }
     protected virtual bool IsValidFeederBasic(Pawn pawn)
     {
@@ -50,6 +53,7 @@ public class JobGiver_MilkCumBreastfeed : ThinkNode_JobGiver
     {
         if (pawn.GetDefaultMilkSetting() == null) { return null; }
         if (!IsValidFeeder(pawn) || !IsValidFeederBasic(pawn)) { return null; }
+        bool selfReservable = pawn.CanReserve(pawn); // OPT-05：循环外单次判定。
         tmpBabies.Clear();
         foreach (Pawn baby in Babies(pawn))
         {
@@ -59,7 +63,7 @@ public class JobGiver_MilkCumBreastfeed : ThinkNode_JobGiver
                 if (breastfeedFailReason.IsMomsFault()) { break; }
                 continue;
             }
-            if (!pawn.CanReserve(pawn) || !pawn.CanReserveAndReach(baby, PathEndMode.ClosestTouch, Danger.Some))
+            if (!selfReservable || !pawn.CanReserveAndReach(baby, PathEndMode.ClosestTouch, Danger.Some))
             {
                 continue;
             }
@@ -76,7 +80,7 @@ public class JobGiver_MilkCumBreastfeed : ThinkNode_JobGiver
                 if (bioMom == pawn) continue;
                 if (LactationSocialHelper.TryFindEmergencyWetNurse(baby, bioMom) != pawn) continue;
                 if (!CanAutoFeed(pawn, baby, out _)) continue;
-                if (!pawn.CanReserve(pawn) || !pawn.CanReserveAndReach(baby, PathEndMode.ClosestTouch, Danger.Some))
+                if (!selfReservable || !pawn.CanReserveAndReach(baby, PathEndMode.ClosestTouch, Danger.Some))
                     continue;
                 tmpBabies.Add(baby);
                 LactationSocialHelper.MarkEmergencyWetNurseUsed(baby, pawn, bioMom);
