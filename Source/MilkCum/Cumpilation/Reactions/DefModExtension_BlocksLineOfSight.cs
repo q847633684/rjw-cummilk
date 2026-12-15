@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MilkCum.Core;
 using Verse;
 
 namespace Cumpilation.Reactions;
@@ -19,10 +20,12 @@ public static class SightBlockerCache
 
     static SightBlockerCache()
     {
-        foreach (ThingDef def in DefDatabase<ThingDef>.AllDefs)
-        {
-            if (def.HasModExtension<DefModExtension_BlocksLineOfSight>())
-                LOSBlockingDefs.Add(def);
-        }
+        StartupThingDefScan.EnsureScanned();
+    }
+
+    internal static void CollectDef(ThingDef def)
+    {
+        if (def.HasModExtension<DefModExtension_BlocksLineOfSight>())
+            LOSBlockingDefs.Add(def);
     }
 }

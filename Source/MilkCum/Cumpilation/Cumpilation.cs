@@ -1,7 +1,6 @@
 using Cumpilation.Cumflation;
 using Cumpilation.Gathering;
 using Cumpilation.Reactions;
-using System;
 using Verse;
 
 namespace Cumpilation;
@@ -14,8 +13,8 @@ public static class Cumpilation
         if (Prefs.DevMode)
             ModLog.Message("Cumpilation loaded.");
 
-        // Print* → ModLog.Debug，已受 EnableCumpilationDebugLogging 门控；此处再跳过枚举，避免关调试时白扫 DefDatabase
-        if (Settings.EnableCumpilationDebugLogging || Prefs.DevMode)
+        // 仅在显式开启 Cumpilation 调试日志时扫描并打印 Def 信息，避免 DevMode 下启动白扫 DefDatabase
+        if (Settings.EnableCumpilationDebugLogging)
         {
             GatheringUtility.PrintFluidGatheringDefInfo();
             CumflationUtility.PrintCumflatableInfo();

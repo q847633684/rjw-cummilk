@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using RimWorld;
 using Verse;
@@ -17,33 +18,39 @@ public static class CompMilkCumMilkableInjector
 {
     static CompMilkCumMilkableInjector()
     {
-        // 立即执行一次（defs 已加载），并在 PostLoadLong 再补一次，覆盖其它 Mod 后续注入的情况（幂等）。
+        // 首次随 StartupThingDefScan 单次全表扫描执行；并在 PostLoadLong 再补一次，覆盖其它 Mod 后续注入的情况（幂等）。
         EventHelper.OnPostLoadLong += Apply;
-        Apply();
+        StartupThingDefScan.EnsureScanned();
     }
 
     public static void Apply()
     {
+        ThingDef defaultMilkDef = DefDatabase<ThingDef>.GetNamedSilentFail("Milk") ?? ThingDefOf.MealSimple;
         foreach (ThingDef race in DefDatabase<ThingDef>.AllDefs)
         {
             if (race?.race == null) continue;
-            CompProperties_Milkable existing = race.comps?.OfType<CompProperties_Milkable>().FirstOrDefault();
-            if (existing != null)
-            {
-                // 保底：其它 Mod 在补丁窗口外构造的 props 也统一 compClass（与 CompProperties_Milkable_Patch 一致）。
-                if (existing.compClass != typeof(CompMilkCumMilkable))
-                    existing.compClass = typeof(CompMilkCumMilkable);
-                continue;
-            }
-            race.comps ??= new List<CompProperties>();
-            race.comps.Add(new CompProperties_Milkable
-            {
-                compClass = typeof(CompMilkCumMilkable),
-                milkDef = DefDatabase<ThingDef>.GetNamedSilentFail("Milk") ?? ThingDefOf.MealSimple,
-                milkAmount = 1,
-                milkIntervalDays = 1,
-                milkFemaleOnly = false
-            });
+            ApplyToDef(race, defaultMilkDef);
         }
+    }
+
+    internal static void ApplyToDef(ThingDef race, ThingDef defaultMilkDef)
+    {
+        CompProperties_Milkable existing = race.comps?.OfType<CompProperties_Milkable>().FirstOrDefault();
+        if (existing != null)
+        {
+            // 保底：其它 Mod 在补丁窗口外构造的 props 也统一 compClass（与 CompProperties_Milkable_Patch 一致）。
+            if (existing.compClass != typeof(CompMilkCumMilkable))
+                existing.compClass = typeof(CompMilkCumMilkable);
+            return;
+        }
+        race.comps ??= new List<CompProperties>();
+        race.comps.Add(new CompProperties_Milkable
+        {
+            compClass = typeof(CompMilkCumMilkable),
+            milkDef = defaultMilkDef,
+            milkAmount = 1,
+            milkIntervalDays = 1,
+            milkFemaleOnly = false
+        });
     }
 }

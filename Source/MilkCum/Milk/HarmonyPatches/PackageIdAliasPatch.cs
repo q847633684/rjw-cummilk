@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using HarmonyLib;
@@ -21,12 +20,6 @@ public static class PackageIdAliasPatch
     public const string EqualMilkingId = "akaster.equalmilking";
     public const string CumpilationAssemblyName = "Cumpilation";
     public const string EqualMilkingAssemblyName = "EqualMilking";
-
-    static readonly HashSet<string> AliasedIds = new(StringComparer.OrdinalIgnoreCase)
-    {
-        CumpilationId,
-        EqualMilkingId,
-    };
 
     static readonly string[] RedirectAssemblyNames =
     {
@@ -114,12 +107,29 @@ public static class PackageIdAliasPatch
 
     /// <summary>
     /// 若本模已加载且查询的是被合并的旧 id，直接返回 true。
-    /// 用 <c>__0</c> 按位置绑定，抗参数改名。
+    /// 用 <c>__0</c> 按位置绑定，抗参数改名；先按长度和首字符快速短路，避免高频调用计算哈希。
     /// </summary>
     public static bool IsActive_Prefix(string __0, ref bool __result)
     {
-        if (string.IsNullOrEmpty(__0) || !AliasedIds.Contains(__0))
+        if (__0 == null) return true;
+        int len = __0.Length;
+        if (len == CumpilationId.Length)
+        {
+            char c = __0[0];
+            if ((c != 'v' && c != 'V') || !string.Equals(__0, CumpilationId, StringComparison.OrdinalIgnoreCase))
+                return true;
+        }
+        else if (len == EqualMilkingId.Length)
+        {
+            char c = __0[0];
+            if ((c != 'a' && c != 'A') || !string.Equals(__0, EqualMilkingId, StringComparison.OrdinalIgnoreCase))
+                return true;
+        }
+        else
+        {
             return true;
+        }
+
         if (!IsSelfReallyActive())
             return true;
         __result = true;

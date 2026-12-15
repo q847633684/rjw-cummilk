@@ -1,17 +1,6 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using UnityEngine;
+using MilkCum.Core;
 using Verse;
-using Verse.AI;
-using RimWorld;
-using RimWorld.QuestGen;
-using rjw;
-using Cumpilation.Cumflation;
-using Cumpilation;
-using Cumpilation.Gathering;
 
 namespace Cumpilation.Leaking;
 
@@ -23,21 +12,32 @@ public static class ThingDefsDeflate
 
     static ThingDefsDeflate()
     {
-        GetThingDefsBucket();
-        GetThingDefsClean();
+        StartupThingDefScan.EnsureScanned();
+    }
+
+    internal static void CollectDef(ThingDef thingDef)
+    {
+        if (thingDef.HasComp<Comp_DeflateBucket>())
+            bucketDefs.Add(thingDef);
+        if (thingDef.HasComp<Comp_DeflateClean>())
+            cleanDefs.Add(thingDef);
     }
 
     public static void GetThingDefsBucket()
     {
-        foreach (ThingDef thingDef in DefDatabase<ThingDef>.AllDefs.Where(x => x.HasComp<Comp_DeflateBucket>()))
-            bucketDefs.Add(thingDef);
+        foreach (ThingDef thingDef in DefDatabase<ThingDef>.AllDefs)
+        {
+            if (thingDef != null && thingDef.HasComp<Comp_DeflateBucket>() && !bucketDefs.Contains(thingDef))
+                bucketDefs.Add(thingDef);
+        }
     }
 
     public static void GetThingDefsClean()
     {
-        foreach (ThingDef thingDef in DefDatabase<ThingDef>.AllDefs.Where(x => x.HasComp<Comp_DeflateClean>()))
+        foreach (ThingDef thingDef in DefDatabase<ThingDef>.AllDefs)
         {
-            cleanDefs.Add(thingDef);
+            if (thingDef != null && thingDef.HasComp<Comp_DeflateClean>() && !cleanDefs.Contains(thingDef))
+                cleanDefs.Add(thingDef);
         }
     }
 }

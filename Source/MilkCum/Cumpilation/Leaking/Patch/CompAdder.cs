@@ -1,18 +1,6 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using UnityEngine;
+using MilkCum.Core;
 using Verse;
-using Verse.AI;
-using RimWorld;
-using Verse.Noise;
-using RimWorld.QuestGen;
-using rjw;
-using Cumpilation.Cumflation;
-using Cumpilation;
-using Cumpilation.Gathering;
 
 namespace Cumpilation.Leaking;
 
@@ -21,13 +9,26 @@ public static class AddComp
 {
     static AddComp()
     {
-        AddLeakCumComp();
+        StartupThingDefScan.EnsureScanned();
     }
+
     public static void AddLeakCumComp()
     {
-        foreach (ThingDef thingDef in DefDatabase<ThingDef>.AllDefs.Where(x => x.race != null && x.race.Humanlike && x.thingClass != typeof(Corpse)))
+        foreach (ThingDef thingDef in DefDatabase<ThingDef>.AllDefs)
         {
-            thingDef.comps.Add(new CompProperties_SealCum());
+            if (thingDef?.race != null && thingDef.race.Humanlike && thingDef.thingClass != typeof(Corpse))
+                ApplyToDef(thingDef);
         }
+    }
+
+    internal static void ApplyToDef(ThingDef thingDef)
+    {
+        thingDef.comps ??= new List<CompProperties>();
+        for (int i = 0; i < thingDef.comps.Count; i++)
+        {
+            if (thingDef.comps[i] is CompProperties_SealCum)
+                return;
+        }
+        thingDef.comps.Add(new CompProperties_SealCum());
     }
 }

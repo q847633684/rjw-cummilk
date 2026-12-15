@@ -21,10 +21,12 @@ public static class PatchBootstrap
     {
         if (harmony == null) return;
 
+        Type[] asmTypes = GetAssemblyTypes(typeof(MilkCumBootstrap).Assembly);
+
         // 1) PackageIdAlias 已在 MilkCumMod 构造期 ApplyEarly
 
         // 2) Core Milk：[HarmonyPatch] 属性类（含 Comps 内嵌补丁；跳过需手动挂的 CompMilkable_Patch）
-        ApplyNamespaceBounded(harmony, typeof(MilkCumBootstrap).Assembly,
+        ApplyNamespaceBounded(harmony, asmTypes,
             ns => ns == "MilkCum.Milk.HarmonyPatches"
                 || ns.StartsWith("MilkCum.Milk.HarmonyPatches.")
                 || ns == "MilkCum.Milk.Comps"
@@ -36,7 +38,7 @@ public static class PatchBootstrap
         ProlactinAddictionPatch.ApplyIfPossible(harmony);
 
         // 3) Cumpilation（历史命名空间 Cumpilation.*，Def 类名依赖；目录在 MilkCum/Cumpilation）
-        ApplyNamespaceBounded(harmony, typeof(MilkCumBootstrap).Assembly,
+        ApplyNamespaceBounded(harmony, asmTypes,
             ns => ns == "Cumpilation" || ns.StartsWith("Cumpilation."));
         try
         {
@@ -48,34 +50,45 @@ public static class PatchBootstrap
         }
 
         // 4) Compat（属性补丁 + 显式 Apply）
-        ApplyNamespaceBounded(harmony, typeof(MilkCumBootstrap).Assembly,
+        ApplyNamespaceBounded(harmony, asmTypes,
             ns => ns == "MilkCum.Compat" || ns.StartsWith("MilkCum.Compat."));
         MenstruationCompat.ApplyPatches(harmony);
         VmeCompat.ApplyPatches(harmony);
 
         // 5) RJW（含需挂的类型；统一用主 Harmony id）
-        RjwPatchBootstrap.Apply(harmony);
+        RjwPatchBootstrap.Apply(harmony, asmTypes);
 
         // 6) ACI（仅 Biotech）
         if (ModsConfig.BiotechActive)
-            AciPatchBootstrap.Apply(harmony);
+            AciPatchBootstrap.Apply(harmony, asmTypes);
 
         // 7) 自检
         HarmonyPatchSelfCheck.RunAll(harmony);
     }
 
-    /// <summary>仅对本程序集中匹配命名空间且带 [HarmonyPatch] 的类型做 PatchClassProcessor。</summary>
-    public static void ApplyNamespaceBounded(Harmony harmony, Assembly asm, Func<string, bool> nsMatch, HashSet<Type> skip = null)
+    public static Type[] GetAssemblyTypes(Assembly asm)
     {
-        Type[] types;
+        if (asm == null) return Array.Empty<Type>();
         try
         {
-            types = asm.GetTypes();
+            return asm.GetTypes();
         }
         catch (ReflectionTypeLoadException rtle)
         {
-            types = rtle.Types ?? Array.Empty<Type>();
+            return rtle.Types ?? Array.Empty<Type>();
         }
+    }
+
+    /// <summary>仅对本程序集中匹配命名空间且带 [HarmonyPatch] 的类型做 PatchClassProcessor。</summary>
+    public static void ApplyNamespaceBounded(Harmony harmony, Assembly asm, Func<string, bool> nsMatch, HashSet<Type> skip = null)
+    {
+        ApplyNamespaceBounded(harmony, GetAssemblyTypes(asm), nsMatch, skip);
+    }
+
+    /// <summary>复用已缓存的程序集类型数组，避免重复 GetTypes()。</summary>
+    public static void ApplyNamespaceBounded(Harmony harmony, Type[] types, Func<string, bool> nsMatch, HashSet<Type> skip = null)
+    {
+        if (harmony == null || types == null || nsMatch == null) return;
 
         foreach (Type type in types)
         {

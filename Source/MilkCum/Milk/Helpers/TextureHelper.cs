@@ -3,15 +3,24 @@ using Verse;
 
 namespace MilkCum.Milk.Helpers;
 
-[StaticConstructorOnStartup]
 public static class TextureHelper
 {
+    private static Texture2D _xenoBG;
+    private static Texture2D _complexity;
+    private static Texture2D _metabolism;
+    private static Texture2D _archite;
+    private static Texture2D _milkBG;
+    private static Texture2D _readableMilkBG;
+
     // 仅用游戏内规范大小写路径；勿再试全小写路径（1.7 仍可能打 Error 日志）
-    public static readonly Texture2D XenoBG = LoadTex("UI/Icons/Genes/GeneBackground_Xenogene");
-    public static readonly Texture2D complexity = LoadTex("UI/Icons/Biostats/Complexity");
-    public static readonly Texture2D metabolism = LoadTex("UI/Icons/Biostats/Metabolism");
-    public static readonly Texture2D archite = LoadTex("UI/Icons/Biostats/ArchiteCapsuleRequired");
-    public static readonly Texture2D milkBG = MakeReadable(LoadTex("UI/Icons/MilkGeneBG"));
+    // 延迟加载，避免在游戏启动静态构造期触发纹理加载与同步 RenderTexture/ReadPixels GPU 回读。
+    public static Texture2D XenoBG => _xenoBG ??= LoadTex("UI/Icons/Genes/GeneBackground_Xenogene");
+    public static Texture2D complexity => _complexity ??= LoadTex("UI/Icons/Biostats/Complexity");
+    public static Texture2D metabolism => _metabolism ??= LoadTex("UI/Icons/Biostats/Metabolism");
+    public static Texture2D archite => _archite ??= LoadTex("UI/Icons/Biostats/ArchiteCapsuleRequired");
+    public static Texture2D milkBG => _milkBG ??= LoadTex("UI/Icons/MilkGeneBG");
+
+    private static Texture2D ReadableMilkBG => _readableMilkBG ??= MakeReadable(milkBG);
 
     static Texture2D LoadTex(string path)
     {
@@ -37,19 +46,20 @@ public static class TextureHelper
 
     public static Texture2D GenMilkGeneIcon(ThingDef thingDef)
     {
-        if (milkBG == null || milkBG == BaseContent.BadTex || thingDef == null)
+        Texture2D bg = ReadableMilkBG;
+        if (bg == null || bg == BaseContent.BadTex || thingDef == null)
             return BaseContent.BadTex;
         Texture2D thingIcon = Widgets.GetIconFor(thingDef).Readable();
-        Texture2D texture2D = new(milkBG.width, milkBG.height);
-        thingIcon = Resize(thingIcon, milkBG.width / 2, milkBG.height / 2, true, FilterMode.Bilinear);
-        texture2D.SetPixels(milkBG.GetPixels());
+        Texture2D texture2D = new(bg.width, bg.height);
+        thingIcon = Resize(thingIcon, bg.width / 2, bg.height / 2, true, FilterMode.Bilinear);
+        texture2D.SetPixels(bg.GetPixels());
         for (int i = 0; i < thingIcon.width; i++)
         {
             for (int j = 0; j < thingIcon.height; j++)
             {
                 Color color = thingIcon.GetPixel(i, j);
                 if (color.a > 0f)
-                    texture2D.SetPixel(i + milkBG.width / 4, j + milkBG.height / 4, thingIcon.GetPixel(i, j));
+                    texture2D.SetPixel(i + bg.width / 4, j + bg.height / 4, thingIcon.GetPixel(i, j));
             }
         }
         texture2D.Apply();
