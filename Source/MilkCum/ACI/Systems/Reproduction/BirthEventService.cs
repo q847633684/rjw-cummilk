@@ -34,7 +34,7 @@ public static class BirthEventService
     {
         if (!PawnHelper.IsValidBaby(baby))
         {
-            Log.Warning("[MilkCum][ACI] BirthEventService: invalid baby " + baby.LabelShort + ". Skipping special birth handling.");
+            Log.Warning("[MilkCum][ACI] BirthEventService: invalid baby " + PawnHelper.GetSafeName(baby) + ". Skipping special birth handling.");
             return;
         }
         bool flag = BloodlineUtility.HasStrongBloodGene(baby);
@@ -92,7 +92,7 @@ public static class BirthEventService
         {
             if (FamilyUtility.ShouldReceiveFamilyThought(cachedColonist, baby))
             {
-                cachedColonist.needs?.mood?.thoughts?.memories.TryGainMemory(relevantThoughtDef);
+                cachedColonist.needs?.mood?.thoughts?.memories?.TryGainMemory(relevantThoughtDef);
             }
         }
     }

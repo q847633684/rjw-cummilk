@@ -32,7 +32,7 @@ public class HediffComp_LeakCum : HediffComp
                 parent.Severity -= 0.005f;
                 MilkCum.Compat.MenstruationCompat.NotifyCumflationSeverityReduced(parent.pawn, 0.005f);
                 if (parent.pawn.MapHeld == null) return;
-                DropCumFilth();
+                DropCumFilth(0.005f);
             }
             return;
         }
@@ -43,7 +43,7 @@ public class HediffComp_LeakCum : HediffComp
             parent.Severity -= 0.002f;
             MilkCum.Compat.MenstruationCompat.NotifyCumflationSeverityReduced(parent.pawn, 0.002f);
             if (parent.pawn.MapHeld == null) return;
-            DropCumFilth();
+            DropCumFilth(0.002f);
         }
     }
 
@@ -67,7 +67,7 @@ public class HediffComp_LeakCum : HediffComp
         return _cachedLooseness;
     }
 
-    private void DropCumFilth()
+    private void DropCumFilth(float severityDelta)
     {
         if (!Settings.EnableFilthGeneration) { return; }
         rjw.SexFluidDef fluid;
@@ -80,7 +80,7 @@ public class HediffComp_LeakCum : HediffComp
         {
             fluid = DefOfs.Cum;
         }
-        amountLeaked += CumflationUtility.FluidAmountRequiredToCumflatePawn(parent.pawn, fluid) * 0.005f * Props.leakMult * Settings.LeakMult;
+        amountLeaked += CumflationUtility.FluidAmountRequiredToCumflatePawn(parent.pawn, fluid) * severityDelta * Props.leakMult * Settings.LeakMult;
         if (!GatheringUtility.TryGetFilthStep(fluid, out float fluidPerFilth)) return;
         while (amountLeaked >= fluidPerFilth)
         {

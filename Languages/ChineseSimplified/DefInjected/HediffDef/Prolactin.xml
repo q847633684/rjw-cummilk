@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-    <MilkCum_Prolactin_Tolerance.description>对催乳素产生耐受。会减弱药效并加快泌乳严重度每日衰减。</MilkCum_Prolactin_Tolerance.description>
+    <MilkCum_Prolactin_Tolerance.description>对催乳素逐渐产生耐受。会减弱药效并加快泌乳严重度每日衰减；停止用药后耐受会随时间恢复。高度耐受（≥75%）时，长期使用可能导致肾脏损伤，平均约每 180 天有一次发生概率。</MilkCum_Prolactin_Tolerance.description>
     <MilkCum_Prolactin_Tolerance.stages.0.label>轻度耐受</MilkCum_Prolactin_Tolerance.stages.0.label>
     <MilkCum_Prolactin_Tolerance.stages.1.label>中度耐受</MilkCum_Prolactin_Tolerance.stages.1.label>
     <MilkCum_Prolactin_Tolerance.stages.2.label>高度耐受</MilkCum_Prolactin_Tolerance.stages.2.label>

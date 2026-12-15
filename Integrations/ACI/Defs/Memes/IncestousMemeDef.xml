@@ -12,9 +12,9 @@
 		<groupDef>Primacy</groupDef>
         
 		<requireOne>
-			<li>
-				<li MayRequire="rjw.sexperience.ideology">Incestuos_Free</li>
-				<li MayRequire="rjw.sexperience.ideology">Incestuos_IncestOnly</li>
+			<li MayRequire="rjw.sexperience.ideology">
+				<li>Incestuos_Free</li>
+				<li>Incestuos_IncestOnly</li>
 			</li>
 			<li>
 				<li>ACI_Kin_Seeking_Common</li>

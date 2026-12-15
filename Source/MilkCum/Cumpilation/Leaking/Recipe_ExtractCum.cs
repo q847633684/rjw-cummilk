@@ -76,8 +76,6 @@ public class Recipe_ExtractCum : Recipe_Surgery
         if (!GatheringUtility.TryGetItemStep(fluid, out float fluidPerItem, out ThingDef itemDef)) return;
         int count = (int)(fluidAmount / fluidPerItem);
         if (count <= 0) return;
-        Thing thing = ThingMaker.MakeThing(itemDef);
-        thing.stackCount = count;
-        GenPlace.TryPlaceThing(thing, billDoer.PositionHeld, billDoer.MapHeld, ThingPlaceMode.Near);
+        GatheringUtility.TrySpawnFluidItems(itemDef, count, billDoer.PositionHeld, billDoer.MapHeld, ThingPlaceMode.Near);
     }
 }

@@ -71,9 +71,7 @@ public class GatheringUtility
                     int toMake = fgDef.roundUp ? Mathf.CeilToInt(units) : Mathf.RoundToInt(units);
                     if (!fgDef.canProduceMoreThanOne) toMake = Math.Min(1, Math.Max(0, toMake));
                     if (toMake <= 0) continue;
-                    Thing gatheredFluid = ThingMaker.MakeThing(fgDef.thingDef);
-                    gatheredFluid.stackCount = toMake;
-                    GenPlace.TryPlaceThing(gatheredFluid, gatherer.PositionHeld, gatherer.Map, ThingPlaceMode.Direct, out Thing res);
+                    TrySpawnFluidItems(fgDef.thingDef, toMake, gatherer.PositionHeld, gatherer.Map, ThingPlaceMode.Direct);
                 } 
                 // Case 2: There is no FluidGatheringDef, but there is a Consumable Def
                 else if (fluid.consumable != null)
@@ -83,9 +81,7 @@ public class GatheringUtility
 
                     int toMake = Mathf.RoundToInt(fluid.consumableFluidRatio * fluidAmount);
                     if (toMake <= 0) continue;
-                    Thing gatheredFluid = ThingMaker.MakeThing(fluid.consumable);
-                    gatheredFluid.stackCount = toMake;
-                    GenPlace.TryPlaceThing(gatheredFluid, gatherer.PositionHeld, gatherer.Map, ThingPlaceMode.Direct, out Thing res);
+                    TrySpawnFluidItems(fluid.consumable, toMake, gatherer.PositionHeld, gatherer.Map, ThingPlaceMode.Direct);
                 }
                 // Case 3: Nothing is given, Nothing will happen.
                 else
@@ -269,9 +265,23 @@ public class GatheringUtility
         int toMake = fgDef.roundUp ? Mathf.CeilToInt(units) : Mathf.RoundToInt(units);
         if (!fgDef.canProduceMoreThanOne) toMake = Math.Min(1, Math.Max(0, toMake));
         if (toMake <= 0) return;
-        Thing gatheredFluid = ThingMaker.MakeThing(fgDef.thingDef);
-        gatheredFluid.stackCount = toMake;
-        GenPlace.TryPlaceThing(gatheredFluid, sink.PositionHeld, sink.Map, ThingPlaceMode.Direct, out Thing res);
+        TrySpawnFluidItems(fgDef.thingDef, toMake, sink.PositionHeld, sink.Map, ThingPlaceMode.Direct);
+    }
+
+    /// <summary>按 ThingDef.stackLimit 循环分堆生成并放置流体物品，避免超堆叠上限报错。</summary>
+    public static void TrySpawnFluidItems(ThingDef itemDef, int totalCount, IntVec3 pos, Map map, ThingPlaceMode mode = ThingPlaceMode.Near)
+    {
+        if (itemDef == null || totalCount <= 0 || map == null || !pos.InBounds(map)) return;
+        int limit = Math.Max(1, itemDef.stackLimit);
+        int remaining = totalCount;
+        while (remaining > 0)
+        {
+            int batch = Math.Min(remaining, limit);
+            Thing item = ThingMaker.MakeThing(itemDef);
+            item.stackCount = batch;
+            GenPlace.TryPlaceThing(item, pos, map, mode, out _);
+            remaining -= batch;
+        }
     }
 
     public static bool IsFluidSink(Building building) => building.def.GetModExtension<FluidGatheringBuilding>() != null;

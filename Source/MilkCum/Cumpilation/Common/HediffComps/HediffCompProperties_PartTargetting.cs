@@ -28,7 +28,7 @@ public abstract class HediffCompProperties_PartTargetting : HediffCompProperties
         {
             return PartUtility.FindFittingSexParts(pawn,
                 targetPenis: this.targetPenis, targetVagina: this.targetVagina, targetBreast: this.targetBreast, targetAnus: this.targetAnus, targetOther: this.targetOther,
-                needsFluid: this.needsFluid);
+                onlyFirst: this.onlyFirst, needsFluid: this.needsFluid);
         }
         else
             return new List<ISexPartHediff>();

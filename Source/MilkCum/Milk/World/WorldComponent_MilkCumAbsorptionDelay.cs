@@ -48,6 +48,8 @@ public class WorldComponent_MilkCumAbsorptionDelay : WorldComponent
     public override void ExposeData()
     {
         base.ExposeData();
+        if (Scribe.mode == LoadSaveMode.Saving)
+            RemoveInvalidPendingEntries();
         Scribe_Collections.Look(ref pending, "pending", LookMode.Deep);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {

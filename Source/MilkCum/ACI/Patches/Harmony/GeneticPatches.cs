@@ -90,14 +90,18 @@ public static class GeneticPatches
             List<GeneDef> genesListForReading = geneSet.GenesListForReading;
             genesListForReading.RemoveAll(BloodlineUtility.IsVanillaInbredGene);
             genesListForReading.RemoveAll(BloodlineUtility.IsBloodlineGeneDef);
-            InheritanceCalculator inheritanceCalculator = new InheritanceCalculator();
             ACIModSettings settings = ACIMod.Settings;
+            if (settings == null)
+            {
+                return;
+            }
+            InheritanceCalculator inheritanceCalculator = new InheritanceCalculator();
             GeneDef bloodlineGeneToAssign = inheritanceCalculator.GetBloodlineGeneToAssign(pawn, father, settings.enableInbredGene, settings.enableStrongBloodGene, settings.inheritanceMode, ACIMod.PreceptHandler);
 
             if (bloodlineGeneToAssign != null)
             {
-                // This is the vanilla logic for Biotech
-                genesListForReading.Add(bloodlineGeneToAssign);
+                // Use GeneSet.AddGene so internal SortGenes()/DirtyCache() stay consistent
+                geneSet.AddGene(bloodlineGeneToAssign);
                 HediffComp_ACI_Bloodline hediffComp_ACI_Bloodline = hediff_Pregnant.TryGetComp<HediffComp_ACI_Bloodline>();
                 if (hediffComp_ACI_Bloodline != null)
                 {

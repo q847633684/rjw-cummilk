@@ -3,19 +3,16 @@ using MilkCum.Milk.Comps;
 using MilkCum.Milk.HarmonyPatches;
 using RimWorld;
 using rjw;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Verse;
 
 namespace Cumpilation.Gathering;
 
 /// <summary>
 /// Unlike `FluidGatheringBuilding` that works upon nearby sex, the PassiveFluidGatherer is trying to clean nearby floors from Filth.
-/// Due to logic, they must be in the same room. 
-/// 
+/// Due to logic, they must be in the same room.
+///
 /// Important: For this to work properly, the ThingWithComp needs to have a `<tickerType>Normal</tickerType>` to run CompTick
 /// </summary>
 public class PassiveFluidGathererComp : ThingComp
@@ -28,21 +25,37 @@ public class PassiveFluidGathererComp : ThingComp
 
     protected PassiveFluidGathererCompProperties Props
     {
-        get { return (PassiveFluidGathererCompProperties)this.props;}
+        get { return (PassiveFluidGathererCompProperties)this.props; }
     }
 
+    private CompPowerTrader powerComp;
+    private CompFlickable flickComp;
     List<(ThingDef filthDef, Pawn producer)> filthKeyScratch;
 
-    //DevNote: I could also try to make a `CompTickRare`, then you need a `<tickerType>Rare</tickerType>` and the other Code is never run. But I don't know how that would go with HashIntervalTicks.
+    public override void PostSpawnSetup(bool respawningAfterLoad)
+    {
+        base.PostSpawnSetup(respawningAfterLoad);
+        powerComp = parent.GetComp<CompPowerTrader>();
+        flickComp = parent.GetComp<CompFlickable>();
+    }
+
+    private bool IsOperational()
+    {
+        if (parent == null || !parent.Spawned || parent.IsBrokenDown()) return false;
+        if (powerComp != null && !powerComp.PowerOn) return false;
+        if (flickComp != null && !flickComp.SwitchIsOn) return false;
+        return true;
+    }
+
     public override void CompTickInterval(int delta)
     {
         base.CompTickInterval(delta);
 
         if (parent.IsHashIntervalTick(Props.tickIntervall, delta))
         {
+            if (!IsOperational()) return;
             // onlyFluidFilth: false 以便同时吸收 MilkCum_HumanMilkFilth 等（由 FluidGatheringDef.filth 支持的污物），高级桶可收集母乳污物
             var sexFluidFilths = GatheringUtility.GetNearbyFilth(this.parent, false, Props.range);
-           // ModLog.Message($"{parent.def}@{parent.PositionHeld}:Found {filths.Count()} filths and {sexFluidFilths.Count()} Fluid-Associated Filths in range {properties.range}");
             CleanFilth(sexFluidFilths);
             FilthToItem();
         }
@@ -50,11 +63,11 @@ public class PassiveFluidGathererComp : ThingComp
 
     /// <summary>
     /// Checks the current `GatheredFilth` and spawns any item inside me if there is enough Filth gathered of the right kind.
-    /// The logic for how much and what you need is done by `FluidGatheringDef`s. 
+    /// The logic for how much and what you need is done by `FluidGatheringDef`s.
     /// </summary>
     public void FilthToItem()
     {
-        if (GatheredFilth.Count == 0) return;
+        if (GatheredFilth.Count == 0 || parent?.Map == null) return;
         filthKeyScratch ??= new List<(ThingDef filthDef, Pawn producer)>();
         filthKeyScratch.Clear();
         foreach (var kv in GatheredFilth)
@@ -75,9 +88,7 @@ public class PassiveFluidGathererComp : ThingComp
             CumpilationIntegration.CumProducerForNextSpawn = producer;
             try
             {
-                Thing gatheredFluid = ThingMaker.MakeThing(fgDef.thingDef);
-                gatheredFluid.stackCount = toSpawn;
-                GenPlace.TryPlaceThing(gatheredFluid, parent.PositionHeld, parent.Map, ThingPlaceMode.Direct, out _);
+                GatheringUtility.TrySpawnFluidItems(fgDef.thingDef, toSpawn, parent.PositionHeld, parent.Map, ThingPlaceMode.Direct);
             }
             finally
             {
@@ -115,5 +126,4 @@ public class PassiveFluidGathererComp : ThingComp
             if (Props.cleanAtmostOne) return;
         }
     }
-
 }
