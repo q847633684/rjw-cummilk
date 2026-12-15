@@ -21,6 +21,7 @@ public class Hediff_CoverageController : HediffWithComps
         {
             return false;
         }
+        CalculateSeverity();
         return true;
     }
 

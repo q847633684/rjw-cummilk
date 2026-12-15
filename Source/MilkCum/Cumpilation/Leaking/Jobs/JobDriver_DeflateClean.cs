@@ -1,14 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UnityEngine;
 using Verse;
 using Verse.AI;
 using RimWorld;
-using Verse.Noise;
-using RimWorld.QuestGen;
 using rjw;
 using Cumpilation.Cumflation;
 using Cumpilation;
@@ -24,6 +19,26 @@ class JobDriver_DeflateClean : JobDriver
     public float deflateRate = 1f;
     public Hediff cumflationHediff;
     public List<Pawn> seenBy = new List<Pawn>();
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        if (Scribe.mode == LoadSaveMode.Saving)
+            seenBy?.RemoveAll(p => p == null || p.Destroyed);
+        Scribe_Values.Look(ref ticksToDeflate, "ticksToDeflate", -1000);
+        Scribe_Values.Look(ref deflateRate, "deflateRate", 1f);
+        Scribe_Collections.Look(ref seenBy, "seenBy", LookMode.Reference);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            seenBy ??= new List<Pawn>();
+            seenBy.RemoveAll(p => p == null || p.Destroyed);
+        }
+    }
+
+    protected virtual float ResolveDeflateRate()
+    {
+        return TargetA.Thing?.TryGetComp<Comp_DeflateClean>()?.deflateRate ?? 1f;
+    }
 
     public override bool TryMakePreToilReservations(bool errorOnFailed)
     {
@@ -44,11 +59,12 @@ class JobDriver_DeflateClean : JobDriver
         this.FailOn(() => GenitalAccess.ShouldFail(pawn, pawn));
         foreach (Toil prep in GenitalAccess.Prepare(pawn, pawn, this))
             yield return prep;
-        cumflationHediff = CumflationUtility.GetOrCreateCumflationHediff(pawn);
+        cumflationHediff = CumflationUtility.TryGetCumflationHediff(pawn);
         float initialSeverity = Mathf.Max(0.01f, cumflationHediff?.Severity ?? 0.01f);
-        deflateRate = TargetA.Thing?.TryGetComp<Comp_DeflateClean>()?.deflateRate ?? 1f;
+        deflateRate = ResolveDeflateRate();
         Toil deflate = ToilMaker.MakeToil("MakeNewToils");
-        seenBy = new List<Pawn>{pawn};
+        seenBy ??= new List<Pawn>();
+        if (!seenBy.Contains(pawn)) seenBy.Add(pawn);
         deflate.initAction = delegate
         {
             pawn.health.AddHediff(DefOfs.Deflating, pawn.GetGenitalsPart());
@@ -86,7 +102,8 @@ class JobDriver_DeflateClean : JobDriver
 
     protected void ResetTicksToDeflate()
     {
-        float num = GetAverageLooseness() + CumflationUtility.GetOrCreateCumflationHediff(pawn).Severity + 0.5f;
+        float severity = (cumflationHediff ?? CumflationUtility.TryGetCumflationHediff(pawn))?.Severity ?? 0f;
+        float num = GetAverageLooseness() + severity + 0.5f;
         num *= Settings.DeflateRate * deflateRate;
         num = Mathf.Max(0.01f, num);
         ModLog.Debug($"Deflate in {25f / num} ticks");
@@ -117,6 +134,7 @@ class JobDriver_DeflateClean : JobDriver
     {
 
     }
+
     public void CheckPrivacy()
     {
         if (pawn.IsPrisoner)
@@ -127,7 +145,7 @@ class JobDriver_DeflateClean : JobDriver
         {
             return;
         }
-        if (LeakCum_PrivacyUtil.CanSeeDeflateSpot(seenBy ,pawn.Position, pawn.MapHeld, out Pawn peeker) && peeker != pawn && !seenBy.Contains(peeker))
+        if (LeakCum_PrivacyUtil.CanSeeDeflateSpot(seenBy, pawn.Position, pawn.MapHeld, out Pawn peeker) && peeker != pawn && !seenBy.Contains(peeker))
         {
             pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(DefOfs.Cumpilation_Thought_SeenWhenDeflating);
             seenBy.Add(peeker);

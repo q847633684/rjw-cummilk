@@ -26,7 +26,7 @@ public class IncestousTrait : AttractionPreference
 
         // Pawn must have the incestous trait
         TraitDef incestous = ACITraitDefOf.ACI_Incestuous;
-        if (incestous != null && request.Pawn.story.traits.HasTrait(incestous))
+        if (incestous != null && request.Pawn?.story?.traits?.HasTrait(incestous) == true)
             request.SetPreference(new IncestousTrait());
     }
 

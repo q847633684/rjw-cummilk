@@ -7,11 +7,9 @@ namespace Cumpilation.Leaking;
 
 public class ThinkNode_ConditionalCumflationSeverity : ThinkNode_Conditional
 {
-    public Hediff cumflationHediff;
-
     protected override bool Satisfied(Pawn pawn)
     {
-        cumflationHediff = CumflationUtility.GetOrCreateCumflationHediff(pawn);
+        Hediff cumflationHediff = CumflationUtility.TryGetCumflationHediff(pawn);
         if (cumflationHediff == null)
         {
             return false;
@@ -23,12 +21,5 @@ public class ThinkNode_ConditionalCumflationSeverity : ThinkNode_Conditional
             return false;
         }
         return cumflationHediff.Severity > Settings.AutoDeflateMinSeverity;
-    }
-
-    public override ThinkNode DeepCopy(bool resolve = true)
-    {
-        ThinkNode_ConditionalCumflationSeverity obj = (ThinkNode_ConditionalCumflationSeverity)base.DeepCopy(resolve);
-        obj.cumflationHediff = cumflationHediff;
-        return obj;
     }
 }

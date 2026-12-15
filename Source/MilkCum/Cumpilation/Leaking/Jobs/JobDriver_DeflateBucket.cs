@@ -1,17 +1,8 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using UnityEngine;
 using Verse;
 using Verse.AI;
-using RimWorld;
-using Verse.Noise;
-using RimWorld.QuestGen;
 using rjw;
 using Cumpilation.Cumflation;
-using Cumpilation;
 using Cumpilation.Gathering;
 using MilkCum.Milk.HarmonyPatches;
 
@@ -20,6 +11,17 @@ namespace Cumpilation.Leaking;
 class JobDriver_DeflateBucket : JobDriver_DeflateClean
 {
     private float amountDeflated = 0f;
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Values.Look(ref amountDeflated, "amountDeflated", 0f);
+    }
+
+    protected override float ResolveDeflateRate()
+    {
+        return TargetA.Thing?.TryGetComp<Comp_DeflateBucket>()?.deflateRate ?? 1f;
+    }
 
     public override void DoDeflate()
     {
@@ -37,6 +39,7 @@ class JobDriver_DeflateBucket : JobDriver_DeflateClean
 
     private void SpawnCum(SexFluidDef fluid)
     {
+        if (pawn?.Map == null) return;
         float deflateMult = TargetA.Thing?.TryGetComp<Comp_DeflateBucket>()?.deflateMult ?? 1f;
         amountDeflated += CumflationUtility.FluidAmountRequiredToCumflatePawn(pawn, fluid) * 0.01f * deflateMult * Settings.DeflateMult;
         if (!GatheringUtility.TryGetItemStep(fluid, out float fluidPerItem, out ThingDef itemDef)) return;
@@ -52,10 +55,8 @@ class JobDriver_DeflateBucket : JobDriver_DeflateClean
             {
                 CumpilationIntegration.CumProducerForNextSpawn = null;
             }
-            GenPlace.TryPlaceThing(thing, job.GetTarget(TargetIndex.A).Cell , pawn.Map, ThingPlaceMode.Near);
-            pawn.Reserve(thing, job, 1, -1, null);
+            GenPlace.TryPlaceThing(thing, job.GetTarget(TargetIndex.A).Cell, pawn.Map, ThingPlaceMode.Near);
             amountDeflated -= fluidPerItem;
         }
     }
-
 }

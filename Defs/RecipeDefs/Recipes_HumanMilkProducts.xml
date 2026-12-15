@@ -52,9 +52,9 @@
 				<filter>
 					<thingDefs>
 						<li>MilkCum_HumanMilk</li>
-						<li>MilkCum_FungoidSporeMilk</li>
-						<li>MilkCum_PhytokinSapMilk</li>
-						<li>MilkCum_AlienMilk</li>
+						<li MayRequire="vanillaracesexpanded.fungoid">MilkCum_FungoidSporeMilk</li>
+						<li MayRequire="vanillaracesexpanded.phytokin">MilkCum_PhytokinSapMilk</li>
+						<li MayRequire="Ludeon.RimWorld.Anomaly">MilkCum_AlienMilk</li>
 					</thingDefs>
 				</filter>
 				<count>1</count>
@@ -63,9 +63,9 @@
 		<fixedIngredientFilter>
 			<thingDefs>
 				<li>MilkCum_HumanMilk</li>
-				<li>MilkCum_FungoidSporeMilk</li>
-				<li>MilkCum_PhytokinSapMilk</li>
-				<li>MilkCum_AlienMilk</li>
+				<li MayRequire="vanillaracesexpanded.fungoid">MilkCum_FungoidSporeMilk</li>
+				<li MayRequire="vanillaracesexpanded.phytokin">MilkCum_PhytokinSapMilk</li>
+				<li MayRequire="Ludeon.RimWorld.Anomaly">MilkCum_AlienMilk</li>
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
@@ -128,9 +128,9 @@
 				<filter>
 					<thingDefs>
 						<li>MilkCum_HumanMilk</li>
-						<li>MilkCum_FungoidSporeMilk</li>
-						<li>MilkCum_PhytokinSapMilk</li>
-						<li>MilkCum_AlienMilk</li>
+						<li MayRequire="vanillaracesexpanded.fungoid">MilkCum_FungoidSporeMilk</li>
+						<li MayRequire="vanillaracesexpanded.phytokin">MilkCum_PhytokinSapMilk</li>
+						<li MayRequire="Ludeon.RimWorld.Anomaly">MilkCum_AlienMilk</li>
 					</thingDefs>
 				</filter>
 				<count>2</count>
@@ -139,9 +139,9 @@
 		<fixedIngredientFilter>
 			<thingDefs>
 				<li>MilkCum_HumanMilk</li>
-				<li>MilkCum_FungoidSporeMilk</li>
-				<li>MilkCum_PhytokinSapMilk</li>
-				<li>MilkCum_AlienMilk</li>
+				<li MayRequire="vanillaracesexpanded.fungoid">MilkCum_FungoidSporeMilk</li>
+				<li MayRequire="vanillaracesexpanded.phytokin">MilkCum_PhytokinSapMilk</li>
+				<li MayRequire="Ludeon.RimWorld.Anomaly">MilkCum_AlienMilk</li>
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
@@ -307,9 +307,9 @@
 				<filter>
 					<thingDefs>
 						<li>MilkCum_HumanMilk</li>
-						<li>MilkCum_FungoidSporeMilk</li>
-						<li>MilkCum_PhytokinSapMilk</li>
-						<li>MilkCum_AlienMilk</li>
+						<li MayRequire="vanillaracesexpanded.fungoid">MilkCum_FungoidSporeMilk</li>
+						<li MayRequire="vanillaracesexpanded.phytokin">MilkCum_PhytokinSapMilk</li>
+						<li MayRequire="Ludeon.RimWorld.Anomaly">MilkCum_AlienMilk</li>
 					</thingDefs>
 				</filter>
 				<count>1</count>
@@ -318,9 +318,9 @@
 		<fixedIngredientFilter>
 			<thingDefs>
 				<li>MilkCum_HumanMilk</li>
-				<li>MilkCum_FungoidSporeMilk</li>
-				<li>MilkCum_PhytokinSapMilk</li>
-				<li>MilkCum_AlienMilk</li>
+				<li MayRequire="vanillaracesexpanded.fungoid">MilkCum_FungoidSporeMilk</li>
+				<li MayRequire="vanillaracesexpanded.phytokin">MilkCum_PhytokinSapMilk</li>
+				<li MayRequire="Ludeon.RimWorld.Anomaly">MilkCum_AlienMilk</li>
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>

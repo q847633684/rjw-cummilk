@@ -15,6 +15,12 @@ class JobDriver_DeflateDirty : JobDriver_DeflateClean
 {
     private float amountDeflated = 0f;
 
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Values.Look(ref amountDeflated, "amountDeflated", 0f);
+    }
+
     public override bool TryMakePreToilReservations(bool errorOnFailed)
     {
         return pawn.Reserve(job.GetTarget(TargetIndex.A).Cell, job, 1, -1, null, errorOnFailed);
@@ -32,11 +38,12 @@ class JobDriver_DeflateDirty : JobDriver_DeflateClean
         this.FailOn(() => GenitalAccess.ShouldFail(pawn, pawn));
         foreach (Toil prep in GenitalAccess.Prepare(pawn, pawn, this))
             yield return prep;
-        cumflationHediff = CumflationUtility.GetOrCreateCumflationHediff(pawn);
+        cumflationHediff = CumflationUtility.TryGetCumflationHediff(pawn);
         float initialSeverity = Mathf.Max(0.01f, cumflationHediff?.Severity ?? 0.01f);
         deflateRate = 1f;
         Toil deflate = ToilMaker.MakeToil("DeflateDirty");
-        seenBy = new List<Pawn> { pawn };
+        seenBy ??= new List<Pawn>();
+        if (!seenBy.Contains(pawn)) seenBy.Add(pawn);
         deflate.initAction = delegate
         {
             pawn.health.AddHediff(DefOfs.Deflating, pawn.GetGenitalsPart());
@@ -80,6 +87,7 @@ class JobDriver_DeflateDirty : JobDriver_DeflateClean
 
     private void SpawnFilth(SexFluidDef fluid)
     {
+        if (pawn?.Map == null) return;
         amountDeflated += CumflationUtility.FluidAmountRequiredToCumflatePawn(pawn, fluid) * 0.01f * Settings.LeakMult;
         if (fluid?.filth == null || !GatheringUtility.TryGetFilthStep(fluid, out float fluidPerFilth)) return;
         while (amountDeflated >= fluidPerFilth)

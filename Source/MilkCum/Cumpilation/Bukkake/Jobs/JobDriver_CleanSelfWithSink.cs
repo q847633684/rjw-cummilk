@@ -18,11 +18,18 @@ public class JobDriver_CleanSelfWithSink : JobDriver
     protected Hediff hediffcache;
     protected List<Hediff_CoverageController> controllers;
 
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Values.Look(ref progress, "progress", 0f);
+        Scribe_Values.Look(ref severitycache, "severitycache", 1f);
+    }
+
     protected float CleaningTime
     {
         get
         {
-            return (hediffcache != null ) ? BukkakeUtility.TicksToCleanSplashFromSelf(hediffcache, globalFactor:2.5f) : severitycache * UNITTIME;
+            return (hediffcache != null) ? BukkakeUtility.TicksToCleanSplashFromSelf(hediffcache, globalFactor: 2.5f) : severitycache * UNITTIME;
         }
     }
 
@@ -38,6 +45,7 @@ public class JobDriver_CleanSelfWithSink : JobDriver
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
+        this.FailOnDespawnedNullOrForbidden(TargetIndex.B);
         this.FailOn(delegate
         {
             List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
@@ -46,7 +54,7 @@ public class JobDriver_CleanSelfWithSink : JobDriver
         yield return Toils_Goto.GotoThing(TargetIndex.B, PathEndMode.ClosestTouch);
         Toil cleaning = new Toil
         {
-            initAction = CleaningInit,
+            initAction = () => CleaningInit(resetProgress: true),
             tickAction = CleaningTick,
             defaultCompleteMode = ToilCompleteMode.Never
         };
@@ -58,12 +66,17 @@ public class JobDriver_CleanSelfWithSink : JobDriver
 
     protected void CleaningInit()
     {
-        if (FluidSink == null)
+        CleaningInit(resetProgress: true);
+    }
+
+    protected void CleaningInit(bool resetProgress)
+    {
+        if (FluidSink == null || FluidSink.Destroyed || !FluidSink.Spawned)
         {
             pawn.jobs.EndCurrentJob(JobCondition.Errored);
             return;
         }
-        hediffcache = pawn.health.hediffSet.hediffs.Find(x => BukkakeUtility.IsSplashHediff(x) && BukkakeUtility.IsSupportedSink(x.def,FluidSink));
+        hediffcache = pawn.health.hediffSet.hediffs.Find(x => BukkakeUtility.IsSplashHediff(x) && BukkakeUtility.IsSupportedSink(x.def, FluidSink));
         controllers = pawn.health.hediffSet.hediffs.Where(c => c is Hediff_CoverageController).Cast<Hediff_CoverageController>().ToList();
 
         GatherBuilding = FluidSink.def.GetModExtension<FluidGatheringBuilding>();
@@ -78,7 +91,8 @@ public class JobDriver_CleanSelfWithSink : JobDriver
         }
         else
         {
-            progress = 0f;
+            if (resetProgress)
+                progress = 0f;
             severitycache = hediffcache.Severity;
             if (float.IsNaN(severitycache)) //TODO: Figure out WHY NaN is here
                 severitycache = 0.1f;
@@ -87,17 +101,28 @@ public class JobDriver_CleanSelfWithSink : JobDriver
 
     protected void CleaningTick()
     {
+        if (hediffcache == null || controllers == null)
+        {
+            CleaningInit(resetProgress: false);
+            if (hediffcache == null) return;
+        }
         progress++;
         if (progress > CleaningTime)
         {
             Cleaned();
-            controllers.ForEach(c => c.CalculateSeverity());
+            if (controllers != null)
+            {
+                for (int i = 0; i < controllers.Count; i++)
+                {
+                    controllers[i]?.CalculateSeverity();
+                }
+            }
         }
     }
 
     protected void Cleaned()
     {
-        if (hediffcache != null)
+        if (hediffcache != null && FluidSink != null && !FluidSink.Destroyed)
         {
             (SexFluidDef, float) splashItems = BukkakeUtility.SplashToFluidAmount(hediffcache.def, hediffcache.Severity, pawn.BodySize);
 
@@ -114,7 +139,7 @@ public class JobDriver_CleanSelfWithSink : JobDriver
                 CumpilationIntegration.CumProducerForNextSpawn = null;
             }
         }
-        CleaningInit();
+        CleaningInit(resetProgress: true);
     }
 
     protected void Finish()

@@ -22,15 +22,15 @@ public class FluidUtility
 
     public static List<ISexPartHediff> GetGenitalsWithFluids(Pawn pawn, bool filterForShootsOnOrgasm = false)
     {
-        List<ISexPartHediff> results = new List<ISexPartHediff>();            
+        List<ISexPartHediff> results = new List<ISexPartHediff>();
+        if (pawn == null) return results;
         foreach (var part in rjw.Genital_Helper.get_AllPartsHediffList(pawn))
         {
+            if (part is not ISexPartHediff partCasted) continue;
             var def = GetHediffDefSexPart(part);
-            ISexPartHediff partCasted = (ISexPartHediff)part;
             if (def == null) continue;
-            if (partCasted.GetPartComp().Fluid == null) continue;
+            if (partCasted.GetPartComp()?.Fluid == null) continue;
             if (filterForShootsOnOrgasm && !def.produceFluidOnOrgasm) continue;
-            //ModLog.Debug($"Found Genital {part} for {pawn} with Fluid {partCasted.GetPartComp().Fluid}");
             results.Add(partCasted);
         }
         return results;

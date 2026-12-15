@@ -1,33 +1,33 @@
 using RimWorld;
 using rjw;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Verse;
 
 namespace Cumpilation.Common;
 
 public class IngestionOutcomeDoer_PermanentFluidChange : IngestionOutcomeDoer_PartTargetting
 {
-
     public SexFluidDef fluid;
 
-    protected bool wasApplied = false; // internal note to enable the "Ingestion With Penalty on Failure"
+    protected bool TryApplyFluidChange(Pawn pawn)
+    {
+        if (pawn == null) return false;
+        bool applied = false;
+        foreach (ISexPartHediff sexPart in GetSexPartHediffs(pawn))
+        {
+            var comp = sexPart?.GetPartComp();
+            if (comp == null || comp.Fluid == fluid)
+                continue;
+
+            comp.Fluid = fluid;
+            applied = true;
+        }
+        return applied;
+    }
 
     protected override void DoIngestionOutcomeSpecial(Pawn pawn, Thing ingested, int ingestedCount)
     {
         if (pawn == null) return;
         ModLog.Debug($"{pawn} is consuming {ingestedCount} counts of {ingested}");
-
-        foreach (ISexPartHediff sexPart in GetSexPartHediffs(pawn))
-        {
-            if (sexPart.GetPartComp().Fluid == fluid)
-                continue;
-            
-            sexPart.GetPartComp().Fluid = fluid;
-            wasApplied = true;
-        }
+        TryApplyFluidChange(pawn);
     }
 }

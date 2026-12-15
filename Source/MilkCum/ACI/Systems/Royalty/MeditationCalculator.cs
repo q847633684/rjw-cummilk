@@ -186,7 +186,7 @@ public static class MeditationCalculator
         float weatherMaxRangeCap = GetWeatherMaxRangeCap(pawn1.Map);
         if (weatherMaxRangeCap > 0f && num > weatherMaxRangeCap)
         {
-            return weatherMaxRangeCap;
+            return float.MaxValue;
         }
         return num;
     }
@@ -372,7 +372,7 @@ public static class MeditationCalculator
         float weatherMaxRangeCap = GetWeatherMaxRangeCap(pawn.Map);
         if (weatherMaxRangeCap > 0f && num > weatherMaxRangeCap)
         {
-            return weatherMaxRangeCap;
+            return float.MaxValue;
         }
         return num;
     }
