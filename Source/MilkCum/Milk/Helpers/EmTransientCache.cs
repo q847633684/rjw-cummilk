@@ -45,6 +45,8 @@ public static class EmTransientCache
         PawnColumnWorker_MilkFullness.ClearTransientCaches();
         ListerAsync.ClearTransientCaches();
         FuckMachineRegistry.ClearTransientCaches();
+        BreastPoolTooltipHelper.ClearTransientCaches();
+        MilkRiskTipHelper.ClearTransientCaches();
     }
 
     /// <summary>按「记录 tick」清理：now - value &gt;= maxAge 则删；now &lt; value 视为回退亦删。</summary>

@@ -60,6 +60,6 @@ public class WorkGiver_CleanSelf : WorkGiver_Scanner
 
     public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
-        return JobMaker.MakeJob(DefOfs.Cumpilation_CleanSelf);
+        return JobMaker.MakeJob(DefOfs.Cumpilation_CleanSelf, pawn);
     }
 }

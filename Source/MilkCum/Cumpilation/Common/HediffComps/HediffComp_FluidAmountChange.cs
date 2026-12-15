@@ -45,9 +45,11 @@ public class HediffComp_FluidAmountChange : HediffComp
         for (int i = 0; i < storedHediffs.Count; i++)
         {
             Hediff part = storedHediffs[i];
-            if (part is ISexPartHediff sexPart)
+            if (part is ISexPartHediff sexPart && Props.multiplier != 0f)
             {
-                sexPart.GetPartComp().partFluidMultiplier *= 1/ Props.multiplier;
+                var comp = sexPart.GetPartComp();
+                if (comp != null)
+                    comp.partFluidMultiplier *= 1f / Props.multiplier;
             }
         }
     }
@@ -56,8 +58,11 @@ public class HediffComp_FluidAmountChange : HediffComp
     {
         base.CompExposeData();
         Scribe_Collections.Look<Hediff>(ref storedHediffs, "storedHediffs", LookMode.Reference);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit && storedHediffs != null)
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            storedHediffs ??= new List<Hediff>();
             storedHediffs.RemoveAll(h => h == null || h.pawn == null || h.pawn.Destroyed);
+        }
     }
 
 

@@ -54,15 +54,6 @@ public static class GeneticPatches
         }
     }
 
-    [HarmonyPatch(typeof(Pawn), "Destroy")]
-    public static class Patch_Pawn_Destroy
-    {
-        public static void Postfix(Pawn __instance)
-        {
-            Find.World?.GetComponent<BloodlineGeneWorldData>()?.DeregisterPawn(__instance);
-        }
-    }
-
     [HarmonyPatch(typeof(PawnGenerator), "GeneratePawn", new Type[] { typeof(PawnGenerationRequest) })]
     [HarmonyPriority(600)]
     public static class Patch_PawnGenerator_GeneratePawn

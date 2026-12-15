@@ -51,6 +51,13 @@ public static class MilkRiskTipHelper
     static int _riskCacheTick = -1;
     static string _riskCacheResult;
 
+    public static void ClearTransientCaches()
+    {
+        _riskCachePawn = null;
+        _riskCacheTick = -1;
+        _riskCacheResult = null;
+    }
+
     /// <summary>OPT-01：按 (Pawn, tick) 快照缓存，悬停帧内复用。</summary>
     public static string BuildRiskTipBlock(Pawn pawn)
     {

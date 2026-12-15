@@ -2,7 +2,7 @@ using Verse;
 
 namespace MilkCum.ACI.Systems.Reproduction;
 
-public struct PendingBirthProcessing : IExposable
+public sealed class PendingBirthProcessing : IExposable
 {
     public int babyId;
 
@@ -11,6 +11,8 @@ public struct PendingBirthProcessing : IExposable
     public int fatherId;
 
     public int scheduledTick;
+
+    public PendingBirthProcessing() { }
 
     public PendingBirthProcessing(int babyId, int motherId, int fatherId, int scheduledTick)
     {

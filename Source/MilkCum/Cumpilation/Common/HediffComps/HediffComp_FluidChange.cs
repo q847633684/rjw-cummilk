@@ -62,8 +62,10 @@ public class HediffComp_FluidChange : HediffComp
 
         Scribe_Collections.Look<Hediff>(ref storedHediffs, "storedHediffs", LookMode.Reference);
         Scribe_Collections.Look<SexFluidDef>(ref storedDefs, "storedDefs", LookMode.Def);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit && storedHediffs != null)
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
+            storedHediffs ??= new List<Hediff>();
+            storedDefs ??= new List<SexFluidDef>();
             for (int i = storedHediffs.Count - 1; i >= 0; i--)
             {
                 if (storedHediffs[i] != null && storedHediffs[i].pawn != null && !storedHediffs[i].pawn.Destroyed)

@@ -19,7 +19,12 @@ public class HediffComp_SourceStorage : HediffComp
     public override void CompExposeData()
     {
         base.CompExposeData();
-        Scribe_Collections.Look<FluidSource>(ref this.sources, "sources",lookMode:LookMode.Deep);
+        Scribe_Collections.Look<FluidSource>(ref this.sources, "sources", lookMode: LookMode.Deep);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            this.sources ??= new List<FluidSource>();
+            this.sources.RemoveAll(s => s == null);
+        }
     }
 
     public void AddOrMerge(FluidSource incoming)

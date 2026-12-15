@@ -40,6 +40,18 @@
     <!-- 可选：乳腺炎读 Hygiene Need；Cumpilation 马桶/淋浴泄精补丁依赖 DBH Def 已加载 -->
     <li>Dubwise.DubsBadHygiene</li>
     <li>Dubwise.DubsBadHygiene.Lite</li>
+    <!-- 可选 DLC 与第三方联动（与 LoadFolders.xml 条件加载对齐） -->
+    <li>Ludeon.RimWorld.Ideology</li>
+    <li>Ludeon.RimWorld.Royalty</li>
+    <li>Ludeon.RimWorld.Anomaly</li>
+    <li>vanillaexpanded.achievements</li>
+    <li>vanillaexpanded.outposts</li>
+    <li>vanillaracesexpanded.phytokin</li>
+    <li>vanillaracesexpanded.fungoid</li>
+    <li>vanillaracesexpanded.pigskin</li>
+    <li>pupa.insectgirls</li>
+    <li>vanillaexpanded.vcooke</li>
+    <li>rjw.sexperience.ideology</li>
   </loadAfter>
   <loadBefore>
     <li>Vegapnk.rjw.genes</li>

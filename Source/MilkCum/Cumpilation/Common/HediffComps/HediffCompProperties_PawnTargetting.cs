@@ -13,8 +13,7 @@ public class HediffCompProperties_PawnTargetting : HediffCompProperties, IPawnTa
     public bool allowMen = true;
     public bool allowWomen = true;
     public bool allowFutas = true;
-    public bool allowAnimals = Settings.EnableOscillationMechanicsForAnimals;
-    //public bool allowAnimals = false;
+    public bool? allowAnimals;
 
     public List<HediffDef> blockingHediffs = new List<HediffDef>();
     public List<TraitDef> blockingTraits = new List<TraitDef>();
@@ -24,6 +23,6 @@ public class HediffCompProperties_PawnTargetting : HediffCompProperties, IPawnTa
     public bool IsValidPawn(Pawn pawn)
     {
         return
-            PartUtility.IsValidPawn(pawn, allowMen: allowMen, allowWomen: allowWomen, allowFutas: allowFutas, allowAnimals: allowAnimals, blockingHediffs: blockingHediffs, blockingTraits: blockingTraits, onlyAdults: onlyAdults);
+            PartUtility.IsValidPawn(pawn, allowMen: allowMen, allowWomen: allowWomen, allowFutas: allowFutas, allowAnimals: allowAnimals ?? Settings.EnableOscillationMechanicsForAnimals, blockingHediffs: blockingHediffs, blockingTraits: blockingTraits, onlyAdults: onlyAdults);
     }
 }

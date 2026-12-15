@@ -45,26 +45,6 @@ public static class PreceptCleanupPatches
         }
     }
 
-    [HarmonyPatch(typeof(Pawn), "Kill")]
-    [HarmonyPriority(600)]
-    public static class Patch_Pawn_Kill
-    {
-        public static void Postfix(Pawn __instance)
-        {
-            ClearCache(__instance);
-        }
-    }
-
-    [HarmonyPatch(typeof(Pawn), "Destroy")]
-    [HarmonyPriority(600)]
-    public static class Patch_Pawn_Destroy
-    {
-        public static void Postfix(Pawn __instance)
-        {
-            ClearCache(__instance);
-        }
-    }
-
     private static readonly FieldInfo pawnField = AccessTools.Field(typeof(Pawn_IdeoTracker), "pawn");
 
     private static void ClearCachesForPawn(Pawn pawn)
@@ -84,8 +64,4 @@ public static class PreceptCleanupPatches
         }
     }
 
-    private static void ClearCache(Pawn pawn)
-    {
-        ACIMod.PreceptHandler?.ClearCacheForPawn(pawn);
-    }
 }

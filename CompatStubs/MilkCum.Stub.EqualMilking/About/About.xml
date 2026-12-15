@@ -17,7 +17,7 @@
   </loadAfter>
   <description>
 空壳兼容桥：packageId 为 akaster.equalmilking，仅用于满足其它模组的硬依赖 / ModLister 检测。
-真实逻辑在「乳井」(TianTian.MilkCum)。不恢复旧 MilkCum_* Def 或 Equal* 类型 API。
+真实逻辑在「乳井」(TianTian.MilkCum)。不恢复旧 EM_* Def 或 Equal* 类型 API。
 注意：本 stub 不能替代 Human Cattle。
   </description>
 </ModMetaData>

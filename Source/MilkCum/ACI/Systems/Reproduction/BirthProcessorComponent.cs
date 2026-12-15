@@ -38,7 +38,7 @@ public class BirthProcessorComponent : GameComponent
         PendingBirthProcessing result;
         while (num < 3 && _pendingProcessing.TryPeek(out result))
         {
-            if (result.IsExpired(currentTick))
+            if (result == null || result.IsExpired(currentTick))
             {
                 _pendingProcessing.TryDequeue(out var _);
                 continue;
@@ -99,6 +99,7 @@ public class BirthProcessorComponent : GameComponent
             list = _pendingProcessing.ToList();
             list2 = _processedBabies.Keys.ToList();
         }
+        Scribe_Values.Look(ref _lastProcessingTick, "lastProcessingTick", 0);
         Scribe_Collections.Look(ref list, "pendingProcessing", LookMode.Deep);
         Scribe_Collections.Look(ref list2, "processedBabies", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.LoadingVars)

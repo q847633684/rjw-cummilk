@@ -1,5 +1,6 @@
 using MilkCum.ACI.Core.Mod;
 using MilkCum.ACI.Core.Utilities;
+using MilkCum.ACI.Systems.Genetics;
 using HarmonyLib;
 using Verse;
 
@@ -24,6 +25,10 @@ public static class BloodlineCleanupPatches
         public static void Postfix(Pawn __instance)
         {
             CleanupPawnData(__instance);
+            if (__instance != null)
+            {
+                Find.World?.GetComponent<BloodlineGeneWorldData>()?.DeregisterPawn(__instance);
+            }
         }
     }
 

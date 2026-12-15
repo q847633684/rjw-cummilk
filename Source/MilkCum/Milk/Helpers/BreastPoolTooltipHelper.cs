@@ -28,6 +28,19 @@ public static class BreastPoolTooltipHelper
     static int _pairCacheTick = -1;
     static string _pairCacheResult;
 
+    public static void ClearTransientCaches()
+    {
+        _sideCachePawn = null;
+        _sideCacheKey = null;
+        _sideCacheTick = -1;
+        _sideCacheResult = null;
+        _pairCachePawn = null;
+        _pairCacheKey = null;
+        _pairCacheTick = -1;
+        _pairCacheResult = null;
+        TooltipPoolScratch.Clear();
+    }
+
     /// <summary>侧状态 Hediff 悬停：仅本侧奶量/流速/修正（不含对侧与对总览）。</summary>
     public static string BuildBreastSideTip(Pawn pawn, Hediff_MilkCumBreastSide side)
     {

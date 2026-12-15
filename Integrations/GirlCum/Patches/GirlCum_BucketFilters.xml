@@ -46,16 +46,24 @@
 		</value>
 	</Operation>
 
-	<Operation Class="PatchOperationAdd">
+	<Operation Class="PatchOperationConditional">
 		<xpath>Defs/ThingDef[defName="stool_with_cumbucket"]/building/fixedStorageSettings/filter/thingDefs</xpath>
-		<value>
-			<li>MilkCum_GirlCum</li>
-		</value>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="stool_with_cumbucket"]/building/fixedStorageSettings/filter/thingDefs</xpath>
+			<value>
+				<li>MilkCum_GirlCum</li>
+			</value>
+		</match>
+		<success>Always</success>
 	</Operation>
-	<Operation Class="PatchOperationAdd">
+	<Operation Class="PatchOperationConditional">
 		<xpath>Defs/ThingDef[defName="stool_with_cumbucket"]/building/defaultStorageSettings/filter/thingDefs</xpath>
-		<value>
-			<li>MilkCum_GirlCum</li>
-		</value>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="stool_with_cumbucket"]/building/defaultStorageSettings/filter/thingDefs</xpath>
+			<value>
+				<li>MilkCum_GirlCum</li>
+			</value>
+		</match>
+		<success>Always</success>
 	</Operation>
 </Patch>

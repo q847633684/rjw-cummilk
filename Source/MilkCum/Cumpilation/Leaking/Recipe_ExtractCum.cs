@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using System.Linq;
 using Cumpilation.Cumflation;
 using Cumpilation.Gathering;
+using MilkCum.Compat;
+using MilkCum.Milk.HarmonyPatches;
 using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
 using RimWorld;
@@ -62,7 +64,9 @@ public class Recipe_ExtractCum : Recipe_Surgery
             {
                 SpawnCum(pawn, billDoer, DefOfs.Cum, cumflationHediff.Severity);
             }
+            float removedSeverity = cumflationHediff.Severity;
             pawn.health.RemoveHediff(cumflationHediff);
+            MenstruationCompat.NotifyCumflationSeverityReduced(pawn, removedSeverity);
         }
         finally
         {
@@ -76,6 +80,14 @@ public class Recipe_ExtractCum : Recipe_Surgery
         if (!GatheringUtility.TryGetItemStep(fluid, out float fluidPerItem, out ThingDef itemDef)) return;
         int count = (int)(fluidAmount / fluidPerItem);
         if (count <= 0) return;
-        GatheringUtility.TrySpawnFluidItems(itemDef, count, billDoer.PositionHeld, billDoer.MapHeld, ThingPlaceMode.Near);
+        CumpilationIntegration.CumProducerForNextSpawn = pawn;
+        try
+        {
+            GatheringUtility.TrySpawnFluidItems(itemDef, count, billDoer.PositionHeld, billDoer.MapHeld, ThingPlaceMode.Near);
+        }
+        finally
+        {
+            CumpilationIntegration.CumProducerForNextSpawn = null;
+        }
     }
 }

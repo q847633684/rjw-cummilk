@@ -82,7 +82,7 @@ public class KinshipAttraction : AttractionPreference
         if (initiator == null || target == null) return 1f;
         var preceptHandler = ACIMod.PreceptHandler;
         if (preceptHandler == null) return 1f;
-        float rapistMultiplier = CalculateRapistMultiplier();
+        float rapistMultiplier = CalculateRapistMultiplier(initiator);
 
         if (preceptHandler.PawnHasPrecept(initiator, "ACI_Kin_Seeking_Favored"))
         {
@@ -108,9 +108,9 @@ public class KinshipAttraction : AttractionPreference
     /// Checks for presence of Sexperience ideology rapist precepts
     /// TODO: Add SCE when it's ready
     /// </summary>
-    private static float CalculateRapistMultiplier()
+    private static float CalculateRapistMultiplier(Pawn initiator)
     {
-        Ideo playerIdeo = Faction.OfPlayer?.ideos?.PrimaryIdeo;
+        Ideo playerIdeo = initiator?.Ideo;
         if (playerIdeo == null) return 1f;
 
         // BUG-10：先查戒律（光荣 1.5 > 可接受 1.25），未命中再回退 Rapist Meme（1.25），
