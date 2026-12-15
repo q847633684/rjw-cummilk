@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MilkCum_BreastCareWork.label>乳房护理</MilkCum_BreastCareWork.label>
+  <MilkCum_BreastCareWork.gerund>正在护理乳房</MilkCum_BreastCareWork.gerund>
+  <MilkCum_BreastCareWork.verb>护理乳房</MilkCum_BreastCareWork.verb>
+  <MilkCum_MilkEntity.label>给目标挤奶</MilkCum_MilkEntity.label>
+  <MilkCum_MilkEntity.gerund>正在挤奶</MilkCum_MilkEntity.gerund>
+  <MilkCum_MilkEntity.verb>挤奶</MilkCum_MilkEntity.verb>
+  <WorkGiver_Cumpilation_CleanSelf.label>自行清理体液</WorkGiver_Cumpilation_CleanSelf.label>
+  <WorkGiver_Cumpilation_CleanSelf.gerund>正在自行清理</WorkGiver_Cumpilation_CleanSelf.gerund>
+  <WorkGiver_Cumpilation_CleanSelf.verb>清理自身</WorkGiver_Cumpilation_CleanSelf.verb>
+  <WorkGiver_Cumpilation_CleanSelfWithSink.label>在水池收集体液</WorkGiver_Cumpilation_CleanSelfWithSink.label>
+  <WorkGiver_Cumpilation_CleanSelfWithSink.gerund>正在收集体液至</WorkGiver_Cumpilation_CleanSelfWithSink.gerund>
+  <WorkGiver_Cumpilation_CleanSelfWithSink.verb>收集体液至</WorkGiver_Cumpilation_CleanSelfWithSink.verb>
+</LanguageData>

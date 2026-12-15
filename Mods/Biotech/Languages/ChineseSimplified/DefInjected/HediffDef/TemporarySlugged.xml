@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Cumpilation_temporarySlugged.label>暂时粘液化</Cumpilation_temporarySlugged.label>
+  <Cumpilation_temporarySlugged.description>受药物影响，精液已被暂时转化为有毒粘液。</Cumpilation_temporarySlugged.description>
+  <Cumpilation_temporarySlugged.stages.0.label>药效消退</Cumpilation_temporarySlugged.stages.0.label>
+  <Cumpilation_temporarySlugged.stages.1.label>已转化</Cumpilation_temporarySlugged.stages.1.label>
+  <Cumpilation_temporarySlugged.stages.2.label>刚刚生效</Cumpilation_temporarySlugged.stages.2.label>
+</LanguageData>

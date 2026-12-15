@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MilkCum_MilkDiet_Required.label>推崇人奶餐食</MilkCum_MilkDiet_Required.label>
+  <MilkCum_MilkDiet_Required.description>信徒应在饮食中包含人奶制品。食用人奶制品能坚定信仰。</MilkCum_MilkDiet_Required.description>
+  <MilkCum_MilkDiet_Forbidden.label>禁止人奶餐食</MilkCum_MilkDiet_Forbidden.label>
+  <MilkCum_MilkDiet_Forbidden.description>食用人奶制品属于禁忌。信徒误食后会感到愧疚。</MilkCum_MilkDiet_Forbidden.description>
+  <MilkCum_IdeoRole_WetNurse.label>乳母</MilkCum_IdeoRole_WetNurse.label>
+  <MilkCum_IdeoRole_WetNurse.description>殖民地专职乳母。哺乳与照护产奶者会带来履职的满足感。</MilkCum_IdeoRole_WetNurse.description>
+  <MilkCum_IdeoRole_Milker.label>挤奶官</MilkCum_IdeoRole_Milker.label>
+  <MilkCum_IdeoRole_Milker.description>殖民地专职挤奶员。为高满度产奶者采奶是应尽职责。</MilkCum_IdeoRole_Milker.description>
+  <MilkCum_Milking_CommunalRite.label>集体挤奶仪式</MilkCum_Milking_CommunalRite.label>
+  <MilkCum_Milking_CommunalRite.description>信众举行集体挤奶/哺乳仪式，以增进羁绊并促进喷乳反射。</MilkCum_Milking_CommunalRite.description>
+  <MilkCum_Milking_Sacred.label>神圣挤奶</MilkCum_Milking_Sacred.label>
+  <MilkCum_Milking_Sacred.description>挤奶与哺乳神圣不可侵犯。强迫挤奶是罪孽，自愿哺乳则蒙受祝福。</MilkCum_Milking_Sacred.description>
+  <MilkCum_Milking_RanchUtility.label>牧场式挤奶</MilkCum_Milking_RanchUtility.label>
+  <MilkCum_Milking_RanchUtility.description>乳汁是殖民地的重要资源，按时采集高满度产奶者乃份内之事。</MilkCum_Milking_RanchUtility.description>
+  <MilkCum_Milking_Taboo.label>挤奶禁忌</MilkCum_Milking_Taboo.label>
+  <MilkCum_Milking_Taboo.description>对人类挤奶有违体面，泌乳中的殖民者会感到羞耻愧疚。</MilkCum_Milking_Taboo.description>
+</LanguageData>

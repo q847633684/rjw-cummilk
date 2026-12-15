@@ -1,5 +1,9 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <ChastityCage.label>贞操笼</ChastityCage.label>
   <ChastityCage.description>阴茎上的贞操笼，阻止勃起。</ChastityCage.description>
+  <ChastityCageSmall.label>贞操笼（小号）</ChastityCageSmall.label>
+  <ChastityCageSmall.description>小号阴茎贞操笼，阻止勃起。长期佩戴可能会导致阴茎尺寸萎缩。</ChastityCageSmall.description>
+  <ChastityCageMicro.label>贞操笼（微号）</ChastityCageMicro.label>
+  <ChastityCageMicro.description>微号阴茎贞操笼，阻止勃起。长期佩戴可能会导致阴茎尺寸萎缩。</ChastityCageMicro.description>
 </LanguageData>

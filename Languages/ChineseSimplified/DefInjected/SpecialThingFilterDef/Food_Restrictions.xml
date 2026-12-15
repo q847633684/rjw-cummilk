@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Cumpilation_AllowWithCum.label>允许含精液食物</Cumpilation_AllowWithCum.label>
+  <Cumpilation_AllowWithCum.description>允许添加了体液作为佐料的食物。</Cumpilation_AllowWithCum.description>
+  <Cumpilation_AllowWithoutCum.label>允许不含精液食物</Cumpilation_AllowWithoutCum.label>
+  <Cumpilation_AllowWithoutCum.description>允许未添加体液的普通食物。</Cumpilation_AllowWithoutCum.description>
+  <MilkCum_AllowHumanMilkProducts.label>允许人奶及乳制品</MilkCum_AllowHumanMilkProducts.label>
+  <MilkCum_AllowHumanMilkProducts.description>允许人奶以及由人奶制成的酸奶、奶酪等制品。</MilkCum_AllowHumanMilkProducts.description>
+  <MilkCum_AllowWithoutHumanMilkProducts.label>允许不含人奶制品食物</MilkCum_AllowWithoutHumanMilkProducts.label>
+  <MilkCum_AllowWithoutHumanMilkProducts.description>允许非人奶且不含人奶衍生制品的食物。</MilkCum_AllowWithoutHumanMilkProducts.description>
+</LanguageData>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Cumpilation_NumOfConsumedSlug.label>饮用粘液次数</Cumpilation_NumOfConsumedSlug.label>
+  <Cumpilation_NumOfConsumedSlug.description>饮用粘液的累计次数。</Cumpilation_NumOfConsumedSlug.description>
+  <Cumpilation_AmountConsumedSlug.label>饮用粘液量（mL）</Cumpilation_AmountConsumedSlug.label>
+  <Cumpilation_AmountConsumedSlug.description>饮用粘液的累计总量（毫升）。</Cumpilation_AmountConsumedSlug.description>
+</LanguageData>

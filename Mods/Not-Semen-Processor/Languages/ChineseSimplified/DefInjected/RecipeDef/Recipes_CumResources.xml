@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Make_Samenstein.label>制作精石</Make_Samenstein.label>
+  <Make_Samenstein.description>用精液加工制作精石。</Make_Samenstein.description>
+  <Make_Samenstein.jobString>正在制作精石。</Make_Samenstein.jobString>
+  <Make_Spermatuch.label>制作精布</Make_Spermatuch.label>
+  <Make_Spermatuch.description>用精液纺制精布。</Make_Spermatuch.description>
+  <Make_Spermatuch.jobString>正在制作精布。</Make_Spermatuch.jobString>
+</LanguageData>
