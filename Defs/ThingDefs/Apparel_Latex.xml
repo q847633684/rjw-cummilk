@@ -318,4 +318,49 @@
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLactationStim"><flowMult>1</flowMult><letdownMult>1.07</letdownMult></li>
         </comps>
     </ThingDef>
+
+    <ThingDef ParentName="MilkCum_LatexApparelBase">
+        <defName>MilkCum_LatexSemenCollectionBelt</defName>
+        <label>latex semen-collection belt</label>
+        <description>Glossy belt with a small tube and bottle pocket. Slowly draws ejaculate into carried bottles while worn; conflicts with chastity and other bondage belts.</description>
+        <tickerType>Rare</tickerType>
+        <graphicData>
+            <texPath>Things/Item/Apparel/PortableCumPump</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <costList>
+            <Synthread>25</Synthread>
+            <Steel>25</Steel>
+            <ComponentIndustrial>1</ComponentIndustrial>
+        </costList>
+        <statBases>
+            <Mass>0.45</Mass>
+            <WorkToMake>3200</WorkToMake>
+            <EquipDelay>3</EquipDelay>
+        </statBases>
+        <recipeMaker>
+            <researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+            <recipeUsers><li>ElectricTailoringBench</li><li>TableMachining</li></recipeUsers>
+        </recipeMaker>
+        <apparel>
+            <countsAsClothingForNudity>false</countsAsClothingForNudity>
+            <bodyPartGroups><li>GenitalsBPG</li><li>Legs</li></bodyPartGroups>
+            <layers>
+                <li>BeltsOnSkinBondage</li>
+            </layers>
+            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexSemenBelt/LatexSemenBelt</wornGraphicPath>
+            <tags>
+                <li>MilkCum</li>
+                <li>SizedApparel_ShowPrivateCrotch</li>
+            </tags>
+            <developmentalStageFilter>Adult</developmentalStageFilter>
+        </apparel>
+        <comps>
+            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexThickness"/>
+            <li Class="MilkCum.Milk.Comps.CompProperties_PortableCumPump">
+                <fluidPerHour>2.5</fluidPerHour>
+                <minFluid>1</minFluid>
+            </li>
+        </comps>
+    </ThingDef>
 </Defs>

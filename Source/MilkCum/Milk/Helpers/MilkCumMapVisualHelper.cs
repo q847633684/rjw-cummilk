@@ -170,7 +170,7 @@ public static class MilkCumMapVisualHelper
         basePos.y = altitude;
         float yaw = RotationYaw(facing);
 
-        if (levels.Cum01 > 0.05f)
+        if (levels.Cum01 > 0.05f && !BodyFluidOverlayDedup.PreferExternalBodyCumOverlay(pawn))
         {
             float a = Mathf.Clamp01(levels.Cum01 * boost) * 0.88f;
             Vector3 pelvis = basePos + MapLocalOffset(pawn, PelvisOffset(facing));

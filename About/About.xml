@@ -74,7 +74,9 @@
     <li>worldie.allowconsensualincest</li>
     <li>Abraxas.Tweaks.Incest</li>
     <li>nugerumon.IWantIncest</li>
-    <!-- 不把 vegapnk.cumpilation 列入互斥：CompatStubs 空壳需占用该 id；真·独立 Cumpilation 带 DLL 时由运行时检测警告 -->
+    <!-- 乳胶内衣柜（含面罩/刺激束腰/采精腰带等）已内置；与 Nekonomicon Latex Clothing 勿同开 -->
+    <li>Nekonomicon.Latex</li>
+    <!-- 真·独立 Cumpilation（vegapnk.cumpilation）与空壳同 packageId，不能写 incompatibleWith；带 DLL 时见启动 Log.Error -->
   </incompatibleWith>
   <description>
 乳井（MilkCum）：泌乳 + 精液收集合并（已内置 Cumpilation）。packageId：TianTian.MilkCum。

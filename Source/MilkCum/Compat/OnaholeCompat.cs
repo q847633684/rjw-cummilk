@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace MilkCum.Compat;
@@ -20,6 +22,8 @@ public static class OnaholeCompat
 
     static bool _applied;
     static MethodInfo _isOnahole;
+    static MethodInfo _milkingDoEffects;
+    static MethodInfo _bedPumpMilk;
     static readonly Dictionary<int, PumpPauseState> PauseByPawnId = new();
 
     public static bool Installed =>
@@ -56,7 +60,22 @@ public static class OnaholeCompat
                 AccessTools.Method(typeof(ApparelGraphicRecordGetter), nameof(ApparelGraphicRecordGetter.TryGetGraphicApparel)),
                 prefix: new HarmonyMethod(typeof(OnaholeCompat), nameof(PlugGraphic_Prefix)));
 
-            Log.Message("[MilkCum] Onahole soft link active (bind/unbind, portable pump, plug hide).");
+            Type hediffMilking = AccessTools.TypeByName("RJW_Onahole.Hediffs.HediffComp_MilkingMachine");
+            _milkingDoEffects = hediffMilking != null
+                ? AccessTools.Method(hediffMilking, "DoEffects")
+                : null;
+            if (_milkingDoEffects != null)
+            {
+                harmony.Patch(_milkingDoEffects,
+                    prefix: new HarmonyMethod(typeof(OnaholeCompat), nameof(MilkingMachine_DoEffects_Prefix)));
+            }
+
+            Type bedTypeForPump = AccessTools.TypeByName("RJW_Onahole.Building_OnaholeBed");
+            _bedPumpMilk = bedTypeForPump != null
+                ? AccessTools.Method(bedTypeForPump, "PumpMilk", new[] { typeof(float), typeof(ThingDef) })
+                : null;
+
+            Log.Message("[MilkCum] Onahole soft link active (bind/unbind, portable pump, plug hide, milk pool).");
         }
         catch (Exception ex)
         {
@@ -133,4 +152,35 @@ public static class OnaholeCompat
         return false;
     }
 
+    /// <summary>Onahole 挤奶模块改走乳井双池扣量，避免 fullness 对账与床储奶各抽一遍。</summary>
+    public static bool MilkingMachine_DoEffects_Prefix(object __instance)
+    {
+        if (!Installed || __instance == null) return true;
+        var parentField = AccessTools.Field(typeof(HediffComp), "parent");
+        Hediff parent = parentField?.GetValue(__instance) as Hediff;
+        Pawn pawn = parent?.pawn;
+        if (pawn == null || !pawn.IsAdult()) return true;
+        var eq = pawn.CompMilkCumMilkable();
+        if (eq == null || !pawn.IsLactating()) return true;
+
+        var props = AccessTools.Property(__instance.GetType(), "Props")?.GetValue(__instance);
+        var milkPerTick = props != null ? AccessTools.Field(props.GetType(), "milkPerTick")?.GetValue(props) as System.Collections.Generic.List<float> : null;
+        if (milkPerTick == null || parent == null || parent.CurStageIndex < 0 || parent.CurStageIndex >= milkPerTick.Count)
+            return false;
+
+        float pumped = milkPerTick[parent.CurStageIndex];
+        if (pumped <= 0f) return false;
+
+        float poolTotal = eq.TotalPoolEquivalent();
+        if (poolTotal <= DualMilkStoreMath.Epsilon) return false;
+
+        float request = pumped * Mathf.Max(poolTotal, eq.maxFullness * 0.01f);
+        float drained = eq.DrainForConsume(request, ignoreBreastLock: true, countAsEmptying: true);
+        if (drained <= DualMilkStoreMath.Epsilon) return false;
+
+        object bed = AccessTools.Property(__instance.GetType().BaseType ?? __instance.GetType(), "Bed")?.GetValue(__instance);
+        if (bed != null && _bedPumpMilk != null)
+            _bedPumpMilk.Invoke(bed, new object[] { drained, pawn.MilkDef() });
+        return false;
+    }
 }

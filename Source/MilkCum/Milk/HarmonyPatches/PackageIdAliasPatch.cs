@@ -168,7 +168,7 @@ public static class PackageIdAliasPatch
                     hasAsm = PackHasAssemblyDlls(pack.RootDir);
                 if (hasAsm)
                 {
-                    Log.Error("[MilkCum] Detected a real Cumpilation mod with assemblies while MilkCum already includes Cumpilation. Disable the standalone Cumpilation (keep only MilkCum + optional empty stub).");
+                    Log.Error("[MilkCum] Detected a real Cumpilation mod (vegapnk.cumpilation) with assemblies while MilkCum already includes Cumpilation. Disable the standalone DLL mod. About cannot list incompatibleWith for that id because MilkCum.Stub.Cumpilation uses the same packageId for dependencies.");
                 }
             }
         }

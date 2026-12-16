@@ -2,6 +2,7 @@ using System;
 using System.Reflection;
 using HarmonyLib;
 using Cumpilation.Bukkake;
+using MilkCum.Milk.Helpers;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -20,14 +21,45 @@ public static class DurAftermathVisualsCompat
     public static bool Installed =>
         ModsConfig.IsActive(PackageId) || ModLister.GetActiveModWithIdentifier(PackageId) != null;
 
+    /// <summary>DUR 身体覆精已画在 pawn 上时，乳井地图腹股精液叠层让位。</summary>
+    public static bool PrefersBodyCumRenderOverlay(Pawn pawn)
+    {
+        if (!Installed || pawn == null || !pawn.IsAdult()) return false;
+        EnsureTierLookup();
+        var ctrl = DefDatabase<HediffDef>.GetNamedSilentFail("Cumpilation_Hediff_BukkakeController");
+        var hediff = ctrl != null ? pawn.health?.hediffSet?.GetFirstHediffOfDef(ctrl) : null;
+        if (hediff == null || hediff.Severity < 0.2f) return false;
+        if (_getTier != null)
+        {
+            try
+            {
+                object boxed = _getTier.Invoke(null, new object[] { pawn, hediff, false });
+                int tier = boxed is byte b ? b : System.Convert.ToInt32(boxed);
+                return tier > 0;
+            }
+            catch
+            {
+                /* fall through */
+            }
+        }
+
+        return hediff.Severity >= 0.25f;
+    }
+
+    static void EnsureTierLookup()
+    {
+        if (_getTier != null) return;
+        var tierCache = GenTypes.GetTypeInAnyAssembly("PersonalWhoring.CumpilationVisuals.BukkakeTierCache");
+        _getTier = tierCache?.GetMethod("GetTier", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
+    }
+
     public static void ApplyPatches(Harmony harmony)
     {
         if (_applied || harmony == null || !Installed) return;
         _applied = true;
 
         _overlayNodeType = GenTypes.GetTypeInAnyAssembly("PersonalWhoring.CumpilationVisuals.PawnRenderNode_BukkakeOverlay");
-        var tierCache = GenTypes.GetTypeInAnyAssembly("PersonalWhoring.CumpilationVisuals.BukkakeTierCache");
-        _getTier = tierCache?.GetMethod("GetTier", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
+        EnsureTierLookup();
 
         var workerType = GenTypes.GetTypeInAnyAssembly("PersonalWhoring.CumpilationVisuals.PawnRenderNodeWorker_BukkakeOverlay");
         var getMaterial = workerType != null
