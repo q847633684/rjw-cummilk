@@ -347,18 +347,14 @@ public partial class CompMilkCumMilkable : CompMilkable
         float sens = 0.5f * (left.OverflowSensitivity + right.OverflowSensitivity);
         if (left.AutoStopWithoutOverflow || right.AutoStopWithoutOverflow)
             sens *= 0.5f;
-        float ring = Mathf.Max(
-            NippleRingHelper.OverflowSensMult(Pawn, left, this),
-            NippleRingHelper.OverflowSensMult(Pawn, right, this));
-        return overflow * Mathf.Max(0f, sens) * ring;
+        return overflow * Mathf.Max(0f, sens);
     }
 
     float ApplySingleOverflowTraits(float overflow, BreastPoolEntry e)
     {
         if (overflow <= 0f) return 0f;
         if (e.AutoStopWithoutOverflow) return 0f;
-        return overflow * Mathf.Max(0f, e.OverflowSensitivity)
-            * NippleRingHelper.OverflowSensMult(Pawn, e, this);
+        return overflow * Mathf.Max(0f, e.OverflowSensitivity);
     }
 
     /// <summary>封闭乳胶/密封衣截留的溢奶入泵线缓冲（非污物）。</summary>
@@ -709,6 +705,7 @@ public partial class CompMilkCumMilkable : CompMilkable
             lactatingComp.TryTriggerMastitisFromInflammation();
         }
         HandleOverflow(overflowTotal);
+        NippleRingHelper.TryDepositAlongRingLeaks(Pawn, this, entries, adaptMult);
         TrySendFullPoolLetter();
         MilkCum.RJW.RJWBreastVisualSync.Sync(this, entries);
         BreastSideSync.Sync(this, entries);
