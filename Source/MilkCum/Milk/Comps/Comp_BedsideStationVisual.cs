@@ -27,7 +27,7 @@ public class Comp_BedsideStationVisual : ThingComp
 
         var storage = parent.TryGetComp<Comp_BedsideStationStorage>();
         if (storage != null)
-            FuckMachineVisualHelper.DrawFillBar(root + new Vector3(-0.18f, 0f, 0.14f), storage.StorageFill01);
+            MilkCumMapVisualHelper.DrawTankGauge(root + new Vector3(-0.18f, 0f, 0.14f), storage.StorageFill01, altitude);
 
         Map map = parent.Map;
         if (map == null) return;
@@ -47,8 +47,8 @@ public class Comp_BedsideStationVisual : ThingComp
             Vector3 userPos = pawn.DrawPos;
             userPos.y = altitude;
             Vector3 cup = userPos + new Vector3(-0.1f, 0f, 0.12f);
-            GenDraw.DrawLineBetween(cup, hook, SimpleColor.White);
-            FuckMachineVisualHelper.DrawFillBar(cup + new Vector3(0f, 0f, 0.06f), pumpComp.MaxSideStoredUnits());
+            MilkCumMapVisualHelper.DrawHose(cup, hook, altitude);
+            FuckMachineVisualHelper.DrawFillBar(cup + new Vector3(0f, 0f, 0.06f), pumpComp.MaxSideStoredUnits(), altitude);
         }
     }
 }

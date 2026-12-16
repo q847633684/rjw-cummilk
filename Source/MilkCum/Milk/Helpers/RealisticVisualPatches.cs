@@ -92,7 +92,7 @@ public static class Patch_ApparelGraphic_RealisticVisuals
         float wet = RealisticOverflowWetHelper.MaxWet01(milk);
         if (wet < 0.08f) return;
         Color baseC = apparel.DrawColor;
-        Color damp = Color.Lerp(baseC, new Color(0.38f, 0.4f, 0.48f), wet * 0.65f);
+        Color damp = Color.Lerp(baseC, new Color(0.42f, 0.44f, 0.52f), wet * 0.22f);
         rec = new ApparelGraphicRecord(rec.graphic.GetColoredVersion(rec.graphic.Shader, damp, rec.graphic.colorTwo), apparel);
     }
 }
@@ -155,5 +155,56 @@ public static class SplashSurfaceDryHelper
         top.Severity = Mathf.Max(0f, top.Severity - 0.004f);
         if (top.Severity <= 0.01f)
             pawn.health.RemoveHediff(top);
+    }
+}
+
+/// <summary>溢奶湿衣：胸前洇湿贴图叠在躯干外衣上（按左右湿度和朝向）。</summary>
+[HarmonyPatch]
+public static class Patch_PawnRenderer_OverflowWetStain
+{
+    static MethodBase _target;
+
+    public static bool Prepare()
+    {
+        _target = AccessTools.Method(typeof(PawnRenderer), "RenderPawnAt");
+        return _target != null;
+    }
+
+    public static MethodBase TargetMethod() => _target;
+
+    public static void Postfix(PawnRenderer __instance)
+    {
+        var pawnField = AccessTools.FieldRefAccess<PawnRenderer, Pawn>("pawn");
+        Pawn pawn = pawnField(__instance);
+        if (pawn?.Map == null || !pawn.Spawned || !pawn.IsAdult()) return;
+        var milk = pawn.CompMilkCumMilkable();
+        if (milk == null || RealisticOverflowWetHelper.MaxWet01(milk) < 0.08f) return;
+        if (!TorsoOuterApparelWetHelper.HasVisibleTorsoLayer(pawn)) return;
+        float altitude = AltitudeLayer.Pawn.AltitudeFor() + 0.028f;
+        MilkCumMapVisualHelper.DrawWetStain(pawn, milk.ShirtWetLeft, milk.ShirtWetRight, altitude);
+    }
+}
+
+internal static class TorsoOuterApparelWetHelper
+{
+    public static bool HasVisibleTorsoLayer(Pawn pawn)
+    {
+        var worn = pawn?.apparel?.WornApparel;
+        if (worn == null) return false;
+        for (int i = 0; i < worn.Count; i++)
+        {
+            var apparel = worn[i];
+            var groups = apparel.def?.apparel?.bodyPartGroups;
+            if (groups == null || !groups.Contains(BodyPartGroupDefOf.Torso)) continue;
+            var layers = apparel.def.apparel.layers;
+            if (layers == null) continue;
+            for (int j = 0; j < layers.Count; j++)
+            {
+                var layer = layers[j];
+                if (layer == ApparelLayerDefOf.OnSkin || layer == ApparelLayerDefOf.Middle || layer == ApparelLayerDefOf.Shell)
+                    return true;
+            }
+        }
+        return false;
     }
 }

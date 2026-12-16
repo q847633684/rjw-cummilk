@@ -38,19 +38,21 @@ public class Comp_FuckMachineVisual : ThingComp
         Vector3 facing = fm.Rotation.FacingCell.ToVector3();
         Vector3 piston = root + facing * (0.1f + phase * 0.07f);
 
-        GenDraw.DrawLineBetween(root, piston, SimpleColor.Red);
-        GenDraw.DrawLineBetween(piston, userPos + facing * 0.06f, SimpleColor.White);
+        Vector3 seat = userPos + facing * 0.06f;
+        MilkCumMapVisualHelper.DrawPiston(root, piston, altitude);
+        MilkCumMapVisualHelper.DrawPiston(piston, seat, altitude);
 
         if (fm.HasTank)
-            FuckMachineVisualHelper.DrawTankGauge(fm, root + new Vector3(-0.18f, 0f, 0.14f));
+            FuckMachineVisualHelper.DrawTankGauge(fm, root + new Vector3(-0.18f, 0f, 0.14f), altitude);
 
         var pump = Comp_PortableBreastPump.GetWornBreastPump(user);
         var pumpComp = pump?.TryGetComp<Comp_PortableBreastPump>();
         if (pumpComp != null)
         {
             Vector3 cup = userPos + new Vector3(-0.1f, 0f, 0.12f);
-            GenDraw.DrawLineBetween(cup, root + new Vector3(0.12f, 0f, -0.1f), SimpleColor.White);
-            FuckMachineVisualHelper.DrawFillBar(cup + new Vector3(0f, 0f, 0.06f), pumpComp.MaxSideStoredUnits());
+            Vector3 hook = root + new Vector3(0.12f, 0f, -0.1f);
+            MilkCumMapVisualHelper.DrawHose(cup, hook, altitude);
+            FuckMachineVisualHelper.DrawFillBar(cup + new Vector3(0f, 0f, 0.06f), pumpComp.MaxSideStoredUnits(), altitude);
         }
     }
 
@@ -99,17 +101,9 @@ public static class FuckMachineVisualHelper
         return Mathf.Clamp01(stacks / (float)cap);
     }
 
-    public static void DrawTankGauge(Building_FuckMachine fm, Vector3 pos)
-        => DrawFillBar(pos, TankFill01(fm));
+    public static void DrawTankGauge(Building_FuckMachine fm, Vector3 pos, float altitude)
+        => MilkCumMapVisualHelper.DrawTankGauge(pos, TankFill01(fm), altitude);
 
-    public static void DrawFillBar(Vector3 center, float fill01)
-    {
-        fill01 = Mathf.Clamp01(fill01);
-        Vector3 a = center + new Vector3(-0.05f, 0f, 0f);
-        Vector3 b = center + new Vector3(0.05f, 0f, 0f);
-        GenDraw.DrawLineBetween(a, b, SimpleColor.White);
-        if (fill01 <= 0.01f) return;
-        Vector3 tip = Vector3.Lerp(a, b, fill01);
-        GenDraw.DrawLineBetween(a, tip, SimpleColor.Red);
-    }
+    public static void DrawFillBar(Vector3 center, float fill01, float altitude)
+        => MilkCumMapVisualHelper.DrawMiniFill(center, fill01, altitude);
 }
