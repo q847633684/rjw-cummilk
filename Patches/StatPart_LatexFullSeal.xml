@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/StatDef[defName="ComfyTemperatureMax"]/parts</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/StatDef[defName="ComfyTemperatureMax"]/parts</xpath>
+			<value>
+				<li Class="MilkCum.Milk.Comps.StatPart_LatexFullSealComfyMax" />
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/StatDef[defName="ComfyTemperatureMax"]</xpath>
+			<value>
+				<parts>
+					<li Class="MilkCum.Milk.Comps.StatPart_LatexFullSealComfyMax" />
+				</parts>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/StatDef[defName="Insulation_Heat"]/parts</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/StatDef[defName="Insulation_Heat"]/parts</xpath>
+			<value>
+				<li Class="MilkCum.Milk.Comps.StatPart_LatexFullSealInsulationHeat" />
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/StatDef[defName="Insulation_Heat"]</xpath>
+			<value>
+				<parts>
+					<li Class="MilkCum.Milk.Comps.StatPart_LatexFullSealInsulationHeat" />
+				</parts>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/StatDef[defName="MoveSpeed"]/parts</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/StatDef[defName="MoveSpeed"]/parts</xpath>
+			<value>
+				<li Class="MilkCum.Milk.Comps.StatPart_LatexFullSealMoveSpeed" />
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/StatDef[defName="MoveSpeed"]</xpath>
+			<value>
+				<parts>
+					<li Class="MilkCum.Milk.Comps.StatPart_LatexFullSealMoveSpeed" />
+				</parts>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/StatDef[defName="EquipDelay"]/parts</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/StatDef[defName="EquipDelay"]/parts</xpath>
+			<value>
+				<li Class="MilkCum.Milk.Comps.StatPart_LatexFullSealEquipDelay" />
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/StatDef[defName="EquipDelay"]</xpath>
+			<value>
+				<parts>
+					<li Class="MilkCum.Milk.Comps.StatPart_LatexFullSealEquipDelay" />
+				</parts>
+			</value>
+		</nomatch>
+	</Operation>
+</Patch>
