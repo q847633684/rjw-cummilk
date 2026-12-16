@@ -161,6 +161,37 @@ public static class Patch_PawnRenderer_OverflowWetStain
     }
 }
 
+/// <summary>体表奶/精液/妹汁挂液；器械使用中随脉冲闪动。</summary>
+[HarmonyPatch]
+public static class Patch_PawnRenderer_BodyFluidRemind
+{
+    static MethodBase _target;
+
+    public static bool Prepare()
+    {
+        _target = AccessTools.Method(typeof(PawnRenderer), "RenderPawnAt");
+        return _target != null;
+    }
+
+    public static MethodBase TargetMethod() => _target;
+
+    public static void Postfix(PawnRenderer __instance)
+    {
+        var pawnField = AccessTools.FieldRefAccess<PawnRenderer, Pawn>("pawn");
+        Pawn pawn = pawnField(__instance);
+        if (pawn?.Map == null || !pawn.Spawned || !pawn.IsAdult()) return;
+        if (MilkCumDefOf.MilkCum_BodyFluidFacade == null) return;
+        var h = pawn.health?.hediffSet?.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_BodyFluidFacade);
+        var comp = h?.TryGetComp<HediffComp_MilkCumBodyFluid>();
+        if (comp == null) return;
+        var levels = comp.Levels;
+        if (levels.Max01 < 0.06f) return;
+        float flash = BodyFluidVisualHelper.ActivityFlash01(pawn);
+        float altitude = AltitudeLayer.Pawn.AltitudeFor() + 0.025f;
+        MilkCumMapVisualHelper.DrawBodyFluidRemind(pawn, levels, flash, altitude);
+    }
+}
+
 internal static class TorsoOuterApparelWetHelper
 {
     public static bool HasVisibleTorsoLayer(Pawn pawn)

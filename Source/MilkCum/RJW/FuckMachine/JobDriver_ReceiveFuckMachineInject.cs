@@ -161,6 +161,9 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
             }
         }
 
+        if (pawn.IsHashIntervalTick(TickStats * 2))
+            BodyFluidVisualHelper.PulseActivityRemindExisting(pawn);
+
         if (pawn.IsHashIntervalTick(TickStats))
         {
             float restFall = (1f / (2500f * 2f)) * fm.RestFallMult() * TickStats

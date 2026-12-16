@@ -22,6 +22,18 @@ public static class BodyFluidVisualHelper
 
     public static Levels Read(Pawn pawn)
     {
+        var l = ReadBase(pawn);
+        l.Milk01 = Mathf.Clamp01(l.Milk01 + PulseMilk(pawn));
+        l.Cum01 = Mathf.Clamp01(l.Cum01 + PulseCum(pawn));
+        l.GirlCum01 = Mathf.Clamp01(l.GirlCum01 + PulseGirl(pawn));
+        return l;
+    }
+
+    /// <summary>不含活动脉冲的挂液读数。</summary>
+    public static Levels ReadBase(Pawn pawn) => CollectBaseLevels(pawn);
+
+    static Levels CollectBaseLevels(Pawn pawn)
+    {
         var l = new Levels();
         if (pawn == null || !pawn.RaceProps.Humanlike || pawn.Dead) return l;
         if (!pawn.IsAdult()) return l;
@@ -60,37 +72,54 @@ public static class BodyFluidVisualHelper
             }
         }
 
-        l.Milk01 = Mathf.Clamp01(l.Milk01 + PulseMilk(pawn));
-        l.Cum01 = Mathf.Clamp01(l.Cum01 + PulseCum(pawn));
-        l.GirlCum01 = Mathf.Clamp01(l.GirlCum01 + PulseGirl(pawn));
         return l;
     }
 
-    static float PulseMilk(Pawn pawn)
+    static float PulseMilk(Pawn pawn) => PulseChannel(pawn, 0);
+    static float PulseCum(Pawn pawn) => PulseChannel(pawn, 1);
+    static float PulseGirl(Pawn pawn) => PulseChannel(pawn, 2);
+
+    static float PulseChannel(Pawn pawn, int channel)
     {
-        var map = pawn.Map;
-        if (map == null) return 0f;
+        if (pawn.Map == null && channel == 0) return 0f;
         if (!EmTransientCache.TryGetBodyFluidPulse(pawn.thingIDNumber, out var p)) return 0f;
         int now = Find.TickManager.TicksGame;
-        if (now > p.milkUntilTick) return 0f;
-        return p.milkAmp;
+        float amp;
+        int until;
+        switch (channel)
+        {
+            case 0:
+                until = p.milkUntilTick;
+                amp = p.milkAmp;
+                break;
+            case 1:
+                until = p.cumUntilTick;
+                amp = p.cumAmp;
+                break;
+            default:
+                until = p.girlUntilTick;
+                amp = p.girlAmp;
+                break;
+        }
+
+        if (now > until || amp <= 0f) return 0f;
+        return amp * ActivityFlicker01(pawn, now);
     }
 
-    static float PulseCum(Pawn pawn)
+    /// <summary>活动脉冲下的 0～1 闪动系数（用于地图叠层 alpha）。</summary>
+    public static float ActivityFlash01(Pawn pawn)
     {
+        if (pawn == null) return 0f;
         if (!EmTransientCache.TryGetBodyFluidPulse(pawn.thingIDNumber, out var p)) return 0f;
         int now = Find.TickManager.TicksGame;
-        if (now > p.cumUntilTick) return 0f;
-        return p.cumAmp;
+        bool active = now <= p.milkUntilTick && p.milkAmp > 0f
+                      || now <= p.cumUntilTick && p.cumAmp > 0f
+                      || now <= p.girlUntilTick && p.girlAmp > 0f;
+        return active ? ActivityFlicker01(pawn, now) : 0f;
     }
 
-    static float PulseGirl(Pawn pawn)
-    {
-        if (!EmTransientCache.TryGetBodyFluidPulse(pawn.thingIDNumber, out var p)) return 0f;
-        int now = Find.TickManager.TicksGame;
-        if (now > p.girlUntilTick) return 0f;
-        return p.girlAmp;
-    }
+    static float ActivityFlicker01(Pawn pawn, int now)
+        => 0.5f + 0.5f * Mathf.Sin((now + pawn.thingIDNumber) * 0.28f);
 
     /// <summary>做爱/上机/泵工作时的短暂挂液高亮（约 4 秒）。</summary>
     public static void PulseActivity(Pawn pawn, float milk = 0f, float cum = 0f, float girl = 0f)
@@ -100,6 +129,18 @@ public static class BodyFluidVisualHelper
         EmTransientCache.SetBodyFluidPulse(pawn.thingIDNumber, milk, cum, girl, until);
         SyncFacadeHediff(pawn);
         MaybeSpawnFleck(pawn, Read(pawn));
+    }
+
+    /// <summary>器械使用中：身上已有奶/精液/妹汁再闪一下（不增加挂液 Severity 来源）。</summary>
+    public static void PulseActivityRemindExisting(Pawn pawn)
+    {
+        if (pawn == null || !pawn.Spawned || !pawn.IsAdult()) return;
+        var b = ReadBase(pawn);
+        float milk = b.Milk01 > 0.06f ? Mathf.Clamp(b.Milk01 * 0.3f, 0.07f, 0.32f) : 0f;
+        float cum = b.Cum01 > 0.06f ? Mathf.Clamp(b.Cum01 * 0.3f, 0.07f, 0.32f) : 0f;
+        float girl = b.GirlCum01 > 0.06f ? Mathf.Clamp(b.GirlCum01 * 0.3f, 0.07f, 0.32f) : 0f;
+        if (milk + cum + girl < 0.01f) return;
+        PulseActivity(pawn, milk, cum, girl);
     }
 
     public static void SyncFacadeHediff(Pawn pawn)

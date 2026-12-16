@@ -47,8 +47,28 @@ public class Comp_BedsideStationVisual : ThingComp
             Vector3 userPos = pawn.DrawPos;
             userPos.y = altitude;
             Vector3 cup = userPos + new Vector3(-0.1f, 0f, 0.12f);
-            MilkCumMapVisualHelper.DrawHose(cup, hook, altitude);
+            float wiggle = (Find.TickManager.TicksGame + pawn.thingIDNumber) * 0.17f;
+            MilkCumMapVisualHelper.DrawHose(cup, hook, altitude, wiggle);
             FuckMachineVisualHelper.DrawFillBar(cup + new Vector3(0f, 0f, 0.06f), pumpComp.MaxSideStoredUnits(), altitude);
+        }
+    }
+
+    public override void CompTick()
+    {
+        base.CompTick();
+        if (!parent.Spawned || !parent.IsHashIntervalTick(35)) return;
+        CompPowerTrader power = parent.TryGetComp<CompPowerTrader>();
+        if (power != null && !power.PowerOn) return;
+        Map map = parent.Map;
+        if (map == null) return;
+        foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
+        {
+            if (!pawn.Spawned || pawn.Dead || pawn.Map != map) continue;
+            if (PortablePumpBedDrainHelper.GetActiveBedsideStation(pawn) != parent) continue;
+            var pump = Comp_PortableBreastPump.GetWornBreastPump(pawn);
+            if (pump?.TryGetComp<Comp_PortableBreastPump>() is not { AutoPump: true }) continue;
+            if (pawn.GetRoom() != parent.GetRoom()) continue;
+            BodyFluidVisualHelper.PulseActivityRemindExisting(pawn);
         }
     }
 }

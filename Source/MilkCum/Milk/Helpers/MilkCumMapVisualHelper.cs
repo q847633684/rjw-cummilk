@@ -22,7 +22,7 @@ public static class MilkCumMapVisualHelper
     static Texture2D TankFrame => _tankFrame ??= ContentFinder<Texture2D>.Get($"{VisualRoot}TankGaugeEmpty");
     static Texture2D TankFill => _tankFill ??= ContentFinder<Texture2D>.Get($"{VisualRoot}TankGaugeFill");
 
-    public static void DrawHose(Vector3 a, Vector3 b, float altitude)
+    public static void DrawHose(Vector3 a, Vector3 b, float altitude, float wigglePhase = 0f)
     {
         if (Hose == null) return;
         a.y = altitude;
@@ -31,6 +31,7 @@ public static class MilkCumMapVisualHelper
         float len = delta.MagnitudeHorizontal();
         if (len < 0.02f) return;
         Vector3 dir = delta / len;
+        Vector3 perp = new Vector3(-dir.z, 0f, dir.x);
         float yaw = Mathf.Atan2(dir.x, dir.z) * Mathf.Rad2Deg;
         float seg = 0.2f;
         int n = Mathf.Max(1, Mathf.CeilToInt(len / seg));
@@ -38,7 +39,9 @@ public static class MilkCumMapVisualHelper
         float width = 0.14f;
         for (int i = 0; i < n; i++)
         {
-            Vector3 mid = a + dir * (step * (i + 0.5f));
+            float along = (i + 0.5f) / n;
+            float sway = Mathf.Sin(wigglePhase + i * 1.15f) * 0.024f * (0.35f + 0.65f * Mathf.Sin(along * Mathf.PI));
+            Vector3 mid = a + dir * (step * (i + 0.5f)) + perp * sway;
             DrawBillboard(Hose, mid, new Vector2(len / n * 1.05f, width), yaw, Color.white, altitude);
         }
     }
@@ -136,6 +139,46 @@ public static class MilkCumMapVisualHelper
         if (rot == Rot4.West) return 270f;
         if (rot == Rot4.North) return 180f;
         return 0f;
+    }
+
+    /// <summary>裸体/上机时：胸前奶、腹股精液等挂液叠层；activityFlash 为活动闪动系数。</summary>
+    public static void DrawBodyFluidRemind(Pawn pawn, BodyFluidVisualHelper.Levels levels, float activityFlash, float altitude)
+    {
+        if (pawn == null) return;
+        float boost = 1f + activityFlash * 0.85f;
+        if (levels.Milk01 > 0.05f)
+        {
+            float m = Mathf.Clamp01(levels.Milk01 * boost);
+            DrawWetStain(pawn, m, m, altitude);
+        }
+
+        Texture2D tex = WetForRotation(pawn.Rotation);
+        if (tex == null) return;
+        Vector3 basePos = pawn.DrawPos;
+        basePos.y = altitude;
+        float yaw = RotationYaw(pawn.Rotation);
+
+        if (levels.Cum01 > 0.05f)
+        {
+            float a = Mathf.Clamp01(levels.Cum01 * boost) * 0.88f;
+            Vector3 pelvis = basePos + PelvisOffset(pawn.Rotation);
+            DrawBillboard(tex, pelvis, new Vector2(0.2f, 0.22f), yaw, new Color(1f, 0.96f, 0.82f, a), altitude);
+        }
+
+        if (levels.GirlCum01 > 0.05f)
+        {
+            float a = Mathf.Clamp01(levels.GirlCum01 * boost) * 0.82f;
+            Vector3 groin = basePos + PelvisOffset(pawn.Rotation) + new Vector3(0.04f, 0f, -0.02f);
+            DrawBillboard(tex, groin, new Vector2(0.16f, 0.18f), yaw, new Color(1f, 0.72f, 0.86f, a), altitude);
+        }
+    }
+
+    static Vector3 PelvisOffset(Rot4 rot)
+    {
+        if (rot == Rot4.North) return new Vector3(0f, 0f, -0.1f);
+        if (rot == Rot4.East) return new Vector3(0.1f, 0f, -0.04f);
+        if (rot == Rot4.West) return new Vector3(-0.1f, 0f, -0.04f);
+        return new Vector3(0f, 0f, -0.12f);
     }
 
     static void DrawBillboard(Texture2D tex, Vector3 worldPos, Vector2 size, float yawDeg, Color color, float altitude)

@@ -151,7 +151,7 @@ public class JobDriver_UseFuckMachine : JobDriver
         }
 
         if (pawn.IsHashIntervalTick(TickStats * 2))
-            BodyFluidVisualHelper.PulseActivity(pawn, cum: 0.06f, girl: 0.05f);
+            BodyFluidVisualHelper.PulseActivityRemindExisting(pawn);
 
         if (pawn.IsHashIntervalTick(TickStats))
         {

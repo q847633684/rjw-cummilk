@@ -34,9 +34,11 @@ public class Comp_FuckMachineVisual : ThingComp
         Vector3 userPos = user.DrawPos;
         userPos.y = altitude;
 
-        float phase = Mathf.Sin((Find.TickManager.TicksGame + parent.thingIDNumber) * 0.23f);
+        int tick = Find.TickManager.TicksGame + parent.thingIDNumber;
+        float wiggle = tick * 0.18f;
+        float phase = Mathf.Sin(tick * 0.34f);
         Vector3 facing = fm.Rotation.FacingCell.ToVector3();
-        Vector3 piston = root + facing * (0.1f + phase * 0.07f);
+        Vector3 piston = root + facing * (0.11f + phase * 0.085f);
 
         Vector3 seat = userPos + facing * 0.06f;
         MilkCumMapVisualHelper.DrawPiston(root, piston, altitude);
@@ -51,7 +53,7 @@ public class Comp_FuckMachineVisual : ThingComp
         {
             Vector3 cup = userPos + new Vector3(-0.1f, 0f, 0.12f);
             Vector3 hook = root + new Vector3(0.12f, 0f, -0.1f);
-            MilkCumMapVisualHelper.DrawHose(cup, hook, altitude);
+            MilkCumMapVisualHelper.DrawHose(cup, hook, altitude, wiggle + user.thingIDNumber * 0.01f);
             FuckMachineVisualHelper.DrawFillBar(cup + new Vector3(0f, 0f, 0.06f), pumpComp.MaxSideStoredUnits(), altitude);
         }
     }
@@ -62,7 +64,7 @@ public class Comp_FuckMachineVisual : ThingComp
         if (parent is not Building_FuckMachine fm || !fm.Spawned || !parent.IsHashIntervalTick(35)) return;
         Pawn user = GetActiveUser(fm);
         if (user?.Map == null) return;
-        BodyFluidVisualHelper.PulseActivity(user, cum: 0.04f, girl: 0.03f, milk: user.IsLactating() ? 0.03f : 0f);
+        BodyFluidVisualHelper.PulseActivityRemindExisting(user);
     }
 
     public override string CompInspectStringExtra()
