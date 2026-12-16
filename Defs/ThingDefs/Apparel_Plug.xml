@@ -48,8 +48,10 @@
             <layers>
                 <li>Belt</li>
             </layers>
+            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/VagPlug/VagPlug</wornGraphicPath>
             <tags>
                 <li>Industrial</li>
+                <li>SizedApparel_ShowPrivateCrotch</li>
             </tags>
             <developmentalStageFilter>Adult</developmentalStageFilter>
         </apparel>

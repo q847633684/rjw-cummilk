@@ -24,7 +24,7 @@ public static class Patch_ApparelGraphic_RealisticVisuals
         {
             int level = PortablePumpVisualHelper.BottleFillLevel(apparel);
             string path = PortablePumpVisualHelper.ResolvePumpGraphicPath(apparel, rec.graphic.path, level);
-            if (!path.NullOrEmpty() && path != rec.graphic.path)
+            if (!path.NullOrEmpty())
             {
                 var g = GraphicDatabase.Get(rec.graphic.GetType(), path, rec.graphic.Shader,
                     rec.graphic.drawSize, rec.graphic.color, rec.graphic.colorTwo);
