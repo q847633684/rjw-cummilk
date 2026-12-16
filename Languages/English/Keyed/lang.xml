@@ -729,4 +729,17 @@
     <MilkCum.BedsideStationTake>Take {0}</MilkCum.BedsideStationTake>
     <MilkCum.BedsideStationEat>Eat {0}</MilkCum.BedsideStationEat>
     <MilkCum.BedsideStationNotAllowed>cannot eat (producer list or food restriction)</MilkCum.BedsideStationNotAllowed>
+    <MilkCum.BodyFluidTip>Milk wet {0} · cum {1} · girl-cum {2}</MilkCum.BodyFluidTip>
+    <MilkCum.NhtMilk>milk {0}</MilkCum.NhtMilk>
+    <MilkCum.NhtCum>cum {0}</MilkCum.NhtCum>
+    <MilkCum.NhtGirl>girl-cum {0}</MilkCum.NhtGirl>
+    <MilkCum.NhtFill>breast fill {0}</MilkCum.NhtFill>
+    <MilkCum.NhtPump>breast pump on</MilkCum.NhtPump>
+    <MilkCum.TipParity>Completed births (lactation): {0}</MilkCum.TipParity>
+    <MilkCum.AbsorbFill>Pad soaked {0} / {1}</MilkCum.AbsorbFill>
+    <MilkCum.AbsorbSwapPad>Swap nursing pads</MilkCum.AbsorbSwapPad>
+    <MilkCum.AbsorbSwapPadDesc>Replace saturated pads ({0} full).</MilkCum.AbsorbSwapPadDesc>
+    <MilkCum.DonorSemenInspect>Donor: {0} · vitality {1}</MilkCum.DonorSemenInspect>
+    <MilkCum.InseminationSuccess>{0}: insemination took.</MilkCum.InseminationSuccess>
+    <MilkCum.InseminationFail>{0}: insemination did not take.</MilkCum.InseminationFail>
 </LanguageData>

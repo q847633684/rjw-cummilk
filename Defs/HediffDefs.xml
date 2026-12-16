@@ -350,6 +350,24 @@
         </stages>
     </HediffDef>
     <HediffDef>
+        <defName>MilkCum_BodyFluidFacade</defName>
+        <hediffClass>HediffWithComps</hediffClass>
+        <label>body fluids visible</label>
+        <description>Milk, semen, or girl-cum showing on the body.</description>
+        <defaultLabelColor>(0.85,0.85,1)</defaultLabelColor>
+        <maxSeverity>1</maxSeverity>
+        <isBad>false</isBad>
+        <tendable>false</tendable>
+        <stages>
+            <li><minSeverity>0</minSeverity><label>damp</label></li>
+            <li><minSeverity>0.35</minSeverity><label>wet</label></li>
+            <li><minSeverity>0.7</minSeverity><label>dripping</label></li>
+        </stages>
+        <comps>
+            <li Class="MilkCum.Milk.Comps.HediffCompProperties_MilkCumBodyFluid"/>
+        </comps>
+    </HediffDef>
+    <HediffDef>
         <defName>Heavy_Lactating_Permanent</defName>
         <hediffClass>HediffWithComps</hediffClass>
         <label>heavy permanent lactation</label>

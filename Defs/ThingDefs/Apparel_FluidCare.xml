@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <ThingDef ParentName="ApparelNoQualityBase">
+        <defName>MilkCum_NursingPad</defName>
+        <label>nursing pads</label>
+        <description>Thin pads that catch leaking breast milk before it hits the floor. Swap when saturated.</description>
+        <techLevel>Industrial</techLevel>
+        <graphicData>
+            <texPath>Things/Item/Resource/Rag</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <statBases>
+            <Mass>0.1</Mass>
+            <WorkToMake>800</WorkToMake>
+            <EquipDelay>1</EquipDelay>
+        </statBases>
+        <costList>
+            <Cloth>15</Cloth>
+        </costList>
+        <recipeMaker>
+            <researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+            <recipeUsers><li>ElectricTailoringBench</li><li>HandTailoringBench</li></recipeUsers>
+        </recipeMaker>
+        <apparel>
+            <bodyPartGroups><li>Torso</li></bodyPartGroups>
+            <layers><li>MilkCum_BreastSkinDevice</li></layers>
+            <tags><li>MilkCum</li></tags>
+        </apparel>
+        <comps>
+            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelFluidAbsorb">
+                <capacity>0.5</capacity>
+                <milkOnly>true</milkOnly>
+            </li>
+        </comps>
+    </ThingDef>
+
+    <ThingDef ParentName="ApparelNoQualityBase">
+        <defName>MilkCum_LactationStimBra</defName>
+        <label>stimulating lace bra</label>
+        <description>Light stimulation that helps letdown and flow. Does not pump milk by itself.</description>
+        <techLevel>Industrial</techLevel>
+        <graphicData>
+            <texPath>Things/Item/Resource/Rag</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <statBases>
+            <Mass>0.15</Mass>
+            <WorkToMake>1200</WorkToMake>
+            <EquipDelay>2</EquipDelay>
+        </statBases>
+        <costList>
+            <Cloth>25</Cloth>
+        </costList>
+        <recipeMaker>
+            <researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+            <recipeUsers><li>ElectricTailoringBench</li><li>HandTailoringBench</li></recipeUsers>
+        </recipeMaker>
+        <apparel>
+            <bodyPartGroups><li>Torso</li></bodyPartGroups>
+            <layers><li>MilkCum_BreastSkinDevice</li></layers>
+        </apparel>
+        <comps>
+            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLactationStim">
+                <flowMult>1.03</flowMult>
+                <letdownMult>1.05</letdownMult>
+            </li>
+        </comps>
+    </ThingDef>
+
+    <ThingDef ParentName="ApparelNoQualityBase">
+        <defName>MilkCum_FluidSealSuit</defName>
+        <label>fluid seal suit</label>
+        <description>Seals most breast leaks against the skin. Slow to put on; pairs with pumps and bedside lines.</description>
+        <techLevel>Industrial</techLevel>
+        <graphicData>
+            <texPath>Things/Item/Resource/Rag</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <statBases>
+            <Mass>1.2</Mass>
+            <WorkToMake>4500</WorkToMake>
+            <EquipDelay>12</EquipDelay>
+        </statBases>
+        <costList>
+            <Cloth>80</Cloth>
+            <Steel>10</Steel>
+        </costList>
+        <recipeMaker>
+            <researchPrerequisite>MilkCum_Research_MilkingStation</researchPrerequisite>
+            <recipeUsers><li>ElectricTailoringBench</li></recipeUsers>
+        </recipeMaker>
+        <apparel>
+            <bodyPartGroups><li>Torso</li><li>Legs</li></bodyPartGroups>
+            <layers><li>OnSkin</li><li>Middle</li></layers>
+        </apparel>
+        <comps>
+            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelFluidSeal">
+                <divertFrac>0.85</divertFrac>
+            </li>
+        </comps>
+    </ThingDef>
+</Defs>

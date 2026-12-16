@@ -36,9 +36,9 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
         if (CompMilkCumMilkable == null) return r;
         float maxF = Mathf.Max(0.001f, CompMilkCumMilkable.maxFullness);
         float fullness = CompMilkCumMilkable.Fullness;
-        float hungerFactor = PawnUtility.BodyResourceGrowthSpeed(Pawn);
+        float hungerFactor = 1f;
         // 只读查询：不调用 EnsureReserveInitialized，与 RemainingDays / FertilityRemainingRatio 口径一致
-        if ((!IsPermanentLactation && RemainingDays <= 0f) || hungerFactor <= 0f) return r;
+        if (!IsPermanentLactation && RemainingDays <= 0f) return r;
         r.Drive = MilkCum.Milk.Data.LactationHormoneMath.Drive(parent?.Severity ?? 0f);
         r.Hunger = hungerFactor;
         r.Conditions = Pawn.GetMilkFlowMultiplierFromConditions();

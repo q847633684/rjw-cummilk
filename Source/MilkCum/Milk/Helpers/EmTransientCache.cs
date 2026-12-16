@@ -14,6 +14,31 @@ public static class EmTransientCache
     const int PruneIntervalTicks = 2500;
     static int _lastPruneTick = -99999;
 
+    public struct BodyFluidPulse
+    {
+        public float milkAmp;
+        public float cumAmp;
+        public float girlAmp;
+        public int milkUntilTick;
+        public int cumUntilTick;
+        public int girlUntilTick;
+    }
+
+    static readonly Dictionary<int, BodyFluidPulse> _bodyFluidPulse = new();
+
+    public static void SetBodyFluidPulse(int pawnId, float milk, float cum, float girl, int untilTick)
+    {
+        if (pawnId == 0) return;
+        var p = _bodyFluidPulse.TryGetValue(pawnId, out var cur) ? cur : default;
+        if (milk > 0f) { p.milkAmp = milk; p.milkUntilTick = untilTick; }
+        if (cum > 0f) { p.cumAmp = cum; p.cumUntilTick = untilTick; }
+        if (girl > 0f) { p.girlAmp = girl; p.girlUntilTick = untilTick; }
+        _bodyFluidPulse[pawnId] = p;
+    }
+
+    public static bool TryGetBodyFluidPulse(int pawnId, out BodyFluidPulse pulse)
+        => _bodyFluidPulse.TryGetValue(pawnId, out pulse);
+
     public static void PruneIfDue()
     {
         int now = Find.TickManager?.TicksGame ?? 0;
@@ -47,6 +72,7 @@ public static class EmTransientCache
         FuckMachineRegistry.ClearTransientCaches();
         BreastPoolTooltipHelper.ClearTransientCaches();
         MilkRiskTipHelper.ClearTransientCaches();
+        _bodyFluidPulse.Clear();
     }
 
     /// <summary>按「记录 tick」清理：now - value &gt;= maxAge 则删；now &lt; value 视为回退亦删。</summary>

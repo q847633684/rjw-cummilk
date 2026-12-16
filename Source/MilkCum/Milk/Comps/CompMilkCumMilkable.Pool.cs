@@ -54,7 +54,8 @@ public partial class CompMilkCumMilkable : CompMilkable
     public float GetAdaptationCapacityMultiplier(float baseMax)
     {
         if (baseMax < 0.01f) return 1f;
-        return Mathf.Max(1f, (baseMax + Mathf.Max(0f, capacityAdaptation)) / baseMax);
+        float m = Mathf.Max(1f, (baseMax + Mathf.Max(0f, capacityAdaptation)) / baseMax);
+        return m * LactationPhysiologyMath.ParityCapacityMult(lactationParity);
     }
 
     /// <summary>撑大硬顶总容量（含组织适应摊入后的各侧 × 该对 StretchCapFactor）。</summary>
@@ -554,7 +555,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (!lactatingComp.IsPermanentLactation && lactatingComp.RemainingDays <= 0f) { ClearNutritionSettleCache(); return; }
         float severity = lactatingComp.Parent?.Severity ?? lactatingComp.CurrentLactationAmount;
         if (severity <= 0f && !lactatingComp.IsPermanentLactation) { ClearNutritionSettleCache(); return; }
-        float hungerFactor = PawnUtility.BodyResourceGrowthSpeed(Pawn);
+        float hungerFactor = 1f;
         float drive = MilkCum.Milk.Data.LactationHormoneMath.Drive(severity);
         // Conditions 仅按侧乘算（GetConditionsForSide），勿再乘全局 GetMilkFlowMultiplierFromConditions，否则乳腺炎惩罚会平方且拖累健康侧
         // OPT-02：透传本步已取的乳池条目，60-tick 链不再重复分配。
@@ -575,8 +576,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         breastFullness ??= new Dictionary<string, float>();
         float overflowTotal = 0f;
         float nutritionOverflowTotal = 0f;
-        // 饥饿停产：停进水，不冻死后台生理（回缩/喷乳/耐受/满池/炎症/退奶）
-        float flowPerTickScale = hungerFactor <= 0f ? 0f : basePerDay / 60000f * deltaTicks;
+        float flowPerTickScale = basePerDay / 60000f * deltaTicks;
         SyncLeftRightFromBreastFullness(entries);
         float beforePoolTotal = leftFullness + rightFullness;
         // 喷乳反射 R：按侧生效；Δt 分钟 = deltaTicks/60；validKeys 复用本步 entries
@@ -811,6 +811,8 @@ public partial class CompMilkCumMilkable : CompMilkable
     {
         if (overflowThisTick <= 0f || Pawn == null || !Pawn.Spawned || Pawn.Map == null) { return; }
         overflowThisTick *= EcoSocialHelper.GetApparelOverflowAmountMult(Pawn);
+        overflowThisTick = ApparelFluidHelper.SealMilkOverflow(Pawn, overflowThisTick);
+        overflowThisTick = ApparelFluidHelper.AbsorbMilkOverflow(Pawn, overflowThisTick);
         // Hydraulic + 便携泵/床边站：截留一部分溢奶为低质奶（&lt;污物回收约八成，默认 0.5）
         float captureFrac = HydraulicOverflowCaptureFraction();
         if (captureFrac > 0f)

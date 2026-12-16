@@ -63,11 +63,13 @@ public static class LactationPhysiologyHelper
             milk.SetFullness(target);
     }
 
-    public static void NotifyBirthLactation(Pawn mother)
+    public static void NotifyBirthLactation(Pawn mother, int babiesThisBirth = 1)
     {
         var milk = mother?.CompMilkCumMilkable();
         if (milk == null) return;
         milk.lactationBirthTick = Find.TickManager.TicksGame;
+        milk.lactationParity = Mathf.Max(0, milk.lactationParity) + 1;
+        milk.lactationMultiplexYieldMult = LactationPhysiologyMath.MultiplexYieldMult(Mathf.Max(1, babiesThisBirth));
         milk.ResetSideWeaning();
     }
 
@@ -83,6 +85,11 @@ public static class LactationPhysiologyHelper
         if (MilkCumSettings.enableCumMilkPhysiologyLoop)
             m *= CumflationFlowMult(pawn);
         m *= EcoSocialHelper.GetWeatherFlowMult(pawn);
+        m *= LactationPhysiologyMath.DepressantFlowMult(HasDepressantEffect(pawn));
+        m *= MalnutritionFlowMult(pawn);
+        m *= LactationPhysiologyMath.ParityFlowMult(milk.lactationParity);
+        m *= milk.lactationMultiplexYieldMult;
+        m *= ApparelFluidHelper.GetLactationStimFlowMult(pawn);
         m = Mathf.Clamp(m, 0.05f, 1.8f);
         // 泵开着空吸：在钳制后再乘，结果不超过 2
         if (milk.PortablePumpStimActive)
@@ -202,6 +209,8 @@ public static class LactationPhysiologyHelper
             m *= 0.55f; // 停药大池期喷乳变慢
         if (MilkCumSettings.enableCumMilkPhysiologyLoop && pawn != null)
             m *= CumflationLetdownMult(pawn);
+        if (pawn != null)
+            m *= ApparelFluidHelper.GetLactationStimLetdownMult(pawn);
         return Mathf.Clamp(m, 0.25f, 1.75f);
     }
 
@@ -496,6 +505,13 @@ public static class LactationPhysiologyHelper
         float s = CumAbsorptionSeverity(p);
         if (s < 0.05f) return 1f;
         return 1f + Mathf.Clamp01(s) * 0.25f;
+    }
+
+    public static float MalnutritionFlowMult(Pawn pawn)
+    {
+        if (pawn?.health?.hediffSet == null || HediffDefOf.Malnutrition == null) return 1f;
+        var h = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Malnutrition);
+        return LactationPhysiologyMath.MalnutritionFlowMult(h?.Severity ?? 0f);
     }
 
     static bool HasDepressantEffect(Pawn p)

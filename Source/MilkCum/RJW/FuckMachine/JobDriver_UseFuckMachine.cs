@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Cumpilation.Gathering;
 using MilkCum.Core;
+using MilkCum.Milk.Helpers;
 using RimWorld;
 using rjw;
 using UnityEngine;
@@ -148,6 +149,9 @@ public class JobDriver_UseFuckMachine : JobDriver
             SoundDef sd = DefDatabase<SoundDef>.GetNamedSilentFail(sound);
             sd?.PlayOneShot(new TargetInfo(pawn.Position, pawn.Map));
         }
+
+        if (pawn.IsHashIntervalTick(TickStats * 2))
+            BodyFluidVisualHelper.PulseActivity(pawn, cum: 0.06f, girl: 0.05f);
 
         if (pawn.IsHashIntervalTick(TickStats))
         {

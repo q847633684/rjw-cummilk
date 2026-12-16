@@ -143,7 +143,10 @@ public class Comp_PortableBreastPump : ThingComp
 
         ApplyRunningStimulus(wearer, eq, drained);
         if (drained > 0f)
+        {
             eq.MarkGatheredNow();
+            BodyFluidVisualHelper.PulseActivity(wearer, milk: 0.1f);
+        }
 
         if (drained <= 0f || drainedAmounts.Count == 0) return;
 

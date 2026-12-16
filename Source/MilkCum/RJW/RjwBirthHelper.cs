@@ -28,7 +28,7 @@ public static class RjwBirthHelper
                     lactating.Severity = 0.5f;
                 PoolModelBirthHelper.ApplyBirthPoolValues(mother);
                 PawnBodyUtilExtensions.TryGiveFirstLactationBirthMemory(mother);
-                LactationPhysiologyHelper.NotifyBirthLactation(mother);
+                LactationPhysiologyHelper.NotifyBirthLactation(mother, 1);
             }
         }
 

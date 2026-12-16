@@ -221,6 +221,14 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
             show.producer = wearer;
             show.producerKind = wearer.kindDef;
         }
+        var donor = thing.TryGetComp<Comp_DonorSemen>();
+        if (donor != null && wearer != null)
+        {
+            donor.donor = wearer;
+            donor.donorKind = wearer.kindDef;
+            donor.vitality = Mathf.Clamp(wearer.health?.summaryHealth?.SummaryHealthPercent ?? 0.85f, 0.45f, 1f);
+            donor.filledAtTick = Find.TickManager?.TicksGame ?? -1;
+        }
         if (PortablePumpBedDrainHelper.TryRouteFromBed(wearer, thing))
             return;
         if (wearer.inventory?.innerContainer != null

@@ -24,6 +24,46 @@ public static class LactationPhysiologyMath
         return 1f;
     }
 
+    /// <summary>成瘾品/宿醉：仅压流速，不重复扣奶质。</summary>
+    public static float DepressantFlowMult(bool active) => active ? 0.82f : 1f;
+
+    /// <summary>仅营养不良（Hediff）压流速；普通饥饿不降产。</summary>
+    public static float MalnutritionFlowMult(float malnutritionSeverity)
+    {
+        if (malnutritionSeverity <= 0.01f) return 1f;
+        float t = malnutritionSeverity;
+        if (t > 1f) t = 1f;
+        return Lerp(1f, 0.72f, t);
+    }
+
+    /// <summary>经产：第 2 胎起略抬流速；初产 1.0。</summary>
+    public static float ParityFlowMult(int completedBirths)
+    {
+        if (completedBirths <= 1) return 1f;
+        return MathfClamp01Lerp(1f, 1.08f, (completedBirths - 1) / 4f);
+    }
+
+    /// <summary>经产：略扩有效容量乘子（与适应度分开）。</summary>
+    public static float ParityCapacityMult(int completedBirths)
+    {
+        if (completedBirths <= 1) return 1f;
+        return MathfClamp01Lerp(1f, 1.06f, (completedBirths - 1) / 4f);
+    }
+
+    /// <summary>本胎多胎：分娩事件一档产量加成，不与适应度叠两次。</summary>
+    public static float MultiplexYieldMult(int babiesThisBirth)
+    {
+        if (babiesThisBirth <= 1) return 1f;
+        return 1f + 0.06f * (babiesThisBirth - 1);
+    }
+
+    static float MathfClamp01Lerp(float from, float to, float t)
+    {
+        if (t < 0f) t = 0f;
+        if (t > 1f) t = 1f;
+        return from + (to - from) * t;
+    }
+
     public static float CircadianFlowMult(bool awake, int hour)
     {
         if (!awake) return 1.12f;

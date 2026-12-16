@@ -54,6 +54,8 @@ public static class PatchBootstrap
             ns => ns == "MilkCum.Compat" || ns.StartsWith("MilkCum.Compat."));
         MenstruationCompat.ApplyPatches(harmony);
         VmeCompat.ApplyPatches(harmony);
+        NiceHealthTabCompat.ApplyPatches(harmony);
+        OnaholeCompat.ApplyPatches(harmony);
 
         // 5) RJW（含需挂的类型；统一用主 Harmony id）
         RjwPatchBootstrap.Apply(harmony, asmTypes);

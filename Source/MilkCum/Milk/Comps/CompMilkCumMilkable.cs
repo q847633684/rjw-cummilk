@@ -275,6 +275,10 @@ public partial class CompMilkCumMilkable : CompMilkable
 
     /// <summary>分娩触发泌乳的 tick；&lt;0 表示非产后初乳窗。</summary>
     public int lactationBirthTick = -1;
+    /// <summary>成人经产次数（健康页可见）。</summary>
+    public int lactationParity;
+    /// <summary>本泌乳周期多胎产量乘子（分娩时写入，默认 1）。</summary>
+    public float lactationMultiplexYieldMult = 1f;
     /// <summary>温和退奶流速系数 1→0.05。按侧存储后，这里保存各侧平均值。</summary>
     public float weaningFactor = 1f;
     public float undrainedDayAccum;
@@ -337,6 +341,8 @@ public partial class CompMilkCumMilkable : CompMilkable
         Scribe_Values.Look(ref gatherCarryover, "MilkCum.GatherCarryover", 0f);
         Scribe_Values.Look(ref pendingAddedNutritionCredit, "MilkCum.PendingAddedNutritionCredit", 0f);
         Scribe_Values.Look(ref lactationBirthTick, "MilkCum.LactationBirthTick", -1);
+        Scribe_Values.Look(ref lactationParity, "MilkCum.LactationParity", 0);
+        Scribe_Values.Look(ref lactationMultiplexYieldMult, "MilkCum.LactationMultiplexMult", 1f);
         Scribe_Values.Look(ref weaningFactor, "MilkCum.WeaningFactor", 1f);
         Scribe_Values.Look(ref undrainedDayAccum, "MilkCum.UndrainedDayAccum", 0f);
         Scribe_Values.Look(ref gentleReliefDayAccum, "MilkCum.GentleReliefDayAccum", 0f);
@@ -701,6 +707,8 @@ public partial class CompMilkCumMilkable : CompMilkable
         // OPT-03：塞子×胀奶两档 Hediff 维护（与泌乳无关；未塞时直接摘除，开销极小）。
         if (p.IsHashIntervalTick(250, delta))
             PlugEngorgementHelper.UpdatePlugEngorgedHediff(p);
+        if (p.IsAdult() && p.IsHashIntervalTick(90, delta))
+            BodyFluidVisualHelper.TickFacadeFor(p);
 
         bool colonyReady = p.SpawnedOrAnyParentSpawned && p.Faction != null && p.IsColonyPawn();
 

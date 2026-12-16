@@ -95,6 +95,11 @@ public static class MilkCumDefOf
     public static HediffDef MilkCum_Mastitis;
     public static ThoughtDef MilkCum_Mastitis_Thought;
     public static HediffDef MilkCum_BreastsEngorged;
+    public static HediffDef MilkCum_BodyFluidFacade;
+    public static ThingDef MilkCum_NursingPad;
+    public static ThingDef MilkCum_LactationStimBra;
+    public static ThingDef MilkCum_FluidSealSuit;
+    public static ThingDef MilkCum_DonorInseminationSyringe;
     /// <summary>健康页左乳状态（非 SexPart）。</summary>
     public static HediffDef MilkCum_BreastSideLeft;
     /// <summary>健康页右乳状态（非 SexPart）。</summary>

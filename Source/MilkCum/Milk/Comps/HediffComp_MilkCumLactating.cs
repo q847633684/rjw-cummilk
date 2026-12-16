@@ -553,6 +553,9 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
             if (Mathf.Abs(fert - 1f) >= 0.02f)
                 lines.Add("MilkCum.TipFertilityLactating".Translate(fert.ToStringPercent()));
 
+            if (CompMilkCumMilkable != null && CompMilkCumMilkable.lactationParity > 0)
+                lines.Add("MilkCum.TipParity".Translate(CompMilkCumMilkable.lactationParity));
+
             if (Pawn.needs?.food != null)
             {
                 FoodEnergyHelper.GetLactationHungerBreakdown(Pawn,
