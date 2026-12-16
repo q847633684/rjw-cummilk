@@ -161,7 +161,7 @@ public static class Patch_PawnRenderer_OverflowWetStain
     }
 }
 
-/// <summary>体表奶/精液/妹汁挂液；器械使用中随脉冲闪动。</summary>
+/// <summary>体表奶/精液/妹汁挂液；做爱/器械使用中随脉冲闪动并略甩动。</summary>
 [HarmonyPatch]
 public static class Patch_PawnRenderer_BodyFluidRemind
 {

@@ -87,14 +87,14 @@ public static class MilkCumMapVisualHelper
         }
     }
 
-    public static void DrawWetStain(Pawn pawn, float wetLeft, float wetRight, float altitude)
+    public static void DrawWetStain(Pawn pawn, float wetLeft, float wetRight, float altitude, Vector3 worldOffset = default)
     {
         if (pawn == null) return;
         float max = Mathf.Max(wetLeft, wetRight);
         if (max < 0.08f) return;
         Texture2D tex = WetForRotation(pawn.Rotation);
         if (tex == null) return;
-        Vector3 basePos = pawn.DrawPos;
+        Vector3 basePos = pawn.DrawPos + worldOffset;
         basePos.y = altitude;
         float chestZ = 0.12f;
         float spread = 0.07f;
@@ -146,15 +146,16 @@ public static class MilkCumMapVisualHelper
     {
         if (pawn == null) return;
         float boost = 1f + activityFlash * 0.85f;
+        Vector3 sway = BodyFluidVisualHelper.ActivitySwayOffset(pawn, activityFlash);
         if (levels.Milk01 > 0.05f)
         {
             float m = Mathf.Clamp01(levels.Milk01 * boost);
-            DrawWetStain(pawn, m, m, altitude);
+            DrawWetStain(pawn, m, m, altitude, sway);
         }
 
         Texture2D tex = WetForRotation(pawn.Rotation);
         if (tex == null) return;
-        Vector3 basePos = pawn.DrawPos;
+        Vector3 basePos = pawn.DrawPos + sway;
         basePos.y = altitude;
         float yaw = RotationYaw(pawn.Rotation);
 
