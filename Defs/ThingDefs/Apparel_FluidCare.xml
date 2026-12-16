@@ -24,7 +24,9 @@
         <apparel>
             <bodyPartGroups><li>Torso</li></bodyPartGroups>
             <layers><li>MilkCum_BreastSkinDevice</li></layers>
-            <tags><li>MilkCum</li></tags>
+            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/NursingPad/NursingPad_Dry</wornGraphicPath>
+            <tags><li>MilkCum</li><li>SizedApparel_IgnorBreastSize</li></tags>
+            <developmentalStageFilter>Adult</developmentalStageFilter>
         </apparel>
         <comps>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelFluidAbsorb">
@@ -124,6 +126,9 @@
         <apparel>
             <bodyPartGroups><li>Legs</li></bodyPartGroups>
             <layers><li>OnSkin</li></layers>
+            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/AbsorbentBriefs/AbsorbentBriefs_Dry</wornGraphicPath>
+            <tags><li>MilkCum</li></tags>
+            <developmentalStageFilter>Adult</developmentalStageFilter>
         </apparel>
         <comps>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelFluidAbsorb">
@@ -159,7 +164,9 @@
         <apparel>
             <bodyPartGroups><li>Torso</li></bodyPartGroups>
             <layers><li>MilkCum_BreastSkinDevice</li></layers>
-            <wornGraphicPath>Things/Item/Resource/Steel</wornGraphicPath>
+            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/NippleRing/NippleRing</wornGraphicPath>
+            <tags><li>SizedApparel_IgnorBreastSize</li></tags>
+            <developmentalStageFilter>Adult</developmentalStageFilter>
         </apparel>
         <comps>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelNippleRing"/>

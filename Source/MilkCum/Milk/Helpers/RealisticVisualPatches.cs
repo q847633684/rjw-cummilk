@@ -39,13 +39,26 @@ public static class Patch_ApparelGraphic_RealisticVisuals
             var absorb = apparel.TryGetComp<Comp_ApparelFluidAbsorb>();
             if (absorb != null && absorb.FillRatio > 0.05f)
             {
-                float t = Mathf.Clamp01((absorb.FillRatio - 0.05f) / 0.95f);
-                Color c = Color.Lerp(new Color(0.96f, 0.95f, 0.94f), new Color(0.42f, 0.4f, 0.48f), t);
-                float bulge = 1f + t * 0.1f;
-                var g = rec.graphic.GetColoredVersion(rec.graphic.Shader, c, rec.graphic.colorTwo);
-                if (bulge > 1.02f)
-                    g = GraphicDatabase.Get(g.GetType(), g.path, g.Shader, g.drawSize * bulge, g.color, g.colorTwo);
-                rec = new ApparelGraphicRecord(g, apparel);
+                string wetPath = rec.graphic.path.Replace("_Dry", "_Wet");
+                if (wetPath != rec.graphic.path
+                    && ContentFinder<Texture2D>.Get(wetPath + "_south", reportFailure: false) != null)
+                {
+                    float t = Mathf.Clamp01((absorb.FillRatio - 0.05f) / 0.95f);
+                    float bulge = 1f + t * 0.06f;
+                    var g = GraphicDatabase.Get(rec.graphic.GetType(), wetPath, rec.graphic.Shader,
+                        rec.graphic.drawSize * bulge, rec.graphic.color, rec.graphic.colorTwo);
+                    rec = new ApparelGraphicRecord(g, apparel);
+                }
+                else
+                {
+                    float t = Mathf.Clamp01((absorb.FillRatio - 0.05f) / 0.95f);
+                    Color c = Color.Lerp(new Color(0.96f, 0.95f, 0.94f), new Color(0.42f, 0.4f, 0.48f), t);
+                    float bulge = 1f + t * 0.1f;
+                    var g = rec.graphic.GetColoredVersion(rec.graphic.Shader, c, rec.graphic.colorTwo);
+                    if (bulge > 1.02f)
+                        g = GraphicDatabase.Get(g.GetType(), g.path, g.Shader, g.drawSize * bulge, g.color, g.colorTwo);
+                    rec = new ApparelGraphicRecord(g, apparel);
+                }
             }
             return;
         }
