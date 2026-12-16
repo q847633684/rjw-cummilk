@@ -719,7 +719,6 @@ public partial class CompMilkCumMilkable : CompMilkable
             BodyFluidVisualHelper.TickFacadeFor(p);
         if (p.IsAdult() && p.IsHashIntervalTick(120, delta))
         {
-            SplashSurfaceDryHelper.TickPawn(p);
             RealisticOverflowWetHelper.TickDry(this, 120);
         }
         if (p.IsAdult() && p.Spawned && p.IsHashIntervalTick(15, delta))

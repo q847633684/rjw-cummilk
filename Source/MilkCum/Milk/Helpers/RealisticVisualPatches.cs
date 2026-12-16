@@ -1,5 +1,4 @@
 using System.Reflection;
-using Cumpilation.Bukkake;
 using HarmonyLib;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
@@ -137,26 +136,6 @@ public static class MilkingSprayVisualHelper
     }
 }
 
-public static class SplashSurfaceDryHelper
-{
-    public static void TickPawn(Pawn pawn)
-    {
-        if (pawn?.health?.hediffSet == null || !pawn.IsAdult() || !pawn.IsHashIntervalTick(300)) return;
-        Hediff top = null;
-        float best = 0f;
-        var splashes = BukkakeUtility.SplashesOnPawn(pawn);
-        foreach (var h in splashes)
-        {
-            if (h == null || h.Severity <= best) continue;
-            best = h.Severity;
-            top = h;
-        }
-        if (top == null || top.Severity <= 0.03f) return;
-        top.Severity = Mathf.Max(0f, top.Severity - 0.004f);
-        if (top.Severity <= 0.01f)
-            pawn.health.RemoveHediff(top);
-    }
-}
 
 /// <summary>溢奶湿衣：胸前洇湿贴图叠在躯干外衣上（按左右湿度和朝向）。</summary>
 [HarmonyPatch]

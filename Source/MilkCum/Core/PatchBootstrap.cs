@@ -57,6 +57,7 @@ public static class PatchBootstrap
         MenstruationCompat.ApplyPatches(harmony);
         VmeCompat.ApplyPatches(harmony);
         NiceHealthTabCompat.ApplyPatches(harmony);
+        DurAftermathVisualsCompat.ApplyPatches(harmony);
         OnaholeCompat.ApplyPatches(harmony);
 
         // 5) RJW（含需挂的类型；统一用主 Harmony id）
