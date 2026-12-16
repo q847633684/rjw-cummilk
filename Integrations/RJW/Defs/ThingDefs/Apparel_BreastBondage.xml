@@ -44,7 +44,7 @@
 				<li>Torso</li>
 			</bodyPartGroups>
 			<layers>
-				<li MayRequire="s16.core">S16_Underwear</li>
+				<li>MilkCum_Underwear</li>
 				<li MayRequire="Malistaticy.UnderWhere">Underwear</li>
 				<li>MilkCum_BreastSkinDevice</li>
 			</layers>
@@ -112,7 +112,7 @@
 				<li>Legs</li>
 			</bodyPartGroups>
 			<layers>
-				<li MayRequire="s16.core">S16_Underwear_bottom</li>
+				<li>MilkCum_Underwear_bottom</li>
 				<li MayRequire="Malistaticy.UnderWhere">Underwear</li>
 				<li>BeltsOnSkinBondage</li>
 			</layers>
@@ -180,7 +180,7 @@
 				<li>Legs</li>
 			</bodyPartGroups>
 			<layers>
-				<li MayRequire="s16.core">S16_Underwear_bottom</li>
+				<li>MilkCum_Underwear_bottom</li>
 				<li MayRequire="Malistaticy.UnderWhere">Underwear</li>
 				<li>BeltsOnSkinBondage</li>
 			</layers>

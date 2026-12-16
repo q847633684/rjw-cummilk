@@ -49,7 +49,7 @@
 				<li>Torso</li>
 			</bodyPartGroups>
 			<layers>
-				<li MayRequire="s16.core">S16_Underwear</li>
+				<li>MilkCum_Underwear</li>
 				<li MayRequire="Malistaticy.UnderWhere">Underwear</li>
 				<li>MilkCum_BreastSkinDevice</li>
 			</layers>

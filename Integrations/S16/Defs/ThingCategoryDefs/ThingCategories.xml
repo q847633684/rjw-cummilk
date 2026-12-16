@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <ThingCategoryDef>
+        <defName>S16_Apparel</defName>
+        <label>Lewd apparel</label>
+        <parent>Apparel</parent>
+    </ThingCategoryDef>
+
+    <ThingCategoryDef>
+        <defName>S16_Underwear</defName>
+        <label>Underwear</label>
+        <parent>S16_Apparel</parent>
+    </ThingCategoryDef>
+</Defs>

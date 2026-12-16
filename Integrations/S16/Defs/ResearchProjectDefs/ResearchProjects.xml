@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <ResearchProjectDef>
+        <tab>S16_LewdStudies</tab>
+        <defName>S16_Apparel</defName>
+        <label>Simple lewd apparel</label>
+        <description>Learn how to make simple lewd apparel.</description>
+        <baseCost>250</baseCost>
+        <techLevel>Neolithic</techLevel>
+        <researchViewX>0</researchViewX>
+        <researchViewY>2.25</researchViewY>
+    </ResearchProjectDef>
+
+    <ResearchProjectDef>
+        <tab>S16_LewdStudies</tab>
+        <defName>S16_ComplexApparel</defName>
+        <label>Complex lewd apparel</label>
+        <description>Learn how to make complex lewd apparel.</description>
+        <baseCost>500</baseCost>
+        <prerequisites>
+            <li>S16_Apparel</li>
+        </prerequisites>
+        <techLevel>Industrial</techLevel>
+        <researchViewX>1</researchViewX>
+        <researchViewY>2.25</researchViewY>
+    </ResearchProjectDef>
+</Defs>

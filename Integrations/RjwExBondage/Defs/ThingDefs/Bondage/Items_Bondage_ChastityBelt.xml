@@ -28,7 +28,7 @@
 			</bodyPartGroups>
 			<wornGraphicPath>Items/ChastityBelt/Chastity_Belt</wornGraphicPath>
       <layers>
-        <li MayRequire="s16.core">S16_Underwear_bottom</li>
+        <li>MilkCum_Underwear_bottom</li>
         <li MayRequire="Malistaticy.UnderWhere">Underwear</li>
         <li>BeltsOnSkinBondage</li>
       </layers>

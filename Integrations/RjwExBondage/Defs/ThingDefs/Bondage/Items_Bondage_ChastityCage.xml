@@ -29,7 +29,7 @@
 			<wornGraphicPath>Items/ChastityCage/Chastity_Cage</wornGraphicPath>
       <layers>
         <li>BeltsOnSkinBondage</li>
-        <li MayRequire="s16.core">S16_Underwear_bottom</li>
+        <li>MilkCum_Underwear_bottom</li>
         <li MayRequire="Malistaticy.UnderWhere">Underwear</li>
       </layers>
 		</apparel>
@@ -70,7 +70,7 @@
 			<wornGraphicPath>Items/ChastityCage/Chastity_Cage</wornGraphicPath>
 			<layers>
         <li>BeltsOnSkinBondage</li>
-        <li MayRequire="s16.core">S16_Underwear_bottom</li>
+        <li>MilkCum_Underwear_bottom</li>
         <li MayRequire="Malistaticy.UnderWhere">Underwear</li>
 			</layers>
 		</apparel>
@@ -111,7 +111,7 @@
 			<wornGraphicPath>Items/ChastityCage/Chastity_Cage</wornGraphicPath>
 			<layers>
         <li>BeltsOnSkinBondage</li>
-        <li MayRequire="s16.core">S16_Underwear_bottom</li>
+        <li>MilkCum_Underwear_bottom</li>
         <li MayRequire="Malistaticy.UnderWhere">Underwear</li>
 			</layers>
 		</apparel>
