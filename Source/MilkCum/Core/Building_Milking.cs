@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace MilkCum.Core;
@@ -16,6 +17,30 @@ public enum MilkingIntensityMode : byte
 public class Building_Milking : Building_Storage
 {
     public MilkingIntensityMode intensityMode = MilkingIntensityMode.Normal;
+
+    [Unsaved] int milkingVisualUserId = -1;
+    [Unsaved] float milkingVisualProgress;
+    [Unsaved] float milkingVisualWorkTotal = 1f;
+
+    public float MilkingVisualProgress01 =>
+        Mathf.Clamp01(milkingVisualProgress / Mathf.Max(0.001f, milkingVisualWorkTotal));
+
+    public void SyncMilkingVisual(Pawn user, float progress, float workTotal)
+    {
+        milkingVisualUserId = user?.thingIDNumber ?? -1;
+        milkingVisualProgress = progress;
+        milkingVisualWorkTotal = Mathf.Max(0.001f, workTotal);
+    }
+
+    public void ClearMilkingVisual()
+    {
+        milkingVisualUserId = -1;
+        milkingVisualProgress = 0f;
+        milkingVisualWorkTotal = 1f;
+    }
+
+    public bool VisualSessionMatches(Pawn user) =>
+        user != null && user.thingIDNumber == milkingVisualUserId && milkingVisualProgress > 0.001f;
 
     /// <summary>PipeSystem 程序集注入的入管桥（委托桥模式，替代原 Harmony 补丁）：返回 true 表示已处理（含部分入管后销毁），调用方不再落地。</summary>
     public static Func<Building_Milking, Thing, bool> TryPlaceMilkToPipeNet;

@@ -139,6 +139,8 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
                 gatherSpeedCache = actor.GetStatValue(StatDefOf.AnimalGatherSpeed);
             }
             gatherProgress += gatherSpeedCache + (MilkBuilding?.SpeedOffset() ?? 0f);
+            if (MilkBuilding != null && MilkBuilding.def == MilkCumDefOf.MilkCum_MilkingElectric)
+                MilkBuilding.SyncMilkingVisual(Target, gatherProgress, workTotal);
             if (!(gatherProgress >= workTotal))
             {
                 chestDropSessionTick++;
@@ -167,6 +169,7 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
         };
         wait.AddFinishAction(delegate
         {
+            MilkBuilding?.ClearMilkingVisual();
             this.milkSustainer?.End();
             if (Target?.CurJobDef == JobDefOf.Wait_MaintainPosture)
             {

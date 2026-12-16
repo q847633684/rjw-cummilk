@@ -82,6 +82,7 @@
                 <basePowerConsumption>20</basePowerConsumption>
             </li>
             <li Class="CompProperties_Flickable" />
+            <li Class="MilkCum.Milk.Comps.CompProperties_MilkingElectricVisual" />
         </comps>
         <costList>
             <Steel>20</Steel>
