@@ -34,6 +34,7 @@
     <!-- 可选：月经周期软桥；未装时忽略 -->
     <li>rjw.menstruation</li>
     <li>c0ffee.rimworld.animations</li>
+    <li>Hawkeye32.Hawks.Anims</li>
     <!-- 贴图设计目标：Sized Apparel for RJW（SAR）；非硬依赖，无则回退无胸围后缀 -->
     <li>OTYOTY.SizedApparel</li>
     <li>OTYOTY.SizedApparel.extended</li>

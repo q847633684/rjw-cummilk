@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 乳井自绘透视层（非 Hawk 贴图）。装 Hawkeye32.Hawks.Anims 时由 Mods/HawksAnims 补丁隐藏并改跟 RenderNodeTag_XrayOy。 -->
+<Defs>
+    <PawnRenderNodeTagDef>
+        <defName>MilkCum_RenderNodeTag_FMXray</defName>
+    </PawnRenderNodeTagDef>
+
+    <Rimworld_Animations.AnimationPropDef>
+        <defName>MilkCum_AnimationProp_FMXray</defName>
+        <animPropProperties>
+            <debugLabel>MilkCum_FMXray</debugLabel>
+            <tagDef>MilkCum_RenderNodeTag_FMXray</tagDef>
+            <parentTagDef>Body</parentTagDef>
+            <texPath>AnimationProps/Xray/MilkCum_FMXray_north</texPath>
+            <overlayLayer>Head</overlayLayer>
+            <baseLayer>118</baseLayer>
+            <absoluteTransform>True</absoluteTransform>
+        </animPropProperties>
+    </Rimworld_Animations.AnimationPropDef>
+</Defs>
