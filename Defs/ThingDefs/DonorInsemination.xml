@@ -36,7 +36,7 @@
         <effectWorking>Cook</effectWorking>
         <soundWorking>Recipe_CookMeal</soundWorking>
         <allowMixingIngredients>true</allowMixingIngredients>
-        <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+        <ingredientValueGetterClass>IngredientValueGetter_Units</ingredientValueGetterClass>
         <researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
         <recipeUsers>
             <li>DrugLab</li>

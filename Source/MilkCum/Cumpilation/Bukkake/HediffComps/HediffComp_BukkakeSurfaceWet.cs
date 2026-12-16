@@ -49,7 +49,7 @@ public class HediffComp_BukkakeSurfaceWet : HediffComp
     {
         if (parent?.pawn == null || !parent.pawn.IsAdult()) return;
         if (!parent.pawn.IsHashIntervalTick(300, delta)) return;
-        float step = 0.0048f * (delta / 300f);
+        float step = 0.0048f;
         bool changed = false;
         if (topWet01 > 0f)
         {

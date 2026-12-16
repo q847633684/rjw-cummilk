@@ -436,18 +436,18 @@ public partial class CompMilkCumMilkable : CompMilkable
         float fullnessBefore = Fullness;
         float f = GetFullnessForKey(sideKey);
         float take = Mathf.Min(amount, f);
-        var qualityKeysThisDrain = new List<string>(1);
+        DrainQualityKeysScratch.Clear();
         bool recordSession = countAsEmptying || recordSessionDrain;
         if (take > 0f)
         {
             breastFullness[sideKey] = Mathf.Max(0f, f - take);
             RecordDrain(sideKey, take, drainedKeys, drainedAmounts);
-            qualityKeysThisDrain.Add(sideKey);
+            DrainQualityKeysScratch.Add(sideKey);
             if (recordSession) RecordSessionDrain(sideKey, take);
         }
         SyncLeftRightFromBreastFullness();
         SyncBaseFullness();
-        CommitQualityPoolDrainedKeys(qualityKeysThisDrain);
+        CommitQualityPoolDrainedKeys(DrainQualityKeysScratch);
         if (countAsEmptying && take > 0f)
             Pawn.LactatingHediffComp()?.NotifyCountedDrain(take, fullnessBefore, maxFullness);
         if (take > 0f)
@@ -558,6 +558,17 @@ public partial class CompMilkCumMilkable : CompMilkable
             BreastPoolEntry chosen = drainLeftFirst ? leftE : rightE;
             sideKey = chosen.Key;
             fullness = drainLeftFirst ? leftF : rightF;
+            if (sideOptions.SingleSideOnly && fullness <= DualMilkStoreMath.Epsilon)
+            {
+                BreastPoolEntry alt = drainLeftFirst ? rightE : leftE;
+                float altF = drainLeftFirst ? rightF : leftF;
+                if (altF > fullness)
+                {
+                    chosen = alt;
+                    sideKey = alt.Key;
+                    fullness = altF;
+                }
+            }
             sideCapacity = chosen.Capacity * adaptMult;
             return !string.IsNullOrEmpty(sideKey) && sideCapacity > 0f;
         }

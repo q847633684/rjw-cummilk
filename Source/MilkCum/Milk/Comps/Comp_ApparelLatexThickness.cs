@@ -4,10 +4,7 @@ namespace MilkCum.Milk.Comps;
 
 public class CompProperties_ApparelLatexThickness : CompProperties
 {
-    /// <summary>移动速度偏移（负=更闷更笨）。</summary>
-    public float moveSpeedOffset = -0.04f;
     public float insulationHeat = 0.12f;
-    public float insulationCold = 0.08f;
 
     public CompProperties_ApparelLatexThickness() => compClass = typeof(Comp_ApparelLatexThickness);
 }

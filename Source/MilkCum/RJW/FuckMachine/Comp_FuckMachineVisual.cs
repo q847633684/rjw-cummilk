@@ -15,6 +15,7 @@ public class CompProperties_FuckMachineVisual : CompProperties
 /// <summary>骑乘/灌精进行中：地图上可见往复杆、罐液位、到骑手与胸泵的软管；挂液仍走 BodyFluidVisualHelper。</summary>
 public class Comp_FuckMachineVisual : ThingComp
 {
+    Pawn _cachedUser;
     static JobDef _useFm;
     static JobDef _receiveFm;
 
@@ -25,8 +26,8 @@ public class Comp_FuckMachineVisual : ThingComp
     {
         base.PostDraw();
         if (parent is not Building_FuckMachine fm || !fm.Spawned) return;
-        Pawn user = GetActiveUser(fm);
-        if (user == null) return;
+        Pawn user = _cachedUser;
+        if (user == null || !user.Spawned || user.Dead) return;
 
         float altitude = AltitudeLayer.BuildingOnTop.AltitudeFor();
         Vector3 root = fm.DrawPos;
@@ -56,6 +57,13 @@ public class Comp_FuckMachineVisual : ThingComp
             MilkCumMapVisualHelper.DrawHose(hoseStart, hook, altitude, wiggle + user.thingIDNumber * 0.01f);
             FuckMachineVisualHelper.DrawFillBar(cup + new Vector3(0f, 0f, 0.06f), pumpComp.MaxSideStoredUnits(), altitude);
         }
+    }
+
+    public override void CompTick()
+    {
+        base.CompTick();
+        if (!parent.Spawned || !parent.IsHashIntervalTick(15)) return;
+        _cachedUser = parent is Building_FuckMachine fm ? GetActiveUser(fm) : null;
     }
 
     public override string CompInspectStringExtra()

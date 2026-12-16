@@ -15,6 +15,7 @@ namespace MilkCum.Milk.Comps;
 
 public partial class CompMilkCumMilkable : CompMilkable
 {
+    static readonly List<string> DrainQualityKeysScratch = new(1);
 
     protected Pawn Pawn => parent as Pawn;
     /// <summary>产出周期已移除，挤奶间隔固定为 1 天（水池模型不依赖此值）。</summary>
@@ -722,7 +723,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (p.IsHashIntervalTick(250, delta))
             PlugEngorgementHelper.UpdatePlugEngorgedHediff(p);
         if (p.IsAdult() && p.IsHashIntervalTick(90, delta))
-            BodyFluidVisualHelper.TickFacadeFor(p);
+            BodyFluidVisualHelper.TickFacadeFor(p, delta);
         if (p.IsAdult() && p.IsHashIntervalTick(120, delta))
         {
             RealisticOverflowWetHelper.TickDry(this, 120);

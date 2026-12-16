@@ -194,11 +194,11 @@ public static class BodyFluidVisualHelper
         comp?.SetLevels(levels);
     }
 
-    public static void TickFacadeFor(Pawn pawn)
+    public static void TickFacadeFor(Pawn pawn, int delta)
     {
-        if (pawn == null || !pawn.IsHashIntervalTick(90)) return;
+        if (pawn == null || !pawn.IsHashIntervalTick(90, delta)) return;
         SyncFacadeHediff(pawn);
-        if (pawn.Spawned && pawn.IsHashIntervalTick(180))
+        if (pawn.Spawned && pawn.IsHashIntervalTick(180, delta))
             MaybeSpawnFleck(pawn, Read(pawn));
     }
 

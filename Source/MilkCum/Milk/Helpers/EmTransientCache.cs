@@ -5,6 +5,7 @@ using MilkCum.RJW;
 using MilkCum.UI;
 using Verse;
 using MilkCum.Compat;
+using MilkCum.Milk.HarmonyPatches;
 using UnityEngine;
 
 namespace MilkCum.Milk.Helpers;
@@ -96,6 +97,7 @@ public static class EmTransientCache
         MilkRiskTipHelper.ClearTransientCaches();
         _bodyFluidPulse.Clear();
         _fmThrustBeat.Clear();
+        PortablePumpDrawSync.ClearTransientCaches();
     }
 
     /// <summary>按「记录 tick」清理：now - value &gt;= maxAge 则删；now &lt; value 视为回退亦删。</summary>

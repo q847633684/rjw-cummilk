@@ -126,57 +126,40 @@ public static class MilkingSprayVisualHelper
 }
 
 
-/// <summary>溢奶湿衣：胸前洇湿贴图叠在躯干外衣上（按左右湿度和朝向）。</summary>
+/// <summary>溢奶湿衣叠层 + 体表挂液（同一 RenderPawnAt 后缀）。</summary>
 [HarmonyPatch]
-public static class Patch_PawnRenderer_OverflowWetStain
+public static class Patch_PawnRenderer_RealisticOverlays
 {
     static MethodBase _target;
+    static AccessTools.FieldRef<PawnRenderer, Pawn> _pawnField;
 
     public static bool Prepare()
     {
         _target = AccessTools.Method(typeof(PawnRenderer), "RenderPawnAt");
-        return _target != null;
+        if (_target == null) return false;
+        _pawnField = AccessTools.FieldRefAccess<PawnRenderer, Pawn>("pawn");
+        return true;
     }
 
     public static MethodBase TargetMethod() => _target;
 
     public static void Postfix(PawnRenderer __instance)
     {
-        var pawnField = AccessTools.FieldRefAccess<PawnRenderer, Pawn>("pawn");
-        Pawn pawn = pawnField(__instance);
+        Pawn pawn = _pawnField(__instance);
         if (pawn?.Map == null || !pawn.Spawned || !pawn.IsAdult()) return;
+        if (pawn.Dead || !pawn.RaceProps.Humanlike) return;
         if (!PawnRenderPoseVisualHelper.ShouldDrawChestOverlay(pawn)) return;
         PawnRenderPoseVisualHelper.SyncApparelForRenderPass(pawn);
+
         var milk = pawn.CompMilkCumMilkable();
-        if (milk == null || RealisticOverflowWetHelper.MaxWet01(milk) < 0.08f) return;
-        if (!TorsoOuterApparelWetHelper.HasVisibleTorsoLayer(pawn)) return;
-        RealisticOverflowWetHelper.GetDisplayWet(milk, out float wetL, out float wetR);
-        float altitude = AltitudeLayer.Pawn.AltitudeFor() + 0.028f;
-        MilkCumMapVisualHelper.DrawWetStain(pawn, wetL, wetR, altitude);
-    }
-}
+        if (milk != null && RealisticOverflowWetHelper.MaxWet01(milk) >= 0.08f
+            && TorsoOuterApparelWetHelper.HasVisibleTorsoLayer(pawn))
+        {
+            RealisticOverflowWetHelper.GetDisplayWet(milk, out float wetL, out float wetR);
+            float wetAlt = AltitudeLayer.Pawn.AltitudeFor() + 0.028f;
+            MilkCumMapVisualHelper.DrawWetStain(pawn, wetL, wetR, wetAlt);
+        }
 
-/// <summary>体表奶/精液/妹汁挂液；做爱/器械使用中随脉冲闪动并略甩动。</summary>
-[HarmonyPatch]
-public static class Patch_PawnRenderer_BodyFluidRemind
-{
-    static MethodBase _target;
-
-    public static bool Prepare()
-    {
-        _target = AccessTools.Method(typeof(PawnRenderer), "RenderPawnAt");
-        return _target != null;
-    }
-
-    public static MethodBase TargetMethod() => _target;
-
-    public static void Postfix(PawnRenderer __instance)
-    {
-        var pawnField = AccessTools.FieldRefAccess<PawnRenderer, Pawn>("pawn");
-        Pawn pawn = pawnField(__instance);
-        if (pawn?.Map == null || !pawn.Spawned || !pawn.IsAdult()) return;
-        if (!PawnRenderPoseVisualHelper.ShouldDrawChestOverlay(pawn)) return;
-        PawnRenderPoseVisualHelper.SyncApparelForRenderPass(pawn);
         if (MilkCumDefOf.MilkCum_BodyFluidFacade == null) return;
         var h = pawn.health?.hediffSet?.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_BodyFluidFacade);
         var comp = h?.TryGetComp<HediffComp_MilkCumBodyFluid>();
@@ -184,8 +167,8 @@ public static class Patch_PawnRenderer_BodyFluidRemind
         var levels = comp.Levels;
         if (levels.Max01 < 0.06f) return;
         float flash = BodyFluidVisualHelper.ActivityFlash01(pawn);
-        float altitude = AltitudeLayer.Pawn.AltitudeFor() + 0.025f;
-        MilkCumMapVisualHelper.DrawBodyFluidRemind(pawn, levels, flash, altitude);
+        float fluidAlt = AltitudeLayer.Pawn.AltitudeFor() + 0.025f;
+        MilkCumMapVisualHelper.DrawBodyFluidRemind(pawn, levels, flash, fluidAlt);
     }
 }
 

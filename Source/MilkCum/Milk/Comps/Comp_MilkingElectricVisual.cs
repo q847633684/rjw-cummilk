@@ -17,6 +17,7 @@ public class CompProperties_MilkingElectricVisual : CompProperties
 public class Comp_MilkingElectricVisual : ThingComp
 {
     const float StrokeCount = 7f;
+    Pawn _cachedUser;
 
     public override void PostDraw()
     {
@@ -31,8 +32,8 @@ public class Comp_MilkingElectricVisual : ThingComp
 
         MilkingElectricVisualHelper.DrawTankGauge(bench, root + new Vector3(-0.18f, 0f, 0.14f), altitude);
 
-        Pawn user = GetActiveUser(bench);
-        if (user == null || !user.IsAdult() || !user.RaceProps.Humanlike) return;
+        Pawn user = _cachedUser;
+        if (user == null || !user.Spawned || user.Dead || !user.IsAdult() || !user.RaceProps.Humanlike) return;
         if (!bench.VisualSessionMatches(user)) return;
 
         Vector3 userPos = user.DrawPos;
@@ -80,10 +81,17 @@ public class Comp_MilkingElectricVisual : ThingComp
     public override void CompTick()
     {
         base.CompTick();
-        if (parent is not Building_Milking bench || !bench.Spawned || !parent.IsHashIntervalTick(35)) return;
+        if (parent is not Building_Milking bench || !bench.Spawned || !parent.IsHashIntervalTick(15)) return;
         CompPowerTrader power = parent.TryGetComp<CompPowerTrader>();
-        if (power != null && !power.PowerOn) return;
-        Pawn user = GetActiveUser(bench);
+        if (power != null && !power.PowerOn)
+        {
+            _cachedUser = null;
+            return;
+        }
+
+        _cachedUser = GetActiveUser(bench);
+        if (!parent.IsHashIntervalTick(35)) return;
+        Pawn user = _cachedUser;
         if (user == null || !user.IsAdult()) return;
         BodyFluidVisualHelper.PulseActivityRemindExisting(user);
     }

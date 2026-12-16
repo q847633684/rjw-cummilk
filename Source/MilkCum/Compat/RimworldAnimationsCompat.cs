@@ -21,6 +21,9 @@ public static class RimworldAnimationsCompat
     static Type _keyframesWorkerType;
     static MethodInfo _soundAtTick;
     static MethodInfo _visibleAtTick;
+    static Func<object, bool> _isAnimatingDelegate;
+    static Func<object, int, AnimationDef, PawnRenderNode, bool> _visibleAtTickDelegate;
+    static Func<object, int, AnimationDef, PawnRenderNode, SoundDef> _soundAtTickDelegate;
 
     public static bool Installed => ModsConfig.IsActive(PackageId);
 
@@ -50,6 +53,12 @@ public static class RimworldAnimationsCompat
             return;
         }
 
+        _isAnimatingDelegate = AccessTools.MethodDelegate<Func<object, bool>>(_isAnimatingGetter);
+        _visibleAtTickDelegate =
+            AccessTools.MethodDelegate<Func<object, int, AnimationDef, PawnRenderNode, bool>>(_visibleAtTick);
+        _soundAtTickDelegate =
+            AccessTools.MethodDelegate<Func<object, int, AnimationDef, PawnRenderNode, SoundDef>>(_soundAtTick);
+
         harmony.Patch(_checkSounds, postfix: new HarmonyMethod(typeof(RimworldAnimationsCompat), nameof(CheckAndPlaySounds_Postfix)));
         Log.Message("[MilkCum] Rimworld Animations thrust body-fluid remind hook active.");
     }
@@ -61,7 +70,7 @@ public static class RimworldAnimationsCompat
         {
             var comp = pawn.AllComps[i];
             if (!_compType.IsInstanceOfType(comp)) continue;
-            return (bool)_isAnimatingGetter.Invoke(comp, null);
+            return _isAnimatingDelegate != null && _isAnimatingDelegate(comp);
         }
 
         return false;
@@ -75,16 +84,14 @@ public static class RimworldAnimationsCompat
         if (!(_visibleAtTick != null && body.AnimationWorker != null
               && _keyframesWorkerType.IsInstanceOfType(body.AnimationWorker)))
             return false;
-        if (_visibleAtTick.Invoke(body.AnimationWorker,
-                new object[] { tree.AnimationTick, tree.currentAnimation, body }) is bool visible)
-            return !visible;
-        return false;
+        if (_visibleAtTickDelegate == null) return false;
+        return !_visibleAtTickDelegate(body.AnimationWorker, tree.AnimationTick, tree.currentAnimation, body);
     }
 
     public static void CheckAndPlaySounds_Postfix(object __instance)
     {
         if (__instance == null || !Installed) return;
-        if (!(bool)_isAnimatingGetter.Invoke(__instance, null)) return;
+        if (_isAnimatingDelegate == null || !_isAnimatingDelegate(__instance)) return;
         var pawn = (__instance as ThingComp)?.parent as Pawn;
         if (pawn == null || !pawn.Spawned || !pawn.IsAdult() || !pawn.RaceProps.Humanlike) return;
         if (!IsThrustBeat(__instance, pawn)) return;
@@ -122,7 +129,7 @@ public static class RimworldAnimationsCompat
     static bool NodeHasThrustSound(PawnRenderNode node, int tick, AnimationDef anim)
     {
         if (node?.AnimationWorker == null || !_keyframesWorkerType.IsInstanceOfType(node.AnimationWorker)) return false;
-        var sound = _soundAtTick.Invoke(node.AnimationWorker, new object[] { tick, anim, node }) as SoundDef;
+        var sound = _soundAtTickDelegate?.Invoke(node.AnimationWorker, tick, anim, node);
         return IsThrustSound(sound);
     }
 

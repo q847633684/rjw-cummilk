@@ -232,10 +232,30 @@ public static class PortablePumpDrawSync
                 PumpNodesByPawnId[wearer.thingIDNumber] = byPawn;
             }
 
-            byPawn.Add(new System.WeakReference<PawnRenderNode>(node));
+            bool pawnHasNode = false;
+            for (int i = byPawn.Count - 1; i >= 0; i--)
+            {
+                if (!byPawn[i].TryGetTarget(out PawnRenderNode existing))
+                {
+                    byPawn.RemoveAt(i);
+                }
+                else if (ReferenceEquals(existing, node))
+                {
+                    pawnHasNode = true;
+                }
+            }
+
+            if (!pawnHasNode)
+                byPawn.Add(new System.WeakReference<PawnRenderNode>(node));
         }
 
         SyncNode(node, part);
+    }
+
+    internal static void ClearTransientCaches()
+    {
+        PumpNodesByPawnId.Clear();
+        PoseBaselines.Clear();
     }
 
     public static void ApplyPoseAlignDelta(Pawn pawn, Vector3 worldDelta)

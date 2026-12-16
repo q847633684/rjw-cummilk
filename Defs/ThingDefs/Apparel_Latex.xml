@@ -72,7 +72,6 @@
         <label>latex long-sleeve top (chest ports)</label>
         <description>Zippered with grommeted chest ports for wearable breast pumps and lines.</description>
         <comps>
-            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexThickness"/>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexPort"><chestPort>true</chestPort></li>
         </comps>
         <apparel>
@@ -102,7 +101,6 @@
         <label>latex short-sleeve top (chest ports)</label>
         <description>Chest ports for pumps; front zipper.</description>
         <comps>
-            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexThickness"/>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexPort"><chestPort>true</chestPort></li>
         </comps>
         <apparel>
@@ -145,7 +143,6 @@
                     <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexCatsuitOpenCrotch/LatexCatsuitOpenCrotch</wornGraphicPath>
         </apparel>
         <comps>
-            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexThickness"/>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelFluidSeal"><divertFrac>0.82</divertFrac></li>
         </comps>
     </ThingDef>
@@ -170,7 +167,6 @@
                     <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexCatsuitZipPorts/LatexCatsuitZipPorts</wornGraphicPath>
         </apparel>
         <comps>
-            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexThickness"/>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelFluidSeal"><divertFrac>0.9</divertFrac></li>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexPort"><chestPort>true</chestPort><crotchPort>true</crotchPort></li>
         </comps>
@@ -183,7 +179,6 @@
         <apparel><bodyPartGroups><li>Legs</li></bodyPartGroups><layers><li>OnSkin</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexTightsFull/LatexTightsFull</wornGraphicPath>
         </apparel>
         <comps>
-            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexThickness"/>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelFluidSeal"><divertFrac>0.35</divertFrac></li>
         </comps>
     </ThingDef>
@@ -194,7 +189,6 @@
         <apparel><bodyPartGroups><li>Legs</li></bodyPartGroups><layers><li>OnSkin</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexTightsOpenCrotch/LatexTightsOpenCrotch</wornGraphicPath>
         </apparel>
         <comps>
-            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexThickness"/>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexPort"><crotchPort>true</crotchPort></li>
         </comps>
     </ThingDef>
@@ -210,7 +204,6 @@
         <label>latex shorts (open crotch)</label>
         <description>Open crotch shorts with port grommets.</description>
         <comps>
-            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexThickness"/>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexPort"><crotchPort>true</crotchPort></li>
         </comps>
         <apparel><bodyPartGroups><li>Legs</li></bodyPartGroups><layers><li>OnSkin</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexShortsOpenCrotch/LatexShortsOpenCrotch</wornGraphicPath>
@@ -223,7 +216,6 @@
         <apparel><bodyPartGroups><li>Legs</li></bodyPartGroups><layers><li>OnSkin</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexSkirtFull/LatexSkirtFull</wornGraphicPath>
         </apparel>
         <comps>
-            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexThickness"/>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelFluidSeal"><divertFrac>0.4</divertFrac></li>
         </comps>
     </ThingDef>
@@ -242,7 +234,6 @@
         <apparel><bodyPartGroups><li>Torso</li></bodyPartGroups><layers><li>MilkCum_BreastSkinDevice</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexBraFull/LatexBraFull</wornGraphicPath>
         </apparel>
         <comps>
-            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexThickness"/>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLactationStim"><flowMult>1</flowMult><letdownMult>1.06</letdownMult></li>
         </comps>
     </ThingDef>
@@ -253,7 +244,6 @@
         <apparel><bodyPartGroups><li>Torso</li></bodyPartGroups><layers><li>MilkCum_BreastSkinDevice</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexBraOpen/LatexBraOpen</wornGraphicPath>
         </apparel>
         <comps>
-            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexThickness"/>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLactationStim"><flowMult>1</flowMult><letdownMult>1.05</letdownMult></li>
         </comps>
     </ThingDef>
@@ -263,10 +253,6 @@
         <description>Sealed crotch panel reduces spotting.</description>
         <apparel><bodyPartGroups><li>Legs</li></bodyPartGroups><layers><li>OnSkin</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexUnderwearFull/LatexUnderwearFull</wornGraphicPath>
         </apparel>
-        <comps>
-            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexThickness"/>
-            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelFluidSeal"><divertFrac>0.55</divertFrac></li>
-        </comps>
     </ThingDef>
     <ThingDef ParentName="MilkCum_LatexApparelBase">
         <defName>MilkCum_LatexUnderwear_OpenCrotch</defName>
@@ -275,7 +261,6 @@
         <apparel><bodyPartGroups><li>Legs</li></bodyPartGroups><layers><li>OnSkin</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexUnderwearOpenCrotch/LatexUnderwearOpenCrotch</wornGraphicPath>
         </apparel>
         <comps>
-            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexThickness"/>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexPort"><crotchPort>true</crotchPort></li>
         </comps>
     </ThingDef>
@@ -329,7 +314,6 @@
         </apparel>
         <equippedStatOffsets><MoveSpeed>-0.06</MoveSpeed></equippedStatOffsets>
         <comps>
-            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexThickness"/>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelFluidSeal"><divertFrac>0.75</divertFrac></li>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLactationStim"><flowMult>1</flowMult><letdownMult>1.07</letdownMult></li>
         </comps>

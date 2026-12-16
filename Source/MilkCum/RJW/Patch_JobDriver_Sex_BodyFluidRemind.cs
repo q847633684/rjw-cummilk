@@ -11,21 +11,27 @@ namespace MilkCum.RJW;
 public static class Patch_JobDriver_Sex_Animate_BodyFluidRemind
 {
     static MethodBase _target;
+    static AccessTools.FieldRef<JobDriver, Pawn> _pawnField;
+    static PropertyInfo _partnerProperty;
 
     public static bool Prepare()
     {
         var t = AccessTools.TypeByName("rjw.JobDriver_Sex");
         _target = t == null ? null : AccessTools.Method(t, "Animate");
-        return _target != null;
+        if (_target == null) return false;
+        _pawnField = AccessTools.FieldRefAccess<JobDriver, Pawn>("pawn");
+        _partnerProperty = t.GetProperty("Partner", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+        return true;
     }
 
     public static MethodBase TargetMethod() => _target;
 
     [HarmonyPostfix]
-    static void Postfix(Pawn pawn, Thing target)
+    static void Postfix(JobDriver __instance)
     {
-        TryRemind(pawn);
-        if (target is Pawn partner)
+        if (__instance == null) return;
+        TryRemind(_pawnField(__instance));
+        if (_partnerProperty?.GetValue(__instance, null) is Pawn partner)
             TryRemind(partner);
     }
 
