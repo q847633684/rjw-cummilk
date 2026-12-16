@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- Strings that come from code rather than from a def. Def labels and descriptions stay inline
+       in the Defs, as they were; this file exists only because a message raised from C# has no def
+       to live in. -->
+
+  <KCD_AlreadyWearsUniqueJewelry>{PAWN} already wears a {JEWELRY}, and only one can be fitted. The surgery was abandoned and the jewelry set aside.</KCD_AlreadyWearsUniqueJewelry>
+
+  <!-- The install gizmo on a piece of jewelry. -->
+  <KCD_InstallAsPiercing>Install as piercing</KCD_InstallAsPiercing>
+  <KCD_InstallAsPiercingDesc>Order a piercing fitted with a {JEWELRY}.\n\nThe surgery will only accept jewelry of this type, at this quality or better. Material is not restricted.</KCD_InstallAsPiercingDesc>
+  <KCD_NoEligiblePawns>Nobody here can take this</KCD_NoEligiblePawns>
+  <KCD_AlreadyWearsThisJewelry>already wearing one</KCD_AlreadyWearsThisJewelry>
+  <KCD_NoSiteAcceptsJewelry>no free site takes this</KCD_NoSiteAcceptsJewelry>
+
+  <!-- Labels this mod's contribution on a slave's suppression fall rate, alongside vanilla's
+       own "relevant gear" line. -->
+  <KCD_BodyModSuppressionExplanation>Body modifications</KCD_BodyModSuppressionExplanation>
+  <KCD_BodyModSuppressionCapped>Capped at {0}</KCD_BodyModSuppressionCapped>
+
+  <!-- Appended to a piercing thought's tooltip when the pawn's other piercings dampen it. -->
+  <KCD_PiercingMoodPooled>Dulled to {PERCENT} as one of {COUNT} piercings.</KCD_PiercingMoodPooled>
+
+</LanguageData>

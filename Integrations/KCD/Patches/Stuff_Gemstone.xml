@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+  <!-- Jade is the only precious stone in vanilla, and it ships as Stony only. Adding KCD_Gemstone
+       alongside lets it be piercing jewelry without also opening the door to granite and marble.
+
+       Nothing else needs patching: obsidian is already both Stony and Metallic, so it qualifies
+       through Metallic on its own, and every other candidate material is a metal already. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Jade"]/stuffProps/categories</xpath>
+    <value>
+      <li>KCD_Gemstone</li>
+    </value>
+  </Operation>
+
+</Patch>

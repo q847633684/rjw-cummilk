@@ -1,0 +1,1179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Each site has a clean hediff and a botched twin sharing one <tags> value, so
+       incompatibleWithHediffTags on the install recipe blocks re-piercing a site that is already
+       pierced, cleanly or otherwise.
+
+       severityPerDay sets how long the site takes to heal: 0.15 ~ 5 days, 0.06 ~ 13 days. How
+       much it hurts and how long it takes are set independently, roughly following real
+       piercings: genital work is sharp and quick, cartilage and nipples are dull and slow.
+
+       Clean piercings leave the fresh stage at severity 0.25, botched ones at 0.35, so a botch
+       also spends longer at its worst.
+
+       ThoughtDefs that name these hediffs mirror their stage count (3 for piercings, 1 for the
+       scar): ThoughtWorker_Hediff indexes thought stages by the hediff's current stage index. -->
+
+  <!-- ================= EARS (on Ear, bilateral) ================= -->
+
+  <HediffDef ParentName="KCD_BodyModBase">
+    <defName>KCD_Piercing_Lobe</defName>
+    <label>earlobe piercing</label>
+    <labelNoun>an earlobe piercing</labelNoun>
+    <description>A simple piercing through the soft tissue of the earlobe.</description>
+    <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
+    <tags><li>KCD_Piercing_Lobe</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.15</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.04</painOffset></li>
+      <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.01</painOffset></li>
+      <li>
+        <label>healed</label>
+        <minSeverity>0.80</minSeverity>
+        <statOffsets>
+          <SocialImpact>0.03</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BotchedBodyModBase">
+    <defName>KCD_Piercing_Lobe_Botched</defName>
+    <label>botched earlobe piercing</label>
+    <labelNoun>a botched earlobe piercing</labelNoun>
+    <description>An earlobe torn on the way in and left to heal lumpy and split.</description>
+    <tags><li>KCD_Piercing_Lobe</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.15</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.08</painOffset></li>
+      <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.04</painOffset></li>
+      <li>
+        <label>botched</label>
+        <minSeverity>0.80</minSeverity>
+        <painOffset>0.02</painOffset>
+        <statOffsets>
+          <SocialImpact>-0.02</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BodyModBase">
+    <defName>KCD_Piercing_Helix</defName>
+    <label>helix piercing</label>
+    <labelNoun>a helix piercing</labelNoun>
+    <description>A piercing through the upper curve of the ear.</description>
+    <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
+    <tags><li>KCD_Piercing_Helix</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.07</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.07</painOffset></li>
+      <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.04</painOffset></li>
+      <li>
+        <label>healed</label>
+        <minSeverity>0.80</minSeverity>
+        <statOffsets>
+          <SocialImpact>0.05</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BotchedBodyModBase">
+    <defName>KCD_Piercing_Helix_Botched</defName>
+    <label>botched helix piercing</label>
+    <labelNoun>a botched helix piercing</labelNoun>
+    <description>A cartilage piercing gone wrong, healed around a hard knot of scar.</description>
+    <tags><li>KCD_Piercing_Helix</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.07</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.11</painOffset></li>
+      <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.07</painOffset></li>
+      <li>
+        <label>botched</label>
+        <minSeverity>0.80</minSeverity>
+        <painOffset>0.04</painOffset>
+        <statOffsets>
+          <SocialImpact>-0.03</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BodyModBase">
+    <defName>KCD_Piercing_Conch</defName>
+    <label>conch piercing</label>
+    <labelNoun>a conch piercing</labelNoun>
+    <description>A piercing set through the shell of the ear.</description>
+    <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
+    <tags><li>KCD_Piercing_Conch</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.06</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.08</painOffset></li>
+      <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.05</painOffset></li>
+      <li>
+        <label>healed</label>
+        <minSeverity>0.80</minSeverity>
+        <statOffsets>
+          <SocialImpact>0.05</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BotchedBodyModBase">
+    <defName>KCD_Piercing_Conch_Botched</defName>
+    <label>botched conch piercing</label>
+    <labelNoun>a botched conch piercing</labelNoun>
+    <description>A hole punched wrong through the thick of the ear, permanently sore.</description>
+    <tags><li>KCD_Piercing_Conch</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.06</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.12</painOffset></li>
+      <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.08</painOffset></li>
+      <li>
+        <label>botched</label>
+        <minSeverity>0.80</minSeverity>
+        <painOffset>0.04</painOffset>
+        <statOffsets>
+          <SocialImpact>-0.03</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BodyModBase">
+    <defName>KCD_Piercing_Tragus</defName>
+    <label>tragus piercing</label>
+    <labelNoun>a tragus piercing</labelNoun>
+    <description>A tiny piercing in the nub of cartilage before the ear canal.</description>
+    <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
+    <tags><li>KCD_Piercing_Tragus</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.07</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.07</painOffset></li>
+      <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.04</painOffset></li>
+      <li>
+        <label>healed</label>
+        <minSeverity>0.80</minSeverity>
+        <statOffsets>
+          <SocialImpact>0.04</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BotchedBodyModBase">
+    <defName>KCD_Piercing_Tragus_Botched</defName>
+    <label>botched tragus piercing</label>
+    <labelNoun>a botched tragus piercing</labelNoun>
+    <description>A crushed tragus that never healed square and aches on the jaw.</description>
+    <tags><li>KCD_Piercing_Tragus</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.07</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.11</painOffset></li>
+      <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.07</painOffset></li>
+      <li>
+        <label>botched</label>
+        <minSeverity>0.80</minSeverity>
+        <painOffset>0.04</painOffset>
+        <statOffsets>
+          <SocialImpact>-0.03</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BodyModBase">
+    <defName>KCD_Piercing_Daith</defName>
+    <label>daith piercing</label>
+    <labelNoun>a daith piercing</labelNoun>
+    <description>A piercing through the innermost fold of the ear. Some swear it eases headaches.</description>
+    <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
+    <tags><li>KCD_Piercing_Daith</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.06</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.08</painOffset></li>
+      <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.05</painOffset></li>
+      <li>
+        <label>healed</label>
+        <minSeverity>0.80</minSeverity>
+        <painFactor>0.95</painFactor>
+        <statOffsets>
+          <SocialImpact>0.03</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BotchedBodyModBase">
+    <defName>KCD_Piercing_Daith_Botched</defName>
+    <label>botched daith piercing</label>
+    <labelNoun>a botched daith piercing</labelNoun>
+    <description>A daith set too deep and crooked; whatever it was meant to help, it hurts.</description>
+    <tags><li>KCD_Piercing_Daith</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.06</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.12</painOffset></li>
+      <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.08</painOffset></li>
+      <li>
+        <label>botched</label>
+        <minSeverity>0.80</minSeverity>
+        <painOffset>0.05</painOffset>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BodyModBase">
+    <defName>KCD_Piercing_Rook</defName>
+    <label>rook piercing</label>
+    <labelNoun>a rook piercing</labelNoun>
+    <description>A piercing through the upper inner ridge of the ear.</description>
+    <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
+    <tags><li>KCD_Piercing_Rook</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.06</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.08</painOffset></li>
+      <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.05</painOffset></li>
+      <li>
+        <label>healed</label>
+        <minSeverity>0.80</minSeverity>
+        <statOffsets>
+          <SocialImpact>0.04</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BotchedBodyModBase">
+    <defName>KCD_Piercing_Rook_Botched</defName>
+    <label>botched rook piercing</label>
+    <labelNoun>a botched rook piercing</labelNoun>
+    <description>A rook forced through a fold too thin to hold it, half grown out and crooked.</description>
+    <tags><li>KCD_Piercing_Rook</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.06</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.12</painOffset></li>
+      <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.08</painOffset></li>
+      <li>
+        <label>botched</label>
+        <minSeverity>0.80</minSeverity>
+        <painOffset>0.05</painOffset>
+        <statOffsets>
+          <SocialImpact>-0.03</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ================= NOSE ================= -->
+
+  <HediffDef ParentName="KCD_BodyModBase">
+    <defName>KCD_Piercing_Nostril</defName>
+    <label>nostril piercings</label>
+    <labelNoun>a pair of nostril piercings</labelNoun>
+    <description>A small piercing set in each nostril.</description>
+    <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
+    <tags><li>KCD_Piercing_Nostril</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.09</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.05</painOffset></li>
+      <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.02</painOffset></li>
+      <li>
+        <label>healed</label>
+        <minSeverity>0.80</minSeverity>
+        <statOffsets>
+          <SocialImpact>0.04</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BotchedBodyModBase">
+    <defName>KCD_Piercing_Nostril_Botched</defName>
+    <label>botched nostril piercings</label>
+    <labelNoun>a pair of botched nostril piercings</labelNoun>
+    <description>Nostril piercings healed crooked, weeping and off-line from each other.</description>
+    <tags><li>KCD_Piercing_Nostril</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.09</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.09</painOffset></li>
+      <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.06</painOffset></li>
+      <li>
+        <label>botched</label>
+        <minSeverity>0.80</minSeverity>
+        <painOffset>0.03</painOffset>
+        <statOffsets>
+          <SocialImpact>-0.03</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BodyModBase">
+    <defName>KCD_Piercing_Septum</defName>
+    <label>septum piercing</label>
+    <labelNoun>a septum piercing</labelNoun>
+    <description>A mean puncture through the sweet spot of the septum.</description>
+    <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
+    <tags><li>KCD_Piercing_Septum</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.14</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.10</painOffset></li>
+      <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.03</painOffset></li>
+      <li>
+        <label>healed</label>
+        <minSeverity>0.80</minSeverity>
+        <statOffsets>
+          <SocialImpact>0.06</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BotchedBodyModBase">
+    <defName>KCD_Piercing_Septum_Botched</defName>
+    <label>botched septum piercing</label>
+    <labelNoun>a botched septum piercing</labelNoun>
+    <description>A septum punched through cartilage instead of the sweet spot, crooked and aching.</description>
+    <tags><li>KCD_Piercing_Septum</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.14</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.14</painOffset></li>
+      <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.06</painOffset></li>
+      <li>
+        <label>botched</label>
+        <minSeverity>0.80</minSeverity>
+        <painOffset>0.04</painOffset>
+        <statOffsets>
+          <SocialImpact>-0.05</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ================= LIP (Jaw) ================= -->
+
+  <HediffDef ParentName="KCD_BodyModBase">
+    <defName>KCD_Piercing_Labret</defName>
+    <label>labret piercing</label>
+    <labelNoun>a labret piercing</labelNoun>
+    <description>A piercing through the center of the lower lip.</description>
+    <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
+    <tags><li>KCD_Piercing_Labret</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.13</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.07</painOffset></li>
+      <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.02</painOffset></li>
+      <li>
+        <label>healed</label>
+        <minSeverity>0.80</minSeverity>
+        <statOffsets>
+          <SocialImpact>0.04</SocialImpact>
+        </statOffsets>
+        <capMods>
+          <li><capacity>Talking</capacity><offset>-0.02</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BotchedBodyModBase">
+    <defName>KCD_Piercing_Labret_Botched</defName>
+    <label>botched labret piercing</label>
+    <labelNoun>a botched labret piercing</labelNoun>
+    <description>A labret set too deep, wearing a raw patch on the gum and slurring the speech.</description>
+    <tags><li>KCD_Piercing_Labret</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.13</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.11</painOffset></li>
+      <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.06</painOffset></li>
+      <li>
+        <label>botched</label>
+        <minSeverity>0.80</minSeverity>
+        <painOffset>0.04</painOffset>
+        <statOffsets>
+          <SocialImpact>-0.04</SocialImpact>
+        </statOffsets>
+        <capMods>
+          <li><capacity>Talking</capacity><offset>-0.05</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BodyModBase">
+    <defName>KCD_Piercing_Philtrum</defName>
+    <label>philtrum piercing</label>
+    <labelNoun>a philtrum piercing</labelNoun>
+    <description>A single jewel set in the dip above the upper lip.</description>
+    <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
+    <tags><li>KCD_Piercing_Philtrum</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.13</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.07</painOffset></li>
+      <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.02</painOffset></li>
+      <li>
+        <label>healed</label>
+        <minSeverity>0.80</minSeverity>
+        <statOffsets>
+          <SocialImpact>0.05</SocialImpact>
+        </statOffsets>
+        <capMods>
+          <li><capacity>Talking</capacity><offset>-0.02</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BotchedBodyModBase">
+    <defName>KCD_Piercing_Philtrum_Botched</defName>
+    <label>botched philtrum piercing</label>
+    <labelNoun>a botched philtrum piercing</labelNoun>
+    <description>A philtrum healed crooked, dead center of the face.</description>
+    <tags><li>KCD_Piercing_Philtrum</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.13</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.11</painOffset></li>
+      <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.06</painOffset></li>
+      <li>
+        <label>botched</label>
+        <minSeverity>0.80</minSeverity>
+        <painOffset>0.04</painOffset>
+        <statOffsets>
+          <SocialImpact>-0.05</SocialImpact>
+        </statOffsets>
+        <capMods>
+          <li><capacity>Talking</capacity><offset>-0.05</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BodyModBase">
+    <defName>KCD_Piercing_SnakeBites</defName>
+    <label>snake bites</label>
+    <labelNoun>a set of snake bites</labelNoun>
+    <description>A matched pair of piercings, one at each side of the lower lip. Look like fangs at a glance.</description>
+    <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
+    <tags><li>KCD_Piercing_SnakeBites</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.12</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.09</painOffset></li>
+      <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.03</painOffset></li>
+      <li>
+        <label>healed</label>
+        <minSeverity>0.80</minSeverity>
+        <statOffsets>
+          <SocialImpact>0.06</SocialImpact>
+        </statOffsets>
+        <capMods>
+          <li><capacity>Talking</capacity><offset>-0.03</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BotchedBodyModBase">
+    <defName>KCD_Piercing_SnakeBites_Botched</defName>
+    <label>botched snake bites</label>
+    <labelNoun>a botched set of snake bites</labelNoun>
+    <description>A pair of lip piercings healed uneven, one high and one low, slurring the speech.</description>
+    <tags><li>KCD_Piercing_SnakeBites</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.12</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.13</painOffset></li>
+      <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.07</painOffset></li>
+      <li>
+        <label>botched</label>
+        <minSeverity>0.80</minSeverity>
+        <painOffset>0.04</painOffset>
+        <statOffsets>
+          <SocialImpact>-0.05</SocialImpact>
+        </statOffsets>
+        <capMods>
+          <li><capacity>Talking</capacity><offset>-0.08</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ================= TONGUE ================= -->
+
+  <HediffDef ParentName="KCD_BodyModBase">
+    <defName>KCD_Piercing_Tongue</defName>
+    <label>tongue piercing</label>
+    <labelNoun>a tongue piercing</labelNoun>
+    <description>A large piercing anchored through the tongue. It gives their speech a faint lisp, which some people find worth the trade.</description>
+    <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
+    <tags><li>KCD_Piercing_Tongue</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.15</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.12</painOffset></li>
+      <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.04</painOffset></li>
+      <li>
+        <label>healed</label>
+        <minSeverity>0.80</minSeverity>
+        <statOffsets>
+          <SexSatisfaction>0.10</SexSatisfaction>
+          <SexAbility MayRequire="rjw.sexperience">0.12</SexAbility>
+        </statOffsets>
+        <capMods>
+          <li><capacity>Talking</capacity><offset>-0.03</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BotchedBodyModBase">
+    <defName>KCD_Piercing_Tongue_Botched</defName>
+    <label>botched tongue piercing</label>
+    <labelNoun>a botched tongue piercing</labelNoun>
+    <description>Punched through the wrong part of the tongue, and something in there did not knit back together. They slur now.</description>
+    <tags><li>KCD_Piercing_Tongue</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.15</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.16</painOffset></li>
+      <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.08</painOffset></li>
+      <li>
+        <label>botched</label>
+        <minSeverity>0.80</minSeverity>
+        <painOffset>0.04</painOffset>
+        <statOffsets MayRequire="rjw.sexperience">
+          <SexAbility>-0.1</SexAbility>
+        </statOffsets>
+        <capMods>
+          <li><capacity>Talking</capacity><offset>-0.12</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ================= NAVEL (Torso) ================= -->
+
+  <HediffDef ParentName="KCD_BodyModBase">
+    <defName>KCD_Piercing_Navel</defName>
+    <label>navel piercing</label>
+    <labelNoun>a navel piercing</labelNoun>
+    <description>An eye-catching piercing through the navel. Only visible when they want it to be.</description>
+    <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
+    <tags><li>KCD_Piercing_Navel</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.07</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.06</painOffset></li>
+      <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.03</painOffset></li>
+      <li>
+        <label>healed</label>
+        <minSeverity>0.80</minSeverity>
+        <statOffsets><SocialImpact>0.03</SocialImpact></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BotchedBodyModBase">
+    <defName>KCD_Piercing_Navel_Botched</defName>
+    <label>botched navel piercing</label>
+    <labelNoun>a botched navel piercing</labelNoun>
+    <description>The body rejected it. The skin around it is angry and puckered, and it aches when they bend.</description>
+    <tags><li>KCD_Piercing_Navel</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.07</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.10</painOffset></li>
+      <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.07</painOffset></li>
+      <li>
+        <label>botched</label>
+        <minSeverity>0.80</minSeverity>
+        <painOffset>0.04</painOffset>
+        <statOffsets><SocialImpact>-0.03</SocialImpact></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Corset: a ladder of surface piercings up the back, laced with ribbon.
+       Bodies reject surface piercings easily, so this heals slowest in the mod (~16 days). -->
+
+  <HediffDef ParentName="KCD_BodyModBase">
+    <defName>KCD_Piercing_Corset</defName>
+    <label>corset piercing</label>
+    <labelNoun>a corset piercing</labelNoun>
+    <description>Two facing columns of rings up the back, laced together with ribbon. Bodies do not much like being asked to keep surface piercings, and this asks a great deal of one.</description>
+    <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
+    <tags><li>KCD_Piercing_Corset</li></tags>
+    <!-- Extreme enough to count as a whole implant on its own. -->
+    <modExtensions>
+      <li Class="KCDsPiercings.BodyModExtension">
+        <implantEquivalent>1</implantEquivalent>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.06</severityPerDay></li>
+    </comps>
+    <stages>
+      <li>
+        <label>fresh</label>
+        <painOffset>0.14</painOffset>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.05</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <label>healing</label>
+        <minSeverity>0.25</minSeverity>
+        <painOffset>0.06</painOffset>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.03</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <!-- The laced spine never fully forgives it: a small permanent Moving penalty, a touch
+             lower than the healing phase. -->
+        <label>healed</label>
+        <minSeverity>0.80</minSeverity>
+        <statOffsets>
+          <SocialImpact>0.08</SocialImpact>
+        </statOffsets>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.02</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BotchedBodyModBase">
+    <defName>KCD_Piercing_Corset_Botched</defName>
+    <label>botched corset piercing</label>
+    <labelNoun>a botched corset piercing</labelNoun>
+    <description>The body did exactly what bodies do to surface piercings: it began pushing them out. Half the rings sit in thin, angry, tented skin, and the whole ladder is crooked.</description>
+    <tags><li>KCD_Piercing_Corset</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.06</severityPerDay></li>
+    </comps>
+    <stages>
+      <li>
+        <label>fresh</label>
+        <painOffset>0.20</painOffset>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.08</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <label>rejecting</label>
+        <minSeverity>0.35</minSeverity>
+        <painOffset>0.11</painOffset>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.05</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <label>botched</label>
+        <minSeverity>0.80</minSeverity>
+        <painOffset>0.06</painOffset>
+        <statOffsets>
+          <SocialImpact>-0.08</SocialImpact>
+        </statOffsets>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.03</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ================= NIPPLES (RJW Chest) ================= -->
+
+  <HediffDef ParentName="KCD_BodyModBase">
+    <defName>KCD_Piercing_Nipple</defName>
+    <label>nipple piercings</label>
+    <labelNoun>nipple piercings</labelNoun>
+    <description>A pair of eye-catching piercings, visible through light shirts. Sore for a long while, and permanently more sensitive afterward.</description>
+    <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
+    <tags><li>KCD_Piercing_Nipple</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.06</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.12</painOffset></li>
+      <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.06</painOffset></li>
+      <li>
+        <label>healed</label>
+        <minSeverity>0.80</minSeverity>
+        <statOffsets>
+          <SexSatisfaction>0.08</SexSatisfaction>
+          <SexFrequency>0.08</SexFrequency>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BotchedBodyModBase">
+    <defName>KCD_Piercing_Nipple_Botched</defName>
+    <label>botched nipple piercings</label>
+    <labelNoun>botched nipple piercings</labelNoun>
+    <description>Badly placed and badly healed. What should have been pleasure is a dull, constant soreness.</description>
+    <tags><li>KCD_Piercing_Nipple</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.06</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.16</painOffset></li>
+      <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.10</painOffset></li>
+      <li>
+        <label>botched</label>
+        <minSeverity>0.80</minSeverity>
+        <painOffset>0.05</painOffset>
+        <statOffsets>
+          <SexSatisfaction>-0.10</SexSatisfaction>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ================= GENITALS (RJW) =================
+       Split by anatomy via Recipe_CosmeticSurgery + CosmeticSurgeryExtension: RJW hangs both
+       organs off the same Genitals BodyPartDef, so appliedOnFixedBodyParts cannot tell them apart.
+       Separate tags, so a pawn with both organs can carry both piercings. -->
+
+  <!-- ===== Prince Albert (requires a penis) ===== -->
+
+  <HediffDef ParentName="KCD_BodyModBase">
+    <defName>KCD_Piercing_PA</defName>
+    <label>prince albert</label>
+    <labelNoun>a prince albert</labelNoun>
+    <description>A piercing through the head of the penis, entering below and passing out through the urethra. Slow to heal, and it shifts with every movement once it has.</description>
+    <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
+    <tags><li>KCD_Piercing_PA</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.13</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.15</painOffset></li>
+      <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.04</painOffset></li>
+      <li>
+        <label>healed</label>
+        <minSeverity>0.80</minSeverity>
+        <statOffsets>
+          <SexSatisfaction>0.12</SexSatisfaction>
+          <SexFrequency>0.12</SexFrequency>
+          <SexAbility MayRequire="rjw.sexperience">0.15</SexAbility>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BotchedBodyModBase">
+    <defName>KCD_Piercing_PA_Botched</defName>
+    <label>botched prince albert</label>
+    <labelNoun>a botched prince albert</labelNoun>
+    <description>Placed wrong at the urethral opening, and the damage never healed. Every step and every trip to relieve oneself is a fresh reminder.</description>
+    <tags><li>KCD_Piercing_PA</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.13</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.21</painOffset></li>
+      <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.09</painOffset></li>
+      <li>
+        <label>botched</label>
+        <minSeverity>0.80</minSeverity>
+        <painOffset>0.06</painOffset>
+        <statOffsets>
+          <SexSatisfaction>-0.20</SexSatisfaction>
+          <SexFrequency>-0.15</SexFrequency>
+          <SexAbility MayRequire="rjw.sexperience">-0.15</SexAbility>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ===== Vertical Clitoral Hood (requires a vagina) ===== -->
+
+  <HediffDef ParentName="KCD_BodyModBase">
+    <defName>KCD_Piercing_VCH</defName>
+    <label>hood piercing</label>
+    <labelNoun>a hood piercing</labelNoun>
+    <description>A small piercing through the hood of skin above the clitoris. Weeks to settle, and it sits in constant, deliberate contact once it does.</description>
+    <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
+    <tags><li>KCD_Piercing_VCH</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.14</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.10</painOffset></li>
+      <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.03</painOffset></li>
+      <li>
+        <label>healed</label>
+        <minSeverity>0.80</minSeverity>
+        <statOffsets>
+          <SexSatisfaction>0.15</SexSatisfaction>
+          <SexFrequency>0.12</SexFrequency>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BotchedBodyModBase">
+    <defName>KCD_Piercing_VCH_Botched</defName>
+    <label>botched hood piercing</label>
+    <labelNoun>a botched hood piercing</labelNoun>
+    <description>Driven through the clitoral nerve rather than beside it. The most sensitive place on the body is now the most numb.</description>
+    <tags><li>KCD_Piercing_VCH</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.14</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.16</painOffset></li>
+      <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.08</painOffset></li>
+      <li>
+        <label>botched</label>
+        <minSeverity>0.80</minSeverity>
+        <painOffset>0.06</painOffset>
+        <statOffsets>
+          <SexSatisfaction>-0.20</SexSatisfaction>
+          <SexFrequency>-0.15</SexFrequency>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ===== Princess Albertina (requires a vagina) ===== -->
+
+  <HediffDef ParentName="KCD_BodyModBase">
+    <defName>KCD_Piercing_Albertina</defName>
+    <label>princess albertina</label>
+    <labelNoun>a princess albertina</labelNoun>
+    <description>A piercing through the urethra. The counterpart to a prince albert, and every bit as slow to forgive a mistake.</description>
+    <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
+    <tags><li>KCD_Piercing_Albertina</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.12</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.15</painOffset></li>
+      <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.05</painOffset></li>
+      <li>
+        <label>healed</label>
+        <minSeverity>0.80</minSeverity>
+        <statOffsets>
+          <SexSatisfaction>0.14</SexSatisfaction>
+          <SexFrequency>0.10</SexFrequency>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BotchedBodyModBase">
+    <defName>KCD_Piercing_Albertina_Botched</defName>
+    <label>botched princess albertina</label>
+    <labelNoun>a botched princess albertina</labelNoun>
+    <description>Placed through tissue that does not tolerate being placed through. It burns, and it has not stopped burning.</description>
+    <tags><li>KCD_Piercing_Albertina</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.12</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.21</painOffset></li>
+      <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.10</painOffset></li>
+      <li>
+        <label>botched</label>
+        <minSeverity>0.80</minSeverity>
+        <painOffset>0.07</painOffset>
+        <statOffsets>
+          <SexSatisfaction>-0.22</SexSatisfaction>
+          <SexFrequency>-0.15</SexFrequency>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ===== Frenum (requires a penis) ===== -->
+
+  <HediffDef ParentName="KCD_BodyModBase">
+    <defName>KCD_Piercing_Frenum</defName>
+    <label>frenum piercing</label>
+    <labelNoun>a frenum piercing</labelNoun>
+    <description>A piercing through the loose skin on the underside of the shaft. A surface piercing, and by the standards of this list, a mild one.</description>
+    <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
+    <tags><li>KCD_Piercing_Frenum</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.13</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.09</painOffset></li>
+      <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.03</painOffset></li>
+      <li>
+        <label>healed</label>
+        <minSeverity>0.80</minSeverity>
+        <statOffsets>
+          <SexSatisfaction>0.10</SexSatisfaction>
+          <SexFrequency>0.08</SexFrequency>
+          <SexAbility MayRequire="rjw.sexperience">0.1</SexAbility>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BotchedBodyModBase">
+    <defName>KCD_Piercing_Frenum_Botched</defName>
+    <label>botched frenum piercing</label>
+    <labelNoun>a botched frenum piercing</labelNoun>
+    <description>Set too shallow, and the body is slowly pushing it back out through the skin. It catches on everything.</description>
+    <tags><li>KCD_Piercing_Frenum</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.13</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.14</painOffset></li>
+      <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.07</painOffset></li>
+      <li>
+        <label>botched</label>
+        <minSeverity>0.80</minSeverity>
+        <painOffset>0.05</painOffset>
+        <statOffsets>
+          <SexSatisfaction>-0.15</SexSatisfaction>
+          <SexAbility MayRequire="rjw.sexperience">-0.1</SexAbility>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ===== Guiche (perineum: no anatomical requirement) ===== -->
+
+  <HediffDef ParentName="KCD_BodyModBase">
+    <defName>KCD_Piercing_Guiche</defName>
+    <label>guiche piercing</label>
+    <labelNoun>a guiche piercing</labelNoun>
+    <description>A piercing through the perineum. An obscure bundle of nerves makes this fun to press on, especially for boys.</description>
+    <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
+    <tags><li>KCD_Piercing_Guiche</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.09</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.13</painOffset></li>
+      <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.05</painOffset></li>
+      <li>
+        <label>healed</label>
+        <minSeverity>0.80</minSeverity>
+        <statOffsets>
+          <SexSatisfaction>0.09</SexSatisfaction>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BotchedBodyModBase">
+    <defName>KCD_Piercing_Guiche_Botched</defName>
+    <label>botched guiche piercing</label>
+    <labelNoun>a botched guiche piercing</labelNoun>
+    <description>In the worst possible place to heal badly. Every chair is an enemy.</description>
+    <tags><li>KCD_Piercing_Guiche</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.09</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.18</painOffset></li>
+      <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.09</painOffset></li>
+      <li>
+        <label>botched</label>
+        <minSeverity>0.80</minSeverity>
+        <painOffset>0.07</painOffset>
+        <statOffsets>
+          <SexSatisfaction>-0.15</SexSatisfaction>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ===== Clitoral glans (requires a vagina) ===== -->
+
+  <HediffDef ParentName="KCD_BodyModBase">
+    <defName>KCD_Piercing_ClitGlans</defName>
+    <label>clitoral glans piercing</label>
+    <labelNoun>a clitoral glans piercing</labelNoun>
+    <description>Through the clitoris itself, rather than the hood above it. Very few people are built to take one, and very few surgeons should be trusted to place one.</description>
+    <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
+    <tags><li>KCD_Piercing_ClitGlans</li></tags>
+    <!-- Extreme enough to count as a whole implant on its own. -->
+    <modExtensions>
+      <li Class="KCDsPiercings.BodyModExtension">
+        <implantEquivalent>1</implantEquivalent>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.12</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.20</painOffset></li>
+      <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.06</painOffset></li>
+      <li>
+        <label>healed</label>
+        <minSeverity>0.80</minSeverity>
+        <statOffsets>
+          <SexSatisfaction>0.20</SexSatisfaction>
+          <SexFrequency>0.15</SexFrequency>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BotchedBodyModBase">
+    <defName>KCD_Piercing_ClitGlans_Botched</defName>
+    <label>botched clitoral glans piercing</label>
+    <labelNoun>a botched clitoral glans piercing</labelNoun>
+    <description>The nerve bundle was severed. What was the most sensitive place on the body is now the deadest, and no surgery will bring it back.</description>
+    <tags><li>KCD_Piercing_ClitGlans</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.12</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.26</painOffset></li>
+      <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.11</painOffset></li>
+      <li>
+        <label>botched</label>
+        <minSeverity>0.80</minSeverity>
+        <painOffset>0.08</painOffset>
+        <statOffsets>
+          <SexSatisfaction>-0.35</SexSatisfaction>
+          <SexFrequency>-0.20</SexFrequency>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ===== Prostate (sits on the Anus part, but requires a penis) =====
+       Maybe a bit psychotic, but I dunno its a fucking hot idea.
+       RJW does not add a prostate part, so the site and the required part diverge. -->
+
+  <HediffDef ParentName="KCD_BodyModBase">
+    <defName>KCD_Piercing_Prostate</defName>
+    <label>prostate piercing</label>
+    <labelNoun>a prostate piercing</labelNoun>
+    <description>An invasive piercing set deep in the anus, through the back of the prostate. Challenging to place, slow to heal, and impossible to ignore once it has.</description>
+    <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
+    <tags><li>KCD_Piercing_Prostate</li></tags>
+    <!-- Extreme enough to count as a whole implant on its own. -->
+    <modExtensions>
+      <li Class="KCDsPiercings.BodyModExtension">
+        <implantEquivalent>1</implantEquivalent>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.08</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.17</painOffset></li>
+      <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.07</painOffset></li>
+      <li>
+        <label>healed</label>
+        <minSeverity>0.80</minSeverity>
+        <statOffsets>
+          <SexSatisfaction>0.18</SexSatisfaction>
+          <SexFrequency>0.14</SexFrequency>
+          <SexAbility MayRequire="rjw.sexperience">0.12</SexAbility>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="KCD_BotchedBodyModBase">
+    <defName>KCD_Piercing_Prostate_Botched</defName>
+    <label>botched prostate piercing</label>
+    <labelNoun>a botched prostate piercing</labelNoun>
+    <description>Set wrong, and deep enough that setting it wrong matters. It presses on something it should not, constantly.</description>
+    <tags><li>KCD_Piercing_Prostate</li></tags>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.08</severityPerDay></li>
+    </comps>
+    <stages>
+      <li><label>fresh</label><painOffset>0.23</painOffset></li>
+      <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.12</painOffset></li>
+      <li>
+        <label>botched</label>
+        <minSeverity>0.80</minSeverity>
+        <painOffset>0.08</painOffset>
+        <statOffsets>
+          <SexSatisfaction>-0.28</SexSatisfaction>
+          <SexFrequency>-0.18</SexFrequency>
+          <SexAbility MayRequire="rjw.sexperience">-0.12</SexAbility>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ================= SCAR =================
+       One generic scar for every site. -->
+
+  <HediffDef>
+    <defName>KCD_ModScar</defName>
+    <label>piercing scar</label>
+    <labelNoun>a piercing scar</labelNoun>
+    <description>Torn flesh where a badly-placed piercing was cut back out.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.8, 0.6, 0.6)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <countsAsAddedPartOrImplant>false</countsAsAddedPartOrImplant>
+    <priceImpact>false</priceImpact>
+    <scenarioCanAdd>true</scenarioCanAdd>
+    <tendable>false</tendable>
+    <stages>
+      <li>
+        <statOffsets><SocialImpact>-0.02</SocialImpact></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

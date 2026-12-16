@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Severity counts UP as the modification heals: 0.01 (fresh) -> 1.0 (fully healed).
+       Do not invert this. A hediff is removed when its severity reaches 0.
+       A design that healed by decaying severity would delete itself.
+
+       No <comps> here on purpose.
+       Def inheritance APPENDS child list items to the parent's.
+       A severityPerDay declared here plus one declared on a child would give the hediff two healing comps.
+       Each hediff below declares its own, and the rate is how long that site takes to heal. -->
+  <HediffDef Name="KCD_BodyModBase" Abstract="True">
+    <!-- Hediff_Piercing is HediffWithComps that also remembers the jewelry the surgery put in,
+         which is what lets one def cover every material and quality instead of one def per combination.
+         Set here so every piercing gets it, botched ones included. -->
+    <hediffClass>KCDsPiercings.Hediff_Piercing</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>0.01</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <!-- False keeps vanilla from counting each piercing as a whole implant. ImplantCountPatch
+         counts them by each site's implantEquivalent instead. -->
+    <countsAsAddedPartOrImplant>false</countsAsAddedPartOrImplant>
+    <!-- False keeps a biosculpter's bioregeneration cycle from deleting ear, nose and tongue
+         piercings: it cures every item-curable hediff on the parts it restores. -->
+    <everCurableByItem>false</everCurableByItem>
+    <priceImpact>false</priceImpact>
+    <scenarioCanAdd>true</scenarioCanAdd>
+    <tendable>false</tendable>
+  </HediffDef>
+
+  <!-- Botched work: same healing arc, but the final stage is one of pain and regret. -->
+  <HediffDef Name="KCD_BotchedBodyModBase" ParentName="KCD_BodyModBase" Abstract="True">
+    <isBad>true</isBad>
+    <!-- Botched work is damage, so bioregeneration and healer mech serum may still fix it. -->
+    <everCurableByItem>true</everCurableByItem>
+    <defaultLabelColor>(0.8, 0.6, 0.6)</defaultLabelColor>
+    <!-- Inherited by every botched def. See BodyModExtension for what it changes. -->
+    <modExtensions>
+      <li Class="KCDsPiercings.BodyModExtension">
+        <botched>true</botched>
+      </li>
+    </modExtensions>
+  </HediffDef>
+
+</Defs>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+  <!-- Lets this mod's body modifications slow a slave's suppression decay.
+
+       Vanilla already has an entry here for apparel: a StatPart_GearStatOffset that reads
+       SlaveSuppressionOffset off worn clothing. That path is closed to a piercing, because it
+       walks WornApparel and never looks at hediffs. This adds a second part that reads the
+       equivalent value off the pawn instead. See Stats_BodyMods.xml for why the stat is our own.
+
+       Wrapped in PatchOperationFindMod because SlaveSuppressionFallRate is an Ideology def. On a
+       Core-only install the xpath would match nothing and log a failed-patch error; this skips the
+       operation instead, and StatPart_BodyModSuppression is then never instantiated at all.
+
+       Note <mods> matches the mod's display NAME, not its packageId. -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Ideology</li>
+    </mods>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="SlaveSuppressionFallRate"]/parts</xpath>
+      <value>
+        <li Class="KCDsPiercings.StatPart_BodyModSuppression" />
+      </value>
+    </match>
+  </Operation>
+
+</Patch>

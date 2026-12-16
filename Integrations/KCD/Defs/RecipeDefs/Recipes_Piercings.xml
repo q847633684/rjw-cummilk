@@ -1,0 +1,441 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- One recipe targets exactly one body part. Bills are generated per (recipe x valid part), so
+       a permissive appliedOnFixedBodyParts list floods the operations menu.
+       Ear is bilateral, which correctly yields one bill per ear.
+
+       addsHediffOnFailure must live on the recipe rather than the outcome def:
+       it is the only path that passes the operated body part through (see SurgeryOutcomeEffects.xml). -->
+
+  <!-- ===== Vanilla sites ===== -->
+
+  <RecipeDef ParentName="KCD_TensionSiteBase">
+    <defName>KCD_Install_Piercing_Tongue</defName>
+    <label>pierce tongue</label>
+    <description>Anchor a piercing through the tongue. Get it wrong and they will never speak clearly again.</description>
+    <jobString>Piercing tongue.</jobString>
+    <workAmount>500</workAmount>
+    <skillRequirements><Medicine>4</Medicine></skillRequirements>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_Tongue</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Tongue</li></appliedOnFixedBodyParts>
+    <incompatibleWithHediffTags><li>KCD_Piercing_Tongue</li></incompatibleWithHediffTags>
+    <addsHediff>KCD_Piercing_Tongue</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_Tongue_Botched</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_OrificeSiteBase">
+    <defName>KCD_Install_Piercing_Navel</defName>
+    <label>pierce navel</label>
+    <description>Fit a piercing through the navel.</description>
+    <jobString>Piercing navel.</jobString>
+    <workAmount>400</workAmount>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_Navel</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Torso</li></appliedOnFixedBodyParts>
+    <incompatibleWithHediffTags><li>KCD_Piercing_Navel</li></incompatibleWithHediffTags>
+    <addsHediff>KCD_Piercing_Navel</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_Navel_Botched</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_HangingSiteBase">
+    <defName>KCD_Install_Piercing_Lobe</defName>
+    <label>pierce earlobe</label>
+    <description>Put a piercing through the earlobe. The gentle one; everyone starts here.</description>
+    <jobString>Piercing earlobe.</jobString>
+    <workAmount>300</workAmount>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_Lobe</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Ear</li></appliedOnFixedBodyParts>
+    <incompatibleWithHediffTags><li>KCD_Piercing_Lobe</li></incompatibleWithHediffTags>
+    <addsHediff>KCD_Piercing_Lobe</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_Lobe_Botched</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_PlainSiteBase">
+    <defName>KCD_Install_Piercing_Helix</defName>
+    <label>pierce helix</label>
+    <description>Set a piercing through the upper cartilage of the ear.</description>
+    <jobString>Piercing helix.</jobString>
+    <workAmount>400</workAmount>
+    <skillRequirements><Medicine>3</Medicine></skillRequirements>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_Helix</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Ear</li></appliedOnFixedBodyParts>
+    <incompatibleWithHediffTags><li>KCD_Piercing_Helix</li></incompatibleWithHediffTags>
+    <addsHediff>KCD_Piercing_Helix</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_Helix_Botched</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_PlainSiteBase">
+    <defName>KCD_Install_Piercing_Conch</defName>
+    <label>pierce conch</label>
+    <description>Set a piercing through the bowl of the ear.</description>
+    <jobString>Piercing conch.</jobString>
+    <workAmount>450</workAmount>
+    <skillRequirements><Medicine>4</Medicine></skillRequirements>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_Conch</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Ear</li></appliedOnFixedBodyParts>
+    <incompatibleWithHediffTags><li>KCD_Piercing_Conch</li></incompatibleWithHediffTags>
+    <addsHediff>KCD_Piercing_Conch</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_Conch_Botched</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_PlainSiteBase">
+    <defName>KCD_Install_Piercing_Tragus</defName>
+    <label>pierce tragus</label>
+    <description>Put a small piercing through the tragus.</description>
+    <jobString>Piercing tragus.</jobString>
+    <workAmount>400</workAmount>
+    <skillRequirements><Medicine>4</Medicine></skillRequirements>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_Tragus</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Ear</li></appliedOnFixedBodyParts>
+    <incompatibleWithHediffTags><li>KCD_Piercing_Tragus</li></incompatibleWithHediffTags>
+    <addsHediff>KCD_Piercing_Tragus</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_Tragus_Botched</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_PlainSiteBase">
+    <defName>KCD_Install_Piercing_Daith</defName>
+    <label>pierce daith</label>
+    <description>Thread a piercing through the innermost fold of the ear.</description>
+    <jobString>Piercing daith.</jobString>
+    <workAmount>450</workAmount>
+    <skillRequirements><Medicine>5</Medicine></skillRequirements>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_Daith</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Ear</li></appliedOnFixedBodyParts>
+    <incompatibleWithHediffTags><li>KCD_Piercing_Daith</li></incompatibleWithHediffTags>
+    <addsHediff>KCD_Piercing_Daith</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_Daith_Botched</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_PlainSiteBase">
+    <defName>KCD_Install_Piercing_Rook</defName>
+    <label>pierce rook</label>
+    <description>Set a piercing through the upper inner ridge of the ear.</description>
+    <jobString>Piercing rook.</jobString>
+    <workAmount>450</workAmount>
+    <skillRequirements><Medicine>5</Medicine></skillRequirements>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_Rook</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Ear</li></appliedOnFixedBodyParts>
+    <incompatibleWithHediffTags><li>KCD_Piercing_Rook</li></incompatibleWithHediffTags>
+    <addsHediff>KCD_Piercing_Rook</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_Rook_Botched</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_PlainSiteBase">
+    <defName>KCD_Install_Piercing_Nostril</defName>
+    <label>pierce nostrils</label>
+    <description>Put a small piercing through each nostril. Both are done in the one sitting. A single one on its own looks unfinished, no?</description>
+    <jobString>Piercing nostrils.</jobString>
+    <workAmount>350</workAmount>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_Nostril</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Nose</li></appliedOnFixedBodyParts>
+    <incompatibleWithHediffTags><li>KCD_Piercing_Nostril</li></incompatibleWithHediffTags>
+    <addsHediff>KCD_Piercing_Nostril</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_Nostril_Botched</addsHediffOnFailure>
+    <!-- Nose is a single body part, so this is one hediff covering both nostrils. Two pieces. -->
+    <ingredients Inherit="False">
+      <li>
+        <filter><categories><li>Medicine</li></categories></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>KCD_PiercingJewelry_Universal</li>
+          </categories>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_TensionSiteBase">
+    <defName>KCD_Install_Piercing_Septum</defName>
+    <label>pierce septum</label>
+    <description>Thread a piercing through the sweet spot of the septum.</description>
+    <jobString>Piercing septum.</jobString>
+    <workAmount>400</workAmount>
+    <skillRequirements><Medicine>4</Medicine></skillRequirements>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_Septum</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Nose</li></appliedOnFixedBodyParts>
+    <incompatibleWithHediffTags><li>KCD_Piercing_Septum</li></incompatibleWithHediffTags>
+    <addsHediff>KCD_Piercing_Septum</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_Septum_Botched</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_PlainSiteBase">
+    <defName>KCD_Install_Piercing_Labret</defName>
+    <label>pierce labret</label>
+    <description>Put a piercing through the center of the lower lip.</description>
+    <jobString>Piercing labret.</jobString>
+    <workAmount>400</workAmount>
+    <skillRequirements><Medicine>3</Medicine></skillRequirements>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_Labret</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Jaw</li></appliedOnFixedBodyParts>
+    <incompatibleWithHediffTags><li>KCD_Piercing_Labret</li></incompatibleWithHediffTags>
+    <addsHediff>KCD_Piercing_Labret</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_Labret_Botched</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_PlainSiteBase">
+    <defName>KCD_Install_Piercing_Philtrum</defName>
+    <label>pierce philtrum</label>
+    <description>Set a jewel in the dip above the upper lip.</description>
+    <jobString>Piercing philtrum.</jobString>
+    <workAmount>400</workAmount>
+    <skillRequirements><Medicine>3</Medicine></skillRequirements>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_Philtrum</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Jaw</li></appliedOnFixedBodyParts>
+    <incompatibleWithHediffTags><li>KCD_Piercing_Philtrum</li></incompatibleWithHediffTags>
+    <addsHediff>KCD_Piercing_Philtrum</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_Philtrum_Botched</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_PlainSiteBase">
+    <defName>KCD_Install_Piercing_SnakeBites</defName>
+    <label>pierce snake bites</label>
+    <description>Set a matched pair of piercings at either side of the lower lip.</description>
+    <jobString>Piercing snake bites.</jobString>
+    <workAmount>500</workAmount>
+    <skillRequirements><Medicine>4</Medicine></skillRequirements>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_SnakeBites</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Jaw</li></appliedOnFixedBodyParts>
+    <incompatibleWithHediffTags><li>KCD_Piercing_SnakeBites</li></incompatibleWithHediffTags>
+    <addsHediff>KCD_Piercing_SnakeBites</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_SnakeBites_Botched</addsHediffOnFailure>
+    <!-- A matched pair, as the label says. -->
+    <ingredients Inherit="False">
+      <li>
+        <filter><categories><li>Medicine</li></categories></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>KCD_PiercingJewelry_Universal</li>
+          </categories>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+  </RecipeDef>
+
+  <!-- ===== RJW sites =====
+       Chest, Genitals and Anus are BodyPartDefs that RJW patches onto the Human BodyDef, so
+       every pawn has the socket whether or not an organ is hanging in it.
+       These are anesthetized and want a steadier hand than an earlobe does. -->
+
+  <RecipeDef ParentName="KCD_PlainSiteBase">
+    <defName>KCD_Install_Piercing_Corset</defName>
+    <label>pierce corset</label>
+    <description>Set two columns of rings up the back and lace them together. Long, bloody, and the body will spend weeks trying to reject the result.</description>
+    <jobString>Setting corset piercing.</jobString>
+    <workAmount>1400</workAmount>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>5</Medicine></skillRequirements>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_Corset</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Torso</li></appliedOnFixedBodyParts>
+    <incompatibleWithHediffTags><li>KCD_Piercing_Corset</li></incompatibleWithHediffTags>
+    <addsHediff>KCD_Piercing_Corset</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_Corset_Botched</addsHediffOnFailure>
+    <!-- Takes the corset lacing set and no plain pieces. Inherit="False" replaces the parent's
+         ingredients and fixedIngredientFilter instead of appending to them; the filter is also
+         what the install button checks to decide which sites a piece of jewelry can go in. -->
+    <ingredients Inherit="False">
+      <li>
+        <filter>
+          <categories><li>Medicine</li></categories>
+        </filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>KCD_PiercingJewelry_Corset</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter Inherit="False">
+      <categories>
+        <li>Medicine</li>
+        <li>KCD_PiercingJewelry_Corset</li>
+      </categories>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_OrificeSiteBase">
+    <defName>KCD_Install_Piercing_Nipple</defName>
+    <label>pierce nipples</label>
+    <description>Fit a pair of piercings. Slow to heal, and permanently more sensitive afterward.</description>
+    <jobString>Piercing nipples.</jobString>
+    <workAmount>600</workAmount>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>4</Medicine></skillRequirements>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_Nipple</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Chest</li></appliedOnFixedBodyParts>
+    <incompatibleWithHediffTags><li>KCD_Piercing_Nipple</li></incompatibleWithHediffTags>
+    <addsHediff>KCD_Piercing_Nipple</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_Nipple_Botched</addsHediffOnFailure>
+    <!-- A pair, as the label says: one piece per nipple. -->
+    <ingredients Inherit="False">
+      <li>
+        <filter><categories><li>Medicine</li></categories></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>KCD_PiercingJewelry_Universal</li>
+            <li>KCD_PiercingJewelry_Hanging</li>
+            <li>KCD_PiercingJewelry_Tension</li>
+            <li>KCD_PiercingJewelry_Insertive</li>
+          </categories>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+  </RecipeDef>
+
+  <!-- These are the only recipes that carry a modExtension.
+       RJW hangs both organs off the same Genitals BodyPartDef, so
+       Recipe_CosmeticSurgery reads the extension below and asks RJW
+       whether the pawn actually has the required anatomy.
+       A pawn with both is offered both. -->
+
+  <RecipeDef ParentName="KCD_OrificeSiteBase">
+    <defName>KCD_Install_Piercing_PA</defName>
+    <label>pierce penis (prince albert)</label>
+    <description>Put a piercing through the head of the penis. A botch here does damage that does not undo.</description>
+    <jobString>Piercing penis.</jobString>
+    <workAmount>800</workAmount>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>6</Medicine></skillRequirements>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_PA</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Genitals</li></appliedOnFixedBodyParts>
+    <incompatibleWithHediffTags><li>KCD_Piercing_PA</li></incompatibleWithHediffTags>
+    <addsHediff>KCD_Piercing_PA</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_PA_Botched</addsHediffOnFailure>
+    <modExtensions>
+      <li Class="KCDsPiercings.CosmeticSurgeryExtension">
+        <requiredFamily>Penis</requiredFamily>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_ExternalSiteBase">
+    <defName>KCD_Install_Piercing_VCH</defName>
+    <label>pierce clitoral hood</label>
+    <description>Put a piercing through the clitoral hood. A botch here does damage that does not undo.</description>
+    <jobString>Piercing clitoral hood.</jobString>
+    <workAmount>800</workAmount>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>6</Medicine></skillRequirements>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_VCH</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Genitals</li></appliedOnFixedBodyParts>
+    <incompatibleWithHediffTags><li>KCD_Piercing_VCH</li></incompatibleWithHediffTags>
+    <addsHediff>KCD_Piercing_VCH</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_VCH_Botched</addsHediffOnFailure>
+    <modExtensions>
+      <li Class="KCDsPiercings.CosmeticSurgeryExtension">
+        <requiredFamily>Vagina</requiredFamily>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_OrificeSiteBase">
+    <defName>KCD_Install_Piercing_Albertina</defName>
+    <label>pierce urethra (princess albertina)</label>
+    <description>Put a piercing through the urethra. The counterpart to a prince albert, and no more forgiving.</description>
+    <jobString>Piercing urethra.</jobString>
+    <workAmount>800</workAmount>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>6</Medicine></skillRequirements>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_Albertina</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Genitals</li></appliedOnFixedBodyParts>
+    <incompatibleWithHediffTags><li>KCD_Piercing_Albertina</li></incompatibleWithHediffTags>
+    <addsHediff>KCD_Piercing_Albertina</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_Albertina_Botched</addsHediffOnFailure>
+    <modExtensions>
+      <li Class="KCDsPiercings.CosmeticSurgeryExtension">
+        <requiredFamily>Vagina</requiredFamily>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_ExternalSiteBase">
+    <defName>KCD_Install_Piercing_Frenum</defName>
+    <label>pierce frenum</label>
+    <description>Set a piercing through the loose skin on the underside of the shaft. A surface piercing, and one of the gentler options here.</description>
+    <jobString>Piercing frenum.</jobString>
+    <workAmount>500</workAmount>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>4</Medicine></skillRequirements>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_Frenum</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Genitals</li></appliedOnFixedBodyParts>
+    <incompatibleWithHediffTags><li>KCD_Piercing_Frenum</li></incompatibleWithHediffTags>
+    <addsHediff>KCD_Piercing_Frenum</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_Frenum_Botched</addsHediffOnFailure>
+    <modExtensions>
+      <li Class="KCDsPiercings.CosmeticSurgeryExtension">
+        <requiredFamily>Penis</requiredFamily>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_ExternalSiteBase">
+    <defName>KCD_Install_Piercing_Guiche</defName>
+    <label>pierce perineum (guiche)</label>
+    <description>Put a piercing through the perineum. Requires no particular anatomy - everyone has one.</description>
+    <jobString>Piercing perineum.</jobString>
+    <workAmount>700</workAmount>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>5</Medicine></skillRequirements>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_Guiche</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Anus</li></appliedOnFixedBodyParts>
+    <incompatibleWithHediffTags><li>KCD_Piercing_Guiche</li></incompatibleWithHediffTags>
+    <addsHediff>KCD_Piercing_Guiche</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_Guiche_Botched</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_ExternalSiteBase">
+    <defName>KCD_Install_Piercing_ClitGlans</defName>
+    <label>pierce clitoral glans</label>
+    <description>Put a piercing through the clitoris itself, rather than the hood above it. The best result in the catalogue and the worst one, separated by the steadiness of a hand.</description>
+    <jobString>Piercing clitoral glans.</jobString>
+    <workAmount>900</workAmount>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>8</Medicine></skillRequirements>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_ClitGlans</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Genitals</li></appliedOnFixedBodyParts>
+    <incompatibleWithHediffTags><li>KCD_Piercing_ClitGlans</li></incompatibleWithHediffTags>
+    <addsHediff>KCD_Piercing_ClitGlans</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_ClitGlans_Botched</addsHediffOnFailure>
+    <modExtensions>
+      <li Class="KCDsPiercings.CosmeticSurgeryExtension">
+        <requiredFamily>Vagina</requiredFamily>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_TensionSiteBase">
+    <defName>KCD_Install_Piercing_Prostate</defName>
+    <label>pierce prostate</label>
+    <description>Set a piercing deep in the anus, through the back of the prostate. Deep, delicate, and it wants a very good surgeon.</description>
+    <jobString>Piercing prostate.</jobString>
+    <workAmount>900</workAmount>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>7</Medicine></skillRequirements>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_Prostate</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Anus</li></appliedOnFixedBodyParts>
+    <incompatibleWithHediffTags><li>KCD_Piercing_Prostate</li></incompatibleWithHediffTags>
+    <addsHediff>KCD_Piercing_Prostate</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_Prostate_Botched</addsHediffOnFailure>
+    <modExtensions>
+      <li Class="KCDsPiercings.CosmeticSurgeryExtension">
+        <requiredFamily>Penis</requiredFamily>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+</Defs>

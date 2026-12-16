@@ -1,0 +1,708 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Nudist overlays for the bespoke (site, jewelry) reactions in Thoughts_Bespoke.xml.
+
+       Each inherits its trait gate from KCD_NudistThoughtBase and replaces the nudist's per-site
+       overlay while the named jewelry is worn. Stacks on top of whatever else the pawn feels, as
+       the per-site nudist thoughts do.
+
+       Covers the sites clothes normally hide, which excludes the prostate. -->
+
+  <!-- ===== VCH ===== -->
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_VCH_Dangle_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_VCH</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_VCH_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared hood dangle</label><description>I've never had so many eyes between my legs, like they all can't believe someone would pierce that.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared hood dangle</label><description>Fresh air helps the healing. I like how it swings.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared hood dangle</label><description>Do you like how it flashes when I walk?</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_VCH_Bell_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_VCH</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_VCH_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared hood bell</label><description>A bell on my bare pussy, still swollen from the piercing. No one can ignore it.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared hood bell</label><description>It still stings if I step briskly, but that's when it rings the prettiest.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared hood bell</label><description>I move like the whole world is a catwalk now. Heads turn everywhere I go.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_VCH_Weighted_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_VCH</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_VCH_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared hood weight</label><description>A weight hanging from my swollen hood. People keep asking "doesn't that make it worse?"</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared hood weight</label><description>Sudden movements still make me wince. People always blush when they hear my gasps.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared hood weight</label><description>I've gotten used to the weight. It swings gracefully when I move.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_VCH_Leash_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_VCH</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_VCH_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared hood leash ring</label><description>A leash ring on my bared cunt. The surgeon who fitted it couldn't meet my eye afterward.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared hood leash ring</label><description>It's mostly healed. I should get a garter to hold the leash up...</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared hood leash ring</label><description>I see you staring. Do you want to take me for a walk?</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== Frenum ===== -->
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Frenum_Dangle_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Frenum</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_Frenum_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared frenum dangle</label><description>A charm swinging from my bared cock, raw and shining.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared frenum dangle</label><description>Now that it's healing, it's put a bounce in my step.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared frenum dangle</label><description>I love the way it bounces when I walk, don't you?</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Frenum_Bell_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Frenum</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_Frenum_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared frenum bell</label><description>A bell on my bared cock. Nothing to muffle it.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared frenum bell</label><description>The breeze feels nice on the wound. Sounds nice too.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared frenum bell</label><description>You hear my erection before you see it - not that it's hidden, anyway.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Frenum_Weighted_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Frenum</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_Frenum_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared frenum weight</label><description>A weight hanging from my bared cock. Everyone can see it pulling me.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared frenum weight</label><description>I'm a little sore, could you hold this for a second?</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared frenum weight</label><description>No such thing as a grower with this piercing. My full length is always on display.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Frenum_Leash_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Frenum</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_Frenum_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared frenum leash ring</label><description>A leash ring through my naked cock. One of the guards walked into a doorframe.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared frenum leash ring</label><description>In plain sight, the ring on show. I stand so people can see it.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared frenum leash ring</label><description>The ring hangs from my cock for everyone to see. I can see you thinking, I know you want to reach out...</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== Guiche ===== -->
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Guiche_Dangle_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Guiche</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_Guiche_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared guiche dangle</label><description>Bared and swinging between my legs, sore and shining, and everyone gets to look.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared guiche dangle</label><description>Healing in the open air, swinging with every step. I bend over more than I need to.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared guiche dangle</label><description>Oops, I dropped something.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Guiche_Bell_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Guiche</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_Guiche_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared guiche bell</label><description>It catches between my legs sometimes. I didn't think I'd have to walk differently...</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared guiche bell</label><description>Heads turn like hungry dogs smelling fresh meat.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared guiche bell</label><description>They all hear it, but they haven't quite figured out where it is yet. Maybe I'll give a hint.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Guiche_Weighted_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Guiche</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_Guiche_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared guiche weight</label><description>A weight hanging between my legs. Everyone sees it pulling on sore flesh.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared guiche weight</label><description>Sitting is a nice break, but then no one sees anything...</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared guiche weight</label><description>It pulls on the seam of me, I could come undone. Everyone watches me struggle.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Guiche_Leash_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Guiche</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_Guiche_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared guiche leash ring</label><description>A leash ring between my legs. The cook dropped a whole tray when I bent to pick something up.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared guiche leash ring</label><description>I bend over so people can see it. Just a little teaser.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared guiche leash ring</label><description>I can't see their face, but I know they're thinking about pulling me back onto them.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== ClitGlans ===== -->
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_ClitGlans_Dangle_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_ClitGlans</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_ClitGlans_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared clit dangle</label><description>Bright red, swollen, and sore. I don't need the jewelry to get their attention.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared clit dangle</label><description>They ask why I'd do such a thing. The fact that you noticed is enough.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared clit dangle</label><description>It flashes from my clit when I walk and everyone stares. They're right to admire.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_ClitGlans_Bell_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_ClitGlans</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_ClitGlans_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared clit bell</label><description>It hurts. I can't stop shivering, and everyone can hear.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared clit bell</label><description>They never believe where the bell is until I show them. Perfect.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared clit bell</label><description>Even if they aren't looking, they hear me and know I'm fully exposed.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_ClitGlans_Weighted_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_ClitGlans</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_ClitGlans_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared clit weight</label><description>A weight hanging from my raw clit. I want to see their faces, but I can't focus past the pain.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared clit weight</label><description>I can see their faces now. They get so flushed when I tremble.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared clit weight</label><description>It fucking hurts, but it's worth it for every stolen glance, every embarrassed erection.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_ClitGlans_Leash_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_ClitGlans</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_ClitGlans_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared clit leash ring</label><description>A leash ring through my clit. Three people have asked whether it hurt. Neither asked what it's for.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared clit leash ring</label><description>I make sure to stand so people can see the ring, and the leash dangling by my legs.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared clit leash ring</label><description>Everyone sees the leash. Surely they all know: if they take that I can't resist.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== Navel ===== -->
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Navel_Dangle_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Navel</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_Navel_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared navel dangle</label><description>The dangling jewel pops just a bit more in front of the raw red flesh of my belly.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared navel dangle</label><description>If I wore clothes, I'm sure this would catch constantly.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared navel dangle</label><description>It shimmers on my bare belly with every movement. I soak in everyone's gazes.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Navel_Bell_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Navel</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_Navel_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared navel bell</label><description>A bell on my bared belly. Nothing muffles it. Everyone hears it and looks.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared navel bell</label><description>It jingles in the open while it heals. Heads turn. I sway a little more.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared navel bell</label><description>A chime from my bare midriff every time I move, and every eye follows the sound to my skin.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Navel_Weighted_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Navel</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_Navel_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared navel weight</label><description>A weight hanging from my bared belly. The medic asked me to cover up, for healing. I declined, for healing.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared navel weight</label><description>It swings and drags in the open. People watch me suffer. I let them.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared navel weight</label><description>The weight swings from my bare belly. I bear it elegantly. Every eye in the room follows it.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Navel_Leash_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Navel</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_Navel_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared navel leash ring</label><description>A leash ring through my navel. Someone asked if it was for a belt. Sure. A belt.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared navel leash ring</label><description>Hm. The leash kind of covers my bits when it hangs. I didn't think of that.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared navel leash ring</label><description>I tied the leash like a loose belt. I see them wondering - is that a decoration? Or am I supposed to reach out and grab it?</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Navel_Wand_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Navel</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Wand</jewelry>
+        <replaces>KCD_Thought_Piercing_Navel_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared navel wand</label><description>A rod pressed straight into my navel. Everyone can watch it sink in.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared navel wand</label><description>I want to stretch to show it off, but that hurts a bit much.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared navel wand</label><description>A rod in my bare belly that presses deeper when I move. The doctor keeps asking if I want it out. I keep asking if it goes deeper.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Navel_Plug_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Navel</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Plug</jewelry>
+        <replaces>KCD_Thought_Piercing_Navel_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared navel plug</label><description>A plug seated in my bared navel, holding it open for everyone to see.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared navel plug</label><description>Stretching in plain sight. People stare at the ever-wider hole in my belly.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared navel plug</label><description>My navel is held open by a thick plug. Nobody has worked out why. I like the theories.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== Nipple ===== -->
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Dangle_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Nipple</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_Nipple_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared nipple dangles</label><description>Charms swinging from my bared, swollen nipples. Nobody has managed a full sentence to my face all day.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared nipple dangles</label><description>The fresh air is probably good for healing. The stares are good for my mood.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared nipple dangles</label><description>They flash on my bare tits. People already liked to watch me laugh, now they're obsessed.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Bell_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Nipple</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_Nipple_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared nipple bells</label><description>Bells on my bared nipples. Nothing muffles them, nobody unsure where the sound is from.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared nipple bells</label><description>The bells beg for attention - like me.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared nipple bells</label><description>People had gotten too good at looking me in the eye. Now I just shift my weight and they lose focus.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Weighted_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Nipple</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_Nipple_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared nipple weights</label><description>Weights hanging from my nipples. Everyone can see how raw they are.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared nipple weights</label><description>They don't ache so much, but I can't ignore them, and neither can you.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared nipple weights</label><description>They're painful, but they keep my nipples swollen, and I love how much everyone loves that.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Leash_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Nipple</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_Nipple_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared nipple leash rings</label><description>Heavy rings through both nipples, joined by a chain built to take a lead. A visitor asked whose I was. Nobody's, yet.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared nipple leash rings</label><description>I love the way the chain dances between my breasts when I jiggle.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared nipple leash rings</label><description>I see them thinking about leading me around, pulling me in front of everyone by my tits.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Wand_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Nipple</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Wand</jewelry>
+        <replaces>KCD_Thought_Piercing_Nipple_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared nipple wands</label><description>Rods pushed into both my nipples. Everyone sees the inflamed holes.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared nipple wands</label><description>This would hurt like a bitch if I had to wear a shirt.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared nipple wands</label><description>My nipples are always hard, flushed, and leaking.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Plug_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Nipple</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Plug</jewelry>
+        <replaces>KCD_Thought_Piercing_Nipple_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared nipple plugs</label><description>Plugs stretching my nipples, out where everyone can see how wide.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared nipple plugs</label><description>Stretching ever wider in plain sight. Someone came back early from a hunt and forgot what they'd come to say.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared nipple plugs</label><description>My plump nipples are held open by thick plugs. I imagine people wonder what fits inside.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== PA ===== -->
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Dangle_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_PA</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_PA_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared prince albert dangle</label><description>A charm swinging from the head of my bared cock, raw and shining. Everyone can watch.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared prince albert dangle</label><description>It stopped hurting mostly. People can't resist stealing glances.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared prince albert dangle</label><description>A sparkling charm hanging from my cock. A brisk walk usually gets me hard - all the better for showing off.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Bell_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_PA</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_PA_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared prince albert bell</label><description>A bell on the head of my cock. Sort of reminds me of Rudolph...</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared prince albert bell</label><description>It rings even when I shift my weight in my seat. People look even more than before.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared prince albert bell</label><description>Every ring is a room full of people looking at my cock.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Weighted_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_PA</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_PA_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared prince albert weight</label><description>A weight pulling on the head of my cock, in full view.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared prince albert weight</label><description>People stare and wonder. I let them.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared prince albert weight</label><description>Even half-hard my cock hangs like a chandelier adorning my bare crotch.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Leash_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_PA</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_PA_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared prince albert leash ring</label><description>A heavy ring through the head of my cock. The trader asked its weight before they asked its price.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared prince albert leash ring</label><description>Now that it's healed I can hang a leash off it when I'm hard.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared prince albert leash ring</label><description>I love the way the hardware hangs when I'm hard. I feel like a prized stallion.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Wand_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_PA</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Wand</jewelry>
+        <replaces>KCD_Thought_Piercing_PA_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared prince albert wand</label><description>Fuck this hurts! I hope people like seeing me suffer.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared prince albert wand</label><description>It shifts when I move, and people watch me squirm in disbelief.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared prince albert wand</label><description>It's red and swollen all the time, always on display.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Plug_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_PA</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Plug</jewelry>
+        <replaces>KCD_Thought_Piercing_PA_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared prince albert plug</label><description>Oh my god, it's ripping me apart!</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared prince albert plug</label><description>Whenever I go up a size, I make sure to do it in the common room.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared prince albert plug</label><description>My cock is held open by a thick plug. Everyone can see how wide I've stretched myself.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== Albertina ===== -->
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Dangle_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Albertina</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_Albertina_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared princess albertina dangle</label><description>A charm swinging from my bared cunt, painful, red, and shining.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared princess albertina dangle</label><description>Healing in the open air. People can't stop staring, wondering where it connects.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared princess albertina dangle</label><description>A playful little pendant. Hard to show off though.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Bell_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Albertina</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_Albertina_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared princess albertina bell</label><description>A bell on my bared cunt. A bit muffled by my lips.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared princess albertina bell</label><description>I feel it between my legs when I walk. Almost as bad as underwear.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared princess albertina bell</label><description>It rings best when I spread my legs. See?</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Weighted_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Albertina</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_Albertina_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared princess albertina weight</label><description>A weight hanging from my cunt, with nothing to hide my pain.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared princess albertina weight</label><description>If I close my legs tightly it alleviates the pain - but then no one would see me.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared princess albertina weight</label><description>I try not to focus on the pain, but the stares bring me back to reality, and their attention is a balm.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Leash_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Albertina</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_Albertina_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared princess albertina leash ring</label><description>The leash practically hangs from my pussy. The quartermaster logged it under equipment. I've never been prouder.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared princess albertina leash ring</label><description>The leash is always slick with something.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared princess albertina leash ring</label><description>I love when light glistens on the leash. I know others do too.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Wand_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Albertina</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Wand</jewelry>
+        <replaces>KCD_Thought_Piercing_Albertina_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared princess albertina wand</label><description>Oh god, oh god, its too much!</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared princess albertina wand</label><description>I lay with my ass in the air when it gets to be too much. I don't think anyone minds.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared princess albertina wand</label><description>A rod in my bare cunt that squirms when I move. I lost the thread of an argument mid-sentence today and nobody minded.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Plug_Nudist</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Albertina</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Plug</jewelry>
+        <replaces>KCD_Thought_Piercing_Albertina_Nudist</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>bared princess albertina plug</label><description>A plug stretching my bared cunt open, out where everyone can see how wide.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared princess albertina plug</label><description>People double take every time they notice I went up another size.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared princess albertina plug</label><description>My bare cunt stretched and held open by a thick plug. Everyone must know what it's for.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

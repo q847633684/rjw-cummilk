@@ -1,0 +1,903 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Bespoke reactions: one thought per (site, jewelry) pair, for jewelry other than the plain
+       stud and ring. Each speaks instead of the default site thought it names, and only for the
+       jewelry it names; the trait voices and the jewelry count ladder in Thoughts_Jewelry.xml carry
+       on alongside it.
+
+       nullifyingTraits on each def repeat those of the default thought it replaces, and must stay
+       in step with them: that is what lets an Ascetic or a Masochist keep their own voice.
+
+       Trait variants of these are in Thoughts_Bespoke_Masochist.xml, _Nympho.xml and _Nudist.xml.
+       Body chains are not here yet. -->
+
+  <!-- ===== Lobe ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Lobe_Dangle</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Lobe</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_Lobe</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh earlobe dangles</label><description>The weight of them drags on the raw holes every time I turn my head.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing earlobe dangles</label><description>Still catching on my collar, but the pull has stopped stinging.</description><baseMoodEffect>0</baseMoodEffect></li>
+      <li><label>earlobe dangles</label><description>They swing when I walk and catch the light when I turn. Nobody mistakes these for starter studs.</description><baseMoodEffect>3</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Lobe_Bell</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Lobe</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_Lobe</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh earlobe bells</label><description>Every time I turn my head they sting and clamor.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing earlobe bells</label><description>The stinging has faded. The ringing has not. People look up before I've said a word.</description><baseMoodEffect>-2</baseMoodEffect></li>
+      <li><label>earlobe bells</label><description>I chime when I nod. I chime when I shake my head. There is no gesture left that I get to make in silence.</description><baseMoodEffect>-1</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== Septum ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Septum_Weighted</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Septum</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Masochist</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_Septum</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh septum weight</label><description>It hangs off the tenderest cartilage in my face and pulls every second of the day. My eyes will not stop watering.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>healing septum weight</label><description>The swelling has gone down and the pull has not. I breathe around it.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>septum weight</label><description>A steady downward drag in the middle of my face. I have started tipping my chin up to ease it. I know how that looks.</description><baseMoodEffect>-2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Septum_Leash</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Septum</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_Septum</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh septum leash ring</label><description>A ring through the nose. I feel like livestock...</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing septum leash ring</label><description>It has stopped hurting and started being heavy. It sits right where a hand could take hold.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>septum leash ring</label><description>Anyone could lead me by the face. Nobody has to. The ring says it for them.</description><baseMoodEffect>-2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== Tongue ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Tongue_Weighted</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Tongue</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_Tongue</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh tongue weight</label><description>The weight hangs out of my mouth and pulls my tongue into a perpetual ahegao. I cannot talk. I can barely swallow.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>healing tongue weight</label><description>I can eat again - slowly, messily. Every word is slurred. My tongue aches by midday.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>tongue weight</label><description>I have learned to say less. I've learned to eat without chewing and swallow things whole. I drool everywhere. I think this was the point...</description><baseMoodEffect>-2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Tongue_Leash</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Tongue</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_Tongue</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh tongue leash ring</label><description>A heavy ring through the tongue, thick enough to hook a finger through. It is not for decoration.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing tongue leash ring</label><description>The swelling is going down. The ring is still unwieldy. I keep my mouth closed so it does not show.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>tongue leash ring</label><description>Someone could clip a dog leash to my tongue and pull me wherever they liked. I can't afford to speak up too much.</description><baseMoodEffect>-2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== Prostate ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Prostate_Weighted</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Prostate</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_Prostate</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh prostate weight</label><description>A weight set deep inside where nothing should be set. Every step sends a lightning bolt through my pelvis.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>healing prostate weight</label><description>The rawness is fading into a heavy, constant pressure. Sitting alleviates the pull, but gives an invasive push.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>prostate weight</label><description>A dull, deep drag that never lets up. My body is still trying to decide whether this is pain or something else.</description><baseMoodEffect>-2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Prostate_Leash</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Prostate</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_Prostate</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh prostate leash ring</label><description>A ring anchored deeper inside me than I thought a ring could go. I do not know what it is for. I don't want to know.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing prostate leash ring</label><description>It has settled. I feel it when I move, but it's not too bad if everyone leaves me alone.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>prostate leash ring</label><description>Led from the inside. A few links of chain dangle out my asshole, waiting for the clip of someone's leash.</description><baseMoodEffect>-2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== VCH ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_VCH_Dangle</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_VCH</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_VCH</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh hood dangle</label><description>A charm swinging from the most tender place I have. Walking is an ordeal.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing hood dangle</label><description>The soreness is going. The swing is staying. It brushes and squirms with every movement.</description><baseMoodEffect>0</baseMoodEffect></li>
+      <li><label>hood dangle</label><description>A little pendant that moves when I move. I walk differently now, and I like it.</description><baseMoodEffect>3</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_VCH_Bell</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_VCH</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_VCH</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh hood bell</label><description>A bell down there. Nobody can hear it much under my clothes, but I still flush every time it rings.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing hood bell</label><description>Healed enough that I notice the sound more than the ache. It knows when I am aroused before I do.</description><baseMoodEffect>-2</baseMoodEffect></li>
+      <li><label>hood bell</label><description>A tiny chime between my legs that only I can hear, most of the time. Most of the time.</description><baseMoodEffect>-1</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_VCH_Weighted</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_VCH</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_VCH</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh hood weight</label><description>A weight pulling on the hood of my clit. It means to hurt and it does.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>healing hood weight</label><description>The pull is constant. The pain mellowed out, revealing another sensation mixed in with it.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>hood weight</label><description>A steady tug on my most sensitive parts. I gave up trying to ignore it.</description><baseMoodEffect>-2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_VCH_Leash</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_VCH</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_VCH</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh hood leash ring</label><description>A ring heavy enough to lead me by, put through the one place I would go anywhere to protect.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing hood leash ring</label><description>It is healing, and I'm learning what it means to have a handle there.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>hood leash ring</label><description>I belong to whoever holds the ring. My nerves decided that for me.</description><baseMoodEffect>-2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== Frenum ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Frenum_Dangle</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Frenum</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_Frenum</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh frenum dangle</label><description>A charm swinging off the underside of my cock. Every step is a reminder of where the needle went.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing frenum dangle</label><description>It taps against me when I walk. I'm starting to like being reminded.</description><baseMoodEffect>0</baseMoodEffect></li>
+      <li><label>frenum dangle</label><description>It swings and glints and catches the eye of anyone who gets to see it.</description><baseMoodEffect>3</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Frenum_Bell</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Frenum</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_Frenum</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh frenum bell</label><description>A bell on my cock. Every step is a tiny announcement I did not agree to make.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing frenum bell</label><description>It announces when I get hard. I get hard more than I would like to admit.</description><baseMoodEffect>-2</baseMoodEffect></li>
+      <li><label>frenum bell</label><description>I cannot get aroused quietly any more. The bell tells on me.</description><baseMoodEffect>-1</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Frenum_Weighted</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Frenum</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_Frenum</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh frenum weight</label><description>A weight hanging off the underside of my cock. The hole it hangs from is raw and screaming.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>healing frenum weight</label><description>The rawness is fading into a heavy, insistent pull. I worry it will tear out if I'm not careful.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>frenum weight</label><description>A constant downward drag on my cock. It aches. It keeps me half-aware of it all day.</description><baseMoodEffect>-2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Frenum_Leash</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Frenum</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_Frenum</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh frenum leash ring</label><description>A ring through the underside of my cock, thick enough to be led by. It was not fitted for my benefit.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing frenum leash ring</label><description>It has settled. I catch myself imagining a hand on it.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>frenum leash ring</label><description>Anyone could take me by the cock and walk me where they liked. Nobody has needed to yet.</description><baseMoodEffect>-2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== Guiche ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Guiche_Dangle</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Guiche</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_Guiche</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh guiche dangle</label><description>A charm hanging between my legs from a hole that has not closed. Sitting is careful work.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing guiche dangle</label><description>It mostly stopped hurting. It swings into my legs when I walk.</description><baseMoodEffect>0</baseMoodEffect></li>
+      <li><label>guiche dangle</label><description>A pendant tucked low between my legs, swinging with every step. Only a lover ever sees it, and only if I present.</description><baseMoodEffect>3</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Guiche_Bell</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Guiche</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_Guiche</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh guiche bell</label><description>A bell between my legs. I sit very still.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing guiche bell</label><description>It rings when I walk. Under clothes it is a whisper, but I hear every chime.</description><baseMoodEffect>-2</baseMoodEffect></li>
+      <li><label>guiche bell</label><description>A muffled little chime from between my thighs, all day long. It's no use pretending. I know everyone can hear it.</description><baseMoodEffect>-1</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Guiche_Weighted</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Guiche</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_Guiche</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh guiche weight</label><description>A weight pulling at the seam between my legs. Every step yanks on it.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>healing guiche weight</label><description>The raw pain is gone and the drag is not. When I sit for a break, it presses into me hard.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>guiche weight</label><description>A pull between my legs that never stops. At least I've learned how to sit on it "enjoyably".</description><baseMoodEffect>-2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Guiche_Leash</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Guiche</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_Guiche</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh guiche leash ring</label><description>A heavy ring set low between my legs, exactly where a hand could catch it from behind.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing guiche leash ring</label><description>It's healing, and I'm learning how to sit around it.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>guiche leash ring</label><description>Somebody could reach between my legs from behind and simply take hold. I try to stand with my back to the wall.</description><baseMoodEffect>-2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== ClitGlans ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_ClitGlans_Dangle</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_ClitGlans</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_ClitGlans</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh clit dangle</label><description>A charm hung straight through my clit. I cannot walk without feeling every millimeter of it.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing clit dangle</label><description>It swings when I move and it no longer hurts when it does. It does something else instead.</description><baseMoodEffect>0</baseMoodEffect></li>
+      <li><label>clit dangle</label><description>A tiny swinging jewel on my body's own jewel. I can't walk far before I get overstimulated.</description><baseMoodEffect>3</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_ClitGlans_Bell</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_ClitGlans</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_ClitGlans</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh clit bell</label><description>A bell hung straight through my clit. It rings when I breathe and right now my breath is ragged.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing clit bell</label><description>Every step makes it chime, and every chime is a little jolt straight through me.</description><baseMoodEffect>-2</baseMoodEffect></li>
+      <li><label>clit bell</label><description>A bell that rings when I walk and rings harder when I am wet. My arousal is never a secret for anyone nearby.</description><baseMoodEffect>-1</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_ClitGlans_Weighted</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_ClitGlans</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_ClitGlans</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh clit weight</label><description>A weight through my clit, dragging on a wound that has barely closed. I would scream but I've run out of air.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>healing clit weight</label><description>The pull is constant. My body cannot decide whether to flinch from it or push into it, so I just tremble.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>clit weight</label><description>A steady downward tug on my clit, all day, every day. I am in agony. I am wet anyway.</description><baseMoodEffect>-2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_ClitGlans_Leash</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_ClitGlans</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_ClitGlans</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh clit leash ring</label><description>A ring heavy enough to be led by, through my clit. The pain is immense, and the possibilities are terrifying.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing clit leash ring</label><description>It's healing. I've started imagining a hand on it, and I am not sure I mind.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>clit leash ring</label><description>Whoever takes hold of that ring has all of me. My body betrays me at the slightest tug.</description><baseMoodEffect>-2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== Navel ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Navel_Dangle</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Navel</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_Navel</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh navel dangle</label><description>A charm swinging from a raw hole in my belly. It catches on my waistband.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing navel dangle</label><description>It brushes my stomach when I walk. It kind of tickles.</description><baseMoodEffect>0</baseMoodEffect></li>
+      <li><label>navel dangle</label><description>A little pendant that glints and swings across my belly when I move. People look. I let them.</description><baseMoodEffect>3</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Navel_Bell</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Navel</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_Navel</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh navel bell</label><description>A bell on my belly. It jingles more than I thought it would.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing navel bell</label><description>Healed enough to forget the piercing. Can't forget the sound.</description><baseMoodEffect>-2</baseMoodEffect></li>
+      <li><label>navel bell</label><description>A chime from my midriff every time I move. It's small but it's constant and everyone knows the sound now.</description><baseMoodEffect>-1</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Navel_Weighted</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Navel</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Masochist</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_Navel</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh navel weight</label><description>A weight hanging off my belly. It tugs at the raw skin with every breath.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>healing navel weight</label><description>The tenderness is going. The tugging is staying.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>navel weight</label><description>A steady pull at my stomach that never stops. It was meant to ache, and it does.</description><baseMoodEffect>-2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Navel_Leash</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Navel</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_Navel</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh navel leash ring</label><description>A heavy ring through my navel, thick enough to hook a leash on.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing navel leash ring</label><description>Settling in. I tend to stand with hands clasped in front of me now.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>navel leash ring</label><description>A handle on my belly. Anyone could take hold and walk me. I stand a little straighter, and I'm not sure why.</description><baseMoodEffect>-2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Navel_Wand</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Navel</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Wand</jewelry>
+        <replaces>KCD_Thought_Piercing_Navel</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh navel wand</label><description>A rod set into my navel, pressing deeper than the hole wants to allow. Every breath moves it.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>healing navel wand</label><description>There's no longer a sharp pain, but any movement in my torso sends a twinge through my core.</description><baseMoodEffect>0</baseMoodEffect></li>
+      <li><label>navel wand</label><description>A slow, invasive press into my belly that never quite lets up. I worry it might damage an organ.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Navel_Plug</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Navel</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Plug</jewelry>
+        <replaces>KCD_Thought_Piercing_Navel</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh navel plug</label><description>A plug seated in my navel, stretching it wider than it wants to go.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing navel plug</label><description>My belly is being reshaped around it, a little wider every week. Nobody asked whether I agreed to this schedule.</description><baseMoodEffect>-1</baseMoodEffect></li>
+      <li><label>navel plug</label><description>My navel is kept open around a thick plug. I do not know what for. I have theories...</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== Nipple ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Dangle</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Nipple</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_Nipple</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh nipple dangles</label><description>Charms swinging from both nipples, tugging on the raw holes every time I move.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing nipple dangles</label><description>They sway against me when I walk. The sting is gone and something better is arriving.</description><baseMoodEffect>0</baseMoodEffect></li>
+      <li><label>nipple dangles</label><description>Two swinging charms that pull, glint and sway with every step. I dress to show them off.</description><baseMoodEffect>3</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Bell</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Nipple</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_Nipple</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh nipple bells</label><description>Bells on both nipples. Every breath sets them off, and every breath is sore.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing nipple bells</label><description>They ring when I move. They ring louder when I am cold.</description><baseMoodEffect>-2</baseMoodEffect></li>
+      <li><label>nipple bells</label><description>Two little bells that chime with every step and every shiver. My chest announces me before I enter a room.</description><baseMoodEffect>-1</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Weighted</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Nipple</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_Nipple</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh nipple weights</label><description>Weights hanging off both nipples, dragging on the fresh holes. I hold my breath in pain when I move.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>healing nipple weights</label><description>The raw ache has settled into a heavy, constant pull. I cross my arms if I can.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>nipple weights</label><description>A steady drag on both nipples that never lets up. They ache by midday. This is what they're for.</description><baseMoodEffect>-2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Leash</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Nipple</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_Nipple</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh nipple leash rings</label><description>Two rings and a span of chain, gauged for something heavier than decoration. Not jewelry. Fittings.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing nipple leash rings</label><description>They have settled. I feel their weight most when I imagine a hand pulling on them.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>nipple leash rings</label><description>Anyone could hook a lead and bring me to heel. I know what I am.</description><baseMoodEffect>-2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Wand</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Nipple</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Wand</jewelry>
+        <replaces>KCD_Thought_Piercing_Nipple</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh nipple wands</label><description>Thin rods set into both nipples, pressing in where nothing should. The length of them burns.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>healing nipple wands</label><description>The rawness has faded and the pressure has not. Every brush of fabric sets them humming.</description><baseMoodEffect>0</baseMoodEffect></li>
+      <li><label>nipple wands</label><description>A constant slow pressure inside both nipples. I lose my train of thought about once an hour. I think they've started leaking.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Plug</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Nipple</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Plug</jewelry>
+        <replaces>KCD_Thought_Piercing_Nipple</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh nipple plugs</label><description>Plugs seated in both nipples, holding them stretched. They throb.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing nipple plugs</label><description>The ache has dulled into a steady spread. They stand out further than they used to and they never quite soften.</description><baseMoodEffect>-1</baseMoodEffect></li>
+      <li><label>nipple plugs</label><description>Both nipples stretched and held open by thick plugs. If you take them out, you can fit several fingers inside.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== PA ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Dangle</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_PA</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_PA</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh prince albert dangle</label><description>A charm swinging from the head of my cock. Every step tugs at a hole that is still raw.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing prince albert dangle</label><description>It bounces and swings as I walk. I haven't figured out how to piss properly yet.</description><baseMoodEffect>0</baseMoodEffect></li>
+      <li><label>prince albert dangle</label><description>A charm hanging off the tip of my cock. I kind of want to show it off.</description><baseMoodEffect>3</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Bell</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_PA</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_PA</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh prince albert bell</label><description>A bell hanging from the head of my cock. It chimes when I walk. It's a mess when I piss.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing prince albert bell</label><description>It rings when I stir. I stir a lot.</description><baseMoodEffect>-2</baseMoodEffect></li>
+      <li><label>prince albert bell</label><description>A bell on the end of my cock that rings whenever I move. I could swear it's louder when I'm hard.</description><baseMoodEffect>-1</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Weighted</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_PA</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_PA</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh prince albert weight</label><description>A weight hanging from the head of my cock through a wound that hasn't healed.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>healing prince albert weight</label><description>The raw ache is settling into a heavy, constant drag. Hopefully it still works.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>prince albert weight</label><description>A steady pull on the tip of my cock, all day. It aches. It keeps me half-hard, which I think was the idea.</description><baseMoodEffect>-2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Leash</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_PA</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_PA</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh prince albert leash ring</label><description>A ring heavy enough to lead me by, through the head of my cock. It was not fitted for my benefit.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing prince albert leash ring</label><description>It has calmed down mostly. Adding a leash to it would be a real challenge.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>prince albert leash ring</label><description>Anyone could take me by the cock and lead me. Sometimes I walk as if someone already is.</description><baseMoodEffect>-2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Wand</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_PA</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Wand</jewelry>
+        <replaces>KCD_Thought_Piercing_PA</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh prince albert wand</label><description>It burns! Get it out, get it out, get it out!</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>healing prince albert wand</label><description>The burn faded, but it feels like it burrows deeper when I move too much.</description><baseMoodEffect>0</baseMoodEffect></li>
+      <li><label>prince albert wand</label><description>A rod pushed into my urethra, held in place by a stud. I'm always on. It's driving me crazy.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Plug</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_PA</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Plug</jewelry>
+        <replaces>KCD_Thought_Piercing_PA</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh prince albert plug</label><description>Fuck fuck fuck fuck fuck fuck fuck fuck!</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing prince albert plug</label><description>Just as I get used to one, out it comes and a thicker one goes in. It still throbs every time.</description><baseMoodEffect>-1</baseMoodEffect></li>
+      <li><label>prince albert plug</label><description>My cock is held open by a long thick plug. I can't hold my piss without it anymore.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== Albertina ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Dangle</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Albertina</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_Albertina</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh princess albertina dangle</label><description>A charm swinging from a hole that runs through my urethra. I wince with every step, and clench my jaw when I piss.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing princess albertina dangle</label><description>The ache is evolving into something else. Sometimes it tickles.</description><baseMoodEffect>0</baseMoodEffect></li>
+      <li><label>princess albertina dangle</label><description>A pendant hanging where only a lover ever looks, dangling playfully with every movement.</description><baseMoodEffect>3</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Bell</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Albertina</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_Albertina</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh princess albertina bell</label><description>A bell hung through my urethra. It's easier to hear than I would like.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing princess albertina bell</label><description>God, pissing is such an ordeal now.</description><baseMoodEffect>-2</baseMoodEffect></li>
+      <li><label>princess albertina bell</label><description>A tiny chime from inside me every time I move.</description><baseMoodEffect>-1</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Weighted</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Albertina</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_Albertina</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh princess albertina weight</label><description>A weight dragging on a hole through my urethra. It burns and pulls at once.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>healing princess albertina weight</label><description>The burn is fading. The pull is settling in for good.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>princess albertina weight</label><description>A deep, constant drag through the front of me. It aches all day. My body doesn't mind as much as I think it should.</description><baseMoodEffect>-2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Leash</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Albertina</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_Albertina</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh princess albertina leash ring</label><description>A heavy ring set through my urethra, thick enough to lead me by. I know what it's for.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing princess albertina leash ring</label><description>It has settled. I feel exactly where a hand would go.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>princess albertina leash ring</label><description>A handle fitted to the most private part of me. Whoever holds it, holds me.</description><baseMoodEffect>-2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Wand</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Albertina</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Wand</jewelry>
+        <replaces>KCD_Thought_Piercing_Albertina</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh princess albertina wand</label><description>Fuck, it burns! Why, why, why? A rod seated inside my urethra, held by the ring, and it never stops moving.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>healing princess albertina wand</label><description>The burn has faded into a constant pressure. If I sit wrong it digs deeper inside me.</description><baseMoodEffect>0</baseMoodEffect></li>
+      <li><label>princess albertina wand</label><description>A rod pushed into my urethra, held in place by a stud. When I move it squirms inside me. I'm never quite calm and never quite finished.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Plug</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Albertina</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Plug</jewelry>
+        <replaces>KCD_Thought_Piercing_Albertina</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh princess albertina plug</label><description>Ow! Fuck! Please stop!</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing princess albertina plug</label><description>There is a schedule, and I am not the one who wrote it. Days of agony each time it moves on.</description><baseMoodEffect>-1</baseMoodEffect></li>
+      <li><label>princess albertina plug</label><description>Permanently held open by a long thick plug. Whatever they intend to put there, my body won't argue anymore.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

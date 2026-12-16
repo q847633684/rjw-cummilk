@@ -79,6 +79,10 @@
     <li>Slug.GIY</li>
     <!-- 真·独立 Cumpilation（vegapnk.cumpilation）与空壳同 packageId，不能写 incompatibleWith；带 DLL 时见启动 Log.Error -->
     <li>dur.cumpilation.visuals</li>
+    <!-- RJW KCD Piercings 已内置（Integrations/KCD + Source/MilkCum/KCD）；与 kcd.piercings 勿同开 -->
+    <li>kcd.piercings</li>
+    <!-- S16 内裤/内衣层已内置（Integrations/S16）；与 Euclidean.s16.core 勿同开 -->
+    <li>Euclidean.s16.core</li>
   </incompatibleWith>
   <description>
 乳井（MilkCum）：泌乳 + 精液收集合并（已内置 Cumpilation）。packageId：TianTian.MilkCum。

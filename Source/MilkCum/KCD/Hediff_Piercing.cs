@@ -1,0 +1,274 @@
+using System.Collections.Generic;
+using System.Reflection;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace KCDsPiercings
+{
+    /// <summary>
+    /// A piercing that remembers what was put in it.
+    ///
+    /// Every piercing hediff in the mod uses this class (it's set once, on KCD_BodyModBase).
+    /// The surgery stamps the consumed jewelry onto it; from there the material and quality show
+    /// up in the label and scale the effects the XML declares.
+    ///
+    /// The alternative was a HediffDef per quality tier per site, which is 7 x 22 defs to say
+    /// something arithmetic could say instead.
+    /// </summary>
+    public class Hediff_Piercing : HediffWithComps
+    {
+        public ThingDef jewelryDef;
+        public ThingDef jewelryStuff;
+        public QualityCategory jewelryQuality = QualityCategory.Normal;
+        public int jewelryCount = 1;
+
+        /// <summary>
+        /// Whether a surgery ever stamped jewelry onto this. Piercings on pawns from before this
+        /// feature existed have none, and must keep behaving exactly as the XML says rather than
+        /// being silently treated as normal-quality.
+        /// </summary>
+        private bool hasJewelry;
+
+        private HediffStage scaledStage;
+        private int scaledStageIndex = -1;
+
+        public bool HasJewelry => hasJewelry;
+
+        /// <summary>
+        /// Public fields of HediffStage, cached once. See ScaleStage for why this is reflection.
+        /// </summary>
+        private static readonly FieldInfo[] StageFields =
+            typeof(HediffStage).GetFields(BindingFlags.Public | BindingFlags.Instance);
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Defs.Look(ref jewelryDef, "jewelryDef");
+            Scribe_Defs.Look(ref jewelryStuff, "jewelryStuff");
+            Scribe_Values.Look(ref jewelryQuality, "jewelryQuality", QualityCategory.Normal);
+            Scribe_Values.Look(ref jewelryCount, "jewelryCount", 1);
+            Scribe_Values.Look(ref hasJewelry, "hasJewelry");
+        }
+
+        public void SetJewelry(ThingDef def, ThingDef stuff, QualityCategory quality, int count)
+        {
+            jewelryDef = def;
+            jewelryStuff = stuff;
+            jewelryQuality = quality;
+            jewelryCount = count;
+            hasJewelry = true;
+            InvalidateStage();
+        }
+
+        private JewelryExtension Extension => jewelryDef?.GetModExtension<JewelryExtension>();
+
+        /// <summary>
+        /// "gold dangle earlobe piercing". The site name comes from the def, so plural sites
+        /// ("nostril piercings") stay plural.
+        /// </summary>
+        public override string LabelBase
+        {
+            get
+            {
+                if (!hasJewelry)
+                {
+                    return base.LabelBase;
+                }
+
+                string fragment = Extension?.labelFragment;
+                string material = jewelryStuff?.label;
+
+                if (fragment.NullOrEmpty() && material.NullOrEmpty())
+                {
+                    return base.LabelBase;
+                }
+
+                if (fragment.NullOrEmpty())
+                {
+                    return material + " " + base.LabelBase;
+                }
+
+                if (material.NullOrEmpty())
+                {
+                    return fragment + " " + base.LabelBase;
+                }
+
+                return material + " " + fragment + " " + base.LabelBase;
+            }
+        }
+
+        /// <summary>
+        /// Quality rides in the brackets alongside the stage, so the label itself stays readable.
+        /// Normal is left out; nobody needs telling their piercing is unremarkable.
+        /// </summary>
+        public override string LabelInBrackets
+        {
+            get
+            {
+                string baseLabel = base.LabelInBrackets;
+                if (!hasJewelry || jewelryQuality == QualityCategory.Normal)
+                {
+                    return baseLabel;
+                }
+
+                string quality = jewelryQuality.GetLabel();
+                return baseLabel.NullOrEmpty() ? quality : baseLabel + ", " + quality;
+            }
+        }
+
+        /// <summary>
+        /// The stage the XML declares, with its numbers scaled by quality and jewelry type.
+        ///
+        /// Rebuilt only when the underlying stage changes, which for these hediffs is twice over
+        /// the whole healing arc.
+        /// </summary>
+        public override HediffStage CurStage
+        {
+            get
+            {
+                HediffStage declared = base.CurStage;
+                if (!hasJewelry || declared == null)
+                {
+                    return declared;
+                }
+
+                int index = CurStageIndex;
+                if (scaledStage == null || scaledStageIndex != index)
+                {
+                    scaledStage = ScaleStage(declared);
+                    scaledStageIndex = index;
+                }
+
+                return scaledStage;
+            }
+        }
+
+        private void InvalidateStage()
+        {
+            scaledStage = null;
+            scaledStageIndex = -1;
+        }
+
+        /// <summary>
+        /// Copies a stage and scales what quality and jewelry type are allowed to touch: the
+        /// site's pain, its pain relief if it has any, and its stat offsets.
+        ///
+        /// The copy is done by reflection over HediffStage's fields rather than by hand. A stage
+        /// has a lot of fields, and hand-copying the handful this mod happens to use today would
+        /// quietly zero out anything added to a hediff later, or anything Ludeon adds in a patch.
+        /// Copying everything and then overwriting two fields can't drift that way.
+        ///
+        /// statOffsets has to be rebuilt rather than shared: the list on the def is the same
+        /// object every pawn's hediff would otherwise point at, and scaling it in place would
+        /// scale it for everyone, repeatedly.
+        /// </summary>
+        private HediffStage ScaleStage(HediffStage source)
+        {
+            JewelryExtension ext = Extension;
+            bool botched = BodyModExtension.IsBotched(def);
+            float quality = QualityFactor(jewelryQuality);
+            float painQuality = botched ? 1f : PainQualityFactor(jewelryQuality);
+            float statMultiplier = (botched ? 1f : quality) * (ext?.statFactor ?? 1f);
+            float painMultiplier = (ext?.painFactor ?? 1f) * painQuality;
+
+            var stage = new HediffStage();
+            foreach (FieldInfo field in StageFields)
+            {
+                field.SetValue(stage, field.GetValue(source));
+            }
+
+            stage.painOffset = source.painOffset * painMultiplier;
+
+            if (!botched)
+            {
+                float siteFreshPain = def.stages[0].painOffset;
+                float painFloor = siteFreshPain * (ext?.painFloorFraction ?? 0f) * painQuality;
+                stage.painOffset = Mathf.Max(stage.painOffset, painFloor);
+            }
+
+            // Relief runs the other way from pain: better jewelry relieves more, so the gap
+            // below 1 is divided by the same factor that multiplies painOffset.
+            if (source.painFactor < 1f)
+            {
+                stage.painFactor = 1f - (1f - source.painFactor) / painQuality;
+            }
+
+            var offsets = new List<StatModifier>();
+
+            if (source.statOffsets != null)
+            {
+                foreach (StatModifier modifier in source.statOffsets)
+                {
+                    offsets.Add(new StatModifier
+                    {
+                        stat = modifier.stat,
+                        value = modifier.value * statMultiplier,
+                    });
+                }
+            }
+
+            // What the jewelry itself brings, on top of the site. Scaled by quality but not by
+            // statFactor: statFactor is this type amplifying the SITE, and applying it here too
+            // would count the type's own character twice.
+            if (ext?.statOffsets != null)
+            {
+                foreach (StatModifier modifier in ext.statOffsets)
+                {
+                    StatModifier existing = offsets.Find(o => o.stat == modifier.stat);
+                    if (existing != null)
+                    {
+                        existing.value += modifier.value * quality;
+                    }
+                    else
+                    {
+                        offsets.Add(new StatModifier
+                        {
+                            stat = modifier.stat,
+                            value = modifier.value * quality,
+                        });
+                    }
+                }
+            }
+
+            stage.statOffsets = offsets.Count > 0 ? offsets : null;
+
+            return stage;
+        }
+
+        /// <summary>
+        /// Quality's pull on pain, kept separate from QualityFactor and deliberately narrower: it
+        /// spans 2.1x where a stud-to-weight spans 2.2x, so the type of jewelry always has the last
+        /// word on how much a piercing hurts, and a legendary weight still bites.
+        /// </summary>
+        private static float PainQualityFactor(QualityCategory quality)
+        {
+            switch (quality)
+            {
+                case QualityCategory.Awful: return 1.5f;
+                case QualityCategory.Poor: return 1.25f;
+                case QualityCategory.Normal: return 1f;
+                case QualityCategory.Good: return 0.9f;
+                case QualityCategory.Excellent: return 0.82f;
+                case QualityCategory.Masterwork: return 0.75f;
+                case QualityCategory.Legendary: return 0.7f;
+                default: return 1f;
+            }
+        }
+
+        private static float QualityFactor(QualityCategory quality)
+        {
+            switch (quality)
+            {
+                case QualityCategory.Awful: return 0.55f;
+                case QualityCategory.Poor: return 0.8f;
+                case QualityCategory.Normal: return 1f;
+                case QualityCategory.Good: return 1.2f;
+                case QualityCategory.Excellent: return 1.45f;
+                case QualityCategory.Masterwork: return 1.8f;
+                case QualityCategory.Legendary: return 2.2f;
+                default: return 1f;
+            }
+        }
+    }
+}

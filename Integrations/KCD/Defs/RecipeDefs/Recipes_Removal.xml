@@ -1,0 +1,498 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- removesHediff takes a single def, so each site needs a clean removal and a botch removal.
+       The botch removals are slower and leave KCD_ModScar behind if the surgeon fumbles;
+       vanilla pairs Recipe_RemoveHediff with addsHediffOnFailure the same way (ReverseVasectomy). -->
+
+  <!-- ===== Clean removals ===== -->
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Tongue</defName>
+    <label>remove tongue piercing</label>
+    <description>Take out a tongue piercing.</description>
+    <jobString>Removing tongue piercing.</jobString>
+    <removesHediff>KCD_Piercing_Tongue</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s tongue piercing.</successfullyRemovedHediffMessage>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Navel</defName>
+    <label>remove navel piercing</label>
+    <description>Take out a navel piercing and let the hole close.</description>
+    <jobString>Removing navel piercing.</jobString>
+    <removesHediff>KCD_Piercing_Navel</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s navel piercing.</successfullyRemovedHediffMessage>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Corset</defName>
+    <label>remove corset piercing</label>
+    <description>Unlace and take out a corset piercing.</description>
+    <jobString>Removing corset piercing.</jobString>
+    <workAmount>500</workAmount>
+    <anesthetize>true</anesthetize>
+    <removesHediff>KCD_Piercing_Corset</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s corset piercing.</successfullyRemovedHediffMessage>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Nipple</defName>
+    <label>remove nipple piercings</label>
+    <description>Take out a pair of nipple piercings.</description>
+    <jobString>Removing nipple piercings.</jobString>
+    <removesHediff>KCD_Piercing_Nipple</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s nipple piercings.</successfullyRemovedHediffMessage>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_PA</defName>
+    <label>remove prince albert</label>
+    <description>Take out a prince albert.</description>
+    <jobString>Removing prince albert.</jobString>
+    <workAmount>300</workAmount>
+    <anesthetize>true</anesthetize>
+    <removesHediff>KCD_Piercing_PA</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s prince albert.</successfullyRemovedHediffMessage>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_VCH</defName>
+    <label>remove hood piercing</label>
+    <description>Take out a hood piercing.</description>
+    <jobString>Removing hood piercing.</jobString>
+    <workAmount>300</workAmount>
+    <anesthetize>true</anesthetize>
+    <removesHediff>KCD_Piercing_VCH</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s hood piercing.</successfullyRemovedHediffMessage>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Albertina</defName>
+    <label>remove princess albertina</label>
+    <description>Take out a princess albertina.</description>
+    <jobString>Removing princess albertina.</jobString>
+    <workAmount>300</workAmount>
+    <anesthetize>true</anesthetize>
+    <removesHediff>KCD_Piercing_Albertina</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s princess albertina.</successfullyRemovedHediffMessage>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Frenum</defName>
+    <label>remove frenum piercing</label>
+    <description>Take out a frenum piercing.</description>
+    <jobString>Removing frenum piercing.</jobString>
+    <workAmount>250</workAmount>
+    <anesthetize>true</anesthetize>
+    <removesHediff>KCD_Piercing_Frenum</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s frenum piercing.</successfullyRemovedHediffMessage>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Guiche</defName>
+    <label>remove guiche piercing</label>
+    <description>Take out a guiche piercing.</description>
+    <jobString>Removing guiche piercing.</jobString>
+    <workAmount>300</workAmount>
+    <anesthetize>true</anesthetize>
+    <removesHediff>KCD_Piercing_Guiche</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s guiche piercing.</successfullyRemovedHediffMessage>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_ClitGlans</defName>
+    <label>remove clitoral glans piercing</label>
+    <description>Take out a clitoral glans piercing.</description>
+    <jobString>Removing clitoral glans piercing.</jobString>
+    <workAmount>350</workAmount>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>4</Medicine></skillRequirements>
+    <removesHediff>KCD_Piercing_ClitGlans</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s clitoral glans piercing.</successfullyRemovedHediffMessage>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Prostate</defName>
+    <label>remove prostate piercing</label>
+    <description>Take out a prostate piercing.</description>
+    <jobString>Removing prostate piercing.</jobString>
+    <workAmount>400</workAmount>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>5</Medicine></skillRequirements>
+    <removesHediff>KCD_Piercing_Prostate</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s prostate piercing.</successfullyRemovedHediffMessage>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Lobe</defName>
+    <label>remove earlobe piercing</label>
+    <description>Take out an earlobe piercing.</description>
+    <jobString>Removing earlobe piercing.</jobString>
+    <removesHediff>KCD_Piercing_Lobe</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s earlobe piercing.</successfullyRemovedHediffMessage>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Helix</defName>
+    <label>remove helix piercing</label>
+    <description>Take out a helix piercing.</description>
+    <jobString>Removing helix piercing.</jobString>
+    <removesHediff>KCD_Piercing_Helix</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s helix piercing.</successfullyRemovedHediffMessage>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Conch</defName>
+    <label>remove conch piercing</label>
+    <description>Take out a conch piercing.</description>
+    <jobString>Removing conch piercing.</jobString>
+    <removesHediff>KCD_Piercing_Conch</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s conch piercing.</successfullyRemovedHediffMessage>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Tragus</defName>
+    <label>remove tragus piercing</label>
+    <description>Take out a tragus piercing.</description>
+    <jobString>Removing tragus piercing.</jobString>
+    <removesHediff>KCD_Piercing_Tragus</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s tragus piercing.</successfullyRemovedHediffMessage>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Daith</defName>
+    <label>remove daith piercing</label>
+    <description>Take out a daith piercing.</description>
+    <jobString>Removing daith piercing.</jobString>
+    <removesHediff>KCD_Piercing_Daith</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s daith piercing.</successfullyRemovedHediffMessage>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Rook</defName>
+    <label>remove rook piercing</label>
+    <description>Take out a rook piercing.</description>
+    <jobString>Removing rook piercing.</jobString>
+    <removesHediff>KCD_Piercing_Rook</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s rook piercing.</successfullyRemovedHediffMessage>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Nostril</defName>
+    <label>remove nostril piercings</label>
+    <description>Take out both nostril piercings.</description>
+    <jobString>Removing nostril piercings.</jobString>
+    <removesHediff>KCD_Piercing_Nostril</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s nostril piercings.</successfullyRemovedHediffMessage>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Septum</defName>
+    <label>remove septum piercing</label>
+    <description>Take out a septum piercing.</description>
+    <jobString>Removing septum piercing.</jobString>
+    <removesHediff>KCD_Piercing_Septum</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s septum piercing.</successfullyRemovedHediffMessage>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Labret</defName>
+    <label>remove labret piercing</label>
+    <description>Take out a labret piercing.</description>
+    <jobString>Removing labret piercing.</jobString>
+    <removesHediff>KCD_Piercing_Labret</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s labret piercing.</successfullyRemovedHediffMessage>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Philtrum</defName>
+    <label>remove philtrum piercing</label>
+    <description>Take out a philtrum piercing.</description>
+    <jobString>Removing philtrum piercing.</jobString>
+    <removesHediff>KCD_Piercing_Philtrum</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s philtrum piercing.</successfullyRemovedHediffMessage>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_SnakeBites</defName>
+    <label>remove snake bites</label>
+    <description>Take out both snake bites.</description>
+    <jobString>Removing snake bites.</jobString>
+    <removesHediff>KCD_Piercing_SnakeBites</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s snake bites.</successfullyRemovedHediffMessage>
+  </RecipeDef>
+
+  <!-- ===== Botch removals: slower, and scarring if fumbled ===== -->
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Tongue_Botched</defName>
+    <label>remove botched tongue piercing</label>
+    <description>Cut out a badly placed tongue piercing. The slur may not come back either way.</description>
+    <jobString>Removing botched tongue piercing.</jobString>
+    <workAmount>500</workAmount>
+    <skillRequirements><Medicine>4</Medicine></skillRequirements>
+    <removesHediff>KCD_Piercing_Tongue_Botched</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has cleanly removed {1}'s botched tongue piercing.</successfullyRemovedHediffMessage>
+    <addsHediffOnFailure>KCD_ModScar</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Navel_Botched</defName>
+    <label>remove botched navel piercing</label>
+    <description>Cut out a rejected navel piercing. Done poorly, this leaves a permanent scar.</description>
+    <jobString>Removing botched navel piercing.</jobString>
+    <workAmount>400</workAmount>
+    <removesHediff>KCD_Piercing_Navel_Botched</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has cleanly removed {1}'s botched navel piercing.</successfullyRemovedHediffMessage>
+    <addsHediffOnFailure>KCD_ModScar</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Corset_Botched</defName>
+    <label>remove botched corset piercing</label>
+    <description>Cut out a rejecting corset piercing before the skin gives way entirely. Done poorly, this leaves permanent scarring.</description>
+    <jobString>Removing botched corset piercing.</jobString>
+    <workAmount>900</workAmount>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>5</Medicine></skillRequirements>
+    <removesHediff>KCD_Piercing_Corset_Botched</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has cleanly removed {1}'s botched corset piercing.</successfullyRemovedHediffMessage>
+    <addsHediffOnFailure>KCD_ModScar</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Nipple_Botched</defName>
+    <label>remove botched nipple piercings</label>
+    <description>Cut out a badly placed pair of nipple piercings. Done poorly, this leaves permanent scarring.</description>
+    <jobString>Removing botched nipple piercings.</jobString>
+    <workAmount>600</workAmount>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>4</Medicine></skillRequirements>
+    <removesHediff>KCD_Piercing_Nipple_Botched</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has cleanly removed {1}'s botched nipple piercings.</successfullyRemovedHediffMessage>
+    <addsHediffOnFailure>KCD_ModScar</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_PA_Botched</defName>
+    <label>remove botched prince albert</label>
+    <description>Cut out a botched prince albert. The nerve damage is already done; this only stops it getting worse.</description>
+    <jobString>Removing botched prince albert.</jobString>
+    <workAmount>800</workAmount>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>6</Medicine></skillRequirements>
+    <removesHediff>KCD_Piercing_PA_Botched</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s botched prince albert.</successfullyRemovedHediffMessage>
+    <addsHediffOnFailure>KCD_ModScar</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_VCH_Botched</defName>
+    <label>remove botched hood piercing</label>
+    <description>Cut out a botched hood piercing. The nerve damage is already done; this only stops it getting worse.</description>
+    <jobString>Removing botched hood piercing.</jobString>
+    <workAmount>800</workAmount>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>6</Medicine></skillRequirements>
+    <removesHediff>KCD_Piercing_VCH_Botched</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s botched hood piercing.</successfullyRemovedHediffMessage>
+    <addsHediffOnFailure>KCD_ModScar</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Albertina_Botched</defName>
+    <label>remove botched princess albertina</label>
+    <description>Cut out a botched princess albertina. The damage is done; this only stops it getting worse.</description>
+    <jobString>Removing botched princess albertina.</jobString>
+    <workAmount>800</workAmount>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>6</Medicine></skillRequirements>
+    <removesHediff>KCD_Piercing_Albertina_Botched</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s botched princess albertina.</successfullyRemovedHediffMessage>
+    <addsHediffOnFailure>KCD_ModScar</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Frenum_Botched</defName>
+    <label>remove botched frenum piercing</label>
+    <description>Cut out a rejected frenum piercing. Done poorly, this leaves a permanent scar.</description>
+    <jobString>Removing botched frenum piercing.</jobString>
+    <workAmount>500</workAmount>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>4</Medicine></skillRequirements>
+    <removesHediff>KCD_Piercing_Frenum_Botched</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s botched frenum piercing.</successfullyRemovedHediffMessage>
+    <addsHediffOnFailure>KCD_ModScar</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Guiche_Botched</defName>
+    <label>remove botched guiche piercing</label>
+    <description>Cut out a botched guiche piercing. Done poorly, this leaves a permanent scar.</description>
+    <jobString>Removing botched guiche piercing.</jobString>
+    <workAmount>700</workAmount>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>5</Medicine></skillRequirements>
+    <removesHediff>KCD_Piercing_Guiche_Botched</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s botched guiche piercing.</successfullyRemovedHediffMessage>
+    <addsHediffOnFailure>KCD_ModScar</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_ClitGlans_Botched</defName>
+    <label>remove botched clitoral glans piercing</label>
+    <description>Cut out a botched clitoral glans piercing. The nerve is already severed; nothing here restores it.</description>
+    <jobString>Removing botched clitoral glans piercing.</jobString>
+    <workAmount>900</workAmount>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>8</Medicine></skillRequirements>
+    <removesHediff>KCD_Piercing_ClitGlans_Botched</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s botched clitoral glans piercing.</successfullyRemovedHediffMessage>
+    <addsHediffOnFailure>KCD_ModScar</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Prostate_Botched</defName>
+    <label>remove botched prostate piercing</label>
+    <description>Cut out a botched prostate piercing. The damage is done; this only stops it getting worse.</description>
+    <jobString>Removing botched prostate piercing.</jobString>
+    <workAmount>900</workAmount>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>7</Medicine></skillRequirements>
+    <removesHediff>KCD_Piercing_Prostate_Botched</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed {1}'s botched prostate piercing.</successfullyRemovedHediffMessage>
+    <addsHediffOnFailure>KCD_ModScar</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Lobe_Botched</defName>
+    <label>remove botched earlobe piercing</label>
+    <description>Cut out a botched earlobe piercing. Done poorly, this leaves a permanent scar.</description>
+    <jobString>Removing botched earlobe piercing.</jobString>
+    <workAmount>400</workAmount>
+    <removesHediff>KCD_Piercing_Lobe_Botched</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has cleanly removed {1}'s botched earlobe piercing.</successfullyRemovedHediffMessage>
+    <addsHediffOnFailure>KCD_ModScar</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Helix_Botched</defName>
+    <label>remove botched helix piercing</label>
+    <description>Cut out a botched helix piercing. Done poorly, this leaves a permanent scar.</description>
+    <jobString>Removing botched helix piercing.</jobString>
+    <workAmount>500</workAmount>
+    <skillRequirements><Medicine>3</Medicine></skillRequirements>
+    <removesHediff>KCD_Piercing_Helix_Botched</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has cleanly removed {1}'s botched helix piercing.</successfullyRemovedHediffMessage>
+    <addsHediffOnFailure>KCD_ModScar</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Conch_Botched</defName>
+    <label>remove botched conch piercing</label>
+    <description>Cut out a botched conch piercing. Done poorly, this leaves a permanent scar.</description>
+    <jobString>Removing botched conch piercing.</jobString>
+    <workAmount>550</workAmount>
+    <skillRequirements><Medicine>4</Medicine></skillRequirements>
+    <removesHediff>KCD_Piercing_Conch_Botched</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has cleanly removed {1}'s botched conch piercing.</successfullyRemovedHediffMessage>
+    <addsHediffOnFailure>KCD_ModScar</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Tragus_Botched</defName>
+    <label>remove botched tragus piercing</label>
+    <description>Cut out a botched tragus piercing. Done poorly, this leaves a permanent scar.</description>
+    <jobString>Removing botched tragus piercing.</jobString>
+    <workAmount>500</workAmount>
+    <skillRequirements><Medicine>4</Medicine></skillRequirements>
+    <removesHediff>KCD_Piercing_Tragus_Botched</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has cleanly removed {1}'s botched tragus piercing.</successfullyRemovedHediffMessage>
+    <addsHediffOnFailure>KCD_ModScar</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Daith_Botched</defName>
+    <label>remove botched daith piercing</label>
+    <description>Cut out a botched daith piercing. Done poorly, this leaves a permanent scar.</description>
+    <jobString>Removing botched daith piercing.</jobString>
+    <workAmount>550</workAmount>
+    <skillRequirements><Medicine>5</Medicine></skillRequirements>
+    <removesHediff>KCD_Piercing_Daith_Botched</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has cleanly removed {1}'s botched daith piercing.</successfullyRemovedHediffMessage>
+    <addsHediffOnFailure>KCD_ModScar</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Rook_Botched</defName>
+    <label>remove botched rook piercing</label>
+    <description>Cut out a botched rook piercing. Done poorly, this leaves a permanent scar.</description>
+    <jobString>Removing botched rook piercing.</jobString>
+    <workAmount>550</workAmount>
+    <skillRequirements><Medicine>5</Medicine></skillRequirements>
+    <removesHediff>KCD_Piercing_Rook_Botched</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has cleanly removed {1}'s botched rook piercing.</successfullyRemovedHediffMessage>
+    <addsHediffOnFailure>KCD_ModScar</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Nostril_Botched</defName>
+    <label>remove botched nostril piercings</label>
+    <description>Cut out both botched nostril piercings. Done poorly, this leaves a permanent scar.</description>
+    <jobString>Removing botched nostril piercings.</jobString>
+    <workAmount>450</workAmount>
+    <removesHediff>KCD_Piercing_Nostril_Botched</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has cleanly removed {1}'s botched nostril piercings.</successfullyRemovedHediffMessage>
+    <addsHediffOnFailure>KCD_ModScar</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Septum_Botched</defName>
+    <label>remove botched septum piercing</label>
+    <description>Cut out a botched septum piercing. Done poorly, this leaves a permanent scar.</description>
+    <jobString>Removing botched septum piercing.</jobString>
+    <workAmount>500</workAmount>
+    <skillRequirements><Medicine>4</Medicine></skillRequirements>
+    <removesHediff>KCD_Piercing_Septum_Botched</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has cleanly removed {1}'s botched septum piercing.</successfullyRemovedHediffMessage>
+    <addsHediffOnFailure>KCD_ModScar</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Labret_Botched</defName>
+    <label>remove botched labret piercing</label>
+    <description>Cut out a botched labret piercing. Done poorly, this leaves a permanent scar.</description>
+    <jobString>Removing botched labret piercing.</jobString>
+    <workAmount>500</workAmount>
+    <skillRequirements><Medicine>3</Medicine></skillRequirements>
+    <removesHediff>KCD_Piercing_Labret_Botched</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has cleanly removed {1}'s botched labret piercing.</successfullyRemovedHediffMessage>
+    <addsHediffOnFailure>KCD_ModScar</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_Philtrum_Botched</defName>
+    <label>remove botched philtrum piercing</label>
+    <description>Cut out a botched philtrum piercing. Done poorly, this leaves a permanent scar.</description>
+    <jobString>Removing botched philtrum piercing.</jobString>
+    <workAmount>500</workAmount>
+    <skillRequirements><Medicine>3</Medicine></skillRequirements>
+    <removesHediff>KCD_Piercing_Philtrum_Botched</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has cleanly removed {1}'s botched philtrum piercing.</successfullyRemovedHediffMessage>
+    <addsHediffOnFailure>KCD_ModScar</addsHediffOnFailure>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_CosmeticRemovalBase">
+    <defName>KCD_Remove_Piercing_SnakeBites_Botched</defName>
+    <label>remove botched snake bites</label>
+    <description>Cut out both botched snake bites. Done poorly, this leaves a permanent scar.</description>
+    <jobString>Removing botched snake bites.</jobString>
+    <workAmount>600</workAmount>
+    <skillRequirements><Medicine>4</Medicine></skillRequirements>
+    <removesHediff>KCD_Piercing_SnakeBites_Botched</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has cleanly removed {1}'s botched snake bites.</successfullyRemovedHediffMessage>
+    <addsHediffOnFailure>KCD_ModScar</addsHediffOnFailure>
+  </RecipeDef>
+
+</Defs>

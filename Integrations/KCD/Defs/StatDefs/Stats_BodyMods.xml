@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- How much this mod's body modifications suppress the person wearing them.
+
+       This exists because vanilla's SlaveSuppressionOffset cannot be used from a hediff. That stat
+       is a property of an ITEM: its only consumer reads it off worn apparel and the equipped
+       weapon, so a value placed on a pawn by a hediff is computed and then read by nobody. This
+       stat is the same idea addressed to the pawn instead, and StatPart_BodyModSuppression carries
+       it back to SlaveSuppressionFallRate.
+
+       Deliberately a mod-owned stat rather than reusing vanilla's. The pawn's own
+       SlaveSuppressionOffset value is a shared bus that traits, genes, precepts and other mods all
+       add into; a StatPart that subtracted the whole thing would be crediting all of it to
+       piercings. Nothing but this mod writes here, so the reading is unambiguous.
+
+       Named for body modifications rather than piercings on purpose: tattoos and other surgeries
+       are planned, and they should feed this same stat rather than each adding a parallel one.
+
+       Not player-facing. It carries no meaning on its own and is never shown; what the player sees
+       is the line StatPart_BodyModSuppression adds to the suppression fall rate. -->
+  <StatDef>
+    <defName>KCD_BodyModSuppression</defName>
+    <label>slave suppression offset</label>
+    <description>How much this person's piercings, tattoos and similar work suppress them, before it is applied to their suppression fall rate.</description>
+    <category>Basics</category>
+    <defaultBaseValue>0</defaultBaseValue>
+    <hideAtValue>0</hideAtValue>
+    <toStringStyle>PercentZero</toStringStyle>
+    <showOnPawns>false</showOnPawns>
+    <showOnAnimals>false</showOnAnimals>
+    <showOnMechanoids>false</showOnMechanoids>
+    <showIfUndefined>false</showIfUndefined>
+    <!-- The shared ceiling on body modification, worth one Ideology slave collar. It lives here
+         rather than on the consumer so every source competes for the same budget.
+
+         This entry is also what keeps the stat out of vanilla's permanent per-Thing stat cache:
+         StatDef.IsImmutable returns false as soon as a stat has parts. Do not replace it with
+         maxValue, which clamps the same number but would let the caching return. The full
+         explanation is on StatPart_BodyModSuppressionCap. -->
+    <parts>
+      <li Class="KCDsPiercings.StatPart_BodyModSuppressionCap">
+        <maxOffset>0.15</maxOffset>
+      </li>
+    </parts>
+  </StatDef>
+
+</Defs>

@@ -1,0 +1,749 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Nymphomaniac voices for the bespoke (site, jewelry) reactions in Thoughts_Bespoke.xml.
+
+       Each inherits its trait gate from KCD_NymphoThoughtBase, which also nullifies on Masochist,
+       and replaces the nympho's per-site thought while the named jewelry is worn. The default
+       bespoke reaction is already nullified for Nymphomaniac, so the pawn ends up with exactly one
+       bespoke voice.
+
+       A nympho voice must never exist for a pair that lacks a masochist one: a masochist-nympho
+       would have both nullified and the site thought replaced, and be left with nothing. -->
+
+  <!-- ===== Septum ===== -->
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Septum_Leash_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Septum</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh septum leash ring</label><description>A ring through my nose, right at kissing height. Somebody is going to hook a finger in it and I'll follow it anywhere.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>healing septum leash ring</label><description>Healed enough to pull on. I keep turning my face into people's hands to see who takes the hint.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>septum leash ring</label><description>Lead me by the nose. I'll go anywhere. You know where I want to end up.</description><baseMoodEffect>5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+  <!-- ===== Tongue ===== -->
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Tongue_Weighted_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Tongue</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh tongue weight</label><description>My tongue is too swollen to talk and too heavy to lift. Good thing there are other things to do with a mouth.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing tongue weight</label><description>I can eat again. Slowly, messily, and everyone at the table keeps losing their place mid-sentence.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>tongue weight</label><description>I drool, I slur, and my tongue hangs out a little no matter what I do. Use it.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Tongue_Leash_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Tongue</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh tongue leash ring</label><description>A ring through my tongue, big enough to hook. I can't talk, but I can still open my mouth.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>healing tongue leash ring</label><description>The swelling's down. Put a finger through the ring and see how agreeable I get.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>tongue leash ring</label><description>Hook it and I follow, mouth first. That's usually where this was heading anyway.</description><baseMoodEffect>5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== VCH ===== -->
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_VCH_Dangle_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_VCH</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_VCH_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh hood dangle</label><description>It hurts and I don't care. It's swinging exactly where I want a mouth.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing hood dangle</label><description>It brushes my clit with every step. I've stopped bothering to hide what that does to me.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>hood dangle</label><description>A charm that teases me every step of the day. I go to bed soaked and wake up wanting more.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_VCH_Bell_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_VCH</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_VCH_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh hood bell</label><description>It rings when I walk and I'm already wet from the sound.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing hood bell</label><description>The music it makes when I masturbate... Everyone knows when I'm turned on.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>hood bell</label><description>A bell between my legs that tells the room exactly what I need.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_VCH_Weighted_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_VCH</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_VCH_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh hood weight</label><description>It hurts, but it's pulling on my clit all day, and that is all I can think about.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing hood weight</label><description>The pain has turned into a slow tug that keeps me on the edge from dawn to dusk.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>hood weight</label><description>A weight on my clit that never stops pulling. I've never been this wet this often. I need to be used.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_VCH_Leash_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_VCH</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_VCH_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh hood leash ring</label><description>They fitted a handle to my hood. Honestly, the leash is overkill - you could have just asked.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>healing hood leash ring</label><description>Healed enough to tug on. Test it for me. I need to know how hard is too hard.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>hood leash ring</label><description>Clip something on and I stop having to decide where I'm going. Oh the this alley? Well I can't say no...</description><baseMoodEffect>5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== Frenum ===== -->
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Frenum_Dangle_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Frenum</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_Frenum_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh frenum dangle</label><description>It hurts and I'm hard anyway. I keep thinking about what it'll feel like inside someone.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing frenum dangle</label><description>It taps against me when I walk and I'm hard by the third step.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>frenum dangle</label><description>It swings and drags and I want it rubbing against someone's insides all day.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Frenum_Bell_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Frenum</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_Frenum_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh frenum bell</label><description>A bell on my cock, and it's already ringing because I'm already hard.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing frenum bell</label><description>It tells everyone when I get hard. I get hard whenever anyone looks at me.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>frenum bell</label><description>A bell that announces every erection to the room. I have a lot to announce. Someone come deal with it.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Frenum_Weighted_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Frenum</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_Frenum_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh frenum weight</label><description>It hurts, and it's pulling on my cock all day, and I'm hard through all of it.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing frenum weight</label><description>The pain is turning into a steady drag that keeps me on the edge all day.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>frenum weight</label><description>A weight on my cock that never stops pulling. I'm hard from waking to sleeping. I need to be inside someone.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Frenum_Leash_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Frenum</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_Frenum_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh frenum leash ring</label><description>A ring under my cock, sized for a lead. I've already picked out who I want holding it.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>healing frenum leash ring</label><description>Healed enough to take tension. I've been practicing maintaining the right amount while I walk.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>frenum leash ring</label><description>One tug and I'm going wherever you are. Bring friends, I don't mind.</description><baseMoodEffect>5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== Guiche ===== -->
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Guiche_Dangle_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Guiche</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_Guiche_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh guiche dangle</label><description>It hurts and I don't care. It's swinging right where I want a tongue.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing guiche dangle</label><description>It brushes the seam between my legs when I walk. It gives me goosebumps.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>guiche dangle</label><description>A charm that teases me with every step. I spend the day desperate to be taken from behind.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Guiche_Bell_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Guiche</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_Guiche_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh guiche bell</label><description>A bell between my legs and I'm already leaking from the sound.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing guiche bell</label><description>Everyone can hear when I shake my ass.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>guiche bell</label><description>A bell between my thighs that tells the room I'm ready. Someone always answers.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Guiche_Weighted_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Guiche</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_Guiche_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh guiche weight</label><description>It hurts, but it's pulling between my legs all day, and I can't think of anything else.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing guiche weight</label><description>I'm on edge all the time. Someone give me release.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>guiche weight</label><description>A weight between my legs that never stops pulling. As if I wasn't desperate enough.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Guiche_Leash_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Guiche</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_Guiche_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh guiche leash ring</label><description>A thick ring between my legs. My asshole tingles and pulses just thinking what you could do with it.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>healing guiche leash ring</label><description>I started wearing the leash all the time. I'm ready, just pull me onto you.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>guiche leash ring</label><description>Reel me in. I'll do the rest. I always do.</description><baseMoodEffect>5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== ClitGlans ===== -->
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_ClitGlans_Dangle_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_ClitGlans</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_ClitGlans_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh clit dangle</label><description>It's agony, and it's swinging from my clit, and I don't want it to stop.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing clit dangle</label><description>It teases my clit with the slightest movement and I cum on the way to breakfast.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>clit dangle</label><description>A charm on my clit that teases me constantly. I am always wet. I am always ready.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_ClitGlans_Bell_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_ClitGlans</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_ClitGlans_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh clit bell</label><description>A bell through my clit, and I'm already wet from the first ring.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing clit bell</label><description>Everyone hears when I shudder.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>clit bell</label><description>A bell on my clit. Don't you want to ring it?</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_ClitGlans_Weighted_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_ClitGlans</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_ClitGlans_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh clit weight</label><description>My nerves are on fire!</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing clit weight</label><description>The pain gave way to a constant tingling flame. I can't focus.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>clit weight</label><description>I cum so often I can barely tell when one wave ends and another starts.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_ClitGlans_Leash_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_ClitGlans</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_ClitGlans_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh clit leash ring</label><description>A handle on my clit. I would scream if you pull it, but I might want that.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>healing clit leash ring</label><description>It's settled in. I keep imagining someone pulling me down onto them, and I nearly cum.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>clit leash ring</label><description>Just fucking use me! Pull my breath away and fuck me!</description><baseMoodEffect>5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== Navel ===== -->
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Navel_Leash_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Navel</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh navel leash ring</label><description>A handle on my belly, right where a hand lands when it pulls somebody close. I've started standing nearer to people.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>healing navel leash ring</label><description>Healed enough to take a tug. I've been wearing the lead loose so it's easy to grab.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>navel leash ring</label><description>Reel me in by the navel and the rest of me arrives eager. Go on, try it.</description><baseMoodEffect>5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Navel_Wand_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Navel</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Wand</jewelry>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh navel wand</label><description>A rod pushed into my navel, pressing on something with every breath. Wrong hole entirely, and I'm still squirming.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>healing navel wand</label><description>The burn has turned into a slow press that will not let me settle. I can't sit through a whole meal.</description><baseMoodEffect>4</baseMoodEffect></li>
+      <li><label>navel wand</label><description>Something working away inside my belly all day and going nowhere. A weird, uncomfortable flavor of horny.</description><baseMoodEffect>6</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Navel_Plug_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Navel</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Plug</jewelry>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh navel plug</label><description>A plug seated in my navel, holding it open. Wrong hole, right idea.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>healing navel plug</label><description>The stretch has settled and I'm due to go up a size. I get so worked up on swap day.</description><baseMoodEffect>4</baseMoodEffect></li>
+      <li><label>navel plug</label><description>My navel kept open and waiting. What else could we train into a fuck hole?</description><baseMoodEffect>6</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== Nipple ===== -->
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Dangle_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Nipple</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_Nipple_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh nipple dangles</label><description>They hurt, but I bet your tongue would help.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing nipple dangles</label><description>They tickle when I move around.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>nipple dangles</label><description>Two tassels that tease my nipples all day. Hard to keep my hands off them now.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Bell_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Nipple</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_Nipple_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh nipple bells</label><description>Bells on my nipples, almost ready to sing.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing nipple bells</label><description>They're so fun to jiggle now, don't you think?</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>nipple bells</label><description>I want to hear the music they make while you fuck me.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Weighted_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Nipple</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_Nipple_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh nipple weights</label><description>They hurt, like a lover's bite, every minute of the day.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing nipple weights</label><description>The pain is turning into a steady glow that keeps my nipples swollen all the time.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>nipple weights</label><description>Weights on my nipples that never stop pulling. Your hands would feel so nice on them.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Leash_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Nipple</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_Nipple_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh nipple leash rings</label><description>There's a chain strung between my tits now, just asking to be grabbed. Whoever does can have whatever they want from me.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>healing nipple leash rings</label><description>They've settled. You can pull them if you'd like. I'd like that.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>nipple leash rings</label><description>Want to lead me somewhere? I'll follow. Perhaps that alley?</description><baseMoodEffect>5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Wand_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Nipple</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Wand</jewelry>
+        <replaces>KCD_Thought_Piercing_Nipple_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh nipple wands</label><description>Rods inside my nipples, burning, almost too much to enjoy.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>healing nipple wands</label><description>The burn has turned into a pleasant hum. Still too sore to really play with.</description><baseMoodEffect>4</baseMoodEffect></li>
+      <li><label>nipple wands</label><description>Rods pushed deep into both nipples, held in place with rings. I'm leaking and I need to be sucked.</description><baseMoodEffect>6</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Plug_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Nipple</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Plug</jewelry>
+        <replaces>KCD_Thought_Piercing_Nipple_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh nipple plugs</label><description>Plugs squeezed into my nipples. Already buzzing with anticipation.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>healing nipple plugs</label><description>The stretch has settled. I go up a size and I'm wet for a week.</description><baseMoodEffect>4</baseMoodEffect></li>
+      <li><label>nipple plugs</label><description>Both nipples stretched open and always hard. Pull the plugs out and fuck them. Please.</description><baseMoodEffect>6</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== PA ===== -->
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Dangle_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_PA</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_PA_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh prince albert dangle</label><description>It burns but I'm hard anyway. I can't wait to try it out.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing prince albert dangle</label><description>Just when I thought I'd forgotten, it taps my leg and I'm awake again.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>prince albert dangle</label><description>A pendant dangling from my cock. I want it to rub against someone's insides.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Bell_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_PA</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_PA_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh prince albert bell</label><description>A bell on my cock, already ringing because I'm already hard.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing prince albert bell</label><description>It tells everyone when I get hard. I told them anyway, but it tells them too.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>prince albert bell</label><description>Is it bothering you? You'll just have to muffle the bell with something.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Weighted_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_PA</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_PA_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh prince albert weight</label><description>A weight hung on a fresh hole. Hurts so much I can barely keep it up.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing prince albert weight</label><description>The pain is dulling finally. I can have some fun now.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>prince albert weight</label><description>A weight hung from the tip of my cock, insisting that I stay hard. I need to be inside someone.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Leash_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_PA</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_PA_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh prince albert leash ring</label><description>A handle on my cock. You know, I already would have fucked you.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>healing prince albert leash ring</label><description>It's only just healed enough to pull, and I'm already in love.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>prince albert leash ring</label><description>Lead me wherever you want. I'll fuck anything. I'm yours.</description><baseMoodEffect>5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Wand_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_PA</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Wand</jewelry>
+        <replaces>KCD_Thought_Piercing_PA_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh prince albert wand</label><description>God, fuck, shit, that hurts so fucking much!</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>healing prince albert wand</label><description>The burn has turned into a squirm that keeps me leaking all day.</description><baseMoodEffect>4</baseMoodEffect></li>
+      <li><label>prince albert wand</label><description>A rod held inside my cock by a ring. My cock is always throbbing, and my head is always light.</description><baseMoodEffect>6</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Plug_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_PA</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Plug</jewelry>
+        <replaces>KCD_Thought_Piercing_PA_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh prince albert plug</label><description>Aaauuughfuuuckkk!</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>healing prince albert plug</label><description>I make a mess whenever I slide the plug out to go up a size.</description><baseMoodEffect>4</baseMoodEffect></li>
+      <li><label>prince albert plug</label><description>My cock is stretched open and always hard. Pull the long thick plug out and use it. You know how.</description><baseMoodEffect>6</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== Albertina ===== -->
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Dangle_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Albertina</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <replaces>KCD_Thought_Piercing_Albertina_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh princess albertina dangle</label><description>It hurts but I'm wet anyway. Kiss it better?</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing princess albertina dangle</label><description>It twists and pulls and I'm dripping by the time I'm dressed.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>princess albertina dangle</label><description>A charm swinging from inside me. I'm always dripping with god knows what.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Bell_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Albertina</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <replaces>KCD_Thought_Piercing_Albertina_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh princess albertina bell</label><description>A bell inside me. I wish I could hear it better, considering the pain this cost.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing princess albertina bell</label><description>I squirted everywhere last time I slicked off. What a mess.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>princess albertina bell</label><description>You hear it best when I wiggle my hips.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Weighted_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Albertina</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_Albertina_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh princess albertina weight</label><description>My urethra burns from the needle and the weight. I can already tell it will be worth it.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing princess albertina weight</label><description>The burn is fading and it's starting to get fun.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>princess albertina weight</label><description>I can't stop clenching. I bet my pussy would feel incredible right now.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Leash_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Albertina</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_Albertina_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh princess albertina leash ring</label><description>A heavy leash fitted to my cunt. Fuck, I felt that pull deep inside.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>healing princess albertina leash ring</label><description>It's healthy enough to pull, but I'll definitely piss myself if you do.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>princess albertina leash ring</label><description>Just fucking pull me onto your cock, I won't fight it.</description><baseMoodEffect>5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Wand_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Albertina</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Wand</jewelry>
+        <replaces>KCD_Thought_Piercing_Albertina_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh princess albertina wand</label><description>Ow ow ow, people like this?</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>healing princess albertina wand</label><description>Now that it's calmed down, it's fun to rock back and forth and feel it digging around.</description><baseMoodEffect>4</baseMoodEffect></li>
+      <li><label>princess albertina wand</label><description>A rod held deep inside my urethra by a stud in my cunt. My lips are always swollen and wet.</description><baseMoodEffect>6</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Plug_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Albertina</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Plug</jewelry>
+        <replaces>KCD_Thought_Piercing_Albertina_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh princess albertina plug</label><description>Holy god it burns! Stop!</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>healing princess albertina plug</label><description>I make such a mess whenever I slide the plug out to go up a size.</description><baseMoodEffect>4</baseMoodEffect></li>
+      <li><label>princess albertina plug</label><description>Stretched open and always ready. Pull the plug and use me. Please.</description><baseMoodEffect>6</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== Prostate ===== -->
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Prostate_Weighted_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Prostate</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <replaces>KCD_Thought_Piercing_Prostate_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh prostate weight</label><description>It hurts somewhere deep. I'm throbbing and leaking already.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing prostate weight</label><description>The sharp pain dulled and now there's a constant pressure on exactly the right place. I can't stand up without shivering sometimes.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>prostate weight</label><description>A weight pulling on my prostate all day. I'm always dripping. Someone fuck it deeper.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Prostate_Leash_Nympho</defName>
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <hediff>KCD_Piercing_Prostate</hediff>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <replaces>KCD_Thought_Piercing_Prostate_Nympho</replaces>
+      </li>
+    </modExtensions>
+    <stages>
+      <li><label>fresh prostate leash ring</label><description>A ring anchored inside me with a chain lewdly hanging out my asshole. I hope it's as fun as it sounds.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>healing prostate leash ring</label><description>I feel the chain swing and I need someone to pull it.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>prostate leash ring</label><description>A few links of chain hang out of my asshole. Pull it to make my knees give out and my cock leak.</description><baseMoodEffect>5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

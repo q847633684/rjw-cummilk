@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- SurgeryFlesh supplies the surgery sound, effect, work speed stat and skill learn rate.
+       We override surgeryOutcomeEffect so failures botch the job instead of maiming the patient.
+
+       surgerySuccessChanceFactor is a MULTIPLIER, not a percentage. Vanilla values run 0.7-2.0. -->
+  <RecipeDef Abstract="True" Name="KCD_CosmeticSurgeryBase" ParentName="SurgeryFlesh">
+    <!-- Every install runs through our worker rather than Recipe_InstallImplant directly:
+         it copies the material and quality of the consumed jewelry onto the hediff, and
+         on the six genital recipes it also gates the bill on the pawn's anatomy. -->
+    <workerClass>KCDsPiercings.Recipe_CosmeticSurgery</workerClass>
+    <dontShowIfAnyIngredientMissing>true</dontShowIfAnyIngredientMissing>
+    <workSkill>Medicine</workSkill>
+    <workSkillLearnFactor>0.5</workSkillLearnFactor>
+    <anesthetize>false</anesthetize>
+    <isViolation>true</isViolation>
+    <surgerySuccessChanceFactor>1.5</surgerySuccessChanceFactor>
+    <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+    <surgeryOutcomeEffect>KCD_CosmeticOutcome</surgeryOutcomeEffect>
+    <skillRequirements>
+      <Medicine>2</Medicine>
+    </skillRequirements>
+    <recipeUsers>
+      <li>Human</li>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+    </recipeUsers>
+    <!-- No ingredients here on purpose. A site's jewelry classes are the ONE thing that varies
+         between piercings, so each of the five site bases below declares the whole ingredient
+         list itself.
+
+         The tempting alternative - declare the jewelry entry here and let each site append its
+         extra classes - is quietly wrong. Def inheritance appends whole <li> entries, so a child
+         adding a second jewelry entry would demand one Universal piece AND one Hanging piece,
+         rather than one piece drawn from either class. -->
+  </RecipeDef>
+
+  <!-- ===================== SITE CLASSES =====================
+       Five combinations of the four jewelry classes, covering every site in the mod. A site
+       chooses its parent here and inherits the right filter; nothing else needs editing.
+
+       _Hanging and _Tension cross-cut rather than nest, which is why there are five of these and
+       not four: an earlobe can carry a bell but cannot be led by, a tongue can be led by but has
+       nowhere to hang a bell, and the genital sites do both. -->
+
+  <!-- Takes a post, a ring or a draped chain, and nothing else.
+       Ear cartilage, nostrils, lips. The corset inherits from here but overrides its filter. -->
+  <RecipeDef Abstract="True" Name="KCD_PlainSiteBase" ParentName="KCD_CosmeticSurgeryBase">
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>KCD_PiercingJewelry_Universal</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>Medicine</li>
+        <li>KCD_PiercingJewelry_Universal</li>
+      </categories>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <!-- Enough room to hang something that swings, but not enough anchor to be led by.
+       Earlobes. -->
+  <RecipeDef Abstract="True" Name="KCD_HangingSiteBase" ParentName="KCD_CosmeticSurgeryBase">
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>KCD_PiercingJewelry_Universal</li>
+            <li>KCD_PiercingJewelry_Hanging</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>Medicine</li>
+        <li>KCD_PiercingJewelry_Universal</li>
+        <li>KCD_PiercingJewelry_Hanging</li>
+      </categories>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <!-- Will take a sustained pull, but has nowhere for something decorative to swing.
+       Septum, tongue, prostate. -->
+  <RecipeDef Abstract="True" Name="KCD_TensionSiteBase" ParentName="KCD_CosmeticSurgeryBase">
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>KCD_PiercingJewelry_Universal</li>
+            <li>KCD_PiercingJewelry_Tension</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>Medicine</li>
+        <li>KCD_PiercingJewelry_Universal</li>
+        <li>KCD_PiercingJewelry_Tension</li>
+      </categories>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <!-- Out in the open and solidly anchored: hangs and pulls both.
+       Clitoral hood, clitoral glans, frenum, guiche. -->
+  <RecipeDef Abstract="True" Name="KCD_ExternalSiteBase" ParentName="KCD_CosmeticSurgeryBase">
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>KCD_PiercingJewelry_Universal</li>
+            <li>KCD_PiercingJewelry_Hanging</li>
+            <li>KCD_PiercingJewelry_Tension</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>Medicine</li>
+        <li>KCD_PiercingJewelry_Universal</li>
+        <li>KCD_PiercingJewelry_Hanging</li>
+        <li>KCD_PiercingJewelry_Tension</li>
+      </categories>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <!-- Everything, plus an opening for insertive jewelry to sit in.
+       Nipples, navel, and the two urethral sites. -->
+  <RecipeDef Abstract="True" Name="KCD_OrificeSiteBase" ParentName="KCD_CosmeticSurgeryBase">
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>KCD_PiercingJewelry_Universal</li>
+            <li>KCD_PiercingJewelry_Hanging</li>
+            <li>KCD_PiercingJewelry_Tension</li>
+            <li>KCD_PiercingJewelry_Insertive</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>Medicine</li>
+        <li>KCD_PiercingJewelry_Universal</li>
+        <li>KCD_PiercingJewelry_Hanging</li>
+        <li>KCD_PiercingJewelry_Tension</li>
+        <li>KCD_PiercingJewelry_Insertive</li>
+      </categories>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <!-- Taking a modification back out. No material cost, just medicine.
+
+       Our worker hands the jewelry back on a clean removal, at the material and quality it went in with.
+       A botched removal destroys it. Now that jewelry is a crafted good rather than five steel off the pile,
+       silently eating a legendary gold dangle would read as a bug. -->
+  <RecipeDef Abstract="True" Name="KCD_CosmeticRemovalBase" ParentName="SurgeryFlesh">
+    <workerClass>KCDsPiercings.Recipe_CosmeticRemoval</workerClass>
+    <workSkill>Medicine</workSkill>
+    <workSkillLearnFactor>0.5</workSkillLearnFactor>
+    <anesthetize>false</anesthetize>
+    <isViolation>true</isViolation>
+    <surgerySuccessChanceFactor>1.5</surgerySuccessChanceFactor>
+    <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+    <!-- Without this the removal would inherit vanilla SurgeryOutcomeBase, which has a death branch. -->
+    <surgeryOutcomeEffect>KCD_CosmeticOutcome</surgeryOutcomeEffect>
+    <workAmount>200</workAmount>
+    <recipeUsers>
+      <li>Human</li>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>Medicine</li>
+      </categories>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+</Defs>

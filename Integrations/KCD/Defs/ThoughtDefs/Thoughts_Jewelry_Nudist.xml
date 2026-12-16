@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Nudist voices for the jewelry ladders in Thoughts_Jewelry.xml. Unlike the per-site nudist
+       thoughts these replace the default voice rather than stacking on it, since the default
+       ladder is about being watched and heard. Outranked by Masochist and Nymphomaniac. -->
+
+  <!-- ===== DANGLES ===== -->
+
+  <ThoughtDef ParentName="KCD_JewelryNudistThoughtBase">
+    <defName>KCD_Thought_Jewelry_Dangle_Nudist</defName>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <countThresholds><li>1</li><li>3</li><li>6</li></countThresholds>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <label>bare but for a charm</label>
+        <description>Clothes would only hide it. One more reason never to wear any.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>dressed in charms</label>
+        <description>People ask what I'm wearing and I point at the charms. That's the whole outfit.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>wearing only charms</label>
+        <description>Enough charms that I'm technically accessorized. I've been told this does not count as clothing. I disagree.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== BELLS ===== -->
+
+  <ThoughtDef ParentName="KCD_JewelryNudistThoughtBase">
+    <defName>KCD_Thought_Jewelry_Bell_Nudist</defName>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <countThresholds><li>1</li><li>2</li><li>4</li></countThresholds>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <label>unmuffled bell</label>
+        <description>No clothes to muffle it, so it rings out clear every time I move. The way bells are meant to sound.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>chiming</label>
+        <description>They chime when I walk, so everyone turns to look, and there's nothing to see but me. Perfect.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>walking wind chime</label>
+        <description>I sound like a wind chime in a breeze. Nobody can sneak up on me and I can't sneak up on anybody, but I'm naked, so there was never any sneaking to be done.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== WEIGHTS ===== -->
+
+  <ThoughtDef ParentName="KCD_JewelryNudistThoughtBase">
+    <defName>KCD_Thought_Jewelry_Weighted_Nudist</defName>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <countThresholds><li>1</li><li>3</li><li>5</li></countThresholds>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <label>swinging free</label>
+        <description>A weight hanging free, with no cloth for it to catch on. Honestly the only way to wear one.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>openly weighted</label>
+        <description>People wince when they see them hanging off me. I tell them it's fine. It's mostly fine.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>hung with weights</label>
+        <description>Clothes would just bunch up around all of these. One more argument for never wearing any, and I was already winning that argument.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== LEASH ===== -->
+
+  <ThoughtDef ParentName="KCD_JewelryNudistThoughtBase">
+    <defName>KCD_Thought_Jewelry_Leash_Nudist</defName>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <countThresholds><li>1</li></countThresholds>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <label>leash ring in plain view</label>
+        <description>Everyone can see exactly what it's for. That's fine. I've never been one for hiding things.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== BODY CHAINS ===== -->
+
+  <ThoughtDef ParentName="KCD_JewelryNudistThoughtBase">
+    <defName>KCD_Thought_Jewelry_Chain_Nudist</defName>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Chain</jewelry>
+        <countThresholds><li>1</li><li>3</li><li>5</li></countThresholds>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <label>a bare chain</label>
+        <description>A line of metal across bare skin. It catches the light better than any shirt ever could.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>draped in chains</label>
+        <description>The closest thing I own to an outfit, and it doesn't cover a thing. Ideal.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>harnessed, not dressed</label>
+        <description>A whole harness of chain threaded through my skin and not an inch of cloth. People keep calling it an outfit. It's jewelry. I'm naked.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== WANDS ===== -->
+
+  <ThoughtDef ParentName="KCD_JewelryNudistThoughtBase">
+    <defName>KCD_Thought_Jewelry_Wand_Nudist</defName>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Wand</jewelry>
+        <countThresholds><li>1</li><li>2</li><li>3</li></countThresholds>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <label>wand in plain view</label>
+        <description>Seated in me where anyone can see it. I've stopped explaining.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>wands on display</label>
+        <description>Out where anyone can watch them work. People stare, then check my face to see if I'm alright. I'm great.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>on full display</label>
+        <description>Every one of them in plain sight, doing exactly what it's for. Hiding this under clothes? What would even be the point.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== PLUGS ===== -->
+
+  <ThoughtDef ParentName="KCD_JewelryNudistThoughtBase">
+    <defName>KCD_Thought_Jewelry_Plug_Nudist</defName>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Plug</jewelry>
+        <countThresholds><li>1</li><li>2</li><li>3</li></countThresholds>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <label>plugged in plain view</label>
+        <description>Stretched open where anyone can look. It's not as if I was hiding anything before.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>stretched in view</label>
+        <description>People keep coming back for a second look, to check they saw it right. They did.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>open for viewing</label>
+        <description>Held open in several places at once, in full view. It's the least private I've ever been, which is saying something.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

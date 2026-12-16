@@ -1,0 +1,1071 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ThoughtWorker_Hediff indexes THIS def's stages by the hediff's current stage index, clamped
+       to the shorter of the two lists. Every thought below carries the full three stages so the
+       prose follows the whole healing arc; a shorter one would simply stop escalating.
+
+       Per-pawn variation uses requiredTraits / nullifyingTraits.
+       CORE reactions are mutually exclusive, resolved by a priority chain
+       (Masochist > Nymphomaniac > Ascetic > Asexual > default):
+       each core nullifies the higher-priority ones, so
+       a pawn lands on exactly one.
+       OVERLAY reactions (Nudist, Rapist) carry no nullify and stack a small thought on top.
+
+       ThoughtWorker_PiercingSite is ThoughtWorker_Hediff with one addition: it stands down when a
+       bespoke reaction has been written for the particular jewelry the pawn is wearing. Those live
+       in Thoughts_Bespoke.xml. -->
+  <ThoughtDef Abstract="True" Name="KCD_BodyModThoughtBase">
+    <workerClass>KCDsPiercings.ThoughtWorker_PiercingSite</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stackLimit>1</stackLimit>
+  </ThoughtDef>
+
+  <!-- Masochist: the pain is the point, and a healed sexual piercing is a pain source on demand.
+       Top of the priority chain, so it nullifies nothing. Bespoke per sexual piercing. -->
+  <ThoughtDef Abstract="True" Name="KCD_MasochistThoughtBase" ParentName="KCD_BodyModThoughtBase">
+    <requiredTraits><li>Masochist</li></requiredTraits>
+  </ThoughtDef>
+
+  <!-- Nymphomaniac: sexual piercings are exactly what they want. Outranked only by Masochist. -->
+  <ThoughtDef Abstract="True" Name="KCD_NymphoThoughtBase" ParentName="KCD_BodyModThoughtBase">
+    <requiredTraits><li>Nymphomaniac</li></requiredTraits>
+    <nullifyingTraits><li>Masochist</li></nullifyingTraits>
+  </ThoughtDef>
+
+  <!-- Rapist (overlay): stacks on the pawn's own reaction.
+       Keys on the partner-effect (SexAbility) of these piercings, and some authorial discretion.
+       No nullify - it is additive by design. -->
+  <ThoughtDef Abstract="True" Name="KCD_RapistThoughtBase" ParentName="KCD_BodyModThoughtBase">
+    <requiredTraits><li>Rapist</li></requiredTraits>
+  </ThoughtDef>
+
+  <!-- Nudist (overlay): stacks on the pawn's own reaction.
+       For piercings normally hidden by clothes, which a nudist gets to show off.
+       No nullify - additive by design. -->
+  <ThoughtDef Abstract="True" Name="KCD_NudistThoughtBase" ParentName="KCD_BodyModThoughtBase">
+    <requiredTraits><li>Nudist</li></requiredTraits>
+  </ThoughtDef>
+
+  <!-- Ascetic: pointless and vain adornment.
+       One shared voice for all. -->
+  <ThoughtDef Abstract="True" Name="KCD_AsceticThoughtBase" ParentName="KCD_BodyModThoughtBase">
+    <requiredTraits><li>Ascetic</li></requiredTraits>
+    <stages>
+      <li>
+        <label>fresh piercing</label>
+        <description>Vain, and it hurts. Perhaps I deserve that.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+      <li>
+        <label>healing piercing</label>
+        <description>A pointless ornament, healing slowly.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>piercing</label>
+        <description>They hung a bauble on me, and I let them.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Ascetic, sexual variant: adornment AND indulgence at once, doubly shameful.
+       Harsher than the plain ascetic reaction, and it outranks Asexual.
+       One shared voice for all. -->
+  <ThoughtDef Abstract="True" Name="KCD_AsceticSexualThoughtBase" ParentName="KCD_BodyModThoughtBase">
+    <requiredTraits><li>Ascetic</li></requiredTraits>
+    <nullifyingTraits><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <stages>
+      <li>
+        <label>indulgent piercing</label>
+        <description>Vanity is one sin; this is two at once. What was I thinking.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+      <li>
+        <label>indulgent piercing</label>
+        <description>A carnal little bauble, and it will not let me forget it is there.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+      <li>
+        <label>indulgent piercing</label>
+        <description>I let them adorn my basest part for the sake of pleasure. I am ashamed of it, and rightly.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Asexual: the sexual point of these piercings is wasted on them.
+       One shared voice for all. -->
+  <ThoughtDef Abstract="True" Name="KCD_AsexualThoughtBase" ParentName="KCD_BodyModThoughtBase">
+    <requiredTraits><li>Asexual</li></requiredTraits>
+    <nullifyingTraits><li>Ascetic</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <stages>
+      <li>
+        <label>pointless piercing</label>
+        <description>It throbs, and I keep asking myself what I expected to get out of this.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>pointless piercing</label>
+        <description>The soreness is fading. The point of it never arrives.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+      <li>
+        <label>pointless piercing</label>
+        <description>A little ornament in a place no one will appreciate. Odd choice, in hindsight.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== EARS ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Lobe</defName>
+    <hediff>KCD_Piercing_Lobe</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <stages>
+      <li><label>fresh earlobe piercing</label><description>Just the lobes. It stings, but everyone starts somewhere.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>healing earlobe piercing</label><description>Barely notice them now.</description><baseMoodEffect>0</baseMoodEffect></li>
+      <li><label>earlobe piercing</label><description>Classic for a reason.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Lobe_Botched</defName>
+    <hediff>KCD_Piercing_Lobe_Botched</hediff>
+    <stages>
+      <li><label>botched earlobe piercing</label><description>They tore the lobe going in. Clumsy work.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>badly healing earlobe piercing</label><description>It's healing into a lump.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>botched earlobe piercing</label><description>A thickened, split lobe. The one piercing nobody manages to ruin, and mine is ruined.</description><baseMoodEffect>-3</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Helix</defName>
+    <hediff>KCD_Piercing_Helix</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <stages>
+      <li><label>fresh helix piercing</label><description>The cartilage throbs in time with my heartbeat.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing helix piercing</label><description>Still tender to sleep on.</description><baseMoodEffect>-1</baseMoodEffect></li>
+      <li><label>helix piercing</label><description>A neat little row up the curve of my ear.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Helix_Botched</defName>
+    <hediff>KCD_Piercing_Helix_Botched</hediff>
+    <stages>
+      <li><label>botched helix piercing</label><description>Cartilage does not forgive, and they were rough.</description><baseMoodEffect>-6</baseMoodEffect></li>
+      <li><label>badly healing helix piercing</label><description>There is a bump forming where it is healing wrong.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>botched helix piercing</label><description>A hard keloid knot on the rim of my ear. It catches on everything.</description><baseMoodEffect>-4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Conch</defName>
+    <hediff>KCD_Piercing_Conch</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <stages>
+      <li><label>fresh conch piercing</label><description>Right through the shell of the ear. It aches deep.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing conch piercing</label><description>The deep ache is fading.</description><baseMoodEffect>-1</baseMoodEffect></li>
+      <li><label>conch piercing</label><description>A piercing set in the bowl of my ear. Striking, if I say so myself.</description><baseMoodEffect>3</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Conch_Botched</defName>
+    <hediff>KCD_Piercing_Conch_Botched</hediff>
+    <stages>
+      <li><label>botched conch piercing</label><description>They went through the thick of the cartilage at the wrong angle.</description><baseMoodEffect>-6</baseMoodEffect></li>
+      <li><label>badly healing conch piercing</label><description>It is angry and it will not settle.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>botched conch piercing</label><description>A permanent sore lump in the middle of my ear.</description><baseMoodEffect>-4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Tragus</defName>
+    <hediff>KCD_Piercing_Tragus</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <stages>
+      <li><label>fresh tragus piercing</label><description>That little nub in front of my ear was not meant for this.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing tragus piercing</label><description>Getting used to the pressure.</description><baseMoodEffect>-1</baseMoodEffect></li>
+      <li><label>tragus piercing</label><description>A tiny jewel guarding my ear canal.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Tragus_Botched</defName>
+    <hediff>KCD_Piercing_Tragus_Botched</hediff>
+    <stages>
+      <li><label>botched tragus piercing</label><description>So small, and they still managed to crush it.</description><baseMoodEffect>-6</baseMoodEffect></li>
+      <li><label>badly healing tragus piercing</label><description>Swollen and hot.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>botched tragus piercing</label><description>The tragus never healed right. It aches when I chew.</description><baseMoodEffect>-4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Daith</defName>
+    <hediff>KCD_Piercing_Daith</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <stages>
+      <li><label>fresh daith piercing</label><description>The innermost fold. Deep and mean while it is fresh.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing daith piercing</label><description>They say it helps with headaches. Jury is out.</description><baseMoodEffect>-1</baseMoodEffect></li>
+      <li><label>daith piercing</label><description>My head does feel a little clearer. Placebo, probably. I will take it.</description><baseMoodEffect>3</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Daith_Botched</defName>
+    <hediff>KCD_Piercing_Daith_Botched</hediff>
+    <stages>
+      <li><label>botched daith piercing</label><description>Buried too deep and set wrong. This was always the gamble.</description><baseMoodEffect>-7</baseMoodEffect></li>
+      <li><label>badly healing daith piercing</label><description>It sits crooked in the fold and pulses.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>botched daith piercing</label><description>Whatever it was supposed to do for my head, it does the opposite now.</description><baseMoodEffect>-4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Rook</defName>
+    <hediff>KCD_Piercing_Rook</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <stages>
+      <li><label>fresh rook piercing</label><description>The upper fold. Fiddly and sore.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing rook piercing</label><description>Settling, slowly, like all the cartilage ones.</description><baseMoodEffect>-1</baseMoodEffect></li>
+      <li><label>rook piercing</label><description>A little piercing tucked in the ridge of my ear.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Rook_Botched</defName>
+    <hediff>KCD_Piercing_Rook_Botched</hediff>
+    <stages>
+      <li><label>botched rook piercing</label><description>The fold is too thin to take it and they forced it anyway.</description><baseMoodEffect>-6</baseMoodEffect></li>
+      <li><label>badly healing rook piercing</label><description>It is rejecting at one end.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>botched rook piercing</label><description>Half grown out and crooked. I should have left it alone.</description><baseMoodEffect>-4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== NOSE ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Nostril</defName>
+    <hediff>KCD_Piercing_Nostril</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <stages>
+      <li><label>fresh nostril piercings</label><description>My nose will not stop running and my eyes keep watering.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>healing nostril piercings</label><description>Stopped watering. Mostly.</description><baseMoodEffect>0</baseMoodEffect></li>
+      <li><label>nostril piercings</label><description>A small piercing in each nostril. Suits me.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Nostril_Botched</defName>
+    <hediff>KCD_Piercing_Nostril_Botched</hediff>
+    <stages>
+      <li><label>botched nostril piercings</label><description>Both in crooked, and my whole nose throbs.</description><baseMoodEffect>-6</baseMoodEffect></li>
+      <li><label>badly healing nostril piercings</label><description>They keep weeping.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>botched nostril piercings</label><description>They sit skewed on my nose, and it is the first thing anyone notices.</description><baseMoodEffect>-3</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Septum</defName>
+    <hediff>KCD_Piercing_Septum</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <stages>
+      <li><label>fresh septum piercing</label><description>A needle right through the middle. My eyes water every time I bump it.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing septum piercing</label><description>The swelling has gone down.</description><baseMoodEffect>-1</baseMoodEffect></li>
+      <li><label>septum piercing</label><description>I can flip it up or let it hang. Something for every mood.</description><baseMoodEffect>3</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Septum_Botched</defName>
+    <hediff>KCD_Piercing_Septum_Botched</hediff>
+    <stages>
+      <li><label>botched septum piercing</label><description>They missed the sweet spot and went through cartilage.</description><baseMoodEffect>-6</baseMoodEffect></li>
+      <li><label>badly healing septum piercing</label><description>One side is angry and swollen.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>botched septum piercing</label><description>It sits at an angle no matter how I turn it, and it aches.</description><baseMoodEffect>-4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== LIP ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Labret</defName>
+    <hediff>KCD_Piercing_Labret</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <stages>
+      <li><label>fresh labret piercing</label><description>Metal below my lip. It knocks against my teeth constantly.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing labret piercing</label><description>Learning to talk around it.</description><baseMoodEffect>0</baseMoodEffect></li>
+      <li><label>labret piercing</label><description>The disc sits neat under my lip. I like the weight of it.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Labret_Botched</defName>
+    <hediff>KCD_Piercing_Labret_Botched</hediff>
+    <stages>
+      <li><label>botched labret piercing</label><description>They set it too deep and it is sinking into the lip.</description><baseMoodEffect>-6</baseMoodEffect></li>
+      <li><label>badly healing labret piercing</label><description>The back keeps pressing on my gum.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>botched labret piercing</label><description>It has worn a raw patch on my gum, and my speech went with it.</description><baseMoodEffect>-4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Philtrum</defName>
+    <hediff>KCD_Piercing_Philtrum</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <stages>
+      <li><label>fresh philtrum piercing</label><description>Right in the dip of my upper lip. Fat and sore.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing philtrum piercing</label><description>The swelling under my nose is finally going.</description><baseMoodEffect>0</baseMoodEffect></li>
+      <li><label>philtrum piercing</label><description>A single jewel above my lip. People cannot stop looking.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Philtrum_Botched</defName>
+    <hediff>KCD_Piercing_Philtrum_Botched</hediff>
+    <stages>
+      <li><label>botched philtrum piercing</label><description>Off center, and my whole upper lip is swollen.</description><baseMoodEffect>-6</baseMoodEffect></li>
+      <li><label>badly healing philtrum piercing</label><description>It is not sitting straight.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>botched philtrum piercing</label><description>It healed crooked, dead center of my face, and everyone sees it.</description><baseMoodEffect>-4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_SnakeBites</defName>
+    <hediff>KCD_Piercing_SnakeBites</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <stages>
+      <li><label>fresh snake bites</label><description>Two bloody holes, both sides. My whole lower lip is a balloon.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing snake bites</label><description>The swelling is down enough to eat again.</description><baseMoodEffect>-1</baseMoodEffect></li>
+      <li><label>snake bites</label><description>A matched pair framing my lip. Worth the misery.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_SnakeBites_Botched</defName>
+    <hediff>KCD_Piercing_SnakeBites_Botched</hediff>
+    <stages>
+      <li><label>botched snake bites</label><description>Two chances to get it wrong, and they took both.</description><baseMoodEffect>-7</baseMoodEffect></li>
+      <li><label>badly healing snake bites</label><description>One is healing fine, the other is a mess.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>botched snake bites</label><description>One rides high, one rides low, and I lisp around the pair of them.</description><baseMoodEffect>-4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== TONGUE ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Tongue</defName>
+    <hediff>KCD_Piercing_Tongue</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <stages>
+      <li><label>fresh tongue piercing</label><description>My tongue is twice the size it should be. I can't talk and I can't chew.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing tongue piercing</label><description>The swelling's down. I still lisp a bit.</description><baseMoodEffect>-1</baseMoodEffect></li>
+      <li><label>tongue piercing</label><description>Worth every miserable day of that first week.</description><baseMoodEffect>3</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Tongue_Botched</defName>
+    <hediff>KCD_Piercing_Tongue_Botched</hediff>
+    <stages>
+      <li><label>botched tongue piercing</label><description>They went through the wrong part. Something in my tongue doesn't work now.</description><baseMoodEffect>-7</baseMoodEffect></li>
+      <li><label>badly healing tongue piercing</label><description>I can't say half the words I used to.</description><baseMoodEffect>-6</baseMoodEffect></li>
+      <li><label>botched tongue piercing</label><description>I slur every sentence. People think I'm drunk, or slow.</description><baseMoodEffect>-5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== NAVEL ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Navel</defName>
+    <hediff>KCD_Piercing_Navel</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <stages>
+      <li><label>fresh navel piercing</label><description>It catches on my clothes every time I move.</description><baseMoodEffect>-2</baseMoodEffect></li>
+      <li><label>healing navel piercing</label><description>Settling down. Slowly.</description><baseMoodEffect>0</baseMoodEffect></li>
+      <li><label>navel piercing</label><description>A lovely little excuse to stare at my body, don't you think?</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Navel_Botched</defName>
+    <hediff>KCD_Piercing_Navel_Botched</hediff>
+    <stages>
+      <li><label>botched navel piercing</label><description>My body is trying to push it back out, and it hurts.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>badly healing navel piercing</label><description>The skin around it has gone red and hard.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>botched navel piercing</label><description>It aches every time I bend, and it looks worse than it feels.</description><baseMoodEffect>-3</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== CORSET ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Corset</defName>
+    <hediff>KCD_Piercing_Corset</hediff>
+    <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
+    <stages>
+      <li><label>fresh corset piercing</label><description>I cannot lie on my back, I cannot bend, and I can feel every single ring.</description><baseMoodEffect>-6</baseMoodEffect></li>
+      <li><label>healing corset piercing</label><description>Still weeping in places, but the swelling is going down and the lacing sits straight.</description><baseMoodEffect>-1</baseMoodEffect></li>
+      <li><label>corset piercing</label><description>Two rows of rings laced up my spine. Nobody in the room can look at anything else when I arch my back.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Corset_Botched</defName>
+    <hediff>KCD_Piercing_Corset_Botched</hediff>
+    <stages>
+      <li><label>botched corset piercing</label><description>Its already tearing forward through the skin. My whole back is on fire.</description><baseMoodEffect>-8</baseMoodEffect></li>
+      <li><label>rejecting corset piercing</label><description>My body is pushing them out one by one and there is nothing I can do but watch.</description><baseMoodEffect>-7</baseMoodEffect></li>
+      <li><label>botched corset piercing</label><description>A crooked ladder of half-rejected rings in tented, shiny skin. I wanted to be looked at. Not like this.</description><baseMoodEffect>-6</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== NIPPLES ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple</defName>
+    <hediff>KCD_Piercing_Nipple</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <stages>
+      <li><label>fresh nipple piercings</label><description>Even a shirt is too much contact right now.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>healing nipple piercings</label><description>Still sore, but I'm starting to see the point.</description><baseMoodEffect>-1</baseMoodEffect></li>
+      <li><label>nipple piercings</label><description>Everything feels sharper now. I'd do it again.</description><baseMoodEffect>3</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Botched</defName>
+    <hediff>KCD_Piercing_Nipple_Botched</hediff>
+    <stages>
+      <li><label>botched nipple piercings</label><description>Both of them, crooked, and one is already infected.</description><baseMoodEffect>-6</baseMoodEffect></li>
+      <li><label>badly healing nipple piercings</label><description>They're healing into hard little knots of scar.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>botched nipple piercings</label><description>What was supposed to feel good is just a dull ache that never leaves.</description><baseMoodEffect>-4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== PRINCE ALBERT ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_PA</defName>
+    <hediff>KCD_Piercing_PA</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <stages>
+      <li><label>fresh prince albert</label><description>Every time I need to piss it reminds me, sharply, exactly where the needle went. What have I done.</description><baseMoodEffect>-6</baseMoodEffect></li>
+      <li><label>healing prince albert</label><description>The sting's mostly gone. I'm getting used to the weight of it.</description><baseMoodEffect>-1</baseMoodEffect></li>
+      <li><label>prince albert</label><description>A cold little bar of metal that shifts when I move. I'm aware of it constantly, and I like that.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Botched</defName>
+    <hediff>KCD_Piercing_PA_Botched</hediff>
+    <stages>
+      <li><label>botched prince albert</label><description>Something tore that should not have torn. I can't stop shaking.</description><baseMoodEffect>-10</baseMoodEffect></li>
+      <li><label>badly healing prince albert</label><description>It isn't healing right, and I'm frightened of what that means.</description><baseMoodEffect>-8</baseMoodEffect></li>
+      <li><label>botched prince albert</label><description>The nerves are dead where they shouldn't be and screaming where they shouldn't be. This is forever.</description><baseMoodEffect>-7</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== VERTICAL CLITORAL HOOD ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_VCH</defName>
+    <hediff>KCD_Piercing_VCH</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <stages>
+      <li><label>fresh hood piercing</label><description>It throbs against my clothes with every step. I can't think about anything else.</description><baseMoodEffect>-6</baseMoodEffect></li>
+      <li><label>healing hood piercing</label><description>The ache is fading, and something warmer is taking its place.</description><baseMoodEffect>-1</baseMoodEffect></li>
+      <li><label>hood piercing</label><description>A little jewel that catches on everything, and reminds me every time it does.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_VCH_Botched</defName>
+    <hediff>KCD_Piercing_VCH_Botched</hediff>
+    <stages>
+      <li><label>botched hood piercing</label><description>They went too deep and hit something they shouldn't have. The pain whites out everything.</description><baseMoodEffect>-10</baseMoodEffect></li>
+      <li><label>badly healing hood piercing</label><description>It's swollen and wrong and I've stopped being able to pretend it'll settle.</description><baseMoodEffect>-8</baseMoodEffect></li>
+      <li><label>botched hood piercing</label><description>Numb where it should sing, raw where it should be numb. They took that from me for good.</description><baseMoodEffect>-7</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== PRINCESS ALBERTINA ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina</defName>
+    <hediff>KCD_Piercing_Albertina</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <stages>
+      <li><label>fresh princess albertina</label><description>It stings every single time I relieve myself. Nobody warned me about that.</description><baseMoodEffect>-6</baseMoodEffect></li>
+      <li><label>healing princess albertina</label><description>It's stopped stinging. Mostly.</description><baseMoodEffect>-1</baseMoodEffect></li>
+      <li><label>princess albertina</label><description>A secret nobody would ever guess. I like that far too much.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Botched</defName>
+    <hediff>KCD_Piercing_Albertina_Botched</hediff>
+    <stages>
+      <li><label>botched princess albertina</label><description>Something is very wrong down there and I am trying not to panic.</description><baseMoodEffect>-10</baseMoodEffect></li>
+      <li><label>badly healing princess albertina</label><description>It burns constantly and it is not getting better.</description><baseMoodEffect>-8</baseMoodEffect></li>
+      <li><label>botched princess albertina</label><description>It burns, it will always burn, and it was entirely avoidable.</description><baseMoodEffect>-7</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== FRENUM ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Frenum</defName>
+    <hediff>KCD_Piercing_Frenum</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <stages>
+      <li><label>fresh frenum piercing</label><description>Tender, but honestly this was the easy one.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>healing frenum piercing</label><description>Settling down nicely.</description><baseMoodEffect>0</baseMoodEffect></li>
+      <li><label>frenum piercing</label><description>Simple, discreet, and it does exactly what I hoped it would.</description><baseMoodEffect>3</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Frenum_Botched</defName>
+    <hediff>KCD_Piercing_Frenum_Botched</hediff>
+    <stages>
+      <li><label>botched frenum piercing</label><description>They set it too shallow and my body is already trying to reject it.</description><baseMoodEffect>-6</baseMoodEffect></li>
+      <li><label>badly healing frenum piercing</label><description>The skin over it is thinning. I can see the metal through it.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>botched frenum piercing</label><description>It snags on everything and it never fully healed.</description><baseMoodEffect>-4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== GUICHE ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Guiche</defName>
+    <hediff>KCD_Piercing_Guiche</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <stages>
+      <li><label>fresh guiche piercing</label><description>I did not think about how much of my life involves sitting down.</description><baseMoodEffect>-5</baseMoodEffect></li>
+      <li><label>healing guiche piercing</label><description>I can sit through a meal again.</description><baseMoodEffect>-1</baseMoodEffect></li>
+      <li><label>guiche piercing</label><description>Nobody will ever see it. I know it's there. That's enough.</description><baseMoodEffect>3</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Guiche_Botched</defName>
+    <hediff>KCD_Piercing_Guiche_Botched</hediff>
+    <stages>
+      <li><label>botched guiche piercing</label><description>The worst possible place to get this wrong, and they got it wrong.</description><baseMoodEffect>-8</baseMoodEffect></li>
+      <li><label>badly healing guiche piercing</label><description>It weeps and it will not close. I dread sitting.</description><baseMoodEffect>-6</baseMoodEffect></li>
+      <li><label>botched guiche piercing</label><description>Every chair in this colony is my enemy now.</description><baseMoodEffect>-5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== CLITORAL GLANS ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_ClitGlans</defName>
+    <hediff>KCD_Piercing_ClitGlans</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <stages>
+      <li><label>fresh clitoral glans piercing</label><description>White light behind my eyes every time I move. I hope this was worth it.</description><baseMoodEffect>-7</baseMoodEffect></li>
+      <li><label>healing clitoral glans piercing</label><description>The throbbing has finally started to fade.</description><baseMoodEffect>-1</baseMoodEffect></li>
+      <li><label>clitoral glans piercing</label><description>Everything is louder now. Every single thing.</description><baseMoodEffect>6</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_ClitGlans_Botched</defName>
+    <hediff>KCD_Piercing_ClitGlans_Botched</hediff>
+    <stages>
+      <li><label>botched clitoral glans piercing</label><description>I can't feel anything. I can't feel anything at all.</description><baseMoodEffect>-12</baseMoodEffect></li>
+      <li><label>badly healing clitoral glans piercing</label><description>It's numb where it should not be numb, and I know what that means.</description><baseMoodEffect>-10</baseMoodEffect></li>
+      <li><label>botched clitoral glans piercing</label><description>They cut the nerve. The best feeling I ever had is simply gone, and it is never coming back.</description><baseMoodEffect>-9</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== PROSTATE ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Prostate</defName>
+    <hediff>KCD_Piercing_Prostate</hediff>
+    <nullifyingTraits><li>Ascetic</li><li>Asexual</li><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+    <stages>
+      <li><label>fresh prostate piercing</label><description>I am aware of it with every step, and not in a good way. Not yet.</description><baseMoodEffect>-6</baseMoodEffect></li>
+      <li><label>healing prostate piercing</label><description>The ache is fading and something else is taking its place.</description><baseMoodEffect>-1</baseMoodEffect></li>
+      <li><label>prostate piercing</label><description>It presses exactly where it was meant to press. I can think of little else.</description><baseMoodEffect>5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_Piercing_Prostate_Botched</defName>
+    <hediff>KCD_Piercing_Prostate_Botched</hediff>
+    <stages>
+      <li><label>botched prostate piercing</label><description>It is pressing on something it should not press on and I cannot make it stop.</description><baseMoodEffect>-11</baseMoodEffect></li>
+      <li><label>badly healing prostate piercing</label><description>Sitting, standing, walking. There is no position that helps.</description><baseMoodEffect>-9</baseMoodEffect></li>
+      <li><label>botched prostate piercing</label><description>A permanent dull pressure in the worst imaginable place, and the surgeon who did it still eats at my table.</description><baseMoodEffect>-8</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== SCAR ===== -->
+
+  <ThoughtDef ParentName="KCD_BodyModThoughtBase">
+    <defName>KCD_Thought_ModScar</defName>
+    <hediff>KCD_ModScar</hediff>
+    <stages>
+      <li>
+        <label>piercing scar</label>
+        <description>Torn flesh where a piercing used to be. A reminder of a bad decision and a worse surgeon.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== MASOCHIST (sexual piercings, bespoke) ===== -->
+
+  <ThoughtDef ParentName="KCD_MasochistThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Masochist</defName>
+    <hediff>KCD_Piercing_Nipple</hediff>
+    <stages>
+      <li><label>fresh nipple piercings</label><description>Two bright points of pain that flare at the lightest touch. I keep finding reasons to touch them.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>healing nipple piercings</label><description>Still tender, and I am in no hurry for that to change.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>nipple piercings</label><description>A hard tug and the whole world goes sharp and bright. Better than any drug, and always to hand.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_MasochistThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Masochist</defName>
+    <hediff>KCD_Piercing_PA</hediff>
+    <stages>
+      <li><label>fresh prince albert</label><description>It sings with every step, a hot wire of pain right where I am most tender. Exquisite.</description><baseMoodEffect>4</baseMoodEffect></li>
+      <li><label>healing prince albert</label><description>The edge is dulling. I almost miss it.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>prince albert</label><description>A firm tug leaves me leaking and weak in the knees. Master said I'm not allowed to touch it with my hands - you pull it for me, please?</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_MasochistThoughtBase">
+    <defName>KCD_Thought_Piercing_VCH_Masochist</defName>
+    <hediff>KCD_Piercing_VCH</hediff>
+    <stages>
+      <li><label>fresh hood piercing</label><description>It throbs against my clothes, a sharp little insistence I cannot ignore and do not want to.</description><baseMoodEffect>4</baseMoodEffect></li>
+      <li><label>healing hood piercing</label><description>The soreness is fading to a warm hum. Pity.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>hood piercing</label><description>A flick sends a jolt straight through me. My own private alarm, and I love pulling it.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_MasochistThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Masochist</defName>
+    <hediff>KCD_Piercing_Albertina</hediff>
+    <stages>
+      <li><label>fresh princess albertina</label><description>A deep, wrong, wonderful sting every time I relieve myself. I have started looking forward to it.</description><baseMoodEffect>4</baseMoodEffect></li>
+      <li><label>healing princess albertina</label><description>The burn is settling. I will be sorry to see it go.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>princess albertina</label><description>I love feeling it twist and squirm in my urethra. One tug and everything lights up in a place that should not feel this much.</description><baseMoodEffect>5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_MasochistThoughtBase">
+    <defName>KCD_Thought_Piercing_Frenum_Masochist</defName>
+    <hediff>KCD_Piercing_Frenum</hediff>
+    <stages>
+      <li><label>fresh frenum piercing</label><description>A neat little bite of pain on the underside, there every time I move. Cheap, and it delivers.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>healing frenum piercing</label><description>Settling down. I will have to find something sharper soon.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>frenum piercing</label><description>It catches and pulls on everything. A little fire to keep my awake, even when my mind is melting.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_MasochistThoughtBase">
+    <defName>KCD_Thought_Piercing_Guiche_Masochist</defName>
+    <hediff>KCD_Piercing_Guiche</hediff>
+    <stages>
+      <li><label>fresh guiche piercing</label><description>Every time I sit I am reminded, sharply, and I have started sitting more.</description><baseMoodEffect>4</baseMoodEffect></li>
+      <li><label>healing guiche piercing</label><description>The ache is mellowing. A shame.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>guiche piercing</label><description>Press on it just right and it sends a shock up my spine. Tug just right and a fire races across my pelvis.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_MasochistThoughtBase">
+    <defName>KCD_Thought_Piercing_ClitGlans_Masochist</defName>
+    <hediff>KCD_Piercing_ClitGlans</hediff>
+    <stages>
+      <li><label>fresh clitoral glans piercing</label><description>The most sensitive place I have, lit up white-hot. I can barely stand it, and I do not want it to stop.</description><baseMoodEffect>5</baseMoodEffect></li>
+      <li><label>healing clitoral glans piercing</label><description>The searing is fading to an ache. Bittersweet.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>clitoral glans piercing</label><description>The lightest touch is almost too much. A twist sends fireworks up my spine. God, I think I'm going to go blind if I do this too much.</description><baseMoodEffect>5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_MasochistThoughtBase">
+    <defName>KCD_Thought_Piercing_Prostate_Masochist</defName>
+    <hediff>KCD_Piercing_Prostate</hediff>
+    <stages>
+      <li><label>fresh prostate piercing</label><description>A deep, insistent ache in a place I cannot reach to soothe. Maddening. Delicious.</description><baseMoodEffect>4</baseMoodEffect></li>
+      <li><label>healing prostate piercing</label><description>The pressure is easing. I will miss it when it is gone.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>prostate piercing</label><description>The right movement presses it just so, and my whole body seizes. I wanna feel you drag against it. I wanna feel you pound it until I short circuit!</description><baseMoodEffect>5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== NYMPHOMANIAC (sexual piercings, bespoke) ===== -->
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Nympho</defName>
+    <hediff>KCD_Piercing_Nipple</hediff>
+    <stages>
+      <li><label>fresh nipple piercings</label><description>Sore, but I can already tell what these are going to do for me.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing nipple piercings</label><description>Every shirt dragging across them is a promise of what is coming.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>nipple piercings</label><description>Every touch lands twice as hard now. I cannot get enough of it.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Nympho</defName>
+    <hediff>KCD_Piercing_PA</hediff>
+    <stages>
+      <li><label>fresh prince albert</label><description>It aches, but I keep thinking about what it will feel like buried in someone.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing prince albert</label><description>Nearly ready. The anticipation is its own torment.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>prince albert</label><description>It drags against everything inside them, and I feel every bit of it. I want it constantly.</description><baseMoodEffect>5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_VCH_Nympho</defName>
+    <hediff>KCD_Piercing_VCH</hediff>
+    <stages>
+      <li><label>fresh hood piercing</label><description>Tender, but every step reminds me exactly what it is sitting on.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing hood piercing</label><description>So close now. I can barely keep my hands off it.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>hood piercing</label><description>It rides right where I need it, all the time. I am always on now, and delighted about it.</description><baseMoodEffect>5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Nympho</defName>
+    <hediff>KCD_Piercing_Albertina</hediff>
+    <stages>
+      <li><label>fresh princess albertina</label><description>It stings in the strangest way, and all I can think is how it will feel later.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing princess albertina</label><description>Almost healed. The waiting is unbearable in the best way.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>princess albertina</label><description>It sits somewhere impossibly sensitive and never lets me forget. I am always ready now, I am always dripping.</description><baseMoodEffect>5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Frenum_Nympho</defName>
+    <hediff>KCD_Piercing_Frenum</hediff>
+    <stages>
+      <li><label>fresh frenum piercing</label><description>Barely hurts, and I am already imagining what it adds.</description><baseMoodEffect>0</baseMoodEffect></li>
+      <li><label>healing frenum piercing</label><description>Coming along nicely. Soon.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>frenum piercing</label><description>A little extra drag with every stroke, for them and for me. I want to test it constantly.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Guiche_Nympho</defName>
+    <hediff>KCD_Piercing_Guiche</hediff>
+    <stages>
+      <li><label>fresh guiche piercing</label><description>An awkward, insistent soreness, and I cannot stop thinking about the possibilities.</description><baseMoodEffect>0</baseMoodEffect></li>
+      <li><label>healing guiche piercing</label><description>Nearly there. I have plans.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>guiche piercing</label><description>It sits on a nerve I never knew I had, and now everything down there is louder. I want to feel you slamming into it.</description><baseMoodEffect>4</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_ClitGlans_Nympho</defName>
+    <hediff>KCD_Piercing_ClitGlans</hediff>
+    <stages>
+      <li><label>fresh clitoral glans piercing</label><description>It is agony and I do not even care, because I know what is waiting on the other side.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>healing clitoral glans piercing</label><description>So close. I have never wanted anything this badly.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>clitoral glans piercing</label><description>Every sensation, everywhere, turned up past what I thought possible. I am ruined and I adore it.</description><baseMoodEffect>6</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NymphoThoughtBase">
+    <defName>KCD_Thought_Piercing_Prostate_Nympho</defName>
+    <hediff>KCD_Piercing_Prostate</hediff>
+    <stages>
+      <li><label>fresh prostate piercing</label><description>It aches from somewhere deep, and every throb is a promise.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>healing prostate piercing</label><description>Nearly settled. The wait is exquisite torture.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>prostate piercing</label><description>It squirms with every move. I am undone by it, gladly. Please, press my reset button, come on, I need it.</description><baseMoodEffect>5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== ASCETIC (non-sexual piercings, shared voice) ===== -->
+
+  <ThoughtDef ParentName="KCD_AsceticThoughtBase">
+    <defName>KCD_Thought_Piercing_Lobe_Ascetic</defName>
+    <hediff>KCD_Piercing_Lobe</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsceticThoughtBase">
+    <defName>KCD_Thought_Piercing_Helix_Ascetic</defName>
+    <hediff>KCD_Piercing_Helix</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsceticThoughtBase">
+    <defName>KCD_Thought_Piercing_Conch_Ascetic</defName>
+    <hediff>KCD_Piercing_Conch</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsceticThoughtBase">
+    <defName>KCD_Thought_Piercing_Tragus_Ascetic</defName>
+    <hediff>KCD_Piercing_Tragus</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsceticThoughtBase">
+    <defName>KCD_Thought_Piercing_Daith_Ascetic</defName>
+    <hediff>KCD_Piercing_Daith</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsceticThoughtBase">
+    <defName>KCD_Thought_Piercing_Rook_Ascetic</defName>
+    <hediff>KCD_Piercing_Rook</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsceticThoughtBase">
+    <defName>KCD_Thought_Piercing_Nostril_Ascetic</defName>
+    <hediff>KCD_Piercing_Nostril</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsceticThoughtBase">
+    <defName>KCD_Thought_Piercing_Septum_Ascetic</defName>
+    <hediff>KCD_Piercing_Septum</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsceticThoughtBase">
+    <defName>KCD_Thought_Piercing_Labret_Ascetic</defName>
+    <hediff>KCD_Piercing_Labret</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsceticThoughtBase">
+    <defName>KCD_Thought_Piercing_Philtrum_Ascetic</defName>
+    <hediff>KCD_Piercing_Philtrum</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsceticThoughtBase">
+    <defName>KCD_Thought_Piercing_SnakeBites_Ascetic</defName>
+    <hediff>KCD_Piercing_SnakeBites</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsceticThoughtBase">
+    <defName>KCD_Thought_Piercing_Tongue_Ascetic</defName>
+    <hediff>KCD_Piercing_Tongue</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsceticThoughtBase">
+    <defName>KCD_Thought_Piercing_Navel_Ascetic</defName>
+    <hediff>KCD_Piercing_Navel</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsceticThoughtBase">
+    <defName>KCD_Thought_Piercing_Corset_Ascetic</defName>
+    <hediff>KCD_Piercing_Corset</hediff>
+  </ThoughtDef>
+
+  <!-- ===== ASCETIC (sexual piercings, shared voice) ===== -->
+
+  <ThoughtDef ParentName="KCD_AsceticSexualThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Ascetic</defName>
+    <hediff>KCD_Piercing_Nipple</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsceticSexualThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Ascetic</defName>
+    <hediff>KCD_Piercing_PA</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsceticSexualThoughtBase">
+    <defName>KCD_Thought_Piercing_VCH_Ascetic</defName>
+    <hediff>KCD_Piercing_VCH</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsceticSexualThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Ascetic</defName>
+    <hediff>KCD_Piercing_Albertina</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsceticSexualThoughtBase">
+    <defName>KCD_Thought_Piercing_Frenum_Ascetic</defName>
+    <hediff>KCD_Piercing_Frenum</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsceticSexualThoughtBase">
+    <defName>KCD_Thought_Piercing_Guiche_Ascetic</defName>
+    <hediff>KCD_Piercing_Guiche</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsceticSexualThoughtBase">
+    <defName>KCD_Thought_Piercing_ClitGlans_Ascetic</defName>
+    <hediff>KCD_Piercing_ClitGlans</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsceticSexualThoughtBase">
+    <defName>KCD_Thought_Piercing_Prostate_Ascetic</defName>
+    <hediff>KCD_Piercing_Prostate</hediff>
+  </ThoughtDef>
+
+  <!-- ===== ASEXUAL (sexual piercings, shared voice) ===== -->
+
+  <ThoughtDef ParentName="KCD_AsexualThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Asexual</defName>
+    <hediff>KCD_Piercing_Nipple</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsexualThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Asexual</defName>
+    <hediff>KCD_Piercing_PA</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsexualThoughtBase">
+    <defName>KCD_Thought_Piercing_VCH_Asexual</defName>
+    <hediff>KCD_Piercing_VCH</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsexualThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Asexual</defName>
+    <hediff>KCD_Piercing_Albertina</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsexualThoughtBase">
+    <defName>KCD_Thought_Piercing_Frenum_Asexual</defName>
+    <hediff>KCD_Piercing_Frenum</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsexualThoughtBase">
+    <defName>KCD_Thought_Piercing_ClitGlans_Asexual</defName>
+    <hediff>KCD_Piercing_ClitGlans</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsexualThoughtBase">
+    <defName>KCD_Thought_Piercing_Guiche_Asexual</defName>
+    <hediff>KCD_Piercing_Guiche</hediff>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_AsexualThoughtBase">
+    <defName>KCD_Thought_Piercing_Prostate_Asexual</defName>
+    <hediff>KCD_Piercing_Prostate</hediff>
+  </ThoughtDef>
+
+  <!-- ===== RAPIST (partner-affecting piercings, overlay, bespoke) ===== -->
+
+  <ThoughtDef ParentName="KCD_RapistThoughtBase">
+    <defName>KCD_Thought_Piercing_Tongue_Rapist</defName>
+    <hediff>KCD_Piercing_Tongue</hediff>
+    <stages>
+      <li><label>cruel tongue piercing</label><description>My tongue is swollen useless for now. It will not stay that way.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>cruel tongue piercing</label><description>Nearly healed. I already have someone in mind to try it on.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>cruel tongue piercing</label><description>The piercing does half the work for me. They squirm and fight it, but their body melts regardless.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_RapistThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Rapist</defName>
+    <hediff>KCD_Piercing_PA</hediff>
+    <stages>
+      <li><label>cruel prince albert</label><description>It aches now, but I am excited thinking about who gets to feel it first.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>cruel prince albert</label><description>Almost ready to be put to use.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>cruel prince albert</label><description>They feel it grind on every fold of flesh whether they want to or not. Their body betrays them, and their backs arch when the piercing finds their deepest parts.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_RapistThoughtBase">
+    <defName>KCD_Thought_Piercing_Frenum_Rapist</defName>
+    <hediff>KCD_Piercing_Frenum</hediff>
+    <stages>
+      <li><label>cruel frenum piercing</label><description>A small thing, but I know exactly what it will add.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>cruel frenum piercing</label><description>Settling. It will not be long now.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>cruel frenum piercing</label><description>I chose a jagged piece. At the right angle it bites them deep inside. One more sensation for them to feel that they never asked for.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== NUDIST (normally-covered piercings, overlay, bespoke) ===== -->
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Navel_Nudist</defName>
+    <hediff>KCD_Piercing_Navel</hediff>
+    <stages>
+      <li><label>a bared navel piercing</label><description>A little jewel at my middle, out where the world can watch it heal.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>a bared navel piercing</label><description>Coming along, and on display the whole time.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>a bared navel piercing</label><description>It catches the light when I move. I feel their eyes gliding along the delicate curves of my tummy.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Corset_Nudist</defName>
+    <hediff>KCD_Piercing_Corset</hediff>
+    <stages>
+      <li><label>a bared corset</label><description>Two rows of metal up my bare back, faint trickles of blood. Let them look.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>a bared corset</label><description>Still settling, laced up the spine for all to see.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>a bared corset</label><description>A ladder of rings down my naked back. There is no finer thing to be caught wearing, and I wear only this.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Nipple_Nudist</defName>
+    <hediff>KCD_Piercing_Nipple</hediff>
+    <stages>
+      <li><label>bared nipple piercings</label><description>Swollen nipples out in the open, no shirt to hide the ache or the shine.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared nipple piercings</label><description>Tender still, and on show the whole while.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>bared nipple piercings</label><description>They glint every time I move, and no one can keep their eyes off them.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_PA_Nudist</defName>
+    <hediff>KCD_Piercing_PA</hediff>
+    <stages>
+      <li><label>a bared prince albert</label><description>Nothing to hide it behind, so everyone sees exactly what I have done.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>a bared prince albert</label><description>Healing in plain sight, which suits me.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>a bared prince albert</label><description>A flash of metal for anyone who looks. They all know what I want to do with it.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Frenum_Nudist</defName>
+    <hediff>KCD_Piercing_Frenum</hediff>
+    <stages>
+      <li><label>a bared frenum piercing</label><description>A small addition, and no cloth to keep it private.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>a bared frenum piercing</label><description>Coming along, out in the open where I like it.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>a bared frenum piercing</label><description>A subtle glint down there for the observant. Draws the eyes easily when I'm erect and leaking.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Guiche_Nudist</defName>
+    <hediff>KCD_Piercing_Guiche</hediff>
+    <stages>
+      <li><label>a bared guiche piercing</label><description>Placed where clothes would hide it, if I wore any. I do not.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>a bared guiche piercing</label><description>Settling, and bared to anyone behind me.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>a bared guiche piercing</label><description>Pierced in a place most people never show. I love the double-takes whenever I bend over. Do you want to play with it?</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_ClitGlans_Nudist</defName>
+    <hediff>KCD_Piercing_ClitGlans</hediff>
+    <stages>
+      <li><label>a bared clitoral glans piercing</label><description>The most intimate thing I own, and I keep nothing covered.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>a bared clitoral glans piercing</label><description>Healing in full view, as all of me always is.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>a bared clitoral glans piercing</label><description>A jewel on constant display. A standing invitation. My unending desire laid bare. Do you want to touch it? I think I might want you to...</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_VCH_Nudist</defName>
+    <hediff>KCD_Piercing_VCH</hediff>
+    <stages>
+      <li><label>a bared hood piercing</label><description>Out in the open like the rest of me, sore and shining.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>a bared hood piercing</label><description>On show while it heals, which is half the fun.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>a bared hood piercing</label><description>It winks at anyone who cares to look, and I give them every chance to. Its exciting to be so playful all the time.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="KCD_NudistThoughtBase">
+    <defName>KCD_Thought_Piercing_Albertina_Nudist</defName>
+    <hediff>KCD_Piercing_Albertina</hediff>
+    <stages>
+      <li><label>a bared princess albertina</label><description>Even this, I keep uncovered. Let them wonder.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>a bared princess albertina</label><description>Healing where everyone can watch it happen.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>a bared princess albertina</label><description>Metal in the most private place, anything more would be inside. Worn in the least private way. Always slick with something.</description><baseMoodEffect>2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Masochist voices for the jewelry ladders in Thoughts_Jewelry.xml. Top of the ladder
+       priority chain, so these nullify nothing; the default ladder stands down for Masochist. -->
+
+  <!-- ===== DANGLES ===== -->
+
+  <ThoughtDef ParentName="KCD_JewelryMasochistThoughtBase">
+    <defName>KCD_Thought_Jewelry_Dangle_Masochist</defName>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <countThresholds><li>1</li><li>3</li><li>6</li></countThresholds>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <label>swinging charm</label>
+        <description>Every step gives it a little swing, and every swing gives it a little tug.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>swinging charms</label>
+        <description>They catch on clothes, on bedding, on other people's fingers. A painful music in the background of my life.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>hung like an ornament</label>
+        <description>So many charms that people treat me like a display piece. They reach out, flick one, watch it swing. Nobody asks permission. I'd be disappointed if they did.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== BELLS ===== -->
+
+  <ThoughtDef ParentName="KCD_JewelryMasochistThoughtBase">
+    <defName>KCD_Thought_Jewelry_Bell_Masochist</defName>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <countThresholds><li>1</li><li>2</li><li>4</li></countThresholds>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <label>belled</label>
+        <description>One little bell, and now everyone knows exactly where I am. Like a cat nobody trusts.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>belled pet</label>
+        <description>They hear me before they see me. Someone whistled today like they were calling a dog, and I came.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>kept pet</label>
+        <description>Every breath jingles. I can't sneak, can't hide, can't have a single moment to myself. I am kept like a pet.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== WEIGHTS ===== -->
+
+  <ThoughtDef ParentName="KCD_JewelryMasochistThoughtBase">
+    <defName>KCD_Thought_Jewelry_Weighted_Masochist</defName>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <countThresholds><li>1</li><li>3</li><li>5</li></countThresholds>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <label>a steady drag</label>
+        <description>A weight that never lets up. I keep reaching down to lift it, just to feel it drop again.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>weighed down</label>
+        <description>Each one pulls a different way. There is no position that doesn't hurt somewhere.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>ballasted</label>
+        <description>They hang off me like ballast. I ache from waking to sleeping. When they fuck me every part of my body is undersiege. Some days I ask for one more.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== LEASH ===== -->
+
+  <ThoughtDef ParentName="KCD_JewelryMasochistThoughtBase">
+    <defName>KCD_Thought_Jewelry_Leash_Masochist</defName>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <countThresholds><li>1</li></countThresholds>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <label>fitted for a lead</label>
+        <description>A ring built for somebody else's hand. When Master is near I stand a little closer, so the lead never has to reach far.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== BODY CHAINS ===== -->
+
+  <ThoughtDef ParentName="KCD_JewelryMasochistThoughtBase">
+    <defName>KCD_Thought_Jewelry_Chain_Masochist</defName>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Chain</jewelry>
+        <countThresholds><li>1</li><li>3</li><li>5</li></countThresholds>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <label>a fine chain</label>
+        <description>Cold metal draped across my skin and fastened through me at both ends. One good pull would tear it free. I think about that a lot.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>chained</label>
+        <description>The chains link up now. Moving one drags on all the others. Every stretch hurts somewhere I didn't expect.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>harnessed</label>
+        <description>It's a harness now, laced through my body instead of buckled around it. Nobody could get it off me without a surgeon.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== WANDS ===== -->
+
+  <ThoughtDef ParentName="KCD_JewelryMasochistThoughtBase">
+    <defName>KCD_Thought_Jewelry_Wand_Masochist</defName>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Wand</jewelry>
+        <countThresholds><li>1</li><li>2</li><li>3</li></countThresholds>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <label>a patient cruelty</label>
+        <description>Something always pressing somewhere it shouldn't. Too much to ignore, never enough to finish. It's a small, patient cruelty.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>kept on the edge</label>
+        <description>They never stop. All day I'm brought right up to the edge and left hanging there. Whoever designed these hates me, and I love them.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>overstimulated</label>
+        <description>Worked on all day by things I can't reach. My legs shake, my breath hitches, I lose words halfway through them. It's torture, and I'd fight anyone who tried to take them out.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== PLUGS ===== -->
+
+  <ThoughtDef ParentName="KCD_JewelryMasochistThoughtBase">
+    <defName>KCD_Thought_Jewelry_Plug_Masochist</defName>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Plug</jewelry>
+        <countThresholds><li>1</li><li>2</li><li>3</li></countThresholds>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <label>held open</label>
+        <description>Stretched a little wider than I should go. It aches the way things ache when they're working.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>stretched</label>
+        <description>Every size up is a fresh burn. I know the order they come in, and I know how many are left.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>kept open for use</label>
+        <description>Nothing on me closes anymore. I can't refuse, can't tighten, can't do anything but wait to be used. Perfect.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Jewelry wants "any metal, plus the precious stones", and vanilla has no category for that.
+       Jade is Stony, which it shares with granite, slate, marble, limestone and sandstone, so
+       asking for Stony would put marble studs in the crafting menu.
+
+       stuffCategories on a ThingDef is a hard, category-only filter with no companion allow-list,
+       so the only way to single out jade is to give it a category of its own. Stuff can belong to
+       several at once (vanilla's obsidian is both Stony and Metallic), so this is additive and
+       costs jade nothing. Patches/Stuff_Gemstone.xml is where jade opts in. -->
+  <StuffCategoryDef>
+    <defName>KCD_Gemstone</defName>
+    <label>gemstone</label>
+    <noun>gemstone</noun>
+    <destroySoundSmall>BuildingDestroyed_Stone_Small</destroySoundSmall>
+    <destroySoundMedium>BuildingDestroyed_Stone_Medium</destroySoundMedium>
+    <destroySoundLarge>BuildingDestroyed_Stone_Big</destroySoundLarge>
+  </StuffCategoryDef>
+
+</Defs>

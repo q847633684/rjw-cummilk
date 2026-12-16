@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- A prisoner's or slave's memory of being pierced, botched or not, and their grudge against
+       the surgeon. Half as long as RJW's rape memory and far milder, since a piercing can come
+       out again. The 0.4 stacking copies RJW's rape memory: a run of forced piercings levels off
+       near -8 mood and -31 opinion instead of piling up.
+
+       Masochists get the _Masochist pair instead: being held down and pierced is the appeal. -->
+  <ThoughtDef>
+    <defName>KCD_Thought_ForcedPiercing</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <nullifyingTraits><li>Masochist</li></nullifyingTraits>
+    <durationDays>5</durationDays>
+    <stackLimit>10</stackLimit>
+    <stackedEffectMultiplier>0.4</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>pierced against my will</label>
+        <description>They pierced me without asking. Their total power over my body terrifies me.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>KCD_Thought_ForcedPiercingSurgeon</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <nullifyingTraits><li>Masochist</li></nullifyingTraits>
+    <durationDays>5</durationDays>
+    <stackLimit>300</stackLimit>
+    <stackLimitForSameOtherPawn>3</stackLimitForSameOtherPawn>
+    <stackedEffectMultiplier>0.4</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>pierced me against my will</label>
+        <baseOpinionOffset>-20</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>KCD_Thought_ForcedPiercing_Masochist</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <requiredTraits><li>Masochist</li></requiredTraits>
+    <durationDays>5</durationDays>
+    <stackLimit>10</stackLimit>
+    <stackedEffectMultiplier>0.4</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>at their mercy</label>
+        <description>They didn't ask and I couldn't have stopped them. Being that helpless under the needle is all I can think about.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>KCD_Thought_ForcedPiercingSurgeon_Masochist</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <requiredTraits><li>Masochist</li></requiredTraits>
+    <durationDays>5</durationDays>
+    <stackLimit>300</stackLimit>
+    <stackLimitForSameOtherPawn>3</stackLimitForSameOtherPawn>
+    <stackedEffectMultiplier>0.4</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>had me at their mercy</label>
+        <baseOpinionOffset>2</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

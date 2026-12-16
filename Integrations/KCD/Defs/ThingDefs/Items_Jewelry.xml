@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- The jewelry a piercing is made of. Smithed from stuff, quality rolled from the crafter's
+       Crafting skill, then consumed by the install surgery, which copies the material and the
+       quality onto the resulting hediff.
+
+       There is no RecipeDef for these. Vanilla has no standalone RecipeDef anywhere whose product
+       is made from stuff; every stuff-based item instead carries a <recipeMaker> and the game
+       generates the recipe. Work amount therefore comes from WorkToMake in <statBases>, since
+       recipeMaker has no workAmount field of its own.
+
+       Quality has no configuration. Declaring CompQuality and giving the recipe a workSkill is
+       the whole of it; the engine rolls the rest. Stacks only merge within one material and one
+       quality.
+
+       Each type declares:
+         thingCategories  which sites will take it. See ThingCategories.xml.
+         statFactor       scales what the SITE already gives, on top of quality.
+         painFactor       same for pain. Quality pulls on this too, but less than it pulls on stats.
+         painFloorFraction
+                          the least this type ever hurts, as a fraction of the site's fresh pain.
+         implantEquivalent
+                          the least a piercing wearing this counts as toward Body Modder and Body
+                          Purist, wherever it is. Sites set their own, usually a fifth of an implant.
+         statOffsets      what this jewelry adds regardless of site. This is where a type's
+                          character lives: a bell is humiliating wherever you hang it.
+
+       Prose for how wearing a type FEELS lives in Thoughts_Jewelry.xml, not here. -->
+  <ThingDef Name="KCD_JewelryBase" Abstract="True">
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <techLevel>Medieval</techLevel>
+    <drawerType>MapMeshOnly</drawerType>
+    <altitudeLayer>Item</altitudeLayer>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <rotatable>false</rotatable>
+    <pathCost>14</pathCost>
+    <stackLimit>64</stackLimit>
+    <!-- Counted as a resource so "do until you have X" bills count pieces. Vanilla's fallback count
+         for uncounted items adds one per stack, not per piece. -->
+    <resourceReadoutPriority>Last</resourceReadoutPriority>
+    <tickerType>Never</tickerType>
+    <smeltable>true</smeltable>
+    <burnableByRecipe>false</burnableByRecipe>
+    <stuffCategories>
+      <li>Metallic</li>
+      <li>KCD_Gemstone</li>
+    </stuffCategories>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+      <Beauty>2</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable"/>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <!-- Adds the "install as piercing" button when a piece is selected on the map, which is the
+           only way to say WHICH jewelry a surgery should use. The health tab route takes whatever
+           is nearest. -->
+      <li Class="KCDsPiercings.CompProperties_JewelryInstall"/>
+    </comps>
+    <graphicData>
+      <texPath>Things/Item/KCD_Jewelry</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>ElectricSmithy</li>
+        <li>FueledSmithy</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- ========================== UNIVERSAL ==========================
+       Asks nothing of the site. Fits everywhere, tongue and prostate included. -->
+
+  <ThingDef ParentName="KCD_JewelryBase">
+    <defName>KCD_Jewelry_Stud</defName>
+    <label>piercing stud</label>
+    <description>A short post with a bead on one end and a threaded backing on the other. The plainest thing you can put through a hole in someone, and the easiest to keep clean.</description>
+    <graphicData>
+      <texPath>Things/Item/KCD_Jewelry</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.55, 0.55)</drawSize>
+    </graphicData>
+    <thingCategories>
+      <li>KCD_PiercingJewelry_Universal</li>
+    </thingCategories>
+    <costStuffCount>8</costStuffCount>
+    <statBases>
+      <WorkToMake>900</WorkToMake>
+      <Mass>0.02</Mass>
+    </statBases>
+    <recipeMaker>
+      <displayPriority>600</displayPriority>
+    </recipeMaker>
+    <!-- The baseline everything else is measured against. No offsets and no thought of its own:
+         a stud is what the per-site prose already assumes you are wearing. -->
+    <modExtensions>
+      <li Class="KCDsPiercings.JewelryExtension">
+        <labelFragment>stud</labelFragment>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- Mechanically identical to the stud, on purpose. Anyone who has actually been pierced has an
+       opinion about which of these belongs in a fresh channel, and giving them the choice costs a
+       ThingDef. It should never be the mechanically correct answer, only the preferred one, so
+       cost, work and offsets all match the stud exactly. -->
+  <ThingDef ParentName="KCD_JewelryBase">
+    <defName>KCD_Jewelry_Ring</defName>
+    <label>piercing ring</label>
+    <description>A captive bead ring: a smooth hoop closed by a single tensioned bead. It turns in the channel instead of sitting still in it, which some swear by and others cannot stand.</description>
+    <graphicData>
+      <texPath>Things/Item/KCD_Jewelry</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.58, 0.58)</drawSize>
+    </graphicData>
+    <thingCategories>
+      <li>KCD_PiercingJewelry_Universal</li>
+    </thingCategories>
+    <costStuffCount>8</costStuffCount>
+    <statBases>
+      <WorkToMake>900</WorkToMake>
+      <Mass>0.02</Mass>
+    </statBases>
+    <recipeMaker>
+      <displayPriority>601</displayPriority>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="KCDsPiercings.JewelryExtension">
+        <labelFragment>ring</labelFragment>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- The corset's eight rings as one item, so the bill asks for one thing instead of eight
+       matching pieces at a quality floor. Metal and work are exactly eight rings', plus the
+       ribbon. The "ring" label fragment keeps the piercing reading "gold ring corset piercing". -->
+  <ThingDef ParentName="KCD_JewelryBase">
+    <defName>KCD_Jewelry_CorsetLacing</defName>
+    <label>corset lacing set</label>
+    <description>Eight matched rings and a length of ribbon, made to be set in two columns up a back and laced shut like a garment.</description>
+    <graphicData>
+      <texPath>Things/Item/KCD_Jewelry</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.8, 0.8)</drawSize>
+    </graphicData>
+    <thingCategories>
+      <li>KCD_PiercingJewelry_Corset</li>
+    </thingCategories>
+    <costStuffCount>64</costStuffCount>
+    <costList>
+      <Cloth>10</Cloth>
+    </costList>
+    <statBases>
+      <WorkToMake>7200</WorkToMake>
+      <Mass>0.2</Mass>
+    </statBases>
+    <recipeMaker>
+      <displayPriority>602</displayPriority>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="KCDsPiercings.JewelryExtension">
+        <labelFragment>ring</labelFragment>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="KCD_JewelryBase">
+    <defName>KCD_Jewelry_Chain</defName>
+    <label>body chain</label>
+    <description>A fine swagged chain on a fixed ring, meant to drape across skin rather than hang from it. Worn one at a time it is jewelry. Worn in numbers it becomes a harness.</description>
+    <graphicData>
+      <texPath>Things/Item/KCD_Jewelry</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.75, 0.75)</drawSize>
+    </graphicData>
+    <thingCategories>
+      <li>KCD_PiercingJewelry_Universal</li>
+    </thingCategories>
+    <costStuffCount>24</costStuffCount>
+    <statBases>
+      <WorkToMake>2000</WorkToMake>
+      <Mass>0.1</Mass>
+    </statBases>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <displayPriority>614</displayPriority>
+    </recipeMaker>
+    <!-- Placeholder for the real thing: a chain should span two piercings, and eventually will.
+         Until then each one is independent, and because stat offsets from separate hediffs sum,
+         a pawn wearing six of these already gets six times the beauty. That linear stacking is
+         the interim stand-in for a linked harness. -->
+    <modExtensions>
+      <li Class="KCDsPiercings.JewelryExtension">
+        <labelFragment>chain</labelFragment>
+        <statFactor>1.2</statFactor>
+        <statOffsets>
+          <PawnBeauty>0.05</PawnBeauty>
+          <SexFrequency>0.06</SexFrequency>
+        </statOffsets>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- =========================== HANGING ===========================
+       Needs to swing freely and be seen doing it. Surface sites only. -->
+
+  <ThingDef ParentName="KCD_JewelryBase">
+    <defName>KCD_Jewelry_Dangle</defName>
+    <label>piercing dangle</label>
+    <description>A ring hung with a drop that swings when its wearer moves. More metal, more work, and more to catch on a collar, but it draws the eye in a way a stud never will.</description>
+    <graphicData>
+      <texPath>Things/Item/KCD_Jewelry</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.72, 0.72)</drawSize>
+    </graphicData>
+    <thingCategories>
+      <li>KCD_PiercingJewelry_Hanging</li>
+    </thingCategories>
+    <costStuffCount>14</costStuffCount>
+    <statBases>
+      <WorkToMake>1400</WorkToMake>
+      <Mass>0.05</Mass>
+    </statBases>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>3</Crafting>
+      </skillRequirements>
+      <displayPriority>610</displayPriority>
+    </recipeMaker>
+    <!-- Reads louder than a stud and nags more; the weight is the whole point of it. -->
+    <modExtensions>
+      <li Class="KCDsPiercings.JewelryExtension">
+        <labelFragment>dangle</labelFragment>
+        <statFactor>1.25</statFactor>
+        <painFactor>1.2</painFactor>
+        <statOffsets>
+          <SexFrequency>0.05</SexFrequency>
+        </statOffsets>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="KCD_JewelryBase">
+    <defName>KCD_Jewelry_Bell</defName>
+    <label>piercing bell</label>
+    <description>A small cast bell on a short ring. It answers every step, every breath, every flinch. The wearer cannot move quietly and cannot be forgotten in a room.</description>
+    <graphicData>
+      <texPath>Things/Item/KCD_Jewelry</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.66, 0.66)</drawSize>
+    </graphicData>
+    <thingCategories>
+      <li>KCD_PiercingJewelry_Hanging</li>
+    </thingCategories>
+    <costStuffCount>12</costStuffCount>
+    <statBases>
+      <WorkToMake>1300</WorkToMake>
+      <Mass>0.06</Mass>
+    </statBases>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+      <displayPriority>611</displayPriority>
+    </recipeMaker>
+    <!-- Announces the wearer whether they want it or not. Easier to control, harder to respect. -->
+    <modExtensions>
+      <li Class="KCDsPiercings.JewelryExtension">
+        <labelFragment>bell</labelFragment>
+        <statOffsets>
+          <SocialImpact>-0.05</SocialImpact>
+          <Vulnerability>0.08</Vulnerability>
+          <KCD_BodyModSuppression>0.04</KCD_BodyModSuppression>
+        </statOffsets>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="KCD_JewelryBase">
+    <defName>KCD_Jewelry_Weighted</defName>
+    <label>weighted piercing</label>
+    <description>A heavy drop on a thick gauge ring, sized to pull. It drags at the healed channel with every movement and never quite stops being felt.</description>
+    <graphicData>
+      <texPath>Things/Item/KCD_Jewelry</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.8, 0.8)</drawSize>
+    </graphicData>
+    <thingCategories>
+      <li>KCD_PiercingJewelry_Tension</li>
+    </thingCategories>
+    <costStuffCount>20</costStuffCount>
+    <statBases>
+      <WorkToMake>1600</WorkToMake>
+      <Mass>0.15</Mass>
+    </statBases>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <displayPriority>612</displayPriority>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="KCDsPiercings.JewelryExtension">
+        <labelFragment>weight</labelFragment>
+        <statFactor>1.15</statFactor>
+        <painFactor>2.2</painFactor>
+        <painFloorFraction>0.3</painFloorFraction>
+        <statOffsets>
+          <Vulnerability>0.04</Vulnerability>
+        </statOffsets>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="KCD_JewelryBase">
+    <defName>KCD_Jewelry_Leash</defName>
+    <label>leash ring</label>
+    <description>A heavy anchored loop, gauged and reinforced to take a lead without tearing out. Nobody fits one to a person they intend to let walk ahead of them.</description>
+    <graphicData>
+      <texPath>Things/Item/KCD_Jewelry</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.78, 0.78)</drawSize>
+    </graphicData>
+    <thingCategories>
+      <li>KCD_PiercingJewelry_Tension</li>
+    </thingCategories>
+    <costStuffCount>18</costStuffCount>
+    <statBases>
+      <WorkToMake>1800</WorkToMake>
+      <Mass>0.12</Mass>
+    </statBases>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <displayPriority>613</displayPriority>
+    </recipeMaker>
+    <!-- The strongest submission signal in the set, and the only one-per-pawn piece.
+         You lead someone from one point; a second ring is not twice as controlling.
+         A surgery that would fit a second is abandoned and the ring handed back. -->
+    <modExtensions>
+      <li Class="KCDsPiercings.JewelryExtension">
+        <labelFragment>leash ring</labelFragment>
+        <painFactor>1.2</painFactor>
+        <implantEquivalent>1</implantEquivalent>
+        <uniquePerPawn>true</uniquePerPawn>
+        <statOffsets>
+          <SocialImpact>-0.10</SocialImpact>
+          <Vulnerability>0.15</Vulnerability>
+          <KCD_BodyModSuppression>0.08</KCD_BodyModSuppression>
+        </statOffsets>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+
+  <!-- ========================= INSERTIVE ===========================
+       Only meaningful where there is an opening to sit in: navel, nipples,
+       and the two urethral sites (prince albert, princess albertina). -->
+
+  <ThingDef ParentName="KCD_JewelryBase">
+    <defName>KCD_Jewelry_Wand</defName>
+    <label>stimulation wand</label>
+    <description>A slim tapered rod that penetrates a natural orifice of the body, fastened in place with a piercing. It keeps the nerves there permanently, distractingly awake.</description>
+    <graphicData>
+      <texPath>Things/Item/KCD_Jewelry</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.68, 0.68)</drawSize>
+    </graphicData>
+    <thingCategories>
+      <li>KCD_PiercingJewelry_Insertive</li>
+    </thingCategories>
+    <costStuffCount>16</costStuffCount>
+    <statBases>
+      <WorkToMake>1700</WorkToMake>
+      <Mass>0.07</Mass>
+    </statBases>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <displayPriority>620</displayPriority>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="KCDsPiercings.JewelryExtension">
+        <labelFragment>wand</labelFragment>
+        <statFactor>1.2</statFactor>
+        <painFactor>1.3</painFactor>
+        <painFloorFraction>0.15</painFloorFraction>
+        <implantEquivalent>1</implantEquivalent>
+        <statOffsets>
+          <SexSatisfaction>0.12</SexSatisfaction>
+          <SexFrequency>0.15</SexFrequency>
+          <SexAbility MayRequire="rjw.sexperience">0.08</SexAbility>
+        </statOffsets>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="KCD_JewelryBase">
+    <defName>KCD_Jewelry_Plug</defName>
+    <label>stretching plug</label>
+    <description>A flared plug that holds the piercing open at a gauge the body would otherwise close. Worn long enough, the opening stops trying to shut at all.</description>
+    <graphicData>
+      <texPath>Things/Item/KCD_Jewelry</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.7, 0.7)</drawSize>
+    </graphicData>
+    <thingCategories>
+      <li>KCD_PiercingJewelry_Insertive</li>
+    </thingCategories>
+    <costStuffCount>22</costStuffCount>
+    <statBases>
+      <WorkToMake>1900</WorkToMake>
+      <Mass>0.09</Mass>
+    </statBases>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <displayPriority>621</displayPriority>
+    </recipeMaker>
+    <!-- The stretching is currently prose and stats only. Making a stretched site into a real
+         penetrable part means registering it with RJW's sex-part system, which is its own project
+         and deliberately out of scope here. -->
+    <modExtensions>
+      <li Class="KCDsPiercings.JewelryExtension">
+        <labelFragment>plug</labelFragment>
+        <statFactor>1.1</statFactor>
+        <painFactor>1.5</painFactor>
+        <painFloorFraction>0.3</painFloorFraction>
+        <implantEquivalent>1</implantEquivalent>
+        <statOffsets>
+          <SexSatisfaction>0.08</SexSatisfaction>
+          <Vulnerability>0.06</Vulnerability>
+          <SexAbility MayRequire="rjw.sexperience">0.10</SexAbility>
+        </statOffsets>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+</Defs>

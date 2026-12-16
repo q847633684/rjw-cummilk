@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- These categories are how a piercing decides what jewelry it will accept.
+
+       An ingredient filter matches a category AND everything beneath it, and it unions the
+       categories it lists. Between that and the fact that a ThingDef can sit in several
+       categories at once, "which jewelry fits which site" is expressed entirely as two short
+       lists: the classes an item belongs to, and the classes a recipe accepts. No code.
+
+       The classes are named for what a piece of jewelry DEMANDS of the site it goes in:
+
+         _Universal   asks nothing. A post, a ring, a draped chain. Goes anywhere, including
+                      inside the mouth and up against the prostate.
+         _Hanging     needs to swing freely and be seen doing it. Wants open air below it, so
+                      it is confined to sites out on the surface.
+         _Tension     needs to take a sustained pull without tearing out. Wants a site with
+                      enough tissue behind it to anchor to, which is not the same set as
+                      _Hanging: a septum can be led by and an earlobe cannot.
+         _Insertive   needs an opening to sit inside. Only the sites that have one.
+
+       _Hanging and _Tension deliberately cross-cut rather than nest. An earlobe takes a bell
+       but not a leash; a tongue takes a leash but not a bell. Recipes_Bases.xml turns the five
+       resulting combinations into five abstract bases, so adding a site is a matter of choosing
+       a parent rather than editing filters.
+
+       Opt-in beats opt-out: a new class is excluded everywhere until a recipe names it. -->
+  <ThingCategoryDef>
+    <defName>KCD_PiercingJewelry</defName>
+    <label>piercing jewelry</label>
+    <parent>Items</parent>
+  </ThingCategoryDef>
+
+  <ThingCategoryDef>
+    <defName>KCD_PiercingJewelry_Universal</defName>
+    <label>plain piercing jewelry</label>
+    <parent>KCD_PiercingJewelry</parent>
+  </ThingCategoryDef>
+
+  <ThingCategoryDef>
+    <defName>KCD_PiercingJewelry_Hanging</defName>
+    <label>hanging piercing jewelry</label>
+    <parent>KCD_PiercingJewelry</parent>
+  </ThingCategoryDef>
+
+  <ThingCategoryDef>
+    <defName>KCD_PiercingJewelry_Tension</defName>
+    <label>anchored piercing jewelry</label>
+    <parent>KCD_PiercingJewelry</parent>
+  </ThingCategoryDef>
+
+  <ThingCategoryDef>
+    <defName>KCD_PiercingJewelry_Insertive</defName>
+    <label>insertive piercing jewelry</label>
+    <parent>KCD_PiercingJewelry</parent>
+  </ThingCategoryDef>
+
+  <!-- Made for one site only. The corset recipe is the only one that names it. -->
+  <ThingCategoryDef>
+    <defName>KCD_PiercingJewelry_Corset</defName>
+    <label>corset piercing jewelry</label>
+    <parent>KCD_PiercingJewelry</parent>
+  </ThingCategoryDef>
+
+</Defs>

@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- How a pawn feels about a KIND of jewelry, as opposed to a particular piercing.
+
+       These stack on top of the per-site thoughts in Thoughts_BodyMods.xml, and that overlap is
+       the point: the site thought describes the hole, this one describes what has been hung in it.
+       A pawn with bells in both ears gets the earlobe reaction and this one.
+
+       There are no healing stages here. The three stages are a COUNT ladder, chosen by
+       countThresholds, so the prose can escalate from "I am wearing one of these" to "this is what
+       I am now". Wearing more of the same thing is the whole arc.
+
+       The plain stud and plain ring has no entry on purpose. It is what the per-site prose already assumes,
+       and a thought that fired on every ordinary piercing would be noise in every mood tab.
+
+       The defs below are the default voice, which for this set of jewelry is mostly discomfort.
+       Trait voices live in Thoughts_Jewelry_<Trait>.xml, one voice per ladder, resolved by a
+       priority chain (Masochist > Nymphomaniac > Nudist > default): each voice nullifies the
+       higher-priority ones. -->
+  <ThoughtDef Abstract="True" Name="KCD_JewelryThoughtBase">
+    <workerClass>KCDsPiercings.ThoughtWorker_JewelryWorn</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stackLimit>1</stackLimit>
+  </ThoughtDef>
+
+  <ThoughtDef Abstract="True" Name="KCD_JewelryDefaultThoughtBase" ParentName="KCD_JewelryThoughtBase">
+    <nullifyingTraits><li>Masochist</li><li>Nymphomaniac</li><li>Nudist</li></nullifyingTraits>
+  </ThoughtDef>
+
+  <ThoughtDef Abstract="True" Name="KCD_JewelryMasochistThoughtBase" ParentName="KCD_JewelryThoughtBase">
+    <requiredTraits><li>Masochist</li></requiredTraits>
+  </ThoughtDef>
+
+  <ThoughtDef Abstract="True" Name="KCD_JewelryNymphoThoughtBase" ParentName="KCD_JewelryThoughtBase">
+    <requiredTraits><li>Nymphomaniac</li></requiredTraits>
+    <nullifyingTraits><li>Masochist</li></nullifyingTraits>
+  </ThoughtDef>
+
+  <ThoughtDef Abstract="True" Name="KCD_JewelryNudistThoughtBase" ParentName="KCD_JewelryThoughtBase">
+    <requiredTraits><li>Nudist</li></requiredTraits>
+    <nullifyingTraits><li>Masochist</li><li>Nymphomaniac</li></nullifyingTraits>
+  </ThoughtDef>
+
+  <!-- ===== DANGLES: display, and being seen ===== -->
+
+  <ThoughtDef ParentName="KCD_JewelryDefaultThoughtBase">
+    <defName>KCD_Thought_Jewelry_Dangle</defName>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Dangle</jewelry>
+        <countThresholds><li>1</li><li>3</li><li>6</li></countThresholds>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <label>wearing a dangle</label>
+        <description>It swings when I turn, and I keep catching people watching it do that.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+      <li>
+        <label>hung with dangles</label>
+        <description>They move when I move. Whatever I'm doing, this is what people see first.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>decked in dangles</label>
+        <description>I chime and sway with every step like some sort of sculpture. I've become an art object.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== BELLS: being audible, and therefore trackable ===== -->
+
+  <ThoughtDef ParentName="KCD_JewelryDefaultThoughtBase">
+    <defName>KCD_Thought_Jewelry_Bell</defName>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Bell</jewelry>
+        <countThresholds><li>1</li><li>2</li><li>4</li></countThresholds>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <label>wearing a bell</label>
+        <description>It answers every time I move. I have started moving less.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>belled</label>
+        <description>They hear me coming before they see me. I cannot enter a room on my own terms.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+      <li>
+        <label>belled like livestock</label>
+        <description>I jingle when I breathe. Nobody has to watch me any more; they just listen, and they always know exactly where I am.</description>
+        <baseMoodEffect>-9</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== WEIGHTS: the drag that never stops ===== -->
+
+  <ThoughtDef ParentName="KCD_JewelryDefaultThoughtBase">
+    <defName>KCD_Thought_Jewelry_Weighted</defName>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Weighted</jewelry>
+        <countThresholds><li>1</li><li>3</li><li>5</li></countThresholds>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <label>wearing a weight</label>
+        <description>It pulls. Not badly, but it never stops, and I never quite stop noticing.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+      <li>
+        <label>weighted</label>
+        <description>Everything drags downward. I feel where each one is hanging even when I am trying to think about something else.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+      <li>
+        <label>hung with weights</label>
+        <description>There is a steady ache everywhere they have hung something. I have stopped calling it pain and started calling it the way I am.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== LEASH: fitted for someone else's hand ===== -->
+
+  <ThoughtDef ParentName="KCD_JewelryDefaultThoughtBase">
+    <defName>KCD_Thought_Jewelry_Leash</defName>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Leash</jewelry>
+        <countThresholds><li>1</li></countThresholds>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <label>fitted with a leash ring</label>
+        <description>Its too heavy for jewelry. Its heavy enough for someone to pull.</description>
+        <baseMoodEffect>-9</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== BODY CHAINS: draped rather than hung =====
+       Placeholder reaction until chains genuinely span two piercings. -->
+
+  <ThoughtDef ParentName="KCD_JewelryDefaultThoughtBase">
+    <defName>KCD_Thought_Jewelry_Chain</defName>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Chain</jewelry>
+        <countThresholds><li>1</li><li>3</li><li>5</li></countThresholds>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <label>wearing a chain</label>
+        <description>A fine line of metal lying across my skin. I will admit it looks good.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>draped in chains</label>
+        <description>They catch the light whenever I move. I did not entirely decide to be this ornamental, but I am not hating it.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+      <li>
+        <label>harnessed in chains</label>
+        <description>Enough of them now that they have stopped being separate pieces. This is not jewelry any more, it is a harness, and its in my body.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== WANDS: never being left alone ===== -->
+
+  <ThoughtDef ParentName="KCD_JewelryDefaultThoughtBase">
+    <defName>KCD_Thought_Jewelry_Wand</defName>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Wand</jewelry>
+        <countThresholds><li>1</li><li>2</li><li>3</li></countThresholds>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <label>wearing a wand</label>
+        <description>It shifts when I shift. I lose the thread of what I am doing about once an hour.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+      <li>
+        <label>kept wanting</label>
+        <description>They do not let up. I am never quite finished with the thought and never quite past it either.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+      <li>
+        <label>wound tight</label>
+        <description>Every one of them working away at me all day and none of it going anywhere. I cannot hold a conversation. I can barely hold a tool.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== PLUGS: being held open ===== -->
+
+  <ThoughtDef ParentName="KCD_JewelryDefaultThoughtBase">
+    <defName>KCD_Thought_Jewelry_Plug</defName>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingThoughtExtension">
+        <jewelry>KCD_Jewelry_Plug</jewelry>
+        <countThresholds><li>1</li><li>2</li><li>3</li></countThresholds>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <label>wearing a plug</label>
+        <description>Held wider than it wants to be. It has stopped hurting and started just being a fact.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+      <li>
+        <label>stretched</label>
+        <description>They keep going up a size. I can feel exactly how much of me is being kept open, all the time.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+      <li>
+        <label>kept open</label>
+        <description>Nothing closes on its own any more. Whatever these were widening me for, I am ready for it whether I want to be or not.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

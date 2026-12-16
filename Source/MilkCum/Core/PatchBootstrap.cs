@@ -60,10 +60,11 @@ public static class PatchBootstrap
         DurAftermathVisualsCompat.ApplyPatches(harmony);
         OnaholeCompat.ApplyPatches(harmony);
         RimworldAnimationsCompat.ApplyPatches(harmony);
-        S16NippleJewelryCompat.ApplyPatches(harmony);
-
         // 5) RJW（含需挂的类型；统一用主 Harmony id）
         RjwPatchBootstrap.Apply(harmony, asmTypes);
+
+        // 5b) KCD Piercings（收编 RJW KCD Piercings；命名空间 KCDsPiercings）
+        ApplyNamespaceBounded(harmony, asmTypes, ns => ns == "KCDsPiercings" || ns.StartsWith("KCDsPiercings."));
 
         // 6) ACI（仅 Biotech）
         if (ModsConfig.BiotechActive)
