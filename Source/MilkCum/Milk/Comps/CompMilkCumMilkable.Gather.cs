@@ -186,7 +186,7 @@ public partial class CompMilkCumMilkable : CompMilkable
             && TryPickMilkingPrimarySide(sideOptions, out string onlyKey, out _, out _)
             && !string.IsNullOrEmpty(onlyKey))
         {
-            return DrainSingleSideOnly(amount, onlyKey, drainedKeys, drainedAmounts, countAsEmptying, recordSessionDrain);
+            return DrainSingleSideOnly(amount, onlyKey, drainedKeys, drainedAmounts, countAsEmptying, recordSessionDrain, sideOptions);
         }
         float remaining = amount;
         var qualityKeysThisDrain = new List<string>(4);
