@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using Verse;
 
@@ -197,13 +198,28 @@ public static class MilkCumMapVisualHelper
         return new Vector3(0f, 0f, -0.12f);
     }
 
+    static readonly Dictionary<Texture2D, Material> BillboardMats = new();
+    static MaterialPropertyBlock _billboardMpb;
+
+    static Material BillboardMaterial(Texture2D tex)
+    {
+        if (!BillboardMats.TryGetValue(tex, out Material mat))
+        {
+            mat = MaterialPool.MatFrom(tex, ShaderDatabase.Transparent, Color.white);
+            BillboardMats[tex] = mat;
+        }
+        return mat;
+    }
+
     static void DrawBillboard(Texture2D tex, Vector3 worldPos, Vector2 size, float yawDeg, Color color, float altitude)
     {
         if (tex == null) return;
         worldPos.y = altitude;
-        Material mat = MaterialPool.MatFrom(tex, ShaderDatabase.Transparent, color);
+        Material mat = BillboardMaterial(tex);
+        _billboardMpb ??= new MaterialPropertyBlock();
+        _billboardMpb.SetColor(ShaderPropertyIDs.Color, color);
         Quaternion q = Quaternion.AngleAxis(yawDeg, Vector3.up);
         Matrix4x4 matrix = Matrix4x4.TRS(worldPos, q, new Vector3(size.x, 1f, size.y));
-        Graphics.DrawMesh(MeshPool.plane10, matrix, mat, 0);
+        Graphics.DrawMesh(MeshPool.plane10, matrix, mat, 0, null, 0, _billboardMpb);
     }
 }

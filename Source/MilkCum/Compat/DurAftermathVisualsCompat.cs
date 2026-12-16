@@ -12,6 +12,7 @@ namespace MilkCum.Compat;
 public static class DurAftermathVisualsCompat
 {
     const string PackageId = "dur.cumpilation.visuals";
+    const int DryBuckets = 12;
     static bool _applied;
     static MethodInfo _getTier;
     static Type _overlayNodeType;
@@ -60,7 +61,8 @@ public static class DurAftermathVisualsCompat
         if (dry <= 0.001f) return;
 
         Color c = __result.color;
-        float effect = dry;
+        int dryBucket = Mathf.Clamp(Mathf.FloorToInt(dry * DryBuckets), 0, DryBuckets - 1);
+        float effect = (dryBucket + 0.5f) / DryBuckets;
         float alphaMult = Mathf.Lerp(1f, 0.32f, effect);
         Color dried = new Color(
             Mathf.Lerp(c.r, 0.50f, effect * 0.9f),
