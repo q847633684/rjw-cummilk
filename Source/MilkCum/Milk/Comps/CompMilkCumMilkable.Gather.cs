@@ -623,7 +623,14 @@ public partial class CompMilkCumMilkable : CompMilkable
         float drained = DrainDualStore(
             amountToTake, GatheredDrainedKeysScratch, ignoreBreastLock: false, GatheredDrainedAmountsScratch,
             wantIsNutrition: false, sideOptions: milkSideOpts);
+        if (drained > 0f)
+            MilkingSprayVisualHelper.Burst(pawn, drained);
         // 挤空/明显排池后清掉溢出累计量，避免 Alert 挤干仍常驻
+        if (Fullness < maxFullness * 0.45f)
+        {
+            ShirtWetLeft = 0f;
+            ShirtWetRight = 0f;
+        }
         if (Fullness < maxFullness * 0.5f)
             overflowAccumulator = 0f;
         else if (drained > 0f)

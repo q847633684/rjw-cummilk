@@ -97,6 +97,8 @@ public static class MilkCumDefOf
     public static HediffDef MilkCum_BreastsEngorged;
     public static HediffDef MilkCum_BodyFluidFacade;
     public static ThingDef MilkCum_NursingPad;
+    public static ThingDef MilkCum_AbsorbentUnderwear;
+    public static ThingDef MilkCum_NippleRing;
     public static ThingDef MilkCum_LactationStimBra;
     public static ThingDef MilkCum_FluidSealSuit;
     public static ThingDef MilkCum_DonorInseminationSyringe;

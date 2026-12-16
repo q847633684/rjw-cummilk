@@ -7,6 +7,7 @@ using rjw;
 using Cumpilation.Cumflation;
 using Cumpilation;
 using Cumpilation.Gathering;
+using MilkCum.Milk.Helpers;
 
 namespace Cumpilation.Leaking;
 
@@ -81,6 +82,8 @@ public class HediffComp_LeakCum : HediffComp
             fluid = DefOfs.Cum;
         }
         amountLeaked += CumflationUtility.FluidAmountRequiredToCumflatePawn(parent.pawn, fluid) * severityDelta * Props.leakMult * Settings.LeakMult;
+        amountLeaked = ApparelFluidHelper.AbsorbGenitalLeakAmount(parent.pawn, amountLeaked);
+        if (amountLeaked <= 0f) return;
         if (!GatheringUtility.TryGetFilthStep(fluid, out float fluidPerFilth)) return;
         while (amountLeaked >= fluidPerFilth)
         {

@@ -74,6 +74,9 @@ public partial class CompMilkCumMilkable : CompMilkable
     private bool sucklersDefaultsApplied;
     private int updateTick = 0;
     private bool cachedActive = false;
+    /// <summary>溢奶湿衣：左/右胸前洇湿 0~1，排空或换垫后衰减。</summary>
+    public float ShirtWetLeft;
+    public float ShirtWetRight;
     /// <summary>满池溢出：累计溢出量，达到阈值时生成地面污物（不扣水位）。</summary>
     private float overflowAccumulator = 0f;
     /// <summary>BUG-05：Hydraulic 溢奶捕获缓冲。每 tick 捕获量远小于一瓶，累积到整瓶再产出，避免静默蒸发。</summary>
@@ -331,6 +334,8 @@ public partial class CompMilkCumMilkable : CompMilkable
         Scribe_Values.Look(ref breastfedAmount, "BreastfedAmount", 0f);
         Scribe_Values.Look(ref leftFullness, "PoolLeftFullness", 0f);
         Scribe_Values.Look(ref rightFullness, "PoolRightFullness", 0f);
+        Scribe_Values.Look(ref ShirtWetLeft, "MilkCum.ShirtWetLeft", 0f);
+        Scribe_Values.Look(ref ShirtWetRight, "MilkCum.ShirtWetRight", 0f);
         Scribe_Values.Look(ref overflowAccumulator, "PoolOverflowAccumulator", 0f);
         Scribe_Values.Look(ref overflowCapturedBuffer, "MilkCum.OverflowCapturedBuffer", 0f);
         Scribe_Values.Look(ref lastGatheredTick, "PoolLastGatheredTick", -1);
@@ -709,6 +714,11 @@ public partial class CompMilkCumMilkable : CompMilkable
             PlugEngorgementHelper.UpdatePlugEngorgedHediff(p);
         if (p.IsAdult() && p.IsHashIntervalTick(90, delta))
             BodyFluidVisualHelper.TickFacadeFor(p);
+        if (p.IsAdult() && p.IsHashIntervalTick(120, delta))
+        {
+            SplashSurfaceDryHelper.TickPawn(p);
+            RealisticOverflowWetHelper.TickDry(this, 120);
+        }
 
         bool colonyReady = p.SpawnedOrAnyParentSpawned && p.Faction != null && p.IsColonyPawn();
 

@@ -30,7 +30,9 @@ public static class PatchBootstrap
             ns => ns == "MilkCum.Milk.HarmonyPatches"
                 || ns.StartsWith("MilkCum.Milk.HarmonyPatches.")
                 || ns == "MilkCum.Milk.Comps"
-                || ns.StartsWith("MilkCum.Milk.Comps."),
+                || ns.StartsWith("MilkCum.Milk.Comps.")
+                || ns == "MilkCum.Milk.Helpers"
+                || ns.StartsWith("MilkCum.Milk.Helpers."),
             skip: new HashSet<Type> { typeof(CompMilkable_Patch) });
 
         CompMilkable_Patch.ApplyPatches(harmony);

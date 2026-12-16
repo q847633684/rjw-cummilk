@@ -50,6 +50,22 @@ public static class ApparelFluidHelper
         return remaining;
     }
 
+    /// <summary>下身泄漏污物当量吸收；返回仍应生成污物的量。</summary>
+    public static float AbsorbGenitalLeakAmount(Pawn pawn, float filthAmount)
+    {
+        if (pawn == null || filthAmount <= 0f) return filthAmount;
+        var worn = pawn.apparel?.WornApparel;
+        if (worn == null) return filthAmount;
+        float remaining = filthAmount;
+        for (int i = 0; i < worn.Count && remaining > 0f; i++)
+        {
+            var pad = worn[i]?.TryGetComp<Comp_ApparelFluidAbsorb>();
+            if (pad == null || !pad.AbsorbsGenital) continue;
+            remaining = pad.TryAbsorbGenitalLeak(remaining);
+        }
+        return remaining;
+    }
+
     /// <summary>封闭：压溢奶污物，并尝试导流到床边站/泵管网。</summary>
     public static float SealMilkOverflow(Pawn pawn, float amount)
     {
@@ -61,7 +77,7 @@ public static class ApparelFluidHelper
         {
             var seal = worn[i]?.TryGetComp<Comp_ApparelFluidSeal>();
             if (seal == null) continue;
-            remaining = seal.InterceptMilk(remaining);
+            remaining = seal.InterceptMilk(pawn, remaining);
         }
         return remaining;
     }

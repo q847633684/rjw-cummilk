@@ -340,21 +340,33 @@ public partial class CompMilkCumMilkable : CompMilkable
     }
 
     /// <summary>AutoStop 对丢弃溢漏；否则乘 OverflowSensitivity。</summary>
-    static float ApplyPairOverflowTraits(float overflow, BreastPoolEntry left, BreastPoolEntry right)
+    float ApplyPairOverflowTraits(float overflow, BreastPoolEntry left, BreastPoolEntry right)
     {
         if (overflow <= 0f) return 0f;
         if (left.AutoStopWithoutOverflow && right.AutoStopWithoutOverflow) return 0f;
         float sens = 0.5f * (left.OverflowSensitivity + right.OverflowSensitivity);
         if (left.AutoStopWithoutOverflow || right.AutoStopWithoutOverflow)
-            sens *= 0.5f; // 混装：仅非停流侧贡献
-        return overflow * Mathf.Max(0f, sens);
+            sens *= 0.5f;
+        float ring = Mathf.Max(
+            NippleRingHelper.OverflowSensMult(Pawn, left, this),
+            NippleRingHelper.OverflowSensMult(Pawn, right, this));
+        return overflow * Mathf.Max(0f, sens) * ring;
     }
 
-    static float ApplySingleOverflowTraits(float overflow, BreastPoolEntry e)
+    float ApplySingleOverflowTraits(float overflow, BreastPoolEntry e)
     {
         if (overflow <= 0f) return 0f;
         if (e.AutoStopWithoutOverflow) return 0f;
-        return overflow * Mathf.Max(0f, e.OverflowSensitivity);
+        return overflow * Mathf.Max(0f, e.OverflowSensitivity)
+            * NippleRingHelper.OverflowSensMult(Pawn, e, this);
+    }
+
+    /// <summary>封闭乳胶/密封衣截留的溢奶入泵线缓冲（非污物）。</summary>
+    public void CaptureDivertedOverflow(float amount)
+    {
+        if (amount <= 0f || Pawn == null) return;
+        overflowCapturedBuffer = Mathf.Min(overflowCapturedBuffer + amount, 25f);
+        TryEmitLowQualityOverflowMilk();
     }
 
     /// <summary>营养/口渴按实际溢出量结算；自动停流侧丢掉的溢出不计。灵敏度只放大污物。</summary>
@@ -810,6 +822,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     private void HandleOverflow(float overflowThisTick)
     {
         if (overflowThisTick <= 0f || Pawn == null || !Pawn.Spawned || Pawn.Map == null) { return; }
+        RealisticOverflowWetHelper.OnOverflow(this, overflowThisTick);
         overflowThisTick *= EcoSocialHelper.GetApparelOverflowAmountMult(Pawn);
         overflowThisTick = ApparelFluidHelper.SealMilkOverflow(Pawn, overflowThisTick);
         overflowThisTick = ApparelFluidHelper.AbsorbMilkOverflow(Pawn, overflowThisTick);

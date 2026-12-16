@@ -99,4 +99,70 @@
             </li>
         </comps>
     </ThingDef>
+
+    <ThingDef ParentName="ApparelNoQualityBase">
+        <defName>MilkCum_AbsorbentUnderwear</defName>
+        <label>absorbent briefs</label>
+        <description>Liners that soak genital leaks before they hit the floor. Replace when saturated.</description>
+        <techLevel>Industrial</techLevel>
+        <graphicData>
+            <texPath>Things/Item/Resource/Rag</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <statBases>
+            <Mass>0.12</Mass>
+            <WorkToMake>900</WorkToMake>
+            <EquipDelay>2</EquipDelay>
+        </statBases>
+        <costList>
+            <Cloth>18</Cloth>
+        </costList>
+        <recipeMaker>
+            <researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+            <recipeUsers><li>ElectricTailoringBench</li><li>HandTailoringBench</li></recipeUsers>
+        </recipeMaker>
+        <apparel>
+            <bodyPartGroups><li>Legs</li></bodyPartGroups>
+            <layers><li>OnSkin</li></layers>
+        </apparel>
+        <comps>
+            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelFluidAbsorb">
+                <capacity>0.42</capacity>
+                <milkOnly>false</milkOnly>
+                <genitalFluids>true</genitalFluids>
+            </li>
+        </comps>
+    </ThingDef>
+
+    <ThingDef ParentName="ApparelNoQualityBase">
+        <defName>MilkCum_NippleRing</defName>
+        <label>nipple rings</label>
+        <description>Metal rings through the nipples. Very full breasts may leak more along the ring; does not change milk yield.</description>
+        <techLevel>Industrial</techLevel>
+        <graphicData>
+            <texPath>Things/Item/Resource/Steel</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <drawSize>0.65</drawSize>
+        </graphicData>
+        <statBases>
+            <Mass>0.02</Mass>
+            <WorkToMake>1500</WorkToMake>
+            <EquipDelay>3</EquipDelay>
+        </statBases>
+        <costList>
+            <Steel>8</Steel>
+        </costList>
+        <recipeMaker>
+            <researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+            <recipeUsers><li>TableMachining</li><li>ElectricSmithy</li></recipeUsers>
+        </recipeMaker>
+        <apparel>
+            <bodyPartGroups><li>Torso</li></bodyPartGroups>
+            <layers><li>MilkCum_BreastSkinDevice</li></layers>
+            <wornGraphicPath>Things/Item/Resource/Steel</wornGraphicPath>
+        </apparel>
+        <comps>
+            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelNippleRing"/>
+        </comps>
+    </ThingDef>
 </Defs>

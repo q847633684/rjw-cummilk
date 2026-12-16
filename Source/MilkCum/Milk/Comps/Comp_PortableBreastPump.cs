@@ -146,6 +146,7 @@ public class Comp_PortableBreastPump : ThingComp
         {
             eq.MarkGatheredNow();
             BodyFluidVisualHelper.PulseActivity(wearer, milk: 0.1f);
+            MilkingSprayVisualHelper.Burst(wearer, drained);
         }
 
         if (drained <= 0f || drainedAmounts.Count == 0) return;
@@ -321,6 +322,15 @@ public class Comp_PortableBreastPump : ThingComp
         foreach (var kv in storedBySide)
             t += kv.Value;
         return t;
+    }
+
+    /// <summary>瓶液位贴图：单侧缓冲 0~1 瓶当量的峰值。</summary>
+    public float MaxSideStoredUnits()
+    {
+        float max = 0f;
+        foreach (var kv in storedBySide)
+            max = Mathf.Max(max, kv.Value);
+        return max;
     }
 
     public override string CompInspectStringExtra()
