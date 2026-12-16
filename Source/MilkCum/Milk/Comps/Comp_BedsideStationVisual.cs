@@ -48,8 +48,18 @@ public class Comp_BedsideStationVisual : ThingComp
             userPos.y = altitude;
             Vector3 cup = userPos + new Vector3(-0.1f, 0f, 0.12f);
             float wiggle = (Find.TickManager.TicksGame + pawn.thingIDNumber) * 0.17f;
-            MilkCumMapVisualHelper.DrawHose(cup, hook, altitude, wiggle);
+            Vector3 hoseStart = LatexPortVisualHelper.ResolveHoseStart(pawn, LatexPortVisualHelper.PortKind.Chest, cup, altitude);
+            MilkCumMapVisualHelper.DrawHose(hoseStart, hook, altitude, wiggle);
             FuckMachineVisualHelper.DrawFillBar(cup + new Vector3(0f, 0f, 0.06f), pumpComp.MaxSideStoredUnits(), altitude);
+
+            var genPump = Comp_PortableGenitalPumpBase.GetWornGenitalPump(pawn);
+            var genComp = genPump?.TryGetComp<Comp_PortableGenitalPumpBase>();
+            if (genComp != null && genComp.AutoPump && LatexPortVisualHelper.WearingPort(pawn, LatexPortVisualHelper.PortKind.Crotch))
+            {
+                Vector3 groin = userPos + new Vector3(0f, 0f, -0.08f);
+                Vector3 crotchStart = LatexPortVisualHelper.ResolveHoseStart(pawn, LatexPortVisualHelper.PortKind.Crotch, groin, altitude);
+                MilkCumMapVisualHelper.DrawHose(crotchStart, hook, altitude, wiggle + 2.1f);
+            }
         }
     }
 

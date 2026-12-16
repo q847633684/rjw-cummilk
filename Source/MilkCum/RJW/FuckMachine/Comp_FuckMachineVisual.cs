@@ -53,7 +53,8 @@ public class Comp_FuckMachineVisual : ThingComp
         {
             Vector3 cup = userPos + new Vector3(-0.1f, 0f, 0.12f);
             Vector3 hook = root + new Vector3(0.12f, 0f, -0.1f);
-            MilkCumMapVisualHelper.DrawHose(cup, hook, altitude, wiggle + user.thingIDNumber * 0.01f);
+            Vector3 hoseStart = LatexPortVisualHelper.ResolveHoseStart(user, LatexPortVisualHelper.PortKind.Chest, cup, altitude);
+            MilkCumMapVisualHelper.DrawHose(hoseStart, hook, altitude, wiggle + user.thingIDNumber * 0.01f);
             FuckMachineVisualHelper.DrawFillBar(cup + new Vector3(0f, 0f, 0.06f), pumpComp.MaxSideStoredUnits(), altitude);
         }
     }
