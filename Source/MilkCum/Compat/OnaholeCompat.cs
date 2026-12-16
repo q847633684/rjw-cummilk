@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using MilkCum.Milk.Comps;
@@ -11,10 +12,18 @@ namespace MilkCum.Compat;
 /// <summary>RJW Onahole Extension 软联动：未装则无效果。</summary>
 public static class OnaholeCompat
 {
+    struct PumpPauseState
+    {
+        public bool BreastWasOn;
+        public bool GenitalWasOn;
+    }
+
     static bool _applied;
+    static MethodInfo _isOnahole;
+    static readonly Dictionary<int, PumpPauseState> PauseByPawnId = new();
 
     public static bool Installed =>
-        ModLister.AnyFromListActive(new System.Collections.Generic.List<string> { "rjw.onahole", "rim.job.world.onahole" });
+        ModLister.AnyFromListActive(new List<string> { "rjw.onahole", "rim.job.world.onahole" });
 
     public static void ApplyPatches(Harmony harmony)
     {
@@ -22,21 +31,32 @@ public static class OnaholeCompat
         _applied = true;
         try
         {
-            Type bindType = AccessTools.TypeByName("OnaholeExtension.Building_OnaholeBed")
-                ?? AccessTools.TypeByName("RJW_Onahole.CompOnaholeBind");
-            if (bindType == null)
+            Type bedType = AccessTools.TypeByName("RJW_Onahole.Building_OnaholeBed");
+            if (bedType == null)
             {
-                Log.Message("[MilkCum] Onahole extension not found; soft link inactive.");
+                Log.Message("[MilkCum] Onahole bed type not found; soft link inactive.");
                 return;
             }
-            foreach (var name in new[] { "TryBindPawn", "NotifyBind", "BindPawn" })
-            {
-                var m = AccessTools.Method(bindType, name);
-                if (m == null) continue;
-                harmony.Patch(m, postfix: new HarmonyMethod(typeof(OnaholeCompat), nameof(OnBind_Postfix)));
-                Log.Message($"[MilkCum] Onahole soft link via {bindType.Name}.{name}");
-                break;
-            }
+
+            var bind = AccessTools.Method(bedType, "Notify_PawnBind");
+            var unbind = AccessTools.Method(bedType, "Notify_PawnUnbind");
+            if (bind != null)
+                harmony.Patch(bind, postfix: new HarmonyMethod(typeof(OnaholeCompat), nameof(OnBind_Postfix)));
+            if (unbind != null)
+                harmony.Patch(unbind, postfix: new HarmonyMethod(typeof(OnaholeCompat), nameof(OnUnbind_Postfix)));
+
+            harmony.Patch(
+                AccessTools.Method(typeof(Comp_PortableBreastPump), nameof(Comp_PortableBreastPump.CompTickRare)),
+                prefix: new HarmonyMethod(typeof(OnaholeCompat), nameof(BreastPumpTick_Prefix)));
+            harmony.Patch(
+                AccessTools.Method(typeof(Comp_PortableGenitalPumpBase), nameof(Comp_PortableGenitalPumpBase.CompTickRare)),
+                prefix: new HarmonyMethod(typeof(OnaholeCompat), nameof(GenitalPumpTick_Prefix)));
+
+            harmony.Patch(
+                AccessTools.Method(typeof(ApparelGraphicRecordGetter), nameof(ApparelGraphicRecordGetter.TryGetGraphicApparel)),
+                prefix: new HarmonyMethod(typeof(OnaholeCompat), nameof(PlugGraphic_Prefix)));
+
+            Log.Message("[MilkCum] Onahole soft link active (bind/unbind, portable pump, plug hide).");
         }
         catch (Exception ex)
         {
@@ -44,6 +64,7 @@ public static class OnaholeCompat
         }
     }
 
+    // Harmony passes Bed + Pawn from Building_OnaholeBed.Notify_PawnBind — keep signature compatible via object pawn param.
     public static void OnBind_Postfix(Pawn pawn)
     {
         if (pawn == null) return;
@@ -51,15 +72,65 @@ public static class OnaholeCompat
         BodyFluidVisualHelper.PulseActivity(pawn, cum: 0.12f, girl: 0.1f);
     }
 
+    public static void OnUnbind_Postfix(Pawn pawn)
+    {
+        if (pawn == null) return;
+        if (!PauseByPawnId.TryGetValue(pawn.thingIDNumber, out PumpPauseState state))
+            return;
+        PauseByPawnId.Remove(pawn.thingIDNumber);
+        Comp_PortableBreastPump.TryResumePumpAfterAccess(pawn, state.BreastWasOn);
+        Comp_PortableGenitalPumpBase.TryResumeGenitalPumpAfterAccess(pawn, state.GenitalWasOn);
+    }
+
     static void PausePortableGear(Pawn pawn)
     {
-        Comp_PortableBreastPump.TryStopPumpForAccess(pawn, pawn, out _);
-        Comp_PortableGenitalPumpBase.TryStopGenitalPumpForAccess(pawn, pawn, out _);
-        var plugDef = DefDatabase<ThingDef>.GetNamedSilentFail("Cumpilation_Apparel_Plug");
-        Apparel plug = plugDef == null
-            ? null
-            : pawn.apparel?.WornApparel?.Find(a => a?.def == plugDef);
-        if (plug != null)
-            pawn.apparel.TryDrop(plug, out _, pawn.Position, true);
+        var state = new PumpPauseState();
+        Comp_PortableBreastPump.TryStopPumpForAccess(pawn, pawn, out state.BreastWasOn);
+        Comp_PortableGenitalPumpBase.TryStopGenitalPumpForAccess(pawn, pawn, out state.GenitalWasOn);
+        PauseByPawnId[pawn.thingIDNumber] = state;
     }
+
+    public static bool IsPawnBound(Pawn pawn)
+    {
+        if (pawn == null || !Installed) return false;
+        _isOnahole ??= AccessTools.Method("RJW_Onahole.Extensions.OnaholeExt:IsOnahole", new[] { typeof(Pawn) });
+        if (_isOnahole == null) return PauseByPawnId.ContainsKey(pawn.thingIDNumber);
+        return (bool)_isOnahole.Invoke(null, new object[] { pawn });
+    }
+
+    public static bool ShouldHidePlug(Pawn wearer, Apparel apparel)
+    {
+        if (wearer == null || apparel == null || !IsPawnBound(wearer)) return false;
+        var plugDef = DefDatabase<ThingDef>.GetNamedSilentFail("Cumpilation_Apparel_Plug");
+        return plugDef != null && apparel.def == plugDef;
+    }
+
+    public static bool BreastPumpTick_Prefix(Comp_PortableBreastPump __instance)
+    {
+        if (!Installed) return true;
+        Pawn wearer = (__instance.parent as Apparel)?.Wearer;
+        if (wearer == null || !IsPawnBound(wearer)) return true;
+        if (__instance.AutoPump)
+            Comp_PortableBreastPump.TryStopPumpForAccess(wearer, wearer, out _);
+        return false;
+    }
+
+    public static bool GenitalPumpTick_Prefix(Comp_PortableGenitalPumpBase __instance)
+    {
+        if (!Installed) return true;
+        Pawn wearer = (__instance.parent as Apparel)?.Wearer;
+        if (wearer == null || !IsPawnBound(wearer)) return true;
+        if (__instance.AutoPump)
+            Comp_PortableGenitalPumpBase.TryStopGenitalPumpForAccess(wearer, wearer, out _);
+        return false;
+    }
+
+    public static bool PlugGraphic_Prefix(Apparel apparel, ref bool __result, ref ApparelGraphicRecord rec)
+    {
+        if (!ShouldHidePlug(apparel?.Wearer, apparel)) return true;
+        rec = new ApparelGraphicRecord(null, null);
+        __result = false;
+        return false;
+    }
+
 }

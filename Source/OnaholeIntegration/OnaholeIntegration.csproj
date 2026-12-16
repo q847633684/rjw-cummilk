@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>MilkCum_Onahole</AssemblyName>
+    <OutDir>../../Versions/$(Configuration)/Integrations/Onahole/Assemblies/</OutDir>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <RJWOnaholePath Condition="'$(RJWOnaholePath)'==''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\rimjobworld-onahole-extension\Versions\1.7\Assemblies\RJW_Onahole.dll</RJWOnaholePath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MilkCum\MilkCum.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+    <Reference Include="RJW_Onahole" Condition="Exists('$(RJWOnaholePath)')">
+      <HintPath>$(RJWOnaholePath)</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PipeSystem" Condition="Exists('$(PipeSystemPath)')">
+      <HintPath>$(PipeSystemPath)</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

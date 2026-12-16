@@ -29,5 +29,7 @@
 		<li IfModActive="rjw.sexperience.ideology">Integrations/ACI_SexperienceIdeo</li>
 		<li IfModActive="oskarpotocki.vanillafactionsexpanded.core">Integrations/PipeSystem</li>
 		<li IfModActive="oskarpotocki.vanillafactionsexpanded.core">Versions/1.7/Integrations/PipeSystem</li>
+		<li IfModActive="rjw.onahole,rim.job.world.onahole">Integrations/Onahole</li>
+		<li IfModActive="rjw.onahole,rim.job.world.onahole">Versions/1.7/Integrations/Onahole</li>
 	</v1.7>
 </loadFolders>
