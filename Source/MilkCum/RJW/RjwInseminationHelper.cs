@@ -11,12 +11,21 @@ public static class RjwInseminationHelper
 {
     static MethodInfo _impregnate;
 
-    public static bool TryInseminate(Pawn recipient, Comp_DonorSemen sample)
+    public static bool TryInseminate(Pawn recipient, Comp_DonorSemen sample, Pawn medic = null)
     {
         if (recipient == null || sample == null || !recipient.IsAdult()) return false;
         Pawn donor = sample.donor;
         if (donor == null) return false;
-        if (!Rand.Chance(0.32f * sample.EffectiveVitality())) return false;
+        if (!donor.IsAdult()) return false;
+
+        float chance = 0.32f * sample.EffectiveVitality();
+        if (medic != null)
+        {
+            int med = medic.skills?.GetSkill(SkillDefOf.Medicine)?.Level ?? 0;
+            chance *= 0.85f + med * 0.035f;
+        }
+
+        if (!Rand.Chance(chance)) return false;
 
         TryRjwImpregnate(recipient, donor);
         return recipient.health?.hediffSet?.HasHediff(HediffDefOf.PregnantHuman) == true

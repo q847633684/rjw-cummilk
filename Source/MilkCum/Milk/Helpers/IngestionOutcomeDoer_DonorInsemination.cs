@@ -16,5 +16,7 @@ public class IngestionOutcomeDoer_DonorInsemination : IngestionOutcomeDoer
             Messages.Message("MilkCum.InseminationSuccess".Translate(pawn.LabelShort), pawn, MessageTypeDefOf.PositiveEvent);
         else
             Messages.Message("MilkCum.InseminationFail".Translate(pawn.LabelShort), pawn, MessageTypeDefOf.RejectInput);
+
+        DonorInseminationInfectionUtility.TryRollInfection(pawn, DonorInseminationInfectionUtility.SelfIngestInfectionChance);
     }
 }
