@@ -23,9 +23,11 @@ public static class NiceHealthTabCompat
     {
         if (_applied || harmony == null) return;
         _applied = true;
+        if (!Installed) return;
         try
         {
             TryIgnoreBenignHediffs();
+            NiceHealthTabDollOverlay.TryInstall(harmony);
             var healthUtil = typeof(HealthCardUtility);
             _drawHealthCard = AccessTools.Method(healthUtil, "DrawPawnHealthCard",
                 new[] { typeof(Rect), typeof(Pawn), typeof(bool), typeof(bool) });
@@ -59,10 +61,11 @@ public static class NiceHealthTabCompat
 
     public static void DrawHealthCard_Postfix(Rect rect, Pawn pawn)
     {
-        if (pawn == null || !pawn.RaceProps.Humanlike || !pawn.IsAdult()) return;
-        BodyFluidVisualHelper.SyncFacadeHediff(pawn);
+        if (!Installed || pawn == null || !pawn.RaceProps.Humanlike || !pawn.IsAdult()) return;
         var levels = BodyFluidVisualHelper.Read(pawn);
-        if (levels.Max01 < 0.05f && Comp_PortableBreastPump.GetWornBreastPump(pawn) == null) return;
+        if (levels.Max01 < 0.05f
+            && Comp_PortableBreastPump.GetWornBreastPump(pawn) == null
+            && NiceHealthTabDollOverlay.GetWornNursingPad(pawn) == null) return;
 
         float x = rect.xMax - 78f;
         float y = rect.y + 6f;
