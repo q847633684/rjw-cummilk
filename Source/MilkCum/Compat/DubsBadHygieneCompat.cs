@@ -290,18 +290,25 @@ public static partial class DubsBadHygieneCompat
             }
         }
 
-        // 2) 淋浴/泡澡清 Bukkake 并减炎（Hygiene 突升 >= +0.18）
-        if (MilkCumSettings.enableDbhHygieneFeedback && _cachedHygieneNeedDef != null)
+        // 2) 淋浴/泡澡：清 DUR 风干表层；联动开启时整队清 Bukkake 并减炎（Hygiene 突升 >= +0.18）
+        if (_cachedHygieneNeedDef != null)
         {
             Need hygiene = pawn.needs.TryGetNeed(_cachedHygieneNeedDef);
             if (hygiene != null)
             {
                 float cur = hygiene.CurLevelPercentage;
                 if (_lastHygienePct.TryGetValue(id, out float prev) && cur - prev >= 0.18f)
-                    TryWashBukkakeAndEaseMastitis(pawn);
+                {
+                    BukkakeSurfaceDryHelper.TryClearDryingTopLayerOnBodyWash(pawn);
+                    if (MilkCumSettings.enableDbhHygieneFeedback)
+                        TryWashBukkakeAndEaseMastitis(pawn);
+                }
                 _lastHygienePct[id] = cur;
             }
+        }
 
+        if (MilkCumSettings.enableDbhHygieneFeedback && _cachedHygieneNeedDef != null)
+        {
             // 3) 踩在人奶污物格上扣卫生
             if (pawn.Map != null && MilkCumDefOf.MilkCum_HumanMilkFilth != null)
             {

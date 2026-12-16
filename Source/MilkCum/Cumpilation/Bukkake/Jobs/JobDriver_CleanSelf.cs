@@ -36,6 +36,7 @@ public class JobDriver_CleanSelf : JobDriver
         {
             initAction = delegate ()
             {
+                BukkakeSurfaceDryHelper.TryClearDryingTopLayerOnBodyWash(pawn);
                 //get one of the cum hediffs, reduce its severity
                 Hediff hediff =  BukkakeUtility.SplashesOnPawn(pawn).FirstOrFallback(null);
 

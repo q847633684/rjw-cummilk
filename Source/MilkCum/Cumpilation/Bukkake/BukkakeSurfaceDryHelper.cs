@@ -1,3 +1,4 @@
+using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
 
@@ -9,9 +10,21 @@ public static class BukkakeSurfaceDryHelper
     public static void NotifySplash(Pawn pawn, bool head, bool body)
     {
         if (pawn?.health?.hediffSet == null) return;
+        var comp = GetSurfaceWetComp(pawn);
+        comp?.MarkFresh(head, body);
+    }
+
+    /// <summary>洗澡或清洗身体时清除正在风干的最上层精斑（仅成人；不减 Severity）。</summary>
+    public static void TryClearDryingTopLayerOnBodyWash(Pawn pawn)
+    {
+        if (pawn?.health?.hediffSet == null || !pawn.IsAdult()) return;
+        GetSurfaceWetComp(pawn)?.ClearDryingTopLayer();
+    }
+
+    static HediffComp_BukkakeSurfaceWet GetSurfaceWetComp(Pawn pawn)
+    {
         var ctrl = pawn.health.hediffSet.GetFirstHediffOfDef(
             DefDatabase<HediffDef>.GetNamedSilentFail("Cumpilation_Hediff_BukkakeController"));
-        var comp = ctrl?.TryGetComp<HediffComp_BukkakeSurfaceWet>();
-        comp?.MarkFresh(head, body);
+        return ctrl?.TryGetComp<HediffComp_BukkakeSurfaceWet>();
     }
 }

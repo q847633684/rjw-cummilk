@@ -29,6 +29,15 @@ public class HediffComp_BukkakeSurfaceWet : HediffComp
             parent.pawn.Drawer?.renderer?.SetAllGraphicsDirty();
     }
 
+    /// <summary>洗浴/清洗身体：去掉 DUR 最上层风干变暗，不改 Splash Severity。</summary>
+    public void ClearDryingTopLayer()
+    {
+        if (topWet01 >= 1f && headWet01 >= 1f) return;
+        topWet01 = 1f;
+        headWet01 = 1f;
+        parent?.pawn?.Drawer?.renderer?.SetAllGraphicsDirty();
+    }
+
     public override void CompPostMake()
     {
         base.CompPostMake();
