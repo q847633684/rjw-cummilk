@@ -20,6 +20,7 @@ public static class RimworldAnimationsCompat
     static FieldInfo _animationTicksField;
     static Type _keyframesWorkerType;
     static MethodInfo _soundAtTick;
+    static MethodInfo _visibleAtTick;
 
     public static bool Installed => ModsConfig.IsActive(PackageId);
 
@@ -41,8 +42,9 @@ public static class RimworldAnimationsCompat
         _currentAnimation = AccessTools.Property(_compType, "CurrentAnimation");
         _animationTicksField = AccessTools.Field(_compType, "animationTicks");
         _soundAtTick = AccessTools.Method(_keyframesWorkerType, "soundAtTick");
+        _visibleAtTick = AccessTools.Method(_keyframesWorkerType, "visibleAtTick");
         if (_checkSounds == null || _isAnimatingGetter == null || _currentAnimation == null
-            || _animationTicksField == null || _soundAtTick == null)
+            || _animationTicksField == null || _soundAtTick == null || _visibleAtTick == null)
         {
             Log.Warning("[MilkCum] Rimworld Animations CompExtendedAnimator API mismatch; body-fluid thrust hook skipped.");
             return;
@@ -50,6 +52,33 @@ public static class RimworldAnimationsCompat
 
         harmony.Patch(_checkSounds, postfix: new HarmonyMethod(typeof(RimworldAnimationsCompat), nameof(CheckAndPlaySounds_Postfix)));
         Log.Message("[MilkCum] Rimworld Animations thrust body-fluid remind hook active.");
+    }
+
+    public static bool IsPawnAnimating(Pawn pawn)
+    {
+        if (!Installed || pawn?.AllComps == null || _compType == null || _isAnimatingGetter == null) return false;
+        for (int i = 0; i < pawn.AllComps.Count; i++)
+        {
+            var comp = pawn.AllComps[i];
+            if (!_compType.IsInstanceOfType(comp)) continue;
+            return (bool)_isAnimatingGetter.Invoke(comp, null);
+        }
+
+        return false;
+    }
+
+    /// <summary>当前动画帧下 Body 被关键帧藏起时不画胸前叠层 / 胸泵。</summary>
+    public static bool IsBodyHidden(PawnRenderTree tree, PawnRenderNode body)
+    {
+        if (!Installed || tree?.currentAnimation == null || body == null || _keyframesWorkerType == null)
+            return false;
+        if (!(_visibleAtTick != null && body.AnimationWorker != null
+              && _keyframesWorkerType.IsInstanceOfType(body.AnimationWorker)))
+            return false;
+        if (_visibleAtTick.Invoke(body.AnimationWorker,
+                new object[] { tree.AnimationTick, tree.currentAnimation, body }) is bool visible)
+            return !visible;
+        return false;
     }
 
     public static void CheckAndPlaySounds_Postfix(object __instance)

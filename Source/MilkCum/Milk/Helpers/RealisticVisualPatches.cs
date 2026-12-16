@@ -143,6 +143,8 @@ public static class Patch_PawnRenderer_OverflowWetStain
         var pawnField = AccessTools.FieldRefAccess<PawnRenderer, Pawn>("pawn");
         Pawn pawn = pawnField(__instance);
         if (pawn?.Map == null || !pawn.Spawned || !pawn.IsAdult()) return;
+        if (!PawnRenderPoseVisualHelper.ShouldDrawChestOverlay(pawn)) return;
+        PawnRenderPoseVisualHelper.SyncApparelForRenderPass(pawn);
         var milk = pawn.CompMilkCumMilkable();
         if (milk == null || RealisticOverflowWetHelper.MaxWet01(milk) < 0.08f) return;
         if (!TorsoOuterApparelWetHelper.HasVisibleTorsoLayer(pawn)) return;
@@ -171,6 +173,8 @@ public static class Patch_PawnRenderer_BodyFluidRemind
         var pawnField = AccessTools.FieldRefAccess<PawnRenderer, Pawn>("pawn");
         Pawn pawn = pawnField(__instance);
         if (pawn?.Map == null || !pawn.Spawned || !pawn.IsAdult()) return;
+        if (!PawnRenderPoseVisualHelper.ShouldDrawChestOverlay(pawn)) return;
+        PawnRenderPoseVisualHelper.SyncApparelForRenderPass(pawn);
         if (MilkCumDefOf.MilkCum_BodyFluidFacade == null) return;
         var h = pawn.health?.hediffSet?.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_BodyFluidFacade);
         var comp = h?.TryGetComp<HediffComp_MilkCumBodyFluid>();

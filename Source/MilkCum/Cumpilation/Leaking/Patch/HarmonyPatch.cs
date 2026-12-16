@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Cumpilation;
 using HarmonyLib;
+using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
 
@@ -25,5 +26,8 @@ public class Patch_GetDrawParms
         {
             __result.flags &= ~PawnRenderFlags.Clothes;
         }
+
+        if (pawn != null)
+            PawnRenderPoseVisualHelper.CacheDrawParms(pawn, __result);
     }
 }

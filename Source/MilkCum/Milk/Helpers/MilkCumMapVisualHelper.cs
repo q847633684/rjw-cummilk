@@ -92,34 +92,43 @@ public static class MilkCumMapVisualHelper
         if (pawn == null) return;
         float max = Mathf.Max(wetLeft, wetRight);
         if (max < 0.08f) return;
-        Texture2D tex = WetForRotation(pawn.Rotation);
+        Rot4 facing = PawnRenderPoseVisualHelper.OverlayFacing(pawn);
+        Texture2D tex = WetForRotation(facing);
         if (tex == null) return;
         Vector3 basePos = pawn.DrawPos + worldOffset;
         basePos.y = altitude;
-        float chestZ = 0.12f;
-        float spread = 0.07f;
-        if (pawn.Rotation == Rot4.South || pawn.Rotation == Rot4.North)
+        float chestZ = PawnRenderPoseVisualHelper.ChestZ;
+        float spread = PawnRenderPoseVisualHelper.ChestSpread;
+        if (facing == Rot4.South || facing == Rot4.North)
         {
             float aL = Mathf.Clamp01(wetLeft) * 0.92f;
             float aR = Mathf.Clamp01(wetRight) * 0.92f;
             if (aL > 0.05f)
             {
-                Vector3 p = basePos + new Vector3(-spread, 0f, chestZ);
-                DrawBillboard(tex, p, new Vector2(0.22f, 0.26f), RotationYaw(pawn.Rotation), new Color(1f, 1f, 1f, aL), altitude);
+                Vector3 p = basePos + ChestOffset(pawn, -spread, chestZ);
+                DrawBillboard(tex, p, new Vector2(0.22f, 0.26f), RotationYaw(facing), new Color(1f, 1f, 1f, aL), altitude);
             }
             if (aR > 0.05f)
             {
-                Vector3 p = basePos + new Vector3(spread, 0f, chestZ);
-                DrawBillboard(tex, p, new Vector2(0.22f, 0.26f), RotationYaw(pawn.Rotation), new Color(1f, 1f, 1f, aR), altitude);
+                Vector3 p = basePos + ChestOffset(pawn, spread, chestZ);
+                DrawBillboard(tex, p, new Vector2(0.22f, 0.26f), RotationYaw(facing), new Color(1f, 1f, 1f, aR), altitude);
             }
             return;
         }
-        float sideA = pawn.Rotation == Rot4.East ? wetRight : wetLeft;
+        float sideA = facing == Rot4.East ? wetRight : wetLeft;
         sideA = Mathf.Clamp01(sideA) * 0.9f;
         if (sideA < 0.05f) return;
-        float xOff = pawn.Rotation == Rot4.East ? spread : -spread;
-        DrawBillboard(tex, basePos + new Vector3(xOff, 0f, chestZ), new Vector2(0.24f, 0.28f), RotationYaw(pawn.Rotation),
+        float xOff = facing == Rot4.East ? spread : -spread;
+        DrawBillboard(tex, basePos + ChestOffset(pawn, xOff, chestZ), new Vector2(0.24f, 0.28f), RotationYaw(facing),
             new Color(1f, 1f, 1f, sideA), altitude);
+    }
+
+    static Vector3 ChestOffset(Pawn pawn, float x, float z)
+    {
+        Vector3 local = new Vector3(x, 0f, z);
+        return PawnRenderPoseVisualHelper.ShouldAlign(pawn)
+            ? PawnRenderPoseVisualHelper.ChestLocalToWorldDelta(pawn, local)
+            : local;
     }
 
     static Texture2D WetForRotation(Rot4 rot)
@@ -153,26 +162,32 @@ public static class MilkCumMapVisualHelper
             DrawWetStain(pawn, m, m, altitude, sway);
         }
 
-        Texture2D tex = WetForRotation(pawn.Rotation);
+        Rot4 facing = PawnRenderPoseVisualHelper.OverlayFacing(pawn);
+        Texture2D tex = WetForRotation(facing);
         if (tex == null) return;
         Vector3 basePos = pawn.DrawPos + sway;
         basePos.y = altitude;
-        float yaw = RotationYaw(pawn.Rotation);
+        float yaw = RotationYaw(facing);
 
         if (levels.Cum01 > 0.05f)
         {
             float a = Mathf.Clamp01(levels.Cum01 * boost) * 0.88f;
-            Vector3 pelvis = basePos + PelvisOffset(pawn.Rotation);
+            Vector3 pelvis = basePos + MapLocalOffset(pawn, PelvisOffset(facing));
             DrawBillboard(tex, pelvis, new Vector2(0.2f, 0.22f), yaw, new Color(1f, 0.96f, 0.82f, a), altitude);
         }
 
         if (levels.GirlCum01 > 0.05f)
         {
             float a = Mathf.Clamp01(levels.GirlCum01 * boost) * 0.82f;
-            Vector3 groin = basePos + PelvisOffset(pawn.Rotation) + new Vector3(0.04f, 0f, -0.02f);
+            Vector3 groin = basePos + MapLocalOffset(pawn, PelvisOffset(facing) + new Vector3(0.04f, 0f, -0.02f));
             DrawBillboard(tex, groin, new Vector2(0.16f, 0.18f), yaw, new Color(1f, 0.72f, 0.86f, a), altitude);
         }
     }
+
+    static Vector3 MapLocalOffset(Pawn pawn, Vector3 local) =>
+        PawnRenderPoseVisualHelper.ShouldAlign(pawn)
+            ? PawnRenderPoseVisualHelper.PelvisLocalToWorldDelta(pawn, local)
+            : local;
 
     static Vector3 PelvisOffset(Rot4 rot)
     {

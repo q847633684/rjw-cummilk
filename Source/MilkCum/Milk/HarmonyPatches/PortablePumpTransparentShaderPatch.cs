@@ -4,6 +4,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
 using MilkCum.Core;
+using MilkCum.Milk.Helpers;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -129,6 +130,9 @@ public static class Patch_SizedApparel_PortablePumpHideNorth
         {
             __result = false;
         }
+
+        if (__result && parms.pawn != null && !PawnRenderPoseVisualHelper.ShouldDrawChestOverlay(parms.pawn))
+            __result = false;
     }
 }
 
@@ -150,6 +154,13 @@ public static class PortablePumpDrawSync
     private static FieldInfo _partDrawData;
     private static FieldInfo _fNorth, _fSouth, _fEast, _fWest, _fDefaultData, _fBodyTypeScales;
     private static readonly ConditionalWeakTable<object, List<System.WeakReference<PawnRenderNode>>> PartNodes = new();
+    private static readonly Dictionary<int, List<System.WeakReference<PawnRenderNode>>> PumpNodesByPawnId = new();
+    private static readonly ConditionalWeakTable<PawnRenderNode, RotOffsets> PoseBaselines = new();
+
+    sealed class RotOffsets
+    {
+        public Vector3 North, South, East, West;
+    }
 
     internal static bool Init()
     {
@@ -212,7 +223,77 @@ public static class PortablePumpDrawSync
         if (!exists)
             list.Add(new System.WeakReference<PawnRenderNode>(node));
 
+        Pawn wearer = node.apparel.Wearer;
+        if (wearer != null)
+        {
+            if (!PumpNodesByPawnId.TryGetValue(wearer.thingIDNumber, out List<System.WeakReference<PawnRenderNode>> byPawn))
+            {
+                byPawn = new List<System.WeakReference<PawnRenderNode>>();
+                PumpNodesByPawnId[wearer.thingIDNumber] = byPawn;
+            }
+
+            byPawn.Add(new System.WeakReference<PawnRenderNode>(node));
+        }
+
         SyncNode(node, part);
+    }
+
+    public static void ApplyPoseAlignDelta(Pawn pawn, Vector3 worldDelta)
+    {
+        if (pawn == null || !Init()) return;
+        if (!PumpNodesByPawnId.TryGetValue(pawn.thingIDNumber, out List<System.WeakReference<PawnRenderNode>> list)
+            || list.Count == 0)
+            return;
+
+        Vector3 add = new Vector3(worldDelta.x, 0f, worldDelta.z);
+        for (int i = list.Count - 1; i >= 0; i--)
+        {
+            if (!list[i].TryGetTarget(out PawnRenderNode node))
+            {
+                list.RemoveAt(i);
+                continue;
+            }
+
+            DrawData dst = node.Props?.drawData;
+            if (dst == null) continue;
+            if (!PoseBaselines.TryGetValue(node, out RotOffsets baseline))
+            {
+                baseline = CaptureBaseline(dst);
+                PoseBaselines.Add(node, baseline);
+            }
+
+            ApplyBaselineWithDelta(dst, baseline, add);
+        }
+    }
+
+    static RotOffsets CaptureBaseline(DrawData dst) => new()
+    {
+        North = ReadOffset(_fNorth, dst),
+        South = ReadOffset(_fSouth, dst),
+        East = ReadOffset(_fEast, dst),
+        West = ReadOffset(_fWest, dst),
+    };
+
+    static Vector3 ReadOffset(FieldInfo field, DrawData data)
+    {
+        if (field?.GetValue(data) is DrawData.RotationalData rot && rot.offset.HasValue) return rot.offset.Value;
+        return Vector3.zero;
+    }
+
+    static void ApplyBaselineWithDelta(DrawData dst, RotOffsets baseline, Vector3 delta)
+    {
+        WriteOffset(_fNorth, dst, baseline.North + delta);
+        WriteOffset(_fSouth, dst, baseline.South + delta);
+        WriteOffset(_fEast, dst, baseline.East + delta);
+        WriteOffset(_fWest, dst, baseline.West + delta);
+    }
+
+    static void WriteOffset(FieldInfo field, DrawData data, Vector3 offset)
+    {
+        if (field == null) return;
+        var rot = (DrawData.RotationalData?)field.GetValue(data) ?? new DrawData.RotationalData();
+        rot.offset = offset;
+        field.SetValue(data, rot);
     }
 
     public static void SyncPart(object part)
@@ -253,6 +334,8 @@ public static class PortablePumpDrawSync
         CopyRot(_fWest, dst, src, srcDefaultLayer, lift);
         dst.scale = src.scale;
         _fBodyTypeScales?.SetValue(dst, null);
+        PoseBaselines.Remove(node);
+        PoseBaselines.Add(node, CaptureBaseline(dst));
     }
 }
 
