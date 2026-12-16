@@ -44,6 +44,9 @@ public class Comp_BedsideStationStorage : ThingComp, IThingHolder
     public ThingOwner<Thing> Container => innerContainer;
     public int StackCount => innerContainer?.Count ?? 0;
 
+    /// <summary>内置储存占用比例（按堆数 / maxStacks），供地图液位条。</summary>
+    public float StorageFill01 => Mathf.Clamp01(StackCount / (float)Mathf.Max(1, Props.maxStacks));
+
     public bool IsPowered
     {
         get

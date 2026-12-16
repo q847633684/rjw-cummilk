@@ -144,33 +144,3 @@ public static class SplashSurfaceDryHelper
             pawn.health.RemoveHediff(top);
     }
 }
-
-/// <summary>床头撇脂时画一条细线到床边站（仅正面朝向时可见）。</summary>
-[HarmonyPatch]
-public static class Patch_PawnRenderer_DrawBedsideHose
-{
-    static MethodBase _target;
-
-    public static bool Prepare()
-    {
-        _target = AccessTools.Method(typeof(PawnRenderer), "RenderPawnAt");
-        return _target != null;
-    }
-
-    public static MethodBase TargetMethod() => _target;
-
-    public static void Postfix(PawnRenderer __instance, Vector3 drawLoc)
-    {
-        var pawnField = AccessTools.FieldRefAccess<PawnRenderer, Pawn>("pawn");
-        Pawn pawn = pawnField(__instance);
-        if (pawn?.Map == null || !pawn.Spawned) return;
-        var pump = Comp_PortableBreastPump.GetWornBreastPump(pawn);
-        if (pump == null || !pump.TryGetComp<Comp_PortableBreastPump>().AutoPump) return;
-        var station = PortablePumpBedDrainHelper.GetActiveBedsideStation(pawn);
-        if (station == null) return;
-        if (pawn.GetRoom() != station.GetRoom()) return;
-        Vector3 a = pawn.DrawPos + new Vector3(0f, 0f, 0.15f);
-        Vector3 b = station.DrawPos + new Vector3(0f, 0f, 0.1f);
-        GenDraw.DrawLineBetween(a, b, SimpleColor.White);
-    }
-}

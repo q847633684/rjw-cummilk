@@ -56,6 +56,7 @@
 				<coldBufferDays>3</coldBufferDays>
 				<coldChargeHours>2</coldChargeHours>
 			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_BedsideStationVisual" />
 			<li Class="CompProperties_Facility">
 				<maxSimultaneous>1</maxSimultaneous>
 				<mustBePlacedAdjacent>true</mustBePlacedAdjacent>
