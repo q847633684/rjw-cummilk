@@ -1,6 +1,7 @@
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
+using MilkCum.Milk.Thoughts;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -139,6 +140,7 @@ public static class MilkQualityHelper
                 var toxic = ingester.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.ToxicBuildup);
                 if (toxic != null)
                     toxic.Severity = Mathf.Max(0f, toxic.Severity - 0.05f);
+                TryGainFungoidFlavorMemory(ingester, show);
                 break;
             }
             case MilkFlavorOrigin.Phytokin:
@@ -153,6 +155,21 @@ public static class MilkQualityHelper
                     ingester.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_AlienDairyEerie);
                 break;
         }
+    }
+
+    static void TryGainFungoidFlavorMemory(Pawn ingester, CompShowProducer show)
+    {
+        if (ingester?.needs?.mood?.thoughts?.memories == null || show == null) return;
+        if (!ingester.IsAdult()) return;
+        if (show.flavorOrigin != MilkFlavorOrigin.Fungoid) return;
+        if (show.producer == null && show.milkQuality < 0f) return;
+        if (MilkCumDefOf.MilkCum_FungoidFlavorSipped == null) return;
+        string label = show.FlavorTransformLabel();
+        if (label.NullOrEmpty()) return;
+        var mem = (Thought_Memory_FlavorDairy)ThoughtMaker.MakeThought(MilkCumDefOf.MilkCum_FungoidFlavorSipped);
+        if (mem == null) return;
+        mem.flavorDisplayLabel = label;
+        ingester.needs.mood.thoughts.memories.TryGainMemory(mem);
     }
 
     /// <summary>婴儿/幼体不可食用已盖章的劣质奶制品。</summary>

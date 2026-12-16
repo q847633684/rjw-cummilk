@@ -182,6 +182,12 @@ public partial class CompMilkCumMilkable : CompMilkable
             CommitQualityPoolDrainedKeys(null);
             return 0f;
         }
+        if (sideOptions.SingleSideOnly
+            && TryPickMilkingPrimarySide(sideOptions, out string onlyKey, out _, out _)
+            && !string.IsNullOrEmpty(onlyKey))
+        {
+            return DrainSingleSideOnly(amount, onlyKey, drainedKeys, drainedAmounts, countAsEmptying, recordSessionDrain);
+        }
         float remaining = amount;
         var qualityKeysThisDrain = new List<string>(4);
         bool recordSession = countAsEmptying || recordSessionDrain;
@@ -386,6 +392,184 @@ public partial class CompMilkCumMilkable : CompMilkable
     static readonly List<string> GatheredDrainedKeysScratch = new();
     static readonly Dictionary<string, float> GatheredDrainedAmountsScratch = new();
 
+    /// <summary>工单挤奶工时：与本次扣池优先侧相同的满度比例（侧满度/该侧条目容量）。</summary>
+    public float GetMilkingWorkSideFullnessRatio()
+    {
+        var opts = BuildMilkingSideOptions();
+        if (TryPickMilkingPrimarySide(opts, out _, out float fullness, out float capacity))
+            return Mathf.Clamp01(fullness / Mathf.Max(0.01f, capacity));
+        return Mathf.Clamp01(Fullness / Mathf.Max(0.01f, maxFullness));
+    }
+
+    DrainSideOptions BuildMilkingSideOptions()
+    {
+        var milkSideOpts = DrainSideOptions.ForMilking(
+            MilkSettings?.preferMilkSide ?? BreastSidePreference.Auto);
+        int preferPair = MilkSettings?.preferPairIndex ?? -1;
+        if (preferPair >= 0)
+        {
+            var entries = Pawn.GetBreastPoolEntries();
+            if (entries != null)
+            {
+                var keys = new List<string>(2);
+                for (int i = 0; i < entries.Count; i++)
+                {
+                    if (entries[i].PairIndex == preferPair && !string.IsNullOrEmpty(entries[i].Key))
+                        keys.Add(entries[i].Key);
+                }
+                if (keys.Count > 0)
+                    milkSideOpts.PriorityKeys = keys;
+            }
+        }
+        return milkSideOpts;
+    }
+
+    float DrainSingleSideOnly(
+        float amount,
+        string sideKey,
+        List<string> drainedKeys,
+        Dictionary<string, float> drainedAmounts,
+        bool countAsEmptying,
+        bool recordSessionDrain,
+        DrainSideOptions _)
+    {
+        float fullnessBefore = Fullness;
+        float f = GetFullnessForKey(sideKey);
+        float take = Mathf.Min(amount, f);
+        var qualityKeysThisDrain = new List<string>(1);
+        bool recordSession = countAsEmptying || recordSessionDrain;
+        if (take > 0f)
+        {
+            breastFullness[sideKey] = Mathf.Max(0f, f - take);
+            RecordDrain(sideKey, take, drainedKeys, drainedAmounts);
+            qualityKeysThisDrain.Add(sideKey);
+            if (recordSession) RecordSessionDrain(sideKey, take);
+        }
+        SyncLeftRightFromBreastFullness();
+        SyncBaseFullness();
+        CommitQualityPoolDrainedKeys(qualityKeysThisDrain);
+        if (countAsEmptying && take > 0f)
+            Pawn.LactatingHediffComp()?.NotifyCountedDrain(take, fullnessBefore, maxFullness);
+        if (take > 0f)
+        {
+            MilkCum.RJW.RJWBreastVisualSync.Sync(this);
+            BreastSideSync.Sync(this);
+        }
+        return take;
+    }
+
+    /// <summary>与 <see cref="DrainForConsume"/> 同序的工单挤奶首选侧。</summary>
+    public bool TryPickMilkingPrimarySide(
+        DrainSideOptions sideOptions,
+        out string sideKey,
+        out float fullness,
+        out float sideCapacity)
+    {
+        sideKey = null;
+        fullness = 0f;
+        sideCapacity = 0f;
+        var entries = Pawn?.GetBreastPoolEntries();
+        if (entries == null || entries.Count == 0) return false;
+        float baseMax = SumEntryCapacity(entries, 0f);
+        float adaptMult = GetAdaptationCapacityMultiplier(baseMax);
+
+        if (entries.Count <= 2
+            && (entries.Count == 1 || entries[0].PairIndex == entries[1].PairIndex))
+        {
+            return TryPickPrimarySideInPair(entries, sideOptions, adaptMult, out sideKey, out fullness, out sideCapacity);
+        }
+
+        PruneMastitisInflamedSides();
+        var groupEntries = new List<List<BreastPoolEntry>>();
+        var groupPairs = new List<int>();
+        foreach (var e in entries)
+        {
+            int gi = groupPairs.IndexOf(e.PairIndex);
+            if (gi < 0)
+            {
+                groupPairs.Add(e.PairIndex);
+                groupEntries.Add(new List<BreastPoolEntry> { e });
+            }
+            else
+            {
+                groupEntries[gi].Add(e);
+            }
+        }
+        var order = new int[groupPairs.Count];
+        for (int i = 0; i < order.Length; i++) order[i] = i;
+        Array.Sort(order, (a, b) =>
+        {
+            int ra = PairDrainPriorityRank(groupEntries[a], sideOptions);
+            int rb = PairDrainPriorityRank(groupEntries[b], sideOptions);
+            if (ra != rb) return ra.CompareTo(rb);
+            float fa = 0f, fb = 0f;
+            for (int i = 0; i < groupEntries[a].Count; i++) fa += GetFullnessForKey(groupEntries[a][i].Key);
+            for (int i = 0; i < groupEntries[b].Count; i++) fb += GetFullnessForKey(groupEntries[b][i].Key);
+            int cmp = fb.CompareTo(fa);
+            return cmp != 0 ? cmp : a.CompareTo(b);
+        });
+        for (int oi = 0; oi < order.Length; oi++)
+        {
+            if (TryPickPrimarySideInPair(groupEntries[order[oi]], sideOptions, adaptMult, out sideKey, out fullness, out sideCapacity))
+                return true;
+        }
+        return false;
+    }
+
+    bool TryPickPrimarySideInPair(
+        IReadOnlyList<BreastPoolEntry> list,
+        DrainSideOptions sideOptions,
+        float adaptMult,
+        out string sideKey,
+        out float fullness,
+        out float sideCapacity)
+    {
+        sideKey = null;
+        fullness = 0f;
+        sideCapacity = 0f;
+        if (list == null || list.Count == 0) return false;
+
+        if (list.Count == 2)
+        {
+            BreastPoolEntry leftE = default;
+            BreastPoolEntry rightE = default;
+            bool hasLeft = false, hasRight = false;
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i].IsLeft) { leftE = list[i]; hasLeft = true; }
+                else { rightE = list[i]; hasRight = true; }
+            }
+            if (!hasLeft || !hasRight || string.IsNullOrEmpty(leftE.Key) || string.IsNullOrEmpty(rightE.Key))
+                return false;
+            float leftF = GetFullnessForKey(leftE.Key);
+            float rightF = GetFullnessForKey(rightE.Key);
+            bool leftInf = mastitisInflamedSides != null && mastitisInflamedSides.Contains(leftE.Key);
+            bool rightInf = mastitisInflamedSides != null && mastitisInflamedSides.Contains(rightE.Key);
+            bool? forceLeft = null;
+            if (sideOptions.PriorityKeys != null && sideOptions.PriorityKeys.Count > 0)
+            {
+                bool priL = sideOptions.PriorityKeys.Contains(leftE.Key);
+                bool priR = sideOptions.PriorityKeys.Contains(rightE.Key);
+                if (priL != priR)
+                    forceLeft = priL;
+            }
+            bool drainLeftFirst = BreastDrainMath.PreferLeftFirst(
+                leftF, rightF, sideOptions.SidePreference, leftInf, rightInf, sideOptions.PreferHealthy, forceLeft);
+            BreastPoolEntry chosen = drainLeftFirst ? leftE : rightE;
+            sideKey = chosen.Key;
+            fullness = drainLeftFirst ? leftF : rightF;
+            sideCapacity = chosen.Capacity * adaptMult;
+            return !string.IsNullOrEmpty(sideKey) && sideCapacity > 0f;
+        }
+
+        var e0 = list[0];
+        if (string.IsNullOrEmpty(e0.Key)) return false;
+        sideKey = e0.Key;
+        fullness = GetFullnessForKey(sideKey);
+        sideCapacity = e0.Capacity * adaptMult;
+        return sideCapacity > 0f;
+    }
+
     static void RecordDrain(string key, float take, List<string> drainedKeys, Dictionary<string, float> drainedAmounts)
     {
         if (string.IsNullOrEmpty(key) || take <= 0f) return;
@@ -435,25 +619,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         LactationPhysiologyHelper.BeginSessionDrain(this);
         GatheredDrainedKeysScratch.Clear();
         GatheredDrainedAmountsScratch.Clear();
-        var milkSideOpts = DrainSideOptions.ForMilking(
-            MilkSettings?.preferMilkSide ?? BreastSidePreference.Auto);
-        // 指定对：将该对两侧列为 PriorityKeys（仍 PreferHealthy）
-        int preferPair = MilkSettings?.preferPairIndex ?? -1;
-        if (preferPair >= 0)
-        {
-            var entries = Pawn.GetBreastPoolEntries();
-            if (entries != null)
-            {
-                var keys = new List<string>(2);
-                for (int i = 0; i < entries.Count; i++)
-                {
-                    if (entries[i].PairIndex == preferPair && !string.IsNullOrEmpty(entries[i].Key))
-                        keys.Add(entries[i].Key);
-                }
-                if (keys.Count > 0)
-                    milkSideOpts.PriorityKeys = keys;
-            }
-        }
+        var milkSideOpts = BuildMilkingSideOptions();
         float drained = DrainDualStore(
             amountToTake, GatheredDrainedKeysScratch, ignoreBreastLock: false, GatheredDrainedAmountsScratch,
             wantIsNutrition: false, sideOptions: milkSideOpts);

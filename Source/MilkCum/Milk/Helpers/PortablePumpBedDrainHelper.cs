@@ -13,7 +13,7 @@ namespace MilkCum.Milk.Helpers;
 /// 1. 优先将产出并入集液站自身或相邻格的管网（由 PipeSystem 程序集注入）；
 /// 2. 否则收入集液站内置储存（<see cref="Comp_BedsideStationStorage"/>，通电保鲜）；
 /// 3. 储存满时整齐堆叠在集液站同格或附近；
-/// 4. 同时向便携泵提供 20% 睡眠恒压采集加成（<see cref="BedsideStationFlowMult"/>）。
+/// 4. 仅深度睡眠撇脂路径向便携泵提供床边流速加成（<see cref="BedsideStationFlowMult"/>）；醒着躺床边不加速。
 /// 未关联床边集液站或未通电时，不触发自动排空。
 /// </summary>
 public static class PortablePumpBedDrainHelper

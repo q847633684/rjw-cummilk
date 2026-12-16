@@ -229,6 +229,14 @@ public class CompShowProducer : ThingComp
         return parts.Count > 0 ? string.Join("\n", parts) : null;
     }
 
+    /// <summary>与 <see cref="TransformLabel"/> 中风味前缀一致的展示文案（饮用记忆等）。</summary>
+    public string FlavorTransformLabel(string baseLabel = null)
+    {
+        if (flavorOrigin == MilkFlavorOrigin.None) return null;
+        baseLabel ??= parent?.def?.label ?? "";
+        return FlavorLabelKey().Translate(baseLabel).ToString();
+    }
+
     string FlavorLabelKey() => flavorOrigin switch
     {
         MilkFlavorOrigin.Fungoid => "MilkCum.FlavorFungoidLabel",

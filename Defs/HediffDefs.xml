@@ -218,10 +218,10 @@
         </stages>
     </HediffDef>
 
-    <!-- 满池时身体影响：行动不便，移动与操作略降。Fullness>=0.95 时由 CompMilkCumMilkable 添加，<0.9 时移除。 -->
+    <!-- 满池时身体影响：行动不便，移动与操作略降。按最满一侧满度/条目容量与 0.95/0.9 线挂摘。 -->
     <HediffDef>
         <defName>MilkCum_BreastsEngorged</defName>
-        <hediffClass>HediffWithComps</hediffClass>
+        <hediffClass>MilkCum.Milk.Comps.Hediff_MilkCumBreastsEngorged</hediffClass>
         <label>engorged breasts</label>
         <description>Breasts are overfull; movement is slightly hindered. Milking or suckling relieves this.</description>
         <defaultLabelColor>(0.95,0.85,0.6)</defaultLabelColor>

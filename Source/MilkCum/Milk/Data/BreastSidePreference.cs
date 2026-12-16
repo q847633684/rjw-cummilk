@@ -20,14 +20,17 @@ public struct DrainSideOptions
     /// <summary>护理等：这些 key 优先扣（可无视同对满度顺序）。</summary>
     public System.Collections.Generic.ICollection<string> PriorityKeys;
 
+    /// <summary>工单挤奶：仅扣优先一侧，余量留在对侧。</summary>
+    public bool SingleSideOnly;
+
     public static DrainSideOptions Default => default;
 
     public static DrainSideOptions FromSidePreference(BreastSidePreference prefer)
         => new() { SidePreference = prefer };
 
     /// <summary>玩家挤奶偏好 + 同对健侧优先（自动/手挤共用）。</summary>
-    public static DrainSideOptions ForMilking(BreastSidePreference prefer)
-        => new() { SidePreference = prefer, PreferHealthy = true };
+      public static DrainSideOptions ForMilking(BreastSidePreference prefer)
+        => new() { SidePreference = prefer, PreferHealthy = true, SingleSideOnly = true };
 
     public static DrainSideOptions PreferHealthySides()
         => new() { PreferHealthy = true };
