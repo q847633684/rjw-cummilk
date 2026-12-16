@@ -397,6 +397,11 @@
     <MilkCum.PortablePumpOffConsequence>泵已关闭：不抽奶——涨奶 / 乳腺炎 / 回奶风险上升。</MilkCum.PortablePumpOffConsequence>
     <MilkCum.PortablePumpLockedOffSeal>带锁泵已关：胸部密封——须持钥开泵或临时开锁才能吸/挤。</MilkCum.PortablePumpLockedOffSeal>
     <MilkCum.PortablePumpEmptySuck>空吸中：刺激喷乳并促泌。</MilkCum.PortablePumpEmptySuck>
+    <MilkCum.PortablePumpBedsideSkim>床头撇脂（深度睡眠）：只排出舒适线以上的奶水。</MilkCum.PortablePumpBedsideSkim>
+    <MilkCum.EngorgedSideLeft>左</MilkCum.EngorgedSideLeft>
+    <MilkCum.EngorgedSideRight>右</MilkCum.EngorgedSideRight>
+    <MilkCum.EngorgedSideTip>胀痛主要集中在{0}侧。</MilkCum.EngorgedSideTip>
+    <MilkCum.EngorgedSideTipPair>胀痛主要集中在第 {1} 对的{0}侧。</MilkCum.EngorgedSideTipPair>
     <MilkCum.PortableCumPumpStored>吸精缓冲：{0}</MilkCum.PortableCumPumpStored>
     <MilkCum.PortableCumPumpOn>吸精泵：开</MilkCum.PortableCumPumpOn>
     <MilkCum.PortableCumPumpOff>吸精泵：关</MilkCum.PortableCumPumpOff>

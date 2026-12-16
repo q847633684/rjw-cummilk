@@ -141,6 +141,7 @@ public static class MilkCumDefOf
     public static ThoughtDef MilkCum_MilkSiblingBond;
     public static ThoughtDef MilkCum_PhytokinDairyRefresh;
     public static ThoughtDef MilkCum_AlienDairyEerie;
+    public static ThoughtDef MilkCum_FungoidFlavorSipped;
     public static ThoughtDef MilkCum_KeyholderExclusiveRelief;
     public static ThoughtDef MilkCum_LockedEngorgedRestless;
     public static ThoughtDef MilkCum_LockedBraVentMuffled;

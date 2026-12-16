@@ -921,12 +921,40 @@ public partial class CompMilkCumMilkable : CompMilkable
                 Pawn.health.RemoveHediff(engorged);
             return;
         }
-        float fullThreshold = ComfortFullThreshold;
-        float lowThreshold = 0.9f * maxFullness;
-        if (Fullness >= fullThreshold && engorged == null)
-            Pawn.health.AddHediff(MilkCumDefOf.MilkCum_BreastsEngorged, Pawn.GetBreastOrChestPart());
-        else if (Fullness < lowThreshold && engorged != null)
+        const float fullRatioLine = 0.95f;
+        const float lowRatioLine = 0.9f;
+        float baseMax = SumEntryCapacity(entries, 0f);
+        float adaptMult = GetAdaptationCapacityMultiplier(baseMax);
+        bool anySideAboveLow = false;
+        float bestRatio = -1f;
+        BreastPoolEntry fullest = default;
+        bool hasFullest = false;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var e = entries[i];
+            if (string.IsNullOrEmpty(e.Key)) continue;
+            float cap = e.Capacity * adaptMult;
+            if (cap < 1e-4f) continue;
+            float ratio = GetFullnessForKey(e.Key) / cap;
+            if (ratio >= lowRatioLine - 1e-4f)
+                anySideAboveLow = true;
+            if (ratio > bestRatio + 1e-4f || (!hasFullest && Mathf.Approximately(ratio, bestRatio)))
+            {
+                bestRatio = ratio;
+                fullest = e;
+                hasFullest = true;
+            }
+        }
+        bool shouldEngorge = hasFullest && bestRatio + 1e-4f >= fullRatioLine;
+        if (!anySideAboveLow && engorged != null)
             Pawn.health.RemoveHediff(engorged);
+        else if (shouldEngorge)
+        {
+            if (engorged == null)
+                engorged = Pawn.health.AddHediff(MilkCumDefOf.MilkCum_BreastsEngorged, Pawn.GetBreastOrChestPart());
+        }
+        if (engorged is Hediff_MilkCumBreastsEngorged sideEng && anySideAboveLow && hasFullest)
+            sideEng.SetEngorgedSide(fullest.Key, fullest.PairIndex, fullest.IsLeft);
     }
     /// <summary>用当前乳池条目刷新 maxFullness（baseMax + 适应），供分娩灌池等不等 CompTick 的路径。</summary>
     public void EnsureMaxFullnessFromEntries()

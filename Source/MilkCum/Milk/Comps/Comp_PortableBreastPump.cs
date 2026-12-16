@@ -123,14 +123,13 @@ public class Comp_PortableBreastPump : ThingComp
 
         float hours = GenTicks.TickRareInterval / (float)GenDate.TicksPerHour;
         float health = Mathf.Clamp(wearer.HealthScale, 0.25f, 1f);
-        float stationMult = PortablePumpBedDrainHelper.GetBedsideFlowMult(wearer);
         float decompress = StretchDecompressMult(eq);
-        // 深度睡眠+通电床边：一律 skim（可为 0），勿回落到全速
+        // 深度睡眠+通电床边：一律 skim（可为 0），勿回落到全速；醒着躺床边不加速
         float want;
         if (TryBedsideSleepSkimWant(wearer, eq, hours, out float skimWant))
             want = skimWant;
         else
-            want = Mathf.Max(0f, Props.unitsPerHour) * hours * health * stationMult * decompress;
+            want = Mathf.Max(0f, Props.unitsPerHour) * hours * health * decompress;
 
         drainedKeys.Clear();
         drainedAmounts.Clear();
@@ -340,6 +339,8 @@ public class Comp_PortableBreastPump : ThingComp
             else if (ap.Wearer.CompMilkCumMilkable() is CompMilkCumMilkable eq
                 && eq.Fullness < Props.minFullness)
                 s += "\n" + "MilkCum.PortablePumpEmptySuck".Translate();
+            else if (TryBedsideSleepSkimWant(ap.Wearer, ap.Wearer.CompMilkCumMilkable(), 0f, out _))
+                s += "\n" + "MilkCum.PortablePumpBedsideSkim".Translate();
         }
         return s;
     }
