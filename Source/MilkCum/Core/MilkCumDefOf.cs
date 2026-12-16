@@ -100,6 +100,10 @@ public static class MilkCumDefOf
     public static ThingDef MilkCum_NursingPad;
     public static ThingDef MilkCum_AbsorbentUnderwear;
     public static ThingDef MilkCum_NippleRing;
+    public static ThingDef MilkCum_NippleBarbell;
+    public static ThingDef MilkCum_NippleClamp;
+    public static ThingDef MilkCum_NipplePastie;
+    public static ThingDef MilkCum_NippleVibrator;
     public static ThingDef MilkCum_LactationStimBra;
     public static ThingDef MilkCum_FluidSealSuit;
     public static ThingDef MilkCum_DonorInseminationSyringe;

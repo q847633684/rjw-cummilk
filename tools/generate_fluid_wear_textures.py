@@ -153,10 +153,173 @@ def gen_rings() -> None:
     save(draw_nipple_ring_north(), "Things/Pawn/Humanlike/Apparel/NippleRing/NippleRing_north.png")
 
 
+def _nipple_dots(d: ImageDraw.Draw, ox: int, y: int) -> None:
+    d.ellipse([ox - 5, y, ox + 5, y + 10], fill=(196, 158, 142, 200))
+
+
+def draw_nipple_barbell_south() -> Image.Image:
+    img = blank()
+    d = ImageDraw.Draw(img)
+    for ox in (218, 294):
+        _nipple_dots(d, ox, 262)
+        d.line([ox - 22, 267, ox + 22, 267], fill=(228, 234, 244, 245), width=4)
+        d.ellipse([ox - 24, 261, ox - 14, 273], fill=(210, 218, 228, 240))
+        d.ellipse([ox + 14, 261, ox + 24, 273], fill=(210, 218, 228, 240))
+    return img
+
+
+def draw_nipple_barbell_east() -> Image.Image:
+    img = blank()
+    d = ImageDraw.Draw(img)
+    cx = 276
+    _nipple_dots(d, cx, 262)
+    d.line([cx - 20, 267, cx + 8, 267], fill=(220, 228, 238, 235), width=4)
+    d.ellipse([cx - 22, 261, cx - 12, 273], fill=(205, 212, 222, 230))
+    d.ellipse([cx + 6, 261, cx + 12, 273], fill=(205, 212, 222, 230))
+    return img
+
+
+def draw_nipple_barbell_north() -> Image.Image:
+    img = blank()
+    d = ImageDraw.Draw(img)
+    for ox in (228, 284):
+        d.line([ox - 10, 254, ox + 10, 254], fill=(200, 208, 218, 210), width=3)
+    return img
+
+
+def draw_nipple_clamp_south() -> Image.Image:
+    img = blank()
+    d = ImageDraw.Draw(img)
+    for ox in (218, 294):
+        _nipple_dots(d, ox, 262)
+        d.rectangle([ox - 12, 258, ox - 4, 274], fill=(72, 72, 78, 240))
+        d.rectangle([ox + 4, 258, ox + 12, 274], fill=(72, 72, 78, 240))
+        d.line([(ox - 8, 276), (ox + 8, 276)], fill=(120, 118, 112, 200), width=2)
+    d.line([(226, 280), (286, 280)], fill=(150, 148, 142, 220), width=2)
+    return img
+
+
+def draw_nipple_clamp_east() -> Image.Image:
+    img = blank()
+    d = ImageDraw.Draw(img)
+    cx = 276
+    _nipple_dots(d, cx, 262)
+    d.rectangle([cx - 14, 258, cx - 6, 274], fill=(70, 70, 76, 235))
+    d.rectangle([cx + 2, 258, cx + 8, 274], fill=(70, 70, 76, 235))
+    return img
+
+
+def draw_nipple_clamp_north() -> Image.Image:
+    img = blank()
+    d = ImageDraw.Draw(img)
+    for ox in (228, 284):
+        d.rectangle([ox - 8, 248, ox + 8, 256], fill=(88, 86, 82, 210))
+    d.line([(232, 258), (280, 258)], fill=(130, 128, 122, 200), width=2)
+    return img
+
+
+def draw_nipple_pastie_south() -> Image.Image:
+    img = blank()
+    d = ImageDraw.Draw(img)
+    for ox in (218, 294):
+        d.pieslice([ox - 22, 250, ox + 22, 286], 200, 340, fill=(220, 60, 88, 230))
+        d.ellipse([ox - 22, 250, ox + 22, 286], outline=(140, 30, 50, 200), width=2)
+    return img
+
+
+def draw_nipple_pastie_east() -> Image.Image:
+    img = blank()
+    d = ImageDraw.Draw(img)
+    cx = 276
+    d.pieslice([cx - 20, 252, cx + 14, 284], 250, 20, fill=(218, 58, 86, 225))
+    return img
+
+
+def draw_nipple_pastie_north() -> Image.Image:
+    img = blank()
+    d = ImageDraw.Draw(img)
+    for ox in (228, 284):
+        d.ellipse([ox - 14, 246, ox + 14, 258], fill=(200, 52, 78, 200))
+    return img
+
+
+def draw_nipple_vibrator_south() -> Image.Image:
+    img = blank()
+    d = ImageDraw.Draw(img)
+    for ox in (218, 294):
+        _nipple_dots(d, ox, 262)
+        d.rounded_rectangle([ox - 18, 254, ox + 18, 278], radius=8, fill=(58, 168, 198, 235), outline=(30, 90, 110, 240), width=2)
+        d.ellipse([ox - 4, 266, ox + 4, 274], fill=(240, 250, 255, 180))
+    return img
+
+
+def draw_nipple_vibrator_east() -> Image.Image:
+    img = blank()
+    d = ImageDraw.Draw(img)
+    cx = 276
+    _nipple_dots(d, cx, 262)
+    d.rounded_rectangle([cx - 16, 254, cx + 10, 278], radius=7, fill=(56, 164, 194, 230), outline=(28, 88, 108, 230), width=2)
+    return img
+
+
+def draw_nipple_vibrator_north() -> Image.Image:
+    img = blank()
+    d = ImageDraw.Draw(img)
+    for ox in (228, 284):
+        d.rounded_rectangle([ox - 12, 246, ox + 12, 258], radius=5, fill=(52, 150, 178, 210))
+    return img
+
+
+def draw_item_icon(kind: str) -> Image.Image:
+    img = Image.new("RGBA", (128, 128), (40, 42, 48, 255))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([18, 18, 110, 110], radius=12, fill=(58, 60, 68, 255), outline=(90, 92, 100, 255), width=2)
+    cx, cy = 64, 64
+    if kind == "barbell":
+        d.line([32, cy, 96, cy], fill=(220, 228, 238, 255), width=6)
+        d.ellipse([28, cy - 8, 44, cy + 8], fill=(200, 208, 218, 255))
+        d.ellipse([84, cy - 8, 100, cy + 8], fill=(200, 208, 218, 255))
+    elif kind == "clamp":
+        d.rectangle([36, cy - 12, 48, cy + 12], fill=(80, 80, 88, 255))
+        d.rectangle([80, cy - 12, 92, cy + 12], fill=(80, 80, 88, 255))
+        d.line([42, cy + 14, 86, cy + 14], fill=(160, 158, 150, 255), width=3)
+    elif kind == "pastie":
+        d.pieslice([cx - 28, cy - 22, cx + 28, cy + 22], 30, 210, fill=(220, 62, 90, 255))
+    elif kind == "ring":
+        for ox in (44, 84):
+            d.ellipse([ox - 10, cy - 10, ox + 10, cy + 10], outline=(220, 228, 238, 255), width=4)
+    else:  # vibrator
+        d.rounded_rectangle([cx - 30, cy - 16, cx + 30, cy + 16], radius=10, fill=(56, 168, 198, 255))
+        d.ellipse([cx - 6, cy - 6, cx + 6, cy + 6], fill=(240, 250, 255, 220))
+    return img
+
+
+def gen_jewelry() -> None:
+    for name, draw_s, draw_e, draw_n in (
+        ("NippleBarbell", draw_nipple_barbell_south, draw_nipple_barbell_east, draw_nipple_barbell_north),
+        ("NippleClamp", draw_nipple_clamp_south, draw_nipple_clamp_east, draw_nipple_clamp_north),
+        ("NipplePastie", draw_nipple_pastie_south, draw_nipple_pastie_east, draw_nipple_pastie_north),
+        ("NippleVibrator", draw_nipple_vibrator_south, draw_nipple_vibrator_east, draw_nipple_vibrator_north),
+    ):
+        base = f"Things/Pawn/Humanlike/Apparel/{name}/{name}"
+        save(draw_s(), f"{base}_south.png")
+        save(draw_e(), f"{base}_east.png")
+        save(draw_n(), f"{base}_north.png")
+    for kind, fname in (
+        ("ring", "MilkCum_NippleRing"),
+        ("barbell", "MilkCum_NippleBarbell"),
+        ("clamp", "MilkCum_NippleClamp"),
+        ("pastie", "MilkCum_NipplePastie"),
+        ("vibrator", "MilkCum_NippleVibrator"),
+    ):
+        save(draw_item_icon(kind), f"Things/Item/Apparel/{fname}.png")
+
+
 def main() -> None:
     gen_pads()
     gen_briefs()
     gen_rings()
+    gen_jewelry()
     print("wrote textures under", ROOT)
 
 

@@ -60,6 +60,7 @@ public static class PatchBootstrap
         DurAftermathVisualsCompat.ApplyPatches(harmony);
         OnaholeCompat.ApplyPatches(harmony);
         RimworldAnimationsCompat.ApplyPatches(harmony);
+        S16NippleJewelryCompat.ApplyPatches(harmony);
 
         // 5) RJW（含需挂的类型；统一用主 Harmony id）
         RjwPatchBootstrap.Apply(harmony, asmTypes);

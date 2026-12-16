@@ -145,31 +145,174 @@
         <description>Metal rings through the nipples. Very full breasts may leak more along the ring; does not change milk yield.</description>
         <techLevel>Industrial</techLevel>
         <graphicData>
-            <texPath>Things/Item/Resource/Steel</texPath>
+            <texPath>Things/Item/Apparel/MilkCum_NippleRing</texPath>
             <graphicClass>Graphic_Single</graphicClass>
             <drawSize>0.65</drawSize>
         </graphicData>
         <statBases>
-            <Mass>0.02</Mass>
-            <WorkToMake>1500</WorkToMake>
-            <EquipDelay>3</EquipDelay>
+            <Mass>0.05</Mass>
+            <WorkToMake>2500</WorkToMake>
+            <EquipDelay>5</EquipDelay>
         </statBases>
         <costList>
-            <Steel>8</Steel>
+            <Steel>10</Steel>
         </costList>
         <recipeMaker>
             <researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
             <recipeUsers><li>TableMachining</li><li>ElectricSmithy</li></recipeUsers>
         </recipeMaker>
         <apparel>
+            <countsAsClothingForNudity>false</countsAsClothingForNudity>
             <bodyPartGroups><li>Torso</li></bodyPartGroups>
             <layers><li>MilkCum_BreastSkinDevice</li></layers>
             <wornGraphicPath>Things/Pawn/Humanlike/Apparel/NippleRing/NippleRing</wornGraphicPath>
-            <tags><li>SizedApparel_IgnorBreastSize</li></tags>
+            <tags><li>SizedApparel_IgnorBreastSize</li><li>MilkCum_NippleJewelry</li></tags>
             <developmentalStageFilter>Adult</developmentalStageFilter>
         </apparel>
         <comps>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelNippleRing"/>
+        </comps>
+    </ThingDef>
+
+    <ThingDef ParentName="ApparelNoQualityBase">
+        <defName>MilkCum_NippleBarbell</defName>
+        <label>nipple barbells</label>
+        <description>Steel barbells through the nipples. Very full breasts may leak a little more along the jewelry; does not change milk yield or capacity.</description>
+        <techLevel>Industrial</techLevel>
+        <graphicData>
+            <texPath>Things/Item/Apparel/MilkCum_NippleBarbell</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <drawSize>0.7</drawSize>
+        </graphicData>
+        <statBases>
+            <Mass>0.05</Mass>
+            <WorkToMake>2500</WorkToMake>
+            <EquipDelay>5</EquipDelay>
+        </statBases>
+        <costList>
+            <Steel>10</Steel>
+        </costList>
+        <recipeMaker>
+            <researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+            <recipeUsers><li>TableMachining</li><li>ElectricSmithy</li></recipeUsers>
+        </recipeMaker>
+        <apparel>
+            <countsAsClothingForNudity>false</countsAsClothingForNudity>
+            <bodyPartGroups><li>Torso</li></bodyPartGroups>
+            <layers><li>MilkCum_BreastSkinDevice</li></layers>
+            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/NippleBarbell/NippleBarbell</wornGraphicPath>
+            <tags><li>SizedApparel_IgnorBreastSize</li><li>MilkCum_NippleJewelry</li></tags>
+            <developmentalStageFilter>Adult</developmentalStageFilter>
+        </apparel>
+        <comps>
+            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelNippleRing">
+                <fullSideLeakBonus>0.12</fullSideLeakBonus>
+            </li>
+        </comps>
+    </ThingDef>
+
+    <ThingDef ParentName="ApparelNoQualityBase">
+        <defName>MilkCum_NippleClamp</defName>
+        <label>nipple clamps</label>
+        <description>Clamps on both nipples linked by a short chain. A very full side may drip a bit more; does not change milk yield or capacity.</description>
+        <techLevel>Industrial</techLevel>
+        <graphicData>
+            <texPath>Things/Item/Apparel/MilkCum_NippleClamp</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <drawSize>0.72</drawSize>
+        </graphicData>
+        <statBases>
+            <Mass>0.3</Mass>
+            <WorkToMake>5000</WorkToMake>
+            <EquipDelay>5</EquipDelay>
+        </statBases>
+        <costList>
+            <Steel>50</Steel>
+        </costList>
+        <recipeMaker>
+            <researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+            <recipeUsers><li>TableMachining</li><li>ElectricSmithy</li></recipeUsers>
+        </recipeMaker>
+        <apparel>
+            <countsAsClothingForNudity>false</countsAsClothingForNudity>
+            <bodyPartGroups><li>Torso</li></bodyPartGroups>
+            <layers><li>MilkCum_BreastSkinDevice</li></layers>
+            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/NippleClamp/NippleClamp</wornGraphicPath>
+            <tags><li>SizedApparel_IgnorBreastSize</li><li>MilkCum_NippleJewelry</li></tags>
+            <developmentalStageFilter>Adult</developmentalStageFilter>
+        </apparel>
+        <comps>
+            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelNippleRing">
+                <fullSideLeakBonus>0.14</fullSideLeakBonus>
+            </li>
+        </comps>
+    </ThingDef>
+
+    <ThingDef ParentName="ApparelNoQualityBase">
+        <defName>MilkCum_NipplePastie</defName>
+        <label>nipple pasties</label>
+        <description>Adhesive pasties that cover the nipples. Cosmetic only; does not change milk yield or capacity.</description>
+        <techLevel>Industrial</techLevel>
+        <graphicData>
+            <texPath>Things/Item/Apparel/MilkCum_NipplePastie</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <drawSize>0.65</drawSize>
+        </graphicData>
+        <statBases>
+            <Mass>0.1</Mass>
+            <WorkToMake>500</WorkToMake>
+            <EquipDelay>2</EquipDelay>
+        </statBases>
+        <costList>
+            <Cloth>20</Cloth>
+        </costList>
+        <recipeMaker>
+            <researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+            <recipeUsers><li>ElectricTailoringBench</li><li>HandTailoringBench</li></recipeUsers>
+        </recipeMaker>
+        <apparel>
+            <countsAsClothingForNudity>false</countsAsClothingForNudity>
+            <bodyPartGroups><li>Torso</li></bodyPartGroups>
+            <layers><li>MilkCum_BreastSkinDevice</li></layers>
+            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/NipplePastie/NipplePastie</wornGraphicPath>
+            <tags><li>SizedApparel_IgnorBreastSize</li><li>MilkCum_NippleJewelry</li></tags>
+            <developmentalStageFilter>Adult</developmentalStageFilter>
+        </apparel>
+    </ThingDef>
+
+    <ThingDef ParentName="ApparelNoQualityBase">
+        <defName>MilkCum_NippleVibrator</defName>
+        <label>nipple vibrators</label>
+        <description>Small vibrating pads on both nipples. Light stimulation raises let-down reflex while worn; you may see a subtle reaction. Does not change milk yield or pool capacity.</description>
+        <techLevel>Industrial</techLevel>
+        <graphicData>
+            <texPath>Things/Item/Apparel/MilkCum_NippleVibrator</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <drawSize>0.68</drawSize>
+        </graphicData>
+        <statBases>
+            <Mass>0.3</Mass>
+            <WorkToMake>5000</WorkToMake>
+            <EquipDelay>5</EquipDelay>
+        </statBases>
+        <costList>
+            <Steel>70</Steel>
+            <ComponentIndustrial>2</ComponentIndustrial>
+        </costList>
+        <recipeMaker>
+            <researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+            <recipeUsers><li>TableMachining</li><li>ElectricSmithy</li></recipeUsers>
+        </recipeMaker>
+        <apparel>
+            <countsAsClothingForNudity>false</countsAsClothingForNudity>
+            <bodyPartGroups><li>Torso</li></bodyPartGroups>
+            <layers><li>MilkCum_BreastSkinDevice</li></layers>
+            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/NippleVibrator/NippleVibrator</wornGraphicPath>
+            <tags><li>SizedApparel_IgnorBreastSize</li><li>MilkCum_NippleJewelry</li></tags>
+            <developmentalStageFilter>Adult</developmentalStageFilter>
+        </apparel>
+        <comps>
+            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelNippleVibrator"/>
         </comps>
     </ThingDef>
 </Defs>

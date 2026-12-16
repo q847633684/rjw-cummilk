@@ -1,0 +1,53 @@
+using MilkCum.Core;
+using MilkCum.Milk.Helpers;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace MilkCum.Milk.Comps;
+
+public class CompProperties_ApparelNippleVibrator : CompProperties
+{
+    public float suckStimulusPerRare = 0.006f;
+    public float letdownStimulusMult = 0.14f;
+
+    public CompProperties_ApparelNippleVibrator() => compClass = typeof(Comp_ApparelNippleVibrator);
+}
+
+/// <summary>乳头震动器：轻刺激与喷乳反射，不改池容量与基础产量。</summary>
+public class Comp_ApparelNippleVibrator : ThingComp
+{
+    CompProperties_ApparelNippleVibrator Props => (CompProperties_ApparelNippleVibrator)props;
+
+    public override void CompTickRare()
+    {
+        base.CompTickRare();
+        if (parent is not Apparel apparel) return;
+        Pawn pawn = apparel.Wearer;
+        if (pawn == null || !pawn.IsAdult() || !pawn.Spawned) return;
+
+        MilkCumNippleJewelryHelper.DropS16Conflicts(pawn);
+
+        var lact = pawn.LactatingHediffComp();
+        if (lact == null) return;
+
+        lact.NotifySuckStimulus(Props.suckStimulusPerRare);
+
+        if (MilkCumSettings.enableLetdownReflex)
+        {
+            var entries = pawn.GetBreastPoolEntries();
+            if (entries != null)
+            {
+                for (int i = 0; i < entries.Count; i++)
+                {
+                    string key = entries[i].Key;
+                    if (!string.IsNullOrEmpty(key))
+                        lact.AddLetdownReflexStimulus(key, Props.letdownStimulusMult);
+                }
+            }
+        }
+
+        if (pawn.IsHashIntervalTick(360) && lact.SuckStimulusLevel > 0.08f && pawn.Map != null)
+            NippleVibratorVisualHelper.MaybeSpawnReactionFleck(pawn);
+    }
+}

@@ -63,7 +63,7 @@ public static class Patch_ApparelGraphic_RealisticVisuals
             return;
         }
 
-        if (apparel.def == MilkCumDefOf.MilkCum_NippleRing)
+        if (MilkCumNippleJewelryHelper.IsMilkCumNippleJewelry(apparel.def))
         {
             rec = new ApparelGraphicRecord(
                 PortablePumpTransparentShaderPatch.ToTransparent(rec.graphic),
