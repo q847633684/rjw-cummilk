@@ -46,6 +46,9 @@
 				</filter>
 			</defaultStorageSettings>
 		</building>
+		<comps>
+			<li Class="MilkCum.RJW.CompProperties_FuckMachineVisual"/>
+		</comps>
 	</ThingDef>
 
 	<!-- 木制：低质、无强度 Gizmo、不耗电 -->
