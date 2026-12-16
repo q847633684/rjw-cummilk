@@ -130,9 +130,6 @@ public static class MilkingSprayVisualHelper
     {
         if (pawn?.Map == null || drained <= 0f) return;
         BodyFluidVisualHelper.PulseActivity(pawn, milk: Mathf.Clamp(drained * 0.2f, 0.15f, 0.4f));
-        Vector3 pos = pawn.DrawPos;
-        for (int i = 0; i < 2; i++)
-            FleckMaker.ThrowAirPuffUp(pos + new Vector3(Rand.Range(-0.12f, 0.12f), 0f, Rand.Range(-0.08f, 0.06f)), pawn.Map);
     }
 }
 

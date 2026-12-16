@@ -5,6 +5,7 @@ namespace MilkCum.Core;
 public static class MilkCumDefOf
 {
     public static EffecterDef MilkCum_Milk;
+    public static FleckDef MilkCum_MilkChestDrop;
     public static ThingDef MilkCum_Prolactin;
     public static ThingDef MilkCum_Lucilactin;
     public static ThingDef MilkCum_HumanMilk;

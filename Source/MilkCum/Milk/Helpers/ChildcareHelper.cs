@@ -145,6 +145,7 @@ public static class ChildcareHelper
     {
         int nextPrivacyCheck = 0;
         int sinceRenew = 0;
+        int chestDropSessionTick = 0;
         bool sessionStarted = false;
         toil.tickIntervalAction = delegate (int interval)
         {
@@ -183,6 +184,11 @@ public static class ChildcareHelper
             }
 
             pawn.GainComfortFromCellIfPossible(interval);
+            if (pawn.IsAdult() && pawn.RaceProps.Humanlike)
+            {
+                chestDropSessionTick += interval;
+                MilkingChestDropVisualHelper.TryTickSession(pawn, chestDropSessionTick);
+            }
             if (!ChildcareUtility.SuckleFromLactatingPawn(baby, pawn, interval))
                 readyForNextToil.Invoke();
         };

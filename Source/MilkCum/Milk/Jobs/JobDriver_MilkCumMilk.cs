@@ -20,6 +20,7 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
     /// <summary>按容量量化：本次挤奶所需工作量，由 MilkAmount 与池满度计算。</summary>
     private float workTotal = 400f;
     private Sustainer milkSustainer;
+    private int chestDropSessionTick;
     public Pawn Target => job.GetTarget(TargetIndex.A).Thing as Pawn;
     public Building_Milking MilkBuilding => job.GetTarget(TargetIndex.B).Thing as Building_Milking;
     public override void ExposeData()
@@ -140,6 +141,9 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
             gatherProgress += gatherSpeedCache + (MilkBuilding?.SpeedOffset() ?? 0f);
             if (!(gatherProgress >= workTotal))
             {
+                chestDropSessionTick++;
+                if (Target != null)
+                    MilkingChestDropVisualHelper.TryTickSession(Target, chestDropSessionTick);
                 if (MilkBuilding != null)
                 {
                     if (this.milkSustainer == null || this.milkSustainer.Ended)

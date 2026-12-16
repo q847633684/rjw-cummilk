@@ -1,0 +1,12 @@
+<Defs>
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>MilkCum_MilkChestDrop</defName>
+    <graphicData>
+      <texPath>Things/Mote/MilkChestDrop</texPath>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.02</fadeInTime>
+    <solidTime>0.1</solidTime>
+    <fadeOutTime>0.16</fadeOutTime>
+  </FleckDef>
+</Defs>
