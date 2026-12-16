@@ -1,3 +1,4 @@
+using System;
 using System.Reflection;
 using HarmonyLib;
 using MilkCum.Core;
@@ -75,23 +76,12 @@ public static class Patch_ApparelGraphic_RealisticVisuals
 
     static void TryTintTorsoWet(Apparel apparel, Pawn wearer, ref ApparelGraphicRecord rec)
     {
-        if (apparel.def?.apparel?.bodyPartGroups == null
-            || !apparel.def.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.Torso))
-            return;
-        if (apparel.def.apparel.layers == null) return;
-        bool outer = false;
-        for (int i = 0; i < apparel.def.apparel.layers.Count; i++)
-        {
-            var layer = apparel.def.apparel.layers[i];
-            if (layer == ApparelLayerDefOf.OnSkin || layer == ApparelLayerDefOf.Middle || layer == ApparelLayerDefOf.Shell)
-                outer = true;
-        }
-        if (!outer) return;
+        if (!RealisticOverflowWetHelper.IsTorsoOverflowApparel(apparel)) return;
         var milk = wearer.CompMilkCumMilkable();
-        float wet = RealisticOverflowWetHelper.MaxWet01(milk);
+        RealisticOverflowWetHelper.GetDisplayWet(milk, out float wetL, out float wetR);
+        float wet = RealisticOverflowWetHelper.TorsoUniformWet01(wetL, wetR);
         if (wet < 0.08f) return;
-        Color baseC = apparel.DrawColor;
-        Color damp = Color.Lerp(baseC, new Color(0.42f, 0.44f, 0.52f), wet * 0.22f);
+        Color damp = RealisticOverflowWetHelper.DampenApparelColor(apparel.DrawColor, wet);
         rec = new ApparelGraphicRecord(rec.graphic.GetColoredVersion(rec.graphic.Shader, damp, rec.graphic.colorTwo), apparel);
     }
 }
@@ -156,8 +146,9 @@ public static class Patch_PawnRenderer_OverflowWetStain
         var milk = pawn.CompMilkCumMilkable();
         if (milk == null || RealisticOverflowWetHelper.MaxWet01(milk) < 0.08f) return;
         if (!TorsoOuterApparelWetHelper.HasVisibleTorsoLayer(pawn)) return;
+        RealisticOverflowWetHelper.GetDisplayWet(milk, out float wetL, out float wetR);
         float altitude = AltitudeLayer.Pawn.AltitudeFor() + 0.028f;
-        MilkCumMapVisualHelper.DrawWetStain(pawn, milk.ShirtWetLeft, milk.ShirtWetRight, altitude);
+        MilkCumMapVisualHelper.DrawWetStain(pawn, wetL, wetR, altitude);
     }
 }
 
@@ -213,5 +204,41 @@ internal static class TorsoOuterApparelWetHelper
             }
         }
         return false;
+    }
+}
+
+/// <summary>软桥：SAR 分部位躯干/胸衣贴图按双池左右湿度分别染色。</summary>
+[HarmonyPatch]
+public static class Patch_SizedApparel_TorsoOverflowWet
+{
+    static MethodBase _target;
+    static FieldInfo _renderPartName;
+
+    public static bool Prepare()
+    {
+        Type nodeType = AccessTools.TypeByName("SizedApparel.SizedApparelApparelRenderNode");
+        _target = nodeType != null ? AccessTools.Method(nodeType, "TryGetGraphicApparel") : null;
+        _renderPartName = nodeType != null ? AccessTools.Field(nodeType, "renderPartName") : null;
+        return _target != null && _renderPartName != null;
+    }
+
+    public static MethodBase TargetMethod() => _target;
+
+    public static void Postfix(object __instance, ref ApparelGraphicRecord __result)
+    {
+        Apparel apparel = __result.sourceApparel;
+        if (apparel?.Wearer == null || __result.graphic == null) return;
+        Pawn wearer = apparel.Wearer;
+        if (!wearer.IsAdult()) return;
+        if (PortablePumpTransparentShaderPatch.IsPortablePump(apparel.def)) return;
+        if (!RealisticOverflowWetHelper.IsTorsoOverflowApparel(apparel)) return;
+        var milk = wearer.CompMilkCumMilkable();
+        RealisticOverflowWetHelper.GetDisplayWet(milk, out float wetL, out float wetR);
+        string partName = _renderPartName.GetValue(__instance) as string;
+        float wet = RealisticOverflowWetHelper.Wet01ForSizedRenderPart(wetL, wetR, partName);
+        if (wet < 0.08f) return;
+        Color damp = RealisticOverflowWetHelper.DampenApparelColor(apparel.DrawColor, wet);
+        var g = __result.graphic.GetColoredVersion(__result.graphic.Shader, damp, __result.graphic.colorTwo);
+        __result = new ApparelGraphicRecord(g, apparel);
     }
 }

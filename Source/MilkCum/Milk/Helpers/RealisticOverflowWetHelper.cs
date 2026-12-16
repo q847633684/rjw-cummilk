@@ -11,42 +11,40 @@ public static class RealisticOverflowWetHelper
 {
     const float DryPerTick = 0.00035f;
     const float WetPerOverflow = 0.08f;
+    const float LightSideFloor = 0.14f;
+    static readonly Color DampTint = new(0.42f, 0.44f, 0.52f);
 
     public static void OnOverflow(CompMilkCumMilkable milk, float overflowTotal)
     {
         if (milk?.parent is not Pawn pawn || overflowTotal <= 0f || !pawn.IsAdult()) return;
-        var entries = pawn.GetBreastPoolEntries();
-        if (entries == null || entries.Count == 0)
+        float add = overflowTotal * WetPerOverflow;
+        GetSideLeak01(pawn, milk, out float wLeft, out float wRight);
+        if (wLeft <= 0f && wRight <= 0f)
         {
-            milk.ShirtWetLeft = Mathf.Clamp01(milk.ShirtWetLeft + overflowTotal * WetPerOverflow);
+            float bump = Mathf.Clamp01(add);
+            milk.ShirtWetLeft = Mathf.Clamp01(milk.ShirtWetLeft + bump);
             milk.ShirtWetRight = milk.ShirtWetLeft;
             return;
         }
-        float baseMax = 0f;
-        for (int i = 0; i < entries.Count; i++)
-            baseMax += entries[i].Capacity;
-        float adapt = milk.GetAdaptationCapacityMultiplier(baseMax);
-        float wLeft = 0f;
-        float wRight = 0f;
-        for (int i = 0; i < entries.Count; i++)
-        {
-            var e = entries[i];
-            float stretch = e.Capacity * adapt * e.StretchCapFactor;
-            float fill = milk.GetFullnessForKey(e.Key);
-            float leak = Mathf.Clamp01(fill / Mathf.Max(0.01f, stretch));
-            if (e.IsLeft) wLeft = Mathf.Max(wLeft, leak);
-            else wRight = Mathf.Max(wRight, leak);
-        }
-        float add = overflowTotal * WetPerOverflow;
-        milk.ShirtWetLeft = Mathf.Clamp01(milk.ShirtWetLeft + add * Mathf.Max(0.35f, wLeft));
-        milk.ShirtWetRight = Mathf.Clamp01(milk.ShirtWetRight + add * Mathf.Max(0.35f, wRight));
+        float mulL = SideWetMultiplier(wLeft, wRight);
+        float mulR = SideWetMultiplier(wRight, wLeft);
+        milk.ShirtWetLeft = Mathf.Clamp01(milk.ShirtWetLeft + add * mulL);
+        milk.ShirtWetRight = Mathf.Clamp01(milk.ShirtWetRight + add * mulR);
+    }
+
+    static float SideWetMultiplier(float sideLeak, float otherLeak)
+    {
+        float peak = Mathf.Max(sideLeak, otherLeak, 0.06f);
+        float ratio = Mathf.Clamp01(sideLeak / peak);
+        return Mathf.Lerp(LightSideFloor, 1f, ratio);
     }
 
     public static void TickDry(CompMilkCumMilkable milk, int deltaTicks)
     {
         if (milk == null) return;
         float rate = DryPerTick * deltaTicks;
-        if (milk.ShirtWetLeft <= 0f && milk.ShirtWetRight <= 0f) return;
+        GetDisplayWet(milk, out float wetL, out float wetR);
+        if (wetL <= 0f && wetR <= 0f) return;
         bool pad = HasFreshPad(milk.parent as Pawn);
         float mult = pad ? 1.6f : 1f;
         if (milk.TotalPoolEquivalent() < milk.maxFullness * 0.55f)
@@ -70,28 +68,102 @@ public static class RealisticOverflowWetHelper
     public static float MaxWet01(CompMilkCumMilkable milk)
     {
         if (milk == null) return 0f;
-        float stored = Mathf.Max(milk.ShirtWetLeft, milk.ShirtWetRight);
-        return Mathf.Max(stored, PassiveLeakWet01(milk) * 0.4f);
+        GetDisplayWet(milk, out float wetL, out float wetR);
+        return Mathf.Max(wetL, wetR);
     }
 
-    static float PassiveLeakWet01(CompMilkCumMilkable milk)
+    public static void GetDisplayWet(CompMilkCumMilkable milk, out float wetLeft, out float wetRight)
     {
-        var pawn = milk.parent as Pawn;
-        if (pawn == null || !pawn.IsLactating()) return 0f;
+        wetLeft = milk?.ShirtWetLeft ?? 0f;
+        wetRight = milk?.ShirtWetRight ?? 0f;
+        if (milk?.parent is not Pawn pawn || !pawn.IsAdult()) return;
+        GetPassiveLeakSides(pawn, milk, out float leakL, out float leakR);
+        wetLeft = Mathf.Clamp01(Mathf.Max(wetLeft, leakL * 0.4f));
+        wetRight = Mathf.Clamp01(Mathf.Max(wetRight, leakR * 0.4f));
+    }
+
+    public static Color DampenApparelColor(Color baseColor, float wet01)
+    {
+        if (wet01 < 0.08f) return baseColor;
+        return Color.Lerp(baseColor, DampTint, wet01 * 0.22f);
+    }
+
+    /// <summary>无朝向的躯干衣染色：更满侧权重更高，但仍保留浅侧提示。</summary>
+    public static float TorsoUniformWet01(float wetLeft, float wetRight)
+    {
+        float hi = Mathf.Max(wetLeft, wetRight);
+        float lo = Mathf.Min(wetLeft, wetRight);
+        return Mathf.Clamp01(Mathf.Lerp(lo, hi, 0.78f));
+    }
+
+    public static float Wet01ForSizedRenderPart(float wetLeft, float wetRight, string renderPartName)
+    {
+        if (renderPartName.NullOrEmpty())
+            return TorsoUniformWet01(wetLeft, wetRight);
+        if (IsLeftBreastRenderPart(renderPartName))
+            return wetLeft;
+        if (IsRightBreastRenderPart(renderPartName))
+            return wetRight;
+        if (renderPartName.StartsWith("Breasts", System.StringComparison.OrdinalIgnoreCase))
+            return TorsoUniformWet01(wetLeft, wetRight);
+        if (renderPartName.Equals("Torso", System.StringComparison.OrdinalIgnoreCase))
+            return TorsoUniformWet01(wetLeft, wetRight);
+        return 0f;
+    }
+
+    internal static bool IsLeftBreastRenderPart(string name)
+    {
+        if (name.NullOrEmpty()) return false;
+        if (name.IndexOf("Left", System.StringComparison.OrdinalIgnoreCase) >= 0) return true;
+        if (name.EndsWith("_L", System.StringComparison.OrdinalIgnoreCase)) return true;
+        if (name.IndexOf("BreastL", System.StringComparison.OrdinalIgnoreCase) >= 0) return true;
+        return false;
+    }
+
+    internal static bool IsRightBreastRenderPart(string name)
+    {
+        if (name.NullOrEmpty()) return false;
+        if (name.IndexOf("Right", System.StringComparison.OrdinalIgnoreCase) >= 0) return true;
+        if (name.EndsWith("_R", System.StringComparison.OrdinalIgnoreCase)) return true;
+        if (name.IndexOf("BreastR", System.StringComparison.OrdinalIgnoreCase) >= 0) return true;
+        return false;
+    }
+
+    static void GetSideLeak01(Pawn pawn, CompMilkCumMilkable milk, out float leakLeft, out float leakRight)
+    {
+        leakLeft = 0f;
+        leakRight = 0f;
         var entries = pawn.GetBreastPoolEntries();
-        if (entries == null || entries.Count == 0) return 0f;
-        float adapt = milk.GetAdaptationCapacityMultiplier();
-        float peak = 0f;
+        if (entries == null || entries.Count == 0) return;
+        float baseMax = 0f;
+        for (int i = 0; i < entries.Count; i++)
+            baseMax += entries[i].Capacity;
+        float adapt = milk.GetAdaptationCapacityMultiplier(baseMax);
         for (int i = 0; i < entries.Count; i++)
         {
             var e = entries[i];
             float stretch = e.Capacity * adapt * e.StretchCapFactor;
-            if (stretch <= 1e-4f) continue;
             float fill = milk.GetFullnessForKey(e.Key);
-            peak = Mathf.Max(peak, fill / stretch);
+            float leak = Mathf.Clamp01(fill / Mathf.Max(0.01f, stretch));
+            if (e.IsLeft) leakLeft = Mathf.Max(leakLeft, leak);
+            else leakRight = Mathf.Max(leakRight, leak);
         }
-        float leak = Mathf.Clamp01(milk.OverflowAccumulator / PoolModelConstants.OverflowFilthThreshold);
-        return Mathf.Clamp01(peak * 0.55f + leak * 0.45f);
+    }
+
+    static void GetPassiveLeakSides(Pawn pawn, CompMilkCumMilkable milk, out float leakLeft, out float leakRight)
+    {
+        leakLeft = 0f;
+        leakRight = 0f;
+        if (!pawn.IsLactating()) return;
+        GetSideLeak01(pawn, milk, out leakLeft, out leakRight);
+        float spill = Mathf.Clamp01(milk.OverflowAccumulator / PoolModelConstants.OverflowFilthThreshold);
+        if (spill > 0f)
+        {
+            leakLeft = Mathf.Clamp01(leakLeft * 0.75f + spill * 0.25f);
+            leakRight = Mathf.Clamp01(leakRight * 0.75f + spill * 0.25f);
+        }
+        leakLeft *= 0.55f;
+        leakRight *= 0.55f;
     }
 
     public static void OnPadSwap(Pawn pawn)
@@ -100,5 +172,21 @@ public static class RealisticOverflowWetHelper
         if (milk == null) return;
         milk.ShirtWetLeft *= 0.12f;
         milk.ShirtWetRight *= 0.12f;
+    }
+
+    internal static bool IsTorsoOverflowApparel(Apparel apparel)
+    {
+        if (apparel?.def?.apparel?.bodyPartGroups == null
+            || !apparel.def.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.Torso))
+            return false;
+        var layers = apparel.def.apparel.layers;
+        if (layers == null) return false;
+        for (int i = 0; i < layers.Count; i++)
+        {
+            var layer = layers[i];
+            if (layer == ApparelLayerDefOf.OnSkin || layer == ApparelLayerDefOf.Middle || layer == ApparelLayerDefOf.Shell)
+                return true;
+        }
+        return false;
     }
 }
