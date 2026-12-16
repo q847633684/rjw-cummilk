@@ -155,6 +155,7 @@ public static class RealisticOverflowWetHelper
         leakLeft = 0f;
         leakRight = 0f;
         if (!pawn.IsLactating()) return;
+        if (ApparelFluidHelper.HasMilkAbsorbWithRoom(pawn)) return;
         GetSideLeak01(pawn, milk, out leakLeft, out leakRight);
         float spill = Mathf.Clamp01(milk.OverflowAccumulator / PoolModelConstants.OverflowFilthThreshold);
         if (spill > 0f)

@@ -826,11 +826,11 @@ public partial class CompMilkCumMilkable : CompMilkable
     internal void DepositOverflowFilth(float overflowThisTick, bool applyWetShirt)
     {
         if (overflowThisTick <= 0f || Pawn == null || !Pawn.Spawned || Pawn.Map == null) { return; }
-        if (applyWetShirt)
-            RealisticOverflowWetHelper.OnOverflow(this, overflowThisTick);
         overflowThisTick *= EcoSocialHelper.GetApparelOverflowAmountMult(Pawn);
         overflowThisTick = ApparelFluidHelper.SealMilkOverflow(Pawn, overflowThisTick);
         overflowThisTick = ApparelFluidHelper.AbsorbMilkOverflow(Pawn, overflowThisTick);
+        if (applyWetShirt && overflowThisTick > 0f)
+            RealisticOverflowWetHelper.OnOverflow(this, overflowThisTick);
         // Hydraulic + 便携泵/床边站：截留一部分溢奶为低质奶（&lt;污物回收约八成，默认 0.5）
         float captureFrac = HydraulicOverflowCaptureFraction();
         if (captureFrac > 0f)

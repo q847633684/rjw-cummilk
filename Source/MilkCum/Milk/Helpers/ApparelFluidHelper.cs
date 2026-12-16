@@ -34,6 +34,20 @@ public static class ApparelFluidHelper
         return Mathf.Clamp(m, 1f, 1.15f);
     }
 
+    /// <summary>穿着未满的乳垫时，溢奶应先被垫吸收而非表现成外漏。</summary>
+    public static bool HasMilkAbsorbWithRoom(Pawn pawn)
+    {
+        var worn = pawn?.apparel?.WornApparel;
+        if (worn == null) return false;
+        for (int i = 0; i < worn.Count; i++)
+        {
+            var pad = worn[i]?.TryGetComp<Comp_ApparelFluidAbsorb>();
+            if (pad == null || !pad.AbsorbsMilk) continue;
+            if (pad.FillRatio < 0.999f) return true;
+        }
+        return false;
+    }
+
     /// <summary>溢奶落地前扣减；返回仍应落地的量。</summary>
     public static float AbsorbMilkOverflow(Pawn pawn, float amount)
     {
