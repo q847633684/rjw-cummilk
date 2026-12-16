@@ -216,7 +216,7 @@ public class CompShowProducer : ThingComp
             parts.Add(FlavorInspectKey().Translate());
         if (milkQuality >= 0f && MilkCumSettings.enableMilkQuality)
             parts.Add("MilkCum.MilkQuality".Translate(milkQuality.ToStringPercent())
-                + " · " + "MilkCum.MilkQualityValueFactor".Translate((0.5f + 0.5f * milkQuality).ToStringPercent()));
+                + " · " + "MilkCum.MilkQualityValueFactor".Translate(MilkQualityHelper.QualityValueFactor(milkQuality).ToStringPercent()));
         if (producer != null)
         {
             parts.Add("MilkCum.ItemProducer".Translate(producer.LabelShort));

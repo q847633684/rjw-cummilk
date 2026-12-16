@@ -287,6 +287,10 @@ public partial class CompMilkCumMilkable : CompMilkable
     Dictionary<string, float> lastGatherGentleBySide;
     /// <summary>当前排空会话按侧累计扣量。开始用 BeginSessionDrain，记录用 RecordSessionDrain，结束用 EndSessionDrain。</summary>
     internal Dictionary<string, float> sessionDrainAmounts;
+    /// <summary>前奶/后奶：本会话开始时各侧池满度（不入档）。</summary>
+    internal Dictionary<string, float> foremilkSessionStartFullness;
+    /// <summary>前奶/后奶：本会话各侧已产出整瓶件序号（不入档）。</summary>
+    internal Dictionary<string, int> foremilkSessionEmitOrdinal;
     /// <summary>战乱应激 0~1。</summary>
     public float combatStress;
     /// <summary>Batch 2：上次伴侣陪护 tick。</summary>
@@ -525,10 +529,51 @@ public partial class CompMilkCumMilkable : CompMilkable
     {
         if (string.IsNullOrEmpty(key) || take <= 0f) return;
         sessionDrainAmounts ??= new Dictionary<string, float>();
+        foremilkSessionStartFullness ??= new Dictionary<string, float>();
+        if (!sessionDrainAmounts.ContainsKey(key))
+            foremilkSessionStartFullness[key] = GetFullnessForKey(key) + take;
         if (sessionDrainAmounts.TryGetValue(key, out float prev))
             sessionDrainAmounts[key] = prev + take;
         else
             sessionDrainAmounts[key] = take;
+    }
+
+    internal void SnapshotForemilkHindmilkSession(IReadOnlyList<BreastPoolEntry> entries = null)
+    {
+        foremilkSessionStartFullness ??= new Dictionary<string, float>();
+        foremilkSessionEmitOrdinal ??= new Dictionary<string, int>();
+        foremilkSessionStartFullness.Clear();
+        foremilkSessionEmitOrdinal.Clear();
+        entries ??= Pawn?.GetBreastPoolEntries();
+        if (entries == null) return;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            string key = entries[i].Key;
+            if (string.IsNullOrEmpty(key)) continue;
+            float f = GetFullnessForKey(key);
+            if (f > 1e-6f)
+                foremilkSessionStartFullness[key] = f;
+        }
+    }
+
+    internal void ClearForemilkHindmilkSession()
+    {
+        foremilkSessionStartFullness?.Clear();
+        foremilkSessionEmitOrdinal?.Clear();
+    }
+
+    internal float TakeNextAdultDrainDepth01(string sideKey)
+    {
+        if (string.IsNullOrEmpty(sideKey)) return 0f;
+        foremilkSessionStartFullness ??= new Dictionary<string, float>();
+        foremilkSessionEmitOrdinal ??= new Dictionary<string, int>();
+        if (!foremilkSessionStartFullness.TryGetValue(sideKey, out float start) || start <= 1e-6f)
+            return 0f;
+        if (!foremilkSessionEmitOrdinal.TryGetValue(sideKey, out int ord))
+            ord = 0;
+        float depth = MilkCum.Milk.Data.ForemilkHindmilkMath.Depth01(start, ord);
+        foremilkSessionEmitOrdinal[sideKey] = ord + 1;
+        return depth;
     }
 
     public void ResetSideWeaning()
@@ -543,6 +588,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         hardEngorgeDayAccumBySide?.Clear();
         lastGatherGentleBySide?.Clear();
         sessionDrainAmounts?.Clear();
+        ClearForemilkHindmilkSession();
     }
 
     internal void RefreshAverageWeaning(IReadOnlyList<BreastPoolEntry> entries)

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using MilkCum.Core;
+using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
 using RimWorld;
 using UnityEngine;
@@ -19,7 +20,7 @@ public class StatPart_MilkCumProductValue : StatPart
         // 与旧 MilkQualityMarketPatch 同口径：仅开质量且已盖章时乘质量倍率与名流倍率。
         if (MilkCumSettings.enableMilkQuality && show.milkQuality >= 0f)
         {
-            val *= 0.5f + 0.5f * Mathf.Clamp01(show.milkQuality);
+            val *= ForemilkHindmilkMath.NutritionAndValueFactor(show.milkQuality);
             val *= EcoSocialHelper.GetCelebrityMarketMult(req.Thing);
         }
         // 旧 MilkFlavorMarketPatch：Alien 风味 ×1.15。
@@ -33,7 +34,7 @@ public class StatPart_MilkCumProductValue : StatPart
         var parts = new List<string>(3);
         if (MilkCumSettings.enableMilkQuality && show.milkQuality >= 0f)
             parts.Add("MilkCum.MarketValueQualityPart".Translate(
-                (0.5f + 0.5f * Mathf.Clamp01(show.milkQuality)).ToStringPercent()));
+                ForemilkHindmilkMath.NutritionAndValueFactor(show.milkQuality).ToStringPercent()));
         if (show.flavorOrigin == MilkFlavorOrigin.Alien)
             parts.Add("MilkCum.MarketValueAlienPart".Translate());
         // P3：名人溢价与 TransformValue 对齐展示，信息卡明细与实际市价一致。

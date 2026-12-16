@@ -788,8 +788,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         }
         if (keys.Count == 1)
         {
-            float q = MilkQualityHelper.QualityForGather(Pawn, keys);
-            EmitGatheredStack(doer, milkingSpot, totalCount, q);
+            EmitGatheredAdultDrainStacks(doer, milkingSpot, keys[0], totalCount, keys);
             return;
         }
 
@@ -824,8 +823,25 @@ public partial class CompMilkCumMilkable : CompMilkable
             if (floor[i] <= 0) continue;
             oneKey.Clear();
             oneKey.Add(keys[i]);
-            float q = MilkQualityHelper.QualityForGather(Pawn, oneKey);
-            EmitGatheredStack(doer, milkingSpot, floor[i], q);
+            EmitGatheredAdultDrainStacks(doer, milkingSpot, keys[i], floor[i], oneKey);
+        }
+    }
+
+    void EmitGatheredAdultDrainStacks(Pawn doer, Building_Milking milkingSpot, string sideKey, int count, List<string> qualityKeys)
+    {
+        if (count <= 0) return;
+        bool adultDepth = Pawn != null && Pawn.IsAdult();
+        for (int i = 0; i < count; i++)
+        {
+            float q;
+            if (adultDepth)
+            {
+                float depth = TakeNextAdultDrainDepth01(sideKey);
+                q = MilkQualityHelper.QualityForAdultDrainStamp(Pawn, qualityKeys, depth);
+            }
+            else
+                q = MilkQualityHelper.QualityForGather(Pawn, qualityKeys);
+            EmitGatheredStack(doer, milkingSpot, 1, q);
         }
     }
 

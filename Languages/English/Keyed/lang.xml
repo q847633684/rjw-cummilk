@@ -323,6 +323,7 @@
     <MilkCum.ProlactinPoolDesc>Raises lactation severity, and adds weaning reserve (weaning reserve is discounted by tolerance E_tol). Regular emptying maintains lactation. Does not by itself grant permanent lactation. Stacks with tolerance/addiction as chemical.</MilkCum.ProlactinPoolDesc>
     <MilkCum.LucilactinPoolDesc>Four times the base prolactin effect. High dose, longer weaning reserve, and not discounted by tolerance. Causes addiction directly and needs regular doses to meet the need.</MilkCum.LucilactinPoolDesc>
     <MilkCum.MilkQualityValueFactor>market ×{0}</MilkCum.MilkQualityValueFactor>
+    <MilkCum.NutritionQualityPart>nutrition ×{0}</MilkCum.NutritionQualityPart>
     <MilkCum.MilkQualityLabelGood>quality {0}</MilkCum.MilkQualityLabelGood>
     <MilkCum.MilkQualityLabelPoor>poor {0}</MilkCum.MilkQualityLabelPoor>
     <MilkCum.AllowAnimalMastitis>Allow animal mastitis</MilkCum.AllowAnimalMastitis>

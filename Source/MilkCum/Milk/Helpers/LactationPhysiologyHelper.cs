@@ -293,10 +293,10 @@ public static class LactationPhysiologyHelper
                     milk.SetSideWeaningFactor(kv.Key, LactationPhysiologyMath.WeaningFactorAfterRecovery(milk.GetSideWeaningFactor(kv.Key), gentle));
             }
             milk.RefreshAverageWeaning(milk.parent is Pawn p ? p.GetBreastPoolEntries() : null);
-            drained.Clear();
+            ClearSessionDrain(milk);
         }
         else if (LactationPhysiologyMath.SessionReachedEmptying(drainedRatio, withdrawal))
-            drained?.Clear();
+            ClearSessionDrain(milk);
         else if (withdrawal && drained != null && drained.Count > 0)
         {
             // 停药大池：排不净 → 各侧淤积加速累积
@@ -309,13 +309,22 @@ public static class LactationPhysiologyHelper
     }
 
     /// <summary>开始一段会按侧结算的排空。清掉上一段留下的会话扣量。</summary>
-    public static void BeginSessionDrain(CompMilkCumMilkable milk) => ClearSessionDrain(milk);
+    public static void BeginSessionDrain(CompMilkCumMilkable milk)
+    {
+        ClearSessionDrain(milk);
+        if (milk?.parent is Pawn p)
+            milk.SnapshotForemilkHindmilkSession(p.GetBreastPoolEntries());
+    }
 
     /// <summary>结束一段排空。需要按侧结算时，先调用 NotifyGatherIntensity。</summary>
     public static void EndSessionDrain(CompMilkCumMilkable milk) => ClearSessionDrain(milk);
 
     /// <summary>清掉当前会话扣量。新代码走 BeginSessionDrain 或 EndSessionDrain。</summary>
-    public static void ClearSessionDrain(CompMilkCumMilkable milk) => milk?.sessionDrainAmounts?.Clear();
+    public static void ClearSessionDrain(CompMilkCumMilkable milk)
+    {
+        milk?.sessionDrainAmounts?.Clear();
+        milk?.ClearForemilkHindmilkSession();
+    }
 
     static void UpdateStress(CompMilkCumMilkable milk, Pawn p, float days, IReadOnlyList<BreastPoolEntry> entries)
     {

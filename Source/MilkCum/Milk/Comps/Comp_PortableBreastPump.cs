@@ -164,9 +164,6 @@ public class Comp_PortableBreastPump : ThingComp
             buf += take;
             storedBySide[sideKey] = buf;
 
-            qualityKeyScratch.Clear();
-            qualityKeyScratch.Add(sideKey);
-            AccumulateSideQuality(sideKey, MilkQualityHelper.QualityForGather(wearer, qualityKeyScratch));
             if (colostrumNow)
                 colostrumBySide[sideKey] = true;
 
@@ -187,7 +184,6 @@ public class Comp_PortableBreastPump : ThingComp
         if (buf <= 1e-4f)
         {
             storedBySide.Remove(sideKey);
-            qualityBySide.Remove(sideKey);
             colostrumBySide.Remove(sideKey);
         }
         else
@@ -291,15 +287,6 @@ public class Comp_PortableBreastPump : ThingComp
             thing.Destroy();
     }
 
-    void AccumulateSideQuality(string sideKey, float sample)
-    {
-        if (sample < 0f) return;
-        if (!qualityBySide.TryGetValue(sideKey, out float prev) || prev < 0f)
-            qualityBySide[sideKey] = sample;
-        else
-            qualityBySide[sideKey] = Mathf.Min(prev, sample);
-    }
-
     void StampProducer(Pawn pawn, Thing thing, string sideKey)
     {
         if (thing.TryGetComp<CompShowProducer>() is not CompShowProducer show) return;
@@ -308,8 +295,19 @@ public class Comp_PortableBreastPump : ThingComp
             show.producer = pawn;
             show.producerKind = pawn.kindDef;
         }
-        if (qualityBySide.TryGetValue(sideKey, out float q) && q >= 0f)
-            show.milkQuality = q;
+        var milk = pawn.CompMilkCumMilkable();
+        if (milk != null && !string.IsNullOrEmpty(sideKey))
+        {
+            qualityKeyScratch.Clear();
+            qualityKeyScratch.Add(sideKey);
+            if (pawn.IsAdult())
+            {
+                float depth = milk.TakeNextAdultDrainDepth01(sideKey);
+                show.milkQuality = MilkQualityHelper.QualityForAdultDrainStamp(pawn, qualityKeyScratch, depth);
+            }
+            else
+                show.milkQuality = MilkQualityHelper.QualityForGather(pawn, qualityKeyScratch);
+        }
         if (colostrumBySide.TryGetValue(sideKey, out bool colo) && colo)
             LactationPhysiologyHelper.ApplyColostrumStamp(show, pawn.CompMilkCumMilkable(), force: true);
     }

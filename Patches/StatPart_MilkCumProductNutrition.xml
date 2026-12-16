@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/StatDef[defName="Nutrition"]/parts</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/StatDef[defName="Nutrition"]/parts</xpath>
+			<value>
+				<li Class="MilkCum.Milk.Comps.StatPart_MilkCumProductNutrition" />
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/StatDef[defName="Nutrition"]</xpath>
+			<value>
+				<parts>
+					<li Class="MilkCum.Milk.Comps.StatPart_MilkCumProductNutrition" />
+				</parts>
+			</value>
+		</nomatch>
+	</Operation>
+</Patch>

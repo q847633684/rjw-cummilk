@@ -1,6 +1,7 @@
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
+using static MilkCum.Milk.Data.ForemilkHindmilkMath;
 using MilkCum.Milk.Thoughts;
 using RimWorld;
 using UnityEngine;
@@ -33,6 +34,19 @@ public static class MilkQualityHelper
     /// <summary>挤奶盖章用：基础 GetMilkQuality，若本次扣到带乳腺炎的乳对则压到劣质档。</summary>
     public static float QualityForGather(Pawn milked, System.Collections.Generic.List<string> drainedKeys)
     {
+        return BaseQualityForGather(milked, drainedKeys);
+    }
+
+    /// <summary>单侧排空深度调制后的盖章质量（gameplay 前奶/后奶）。</summary>
+    public static float QualityForGatherAtDepth(Pawn milked, System.Collections.Generic.List<string> drainedKeys, float depth01)
+    {
+        float q = BaseQualityForGather(milked, drainedKeys);
+        if (q < 0f) return -1f;
+        return ModulateQuality(q, depth01);
+    }
+
+    static float BaseQualityForGather(Pawn milked, System.Collections.Generic.List<string> drainedKeys)
+    {
         if (!MilkCumSettings.enableMilkQuality || milked == null) return -1f;
         float q = milked.LactatingHediffComp()?.GetMilkQuality() ?? 1f;
         if (DrainedMastiticPair(milked, drainedKeys))
@@ -43,6 +57,16 @@ public static class MilkQualityHelper
             && Find.TickManager.TicksGame < milk.demonClimaxQualityBoostUntilTick)
             q = Mathf.Min(1f, q + 0.08f);
         return q;
+    }
+
+    public static float QualityValueFactor(float milkQuality) => NutritionAndValueFactor(milkQuality);
+
+    /// <summary>成人排空产瓶：前奶/后奶深度 + 可选质量系统（关质量时仍用 1.0 基底调制营养）。</summary>
+    public static float QualityForAdultDrainStamp(Pawn milked, System.Collections.Generic.List<string> drainedKeys, float depth01)
+    {
+        float q = QualityForGather(milked, drainedKeys);
+        if (q < 0f) q = 1f;
+        return ModulateQuality(q, depth01);
     }
 
     public static bool DrainedMastiticPair(Pawn milked, System.Collections.Generic.List<string> drainedKeys)

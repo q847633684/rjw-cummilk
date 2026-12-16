@@ -323,6 +323,7 @@
     <MilkCum.ProlactinPoolDesc>提高泌乳严重度，并增加回乳储备（回乳储备受耐受 E_tol 折扣）。规律排空会维持泌乳。本身不会给予永久泌乳。作为化学品仍会叠加耐受/成瘾。</MilkCum.ProlactinPoolDesc>
     <MilkCum.LucilactinPoolDesc>催乳素基础药效的 4 倍。高剂量、更长回乳储备，且不受耐受折扣。直接成瘾，需定期服用以维持需求。</MilkCum.LucilactinPoolDesc>
     <MilkCum.MilkQualityValueFactor>市价 ×{0}</MilkCum.MilkQualityValueFactor>
+    <MilkCum.NutritionQualityPart>营养 ×{0}</MilkCum.NutritionQualityPart>
     <MilkCum.MilkQualityLabelGood>优 {0}</MilkCum.MilkQualityLabelGood>
     <MilkCum.MilkQualityLabelPoor>劣 {0}</MilkCum.MilkQualityLabelPoor>
     <MilkCum.AllowAnimalMastitis>允许动物乳腺炎</MilkCum.AllowAnimalMastitis>
