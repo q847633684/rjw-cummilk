@@ -143,15 +143,16 @@ public class JobDriver_UseFuckMachine : JobDriver
         if (pawn.IsHashIntervalTick(ticksBetweenHearts))
             FleckMaker.ThrowMetaIcon(pawn.Position, pawn.Map, FleckDefOf.Heart);
 
-        if (pawn.IsHashIntervalTick(ticksBetweenThrusts) && RJWSettings.sounds_enabled)
+        if (pawn.IsHashIntervalTick(ticksBetweenThrusts))
         {
-            string sound = props.powered ? "FMThrust" : "Sex";
-            SoundDef sd = DefDatabase<SoundDef>.GetNamedSilentFail(sound);
-            sd?.PlayOneShot(new TargetInfo(pawn.Position, pawn.Map));
+            FuckMachineThrustVisualHelper.NotifyThrustBeat(pawn, ticksBetweenThrusts);
+            if (RJWSettings.sounds_enabled)
+            {
+                string sound = props.powered ? "FMThrust" : "Sex";
+                SoundDef sd = DefDatabase<SoundDef>.GetNamedSilentFail(sound);
+                sd?.PlayOneShot(new TargetInfo(pawn.Position, pawn.Map));
+            }
         }
-
-        if (pawn.IsHashIntervalTick(TickStats * 2))
-            BodyFluidVisualHelper.PulseActivityRemindExisting(pawn);
 
         if (pawn.IsHashIntervalTick(TickStats))
         {

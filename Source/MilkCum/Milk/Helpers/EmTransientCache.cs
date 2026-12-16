@@ -5,6 +5,7 @@ using MilkCum.RJW;
 using MilkCum.UI;
 using Verse;
 using MilkCum.Compat;
+using UnityEngine;
 
 namespace MilkCum.Milk.Helpers;
 
@@ -25,6 +26,27 @@ public static class EmTransientCache
     }
 
     static readonly Dictionary<int, BodyFluidPulse> _bodyFluidPulse = new();
+
+    public struct FuckMachineThrustBeat
+    {
+        public int lastThrustTick;
+        public int periodTicks;
+    }
+
+    static readonly Dictionary<int, FuckMachineThrustBeat> _fmThrustBeat = new();
+
+    public static void SetFuckMachineThrustBeat(int pawnId, int thrustTick, int periodTicks)
+    {
+        if (pawnId == 0) return;
+        _fmThrustBeat[pawnId] = new FuckMachineThrustBeat
+        {
+            lastThrustTick = thrustTick,
+            periodTicks = Mathf.Clamp(periodTicks, 20, 180)
+        };
+    }
+
+    public static bool TryGetFuckMachineThrustBeat(int pawnId, out FuckMachineThrustBeat beat)
+        => _fmThrustBeat.TryGetValue(pawnId, out beat);
 
     public static void SetBodyFluidPulse(int pawnId, float milk, float cum, float girl, int untilTick)
     {
@@ -73,6 +95,7 @@ public static class EmTransientCache
         BreastPoolTooltipHelper.ClearTransientCaches();
         MilkRiskTipHelper.ClearTransientCaches();
         _bodyFluidPulse.Clear();
+        _fmThrustBeat.Clear();
     }
 
     /// <summary>按「记录 tick」清理：now - value &gt;= maxAge 则删；now &lt; value 视为回退亦删。</summary>

@@ -137,6 +137,7 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
                 if (FuckMachineTankInject.TryDrainStep(fm, pawn, orifice, ref drainBuffer, out int spawned))
                 {
                     bottlesInjected += spawned;
+                    FuckMachineThrustVisualHelper.NotifyThrustBeat(pawn, InjectInterval);
                     if (RJWSettings.sounds_enabled)
                     {
                         SoundDef sd = DefDatabase<SoundDef>.GetNamedSilentFail(props.powered ? "FMThrust" : "Sex");
@@ -151,6 +152,7 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
                 if (injected > 0)
                 {
                     bottlesInjected += injected;
+                    FuckMachineThrustVisualHelper.NotifyThrustBeat(pawn, InjectInterval);
                     if (RJWSettings.sounds_enabled)
                     {
                         SoundDef sd = DefDatabase<SoundDef>.GetNamedSilentFail(props.powered ? "FMThrust" : "Sex");
@@ -160,9 +162,6 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
                 }
             }
         }
-
-        if (pawn.IsHashIntervalTick(TickStats * 2))
-            BodyFluidVisualHelper.PulseActivityRemindExisting(pawn);
 
         if (pawn.IsHashIntervalTick(TickStats))
         {

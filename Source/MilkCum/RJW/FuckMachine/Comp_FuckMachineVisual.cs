@@ -34,11 +34,10 @@ public class Comp_FuckMachineVisual : ThingComp
         Vector3 userPos = user.DrawPos;
         userPos.y = altitude;
 
-        int tick = Find.TickManager.TicksGame + parent.thingIDNumber;
-        float wiggle = tick * 0.18f;
-        float phase = Mathf.Sin(tick * 0.34f);
         Vector3 facing = fm.Rotation.FacingCell.ToVector3();
-        Vector3 piston = root + facing * (0.11f + phase * 0.085f);
+        float stroke = FuckMachineThrustVisualHelper.TryGetStroke01(user, out float stroke01) ? stroke01 : 0f;
+        Vector3 piston = root + facing * (0.11f + stroke * 0.085f);
+        float wiggle = FuckMachineThrustVisualHelper.HoseWigglePhase(user, parent.thingIDNumber);
 
         Vector3 seat = userPos + facing * 0.06f;
         MilkCumMapVisualHelper.DrawPiston(root, piston, altitude);
@@ -57,15 +56,6 @@ public class Comp_FuckMachineVisual : ThingComp
             MilkCumMapVisualHelper.DrawHose(hoseStart, hook, altitude, wiggle + user.thingIDNumber * 0.01f);
             FuckMachineVisualHelper.DrawFillBar(cup + new Vector3(0f, 0f, 0.06f), pumpComp.MaxSideStoredUnits(), altitude);
         }
-    }
-
-    public override void CompTick()
-    {
-        base.CompTick();
-        if (parent is not Building_FuckMachine fm || !fm.Spawned || !parent.IsHashIntervalTick(35)) return;
-        Pawn user = GetActiveUser(fm);
-        if (user?.Map == null) return;
-        BodyFluidVisualHelper.PulseActivityRemindExisting(user);
     }
 
     public override string CompInspectStringExtra()

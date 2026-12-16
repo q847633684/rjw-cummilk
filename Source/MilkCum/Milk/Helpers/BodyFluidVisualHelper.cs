@@ -3,6 +3,7 @@ using Cumpilation.Bukkake;
 using Cumpilation.Cumflation;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.RJW;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -119,15 +120,24 @@ public static class BodyFluidVisualHelper
     }
 
     static float ActivityFlicker01(Pawn pawn, int now)
-        => 0.5f + 0.5f * Mathf.Sin((now + pawn.thingIDNumber) * 0.28f);
+    {
+        if (FuckMachineThrustVisualHelper.TryGetThrustFlicker01(pawn, out float thrustFlicker))
+            return thrustFlicker;
+        return 0.5f + 0.5f * Mathf.Sin((now + pawn.thingIDNumber) * 0.28f);
+    }
 
     /// <summary>活动脉冲下的胸前/腹股挂液水平甩动偏移（乘 activityFlash）。</summary>
     public static Vector3 ActivitySwayOffset(Pawn pawn, float activityFlash01)
     {
         if (pawn == null || activityFlash01 <= 0f) return Vector3.zero;
+        float amp = activityFlash01 * 0.026f;
+        if (FuckMachineThrustVisualHelper.TryGetStroke01(pawn, out float stroke))
+        {
+            float side = stroke * Mathf.PI * 2f + pawn.thingIDNumber * 0.17f;
+            return new Vector3(Mathf.Sin(side) * amp, 0f, Mathf.Cos(side * 0.85f) * amp * 0.65f);
+        }
         int now = Find.TickManager.TicksGame;
         float phase = (now + pawn.thingIDNumber) * 0.24f;
-        float amp = activityFlash01 * 0.026f;
         return new Vector3(Mathf.Sin(phase) * amp, 0f, Mathf.Cos(phase * 0.85f) * amp * 0.65f);
     }
 
