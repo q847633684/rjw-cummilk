@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<RecipeDef>
+		<defName>MilkCum_DonorInseminationSurgery</defName>
+		<label>donor insemination</label>
+		<description>Medically inseminate an adult using a loaded donor syringe. Higher success when the surgeon is skilled; lower infection risk than self-injection.</description>
+		<workerClass>MilkCum.Milk.Jobs.Recipe_DonorInsemination</workerClass>
+		<jobString>Performing donor insemination.</jobString>
+		<soundWorking>Recipe_Surgery</soundWorking>
+		<workSpeedStat>MedicalOperationSpeed</workSpeedStat>
+		<workAmount>900</workAmount>
+		<hideBodyPartNames>true</hideBodyPartNames>
+		<targetsBodyPart>false</targetsBodyPart>
+		<isViolation>false</isViolation>
+		<anesthetize>true</anesthetize>
+		<uiIconThing>MilkCum_DonorInseminationSyringe</uiIconThing>
+		<descriptionHyperlinks>
+			<ThingDef>MilkCum_DonorInseminationSyringe</ThingDef>
+		</descriptionHyperlinks>
+		<recipeUsers>
+			<li>Human</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+		</recipeUsers>
+		<workSkill>Medicine</workSkill>
+		<workSkillLearnFactor>1.5</workSkillLearnFactor>
+		<skillRequirements>
+			<Medicine>4</Medicine>
+		</skillRequirements>
+		<researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>MilkCum_DonorInseminationSyringe</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>MilkCum_DonorInseminationSyringe</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+	</RecipeDef>
+</Defs>
