@@ -81,6 +81,8 @@ public partial class CompMilkCumMilkable : CompMilkable
     private float overflowAccumulator = 0f;
     /// <summary>BUG-05：Hydraulic 溢奶捕获缓冲。每 tick 捕获量远小于一瓶，累积到整瓶再产出，避免静默蒸发。</summary>
     private float overflowCapturedBuffer = 0f;
+    /// <summary>走路溢奶：上一格污物采样格，换格且仍溢奶时滴渍。</summary>
+    internal IntVec3 lastOverflowWalkCell = IntVec3.Invalid;
     /// <summary>任意途径排奶时刻（工单/泵/亲喂），专供「长时间未挤奶」心情。</summary>
     private int lastGatheredTick = -1;
     /// <summary>仅工单挤奶时刻，专供大池残量可挤时间窗。</summary>
@@ -338,6 +340,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         Scribe_Values.Look(ref ShirtWetRight, "MilkCum.ShirtWetRight", 0f);
         Scribe_Values.Look(ref overflowAccumulator, "PoolOverflowAccumulator", 0f);
         Scribe_Values.Look(ref overflowCapturedBuffer, "MilkCum.OverflowCapturedBuffer", 0f);
+        Scribe_Values.Look(ref lastOverflowWalkCell, "MilkCum.LastOverflowWalkCell", IntVec3.Invalid);
         Scribe_Values.Look(ref lastGatheredTick, "PoolLastGatheredTick", -1);
         Scribe_Values.Look(ref lastWorkGatherTick, "PoolLastWorkGatherTick", -1);
         Scribe_Values.Look(ref ticksFullPool, "PoolTicksFull", 0);
@@ -719,6 +722,8 @@ public partial class CompMilkCumMilkable : CompMilkable
             SplashSurfaceDryHelper.TickPawn(p);
             RealisticOverflowWetHelper.TickDry(this, 120);
         }
+        if (p.IsAdult() && p.Spawned && p.IsHashIntervalTick(15, delta))
+            OverflowWalkFilthHelper.Tick(p, this);
 
         bool colonyReady = p.SpawnedOrAnyParentSpawned && p.Faction != null && p.IsColonyPawn();
 

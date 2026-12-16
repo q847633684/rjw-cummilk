@@ -822,7 +822,15 @@ public partial class CompMilkCumMilkable : CompMilkable
     private void HandleOverflow(float overflowThisTick)
     {
         if (overflowThisTick <= 0f || Pawn == null || !Pawn.Spawned || Pawn.Map == null) { return; }
-        RealisticOverflowWetHelper.OnOverflow(this, overflowThisTick);
+        DepositOverflowFilth(overflowThisTick, applyWetShirt: true);
+    }
+
+    /// <summary>溢奶落地污物（乳垫/密封/吸收内裤/液压捕获）；<paramref name="applyWetShirt"/> 为 false 时不叠湿衣。</summary>
+    internal void DepositOverflowFilth(float overflowThisTick, bool applyWetShirt)
+    {
+        if (overflowThisTick <= 0f || Pawn == null || !Pawn.Spawned || Pawn.Map == null) { return; }
+        if (applyWetShirt)
+            RealisticOverflowWetHelper.OnOverflow(this, overflowThisTick);
         overflowThisTick *= EcoSocialHelper.GetApparelOverflowAmountMult(Pawn);
         overflowThisTick = ApparelFluidHelper.SealMilkOverflow(Pawn, overflowThisTick);
         overflowThisTick = ApparelFluidHelper.AbsorbMilkOverflow(Pawn, overflowThisTick);
