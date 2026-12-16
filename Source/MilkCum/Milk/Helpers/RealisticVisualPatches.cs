@@ -77,6 +77,8 @@ public static class Patch_ApparelGraphic_RealisticVisuals
     static void TryTintTorsoWet(Apparel apparel, Pawn wearer, ref ApparelGraphicRecord rec)
     {
         if (!RealisticOverflowWetHelper.IsTorsoOverflowApparel(apparel)) return;
+        // 无 SAR 时躯干外衣仅一张贴图，整件 damp 会盖掉胸前按左右湿度叠的洇湿。
+        if (!PortablePumpTransparentShaderPatch.HasSizedApparel) return;
         var milk = wearer.CompMilkCumMilkable();
         RealisticOverflowWetHelper.GetDisplayWet(milk, out float wetL, out float wetR);
         float wet = RealisticOverflowWetHelper.TorsoUniformWet01(wetL, wetR);
