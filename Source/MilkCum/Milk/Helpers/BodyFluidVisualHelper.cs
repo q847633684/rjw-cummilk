@@ -153,6 +153,17 @@ public static class BodyFluidVisualHelper
         PulseActivity(pawn, milk, cum, girl);
     }
 
+    /// <summary>身上已有奶/精液再闪一下（不含妹汁）。</summary>
+    public static void PulseActivityRemindExistingMilkCum(Pawn pawn)
+    {
+        if (pawn == null || !pawn.Spawned || !pawn.IsAdult()) return;
+        var b = ReadBase(pawn);
+        float milk = b.Milk01 > 0.06f ? Mathf.Clamp(b.Milk01 * 0.3f, 0.07f, 0.32f) : 0f;
+        float cum = b.Cum01 > 0.06f ? Mathf.Clamp(b.Cum01 * 0.3f, 0.07f, 0.32f) : 0f;
+        if (milk + cum < 0.01f) return;
+        PulseActivity(pawn, milk, cum, 0f);
+    }
+
     public static void SyncFacadeHediff(Pawn pawn)
     {
         if (pawn?.health == null || MilkCumDefOf.MilkCum_BodyFluidFacade == null) return;
