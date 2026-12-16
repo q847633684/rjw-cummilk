@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Cumpilation.Bukkake;
 using MilkCum.Core;
 using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
@@ -83,6 +84,9 @@ public partial class CompMilkCumMilkable : CompMilkable
     private float overflowCapturedBuffer = 0f;
     /// <summary>走路溢奶：上一格污物采样格，换格且仍溢奶时滴渍。</summary>
     internal IntVec3 lastOverflowWalkCell = IntVec3.Invalid;
+    /// <summary>妹汁覆层走路挂渍：换格留污物；洗浴/清洗身体清零。</summary>
+    internal IntVec3 lastGirlCumCoatWalkCell = IntVec3.Invalid;
+    internal float girlCumCoatTrail01;
     /// <summary>任意途径排奶时刻（工单/泵/亲喂），专供「长时间未挤奶」心情。</summary>
     private int lastGatheredTick = -1;
     /// <summary>仅工单挤奶时刻，专供大池残量可挤时间窗。</summary>
@@ -341,6 +345,8 @@ public partial class CompMilkCumMilkable : CompMilkable
         Scribe_Values.Look(ref overflowAccumulator, "PoolOverflowAccumulator", 0f);
         Scribe_Values.Look(ref overflowCapturedBuffer, "MilkCum.OverflowCapturedBuffer", 0f);
         Scribe_Values.Look(ref lastOverflowWalkCell, "MilkCum.LastOverflowWalkCell", IntVec3.Invalid);
+        Scribe_Values.Look(ref lastGirlCumCoatWalkCell, "MilkCum.LastGirlCumCoatWalkCell", IntVec3.Invalid);
+        Scribe_Values.Look(ref girlCumCoatTrail01, "MilkCum.GirlCumCoatTrail", 0f);
         Scribe_Values.Look(ref lastGatheredTick, "PoolLastGatheredTick", -1);
         Scribe_Values.Look(ref lastWorkGatherTick, "PoolLastWorkGatherTick", -1);
         Scribe_Values.Look(ref ticksFullPool, "PoolTicksFull", 0);
@@ -722,7 +728,10 @@ public partial class CompMilkCumMilkable : CompMilkable
             RealisticOverflowWetHelper.TickDry(this, 120);
         }
         if (p.IsAdult() && p.Spawned && p.IsHashIntervalTick(15, delta))
+        {
             OverflowWalkFilthHelper.Tick(p, this);
+            SplashCoatingWalkFilthHelper.TickGirlCum(p, this);
+        }
 
         bool colonyReady = p.SpawnedOrAnyParentSpawned && p.Faction != null && p.IsColonyPawn();
 
