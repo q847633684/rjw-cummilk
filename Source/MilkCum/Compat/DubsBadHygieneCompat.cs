@@ -267,7 +267,7 @@ public static partial class DubsBadHygieneCompat
     /// <summary>
     /// 在 CompMilkCumMilkable.CompTickRare 中调用：
     /// 1) 膀胱大幅回升（刚用过马桶）→ 顺带排出部分 Cumflation / Stuffing；
-    /// 2) 卫生大幅回升（刚淋浴/泡澡）→ 顺带清除 Bukkake 并轻微减炎；
+    /// 2) 卫生大幅回升（刚淋浴/泡澡）→ 顺带卸可见溅层（与 DUR/脚边渍同批）；联动开启时轻微减炎；
     /// 3) 站在人奶污物格上 → 微幅扣卫生；
     /// 4) 泡温泉 → 加速减炎、极度胀奶/充盈低概率漏液。
     /// </summary>
@@ -290,7 +290,7 @@ public static partial class DubsBadHygieneCompat
             }
         }
 
-        // 2) 淋浴/泡澡：清 DUR 风干表层；联动开启时整队清 Bukkake 并减炎（Hygiene 突升 >= +0.18）
+        // 2) 淋浴/泡澡：卸掉可见溅层 + DUR 表层 + 脚边渍（Hygiene 突升 >= +0.18）；联动开启时再轻微减炎
         if (_cachedHygieneNeedDef != null)
         {
             Need hygiene = pawn.needs.TryGetNeed(_cachedHygieneNeedDef);
@@ -299,9 +299,9 @@ public static partial class DubsBadHygieneCompat
                 float cur = hygiene.CurLevelPercentage;
                 if (_lastHygienePct.TryGetValue(id, out float prev) && cur - prev >= 0.18f)
                 {
-                    BukkakeSurfaceDryHelper.TryClearDryingTopLayerOnBodyWash(pawn);
+                    BukkakeSurfaceDryHelper.TryAdultFullBodyWashVisibleFluids(pawn);
                     if (MilkCumSettings.enableDbhHygieneFeedback)
-                        TryWashBukkakeAndEaseMastitis(pawn);
+                        EaseMastitisSlightly(pawn, 0.01f);
                 }
                 _lastHygienePct[id] = cur;
             }
@@ -365,17 +365,6 @@ public static partial class DubsBadHygieneCompat
             stuff.Severity = Mathf.Max(0f, stuff.Severity - 0.25f);
             if (stuff.Severity <= 0.001f) pawn.health.RemoveHediff(stuff);
         }
-    }
-
-    static void TryWashBukkakeAndEaseMastitis(Pawn pawn)
-    {
-        if (pawn?.health?.hediffSet == null) return;
-        List<Hediff> splashes = pawn.health.hediffSet.hediffs
-            .Where(h => BukkakeUtility.IsSplashHediff(h))
-            .ToList();
-        for (int i = 0; i < splashes.Count; i++)
-            pawn.health.RemoveHediff(splashes[i]);
-        EaseMastitisSlightly(pawn, 0.01f);
     }
 
     static void EaseMastitisSlightly(Pawn pawn, float delta)
