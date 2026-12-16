@@ -19,7 +19,7 @@
   <MilkCum_Mastitis.stages.1.label>乳房不适</MilkCum_Mastitis.stages.1.label>
   <MilkCum_Mastitis.stages.2.label>乳腺炎</MilkCum_Mastitis.stages.2.label>
   <MilkCum_BreastsEngorged.label>乳房胀满</MilkCum_BreastsEngorged.label>
-  <MilkCum_BreastsEngorged.description>乳房奶水过满，行动略有不便；挤奶或吸奶后可缓解。</MilkCum_BreastsEngorged.description>
+  <MilkCum_BreastsEngorged.description>乳房奶水过满，操作略不便；挤奶或吸奶后可缓解。（脚步发沉见撑大满度，与胀满 hediff 分开。）</MilkCum_BreastsEngorged.description>
   <MilkCum_BreastsEngorged.stages.0.label>胀满</MilkCum_BreastsEngorged.stages.0.label>
   <MilkCum_DrugLactationBurden.label>药物泌乳负担</MilkCum_DrugLactationBurden.label>
   <MilkCum_DrugLactationBurden.description>长期使用泌乳药物带来的轻微身体负担，行动与操作略受影响。</MilkCum_DrugLactationBurden.description>

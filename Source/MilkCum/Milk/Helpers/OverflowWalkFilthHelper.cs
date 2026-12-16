@@ -10,7 +10,6 @@ namespace MilkCum.Milk.Helpers;
 public static class OverflowWalkFilthHelper
 {
     const float DripPerCellFactor = 0.14f;
-    const float StretchLeakStart = 0.88f;
 
     public static void Tick(Pawn pawn, CompMilkCumMilkable milk)
     {
@@ -59,8 +58,8 @@ public static class OverflowWalkFilthHelper
             peakRatio = Mathf.Max(peakRatio, fill / stretch);
         }
 
-        if (peakRatio < StretchLeakStart) return false;
-        intensity = Mathf.Clamp01((peakRatio - StretchLeakStart) / (1f - StretchLeakStart));
+        if (peakRatio < PoolModelConstants.StretchWalkHeavyStart) return false;
+        intensity = Mathf.Clamp01((peakRatio - PoolModelConstants.StretchWalkHeavyStart) / (1f - PoolModelConstants.StretchWalkHeavyStart));
         intensity = Mathf.Max(intensity, 0.35f);
         return true;
     }

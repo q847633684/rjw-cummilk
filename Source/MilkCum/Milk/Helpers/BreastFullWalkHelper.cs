@@ -1,0 +1,42 @@
+using System.Collections.Generic;
+using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
+using MilkCum.RJW;
+using UnityEngine;
+using Verse;
+
+namespace MilkCum.Milk.Helpers;
+
+/// <summary>任一侧撑大满度达走路溢奶档时，加法移速惩罚；挤空或降到阈下即消失（StatPart 每帧重算）。</summary>
+public static class BreastFullWalkHelper
+{
+    public static float MoveSpeedOffset(Pawn pawn)
+    {
+        if (pawn == null || !pawn.IsAdult() || !pawn.RaceProps.Humanlike || !pawn.IsLactating()) return 0f;
+        if (pawn.TryGetComp<CompMilkCumMilkable>() is not CompMilkCumMilkable milk) return 0f;
+        if (!AnySideAtWalkHeavyStretch(milk, pawn, out _)) return 0f;
+        return PoolModelConstants.BreastFullWalkMoveSpeedOffset;
+    }
+
+    public static bool AnySideAtWalkHeavyStretch(CompMilkCumMilkable milk, Pawn pawn, out float peakStretchRatio)
+    {
+        peakStretchRatio = 0f;
+        if (milk == null || pawn == null) return false;
+
+        List<BreastPoolEntry> entries = pawn.GetBreastPoolEntries();
+        if (entries == null || entries.Count == 0 || !RJWBreastTypeProfile.AggregateAllowEngorgedHediff(entries)) return false;
+
+        float adapt = milk.GetAdaptationCapacityMultiplier();
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var e = entries[i];
+            if (string.IsNullOrEmpty(e.Key)) continue;
+            float stretch = e.Capacity * adapt * e.StretchCapFactor;
+            if (stretch <= 1e-4f) continue;
+            float ratio = milk.GetFullnessForKey(e.Key) / stretch;
+            if (ratio > peakStretchRatio) peakStretchRatio = ratio;
+        }
+
+        return peakStretchRatio + 1e-4f >= PoolModelConstants.StretchWalkHeavyStart;
+    }
+}
