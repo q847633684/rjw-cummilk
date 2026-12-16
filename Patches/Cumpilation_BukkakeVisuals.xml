@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/HediffDef[defName="Cumpilation_Hediff_BukkakeController" or defName="Cumpilation_Hediff_SpunkkakeController" or defName="Cumpilation_Hediff_GirlcumkakeController"]</xpath>
+		<value>
+			<renderNodeProperties>
+				<li Class="Cumpilation.Bukkake.Visuals.PawnRenderNodeProperties_BukkakeOverlay">
+					<debugLabel>MilkCum Bukkake Body</debugLabel>
+					<isHead>false</isHead>
+					<parentTagDef>Body</parentTagDef>
+					<shaderTypeDef>Transparent</shaderTypeDef>
+					<rotDrawMode>Fresh, Rotting</rotDrawMode>
+					<baseLayer>12</baseLayer>
+					<drawData>
+						<defaultData>
+							<layer>12</layer>
+						</defaultData>
+					</drawData>
+				</li>
+				<li Class="Cumpilation.Bukkake.Visuals.PawnRenderNodeProperties_BukkakeOverlay">
+					<debugLabel>MilkCum Bukkake Head</debugLabel>
+					<isHead>true</isHead>
+					<parentTagDef>Head</parentTagDef>
+					<shaderTypeDef>Transparent</shaderTypeDef>
+					<rotDrawMode>Fresh, Rotting</rotDrawMode>
+					<baseLayer>66</baseLayer>
+					<drawData>
+						<defaultData>
+							<layer>66</layer>
+						</defaultData>
+					</drawData>
+				</li>
+			</renderNodeProperties>
+		</value>
+	</Operation>
+</Patch>

@@ -103,6 +103,9 @@
 				</capMods>
 			</li>
 		</stages>
+		<comps>
+			<li Class="Cumpilation.Bukkake.HediffCompProperties_BukkakeSurfaceWet"/>
+		</comps>
 	</HediffDef>
 
 	<HediffDef>

@@ -78,6 +78,7 @@
     <!-- 供体授精注射器 / 医生手术（MilkCum_DonorInsemination*）已内置；与 GO Inseminate Yourself 勿同开 -->
     <li>Slug.GIY</li>
     <!-- 真·独立 Cumpilation（vegapnk.cumpilation）与空壳同 packageId，不能写 incompatibleWith；带 DLL 时见启动 Log.Error -->
+    <li>dur.cumpilation.visuals</li>
   </incompatibleWith>
   <description>
 乳井（MilkCum）：泌乳 + 精液收集合并（已内置 Cumpilation）。packageId：TianTian.MilkCum。

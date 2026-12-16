@@ -47,6 +47,11 @@ public class Widget_CumpilationSettings
             listing.Gap(Gap);
             listing.Label("cumpilation_settings_bukkake_modifier_key".Translate() + ": " + Cumpilation.Settings.GlobaleBukkakeModifier.ToString("F1"));
             Cumpilation.Settings.GlobaleBukkakeModifier = DrawSlider(listing, Cumpilation.Settings.GlobaleBukkakeModifier, 0.1f, 5f, 0.1f);
+            listing.Gap(Gap);
+            listing.CheckboxLabeled("cumpilation_settings_bukkake_face_overlay_key".Translate(), ref Cumpilation.Settings.EnableBukkakeFaceOverlay);
+            listing.CheckboxLabeled("cumpilation_settings_bukkake_body_overlay_key".Translate(), ref Cumpilation.Settings.EnableBukkakeBodyOverlay);
+            listing.Label("cumpilation_settings_bukkake_overlay_opacity_key".Translate() + ": " + (Cumpilation.Settings.BukkakeOverlayOpacity * 100f).ToString("0") + "%");
+            Cumpilation.Settings.BukkakeOverlayOpacity = DrawSlider(listing, Cumpilation.Settings.BukkakeOverlayOpacity, 0.1f, 1f, 0.05f);
         }
         listing.CheckboxLabeled("cumpilation_settings_enable_fluid_gathering_while_cleaning_key".Translate() + ": ", ref Cumpilation.Settings.EnableFluidGatheringWhileCleaning);
         listing.Gap(Gap);

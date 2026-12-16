@@ -141,6 +141,9 @@ internal partial class MilkCumSettings
         F(Cumpilation_GlobalStuffingModifier);
         B(Cumpilation_EnableBukkake);
         F(Cumpilation_GlobalBukkakeModifier);
+        B(Cumpilation.Settings.EnableBukkakeFaceOverlay);
+        B(Cumpilation.Settings.EnableBukkakeBodyOverlay);
+        F(Cumpilation.Settings.BukkakeOverlayOpacity);
         B(Cumpilation_EnableFluidGatheringWhileCleaning);
         F(Cumpilation_MaxGatheringCheckDistance);
         B(Cumpilation_EnableProgressingConsumptionThoughts);

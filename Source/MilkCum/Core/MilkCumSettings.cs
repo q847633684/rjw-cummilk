@@ -358,6 +358,9 @@ internal partial class MilkCumSettings : ModSettings
         Scribe_Values.Look(ref Cumpilation.Settings.GlobalStuffingModifier, "Cumpilation.GlobalStuffingModifier", 1.0f);
         Scribe_Values.Look(ref Cumpilation.Settings.EnableBukkake, "Cumpilation.EnableBukkake", true);
         Scribe_Values.Look(ref Cumpilation.Settings.GlobaleBukkakeModifier, "Cumpilation.GlobalBukkakeModifier", 1.0f);
+        Scribe_Values.Look(ref Cumpilation.Settings.EnableBukkakeFaceOverlay, "Cumpilation.EnableBukkakeFaceOverlay", true);
+        Scribe_Values.Look(ref Cumpilation.Settings.EnableBukkakeBodyOverlay, "Cumpilation.EnableBukkakeBodyOverlay", true);
+        Scribe_Values.Look(ref Cumpilation.Settings.BukkakeOverlayOpacity, "Cumpilation.BukkakeOverlayOpacity", 1f);
         Scribe_Values.Look(ref Cumpilation.Settings.EnableFluidGatheringWhileCleaning, "Cumpilation.EnableFluidGatheringWhileCleaning", true);
         Scribe_Values.Look(ref Cumpilation.Settings.MaxGatheringCheckDistance, "Cumpilation.MaxGatheringCheckDistance", 15.0f);
         Scribe_Values.Look(ref Cumpilation.Settings.EnableProgressingConsumptionThoughts, "Cumpilation.EnableProgressingConsumptionThoughts", false);
@@ -499,6 +502,9 @@ internal partial class MilkCumSettings : ModSettings
         Cumpilation_GlobalStuffingModifier = 1.0f;
         Cumpilation_EnableBukkake = true;
         Cumpilation_GlobalBukkakeModifier = 1.0f;
+        Cumpilation.Settings.EnableBukkakeFaceOverlay = true;
+        Cumpilation.Settings.EnableBukkakeBodyOverlay = true;
+        Cumpilation.Settings.BukkakeOverlayOpacity = 1f;
         Cumpilation_EnableFluidGatheringWhileCleaning = true;
         Cumpilation_MaxGatheringCheckDistance = 15.0f;
         Cumpilation_EnableProgressingConsumptionThoughts = false;

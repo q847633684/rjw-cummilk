@@ -15,6 +15,9 @@ public class Settings : ModSettings
     public static float GlobalStuffingModifier = 1.0f;
     public static bool EnableBukkake = true;
     public static float GlobaleBukkakeModifier = 1.0f;
+    public static bool EnableBukkakeFaceOverlay = true;
+    public static bool EnableBukkakeBodyOverlay = true;
+    public static float BukkakeOverlayOpacity = 1f;
     public static bool EnableFluidGatheringWhileCleaning = true;
     public static float MaxGatheringCheckDistance = 15.0f;
     public static bool EnableProgressingConsumptionThoughts = false;

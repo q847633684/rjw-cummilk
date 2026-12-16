@@ -10,6 +10,9 @@
 
 	<cumpilation_settings_enable_bukkake_key>覆盖 (Bukkake)</cumpilation_settings_enable_bukkake_key>
 	<cumpilation_settings_bukkake_modifier_key>全局覆盖倍数</cumpilation_settings_bukkake_modifier_key>
+	<cumpilation_settings_bukkake_face_overlay_key>面部覆精叠层</cumpilation_settings_bukkake_face_overlay_key>
+	<cumpilation_settings_bukkake_body_overlay_key>身体覆精叠层</cumpilation_settings_bukkake_body_overlay_key>
+	<cumpilation_settings_bukkake_overlay_opacity_key>叠层不透明度</cumpilation_settings_bukkake_overlay_opacity_key>
 
 	<cumpilation_settings_enable_fluid_gathering_while_cleaning_key>清洁时回收流体</cumpilation_settings_enable_fluid_gathering_while_cleaning_key>
 
