@@ -22,6 +22,8 @@
 		<li IfModActive="rim.job.world">Integrations/GirlCum</li>
 		<!-- rjw-ex 拘束/开锁/肛塞：仅在未启用 rjw-ex 时加载（同 defName，互斥） -->
 		<li IfModActive="rim.job.world" IfModNotActive="rimworld.ekss.rjwex">Integrations/RjwExBondage</li>
+		<li IfModActive="c0ffee.rimworld.animations,rim.job.world">Integrations/RimworldAnimations</li>
+		<li IfModActive="Hawkeye32.Hawks.Anims,c0ffee.rimworld.animations">Mods/HawksAnims</li>
 		<!-- 内置 ACI（Allow Consensual Incest - RJW Edition） -->
 		<li IfModActive="Ludeon.RimWorld.Biotech">Integrations/ACI</li>
 		<li IfModActive="rjw.sexperience.ideology">Integrations/ACI_SexperienceIdeo</li>

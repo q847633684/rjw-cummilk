@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 软钩：跟 Hawk Anims 的透视贴图节点，只写 offset / scale / visible；隐藏乳井自有透视层。 -->
+<Patch>
+    <Operation Class="PatchOperationSequence">
+        <success>Always</success>
+        <operations>
+            <li Class="PatchOperationAdd">
+                <xpath>Defs/AnimationDef[defName="MilkCum_Animation_FM_RideLoop"]/keyframeParts</xpath>
+                <value>
+                    <li>
+                        <key>RenderNodeTag_XrayOy</key>
+                        <value>
+                            <workerType>Rimworld_Animations.AnimationWorker_KeyframesExtended</workerType>
+                            <keyframes>
+                                <li Class="Rimworld_Animations.ExtendedKeyframe">
+                                    <tick>0</tick>
+                                    <visible>true</visible>
+                                    <offset>(0.75, 1, 1)</offset>
+                                    <scale>(0.5, 1, 0.5)</scale>
+                                </li>
+                            </keyframes>
+                        </value>
+                    </li>
+                </value>
+            </li>
+            <li Class="PatchOperationReplace">
+                <xpath>Defs/AnimationDef[defName="MilkCum_Animation_FM_RideLoop"]/keyframeParts/li[key="MilkCum_RenderNodeTag_FMXray"]/value/keyframes/li/visible</xpath>
+                <value>
+                    <visible>false</visible>
+                </value>
+            </li>
+        </operations>
+    </Operation>
+</Patch>
