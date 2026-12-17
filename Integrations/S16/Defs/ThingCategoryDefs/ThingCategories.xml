@@ -3,7 +3,7 @@
     <ThingCategoryDef>
         <defName>S16_Apparel</defName>
         <label>Lewd apparel</label>
-        <parent>Apparel</parent>
+        <parent>MilkCum_Lewd</parent>
     </ThingCategoryDef>
 
     <ThingCategoryDef>

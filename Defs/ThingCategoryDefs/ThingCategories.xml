@@ -1,32 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
     <ThingCategoryDef>
+        <defName>MilkCum_Lewd</defName>
+        <label>lewd gear</label>
+        <parent>Items</parent>
+    </ThingCategoryDef>
+
+    <ThingCategoryDef>
         <defName>MilkCum_Latex</defName>
         <label>latex apparel</label>
-        <parent>Apparel</parent>
+        <parent>MilkCum_Lewd</parent>
     </ThingCategoryDef>
 
     <ThingCategoryDef>
         <defName>MilkCum_FluidCare</defName>
         <label>fluid care apparel</label>
-        <parent>Apparel</parent>
+        <parent>MilkCum_Lewd</parent>
     </ThingCategoryDef>
 
     <ThingCategoryDef>
         <defName>MilkCum_PumpsPlugs</defName>
         <label>pumps and plugs</label>
-        <parent>Apparel</parent>
+        <parent>MilkCum_Lewd</parent>
     </ThingCategoryDef>
 
     <ThingCategoryDef>
         <defName>MilkCum_Nipple</defName>
         <label>nipple jewelry</label>
-        <parent>Apparel</parent>
+        <parent>MilkCum_Lewd</parent>
     </ThingCategoryDef>
 
     <ThingCategoryDef>
         <defName>MilkCum_Vibrators</defName>
         <label>vibrators</label>
-        <parent>Apparel</parent>
+        <parent>MilkCum_Lewd</parent>
     </ThingCategoryDef>
 </Defs>
