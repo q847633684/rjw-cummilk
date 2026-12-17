@@ -6,6 +6,8 @@ using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
+using Cumpilation.Cumflation;
+using Cumpilation.Leaking;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -14,7 +16,7 @@ using Verse.Sound;
 namespace MilkCum.UI;
 
 /// <summary>
-/// 指定：顶栏自己手/机；表 吸/手/机/吃。见 记忆库/要点.md。
+/// 指定窗：只读奶情 → 自己操作 → 他人白名单（吸/手/机/吃）。见 记忆库/要点.md。
 /// </summary>
 public class Window_ProducerRestrictions : Window
 {
@@ -25,7 +27,8 @@ public class Window_ProducerRestrictions : Window
     const float HeaderH = 22f;
     const float HintH = 36f;
     const float SelfBarH = 28f;
-    const float SelfCheckW = 156f;
+    const float InfoRowH = 42f;
+    const float InfoLabelH = 16f;
     const float ScrollGutter = 16f;
     /// <summary>filterChipKinds: 0全部 1人形 2动物 3机械 4仅已勾选</summary>
     const int KindCheckedOnly = 4;
@@ -360,105 +363,185 @@ public class Window_ProducerRestrictions : Window
         return null;
     }
 
-    float DrawSidePreferenceRow(Rect inRect, float y, string labelKey, ref BreastSidePreference prefer, string tipKey)
+    static PawnColumnDef MilkColumn(string defName)
+        => DefDatabase<PawnColumnDef>.GetNamedSilentFail(defName);
+
+    static string ColumnLabel(PawnColumnDef col)
+        => col != null ? col.LabelCap : "";
+
+    float DrawInfoRow(Rect inRect, float y)
     {
-        Rect row = new(inRect.x, y, inRect.width, SelfBarH);
-        Widgets.Label(new Rect(row.x, row.y, 160f, row.height), labelKey.Translate());
-        float x = row.x + 168f;
-        float chipW = 72f;
-        prefer = DrawSideChip(new Rect(x, row.y, chipW, row.height), prefer, BreastSidePreference.Auto, "MilkCum.SidePrefAuto");
-        x += chipW + 6f;
-        prefer = DrawSideChip(new Rect(x, row.y, chipW, row.height), prefer, BreastSidePreference.Left, "MilkCum.SidePrefLeft");
-        x += chipW + 6f;
-        prefer = DrawSideChip(new Rect(x, row.y, chipW, row.height), prefer, BreastSidePreference.Right, "MilkCum.SidePrefRight");
-        TooltipHandler.TipRegion(row, tipKey.Translate());
-        return y + SelfBarH + 4f;
+        Rect row = new(inRect.x, y, inRect.width, InfoRowH);
+        int n = 5;
+        float gap = 4f;
+        float cellW = (row.width - gap * (n - 1)) / n;
+        float x = row.x;
+        DrawInfoCell(new Rect(x, row.y, cellW, row.height), ColumnLabel(MilkCumDefOf.Milk_MilkType),
+            MilkTableCellFormat.ProductLabel(producer));
+        x += cellW + gap;
+        DrawInfoCell(new Rect(x, row.y, cellW, row.height), ColumnLabel(MilkCumDefOf.Milk_Lactating),
+            MilkTableCellFormat.LactatingShort(producer));
+        x += cellW + gap;
+        DrawInfoCell(new Rect(x, row.y, cellW, row.height), ColumnLabel(MilkCumDefOf.Milk_Fullness),
+            MilkTableCellFormat.FullnessText(producer));
+        x += cellW + gap;
+        DrawInfoCell(new Rect(x, row.y, cellW, row.height), ColumnLabel(MilkCumDefOf.Milk_RemainingDays),
+            MilkTableCellFormat.RemainingDaysText(producer));
+        x += cellW + gap;
+        DrawInfoCell(new Rect(x, row.y, cellW, row.height), ColumnLabel(MilkColumn("Milk_EquivalentDose")),
+            MilkTableCellFormat.EquivalentDoseText(producer));
+        return y + InfoRowH + 6f;
     }
 
-    float DrawPreferPairRow(Rect inRect, float y, MilkSettings ms)
+    static void DrawInfoCell(Rect r, string label, string value)
     {
-        if (comp == null) return y;
-        var entries = producer.GetBreastPoolEntries();
-        int maxPair = -1;
-        if (entries != null)
-        {
-            for (int i = 0; i < entries.Count; i++)
-                maxPair = Mathf.Max(maxPair, entries[i].PairIndex);
-        }
-        if (maxPair < 1) return y; // 仅一对时无需指定对
-        Rect row = new(inRect.x, y, inRect.width, SelfBarH);
-        Widgets.Label(new Rect(row.x, row.y, 160f, row.height), "MilkCum.PreferPair".Translate());
-        float x = row.x + 168f;
-        float chipW = 72f;
-        if (Widgets.ButtonText(new Rect(x, row.y, chipW, row.height), "MilkCum.SidePrefAuto".Translate()))
-            ms.preferPairIndex = -1;
-        if (ms.preferPairIndex < 0)
-            Widgets.DrawHighlightSelected(new Rect(x, row.y, chipW, row.height));
-        x += chipW + 6f;
-        for (int p = 0; p <= maxPair && p < 4; p++)
-        {
-            int pair = p;
-            string label = "MilkCum.PreferPairN".Translate(pair + 1);
-            Rect r = new(x, row.y, chipW, row.height);
-            if (Widgets.ButtonText(r, label))
-                ms.preferPairIndex = pair;
-            if (ms.preferPairIndex == pair)
-                Widgets.DrawHighlightSelected(r);
-            x += chipW + 6f;
-        }
-        TooltipHandler.TipRegion(row, "MilkCum.PreferPairTip".Translate());
-        return y + SelfBarH + 4f;
+        GameFont old = Text.Font;
+        TextAnchor oldA = Text.Anchor;
+        Text.Font = GameFont.Tiny;
+        GUI.color = Color.gray;
+        Widgets.Label(new Rect(r.x, r.y, r.width, InfoLabelH), label);
+        GUI.color = Color.white;
+        Text.Font = GameFont.Small;
+        Text.Anchor = TextAnchor.UpperLeft;
+        Widgets.Label(new Rect(r.x, r.y + InfoLabelH, r.width, r.height - InfoLabelH), value ?? "-");
+        Text.Font = old;
+        Text.Anchor = oldA;
     }
 
-    float DrawSideWeanRow(Rect inRect, float y)
+    float DrawSelfOpsRow(Rect inRect, float y, bool showMilk)
     {
-        if (comp == null || !producer.IsInLactatingState()) return y;
-        Rect row = new(inRect.x, y, inRect.width, SelfBarH);
-        Widgets.Label(new Rect(row.x, row.y, 160f, row.height), "MilkCum.GentleSideWean".Translate());
-        float x = row.x + 168f;
-        float btnW = 96f;
-        float leftFactor = comp.GetAverageSideWeaningFactor(left: true);
-        float rightFactor = comp.GetAverageSideWeaningFactor(left: false);
-        bool leftWeaning = comp.IsGentleSideWeaning(left: true);
-        bool rightWeaning = comp.IsGentleSideWeaning(left: false);
+        comp.EnsureMilkSettings();
+        MilkSettings ms = comp.MilkSettings;
+        var slots = new List<(string label, bool show, Action<Rect> draw)>();
+        if (showMilk)
+        {
+            slots.Add(("MilkCum.RestrictSelfHand".Translate(), true, r => DrawSelfHandCheck(r, ms)));
+            slots.Add(("MilkCum.RestrictSelfMachine".Translate(), true, r => DrawSelfMachineCheck(r, ms)));
+        }
+        slots.Add((ColumnLabel(MilkColumn("Milk_CanBeFed")), CanShowCanBeFedCheckbox(),
+            r => DrawSelfCanBeFedCheck(r)));
+        slots.Add((ColumnLabel(MilkColumn("Milk_SealCum")), CanShowSealCheckbox(),
+            r => DrawSelfSealCheck(r)));
+        slots.Add((ColumnLabel(MilkColumn("Milk_AllowDeflate")), CanShowDeflateCheckbox(),
+            r => DrawSelfDeflateCheck(r)));
 
-        Rect leftBtn = new(x, row.y, btnW, row.height);
-        string leftLabel = leftWeaning
-            ? "MilkCum.GentleSideWeanCancelLeft".Translate(leftFactor.ToStringPercent())
-            : "MilkCum.GentleSideWeanLeft".Translate();
-        if (Widgets.ButtonText(leftBtn, leftLabel))
+        int visible = 0;
+        for (int i = 0; i < slots.Count; i++)
+            if (slots[i].show) visible++;
+        if (visible == 0) return y;
+
+        float gap = 4f;
+        float cellW = (inRect.width - gap * (visible - 1)) / visible;
+        float x = inRect.x;
+        Rect row = new(inRect.x, y, inRect.width, SelfBarH);
+        for (int i = 0; i < slots.Count; i++)
         {
-            if (leftWeaning)
-                comp.CancelGentleSideWean(left: true);
-            else
-                comp.BeginGentleSideWean(left: true);
-            SoundDefOf.Click.PlayOneShotOnCamera();
+            if (!slots[i].show) continue;
+            Rect cell = new(x, row.y, cellW, row.height);
+            slots[i].draw(cell);
+            x += cellW + gap;
         }
-        x += btnW + 6f;
-        Rect rightBtn = new(x, row.y, btnW, row.height);
-        string rightLabel = rightWeaning
-            ? "MilkCum.GentleSideWeanCancelRight".Translate(rightFactor.ToStringPercent())
-            : "MilkCum.GentleSideWeanRight".Translate();
-        if (Widgets.ButtonText(rightBtn, rightLabel))
-        {
-            if (rightWeaning)
-                comp.CancelGentleSideWean(left: false);
-            else
-                comp.BeginGentleSideWean(left: false);
-            SoundDefOf.Click.PlayOneShotOnCamera();
-        }
-        TooltipHandler.TipRegion(row, "MilkCum.GentleSideWeanTip".Translate());
-        return y + SelfBarH + 4f;
+        return y + SelfBarH + 6f;
     }
 
-    static BreastSidePreference DrawSideChip(Rect r, BreastSidePreference current, BreastSidePreference value, string labelKey)
+    void DrawSelfHandCheck(Rect r, MilkSettings ms)
     {
-        bool on = current == value;
-        if (Widgets.ButtonText(r, labelKey.Translate(), drawBackground: true, doMouseoverSound: true, active: true))
-            return value;
-        if (on)
-            Widgets.DrawHighlightSelected(r);
-        return current;
+        bool armBound = RjwBondageHelper.WearingArmbinder(producer);
+        bool selfCanAccess = BreastAccess.CanReachBreasts(producer, producer, out _);
+        bool locked = armBound || !selfCanAccess;
+        bool hand = locked ? false : ms.allowSelfHand;
+        Widgets.CheckboxLabeled(r, "MilkCum.RestrictSelfHand".Translate(), ref hand, disabled: locked);
+        if (!locked && hand != ms.allowSelfHand) ms.allowSelfHand = hand;
+        string tip = "MilkCum.RestrictSelfHandTip".Translate();
+        if (armBound) tip += "\n" + "MilkCum.RestrictSelfHandArmbinderTip".Translate();
+        else if (!selfCanAccess) tip += "\n" + "MilkCum.RestrictSelfHandLockedTip".Translate();
+        TooltipHandler.TipRegion(r, tip);
+    }
+
+    void DrawSelfMachineCheck(Rect r, MilkSettings ms)
+    {
+        bool selfCanAccess = BreastAccess.CanReachBreasts(producer, producer, out _);
+        bool locked = !selfCanAccess;
+        bool mach = locked ? false : ms.allowSelfMachine;
+        Widgets.CheckboxLabeled(r, "MilkCum.RestrictSelfMachine".Translate(), ref mach, disabled: locked);
+        if (!locked && mach != ms.allowSelfMachine) ms.allowSelfMachine = mach;
+        string tip = "MilkCum.RestrictSelfMachineTip".Translate();
+        if (locked) tip += "\n" + "MilkCum.RestrictSelfMachineLockedTip".Translate();
+        else if (BreastAccess.WearerHasAccessGate(producer))
+            tip += "\n" + "MilkCum.RestrictSelfMachineKeyTip".Translate();
+        TooltipHandler.TipRegion(r, tip);
+    }
+
+    bool CanShowCanBeFedCheckbox()
+    {
+        if (producer?.CompMilkCumMilkable()?.MilkSettings == null) return false;
+        DevelopmentalStage stage = producer.ageTracker?.CurLifeStage?.developmentalStage
+            ?? DevelopmentalStage.Adult;
+        if (stage != DevelopmentalStage.Adult) return true;
+        if (producer.RaceProps.Humanlike)
+            return MilkCumSettings.humanlikeBreastfeed?.AllowBreastfeeding == true;
+        if (producer.RaceProps.Animal)
+            return MilkCumSettings.animalBreastfeed?.AllowBreastfeeding == true;
+        if (producer.RaceProps.IsMechanoid)
+            return MilkCumSettings.mechanoidBreastfeed?.AllowBreastfeeding == true;
+        return false;
+    }
+
+    void DrawSelfCanBeFedCheck(Rect r)
+    {
+        if (!CanShowCanBeFedCheckbox()) return;
+        bool val = producer.AllowToBeFed();
+        Widgets.CheckboxLabeled(r, ColumnLabel(MilkColumn("Milk_CanBeFed")), ref val);
+        if (val != producer.AllowToBeFed()) producer.SetAllowToBeFed(val);
+        TooltipHandler.TipRegion(r, "MilkCum.Milk_CanBeFedTip".Translate());
+    }
+
+    bool CanShowSealCheckbox()
+    {
+        if (producer?.DevelopmentalStage != DevelopmentalStage.Adult) return false;
+        var c = producer.TryGetComp<Comp_SealCum>();
+        return c != null && c.canSeal();
+    }
+
+    void DrawSelfSealCheck(Rect r)
+    {
+        var seal = producer.TryGetComp<Comp_SealCum>();
+        if (seal == null || !seal.canSeal()) return;
+        if (RjwBondageHelper.WearingVaginaChastity(producer))
+        {
+            bool on = true;
+            Widgets.CheckboxLabeled(r, ColumnLabel(MilkColumn("Milk_SealCum")), ref on, disabled: true);
+            TooltipHandler.TipRegion(r, "MilkCum.Milk_SealCumChastityTip".Translate());
+            return;
+        }
+        bool isSealed = seal.IsSealed();
+        Widgets.CheckboxLabeled(r, ColumnLabel(MilkColumn("Milk_SealCum")), ref isSealed);
+        if (isSealed != seal.IsSealed()) seal.SetSealed(isSealed);
+        TooltipHandler.TipRegion(r, "MilkCum.Milk_SealCumTip".Translate());
+    }
+
+    bool CanShowDeflateCheckbox()
+    {
+        if (producer?.DevelopmentalStage != DevelopmentalStage.Adult) return false;
+        var c = producer.TryGetComp<Comp_SealCum>();
+        return c != null && c.PlayerControlled && CumflationUtility.CanBeCumflated(producer);
+    }
+
+    void DrawSelfDeflateCheck(Rect r)
+    {
+        var seal = producer.TryGetComp<Comp_SealCum>();
+        if (seal == null || !seal.PlayerControlled || !CumflationUtility.CanBeCumflated(producer)) return;
+        if (RjwBondageHelper.WearingVaginaChastity(producer))
+        {
+            bool off = false;
+            Widgets.CheckboxLabeled(r, ColumnLabel(MilkColumn("Milk_AllowDeflate")), ref off, disabled: true);
+            TooltipHandler.TipRegion(r, "MilkCum.Milk_AllowDeflateChastityTip".Translate());
+            return;
+        }
+        bool val = seal.CanDeflate();
+        Widgets.CheckboxLabeled(r, ColumnLabel(MilkColumn("Milk_AllowDeflate")), ref val);
+        if (val != seal.CanDeflate()) seal.SetCanDeflate(val);
+        TooltipHandler.TipRegion(r, "MilkCum.Milk_AllowDeflateTip".Translate());
     }
 
     void DrawCheckColumn(Rect box, List<Pawn> list, Pawn p, bool enabled, string tip = null, bool lockOverride = false)
@@ -520,42 +603,10 @@ public class Window_ProducerRestrictions : Window
         Text.Font = GameFont.Small;
         y += 34f;
 
-        if (showMilk)
-        {
-            comp.EnsureMilkSettings();
-            MilkSettings ms = comp.MilkSettings;
-            Rect handRect = new(inRect.x, y, SelfCheckW, SelfBarH);
-            Rect machRect = new(inRect.x + SelfCheckW + 16f, y, SelfCheckW, SelfBarH);
-            bool armBound = RjwBondageHelper.WearingArmbinder(producer);
-            bool selfCanAccess = BreastAccess.CanReachBreasts(producer, producer, out _);
-            bool handLockedUi = armBound || !selfCanAccess;
-            bool machLockedUi = !selfCanAccess;
-            bool hand = handLockedUi ? false : ms.allowSelfHand;
-            bool mach = machLockedUi ? false : ms.allowSelfMachine;
-            Widgets.CheckboxLabeled(handRect, "MilkCum.RestrictSelfHand".Translate(), ref hand, disabled: handLockedUi);
-            Widgets.CheckboxLabeled(machRect, "MilkCum.RestrictSelfMachine".Translate(), ref mach, disabled: machLockedUi);
-            if (!handLockedUi && hand != ms.allowSelfHand) ms.allowSelfHand = hand;
-            if (!machLockedUi && mach != ms.allowSelfMachine) ms.allowSelfMachine = mach;
-            string handTip = "MilkCum.RestrictSelfHandTip".Translate();
-            if (armBound)
-                handTip += "\n" + "MilkCum.RestrictSelfHandArmbinderTip".Translate();
-            else if (!selfCanAccess)
-                handTip += "\n" + "MilkCum.RestrictSelfHandLockedTip".Translate();
-            string machTip = "MilkCum.RestrictSelfMachineTip".Translate();
-            if (machLockedUi)
-                machTip += "\n" + "MilkCum.RestrictSelfMachineLockedTip".Translate();
-            else if (selfCanAccess && BreastAccess.WearerHasAccessGate(producer))
-                machTip += "\n" + "MilkCum.RestrictSelfMachineKeyTip".Translate();
-            TooltipHandler.TipRegion(handRect, handTip);
-            TooltipHandler.TipRegion(machRect, machTip);
-            y += SelfBarH + 4f;
-            y = DrawSidePreferenceRow(inRect, y, "MilkCum.PreferBreastfeedSide", ref ms.preferBreastfeedSide,
-                "MilkCum.PreferBreastfeedSideTip");
-            y = DrawSidePreferenceRow(inRect, y, "MilkCum.PreferMilkSide", ref ms.preferMilkSide,
-                "MilkCum.PreferMilkSideTip");
-            y = DrawPreferPairRow(inRect, y, ms);
-            y = DrawSideWeanRow(inRect, y);
-        }
+        y = DrawInfoRow(inRect, y);
+        Widgets.DrawLineHorizontal(inRect.x, y - 3f, inRect.width);
+        y = DrawSelfOpsRow(inRect, y, showMilk);
+        Widgets.DrawLineHorizontal(inRect.x, y - 3f, inRect.width);
 
         GUI.color = Color.gray;
         Rect hintRect = new(inRect.x, y, inRect.width, HintH);
