@@ -49,6 +49,7 @@
         <techLevel>Medieval</techLevel>
         <graphicData>
             <texPath>Things/Item/Ingestible/Prolactin</texPath>
+            <graphicClass>Graphic_StackCount</graphicClass>
         </graphicData>
         <statBases>
             <MarketValue>50</MarketValue>
@@ -123,6 +124,7 @@
         <techLevel>Industrial</techLevel>
         <graphicData>
             <texPath>Things/Item/Ingestible/Lucilactin</texPath>
+            <graphicClass>Graphic_StackCount</graphicClass>
         </graphicData>
         <statBases>
             <MarketValue>400</MarketValue>

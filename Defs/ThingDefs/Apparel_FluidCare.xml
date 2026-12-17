@@ -6,7 +6,7 @@
         <description>Thin pads that catch leaking breast milk before it hits the floor. Swap when saturated.</description>
         <techLevel>Industrial</techLevel>
         <graphicData>
-            <texPath>Things/Item/Resource/Rag</texPath>
+            <texPath>Things/Item/Resource/Cloth</texPath>
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
@@ -45,7 +45,7 @@
         <description>Light stimulation that helps letdown and flow. Does not pump milk by itself.</description>
         <techLevel>Industrial</techLevel>
         <graphicData>
-            <texPath>Things/Item/Resource/Rag</texPath>
+            <texPath>Things/Item/Apparel/PortableBreastPump</texPath>
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
@@ -81,7 +81,7 @@
         <description>Seals most breast leaks against the skin. Slow to put on; pairs with pumps and bedside lines.</description>
         <techLevel>Industrial</techLevel>
         <graphicData>
-            <texPath>Things/Item/Resource/Rag</texPath>
+            <texPath>Things/Item/Apparel/Latex/LatexApparel</texPath>
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
@@ -117,7 +117,7 @@
         <description>Liners that soak genital leaks before they hit the floor. Replace when saturated.</description>
         <techLevel>Industrial</techLevel>
         <graphicData>
-            <texPath>Things/Item/Resource/Rag</texPath>
+            <texPath>Things/Item/Resource/Cloth</texPath>
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
