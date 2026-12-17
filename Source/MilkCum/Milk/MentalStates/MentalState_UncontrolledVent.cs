@@ -81,21 +81,9 @@ public class MentalState_UncontrolledVent : MentalState
         DoManualVent();
     }
 
-    /// <summary>锁罩失控：少量渗漏泄压 + 污渍 + 闷胀 Thought，不派 Milk。</summary>
+    /// <summary>锁罩失控：罩内闷胀（不对外漏、不扣池），胀痛/心情由现有 Hediff 与 Thought 承担。</summary>
     void DoLockedBraMuffledVent()
     {
-        var milk = pawn.CompMilkCumMilkable();
-        if (milk != null)
-        {
-            float seep = Mathf.Min(milk.Fullness, Mathf.Max(0.12f, milk.maxFullness * 0.08f));
-            if (seep > 0f)
-                milk.DrainForConsume(seep, ignoreBreastLock: true, countAsEmptying: false);
-        }
-        ThingDef filth = MilkCumDefOf.MilkCum_HumanMilkFilth
-            ?? DefDatabase<ThingDef>.GetNamedSilentFail(MilkCumSettings.overflowFilthDefName)
-            ?? ThingDefOf.Filth_Vomit;
-        if (filth != null && pawn.Map != null)
-            FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, filth, 1);
         if (MilkCumDefOf.MilkCum_LockedBraVentMuffled != null)
             pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_LockedBraVentMuffled);
         else if (MilkCumDefOf.MilkCum_LockedEngorgedRestless != null)

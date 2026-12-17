@@ -357,6 +357,30 @@ public partial class CompMilkCumMilkable : CompMilkable
         return overflow * Mathf.Max(0f, e.OverflowSensitivity);
     }
 
+    public const float BreastContainmentBufferCapFrac = 0.5f;
+
+    /// <summary>罩内/关泵缓冲上限（池单位）。</summary>
+    public float BreastContainmentBufferCap()
+        => Mathf.Max(0.5f, maxFullness * BreastContainmentBufferCapFrac);
+
+    /// <summary>关泵或仅密封、无开泵装瓶路径时写入罩内缓冲；超出容量不外泄。</summary>
+    internal void StoreBreastContainmentOverflow(float amount)
+    {
+        if (amount <= 0f || Pawn == null) return;
+        float cap = BreastContainmentBufferCap();
+        float room = Mathf.Max(0f, cap - breastContainmentBuffer);
+        breastContainmentBuffer = Mathf.Min(cap, breastContainmentBuffer + Mathf.Min(amount, room));
+    }
+
+    /// <summary>开泵后将罩内缓冲灌回泵侧分瓶缓冲。</summary>
+    internal void FlushBreastContainmentIntoPump(Comp_PortableBreastPump pump)
+    {
+        if (pump == null || breastContainmentBuffer <= 1e-4f || Pawn == null) return;
+        float take = breastContainmentBuffer;
+        breastContainmentBuffer = 0f;
+        pump.IngestContainedHarnessMilk(Pawn, take);
+    }
+
     /// <summary>封闭乳胶/密封衣截留的溢奶入泵线缓冲（非污物）。</summary>
     public void CaptureDivertedOverflow(float amount)
     {
@@ -827,6 +851,14 @@ public partial class CompMilkCumMilkable : CompMilkable
     {
         if (overflowThisTick <= 0f || Pawn == null || !Pawn.Spawned || Pawn.Map == null) { return; }
         overflowThisTick *= EcoSocialHelper.GetApparelOverflowAmountMult(Pawn);
+        if (MilkBreastContainmentHelper.BlocksExternalMilkSpill(Pawn))
+        {
+            if (MilkBreastContainmentHelper.CanRouteOverflowToActivePumpCapture(Pawn))
+                CaptureDivertedOverflow(overflowThisTick);
+            else
+                StoreBreastContainmentOverflow(overflowThisTick);
+            return;
+        }
         overflowThisTick = ApparelFluidHelper.SealMilkOverflow(Pawn, overflowThisTick);
         overflowThisTick = ApparelFluidHelper.AbsorbMilkOverflow(Pawn, overflowThisTick);
         if (applyWetShirt && overflowThisTick > 0f)
@@ -898,6 +930,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     /// <summary>BUG-05：从捕获缓冲累积量产出低质溢奶瓶；不足整瓶的余量留在缓冲，避免每 tick 静默蒸发。</summary>
     void TryEmitLowQualityOverflowMilk()
     {
+        if (MilkBreastContainmentHelper.IsWornBreastPumpOff(Pawn)) return;
         if (Pawn?.Map == null || overflowCapturedBuffer < 1f) return;
         ThingDef milkDef = Pawn.MilkDef();
         if (milkDef == null) return;
@@ -941,7 +974,7 @@ public partial class CompMilkCumMilkable : CompMilkable
                 Pawn.health.RemoveHediff(engorged);
             return;
         }
-        const float fullRatioLine = 0.95f;
+        float fullRatioLine = MilkBreastContainmentHelper.BlocksExternalMilkSpill(Pawn) ? 0.88f : 0.95f;
         const float lowRatioLine = 0.9f;
         float baseMax = SumEntryCapacity(entries, 0f);
         float adaptMult = GetAdaptationCapacityMultiplier(baseMax);

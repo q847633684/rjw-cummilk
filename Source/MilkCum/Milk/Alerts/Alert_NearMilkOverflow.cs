@@ -87,7 +87,8 @@ public class Alert_NearMilkOverflow : Alert
         bool overflowNear = ratio >= 0.5f
             && comp.OverflowAccumulator >= PoolModelConstants.OverflowFilthThreshold * 0.5f;
         // 没有会溢出的有效侧时不报溢出项；仍有易感侧时保留乳腺炎风险提示
-        bool overflowRisk = anyOverflowSide && (ratio >= 0.9f || engorged || overflowNear);
+        bool overflowRisk = !MilkBreastContainmentHelper.BlocksExternalMilkSpill(p)
+            && anyOverflowSide && (ratio >= 0.9f || engorged || overflowNear);
         bool hasMastitis = MilkCumDefOf.MilkCum_Mastitis != null
             && p.health?.hediffSet?.HasHediff(MilkCumDefOf.MilkCum_Mastitis) == true;
         bool mastitisRisk = hasMastitis

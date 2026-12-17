@@ -460,6 +460,9 @@ public static class RjwBondageHelper
         }
 
         if (!chastityHigh && !sealHigh) return;
+        if (sealHigh && MilkCum.Milk.Helpers.MilkBreastContainmentHelper.BlocksExternalMilkSpill(pawn))
+            sealHigh = false;
+        if (!chastityHigh && !sealHigh) return;
         if (!Rand.Chance(0.15f)) return;
 
         LeakLastTick[id] = now;

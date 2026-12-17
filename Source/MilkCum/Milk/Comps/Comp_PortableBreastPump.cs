@@ -121,6 +121,8 @@ public class Comp_PortableBreastPump : ThingComp
         CompMilkCumMilkable eq = wearer.CompMilkCumMilkable();
         if (eq == null) return;
 
+        eq.FlushBreastContainmentIntoPump(this);
+
         float hours = GenTicks.TickRareInterval / (float)GenDate.TicksPerHour;
         float health = Mathf.Clamp(wearer.HealthScale, 0.25f, 1f);
         float decompress = StretchDecompressMult(eq);
@@ -267,6 +269,30 @@ public class Comp_PortableBreastPump : ThingComp
         for (int i = 0; i < entries.Count; i++)
             keys.Add(entries[i].Key);
         lact.OnGatheredLetdownByKeys(keys, Props.letdownMult * 0.55f);
+    }
+
+    /// <summary>关泵期间罩内暂存奶开泵后灌入按侧缓冲并尝试出瓶。</summary>
+    public void IngestContainedHarnessMilk(Pawn wearer, float amount)
+    {
+        if (wearer == null || amount <= 1e-4f) return;
+        var entries = wearer.GetBreastPoolEntries();
+        if (entries == null || entries.Count == 0)
+        {
+            const string legacy = "pool";
+            storedBySide.TryGetValue(legacy, out float buf);
+            storedBySide[legacy] = buf + amount;
+            EmitWhileFull(wearer, legacy);
+            return;
+        }
+        float per = amount / entries.Count;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            string sideKey = entries[i].Key;
+            if (string.IsNullOrEmpty(sideKey)) continue;
+            storedBySide.TryGetValue(sideKey, out float buf);
+            storedBySide[sideKey] = buf + per;
+            EmitWhileFull(wearer, sideKey);
+        }
     }
 
     void TryEmitOneUnit(Pawn wearer, string sideKey)
