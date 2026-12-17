@@ -2,6 +2,31 @@
 <Defs>
     <ResearchProjectDef>
         <tab>S16_LewdStudies</tab>
+        <defName>S16_Vibrators</defName>
+        <label>Simple vibrators</label>
+        <description>Learn how to make simple wired vibrators.</description>
+        <baseCost>500</baseCost>
+        <techLevel>Industrial</techLevel>
+        <prerequisites>
+            <li>Machining</li>
+        </prerequisites>
+        <researchViewX>0</researchViewX>
+        <researchViewY>0.75</researchViewY>
+    </ResearchProjectDef>
+
+    <ResearchProjectDef>
+        <tab>S16_LewdStudies</tab>
+        <defName>S16_Piercing</defName>
+        <label>Simple piercing</label>
+        <description>Learn how to make piercings.</description>
+        <baseCost>150</baseCost>
+        <techLevel>Neolithic</techLevel>
+        <researchViewX>0</researchViewX>
+        <researchViewY>1.5</researchViewY>
+    </ResearchProjectDef>
+
+    <ResearchProjectDef>
+        <tab>S16_LewdStudies</tab>
         <defName>S16_Apparel</defName>
         <label>Simple lewd apparel</label>
         <description>Learn how to make simple lewd apparel.</description>
@@ -23,5 +48,57 @@
         <techLevel>Industrial</techLevel>
         <researchViewX>1</researchViewX>
         <researchViewY>2.25</researchViewY>
+    </ResearchProjectDef>
+
+    <ResearchProjectDef>
+        <tab>S16_LewdStudies</tab>
+        <defName>S16_Armor</defName>
+        <label>Lewd power armor</label>
+        <description>Learn how to make lewd power armor.</description>
+        <baseCost>100</baseCost>
+        <prerequisites>
+            <li>S16_ComplexApparel</li>
+            <li>PoweredArmor</li>
+        </prerequisites>
+        <techLevel>Spacer</techLevel>
+        <researchViewX>2</researchViewX>
+        <researchViewY>2.25</researchViewY>
+    </ResearchProjectDef>
+
+    <ResearchProjectDef>
+        <tab>S16_LewdStudies</tab>
+        <defName>S16_CumCooking</defName>
+        <label>Special cooking recipes</label>
+        <description>Learn how to cook special meals.</description>
+        <baseCost>500</baseCost>
+        <techLevel>Industrial</techLevel>
+        <researchViewX>0</researchViewX>
+        <researchViewY>2.75</researchViewY>
+    </ResearchProjectDef>
+
+    <ResearchProjectDef>
+        <tab>S16_LewdStudies</tab>
+        <defName>S16_BasicBondage</defName>
+        <label>Basic bondage</label>
+        <description>Learn how to make simple bondage gear.</description>
+        <baseCost>100</baseCost>
+        <techLevel>Neolithic</techLevel>
+        <researchViewX>0</researchViewX>
+        <researchViewY>4.25</researchViewY>
+    </ResearchProjectDef>
+
+    <ResearchProjectDef>
+        <tab>S16_LewdStudies</tab>
+        <defName>S16_IndustrialBondage</defName>
+        <label>Advanced bondage</label>
+        <description>Learn how to make advanced bondage gear.</description>
+        <baseCost>500</baseCost>
+        <prerequisites>
+            <li>S16_BasicBondage</li>
+            <li>Machining</li>
+        </prerequisites>
+        <techLevel>Industrial</techLevel>
+        <researchViewX>1</researchViewX>
+        <researchViewY>4.25</researchViewY>
     </ResearchProjectDef>
 </Defs>

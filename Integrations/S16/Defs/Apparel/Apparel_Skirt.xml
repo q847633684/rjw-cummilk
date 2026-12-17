@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <ThingDef Name="S16_TransparentSkirt" ParentName="S16_Base">
+    <defName>S16_TransparentSkirt</defName>
+    <label>transparent skirt</label>
+    <description>A skirt to reveal girls' sweet spots.</description>
+    <graphicData>
+      <texPath>Things/Apparel/Skirts/Tskirt/S16Tskirt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tradeability>All</tradeability>
+	<costStuffCount>50</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+    </stuffCategories>
+    <statBases>
+      <WorkToMake>5000</WorkToMake>
+      <Mass>0.5</Mass>
+      <EquipDelay>3.0</EquipDelay>
+    </statBases>
+    <thingCategories>
+      <li>S16_Skirt</li>
+    </thingCategories>
+    <equippedStatOffsets>
+      <SexSatisfaction>0.2</SexSatisfaction>
+      <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">0.02</SlaveSuppressionOffset>
+    </equippedStatOffsets>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Apparel/Skirts/Tskirt/S16Tskirt</wornGraphicPath>
+      <layers>
+        <li>OnSkin</li>
+      </layers>
+      <tags>
+        <li>S16_Skirt</li>
+		<li>S16_Tier2</li>
+      </tags>
+	  <gender>Female</gender>
+    </apparel>
+	<comps>
+		<li Class="MilkCum.Milk.Comps.CompProperties_HediffApparel">
+			<hediffDef>S16TskirtHed</hediffDef>
+			<partsToAffect>
+					<li>Torso</li>
+			</partsToAffect>
+		</li>
+    <li><compClass>CompColorable</compClass></li>
+    </comps>
+	<recipeMaker>
+	<researchPrerequisites>
+      <li>S16_ComplexApparel</li>
+    </researchPrerequisites>
+    </recipeMaker>
+  </ThingDef>
+</Defs>

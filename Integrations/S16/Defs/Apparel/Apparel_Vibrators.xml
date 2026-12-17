@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs> 
+  <ThingDef Name="S16_WiredVibrator" ParentName="S16_VibratorBase">
+    <defName>S16_WiredVibrator</defName>
+    <label>wired vibrator</label>
+    <description>Simple wired vibrator. Adds some fun to everyday life.</description>
+    <graphicData>
+      <texPath>Things/Apparel/Vibrators/Simple/S16Vibrator1</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tradeability>All</tradeability>
+    <statBases>
+      <WorkToMake>2500</WorkToMake>
+      <Mass>0.15</Mass>
+      <EquipDelay>5.0</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <SexSatisfaction>0.5</SexSatisfaction>
+      <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">0.05</SlaveSuppressionOffset>
+    </equippedStatOffsets>
+	<costList>
+      <ComponentIndustrial>1</ComponentIndustrial>
+	  <Steel>35</Steel>
+    </costList>
+    <thingCategories>
+      <li>S16_Vibrators</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>GenitalsBPG</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Apparel/Vibrators/Simple/S16Vibrator1</wornGraphicPath>
+      <layers>
+        <li>S16_Vibrator</li>
+      </layers>
+      <tags>
+        <li>S16_Vibrator</li>
+		<li>S16_Tier2</li>
+      </tags>
+	  <gender>Female</gender>
+    </apparel>
+	<comps>
+		<li Class="MilkCum.Milk.Comps.CompProperties_HediffApparel">
+			<hediffDef>S16VibratorIHed</hediffDef>
+			<partsToAffect>
+					<li>Genitals</li>
+			</partsToAffect>
+		</li>
+    </comps>
+  </ThingDef>
+  
+  <ThingDef Name="S16_DoubleWiredVibrator" ParentName="S16_VibratorBase">
+    <defName>S16_DoubleWiredVibrator</defName>
+    <label>double wired vibrator</label>
+    <description>Simple wired vibrator. Double model. Adds some REAL fun to everyday life.</description>
+    <graphicData>
+      <texPath>Things/Apparel/Vibrators/Double/S16Vibrator2</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tradeability>All</tradeability>
+    <statBases>
+      <WorkToMake>5000</WorkToMake>
+      <Mass>0.30</Mass>
+      <EquipDelay>5.0</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <SexSatisfaction>0.75</SexSatisfaction>
+      <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">0.05</SlaveSuppressionOffset>
+    </equippedStatOffsets>
+	<costList>
+      <ComponentIndustrial>2</ComponentIndustrial>
+	  <Steel>70</Steel>
+    </costList>
+    <thingCategories>
+      <li>S16_Vibrators</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>AnusBPG</li>
+		<li>GenitalsBPG</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Apparel/Vibrators/Double/S16Vibrator2</wornGraphicPath>
+      <layers>
+        <li>S16_Vibrator</li>
+      </layers>
+      <tags>
+        <li>S16_Vibrator</li>
+		<li>S16_Tier2</li>
+      </tags>
+	  <gender>Female</gender>
+    </apparel>
+    <comps>
+		<li Class="MilkCum.Milk.Comps.CompProperties_HediffApparel">
+			<hediffDef>S16VibratorIIHed</hediffDef>
+			<partsToAffect>
+					<li>Genitals</li>
+			</partsToAffect>
+		</li>
+    </comps>
+  </ThingDef>
+  
+  <ThingDef Name="S16_WiredAnalVibrator" ParentName="S16_VibratorBase">
+    <defName>S16_WiredAnalVibrator</defName>
+    <label>wired anal vibrator</label>
+    <description>Simple wired anal vibrator. Adds some backstage fun to everyday life.</description>
+    <graphicData>
+      <texPath>Things/Apparel/Vibrators/Anal/S16Vibrator3</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tradeability>All</tradeability>
+    <statBases>
+      <WorkToMake>5000</WorkToMake>
+      <Mass>0.15</Mass>
+      <EquipDelay>5.0</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <SexSatisfaction>0.5</SexSatisfaction>
+      <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">0.05</SlaveSuppressionOffset>
+    </equippedStatOffsets>
+	<costList>
+      <ComponentIndustrial>1</ComponentIndustrial>
+	  <Steel>35</Steel>
+    </costList>
+    <thingCategories>
+      <li>S16_Vibrators</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>AnusBPG</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Apparel/Vibrators/Anal/S16Vibrator3</wornGraphicPath>
+      <layers>
+        <li>S16_Vibrator2</li>
+      </layers>
+      <tags>
+        <li>S16_Vibrator</li>
+		<li>S16_Tier2</li>
+      </tags>
+	  <gender>Female</gender>
+    </apparel>
+    <comps>
+		<li Class="MilkCum.Milk.Comps.CompProperties_HediffApparel">
+			<hediffDef>S16VibratorIIIHed</hediffDef>
+			<partsToAffect>
+					<li>Anus</li>
+			</partsToAffect>
+		</li>
+    </comps>
+  </ThingDef>
+  
+  <ThingDef Name="S16_WiredNippleVibrators" ParentName="S16_VibratorBase">
+    <defName>S16_WiredNippleVibrators</defName>
+    <label>wired nipple vibrators</label>
+    <description>Two wired egg vibrators to place on nipples.</description>
+    <graphicData>
+      <texPath>Things/Apparel/Vibrators/Nipple/S16Vibrator4</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tradeability>All</tradeability>
+    <statBases>
+      <WorkToMake>5000</WorkToMake>
+      <Mass>0.30</Mass>
+      <EquipDelay>5.0</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <SexSatisfaction>0.5</SexSatisfaction>
+      <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">0.05</SlaveSuppressionOffset>
+    </equippedStatOffsets>
+	<costList>
+      <ComponentIndustrial>2</ComponentIndustrial>
+	  <Steel>70</Steel>
+    </costList>
+    <thingCategories>
+      <li>S16_Vibrators</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>Shoulders</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Apparel/Vibrators/Nipple/S16Vibrator4</wornGraphicPath>
+      <layers>
+        <li>S16_OnSkin</li>
+      </layers>
+      <tags>
+        <li>S16_Vibrator</li>
+		<li>S16_Tier2</li>
+      </tags>
+	  <gender>Female</gender>
+    </apparel>
+    <comps>
+		<li Class="MilkCum.Milk.Comps.CompProperties_HediffApparel">
+			<hediffDef>S16VibratorIIIIHed</hediffDef>
+			<partsToAffect>
+					<li>Chest</li>
+			</partsToAffect>
+		</li>
+    </comps>
+  </ThingDef>
+  
+  <ThingDef ParentName="S16_VibratorBase">
+    <defName>S16_Vibrator</defName>
+    <label>vibrator</label>
+    <description>A powerful vibrator.</description>
+    <graphicData>
+      <texPath>Things/Apparel/Vibrators/Simple/S16VibratorBig</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tradeability>All</tradeability>
+    <statBases>
+      <WorkToMake>2500</WorkToMake>
+      <Mass>0.15</Mass>
+      <EquipDelay>2.0</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <SexSatisfaction>0.5</SexSatisfaction>
+      <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">0.05</SlaveSuppressionOffset>
+    </equippedStatOffsets>
+	<costList>
+      <ComponentIndustrial>3</ComponentIndustrial>
+	  <Steel>35</Steel>
+    </costList>
+    <thingCategories>
+      <li>S16_Vibrators</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Apparel/Vibrators/Vibrator/S16Vibrator</wornGraphicPath>
+      <layers>
+        <li>S16_Vibrator</li>
+        <li>MilkCum_Underwear</li>
+      </layers>
+      <tags>
+        <li>S16_Vibrator</li>
+		<li>S16_Tier2</li>
+      </tags>
+	  <gender>Female</gender>
+    </apparel>
+	<comps>
+		<li Class="MilkCum.Milk.Comps.CompProperties_HediffApparel">
+			<hediffDef>S16VibratorHed</hediffDef>
+			<partsToAffect>
+					<li>Genitals</li>
+			</partsToAffect>
+		</li>
+    </comps>
+  </ThingDef>
+  
+ <ThingDef ParentName="S16_VibratorBase">
+    <defName>S16_VibratorDouble</defName>
+    <label>double vibrators</label>
+    <description>A couple of powerful vibrators.</description>
+    <graphicData>
+      <texPath>Things/Apparel/Vibrators/Simple/S16VibratorBig</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tradeability>All</tradeability>
+    <statBases>
+      <WorkToMake>2500</WorkToMake>
+      <Mass>0.15</Mass>
+      <EquipDelay>2.0</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <SexSatisfaction>0.75</SexSatisfaction>
+      <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">0.1</SlaveSuppressionOffset>
+    </equippedStatOffsets>
+	<costList>
+      <ComponentIndustrial>6</ComponentIndustrial>
+	  <Steel>70</Steel>
+    </costList>
+    <thingCategories>
+      <li>S16_Vibrators</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Apparel/Vibrators/VibratorDouble/S16VibratorDouble</wornGraphicPath>
+      <layers>
+        <li>S16_Vibrator</li>
+        <li>S16_Vibrator2</li>
+        <li>MilkCum_Underwear</li>
+      </layers>
+      <tags>
+        <li>S16_Vibrator</li>
+		<li>S16_Tier2</li>
+      </tags>
+	  <gender>Female</gender>
+    </apparel>
+	<comps>
+		<li Class="MilkCum.Milk.Comps.CompProperties_HediffApparel">
+			<hediffDef>S16VibratorDoubleHed</hediffDef>
+			<partsToAffect>
+					<li>Genitals</li>
+			</partsToAffect>
+		</li>
+    </comps>
+  </ThingDef>
+</Defs>
