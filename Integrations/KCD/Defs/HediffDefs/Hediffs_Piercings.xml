@@ -25,8 +25,7 @@
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Lobe</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.15</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.04</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.01</painOffset></li>
@@ -47,8 +46,7 @@
     <description>An earlobe torn on the way in and left to heal lumpy and split.</description>
     <tags><li>KCD_Piercing_Lobe</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.15</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.08</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.04</painOffset></li>
@@ -71,8 +69,7 @@
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Helix</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.07</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.07</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.04</painOffset></li>
@@ -93,8 +90,7 @@
     <description>A cartilage piercing gone wrong, healed around a hard knot of scar.</description>
     <tags><li>KCD_Piercing_Helix</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.07</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.11</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.07</painOffset></li>
@@ -117,8 +113,7 @@
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Conch</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.06</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.08</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.05</painOffset></li>
@@ -139,8 +134,7 @@
     <description>A hole punched wrong through the thick of the ear, permanently sore.</description>
     <tags><li>KCD_Piercing_Conch</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.06</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.12</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.08</painOffset></li>
@@ -163,8 +157,7 @@
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Tragus</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.07</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.07</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.04</painOffset></li>
@@ -185,8 +178,7 @@
     <description>A crushed tragus that never healed square and aches on the jaw.</description>
     <tags><li>KCD_Piercing_Tragus</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.07</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.11</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.07</painOffset></li>
@@ -209,8 +201,7 @@
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Daith</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.06</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.08</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.05</painOffset></li>
@@ -232,8 +223,7 @@
     <description>A daith set too deep and crooked; whatever it was meant to help, it hurts.</description>
     <tags><li>KCD_Piercing_Daith</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.06</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.12</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.08</painOffset></li>
@@ -253,8 +243,7 @@
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Rook</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.06</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.08</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.05</painOffset></li>
@@ -275,8 +264,7 @@
     <description>A rook forced through a fold too thin to hold it, half grown out and crooked.</description>
     <tags><li>KCD_Piercing_Rook</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.06</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.12</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.08</painOffset></li>
@@ -301,8 +289,7 @@
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Nostril</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.09</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.05</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.02</painOffset></li>
@@ -323,8 +310,7 @@
     <description>Nostril piercings healed crooked, weeping and off-line from each other.</description>
     <tags><li>KCD_Piercing_Nostril</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.09</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.09</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.06</painOffset></li>
@@ -347,8 +333,7 @@
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Septum</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.14</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.10</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.03</painOffset></li>
@@ -369,8 +354,7 @@
     <description>A septum punched through cartilage instead of the sweet spot, crooked and aching.</description>
     <tags><li>KCD_Piercing_Septum</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.14</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.14</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.06</painOffset></li>
@@ -395,8 +379,7 @@
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Labret</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.13</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.07</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.02</painOffset></li>
@@ -420,8 +403,7 @@
     <description>A labret set too deep, wearing a raw patch on the gum and slurring the speech.</description>
     <tags><li>KCD_Piercing_Labret</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.13</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.11</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.06</painOffset></li>
@@ -447,8 +429,7 @@
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Philtrum</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.13</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.07</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.02</painOffset></li>
@@ -472,8 +453,7 @@
     <description>A philtrum healed crooked, dead center of the face.</description>
     <tags><li>KCD_Piercing_Philtrum</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.13</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.11</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.06</painOffset></li>
@@ -499,8 +479,7 @@
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_SnakeBites</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.12</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.09</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.03</painOffset></li>
@@ -524,8 +503,7 @@
     <description>A pair of lip piercings healed uneven, one high and one low, slurring the speech.</description>
     <tags><li>KCD_Piercing_SnakeBites</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.12</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.13</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.07</painOffset></li>
@@ -553,8 +531,7 @@
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Tongue</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.15</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.12</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.04</painOffset></li>
@@ -579,8 +556,7 @@
     <description>Punched through the wrong part of the tongue, and something in there did not knit back together. They slur now.</description>
     <tags><li>KCD_Piercing_Tongue</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.15</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.16</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.08</painOffset></li>
@@ -608,8 +584,7 @@
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Navel</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.07</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.06</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.03</painOffset></li>
@@ -628,8 +603,7 @@
     <description>The body rejected it. The skin around it is angry and puckered, and it aches when they bend.</description>
     <tags><li>KCD_Piercing_Navel</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.07</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.10</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.07</painOffset></li>
@@ -659,8 +633,7 @@
       </li>
     </modExtensions>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.06</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li>
         <label>fresh</label>
@@ -699,8 +672,7 @@
     <description>The body did exactly what bodies do to surface piercings: it began pushing them out. Half the rings sit in thin, angry, tented skin, and the whole ladder is crooked.</description>
     <tags><li>KCD_Piercing_Corset</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.06</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li>
         <label>fresh</label>
@@ -741,8 +713,7 @@
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Nipple</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.06</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.12</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.06</painOffset></li>
@@ -764,8 +735,7 @@
     <description>Badly placed and badly healed. What should have been pleasure is a dull, constant soreness.</description>
     <tags><li>KCD_Piercing_Nipple</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.06</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.16</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.10</painOffset></li>
@@ -795,8 +765,7 @@
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_PA</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.13</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.15</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.04</painOffset></li>
@@ -819,8 +788,7 @@
     <description>Placed wrong at the urethral opening, and the damage never healed. Every step and every trip to relieve oneself is a fresh reminder.</description>
     <tags><li>KCD_Piercing_PA</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.13</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.21</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.09</painOffset></li>
@@ -847,8 +815,7 @@
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_VCH</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.14</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.10</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.03</painOffset></li>
@@ -870,8 +837,7 @@
     <description>Driven through the clitoral nerve rather than beside it. The most sensitive place on the body is now the most numb.</description>
     <tags><li>KCD_Piercing_VCH</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.14</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.16</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.08</painOffset></li>
@@ -897,8 +863,7 @@
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Albertina</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.12</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.15</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.05</painOffset></li>
@@ -920,8 +885,7 @@
     <description>Placed through tissue that does not tolerate being placed through. It burns, and it has not stopped burning.</description>
     <tags><li>KCD_Piercing_Albertina</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.12</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.21</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.10</painOffset></li>
@@ -947,8 +911,7 @@
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Frenum</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.13</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.09</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.03</painOffset></li>
@@ -971,8 +934,7 @@
     <description>Set too shallow, and the body is slowly pushing it back out through the skin. It catches on everything.</description>
     <tags><li>KCD_Piercing_Frenum</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.13</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.14</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.07</painOffset></li>
@@ -998,8 +960,7 @@
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Guiche</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.09</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.13</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.05</painOffset></li>
@@ -1020,8 +981,7 @@
     <description>In the worst possible place to heal badly. Every chair is an enemy.</description>
     <tags><li>KCD_Piercing_Guiche</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.09</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.18</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.09</painOffset></li>
@@ -1052,8 +1012,7 @@
       </li>
     </modExtensions>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.12</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.20</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.06</painOffset></li>
@@ -1075,8 +1034,7 @@
     <description>The nerve bundle was severed. What was the most sensitive place on the body is now the deadest, and no surgery will bring it back.</description>
     <tags><li>KCD_Piercing_ClitGlans</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.12</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.26</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.11</painOffset></li>
@@ -1110,8 +1068,7 @@
       </li>
     </modExtensions>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.08</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.17</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.07</painOffset></li>
@@ -1134,8 +1091,7 @@
     <description>Set wrong, and deep enough that setting it wrong matters. It presses on something it should not, constantly.</description>
     <tags><li>KCD_Piercing_Prostate</li></tags>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay"><severityPerDay>0.08</severityPerDay></li>
-    </comps>
+</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.23</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.12</painOffset></li>

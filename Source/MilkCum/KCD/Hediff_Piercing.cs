@@ -29,9 +29,24 @@ namespace KCDsPiercings
         /// being silently treated as normal-quality.
         /// </summary>
         private bool hasJewelry;
+        private bool holePermanent;
+        private bool holeStretched;
+        private int jewelryInstalledTick = -1;
+        private int chainGroupId;
+        private bool chainPrimary;
+        private NipplePierceSide nippleSides = NipplePierceSide.None;
 
         private HediffStage scaledStage;
         private int scaledStageIndex = -1;
+
+        public const int TicksJewelryWearForPermanentHole = 60000 * 5;
+
+        public bool HolePermanent => holePermanent;
+        public bool HoleStretched => holeStretched;
+        public int ChainGroupId => chainGroupId;
+        public bool ChainPrimary => chainPrimary;
+        public bool IsChainLinkSlave => chainGroupId != 0 && !chainPrimary;
+        public NipplePierceSide NippleSides => nippleSides;
 
         public bool HasJewelry => hasJewelry;
 
@@ -49,6 +64,12 @@ namespace KCDsPiercings
             Scribe_Values.Look(ref jewelryQuality, "jewelryQuality", QualityCategory.Normal);
             Scribe_Values.Look(ref jewelryCount, "jewelryCount", 1);
             Scribe_Values.Look(ref hasJewelry, "hasJewelry");
+            Scribe_Values.Look(ref holePermanent, "holePermanent");
+            Scribe_Values.Look(ref holeStretched, "holeStretched");
+            Scribe_Values.Look(ref jewelryInstalledTick, "jewelryInstalledTick", -1);
+            Scribe_Values.Look(ref chainGroupId, "chainGroupId");
+            Scribe_Values.Look(ref chainPrimary, "chainPrimary");
+            Scribe_Values.Look(ref nippleSides, "nippleSides", NipplePierceSide.None);
         }
 
         public void SetJewelry(ThingDef def, ThingDef stuff, QualityCategory quality, int count)
@@ -58,10 +79,79 @@ namespace KCDsPiercings
             jewelryQuality = quality;
             jewelryCount = count;
             hasJewelry = true;
+            jewelryInstalledTick = Find.TickManager?.TicksGame ?? 0;
+            if (def?.GetModExtension<JewelryExtension>() is { stretchesPiercingChannel: true })
+                holeStretched = true;
             InvalidateStage();
         }
 
+        public void MergeNippleSide(NipplePierceSide added)
+        {
+            if (def?.defName != "KCD_Piercing_Nipple") return;
+            nippleSides |= added;
+            if (nippleSides == NipplePierceSide.Both) { /* ok */ }
+        }
+
+        public void SetChainGroup(int groupId, bool isPrimary)
+        {
+            chainGroupId = groupId;
+            chainPrimary = isPrimary;
+        }
+
+        public void MirrorChainJewelryFrom(Hediff_Piercing primary)
+        {
+            if (primary == null) return;
+            jewelryDef = primary.jewelryDef;
+            jewelryStuff = primary.jewelryStuff;
+            jewelryQuality = primary.jewelryQuality;
+            jewelryCount = 0;
+            hasJewelry = true;
+            InvalidateStage();
+        }
+
+        public void ClearChainGroup()
+        {
+            chainGroupId = 0;
+            chainPrimary = false;
+            jewelryDef = null;
+            jewelryStuff = null;
+            jewelryCount = 1;
+            hasJewelry = false;
+            InvalidateStage();
+        }
+
+        /// <summary>取下饰品：通道保留；佩戴足够久则孔不再自行闭合。</summary>
+        public void ClearJewelryKeepHole()
+        {
+            if (hasJewelry && jewelryInstalledTick >= 0 && Find.TickManager != null
+                && Find.TickManager.TicksGame - jewelryInstalledTick >= TicksJewelryWearForPermanentHole)
+                holePermanent = true;
+
+            if (chainPrimary && ChainGroupId != 0)
+                ChainInstallHelper.ClearChainGroup(this);
+
+            jewelryDef = null;
+            jewelryStuff = null;
+            jewelryCount = 1;
+            hasJewelry = false;
+            jewelryInstalledTick = -1;
+            InvalidateStage();
+
+            if (holePermanent && Severity < 0.8f)
+                Severity = 0.85f;
+        }
+
         private JewelryExtension Extension => jewelryDef?.GetModExtension<JewelryExtension>();
+
+        string LabelWithJewelryFragment()
+        {
+            string fragment = Extension?.labelFragment;
+            string material = jewelryStuff?.label;
+            if (fragment.NullOrEmpty() && material.NullOrEmpty()) return base.LabelBase;
+            if (fragment.NullOrEmpty()) return material + " " + base.LabelBase;
+            if (material.NullOrEmpty()) return fragment + " " + base.LabelBase;
+            return material + " " + fragment + " " + base.LabelBase;
+        }
 
         /// <summary>
         /// "gold dangle earlobe piercing". The site name comes from the def, so plural sites
@@ -73,6 +163,8 @@ namespace KCDsPiercings
             {
                 if (!hasJewelry)
                 {
+                    if (IsChainLinkSlave && jewelryDef != null)
+                        return LabelWithJewelryFragment();
                     return base.LabelBase;
                 }
 

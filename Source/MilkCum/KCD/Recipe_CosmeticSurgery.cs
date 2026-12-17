@@ -34,11 +34,34 @@ namespace KCDsPiercings
         /// </summary>
         public override IEnumerable<BodyPartRecord> GetPartsToApplyOn(Pawn pawn, RecipeDef recipe)
         {
-            HediffSet health = pawn.health.hediffSet;
-            return MedicalRecipesUtility.GetFixedPartsToApplyOn(recipe, pawn, record =>
-                health.GetNotMissingParts().Contains(record)
-                && !health.hediffs.Any(hediff => hediff.Part == record
-                    && (hediff.def == recipe.addsHediff || !recipe.CompatibleWithHediff(hediff.def))));
+            var nipExt = recipe.GetModExtension<PiercingNippleSideExtension>();
+            if (nipExt != null && recipe.addsHediff != null && recipe.addsHediff.defName == "KCD_Piercing_Nipple")
+            {
+                HediffSet health = pawn.health.hediffSet;
+                foreach (BodyPartRecord record in MedicalRecipesUtility.GetFixedPartsToApplyOn(recipe, pawn, r =>
+                             health.GetNotMissingParts().Contains(r)))
+                {
+                    if (CanPierceNippleSide(pawn, nipExt.side)) yield return record;
+                }
+                yield break;
+            }
+
+            HediffSet healthSet = pawn.health.hediffSet;
+            foreach (BodyPartRecord record in MedicalRecipesUtility.GetFixedPartsToApplyOn(recipe, pawn, r =>
+                         healthSet.GetNotMissingParts().Contains(r)
+                         && !healthSet.hediffs.Any(hediff => hediff.Part == r
+                             && (hediff.def == recipe.addsHediff || !recipe.CompatibleWithHediff(hediff.def)))))
+                yield return record;
+        }
+
+        static bool CanPierceNippleSide(Pawn pawn, NipplePierceSide side)
+        {
+            Hediff_Piercing existing = ChainInstallHelper.FindPiercingDef(pawn, "KCD_Piercing_Nipple");
+            if (existing == null) return true;
+            if (side == NipplePierceSide.Both) return existing.NippleSides != NipplePierceSide.Both;
+            if (side == NipplePierceSide.Left) return (existing.NippleSides & NipplePierceSide.Left) == 0;
+            if (side == NipplePierceSide.Right) return (existing.NippleSides & NipplePierceSide.Right) == 0;
+            return false;
         }
 
         public override bool AvailableOnNow(Thing thing, BodyPartRecord part = null)
@@ -81,51 +104,37 @@ namespace KCDsPiercings
             QualityCategory quality = QualityCategory.Normal;
             jewelry?.TryGetQuality(out quality);
 
-            if (jewelryDef != null && PiercingJewelryHelper.IsInstallOnlyJewelry(jewelryDef))
+            if (jewelryDef != null)
             {
                 JewelryUtility.Spawn(pawn, jewelryDef, stuff, quality, count);
                 Messages.Message(
-                    "KCD_ChainNotPierceMaterial".Translate(jewelryDef.label.Named("JEWELRY")),
+                    "KCD_JewelryNotPierceMaterial".Translate(jewelryDef.label.Named("JEWELRY")),
                     pawn,
                     MessageTypeDefOf.RejectInput,
                     historical: false);
                 return;
             }
 
-            // One-per-pawn jewelry that the pawn already wears. Nothing could have caught this at
-            // bill time, because until the ingredients turned up the recipe had no idea which
-            // jewelry it was fitting. So the surgeon opens the patient, sees the ring already
-            // there, and closes them back up.
-            //
-            // The jewelry goes back on the floor rather than being consumed. Losing the surgeon's
-            // time to a wasted trip is a fair price for the mistake; quietly eating a legendary
-            // gold leash ring is not.
-            if (JewelryUtility.WouldBreakUniqueLimit(pawn, jewelryDef))
+            var nipExt = recipe.GetModExtension<PiercingNippleSideExtension>();
+            if (nipExt != null && recipe.addsHediff != null && recipe.addsHediff.defName == "KCD_Piercing_Nipple")
             {
-                JewelryUtility.Spawn(pawn, jewelryDef, stuff, quality, count);
-                Messages.Message(
-                    "KCD_AlreadyWearsUniqueJewelry".Translate(
-                        pawn.LabelShortCap.Named("PAWN"),
-                        jewelryDef.label.Named("JEWELRY")),
-                    pawn,
-                    MessageTypeDefOf.NegativeEvent,
-                    historical: false);
-                return;
+                Hediff_Piercing existing = ChainInstallHelper.FindPiercingDef(pawn, "KCD_Piercing_Nipple");
+                if (existing != null)
+                {
+                    if (pawn.IsPrisoner || pawn.IsSlave) RememberForcedPiercingImpl(pawn, billDoer);
+                    existing.MergeNippleSide(nipExt.side);
+                    return;
+                }
             }
 
             if (pawn.IsPrisoner || pawn.IsSlave)
-            {
                 RememberForcedPiercingImpl(pawn, billDoer);
-            }
 
             base.ApplyOnPawn(pawn, part, billDoer, ingredients, bill);
 
-            if (jewelryDef == null)
-            {
-                return;
-            }
-
-            FindInstalledPiercing(pawn, part)?.SetJewelry(jewelryDef, stuff, quality, count);
+            Hediff_Piercing fresh = FindInstalledPiercing(pawn, part);
+            if (fresh != null && nipExt != null && recipe.addsHediff.defName == "KCD_Piercing_Nipple")
+                fresh.MergeNippleSide(nipExt.side);
         }
 
         public static void RememberForcedPiercing(Pawn pawn, Pawn surgeon)

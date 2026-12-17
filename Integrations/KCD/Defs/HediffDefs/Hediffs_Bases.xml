@@ -26,6 +26,9 @@
     <priceImpact>false</priceImpact>
     <scenarioCanAdd>true</scenarioCanAdd>
     <tendable>false</tendable>
+    <comps>
+      <li Class="KCDsPiercings.HediffCompProperties_PiercingChannel"/>
+    </comps>
   </HediffDef>
 
   <!-- Botched work: same healing arc, but the final stage is one of pain and regret. -->

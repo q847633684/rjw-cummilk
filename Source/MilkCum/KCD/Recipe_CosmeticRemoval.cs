@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MilkCum.Milk.Helpers;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace KCDsPiercings
@@ -35,22 +36,26 @@ namespace KCDsPiercings
             QualityCategory quality = QualityCategory.Normal;
             int count = 0;
 
-            if (piercing != null && piercing.HasJewelry)
+            if (piercing != null && piercing.HasJewelry && !BodyModExtension.IsBotched(piercing.def))
             {
                 jewelryDef = piercing.jewelryDef;
                 stuff = piercing.jewelryStuff;
                 quality = piercing.jewelryQuality;
-                count = piercing.jewelryCount;
+                count = Mathf.Max(1, piercing.jewelryCount);
+            }
+
+            // 仅取下饰品：孔道保留（足够久佩戴后不再自行闭合）。
+            if (piercing != null && jewelryDef != null)
+            {
+                piercing.ClearJewelryKeepHole();
+                JewelryUtility.Spawn(pawn, jewelryDef, stuff, quality, count);
+                return;
             }
 
             base.ApplyOnPawn(pawn, part, billDoer, ingredients, bill);
 
-            // Recipe_RemoveHediff bails out before removing anything when the surgery fails, so
-            // the hediff still being present is what tells us the operation went badly.
             if (jewelryDef == null || target == null || StillPresent(pawn, target))
-            {
                 return;
-            }
 
             JewelryUtility.Spawn(pawn, jewelryDef, stuff, quality, count);
         }

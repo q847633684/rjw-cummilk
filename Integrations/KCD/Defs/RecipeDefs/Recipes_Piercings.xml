@@ -131,21 +131,6 @@
     <incompatibleWithHediffTags><li>KCD_Piercing_Nostril</li></incompatibleWithHediffTags>
     <addsHediff>KCD_Piercing_Nostril</addsHediff>
     <addsHediffOnFailure>KCD_Piercing_Nostril_Botched</addsHediffOnFailure>
-    <!-- Nose is a single body part, so this is one hediff covering both nostrils. Two pieces. -->
-    <ingredients Inherit="False">
-      <li>
-        <filter><categories><li>Medicine</li></categories></filter>
-        <count>1</count>
-      </li>
-      <li>
-        <filter>
-          <categories>
-            <li>KCD_PiercingJewelry_Universal</li>
-          </categories>
-        </filter>
-        <count>2</count>
-      </li>
-    </ingredients>
   </RecipeDef>
 
   <RecipeDef ParentName="KCD_TensionSiteBase">
@@ -202,21 +187,6 @@
     <incompatibleWithHediffTags><li>KCD_Piercing_SnakeBites</li></incompatibleWithHediffTags>
     <addsHediff>KCD_Piercing_SnakeBites</addsHediff>
     <addsHediffOnFailure>KCD_Piercing_SnakeBites_Botched</addsHediffOnFailure>
-    <!-- A matched pair, as the label says. -->
-    <ingredients Inherit="False">
-      <li>
-        <filter><categories><li>Medicine</li></categories></filter>
-        <count>1</count>
-      </li>
-      <li>
-        <filter>
-          <categories>
-            <li>KCD_PiercingJewelry_Universal</li>
-          </categories>
-        </filter>
-        <count>2</count>
-      </li>
-    </ingredients>
   </RecipeDef>
 
   <!-- ===== RJW sites =====
@@ -237,31 +207,20 @@
     <incompatibleWithHediffTags><li>KCD_Piercing_Corset</li></incompatibleWithHediffTags>
     <addsHediff>KCD_Piercing_Corset</addsHediff>
     <addsHediffOnFailure>KCD_Piercing_Corset_Botched</addsHediffOnFailure>
-    <!-- Takes the corset lacing set and no plain pieces. Inherit="False" replaces the parent's
-         ingredients and fixedIngredientFilter instead of appending to them; the filter is also
-         what the install button checks to decide which sites a piece of jewelry can go in. -->
     <ingredients Inherit="False">
       <li>
-        <filter>
-          <categories><li>Medicine</li></categories>
-        </filter>
+        <filter><categories><li>Medicine</li></categories></filter>
         <count>2</count>
-      </li>
-      <li>
-        <filter>
-          <categories>
-            <li>KCD_PiercingJewelry_Corset</li>
-          </categories>
-        </filter>
-        <count>1</count>
       </li>
     </ingredients>
     <fixedIngredientFilter Inherit="False">
-      <categories>
-        <li>Medicine</li>
-        <li>KCD_PiercingJewelry_Corset</li>
-      </categories>
+      <categories><li>Medicine</li></categories>
     </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingSiteJewelryFilterExtension">
+        <jewelryCategories><li>KCD_PiercingJewelry_Corset</li></jewelryCategories>
+      </li>
+    </modExtensions>
   </RecipeDef>
 
   <RecipeDef ParentName="KCD_OrificeSiteBase">
@@ -274,10 +233,8 @@
     <skillRequirements><Medicine>4</Medicine></skillRequirements>
     <descriptionHyperlinks><HediffDef>KCD_Piercing_Nipple</HediffDef></descriptionHyperlinks>
     <appliedOnFixedBodyParts><li>Chest</li></appliedOnFixedBodyParts>
-    <incompatibleWithHediffTags><li>KCD_Piercing_Nipple</li></incompatibleWithHediffTags>
     <addsHediff>KCD_Piercing_Nipple</addsHediff>
     <addsHediffOnFailure>KCD_Piercing_Nipple_Botched</addsHediffOnFailure>
-    <!-- 双侧空孔；饰环/链等另做挂链手术。 -->
     <ingredients Inherit="False">
       <li>
         <filter><categories><li>Medicine</li></categories></filter>
@@ -287,6 +244,43 @@
     <fixedIngredientFilter Inherit="False">
       <categories><li>Medicine</li></categories>
     </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingNippleSideExtension"><side>Both</side></li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_OrificeSiteBase">
+    <defName>KCD_Install_Piercing_Nipple_Left</defName>
+    <label>pierce left nipple</label>
+    <description>Create an empty piercing channel through the left nipple.</description>
+    <jobString>Piercing left nipple.</jobString>
+    <workAmount>400</workAmount>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>4</Medicine></skillRequirements>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_Nipple</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Chest</li></appliedOnFixedBodyParts>
+    <addsHediff>KCD_Piercing_Nipple</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_Nipple_Botched</addsHediffOnFailure>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingNippleSideExtension"><side>Left</side></li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_OrificeSiteBase">
+    <defName>KCD_Install_Piercing_Nipple_Right</defName>
+    <label>pierce right nipple</label>
+    <description>Create an empty piercing channel through the right nipple.</description>
+    <jobString>Piercing right nipple.</jobString>
+    <workAmount>400</workAmount>
+    <anesthetize>true</anesthetize>
+    <skillRequirements><Medicine>4</Medicine></skillRequirements>
+    <descriptionHyperlinks><HediffDef>KCD_Piercing_Nipple</HediffDef></descriptionHyperlinks>
+    <appliedOnFixedBodyParts><li>Chest</li></appliedOnFixedBodyParts>
+    <addsHediff>KCD_Piercing_Nipple</addsHediff>
+    <addsHediffOnFailure>KCD_Piercing_Nipple_Botched</addsHediffOnFailure>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingNippleSideExtension"><side>Right</side></li>
+    </modExtensions>
   </RecipeDef>
 
   <!-- These are the only recipes that carry a modExtension.

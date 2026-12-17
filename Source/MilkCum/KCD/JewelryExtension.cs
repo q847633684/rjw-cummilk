@@ -72,6 +72,9 @@ namespace KCDsPiercings
         /// </summary>
         public bool chainSpansPairedSite;
 
+        /// <summary>刺激棒/撑开塞：装上后孔道永久撑大，取下也不闭合。</summary>
+        public bool stretchesPiercingChannel;
+
         /// <summary>
         /// A pawn may wear at most one of these, anywhere on their body. A leash needs exactly one
         /// point to be led from; a second is not twice as controlling, just silly.

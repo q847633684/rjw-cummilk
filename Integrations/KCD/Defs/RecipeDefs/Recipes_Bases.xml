@@ -48,28 +48,18 @@
   <RecipeDef Abstract="True" Name="KCD_PlainSiteBase" ParentName="KCD_CosmeticSurgeryBase">
     <ingredients>
       <li>
-        <filter>
-          <categories>
-            <li>Medicine</li>
-          </categories>
-        </filter>
-        <count>1</count>
-      </li>
-      <li>
-        <filter>
-          <categories>
-            <li>KCD_PiercingJewelry_Universal</li>
-          </categories>
-        </filter>
+        <filter><categories><li>Medicine</li></categories></filter>
         <count>1</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
-      <categories>
-        <li>Medicine</li>
-        <li>KCD_PiercingJewelry_Universal</li>
-      </categories>
+      <categories><li>Medicine</li></categories>
     </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingSiteJewelryFilterExtension">
+        <jewelryCategories><li>KCD_PiercingJewelry_Universal</li></jewelryCategories>
+      </li>
+    </modExtensions>
   </RecipeDef>
 
   <!-- Enough room to hang something that swings, but not enough anchor to be led by.
@@ -77,30 +67,21 @@
   <RecipeDef Abstract="True" Name="KCD_HangingSiteBase" ParentName="KCD_CosmeticSurgeryBase">
     <ingredients>
       <li>
-        <filter>
-          <categories>
-            <li>Medicine</li>
-          </categories>
-        </filter>
-        <count>1</count>
-      </li>
-      <li>
-        <filter>
-          <categories>
-            <li>KCD_PiercingJewelry_Universal</li>
-            <li>KCD_PiercingJewelry_Hanging</li>
-          </categories>
-        </filter>
+        <filter><categories><li>Medicine</li></categories></filter>
         <count>1</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
-      <categories>
-        <li>Medicine</li>
-        <li>KCD_PiercingJewelry_Universal</li>
-        <li>KCD_PiercingJewelry_Hanging</li>
-      </categories>
+      <categories><li>Medicine</li></categories>
     </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingSiteJewelryFilterExtension">
+        <jewelryCategories>
+          <li>KCD_PiercingJewelry_Universal</li>
+          <li>KCD_PiercingJewelry_Hanging</li>
+        </jewelryCategories>
+      </li>
+    </modExtensions>
   </RecipeDef>
 
   <!-- Will take a sustained pull, but has nowhere for something decorative to swing.
@@ -108,30 +89,21 @@
   <RecipeDef Abstract="True" Name="KCD_TensionSiteBase" ParentName="KCD_CosmeticSurgeryBase">
     <ingredients>
       <li>
-        <filter>
-          <categories>
-            <li>Medicine</li>
-          </categories>
-        </filter>
-        <count>1</count>
-      </li>
-      <li>
-        <filter>
-          <categories>
-            <li>KCD_PiercingJewelry_Universal</li>
-            <li>KCD_PiercingJewelry_Tension</li>
-          </categories>
-        </filter>
+        <filter><categories><li>Medicine</li></categories></filter>
         <count>1</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
-      <categories>
-        <li>Medicine</li>
-        <li>KCD_PiercingJewelry_Universal</li>
-        <li>KCD_PiercingJewelry_Tension</li>
-      </categories>
+      <categories><li>Medicine</li></categories>
     </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingSiteJewelryFilterExtension">
+        <jewelryCategories>
+          <li>KCD_PiercingJewelry_Universal</li>
+          <li>KCD_PiercingJewelry_Tension</li>
+        </jewelryCategories>
+      </li>
+    </modExtensions>
   </RecipeDef>
 
   <!-- Out in the open and solidly anchored: hangs and pulls both.
@@ -139,32 +111,22 @@
   <RecipeDef Abstract="True" Name="KCD_ExternalSiteBase" ParentName="KCD_CosmeticSurgeryBase">
     <ingredients>
       <li>
-        <filter>
-          <categories>
-            <li>Medicine</li>
-          </categories>
-        </filter>
-        <count>1</count>
-      </li>
-      <li>
-        <filter>
-          <categories>
-            <li>KCD_PiercingJewelry_Universal</li>
-            <li>KCD_PiercingJewelry_Hanging</li>
-            <li>KCD_PiercingJewelry_Tension</li>
-          </categories>
-        </filter>
+        <filter><categories><li>Medicine</li></categories></filter>
         <count>1</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
-      <categories>
-        <li>Medicine</li>
-        <li>KCD_PiercingJewelry_Universal</li>
-        <li>KCD_PiercingJewelry_Hanging</li>
-        <li>KCD_PiercingJewelry_Tension</li>
-      </categories>
+      <categories><li>Medicine</li></categories>
     </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingSiteJewelryFilterExtension">
+        <jewelryCategories>
+          <li>KCD_PiercingJewelry_Universal</li>
+          <li>KCD_PiercingJewelry_Hanging</li>
+          <li>KCD_PiercingJewelry_Tension</li>
+        </jewelryCategories>
+      </li>
+    </modExtensions>
   </RecipeDef>
 
   <!-- Everything, plus an opening for insertive jewelry to sit in.
@@ -172,34 +134,23 @@
   <RecipeDef Abstract="True" Name="KCD_OrificeSiteBase" ParentName="KCD_CosmeticSurgeryBase">
     <ingredients>
       <li>
-        <filter>
-          <categories>
-            <li>Medicine</li>
-          </categories>
-        </filter>
-        <count>1</count>
-      </li>
-      <li>
-        <filter>
-          <categories>
-            <li>KCD_PiercingJewelry_Universal</li>
-            <li>KCD_PiercingJewelry_Hanging</li>
-            <li>KCD_PiercingJewelry_Tension</li>
-            <li>KCD_PiercingJewelry_Insertive</li>
-          </categories>
-        </filter>
+        <filter><categories><li>Medicine</li></categories></filter>
         <count>1</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
-      <categories>
-        <li>Medicine</li>
-        <li>KCD_PiercingJewelry_Universal</li>
-        <li>KCD_PiercingJewelry_Hanging</li>
-        <li>KCD_PiercingJewelry_Tension</li>
-        <li>KCD_PiercingJewelry_Insertive</li>
-      </categories>
+      <categories><li>Medicine</li></categories>
     </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingSiteJewelryFilterExtension">
+        <jewelryCategories>
+          <li>KCD_PiercingJewelry_Universal</li>
+          <li>KCD_PiercingJewelry_Hanging</li>
+          <li>KCD_PiercingJewelry_Tension</li>
+          <li>KCD_PiercingJewelry_Insertive</li>
+        </jewelryCategories>
+      </li>
+    </modExtensions>
   </RecipeDef>
 
   <!-- Taking a modification back out. No material cost, just medicine.

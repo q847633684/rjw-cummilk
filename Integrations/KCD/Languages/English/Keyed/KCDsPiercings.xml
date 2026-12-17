@@ -8,13 +8,19 @@
   <KCD_AlreadyWearsUniqueJewelry>{PAWN} already wears a {JEWELRY}, and only one can be fitted. The surgery was abandoned and the jewelry set aside.</KCD_AlreadyWearsUniqueJewelry>
 
   <!-- The install gizmo on a piece of jewelry. -->
-  <KCD_InstallAsPiercing>Install as piercing</KCD_InstallAsPiercing>
-  <KCD_InstallAsPiercingDesc>Order a piercing fitted with a {JEWELRY}.\n\nThe surgery will only accept jewelry of this type, at this quality or better. Material is not restricted.</KCD_InstallAsPiercingDesc>
+  <KCD_InstallAsPiercing>Install into piercing</KCD_InstallAsPiercing>
+  <KCD_InstallAsPiercingDesc>Fit a {JEWELRY} into an existing healed piercing channel.\n\nDoes not create a new hole. Only jewelry of this type, at this quality or better.</KCD_InstallAsPiercingDesc>
+  <KCD_JewelryNotPierceMaterial>{JEWELRY} cannot be used while piercing a new hole. Pierce first (medicine only), let the channel heal, then install jewelry.</KCD_JewelryNotPierceMaterial>
+  <KCD_JewelryInstallRefused>{PAWN} has no suitable healed piercing for this jewelry (or jewelry is already fitted).</KCD_JewelryInstallRefused>
   <KCD_NoEligiblePawns>Nobody here can take this</KCD_NoEligiblePawns>
   <KCD_AlreadyWearsThisJewelry>already wearing one</KCD_AlreadyWearsThisJewelry>
   <KCD_NoSiteAcceptsJewelry>no free site takes this</KCD_NoSiteAcceptsJewelry>
   <KCD_InstallChainOnPiercing>Attach chain to piercing</KCD_InstallChainOnPiercing>
-  <KCD_InstallChainOnPiercingDesc>Order surgery to hook a {JEWELRY} onto an existing healed piercing.\n\nDoes not pierce a new hole. Nipple piercings use one chain for both sides.</KCD_InstallChainOnPiercingDesc>
+  <KCD_InstallChainOnPiercingDesc>Thread a {JEWELRY} through existing healed piercings. Pick a route: both nipples, one nipple, or nipples plus clitoral hood.\n\nDoes not pierce new holes.</KCD_InstallChainOnPiercingDesc>
+  <KCD_ChainRoute_NipplesBoth>Chain through both nipples</KCD_ChainRoute_NipplesBoth>
+  <KCD_ChainRoute_NippleLeft>Chain through left nipple</KCD_ChainRoute_NippleLeft>
+  <KCD_ChainRoute_NippleRight>Chain through right nipple</KCD_ChainRoute_NippleRight>
+  <KCD_ChainRoute_NipplesVch>Chain through nipples and clitoral hood</KCD_ChainRoute_NipplesVch>
   <KCD_ChainNotPierceMaterial>{JEWELRY} cannot be fitted during piercing surgery. Pierce first, then attach the chain once the hole has healed.</KCD_ChainNotPierceMaterial>
   <KCD_ChainInstallRefused>{PAWN} has no suitable healed piercing ready for a chain (or the site already has jewelry).</KCD_ChainInstallRefused>
 

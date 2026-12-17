@@ -2,10 +2,61 @@
 <Defs>
 
   <RecipeDef ParentName="SurgeryFlesh">
-    <defName>KCD_Attach_Body_Chain</defName>
-    <label>attach body chain to piercing</label>
-    <description>Hook a body chain onto an existing healed piercing. Does not make a new hole. Nipple piercings take one chain across both sides.</description>
-    <jobString>Attaching body chain.</jobString>
+    <defName>KCD_Install_Jewelry_On_Piercing</defName>
+    <label>install piercing jewelry</label>
+    <description>Fit jewelry into an existing healed piercing channel. Does not create a new hole.</description>
+    <jobString>Installing piercing jewelry.</jobString>
+    <workerClass>KCDsPiercings.Recipe_InstallPiercingJewelry</workerClass>
+    <workSkill>Medicine</workSkill>
+    <workSkillLearnFactor>0.35</workSkillLearnFactor>
+    <workAmount>300</workAmount>
+    <anesthetize>false</anesthetize>
+    <isViolation>true</isViolation>
+    <surgerySuccessChanceFactor>1.5</surgerySuccessChanceFactor>
+    <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+    <surgeryOutcomeEffect>KCD_CosmeticOutcome</surgeryOutcomeEffect>
+    <skillRequirements><Medicine>2</Medicine></skillRequirements>
+    <dontShowIfAnyIngredientMissing>true</dontShowIfAnyIngredientMissing>
+    <recipeUsers>
+      <li>Human</li>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter><categories><li>Medicine</li></categories></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>KCD_PiercingJewelry_Universal</li>
+            <li>KCD_PiercingJewelry_Hanging</li>
+            <li>KCD_PiercingJewelry_Tension</li>
+            <li>KCD_PiercingJewelry_Insertive</li>
+            <li>KCD_PiercingJewelry_Corset</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>Medicine</li>
+        <li>KCD_PiercingJewelry_Universal</li>
+        <li>KCD_PiercingJewelry_Hanging</li>
+        <li>KCD_PiercingJewelry_Tension</li>
+        <li>KCD_PiercingJewelry_Insertive</li>
+        <li>KCD_PiercingJewelry_Corset</li>
+      </categories>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="KCDsPiercings.ChainRouteExtension">
+        <route>SinglePiercing</route>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef Name="KCD_ChainRouteRecipeBase" ParentName="SurgeryFlesh" Abstract="True">
     <workerClass>KCDsPiercings.Recipe_InstallPiercingJewelry</workerClass>
     <workSkill>Medicine</workSkill>
     <workSkillLearnFactor>0.35</workSkillLearnFactor>
@@ -37,6 +88,46 @@
         <li>KCD_PiercingJewelry_Chain</li>
       </categories>
     </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_ChainRouteRecipeBase">
+    <defName>KCD_Attach_Chain_NipplesBoth</defName>
+    <label>thread body chain through both nipples</label>
+    <description>One chain linking both nipple piercings.</description>
+    <jobString>Threading body chain.</jobString>
+    <modExtensions>
+      <li Class="KCDsPiercings.ChainRouteExtension"><route>NipplesBoth</route></li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_ChainRouteRecipeBase">
+    <defName>KCD_Attach_Chain_NippleLeft</defName>
+    <label>thread body chain through left nipple</label>
+    <description>Chain through the left nipple piercing only.</description>
+    <jobString>Threading body chain.</jobString>
+    <modExtensions>
+      <li Class="KCDsPiercings.ChainRouteExtension"><route>NippleLeft</route></li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_ChainRouteRecipeBase">
+    <defName>KCD_Attach_Chain_NippleRight</defName>
+    <label>thread body chain through right nipple</label>
+    <description>Chain through the right nipple piercing only.</description>
+    <jobString>Threading body chain.</jobString>
+    <modExtensions>
+      <li Class="KCDsPiercings.ChainRouteExtension"><route>NippleRight</route></li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="KCD_ChainRouteRecipeBase">
+    <defName>KCD_Attach_Chain_Nipples_VCH</defName>
+    <label>thread body chain through nipples and clitoral hood</label>
+    <description>One chain through both nipple piercings and the clitoral hood piercing.</description>
+    <jobString>Threading body chain.</jobString>
+    <modExtensions>
+      <li Class="KCDsPiercings.ChainRouteExtension"><route>NipplesAndVch</route></li>
+    </modExtensions>
   </RecipeDef>
 
 </Defs>

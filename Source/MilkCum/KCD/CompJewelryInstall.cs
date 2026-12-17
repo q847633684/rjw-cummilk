@@ -33,7 +33,7 @@ namespace KCDsPiercings
                 yield break;
             }
 
-            bool chainOnly = PiercingJewelryHelper.IsInstallOnlyJewelry(parent.def);
+            bool chainOnly = PiercingJewelryHelper.IsChainJewelry(parent.def);
             yield return new Command_Action
             {
                 defaultLabel = chainOnly
@@ -155,55 +155,54 @@ namespace KCDsPiercings
                 return options;
             }
 
-            bool chainOnly = PiercingJewelryHelper.IsInstallOnlyJewelry(parent.def);
+            if (PiercingJewelryHelper.IsChainJewelry(parent.def))
+            {
+                AppendChainRouteOptions(pawn, options);
+                return options;
+            }
 
             foreach (RecipeDef recipe in pawn.def.AllRecipes)
             {
                 if (!recipe.AvailableNow) continue;
-
-                if (chainOnly)
-                {
-                    if (recipe.Worker is not Recipe_InstallPiercingJewelry) continue;
-                }
-                else
-                {
-                    if (recipe.Worker is not Recipe_CosmeticSurgery) continue;
-                    if (PiercingJewelryHelper.IsInstallOnlyJewelry(parent.def)) continue;
-                }
-
+                if (recipe.defName != "KCD_Install_Jewelry_On_Piercing") continue;
                 if (recipe.fixedIngredientFilter == null || !recipe.fixedIngredientFilter.Allows(parent.def))
-                {
                     continue;
-                }
+                if (recipe.Worker is not Recipe_InstallPiercingJewelry worker) continue;
+                if (!recipe.Worker.AvailableReport(pawn).Accepted) continue;
 
-                if (!recipe.Worker.AvailableReport(pawn).Accepted)
+                foreach (BodyPartRecord part in worker.GetPartsToApplyOn(pawn, recipe))
                 {
-                    continue;
-                }
-
-                foreach (BodyPartRecord part in recipe.Worker.GetPartsToApplyOn(pawn, recipe))
-                {
-                    if (!recipe.AvailableOnNow(pawn, part))
-                    {
-                        continue;
-                    }
-
+                    if (!recipe.AvailableOnNow(pawn, part)) continue;
+                    string label = worker.GetLabelWhenUsedOn(pawn, part).CapitalizeFirst();
+                    if (part != null && !recipe.hideBodyPartNames)
+                        label += " (" + part.Label + ")";
                     RecipeDef chosenRecipe = recipe;
                     BodyPartRecord chosenPart = part;
-                    string label = recipe.Worker.GetLabelWhenUsedOn(pawn, part).CapitalizeFirst();
-
-                    if (part != null && !recipe.hideBodyPartNames)
-                    {
-                        label = label + " (" + part.Label + ")";
-                    }
-
-                    options.Add(new FloatMenuOption(
-                        label,
-                        () => CreateBill(pawn, chosenRecipe, chosenPart)));
+                    options.Add(new FloatMenuOption(label, () => CreateBill(pawn, chosenRecipe, chosenPart)));
                 }
             }
 
             return options;
+        }
+
+        void AppendChainRouteOptions(Pawn pawn, List<FloatMenuOption> options)
+        {
+            TryChainRouteOption(pawn, options, "KCD_Attach_Chain_NipplesBoth", "KCD_ChainRoute_NipplesBoth");
+            TryChainRouteOption(pawn, options, "KCD_Attach_Chain_NippleLeft", "KCD_ChainRoute_NippleLeft");
+            TryChainRouteOption(pawn, options, "KCD_Attach_Chain_NippleRight", "KCD_ChainRoute_NippleRight");
+            TryChainRouteOption(pawn, options, "KCD_Attach_Chain_Nipples_VCH", "KCD_ChainRoute_NipplesVch");
+        }
+
+        void TryChainRouteOption(Pawn pawn, List<FloatMenuOption> options, string recipeDefName, string labelKey)
+        {
+            RecipeDef recipe = DefDatabase<RecipeDef>.GetNamedSilentFail(recipeDefName);
+            if (recipe?.Worker is not Recipe_InstallPiercingJewelry) return;
+            if (!recipe.Worker.AvailableReport(pawn).Accepted) return;
+            if (!recipe.AvailableOnNow(pawn, null)) return;
+            BodyPartRecord anchor = pawn.RaceProps.body?.AllParts?.Find(p => p.def.defName == "Chest")
+                ?? pawn.RaceProps.body?.corePart;
+            if (anchor == null) return;
+            options.Add(new FloatMenuOption(labelKey.Translate(), () => CreateBill(pawn, recipe, anchor)));
         }
 
         /// <summary>

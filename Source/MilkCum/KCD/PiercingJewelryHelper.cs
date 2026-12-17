@@ -3,39 +3,55 @@ using Verse;
 
 namespace KCDsPiercings
 {
-    /// <summary>穿孔后挂饰品（链）与穿孔手术分轨。</summary>
+    /// <summary>穿孔（空孔）与装饰品/挂链分轨。</summary>
     public static class PiercingJewelryHelper
     {
         public const float DefaultMinSeverityToInstall = 0.25f;
 
-        public static bool IsInstallOnlyJewelry(ThingDef jewelry)
-            => jewelry?.GetModExtension<JewelryExtension>()?.installOnlyOnExistingPiercing == true;
+        public static bool IsChainJewelry(ThingDef jewelry)
+            => jewelry?.GetModExtension<JewelryExtension>()?.installOnlyOnExistingPiercing == true
+               || jewelry?.IsWithinCategory(DefDatabase<ThingCategoryDef>.GetNamedSilentFail("KCD_PiercingJewelry_Chain")) == true;
 
-        public static bool PiercingAcceptsChain(HediffDef hediffDef)
-        {
-            if (hediffDef == null || BodyModExtension.IsBotched(hediffDef)) return false;
-            if (hediffDef.defName == "KCD_Piercing_Corset") return false;
-            return true;
-        }
-
-        public static bool CanInstallOnPiercing(Pawn pawn, Hediff_Piercing piercing, ThingDef jewelryDef, float minSeverity = DefaultMinSeverityToInstall)
+        public static bool CanInstallOnPiercing(Pawn pawn, Hediff_Piercing piercing, ThingDef jewelryDef,
+            float minSeverity = DefaultMinSeverityToInstall, bool allowFreshPermanent = true)
         {
             if (pawn == null || piercing == null || jewelryDef == null) return false;
             if (BodyModExtension.IsBotched(piercing.def)) return false;
-            if (!PiercingAcceptsChain(piercing.def)) return false;
-            if (!IsInstallOnlyJewelry(jewelryDef)) return false;
-            if (piercing.HasJewelry) return false;
-            if (piercing.Severity + 1e-4f < minSeverity) return false;
+            if (piercing.HasJewelry || piercing.IsChainLinkSlave) return false;
+            if (piercing.ChainGroupId != 0) return false;
+
+            bool isChain = IsChainJewelry(jewelryDef);
+            if (isChain)
+            {
+                if (!PiercingSiteCatalog.SiteAcceptsChain(piercing.def)) return false;
+            }
+            else if (!PiercingSiteCatalog.SiteAcceptsJewelry(piercing.def, jewelryDef))
+                return false;
+
+            if (!MeetsChannelSeverity(piercing, minSeverity, allowFreshPermanent)) return false;
             if (JewelryUtility.WouldBreakUniqueLimit(pawn, jewelryDef)) return false;
             return true;
         }
 
-        public static int JewelryCountForInstall(ThingDef jewelryDef, HediffDef piercingDef)
+        static bool MeetsChannelSeverity(Hediff_Piercing piercing, float minSeverity, bool allowPermanent)
         {
-            var ext = jewelryDef?.GetModExtension<JewelryExtension>();
-            if (ext?.chainSpansPairedSite == true
-                && piercingDef != null
-                && piercingDef.defName == "KCD_Piercing_Nipple")
+            if (piercing.HolePermanent) return allowPermanent;
+            return piercing.Severity + 1e-4f >= minSeverity;
+        }
+
+        public static int JewelryCountForInstall(ThingDef jewelryDef, Hediff_Piercing piercing)
+        {
+            if (jewelryDef == null || piercing == null) return 1;
+            if (IsChainJewelry(jewelryDef) && piercing.def.defName == "KCD_Piercing_Nipple")
+            {
+                if (piercing.NippleSides == NipplePierceSide.Both) return 2;
+                if (piercing.NippleSides == NipplePierceSide.Left || piercing.NippleSides == NipplePierceSide.Right)
+                    return 1;
+            }
+            var ext = jewelryDef.GetModExtension<JewelryExtension>();
+            if (ext?.chainSpansPairedSite == true && piercing.def.defName == "KCD_Piercing_Nipple")
+                return piercing.NippleSides == NipplePierceSide.Both ? 2 : 1;
+            if (piercing.def.defName is "KCD_Piercing_Nostril" or "KCD_Piercing_SnakeBites")
                 return 2;
             return 1;
         }

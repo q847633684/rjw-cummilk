@@ -201,7 +201,7 @@
       </skillRequirements>
       <displayPriority>614</displayPriority>
     </recipeMaker>
-    <!-- 须先穿孔（空孔/已愈），再经 KCD_Attach_Body_Chain 挂到该孔；乳头一对孔用一件链（jewelryCount=2）。 -->
+    <!-- 须先穿孔（空孔/已愈），再经链路线手术（KCD_Attach_Chain_*）穿进所选孔道。 -->
     <modExtensions>
       <li Class="KCDsPiercings.JewelryExtension">
         <labelFragment>chain</labelFragment>
@@ -399,6 +399,7 @@
     <modExtensions>
       <li Class="KCDsPiercings.JewelryExtension">
         <labelFragment>wand</labelFragment>
+        <stretchesPiercingChannel>true</stretchesPiercingChannel>
         <statFactor>1.2</statFactor>
         <painFactor>1.3</painFactor>
         <painFloorFraction>0.15</painFloorFraction>
@@ -441,6 +442,7 @@
     <modExtensions>
       <li Class="KCDsPiercings.JewelryExtension">
         <labelFragment>plug</labelFragment>
+        <stretchesPiercingChannel>true</stretchesPiercingChannel>
         <statFactor>1.1</statFactor>
         <painFactor>1.5</painFactor>
         <painFloorFraction>0.3</painFloorFraction>
