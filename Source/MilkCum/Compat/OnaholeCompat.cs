@@ -21,13 +21,14 @@ public static class OnaholeCompat
     }
 
     static bool _applied;
-    static MethodInfo _isOnahole;
+    static Func<Pawn, bool> _isOnaholeDel;
     static MethodInfo _milkingDoEffects;
-    static MethodInfo _bedPumpMilk;
-    static FieldInfo _hediffParentField;
-    static PropertyInfo _milkingPropsProperty;
+    static Action<object, float, ThingDef> _bedPumpMilkDel;
+    static Func<object, Hediff> _milkingParentGetter;
+    static Func<object, object> _milkingPropsGetter;
+    static Func<object, object> _milkingBedGetter;
     static FieldInfo _milkingMilkPerTickField;
-    static PropertyInfo _milkingBedProperty;
+    static ThingDef _cumpilationPlugDef;
     static readonly object[] _bedPumpMilkArgs = new object[2];
     static readonly Dictionary<int, PumpPauseState> PauseByPawnId = new();
     static readonly List<string> OnaholeModPackageIds = new() { "rjw.onahole", "rim.job.world.onahole" };
@@ -80,24 +81,46 @@ public static class OnaholeCompat
             _milkingDoEffects = hediffMilking != null
                 ? AccessTools.Method(hediffMilking, "DoEffects")
                 : null;
+            PropertyInfo milkingBedProperty = null;
             if (_milkingDoEffects != null)
             {
-                _hediffParentField = AccessTools.Field(typeof(HediffComp), "parent");
-                _milkingPropsProperty = AccessTools.Property(hediffMilking, "Props");
-                var propsType = _milkingPropsProperty?.PropertyType;
+                var hediffParentField = AccessTools.Field(typeof(HediffComp), "parent");
+                var milkingPropsProperty = AccessTools.Property(hediffMilking, "Props");
+                var propsType = milkingPropsProperty?.PropertyType;
                 _milkingMilkPerTickField = propsType != null
                     ? AccessTools.Field(propsType, "milkPerTick")
                     : null;
                 var compBase = hediffMilking.BaseType ?? hediffMilking;
-                _milkingBedProperty = AccessTools.Property(compBase, "Bed");
+                milkingBedProperty = AccessTools.Property(compBase, "Bed");
+                if (hediffParentField != null)
+                    _milkingParentGetter = comp => (Hediff)hediffParentField.GetValue(comp);
+                if (milkingPropsProperty != null)
+                    _milkingPropsGetter = comp => milkingPropsProperty.GetValue(comp);
+                if (milkingBedProperty != null)
+                    _milkingBedGetter = comp => milkingBedProperty.GetValue(comp);
                 harmony.Patch(_milkingDoEffects,
                     prefix: new HarmonyMethod(typeof(OnaholeCompat), nameof(MilkingMachine_DoEffects_Prefix)));
             }
 
             Type bedTypeForPump = AccessTools.TypeByName("RJW_Onahole.Building_OnaholeBed");
-            _bedPumpMilk = bedTypeForPump != null
+            var bedPumpMilk = bedTypeForPump != null
                 ? AccessTools.Method(bedTypeForPump, "PumpMilk", new[] { typeof(float), typeof(ThingDef) })
                 : null;
+            if (bedPumpMilk != null)
+            {
+                _bedPumpMilkDel = (bed, drained, milkDef) =>
+                {
+                    _bedPumpMilkArgs[0] = drained;
+                    _bedPumpMilkArgs[1] = milkDef;
+                    bedPumpMilk.Invoke(bed, _bedPumpMilkArgs);
+                };
+            }
+
+            var isOnahole = AccessTools.Method("RJW_Onahole.Extensions.OnaholeExt:IsOnahole", new[] { typeof(Pawn) });
+            if (isOnahole != null && isOnahole.IsStatic)
+                _isOnaholeDel = (Func<Pawn, bool>)Delegate.CreateDelegate(typeof(Func<Pawn, bool>), isOnahole);
+
+            _cumpilationPlugDef = DefDatabase<ThingDef>.GetNamedSilentFail("Cumpilation_Apparel_Plug");
 
             Log.Message("[MilkCum] Onahole soft link active (bind/unbind, portable pump, plug hide, milk pool).");
         }
@@ -136,16 +159,14 @@ public static class OnaholeCompat
     public static bool IsPawnBound(Pawn pawn)
     {
         if (pawn == null || !Installed) return false;
-        _isOnahole ??= AccessTools.Method("RJW_Onahole.Extensions.OnaholeExt:IsOnahole", new[] { typeof(Pawn) });
-        if (_isOnahole == null) return PauseByPawnId.ContainsKey(pawn.thingIDNumber);
-        return (bool)_isOnahole.Invoke(null, new object[] { pawn });
+        if (_isOnaholeDel == null) return PauseByPawnId.ContainsKey(pawn.thingIDNumber);
+        return _isOnaholeDel(pawn);
     }
 
     public static bool ShouldHidePlug(Pawn wearer, Apparel apparel)
     {
         if (wearer == null || apparel == null || !IsPawnBound(wearer)) return false;
-        var plugDef = DefDatabase<ThingDef>.GetNamedSilentFail("Cumpilation_Apparel_Plug");
-        return plugDef != null && apparel.def == plugDef;
+        return _cumpilationPlugDef != null && apparel.def == _cumpilationPlugDef;
     }
 
     public static bool BreastPumpTick_Prefix(Comp_PortableBreastPump __instance)
@@ -180,13 +201,13 @@ public static class OnaholeCompat
     public static bool MilkingMachine_DoEffects_Prefix(object __instance)
     {
         if (!Installed || __instance == null) return true;
-        Hediff parent = _hediffParentField?.GetValue(__instance) as Hediff;
+        Hediff parent = _milkingParentGetter?.Invoke(__instance);
         Pawn pawn = parent?.pawn;
         if (pawn == null || !pawn.IsAdult()) return true;
         var eq = pawn.CompMilkCumMilkable();
         if (eq == null || !pawn.IsLactating()) return true;
 
-        var props = _milkingPropsProperty?.GetValue(__instance);
+        var props = _milkingPropsGetter?.Invoke(__instance);
         var milkPerTick = props != null
             ? _milkingMilkPerTickField?.GetValue(props) as System.Collections.Generic.List<float>
             : null;
@@ -203,13 +224,9 @@ public static class OnaholeCompat
         float drained = eq.DrainForConsume(request, ignoreBreastLock: true, countAsEmptying: true);
         if (drained <= DualMilkStoreMath.Epsilon) return false;
 
-        object bed = _milkingBedProperty?.GetValue(__instance);
-        if (bed != null && _bedPumpMilk != null)
-        {
-            _bedPumpMilkArgs[0] = drained;
-            _bedPumpMilkArgs[1] = pawn.MilkDef();
-            _bedPumpMilk.Invoke(bed, _bedPumpMilkArgs);
-        }
+        object bed = _milkingBedGetter?.Invoke(__instance);
+        if (bed != null && _bedPumpMilkDel != null)
+            _bedPumpMilkDel(bed, drained, pawn.MilkDef());
         return false;
     }
 }

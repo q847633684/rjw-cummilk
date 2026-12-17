@@ -22,7 +22,7 @@
         </statBases>
         <altitudeLayer>Item</altitudeLayer>
         <alwaysHaulable>True</alwaysHaulable>
-        <tickerType>Normal</tickerType>
+        <tickerType>Rare</tickerType>
         <burnableByRecipe>true</burnableByRecipe>
         <smeltable>true</smeltable>
         <apparel>
@@ -69,7 +69,7 @@
         </statBases>
         <altitudeLayer>Item</altitudeLayer>
         <alwaysHaulable>True</alwaysHaulable>
-        <tickerType>Normal</tickerType>
+        <tickerType>Rare</tickerType>
         <burnableByRecipe>true</burnableByRecipe>
         <smeltable>true</smeltable>
         <apparel>
@@ -83,7 +83,7 @@
 
     <ThingDef Name="S16_MetallicBase" ParentName="ApparelBase" Abstract="True">
         <smeltable>true</smeltable>
-        <tickerType>Normal</tickerType>
+        <tickerType>Rare</tickerType>
         <apparel>
             <developmentalStageFilter>Adult</developmentalStageFilter>
         </apparel>
@@ -129,7 +129,7 @@
         </equippedStatOffsets>
         <altitudeLayer>Item</altitudeLayer>
         <alwaysHaulable>True</alwaysHaulable>
-        <tickerType>Normal</tickerType>
+        <tickerType>Rare</tickerType>
         <burnableByRecipe>true</burnableByRecipe>
         <smeltable>true</smeltable>
         <apparel>

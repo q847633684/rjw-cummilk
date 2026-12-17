@@ -16,8 +16,9 @@ public class HediffComp_ResetSeverity : HediffComp
 {
     HediffCompProperties_ResetSeverity Props => (HediffCompProperties_ResetSeverity)props;
 
-    public override void CompPostTick(ref float severityAdjustment)
+    public override void CompPostTickInterval(ref float severityAdjustment, int delta)
     {
+        base.CompPostTickInterval(ref severityAdjustment, delta);
         if (Props.resetIfBelow)
         {
             if (parent.Severity > Props.resetsUponReaching)

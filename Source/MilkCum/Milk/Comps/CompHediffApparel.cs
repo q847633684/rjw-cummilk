@@ -156,9 +156,9 @@ public class CompHediffApparel : ThingComp
         }
     }
 
-    public override void CompTick()
+    public override void CompTickRare()
     {
-        base.CompTick();
+        base.CompTickRare();
         if (parent is not Apparel apparel) return;
         if (apparel.Wearer != lastWearer)
         {
@@ -168,7 +168,7 @@ public class CompHediffApparel : ThingComp
             lastSeverity = -1f;
         }
 
-        if (apparel.Wearer.DestroyedOrNull() || !apparel.Wearer.IsHashIntervalTick(60)) return;
+        if (apparel.Wearer.DestroyedOrNull() || !apparel.Wearer.IsHashIntervalTick(60, 250)) return;
         UpdateSeverity(apparel.Wearer, HediffApparelSeverityMode.Durability);
     }
 

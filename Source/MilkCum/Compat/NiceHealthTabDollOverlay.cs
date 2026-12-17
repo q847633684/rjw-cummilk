@@ -24,6 +24,12 @@ static class NiceHealthTabDollOverlay
     static FieldInfo _armorField;
     static FieldInfo _bboxField;
     static MethodInfo _getRectMethod;
+    static Func<object, Pawn> _ctxPawnGetter;
+    static Func<object, bool> _ctxArmorGetter;
+    static Func<object, int> _ctxFilterGetter;
+    static Func<object, Rect> _dollBboxGetter;
+    static Func<Def, Rect, Rect, Vector2, Rect> _partRectGetter;
+    static readonly object[] _getRectArgs = new object[3];
     static Texture2D _wetFront;
 
     public static void TryInstall(Harmony harmony)
@@ -47,6 +53,25 @@ static class NiceHealthTabDollOverlay
 
             if (_contextType == null || _dollType == null || _bboxField == null || _getRectMethod == null)
                 return;
+
+            if (_pawnField != null)
+                _ctxPawnGetter = ctx => (Pawn)_pawnField.GetValue(ctx);
+            if (_armorField != null)
+                _ctxArmorGetter = ctx => (bool)_armorField.GetValue(ctx);
+            if (_filterField != null)
+                _ctxFilterGetter = ctx =>
+                {
+                    object fm = _filterField.GetValue(ctx);
+                    return fm == null ? 0 : Convert.ToInt32(fm);
+                };
+            _dollBboxGetter = doll => (Rect)_bboxField.GetValue(doll);
+            _partRectGetter = (def, bbox, dollRect, offset) =>
+            {
+                _getRectArgs[0] = bbox;
+                _getRectArgs[1] = dollRect;
+                _getRectArgs[2] = offset;
+                return (Rect)_getRectMethod.Invoke(def, _getRectArgs);
+            };
 
             var postfix = new HarmonyMethod(typeof(NiceHealthTabDollOverlay), nameof(DrawPartPostfix));
             int n = 0;
@@ -118,14 +143,11 @@ static class NiceHealthTabDollOverlay
                 }
                 if (_contextType != null && _contextType.IsInstanceOfType(a))
                 {
-                    pawn ??= _pawnField?.GetValue(a) as Pawn;
-                    if (_armorField != null)
-                        armor = (bool)_armorField.GetValue(a);
-                    if (_filterField != null)
-                    {
-                        object fm = _filterField.GetValue(a);
-                        filterMode = fm == null ? 0 : Convert.ToInt32(fm);
-                    }
+                    pawn ??= _ctxPawnGetter?.Invoke(a);
+                    if (_ctxArmorGetter != null)
+                        armor = _ctxArmorGetter(a);
+                    if (_ctxFilterGetter != null)
+                        filterMode = _ctxFilterGetter(a);
                 }
             }
 
@@ -134,8 +156,8 @@ static class NiceHealthTabDollOverlay
             if (!pawn.RaceProps.Humanlike || !pawn.IsAdult()) return;
             if (!IsTorsoPart(partDef)) return;
 
-            var bbox = (Rect)_bboxField.GetValue(doll);
-            var partRect = (Rect)_getRectMethod.Invoke(partDef, new object[] { bbox, dollRect, offset });
+            var bbox = _dollBboxGetter(doll);
+            var partRect = _partRectGetter(partDef, bbox, dollRect, offset);
             DrawOnTorso(pawn, partRect);
         }
         catch (Exception ex)

@@ -19,7 +19,10 @@ public static class DurAftermathVisualsCompat
     const string PackageId = "dur.cumpilation.visuals";
     static bool _applied;
     static MethodInfo _externalGetTier;
+    static Func<Pawn, Hediff, bool, int> _externalGetTierDel;
     static Type _externalOverlayNodeType;
+    static FieldInfo _externalOverlayPropsField;
+    static FieldInfo _externalOverlayIsHeadField;
     static HediffDef _bukkakeCtrl;
     static HediffDef _spunkkakeCtrl;
     static readonly object[] _tierInvokeBuffer = new object[3];
@@ -81,6 +84,14 @@ public static class DurAftermathVisualsCompat
 
         _externalOverlayNodeType = GenTypes.GetTypeInAnyAssembly("PersonalWhoring.CumpilationVisuals.PawnRenderNode_BukkakeOverlay");
         EnsureExternalTierLookup();
+        if (_externalOverlayNodeType != null)
+        {
+            var propsType = _externalOverlayNodeType.BaseType ?? _externalOverlayNodeType;
+            _externalOverlayPropsField = AccessTools.Field(propsType, "props");
+            var sampleProps = _externalOverlayPropsField?.FieldType;
+            if (sampleProps != null)
+                _externalOverlayIsHeadField = AccessTools.Field(sampleProps, "isHead");
+        }
 
         var workerType = GenTypes.GetTypeInAnyAssembly("PersonalWhoring.CumpilationVisuals.PawnRenderNodeWorker_BukkakeOverlay");
         var getMaterial = workerType != null
@@ -112,12 +123,28 @@ public static class DurAftermathVisualsCompat
         if (_externalGetTier != null) return;
         var tierCache = GenTypes.GetTypeInAnyAssembly("PersonalWhoring.CumpilationVisuals.BukkakeTierCache");
         _externalGetTier = tierCache?.GetMethod("GetTier", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
+        if (_externalGetTier == null || !_externalGetTier.IsStatic) return;
+        try
+        {
+            _externalGetTierDel = (Func<Pawn, Hediff, bool, int>)Delegate.CreateDelegate(
+                typeof(Func<Pawn, Hediff, bool, int>), _externalGetTier);
+        }
+        catch
+        {
+            _externalGetTierDel = null;
+        }
     }
 
     static int ResolveExternalTier(Pawn pawn, Hediff controller, bool isHead)
     {
         EnsureExternalTierLookup();
-        if (_externalGetTier == null || controller == null) return 0;
+        if (controller == null) return 0;
+        if (_externalGetTierDel != null)
+        {
+            try { return _externalGetTierDel(pawn, controller, isHead); }
+            catch { return 0; }
+        }
+        if (_externalGetTier == null) return 0;
         try
         {
             _tierInvokeBuffer[0] = pawn;
@@ -137,10 +164,8 @@ public static class DurAftermathVisualsCompat
         if (node is PawnRenderNode_BukkakeOverlay builtin)
             return builtin.Props.isHead;
         if (_externalOverlayNodeType == null || node == null || !_externalOverlayNodeType.IsInstanceOfType(node)) return false;
-        var propsField = AccessTools.Field(node.GetType().BaseType ?? node.GetType(), "props");
-        var props = propsField?.GetValue(node);
-        if (props == null) return false;
-        var isHead = AccessTools.Field(props.GetType(), "isHead");
-        return isHead != null && (bool)isHead.GetValue(props);
+        if (_externalOverlayPropsField == null || _externalOverlayIsHeadField == null) return false;
+        var props = _externalOverlayPropsField.GetValue(node);
+        return props != null && (bool)_externalOverlayIsHeadField.GetValue(props);
     }
 }

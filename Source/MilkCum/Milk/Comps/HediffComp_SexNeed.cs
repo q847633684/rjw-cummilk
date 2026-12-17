@@ -19,8 +19,10 @@ public class HediffComp_SexNeed : HediffComp
 
     HediffCompProperties_SexNeed Props => (HediffCompProperties_SexNeed)props;
 
-    public override void CompPostTick(ref float severityAdjustment)
+    public override void CompPostTickInterval(ref float severityAdjustment, int delta)
     {
+        base.CompPostTickInterval(ref severityAdjustment, delta);
+
         var sexNeed = Pawn.needs?.TryGetNeed<Need_Sex>();
         if (sexNeed == null)
             return;
@@ -30,11 +32,8 @@ public class HediffComp_SexNeed : HediffComp
 
         if (previousStage < parent.CurStageIndex && previousStage == orgasmStageMax)
             sexNeed.CurLevel = sexNeed.CurLevel + Props.finishAdjustment;
-        else if (Gen.IsHashIntervalTick(Pawn, 200))
-        {
-            float delta = Props.sexAdjustment * 0.0033333334f;
-            sexNeed.CurLevel = sexNeed.CurLevel + delta;
-        }
+        else if (Pawn.IsHashIntervalTick(200, delta))
+            sexNeed.CurLevel = sexNeed.CurLevel + Props.sexAdjustment * 0.0033333334f;
 
         if (previousStage != parent.CurStageIndex)
             previousStage = parent.CurStageIndex;

@@ -18,13 +18,19 @@ public class Comp_MilkingElectricVisual : ThingComp
 {
     const float StrokeCount = 7f;
     Pawn _cachedUser;
+    CompPowerTrader _power;
+
+    public override void PostSpawnSetup(bool respawningAfterLoad)
+    {
+        base.PostSpawnSetup(respawningAfterLoad);
+        _power = parent.TryGetComp<CompPowerTrader>();
+    }
 
     public override void PostDraw()
     {
         base.PostDraw();
         if (parent is not Building_Milking bench || !bench.Spawned) return;
-        CompPowerTrader power = parent.TryGetComp<CompPowerTrader>();
-        if (power != null && !power.PowerOn) return;
+        if (_power != null && !_power.PowerOn) return;
 
         float altitude = AltitudeLayer.BuildingOnTop.AltitudeFor();
         Vector3 root = bench.DrawPos;
@@ -82,15 +88,14 @@ public class Comp_MilkingElectricVisual : ThingComp
     {
         base.CompTick();
         if (parent is not Building_Milking bench || !bench.Spawned || !parent.IsHashIntervalTick(15)) return;
-        CompPowerTrader power = parent.TryGetComp<CompPowerTrader>();
-        if (power != null && !power.PowerOn)
+        if (_power != null && !_power.PowerOn)
         {
             _cachedUser = null;
             return;
         }
 
         _cachedUser = GetActiveUser(bench);
-        if (!parent.IsHashIntervalTick(35)) return;
+        if (!parent.IsHashIntervalTick(105)) return;
         Pawn user = _cachedUser;
         if (user == null || !user.IsAdult()) return;
         BodyFluidVisualHelper.PulseActivityRemindExisting(user);

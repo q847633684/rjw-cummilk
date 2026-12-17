@@ -16,13 +16,19 @@ public class CompProperties_BedsideStationVisual : CompProperties
 public class Comp_BedsideStationVisual : ThingComp
 {
     readonly List<Pawn> _hoseUsersScratch = new();
+    CompPowerTrader _power;
+
+    public override void PostSpawnSetup(bool respawningAfterLoad)
+    {
+        base.PostSpawnSetup(respawningAfterLoad);
+        _power = parent.TryGetComp<CompPowerTrader>();
+    }
 
     public override void PostDraw()
     {
         base.PostDraw();
         if (!parent.Spawned) return;
-        CompPowerTrader power = parent.TryGetComp<CompPowerTrader>();
-        if (power != null && !power.PowerOn) return;
+        if (_power != null && !_power.PowerOn) return;
 
         float altitude = AltitudeLayer.BuildingOnTop.AltitudeFor();
         Vector3 root = parent.DrawPos;
@@ -69,8 +75,7 @@ public class Comp_BedsideStationVisual : ThingComp
     {
         base.CompTick();
         if (!parent.Spawned || !parent.IsHashIntervalTick(15)) return;
-        CompPowerTrader power = parent.TryGetComp<CompPowerTrader>();
-        if (power != null && !power.PowerOn)
+        if (_power != null && !_power.PowerOn)
         {
             _hoseUsersScratch.Clear();
             return;
@@ -79,6 +84,7 @@ public class Comp_BedsideStationVisual : ThingComp
         Map map = parent.Map;
         if (map == null) return;
         _hoseUsersScratch.Clear();
+        bool pulseThisTick = parent.IsHashIntervalTick(105);
         foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
         {
             if (!pawn.Spawned || pawn.Dead || pawn.Map != map) continue;
@@ -87,7 +93,7 @@ public class Comp_BedsideStationVisual : ThingComp
             if (pump?.TryGetComp<Comp_PortableBreastPump>() is not { AutoPump: true }) continue;
             if (pawn.GetRoom() != parent.GetRoom()) continue;
             _hoseUsersScratch.Add(pawn);
-            if (parent.IsHashIntervalTick(35))
+            if (pulseThisTick)
                 BodyFluidVisualHelper.PulseActivityRemindExisting(pawn);
         }
     }
