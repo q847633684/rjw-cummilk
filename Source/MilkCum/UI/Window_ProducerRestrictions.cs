@@ -6,8 +6,6 @@ using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
-using Cumpilation.Cumflation;
-using Cumpilation.Leaking;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -420,10 +418,6 @@ public class Window_ProducerRestrictions : Window
         }
         slots.Add((ColumnLabel(MilkColumn("Milk_CanBeFed")), CanShowCanBeFedCheckbox(),
             r => DrawSelfCanBeFedCheck(r)));
-        slots.Add((ColumnLabel(MilkColumn("Milk_SealCum")), CanShowSealCheckbox(),
-            r => DrawSelfSealCheck(r)));
-        slots.Add((ColumnLabel(MilkColumn("Milk_AllowDeflate")), CanShowDeflateCheckbox(),
-            r => DrawSelfDeflateCheck(r)));
 
         int visible = 0;
         for (int i = 0; i < slots.Count; i++)
@@ -494,54 +488,6 @@ public class Window_ProducerRestrictions : Window
         Widgets.CheckboxLabeled(r, ColumnLabel(MilkColumn("Milk_CanBeFed")), ref val);
         if (val != producer.AllowToBeFed()) producer.SetAllowToBeFed(val);
         TooltipHandler.TipRegion(r, "MilkCum.Milk_CanBeFedTip".Translate());
-    }
-
-    bool CanShowSealCheckbox()
-    {
-        if (producer?.DevelopmentalStage != DevelopmentalStage.Adult) return false;
-        var c = producer.TryGetComp<Comp_SealCum>();
-        return c != null && c.canSeal();
-    }
-
-    void DrawSelfSealCheck(Rect r)
-    {
-        var seal = producer.TryGetComp<Comp_SealCum>();
-        if (seal == null || !seal.canSeal()) return;
-        if (RjwBondageHelper.WearingVaginaChastity(producer))
-        {
-            bool on = true;
-            Widgets.CheckboxLabeled(r, ColumnLabel(MilkColumn("Milk_SealCum")), ref on, disabled: true);
-            TooltipHandler.TipRegion(r, "MilkCum.Milk_SealCumChastityTip".Translate());
-            return;
-        }
-        bool isSealed = seal.IsSealed();
-        Widgets.CheckboxLabeled(r, ColumnLabel(MilkColumn("Milk_SealCum")), ref isSealed);
-        if (isSealed != seal.IsSealed()) seal.SetSealed(isSealed);
-        TooltipHandler.TipRegion(r, "MilkCum.Milk_SealCumTip".Translate());
-    }
-
-    bool CanShowDeflateCheckbox()
-    {
-        if (producer?.DevelopmentalStage != DevelopmentalStage.Adult) return false;
-        var c = producer.TryGetComp<Comp_SealCum>();
-        return c != null && c.PlayerControlled && CumflationUtility.CanBeCumflated(producer);
-    }
-
-    void DrawSelfDeflateCheck(Rect r)
-    {
-        var seal = producer.TryGetComp<Comp_SealCum>();
-        if (seal == null || !seal.PlayerControlled || !CumflationUtility.CanBeCumflated(producer)) return;
-        if (RjwBondageHelper.WearingVaginaChastity(producer))
-        {
-            bool off = false;
-            Widgets.CheckboxLabeled(r, ColumnLabel(MilkColumn("Milk_AllowDeflate")), ref off, disabled: true);
-            TooltipHandler.TipRegion(r, "MilkCum.Milk_AllowDeflateChastityTip".Translate());
-            return;
-        }
-        bool val = seal.CanDeflate();
-        Widgets.CheckboxLabeled(r, ColumnLabel(MilkColumn("Milk_AllowDeflate")), ref val);
-        if (val != seal.CanDeflate()) seal.SetCanDeflate(val);
-        TooltipHandler.TipRegion(r, "MilkCum.Milk_AllowDeflateTip".Translate());
     }
 
     void DrawCheckColumn(Rect box, List<Pawn> list, Pawn p, bool enabled, string tip = null, bool lockOverride = false)

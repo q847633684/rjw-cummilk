@@ -18,24 +18,6 @@
 	</PawnColumnDef>
 
 	<PawnColumnDef>
-		<defName>Milk_SealCum</defName>
-		<label>Seal</label>
-		<workerClass>MilkCum.UI.PawnColumnWorker_MilkSealCum</workerClass>
-		<sortable>true</sortable>
-		<paintable>true</paintable>
-		<width>72</width>
-	</PawnColumnDef>
-
-	<PawnColumnDef>
-		<defName>Milk_AllowDeflate</defName>
-		<label>Allow deflate</label>
-		<workerClass>MilkCum.UI.PawnColumnWorker_MilkAllowDeflate</workerClass>
-		<sortable>true</sortable>
-		<paintable>true</paintable>
-		<width>84</width>
-	</PawnColumnDef>
-
- 	<PawnColumnDef>
 		<defName>Milk_MilkType</defName>
 		<label>Product</label>
 		<workerClass>MilkCum.UI.PawnColumnWorker_MilkType</workerClass>
