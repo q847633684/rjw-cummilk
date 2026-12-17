@@ -5,6 +5,9 @@
 		<defName>UnlockedGagRing</defName>
 		<label>unlocked ring gag</label>
 		<description>An unlocked ring gag that prevents talking and allows oral interaction.</description>
+		<thingCategories>
+			<li>MilkCum_PumpsPlugs</li>
+		</thingCategories>
 		<graphicData>
 			<texPath>Items/GagRing/gag_ring</texPath>
 			<graphicClass>Graphic_Single</graphicClass>

@@ -33,8 +33,6 @@
       <wornGraphicPath>Things/Apparel/Dress/ServantA/S16Dress1</wornGraphicPath>
       <layers>
         <li>OnSkin</li>
-	    <li>Middle</li>
-        <li>Shell</li>
       </layers>
       <tags>
         <li>S16_Dress</li>

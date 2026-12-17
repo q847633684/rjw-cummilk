@@ -6,6 +6,9 @@
 		<label>ball gag</label>
 		<description>An ball gag that prevents talking and other oral interactions.</description>
 		<thingClass>rjw.bondage_gear</thingClass>
+		<thingCategories>
+			<li>MilkCum_PumpsPlugs</li>
+		</thingCategories>
 		<graphicData>
 			<texPath>Items/GagBall/gag_ball</texPath>
 			<graphicClass>Graphic_Single</graphicClass>

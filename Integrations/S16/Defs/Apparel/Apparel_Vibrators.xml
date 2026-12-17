@@ -179,7 +179,7 @@
     <apparel>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
       <bodyPartGroups>
-        <li>Shoulders</li>
+        <li>Torso</li>
       </bodyPartGroups>
       <wornGraphicPath>Things/Apparel/Vibrators/Nipple/S16Vibrator4</wornGraphicPath>
       <layers>
@@ -285,8 +285,6 @@
       <wornGraphicPath>Things/Apparel/Vibrators/VibratorDouble/S16VibratorDouble</wornGraphicPath>
       <layers>
         <li>S16_Vibrator</li>
-        <li>S16_Vibrator2</li>
-        <li>MilkCum_Underwear</li>
       </layers>
       <tags>
         <li>S16_Vibrator</li>

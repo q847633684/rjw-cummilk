@@ -27,7 +27,7 @@
     <apparel>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
       <bodyPartGroups>
-        <li>Shoulders</li>
+        <li>Torso</li>
       </bodyPartGroups>
       <wornGraphicPath>Things/Apparel/Nipple/WPins/S16WPins</wornGraphicPath>
       <layers>
@@ -104,7 +104,7 @@
     <apparel>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
       <bodyPartGroups>
-        <li>Shoulders</li>
+        <li>Torso</li>
       </bodyPartGroups>
       <wornGraphicPath>Things/Apparel/Nipple/HeavyA/S16HeavyA</wornGraphicPath>
       <layers>
@@ -169,7 +169,7 @@
     <apparel>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
       <bodyPartGroups>
-        <li>Shoulders</li>
+        <li>Torso</li>
       </bodyPartGroups>
       <wornGraphicPath>Things/Apparel/Nipple/ClampsA/S16_NCA</wornGraphicPath>
       <layers>
@@ -234,7 +234,7 @@
     <apparel>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
       <bodyPartGroups>
-        <li>Shoulders</li>
+        <li>Torso</li>
       </bodyPartGroups>
       <wornGraphicPath>Things/Apparel/Nipple/ClampsB/S16_NCB</wornGraphicPath>
       <layers>

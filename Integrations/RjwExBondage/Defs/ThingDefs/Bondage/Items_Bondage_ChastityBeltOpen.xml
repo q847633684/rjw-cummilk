@@ -29,8 +29,6 @@
 			<wornGraphicPath>Items/ChastityBeltOpen/Chastity_Belt_Open</wornGraphicPath>
       <layers>
         <li>MilkCum_Underwear_bottom</li>
-        <li MayRequire="Malistaticy.UnderWhere">Underwear</li>
-        <li>BeltsOnSkinBondage</li>
       </layers>
     </apparel>
 		<soul_type>rjw.bondage_gear_soul</soul_type>

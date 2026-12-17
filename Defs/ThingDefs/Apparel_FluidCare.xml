@@ -102,7 +102,7 @@
         </thingCategories>
         <apparel>
             <bodyPartGroups><li>Torso</li><li>Legs</li></bodyPartGroups>
-            <layers><li>OnSkin</li><li>Middle</li></layers>
+            <layers><li>OnSkin</li></layers>
         </apparel>
         <comps>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelFluidSeal">

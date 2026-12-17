@@ -5,6 +5,9 @@
 		<defName>UnlockedGagBall</defName>
 		<label>unlocked ball gag</label>
 		<description>An unlocked ball gag that prevents talking and other oral interactions.</description>
+		<thingCategories>
+			<li>MilkCum_PumpsPlugs</li>
+		</thingCategories>
 		<graphicData>
 			<texPath>Items/GagBall/gag_ball</texPath>
 			<graphicClass>Graphic_Single</graphicClass>

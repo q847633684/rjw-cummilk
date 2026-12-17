@@ -47,8 +47,6 @@
 				<li>Torso</li>
 			</bodyPartGroups>
 			<layers>
-				<li>MilkCum_Underwear</li>
-				<li MayRequire="Malistaticy.UnderWhere">Underwear</li>
 				<li>MilkCum_BreastSkinDevice</li>
 			</layers>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/PortableBreastPump/PortableBreastPump</wornGraphicPath>
@@ -119,8 +117,6 @@
 			</bodyPartGroups>
 			<layers>
 				<li>MilkCum_Underwear_bottom</li>
-				<li MayRequire="Malistaticy.UnderWhere">Underwear</li>
-				<li>BeltsOnSkinBondage</li>
 			</layers>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/PortableCumPump/PortableCumPump</wornGraphicPath>
 			<tags>
@@ -190,8 +186,6 @@
 			</bodyPartGroups>
 			<layers>
 				<li>MilkCum_Underwear_bottom</li>
-				<li MayRequire="Malistaticy.UnderWhere">Underwear</li>
-				<li>BeltsOnSkinBondage</li>
 			</layers>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/PortableVaginaPump/PortableVaginaPump</wornGraphicPath>
 			<tags>

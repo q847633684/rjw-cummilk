@@ -41,8 +41,6 @@
       </bodyPartGroups>
       <wornGraphicPath>Things/Apparel/Armor/Carbon/CarbonA/S16_CarbonA</wornGraphicPath>
       <layers>
-        <li>OnSkin</li>
-	    <li>Middle</li>
 	    <li>Shell</li>
       </layers>
       <tags>

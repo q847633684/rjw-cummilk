@@ -6,6 +6,9 @@
 		<label>ring gag</label>
 		<description>A ring gag that prevents talking and allows oral interaction.</description>
 		<thingClass>rjw.bondage_gear</thingClass>
+		<thingCategories>
+			<li>MilkCum_PumpsPlugs</li>
+		</thingCategories>
 		<graphicData>
 			<texPath>Items/GagRing/gag_ring</texPath>
 			<graphicClass>Graphic_Single</graphicClass>

@@ -19,9 +19,7 @@
 			</bodyPartGroups>
 			<wornGraphicPath>Items/ChastityCage/Chastity_Cage</wornGraphicPath>
       <layers>
-        <li>BeltsOnSkinBondage</li>
         <li>MilkCum_Underwear_bottom</li>
-        <li MayRequire="Malistaticy.UnderWhere">Underwear</li>
       </layers>
 		</apparel>
 		<soul_type>rjw.bondage_gear_soul</soul_type>
