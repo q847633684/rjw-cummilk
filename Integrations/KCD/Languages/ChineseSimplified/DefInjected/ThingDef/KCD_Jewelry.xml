@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <KCD_Jewelry_Stud.label>穿刺饰钉</KCD_Jewelry_Stud.label>
+  <KCD_Jewelry_Stud.description>一端圆珠、一端螺纹背扣的短饰钉。穿孔上最朴素、也最容易清洁的选择。</KCD_Jewelry_Stud.description>
+
+  <KCD_Jewelry_Ring.label>穿刺环</KCD_Jewelry_Ring.label>
+  <KCD_Jewelry_Ring.description>捉珠环：光滑圆环由一颗受力珠扣合。它会在孔道里转动而不是静止贴合，有人深爱这一点，也有人受不了。</KCD_Jewelry_Ring.description>
+
+  <KCD_Jewelry_CorsetLacing.label>束腰穿环套装</KCD_Jewelry_CorsetLacing.label>
+  <KCD_Jewelry_CorsetLacing.description>八枚配套圆环与一段缎带，沿后背两列穿孔，像束腰一样收紧。</KCD_Jewelry_CorsetLacing.description>
+
+  <KCD_Jewelry_Chain.label>身体链饰</KCD_Jewelry_Chain.label>
+  <KCD_Jewelry_Chain.description>固定在环上的细链，贴肤垂坠而非单纯下挂。单戴是首饰，多枚连在一起则像拘束具。</KCD_Jewelry_Chain.description>
+
+  <KCD_Jewelry_Dangle.label>穿刺坠饰</KCD_Jewelry_Dangle.label>
+  <KCD_Jewelry_Dangle.description>环上悬垂的坠子会随动作摇晃。金属更多、工时更久，也更容易勾到衣领，却能吸引目光，饰钉做不到这一点。</KCD_Jewelry_Dangle.description>
+
+  <KCD_Jewelry_Bell.label>穿刺铃铛</KCD_Jewelry_Bell.label>
+  <KCD_Jewelry_Bell.description>短环上铸造的小铃铛。每一步、每一口气、每一个闪躲都有回应。穿戴者无法悄声移动，也无法在房间里被忘记。</KCD_Jewelry_Bell.description>
+
+  <KCD_Jewelry_Weighted.label>负重穿刺饰</KCD_Jewelry_Weighted.label>
+  <KCD_Jewelry_Weighted.description>粗环上系着重坠，为拉扯而设计。动作间持续拖拽已愈的孔道，几乎始终被感知。</KCD_Jewelry_Weighted.description>
+
+  <KCD_Jewelry_Leash.label>牵引环</KCD_Jewelry_Leash.label>
+  <KCD_Jewelry_Leash.description>厚重、加固的固定环，孔径与结构足以拴牵引绳而不被撕扯。不会给打算让人走在前面的人装上。</KCD_Jewelry_Leash.description>
+
+  <KCD_Jewelry_Wand.label>刺激探棒</KCD_Jewelry_Wand.label>
+  <KCD_Jewelry_Wand.description>细长的锥形杆体穿过身体自然孔口，以穿孔固定。使该处神经持续、分心般地清醒。</KCD_Jewelry_Wand.description>
+
+  <KCD_Jewelry_Plug.label>扩孔塞饰</KCD_Jewelry_Plug.label>
+  <KCD_Jewelry_Plug.description>喇叭形塞子将穿孔维持在身体否则会闭合的孔径。佩戴够久，开口便不再试图合拢。</KCD_Jewelry_Plug.description>
+</LanguageData>
