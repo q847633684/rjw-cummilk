@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 
 <Defs>
-	<rjw.bondage_gear_def ParentName="BondageGearBase">
+	<rjwex.legbinder_gear_def ParentName="BondageGearBase">
 		<defName>Legbinder</defName>
 		<label>legbinder</label>
 		<description>A legbinder that prevents any pawn it's attached to from using their legs.</description>
@@ -39,11 +39,12 @@
 		<equipped_hediff>Legbinder</equipped_hediff>
 		<gives_bound_moodlet>true</gives_bound_moodlet>
 		<blocks_hands>false</blocks_hands>
+		<blocks_legs>true</blocks_legs>
 		<HediffTargetBodyPartDefs>
 			<li>Leg</li>
 		</HediffTargetBodyPartDefs>
 		<BoundBodyPartGroupDefs>
 			<li>Legs</li>
 		</BoundBodyPartGroupDefs>
-	</rjw.bondage_gear_def>
+	</rjwex.legbinder_gear_def>
 </Defs>

@@ -368,17 +368,50 @@ def gen_latex_semen_belt() -> None:
         save(draw_latex_semen_belt_north(sc), f"{prefix}_north.png")
 
 
+def _scale_overlay(base: Image.Image, scale: float, y_shift: int = 0, x_shift: int = 0) -> Image.Image:
+    if scale == 1.0 and y_shift == 0 and x_shift == 0:
+        return base
+    w, h = base.size
+    nw, nh = int(w * scale), int(h * scale)
+    resized = base.resize((nw, nh), Image.Resampling.LANCZOS)
+    out = blank()
+    ox = (w - nw) // 2 + x_shift
+    oy = (h - nh) // 2 + y_shift
+    out.alpha_composite(resized, (ox, oy))
+    return out
+
+
+# Chest jewellery placement vs Female default (same family as LatexSemenBelt).
+BODY_OVERLAY = {
+    "Female": (1.0, 0, 0),
+    "Thin": (0.98, 2, 0),
+    "Male": (0.96, 4, 0),
+    "Fat": (1.06, -4, 0),
+    "Hulk": (1.12, -6, 0),
+}
+
+
 def gen_jewelry() -> None:
-    for name, draw_s, draw_e, draw_n in (
+    rings = [
+        ("NippleRing", draw_nipple_ring_south, draw_nipple_ring_east, draw_nipple_ring_north),
         ("NippleBarbell", draw_nipple_barbell_south, draw_nipple_barbell_east, draw_nipple_barbell_north),
         ("NippleClamp", draw_nipple_clamp_south, draw_nipple_clamp_east, draw_nipple_clamp_north),
         ("NipplePastie", draw_nipple_pastie_south, draw_nipple_pastie_east, draw_nipple_pastie_north),
         ("NippleVibrator", draw_nipple_vibrator_south, draw_nipple_vibrator_east, draw_nipple_vibrator_north),
-    ):
+    ]
+    for name, draw_s, draw_e, draw_n in rings:
+        south, east, north = draw_s(), draw_e(), draw_n()
         base = f"Things/Pawn/Humanlike/Apparel/{name}/{name}"
-        save(draw_s(), f"{base}_south.png")
-        save(draw_e(), f"{base}_east.png")
-        save(draw_n(), f"{base}_north.png")
+        save(south, f"{base}_south.png")
+        save(east, f"{base}_east.png")
+        save(north, f"{base}_north.png")
+        for body, (sc, ysh, xsh) in BODY_OVERLAY.items():
+            if body == "Female":
+                continue
+            prefix = f"{base}_{body}"
+            save(_scale_overlay(south, sc, ysh, xsh), f"{prefix}_south.png")
+            save(_scale_overlay(east, sc, ysh, xsh), f"{prefix}_east.png")
+            save(_scale_overlay(north, sc, ysh, xsh), f"{prefix}_north.png")
     for kind, fname in (
         ("ring", "MilkCum_NippleRing"),
         ("barbell", "MilkCum_NippleBarbell"),

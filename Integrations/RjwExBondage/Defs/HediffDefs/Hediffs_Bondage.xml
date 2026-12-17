@@ -158,7 +158,7 @@
 				<capMods>
 					<li>
 						<capacity>Moving</capacity>
-						<setMax>0.30</setMax>
+						<setMax>0.00</setMax>
 					</li>
 				</capMods>
         <statOffsets>
