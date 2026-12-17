@@ -277,24 +277,16 @@
     <incompatibleWithHediffTags><li>KCD_Piercing_Nipple</li></incompatibleWithHediffTags>
     <addsHediff>KCD_Piercing_Nipple</addsHediff>
     <addsHediffOnFailure>KCD_Piercing_Nipple_Botched</addsHediffOnFailure>
-    <!-- A pair, as the label says: one piece per nipple. -->
+    <!-- 双侧空孔；饰环/链等另做挂链手术。 -->
     <ingredients Inherit="False">
       <li>
         <filter><categories><li>Medicine</li></categories></filter>
         <count>1</count>
       </li>
-      <li>
-        <filter>
-          <categories>
-            <li>KCD_PiercingJewelry_Universal</li>
-            <li>KCD_PiercingJewelry_Hanging</li>
-            <li>KCD_PiercingJewelry_Tension</li>
-            <li>KCD_PiercingJewelry_Insertive</li>
-          </categories>
-        </filter>
-        <count>2</count>
-      </li>
     </ingredients>
+    <fixedIngredientFilter Inherit="False">
+      <categories><li>Medicine</li></categories>
+    </fixedIngredientFilter>
   </RecipeDef>
 
   <!-- These are the only recipes that carry a modExtension.

@@ -13,6 +13,10 @@
   <KCD_NoEligiblePawns>Nobody here can take this</KCD_NoEligiblePawns>
   <KCD_AlreadyWearsThisJewelry>already wearing one</KCD_AlreadyWearsThisJewelry>
   <KCD_NoSiteAcceptsJewelry>no free site takes this</KCD_NoSiteAcceptsJewelry>
+  <KCD_InstallChainOnPiercing>Attach chain to piercing</KCD_InstallChainOnPiercing>
+  <KCD_InstallChainOnPiercingDesc>Order surgery to hook a {JEWELRY} onto an existing healed piercing.\n\nDoes not pierce a new hole. Nipple piercings use one chain for both sides.</KCD_InstallChainOnPiercingDesc>
+  <KCD_ChainNotPierceMaterial>{JEWELRY} cannot be fitted during piercing surgery. Pierce first, then attach the chain once the hole has healed.</KCD_ChainNotPierceMaterial>
+  <KCD_ChainInstallRefused>{PAWN} has no suitable healed piercing ready for a chain (or the site already has jewelry).</KCD_ChainInstallRefused>
 
   <!-- Labels this mod's contribution on a slave's suppression fall rate, alongside vanilla's
        own "relevant gear" line. -->

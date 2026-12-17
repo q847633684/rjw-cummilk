@@ -63,6 +63,16 @@ namespace KCDsPiercings
         public List<StatModifier> statOffsets;
 
         /// <summary>
+        /// 不得作为穿孔手术材料：须先有空孔（或已愈穿孔），再单独挂链/装链。
+        /// </summary>
+        public bool installOnlyOnExistingPiercing;
+
+        /// <summary>
+        /// 挂链时一件饰品连接该穿孔双侧（如乳头一对孔 → jewelryCount=2）。
+        /// </summary>
+        public bool chainSpansPairedSite;
+
+        /// <summary>
         /// A pawn may wear at most one of these, anywhere on their body. A leash needs exactly one
         /// point to be led from; a second is not twice as controlling, just silly.
         ///

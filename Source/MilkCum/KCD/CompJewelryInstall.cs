@@ -33,10 +33,15 @@ namespace KCDsPiercings
                 yield break;
             }
 
+            bool chainOnly = PiercingJewelryHelper.IsInstallOnlyJewelry(parent.def);
             yield return new Command_Action
             {
-                defaultLabel = "KCD_InstallAsPiercing".Translate(),
-                defaultDesc = "KCD_InstallAsPiercingDesc".Translate(parent.LabelNoCount.Named("JEWELRY")),
+                defaultLabel = chainOnly
+                    ? "KCD_InstallChainOnPiercing".Translate()
+                    : "KCD_InstallAsPiercing".Translate(),
+                defaultDesc = chainOnly
+                    ? "KCD_InstallChainOnPiercingDesc".Translate(parent.LabelNoCount.Named("JEWELRY"))
+                    : "KCD_InstallAsPiercingDesc".Translate(parent.LabelNoCount.Named("JEWELRY")),
                 icon = parent.def.uiIcon,
                 defaultIconColor = parent.DrawColor,
                 groupKey = GroupKey(),
@@ -150,11 +155,20 @@ namespace KCDsPiercings
                 return options;
             }
 
+            bool chainOnly = PiercingJewelryHelper.IsInstallOnlyJewelry(parent.def);
+
             foreach (RecipeDef recipe in pawn.def.AllRecipes)
             {
-                if (!(recipe.Worker is Recipe_CosmeticSurgery) || !recipe.AvailableNow)
+                if (!recipe.AvailableNow) continue;
+
+                if (chainOnly)
                 {
-                    continue;
+                    if (recipe.Worker is not Recipe_InstallPiercingJewelry) continue;
+                }
+                else
+                {
+                    if (recipe.Worker is not Recipe_CosmeticSurgery) continue;
+                    if (PiercingJewelryHelper.IsInstallOnlyJewelry(parent.def)) continue;
                 }
 
                 if (recipe.fixedIngredientFilter == null || !recipe.fixedIngredientFilter.Allows(parent.def))

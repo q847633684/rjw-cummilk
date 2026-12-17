@@ -62,4 +62,11 @@
     <parent>KCD_PiercingJewelry</parent>
   </ThingCategoryDef>
 
+  <!-- 仅用于穿孔后挂链手术，不可作打孔材料。 -->
+  <ThingCategoryDef>
+    <defName>KCD_PiercingJewelry_Chain</defName>
+    <label>body chain jewelry</label>
+    <parent>KCD_PiercingJewelry</parent>
+  </ThingCategoryDef>
+
 </Defs>

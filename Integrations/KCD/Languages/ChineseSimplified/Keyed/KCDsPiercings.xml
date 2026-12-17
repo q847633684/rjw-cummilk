@@ -7,6 +7,10 @@
   <KCD_NoEligiblePawns>此地无人能接受</KCD_NoEligiblePawns>
   <KCD_AlreadyWearsThisJewelry>已在佩戴</KCD_AlreadyWearsThisJewelry>
   <KCD_NoSiteAcceptsJewelry>没有空位可装此饰品</KCD_NoSiteAcceptsJewelry>
+  <KCD_InstallChainOnPiercing>挂链到穿孔</KCD_InstallChainOnPiercing>
+  <KCD_InstallChainOnPiercingDesc>下令把 {JEWELRY} 挂到已有、至少进入愈合期的穿孔上。\n\n不会新开孔。乳头穿孔用一条链连双侧。</KCD_InstallChainOnPiercingDesc>
+  <KCD_ChainNotPierceMaterial>打孔手术不能直接用 {JEWELRY} 当材料。请先穿孔，孔愈合后再挂链。</KCD_ChainNotPierceMaterial>
+  <KCD_ChainInstallRefused>{PAWN} 没有可挂链的已愈穿孔（或该处已有饰品）。</KCD_ChainInstallRefused>
 
   <KCD_BodyModSuppressionExplanation>身体改造</KCD_BodyModSuppressionExplanation>
   <KCD_BodyModSuppressionCapped>上限 {0}</KCD_BodyModSuppressionCapped>

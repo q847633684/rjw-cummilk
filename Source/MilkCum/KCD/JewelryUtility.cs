@@ -62,5 +62,35 @@ namespace KCDsPiercings
             var ext = jewelry?.GetModExtension<JewelryExtension>();
             return ext != null && ext.uniquePerPawn && AlreadyWears(pawn, jewelry);
         }
+
+        /// <summary>从手术用料里取出饰品（多件时取品质最差者为代表）。</summary>
+        public static Thing PickFromIngredients(List<Thing> ingredients, out int count)
+        {
+            count = 0;
+            if (ingredients == null) return null;
+
+            Thing worst = null;
+            QualityCategory worstQuality = QualityCategory.Legendary;
+
+            foreach (Thing thing in ingredients)
+            {
+                if (thing?.def == null || !thing.def.HasModExtension<JewelryExtension>())
+                    continue;
+
+                count += thing.stackCount;
+
+                if (!thing.TryGetQuality(out QualityCategory quality))
+                    quality = QualityCategory.Normal;
+
+                if (worst == null || quality < worstQuality)
+                {
+                    worst = thing;
+                    worstQuality = quality;
+                }
+            }
+
+            if (count < 1) count = 1;
+            return worst;
+        }
     }
 }

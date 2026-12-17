@@ -181,14 +181,14 @@
   <ThingDef ParentName="KCD_JewelryBase">
     <defName>KCD_Jewelry_Chain</defName>
     <label>body chain</label>
-    <description>A fine swagged chain on a fixed ring, meant to drape across skin rather than hang from it. Worn one at a time it is jewelry. Worn in numbers it becomes a harness.</description>
+    <description>A fine swagged chain on a fixed ring, meant to drape across skin rather than hang from it. Must be hooked onto an existing healed piercing; nipple piercings share one chain across both sides.</description>
     <graphicData>
       <texPath>Things/Item/KCD_Jewelry</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(0.75, 0.75)</drawSize>
     </graphicData>
     <thingCategories>
-      <li>KCD_PiercingJewelry_Universal</li>
+      <li>KCD_PiercingJewelry_Chain</li>
     </thingCategories>
     <costStuffCount>24</costStuffCount>
     <statBases>
@@ -201,13 +201,12 @@
       </skillRequirements>
       <displayPriority>614</displayPriority>
     </recipeMaker>
-    <!-- Placeholder for the real thing: a chain should span two piercings, and eventually will.
-         Until then each one is independent, and because stat offsets from separate hediffs sum,
-         a pawn wearing six of these already gets six times the beauty. That linear stacking is
-         the interim stand-in for a linked harness. -->
+    <!-- 须先穿孔（空孔/已愈），再经 KCD_Attach_Body_Chain 挂到该孔；乳头一对孔用一件链（jewelryCount=2）。 -->
     <modExtensions>
       <li Class="KCDsPiercings.JewelryExtension">
         <labelFragment>chain</labelFragment>
+        <installOnlyOnExistingPiercing>true</installOnlyOnExistingPiercing>
+        <chainSpansPairedSite>true</chainSpansPairedSite>
         <statFactor>1.2</statFactor>
         <statOffsets>
           <PawnBeauty>0.05</PawnBeauty>

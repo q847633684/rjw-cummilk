@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>KCD_Attach_Body_Chain</defName>
+    <label>attach body chain to piercing</label>
+    <description>Hook a body chain onto an existing healed piercing. Does not make a new hole. Nipple piercings take one chain across both sides.</description>
+    <jobString>Attaching body chain.</jobString>
+    <workerClass>KCDsPiercings.Recipe_InstallPiercingJewelry</workerClass>
+    <workSkill>Medicine</workSkill>
+    <workSkillLearnFactor>0.35</workSkillLearnFactor>
+    <workAmount>350</workAmount>
+    <anesthetize>false</anesthetize>
+    <isViolation>true</isViolation>
+    <surgerySuccessChanceFactor>1.5</surgerySuccessChanceFactor>
+    <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+    <surgeryOutcomeEffect>KCD_CosmeticOutcome</surgeryOutcomeEffect>
+    <skillRequirements><Medicine>2</Medicine></skillRequirements>
+    <dontShowIfAnyIngredientMissing>true</dontShowIfAnyIngredientMissing>
+    <recipeUsers>
+      <li>Human</li>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter><categories><li>Medicine</li></categories></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><categories><li>KCD_PiercingJewelry_Chain</li></categories></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>Medicine</li>
+        <li>KCD_PiercingJewelry_Chain</li>
+      </categories>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+</Defs>

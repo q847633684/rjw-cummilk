@@ -75,11 +75,22 @@ namespace KCDsPiercings
         /// </summary>
         public override void ApplyOnPawn(Pawn pawn, BodyPartRecord part, Pawn billDoer, List<Thing> ingredients, Bill bill)
         {
-            Thing jewelry = PickJewelry(ingredients, out int count);
+            Thing jewelry = JewelryUtility.PickFromIngredients(ingredients, out int count);
             ThingDef jewelryDef = jewelry?.def;
             ThingDef stuff = jewelry?.Stuff;
             QualityCategory quality = QualityCategory.Normal;
             jewelry?.TryGetQuality(out quality);
+
+            if (jewelryDef != null && PiercingJewelryHelper.IsInstallOnlyJewelry(jewelryDef))
+            {
+                JewelryUtility.Spawn(pawn, jewelryDef, stuff, quality, count);
+                Messages.Message(
+                    "KCD_ChainNotPierceMaterial".Translate(jewelryDef.label.Named("JEWELRY")),
+                    pawn,
+                    MessageTypeDefOf.RejectInput,
+                    historical: false);
+                return;
+            }
 
             // One-per-pawn jewelry that the pawn already wears. Nothing could have caught this at
             // bill time, because until the ingredients turned up the recipe had no idea which
@@ -104,7 +115,7 @@ namespace KCDsPiercings
 
             if (pawn.IsPrisoner || pawn.IsSlave)
             {
-                RememberForcedPiercing(pawn, billDoer);
+                RememberForcedPiercingImpl(pawn, billDoer);
             }
 
             base.ApplyOnPawn(pawn, part, billDoer, ingredients, bill);
@@ -117,7 +128,10 @@ namespace KCDsPiercings
             FindInstalledPiercing(pawn, part)?.SetJewelry(jewelryDef, stuff, quality, count);
         }
 
-        private static void RememberForcedPiercing(Pawn pawn, Pawn surgeon)
+        public static void RememberForcedPiercing(Pawn pawn, Pawn surgeon)
+            => RememberForcedPiercingImpl(pawn, surgeon);
+
+        private static void RememberForcedPiercingImpl(Pawn pawn, Pawn surgeon)
         {
             MemoryThoughtHandler memories = pawn.needs?.mood?.thoughts?.memories;
             if (memories == null)
@@ -144,46 +158,6 @@ namespace KCDsPiercings
         /// one awful ring and one legendary one should get a piercing that reflects the awful one,
         /// and it means the pieces handed back on removal are never better than what was supplied.
         /// </summary>
-        private static Thing PickJewelry(List<Thing> ingredients, out int count)
-        {
-            count = 0;
-            if (ingredients == null)
-            {
-                return null;
-            }
-
-            Thing worst = null;
-            QualityCategory worstQuality = QualityCategory.Legendary;
-
-            foreach (Thing thing in ingredients)
-            {
-                if (thing?.def == null || !thing.def.HasModExtension<JewelryExtension>())
-                {
-                    continue;
-                }
-
-                count += thing.stackCount;
-
-                if (!thing.TryGetQuality(out QualityCategory quality))
-                {
-                    quality = QualityCategory.Normal;
-                }
-
-                if (worst == null || quality < worstQuality)
-                {
-                    worst = thing;
-                    worstQuality = quality;
-                }
-            }
-
-            if (count < 1)
-            {
-                count = 1;
-            }
-
-            return worst;
-        }
-
         /// <summary>
         /// The piercing this operation just created. Checks the botched hediff as well as the
         /// clean one: a failed surgery still leaves the jewelry in the wound, and a botched gold
