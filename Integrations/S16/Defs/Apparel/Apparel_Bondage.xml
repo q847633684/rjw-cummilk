@@ -91,7 +91,7 @@
 	  <StuffEffectMultiplierArmor>0.2</StuffEffectMultiplierArmor>
     </statBases>
     <thingCategories>
-      <li>Bondage</li>
+      <li>S16_Bondage</li>
     </thingCategories>
     <equippedStatOffsets>
       <SexSatisfaction>0.2</SexSatisfaction>
@@ -117,16 +117,8 @@
 	  <gender>Female</gender>
     </apparel>
 	<soul_type>rjw.bondage_gear_soul</soul_type>
-	<equipped_hediff>S16_NippleWristCuffsHed</equipped_hediff>
+	<equipped_hediff>S16_NippleWristCuffs_MainHed</equipped_hediff>
 	<gives_bound_moodlet>false</gives_bound_moodlet>
-    <comps>
-      <li Class="MilkCum.Milk.Comps.CompProperties_HediffApparel">
-        <hediffDef>S16_NippleWristCuffs_MainHed</hediffDef>
-        <partsToAffect>
-          <li>Torso</li>
-        </partsToAffect>
-      </li>
-    </comps>
 	<recipeMaker>
       <recipeUsers>
 		<li>CraftingSpot</li>
