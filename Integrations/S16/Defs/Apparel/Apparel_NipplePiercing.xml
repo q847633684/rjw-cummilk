@@ -31,7 +31,7 @@
       </bodyPartGroups>
       <wornGraphicPath>Things/Apparel/Nipple/WPins/S16WPins</wornGraphicPath>
       <layers>
-        <li>S16_OnSkin</li>
+        <li>BeltsOnSkinBondage</li>
       </layers>
       <tags>
         <li>S16_NipplePiercing</li>
@@ -108,7 +108,7 @@
       </bodyPartGroups>
       <wornGraphicPath>Things/Apparel/Nipple/HeavyA/S16HeavyA</wornGraphicPath>
       <layers>
-        <li>S16_OnSkin</li>
+        <li>BeltsOnSkinBondage</li>
       </layers>
       <tags>
         <li>S16_NipplePiercing</li>
@@ -173,7 +173,7 @@
       </bodyPartGroups>
       <wornGraphicPath>Things/Apparel/Nipple/ClampsA/S16_NCA</wornGraphicPath>
       <layers>
-        <li>S16_OnSkin</li>
+        <li>BeltsOnSkinBondage</li>
       </layers>
       <tags>
         <li>S16_NipplePiercing</li>
@@ -238,7 +238,7 @@
       </bodyPartGroups>
       <wornGraphicPath>Things/Apparel/Nipple/ClampsB/S16_NCB</wornGraphicPath>
       <layers>
-        <li>S16_OnSkin</li>
+        <li>BeltsOnSkinBondage</li>
       </layers>
       <tags>
         <li>S16_NipplePiercing</li>

@@ -35,7 +35,7 @@
       </bodyPartGroups>
       <wornGraphicPath>Things/Apparel/Nipple/StickersA/S16Dress3</wornGraphicPath>
       <layers>
-        <li>S16_OnSkin</li>
+        <li>BeltsOnSkinBondage</li>
       </layers>
       <tags>
         <li>S16_Stickers</li>
@@ -88,7 +88,7 @@
       </bodyPartGroups>
       <wornGraphicPath>Things/Apparel/Nipple/StickersB/S16Dress4</wornGraphicPath>
       <layers>
-        <li>S16_OnSkin</li>
+        <li>BeltsOnSkinBondage</li>
       </layers>
       <tags>
         <li>S16_Stickers</li>
@@ -141,7 +141,7 @@
       </bodyPartGroups>
       <wornGraphicPath>Things/Apparel/Nipple/StickersC/S16_StickersC</wornGraphicPath>
       <layers>
-        <li>S16_OnSkin</li>
+        <li>BeltsOnSkinBondage</li>
       </layers>
       <tags>
         <li>S16_Stickers</li>

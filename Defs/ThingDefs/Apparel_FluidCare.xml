@@ -26,7 +26,7 @@
         </thingCategories>
         <apparel>
             <bodyPartGroups><li>Torso</li></bodyPartGroups>
-            <layers><li>MilkCum_BreastSkinDevice</li></layers>
+            <layers><li>BeltsOnSkinBondage</li></layers>
             <wornGraphicPath>Things/Pawn/Humanlike/Apparel/NursingPad/NursingPad_Dry</wornGraphicPath>
             <tags><li>MilkCum</li><li>SizedApparel_IgnorBreastSize</li></tags>
             <developmentalStageFilter>Adult</developmentalStageFilter>
@@ -65,7 +65,9 @@
         </thingCategories>
         <apparel>
             <bodyPartGroups><li>Torso</li></bodyPartGroups>
-            <layers><li>MilkCum_BreastSkinDevice</li></layers>
+            <layers><li>BeltsOnSkinBondage</li></layers>
+            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexBraOpen/LatexBraOpen</wornGraphicPath>
+            <tags><li>MilkCum</li><li>SizedApparel_IgnorBreastSize</li></tags>
         </apparel>
         <comps>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLactationStim">
@@ -103,6 +105,8 @@
         <apparel>
             <bodyPartGroups><li>Torso</li><li>Legs</li></bodyPartGroups>
             <layers><li>OnSkin</li></layers>
+            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexCatsuitFull/LatexCatsuitFull</wornGraphicPath>
+            <tags><li>MilkCum</li><li>SizedApparel_IgnorBreastSize</li></tags>
         </apparel>
         <comps>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelFluidSeal">
@@ -137,7 +141,7 @@
         </thingCategories>
         <apparel>
             <bodyPartGroups><li>Legs</li></bodyPartGroups>
-            <layers><li>OnSkin</li></layers>
+            <layers><li>MilkCum_Underwear_bottom</li></layers>
             <wornGraphicPath>Things/Pawn/Humanlike/Apparel/AbsorbentBriefs/AbsorbentBriefs_Dry</wornGraphicPath>
             <tags><li>MilkCum</li></tags>
             <developmentalStageFilter>Adult</developmentalStageFilter>
@@ -179,7 +183,7 @@
         <apparel>
             <countsAsClothingForNudity>false</countsAsClothingForNudity>
             <bodyPartGroups><li>Torso</li></bodyPartGroups>
-            <layers><li>MilkCum_BreastSkinDevice</li></layers>
+            <layers><li>BeltsOnSkinBondage</li></layers>
             <wornGraphicPath>Things/Pawn/Humanlike/Apparel/NippleRing/NippleRing</wornGraphicPath>
             <tags><li>SizedApparel_IgnorBreastSize</li><li>MilkCum_NippleJewelry</li></tags>
             <developmentalStageFilter>Adult</developmentalStageFilter>
@@ -217,7 +221,7 @@
         <apparel>
             <countsAsClothingForNudity>false</countsAsClothingForNudity>
             <bodyPartGroups><li>Torso</li></bodyPartGroups>
-            <layers><li>MilkCum_BreastSkinDevice</li></layers>
+            <layers><li>BeltsOnSkinBondage</li></layers>
             <wornGraphicPath>Things/Pawn/Humanlike/Apparel/NippleBarbell/NippleBarbell</wornGraphicPath>
             <tags><li>SizedApparel_IgnorBreastSize</li><li>MilkCum_NippleJewelry</li></tags>
             <developmentalStageFilter>Adult</developmentalStageFilter>
@@ -257,7 +261,7 @@
         <apparel>
             <countsAsClothingForNudity>false</countsAsClothingForNudity>
             <bodyPartGroups><li>Torso</li></bodyPartGroups>
-            <layers><li>MilkCum_BreastSkinDevice</li></layers>
+            <layers><li>BeltsOnSkinBondage</li></layers>
             <wornGraphicPath>Things/Pawn/Humanlike/Apparel/NippleClamp/NippleClamp</wornGraphicPath>
             <tags><li>SizedApparel_IgnorBreastSize</li><li>MilkCum_NippleJewelry</li></tags>
             <developmentalStageFilter>Adult</developmentalStageFilter>
@@ -297,7 +301,7 @@
         <apparel>
             <countsAsClothingForNudity>false</countsAsClothingForNudity>
             <bodyPartGroups><li>Torso</li></bodyPartGroups>
-            <layers><li>MilkCum_BreastSkinDevice</li></layers>
+            <layers><li>BeltsOnSkinBondage</li></layers>
             <wornGraphicPath>Things/Pawn/Humanlike/Apparel/NipplePastie/NipplePastie</wornGraphicPath>
             <tags><li>SizedApparel_IgnorBreastSize</li><li>MilkCum_NippleJewelry</li></tags>
             <developmentalStageFilter>Adult</developmentalStageFilter>
@@ -335,7 +339,7 @@
         <apparel>
             <countsAsClothingForNudity>false</countsAsClothingForNudity>
             <bodyPartGroups><li>Torso</li></bodyPartGroups>
-            <layers><li>MilkCum_BreastSkinDevice</li></layers>
+            <layers><li>BeltsOnSkinBondage</li></layers>
             <wornGraphicPath>Things/Pawn/Humanlike/Apparel/NippleVibrator/NippleVibrator</wornGraphicPath>
             <tags><li>SizedApparel_IgnorBreastSize</li><li>MilkCum_NippleJewelry</li></tags>
             <developmentalStageFilter>Adult</developmentalStageFilter>

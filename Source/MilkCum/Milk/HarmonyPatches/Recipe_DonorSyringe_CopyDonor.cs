@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using HarmonyLib;
 using MilkCum.Milk.Comps;
 using RimWorld;
@@ -11,9 +12,10 @@ namespace MilkCum.Milk.HarmonyPatches;
 [HarmonyPatch(typeof(GenRecipe), nameof(GenRecipe.MakeRecipeProducts))]
 public static class Recipe_DonorSyringe_CopyDonor
 {
-    public static void Postfix(RecipeDef recipeDef, List<Thing> ingredients, Pawn worker, Thing dominantIngredient, ref List<Thing> __result)
+    public static void Postfix(RecipeDef recipeDef, List<Thing> ingredients, Pawn worker, Thing dominantIngredient, ref IEnumerable<Thing> __result)
     {
         if (recipeDef?.defName != "MilkCum_MakeDonorSyringe" || __result == null) return;
+        var products = __result as List<Thing> ?? __result.ToList();
         Thing semen = null;
         for (int i = 0; i < ingredients.Count; i++)
         {
@@ -26,9 +28,9 @@ public static class Recipe_DonorSyringe_CopyDonor
         if (semen == null) return;
         var from = semen.TryGetComp<Comp_DonorSemen>();
         var show = semen.TryGetComp<CompShowProducer>();
-        for (int i = 0; i < __result.Count; i++)
+        for (int i = 0; i < products.Count; i++)
         {
-            var syringe = __result[i];
+            var syringe = products[i];
             if (syringe?.def?.defName != "MilkCum_DonorInseminationSyringe") continue;
             var to = syringe.TryGetComp<Comp_DonorSemen>();
             if (to == null) continue;
@@ -47,5 +49,6 @@ public static class Recipe_DonorSyringe_CopyDonor
                 to.filledAtTick = Find.TickManager?.TicksGame ?? -1;
             }
         }
+        __result = products;
     }
 }

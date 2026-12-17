@@ -14,9 +14,6 @@
 			<Mass>0.8</Mass>
 		</statBases>
     <apparel>
-      <bodyPartGroups>
-        <li>Legs</li>
-      </bodyPartGroups>
       <wornGraphicPath>Items/Plugs/ExPlug/AnalPlugEx</wornGraphicPath>
     </apparel>
 		<plug_size>0</plug_size>
@@ -58,9 +55,6 @@
 			<Mass>0.4</Mass>
 		</statBases>
     <apparel>
-      <bodyPartGroups>
-        <li>Legs</li>
-      </bodyPartGroups>
       <wornGraphicPath>Items/Plugs/ExPlug/AnalPlugEx</wornGraphicPath>
     </apparel>
 		<plug_size>0</plug_size>

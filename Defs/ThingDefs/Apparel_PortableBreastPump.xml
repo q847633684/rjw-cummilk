@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-	<!-- MilkCum_BreastSkinDevice + Torso：贴肤杯口，与胸罩及其他胸部器械互斥；原版 OnSkin 衬衫与 Middle/Shell 外套可盖。见 记忆库/逻辑.md §12.10 -->
+	<!-- BeltsOnSkinBondage + Torso：与乳饰/泵互斥；OnSkin 衬衫与 Middle/Shell 可盖。见 记忆库/逻辑.md §12.10 -->
 	<ThingDef ParentName="ApparelNoQualityBase">
 		<defName>MilkCum_PortableBreastPump</defName>
 		<label>portable breast pump</label>
@@ -49,7 +49,7 @@
 				<li>Torso</li>
 			</bodyPartGroups>
 			<layers>
-				<li>MilkCum_BreastSkinDevice</li>
+				<li>BeltsOnSkinBondage</li>
 			</layers>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/PortableBreastPump/PortableBreastPump</wornGraphicPath>
 			<tags>

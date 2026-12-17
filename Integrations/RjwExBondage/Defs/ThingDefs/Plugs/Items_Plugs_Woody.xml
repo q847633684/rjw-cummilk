@@ -34,12 +34,7 @@
 			<Mass>0.1</Mass>
 		</statBases>
     <apparel>
-      <!-- Use the legs group so it doesn't conflict with shirts -->
-      <bodyPartGroups>
-        <li>Legs</li>
-      </bodyPartGroups>
       <wornGraphicPath>Items/Plugs/SPlug/AnalPlugS</wornGraphicPath>
-      <!-- Use the shell layer so it doesn't conflict with pants -->
     </apparel>
 		<costStuffCount>1</costStuffCount>
 		<plug_size>1</plug_size>	
@@ -58,12 +53,7 @@
 			<Mass>0.2</Mass>
 		</statBases>
     <apparel>
-      <!-- Use the legs group so it doesn't conflict with shirts -->
-      <bodyPartGroups>
-        <li>Legs</li>
-      </bodyPartGroups>
       <wornGraphicPath>Items/Plugs/MPlug/AnalPlugM</wornGraphicPath>
-      <!-- Use the shell layer so it doesn't conflict with pants -->
     </apparel>
 		<costStuffCount>2</costStuffCount>
 		<plug_size>2</plug_size>	
@@ -82,12 +72,7 @@
 			<Mass>0.4</Mass>
 		</statBases>
     <apparel>
-      <!-- Use the legs group so it doesn't conflict with shirts -->
-      <bodyPartGroups>
-        <li>Legs</li>
-      </bodyPartGroups>
       <wornGraphicPath>Items/Plugs/LPlug/AnalPlugL</wornGraphicPath>
-      <!-- Use the shell layer so it doesn't conflict with pants -->
     </apparel>
 		<costStuffCount>3</costStuffCount>
 		<plug_size>3</plug_size>	

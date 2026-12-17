@@ -178,7 +178,7 @@
         <defName>MilkCum_LatexTights_Full</defName>
         <label>latex tights (full)</label>
         <description>High waist tights, sealed legs.</description>
-        <apparel><bodyPartGroups><li>Legs</li></bodyPartGroups><layers><li>OnSkin</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexTightsFull/LatexTightsFull</wornGraphicPath>
+        <apparel><bodyPartGroups><li>Legs</li></bodyPartGroups><layers><li>MilkCum_Underwear_bottom</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexTightsFull/LatexTightsFull</wornGraphicPath>
         </apparel>
         <comps>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelFluidSeal"><divertFrac>0.35</divertFrac></li>
@@ -188,7 +188,7 @@
         <defName>MilkCum_LatexTights_OpenCrotch</defName>
         <label>latex tights (open crotch)</label>
         <description>Open gusset; same cling without sealing the crotch.</description>
-        <apparel><bodyPartGroups><li>Legs</li></bodyPartGroups><layers><li>OnSkin</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexTightsOpenCrotch/LatexTightsOpenCrotch</wornGraphicPath>
+        <apparel><bodyPartGroups><li>Legs</li></bodyPartGroups><layers><li>MilkCum_Underwear_bottom</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexTightsOpenCrotch/LatexTightsOpenCrotch</wornGraphicPath>
         </apparel>
         <comps>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexPort"><crotchPort>true</crotchPort></li>
@@ -198,7 +198,7 @@
         <defName>MilkCum_LatexShorts_Full</defName>
         <label>latex shorts (full)</label>
         <description>Short legs, snug waist.</description>
-        <apparel><bodyPartGroups><li>Legs</li></bodyPartGroups><layers><li>OnSkin</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexShortsFull/LatexShortsFull</wornGraphicPath>
+        <apparel><bodyPartGroups><li>Legs</li></bodyPartGroups><layers><li>MilkCum_Underwear_bottom</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexShortsFull/LatexShortsFull</wornGraphicPath>
         </apparel>
     </ThingDef>
     <ThingDef ParentName="MilkCum_LatexApparelBase">
@@ -208,14 +208,14 @@
         <comps>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexPort"><crotchPort>true</crotchPort></li>
         </comps>
-        <apparel><bodyPartGroups><li>Legs</li></bodyPartGroups><layers><li>OnSkin</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexShortsOpenCrotch/LatexShortsOpenCrotch</wornGraphicPath>
+        <apparel><bodyPartGroups><li>Legs</li></bodyPartGroups><layers><li>MilkCum_Underwear_bottom</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexShortsOpenCrotch/LatexShortsOpenCrotch</wornGraphicPath>
         </apparel>
     </ThingDef>
     <ThingDef ParentName="MilkCum_LatexApparelBase">
         <defName>MilkCum_LatexSkirt_Full</defName>
         <label>latex skirt (full)</label>
         <description>Knee skirt, lined against leaks.</description>
-        <apparel><bodyPartGroups><li>Legs</li></bodyPartGroups><layers><li>OnSkin</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexSkirtFull/LatexSkirtFull</wornGraphicPath>
+        <apparel><bodyPartGroups><li>Legs</li></bodyPartGroups><layers><li>MilkCum_Underwear_bottom</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexSkirtFull/LatexSkirtFull</wornGraphicPath>
         </apparel>
         <comps>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelFluidSeal"><divertFrac>0.4</divertFrac></li>
@@ -225,7 +225,7 @@
         <defName>MilkCum_LatexSkirt_OpenCrotch</defName>
         <label>latex skirt (open)</label>
         <description>Slit and open lining for access.</description>
-        <apparel><bodyPartGroups><li>Legs</li></bodyPartGroups><layers><li>OnSkin</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexSkirtOpenCrotch/LatexSkirtOpenCrotch</wornGraphicPath>
+        <apparel><bodyPartGroups><li>Legs</li></bodyPartGroups><layers><li>MilkCum_Underwear_bottom</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexSkirtOpenCrotch/LatexSkirtOpenCrotch</wornGraphicPath>
         </apparel>
     </ThingDef>
 
@@ -233,7 +233,7 @@
         <defName>MilkCum_LatexBra_Full</defName>
         <label>latex bra (stim)</label>
         <description>Tight bra; gentle pressure helps letdown only.</description>
-        <apparel><bodyPartGroups><li>Torso</li></bodyPartGroups><layers><li>MilkCum_BreastSkinDevice</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexBraFull/LatexBraFull</wornGraphicPath>
+        <apparel><bodyPartGroups><li>Torso</li></bodyPartGroups><layers><li>BeltsOnSkinBondage</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexBraFull/LatexBraFull</wornGraphicPath>
         </apparel>
         <comps>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLactationStim"><flowMult>1</flowMult><letdownMult>1.06</letdownMult></li>
@@ -243,7 +243,7 @@
         <defName>MilkCum_LatexBra_Open</defName>
         <label>latex bra (open nipples)</label>
         <description>Open cups for rings or pads; still aids letdown.</description>
-        <apparel><bodyPartGroups><li>Torso</li></bodyPartGroups><layers><li>MilkCum_BreastSkinDevice</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexBraOpen/LatexBraOpen</wornGraphicPath>
+        <apparel><bodyPartGroups><li>Torso</li></bodyPartGroups><layers><li>BeltsOnSkinBondage</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexBraOpen/LatexBraOpen</wornGraphicPath>
         </apparel>
         <comps>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLactationStim"><flowMult>1</flowMult><letdownMult>1.05</letdownMult></li>
@@ -253,14 +253,14 @@
         <defName>MilkCum_LatexUnderwear_Full</defName>
         <label>latex briefs (sealed)</label>
         <description>Sealed crotch panel reduces spotting.</description>
-        <apparel><bodyPartGroups><li>Legs</li></bodyPartGroups><layers><li>OnSkin</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexUnderwearFull/LatexUnderwearFull</wornGraphicPath>
+        <apparel><bodyPartGroups><li>Legs</li></bodyPartGroups><layers><li>MilkCum_Underwear_bottom</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexUnderwearFull/LatexUnderwearFull</wornGraphicPath>
         </apparel>
     </ThingDef>
     <ThingDef ParentName="MilkCum_LatexApparelBase">
         <defName>MilkCum_LatexUnderwear_OpenCrotch</defName>
         <label>latex briefs (open)</label>
         <description>Open front with port ring.</description>
-        <apparel><bodyPartGroups><li>Legs</li></bodyPartGroups><layers><li>OnSkin</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexUnderwearOpenCrotch/LatexUnderwearOpenCrotch</wornGraphicPath>
+        <apparel><bodyPartGroups><li>Legs</li></bodyPartGroups><layers><li>MilkCum_Underwear_bottom</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexUnderwearOpenCrotch/LatexUnderwearOpenCrotch</wornGraphicPath>
         </apparel>
         <comps>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexPort"><crotchPort>true</crotchPort></li>
@@ -293,7 +293,11 @@
         <label>latex hood (full)</label>
         <description>Enclosed hood; warm and slightly muffled.</description>
         <equippedStatOffsets><MoveSpeed>-0.02</MoveSpeed></equippedStatOffsets>
-        <apparel><bodyPartGroups><li>FullHead</li></bodyPartGroups><layers><li>Overhead</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexHoodFull/LatexHoodFull</wornGraphicPath>
+        <apparel>
+            <bodyPartGroups><li>UpperHead</li><li>FullHead</li></bodyPartGroups>
+            <layers><li>Overhead</li></layers>
+            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexHoodFull/LatexHoodFull</wornGraphicPath>
+            <tags><li>MilkCum</li><li>SizedApparel_IgnorBreastSize</li></tags>
         </apparel>
         <comps>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexThickness"><insulationHeat>0.18</insulationHeat></li>

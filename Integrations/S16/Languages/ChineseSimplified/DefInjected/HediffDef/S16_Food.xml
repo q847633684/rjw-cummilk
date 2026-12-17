@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  <S16AteLoveCookie.label>吃了爱心饼干</S16AteLoveCookie.label>
+  <S16AteLoveCookie.description>刚吃过爱心饼干。</S16AteLoveCookie.description>
+  <S16AteLoveCookie.stages.0.label>爱心饼干</S16AteLoveCookie.stages.0.label>
+  <S16AteLoveNectar.label>喝了爱心花蜜</S16AteLoveNectar.label>
+  <S16AteLoveNectar.description>刚喝过爱心花蜜。</S16AteLoveNectar.description>
+  <S16AteLoveNectar.stages.0.label>爱心花蜜</S16AteLoveNectar.stages.0.label>
+</LanguageData>

@@ -14,7 +14,6 @@
             <texPath>AnimationProps/Xray/MilkCum_FMXray_north</texPath>
             <overlayLayer>Head</overlayLayer>
             <baseLayer>118</baseLayer>
-            <absoluteTransform>True</absoluteTransform>
         </animPropProperties>
     </Rimworld_Animations.AnimationPropDef>
 </Defs>
