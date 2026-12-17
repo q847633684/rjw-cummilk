@@ -41,13 +41,15 @@ namespace KCDsPiercings
                 return false;
 
             int group = ++nextChainGroupId;
-            int jewelryCount = needSide == NipplePierceSide.Both ? 2 : 1;
-            nipple.SetJewelry(jewelryDef, stuff, quality, jewelryCount);
+            int nippleHoles = needSide == NipplePierceSide.Both ? 2 : 1;
+            nipple.SetJewelry(jewelryDef, stuff, quality, nippleHoles);
             nipple.SetChainGroup(group, isPrimary: true);
+            nipple.SetChainRouteHoles(0, nippleHoles);
 
             if (extra != null)
             {
                 extra.SetChainGroup(group, isPrimary: false);
+                extra.SetChainRouteHoles(nippleHoles, 1);
                 extra.MirrorChainJewelryFrom(nipple);
             }
 

@@ -285,6 +285,7 @@
         <statOffsets>
           <SocialImpact>-0.05</SocialImpact>
           <Vulnerability>0.08</Vulnerability>
+          <SexFrequency>0.04</SexFrequency>
           <KCD_BodyModSuppression>0.04</KCD_BodyModSuppression>
         </statOffsets>
       </li>

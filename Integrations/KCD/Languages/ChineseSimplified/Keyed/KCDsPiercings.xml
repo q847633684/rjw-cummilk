@@ -22,4 +22,6 @@
   <KCD_BodyModSuppressionCapped>上限 {0}</KCD_BodyModSuppressionCapped>
 
   <KCD_PiercingMoodPooled>因共有 {COUNT} 处穿孔，情绪效果削弱至 {PERCENT}。</KCD_PiercingMoodPooled>
+  <KCD_PiercingChainWorkPenalty>身体链（按穿孔）</KCD_PiercingChainWorkPenalty>
+  <KCD_PiercingChainMovePenalty>身体链（按穿孔）</KCD_PiercingChainMovePenalty>
 </LanguageData>

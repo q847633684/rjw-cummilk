@@ -34,6 +34,8 @@ namespace KCDsPiercings
         private int jewelryInstalledTick = -1;
         private int chainGroupId;
         private bool chainPrimary;
+        private int chainRouteStartIndex;
+        private int stimHolesAtSite = 1;
         private NipplePierceSide nippleSides = NipplePierceSide.None;
 
         private HediffStage scaledStage;
@@ -49,6 +51,8 @@ namespace KCDsPiercings
         public NipplePierceSide NippleSides => nippleSides;
 
         public bool HasJewelry => hasJewelry;
+        public int ChainRouteStartIndex => chainRouteStartIndex;
+        public int StimHolesAtSite => stimHolesAtSite;
 
         /// <summary>
         /// Public fields of HediffStage, cached once. See ScaleStage for why this is reflection.
@@ -69,6 +73,8 @@ namespace KCDsPiercings
             Scribe_Values.Look(ref jewelryInstalledTick, "jewelryInstalledTick", -1);
             Scribe_Values.Look(ref chainGroupId, "chainGroupId");
             Scribe_Values.Look(ref chainPrimary, "chainPrimary");
+            Scribe_Values.Look(ref chainRouteStartIndex, "chainRouteStartIndex");
+            Scribe_Values.Look(ref stimHolesAtSite, "stimHolesAtSite", 1);
             Scribe_Values.Look(ref nippleSides, "nippleSides", NipplePierceSide.None);
         }
 
@@ -79,6 +85,10 @@ namespace KCDsPiercings
             jewelryQuality = quality;
             jewelryCount = count;
             hasJewelry = true;
+            chainGroupId = 0;
+            chainPrimary = false;
+            chainRouteStartIndex = 0;
+            stimHolesAtSite = Mathf.Max(1, count);
             jewelryInstalledTick = Find.TickManager?.TicksGame ?? 0;
             if (def?.GetModExtension<JewelryExtension>() is { stretchesPiercingChannel: true })
                 holeStretched = true;
@@ -98,6 +108,13 @@ namespace KCDsPiercings
             chainPrimary = isPrimary;
         }
 
+        public void SetChainRouteHoles(int startIndex, int holesAtSite)
+        {
+            chainRouteStartIndex = Mathf.Max(0, startIndex);
+            stimHolesAtSite = Mathf.Max(1, holesAtSite);
+            InvalidateStage();
+        }
+
         public void MirrorChainJewelryFrom(Hediff_Piercing primary)
         {
             if (primary == null) return;
@@ -113,6 +130,8 @@ namespace KCDsPiercings
         {
             chainGroupId = 0;
             chainPrimary = false;
+            chainRouteStartIndex = 0;
+            stimHolesAtSite = 1;
             jewelryDef = null;
             jewelryStuff = null;
             jewelryCount = 1;
@@ -220,15 +239,15 @@ namespace KCDsPiercings
             get
             {
                 HediffStage declared = base.CurStage;
-                if (!hasJewelry || declared == null)
-                {
-                    return declared;
-                }
+                if (declared == null) return null;
 
                 int index = CurStageIndex;
                 if (scaledStage == null || scaledStageIndex != index)
                 {
-                    scaledStage = ScaleStage(declared);
+                    HediffStage working = hasJewelry
+                        ? ScaleStage(declared)
+                        : PiercingEffectRules.CloneStage(declared);
+                    scaledStage = PiercingEffectRules.ApplyStageRules(this, working, hasJewelry);
                     scaledStageIndex = index;
                 }
 
