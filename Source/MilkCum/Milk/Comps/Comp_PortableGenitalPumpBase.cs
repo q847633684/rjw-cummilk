@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Cumpilation.Gathering;
 using HarmonyLib;
+using MilkCum.Milk.HarmonyPatches;
 using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
 using RimWorld;
@@ -178,55 +179,83 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         if (RjwBondageHelper.IsOtherGenitalChastityBlocking(wearer))
             return;
 
-        if (fluid == null || capacity < BaseProps.minFluid || reservoir < BaseProps.minFluid)
-            return;
-
         float hours = GenTicks.TickRareInterval / (float)GenDate.TicksPerHour;
         float health = Mathf.Clamp(wearer.HealthScale, 0.25f, 1f);
         float scale = Mathf.Clamp(capacity / 25f, 0.35f, 2.5f);
         float want = Mathf.Max(0f, BaseProps.fluidPerHour) * hours * health * scale;
-        float take = Mathf.Min(reservoir, want);
-        if (take <= 0f) return;
 
-        reservoir = Mathf.Max(0f, reservoir - take);
-        OnPumpingTick(wearer, hours, health);
-        AccumulateAndEmit(wearer, fluid, take);
+        if (fluid != null && capacity >= BaseProps.minFluid && reservoir >= BaseProps.minFluid)
+        {
+            float take = Mathf.Min(reservoir, want);
+            if (take > 0f)
+            {
+                reservoir = Mathf.Max(0f, reservoir - take);
+                OnPumpingTick(wearer, hours, health);
+                AccumulateAndEmit(wearer, fluid, take);
+            }
+        }
+
+        if (want > 0f)
+            OnPumpRareTick(wearer, hours, health, want);
     }
 
     /// <summary>本轮确实在抽（已过空吸门槛）时调用；子类可做额外副作用（如 Oscillation 涨精释放）。默认无。</summary>
     protected virtual void OnPumpingTick(Pawn wearer, float hours, float health) { }
 
-    void AccumulateAndEmit(Pawn wearer, SexFluidDef fluid, float gained)
-    {
-        storedFluid += gained;
-        if (!GatheringUtility.TryGetItemStep(fluid, out float fluidPerItem, out ThingDef itemDef))
-            return;
+    /// <summary>泵开着且未被其它贞操挡时，每 Rare 一次；吸阴泵用来抽 Cumflation。</summary>
+    protected virtual void OnPumpRareTick(Pawn wearer, float hours, float health, float pumpWant) { }
 
-        while (storedFluid >= fluidPerItem - 1e-4f)
+    protected void AccumulateAndEmit(Pawn wearer, SexFluidDef fluid, ref float buffer, float gained, Pawn cumProducerStamp = null)
+    {
+        buffer += gained;
+        TryEmitBufferedFluid(wearer, fluid, ref buffer, cumProducerStamp);
+    }
+
+    protected void TryEmitBufferedFluid(Pawn wearer, SexFluidDef fluid, ref float buffer, Pawn cumProducerStamp = null)
+    {
+        if (fluid == null || !GatheringUtility.TryGetItemStep(fluid, out float fluidPerItem, out ThingDef itemDef))
+            return;
+        while (buffer >= fluidPerItem - 1e-4f)
         {
-            storedFluid -= fluidPerItem;
-            if (storedFluid < 0f) storedFluid = 0f;
-            EmitOne(wearer, itemDef);
+            buffer -= fluidPerItem;
+            if (buffer < 0f) buffer = 0f;
+            EmitOne(wearer, itemDef, cumProducerStamp);
         }
     }
 
-    void EmitOne(Pawn wearer, ThingDef itemDef)
+    void AccumulateAndEmit(Pawn wearer, SexFluidDef fluid, float gained)
+        => AccumulateAndEmit(wearer, fluid, ref storedFluid, gained);
+
+    void EmitOne(Pawn wearer, ThingDef itemDef, Pawn cumProducerStamp = null)
     {
         if (itemDef == null) return;
-        Thing thing = ThingMaker.MakeThing(itemDef);
+        Pawn stampProducer = cumProducerStamp ?? wearer;
+        bool setHook = cumProducerStamp != null;
+        if (setHook)
+            CumpilationIntegration.CumProducerForNextSpawn = stampProducer;
+        Thing thing;
+        try
+        {
+            thing = ThingMaker.MakeThing(itemDef);
+        }
+        finally
+        {
+            if (setHook)
+                CumpilationIntegration.CumProducerForNextSpawn = null;
+        }
         thing.stackCount = 1;
         var show = thing.TryGetComp<CompShowProducer>();
-        if (show != null && wearer != null)
+        if (show != null && stampProducer != null)
         {
-            show.producer = wearer;
-            show.producerKind = wearer.kindDef;
+            show.producer = stampProducer;
+            show.producerKind = stampProducer.kindDef;
         }
         var donor = thing.TryGetComp<Comp_DonorSemen>();
-        if (donor != null && wearer != null)
+        if (donor != null && stampProducer != null)
         {
-            donor.donor = wearer;
-            donor.donorKind = wearer.kindDef;
-            donor.vitality = Mathf.Clamp(wearer.health?.summaryHealth?.SummaryHealthPercent ?? 0.85f, 0.45f, 1f);
+            donor.donor = stampProducer;
+            donor.donorKind = stampProducer.kindDef;
+            donor.vitality = Mathf.Clamp(stampProducer.health?.summaryHealth?.SummaryHealthPercent ?? 0.85f, 0.45f, 1f);
             donor.filledAtTick = Find.TickManager?.TicksGame ?? -1;
         }
         if (PortablePumpBedDrainHelper.TryRouteFromBed(wearer, thing))
