@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <KCD_AlreadyWearsUniqueJewelry>{PAWN} 已佩戴 {JEWELRY}，只能装一件。手术中止，饰品留在一旁。</KCD_AlreadyWearsUniqueJewelry>
+
+  <KCD_InstallAsPiercing>安装为穿孔饰品</KCD_InstallAsPiercing>
+  <KCD_InstallAsPiercingDesc>下令手术装上 {JEWELRY}。\n\n手术只接受同类型、品质不低于此件的饰品；材质不限。</KCD_InstallAsPiercingDesc>
+  <KCD_NoEligiblePawns>此地无人能接受</KCD_NoEligiblePawns>
+  <KCD_AlreadyWearsThisJewelry>已在佩戴</KCD_AlreadyWearsThisJewelry>
+  <KCD_NoSiteAcceptsJewelry>没有空位可装此饰品</KCD_NoSiteAcceptsJewelry>
+
+  <KCD_BodyModSuppressionExplanation>身体改造</KCD_BodyModSuppressionExplanation>
+  <KCD_BodyModSuppressionCapped>上限 {0}</KCD_BodyModSuppressionCapped>
+
+  <KCD_PiercingMoodPooled>因共有 {COUNT} 处穿孔，情绪效果削弱至 {PERCENT}。</KCD_PiercingMoodPooled>
+</LanguageData>

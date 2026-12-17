@@ -28,7 +28,7 @@
 			<bodyPartGroups>
 				<li>Waist</li>
 			</bodyPartGroups>
-			<wornGraphicPath>Items/Legbinder/Legbinder</wornGraphicPath>
+			<wornGraphicPath>Items/Legbinder/Legbinder_Female</wornGraphicPath>
 			<layers>
 				<li>LegsOuterBondage</li>
 			</layers>

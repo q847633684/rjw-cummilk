@@ -20,7 +20,7 @@
 			<bodyPartGroups>
 				<li>Legs</li>
 			</bodyPartGroups>
-			<wornGraphicPath>Items/ChastityBelt/Chastity_Belt</wornGraphicPath>
+			<wornGraphicPath>Items/ChastityBelt/Chastity_Belt_Female</wornGraphicPath>
 			<layers>
         <li>MilkCum_Underwear_bottom</li>
 			</layers>

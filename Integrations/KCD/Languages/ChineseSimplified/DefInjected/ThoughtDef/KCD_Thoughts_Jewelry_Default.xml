@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <KCD_Thought_Jewelry_Dangle.stages.0.label>戴着坠饰</KCD_Thought_Jewelry_Dangle.stages.0.label>
+  <KCD_Thought_Jewelry_Dangle.stages.0.description>我一转头它就晃，总发现有人在看。</KCD_Thought_Jewelry_Dangle.stages.0.description>
+  <KCD_Thought_Jewelry_Dangle.stages.1.label>挂满坠饰</KCD_Thought_Jewelry_Dangle.stages.1.label>
+  <KCD_Thought_Jewelry_Dangle.stages.1.description>我一动它跟着动。不管在做什么，别人先看到的总是这个。</KCD_Thought_Jewelry_Dangle.stages.1.description>
+  <KCD_Thought_Jewelry_Dangle.stages.2.label>坠饰环身</KCD_Thought_Jewelry_Dangle.stages.2.label>
+  <KCD_Thought_Jewelry_Dangle.stages.2.description>每走一步都叮当摇晃，像件摆设——我成了观赏物。</KCD_Thought_Jewelry_Dangle.stages.2.description>
+
+  <KCD_Thought_Jewelry_Bell.stages.0.label>戴着铃铛</KCD_Thought_Jewelry_Bell.stages.0.label>
+  <KCD_Thought_Jewelry_Bell.stages.0.description>一动就响。我开始尽量少动。</KCD_Thought_Jewelry_Bell.stages.0.description>
+  <KCD_Thought_Jewelry_Bell.stages.1.label>铃声加身</KCD_Thought_Jewelry_Bell.stages.1.label>
+  <KCD_Thought_Jewelry_Bell.stages.1.description>他们先听见我，才看见我。我没法按自己的方式进房间。</KCD_Thought_Jewelry_Bell.stages.1.description>
+  <KCD_Thought_Jewelry_Bell.stages.2.label>牲畜般响铃</KCD_Thought_Jewelry_Bell.stages.2.label>
+  <KCD_Thought_Jewelry_Bell.stages.2.description>喘气都叮当响。不必盯着我，他们只听声音就知道我在哪。</KCD_Thought_Jewelry_Bell.stages.2.description>
+
+  <KCD_Thought_Jewelry_Weighted.stages.0.label>戴着重物</KCD_Thought_Jewelry_Weighted.stages.0.label>
+  <KCD_Thought_Jewelry_Weighted.stages.0.description>一直在拽。不算剧痛，但从未停止，我也没法装作感觉不到。</KCD_Thought_Jewelry_Weighted.stages.0.description>
+  <KCD_Thought_Jewelry_Weighted.stages.1.label>负重牵扯</KCD_Thought_Jewelry_Weighted.stages.1.label>
+  <KCD_Thought_Jewelry_Weighted.stages.1.description>什么都往下坠。就算想别的事，也感觉得到每一处坠重。</KCD_Thought_Jewelry_Weighted.stages.1.description>
+  <KCD_Thought_Jewelry_Weighted.stages.2.label>处处坠重</KCD_Thought_Jewelry_Weighted.stages.2.label>
+  <KCD_Thought_Jewelry_Weighted.stages.2.description>凡是挂了东西的地方都隐隐作痛。我不再叫它痛，只当作自己的常态。</KCD_Thought_Jewelry_Weighted.stages.2.description>
+
+  <KCD_Thought_Jewelry_Leash.stages.0.label>装上牵引环</KCD_Thought_Jewelry_Leash.stages.0.label>
+  <KCD_Thought_Jewelry_Leash.stages.0.description>这重量不像首饰，够让人牵拉着走。</KCD_Thought_Jewelry_Leash.stages.0.description>
+
+  <KCD_Thought_Jewelry_Chain.stages.0.label>细链贴身</KCD_Thought_Jewelry_Chain.stages.0.label>
+  <KCD_Thought_Jewelry_Chain.stages.0.description>细金属贴在皮肤上。不得不承认，挺好看。</KCD_Thought_Jewelry_Chain.stages.0.description>
+  <KCD_Thought_Jewelry_Chain.stages.1.label>链饰满身</KCD_Thought_Jewelry_Chain.stages.1.label>
+  <KCD_Thought_Jewelry_Chain.stages.1.description>一动就折光。不全是我想这么招摇，但也不讨厌。</KCD_Thought_Jewelry_Chain.stages.1.description>
+  <KCD_Thought_Jewelry_Chain.stages.2.label>锁链束身</KCD_Thought_Jewelry_Chain.stages.2.label>
+  <KCD_Thought_Jewelry_Chain.stages.2.description>多到不再是零星饰品。这不是首饰了，是穿在身上的束具。</KCD_Thought_Jewelry_Chain.stages.2.description>
+
+  <KCD_Thought_Jewelry_Wand.stages.0.label>体内探棒</KCD_Thought_Jewelry_Wand.stages.0.label>
+  <KCD_Thought_Jewelry_Wand.stages.0.description>我动它就动。大约每小时都会走神一次。</KCD_Thought_Jewelry_Wand.stages.0.description>
+  <KCD_Thought_Jewelry_Wand.stages.1.label>欲求不断</KCD_Thought_Jewelry_Wand.stages.1.label>
+  <KCD_Thought_Jewelry_Wand.stages.1.description>它们不肯放过我。念头没完没了，也过不去。</KCD_Thought_Jewelry_Wand.stages.1.description>
+  <KCD_Thought_Jewelry_Wand.stages.2.label>绷得发紧</KCD_Thought_Jewelry_Wand.stages.2.label>
+  <KCD_Thought_Jewelry_Wand.stages.2.description>整天轮番刺激，却哪儿也去不了。没法正常说话，连工具都握不稳。</KCD_Thought_Jewelry_Wand.stages.2.description>
+
+  <KCD_Thought_Jewelry_Plug.stages.0.label>戴着扩孔塞</KCD_Thought_Jewelry_Plug.stages.0.label>
+  <KCD_Thought_Jewelry_Plug.stages.0.description>被撑得比它愿意的更开。不再只是疼，而是既定事实。</KCD_Thought_Jewelry_Plug.stages.0.description>
+  <KCD_Thought_Jewelry_Plug.stages.1.label>被撑开着</KCD_Thought_Jewelry_Plug.stages.1.label>
+  <KCD_Thought_Jewelry_Plug.stages.1.description>尺码一再去大。随时都能感到被撑开多少。</KCD_Thought_Jewelry_Plug.stages.1.description>
+  <KCD_Thought_Jewelry_Plug.stages.2.label>被迫常开</KCD_Thought_Jewelry_Plug.stages.2.label>
+  <KCD_Thought_Jewelry_Plug.stages.2.description>已经不会自己合拢。不管当初为何撑大，我算是被迫准备好了。</KCD_Thought_Jewelry_Plug.stages.2.description>
+</LanguageData>

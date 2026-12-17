@@ -30,7 +30,7 @@
 				<li>LeftHand</li>
 				<li>RightHand</li>
 			</bodyPartGroups>
-			<wornGraphicPath>Items/Armbinder/Armbinder</wornGraphicPath>
+			<wornGraphicPath>Items/Armbinder/Armbinder_Normal</wornGraphicPath>
 			<layers>
 				<li>ArmsOuterBondage</li>
 			</layers>
