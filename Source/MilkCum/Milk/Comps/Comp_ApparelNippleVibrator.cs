@@ -47,7 +47,7 @@ public class Comp_ApparelNippleVibrator : ThingComp
             }
         }
 
-        if (pawn.IsHashIntervalTick(360) && lact.SuckStimulusLevel > 0.08f && pawn.Map != null)
+        if (parent.IsHashIntervalTick(500) && lact.SuckStimulusLevel > 0.08f && pawn.Map != null)
             NippleVibratorVisualHelper.MaybeSpawnReactionFleck(pawn);
     }
 }

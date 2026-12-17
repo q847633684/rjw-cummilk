@@ -285,6 +285,7 @@
         <label>nipple vibrators</label>
         <description>Small vibrating pads on both nipples. Light stimulation raises let-down reflex while worn; you may see a subtle reaction. Does not change milk yield or pool capacity.</description>
         <techLevel>Industrial</techLevel>
+        <tickerType>Rare</tickerType>
         <graphicData>
             <texPath>Things/Item/Apparel/MilkCum_NippleVibrator</texPath>
             <graphicClass>Graphic_Single</graphicClass>

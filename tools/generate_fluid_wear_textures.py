@@ -1,4 +1,4 @@
-"""Generate worn body overlays: nursing pads, absorbent briefs (dry/wet), nipple rings."""
+"""Generate worn body overlays: nursing pads, absorbent briefs (dry/wet), nipple rings, latex semen belt."""
 from __future__ import annotations
 
 import os
@@ -8,6 +8,8 @@ from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1] / "Textures"
 SIZE = 512
+BODIES = ("Female", "Thin", "Male", "Fat", "Hulk")
+BODY_SCALE = {"Female": 1.0, "Thin": 0.98, "Male": 0.96, "Fat": 1.06, "Hulk": 1.12}
 
 
 def blank() -> Image.Image:
@@ -294,6 +296,78 @@ def draw_item_icon(kind: str) -> Image.Image:
     return img
 
 
+def draw_bottle(d: ImageDraw.ImageDraw, ox: int, top: int, h: int, level: int, scale: float) -> None:
+    w = int(26 * scale)
+    bot = top + h
+    d.rounded_rectangle([ox - w, top, ox + w, bot], radius=8, fill=(235, 238, 245, 220), outline=(110, 118, 132, 240), width=3)
+    d.rectangle([ox - w + 4, top + 6, ox + w - 4, top + 14], fill=(178, 52, 58, 230))
+    cap_h = h - 12
+    fill_h = int(cap_h * (level / 6.0))
+    if fill_h > 2:
+        d.rectangle([ox - w + 5, bot - 6 - fill_h, ox + w - 5, bot - 6], fill=(248, 250, 255, 215))
+        d.line([(ox - w + 7, bot - 8 - fill_h), (ox + w - 7, bot - 8 - int(fill_h * 0.7))], fill=(255, 255, 255, 90), width=2)
+    d.line([(ox - 4, top - 8), (ox + 4, top - 8)], fill=(140, 148, 160, 220), width=4)
+
+
+def draw_latex_semen_belt_south(scale: float) -> Image.Image:
+    img = blank()
+    d = ImageDraw.Draw(img)
+    cx, cy = 256, 332
+    cup = (210, 212, 220, 155)
+    fluid_col = (245, 242, 238, 225)
+    d.line([(cx - int(70 * scale), cy - int(8 * scale)), (cx + int(70 * scale), cy - int(8 * scale))],
+           fill=(70, 74, 84, 210), width=int(6 * scale))
+    d.rounded_rectangle([cx - int(38 * scale), cy - int(6 * scale), cx + int(38 * scale), cy + int(18 * scale)],
+                        radius=8, fill=(52, 56, 64, 200), outline=(96, 102, 112, 230), width=3)
+    d.ellipse([cx - int(22 * scale), cy + int(6 * scale), cx + int(22 * scale), cy + int(34 * scale)],
+              fill=cup, outline=(140, 148, 158, 230), width=3)
+    d.ellipse([cx - int(12 * scale), cy + int(14 * scale), cx + int(12 * scale), cy + int(26 * scale)],
+              fill=(40, 42, 48, 80))
+    bx = cx + int(48 * scale)
+    draw_bottle(d, bx, cy - int(10 * scale), int(52 * scale), 4, scale)
+    d.line([(cx + int(18 * scale), cy + int(18 * scale)), (bx - int(20 * scale), cy + int(8 * scale))],
+           fill=(175, 182, 195, 200), width=int(5 * scale))
+    d.rounded_rectangle([cx - int(52 * scale), cy - int(32 * scale), cx - int(26 * scale), cy - int(8 * scale)],
+                        radius=5, fill=(92, 98, 108, 220), outline=(62, 66, 74, 240), width=2)
+    d.rectangle([cx - int(50 * scale), cy - int(22 * scale), cx - int(28 * scale), cy - int(14 * scale)],
+                fill=fluid_col)
+    return img.filter(ImageFilter.GaussianBlur(radius=0.35))
+
+
+def draw_latex_semen_belt_east(scale: float) -> Image.Image:
+    img = blank()
+    d = ImageDraw.Draw(img)
+    cx, cy = 270, 328
+    cup = (210, 212, 220, 155)
+    d.pieslice([cx - int(10 * scale), cy + int(2 * scale), cx + int(34 * scale), cy + int(38 * scale)],
+               90, 270, fill=cup, outline=(130, 138, 148, 230), width=3)
+    d.pieslice([cx + int(6 * scale), cy + int(12 * scale), cx + int(26 * scale), cy + int(30 * scale)],
+               90, 270, fill=(48, 50, 56, 90))
+    draw_bottle(d, cx - int(28 * scale), cy - int(6 * scale), int(48 * scale), 3, scale)
+    d.line([(cx, cy + int(16 * scale)), (cx - int(18 * scale), cy + int(6 * scale))], fill=(170, 178, 190, 200), width=4)
+    return img
+
+
+def draw_latex_semen_belt_north(scale: float) -> Image.Image:
+    img = blank()
+    d = ImageDraw.Draw(img)
+    cx, cy = 256, 310
+    d.line([(cx - int(50 * scale), cy), (cx + int(50 * scale), cy)], fill=(74, 78, 88, 200), width=int(5 * scale))
+    d.ellipse([cx - int(16 * scale), cy + int(4 * scale), cx + int(16 * scale), cy + int(20 * scale)],
+              fill=(200, 205, 215, 180), outline=(110, 118, 128, 220), width=2)
+    return img
+
+
+def gen_latex_semen_belt() -> None:
+    base_dir = "Things/Pawn/Humanlike/Apparel/Latex/LatexSemenBelt/LatexSemenBelt"
+    for body in BODIES:
+        sc = BODY_SCALE[body]
+        prefix = f"{base_dir}_{body}"
+        save(draw_latex_semen_belt_south(sc), f"{prefix}_south.png")
+        save(draw_latex_semen_belt_east(sc), f"{prefix}_east.png")
+        save(draw_latex_semen_belt_north(sc), f"{prefix}_north.png")
+
+
 def gen_jewelry() -> None:
     for name, draw_s, draw_e, draw_n in (
         ("NippleBarbell", draw_nipple_barbell_south, draw_nipple_barbell_east, draw_nipple_barbell_north),
@@ -320,6 +394,7 @@ def main() -> None:
     gen_briefs()
     gen_rings()
     gen_jewelry()
+    gen_latex_semen_belt()
     print("wrote textures under", ROOT)
 
 
