@@ -98,6 +98,7 @@ public static class EmTransientCache
         _bodyFluidPulse.Clear();
         _fmThrustBeat.Clear();
         PortablePumpDrawSync.ClearTransientCaches();
+        OnaholeCompat.ClearTransientCaches();
     }
 
     /// <summary>按「记录 tick」清理：now - value &gt;= maxAge 则删；now &lt; value 视为回退亦删。</summary>

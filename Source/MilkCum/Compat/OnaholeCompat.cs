@@ -30,9 +30,20 @@ public static class OnaholeCompat
     static PropertyInfo _milkingBedProperty;
     static readonly object[] _bedPumpMilkArgs = new object[2];
     static readonly Dictionary<int, PumpPauseState> PauseByPawnId = new();
+    static readonly List<string> OnaholeModPackageIds = new() { "rjw.onahole", "rim.job.world.onahole" };
+    static bool? _installed;
 
-    public static bool Installed =>
-        ModLister.AnyFromListActive(new List<string> { "rjw.onahole", "rim.job.world.onahole" });
+    public static bool Installed
+    {
+        get
+        {
+            if (!_installed.HasValue)
+                _installed = ModLister.AnyFromListActive(OnaholeModPackageIds);
+            return _installed.Value;
+        }
+    }
+
+    public static void ClearTransientCaches() => PauseByPawnId.Clear();
 
     public static void ApplyPatches(Harmony harmony)
     {

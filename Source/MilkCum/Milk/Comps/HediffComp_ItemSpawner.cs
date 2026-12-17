@@ -26,6 +26,12 @@ public class HediffComp_ItemSpawner : HediffComp
         SpawnItemIfReady();
     }
 
+    public override void CompExposeData()
+    {
+        base.CompExposeData();
+        Scribe_Values.Look(ref spawningTicker, "spawningTicker", 0);
+    }
+
     void SpawnItemIfReady()
     {
         if (spawningTicker < Props.DaysForItemSpawning * GenDate.TicksPerDay)
