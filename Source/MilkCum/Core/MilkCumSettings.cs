@@ -236,8 +236,6 @@ internal partial class MilkCumSettings : ModSettings
     public static bool Cumpilation_EnableOscillationMechanicsForAnimals { get => Cumpilation.Settings.EnableOscillationMechanicsForAnimals; set => Cumpilation.Settings.EnableOscillationMechanicsForAnimals = value; }
     public static bool Cumpilation_EnableDebugLogging { get => Cumpilation.Settings.EnableCumpilationDebugLogging; set => Cumpilation.Settings.EnableCumpilationDebugLogging = value; }
     public static bool CumpilationLeak_EnableFilthGeneration { get => Cumpilation.Leaking.Settings.EnableFilthGeneration; set => Cumpilation.Leaking.Settings.EnableFilthGeneration = value; }
-    public static bool CumpilationLeak_EnableAutoDeflateClean { get => Cumpilation.Leaking.Settings.EnableAutoDeflateClean; set => Cumpilation.Leaking.Settings.EnableAutoDeflateClean = value; }
-    public static bool CumpilationLeak_EnableAutoDeflateDirty { get => Cumpilation.Leaking.Settings.EnableAutoDeflateDirty; set => Cumpilation.Leaking.Settings.EnableAutoDeflateDirty = value; }
     public static bool CumpilationLeak_EnablePrivacy { get => Cumpilation.Leaking.Settings.EnablePrivacy; set => Cumpilation.Leaking.Settings.EnablePrivacy = value; }
     public static float CumpilationLeak_AutoDeflateMinSeverity { get => Cumpilation.Leaking.Settings.AutoDeflateMinSeverity; set => Cumpilation.Leaking.Settings.AutoDeflateMinSeverity = value; }
     public static float CumpilationLeak_AutoDeflateMaxDistance { get => Cumpilation.Leaking.Settings.AutoDeflateMaxDistance; set => Cumpilation.Leaking.Settings.AutoDeflateMaxDistance = value; }
@@ -368,8 +366,6 @@ internal partial class MilkCumSettings : ModSettings
         Scribe_Values.Look(ref Cumpilation.Settings.EnableOscillationMechanicsForAnimals, "Cumpilation.EnableOscillationMechanicsForAnimals", false);
         Scribe_Values.Look(ref Cumpilation.Settings.EnableCumpilationDebugLogging, "Cumpilation.EnableDebugLogging", false);
         Scribe_Values.Look(ref Cumpilation.Leaking.Settings.EnableFilthGeneration, "CumpilationLeak.EnableFilthGeneration", true);
-        Scribe_Values.Look(ref Cumpilation.Leaking.Settings.EnableAutoDeflateClean, "CumpilationLeak.EnableAutoDeflateClean", false);
-        Scribe_Values.Look(ref Cumpilation.Leaking.Settings.EnableAutoDeflateDirty, "CumpilationLeak.EnableAutoDeflateDirty", false);
         Scribe_Values.Look(ref Cumpilation.Leaking.Settings.EnablePrivacy, "CumpilationLeak.EnablePrivacy", true);
         Scribe_Values.Look(ref Cumpilation.Leaking.Settings.AutoDeflateMinSeverity, "CumpilationLeak.AutoDeflateMinSeverity", 0.4f);
         Scribe_Values.Look(ref Cumpilation.Leaking.Settings.AutoDeflateMaxDistance, "CumpilationLeak.AutoDeflateMaxDistance", 100f);
@@ -511,8 +507,6 @@ internal partial class MilkCumSettings : ModSettings
         Cumpilation_EnableOscillationMechanics = false;
         Cumpilation_EnableOscillationMechanicsForAnimals = false;
         CumpilationLeak_EnableFilthGeneration = true;
-        CumpilationLeak_EnableAutoDeflateClean = false;
-        CumpilationLeak_EnableAutoDeflateDirty = false;
         CumpilationLeak_AutoDeflateMinSeverity = 0.4f;
         CumpilationLeak_AutoDeflateMaxDistance = 100f;
         CumpilationLeak_LeakMult = 5.0f;

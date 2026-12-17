@@ -3,16 +3,13 @@ using Verse;
 namespace Cumpilation.Leaking;
 
 /// <summary>
-/// 必须是字段。Fluids 的 CumpilationSettingsOverride 直接写这些字段。
+/// 必须是字段。Fluids 的 CumpilationSettingsOverride 直接写剩余字段。
 /// EnableAutoDeflateToggle / EnableCumSealToggle 是原版 Cumpilation 字段名，本模组没有对应玩法，仅供对方赋值。
+/// 自动泄精路径（桶→净所→随地）无开关，见 JobGiver_Deflate。
 /// </summary>
 public class Settings : ModSettings
 {
     public static bool EnableFilthGeneration = true;
-    /// <summary>Fluids CumpilationSettingsOverride 会写此字段；本模可选自动泄入精液桶。</summary>
-    public static bool EnableAutoDeflateBucket = false;
-    public static bool EnableAutoDeflateClean = false;
-    public static bool EnableAutoDeflateDirty = false;
     public static bool EnablePrivacy = true;
     public static float AutoDeflateMinSeverity = 0.4f;
     public static float AutoDeflateMaxDistance = 100f;

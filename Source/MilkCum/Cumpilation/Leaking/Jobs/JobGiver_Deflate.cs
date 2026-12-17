@@ -15,11 +15,11 @@ public class JobGiver_Deflate : ThinkNode_JobGiver
     {
         if (pawn.TryGetComp(out Comp_SealCum comp) && !comp.CanStartDeflateJob())
             return null;
-        if (Settings.EnableAutoDeflateBucket && TryFindBucketFor(pawn, out Thing bucket))
+        if (TryFindBucketFor(pawn, out Thing bucket))
             return JobMaker.MakeJob(DefOfs.DeflateBucket, bucket);
-        if (Settings.EnableAutoDeflateClean && TryFindCleanFor(pawn, out Thing clean))
+        if (TryFindCleanFor(pawn, out Thing clean))
             return JobMaker.MakeJob(DefOfs.DeflateClean, clean);
-        if (Settings.EnableAutoDeflateDirty && TryFindDirtyFor(pawn, out IntVec3 cell))
+        if (TryFindDirtyFor(pawn, out IntVec3 cell))
             return JobMaker.MakeJob(DefOfs.DeflateDirty, cell);
         return null;
     }

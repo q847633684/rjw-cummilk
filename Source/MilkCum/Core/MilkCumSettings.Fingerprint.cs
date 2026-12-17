@@ -150,8 +150,6 @@ internal partial class MilkCumSettings
         B(Cumpilation_EnableOscillationMechanics);
         B(Cumpilation_EnableOscillationMechanicsForAnimals);
         B(CumpilationLeak_EnableFilthGeneration);
-        B(CumpilationLeak_EnableAutoDeflateClean);
-        B(CumpilationLeak_EnableAutoDeflateDirty);
         F(CumpilationLeak_AutoDeflateMinSeverity);
         F(CumpilationLeak_AutoDeflateMaxDistance);
         F(CumpilationLeak_LeakMult);
