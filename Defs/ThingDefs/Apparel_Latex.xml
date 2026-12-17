@@ -24,6 +24,9 @@
             <researchPrerequisite>MilkCum_Research_MilkingStation</researchPrerequisite>
             <recipeUsers><li>ElectricTailoringBench</li></recipeUsers>
         </recipeMaker>
+        <thingCategories>
+            <li>MilkCum_Latex</li>
+        </thingCategories>
         <equippedStatOffsets>
             <MoveSpeed>-0.04</MoveSpeed>
             <Insulation_Heat>0.12</Insulation_Heat>
@@ -341,6 +344,9 @@
             <researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
             <recipeUsers><li>ElectricTailoringBench</li><li>TableMachining</li></recipeUsers>
         </recipeMaker>
+        <thingCategories>
+            <li>MilkCum_PumpsPlugs</li>
+        </thingCategories>
         <apparel>
             <countsAsClothingForNudity>false</countsAsClothingForNudity>
             <bodyPartGroups><li>GenitalsBPG</li><li>Legs</li></bodyPartGroups>

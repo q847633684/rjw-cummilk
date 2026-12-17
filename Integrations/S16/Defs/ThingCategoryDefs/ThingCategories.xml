@@ -31,12 +31,6 @@
     </ThingCategoryDef>
 
     <ThingCategoryDef>
-        <defName>S16_Piercing</defName>
-        <label>Piercing</label>
-        <parent>S16_Apparel</parent>
-    </ThingCategoryDef>
-
-    <ThingCategoryDef>
         <defName>S16_Dress</defName>
         <label>Dresses</label>
         <parent>S16_Apparel</parent>
@@ -51,12 +45,6 @@
     <ThingCategoryDef>
         <defName>S16_Top</defName>
         <label>Tops</label>
-        <parent>S16_Apparel</parent>
-    </ThingCategoryDef>
-
-    <ThingCategoryDef>
-        <defName>S16_Stickers</defName>
-        <label>Stickers</label>
         <parent>S16_Apparel</parent>
     </ThingCategoryDef>
 

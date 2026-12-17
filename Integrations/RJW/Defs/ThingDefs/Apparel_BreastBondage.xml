@@ -39,6 +39,9 @@
 				<Crafting>6</Crafting>
 			</skillRequirements>
 		</recipeMaker>
+		<thingCategories>
+			<li>MilkCum_PumpsPlugs</li>
+		</thingCategories>
 		<apparel>
 			<bodyPartGroups>
 				<li>Torso</li>
@@ -106,6 +109,9 @@
 				<Crafting>6</Crafting>
 			</skillRequirements>
 		</recipeMaker>
+		<thingCategories>
+			<li>MilkCum_PumpsPlugs</li>
+		</thingCategories>
 		<apparel>
 			<bodyPartGroups>
 				<li>GenitalsBPG</li>
@@ -174,6 +180,9 @@
 				<Crafting>6</Crafting>
 			</skillRequirements>
 		</recipeMaker>
+		<thingCategories>
+			<li>MilkCum_PumpsPlugs</li>
+		</thingCategories>
 		<apparel>
 			<bodyPartGroups>
 				<li>GenitalsBPG</li>

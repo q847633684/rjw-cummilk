@@ -18,7 +18,7 @@
 	  <DeteriorationRate>1</DeteriorationRate>
     </statBases>
     <thingCategories>
-      <li>S16_Piercing</li>
+      <li>MilkCum_Nipple</li>
     </thingCategories>
     <equippedStatOffsets>
       <SexSatisfaction>0.1</SexSatisfaction>
@@ -99,7 +99,7 @@
       <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">0.02</SlaveSuppressionOffset>
     </equippedStatOffsets>
     <thingCategories>
-      <li>S16_Piercing</li>
+      <li>MilkCum_Nipple</li>
     </thingCategories>
     <apparel>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
@@ -164,7 +164,7 @@
       <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">0.02</SlaveSuppressionOffset>
     </equippedStatOffsets>
     <thingCategories>
-      <li>S16_Piercing</li>
+      <li>MilkCum_Nipple</li>
     </thingCategories>
     <apparel>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
@@ -229,7 +229,7 @@
       <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">0.02</SlaveSuppressionOffset>
     </equippedStatOffsets>
     <thingCategories>
-      <li>S16_Piercing</li>
+      <li>MilkCum_Nipple</li>
     </thingCategories>
     <apparel>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>

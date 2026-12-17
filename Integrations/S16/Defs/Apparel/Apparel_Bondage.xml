@@ -91,7 +91,7 @@
 	  <StuffEffectMultiplierArmor>0.2</StuffEffectMultiplierArmor>
     </statBases>
     <thingCategories>
-      <li>S16_Bondage</li>
+      <li>Bondage</li>
     </thingCategories>
     <equippedStatOffsets>
       <SexSatisfaction>0.2</SexSatisfaction>
