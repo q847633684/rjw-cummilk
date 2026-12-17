@@ -35,7 +35,6 @@
 
     <ThingDef Name="MilkCum_LatexSealBase" ParentName="MilkCum_LatexApparelBase" Abstract="True">
         <comps>
-            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexThickness"/>
             <li Class="MilkCum.Milk.Comps.CompProperties_ApparelFluidSeal">
                 <divertFrac>0.88</divertFrac>
             </li>
@@ -156,7 +155,7 @@
                     <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexCatsuitOpenBoth/LatexCatsuitOpenBoth</wornGraphicPath>
         </apparel>
     </ThingDef>
-    <ThingDef ParentName="MilkCum_LatexSealBase">
+    <ThingDef ParentName="MilkCum_LatexApparelBase">
         <defName>MilkCum_LatexCatsuit_ZipPorts</defName>
         <label>latex catsuit (zip &amp; pump ports)</label>
         <description>Sealed full suit, front zipper, chest and crotch ports for pumps and lines.</description>
@@ -172,7 +171,7 @@
         </comps>
     </ThingDef>
 
-    <ThingDef ParentName="MilkCum_LatexSealBase">
+    <ThingDef ParentName="MilkCum_LatexApparelBase">
         <defName>MilkCum_LatexTights_Full</defName>
         <label>latex tights (full)</label>
         <description>High waist tights, sealed legs.</description>
@@ -286,7 +285,7 @@
         <apparel><bodyPartGroups><li>Legs</li></bodyPartGroups><layers><li>Middle</li></layers>            <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Latex/LatexStockings/LatexStockings</wornGraphicPath>
         </apparel>
     </ThingDef>
-    <ThingDef ParentName="MilkCum_LatexSealBase">
+    <ThingDef ParentName="MilkCum_LatexApparelBase">
         <defName>MilkCum_LatexHood_Full</defName>
         <label>latex hood (full)</label>
         <description>Enclosed hood; warm and slightly muffled.</description>
@@ -306,7 +305,7 @@
         </apparel>
         <costList><Synthread>10</Synthread><Steel>5</Steel></costList>
     </ThingDef>
-    <ThingDef ParentName="MilkCum_LatexSealBase">
+    <ThingDef ParentName="MilkCum_LatexApparelBase">
         <defName>MilkCum_LatexCorset</defName>
         <label>latex corset</label>
         <description>Cinched waist, sealed torso, helps letdown only.</description>
