@@ -22,7 +22,21 @@ public class Comp_ApparelSealCum : ThingComp
 
     public override void Notify_Equipped(Pawn pawn)
     {
-        pawn.health.AddHediff(DefOfs.Cumpilation_Sealed, pawn.GetGenitalsPart());
+        BodyPartRecord part = TryGetVaginaBodyPart(pawn);
+        if (part == null) return;
+        if (pawn.health.hediffSet.GetFirstHediffOfDef(DefOfs.Cumpilation_Sealed) != null) return;
+        pawn.health.AddHediff(DefOfs.Cumpilation_Sealed, part);
+    }
+
+    static BodyPartRecord TryGetVaginaBodyPart(Pawn pawn)
+    {
+        if (pawn == null) return null;
+        foreach (Hediff h in Genital_Helper.get_AllPartsHediffList(pawn))
+        {
+            if (Genital_Helper.is_vagina(h) && h.Part != null)
+                return h.Part;
+        }
+        return null;
     }
     public override void Notify_Unequipped(Pawn pawn)
     {

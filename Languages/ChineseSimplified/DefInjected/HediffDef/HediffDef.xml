@@ -90,8 +90,9 @@
   <Cumpilation_Hediff_SquirtFluids.labelNoun>爱液</Cumpilation_Hediff_SquirtFluids.labelNoun>
   <Cumpilation_Hediff_SquirtFluids.description>爱液溅射。</Cumpilation_Hediff_SquirtFluids.description>
 
-  <!-- Cumpilation_Sealed 精液封堵 -->
-  <Cumpilation_Sealed.label>精液封堵</Cumpilation_Sealed.label>
+  <!-- Cumpilation_Sealed 阴道塞住（健康页挂阴道部位，与肛门 Plugged 分开） -->
+  <Cumpilation_Sealed.label>阴道塞住</Cumpilation_Sealed.label>
+  <Cumpilation_Sealed.description>阴道被塞子或密封件堵死，精液无法外泄，也不能主动泄精。</Cumpilation_Sealed.description>
 
   <!-- Deflating 泄精中 -->
   <Deflating.label>泄精中</Deflating.label>

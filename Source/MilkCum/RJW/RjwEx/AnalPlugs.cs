@@ -25,6 +25,13 @@ public static class PluggedHediffUtil
     /// <summary>BUG-07：Holokey Def 缓存（原 ThingDef.Named 在缺 Def 时直接抛异常）。</summary>
     public static ThingDef HolokeyDef
         => _holokey ??= DefDatabase<ThingDef>.GetNamedSilentFail("Holokey");
+
+    /// <summary>肛塞 hediff 在肛门部位；佩戴时不能使用 DBH 如厕 Job。</summary>
+    public static bool BlocksToilet(Pawn pawn)
+    {
+        HediffDef plugged = Def;
+        return plugged != null && pawn?.health?.hediffSet?.HasHediff(plugged) == true;
+    }
 }
 
 public class anal_plug_soul : bondage_gear_soul

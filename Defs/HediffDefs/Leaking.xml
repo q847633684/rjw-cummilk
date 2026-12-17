@@ -3,16 +3,11 @@
 
     <HediffDef>
         <defName>Cumpilation_Sealed</defName>
-        <label>cum seal</label>
-        <description>Fluids are sealed inside this pawn's body; leaking and deflation are prevented while the seal holds.</description>
+        <label>vagina sealed</label>
+        <description>The vagina is plugged; internal fluids cannot leak out and voluntary deflation is blocked while this holds.</description>
         <scenarioCanAdd>false</scenarioCanAdd>
         <isBad>false</isBad>
         <tendable>false</tendable>
-        <stages>
-            <li>
-                <becomeVisible>false</becomeVisible>
-            </li>
-        </stages>
     </HediffDef>
 
     <HediffDef>
