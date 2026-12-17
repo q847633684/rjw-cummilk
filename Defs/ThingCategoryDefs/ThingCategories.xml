@@ -23,4 +23,10 @@
         <label>nipple jewelry</label>
         <parent>Apparel</parent>
     </ThingCategoryDef>
+
+    <ThingCategoryDef>
+        <defName>MilkCum_Vibrators</defName>
+        <label>vibrators</label>
+        <parent>Apparel</parent>
+    </ThingCategoryDef>
 </Defs>
