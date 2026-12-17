@@ -24,6 +24,11 @@ public static class OnaholeCompat
     static MethodInfo _isOnahole;
     static MethodInfo _milkingDoEffects;
     static MethodInfo _bedPumpMilk;
+    static FieldInfo _hediffParentField;
+    static PropertyInfo _milkingPropsProperty;
+    static FieldInfo _milkingMilkPerTickField;
+    static PropertyInfo _milkingBedProperty;
+    static readonly object[] _bedPumpMilkArgs = new object[2];
     static readonly Dictionary<int, PumpPauseState> PauseByPawnId = new();
 
     public static bool Installed =>
@@ -66,6 +71,14 @@ public static class OnaholeCompat
                 : null;
             if (_milkingDoEffects != null)
             {
+                _hediffParentField = AccessTools.Field(typeof(HediffComp), "parent");
+                _milkingPropsProperty = AccessTools.Property(hediffMilking, "Props");
+                var propsType = _milkingPropsProperty?.PropertyType;
+                _milkingMilkPerTickField = propsType != null
+                    ? AccessTools.Field(propsType, "milkPerTick")
+                    : null;
+                var compBase = hediffMilking.BaseType ?? hediffMilking;
+                _milkingBedProperty = AccessTools.Property(compBase, "Bed");
                 harmony.Patch(_milkingDoEffects,
                     prefix: new HarmonyMethod(typeof(OnaholeCompat), nameof(MilkingMachine_DoEffects_Prefix)));
             }
@@ -156,15 +169,16 @@ public static class OnaholeCompat
     public static bool MilkingMachine_DoEffects_Prefix(object __instance)
     {
         if (!Installed || __instance == null) return true;
-        var parentField = AccessTools.Field(typeof(HediffComp), "parent");
-        Hediff parent = parentField?.GetValue(__instance) as Hediff;
+        Hediff parent = _hediffParentField?.GetValue(__instance) as Hediff;
         Pawn pawn = parent?.pawn;
         if (pawn == null || !pawn.IsAdult()) return true;
         var eq = pawn.CompMilkCumMilkable();
         if (eq == null || !pawn.IsLactating()) return true;
 
-        var props = AccessTools.Property(__instance.GetType(), "Props")?.GetValue(__instance);
-        var milkPerTick = props != null ? AccessTools.Field(props.GetType(), "milkPerTick")?.GetValue(props) as System.Collections.Generic.List<float> : null;
+        var props = _milkingPropsProperty?.GetValue(__instance);
+        var milkPerTick = props != null
+            ? _milkingMilkPerTickField?.GetValue(props) as System.Collections.Generic.List<float>
+            : null;
         if (milkPerTick == null || parent == null || parent.CurStageIndex < 0 || parent.CurStageIndex >= milkPerTick.Count)
             return false;
 
@@ -178,9 +192,13 @@ public static class OnaholeCompat
         float drained = eq.DrainForConsume(request, ignoreBreastLock: true, countAsEmptying: true);
         if (drained <= DualMilkStoreMath.Epsilon) return false;
 
-        object bed = AccessTools.Property(__instance.GetType().BaseType ?? __instance.GetType(), "Bed")?.GetValue(__instance);
+        object bed = _milkingBedProperty?.GetValue(__instance);
         if (bed != null && _bedPumpMilk != null)
-            _bedPumpMilk.Invoke(bed, new object[] { drained, pawn.MilkDef() });
+        {
+            _bedPumpMilkArgs[0] = drained;
+            _bedPumpMilkArgs[1] = pawn.MilkDef();
+            _bedPumpMilk.Invoke(bed, _bedPumpMilkArgs);
+        }
         return false;
     }
 }

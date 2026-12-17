@@ -356,7 +356,6 @@
             <developmentalStageFilter>Adult</developmentalStageFilter>
         </apparel>
         <comps>
-            <li Class="MilkCum.Milk.Comps.CompProperties_ApparelLatexThickness"/>
             <li Class="MilkCum.Milk.Comps.CompProperties_PortableCumPump">
                 <fluidPerHour>2.5</fluidPerHour>
                 <minFluid>1</minFluid>

@@ -20,18 +20,46 @@ public static class DurAftermathVisualsCompat
     static bool _applied;
     static MethodInfo _externalGetTier;
     static Type _externalOverlayNodeType;
+    static HediffDef _bukkakeCtrl;
+    static HediffDef _spunkkakeCtrl;
+    static readonly object[] _tierInvokeBuffer = new object[3];
+
+    static HediffDef BukkakeCtrl =>
+        _bukkakeCtrl ??= DefDatabase<HediffDef>.GetNamedSilentFail("Cumpilation_Hediff_BukkakeController");
+
+    static HediffDef SpunkkakeCtrl =>
+        _spunkkakeCtrl ??= DefDatabase<HediffDef>.GetNamedSilentFail("Cumpilation_Hediff_SpunkkakeController");
 
     public static bool ExternalModActive =>
         ModsConfig.IsActive(PackageId) || ModLister.GetActiveModWithIdentifier(PackageId) != null;
+
+    static Hediff PrimaryBodyCumController(Pawn pawn)
+    {
+        var set = pawn?.health?.hediffSet;
+        if (set == null) return null;
+        Hediff best = null;
+        float bestSev = 0.2f;
+        if (BukkakeCtrl != null)
+        {
+            var h = set.GetFirstHediffOfDef(BukkakeCtrl);
+            if (h != null && h.Severity >= bestSev) { best = h; bestSev = h.Severity; }
+        }
+        if (SpunkkakeCtrl != null)
+        {
+            var h = set.GetFirstHediffOfDef(SpunkkakeCtrl);
+            if (h != null && h.Severity >= 0.2f && (best == null || h.Severity > best.Severity))
+                best = h;
+        }
+        return best;
+    }
 
     /// <summary>乳井内置或多层 T3 身体覆精时，地图腹股精液叠层让位。</summary>
     public static bool PrefersBodyCumRenderOverlay(Pawn pawn)
     {
         if (pawn == null || !pawn.IsAdult()) return false;
 
-        var ctrl = DefDatabase<HediffDef>.GetNamedSilentFail("Cumpilation_Hediff_BukkakeController");
-        var hediff = ctrl != null ? pawn.health?.hediffSet?.GetFirstHediffOfDef(ctrl) : null;
-        if (hediff == null || hediff.Severity < 0.2f) return false;
+        var hediff = PrimaryBodyCumController(pawn);
+        if (hediff == null) return false;
 
         if (ExternalModActive)
         {
@@ -92,7 +120,10 @@ public static class DurAftermathVisualsCompat
         if (_externalGetTier == null || controller == null) return 0;
         try
         {
-            object boxed = _externalGetTier.Invoke(null, new object[] { pawn, controller, isHead });
+            _tierInvokeBuffer[0] = pawn;
+            _tierInvokeBuffer[1] = controller;
+            _tierInvokeBuffer[2] = isHead;
+            object boxed = _externalGetTier.Invoke(null, _tierInvokeBuffer);
             return boxed is byte b ? b : Convert.ToInt32(boxed);
         }
         catch

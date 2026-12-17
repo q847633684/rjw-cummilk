@@ -15,7 +15,11 @@ public static class RjwInseminationHelper
     {
         if (recipient == null || sample == null || !recipient.IsAdult()) return false;
         Pawn donor = sample.donor;
-        if (donor == null) return false;
+        if (donor == null)
+        {
+            Log.WarningOnce("[MilkCum] Donor insemination skipped: semen sample has no donor pawn.", 0x4D43494E);
+            return false;
+        }
         if (!donor.IsAdult()) return false;
 
         float chance = 0.32f * sample.EffectiveVitality();

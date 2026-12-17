@@ -43,6 +43,7 @@ public static class MilkCumNippleJewelryHelper
         {
             var a = worn[i];
             if (a == null || !IsS16ConflictingNippleApparel(a.def)) continue;
+            if (!pawn.Spawned || pawn.Map == null) continue;
             pawn.apparel.TryDrop(a, out _, pawn.Position, true);
         }
     }
