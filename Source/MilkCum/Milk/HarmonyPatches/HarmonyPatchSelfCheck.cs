@@ -137,6 +137,30 @@ public static class HarmonyPatchSelfCheck
             CheckPatched(harmony,
                 AccessTools.Method(typeof(ApparelGraphicRecordGetter), nameof(ApparelGraphicRecordGetter.TryGetGraphicApparel)),
                 "ApparelGraphicRecordGetter.TryGetGraphicApparel");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(Pawn_ApparelTracker), nameof(Pawn_ApparelTracker.IsLocked)),
+                "Pawn_ApparelTracker.IsLocked");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(Pawn_ApparelTracker), nameof(Pawn_ApparelTracker.TryDrop),
+                    new[] { typeof(Apparel), typeof(Apparel).MakeByRefType(), typeof(IntVec3), typeof(bool) }),
+                "Pawn_ApparelTracker.TryDrop");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(PawnRenderer), "RenderPawnAt"),
+                "PawnRenderer.RenderPawnAt");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(Pawn_JobTracker), nameof(Pawn_JobTracker.StartJob)),
+                "Pawn_JobTracker.StartJob");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(FoodUtility), nameof(FoodUtility.WillEat),
+                    new[] { typeof(Pawn), typeof(Thing), typeof(Pawn), typeof(bool), typeof(bool) }),
+                "FoodUtility.WillEat(Thing)");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(FoodUtility), nameof(FoodUtility.WillEat),
+                    new[] { typeof(Pawn), typeof(ThingDef), typeof(Pawn), typeof(bool), typeof(bool) }),
+                "FoodUtility.WillEat(ThingDef)");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(rjw.CompUnlockBondageGear), nameof(rjw.CompUnlockBondageGear.DoEffect)),
+                "CompUnlockBondageGear.DoEffect");
 
             if (ModsConfig.BiotechActive)
             {

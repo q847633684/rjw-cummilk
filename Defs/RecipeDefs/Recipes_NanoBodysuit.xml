@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<RecipeDef MayRequire="rim.job.world">
+		<defName>MilkCum_LockNanoBodysuit</defName>
+		<label>lock nano bodysuit</label>
+		<description>Fit a hololock onto a nano bodysuit.</description>
+		<jobString>Locking nano bodysuit.</jobString>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Smith</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<workAmount>2000</workAmount>
+		<allowMixingIngredients>false</allowMixingIngredients>
+		<researchPrerequisite>MilkCum_Research_NanoBodysuit</researchPrerequisite>
+		<recipeUsers>
+			<li>TableMachining</li>
+		</recipeUsers>
+		<skillRequirements>
+			<Crafting>8</Crafting>
+		</skillRequirements>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>MilkCum_NanoBodysuit</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li MayRequire="rim.job.world">Hololock</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>MilkCum_NanoBodysuit</li>
+				<li MayRequire="rim.job.world">Hololock</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<MilkCum_LockedNanoBodysuit>1</MilkCum_LockedNanoBodysuit>
+		</products>
+	</RecipeDef>
+</Defs>

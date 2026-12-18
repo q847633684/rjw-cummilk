@@ -37,6 +37,12 @@ public static partial class DubsBadHygieneCompat
 
     public static bool ToiletTryGiveJob_Prefix(ref Job __result, Pawn pawn)
     {
+        if (MilkCum.Milk.Helpers.NanoBodysuitUtility.IsWrapped(pawn)
+            && !MilkCum.Milk.Helpers.NanoBodysuitUtility.CanQueryBodyAccess(pawn, out _))
+        {
+            __result = null;
+            return false;
+        }
         if (PluggedHediffUtil.BlocksToilet(pawn))
         {
             __result = null;

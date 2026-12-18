@@ -5,7 +5,7 @@
 		<label>MilkCum</label>
 	</ResearchTabDef>
 
-	<!-- 统一总入口。纳米连体衣研究按用户要求以后再做，本树先不放毕业节点。 -->
+	<!-- 统一总入口。 -->
 	<ResearchProjectDef>
 		<defName>MilkCum_Research_BasicMilking</defName>
 		<label>basic milking and fluid collection</label>
@@ -262,4 +262,20 @@
 		<researchViewX>6</researchViewX>
 		<researchViewY>5.75</researchViewY>
 	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>MilkCum_Research_NanoBodysuit</defName>
+		<label>nano bodysuit</label>
+		<description>A graduate nano suit that reshapes between a sealed latex suit, robe, and harness. The hood switches separately. Requires wearable pumps and lockable bondage.</description>
+		<baseCost>1600</baseCost>
+		<techLevel>Spacer</techLevel>
+		<tab>MilkCum_ResearchTab</tab>
+		<prerequisites>
+			<li>MilkCum_Research_WearablePumps</li>
+			<li>MilkCum_Research_AdvancedBondage</li>
+		</prerequisites>
+		<researchViewX>6</researchViewX>
+		<researchViewY>3.5</researchViewY>
+	</ResearchProjectDef>
 </Defs>
+

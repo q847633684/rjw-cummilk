@@ -31,6 +31,7 @@ public class JobGiver_ActiveSuckle : JobGiver_GetFood
     {
         if (pawn.GetDefaultMilkSetting() == null) return null;
         if (pawn.Map == null) return null;
+        if (!NanoBodysuitUtility.CanQueryMouth(pawn)) return null;
         if (!pawn.IsColonyPawn() || !pawn.CanReserve(pawn, 1, -1, null, false)) return null;
 
         bool hungry = pawn.IsHungryOrLowEnergy() && !FoodUtility.ShouldBeFedBySomeone(pawn);

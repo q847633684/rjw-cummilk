@@ -13,6 +13,9 @@ public static class MilkCumDefOf
     public static ThingDef MilkCum_MilkingElectric;
     public static ThingDef MilkCum_AnimalMilkingStation;
     public static ThingDef MilkCum_PortableBreastPump;
+    public static ThingDef MilkCum_NanoBodysuit;
+    [MayRequire("rim.job.world")]
+    public static ThingDef MilkCum_LockedNanoBodysuit;
     [MayRequire("rim.job.world")]
     public static ThingDef MilkCum_PortableCumPump;
     [MayRequire("rim.job.world")]
@@ -66,6 +69,8 @@ public static class MilkCumDefOf
     public static RecipeDef MilkCum_PackFrozenBreastMilk;
     public static RecipeDef MilkCum_ThawFrozenBreastMilk;
     [MayRequire("rim.job.world")]
+    public static RecipeDef MilkCum_LockNanoBodysuit;
+    [MayRequire("rim.job.world")]
     public static RecipeDef MilkCum_LockPortableBreastPump;
     [MayRequire("rim.job.world")]
     public static RecipeDef MilkCum_LockPortableCumPump;
@@ -73,6 +78,7 @@ public static class MilkCumDefOf
     public static RecipeDef MilkCum_LockPortableVaginaPump;
     public static ResearchProjectDef MilkCum_Research_BasicMilking;
     public static ResearchProjectDef MilkCum_Research_MilkPipelines;
+    public static ResearchProjectDef MilkCum_Research_NanoBodysuit;
     public static WorkGiverDef MilkCum_MilkEntity;
     public static PawnTableDef Milk_PawnTable;
     public static PawnColumnDef Milk_MilkType;
@@ -91,6 +97,9 @@ public static class MilkCumDefOf
     public static ThoughtDef MilkCum_Prolactin_Joy;
     public static HediffDef MilkCum_Prolactin_High;
     public static HediffDef MilkCum_PlugEngorged;
+    public static HediffDef MilkCum_NanoSuitWrapped;
+    public static HediffDef MilkCum_NanoHoodMouth;
+    public static HediffDef MilkCum_NanoHoodEars;
     public static ThoughtDef MilkCum_Prolactin_HighThought;
     public static ThoughtDef MilkCum_HadSexWhileLactating;
     public static ThoughtDef MilkCum_ForcedMilking;

@@ -15,6 +15,7 @@ public static class MilkBreastContainmentHelper
         for (int i = 0; i < worn.Count; i++)
         {
             Apparel a = worn[i];
+            if (NanoBodysuitUtility.IsNanoSuit(a)) continue;
             Comp_PortableBreastPump comp = a?.TryGetComp<Comp_PortableBreastPump>();
             if (comp == null || comp.AutoPump) continue;
             return true;

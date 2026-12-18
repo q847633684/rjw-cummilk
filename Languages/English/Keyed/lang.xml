@@ -763,4 +763,29 @@
     <MilkCum.DonorSemenInspect>Donor: {0} · vitality {1}</MilkCum.DonorSemenInspect>
     <MilkCum.InseminationSuccess>{0}: insemination took.</MilkCum.InseminationSuccess>
     <MilkCum.InseminationFail>{0}: insemination did not take.</MilkCum.InseminationFail>
+    <MilkCum.NanoSuitInspect>Body: {0} ({2}). Hood: {1} ({3}).</MilkCum.NanoSuitInspect>
+    <MilkCum.NanoBodyNone>retracted</MilkCum.NanoBodyNone>
+    <MilkCum.NanoBodySuit>sealed suit</MilkCum.NanoBodySuit>
+    <MilkCum.NanoBodyRobe>robe</MilkCum.NanoBodyRobe>
+    <MilkCum.NanoBodyHarness>harness</MilkCum.NanoBodyHarness>
+    <MilkCum.NanoHoodNone>none</MilkCum.NanoHoodNone>
+    <MilkCum.NanoHoodPlain>hood</MilkCum.NanoHoodPlain>
+    <MilkCum.NanoHoodCat>cat hood</MilkCum.NanoHoodCat>
+    <MilkCum.NanoHoodGlory>open-mouth hood</MilkCum.NanoHoodGlory>
+    <MilkCum.NanoLocked>locked</MilkCum.NanoLocked>
+    <MilkCum.NanoUnlocked>unlocked</MilkCum.NanoUnlocked>
+    <MilkCum.NanoBodyForm>Body: {0}</MilkCum.NanoBodyForm>
+    <MilkCum.NanoBodyFormDesc>Cycle retracted, sealed suit, robe, and harness.</MilkCum.NanoBodyFormDesc>
+    <MilkCum.NanoHoodForm>Hood: {0}</MilkCum.NanoHoodForm>
+    <MilkCum.NanoHoodFormDesc>Cycle no hood, hood, cat hood, and open-mouth hood.</MilkCum.NanoHoodFormDesc>
+    <MilkCum.NanoBodyLock>Body lock</MilkCum.NanoBodyLock>
+    <MilkCum.NanoHoodLock>Hood lock</MilkCum.NanoHoodLock>
+    <MilkCum.NanoLockDesc>Lock or unlock this side. A matching Holokey is required.</MilkCum.NanoLockDesc>
+    <MilkCum.NanoSuitNeedKey>This nano suit side is locked. A matching Holokey is required.</MilkCum.NanoSuitNeedKey>
+    <MilkCum.NanoSuitUnlockFirst>Unlock this nano suit side before changing its form.</MilkCum.NanoSuitUnlockFirst>
+    <MilkCum.NanoSuitUnlockedByKey>{0} hololock opened. The suit stays on.</MilkCum.NanoSuitUnlockedByKey>
+    <MilkCum.NanoSuitBodyLocked>The nano suit is sealed and the body form is locked.</MilkCum.NanoSuitBodyLocked>
+    <MilkCum.NanoMouthLockedAlert>Nano hood locked and hungry</MilkCum.NanoMouthLockedAlert>
+    <MilkCum.NanoMouthLockedAlertDesc>A colonist is hungry while the nano hood covers the mouth and that hood is locked. Unlock the hood or feed them.</MilkCum.NanoMouthLockedAlertDesc>
 </LanguageData>
+

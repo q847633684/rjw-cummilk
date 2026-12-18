@@ -29,8 +29,18 @@ public static class PluggedHediffUtil
     /// <summary>肛塞 hediff 在肛门部位；佩戴时不能使用 DBH 如厕 Job。</summary>
     public static bool BlocksToilet(Pawn pawn)
     {
+        MilkCum.Milk.Comps.Comp_NanoBodysuit nano = MilkCum.Milk.Helpers.NanoBodysuitUtility.GetWornComp(pawn);
         HediffDef plugged = Def;
-        return plugged != null && pawn?.health?.hediffSet?.HasHediff(plugged) == true;
+        if (plugged != null && pawn?.health?.hediffSet?.HasHediff(plugged) == true)
+        {
+            bool unlockedBuiltIn = nano != null
+                && nano.AddedPlug
+                && nano.BodyForm == MilkCum.Milk.Helpers.NanoBodyForm.Suit
+                && !nano.BodyLocked;
+            if (!unlockedBuiltIn)
+                return true;
+        }
+        return nano != null && nano.BodyForm == MilkCum.Milk.Helpers.NanoBodyForm.Suit && nano.BodyLocked;
     }
 }
 

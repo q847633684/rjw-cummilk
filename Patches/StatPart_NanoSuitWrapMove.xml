@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/StatDef[defName="MoveSpeed"]/parts</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/StatDef[defName="MoveSpeed"]/parts</xpath>
+			<value>
+				<li Class="MilkCum.Milk.Comps.StatPart_NanoSuitWrapMove" />
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/StatDef[defName="MoveSpeed"]</xpath>
+			<value>
+				<parts>
+					<li Class="MilkCum.Milk.Comps.StatPart_NanoSuitWrapMove" />
+				</parts>
+			</value>
+		</nomatch>
+	</Operation>
+</Patch>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Odyssey</li>
+		</mods>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="MilkCum_NanoBodysuit" or defName="MilkCum_LockedNanoBodysuit"]/equippedStatOffsets</xpath>
+			<value>
+				<VacuumResistance>1.0</VacuumResistance>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Biotech</li>
+		</mods>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="MilkCum_NanoBodysuit" or defName="MilkCum_LockedNanoBodysuit"]/equippedStatOffsets</xpath>
+			<value>
+				<ToxicEnvironmentResistance>1.0</ToxicEnvironmentResistance>
+				<MechBandwidth>20</MechBandwidth>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Royalty</li>
+		</mods>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="MilkCum_NanoBodysuit" or defName="MilkCum_LockedNanoBodysuit"]/equippedStatOffsets</xpath>
+			<value>
+				<PsychicEntropyMax>50</PsychicEntropyMax>
+				<PsychicEntropyRecoveryRate>0.5</PsychicEntropyRecoveryRate>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Ideology</li>
+		</mods>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="MilkCum_NanoBodysuit" or defName="MilkCum_LockedNanoBodysuit"]/equippedStatOffsets</xpath>
+			<value>
+				<SlaveSuppressionFallRate>-0.5</SlaveSuppressionFallRate>
+			</value>
+		</match>
+	</Operation>
+</Patch>

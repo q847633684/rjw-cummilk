@@ -41,6 +41,8 @@ public static class BreastAccess
             failKey = "MilkCum.FailBreastChastityLocked";
             return false;
         }
+        if (!NanoBodysuitUtility.CanQueryBodyAccess(wearer, out failKey))
+            return false;
         if (!RjwBondageHelper.CanAccessBreasts(actor, wearer, out failKey))
             return false;
         if (!Comp_PortableBreastPump.CanActorStopPumpForAccess(wearer, actor))
@@ -173,6 +175,13 @@ public static class BreastAccess
         bool resumePump = false;
         yield return Toils_General.Do(delegate
         {
+            if (!NanoBodysuitUtility.TryOpenBodyForAccess(wearer, driver.job?.def, out string failKey))
+            {
+                if (!failKey.NullOrEmpty())
+                    Messages.Message(failKey.Translate(), actor, MessageTypeDefOf.RejectInput, false);
+                driver.EndJobWith(JobCondition.Incompletable);
+                return;
+            }
             if (!Comp_PortableBreastPump.TryStopPumpForAccess(wearer, actor, out bool wasOn))
             {
                 driver.EndJobWith(JobCondition.Incompletable);
@@ -194,6 +203,7 @@ public static class BreastAccess
         resumePump = false;
         unlockedOut?.Clear();
         if (!CanReachBreasts(actor, wearer, out _)) return false;
+        if (!NanoBodysuitUtility.TryOpenBodyForAccess(wearer, NanoBodyForm.Robe, out _)) return false;
         if (!Comp_PortableBreastPump.TryStopPumpForAccess(wearer, actor, out resumePump)) return false;
         if (unlockedOut == null) return true;
         RjwBondageHelper.CollectSealsNeedingUnlock(actor, wearer, unlockedOut);

@@ -49,12 +49,20 @@ public class Comp_PortableBreastPump : ThingComp
     public static Apparel GetWornBreastPump(Pawn p)
     {
         if (p?.apparel?.WornApparel == null) return null;
+        Apparel nano = null;
         for (int i = 0; i < p.apparel.WornApparel.Count; i++)
         {
             Apparel a = p.apparel.WornApparel[i];
-            if (a?.TryGetComp<Comp_PortableBreastPump>() != null)
-                return a;
+            if (a?.TryGetComp<Comp_PortableBreastPump>() == null) continue;
+            if (MilkCum.Milk.Helpers.NanoBodysuitUtility.IsNanoSuit(a))
+            {
+                nano ??= a;
+                continue;
+            }
+            return a;
         }
+        if (nano != null && MilkCum.Milk.Helpers.NanoBodysuitUtility.NanoPumpShouldRun(nano, breast: true))
+            return nano;
         return null;
     }
 
@@ -93,6 +101,9 @@ public class Comp_PortableBreastPump : ThingComp
     {
         if (!wasOn || wearer == null) return;
         Apparel pump = GetWornBreastPump(wearer);
+        if (pump != null && MilkCum.Milk.Helpers.NanoBodysuitUtility.IsNanoSuit(pump)
+            && !MilkCum.Milk.Helpers.NanoBodysuitUtility.NanoPumpShouldRun(pump, breast: true))
+            return;
         Comp_PortableBreastPump comp = pump?.TryGetComp<Comp_PortableBreastPump>();
         if (comp == null || comp.autoPump) return;
         comp.autoPump = true;
@@ -114,6 +125,7 @@ public class Comp_PortableBreastPump : ThingComp
     {
         base.CompTickRare();
         if (parent is not Apparel apparel) return;
+        if (!MilkCum.Milk.Helpers.NanoBodysuitUtility.NanoPumpShouldRun(apparel, breast: true)) return;
         Pawn wearer = apparel.Wearer;
         if (wearer == null || wearer.Dead || wearer.Downed || !wearer.Spawned) return;
         if (!wearer.IsLactating()) return;
@@ -432,6 +444,7 @@ public class Comp_PortableBreastPump : ThingComp
     {
         foreach (Gizmo g in base.CompGetWornGizmosExtra())
             yield return g;
+        if (MilkCum.Milk.Helpers.NanoBodysuitUtility.IsNanoSuit(parent)) yield break;
         yield return MakeToggleGizmo();
     }
 

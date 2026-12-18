@@ -24,6 +24,7 @@ public class JobDriver_ActiveSuckle : JobDriver
         this.FailOnDestroyedOrNull(TargetIndex.A);
         this.FailOn(() => TargetUnavailableOrTooFar());
         this.FailOn(() => BreastAccess.ShouldFail(pawn, Target));
+        this.FailOn(() => !NanoBodysuitUtility.CanQueryMouth(pawn));
         if (HasPrivateSpot)
         {
             yield return SendPartnerToPrivateSpot();

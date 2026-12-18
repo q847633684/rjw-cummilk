@@ -746,4 +746,29 @@
     <MilkCum.BedsideStationTake>取出 {0}</MilkCum.BedsideStationTake>
     <MilkCum.BedsideStationEat>食用 {0}</MilkCum.BedsideStationEat>
     <MilkCum.BedsideStationNotAllowed>不可食用（产主名单或食物限制）</MilkCum.BedsideStationNotAllowed>
+    <MilkCum.NanoSuitInspect>身体：{0}（{2}）。头套：{1}（{3}）。</MilkCum.NanoSuitInspect>
+    <MilkCum.NanoBodyNone>不穿</MilkCum.NanoBodyNone>
+    <MilkCum.NanoBodySuit>连体衣</MilkCum.NanoBodySuit>
+    <MilkCum.NanoBodyRobe>袍</MilkCum.NanoBodyRobe>
+    <MilkCum.NanoBodyHarness>束带</MilkCum.NanoBodyHarness>
+    <MilkCum.NanoHoodNone>不戴</MilkCum.NanoHoodNone>
+    <MilkCum.NanoHoodPlain>普通头套</MilkCum.NanoHoodPlain>
+    <MilkCum.NanoHoodCat>猫头套</MilkCum.NanoHoodCat>
+    <MilkCum.NanoHoodGlory>露嘴头套</MilkCum.NanoHoodGlory>
+    <MilkCum.NanoLocked>已锁</MilkCum.NanoLocked>
+    <MilkCum.NanoUnlocked>未锁</MilkCum.NanoUnlocked>
+    <MilkCum.NanoBodyForm>身体：{0}</MilkCum.NanoBodyForm>
+    <MilkCum.NanoBodyFormDesc>在不穿、连体衣、袍、束带之间切换。</MilkCum.NanoBodyFormDesc>
+    <MilkCum.NanoHoodForm>头套：{0}</MilkCum.NanoHoodForm>
+    <MilkCum.NanoHoodFormDesc>在不戴、普通头套、猫头套、露嘴头套之间切换。</MilkCum.NanoHoodFormDesc>
+    <MilkCum.NanoBodyLock>身体锁</MilkCum.NanoBodyLock>
+    <MilkCum.NanoHoodLock>头套锁</MilkCum.NanoHoodLock>
+    <MilkCum.NanoLockDesc>锁定或解锁这一侧。需要配对的 Holokey。</MilkCum.NanoLockDesc>
+    <MilkCum.NanoSuitNeedKey>纳米衣这一侧已上锁，需要配对的 Holokey。</MilkCum.NanoSuitNeedKey>
+    <MilkCum.NanoSuitUnlockFirst>先解开纳米衣这一侧的锁，才能切换形态。</MilkCum.NanoSuitUnlockFirst>
+    <MilkCum.NanoSuitUnlockedByKey>{0}的全息锁已打开。衣服仍穿在身上。</MilkCum.NanoSuitUnlockedByKey>
+    <MilkCum.NanoSuitBodyLocked>纳米衣处于连体衣包裹，且身体形态已上锁。</MilkCum.NanoSuitBodyLocked>
+    <MilkCum.NanoMouthLockedAlert>纳米头套锁住嘴且饥饿</MilkCum.NanoMouthLockedAlert>
+    <MilkCum.NanoMouthLockedAlertDesc>有殖民者饥饿，但纳米头套盖住嘴且已上锁。请解锁头套或喂食。</MilkCum.NanoMouthLockedAlertDesc>
 </LanguageData>
+

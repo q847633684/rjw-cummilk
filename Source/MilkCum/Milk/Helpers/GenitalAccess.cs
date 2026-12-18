@@ -45,6 +45,8 @@ public static class GenitalAccess
             failKey = "MilkCum.FailGenitalChastityLocked";
             return false;
         }
+        if (!NanoBodysuitUtility.CanQueryBodyAccess(wearer, out failKey))
+            return false;
         if (RjwBondageHelper.WearingVaginaChastity(wearer)
             && !RjwBondageHelper.CanUnlockAllGenitalSeals(actor, wearer))
         {
@@ -97,6 +99,13 @@ public static class GenitalAccess
         bool resumePump = false;
         yield return Toils_General.Do(delegate
         {
+            if (!NanoBodysuitUtility.TryOpenBodyForAccess(wearer, driver.job?.def, out string failKey))
+            {
+                if (!failKey.NullOrEmpty())
+                    Messages.Message(failKey.Translate(), actor, MessageTypeDefOf.RejectInput, false);
+                driver.EndJobWith(JobCondition.Incompletable);
+                return;
+            }
             if (!Comp_PortableGenitalPumpBase.TryStopGenitalPumpForAccess(wearer, actor, out bool wasOn))
             {
                 driver.EndJobWith(JobCondition.Incompletable);
@@ -118,6 +127,7 @@ public static class GenitalAccess
         resumePump = false;
         unlockedOut?.Clear();
         if (!CanReachGenitals(actor, wearer, out _)) return false;
+        if (!NanoBodysuitUtility.TryOpenBodyForAccess(wearer, NanoBodyForm.Harness, out _)) return false;
         if (!Comp_PortableGenitalPumpBase.TryStopGenitalPumpForAccess(wearer, actor, out resumePump)) return false;
         if (unlockedOut == null) return true;
         RjwBondageHelper.CollectGenitalSealsNeedingUnlock(actor, wearer, unlockedOut);

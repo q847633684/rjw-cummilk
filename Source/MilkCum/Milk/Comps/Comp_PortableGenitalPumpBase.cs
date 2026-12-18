@@ -69,6 +69,17 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
             Comp_PortableGenitalPumpBase comp = GetCompOn(a, p);
             if (comp == null) continue;
             if (lockedOnly && !comp.IsLockedPump) continue;
+            if (MilkCum.Milk.Helpers.NanoBodysuitUtility.IsNanoSuit(a)) continue;
+            return a;
+        }
+        for (int i = 0; i < p.apparel.WornApparel.Count; i++)
+        {
+            Apparel a = p.apparel.WornApparel[i];
+            if (!MilkCum.Milk.Helpers.NanoBodysuitUtility.IsNanoSuit(a)) continue;
+            if (!MilkCum.Milk.Helpers.NanoBodysuitUtility.NanoPumpShouldRun(a, breast: false)) continue;
+            Comp_PortableGenitalPumpBase comp = GetCompOn(a, p);
+            if (comp == null) continue;
+            if (lockedOnly && !comp.IsLockedPump) continue;
             return a;
         }
         return null;
@@ -159,6 +170,9 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
     {
         if (!wasOn || wearer == null) return;
         Apparel pump = GetWornGenitalPump(wearer);
+        if (pump != null && MilkCum.Milk.Helpers.NanoBodysuitUtility.IsNanoSuit(pump)
+            && !MilkCum.Milk.Helpers.NanoBodysuitUtility.NanoPumpShouldRun(pump, breast: false))
+            return;
         ForEachGenitalPump(pump, comp =>
         {
             if (comp != null && !comp.autoPump)
@@ -229,6 +243,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
     {
         base.CompTickRare();
         if (parent is not Apparel apparel) return;
+        if (!MilkCum.Milk.Helpers.NanoBodysuitUtility.NanoPumpShouldRun(apparel, breast: false)) return;
         Pawn wearer = apparel.Wearer;
         if (wearer == null || wearer.Dead || wearer.Downed || !wearer.Spawned) return;
 
@@ -362,6 +377,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
     {
         foreach (Gizmo g in base.CompGetWornGizmosExtra())
             yield return g;
+        if (MilkCum.Milk.Helpers.NanoBodysuitUtility.IsNanoSuit(parent)) yield break;
         yield return MakeToggleGizmo();
     }
 
