@@ -43,20 +43,28 @@
         <defName>MilkCum_Prolactin</defName>
         <recipeMaker>
             <researchPrerequisite>MilkCum_Research_AdvancedLactation</researchPrerequisite>
+            <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+            <workSkill>Intellectual</workSkill>
+            <skillRequirements>
+                <Intellectual>6</Intellectual>
+            </skillRequirements>
+            <recipeUsers>
+                <li>DrugLab</li>
+            </recipeUsers>
         </recipeMaker>
         <label>Prolactin</label>
         <descriptionHyperlinks>
             <HediffDef>MilkCum_Prolactin_Tolerance</HediffDef>
             <HediffDef>MilkCum_Prolactin_Addiction</HediffDef>
         </descriptionHyperlinks>
-        <techLevel>Medieval</techLevel>
+        <techLevel>Industrial</techLevel>
         <graphicData>
             <texPath>Things/Item/Ingestible/Prolactin</texPath>
             <graphicClass>Graphic_StackCount</graphicClass>
         </graphicData>
         <statBases>
-            <MarketValue>50</MarketValue>
-            <WorkToMake>100</WorkToMake>
+            <MarketValue>60</MarketValue>
+            <WorkToMake>800</WorkToMake>
             <Flammability>1.0</Flammability>
         </statBases>
         <ingestible>
@@ -87,7 +95,7 @@
         </ingestible>
         <costList>
             <Neutroamine>2</Neutroamine>
-            <MedicineHerbal>1</MedicineHerbal>
+            <MedicineIndustrial>1</MedicineIndustrial>
             <HumpShroom>4</HumpShroom>
         </costList>
         <modExtensions>
@@ -124,6 +132,14 @@
         <defName>MilkCum_Lucilactin</defName>
         <recipeMaker>
             <researchPrerequisite>MilkCum_Research_AdvancedLactation</researchPrerequisite>
+            <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+            <workSkill>Intellectual</workSkill>
+            <skillRequirements>
+                <Intellectual>8</Intellectual>
+            </skillRequirements>
+            <recipeUsers>
+                <li>DrugLab</li>
+            </recipeUsers>
         </recipeMaker>
         <label>Lucilactin</label>
         <description>Four times the base prolactin effect. High dose, longer weaning reserve, and not discounted by tolerance. Causes addiction directly and needs regular doses to meet the need.</description>
@@ -133,8 +149,8 @@
             <graphicClass>Graphic_StackCount</graphicClass>
         </graphicData>
         <statBases>
-            <MarketValue>400</MarketValue>
-            <WorkToMake>100</WorkToMake>
+            <MarketValue>650</MarketValue>
+            <WorkToMake>1600</WorkToMake>
             <Flammability>1.0</Flammability>
         </statBases>
         <ingestible>
@@ -163,8 +179,10 @@
             </outcomeDoers>
         </ingestible>
         <costList>
-            <MilkCum_Prolactin>1</MilkCum_Prolactin>
-            <Luciferium>2</Luciferium>
+            <MilkCum_Prolactin>4</MilkCum_Prolactin>
+            <MedicineIndustrial>4</MedicineIndustrial>
+            <Luciferium>4</Luciferium>
+            <HumpShroom>4</HumpShroom>
         </costList>
         <modExtensions>
             <!-- 强效：更快吸收、更长 U、severity 2 触兴奋、泌乳期强增益 -->
@@ -201,6 +219,14 @@
         <defName>MilkCum_OxytocinSpray</defName>
         <recipeMaker>
             <researchPrerequisite>MilkCum_Research_BasicFluidDrugs</researchPrerequisite>
+            <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+            <workSkill>Intellectual</workSkill>
+            <skillRequirements>
+                <Intellectual>4</Intellectual>
+            </skillRequirements>
+            <recipeUsers>
+                <li>DrugLab</li>
+            </recipeUsers>
         </recipeMaker>
         <label>oxytocin spray</label>
         <description>A short-acting nasal spray that triggers milk ejection without raising prolactin tolerance or inducing lactation on its own.</description>
@@ -210,8 +236,8 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-            <MarketValue>45</MarketValue>
-            <WorkToMake>80</WorkToMake>
+            <MarketValue>25</MarketValue>
+            <WorkToMake>400</WorkToMake>
         </statBases>
         <tradeTags>
             <li>MilkCum_LactationDrug</li>
@@ -229,8 +255,9 @@
             </outcomeDoers>
         </ingestible>
         <costList>
-            <MedicineIndustrial>1</MedicineIndustrial>
+            <Neutroamine>1</Neutroamine>
             <Milk>1</Milk>
+            <HumpShroom>2</HumpShroom>
         </costList>
         <comps>
             <li Class="CompProperties_Drug">

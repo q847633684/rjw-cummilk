@@ -3,8 +3,8 @@
 
   <ThingDef ParentName="MakeableDrugBase">
     <defName>Cumpilation_Lecithin</defName>
-    <label>lecithin</label>
-    <description>This (non-prescription) supplement temporarily increases the activity of the cowpers gland, resulting in bigger penile fluid output for ~2 days.</description>
+    <label>semen booster</label>
+    <description>This (non-prescription) supplement temporarily increases semen and other genital fluid output for about 2 days.</description>
     <graphicData>
       <texPath>Things/Item/Drug/MilkCum_Lecithin</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -12,8 +12,8 @@
     </graphicData>
     <rotatable>false</rotatable>
     <statBases>
-      <WorkToMake>250</WorkToMake>
-      <MarketValue>14</MarketValue>
+      <WorkToMake>550</WorkToMake>
+      <MarketValue>35</MarketValue>
       <Mass>0.05</Mass>
     </statBases>
     <techLevel>Industrial</techLevel>
@@ -36,6 +36,11 @@
     </ingestible>
     <recipeMaker>
       <researchPrerequisite>MilkCum_Research_BasicFluidDrugs</researchPrerequisite>
+      <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+      <workSkill>Intellectual</workSkill>
+      <skillRequirements>
+        <Intellectual>4</Intellectual>
+      </skillRequirements>
       <recipeUsers>
         <li>DrugLab</li>
       </recipeUsers>
@@ -43,9 +48,10 @@
       <displayPriority>1850</displayPriority>
     </recipeMaker>
     <costList>
-      <Steel>3</Steel>
+      <Neutroamine>1</Neutroamine>
       <MedicineHerbal>2</MedicineHerbal>
-      <Neutroamine>3</Neutroamine>
+      <Cumpilation_Cum>1</Cumpilation_Cum>
+      <HumpShroom>2</HumpShroom>
     </costList>
 	<comps>
 		<li Class="CompProperties_Drug">
@@ -70,8 +76,8 @@
     </graphicData>
     <rotatable>false</rotatable>
     <statBases>
-      <WorkToMake>250</WorkToMake>
-      <MarketValue>14</MarketValue>
+      <WorkToMake>550</WorkToMake>
+      <MarketValue>35</MarketValue>
       <Mass>0.05</Mass>
       <Flammability>1.0</Flammability>
     </statBases>
@@ -96,6 +102,11 @@
     </ingestible>
     <recipeMaker>
       <researchPrerequisite>MilkCum_Research_BasicFluidDrugs</researchPrerequisite>
+      <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+      <workSkill>Intellectual</workSkill>
+      <skillRequirements>
+        <Intellectual>4</Intellectual>
+      </skillRequirements>
       <recipeUsers>
         <li>DrugLab</li>
       </recipeUsers>
@@ -103,7 +114,10 @@
       <displayPriority>1850</displayPriority>
     </recipeMaker>
     <costList>
-      <MedicineHerbal>3</MedicineHerbal>
+      <Neutroamine>1</Neutroamine>
+      <MedicineHerbal>2</MedicineHerbal>
+      <Milk>1</Milk>
+      <HumpShroom>2</HumpShroom>
     </costList>
 	<comps>
 		<li Class="CompProperties_Drug">

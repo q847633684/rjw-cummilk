@@ -187,6 +187,12 @@ internal partial class MilkCumSettings : ModSettings
     public static float adaptationCapMaxRatio = 0.2f;
     // 四层模型（阶段3.3）：乳汁质量 MilkQuality = f(Hunger, I)。启用时：质量高→乳腺炎阈值提高；可选在 UI 显示。
     public static bool enableMilkQuality = false;
+    /// <summary>含牛奶的料理可用人乳、精液、妹汁。默认开。</summary>
+    public static bool enableFluidRecipes = true;
+    public static bool fluidRecipeDefaultHumanMilk = false;
+    public static bool fluidRecipeDefaultCum = false;
+    public static bool fluidRecipeDefaultGirlCum = false;
+    public static List<string> fluidRecipeBlacklist = new();
     /// <summary>Cum×Milk 双向生理：Cumflation/精液制品微促泌乳；长期高压反哺性欲。默认开。</summary>
     public static bool enableCumMilkPhysiologyLoop = true;
     /// <summary>Batch 2：房间氛围 / 陪护 / 代哺 / 茶话 / 照护 / 依恋 / 主题崩溃。默认开。</summary>
@@ -333,6 +339,12 @@ internal partial class MilkCumSettings : ModSettings
         Scribe_Values.Look(ref adaptationOmega, "MilkCum.AdaptationOmega", 0.001f);
         Scribe_Values.Look(ref adaptationCapMaxRatio, "MilkCum.AdaptationCapMaxRatio", 0.2f);
         Scribe_Values.Look(ref enableMilkQuality, "MilkCum.EnableMilkQuality", false);
+        Scribe_Values.Look(ref enableFluidRecipes, "MilkCum.EnableFluidRecipes", true);
+        Scribe_Values.Look(ref fluidRecipeDefaultHumanMilk, "MilkCum.FluidRecipeDefaultHumanMilk", false);
+        Scribe_Values.Look(ref fluidRecipeDefaultCum, "MilkCum.FluidRecipeDefaultCum", false);
+        Scribe_Values.Look(ref fluidRecipeDefaultGirlCum, "MilkCum.FluidRecipeDefaultGirlCum", false);
+        Scribe_Collections.Look(ref fluidRecipeBlacklist, "MilkCum.FluidRecipeBlacklist", LookMode.Value);
+        fluidRecipeBlacklist ??= new List<string>();
         Scribe_Values.Look(ref enableCumMilkPhysiologyLoop, "MilkCum.EnableCumMilkPhysiologyLoop", true);
         Scribe_Values.Look(ref enableLactationSocial, "MilkCum.EnableLactationSocial", true);
         Scribe_Values.Look(ref allowEmergencyWetNursing, "MilkCum.AllowEmergencyWetNursing", true);

@@ -266,6 +266,23 @@
     <MilkCum.EnableTissueAdaptationDesc>Expands capacity after prolonged fullness and shrinks it after prolonged emptiness.</MilkCum.EnableTissueAdaptationDesc>
     <MilkCum.EnableMilkQuality>Milk quality</MilkCum.EnableMilkQuality>
     <MilkCum.EnableMilkQualityDesc>Computes milk quality from hunger and inflammation, and affects mastitis threshold, eating mood and feeding choice.</MilkCum.EnableMilkQualityDesc>
+    <MilkCum.FluidRecipes>Fluid cooking</MilkCum.FluidRecipes>
+    <MilkCum.FluidRecipesDesc>Lets milk recipes also use human milk, cum, and girl cum, converted by nutrition.</MilkCum.FluidRecipesDesc>
+    <MilkCum.EnableFluidRecipes>Extend milk recipes</MilkCum.EnableFluidRecipes>
+    <MilkCum.EnableFluidRecipesDesc>When on, cooking recipes that accept milk can also use the special fluids. New bills leave those fluids unchecked unless a default below is on.</MilkCum.EnableFluidRecipesDesc>
+    <MilkCum.FluidRecipeDefaultHumanMilk>New bills allow human milk</MilkCum.FluidRecipeDefaultHumanMilk>
+    <MilkCum.FluidRecipeDefaultHumanMilkDesc>Off by default so cooks do not spend bottled human milk unless you check it on the bill.</MilkCum.FluidRecipeDefaultHumanMilkDesc>
+    <MilkCum.FluidRecipeDefaultCum>New bills allow cum</MilkCum.FluidRecipeDefaultCum>
+    <MilkCum.FluidRecipeDefaultCumDesc>Off by default so cooks do not spend gathered cum unless you check it on the bill.</MilkCum.FluidRecipeDefaultCumDesc>
+    <MilkCum.FluidRecipeDefaultGirlCum>New bills allow girl cum</MilkCum.FluidRecipeDefaultGirlCum>
+    <MilkCum.FluidRecipeDefaultGirlCumDesc>Off by default so cooks do not spend gathered girl cum unless you check it on the bill.</MilkCum.FluidRecipeDefaultGirlCumDesc>
+    <MilkCum.FluidRecipeBlacklist>Recipe blacklist</MilkCum.FluidRecipeBlacklist>
+    <MilkCum.FluidRecipeBlacklistDesc>Comma-separated RecipeDef.defName values. Those recipes will not use human milk, cum, or girl cum.</MilkCum.FluidRecipeBlacklistDesc>
+    <MilkCum.FluidMealHuman>human-milk {0}</MilkCum.FluidMealHuman>
+    <MilkCum.FluidMealCum>cum {0}</MilkCum.FluidMealCum>
+    <MilkCum.FluidMealGirlCum>girl-cum {0}</MilkCum.FluidMealGirlCum>
+    <MilkCum.FluidMealMixed>mixed {0}</MilkCum.FluidMealMixed>
+    <MilkCum.FluidMealMixedSource>Mixed source</MilkCum.FluidMealMixedSource>
     <MilkCum.EnableToleranceDynamic>Dynamic tolerance</MilkCum.EnableToleranceDynamic>
     <MilkCum.EnableToleranceDynamicDesc>Accumulates tolerance from lactation intensity and lets it fall over time.</MilkCum.EnableToleranceDynamicDesc>
     <MilkCum.RjwLactatingInSexDesc>Show lactating in sex interactions</MilkCum.RjwLactatingInSexDesc>

@@ -18,16 +18,10 @@
   <MakeUnlockedChastityCage.label>制作无锁贞操笼</MakeUnlockedChastityCage.label>
   <MakeUnlockedChastityCage.description>制作一个无锁版贞操笼，可阻止勃起。</MakeUnlockedChastityCage.description>
   <MakeUnlockedChastityCage.jobString>正在制作贞操笼。</MakeUnlockedChastityCage.jobString>
-  <MakeChastityCageSmall.label>制作小号贞操笼</MakeChastityCageSmall.label>
-  <MakeChastityCageSmall.description>制作一个小号贞操笼，可阻止勃起。</MakeChastityCageSmall.description>
-  <MakeChastityCageSmall.jobString>正在制作贞操笼。</MakeChastityCageSmall.jobString>
-  <MakeChastityCageMicro.label>制作微号贞操笼</MakeChastityCageMicro.label>
-  <MakeChastityCageMicro.description>制作一个微号贞操笼，可阻止勃起。</MakeChastityCageMicro.description>
-  <MakeChastityCageMicro.jobString>正在制作贞操笼。</MakeChastityCageMicro.jobString>
   <MakeUnlockedLegbinder.label>制作无锁拘束靴</MakeUnlockedLegbinder.label>
   <MakeUnlockedLegbinder.description>制作一双无锁版拘束靴。</MakeUnlockedLegbinder.description>
   <MakeUnlockedLegbinder.jobString>正在制作拘束靴。</MakeUnlockedLegbinder.jobString>
-  <UnlockedMakeBlindfold.label>制作无锁眼罩</UnlockedMakeBlindfold.label>
-  <UnlockedMakeBlindfold.description>制作一个无锁版眼罩。</UnlockedMakeBlindfold.description>
-  <UnlockedMakeBlindfold.jobString>正在制作眼罩。</UnlockedMakeBlindfold.jobString>
+  <MakeUnlockedBlindfold.label>制作无锁眼罩</MakeUnlockedBlindfold.label>
+  <MakeUnlockedBlindfold.description>制作一个无锁版眼罩。</MakeUnlockedBlindfold.description>
+  <MakeUnlockedBlindfold.jobString>正在制作眼罩。</MakeUnlockedBlindfold.jobString>
 </LanguageData>

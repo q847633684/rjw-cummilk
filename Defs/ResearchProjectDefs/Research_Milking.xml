@@ -23,7 +23,7 @@
 	<ResearchProjectDef>
 		<defName>MilkCum_Research_BasicFluidDrugs</defName>
 		<label>basic fluid drugs</label>
-		<description>Simple drugs made from body fluids. Unlocks lubricant gel, intimate scent oil, oxytocin spray, lecithin, and galactagogues at a drug lab.</description>
+		<description>Simple drugs made from body fluids. Unlocks lubricant gel, intimate scent oil, oxytocin spray, semen booster, and galactagogues at a drug lab.</description>
 		<baseCost>500</baseCost>
 		<techLevel>Industrial</techLevel>
 		<tab>MilkCum_ResearchTab</tab>

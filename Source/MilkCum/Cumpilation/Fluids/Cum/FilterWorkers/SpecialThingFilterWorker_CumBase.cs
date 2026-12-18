@@ -1,3 +1,4 @@
+using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
 
@@ -20,6 +21,9 @@ public abstract class SpecialThingFilterWorker_CumBase : SpecialThingFilterWorke
 
     protected bool IsFoodWithCum(Thing food)
     {
+        if (FluidRecipeExtender.HasCum(food))
+            return true;
+
         CompIngredients compIngredients = food.TryGetComp<CompIngredients>();
 
         if (compIngredients?.ingredients == null)

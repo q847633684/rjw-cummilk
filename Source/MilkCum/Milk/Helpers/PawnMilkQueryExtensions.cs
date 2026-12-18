@@ -98,6 +98,7 @@ public static class PawnMilkQueryExtensions
     {
         if (consumer == null || food == null) return true;
         if (MilkQualityHelper.IsBabyBlockedByPoorMilk(consumer, food)) return false;
+        if (FluidRecipeExtender.IsExtendedMeal(food)) return true;
         var comp = food.TryGetComp<CompShowProducer>();
         if (comp?.producer == null) return true;
         return consumer.CanReceiveProducerFluid(comp.producer);

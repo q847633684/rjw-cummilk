@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
@@ -39,10 +40,20 @@ public static class Recipe_LockGear_CopySource
         if (recipeDef == MilkCumDefOf.MilkCum_LockPortableBreastPump) return MilkCumDefOf.MilkCum_PortableBreastPump;
         if (recipeDef == MilkCumDefOf.MilkCum_LockPortableCumPump) return MilkCumDefOf.MilkCum_PortableCumPump;
         if (recipeDef == MilkCumDefOf.MilkCum_LockPortableVaginaPump) return MilkCumDefOf.MilkCum_PortableVaginaPump;
-        RecipeDef plugLock = DefDatabase<RecipeDef>.GetNamedSilentFail("MilkCum_LockAnalPlugExpandable");
-        if (plugLock != null && recipeDef == plugLock)
-            return DefDatabase<ThingDef>.GetNamedSilentFail("AnalPlugExpandableUL");
-        return null;
+        string sourceName = recipeDef.defName switch
+        {
+            "MilkCum_LockAnalPlugExpandable" => "AnalPlugExpandableUL",
+            "MakeArmbinder" => "UnlockedArmbinder",
+            "MakeLegbinder" => "UnlockedLegbinder",
+            "MakeBlindfold" => "UnlockedBlindfold",
+            "MakeGagBall" => "UnlockedGagBall",
+            "MakeGagRing" => "UnlockedGagRing",
+            "MakeChastityBelt" => "UnlockedChastityBelt",
+            "MakeChastityBeltO" => "UnlockedChastityBeltO",
+            "MakeChastityCage" or "MakeChastityCageSmall" or "MakeChastityCageMicro" => "UnlockedChastityCage",
+            _ => null
+        };
+        return sourceName == null ? null : DefDatabase<ThingDef>.GetNamedSilentFail(sourceName);
     }
 
     static void CopySourceState(Thing source, Thing product)
@@ -50,8 +61,11 @@ public static class Recipe_LockGear_CopySource
         if (source == null || product == null) return;
         if (product.def.MadeFromStuff && source.Stuff != null)
             product.SetStuffDirect(source.Stuff);
-        if (product.def.useHitPoints)
-            product.HitPoints = source.HitPoints;
+        if (product.def.useHitPoints && source.def.useHitPoints && source.MaxHitPoints > 0)
+        {
+            int hp = (int)Math.Round(product.MaxHitPoints * (source.HitPoints / (float)source.MaxHitPoints));
+            product.HitPoints = Math.Max(1, Math.Min(product.MaxHitPoints, hp));
+        }
 
         CompQuality fromQuality = source.TryGetComp<CompQuality>();
         CompQuality toQuality = product.TryGetComp<CompQuality>();

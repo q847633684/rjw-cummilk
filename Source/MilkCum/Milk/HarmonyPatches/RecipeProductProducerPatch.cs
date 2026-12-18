@@ -76,6 +76,9 @@ public static class RecipeProductProducerPatch
             return;
         }
 
+        if (FluidRecipeExtender.IsExtended(recipeDef))
+            FluidRecipeExtender.StampProducts(recipeDef, ingredients, products);
+
         CompShowProducer source = null;
         MilkFlavorOrigin ingredientFlavor = MilkFlavorOrigin.None;
         foreach (Thing t in ingredients)
@@ -116,7 +119,7 @@ public static class RecipeProductProducerPatch
             if (!isProduct) continue;
             var comp = thing.TryGetComp<CompShowProducer>();
             if (comp == null) continue;
-            if (source != null)
+            if (source != null && !FluidRecipeExtender.IsExtended(recipeDef))
             {
                 comp.producer = source.producer;
                 comp.producerKind = source.producerKind;
@@ -138,7 +141,8 @@ public static class RecipeProductProducerPatch
                     }
                 }
             }
-            if (MilkCumSettings.enableMilkQuality && (ingredientQuality >= 0f || pasteurize))
+            if (!FluidRecipeExtender.IsExtended(recipeDef)
+                && MilkCumSettings.enableMilkQuality && (ingredientQuality >= 0f || pasteurize))
             {
                 float q = ingredientQuality >= 0f ? ingredientQuality : 0.55f;
                 if (pasteurize)

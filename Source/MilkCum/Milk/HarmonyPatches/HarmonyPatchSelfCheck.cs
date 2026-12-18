@@ -173,6 +173,21 @@ public static class HarmonyPatchSelfCheck
                 AccessTools.Method(typeof(ThingMaker), nameof(ThingMaker.MakeThing), new[] { typeof(ThingDef), typeof(ThingDef) }),
                 "ThingMaker.MakeThing(ThingDef,ThingDef)",
                 core: true);
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(WorkGiver_DoBill), "TryFindBestBillIngredientsInSet"),
+                "WorkGiver_DoBill.TryFindBestBillIngredientsInSet");
+            CheckPatched(harmony,
+                AccessTools.Constructor(typeof(Bill), new[] { typeof(RecipeDef), typeof(Precept_ThingStyle) }),
+                "Bill(RecipeDef,Precept_ThingStyle)");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(Bill), nameof(Bill.IsFixedOrAllowedIngredient), new[] { typeof(Thing) }),
+                "Bill.IsFixedOrAllowedIngredient(Thing)");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(Bill), nameof(Bill.IsFixedOrAllowedIngredient), new[] { typeof(ThingDef) }),
+                "Bill.IsFixedOrAllowedIngredient(ThingDef)");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(CompIngredients), nameof(CompIngredients.PreAbsorbStack)),
+                "CompIngredients.PreAbsorbStack");
 
             WarnOptionalBridge(
                 new[] { "RJW.GonadzReloaded" },

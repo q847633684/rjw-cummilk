@@ -266,6 +266,23 @@
     <MilkCum.EnableTissueAdaptationDesc>长期偏满时扩大容量，长期偏空时回缩。</MilkCum.EnableTissueAdaptationDesc>
     <MilkCum.EnableMilkQuality>乳汁质量</MilkCum.EnableMilkQuality>
     <MilkCum.EnableMilkQualityDesc>按饥饿和炎症计算奶质，并影响乳腺炎阈值、食用心情和喂养选择。</MilkCum.EnableMilkQualityDesc>
+    <MilkCum.FluidRecipes>体液料理</MilkCum.FluidRecipes>
+    <MilkCum.FluidRecipesDesc>让含牛奶的料理也能用人乳、精液和妹汁，并按营养折算。</MilkCum.FluidRecipesDesc>
+    <MilkCum.EnableFluidRecipes>扩展牛奶食谱</MilkCum.EnableFluidRecipes>
+    <MilkCum.EnableFluidRecipesDesc>开启后，接受牛奶的料理也可使用这些特殊体液。新建工单默认不勾选，除非下面的默认项打开。</MilkCum.EnableFluidRecipesDesc>
+    <MilkCum.FluidRecipeDefaultHumanMilk>新建工单允许人乳</MilkCum.FluidRecipeDefaultHumanMilk>
+    <MilkCum.FluidRecipeDefaultHumanMilkDesc>默认关闭，避免厨师在你勾选前耗用人乳。</MilkCum.FluidRecipeDefaultHumanMilkDesc>
+    <MilkCum.FluidRecipeDefaultCum>新建工单允许精液</MilkCum.FluidRecipeDefaultCum>
+    <MilkCum.FluidRecipeDefaultCumDesc>默认关闭，避免厨师在你勾选前耗用精液。</MilkCum.FluidRecipeDefaultCumDesc>
+    <MilkCum.FluidRecipeDefaultGirlCum>新建工单允许妹汁</MilkCum.FluidRecipeDefaultGirlCum>
+    <MilkCum.FluidRecipeDefaultGirlCumDesc>默认关闭，避免厨师在你勾选前耗用妹汁。</MilkCum.FluidRecipeDefaultGirlCumDesc>
+    <MilkCum.FluidRecipeBlacklist>配方黑名单</MilkCum.FluidRecipeBlacklist>
+    <MilkCum.FluidRecipeBlacklistDesc>填写 RecipeDef.defName，用逗号分隔。这些配方不使用人乳、精液和妹汁。</MilkCum.FluidRecipeBlacklistDesc>
+    <MilkCum.FluidMealHuman>人乳{0}</MilkCum.FluidMealHuman>
+    <MilkCum.FluidMealCum>精液{0}</MilkCum.FluidMealCum>
+    <MilkCum.FluidMealGirlCum>妹汁{0}</MilkCum.FluidMealGirlCum>
+    <MilkCum.FluidMealMixed>特调{0}</MilkCum.FluidMealMixed>
+    <MilkCum.FluidMealMixedSource>混合来源</MilkCum.FluidMealMixedSource>
     <MilkCum.EnableToleranceDynamic>耐受动态</MilkCum.EnableToleranceDynamic>
     <MilkCum.EnableToleranceDynamicDesc>按泌乳强度累积耐受，并随时间回落。</MilkCum.EnableToleranceDynamicDesc>
     <MilkCum.RjwLactatingInSexDesc>性互动中显示泌乳状态</MilkCum.RjwLactatingInSexDesc>

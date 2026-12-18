@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
@@ -195,6 +196,53 @@ public class Widget_AdvancedSettings
         DrawMenuToggle(list, Lang.Misc, ref MilkCumSettings.showMiscOptions);
         SettingsUi.Checkbox(list, "MilkCum.ForceChineseKinshipLabels",
             ref MilkCumSettings.forceChineseKinshipLabels, "MilkCum.ForceChineseKinshipLabelsDesc");
+        DrawFluidRecipeBlock(list);
+    }
+
+    static string fluidRecipeBlacklistBuffer;
+
+    private static void DrawFluidRecipeBlock(Listing_Standard list)
+    {
+        SettingsUi.SectionHeader(list, "MilkCum.FluidRecipes", "MilkCum.FluidRecipesDesc");
+        SettingsUi.Checkbox(list, "MilkCum.EnableFluidRecipes", ref MilkCumSettings.enableFluidRecipes, "MilkCum.EnableFluidRecipesDesc");
+        SettingsUi.Checkbox(list, "MilkCum.FluidRecipeDefaultHumanMilk", ref MilkCumSettings.fluidRecipeDefaultHumanMilk, "MilkCum.FluidRecipeDefaultHumanMilkDesc",
+            enabled: MilkCumSettings.enableFluidRecipes);
+        SettingsUi.Checkbox(list, "MilkCum.FluidRecipeDefaultCum", ref MilkCumSettings.fluidRecipeDefaultCum, "MilkCum.FluidRecipeDefaultCumDesc",
+            enabled: MilkCumSettings.enableFluidRecipes);
+        SettingsUi.Checkbox(list, "MilkCum.FluidRecipeDefaultGirlCum", ref MilkCumSettings.fluidRecipeDefaultGirlCum, "MilkCum.FluidRecipeDefaultGirlCumDesc",
+            enabled: MilkCumSettings.enableFluidRecipes);
+        fluidRecipeBlacklistBuffer ??= string.Join(", ", MilkCumSettings.fluidRecipeBlacklist ?? new List<string>());
+        Rect blacklistLabel = list.GetRect(Text.LineHeight);
+        Widgets.Label(blacklistLabel, "MilkCum.FluidRecipeBlacklist".Translate());
+        TooltipHandler.TipRegion(blacklistLabel, "MilkCum.FluidRecipeBlacklistDesc".Translate());
+        string edited = list.TextEntry(fluidRecipeBlacklistBuffer);
+        if (edited != fluidRecipeBlacklistBuffer)
+        {
+            fluidRecipeBlacklistBuffer = edited;
+            ApplyFluidRecipeBlacklist(normalizeBuffer: false);
+        }
+        list.Gap(2f);
+    }
+
+    internal static void CommitFluidRecipeBlacklist()
+    {
+        if (fluidRecipeBlacklistBuffer == null) return;
+        ApplyFluidRecipeBlacklist(normalizeBuffer: true);
+    }
+
+    static void ApplyFluidRecipeBlacklist(bool normalizeBuffer)
+    {
+        var next = new List<string>();
+        foreach (string part in fluidRecipeBlacklistBuffer.Split(new[] { ',', '，', ';', '\n' }, StringSplitOptions.RemoveEmptyEntries))
+        {
+            string name = part.Trim();
+            if (name.Length > 0 && !next.Contains(name))
+                next.Add(name);
+        }
+        MilkCumSettings.fluidRecipeBlacklist = next;
+        if (normalizeBuffer)
+            fluidRecipeBlacklistBuffer = string.Join(", ", next);
+        FluidRecipeExtender.ApplyDefaultFilters();
     }
 
     private static void DrawMenuToggle(Listing_Standard list, string who, ref bool value)

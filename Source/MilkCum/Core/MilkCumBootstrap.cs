@@ -20,6 +20,7 @@ public static class MilkCumBootstrap
         EventHelper.OnPostNewGame += MilkCumMod.Settings.UpdateMilkCumSettings;
         EventHelper.OnPostLoadGame += MilkCumMod.Settings.UpdateMilkCumSettings;
         EventHelper.OnSettingsChanged += GeneHelper.ReloadImpliedGenes;
+        EventHelper.OnSettingsChanged += FluidRecipeExtender.ApplyDefaultFilters;
         EventHelper.OnPostLoadLong += Init;
 
         PatchBootstrap.ApplyAll(MilkCumMod.Harmony);
@@ -46,6 +47,7 @@ public static class MilkCumBootstrap
             humanMilkCheese.description = cheese.description;
         }
         RaceMilkDefaultsBootstrap.Apply();
+        FluidRecipeExtender.ScanAndExtend();
     }
 
     /// <summary>启动覆写前检测其它模组是否已改过挤奶/泌乳 Def，便于排查共存冲突（仍继续覆写为本模类型）。</summary>

@@ -43,6 +43,7 @@ public class JobGiver_StealMilk : ThinkNode_JobGiver
         foreach (Thing t in pawn.Map.listerThings.ThingsInGroup(ThingRequestGroup.FoodSourceNotPlantOrTree))
         {
             if (t == null || t.Destroyed || t.IsForbidden(pawn)) continue;
+            if (FluidRecipeExtender.IsExtendedMeal(t)) continue;
             var show = t.TryGetComp<CompShowProducer>();
             if (show?.producer == null) continue;
             if (useQuality && show.milkQuality < 0.85f) continue;

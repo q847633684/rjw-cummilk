@@ -34,6 +34,7 @@ internal partial class MilkCumSettings : ModSettings
         raceOverridesWidget?.CommitBuffers();
         advancedSettings?.CommitBuffers();
         breastfeedSettings?.CommitBuffers();
+        Widget_AdvancedSettings.CommitFluidRecipeBlacklist();
         MarkCustomIfBuffersChanged(before);
     }
 

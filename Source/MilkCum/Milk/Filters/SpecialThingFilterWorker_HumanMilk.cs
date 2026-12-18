@@ -1,4 +1,5 @@
 using MilkCum.Core;
+using MilkCum.Milk.Helpers;
 using Verse;
 
 namespace MilkCum.Milk.Filters;
@@ -17,14 +18,19 @@ public abstract class SpecialThingFilterWorker_HumanMilkBase : SpecialThingFilte
 
 public class SpecialThingFilterWorker_HumanMilk : SpecialThingFilterWorker_HumanMilkBase
 {
-    public override bool Matches(Thing t) => t?.def != null && IsHumanMilkProduct(t.def);
+    public override bool Matches(Thing t) =>
+        t?.def != null && (IsHumanMilkProduct(t.def) || FluidRecipeExtender.HasHumanMilk(t));
     public override bool AlwaysMatches(ThingDef def) => IsHumanMilkProduct(def);
-    public override bool CanEverMatch(ThingDef def) => IsHumanMilkProduct(def);
+    public override bool CanEverMatch(ThingDef def) =>
+        IsHumanMilkProduct(def) || FluidRecipeExtender.IsExtendedProduct(def);
 }
 
 public class SpecialThingFilterWorker_NoHumanMilk : SpecialThingFilterWorker_HumanMilkBase
 {
-    public override bool Matches(Thing t) => t?.def != null && !IsHumanMilkProduct(t.def);
-    public override bool AlwaysMatches(ThingDef def) => !IsHumanMilkProduct(def);
-    public override bool CanEverMatch(ThingDef def) => !IsHumanMilkProduct(def);
+    public override bool Matches(Thing t) =>
+        t?.def != null && !IsHumanMilkProduct(t.def) && !FluidRecipeExtender.HasHumanMilk(t);
+    public override bool AlwaysMatches(ThingDef def) =>
+        !IsHumanMilkProduct(def) && !FluidRecipeExtender.IsExtendedProduct(def);
+    public override bool CanEverMatch(ThingDef def) =>
+        !IsHumanMilkProduct(def) || FluidRecipeExtender.IsExtendedProduct(def);
 }

@@ -1,11 +1,9 @@
 using HarmonyLib;
+using MilkCum.Milk.Helpers;
 using RimWorld;
 using rjw;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Verse;
 
 namespace Cumpilation.Reactions.Patches;
@@ -45,5 +43,7 @@ public class Patch_IngestMeal_UpdateRecordAndGiveThoughts
             }
         }
 
+        if (__instance is CompIngredients dropped)
+            FluidRecipeExtender.RecordDroppedMealFluids(ingester, dropped.parent);
     }
 }

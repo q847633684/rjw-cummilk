@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-	<!-- 润滑凝胶：妹汁 + 草药 + 中性胺；短时润滑，无成瘾 -->
+	<!-- 润滑凝胶：妹汁 + 草药；短时润滑，无成瘾 -->
 	<ThingDef ParentName="MakeableDrugBase">
 		<defName>MilkCum_LubricantGel</defName>
 		<label>lubricant gel</label>
@@ -12,8 +12,8 @@
 		</graphicData>
 		<rotatable>false</rotatable>
 		<statBases>
-			<WorkToMake>400</WorkToMake>
-			<MarketValue>18</MarketValue>
+			<WorkToMake>250</WorkToMake>
+			<MarketValue>16</MarketValue>
 			<Mass>0.08</Mass>
 		</statBases>
 		<techLevel>Industrial</techLevel>
@@ -35,6 +35,8 @@
 		</ingestible>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_BasicFluidDrugs</researchPrerequisite>
+			<workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+			<workSkill>Intellectual</workSkill>
 			<recipeUsers>
 				<li>DrugLab</li>
 			</recipeUsers>
@@ -44,7 +46,6 @@
 		<costList>
 			<MilkCum_GirlCum>2</MilkCum_GirlCum>
 			<MedicineHerbal>1</MedicineHerbal>
-			<Neutroamine>1</Neutroamine>
 		</costList>
 		<comps>
 			<li Class="CompProperties_Drug">
@@ -66,8 +67,8 @@
 		</graphicData>
 		<rotatable>false</rotatable>
 		<statBases>
-			<WorkToMake>600</WorkToMake>
-			<MarketValue>35</MarketValue>
+			<WorkToMake>350</WorkToMake>
+			<MarketValue>20</MarketValue>
 			<Mass>0.05</Mass>
 		</statBases>
 		<techLevel>Industrial</techLevel>
@@ -90,6 +91,11 @@
 		</ingestible>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_BasicFluidDrugs</researchPrerequisite>
+			<workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+			<workSkill>Intellectual</workSkill>
+			<skillRequirements>
+				<Intellectual>2</Intellectual>
+			</skillRequirements>
 			<recipeUsers>
 				<li>DrugLab</li>
 			</recipeUsers>
@@ -97,7 +103,7 @@
 			<displayPriority>1861</displayPriority>
 		</recipeMaker>
 		<costList>
-			<MilkCum_GirlCum>4</MilkCum_GirlCum>
+			<MilkCum_GirlCum>3</MilkCum_GirlCum>
 			<MedicineHerbal>1</MedicineHerbal>
 		</costList>
 		<comps>

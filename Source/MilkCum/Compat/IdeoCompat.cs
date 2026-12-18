@@ -85,16 +85,18 @@ public static class IdeoCompat
     public static void NotifyIngestedHumanMilkProduct(Pawn ingester, Thing product)
     {
         if (!ModsConfig.IdeologyActive || ingester == null || product?.def == null) return;
-        if (!IsHumanMilkish(product.def)) return;
+        if (!IsHumanMilkish(product)) return;
         if (HasPrecept(ingester, "MilkCum_MilkDiet_Required") && MilkCumDefOf.MilkCum_Ideo_MilkDietRequired != null)
             TryMemory(ingester, MilkCumDefOf.MilkCum_Ideo_MilkDietRequired);
         if (HasPrecept(ingester, "MilkCum_MilkDiet_Forbidden") && MilkCumDefOf.MilkCum_Ideo_MilkDietForbidden != null)
             TryMemory(ingester, MilkCumDefOf.MilkCum_Ideo_MilkDietForbidden);
     }
 
-    static bool IsHumanMilkish(ThingDef def)
+    static bool IsHumanMilkish(Thing product)
     {
-        if (def == null) return false;
+        if (product?.def == null) return false;
+        if (FluidRecipeExtender.HasHumanMilk(product)) return true;
+        ThingDef def = product.def;
         if (def == MilkCumDefOf.MilkCum_HumanMilk) return true;
         string n = def.defName ?? "";
         return n.StartsWith("MilkCum_HumanMilk") || n == "VCE_HumanMilkCheese";
