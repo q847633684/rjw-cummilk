@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationSequence">
+    <operations>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/StorytellerDef[defName="RDF_PlayDrone"]/comps</xpath>
+        <value>
+          <li Class="StorytellerCompProperties_OnOffCycle">
+            <incident>RDF_Odyssey_FeralDronePulseIncident</incident>
+            <minDaysPassed>12</minDaysPassed>
+            <onDays>1</onDays>
+            <offDays>34</offDays>
+            <numIncidentsRange>1</numIncidentsRange>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/StorytellerDef[defName="RDF_Mistress"]/comps</xpath>
+        <value>
+          <li Class="StorytellerCompProperties_OnOffCycle">
+            <incident>RDF_Odyssey_FeralDronePulseIncident</incident>
+            <minDaysPassed>8</minDaysPassed>
+            <onDays>3</onDays>
+            <offDays>13</offDays>
+            <numIncidentsRange>1</numIncidentsRange>
+          </li>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+</Patch>

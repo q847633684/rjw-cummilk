@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ResearchProjectDef>
+    <defName>RDF_DollPressResearch</defName>
+    <label>RDF doll pressing</label>
+    <description>Develop permanent RDF conversion vats based on growth-vat technology. The press consumes bulk Latex to form and cure a seamless autonomous Doll shell around an adult humanlike subject.</description>
+    <tab>RDF_Research</tab>
+    <baseCost>1800</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>RDF_ProductionResearch</li>
+      <li>GrowthVats</li>
+    </prerequisites>
+    <researchViewX>3.0</researchViewX>
+    <researchViewY>1.6</researchViewY>
+  </ResearchProjectDef>
+</Defs>

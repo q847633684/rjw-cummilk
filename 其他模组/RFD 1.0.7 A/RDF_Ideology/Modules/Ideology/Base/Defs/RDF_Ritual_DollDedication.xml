@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <PreceptDef Abstract="True" Name="RDF_RitualPreceptBase">
+    <issue>Ritual</issue><impact>Medium</impact><preceptClass>Precept_Ritual</preceptClass><countsTowardsPreceptLimit>false</countsTowardsPreceptLimit>
+    <selectionWeight>1.0</selectionWeight><displayOrderInImpact>90</displayOrderInImpact><receivesExpectationsQualityOffset>true</receivesExpectationsQualityOffset>
+    <canGenerateAsSpecialPrecept>false</canGenerateAsSpecialPrecept><requiredMemes><li>RDF_RubberPerfection</li></requiredMemes>
+  </PreceptDef>
+  <PreceptDef ParentName="RDF_RitualPreceptBase">
+    <defName>RDF_Ritual_DollDedication</defName><label>Doll Dedication</label><iconPath>UI/Ideology/RDF/Ritual_DollDedication</iconPath>
+    <description>A public RDF finishing ceremony. One colonist is presented as the dedication subject while the colony gathers around an altar, ideogram, or ritual spot to celebrate deliberate refinement, purpose, and manufactured beauty. It does not force any physical transformation.</description>
+    <ritualPatternBase>RDF_RitualPattern_DollDedication</ritualPatternBase>
+  </PreceptDef>
+  <RitualPatternDef>
+    <defName>RDF_RitualPattern_DollDedication</defName>
+    <canStartAnytime>true</canStartAnytime><ritualObligationTargetFilter>AnyIdeoBuildingOrRitualSpot</ritualObligationTargetFilter><ritualTargetFilter>IdeoBuildingOrRitualSpot</ritualTargetFilter>
+    <alwaysStartAnytime>true</alwaysStartAnytime><nameMaker>NamerRitualFestival</nameMaker><ritualOnlyForIdeoMembers>true</ritualOnlyForIdeoMembers><tags Inherit="False" />
+    <ritualBehavior>RDF_RitualBehavior_DollDedication</ritualBehavior><ritualOutcomeEffect>RDF_RitualOutcome_DollDedication</ritualOutcomeEffect>
+  </RitualPatternDef>
+
+  <RitualBehaviorDef>
+    <defName>RDF_RitualBehavior_DollDedication</defName><workerClass>RitualBehaviorWorker</workerClass><durationTicks>8500</durationTicks>
+    <letterTitle>{RITUAL_labelCap}</letterTitle><letterText>A Doll Dedication ceremony is underway.</letterText>
+    <roles>
+      <li Class="RitualRoleColonist"><label>dedication subject</label><categoryLabel>dedication subject</categoryLabel><id>subject</id><maxCount>1</maxCount><substitutable>false</substitutable><required>true</required><ignoreBleeding>true</ignoreBleeding><missingDesc>a colonist chosen for public RDF dedication</missingDesc><countsAsParticipant>true</countsAsParticipant></li>
+    </roles>
+    <stages>
+      <li><ignoreDurationToFinishAfterStage>true</ignoreDurationToFinishAfterStage><defaultDuty>Spectate</defaultDuty>
+        <endTriggers><li Class="StageEndTrigger_DurationPercentage"><percentage>0.40</percentage></li></endTriggers>
+        <roleBehaviors><li><roleId>subject</roleId><dutyDef>Idle</dutyDef><customPositions><li Class="RitualPosition_BesideThing" /></customPositions></li></roleBehaviors>
+        <visualEffectDef>Speech</visualEffectDef>
+      </li>
+      <li><defaultDuty>Party</defaultDuty><endTriggers><li Class="StageEndTrigger_DurationPercentage"><percentage>1</percentage></li></endTriggers></li>
+    </stages>
+  </RitualBehaviorDef>
+
+  <RitualOutcomeEffectDef>
+    <defName>RDF_RitualOutcome_DollDedication</defName><description>Depending on ritual quality, participants receive a lasting memory of the dedication.</description>
+    <startingQuality>0.40</startingQuality><workerClass>RitualOutcomeEffectWorker_FromQuality</workerClass>
+    <comps><li Class="RitualOutcomeComp_ParticipantCount"><label>participant count</label><curve><points><li>(1, 0.0)</li><li>(4, 0.10)</li><li>(8, 0.18)</li><li>(12, 0.22)</li></points></curve></li></comps>
+    <outcomeChances>
+      <li><label>messy</label><chance>0.08</chance><memory>RDF_DollDedication_Messy</memory><description>The {0} felt poorly organized and unfinished.</description><positivityIndex>-2</positivityIndex></li>
+      <li><label>serviceable</label><chance>0.22</chance><memory>RDF_DollDedication_Serviceable</memory><description>The {0} was acceptable factory work.</description><positivityIndex>-1</positivityIndex></li>
+      <li><label>polished</label><chance>0.50</chance><memory>RDF_DollDedication_Polished</memory><description>The {0} felt polished, purposeful, and properly presented.</description><positivityIndex>1</positivityIndex></li>
+      <li><label>perfect finish</label><chance>0.20</chance><memory>RDF_DollDedication_Perfect</memory><description>The {0} looked like a perfect expression of RDF refinement.</description><positivityIndex>2</positivityIndex></li>
+    </outcomeChances>
+  </RitualOutcomeEffectDef>
+
+  <ThoughtDef Name="RDF_RitualMemoryBase" Abstract="True"><thoughtClass>Thought_AttendedRitual</thoughtClass><durationDays>6</durationDays><stackLimit>3</stackLimit><showBubble>true</showBubble><validWhileDespawned>true</validWhileDespawned></ThoughtDef>
+  <ThoughtDef ParentName="RDF_RitualMemoryBase"><defName>RDF_DollDedication_Messy</defName><stages><li><label>messy Doll Dedication</label><description>That dedication looked unfinished. RDF can do better.</description><baseMoodEffect>-4</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef ParentName="RDF_RitualMemoryBase"><defName>RDF_DollDedication_Serviceable</defName><stages><li><label>serviceable Doll Dedication</label><description>The ceremony did its job, even if it lacked polish.</description><baseMoodEffect>1</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef ParentName="RDF_RitualMemoryBase"><defName>RDF_DollDedication_Polished</defName><stages><li><label>polished Doll Dedication</label><description>The presentation was smooth, deliberate, and satisfying.</description><baseMoodEffect>5</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef ParentName="RDF_RitualMemoryBase"><defName>RDF_DollDedication_Perfect</defName><stages><li><label>perfect Doll Dedication</label><description>Every detail was controlled. That was RDF perfection made visible.</description><baseMoodEffect>8</baseMoodEffect></li></stages></ThoughtDef>
+</Defs>

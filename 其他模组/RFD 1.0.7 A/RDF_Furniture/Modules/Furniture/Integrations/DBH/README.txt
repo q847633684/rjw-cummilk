@@ -1,0 +1,1 @@
+Optional Dubs Bad Hygiene integration. When BadHygiene.dll is installed, completed DBH takeShower jobs remove 0.20 severity from RDF Liquid Latex coating. Baths, sinks, wash buckets and other washing jobs are not affected.

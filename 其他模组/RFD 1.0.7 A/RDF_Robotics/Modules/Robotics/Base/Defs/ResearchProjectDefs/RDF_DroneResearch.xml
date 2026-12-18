@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Shared RDF research tab: RDF_Research is provided by the main RDF package. -->
+  <ResearchProjectDef>
+    <defName>RDF_Drones_MkI</defName>
+    <label>RDF drones Mk-I</label>
+    <description>Develop the first generation of RDF doll-mechs, together with the basic doll-core workflow, RDF doll gestator and dedicated RDF drone recharger.</description>
+    <tab>RDF_Research</tab>
+    <baseCost>700</baseCost>
+    <techLevel>Industrial</techLevel>
+    <requiresMechanitor>true</requiresMechanitor>
+    <prerequisites><li>BasicMechtech</li></prerequisites>
+    <researchViewX>6.0</researchViewX><researchViewY>2.5</researchViewY>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>RDF_Drones_MkII</defName>
+    <label>RDF drones Mk-II</label>
+    <description>Refine RDF doll-mechs into smoother hybrid Mk-II bodies and unlock Advanced Doll Cores for second-generation drone gestation.</description>
+    <tab>RDF_Research</tab>
+    <baseCost>1600</baseCost>
+    <techLevel>Spacer</techLevel>
+    <requiresMechanitor>true</requiresMechanitor>
+    <prerequisites><li>RDF_Drones_MkI</li><li>StandardMechtech</li></prerequisites>
+    <researchViewX>7.5</researchViewX><researchViewY>2.5</researchViewY>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>RDF_Drones_MkIII</defName>
+    <label>RDF drones Mk-III</label>
+    <description>Perfect the organic-synthetic Mk-III RDF drone bodies, combining high mechtech with advanced RDF neural cores.</description>
+    <tab>RDF_Research</tab>
+    <baseCost>3200</baseCost>
+    <techLevel>Ultra</techLevel>
+    <requiresMechanitor>true</requiresMechanitor>
+    <prerequisites><li>RDF_Drones_MkII</li><li>HighMechtech</li></prerequisites>
+    <researchViewX>9.0</researchViewX><researchViewY>2.5</researchViewY>
+  </ResearchProjectDef>
+</Defs>

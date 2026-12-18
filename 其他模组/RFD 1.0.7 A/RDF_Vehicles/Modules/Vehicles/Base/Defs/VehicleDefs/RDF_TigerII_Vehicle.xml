@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <Vehicles.VehicleDef ParentName="BaseVehiclePawn">
+    <defName>RDF_TigerII</defName>
+    <label>RDF Tiger II</label>
+    <description><![CDATA[A heavy RDF combat vehicle inspired by the broad silhouette of a Tiger II. One colonist operates both movement and the main turret. This is an early functional test vehicle.]]></description>
+
+    <graphicData>
+      <texPath>Things/Vehicles/RDF/TigerII/RDF_TigerII_Body</texPath>
+      <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(4.0, 5.5)</drawSize>
+    </graphicData>
+
+    <fillPercent>1</fillPercent>
+    <buildDef>RDF_TigerII_Blueprint</buildDef>
+    <size>(3, 4)</size>
+    <vehicleCategory>Combat</vehicleCategory>
+    <techLevel>Industrial</techLevel>
+    <vehicleType>Land</vehicleType>
+
+    <soundOneShotsOnEvent>
+      <li>
+        <key>IgnitionOn</key>
+        <value>RDF_TigerII_EngineStart</value>
+      </li>
+      <li>
+        <key>IgnitionOff</key>
+        <value>RDF_TigerII_EngineStop</value>
+      </li>
+    </soundOneShotsOnEvent>
+    <soundSustainersOnEvent>
+      <li>
+        <start>IgnitionOn</start>
+        <stop>IgnitionOff</stop>
+        <value>RDF_TigerII_EngineLoop</value>
+      </li>
+    </soundSustainersOnEvent>
+
+    <statBases>
+      <MarketValue>6200</MarketValue>
+      <ArmorRating_Blunt>0.70</ArmorRating_Blunt>
+      <ArmorRating_Sharp>1.25</ArmorRating_Sharp>
+      <ArmorRating_Heat>1.20</ArmorRating_Heat>
+      <Flammability>0.05</Flammability>
+    </statBases>
+
+    <vehicleStats>
+      <Mass>5400</Mass>
+      <MoveSpeed>6.1</MoveSpeed>
+      <CargoCapacity>120</CargoCapacity>
+      <RepairRate>0.30</RepairRate>
+      <AccelerationRate>0.055</AccelerationRate>
+      <BodyIntegrity>1</BodyIntegrity>
+    </vehicleStats>
+
+    <properties>
+      <diagonalRotation>true</diagonalRotation>
+      <worldSpeedMultiplier>0.75</worldSpeedMultiplier>
+      <offRoadMultiplier>0.80</offRoadMultiplier>
+      <winterSpeedMultiplier>1.25</winterSpeedMultiplier>
+      <roles>
+        <li>
+          <key>driverOperator</key>
+          <label>driver / gunner</label>
+          <slots>1</slots>
+          <slotsToOperate>1</slotsToOperate>
+          <handlingTypes>
+            <li>Movement, Turret</li>
+          </handlingTypes>
+          <turretIds>
+            <li>mainTurret</li>
+            <li>secondaryTurret</li>
+          </turretIds>
+          <hitbox>
+            <cells>
+              <li>(0, 0)</li>
+            </cells>
+          </hitbox>
+        </li>
+      </roles>
+    </properties>
+
+    <comps>
+      <li Class="Vehicles.CompProperties_FueledTravel">
+        <fuelType>Chemfuel</fuelType>
+        <leakDef>Filth_Fuel</leakDef>
+        <fuelConsumptionRate>20</fuelConsumptionRate>
+        <fuelCapacity>120</fuelCapacity>
+        <fuelConsumptionWorldMultiplier>0.75</fuelConsumptionWorldMultiplier>
+      </li>
+      <li Class="Vehicles.CompProperties_VehicleTurrets">
+        <turrets>
+          <li>
+            <turretDef>RDF_TigerII_MainTurret</turretDef>
+            <renderProperties>
+              <!-- v0.1.7: measured against the actual RDF hull turret-ring centers. -->
+              <north>(0, 0.64)</north>
+              <south>(0, -0.02)</south>
+              <east>(0.30, 0.29)</east>
+              <west>(-0.38, 0.35)</west>
+              <northEast>(0.45, 0.45)</northEast>
+              <southEast>(0.01, -0.01)</southEast>
+              <southWest>(-0.01, -0.01)</southWest>
+              <northWest>(-0.45, 0.45)</northWest>
+            </renderProperties>
+            <gizmoLabel>Main gun</gizmoLabel>
+            <targetPersists>true</targetPersists>
+            <autoTargeting>true</autoTargeting>
+            <manualTargeting>true</manualTargeting>
+            <angleRestricted />
+            <aimPieOffset>(0, 0)</aimPieOffset>
+            <drawLayer>2</drawLayer>
+            <key>mainTurret</key>
+          </li>
+          <li>
+            <turretDef>RDF_TigerII_SecondaryTurret</turretDef>
+            <renderProperties>
+              <north>(0.65, -0.62)</north>
+              <south>(-0.65, 0.62)</south>
+              <east>(-0.62, -0.65)</east>
+              <west>(0.62, 0.65)</west>
+            </renderProperties>
+            <gizmoLabel>Automatic defense turret</gizmoLabel>
+            <targeting>Pawn</targeting>
+            <targetPersists>true</targetPersists>
+            <autoTargeting>true</autoTargeting>
+            <manualTargeting>false</manualTargeting>
+            <angleRestricted />
+            <aimPieOffset>(0, 0)</aimPieOffset>
+            <drawLayer>3</drawLayer>
+            <key>secondaryTurret</key>
+          </li>
+        </turrets>
+      </li>
+      <li Class="Vehicles.CompProperties_UpgradeTree">
+        <def>RDF_TigerII_UpgradeTree</def>
+      </li>
+      <li Class="RDF.Vehicles.CompProperties_RDFTigerRuntime" />
+    </comps>
+
+    <components>
+      <li>
+        <key>Engine</key>
+        <label>engine</label>
+        <health>250</health>
+        <priorityStatEfficiency>true</priorityStatEfficiency>
+        <depth>Internal</depth>
+        <hitbox><cells><li>(0, -1)</li></cells></hitbox>
+        <categories><li>MoveSpeed</li></categories>
+      </li>
+      <li>
+        <key>LeftTrack</key>
+        <label>left track</label>
+        <health>360</health>
+        <depth>External</depth>
+        <tags><li>Wheel</li></tags>
+        <hitbox><fallthrough>false</fallthrough><side>Left</side></hitbox>
+        <categories><li>MoveSpeed</li></categories>
+      </li>
+      <li>
+        <key>RightTrack</key>
+        <label>right track</label>
+        <health>360</health>
+        <depth>External</depth>
+        <tags><li>Wheel</li></tags>
+        <hitbox><fallthrough>false</fallthrough><side>Right</side></hitbox>
+        <categories><li>MoveSpeed</li></categories>
+      </li>
+      <li>
+        <key>Gearbox</key>
+        <label>gearbox</label>
+        <health>180</health>
+        <depth>Internal</depth>
+        <hitbox><cells><li>(0, 0)</li></cells></hitbox>
+        <categories><li>MoveSpeed</li></categories>
+      </li>
+      <li>
+        <key>FrontArmor</key>
+        <label>front armor</label>
+        <health>520</health>
+        <depth>External</depth>
+        <armor><ArmorRating_Blunt>0.82</ArmorRating_Blunt><ArmorRating_Sharp>1.55</ArmorRating_Sharp></armor>
+        <hitbox><side>Front</side></hitbox>
+      </li>
+      <li>
+        <key>LeftArmor</key>
+        <label>left armor</label>
+        <health>430</health>
+        <depth>External</depth>
+        <armor><ArmorRating_Blunt>0.75</ArmorRating_Blunt><ArmorRating_Sharp>1.30</ArmorRating_Sharp></armor>
+        <hitbox><side>Left</side></hitbox>
+      </li>
+      <li>
+        <key>RightArmor</key>
+        <label>right armor</label>
+        <health>430</health>
+        <depth>External</depth>
+        <armor><ArmorRating_Blunt>0.75</ArmorRating_Blunt><ArmorRating_Sharp>1.30</ArmorRating_Sharp></armor>
+        <hitbox><side>Right</side></hitbox>
+      </li>
+      <li>
+        <key>RearArmor</key>
+        <label>rear armor</label>
+        <health>290</health>
+        <depth>External</depth>
+        <armor><ArmorRating_Blunt>0.65</ArmorRating_Blunt><ArmorRating_Sharp>0.95</ArmorRating_Sharp></armor>
+        <hitbox><side>Back</side></hitbox>
+      </li>
+      <li>
+        <key>FuelTank</key>
+        <label>fuel tank</label>
+        <health>130</health>
+        <depth>Internal</depth>
+        <reactors><li Class="Vehicles.Reactor_FuelLeak" /></reactors>
+        <hitbox><cells><li>(0, -1)</li></cells></hitbox>
+      </li>
+      <li>
+        <key>TurretMount</key>
+        <label>turret mount</label>
+        <health>260</health>
+        <depth>Internal</depth>
+        <hitbox><cells><li>(0, 1)</li></cells></hitbox>
+      </li>
+      <li>
+        <key>Roof</key>
+        <label>roof</label>
+        <health>260</health>
+        <depth>External</depth>
+        <hitWeight>8</hitWeight>
+        <armor><ArmorRating_Blunt>0.78</ArmorRating_Blunt><ArmorRating_Sharp>1.20</ArmorRating_Sharp></armor>
+      </li>
+    </components>
+  </Vehicles.VehicleDef>
+</Defs>

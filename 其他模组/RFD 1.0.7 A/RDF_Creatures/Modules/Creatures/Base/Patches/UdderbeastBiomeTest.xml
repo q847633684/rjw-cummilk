@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/BiomeDef[defName="TemperateForest"]/wildAnimals</xpath>
+    <value>
+      <RDF_Udderbeast>0.018</RDF_Udderbeast>
+    </value>
+  </Operation>
+</Patch>

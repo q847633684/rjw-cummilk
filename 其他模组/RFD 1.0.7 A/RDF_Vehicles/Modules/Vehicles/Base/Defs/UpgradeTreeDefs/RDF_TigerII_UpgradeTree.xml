@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Functional first-pass upgrade tree for RDF Tiger II.
+    Values/costs are intentionally test-balance and can be tuned after gameplay testing.
+  -->
+  <Vehicles.UpgradeTreeDef>
+    <defName>RDF_TigerII_UpgradeTree</defName>
+    <nodes>
+      <li>
+        <key>RDF_TigerII_ArmorPlating</key>
+        <label>Armor Plating</label>
+        <description>Add reinforced RDF composite plates and strengthen the tank's major components.</description>
+        <upgradeExplanation>More armor and substantially more component health.</upgradeExplanation>
+        <icon>UI/RDF/Upgrades/RDF_TigerII_Upgrade_Armor</icon>
+        <work>4500</work>
+        <gridCoordinate>(0, 0)</gridCoordinate>
+        <upgrades>
+          <li Class="Vehicles.VehicleUpgrade">
+            <armor>
+              <li>
+                <key>FrontArmor</key>
+                <statModifiers>
+                  <ArmorRating_Blunt>0.20</ArmorRating_Blunt>
+                  <ArmorRating_Sharp>0.35</ArmorRating_Sharp>
+                </statModifiers>
+                <type>Add</type>
+              </li>
+              <li>
+                <key>LeftArmor</key>
+                <statModifiers>
+                  <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+                  <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+                </statModifiers>
+                <type>Add</type>
+              </li>
+              <li>
+                <key>RightArmor</key>
+                <statModifiers>
+                  <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+                  <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+                </statModifiers>
+                <type>Add</type>
+              </li>
+              <li>
+                <key>RearArmor</key>
+                <statModifiers>
+                  <ArmorRating_Blunt>0.10</ArmorRating_Blunt>
+                  <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                </statModifiers>
+                <type>Add</type>
+              </li>
+              <li>
+                <key>Roof</key>
+                <statModifiers>
+                  <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+                  <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+                </statModifiers>
+                <type>Add</type>
+              </li>
+            </armor>
+            <health>
+              <li><key>FrontArmor</key><value>160</value><type>Add</type></li>
+              <li><key>LeftArmor</key><value>120</value><type>Add</type></li>
+              <li><key>RightArmor</key><value>120</value><type>Add</type></li>
+              <li><key>RearArmor</key><value>100</value><type>Add</type></li>
+              <li><key>Roof</key><value>100</value><type>Add</type></li>
+              <li><key>TurretMount</key><value>80</value><type>Add</type></li>
+              <li><key>LeftTrack</key><value>80</value><type>Add</type></li>
+              <li><key>RightTrack</key><value>80</value><type>Add</type></li>
+              <li><key>Engine</key><value>70</value><type>Add</type></li>
+              <li><key>Gearbox</key><value>50</value><type>Add</type></li>
+              <li><key>FuelTank</key><value>40</value><type>Add</type></li>
+            </health>
+          </li>
+        </upgrades>
+        <ingredients>
+          <Steel>180</Steel>
+          <Plasteel>60</Plasteel>
+          <ComponentIndustrial>6</ComponentIndustrial>
+        </ingredients>
+      </li>
+
+      <li>
+        <key>RDF_TigerII_FuelEfficiency</key>
+        <label>Fuel Efficiency</label>
+        <description>Retune the powertrain and fuel delivery system to reduce Chemfuel consumption.</description>
+        <upgradeExplanation>Reduces the Tiger's fuel consumption rate from its base value by 8 fuel/day-equivalent units.</upgradeExplanation>
+        <icon>UI/RDF/Upgrades/RDF_TigerII_Upgrade_Fuel</icon>
+        <work>2800</work>
+        <gridCoordinate>(5, 0)</gridCoordinate>
+        <upgrades>
+          <li Class="Vehicles.StatUpgrade">
+            <statCategories>
+              <li>
+                <def>FuelConsumptionRate</def>
+                <value>-8</value>
+                <type>Add</type>
+              </li>
+            </statCategories>
+          </li>
+        </upgrades>
+        <ingredients>
+          <Steel>80</Steel>
+          <ComponentIndustrial>4</ComponentIndustrial>
+        </ingredients>
+      </li>
+
+      <li>
+        <key>RDF_TigerII_CargoExpansion</key>
+        <label>Cargo Expansion</label>
+        <description>Add external lockers and reorganized internal storage racks.</description>
+        <upgradeExplanation>Adds 180 kg of Vehicle Framework cargo capacity.</upgradeExplanation>
+        <icon>UI/RDF/Upgrades/RDF_TigerII_Upgrade_Cargo</icon>
+        <work>2500</work>
+        <gridCoordinate>(10, 0)</gridCoordinate>
+        <upgrades>
+          <li Class="Vehicles.StatUpgrade">
+            <vehicleStats>
+              <li>
+                <def>CargoCapacity</def>
+                <value>180</value>
+                <type>Add</type>
+              </li>
+            </vehicleStats>
+          </li>
+        </upgrades>
+        <ingredients>
+          <Steel>100</Steel>
+          <ComponentIndustrial>3</ComponentIndustrial>
+        </ingredients>
+      </li>
+
+      <li>
+        <key>RDF_TigerII_DollCannonConversion</key>
+        <label>Doll Cannon Conversion</label>
+        <description>Replace the standard main gun with an RDF Doll Cannon. It projects the existing Restrictive/Constraining Doll Coating as a broad liquid cone and coats hostile pawns caught in the spray.</description>
+        <upgradeExplanation>Replaces the standard main turret with a cone-spray coating cannon. The conversion keeps manual targeting, automatic targeting and the Main Gun Hold Fire control.</upgradeExplanation>
+        <icon>UI/RDF/Upgrades/RDF_TigerII_Upgrade_DollCannon</icon>
+        <work>5000</work>
+        <gridCoordinate>(5, 5)</gridCoordinate>
+        <upgrades>
+          <li Class="Vehicles.TurretUpgrade">
+            <turrets>
+              <li>
+                <turretDef>RDF_TigerII_DollCannon</turretDef>
+                <renderProperties>
+                  <!-- Identical seating to the corrected standard main turret. -->
+                  <north>(0, 0.55)</north>
+                  <south>(0, -0.18)</south>
+                  <east>(0.40, 0.32)</east>
+                  <west>(-0.40, 0.32)</west>
+                </renderProperties>
+                <gizmoLabel>Doll Cannon</gizmoLabel>
+                <targetPersists>true</targetPersists>
+                <autoTargeting>true</autoTargeting>
+                <manualTargeting>true</manualTargeting>
+                <angleRestricted />
+                <aimPieOffset>(0, 0)</aimPieOffset>
+                <drawLayer>2</drawLayer>
+                <!-- Keep the original key: operator role + RDF Hold Fire continue to work. -->
+                <key>mainTurret</key>
+              </li>
+            </turrets>
+            <removeTurrets>
+              <li>mainTurret</li>
+            </removeTurrets>
+          </li>
+        </upgrades>
+        <ingredients>
+          <Steel>120</Steel>
+          <Plasteel>40</Plasteel>
+          <ComponentIndustrial>6</ComponentIndustrial>
+        </ingredients>
+      </li>
+    </nodes>
+  </Vehicles.UpgradeTreeDef>
+</Defs>

@@ -1,0 +1,371 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <ThingDef ParentName="RDF_ChairDecoBase">
+    <defName>RDF_ChairEquineDildoDeco_S</defName>
+    <label>chair small equine prop (chair)</label>
+    <description>A small equine-themed RDF prop positioned on a chair or stool by autonomous decorating.</description>
+    <graphicData>
+      <texPath>RDF/Deco/Props/RDF_Equine_S</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.58,0.58)</drawSize>
+      <drawOffsetNorth>(0,0,0.10)</drawOffsetNorth>
+      <drawOffsetEast>(0.10,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.10)</drawOffsetSouth>
+      <drawOffsetWest>(-0.10,0,0)</drawOffsetWest>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_ChairDecoBase">
+    <defName>RDF_ChairEquineDildoDeco_L</defName>
+    <label>chair large equine prop (chair)</label>
+    <description>A large equine-themed RDF prop positioned on a chair or stool by autonomous decorating.</description>
+    <graphicData>
+      <texPath>RDF/Deco/Props/RDF_Equine_L</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.58,0.58)</drawSize>
+      <drawOffsetNorth>(0,0,0.10)</drawOffsetNorth>
+      <drawOffsetEast>(0.10,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.10)</drawOffsetSouth>
+      <drawOffsetWest>(-0.10,0,0)</drawOffsetWest>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_ChairDecoBase">
+    <defName>RDF_ChairEquineDildoDeco_XL</defName>
+    <label>chair extra-large equine prop (chair)</label>
+    <description>A extra-large equine-themed RDF prop positioned on a chair or stool by autonomous decorating.</description>
+    <graphicData>
+      <texPath>RDF/Deco/Props/RDF_Equine_XL</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.58,0.58)</drawSize>
+      <drawOffsetNorth>(0,0,0.10)</drawOffsetNorth>
+      <drawOffsetEast>(0.10,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.10)</drawOffsetSouth>
+      <drawOffsetWest>(-0.10,0,0)</drawOffsetWest>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_ChairDecoBase">
+    <defName>RDF_ChairCanineDildoDeco_S</defName>
+    <label>chair small canine prop (chair)</label>
+    <description>A small canine-themed RDF prop positioned on a chair or stool by autonomous decorating.</description>
+    <graphicData>
+      <texPath>RDF/Deco/Props/RDF_Canine_S</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.58,0.58)</drawSize>
+      <drawOffsetNorth>(0,0,0.10)</drawOffsetNorth>
+      <drawOffsetEast>(0.10,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.10)</drawOffsetSouth>
+      <drawOffsetWest>(-0.10,0,0)</drawOffsetWest>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_ChairDecoBase">
+    <defName>RDF_ChairCanineDildoDeco_L</defName>
+    <label>chair large canine prop (chair)</label>
+    <description>A large canine-themed RDF prop positioned on a chair or stool by autonomous decorating.</description>
+    <graphicData>
+      <texPath>RDF/Deco/Props/RDF_Canine_L</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.58,0.58)</drawSize>
+      <drawOffsetNorth>(0,0,0.10)</drawOffsetNorth>
+      <drawOffsetEast>(0.10,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.10)</drawOffsetSouth>
+      <drawOffsetWest>(-0.10,0,0)</drawOffsetWest>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_ChairDecoBase">
+    <defName>RDF_ChairCanineDildoDeco_XL</defName>
+    <label>chair extra-large canine prop (chair)</label>
+    <description>A extra-large canine-themed RDF prop positioned on a chair or stool by autonomous decorating.</description>
+    <graphicData>
+      <texPath>RDF/Deco/Props/RDF_Canine_XL</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.58,0.58)</drawSize>
+      <drawOffsetNorth>(0,0,0.10)</drawOffsetNorth>
+      <drawOffsetEast>(0.10,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.10)</drawOffsetSouth>
+      <drawOffsetWest>(-0.10,0,0)</drawOffsetWest>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_ChairDecoBase">
+    <defName>RDF_ChairDragonDildoDeco_S</defName>
+    <label>chair small dragon prop (chair)</label>
+    <description>A small dragon-themed RDF prop positioned on a chair or stool by autonomous decorating.</description>
+    <graphicData>
+      <texPath>RDF/Deco/Props/RDF_Dragon_S</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.58,0.58)</drawSize>
+      <drawOffsetNorth>(0,0,0.10)</drawOffsetNorth>
+      <drawOffsetEast>(0.10,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.10)</drawOffsetSouth>
+      <drawOffsetWest>(-0.10,0,0)</drawOffsetWest>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_ChairDecoBase">
+    <defName>RDF_ChairDragonDildoDeco_L</defName>
+    <label>chair large dragon prop (chair)</label>
+    <description>A large dragon-themed RDF prop positioned on a chair or stool by autonomous decorating.</description>
+    <graphicData>
+      <texPath>RDF/Deco/Props/RDF_Dragon_L</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.58,0.58)</drawSize>
+      <drawOffsetNorth>(0,0,0.10)</drawOffsetNorth>
+      <drawOffsetEast>(0.10,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.10)</drawOffsetSouth>
+      <drawOffsetWest>(-0.10,0,0)</drawOffsetWest>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_ChairDecoBase">
+    <defName>RDF_ChairDragonDildoDeco_XL</defName>
+    <label>chair extra-large dragon prop (chair)</label>
+    <description>A extra-large dragon-themed RDF prop positioned on a chair or stool by autonomous decorating.</description>
+    <graphicData>
+      <texPath>RDF/Deco/Props/RDF_Dragon_XL</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.58,0.58)</drawSize>
+      <drawOffsetNorth>(0,0,0.10)</drawOffsetNorth>
+      <drawOffsetEast>(0.10,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.10)</drawOffsetSouth>
+      <drawOffsetWest>(-0.10,0,0)</drawOffsetWest>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_ChairDecoBase">
+    <defName>RDF_ChairTentacleDildoDeco_S</defName>
+    <label>chair small tentacle prop (chair)</label>
+    <description>A small tentacle-themed RDF prop positioned on a chair or stool by autonomous decorating.</description>
+    <graphicData>
+      <texPath>RDF/Deco/Props/RDF_Tentacle_S</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.58,0.58)</drawSize>
+      <drawOffsetNorth>(0,0,0.10)</drawOffsetNorth>
+      <drawOffsetEast>(0.10,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.10)</drawOffsetSouth>
+      <drawOffsetWest>(-0.10,0,0)</drawOffsetWest>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_ChairDecoBase">
+    <defName>RDF_ChairTentacleDildoDeco_L</defName>
+    <label>chair large tentacle prop (chair)</label>
+    <description>A large tentacle-themed RDF prop positioned on a chair or stool by autonomous decorating.</description>
+    <graphicData>
+      <texPath>RDF/Deco/Props/RDF_Tentacle_L</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.58,0.58)</drawSize>
+      <drawOffsetNorth>(0,0,0.10)</drawOffsetNorth>
+      <drawOffsetEast>(0.10,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.10)</drawOffsetSouth>
+      <drawOffsetWest>(-0.10,0,0)</drawOffsetWest>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_ChairDecoBase">
+    <defName>RDF_ChairTentacleDildoDeco_XL</defName>
+    <label>chair extra-large tentacle prop (chair)</label>
+    <description>A extra-large tentacle-themed RDF prop positioned on a chair or stool by autonomous decorating.</description>
+    <graphicData>
+      <texPath>RDF/Deco/Props/RDF_Tentacle_XL</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.58,0.58)</drawSize>
+      <drawOffsetNorth>(0,0,0.10)</drawOffsetNorth>
+      <drawOffsetEast>(0.10,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.10)</drawOffsetSouth>
+      <drawOffsetWest>(-0.10,0,0)</drawOffsetWest>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_ChairDecoBase">
+    <defName>RDF_ChairSmoothPlugDeco_S</defName>
+    <label>chair small smooth plug (chair)</label>
+    <description>A small smooth RDF plug prop positioned on a chair or stool by autonomous decorating.</description>
+    <graphicData>
+      <texPath>RDF/Deco/Props/RDF_Plug_Smooth_S</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.52,0.52)</drawSize>
+      <drawOffsetNorth>(0,0,0.10)</drawOffsetNorth>
+      <drawOffsetEast>(0.10,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.10)</drawOffsetSouth>
+      <drawOffsetWest>(-0.10,0,0)</drawOffsetWest>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_ChairDecoBase">
+    <defName>RDF_ChairSmoothPlugDeco_L</defName>
+    <label>chair large smooth plug (chair)</label>
+    <description>A large smooth RDF plug prop positioned on a chair or stool by autonomous decorating.</description>
+    <graphicData>
+      <texPath>RDF/Deco/Props/RDF_Plug_Smooth_L</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.52,0.52)</drawSize>
+      <drawOffsetNorth>(0,0,0.10)</drawOffsetNorth>
+      <drawOffsetEast>(0.10,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.10)</drawOffsetSouth>
+      <drawOffsetWest>(-0.10,0,0)</drawOffsetWest>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_ChairDecoBase">
+    <defName>RDF_ChairSmoothPlugDeco_XL</defName>
+    <label>chair extra-large smooth plug (chair)</label>
+    <description>A extra-large smooth RDF plug prop positioned on a chair or stool by autonomous decorating.</description>
+    <graphicData>
+      <texPath>RDF/Deco/Props/RDF_Plug_Smooth_XL</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.52,0.52)</drawSize>
+      <drawOffsetNorth>(0,0,0.10)</drawOffsetNorth>
+      <drawOffsetEast>(0.10,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.10)</drawOffsetSouth>
+      <drawOffsetWest>(-0.10,0,0)</drawOffsetWest>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_ChairDecoBase">
+    <defName>RDF_ChairBeadedPlugDeco_S</defName>
+    <label>chair small beaded plug (chair)</label>
+    <description>A small beaded plug RDF prop positioned on a chair or stool by autonomous decorating.</description>
+    <graphicData>
+      <texPath>RDF/Deco/Props/RDF_Plug_Beaded_S</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.52,0.52)</drawSize>
+      <drawOffsetNorth>(0,0,0.10)</drawOffsetNorth>
+      <drawOffsetEast>(0.10,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.10)</drawOffsetSouth>
+      <drawOffsetWest>(-0.10,0,0)</drawOffsetWest>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_ChairDecoBase">
+    <defName>RDF_ChairBeadedPlugDeco_M</defName>
+    <label>chair medium beaded plug (chair)</label>
+    <description>A medium beaded plug RDF prop positioned on a chair or stool by autonomous decorating.</description>
+    <graphicData>
+      <texPath>RDF/Deco/Props/RDF_Plug_Beaded_M</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.52,0.52)</drawSize>
+      <drawOffsetNorth>(0,0,0.10)</drawOffsetNorth>
+      <drawOffsetEast>(0.10,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.10)</drawOffsetSouth>
+      <drawOffsetWest>(-0.10,0,0)</drawOffsetWest>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_ChairDecoBase">
+    <defName>RDF_ChairBeadedPlugDeco_L</defName>
+    <label>chair large beaded plug (chair)</label>
+    <description>A large beaded plug RDF prop positioned on a chair or stool by autonomous decorating.</description>
+    <graphicData>
+      <texPath>RDF/Deco/Props/RDF_Plug_Beaded_L</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.52,0.52)</drawSize>
+      <drawOffsetNorth>(0,0,0.10)</drawOffsetNorth>
+      <drawOffsetEast>(0.10,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.10)</drawOffsetSouth>
+      <drawOffsetWest>(-0.10,0,0)</drawOffsetWest>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_ChairDecoBase">
+    <defName>RDF_ChairBeadedPlugDeco_XL</defName>
+    <label>chair extra-large beaded plug (chair)</label>
+    <description>A extra-large beaded plug RDF prop positioned on a chair or stool by autonomous decorating.</description>
+    <graphicData>
+      <texPath>RDF/Deco/Props/RDF_Plug_Beaded_XL</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.52,0.52)</drawSize>
+      <drawOffsetNorth>(0,0,0.10)</drawOffsetNorth>
+      <drawOffsetEast>(0.10,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.10)</drawOffsetSouth>
+      <drawOffsetWest>(-0.10,0,0)</drawOffsetWest>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_ChairDecoBase">
+    <defName>RDF_ChairTailPlugDeco_S</defName>
+    <label>chair small tail plug (chair)</label>
+    <description>A small tail plug RDF prop positioned on a chair or stool by autonomous decorating.</description>
+    <graphicData>
+      <texPath>RDF/Deco/Props/RDF_Tail_Plug_S</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.52,0.52)</drawSize>
+      <drawOffsetNorth>(0,0,0.10)</drawOffsetNorth>
+      <drawOffsetEast>(0.10,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.10)</drawOffsetSouth>
+      <drawOffsetWest>(-0.10,0,0)</drawOffsetWest>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_ChairDecoBase">
+    <defName>RDF_ChairTailPlugDeco_M</defName>
+    <label>chair medium tail plug (chair)</label>
+    <description>A medium tail plug RDF prop positioned on a chair or stool by autonomous decorating.</description>
+    <graphicData>
+      <texPath>RDF/Deco/Props/RDF_Tail_Plug_M</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.52,0.52)</drawSize>
+      <drawOffsetNorth>(0,0,0.10)</drawOffsetNorth>
+      <drawOffsetEast>(0.10,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.10)</drawOffsetSouth>
+      <drawOffsetWest>(-0.10,0,0)</drawOffsetWest>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_ChairDecoBase">
+    <defName>RDF_ChairTailPlugDeco_L</defName>
+    <label>chair large tail plug (chair)</label>
+    <description>A large tail plug RDF prop positioned on a chair or stool by autonomous decorating.</description>
+    <graphicData>
+      <texPath>RDF/Deco/Props/RDF_Tail_Plug_L</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.52,0.52)</drawSize>
+      <drawOffsetNorth>(0,0,0.10)</drawOffsetNorth>
+      <drawOffsetEast>(0.10,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.10)</drawOffsetSouth>
+      <drawOffsetWest>(-0.10,0,0)</drawOffsetWest>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_ChairDecoBase">
+    <defName>RDF_ChairTailPlugDeco_XL</defName>
+    <label>chair extra-large tail plug (chair)</label>
+    <description>A extra-large tail plug RDF prop positioned on a chair or stool by autonomous decorating.</description>
+    <graphicData>
+      <texPath>RDF/Deco/Props/RDF_Tail_Plug_XL</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(0.52,0.52)</drawSize>
+      <drawOffsetNorth>(0,0,0.10)</drawOffsetNorth>
+      <drawOffsetEast>(0.10,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.10)</drawOffsetSouth>
+      <drawOffsetWest>(-0.10,0,0)</drawOffsetWest>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+</Defs>

@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <Vehicles.VehicleBuildDef ParentName="VehicleBaseBuildable">
+    <defName>RDF_TigerII_Blueprint</defName>
+    <label>RDF Tiger II</label>
+    <description>Build an RDF Tiger II heavy combat vehicle. Test-build balance and costs are provisional.</description>
+    <designationCategory>VF_Vehicles</designationCategory>
+    <graphicData>
+      <texPath>Things/Vehicles/RDF/TigerII/RDF_TigerII_Body</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(4.0, 5.5)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>650</MaxHitPoints>
+      <WorkToBuild>18000</WorkToBuild>
+      <Flammability>0.05</Flammability>
+    </statBases>
+    <size>(3, 4)</size>
+    <costList>
+      <Steel>500</Steel>
+      <Plasteel>100</Plasteel>
+      <ComponentIndustrial>18</ComponentIndustrial>
+    </costList>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <thingToSpawn>RDF_TigerII</thingToSpawn>
+    <researchPrerequisites>
+      <li>RDF_Vehicles</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+  </Vehicles.VehicleBuildDef>
+</Defs>

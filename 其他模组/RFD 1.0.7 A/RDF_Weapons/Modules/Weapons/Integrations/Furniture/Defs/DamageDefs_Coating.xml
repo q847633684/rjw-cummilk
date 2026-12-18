@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Defs><DamageDef ParentName="BluntBase">
+    <defName>RDF_CoatingImpact</defName>
+    <label>latex coating impact</label>
+    <deathMessage>{0} has been overwhelmed by an RDF coating impact.</deathMessage>
+    <additionalHediffs>
+      <li><hediff>RDF_ConstrainingDollCoating</hediff><severityPerDamageDealt>1.0</severityPerDamageDealt></li>
+    </additionalHediffs>
+    <buildingDamageFactor>0.0</buildingDamageFactor>
+    <bluntStunDuration>0</bluntStunDuration>
+  </DamageDef>
+</Defs>

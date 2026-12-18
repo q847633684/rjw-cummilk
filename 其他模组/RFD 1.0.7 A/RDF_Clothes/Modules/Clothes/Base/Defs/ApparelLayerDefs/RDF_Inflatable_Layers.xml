@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ApparelLayerDef><defName>RDFInflatableAnalLayer</defName><drawOrder>29</drawOrder></ApparelLayerDef>
+  <ApparelLayerDef><defName>RDFInflatableVaginalLayer</defName><drawOrder>30</drawOrder></ApparelLayerDef>
+  <ApparelLayerDef><defName>RDFInflatableUrethralLayer</defName><drawOrder>31</drawOrder></ApparelLayerDef>
+  <ApparelLayerDef><defName>RDFInflatableNippleLayer</defName><drawOrder>32</drawOrder></ApparelLayerDef>
+</Defs>

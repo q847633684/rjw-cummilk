@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RDF_ChargeAtMechStation>Charge at {0}</RDF_ChargeAtMechStation>
+  <RDF_ChargeAtMechStationFast>Fast-charge at {0}</RDF_ChargeAtMechStationFast>
+  <RDF_CannotChargeFull>Cannot charge: energy is already full.</RDF_CannotChargeFull>
+  <RDF_CannotChargeNoPower>Cannot charge at {0}: no power.</RDF_CannotChargeNoPower>
+  <RDF_CannotChargeNoPath>Cannot charge: no path.</RDF_CannotChargeNoPath>
+</LanguageData>

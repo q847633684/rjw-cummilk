@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Uses the exact TransformationImmunity marker exposed by Mutagen and Mutation,
+       following the same integration pattern already used by RDF Genes Rubber Genitalia.
+       The helper gene is added only while Liquid Latex Coating is at 15/15 and removes
+       itself when the coating is no longer fully sealed. -->
+  <GeneDef>
+    <defName>RDF_Gene_Internal_FullCoatingMutationImmunity</defName>
+    <label>full latex coating mutation shield</label>
+    <description>Internal RDF Furniture helper. Present only while a pawn has a fully sealed 15/15 Liquid Latex Coating.</description>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDF.Furniture.Gene_FullCoatingMutationShield</geneClass>
+    <modExtensions>
+      <li Class="GasDrivenMod.DefModExtension_TransformationImmunity" />
+    </modExtensions>
+  </GeneDef>
+</Defs>

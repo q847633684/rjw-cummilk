@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BaseBullet">
+    <defName>RDF_TigerII_HE_Shell</defName>
+    <label>RDF Tiger shell</label>
+    <thingClass>Projectile_Explosive</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/ShellHighExplosive</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+    </graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>52</damageAmountBase>
+      <speed>75</speed>
+      <explosionRadius>4.2</explosionRadius>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+      <soundExplode>MortarBomb_Explode</soundExplode>
+      <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
+      <soundAmbient>MortarRound_Ambient</soundAmbient>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RDF_TigerII_MG_Bullet</defName>
+    <label>RDF defense turret round</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>11</damageAmountBase>
+      <armorPenetrationBase>0.22</armorPenetrationBase>
+      <speed>78</speed>
+    </projectile>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>RDF_TigerII_DollCoating_Shell</defName>
+    <label>RDF doll-coating spray</label>
+    <thingClass>RDF.Vehicles.Projectile_RDFDollCoatingShell</thingClass>
+    <!--
+      Invisible carrier only. The custom projectile class renders an animated, texture-based
+      magenta liquid stream/cone from muzzle to impact and applies coating inside that cone.
+      No explosive blast.
+    -->
+    <graphicData>
+      <texPath>Things/Projectile/ShellHighExplosive</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>(0.01, 0.01)</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>1</damageAmountBase>
+      <armorPenetrationBase>0</armorPenetrationBase>
+      <speed>72</speed>
+      <explosionRadius>0.1</explosionRadius>
+    </projectile>
+  </ThingDef>
+
+</Defs>

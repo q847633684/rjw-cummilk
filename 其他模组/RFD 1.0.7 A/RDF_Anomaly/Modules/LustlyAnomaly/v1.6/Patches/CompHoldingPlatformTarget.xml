@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName = "HoldingSpot"]/comps</xpath>
+    <value>
+      <li Class="LustsAnomaly.CompProperties_HoldingPlatformTarget" />
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName = "HoldingPlatform"]/comps</xpath>
+    <value>
+      <li Class="LustsAnomaly.CompProperties_HoldingPlatformTarget" />
+    </value>
+  </Operation>
+</Patch>

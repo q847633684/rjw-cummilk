@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <InteractionDef>
+    <defName>RDF_SirenChitchat</defName>
+    <label>siren chitchat</label>
+    <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+    <initiatorThought>Chitchat</initiatorThought>
+    <initiatorXpGainSkill>Social</initiatorXpGainSkill>
+    <initiatorXpGainAmount>6</initiatorXpGainAmount>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef] chatted with [RECIPIENT_nameDef] about [TalkTopicAny], and the siren answered with soft clicks and short words.</li>
+        <li>r_logentry->[INITIATOR_nameDef] exchanged colony gossip with [RECIPIENT_nameDef], who replied in a mix of gestures, chirps, and broken speech.</li>
+        <li>r_logentry->[INITIATOR_nameDef] talked with [RECIPIENT_nameDef] about [TalkTopicAny]. The siren listened closely and answered in her own halting way.</li>
+        <li>r_logentry->[INITIATOR_nameDef] spent some time chatting with [RECIPIENT_nameDef], trading simple words, gestures, and amused trills.</li>
+        <li>r_logentry->[INITIATOR_nameDef] told [RECIPIENT_nameDef] about [TalkTopicAny]. The siren responded with a surprisingly expressive mixture of words and aquatic calls.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+</Defs>

@@ -1,0 +1,8 @@
+RDF Clothes v0.3at — FINAL BODYTYPE PASS
+
+- Armored Vacuum Suit: generated genuine Thin/Male/Hulk/Fat South/East/North bodytype sprites.
+- Female Armored Vacuum Suit sprites are unchanged and remain the approved anchor/design source.
+- Bodytype proportions are derived from the already-approved normal RDF Vacsuit for each matching direction.
+- Dollsuit: Thin/Female/Male/Hulk were already distinct; unfinished Fat base S/E/N/W sprites are now finished in matching dark glossy material language while preserving exact existing Fat alpha/silhouette.
+- Pet Suit intentionally remains fixed-form across all pawn bodytypes.
+- No gameplay, research, breathplay, inflatable, anatomy-selector, Pet Suit/DMS hardpoint, Tribal, or standard Vacsuit behavior changed.

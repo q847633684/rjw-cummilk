@@ -1,0 +1,343 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <PawnKindDef ParentName="BasePlayerPawnKind">
+    <defName>RDF_PlayerColonist</defName>
+    <label>RDF colonist</label>
+
+    <nameMaker>RDF_NamerPersonSpacer</nameMaker>
+    <defaultFactionDef>RDF_PlayerArrivals</defaultFactionDef>
+    <chemicalAddictionChance>0.06</chemicalAddictionChance>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+    </apparelTags>
+    <apparelAllowHeadgearChance>0</apparelAllowHeadgearChance>
+    <apparelMoney>350~600</apparelMoney>
+    <backstoryCryptosleepCommonality>1</backstoryCryptosleepCommonality>
+    <techHediffsChance>0.03</techHediffsChance>
+    <techHediffsMoney>50~800</techHediffsMoney>
+    <techHediffsTags>
+      <li>Poor</li>
+      <li>Simple</li>
+      <li>ImplantEmpireCommon</li>
+    </techHediffsTags>
+    <initialResistanceRange>13~21</initialResistanceRange>
+    <xenotypeSet Inherit="False">
+      <xenotypeChances>
+        <RDF_SentientRubberdoll>0.2</RDF_SentientRubberdoll>
+        <RDF_Dollmare>0.1</RDF_Dollmare>
+        <RDF_SentientRubberBitch>0.15</RDF_SentientRubberBitch>
+        <RDF_Dollfox>0.2</RDF_Dollfox>
+        <RDF_SecurityDoll>0.15</RDF_SecurityDoll>
+        <RDF_ProwlerDoll>0.2</RDF_ProwlerDoll>
+      </xenotypeChances>
+    </xenotypeSet>
+    <useFactionXenotypes>false</useFactionXenotypes>
+  </PawnKindDef>
+  <PawnKindDef ParentName="BasePlayerPawnKind">
+    <defName>RDF_PlayerTribesperson</defName>
+    <label>RDF tribe member</label>
+
+    <nameMaker>RDF_NamerPersonTribal</nameMaker>
+    <defaultFactionDef>RDF_PlayerTribe</defaultFactionDef>
+    <chemicalAddictionChance>0.05</chemicalAddictionChance>
+    <apparelTags>
+      <li>Neolithic</li>
+    </apparelTags>
+    <apparelMoney>200~200</apparelMoney>
+    <backstoryCryptosleepCommonality>0</backstoryCryptosleepCommonality>
+    <techHediffsMoney>50~50</techHediffsMoney>
+    <techHediffsTags>
+      <li>Poor</li>
+    </techHediffsTags>
+    <techHediffsChance>0.02</techHediffsChance>
+    <initialResistanceRange>9~15</initialResistanceRange>
+    <xenotypeSet Inherit="False">
+      <xenotypeChances>
+        <RDF_SentientRubberdoll>0.22</RDF_SentientRubberdoll>
+        <RDF_Dollmare>0.15</RDF_Dollmare>
+        <RDF_SentientRubberBitch>0.15</RDF_SentientRubberBitch>
+        <RDF_Dollfox>0.2</RDF_Dollfox>
+        <RDF_SecurityDoll>0.1</RDF_SecurityDoll>
+        <RDF_ProwlerDoll>0.18</RDF_ProwlerDoll>
+      </xenotypeChances>
+    </xenotypeSet>
+    <useFactionXenotypes>false</useFactionXenotypes>
+  </PawnKindDef>
+  <PawnKindDef ParentName="TribalBase">
+    <defName>RDF_Tribal_Member</defName>
+    <label>RDF tribesperson</label>
+
+    <nameMaker>RDF_NamerPersonTribal</nameMaker>
+    <combatPower>35</combatPower>
+    <isFighter>false</isFighter>
+    <itemQuality>Poor</itemQuality>
+    <gearHealthRange>0.4~1.5</gearHealthRange>
+    <apparelMoney>150~260</apparelMoney>
+    <weaponMoney>50~120</weaponMoney>
+    <weaponTags>
+      <li>NeolithicMeleeBasic</li>
+    </weaponTags>
+    <initialWillRange>1~3</initialWillRange>
+    <initialResistanceRange>7~13</initialResistanceRange>
+    <xenotypeSet Inherit="False">
+      <xenotypeChances>
+        <RDF_SentientRubberdoll>0.28</RDF_SentientRubberdoll>
+        <RDF_Dollmare>0.1</RDF_Dollmare>
+        <RDF_SentientRubberBitch>0.25</RDF_SentientRubberBitch>
+        <RDF_Dollfox>0.2</RDF_Dollfox>
+        <RDF_SecurityDoll>0.05</RDF_SecurityDoll>
+        <RDF_ProwlerDoll>0.12</RDF_ProwlerDoll>
+      </xenotypeChances>
+    </xenotypeSet>
+    <useFactionXenotypes>false</useFactionXenotypes>
+  </PawnKindDef>
+  <PawnKindDef ParentName="TribalWarriorBase">
+    <defName>RDF_Tribal_Warrior</defName>
+    <label>RDF warrior</label>
+
+    <nameMaker>RDF_NamerPersonTribal</nameMaker>
+    <xenotypeSet Inherit="False">
+      <xenotypeChances>
+        <RDF_SentientRubberdoll>0.2</RDF_SentientRubberdoll>
+        <RDF_Dollmare>0.2</RDF_Dollmare>
+        <RDF_Dollfox>0.25</RDF_Dollfox>
+        <RDF_SecurityDoll>0.15</RDF_SecurityDoll>
+        <RDF_ProwlerDoll>0.2</RDF_ProwlerDoll>
+      </xenotypeChances>
+    </xenotypeSet>
+    <useFactionXenotypes>false</useFactionXenotypes>
+    <weaponMoney>150~190</weaponMoney>
+    <apparelMoney>220~320</apparelMoney>
+  </PawnKindDef>
+  <PawnKindDef ParentName="TribalArcherBase">
+    <defName>RDF_Tribal_Archer</defName>
+    <label>RDF archer</label>
+
+    <nameMaker>RDF_NamerPersonTribal</nameMaker>
+    <xenotypeSet Inherit="False">
+      <xenotypeChances>
+        <RDF_SentientRubberdoll>0.15</RDF_SentientRubberdoll>
+        <RDF_Dollmare>0.08</RDF_Dollmare>
+        <RDF_Dollfox>0.4</RDF_Dollfox>
+        <RDF_SecurityDoll>0.07</RDF_SecurityDoll>
+        <RDF_ProwlerDoll>0.3</RDF_ProwlerDoll>
+      </xenotypeChances>
+    </xenotypeSet>
+    <useFactionXenotypes>false</useFactionXenotypes>
+    <weaponMoney>120~180</weaponMoney>
+    <apparelMoney>210~310</apparelMoney>
+  </PawnKindDef>
+  <PawnKindDef ParentName="TribalChiefBase">
+    <defName>RDF_Tribal_Chief</defName>
+    <label>RDF chief</label>
+
+    <nameMaker>RDF_NamerPersonTribal</nameMaker>
+    <weaponTags>
+      <li>NeolithicMeleeAdvanced</li>
+      <li>MedievalMeleeAdvanced</li>
+    </weaponTags>
+    <xenotypeSet Inherit="False">
+      <xenotypeChances>
+        <RDF_SentientRubberdoll>0.3</RDF_SentientRubberdoll>
+        <RDF_Dollmare>0.2</RDF_Dollmare>
+        <RDF_Dollfox>0.15</RDF_Dollfox>
+        <RDF_SecurityDoll>0.25</RDF_SecurityDoll>
+        <RDF_ProwlerDoll>0.1</RDF_ProwlerDoll>
+      </xenotypeChances>
+    </xenotypeSet>
+    <useFactionXenotypes>false</useFactionXenotypes>
+    <weaponMoney>220~320</weaponMoney>
+    <apparelMoney>280~420</apparelMoney>
+  </PawnKindDef>
+  <PawnKindDef ParentName="Tribal_Hunter">
+    <defName>RDF_Tribal_Trader</defName>
+    <label>RDF trader</label>
+
+    <nameMaker>RDF_NamerPersonTribal</nameMaker>
+    <trader>true</trader>
+    <apparelRequired Inherit="False">
+      <li>Apparel_TribalHeaddress</li>
+    </apparelRequired>
+    <xenotypeSet Inherit="False">
+      <xenotypeChances>
+        <RDF_SentientRubberdoll>0.27</RDF_SentientRubberdoll>
+        <RDF_Dollmare>0.08</RDF_Dollmare>
+        <RDF_SentientRubberBitch>0.3</RDF_SentientRubberBitch>
+        <RDF_Dollfox>0.2</RDF_Dollfox>
+        <RDF_SecurityDoll>0.05</RDF_SecurityDoll>
+        <RDF_ProwlerDoll>0.1</RDF_ProwlerDoll>
+      </xenotypeChances>
+    </xenotypeSet>
+    <useFactionXenotypes>false</useFactionXenotypes>
+  </PawnKindDef>
+  <PawnKindDef ParentName="VillagerBase">
+    <defName>RDF_Spacer_Citizen</defName>
+    <label>RDF spacer citizen</label>
+
+    <nameMaker>RDF_NamerPersonSpacer</nameMaker>
+    <defaultFactionDef>RDF_SpacerCivil</defaultFactionDef>
+    <apparelTags Inherit="False">
+      <li>IndustrialBasic</li>
+      <li>IndustrialAdvanced</li>
+    </apparelTags>
+    <xenotypeSet Inherit="False">
+      <xenotypeChances>
+        <RDF_SentientRubberdoll>0.25</RDF_SentientRubberdoll>
+        <RDF_Dollmare>0.08</RDF_Dollmare>
+        <RDF_SentientRubberBitch>0.22</RDF_SentientRubberBitch>
+        <RDF_Dollfox>0.15</RDF_Dollfox>
+        <RDF_SecurityDoll>0.15</RDF_SecurityDoll>
+        <RDF_ProwlerDoll>0.15</RDF_ProwlerDoll>
+      </xenotypeChances>
+    </xenotypeSet>
+    <useFactionXenotypes>false</useFactionXenotypes>
+  </PawnKindDef>
+  <PawnKindDef ParentName="GuardBase">
+    <defName>RDF_Spacer_Guard</defName>
+    <label>RDF security guard</label>
+
+    <nameMaker>RDF_NamerPersonSpacer</nameMaker>
+    <defaultFactionDef>RDF_SpacerCivil</defaultFactionDef>
+    <apparelTags Inherit="False">
+      <li>IndustrialAdvanced</li>
+      <li>IndustrialMilitaryAdvanced</li>
+      <li>SpacerMilitary</li>
+      <li>BeltDefensePop</li>
+    </apparelTags>
+    <weaponMoney>500~900</weaponMoney>
+    <xenotypeSet Inherit="False">
+      <xenotypeChances>
+        <RDF_SentientRubberdoll>0.2</RDF_SentientRubberdoll>
+        <RDF_Dollmare>0.1</RDF_Dollmare>
+        <RDF_Dollfox>0.2</RDF_Dollfox>
+        <RDF_SecurityDoll>0.35</RDF_SecurityDoll>
+        <RDF_ProwlerDoll>0.15</RDF_ProwlerDoll>
+      </xenotypeChances>
+    </xenotypeSet>
+    <useFactionXenotypes>false</useFactionXenotypes>
+    <apparelMoney>450~850</apparelMoney>
+  </PawnKindDef>
+  <PawnKindDef ParentName="MercenaryHeavyBase">
+    <defName>RDF_Spacer_Heavy</defName>
+    <label>RDF heavy security</label>
+
+    <nameMaker>RDF_NamerPersonSpacer</nameMaker>
+    <defaultFactionDef>RDF_SpacerHostile</defaultFactionDef>
+    <apparelTags Inherit="False">
+      <li>IndustrialMilitaryAdvanced</li>
+      <li>SpacerMilitary</li>
+      <li>BeltDefensePop</li>
+    </apparelTags>
+    <xenotypeSet Inherit="False">
+      <xenotypeChances>
+        <RDF_SentientRubberdoll>0.15</RDF_SentientRubberdoll>
+        <RDF_Dollmare>0.25</RDF_Dollmare>
+        <RDF_SecurityDoll>0.6</RDF_SecurityDoll>
+      </xenotypeChances>
+    </xenotypeSet>
+    <useFactionXenotypes>false</useFactionXenotypes>
+    <weaponMoney>700~1200</weaponMoney>
+    <apparelMoney>700~1200</apparelMoney>
+  </PawnKindDef>
+  <PawnKindDef ParentName="MercenarySlasherBase">
+    <defName>RDF_Spacer_Slasher</defName>
+    <label>RDF close-security doll</label>
+
+    <nameMaker>RDF_NamerPersonSpacer</nameMaker>
+    <defaultFactionDef>RDF_SpacerHostile</defaultFactionDef>
+    <apparelTags Inherit="False">
+      <li>IndustrialMilitaryAdvanced</li>
+      <li>SpacerMilitary</li>
+    </apparelTags>
+    <xenotypeSet Inherit="False">
+      <xenotypeChances>
+        <RDF_SentientRubberdoll>0.1</RDF_SentientRubberdoll>
+        <RDF_Dollmare>0.15</RDF_Dollmare>
+        <RDF_Dollfox>0.3</RDF_Dollfox>
+        <RDF_ProwlerDoll>0.45</RDF_ProwlerDoll>
+      </xenotypeChances>
+    </xenotypeSet>
+    <useFactionXenotypes>false</useFactionXenotypes>
+    <weaponMoney>500~900</weaponMoney>
+    <apparelMoney>550~1000</apparelMoney>
+  </PawnKindDef>
+  <PawnKindDef ParentName="MercenarySniperBase">
+    <defName>RDF_Spacer_Sniper</defName>
+    <label>RDF marksman</label>
+
+    <nameMaker>RDF_NamerPersonSpacer</nameMaker>
+    <defaultFactionDef>RDF_SpacerHostile</defaultFactionDef>
+    <apparelTags Inherit="False">
+      <li>IndustrialMilitaryAdvanced</li>
+      <li>SpacerMilitary</li>
+    </apparelTags>
+    <initialResistanceRange>13~20</initialResistanceRange>
+    <xenotypeSet Inherit="False">
+      <xenotypeChances>
+        <RDF_SentientRubberdoll>0.15</RDF_SentientRubberdoll>
+        <RDF_Dollfox>0.45</RDF_Dollfox>
+        <RDF_SecurityDoll>0.1</RDF_SecurityDoll>
+        <RDF_ProwlerDoll>0.3</RDF_ProwlerDoll>
+      </xenotypeChances>
+    </xenotypeSet>
+    <useFactionXenotypes>false</useFactionXenotypes>
+    <weaponMoney>650~1100</weaponMoney>
+    <apparelMoney>500~950</apparelMoney>
+  </PawnKindDef>
+  <PawnKindDef ParentName="MercenaryEliteBase">
+    <defName>RDF_Spacer_Elite</defName>
+    <label>RDF elite security</label>
+
+    <nameMaker>RDF_NamerPersonSpacer</nameMaker>
+    <defaultFactionDef>RDF_SpacerHostile</defaultFactionDef>
+    <initialResistanceRange>15~23</initialResistanceRange>
+    <xenotypeSet Inherit="False">
+      <xenotypeChances>
+        <RDF_SentientRubberdoll>0.08</RDF_SentientRubberdoll>
+        <RDF_Dollmare>0.12</RDF_Dollmare>
+        <RDF_Dollfox>0.2</RDF_Dollfox>
+        <RDF_SecurityDoll>0.4</RDF_SecurityDoll>
+        <RDF_ProwlerDoll>0.2</RDF_ProwlerDoll>
+      </xenotypeChances>
+    </xenotypeSet>
+    <useFactionXenotypes>false</useFactionXenotypes>
+    <weaponMoney>850~1500</weaponMoney>
+    <apparelMoney>800~1400</apparelMoney>
+  </PawnKindDef>
+  <PawnKindDef ParentName="TraderBase">
+    <defName>RDF_Spacer_Trader</defName>
+    <label>RDF spacer trader</label>
+
+    <nameMaker>RDF_NamerPersonSpacer</nameMaker>
+    <defaultFactionDef>RDF_SpacerCivil</defaultFactionDef>
+    <xenotypeSet Inherit="False">
+      <xenotypeChances>
+        <RDF_SentientRubberdoll>0.25</RDF_SentientRubberdoll>
+        <RDF_Dollmare>0.05</RDF_Dollmare>
+        <RDF_SentientRubberBitch>0.28</RDF_SentientRubberBitch>
+        <RDF_Dollfox>0.17</RDF_Dollfox>
+        <RDF_SecurityDoll>0.1</RDF_SecurityDoll>
+        <RDF_ProwlerDoll>0.15</RDF_ProwlerDoll>
+      </xenotypeChances>
+    </xenotypeSet>
+    <useFactionXenotypes>false</useFactionXenotypes>
+  </PawnKindDef>
+  <PawnKindDef ParentName="CouncilmanBase">
+    <defName>RDF_Spacer_Leader</defName>
+    <label>RDF coordinator</label>
+
+    <nameMaker>RDF_NamerPersonSpacer</nameMaker>
+    <defaultFactionDef>RDF_SpacerCivil</defaultFactionDef>
+    <xenotypeSet Inherit="False">
+      <xenotypeChances>
+        <RDF_SentientRubberdoll>0.28</RDF_SentientRubberdoll>
+        <RDF_Dollmare>0.08</RDF_Dollmare>
+        <RDF_SentientRubberBitch>0.2</RDF_SentientRubberBitch>
+        <RDF_Dollfox>0.12</RDF_Dollfox>
+        <RDF_SecurityDoll>0.2</RDF_SecurityDoll>
+        <RDF_ProwlerDoll>0.12</RDF_ProwlerDoll>
+      </xenotypeChances>
+    </xenotypeSet>
+    <useFactionXenotypes>false</useFactionXenotypes>
+  </PawnKindDef>
+</Defs>

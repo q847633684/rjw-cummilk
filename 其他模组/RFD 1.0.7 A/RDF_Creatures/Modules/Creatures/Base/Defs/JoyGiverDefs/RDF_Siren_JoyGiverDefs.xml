@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JoyGiverDef>
+    <defName>RDF_SirenChitchatJoy</defName>
+    <giverClass>RDF.Creatures.JoyGiver_RDFSirenChitchat</giverClass>
+    <baseChance>2.2</baseChance>
+    <pctPawnsEverDo>0.85</pctPawnsEverDo>
+    <jobDef>RDF_SocializeWithSiren</jobDef>
+    <joyKind>Social</joyKind>
+    <requiredCapacities>
+      <li>Talking</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+</Defs>

@@ -1,0 +1,287 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <ThingDef ParentName="LightMechanoid">
+    <defName>RDF_UtilityDrone_MkII</defName>
+    <label>RDF utility drone Mk-II</label>
+    <description>A refined RDF utility doll mech specialized in crafting, smithing and tailoring.</description>
+    <race>
+      <body>RDF_DollMechBody</body>
+      <mechFixedSkillLevel>14</mechFixedSkillLevel>
+      <mechEnabledWorkTypes>
+        <li>Firefighter</li>
+        <li>Crafting</li>
+        <li>Smithing</li>
+        <li>Tailoring</li>
+      </mechEnabledWorkTypes>
+      <lifeStageAges>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>0</minAge>
+          <soundWounded>Pawn_Mech_Fabricor_Wounded</soundWounded>
+          <soundDeath>Pawn_Mech_Fabricor_Death</soundDeath>
+          <soundCall>Pawn_Mech_Fabricor_Call</soundCall>
+        </li>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>100</minAge>
+          <soundWounded>Pawn_Mech_Fabricor_Wounded</soundWounded>
+          <soundDeath>Pawn_Mech_Fabricor_Death</soundDeath>
+          <soundCall>Pawn_Mech_Fabricor_Call</soundCall>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tools Inherit="False">
+      <li>
+        <label>reinforced utility strike</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>20</power>
+        <cooldownTime>2.1</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+      </li>
+    </tools>
+  </ThingDef>
+  <PawnKindDef ParentName="LightMechanoidKind">
+    <defName>RDF_UtilityDrone_MkII</defName>
+    <label>RDF utility drone Mk-II</label>
+    <race>RDF_UtilityDrone_MkII</race>
+    <allowInMechClusters>false</allowInMechClusters>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Mechanoid/RDF/UtilityMk2</texPath>
+          <shaderType>Cutout</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.875</drawSize>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Mechanoid/RDF/UtilityMk2</texPath>
+          <shaderType>Cutout</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.875</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+  <ThingDef ParentName="LightMechanoid">
+    <defName>RDF_UtilityDrone_MkIII</defName>
+    <label>RDF utility drone Mk-III</label>
+    <description>An advanced organic-synthetic RDF utility doll mech specialized in crafting, smithing and tailoring.</description>
+    <race>
+      <body>RDF_DollMechBody</body>
+      <mechFixedSkillLevel>18</mechFixedSkillLevel>
+      <mechEnabledWorkTypes>
+        <li>Firefighter</li>
+        <li>Crafting</li>
+        <li>Smithing</li>
+        <li>Tailoring</li>
+      </mechEnabledWorkTypes>
+      <lifeStageAges>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>0</minAge>
+          <soundWounded>Pawn_Mech_Fabricor_Wounded</soundWounded>
+          <soundDeath>Pawn_Mech_Fabricor_Death</soundDeath>
+          <soundCall>Pawn_Mech_Fabricor_Call</soundCall>
+        </li>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>100</minAge>
+          <soundWounded>Pawn_Mech_Fabricor_Wounded</soundWounded>
+          <soundDeath>Pawn_Mech_Fabricor_Death</soundDeath>
+          <soundCall>Pawn_Mech_Fabricor_Call</soundCall>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tools Inherit="False">
+      <li>
+        <label>reinforced utility strike</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>22</power>
+        <cooldownTime>2.1</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+      </li>
+    </tools>
+  </ThingDef>
+  <PawnKindDef ParentName="LightMechanoidKind">
+    <defName>RDF_UtilityDrone_MkIII</defName>
+    <label>RDF utility drone Mk-III</label>
+    <race>RDF_UtilityDrone_MkIII</race>
+    <allowInMechClusters>false</allowInMechClusters>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Mechanoid/RDF/UtilityMk3</texPath>
+          <shaderType>Cutout</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>2.25</drawSize>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Mechanoid/RDF/UtilityMk3</texPath>
+          <shaderType>Cutout</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>2.25</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+  <ThingDef ParentName="LightMechanoid">
+    <defName>RDF_ComfortDrone_MkII</defName>
+    <label>RDF comfort drone Mk-II</label>
+    <description>A refined RDF colony-support doll mech for cooking, animal handling, prisoner care, hauling and cleaning.</description>
+    <statBases>
+      <MoveSpeed>3.8</MoveSpeed>
+      <FoodPoisonChance>0.001</FoodPoisonChance>
+    </statBases>
+    <race>
+      <body>RDF_DollMechBody</body>
+      <mechFixedSkillLevel>14</mechFixedSkillLevel>
+      <mechEnabledWorkTypes>
+        <li>Firefighter</li>
+        <li>Cooking</li>
+        <li>Handling</li>
+        <li>Warden</li>
+        <li>Hauling</li>
+        <li>Cleaning</li>
+      </mechEnabledWorkTypes>
+      <lifeStageAges>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>0</minAge>
+          <soundWounded>Pawn_Mech_Paramedic_Wounded</soundWounded>
+          <soundDeath>Pawn_Mech_Paramedic_Death</soundDeath>
+          <soundCall>Pawn_Mech_Paramedic_Call</soundCall>
+        </li>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>100</minAge>
+          <soundWounded>Pawn_Mech_Paramedic_Wounded</soundWounded>
+          <soundDeath>Pawn_Mech_Paramedic_Death</soundDeath>
+          <soundCall>Pawn_Mech_Paramedic_Call</soundCall>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tools Inherit="False">
+      <li>
+        <label>defensive shove</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>7</power>
+        <cooldownTime>2.6</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+      </li>
+    </tools>
+  </ThingDef>
+  <PawnKindDef ParentName="LightMechanoidKind">
+    <defName>RDF_ComfortDrone_MkII</defName>
+    <label>RDF comfort drone Mk-II</label>
+    <race>RDF_ComfortDrone_MkII</race>
+    <allowInMechClusters>false</allowInMechClusters>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Mechanoid/RDF/ComfortMk2</texPath>
+          <shaderType>Cutout</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.875</drawSize>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Mechanoid/RDF/ComfortMk2</texPath>
+          <shaderType>Cutout</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.875</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+  <ThingDef ParentName="LightMechanoid">
+    <defName>RDF_ComfortDrone_MkIII</defName>
+    <label>RDF comfort drone Mk-III</label>
+    <description>An advanced organic-synthetic RDF colony-support doll mech for cooking, animal handling, prisoner care, hauling and cleaning.</description>
+    <statBases>
+      <MoveSpeed>3.8</MoveSpeed>
+      <FoodPoisonChance>0.001</FoodPoisonChance>
+    </statBases>
+    <race>
+      <body>RDF_DollMechBody</body>
+      <mechFixedSkillLevel>18</mechFixedSkillLevel>
+      <mechEnabledWorkTypes>
+        <li>Firefighter</li>
+        <li>Cooking</li>
+        <li>Handling</li>
+        <li>Warden</li>
+        <li>Hauling</li>
+        <li>Cleaning</li>
+      </mechEnabledWorkTypes>
+      <lifeStageAges>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>0</minAge>
+          <soundWounded>Pawn_Mech_Paramedic_Wounded</soundWounded>
+          <soundDeath>Pawn_Mech_Paramedic_Death</soundDeath>
+          <soundCall>Pawn_Mech_Paramedic_Call</soundCall>
+        </li>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>100</minAge>
+          <soundWounded>Pawn_Mech_Paramedic_Wounded</soundWounded>
+          <soundDeath>Pawn_Mech_Paramedic_Death</soundDeath>
+          <soundCall>Pawn_Mech_Paramedic_Call</soundCall>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tools Inherit="False">
+      <li>
+        <label>defensive shove</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>8</power>
+        <cooldownTime>2.6</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+      </li>
+    </tools>
+  </ThingDef>
+  <PawnKindDef ParentName="LightMechanoidKind">
+    <defName>RDF_ComfortDrone_MkIII</defName>
+    <label>RDF comfort drone Mk-III</label>
+    <race>RDF_ComfortDrone_MkIII</race>
+    <allowInMechClusters>false</allowInMechClusters>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Mechanoid/RDF/ComfortMk3</texPath>
+          <shaderType>Cutout</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>2.25</drawSize>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Mechanoid/RDF/ComfortMk3</texPath>
+          <shaderType>Cutout</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>2.25</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+</Defs>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BaseBullet">
+    <defName>RDF_MetallicCoatingProjectile</defName>
+    <label>metallic living latex glob</label>
+    <graphicData>
+      <texPath>RDF/Anomaly/MetallicHeart/Projectiles/Projectile_MetallicCoating</texPath>
+      <graphicClass>Graphic_Single</graphicClass><shaderType>TransparentPostLight</shaderType><drawSize>0.55</drawSize>
+    </graphicData>
+    <projectile><damageDef>Blunt</damageDef><damageAmountBase>0</damageAmountBase><armorPenetrationBase>0</armorPenetrationBase><stoppingPower>0</stoppingPower><speed>32</speed></projectile>
+  </ThingDef>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>RDF_MetallicCoatingImpact</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer><solidTime>0.18</solidTime><fadeOutTime>0.35</fadeOutTime><growthRate>0.15</growthRate>
+    <graphicData><texPath>RDF/Anomaly/MetallicHeart/Projectiles/Impact_MetallicCoating</texPath><graphicClass>Graphic_Fleck</graphicClass><drawSize>0.9</drawSize><shaderType>TransparentPostLight</shaderType></graphicData>
+  </FleckDef>
+
+  <HediffDef>
+    <defName>RDF_MetallicLivingLatexCoating</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>metallic living latex coating</label>
+    <description>A persistent silver-gold living latex coating. Coverage builds through fifteen stages, increasingly restricting movement and, when RJW is present, increasing Vulnerability. It does not fade naturally and another pawn must peel it away.</description>
+    <isBad>true</isBad><initialSeverity>1.0</initialSeverity><maxSeverity>15.0</maxSeverity><forceRenderTreeRecache>true</forceRenderTreeRecache><alwaysShowSeverity>true</alwaysShowSeverity>
+<stages>
+      <li>
+        <label>coverage 1/15 — light metallic splashes</label><minSeverity>1.0</minSeverity>
+        <statFactors><MoveSpeed>0.80</MoveSpeed></statFactors>
+        <statOffsets><Vulnerability MayRequire="rim.job.world">0.35</Vulnerability></statOffsets>
+      </li>
+      <li>
+        <label>coverage 2/15 — feet and ankles</label><minSeverity>2.0</minSeverity>
+        <statFactors><MoveSpeed>0.78</MoveSpeed></statFactors>
+        <statOffsets><Vulnerability MayRequire="rim.job.world">0.40</Vulnerability></statOffsets>
+      </li>
+      <li>
+        <label>coverage 3/15 — lower legs</label><minSeverity>3.0</minSeverity>
+        <statFactors><MoveSpeed>0.76</MoveSpeed></statFactors>
+        <statOffsets><Vulnerability MayRequire="rim.job.world">0.45</Vulnerability></statOffsets>
+      </li>
+      <li>
+        <label>coverage 4/15 — calves</label><minSeverity>4.0</minSeverity>
+        <statFactors><MoveSpeed>0.74</MoveSpeed></statFactors>
+        <statOffsets><Vulnerability MayRequire="rim.job.world">0.50</Vulnerability></statOffsets>
+      </li>
+      <li>
+        <label>coverage 5/15 — knees</label><minSeverity>5.0</minSeverity>
+        <statFactors><MoveSpeed>0.72</MoveSpeed></statFactors>
+        <statOffsets><Vulnerability MayRequire="rim.job.world">0.55</Vulnerability></statOffsets>
+      </li>
+      <li>
+        <label>coverage 6/15 — thighs</label><minSeverity>6.0</minSeverity>
+        <statFactors><MoveSpeed>0.70</MoveSpeed></statFactors>
+        <statOffsets><Vulnerability MayRequire="rim.job.world">0.60</Vulnerability></statOffsets>
+      </li>
+      <li>
+        <label>coverage 7/15 — hips</label><minSeverity>7.0</minSeverity>
+        <statFactors><MoveSpeed>0.68</MoveSpeed></statFactors>
+        <statOffsets><Vulnerability MayRequire="rim.job.world">0.65</Vulnerability></statOffsets>
+      </li>
+      <li>
+        <label>coverage 8/15 — waist</label><minSeverity>8.0</minSeverity>
+        <statFactors><MoveSpeed>0.66</MoveSpeed></statFactors>
+        <statOffsets><Vulnerability MayRequire="rim.job.world">0.70</Vulnerability></statOffsets>
+      </li>
+      <li>
+        <label>coverage 9/15 — lower torso</label><minSeverity>9.0</minSeverity>
+        <statFactors><MoveSpeed>0.64</MoveSpeed></statFactors>
+        <statOffsets><Vulnerability MayRequire="rim.job.world">0.75</Vulnerability></statOffsets>
+      </li>
+      <li>
+        <label>coverage 10/15 — torso</label><minSeverity>10.0</minSeverity>
+        <statFactors><MoveSpeed>0.62</MoveSpeed></statFactors>
+        <statOffsets><Vulnerability MayRequire="rim.job.world">0.82</Vulnerability></statOffsets>
+      </li>
+      <li>
+        <label>coverage 11/15 — arms</label><minSeverity>11.0</minSeverity>
+        <statFactors><MoveSpeed>0.60</MoveSpeed></statFactors>
+        <statOffsets><Vulnerability MayRequire="rim.job.world">0.90</Vulnerability></statOffsets>
+      </li>
+      <li>
+        <label>coverage 12/15 — upper torso</label><minSeverity>12.0</minSeverity>
+        <statFactors><MoveSpeed>0.58</MoveSpeed></statFactors>
+        <statOffsets><Vulnerability MayRequire="rim.job.world">1.00</Vulnerability></statOffsets>
+      </li>
+      <li>
+        <label>coverage 13/15 — shoulders and neck</label><minSeverity>13.0</minSeverity>
+        <statFactors><MoveSpeed>0.55</MoveSpeed></statFactors>
+        <statOffsets><Vulnerability MayRequire="rim.job.world">1.10</Vulnerability></statOffsets>
+      </li>
+      <li>
+        <label>coverage 14/15 — head sealing</label><minSeverity>14.0</minSeverity>
+        <statFactors><MoveSpeed>0.52</MoveSpeed></statFactors>
+        <statOffsets><Vulnerability MayRequire="rim.job.world">1.18</Vulnerability></statOffsets>
+      </li>
+      <li>
+        <label>coverage 15/15 — fully encased</label><minSeverity>15.0</minSeverity>
+        <statFactors><MoveSpeed>0.50</MoveSpeed></statFactors>
+        <statOffsets><Vulnerability MayRequire="rim.job.world">1.25</Vulnerability></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <JobDef><defName>RDF_PeelMetallicLivingLatex</defName><driverClass>RDF.Anomaly.JobDriver_PeelMetallicLivingLatex</driverClass><reportString>peeling metallic living latex from TargetA.</reportString><casualInterruptible>false</casualInterruptible><alwaysShowReport>true</alwaysShowReport></JobDef>
+</Defs>

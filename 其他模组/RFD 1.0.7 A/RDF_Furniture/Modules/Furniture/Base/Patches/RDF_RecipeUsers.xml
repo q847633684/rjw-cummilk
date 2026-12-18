@@ -1,0 +1,165 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[recipeUsers/li="ElectricTailoringBench"]/recipeUsers</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[recipeUsers/li="ElectricTailoringBench"]/recipeUsers</xpath>
+      <value>
+        <li>RDF_ElectricTailoringBench</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[recipeMaker/recipeUsers/li="ElectricTailoringBench"]/recipeMaker/recipeUsers</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[recipeMaker/recipeUsers/li="ElectricTailoringBench"]/recipeMaker/recipeUsers</xpath>
+      <value>
+        <li>RDF_ElectricTailoringBench</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[recipeUsers/li="ElectricSmithy"]/recipeUsers</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[recipeUsers/li="ElectricSmithy"]/recipeUsers</xpath>
+      <value>
+        <li>RDF_ElectricSmithy</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[recipeMaker/recipeUsers/li="ElectricSmithy"]/recipeMaker/recipeUsers</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[recipeMaker/recipeUsers/li="ElectricSmithy"]/recipeMaker/recipeUsers</xpath>
+      <value>
+        <li>RDF_ElectricSmithy</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[recipeUsers/li="TableMachining"]/recipeUsers</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[recipeUsers/li="TableMachining"]/recipeUsers</xpath>
+      <value>
+        <li>RDF_MachiningTable</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[recipeMaker/recipeUsers/li="TableMachining"]/recipeMaker/recipeUsers</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[recipeMaker/recipeUsers/li="TableMachining"]/recipeMaker/recipeUsers</xpath>
+      <value>
+        <li>RDF_MachiningTable</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[recipeUsers/li="FabricationBench"]/recipeUsers</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[recipeUsers/li="FabricationBench"]/recipeUsers</xpath>
+      <value>
+        <li>RDF_FabricationBench</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[recipeMaker/recipeUsers/li="FabricationBench"]/recipeMaker/recipeUsers</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[recipeMaker/recipeUsers/li="FabricationBench"]/recipeMaker/recipeUsers</xpath>
+      <value>
+        <li>RDF_FabricationBench</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[recipeUsers/li="DrugLab"]/recipeUsers</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[recipeUsers/li="DrugLab"]/recipeUsers</xpath>
+      <value>
+        <li>RDF_DrugLab</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[recipeMaker/recipeUsers/li="DrugLab"]/recipeMaker/recipeUsers</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[recipeMaker/recipeUsers/li="DrugLab"]/recipeMaker/recipeUsers</xpath>
+      <value>
+        <li>RDF_DrugLab</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[recipeUsers/li="ElectricSmelter"]/recipeUsers</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[recipeUsers/li="ElectricSmelter"]/recipeUsers</xpath>
+      <value>
+        <li>RDF_ElectricSmelter</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[recipeMaker/recipeUsers/li="ElectricSmelter"]/recipeMaker/recipeUsers</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[recipeMaker/recipeUsers/li="ElectricSmelter"]/recipeMaker/recipeUsers</xpath>
+      <value>
+        <li>RDF_ElectricSmelter</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[recipeUsers/li="BiofuelRefinery"]/recipeUsers</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[recipeUsers/li="BiofuelRefinery"]/recipeUsers</xpath>
+      <value>
+        <li>RDF_BiofuelRefinery</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[recipeMaker/recipeUsers/li="BiofuelRefinery"]/recipeMaker/recipeUsers</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[recipeMaker/recipeUsers/li="BiofuelRefinery"]/recipeMaker/recipeUsers</xpath>
+      <value>
+        <li>RDF_BiofuelRefinery</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[recipeUsers/li="TableStonecutter"]/recipeUsers</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[recipeUsers/li="TableStonecutter"]/recipeUsers</xpath>
+      <value>
+        <li>RDF_StonecutterTable</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[recipeMaker/recipeUsers/li="TableStonecutter"]/recipeMaker/recipeUsers</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[recipeMaker/recipeUsers/li="TableStonecutter"]/recipeMaker/recipeUsers</xpath>
+      <value>
+        <li>RDF_StonecutterTable</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[recipeUsers/li="TableSculpting"]/recipeUsers</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[recipeUsers/li="TableSculpting"]/recipeUsers</xpath>
+      <value>
+        <li>RDF_SculptorTable</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[recipeMaker/recipeUsers/li="TableSculpting"]/recipeMaker/recipeUsers</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[recipeMaker/recipeUsers/li="TableSculpting"]/recipeMaker/recipeUsers</xpath>
+      <value>
+        <li>RDF_SculptorTable</li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Isolated RDF Cube jobs. Their drivers subclass the real Onahole drivers,
+       but normal Onahole furniture keeps its own untouched JobDefs/drivers. -->
+  <JobDef>
+    <defName>RDF_BeOnaholeCube</defName>
+    <driverClass>RDF.Furniture.Onahole.JobDriver_BeOnahole_RDFCompatible</driverClass>
+    <reportString>contained in the vacuum cube.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>RDF_UseOnaholeCube</defName>
+    <driverClass>RDF.Furniture.Onahole.JobDriver_UseOnahole_RDFCompatible</driverClass>
+    <reportString>using TargetA in the vacuum cube.</reportString>
+  </JobDef>
+
+  <!-- Persistent Display Pod uses the same proven RDF-compatible subclasses,
+       but separate JobDefs keep reports/saves isolated from the Vacuum Cube. -->
+  <JobDef>
+    <defName>RDF_BeOnaholeDisplayPod</defName>
+    <driverClass>RDF.Furniture.Onahole.JobDriver_BeOnahole_RDFCompatible</driverClass>
+    <reportString>persistently displayed in the RDF display pod.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>RDF_UseOnaholeDisplayPod</defName>
+    <driverClass>RDF.Furniture.Onahole.JobDriver_UseOnahole_RDFCompatible</driverClass>
+    <reportString>using TargetA in the RDF display pod.</reportString>
+  </JobDef>
+
+
+  <JobDef>
+    <defName>RDF_BeOnaholeSinkhole</defName>
+    <driverClass>RDF.Furniture.Onahole.JobDriver_BeOnahole_RDFCompatible</driverClass>
+    <reportString>trapped in the RDF sinkhole.</reportString>
+  </JobDef>
+</Defs>

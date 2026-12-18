@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<loadFolders>
+  <v1.6>
+    <li>Modules/Storytellers/Base</li>
+    <li IfModActiveAll="rdf.rubberdollfactory.modular.events,rdf.rubberdollfactory.modular.creatures">Modules/Storytellers/Integrations/Events</li>
+    <li IfModActiveAll="Ludeon.RimWorld.Anomaly,rdf.rubberdollfactory.modular.anomaly">Modules/Storytellers/Integrations/Anomaly</li>
+    <li IfModActiveAll="Ludeon.RimWorld.Anomaly,rdf.rubberdollfactory.modular.anomaly,rim.job.world">Modules/Storytellers/Integrations/AnomalyRJW</li>
+  </v1.6>
+</loadFolders>

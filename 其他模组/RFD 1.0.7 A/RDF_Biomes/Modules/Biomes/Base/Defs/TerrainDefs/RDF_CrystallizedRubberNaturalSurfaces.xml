@@ -1,0 +1,531 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Vanilla-style crystallized-rubber natural terrain chain.
+       The proxy terrain defNames intentionally match the names RimWorld 1.6 previously generated
+       implicitly (e.g. RDF_BlackRockWeightAlpha_Rough). This preserves old saves while replacing
+       the generic vanilla stone art with RDF-specific textures. -->
+
+  <TerrainDef ParentName="NaturalTerrainBase" Name="RDF_BlackCrystalRoughTerrainBase" Abstract="True">
+    <texturePath>Terrain/Surfaces/RDF/CrystallizedRubber/BlackRough</texturePath>
+    <edgeType>FadeRough</edgeType>
+    <categoryType>Stone</categoryType>
+    <renderPrecedence>198</renderPrecedence>
+    <pathCost>2</pathCost>
+    <statBases><Beauty>-1</Beauty></statBases>
+    <scatterType>Rocky</scatterType>
+    <affordances>
+      <li>Light</li><li>Medium</li><li>Heavy</li><li>SmoothableStone</li><li>Walkable</li>
+    </affordances>
+    <fertility>0</fertility>
+    <filthAcceptanceMask><li>Terrain</li><li>Unnatural</li></filthAcceptanceMask>
+    <tags><li>NaturalRock</li></tags>
+    <natural>true</natural>
+    <pollutedTexturePath>Terrain/Surfaces/RoughStonePolluted</pollutedTexturePath>
+    <pollutionOverlayTexturePath>Terrain/Surfaces/RoughStonePollutionOverlay</pollutionOverlayTexturePath>
+    <pollutionShaderType MayRequire="Ludeon.RimWorld.Biotech">TerrainFadeRoughLinearAdd</pollutionShaderType>
+    <pollutionColor>(1,1,1,1)</pollutionColor>
+  </TerrainDef>
+
+  <TerrainDef ParentName="NaturalTerrainBase" Name="RDF_BlackCrystalRoughHewnTerrainBase" Abstract="True">
+    <texturePath>Terrain/Surfaces/RDF/CrystallizedRubber/BlackRoughHewn</texturePath>
+    <edgeType>FadeRough</edgeType>
+    <categoryType>Stone</categoryType>
+    <renderPrecedence>58</renderPrecedence>
+    <pathCost>1</pathCost>
+    <statBases><Beauty>-1</Beauty></statBases>
+    <scatterType>Rocky</scatterType>
+    <affordances>
+      <li>Light</li><li>Medium</li><li>Heavy</li><li>SmoothableStone</li><li>Walkable</li>
+    </affordances>
+    <fertility>0</fertility>
+    <filthAcceptanceMask><li>Terrain</li><li>Unnatural</li></filthAcceptanceMask>
+    <natural>false</natural>
+    <pollutedTexturePath>Terrain/Surfaces/RoughHewnRockPolluted</pollutedTexturePath>
+    <pollutionOverlayTexturePath>Terrain/Surfaces/RoughStonePollutionOverlay</pollutionOverlayTexturePath>
+    <pollutionShaderType MayRequire="Ludeon.RimWorld.Biotech">TerrainFadeRoughLinearAdd</pollutionShaderType>
+    <pollutionColor>(1,1,1,1)</pollutionColor>
+  </TerrainDef>
+
+  <TerrainDef ParentName="NaturalTerrainBase" Name="RDF_BlackCrystalSmoothTerrainBase" Abstract="True">
+    <texturePath>Terrain/Surfaces/RDF/CrystallizedRubber/BlackSmooth</texturePath>
+    <edgeType>FadeRough</edgeType>
+    <categoryType>Stone</categoryType>
+    <renderPrecedence>148</renderPrecedence>
+    <pathCost>0</pathCost>
+    <isPaintable>true</isPaintable>
+    <statBases><Beauty>2</Beauty><MarketValue>5</MarketValue></statBases>
+    <scatterType>Rocky</scatterType>
+    <affordances><li>Light</li><li>Medium</li><li>Heavy</li><li>Walkable</li></affordances>
+    <fertility>0</fertility>
+    <filthAcceptanceMask><li>Terrain</li><li>Unnatural</li></filthAcceptanceMask>
+    <tags><li>Floor</li></tags>
+    <natural>false</natural>
+    <pollutedTexturePath>Terrain/Surfaces/SmoothStonePolluted</pollutedTexturePath>
+    <pollutionOverlayTexturePath>Terrain/Surfaces/RoughStonePollutionOverlay</pollutionOverlayTexturePath>
+    <pollutionShaderType MayRequire="Ludeon.RimWorld.Biotech">TerrainFadeRoughLinearAdd</pollutionShaderType>
+    <pollutionColor>(1,1,1,0.8)</pollutionColor>
+  </TerrainDef>
+
+  <TerrainDef ParentName="NaturalTerrainBase" Name="RDF_PinkCrystalRoughTerrainBase" Abstract="True">
+    <texturePath>Terrain/Surfaces/RDF/CrystallizedRubber/PinkRough</texturePath>
+    <edgeType>FadeRough</edgeType>
+    <categoryType>Stone</categoryType>
+    <renderPrecedence>199</renderPrecedence>
+    <pathCost>2</pathCost>
+    <statBases><Beauty>0</Beauty></statBases>
+    <scatterType>Rocky</scatterType>
+    <affordances>
+      <li>Light</li><li>Medium</li><li>Heavy</li><li>SmoothableStone</li><li>Walkable</li>
+    </affordances>
+    <fertility>0</fertility>
+    <filthAcceptanceMask><li>Terrain</li><li>Unnatural</li></filthAcceptanceMask>
+    <tags><li>NaturalRock</li></tags>
+    <natural>true</natural>
+    <pollutedTexturePath>Terrain/Surfaces/RoughStonePolluted</pollutedTexturePath>
+    <pollutionOverlayTexturePath>Terrain/Surfaces/RoughStonePollutionOverlay</pollutionOverlayTexturePath>
+    <pollutionShaderType MayRequire="Ludeon.RimWorld.Biotech">TerrainFadeRoughLinearAdd</pollutionShaderType>
+    <pollutionColor>(1,1,1,1)</pollutionColor>
+  </TerrainDef>
+
+  <TerrainDef ParentName="NaturalTerrainBase" Name="RDF_PinkCrystalRoughHewnTerrainBase" Abstract="True">
+    <texturePath>Terrain/Surfaces/RDF/CrystallizedRubber/PinkRoughHewn</texturePath>
+    <edgeType>FadeRough</edgeType>
+    <categoryType>Stone</categoryType>
+    <renderPrecedence>59</renderPrecedence>
+    <pathCost>1</pathCost>
+    <statBases><Beauty>0</Beauty></statBases>
+    <scatterType>Rocky</scatterType>
+    <affordances>
+      <li>Light</li><li>Medium</li><li>Heavy</li><li>SmoothableStone</li><li>Walkable</li>
+    </affordances>
+    <fertility>0</fertility>
+    <filthAcceptanceMask><li>Terrain</li><li>Unnatural</li></filthAcceptanceMask>
+    <natural>false</natural>
+    <pollutedTexturePath>Terrain/Surfaces/RoughHewnRockPolluted</pollutedTexturePath>
+    <pollutionOverlayTexturePath>Terrain/Surfaces/RoughStonePollutionOverlay</pollutionOverlayTexturePath>
+    <pollutionShaderType MayRequire="Ludeon.RimWorld.Biotech">TerrainFadeRoughLinearAdd</pollutionShaderType>
+    <pollutionColor>(1,1,1,1)</pollutionColor>
+  </TerrainDef>
+
+  <TerrainDef ParentName="NaturalTerrainBase" Name="RDF_PinkCrystalSmoothTerrainBase" Abstract="True">
+    <texturePath>Terrain/Surfaces/RDF/CrystallizedRubber/PinkSmooth</texturePath>
+    <edgeType>FadeRough</edgeType>
+    <categoryType>Stone</categoryType>
+    <renderPrecedence>149</renderPrecedence>
+    <pathCost>0</pathCost>
+    <isPaintable>true</isPaintable>
+    <statBases><Beauty>3</Beauty><MarketValue>5</MarketValue></statBases>
+    <scatterType>Rocky</scatterType>
+    <affordances><li>Light</li><li>Medium</li><li>Heavy</li><li>Walkable</li></affordances>
+    <fertility>0</fertility>
+    <filthAcceptanceMask><li>Terrain</li><li>Unnatural</li></filthAcceptanceMask>
+    <tags><li>Floor</li></tags>
+    <natural>false</natural>
+    <pollutedTexturePath>Terrain/Surfaces/SmoothStonePolluted</pollutedTexturePath>
+    <pollutionOverlayTexturePath>Terrain/Surfaces/RoughStonePollutionOverlay</pollutionOverlayTexturePath>
+    <pollutionShaderType MayRequire="Ludeon.RimWorld.Biotech">TerrainFadeRoughLinearAdd</pollutionShaderType>
+    <pollutionColor>(1,1,1,0.8)</pollutionColor>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalRoughTerrainBase">
+    <defName>RDF_RockBlackCrystallizedRubber_Rough</defName>
+    <label>rough black crystallized rubber</label>
+    <description>Unworked black crystallized rubber ground beneath a natural rock mass.</description>
+    <smoothedTerrain>RDF_RockBlackCrystallizedRubber_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalRoughHewnTerrainBase">
+    <defName>RDF_RockBlackCrystallizedRubber_RoughHewn</defName>
+    <label>rough-hewn black crystallized rubber</label>
+    <description>Black crystallized rubber exposed by mining, still marked by cutting and chipping.</description>
+    <smoothedTerrain>RDF_RockBlackCrystallizedRubber_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalSmoothTerrainBase">
+    <defName>RDF_RockBlackCrystallizedRubber_Smooth</defName>
+    <label>smooth black crystallized rubber</label>
+    <description>Black crystallized rubber polished into a smooth reflective floor.</description>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalRoughTerrainBase">
+    <defName>RDF_RockPinkCrystallizedRubber_Rough</defName>
+    <label>rough pink crystallized rubber</label>
+    <description>Unworked pink crystallized rubber ground beneath a natural rock mass.</description>
+    <smoothedTerrain>RDF_RockPinkCrystallizedRubber_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalRoughHewnTerrainBase">
+    <defName>RDF_RockPinkCrystallizedRubber_RoughHewn</defName>
+    <label>rough-hewn pink crystallized rubber</label>
+    <description>Pink crystallized rubber exposed by mining, still marked by cutting and chipping.</description>
+    <smoothedTerrain>RDF_RockPinkCrystallizedRubber_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalSmoothTerrainBase">
+    <defName>RDF_RockPinkCrystallizedRubber_Smooth</defName>
+    <label>smooth pink crystallized rubber</label>
+    <description>Pink crystallized rubber polished into a smooth reflective floor.</description>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalRoughTerrainBase">
+    <defName>RDF_BlackRockWeightAlpha_Rough</defName>
+    <label>rough black crystallized rubber</label>
+    <description>Unworked black crystallized rubber ground beneath a natural rock mass.</description>
+    <smoothedTerrain>RDF_BlackRockWeightAlpha_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalRoughHewnTerrainBase">
+    <defName>RDF_BlackRockWeightAlpha_RoughHewn</defName>
+    <label>rough-hewn black crystallized rubber</label>
+    <description>Black crystallized rubber exposed by mining, still marked by cutting and chipping.</description>
+    <smoothedTerrain>RDF_BlackRockWeightAlpha_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalSmoothTerrainBase">
+    <defName>RDF_BlackRockWeightAlpha_Smooth</defName>
+    <label>smooth black crystallized rubber</label>
+    <description>Black crystallized rubber polished into a smooth reflective floor.</description>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalRoughTerrainBase">
+    <defName>RDF_BlackRockWeightBeta_Rough</defName>
+    <label>rough black crystallized rubber</label>
+    <description>Unworked black crystallized rubber ground beneath a natural rock mass.</description>
+    <smoothedTerrain>RDF_BlackRockWeightBeta_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalRoughHewnTerrainBase">
+    <defName>RDF_BlackRockWeightBeta_RoughHewn</defName>
+    <label>rough-hewn black crystallized rubber</label>
+    <description>Black crystallized rubber exposed by mining, still marked by cutting and chipping.</description>
+    <smoothedTerrain>RDF_BlackRockWeightBeta_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalSmoothTerrainBase">
+    <defName>RDF_BlackRockWeightBeta_Smooth</defName>
+    <label>smooth black crystallized rubber</label>
+    <description>Black crystallized rubber polished into a smooth reflective floor.</description>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalRoughTerrainBase">
+    <defName>RDF_BlackRockWeightGamma_Rough</defName>
+    <label>rough black crystallized rubber</label>
+    <description>Unworked black crystallized rubber ground beneath a natural rock mass.</description>
+    <smoothedTerrain>RDF_BlackRockWeightGamma_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalRoughHewnTerrainBase">
+    <defName>RDF_BlackRockWeightGamma_RoughHewn</defName>
+    <label>rough-hewn black crystallized rubber</label>
+    <description>Black crystallized rubber exposed by mining, still marked by cutting and chipping.</description>
+    <smoothedTerrain>RDF_BlackRockWeightGamma_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalSmoothTerrainBase">
+    <defName>RDF_BlackRockWeightGamma_Smooth</defName>
+    <label>smooth black crystallized rubber</label>
+    <description>Black crystallized rubber polished into a smooth reflective floor.</description>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalRoughTerrainBase">
+    <defName>RDF_BlackRockWeightDelta_Rough</defName>
+    <label>rough black crystallized rubber</label>
+    <description>Unworked black crystallized rubber ground beneath a natural rock mass.</description>
+    <smoothedTerrain>RDF_BlackRockWeightDelta_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalRoughHewnTerrainBase">
+    <defName>RDF_BlackRockWeightDelta_RoughHewn</defName>
+    <label>rough-hewn black crystallized rubber</label>
+    <description>Black crystallized rubber exposed by mining, still marked by cutting and chipping.</description>
+    <smoothedTerrain>RDF_BlackRockWeightDelta_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalSmoothTerrainBase">
+    <defName>RDF_BlackRockWeightDelta_Smooth</defName>
+    <label>smooth black crystallized rubber</label>
+    <description>Black crystallized rubber polished into a smooth reflective floor.</description>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalRoughTerrainBase">
+    <defName>RDF_BlackRockWeightEpsilon_Rough</defName>
+    <label>rough black crystallized rubber</label>
+    <description>Unworked black crystallized rubber ground beneath a natural rock mass.</description>
+    <smoothedTerrain>RDF_BlackRockWeightEpsilon_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalRoughHewnTerrainBase">
+    <defName>RDF_BlackRockWeightEpsilon_RoughHewn</defName>
+    <label>rough-hewn black crystallized rubber</label>
+    <description>Black crystallized rubber exposed by mining, still marked by cutting and chipping.</description>
+    <smoothedTerrain>RDF_BlackRockWeightEpsilon_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalSmoothTerrainBase">
+    <defName>RDF_BlackRockWeightEpsilon_Smooth</defName>
+    <label>smooth black crystallized rubber</label>
+    <description>Black crystallized rubber polished into a smooth reflective floor.</description>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalRoughTerrainBase">
+    <defName>RDF_BlackRockWeightZeta_Rough</defName>
+    <label>rough black crystallized rubber</label>
+    <description>Unworked black crystallized rubber ground beneath a natural rock mass.</description>
+    <smoothedTerrain>RDF_BlackRockWeightZeta_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalRoughHewnTerrainBase">
+    <defName>RDF_BlackRockWeightZeta_RoughHewn</defName>
+    <label>rough-hewn black crystallized rubber</label>
+    <description>Black crystallized rubber exposed by mining, still marked by cutting and chipping.</description>
+    <smoothedTerrain>RDF_BlackRockWeightZeta_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalSmoothTerrainBase">
+    <defName>RDF_BlackRockWeightZeta_Smooth</defName>
+    <label>smooth black crystallized rubber</label>
+    <description>Black crystallized rubber polished into a smooth reflective floor.</description>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalRoughTerrainBase">
+    <defName>RDF_BlackRockWeightEta_Rough</defName>
+    <label>rough black crystallized rubber</label>
+    <description>Unworked black crystallized rubber ground beneath a natural rock mass.</description>
+    <smoothedTerrain>RDF_BlackRockWeightEta_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalRoughHewnTerrainBase">
+    <defName>RDF_BlackRockWeightEta_RoughHewn</defName>
+    <label>rough-hewn black crystallized rubber</label>
+    <description>Black crystallized rubber exposed by mining, still marked by cutting and chipping.</description>
+    <smoothedTerrain>RDF_BlackRockWeightEta_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalSmoothTerrainBase">
+    <defName>RDF_BlackRockWeightEta_Smooth</defName>
+    <label>smooth black crystallized rubber</label>
+    <description>Black crystallized rubber polished into a smooth reflective floor.</description>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalRoughTerrainBase">
+    <defName>RDF_BlackRockWeightTheta_Rough</defName>
+    <label>rough black crystallized rubber</label>
+    <description>Unworked black crystallized rubber ground beneath a natural rock mass.</description>
+    <smoothedTerrain>RDF_BlackRockWeightTheta_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalRoughHewnTerrainBase">
+    <defName>RDF_BlackRockWeightTheta_RoughHewn</defName>
+    <label>rough-hewn black crystallized rubber</label>
+    <description>Black crystallized rubber exposed by mining, still marked by cutting and chipping.</description>
+    <smoothedTerrain>RDF_BlackRockWeightTheta_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalSmoothTerrainBase">
+    <defName>RDF_BlackRockWeightTheta_Smooth</defName>
+    <label>smooth black crystallized rubber</label>
+    <description>Black crystallized rubber polished into a smooth reflective floor.</description>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalRoughTerrainBase">
+    <defName>RDF_BlackRockWeightIota_Rough</defName>
+    <label>rough black crystallized rubber</label>
+    <description>Unworked black crystallized rubber ground beneath a natural rock mass.</description>
+    <smoothedTerrain>RDF_BlackRockWeightIota_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalRoughHewnTerrainBase">
+    <defName>RDF_BlackRockWeightIota_RoughHewn</defName>
+    <label>rough-hewn black crystallized rubber</label>
+    <description>Black crystallized rubber exposed by mining, still marked by cutting and chipping.</description>
+    <smoothedTerrain>RDF_BlackRockWeightIota_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_BlackCrystalSmoothTerrainBase">
+    <defName>RDF_BlackRockWeightIota_Smooth</defName>
+    <label>smooth black crystallized rubber</label>
+    <description>Black crystallized rubber polished into a smooth reflective floor.</description>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalRoughTerrainBase">
+    <defName>RDF_PinkRockWeightAlpha_Rough</defName>
+    <label>rough pink crystallized rubber</label>
+    <description>Unworked pink crystallized rubber ground beneath a natural rock mass.</description>
+    <smoothedTerrain>RDF_PinkRockWeightAlpha_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalRoughHewnTerrainBase">
+    <defName>RDF_PinkRockWeightAlpha_RoughHewn</defName>
+    <label>rough-hewn pink crystallized rubber</label>
+    <description>Pink crystallized rubber exposed by mining, still marked by cutting and chipping.</description>
+    <smoothedTerrain>RDF_PinkRockWeightAlpha_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalSmoothTerrainBase">
+    <defName>RDF_PinkRockWeightAlpha_Smooth</defName>
+    <label>smooth pink crystallized rubber</label>
+    <description>Pink crystallized rubber polished into a smooth reflective floor.</description>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalRoughTerrainBase">
+    <defName>RDF_PinkRockWeightBeta_Rough</defName>
+    <label>rough pink crystallized rubber</label>
+    <description>Unworked pink crystallized rubber ground beneath a natural rock mass.</description>
+    <smoothedTerrain>RDF_PinkRockWeightBeta_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalRoughHewnTerrainBase">
+    <defName>RDF_PinkRockWeightBeta_RoughHewn</defName>
+    <label>rough-hewn pink crystallized rubber</label>
+    <description>Pink crystallized rubber exposed by mining, still marked by cutting and chipping.</description>
+    <smoothedTerrain>RDF_PinkRockWeightBeta_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalSmoothTerrainBase">
+    <defName>RDF_PinkRockWeightBeta_Smooth</defName>
+    <label>smooth pink crystallized rubber</label>
+    <description>Pink crystallized rubber polished into a smooth reflective floor.</description>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalRoughTerrainBase">
+    <defName>RDF_PinkRockWeightGamma_Rough</defName>
+    <label>rough pink crystallized rubber</label>
+    <description>Unworked pink crystallized rubber ground beneath a natural rock mass.</description>
+    <smoothedTerrain>RDF_PinkRockWeightGamma_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalRoughHewnTerrainBase">
+    <defName>RDF_PinkRockWeightGamma_RoughHewn</defName>
+    <label>rough-hewn pink crystallized rubber</label>
+    <description>Pink crystallized rubber exposed by mining, still marked by cutting and chipping.</description>
+    <smoothedTerrain>RDF_PinkRockWeightGamma_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalSmoothTerrainBase">
+    <defName>RDF_PinkRockWeightGamma_Smooth</defName>
+    <label>smooth pink crystallized rubber</label>
+    <description>Pink crystallized rubber polished into a smooth reflective floor.</description>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalRoughTerrainBase">
+    <defName>RDF_PinkRockWeightDelta_Rough</defName>
+    <label>rough pink crystallized rubber</label>
+    <description>Unworked pink crystallized rubber ground beneath a natural rock mass.</description>
+    <smoothedTerrain>RDF_PinkRockWeightDelta_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalRoughHewnTerrainBase">
+    <defName>RDF_PinkRockWeightDelta_RoughHewn</defName>
+    <label>rough-hewn pink crystallized rubber</label>
+    <description>Pink crystallized rubber exposed by mining, still marked by cutting and chipping.</description>
+    <smoothedTerrain>RDF_PinkRockWeightDelta_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalSmoothTerrainBase">
+    <defName>RDF_PinkRockWeightDelta_Smooth</defName>
+    <label>smooth pink crystallized rubber</label>
+    <description>Pink crystallized rubber polished into a smooth reflective floor.</description>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalRoughTerrainBase">
+    <defName>RDF_PinkRockWeightEpsilon_Rough</defName>
+    <label>rough pink crystallized rubber</label>
+    <description>Unworked pink crystallized rubber ground beneath a natural rock mass.</description>
+    <smoothedTerrain>RDF_PinkRockWeightEpsilon_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalRoughHewnTerrainBase">
+    <defName>RDF_PinkRockWeightEpsilon_RoughHewn</defName>
+    <label>rough-hewn pink crystallized rubber</label>
+    <description>Pink crystallized rubber exposed by mining, still marked by cutting and chipping.</description>
+    <smoothedTerrain>RDF_PinkRockWeightEpsilon_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalSmoothTerrainBase">
+    <defName>RDF_PinkRockWeightEpsilon_Smooth</defName>
+    <label>smooth pink crystallized rubber</label>
+    <description>Pink crystallized rubber polished into a smooth reflective floor.</description>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalRoughTerrainBase">
+    <defName>RDF_PinkRockWeightZeta_Rough</defName>
+    <label>rough pink crystallized rubber</label>
+    <description>Unworked pink crystallized rubber ground beneath a natural rock mass.</description>
+    <smoothedTerrain>RDF_PinkRockWeightZeta_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalRoughHewnTerrainBase">
+    <defName>RDF_PinkRockWeightZeta_RoughHewn</defName>
+    <label>rough-hewn pink crystallized rubber</label>
+    <description>Pink crystallized rubber exposed by mining, still marked by cutting and chipping.</description>
+    <smoothedTerrain>RDF_PinkRockWeightZeta_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalSmoothTerrainBase">
+    <defName>RDF_PinkRockWeightZeta_Smooth</defName>
+    <label>smooth pink crystallized rubber</label>
+    <description>Pink crystallized rubber polished into a smooth reflective floor.</description>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalRoughTerrainBase">
+    <defName>RDF_PinkRockWeightEta_Rough</defName>
+    <label>rough pink crystallized rubber</label>
+    <description>Unworked pink crystallized rubber ground beneath a natural rock mass.</description>
+    <smoothedTerrain>RDF_PinkRockWeightEta_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalRoughHewnTerrainBase">
+    <defName>RDF_PinkRockWeightEta_RoughHewn</defName>
+    <label>rough-hewn pink crystallized rubber</label>
+    <description>Pink crystallized rubber exposed by mining, still marked by cutting and chipping.</description>
+    <smoothedTerrain>RDF_PinkRockWeightEta_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalSmoothTerrainBase">
+    <defName>RDF_PinkRockWeightEta_Smooth</defName>
+    <label>smooth pink crystallized rubber</label>
+    <description>Pink crystallized rubber polished into a smooth reflective floor.</description>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalRoughTerrainBase">
+    <defName>RDF_PinkRockWeightTheta_Rough</defName>
+    <label>rough pink crystallized rubber</label>
+    <description>Unworked pink crystallized rubber ground beneath a natural rock mass.</description>
+    <smoothedTerrain>RDF_PinkRockWeightTheta_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalRoughHewnTerrainBase">
+    <defName>RDF_PinkRockWeightTheta_RoughHewn</defName>
+    <label>rough-hewn pink crystallized rubber</label>
+    <description>Pink crystallized rubber exposed by mining, still marked by cutting and chipping.</description>
+    <smoothedTerrain>RDF_PinkRockWeightTheta_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalSmoothTerrainBase">
+    <defName>RDF_PinkRockWeightTheta_Smooth</defName>
+    <label>smooth pink crystallized rubber</label>
+    <description>Pink crystallized rubber polished into a smooth reflective floor.</description>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalRoughTerrainBase">
+    <defName>RDF_PinkRockWeightIota_Rough</defName>
+    <label>rough pink crystallized rubber</label>
+    <description>Unworked pink crystallized rubber ground beneath a natural rock mass.</description>
+    <smoothedTerrain>RDF_PinkRockWeightIota_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalRoughHewnTerrainBase">
+    <defName>RDF_PinkRockWeightIota_RoughHewn</defName>
+    <label>rough-hewn pink crystallized rubber</label>
+    <description>Pink crystallized rubber exposed by mining, still marked by cutting and chipping.</description>
+    <smoothedTerrain>RDF_PinkRockWeightIota_Smooth</smoothedTerrain>
+  </TerrainDef>
+
+  <TerrainDef ParentName="RDF_PinkCrystalSmoothTerrainBase">
+    <defName>RDF_PinkRockWeightIota_Smooth</defName>
+    <label>smooth pink crystallized rubber</label>
+    <description>Pink crystallized rubber polished into a smooth reflective floor.</description>
+  </TerrainDef>
+
+</Defs>

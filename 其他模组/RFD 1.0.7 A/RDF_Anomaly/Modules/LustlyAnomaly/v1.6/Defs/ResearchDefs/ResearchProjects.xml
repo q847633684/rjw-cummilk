@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	
+	<!-- 召唤黑暗骑士 -->
+	<ResearchProjectDef>
+		<defName>LA_ChthonianLarva</defName>
+		<label>chthonian larva</label>
+		<description>Chthonians are powerful burrowers which can live for more than a thousand years.</description>
+		<tab>Anomaly</tab>
+		<knowledgeCost>15</knowledgeCost>
+		<knowledgeCategory>Advanced</knowledgeCategory>
+		<prerequisites>
+			<li>AdvancedPsychicRituals</li>
+		</prerequisites>
+		<researchViewX>3</researchViewX>
+		<researchViewY>2</researchViewY>
+	</ResearchProjectDef>
+	
+	<!-- 召唤黑暗骑士 -->
+	<ResearchProjectDef>
+		<defName>LA_DarkYoung</defName>
+		<label>dark young</label>
+		<description>A tree-like being, whose hooved roots carries an enormous black mass of branched tentacles, writhing around drooling mouths. They are the spawn of Shub-niggurath, the Black Goat with a Thousand Young and master of the woods. They act in its stead and come to worshippers in dark forests to accept sacrifice and reverence.</description>
+		<tab>Anomaly</tab>
+		<knowledgeCost>15</knowledgeCost>
+		<knowledgeCategory>Advanced</knowledgeCategory>
+		<prerequisites>
+			<li>AdvancedPsychicRituals</li>
+		</prerequisites>
+		<researchViewX>4</researchViewX>
+		<researchViewY>2</researchViewY>
+	</ResearchProjectDef>
+	
+
+	
+</Defs>

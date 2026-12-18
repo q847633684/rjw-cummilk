@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RDF_LivingLatexObelisk_Activity>Living Latex Obelisk activity: {0} ({1})</RDF_LivingLatexObelisk_Activity>
+  <RDF_LivingLatexObelisk_StudyProgress>Study progress: {0} / {1}</RDF_LivingLatexObelisk_StudyProgress>
+  <RDF_LivingLatexObelisk_ActiveCaptures>Active captures: {0}</RDF_LivingLatexObelisk_ActiveCaptures>
+  <RDF_LivingLatexObelisk_CaptureRules>Capture rules: &lt;60% none; 60-79% occasional; 80-99% frequent; 100% map-wide</RDF_LivingLatexObelisk_CaptureRules>
+</LanguageData>

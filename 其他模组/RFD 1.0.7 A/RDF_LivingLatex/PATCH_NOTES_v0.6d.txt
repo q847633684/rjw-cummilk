@@ -1,0 +1,20 @@
+RDF — Living Latex v0.6d ritual-start hotfix
+Date: 2026-09-09
+Target: RimWorld 1.6.4871
+
+Fixes:
+- First Bonding could fail while manually constructing Dialog_BeginRitual and throw a NullReferenceException.
+- Latex Communion could fail because the reflection argument matcher no longer matched the current ritual API.
+
+Source fix:
+- LivingLatexRitualStarter.cs now uses RimWorld's native
+  Precept_Ritual.ShowRitualBeginWindow(new TargetInfo(focus)) path.
+- The obsolete Dialog_BeginRitual constructor scan and reflected RitualBehaviorWorker.TryExecuteOn fallback were removed from the source.
+
+Prebuilt DLL hotfix:
+- The bundled LivingLatex.dll was patched in-place so it skips the obsolete Dialog_BeginRitual constructor probing.
+- Its existing compatibility reflection path is redirected to Precept_Ritual.ShowRitualBeginWindow and supplies TargetInfo plus the current optional ritual arguments.
+- This is functionally equivalent to the new source path and requires no source compilation for testing.
+
+Debug symbols:
+- The old v0.6c PDB was intentionally omitted because its sequence points no longer match the patched ritual starter.

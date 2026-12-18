@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/GeneDef[defName="RDF_Gene_SyntheticFutanari"]</xpath>
+    <value>
+      <geneClass>RJW_Genes.Gene_Futa</geneClass>
+    </value>
+  </Operation>
+</Patch>

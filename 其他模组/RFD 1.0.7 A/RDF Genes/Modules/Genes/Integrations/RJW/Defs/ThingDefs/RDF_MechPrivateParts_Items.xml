@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="rjw_BodyPartArtificialBaseBreast"><defName>RDF_MechBreasts</defName><label>RDF mech breasts</label><description>RDF-owned synthetic breast assembly.</description><statBases><MarketValue>450</MarketValue><Mass>0.50</Mass></statBases></ThingDef>
+  <ThingDef ParentName="rjw_BodyPartArtificialBaseAnus"><defName>RDF_MechAnus</defName><label>RDF mech anus</label><description>RDF-owned synthetic rear service port.</description><statBases><MarketValue>300</MarketValue><Mass>0.12</Mass></statBases></ThingDef>
+  <ThingDef ParentName="rjw_BodyPartArtificialBaseGenMale"><defName>RDF_MechImplanter</defName><label>RDF mech implanter</label><description>RDF-owned synthetic implanter assembly.</description><statBases><MarketValue>500</MarketValue><Mass>0.18</Mass></statBases></ThingDef>
+  <ThingDef ParentName="rjw_BodyPartArtificialBaseGenFemale"><defName>RDF_MechVagina</defName><label>RDF mech vagina</label><description>RDF-owned synthetic receiver assembly.</description><statBases><MarketValue>450</MarketValue><Mass>0.12</Mass></statBases></ThingDef>
+</Defs>

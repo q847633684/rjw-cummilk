@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationSequence">
+    <operations>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/StorytellerDef[defName="RDF_PlayDrone"]/comps</xpath>
+        <value>
+          <li Class="StorytellerCompProperties_OnOffCycle">
+            <incident>RDF_Odyssey_StrandedDrone</incident>
+            <minDaysPassed>5</minDaysPassed>
+            <onDays>2</onDays>
+            <offDays>18</offDays>
+            <numIncidentsRange>1</numIncidentsRange>
+          </li>
+          <li Class="StorytellerCompProperties_OnOffCycle">
+            <incident>RDF_Odyssey_DormantDroneCache</incident>
+            <minDaysPassed>6</minDaysPassed>
+            <onDays>1</onDays>
+            <offDays>26</offDays>
+            <numIncidentsRange>1</numIncidentsRange>
+          </li>
+          <li Class="StorytellerCompProperties_OnOffCycle">
+            <incident>RDF_Odyssey_DroneRaid</incident>
+            <minDaysPassed>12</minDaysPassed>
+            <onDays>1</onDays>
+            <offDays>34</offDays>
+            <numIncidentsRange>1</numIncidentsRange>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/StorytellerDef[defName="RDF_Mistress"]/comps</xpath>
+        <value>
+          <li Class="StorytellerCompProperties_OnOffCycle">
+            <incident>RDF_Odyssey_StrandedDrone</incident>
+            <minDaysPassed>5</minDaysPassed>
+            <onDays>2</onDays>
+            <offDays>18</offDays>
+            <numIncidentsRange>1</numIncidentsRange>
+          </li>
+          <li Class="StorytellerCompProperties_OnOffCycle">
+            <incident>RDF_Odyssey_DormantDroneCache</incident>
+            <minDaysPassed>6</minDaysPassed>
+            <onDays>2</onDays>
+            <offDays>18</offDays>
+            <numIncidentsRange>1</numIncidentsRange>
+          </li>
+          <li Class="StorytellerCompProperties_OnOffCycle">
+            <incident>RDF_Odyssey_DroneRaid</incident>
+            <minDaysPassed>8</minDaysPassed>
+            <onDays>2</onDays>
+            <offDays>12</offDays>
+            <numIncidentsRange>1</numIncidentsRange>
+          </li>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+</Patch>

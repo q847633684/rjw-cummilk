@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>RDF_PressedDoll</defName>
+    <label>pressed doll</label>
+    <description>Permanently enclosed in a seamless RDF doll shell. The pawn remains the same person with the same memories, relationships, needs, skills and XP, but the shell replaces their visible exterior body and prevents normal apparel, weapons, violence and ordinary colony work.</description>
+    <hediffClass>RDF.Wrapped.Hediff_RDFPressedDoll</hediffClass>
+    <isBad>false</isBad>
+    <tendable>false</tendable>
+    <defaultLabelColor>(0.95,0.18,0.55)</defaultLabelColor>
+
+    <comps>
+      <li Class="RDF.Wrapped.HediffCompProperties_RDFPressedDollData" />
+    </comps>
+
+    <!--
+      Pressed Doll is intentionally a TRUE full-shell replacement, unlike
+      RDF_LatexWrapped. The underlying Pawn/RJW/Sized-Apparel anatomy remains
+      in data, but normal Body/Head/anatomy graphics are suppressed in C#.
+    -->
+    <renderNodeProperties>
+      <li>
+<nodeClass>RDF.Wrapped.PawnRenderNode_RDFPressedDollShell</nodeClass>
+        <workerClass>PawnRenderNodeWorker</workerClass>
+        <parentTagDef>Root</parentTagDef>
+        <baseLayer>4000</baseLayer>
+        <drawSize>1</drawSize>
+        <pawnType>Any</pawnType>
+        <useGraphic>true</useGraphic>
+      </li>
+    </renderNodeProperties>
+
+    <stages>
+      <li>
+        <label>pressed doll</label>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

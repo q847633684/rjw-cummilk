@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef Name="RDF_MechGestatorFormingBase" ParentName="MechGestatorFormingBase" Abstract="True">
+    <graphicData>
+      <color>(1.0, 0.08, 0.55)</color>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef Name="RDF_MechGestatorFormingSouthBase" ParentName="RDF_MechGestatorFormingBase">
+    <defName>RDF_MechGestatorForming_South</defName>
+    <graphicData>
+      <texPath>Things/Building/Production/RDF/RDF_DollGestatorGlassGlow_south</texPath>
+      <shaderParameters>
+        <_MistOpacityTex>/Things/Building/Production/RDF/RDF_DollGestatorGlassGlowSoft_south</_MistOpacityTex>
+        <_ScanOffset>-0.11</_ScanOffset><_ScanScale>12.5</_ScanScale>
+      </shaderParameters>
+      <drawSize>(6, 4)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThingDef Name="RDF_MechGestatorFormingEastBase" ParentName="RDF_MechGestatorFormingBase">
+    <defName>RDF_MechGestatorForming_East</defName>
+    <graphicData>
+      <texPath>Things/Building/Production/RDF/RDF_DollGestatorGlassGlow_east</texPath>
+      <shaderParameters>
+        <_MistOpacityTex>/Things/Building/Production/RDF/RDF_DollGestatorGlassGlowSoft_east</_MistOpacityTex>
+        <_ScanOffset>0.16</_ScanOffset><_ScanScale>7</_ScanScale>
+      </shaderParameters>
+      <drawSize>(4, 6)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThingDef Name="RDF_MechGestatorFormingNorthBase" ParentName="RDF_MechGestatorFormingBase">
+    <defName>RDF_MechGestatorForming_North</defName>
+    <graphicData>
+      <texPath>Things/Building/Production/RDF/RDF_DollGestatorGlassGlow_north</texPath>
+      <shaderParameters>
+        <_MistOpacityTex>/Things/Building/Production/RDF/RDF_DollGestatorGlassGlowSoft_north</_MistOpacityTex>
+        <_ScanOffset>-0.11</_ScanOffset><_ScanScale>12.5</_ScanScale>
+      </shaderParameters>
+      <drawSize>(6, 4)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="RDF_MechGestatorFormingSouthBase"><defName>RDF_MechGestatorCycleComplete_South</defName><graphicData><color>(1, 0.12, 0.65)</color></graphicData></ThingDef>
+  <ThingDef ParentName="RDF_MechGestatorFormingEastBase"><defName>RDF_MechGestatorCycleComplete_East</defName><graphicData><color>(1, 0.12, 0.65)</color></graphicData></ThingDef>
+  <ThingDef ParentName="RDF_MechGestatorFormingNorthBase"><defName>RDF_MechGestatorCycleComplete_North</defName><graphicData><color>(1, 0.12, 0.65)</color></graphicData></ThingDef>
+  <ThingDef ParentName="RDF_MechGestatorFormingSouthBase"><defName>RDF_MechGestatorFormed_South</defName><graphicData><color>(1, 0.34, 0.76)</color></graphicData></ThingDef>
+  <ThingDef ParentName="RDF_MechGestatorFormingEastBase"><defName>RDF_MechGestatorFormed_East</defName><graphicData><color>(1, 0.34, 0.76)</color></graphicData></ThingDef>
+  <ThingDef ParentName="RDF_MechGestatorFormingNorthBase"><defName>RDF_MechGestatorFormed_North</defName><graphicData><color>(1, 0.34, 0.76)</color></graphicData></ThingDef>
+</Defs>

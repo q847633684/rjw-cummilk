@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <FacialAnimation.EyeballColorDef>
+    <defName>RDF_OpticSensorMesh_EyeColor</defName>
+    <geneDef>RDF_Gene_OpticSensorMesh</geneDef>
+    <eyeballColor>RGB(1.0,1.0,1.0)</eyeballColor>
+  </FacialAnimation.EyeballColorDef>
+</Defs>

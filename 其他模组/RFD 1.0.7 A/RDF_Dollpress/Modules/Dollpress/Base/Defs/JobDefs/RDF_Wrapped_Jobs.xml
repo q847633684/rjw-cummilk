@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>RDF_WrapPawn</defName>
+    <driverClass>RDF.Wrapped.JobDriver_RDFWrapPawn</driverClass>
+    <reportString>Wrapping TargetA.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>RDF_WaitForWrapping</defName>
+    <driverClass>RDF.Wrapped.JobDriver_RDFWaitForWrapping</driverClass>
+    <reportString>Waiting to be wrapped.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>RDF_UnwrapPawn</defName>
+    <driverClass>RDF.Wrapped.JobDriver_RDFUnwrapPawn</driverClass>
+    <reportString>Unwrapping TargetA.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>RDF_WaitForUnwrapping</defName>
+    <driverClass>RDF.Wrapped.JobDriver_RDFWaitForUnwrapping</driverClass>
+    <reportString>Waiting to be unwrapped.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>RDF_RequestPermission</defName>
+    <driverClass>RDF.Wrapped.JobDriver_RDFRequestPermission</driverClass>
+    <reportString>Asking TargetA for permission.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>RDF_SleepWithOwner</defName>
+    <driverClass>RDF.Wrapped.JobDriver_RDFSleepWithOwner</driverClass>
+    <reportString>Sleeping by owner's order.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>RDF_OperateDollPress</defName>
+    <driverClass>RDF.Wrapped.JobDriver_RDFOperateDollPress</driverClass>
+    <reportString>Operating the RDF Doll Press for TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>RDF_WaitForDollPress</defName>
+    <driverClass>RDF.Wrapped.JobDriver_RDFWaitForDollPress</driverClass>
+    <reportString>Waiting to enter the RDF Doll Press.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+</Defs>

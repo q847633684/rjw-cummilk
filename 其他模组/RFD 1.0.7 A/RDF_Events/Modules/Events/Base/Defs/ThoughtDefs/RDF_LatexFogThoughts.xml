@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Pink Fog is a situational adult-only thought. The worker selects one of six stages:
+       negative/neutral/positive disposition x sheltered/exposed.
+       Disposition mirrors RDF Furniture's established latex preference scoring. -->
+  <ThoughtDef>
+    <defName>RDF_PinkLatexFogThought</defName>
+    <workerClass>RDF.Events.Fog.ThoughtWorker_RDFPinkLatexFog</workerClass>
+    <stages>
+      <!-- Negative / sheltered -->
+      <li>
+        <label>unsettling pink latex fog</label>
+        <description>That sweet synthetic haze is everywhere outside. Even from shelter, it makes me uneasy.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+      <!-- Negative / exposed -->
+      <li>
+        <label>overwhelmed by pink latex fog</label>
+        <description>The warm pink mist clings to me and stirs sensations I do not want. I need to get under cover.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+
+      <!-- Neutral / sheltered -->
+      <li>
+        <label>pink fog restlessness</label>
+        <description>The sweet haze outside keeps tugging at my attention. I feel strangely restless.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <!-- Neutral / exposed -->
+      <li>
+        <label>aroused by pink latex fog</label>
+        <description>Warm synthetic mist settles over me. My skin tingles, my thoughts wander, and it is becoming hard to ignore the feeling.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+
+      <!-- Positive / sheltered -->
+      <li>
+        <label>tempting pink latex fog</label>
+        <description>The warm pink haze outside looks wonderfully inviting. Just seeing it makes my pulse quicken.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <!-- Positive / exposed -->
+      <li>
+        <label>basking in pink latex fog</label>
+        <description>The warm latex mist clings to me and every breath makes the pleasant tingling stronger. I could stay out here for hours.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Black Fog remains a standard Gray-Pall-style sheltered/exposed weather thought. -->
+  <ThoughtDef>
+    <defName>RDF_BlackLatexFogThought</defName>
+    <durationDays>0.1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>black latex fog</label>
+        <description>The dark synthetic haze makes the whole area feel smothered.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>black latex fog exposure</label>
+        <description>The heavy black mist clings to me like an oily film. I want out of the open air.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

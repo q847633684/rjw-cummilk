@@ -1,0 +1,17 @@
+RDF Clothes 1.0.4 — item-specific text audit
+
+Scope
+- Replaced visible development/production-note wording in apparel descriptions.
+- Rewrote all inflatable state Hediff labels/descriptions to identify the exact device and inflation level.
+- Rewrote all inflatable adaptation and overstretch Hediffs per device/body region.
+- Made Pet Suit synchronization Hediff and stage labels explicitly Pet-Suit-specific.
+- Made locked-inflatable job report use TargetB, so the exact device label is shown.
+- Made inflatable Gizmo/status text identify the exact device rather than generic “inflatable” wording.
+- Made Breath-Control Hood status/lock controls explicitly name the hood.
+- Made Pet Suit hardpoint status/Gizmo text explicitly name the Pet Suit flank hardpoint.
+- Existing item-specific Thought texts were intentionally left unchanged.
+
+Technical
+- DefNames and gameplay values are unchanged.
+- XML and C# visible text changed.
+- RDF.Clothes.dll must be rebuilt.

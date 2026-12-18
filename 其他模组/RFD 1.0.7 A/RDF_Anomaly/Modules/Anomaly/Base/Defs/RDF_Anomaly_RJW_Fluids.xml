@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Real RJW fluid identity for Mimic-origin Cumpilation.  Top-level MayRequire is
+       a pattern used by the user's existing 1.6 RJW-compatible mods. -->
+  <ThingDef ParentName="BaseCumFilth" MayRequire="rim.job.world">
+    <defName>RDF_MimicSlimeFilth</defName>
+    <label>mimic slime</label>
+    <graphicData>
+      <color>(209, 20, 242, 150)</color>
+    </graphicData>
+    <statBases>
+      <Beauty>-20</Beauty>
+      <Cleanliness>-8</Cleanliness>
+    </statBases>
+    <filth>
+      <rainWashes>false</rainWashes>
+      <cleaningWorkToReduceThickness>45</cleaningWorkToReduceThickness>
+    </filth>
+  </ThingDef>
+
+  <rjw.SexFluidDef MayRequire="rim.job.world">
+    <defName>RDF_MimicSlimeFluid</defName>
+    <label>mimic slime</label>
+    <filth>RDF_MimicSlimeFilth</filth>
+    <alwaysProduceFilth>true</alwaysProduceFilth>
+    <baseNutrition>0.1</baseNutrition>
+    <tags>
+      <li>CanCumflate</li>
+    </tags>
+  </rjw.SexFluidDef>
+
+  <!-- Cumpilation's native leak/surgery code assumes every stored SexFluidDef has a
+       FluidGatheringDef.  Mapping it now prevents null lookups and also means later
+       RDF extraction can output the existing physical RDF_MimicSlime resource. -->
+  <Cumpilation.Gathering.FluidGatheringDef MayRequire="vegapnk.cumpilation">
+    <defName>RDF_MimicSlime_Gathering</defName>
+    <fluidDef>RDF_MimicSlimeFluid</fluidDef>
+    <thingDef>RDF_MimicSlime</thingDef>
+    <canProduceMoreThanOne>true</canProduceMoreThanOne>
+    <roundUp>false</roundUp>
+    <fluidRequiredForOneUnit>16.66</fluidRequiredForOneUnit>
+    <canBeRetrievedFromFilth>true</canBeRetrievedFromFilth>
+    <filthNecessaryForOneUnit>10</filthNecessaryForOneUnit>
+  </Cumpilation.Gathering.FluidGatheringDef>
+
+  <!--
+    v0.3b1: dedicated Living Latex Obelisk session fluid.
+    This is deliberately NOT Living Latex/coating material. It is only the fluid
+    identity used by Cumpilation and RJW Menstruation while a pawn is captured.
+  -->
+  <ThingDef ParentName="BaseCumFilth" MayRequire="rim.job.world">
+    <defName>RDF_ObeliskFluidFilth</defName>
+    <label>obelisk fluid</label>
+    <graphicData>
+      <color>(240, 227, 209, 145)</color>
+    </graphicData>
+    <statBases>
+      <Beauty>-20</Beauty>
+      <Cleanliness>-8</Cleanliness>
+    </statBases>
+    <filth>
+      <rainWashes>true</rainWashes>
+      <cleaningWorkToReduceThickness>35</cleaningWorkToReduceThickness>
+    </filth>
+  </ThingDef>
+
+  <rjw.SexFluidDef MayRequire="rim.job.world">
+    <defName>RDF_ObeliskFluid</defName>
+    <label>obelisk fluid</label>
+    <filth>RDF_ObeliskFluidFilth</filth>
+    <alwaysProduceFilth>true</alwaysProduceFilth>
+    <baseNutrition>0.1</baseNutrition>
+    <tags>
+      <li>CanCumflate</li>
+    </tags>
+  </rjw.SexFluidDef>
+
+  <!-- Cumpilation's leak/extraction code expects a gathering mapping for stored
+       SexFluidDefs. Obelisk fluid intentionally resolves to the normal gathered-cum
+       item; this does not create a new RDF resource system. -->
+  <Cumpilation.Gathering.FluidGatheringDef MayRequire="vegapnk.cumpilation">
+    <defName>RDF_ObeliskFluid_Gathering</defName>
+    <fluidDef>RDF_ObeliskFluid</fluidDef>
+    <thingDef>Cumpilation_Cum</thingDef>
+    <canProduceMoreThanOne>true</canProduceMoreThanOne>
+    <roundUp>true</roundUp>
+    <fluidRequiredForOneUnit>25</fluidRequiredForOneUnit>
+    <canBeRetrievedFromFilth>true</canBeRetrievedFromFilth>
+    <filthNecessaryForOneUnit>10</filthNecessaryForOneUnit>
+  </Cumpilation.Gathering.FluidGatheringDef>
+
+</Defs>

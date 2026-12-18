@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/SizedApparel.SizedApparelBodyPartVariationDef[defName="BreastDetail"]/variations</xpath>
+    <value>
+      <li><hediffName>RDF_MechBreasts</hediffName><varName><li>default</li></varName></li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/SizedApparel.SizedApparelBodyPartVariationDef[defName="PenisDetail"]/variations</xpath>
+    <value>
+      <li><hediffName>RDFDollPenis</hediffName><varName><li>default</li></varName></li>
+      <li><hediffName>RDFLivingLatexPenis</hediffName><varName><li>default</li></varName></li>
+      <li><hediffName>RDF_MechImplanter</hediffName><varName><li>default</li></varName></li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/SizedApparel.SizedApparelBodyPartVariationDef[defName="VaginaDetail"]/variations</xpath>
+    <value>
+      <li><hediffName>RDFDollVagina</hediffName><varName><li>default</li></varName></li>
+      <li><hediffName>RDFLivingLatexVagina</hediffName><varName><li>default</li></varName></li>
+      <li><hediffName>RDF_MechVagina</hediffName><varName><li>default</li></varName></li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/SizedApparel.SizedApparelBodyPartVariationDef[defName="AnusDetail"]/variations</xpath>
+    <value>
+      <li><hediffName>RDF_MechAnus</hediffName><varName><li>default</li></varName></li>
+    </value>
+  </Operation>
+</Patch>

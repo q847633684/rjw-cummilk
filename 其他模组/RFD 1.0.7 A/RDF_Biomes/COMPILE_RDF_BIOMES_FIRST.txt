@@ -1,0 +1,16 @@
+RDF BIOMES — COMPILE FIRST
+==========================
+
+1. Extract the whole RDF_Biomes folder.
+2. Double-click Build_RDF_Biomes.bat.
+3. The window stays open after the build.
+4. SUCCESS or FAILED is printed clearly.
+5. Full console output is saved to RDF_Biomes_BUILD_OUTPUT.log.
+6. A short machine-readable result is saved to RDF_Biomes_BUILD_STATUS.txt.
+7. On SUCCESS, the new DLL is written to:
+   Modules\Biomes\Base\Assemblies\RDF.Biomes.dll
+
+If .NET SDK is missing, the compiler says so and exits as FAILED.
+The first run needs internet access so dotnet restore can obtain the compile-reference NuGet packages.
+
+Do NOT install this source-stage build before the DLL has compiled successfully, because the XML worldgen def references new C# classes.

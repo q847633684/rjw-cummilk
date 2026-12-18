@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Occupant job: force-bound in the vacbed, incapacitated until unbound by another pawn -->
+  <JobDef>
+    <defName>VacbedToy</defName>
+    <driverClass>ShinyExpansion.JobDriver_VacbedToy</driverClass>
+    <reportString>being used as a vacbed toy.</reportString>
+    <playerInterruptible>false</playerInterruptible>
+    <suspendable>false</suspendable>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+  <!-- Other pawn walks over and unseals / releases the occupant -->
+  <JobDef>
+    <defName>UnsealLatexVacbed</defName>
+    <driverClass>ShinyExpansion.JobDriver_UnsealLatexVacbed</driverClass>
+    <reportString>unsealing TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+</Defs>

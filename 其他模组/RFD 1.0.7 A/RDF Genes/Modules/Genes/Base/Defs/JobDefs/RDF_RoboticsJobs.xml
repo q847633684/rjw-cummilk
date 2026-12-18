@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>RDF_ChargeAtMechStation</defName>
+    <driverClass>RDFGenes.JobDriver_RDFChargeAtMechStation</driverClass>
+    <reportString>Charging at TargetA.</reportString>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+</Defs>

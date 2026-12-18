@@ -1,0 +1,30 @@
+RDF 1.0.3 MODULARIZATION AUDIT
+
+Mod folders: 23
+XML parse errors: 0
+Missing LoadFolders paths: 0
+Duplicate packageIds: 0
+Same-class DefName duplicates with all modules enabled: 0
+Module-alone static crossref test: PASS (only known string-only Genes->Creatures body-link key remains, not a Def crossref).
+
+Hard RDF dependencies:
+- All modules -> Rubber Doll Factory — Core
+- RDF Factions -> RDF Genes
+- RDF Sperm Systems -> RDF Furniture
+- RDF Dollpress / Wrapped -> RDF Furniture
+- RDF Anomaly -> Anomaly DLC
+- RDF Vehicles -> Vehicle Framework
+- RDF RimTheme -> RimThemes
+
+Conditional sibling integrations:
+- RDF Deco -> Colonists Deco integration only when RDF Colonists Deco is active
+- RDF Biomes -> creature biome patch only when RDF Creatures is active
+- RDF Events -> latex geyser defs only when RDF Biomes is active; facehugger ownership patch only when RDF Creatures is active
+- RDF Storytellers -> event-cycle patch only when RDF Events + RDF Creatures are active
+- RDF Ideology -> furniture thoughts only when RDF Furniture is active
+- RDF Weapons -> coating weapons only when RDF Furniture is active
+- RDF Robotics -> RJW Menstruation mech-vagina integration only when RDF Genes + RJW Menstruation are active
+
+Shared Core defs moved out of Furniture:
+- ResearchTabDef RDF_Research
+- DesignationCategoryDef RDF_Furniture

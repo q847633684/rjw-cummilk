@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    v0.7y Rubber Bitch quadruped overlay anchors.
+    Only SAZ's skeleton lookup is temporarily switched to this internal bodyType.
+    The pawn itself remains BodyTypeDefOf.Female, preserving the working normal
+    female head/hair renderer and the v0.6c body replacement architecture.
+  -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/SizedApparel.SkeletonDef[defName="Human"]/skeletons</xpath>
+    <value>
+      <li>
+        <bodyType>RDFBody_RubberBitchAnchor</bodyType>
+        <Bones>
+          <li>
+            <name>Vagina</name>
+            <south><InitialPosition>(0, 0, -0.115)</InitialPosition><InitialAngle>0</InitialAngle></south>
+            <north><InitialPosition>(0, 0, 0.070)</InitialPosition><InitialAngle>0</InitialAngle></north>
+            <east><InitialPosition>(-0.105, 0, -0.055)</InitialPosition><InitialAngle>0</InitialAngle></east>
+          </li>
+          <li>
+            <name>Breasts</name>
+            <south><InitialPosition>(0, 0, 0.025)</InitialPosition><InitialAngle>0</InitialAngle></south>
+            <north><InitialPosition>(0, 0, 0)</InitialPosition><InitialAngle>0</InitialAngle></north>
+            <east><InitialPosition>(0.165, 0, 0.045)</InitialPosition><InitialAngle>0</InitialAngle></east>
+          </li>
+          <li>
+            <name>Breasts2</name>
+            <south><InitialPosition>(0, 0, -0.075)</InitialPosition><InitialAngle>0</InitialAngle></south>
+            <north><InitialPosition>(0, 0, -0.075)</InitialPosition><InitialAngle>0</InitialAngle></north>
+            <east><InitialPosition>(0.110, 0, -0.045)</InitialPosition><InitialAngle>0</InitialAngle></east>
+          </li>
+          <li>
+            <name>Anus</name>
+            <south><InitialPosition>(0, 0, 0.025)</InitialPosition><InitialAngle>0</InitialAngle></south>
+            <north><InitialPosition>(0, 0, 0.070)</InitialPosition><InitialAngle>0</InitialAngle></north>
+            <east><InitialPosition>(-0.285, 0, 0.070)</InitialPosition><InitialAngle>0</InitialAngle></east>
+          </li>
+          <li>
+            <name>Penis</name>
+            <south><InitialPosition>(0, 0, -0.155)</InitialPosition><InitialAngle>0</InitialAngle></south>
+            <north><InitialPosition>(0, 0, 0.030)</InitialPosition><InitialAngle>0</InitialAngle></north>
+            <east><InitialPosition>(-0.105, 0, -0.055)</InitialPosition><InitialAngle>0</InitialAngle></east>
+          </li>
+          <li>
+            <name>Balls</name>
+            <south><InitialPosition>(0, 0, -0.110)</InitialPosition><InitialAngle>0</InitialAngle></south>
+            <north><InitialPosition>(0, 0, 0.000)</InitialPosition><InitialAngle>0</InitialAngle></north>
+            <east><InitialPosition>(-0.115, 0, -0.080)</InitialPosition><InitialAngle>0</InitialAngle></east>
+          </li>
+          <li>
+            <name>Belly</name>
+            <south><InitialPosition>(0, 0, 0)</InitialPosition><InitialAngle>0</InitialAngle></south>
+            <north><InitialPosition>(0, 0, 0)</InitialPosition><InitialAngle>0</InitialAngle></north>
+            <east><InitialPosition>(0, 0, 0)</InitialPosition><InitialAngle>0</InitialAngle></east>
+          </li>
+          <li>
+            <name>PubicHair</name>
+            <south><InitialPosition>(0, 0, -0.100)</InitialPosition><InitialAngle>0</InitialAngle></south>
+            <north><InitialPosition>(0, 0, 0.070)</InitialPosition><InitialAngle>0</InitialAngle></north>
+            <east><InitialPosition>(-0.105, 0, -0.055)</InitialPosition><InitialAngle>0</InitialAngle></east>
+          </li>
+        </Bones>
+      </li>
+    </value>
+  </Operation>
+</Patch>

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Rubberium floor family. Rubberium is a Metallic stuff in RDF Biomes v1.2, -->
+  <!-- but TerrainDefs use explicit costs, so matching terrain variants are required. -->
+
+  <!-- Core metal/concrete-pattern floors -->
+  <TerrainDef ParentName="FloorBase">
+    <defName>RDF_RubberiumPavedTile</defName>
+    <label>Rubberium paved tile</label>
+    <description>Paved tiles cast from Rubberium for a glossy synthetic industrial floor.</description>
+    <texturePath>Terrain/Surfaces/PavedTile</texturePath>
+    <color>(210,35,125)</color>
+    <renderPrecedence>230</renderPrecedence>
+    <isPaintable>true</isPaintable>
+    <constructEffect>ConstructMetal</constructEffect>
+    <statBases><WorkToBuild>300</WorkToBuild><Beauty>1</Beauty><CleaningTimeFactor>0.7</CleaningTimeFactor></statBases>
+    <costList><RDF_Rubberium>2</RDF_Rubberium></costList>
+    <researchPrerequisites><li>Stonecutting</li></researchPrerequisites>
+    <uiOrder>2031</uiOrder>
+  </TerrainDef>
+
+  <TerrainDef ParentName="TileMetalBase">
+    <defName>RDF_RubberiumTile</defName>
+    <label>Rubberium tile</label>
+    <description>Glossy Rubberium tiles with the clean, futuristic geometry of standard metal flooring.</description>
+    <color>(210,35,125)</color>
+    <renderPrecedence>242</renderPrecedence>
+    <statBases><WorkToBuild>800</WorkToBuild><Beauty>1</Beauty><Cleanliness>0.2</Cleanliness><CleaningTimeFactor>0.6</CleaningTimeFactor></statBases>
+    <costList><RDF_Rubberium>7</RDF_Rubberium></costList>
+    <designationHotKey>Misc7</designationHotKey>
+    <uiOrder>2041</uiOrder>
+  </TerrainDef>
+
+  <TerrainDef ParentName="TileMetalBase">
+    <defName>RDF_PolishedRubberiumTile</defName>
+    <label>polished Rubberium tile</label>
+    <description>Highly polished Rubberium tiles with a richer metallic sheen and fine-floor finish.</description>
+    <color>(225,50,145)</color>
+    <renderPrecedence>242</renderPrecedence>
+    <statBases><WorkToBuild>1600</WorkToBuild><Beauty>6</Beauty><Cleanliness>0.25</Cleanliness><CleaningTimeFactor>0.6</CleaningTimeFactor></statBases>
+    <costList><RDF_Rubberium>30</RDF_Rubberium></costList>
+    <tags><li>FineFloor</li></tags>
+    <uiOrder>2042</uiOrder>
+  </TerrainDef>
+
+  <TerrainDef ParentName="TileMetalBase">
+    <defName>RDF_LuxuryRubberiumTile</defName>
+    <label>luxury Rubberium tile</label>
+    <description>Extravagant mirror-polished Rubberium flooring intended for the most impressive rooms.</description>
+    <color>(245,75,165)</color>
+    <renderPrecedence>242</renderPrecedence>
+    <statBases><WorkToBuild>3000</WorkToBuild><Beauty>11</Beauty><Cleanliness>0.3</Cleanliness><CleaningTimeFactor>0.6</CleaningTimeFactor></statBases>
+    <costList><RDF_Rubberium>70</RDF_Rubberium></costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <tags><li>FineFloor</li></tags>
+    <uiOrder>2043</uiOrder>
+  </TerrainDef>
+
+  <TerrainDef ParentName="FloorBase">
+    <defName>RDF_RubberiumSterileTile</defName>
+    <label>sterile Rubberium tile</label>
+    <description>Sterile flooring using Rubberium in place of steel, retaining the silver hygienic inlay.</description>
+    <texturePath>Terrain/Surfaces/GenericFloorTile</texturePath>
+    <color>(225,80,150)</color>
+    <pollutionTintColor>(0.95,0.95,0.93,1)</pollutionTintColor>
+    <isPaintable>true</isPaintable>
+    <constructEffect>ConstructMetal</constructEffect>
+    <renderPrecedence>243</renderPrecedence>
+    <statBases><WorkToBuild>1600</WorkToBuild><Cleanliness>0.6</Cleanliness><CleaningTimeFactor>0.6</CleaningTimeFactor><Beauty>1</Beauty></statBases>
+    <costList><RDF_Rubberium>3</RDF_Rubberium><Silver>12</Silver></costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <researchPrerequisites><li>SterileMaterials</li></researchPrerequisites>
+    <uiOrder>2051</uiOrder>
+  </TerrainDef>
+
+  <!-- Royalty fine-tile pattern -->
+  <TerrainDef MayRequire="Ludeon.RimWorld.Royalty" ParentName="FineTileStoneBase">
+    <defName>RDF_FineTileRubberium</defName>
+    <label>fine Rubberium tile</label>
+    <description>Exquisite fine tiles cut from glossy Rubberium.</description>
+    <color>(210,35,125)</color>
+    <constructEffect>ConstructMetal</constructEffect>
+    <costList><RDF_Rubberium>20</RDF_Rubberium></costList>
+  </TerrainDef>
+
+  <!-- Ideology style patterns -->
+  <TerrainDef MayRequire="Ludeon.RimWorld.Ideology" ParentName="MorbidStoneTile">
+    <defName>RDF_MorbidTileRubberium</defName>
+    <label>morbid Rubberium tile</label>
+    <color>(210,35,125)</color>
+    <constructEffect>ConstructMetal</constructEffect>
+    <costList><RDF_Rubberium>20</RDF_Rubberium></costList>
+  </TerrainDef>
+
+  <TerrainDef MayRequire="Ludeon.RimWorld.Ideology" ParentName="SpikecoreStoneTile">
+    <defName>RDF_SpikecoreTileRubberium</defName>
+    <label>Rubberium spikecore tile</label>
+    <color>(210,35,125)</color>
+    <constructEffect>ConstructMetal</constructEffect>
+    <costList><RDF_Rubberium>20</RDF_Rubberium></costList>
+  </TerrainDef>
+
+  <TerrainDef MayRequire="Ludeon.RimWorld.Ideology" ParentName="TotemicStoneTile">
+    <defName>RDF_TotemicTileRubberium</defName>
+    <label>totemic Rubberium tile</label>
+    <color>(210,35,125)</color>
+    <constructEffect>ConstructMetal</constructEffect>
+    <costList><RDF_Rubberium>20</RDF_Rubberium></costList>
+  </TerrainDef>
+
+  <TerrainDef MayRequire="Ludeon.RimWorld.Ideology" ParentName="FloorBase">
+    <defName>RDF_RubberiumSpikecorePlates</defName>
+    <label>Rubberium spikecore plates</label>
+    <description>Fine Rubberium plates decorated in an aggressive spikecore style.</description>
+    <texturePath>Terrain/Surfaces/SpikecorePlates</texturePath>
+    <renderPrecedence>240</renderPrecedence>
+    <canGenerateDefaultDesignator>false</canGenerateDefaultDesignator>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <dominantStyleCategory>Spikecore</dominantStyleCategory>
+    <color>(210,35,125)</color>
+    <constructEffect>ConstructMetal</constructEffect>
+    <costList><RDF_Rubberium>12</RDF_Rubberium></costList>
+    <statBases><WorkToBuild>5000</WorkToBuild><Beauty>4</Beauty><StyleDominance>1</StyleDominance><CleaningTimeFactor>0.6</CleaningTimeFactor></statBases>
+    <tags><li>FineFloor</li></tags>
+  </TerrainDef>
+
+  <TerrainDef MayRequire="Ludeon.RimWorld.Ideology" ParentName="FloorBase">
+    <defName>RDF_RubberiumHexTile</defName>
+    <label>Rubberium hex tile</label>
+    <description>Fine Rubberium plates with a hexagonal ultra-technological pattern.</description>
+    <texturePath>Terrain/Surfaces/HexTile</texturePath>
+    <renderPrecedence>228</renderPrecedence>
+    <canGenerateDefaultDesignator>false</canGenerateDefaultDesignator>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <dominantStyleCategory>Techist</dominantStyleCategory>
+    <color>(210,35,125)</color>
+    <constructEffect>ConstructMetal</constructEffect>
+    <costList><RDF_Rubberium>12</RDF_Rubberium></costList>
+    <isPaintable>true</isPaintable>
+    <statBases><WorkToBuild>5000</WorkToBuild><Beauty>4</Beauty><StyleDominance>1</StyleDominance><CleaningTimeFactor>0.6</CleaningTimeFactor></statBases>
+    <tags><li>FineFloor</li></tags>
+    <uiOrder>2056</uiOrder>
+  </TerrainDef>
+
+  <!-- Optional Mod Basis styles -->
+  <TerrainDef MayRequire="Alpenglow.Lewd.Canine.Style" ParentName="CanineFineTile">
+    <defName>RDF_CanineFineTileRubberium</defName>
+    <label>Rubberium canine fine tile</label>
+    <color>(210,35,125)</color>
+    <constructEffect>ConstructMetal</constructEffect>
+    <costList><RDF_Rubberium>20</RDF_Rubberium></costList>
+  </TerrainDef>
+
+  <TerrainDef MayRequire="delzarin.AlvenLewdStyle" ParentName="AlvenFineTile">
+    <defName>RDF_AlvenFineTileRubberium</defName>
+    <label>Rubberium Alven fine tile</label>
+    <color>(210,35,125)</color>
+    <constructEffect>ConstructMetal</constructEffect>
+    <costList><RDF_Rubberium>20</RDF_Rubberium></costList>
+  </TerrainDef>
+
+  <TerrainDef MayRequire="delzarin.AlvenLewdStyle" ParentName="AlvenLuxuryTile">
+    <defName>RDF_AlvenLuxuryTileRubberiumJade</defName>
+    <label>Rubberium &amp; jade Alven luxury tile</label>
+    <description>Luxury Alven tiles combining glossy Rubberium with polished jade ornamentation.</description>
+    <color>(0.90,0.25,0.60)</color>
+    <constructEffect>ConstructMetal</constructEffect>
+    <costList><RDF_Rubberium>4</RDF_Rubberium><Jade>2</Jade></costList>
+  </TerrainDef>
+
+</Defs>

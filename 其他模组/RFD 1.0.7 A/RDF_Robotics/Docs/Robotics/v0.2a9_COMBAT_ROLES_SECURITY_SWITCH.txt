@@ -1,0 +1,21 @@
+RDF Robotics v0.2a9 - Combat Roles / Security Dual Weapon
+
+Combat role changes:
+- Utility Mk-I/II/III: fighter kind; blunt melee 18 / 20 / 22.
+- Factory Mk-I/II/III: fighter kind; blunt melee 18 / 20 / 22.
+- Comfort Mk-I/II/III: fighter kind; defensive blunt melee 6 / 7 / 8.
+- Host/Service Mk-I/II/III: fighter kind; defensive blunt melee 6 / 7 / 8.
+- Overseer Mk-I/II/III: fighter kind; blunt melee 7 / 8 / 9. Dedicated RDF sniper integration pending Weapons pass.
+- Security Mk-I/II/III: existing blunt 12 retained.
+
+Security RDF Weapons integration:
+- No hard dependency on RDF Weapons.
+- If RDF_PrecisionLMG and RDF_AutomaticCombatShotgun exist, Security defaults to RDF Precision LMG.
+- Player-selected Security drones receive a Gizmo to switch between RDF Precision LMG and RDF Automatic Combat Shotgun.
+- Only one physical primary weapon exists at a time; switching replaces it internally without dropping/free weapon duplication.
+- If RDF Weapons is absent, the existing MechanoidGunShortRange generation remains as fallback.
+
+RJW / animations:
+- Existing all-drone RJW humanlike/is_human fix is preserved unchanged.
+- Rimworld Animations Human/humanlike animation-family alias expanded from Comfort-only to all RDF drone families.
+- Comfort-only autonomous service behavior remains Comfort-only.

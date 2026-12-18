@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="ResourceBase">
+    <defName>RDF_LatexSap</defName>
+    <label>latex sap</label>
+    <description>Fresh synthetic latex collected from RDF reeds and vines. It is a basic organic-industrial feedstock for later RDF processing.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/RDFFlora/LatexSap</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <thingCategories><li>Textiles</li></thingCategories>
+    <stackLimit>500</stackLimit>
+    <statBases>
+      <MarketValue>1.6</MarketValue>
+      <Mass>0.12</Mass>
+      <Flammability>0.10</Flammability>
+      <StuffPower_Armor_Sharp>0.36</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>0</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>0.18</StuffPower_Armor_Heat>
+      <StuffPower_Insulation_Cold>18</StuffPower_Insulation_Cold>
+      <StuffPower_Insulation_Heat>18</StuffPower_Insulation_Heat>
+    </statBases>
+    <burnableByRecipe>true</burnableByRecipe>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <stuffProps>
+      <stuffAdjective>latex</stuffAdjective>
+      <categories><li>Fabric</li></categories>
+      <commonality>0.8</commonality>
+      <color>(245,35,145)</color>
+      <statFactors>
+        <Flammability>0.10</Flammability>
+        <Beauty>1</Beauty>
+      </statFactors>
+      <canSuggestUseDefaultStuff>true</canSuggestUseDefaultStuff>
+    </stuffProps>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantFoodRawBase">
+    <defName>RDF_Rubberfruit</defName>
+    <label>rubberfruit</label>
+    <description>A vivid soft fruit grown by synthetic rubberfruit trees. Its skin is glossy and elastic while the inside is sweet and edible.</description>
+    <possessionCount>10</possessionCount>
+    <graphicData>
+      <texPath>Things/Item/Resource/RDFFlora/Rubberfruit</texPath>
+    </graphicData>
+    <statBases>
+      <MarketValue>1.5</MarketValue>
+      <Mass>0.03</Mass>
+    </statBases>
+    <ingestible>
+      <preferability>RawTasty</preferability>
+      <foodType>VegetableOrFruit</foodType>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>22</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

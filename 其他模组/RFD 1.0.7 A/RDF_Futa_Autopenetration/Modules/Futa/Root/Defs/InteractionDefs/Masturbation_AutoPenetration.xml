@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<Defs>
+	<InteractionDef MayRequire="rim.job.world" ParentName="RJW_InteractionDefBaseSex">
+		<defName>Masturbation_AutoPenetration</defName>
+		<label>masturbation_autopenetration</label>
+		<logRulesInitiator>
+			<rulesStrings>
+				<li>r_logentry->Masturbated.</li>
+			</rulesStrings>
+		</logRulesInitiator>
+		<logRulesRecipient>
+			<rulesStrings>
+				<li>r_logentry->Masturbated.</li>
+			</rulesStrings>
+		</logRulesRecipient>
+		<modExtensions>
+			<li Class="rjw.SexInteractionExtension">
+				<RMBLabel>Penetrate self</RMBLabel>
+				<rjwSextype>Masturbation</rjwSextype>
+				<extraSentencePacks>
+					<li>VaginalSexRP</li>
+				</extraSentencePacks>
+				<tags>
+					<li>Fertilization</li>
+					<li>EggFertilization</li>
+					<li>EggLaying</li>
+					<li>Masturbation</li>
+				</tags>
+				<initiatorRequirement>
+					<minimumSeverity>0.39</minimumSeverity>
+					<genitalTags>
+						<li>CanPenetrate</li>
+					</genitalTags>
+				</initiatorRequirement>
+				<recipientRequirement>
+					<genitalFamilies>
+						<li>Vagina</li>
+					</genitalFamilies>
+				</recipientRequirement>
+			</li>
+		</modExtensions>
+	</InteractionDef>
+</Defs>

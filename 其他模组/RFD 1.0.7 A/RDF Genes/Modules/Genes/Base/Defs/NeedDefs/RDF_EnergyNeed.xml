@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <NeedDef>
+    <defName>RDF_Energy</defName>
+    <needClass>RDFGenes.Need_RDFEnergy</needClass>
+    <label>energy</label>
+    <description>Stored electrical energy in an RDF synthetic power lattice. Energy is consumed before ordinary food reserves. Reaching zero does not disable the pawn; normal hunger simply resumes.</description>
+    <showOnNeedList>true</showOnNeedList>
+    <baseLevel>1</baseLevel>
+    <major>false</major>
+    <minIntelligence>Humanlike</minIntelligence>
+  </NeedDef>
+</Defs>

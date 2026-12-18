@@ -1,0 +1,378 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <TraitDef>
+    <defName>RDF_LatexLover</defName>
+    <commonality>0.75</commonality>
+    <conflictingTraits>
+      <li>RDF_LatexAversion</li>
+    </conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>latex lover</label>
+        <description>[PAWN_nameDef] loves the feel, look, and scent of latex. Glossy clothing, fresh coatings, and rooms filled with soft synthetic surfaces make [PAWN_objective] feel comfortable and completely at home.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_LatexAversion</defName>
+    <commonality>0.45</commonality>
+    <conflictingTraits>
+      <li>RDF_LatexLover</li>
+    </conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>latex averse</label>
+        <description>[PAWN_nameDef] cannot stand the feel of latex against [PAWN_possessive] body or the smell of rooms saturated with it. Heavy coatings, tight synthetic clothing, and latex-filled surroundings quickly become oppressive.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_VacuumLover</defName>
+    <commonality>0.55</commonality>
+    <conflictingTraits>
+      <li>RDF_Claustrophobic</li>
+    </conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>vacuum lover</label>
+        <description>[PAWN_nameDef] finds steady vacuum compression deeply calming. The firm pressure of sealed beds, cubes, and other snug enclosures helps [PAWN_objective] relax in a way ordinary furniture never quite can.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_Claustrophobic</defName>
+    <commonality>0.50</commonality>
+    <conflictingTraits>
+      <li>RDF_VacuumLover</li>
+      <li>RDF_CompressionAddict</li>
+    </conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>claustrophobic</label>
+        <description>[PAWN_nameDef] hates being enclosed without an obvious way out. Tight chambers, sealed membranes, and locked spaces can turn even a comfortable room into a source of rising panic.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_CompressionAddict</defName>
+    <commonality>0.35</commonality>
+    <conflictingTraits>
+      <li>RDF_Claustrophobic</li>
+    </conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>compression addict</label>
+        <description>[PAWN_nameDef] actively craves firm pressure and restrictive comfort. Being held tightly by padded restraints, vacuum membranes, or close-fitting synthetic material feels soothing rather than limiting.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_Cuddlebug</defName>
+    <commonality>0.65</commonality>
+    <conflictingTraits>
+      <li>RDF_PersonalSpace</li>
+    </conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>cuddlebug</label>
+        <description>[PAWN_nameDef] loves close physical company. Shared beds, crowded lounges, and communal relaxation feel warmer and more reassuring when trusted companions are pressed close by.</description>
+        <statFactors>
+          <SocialImpact>1.05</SocialImpact>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_PersonalSpace</defName>
+    <commonality>0.55</commonality>
+    <conflictingTraits>
+      <li>RDF_Cuddlebug</li>
+    </conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>personal space</label>
+        <description>[PAWN_nameDef] values privacy and room to move. Crowded sleeping arrangements and communal containment are uncomfortable, especially when there is no easy way to step away from unwanted company.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_RubberDoll</defName>
+    <commonality>0.40</commonality>
+    <degreeDatas>
+      <li>
+        <label>rubber doll</label>
+        <description>[PAWN_nameDef] wholeheartedly embraces the synthetic doll aesthetic. Smooth hoods, dollsuits, glossy coatings, display furniture, and doll-like body modifications feel affirming instead of strange.</description>
+        <statOffsets>
+          <Beauty>0.5</Beauty>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_ExhibitionistDoll</defName>
+    <commonality>0.35</commonality>
+    <conflictingTraits>
+      <li>RDF_ShyDoll</li>
+    </conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>exhibitionist doll</label>
+        <description>[PAWN_nameDef] enjoys being seen, admired, and deliberately put on display. Attention from other adults makes public presentation and showpiece roles feel exciting rather than embarrassing.</description>
+        <statFactors>
+          <SocialImpact>1.10</SocialImpact>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_ShyDoll</defName>
+    <commonality>0.45</commonality>
+    <conflictingTraits>
+      <li>RDF_ExhibitionistDoll</li>
+    </conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>shy doll</label>
+        <description>[PAWN_nameDef] may enjoy RDF comforts, but strongly prefers to do so in private. Being watched during vulnerable moments or displayed in public leaves [PAWN_objective] tense and self-conscious.</description>
+        <statFactors>
+          <SocialImpact>0.95</SocialImpact>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_ServiceOriented</defName>
+    <commonality>0.55</commonality>
+    <degreeDatas>
+      <li>
+        <label>service-oriented</label>
+        <description>[PAWN_nameDef] takes genuine satisfaction in helping, serving, and attending to others. Knowing that someone nearby is more comfortable because of [PAWN_possessive] effort is often reward enough.</description>
+        <statFactors>
+          <SocialImpact>1.05</SocialImpact>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_PamperedDoll</defName>
+    <commonality>0.35</commonality>
+    <degreeDatas>
+      <li>
+        <label>pampered doll</label>
+        <description>[PAWN_nameDef] adores comfort, attention, and passive luxury. Soft furniture, spa treatments, personal service, and carefully maintained surroundings suit [PAWN_objective] far better than long stretches of hard repetitive labor.</description>
+        <statFactors>
+          <WorkSpeedGlobal>0.95</WorkSpeedGlobal>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_FactoryDoll</defName>
+    <commonality>0.50</commonality>
+    <degreeDatas>
+      <li>
+        <label>factory doll</label>
+        <description>[PAWN_nameDef] thrives on orderly, repetitive production. The rhythm of well-run workshops, predictable routines, and steadily growing stockpiles is deeply satisfying to [PAWN_objective].</description>
+        <statFactors>
+          <WorkSpeedGlobal>1.08</WorkSpeedGlobal>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_LatexArtisan</defName>
+    <commonality>0.40</commonality>
+    <degreeDatas>
+      <li>
+        <label>latex artisan</label>
+        <description>[PAWN_nameDef] is fascinated by turning synthetic materials into flawless finished goods. Perfect seams, smooth surfaces, and carefully controlled processing are matters of pride rather than mere production.</description>
+        <statFactors>
+          <WorkSpeedGlobal>1.04</WorkSpeedGlobal>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_TransformationEnthusiast</defName>
+    <commonality>0.40</commonality>
+    <conflictingTraits>
+      <li>RDF_BodyPurist</li>
+    </conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>transformation enthusiast</label>
+        <description>[PAWN_nameDef] is fascinated by changing appearance, physiology, and identity. New genes, synthetic body modifications, coatings, and other deliberate transformations are exciting possibilities rather than things to fear.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_BodyPurist</defName>
+    <commonality>0.40</commonality>
+    <conflictingTraits>
+      <li>RDF_TransformationEnthusiast</li>
+    </conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>body purist</label>
+        <description>[PAWN_nameDef] dislikes permanent artificial changes to the body. Synthetic physiology and irreversible modifications feel deeply wrong, even if ordinary furniture or removable clothing causes no concern.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_LatexGourmand</defName>
+    <commonality>0.30</commonality>
+    <degreeDatas>
+      <li>
+        <label>latex gourmand</label>
+        <description>[PAWN_nameDef] has an unusual appreciation for RDF-derived cuisine and edible synthetic products. Strange textures, processed flavors, and ingredients that unsettle other people often strike [PAWN_objective] as interesting rather than disgusting.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_DollDevotee</defName>
+    <commonality>0.35</commonality>
+    <degreeDatas>
+      <li>
+        <label>doll devotee</label>
+        <description>[PAWN_nameDef] is strongly drawn to visibly doll-like adults. Glossy coatings, doll-shaped bodies, synthetic features, and carefully presented appearances tend to catch [PAWN_possessive] attention immediately.</description>
+        <statFactors>
+          <SocialImpact>1.05</SocialImpact>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_FreeSpirit</defName>
+    <commonality>0.50</commonality>
+    <conflictingTraits>
+      <li>RDF_LatexAdaptable</li>
+    </conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>free spirit</label>
+        <description>[PAWN_nameDef] reacts especially badly when choice and mobility are taken away. Locks, forced clothing, unwanted coatings, and confinement linger in [PAWN_possessive] memory long after the restraint itself is gone.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_LatexAdaptable</defName>
+    <commonality>0.55</commonality>
+    <conflictingTraits>
+      <li>RDF_FreeSpirit</li>
+    </conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>latex adaptable</label>
+        <description>[PAWN_nameDef] adjusts quickly to unfamiliar synthetic environments and restrictive equipment. What first feels awkward or uncomfortable soon becomes routine once [PAWN_objective] has experienced it safely a few times.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_DroneIntimacyDisposition</defName>
+    <commonality>0.35</commonality>
+    <degreeDatas>
+      <li>
+        <degree>-1</degree>
+        <label>drone averse</label>
+        <description>[PAWN_nameDef] is uneasy about intimacy with drones, mechs, and other robotic partners. Their mechanical precision and synthetic bodies make intimate encounters difficult for [PAWN_objective] to enjoy.</description>
+      </li>
+      <li>
+        <degree>0</degree>
+        <label>drone indifferent</label>
+        <description>[PAWN_nameDef] has no strong preference regarding intimacy with drones, mechs, or other robotic partners. A synthetic partner is simply another partner, neither especially appealing nor especially uncomfortable.</description>
+      </li>
+      <li>
+        <degree>1</degree>
+        <label>drone enthusiast</label>
+        <description>[PAWN_nameDef] is strongly attracted to drones, mechs, and other robotic partners. Their precise movements, synthetic bodies, and unmistakably artificial nature are part of the appeal.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_CreatureIntimacyDisposition</defName>
+    <commonality>0.30</commonality>
+    <degreeDatas>
+      <li>
+        <degree>-1</degree>
+        <label>animal intimacy averse</label>
+        <description>[PAWN_nameDef] is uncomfortable with intimacy involving animals and creatures. The experience feels wrong to [PAWN_objective].</description>
+      </li>
+      <li>
+        <degree>0</degree>
+        <label>animal intimacy indifferent</label>
+        <description>[PAWN_nameDef] has no strong preference regarding intimacy with animals and creatures. Unusual bodies neither add to nor detract from the experience.</description>
+      </li>
+      <li>
+        <degree>1</degree>
+        <label>animal intimacy enthusiast</label>
+        <description>[PAWN_nameDef] is especially comfortable with intimacy involving animals and creatures. Unusual forms, unfamiliar bodies, and non-human anatomy make such partners more intriguing rather than less.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_Spaceborn</defName>
+    <commonality>0.38</commonality>
+    <degreeDatas>
+      <li>
+        <label>spaceborn</label>
+        <description>[PAWN_nameDef] grew up with sealed doors, pressure alarms, recycled air, and the constant awareness of vacuum beyond the hull. Orbital habitats, gravships, and asteroid settlements feel more familiar than open sky.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_RubberiumProspector</defName>
+    <commonality>0.34</commonality>
+    <degreeDatas>
+      <li>
+        <label>rubberium prospector</label>
+        <description>[PAWN_nameDef] has a practiced eye for Rubberium-bearing formations and a genuine thrill for finding valuable synthetic geology. A promising vein or unusual crystalline outcrop can turn an ordinary mining shift into a personal treasure hunt.</description>
+        <statFactors>
+          <MiningSpeed>1.06</MiningSpeed>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_DroneCompanion</defName>
+    <commonality>0.36</commonality>
+    <degreeDatas>
+      <li>
+        <label>drone companion</label>
+        <description>[PAWN_nameDef] is unusually comfortable around mechs and RDF drones. Where others see machines, [PAWN_objective] notices habits, quirks, and familiar patterns that make long-term mechanical companions feel almost like coworkers or pets.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_SyntheticCreatureFriend</defName>
+    <commonality>0.38</commonality>
+    <degreeDatas>
+      <li>
+        <label>synthetic creature friend</label>
+        <description>[PAWN_nameDef] has a natural fondness for RDF's synthetic fauna. Strange textures, artificial biology, and unfamiliar behavior do little to diminish [PAWN_possessive] instinct to feed, calm, rescue, and befriend them.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_OrbitalWanderer</defName>
+    <commonality>0.30</commonality>
+    <degreeDatas>
+      <li>
+        <label>orbital wanderer</label>
+        <description>[PAWN_nameDef] is happiest when there is another station, asteroid, wreck, or strange orbital destination ahead. Long stretches in one place make [PAWN_objective] restless; unexplored space feels like an invitation.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>RDF_FactoryTraditionalist</defName>
+    <commonality>0.32</commonality>
+    <degreeDatas>
+      <li>
+        <label>factory traditionalist</label>
+        <description>[PAWN_nameDef] trusts established RDF fabrication, maintenance, and factory routines more than clever experimental shortcuts. A clean workshop, proven machinery, and procedures that have worked for years are reassuring in a way novelty is not.</description>
+        <statFactors>
+          <WorkSpeedGlobal>1.03</WorkSpeedGlobal>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+</Defs>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- New quirk that lives in the RJW Quirks ecosystem -->
+  <RJWQuirks.QuirkDef>
+    <defName>LatexLover</defName>
+    <label>Latex lover</label>
+    <description>{pawn} has an intense fetish for latex. {pawn_pronoun} feels increasingly restless and unsatisfied the longer {pawn_pronoun} goes without feeling it on her skin.</description>
+    <iconPath>UI/Icons/Quirks/Messy</iconPath> <!-- replace with a custom icon later if desired -->
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <commonality>0.4</commonality>
+    <requires Class="RJWQuirks.Requirement.LogicalNot">
+      <requirement Class="RJWQuirks.Requirement.IsAnimal" />
+    </requires>
+  </RJWQuirks.QuirkDef>
+</Defs>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>RDF_RemoveLatexWigglerColony</defName>
+    <label>remove latex wiggler colony</label>
+    <description>Surgically remove the internal Latex Wiggler colony before it can grow further.</description>
+    <workerClass>RDF.Creatures.Recipe_RemoveRDFLatexWigglerColony</workerClass>
+    <jobString>Removing latex wiggler colony.</jobString>
+    <workAmount>1800</workAmount>
+    <workSkillLearnFactor>1</workSkillLearnFactor>
+    <hideBodyPartNames>true</hideBodyPartNames>
+    <targetsBodyPart>false</targetsBodyPart>
+    <surgerySuccessChanceFactor>1.35</surgerySuccessChanceFactor>
+    <removesHediff>RDF_LatexWigglerColony</removesHediff>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>Medicine</li>
+      </categories>
+    </fixedIngredientFilter>
+    <developmentalStageFilter>Adult</developmentalStageFilter>
+    <recipeUsers>
+      <li>Human</li>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Medicine>5</Medicine>
+    </skillRequirements>
+  </RecipeDef>
+</Defs>

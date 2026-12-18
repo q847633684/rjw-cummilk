@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Odyssey-compatible RDF asteroid maps.
+    Both reuse Odyssey's native GenStep_Asteroid first, so shape, space behavior,
+    ordinary asteroid ores, roofs and other native mechanics remain Odyssey-owned.
+  -->
+
+  <MapGeneratorDef ParentName="SpaceMapGenerator" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>RDF_RubberiumAsteroid</defName>
+    <label>RDF Rubberium asteroid</label>
+    <genSteps>
+      <li>Asteroid</li>
+      <li>RDF_RubberiumAsteroidTransform</li>
+      <li>FindPlayerStartSpot</li>
+      <li>AsteroidBasicTransportPods</li>
+      <li>MechShipChunk_Asteroid</li>
+      <li>RockChunks</li>
+    </genSteps>
+    <validScenarioMap>true</validScenarioMap>
+  </MapGeneratorDef>
+
+  <MapGeneratorDef ParentName="SpaceMapGenerator" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>RDF_LatexCoreAsteroid</defName>
+    <label>RDF Latex Core asteroid</label>
+    <genSteps>
+      <li>Asteroid</li>
+      <li>RDF_LatexCoreAsteroidTransform</li>
+      <li>FindPlayerStartSpot</li>
+      <li>AsteroidBasicTransportPods</li>
+      <li>MechShipChunk_Asteroid</li>
+      <li>RockChunks</li>
+    </genSteps>
+    <validScenarioMap>true</validScenarioMap>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>RDF_RubberiumAsteroidTransform</defName>
+    <order>205</order>
+    <genStep Class="RDF.Biomes.Asteroids.GenStep_RDFAsteroidTransform">
+      <latexCore>false</latexCore>
+      <pinkThreshold>1.10</pinkThreshold>
+      <vacstonePatches>3~5</vacstonePatches>
+      <vacstonePatchRadius>5~9</vacstonePatchRadius>
+      <rubberiumVeins>26~36</rubberiumVeins>
+      <rubberiumVeinSize>16~32</rubberiumVeinSize>
+      <latexPockets>3~6</latexPockets>
+      <latexPocketRadius>2~4</latexPocketRadius>
+      <cavernCount>0~0</cavernCount>
+      <cavernRadius>0~0</cavernRadius>
+      <cavernRimOreChance>0</cavernRimOreChance>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>RDF_LatexCoreAsteroidTransform</defName>
+    <order>205</order>
+    <genStep Class="RDF.Biomes.Asteroids.GenStep_RDFAsteroidTransform">
+      <latexCore>true</latexCore>
+      <pinkThreshold>0.00</pinkThreshold>
+      <vacstonePatches>2~4</vacstonePatches>
+      <vacstonePatchRadius>4~7</vacstonePatchRadius>
+      <rubberiumVeins>18~26</rubberiumVeins>
+      <rubberiumVeinSize>12~26</rubberiumVeinSize>
+      <latexPockets>0~0</latexPockets>
+      <latexPocketRadius>0~0</latexPocketRadius>
+      <cavernCount>4~7</cavernCount>
+      <cavernRadius>5~10</cavernRadius>
+      <cavernRimOreChance>0.20</cavernRimOreChance>
+    </genStep>
+  </GenStepDef>
+
+</Defs>

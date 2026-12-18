@@ -1,0 +1,3 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Defs><ThingDef ParentName="BaseGrenadeProjectile"><defName>RDF_Proj_CoatingGrenade</defName><label>coating grenade</label><graphicData><texPath>RDF/Weapons/Ranged/RDF_CoatingGrenade</texPath><graphicClass>Graphic_Single</graphicClass></graphicData><projectile><explosionRadius>3.0</explosionRadius><damageDef>RDF_CoatingImpact</damageDef><damageAmountBase>1</damageAmountBase><explosionDelay>80</explosionDelay></projectile></ThingDef>
+</Defs>

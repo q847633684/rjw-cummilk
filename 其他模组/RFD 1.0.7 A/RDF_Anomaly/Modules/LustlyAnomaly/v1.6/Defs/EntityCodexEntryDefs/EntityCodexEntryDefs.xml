@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <EntityCodexEntryDef>
+    <defName>LA_ChthonianLarva</defName>
+    <label>chthonian larva</label>
+	<description>Chthonians are powerful burrowers which can live for more than a thousand years, and are protective of their young. It is said that a chanting sound accompanies every chthonian, and that by such they can be detected while underground and unseen.</description>
+    <uiIconPath>UI/CodexEntries/ChthonianLarva</uiIconPath>
+    <category>Advanced</category>
+    <linkedThings>
+      <li>LA_ChthonianLarva</li>
+    </linkedThings>
+    <discoveredResearchProjects>
+      <li>LA_ChthonianLarva</li>
+    </discoveredResearchProjects>
+    <provocationIncidents>
+      <li>LA_ChthonianLarvaArrived</li>
+    </provocationIncidents>
+    <orderInCategory>10004</orderInCategory>
+  </EntityCodexEntryDef>
+  
+  <EntityCodexEntryDef>
+    <defName>LA_DarkYoung</defName>
+    <label>dark young</label>
+	<description>A tree-like being, whose hooved roots carries an enormous black mass of branched tentacles, writhing around drooling mouths. They are the spawn of Shub-niggurath, the Black Goat with a Thousand Young and master of the woods. They act in its stead and come to worshippers in dark forests to accept sacrifice and reverence.</description>
+    <uiIconPath>UI/CodexEntries/DarkYoung</uiIconPath>
+    <category>Advanced</category>
+    <linkedThings>
+      <li>LA_DarkYoung</li>
+    </linkedThings>
+    <discoveredResearchProjects>
+      <li>LA_DarkYoung</li>
+    </discoveredResearchProjects>
+    <provocationIncidents>
+      <li>LA_DarkYoungArrived</li>
+    </provocationIncidents>
+    <orderInCategory>10005</orderInCategory>
+  </EntityCodexEntryDef>
+ 
+</Defs>

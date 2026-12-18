@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>RDF_DecorateTableSurface</defName>
+    <driverClass>RubberDollFactory.Deco.JobDriver_DecorateTableSurface</driverClass>
+    <reportString>decorating a table.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+    <joyKind>Deco_Decorating</joyKind>
+  </JobDef>
+  <JobDef>
+    <defName>RDF_DecorateChairSurface</defName>
+    <driverClass>RubberDollFactory.Deco.JobDriver_DecorateChairSurface</driverClass>
+    <reportString>decorating a chair.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+    <joyKind>Deco_Decorating</joyKind>
+  </JobDef>
+  <JobDef>
+    <defName>RDF_DecorateWallSurface</defName>
+    <driverClass>RubberDollFactory.Deco.JobDriver_DecorateWallSurface</driverClass>
+    <reportString>decorating a wall.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+    <joyKind>Deco_Decorating</joyKind>
+  </JobDef>
+  <JobDef>
+    <defName>RDF_DecorateCarpet</defName>
+    <driverClass>RubberDollFactory.Deco.JobDriver_DecorateCarpet</driverClass>
+    <reportString>laying an RDF carpet.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+    <joyKind>Deco_Decorating</joyKind>
+  </JobDef>
+</Defs>

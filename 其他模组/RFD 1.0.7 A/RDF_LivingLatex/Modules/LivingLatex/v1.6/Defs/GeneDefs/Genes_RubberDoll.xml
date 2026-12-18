@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <GeneDef>
+    <defName>LL_RubberDoll</defName>
+    <label>rubber doll</label>
+    <labelShortAdj>rubber doll</labelShortAdj>
+    <description>This acquired xenogene marks a pawn who has completed permanent symbiosis with Living Latex. The permanent gameplay effects are supplied by the Rubber Doll Symbiosis Hediff so that the controller can restore either component if another mod removes it.</description>
+    <iconPath>UI/Ideology/RubberDoll</iconPath>
+    <displayCategory>Miscellaneous</displayCategory>
+    <displayOrderInCategory>990</displayOrderInCategory>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <selectionWeight>0.01</selectionWeight>
+    <canGenerateInGeneSet>true</canGenerateInGeneSet>
+    <randomChosen>false</randomChosen>
+    <customEffectDescriptions>
+      <li>Marks completion of the Living Latex transformation.</li>
+      <li>Permanent stat effects come from Rubber Doll Symbiosis.</li>
+      <li>The controller will always add this as a xenogene, so it is not inherited.</li>
+    </customEffectDescriptions>
+  </GeneDef>
+</Defs>

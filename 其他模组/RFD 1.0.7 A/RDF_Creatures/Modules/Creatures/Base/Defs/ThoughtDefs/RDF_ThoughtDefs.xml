@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Existing Pillow Kitten memories retained unchanged. -->
+  <ThoughtDef>
+    <defName>RDF_PillowKittenCuddle</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <stages>
+      <li>
+        <label>pillow kitten cuddles</label>
+        <description>A tiny glossy Pillow Kitten curled up with me while I slept.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_PillowKittenCuddle_Bonded</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <stages>
+      <li>
+        <label>bonded pillow kitten cuddles</label>
+        <description>My bonded Pillow Kitten stayed close while I slept. It was wonderfully comforting.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_PillowKittenCuddle_Disliked</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <stages>
+      <li>
+        <label>a kitten slept on me</label>
+        <description>I did not appreciate having a Pillow Kitten crawling over me while I was trying to sleep.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Facehugger: persistent state follows the actual attached/egg Hediffs. -->
+  <ThoughtDef>
+    <defName>RDF_FacehuggerAttachedReaction</defName>
+    <workerClass>RDF.Creatures.ThoughtWorker_RDFFacehuggerAttached</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>facehugger clamped on</label>
+        <description>A synthetic Facehugger is locked onto me. I can feel it gripping tighter whenever I move.</description>
+        <baseMoodEffect>-10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_FacehuggerEggsGrowing</defName>
+    <workerClass>RDF.Creatures.ThoughtWorker_RDFFacehuggerEggs</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>facehugger eggs implanted</label>
+        <description>A Facehugger left something inside me. Knowing the cluster is there is deeply unsettling.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+      <li>
+        <label>facehugger eggs developing</label>
+        <description>The implanted cluster is growing. I can feel subtle pressure and movement inside.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+      <li>
+        <label>facehugger eggs maturing</label>
+        <description>The Facehugger young are getting large enough that I can no longer ignore them.</description>
+        <baseMoodEffect>-12</baseMoodEffect>
+      </li>
+      <li>
+        <label>facehugger eggs ready to emerge</label>
+        <description>The cluster feels fully developed. I know the young could emerge at any moment.</description>
+        <baseMoodEffect>-16</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_FacehuggerEggsRemoved</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>facehugger eggs removed</label>
+        <description>The implanted Facehugger cluster is finally gone.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_FacehuggerEmergenceAftermath</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>facehuggers emerged from me</label>
+        <description>The Facehugger young finally emerged. I am relieved it is over, but the experience is hard to forget.</description>
+        <baseMoodEffect>-10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_WitnessedFacehuggerEmergence</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>witnessed facehugger emergence</label>
+        <description>I watched a cluster of young Facehuggers emerge from a host.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Latex Wiggler: stages mirror the confirmed 20/40/60/80/95% colony progression. -->
+  <ThoughtDef>
+    <defName>RDF_LatexWigglerColonyGrowing</defName>
+    <workerClass>RDF.Creatures.ThoughtWorker_RDFLatexWigglerColony</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>something moving inside</label>
+        <description>Every so often I feel a faint, impossible wriggle somewhere inside me.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+      <li>
+        <label>small wiggler colony</label>
+        <description>There is definitely more than one Latex Wiggler moving around inside me now.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+      <li>
+        <label>growing wiggler colony</label>
+        <description>The swelling is becoming visible and the colony never seems completely still.</description>
+        <baseMoodEffect>-7</baseMoodEffect>
+      </li>
+      <li>
+        <label>heavy wiggler swelling</label>
+        <description>The colony has grown heavy enough to distort my body and slow me down.</description>
+        <baseMoodEffect>-10</baseMoodEffect>
+      </li>
+      <li>
+        <label>distended with wigglers</label>
+        <description>I am badly distended by the mass of Latex Wigglers inside me.</description>
+        <baseMoodEffect>-13</baseMoodEffect>
+      </li>
+      <li>
+        <label>full wiggler colony</label>
+        <description>The Latex Wiggler colony is fully developed. There is barely room for it to shift around anymore.</description>
+        <baseMoodEffect>-16</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_LatexWigglerColonyRemoved</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>wiggler colony removed</label>
+        <description>The Latex Wiggler colony is finally out of me. The sudden absence of all that movement is a tremendous relief.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_WitnessedWigglerRelease</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>witnessed wiggler release</label>
+        <description>I watched live Latex Wigglers spill out of a body.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Plugtail favorite-person flavor. -->
+  <ThoughtDef>
+    <defName>RDF_PlugtailNearby</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my Plugtail is nearby</label>
+        <description>My Plugtail has been keeping close to me. Its familiar presence is comforting.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_PlugtailHurt</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.75</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my Plugtail was hurt</label>
+        <description>Seeing my Plugtail injured was upsetting.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Siren social memories. -->
+  <ThoughtDef>
+    <defName>RDF_TalkedWithSiren</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>talked with a Siren</label>
+        <description>I spent some time chatting with one of our strange synthetic Sirens.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_RelaxedWithSiren</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.75</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>relaxed with a familiar Siren</label>
+        <description>The Siren and I have grown familiar with each other. Talking with her is genuinely relaxing now.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Jellyray rescue/play reactions. -->
+  <ThoughtDef>
+    <defName>RDF_RescuedJellyray</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rescued a stranded Jellyray</label>
+        <description>I carried a stranded Jellyray back into the water before it could suffer any longer.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_WatchedJellyraysPlay</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched Jellyrays play</label>
+        <description>I watched the glowing Jellyrays glide and play together in the water.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_SwamWithJellyrays</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>shared the water with Jellyrays</label>
+        <description>The Jellyrays played nearby while I was in the water with them.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Doll Queen defense flavor. -->
+  <ThoughtDef>
+    <defName>RDF_ProtectedByQueenDolls</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>protected by the Queen's dolls</label>
+        <description>The Doll Queen's brood closed ranks and fought as one. Having that living defensive screen nearby was reassuring.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- v0.23b lighter companion-creature reactions. Vanilla Nuzzled remains authoritative. -->
+  <ThoughtDef>
+    <defName>RDF_DollmareCompanion</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my Dollmare stayed close</label>
+        <description>My bonded Dollmare has been keeping close. Its steady presence is reassuring.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_DollmareHurt</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.75</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my Dollmare was hurt</label>
+        <description>Seeing my bonded Dollmare injured was upsetting.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_PillowKittenHurt</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.75</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my Pillow Kitten was hurt</label>
+        <description>My bonded Pillow Kitten was injured. I hate seeing such a little companion get hurt.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_RubberBitchCompanion</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my Rubber Bitch stayed close</label>
+        <description>My bonded Rubber Bitch has been following along nearby, lively and attentive.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_RubberBitchHurt</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.75</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my Rubber Bitch was hurt</label>
+        <description>Seeing my bonded Rubber Bitch injured was upsetting.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_UdderbeastCalm</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>calm Udderbeast nearby</label>
+        <description>Spending a little time beside the warm, placid Udderbeast was strangely calming.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_InflatailCompanion</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my Inflatail wanted company</label>
+        <description>My Inflatail has been staying close and seeking my company. Its enthusiasm is infectious.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_InflatailHurt</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.75</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my Inflatail was hurt</label>
+        <description>Seeing my Inflatail injured was upsetting.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

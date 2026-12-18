@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net480</TargetFramework>
+    <AssemblyName>ShinyExpansion</AssemblyName>
+    <OutputType>Library</OutputType>
+    <LangVersion>latest</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">C:\Games\Steam\steamapps\common\RimWorld</RimWorldDir>
+    <OutputPath>C:\Modding\Rimworld Mod Dev\rjw-shiny-expansion\1.6\Assemblies</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Core RimWorld references – adjust paths if your install is different -->
+    <Reference Include="Assembly-CSharp">
+      <HintPath>C:\Games\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>C:\Games\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>C:\Games\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Harmony -->
+    <Reference Include="0Harmony">
+      <HintPath>C:\Games\Steam\steamapps\workshop\content\294100\2009463077\1.5\Assemblies\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- RJW -->
+    <Reference Include="RJW">
+      <HintPath>C:\Games\Steam\steamapps\common\RimWorld\Mods\rjw\1.6\Assemblies\RJW.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- RJW Quirks -->
+    <Reference Include="RJWQuirks">
+      <HintPath>C:\Games\Steam\steamapps\common\RimWorld\Mods\rjw-quirks-master\1.6\Assemblies\RJWQuirks.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

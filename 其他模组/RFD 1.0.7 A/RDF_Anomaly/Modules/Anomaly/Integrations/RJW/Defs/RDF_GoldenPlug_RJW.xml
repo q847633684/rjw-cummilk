@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- RJW 6.0.3 port. Uses the current bondage_gear API directly.
+       The RDF plug deliberately has no HoloCrypto/key/lock comps; its existing
+       Golden Plug obsession mechanics remain owned by RDF.Anomaly. -->
+  <rjw.bondage_gear_def>
+    <defName>RDF_GoldenLargeAnalPlug</defName>
+    <label>golden large anal plug</label>
+    <description>An impossibly lustrous golden plug. Its surface is warm, flawless, and difficult to stop thinking about.</description>
+    <thingClass>rjw.bondage_gear</thingClass>
+    <category>Item</category>
+    <soul_type>rjw.bondage_gear_soul</soul_type>
+    <thingCategories><li>Bondage</li></thingCategories>
+    <selectable>true</selectable>
+    <pathCost>10</pathCost>
+    <useHitPoints>true</useHitPoints>
+    <graphicData>
+      <texPath>RDF/Anomaly/GoldenPlug/GoldenPlugLarge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <onGroundRandomRotateAngle>0</onGroundRandomRotateAngle>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Beauty>40</Beauty>
+      <SellPriceFactor>0.80</SellPriceFactor>
+      <Flammability>0</Flammability>
+      <WorkToMake>1500</WorkToMake>
+      <Mass>0.8</Mass>
+      <MarketValue>1200</MarketValue>
+    </statBases>
+    <altitudeLayer>Item</altitudeLayer>
+    <alwaysHaulable>true</alwaysHaulable>
+    <tickerType>Never</tickerType>
+    <tradeability>None</tradeability>
+    <inspectorTabs><li>ITab_StudyNotes</li></inspectorTabs>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <compClass>rjw.CompBondageGear</compClass>
+        <useJob>GiveBondageGear</useJob>
+        <useLabel>Equip</useLabel>
+      </li>
+      <li Class="CompProperties_UseEffect"><compClass>rjw.CompGetBondageGear</compClass></li>
+      <li Class="CompProperties_Forbiddable" />
+      <li><compClass>CompQuality</compClass></li>
+      <li Class="CompProperties_Studiable">
+        <frequencyTicks>120000</frequencyTicks>
+        <knowledgeCategory>Advanced</knowledgeCategory>
+        <anomalyKnowledge>2</anomalyKnowledge>
+        <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+        <showToggleGizmo>true</showToggleGizmo>
+      </li>
+      <li Class="CompProperties_StudyUnlocks">
+        <studyNotes>
+          <li>
+            <threshold>4</threshold>
+            <label>Golden plug study progress</label>
+            <text>{PAWN_nameDef}'s investigation of the golden plug confirms that prolonged wear creates a psychic fixation. Separation causes increasingly severe withdrawal, while deeper fixation produces compulsive artistic behavior.</text>
+          </li>
+          <li>
+            <thresholdRange>24~40</thresholdRange>
+            <label>Golden plug study complete</label>
+            <text>{PAWN_nameDef} has completed the first analysis of the golden plug. Its psychic structure resembles the golden cube closely enough that an archotech-based deactivation route should be possible. The deactivation action itself is not enabled in this mechanics-foundation test.</text>
+          </li>
+        </studyNotes>
+      </li>
+    </comps>
+    <apparel>
+      <bodyPartGroups><li>Legs</li></bodyPartGroups>
+      <tags><li>SizedApparel_ShowPrivateCrotch</li></tags>
+      <layers><li>AnalInsertableBondage</li></layers>
+      <wornGraphicPath>RDF/Anomaly/GoldenPlug/Worn/AnalPlugL</wornGraphicPath>
+      <canBeDesiredForIdeo>true</canBeDesiredForIdeo>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+    </apparel>
+    <blocks_anus>true</blocks_anus>
+  </rjw.bondage_gear_def>
+
+  <!-- Stable-final: automatic Anomaly arrival for the Golden Plug. This Def is
+       intentionally integration-scoped so it only enters the storyteller pool
+       when current RJW, and therefore RDF_GoldenLargeAnalPlug, is available. -->
+  <IncidentDef ParentName="AnomalyIncidentBase">
+    <defName>RDF_GoldenPlugArrival</defName>
+    <label>golden plug</label>
+    <category>ThreatSmall</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>RDF.Anomaly.IncidentWorker_GoldenPlugArrival</workerClass>
+    <letterLabel>Golden plug</letterLabel>
+    <letterText>An impossibly lustrous golden plug has appeared nearby. The object is warm to the touch and carries a subtle psychic pull. It can be studied, stored, or equipped, though prolonged use may have consequences.</letterText>
+    <letterDef>NeutralEvent</letterDef>
+    <baseChance>0.25</baseChance>
+    <earliestDay>25</earliestDay>
+    <minAnomalyThreatLevel>1</minAnomalyThreatLevel>
+    <minRefireDays>90</minRefireDays>
+    <requireColonistsPresent>true</requireColonistsPresent>
+  </IncidentDef>
+
+</Defs>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- v0.4b0l2c11: preserves the approved c9 capture/strip/mobile Anal Machine pass; moves the side genital anchor from the marked current point to the marked target point without changing its approved tilt, intensifies the Bloom Runner genital color pass, and shifts the floating Onahole cross-section rearward over the flank to clear the captive.
+       Adds the exact SA0/RJW HorsePenis_4 + Balls/HorsePenis_4 visible anatomy at 200% of SA0's native Vector2.one scale.
+       Capture now strips the adult player pawn with RimWorld's native Strip path before mobile attachment.
+       RimWorld 1.6 Animal meshes still use the established East/West convention; base sprites remain unchanged. -->
+  <ThingDef ParentName="BaseFleshbeast">
+    <defName>RDF_BloomRunner</defName>
+    <label>bloom runner</label>
+    <description>A huge, fast metallic living-latex entity with a stylized equine silhouette. Dense silver-gold outer masses flow around a luminous violet core, forming a powerful four-legged body built to overrun anything in its path.</description>
+    <uiIconPath>RDF/Anomaly/MetallicHeart/Creatures/BloomRunner/BloomRunner_south</uiIconPath>
+    <statBases>
+      <MoveSpeed>5.6</MoveSpeed>
+      <MinimumContainmentStrength>130</MinimumContainmentStrength>
+      <ArmorRating_Sharp>0.42</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.50</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.22</ArmorRating_Heat>
+      <ToxicResistance>1</ToxicResistance>
+      <Flammability>0.04</Flammability>
+      <MeatAmount>0</MeatAmount>
+    </statBases>
+    <race>
+      <body>QuadrupedAnimalWithPaws</body>
+      <baseBodySize>3.10</baseBodySize>
+      <baseHealthScale>3.25</baseHealthScale>
+      <lifeExpectancy>35</lifeExpectancy>
+      <renderTree>Animal</renderTree>
+      <lifeStageAges>
+        <li>
+          <def>EntityFullyFormed</def>
+          <soundWounded>Pawn_Fleshbeast_Toughspike_Wounded</soundWounded>
+          <soundDeath>Pawn_Fleshbeast_Toughspike_Death</soundDeath>
+          <soundCall>Pawn_Fleshbeast_Toughspike_Call</soundCall>
+        </li>
+      </lifeStageAges>
+    </race>
+    <butcherProducts>
+      <RDF_LivingLatex>100</RDF_LivingLatex>
+      <Latex>200</Latex>
+    </butcherProducts>
+    <comps>
+      <li Class="RDF.Anomaly.CompProperties_BloomRunnerHorseGenitalOverlay" />
+      <li Class="RDF.Anomaly.CompProperties_BloomRunnerMobileCapture" />
+    </comps>
+    <tools>
+      <li>
+        <label>heavy forelimb</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>18</power>
+        <cooldownTime>2.0</cooldownTime>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+        <soundMeleeHit>Pawn_Fleshbeast_Attack_Blunt</soundMeleeHit>
+      </li>
+      <li>
+        <label>dense metallic body</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>15</power>
+        <cooldownTime>1.7</cooldownTime>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+        <soundMeleeHit>Pawn_Fleshbeast_Attack_Blunt</soundMeleeHit>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>RDF_BloomRunner</defName>
+    <label>bloom runner</label>
+    <race>RDF_BloomRunner</race>
+    <defaultFactionDef>Entities</defaultFactionDef>
+    <immuneToGameConditionEffects>true</immuneToGameConditionEffects>
+    <preventIdeo>true</preventIdeo>
+    <combatPower>300</combatPower>
+    <canStrip>false</canStrip>
+    
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>RDF/Anomaly/MetallicHeart/Creatures/BloomRunner/BloomRunner</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>5.10</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+</Defs>

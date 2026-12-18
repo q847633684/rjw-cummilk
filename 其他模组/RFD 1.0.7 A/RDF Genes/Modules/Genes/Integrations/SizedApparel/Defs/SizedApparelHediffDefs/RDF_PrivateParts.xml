@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <SizedApparel.SizedApparelHediffDef>
+    <defName>RDFDollPenis</defName>
+    <BodyPartOf>Penis</BodyPartOf>
+    <isBodyPartHediff>true</isBodyPartHediff>
+  </SizedApparel.SizedApparelHediffDef>
+  <SizedApparel.SizedApparelHediffDef>
+    <defName>RDFDollVagina</defName>
+    <BodyPartOf>Vagina</BodyPartOf>
+    <isBodyPartHediff>true</isBodyPartHediff>
+  </SizedApparel.SizedApparelHediffDef>
+  <SizedApparel.SizedApparelHediffDef>
+    <defName>RDFLivingLatexPenis</defName>
+    <BodyPartOf>Penis</BodyPartOf>
+    <isBodyPartHediff>true</isBodyPartHediff>
+  </SizedApparel.SizedApparelHediffDef>
+  <SizedApparel.SizedApparelHediffDef>
+    <defName>RDFLivingLatexVagina</defName>
+    <BodyPartOf>Vagina</BodyPartOf>
+    <isBodyPartHediff>true</isBodyPartHediff>
+  </SizedApparel.SizedApparelHediffDef>
+  <SizedApparel.SizedApparelHediffDef>
+    <defName>RDFDollAnus</defName>
+    <BodyPartOf>Anus</BodyPartOf>
+    <isBodyPartHediff>true</isBodyPartHediff>
+  </SizedApparel.SizedApparelHediffDef>
+  <SizedApparel.SizedApparelHediffDef>
+    <defName>RDFDollBreasts</defName>
+    <BodyPartOf>Breasts</BodyPartOf>
+    <isBodyPartHediff>true</isBodyPartHediff>
+  </SizedApparel.SizedApparelHediffDef>
+  <SizedApparel.SizedApparelHediffDef>
+    <defName>RDFLivingLatexAnus</defName>
+    <BodyPartOf>Anus</BodyPartOf>
+    <isBodyPartHediff>true</isBodyPartHediff>
+  </SizedApparel.SizedApparelHediffDef>
+  <SizedApparel.SizedApparelHediffDef>
+    <defName>RDFLivingLatexBreasts</defName>
+    <BodyPartOf>Breasts</BodyPartOf>
+    <isBodyPartHediff>true</isBodyPartHediff>
+  </SizedApparel.SizedApparelHediffDef>
+</Defs>

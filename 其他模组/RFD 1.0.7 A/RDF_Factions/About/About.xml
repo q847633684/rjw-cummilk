@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ModMetaData>
+  <name>RDF — Factions</name>
+  <author>RDF Project / Andreas Harzheim</author>
+  <packageId>rdf.rubberdollfactory.modular.factions</packageId>
+  <modVersion IgnoreIfNoMatchingField="True">1.0.3</modVersion>
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>rdf.rubberdollfactory.core</packageId>
+      <displayName>Rubber Doll Factory — Core</displayName>
+    </li>
+    <li>
+      <packageId>rdf.rubberdollfactory.modular.genes</packageId>
+      <displayName>RDF — Genes</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>rdf.rubberdollfactory.core</li>
+    <li>rdf.rubberdollfactory.modular.genes</li>
+  </loadAfter>
+  <description>Optional modular Rubber Doll Factory content package: RDF — Factions. Requires RDF Core.</description>
+</ModMetaData>

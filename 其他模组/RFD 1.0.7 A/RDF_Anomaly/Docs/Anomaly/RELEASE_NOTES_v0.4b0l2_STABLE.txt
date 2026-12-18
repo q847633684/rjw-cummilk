@@ -1,0 +1,25 @@
+RDF ANOMALY v0.4b0l2 STABLE FINAL - RELEASE NOTES
+
+FINAL CONTENT BASELINE
+- Metallic Heart ecosystem, defeat/capture/storage/decay loop.
+- Metallic Sinkholes and approved capture/X-Ray presentation.
+- Metallic Slime, Spider Slime and Arachne systems.
+- Four Anomaly-native creature raids including Bloom Runner.
+- Latex Mimic automatic incident and containment/use flow.
+- Completed Bloom Runner hostile mobile capture and tamed recreation flow.
+- Golden Plug obsession/statue system.
+- Living Latex Obelisk activity/capture system.
+
+FINAL INCIDENT HOTFIX
+- Added RDF_GoldenPlugArrival as an automatic Anomaly incident when RJW Extension is active: threat level 1+, earliest day 25, baseChance 0.25, 90-day minimum refire.
+- Added RDF_LivingLatexObeliskArrival as an automatic Anomaly ObeliskBase incident: threat level 2+, earliest day 40, baseChance 0.25, 90-day minimum refire. It uses Vanilla IncidentWorker_Obelisk skyfaller placement.
+
+RELEASE UI CLEANUP
+- Removed custom Mimic autonomous-use DEV gizmo.
+- Removed Living Latex Obelisk activity/capture DEV gizmos.
+- Removed Metallic Coating add/clear DEV gizmos.
+- Removed Metallic Heart growth/sinkhole/heartbeat/damage/defeat/recovery DEV gizmos.
+- Removed RDF overrideDebugActionCategory metadata from active RDF Defs.
+- Gameplay controls remain intact.
+
+No approved Bloom Runner texture, anchor, capture, recreation or butcher behavior was changed by this final hotfix.

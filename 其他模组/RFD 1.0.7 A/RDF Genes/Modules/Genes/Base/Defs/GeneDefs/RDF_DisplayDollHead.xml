@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Defs>
+  <GeneDef>
+    <defName>RDF_Gene_Head_DisplayDoll</defName>
+    <label>RDF display doll head</label>
+    <description>Featureless glossy display-doll hood head based on the vanilla female head silhouette. The gene selects a hidden Big and Small Framework head-graphic helper matching the active RDF skin color and finish, allowing the approved hood texture to replace the vanilla head graphic while keeping normal hair support. The sealed synthetic hood is immune to toxic buildup and rot-stink/rot-gas exposure.</description>
+    <customEffectDescriptions>
+      <li>Replaces the normal head with the featureless RDF Display Doll hood and follows the active RDF skin color/finish.</li>
+      <li>Toxic environment resistance +100%.</li>
+      <li>Automatically removes toxic buildup, rot-stink and rot-gas exposure.</li>
+    </customEffectDescriptions>
+    <geneClass>RDFGenes.Gene_RDFDisplayDollHead</geneClass>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>261</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDF/DisplayDollHead</iconPath>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <statOffsets>
+      <ToxicEnvironmentResistance>1.0</ToxicEnvironmentResistance>
+    </statOffsets>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <exclusionTags>
+      <li>RDF_DisplayDollHead</li>
+    </exclusionTags>
+  </GeneDef>
+</Defs>

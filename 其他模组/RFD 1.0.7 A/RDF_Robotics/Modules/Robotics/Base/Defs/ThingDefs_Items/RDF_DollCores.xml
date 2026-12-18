@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Approved RDF Doll Core graphics for the first Clean Start test build. -->
+  <ThingDef ParentName="SubcoreBase">
+    <defName>RDF_BasicDollCore</defName>
+    <label>basic doll core</label>
+    <description>A nonlethally copied neural imprint prepared for an RDF Mk-I drone. It is a fabrication component, not the donor's original mind.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/RDF/RDF_BasicDollCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>320</MarketValue>
+      <Mass>0.5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="SubcoreBase">
+    <defName>RDF_AdvancedDollCore</defName>
+    <label>advanced doll core</label>
+    <description>A high-density nonlethal neural imprint intended for RDF Mk-II and higher drone construction. It preserves substantially more behavioural structure than a basic doll core.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/RDF/RDF_AdvancedDollCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>900</MarketValue>
+      <Mass>0.7</Mass>
+    </statBases>
+  </ThingDef>
+</Defs>

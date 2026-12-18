@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs</xpath>
+    <value>
+      <IncidentDef>
+        <defName>RDF_WigglerInfestation</defName>
+        <label>wiggler infestation</label>
+        <targetTags>
+          <li>Map_PlayerHome</li>
+        </targetTags>
+        <workerClass>RDF.Events.Infestations.IncidentWorker_RDFWigglerInfestation</workerClass>
+        <letterLabel>Wiggler infestation</letterLabel>
+        <letterText>A wave of latex wiggler infections has appeared among the adult animals and RDF creatures on this map. Wild, hostile, and colony-owned creatures can all be affected. The seeded colonies now use the normal RDF Creatures growth, surgery, death-release, and butchering lifecycle.</letterText>
+        <letterDef>ThreatBig</letterDef>
+        <baseChance>1.20</baseChance>
+        <minRefireDays>18</minRefireDays>
+        <earliestDay>7</earliestDay>
+        <category>ThreatBig</category>
+        <pointsScaleable>true</pointsScaleable>
+        <minThreatPoints>250</minThreatPoints>
+      </IncidentDef>
+    </value>
+  </Operation>
+</Patch>

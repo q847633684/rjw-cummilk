@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- v0.2a crash-fix: keep only the latex hide as a custom item for now.
+       Rubber Milk temporarily uses vanilla Milk and latex flesh is generated
+       automatically from the race's meatLabel. This avoids invalid 1.6 food
+       parent defs while we validate the creature itself. -->
+
+  <ThingDef ParentName="LeatherBase">
+    <defName>RDF_LatexSkin</defName>
+    <label>latex skin</label>
+    <description>A sheet of durable synthetic hide harvested from an RDF creature. The final RDF material pass will split this into inherited color variants and enable the complete building/apparel stuff system.</description>
+    <graphicData>
+      <texPath>Things/Item/RDF/LatexSkin</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.08,0.07,0.10)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>3.5</MarketValue>
+      <Mass>0.03</Mass>
+    </statBases>
+    <stuffProps>
+      <categories>
+        <li>Leathery</li>
+      </categories>
+      <commonality>0.25</commonality>
+      <color>(0.08,0.07,0.10)</color>
+    </stuffProps>
+  </ThingDef>
+  <ThingDef ParentName="EggFertBase">
+    <defName>RDF_LatexMawEggCluster</defName>
+    <label>latex maw egg cluster</label>
+    <description>A small synthetic egg cluster laid by a well-fed RDF Latex Maw. Kept intact, it hatches into a new Latex Maw.</description>
+    <stackLimit>1</stackLimit>
+    <graphicData>
+      <texPath>Things/Item/RDF/LatexMawEggCluster</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.80,0.80)</drawSize>
+    </graphicData>
+    <statBases>
+      <MarketValue>65</MarketValue>
+      <Mass>0.25</Mass>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Hatcher">
+        <hatcherDaystoHatch>3</hatcherDaystoHatch>
+        <hatcherPawn>RDF_LatexMaw</hatcherPawn>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- Siren submerged gel-egg reproduction.
+       Uses Core EggFertBase/CompProperties_Hatcher rather than a parallel hatch system.
+       Runtime art deliberately reuses the vanilla EggOval texture with tint; no approved Siren art is modified. -->
+  <ThingDef ParentName="EggUnfertBase">
+    <defName>RDF_SirenGelEggClusterUnfertilized</defName>
+    <label>siren gel egg cluster (unfert.)</label>
+    <description>A translucent synthetic gel-egg cluster formed by an RDF Siren. Sirens do not progress an unfertilized cluster to laying; this definition exists for the vanilla egg-layer fertilization pipeline.</description>
+    <stackLimit>12</stackLimit>
+    <graphicData>
+      <texPath>Things/Item/Resource/AnimalProductRaw/EggOval</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <drawSize>(1.10,1.10)</drawSize>
+      <color>(0.82,0.18,0.62)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>18</MarketValue>
+      <Mass>0.20</Mass>
+      <Nutrition>0.20</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="EggFertBase">
+    <defName>RDF_SirenGelEggClusterFertilized</defName>
+    <label>siren gel egg cluster</label>
+    <description>A soft translucent gel-egg cluster fertilized internally by an RDF Siren and normally deposited while the Siren is submerged. If kept intact, the cluster hatches into young Sirens.</description>
+    <possessionCount>1</possessionCount>
+    <stackLimit>12</stackLimit>
+    <graphicData>
+      <texPath>Things/Item/Resource/AnimalProductRaw/EggOval</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <drawSize>(1.10,1.10)</drawSize>
+      <color>(1.00,0.20,0.72)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>85</MarketValue>
+      <Mass>0.20</Mass>
+      <Nutrition>0.20</Nutrition>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Hatcher">
+        <hatcherDaystoHatch>5</hatcherDaystoHatch>
+        <hatcherPawn>RDF_Siren</hatcherPawn>
+      </li>
+    </comps>
+  </ThingDef>
+
+
+  <ThingDef ParentName="EggUnfertBase">
+    <defName>RDF_JellyrayGelEggClutchUnfertilized</defName>
+    <label>jellyray gel clutch (unfert.)</label>
+    <description>A translucent aquatic gel clutch formed by an RDF Jellyray. Jellyrays only lay clutches after successful fertilization; this unfertilized form exists for the vanilla egg-layer pipeline.</description>
+    <stackLimit>12</stackLimit>
+    <graphicData>
+      <texPath>Things/Item/Resource/AnimalProductRaw/EggOval</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <drawSize>(1.00,1.00)</drawSize>
+      <color>(0.78,0.26,0.72)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>16</MarketValue>
+      <Mass>0.18</Mass>
+      <Nutrition>0.16</Nutrition>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="EggFertBase">
+    <defName>RDF_JellyrayGelEggClutchFertilized</defName>
+    <label>jellyray gel clutch</label>
+    <description>A soft bioluminescent gel clutch fertilized internally by an RDF Jellyray and normally deposited while submerged. If kept intact, the clutch hatches into new Jellyrays.</description>
+    <possessionCount>1</possessionCount>
+    <stackLimit>12</stackLimit>
+    <graphicData>
+      <texPath>Things/Item/Resource/AnimalProductRaw/EggOval</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <drawSize>(1.00,1.00)</drawSize>
+      <color>(0.95,0.30,0.82)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>82</MarketValue>
+      <Mass>0.18</Mass>
+      <Nutrition>0.16</Nutrition>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Hatcher">
+        <hatcherDaystoHatch>4</hatcherDaystoHatch>
+        <hatcherPawn>RDF_Jellyray</hatcherPawn>
+      </li>
+    </comps>
+  </ThingDef>
+
+
+  <!-- Facehugger lifecycle stage 1: standalone hatchable egg.
+       Uses Core CompProperties_Hatcher; custom nest/hive behavior comes later. -->
+  <ThingDef ParentName="EggFertBase">
+    <defName>RDF_FacehuggerEgg</defName>
+    <label>RDF facehugger egg</label>
+    <description>A glossy synthetic egg containing a developing RDF Facehugger. If left intact, it hatches into a new Facehugger.</description>
+    <stackLimit>6</stackLimit>
+    <graphicData>
+      <texPath>Things/Item/Resource/AnimalProductRaw/EggOval</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <drawSize>(0.72,0.72)</drawSize>
+      <color>(0.14,0.03,0.10)</color>
+      <colorTwo>(1.00,0.12,0.58)</colorTwo>
+    </graphicData>
+    <statBases>
+      <MarketValue>55</MarketValue>
+      <Mass>0.12</Mass>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Hatcher">
+        <hatcherDaystoHatch>2</hatcherDaystoHatch>
+        <hatcherPawn>RDF_FacehuggerJuvenile</hatcherPawn>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

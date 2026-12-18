@@ -1,0 +1,200 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Defs>
+  <!-- RDF control turrets intentionally inherit the proven vanilla 2x2 autocannon
+       turret body/rotation/targeting implementation. Only weapon timing, accuracy,
+       projectile effects, art and RDF construction values are changed. -->
+
+  <ThingDef ParentName="AutocannonTurret" MayRequire="rim.job.world">
+    <defName>RDF_ArousalTurret</defName>
+    <label>RDF arousal turret</label>
+    <description>A fast RDF pulse turret that overwhelms hostile adult humanlikes and animals with an extreme arousal pulse. With RimJobWorld active, a successful hit empties the target's sex-satisfaction need and forces RJW's random-rape mental state. The pulse is designed as control rather than lethal fire.</description>
+    <graphicData>
+      <texPath>RDF/Security/Turrets/ArousalTurret_Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,2.0)</drawSize>
+      <drawOffset>(0,0,-0.12)</drawOffset>
+    </graphicData>
+    <uiIconPath>RDF/Security/Turrets/ArousalTurret_Base</uiIconPath>
+    <statBases>
+      <ShootingAccuracyTurret>0.99</ShootingAccuracyTurret>
+      <MaxHitPoints>420</MaxHitPoints>
+      <Beauty>2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>300</Steel>
+      <Plasteel>35</Plasteel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Explosive">
+        <wickTicks>240</wickTicks>
+        <explosiveRadius>3.2</explosiveRadius>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <chanceNeverExplodeFromDamage>0.7</chanceNeverExplodeFromDamage>
+      </li>
+      <li Class="CompProperties_Forbiddable"/>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>220</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Breakdownable"/>
+    </comps>
+    <building>
+      <turretGunDef>RDF_Gun_ArousalTurret</turretGunDef>
+      <turretBurstCooldownTime>1.6</turretBurstCooldownTime>
+      <turretTopDrawSize>2.45</turretTopDrawSize>
+      <turretTopOffset>(0,0.03)</turretTopOffset>
+      <combatPower>85</combatPower>
+    </building>
+    <designationCategory>RDF_Furniture</designationCategory>
+    <uiOrder>96</uiOrder>
+    <researchPrerequisites><li>RDF_SecurityResearch</li><li>HeavyTurrets</li></researchPrerequisites></ThingDef>
+
+  <ThingDef ParentName="BaseWeaponTurret" MayRequire="rim.job.world">
+    <defName>RDF_Gun_ArousalTurret</defName>
+    <label>RDF arousal emitter</label>
+    <description>A rotating high-precision RDF arousal pulse emitter.</description>
+    <graphicData>
+      <texPath>RDF/Security/Turrets/ArousalTurret_Top</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.98</AccuracyTouch>
+      <AccuracyShort>0.96</AccuracyShort>
+      <AccuracyMedium>0.91</AccuracyMedium>
+      <AccuracyLong>0.82</AccuracyLong>
+      <RangedWeapon_Cooldown>1.6</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>28</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>RDF_Projectile_ArousalPulse</defaultProjectile>
+        <warmupTime>0.15</warmupTime>
+        <range>30.9</range>
+        <ticksBetweenBurstShots>4</ticksBetweenBurstShots>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>GunShotA</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>5</muzzleFlashScale>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet" MayRequire="rim.job.world">
+    <defName>RDF_Projectile_ArousalPulse</defName>
+    <label>RDF arousal pulse</label>
+    <thingClass>RDF.Furniture.Projectile_RDFArousalPulse</thingClass>
+    <graphicData>
+      <texPath>RDF/Security/Turrets/Projectile_Arousal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.28,0.28)</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Blunt</damageDef>
+      <damageAmountBase>0</damageAmountBase>
+      <speed>92</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="AutocannonTurret">
+    <defName>RDF_CoatingTurret</defName>
+    <label>RDF coating turret</label>
+    <description>A rapid RDF security turret that fires purple constraining-doll coating capsules. Each successful hit adds one stage of Constraining Doll Coating to an adult humanlike or mechanoid target. Clothing is progressively stripped away as the coating builds; stage 13 disarms the target and stage 15 fully incapacitates it.</description>
+    <graphicData>
+      <texPath>RDF/Security/Turrets/CoatingTurret_Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,2.0)</drawSize>
+      <drawOffset>(0,0,-0.12)</drawOffset>
+    </graphicData>
+    <uiIconPath>RDF/Security/Turrets/CoatingTurret_Base</uiIconPath>
+    <statBases>
+      <ShootingAccuracyTurret>0.99</ShootingAccuracyTurret>
+      <MaxHitPoints>420</MaxHitPoints>
+      <Beauty>2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>320</Steel>
+      <Plasteel>30</Plasteel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Explosive">
+        <wickTicks>240</wickTicks>
+        <explosiveRadius>3.2</explosiveRadius>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <chanceNeverExplodeFromDamage>0.7</chanceNeverExplodeFromDamage>
+      </li>
+      <li Class="CompProperties_Forbiddable"/>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>250</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Breakdownable"/>
+    </comps>
+    <building>
+      <turretGunDef>RDF_Gun_CoatingTurret</turretGunDef>
+      <turretBurstCooldownTime>2.0</turretBurstCooldownTime>
+      <turretTopDrawSize>2.45</turretTopDrawSize>
+      <turretTopOffset>(0,0.03)</turretTopOffset>
+      <combatPower>90</combatPower>
+    </building>
+    <designationCategory>RDF_Furniture</designationCategory>
+    <uiOrder>97</uiOrder>
+    <researchPrerequisites><li>RDF_SecurityResearch</li><li>HeavyTurrets</li></researchPrerequisites></ThingDef>
+
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>RDF_Gun_CoatingTurret</defName>
+    <label>RDF coating projector</label>
+    <description>A rapid rotating projector for RDF purple constraining-doll coating capsules.</description>
+    <graphicData>
+      <texPath>RDF/Security/Turrets/CoatingTurret_Top</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.98</AccuracyTouch>
+      <AccuracyShort>0.95</AccuracyShort>
+      <AccuracyMedium>0.90</AccuracyMedium>
+      <AccuracyLong>0.80</AccuracyLong>
+      <RangedWeapon_Cooldown>2.0</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>32</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>RDF_Projectile_CoatingBurst</defaultProjectile>
+        <warmupTime>0.2</warmupTime>
+        <range>30.9</range>
+        <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+        <burstShotCount>3</burstShotCount>
+        <soundCast>GunShotA</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>6</muzzleFlashScale>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RDF_Projectile_CoatingBurst</defName>
+    <label>RDF constraining coating capsule</label>
+    <thingClass>RDF.Furniture.Projectile_RDFCoatingBurst</thingClass>
+    <graphicData>
+      <texPath>RDF/Security/Turrets/Projectile_Coating</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.24,0.24)</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Blunt</damageDef>
+      <damageAmountBase>1</damageAmountBase>
+      <speed>88</speed>
+    </projectile>
+  </ThingDef>
+</Defs>

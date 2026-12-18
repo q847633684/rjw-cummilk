@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <GeneDef>
+    <defName>RDF_Gene_Internal_SentientRubberdollVariantController</defName>
+    <label>RDF sentient rubberdoll variant controller</label>
+    <description>Internal RDF implementation gene. Internal RDF variant controller used by the six RDF sentient xenotypes. It permanently selects allowed hair/material variants for all six, rolls the allowed body only for the variable Sentient Rubberdoll, and preserves the fixed body of RDF Dollmare, Sentient Rubber Bitch, RDF Dollfox, RDF Security Doll, and RDF Prowler Doll.</description>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSentientRubberdollVariantController</geneClass>
+  </GeneDef>
+</Defs>

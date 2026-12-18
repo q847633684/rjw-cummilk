@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Odyssey Ancient Smoke Vent uses CompProperties_FleckEmitterLongTerm.
+       RDF geysers reuse that persistent emitter pattern with tinted vanilla foam spray. -->
+  <FleckDef ParentName="FleckBase_RandomGraphic_Thrown">
+    <defName>RDF_PinkLatexSpray</defName>
+    <randomGraphics>
+      <li>
+        <graphicClass>Graphic_Fleck</graphicClass>
+        <texPath>Things/Mote/FoamSpray/Foam_A</texPath>
+        <shaderType>TransparentPostLight</shaderType>
+        <color>(1.0,0.18,0.58,0.92)</color>
+        <renderInstanced>true</renderInstanced>
+      </li>
+      <li>
+        <graphicClass>Graphic_Fleck</graphicClass>
+        <texPath>Things/Mote/FoamSpray/Foam_B</texPath>
+        <shaderType>TransparentPostLight</shaderType>
+        <color>(1.0,0.18,0.58,0.92)</color>
+        <renderInstanced>true</renderInstanced>
+      </li>
+      <li>
+        <graphicClass>Graphic_Fleck</graphicClass>
+        <texPath>Things/Mote/FoamSpray/Foam_C</texPath>
+        <shaderType>TransparentPostLight</shaderType>
+        <color>(1.0,0.18,0.58,0.92)</color>
+        <renderInstanced>true</renderInstanced>
+      </li>
+    </randomGraphics>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0</fadeInTime>
+    <solidTime>0.5</solidTime>
+    <fadeOutTime>0.55</fadeOutTime>
+    <growthRate>0.45</growthRate>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_RandomGraphic_Thrown">
+    <defName>RDF_BlackLatexSpray</defName>
+    <randomGraphics>
+      <li>
+        <graphicClass>Graphic_Fleck</graphicClass>
+        <texPath>Things/Mote/FoamSpray/Foam_A</texPath>
+        <shaderType>TransparentPostLight</shaderType>
+        <color>(0.08,0.07,0.10,0.94)</color>
+        <renderInstanced>true</renderInstanced>
+      </li>
+      <li>
+        <graphicClass>Graphic_Fleck</graphicClass>
+        <texPath>Things/Mote/FoamSpray/Foam_B</texPath>
+        <shaderType>TransparentPostLight</shaderType>
+        <color>(0.08,0.07,0.10,0.94)</color>
+        <renderInstanced>true</renderInstanced>
+      </li>
+      <li>
+        <graphicClass>Graphic_Fleck</graphicClass>
+        <texPath>Things/Mote/FoamSpray/Foam_C</texPath>
+        <shaderType>TransparentPostLight</shaderType>
+        <color>(0.08,0.07,0.10,0.94)</color>
+        <renderInstanced>true</renderInstanced>
+      </li>
+    </randomGraphics>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0</fadeInTime>
+    <solidTime>0.5</solidTime>
+    <fadeOutTime>0.55</fadeOutTime>
+    <growthRate>0.45</growthRate>
+  </FleckDef>
+</Defs>

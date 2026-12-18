@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RDF_TribalDress</defName>
+    <label>RDF tribal dress</label>
+    <description>A one-piece RDF latex tribal dress with a fitted glossy black body, asymmetrical tribal cut and separately dyeable stitching and trim.</description>
+    <techLevel>Neolithic</techLevel>
+    <tradeability>All</tradeability>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RDFTribalDress/RDFTribalDress_south</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <maskPath>Things/Pawn/Humanlike/Apparel/RDFTribalDress/RDFTribalDress_southm</maskPath>
+    </graphicData>
+    <costStuffCount>55</costStuffCount>
+    <stuffCategories><li>Fabric</li><li>Leathery</li></stuffCategories>
+    <thingCategories><li>Apparel</li></thingCategories>
+    <statBases><MaxHitPoints>110</MaxHitPoints><WorkToMake>2400</WorkToMake><Mass>0.6</Mass><EquipDelay>1.5</EquipDelay></statBases>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Crafting</workSkill><effectWorking>Tailor</effectWorking><soundWorking>Recipe_Tailor</soundWorking>
+      <recipeUsers><li>ElectricTailoringBench</li><li>HandTailoringBench</li></recipeUsers><unfinishedThingDef>UnfinishedApparel</unfinishedThingDef><useIngredientsForColor>false</useIngredientsForColor>
+    </recipeMaker>
+    <colorGenerator Class="ColorGenerator_Options"><options><li><weight>1</weight><only>(1.0,0.1,0.48,1.0)</only></li></options></colorGenerator>
+    <apparel>
+      <countsAsClothingForNudity>true</countsAsClothingForNudity><bodyPartGroups><li>Torso</li><li>Legs</li></bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RDFTribalDress/RDFTribalDress</wornGraphicPath><layers><li>OnSkin</li></layers><useWornGraphicMask>true</useWornGraphicMask>
+      <tags><li>Tribal</li></tags><defaultOutfitTags><li>Worker</li></defaultOutfitTags><canBeDesiredForIdeo>true</canBeDesiredForIdeo>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RDF_TribalDressB</defName>
+    <label>RDF tribal wrap dress</label>
+    <description>A strapless RDF latex wrap dress built from overlapping glossy black panels, with separately dyeable stitching and edge trim.</description>
+    <techLevel>Neolithic</techLevel>
+    <tradeability>All</tradeability>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RDFTribalDressB/RDFTribalDressB_south</texPath>
+      <graphicClass>Graphic_Single</graphicClass><shaderType>CutoutComplex</shaderType><maskPath>Things/Pawn/Humanlike/Apparel/RDFTribalDressB/RDFTribalDressB_southm</maskPath>
+    </graphicData>
+    <costStuffCount>50</costStuffCount><stuffCategories><li>Fabric</li><li>Leathery</li></stuffCategories><thingCategories><li>Apparel</li></thingCategories>
+    <statBases><MaxHitPoints>110</MaxHitPoints><WorkToMake>2300</WorkToMake><Mass>0.55</Mass><EquipDelay>1.5</EquipDelay></statBases>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat><workSkill>Crafting</workSkill><effectWorking>Tailor</effectWorking><soundWorking>Recipe_Tailor</soundWorking>
+      <recipeUsers><li>ElectricTailoringBench</li><li>HandTailoringBench</li></recipeUsers><unfinishedThingDef>UnfinishedApparel</unfinishedThingDef><useIngredientsForColor>false</useIngredientsForColor>
+    </recipeMaker>
+    <colorGenerator Class="ColorGenerator_Options"><options><li><weight>1</weight><only>(1.0,0.1,0.48,1.0)</only></li></options></colorGenerator>
+    <apparel>
+      <countsAsClothingForNudity>true</countsAsClothingForNudity><bodyPartGroups><li>Torso</li><li>Legs</li></bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RDFTribalDressB/RDFTribalDressB</wornGraphicPath><layers><li>OnSkin</li></layers><useWornGraphicMask>true</useWornGraphicMask>
+      <tags><li>Tribal</li></tags><defaultOutfitTags><li>Worker</li></defaultOutfitTags><canBeDesiredForIdeo>true</canBeDesiredForIdeo>
+    </apparel>
+  </ThingDef>
+</Defs>

@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JoyKindDef>
+    <defName>RDF_CreamPlay</defName>
+    <label>RDF sperm recreation</label>
+    <description>RDF recreation involving sperm-balloon feedstock and sperm immersion equipment.</description>
+  </JoyKindDef>
+
+  <ThoughtDef>
+    <defName>RDF_PouredBag</defName>
+    <durationDays>1.0</durationDays>
+    <stages>
+      <li>
+        <label>covered myself in RDF sperm</label>
+        <description>I poured the contents of an RDF sperm balloon over myself.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_ImmersionEnjoyed</defName>
+    <durationDays>1.5</durationDays>
+    <stages>
+      <li>
+        <label>enjoyed the RDF sperm immersion tube</label>
+        <description>Being surrounded by RDF sperm in the immersion tube was unusual, but surprisingly enjoyable.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_ImmersionForced</defName>
+    <durationDays>2.0</durationDays>
+    <stages>
+      <li>
+        <label>forced through an RDF sperm immersion cycle</label>
+        <description>I was submerged in RDF sperm against my wishes.</description>
+        <baseMoodEffect>-14</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+
+  <ThoughtDef>
+    <defName>RDF_FeedingMachineChosen</defName>
+    <durationDays>1.0</durationDays>
+    <stages>
+      <li>
+        <label>chose the RDF sperm feeding machine</label>
+        <description>I chose to take my meal through the RDF sperm feeding machine.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_FeedingMachineOnlyOption</defName>
+    <durationDays>1.5</durationDays>
+    <stages>
+      <li>
+        <label>the RDF sperm feeding machine was my only meal</label>
+        <description>There was nothing else I could reach to eat, so I had to rely on the RDF sperm feeding machine.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_ForcedDrink</defName>
+    <durationDays>2.0</durationDays>
+    <stages>
+      <li>
+        <label>processed in an RDF sperm feeding machine</label>
+        <description>I was made to consume RDF sperm as part of a forced processing cycle.</description>
+        <baseMoodEffect>-12</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <!-- Feeding-machine preference bands.
+       Existing RDF_FeedingMachineChosen / RDF_FeedingMachineOnlyOption /
+       RDF_ForcedDrink remain in place for save compatibility and serve as
+       the normal "liked", "neutral only-option", and normal forced bands. -->
+
+  <ThoughtDef>
+    <defName>RDF_FeedingMachineLoved</defName>
+    <durationDays>1.5</durationDays>
+    <stages>
+      <li>
+        <label>loved the RDF sperm feeding machine</label>
+        <description>That sperm meal was exactly the kind of RDF treatment I enjoy.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_FeedingMachineNeutral</defName>
+    <durationDays>0.75</durationDays>
+    <stages>
+      <li>
+        <label>used the RDF sperm feeding machine</label>
+        <description>The sperm feeding machine did its job. It was unusual, but acceptable.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_FeedingMachineDisliked</defName>
+    <durationDays>1.0</durationDays>
+    <stages>
+      <li>
+        <label>disliked the RDF sperm feeding machine</label>
+        <description>I would rather have eaten normally than consume sperm through that machine.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_FeedingMachineHated</defName>
+    <durationDays>1.5</durationDays>
+    <stages>
+      <li>
+        <label>hated the RDF sperm feeding machine</label>
+        <description>Being fed sperm through that machine was deeply unpleasant.</description>
+        <baseMoodEffect>-7</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_FeedingMachineOnlyLoved</defName>
+    <durationDays>1.0</durationDays>
+    <stages>
+      <li>
+        <label>glad the RDF sperm feeding machine was available</label>
+        <description>There was no other meal available, but relying on the RDF sperm feeding machine suited me perfectly well.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_FeedingMachineOnlyLiked</defName>
+    <durationDays>1.0</durationDays>
+    <stages>
+      <li>
+        <label>accepted the RDF sperm feeding machine as my meal</label>
+        <description>It was my only practical meal, and I did not mind relying on the sperm feeding machine.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_FeedingMachineOnlyDisliked</defName>
+    <durationDays>1.5</durationDays>
+    <stages>
+      <li>
+        <label>forced to rely on the RDF sperm feeding machine</label>
+        <description>I had no normal meal I could reach and had to consume sperm through the machine instead.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_FeedingMachineOnlyHated</defName>
+    <durationDays>2.0</durationDays>
+    <stages>
+      <li>
+        <label>trapped with the RDF sperm feeding machine as my only meal</label>
+        <description>Having no acceptable alternative to the sperm feeding machine made the whole experience much worse.</description>
+        <baseMoodEffect>-12</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_ForcedDrinkTolerated</defName>
+    <durationDays>2.0</durationDays>
+    <stages>
+      <li>
+        <label>processed in a familiar RDF sperm feeding machine</label>
+        <description>I still resent being forced through the cycle, but consuming sperm through this machine was not the worst part.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_ForcedDrinkHated</defName>
+    <durationDays>2.5</durationDays>
+    <stages>
+      <li>
+        <label>hated the forced RDF sperm feeding cycle</label>
+        <description>Being denied any choice and forced to consume sperm through that machine was infuriating.</description>
+        <baseMoodEffect>-16</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <HediffDef>
+    <defName>RDF_CreamSplashCoating</defName>
+    <label>sperm coating</label>
+    <description>A temporary surface coating of RDF sperm. It remains visible over apparel and RDF coating until washed away in a completed shower.</description>
+    <hediffClass>RDF.SpermSystems.Hediff_SpermSplash</hediffClass>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>3</maxSeverity>
+    <forceRenderTreeRecache>true</forceRenderTreeRecache>
+    <renderNodeProperties>
+      <li>
+        <debugLabel>RDF sperm body coating</debugLabel>
+        <nodeClass>RDF.SpermSystems.PawnRenderNode_SpermBody</nodeClass>
+        <workerClass>RDF.SpermSystems.PawnRenderNodeWorker_Sperm</workerClass>
+        <parentTagDef>Body</parentTagDef>
+        <baseLayer>95</baseLayer>
+        <pawnType>HumanlikeOnly</pawnType>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+      <li>
+        <debugLabel>RDF sperm head coating</debugLabel>
+        <nodeClass>RDF.SpermSystems.PawnRenderNode_SpermHead</nodeClass>
+        <workerClass>RDF.SpermSystems.PawnRenderNodeWorker_Sperm</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <baseLayer>95</baseLayer>
+        <pawnType>HumanlikeOnly</pawnType>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+    </renderNodeProperties>
+    <stages>
+      <li><label>lightly splashed</label><minSeverity>1</minSeverity></li>
+      <li><label>heavily splashed</label><minSeverity>2</minSeverity></li>
+      <li><label>drenched</label><minSeverity>3</minSeverity></li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RDF_FilledBag</defName>
+    <label>RDF sperm balloon</label>
+    <description>A small transparent latex balloon partly filled with opaque sperm. It can be consumed, poured over a pawn, and used as feedstock for RDF sperm equipment.</description>
+    <thingClass>RDF.SpermSystems.Thing_SpermBalloon</thingClass>
+    <graphicData>
+      <texPath>RDFSperm/Items/SpermBalloon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.82,0.42)</drawSize>
+    </graphicData>
+    <stackLimit>25</stackLimit>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <thingCategories><li>Foods</li></thingCategories>
+    <statBases>
+      <MarketValue>3.5</MarketValue>
+      <Mass>0.08</Mass>
+      <Nutrition>0.25</Nutrition>
+    </statBases>
+    <ingestible>
+      <foodType>Processed, Fluid</foodType>
+      <preferability>DesperateOnlyForHumanlikes</preferability>
+      <baseIngestTicks>220</baseIngestTicks>
+      <ingestCommandString>Drink from {0}</ingestCommandString>
+      <ingestReportString>Drinking from {0}.</ingestReportString>
+    </ingestible>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseFilth">
+    <defName>RDF_CreamFilth</defName>
+    <label>sperm residue</label>
+    <description>Spilled sperm from an RDF sperm immersion cycle. Ordinary cleaning removes it.</description>
+    <graphicData>
+      <texPath>RDFSperm/Filth/SpermFilth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+    <filth>
+      <cleaningWorkToReduceThickness>80</cleaningWorkToReduceThickness>
+    </filth>
+  </ThingDef>
+
+  <ThingDef ParentName="FurnitureBase">
+    <defName>RDF_CreamImmersionTube</defName>
+    <label>RDF sperm immersion tube</label>
+    <description>An upright powered glass chamber using RDF sperm balloons as hauled feedstock. The loaded reservoir remains visually empty until a pawn enters; the chamber then fills with sperm in stages. A completed cycle spills sperm onto the floor and leaves the occupant coated.</description>
+    <thingClass>RDF.SpermSystems.Building_SpermImmersionTube</thingClass>
+    <designationCategory>RDF_Furniture</designationCategory>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>RDFSperm/Buildings/SpermTube_Empty</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Transparent</shaderType>
+      <drawSize>(3.10,4.05)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>8</pathCost>
+    <fillPercent>0.18</fillPercent>
+    <tickerType>Normal</tickerType>
+    <costList>
+      <Steel>80</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <MaxHitPoints>260</MaxHitPoints>
+      <WorkToBuild>1400</WorkToBuild>
+      <Beauty>8</Beauty>
+      <Mass>35</Mass>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>50</basePowerConsumption>
+        <shortCircuitInRain>false</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Breakdownable"/>
+      <li Class="CompProperties_Refuelable">
+        <fuelCapacity>8</fuelCapacity>
+        <fuelConsumptionRate>0</fuelConsumptionRate>
+        <fuelFilter>
+          <thingDefs><li>RDF_FilledBag</li></thingDefs>
+        </fuelFilter>
+        <initialFuelPercent>0</initialFuelPercent>
+        <autoRefuelPercent>1</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <canEjectFuel>false</canEjectFuel>
+        <consumeFuelOnlyWhenUsed>false</consumeFuelOnlyWhenUsed>
+      </li>
+    </comps>
+    <researchPrerequisites><li>RDF_RecreationResearch</li></researchPrerequisites>
+  </ThingDef>
+
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RDF_ForcedDrinkMachine</defName>
+    <label>RDF sperm feeding machine</label>
+    <description>A powered RDF feeding and processing machine that uses RDF sperm balloons as hauled feedstock. Adult colony pawns can voluntarily use it as a meal device, while prisoners can still be assigned to the processing cycle. During a cycle, sperm is pumped through the transparent hose to the occupant.</description>
+    <thingClass>RDF.SpermSystems.Building_SpermFeedingMachine</thingClass>
+    <containedPawnsSelectable>true</containedPawnsSelectable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.3</fillPercent>
+    <graphicData>
+      <texPath>RDFSperm/Buildings/SpermFeedMachine_Idle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Transparent</shaderType>
+      <drawSize>(3,2)</drawSize>
+      <shadowData>
+        <volume>(3, 2, 1.9)</volume>
+      </shadowData>
+    </graphicData>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+    <designationCategory>RDF_Furniture</designationCategory>
+    <canOverlapZones>false</canOverlapZones>
+    <size>(3,2)</size>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <costList>
+      <Steel>70</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <MaxHitPoints>240</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <Beauty>5</Beauty>
+      <Mass>30</Mass>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>40</basePowerConsumption>
+        <shortCircuitInRain>false</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Breakdownable"/>
+      <li Class="CompProperties_Refuelable">
+        <fuelCapacity>10</fuelCapacity>
+        <fuelConsumptionRate>0</fuelConsumptionRate>
+        <fuelFilter>
+          <thingDefs><li>RDF_FilledBag</li></thingDefs>
+        </fuelFilter>
+        <initialFuelPercent>0</initialFuelPercent>
+        <autoRefuelPercent>1</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <canEjectFuel>false</canEjectFuel>
+        <consumeFuelOnlyWhenUsed>false</consumeFuelOnlyWhenUsed>
+      </li>
+    </comps>
+    <researchPrerequisites><li>RDF_SecurityResearch</li></researchPrerequisites>
+  </ThingDef>
+
+
+
+  <!-- DBH-like shower particle fallback.
+       If Dubs Bad Hygiene is active, the C# job uses its own WashingEffect instead. -->
+  <EffecterDef>
+    <defName>RDF_CreamShowerWaterEffect</defName>
+    <children>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
+        <scale>0.20~0.55</scale>
+        <ticksBetweenMotes>18</ticksBetweenMotes>
+        <positionLerpFactor>0.55</positionLerpFactor>
+        <positionRadius>0.45</positionRadius>
+        <fleckDef>GroundWaterSplash</fleckDef>
+      </li>
+    </children>
+  </EffecterDef>
+
+  <JobDef>
+    <defName>RDF_PourFilledBag</defName>
+    <driverClass>RDF.SpermSystems.JobDriver_PourSpermBalloon</driverClass>
+    <reportString>pouring an RDF sperm balloon.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>RDF_RinseCreamInRDFShower</defName>
+    <driverClass>RDF.SpermSystems.JobDriver_RinseSpermInRDFShower</driverClass>
+    <reportString>rinsing off RDF sperm coating.</reportString>
+  </JobDef>
+
+
+
+  <JobDef>
+    <defName>RDF_UseFeedingMachineMeal</defName>
+    <driverClass>RDF.SpermSystems.JobDriver_SpermFeedingMachine</driverClass>
+    <reportString>eating from the RDF sperm feeding machine.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>RDF_ForcedDrinkJob</defName>
+    <driverClass>RDF.SpermSystems.JobDriver_SpermFeedingMachine</driverClass>
+    <reportString>undergoing an RDF sperm feeding cycle.</reportString>
+  </JobDef>
+
+
+  <JobDef>
+    <defName>RDF_UseImmersionTube</defName>
+    <driverClass>RDF.SpermSystems.JobDriver_UseImmersionTube</driverClass>
+    <reportString>using the RDF sperm immersion tube.</reportString>
+    <joyKind>RDF_CreamPlay</joyKind>
+  </JobDef>
+
+  <JobDef>
+    <defName>RDF_ForcedImmersionTube</defName>
+    <driverClass>RDF.SpermSystems.JobDriver_UseImmersionTube</driverClass>
+    <reportString>undergoing an RDF sperm immersion cycle.</reportString>
+  </JobDef>
+</Defs>

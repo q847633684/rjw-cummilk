@@ -1,0 +1,7 @@
+RDF Robotics v0.2a8b - Texture Final Cleanup
+
+- Performed a final conservative negative-space cleanup pass on drone pawn textures.
+- Removed detached stray alpha/components and small isolated texture flecks that could appear between legs, tails, and adjacent silhouette gaps.
+- Applied an additional silhouette-bound cleanup pass to the newly added Mk-II/Mk-III Factory, Host/Service, Overseer, and Security textures to trim crop spillover from expansion-sheet extraction.
+- Gameplay/XML/code content unchanged from v0.2a8.
+- Recommend one last ingame visual smoke test on all three directions (south/east/north), especially the new Mk-II/Mk-III series, before project sign-off.

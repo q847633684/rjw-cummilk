@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- v0.4b0g: organic metallic Heart defenders. The races inherit Vanilla
+       Anomaly BaseFleshbeast, keeping Anomaly fleshbeast AI/containment basis. -->
+
+  <ThingDef ParentName="BaseFleshbeast">
+    <defName>RDF_MetallicSlime</defName>
+    <label>metallic slime</label>
+    <description>A fast, unstable blob of metallic living latex grown by a living latex heart. It rushes intruders and attacks with its dense gel body.</description>
+    <uiIconPath>RDF/Anomaly/MetallicHeart/Creatures/MetallicSlime/MetallicSlime_south</uiIconPath>
+    <statBases>
+      <MoveSpeed>5.2</MoveSpeed>
+      <MinimumContainmentStrength>25</MinimumContainmentStrength>
+      <ToxicResistance>1</ToxicResistance>
+      <Flammability>0.10</Flammability>
+      <MeatAmount>0</MeatAmount>
+    </statBases>
+    <race>
+      <body>QuadrupedAnimalWithPaws</body>
+      <baseBodySize>0.65</baseBodySize>
+      <baseHealthScale>0.75</baseHealthScale>
+      <lifeExpectancy>20</lifeExpectancy>
+      <renderTree>Animal</renderTree>
+      <lifeStageAges>
+        <li>
+          <def>EntityFullyFormed</def>
+          <soundWounded>Pawn_Fleshbeast_Fingerspike_Wounded</soundWounded>
+          <soundDeath>Pawn_Fleshbeast_Fingerspike_Death</soundDeath>
+          <soundCall>Pawn_Fleshbeast_Fingerspike_Call</soundCall>
+        </li>
+      </lifeStageAges>
+    </race>
+    <butcherProducts>
+      <RDF_LivingLatex>10</RDF_LivingLatex>
+    </butcherProducts>
+    <tools>
+      <li>
+        <label>gel body</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>5</power>
+        <cooldownTime>1.6</cooldownTime>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+        <soundMeleeHit>Pawn_Fleshbeast_Attack_Blunt</soundMeleeHit>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>RDF_MetallicSlime</defName>
+    <label>metallic slime</label>
+    <race>RDF_MetallicSlime</race>
+    <defaultFactionDef>Entities</defaultFactionDef>
+    <immuneToGameConditionEffects>true</immuneToGameConditionEffects>
+    <preventIdeo>true</preventIdeo>
+    <combatPower>35</combatPower>
+    <canStrip>false</canStrip>
+    
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>RDF/Anomaly/MetallicHeart/Creatures/MetallicSlime/MetallicSlime</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.15</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <ThingDef ParentName="BaseFleshbeast">
+    <defName>RDF_MetallicSpiderSlime</defName>
+    <label>metallic spider slime</label>
+    <description>A larger metallic living-latex defender whose body has flowed into a primitive spider-like form. Thick gel tendrils carry it rapidly across its Heart's bloom.</description>
+    <uiIconPath>RDF/Anomaly/MetallicHeart/Creatures/MetallicSpiderSlime/MetallicSpiderSlime_south</uiIconPath>
+    <statBases>
+      <MoveSpeed>4.5</MoveSpeed>
+      <MinimumContainmentStrength>40</MinimumContainmentStrength>
+      <ArmorRating_Sharp>0.12</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.16</ArmorRating_Blunt>
+      <ToxicResistance>1</ToxicResistance>
+      <Flammability>0.10</Flammability>
+      <MeatAmount>0</MeatAmount>
+    </statBases>
+    <race>
+      <body>QuadrupedAnimalWithPaws</body>
+      <baseBodySize>1.15</baseBodySize>
+      <baseHealthScale>1.25</baseHealthScale>
+      <lifeExpectancy>20</lifeExpectancy>
+      <renderTree>Animal</renderTree>
+      <lifeStageAges>
+        <li>
+          <def>EntityFullyFormed</def>
+          <soundWounded>Pawn_Fleshbeast_Toughspike_Wounded</soundWounded>
+          <soundDeath>Pawn_Fleshbeast_Toughspike_Death</soundDeath>
+          <soundCall>Pawn_Fleshbeast_Toughspike_Call</soundCall>
+        </li>
+      </lifeStageAges>
+    </race>
+    <butcherProducts>
+      <RDF_LivingLatex>25</RDF_LivingLatex>
+    </butcherProducts>
+    <tools>
+      <li>
+        <label>slime tendril</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>8</power>
+        <cooldownTime>1.9</cooldownTime>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+        <soundMeleeHit>Pawn_Fleshbeast_Attack_Blunt</soundMeleeHit>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>RDF_MetallicSpiderSlime</defName>
+    <label>metallic spider slime</label>
+    <race>RDF_MetallicSpiderSlime</race>
+    <defaultFactionDef>Entities</defaultFactionDef>
+    <immuneToGameConditionEffects>true</immuneToGameConditionEffects>
+    <preventIdeo>true</preventIdeo>
+    <combatPower>70</combatPower>
+    <canStrip>false</canStrip>
+    
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>RDF/Anomaly/MetallicHeart/Creatures/MetallicSpiderSlime/MetallicSpiderSlime</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.45</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+
+
+  <!-- v0.4b0g: final low-health Heart defender. One-time Heart threshold spawn is handled by CompMetallicHeartDefense. -->
+  <ThingDef ParentName="BaseFleshbeast">
+    <defName>RDF_MetallicSlimeArachne</defName>
+    <label>metallic slime arachne</label>
+    <description>A massive metallic living-latex defender formed when a living latex heart is close to destruction. A humanoid upper mass rises from a broad spider-like lower body of heavy gel tendrils.</description>
+    <uiIconPath>RDF/Anomaly/MetallicHeart/Creatures/MetallicSlimeArachne/MetallicSlimeArachne_south</uiIconPath>
+    <statBases>
+      <MoveSpeed>3.2</MoveSpeed>
+      <MinimumContainmentStrength>90</MinimumContainmentStrength>
+      <ArmorRating_Sharp>0.34</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.40</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.18</ArmorRating_Heat>
+      <ToxicResistance>1</ToxicResistance>
+      <Flammability>0.05</Flammability>
+      <MeatAmount>0</MeatAmount>
+    </statBases>
+    <race>
+      <body>QuadrupedAnimalWithPaws</body>
+      <baseBodySize>2.20</baseBodySize>
+      <baseHealthScale>2.40</baseHealthScale>
+      <lifeExpectancy>30</lifeExpectancy>
+      <renderTree>Animal</renderTree>
+      <lifeStageAges>
+        <li>
+          <def>EntityFullyFormed</def>
+          <soundWounded>Pawn_Fleshbeast_Toughspike_Wounded</soundWounded>
+          <soundDeath>Pawn_Fleshbeast_Toughspike_Death</soundDeath>
+          <soundCall>Pawn_Fleshbeast_Toughspike_Call</soundCall>
+        </li>
+      </lifeStageAges>
+    </race>
+    <butcherProducts>
+      <RDF_LivingLatex>60</RDF_LivingLatex>
+    </butcherProducts>
+    <tools>
+      <li>
+        <label>heavy slime limb</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>14</power>
+        <cooldownTime>2.2</cooldownTime>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+        <soundMeleeHit>Pawn_Fleshbeast_Attack_Blunt</soundMeleeHit>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>RDF_MetallicSlimeArachne</defName>
+    <label>metallic slime arachne</label>
+    <race>RDF_MetallicSlimeArachne</race>
+    <defaultFactionDef>Entities</defaultFactionDef>
+    <immuneToGameConditionEffects>true</immuneToGameConditionEffects>
+    <preventIdeo>true</preventIdeo>
+    <combatPower>180</combatPower>
+    <canStrip>false</canStrip>
+    
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>RDF/Anomaly/MetallicHeart/Creatures/MetallicSlimeArachne/MetallicSlimeArachne</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>2.25</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- Organic coating node. Mechanically this reuses RimWorld's proven unmanned
+       Building_TurretGun + BaseWeaponTurret path; it has no power/fuel/breakdown comps. -->
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>RDF_Gun_MetallicCoatingNode</defName>
+    <label>metallic coating node</label>
+    <description>The firing organ of a metallic living-latex coating node.</description>
+    <graphicData>
+      <texPath>RDF/Anomaly/MetallicHeart/CoatingNode/CoatingNode_Top</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.45</drawSize>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.82</AccuracyTouch>
+      <AccuracyShort>0.78</AccuracyShort>
+      <AccuracyMedium>0.65</AccuracyMedium>
+      <AccuracyLong>0.42</AccuracyLong>
+      <RangedWeapon_Cooldown>7</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>1</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>RDF_MetallicCoatingProjectile</defaultProjectile>
+        <warmupTime>1.4</warmupTime>
+        <range>21</range>
+        <minRange>1</minRange>
+        <ticksBetweenBurstShots>12</ticksBetweenBurstShots>
+        <burstShotCount>1</burstShotCount>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RDF_MetallicCoatingNode</defName>
+    <label>metallic coating node</label>
+    <description>An organic silver-gold firing node grown by a living latex heart. It launches globules of metallic living latex rather than conventional ammunition.</description>
+    <thingClass>Building_TurretGun</thingClass>
+    <category>Building</category>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <tickerType>Normal</tickerType>
+    <graphicData>
+      <texPath>RDF/Anomaly/MetallicHeart/CoatingNode/CoatingNode_Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(1.55,1.55)</drawSize>
+    </graphicData>
+    <uiIconPath>RDF/Anomaly/MetallicHeart/CoatingNode/CoatingNode_Base</uiIconPath>
+    <size>(1,1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>25</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <stealable>false</stealable>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <soundImpactDefault>Fleshmass_Damaged</soundImpactDefault>
+    <statBases>
+      <MaxHitPoints>110</MaxHitPoints>
+      <Flammability>0.10</Flammability>
+      <Beauty>-3</Beauty>
+      <ShootingAccuracyTurret>0.96</ShootingAccuracyTurret>
+    </statBases>
+    <building>
+      <isInert>false</isInert>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <quickTargetable>true</quickTargetable>
+      <isTargetable>true</isTargetable>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>RDF_Gun_MetallicCoatingNode</turretGunDef>
+      <turretBurstCooldownTime>8</turretBurstCooldownTime>
+      <turretTopDrawSize>1.45</turretTopDrawSize>
+      <destroyEffecter>FleshmassDestroyed</destroyEffecter>
+    </building>
+  </ThingDef>
+
+</Defs>

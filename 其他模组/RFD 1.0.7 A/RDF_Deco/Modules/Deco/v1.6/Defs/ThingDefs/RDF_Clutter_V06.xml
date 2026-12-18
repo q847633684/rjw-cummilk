@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <ThingDef ParentName="RDF_TabletopBase">
+    <defName>RDF_LiquidLatexBottleBlack</defName>
+    <label>black RDF liquid-latex bottle (tabletop)</label>
+    <description>A black RDF-branded liquid-latex bottle for tables, counters, and bedside clutter.</description>
+    <graphicData>
+      <texPath>RDF/Deco/ClutterV06/RDF_LiquidLatexBottle_Black</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.58,0.58)</drawSize>
+      <drawOffset>(0,0,0.24)</drawOffset>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>15</MaxHitPoints>
+      <Beauty>5</Beauty>
+      <WorkToBuild>55</WorkToBuild>
+      <Flammability>0.3</Flammability>
+      <Mass>0.4</Mass>
+    </statBases>
+    <rotatable>false</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_TabletopBase">
+    <defName>RDF_LiquidLatexBottleWhite</defName>
+    <label>white RDF liquid-latex bottle (tabletop)</label>
+    <description>A white RDF-branded liquid-latex bottle for tables, counters, and bedside clutter.</description>
+    <graphicData>
+      <texPath>RDF/Deco/ClutterV06/RDF_LiquidLatexBottle_White</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.58,0.58)</drawSize>
+      <drawOffset>(0,0,0.24)</drawOffset>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>15</MaxHitPoints>
+      <Beauty>5</Beauty>
+      <WorkToBuild>55</WorkToBuild>
+      <Flammability>0.3</Flammability>
+      <Mass>0.4</Mass>
+    </statBases>
+    <rotatable>false</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_TabletopBase">
+    <defName>RDF_LiquidLatexBottlePink</defName>
+    <label>pink RDF liquid-latex bottle (tabletop)</label>
+    <description>A pink RDF-branded liquid-latex bottle for tables, counters, and bedside clutter.</description>
+    <graphicData>
+      <texPath>RDF/Deco/ClutterV06/RDF_LiquidLatexBottle_Pink</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.58,0.58)</drawSize>
+      <drawOffset>(0,0,0.24)</drawOffset>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>15</MaxHitPoints>
+      <Beauty>6</Beauty>
+      <WorkToBuild>55</WorkToBuild>
+      <Flammability>0.3</Flammability>
+      <Mass>0.4</Mass>
+    </statBases>
+    <rotatable>false</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_TabletopBase">
+    <defName>RDF_LubeBottle</defName>
+    <label>RDF maintenance bottle (tabletop)</label>
+    <description>A compact RDF-branded maintenance bottle for factory or personal clutter.</description>
+    <graphicData>
+      <texPath>RDF/Deco/ClutterV06/RDF_LubeBottle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.58,0.58)</drawSize>
+      <drawOffset>(0,0,0.24)</drawOffset>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>15</MaxHitPoints>
+      <Beauty>5</Beauty>
+      <WorkToBuild>55</WorkToBuild>
+      <Flammability>0.3</Flammability>
+      <Mass>0.4</Mass>
+    </statBases>
+    <rotatable>false</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_TabletopBase">
+    <defName>RDF_LatexBottleClusterDecor</defName>
+    <label>RDF bottle cluster (tabletop)</label>
+    <description>A cluster of RDF liquid-latex bottles in multiple factory colors.</description>
+    <graphicData>
+      <texPath>RDF/Deco/ClutterV06/RDF_LatexBottleCluster</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.58,0.58)</drawSize>
+      <drawOffset>(0,0,0.24)</drawOffset>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>15</MaxHitPoints>
+      <Beauty>7</Beauty>
+      <WorkToBuild>55</WorkToBuild>
+      <Flammability>0.3</Flammability>
+      <Mass>0.4</Mass>
+    </statBases>
+    <rotatable>false</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_TabletopBase">
+    <defName>RDF_QCSampleTray</defName>
+    <label>RDF QC sample tray (tabletop)</label>
+    <description>A small factory tray holding color-coded quality-control samples.</description>
+    <graphicData>
+      <texPath>RDF/Deco/ClutterV06/RDF_QCSampleTray</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.58,0.58)</drawSize>
+      <drawOffset>(0,0,0.24)</drawOffset>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>15</MaxHitPoints>
+      <Beauty>8</Beauty>
+      <WorkToBuild>55</WorkToBuild>
+      <Flammability>0.3</Flammability>
+      <Mass>0.4</Mass>
+    </statBases>
+    <rotatable>false</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_TabletopBase">
+    <defName>RDF_ProductBox</defName>
+    <label>RDF product box (tabletop)</label>
+    <description>A single compact RDF product box for display shelves, desks, and counters.</description>
+    <graphicData>
+      <texPath>RDF/Deco/ClutterV06/RDF_ProductBox</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.58,0.58)</drawSize>
+      <drawOffset>(0,0,0.24)</drawOffset>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>15</MaxHitPoints>
+      <Beauty>5</Beauty>
+      <WorkToBuild>55</WorkToBuild>
+      <Flammability>0.3</Flammability>
+      <Mass>0.4</Mass>
+    </statBases>
+    <rotatable>false</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_TabletopBase">
+    <defName>RDF_ProductBoxesStack</defName>
+    <label>stacked RDF product boxes (tabletop)</label>
+    <description>A small stack of RDF-branded product boxes.</description>
+    <graphicData>
+      <texPath>RDF/Deco/ClutterV06/RDF_ProductBoxesStack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.58,0.58)</drawSize>
+      <drawOffset>(0,0,0.24)</drawOffset>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>15</MaxHitPoints>
+      <Beauty>7</Beauty>
+      <WorkToBuild>55</WorkToBuild>
+      <Flammability>0.3</Flammability>
+      <Mass>0.4</Mass>
+    </statBases>
+    <rotatable>false</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_TabletopBase">
+    <defName>RDF_SampleDisplayTray</defName>
+    <label>RDF sample display tray (tabletop)</label>
+    <description>A shallow presentation tray with several tiny color-coded RDF samples.</description>
+    <graphicData>
+      <texPath>RDF/Deco/ClutterV06/RDF_SampleDisplayTray</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.58,0.58)</drawSize>
+      <drawOffset>(0,0,0.24)</drawOffset>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>15</MaxHitPoints>
+      <Beauty>8</Beauty>
+      <WorkToBuild>55</WorkToBuild>
+      <Flammability>0.3</Flammability>
+      <Mass>0.4</Mass>
+    </statBases>
+    <rotatable>false</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_TabletopBase">
+    <defName>RDF_SealedPackage</defName>
+    <label>sealed RDF package (tabletop)</label>
+    <description>A sealed transparent RDF product package intended for showroom or factory display.</description>
+    <graphicData>
+      <texPath>RDF/Deco/ClutterV06/RDF_SealedPackage</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.58,0.58)</drawSize>
+      <drawOffset>(0,0,0.24)</drawOffset>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>15</MaxHitPoints>
+      <Beauty>7</Beauty>
+      <WorkToBuild>55</WorkToBuild>
+      <Flammability>0.3</Flammability>
+      <Mass>0.4</Mass>
+    </statBases>
+    <rotatable>false</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_TabletopBase">
+    <defName>RDF_DollFigurine</defName>
+    <label>RDF doll figurine (tabletop)</label>
+    <description>A tiny stylized RDF mascot figurine on a display base.</description>
+    <graphicData>
+      <texPath>RDF/Deco/ClutterV06/RDF_DollFigurine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.70,0.70)</drawSize>
+      <drawOffset>(0,0,0.24)</drawOffset>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>15</MaxHitPoints>
+      <Beauty>10</Beauty>
+      <WorkToBuild>55</WorkToBuild>
+      <Flammability>0.3</Flammability>
+      <Mass>0.4</Mass>
+    </statBases>
+    <rotatable>false</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="RDF_TabletopBase">
+    <defName>RDF_MaskCollarDisplay</defName>
+    <label>RDF mask and collar display (tabletop)</label>
+    <description>A compact mannequin-head display presenting an RDF mask and collar.</description>
+    <graphicData>
+      <texPath>RDF/Deco/ClutterV06/RDF_MaskCollarDisplay</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.58,0.58)</drawSize>
+      <drawOffset>(0,0,0.24)</drawOffset>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>15</MaxHitPoints>
+      <Beauty>12</Beauty>
+      <WorkToBuild>55</WorkToBuild>
+      <Flammability>0.3</Flammability>
+      <Mass>0.4</Mass>
+    </statBases>
+    <rotatable>false</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+  </ThingDef>
+</Defs>

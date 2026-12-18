@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RDF_FinishingAltar</defName><label>RDF finishing altar</label><description>A glossy black-and-pink RDF altar built as a formal finishing station and ritual focus. Its lit center emblem frames the dedication subject as a completed piece of factory work.</description>
+    <category>Building</category><thingClass>Building</thingClass><altitudeLayer>Building</altitudeLayer><size>(3,2)</size><passability>PassThroughOnly</passability><pathCost>45</pathCost><fillPercent>0.55</fillPercent><rotatable>false</rotatable><terrainAffordanceNeeded>Medium</terrainAffordanceNeeded><designationCategory>Ideology</designationCategory><thingCategories><li>BuildingsFurniture</li></thingCategories><minifiedDef>MinifiedThing</minifiedDef><constructionSkillPrerequisite>6</constructionSkillPrerequisite><ideoBuildingNamerBase>NamerAltar</ideoBuildingNamerBase>
+    <costList><Latex>120</Latex><Steel>80</Steel></costList><statBases><MaxHitPoints>420</MaxHitPoints><WorkToBuild>10500</WorkToBuild><Mass>110</Mass><Flammability>0.08</Flammability><Beauty>24</Beauty><MarketValue>2200</MarketValue></statBases>
+    <graphicData><texPath>RDF/Ideology/Buildings/FinishingAltar</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>CutoutComplex</shaderType><drawSize>(3,2)</drawSize></graphicData>
+    <building><buildingSizeCategory>Medium</buildingSizeCategory><buildingTags><li>RitualFocus</li></buildingTags></building><ritualFocus><spectateDistance>2~4</spectateDistance><allowedSpectateSides>Up</allowedSpectateSides></ritualFocus><placeWorkers><li>PlaceWorker_RitualFocus</li></placeWorkers><drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected><comps><li><compClass>CompQuality</compClass></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RDF_RitualChair</defName><label>RDF ritual chair</label><description>A compact black latex ritual chair with pink piping, a heart-paw crest, and a cat-ear back. It is comfortable enough for everyday use and tagged as ritual seating.</description>
+    <category>Building</category><thingClass>Building</thingClass><altitudeLayer>Building</altitudeLayer><passability>PassThroughOnly</passability><pathCost>20</pathCost><fillPercent>0.35</fillPercent><rotatable>true</rotatable><terrainAffordanceNeeded>Light</terrainAffordanceNeeded><designationCategory>Furniture</designationCategory><thingCategories><li>BuildingsFurniture</li></thingCategories><minifiedDef>MinifiedThing</minifiedDef><constructionSkillPrerequisite>3</constructionSkillPrerequisite>
+    <costList><Latex>35</Latex><Steel>10</Steel></costList><statBases><MaxHitPoints>180</MaxHitPoints><WorkToBuild>2200</WorkToBuild><Mass>12</Mass><Flammability>0.12</Flammability><Beauty>7</Beauty><Comfort>0.88</Comfort><MarketValue>420</MarketValue></statBases>
+    <graphicData><texPath>RDF/Ideology/Buildings/RitualChair</texPath><graphicClass>Graphic_Multi</graphicClass><shaderType>CutoutComplex</shaderType><drawSize>(1.08,1.08)</drawSize></graphicData><building><isSittable>true</isSittable><buildingTags><li>RitualSeat</li></buildingTags></building><comps><li><compClass>CompQuality</compClass></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RDF_RitualBench</defName><label>RDF ritual bench</label><description>A two-person ceremonial bench upholstered in glossy black rubber with neon-pink restraints-as-decoration and a central RDF paw-heart badge.</description>
+    <category>Building</category><thingClass>Building</thingClass><altitudeLayer>Building</altitudeLayer><size>(2,1)</size><passability>PassThroughOnly</passability><pathCost>25</pathCost><fillPercent>0.38</fillPercent><rotatable>true</rotatable><terrainAffordanceNeeded>Light</terrainAffordanceNeeded><designationCategory>Furniture</designationCategory><thingCategories><li>BuildingsFurniture</li></thingCategories><minifiedDef>MinifiedThing</minifiedDef><constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <costList><Latex>65</Latex><Steel>25</Steel></costList><statBases><MaxHitPoints>240</MaxHitPoints><WorkToBuild>4000</WorkToBuild><Mass>28</Mass><Flammability>0.12</Flammability><Beauty>10</Beauty><Comfort>0.86</Comfort><MarketValue>760</MarketValue></statBases>
+    <graphicData><texPath>RDF/Ideology/Buildings/RitualBench</texPath><graphicClass>Graphic_Multi</graphicClass><shaderType>CutoutComplex</shaderType><drawSize>(2.05,1.08)</drawSize></graphicData><building><isSittable>true</isSittable><buildingTags><li>RitualSeat</li></buildingTags></building><comps><li><compClass>CompQuality</compClass></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RDF_KneelingCushion</defName><label>RDF kneeling cushion</label><description>A low, soft ritual cushion with a black latex top and pink paw-heart seal. It functions as ritual seating without blocking movement.</description>
+    <category>Building</category><thingClass>Building</thingClass><altitudeLayer>Building</altitudeLayer><passability>PassThroughOnly</passability><pathCost>10</pathCost><fillPercent>0.18</fillPercent><rotatable>false</rotatable><terrainAffordanceNeeded>Light</terrainAffordanceNeeded><designationCategory>Furniture</designationCategory><thingCategories><li>BuildingsFurniture</li></thingCategories><minifiedDef>MinifiedThing</minifiedDef><constructionSkillPrerequisite>2</constructionSkillPrerequisite>
+    <costList><Latex>20</Latex></costList><statBases><MaxHitPoints>120</MaxHitPoints><WorkToBuild>900</WorkToBuild><Mass>4</Mass><Flammability>0.15</Flammability><Beauty>4</Beauty><Comfort>0.80</Comfort><MarketValue>180</MarketValue></statBases>
+    <graphicData><texPath>RDF/Ideology/Buildings/KneelingCushion</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>CutoutComplex</shaderType><drawSize>(0.92,0.92)</drawSize></graphicData><building><isSittable>true</isSittable><buildingTags><li>RitualSeat</li></buildingTags></building><comps><li><compClass>CompQuality</compClass></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RDF_DollStatue</defName><label>seamless doll statue</label><description>A stylized featureless RDF doll in glossy black synthetic material, mounted on a pink-lit plinth. It depicts the colony's ideal of deliberate, seamless presentation.</description>
+    <category>Building</category><thingClass>Building</thingClass><altitudeLayer>Building</altitudeLayer><passability>PassThroughOnly</passability><pathCost>25</pathCost><fillPercent>0.45</fillPercent><rotatable>false</rotatable><terrainAffordanceNeeded>Light</terrainAffordanceNeeded><designationCategory>Furniture</designationCategory><thingCategories><li>BuildingsFurniture</li></thingCategories><minifiedDef>MinifiedThing</minifiedDef><constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <costList><Latex>70</Latex><Steel>30</Steel></costList><statBases><MaxHitPoints>220</MaxHitPoints><WorkToBuild>5000</WorkToBuild><Mass>32</Mass><Flammability>0.08</Flammability><Beauty>14</Beauty><MarketValue>900</MarketValue></statBases>
+    <graphicData><texPath>RDF/Ideology/Buildings/DollStatue</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>CutoutComplex</shaderType><drawSize>(1.25,1.55)</drawSize></graphicData><comps><li><compClass>CompQuality</compClass></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RDF_PawTotem</defName><label>RDF paw totem</label><description>A compact ritual totem carrying the RDF paw-heart mark in luminous pink over a black industrial pedestal.</description>
+    <category>Building</category><thingClass>Building</thingClass><altitudeLayer>Building</altitudeLayer><passability>PassThroughOnly</passability><pathCost>20</pathCost><fillPercent>0.35</fillPercent><rotatable>false</rotatable><terrainAffordanceNeeded>Light</terrainAffordanceNeeded><designationCategory>Ideology</designationCategory><thingCategories><li>BuildingsFurniture</li></thingCategories><minifiedDef>MinifiedThing</minifiedDef><constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <costList><Latex>45</Latex><Steel>35</Steel></costList><statBases><MaxHitPoints>240</MaxHitPoints><WorkToBuild>3600</WorkToBuild><Mass>26</Mass><Flammability>0.06</Flammability><Beauty>11</Beauty><MarketValue>720</MarketValue></statBases>
+    <graphicData><texPath>RDF/Ideology/Buildings/PawTotem</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>CutoutComplex</shaderType><drawSize>(1.10,1.35)</drawSize></graphicData><comps><li><compClass>CompQuality</compClass></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RDF_FactoryMonument</defName><label>RDF factory monument</label><description>A broad black plinth carrying a bright RDF factory mark. It is less a religious idol than a monument to refinement, process, and repeatable manufactured perfection.</description>
+    <category>Building</category><thingClass>Building</thingClass><altitudeLayer>Building</altitudeLayer><size>(2,2)</size><passability>PassThroughOnly</passability><pathCost>30</pathCost><fillPercent>0.48</fillPercent><rotatable>false</rotatable><terrainAffordanceNeeded>Medium</terrainAffordanceNeeded><designationCategory>Ideology</designationCategory><thingCategories><li>BuildingsFurniture</li></thingCategories><minifiedDef>MinifiedThing</minifiedDef><constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <costList><Latex>110</Latex><Steel>75</Steel></costList><statBases><MaxHitPoints>360</MaxHitPoints><WorkToBuild>7200</WorkToBuild><Mass>90</Mass><Flammability>0.05</Flammability><Beauty>20</Beauty><MarketValue>1600</MarketValue></statBases>
+    <graphicData><texPath>RDF/Ideology/Buildings/FactoryMonument</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>CutoutComplex</shaderType><drawSize>(2.0,2.0)</drawSize></graphicData><comps><li><compClass>CompQuality</compClass></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RDF_FactoryIdeogram</defName><label>RDF factory ideogram</label><description>The paw-heart and RDF mark laid into the floor as a glossy black-and-pink ritual focus.</description>
+    <category>Building</category><thingClass>Building</thingClass><altitudeLayer>FloorCoverings</altitudeLayer><size>(3,2)</size><passability>Standable</passability><pathCost>0</pathCost><fillPercent>0</fillPercent><rotatable>false</rotatable><terrainAffordanceNeeded>Light</terrainAffordanceNeeded><designationCategory>Ideology</designationCategory><constructionSkillPrerequisite>3</constructionSkillPrerequisite><ideoBuildingNamerBase>NamerAltar</ideoBuildingNamerBase>
+    <costList><Latex>55</Latex><Steel>20</Steel></costList><statBases><MaxHitPoints>100</MaxHitPoints><WorkToBuild>4000</WorkToBuild><Mass>18</Mass><Flammability>0</Flammability><Beauty>12</Beauty><MarketValue>640</MarketValue></statBases>
+    <graphicData><texPath>RDF/Ideology/Buildings/FactoryIdeogram</texPath><graphicClass>Graphic_Single</graphicClass><shaderType>CutoutComplex</shaderType><drawSize>(3,2)</drawSize></graphicData>
+    <building><isEdifice>false</isEdifice><buildingTags><li>RitualFocus</li></buildingTags></building><ritualFocus><spectateDistance>2~4</spectateDistance></ritualFocus><placeWorkers><li>PlaceWorker_RitualFocus</li></placeWorkers><drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+  </ThingDef>
+</Defs>

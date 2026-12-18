@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- These behave like Colonists' Deco's autonomous decoration activities. -->
+  <JoyGiverDef>
+    <defName>RDF_DecorateTableSurface</defName>
+    <giverClass>RubberDollFactory.Deco.JoyGiver_DecorateTableSurface</giverClass>
+    <baseChance>1.25</baseChance>
+    <joyKind>Deco_Decorating</joyKind>
+    <jobDef>RDF_DecorateTableSurface</jobDef>
+    <requiredCapacities><li>Sight</li><li>Manipulation</li></requiredCapacities>
+  </JoyGiverDef>
+  <JoyGiverDef>
+    <defName>RDF_DecorateChairSurface</defName>
+    <giverClass>RubberDollFactory.Deco.JoyGiver_DecorateChairSurface</giverClass>
+    <baseChance>0.65</baseChance>
+    <joyKind>Deco_Decorating</joyKind>
+    <jobDef>RDF_DecorateChairSurface</jobDef>
+    <requiredCapacities><li>Sight</li><li>Manipulation</li></requiredCapacities>
+  </JoyGiverDef>
+  <JoyGiverDef>
+    <defName>RDF_DecorateWallSurface</defName>
+    <giverClass>RubberDollFactory.Deco.JoyGiver_DecorateWallSurface</giverClass>
+    <baseChance>0.45</baseChance>
+    <joyKind>Deco_Decorating</joyKind>
+    <jobDef>RDF_DecorateWallSurface</jobDef>
+    <requiredCapacities><li>Sight</li><li>Manipulation</li></requiredCapacities>
+  </JoyGiverDef>
+  <JoyGiverDef>
+    <defName>RDF_DecorateCarpet</defName>
+    <giverClass>RubberDollFactory.Deco.JoyGiver_DecorateCarpet</giverClass>
+    <baseChance>0.35</baseChance>
+    <joyKind>Deco_Decorating</joyKind>
+    <jobDef>RDF_DecorateCarpet</jobDef>
+    <requiredCapacities><li>Sight</li><li>Manipulation</li></requiredCapacities>
+  </JoyGiverDef>
+</Defs>

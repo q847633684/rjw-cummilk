@@ -1,0 +1,251 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <HediffDef>
+    <defName>LL_LatexOralIntegration</defName>
+    <label>oral-throat latex symbiosis</label>
+    <description>Living Latex is progressively integrating with the mouth and throat. Early foreign pressure gradually becomes stable symbiotic support while preserving the pawn's existing anatomy.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <scenarioCanAdd>true</scenarioCanAdd>
+    <maxSeverity>1.0</maxSeverity>
+    <stages>
+      <li>
+        <label>foreign contact</label>
+        <minSeverity>0</minSeverity>
+        <statFactors>
+          <EatingSpeed>0.90</EatingSpeed>
+          <SexSatisfaction>0.95</SexSatisfaction>
+        </statFactors>
+      </li>
+      <li>
+        <label>deepening bond</label>
+        <minSeverity>0.2</minSeverity>
+        <statFactors>
+          <EatingSpeed>0.85</EatingSpeed>
+          <SocialImpact>0.95</SocialImpact>
+          <SexSatisfaction>0.90</SexSatisfaction>
+        </statFactors>
+      </li>
+      <li>
+        <label>adaptive acceptance</label>
+        <minSeverity>0.4</minSeverity>
+        <statFactors>
+          <EatingSpeed>0.97</EatingSpeed>
+          <SexSatisfaction>1.00</SexSatisfaction>
+        </statFactors>
+      </li>
+      <li>
+        <label>symbiotic support</label>
+        <minSeverity>0.6</minSeverity>
+        <statFactors>
+          <SocialImpact>1.03</SocialImpact>
+          <SexSatisfaction>1.05</SexSatisfaction>
+        </statFactors>
+      </li>
+      <li>
+        <label>complete oral-throat symbiosis</label>
+        <minSeverity>1</minSeverity>
+        <statFactors>
+          <SocialImpact>1.05</SocialImpact>
+          <SexSatisfaction>1.10</SexSatisfaction>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>LL_LatexAnalIntegration</defName>
+    <label>colonic latex symbiosis</label>
+    <description>Living Latex is progressively integrating through the rear passage and along the colon. Early internal pressure gradually becomes stable symbiotic support while preserving the pawn's existing anatomy.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <scenarioCanAdd>true</scenarioCanAdd>
+    <maxSeverity>1.0</maxSeverity>
+    <stages>
+      <li>
+        <label>internal contact</label>
+        <minSeverity>0</minSeverity>
+        <statFactors>
+          <MoveSpeed>0.98</MoveSpeed>
+          <SexSatisfaction>0.85</SexSatisfaction>
+        </statFactors>
+      </li>
+      <li>
+        <label>deepening bond</label>
+        <minSeverity>0.2</minSeverity>
+        <statFactors>
+          <MoveSpeed>0.97</MoveSpeed>
+          <SexSatisfaction>0.80</SexSatisfaction>
+        </statFactors>
+      </li>
+      <li>
+        <label>adaptive stability</label>
+        <minSeverity>0.4</minSeverity>
+        <statFactors>
+          <MoveSpeed>0.99</MoveSpeed>
+          <SexSatisfaction>0.95</SexSatisfaction>
+        </statFactors>
+      </li>
+      <li>
+        <label>symbiotic support</label>
+        <minSeverity>0.6</minSeverity>
+        <statFactors>
+          <SexSatisfaction>1.05</SexSatisfaction>
+        </statFactors>
+      </li>
+      <li>
+        <label>complete colonic symbiosis</label>
+        <minSeverity>1</minSeverity>
+        <statFactors>
+          <SexSatisfaction>1.10</SexSatisfaction>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>LL_LatexVaginalIntegration</defName>
+    <label>vaginal latex symbiosis</label>
+    <description>Living Latex is progressively integrating with the vaginal tissues. Initial foreign pressure gradually becomes accepted symbiotic support without replacing or changing the pawn's existing anatomy type.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <scenarioCanAdd>true</scenarioCanAdd>
+    <maxSeverity>1.0</maxSeverity>
+    <stages>
+      <li>
+        <label>initial contact</label>
+        <minSeverity>0</minSeverity>
+        <statFactors>
+          <SexFrequency>1.10</SexFrequency>
+          <SexSatisfaction>0.80</SexSatisfaction>
+        </statFactors>
+      </li>
+      <li>
+        <label>deepening bond</label>
+        <minSeverity>0.2</minSeverity>
+        <statFactors>
+          <SexFrequency>1.15</SexFrequency>
+          <SexSatisfaction>0.85</SexSatisfaction>
+        </statFactors>
+      </li>
+      <li>
+        <label>adaptive acceptance</label>
+        <minSeverity>0.4</minSeverity>
+        <statFactors>
+          <SexFrequency>1.05</SexFrequency>
+          <SexSatisfaction>1.00</SexSatisfaction>
+        </statFactors>
+      </li>
+      <li>
+        <label>symbiotic comfort</label>
+        <minSeverity>0.6</minSeverity>
+        <statFactors>
+          <SexFrequency>1.00</SexFrequency>
+          <SexSatisfaction>1.10</SexSatisfaction>
+        </statFactors>
+      </li>
+      <li>
+        <label>complete vaginal symbiosis</label>
+        <minSeverity>1</minSeverity>
+        <statFactors>
+          <SexFrequency>1.00</SexFrequency>
+          <SexSatisfaction>1.20</SexSatisfaction>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>LL_LatexPenileIntegration</defName>
+    <label>penile latex symbiosis</label>
+    <description>Living Latex is progressively integrating with the penis and its surrounding structures. Initial foreign pressure gradually becomes accepted symbiotic support while preserving the pawn's existing RJW anatomy type.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <scenarioCanAdd>true</scenarioCanAdd>
+    <maxSeverity>1.0</maxSeverity>
+    <stages>
+      <li>
+        <label>initial contact</label>
+        <minSeverity>0</minSeverity>
+        <statFactors>
+          <SexFrequency>1.10</SexFrequency>
+          <SexSatisfaction>0.80</SexSatisfaction>
+        </statFactors>
+      </li>
+      <li>
+        <label>deepening bond</label>
+        <minSeverity>0.2</minSeverity>
+        <statFactors>
+          <SexFrequency>1.15</SexFrequency>
+          <SexSatisfaction>0.85</SexSatisfaction>
+        </statFactors>
+      </li>
+      <li>
+        <label>adaptive acceptance</label>
+        <minSeverity>0.4</minSeverity>
+        <statFactors>
+          <SexFrequency>1.05</SexFrequency>
+          <SexSatisfaction>1.00</SexSatisfaction>
+        </statFactors>
+      </li>
+      <li>
+        <label>symbiotic support</label>
+        <minSeverity>0.6</minSeverity>
+        <statFactors>
+          <SexFrequency>1.00</SexFrequency>
+          <SexSatisfaction>1.10</SexSatisfaction>
+        </statFactors>
+      </li>
+      <li>
+        <label>complete penile symbiosis</label>
+        <minSeverity>1</minSeverity>
+        <statFactors>
+          <SexFrequency>1.00</SexFrequency>
+          <SexSatisfaction>1.20</SexSatisfaction>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>LL_LivingLatexSeparation</defName>
+    <label>separated from living latex</label>
+    <description>The pawn has remained without a compatible Living Latex catsuit beyond the grace period. The effect becomes more severe the longer the separation lasts.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <scenarioCanAdd>true</scenarioCanAdd>
+    <maxSeverity>1.0</maxSeverity>
+    <stages>
+      <li>
+        <label>temporarily uncovered</label>
+        <minSeverity>0</minSeverity>
+        <statFactors>
+          <MoveSpeed>0.97</MoveSpeed>
+          <WorkSpeedGlobal>0.97</WorkSpeedGlobal>
+        </statFactors>
+        <statOffsets>
+          <ComfyTemperatureMin>2</ComfyTemperatureMin>
+          <ComfyTemperatureMax>-2</ComfyTemperatureMax>
+        </statOffsets>
+        <painFactor>1.05</painFactor>
+      </li>
+      <li>
+        <label>missing the pressure</label>
+        <minSeverity>0.33</minSeverity>
+        <statFactors>
+          <MoveSpeed>0.93</MoveSpeed>
+          <WorkSpeedGlobal>0.95</WorkSpeedGlobal>
+        </statFactors>
+        <statOffsets>
+          <ComfyTemperatureMin>4</ComfyTemperatureMin>
+          <ComfyTemperatureMax>-4</ComfyTemperatureMax>
+        </statOffsets>
+        <painFactor>1.10</painFactor>
+      </li>
+      <li>
+        <label>exposed second skin</label>
+        <minSeverity>0.66</minSeverity>
+        <statFactors>
+          <MoveSpeed>0.88</MoveSpeed>
+          <WorkSpeedGlobal>0.90</WorkSpeedGlobal>
+        </statFactors>
+        <statOffsets>
+          <ComfyTemperatureMin>7</ComfyTemperatureMin>
+          <ComfyTemperatureMax>-7</ComfyTemperatureMax>
+        </statOffsets>
+        <painFactor>1.18</painFactor>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

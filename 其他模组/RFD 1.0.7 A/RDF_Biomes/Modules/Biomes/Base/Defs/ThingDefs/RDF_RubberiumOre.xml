@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="RockBase">
+    <defName>RDF_MineableRubberium_Black</defName>
+    <label>Rubberium vein (black crystallized rubber)</label>
+    <description>Rubberium crystals embedded in black crystallized rubber.</description>
+    <graphicData>
+      <texPath>Things/Building/Linked/RubberiumOre/RDF_Rubberium_Black_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+    </graphicData>
+    <statBases><MaxHitPoints>650</MaxHitPoints></statBases>
+    <building>
+      <isResourceRock>true</isResourceRock>
+      <mineableThing>RDF_Rubberium</mineableThing>
+      <mineableYield>40</mineableYield>
+      <mineableScatterCommonality>0</mineableScatterCommonality>
+      <mineableScatterLumpSizeRange>20~40</mineableScatterLumpSizeRange>
+      <veinMineable>true</veinMineable>
+      <mineablePreventMeteorite>true</mineablePreventMeteorite>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="RockBase">
+    <defName>RDF_MineableRubberium_Pink</defName>
+    <label>Rubberium vein (pink crystallized rubber)</label>
+    <description>Rubberium crystals embedded in pink crystallized rubber.</description>
+    <graphicData>
+      <texPath>Things/Building/Linked/RubberiumOre/RDF_Rubberium_Pink_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+    </graphicData>
+    <statBases><MaxHitPoints>650</MaxHitPoints></statBases>
+    <building>
+      <isResourceRock>true</isResourceRock>
+      <mineableThing>RDF_Rubberium</mineableThing>
+      <mineableYield>40</mineableYield>
+      <mineableScatterCommonality>0</mineableScatterCommonality>
+      <mineableScatterLumpSizeRange>20~40</mineableScatterLumpSizeRange>
+      <veinMineable>true</veinMineable>
+      <mineablePreventMeteorite>true</mineablePreventMeteorite>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="RockBase">
+    <defName>RDF_MineableRubberium_Granite</defName>
+    <label>Rubberium vein (granite)</label>
+    <description>Rubberium crystals embedded in granite.</description>
+    <graphicData>
+      <texPath>Things/Building/Linked/RubberiumOre/RDF_Rubberium_Granite_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+    </graphicData>
+    <statBases><MaxHitPoints>650</MaxHitPoints></statBases>
+    <building>
+      <isResourceRock>true</isResourceRock>
+      <mineableThing>RDF_Rubberium</mineableThing>
+      <mineableYield>40</mineableYield>
+      <mineableScatterCommonality>0</mineableScatterCommonality>
+      <mineableScatterLumpSizeRange>20~40</mineableScatterLumpSizeRange>
+      <veinMineable>true</veinMineable>
+      <mineablePreventMeteorite>true</mineablePreventMeteorite>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="RockBase">
+    <defName>RDF_MineableRubberium_Limestone</defName>
+    <label>Rubberium vein (limestone)</label>
+    <description>Rubberium crystals embedded in limestone.</description>
+    <graphicData>
+      <texPath>Things/Building/Linked/RubberiumOre/RDF_Rubberium_Limestone_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+    </graphicData>
+    <statBases><MaxHitPoints>650</MaxHitPoints></statBases>
+    <building>
+      <isResourceRock>true</isResourceRock>
+      <mineableThing>RDF_Rubberium</mineableThing>
+      <mineableYield>40</mineableYield>
+      <mineableScatterCommonality>0</mineableScatterCommonality>
+      <mineableScatterLumpSizeRange>20~40</mineableScatterLumpSizeRange>
+      <veinMineable>true</veinMineable>
+      <mineablePreventMeteorite>true</mineablePreventMeteorite>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="RockBase">
+    <defName>RDF_MineableRubberium_Marble</defName>
+    <label>Rubberium vein (marble)</label>
+    <description>Rubberium crystals embedded in marble.</description>
+    <graphicData>
+      <texPath>Things/Building/Linked/RubberiumOre/RDF_Rubberium_Marble_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+    </graphicData>
+    <statBases><MaxHitPoints>650</MaxHitPoints></statBases>
+    <building>
+      <isResourceRock>true</isResourceRock>
+      <mineableThing>RDF_Rubberium</mineableThing>
+      <mineableYield>40</mineableYield>
+      <mineableScatterCommonality>0</mineableScatterCommonality>
+      <mineableScatterLumpSizeRange>20~40</mineableScatterLumpSizeRange>
+      <veinMineable>true</veinMineable>
+      <mineablePreventMeteorite>true</mineablePreventMeteorite>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="RockBase">
+    <defName>RDF_MineableRubberium_Sandstone</defName>
+    <label>Rubberium vein (sandstone)</label>
+    <description>Rubberium crystals embedded in sandstone.</description>
+    <graphicData>
+      <texPath>Things/Building/Linked/RubberiumOre/RDF_Rubberium_Sandstone_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+    </graphicData>
+    <statBases><MaxHitPoints>650</MaxHitPoints></statBases>
+    <building>
+      <isResourceRock>true</isResourceRock>
+      <mineableThing>RDF_Rubberium</mineableThing>
+      <mineableYield>40</mineableYield>
+      <mineableScatterCommonality>0</mineableScatterCommonality>
+      <mineableScatterLumpSizeRange>20~40</mineableScatterLumpSizeRange>
+      <veinMineable>true</veinMineable>
+      <mineablePreventMeteorite>true</mineablePreventMeteorite>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="RockBase">
+    <defName>RDF_MineableRubberium_Slate</defName>
+    <label>Rubberium vein (slate)</label>
+    <description>Rubberium crystals embedded in slate.</description>
+    <graphicData>
+      <texPath>Things/Building/Linked/RubberiumOre/RDF_Rubberium_Slate_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+    </graphicData>
+    <statBases><MaxHitPoints>650</MaxHitPoints></statBases>
+    <building>
+      <isResourceRock>true</isResourceRock>
+      <mineableThing>RDF_Rubberium</mineableThing>
+      <mineableYield>40</mineableYield>
+      <mineableScatterCommonality>0</mineableScatterCommonality>
+      <mineableScatterLumpSizeRange>20~40</mineableScatterLumpSizeRange>
+      <veinMineable>true</veinMineable>
+      <mineablePreventMeteorite>true</mineablePreventMeteorite>
+    </building>
+  </ThingDef>
+</Defs>

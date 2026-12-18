@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <IncidentDef>
+    <defName>RDF_Odyssey_StrandedDrone</defName>
+    <label>stranded RDF drone</label>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>RDF.OdysseyEvents.Robotics.IncidentWorker_RDFStrandedDrone</workerClass>
+    <letterLabel>Stranded RDF drone</letterLabel>
+    <letterText>A damaged RDF drone transport has failed nearby, leaving behind a recoverable drone chassis.</letterText>
+    <letterDef>PositiveEvent</letterDef>
+    <baseChance>0.45</baseChance>
+    <minRefireDays>24</minRefireDays>
+    <earliestDay>5</earliestDay>
+    <pointsScaleable>false</pointsScaleable>
+    <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>RDF_Odyssey_DormantDroneCache</defName>
+    <label>dormant RDF drone cache</label>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>RDF.OdysseyEvents.Robotics.IncidentWorker_RDFDormantDroneCache</workerClass>
+    <letterLabel>Dormant RDF drone cache</letterLabel>
+    <letterText>Sensors have detected a sealed RDF maintenance cache inside the asteroid. The pocket contains recoverable drone chassis and useful components.</letterText>
+    <letterDef>PositiveEvent</letterDef>
+    <baseChance>0.35</baseChance>
+    <minRefireDays>30</minRefireDays>
+    <earliestDay>6</earliestDay>
+    <pointsScaleable>false</pointsScaleable>
+    <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>RDF_Odyssey_DroneRaid</defName>
+    <label>RDF drone raid</label>
+    <category>ThreatBig</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>RDF.OdysseyEvents.Robotics.IncidentWorker_RDFDroneRaid</workerClass>
+    <letterLabel>RDF drone raid</letterLabel>
+    <letterText>A hostile RDF drone group is attacking. Most drones will assault the colony normally, while Comfort drones will actively seek adult colonists for their specialized interaction behavior.</letterText>
+    <letterDef>ThreatBig</letterDef>
+    <baseChance>0.75</baseChance>
+    <minRefireDays>18</minRefireDays>
+    <earliestDay>8</earliestDay>
+    <pointsScaleable>true</pointsScaleable>
+    <minThreatPoints>300</minThreatPoints>
+    <tale>Raid</tale>
+    <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+  </IncidentDef>
+</Defs>

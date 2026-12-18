@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BaseCumFilth">
+    <defName>RDF_FilthPinkCum</defName>
+    <label>RDF pink cum</label>
+    <graphicData>
+      <texPath>Things/Filth/Spatter</texPath>
+      <color>(255, 28, 166, 100)</color>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseCumFilth">
+    <defName>RDF_FilthPinkGirlCum</defName>
+    <label>RDF pink lubrication</label>
+    <graphicData>
+      <texPath>Things/Filth/Spatter</texPath>
+      <color>(255, 28, 166, 100)</color>
+    </graphicData>
+  </ThingDef>
+</Defs>

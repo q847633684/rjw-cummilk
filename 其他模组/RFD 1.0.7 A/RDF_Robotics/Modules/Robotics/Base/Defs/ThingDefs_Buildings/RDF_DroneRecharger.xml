@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BaseMechCharger">
+    <defName>RDF_DroneRecharger</defName>
+    <label>RDF drone recharger</label>
+    <description>A compact 1x2 RDF drone charging dock. RDF drones use the native Biotech mech-charging system and automatically seek an available powered dock when they need energy.</description>
+    <graphicData>
+      <texPath>Things/Building/Production/RDF/RDF_DroneRecharger</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.65,2.35)</drawSize>
+      <shadowData><volume>(1.0,0.45,1.7)</volume></shadowData>
+    </graphicData>
+    <uiIconPath>Things/Building/Production/RDF/RDF_DroneRecharger_MenuIcon</uiIconPath>
+    <uiIconScale>1.35</uiIconScale>
+    <interactionCellOffset>(0,0,2)</interactionCellOffset>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints><WorkToBuild>6500</WorkToBuild><Mass>20</Mass><Flammability>0.35</Flammability>
+    </statBases>
+    <size>(1,2)</size>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <costList><Steel>100</Steel><Plasteel>4</Plasteel><ComponentIndustrial>4</ComponentIndustrial></costList>
+    <researchPrerequisites><li>RDF_Drones_MkI</li></researchPrerequisites>
+    <building>
+      <requiredMechWeightClasses Inherit="False"><li>Light</li></requiredMechWeightClasses>
+      <barDrawData>
+        <north><preRotationOffset>(0,0)</preRotationOffset><size>(0.42,0.11)</size></north>
+        <south><preRotationOffset>(0,0)</preRotationOffset><size>(0.42,0.11)</size></south>
+        <east><preRotationOffset>(0,0)</preRotationOffset><size>(0.42,0.11)</size></east>
+        <west><preRotationOffset>(0,0)</preRotationOffset><size>(0.42,0.11)</size></west>
+      </barDrawData>
+    </building>
+    <comps Inherit="False">
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Forbiddable"/>
+      <li Class="CompProperties_WasteProducer"><showContentsInInspectPane>false</showContentsInInspectPane></li>
+      <li Class="CompProperties_ThingContainer"><compClass>CompThingContainer</compClass><stackLimit>5</stackLimit><drawContainedThing>false</drawContainedThing><dropEffecterDef>MechChargerWasteRemoved</dropEffecterDef></li>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>250</basePowerConsumption></li>
+    </comps>
+  </ThingDef>
+</Defs>

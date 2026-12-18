@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<loadFolders>
+  <v1.6>
+    <li>Modules/Deco/Common</li>
+    <li>Modules/Deco/v1.6</li>
+    <li IfModActive="rdf.rubberdollfactory.modular.colonistsdeco">Modules/Deco/Integrations/ColonistsDeco</li>
+  </v1.6>
+</loadFolders>

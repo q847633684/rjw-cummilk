@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ModMetaData>
+  <name>RDF — Clothes</name>
+  <author>RDF Project / Andreas Harzheim</author>
+  <packageId>rdf.rubberdollfactory.modular.clothes</packageId>
+  <modVersion IgnoreIfNoMatchingField="True">1.0.3</modVersion>
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>rdf.rubberdollfactory.core</packageId>
+      <displayName>Rubber Doll Factory — Core</displayName>
+    <downloadUrl>https://www.loverslab.com/files/file/51192-rubberdoll-factory/</downloadUrl></li>
+  </modDependencies>
+  <loadAfter>
+    <li>rdf.rubberdollfactory.core</li>
+  <li>rimworld.ekss.rjwex</li></loadAfter>
+  <incompatibleWith>
+    <li>rdf.rubberdollfactory.clothes</li>
+  </incompatibleWith>
+  <description>Optional modular Rubber Doll Factory content package: RDF — Clothes. Requires RDF Core.</description>
+<forceLoadAfter><li>rdf.rubberdollfactory.core</li></forceLoadAfter></ModMetaData>

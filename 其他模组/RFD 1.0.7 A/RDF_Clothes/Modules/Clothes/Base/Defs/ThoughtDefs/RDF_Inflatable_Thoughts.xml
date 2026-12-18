@@ -1,0 +1,363 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <ThoughtDef>
+    <defName>RDF_InflatableThought_Anal</defName>
+    <thoughtClass>Thought_Situational</thoughtClass>
+    <workerClass>RDF.Clothes.ThoughtWorker_RDFInflatableAnal</workerClass>
+    <stages>
+      <li>
+        <label>this plug hurts my ass</label>
+        <description>I hate having this inflatable plug buried in my ass. The pressure and stretching are painful, invasive, and impossible to ignore.</description>
+        <baseMoodEffect>-22</baseMoodEffect>
+      </li>
+      <li>
+        <label>I hate this plug in my ass</label>
+        <description>This plug keeps my ass filled and stretched when I do not want it. Every movement reminds me that it is still inside me.</description>
+        <baseMoodEffect>-18</baseMoodEffect>
+      </li>
+      <li>
+        <label>uncomfortably plugged</label>
+        <description>The inflatable plug sits firmly in my ass and keeps pushing outward. I dislike the constant fullness and the way it moves inside me.</description>
+        <baseMoodEffect>-14</baseMoodEffect>
+      </li>
+      <li>
+        <label>too much plug</label>
+        <description>My ass is being held open around an inflatable plug. The pressure is hard to ignore and I would rather have it smaller or out.</description>
+        <baseMoodEffect>-10</baseMoodEffect>
+      </li>
+      <li>
+        <label>plugged in the ass</label>
+        <description>I can constantly feel the plug seated inside my ass. It is distracting and more intimate than I am comfortable with.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+      <li>
+        <label>plugged and aware of it</label>
+        <description>The plug stays snug inside my ass. I am not enjoying it, but the fullness is becoming familiar.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>inflatable plug in my ass</label>
+        <description>The plug is seated inside my ass and I can feel its size every time I move.</description>
+        <baseMoodEffect>0</baseMoodEffect>
+      </li>
+      <li>
+        <label>I like being plugged</label>
+        <description>The snug pressure of the plug inside my ass feels good. I like the persistent fullness and the reminder that I am wearing it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>my ass feels nicely full</label>
+        <description>The inflatable plug stretches my ass just enough to keep me pleasantly aware of it. The fullness is arousing.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+      <li>
+        <label>I love this plug in my ass</label>
+        <description>I love the heavy, intimate pressure of the inflated plug filling my ass. Every movement makes me feel it again.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+      <li>
+        <label>stretched exactly how I like</label>
+        <description>The plug keeps my ass firmly stretched and full. The pressure is intense, deliberate, and deeply arousing.</description>
+        <baseMoodEffect>14</baseMoodEffect>
+      </li>
+      <li>
+        <label>I want it bigger</label>
+        <description>Being filled and stretched by this inflatable plug is turning me on. I want to feel it swell harder inside my ass.</description>
+        <baseMoodEffect>18</baseMoodEffect>
+      </li>
+      <li>
+        <label>completely filled by the plug</label>
+        <description>I love how completely the inflated plug fills and stretches my ass. The pressure, helpless fullness, and constant stimulation are exactly what I want.</description>
+        <baseMoodEffect>22</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>RDF_InflatableThought_Vaginal</defName>
+    <thoughtClass>Thought_Situational</thoughtClass>
+    <workerClass>RDF.Clothes.ThoughtWorker_RDFInflatableVaginal</workerClass>
+    <stages>
+      <li>
+        <label>this plug hurts inside me</label>
+        <description>I hate having this inflatable plug pushed into my vagina. The pressure and stretching are painful and far too intimate.</description>
+        <baseMoodEffect>-22</baseMoodEffect>
+      </li>
+      <li>
+        <label>I want this vaginal plug out</label>
+        <description>The plug keeps my vagina filled and stretched when I do not want it. I can feel it pressing inside me with every movement.</description>
+        <baseMoodEffect>-18</baseMoodEffect>
+      </li>
+      <li>
+        <label>uncomfortably filled</label>
+        <description>The Vaginal Inflatable Plug stays lodged inside me and keeps pressing outward. The fullness is uncomfortable and distracting.</description>
+        <baseMoodEffect>-14</baseMoodEffect>
+      </li>
+      <li>
+        <label>too much inside me</label>
+        <description>My vagina is being held open around the inflated plug. I would rather have it smaller or removed.</description>
+        <baseMoodEffect>-10</baseMoodEffect>
+      </li>
+      <li>
+        <label>vaginal plug pressure</label>
+        <description>I can constantly feel the plug filling my vagina. The intimate pressure is more than I am comfortable with.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+      <li>
+        <label>getting used to being filled</label>
+        <description>The plug remains snug inside my vagina. I still do not love it, but the pressure is becoming familiar.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>Vaginal Inflatable Plug inside me</label>
+        <description>The plug is seated inside my vagina and its current size is impossible to forget.</description>
+        <baseMoodEffect>0</baseMoodEffect>
+      </li>
+      <li>
+        <label>I like the fullness</label>
+        <description>The plug filling my vagina feels good. I like the steady pressure and the way it keeps me aware of what is inside me.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>pleasantly filled</label>
+        <description>The inflatable plug presses firmly inside my vagina. The fullness and stretching are becoming distinctly arousing.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+      <li>
+        <label>I love being filled by it</label>
+        <description>I love the deep pressure of the inflated plug filling my vagina. Every movement makes the intimate fullness shift inside me.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+      <li>
+        <label>stretched just right</label>
+        <description>The plug keeps my vagina firmly filled and stretched. The pressure is intense, intimate, and exactly the sensation I want.</description>
+        <baseMoodEffect>14</baseMoodEffect>
+      </li>
+      <li>
+        <label>I want it swollen inside me</label>
+        <description>Feeling the plug expand inside my vagina is turning me on. I want more pressure, more fullness, and more stretch.</description>
+        <baseMoodEffect>18</baseMoodEffect>
+      </li>
+      <li>
+        <label>completely filled by the plug</label>
+        <description>I love how completely the inflated plug fills and stretches my vagina. The deep pressure and helpless fullness are exactly what I crave.</description>
+        <baseMoodEffect>22</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>RDF_InflatableThought_Urethral</defName>
+    <thoughtClass>Thought_Situational</thoughtClass>
+    <workerClass>RDF.Clothes.ThoughtWorker_RDFInflatableUrethral</workerClass>
+    <stages>
+      <li>
+        <label>this penis plug hurts</label>
+        <description>I hate having this inflatable plug seated inside my penis and urethra. The internal pressure is sharp, invasive, and impossible to ignore.</description>
+        <baseMoodEffect>-22</baseMoodEffect>
+      </li>
+      <li>
+        <label>I want this penis plug out</label>
+        <description>The plug remains inside my penis and keeps pressing along my urethra. I dislike every reminder that it is still there.</description>
+        <baseMoodEffect>-18</baseMoodEffect>
+      </li>
+      <li>
+        <label>uncomfortable urethral pressure</label>
+        <description>The Penis Inflatable Plug presses from inside my urethra. The fullness and stretching feel wrong and distracting.</description>
+        <baseMoodEffect>-14</baseMoodEffect>
+      </li>
+      <li>
+        <label>too much pressure in my penis</label>
+        <description>The inflated plug is forcing my urethra wider from the inside. I would rather have it deflated or removed.</description>
+        <baseMoodEffect>-10</baseMoodEffect>
+      </li>
+      <li>
+        <label>penis plug inside me</label>
+        <description>I can constantly feel the plug seated inside my penis. The internal pressure is more intimate than I am comfortable with.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+      <li>
+        <label>getting used to the penis plug</label>
+        <description>The plug remains inside my urethra and I can feel it with every movement. I am slowly becoming accustomed to the pressure.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>Penis Inflatable Plug inserted</label>
+        <description>The plug occupies my penis and urethra. I can clearly feel its current size from the inside.</description>
+        <baseMoodEffect>0</baseMoodEffect>
+      </li>
+      <li>
+        <label>I like the internal pressure</label>
+        <description>The snug pressure of the plug inside my penis feels good. I like being constantly aware of it in my urethra.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>pleasantly stretched from inside</label>
+        <description>The inflatable plug presses outward inside my urethra. The unusual internal fullness is becoming distinctly arousing.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+      <li>
+        <label>I love this penis plug</label>
+        <description>I love the deep internal pressure of the inflated plug inside my penis. Every movement makes me feel its shape and size again.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+      <li>
+        <label>stretched inside exactly right</label>
+        <description>The plug keeps my urethra firmly stretched from within. The pressure is intense, intimate, and exactly what I want.</description>
+        <baseMoodEffect>14</baseMoodEffect>
+      </li>
+      <li>
+        <label>I want more pressure inside</label>
+        <description>Feeling the plug swell inside my penis is turning me on. I want it to expand harder against my urethra.</description>
+        <baseMoodEffect>18</baseMoodEffect>
+      </li>
+      <li>
+        <label>completely occupied from inside</label>
+        <description>I love how completely the inflated plug occupies and stretches my urethra. The internal pressure and helpless fullness are exactly what I crave.</description>
+        <baseMoodEffect>22</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>RDF_InflatableThought_Gag</defName>
+    <thoughtClass>Thought_Situational</thoughtClass>
+    <workerClass>RDF.Clothes.ThoughtWorker_RDFInflatableGag</workerClass>
+    <stages>
+      <li>
+        <label>I hate this penis gag in my throat</label>
+        <description>I hate having this inflatable penis gag filling my mouth and pushing toward my throat. Swallowing around it is miserable and I cannot speak normally.</description>
+        <baseMoodEffect>-22</baseMoodEffect>
+      </li>
+      <li>
+        <label>get this gag out of my throat</label>
+        <description>The penis gag presses deep into my mouth and throat when I do not want it there. Every swallow forces me to feel it again.</description>
+        <baseMoodEffect>-18</baseMoodEffect>
+      </li>
+      <li>
+        <label>choking on the inflated gag</label>
+        <description>The gag fills my mouth and crowds the back of my throat. The pressure, drool, and ruined speech are deeply uncomfortable.</description>
+        <baseMoodEffect>-14</baseMoodEffect>
+      </li>
+      <li>
+        <label>too much gag in my mouth</label>
+        <description>The inflated penis gag leaves very little room in my mouth. It presses backward whenever I swallow and makes speaking difficult.</description>
+        <baseMoodEffect>-10</baseMoodEffect>
+      </li>
+      <li>
+        <label>mouth stuffed with the gag</label>
+        <description>The penis gag keeps my mouth full and my tongue crowded. I dislike how clearly I can feel it against my throat.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+      <li>
+        <label>getting used to the gag</label>
+        <description>The gag remains deep in my mouth and I feel it every time I swallow. I am slowly becoming accustomed to the fullness.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>penis gag in my mouth and throat</label>
+        <description>The Inflatable Penis Gag fills my mouth and presses backward toward my throat. I cannot forget it is there.</description>
+        <baseMoodEffect>0</baseMoodEffect>
+      </li>
+      <li>
+        <label>I like having my mouth filled</label>
+        <description>The penis gag filling my mouth feels good. I like the pressure against my tongue and the constant reminder at the back of my throat.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>pleasantly gagged and full</label>
+        <description>The inflated penis gag crowds my mouth and presses toward my throat. The fullness, drool, and restricted speech are arousing.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+      <li>
+        <label>I love this gag in my throat</label>
+        <description>I love how deeply the inflated penis gag fills my mouth. Every swallow pushes it against my throat and makes me feel it again.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+      <li>
+        <label>stuffed exactly how I like</label>
+        <description>The gag keeps my mouth packed full and my speech reduced to useless sounds. The deep pressure at my throat is intensely arousing.</description>
+        <baseMoodEffect>14</baseMoodEffect>
+      </li>
+      <li>
+        <label>I want it deeper and fuller</label>
+        <description>Feeling the penis gag swell until it dominates my mouth is turning me on. I want more fullness and even less room to speak around it.</description>
+        <baseMoodEffect>18</baseMoodEffect>
+      </li>
+      <li>
+        <label>completely stuffed by the penis gag</label>
+        <description>I love being completely mouth-filled by the swollen penis gag. It presses deep toward my throat, ruins my speech, and makes every swallow an intimate reminder that I cannot ignore.</description>
+        <baseMoodEffect>22</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>RDF_InflatableThought_Nipple</defName>
+    <thoughtClass>Thought_Situational</thoughtClass>
+    <workerClass>RDF.Clothes.ThoughtWorker_RDFInflatableNipple</workerClass>
+    <stages>
+      <li>
+        <label>these nipple plugs hurt</label>
+        <description>I hate the inflatable plugs pressing into and stretching my nipples. The paired pressure is painful, invasive, and impossible to ignore.</description>
+        <baseMoodEffect>-22</baseMoodEffect>
+      </li>
+      <li>
+        <label>I want these nipple plugs out</label>
+        <description>Both nipple plugs keep pressing and swelling where I do not want them. Every movement makes the pressure against my breasts obvious.</description>
+        <baseMoodEffect>-18</baseMoodEffect>
+      </li>
+      <li>
+        <label>uncomfortable nipple pressure</label>
+        <description>The paired plugs sit firmly in my nipples and press outward as they inflate. The stretching is uncomfortable and distracting.</description>
+        <baseMoodEffect>-14</baseMoodEffect>
+      </li>
+      <li>
+        <label>too much pressure in my nipples</label>
+        <description>The Inflatable Nipple Plugs are stretching both nipples harder than I want. I would rather have them smaller or removed.</description>
+        <baseMoodEffect>-10</baseMoodEffect>
+      </li>
+      <li>
+        <label>nipple plugs pressing inside me</label>
+        <description>I can constantly feel the plugs seated in my nipples. The intimate pressure across my breasts is more than I am comfortable with.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+      <li>
+        <label>getting used to the nipple plugs</label>
+        <description>The paired plugs remain seated in my nipples and I can feel their pressure whenever I move. I am slowly becoming accustomed to it.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>Inflatable Nipple Plugs inserted</label>
+        <description>The paired plugs are seated in my nipples and their current inflation keeps both breasts constantly sensitive.</description>
+        <baseMoodEffect>0</baseMoodEffect>
+      </li>
+      <li>
+        <label>I like the nipple pressure</label>
+        <description>The snug pressure of the plugs in my nipples feels good. I like how they keep both breasts constantly sensitive.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>pleasantly swollen nipples</label>
+        <description>The inflatable plugs stretch and press inside my nipples. The paired pressure is becoming distinctly arousing.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+      <li>
+        <label>I love these nipple plugs</label>
+        <description>I love the steady pressure of both inflated nipple plugs. Every movement tugs the sensation across my breasts and makes me feel them again.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+      <li>
+        <label>my nipples are stretched just right</label>
+        <description>The plugs keep both nipples firmly stretched and sensitive. The pressure is intense, intimate, and exactly what I want.</description>
+        <baseMoodEffect>14</baseMoodEffect>
+      </li>
+      <li>
+        <label>I want them swollen harder</label>
+        <description>Feeling both nipple plugs expand is turning me on. I want more pressure, more stretch, and more constant stimulation.</description>
+        <baseMoodEffect>18</baseMoodEffect>
+      </li>
+      <li>
+        <label>completely filled and sensitive</label>
+        <description>I love how fully the inflated plugs stretch and occupy my nipples. The paired pressure leaves my breasts constantly sensitive and is exactly the sensation I crave.</description>
+        <baseMoodEffect>22</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

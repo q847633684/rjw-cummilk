@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <IncidentDef ParentName="AnomalyIncidentBase">
+    <defName>RDF_LatexMimicIncident</defName><label>latex mimic</label><category>ThreatSmall</category><targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>RDF.Anomaly.IncidentWorker_LatexMimic</workerClass><letterLabel>Latex mimic</letterLabel>
+    <letterText>A glossy mass of anomalous latex has appeared nearby. It seems capable of reshaping itself. If subdued, it can be secured on an Anomaly holding platform and studied.</letterText>
+    <letterDef>ThreatSmall</letterDef><baseChance>0.55</baseChance><earliestDay>10</earliestDay><minAnomalyThreatLevel>0</minAnomalyThreatLevel><minRefireDays>18</minRefireDays><requireColonistsPresent>true</requireColonistsPresent>
+  </IncidentDef>
+
+  <!-- v0.4b0l1: pure Metallic-entity Anomaly raids. These inherit the Vanilla
+       Anomaly EntityAttackBase so they participate in Anomaly threat selection
+       instead of the normal faction raid pool. -->
+
+  <DutyDef>
+    <defName>RDF_MetallicRaidAssault</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>65</targetAcquireRadius>
+          <targetKeepRadius>72</targetKeepRadius>
+          <allowTurrets>true</allowTurrets>
+        </li>
+        <li Class="JobGiver_AITrashColonyClose" />
+        <li Class="JobGiver_AITrashBuildingsDistant" />
+        <li Class="JobGiver_AIGotoNearestHostile">
+          <overrideExpiryInterval>60</overrideExpiryInterval>
+        </li>
+        <li Class="JobGiver_AITrashBuildingsDistant">
+          <attackAllInert>true</attackAllInert>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <IncidentDef ParentName="EntityAttackBase">
+    <defName>RDF_MetallicSlimeRaid</defName>
+    <label>metallic slime raid</label>
+    <workerClass>RDF.Anomaly.IncidentWorker_MetallicSlimeRaid</workerClass>
+    <baseChance>1.0</baseChance>
+    <minAnomalyThreatLevel>0</minAnomalyThreatLevel>
+    <earliestDay>5</earliestDay>
+    <minRefireDays>10</minRefireDays>
+    <minThreatPoints>120</minThreatPoints>
+    <requireColonistsPresent>true</requireColonistsPresent>
+    <tale>Raid</tale>
+    <letterLabel>Metallic slime raid</letterLabel>
+    <letterText>A wave of metallic living-latex slimes is advancing on the colony. The unstable entities are moving as a single hostile mass.</letterText>
+    <letterDef>ThreatBig</letterDef>
+  </IncidentDef>
+
+  <IncidentDef ParentName="EntityAttackBase">
+    <defName>RDF_MetallicSpiderRaid</defName>
+    <label>metallic spider raid</label>
+    <workerClass>RDF.Anomaly.IncidentWorker_MetallicSpiderRaid</workerClass>
+    <baseChance>0.75</baseChance>
+    <minAnomalyThreatLevel>1</minAnomalyThreatLevel>
+    <earliestDay>15</earliestDay>
+    <minRefireDays>15</minRefireDays>
+    <minThreatPoints>220</minThreatPoints>
+    <requireColonistsPresent>true</requireColonistsPresent>
+    <tale>Raid</tale>
+    <letterLabel>Metallic spider raid</letterLabel>
+    <letterText>A cluster of metallic spider slimes is closing in on the colony. Their heavy living-latex bodies are moving directly toward inhabited structures.</letterText>
+    <letterDef>ThreatBig</letterDef>
+  </IncidentDef>
+
+  <IncidentDef ParentName="EntityAttackBase">
+    <defName>RDF_MetallicArachneRaid</defName>
+    <label>metallic arachne raid</label>
+    <workerClass>RDF.Anomaly.IncidentWorker_MetallicArachneRaid</workerClass>
+    <baseChance>0.35</baseChance>
+    <minAnomalyThreatLevel>2</minAnomalyThreatLevel>
+    <earliestDay>30</earliestDay>
+    <minRefireDays>25</minRefireDays>
+    <minThreatPoints>450</minThreatPoints>
+    <requireColonistsPresent>true</requireColonistsPresent>
+    <tale>Raid</tale>
+    <letterLabel>Metallic arachne raid</letterLabel>
+    <letterText>A massive metallic living-latex arachne assault is approaching the colony. These heavily armored entities will press the attack until stopped.</letterText>
+    <letterDef>ThreatBig</letterDef>
+  </IncidentDef>
+
+  <IncidentDef ParentName="EntityAttackBase">
+    <defName>RDF_BloomRunnerRaid</defName>
+    <label>bloom runner raid</label>
+    <workerClass>RDF.Anomaly.IncidentWorker_BloomRunnerRaid</workerClass>
+    <baseChance>0.22</baseChance>
+    <minAnomalyThreatLevel>2</minAnomalyThreatLevel>
+    <earliestDay>40</earliestDay>
+    <minRefireDays>30</minRefireDays>
+    <minThreatPoints>650</minThreatPoints>
+    <requireColonistsPresent>true</requireColonistsPresent>
+    <tale>Raid</tale>
+    <letterLabel>Bloom runner raid</letterLabel>
+    <letterText>A pack of huge Bloom Runners is charging in from the edge of the map. The metallic entities are moving fast and will attempt to seize colonists as they overrun the colony.</letterText>
+    <letterDef>ThreatBig</letterDef>
+  </IncidentDef>
+
+  <!-- Stable-final: custom RDF obelisk joins the normal Anomaly obelisk pool. -->
+  <IncidentDef ParentName="ObeliskBase">
+    <defName>RDF_LivingLatexObeliskArrival</defName>
+    <label>living latex obelisk</label>
+    <workerClass>RDF.Anomaly.IncidentWorker_LivingLatexObeliskArrival</workerClass>
+    <letterLabel>Living latex obelisk</letterLabel>
+    <letterText>A glossy living-latex obelisk has crashed nearby. Its psychic activity is rising, and the structure appears capable of restraining colonists as it approaches full activation. Suppress or study it before its activity reaches a dangerous threshold.</letterText>
+    <baseChance>0.25</baseChance>
+    <earliestDay>40</earliestDay>
+    <minRefireDays>90</minRefireDays>
+    <minAnomalyThreatLevel>2</minAnomalyThreatLevel>
+    <requireColonistsPresent>true</requireColonistsPresent>
+  </IncidentDef>
+
+
+  <!-- RDF 1.0.7A: RDF-specific delayed emergence point used only by the
+       Metallic Heart incident.  Vanilla's FleshmassHeartSpawner is untouched. -->
+  <ThingDef>
+    <defName>RDF_MetallicFleshmassHeartSpawner</defName>
+    <label>underground metallic emergence</label>
+    <description>Something metallic is emerging from the ground here.</description>
+    <thingClass>BuildingGroundSpawner</thingClass>
+    <destroyable>false</destroyable>
+    <holdsRoof>true</holdsRoof>
+    <selectable>true</selectable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <drawerType>RealtimeOnly</drawerType>
+    <size>(3,3)</size>
+    <uiIconPath>UI/Icons/UndergroundEmergence</uiIconPath>
+    <building>
+      <groundSpawnerSustainedEffecter>EmergencePointSustained3X3</groundSpawnerSustainedEffecter>
+      <groundSpawnerCompleteEffecter>EmergencePointComplete3X3</groundSpawnerCompleteEffecter>
+      <groundSpawnerThingToSpawn>RDF_MetallicFleshmassHeart</groundSpawnerThingToSpawn>
+      <groundSpawnerSpawnDelay>2500~5000</groundSpawnerSpawnDelay>
+      <groundSpawnerDestroyAdjacent>true</groundSpawnerDestroyAdjacent>
+      <groundSpawnerSustainerSound>FleshmassHeart_Emerge</groundSpawnerSustainerSound>
+      <groundSpawnerLetterLabel>Living latex heart</groundSpawnerLetterLabel>
+      <groundSpawnerLetterText>A living latex heart has emerged! Metallic living latex is beginning to spread from the structure. The existing RDF heart mechanics now govern its growth, defense, defeat, capture and later living-latex production.</groundSpawnerLetterText>
+    </building>
+  </ThingDef>
+
+  <IncidentDef ParentName="AnomalyIncidentBase">
+    <defName>RDF_MetallicHeartIncident</defName>
+    <label>living latex heart</label>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>RDF.Anomaly.IncidentWorker_MetallicFleshmassHeart</workerClass>
+    <letterLabel>Something metallic from below</letterLabel>
+    <letterText>A small circle of terrain has begun to shift and crack apart. Something dense and metallic is digging up toward the surface, accompanied by a slow rhythmic pulse.</letterText>
+    <letterDef>ThreatBig</letterDef>
+    <baseChance>0.30</baseChance>
+    <earliestDay>60</earliestDay>
+    <minAnomalyThreatLevel>2</minAnomalyThreatLevel>
+    <pointsScaleable>true</pointsScaleable>
+    <category>ThreatBig</category>
+    <minRefireDays>120</minRefireDays>
+    <requireColonistsPresent>true</requireColonistsPresent>
+  </IncidentDef>
+
+
+</Defs>

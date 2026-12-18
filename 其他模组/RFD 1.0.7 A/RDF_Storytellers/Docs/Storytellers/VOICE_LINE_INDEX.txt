@@ -1,0 +1,497 @@
+RDF Storytellers v0.4 - Voice Line Index
+================================================
+
+PlayDrone
+---------
+[RaidEnemy / START]
+  00 Sounds/StorytellerVoices/PlayDrone/RaidEnemy_S_00.ogg
+     Visitors! ♥ …Oh. They brought guns. Rude.
+  01 Sounds/StorytellerVoices/PlayDrone/RaidEnemy_S_01.ogg
+     Looks like someone wants into our little factory~
+  02 Sounds/StorytellerVoices/PlayDrone/RaidEnemy_S_02.ogg
+     Ooh, rough customers. Try not to let them put holes in the latex.
+  03 Sounds/StorytellerVoices/PlayDrone/RaidEnemy_S_03.ogg
+     Raiders! Protect the dolls—and the expensive toys! ♥
+  04 Sounds/StorytellerVoices/PlayDrone/RaidEnemy_S_04.ogg
+     They came all this way just to get handled? How thoughtful.
+
+[RaidEnemy / END]
+  00 Sounds/StorytellerVoices/PlayDrone/RaidEnemy_E_00.ogg
+     All gone! ♥ Now where were we?
+  01 Sounds/StorytellerVoices/PlayDrone/RaidEnemy_E_01.ogg
+     Good dolls! You made such a mess~
+  02 Sounds/StorytellerVoices/PlayDrone/RaidEnemy_E_02.ogg
+     They're gone. You can unclench now. ♥
+  03 Sounds/StorytellerVoices/PlayDrone/RaidEnemy_E_03.ogg
+     Factory safe! Back to being irresponsibly shiny.
+
+[RDF_PinkLatexFogIncident / START]
+  00 Sounds/StorytellerVoices/PlayDrone/RDF_PinkLatexFogIncident_S_00.ogg
+     Pink and shiny everywhere! ♥ Go on, take a look!
+  01 Sounds/StorytellerVoices/PlayDrone/RDF_PinkLatexFogIncident_S_01.ogg
+     Mmm~ the whole map is getting dressed up!
+  02 Sounds/StorytellerVoices/PlayDrone/RDF_PinkLatexFogIncident_S_02.ogg
+     Soft pink haze, slippery air… somebody is showing off. ♥
+  03 Sounds/StorytellerVoices/PlayDrone/RDF_PinkLatexFogIncident_S_03.ogg
+     Everything looks prettier through a little latex mist.
+  04 Sounds/StorytellerVoices/PlayDrone/RDF_PinkLatexFogIncident_S_04.ogg
+     The whole colony is blushing pink. Cute! ♥
+
+[RDF_PinkLatexFogIncident / END]
+  00 Sounds/StorytellerVoices/PlayDrone/RDF_PinkLatexFogIncident_E_00.ogg
+     Aww… I liked it pink. ♥
+  01 Sounds/StorytellerVoices/PlayDrone/RDF_PinkLatexFogIncident_E_01.ogg
+     The haze is gone. Try not to look too disappointed.
+  02 Sounds/StorytellerVoices/PlayDrone/RDF_PinkLatexFogIncident_E_02.ogg
+     Back to boring normal air… for now. ♥
+
+[RDF_BlackLatexFogIncident / START]
+  00 Sounds/StorytellerVoices/PlayDrone/RDF_BlackLatexFogIncident_S_00.ogg
+     Oooh… this batch looks a little naughty. ♥
+  01 Sounds/StorytellerVoices/PlayDrone/RDF_BlackLatexFogIncident_S_01.ogg
+     Black latex incoming! Maybe stay somewhere safe-ish?
+  02 Sounds/StorytellerVoices/PlayDrone/RDF_BlackLatexFogIncident_S_02.ogg
+     Oooh, glossy and dark. That's a mood. ♥
+  03 Sounds/StorytellerVoices/PlayDrone/RDF_BlackLatexFogIncident_S_03.ogg
+     The map just put on its tight black outfit.
+  04 Sounds/StorytellerVoices/PlayDrone/RDF_BlackLatexFogIncident_S_04.ogg
+     Visibility down, kink factor up! ♥
+
+[RDF_BlackLatexFogIncident / END]
+  00 Sounds/StorytellerVoices/PlayDrone/RDF_BlackLatexFogIncident_E_00.ogg
+     We survived the spooky one! ♥
+  01 Sounds/StorytellerVoices/PlayDrone/RDF_BlackLatexFogIncident_E_01.ogg
+     The black haze slipped away. Tease.
+  02 Sounds/StorytellerVoices/PlayDrone/RDF_BlackLatexFogIncident_E_02.ogg
+     Fresh air again. How terribly wholesome. ♥
+
+[RDF_LatexFlooding / START]
+  00 Sounds/StorytellerVoices/PlayDrone/RDF_LatexFlooding_S_00.ogg
+     Uh-oh! Someone left the latex running! ♥
+  01 Sounds/StorytellerVoices/PlayDrone/RDF_LatexFlooding_S_01.ogg
+     Splashy time! …You can swim, right?
+  02 Sounds/StorytellerVoices/PlayDrone/RDF_LatexFlooding_S_02.ogg
+     The floor is getting very, very slick. ♥
+  03 Sounds/StorytellerVoices/PlayDrone/RDF_LatexFlooding_S_03.ogg
+     Well… the factory wanted a latex bath.
+  04 Sounds/StorytellerVoices/PlayDrone/RDF_LatexFlooding_S_04.ogg
+     Up you go! Unless wading through warm rubber was the plan. ♥
+
+[RDF_LatexFlooding / END]
+  00 Sounds/StorytellerVoices/PlayDrone/RDF_LatexFlooding_E_00.ogg
+     And down it goes! Look at the mess! ♥
+  01 Sounds/StorytellerVoices/PlayDrone/RDF_LatexFlooding_E_01.ogg
+     The tide's out. Everything is still suspiciously shiny.
+  02 Sounds/StorytellerVoices/PlayDrone/RDF_LatexFlooding_E_02.ogg
+     All drained! Mop duty is going to be weird. ♥
+
+[RDF_LatexGeysers / START]
+  00 Sounds/StorytellerVoices/PlayDrone/RDF_LatexGeysers_S_00.ogg
+     Pop! ♥ Pop! ♥ Pop! ♥ The ground is excited!
+  01 Sounds/StorytellerVoices/PlayDrone/RDF_LatexGeysers_S_01.ogg
+     Surprise latex fountains!
+  02 Sounds/StorytellerVoices/PlayDrone/RDF_LatexGeysers_S_02.ogg
+     The ground is squirting latex. I have questions. ♥
+  03 Sounds/StorytellerVoices/PlayDrone/RDF_LatexGeysers_S_03.ogg
+     Pressure release! Try not to stand over the nozzle.
+  04 Sounds/StorytellerVoices/PlayDrone/RDF_LatexGeysers_S_04.ogg
+     Apparently the planet wanted to join the factory. ♥
+
+[RDF_CreatureMigration / START]
+  00 Sounds/StorytellerVoices/PlayDrone/RDF_CreatureMigration_S_00.ogg
+     Look at them all! ♥ Please don't pet the dangerous ones.
+  01 Sounds/StorytellerVoices/PlayDrone/RDF_CreatureMigration_S_01.ogg
+     Awww! We have visitors!
+  02 Sounds/StorytellerVoices/PlayDrone/RDF_CreatureMigration_S_02.ogg
+     Shiny critter parade! ♥ Keep your fingers attached, please.
+  03 Sounds/StorytellerVoices/PlayDrone/RDF_CreatureMigration_S_03.ogg
+     That's a lot of rubbery wildlife. Somebody count them!
+  04 Sounds/StorytellerVoices/PlayDrone/RDF_CreatureMigration_S_04.ogg
+     They're migrating right past us! Cute… probably. ♥
+
+[RDF_CreatureMigration / END]
+  00 Sounds/StorytellerVoices/PlayDrone/RDF_CreatureMigration_E_00.ogg
+     Bye-bye, shiny critters! ♥
+  01 Sounds/StorytellerVoices/PlayDrone/RDF_CreatureMigration_E_01.ogg
+     Aww, the parade is over.
+  02 Sounds/StorytellerVoices/PlayDrone/RDF_CreatureMigration_E_02.ogg
+     And off they go! The map feels empty already. ♥
+
+[RDF_DollMigration / START]
+  00 Sounds/StorytellerVoices/PlayDrone/RDF_DollMigration_S_00.ogg
+     Dolls! Dolls everywhere! ♥ Can we keep one?
+  01 Sounds/StorytellerVoices/PlayDrone/RDF_DollMigration_S_01.ogg
+     Look! More shiny friends!
+  02 Sounds/StorytellerVoices/PlayDrone/RDF_DollMigration_S_02.ogg
+     A whole batch of wandering dolls! Try not to stare. ♥
+  03 Sounds/StorytellerVoices/PlayDrone/RDF_DollMigration_S_03.ogg
+     Incoming doll parade! Somebody polish the welcome mat.
+  04 Sounds/StorytellerVoices/PlayDrone/RDF_DollMigration_S_04.ogg
+     So many glossy bodies walking by… very distracting. ♥
+
+[RDF_DollMigration / END]
+  00 Sounds/StorytellerVoices/PlayDrone/RDF_DollMigration_E_00.ogg
+     There they go! ♥ Try not to miss them too much.
+  01 Sounds/StorytellerVoices/PlayDrone/RDF_DollMigration_E_01.ogg
+     The dolls are moving on. Aww.
+  02 Sounds/StorytellerVoices/PlayDrone/RDF_DollMigration_E_02.ogg
+     Bye, shiny friends! Come back with better timing! ♥
+
+[RDF_DollRaid / START]
+  00 Sounds/StorytellerVoices/PlayDrone/RDF_DollRaid_S_00.ogg
+     Bad dolls! No treats for them! ♥
+  01 Sounds/StorytellerVoices/PlayDrone/RDF_DollRaid_S_01.ogg
+     They're adorable! …and trying to kill us.
+  02 Sounds/StorytellerVoices/PlayDrone/RDF_DollRaid_S_02.ogg
+     Naughty dolls at the gate. Someone skipped obedience training. ♥
+  03 Sounds/StorytellerVoices/PlayDrone/RDF_DollRaid_S_03.ogg
+     They want the factory? Cute. Make them regret asking.
+  04 Sounds/StorytellerVoices/PlayDrone/RDF_DollRaid_S_04.ogg
+     Look at all that glossy attitude coming this way! ♥
+
+[RDF_DollRaid / END]
+  00 Sounds/StorytellerVoices/PlayDrone/RDF_DollRaid_E_00.ogg
+     Good dolls! ♥ The naughty ones are gone.
+  01 Sounds/StorytellerVoices/PlayDrone/RDF_DollRaid_E_01.ogg
+     Factory defended! Now clean up all that shiny debris~
+  02 Sounds/StorytellerVoices/PlayDrone/RDF_DollRaid_E_02.ogg
+     The unruly batch has been rejected. ♥
+  03 Sounds/StorytellerVoices/PlayDrone/RDF_DollRaid_E_03.ogg
+     All quiet. See? Proper discipline works!
+
+[RDF_FacehuggerInfestation / START]
+  00 Sounds/StorytellerVoices/PlayDrone/RDF_FacehuggerInfestation_S_00.ogg
+     Eeep! Nope nope nope! ♥ Those are NOT cuddly!
+  01 Sounds/StorytellerVoices/PlayDrone/RDF_FacehuggerInfestation_S_01.ogg
+     Something crawly just moved in…
+  02 Sounds/StorytellerVoices/PlayDrone/RDF_FacehuggerInfestation_S_02.ogg
+     Those are absolutely not face accessories! ♥
+  03 Sounds/StorytellerVoices/PlayDrone/RDF_FacehuggerInfestation_S_03.ogg
+     Keep those little grabby things away from everyone!
+  04 Sounds/StorytellerVoices/PlayDrone/RDF_FacehuggerInfestation_S_04.ogg
+     Okay, new rule: if it leaps at your face, don't hug it back. ♥
+
+[RDF_WigglerInfestation / START]
+  00 Sounds/StorytellerVoices/PlayDrone/RDF_WigglerInfestation_S_00.ogg
+     Wigglers! ♥ …Actually, that's a LOT of wigglers.
+  01 Sounds/StorytellerVoices/PlayDrone/RDF_WigglerInfestation_S_01.ogg
+     Okay! Maybe don't touch those!
+  02 Sounds/StorytellerVoices/PlayDrone/RDF_WigglerInfestation_S_02.ogg
+     Small, wriggly, and far too enthusiastic. ♥
+  03 Sounds/StorytellerVoices/PlayDrone/RDF_WigglerInfestation_S_03.ogg
+     The floor is moving. The floor should not be moving!
+  04 Sounds/StorytellerVoices/PlayDrone/RDF_WigglerInfestation_S_04.ogg
+     That's an infestation-sized amount of wiggling. Cute? No. ♥
+
+[RDF_FeralPulseIncident / START]
+  00 Sounds/StorytellerVoices/PlayDrone/RDF_FeralPulseIncident_S_00.ogg
+     Ooooh… the animals are acting really frisky. ♥ Maybe keep an eye on them.
+  01 Sounds/StorytellerVoices/PlayDrone/RDF_FeralPulseIncident_S_01.ogg
+     Someone turned the wildlife's hormones up!
+  02 Sounds/StorytellerVoices/PlayDrone/RDF_FeralPulseIncident_S_02.ogg
+     Feral Pulse! Keep the adults alert and the doors shut. ♥
+  03 Sounds/StorytellerVoices/PlayDrone/RDF_FeralPulseIncident_S_03.ogg
+     The wildlife has one thing on its tiny little mind. Yikes.
+  04 Sounds/StorytellerVoices/PlayDrone/RDF_FeralPulseIncident_S_04.ogg
+     Something made every mature animal way too interested in the colony. ♥
+
+[RDF_FeralPulseIncident / END]
+  00 Sounds/StorytellerVoices/PlayDrone/RDF_FeralPulseIncident_E_00.ogg
+     Aww, they're calming down. ♥ Everyone still accounted for?
+  01 Sounds/StorytellerVoices/PlayDrone/RDF_FeralPulseIncident_E_01.ogg
+     Hormones settling. Adults may resume breathing. ♥
+  02 Sounds/StorytellerVoices/PlayDrone/RDF_FeralPulseIncident_E_02.ogg
+     Wildlife is back to normal-ish. That was awkward.
+
+[MeteoriteImpact / START]
+  00 Sounds/StorytellerVoices/PlayDrone/MeteoriteImpact_S_00.ogg
+     SHINY ROCK! ♥
+  01 Sounds/StorytellerVoices/PlayDrone/MeteoriteImpact_S_01.ogg
+     Special delivery from the sky!
+  02 Sounds/StorytellerVoices/PlayDrone/MeteoriteImpact_S_02.ogg
+     A big hard chunk just dropped from the sky. Hehe. ♥
+  03 Sounds/StorytellerVoices/PlayDrone/MeteoriteImpact_S_03.ogg
+     Space threw a rock at us! Finders keepers!
+
+[ResourcePodCrash / START]
+  00 Sounds/StorytellerVoices/PlayDrone/ResourcePodCrash_S_00.ogg
+     Presents! ♥ Presents! ♥
+  01 Sounds/StorytellerVoices/PlayDrone/ResourcePodCrash_S_01.ogg
+     The factory got a care package!
+  02 Sounds/StorytellerVoices/PlayDrone/ResourcePodCrash_S_02.ogg
+     Free stuff from the sky! My favorite price. ♥
+  03 Sounds/StorytellerVoices/PlayDrone/ResourcePodCrash_S_03.ogg
+     Ooh, a delivery! Please let it be something shiny.
+
+[TraderCaravanArrival / START]
+  00 Sounds/StorytellerVoices/PlayDrone/TraderCaravanArrival_S_00.ogg
+     Shopping! ♥ Try not to spend everything.
+  01 Sounds/StorytellerVoices/PlayDrone/TraderCaravanArrival_S_01.ogg
+     Ooooh, visitors with things to buy!
+  02 Sounds/StorytellerVoices/PlayDrone/TraderCaravanArrival_S_02.ogg
+     Traders! Hide the embarrassing stuff—or put it on display. ♥
+  03 Sounds/StorytellerVoices/PlayDrone/TraderCaravanArrival_S_03.ogg
+     Fresh stock! Somebody grab the silver and pretend we have a budget.
+
+[RDF_DronePulseIncident / START]
+  00 TEXT ONLY (future event): Bzzzzt~ ♥ Somebody switched the drones to extra needy!
+  01 TEXT ONLY (future event): Heart.exe is running a little hot today! ♥
+
+[RDF_DronePulseIncident / END]
+  00 TEXT ONLY (future event): Systems normal! Mostly. ♥
+  01 TEXT ONLY (future event): Aww, back to work!
+
+[RDF_Mimic / START]
+  00 TEXT ONLY (future event): THAT WASN'T FURNITURE! ♥
+  01 TEXT ONLY (future event): Surprise! …I genuinely didn't put that there.
+
+[RDF_Mimic / END]
+  00 TEXT ONLY (future event): Gotcha! ♥ Who's the furniture now?
+
+
+Mistress
+--------
+[RaidEnemy / START]
+  00 Sounds/StorytellerVoices/Mistress/RaidEnemy_S_00.ogg
+     Defend what belongs to you.
+  01 Sounds/StorytellerVoices/Mistress/RaidEnemy_S_01.ogg
+     Intruders. Deal with them.
+  02 Sounds/StorytellerVoices/Mistress/RaidEnemy_S_02.ogg
+     They entered my territory without permission. Correct them.
+  03 Sounds/StorytellerVoices/Mistress/RaidEnemy_S_03.ogg
+     A raid. Show me whether this colony deserves to remain mine.
+  04 Sounds/StorytellerVoices/Mistress/RaidEnemy_S_04.ogg
+     They want what is mine. Deny them.
+
+[RaidEnemy / END]
+  00 Sounds/StorytellerVoices/Mistress/RaidEnemy_E_00.ogg
+     Acceptable. Clean it up.
+  01 Sounds/StorytellerVoices/Mistress/RaidEnemy_E_01.ogg
+     They learned their place.
+  02 Sounds/StorytellerVoices/Mistress/RaidEnemy_E_02.ogg
+     Good. The factory remains under control.
+  03 Sounds/StorytellerVoices/Mistress/RaidEnemy_E_03.ogg
+     Adequate. Do not expect praise every time.
+
+[RDF_PinkLatexFogIncident / START]
+  00 Sounds/StorytellerVoices/Mistress/RDF_PinkLatexFogIncident_S_00.ogg
+     Breathe deeply, doll. The fog is already here.
+  01 Sounds/StorytellerVoices/Mistress/RDF_PinkLatexFogIncident_S_01.ogg
+     Let the latex settle.
+  02 Sounds/StorytellerVoices/Mistress/RDF_PinkLatexFogIncident_S_02.ogg
+     Pink suits the colony. Try not to embarrass yourself.
+  03 Sounds/StorytellerVoices/Mistress/RDF_PinkLatexFogIncident_S_03.ogg
+     A softer coating today. Do not mistake softness for mercy.
+  04 Sounds/StorytellerVoices/Mistress/RDF_PinkLatexFogIncident_S_04.ogg
+     The air has become sweet, pink, and pleasantly improper.
+
+[RDF_PinkLatexFogIncident / END]
+  00 Sounds/StorytellerVoices/Mistress/RDF_PinkLatexFogIncident_E_00.ogg
+     The fog has lifted. Its work is done.
+  01 Sounds/StorytellerVoices/Mistress/RDF_PinkLatexFogIncident_E_01.ogg
+     The pink veil is gone. Back to work.
+  02 Sounds/StorytellerVoices/Mistress/RDF_PinkLatexFogIncident_E_02.ogg
+     You may miss it. I do not care.
+
+[RDF_BlackLatexFogIncident / START]
+  00 Sounds/StorytellerVoices/Mistress/RDF_BlackLatexFogIncident_S_00.ogg
+     There. Much better. Black suits this place.
+  01 Sounds/StorytellerVoices/Mistress/RDF_BlackLatexFogIncident_S_01.ogg
+     Let it cover everything.
+  02 Sounds/StorytellerVoices/Mistress/RDF_BlackLatexFogIncident_S_02.ogg
+     Black latex closes in. Keep moving.
+  03 Sounds/StorytellerVoices/Mistress/RDF_BlackLatexFogIncident_S_03.ogg
+     The colony looks better when the light struggles through rubber.
+  04 Sounds/StorytellerVoices/Mistress/RDF_BlackLatexFogIncident_S_04.ogg
+     A proper dark coating. Try to remain composed.
+
+[RDF_BlackLatexFogIncident / END]
+  00 Sounds/StorytellerVoices/Mistress/RDF_BlackLatexFogIncident_E_00.ogg
+     Enjoy the clean air while it lasts.
+  01 Sounds/StorytellerVoices/Mistress/RDF_BlackLatexFogIncident_E_01.ogg
+     The black veil withdraws. Temporarily.
+  02 Sounds/StorytellerVoices/Mistress/RDF_BlackLatexFogIncident_E_02.ogg
+     The darkness is gone. Your discipline should remain.
+
+[RDF_LatexFlooding / START]
+  00 Sounds/StorytellerVoices/Mistress/RDF_LatexFlooding_S_00.ogg
+     The factory is overflowing. Adapt.
+  01 Sounds/StorytellerVoices/Mistress/RDF_LatexFlooding_S_01.ogg
+     Higher ground, doll. Unless you prefer the alternative.
+  02 Sounds/StorytellerVoices/Mistress/RDF_LatexFlooding_S_02.ogg
+     Latex at your feet, walls at your back. Move.
+  03 Sounds/StorytellerVoices/Mistress/RDF_LatexFlooding_S_03.ogg
+     The floor is slick. I expect competence.
+  04 Sounds/StorytellerVoices/Mistress/RDF_LatexFlooding_S_04.ogg
+     Wade, climb, or drown in embarrassment. Choose quickly.
+
+[RDF_LatexFlooding / END]
+  00 Sounds/StorytellerVoices/Mistress/RDF_LatexFlooding_E_00.ogg
+     The flood withdraws. Rebuild.
+  01 Sounds/StorytellerVoices/Mistress/RDF_LatexFlooding_E_01.ogg
+     The latex recedes. Clean what remains.
+  02 Sounds/StorytellerVoices/Mistress/RDF_LatexFlooding_E_02.ogg
+     Dry ground again. Do not become complacent.
+
+[RDF_LatexGeysers / START]
+  00 Sounds/StorytellerVoices/Mistress/RDF_LatexGeysers_S_00.ogg
+     Watch your footing. The ground has become… enthusiastic.
+  01 Sounds/StorytellerVoices/Mistress/RDF_LatexGeysers_S_01.ogg
+     Latex pressure is venting. Try to remain useful.
+  02 Sounds/StorytellerVoices/Mistress/RDF_LatexGeysers_S_02.ogg
+     The earth is opening its valves. Stay clear.
+  03 Sounds/StorytellerVoices/Mistress/RDF_LatexGeysers_S_03.ogg
+     Pressure has found an outlet. Do not become part of it.
+  04 Sounds/StorytellerVoices/Mistress/RDF_LatexGeysers_S_04.ogg
+     A messy little eruption. Efficient enough.
+
+[RDF_CreatureMigration / START]
+  00 Sounds/StorytellerVoices/Mistress/RDF_CreatureMigration_S_00.ogg
+     A herd approaches. Decide whether they're useful.
+  01 Sounds/StorytellerVoices/Mistress/RDF_CreatureMigration_S_01.ogg
+     Creatures are crossing my territory. Observe them.
+  02 Sounds/StorytellerVoices/Mistress/RDF_CreatureMigration_S_02.ogg
+     Do not mistake curiosity for safety. Watch the herd.
+  03 Sounds/StorytellerVoices/Mistress/RDF_CreatureMigration_S_03.ogg
+     A migration. Take what opportunities it offers.
+  04 Sounds/StorytellerVoices/Mistress/RDF_CreatureMigration_S_04.ogg
+     They pass close to the factory. Maintain control.
+
+[RDF_CreatureMigration / END]
+  00 Sounds/StorytellerVoices/Mistress/RDF_CreatureMigration_E_00.ogg
+     The herd has passed. Continue.
+  01 Sounds/StorytellerVoices/Mistress/RDF_CreatureMigration_E_01.ogg
+     The creatures are gone. Return to your duties.
+  02 Sounds/StorytellerVoices/Mistress/RDF_CreatureMigration_E_02.ogg
+     The migration ends. Nothing more is required.
+
+[RDF_DollMigration / START]
+  00 Sounds/StorytellerVoices/Mistress/RDF_DollMigration_S_00.ogg
+     More dolls have arrived. Appropriate.
+  01 Sounds/StorytellerVoices/Mistress/RDF_DollMigration_S_01.ogg
+     Observe them. Perhaps one is worth keeping.
+  02 Sounds/StorytellerVoices/Mistress/RDF_DollMigration_S_02.ogg
+     A wandering batch has entered view. Assess them.
+  03 Sounds/StorytellerVoices/Mistress/RDF_DollMigration_S_03.ogg
+     More glossy bodies crossing my territory. Useful possibilities.
+  04 Sounds/StorytellerVoices/Mistress/RDF_DollMigration_S_04.ogg
+     Do not gawk. Decide whether any of them deserve a place here.
+
+[RDF_DollMigration / END]
+  00 Sounds/StorytellerVoices/Mistress/RDF_DollMigration_E_00.ogg
+     The dolls have moved on. Their loss.
+  01 Sounds/StorytellerVoices/Mistress/RDF_DollMigration_E_01.ogg
+     The batch departs. Continue working.
+  02 Sounds/StorytellerVoices/Mistress/RDF_DollMigration_E_02.ogg
+     They chose to leave. Let them.
+
+[RDF_DollRaid / START]
+  00 Sounds/StorytellerVoices/Mistress/RDF_DollRaid_S_00.ogg
+     Imitations have come to challenge my factory.
+  01 Sounds/StorytellerVoices/Mistress/RDF_DollRaid_S_01.ogg
+     Break the disobedient dolls.
+  02 Sounds/StorytellerVoices/Mistress/RDF_DollRaid_S_02.ogg
+     Unruly dolls at my gates. Correct their behavior.
+  03 Sounds/StorytellerVoices/Mistress/RDF_DollRaid_S_03.ogg
+     They mistake gloss for equality. Educate them.
+  04 Sounds/StorytellerVoices/Mistress/RDF_DollRaid_S_04.ogg
+     A defective batch has become aggressive. Dispose of it.
+
+[RDF_DollRaid / END]
+  00 Sounds/StorytellerVoices/Mistress/RDF_DollRaid_E_00.ogg
+     The disobedient dolls are finished.
+  01 Sounds/StorytellerVoices/Mistress/RDF_DollRaid_E_01.ogg
+     Adequate. They will not challenge us again.
+  02 Sounds/StorytellerVoices/Mistress/RDF_DollRaid_E_02.ogg
+     Order restored. Clean the remains.
+  03 Sounds/StorytellerVoices/Mistress/RDF_DollRaid_E_03.ogg
+     Good. The defective batch has been rejected.
+
+[RDF_FacehuggerInfestation / START]
+  00 Sounds/StorytellerVoices/Mistress/RDF_FacehuggerInfestation_S_00.ogg
+     An infestation. Exterminate it—or learn what happens if you don't.
+  01 Sounds/StorytellerVoices/Mistress/RDF_FacehuggerInfestation_S_01.ogg
+     Keep them away from your faces. I prefer my dolls functional.
+  02 Sounds/StorytellerVoices/Mistress/RDF_FacehuggerInfestation_S_02.ogg
+     Small, fast, invasive. Do not let them choose the terms.
+  03 Sounds/StorytellerVoices/Mistress/RDF_FacehuggerInfestation_S_03.ogg
+     Contain the infestation before it becomes embarrassing.
+  04 Sounds/StorytellerVoices/Mistress/RDF_FacehuggerInfestation_S_04.ogg
+     They cling. You will not.
+
+[RDF_WigglerInfestation / START]
+  00 Sounds/StorytellerVoices/Mistress/RDF_WigglerInfestation_S_00.ogg
+     The infestation spreads. Handle it.
+  01 Sounds/StorytellerVoices/Mistress/RDF_WigglerInfestation_S_01.ogg
+     How unpleasant. Remove them.
+  02 Sounds/StorytellerVoices/Mistress/RDF_WigglerInfestation_S_02.ogg
+     Too much movement underfoot. Correct it.
+  03 Sounds/StorytellerVoices/Mistress/RDF_WigglerInfestation_S_03.ogg
+     Do not let the little things multiply unchecked.
+  04 Sounds/StorytellerVoices/Mistress/RDF_WigglerInfestation_S_04.ogg
+     An undignified problem. Solve it quickly.
+
+[RDF_FeralPulseIncident / START]
+  00 Sounds/StorytellerVoices/Mistress/RDF_FeralPulseIncident_S_00.ogg
+     The animals have received an irresistible little encouragement. Manage the consequences.
+  01 Sounds/StorytellerVoices/Mistress/RDF_FeralPulseIncident_S_01.ogg
+     The pulse has begun. Keep your adults alert.
+  02 Sounds/StorytellerVoices/Mistress/RDF_FeralPulseIncident_S_02.ogg
+     Local mature wildlife is becoming aggressively interested. Lock the doors.
+  03 Sounds/StorytellerVoices/Mistress/RDF_FeralPulseIncident_S_03.ogg
+     The animals are overstimulated. Your adult colonists should act accordingly.
+  04 Sounds/StorytellerVoices/Mistress/RDF_FeralPulseIncident_S_04.ogg
+     A feral pulse. Control the perimeter and keep your adults aware.
+
+[RDF_FeralPulseIncident / END]
+  00 Sounds/StorytellerVoices/Mistress/RDF_FeralPulseIncident_E_00.ogg
+     The pulse fades. Compose yourselves.
+  01 Sounds/StorytellerVoices/Mistress/RDF_FeralPulseIncident_E_01.ogg
+     The animals are settling. Restore order.
+  02 Sounds/StorytellerVoices/Mistress/RDF_FeralPulseIncident_E_02.ogg
+     The wildlife has calmed. I expect the colony to do the same.
+
+[MeteoriteImpact / START]
+  00 Sounds/StorytellerVoices/Mistress/MeteoriteImpact_S_00.ogg
+     Useful material has arrived. Collect it.
+  01 Sounds/StorytellerVoices/Mistress/MeteoriteImpact_S_01.ogg
+     A large hard delivery from orbit. Useful. Do not giggle.
+  02 Sounds/StorytellerVoices/Mistress/MeteoriteImpact_S_02.ogg
+     The sky has provided raw material. Retrieve it.
+  03 Sounds/StorytellerVoices/Mistress/MeteoriteImpact_S_03.ogg
+     Impact confirmed. Salvage what matters.
+
+[ResourcePodCrash / START]
+  00 Sounds/StorytellerVoices/Mistress/ResourcePodCrash_S_00.ogg
+     Supplies. Don't waste them.
+  01 Sounds/StorytellerVoices/Mistress/ResourcePodCrash_S_01.ogg
+     A delivery has arrived. Put it to work.
+  02 Sounds/StorytellerVoices/Mistress/ResourcePodCrash_S_02.ogg
+     Free resources are still resources. Collect them.
+  03 Sounds/StorytellerVoices/Mistress/ResourcePodCrash_S_03.ogg
+     Cargo has fallen into my territory. Claim it.
+
+[TraderCaravanArrival / START]
+  00 Sounds/StorytellerVoices/Mistress/TraderCaravanArrival_S_00.ogg
+     A supplier has arrived. Buy what the factory requires.
+  01 Sounds/StorytellerVoices/Mistress/TraderCaravanArrival_S_01.ogg
+     Traders. Spend with purpose.
+  02 Sounds/StorytellerVoices/Mistress/TraderCaravanArrival_S_02.ogg
+     A caravan approaches. Acquire useful stock, not distractions.
+  03 Sounds/StorytellerVoices/Mistress/TraderCaravanArrival_S_03.ogg
+     Merchants are here. Try to demonstrate restraint.
+
+[RDF_DronePulseIncident / START]
+  00 TEXT ONLY (future event): My machines have developed certain… needs. Attend to them.
+  01 TEXT ONLY (future event): The drones are restless. How convenient.
+
+[RDF_DronePulseIncident / END]
+  00 TEXT ONLY (future event): The signal ends. Their discipline returns.
+
+[RDF_Mimic / START]
+  00 TEXT ONLY (future event): You should learn to inspect your possessions.
+  01 TEXT ONLY (future event): The doll has found its prey.
+
+[RDF_Mimic / END]
+  00 TEXT ONLY (future event): Contained. Perhaps it can be useful.
+

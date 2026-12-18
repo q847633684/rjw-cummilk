@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <IncidentDef>
+    <defName>RDF_FacehuggerInfestation</defName>
+    <label>facehugger infestation</label>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>RDF.Creatures.IncidentWorker_RDFFacehuggerInfestation</workerClass>
+    <letterLabel>Facehugger infestation</letterLabel>
+    <letterText>A glossy synthetic nest has established itself in a roofed cave or tunnel, and several RDF Facehuggers are already active nearby.</letterText>
+    <letterDef>ThreatSmall</letterDef>
+    <baseChance>0.35</baseChance>
+    <minRefireDays>30</minRefireDays>
+    <earliestDay>7</earliestDay>
+    <category>ThreatSmall</category>
+    <pointsScaleable>false</pointsScaleable>
+  </IncidentDef>
+</Defs>

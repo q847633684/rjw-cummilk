@@ -1,0 +1,19 @@
+RDF Robotics v0.2a10 - Overseer sniper / Weapons bridge
+
+Changes:
+- Added automatic Overseer weapon bridge for RDF_AntiMaterialRifle.
+- Overseer Mk-I / Mk-II / Mk-III use the same real RDF_AntiMaterialRifle ThingDef that colonists can craft and equip.
+- Robotics keeps the bridge soft: no hard RDF Weapons dependency is added. If RDF Weapons is absent, Overseer keeps its existing melee fallback.
+- Existing Security dual-weapon LMG/shotgun logic remains unchanged.
+- Drone-created Security/Overseer weapon instances are internal equipment: drop/transfer attempts destroy the internal instance instead of creating free loot.
+- Overseer AMR rendering is suppressed only for the Overseer-owned instance via PawnRenderUtility.DrawEquipmentAiming. Colonists render the RDF AMR normally.
+- Repeated spawn/load/rare-tick checks reuse the correct equipped weapon and do not create duplicates.
+
+Runtime test targets:
+1. With RDF Weapons active, Overseer Mk-I/Mk-II/Mk-III receive RDF_AntiMaterialRifle.
+2. Overseer fires the AMR correctly at long range.
+3. The separate gun sprite is NOT drawn over the Overseer pawn.
+4. A colonist can craft/equip/fire the same RDF_AntiMaterialRifle and its sprite DOES render normally.
+5. Killing/stripping/transferring an Overseer does not create a free AMR on the map/in a container.
+6. Security drones still switch correctly between RDF_PrecisionLMG and RDF_AutomaticCombatShotgun.
+7. No item duplication on repeated load/spawn cycles.

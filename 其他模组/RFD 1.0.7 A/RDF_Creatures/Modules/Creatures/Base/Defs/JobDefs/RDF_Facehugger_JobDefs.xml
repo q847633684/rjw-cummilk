@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>RDF_FacehuggerAttach</defName>
+    <driverClass>RDF.Creatures.JobDriver_RDFFacehuggerAttach</driverClass>
+    <reportString>attaching to TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>RDF_FacehuggerReturnNest</defName>
+    <driverClass>RDF.Creatures.JobDriver_RDFFacehuggerReturnNest</driverClass>
+    <reportString>returning to nest</reportString>
+    <playerInterruptible>false</playerInterruptible>
+  </JobDef>
+
+</Defs>

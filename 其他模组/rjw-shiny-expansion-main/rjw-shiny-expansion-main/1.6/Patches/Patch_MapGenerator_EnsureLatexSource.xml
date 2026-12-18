@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    1.6 does not use MapGeneratorDef defName="Base" (patch xpath missed → error).
+    Add EnsureLatexSource to every MapGeneratorDef that has genSteps.
+    GenStep_EnsureLatexSource early-outs unless GameInitData is present and a
+    starting colonist has Latex lover, so encounter/quest maps are unaffected.
+  -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/MapGeneratorDef/genSteps</xpath>
+    <value>
+      <li>EnsureLatexSource</li>
+    </value>
+  </Operation>
+</Patch>

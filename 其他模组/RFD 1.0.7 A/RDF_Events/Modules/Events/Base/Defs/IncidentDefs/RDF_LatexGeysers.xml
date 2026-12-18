@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <IncidentDef>
+    <defName>RDF_LatexGeysers</defName>
+    <label>latex geysers</label>
+    <category>ThreatSmall</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>RDF.Events.Geysers.IncidentWorker_RDFLatexGeysers</workerClass>
+    <letterLabel>Latex geysers</letterLabel>
+    <letterText>Temporary pressurized latex vents have opened near the colony. They periodically spray the surrounding ground with liquid latex and will collapse after several hours.</letterText>
+    <letterDef>ThreatSmall</letterDef>
+    <baseChance>1.15</baseChance>
+    <minRefireDays>16</minRefireDays>
+    <earliestDay>5</earliestDay>
+    <pointsScaleable>true</pointsScaleable>
+    <minThreatPoints>180</minThreatPoints>
+  </IncidentDef>
+</Defs>

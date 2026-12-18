@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>RDF_BasicDollCoreAfterglow</defName>
+    <label>doll-core neural afterglow</label>
+    <description>The recent RDF neural imprint has left the subject unusually receptive and overstimulated. This lasts for roughly one day. With RJW active, an optional compatibility patch raises RJW interaction frequency without any RDF polling loop.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <!-- Intentionally empty in the base mod. Optional RJW patch adds its stat modifier here. -->
+        <statOffsets />
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RDF_AdvancedDollCoreAftermath</defName>
+    <label>advanced doll-core neural overload</label>
+    <description>The advanced nonlethal imprint process has overloaded the subject's behavioural control systems. Without RJW this remains a short-lived scan aftermath marker; the RJW-specific behaviour is isolated in an optional patch.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>5000</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li />
+    </stages>
+  </HediffDef>
+</Defs>

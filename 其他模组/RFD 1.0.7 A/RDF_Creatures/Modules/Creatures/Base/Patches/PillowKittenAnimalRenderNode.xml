@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PawnRenderTreeDef[defName="Animal"]/root/children</xpath>
+    <value>
+      <li>
+        <debugLabel>RDFPillowKittenVisibleVariant</debugLabel>
+        <nodeClass>RDF.Creatures.PawnRenderNode_RDFPillowKittenVariant</nodeClass>
+        <workerClass>RDF.Creatures.PawnRenderNodeWorker_RDFPillowKittenVariant</workerClass>
+        <overlayLayer>Body</overlayLayer>
+        <baseLayer>101</baseLayer>
+      </li>
+    </value>
+  </Operation>
+</Patch>

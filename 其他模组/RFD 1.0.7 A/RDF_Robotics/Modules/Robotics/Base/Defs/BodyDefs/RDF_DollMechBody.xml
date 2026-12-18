@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Gives the humanoid support drone an explicit TalkingSource while remaining a mechanical body. -->
+  <BodyPartDef>
+    <defName>RDF_VoiceEmitter</defName>
+    <label>voice emitter</label>
+    <hitPoints>12</hitPoints>
+    <permanentInjuryChanceFactor>0</permanentInjuryChanceFactor>
+    <skinCovered>false</skinCovered>
+    <solid>true</solid>
+    <alive>false</alive>
+    <bleedRate>0</bleedRate>
+    <tags>
+      <li>TalkingSource</li>
+    </tags>
+  </BodyPartDef>
+
+  <BodyDef>
+    <defName>RDF_DollMechBody</defName>
+    <label>RDF doll mech</label>
+    <corePart>
+      <def>MechanicalThoraxCanManipulate</def>
+      <height>Middle</height>
+      <depth>Outside</depth>
+      <groups><li>Torso</li></groups>
+      <parts>
+        <li>
+          <def>MechanicalNeck</def>
+          <coverage>0.10</coverage>
+          <height>Top</height>
+          <parts>
+            <li>
+              <def>MechanicalHead</def>
+              <coverage>0.80</coverage>
+              <groups><li>HeadAttackTool</li></groups>
+              <parts>
+                <li><def>ArtificialBrain</def><coverage>0.10</coverage><depth>Inside</depth></li>
+                <li><def>SightSensor</def><customLabel>sight sensor</customLabel><coverage>0.13</coverage></li>
+                <li><def>HearingSensor</def><customLabel>hearing sensor</customLabel><coverage>0.10</coverage></li>
+                <li><def>SmellSensor</def><coverage>0.08</coverage></li>
+                <li><def>RDF_VoiceEmitter</def><coverage>0.08</coverage></li>
+              </parts>
+            </li>
+          </parts>
+        </li>
+        <li><def>SmallMechanicalLeg</def><customLabel>left leg</customLabel><coverage>0.20</coverage><height>Bottom</height><parts><li><def>SmallMechanicalFoot</def><customLabel>left foot</customLabel><coverage>0.20</coverage></li></parts></li>
+        <li><def>SmallMechanicalLeg</def><customLabel>right leg</customLabel><coverage>0.20</coverage><height>Bottom</height><parts><li><def>SmallMechanicalFoot</def><customLabel>right foot</customLabel><coverage>0.20</coverage></li></parts></li>
+        <li><def>Chest</def><coverage>0.05</coverage><height>Middle</height><depth>Outside</depth><groups><li>Torso</li></groups></li>
+        <li><def>Genitals</def><coverage>0.03</coverage><height>Bottom</height><depth>Outside</depth></li>
+        <li><def>Anus</def><coverage>0.02</coverage><height>Bottom</height><depth>Outside</depth></li>
+        <li><def>Reactor</def><coverage>0.06</coverage><depth>Inside</depth></li>
+        <li><def>FluidReprocessor</def><coverage>0.04</coverage><depth>Inside</depth></li>
+      </parts>
+    </corePart>
+  </BodyDef>
+</Defs>

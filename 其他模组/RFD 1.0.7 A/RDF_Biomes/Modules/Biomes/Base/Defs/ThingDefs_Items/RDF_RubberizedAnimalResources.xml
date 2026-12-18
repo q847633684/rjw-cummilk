@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="LeatherBase">
+    <defName>RDF_RubberizedLeather</defName>
+    <label>rubberized leather</label>
+    <description>Leather from an animal permanently altered by an RDF biome. The hide remains flexible, but has a smooth rubbery surface, unusual durability, and very low flammability.</description>
+    <graphicData>
+      <color>(54,28,72)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>3.2</MarketValue>
+      <Flammability>0.15</Flammability>
+      <StuffPower_Armor_Sharp>1.00</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>0.30</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>2.00</StuffPower_Armor_Heat>
+      <StuffPower_Insulation_Cold>20</StuffPower_Insulation_Cold>
+      <StuffPower_Insulation_Heat>18</StuffPower_Insulation_Heat>
+    </statBases>
+    <stuffProps>
+      <color>(54,28,72)</color>
+      <commonality>0</commonality>
+      <statFactors>
+        <MaxHitPoints>1.6</MaxHitPoints>
+        <Beauty>2</Beauty>
+      </statFactors>
+    </stuffProps>
+  </ThingDef>
+
+  <ThingDef ParentName="WoolBase">
+    <defName>RDF_RubberizedWool</defName>
+    <label>rubberized wool</label>
+    <description>Soft synthetic-feeling wool shorn from a rubberized muffalo. Its fibers are glossy, springy, warm, and unusually resistant to ignition.</description>
+    <possessionCount>30</possessionCount>
+    <graphicData>
+      <color>(56,190,215)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>3.6</MarketValue>
+      <Flammability>0.15</Flammability>
+      <StuffPower_Armor_Sharp>0.45</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>0.05</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>1.40</StuffPower_Armor_Heat>
+      <StuffPower_Insulation_Cold>30</StuffPower_Insulation_Cold>
+      <StuffPower_Insulation_Heat>15</StuffPower_Insulation_Heat>
+    </statBases>
+    <stuffProps>
+      <color>(56,190,215)</color>
+      <commonality>0</commonality>
+      <statFactors>
+        <Flammability>0.7</Flammability>
+        <Beauty>1.8</Beauty>
+      </statFactors>
+    </stuffProps>
+  </ThingDef>
+
+  <ThingDef ParentName="LeatherBase">
+    <defName>RDF_RubberizedThrumbofur</defName>
+    <label>rubberized thrumbofur</label>
+    <description>The pearl-silver hide of a rubberized thrumbo. It retains the extraordinary strength and insulation of thrumbofur while gaining a smooth synthetic finish and exceptional resistance to heat and fire.</description>
+    <graphicData>
+      <color>(220,220,236)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>16.0</MarketValue>
+      <Flammability>0.08</Flammability>
+      <StuffPower_Armor_Sharp>2.20</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>0.40</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>2.50</StuffPower_Armor_Heat>
+      <StuffPower_Insulation_Cold>36</StuffPower_Insulation_Cold>
+      <StuffPower_Insulation_Heat>26</StuffPower_Insulation_Heat>
+    </statBases>
+    <stuffProps>
+      <color>(220,220,236)</color>
+      <commonality>0</commonality>
+      <statFactors>
+        <MaxHitPoints>2.2</MaxHitPoints>
+        <Beauty>10</Beauty>
+      </statFactors>
+    </stuffProps>
+  </ThingDef>
+
+
+  <ThingDef ParentName="OrganicProductBase">
+    <defName>RDF_RubberizedMeat</defName>
+    <label>rubberized meat</label>
+    <description>Raw flesh from an animal permanently altered by an RDF biome. It has a glossy black-violet surface with vivid pink tissue beneath, but can be handled and cooked anywhere ordinary raw meat is accepted.</description>
+    <graphicData>
+      <texPath>RDF/Items/RubberizedMeat</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <statBases>
+      <MarketValue>2.0</MarketValue>
+      <Mass>0.03</Mass>
+      <Nutrition>0.05</Nutrition>
+      <FoodPoisonChanceFixedHuman>0.02</FoodPoisonChanceFixedHuman>
+      <Flammability>0.15</Flammability>
+    </statBases>
+    <thingCategories>
+      <li>MeatRaw</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>Meat</foodType>
+      <preferability>RawBad</preferability>
+      <tasteThought>AteRawFood</tasteThought>
+      <ingestEffect>EatMeat</ingestEffect>
+      <ingestSound>RawMeat_Eat</ingestSound>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>2</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+    <allowedArchonexusCount>200</allowedArchonexusCount>
+  </ThingDef>
+
+</Defs>

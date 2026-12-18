@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<loadFolders>
+  <v1.6>
+    <li>Modules/SpermSystems/Base</li>
+    <li>Modules/SpermSystems/Integrations/Autofeed</li>
+    <li>Modules/SpermSystems/Integrations/Shower</li>
+    <li IfModActive="rim.job.world">Modules/SpermSystems/Integrations/RJW</li>
+    <li IfModActive="Nals.FacialAnimation">Modules/SpermSystems/Integrations/NLFacial</li>
+  </v1.6>
+</loadFolders>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Internal-only body type used for a temporary Sized Apparel skeleton lookup.
+       Pawns with the Rubber Bitch body gene remain vanilla Female at all other times. -->
+  <BodyTypeDef>
+    <defName>RDFBody_RubberBitchAnchor</defName>
+    <bodyNakedGraphicPath>Things/Pawn/Humanlike/Bodies/Naked_Female</bodyNakedGraphicPath>
+    <bodyDessicatedGraphicPath>Things/Pawn/Humanlike/Bodies/Dessicated/Dessicated_Female</bodyDessicatedGraphicPath>
+  </BodyTypeDef>
+
+  <!-- Internal-only body type used for Dollmare Sized Apparel/RJW body-part placement.
+       The pawn remains vanilla Female outside the temporary SAZ skeleton lookup. -->
+  <BodyTypeDef>
+    <defName>RDFBody_DollmareAnchor</defName>
+    <bodyNakedGraphicPath>Things/Pawn/Humanlike/Bodies/Naked_Female</bodyNakedGraphicPath>
+    <bodyDessicatedGraphicPath>Things/Pawn/Humanlike/Bodies/Dessicated/Dessicated_Female</bodyDessicatedGraphicPath>
+  </BodyTypeDef>
+  <!-- Internal-only body type used for Sentient Display Doll Sized Apparel/RJW body-part placement.
+       The pawn remains vanilla Female outside the temporary SAZ skeleton lookup. -->
+  <BodyTypeDef>
+    <defName>RDFBody_SentientDisplayDollAnchor</defName>
+    <bodyNakedGraphicPath>Things/Pawn/Humanlike/Bodies/Naked_Female</bodyNakedGraphicPath>
+    <bodyDessicatedGraphicPath>Things/Pawn/Humanlike/Bodies/Dessicated/Dessicated_Female</bodyDessicatedGraphicPath>
+  </BodyTypeDef>
+
+</Defs>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>RDF_SyntheticSkeletonFrame</defName>
+    <label>RDF synthetic skeleton</label>
+    <description>A flexible composite skeletal frame reinforces the pawn against blunt trauma without turning the body into rigid armor.</description>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><statOffsets><ArmorRating_Blunt>0.08</ArmorRating_Blunt></statOffsets></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RDF_LivingLatexHeart</defName>
+    <label>living latex heart</label>
+    <description>A reinforced living-latex heart pumps with slightly improved efficiency.</description>
+    <isBad>false</isBad><everCurableByItem>false</everCurableByItem>
+    <stages><li><capMods><li><capacity>BloodPumping</capacity><postFactor>1.05</postFactor></li></capMods></li></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>RDF_LivingLatexLung</defName>
+    <label>living latex lung</label>
+    <description>A compliant synthetic lung contributes to improved breathing efficiency.</description>
+    <isBad>false</isBad><everCurableByItem>false</everCurableByItem>
+    <stages><li><capMods><li><capacity>Breathing</capacity><offset>0.025</offset></li></capMods></li></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>RDF_LivingLatexLiver</defName>
+    <label>living latex liver</label>
+    <description>A synthetic-latex liver improves filtration efficiency.</description>
+    <isBad>false</isBad><everCurableByItem>false</everCurableByItem>
+    <stages><li><capMods><li><capacity>BloodFiltration</capacity><offset>0.025</offset></li></capMods></li></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>RDF_LivingLatexKidney</defName>
+    <label>living latex kidney</label>
+    <description>A reinforced synthetic kidney contributes to improved filtration efficiency.</description>
+    <isBad>false</isBad><everCurableByItem>false</everCurableByItem>
+    <stages><li><capMods><li><capacity>BloodFiltration</capacity><offset>0.0125</offset></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RDF_PolymerMuscleEffect</defName>
+    <label>polymer muscle bundles</label>
+    <description>Glossy polymer muscle fibers reinforce the pawn's major musculature.</description>
+    <isBad>false</isBad><everCurableByItem>false</everCurableByItem>
+    <stages><li><capMods><li><capacity>Moving</capacity><postFactor>1.05</postFactor></li><li><capacity>Manipulation</capacity><postFactor>1.05</postFactor></li></capMods></li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RDF_SelfSealingCirculationEffect</defName>
+    <label>self-sealing circulation</label>
+    <description>Synthetic vessels and carrier fluid rapidly pinch down leaks, reducing bleeding.</description>
+    <isBad>false</isBad><everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RDF_BatteryInterfaceEffect</defName>
+    <label>battery interface</label>
+    <description>An internal RDF power lattice is present and ready for future charging-system integration.</description>
+    <isBad>false</isBad><everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RDF_OpticSensorMeshEffect</defName>
+    <label>optic sensor mesh</label>
+    <description>Layered synthetic optics reconstruct a useful image even in total darkness.</description>
+    <isBad>false</isBad><everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+</Defs>

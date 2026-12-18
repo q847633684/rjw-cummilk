@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Uses the vanilla rescue scanner/job, attached to Firefighter so every RDF Mk-I can rescue. -->
+  <WorkGiverDef>
+    <defName>RDF_EmergencyRescue</defName>
+    <label>RDF emergency rescue</label>
+    <giverClass>WorkGiver_RescueDowned</giverClass>
+    <workType>Firefighter</workType>
+    <verb>rescue</verb>
+    <gerund>rescuing</gerund>
+    <priorityInType>55</priorityInType>
+    <emergency>true</emergency>
+    <directOrderable>false</directOrderable>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+    <canBeDoneByMechs>true</canBeDoneByMechs>
+  </WorkGiverDef>
+</Defs>

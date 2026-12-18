@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+  <IncidentDef>
+    <defName>RDF_Odyssey_RubberiumFragmentCollision</defName>
+    <label>Rubberium fragment collision</label>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>RDF.OdysseyEvents.Biomes.IncidentWorker_RDFRubberiumFragmentCollision</workerClass>
+    <baseChance>0.16</baseChance>
+    <minRefireDays>35</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+    <letterLabel>Rubberium fragment collision</letterLabel>
+    <letterText>A small asteroid fragment has collided with the local asteroid mass and become lodged against it. Scans show crystallized rubber and several pockets of Rubberium inside the new fragment.</letterText>
+    <letterDef>PositiveEvent</letterDef>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>RDF_Odyssey_RubberiumLatticeGrowth</defName>
+    <label>Rubberium lattice growth</label>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>RDF.OdysseyEvents.Biomes.IncidentWorker_RDFRubberiumLatticeGrowth</workerClass>
+    <baseChance>0.14</baseChance>
+    <minRefireDays>30</minRefireDays>
+    <earliestDay>8</earliestDay>
+    <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+    <letterLabel>Rubberium lattice growth</letterLabel>
+    <letterText>A section of the asteroid's Vacstone has abruptly recrystallized into an RDF rubber lattice. Fresh Rubberium veins are embedded throughout the transformed rock.</letterText>
+    <letterDef>PositiveEvent</letterDef>
+  </IncidentDef>
+</Defs>

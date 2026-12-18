@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <Vehicles.VehicleDef ParentName="BaseVehiclePawn">
+    <defName>RDF_Dolltros</defName>
+    <label>RDF Dolltros</label>
+    <description>Large RDF 6x6 troop transporter rebuilt directly on top of the RimThunder GAZ-63 in-game texture geometry. This baseline vehicle is intentionally simple: a durable personnel carrier with no weapon systems.</description>
+    <graphicData>
+      <texPath>Things/Vehicles/RDF/Dolltros/RDF_Dolltros</texPath>
+      <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(4.2, 7.2)</drawSize>
+    </graphicData>
+    <fillPercent>1</fillPercent>
+    <buildDef>RDF_Dolltros_Blueprint</buildDef>
+    <size>(2, 5)</size>
+    <vehicleCategory>Transport</vehicleCategory>
+    <techLevel>Industrial</techLevel>
+    <vehicleType>Land</vehicleType>
+    <soundOneShotsOnEvent>
+      <li><key>IgnitionOn</key><value>RDF_TigerII_EngineStart</value></li>
+      <li><key>IgnitionOff</key><value>RDF_TigerII_EngineStop</value></li>
+    </soundOneShotsOnEvent>
+    <soundSustainersOnEvent>
+      <li><start>IgnitionOn</start><stop>IgnitionOff</stop><value>RDF_TigerII_EngineLoop</value></li>
+    </soundSustainersOnEvent>
+    <statBases>
+      <MarketValue>3900</MarketValue>
+      <ArmorRating_Blunt>0.40</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.60</ArmorRating_Sharp>
+      <ArmorRating_Heat>0.50</ArmorRating_Heat>
+      <Flammability>0.35</Flammability>
+    </statBases>
+    <vehicleStats>
+      <Mass>2100</Mass>
+      <MoveSpeed>7.4</MoveSpeed>
+      <CargoCapacity>560</CargoCapacity>
+      <RepairRate>0.30</RepairRate>
+      <AccelerationRate>0.070</AccelerationRate>
+      <BodyIntegrity>1</BodyIntegrity>
+    </vehicleStats>
+    <properties>
+      <diagonalRotation>true</diagonalRotation>
+      <worldSpeedMultiplier>1.0</worldSpeedMultiplier>
+      <offRoadMultiplier>0.92</offRoadMultiplier>
+      <winterSpeedMultiplier>1.0</winterSpeedMultiplier>
+      <roles>
+        <li>
+          <key>driver</key><label>driver</label><slots>1</slots><slotsToOperate>1</slotsToOperate>
+          <handlingTypes><li>Movement</li></handlingTypes>
+          <hitbox><cells><li>(0, 2)</li></cells></hitbox>
+        </li>
+        <li>
+          <key>passengers</key><label>passengers</label><slots>8</slots>
+          <hitbox><cells><li>(0, 1)</li><li>(0, 0)</li><li>(0, -1)</li><li>(0, -2)</li></cells></hitbox>
+        </li>
+      </roles>
+    </properties>
+    <comps>
+      <li Class="Vehicles.CompProperties_FueledTravel">
+        <fuelType>Chemfuel</fuelType><leakDef>Filth_Fuel</leakDef><fuelConsumptionRate>18</fuelConsumptionRate><fuelCapacity>150</fuelCapacity><fuelConsumptionWorldMultiplier>0.85</fuelConsumptionWorldMultiplier>
+      </li>
+      <li Class="Vehicles.CompProperties_UpgradeTree">
+        <def>RDF_Dolltros_UpgradeTree</def>
+      </li>
+    </comps>
+    <components>
+      <li><key>Engine</key><label>engine</label><health>180</health><priorityStatEfficiency>true</priorityStatEfficiency><depth>Internal</depth><hitWeight>8</hitWeight><categories><li>MoveSpeed</li></categories></li>
+      <li><key>LeftWheels</key><label>left wheels</label><health>220</health><depth>External</depth><tags><li>Wheel</li></tags><hitbox><fallthrough>false</fallthrough><side>Left</side></hitbox><categories><li>MoveSpeed</li></categories></li>
+      <li><key>RightWheels</key><label>right wheels</label><health>220</health><depth>External</depth><tags><li>Wheel</li></tags><hitbox><fallthrough>false</fallthrough><side>Right</side></hitbox><categories><li>MoveSpeed</li></categories></li>
+      <li><key>FrontArmor</key><label>front armor</label><health>260</health><depth>External</depth><armor><ArmorRating_Blunt>0.35</ArmorRating_Blunt><ArmorRating_Sharp>0.55</ArmorRating_Sharp></armor><hitbox><side>Front</side></hitbox></li>
+      <li><key>LeftArmor</key><label>left armor</label><health>220</health><depth>External</depth><armor><ArmorRating_Blunt>0.28</ArmorRating_Blunt><ArmorRating_Sharp>0.42</ArmorRating_Sharp></armor><hitbox><side>Left</side></hitbox></li>
+      <li><key>RightArmor</key><label>right armor</label><health>220</health><depth>External</depth><armor><ArmorRating_Blunt>0.28</ArmorRating_Blunt><ArmorRating_Sharp>0.42</ArmorRating_Sharp></armor><hitbox><side>Right</side></hitbox></li>
+      <li><key>RearArmor</key><label>rear armor</label><health>200</health><depth>External</depth><armor><ArmorRating_Blunt>0.22</ArmorRating_Blunt><ArmorRating_Sharp>0.35</ArmorRating_Sharp></armor><hitbox><side>Back</side></hitbox></li>
+      <li><key>FuelTank</key><label>fuel tank</label><health>110</health><depth>Internal</depth><hitWeight>6</hitWeight><reactors><li Class="Vehicles.Reactor_FuelLeak" /></reactors></li>
+    </components>
+  </Vehicles.VehicleDef>
+</Defs>

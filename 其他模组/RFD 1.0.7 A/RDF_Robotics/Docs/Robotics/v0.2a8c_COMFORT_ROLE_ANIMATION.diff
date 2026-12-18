@@ -1,0 +1,167 @@
+--- /mnt/data/robotics_src/part3/RDF_Robotics/Source/RDFRobotics/RDFRoboticsRJW.cs	2026-09-05 19:39:46.000000000 +0000
++++ /mnt/data/robotics_work/RDF_Robotics/Source/RDFRobotics/RDFRoboticsRJW.cs	2026-09-06 11:44:50.862158342 +0000
+@@ -196,7 +196,12 @@
+ 
+             for (int i = 0; i < candidates.Count; i++)
+             {
+-                if (RDFRJWInteractionUtility.TryStartConsensualSex(p, candidates[i])) return;
++                // Comfort drones are intentionally biased toward the passive/responding side.
++                // This is a preference, not a hard lock: if RJW cannot resolve a valid interaction
++                // in the preferred direction, TryStartComfortBiasedSex falls back to the opposite
++                // orientation so anatomy/interaction compatibility remains authoritative.
++                bool preferPassive = Rand.Chance(0.70f);
++                if (RDFRJWInteractionUtility.TryStartComfortBiasedSex(p, candidates[i], preferPassive)) return;
+             }
+         }
+ 
+@@ -373,6 +378,24 @@
+             return FloatMenuUtility.DecoratePrioritizedTask(option, initiator, partner);
+         }
+ 
++        public static bool TryStartComfortBiasedSex(Pawn comfort, Pawn partner, bool preferPassive)
++        {
++            if (!RDFDroneUtility.IsComfort(comfort))
++                return TryStartConsensualSex(comfort, partner);
++
++            // In RJW the initiator/partner direction strongly influences which role set is
++            // resolved. For the requested ~70% passive Comfort behavior, try the other pawn as
++            // initiator first. RJW still performs the real anatomy and interaction resolution.
++            if (preferPassive)
++            {
++                if (TryStartConsensualSex(partner, comfort)) return true;
++                return TryStartConsensualSex(comfort, partner);
++            }
++
++            if (TryStartConsensualSex(comfort, partner)) return true;
++            return TryStartConsensualSex(partner, comfort);
++        }
++
+         public static bool TryStartConsensualSex(Pawn initiator, Pawn partner)
+         {
+             if (!CanPair(initiator, partner)) return false;
+@@ -399,6 +422,70 @@
+     }
+ 
+     /// <summary>
++    /// Optional Rimworld Animations compatibility for Comfort Drones. The drone keeps its real
++    /// mech race and AI; it is only treated as Human/humanlike while c0ffee's animation tests
++    /// decide which animation family may be used.
++    /// </summary>
++    public static class RDFComfortAnimationFamilyUtility
++    {
++        public const string AnimationsPackageId = "c0ffee.rimworld.animations";
++        private static FieldInfo raceListField;
++
++        public static void SetRaceListField(FieldInfo field)
++        {
++            raceListField = field;
++        }
++
++        public static bool UsesHumanlikeAnimationFamily(Pawn pawn)
++        {
++            return RDFDroneUtility.IsComfort(pawn);
++        }
++
++        public static bool MatchesHumanRaceAlias(object pawnTest, Pawn pawn)
++        {
++            if (pawnTest == null || !RDFDroneUtility.IsComfort(pawn) || raceListField == null)
++                return false;
++
++            System.Collections.IEnumerable rawRaces;
++            try
++            {
++                rawRaces = raceListField.GetValue(pawnTest) as System.Collections.IEnumerable;
++            }
++            catch
++            {
++                return false;
++            }
++
++            if (rawRaces == null) return false;
++            foreach (object entry in rawRaces)
++            {
++                ThingDef def = entry as ThingDef;
++                if (def != null && string.Equals(def.defName, "Human", StringComparison.OrdinalIgnoreCase))
++                    return true;
++            }
++            return false;
++        }
++    }
++
++    public static class Patch_RJWAnimations_ComfortHumanlikeFamily
++    {
++        public static void Postfix(Pawn pawn, ref bool __result)
++        {
++            if (!__result && RDFComfortAnimationFamilyUtility.UsesHumanlikeAnimationFamily(pawn))
++                __result = true;
++        }
++    }
++
++    public static class Patch_RJWAnimations_ComfortHumanRace
++    {
++        public static void Postfix(object __instance, Pawn pawn, ref bool __result)
++        {
++            if (!__result && RDFComfortAnimationFamilyUtility.MatchesHumanRaceAlias(__instance, pawn))
++                __result = true;
++        }
++    }
++
++    /// <summary>
+     /// RimWorld 1.6 discovers FloatMenuOptionProvider subclasses automatically. RJW's stock
+     /// provider only treats RaceProps.Humanlike pawns as normal sex targets and also rejects
+     /// player-controlled Biotech mechs at its control gate. This narrow provider only activates
+@@ -634,7 +721,7 @@
+             h.PatchAll(Assembly.GetExecutingAssembly());
+             PatchOptional(h);
+             AddDroneCompToDefs();
+-            Log.Message("[RDF Robotics] v0.2a8 full tier/research/recharger pass initialized.");
++            Log.Message("[RDF Robotics] v0.2a8c Comfort passive-role bias + human-animation bridge initialized.");
+         }
+ 
+         private static void AddDroneCompToDefs()
+@@ -693,6 +780,45 @@
+                 MethodInfo gen = AccessTools.Method(basePreg, "GenerateBabies");
+                 if (gen != null) h.Patch(gen, postfix: new HarmonyMethod(typeof(RDFRoboticsBootstrap), "GenerateBabiesPostfix"));
+             }
++
++            PatchComfortAnimationFamily(h);
++        }
++
++        private static void PatchComfortAnimationFamily(Harmony h)
++        {
++            if (!ModsConfig.IsActive(RDFComfortAnimationFamilyUtility.AnimationsPackageId)) return;
++
++            try
++            {
++                Type humanlikeTestType = AccessTools.TypeByName("Rimworld_Animations.PawnTest_Humanlike");
++                Type raceTestType = AccessTools.TypeByName("Rimworld_Animations.PawnTest_Race");
++                if (humanlikeTestType == null || raceTestType == null)
++                {
++                    Log.Warning("[RDF Robotics] Comfort human-animation bridge skipped: Rimworld Animations pawn tests not found.");
++                    return;
++                }
++
++                MethodInfo humanlikeTarget = AccessTools.Method(humanlikeTestType, "PawnTest", new Type[] { typeof(Pawn) });
++                MethodInfo raceTarget = AccessTools.Method(raceTestType, "PawnTest", new Type[] { typeof(Pawn) });
++                MethodInfo humanlikePostfix = AccessTools.Method(typeof(Patch_RJWAnimations_ComfortHumanlikeFamily), "Postfix");
++                MethodInfo racePostfix = AccessTools.Method(typeof(Patch_RJWAnimations_ComfortHumanRace), "Postfix");
++                FieldInfo racesField = AccessTools.Field(raceTestType, "races");
++
++                if (humanlikeTarget == null || raceTarget == null || humanlikePostfix == null || racePostfix == null || racesField == null)
++                {
++                    Log.Warning("[RDF Robotics] Comfort human-animation bridge skipped: expected RimWorld 1.6 animation test members were not found.");
++                    return;
++                }
++
++                RDFComfortAnimationFamilyUtility.SetRaceListField(racesField);
++                h.Patch(humanlikeTarget, postfix: new HarmonyMethod(humanlikePostfix));
++                h.Patch(raceTarget, postfix: new HarmonyMethod(racePostfix));
++                Log.Message("[RDF Robotics] Comfort Drone animation bridge active: Mk-I/II/III use the Human/humanlike Rimworld Animations family for RJW scenes.");
++            }
++            catch (Exception ex)
++            {
++                Log.Error("[RDF Robotics] Failed to install Comfort human-animation bridge: " + ex);
++            }
+         }
+ 
+         public static void IsUnsexyRobotPostfix(Pawn pawn, ref bool __result)

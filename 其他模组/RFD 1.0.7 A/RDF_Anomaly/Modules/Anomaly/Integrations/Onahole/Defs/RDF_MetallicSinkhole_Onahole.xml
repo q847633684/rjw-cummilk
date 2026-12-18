@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>RDF_BeOnaholeMetallicSinkhole</defName>
+    <driverClass>RDF.Anomaly.Onahole.JobDriver_BeOnahole_MetallicSinkhole</driverClass>
+    <reportString>trapped in the metallic sinkhole.</reportString>
+  </JobDef>
+</Defs>

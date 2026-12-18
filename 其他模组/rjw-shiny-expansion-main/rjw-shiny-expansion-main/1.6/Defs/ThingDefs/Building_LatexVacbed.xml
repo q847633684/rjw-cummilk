@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Not a Building_Bed — ordinary furniture entered only via vacbed jobs. -->
+  <ThingDef ParentName="FurnitureBase">
+    <defName>LatexVacbed</defName>
+    <label>latex vacbed</label>
+    <description>A sealed latex vacuum bed. A pawn can be force-bound inside as a vacbed toy. Once sealed they are fully immobilised and can only be released by another colonist.</description>
+    <thingClass>ShinyExpansion.Building_LatexVacbed</thingClass>
+
+    <graphicData>
+      <texPath>Things/Building/Furniture/Vacbed/Vacbed_empty</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(2,2)</drawSize>
+      <damageData>
+        <rect>(0.05,0.05,1.9,1.9)</rect>
+      </damageData>
+      <shadowData>
+        <volume>(1.8, 0.2, 1.8)</volume>
+      </shadowData>
+    </graphicData>
+
+    <drawerType>RealtimeOnly</drawerType>
+
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToBuild>2200</WorkToBuild>
+      <Flammability>0.4</Flammability>
+      <Beauty>2</Beauty>
+      <Mass>50</Mass>
+    </statBases>
+
+    <size>(2,2)</size>
+    <fillPercent>0.4</fillPercent>
+    <pathCost>30</pathCost>
+    <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+    <rotatable>true</rotatable>
+    <!-- 2×2 footprint. defaultPlacingRot South. -->
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <selectable>true</selectable>
+    <canOverlapZones>false</canOverlapZones>
+    <tickerType>Rare</tickerType>
+    <placeWorkers Inherit="False" />
+
+    <costList>
+      <!-- Aligned with 2×2 furniture (double bed ~85 stuff) + specialty latex seal -->
+      <Steel>45</Steel>
+      <Latex>30</Latex>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+
+    <building>
+      <expandHomeArea>false</expandHomeArea>
+      <ai_neverTrashThis>true</ai_neverTrashThis>
+    </building>
+
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="ShinyExpansion.CompProperties_LatexVacbed" />
+    </comps>
+
+    <researchPrerequisites>
+      <li>VacuumBondage</li>
+    </researchPrerequisites>
+
+    <designationCategory>Furniture</designationCategory>
+    <uiIconScale>0.85</uiIconScale>
+  </ThingDef>
+</Defs>

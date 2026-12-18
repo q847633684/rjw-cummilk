@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Mutagen and Mutation exposes transformation immunity as a marker DefModExtension.
+       Add the same marker to RDF Rubber Genitalia only when that mod is actually loaded. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="RDF_Gene_RubberGenitalia"]</xpath>
+    <value>
+      <modExtensions>
+        <li Class="GasDrivenMod.DefModExtension_TransformationImmunity" />
+      </modExtensions>
+    </value>
+  </Operation>
+</Patch>

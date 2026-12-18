@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Core Fog / Anomaly Gray Pall style: forced by a GameCondition, never selected as ordinary ambient weather. -->
+  <WeatherDef>
+    <defName>RDF_PinkLatexFogWeather</defName>
+    <label>pink latex fog</label>
+    <isBad>true</isBad>
+    <canOccurAsRandomForcedEvent>false</canOccurAsRandomForcedEvent>
+    <description>A dense warm-pink synthetic fog hangs over the area. Living pawns and animals exposed to open air gradually accumulate pink environmental latex residue.</description>
+    <favorability>Bad</favorability>
+    <perceivePriority>3</perceivePriority>
+    <windSpeedFactor>0.5</windSpeedFactor>
+    <accuracyMultiplier>0.8</accuracyMultiplier>
+    <transitionTicksOverride>600</transitionTicksOverride>
+    <ambientSounds>
+      <li>Ambient_Wind_Fog</li>
+    </ambientSounds>
+    <overlayClasses>
+      <li>WeatherOverlay_Fog</li>
+    </overlayClasses>
+    <commonalityRainfallFactor>
+      <points>
+        <li>(0, 0)</li>
+        <li>(100000, 0)</li>
+      </points>
+    </commonalityRainfallFactor>
+    <skyColorsDay>
+      <sky>(0.92,0.68,0.84)</sky>
+      <shadow>(0.92,0.84,0.90)</shadow>
+      <overlay>(0.88,0.54,0.76)</overlay>
+      <saturation>1.02</saturation>
+    </skyColorsDay>
+    <skyColorsDusk>
+      <sky>(0.82,0.48,0.72)</sky>
+      <shadow>(0.88,0.78,0.86)</shadow>
+      <overlay>(0.76,0.38,0.66)</overlay>
+      <saturation>1.02</saturation>
+    </skyColorsDusk>
+    <skyColorsNightEdge>
+      <sky>(0.38,0.22,0.38)</sky>
+      <shadow>(0.80,0.74,0.82)</shadow>
+      <overlay>(0.44,0.20,0.40)</overlay>
+      <saturation>0.96</saturation>
+    </skyColorsNightEdge>
+    <skyColorsNightMid>
+      <sky>(0.27,0.15,0.30)</sky>
+      <shadow>(0.76,0.72,0.80)</shadow>
+      <overlay>(0.34,0.14,0.34)</overlay>
+      <saturation>0.94</saturation>
+    </skyColorsNightMid>
+  </WeatherDef>
+
+  <WeatherDef>
+    <defName>RDF_BlackLatexFogWeather</defName>
+    <label>black latex fog</label>
+    <isBad>true</isBad>
+    <canOccurAsRandomForcedEvent>false</canOccurAsRandomForcedEvent>
+    <description>A heavy dark synthetic fog blankets the area. Living pawns and animals exposed to open air gradually accumulate protective black environmental latex residue.</description>
+    <favorability>Bad</favorability>
+    <perceivePriority>3</perceivePriority>
+    <windSpeedFactor>0.5</windSpeedFactor>
+    <accuracyMultiplier>0.75</accuracyMultiplier>
+    <transitionTicksOverride>600</transitionTicksOverride>
+    <weatherThought>RDF_BlackLatexFogThought</weatherThought>
+    <ambientSounds>
+      <li>Ambient_Wind_Fog</li>
+    </ambientSounds>
+    <overlayClasses>
+      <li>WeatherOverlay_Fog</li>
+    </overlayClasses>
+    <commonalityRainfallFactor>
+      <points>
+        <li>(0, 0)</li>
+        <li>(100000, 0)</li>
+      </points>
+    </commonalityRainfallFactor>
+    <skyColorsDay>
+      <sky>(0.42,0.40,0.48)</sky>
+      <shadow>(0.72,0.70,0.76)</shadow>
+      <overlay>(0.25,0.22,0.30)</overlay>
+      <saturation>0.82</saturation>
+    </skyColorsDay>
+    <skyColorsDusk>
+      <sky>(0.34,0.30,0.40)</sky>
+      <shadow>(0.68,0.66,0.72)</shadow>
+      <overlay>(0.20,0.17,0.26)</overlay>
+      <saturation>0.80</saturation>
+    </skyColorsDusk>
+    <skyColorsNightEdge>
+      <sky>(0.16,0.15,0.21)</sky>
+      <shadow>(0.58,0.58,0.64)</shadow>
+      <overlay>(0.11,0.10,0.16)</overlay>
+      <saturation>0.72</saturation>
+    </skyColorsNightEdge>
+    <skyColorsNightMid>
+      <sky>(0.10,0.09,0.14)</sky>
+      <shadow>(0.54,0.54,0.60)</shadow>
+      <overlay>(0.07,0.06,0.11)</overlay>
+      <saturation>0.68</saturation>
+    </skyColorsNightMid>
+  </WeatherDef>
+
+</Defs>

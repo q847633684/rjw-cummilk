@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <GeneDef>
+    <defName>RDF_Gene_Body_SentientDisplayDoll</defName>
+    <label>RDF Sentient Display Doll Body</label>
+    <description>Sentient RDF Display Doll body based on the approved Display Doll extreme silhouette and the Living RDF Display Doll synthetic panel design. The pawn keeps the normal humanlike head, hair and face renderer; only the body graphic is replaced. The full body follows the selected RDF skin color and finish while retaining fixed black panel seams and RDF-pink trim. As a full RDF replacement body it cannot wear ordinary apparel or armor. Its integrated combat geometry only accepts ranged weapons; equipped melee weapons are automatically rejected.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>207</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDF/BodySentientDisplay</iconPath>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFBodyShape</geneClass>
+    <exclusionTags>
+      <li>RDF_BodyShape</li>
+      <li>BodyType</li>
+    </exclusionTags>
+    <modExtensions>
+      <li Class="RDFGenes.RDFBodyGraphicExtension">
+        <graphicPath>Things/Pawn/Humanlike/Bodies/RDF/DisplayDoll/Sentient/RDF_SentientDisplayDollBody</graphicPath>
+        <materialShapeKey>SentientDisplayDoll</materialShapeKey>
+        <useRDFSkinMaterials>true</useRDFSkinMaterials>
+        <drawSizeX>1.00</drawSizeX>
+        <drawSizeY>1.00</drawSizeY>
+        <tintNeutralWithSkin>false</tintNeutralWithSkin>
+      </li>
+    </modExtensions>
+    <statOffsets>
+      <ArmorRating_Sharp>0.30</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.20</ArmorRating_Heat>
+    </statOffsets>
+  </GeneDef>
+</Defs>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- RJW 6.0.3 creature support. Equine_Group itself uses Anus + HorseVagina + HorsePenis.
+       Bloom Runner is deliberately genderless/single-form and carries both genital types. -->
+  <rjw.RaceGroupDef>
+    <defName>RDF_BloomRunner_RJW</defName>
+    <raceNames>
+      <li>RDF_BloomRunner</li>
+    </raceNames>
+    <anuses>
+      <li>Anus</li>
+    </anuses>
+    <femaleGenitals>
+      <li>HorseVagina</li>
+    </femaleGenitals>
+    <maleGenitals>
+      <li>HorsePenis</li>
+    </maleGenitals>
+    <hasSingleGender>true</hasSingleGender>
+    <hasFertility>false</hasFertility>
+    <hasPregnancy>false</hasPregnancy>
+  </rjw.RaceGroupDef>
+</Defs>

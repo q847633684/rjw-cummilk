@@ -1,0 +1,7 @@
+RDF Clothes 1.0.4 - Pet Suit Render Fix
+
+- Removed the Pet Suit body-GraphicFor transparency override.
+- Pet Suit remains visually full-body and exclusive with all other apparel.
+- When baths, beds or animation mods temporarily disable clothing rendering, the normal pawn body now remains available and visible.
+- Added a post-Pawn_ApparelTracker.Remove graphics refresh as a cache safeguard for true unequip paths.
+- No XML texture changes. RDF.Clothes.dll rebuild required.

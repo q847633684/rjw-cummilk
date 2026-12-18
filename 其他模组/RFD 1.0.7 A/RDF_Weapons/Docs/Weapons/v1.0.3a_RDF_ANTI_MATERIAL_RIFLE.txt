@@ -1,0 +1,27 @@
+RDF Weapons 1.0.3a - RDF Anti-Material Rifle
+
+New weapon:
+- DefName: RDF_AntiMaterialRifle
+- Projectile: RDF_Bullet_AMR
+- Single shot
+- Damage: 25
+- Armor penetration: 0.40
+- Stopping power: 3
+- Projectile speed: 90
+- Range: 47.9
+- Warmup: 3.0 s
+- Cooldown: 2.0 s
+- Accuracy touch/short/medium/long: 0.50 / 0.80 / 0.90 / 0.88
+- Mass: 13.0
+- MoveSpeed while equipped: -0.15
+- Crafting: 110 Steel + 30 Latex + 8 Industrial Components
+- Crafting skill: 8
+- Research: RDF_RangedWeapons
+- Processing Bench recipe is added when RDF Furniture is active.
+
+DMS reference alignment:
+- Ballistic profile follows DMS_AntiMaterialRifle / Bullet_DMS_AMR for damage, AP, stopping power, projectile speed, range, warmup, cooldown and accuracy.
+- Graphic drawSize is 1.50, matching the DMS AMR.
+- The RDF sprite is on a 512x512 transparent canvas and its non-transparent bounds are aligned to the DMS_AntiMaterialRifle sprite bounds, preserving the DMS visual hold/anchor placement without requiring DMS at runtime.
+
+The weapon remains a normal craftable/equippable RDF weapon for colonists.

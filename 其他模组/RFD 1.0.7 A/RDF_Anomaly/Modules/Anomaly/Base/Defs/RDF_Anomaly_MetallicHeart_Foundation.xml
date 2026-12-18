@@ -1,0 +1,159 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- v0.4b0d: junction fallback + SA cache correction. Vanilla Anomaly growth remains authoritative. -->
+  <TerrainDef ParentName="FloorBase">
+    <defName>RDF_MetallicFlesh</defName>
+    <label>metallic living latex bloom</label>
+    <description>A thin mat of metallic living latex spread by a living latex heart.</description>
+    <texturePath>RDF/Anomaly/MetallicHeart/Bloom/Flesh</texturePath>
+    <edgeType>FadeRough</edgeType>
+    <renderPrecedence>340</renderPrecedence>
+    <pathCost>2</pathCost>
+    <designationCategory />
+    <statBases>
+      <Beauty>-4</Beauty>
+      <BeautyOutdoors>-2</BeautyOutdoors>
+      <Cleanliness>-1</Cleanliness>
+      <Flammability>0.10</Flammability>
+      <CleaningTimeFactor>1.5</CleaningTimeFactor>
+    </statBases>
+    <affordances>
+      <li>Light</li>
+      <li>Diggable</li>
+    </affordances>
+    <fertility>0</fertility>
+  </TerrainDef>
+
+  <!-- Direct structural copy of Vanilla Anomaly Fleshmass, with RDF identity/textures. -->
+  <ThingDef ParentName="BuildingBase" Name="RDF_MetallicFleshmassBase" Abstract="True">
+    <label>metallic living latex mass</label>
+    <description>A solid linked mass of metallic living latex connected to a living latex heart.</description>
+    <filthLeaving>Filth_Fleshmass</filthLeaving>
+    <graphicData>
+      <texPath>RDF/Anomaly/MetallicHeart/Walls/Fleshmass_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <linkType>Basic</linkType>
+      <linkFlags><li>Fleshmass</li></linkFlags>
+      <shaderType>Cutout</shaderType>
+      <damageData>
+        <rect>(0.15, 0.15, 0.75, 0.75)</rect>
+        <scratches>
+          <li>Damage/FleshScratch1</li><li>Damage/FleshScratch2</li><li>Damage/FleshScratch3</li>
+        </scratches>
+      </damageData>
+    </graphicData>
+    <tickerType>Rare</tickerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <blockWind>true</blockWind><castEdgeShadows>false</castEdgeShadows><fillPercent>1</fillPercent>
+    <coversFloor>false</coversFloor><neverMultiSelect>true</neverMultiSelect><rotatable>false</rotatable>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded><saveCompressible>false</saveCompressible>
+    <holdsRoof>true</holdsRoof><staticSunShadowHeight>1.0</staticSunShadowHeight><blockLight>true</blockLight>
+    <mineable>false</mineable><fertility>0</fertility><soundImpactDefault>Fleshmass_Damaged</soundImpactDefault>
+    <canOverlapZones>false</canOverlapZones><autoTargetNearbyIdenticalThings>true</autoTargetNearbyIdenticalThings>
+    <statBases><MaxHitPoints>55</MaxHitPoints><Flammability>0.10</Flammability><Beauty>-4</Beauty></statBases>
+    <building>
+      <isInert>true</isInert><claimable>false</claimable><canBuildNonEdificesUnder>false</canBuildNonEdificesUnder>
+      <deconstructible>false</deconstructible><quickTargetable>true</quickTargetable>
+      <supportsWallAttachments>true</supportsWallAttachments><isTargetable>true</isTargetable>
+      <destroyEffecter>FleshmassDestroyed</destroyEffecter><destroyShakeAmount>0</destroyShakeAmount>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+    </building>
+    <comps>
+      <li Class="CompProperties_Fleshmass" />
+      <li Class="CompProperties_CascadeOnDestroyed">
+        <cascadeThingDefs><li>RDF_MetallicFleshmass</li><li>RDF_MetallicFleshmass_Active</li></cascadeThingDefs>
+      </li>
+      <li Class="CompProperties_DestroyNearbyPlantsOnSpawn"><radius>2</radius></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RDF_MetallicFleshmassBase">
+    <defName>RDF_MetallicFleshmass</defName>
+  </ThingDef>
+  <ThingDef ParentName="RDF_MetallicFleshmassBase">
+    <defName>RDF_MetallicFleshmass_Active</defName>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingNaturalBase">
+    <defName>RDF_MetallicFleshmassHeart</defName>
+    <label>living latex heart</label>
+    <description>The core of a metallic living latex bloom. Its roots slowly spread a linked silver-gold mass across the surrounding ground.</description>
+    <thingClass>Building_FleshmassHeart</thingClass>
+    <uiIconPath>RDF/Anomaly/MetallicHeart/Heart/FleshmassHeart_CentralPart</uiIconPath>
+    <category>Building</category><size>(3,3)</size><drawerType>RealtimeOnly</drawerType><tickerType>Normal</tickerType>
+    <destroyable>true</destroyable><preventSkyfallersLandingOn>true</preventSkyfallersLandingOn><useHitPoints>true</useHitPoints>
+    <altitudeLayer>Building</altitudeLayer><passability>Impassable</passability><terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <blockWind>true</blockWind><fillPercent>0.75</fillPercent><rotatable>false</rotatable>
+    <soundImpactDefault>Fleshmass_Damaged</soundImpactDefault><holdsRoof>true</holdsRoof>
+    <statBases><MaxHitPoints>2000</MaxHitPoints><Flammability>0.10</Flammability><Beauty>-10</Beauty></statBases>
+    <building>
+      <isEdifice>true</isEdifice><isInert>true</isInert><isTargetable>true</isTargetable><quickTargetable>true</quickTargetable><claimable>false</claimable>
+      <canBuildNonEdificesUnder>false</canBuildNonEdificesUnder><deconstructible>false</deconstructible>
+      <destroyEffecter>FleshmassHeartDestroyed</destroyEffecter>
+    </building>
+    <comps>
+      <li Class="CompProperties_GrowsFleshmassTendrils">
+        <compClass>CompFleshmassHeart</compClass>
+        <mtbGrowthCycleHours>96</mtbGrowthCycleHours>
+        <minGrowthCycleHours>72</minGrowthCycleHours>
+        <maxGrowthCycleHours>144</maxGrowthCycleHours>
+        <startingGrowthPointsByThreat><points>
+          <li>(0, 12)</li><li>(800, 16)</li><li>(1600, 20)</li><li>(5000, 24)</li>
+        </points></startingGrowthPointsByThreat>
+        <growthCyclePointsByThreat><points>
+          <li>(0, 3)</li><li>(800, 4)</li><li>(1600, 5)</li><li>(5000, 6)</li>
+        </points></growthCyclePointsByThreat>
+        <fleshbeastPointsByThreat><points>
+          <li>(0, 0)</li><li>(800, 0)</li><li>(1600, 0)</li><li>(5000, 0)</li>
+        </points></fleshbeastPointsByThreat>
+        <fleshbeastBirthThresholdRange>999999~1000000</fleshbeastBirthThresholdRange>
+      </li>
+      <li Class="CompProperties_DestroyNearbyPlantsOnSpawn"><radius>4</radius></li>
+      <li Class="CompProperties_LeaveFilthOnDestroyed"><filthDef>Filth_LooseGround</filthDef><thickness>2</thickness></li>
+      <!-- Vanilla Heart uses this base comp. Keep it so the heart base participates in the same system. -->
+      <li Class="CompProperties_FleshmassBase"><size>3</size></li>
+      <li Class="CompProperties_AmbientSound"><sound>FleshmassHeart_Ambience</sound></li>
+      <li Class="RDF.Anomaly.CompProperties_MetallicHeartDefense">
+        <regenerationIntervalTicks>250</regenerationIntervalTicks>
+        <regenerationDamageDelayTicks>2500</regenerationDamageDelayTicks>
+        <regenerationWeakMass>6</regenerationWeakMass>
+        <regenerationMediumMass>12</regenerationMediumMass>
+        <regenerationStrongMass>20</regenerationStrongMass>
+        <regenerationWeakHitPoints>3</regenerationWeakHitPoints>
+        <regenerationMediumHitPoints>8</regenerationMediumHitPoints>
+        <regenerationStrongHitPoints>18</regenerationStrongHitPoints>
+        <defeatedDecisionMinTicks>30000</defeatedDecisionMinTicks>
+        <defeatedDecisionMaxTicks>60000</defeatedDecisionMaxTicks>
+        <recoveryHitPoints>200</recoveryHitPoints>
+      </li>
+    </comps>
+  </ThingDef>
+
+
+
+  <!-- v0.4b0k1 test/foundation result of the right-click Capture Heart job.
+       Later containment/harvest passes can replace or extend this object without
+       changing the defeated-heart decision flow. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>RDF_CapturedMetallicHeartCore</defName>
+    <label>captured living latex heart core</label>
+    <description>A defeated metallic living-latex heart captured alive before it could recover. Colonists can carry it into an empty Living Heart Storage, where it remains contained and produces Living Latex.</description>
+    <stackLimit>1</stackLimit>
+    <graphicData>
+      <texPath>RDF/Anomaly/MetallicHeart/Heart/FleshmassHeart_CentralPart</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(1.15,1.15)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <MarketValue>0</MarketValue>
+      <Mass>25</Mass>
+      <Flammability>0.05</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+
+</Defs>

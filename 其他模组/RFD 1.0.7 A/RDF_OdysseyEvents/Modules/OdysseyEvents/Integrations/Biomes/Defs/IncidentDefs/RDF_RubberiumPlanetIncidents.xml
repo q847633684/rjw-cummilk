@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+  <IncidentDef>
+    <defName>RDF_Odyssey_RubberiumRootBloom</defName>
+    <label>Rubberium root bloom</label>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>RDF.OdysseyEvents.Biomes.IncidentWorker_RDFRubberiumRootBloom</workerClass>
+    <baseChance>0.18</baseChance>
+    <minRefireDays>30</minRefireDays>
+    <earliestDay>8</earliestDay>
+    <letterLabel>Rubberium root bloom</letterLabel>
+    <letterText>A cluster of rare Rubberium roots has emerged nearby. The crystalline plants grow slowly, but once mature they can be harvested for small amounts of Rubberium.</letterText>
+    <letterDef>PositiveEvent</letterDef>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>RDF_Odyssey_RubberiumFragmentFall</defName>
+    <label>Rubberium fragment fall</label>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>RDF.OdysseyEvents.Biomes.IncidentWorker_RDFRubberiumFragmentFall</workerClass>
+    <baseChance>0.20</baseChance>
+    <minRefireDays>35</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <letterLabel>Rubberium fragment fall</letterLabel>
+    <letterText>A dense orbital fragment has struck the area. Its crystallized rubber shell contains a vein of Rubberium.</letterText>
+    <letterDef>PositiveEvent</letterDef>
+    <tale>MeteoriteImpact</tale>
+  </IncidentDef>
+</Defs>

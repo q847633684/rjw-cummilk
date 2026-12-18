@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ScenPartDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>RDF_AsteroidStartMap</defName>
+    <label>asteroid start map</label>
+    <description>Selects an Odyssey asteroid generator as this scenario's starting map.</description>
+    <category>Fixed</category>
+    <scenPartClass>RDF.Biomes.Asteroids.ScenPart_RDFAsteroidStartMap</scenPartClass>
+    <summaryPriority>400</summaryPriority>
+    <selectionWeight>0</selectionWeight>
+    <canBeRandomlyAdded>false</canBeRandomlyAdded>
+    <canBePlayerAddedRemoved>true</canBePlayerAddedRemoved>
+  </ScenPartDef>
+
+</Defs>

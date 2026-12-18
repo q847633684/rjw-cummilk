@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RDF_FactoryQCAreaSign</defName>
+    <label>factory QC area sign (wall)</label>
+    <description>A yellow-and-black quality-control warning sign.</description>
+    <category>Building</category>
+    <thingClass>ColonistsDeco.WallDeco_Poster</thingClass>
+    <designationCategory>RDF_WallDecor</designationCategory>
+    <graphicData>
+      <texPath>RDF/Deco/SignsV06/RDF_Sign_FactoryQC</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.15,1.15)</drawSize>
+    </graphicData>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>Standable</passability>
+    <statBases>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Beauty>10</Beauty>
+      <WorkToBuild>100</WorkToBuild>
+      <Flammability>0.25</Flammability>
+      <Mass>1</Mass>
+    </statBases>
+    <comps>
+      <li Class="ColonistsDeco.CompProperties_Decoration">
+        <decorationName>RDF wall decoration</decorationName>
+      </li>
+    </comps>
+    <costList>
+      <Steel>4</Steel>
+    </costList>
+    <size>(1,1)</size>
+    <building>
+      <isEdifice>false</isEdifice>
+      <canPlaceOverWall>true</canPlaceOverWall>
+      <forceShowRoomStats>true</forceShowRoomStats>
+    </building>
+    <rotatable>true</rotatable>
+    <selectable>true</selectable>
+    <destroyable>true</destroyable>
+    <useHitPoints>true</useHitPoints>
+    <isAutoAttackableMapObject>false</isAutoAttackableMapObject>
+    <clearBuildingArea>false</clearBuildingArea>
+    <defaultPlacingRot>South</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RDF_AuthorizedPersonnelSign</defName>
+    <label>authorized personnel sign (wall)</label>
+    <description>A yellow-and-black restricted-access factory sign.</description>
+    <category>Building</category>
+    <thingClass>ColonistsDeco.WallDeco_Poster</thingClass>
+    <designationCategory>RDF_WallDecor</designationCategory>
+    <graphicData>
+      <texPath>RDF/Deco/SignsV06/RDF_Sign_Authorized</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.15,1.15)</drawSize>
+    </graphicData>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>Standable</passability>
+    <statBases>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Beauty>8</Beauty>
+      <WorkToBuild>100</WorkToBuild>
+      <Flammability>0.25</Flammability>
+      <Mass>1</Mass>
+    </statBases>
+    <comps>
+      <li Class="ColonistsDeco.CompProperties_Decoration">
+        <decorationName>RDF wall decoration</decorationName>
+      </li>
+    </comps>
+    <costList>
+      <Steel>4</Steel>
+    </costList>
+    <size>(1,1)</size>
+    <building>
+      <isEdifice>false</isEdifice>
+      <canPlaceOverWall>true</canPlaceOverWall>
+      <forceShowRoomStats>true</forceShowRoomStats>
+    </building>
+    <rotatable>true</rotatable>
+    <selectable>true</selectable>
+    <destroyable>true</destroyable>
+    <useHitPoints>true</useHitPoints>
+    <isAutoAttackableMapObject>false</isAutoAttackableMapObject>
+    <clearBuildingArea>false</clearBuildingArea>
+    <defaultPlacingRot>South</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RDF_PolymerHazardSign</defName>
+    <label>polymer hazard sign (wall)</label>
+    <description>A warning sign for areas handling industrial polymer materials.</description>
+    <category>Building</category>
+    <thingClass>ColonistsDeco.WallDeco_Poster</thingClass>
+    <designationCategory>RDF_WallDecor</designationCategory>
+    <graphicData>
+      <texPath>RDF/Deco/SignsV06/RDF_Sign_PolymerHazard</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.15,1.15)</drawSize>
+    </graphicData>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>Standable</passability>
+    <statBases>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Beauty>8</Beauty>
+      <WorkToBuild>100</WorkToBuild>
+      <Flammability>0.25</Flammability>
+      <Mass>1</Mass>
+    </statBases>
+    <comps>
+      <li Class="ColonistsDeco.CompProperties_Decoration">
+        <decorationName>RDF wall decoration</decorationName>
+      </li>
+    </comps>
+    <costList>
+      <Steel>4</Steel>
+    </costList>
+    <size>(1,1)</size>
+    <building>
+      <isEdifice>false</isEdifice>
+      <canPlaceOverWall>true</canPlaceOverWall>
+      <forceShowRoomStats>true</forceShowRoomStats>
+    </building>
+    <rotatable>true</rotatable>
+    <selectable>true</selectable>
+    <destroyable>true</destroyable>
+    <useHitPoints>true</useHitPoints>
+    <isAutoAttackableMapObject>false</isAutoAttackableMapObject>
+    <clearBuildingArea>false</clearBuildingArea>
+    <defaultPlacingRot>South</defaultPlacingRot>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RDF_HeartPawSign</defName>
+    <label>heart and paw sign (wall)</label>
+    <description>A playful pink RDF wall plaque with heart and paw motifs.</description>
+    <category>Building</category>
+    <thingClass>ColonistsDeco.WallDeco_Poster</thingClass>
+    <designationCategory>RDF_WallDecor</designationCategory>
+    <graphicData>
+      <texPath>RDF/Deco/SignsV06/RDF_Sign_HeartPaw</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.15,1.15)</drawSize>
+    </graphicData>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>Standable</passability>
+    <statBases>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Beauty>18</Beauty>
+      <WorkToBuild>100</WorkToBuild>
+      <Flammability>0.25</Flammability>
+      <Mass>1</Mass>
+    </statBases>
+    <comps>
+      <li Class="ColonistsDeco.CompProperties_Decoration">
+        <decorationName>RDF wall decoration</decorationName>
+      </li>
+    </comps>
+    <costList>
+      <Steel>4</Steel>
+    </costList>
+    <size>(1,1)</size>
+    <building>
+      <isEdifice>false</isEdifice>
+      <canPlaceOverWall>true</canPlaceOverWall>
+      <forceShowRoomStats>true</forceShowRoomStats>
+    </building>
+    <rotatable>true</rotatable>
+    <selectable>true</selectable>
+    <destroyable>true</destroyable>
+    <useHitPoints>true</useHitPoints>
+    <isAutoAttackableMapObject>false</isAutoAttackableMapObject>
+    <clearBuildingArea>false</clearBuildingArea>
+    <defaultPlacingRot>South</defaultPlacingRot>
+  </ThingDef>
+</Defs>

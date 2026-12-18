@@ -1,0 +1,23 @@
+RDF Clothes v0.3at — FINAL BODYTYPE VALIDATION
+
+XML parse: PASS (17 XML files)
+Armored Vacsuit bodytype uniqueness S/E/N: {'south': 5, 'east': 5, 'north': 5} (5 = all five bodytypes genuinely distinct)
+Dollsuit base bodytype uniqueness S/E/N/W: {'south': 5, 'east': 5, 'north': 5, 'west': 5} (5 = all five bodytypes genuinely distinct)
+Dollsuit Fat exact previous alpha/silhouette preserved: PASS
+Armored Vacsuit Female approved anchor byte-identical to v0.3as: PASS
+Dollsuit Thin/Female/Male/Hulk base sprites byte-identical to v0.3as: PASS
+Pet Suit texture folder byte-identical to v0.3as: PASS
+RDF Complex Clothes + Advanced RDF Clothing retained in RDF_Research tab: PASS
+
+Armored Vacsuit alpha bboxes (W x H):
+  south: Thin=116x270, Female=192x297, Male=212x270, Hulk=308x393, Fat=324x311
+  east: Thin=153x252, Female=190x301, Male=201x260, Hulk=301x360, Fat=341x308
+  north: Thin=114x255, Female=198x293, Male=176x255, Hulk=222x368, Fat=328x310
+
+Dollsuit base alpha bboxes (W x H):
+  south: Thin=110x262, Female=193x290, Male=204x253, Hulk=285x370, Fat=315x301
+  east: Thin=138x252, Female=174x302, Male=161x255, Hulk=260x348, Fat=298x308
+  north: Thin=114x255, Female=198x291, Male=204x254, Hulk=274x367, Fat=308x294
+  west: Thin=138x252, Female=174x302, Male=161x255, Hulk=260x348, Fat=298x308
+
+Scope: texture-only bodytype completion + About/changelog metadata. No C# gameplay behavior changed.

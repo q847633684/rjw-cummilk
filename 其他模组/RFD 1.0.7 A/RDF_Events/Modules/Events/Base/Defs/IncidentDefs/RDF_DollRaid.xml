@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <IncidentDef>
+    <defName>RDF_DollRaid</defName>
+    <label>doll raid</label>
+    <category>ThreatBig</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>RDF.Events.Raids.IncidentWorker_RDFDollRaid</workerClass>
+    <letterLabel>Doll raid</letterLabel>
+    <letterText>A group of hostile living RDF display dolls has entered the area and is advancing on the colony. They are unusually fixated on the colony's adult inhabitants.</letterText>
+    <letterDef>ThreatBig</letterDef>
+    <baseChance>1.0</baseChance>
+    <minRefireDays>15</minRefireDays>
+    <pointsScaleable>true</pointsScaleable>
+    <minThreatPoints>200</minThreatPoints>
+    <tale>Raid</tale>
+  </IncidentDef>
+</Defs>

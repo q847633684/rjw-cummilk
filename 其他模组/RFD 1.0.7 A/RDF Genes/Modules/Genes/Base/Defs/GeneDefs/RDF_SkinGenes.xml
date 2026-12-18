@@ -1,0 +1,483 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <GeneDef>
+    <defName>RDF_Skin_Pink_Glossy</defName>
+    <label>glossy pink skin</label>
+    <description>RDF synthetic skin with the approved glossy material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>220</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_Pink_Glossy</iconPath>
+    <iconColor>(1.000, 0.350, 0.620)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.805, 0.386, 0.560)</skinColorOverride>
+  </GeneDef>
+  <GeneDef>
+    <defName>RDF_Skin_Pink_Metallic</defName>
+    <label>metallic pink skin</label>
+    <description>RDF synthetic skin with the approved metallic material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>221</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_Pink_Metallic</iconPath>
+    <iconColor>(1.000, 0.350, 0.620)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.809, 0.494, 0.626)</skinColorOverride>
+  </GeneDef>
+  <GeneDef>
+    <defName>RDF_Skin_Pink_Wet</defName>
+    <label>wet pink skin</label>
+    <description>RDF synthetic skin with the approved wet material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>222</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_Pink_Wet</iconPath>
+    <iconColor>(1.000, 0.350, 0.620)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.551, 0.278, 0.391)</skinColorOverride>
+  </GeneDef>
+  <GeneDef>
+    <defName>RDF_Skin_Black_Glossy</defName>
+    <label>glossy black skin</label>
+    <description>RDF synthetic skin with the approved glossy material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>223</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_Black_Glossy</iconPath>
+    <iconColor>(0.055, 0.050, 0.070)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.198, 0.193, 0.207)</skinColorOverride>
+  </GeneDef>
+  <GeneDef>
+    <defName>RDF_Skin_Black_Metallic</defName>
+    <label>metallic black skin</label>
+    <description>RDF synthetic skin with the approved metallic material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>224</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_Black_Metallic</iconPath>
+    <iconColor>(0.055, 0.050, 0.070)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.353, 0.348, 0.358)</skinColorOverride>
+  </GeneDef>
+  <GeneDef>
+    <defName>RDF_Skin_Black_Wet</defName>
+    <label>wet black skin</label>
+    <description>RDF synthetic skin with the approved wet material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>225</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_Black_Wet</iconPath>
+    <iconColor>(0.055, 0.050, 0.070)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.151, 0.151, 0.160)</skinColorOverride>
+  </GeneDef>
+  <GeneDef>
+    <defName>RDF_Skin_Purple_Glossy</defName>
+    <label>glossy purple skin</label>
+    <description>RDF synthetic skin with the approved glossy material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>226</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_Purple_Glossy</iconPath>
+    <iconColor>(0.420, 0.160, 0.660)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.428, 0.264, 0.584)</skinColorOverride>
+  </GeneDef>
+  <GeneDef>
+    <defName>RDF_Skin_Purple_Metallic</defName>
+    <label>metallic purple skin</label>
+    <description>RDF synthetic skin with the approved metallic material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>227</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_Purple_Metallic</iconPath>
+    <iconColor>(0.420, 0.160, 0.660)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.527, 0.405, 0.645)</skinColorOverride>
+  </GeneDef>
+  <GeneDef>
+    <defName>RDF_Skin_Purple_Wet</defName>
+    <label>wet purple skin</label>
+    <description>RDF synthetic skin with the approved wet material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>228</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_Purple_Wet</iconPath>
+    <iconColor>(0.420, 0.160, 0.660)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.306, 0.198, 0.405)</skinColorOverride>
+  </GeneDef>
+  <GeneDef>
+    <defName>RDF_Skin_Silver_Glossy</defName>
+    <label>glossy silver skin</label>
+    <description>RDF synthetic skin with the approved glossy material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>229</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_Silver_Glossy</iconPath>
+    <iconColor>(0.700, 0.730, 0.790)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.612, 0.631, 0.668)</skinColorOverride>
+  </GeneDef>
+  <GeneDef>
+    <defName>RDF_Skin_Silver_Metallic</defName>
+    <label>metallic silver skin</label>
+    <description>RDF synthetic skin with the approved metallic material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>230</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_Silver_Metallic</iconPath>
+    <iconColor>(0.700, 0.730, 0.790)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.664, 0.678, 0.706)</skinColorOverride>
+  </GeneDef>
+  <GeneDef>
+    <defName>RDF_Skin_Silver_Wet</defName>
+    <label>wet silver skin</label>
+    <description>RDF synthetic skin with the approved wet material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>231</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_Silver_Wet</iconPath>
+    <iconColor>(0.700, 0.730, 0.790)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.424, 0.438, 0.461)</skinColorOverride>
+  </GeneDef>
+  <GeneDef>
+    <defName>RDF_Skin_Gold_Glossy</defName>
+    <label>glossy gold skin</label>
+    <description>RDF synthetic skin with the approved glossy material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>232</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_Gold_Glossy</iconPath>
+    <iconColor>(0.900, 0.640, 0.180)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.739, 0.569, 0.278)</skinColorOverride>
+  </GeneDef>
+  <GeneDef>
+    <defName>RDF_Skin_Gold_Metallic</defName>
+    <label>metallic gold skin</label>
+    <description>RDF synthetic skin with the approved metallic material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>233</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_Gold_Metallic</iconPath>
+    <iconColor>(0.900, 0.640, 0.180)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.758, 0.635, 0.414)</skinColorOverride>
+  </GeneDef>
+  <GeneDef>
+    <defName>RDF_Skin_Gold_Wet</defName>
+    <label>wet gold skin</label>
+    <description>RDF synthetic skin with the approved wet material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>234</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_Gold_Wet</iconPath>
+    <iconColor>(0.900, 0.640, 0.180)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.508, 0.400, 0.202)</skinColorOverride>
+  </GeneDef>
+  <GeneDef>
+    <defName>RDF_Skin_HotPink_Glossy</defName>
+    <label>glossy hot pink skin</label>
+    <description>RDF synthetic skin with the approved glossy material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>235</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_HotPink_Glossy</iconPath>
+    <iconColor>(1.000, 0.080, 0.550)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.805, 0.212, 0.513)</skinColorOverride>
+  </GeneDef>
+  <GeneDef>
+    <defName>RDF_Skin_HotPink_Metallic</defName>
+    <label>metallic hot pink skin</label>
+    <description>RDF synthetic skin with the approved metallic material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>236</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_HotPink_Metallic</iconPath>
+    <iconColor>(1.000, 0.080, 0.550)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.809, 0.362, 0.593)</skinColorOverride>
+  </GeneDef>
+  <GeneDef>
+    <defName>RDF_Skin_HotPink_Wet</defName>
+    <label>wet hot pink skin</label>
+    <description>RDF synthetic skin with the approved wet material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>237</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_HotPink_Wet</iconPath>
+    <iconColor>(1.000, 0.080, 0.550)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.551, 0.165, 0.362)</skinColorOverride>
+  </GeneDef>
+  <GeneDef>
+    <defName>RDF_Skin_Bubblegum_Glossy</defName>
+    <label>glossy bubblegum skin</label>
+    <description>RDF synthetic skin with the approved glossy material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>238</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_Bubblegum_Glossy</iconPath>
+    <iconColor>(1.000, 0.560, 0.730)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.805, 0.518, 0.631)</skinColorOverride>
+  </GeneDef>
+  <GeneDef>
+    <defName>RDF_Skin_Bubblegum_Metallic</defName>
+    <label>metallic bubblegum skin</label>
+    <description>RDF synthetic skin with the approved metallic material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>239</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_Bubblegum_Metallic</iconPath>
+    <iconColor>(1.000, 0.560, 0.730)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.809, 0.598, 0.678)</skinColorOverride>
+  </GeneDef>
+  <GeneDef>
+    <defName>RDF_Skin_Bubblegum_Wet</defName>
+    <label>wet bubblegum skin</label>
+    <description>RDF synthetic skin with the approved wet material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>240</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_Bubblegum_Wet</iconPath>
+    <iconColor>(1.000, 0.560, 0.730)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.551, 0.367, 0.438)</skinColorOverride>
+  </GeneDef>
+  <GeneDef>
+    <defName>RDF_Skin_RDFPink_Glossy</defName>
+    <label>glossy RDF pink skin</label>
+    <description>RDF synthetic skin with the approved glossy material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>241</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_RDFPink_Glossy</iconPath>
+    <iconColor>(0.960, 0.180, 0.480)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.776, 0.278, 0.471)</skinColorOverride>
+  </GeneDef>
+  <GeneDef>
+    <defName>RDF_Skin_RDFPink_Metallic</defName>
+    <label>metallic RDF pink skin</label>
+    <description>RDF synthetic skin with the approved metallic material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>242</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_RDFPink_Metallic</iconPath>
+    <iconColor>(0.960, 0.180, 0.480)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.786, 0.414, 0.560)</skinColorOverride>
+  </GeneDef>
+  <GeneDef>
+    <defName>RDF_Skin_RDFPink_Wet</defName>
+    <label>wet RDF pink skin</label>
+    <description>RDF synthetic skin with the approved wet material finish. The RDF palette color is assigned directly to the pawn face/head and Sized Apparel breast skin, while the body texture keeps its baked material lighting and highlights.</description>
+    <displayCategory>RDF_Genes</displayCategory>
+    <displayOrderInCategory>243</displayOrderInCategory>
+    <iconPath>Genes/Icons/RDFSkin/RDF_Skin_RDFPink_Wet</iconPath>
+    <iconColor>(0.960, 0.180, 0.480)</iconColor>
+    <randomChosen>false</randomChosen>
+    <selectionWeight>0</selectionWeight>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <geneClass>RDFGenes.Gene_RDFSkin</geneClass>
+    <exclusionTags>
+      <li>RDF_SkinColor</li>
+      <li>SkinColor</li>
+      <li>SkinColorOverride</li>
+    </exclusionTags>
+    <skinColorOverride>(0.532, 0.202, 0.329)</skinColorOverride>
+  </GeneDef>
+</Defs>

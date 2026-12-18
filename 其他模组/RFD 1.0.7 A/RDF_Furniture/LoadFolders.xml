@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<loadFolders>
+  <v1.6>
+    <li>Modules/Furniture/Base</li>
+    <li IfModActive="rim.job.world">Modules/Furniture/Integrations/RJW</li>
+    <li IfModActive="rim.job.world.onahole.ext">Modules/Furniture/Integrations/Onahole</li>
+    <li IfModActive="OTYOTY.SizedApparel">Modules/Furniture/Integrations/SizedApparel</li>
+    <li IfModActive="Dubwise.DubsBadHygiene">Modules/Furniture/Integrations/DBH</li>
+    <li IfModActive="mutagen.mixed.method">Modules/Furniture/Integrations/MutationAndMutagens</li>
+  </v1.6>
+</loadFolders>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>RDF_MechTrainAnimal</defName>
+    <driverClass>RDFRobotics.JobDriver_RDFMechTrainAnimal</driverClass>
+    <reportString>training TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+  <JobDef>
+    <defName>RDF_MechTameAnimal</defName>
+    <driverClass>RDFRobotics.JobDriver_RDFMechTameAnimal</driverClass>
+    <reportString>taming TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+</Defs>

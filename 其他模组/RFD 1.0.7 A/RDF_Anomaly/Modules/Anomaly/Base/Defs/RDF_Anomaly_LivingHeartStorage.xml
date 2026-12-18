@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- v0.4b0k2: 1x2 containment shell intentionally follows the Vanilla Biotech Growth Vat footprint/placing geometry.
+       The base Growth Vat texture is reused at runtime; RDF draws the captured Metallic Heart as a live overlay. -->
+  <ThingDef ParentName="BuildingBase" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>RDF_LivingHeartStorage</defName>
+    <label>living heart storage</label>
+    <description>A reinforced containment vat adapted to hold a defeated living latex heart alive. A colonist can carry a captured heart directly into an empty storage unit. While contained, the heart continuously produces Living Latex at a rate of 20 per RimWorld day. If the storage is destroyed or removed while occupied, the heart re-emerges in its defeated state and recovers after 2-4 RimWorld hours.</description>
+    <thingClass>RDF.Anomaly.Building_RDFLivingHeartStorage</thingClass>
+    <category>Building</category>
+    <tickerType>Rare</tickerType>
+    <graphicData>
+      <texPath>Things/Building/Misc/GrowthVat/GrowthVat</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,2)</drawSize>
+      <shadowData><volume>(0.85,0.3,1.7)</volume></shadowData>
+    </graphicData>
+    <castEdgeShadows>true</castEdgeShadows>
+    <defaultPlacingRot>East</defaultPlacingRot>
+    <size>(1,2)</size>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <WorkToBuild>8000</WorkToBuild>
+      <Mass>30</Mass>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Steel>150</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <blockWind>true</blockWind>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <fillPercent>0.5</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <designationCategory>Production</designationCategory>
+    <uiOrder>2210</uiOrder>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <haulToContainerDuration>120</haulToContainerDuration>
+      <workTableRoomRole>Laboratory</workTableRoomRole>
+    </building>
+    <comps>
+      <li Class="RDF.Anomaly.CompProperties_LivingHeartStorageProduction">
+        <productionIntervalTicks>15000</productionIntervalTicks>
+        <livingLatexPerBatch>5</livingLatexPerBatch>
+        <destroyedRecoveryMinTicks>5000</destroyedRecoveryMinTicks>
+        <destroyedRecoveryMaxTicks>10000</destroyedRecoveryMaxTicks>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

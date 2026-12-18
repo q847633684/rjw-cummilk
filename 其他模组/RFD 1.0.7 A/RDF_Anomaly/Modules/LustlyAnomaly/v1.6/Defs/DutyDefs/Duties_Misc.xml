@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	
+	<DutyDef>
+	  <defName>LA_ChthonianLarvaAssault</defName>
+	  <thinkNode Class="ThinkNode_Priority">
+		<subNodes>
+		  <!-- React to close melee threat -->
+		  <li Class="JobGiver_ReactToCloseMeleeThreat">
+			<maxDistance>2.9</maxDistance>
+		  </li>
+		  <!-- Fight enemies -->
+		  <li Class="JobGiver_AIFightEnemies">
+			<targetAcquireRadius>65</targetAcquireRadius>
+			<targetKeepRadius>72</targetKeepRadius>
+		  </li>
+		  <li Class="JobGiver_AITrashColonyClose" />
+		  <li Class="JobGiver_AITrashBuildingsDistant" />
+		  <li Class="JobGiver_AIGotoNearestHostile">
+</li>
+		  <li Class="JobGiver_AITrashBuildingsDistant">
+			<attackAllInert>true</attackAllInert>
+		  </li>
+		</subNodes>
+	  </thinkNode>
+	</DutyDef>
+
+	<DutyDef>
+	  <defName>LA_KidnapDuty</defName>
+	  <thinkNode Class="ThinkNode_Priority">
+		<subNodes>
+		<!-- React to close melee threat -->
+		  <li Class="LustsAnomaly.JobGiver_Kidnap"/>
+		  
+		  <li Class="JobGiver_ReactToCloseMeleeThreat">
+			<maxDistance>2.9</maxDistance>
+		  </li>
+		  <!-- Fight enemies -->
+		  <li Class="JobGiver_AIFightEnemies">
+			<targetAcquireRadius>65</targetAcquireRadius>
+			<targetKeepRadius>72</targetKeepRadius>
+		  </li>
+		  <li Class="JobGiver_AITrashColonyClose" />
+		  <li Class="JobGiver_AITrashBuildingsDistant" />
+		  <li Class="JobGiver_AIGotoNearestHostile">
+</li>
+		  <li Class="JobGiver_AITrashBuildingsDistant">
+			<attackAllInert>true</attackAllInert>
+		  </li>
+		</subNodes>
+	  </thinkNode>
+	</DutyDef>
+
+  
+</Defs>

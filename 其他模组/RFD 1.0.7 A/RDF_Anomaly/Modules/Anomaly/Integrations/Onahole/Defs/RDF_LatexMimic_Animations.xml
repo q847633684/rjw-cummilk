@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Native Onahole atlas renderer, but with RDF-owned artwork and the exact
+       proven footprint/offset used by the Goddess cross-section tentacle. -->
+  <RJW_Onahole.Data.InstancedAnimationDef>
+    <defName>RDF_MimicVaginalInternal</defName>
+    <animateMode>Loop</animateMode>
+    <frameCount>16</frameCount>
+    <framePerSecond>16</framePerSecond>
+    <graphicData>
+      <texPath>RDF/Anomaly/Animations/MimicVaginalInternal</texPath>
+      <graphicClass>RJW_Onahole.Render.Graphic_Animation</graphicClass>
+      <drawOffset>(-0.4,0.01,0.5)</drawOffset>
+      <drawSize>(0.5,0.5)</drawSize>
+    </graphicData>
+  </RJW_Onahole.Data.InstancedAnimationDef>
+
+  <RJW_Onahole.Data.InstancedAnimationDef>
+    <defName>RDF_MimicAnalInternal</defName>
+    <animateMode>Loop</animateMode>
+    <frameCount>16</frameCount>
+    <framePerSecond>16</framePerSecond>
+    <graphicData>
+      <texPath>RDF/Anomaly/Animations/MimicAnalInternal</texPath>
+      <graphicClass>RJW_Onahole.Render.Graphic_Animation</graphicClass>
+      <drawOffset>(-0.4,0.01,0.5)</drawOffset>
+      <drawSize>(0.5,0.5)</drawSize>
+    </graphicData>
+  </RJW_Onahole.Data.InstancedAnimationDef>
+
+  <!-- Custom Idol arm uses Onahole's own synchronized 16-frame renderer and
+       exact Goddess arm footprint, but the atlas contains RDF living-latex art. -->
+  <RJW_Onahole.Data.InstancedAnimationDef>
+    <defName>RDF_MimicIdolArm</defName>
+    <animateMode>Loop</animateMode>
+    <frameCount>16</frameCount>
+    <framePerSecond>16</framePerSecond>
+    <graphicData>
+      <texPath>RDF/Anomaly/Animations/MimicIdolArm</texPath>
+      <graphicClass>RJW_Onahole.Render.Graphic_Animation</graphicClass>
+      <drawOffset>(0.02,0.02,0.34)</drawOffset>
+      <drawSize>(1.85,1.85)</drawSize>
+    </graphicData>
+  </RJW_Onahole.Data.InstancedAnimationDef>
+</Defs>

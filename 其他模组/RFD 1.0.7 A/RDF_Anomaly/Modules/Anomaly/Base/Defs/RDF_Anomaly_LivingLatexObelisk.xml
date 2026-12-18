@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Internal marker only. Hidden in the health UI by the v0.3b1 Harmony guard. -->
+  <HediffDef>
+    <defName>RDF_ObeliskCaptured</defName>
+    <label>obelisk captured</label>
+    <description>Internal RDF Anomaly state used while a pawn is restrained in place by the Living Latex Obelisk.</description>
+    <hediffClass>RDF.Anomaly.Hediff_ObeliskCaptured</hediffClass>
+    <isBad>false</isBad>
+  </HediffDef>
+
+  <!--
+    Real Living Latex Obelisk. It inherits the vanilla Anomaly WarpedObelisk
+    activity/study/suppression machinery and adds only RDF's capture controller.
+    The approved v0.3a1 Idle/Active/Damaged PNGs are reused unchanged.
+  -->
+  <ThingDef ParentName="WarpedObelisk">
+    <defName>RDF_LivingLatexObelisk</defName>
+    <label>living latex obelisk</label>
+    <description>A glossy black anomalous obelisk whose activity can seize nearby minds and bodies at a distance. Suppressing it keeps its activity below dangerous thresholds; studying it reveals how to deactivate it safely.</description>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <texPath>RDF/Anomaly/Obelisk/LivingLatexObelisk</texPath>
+      <drawSize>(5,5)</drawSize>
+      <addTopAltitudeBias>true</addTopAltitudeBias>
+      <drawOffset>(0,0,0.3)</drawOffset>
+      <shadowData>
+        <volume>(2.5,5,2.5)</volume>
+        <offset>(0,0,-0.3)</offset>
+      </shadowData>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Obelisk">
+        <compClass>RDF.Anomaly.CompObelisk_LivingLatex</compClass>
+        <interactionEffectCooldownDays>1</interactionEffectCooldownDays>
+      </li>
+      <li Class="RDF.Anomaly.CompProperties_LivingLatexObeliskCapture"/>
+
+      <li Class="CompProperties_StudyUnlocks">
+        <studyNotes>
+          <li>
+            <threshold>2</threshold>
+            <label>Obelisk study progress</label>
+            <text>Initial investigation confirms that the living latex obelisk is an unstable archotechnological anomaly. Its activity rises unless colonists suppress it. Below roughly sixty percent activity it remains behaviorally dormant.</text>
+          </li>
+          <li>
+            <threshold>10</threshold>
+            <label>Obelisk study progress</label>
+            <text>The obelisk does not need physical contact with its target. At elevated activity it can restrain an adult humanoid exactly where they are standing and maintain a prolonged machine-like stimulation cycle. At very high activity these captures become substantially more frequent. Full activation appears capable of affecting every adult humanoid on the local map at once.</text>
+          </li>
+          <li>
+            <threshold>30</threshold>
+            <label>Obelisk study complete</label>
+            <text>Study of the living latex obelisk is complete. Your researchers have identified the same safe shard-assisted shutdown method used on other warped obelisks.</text>
+          </li>
+        </studyNotes>
+      </li>
+
+      <li Class="CompProperties_ObeliskDeactivationInteractor">
+        <shardsRequired>2</shardsRequired>
+        <activeTicks>1</activeTicks>
+        <ticksToActivate>180</ticksToActivate>
+        <activateTexPath>UI/Commands/DisableObelisk</activateTexPath>
+        <activateLabelString>Deactivate...</activateLabelString>
+        <activateDescString>Permanently and safely disable the living latex obelisk. This prevents further activity and study.\n\nRequires 2 shards.</activateDescString>
+        <guiLabelString>Choose who should do this</guiLabelString>
+        <jobString>Deactivate obelisk</jobString>
+        <activatingStringPending>deactivating obelisk</activatingStringPending>
+        <activatingString>deactivating obelisk: {1}s</activatingString>
+        <messageCompletedString>{PAWN_nameDef} has successfully deactivated the living latex obelisk.</messageCompletedString>
+        <showMustBeActivatedByColonist>false</showMustBeActivatedByColonist>
+        <targetingParameters>
+          <canTargetBuildings>false</canTargetBuildings>
+          <canTargetAnimals>false</canTargetAnimals>
+          <canTargetMechs>false</canTargetMechs>
+          <onlyTargetControlledPawns>true</onlyTargetControlledPawns>
+        </targetingParameters>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <DesignationCategoryDef>
+    <defName>RDF_Deco</defName>
+    <label>RDF / Deco</label>
+    <description>Small RDF tabletop, bedside, chair, and autonomous decorations.</description>
+    <order>950</order>
+  </DesignationCategoryDef>
+  <DesignationCategoryDef>
+    <defName>RDF_Floors</defName>
+    <label>RDF Floors</label>
+    <description>Rubber Doll Factory floor finishes.</description>
+    <order>952</order>
+  </DesignationCategoryDef>
+  <DesignationCategoryDef>
+    <defName>RDF_WallDecor</defName>
+    <label>RDF Wall Decor</label>
+    <description>Rubber Doll Factory wall signs, posters, and illuminated wall decorations.</description>
+    <order>953</order>
+  </DesignationCategoryDef>
+  <DesignationCategoryDef>
+    <defName>RDF_DisplayDeco</defName>
+    <label>RDF Display Deco</label>
+    <description>Manual showroom displays, mannequins, product cases, pedestals, and sculptures.</description>
+    <order>954</order>
+  </DesignationCategoryDef>
+  <DesignationCategoryDef>
+    <defName>RDF_Carpets</defName>
+    <label>RDF Carpets</label>
+    <description>Placeable Rubber Doll Factory carpets and rugs.</description>
+    <order>955</order>
+  </DesignationCategoryDef>
+</Defs>

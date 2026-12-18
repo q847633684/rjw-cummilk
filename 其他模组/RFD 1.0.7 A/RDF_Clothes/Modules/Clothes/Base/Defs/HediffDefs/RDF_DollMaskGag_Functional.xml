@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>RDF_DollMaskGag_Functional_Inflatable</defName>
+    <label>RDF DollMask Gag — inflatable gag active</label>
+    <description>The integrated mouth gag is inflated and firmly fills the mouth. Speech is heavily muffled and eating is slower while the function remains active.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <statFactors><EatingSpeed>0.70</EatingSpeed></statFactors>
+        <capMods><li><capacity>Talking</capacity><postFactor>0.30</postFactor></li></capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RDF_DollMaskGag_Functional_Thrusting</defName>
+    <label>RDF DollMask Gag — thrusting penis gag active</label>
+    <description>The internal penis gag is actively moving through the mouth toward the back of the throat. Intelligible speech is impossible and eating is severely impaired while the function is active.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <statFactors><EatingSpeed>0.30</EatingSpeed></statFactors>
+        <capMods><li><capacity>Talking</capacity><setMax>0</setMax></li></capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RDF_DollMaskGag_Functional_Filling</defName>
+    <label>RDF DollMask Gag — filling gag active</label>
+    <description>The gag's internal filling system has expanded through the mouth and upper airway space. Intelligible speech is impossible, eating is severely impaired and Breathing capacity is reduced while the function is active.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <statFactors><EatingSpeed>0.20</EatingSpeed></statFactors>
+        <capMods>
+          <li><capacity>Talking</capacity><setMax>0</setMax></li>
+          <li><capacity>Breathing</capacity><postFactor>0.60</postFactor></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    RDF tribal culture: structurally follows Core Corunan so Ideology can safely
+    generate ideology names, deity names/types, leader titles and festivals.
+    Only the pawn name maker is RDF-specific.
+  -->
+  <CultureDef>
+    <defName>RDF_TribalCulture</defName>
+    <label>RDF tribal</label>
+    <description>A low-tech RDF culture built around clan identity, hand craft, bright synthetic colors, and inherited doll lineages.</description>
+    <pawnNameMaker>RDF_NamerPersonTribal</pawnNameMaker>
+    <ideoNameMaker MayRequire="Ludeon.RimWorld.Ideology">NamerIdeoCorunan</ideoNameMaker>
+    <deityNameMaker MayRequire="Ludeon.RimWorld.Ideology">NamerDeityCorunan</deityNameMaker>
+    <deityTypeMaker MayRequire="Ludeon.RimWorld.Ideology">DeityTypeMakerCorunan</deityTypeMaker>
+    <festivalNameMaker MayRequire="Ludeon.RimWorld.Ideology">NamerFestivalCorunan</festivalNameMaker>
+    <leaderTitleMaker MayRequire="Ludeon.RimWorld.Ideology">LeaderTitleMaker_Corunan</leaderTitleMaker>
+    <allowedPlaceTags>
+      <li>OriginTribal</li>
+    </allowedPlaceTags>
+    <iconPath>World/WorldObjects/Expanding/Village</iconPath>
+    <preferredWeaponClasses>
+      <noble>Neolithic</noble>
+      <despised>Ultratech</despised>
+    </preferredWeaponClasses>
+    <thingStyleCategories>
+      <li MayRequire="Ludeon.RimWorld.Ideology">
+        <category>Totemic</category>
+        <priority>2</priority>
+      </li>
+    </thingStyleCategories>
+    <styleItemTags>
+      <li><tag>Tribal</tag><baseWeight>1</baseWeight><weightFactor>1</weightFactor></li>
+      <li><tag>NoBeard</tag><baseWeight>10</baseWeight><weightFactor>1</weightFactor></li>
+      <li><tag>BeardTribal</tag><baseWeight>0.3</baseWeight><weightFactor>1</weightFactor></li>
+      <li><tag>TattooFaceTribal</tag><baseWeight>0.4</baseWeight><weightFactor>1</weightFactor></li>
+      <li><tag>TattooBodyTribal</tag><baseWeight>0.4</baseWeight><weightFactor>1</weightFactor></li>
+      <li><tag>NoTattoo</tag><baseWeight>1</baseWeight><weightFactor>1</weightFactor></li>
+    </styleItemTags>
+  </CultureDef>
+
+  <!--
+    RDF spacer culture: structurally follows Core Astropolitan for the same
+    reason. RDF keeps its own pawn-name list, while Ideology uses the proven
+    vanilla Astropolitan grammar packs.
+  -->
+  <CultureDef>
+    <defName>RDF_SpacerCulture</defName>
+    <label>RDF spacer</label>
+    <description>A synthetic spacer culture of factories, research enclaves, security cadres, and brightly individualized doll bodies.</description>
+    <pawnNameMaker>RDF_NamerPersonSpacer</pawnNameMaker>
+    <ideoNameMaker MayRequire="Ludeon.RimWorld.Ideology">NamerIdeoAstropolitan</ideoNameMaker>
+    <deityNameMaker MayRequire="Ludeon.RimWorld.Ideology">NamerDeityAstropolitan</deityNameMaker>
+    <deityTypeMaker MayRequire="Ludeon.RimWorld.Ideology">DeityTypeMakerAstropolitan</deityTypeMaker>
+    <leaderTitleMaker MayRequire="Ludeon.RimWorld.Ideology">LeaderTitleMaker_Astropolitan</leaderTitleMaker>
+    <festivalNameMaker MayRequire="Ludeon.RimWorld.Ideology">NamerFestivalAstropolitan</festivalNameMaker>
+    <allowedPlaceTags>
+      <li>OriginSpacer</li>
+    </allowedPlaceTags>
+    <iconPath>World/WorldObjects/Expanding/Town</iconPath>
+    <styleItemTags>
+      <li><tag>Urban</tag><baseWeight>1</baseWeight><weightFactor>1</weightFactor></li>
+      <li><tag>NoBeard</tag><baseWeight>10</baseWeight><weightFactor>1</weightFactor></li>
+      <li><tag>BeardRural</tag><baseWeight>0.1</baseWeight><weightFactor>1</weightFactor></li>
+      <li><tag>BeardUrban</tag><baseWeight>0.2</baseWeight><weightFactor>1</weightFactor></li>
+      <li><tag>NoTattoo</tag><baseWeight>1</baseWeight><weightFactor>1</weightFactor></li>
+      <li MayRequire="Ludeon.RimWorld.Biotech"><tag>Furskin</tag><baseWeight>1</baseWeight><weightFactor>1</weightFactor></li>
+    </styleItemTags>
+  </CultureDef>
+</Defs>

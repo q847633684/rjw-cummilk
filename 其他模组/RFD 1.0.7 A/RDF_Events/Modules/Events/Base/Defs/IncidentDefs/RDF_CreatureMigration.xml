@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <IncidentDef>
+    <defName>RDF_CreatureMigration</defName>
+    <label>creature migration</label>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>RDF.Events.Migration.IncidentWorker_RDFCreatureMigration</workerClass>
+    <baseChance>0.9</baseChance>
+    <minRefireDays>6</minRefireDays>
+    <letterDef>NeutralEvent</letterDef>
+  </IncidentDef>
+</Defs>

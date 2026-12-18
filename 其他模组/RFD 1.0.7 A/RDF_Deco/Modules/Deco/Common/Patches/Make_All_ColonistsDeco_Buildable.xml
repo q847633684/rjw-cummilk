@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[starts-with(thingClass, 'ColonistsDeco.') and not(designationCategory)]</xpath>
+    <value>
+      <designationCategory>RDF_Deco</designationCategory>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[starts-with(thingClass, 'ColonistsDeco.') and not(costList)]</xpath>
+    <value>
+      <costList>
+        <Steel>4</Steel>
+      </costList>
+    </value>
+  </Operation>
+</Patch>

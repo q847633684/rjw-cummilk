@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Late order: after plants / ruins so we only fill in when nothing is present -->
+  <GenStepDef>
+    <defName>EnsureLatexSource</defName>
+    <order>1190</order>
+    <genStep Class="ShinyExpansion.GenStep_EnsureLatexSource" />
+  </GenStepDef>
+</Defs>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <XenotypeDef>
+    <defName>RDF_SentientRubberdoll</defName>
+    <label>Sentient Rubberdoll</label>
+    <description>Sentient RDF rubberdolls are synthetic humanoids with variable factory forms. Each pawn permanently rolls one of six approved RDF bodies, one approved RDF hair color and one of the 24 RDF skin color/finish combinations. The shared package uses the latest selected RDF durability, regeneration, immunity, gestation, production and Living Latex anatomy genes, plus Latex Metabolism (+70 metabolic efficiency). When RJW Genes is active, the xenotype also receives big male genitalia, tight female genitalia, big breasts, tight anus, bisexuality, unbreakable, youth fountain, hormonal saliva and the Great Sex work/skill aptitude-passion gene. It is impervious to alcohol, go-juice, psychite, smokeleaf and wake-up, and also picks up the installed hormonal-serum and aphrodisiac-extract impervious genes when those implied GeneDefs are available. With Cumpilation active it additionally receives inflatable.</description>
+    <descriptionShort>A sentient synthetic rubberdoll with randomized RDF form and an expanded RJW gene package.</descriptionShort>
+    <iconPath>Genes/Icons/RDF/RubberFlesh</iconPath>
+    <inheritable>false</inheritable>
+    <genes>
+      <li>RDF_Gene_Internal_SentientRubberdollVariantController</li>
+      <li>RDF_Gene_LatexMetabolism</li>
+
+      <!-- Latest user-selected RDF physiology/durability -->
+      <li>RDF_Gene_RubberFlesh</li>
+      <li>RDF_Gene_SelfSealingLatex</li>
+      <li>RDF_Gene_SelfRepairingLatex</li>
+      <li>RDF_Gene_RegenerativeDoll</li>
+      <li>RDF_Gene_LatexCoatingRegeneration</li>
+      <li>RDF_Gene_AgelessDoll</li>
+      <li>RDF_Gene_SyntheticImmuneSystem</li>
+      <li>RDF_Gene_ToxproofDoll</li>
+      <li>RDF_Gene_ElasticLatexTissue</li>
+      <li>RDF_Gene_VacuumProofDoll</li>
+      <li>RDF_Gene_SoftSurface</li>
+      <li>RDF_Gene_SolventSensitivity</li>
+      <li>RDF_Gene_RepairHunger</li>
+
+      <!-- Reproduction / production / rest -->
+      <li>RDF_Gene_VariableRDFInheritance</li>
+      <li>RDF_Gene_SyntheticGestation</li>
+      <li>RDF_Gene_EnhancedRubberMilk</li>
+      <li>RDF_Gene_SleeplessDoll</li>
+
+      <!-- RDF anatomy -->
+      <li>RDF_Gene_FutaAnatomy</li>
+      <li>RDF_Gene_LivingLatexAnatomy</li>
+      <li>RDF_Gene_RubberGenitalia</li>
+
+      <!-- RJW Genes additions requested for Sentient Rubberdoll -->
+      <li>rjw_genes_big_male_genitalia</li>
+      <li>rjw_genes_tight_female_genitalia</li>
+      <li>rjw_genes_big_breasts</li>
+      <li>rjw_genes_tight_anus</li>
+      <li>rjw_genes_bisexual</li>
+      <li>rjw_genes_unbreakable</li>
+      <li>rjw_genes_youth_fountain</li>
+      <li MayRequire="vegapnk.cumpilation">rjw_genes_inflatable</li>
+    </genes>
+  </XenotypeDef>
+</Defs>

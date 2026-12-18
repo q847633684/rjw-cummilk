@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Terrain costs are hard-coded to WoodLog in Core/Ideology, so separate rubberwood variants are required. -->
+  <TerrainDef ParentName="FloorBase">
+    <defName>RDF_RubberwoodPlankFloor</defName>
+    <label>rubberwood floor</label>
+    <description>Glossy dark-purple planks cut from synthetic rubberwood. Tougher and much less flammable than ordinary wood flooring.</description>
+    <texturePath>Terrain/Surfaces/WoodFloor</texturePath>
+    <renderPrecedence>250</renderPrecedence>
+    <burnedDef>BurnedWoodPlankFloor</burnedDef>
+    <color>(70,28,82)</color>
+    <pollutionShaderType MayRequire="Ludeon.RimWorld.Biotech">TerrainFadeRoughSoftLight</pollutionShaderType>
+    <pollutionOverlayTexturePath>Terrain/Surfaces/PollutionFloorSmooth</pollutionOverlayTexturePath>
+    <isPaintable>true</isPaintable>
+    <statBases><WorkToBuild>85</WorkToBuild><Beauty>1</Beauty><Flammability>0.18</Flammability></statBases>
+    <costList><RDF_Rubberwood>3</RDF_Rubberwood></costList>
+    <constructEffect>ConstructWood</constructEffect>
+    <designationHotKey>Misc9</designationHotKey>
+    <uiOrder>2001</uiOrder>
+  </TerrainDef>
+
+  <TerrainDef MayRequire="Ludeon.RimWorld.Ideology" ParentName="FloorBase">
+    <defName>RDF_RubberwoodTotemicBoards</defName>
+    <label>rubberwood totemic boards</label>
+    <description>Fine rubberwood boards decorated in a totemic style.</description>
+    <texturePath>Terrain/Surfaces/TotemicBoards</texturePath>
+    <renderPrecedence>250</renderPrecedence>
+    <canGenerateDefaultDesignator>false</canGenerateDefaultDesignator>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <dominantStyleCategory>Totemic</dominantStyleCategory>
+    <color>(70,28,82)</color>
+    <costList><RDF_Rubberwood>20</RDF_Rubberwood></costList>
+    <isPaintable>true</isPaintable>
+    <statBases><WorkToBuild>5000</WorkToBuild><Beauty>4</Beauty><StyleDominance>1</StyleDominance><Flammability>0.18</Flammability></statBases>
+    <tags><li>FineFloor</li></tags>
+  </TerrainDef>
+
+</Defs>

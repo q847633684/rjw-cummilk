@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Natural crystallized-rubber rock bases. These intentionally follow the vanilla 1.6
+       RockBase/UglyRockBase smoothing model: each concrete natural rock points to exactly
+       one smoothed ThingDef, and each natural rock owns a rough -> rough-hewn -> smooth
+       terrain chain. -->
+  <ThingDef ParentName="UglyRockBase" Name="RDF_BlackCrystallizedRubberBase" Abstract="True">
+    <label>black crystallized rubber</label>
+    <description>A mountain mass of black crystallized rubber: dense, glossy, resilient, and highly resistant to heat.</description>
+    <graphicData>
+      <texPath>Things/Building/Linked/RDFRock/RDF_BlackCrystallizedRubber_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>900</MaxHitPoints>
+      <Flammability>0.02</Flammability>
+      <Beauty>-1</Beauty>
+    </statBases>
+    <building>
+      <biomeSpecific>true</biomeSpecific>
+      <mineableThing>RDF_ChunkBlackCrystallizedRubber</mineableThing>
+      <mineableDropChance>0.25</mineableDropChance>
+      <mineableYieldWasteable>false</mineableYieldWasteable>
+      <mineablePreventMeteorite>true</mineablePreventMeteorite>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="UglyRockBase" Name="RDF_PinkCrystallizedRubberBase" Abstract="True">
+    <label>pink crystallized rubber</label>
+    <description>A mountain mass of vivid pink crystallized rubber with a smooth, wet-looking crystalline surface.</description>
+    <graphicData>
+      <texPath>Things/Building/Linked/RDFRock/RDF_PinkCrystallizedRubber_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>780</MaxHitPoints>
+      <Flammability>0.08</Flammability>
+      <Beauty>1</Beauty>
+    </statBases>
+    <building>
+      <biomeSpecific>true</biomeSpecific>
+      <mineableThing>RDF_ChunkPinkCrystallizedRubber</mineableThing>
+      <mineableDropChance>0.25</mineableDropChance>
+      <mineableYieldWasteable>false</mineableYieldWasteable>
+      <mineablePreventMeteorite>true</mineablePreventMeteorite>
+    </building>
+  </ThingDef>
+
+  <!-- Shared visual/stat templates for smooth walls. The concrete smooth defs remain unique
+       per source rock because RimWorld's BuildingProperties.FinalizeInit requires a one-to-one
+       unsmoothed -> smoothed relationship. -->
+  <ThingDef ParentName="RDF_BlackCrystallizedRubberBase" Name="RDF_SmoothedBlackCrystallizedRubberBase" Abstract="True">
+    <label>smoothed black crystallized rubber</label>
+    <description>Polished black crystallized rubber with a mirror-like violet sheen.</description>
+    <uiIconPath>Things/Building/Linked/WallSmooth_MenuIcon</uiIconPath>
+    <graphicData>
+      <texPath>Things/Building/Linked/RDFRock/RDF_BlackCrystallizedRubber_Smooth_Atlas</texPath>
+    </graphicData>
+    <statBases><Beauty>2</Beauty><MarketValue>8</MarketValue></statBases>
+    <building>
+      <isNaturalRock>false</isNaturalRock>
+      <canBuildNonEdificesUnder>true</canBuildNonEdificesUnder>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+      <smoothedThing />
+      <paintable>true</paintable>
+    </building>
+    <saveCompressible>false</saveCompressible>
+    <repairEffect>Repair</repairEffect>
+  </ThingDef>
+
+  <ThingDef ParentName="RDF_PinkCrystallizedRubberBase" Name="RDF_SmoothedPinkCrystallizedRubberBase" Abstract="True">
+    <label>smoothed pink crystallized rubber</label>
+    <description>Polished pink crystallized rubber with a bright wet crystalline finish.</description>
+    <uiIconPath>Things/Building/Linked/WallSmooth_MenuIcon</uiIconPath>
+    <graphicData>
+      <texPath>Things/Building/Linked/RDFRock/RDF_PinkCrystallizedRubber_Smooth_Atlas</texPath>
+    </graphicData>
+    <statBases><Beauty>3</Beauty><MarketValue>9</MarketValue></statBases>
+    <building>
+      <isNaturalRock>false</isNaturalRock>
+      <canBuildNonEdificesUnder>true</canBuildNonEdificesUnder>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+      <smoothedThing />
+      <paintable>true</paintable>
+    </building>
+    <saveCompressible>false</saveCompressible>
+    <repairEffect>Repair</repairEffect>
+  </ThingDef>
+
+  <!-- Canonical RDF rock defs. -->
+  <ThingDef ParentName="RDF_BlackCrystallizedRubberBase">
+    <defName>RDF_RockBlackCrystallizedRubber</defName>
+    <building>
+      <smoothedThing>RDF_SmoothedBlackCrystallizedRubber</smoothedThing>
+      <naturalTerrain>RDF_RockBlackCrystallizedRubber_Rough</naturalTerrain>
+      <leaveTerrain>RDF_RockBlackCrystallizedRubber_RoughHewn</leaveTerrain>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="RDF_PinkCrystallizedRubberBase">
+    <defName>RDF_RockPinkCrystallizedRubber</defName>
+    <building>
+      <smoothedThing>RDF_SmoothedPinkCrystallizedRubber</smoothedThing>
+      <naturalTerrain>RDF_RockPinkCrystallizedRubber_Rough</naturalTerrain>
+      <leaveTerrain>RDF_RockPinkCrystallizedRubber_RoughHewn</leaveTerrain>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="RDF_SmoothedBlackCrystallizedRubberBase">
+    <defName>RDF_SmoothedBlackCrystallizedRubber</defName>
+  </ThingDef>
+
+  <ThingDef ParentName="RDF_SmoothedPinkCrystallizedRubberBase">
+    <defName>RDF_SmoothedPinkCrystallizedRubber</defName>
+  </ThingDef>
+
+  <ThingDef ParentName="ChunkRockBase">
+    <defName>RDF_ChunkBlackCrystallizedRubber</defName>
+    <label>black crystallized rubber chunk</label>
+    <description>A heavy chunk of glossy black crystallized rubber. It can be cut into building blocks.</description>
+    <graphicData>
+      <texPath>Things/Item/Chunk/RDF_ChunkBlackCrystallizedRubber</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases><Mass>22</Mass></statBases>
+    <soundDrop>ChunkRock_Drop</soundDrop>
+    <butcherProducts><RDF_BlocksBlackCrystallizedRubber>20</RDF_BlocksBlackCrystallizedRubber></butcherProducts>
+  </ThingDef>
+
+  <ThingDef ParentName="ChunkRockBase">
+    <defName>RDF_ChunkPinkCrystallizedRubber</defName>
+    <label>pink crystallized rubber chunk</label>
+    <description>A heavy chunk of glossy pink crystallized rubber. It can be cut into building blocks.</description>
+    <graphicData>
+      <texPath>Things/Item/Chunk/RDF_ChunkPinkCrystallizedRubber</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases><Mass>20</Mass></statBases>
+    <soundDrop>ChunkRock_Drop</soundDrop>
+    <butcherProducts><RDF_BlocksPinkCrystallizedRubber>20</RDF_BlocksPinkCrystallizedRubber></butcherProducts>
+  </ThingDef>
+
+  <!-- Use Core's proven StoneBlocks graphic collection; color carries the material identity. -->
+  <ThingDef ParentName="StoneBlocksBase">
+    <defName>RDF_BlocksBlackCrystallizedRubber</defName>
+    <label>black crystallized rubber blocks</label>
+    <description>Cut blocks of black crystallized rubber. Extremely fire-resistant and tough.</description>
+    <graphicData><color>(30,10,40)</color></graphicData>
+    <statBases><Mass>1.0</Mass><MarketValue>2.4</MarketValue></statBases>
+    <stuffProps>
+      <color>(30,10,40)</color>
+      <stuffAdjective>black crystallized-rubber</stuffAdjective>
+      <statFactors><MaxHitPoints>1.75</MaxHitPoints><Flammability>0.05</Flammability><Beauty>1.15</Beauty></statFactors>
+    </stuffProps>
+  </ThingDef>
+
+  <ThingDef ParentName="StoneBlocksBase">
+    <defName>RDF_BlocksPinkCrystallizedRubber</defName>
+    <label>pink crystallized rubber blocks</label>
+    <description>Cut blocks of pink crystallized rubber. Durable and vividly glossy.</description>
+    <graphicData><color>(245,35,145)</color></graphicData>
+    <statBases><Mass>0.9</Mass><MarketValue>2.6</MarketValue></statBases>
+    <stuffProps>
+      <color>(245,35,145)</color>
+      <stuffAdjective>pink crystallized-rubber</stuffAdjective>
+      <statFactors><MaxHitPoints>1.45</MaxHitPoints><Flammability>0.15</Flammability><Beauty>1.35</Beauty></statFactors>
+    </stuffProps>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>RDF_Rubberium</defName>
+    <label>Rubberium</label>
+    <description>A rare RDF metal with a flexible crystalline lattice. It can be used anywhere a metallic construction stuff is accepted.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/RDF_Rubberium</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <thingCategories><li>ResourcesRaw</li></thingCategories>
+    <stackLimit>500</stackLimit>
+    <useHitPoints>false</useHitPoints>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <burnableByRecipe>false</burnableByRecipe>
+    <smeltable>true</smeltable>
+    <statBases>
+      <MarketValue>5.5</MarketValue>
+      <Mass>0.35</Mass>
+      <Flammability>0</Flammability>
+      <StuffPower_Armor_Sharp>1.05</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>0.50</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>0.75</StuffPower_Armor_Heat>
+      <StuffPower_Insulation_Cold>3</StuffPower_Insulation_Cold>
+      <StuffPower_Insulation_Heat>0</StuffPower_Insulation_Heat>
+      <SharpDamageMultiplier>1</SharpDamageMultiplier>
+      <BluntDamageMultiplier>1</BluntDamageMultiplier>
+    </statBases>
+    <stuffProps>
+      <categories><li>Metallic</li></categories>
+      <appearance>Metal</appearance>
+      <commonality>0.15</commonality>
+      <constructEffect>ConstructMetal</constructEffect>
+      <isAirtight>true</isAirtight>
+      <color>(210,35,125)</color>
+      <stuffAdjective>rubberium</stuffAdjective>
+      <soundImpactBullet>BulletImpact_Metal</soundImpactBullet>
+      <soundMeleeHitSharp>MeleeHit_Metal_Sharp</soundMeleeHitSharp>
+      <soundMeleeHitBlunt>MeleeHit_Metal_Blunt</soundMeleeHitBlunt>
+      <soundImpactMelee>Pawn_Melee_Punch_HitBuilding_Metal</soundImpactMelee>
+      <statFactors>
+        <MaxHitPoints>1.35</MaxHitPoints>
+        <Beauty>1.35</Beauty>
+        <Flammability>0</Flammability>
+        <WorkToMake>1.05</WorkToMake>
+        <WorkToBuild>1.05</WorkToBuild>
+      </statFactors>
+      <canSuggestUseDefaultStuff>true</canSuggestUseDefaultStuff>
+    </stuffProps>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <allowedArchonexusCount>80</allowedArchonexusCount>
+  </ThingDef>
+
+</Defs>

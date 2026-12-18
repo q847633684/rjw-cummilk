@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThoughtDef><defName>LL_Memory_IdeoTransformation</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>0.25</durationDays><stackLimit>1</stackLimit><showBubble>false</showBubble><stages>
+    <li><label>chosen the bond</label><description>Living Symbiosis teaches that this transformation is worth embracing.</description><baseMoodEffect>2</baseMoodEffect></li>
+    <li><label>adaptation underway</label><description>My bond is becoming stronger, exactly as our beliefs encourage.</description><baseMoodEffect>3</baseMoodEffect></li>
+    <li><label>growing harmony</label><description>The Living Latex and I are learning how to move as one.</description><baseMoodEffect>4</baseMoodEffect></li>
+    <li><label>nearly complete symbiosis</label><description>I can feel the ideal of Living Symbiosis becoming real.</description><baseMoodEffect>5</baseMoodEffect></li>
+    <li><label>Living Symbiosis fulfilled</label><description>I have become a permanent example of the bond our ideoligion reveres.</description><baseMoodEffect>8</baseMoodEffect></li>
+  </stages></ThoughtDef>
+  <ThoughtDef><defName>LL_Memory_IdeoApparel</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>0.25</durationDays><stackLimit>1</stackLimit><showBubble>false</showBubble><stages>
+    <li><label>wearing Living Latex</label><description>Even one piece of Living Latex expresses the bond we value.</description><baseMoodEffect>1</baseMoodEffect></li>
+    <li><label>wearing my living second skin</label><description>A Living Latex catsuit is the proper foundation of the bonded ideal.</description><baseMoodEffect>3</baseMoodEffect></li>
+    <li><label>ideological Perfect Doll</label><description>My complete Living Latex set embodies our preferred apparel perfectly.</description><baseMoodEffect>5</baseMoodEffect></li>
+    <li><label>ideological Crystal Doll</label><description>My complete transparent set is an especially striking expression of Living Symbiosis.</description><baseMoodEffect>6</baseMoodEffect></li>
+  </stages></ThoughtDef>
+  <ThoughtDef><defName>LL_Memory_IdeoAdaptation</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>0.25</durationDays><stackLimit>1</stackLimit><showBubble>false</showBubble><stages>
+    <li><label>symbiotic adaptation</label><description>The difficult part of adaptation is giving way to real harmony.</description><baseMoodEffect>2</baseMoodEffect></li>
+    <li><label>revered second skin</label><description>My adaptation has become something our beliefs genuinely admire.</description><baseMoodEffect>4</baseMoodEffect></li>
+    <li><label>perfect adaptation</label><description>Permanent symbiosis is the ideal our precepts hold sacred.</description><baseMoodEffect>8</baseMoodEffect></li>
+  </stages></ThoughtDef>
+  <ThoughtDef><defName>LL_Memory_IdeoRubberEnvironment</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>0.25</durationDays><stackLimit>1</stackLimit><showBubble>false</showBubble><stages>
+    <li><label>rubber surroundings</label><description>This place is beginning to feel properly shaped by Living Symbiosis.</description><baseMoodEffect>2</baseMoodEffect></li>
+    <li><label>comforting rubber environment</label><description>Glossy symbiotic furnishings make this space feel right.</description><baseMoodEffect>4</baseMoodEffect></li>
+    <li><label>perfect rubber environment</label><description>This room is a complete expression of the second-skin ideal.</description><baseMoodEffect>6</baseMoodEffect></li>
+  </stages></ThoughtDef>
+</Defs>

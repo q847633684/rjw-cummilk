@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>RDF_ChairAcclimation_Anal</defName>
+    <label>RDF toy acclimation (anal)</label>
+    <description>Hidden RDF toy acclimation for this opening. This does not alter anatomy; it tracks how accustomed the pawn is to oversized RDF chair and nightstand toy interactions.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>3.0</maxSeverity>
+    <stages>
+      <li>
+        <label>unaccustomed</label>
+        <minSeverity>0.01</minSeverity>
+      </li>
+      <li>
+        <label>acclimated I</label>
+        <minSeverity>1.0</minSeverity>
+      </li>
+      <li>
+        <label>acclimated II</label>
+        <minSeverity>2.0</minSeverity>
+      </li>
+      <li>
+        <label>acclimated III</label>
+        <minSeverity>3.0</minSeverity>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RDF_ChairAcclimation_Vaginal</defName>
+    <label>RDF toy acclimation (vaginal)</label>
+    <description>Hidden RDF toy acclimation for this opening. This does not alter anatomy; it tracks how accustomed the pawn is to oversized RDF chair and nightstand toy interactions.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>3.0</maxSeverity>
+    <stages>
+      <li>
+        <label>unaccustomed</label>
+        <minSeverity>0.01</minSeverity>
+      </li>
+      <li>
+        <label>acclimated I</label>
+        <minSeverity>1.0</minSeverity>
+      </li>
+      <li>
+        <label>acclimated II</label>
+        <minSeverity>2.0</minSeverity>
+      </li>
+      <li>
+        <label>acclimated III</label>
+        <minSeverity>3.0</minSeverity>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>RDF_ChairAcclimation_Oral</defName>
+    <label>RDF toy acclimation (oral)</label>
+    <description>Hidden RDF toy acclimation for oral toy use. This does not alter anatomy; it only tracks how accustomed the pawn is to larger RDF toy sizes.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>3.0</maxSeverity>
+    <stages>
+      <li><label>unaccustomed</label><minSeverity>0.01</minSeverity></li>
+      <li><label>acclimated I</label><minSeverity>1.0</minSeverity></li>
+      <li><label>acclimated II</label><minSeverity>2.0</minSeverity></li>
+      <li><label>acclimated III</label><minSeverity>3.0</minSeverity></li>
+    </stages>
+  </HediffDef>
+</Defs>

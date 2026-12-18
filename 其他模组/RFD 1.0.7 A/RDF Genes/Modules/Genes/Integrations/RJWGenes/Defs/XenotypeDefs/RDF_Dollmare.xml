@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <XenotypeDef>
+    <defName>RDF_Dollmare</defName>
+    <label>RDF Dollmare</label>
+    <description>Sentient RDF Dollmares use the locked four-legged Dollmare body with separate RDF horse ears and tail. Each pawn permanently rolls one of the eight approved RDF hair colors and one of the selected RDF skin color/finish combinations (all current RDF materials except Bubblegum). The xenotype carries the selected synthetic durability, regeneration, immunity, gestation, secretion, rest and anatomy package, including Latex Metabolism (+70). RJW anatomy is futanari with equine genital type, rubber genital material, large male anatomy, tight female anatomy/anus and large breasts. It also receives the selected RJW sexuality, resilience, inflation, youth, hormonal saliva, Great Sex passion and chemical-impervious genes when their source mods are active.</description>
+    <descriptionShort>A sentient four-legged RDF Dollmare with equine anatomy and randomized RDF material styling.</descriptionShort>
+    <iconPath>Genes/Icons/RDF/BodyDollmare</iconPath>
+    <inheritable>false</inheritable>
+    <genes>
+      <!-- Fixed Dollmare identity / appearance controller -->
+      <!-- Add the fixed quadruped body before the shared variant controller so
+           PostAdd can never temporarily roll a humanoid Rubberdoll body. -->
+      <li>RDF_Gene_Body_CentauressSentient</li>
+      <li>RDF_Gene_Internal_SentientRubberdollVariantController</li>
+      <li>RDF_Gene_HorseEars</li>
+      <li>RDF_Gene_HorseTail</li>
+      <li>RDF_Gene_LatexMetabolism</li>
+
+      <!-- Selected synthetic physiology/durability -->
+      <li>RDF_Gene_RubberFlesh</li>
+      <li>RDF_Gene_SelfSealingLatex</li>
+      <li>RDF_Gene_SelfRepairingLatex</li>
+      <li>RDF_Gene_RegenerativeDoll</li>
+      <li>RDF_Gene_LatexCoatingRegeneration</li>
+      <li>RDF_Gene_AgelessDoll</li>
+      <li>RDF_Gene_SyntheticImmuneSystem</li>
+      <li>RDF_Gene_ToxproofDoll</li>
+      <li>RDF_Gene_ElasticLatexTissue</li>
+      <li>RDF_Gene_VacuumProofDoll</li>
+      <li>RDF_Gene_SoftSurface</li>
+      <li>RDF_Gene_RepairHunger</li>
+
+      <!-- Reproduction / production / rest -->
+      <li>RDF_Gene_VariableRDFInheritance</li>
+      <li>RDF_Gene_SyntheticGestation</li>
+      <li>RDF_Gene_EnhancedRubberMilk</li>
+      <li>RDF_Gene_EnhancedLatexSecretion</li>
+      <li>RDF_Gene_SleeplessDoll</li>
+
+      <!-- RDF + RJW anatomy -->
+      <li>RDF_Gene_FutaAnatomy</li>
+      <li>RDF_Gene_RubberGenitalia</li>
+      <li>rjw_genes_equine_genitalia</li>
+      <li>rjw_genes_big_male_genitalia</li>
+      <li>rjw_genes_tight_female_genitalia</li>
+      <li>rjw_genes_big_breasts</li>
+      <li>rjw_genes_tight_anus</li>
+
+      <!-- Selected RJW / optional package -->
+      <li>rjw_genes_bisexual</li>
+      <li>rjw_genes_unbreakable</li>
+      <li>rjw_genes_youth_fountain</li>
+      <li MayRequire="vegapnk.cumpilation">rjw_genes_inflatable</li>
+      <!-- Hormonal saliva, Great Sex passion, impervious genes and generated
+           serum/extract genes are resolved at startup by the shared controller. -->
+    </genes>
+  </XenotypeDef>
+</Defs>

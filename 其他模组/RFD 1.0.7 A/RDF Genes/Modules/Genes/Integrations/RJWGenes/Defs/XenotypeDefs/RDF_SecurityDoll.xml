@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <XenotypeDef>
+    <defName>RDF_SecurityDoll</defName>
+    <label>RDF Security Doll</label>
+    <description>A heavy synthetic RDF guard built to hold a line and survive sustained combat. Each Security Doll keeps the fixed Voluptuous Doll body, permanently rolls one of all eight RDF hair colors and one of all 24 RDF skin/finish variants, and uses neutral RJW futanari/bisexuality with dragon genital type. Rubber Genitalia supplies the RDF material modifier. Big &amp; Small Large Frame and Natural Armor are resolved when available; Robust and Unstoppable provide the reliable vanilla combat core, balanced by slower movement and cold-stiffening latex. Latex Metabolism provides +70 metabolic efficiency.</description>
+    <descriptionShort>A heavy armored RDF guard with dragon anatomy and randomized RDF styling.</descriptionShort>
+    <iconPath>Genes/Icons/RDF/BodyVoluptuous</iconPath>
+    <inheritable>false</inheritable>
+    <genes>
+      <!-- Fixed body must precede the shared appearance controller. -->
+      <li>RDF_Gene_Body_VoluptuousDoll</li>
+      <li>RDF_Gene_Internal_SentientRubberdollVariantController</li>
+      <li>RDF_Gene_LatexMetabolism</li>
+
+      <!-- Shared RDF synthetic physiology -->
+      <li>RDF_Gene_RubberFlesh</li>
+      <li>RDF_Gene_SelfSealingLatex</li>
+      <li>RDF_Gene_SyntheticImmuneSystem</li>
+      <li>RDF_Gene_ToxproofDoll</li>
+      <li>RDF_Gene_ElasticLatexTissue</li>
+      <li>RDF_Gene_VacuumProofDoll</li>
+      <li>RDF_Gene_SoftSurface</li>
+      <li>RDF_Gene_SolventSensitivity</li>
+
+      <!-- Reproduction / inheritance / rest -->
+      <li>RDF_Gene_VariableRDFInheritance</li>
+      <li>RDF_Gene_SyntheticGestation</li>
+      <li>RDF_Gene_LowSleepDoll</li>
+
+      <!-- Role-defining core genes. Optional B&amp;S/AFU/pounce genes are resolved by C#. -->
+      <li>Robust</li>
+      <li>Unstoppable</li>
+      <li>MoveSpeed_Slow</li>
+      <li>RDF_Gene_ColdStiffeningLatex</li>
+
+      <!-- Neutral RJW sexuality/anatomy + RDF rubber material modifier -->
+      <li>RDF_Gene_RubberGenitalia</li>
+      <li>rjw_genes_futa</li>
+      <li>rjw_genes_bisexual</li>
+            <li>rjw_genes_dragon_genitalia</li>
+      <li>rjw_genes_big_male_genitalia</li>
+      <li>rjw_genes_tight_female_genitalia</li>
+      <li>rjw_genes_big_breasts</li>
+      <li>rjw_genes_tight_anus</li>
+    </genes>
+  </XenotypeDef>
+</Defs>

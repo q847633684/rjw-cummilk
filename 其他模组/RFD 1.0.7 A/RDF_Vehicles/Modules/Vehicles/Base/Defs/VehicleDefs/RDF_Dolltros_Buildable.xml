@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <Vehicles.VehicleBuildDef ParentName="VehicleBaseBuildable">
+    <defName>RDF_Dolltros_Blueprint</defName>
+    <label>RDF Dolltros</label>
+    <description>Build an RDF Dolltros troop transporter.</description>
+    <designationCategory>VF_Vehicles</designationCategory>
+    <graphicData>
+      <texPath>Things/Vehicles/RDF/Dolltros/RDF_Dolltros</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(4.2, 7.2)</drawSize>
+    </graphicData>
+    <size>(2, 5)</size>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <WorkToBuild>12000</WorkToBuild>
+      <Flammability>0.08</Flammability>
+    </statBases>
+    <costList>
+      <Steel>340</Steel>
+      <ComponentIndustrial>9</ComponentIndustrial>
+    </costList>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <thingToSpawn>RDF_Dolltros</thingToSpawn>
+    <researchPrerequisites>
+      <li>RDF_Vehicles</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+  </Vehicles.VehicleBuildDef>
+</Defs>

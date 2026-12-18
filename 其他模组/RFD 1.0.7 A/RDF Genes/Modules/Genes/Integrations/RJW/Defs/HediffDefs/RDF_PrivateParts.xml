@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Visual shape: smooth factory-made shaft with a distinctive mushroom-shaped head. -->
+  <rjw.HediffDef_SexPart ParentName="NaturalPrivatePartPenis">
+    <defName>RDFDollPenis</defName>
+    <label>RDF doll penis</label>
+    <labelNoun>an RDF doll penis</labelNoun>
+    <description>Smooth synthetic RDF doll anatomy with a distinctive mushroom-shaped head.</description>
+    <descriptionHyperlinks><ThingDef>RDFDollPenis</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>RDFDollPenis</spawnThingOnRemoved>
+  </rjw.HediffDef_SexPart>
+
+  <!-- Visual shape: neat molded synthetic opening / seam. -->
+  <rjw.HediffDef_SexPart ParentName="NaturalPrivatePartVagina">
+    <defName>RDFDollVagina</defName>
+    <label>RDF doll vagina</label>
+    <labelNoun>an RDF doll vagina</labelNoun>
+    <description>Smooth factory-molded RDF doll anatomy.</description>
+    <descriptionHyperlinks><ThingDef>RDFDollVagina</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>RDFDollVagina</spawnThingOnRemoved>
+  </rjw.HediffDef_SexPart>
+
+  <!-- Visual shape: soft living-latex shaft with distinct bead/ring segments. -->
+  <rjw.HediffDef_SexPart ParentName="NaturalPrivatePartPenis">
+    <defName>RDFLivingLatexPenis</defName>
+    <label>living latex penis</label>
+    <labelNoun>a living latex penis</labelNoun>
+    <description>Soft living-latex anatomy with pronounced bead-like segments.</description>
+    <descriptionHyperlinks><ThingDef>RDFLivingLatexPenis</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>RDFLivingLatexPenis</spawnThingOnRemoved>
+    <partTags>
+      <li>Ridged</li>
+    </partTags>
+  </rjw.HediffDef_SexPart>
+
+  <!-- Visual shape: soft organic/lobed opening. -->
+  <rjw.HediffDef_SexPart ParentName="NaturalPrivatePartVagina">
+    <defName>RDFLivingLatexVagina</defName>
+    <label>living latex vagina</label>
+    <labelNoun>a living latex vagina</labelNoun>
+    <description>Soft, organic living-latex anatomy with a subtly lobed shape.</description>
+    <descriptionHyperlinks><ThingDef>RDFLivingLatexVagina</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>RDFLivingLatexVagina</spawnThingOnRemoved>
+  </rjw.HediffDef_SexPart>
+</Defs>

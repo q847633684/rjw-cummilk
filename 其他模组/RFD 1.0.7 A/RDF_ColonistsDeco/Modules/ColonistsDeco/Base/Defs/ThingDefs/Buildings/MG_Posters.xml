@@ -1,0 +1,464 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<ThingDef ParentName="BuildingBase">
+		<defName>MG_HaydeeHyper</defName>
+		<label>lewd poster</label>
+		<description>A decorative poster. Hung up by one of your lewdy colonists. There is a white half-translucent stain at the bottom of the poster...</description>
+		<category>Building</category>
+		<thingClass>ColonistsDeco.WallDeco_Poster</thingClass>
+		<graphicData>
+			<texPath>Bedroom/Wall/Posters/Haydee/PosterHyper/Poster</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<altitudeLayer>BuildingOnTop</altitudeLayer>
+		<passability>Standable</passability>
+		<statBases>
+			<MaxHitPoints>10</MaxHitPoints>
+			<Beauty>5</Beauty>
+			<WorkToBuild>100</WorkToBuild>
+			<Flammability>10</Flammability>
+			<Mass>2</Mass>
+		</statBases>
+		<comps>
+			<li Class="ColonistsDeco.CompProperties_Decoration">
+				<decorationName>Hyper Haydee!</decorationName>
+			</li>
+		</comps>
+		<size>(1,1)</size>
+		<building>
+			<forceShowRoomStats>true</forceShowRoomStats>
+			<isEdifice>false</isEdifice>
+			<canPlaceOverWall>true</canPlaceOverWall>
+		</building>
+		<rotatable>true</rotatable>
+		<selectable>true</selectable>
+		<destroyable>true</destroyable>
+		<useHitPoints>true</useHitPoints>
+		<defaultPlacingRot>South</defaultPlacingRot>
+		<modExtensions>
+			<li Class="ColonistsDeco.DecoModExtension">
+				<decoTechLevels>
+					<li>Industrial</li>
+				</decoTechLevels>
+				<decoLocationType>Wall</decoLocationType>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="BuildingBase">
+		<defName>MG_HaydeeStrip</defName>
+		<label>lewd poster</label>
+		<description>A decorative poster. Hung up by one of your lewdy colonists. There is a white half-translucent stain at the bottom of the poster...</description>
+		<category>Building</category>
+		<thingClass>ColonistsDeco.WallDeco_Poster</thingClass>
+		<graphicData>
+			<texPath>Bedroom/Wall/Posters/Haydee/PosterStrip/Poster</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<altitudeLayer>BuildingOnTop</altitudeLayer>
+		<passability>Standable</passability>
+		<statBases>
+			<MaxHitPoints>10</MaxHitPoints>
+			<Beauty>5</Beauty>
+			<WorkToBuild>100</WorkToBuild>
+			<Flammability>10</Flammability>
+			<Mass>2</Mass>
+		</statBases>
+		<comps>
+			<li Class="ColonistsDeco.CompProperties_Decoration">
+				<decorationName>Haydee's Stripping</decorationName>
+			</li>
+		</comps>
+		<size>(1,1)</size>
+		<building>
+			<forceShowRoomStats>true</forceShowRoomStats>
+			<isEdifice>false</isEdifice>
+			<canPlaceOverWall>true</canPlaceOverWall>
+		</building>
+		<rotatable>true</rotatable>
+		<selectable>true</selectable>
+		<destroyable>true</destroyable>
+		<useHitPoints>true</useHitPoints>
+		<defaultPlacingRot>South</defaultPlacingRot>
+		<modExtensions>
+			<li Class="ColonistsDeco.DecoModExtension">
+				<decoTechLevels>
+					<li>Industrial</li>
+				</decoTechLevels>
+				<decoLocationType>Wall</decoLocationType>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="BuildingBase">
+		<defName>MG_HaydeeThicc</defName>
+		<label>lewd poster</label>
+		<description>A decorative poster. Hung up by one of your lewdy colonists. There is a white half-translucent stain at the bottom of the poster...</description>
+		<category>Building</category>
+		<thingClass>ColonistsDeco.WallDeco_Poster</thingClass>
+		<graphicData>
+			<texPath>Bedroom/Wall/Posters/Haydee/PosterThicc/Poster</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<altitudeLayer>BuildingOnTop</altitudeLayer>
+		<passability>Standable</passability>
+		<statBases>
+			<MaxHitPoints>10</MaxHitPoints>
+			<Beauty>5</Beauty>
+			<WorkToBuild>100</WorkToBuild>
+			<Flammability>10</Flammability>
+			<Mass>2</Mass>
+		</statBases>
+		<comps>
+			<li Class="ColonistsDeco.CompProperties_Decoration">
+				<decorationName>Thicc Haydee</decorationName>
+			</li>
+		</comps>
+		<size>(1,1)</size>
+		<building>
+			<forceShowRoomStats>true</forceShowRoomStats>
+			<isEdifice>false</isEdifice>
+			<canPlaceOverWall>true</canPlaceOverWall>
+		</building>
+		<rotatable>true</rotatable>
+		<selectable>true</selectable>
+		<destroyable>true</destroyable>
+		<useHitPoints>true</useHitPoints>
+		<defaultPlacingRot>South</defaultPlacingRot>
+		<modExtensions>
+			<li Class="ColonistsDeco.DecoModExtension">
+				<decoTechLevels>
+					<li>Industrial</li>
+				</decoTechLevels>
+				<decoLocationType>Wall</decoLocationType>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="BuildingBase">
+		<defName>MG_HalfSquatHaydee</defName>
+		<label>lewd poster</label>
+		<description>A decorative poster. Hung up by one of your lewdy colonists. There is a white half-translucent stain at the bottom of the poster...</description>
+		<category>Building</category>
+		<thingClass>ColonistsDeco.WallDeco_Poster</thingClass>
+		<graphicData>
+			<texPath>Bedroom/Wall/Posters/Haydee/PosterHalfSquat/Poster</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<altitudeLayer>BuildingOnTop</altitudeLayer>
+		<passability>Standable</passability>
+		<statBases>
+			<MaxHitPoints>10</MaxHitPoints>
+			<Beauty>5</Beauty>
+			<WorkToBuild>100</WorkToBuild>
+			<Flammability>10</Flammability>
+			<Mass>2</Mass>
+		</statBases>
+		<comps>
+			<li Class="ColonistsDeco.CompProperties_Decoration">
+				<decorationName>Half-Squat Haydee</decorationName>
+			</li>
+		</comps>
+		<size>(1,1)</size>
+		<building>
+			<forceShowRoomStats>true</forceShowRoomStats>
+			<isEdifice>false</isEdifice>
+			<canPlaceOverWall>true</canPlaceOverWall>
+		</building>
+		<rotatable>true</rotatable>
+		<selectable>true</selectable>
+		<destroyable>true</destroyable>
+		<useHitPoints>true</useHitPoints>
+		<defaultPlacingRot>South</defaultPlacingRot>
+		<modExtensions>
+			<li Class="ColonistsDeco.DecoModExtension">
+				<decoTechLevels>
+					<li>Industrial</li>
+				</decoTechLevels>
+				<decoLocationType>Wall</decoLocationType>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="BuildingBase">
+		<defName>MG_BreastFeelMakima</defName>
+		<label>lewd poster</label>
+		<description>A decorative poster. Hung up by one of your lewdy colonists. There is a white half-translucent stain at the bottom of the poster...</description>
+		<category>Building</category>
+		<thingClass>ColonistsDeco.WallDeco_Poster</thingClass>
+		<graphicData>
+			<texPath>Bedroom/Wall/Posters/Makima/PosterBreastFeel/Poster</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<altitudeLayer>BuildingOnTop</altitudeLayer>
+		<passability>Standable</passability>
+		<statBases>
+			<MaxHitPoints>10</MaxHitPoints>
+			<Beauty>5</Beauty>
+			<WorkToBuild>100</WorkToBuild>
+			<Flammability>10</Flammability>
+			<Mass>2</Mass>
+		</statBases>
+		<comps>
+			<li Class="ColonistsDeco.CompProperties_Decoration">
+				<decorationName>Breast Feel Makima</decorationName>
+			</li>
+		</comps>
+		<size>(1,1)</size>
+		<building>
+			<forceShowRoomStats>true</forceShowRoomStats>
+			<isEdifice>false</isEdifice>
+			<canPlaceOverWall>true</canPlaceOverWall>
+		</building>
+		<rotatable>true</rotatable>
+		<selectable>true</selectable>
+		<destroyable>true</destroyable>
+		<useHitPoints>true</useHitPoints>
+		<defaultPlacingRot>South</defaultPlacingRot>
+		<modExtensions>
+			<li Class="ColonistsDeco.DecoModExtension">
+				<decoTechLevels>
+					<li>Industrial</li>
+				</decoTechLevels>
+				<decoLocationType>Wall</decoLocationType>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="BuildingBase">
+		<defName>MG_FutaFrontHaydee</defName>
+		<label>lewd poster</label>
+		<description>A decorative poster. Hung up by one of your lewdy colonists. There is a white half-translucent stain at the bottom of the poster...</description>
+		<category>Building</category>
+		<thingClass>ColonistsDeco.WallDeco_Poster</thingClass>
+		<graphicData>
+			<texPath>Bedroom/Wall/Posters/Haydee/PosterFrontFuta/Poster</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<altitudeLayer>BuildingOnTop</altitudeLayer>
+		<passability>Standable</passability>
+		<statBases>
+			<MaxHitPoints>10</MaxHitPoints>
+			<Beauty>5</Beauty>
+			<WorkToBuild>100</WorkToBuild>
+			<Flammability>10</Flammability>
+			<Mass>2</Mass>
+		</statBases>
+		<comps>
+			<li Class="ColonistsDeco.CompProperties_Decoration">
+				<decorationName>Futa Front Haydee</decorationName>
+			</li>
+		</comps>
+		<size>(1,1)</size>
+		<building>
+			<forceShowRoomStats>true</forceShowRoomStats>
+			<isEdifice>false</isEdifice>
+			<canPlaceOverWall>true</canPlaceOverWall>
+		</building>
+		<rotatable>true</rotatable>
+		<selectable>true</selectable>
+		<destroyable>true</destroyable>
+		<useHitPoints>true</useHitPoints>
+		<defaultPlacingRot>South</defaultPlacingRot>
+		<modExtensions>
+			<li Class="ColonistsDeco.DecoModExtension">
+				<decoTechLevels>
+					<li>Industrial</li>
+				</decoTechLevels>
+				<decoLocationType>Wall</decoLocationType>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="BuildingBase">
+		<defName>MG_LyingHaydee</defName>
+		<label>lewd poster</label>
+		<description>A decorative poster. Hung up by one of your lewdy colonists. There is a white half-translucent stain at the bottom of the poster...</description>
+		<category>Building</category>
+		<thingClass>ColonistsDeco.WallDeco_Poster</thingClass>
+		<graphicData>
+			<texPath>Bedroom/Wall/Posters/Haydee/PosterLying/Poster</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<altitudeLayer>BuildingOnTop</altitudeLayer>
+		<passability>Standable</passability>
+		<statBases>
+			<MaxHitPoints>10</MaxHitPoints>
+			<Beauty>5</Beauty>
+			<WorkToBuild>100</WorkToBuild>
+			<Flammability>10</Flammability>
+			<Mass>2</Mass>
+		</statBases>
+		<comps>
+			<li Class="ColonistsDeco.CompProperties_Decoration">
+				<decorationName>Lying Haydee</decorationName>
+			</li>
+		</comps>
+		<size>(1,1)</size>
+		<building>
+			<forceShowRoomStats>true</forceShowRoomStats>
+			<isEdifice>false</isEdifice>
+			<canPlaceOverWall>true</canPlaceOverWall>
+		</building>
+		<rotatable>true</rotatable>
+		<selectable>true</selectable>
+		<destroyable>true</destroyable>
+		<useHitPoints>true</useHitPoints>
+		<defaultPlacingRot>South</defaultPlacingRot>
+		<modExtensions>
+			<li Class="ColonistsDeco.DecoModExtension">
+				<decoTechLevels>
+					<li>Industrial</li>
+				</decoTechLevels>
+				<decoLocationType>Wall</decoLocationType>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="BuildingBase">
+		<defName>MG_OtherMotherCrossArms</defName>
+		<label>lewd poster</label>
+		<description>A decorative poster. Hung up by one of your lewdy colonists. There is a white half-translucent stain at the bottom of the poster...</description>
+		<category>Building</category>
+		<thingClass>ColonistsDeco.WallDeco_Poster</thingClass>
+		<graphicData>
+			<texPath>Bedroom/Wall/Posters/OtherMother/PosterCrossArms/Poster</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<altitudeLayer>BuildingOnTop</altitudeLayer>
+		<passability>Standable</passability>
+		<statBases>
+			<MaxHitPoints>10</MaxHitPoints>
+			<Beauty>5</Beauty>
+			<WorkToBuild>100</WorkToBuild>
+			<Flammability>10</Flammability>
+			<Mass>2</Mass>
+		</statBases>
+		<comps>
+			<li Class="ColonistsDeco.CompProperties_Decoration">
+				<decorationName>Other Mother With Cross Arms</decorationName>
+			</li>
+		</comps>
+		<size>(1,1)</size>
+		<building>
+			<forceShowRoomStats>true</forceShowRoomStats>
+			<isEdifice>false</isEdifice>
+			<canPlaceOverWall>true</canPlaceOverWall>
+		</building>
+		<rotatable>true</rotatable>
+		<selectable>true</selectable>
+		<destroyable>true</destroyable>
+		<useHitPoints>true</useHitPoints>
+		<defaultPlacingRot>South</defaultPlacingRot>
+		<modExtensions>
+			<li Class="ColonistsDeco.DecoModExtension">
+				<decoTechLevels>
+					<li>Industrial</li>
+				</decoTechLevels>
+				<decoLocationType>Wall</decoLocationType>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="BuildingBase">
+		<defName>MG_OtherMotherSweater</defName>
+		<label>lewd poster</label>
+		<description>A decorative poster. Hung up by one of your lewdy colonists. There is a white half-translucent stain at the bottom of the poster...</description>
+		<category>Building</category>
+		<thingClass>ColonistsDeco.WallDeco_Poster</thingClass>
+		<graphicData>
+			<texPath>Bedroom/Wall/Posters/OtherMother/PosterSweater/Poster</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<altitudeLayer>BuildingOnTop</altitudeLayer>
+		<passability>Standable</passability>
+		<statBases>
+			<MaxHitPoints>10</MaxHitPoints>
+			<Beauty>5</Beauty>
+			<WorkToBuild>100</WorkToBuild>
+			<Flammability>10</Flammability>
+			<Mass>2</Mass>
+		</statBases>
+		<comps>
+			<li Class="ColonistsDeco.CompProperties_Decoration">
+				<decorationName>Other Mother In A Warm Sweater!</decorationName>
+			</li>
+		</comps>
+		<size>(1,1)</size>
+		<building>
+			<forceShowRoomStats>true</forceShowRoomStats>
+			<isEdifice>false</isEdifice>
+			<canPlaceOverWall>true</canPlaceOverWall>
+		</building>
+		<rotatable>true</rotatable>
+		<selectable>true</selectable>
+		<destroyable>true</destroyable>
+		<useHitPoints>true</useHitPoints>
+		<defaultPlacingRot>South</defaultPlacingRot>
+		<modExtensions>
+			<li Class="ColonistsDeco.DecoModExtension">
+				<decoTechLevels>
+					<li>Industrial</li>
+				</decoTechLevels>
+				<decoLocationType>Wall</decoLocationType>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="BuildingBase">
+		<defName>MG_OtherMotherWish</defName>
+		<label>lewd poster</label>
+		<description>A decorative poster. Hung up by one of your lewdy colonists. There is a white half-translucent stain at the bottom of the poster...</description>
+		<category>Building</category>
+		<thingClass>ColonistsDeco.WallDeco_Poster</thingClass>
+		<graphicData>
+			<texPath>Bedroom/Wall/Posters/OtherMother/PosterWish/Poster</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<altitudeLayer>BuildingOnTop</altitudeLayer>
+		<passability>Standable</passability>
+		<statBases>
+			<MaxHitPoints>10</MaxHitPoints>
+			<Beauty>5</Beauty>
+			<WorkToBuild>100</WorkToBuild>
+			<Flammability>10</Flammability>
+			<Mass>2</Mass>
+		</statBases>
+		<comps>
+			<li Class="ColonistsDeco.CompProperties_Decoration">
+				<decorationName>Other Mother Lusty Wish</decorationName>
+			</li>
+		</comps>
+		<size>(1,1)</size>
+		<building>
+			<forceShowRoomStats>true</forceShowRoomStats>
+			<isEdifice>false</isEdifice>
+			<canPlaceOverWall>true</canPlaceOverWall>
+		</building>
+		<rotatable>true</rotatable>
+		<selectable>true</selectable>
+		<destroyable>true</destroyable>
+		<useHitPoints>true</useHitPoints>
+		<defaultPlacingRot>South</defaultPlacingRot>
+		<modExtensions>
+			<li Class="ColonistsDeco.DecoModExtension">
+				<decoTechLevels>
+					<li>Industrial</li>
+				</decoTechLevels>
+				<decoLocationType>Wall</decoLocationType>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+</Defs>

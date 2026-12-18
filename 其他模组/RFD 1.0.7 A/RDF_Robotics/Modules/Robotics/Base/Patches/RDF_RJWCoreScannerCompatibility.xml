@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Optional RJW-only additions. They are entirely absent when RJW is not loaded. -->
+  <Operation Class="PatchOperationAdd" MayRequire="rim.job.world">
+    <xpath>/Defs/HediffDef[defName="RDF_BasicDollCoreAfterglow"]/stages/li/statOffsets</xpath>
+    <value>
+      <SexFrequency>2.0</SexFrequency>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd" MayRequire="rim.job.world">
+    <xpath>/Defs/HediffDef[defName="RDF_AdvancedDollCoreAftermath"]/stages/li</xpath>
+    <value>
+      <mentalStateGivers>
+        <li>
+          <mentalState>RandomRape</mentalState>
+          <mtbDays>0.0002</mtbDays>
+        </li>
+      </mentalStateGivers>
+    </value>
+  </Operation>
+</Patch>

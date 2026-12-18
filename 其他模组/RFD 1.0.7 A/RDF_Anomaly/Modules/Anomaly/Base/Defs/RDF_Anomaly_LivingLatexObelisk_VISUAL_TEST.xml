@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    v0.3a1 visual-test ThingDefs retired after the user approved/locked all three
+    Obelisk textures.  This file intentionally remains as an empty overwrite so
+    extracting v0.3b0 over the previous test install removes the temporary Spawn
+    Thing entries without requiring the user to delete files manually.
+  -->
+</Defs>

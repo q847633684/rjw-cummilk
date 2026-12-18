@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<loadFolders>
+  <v1.6>
+    <li>Modules/Genes/Base</li>
+    <li IfModActive="rim.job.world">Modules/Genes/Integrations/RJW</li>
+    <li IfModActive="Vegapnk.rjw.genes">Modules/Genes/Integrations/RJWGenes</li>
+    <li IfModActive="OTYOTY.SizedApparel">Modules/Genes/Integrations/SizedApparel</li>
+    <li IfModActive="mutagen.mixed.method">Modules/Genes/Integrations/MutationAndMutagens</li>
+    <li IfModActive="Nals.FacialAnimation">Modules/Genes/Integrations/NLFacialAnimation</li>
+  </v1.6>
+</loadFolders>

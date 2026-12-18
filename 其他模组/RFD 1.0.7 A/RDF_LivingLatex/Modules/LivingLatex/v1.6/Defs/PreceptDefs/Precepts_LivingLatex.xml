@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <IssueDef>
+    <defName>LL_Issue_Transformation</defName>
+    <label>living latex transformation</label>
+    <iconPath>UI/Ideology/LivingSymbiosis</iconPath>
+  </IssueDef>
+
+  <PreceptDef>
+    <defName>LL_Precept_Transformation_Embraced</defName>
+    <issue>LL_Issue_Transformation</issue>
+    <label>embraced</label>
+    <description>Bonding with Living Latex and allowing it to become a permanent second skin is a respected personal transformation.</description>
+    <impact>Medium</impact>
+    <displayOrderInIssue>20</displayOrderInIssue>
+    <displayOrderInImpact>980</displayOrderInImpact>
+    <associatedMemes><li>LL_LivingSymbiosis</li></associatedMemes>
+  </PreceptDef>
+
+  <IssueDef>
+    <defName>LL_Issue_Apparel</defName>
+    <label>living latex apparel</label>
+    <iconPath>UI/Ideology/LivingSymbiosis</iconPath>
+  </IssueDef>
+
+  <PreceptDef>
+    <defName>LL_Precept_Apparel_Preferred</defName>
+    <issue>LL_Issue_Apparel</issue>
+    <label>preferred</label>
+    <description>Living Latex apparel is more than fashion. Wearing it expresses commitment to symbiosis, and a complete coordinated set is especially admired.</description>
+    <impact>Medium</impact>
+    <displayOrderInIssue>20</displayOrderInIssue>
+    <displayOrderInImpact>981</displayOrderInImpact>
+    <associatedMemes><li>LL_LivingSymbiosis</li></associatedMemes>
+  </PreceptDef>
+
+  <IssueDef>
+    <defName>LL_Issue_Adaptation</defName>
+    <label>symbiotic adaptation</label>
+    <iconPath>UI/Ideology/LivingSymbiosis</iconPath>
+  </IssueDef>
+
+  <PreceptDef>
+    <defName>LL_Precept_Adaptation_Revered</defName>
+    <issue>LL_Issue_Adaptation</issue>
+    <label>revered</label>
+    <description>Physical and psychological adaptation to Living Latex is a sign of harmony rather than corruption. Complete integration is regarded as an ideal state.</description>
+    <impact>Medium</impact>
+    <displayOrderInIssue>20</displayOrderInIssue>
+    <displayOrderInImpact>982</displayOrderInImpact>
+    <associatedMemes><li>LL_LivingSymbiosis</li></associatedMemes>
+  </PreceptDef>
+
+  <IssueDef>
+    <defName>LL_Issue_RubberEnvironment</defName>
+    <label>rubber environment</label>
+    <iconPath>UI/Ideology/LivingSymbiosis</iconPath>
+  </IssueDef>
+
+  <PreceptDef>
+    <defName>LL_Precept_RubberEnvironment_Desired</defName>
+    <issue>LL_Issue_RubberEnvironment</issue>
+    <label>desired</label>
+    <description>Glossy latex, rubber furnishings, and symbiotic surroundings make a proper home. Sterile ordinary spaces feel incomplete by comparison.</description>
+    <impact>Medium</impact>
+    <displayOrderInIssue>20</displayOrderInIssue>
+    <displayOrderInImpact>983</displayOrderInImpact>
+    <associatedMemes><li>LL_LivingSymbiosis</li></associatedMemes>
+  </PreceptDef>
+</Defs>

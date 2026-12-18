@@ -1,0 +1,895 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================= -->
+  <!-- ONGOING PRESSED DOLL STATE                                    -->
+  <!-- ============================================================= -->
+
+  <ThoughtDef>
+    <defName>RDF_PressedPhysical</defName>
+    <thoughtClass>Thought_Situational</thoughtClass>
+    <workerClass>RDF.Wrapped.ThoughtWorker_RDFPressedPhysical</workerClass>
+    <stages>
+      <li>
+        <label>sealed inside a rubber body</label>
+        <description>The permanent shell encloses my whole body. Every movement is now movement of the Doll body around me, and I cannot take it off.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+      <li>
+        <label>living inside a permanent doll shell</label>
+        <description>My original body is still inside, but the smooth rubber shell is now the body that touches and moves through the world.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+      <li>
+        <label>comfortable in my rubber shell</label>
+        <description>The permanent shell is tight, smooth and complete. I can feel my old body inside it, but the Doll body feels strangely satisfying to inhabit.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_PressedMental</defName>
+    <thoughtClass>Thought_Situational</thoughtClass>
+    <workerClass>RDF.Wrapped.ThoughtWorker_RDFPressedMental</workerClass>
+    <stages>
+      <!-- Unclaimed: negative / neutral / positive -->
+      <li>
+        <label>my body is no longer mine to control</label>
+        <description>I am awake inside this Doll shell, but the body can act without obeying every choice I make. There is no way back to my old body.</description>
+        <baseMoodEffect>-7</baseMoodEffect>
+      </li>
+      <li>
+        <label>I am permanently a Doll</label>
+        <description>I still think as myself, but the shell now decides what my body can physically do. At least nobody owns it yet.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>freedom inside a Doll body</label>
+        <description>I am permanently enclosed, but while unclaimed the shell still lets me wander and satisfy my own needs. The loss of my old body feels less frightening than expected.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+
+      <!-- Claimed lenient/structured: negative / neutral / positive -->
+      <li>
+        <label>someone else owns my body now</label>
+        <description>My owner can decide when this Doll body eats, sleeps, moves or serves. I remain fully aware while the shell follows those rules instead of my wishes.</description>
+        <baseMoodEffect>-9</baseMoodEffect>
+      </li>
+      <li>
+        <label>my owner controls the Doll shell</label>
+        <description>I still have my thoughts and memories, but my owner sets the rules my body follows. I have to ask for things that used to be mine to decide.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+      <li>
+        <label>belonging as a Doll</label>
+        <description>My owner directs the shell and I remain aware inside it. The dependence is real, but part of me finds the structure comforting.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+
+      <!-- Claimed controlling/strict: negative / neutral / positive -->
+      <li>
+        <label>my owner controls almost everything</label>
+        <description>The shell obeys strict rules over my movement and needs. I can think, want and object, but the Doll body still follows my owner's authority.</description>
+        <baseMoodEffect>-12</baseMoodEffect>
+      </li>
+      <li>
+        <label>I live by my owner's rules</label>
+        <description>My body is permanently a controlled Doll shell. Even ordinary needs can depend on permission or direct orders.</description>
+        <baseMoodEffect>-7</baseMoodEffect>
+      </li>
+      <li>
+        <label>strictly controlled Doll</label>
+        <description>My owner keeps tight control over the shell. It leaves little physical independence, but the complete surrender of control has an unsettling appeal.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_OwnerHasPressedDoll</defName>
+    <thoughtClass>Thought_Situational</thoughtClass>
+    <workerClass>RDF.Wrapped.ThoughtWorker_RDFOwnerHasPressedDoll</workerClass>
+    <stages>
+      <li>
+        <label>I own a Pressed Doll</label>
+        <description>A permanently pressed Doll belongs to me. I mostly let it live freely, but the shell still recognizes my authority.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>I set my Doll's rules</label>
+        <description>I own a Pressed Doll and decide the structure it lives under. The shell follows the rules I set for it.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>I control my Doll</label>
+        <description>The Pressed Doll belongs to me, and I control much of what its shell is allowed to do.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>my Doll obeys strict control</label>
+        <description>I own a permanent Doll shell and keep close control over its movement, needs and permitted behavior.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ============================================================= -->
+  <!-- PRESSING / CLAIMING MEMORIES                                  -->
+  <!-- ============================================================= -->
+
+  <ThoughtDef>
+    <defName>RDF_PressedConversionForced</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>12</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>they permanently pressed me into a Doll</label>
+      <description>I was sealed into this body permanently. I am still awake inside it, but nobody can simply give me my old body back.</description>
+      <baseMoodEffect>-15</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_PressedConversionNegative</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>9</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>I was permanently pressed into a Doll</label>
+      <description>The change is permanent. My mind is still mine, but my old body is sealed inside a shell I can never remove.</description>
+      <baseMoodEffect>-10</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_PressedConversionNeutral</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>I became a permanent Doll</label>
+      <description>I can still remember exactly how my body used to feel. Now the Doll shell is permanent, and I have to understand what that means for the rest of my life.</description>
+      <baseMoodEffect>-4</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_PressedConversionPositive</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>I became a permanent rubber Doll</label>
+      <description>I really am sealed into this smooth Doll body for good. The permanence should frighten me more than it does.</description>
+      <baseMoodEffect>4</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_PressedClaimedNegative</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>7</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>someone claimed ownership of me</label>
+      <description>My Doll shell now has an owner. They can set rules for my body even while I remain completely aware inside it.</description>
+      <baseMoodEffect>-8</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_PressedClaimedNeutral</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>I have an owner now</label>
+      <description>The Doll shell recognizes someone else as its owner. My life now depends partly on the rules they choose for me.</description>
+      <baseMoodEffect>-3</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_PressedClaimedPositive</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>I belong to my owner</label>
+      <description>The shell has accepted an owner. Losing that independence feels intense, but not entirely unpleasant.</description>
+      <baseMoodEffect>3</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_OwnerClaimedDollLenient</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>I claimed a Doll</label><description>A permanent Pressed Doll belongs to me now. I do not need to control every detail to know the shell answers to me.</description><baseMoodEffect>1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>RDF_OwnerClaimedDollStructured</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>I claimed a Doll</label><description>I own a Pressed Doll now, and I can give its shell clear rules to live by.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>RDF_OwnerClaimedDollControlling</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>I claimed my Doll</label><description>The shell belongs to me. I can decide what freedoms it receives and when it must obey.</description><baseMoodEffect>5</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>RDF_OwnerClaimedDollStrict</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>the Doll is mine</label><description>I claimed a permanent Doll shell. Its needs and behavior can now be kept under exactly the control I choose.</description><baseMoodEffect>6</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ============================================================= -->
+  <!-- PERMISSION MEMORIES                                           -->
+  <!-- ============================================================= -->
+
+  <ThoughtDef><defName>RDF_PressedAllowedFood</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>0.7</durationDays><stackLimit>1</stackLimit><stages><li><label>my owner let me eat</label><description>I asked, and my owner allowed the Doll body to eat.</description><baseMoodEffect>1</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef><defName>RDF_PressedAllowedSleep</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>0.7</durationDays><stackLimit>1</stackLimit><stages><li><label>my owner let me sleep</label><description>I asked, and my owner allowed the Doll body to sleep.</description><baseMoodEffect>1</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef><defName>RDF_PressedAllowedRelief</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>0.7</durationDays><stackLimit>1</stackLimit><stages><li><label>my owner let me relieve myself</label><description>I had to ask, but my owner allowed the shell to take care of the need.</description><baseMoodEffect>1</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef><defName>RDF_PressedAllowedRecreation</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>0.7</durationDays><stackLimit>1</stackLimit><stages><li><label>my owner allowed recreation</label><description>I asked for some freedom to relax, and my owner allowed it.</description><baseMoodEffect>1</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef><defName>RDF_PressedAllowedSex</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>0.7</durationDays><stackLimit>1</stackLimit><stages><li><label>my owner allowed sexual relief</label><description>I had to ask for control over this need, and my owner allowed the shell to satisfy it.</description><baseMoodEffect>1</baseMoodEffect></li></stages></ThoughtDef>
+
+  <ThoughtDef><defName>RDF_PressedDeniedFood</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>1.5</durationDays><stackLimit>1</stackLimit><stages><li><label>my owner refused to let me eat</label><description>I was hungry enough to ask, and my owner denied permission. The shell simply obeyed.</description><baseMoodEffect>-3</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef><defName>RDF_PressedDeniedSleep</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>1.5</durationDays><stackLimit>1</stackLimit><stages><li><label>my owner refused to let me sleep</label><description>I wanted to rest, but my owner denied permission and the Doll body stayed awake.</description><baseMoodEffect>-4</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef><defName>RDF_PressedDeniedRelief</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>1.5</durationDays><stackLimit>1</stackLimit><stages><li><label>my owner denied relief</label><description>I asked to take care of a basic physical need, and my owner made the shell wait.</description><baseMoodEffect>-4</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef><defName>RDF_PressedDeniedRecreation</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>1.2</durationDays><stackLimit>1</stackLimit><stages><li><label>my owner denied recreation</label><description>I asked for time to relax, but the shell remained under my owner's restrictions.</description><baseMoodEffect>-2</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef><defName>RDF_PressedDeniedSex</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>1.5</durationDays><stackLimit>1</stackLimit><stages><li><label>my owner denied sexual relief</label><description>I wanted the shell to satisfy the need, but my owner denied permission.</description><baseMoodEffect>-3</baseMoodEffect></li></stages></ThoughtDef>
+
+  <ThoughtDef><defName>RDF_OwnerAllowedDollRequest</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>0.5</durationDays><stackLimit>1</stackLimit><stages><li><label>I allowed my Doll's request</label><description>My Doll came to ask permission, and I chose to allow it.</description><baseMoodEffect>1</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef><defName>RDF_OwnerDeniedDollRequestKind</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>1</durationDays><stackLimit>1</stackLimit><stages><li><label>I denied my Doll's request</label><description>My Doll asked me for something it needed, and I refused. Having that much control does not sit comfortably with me.</description><baseMoodEffect>-2</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef><defName>RDF_OwnerDeniedDollRequestNeutral</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>0.7</durationDays><stackLimit>1</stackLimit><stages><li><label>I denied my Doll's request</label><description>The Doll asked permission and I decided it would have to wait.</description><baseMoodEffect>0</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef><defName>RDF_OwnerDeniedDollRequestControlling</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>1</durationDays><stackLimit>1</stackLimit><stages><li><label>I made my Doll wait</label><description>My Doll asked for permission, and I reminded it that the shell acts when I allow it.</description><baseMoodEffect>2</baseMoodEffect></li></stages></ThoughtDef>
+
+  <!-- ============================================================= -->
+  <!-- COMPLETED RJW EVENT MEMORIES                                  -->
+  <!-- ============================================================= -->
+
+  <ThoughtDef><defName>RDF_PressedUsedByOwnerNegative</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>2</durationDays><stackLimit>1</stackLimit><stages><li><label>my owner used the Doll body</label><description>My owner used the shell while I remained fully aware inside it. The body followed through even though the loss of control disturbed me.</description><baseMoodEffect>-8</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef><defName>RDF_PressedUsedByOwnerNeutral</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>2</durationDays><stackLimit>1</stackLimit><stages><li><label>my owner used the Doll body</label><description>The shell responded to my owner as designed. I was conscious through the whole experience and still do not know how I feel about that.</description><baseMoodEffect>-2</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef><defName>RDF_PressedUsedByOwnerPositive</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>2</durationDays><stackLimit>1</stackLimit><stages><li><label>my owner enjoyed the Doll body</label><description>My owner used the shell while I felt everything from inside it. The complete surrender of control was unexpectedly exciting.</description><baseMoodEffect>4</baseMoodEffect></li></stages></ThoughtDef>
+
+  <ThoughtDef><defName>RDF_PressedServicedOwnerNegative</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>2</durationDays><stackLimit>1</stackLimit><stages><li><label>the shell serviced my owner</label><description>The Doll body acted for my owner's pleasure. Being made to participate through a body I no longer fully control left me deeply uncomfortable.</description><baseMoodEffect>-5</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef><defName>RDF_PressedServicedOwnerNeutral</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>2</durationDays><stackLimit>1</stackLimit><stages><li><label>the shell serviced my owner</label><description>My Doll body served its owner while I remained conscious inside it. It felt strangely separate from choosing the action myself.</description><baseMoodEffect>0</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef><defName>RDF_PressedServicedOwnerPositive</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>2</durationDays><stackLimit>1</stackLimit><stages><li><label>I serviced my owner as a Doll</label><description>The shell moved to please my owner, and I felt the whole experience through it. I enjoyed being used for exactly what the Doll body was made to do.</description><baseMoodEffect>4</baseMoodEffect></li></stages></ThoughtDef>
+
+  <ThoughtDef><defName>RDF_PressedUsedByOtherNegative</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>2</durationDays><stackLimit>1</stackLimit><stages><li><label>someone used the Doll body</label><description>Someone other than my owner used the shell while I remained trapped inside the experience.</description><baseMoodEffect>-8</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef><defName>RDF_PressedUsedByOtherNeutral</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>2</durationDays><stackLimit>1</stackLimit><stages><li><label>someone used the Doll body</label><description>The shell was used by someone else while I felt everything from inside it.</description><baseMoodEffect>-2</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef><defName>RDF_PressedUsedByOtherPositive</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>2</durationDays><stackLimit>1</stackLimit><stages><li><label>someone enjoyed the Doll body</label><description>Someone used the shell while I experienced it from inside. I was surprised by how much I enjoyed being treated as a Doll.</description><baseMoodEffect>3</baseMoodEffect></li></stages></ThoughtDef>
+
+  <ThoughtDef><defName>RDF_PressedServicedOtherNegative</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>2</durationDays><stackLimit>1</stackLimit><stages><li><label>the shell serviced someone else</label><description>The Doll body acted to please someone else. I was conscious of every movement without feeling that the choice was entirely mine.</description><baseMoodEffect>-5</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef><defName>RDF_PressedServicedOtherNeutral</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>2</durationDays><stackLimit>1</stackLimit><stages><li><label>the shell serviced someone else</label><description>The Doll body carried out the interaction while I remained aware inside it.</description><baseMoodEffect>0</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef><defName>RDF_PressedServicedOtherPositive</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>2</durationDays><stackLimit>1</stackLimit><stages><li><label>I served someone as a Doll</label><description>The shell moved to please someone else, and being used through the Doll body felt surprisingly satisfying.</description><baseMoodEffect>3</baseMoodEffect></li></stages></ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_PressedUnwantedSex</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>the Doll body was used against my will</label>
+      <description>The shell kept participating while I remained fully aware inside it. Whatever physical reactions the body had do not change that I did not consent.</description>
+      <baseMoodEffect>-15</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef><defName>RDF_OwnerUsedPressedDoll</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>2</durationDays><stackLimit>1</stackLimit><stages><li><label>I used my Pressed Doll</label><description>The Doll shell belongs to me, and I used it personally.</description><baseMoodEffect>4</baseMoodEffect></li></stages></ThoughtDef>
+  <ThoughtDef><defName>RDF_OwnerServicedByPressedDoll</defName><thoughtClass>Thought_Memory</thoughtClass><durationDays>2</durationDays><stackLimit>1</stackLimit><stages><li><label>my Pressed Doll serviced me</label><description>My Doll came to serve me through the body I control.</description><baseMoodEffect>3</baseMoodEffect></li></stages></ThoughtDef>
+
+
+  <!-- ============================================================= -->
+  <!-- v0.2c1 PRECISION ANATOMY / SEX RESOLVER MEMORIES              -->
+  <!-- ============================================================= -->
+
+  <ThoughtDef>
+    <defName>RDF_Precision_RubberVaginaUsed</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>my Rubber Vagina was used</label>
+      <description>The interaction involved the small synthetic vagina of my Doll shell. I felt it as shell anatomy, separate from the body sealed inside.</description>
+      <baseMoodEffect>0</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_RubberAnusUsed</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>my Rubber Anus was used</label>
+      <description>The interaction involved the small synthetic anus of my Doll shell. The sensation belonged to the controlled exterior body around me.</description>
+      <baseMoodEffect>0</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_RubberCockUsed</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>my Rubber Cock was used</label>
+      <description>The interaction involved the massive synthetic cock built into my Doll shell. I experienced its actions through a body I did not originally have to control this way.</description>
+      <baseMoodEffect>0</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_RubberBreastsUsed</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>my Rubber Breasts were used</label>
+      <description>The interaction involved the large molded breasts of my Doll shell. I felt the contact through the exterior body around me.</description>
+      <baseMoodEffect>0</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstVagina_Familiar_Negative</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of my Rubber Vagina</label>
+      <description>The shell's small synthetic vagina was used for the first time. Even though my original body had vaginal anatomy, experiencing a separate Doll version around it felt invasive and wrong.</description>
+      <baseMoodEffect>-8</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstVagina_Familiar_Neutral</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of my Rubber Vagina</label>
+      <description>The shell's small synthetic vagina was used for the first time. I already understood this kind of anatomy, but feeling the Doll version as a separate active layer was strange.</description>
+      <baseMoodEffect>-2</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstVagina_Familiar_Positive</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of my Rubber Vagina</label>
+      <description>The shell's small synthetic vagina was used for the first time. The familiar kind of sensation through a smooth Doll body felt unexpectedly satisfying.</description>
+      <baseMoodEffect>4</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstVagina_MaleOrigin_Negative</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of a body part I never had</label>
+      <description>The shell's Rubber Vagina was used for the first time. My original male body never had this anatomy, and feeling the Doll body respond through an opening that was never mine was deeply disturbing.</description>
+      <baseMoodEffect>-8</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstVagina_MaleOrigin_Neutral</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of a body part I never had</label>
+      <description>The Rubber Vagina was used for the first time. My original male body never had this anatomy, and the completely new sensation left me confused about where my body ends and the shell begins.</description>
+      <baseMoodEffect>-2</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstVagina_MaleOrigin_Positive</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of a body part I never had</label>
+      <description>The Rubber Vagina was used for the first time. My original male body never had this anatomy, but discovering the new sensation through the Doll shell was intensely fascinating.</description>
+      <baseMoodEffect>4</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstVagina_New_Negative</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of my new Rubber Vagina</label>
+      <description>The Rubber Vagina was used for the first time. This was never part of my original anatomy, and the shell made me feel a completely new bodily response I did not ask to inherit.</description>
+      <baseMoodEffect>-8</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstVagina_New_Neutral</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of my new Rubber Vagina</label>
+      <description>The Rubber Vagina was used for the first time. The new shell anatomy felt unfamiliar and difficult to place in my sense of self.</description>
+      <baseMoodEffect>-2</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstVagina_New_Positive</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of my new Rubber Vagina</label>
+      <description>The Rubber Vagina was used for the first time. The new sensation through the Doll shell was strange, but exciting.</description>
+      <baseMoodEffect>4</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstAnus_Negative</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of my Rubber Anus</label>
+      <description>The small Rubber Anus of the shell was used for the first time. Feeling the permanent Doll body respond there made the loss of physical control impossible to ignore.</description>
+      <baseMoodEffect>-8</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstAnus_Neutral</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of my Rubber Anus</label>
+      <description>The Rubber Anus was used for the first time. The synthetic opening reacted as part of the shell while I experienced everything from inside.</description>
+      <baseMoodEffect>-2</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstAnus_Positive</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of my Rubber Anus</label>
+      <description>The Rubber Anus was used for the first time. The tight synthetic shell made the sensation unexpectedly intense.</description>
+      <baseMoodEffect>4</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstCock_Familiar_Negative</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of my Rubber Cock</label>
+      <description>The massive Rubber Cock was used for the first time. I had penile anatomy before, but the shell's exaggerated synthetic version moved and responded like a body part under different rules.</description>
+      <baseMoodEffect>-8</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstCock_Familiar_Neutral</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of my Rubber Cock</label>
+      <description>The massive Rubber Cock was used for the first time. The anatomy was familiar in principle, but its size and the shell's control made it feel alien.</description>
+      <baseMoodEffect>-2</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstCock_Familiar_Positive</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of my Rubber Cock</label>
+      <description>The massive Rubber Cock was used for the first time. The familiar function through the shell's exaggerated synthetic anatomy felt powerful and satisfying.</description>
+      <baseMoodEffect>4</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstCock_FemaleOrigin_Negative</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of a body part I never had</label>
+      <description>The shell's massive Rubber Cock was used for the first time. My original female body never had this anatomy, and being made to experience it as part of myself was deeply disorienting.</description>
+      <baseMoodEffect>-8</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstCock_FemaleOrigin_Neutral</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of a body part I never had</label>
+      <description>The Rubber Cock was used for the first time. My original female body never had this anatomy, and the entirely new physical perspective was difficult to process.</description>
+      <baseMoodEffect>-2</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstCock_FemaleOrigin_Positive</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of a body part I never had</label>
+      <description>The Rubber Cock was used for the first time. My original female body never had this anatomy, but the new sensation through the Doll shell was unexpectedly thrilling.</description>
+      <baseMoodEffect>4</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstCock_New_Negative</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of my new Rubber Cock</label>
+      <description>The massive Rubber Cock was used for the first time. This was never part of my original body, and the shell made me participate through unfamiliar anatomy.</description>
+      <baseMoodEffect>-8</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstCock_New_Neutral</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of my new Rubber Cock</label>
+      <description>The massive Rubber Cock was used for the first time. The new anatomy felt strange and separate from the body I remember.</description>
+      <baseMoodEffect>-2</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstCock_New_Positive</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of my new Rubber Cock</label>
+      <description>The massive Rubber Cock was used for the first time. Discovering how the new shell anatomy feels was surprisingly exciting.</description>
+      <baseMoodEffect>4</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstBreasts_Familiar_Negative</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of my Rubber Breasts</label>
+      <description>The shell's large Rubber Breasts were used for the first time. Even with familiar anatomy underneath, the molded exterior body made the contact feel impersonal and controlled.</description>
+      <baseMoodEffect>-3</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstBreasts_Familiar_Neutral</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of my Rubber Breasts</label>
+      <description>The large Rubber Breasts were used for the first time. The sensation reached me through a synthetic outer version of anatomy I already knew.</description>
+      <baseMoodEffect>0</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstBreasts_Familiar_Positive</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of my Rubber Breasts</label>
+      <description>The large Rubber Breasts were used for the first time. The smooth molded shell intensified a familiar kind of sensation.</description>
+      <baseMoodEffect>3</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstBreasts_New_Negative</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of my new Rubber Breasts</label>
+      <description>The shell's large Rubber Breasts were used for the first time. My original body did not have breasts like these, and the new weight and sensation felt imposed on me.</description>
+      <baseMoodEffect>-8</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstBreasts_New_Neutral</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of my new Rubber Breasts</label>
+      <description>The Rubber Breasts were used for the first time. Their size and sensation were new to my original body and difficult to mentally place.</description>
+      <baseMoodEffect>-2</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_FirstBreasts_New_Positive</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>first use of my new Rubber Breasts</label>
+      <description>The Rubber Breasts were used for the first time. The new shape and sensation of the Doll shell felt surprisingly natural.</description>
+      <baseMoodEffect>4</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_AdaptedVagina</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>getting used to my Rubber Vagina</label>
+      <description>After several experiences the shell's synthetic vagina no longer feels entirely new. I am learning how its sensations fit into life as a Doll.</description>
+      <baseMoodEffect>1</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_AdaptedAnus</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>getting used to my Rubber Anus</label>
+      <description>Repeated use has made the shell's synthetic rear opening less shocking. I know what to expect from the Doll body's responses now.</description>
+      <baseMoodEffect>1</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_AdaptedCock</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>getting used to my Rubber Cock</label>
+      <description>The massive synthetic cock no longer feels completely foreign. Repeated use is teaching me how this Doll body experiences it.</description>
+      <baseMoodEffect>1</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_AdaptedBreasts</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>getting used to my Rubber Breasts</label>
+      <description>The large molded breasts are becoming part of how I understand the Doll shell rather than a completely new sensation.</description>
+      <baseMoodEffect>1</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_OversizedReceived_Negative</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>the shell was stretched by a much larger partner</label>
+      <description>The part used against the Doll shell was far larger than its small synthetic opening. The mismatch made every moment feel overwhelming.</description>
+      <baseMoodEffect>-8</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_MassiveCockMismatch_Negative</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>my massive Rubber Cock dwarfed the receiving anatomy</label>
+      <description>The shell's massive Rubber Cock was far larger than the receiving anatomy. Being made to use such exaggerated anatomy left me uncomfortable.</description>
+      <baseMoodEffect>-8</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_OversizedReceived_Neutral</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>the shell was stretched by a much larger partner</label>
+      <description>The partner's anatomy was much larger than the Doll shell's receiving opening. The extreme mismatch was impossible not to notice.</description>
+      <baseMoodEffect>-3</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_MassiveCockMismatch_Neutral</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>my massive Rubber Cock dwarfed the receiving anatomy</label>
+      <description>The Rubber Cock was much larger than the receiving anatomy. The size difference made the shell feel even less like my original body.</description>
+      <baseMoodEffect>-3</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_OversizedReceived_Positive</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>the shell was stretched by a much larger partner</label>
+      <description>The partner's anatomy was much larger than the Doll shell's tight receiving opening. The intense mismatch was unexpectedly exciting.</description>
+      <baseMoodEffect>4</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_MassiveCockMismatch_Positive</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>my massive Rubber Cock dwarfed the receiving anatomy</label>
+      <description>The shell's massive Rubber Cock was far larger than the receiving anatomy. The exaggerated size difference felt intensely satisfying.</description>
+      <baseMoodEffect>4</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_PainfulShellUse</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>pain during shell use</label>
+      <description>The Doll body was under enough strain that the experience was genuinely painful. Being conscious inside the shell made it impossible to distance myself from that.</description>
+      <baseMoodEffect>-7</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_OrgasmDuringUnwantedUse</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>my body reacted during an unwanted experience</label>
+      <description>The Doll body reached orgasm even though I did not consent. A physical response does not make the experience wanted, and the contradiction is upsetting.</description>
+      <baseMoodEffect>-8</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_OrgasmDuringShellUse_Negative</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>orgasm through the Doll shell</label>
+      <description>The Doll body reached orgasm during the interaction. The involuntary intensity of the shell's response made my loss of bodily control feel even more disturbing.</description>
+      <baseMoodEffect>-3</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_OrgasmDuringShellUse_Neutral</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>orgasm through the Doll shell</label>
+      <description>The Doll body reached orgasm during the interaction. Feeling such a strong response through synthetic anatomy was strange and difficult to interpret.</description>
+      <baseMoodEffect>1</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_OrgasmDuringShellUse_Positive</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>orgasm through the Doll shell</label>
+      <description>The Doll body reached orgasm during the interaction. The synthetic anatomy carried the sensation with an intensity I enjoyed.</description>
+      <baseMoodEffect>5</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_OwnerRubberVagina</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>I used my Doll's Rubber Vagina</label>
+      <description>The interaction involved the small synthetic vagina built into my Pressed Doll's shell.</description>
+      <baseMoodEffect>3</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_OwnerRubberAnus</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>I used my Doll's Rubber Anus</label>
+      <description>The interaction involved the small synthetic rear opening built into my Pressed Doll's shell.</description>
+      <baseMoodEffect>3</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_OwnerRubberCock</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>my Doll used its Rubber Cock</label>
+      <description>The interaction involved the massive synthetic cock built into my Pressed Doll's shell.</description>
+      <baseMoodEffect>3</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_Precision_OwnerRubberBreasts</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li>
+      <label>I used my Doll's Rubber Breasts</label>
+      <description>The interaction involved the large molded breasts of my Pressed Doll's shell.</description>
+      <baseMoodEffect>2</baseMoodEffect>
+    </li></stages>
+  </ThoughtDef>
+
+</Defs>

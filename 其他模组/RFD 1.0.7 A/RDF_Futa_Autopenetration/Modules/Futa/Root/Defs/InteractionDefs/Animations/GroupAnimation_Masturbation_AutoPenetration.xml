@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+    <Rimworld_Animations.GroupAnimationDef MayRequire="c0ffee.rimworld.animations">
+	    <defName>GroupAnimation_Female_Masturbation_AutoPenetration_Start</defName>
+	    <numActors>1</numActors>
+	    <animationStages>
+		    <li Class="Rimworld_Animations.AnimationStage_Branch">
+			    <loops>1</loops>
+			    <paths>
+			 	    <li>GroupAnimation_Female_Masturbation_AutoPenetration_Intro_Branch1</li>
+			    </paths>
+		    </li>
+	    </animationStages>
+
+		<offsetDefs>
+			<li>OffsetDef_Female_Masturbation_AutoPenetration</li>
+		</offsetDefs>
+
+   		<contexts>
+			<li Class="Rimworld_Animations.GroupAnimationContext">
+				<priority>1</priority>
+				<whitelist>
+					<li Class="Rimworld_Animations.PawnTest_Multi">
+						<tests>
+							<li Class="Rimworld_Animations.PawnTest_RJWCanFuck" />
+							<li Class="Rimworld_Animations.PawnTest_RJWCanBeFucked" />
+							<li Class="Rimworld_Animations.PawnTest_RJWInitiator">
+								<interactionDefs>
+									<li>Masturbation_AutoPenetration</li>
+								</interactionDefs>
+							</li>
+						</tests>
+					</li>
+				</whitelist>
+			</li>
+		</contexts>
+    </Rimworld_Animations.GroupAnimationDef>
+
+	<Rimworld_Animations.GroupAnimationDef MayRequire="c0ffee.rimworld.animations">
+		<defName>GroupAnimation_Female_Masturbation_AutoPenetration_Intro_Branch1</defName>
+		<numActors>1</numActors>
+		<animationStages>
+		    <li Class="Rimworld_Animations.AnimationStage_LoopRandomSelectChance">
+				<loops>1</loops>
+				<loopOptions>
+					<li>
+						<probability>1</probability>
+						<animationDefs>
+							<li>Female_Masturbation_AutoPenetration_Intro1</li>
+						</animationDefs>
+					</li>
+				</loopOptions>
+			</li>
+
+		    <li Class="Rimworld_Animations.AnimationStage_LoopRandomSelectChance">
+				<loops>10</loops>
+				<loopOptions>
+					<li>
+						<probability>1</probability>
+						<animationDefs>
+							<li>Female_Masturbation_AutoPenetration_Stage0</li>
+						</animationDefs>
+					</li>
+				</loopOptions>
+			</li>
+
+		    <li Class="Rimworld_Animations.AnimationStage_LoopRandomSelectChance">
+				<loops>10</loops>
+				<loopOptions>
+					<li>
+						<probability>1</probability>
+						<animationDefs>
+							<li>Female_Masturbation_AutoPenetration_Stage0_5</li>
+						</animationDefs>
+					</li>
+				</loopOptions>
+			</li>
+
+		    <li Class="Rimworld_Animations.AnimationStage_LoopRandomSelectChance">
+				<loops>1</loops>
+				<loopOptions>
+					<li>
+						<probability>1</probability>
+						<animationDefs>
+							<li>Female_Masturbation_AutoPenetration_Stage0b</li>
+						</animationDefs>
+					</li>
+				</loopOptions>
+			</li>
+
+		    <li Class="Rimworld_Animations.AnimationStage_Branch">
+			    <loops>20</loops>
+			    <paths>
+			 	    <li>GroupAnimation_Female_Masturbation_AutoPenetration_Stage1</li>
+			    </paths>
+		    </li>
+
+		    <li Class="Rimworld_Animations.AnimationStage_Branch">
+			    <loops>20</loops>
+			    <paths>
+			 	    <li>GroupAnimation_Female_Masturbation_AutoPenetration_Stage2</li>
+			    </paths>
+		    </li>
+
+		    <li Class="Rimworld_Animations.AnimationStage_Branch">
+			    <loops>20</loops>
+			    <paths>
+			 	    <li>GroupAnimation_Female_Masturbation_AutoPenetration_Stage3</li>
+			    </paths>
+		    </li>
+
+		    <li Class="Rimworld_Animations.AnimationStage_Branch">
+			    <loops>20</loops>
+			    <paths>
+			 	    <li>GroupAnimation_Female_Masturbation_AutoPenetration_Stage4</li>
+			    </paths>
+		    </li>
+
+		    <li Class="Rimworld_Animations.AnimationStage_LoopRandomSelectChance">
+				<loops>30</loops>
+				<loopOptions>
+					<li>
+						<probability>1</probability>
+						<animationDefs>
+							<li>Female_Masturbation_AutoPenetration_Stage5</li>
+						</animationDefs>
+					</li>
+				</loopOptions>
+			</li>
+
+		    <li Class="Rimworld_Animations.AnimationStage_Branch">
+			    <loops>1</loops>
+			    <paths>
+			 	    <li>GroupAnimation_Female_Masturbation_AutoPenetration_Branch</li>
+			    </paths>
+		    </li>
+
+		    <li Class="Rimworld_Animations.AnimationStage_LoopRandomSelectChance">
+				<loops>3</loops>
+				<loopOptions>
+					<li>
+						<probability>1</probability>
+						<animationDefs>
+							<li>Female_Masturbation_AutoPenetration_Stage5</li>
+						</animationDefs>
+					</li>
+				</loopOptions>
+			</li>
+
+		    <li Class="Rimworld_Animations.AnimationStage_Branch">
+			    <loops>1</loops>
+			    <paths>
+			 	    <li>GroupAnimation_Female_Masturbation_AutoPenetration_End</li>
+			    </paths>
+		    </li>
+
+		    <li Class="Rimworld_Animations.AnimationStage_LoopRandomSelectChance">
+				<loops>1</loops>
+				<loopOptions>
+					<li>
+						<probability>1</probability>
+						<animationDefs>
+							<li>Female_Masturbation_AutoPenetration_Stage7</li>
+						</animationDefs>
+					</li>
+				</loopOptions>
+			</li>
+
+		</animationStages>
+	</Rimworld_Animations.GroupAnimationDef>
+
+	<Rimworld_Animations.GroupAnimationDef MayRequire="c0ffee.rimworld.animations">
+		<defName>GroupAnimation_Female_Masturbation_AutoPenetration_Stage1</defName>
+		<numActors>1</numActors>
+		<animationStages>
+		    <li Class="Rimworld_Animations.AnimationStage_LoopRandomSelectChance">
+				<loops>1</loops>
+				<loopOptions>
+					<li>
+						<probability>1</probability>
+						<animationDefs>
+							<li>Female_Masturbation_AutoPenetration_Stage1</li>
+						</animationDefs>
+					</li>
+				</loopOptions>
+			</li>
+		</animationStages>
+	</Rimworld_Animations.GroupAnimationDef>
+
+	<Rimworld_Animations.GroupAnimationDef MayRequire="c0ffee.rimworld.animations">
+		<defName>GroupAnimation_Female_Masturbation_AutoPenetration_Stage2</defName>
+		<numActors>1</numActors>
+		<animationStages>
+		    <li Class="Rimworld_Animations.AnimationStage_LoopRandomSelectChance">
+				<loops>1</loops>
+				<loopOptions>
+					<li>
+						<probability>1</probability>
+						<animationDefs>
+							<li>Female_Masturbation_AutoPenetration_Stage2</li>
+						</animationDefs>
+					</li>
+				</loopOptions>
+			</li>
+		</animationStages>
+	</Rimworld_Animations.GroupAnimationDef>
+
+	<Rimworld_Animations.GroupAnimationDef MayRequire="c0ffee.rimworld.animations">
+		<defName>GroupAnimation_Female_Masturbation_AutoPenetration_Stage3</defName>
+		<numActors>1</numActors>
+		<animationStages>
+		    <li Class="Rimworld_Animations.AnimationStage_LoopRandomSelectChance">
+				<loops>1</loops>
+				<loopOptions>
+					<li>
+						<probability>1</probability>
+						<animationDefs>
+							<li>Female_Masturbation_AutoPenetration_Stage3</li>
+						</animationDefs>
+					</li>
+				</loopOptions>
+			</li>
+		</animationStages>
+	</Rimworld_Animations.GroupAnimationDef>
+
+	<Rimworld_Animations.GroupAnimationDef MayRequire="c0ffee.rimworld.animations">
+		<defName>GroupAnimation_Female_Masturbation_AutoPenetration_Stage4</defName>
+		<numActors>1</numActors>
+		<animationStages>
+		    <li Class="Rimworld_Animations.AnimationStage_LoopRandomSelectChance">
+				<loops>1</loops>
+				<loopOptions>
+					<li>
+						<probability>1</probability>
+						<animationDefs>
+							<li>Female_Masturbation_AutoPenetration_Stage4</li>
+						</animationDefs>
+					</li>
+				</loopOptions>
+			</li>
+		</animationStages>
+	</Rimworld_Animations.GroupAnimationDef>
+
+	<Rimworld_Animations.GroupAnimationDef MayRequire="c0ffee.rimworld.animations">
+		<defName>GroupAnimation_Female_Masturbation_AutoPenetration_Branch</defName>
+		<numActors>1</numActors>
+		<animationStages>
+		    <li Class="Rimworld_Animations.AnimationStage_LoopRandomSelectChance">
+				<loops>1</loops>
+				<loopOptions>
+					<li>
+						<probability>1</probability>
+						<animationDefs>
+							<li>Female_Masturbation_AutoPenetration_Stage6</li>
+						</animationDefs>
+					</li>
+				</loopOptions>
+			</li>
+
+		    <li Class="Rimworld_Animations.AnimationStage_LoopRandomSelectChance">
+				<loops>3</loops>
+				<loopOptions>
+					<li>
+						<probability>1</probability>
+						<animationDefs>
+							<li>Female_Masturbation_AutoPenetration_Stage5</li>
+						</animationDefs>
+					</li>
+				</loopOptions>
+			</li>
+		</animationStages>
+	</Rimworld_Animations.GroupAnimationDef>
+
+	<Rimworld_Animations.GroupAnimationDef MayRequire="c0ffee.rimworld.animations">
+		<defName>GroupAnimation_Female_Masturbation_AutoPenetration_End</defName>
+		<numActors>1</numActors>
+		<animationStages>
+		    <li Class="Rimworld_Animations.AnimationStage_LoopRandomSelectChance">
+				<loops>1</loops>
+				<loopOptions>
+					<li>
+						<probability>1</probability>
+						<animationDefs>
+							<li>Female_Masturbation_AutoPenetration_Stage6</li>
+						</animationDefs>
+					</li>
+				</loopOptions>
+			</li>
+
+		    <li Class="Rimworld_Animations.AnimationStage_LoopRandomSelectChance">
+				<loops>3</loops>
+				<loopOptions>
+					<li>
+						<probability>1</probability>
+						<animationDefs>
+							<li>Female_Masturbation_AutoPenetration_Stage5</li>
+						</animationDefs>
+					</li>
+				</loopOptions>
+			</li>
+		</animationStages>
+	</Rimworld_Animations.GroupAnimationDef>
+
+</Defs>

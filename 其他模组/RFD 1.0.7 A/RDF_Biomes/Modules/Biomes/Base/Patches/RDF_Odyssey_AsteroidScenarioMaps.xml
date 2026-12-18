@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Odyssey</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <success>Always</success>
+      <operations>
+
+        <!--
+          Odyssey asteroid destination maps normally omit FindPlayerStartSpot.
+          Scenario starts using DropPods need it before GenStep_ScenParts.
+        -->
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/MapGeneratorDef[defName="Asteroid"]/genSteps/li[text()="FindPlayerStartSpot"]</xpath>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/MapGeneratorDef[defName="Asteroid"]/genSteps</xpath>
+            <value><li>FindPlayerStartSpot</li></value>
+          </nomatch>
+        </li>
+
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/MapGeneratorDef[defName="AsteroidBasic"]/genSteps/li[text()="FindPlayerStartSpot"]</xpath>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/MapGeneratorDef[defName="AsteroidBasic"]/genSteps</xpath>
+            <value><li>FindPlayerStartSpot</li></value>
+          </nomatch>
+        </li>
+
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/MapGeneratorDef[defName="Asteroid"]/validScenarioMap</xpath>
+          <match Class="PatchOperationReplace">
+            <xpath>Defs/MapGeneratorDef[defName="Asteroid"]/validScenarioMap</xpath>
+            <value><validScenarioMap>true</validScenarioMap></value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/MapGeneratorDef[defName="Asteroid"]</xpath>
+            <value><validScenarioMap>true</validScenarioMap></value>
+          </nomatch>
+        </li>
+
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/MapGeneratorDef[defName="AsteroidBasic"]/validScenarioMap</xpath>
+          <match Class="PatchOperationReplace">
+            <xpath>Defs/MapGeneratorDef[defName="AsteroidBasic"]/validScenarioMap</xpath>
+            <value><validScenarioMap>true</validScenarioMap></value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/MapGeneratorDef[defName="AsteroidBasic"]</xpath>
+            <value><validScenarioMap>true</validScenarioMap></value>
+          </nomatch>
+        </li>
+
+      </operations>
+    </match>
+  </Operation>
+</Patch>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- Applied only when a humanlike pawn currently contains RDF Metallic Slimes through RimVore. -->
+  <HediffDef>
+    <defName>RDF_MetallicSlimeOverload</defName>
+    <label>metallic slime overload</label>
+    <description>The pawn is carrying multiple living Metallic Slimes internally. Their combined mass increasingly prevents movement.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <tendable>false</tendable>
+    <stages>
+      <li><minSeverity>1</minSeverity><label>burdened</label><capMods><li><capacity>Moving</capacity><offset>-0.15</offset></li></capMods></li>
+      <li><minSeverity>2</minSeverity><label>heavily burdened</label><capMods><li><capacity>Moving</capacity><offset>-0.30</offset></li></capMods></li>
+      <li><minSeverity>3</minSeverity><label>overloaded</label><capMods><li><capacity>Moving</capacity><offset>-0.50</offset></li></capMods></li>
+      <li><minSeverity>4</minSeverity><label>critically overloaded</label><capMods><li><capacity>Moving</capacity><offset>-0.75</offset></li></capMods></li>
+      <li><minSeverity>5</minSeverity><label>immobilized</label><capMods><li><capacity>Moving</capacity><offset>-1.00</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <!-- RJW's existing insect-egg Hediff handles separate eggs, medical visibility, birth and hatching. -->
+  <rjw.HediffDef_InsectEgg ParentName="RJW_ImplantEgg" MayRequire="rim.job.world">
+    <defName>RDF_MetallicSpiderEgg</defName>
+    <label>metallic spider eggs</label>
+    <description>A clutch of long-incubating Metallic Spider Slime eggs. They can be surgically removed before hatching.</description>
+    <parentDef>RDF_MetallicSpiderSlime</parentDef>
+    <childrenDefs><li>RDF_MetallicSpiderSlime_Wild</li></childrenDefs>
+    <selffertilized>true</selffertilized>
+    <eggsize>0.35</eggsize>
+    <UnFertEggDef>RJW_EggInsectUnfertilized</UnFertEggDef>
+    <FertEggDef>RJW_EggInsectFertilized</FertEggDef>
+  </rjw.HediffDef_InsectEgg>
+
+  <rjw.HediffDef_InsectEgg ParentName="RJW_ImplantEgg" MayRequire="rim.job.world">
+    <defName>RDF_MetallicArachneEgg</defName>
+    <label>metallic arachne eggs</label>
+    <description>A clutch of long-incubating Metallic Slime Arachne eggs. They can be surgically removed before hatching.</description>
+    <parentDef>RDF_MetallicSlimeArachne</parentDef>
+    <childrenDefs><li>RDF_MetallicSlimeArachne_Wild</li></childrenDefs>
+    <selffertilized>true</selffertilized>
+    <eggsize>0.40</eggsize>
+    <UnFertEggDef>RJW_EggInsectUnfertilized</UnFertEggDef>
+    <FertEggDef>RJW_EggInsectFertilized</FertEggDef>
+  </rjw.HediffDef_InsectEgg>
+
+  <RecipeDef ParentName="RJW_RemoveInsectEgg" MayRequire="rim.job.world">
+    <defName>RDF_RemoveMetallicSpiderEgg</defName>
+    <label>remove metallic spider egg</label>
+    <description>Surgically removes one Metallic Spider Slime egg.</description>
+    <jobString>Removing metallic spider egg.</jobString>
+    <dontShowIfAnyIngredientMissing>false</dontShowIfAnyIngredientMissing>
+    <recipeUsers>
+      <li>Human</li>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+    </recipeUsers>
+    <removesHediff>RDF_MetallicSpiderEgg</removesHediff>
+    <appliedOnFixedBodyParts>
+      <li>Genitals</li><li>Anus</li><li>Stomach</li>
+    </appliedOnFixedBodyParts>
+  </RecipeDef>
+
+  <RecipeDef ParentName="RJW_RemoveInsectEgg" MayRequire="rim.job.world">
+    <defName>RDF_RemoveMetallicArachneEgg</defName>
+    <label>remove metallic arachne egg</label>
+    <description>Surgically removes one Metallic Slime Arachne egg.</description>
+    <jobString>Removing metallic arachne egg.</jobString>
+    <dontShowIfAnyIngredientMissing>false</dontShowIfAnyIngredientMissing>
+    <recipeUsers>
+      <li>Human</li>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+    </recipeUsers>
+    <removesHediff>RDF_MetallicArachneEgg</removesHediff>
+    <appliedOnFixedBodyParts>
+      <li>Genitals</li><li>Anus</li><li>Stomach</li>
+    </appliedOnFixedBodyParts>
+  </RecipeDef>
+</Defs>

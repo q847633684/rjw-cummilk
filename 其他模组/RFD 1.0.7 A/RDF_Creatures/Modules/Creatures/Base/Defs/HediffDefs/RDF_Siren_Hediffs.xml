@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>RDF_SirenOnLand</defName>
+    <label>out of water</label>
+    <description>This RDF Siren can survive on land, but its heavy aquatic tail makes land movement extremely slow. Returning to water removes the penalty.</description>
+    <isBad>true</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <label>out of water</label>
+        <statFactors>
+          <MoveSpeed>0.12</MoveSpeed>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

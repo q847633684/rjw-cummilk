@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- V2: append normalization to normal pawn render roots only. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PawnRenderTreeDef/root/subworkerClasses</xpath>
+    <value>
+      <li>RDF.Furniture.PawnRenderSubWorker_VacuumBedNormalize</li>
+    </value>
+  </Operation>
+</Patch>

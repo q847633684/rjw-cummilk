@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/IncidentDef[defName="RDF_FacehuggerInfestation"]</xpath>
+    <value>
+      <IncidentDef>
+        <defName>RDF_FacehuggerInfestation</defName>
+        <label>facehugger infestation</label>
+        <targetTags>
+          <li>Map_PlayerHome</li>
+        </targetTags>
+        <workerClass>RDF.Events.Infestations.IncidentWorker_RDFFacehuggerInfestation</workerClass>
+        <letterLabel>Facehugger infestation</letterLabel>
+        <letterText>Clusters of RDF Facehuggers are establishing synthetic nests in roofed caves and tunnels. Active Facehuggers are already moving around the nests, and each nest contains dormant clusters that can release more over time. Destroy the nests if you want to stop the infestation from replenishing itself.</letterText>
+        <letterDef>ThreatBig</letterDef>
+        <baseChance>1.35</baseChance>
+        <minRefireDays>20</minRefireDays>
+        <earliestDay>7</earliestDay>
+        <category>ThreatBig</category>
+        <pointsScaleable>true</pointsScaleable>
+        <minThreatPoints>300</minThreatPoints>
+        <tale>Infestation</tale>
+      </IncidentDef>
+    </value>
+  </Operation>
+</Patch>

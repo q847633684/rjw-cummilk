@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    Dollmare SAZ/RJW anchors, v0.9m calibrated SIDE-ONLY anatomy pass from the marked v0.9k screenshot.
+    The pawn remains vanilla Female outside SAZ's temporary skeleton lookup.
+    Only Dollmare anchors are changed; Rubber Bitch anchors remain locked.
+  -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/SizedApparel.SkeletonDef[defName="Human"]/skeletons</xpath>
+    <value>
+      <li>
+        <bodyType>RDFBody_DollmareAnchor</bodyType>
+        <Bones>
+          <li>
+            <name>Vagina</name>
+            <south><InitialPosition>(0, 0, -0.205)</InitialPosition><InitialAngle>0</InitialAngle></south>
+            <north><InitialPosition>(0, 0, -0.150)</InitialPosition><InitialAngle>0</InitialAngle></north>
+            <east><InitialPosition>(-0.045, 0, -0.115)</InitialPosition><InitialAngle>0</InitialAngle></east>
+          </li>
+          <li>
+            <name>Breasts</name>
+            <south><InitialPosition>(0, 0, 0.090)</InitialPosition><InitialAngle>0</InitialAngle></south>
+            <north><InitialPosition>(0, 0, 0.105)</InitialPosition><InitialAngle>0</InitialAngle></north>
+            <east><InitialPosition>(0.115, 0, 0.145)</InitialPosition><InitialAngle>0</InitialAngle></east>
+          </li>
+          <li>
+            <name>Breasts2</name>
+            <south><InitialPosition>(0, 0, 0.010)</InitialPosition><InitialAngle>0</InitialAngle></south>
+            <north><InitialPosition>(0, 0, 0.035)</InitialPosition><InitialAngle>0</InitialAngle></north>
+            <east><InitialPosition>(0.085, 0, 0.100)</InitialPosition><InitialAngle>0</InitialAngle></east>
+          </li>
+          <li>
+            <name>Anus</name>
+            <south><InitialPosition>(0, 0, -0.155)</InitialPosition><InitialAngle>0</InitialAngle></south>
+            <north><InitialPosition>(0, 0, -0.185)</InitialPosition><InitialAngle>0</InitialAngle></north>
+            <east><InitialPosition>(-0.070, 0, -0.060)</InitialPosition><InitialAngle>0</InitialAngle></east>
+          </li>
+          <li>
+            <name>Penis</name>
+            <south><InitialPosition>(0, 0, -0.245)</InitialPosition><InitialAngle>0</InitialAngle></south>
+            <north><InitialPosition>(0, 0, -0.160)</InitialPosition><InitialAngle>0</InitialAngle></north>
+            <east><InitialPosition>(-0.045, 0, -0.140)</InitialPosition><InitialAngle>0</InitialAngle></east>
+          </li>
+          <li>
+            <name>Balls</name>
+            <south><InitialPosition>(0, 0, -0.205)</InitialPosition><InitialAngle>0</InitialAngle></south>
+            <north><InitialPosition>(0, 0, -0.150)</InitialPosition><InitialAngle>0</InitialAngle></north>
+            <east><InitialPosition>(-0.060, 0, -0.130)</InitialPosition><InitialAngle>0</InitialAngle></east>
+          </li>
+          <li>
+            <name>Belly</name>
+            <south><InitialPosition>(0, 0, 0.025)</InitialPosition><InitialAngle>0</InitialAngle></south>
+            <north><InitialPosition>(0, 0, 0.025)</InitialPosition><InitialAngle>0</InitialAngle></north>
+            <east><InitialPosition>(0.080, 0, 0.025)</InitialPosition><InitialAngle>0</InitialAngle></east>
+          </li>
+          <li>
+            <name>PubicHair</name>
+            <south><InitialPosition>(0, 0, -0.195)</InitialPosition><InitialAngle>0</InitialAngle></south>
+            <north><InitialPosition>(0, 0, -0.145)</InitialPosition><InitialAngle>0</InitialAngle></north>
+            <east><InitialPosition>(-0.045, 0, -0.105)</InitialPosition><InitialAngle>0</InitialAngle></east>
+          </li>
+        </Bones>
+      </li>
+    </value>
+  </Operation>
+</Patch>

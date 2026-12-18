@@ -1,0 +1,231 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <ThingDef Name="RDF_CarpetBase" Abstract="True" ParentName="BuildingBase">
+    <category>Building</category>
+    <thingClass>Building</thingClass>
+    <designationCategory>RDF_Carpets</designationCategory>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <rotatable>true</rotatable>
+    <selectable>true</selectable>
+    <destroyable>true</destroyable>
+    <useHitPoints>true</useHitPoints>
+    <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <clearBuildingArea>false</clearBuildingArea>
+    <canOverlapZones>true</canOverlapZones>
+    <building>
+      <isEdifice>false</isEdifice>
+      <isInert>true</isInert>
+      <paintable>false</paintable>
+      <forceShowRoomStats>true</forceShowRoomStats>
+    </building>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Beauty>8</Beauty>
+      <WorkToBuild>120</WorkToBuild>
+      <Flammability>0.35</Flammability>
+      <Mass>2</Mass>
+    </statBases>
+    <costList>
+      <Steel>5</Steel>
+    </costList>
+  </ThingDef>
+  <ThingDef ParentName="RDF_CarpetBase">
+    <defName>RDF_HeartCarpetLarge</defName>
+    <label>RDF heart carpet</label>
+    <description>A placeable RDF heart carpet from the Rubber Doll Factory collection.</description>
+    <uiOrder>100</uiOrder>
+    <size>(3,2)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <graphicData>
+      <texPath>RDF/Factory/Carpets/RDF_HeartCarpetLarge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(3,2)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RDF_CarpetBase">
+    <defName>RDF_PawCarpetLarge</defName>
+    <label>RDF paw carpet</label>
+    <description>A placeable RDF paw carpet from the Rubber Doll Factory collection.</description>
+    <uiOrder>101</uiOrder>
+    <size>(3,2)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <graphicData>
+      <texPath>RDF/Factory/Carpets/RDF_PawCarpetLarge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(3,2)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RDF_CarpetBase">
+    <defName>RDF_HeartBannerCarpet</defName>
+    <label>RDF heart banner carpet</label>
+    <description>A placeable RDF heart banner carpet from the Rubber Doll Factory collection.</description>
+    <uiOrder>102</uiOrder>
+    <size>(3,1)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <graphicData>
+      <texPath>RDF/Factory/Carpets/RDF_HeartBannerCarpet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(3,1)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RDF_CarpetBase">
+    <defName>RDF_HarnessCarpetLarge</defName>
+    <label>RDF harness carpet</label>
+    <description>A placeable RDF harness carpet from the Rubber Doll Factory collection.</description>
+    <uiOrder>103</uiOrder>
+    <size>(3,2)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <graphicData>
+      <texPath>RDF/Factory/Carpets/RDF_HarnessCarpetLarge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(3,2)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RDF_CarpetBase">
+    <defName>RDF_StrappedCarpetLarge</defName>
+    <label>RDF strapped carpet</label>
+    <description>A placeable RDF strapped carpet from the Rubber Doll Factory collection.</description>
+    <uiOrder>104</uiOrder>
+    <size>(3,2)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <graphicData>
+      <texPath>RDF/Factory/Carpets/RDF_StrappedCarpetLarge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(3,2)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RDF_CarpetBase">
+    <defName>RDF_HeartRowCarpet</defName>
+    <label>RDF heart row carpet</label>
+    <description>A placeable RDF heart row carpet from the Rubber Doll Factory collection.</description>
+    <uiOrder>105</uiOrder>
+    <size>(3,1)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <graphicData>
+      <texPath>RDF/Factory/Carpets/RDF_HeartRowCarpet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(3,1)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RDF_CarpetBase">
+    <defName>RDF_RoundHeartCarpet</defName>
+    <label>round RDF heart carpet</label>
+    <description>A placeable round RDF heart carpet from the Rubber Doll Factory collection.</description>
+    <uiOrder>106</uiOrder>
+    <size>(2,2)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <graphicData>
+      <texPath>RDF/Factory/Carpets/RDF_RoundHeartCarpet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RDF_CarpetBase">
+    <defName>RDF_KittyCarpet</defName>
+    <label>RDF kitty carpet</label>
+    <description>A placeable RDF kitty carpet from the Rubber Doll Factory collection.</description>
+    <uiOrder>107</uiOrder>
+    <size>(2,2)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <graphicData>
+      <texPath>RDF/Factory/Carpets/RDF_KittyCarpet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RDF_CarpetBase">
+    <defName>RDF_ShowerLogoCarpet</defName>
+    <label>RDF shower logo carpet</label>
+    <description>A placeable RDF shower logo carpet from the Rubber Doll Factory collection.</description>
+    <uiOrder>108</uiOrder>
+    <size>(2,2)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <graphicData>
+      <texPath>RDF/Factory/Carpets/RDF_ShowerLogoCarpet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RDF_CarpetBase">
+    <defName>RDF_WelcomeCarpet</defName>
+    <label>welcome RDF carpet</label>
+    <description>A placeable welcome RDF carpet from the Rubber Doll Factory collection.</description>
+    <uiOrder>109</uiOrder>
+    <size>(2,2)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <graphicData>
+      <texPath>RDF/Factory/Carpets/RDF_WelcomeCarpet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RDF_CarpetBase">
+    <defName>RDF_SquareLogoCarpet</defName>
+    <label>square RDF logo carpet</label>
+    <description>A placeable square RDF logo carpet from the Rubber Doll Factory collection.</description>
+    <uiOrder>110</uiOrder>
+    <size>(2,2)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <graphicData>
+      <texPath>RDF/Factory/Carpets/RDF_SquareLogoCarpet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RDF_CarpetBase">
+    <defName>RDF_RoundHeartCarpetXL</defName>
+    <label>large round RDF heart carpet</label>
+    <description>A placeable large round RDF heart carpet from the Rubber Doll Factory collection.</description>
+    <uiOrder>111</uiOrder>
+    <size>(4,4)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <graphicData>
+      <texPath>RDF/Factory/Carpets/RDF_RoundHeartCarpetXL</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(4,4)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RDF_CarpetBase">
+    <defName>RDF_KittyCarpetXL</defName>
+    <label>large RDF kitty carpet</label>
+    <description>A placeable large RDF kitty carpet from the Rubber Doll Factory collection.</description>
+    <uiOrder>112</uiOrder>
+    <size>(4,4)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <graphicData>
+      <texPath>RDF/Factory/Carpets/RDF_KittyCarpetXL</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(4,4)</drawSize>
+    </graphicData>
+  </ThingDef>
+  <ThingDef ParentName="RDF_CarpetBase">
+    <defName>RDF_PawCarpetLong</defName>
+    <label>long RDF paw carpet</label>
+    <description>A placeable long RDF paw carpet from the Rubber Doll Factory collection.</description>
+    <uiOrder>113</uiOrder>
+    <size>(4,2)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <graphicData>
+      <texPath>RDF/Factory/Carpets/RDF_PawCarpetLong</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(4,2)</drawSize>
+    </graphicData>
+  </ThingDef>
+</Defs>

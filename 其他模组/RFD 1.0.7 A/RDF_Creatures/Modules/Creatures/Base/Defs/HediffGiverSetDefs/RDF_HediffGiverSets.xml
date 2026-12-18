@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffGiverSetDef>
+    <defName>RDF_SyntheticStandard</defName>
+    <hediffGivers>
+      <!-- Preserve vanilla OrganicStandard environmental health behavior. -->
+      <li Class="HediffGiver_Bleeding">
+        <hediff>BloodLoss</hediff>
+      </li>
+      <li Class="HediffGiver_Hypothermia">
+        <hediff>Hypothermia</hediff>
+        <hediffInsectoid>HypothermicSlowdown</hediffInsectoid>
+      </li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey" Class="HediffGiver_VacuumBurn">
+        <hediff>Hypothermia</hediff>
+      </li>
+      <li Class="HediffGiver_Heat">
+        <hediff>Heatstroke</hediff>
+      </li>
+      <li Class="HediffGiver_Terrain" />
+
+      <!-- Intentionally no HediffGiver_RandomAgeCurved or HediffGiver_Birthday entries.
+           RDF creatures do not develop vanilla age-related degeneration. -->
+    </hediffGivers>
+  </HediffGiverSetDef>
+</Defs>

@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Defs>
+  <JobDef>
+    <defName>RDF_FullyConstrainedByDollCoating</defName>
+    <driverClass>RDF.Furniture.JobDriver_RDFFullyConstrainedByDollCoating</driverClass>
+    <reportString>fully constrained by doll coating.</reportString>
+    </JobDef>
+
+  <HediffDef>
+    <defName>RDF_ConstrainingDollCoating</defName>
+    <label>constraining doll coating</label>
+    <description>A glossy purple RDF restraint coating. Successive impacts build additional layers, progressively peeling away clothing and restricting movement. At stage 13 the coating forces the pawn to drop their weapon; at stage 15 the hardened doll shell fully incapacitates them.</description>
+    <hediffClass>RDF.Furniture.Hediff_ConstrainingDollCoating</hediffClass>
+    <isBad>true</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>15.0</maxSeverity>
+    <forceRenderTreeRecache>true</forceRenderTreeRecache>
+    <renderNodeProperties>
+      <li>
+        <debugLabel>RDF constraining doll coating body</debugLabel>
+        <nodeClass>RDF.Furniture.PawnRenderNode_ConstrainingDollCoatingBody</nodeClass>
+        <workerClass>RDF.Furniture.PawnRenderNodeWorker_ConstrainingDollCoatingBody</workerClass>
+        <parentTagDef>Body</parentTagDef>
+        <baseLayer>19.37</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+      <li>
+        <debugLabel>RDF constraining doll coating sheen</debugLabel>
+        <nodeClass>RDF.Furniture.PawnRenderNode_ConstrainingDollCoatingBodySheen</nodeClass>
+        <workerClass>RDF.Furniture.PawnRenderNodeWorker_ConstrainingDollCoatingBody</workerClass>
+        <parentTagDef>Body</parentTagDef>
+        <baseLayer>19.38</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+      <li>
+        <debugLabel>RDF constraining doll coating head</debugLabel>
+        <nodeClass>RDF.Furniture.PawnRenderNode_ConstrainingDollCoatingHead</nodeClass>
+        <workerClass>RDF.Furniture.PawnRenderNodeWorker_ConstrainingDollCoatingHead</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <baseLayer>69.994</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+      <li>
+        <debugLabel>RDF constraining doll coating hair</debugLabel>
+        <nodeClass>RDF.Furniture.PawnRenderNode_ConstrainingDollCoatingHair</nodeClass>
+        <workerClass>RDF.Furniture.PawnRenderNodeWorker_ConstrainingDollCoatingHead</workerClass>
+        <parentTagDef>Head</parentTagDef>
+        <baseLayer>69.995</baseLayer>
+        <skipFlag>Hair</skipFlag>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+    </renderNodeProperties>
+    <stages>
+      <li><label>stage 1/15 — purple splashes</label><minSeverity>1</minSeverity><statFactors><MoveSpeed>0.98</MoveSpeed></statFactors></li>
+      <li><label>stage 2/15 — feet coating</label><minSeverity>2</minSeverity><statFactors><MoveSpeed>0.96</MoveSpeed></statFactors></li>
+      <li><label>stage 3/15 — legs coating</label><minSeverity>3</minSeverity><statFactors><MoveSpeed>0.93</MoveSpeed></statFactors></li>
+      <li><label>stage 4/15 — outerwear peeling</label><minSeverity>4</minSeverity><statFactors><MoveSpeed>0.90</MoveSpeed></statFactors></li>
+      <li><label>stage 5/15 — thighs sealing</label><minSeverity>5</minSeverity><statFactors><MoveSpeed>0.86</MoveSpeed></statFactors></li>
+      <li><label>stage 6/15 — clothing pulled free</label><minSeverity>6</minSeverity><statFactors><MoveSpeed>0.82</MoveSpeed></statFactors></li>
+      <li><label>stage 7/15 — hips constrained</label><minSeverity>7</minSeverity><statFactors><MoveSpeed>0.78</MoveSpeed></statFactors></li>
+      <li><label>stage 8/15 — clothing stripped</label><minSeverity>8</minSeverity><statFactors><MoveSpeed>0.73</MoveSpeed></statFactors></li>
+      <li><label>stage 9/15 — waist sealed</label><minSeverity>9</minSeverity><statFactors><MoveSpeed>0.68</MoveSpeed></statFactors></li>
+      <li><label>stage 10/15 — clothing torn away</label><minSeverity>10</minSeverity><statFactors><MoveSpeed>0.62</MoveSpeed></statFactors></li>
+      <li><label>stage 11/15 — torso constrained</label><minSeverity>11</minSeverity><statFactors><MoveSpeed>0.56</MoveSpeed></statFactors></li>
+      <li><label>stage 12/15 — fully stripped</label><minSeverity>12</minSeverity><statFactors><MoveSpeed>0.48</MoveSpeed></statFactors></li>
+      <li><label>stage 13/15 — disarmed</label><minSeverity>13</minSeverity><statFactors><MoveSpeed>0.38</MoveSpeed></statFactors><capMods><li><capacity>Manipulation</capacity><postFactor>0.55</postFactor></li></capMods></li>
+      <li><label>stage 14/15 — nearly sealed</label><minSeverity>14</minSeverity><statFactors><MoveSpeed>0.25</MoveSpeed></statFactors><capMods><li><capacity>Manipulation</capacity><postFactor>0.30</postFactor></li></capMods></li>
+      <li><label>stage 15/15 — fully constrained doll</label><minSeverity>15</minSeverity><statFactors><MoveSpeed>0.05</MoveSpeed></statFactors><capMods><li><capacity>Moving</capacity><setMax>0</setMax></li><li><capacity>Manipulation</capacity><setMax>0</setMax></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+
+
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>RDF_RemoveConstrainingDollCoating</defName>
+    <label>remove constraining doll coating</label>
+    <description>Cut apart and peel away the hardened RDF constraining doll coating. This medical operation removes the entire restraint coating, including a fully hardened doll shell.</description>
+    <workerClass>Recipe_RemoveHediff</workerClass>
+    <jobString>Removing constraining doll coating.</jobString>
+    <workAmount>3000</workAmount>
+    <hideBodyPartNames>true</hideBodyPartNames>
+    <isViolation>false</isViolation>
+    <targetsBodyPart>false</targetsBodyPart>
+    <removesHediff>RDF_ConstrainingDollCoating</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has removed the constraining doll coating from {1}.</successfullyRemovedHediffMessage>
+    <skillRequirements>
+      <Medicine>5</Medicine>
+    </skillRequirements>
+    <recipeUsers>
+      <li>Human</li>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <categories><li>Medicine</li></categories>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>Medicine</li></categories>
+    </fixedIngredientFilter>
+  </RecipeDef>
+</Defs>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>LatexVacbedSealed</defName>
+    <hediffClass>Hediff</hediffClass>
+    <label>sealed in latex vacbed</label>
+    <description>This pawn is sealed inside a latex vacuum bed. They are completely immobilised and cannot free themselves.</description>
+    <isBad>true</isBad>
+    <defaultLabelColor>(0.6, 0.2, 0.55)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1</maxSeverity>
+    <tendable>false</tendable>
+    <everCurableByItem>false</everCurableByItem>
+    <!--
+      Do NOT set Moving to 0. That makes the pawn Downed → rescue alert + downed sprite.
+      Immobilisation is enforced by the VacbedToy job + Harmony job blocks.
+    -->
+    <stages>
+      <li>
+        <label>sealed</label>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <setMax>0</setMax>
+          </li>
+          <li>
+            <capacity>Talking</capacity>
+            <setMax>0</setMax>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

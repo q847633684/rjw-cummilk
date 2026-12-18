@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RDF_WrappedPhysical.stages.0.label>von Kopf bis Fuß eingewickelt</RDF_WrappedPhysical.stages.0.label>
+  <RDF_WrappedPhysical.stages.0.description>Latexwicklungen bedecken meinen Kopf, mein Gesicht, meine Brust, meinen Schritt, meinen Bauch, meine Arme und meine Beine. Ich kann mich noch bewegen, aber bei jeder Bewegung ziehen die engen Lagen über meinen Körper.</RDF_WrappedPhysical.stages.0.description>
+
+  <RDF_WrappedMental.stages.0.label>ich kann mich nicht selbst auswickeln</RDF_WrappedMental.stages.0.label>
+  <RDF_WrappedMental.stages.0.description>Ich kann noch selbst entscheiden, wohin ich gehe und was ich tue, aber ich kann diese Wicklung nicht selbst entfernen. Ich muss warten, bis ein anderer Kolonist mich daraus herausschneidet.</RDF_WrappedMental.stages.0.description>
+  <RDF_WrappedMental.stages.1.label>sie haben mich eingewickelt und ich komme nicht heraus</RDF_WrappedMental.stages.1.label>
+  <RDF_WrappedMental.stages.1.description>Sie haben meinen ganzen Körper in Latex eingewickelt und mich so zurückgelassen, dass ich es nicht selbst entfernen kann. Ich kann noch denken und mich bewegen, aber ich bleibe eingewickelt, bis jemand anderes entscheidet, mich herauszulassen.</RDF_WrappedMental.stages.1.description>
+
+  <RDF_WrappedPregnancy_Start.stages.0.label>mein Schwangerschaftsbauch drückt sich durch die Wicklung</RDF_WrappedPregnancy_Start.stages.0.label>
+  <RDF_WrappedPregnancy_Start.stages.0.description>Mein Bauch ist so weit gewachsen, dass er das Latex nach außen drückt. Die Wicklung hat sich um die Schwangerschaft gedehnt und macht die Form jetzt unübersehbar.</RDF_WrappedPregnancy_Start.stages.0.description>
+  <RDF_WrappedPregnancy_Growing.stages.0.label>die Wicklung wird um meine Schwangerschaft enger</RDF_WrappedPregnancy_Growing.stages.0.label>
+  <RDF_WrappedPregnancy_Growing.stages.0.description>Mein Schwangerschaftsbauch ist weiter gewachsen. Das Latex spannt jetzt enger über der größeren Rundung und zieht bei jeder Bewegung dagegen.</RDF_WrappedPregnancy_Growing.stages.0.description>
+  <RDF_WrappedPregnancy_Large.stages.0.label>meine Schwangerschaft spannt die Wicklung stark</RDF_WrappedPregnancy_Large.stages.0.label>
+  <RDF_WrappedPregnancy_Large.stages.0.description>Mein Bauch ist inzwischen so groß, dass die Wicklung straff über die gesamte Rundung gezogen ist. Jede Lage folgt der geschwollenen Form, statt sie zu verbergen.</RDF_WrappedPregnancy_Large.stages.0.description>
+
+  <RDF_WrappedInflation_Start.stages.0.label>ich schwelle unter der Wicklung an</RDF_WrappedInflation_Start.stages.0.label>
+  <RDF_WrappedInflation_Start.stages.0.description>Mein Bauch dehnt sich unter dem Latex aus. Die Wicklung wird mit nach außen gedrückt und ich spüre, wie sich die Lagen um die neue Form straffen.</RDF_WrappedInflation_Start.stages.0.description>
+  <RDF_WrappedInflation_Growing.stages.0.label>die Wicklung spannt sich stärker, während ich anschwelle</RDF_WrappedInflation_Growing.stages.0.label>
+  <RDF_WrappedInflation_Growing.stages.0.description>Ich bin erneut größer angeschwollen. Das Latex liegt jetzt noch straffer um meinen Bauch und die Veränderung meiner eingewickelten Silhouette ist deutlich sichtbar.</RDF_WrappedInflation_Growing.stages.0.description>
+  <RDF_WrappedInflation_Large.stages.0.label>die Wicklung spannt über meinem aufgeblähten Bauch</RDF_WrappedInflation_Large.stages.0.label>
+  <RDF_WrappedInflation_Large.stages.0.description>Mein aufgeblähter Bauch drückt die Wicklung weit nach außen. Die Lagen liegen straff über der gesamten geschwollenen Form und bewegen sich bei jeder Druckveränderung mit.</RDF_WrappedInflation_Large.stages.0.description>
+
+  <RDF_WrappedUnwrapped.stages.0.label>aus der Wicklung heraus</RDF_WrappedUnwrapped.stages.0.label>
+  <RDF_WrappedUnwrapped.stages.0.description>Jemand hat die Latexwicklungen endlich von mir heruntergeschnitten. Meinen Körper wieder unbedeckt zu spüren ist eine Erleichterung.</RDF_WrappedUnwrapped.stages.0.description>
+  <RDF_WrappedUnwrappedForced.stages.0.label>endlich aus der Wicklung befreit</RDF_WrappedUnwrappedForced.stages.0.label>
+  <RDF_WrappedUnwrappedForced.stages.0.description>Sie haben endlich das Latex entfernt, das ich selbst nicht abnehmen konnte. Ich muss nicht mehr auf die Entscheidung eines anderen warten, nur damit mein eigener Körper wieder unbedeckt ist.</RDF_WrappedUnwrappedForced.stages.0.description>
+</LanguageData>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <BackstoryDef>
+    <defName>RDF_FutaInBlackChildhood</defName>
+    <identifier>RDF_FutaInBlackChildhood</identifier>
+    <slot>Childhood</slot>
+    <title>factory ward</title>
+    <titleShort>factory ward</titleShort>
+    <description>[PAWN_nameDef] grew up around an isolated industrial complex where emergency drills were treated as seriously as ordinary lessons. [PAWN_pronoun] learned first aid, basic maintenance, and how to keep moving when alarms started sounding.</description>
+    <skillGains>
+      <Shooting>2</Shooting>
+      <Melee>1</Melee>
+      <Medicine>2</Medicine>
+      <Crafting>1</Crafting>
+    </skillGains>
+    <workDisables>None</workDisables>
+    <requiredWorkTags>None</requiredWorkTags>
+    <spawnCategories>
+      <li>RDF_FutaInBlack</li>
+    </spawnCategories>
+    <shuffleable>False</shuffleable>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>RDF_FutaInBlackAdulthood</defName>
+    <identifier>RDF_FutaInBlackAdulthood</identifier>
+    <slot>Adulthood</slot>
+    <title>latex rescue operative</title>
+    <titleShort>rescue operative</titleShort>
+    <description>[PAWN_nameDef] became a specialist in emergency recovery and colony rescue. Trained to fight, stabilize casualties, haul supplies, repair damaged equipment, and work under pressure, [PAWN_pronoun] was expected to do whatever the situation required.</description>
+    <skillGains>
+      <Shooting>4</Shooting>
+      <Melee>3</Melee>
+      <Medicine>5</Medicine>
+      <Construction>2</Construction>
+      <Crafting>2</Crafting>
+      <Social>1</Social>
+    </skillGains>
+    <workDisables>None</workDisables>
+    <requiredWorkTags>None</requiredWorkTags>
+    <spawnCategories>
+      <li>RDF_FutaInBlack</li>
+    </spawnCategories>
+    <bodyTypeGlobal>Female</bodyTypeGlobal>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Female</bodyTypeMale>
+    <shuffleable>False</shuffleable>
+  </BackstoryDef>
+</Defs>

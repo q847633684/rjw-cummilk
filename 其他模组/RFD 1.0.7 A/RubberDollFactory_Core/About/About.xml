@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ModMetaData>
+  <name>Rubber Doll Factory — Core</name>
+  <author>RDF Project / Andreas Harzheim</author>
+  <packageId>rdf.rubberdollfactory.core</packageId>
+  <modVersion IgnoreIfNoMatchingField="True">1.0.3</modVersion>
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+    </li>
+    <li>
+      <packageId>Nekonomicon.Latex</packageId>
+      <displayName>Latex</displayName>
+    </li>
+    <li>
+      <packageId>rim.job.world</packageId>
+      <displayName>RimJobWorld</displayName>
+    </li>
+    <li>
+      <packageId>c0ffee.rimworld.animations</packageId>
+      <displayName>Rimworld Animations</displayName>
+    </li>
+    <li>
+      <packageId>OTYOTY.SizedApparel</packageId>
+      <displayName>Sized Apparel for RJW</displayName>
+    </li>
+    <li>
+      <packageId>Ludeon.RimWorld.Ideology</packageId>
+      <displayName>Ideology</displayName>
+    </li>
+    <li>
+      <packageId>Ludeon.RimWorld.Biotech</packageId>
+      <displayName>Biotech</displayName>
+    </li>
+    <li>
+      <packageId>RedMattis.BetterPrerequisites</packageId>
+      <displayName>Big and Small - Framework</displayName>
+    </li>
+    <li>
+      <packageId>Vegapnk.rjw.genes</packageId>
+      <displayName>RJW Genes</displayName>
+    </li>
+    <li>
+      <packageId>EBSG.Framework</packageId>
+      <displayName>EBSG Framework</displayName>
+    </li>
+    <li>
+      <packageId>rjw.sexperience</packageId>
+      <displayName>RJW Sexperience</displayName>
+    </li>
+    <li>
+      <packageId>rim.job.world.onahole.ext</packageId>
+      <displayName>RimJobWorld - Onahole Extension</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter><li>brrainz.harmony</li><li>Nekonomicon.Latex</li><li>rim.job.world</li><li>c0ffee.rimworld.animations</li><li>OTYOTY.SizedApparel</li><li>Ludeon.RimWorld.Ideology</li><li>Ludeon.RimWorld.Biotech</li><li>RedMattis.BetterPrerequisites</li><li>Vegapnk.rjw.genes</li><li>EBSG.Framework</li><li>rjw.sexperience</li><li>rim.job.world.onahole.ext</li></loadAfter>
+  <incompatibleWith>
+    <li>RDF.RubberDollFactory</li>
+  </incompatibleWith>
+  <description>Shared framework, research tab, Architect category and common dependency layer for the modular Rubber Doll Factory package. Enable this first; then enable only the RDF content modules you want.</description>
+<loadBefore><li>rdf.rubberdollfactory.modular.livinglatex</li><li>rdf.rubberdollfactory.modular.traits</li><li>rdf.rubberdollfactory.modular.ideology</li><li>rdf.rubberdollfactory.modular.dollpress</li><li>rdf.rubberdollfactory.modular.biomes</li><li>rdf.rubberdollfactory.modular.weapons</li><li>rdf.rubberdollfactory.modular.robotics</li><li>rdf.rubberdollfactory.modular.clothes</li><li>rdf.rubberdollfactory.modular.events</li><li>rdf.rubberdollfactory.modular.colonistsdeco</li><li>rdf.rubberdollfactory.modular.anomaly</li><li>rdf.rubberdollfactory.modular.furniture</li><li>rdf.rubberdollfactory.modular.deco</li><li>rdf.rubberdollfactory.modular.rimtheme</li><li>rdf.rubberdollfactory.modular.genes</li><li>rdf.rubberdollfactory.modular.vehicles</li><li>rdf.rubberdollfactory.modular.spermsystems</li><li>rdf.rubberdollfactory.modular.storytellers</li><li>rdf.rubberdollfactory.modular.creatures</li><li>rdf.rubberdollfactory.modular.factions</li><li>rdf.rubberdollfactory.modular.conversioncollar</li><li>rdf.rubberdollfactory.modular.futa</li></loadBefore></ModMetaData>

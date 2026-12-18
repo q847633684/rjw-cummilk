@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>RDF_UseLatexHotTub</defName>
+    <driverClass>RDF.Furniture.JobDriver_UseLatexHotTub</driverClass>
+    <reportString>relaxing in a liquid latex hot tub.</reportString>
+    <joyDuration>4000</joyDuration>
+    <joyMaxParticipants>2</joyMaxParticipants>
+    <joyKind>RDF_LatexImmersion</joyKind>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JoyGiverDef>
+    <defName>RDF_LatexHotTubJoy</defName>
+    <giverClass>RDF.Furniture.JoyGiver_LatexHotTub</giverClass>
+    <baseChance>4.0</baseChance>
+    <pctPawnsEverDo>1.0</pctPawnsEverDo>
+    <joyKind>RDF_LatexImmersion</joyKind>
+    <jobDef>RDF_UseLatexHotTub</jobDef>
+    <thingDefs><li>RDF_LatexHotTub</li></thingDefs>
+    <countsForRecRoom>true</countsForRecRoom>
+  </JoyGiverDef>
+</Defs>

@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <ThingDef ParentName="rjw_BodyPartNaturalBaseGenMale">
+    <defName>RDFDollPenis</defName>
+    <label>RDF doll penis</label>
+    <description>Synthetic RDF doll anatomy.</description>
+    <statBases>
+      <MarketValue>250</MarketValue>
+      <Mass>0.16</Mass>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="rjw_BodyPartNaturalBaseGenFemale">
+    <defName>RDFDollVagina</defName>
+    <label>RDF doll vagina</label>
+    <description>Synthetic RDF doll anatomy.</description>
+    <statBases>
+      <MarketValue>250</MarketValue>
+      <Mass>0.16</Mass>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="rjw_BodyPartNaturalBaseGenMale">
+    <defName>RDFLivingLatexPenis</defName>
+    <label>living latex penis</label>
+    <description>Living RDF latex anatomy.</description>
+    <statBases>
+      <MarketValue>250</MarketValue>
+      <Mass>0.16</Mass>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="rjw_BodyPartNaturalBaseGenFemale">
+    <defName>RDFLivingLatexVagina</defName>
+    <label>living latex vagina</label>
+    <description>Living RDF latex anatomy.</description>
+    <statBases>
+      <MarketValue>250</MarketValue>
+      <Mass>0.16</Mass>
+    </statBases>
+  </ThingDef>
+</Defs>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- v0.4a1r6c: fetish-oriented adult mood memories for Mimic and Living Latex Obelisk interactions. -->
+  <ThoughtDef>
+    <defName>RDF_MimicThought_Captured</defName>
+    <durationDays>3.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <developmentalStageFilter>Adult</developmentalStageFilter>
+    <stages>
+      <li>
+        <label>used by the latex mimic</label>
+        <description>It fooled me, snapped around me and turned my body into its helpless toy. Being restrained and worked over by living latex while I could not pull away was violating, humiliating and impossible to forget.</description>
+        <baseMoodEffect>-12</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_MimicThought_VoluntaryUse</defName>
+    <durationDays>2.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <developmentalStageFilter>Adult</developmentalStageFilter>
+    <stages>
+      <li>
+        <label>gave myself to the latex mimic</label>
+        <description>I went to the contained Mimic willingly and let the living latex take control. Being held, stimulated and filled while I chose not to resist was an intensely satisfying fetish rush.</description>
+        <baseMoodEffect>12</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_ObeliskThought_Captured</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <developmentalStageFilter>Adult</developmentalStageFilter>
+    <stages>
+      <li>
+        <label>claimed by the living latex obelisk</label>
+        <description>Without warning it stripped me where I stood, locked me into slick latex restraints and used my helpless body for hours. I could not pull away, cover myself or make it stop.</description>
+        <baseMoodEffect>-14</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>RDF_ObeliskThought_FullCapture</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <developmentalStageFilter>Adult</developmentalStageFilter>
+    <stages>
+      <li>
+        <label>taken in the obelisk's mass capture</label>
+        <description>The obelisk activated and simply claimed us. I was stripped in place, pinned into its living latex apparatus and kept exposed and helpless while it used me as part of its colony-wide display.</description>
+        <baseMoodEffect>-18</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

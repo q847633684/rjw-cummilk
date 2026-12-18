@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>RDF_RemoveFacehuggerEggs</defName>
+    <label>remove RDF facehugger eggs</label>
+    <description>Surgically remove an implanted RDF Facehugger egg cluster before it completes development.</description>
+    <workerClass>RDF.Creatures.Recipe_RemoveRDFFacehuggerEggs</workerClass>
+    <jobString>Removing Facehugger eggs.</jobString>
+    <workAmount>1600</workAmount>
+    <workSkillLearnFactor>1</workSkillLearnFactor>
+    <hideBodyPartNames>true</hideBodyPartNames>
+    <targetsBodyPart>false</targetsBodyPart>
+    <surgerySuccessChanceFactor>1.5</surgerySuccessChanceFactor>
+    <removesHediff>RDF_FacehuggerEggs</removesHediff>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>Medicine</li>
+      </categories>
+    </fixedIngredientFilter>
+    <developmentalStageFilter>Adult</developmentalStageFilter>
+    <recipeUsers>
+      <li>Human</li>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Medicine>4</Medicine>
+    </skillRequirements>
+  </RecipeDef>
+</Defs>

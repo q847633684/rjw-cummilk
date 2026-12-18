@@ -1,0 +1,72 @@
+RDF ANOMALY - v0.4b0l2 STABLE FINAL DESIGN LOCK
+Stable source baseline: user-tested v0.4b0l2c11
+Release-cleanup date: 2026-09-05
+
+GENERAL RULE
+Do not regress the systems below. New content should wrap or extend this stable baseline rather than rewrite tested behavior unless a concrete regression requires it.
+
+METALLIC HEART LOCK
+- Heart reaches Defeated at 1 HP and becomes immune to further damage.
+- Normal defeated decision window: random 12-24 RimWorld hours, persisted across save/load.
+- Player choice: Capture Heart or Destroy Heart.
+- Capture uses real pawn haul/carry flow into an available Living Heart Storage.
+- Living Heart Storage produces 20 RDF Living Latex per RimWorld day while occupied.
+- If occupied Storage is destroyed, the Heart returns at 1 HP in Defeated state and recovers after random 2-4 RimWorld hours.
+- Bloom-linked regeneration remains dependent on nearby Metallic mass/tendrils.
+- Defensive Heartbeat remains the existing damage-triggered Sinkhole arm/spawn pulse with long cooldown.
+- Temporary Heart hardening is NOT part of the design.
+- Successful Heart capture severs the connected existing metallic network and decays it gradually over 5 RimWorld days. Sinkholes disarm and tracked Coating Nodes become inert immediately; tracked structures/terrain fade over the persisted decay schedule.
+
+METALLIC SINKHOLE LOCK
+- Preserve the exact Furniture-derived capture semantics in the stable build.
+- Preserve the user-approved layered/X-Ray render and positioning.
+- Do not reintroduce the discarded reconstructed 3x3/5x5/5-stage/exhaustion/resin-shell design.
+
+CREATURE DEATH / BUTCHER LOCK
+- Metallic creatures leave normal corpses.
+- Slime: 10 RDF Living Latex.
+- Spider Slime: 25 RDF Living Latex.
+- Arachne: 60 RDF Living Latex.
+- Bloom Runner: 100 RDF Living Latex + 200 normal Latex.
+- No normal meat/leather products.
+
+METALLIC ANOMALY RAID LOCK
+- Four Anomaly-native pure-species entity raids are present: Metallic Slime, Metallic Spider Slime, Metallic Arachne and Bloom Runner.
+- They inherit Vanilla Anomaly EntityAttackBase and are not normal faction raids.
+- Faction is Entities; arrival is edge walk-in; threat points scale group size.
+- Progression gates: Slime threat level 0+, Spider 1+, Arachne 2+, Bloom Runner 2+ with earliest day 40 and minimum 650 threat points.
+- Existing creature combat/grapple/RJW/RimVore/egg behavior is reused unchanged during raids.
+
+BLOOM RUNNER HOSTILE CAPTURE LOCK
+- Only hostile/non-player-owned Bloom Runners initiate hostile capture.
+- One captive maximum per Bloom Runner.
+- The special attack uses the established 55% grapple-selection roll during ordinary melee combat with an adult player humanlike target.
+- Successful hostile grapple fully strips/drops the pawn as in the tested c7-c11 path, then binds the pawn beneath the Bloom Runner in the mobile holder.
+- Side views render the approved prone captive; North/South intentionally hide the captive.
+- Captive receives RDF_BloomRunnerCaptured. With Onahole available, the mobile Onahole marker/anal-machine state is used without starting stationary native BeOnahole.
+- Release remains clean on Bloom Runner down/death/despawn/destroy or conversion to player ownership/taming.
+- Approved 5.10 Runner drawSize, equine anatomy scale/position/tilt/color, side-only genital visibility, captive position and foreground layer are locked.
+
+BLOOM RUNNER TAMING / RECREATION LOCK
+- Tamed player-owned Bloom Runners can be used voluntarily by adult player humanlike colonists as Recreation, both autonomously through the Joy system and by right-click.
+- A free, healthy Bloom Runner is required.
+- Strap-in is 120 ticks; active session is 5000 ticks.
+- Voluntary use reuses the tested mobile holder/captive pose and custom 16 FPS Onahole cross-section animation.
+- Recreation rises continuously; if RJW Sex need exists, it rises as well and existing mobile machine satisfaction remains active.
+- Worn apparel is unequipped without map drops and stored as the exact Apparel objects in the Bloom Runner holder. Previous locked state is preserved.
+- Automatic/emergency release re-equips the exact stored apparel; items that cannot be worn fall back to pawn inventory rather than being deleted.
+- Voluntary use ends automatically after duration and also releases on invalid Runner state.
+
+AUTOMATIC RDF ANOMALY INCIDENT LOCK
+- Golden Plug Arrival participates automatically only when RJW Extension is active: threat level 1+, earliest day 25, baseChance 0.25, minimum refire 90 days.
+- Living Latex Obelisk Arrival participates automatically through Vanilla ObeliskBase: threat level 2+, earliest day 40, baseChance 0.25, minimum refire 90 days.
+- Existing Latex Mimic and all four Metallic creature raids remain automatically storyteller-triggerable according to their IncidentDefs.
+
+RELEASE UI LOCK
+- Custom RDF developer/test gizmo buttons are not part of the stable release and must not be reintroduced into normal release builds.
+- Gameplay buttons such as contained Mimic use, Golden Statue release, Bloom Runner recreation and normal right-click actions remain valid gameplay UI.
+
+STABLE SCOPE
+RDF Anomaly v0.4b0l2 is gameplay-complete for the currently approved scope. Further additions are new feature work, not unfinished requirements of this release. Heart, Sinkhole, Bloom Runner capture/recreation, raids and locked visual anchors are out of scope unless a concrete regression is reported.
+
+Historical design/test records are preserved under Docs\Legacy and Docs\Reference.

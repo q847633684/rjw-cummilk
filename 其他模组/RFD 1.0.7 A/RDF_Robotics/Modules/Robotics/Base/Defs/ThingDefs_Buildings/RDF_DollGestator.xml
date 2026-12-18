@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <ThingDef ParentName="MechGestatorBase">
+    <defName>RDF_DollGestator</defName>
+    <label>RDF doll gestator</label>
+    <description>An RDF-forming gestator based directly on standard Biotech mech gestation. A mechanitor performs the forming work. It can gestate RDF drones and reconstruct recoverable RDF drone corpses.</description>
+    <graphicData>
+      <texPath>Things/Building/Production/RDF/RDF_DollGestator</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(5.6,4)</drawSize>
+      <shadowData>
+        <volume>(3, 2, 1.9)</volume>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Things/Building/Production/RDF/RDF_DollGestator_MenuIcon</uiIconPath>
+    <uiIconScale>1.85</uiIconScale>
+    <interactionCellOffset>(1,0,2)</interactionCellOffset>
+    <recipes>
+      <li>RDF_GestateUtilityDroneMkI</li>
+      <li>RDF_GestateComfortDroneMkI</li>
+      <li>RDF_GestateUtilityDroneMkII</li>
+      <li>RDF_GestateComfortDroneMkII</li>
+      <li>RDF_GestateUtilityDroneMkIII</li>
+      <li>RDF_GestateComfortDroneMkIII</li>
+      <li>RDF_GestateFactoryDroneMkI</li>
+      <li>RDF_GestateHostServiceDroneMkI</li>
+      <li>RDF_GestateSecurityDroneMkI</li>
+      <li>RDF_GestateOverseerDroneMkI</li>
+      <li>RDF_ResurrectUtilityDroneMkI</li>
+      <li>RDF_ResurrectComfortDroneMkI</li>
+      <li>RDF_ResurrectUtilityDroneMkII</li>
+      <li>RDF_ResurrectComfortDroneMkII</li>
+      <li>RDF_ResurrectUtilityDroneMkIII</li>
+      <li>RDF_ResurrectComfortDroneMkIII</li>
+      <li>RDF_ResurrectFactoryDroneMkI</li>
+      <li>RDF_ResurrectHostServiceDroneMkI</li>
+      <li>RDF_ResurrectSecurityDroneMkI</li>
+      <li>RDF_ResurrectOverseerDroneMkI</li>
+      <li>RDF_GestateFactoryDroneMkII</li>
+      <li>RDF_GestateFactoryDroneMkIII</li>
+      <li>RDF_GestateHostServiceDroneMkII</li>
+      <li>RDF_GestateHostServiceDroneMkIII</li>
+      <li>RDF_GestateSecurityDroneMkII</li>
+      <li>RDF_GestateSecurityDroneMkIII</li>
+      <li>RDF_GestateOverseerDroneMkII</li>
+      <li>RDF_GestateOverseerDroneMkIII</li>
+      <li>RDF_ResurrectFactoryDroneMkII</li>
+      <li>RDF_ResurrectFactoryDroneMkIII</li>
+      <li>RDF_ResurrectHostServiceDroneMkII</li>
+      <li>RDF_ResurrectHostServiceDroneMkIII</li>
+      <li>RDF_ResurrectSecurityDroneMkII</li>
+      <li>RDF_ResurrectSecurityDroneMkIII</li>
+      <li>RDF_ResurrectOverseerDroneMkII</li>
+      <li>RDF_ResurrectOverseerDroneMkIII</li>
+    </recipes>
+    <statBases>
+      <MaxHitPoints>260</MaxHitPoints>
+      <WorkToBuild>8000</WorkToBuild>
+      <Mass>25</Mass>
+      <Flammability>0.35</Flammability>
+    </statBases>
+    <size>(3,2)</size>
+    <costList>
+      <Latex>120</Latex>
+      <Steel>100</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>RDF_Drones_MkI</li>
+    </researchPrerequisites>
+    <building>
+      <barDrawData>
+        <north>
+          <preRotationOffset>(-1.06, 0.91)</preRotationOffset>
+          <size>(0.7, 0.13)</size>
+        </north>
+        <south>
+          <preRotationOffset>(-1.06, 0.82)</preRotationOffset>
+          <size>(0.7, 0.13)</size>
+        </south>
+        <east>
+          <preRotationOffset>(1.06, -0.97)</preRotationOffset>
+          <size>(0.7, 0.13)</size>
+        </east>
+        <west>
+          <preRotationOffset>(-1.06, -0.97)</preRotationOffset>
+          <size>(0.7, 0.13)</size>
+        </west>
+      </barDrawData>
+      <formingGraphicData>
+        <texPath>Things/Pawn/Mechanoid/HalfGestatedMechSmall</texPath>
+        <graphicClass>Graphic_Single</graphicClass>
+        <drawSize>(1,1)</drawSize>
+      </formingGraphicData>
+      <formingMechPerRotationOffset>
+        <li>(0, 0, 0.45)</li>
+        <li>(0, 0, 0.45)</li>
+        <li>(0, 0, 0.45)</li>
+        <li>(0, 0, 0.45)</li>
+      </formingMechPerRotationOffset>
+      <mechGestatorCylinderGraphic>
+        <texPath>Things/Building/Production/RDF/RDF_DollGestatorGlass</texPath>
+        <graphicClass>Graphic_Multi</graphicClass>
+        <drawSize>(5.6,4)</drawSize>
+        <shaderType>Transparent</shaderType>
+      </mechGestatorCylinderGraphic>
+      <mechGestatorTopGraphic>
+        <texPath>Things/Building/Production/RDF/RDF_DollGestatorTop</texPath>
+        <graphicClass>Graphic_Multi</graphicClass>
+        <drawSize>(5.6,4)</drawSize>
+      </mechGestatorTopGraphic>
+      <gestatorFormingMote>
+        <north>RDF_MechGestatorForming_North</north>
+        <east>RDF_MechGestatorForming_East</east>
+        <west>RDF_MechGestatorForming_East</west>
+        <south>RDF_MechGestatorForming_South</south>
+      </gestatorFormingMote>
+      <gestatorCycleCompleteMote>
+        <north>RDF_MechGestatorCycleComplete_North</north>
+        <east>RDF_MechGestatorCycleComplete_East</east>
+        <west>RDF_MechGestatorCycleComplete_East</west>
+        <south>RDF_MechGestatorCycleComplete_South</south>
+      </gestatorCycleCompleteMote>
+      <gestatorFormedMote>
+        <north>RDF_MechGestatorFormed_North</north>
+        <east>RDF_MechGestatorFormed_East</east>
+        <west>RDF_MechGestatorFormed_East</west>
+        <south>RDF_MechGestatorFormed_South</south>
+      </gestatorFormedMote>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>350</basePowerConsumption>
+        <idlePowerDraw>50</idlePowerDraw>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>
