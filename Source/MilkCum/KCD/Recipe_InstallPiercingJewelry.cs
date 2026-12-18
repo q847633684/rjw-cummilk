@@ -16,13 +16,13 @@ namespace KCDsPiercings
 
             if (pawn?.health?.hediffSet?.hediffs == null) yield break;
             List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
+            HashSet<BodyPartRecord> seen = null;
             for (int i = 0; i < hediffs.Count; i++)
             {
                 if (hediffs[i] is not Hediff_Piercing piercing || piercing.Part == null) continue;
-                ThingDef jewelry = ExpectedJewelryDef(recipe);
-                if (jewelry == null) continue;
-                if (PiercingJewelryHelper.IsChainJewelry(jewelry)) continue;
-                if (!PiercingJewelryHelper.CanInstallOnPiercing(pawn, piercing, jewelry)) continue;
+                if (!AnyNonChainJewelryFits(pawn, piercing, recipe)) continue;
+                seen ??= new HashSet<BodyPartRecord>();
+                if (!seen.Add(piercing.Part)) continue;
                 yield return piercing.Part;
             }
         }
@@ -33,18 +33,10 @@ namespace KCDsPiercings
 
             var route = recipe.GetModExtension<ChainRouteExtension>();
             if (route != null && route.route != ChainRouteKind.SinglePiercing)
-            {
-                ThingDef chain = ExpectedJewelryDef(recipe);
-                return chain != null && ChainInstallHelper.RouteAvailable(pawn, route.route, chain);
-            }
+                return AnyChainJewelryFitsRoute(pawn, recipe, route.route);
 
             if (part == null) return false;
-            Hediff_Piercing piercing = FindPiercingOnPart(pawn, part);
-            ThingDef jewelry = ExpectedJewelryDef(recipe);
-            return piercing != null
-                   && jewelry != null
-                   && !PiercingJewelryHelper.IsChainJewelry(jewelry)
-                   && PiercingJewelryHelper.CanInstallOnPiercing(pawn, piercing, jewelry);
+            return AnyPiercingOnPartFitsRecipe(pawn, part, recipe);
         }
 
         public override void ApplyOnPawn(Pawn pawn, BodyPartRecord part, Pawn billDoer, List<Thing> ingredients, Bill bill)
@@ -65,28 +57,22 @@ namespace KCDsPiercings
                 return;
             }
 
-            Hediff_Piercing piercing = FindPiercingOnPart(pawn, part);
+            Hediff_Piercing piercing = ResolveInstallTarget(pawn, part, jewelryDef, bill);
             if (piercing == null)
             {
                 Refund(pawn, jewelryDef, stuff, quality);
-                return;
-            }
-
-            if (!PiercingJewelryHelper.CanInstallOnPiercing(pawn, piercing, jewelryDef))
-            {
-                Refund(pawn, jewelryDef, stuff, quality);
-                Messages.Message("KCD_JewelryInstallRefused".Translate(pawn.LabelShortCap.Named("PAWN")),
-                    pawn, MessageTypeDefOf.RejectInput, historical: false);
-                return;
-            }
-
-            if (JewelryUtility.WouldBreakUniqueLimit(pawn, jewelryDef))
-            {
-                Refund(pawn, jewelryDef, stuff, quality);
-                Messages.Message(
-                    "KCD_AlreadyWearsUniqueJewelry".Translate(
-                        pawn.LabelShortCap.Named("PAWN"), jewelryDef.label.Named("JEWELRY")),
-                    pawn, MessageTypeDefOf.NegativeEvent, historical: false);
+                if (JewelryUtility.WouldBreakUniqueLimit(pawn, jewelryDef))
+                {
+                    Messages.Message(
+                        "KCD_AlreadyWearsUniqueJewelry".Translate(
+                            pawn.LabelShortCap.Named("PAWN"), jewelryDef.label.Named("JEWELRY")),
+                        pawn, MessageTypeDefOf.NegativeEvent, historical: false);
+                }
+                else
+                {
+                    Messages.Message("KCD_JewelryInstallRefused".Translate(pawn.LabelShortCap.Named("PAWN")),
+                        pawn, MessageTypeDefOf.RejectInput, historical: false);
+                }
                 return;
             }
 
@@ -118,27 +104,187 @@ namespace KCDsPiercings
         static void Refund(Pawn pawn, ThingDef jewelryDef, ThingDef stuff, QualityCategory quality)
             => JewelryUtility.Spawn(pawn, jewelryDef, stuff, quality, 1);
 
-        static Hediff_Piercing FindPiercingOnPart(Pawn pawn, BodyPartRecord part)
+        internal static bool IsSinglePiercingJewelryRecipe(RecipeDef recipe)
         {
-            if (pawn?.health?.hediffSet?.hediffs == null || part == null) return null;
+            if (recipe?.Worker is not Recipe_InstallPiercingJewelry) return false;
+            var route = recipe.GetModExtension<ChainRouteExtension>();
+            return route == null || route.route == ChainRouteKind.SinglePiercing;
+        }
+
+        internal static Hediff_Piercing FindPiercingByLoadId(Pawn pawn, int loadId)
+        {
+            if (pawn?.health?.hediffSet?.hediffs == null || loadId < 0) return null;
             List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
-            for (int i = hediffs.Count - 1; i >= 0; i--)
+            for (int i = 0; i < hediffs.Count; i++)
             {
-                if (hediffs[i] is Hediff_Piercing piercing && piercing.Part == part)
+                if (hediffs[i] is Hediff_Piercing piercing && piercing.loadID == loadId)
                     return piercing;
             }
             return null;
         }
 
-        internal static ThingDef ExpectedJewelryDef(RecipeDef recipe)
+        internal static Hediff_Piercing ResolveInstallTarget(Pawn pawn, BodyPartRecord part, ThingDef jewelryDef, Bill bill)
         {
-            if (recipe?.fixedIngredientFilter == null) return null;
-            foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
+            if (bill is Bill_InstallPiercingJewelry targeted && targeted.PiercingLoadId >= 0)
             {
-                if (!def.HasModExtension<JewelryExtension>()) continue;
-                if (recipe.fixedIngredientFilter.Allows(def)) return def;
+                Hediff_Piercing piercing = FindPiercingByLoadId(pawn, targeted.PiercingLoadId);
+                if (piercing == null || piercing.Part != part) return null;
+                return PiercingJewelryHelper.CanInstallOnPiercing(pawn, piercing, jewelryDef) ? piercing : null;
             }
-            return DefDatabase<ThingDef>.GetNamedSilentFail("KCD_Jewelry_Chain");
+
+            return FindInstallablePiercingOnPart(pawn, part, jewelryDef);
+        }
+
+        internal static Hediff_Piercing FindInstallablePiercingOnPart(Pawn pawn, BodyPartRecord part, ThingDef jewelryDef)
+        {
+            if (pawn?.health?.hediffSet?.hediffs == null || part == null || jewelryDef == null) return null;
+            List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                if (hediffs[i] is not Hediff_Piercing piercing || piercing.Part != part) continue;
+                if (PiercingJewelryHelper.CanInstallOnPiercing(pawn, piercing, jewelryDef))
+                    return piercing;
+            }
+            return null;
+        }
+
+        internal static bool BillCanInstallOnPiercing(Pawn pawn, Hediff_Piercing piercing, Bill_Medical bill)
+        {
+            if (pawn == null || piercing == null || bill?.recipe == null) return false;
+            ThingDef[] defs = AllowedJewelryDefs(bill.recipe);
+            for (int i = 0; i < defs.Length; i++)
+            {
+                ThingDef jewelry = defs[i];
+                if (PiercingJewelryHelper.IsChainJewelry(jewelry)) continue;
+                if (bill.ingredientFilter != null && !bill.ingredientFilter.Allows(jewelry)) continue;
+                if (PiercingJewelryHelper.CanInstallOnPiercing(pawn, piercing, jewelry))
+                    return true;
+            }
+            return false;
+        }
+
+        internal static void CollectInstallablePiercingsOnPart(Pawn pawn, BodyPartRecord part, ThingDef jewelryDef,
+            List<Hediff_Piercing> dest)
+        {
+            dest.Clear();
+            if (pawn?.health?.hediffSet?.hediffs == null || part == null || jewelryDef == null) return;
+            List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                if (hediffs[i] is not Hediff_Piercing piercing || piercing.Part != part) continue;
+                if (PiercingJewelryHelper.CanInstallOnPiercing(pawn, piercing, jewelryDef))
+                    dest.Add(piercing);
+            }
+        }
+
+        internal static void CollectRecipeInstallablePiercingsOnPart(Pawn pawn, BodyPartRecord part, RecipeDef recipe,
+            List<Hediff_Piercing> dest)
+        {
+            dest.Clear();
+            if (pawn?.health?.hediffSet?.hediffs == null || part == null || recipe == null) return;
+            List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                if (hediffs[i] is not Hediff_Piercing piercing || piercing.Part != part) continue;
+                if (AnyNonChainJewelryFits(pawn, piercing, recipe))
+                    dest.Add(piercing);
+            }
+        }
+
+        internal static string HoleOptionLabel(Hediff_Piercing piercing, int ordinal, int total, bool includePart = true)
+        {
+            if (piercing == null) return "";
+            string label = piercing.LabelCap;
+            if (includePart && piercing.Part != null)
+                label += " (" + piercing.Part.Label + ")";
+            if (total > 1)
+                label += " #" + ordinal;
+            return label;
+        }
+
+        internal static string HoleBillLabel(Pawn pawn, Hediff_Piercing piercing)
+        {
+            if (piercing == null) return "";
+            int ordinal = 1;
+            int total = 1;
+            if (pawn?.health?.hediffSet?.hediffs != null && piercing.Part != null)
+            {
+                ordinal = 0;
+                total = 0;
+                List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
+                for (int i = 0; i < hediffs.Count; i++)
+                {
+                    if (hediffs[i] is not Hediff_Piercing other || other.Part != piercing.Part) continue;
+                    if (other.def != piercing.def) continue;
+                    total++;
+                    if (other == piercing || other.loadID == piercing.loadID)
+                        ordinal = total;
+                }
+                if (ordinal <= 0) ordinal = 1;
+                if (total <= 0) total = 1;
+            }
+            return HoleOptionLabel(piercing, ordinal, total, includePart: false);
+        }
+
+        static bool AnyPiercingOnPartFitsRecipe(Pawn pawn, BodyPartRecord part, RecipeDef recipe)
+        {
+            if (pawn?.health?.hediffSet?.hediffs == null || part == null) return false;
+            List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                if (hediffs[i] is not Hediff_Piercing piercing || piercing.Part != part) continue;
+                if (AnyNonChainJewelryFits(pawn, piercing, recipe)) return true;
+            }
+            return false;
+        }
+
+        static readonly Dictionary<RecipeDef, ThingDef[]> jewelryByRecipe = new();
+
+        static ThingDef[] AllowedJewelryDefs(RecipeDef recipe)
+        {
+            if (recipe == null) return System.Array.Empty<ThingDef>();
+            if (jewelryByRecipe.TryGetValue(recipe, out ThingDef[] cached)) return cached;
+
+            var list = new List<ThingDef>();
+            if (recipe.fixedIngredientFilter != null)
+            {
+                List<ThingDef> all = DefDatabase<ThingDef>.AllDefsListForReading;
+                for (int i = 0; i < all.Count; i++)
+                {
+                    ThingDef def = all[i];
+                    if (!def.HasModExtension<JewelryExtension>()) continue;
+                    if (!recipe.fixedIngredientFilter.Allows(def)) continue;
+                    list.Add(def);
+                }
+            }
+
+            ThingDef[] arr = list.ToArray();
+            if (arr.Length > 0) jewelryByRecipe[recipe] = arr;
+            return arr;
+        }
+
+        static bool AnyNonChainJewelryFits(Pawn pawn, Hediff_Piercing piercing, RecipeDef recipe)
+        {
+            ThingDef[] defs = AllowedJewelryDefs(recipe);
+            for (int i = 0; i < defs.Length; i++)
+            {
+                ThingDef jewelry = defs[i];
+                if (PiercingJewelryHelper.IsChainJewelry(jewelry)) continue;
+                if (PiercingJewelryHelper.CanInstallOnPiercing(pawn, piercing, jewelry)) return true;
+            }
+            return false;
+        }
+
+        static bool AnyChainJewelryFitsRoute(Pawn pawn, RecipeDef recipe, ChainRouteKind route)
+        {
+            ThingDef[] defs = AllowedJewelryDefs(recipe);
+            for (int i = 0; i < defs.Length; i++)
+            {
+                ThingDef jewelry = defs[i];
+                if (!PiercingJewelryHelper.IsChainJewelry(jewelry)) continue;
+                if (ChainInstallHelper.RouteAvailable(pawn, route, jewelry)) return true;
+            }
+            return false;
         }
     }
 }

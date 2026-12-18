@@ -43,7 +43,11 @@ public class Alert_MilkingPipeDisconnected : Alert
         bool anyMilking = false;
         foreach (Building_Milking milking in map.listerBuildings.AllBuildingsColonistOfClass<Building_Milking>())
         {
-            if (milking.Spawned) { anyMilking = true; break; }
+            if (milking.Spawned && milking.def == MilkCumDefOf.MilkCum_AnimalMilkingStation)
+            {
+                anyMilking = true;
+                break;
+            }
         }
         if (!anyMilking) return AlertReport.Inactive;
 
@@ -63,7 +67,7 @@ public class Alert_MilkingPipeDisconnected : Alert
 
         foreach (Building_Milking milking in map.listerBuildings.AllBuildingsColonistOfClass<Building_Milking>())
         {
-            if (!milking.Spawned) continue;
+            if (!milking.Spawned || milking.def != MilkCumDefOf.MilkCum_AnimalMilkingStation) continue;
             if (!milking.IsConnectedToPipeNetStorage(milkNet))
                 culprits.Add(milking);
         }

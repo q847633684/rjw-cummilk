@@ -30,7 +30,7 @@ public static class PoolModelConstants
     public const float StretchCapFactor = 1.2f;
     /// <summary>任一侧撑大满度 ≥ 此值：与走路溢奶同档；脚步略沉（加法 MoveSpeed）。</summary>
     public const float StretchWalkHeavyStart = 0.88f;
-    /// <summary>撑大满度达 <see cref="StretchWalkHeavyStart"/> 时的 MoveSpeed 加法惩罚（与乳胶 StatPart、塞子×胀 statFactors 分开）。</summary>
+    /// <summary>撑大满度达 <see cref="StretchWalkHeavyStart"/> 时的 MoveSpeed 加法惩罚（与塞子×胀 statFactors 分开）。</summary>
     public const float BreastFullWalkMoveSpeedOffset = -0.04f;
     /// <summary>溢出污物：累计溢出量达到此阈值时生成 1 格地面污物（不扣水位）。0.10 配 filthNecessaryForOneUnit=12 → 溢出约 1.2 瓶最多回收 1 瓶（≈83%），防刷营养。</summary>
     public const float OverflowFilthThreshold = 0.10f;

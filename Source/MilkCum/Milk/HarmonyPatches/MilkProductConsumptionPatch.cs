@@ -69,7 +69,7 @@ public static class JobDriver_Ingest_MilkProductCheck
     }
 
     /// <summary>1.7 WillEat(Pawn, Thing, ...)：儿童自吃、大人瓶喂婴儿、AI 寻食统一走 CanConsumeMilkProduct。</summary>
-    static void WillEat_Postfix(ref bool __result, Pawn p, Thing food)
+    static void WillEat_Postfix(ref bool __result, Pawn p, Thing food, Pawn getter)
     {
         if (!__result || p == null || food == null) return;
         if (!p.CanConsumeMilkProduct(food))

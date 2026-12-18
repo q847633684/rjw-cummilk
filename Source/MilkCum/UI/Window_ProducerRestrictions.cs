@@ -361,9 +361,6 @@ public class Window_ProducerRestrictions : Window
         return null;
     }
 
-    static PawnColumnDef MilkColumn(string defName)
-        => DefDatabase<PawnColumnDef>.GetNamedSilentFail(defName);
-
     static string ColumnLabel(PawnColumnDef col)
         => col != null ? col.LabelCap : "";
 
@@ -386,7 +383,7 @@ public class Window_ProducerRestrictions : Window
         DrawInfoCell(new Rect(x, row.y, cellW, row.height), ColumnLabel(MilkCumDefOf.Milk_RemainingDays),
             MilkTableCellFormat.RemainingDaysText(producer));
         x += cellW + gap;
-        DrawInfoCell(new Rect(x, row.y, cellW, row.height), ColumnLabel(MilkColumn("Milk_EquivalentDose")),
+        DrawInfoCell(new Rect(x, row.y, cellW, row.height), ColumnLabel(MilkCumDefOf.Milk_EquivalentDose),
             MilkTableCellFormat.EquivalentDoseText(producer));
         return y + InfoRowH + 6f;
     }
@@ -410,31 +407,23 @@ public class Window_ProducerRestrictions : Window
     {
         comp.EnsureMilkSettings();
         MilkSettings ms = comp.MilkSettings;
-        var slots = new List<(string label, bool show, Action<Rect> draw)>();
-        if (showMilk)
-        {
-            slots.Add(("MilkCum.RestrictSelfHand".Translate(), true, r => DrawSelfHandCheck(r, ms)));
-            slots.Add(("MilkCum.RestrictSelfMachine".Translate(), true, r => DrawSelfMachineCheck(r, ms)));
-        }
-        slots.Add((ColumnLabel(MilkColumn("Milk_CanBeFed")), CanShowCanBeFedCheckbox(),
-            r => DrawSelfCanBeFedCheck(r)));
-
-        int visible = 0;
-        for (int i = 0; i < slots.Count; i++)
-            if (slots[i].show) visible++;
+        bool showFed = CanShowCanBeFedCheckbox();
+        int visible = (showMilk ? 2 : 0) + (showFed ? 1 : 0);
         if (visible == 0) return y;
 
         float gap = 4f;
         float cellW = (inRect.width - gap * (visible - 1)) / visible;
         float x = inRect.x;
         Rect row = new(inRect.x, y, inRect.width, SelfBarH);
-        for (int i = 0; i < slots.Count; i++)
+        if (showMilk)
         {
-            if (!slots[i].show) continue;
-            Rect cell = new(x, row.y, cellW, row.height);
-            slots[i].draw(cell);
+            DrawSelfHandCheck(new Rect(x, row.y, cellW, row.height), ms);
+            x += cellW + gap;
+            DrawSelfMachineCheck(new Rect(x, row.y, cellW, row.height), ms);
             x += cellW + gap;
         }
+        if (showFed)
+            DrawSelfCanBeFedCheck(new Rect(x, row.y, cellW, row.height));
         return y + SelfBarH + 6f;
     }
 
@@ -485,7 +474,7 @@ public class Window_ProducerRestrictions : Window
     {
         if (!CanShowCanBeFedCheckbox()) return;
         bool val = producer.AllowToBeFed();
-        Widgets.CheckboxLabeled(r, ColumnLabel(MilkColumn("Milk_CanBeFed")), ref val);
+        Widgets.CheckboxLabeled(r, ColumnLabel(MilkCumDefOf.Milk_CanBeFed), ref val);
         if (val != producer.AllowToBeFed()) producer.SetAllowToBeFed(val);
         TooltipHandler.TipRegion(r, "MilkCum.Milk_CanBeFedTip".Translate());
     }

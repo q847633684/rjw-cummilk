@@ -73,8 +73,6 @@
     <li>worldie.allowconsensualincest</li>
     <li>Abraxas.Tweaks.Incest</li>
     <li>nugerumon.IWantIncest</li>
-    <!-- 乳胶内衣柜（含面罩/刺激束腰/采精腰带等）已内置；与 Nekonomicon Latex Clothing 勿同开 -->
-    <li>Nekonomicon.Latex</li>
     <!-- 供体授精注射器 / 医生手术（MilkCum_DonorInsemination*）已内置；与 GO Inseminate Yourself 勿同开 -->
     <li>Slug.GIY</li>
     <!-- 真·独立 Cumpilation（vegapnk.cumpilation）与空壳同 packageId，不能写 incompatibleWith；带 DLL 时见启动 Log.Error -->

@@ -22,6 +22,7 @@ public class Comp_BedsideStationVisual : ThingComp
     {
         base.PostSpawnSetup(respawningAfterLoad);
         _power = parent.TryGetComp<CompPowerTrader>();
+        RefreshHoseUsers(pulse: false);
     }
 
     public override void PostDraw()
@@ -56,45 +57,44 @@ public class Comp_BedsideStationVisual : ThingComp
             userPos.y = altitude;
             Vector3 cup = userPos + new Vector3(-0.1f, 0f, 0.12f);
             float wiggle = (Find.TickManager.TicksGame + pawn.thingIDNumber) * 0.17f;
-            Vector3 hoseStart = LatexPortVisualHelper.ResolveHoseStart(pawn, LatexPortVisualHelper.PortKind.Chest, cup, altitude);
-            MilkCumMapVisualHelper.DrawHose(hoseStart, hook, altitude, wiggle);
+            MilkCumMapVisualHelper.DrawHose(cup, hook, altitude, wiggle);
             FuckMachineVisualHelper.DrawFillBar(cup + new Vector3(0f, 0f, 0.06f), pumpComp.MaxSideStoredUnits(), altitude);
-
-            var genPump = Comp_PortableGenitalPumpBase.GetWornGenitalPump(pawn);
-            var genComp = genPump?.TryGetComp<Comp_PortableGenitalPumpBase>();
-            if (genComp != null && genComp.AutoPump && LatexPortVisualHelper.WearingPort(pawn, LatexPortVisualHelper.PortKind.Crotch))
-            {
-                Vector3 groin = userPos + new Vector3(0f, 0f, -0.08f);
-                Vector3 crotchStart = LatexPortVisualHelper.ResolveHoseStart(pawn, LatexPortVisualHelper.PortKind.Crotch, groin, altitude);
-                MilkCumMapVisualHelper.DrawHose(crotchStart, hook, altitude, wiggle + 2.1f);
-            }
         }
     }
 
-    public override void CompTick()
+    public override void CompTickRare()
     {
-        base.CompTick();
-        if (!parent.Spawned || !parent.IsHashIntervalTick(15)) return;
-        if (_power != null && !_power.PowerOn)
-        {
-            _hoseUsersScratch.Clear();
-            return;
-        }
+        base.CompTickRare();
+        RefreshHoseUsers(pulse: true);
+    }
+
+    void RefreshHoseUsers(bool pulse)
+    {
+        _hoseUsersScratch.Clear();
+        if (!parent.Spawned) return;
+        if (_power != null && !_power.PowerOn) return;
 
         Map map = parent.Map;
         if (map == null) return;
-        _hoseUsersScratch.Clear();
-        bool pulseThisTick = parent.IsHashIntervalTick(105);
-        foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
+        CompFacility facility = parent.TryGetComp<CompFacility>();
+        List<Thing> linked = facility?.LinkedBuildings;
+        if (linked == null || linked.Count == 0) return;
+        for (int i = 0; i < linked.Count; i++)
         {
-            if (!pawn.Spawned || pawn.Dead || pawn.Map != map) continue;
-            if (PortablePumpBedDrainHelper.GetActiveBedsideStation(pawn) != parent) continue;
-            var pump = Comp_PortableBreastPump.GetWornBreastPump(pawn);
-            if (pump?.TryGetComp<Comp_PortableBreastPump>() is not { AutoPump: true }) continue;
-            if (pawn.GetRoom() != parent.GetRoom()) continue;
-            _hoseUsersScratch.Add(pawn);
-            if (pulseThisTick)
-                BodyFluidVisualHelper.PulseActivityRemindExisting(pawn);
+            if (linked[i] is not Building_Bed bed || bed.Destroyed) continue;
+            int slots = bed.SleepingSlotsCount;
+            for (int slot = 0; slot < slots; slot++)
+            {
+                Pawn pawn = bed.GetCurOccupant(slot);
+                if (pawn == null || !pawn.Spawned || pawn.Dead || pawn.Map != map) continue;
+                if (PortablePumpBedDrainHelper.GetActiveBedsideStation(pawn) != parent) continue;
+                var pump = Comp_PortableBreastPump.GetWornBreastPump(pawn);
+                if (pump?.TryGetComp<Comp_PortableBreastPump>() is not { AutoPump: true }) continue;
+                if (pawn.GetRoom() != parent.GetRoom()) continue;
+                _hoseUsersScratch.Add(pawn);
+                if (pulse)
+                    BodyFluidVisualHelper.PulseActivityRemindExisting(pawn);
+            }
         }
     }
 }

@@ -1,4 +1,4 @@
-"""Readable worn/item art for pumps, plugs, pads (512 RGBA). Skips latex, wet stain, machine overlays."""
+"""Readable worn/item art for pumps, plugs, pads (512 RGBA). Skips wet stain and machine overlays."""
 from __future__ import annotations
 
 import math

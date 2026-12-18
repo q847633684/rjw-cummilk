@@ -40,9 +40,6 @@
             <li Class="PipeSystem.CompProperties_Resource">
                 <pipeNet>MilkCum_MilkNet</pipeNet>
             </li>
-            <li Class="PipeSystem.CompProperties_Resource">
-                <pipeNet>MilkCum_HumanMilkNet</pipeNet>
-            </li>
         </comps>
         <placeWorkers>
             <li>PipeSystem.PlaceWorker_Pipe</li>
@@ -130,10 +127,6 @@
         <comps>
             <li Class="PipeSystem.CompProperties_PipeValve">
                 <pipeNet>MilkCum_MilkNet</pipeNet>
-                <alwaysLinkToPipes>true</alwaysLinkToPipes>
-            </li>
-            <li Class="PipeSystem.CompProperties_PipeValve">
-                <pipeNet>MilkCum_HumanMilkNet</pipeNet>
                 <alwaysLinkToPipes>true</alwaysLinkToPipes>
             </li>
             <li Class="CompProperties_Flickable"></li>

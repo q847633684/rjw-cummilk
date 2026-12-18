@@ -318,8 +318,8 @@
     <MilkCum.PresetRanchApplied>已应用「牧场」预设。</MilkCum.PresetRanchApplied>
     <MilkCum.AlertNearOverflowLabel>奶池濒临溢出</MilkCum.AlertNearOverflowLabel>
     <MilkCum.AlertNearOverflowDesc>下列小人奶池接近撑满、已胀满或乳腺炎风险偏高，请尽快挤奶、改善卫生或治疗。</MilkCum.AlertNearOverflowDesc>
-    <MilkCum.AlertPipeDisconnectedLabel>挤奶台未接通管道</MilkCum.AlertPipeDisconnectedLabel>
-    <MilkCum.AlertPipeDisconnectedDesc>殖民地有泌乳动物，但下列挤奶台未接到牛奶管网储存。接通后动物奶可进管道。</MilkCum.AlertPipeDisconnectedDesc>
+    <MilkCum.AlertPipeDisconnectedLabel>动物挤奶站未接通管道</MilkCum.AlertPipeDisconnectedLabel>
+    <MilkCum.AlertPipeDisconnectedDesc>殖民地有泌乳动物，但下列动物挤奶站未接到牛奶管网储存。接通后动物奶可进管道。</MilkCum.AlertPipeDisconnectedDesc>
     <MilkCum.ProlactinPoolDesc>提高泌乳严重度，并增加回乳储备（回乳储备受耐受 E_tol 折扣）。规律排空会维持泌乳。本身不会给予永久泌乳。作为化学品仍会叠加耐受/成瘾。</MilkCum.ProlactinPoolDesc>
     <MilkCum.LucilactinPoolDesc>催乳素基础药效的 4 倍。高剂量、更长回乳储备，且不受耐受折扣。直接成瘾，需定期服用以维持需求。</MilkCum.LucilactinPoolDesc>
     <MilkCum.MilkQualityValueFactor>市价 ×{0}</MilkCum.MilkQualityValueFactor>
@@ -718,7 +718,7 @@
     <MilkCum.EnableDbhSewagePush>DBH 污水管网排污</MilkCum.EnableDbhSewagePush>
     <MilkCum.EnableDbhSewagePushDesc>在接入 DBH 管网的马桶/淋浴进行泄精或清洗时，将未装瓶废液推入污水管网。</MilkCum.EnableDbhSewagePushDesc>
     <MilkCum.EnableBuiltInPipeSystem>启用内置奶管系统（VEF PipeSystem）</MilkCum.EnableBuiltInPipeSystem>
-    <MilkCum.EnableBuiltInPipeSystemDesc>关闭后隐藏本模组内置的奶管/储罐/水龙头建造栏，停用断管警报，并停止挤奶台/床边泵自动入管（适合改用其他管道模组或纯瓶装玩法；已有存档已造建筑不会报错）。</MilkCum.EnableBuiltInPipeSystemDesc>
+    <MilkCum.EnableBuiltInPipeSystemDesc>关闭后隐藏本模组内置的奶管/储罐/水龙头建造栏，停用断管警报，并停止动物挤奶站自动入管（适合改用其他管道模组或纯瓶装玩法；已有存档已造建筑不会报错）。</MilkCum.EnableBuiltInPipeSystemDesc>
     <MilkCum.BedsideStationStorageInspect>储存：{0} / {1} 堆</MilkCum.BedsideStationStorageInspect>
     <MilkCum.BedsideStationPreserving>已通电：冷藏保鲜（不腐败）</MilkCum.BedsideStationPreserving>
     <MilkCum.BedsideStationChargingCold>已通电：预冷中（约 {0} 小时充满）</MilkCum.BedsideStationChargingCold>

@@ -19,14 +19,17 @@ public class Building_Milking : Building_Storage
     public MilkingIntensityMode intensityMode = MilkingIntensityMode.Normal;
 
     [Unsaved] int milkingVisualUserId = -1;
+    [Unsaved] Pawn milkingVisualUser;
     [Unsaved] float milkingVisualProgress;
     [Unsaved] float milkingVisualWorkTotal = 1f;
 
+    public Pawn MilkingVisualUser => milkingVisualUser;
     public float MilkingVisualProgress01 =>
         Mathf.Clamp01(milkingVisualProgress / Mathf.Max(0.001f, milkingVisualWorkTotal));
 
     public void SyncMilkingVisual(Pawn user, float progress, float workTotal)
     {
+        milkingVisualUser = user;
         milkingVisualUserId = user?.thingIDNumber ?? -1;
         milkingVisualProgress = progress;
         milkingVisualWorkTotal = Mathf.Max(0.001f, workTotal);
@@ -34,6 +37,7 @@ public class Building_Milking : Building_Storage
 
     public void ClearMilkingVisual()
     {
+        milkingVisualUser = null;
         milkingVisualUserId = -1;
         milkingVisualProgress = 0f;
         milkingVisualWorkTotal = 1f;

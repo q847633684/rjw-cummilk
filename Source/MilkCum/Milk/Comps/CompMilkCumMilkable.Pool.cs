@@ -381,14 +381,6 @@ public partial class CompMilkCumMilkable : CompMilkable
         pump.IngestContainedHarnessMilk(Pawn, take);
     }
 
-    /// <summary>封闭乳胶/密封衣截留的溢奶入泵线缓冲（非污物）。</summary>
-    public void CaptureDivertedOverflow(float amount)
-    {
-        if (amount <= 0f || Pawn == null) return;
-        overflowCapturedBuffer = Mathf.Min(overflowCapturedBuffer + amount, 25f);
-        TryEmitLowQualityOverflowMilk();
-    }
-
     /// <summary>营养/口渴按实际溢出量结算；自动停流侧丢掉的溢出不计。灵敏度只放大污物。</summary>
     static float PairOverflowForNutrition(float overflow, BreastPoolEntry left, BreastPoolEntry right)
     {
@@ -846,20 +838,16 @@ public partial class CompMilkCumMilkable : CompMilkable
         DepositOverflowFilth(overflowThisTick, applyWetShirt: true);
     }
 
-    /// <summary>溢奶落地污物（乳垫/密封/吸收内裤/液压捕获）；<paramref name="applyWetShirt"/> 为 false 时不叠湿衣。</summary>
+    /// <summary>溢奶落地污物（乳垫/吸收内裤/液压捕获）；<paramref name="applyWetShirt"/> 为 false 时不叠湿衣。</summary>
     internal void DepositOverflowFilth(float overflowThisTick, bool applyWetShirt)
     {
         if (overflowThisTick <= 0f || Pawn == null || !Pawn.Spawned || Pawn.Map == null) { return; }
         overflowThisTick *= EcoSocialHelper.GetApparelOverflowAmountMult(Pawn);
         if (MilkBreastContainmentHelper.BlocksExternalMilkSpill(Pawn))
         {
-            if (MilkBreastContainmentHelper.CanRouteOverflowToActivePumpCapture(Pawn))
-                CaptureDivertedOverflow(overflowThisTick);
-            else
-                StoreBreastContainmentOverflow(overflowThisTick);
+            StoreBreastContainmentOverflow(overflowThisTick);
             return;
         }
-        overflowThisTick = ApparelFluidHelper.SealMilkOverflow(Pawn, overflowThisTick);
         overflowThisTick = ApparelFluidHelper.AbsorbMilkOverflow(Pawn, overflowThisTick);
         if (applyWetShirt && overflowThisTick > 0f)
             RealisticOverflowWetHelper.OnOverflow(this, overflowThisTick);

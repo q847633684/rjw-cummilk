@@ -35,6 +35,16 @@ public class Building_FuckMachine : Building_Storage
 
     public string lastRideInfo = "";
     public string currentRideInfo = "";
+    [Unsaved] Pawn visualUser;
+
+    public Pawn VisualUser => visualUser;
+
+    public void SetVisualUser(Pawn pawn) => visualUser = pawn;
+
+    public void ClearVisualUser(Pawn pawn)
+    {
+        if (visualUser == pawn) visualUser = null;
+    }
 
     // OPT-05：无扩展时共用默认实例，避免每次访问都 new FuckMachineProps()。
     static readonly FuckMachineProps DefaultProps = new FuckMachineProps();

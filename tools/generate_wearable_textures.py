@@ -124,88 +124,6 @@ def gen_vag_plug() -> None:
     save(draw_plug_north(), f"{base}_north.png")
 
 
-def latex_sheen(draw: ImageDraw.ImageDraw, box, alpha=140):
-    x0, y0, x1, y1 = box
-    for i in range(4):
-        t = i / 4
-        c = int(50 + 30 * t)
-        draw.line([(x0 + 8, y0 + 8 + i * 12), (x1 - 12, y0 + 20 + i * 12)], fill=(c, c, c + 8, alpha - i * 15), width=3)
-
-
-def draw_latex_torso(variant: str) -> Image.Image:
-    """variant: full, open_chest, open_crotch, open_both, ports"""
-    img = blank()
-    d = ImageDraw.Draw(img)
-    d.rounded_rectangle([188, 170, 324, 390], radius=18, fill=(28, 28, 32, 210), outline=(55, 55, 62, 230), width=4)
-    latex_sheen(d, (188, 170, 324, 390))
-    if variant in ("open_chest", "open_both", "ports"):
-        d.rectangle([218, 200, 294, 268], fill=(0, 0, 0, 0))
-        d.arc([210, 192, 302, 278], 0, 360, fill=(55, 55, 62, 200), width=3)
-    if "ports" in variant:
-        for ox in (232, 272):
-            d.ellipse([ox - 8, 228, ox + 8, 244], outline=(140, 140, 150, 220), width=3)
-    return img
-
-
-def draw_latex_legs(open_crotch: bool) -> Image.Image:
-    img = blank()
-    d = ImageDraw.Draw(img)
-    for side in (-1, 1):
-        ox = 256 + side * 34
-        d.rounded_rectangle([ox - 22, 260, ox + 22, 430], radius=12, fill=(28, 28, 32, 210), outline=(55, 55, 62, 220), width=3)
-    if open_crotch:
-        d.rectangle([236, 330, 276, 375], fill=(0, 0, 0, 0))
-    return img
-
-
-def draw_latex_arms(elbow: bool) -> Image.Image:
-    img = blank()
-    d = ImageDraw.Draw(img)
-    for side in (-1, 1):
-        ox = 256 + side * 78
-        y1 = 360 if elbow else 300
-        d.rounded_rectangle([ox - 14, 175, ox + 14, y1], radius=8, fill=(28, 28, 32, 200), outline=(55, 55, 62, 220), width=3)
-    return img
-
-
-def save_latex_triplet(name: str, south: Image.Image, east: Image.Image | None = None):
-    east = east or south
-    north = south
-    for suffix, im in (("_south", south), ("_east", east), ("_north", north)):
-        save(im, f"Things/Pawn/Humanlike/Apparel/MilkCumLatex/{name}{suffix}.png")
-
-
-def gen_latex() -> None:
-    mapping = {
-        "LatexTopFull": draw_latex_torso("full"),
-        "LatexTopOpenChest": draw_latex_torso("open_chest"),
-        "LatexTopPorts": draw_latex_torso("ports"),
-        "LatexCatsuitFull": draw_latex_torso("full"),
-        "LatexCatsuitOpenChest": draw_latex_torso("open_chest"),
-        "LatexCatsuitOpenCrotch": draw_latex_torso("open_crotch"),
-        "LatexCatsuitOpenBoth": draw_latex_torso("open_both"),
-        "LatexCatsuitZipPorts": draw_latex_torso("ports"),
-        "LatexTightsFull": draw_latex_legs(False),
-        "LatexTightsOpen": draw_latex_legs(True),
-        "LatexShortsFull": draw_latex_legs(False),
-        "LatexShortsOpen": draw_latex_legs(True),
-        "LatexSkirtFull": draw_latex_legs(False),
-        "LatexSkirtOpen": draw_latex_legs(True),
-        "LatexBraFull": draw_latex_torso("full"),
-        "LatexBraOpen": draw_latex_torso("open_chest"),
-        "LatexBriefsFull": draw_latex_legs(False),
-        "LatexBriefsOpen": draw_latex_legs(True),
-        "LatexGloves": draw_latex_arms(False),
-        "LatexGlovesElbow": draw_latex_arms(True),
-        "LatexStockings": draw_latex_legs(False),
-        "LatexHood": draw_latex_torso("full"),
-        "LatexCollar": draw_latex_torso("full"),
-        "LatexCorset": draw_latex_torso("full"),
-    }
-    for name, im in mapping.items():
-        save_latex_triplet(name, im)
-
-
 def draw_pad(saturated: bool) -> Image.Image:
     img = blank()
     d = ImageDraw.Draw(img)
@@ -295,7 +213,6 @@ def gen_machine() -> None:
 def main() -> None:
     gen_pump()
     gen_vag_plug()
-    gen_latex()
     gen_pads()
     gen_rings()
     gen_wet()

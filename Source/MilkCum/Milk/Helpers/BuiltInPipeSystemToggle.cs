@@ -12,7 +12,6 @@ public static class BuiltInPipeSystemToggle
     private static readonly string[] PipeDefNames =
     {
         "MilkCum_MilkTap",
-        "MilkCum_HumanMilkTap",
         "MilkCum_MilkPipe",
         "MilkCum_UndergroundMilkPipe",
         "MilkCum_MilkValve",

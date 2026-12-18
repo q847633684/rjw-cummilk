@@ -7,12 +7,6 @@
     </ThingCategoryDef>
 
     <ThingCategoryDef>
-        <defName>MilkCum_Latex</defName>
-        <label>latex apparel</label>
-        <parent>MilkCum_Lewd</parent>
-    </ThingCategoryDef>
-
-    <ThingCategoryDef>
         <defName>MilkCum_FluidCare</defName>
         <label>fluid care apparel</label>
         <parent>MilkCum_Lewd</parent>

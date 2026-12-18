@@ -36,13 +36,13 @@ internal static class ApplyPatches
         // 委托桥：入管逻辑直接挂到主程序集 Building_Milking.PlaceMilkThing（替换原 Harmony 补丁）。
         Building_Milking.TryPlaceMilkToPipeNet = RouteMilkingMilkToPipeNet;
         PipeConvertMilkQualityStamp.TryApply(Harmony);
-        PortablePumpBedDrainHelper.TryRouteToPipeNet = TryRouteBedsidePumpToPipeNet;
     }
 
-    /// <summary>挤奶台产出：动物奶进管道（部分入管），人奶/精液/人形产主仍落格。返回 true = 已处理（不再落地）。</summary>
+    /// <summary>动物挤奶站产出：动物奶进管道（部分入管）。人奶和人形产主不入管。</summary>
     private static bool RouteMilkingMilkToPipeNet(Building_Milking building, Thing milkThing)
     {
-        if (milkThing == null) return false;
+        if (milkThing == null || building == null) return false;
+        if (building.def != MilkCumDefOf.MilkCum_AnimalMilkingStation) return false;
         if (!BuiltInPipeSystemToggle.IsEnabled) return false;
         if (milkThing.def == MilkCumDefOf.MilkCum_HumanMilk) return false;
         if (milkThing.def?.defName == "Cumpilation_Cum") return false;
@@ -63,40 +63,6 @@ internal static class ApplyPatches
         return false;
     }
 
-    private static bool TryRouteBedsidePumpToPipeNet(Pawn wearer, Thing station, Thing thing)
-    {
-        if (!BuiltInPipeSystemToggle.IsEnabled) return false;
-        if (station?.Map == null || thing?.def == null || !pipeNets.TryGetValue(thing.def, out List<PipeNetDef> allowedNets) || allowedNets.NullOrEmpty())
-            return false;
-
-        Map map = station.Map;
-        CellRect searchRect = GenAdj.OccupiedRect(station).ExpandedBy(1);
-        foreach (IntVec3 cell in searchRect)
-        {
-            if (!cell.InBounds(map)) continue;
-            List<Thing> things = map.thingGrid.ThingsListAtFast(cell);
-            for (int i = 0; i < things.Count; i++)
-            {
-                if (things[i] is not ThingWithComps twc) continue;
-                PipeNet net = twc.GetPipeNetForThing(thing.def);
-                if (net == null) continue;
-                // BUG-10 残余：管网余量不足时按可容纳量部分入管（与 PlaceMilkThing 同口径），
-                // 剩余堆叠交还调用方走站内储存/落地，不再整堆掉地上。
-                int offer = Mathf.Min(thing.stackCount, Mathf.Max(0, Mathf.FloorToInt(net.AvailableCapacity + 1e-4f)));
-                if (offer <= 0) continue;
-                net.DistributeAmongStorage(offer, out float stored);
-                int taken = Mathf.Clamp(Mathf.FloorToInt(stored + 1e-4f), 0, offer);
-                thing.stackCount -= taken;
-                if (thing.stackCount <= 0)
-                {
-                    thing.Destroy(DestroyMode.Vanish);
-                    return true;
-                }
-                return false;
-            }
-        }
-        return false;
-    }
     public static void ResolveLang()
     {
         if (MilkCumDefOf.MilkCum_PipeNetworks != null)
@@ -107,7 +73,6 @@ internal static class ApplyPatches
         if (pipes != null) pipes.label = Lang.Join(Lang.Milk, Pipe);
 
         if (MilkCumDefOf.MilkCum_MilkTap != null) MilkCumDefOf.MilkCum_MilkTap.label = Lang.Join(Lang.Milk, Tap);
-        if (MilkCumDefOf.MilkCum_HumanMilkTap != null) MilkCumDefOf.MilkCum_HumanMilkTap.label = Lang.Join(Lang.Human, Lang.Milk, Tap);
         if (MilkCumDefOf.MilkCum_MilkPipe != null) MilkCumDefOf.MilkCum_MilkPipe.label = Lang.Join(Lang.Milk, Pipe);
         if (MilkCumDefOf.MilkCum_UndergroundMilkPipe != null) MilkCumDefOf.MilkCum_UndergroundMilkPipe.label = Lang.Join(Hidden, Lang.Milk, Pipe);
         if (MilkCumDefOf.MilkCum_MilkValve != null) MilkCumDefOf.MilkCum_MilkValve.label = Lang.Join(Lang.Milk, Valve);
@@ -115,22 +80,16 @@ internal static class ApplyPatches
 
         var milkNet = DefDatabase<PipeNetDef>.GetNamedSilentFail("MilkCum_MilkNet");
         if (milkNet?.resource != null) milkNet.resource.name = Lang.Milk;
-        var humanNet = DefDatabase<PipeNetDef>.GetNamedSilentFail("MilkCum_HumanMilkNet");
-        if (humanNet?.resource != null) humanNet.resource.name = Lang.Join(Lang.Human, Lang.Milk);
     }
     public static void RegisterPipeNets()
     {
-        List<ThingDef> milkingBuilding = DefDatabase<ThingDef>.AllDefs.Where(x => x.thingClass == typeof(Building_Milking)).ToList();
-        // BUG-01：仅白名单管网注入 Building_Milking。原实现把除两个奶网外的全部第三方
-        // PipeNetDef（水、燃料等）塞进所有挤奶建筑，污染第三方管网建筑组件。
-        foreach (PipeNetDef def in DefDatabase<PipeNetDef>.AllDefs)
+        // 只有动物挤奶站接入动物奶管。人形挤奶台不进管网。
+        PipeNetDef milkNetDef = DefDatabase<PipeNetDef>.GetNamedSilentFail("MilkCum_MilkNet");
+        ThingDef animalStation = MilkCumDefOf.MilkCum_AnimalMilkingStation;
+        if (milkNetDef != null && animalStation?.comps != null
+            && !animalStation.comps.OfType<CompProperties_Resource>().Any(c => c.pipeNet == milkNetDef))
         {
-            if (def.defName != "MilkCum_MilkNet" && def.defName != "MilkCum_HumanMilkNet") continue;
-            foreach (ThingDef thingDef in milkingBuilding)
-            {
-                if (thingDef.comps.OfType<CompProperties_Resource>().Any(c => c.pipeNet == def)) continue;
-                thingDef.comps.Add(new CompProperties_Resource { pipeNet = def });
-            }
+            animalStation.comps.Add(new CompProperties_Resource { pipeNet = milkNetDef });
         }
         foreach (CompProperties_ConvertThingToResource compProperties_ConvertThingToResource in DefDatabase<ThingDef>.AllDefs.SelectMany(x => x.comps).Where(x => x is CompProperties_ConvertThingToResource).Cast<CompProperties_ConvertThingToResource>())
         {
@@ -162,14 +121,12 @@ internal static class ApplyPatches
     }
     public static void AddResourceConversions()
     {
-        // 7.6：仅动物产出的原版 Milk 进入管道；人奶 MilkCum_HumanMilk 与精液 Cumpilation_Cum 均不进入管道，直接落格。
+        // 仅动物挤奶站把原版 Milk 送进管道。人奶和精液落格。
         ThingDef milkDef = DefDatabase<ThingDef>.GetNamedSilentFail("Milk");
         PipeNetDef milkNet = DefDatabase<PipeNetDef>.GetNamedSilentFail("MilkCum_MilkNet");
         if (milkDef == null || milkNet == null) return;
-        if (MilkCumDefOf.MilkCum_MilkingPump?.comps != null)
-            MilkCumDefOf.MilkCum_MilkingPump.comps.Add(new CompProperties_ConvertThingToResource { thing = milkDef, pipeNet = milkNet });
-        if (MilkCumDefOf.MilkCum_MilkingElectric?.comps != null)
-            MilkCumDefOf.MilkCum_MilkingElectric.comps.Add(new CompProperties_ConvertThingToResource { thing = milkDef, pipeNet = milkNet });
+        if (MilkCumDefOf.MilkCum_AnimalMilkingStation?.comps != null)
+            MilkCumDefOf.MilkCum_AnimalMilkingStation.comps.Add(new CompProperties_ConvertThingToResource { thing = milkDef, pipeNet = milkNet });
     }
     public static bool IsConnectedToPipeNetStorage(this ThingWithComps thing, PipeNetDef def)
     {

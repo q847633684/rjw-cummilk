@@ -17,6 +17,7 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
     // OPT-05：AnimalGatherSpeed 每 120 tick 刷新一次，避免 tickAction 每 tick 查属性链。
     private float gatherSpeedCache;
     private int gatherSpeedTick = -1;
+    private int animalLeadTicks;
     /// <summary>按容量量化：本次挤奶所需工作量，由 MilkAmount 与池满度计算。</summary>
     private float workTotal = 400f;
     private Sustainer milkSustainer;
@@ -28,6 +29,7 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
         base.ExposeData();
         Scribe_Values.Look(ref gatherProgress, "gatherProgress");
         Scribe_Values.Look(ref workTotal, "workTotal", 400f);
+        Scribe_Values.Look(ref animalLeadTicks, "animalLeadTicks");
     }
 
     protected override CompHasGatherableBodyResource GetComp(Pawn animal)
@@ -79,6 +81,12 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
         bool useMachineCell = MilkBuilding != null && isMilkingSelf;
         if (MilkBuilding != null)
             this.FailOnDespawnedNullOrForbidden(TargetIndex.B);
+        this.FailOn(() =>
+        {
+            if (MilkBuilding == null || Target == null) return false;
+            bool animalStation = MilkBuilding.def == MilkCumDefOf.MilkCum_AnimalMilkingStation;
+            return Target.RaceProps.Humanlike == animalStation;
+        });
         Toil wait = new();
         if (useMachineCell)
         {
@@ -117,6 +125,13 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
                 yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
             wait.initAction = delegate { workTotal = GetWorkTotal(); };
         }
+        if (!isMilkingSelf && MilkBuilding != null && MilkBuilding.def == MilkCumDefOf.MilkCum_AnimalMilkingStation
+            && Target != null && !Target.RaceProps.Humanlike)
+        {
+            foreach (Toil lead in MakeAnimalStationLeadToils())
+                yield return lead;
+            yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch, true);
+        }
         this.FailOn(() => BreastAccess.ShouldFail(pawn, Target));
         foreach (Toil prep in BreastAccess.Prepare(pawn, Target, this))
             yield return prep;
@@ -139,7 +154,8 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
                 gatherSpeedCache = actor.GetStatValue(StatDefOf.AnimalGatherSpeed);
             }
             gatherProgress += gatherSpeedCache + (MilkBuilding?.SpeedOffset() ?? 0f);
-            if (MilkBuilding != null && MilkBuilding.def == MilkCumDefOf.MilkCum_MilkingElectric)
+            if (MilkBuilding != null && (MilkBuilding.def == MilkCumDefOf.MilkCum_MilkingElectric
+                || MilkBuilding.def == MilkCumDefOf.MilkCum_AnimalMilkingStation))
                 MilkBuilding.SyncMilkingVisual(Target, gatherProgress, workTotal);
             if (!(gatherProgress >= workTotal))
             {
@@ -200,5 +216,66 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
         wait.WithProgressBar(useMachineCell ? TargetIndex.B : TargetIndex.A, () => this.gatherProgress / workTotal);
         wait.activeSkill = () => SkillDefOf.Animals;
         yield return wait;
+    }
+
+    IEnumerable<Toil> MakeAnimalStationLeadToils()
+    {
+        Toil lead = ToilMaker.MakeToil("BringAnimalToMilkingStation");
+        lead.initAction = () =>
+        {
+            animalLeadTicks = 0;
+            TrySendAnimalToStation();
+        };
+        lead.tickAction = () =>
+        {
+            animalLeadTicks++;
+            if (AnimalBesideStation())
+            {
+                lead.actor.jobs.curDriver.ReadyForNextToil();
+                return;
+            }
+            if (animalLeadTicks > 2500 || Target == null || Target.Downed || Target.Dead)
+            {
+                lead.actor.jobs.EndCurrentJob(JobCondition.Incompletable);
+                return;
+            }
+            if (animalLeadTicks % 60 == 0)
+                TrySendAnimalToStation();
+            if (Target != null && !lead.actor.Position.AdjacentTo8WayOrInside(Target.Position))
+                lead.actor.pather.StartPath(Target, PathEndMode.Touch);
+        };
+        lead.defaultCompleteMode = ToilCompleteMode.Never;
+        lead.FailOnDespawnedNullOrForbidden(TargetIndex.A);
+        lead.FailOnDespawnedNullOrForbidden(TargetIndex.B);
+        yield return lead;
+    }
+
+    bool AnimalBesideStation()
+    {
+        if (Target == null || MilkBuilding == null || !Target.Spawned) return false;
+        return MilkBuilding.OccupiedRect().ExpandedBy(1).Contains(Target.Position);
+    }
+
+    void TrySendAnimalToStation()
+    {
+        if (Target?.jobs == null || MilkBuilding == null || AnimalBesideStation()) return;
+        if (!TryFindStationStandCell(out IntVec3 cell)) return;
+        Job gotoJob = JobMaker.MakeJob(JobDefOf.Goto, cell);
+        Target.jobs.StartJob(gotoJob, JobCondition.InterruptForced);
+    }
+
+    bool TryFindStationStandCell(out IntVec3 cell)
+    {
+        cell = IntVec3.Invalid;
+        if (Target?.Map == null || MilkBuilding == null) return false;
+        Map map = Target.Map;
+        foreach (IntVec3 c in GenAdj.CellsAdjacent8Way(MilkBuilding))
+        {
+            if (!c.InBounds(map) || !c.Standable(map)) continue;
+            if (c.IsForbidden(Target) || !Target.CanReach(c, PathEndMode.OnCell, Danger.Deadly)) continue;
+            cell = c;
+            return true;
+        }
+        return false;
     }
 }

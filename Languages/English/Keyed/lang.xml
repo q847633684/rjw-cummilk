@@ -318,8 +318,8 @@
     <MilkCum.PresetRanchApplied>Applied Ranch preset.</MilkCum.PresetRanchApplied>
     <MilkCum.AlertNearOverflowLabel>Near milk overflow</MilkCum.AlertNearOverflowLabel>
     <MilkCum.AlertNearOverflowDesc>These colonists are near full pool, engorged, or have elevated mastitis risk — milk soon, improve hygiene, or treat.</MilkCum.AlertNearOverflowDesc>
-    <MilkCum.AlertPipeDisconnectedLabel>Milking station not piped</MilkCum.AlertPipeDisconnectedLabel>
-    <MilkCum.AlertPipeDisconnectedDesc>Colony animals are lactating, but these milking stations are not connected to a milk pipe storage. Animal milk can go into the pipe network when connected.</MilkCum.AlertPipeDisconnectedDesc>
+    <MilkCum.AlertPipeDisconnectedLabel>Animal milking station not piped</MilkCum.AlertPipeDisconnectedLabel>
+    <MilkCum.AlertPipeDisconnectedDesc>Colony animals are lactating, but these animal milking stations are not connected to a milk pipe storage. Animal milk can go into the pipe network when connected.</MilkCum.AlertPipeDisconnectedDesc>
     <MilkCum.ProlactinPoolDesc>Raises lactation severity, and adds weaning reserve (weaning reserve is discounted by tolerance E_tol). Regular emptying maintains lactation. Does not by itself grant permanent lactation. Stacks with tolerance/addiction as chemical.</MilkCum.ProlactinPoolDesc>
     <MilkCum.LucilactinPoolDesc>Four times the base prolactin effect. High dose, longer weaning reserve, and not discounted by tolerance. Causes addiction directly and needs regular doses to meet the need.</MilkCum.LucilactinPoolDesc>
     <MilkCum.MilkQualityValueFactor>market ×{0}</MilkCum.MilkQualityValueFactor>
@@ -718,7 +718,7 @@
     <MilkCum.EnableDbhSewagePush>DBH sewage pipe integration</MilkCum.EnableDbhSewagePush>
     <MilkCum.EnableDbhSewagePushDesc>Pushes unbottled waste fluid from toilet/shower deflation and washing into the DBH sewage pipe net.</MilkCum.EnableDbhSewagePushDesc>
     <MilkCum.EnableBuiltInPipeSystem>Enable built-in milk pipe system (VEF PipeSystem)</MilkCum.EnableBuiltInPipeSystem>
-    <MilkCum.EnableBuiltInPipeSystemDesc>When off, hides this mod's milk pipes/tanks/taps from the Architect menu, disables the disconnected pipe alert, and stops milking benches / bedside pumps from auto-routing into the built-in net (useful if using another pipe mod or bottles only; safe for existing saves).</MilkCum.EnableBuiltInPipeSystemDesc>
+    <MilkCum.EnableBuiltInPipeSystemDesc>When off, hides this mod's milk pipes/tanks/taps from the Architect menu, disables the disconnected pipe alert, and stops animal milking stations from auto-routing into the built-in net (useful if using another pipe mod or bottles only; safe for existing saves).</MilkCum.EnableBuiltInPipeSystemDesc>
     <MilkCum.BedsideStationStorageInspect>Stored: {0} / {1} stacks</MilkCum.BedsideStationStorageInspect>
     <MilkCum.BedsideStationPreserving>Powered: refrigerated (does not spoil)</MilkCum.BedsideStationPreserving>
     <MilkCum.BedsideStationChargingCold>Powered: chilling (~{0} h until full cold)</MilkCum.BedsideStationChargingCold>
@@ -742,12 +742,6 @@
     <MilkCum.AbsorbUnderwearFill>Liner soaked {0}</MilkCum.AbsorbUnderwearFill>
     <MilkCum.AbsorbSwapUnderwear>Swap liner</MilkCum.AbsorbSwapUnderwear>
     <MilkCum.AbsorbSwapUnderwearDesc>Replace saturated liner ({0} full).</MilkCum.AbsorbSwapUnderwearDesc>
-    <MilkCum.LatexPortChest>Chest port (pumps/lines)</MilkCum.LatexPortChest>
-    <MilkCum.LatexPortCrotch>Crotch port</MilkCum.LatexPortCrotch>
-    <MilkCum.LatexPortChestCrotch>Chest and crotch ports</MilkCum.LatexPortChestCrotch>
-    <MilkCum.LatexThin>Thin latex</MilkCum.LatexThin>
-    <MilkCum.LatexMedium>Medium latex</MilkCum.LatexMedium>
-    <MilkCum.LatexThick>Thick latex</MilkCum.LatexThick>
     <MilkCum.FM.TankFill>Tank {0} full</MilkCum.FM.TankFill>
     <MilkCum.DonorSemenInspect>Donor: {0} · vitality {1}</MilkCum.DonorSemenInspect>
     <MilkCum.InseminationSuccess>{0}: insemination took.</MilkCum.InseminationSuccess>

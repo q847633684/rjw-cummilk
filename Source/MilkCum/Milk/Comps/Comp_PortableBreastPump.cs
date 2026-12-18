@@ -37,6 +37,14 @@ public class Comp_PortableBreastPump : ThingComp
     public bool AutoPump => autoPump;
     public bool IsLockedPump => IsLockedPumpDef();
 
+    internal void SetAutoPump(bool on)
+    {
+        if (autoPump == on) return;
+        autoPump = on;
+        if (!on && parent is Apparel apparel)
+            ClearPumpStim(apparel.Wearer);
+    }
+
     /// <summary>穿戴中的便携吸奶泵（无锁或带锁）。</summary>
     public static Apparel GetWornBreastPump(Pawn p)
     {

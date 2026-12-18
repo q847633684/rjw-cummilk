@@ -16,17 +16,12 @@ public class CompProperties_FuckMachineVisual : CompProperties
 public class Comp_FuckMachineVisual : ThingComp
 {
     Pawn _cachedUser;
-    static JobDef _useFm;
-    static JobDef _receiveFm;
-
-    static JobDef UseFm => _useFm ??= DefDatabase<JobDef>.GetNamedSilentFail("UseFM");
-    static JobDef ReceiveFm => _receiveFm ??= DefDatabase<JobDef>.GetNamedSilentFail("ReceiveFM");
 
     public override void PostDraw()
     {
         base.PostDraw();
         if (parent is not Building_FuckMachine fm || !fm.Spawned) return;
-        Pawn user = _cachedUser;
+        Pawn user = fm.VisualUser ?? _cachedUser;
         if (user == null || !user.Spawned || user.Dead) return;
 
         float altitude = AltitudeLayer.BuildingOnTop.AltitudeFor();
@@ -53,8 +48,7 @@ public class Comp_FuckMachineVisual : ThingComp
         {
             Vector3 cup = userPos + new Vector3(-0.1f, 0f, 0.12f);
             Vector3 hook = root + new Vector3(0.12f, 0f, -0.1f);
-            Vector3 hoseStart = LatexPortVisualHelper.ResolveHoseStart(user, LatexPortVisualHelper.PortKind.Chest, cup, altitude);
-            MilkCumMapVisualHelper.DrawHose(hoseStart, hook, altitude, wiggle + user.thingIDNumber * 0.01f);
+            MilkCumMapVisualHelper.DrawHose(cup, hook, altitude, wiggle + user.thingIDNumber * 0.01f);
             FuckMachineVisualHelper.DrawFillBar(cup + new Vector3(0f, 0f, 0.06f), pumpComp.MaxSideStoredUnits(), altitude);
         }
     }
@@ -62,8 +56,14 @@ public class Comp_FuckMachineVisual : ThingComp
     public override void CompTick()
     {
         base.CompTick();
-        if (!parent.Spawned || !parent.IsHashIntervalTick(15)) return;
-        _cachedUser = parent is Building_FuckMachine fm ? GetActiveUser(fm) : null;
+        if (parent is not Building_FuckMachine fm || !parent.Spawned || !parent.IsHashIntervalTick(15)) return;
+        Pawn user = fm.VisualUser;
+        if (user != null && (!user.Spawned || user.Dead || user.CurJob?.targetA.Thing != fm))
+        {
+            fm.ClearVisualUser(user);
+            user = null;
+        }
+        _cachedUser = user;
     }
 
     public override string CompInspectStringExtra()
@@ -72,20 +72,6 @@ public class Comp_FuckMachineVisual : ThingComp
         return "MilkCum.FM.TankFill".Translate(FuckMachineVisualHelper.TankFill01(fm).ToStringPercent());
     }
 
-    static Pawn GetActiveUser(Building_FuckMachine fm)
-    {
-        Map map = fm.Map;
-        if (map == null) return null;
-        foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
-        {
-            if (!p.Spawned || p.Dead) continue;
-            Job cur = p.CurJob;
-            if (cur?.targetA.Thing != fm) continue;
-            if (UseFm != null && cur.def == UseFm) return p;
-            if (ReceiveFm != null && cur.def == ReceiveFm) return p;
-        }
-        return null;
-    }
 }
 
 public static class FuckMachineVisualHelper

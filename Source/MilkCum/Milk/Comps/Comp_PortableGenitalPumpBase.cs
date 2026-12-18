@@ -44,6 +44,12 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
     public bool AutoPump => autoPump;
     public bool IsLockedPump => IsLockedPumpDef();
 
+    internal void SetAutoPump(bool on)
+    {
+        if (autoPump == on) return;
+        autoPump = on;
+    }
+
     protected abstract bool IsLockedPumpDef();
     protected abstract string AutoScribeKey { get; }
     protected abstract string StoredScribeKey { get; }
@@ -60,7 +66,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         for (int i = 0; i < p.apparel.WornApparel.Count; i++)
         {
             Apparel a = p.apparel.WornApparel[i];
-            Comp_PortableGenitalPumpBase comp = a?.TryGetComp<Comp_PortableGenitalPumpBase>();
+            Comp_PortableGenitalPumpBase comp = GetCompOn(a, p);
             if (comp == null) continue;
             if (lockedOnly && !comp.IsLockedPump) continue;
             return a;
@@ -68,14 +74,64 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         return null;
     }
 
+    /// <summary>同一件衣服上若同时有吸阴/吸精组件，按器官挑选。</summary>
+    public static Comp_PortableGenitalPumpBase GetCompOn(Apparel apparel, Pawn pawn)
+    {
+        if (apparel == null) return null;
+        Comp_PortableVaginaPump vag = apparel.TryGetComp<Comp_PortableVaginaPump>();
+        Comp_PortableCumPump cum = apparel.TryGetComp<Comp_PortableCumPump>();
+        if (vag != null && cum != null)
+        {
+            if (HasVagina(pawn)) return vag;
+            if (HasPenis(pawn)) return cum;
+            return vag;
+        }
+        return apparel.TryGetComp<Comp_PortableGenitalPumpBase>();
+    }
+
+    static bool HasPenis(Pawn pawn)
+    {
+        if (pawn == null) return false;
+        try { return Genital_Helper.has_penis_fertile(pawn) || Genital_Helper.has_penis_infertile(pawn); }
+        catch { return false; }
+    }
+
+    static bool HasVagina(Pawn pawn)
+    {
+        if (pawn == null) return false;
+        try { return Genital_Helper.has_vagina(pawn); }
+        catch { return false; }
+    }
+
+    static void ForEachGenitalPump(Apparel apparel, System.Action<Comp_PortableGenitalPumpBase> fn)
+    {
+        if (apparel == null || fn == null) return;
+        Comp_PortableVaginaPump vag = apparel.TryGetComp<Comp_PortableVaginaPump>();
+        Comp_PortableCumPump cum = apparel.TryGetComp<Comp_PortableCumPump>();
+        if (vag != null) fn(vag);
+        if (cum != null) fn(cum);
+        if (vag == null && cum == null)
+        {
+            Comp_PortableGenitalPumpBase only = apparel.TryGetComp<Comp_PortableGenitalPumpBase>();
+            if (only != null) fn(only);
+        }
+    }
+
     /// <summary>接触前须能关泵。无锁任何人可关；带锁开着须 Holokey。</summary>
     public static bool CanActorStopGenitalPumpForAccess(Pawn wearer, Pawn actor)
     {
         Apparel pump = GetWornGenitalPump(wearer);
         if (pump == null) return true;
-        Comp_PortableGenitalPumpBase comp = pump.TryGetComp<Comp_PortableGenitalPumpBase>();
-        if (comp == null || !comp.autoPump) return true;
-        if (!comp.IsLockedPump) return true;
+        bool anyOn = false;
+        bool lockedOn = false;
+        ForEachGenitalPump(pump, comp =>
+        {
+            if (comp == null || !comp.autoPump) return;
+            anyOn = true;
+            if (comp.IsLockedPump) lockedOn = true;
+        });
+        if (!anyOn) return true;
+        if (!lockedOn) return true;
         return actor != null && RjwBondageHelper.HasMatchingHolokey(actor, pump);
     }
 
@@ -86,10 +142,15 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         if (!CanActorStopGenitalPumpForAccess(wearer, actor)) return false;
         Apparel pump = GetWornGenitalPump(wearer);
         if (pump == null) return true;
-        Comp_PortableGenitalPumpBase comp = pump.TryGetComp<Comp_PortableGenitalPumpBase>();
-        if (comp == null || !comp.autoPump) return true;
+        bool anyOn = false;
+        ForEachGenitalPump(pump, comp =>
+        {
+            if (comp == null || !comp.autoPump) return;
+            anyOn = true;
+            comp.autoPump = false;
+        });
+        if (!anyOn) return true;
         wasOn = true;
-        comp.autoPump = false;
         return true;
     }
 
@@ -98,9 +159,11 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
     {
         if (!wasOn || wearer == null) return;
         Apparel pump = GetWornGenitalPump(wearer);
-        Comp_PortableGenitalPumpBase comp = pump?.TryGetComp<Comp_PortableGenitalPumpBase>();
-        if (comp == null || comp.autoPump) return;
-        comp.autoPump = true;
+        ForEachGenitalPump(pump, comp =>
+        {
+            if (comp != null && !comp.autoPump)
+                comp.autoPump = true;
+        });
     }
 
     public override void PostExposeData()
@@ -374,6 +437,11 @@ public static class Patch_SexUtility_SatisfyPersonal_DrainGenitalPumpReservoir
     {
         if (props?.pawn == null || props.orgasms <= 0) return;
         Apparel pump = Comp_PortableGenitalPumpBase.GetWornGenitalPump(props.pawn);
-        pump?.TryGetComp<Comp_PortableGenitalPumpBase>()?.NotifyOrgasm(props.orgasms);
+        if (pump == null) return;
+        pump.TryGetComp<Comp_PortableVaginaPump>()?.NotifyOrgasm(props.orgasms);
+        pump.TryGetComp<Comp_PortableCumPump>()?.NotifyOrgasm(props.orgasms);
+        if (pump.TryGetComp<Comp_PortableVaginaPump>() == null
+            && pump.TryGetComp<Comp_PortableCumPump>() == null)
+            pump.TryGetComp<Comp_PortableGenitalPumpBase>()?.NotifyOrgasm(props.orgasms);
     }
 }

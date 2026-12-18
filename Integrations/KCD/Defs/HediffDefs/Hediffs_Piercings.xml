@@ -24,8 +24,6 @@
     <description>A simple piercing through the soft tissue of the earlobe.</description>
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Lobe</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.04</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.01</painOffset></li>
@@ -45,8 +43,6 @@
     <labelNoun>a botched earlobe piercing</labelNoun>
     <description>An earlobe torn on the way in and left to heal lumpy and split.</description>
     <tags><li>KCD_Piercing_Lobe</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.08</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.04</painOffset></li>
@@ -68,8 +64,6 @@
     <description>A piercing through the upper curve of the ear.</description>
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Helix</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.07</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.04</painOffset></li>
@@ -89,8 +83,6 @@
     <labelNoun>a botched helix piercing</labelNoun>
     <description>A cartilage piercing gone wrong, healed around a hard knot of scar.</description>
     <tags><li>KCD_Piercing_Helix</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.11</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.07</painOffset></li>
@@ -112,8 +104,6 @@
     <description>A piercing set through the shell of the ear.</description>
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Conch</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.08</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.05</painOffset></li>
@@ -133,8 +123,6 @@
     <labelNoun>a botched conch piercing</labelNoun>
     <description>A hole punched wrong through the thick of the ear, permanently sore.</description>
     <tags><li>KCD_Piercing_Conch</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.12</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.08</painOffset></li>
@@ -156,8 +144,6 @@
     <description>A tiny piercing in the nub of cartilage before the ear canal.</description>
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Tragus</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.07</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.04</painOffset></li>
@@ -177,8 +163,6 @@
     <labelNoun>a botched tragus piercing</labelNoun>
     <description>A crushed tragus that never healed square and aches on the jaw.</description>
     <tags><li>KCD_Piercing_Tragus</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.11</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.07</painOffset></li>
@@ -200,8 +184,6 @@
     <description>A piercing through the innermost fold of the ear. Some swear it eases headaches.</description>
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Daith</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.08</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.05</painOffset></li>
@@ -222,8 +204,6 @@
     <labelNoun>a botched daith piercing</labelNoun>
     <description>A daith set too deep and crooked; whatever it was meant to help, it hurts.</description>
     <tags><li>KCD_Piercing_Daith</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.12</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.08</painOffset></li>
@@ -242,8 +222,6 @@
     <description>A piercing through the upper inner ridge of the ear.</description>
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Rook</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.08</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.05</painOffset></li>
@@ -263,8 +241,6 @@
     <labelNoun>a botched rook piercing</labelNoun>
     <description>A rook forced through a fold too thin to hold it, half grown out and crooked.</description>
     <tags><li>KCD_Piercing_Rook</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.12</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.08</painOffset></li>
@@ -288,8 +264,6 @@
     <description>A small piercing set in each nostril.</description>
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Nostril</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.05</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.02</painOffset></li>
@@ -309,8 +283,6 @@
     <labelNoun>a pair of botched nostril piercings</labelNoun>
     <description>Nostril piercings healed crooked, weeping and off-line from each other.</description>
     <tags><li>KCD_Piercing_Nostril</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.09</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.06</painOffset></li>
@@ -332,8 +304,6 @@
     <description>A mean puncture through the sweet spot of the septum.</description>
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Septum</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.10</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.03</painOffset></li>
@@ -353,8 +323,6 @@
     <labelNoun>a botched septum piercing</labelNoun>
     <description>A septum punched through cartilage instead of the sweet spot, crooked and aching.</description>
     <tags><li>KCD_Piercing_Septum</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.14</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.06</painOffset></li>
@@ -378,8 +346,6 @@
     <description>A piercing through the center of the lower lip.</description>
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Labret</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.07</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.02</painOffset></li>
@@ -402,8 +368,6 @@
     <labelNoun>a botched labret piercing</labelNoun>
     <description>A labret set too deep, wearing a raw patch on the gum and slurring the speech.</description>
     <tags><li>KCD_Piercing_Labret</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.11</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.06</painOffset></li>
@@ -428,8 +392,6 @@
     <description>A single jewel set in the dip above the upper lip.</description>
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Philtrum</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.07</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.02</painOffset></li>
@@ -452,8 +414,6 @@
     <labelNoun>a botched philtrum piercing</labelNoun>
     <description>A philtrum healed crooked, dead center of the face.</description>
     <tags><li>KCD_Piercing_Philtrum</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.11</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.06</painOffset></li>
@@ -478,8 +438,6 @@
     <description>A matched pair of piercings, one at each side of the lower lip. Look like fangs at a glance.</description>
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_SnakeBites</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.09</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.03</painOffset></li>
@@ -502,8 +460,6 @@
     <labelNoun>a botched set of snake bites</labelNoun>
     <description>A pair of lip piercings healed uneven, one high and one low, slurring the speech.</description>
     <tags><li>KCD_Piercing_SnakeBites</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.13</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.07</painOffset></li>
@@ -530,8 +486,6 @@
     <description>A large piercing anchored through the tongue. It gives their speech a faint lisp, which some people find worth the trade.</description>
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Tongue</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.12</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.04</painOffset></li>
@@ -555,8 +509,6 @@
     <labelNoun>a botched tongue piercing</labelNoun>
     <description>Punched through the wrong part of the tongue, and something in there did not knit back together. They slur now.</description>
     <tags><li>KCD_Piercing_Tongue</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.16</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.08</painOffset></li>
@@ -583,8 +535,6 @@
     <description>An eye-catching piercing through the navel. Only visible when they want it to be.</description>
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Navel</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.06</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.03</painOffset></li>
@@ -602,8 +552,6 @@
     <labelNoun>a botched navel piercing</labelNoun>
     <description>The body rejected it. The skin around it is angry and puckered, and it aches when they bend.</description>
     <tags><li>KCD_Piercing_Navel</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.10</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.07</painOffset></li>
@@ -632,8 +580,6 @@
         <implantEquivalent>1</implantEquivalent>
       </li>
     </modExtensions>
-    <comps>
-</comps>
     <stages>
       <li>
         <label>fresh</label>
@@ -671,8 +617,6 @@
     <labelNoun>a botched corset piercing</labelNoun>
     <description>The body did exactly what bodies do to surface piercings: it began pushing them out. Half the rings sit in thin, angry, tented skin, and the whole ladder is crooked.</description>
     <tags><li>KCD_Piercing_Corset</li></tags>
-    <comps>
-</comps>
     <stages>
       <li>
         <label>fresh</label>
@@ -712,8 +656,6 @@
     <description>A pair of eye-catching piercings, visible through light shirts. Sore for a long while, and permanently more sensitive afterward.</description>
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Nipple</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.12</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.06</painOffset></li>
@@ -734,8 +676,6 @@
     <labelNoun>botched nipple piercings</labelNoun>
     <description>Badly placed and badly healed. What should have been pleasure is a dull, constant soreness.</description>
     <tags><li>KCD_Piercing_Nipple</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.16</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.10</painOffset></li>
@@ -764,8 +704,6 @@
     <description>A piercing through the head of the penis, entering below and passing out through the urethra. Slow to heal, and it shifts with every movement once it has.</description>
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_PA</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.15</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.04</painOffset></li>
@@ -787,8 +725,6 @@
     <labelNoun>a botched prince albert</labelNoun>
     <description>Placed wrong at the urethral opening, and the damage never healed. Every step and every trip to relieve oneself is a fresh reminder.</description>
     <tags><li>KCD_Piercing_PA</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.21</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.09</painOffset></li>
@@ -814,8 +750,6 @@
     <description>A small piercing through the hood of skin above the clitoris. Weeks to settle, and it sits in constant, deliberate contact once it does.</description>
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_VCH</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.10</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.03</painOffset></li>
@@ -836,8 +770,6 @@
     <labelNoun>a botched hood piercing</labelNoun>
     <description>Driven through the clitoral nerve rather than beside it. The most sensitive place on the body is now the most numb.</description>
     <tags><li>KCD_Piercing_VCH</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.16</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.08</painOffset></li>
@@ -862,8 +794,6 @@
     <description>A piercing through the urethra. The counterpart to a prince albert, and every bit as slow to forgive a mistake.</description>
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Albertina</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.15</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.05</painOffset></li>
@@ -884,8 +814,6 @@
     <labelNoun>a botched princess albertina</labelNoun>
     <description>Placed through tissue that does not tolerate being placed through. It burns, and it has not stopped burning.</description>
     <tags><li>KCD_Piercing_Albertina</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.21</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.10</painOffset></li>
@@ -910,8 +838,6 @@
     <description>A piercing through the loose skin on the underside of the shaft. A surface piercing, and by the standards of this list, a mild one.</description>
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Frenum</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.09</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.03</painOffset></li>
@@ -933,8 +859,6 @@
     <labelNoun>a botched frenum piercing</labelNoun>
     <description>Set too shallow, and the body is slowly pushing it back out through the skin. It catches on everything.</description>
     <tags><li>KCD_Piercing_Frenum</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.14</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.07</painOffset></li>
@@ -959,8 +883,6 @@
     <description>A piercing through the perineum. An obscure bundle of nerves makes this fun to press on, especially for boys.</description>
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_Guiche</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.13</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.05</painOffset></li>
@@ -980,8 +902,6 @@
     <labelNoun>a botched guiche piercing</labelNoun>
     <description>In the worst possible place to heal badly. Every chair is an enemy.</description>
     <tags><li>KCD_Piercing_Guiche</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.18</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.09</painOffset></li>
@@ -1011,8 +931,6 @@
         <implantEquivalent>1</implantEquivalent>
       </li>
     </modExtensions>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.20</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.06</painOffset></li>
@@ -1033,8 +951,6 @@
     <labelNoun>a botched clitoral glans piercing</labelNoun>
     <description>The nerve bundle was severed. What was the most sensitive place on the body is now the deadest, and no surgery will bring it back.</description>
     <tags><li>KCD_Piercing_ClitGlans</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.26</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.11</painOffset></li>
@@ -1067,8 +983,6 @@
         <implantEquivalent>1</implantEquivalent>
       </li>
     </modExtensions>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.17</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.07</painOffset></li>
@@ -1090,8 +1004,6 @@
     <labelNoun>a botched prostate piercing</labelNoun>
     <description>Set wrong, and deep enough that setting it wrong matters. It presses on something it should not, constantly.</description>
     <tags><li>KCD_Piercing_Prostate</li></tags>
-    <comps>
-</comps>
     <stages>
       <li><label>fresh</label><painOffset>0.23</painOffset></li>
       <li><label>healing badly</label><minSeverity>0.35</minSeverity><painOffset>0.12</painOffset></li>

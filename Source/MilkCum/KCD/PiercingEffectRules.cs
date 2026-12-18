@@ -227,22 +227,34 @@ namespace KCDsPiercings
             stage.capMods = kept.Count > 0 ? kept : null;
         }
 
+        static readonly Func<HediffStage, HediffStage> ShallowCloneStage = CreateShallowCloneStage();
+        static readonly List<float> NipplePenaltyScratch = new();
+        static readonly Dictionary<int, int> ChainMaxEndScratch = new();
+
+        static Func<HediffStage, HediffStage> CreateShallowCloneStage()
+        {
+            var method = typeof(object).GetMethod("MemberwiseClone",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            var source = System.Linq.Expressions.Expression.Parameter(typeof(HediffStage), "source");
+            var body = System.Linq.Expressions.Expression.Convert(
+                System.Linq.Expressions.Expression.Call(source, method), typeof(HediffStage));
+            return System.Linq.Expressions.Expression.Lambda<Func<HediffStage, HediffStage>>(body, source).Compile();
+        }
+
         public static HediffStage CloneStage(HediffStage source)
         {
-            var stage = new HediffStage();
-            foreach (var field in typeof(HediffStage).GetFields(System.Reflection.BindingFlags.Public
-                         | System.Reflection.BindingFlags.Instance))
-                field.SetValue(stage, field.GetValue(source));
+            if (source == null) return null;
+            HediffStage stage = ShallowCloneStage(source);
             if (source.statOffsets != null)
             {
-                stage.statOffsets = new List<StatModifier>();
+                stage.statOffsets = new List<StatModifier>(source.statOffsets.Count);
                 foreach (StatModifier m in source.statOffsets)
                     stage.statOffsets.Add(new StatModifier { stat = m.stat, value = m.value });
             }
 
             if (source.capMods != null)
             {
-                stage.capMods = new List<PawnCapacityModifier>();
+                stage.capMods = new List<PawnCapacityModifier>(source.capMods.Count);
                 foreach (PawnCapacityModifier m in source.capMods)
                     stage.capMods.Add(new PawnCapacityModifier
                         { capacity = m.capacity, offset = m.offset, setMax = m.setMax });
@@ -270,22 +282,22 @@ namespace KCDsPiercings
         public static float NippleJewelryWorkPenalty(Pawn pawn)
         {
             if (pawn?.health?.hediffSet?.hediffs == null) return 0f;
-            var stim = new List<float>();
+            NipplePenaltyScratch.Clear();
             foreach (Hediff h in pawn.health.hediffSet.hediffs)
             {
                 if (h is not Hediff_Piercing p || !p.HasJewelry || !IsHealedForJewelryEffects(p)) continue;
                 if (SiteKind(p.def) != PiercingSiteKind.Nipple) continue;
                 if (PiercingJewelryHelper.IsChainJewelry(p.jewelryDef)) continue;
-                stim.Add(NippleWorkPenaltyPerHole * HoleEffectMultiplier(p));
+                NipplePenaltyScratch.Add(NippleWorkPenaltyPerHole * HoleEffectMultiplier(p));
             }
 
-            if (stim.Count == 0) return 0f;
-            stim.Sort((a, b) => Mathf.Abs(b).CompareTo(Mathf.Abs(a)));
+            if (NipplePenaltyScratch.Count == 0) return 0f;
+            NipplePenaltyScratch.Sort((a, b) => Mathf.Abs(b).CompareTo(Mathf.Abs(a)));
             float sum = 0f;
             float scale = 1f;
-            for (int i = 0; i < stim.Count; i++)
+            for (int i = 0; i < NipplePenaltyScratch.Count; i++)
             {
-                sum += stim[i] * scale;
+                sum += NipplePenaltyScratch[i] * scale;
                 scale *= DiminishPerHole;
             }
 
@@ -296,22 +308,19 @@ namespace KCDsPiercings
             ref float workTotal, ref float moveTotal)
         {
             if (pawn?.health?.hediffSet?.hediffs == null) return;
-            var seen = new HashSet<int>();
+            ChainMaxEndScratch.Clear();
             foreach (Hediff h in pawn.health.hediffSet.hediffs)
             {
                 if (h is not Hediff_Piercing p || !p.HasJewelry || p.ChainGroupId == 0) continue;
                 if (!PiercingJewelryHelper.IsChainJewelry(p.jewelryDef)) continue;
-                if (!seen.Add(p.ChainGroupId)) continue;
+                int end = Mathf.Max(0, p.ChainRouteStartIndex) + EffectiveStimHoles(p);
+                if (!ChainMaxEndScratch.TryGetValue(p.ChainGroupId, out int cur) || end > cur)
+                    ChainMaxEndScratch[p.ChainGroupId] = end;
+            }
 
-                int maxEnd = 0;
-                foreach (Hediff h2 in pawn.health.hediffSet.hediffs)
-                {
-                    if (h2 is not Hediff_Piercing p2 || p2.ChainGroupId != p.ChainGroupId) continue;
-                    int end = Mathf.Max(0, p2.ChainRouteStartIndex) + EffectiveStimHoles(p2);
-                    if (end > maxEnd) maxEnd = end;
-                }
-
-                for (int i = 0; i < maxEnd; i++)
+            foreach (KeyValuePair<int, int> kv in ChainMaxEndScratch)
+            {
+                for (int i = 0; i < kv.Value; i++)
                 {
                     float w = Mathf.Pow(DiminishPerHole, i);
                     if (workPerHole != 0f) workTotal += workPerHole * w;

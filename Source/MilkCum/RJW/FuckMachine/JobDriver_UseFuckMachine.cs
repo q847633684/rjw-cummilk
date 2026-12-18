@@ -98,10 +98,12 @@ public class JobDriver_UseFuckMachine : JobDriver
             SexUtility.DrawNude(pawn);
             fm.currentRideInfo = "";
             fm.lastRideInfo = "";
+            fm.SetVisualUser(pawn);
         };
         riding.tickAction = () => TickSession(fm, props);
         riding.AddFinishAction(() =>
         {
+            fm.ClearVisualUser(pawn);
             pawn.GetCompRJW()?.drawNude = false;
             pawn.Drawer?.renderer?.renderTree?.SetDirty();
             GlobalTextureAtlasManager.TryMarkPawnFrameSetDirty(pawn);
@@ -138,6 +140,7 @@ public class JobDriver_UseFuckMachine : JobDriver
 
     void TickSession(Building_FuckMachine fm, FuckMachineProps props)
     {
+        fm.SetVisualUser(pawn);
         ticksElapsed++;
 
         if (pawn.IsHashIntervalTick(ticksBetweenHearts))

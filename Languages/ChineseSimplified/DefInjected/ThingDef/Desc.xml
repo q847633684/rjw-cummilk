@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-    <MilkCum_MilkingPump.description>挤奶用的手动泵，可以少量提高挤奶速度和收获产物的概率</MilkCum_MilkingPump.description>
-    <MilkCum_MilkingElectric.description>挤奶用的电动泵，通电时可以提高挤奶速度，并且必定能收获产物。非人类也能够使用</MilkCum_MilkingElectric.description>
+    <MilkCum_MilkingPump.description>给人用的手动挤奶泵。奶落在泵旁，不进奶管。</MilkCum_MilkingPump.description>
+    <MilkCum_MilkingElectric.description>给人用的电动挤奶泵。通电时提高挤奶速度。奶落在泵旁，不进奶管。</MilkCum_MilkingElectric.description>
     <MilkCum_Prolactin.description>提升泌乳严重度，并增加回乳储备（回乳储备受耐受折扣）。规律排空会维持泌乳。本身不会给予永久泌乳。作为化学品仍会叠加耐受/成瘾。</MilkCum_Prolactin.description>
     <MilkCum_Lucilactin.description>催乳素基础药效的 4 倍。高剂量、更长回乳储备，且不受耐受折扣。直接成瘾，需定期服用以维持需求。</MilkCum_Lucilactin.description>
 </LanguageData>

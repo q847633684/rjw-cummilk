@@ -89,65 +89,6 @@
                 <pipeNet>MilkCum_MilkNet</pipeNet>
                 <thing>Milk</thing>
             </li>
-            <li Class="PipeSystem.CompProperties_Resource">
-                <pipeNet>MilkCum_HumanMilkNet</pipeNet>
-            </li>
-        </comps>
-        <designationCategory>MilkCum_PipeNetworks</designationCategory>
-    </ThingDef>
-    <ThingDef ParentName="MilkCum_MilkTapBase">
-        <defName>MilkCum_HumanMilkTap</defName>
-        <label>human milk tap</label>
-        <description>A tap for pouring human milk from the connected tanks.</description>
-        <graphicData>
-            <texPath>Things/Building/Storage/MilkTap</texPath>
-            <graphicClass>Graphic_Single</graphicClass>
-            <damageData>
-                <cornerTL>Damage/Corner</cornerTL>
-                <cornerTR>Damage/Corner</cornerTR>
-            </damageData>
-            <drawRotated>false</drawRotated>
-            <allowFlip>false</allowFlip>
-            <attachments>
-                <li>
-                    <texPath>Things/Item/Ingestible/HumanMilk/HumanMilk.tex</texPath>
-                    <graphicClass>Graphic_Single</graphicClass>
-                    <drawSize>(0.3,0.3)</drawSize>
-                    <drawOffset>(0,0.01,-0.32)</drawOffset>
-                    <shaderType>EdgeDetect</shaderType>
-                    <shaderParameters>
-                        <_Color>(0.42,0.33,0.2,1)</_Color>
-                    </shaderParameters>
-                </li>
-            </attachments>
-        </graphicData>
-        <building>
-            <fixedStorageSettings>
-                <filter>
-                    <disallowNotEverStorable>true</disallowNotEverStorable>
-                    <thingDefs>
-                        <li>MilkCum_HumanMilk</li>
-                    </thingDefs>
-                </filter>
-            </fixedStorageSettings>
-            <defaultStorageSettings>
-                <priority>Important</priority>
-                <filter>
-                    <disallowNotEverStorable>true</disallowNotEverStorable>
-                    <thingDefs>
-                        <li>MilkCum_HumanMilk</li>
-                    </thingDefs>
-                </filter>
-            </defaultStorageSettings>
-        </building>
-        <comps>
-            <li Class="PipeSystem.CompProperties_ConvertResourceToThing">
-                <pipeNet>MilkCum_HumanMilkNet</pipeNet>
-                <thing>MilkCum_HumanMilk</thing>
-            </li>
-            <li Class="PipeSystem.CompProperties_Resource">
-                <pipeNet>MilkCum_MilkNet</pipeNet>
-            </li>
         </comps>
         <designationCategory>MilkCum_PipeNetworks</designationCategory>
     </ThingDef>

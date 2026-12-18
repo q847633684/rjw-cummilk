@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using System.Reflection;
 using HarmonyLib;
 using MilkCum.Milk.Comps;
@@ -27,9 +28,8 @@ public static class OnaholeCompat
     static Func<object, Hediff> _milkingParentGetter;
     static Func<object, object> _milkingPropsGetter;
     static Func<object, object> _milkingBedGetter;
-    static FieldInfo _milkingMilkPerTickField;
+    static Func<object, List<float>> _milkingMilkPerTickGetter;
     static ThingDef _cumpilationPlugDef;
-    static readonly object[] _bedPumpMilkArgs = new object[2];
     static readonly Dictionary<int, PumpPauseState> PauseByPawnId = new();
     static readonly List<string> OnaholeModPackageIds = new() { "rjw.onahole", "rim.job.world.onahole" };
     static bool? _installed;
@@ -87,17 +87,19 @@ public static class OnaholeCompat
                 var hediffParentField = AccessTools.Field(typeof(HediffComp), "parent");
                 var milkingPropsProperty = AccessTools.Property(hediffMilking, "Props");
                 var propsType = milkingPropsProperty?.PropertyType;
-                _milkingMilkPerTickField = propsType != null
+                FieldInfo milkPerTickField = propsType != null
                     ? AccessTools.Field(propsType, "milkPerTick")
                     : null;
                 var compBase = hediffMilking.BaseType ?? hediffMilking;
                 milkingBedProperty = AccessTools.Property(compBase, "Bed");
                 if (hediffParentField != null)
-                    _milkingParentGetter = comp => (Hediff)hediffParentField.GetValue(comp);
+                    _milkingParentGetter = CompileFieldGetter<Hediff>(hediffParentField);
                 if (milkingPropsProperty != null)
-                    _milkingPropsGetter = comp => milkingPropsProperty.GetValue(comp);
+                    _milkingPropsGetter = CompilePropertyGetter(milkingPropsProperty);
                 if (milkingBedProperty != null)
-                    _milkingBedGetter = comp => milkingBedProperty.GetValue(comp);
+                    _milkingBedGetter = CompilePropertyGetter(milkingBedProperty);
+                if (milkPerTickField != null)
+                    _milkingMilkPerTickGetter = CompileFieldGetter<List<float>>(milkPerTickField);
                 harmony.Patch(_milkingDoEffects,
                     prefix: new HarmonyMethod(typeof(OnaholeCompat), nameof(MilkingMachine_DoEffects_Prefix)));
             }
@@ -107,14 +109,7 @@ public static class OnaholeCompat
                 ? AccessTools.Method(bedTypeForPump, "PumpMilk", new[] { typeof(float), typeof(ThingDef) })
                 : null;
             if (bedPumpMilk != null)
-            {
-                _bedPumpMilkDel = (bed, drained, milkDef) =>
-                {
-                    _bedPumpMilkArgs[0] = drained;
-                    _bedPumpMilkArgs[1] = milkDef;
-                    bedPumpMilk.Invoke(bed, _bedPumpMilkArgs);
-                };
-            }
+                _bedPumpMilkDel = CompilePumpMilk(bedPumpMilk);
 
             var isOnahole = AccessTools.Method("RJW_Onahole.Extensions.OnaholeExt:IsOnahole", new[] { typeof(Pawn) });
             if (isOnahole != null && isOnahole.IsStatic)
@@ -128,6 +123,33 @@ public static class OnaholeCompat
         {
             Log.Warning($"[MilkCum] Onahole compat skipped: {ex.Message}");
         }
+    }
+
+    static Func<object, T> CompileFieldGetter<T>(FieldInfo field)
+    {
+        var obj = Expression.Parameter(typeof(object), "o");
+        Expression access = Expression.Field(Expression.Convert(obj, field.DeclaringType), field);
+        if (access.Type != typeof(T))
+            access = Expression.Convert(access, typeof(T));
+        return Expression.Lambda<Func<object, T>>(access, obj).Compile();
+    }
+
+    static Func<object, object> CompilePropertyGetter(PropertyInfo property)
+    {
+        var obj = Expression.Parameter(typeof(object), "o");
+        Expression access = Expression.Property(Expression.Convert(obj, property.DeclaringType), property);
+        if (access.Type != typeof(object))
+            access = Expression.Convert(access, typeof(object));
+        return Expression.Lambda<Func<object, object>>(access, obj).Compile();
+    }
+
+    static Action<object, float, ThingDef> CompilePumpMilk(MethodInfo method)
+    {
+        var bed = Expression.Parameter(typeof(object), "bed");
+        var drained = Expression.Parameter(typeof(float), "drained");
+        var milkDef = Expression.Parameter(typeof(ThingDef), "milkDef");
+        var call = Expression.Call(Expression.Convert(bed, method.DeclaringType), method, drained, milkDef);
+        return Expression.Lambda<Action<object, float, ThingDef>>(call, bed, drained, milkDef).Compile();
     }
 
     // Harmony passes Bed + Pawn from Building_OnaholeBed.Notify_PawnBind — keep signature compatible via object pawn param.
@@ -208,9 +230,7 @@ public static class OnaholeCompat
         if (eq == null || !pawn.IsLactating()) return true;
 
         var props = _milkingPropsGetter?.Invoke(__instance);
-        var milkPerTick = props != null
-            ? _milkingMilkPerTickField?.GetValue(props) as System.Collections.Generic.List<float>
-            : null;
+        var milkPerTick = props != null ? _milkingMilkPerTickGetter?.Invoke(props) : null;
         if (milkPerTick == null || parent == null || parent.CurStageIndex < 0 || parent.CurStageIndex >= milkPerTick.Count)
             return false;
 

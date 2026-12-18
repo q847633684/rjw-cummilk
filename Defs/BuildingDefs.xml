@@ -44,6 +44,7 @@
     <ThingDef ParentName="MilkCum_MilkingMachine">
         <defName>MilkCum_MilkingPump</defName>
         <label>milking pump</label>
+        <description>A hand milking pump for humanlikes. Milk drops beside the pump and does not enter pipes.</description>
         <graphicData>
             <texPath>Things/Building/Production/MilkingPump</texPath>
             <graphicClass>Graphic_Single</graphicClass>
@@ -65,6 +66,9 @@
     <ThingDef ParentName="MilkCum_MilkingMachine">
         <defName>MilkCum_MilkingElectric</defName>
         <label>Electric milking pump</label>
+        <description>A powered milking pump for humanlikes. Milk drops beside the pump and does not enter pipes.</description>
+        <drawerType>MapMeshAndRealTime</drawerType>
+        <tickerType>Normal</tickerType>
         <graphicData>
             <texPath>Things/Building/Production/MilkingPumpElectric</texPath>
             <graphicClass>Graphic_Single</graphicClass>
@@ -86,6 +90,53 @@
         </comps>
         <costList>
             <Steel>20</Steel>
+            <ComponentIndustrial>1</ComponentIndustrial>
+        </costList>
+        <researchPrerequisites>
+            <li>MilkCum_Research_MilkingStation</li>
+        </researchPrerequisites>
+    </ThingDef>
+
+    <ThingDef ParentName="MilkCum_MilkingMachine">
+        <defName>MilkCum_AnimalMilkingStation</defName>
+        <label>animal milking station</label>
+        <description>Bring milkable animals here to milk them. Animal milk enters a connected milk pipe network, or drops beside the station if the pipe is missing or full.</description>
+        <drawerType>MapMeshAndRealTime</drawerType>
+        <graphicData>
+            <texPath>Things/Building/Production/AnimalMilkingStation</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <drawSize>(2,2)</drawSize>
+        </graphicData>
+        <size>(2,2)</size>
+        <statBases>
+            <WorkToBuild>120</WorkToBuild>
+            <AnimalGatherYield>0.5</AnimalGatherYield>
+            <AnimalGatherSpeed>0.5</AnimalGatherSpeed>
+        </statBases>
+        <building>
+            <fixedStorageSettings>
+                <filter>
+                    <disallowNotEverStorable>true</disallowNotEverStorable>
+                    <thingDefs>
+                        <li>Milk</li>
+                    </thingDefs>
+                </filter>
+            </fixedStorageSettings>
+            <defaultStorageSettings>
+                <priority>Unstored</priority>
+                <filter>
+                    <disallowNotEverStorable>true</disallowNotEverStorable>
+                    <thingDefs>
+                        <li>Milk</li>
+                    </thingDefs>
+                </filter>
+            </defaultStorageSettings>
+        </building>
+        <comps>
+            <li Class="MilkCum.Milk.Comps.CompProperties_AnimalMilkingVisual" />
+        </comps>
+        <costList>
+            <Steel>35</Steel>
             <ComponentIndustrial>1</ComponentIndustrial>
         </costList>
         <researchPrerequisites>

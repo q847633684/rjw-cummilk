@@ -12,6 +12,7 @@
 				<volume>(0.45, 0.5, 0.45)</volume>
 			</shadowData>
 		</graphicData>
+		<drawerType>MapMeshAndRealTime</drawerType>
 		<tickerType>Rare</tickerType>
 		<altitudeLayer>Building</altitudeLayer>
 		<passability>PassThroughOnly</passability>

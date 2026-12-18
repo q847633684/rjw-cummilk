@@ -5,10 +5,9 @@
        Do not invert this. A hediff is removed when its severity reaches 0.
        A design that healed by decaying severity would delete itself.
 
-       No <comps> here on purpose.
-       Def inheritance APPENDS child list items to the parent's.
-       A severityPerDay declared here plus one declared on a child would give the hediff two healing comps.
-       Each hediff below declares its own, and the rate is how long that site takes to heal. -->
+       PiercingChannel lives here so every clean and botched site inherits it.
+       Child defs must not declare an empty <comps> node: whitespace inside that node can wipe
+       the inherited list and drop the channel comp. -->
   <HediffDef Name="KCD_BodyModBase" Abstract="True">
     <!-- Hediff_Piercing is HediffWithComps that also remembers the jewelry the surgery put in,
          which is what lets one def cover every material and quality instead of one def per combination.

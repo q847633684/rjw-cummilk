@@ -1,6 +1,5 @@
 using MilkCum.Core;
 using MilkCum.Milk.Helpers;
-using MilkCum.Milk.Jobs;
 using MilkCum.RJW;
 using RimWorld;
 using UnityEngine;
@@ -38,7 +37,7 @@ public class Comp_MilkingElectricVisual : ThingComp
 
         MilkingElectricVisualHelper.DrawTankGauge(bench, root + new Vector3(-0.18f, 0f, 0.14f), altitude);
 
-        Pawn user = _cachedUser;
+        Pawn user = bench.MilkingVisualUser ?? _cachedUser;
         if (user == null || !user.Spawned || user.Dead || !user.IsAdult() || !user.RaceProps.Humanlike) return;
         if (!bench.VisualSessionMatches(user)) return;
 
@@ -65,10 +64,8 @@ public class Comp_MilkingElectricVisual : ThingComp
         Vector3 cupR = chestHub + lateral * 0.09f;
 
         float cupFill = bench.MilkingVisualProgress01;
-        Vector3 hoseStartL = LatexPortVisualHelper.ResolveHoseStart(user, LatexPortVisualHelper.PortKind.Chest, cupL, altitude);
-        Vector3 hoseStartR = LatexPortVisualHelper.ResolveHoseStart(user, LatexPortVisualHelper.PortKind.Chest, cupR, altitude);
-        MilkCumMapVisualHelper.DrawHose(hoseStartL, hookL, altitude, wiggle);
-        MilkCumMapVisualHelper.DrawHose(hoseStartR, hookR, altitude, wiggle + 1.7f);
+        MilkCumMapVisualHelper.DrawHose(cupL, hookL, altitude, wiggle);
+        MilkCumMapVisualHelper.DrawHose(cupR, hookR, altitude, wiggle + 1.7f);
         FuckMachineVisualHelper.DrawFillBar(cupL + new Vector3(0f, 0f, 0.05f), cupFill, altitude);
         FuckMachineVisualHelper.DrawFillBar(cupR + new Vector3(0f, 0f, 0.05f), cupFill, altitude);
 
@@ -78,8 +75,7 @@ public class Comp_MilkingElectricVisual : ThingComp
         {
             Vector3 hook = root + new Vector3(0.12f, 0f, -0.1f);
             Vector3 cup = userPos + new Vector3(-0.1f, 0f, 0.12f);
-            Vector3 hoseStart = LatexPortVisualHelper.ResolveHoseStart(user, LatexPortVisualHelper.PortKind.Chest, cup, altitude);
-            MilkCumMapVisualHelper.DrawHose(hoseStart, hook, altitude, wiggle + 0.9f);
+            MilkCumMapVisualHelper.DrawHose(cup, hook, altitude, wiggle + 0.9f);
             FuckMachineVisualHelper.DrawFillBar(cup + new Vector3(0f, 0f, 0.06f), pumpComp.MaxSideStoredUnits(), altitude);
         }
     }
@@ -94,26 +90,13 @@ public class Comp_MilkingElectricVisual : ThingComp
             return;
         }
 
-        _cachedUser = GetActiveUser(bench);
+        _cachedUser = bench.MilkingVisualUser;
+        if (_cachedUser != null && (!_cachedUser.Spawned || _cachedUser.Dead || !bench.VisualSessionMatches(_cachedUser)))
+            _cachedUser = null;
         if (!parent.IsHashIntervalTick(105)) return;
         Pawn user = _cachedUser;
         if (user == null || !user.IsAdult()) return;
         BodyFluidVisualHelper.PulseActivityRemindExisting(user);
-    }
-
-    static Pawn GetActiveUser(Building_Milking bench)
-    {
-        Map map = bench.Map;
-        if (map == null) return null;
-        foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
-        {
-            if (!pawn.Spawned || pawn.Dead || pawn.Map != map) continue;
-            if (pawn.Position != bench.Position) continue;
-            if (pawn.jobs?.curDriver is not JobDriver_MilkCumMilk driver) continue;
-            if (driver.MilkBuilding != bench) continue;
-            return pawn;
-        }
-        return null;
     }
 }
 

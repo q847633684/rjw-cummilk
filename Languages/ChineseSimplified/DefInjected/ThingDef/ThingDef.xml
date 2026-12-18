@@ -23,8 +23,8 @@
   <MilkCum_UndergroundMilkPipe.description>用于输送奶的隐蔽钢管。</MilkCum_UndergroundMilkPipe.description>
   <MilkCum_MilkTap.label>奶龙头</MilkCum_MilkTap.label>
   <MilkCum_MilkTap.description>从连接的储罐倒出奶的龙头。</MilkCum_MilkTap.description>
-  <MilkCum_HumanMilkTap.label>人奶龙头</MilkCum_HumanMilkTap.label>
-  <MilkCum_HumanMilkTap.description>从连接的储罐倒出人奶的龙头。</MilkCum_HumanMilkTap.description>
+  <MilkCum_AnimalMilkingStation.label>动物挤奶站</MilkCum_AnimalMilkingStation.label>
+  <MilkCum_AnimalMilkingStation.description>把可挤奶的动物带到站旁挤奶。动物奶优先进入相连的奶管，没接管或罐满时落在站旁。</MilkCum_AnimalMilkingStation.description>
   <MilkCum_MilkContainer.label>奶罐</MilkCum_MilkContainer.label>
   <MilkCum_MilkContainer.description>储存奶的大型储罐。</MilkCum_MilkContainer.description>
   <MilkCum_MilkValve.label>奶阀</MilkCum_MilkValve.label>

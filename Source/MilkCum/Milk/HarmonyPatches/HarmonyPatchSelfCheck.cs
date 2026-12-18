@@ -128,6 +128,15 @@ public static class HarmonyPatchSelfCheck
                 AccessTools.PropertyGetter(typeof(HediffComp_SexPart), "CompTipStringExtra")
                     ?? AccessTools.Method(typeof(HediffComp_SexPart), "get_CompTipStringExtra"),
                 "HediffComp_SexPart.CompTipStringExtra");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(HealthCardUtility), nameof(HealthCardUtility.CreateSurgeryBill)),
+                "HealthCardUtility.CreateSurgeryBill");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(HealthCardUtility), "GenerateSurgeryOption"),
+                "HealthCardUtility.GenerateSurgeryOption");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(ApparelGraphicRecordGetter), nameof(ApparelGraphicRecordGetter.TryGetGraphicApparel)),
+                "ApparelGraphicRecordGetter.TryGetGraphicApparel");
 
             if (ModsConfig.BiotechActive)
             {

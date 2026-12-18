@@ -218,7 +218,7 @@
         </stages>
     </HediffDef>
 
-    <!-- 满池时身体影响：操作略降。脚步变沉见撑大 0.88 档 StatPart（BreastFullWalkHelper），不与乳胶/塞子×胀叠乘。按舒适满 0.95/0.9 线挂摘。 -->
+    <!-- 满池时身体影响：操作略降。脚步变沉见撑大 0.88 档 StatPart（BreastFullWalkHelper），不与塞子×胀叠乘。按舒适满 0.95/0.9 线挂摘。 -->
     <HediffDef>
         <defName>MilkCum_BreastsEngorged</defName>
         <hediffClass>MilkCum.Milk.Comps.Hediff_MilkCumBreastsEngorged</hediffClass>

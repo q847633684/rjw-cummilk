@@ -43,12 +43,6 @@
                         <designationCategory>VCHE_PipeNetworks</designationCategory>
                     </value>
                 </li>
-                <li Class="PatchOperationReplace">
-                    <xpath>Defs/ThingDef[defName="MilkCum_HumanMilkTap"]/designationCategory</xpath>
-                    <value>
-                        <designationCategory>VCHE_PipeNetworks</designationCategory>
-                    </value>
-                </li>
                 <!-- 勿删除 MilkCum_PipeNetworks：与 VCHE 合并后若 Remove，KeyPrefs 会刷「找不到 DesignationCategoryDef」 -->
                 <li Class="PatchOperationReplace">
                     <xpath>Defs/DesignationCategoryDef[defName="MilkCum_PipeNetworks"]/specialDesignatorClasses</xpath>

@@ -8,6 +8,8 @@
 
 	<ThingDef Name="MilkCum_FuckMachineBase" ParentName="BuildingBase" Abstract="True">
 		<thingClass>MilkCum.RJW.Building_FuckMachine</thingClass>
+		<drawerType>MapMeshAndRealTime</drawerType>
+		<tickerType>Normal</tickerType>
 		<scatterableOnMapGen>false</scatterableOnMapGen>
 		<minifiedDef>MinifiedThing</minifiedDef>
 		<thingCategories>

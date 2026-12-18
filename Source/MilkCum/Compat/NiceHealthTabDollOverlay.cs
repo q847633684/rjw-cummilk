@@ -1,4 +1,5 @@
 using System;
+using System.Linq.Expressions;
 using System.Reflection;
 using HarmonyLib;
 using MilkCum.Core;
@@ -29,7 +30,6 @@ static class NiceHealthTabDollOverlay
     static Func<object, int> _ctxFilterGetter;
     static Func<object, Rect> _dollBboxGetter;
     static Func<Def, Rect, Rect, Vector2, Rect> _partRectGetter;
-    static readonly object[] _getRectArgs = new object[3];
     static Texture2D _wetFront;
 
     public static void TryInstall(Harmony harmony)
@@ -55,23 +55,13 @@ static class NiceHealthTabDollOverlay
                 return;
 
             if (_pawnField != null)
-                _ctxPawnGetter = ctx => (Pawn)_pawnField.GetValue(ctx);
+                _ctxPawnGetter = CompileFieldGetter<Pawn>(_pawnField);
             if (_armorField != null)
-                _ctxArmorGetter = ctx => (bool)_armorField.GetValue(ctx);
+                _ctxArmorGetter = CompileFieldGetter<bool>(_armorField);
             if (_filterField != null)
-                _ctxFilterGetter = ctx =>
-                {
-                    object fm = _filterField.GetValue(ctx);
-                    return fm == null ? 0 : Convert.ToInt32(fm);
-                };
-            _dollBboxGetter = doll => (Rect)_bboxField.GetValue(doll);
-            _partRectGetter = (def, bbox, dollRect, offset) =>
-            {
-                _getRectArgs[0] = bbox;
-                _getRectArgs[1] = dollRect;
-                _getRectArgs[2] = offset;
-                return (Rect)_getRectMethod.Invoke(def, _getRectArgs);
-            };
+                _ctxFilterGetter = CompileFilterGetter(_filterField);
+            _dollBboxGetter = CompileFieldGetter<Rect>(_bboxField);
+            _partRectGetter = CompileGetRect(_getRectMethod);
 
             var postfix = new HarmonyMethod(typeof(NiceHealthTabDollOverlay), nameof(DrawPartPostfix));
             int n = 0;
@@ -85,6 +75,34 @@ static class NiceHealthTabDollOverlay
         {
             Log.Warning($"[MilkCum] Nice Health Tab doll overlay skipped: {ex.Message}");
         }
+    }
+
+    static Func<object, T> CompileFieldGetter<T>(FieldInfo field)
+    {
+        var obj = Expression.Parameter(typeof(object), "o");
+        Expression access = Expression.Field(Expression.Convert(obj, field.DeclaringType), field);
+        if (access.Type != typeof(T))
+            access = Expression.Convert(access, typeof(T));
+        return Expression.Lambda<Func<object, T>>(access, obj).Compile();
+    }
+
+    static Func<object, int> CompileFilterGetter(FieldInfo field)
+    {
+        var obj = Expression.Parameter(typeof(object), "o");
+        Expression access = Expression.Field(Expression.Convert(obj, field.DeclaringType), field);
+        if (access.Type != typeof(int))
+            access = Expression.Convert(access, typeof(int));
+        return Expression.Lambda<Func<object, int>>(access, obj).Compile();
+    }
+
+    static Func<Def, Rect, Rect, Vector2, Rect> CompileGetRect(MethodInfo method)
+    {
+        var def = Expression.Parameter(typeof(Def), "def");
+        var bbox = Expression.Parameter(typeof(Rect), "bbox");
+        var dollRect = Expression.Parameter(typeof(Rect), "dollRect");
+        var offset = Expression.Parameter(typeof(Vector2), "offset");
+        var call = Expression.Call(Expression.Convert(def, method.DeclaringType), method, bbox, dollRect, offset);
+        return Expression.Lambda<Func<Def, Rect, Rect, Vector2, Rect>>(call, def, bbox, dollRect, offset).Compile();
     }
 
     static int PatchRenderer(Harmony harmony, string typeName, HarmonyMethod postfix)

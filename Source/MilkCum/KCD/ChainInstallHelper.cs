@@ -6,8 +6,6 @@ namespace KCDsPiercings
 {
     public static class ChainInstallHelper
     {
-        static int nextChainGroupId = 1;
-
         public static bool TryApplyRoute(Pawn pawn, ChainRouteKind route, ThingDef jewelryDef, ThingDef stuff, QualityCategory quality)
         {
             if (pawn?.health?.hediffSet == null || jewelryDef == null) return false;
@@ -40,7 +38,7 @@ namespace KCDsPiercings
             if (extra != null && !PiercingJewelryHelper.CanInstallOnPiercing(pawn, extra, jewelryDef, allowFreshPermanent: true))
                 return false;
 
-            int group = ++nextChainGroupId;
+            int group = NextChainGroupId(pawn);
             int nippleHoles = needSide == NipplePierceSide.Both ? 2 : 1;
             nipple.SetJewelry(jewelryDef, stuff, quality, nippleHoles);
             nipple.SetChainGroup(group, isPrimary: true);
@@ -64,6 +62,22 @@ namespace KCDsPiercings
             if (need == NipplePierceSide.Right)
                 return nipple.NippleSides == NipplePierceSide.Right || nipple.NippleSides == NipplePierceSide.Both;
             return false;
+        }
+
+        /// <summary>
+        /// Chain groups are pawn-local. Allocate from the highest id already on this pawn so a
+        /// load cannot collide with groups restored from the save.
+        /// </summary>
+        static int NextChainGroupId(Pawn pawn)
+        {
+            int max = 0;
+            List<Hediff> list = pawn.health.hediffSet.hediffs;
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i] is Hediff_Piercing p && p.ChainGroupId > max)
+                    max = p.ChainGroupId;
+            }
+            return max + 1;
         }
 
         public static void ClearChainGroup(Hediff_Piercing primary)

@@ -11,6 +11,7 @@ public static class MilkCumDefOf
     public static ThingDef MilkCum_HumanMilk;
     public static ThingDef MilkCum_MilkingPump;
     public static ThingDef MilkCum_MilkingElectric;
+    public static ThingDef MilkCum_AnimalMilkingStation;
     public static ThingDef MilkCum_PortableBreastPump;
     [MayRequire("rim.job.world")]
     public static ThingDef MilkCum_PortableCumPump;
@@ -73,6 +74,8 @@ public static class MilkCumDefOf
     public static PawnColumnDef Milk_Lactating;
     public static PawnColumnDef Milk_Fullness;
     public static PawnColumnDef Milk_RemainingDays;
+    public static PawnColumnDef Milk_EquivalentDose;
+    public static PawnColumnDef Milk_CanBeFed;
     public static MainButtonDef Milk_MainButton;
     
     // 成瘾系统新增定义
@@ -105,7 +108,6 @@ public static class MilkCumDefOf
     public static ThingDef MilkCum_NipplePastie;
     public static ThingDef MilkCum_NippleVibrator;
     public static ThingDef MilkCum_LactationStimBra;
-    public static ThingDef MilkCum_FluidSealSuit;
     public static ThingDef MilkCum_DonorInseminationSyringe;
     /// <summary>健康页左乳状态（非 SexPart）。</summary>
     public static HediffDef MilkCum_BreastSideLeft;
@@ -167,8 +169,6 @@ public static class MilkCumDefOf
     public static DesignationCategoryDef MilkCum_PipeNetworks;
     [MayRequire("oskarpotocki.vanillafactionsexpanded.core")]
     public static ThingDef MilkCum_MilkTap;
-    [MayRequire("oskarpotocki.vanillafactionsexpanded.core")]
-    public static ThingDef MilkCum_HumanMilkTap;
     [MayRequire("oskarpotocki.vanillafactionsexpanded.core")]
     public static ThingDef MilkCum_MilkPipe;
     [MayRequire("oskarpotocki.vanillafactionsexpanded.core")]

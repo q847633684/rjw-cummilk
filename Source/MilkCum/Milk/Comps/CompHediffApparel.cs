@@ -168,7 +168,7 @@ public class CompHediffApparel : ThingComp
             lastSeverity = -1f;
         }
 
-        if (apparel.Wearer.DestroyedOrNull() || !apparel.Wearer.IsHashIntervalTick(60, 250)) return;
+        if (apparel.Wearer.DestroyedOrNull()) return;
         UpdateSeverity(apparel.Wearer, HediffApparelSeverityMode.Durability);
     }
 

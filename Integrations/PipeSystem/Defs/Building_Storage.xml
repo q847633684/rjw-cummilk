@@ -35,15 +35,7 @@
         <storageCapacity>2000</storageCapacity>
         <barSize>(0.75, 0.10)</barSize>
         <margin>0.03</margin>
-        <centerOffset>(-0.07, 0, -0.45)</centerOffset>
-        <contentRequirePower>false</contentRequirePower>
-      </li>
-      <li Class="PipeSystem.CompProperties_ResourceStorage">
-        <pipeNet>MilkCum_HumanMilkNet</pipeNet>
-        <storageCapacity>2000</storageCapacity>
-        <barSize>(0.75, 0.10)</barSize>
-        <margin>0.03</margin>
-        <centerOffset>(0.07, 0, -0.45)</centerOffset>
+        <centerOffset>(0, 0, -0.45)</centerOffset>
         <contentRequirePower>false</contentRequirePower>
       </li>
     </comps>

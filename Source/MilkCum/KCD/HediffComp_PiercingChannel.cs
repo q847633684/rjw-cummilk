@@ -8,9 +8,9 @@ namespace KCDsPiercings
     {
         HediffCompProperties_PiercingChannel Props => (HediffCompProperties_PiercingChannel)props;
 
-        public override void CompPostTick(ref float severityAdjustment)
+        public override void CompPostTickInterval(ref float severityAdjustment, int delta)
         {
-            base.CompPostTick(ref severityAdjustment);
+            base.CompPostTickInterval(ref severityAdjustment, delta);
             if (!(parent is Hediff_Piercing piercing)) return;
             if (BodyModExtension.IsBotched(piercing.def)) return;
             if (piercing.IsChainLinkSlave) return;
@@ -24,7 +24,7 @@ namespace KCDsPiercings
                 perDay = -Props.closeSeverityPerDay;
 
             if (perDay == 0f) return;
-            severityAdjustment += perDay / GenDate.TicksPerDay;
+            severityAdjustment += perDay * delta / GenDate.TicksPerDay;
         }
     }
 }

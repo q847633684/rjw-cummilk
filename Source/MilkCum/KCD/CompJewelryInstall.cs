@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
 
@@ -15,17 +16,18 @@ namespace KCDsPiercings
     /// <summary>
     /// The item-first way to order a piercing: select a piece of jewelry, pick a pawn, pick a site.
     ///
-    /// The health tab route still exists and still means "surgeon's choice, whatever is nearest".
+    /// The health tab route still exists; with several empty holes on one part it asks which hole.
     /// This one means "a piece like this one". It matters because stud and ring are deliberately
     /// identical apart from flavour, so without it a player who crafts rings because they prefer
     /// rings has no way to see one actually used.
     ///
-    /// The bill produced is an ordinary Bill_Medical, cancellable from the health tab like any
-    /// other. All that differs is a narrowed ingredientFilter. No Harmony, no patching: the whole
-    /// thing is CreateSurgeryBill plus a filter.
+    /// The bill produced is a Bill_InstallPiercingJewelry, cancellable from the health tab like any
+    /// other. It stores the chosen piercing loadID and a narrowed ingredientFilter.
     /// </summary>
     public class CompJewelryInstall : ThingComp
     {
+        readonly List<Hediff_Piercing> holeScratch = new();
+
         public override IEnumerable<Gizmo> CompGetGizmosExtra()
         {
             if (parent.Map == null)
@@ -139,8 +141,9 @@ namespace KCDsPiercings
         /// Every site on this pawn that would take this jewelry.
         ///
         /// Deliberately reuses the existing gates rather than re-deriving them: fixedIngredientFilter
-        /// answers "does this site's class accept this jewelry", and AvailableOnNow answers anatomy
-        /// and already-pierced. Nothing about eligibility is decided here.
+        /// answers "does this recipe accept this jewelry", AvailableOnNow answers anatomy and
+        /// whether any hole on the part can take some allowed jewelry, then parent.def is checked
+        /// against every piercing on that part because several KCD holes share one BodyPartRecord.
         /// </summary>
         private List<FloatMenuOption> SiteOptions(Pawn pawn)
         {
@@ -173,12 +176,22 @@ namespace KCDsPiercings
                 foreach (BodyPartRecord part in worker.GetPartsToApplyOn(pawn, recipe))
                 {
                     if (!recipe.AvailableOnNow(pawn, part)) continue;
-                    string label = worker.GetLabelWhenUsedOn(pawn, part).CapitalizeFirst();
+                    Recipe_InstallPiercingJewelry.CollectInstallablePiercingsOnPart(pawn, part, parent.def, holeScratch);
+                    if (holeScratch.Count == 0) continue;
+                    string baseLabel = worker.GetLabelWhenUsedOn(pawn, part).CapitalizeFirst();
                     if (part != null && !recipe.hideBodyPartNames)
-                        label += " (" + part.Label + ")";
+                        baseLabel += " (" + part.Label + ")";
                     RecipeDef chosenRecipe = recipe;
                     BodyPartRecord chosenPart = part;
-                    options.Add(new FloatMenuOption(label, () => CreateBill(pawn, chosenRecipe, chosenPart)));
+                    for (int hi = 0; hi < holeScratch.Count; hi++)
+                    {
+                        Hediff_Piercing piercing = holeScratch[hi];
+                        int loadId = piercing.loadID;
+                        string label = holeScratch.Count > 1
+                            ? baseLabel + ": " + Recipe_InstallPiercingJewelry.HoleOptionLabel(piercing, hi + 1, holeScratch.Count, includePart: false)
+                            : baseLabel;
+                        options.Add(new FloatMenuOption(label, () => CreateBill(pawn, chosenRecipe, chosenPart, loadId)));
+                    }
                 }
             }
 
@@ -197,12 +210,14 @@ namespace KCDsPiercings
         {
             RecipeDef recipe = DefDatabase<RecipeDef>.GetNamedSilentFail(recipeDefName);
             if (recipe?.Worker is not Recipe_InstallPiercingJewelry) return;
+            if (!pawn.IsAdult()) return;
             if (!recipe.Worker.AvailableReport(pawn).Accepted) return;
-            if (!recipe.AvailableOnNow(pawn, null)) return;
+            var route = recipe.GetModExtension<ChainRouteExtension>();
+            if (route == null || !ChainInstallHelper.RouteAvailable(pawn, route.route, parent.def)) return;
             BodyPartRecord anchor = pawn.RaceProps.body?.AllParts?.Find(p => p.def.defName == "Chest")
                 ?? pawn.RaceProps.body?.corePart;
             if (anchor == null) return;
-            options.Add(new FloatMenuOption(labelKey.Translate(), () => CreateBill(pawn, recipe, anchor)));
+            options.Add(new FloatMenuOption(labelKey.Translate(), () => CreateBill(pawn, recipe, anchor, -1)));
         }
 
         /// <summary>
@@ -217,8 +232,9 @@ namespace KCDsPiercings
         /// Bill_Medical.uniqueRequiredIngredients, which is added on top of the recipe's own
         /// ingredients rather than substituting for them, and would therefore consume two.
         /// </summary>
-        private void CreateBill(Pawn pawn, RecipeDef recipe, BodyPartRecord part)
+        private void CreateBill(Pawn pawn, RecipeDef recipe, BodyPartRecord part, int piercingLoadId)
         {
+            JewelrySurgeryBillUtility.SetPending(pawn, part, piercingLoadId);
             Bill_Medical bill = HealthCardUtility.CreateSurgeryBill(pawn, recipe, part);
 
             // Medicine has to be allowed back in. SetDisallowAll clears everything, and a surgery

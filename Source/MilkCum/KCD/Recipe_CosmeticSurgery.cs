@@ -116,15 +116,30 @@ namespace KCDsPiercings
             }
 
             var nipExt = recipe.GetModExtension<PiercingNippleSideExtension>();
-            if (nipExt != null && recipe.addsHediff != null && recipe.addsHediff.defName == "KCD_Piercing_Nipple")
+            bool nippleRecipe = nipExt != null && recipe.addsHediff != null
+                && recipe.addsHediff.defName == "KCD_Piercing_Nipple";
+            Hediff_Piercing existingNipple = nippleRecipe
+                ? ChainInstallHelper.FindPiercingDef(pawn, "KCD_Piercing_Nipple")
+                : null;
+
+            if (existingNipple != null)
             {
-                Hediff_Piercing existing = ChainInstallHelper.FindPiercingDef(pawn, "KCD_Piercing_Nipple");
-                if (existing != null)
+                if (pawn.IsPrisoner || pawn.IsSlave)
+                    RememberForcedPiercingImpl(pawn, billDoer);
+
+                if (billDoer != null)
                 {
-                    if (pawn.IsPrisoner || pawn.IsSlave) RememberForcedPiercingImpl(pawn, billDoer);
-                    existing.MergeNippleSide(nipExt.side);
-                    return;
+                    if (CheckSurgeryFail(billDoer, pawn, ingredients, part, bill))
+                    {
+                        RemoveNewlyAddedPiercing(pawn, part, recipe.addsHediffOnFailure);
+                        return;
+                    }
+
+                    TaleRecorder.RecordTale(TaleDefOf.DidSurgery, billDoer, pawn);
                 }
+
+                existingNipple.MergeNippleSide(nipExt.side);
+                return;
             }
 
             if (pawn.IsPrisoner || pawn.IsSlave)
@@ -133,7 +148,7 @@ namespace KCDsPiercings
             base.ApplyOnPawn(pawn, part, billDoer, ingredients, bill);
 
             Hediff_Piercing fresh = FindInstalledPiercing(pawn, part);
-            if (fresh != null && nipExt != null && recipe.addsHediff.defName == "KCD_Piercing_Nipple")
+            if (fresh != null && nippleRecipe)
                 fresh.MergeNippleSide(nipExt.side);
         }
 
@@ -167,6 +182,20 @@ namespace KCDsPiercings
         /// one awful ring and one legendary one should get a piercing that reflects the awful one,
         /// and it means the pieces handed back on removal are never better than what was supplied.
         /// </summary>
+        static void RemoveNewlyAddedPiercing(Pawn pawn, BodyPartRecord part, HediffDef def)
+        {
+            if (pawn?.health?.hediffSet?.hediffs == null || def == null) return;
+            List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
+            for (int i = hediffs.Count - 1; i >= 0; i--)
+            {
+                if (hediffs[i].def == def && hediffs[i].Part == part)
+                {
+                    pawn.health.RemoveHediff(hediffs[i]);
+                    return;
+                }
+            }
+        }
+
         /// <summary>
         /// The piercing this operation just created. Checks the botched hediff as well as the
         /// clean one: a failed surgery still leaves the jewelry in the wound, and a botched gold

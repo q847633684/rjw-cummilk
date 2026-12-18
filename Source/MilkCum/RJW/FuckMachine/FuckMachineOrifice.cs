@@ -151,7 +151,7 @@ public static class FuckMachineAccess
     {
         if (a == null) return true;
         if (RjwBondageHelper.IsTemporarilyUnlockedAny(a)) return true;
-        Comp_PortableGenitalPumpBase pump = a.TryGetComp<Comp_PortableGenitalPumpBase>();
+        Comp_PortableGenitalPumpBase pump = Comp_PortableGenitalPumpBase.GetCompOn(a, a.Wearer);
         if (pump != null && pump.IsLockedPump && pump.AutoPump) return true;
         return false;
     }

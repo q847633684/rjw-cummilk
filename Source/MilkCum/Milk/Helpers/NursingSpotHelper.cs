@@ -191,6 +191,10 @@ public static class NursingSpotHelper
             {
                 if (!x.CanBeUsedBy(user) || !user.CanReserveAndReach(x, PathEndMode.OnCell, Danger.Deadly))
                     return false;
+                bool animalSubject = subject != null && !subject.RaceProps.Humanlike;
+                bool animalStation = x.def == MilkCumDefOf.MilkCum_AnimalMilkingStation;
+                if (animalSubject != animalStation)
+                    return false;
                 if (maxSq >= 0f && x.PositionHeld.DistanceToSquared(origin) > maxSq)
                     return false;
                 return true;

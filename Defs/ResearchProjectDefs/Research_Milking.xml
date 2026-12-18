@@ -16,7 +16,7 @@
 	<ResearchProjectDef>
 		<defName>MilkCum_Research_MilkingStation</defName>
 		<label>milking station</label>
-		<description>Powered milking equipment and clinical treatment of mastitis.</description>
+		<description>Powered milking equipment for humanlikes, an animal milking station, and clinical treatment of mastitis.</description>
 		<baseCost>800</baseCost>
 		<techLevel>Industrial</techLevel>
 		<prerequisites>
@@ -39,4 +39,5 @@
 		<researchViewX>2</researchViewX>
 		<researchViewY>4.5</researchViewY>
 	</ResearchProjectDef>
+
 </Defs>
