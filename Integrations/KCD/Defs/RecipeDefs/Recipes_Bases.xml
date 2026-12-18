@@ -21,6 +21,7 @@
     <skillRequirements>
       <Medicine>2</Medicine>
     </skillRequirements>
+    <researchPrerequisite>MilkCum_Research_BasicPiercing</researchPrerequisite>
     <recipeUsers>
       <li>Human</li>
       <li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>

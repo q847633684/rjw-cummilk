@@ -41,6 +41,9 @@
 
     <ThingDef ParentName="MilkCum_DrugBase">
         <defName>MilkCum_Prolactin</defName>
+        <recipeMaker>
+            <researchPrerequisite>MilkCum_Research_AdvancedLactation</researchPrerequisite>
+        </recipeMaker>
         <label>Prolactin</label>
         <descriptionHyperlinks>
             <HediffDef>MilkCum_Prolactin_Tolerance</HediffDef>
@@ -119,6 +122,9 @@
 
     <ThingDef ParentName="MilkCum_DrugBase">
         <defName>MilkCum_Lucilactin</defName>
+        <recipeMaker>
+            <researchPrerequisite>MilkCum_Research_AdvancedLactation</researchPrerequisite>
+        </recipeMaker>
         <label>Lucilactin</label>
         <description>Four times the base prolactin effect. High dose, longer weaning reserve, and not discounted by tolerance. Causes addiction directly and needs regular doses to meet the need.</description>
         <techLevel>Industrial</techLevel>
@@ -193,6 +199,9 @@
     <!-- 促排剂：不涨耐受、专门抬喷乳（不写开奶 Severity） -->
     <ThingDef ParentName="MilkCum_DrugBase">
         <defName>MilkCum_OxytocinSpray</defName>
+        <recipeMaker>
+            <researchPrerequisite>MilkCum_Research_BasicFluidDrugs</researchPrerequisite>
+        </recipeMaker>
         <label>oxytocin spray</label>
         <description>A short-acting nasal spray that triggers milk ejection without raising prolactin tolerance or inducing lactation on its own.</description>
         <techLevel>Industrial</techLevel>

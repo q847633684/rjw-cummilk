@@ -63,7 +63,7 @@
                 <li>ElectricSmithy</li>
       </recipeUsers>
 	<researchPrerequisites>
-      <li>S16_BasicBondage</li>
+      <li>MilkCum_Research_AdvancedBondage</li>
       <li>Smithing</li>
     </researchPrerequisites>
     </recipeMaker>
@@ -128,7 +128,7 @@
                 <li>ElectricSmithy</li>
       </recipeUsers>
 	<researchPrerequisites>
-      <li>S16_IndustrialBondage</li>
+      <li>MilkCum_Research_AdvancedBondage</li>
       <li>Smithing</li>
     </researchPrerequisites>
     </recipeMaker>

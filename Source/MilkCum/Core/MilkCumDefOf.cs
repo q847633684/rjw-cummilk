@@ -66,7 +66,6 @@ public static class MilkCumDefOf
     public static RecipeDef MilkCum_PackFrozenBreastMilk;
     public static RecipeDef MilkCum_ThawFrozenBreastMilk;
     public static ResearchProjectDef MilkCum_Research_BasicMilking;
-    public static ResearchProjectDef MilkCum_Research_MilkingStation;
     public static ResearchProjectDef MilkCum_Research_MilkPipelines;
     public static WorkGiverDef MilkCum_MilkEntity;
     public static PawnTableDef Milk_PawnTable;

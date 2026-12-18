@@ -26,7 +26,7 @@
 		<skillRequirements>
 			<Medicine>4</Medicine>
 		</skillRequirements>
-		<researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+		<researchPrerequisite>MilkCum_Research_ReproductiveMedicine</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>

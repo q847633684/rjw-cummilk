@@ -24,6 +24,7 @@
 			<li>Leathery</li>
 		</stuffCategories>
 		<recipeMaker>
+			<researchPrerequisite>MilkCum_Research_NonPiercingGear</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Smith</effectWorking>
@@ -62,6 +63,7 @@
 			<li>Leathery</li>
 		</stuffCategories>
 		<recipeMaker>
+			<researchPrerequisite>MilkCum_Research_NonPiercingGear</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Smith</effectWorking>

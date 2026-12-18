@@ -22,7 +22,7 @@
 		<skillRequirements>
 			<Medicine>4</Medicine>
 		</skillRequirements>
-		<researchPrerequisite>MilkCum_Research_MilkingStation</researchPrerequisite>
+		<researchPrerequisite>MilkCum_Research_ReproductiveMedicine</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>

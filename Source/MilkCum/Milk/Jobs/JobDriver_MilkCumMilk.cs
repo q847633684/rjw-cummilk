@@ -126,7 +126,7 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
             wait.initAction = delegate { workTotal = GetWorkTotal(); };
         }
         if (!isMilkingSelf && MilkBuilding != null && MilkBuilding.def == MilkCumDefOf.MilkCum_AnimalMilkingStation
-            && Target != null && !Target.RaceProps.Humanlike)
+            && Target != null && !Target.RaceProps.Humanlike && !Target.IsEntity)
         {
             foreach (Toil lead in MakeAnimalStationLeadToils())
                 yield return lead;
@@ -269,13 +269,18 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
         cell = IntVec3.Invalid;
         if (Target?.Map == null || MilkBuilding == null) return false;
         Map map = Target.Map;
+        float best = float.MaxValue;
         foreach (IntVec3 c in GenAdj.CellsAdjacent8Way(MilkBuilding))
         {
             if (!c.InBounds(map) || !c.Standable(map)) continue;
             if (c.IsForbidden(Target) || !Target.CanReach(c, PathEndMode.OnCell, Danger.Deadly)) continue;
+            Pawn occupant = c.GetFirstPawn(map);
+            if (occupant != null && occupant != Target) continue;
+            float dist = c.DistanceToSquared(Target.Position);
+            if (dist >= best) continue;
+            best = dist;
             cell = c;
-            return true;
         }
-        return false;
+        return cell.IsValid;
     }
 }

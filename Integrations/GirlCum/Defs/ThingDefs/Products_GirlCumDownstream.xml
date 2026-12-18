@@ -34,6 +34,7 @@
 			</outcomeDoers>
 		</ingestible>
 		<recipeMaker>
+			<researchPrerequisite>MilkCum_Research_BasicFluidDrugs</researchPrerequisite>
 			<recipeUsers>
 				<li>DrugLab</li>
 			</recipeUsers>
@@ -88,6 +89,7 @@
 			</outcomeDoers>
 		</ingestible>
 		<recipeMaker>
+			<researchPrerequisite>MilkCum_Research_BasicFluidDrugs</researchPrerequisite>
 			<recipeUsers>
 				<li>DrugLab</li>
 			</recipeUsers>

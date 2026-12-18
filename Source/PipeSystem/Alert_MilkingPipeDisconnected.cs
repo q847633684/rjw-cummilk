@@ -59,7 +59,7 @@ public class Alert_MilkingPipeDisconnected : Alert
             if (p.RaceProps.Humanlike || p.RaceProps.IsMechanoid) continue;
             if (!p.IsLactating() || !p.IsMilkable()) continue;
             ThingDef milk = p.MilkDef();
-            if (milk == null || milk == MilkCumDefOf.MilkCum_HumanMilk) continue;
+            if (milk == null || milk != DefDatabase<ThingDef>.GetNamedSilentFail("Milk")) continue;
             anyPipeMilkAnimal = true;
             break;
         }

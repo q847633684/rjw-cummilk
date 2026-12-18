@@ -56,8 +56,7 @@
                 <li>ElectricSmithy</li>
       </recipeUsers>
 	 <researchPrerequisites>
-	 <li>S16_Piercing</li>
-	 <li>ComplexFurniture</li>
+	 <li>MilkCum_Research_BasicPiercing</li>
 	 </researchPrerequisites>
     </recipeMaker>
      <costList>
@@ -125,7 +124,7 @@
                 <li>ElectricSmithy</li>
       </recipeUsers>
 	 <researchPrerequisites>
-	 <li>S16_Piercing</li>
+	 <li>MilkCum_Research_AdvancedPiercing</li>
 	 </researchPrerequisites>
     </recipeMaker>
 	<comps>
@@ -190,7 +189,7 @@
                 <li>ElectricSmithy</li>
       </recipeUsers>
 	 <researchPrerequisites>
-	 <li>S16_Piercing</li>
+	 <li>MilkCum_Research_NonPiercingGear</li>
 	 </researchPrerequisites>
     </recipeMaker>
 	<comps>
@@ -255,7 +254,7 @@
                 <li>ElectricSmithy</li>
       </recipeUsers>
 	 <researchPrerequisites>
-	 <li>S16_Piercing</li>
+	 <li>MilkCum_Research_NonPiercingGear</li>
 	 </researchPrerequisites>
     </recipeMaker>
 	<comps>

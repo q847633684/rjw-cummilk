@@ -144,7 +144,7 @@
             <effectWorking>Smith</effectWorking>
             <soundWorking>Recipe_Machining</soundWorking>
             <unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
-            <researchPrerequisite>S16_Vibrators</researchPrerequisite>
+            <researchPrerequisite>MilkCum_Research_ElectricToys</researchPrerequisite>
             <skillRequirements>
                 <Crafting>5</Crafting>
             </skillRequirements>

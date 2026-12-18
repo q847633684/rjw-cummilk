@@ -79,6 +79,7 @@
         <li>ElectricSmithy</li>
         <li>FueledSmithy</li>
       </recipeUsers>
+      <researchPrerequisite>MilkCum_Research_BasicPiercing</researchPrerequisite>
     </recipeMaker>
   </ThingDef>
 
@@ -169,6 +170,7 @@
       <Mass>0.2</Mass>
     </statBases>
     <recipeMaker>
+      <researchPrerequisite>MilkCum_Research_AdvancedPiercing</researchPrerequisite>
       <displayPriority>602</displayPriority>
     </recipeMaker>
     <modExtensions>
@@ -199,6 +201,7 @@
       <skillRequirements>
         <Crafting>6</Crafting>
       </skillRequirements>
+      <researchPrerequisite>MilkCum_Research_AdvancedPiercing</researchPrerequisite>
       <displayPriority>614</displayPriority>
     </recipeMaker>
     <!-- 须先穿孔（空孔/已愈），再经链路线手术（KCD_Attach_Chain_*）穿进所选孔道。 -->
@@ -240,6 +243,7 @@
       <skillRequirements>
         <Crafting>3</Crafting>
       </skillRequirements>
+      <researchPrerequisite>MilkCum_Research_AdvancedPiercing</researchPrerequisite>
       <displayPriority>610</displayPriority>
     </recipeMaker>
     <!-- Reads louder than a stud and nags more; the weight is the whole point of it. -->
@@ -276,6 +280,7 @@
       <skillRequirements>
         <Crafting>4</Crafting>
       </skillRequirements>
+      <researchPrerequisite>MilkCum_Research_AdvancedPiercing</researchPrerequisite>
       <displayPriority>611</displayPriority>
     </recipeMaker>
     <!-- Announces the wearer whether they want it or not. Easier to control, harder to respect. -->
@@ -313,6 +318,7 @@
       <skillRequirements>
         <Crafting>5</Crafting>
       </skillRequirements>
+      <researchPrerequisite>MilkCum_Research_AdvancedPiercing</researchPrerequisite>
       <displayPriority>612</displayPriority>
     </recipeMaker>
     <modExtensions>
@@ -349,6 +355,7 @@
       <skillRequirements>
         <Crafting>6</Crafting>
       </skillRequirements>
+      <researchPrerequisite>MilkCum_Research_AdvancedPiercing</researchPrerequisite>
       <displayPriority>613</displayPriority>
     </recipeMaker>
     <!-- The strongest submission signal in the set, and the only one-per-pawn piece.
@@ -395,6 +402,7 @@
       <skillRequirements>
         <Crafting>7</Crafting>
       </skillRequirements>
+      <researchPrerequisite>MilkCum_Research_AdvancedPiercing</researchPrerequisite>
       <displayPriority>620</displayPriority>
     </recipeMaker>
     <modExtensions>
@@ -435,6 +443,7 @@
       <skillRequirements>
         <Crafting>6</Crafting>
       </skillRequirements>
+      <researchPrerequisite>MilkCum_Research_AdvancedPiercing</researchPrerequisite>
       <displayPriority>621</displayPriority>
     </recipeMaker>
     <!-- The stretching is currently prose and stats only. Making a stretched site into a real

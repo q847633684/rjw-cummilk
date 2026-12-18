@@ -195,8 +195,7 @@ internal static class ApplyPatches
         {
             if (!stampNextMilk || __result == null) return;
             // MilkCumSettings 为 internal；未开质量时 Inspect/市价本就不读 milkQuality
-            if (__result.def != MilkCumDefOf.MilkCum_HumanMilk
-                && __result.def != DefDatabase<ThingDef>.GetNamedSilentFail("Milk"))
+            if (__result.def != DefDatabase<ThingDef>.GetNamedSilentFail("Milk"))
                 return;
             var show = __result.TryGetComp<CompShowProducer>();
             if (show == null || show.milkQuality >= 0f) return;

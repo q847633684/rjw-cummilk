@@ -136,7 +136,7 @@
             <Steel>10</Steel>
         </costList>
         <recipeMaker>
-            <researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+            <researchPrerequisite>MilkCum_Research_BasicPiercing</researchPrerequisite>
             <recipeUsers><li>TableMachining</li><li>ElectricSmithy</li></recipeUsers>
         </recipeMaker>
         <thingCategories>
@@ -174,7 +174,7 @@
             <Steel>10</Steel>
         </costList>
         <recipeMaker>
-            <researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+            <researchPrerequisite>MilkCum_Research_BasicPiercing</researchPrerequisite>
             <recipeUsers><li>TableMachining</li><li>ElectricSmithy</li></recipeUsers>
         </recipeMaker>
         <thingCategories>
@@ -214,7 +214,7 @@
             <Steel>50</Steel>
         </costList>
         <recipeMaker>
-            <researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+            <researchPrerequisite>MilkCum_Research_NonPiercingGear</researchPrerequisite>
             <recipeUsers><li>TableMachining</li><li>ElectricSmithy</li></recipeUsers>
         </recipeMaker>
         <thingCategories>
@@ -254,7 +254,7 @@
             <Cloth>20</Cloth>
         </costList>
         <recipeMaker>
-            <researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+            <researchPrerequisite>MilkCum_Research_NonPiercingGear</researchPrerequisite>
             <recipeUsers><li>ElectricTailoringBench</li><li>HandTailoringBench</li></recipeUsers>
         </recipeMaker>
         <thingCategories>
@@ -291,7 +291,7 @@
             <ComponentIndustrial>2</ComponentIndustrial>
         </costList>
         <recipeMaker>
-            <researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+            <researchPrerequisite>MilkCum_Research_ElectricToys</researchPrerequisite>
             <recipeUsers><li>TableMachining</li><li>ElectricSmithy</li></recipeUsers>
         </recipeMaker>
         <thingCategories>

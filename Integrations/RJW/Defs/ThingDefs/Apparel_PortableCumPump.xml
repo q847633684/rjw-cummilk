@@ -4,7 +4,7 @@
 	<ThingDef ParentName="ApparelNoQualityBase">
 		<defName>MilkCum_PortableCumPump</defName>
 		<label>portable cum pump</label>
-		<description>A wearable cum pump that sits against bare skin (conflicts with chastity belts/cages, vagina pumps, and similar undergarments; outer pants can go over it). The wearer toggles it freely with no permission gate. While on it slowly draws penile cum into inventory bottles. Requires basic milking research.</description>
+		<description>A wearable cum pump that sits against bare skin (conflicts with chastity belts/cages, vagina pumps, and similar undergarments; outer pants can go over it). The wearer toggles it freely with no permission gate. While on it slowly draws penile cum into inventory bottles. Requires wearable pumps research.</description>
 		<techLevel>Industrial</techLevel>
 		<tickerType>Rare</tickerType>
 		<graphicData>
@@ -29,7 +29,7 @@
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Smith</effectWorking>
 			<soundWorking>Recipe_Smith</soundWorking>
-			<researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_WearablePumps</researchPrerequisite>
 			<recipeUsers>
 				<li>TableMachining</li>
 				<li>ElectricSmithy</li>

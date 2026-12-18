@@ -51,7 +51,7 @@
     </comps>
 	<recipeMaker>
 	<researchPrerequisites>
-      <li>S16_ComplexApparel</li>
+      <li>MilkCum_Research_IntimateApparel</li>
     </researchPrerequisites>
     </recipeMaker>
   </ThingDef>

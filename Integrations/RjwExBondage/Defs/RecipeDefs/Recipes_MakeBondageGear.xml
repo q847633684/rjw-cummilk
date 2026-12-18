@@ -16,6 +16,7 @@
 	
 	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
 		<defName>MakeArmbinder</defName>
+		<researchPrerequisite>MilkCum_Research_AdvancedBondage</researchPrerequisite>
 		<label>make armbinder</label>
 		<description>Make an armbinder.</description>
 		<jobString>Making armbinder.</jobString>
@@ -78,6 +79,7 @@
 
 	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
 		<defName>MakeUnlockedArmbinder</defName>
+		<researchPrerequisite>MilkCum_Research_BasicBondage</researchPrerequisite>
 		<label>make unlocked armbinder</label>
 		<description>Make an unlocked armbinder.</description>
 		<jobString>Making armbinder.</jobString>
@@ -131,6 +133,7 @@
 
 	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
 		<defName>MakeGagBall</defName>
+		<researchPrerequisite>MilkCum_Research_AdvancedBondage</researchPrerequisite>
 		<label>make ball gag</label>
 		<description>Make a gag with a ball, prevents talking.</description>
 		<jobString>Making gag.</jobString>
@@ -188,6 +191,7 @@
 
 	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
 		<defName>MakeUnlockedGagBall</defName>
+		<researchPrerequisite>MilkCum_Research_BasicBondage</researchPrerequisite>
 		<label>make unlocked ball gag</label>
 		<description>Make a gag with a ball, that prevents talking and isn't locked.</description>
 		<jobString>Making gag.</jobString>
@@ -236,6 +240,7 @@
 	
 	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
 		<defName>MakeGagRing</defName>
+		<researchPrerequisite>MilkCum_Research_AdvancedBondage</researchPrerequisite>
 		<label>make ring gag</label>
 		<description>Make a gag with a ring, prevents talking.</description>
 		<jobString>Making gag.</jobString>
@@ -293,6 +298,7 @@
 
 	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
 		<defName>MakeUnlockedGagRing</defName>
+		<researchPrerequisite>MilkCum_Research_BasicBondage</researchPrerequisite>
 		<label>make unlocked ring gag</label>
 		<description>Make a gag with a ring, prevents talking and isn't locked.</description>
 		<jobString>Making gag.</jobString>
@@ -341,6 +347,7 @@
 
 	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
 		<defName>MakeChastityBelt</defName>
+		<researchPrerequisite>MilkCum_Research_AdvancedBondage</researchPrerequisite>
 		<label>make chastity belt</label>
 		<description>Make a chastity belt, prevents access to genitals and anus.</description>
 		<jobString>Making chastity belt.</jobString>
@@ -398,6 +405,7 @@
 
 	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
 		<defName>MakeUnlockedChastityBelt</defName>
+		<researchPrerequisite>MilkCum_Research_BasicBondage</researchPrerequisite>
 		<label>make unlocked chastity belt</label>
 		<description>Make a chastity belt, prevents access to genitals and anus, that isn't locked.</description>
 		<jobString>Making chastity belt.</jobString>
@@ -446,6 +454,7 @@
 	
 	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
 		<defName>MakeChastityBeltO</defName>
+		<researchPrerequisite>MilkCum_Research_AdvancedBondage</researchPrerequisite>
 		<label>make chastity belt(open)</label>
 		<description>Make a chastity belt, prevents access to genitals, has a hole for anal sex.</description>
 		<jobString>Making chastity belt.</jobString>
@@ -503,6 +512,7 @@
 
     <RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
 		<defName>MakeUnlockedChastityBeltO</defName>
+		<researchPrerequisite>MilkCum_Research_BasicBondage</researchPrerequisite>
 		<label>make unlocked chastity belt(open)</label>
 		<description>Make a chastity belt, prevents access to genitals, has a hole for anal sex and isn't locked.</description>
 		<jobString>Making chastity belt.</jobString>
@@ -551,6 +561,7 @@
 
 	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
 		<defName>MakeUnlockedChastityCage</defName>
+		<researchPrerequisite>MilkCum_Research_BasicBondage</researchPrerequisite>
 		<label>make unlocked chastity cage</label>
 		<description>Make a chastity cage, prevents erection, and isnt locked.</description>
 		<jobString>Making chastity belt.</jobString>
@@ -599,6 +610,7 @@
 
 	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
 		<defName>MakeChastityCage</defName>
+		<researchPrerequisite>MilkCum_Research_AdvancedBondage</researchPrerequisite>
 		<label>make chastity cage</label>
 		<description>Make a chastity cage, prevents erection.</description>
 		<jobString>Making chastity cage.</jobString>
@@ -640,6 +652,7 @@
 	
 	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
 		<defName>MakeChastityCageSmall</defName>
+		<researchPrerequisite>MilkCum_Research_AdvancedBondage</researchPrerequisite>
 		<label>make small chastity cage</label>
 		<description>Make a chastity cage, prevents erection.</description>
 		<jobString>Making chastity cage.</jobString>
@@ -681,6 +694,7 @@
 	
 	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
 		<defName>MakeChastityCageMicro</defName>
+		<researchPrerequisite>MilkCum_Research_AdvancedBondage</researchPrerequisite>
 		<label>make micro chastity cage</label>
 		<description>Make a chastity cage, prevents erection.</description>
 		<jobString>Making chastity cage.</jobString>
@@ -722,6 +736,7 @@
 	
 	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
 		<defName>MakeLegbinder</defName>
+		<researchPrerequisite>MilkCum_Research_AdvancedBondage</researchPrerequisite>
 		<label>make legbinder</label>
 		<description>Make a legbinder.</description>
 		<jobString>Making legbinder.</jobString>
@@ -783,6 +798,7 @@
 
 	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
 		<defName>MakeUnlockedLegbinder</defName>
+		<researchPrerequisite>MilkCum_Research_BasicBondage</researchPrerequisite>
 		<label>make unlocked legbinder</label>
 		<description>Make an unlocked legbinder.</description>
 		<jobString>Making legbinder.</jobString>
@@ -835,6 +851,7 @@
 	
 	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
 		<defName>MakeBlindfold</defName>
+		<researchPrerequisite>MilkCum_Research_AdvancedBondage</researchPrerequisite>
 		<label>make blindfold</label>
 		<description>Make a blindfold.</description>
 		<jobString>Making blindfold.</jobString>
@@ -896,6 +913,7 @@
 
 	<RecipeDef ParentName="RJWEX_MakeAdvBondageGear">
 		<defName>UnlockedMakeBlindfold</defName>
+		<researchPrerequisite>MilkCum_Research_BasicBondage</researchPrerequisite>
 		<label>make unlocked blindfold</label>
 		<description>Make an unlocked blindfold.</description>
 		<jobString>Making blindfold.</jobString>

@@ -51,6 +51,9 @@
         </partsToAffect>
       </li>
     </comps>
+    <recipeMaker>
+      <researchPrerequisite>MilkCum_Research_NonPiercingGear</researchPrerequisite>
+    </recipeMaker>
   </ThingDef>
 
   <ThingDef Name="S16_BlackStickers" ParentName="S16_Base">
@@ -104,6 +107,9 @@
         </partsToAffect>
       </li>
     </comps>
+    <recipeMaker>
+      <researchPrerequisite>MilkCum_Research_NonPiercingGear</researchPrerequisite>
+    </recipeMaker>
   </ThingDef>
   
   <ThingDef Name="S16_StickersC" ParentName="S16_Base">
@@ -157,5 +163,8 @@
         </partsToAffect>
       </li>
     </comps>
+    <recipeMaker>
+      <researchPrerequisite>MilkCum_Research_NonPiercingGear</researchPrerequisite>
+    </recipeMaker>
   </ThingDef>
 </Defs>

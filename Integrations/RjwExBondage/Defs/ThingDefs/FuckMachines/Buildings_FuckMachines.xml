@@ -30,7 +30,7 @@
 		<passability>PassThroughOnly</passability>
 		<socialPropernessMatters>false</socialPropernessMatters>
 		<researchPrerequisites>
-			<li>ComplexFurniture</li>
+			<li>MilkCum_Research_BasicFuckMachines</li>
 		</researchPrerequisites>
 		<!-- 非罐机：储位关闭（不收任何物） -->
 		<building>
@@ -250,9 +250,7 @@
 		<techLevel>Industrial</techLevel>
 		<constructionSkillPrerequisite>12</constructionSkillPrerequisite>
 		<researchPrerequisites>
-			<li>ComplexFurniture</li>
-			<li>Electricity</li>
-			<li>MicroelectronicsBasics</li>
+			<li>MilkCum_Research_ElectricFuckMachines</li>
 		</researchPrerequisites>
 		<modExtensions>
 			<li Class="MilkCum.RJW.FuckMachineProps">

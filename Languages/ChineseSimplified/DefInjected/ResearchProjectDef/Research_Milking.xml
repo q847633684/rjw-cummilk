@@ -1,9 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-	<MilkCum_Research_BasicMilking.label>基础挤奶</MilkCum_Research_BasicMilking.label>
-	<MilkCum_Research_BasicMilking.description>手动挤奶泵与基础乳品卫生。解锁手动挤奶泵、便携式吸奶/吸精/吸阴泵与乳腺炎药膏。</MilkCum_Research_BasicMilking.description>
-	<MilkCum_Research_MilkingStation.label>挤奶站</MilkCum_Research_MilkingStation.label>
-	<MilkCum_Research_MilkingStation.description>给人用的电力挤奶设备、动物挤奶站，以及乳腺炎临床治疗。</MilkCum_Research_MilkingStation.description>
-	<MilkCum_Research_MilkPipelines.label>输奶管道</MilkCum_Research_MilkPipelines.label>
-	<MilkCum_Research_MilkPipelines.description>自动输奶管网（需 Vanilla Expanded Framework 管道建筑）。</MilkCum_Research_MilkPipelines.description>
+	<MilkCum_Research_BasicMilking.label>基础挤奶与体液收集</MilkCum_Research_BasicMilking.label>
+	<MilkCum_Research_BasicMilking.description>手动挤奶、基础乳品卫生与简单体液收集。解锁手动挤奶泵、哺乳垫、乳腺炎药膏、人奶制品、精液料理与基础精液桶。</MilkCum_Research_BasicMilking.description>
+	<MilkCum_Research_BasicFluidDrugs.label>基础体液药剂</MilkCum_Research_BasicFluidDrugs.label>
+	<MilkCum_Research_BasicFluidDrugs.description>以体液制作的简单药剂。解锁润滑凝胶、私密香氛油、催产素喷雾、催精剂与催乳剂，仅制药台制作。</MilkCum_Research_BasicFluidDrugs.description>
+	<MilkCum_Research_AdvancedLactation.label>高级催乳药剂</MilkCum_Research_AdvancedLactation.label>
+	<MilkCum_Research_AdvancedLactation.description>更强的催乳诱导。解锁催乳素与魔鬼催乳素。</MilkCum_Research_AdvancedLactation.description>
+	<MilkCum_Research_ReproductiveMedicine.label>临床生殖医疗</MilkCum_Research_ReproductiveMedicine.label>
+	<MilkCum_Research_ReproductiveMedicine.description>临床生殖护理。解锁人工授精注射器与手术，以及乳腺炎临床治疗。</MilkCum_Research_ReproductiveMedicine.description>
+	<MilkCum_Research_BasicPiercing.label>穿孔基础装备</MilkCum_Research_BasicPiercing.label>
+	<MilkCum_Research_BasicPiercing.description>简单穿孔。解锁打孔手术、穿刺钉、穿刺环、木制乳钉与基础乳环。</MilkCum_Research_BasicPiercing.description>
+	<MilkCum_Research_AdvancedPiercing.label>穿孔高级装备</MilkCum_Research_AdvancedPiercing.label>
+	<MilkCum_Research_AdvancedPiercing.description>装饰与串联穿孔饰品。解锁体链、吊坠、铃铛、配重、扩孔塞、牵引环、刺激棒、束腰穿绳与重型乳环。</MilkCum_Research_AdvancedPiercing.description>
+	<MilkCum_Research_NonPiercingGear.label>乳贴与免打孔器具</MilkCum_Research_NonPiercingGear.label>
+	<MilkCum_Research_NonPiercingGear.description>无需打孔的器具。解锁乳贴、私处贴敷条、乳夹与非电动塞具。</MilkCum_Research_NonPiercingGear.description>
+	<MilkCum_Research_IntimateApparel.label>情趣服装</MilkCum_Research_IntimateApparel.label>
+	<MilkCum_Research_IntimateApparel.description>简单与复杂的贴身服装。解锁连衣裙、上衣、短裙与内裤。</MilkCum_Research_IntimateApparel.description>
+	<MilkCum_Research_BasicBondage.label>基础拘束装备</MilkCum_Research_BasicBondage.label>
+	<MilkCum_Research_BasicBondage.description>无锁拘束。解锁臂缚、腿缚、眼罩、口球，以及无锁贞操带与贞操笼。</MilkCum_Research_BasicBondage.description>
+	<MilkCum_Research_AdvancedBondage.label>高级与可锁拘束</MilkCum_Research_AdvancedBondage.label>
+	<MilkCum_Research_AdvancedBondage.description>可上锁拘束与串联束缚。解锁全息锁拘束、链甲、乳头腕铐与可上锁便携泵。</MilkCum_Research_AdvancedBondage.description>
+	<MilkCum_Research_ElectricToys.label>电动刺激器具</MilkCum_Research_ElectricToys.label>
+	<MilkCum_Research_ElectricToys.description>电力刺激器具。解锁乳头震动器，以及阴道或肛用震动器。</MilkCum_Research_ElectricToys.description>
+	<MilkCum_Research_BasicFuckMachines.label>基础炮机</MilkCum_Research_BasicFuckMachines.label>
+	<MilkCum_Research_BasicFuckMachines.description>手动炮机。解锁木制炮机、泻精凳与鞍式炮机。</MilkCum_Research_BasicFuckMachines.description>
+	<MilkCum_Research_ElectricFuckMachines.label>电动炮机</MilkCum_Research_ElectricFuckMachines.label>
+	<MilkCum_Research_ElectricFuckMachines.description>电力炮机。解锁自动炮机椅。</MilkCum_Research_ElectricFuckMachines.description>
+	<MilkCum_Research_WearablePumps.label>穿戴泵</MilkCum_Research_WearablePumps.label>
+	<MilkCum_Research_WearablePumps.description>穿戴式收集泵。解锁便携吸奶泵、吸阴泵与吸精泵。</MilkCum_Research_WearablePumps.description>
+	<MilkCum_Research_BedsidePumpStation.label>床边泵站</MilkCum_Research_BedsidePumpStation.label>
+	<MilkCum_Research_BedsidePumpStation.description>收集穿戴泵产出的床边站。</MilkCum_Research_BedsidePumpStation.description>
+	<MilkCum_Research_ElectricMilking.label>电动挤奶泵</MilkCum_Research_ElectricMilking.label>
+	<MilkCum_Research_ElectricMilking.description>给人用的电力挤奶与高级体液收集。解锁电动挤奶泵与高级精液桶。</MilkCum_Research_ElectricMilking.description>
+	<MilkCum_Research_MilkPipelines.label>动物奶管网</MilkCum_Research_MilkPipelines.label>
+	<MilkCum_Research_MilkPipelines.description>动物挤奶站与自动输送动物奶的管网。管道建筑需要 Vanilla Expanded Framework。</MilkCum_Research_MilkPipelines.description>
 </LanguageData>

@@ -16,6 +16,7 @@
     <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
     <surgeryOutcomeEffect>KCD_CosmeticOutcome</surgeryOutcomeEffect>
     <skillRequirements><Medicine>2</Medicine></skillRequirements>
+    <researchPrerequisite>MilkCum_Research_BasicPiercing</researchPrerequisite>
     <dontShowIfAnyIngredientMissing>true</dontShowIfAnyIngredientMissing>
     <recipeUsers>
       <li>Human</li>
@@ -67,6 +68,7 @@
     <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
     <surgeryOutcomeEffect>KCD_CosmeticOutcome</surgeryOutcomeEffect>
     <skillRequirements><Medicine>2</Medicine></skillRequirements>
+    <researchPrerequisite>MilkCum_Research_AdvancedPiercing</researchPrerequisite>
     <dontShowIfAnyIngredientMissing>true</dontShowIfAnyIngredientMissing>
     <recipeUsers>
       <li>Human</li>

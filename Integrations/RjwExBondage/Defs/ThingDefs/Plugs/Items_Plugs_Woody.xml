@@ -19,6 +19,9 @@
 				<li>CraftingSpot</li>
 			</recipeUsers>
 		</recipeMaker>
+		<researchPrerequisites>
+			<li>MilkCum_Research_NonPiercingGear</li>
+		</researchPrerequisites>
 	</rjwex.anal_plug_def>
 	
 	<!--S-size-->	

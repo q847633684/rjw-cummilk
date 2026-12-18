@@ -85,12 +85,10 @@ public static class Lang
         if (MilkCumDefOf.MilkCum_MilkingPump != null)
         {
             MilkCumDefOf.MilkCum_MilkingPump.SetDefaultLabel(Lang.Join(Lang.Milking.CapitalizeFirst(), Lang.Pump));
-            MilkCumDefOf.MilkCum_MilkingPump.SetDefaultDesc(Lang.DesignatedFor.Replace("{0}", Lang.Join(Lang.Milking, $"({Lang.Self})")));
         }
         if (MilkCumDefOf.MilkCum_MilkingElectric != null)
         {
             MilkCumDefOf.MilkCum_MilkingElectric.SetDefaultLabel(Lang.Join(Lang.Electric, Lang.Milking, Lang.Pump));
-            MilkCumDefOf.MilkCum_MilkingElectric.SetDefaultDesc(Lang.DesignatedFor.Replace("{0}", Lang.Join(Lang.Milking, $"({Lang.Self})")));
         }
     }
     public static DefInjectionPackage.DefInjection DefInjectionFor(this Def def, string field)

@@ -4,7 +4,7 @@
 	<ThingDef ParentName="ApparelNoQualityBase">
 		<defName>MilkCum_PortableBreastPump</defName>
 		<label>portable breast pump</label>
-		<description>A wearable breast pump that sits against bare skin (conflicts with bras and breast chastity; T-shirts, collared shirts, and coats can go over it). The wearer toggles it freely with no permission gate. While on it keeps sucking — even empty — stimulating production; milk bottles into inventory when a full unit accumulates. Requires basic milking research.</description>
+		<description>A wearable breast pump that sits against bare skin (conflicts with bras and breast chastity; T-shirts, collared shirts, and coats can go over it). The wearer toggles it freely with no permission gate. While on it keeps sucking — even empty — stimulating production; milk bottles into inventory when a full unit accumulates. Requires wearable pumps research.</description>
 		<techLevel>Industrial</techLevel>
 		<tickerType>Rare</tickerType>
 		<graphicData>
@@ -29,7 +29,7 @@
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Smith</effectWorking>
 			<soundWorking>Recipe_Smith</soundWorking>
-			<researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_WearablePumps</researchPrerequisite>
 			<recipeUsers>
 				<li>TableMachining</li>
 				<li>ElectricSmithy</li>

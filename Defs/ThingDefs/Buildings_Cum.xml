@@ -67,6 +67,9 @@
 				</supportedFluids>
 			</li>
 		</modExtensions>
+		<researchPrerequisites>
+			<li>MilkCum_Research_BasicMilking</li>
+		</researchPrerequisites>
 	</ThingDef>
 
 	<ThingDef ParentName="FurnitureBase">
@@ -167,7 +170,7 @@
 			</li>
 		</modExtensions>
 		<researchPrerequisites>
-			<li>Electricity</li>
+			<li>MilkCum_Research_ElectricMilking</li>
 		</researchPrerequisites>
 	</ThingDef>
 </Defs>

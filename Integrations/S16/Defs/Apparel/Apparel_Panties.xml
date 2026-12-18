@@ -53,7 +53,7 @@
         </comps>
         <recipeMaker>
             <researchPrerequisites>
-                <li>S16_Apparel</li>
+                <li>MilkCum_Research_IntimateApparel</li>
             </researchPrerequisites>
         </recipeMaker>
     </ThingDef>
@@ -110,7 +110,7 @@
         </comps>
         <recipeMaker>
             <researchPrerequisites>
-                <li>S16_Apparel</li>
+                <li>MilkCum_Research_IntimateApparel</li>
             </researchPrerequisites>
         </recipeMaker>
     </ThingDef>
@@ -167,7 +167,7 @@
         </comps>
         <recipeMaker>
             <researchPrerequisites>
-                <li>S16_Apparel</li>
+                <li>MilkCum_Research_IntimateApparel</li>
             </researchPrerequisites>
         </recipeMaker>
     </ThingDef>
@@ -225,7 +225,7 @@
         </comps>
         <recipeMaker>
             <researchPrerequisites>
-                <li>S16_ComplexApparel</li>
+                <li>MilkCum_Research_NonPiercingGear</li>
             </researchPrerequisites>
         </recipeMaker>
     </ThingDef>

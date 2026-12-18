@@ -93,7 +93,7 @@
             <ComponentIndustrial>1</ComponentIndustrial>
         </costList>
         <researchPrerequisites>
-            <li>MilkCum_Research_MilkingStation</li>
+            <li>MilkCum_Research_ElectricMilking</li>
         </researchPrerequisites>
     </ThingDef>
 
@@ -140,7 +140,7 @@
             <ComponentIndustrial>1</ComponentIndustrial>
         </costList>
         <researchPrerequisites>
-            <li>MilkCum_Research_MilkingStation</li>
+            <li>MilkCum_Research_MilkPipelines</li>
         </researchPrerequisites>
     </ThingDef>
 </Defs>

@@ -29,7 +29,10 @@
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Smith</effectWorking>
 			<soundWorking>Recipe_Smith</soundWorking>
-			<researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+			<researchPrerequisites>
+				<li>MilkCum_Research_AdvancedBondage</li>
+				<li>MilkCum_Research_WearablePumps</li>
+			</researchPrerequisites>
 			<recipeUsers>
 				<li>TableMachining</li>
 				<li>ElectricSmithy</li>
@@ -97,7 +100,10 @@
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Smith</effectWorking>
 			<soundWorking>Recipe_Smith</soundWorking>
-			<researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+			<researchPrerequisites>
+				<li>MilkCum_Research_AdvancedBondage</li>
+				<li>MilkCum_Research_WearablePumps</li>
+			</researchPrerequisites>
 			<recipeUsers>
 				<li>TableMachining</li>
 				<li>ElectricSmithy</li>
@@ -166,7 +172,10 @@
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Smith</effectWorking>
 			<soundWorking>Recipe_Smith</soundWorking>
-			<researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+			<researchPrerequisites>
+				<li>MilkCum_Research_AdvancedBondage</li>
+				<li>MilkCum_Research_WearablePumps</li>
+			</researchPrerequisites>
 			<recipeUsers>
 				<li>TableMachining</li>
 				<li>ElectricSmithy</li>

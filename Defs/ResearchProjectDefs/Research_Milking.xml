@@ -1,43 +1,265 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
+	<ResearchTabDef>
+		<defName>MilkCum_ResearchTab</defName>
+		<label>MilkCum</label>
+	</ResearchTabDef>
+
+	<!-- 统一总入口。纳米连体衣研究按用户要求以后再做，本树先不放毕业节点。 -->
 	<ResearchProjectDef>
 		<defName>MilkCum_Research_BasicMilking</defName>
-		<label>basic milking</label>
-		<description>Manual milking pumps and basic dairy hygiene. Unlocks the hand milking pump, portable breast/cum/vagina pumps, and mastitis salve.</description>
-		<baseCost>400</baseCost>
+		<label>basic milking and fluid collection</label>
+		<description>Manual milking, basic dairy hygiene, and simple fluid collection. Unlocks the hand milking pump, nursing pads, mastitis salve, human milk products, semen cooking, and the basic cum bucket.</description>
+		<baseCost>300</baseCost>
 		<techLevel>Neolithic</techLevel>
+		<tab>MilkCum_ResearchTab</tab>
 		<researchViewX>0</researchViewX>
-		<researchViewY>4.5</researchViewY>
+		<researchViewY>5</researchViewY>
 		<tags>
 			<li>ClassicStart</li>
 		</tags>
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_MilkingStation</defName>
-		<label>milking station</label>
-		<description>Powered milking equipment for humanlikes, an animal milking station, and clinical treatment of mastitis.</description>
-		<baseCost>800</baseCost>
+		<defName>MilkCum_Research_BasicFluidDrugs</defName>
+		<label>basic fluid drugs</label>
+		<description>Simple drugs made from body fluids. Unlocks lubricant gel, intimate scent oil, oxytocin spray, lecithin, and galactagogues at a drug lab.</description>
+		<baseCost>500</baseCost>
 		<techLevel>Industrial</techLevel>
+		<tab>MilkCum_ResearchTab</tab>
 		<prerequisites>
 			<li>MilkCum_Research_BasicMilking</li>
-			<li>Electricity</li>
+			<li>DrugProduction</li>
 		</prerequisites>
 		<researchViewX>1</researchViewX>
-		<researchViewY>4.5</researchViewY>
+		<researchViewY>6.5</researchViewY>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>MilkCum_Research_AdvancedLactation</defName>
+		<label>advanced lactation drugs</label>
+		<description>Stronger lactation induction. Unlocks prolactin and lucilactin.</description>
+		<baseCost>900</baseCost>
+		<techLevel>Industrial</techLevel>
+		<tab>MilkCum_ResearchTab</tab>
+		<prerequisites>
+			<li>MilkCum_Research_BasicFluidDrugs</li>
+			<li>MedicineProduction</li>
+		</prerequisites>
+		<researchViewX>2</researchViewX>
+		<researchViewY>6.5</researchViewY>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>MilkCum_Research_ReproductiveMedicine</defName>
+		<label>reproductive medicine</label>
+		<description>Clinical reproductive care. Unlocks donor insemination syringes and surgery, and clinical treatment of mastitis.</description>
+		<baseCost>800</baseCost>
+		<techLevel>Industrial</techLevel>
+		<tab>MilkCum_ResearchTab</tab>
+		<prerequisites>
+			<li>MilkCum_Research_BasicMilking</li>
+			<li>MedicineProduction</li>
+		</prerequisites>
+		<researchViewX>1</researchViewX>
+		<researchViewY>5.75</researchViewY>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>MilkCum_Research_BasicPiercing</defName>
+		<label>basic piercing</label>
+		<description>Simple piercing work. Unlocks piercing surgeries, studs, rings, wooden nipple pins, and basic nipple rings.</description>
+		<baseCost>500</baseCost>
+		<techLevel>Medieval</techLevel>
+		<tab>MilkCum_ResearchTab</tab>
+		<prerequisites>
+			<li>MilkCum_Research_BasicMilking</li>
+			<li>Smithing</li>
+		</prerequisites>
+		<researchViewX>1</researchViewX>
+		<researchViewY>4.25</researchViewY>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>MilkCum_Research_AdvancedPiercing</defName>
+		<label>advanced piercing</label>
+		<description>Decorative and linked piercing jewelry. Unlocks body chains, dangles, bells, weights, plugs, leash rings, wands, corset lacing, and heavy nipple rings.</description>
+		<baseCost>900</baseCost>
+		<techLevel>Industrial</techLevel>
+		<tab>MilkCum_ResearchTab</tab>
+		<prerequisites>
+			<li>MilkCum_Research_BasicPiercing</li>
+			<li>Machining</li>
+		</prerequisites>
+		<researchViewX>2</researchViewX>
+		<researchViewY>4.25</researchViewY>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>MilkCum_Research_NonPiercingGear</defName>
+		<label>non-piercing gear</label>
+		<description>Gear that does not need a piercing. Unlocks nipple stickers, intimate tape, nipple clamps, and non-powered plugs.</description>
+		<baseCost>350</baseCost>
+		<techLevel>Medieval</techLevel>
+		<tab>MilkCum_ResearchTab</tab>
+		<prerequisites>
+			<li>MilkCum_Research_BasicMilking</li>
+			<li>Smithing</li>
+		</prerequisites>
+		<researchViewX>1</researchViewX>
+		<researchViewY>3.5</researchViewY>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>MilkCum_Research_IntimateApparel</defName>
+		<label>intimate apparel</label>
+		<description>Simple and complex intimate clothing. Unlocks dresses, tops, skirts, and panties.</description>
+		<baseCost>400</baseCost>
+		<techLevel>Medieval</techLevel>
+		<tab>MilkCum_ResearchTab</tab>
+		<prerequisites>
+			<li>MilkCum_Research_NonPiercingGear</li>
+			<li>ComplexClothing</li>
+		</prerequisites>
+		<researchViewX>2</researchViewX>
+		<researchViewY>3.5</researchViewY>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>MilkCum_Research_BasicBondage</defName>
+		<label>basic bondage</label>
+		<description>Unlocked bondage gear. Unlocks armbinders, legbinders, blindfolds, gags, and unlocked chastity belts and cages.</description>
+		<baseCost>400</baseCost>
+		<techLevel>Medieval</techLevel>
+		<tab>MilkCum_ResearchTab</tab>
+		<prerequisites>
+			<li>MilkCum_Research_IntimateApparel</li>
+		</prerequisites>
+		<researchViewX>3</researchViewX>
+		<researchViewY>2.75</researchViewY>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>MilkCum_Research_AdvancedBondage</defName>
+		<label>lockable bondage</label>
+		<description>Lockable bondage and linked restraints. Unlocks hololocked bondage gear, chain harnesses, nipple wrist cuffs, and lockable portable pumps.</description>
+		<baseCost>800</baseCost>
+		<techLevel>Industrial</techLevel>
+		<tab>MilkCum_ResearchTab</tab>
+		<prerequisites>
+			<li>MilkCum_Research_BasicBondage</li>
+			<li>Machining</li>
+		</prerequisites>
+		<researchViewX>4</researchViewX>
+		<researchViewY>2.75</researchViewY>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>MilkCum_Research_ElectricToys</defName>
+		<label>electric toys</label>
+		<description>Powered stimulation gear. Unlocks nipple vibrators and vaginal or anal vibrators.</description>
+		<baseCost>700</baseCost>
+		<techLevel>Industrial</techLevel>
+		<tab>MilkCum_ResearchTab</tab>
+		<prerequisites>
+			<li>MilkCum_Research_IntimateApparel</li>
+			<li>MilkCum_Research_AdvancedLactation</li>
+			<li>Electricity</li>
+			<li>Machining</li>
+		</prerequisites>
+		<researchViewX>3</researchViewX>
+		<researchViewY>4.25</researchViewY>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>MilkCum_Research_BasicFuckMachines</defName>
+		<label>basic mount stimulators</label>
+		<description>Manual mount stimulators. Unlocks the wooden mount, drain stool, and saddle mount.</description>
+		<baseCost>450</baseCost>
+		<techLevel>Industrial</techLevel>
+		<tab>MilkCum_ResearchTab</tab>
+		<prerequisites>
+			<li>MilkCum_Research_IntimateApparel</li>
+			<li>MilkCum_Research_BasicFluidDrugs</li>
+			<li>ComplexFurniture</li>
+		</prerequisites>
+		<researchViewX>3</researchViewX>
+		<researchViewY>5</researchViewY>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>MilkCum_Research_ElectricFuckMachines</defName>
+		<label>powered mount stimulators</label>
+		<description>Powered mount stimulators. Unlocks the automatic mount chair.</description>
+		<baseCost>850</baseCost>
+		<techLevel>Industrial</techLevel>
+		<tab>MilkCum_ResearchTab</tab>
+		<prerequisites>
+			<li>MilkCum_Research_BasicFuckMachines</li>
+			<li>MilkCum_Research_ElectricToys</li>
+			<li>MilkCum_Research_AdvancedLactation</li>
+			<li>MicroelectronicsBasics</li>
+		</prerequisites>
+		<researchViewX>4</researchViewX>
+		<researchViewY>5</researchViewY>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>MilkCum_Research_WearablePumps</defName>
+		<label>wearable pumps</label>
+		<description>Wearable collection pumps. Unlocks portable breast, vagina, and cum pumps.</description>
+		<baseCost>650</baseCost>
+		<techLevel>Industrial</techLevel>
+		<tab>MilkCum_ResearchTab</tab>
+		<prerequisites>
+			<li>MilkCum_Research_IntimateApparel</li>
+			<li>MilkCum_Research_ElectricFuckMachines</li>
+			<li>MilkCum_Research_AdvancedLactation</li>
+			<li>MicroelectronicsBasics</li>
+		</prerequisites>
+		<researchViewX>5</researchViewX>
+		<researchViewY>4.25</researchViewY>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>MilkCum_Research_BedsidePumpStation</defName>
+		<label>bedside pump station</label>
+		<description>A bedside station that collects output from wearable pumps.</description>
+		<baseCost>800</baseCost>
+		<techLevel>Industrial</techLevel>
+		<tab>MilkCum_ResearchTab</tab>
+		<prerequisites>
+			<li>MilkCum_Research_WearablePumps</li>
+		</prerequisites>
+		<researchViewX>6</researchViewX>
+		<researchViewY>4.25</researchViewY>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>MilkCum_Research_ElectricMilking</defName>
+		<label>electric milking</label>
+		<description>Powered humanlike milking and advanced fluid collection. Unlocks the electric milking pump and the advanced cum bucket.</description>
+		<baseCost>750</baseCost>
+		<techLevel>Industrial</techLevel>
+		<tab>MilkCum_ResearchTab</tab>
+		<prerequisites>
+			<li>MilkCum_Research_ElectricFuckMachines</li>
+		</prerequisites>
+		<researchViewX>5</researchViewX>
+		<researchViewY>5.75</researchViewY>
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
 		<defName>MilkCum_Research_MilkPipelines</defName>
-		<label>milk pipelines</label>
-		<description>Pipe networks for automatic milk transfer (requires Vanilla Expanded Framework pipe buildings).</description>
-		<baseCost>1200</baseCost>
+		<label>animal milk pipelines</label>
+		<description>Animal milking stations and pipe networks for automatic animal milk transfer. Pipe buildings require Vanilla Expanded Framework.</description>
+		<baseCost>1000</baseCost>
 		<techLevel>Industrial</techLevel>
+		<tab>MilkCum_ResearchTab</tab>
 		<prerequisites>
-			<li>MilkCum_Research_MilkingStation</li>
+			<li>MilkCum_Research_ElectricMilking</li>
 		</prerequisites>
-		<researchViewX>2</researchViewX>
-		<researchViewY>4.5</researchViewY>
+		<researchViewX>6</researchViewX>
+		<researchViewY>5.75</researchViewY>
 	</ResearchProjectDef>
-
 </Defs>
