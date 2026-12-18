@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_LockPortableBreastPump.label>给便携吸奶泵加锁</MilkCum_LockPortableBreastPump.label>
+	<MilkCum_LockPortableBreastPump.description>给便携吸奶泵加装全息锁。</MilkCum_LockPortableBreastPump.description>
+	<MilkCum_LockPortableBreastPump.jobString>正在给便携吸奶泵加锁。</MilkCum_LockPortableBreastPump.jobString>
+	<MilkCum_LockPortableCumPump.label>给便携吸精泵加锁</MilkCum_LockPortableCumPump.label>
+	<MilkCum_LockPortableCumPump.description>给便携吸精泵加装全息锁。</MilkCum_LockPortableCumPump.description>
+	<MilkCum_LockPortableCumPump.jobString>正在给便携吸精泵加锁。</MilkCum_LockPortableCumPump.jobString>
+	<MilkCum_LockPortableVaginaPump.label>给便携吸阴泵加锁</MilkCum_LockPortableVaginaPump.label>
+	<MilkCum_LockPortableVaginaPump.description>给便携吸阴泵加装全息锁。</MilkCum_LockPortableVaginaPump.description>
+	<MilkCum_LockPortableVaginaPump.jobString>正在给便携吸阴泵加锁。</MilkCum_LockPortableVaginaPump.jobString>
+</LanguageData>

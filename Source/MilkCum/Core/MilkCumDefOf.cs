@@ -65,6 +65,12 @@ public static class MilkCumDefOf
     public static ThingDef MilkCum_FrozenBreastMilk;
     public static RecipeDef MilkCum_PackFrozenBreastMilk;
     public static RecipeDef MilkCum_ThawFrozenBreastMilk;
+    [MayRequire("rim.job.world")]
+    public static RecipeDef MilkCum_LockPortableBreastPump;
+    [MayRequire("rim.job.world")]
+    public static RecipeDef MilkCum_LockPortableCumPump;
+    [MayRequire("rim.job.world")]
+    public static RecipeDef MilkCum_LockPortableVaginaPump;
     public static ResearchProjectDef MilkCum_Research_BasicMilking;
     public static ResearchProjectDef MilkCum_Research_MilkPipelines;
     public static WorkGiverDef MilkCum_MilkEntity;

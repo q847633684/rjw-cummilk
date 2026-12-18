@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <AnalPlugExpandable.label>可扩式肛塞（带锁）</AnalPlugExpandable.label>
-  <AnalPlugExpandable.description>可扩式肛塞。装备全息锁。</AnalPlugExpandable.description>
+  <AnalPlugExpandable.description>可扩式肛塞，已加装全息锁。由无锁可扩式肛塞改装。</AnalPlugExpandable.description>
   <AnalPlugExpandable.comps.0.useLabel>装备</AnalPlugExpandable.comps.0.useLabel>
   <AnalPlugExpandableUL.label>可扩式肛塞</AnalPlugExpandableUL.label>
   <AnalPlugExpandableUL.description>无锁版可扩式肛塞。</AnalPlugExpandableUL.description>

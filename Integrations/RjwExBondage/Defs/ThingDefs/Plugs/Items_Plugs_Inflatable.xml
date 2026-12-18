@@ -4,7 +4,7 @@
 	<rjwex.anal_plug_def ParentName="AnalPlugBase">
 		<defName>AnalPlugExpandable</defName>
 		<label>(lockable)expandable anal plug</label>
-		<description>An Expandable anal plug equipped with a hololock.</description>
+		<description>An expandable anal plug fitted with a hololock. Made by locking an unlocked expandable anal plug.</description>
 		<techLevel>Industrial</techLevel>
 		<graphicData>
 			<texPath>Items/Plugs/ExPlug/AnalPlugExpandable</texPath>
@@ -23,22 +23,6 @@
 		<stuffCategories>
 			<li>Leathery</li>
 		</stuffCategories>
-		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_NonPiercingGear</researchPrerequisite>
-			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
-			<workSkill>Crafting</workSkill>
-			<effectWorking>Smith</effectWorking>
-			<soundWorking>Recipe_Machining</soundWorking>
-			<unfinishedThingDef>UnfinishedArmor</unfinishedThingDef>
-			<recipeUsers>
-				<li>TableMachining</li>
-			</recipeUsers>
-		</recipeMaker>
-		<costStuffCount>5</costStuffCount>
-		<costList>
-			<ComponentIndustrial>1</ComponentIndustrial>
-			<Hololock>1</Hololock>
-		</costList>
 		<blocks_anus>true</blocks_anus>
 	</rjwex.anal_plug_def>
 	

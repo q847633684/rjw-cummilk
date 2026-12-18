@@ -32,9 +32,6 @@
 			<researchPrerequisite>MilkCum_Research_WearablePumps</researchPrerequisite>
 			<recipeUsers>
 				<li>TableMachining</li>
-				<li>ElectricSmithy</li>
-				<li>FueledSmithy</li>
-				<li>CraftingSpot</li>
 			</recipeUsers>
 			<skillRequirements>
 				<Crafting>4</Crafting>

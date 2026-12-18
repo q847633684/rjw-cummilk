@@ -4,7 +4,7 @@
 	<rjw.bondage_gear_def ParentName="BondageGearBase">
 		<defName>MilkCum_LockedPortableBreastPump</defName>
 		<label>locked portable breast pump</label>
-		<description>Hololocked wearable pump on bare skin (conflicts with bras and other breast devices; T-shirts and coats still fit). Wearer cannot remove it. Toggle requires a matching Holokey. On: keeps sucking even when empty (boosts production). Off: seals breasts (blocks all milking/suckling) with engorgement risk. Reinforces dairy-livestock feel.</description>
+		<description>Hololocked wearable pump on bare skin (conflicts with bras and other breast devices; T-shirts and coats still fit). Made by fitting a hololock onto a portable breast pump. Wearer cannot remove it. Toggle requires a matching Holokey. On: keeps sucking even when empty (boosts production). Off: seals breasts (blocks all milking/suckling) with engorgement risk. Reinforces dairy-livestock feel. Requires lockable bondage and wearable pumps research.</description>
 		<tickerType>Rare</tickerType>
 		<graphicData>
 			<texPath>Things/Item/Apparel/PortableBreastPump</texPath>
@@ -19,29 +19,6 @@
 			<Mass>1.4</Mass>
 			<EquipDelay>4</EquipDelay>
 		</statBases>
-		<costList>
-			<Steel>50</Steel>
-			<ComponentIndustrial>2</ComponentIndustrial>
-			<Hololock>1</Hololock>
-		</costList>
-		<recipeMaker>
-			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
-			<workSkill>Crafting</workSkill>
-			<effectWorking>Smith</effectWorking>
-			<soundWorking>Recipe_Smith</soundWorking>
-			<researchPrerequisites>
-				<li>MilkCum_Research_AdvancedBondage</li>
-				<li>MilkCum_Research_WearablePumps</li>
-			</researchPrerequisites>
-			<recipeUsers>
-				<li>TableMachining</li>
-				<li>ElectricSmithy</li>
-				<li>FueledSmithy</li>
-			</recipeUsers>
-			<skillRequirements>
-				<Crafting>6</Crafting>
-			</skillRequirements>
-		</recipeMaker>
 		<thingCategories>
 			<li>MilkCum_PumpsPlugs</li>
 		</thingCategories>
@@ -75,7 +52,7 @@
 	<rjw.bondage_gear_def ParentName="BondageGearBase">
 		<defName>MilkCum_LockedPortableCumPump</defName>
 		<label>locked portable cum pump</label>
-		<description>Hololocked wearable cum pump on bare skin (conflicts with chastity belts/cages and vagina pumps; outer pants can go over it). Wearer cannot remove it. Toggle requires a matching Holokey. On: draws penile cum into bottles. Off: seals genitals like a chastity belt (blocks deflate). Reinforces restraint feel.</description>
+		<description>Hololocked wearable cum pump on bare skin (conflicts with chastity belts/cages and vagina pumps; outer pants can go over it). Made by fitting a hololock onto a portable cum pump. Wearer cannot remove it. Toggle requires a matching Holokey. On: draws penile cum into bottles. Off: seals genitals like a chastity belt (blocks deflate). Reinforces restraint feel. Requires lockable bondage and wearable pumps research.</description>
 		<tickerType>Rare</tickerType>
 		<graphicData>
 			<texPath>Things/Item/Apparel/PortableCumPump</texPath>
@@ -90,29 +67,6 @@
 			<Mass>1.4</Mass>
 			<EquipDelay>4</EquipDelay>
 		</statBases>
-		<costList>
-			<Steel>50</Steel>
-			<ComponentIndustrial>2</ComponentIndustrial>
-			<Hololock>1</Hololock>
-		</costList>
-		<recipeMaker>
-			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
-			<workSkill>Crafting</workSkill>
-			<effectWorking>Smith</effectWorking>
-			<soundWorking>Recipe_Smith</soundWorking>
-			<researchPrerequisites>
-				<li>MilkCum_Research_AdvancedBondage</li>
-				<li>MilkCum_Research_WearablePumps</li>
-			</researchPrerequisites>
-			<recipeUsers>
-				<li>TableMachining</li>
-				<li>ElectricSmithy</li>
-				<li>FueledSmithy</li>
-			</recipeUsers>
-			<skillRequirements>
-				<Crafting>6</Crafting>
-			</skillRequirements>
-		</recipeMaker>
 		<thingCategories>
 			<li>MilkCum_PumpsPlugs</li>
 		</thingCategories>
@@ -147,7 +101,7 @@
 	<rjw.bondage_gear_def ParentName="BondageGearBase">
 		<defName>MilkCum_LockedPortableVaginaPump</defName>
 		<label>locked portable vagina pump</label>
-		<description>Hololocked wearable vagina pump on bare skin (conflicts with chastity belts/cages and cum pumps; outer pants can go over it). Wearer cannot remove it. Toggle requires a matching Holokey. On: drains vaginal GirlCum into bottles. Off: seals genitals like a chastity belt. Reinforces restraint feel.</description>
+		<description>Hololocked wearable vagina pump on bare skin (conflicts with chastity belts/cages and cum pumps; outer pants can go over it). Made by fitting a hololock onto a portable vagina pump. Wearer cannot remove it. Toggle requires a matching Holokey. On: drains vaginal GirlCum into bottles. Off: seals genitals like a chastity belt. Reinforces restraint feel. Requires lockable bondage and wearable pumps research.</description>
 		<tickerType>Rare</tickerType>
 		<graphicData>
 			<texPath>Things/Item/Apparel/PortableVaginaPump</texPath>
@@ -162,29 +116,6 @@
 			<Mass>1.4</Mass>
 			<EquipDelay>4</EquipDelay>
 		</statBases>
-		<costList>
-			<Steel>50</Steel>
-			<ComponentIndustrial>2</ComponentIndustrial>
-			<Hololock>1</Hololock>
-		</costList>
-		<recipeMaker>
-			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
-			<workSkill>Crafting</workSkill>
-			<effectWorking>Smith</effectWorking>
-			<soundWorking>Recipe_Smith</soundWorking>
-			<researchPrerequisites>
-				<li>MilkCum_Research_AdvancedBondage</li>
-				<li>MilkCum_Research_WearablePumps</li>
-			</researchPrerequisites>
-			<recipeUsers>
-				<li>TableMachining</li>
-				<li>ElectricSmithy</li>
-				<li>FueledSmithy</li>
-			</recipeUsers>
-			<skillRequirements>
-				<Crafting>6</Crafting>
-			</skillRequirements>
-		</recipeMaker>
 		<thingCategories>
 			<li>MilkCum_PumpsPlugs</li>
 		</thingCategories>
