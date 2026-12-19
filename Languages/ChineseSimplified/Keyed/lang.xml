@@ -871,5 +871,16 @@
     <MilkCum.DonorSemenInspect>供体：{0} · 活力 {1}</MilkCum.DonorSemenInspect>
     <MilkCum.InseminationSuccess>{0}：人工授精成功。</MilkCum.InseminationSuccess>
     <MilkCum.InseminationFail>{0}：人工授精未成功。</MilkCum.InseminationFail>
+    <MilkCum.ChastityCage.LabelSmall>{0}（小号）</MilkCum.ChastityCage.LabelSmall>
+    <MilkCum.ChastityCage.LabelMicro>{0}（微号）</MilkCum.ChastityCage.LabelMicro>
+    <MilkCum.ChastityCage.SizeStandard>标准</MilkCum.ChastityCage.SizeStandard>
+    <MilkCum.ChastityCage.SizeSmall>小号</MilkCum.ChastityCage.SizeSmall>
+    <MilkCum.ChastityCage.SizeMicro>微号</MilkCum.ChastityCage.SizeMicro>
+    <MilkCum.ChastityCage.InspectStandard>贞操笼尺寸：标准（不会萎缩）</MilkCum.ChastityCage.InspectStandard>
+    <MilkCum.ChastityCage.InspectSmall>贞操笼尺寸：小号（长期佩戴会缓慢萎缩至 0.25）</MilkCum.ChastityCage.InspectSmall>
+    <MilkCum.ChastityCage.InspectMicro>贞操笼尺寸：微号（长期佩戴会缓慢萎缩至 0.05）</MilkCum.ChastityCage.InspectMicro>
+    <MilkCum.ChastityCage.SizeGizmo>尺寸：{0}</MilkCum.ChastityCage.SizeGizmo>
+    <MilkCum.ChastityCage.SizeGizmoDesc>在标准、小号、微号之间切换此贞操笼尺寸。上锁状态下需要配对密钥才能调节。</MilkCum.ChastityCage.SizeGizmoDesc>
+    <MilkCum.ChastityCage.NeedKey>已上锁：需要配对密钥才能调节贞操笼尺寸。</MilkCum.ChastityCage.NeedKey>
 </LanguageData>
 

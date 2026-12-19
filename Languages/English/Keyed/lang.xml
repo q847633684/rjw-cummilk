@@ -871,5 +871,16 @@
     <MilkCum.LatexAssim.EntityRemoteInactive>Remote neural control: Inactive (requires same-map producer with neural key)</MilkCum.LatexAssim.EntityRemoteInactive>
     <MilkCum.LatexAssim.EntityLayerCounts>Finalized by layer: L1 {0} · L2 {1} · L3 {2} · L4 {3} · L5 {4}</MilkCum.LatexAssim.EntityLayerCounts>
     <MilkCum.LatexAssim.EntityCapabilities>Permanent abilities: elastic armor &amp; bleed reduction · limb/eye/jaw/spine/brain boosts · anti-fracture/dismemberment (-25% dmg) · rapid tube healing/scars/regrowth · suit decay ×0.35</MilkCum.LatexAssim.EntityCapabilities>
+    <MilkCum.ChastityCage.LabelSmall>{0} (small)</MilkCum.ChastityCage.LabelSmall>
+    <MilkCum.ChastityCage.LabelMicro>{0} (micro)</MilkCum.ChastityCage.LabelMicro>
+    <MilkCum.ChastityCage.SizeStandard>standard</MilkCum.ChastityCage.SizeStandard>
+    <MilkCum.ChastityCage.SizeSmall>small</MilkCum.ChastityCage.SizeSmall>
+    <MilkCum.ChastityCage.SizeMicro>micro</MilkCum.ChastityCage.SizeMicro>
+    <MilkCum.ChastityCage.InspectStandard>Cage size: standard (no shrinkage)</MilkCum.ChastityCage.InspectStandard>
+    <MilkCum.ChastityCage.InspectSmall>Cage size: small (gradually shrinks natural penis down to 0.25)</MilkCum.ChastityCage.InspectSmall>
+    <MilkCum.ChastityCage.InspectMicro>Cage size: micro (gradually shrinks natural penis down to 0.05)</MilkCum.ChastityCage.InspectMicro>
+    <MilkCum.ChastityCage.SizeGizmo>Size: {0}</MilkCum.ChastityCage.SizeGizmo>
+    <MilkCum.ChastityCage.SizeGizmoDesc>Adjust this chastity cage between standard, small, and micro sizes. While locked, changing size requires the matching key.</MilkCum.ChastityCage.SizeGizmoDesc>
+    <MilkCum.ChastityCage.NeedKey>Locked: requires the matching key to adjust cage size.</MilkCum.ChastityCage.NeedKey>
 </LanguageData>
 
