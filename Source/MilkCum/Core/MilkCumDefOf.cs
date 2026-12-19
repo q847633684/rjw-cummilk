@@ -14,14 +14,65 @@ public static class MilkCumDefOf
     public static ThingDef MilkCum_AnimalMilkingStation;
     public static ThingDef MilkCum_PortableBreastPump;
     public static ThingDef MilkCum_NanoBodysuit;
+    public static ThingDef MilkCum_LivingLatex;
+    public static HediffDef MilkCum_LivingLatexState;
+    public static HediffDef MilkCum_LivingLatexLineage_HumanMilk;
+    public static HediffDef MilkCum_LivingLatexLineage_Cum;
+    public static HediffDef MilkCum_LivingLatexLineage_GirlCum;
+    public static RecipeDef MilkCum_SynthesizeLivingLatex_HumanMilk;
+    public static RecipeDef MilkCum_SynthesizeLivingLatex_Cum;
+    [MayRequire("rim.job.world")]
+    public static RecipeDef MilkCum_SynthesizeLivingLatex_GirlCum;
+    public static ThoughtDef MilkCum_LivingLatexStateThought;
+    public static JobDef MilkCum_FieldRepairLivingLatex;
+    public static ThingDef MilkCum_LivingLatexTube;
+    public static ThingDef MilkCum_FluidFeedMachine;
+    public static JobDef MilkCum_RefuelLivingLatexTube;
+    public static JobDef MilkCum_EnterLivingLatexTube;
+    public static JobDef MilkCum_CarryToLivingLatexTube;
+    public static JobDef MilkCum_RefuelFluidFeedMachine;
+    public static JobDef MilkCum_UseFluidFeedMachine;
+    public static JobDef MilkCum_ForceFluidFeedMachine;
+    public static HediffDef MilkCum_TubeStasis;
+    public static HediffDef MilkCum_SlipperyLatexResidue;
+    public static HediffDef MilkCum_LivingLatexRejection;
+    public static ThoughtDef MilkCum_LivingLatexRejectionThought;
+    public static HediffDef MilkCum_LatexAssimilationController;
+    public static HediffDef MilkCum_LatexPart_Skin;
+    public static HediffDef MilkCum_LatexPart_Arm;
+    public static HediffDef MilkCum_LatexPart_Leg;
+    public static HediffDef MilkCum_LatexPart_Breasts;
+    public static HediffDef MilkCum_LatexPart_Genitals;
+    public static HediffDef MilkCum_LatexPart_Stomach;
+    public static HediffDef MilkCum_LatexPart_Lung;
+    public static HediffDef MilkCum_LatexPart_Kidney;
+    public static HediffDef MilkCum_LatexPart_Liver;
+    public static HediffDef MilkCum_LatexPart_Heart;
+    public static HediffDef MilkCum_LatexPart_Brain;
+    public static HediffDef MilkCum_LivingLatexEntity;
+    public static HediffDef MilkCum_LatexResonanceWorkBuff;
+    public static HediffDef MilkCum_RemoteLatexStandby;
+    public static ThoughtDef MilkCum_LatexLayerRejection_Layer1;
+    public static ThoughtDef MilkCum_LatexLayerRejection_Layer2;
+    public static ThoughtDef MilkCum_LatexLayerRejection_Layer3;
+    public static ThoughtDef MilkCum_LatexLayerRejection_Layer4;
+    public static ThoughtDef MilkCum_LatexResonance_Mild;
+    public static ThoughtDef MilkCum_LatexResonance_Strong;
+    public static RecipeDef MilkCum_CleanseLatexAssimilation;
+    public static ThoughtDef MilkCum_FluidFeedVoluntary;
+    public static ThoughtDef MilkCum_FluidFeedForced;
     [MayRequire("rim.job.world")]
     public static ThingDef MilkCum_PortableCumPump;
     [MayRequire("rim.job.world")]
     public static ThingDef MilkCum_PortableVaginaPump;
     [MayRequire("rim.job.world")]
-    public static ThingDef MilkCum_NeuralKeyringImplant;
-    [MayRequire("rim.job.world")]
     public static HediffDef MilkCum_NeuralKeyring;
+    [MayRequire("rim.job.world")]
+    public static HediffDef MilkCum_NeuralKeyRejection;
+    [MayRequire("rim.job.world")]
+    public static HediffDef MilkCum_NeuralUnbindShock;
+    [MayRequire("rim.job.world")]
+    public static HediffDef MilkCum_LatexStripTrauma;
     public static ThingDef MilkCum_HumanMilkFilth;
     public static JobDef MilkCum_InjectLactatingDrug;
     public static JobDef MilkCum_ForcedBreastfeed;
@@ -65,11 +116,15 @@ public static class MilkCumDefOf
     public static RecipeDef MilkCum_PackFrozenBreastMilk;
     public static RecipeDef MilkCum_ThawFrozenBreastMilk;
     [MayRequire("rim.job.world")]
-    public static RecipeDef MilkCum_InstallNeuralKeyring;
+    public static RecipeDef MilkCum_ImplantHolokeyInBrain;
     [MayRequire("rim.job.world")]
-    public static RecipeDef MilkCum_RemoveNeuralKeyring;
+    public static RecipeDef MilkCum_ReviveNeuralRejection;
     [MayRequire("rim.job.world")]
     public static RecipeDef MilkCum_ForceRemoveLockedApparel;
+    [MayRequire("rim.job.world")]
+    public static JobDef MilkCum_CoopNeuralUnbind;
+    [MayRequire("rim.job.world")]
+    public static JobDef MilkCum_WaitCoopUnbind;
     public static ResearchProjectDef MilkCum_Research_BasicMilking;
     public static ResearchProjectDef MilkCum_Research_MilkPipelines;
     public static ResearchProjectDef MilkCum_Research_NanoBodysuit;

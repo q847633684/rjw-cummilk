@@ -2,5 +2,14 @@
 <LanguageData>
 	<MilkCum_NeuralKeyring.label>神经密钥环</MilkCum_NeuralKeyring.label>
 	<MilkCum_NeuralKeyring.labelNoun>神经密钥环</MilkCum_NeuralKeyring.labelNoun>
-	<MilkCum_NeuralKeyring.description>已植入脑部的全息密钥存储芯片。每枚密钥全局仅存一份：导入实体 Holokey 时立即销毁实体钥匙，导出时写入新 Holokey 并删除脑内条目。</MilkCum_NeuralKeyring.description>
+	<MilkCum_NeuralKeyring.description>通过手术直接植入脑部的全息密钥。脑内密钥授予日常控制权限（泵开关、纳米形态切换、临时开锁），但不可导出为实体钥匙，也不可直接解锁脱衣。最后一枚密钥移除时本状态自动消失。</MilkCum_NeuralKeyring.description>
+	<MilkCum_NeuralKeyRejection.label>神经密钥排异休眠</MilkCum_NeuralKeyRejection.label>
+	<MilkCum_NeuralKeyRejection.labelNoun>神经密钥排异休眠</MilkCum_NeuralKeyRejection.labelNoun>
+	<MilkCum_NeuralKeyRejection.description>植入属于其他产主的全息钥匙引发严重排异反应，大脑进入永久低代谢休眠状态（意识锁死极低、饥饿极慢）。仅可通过唤醒手术解除。</MilkCum_NeuralKeyRejection.description>
+	<MilkCum_NeuralUnbindShock.label>神经解绑震荡</MilkCum_NeuralUnbindShock.label>
+	<MilkCum_NeuralUnbindShock.labelNoun>神经解绑震荡</MilkCum_NeuralUnbindShock.labelNoun>
+	<MilkCum_NeuralUnbindShock.description>双人神经解绑手术中持钥者承受的急性神经震荡。约 1 天内自然恢复。</MilkCum_NeuralUnbindShock.description>
+	<MilkCum_LatexStripTrauma.label>强拆剥离创伤</MilkCum_LatexStripTrauma.label>
+	<MilkCum_LatexStripTrauma.labelNoun>强拆剥离创伤</MilkCum_LatexStripTrauma.labelNoun>
+	<MilkCum_LatexStripTrauma.description>双人神经解绑剥离全息锁具衣物时造成的组织擦伤与刺激。约 1.5 天内自然恢复。</MilkCum_LatexStripTrauma.description>
 </LanguageData>

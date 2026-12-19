@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_RefuelLivingLatexTube.reportString>正在向活体乳胶浸泡舱补充 TargetB。</MilkCum_RefuelLivingLatexTube.reportString>
+	<MilkCum_EnterLivingLatexTube.reportString>正在进入活体乳胶浸泡舱。</MilkCum_EnterLivingLatexTube.reportString>
+	<MilkCum_CarryToLivingLatexTube.reportString>正在将 TargetA 送入活体乳胶浸泡舱。</MilkCum_CarryToLivingLatexTube.reportString>
+	<MilkCum_RefuelFluidFeedMachine.reportString>正在向通用自动流体喂食机补充 TargetB。</MilkCum_RefuelFluidFeedMachine.reportString>
+	<MilkCum_UseFluidFeedMachine.reportString>正在通过流体喂食机软管进食。</MilkCum_UseFluidFeedMachine.reportString>
+	<MilkCum_ForceFluidFeedMachine.reportString>正在于流体喂食机处强制喂食 TargetA。</MilkCum_ForceFluidFeedMachine.reportString>
+</LanguageData>

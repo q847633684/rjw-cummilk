@@ -4,51 +4,96 @@
 		<defName>MilkCum_NeuralKeyring</defName>
 		<label>neural keyring</label>
 		<labelNoun>a neural keyring</labelNoun>
-		<description>An installed brain implant that stores holographic cryptographic keys directly in neural memory. Each key exists in only one place at a time: importing a physical Holokey destroys the item, and exporting writes a new physical Holokey while erasing the stored entry.</description>
-		<descriptionHyperlinks>
-			<ThingDef>MilkCum_NeuralKeyringImplant</ThingDef>
-		</descriptionHyperlinks>
+		<description>Holographic keys surgically implanted directly into the brain. Brain keys grant everyday control (pump toggles, nanosuit form shifts, temporary access) but cannot be exported or used to unlock/unequip gear directly. Removing the last key clears this implant automatically.</description>
 		<comps>
 			<li Class="MilkCum.RJW.HediffCompProperties_NeuralKeyring" />
 		</comps>
 	</HediffDef>
 
-	<ThingDef ParentName="BodyPartBionicBase">
-		<defName>MilkCum_NeuralKeyringImplant</defName>
-		<label>neural keyring implant</label>
-		<description>A spacer brain chip designed to hold holographic cryptographic keys for hololocked gear. Keys survive surgical removal — even from a corpse — and remain strictly unique across the world.</description>
-		<descriptionHyperlinks>
-			<RecipeDef>MilkCum_InstallNeuralKeyring</RecipeDef>
-			<HediffDef>MilkCum_NeuralKeyring</HediffDef>
-		</descriptionHyperlinks>
-		<stackLimit>1</stackLimit>
-		<graphicData>
-			<texPath>Things/Item/Health/HealthItem</texPath>
-			<graphicClass>Graphic_Single</graphicClass>
-			<drawSize>0.80</drawSize>
-			<color>(140,185,220)</color>
-		</graphicData>
-		<statBases>
-			<WorkToMake>18000</WorkToMake>
-			<MarketValue>650</MarketValue>
-			<Mass>0.3</Mass>
-		</statBases>
-		<costList>
-			<Plasteel>15</Plasteel>
-			<Gold>5</Gold>
-			<ComponentSpacer>2</ComponentSpacer>
-		</costList>
-		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_AdvancedBondage</researchPrerequisite>
-			<recipeUsers>
-				<li>FabricationBench</li>
-			</recipeUsers>
-			<skillRequirements>
-				<Crafting>8</Crafting>
-			</skillRequirements>
-		</recipeMaker>
+	<HediffDef>
+		<defName>MilkCum_NeuralKeyRejection</defName>
+		<label>neural key rejection</label>
+		<labelNoun>neural key rejection stasis</labelNoun>
+		<description>Severe holographic rejection triggered by implanting a key stamped to a different producer. The brain has entered permanent metabolic stasis with near-zero consciousness and drastically slowed hunger. Only awakening surgery can reverse it.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.9, 0.2, 0.2)</defaultLabelColor>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<stages>
+			<li>
+				<hungerRateFactor>0.05</hungerRateFactor>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<setMax>0.01</setMax>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>MilkCum_NeuralUnbindShock</defName>
+		<label>neural unbind shock</label>
+		<labelNoun>neural unbind shock</labelNoun>
+		<description>Acute cognitive trauma suffered by the keyholder during co-op neural unbinding surgery. Recovers over roughly a day.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.9, 0.55, 0.2)</defaultLabelColor>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
 		<comps>
-			<li Class="MilkCum.RJW.CompProperties_NeuralKeyringStorage" />
+			<li Class="HediffCompProperties_SeverityPerDay">
+				<severityPerDay>-1.0</severityPerDay>
+			</li>
 		</comps>
-	</ThingDef>
+		<stages>
+			<li>
+				<painOffset>0.10</painOffset>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>-0.20</offset>
+					</li>
+					<li>
+						<capacity>Manipulation</capacity>
+						<offset>-0.15</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>MilkCum_LatexStripTrauma</defName>
+		<label>hololock strip trauma</label>
+		<labelNoun>hololock strip trauma</labelNoun>
+		<description>Tissue bruising and surface irritation from stripping a hololocked garment during co-op neural unbinding surgery. Recovers over roughly a day and a half.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.9, 0.45, 0.3)</defaultLabelColor>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<comps>
+			<li Class="HediffCompProperties_SeverityPerDay">
+				<severityPerDay>-0.67</severityPerDay>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<painOffset>0.15</painOffset>
+				<capMods>
+					<li>
+						<capacity>Moving</capacity>
+						<offset>-0.20</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
 </Defs>

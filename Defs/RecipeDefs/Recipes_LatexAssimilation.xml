@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<RecipeDef ParentName="SurgeryFlesh">
+		<defName>MilkCum_CleanseLatexAssimilation</defName>
+		<label>cleanse unfinalized living latex</label>
+		<description>Surgically flush away all unfinalized (&lt;100%) living latex assimilation progress. Any organs already finalized at 100% remain permanently assimilated.</description>
+		<workerClass>MilkCum.Milk.Jobs.Recipe_CleanseLatexAssimilation</workerClass>
+		<jobString>Cleansing living latex assimilation.</jobString>
+		<workAmount>2200</workAmount>
+		<hideBodyPartNames>true</hideBodyPartNames>
+		<targetsBodyPart>false</targetsBodyPart>
+		<isViolation>false</isViolation>
+		<anesthetize>true</anesthetize>
+		<surgerySuccessChanceFactor>0.90</surgerySuccessChanceFactor>
+		<recipeUsers>
+			<li>Human</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+		</recipeUsers>
+		<workSkill>Medicine</workSkill>
+		<workSkillLearnFactor>1.5</workSkillLearnFactor>
+		<skillRequirements>
+			<Medicine>6</Medicine>
+		</skillRequirements>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Medicine</li>
+					</categories>
+				</filter>
+				<count>2</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>Medicine</li>
+			</categories>
+		</fixedIngredientFilter>
+	</RecipeDef>
+</Defs>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum.LivingLatexTube.EjectedEarly>{0} exited {1} early (progress and remaining fluid preserved).</MilkCum.LivingLatexTube.EjectedEarly>
+	<MilkCum.LivingLatexTube.PowerLossEject>{1} lost power or broke down and safely ejected {0} (remaining living latex stays inside).</MilkCum.LivingLatexTube.PowerLossEject>
+	<MilkCum.LivingLatexTube.Rejection>Rejection alert: {0}'s living latex (donor {1}) does not match the tube fluid (donor {2}); repair and assimilation blocked.</MilkCum.LivingLatexTube.Rejection>
+	<MilkCum.LivingLatexTube.InspectFluid>Stored living latex: {0}/{1} ({2})</MilkCum.LivingLatexTube.InspectFluid>
+	<MilkCum.LivingLatexTube.InspectProducer>Current bath donor: {0}</MilkCum.LivingLatexTube.InspectProducer>
+	<MilkCum.LivingLatexTube.ProducerNone>none</MilkCum.LivingLatexTube.ProducerNone>
+	<MilkCum.LivingLatexTube.InspectPreferred>Preferred donor: {0}</MilkCum.LivingLatexTube.InspectPreferred>
+	<MilkCum.LivingLatexTube.InspectMode>Mode: {0}</MilkCum.LivingLatexTube.InspectMode>
+	<MilkCum.LivingLatexTube.InspectOccupant>Occupant: {0}</MilkCum.LivingLatexTube.InspectOccupant>
+	<MilkCum.LivingLatexTube.ModeMaintenance>Maintenance</MilkCum.LivingLatexTube.ModeMaintenance>
+	<MilkCum.LivingLatexTube.ModeStasis>Stasis / Display</MilkCum.LivingLatexTube.ModeStasis>
+	<MilkCum.LivingLatexTube.AutoRefuel>Auto-refill living latex</MilkCum.LivingLatexTube.AutoRefuel>
+	<MilkCum.LivingLatexTube.AutoRefuelDesc>When enabled, haulers automatically refill matching donor and lineage living latex. Empty unlocked tubes prioritize donors matching damaged worn living latex suits.</MilkCum.LivingLatexTube.AutoRefuelDesc>
+	<MilkCum.LivingLatexTube.ModeDesc>Toggle between Maintenance (auto-ejects when repairs and assimilation finish) and Stasis / Display (0.05x hunger, paused mood fluctuation).</MilkCum.LivingLatexTube.ModeDesc>
+	<MilkCum.LivingLatexTube.SetProducer>Donor lock: {0}</MilkCum.LivingLatexTube.SetProducer>
+	<MilkCum.LivingLatexTube.ProducerAuto>Auto (lock on first fill)</MilkCum.LivingLatexTube.ProducerAuto>
+	<MilkCum.LivingLatexTube.SetProducerDesc>Optionally restrict this tube to accept living latex from one specific donor, or leave on automatic locking.</MilkCum.LivingLatexTube.SetProducerDesc>
+	<MilkCum.LivingLatexTube.WakeEject>Wake &amp; eject</MilkCum.LivingLatexTube.WakeEject>
+	<MilkCum.LivingLatexTube.WakeEjectDesc>Safely eject {0} immediately (already-repaired durability and remaining fluid are kept).</MilkCum.LivingLatexTube.WakeEjectDesc>
+	<MilkCum.LivingLatexTube.DrainReclaim>Drain &amp; reclaim latex ({0})</MilkCum.LivingLatexTube.DrainReclaim>
+	<MilkCum.LivingLatexTube.DrainReclaimDesc>Drain the tube and spawn {0} stamped living latex items preserving donor and lineage.</MilkCum.LivingLatexTube.DrainReclaimDesc>
+	<MilkCum.LivingLatexTube.ProducerConflict>{0} (conflicts with current bath donor)</MilkCum.LivingLatexTube.ProducerConflict>
+	<MilkCum.LivingLatexTube.MenuUnpowered>Cannot enter tube (unpowered or broken down)</MilkCum.LivingLatexTube.MenuUnpowered>
+	<MilkCum.LivingLatexTube.MenuOccupied>Cannot enter tube (occupied)</MilkCum.LivingLatexTube.MenuOccupied>
+	<MilkCum.LivingLatexTube.MenuEnterMaintenance>Enter tube (Maintenance)</MilkCum.LivingLatexTube.MenuEnterMaintenance>
+	<MilkCum.LivingLatexTube.MenuEnterStasis>Enter tube (Stasis / Display)</MilkCum.LivingLatexTube.MenuEnterStasis>
+	<MilkCum.LivingLatexTube.MenuCarryPawn>Carry {0} to living latex tube</MilkCum.LivingLatexTube.MenuCarryPawn>
+
+	<MilkCum.FluidFeedMachine.InspectNutrition>Nutrition stored: {0}/{1}</MilkCum.FluidFeedMachine.InspectNutrition>
+	<MilkCum.FluidFeedMachine.InspectFluid>Current fluid: {0}</MilkCum.FluidFeedMachine.InspectFluid>
+	<MilkCum.FluidFeedMachine.InspectProducer>Producer stamp: {0}</MilkCum.FluidFeedMachine.InspectProducer>
+	<MilkCum.FluidFeedMachine.AutoRefuel>Auto-refill fluid</MilkCum.FluidFeedMachine.AutoRefuel>
+	<MilkCum.FluidFeedMachine.AutoRefuelDesc>When enabled, haulers automatically refill accepted nutritional fluids (animal milk, human milk, cum, or girl cum; never living latex).</MilkCum.FluidFeedMachine.AutoRefuelDesc>
+	<MilkCum.FluidFeedMachine.AllowVoluntary>Allow voluntary meals</MilkCum.FluidFeedMachine.AllowVoluntary>
+	<MilkCum.FluidFeedMachine.AllowVoluntaryDesc>Allow colonists to feed via the hose port voluntarily (respecting producer restrictions). Works through locked or gagged hoods without unlocking.</MilkCum.FluidFeedMachine.AllowVoluntaryDesc>
+	<MilkCum.FluidFeedMachine.AllowPrisoner>Allow prisoner/slave feeding</MilkCum.FluidFeedMachine.AllowPrisoner>
+	<MilkCum.FluidFeedMachine.AllowPrisonerDesc>Allow wardens to bring prisoners, slaves, or downed pawns to the machine for forced feeding cycles.</MilkCum.FluidFeedMachine.AllowPrisonerDesc>
+	<MilkCum.FluidFeedMachine.DrainReclaim>Drain &amp; reclaim fluid</MilkCum.FluidFeedMachine.DrainReclaim>
+	<MilkCum.FluidFeedMachine.DrainReclaimDesc>Drain {0} back onto the ground with its producer stamp so you can switch fluid types.</MilkCum.FluidFeedMachine.DrainReclaimDesc>
+	<MilkCum.FluidFeedMachine.MenuUnpowered>Cannot use feeding machine (unpowered or broken down)</MilkCum.FluidFeedMachine.MenuUnpowered>
+	<MilkCum.FluidFeedMachine.MenuEmpty>Cannot use feeding machine (empty)</MilkCum.FluidFeedMachine.MenuEmpty>
+	<MilkCum.FluidFeedMachine.MenuDisallowed>Cannot use feeding machine (disabled or restricted producer)</MilkCum.FluidFeedMachine.MenuDisallowed>
+	<MilkCum.FluidFeedMachine.MenuUseVoluntary>Feed via hose ({0})</MilkCum.FluidFeedMachine.MenuUseVoluntary>
+	<MilkCum.FluidFeedMachine.MenuForceFeedPawn>Force-feed {0} at feeding machine</MilkCum.FluidFeedMachine.MenuForceFeedPawn>
+</LanguageData>

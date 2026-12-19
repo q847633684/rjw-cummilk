@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- 给 RJW Holokey 挂载 CompShowProducer，用于记录锁具/钥匙产主（防非产主排异） -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="Holokey"]/comps</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="Holokey"]</xpath>
+			<value>
+				<comps />
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="Holokey"]/comps/li[@Class="MilkCum.Milk.Comps.CompProperties_ShowProducer"]</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="Holokey"]/comps</xpath>
+			<value>
+				<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+			</value>
+		</nomatch>
+	</Operation>
+</Patch>

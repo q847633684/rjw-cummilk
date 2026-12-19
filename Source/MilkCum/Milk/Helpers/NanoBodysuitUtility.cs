@@ -190,6 +190,7 @@ public static class NanoBodysuitUtility
     public static void NotifyJobStarting(Pawn pawn, Job job)
     {
         if (pawn == null || job?.def == null) return;
+        if (IsFluidFeedMachineJob(job.def)) return;
         if (IsMouthNeedJob(job.def))
             TryOpenMouth(pawn, job.def);
         if (!IsBodyNeedJob(job.def)) return;
@@ -198,6 +199,11 @@ public static class NanoBodysuitUtility
         OpenBodyTarget(job.targetB.Thing, job.def);
         OpenBodyTarget(job.targetC.Thing, job.def);
     }
+
+    public static bool IsFluidFeedMachineJob(JobDef def)
+        => def != null
+            && (def == MilkCumDefOf.MilkCum_UseFluidFeedMachine
+                || def == MilkCumDefOf.MilkCum_ForceFluidFeedMachine);
 
     static void OpenBodyTarget(Thing thing, JobDef need)
     {

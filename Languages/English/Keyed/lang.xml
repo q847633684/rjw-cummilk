@@ -801,20 +801,59 @@
     <MilkCum.Lock.UnlockOption>Unlock {0} (keep worn)</MilkCum.Lock.UnlockOption>
     <MilkCum.Lock.UnlockAndRemoveOption>Unlock and remove {0}</MilkCum.Lock.UnlockAndRemoveOption>
     <MilkCum.Lock.LockedWithKey>Locked {0} ("{1}") and spawned 1 matching Holokey.</MilkCum.Lock.LockedWithKey>
-    <MilkCum.Lock.LockedToKeyring>Locked {0} ("{1}"). The unique key was stored directly in {2}'s neural keyring.</MilkCum.Lock.LockedToKeyring>
     <MilkCum.Lock.UnlockedRefund>Unlocked {0} ("{1}"). The key was destroyed and 1 clean Hololock was returned.</MilkCum.Lock.UnlockedRefund>
     <MilkCum.Lock.ForceRemoved>Force-removed {1} from {0}; the hololock was destroyed without refund.</MilkCum.Lock.ForceRemoved>
-    <MilkCum.NeuralKeyring.InspectCount>Stored neural keys: {0}</MilkCum.NeuralKeyring.InspectCount>
+    <MilkCum.Lock.BrainKeyNoDirectUnlock>{0}: brain key cannot unlock/remove directly (use co-op neural unbinding)</MilkCum.Lock.BrainKeyNoDirectUnlock>
+    <MilkCum.NeuralKeyring.InspectCount>Implanted neural keys: {0}</MilkCum.NeuralKeyring.InspectCount>
+    <MilkCum.NeuralKeyring.Entry>"{0}" ({1})</MilkCum.NeuralKeyring.Entry>
+    <MilkCum.NeuralKeyring.EntryWithProducer>"{0}" ({1} · producer: {2})</MilkCum.NeuralKeyring.EntryWithProducer>
     <MilkCum.NeuralKeyring.GizmoLabel>Neural keys ({0})</MilkCum.NeuralKeyring.GizmoLabel>
-    <MilkCum.NeuralKeyring.GizmoDesc>Inspect and export unique holokeys stored in the brain implant. Exporting spawns 1 physical Holokey and deletes the stored entry.</MilkCum.NeuralKeyring.GizmoDesc>
+    <MilkCum.NeuralKeyring.GizmoDesc>Read-only list of holographic keys implanted in the brain. Brain keys grant everyday control only and cannot be exported or used for direct removal.</MilkCum.NeuralKeyring.GizmoDesc>
     <MilkCum.NeuralKeyring.Empty>(no stored keys)</MilkCum.NeuralKeyring.Empty>
-    <MilkCum.NeuralKeyring.ImportOption>Import key "{0}" into neural keyring (destroys item)</MilkCum.NeuralKeyring.ImportOption>
-    <MilkCum.NeuralKeyring.ExportOption>Export "{0}" ({1}) as physical Holokey</MilkCum.NeuralKeyring.ExportOption>
-    <MilkCum.NeuralKeyring.DuplicateKey>Key "{0}" is already stored in this neural keyring</MilkCum.NeuralKeyring.DuplicateKey>
-    <MilkCum.NeuralKeyring.Imported>Imported key "{0}" into the neural keyring and destroyed the physical Holokey.</MilkCum.NeuralKeyring.Imported>
-    <MilkCum.NeuralKeyring.Exported>Exported key "{0}" as a physical Holokey and removed the neural entry.</MilkCum.NeuralKeyring.Exported>
-    <MilkCum.NeuralKeyring.Extracted>Removed neural keyring chip from {0} ({1} keys preserved).</MilkCum.NeuralKeyring.Extracted>
-    <MilkCum.NeuralKeyring.InstallFailedRefund>Neural keyring surgery on {0} failed; refunded the chip with {1} unique keys intact.</MilkCum.NeuralKeyring.InstallFailedRefund>
-    <MilkCum.NeuralKeyring.ExtractCorpseOption>Extract neural keyring chip from {0}</MilkCum.NeuralKeyring.ExtractCorpseOption>
+    <MilkCum.NeuralKeyring.DuplicateKey>Key "{0}" is already implanted in this brain</MilkCum.NeuralKeyring.DuplicateKey>
+    <MilkCum.NeuralKeyring.Implanted>Implanted Holokey "{1}" into {0}'s brain neural memory.</MilkCum.NeuralKeyring.Implanted>
+    <MilkCum.NeuralKeyring.ImplantFailedRefund>Holokey implantation on {0} failed; refunded "{1}" so the unique key is not lost.</MilkCum.NeuralKeyring.ImplantFailedRefund>
+    <MilkCum.NeuralKeyring.RejectionLetterLabel>Neural key rejection: {0}</MilkCum.NeuralKeyring.RejectionLetterLabel>
+    <MilkCum.NeuralKeyring.RejectionLetterText>{0} attempted to implant a Holokey ("{2}") stamped to producer {1}, triggering severe neural rejection and permanent metabolic stasis.\n\nThe unique physical Holokey was preserved on the ground. Another doctor must perform the awakening surgery to reverse this condition.</MilkCum.NeuralKeyring.RejectionLetterText>
+    <MilkCum.NeuralKeyring.Revived>{0} has awakened from neural key rejection stasis.</MilkCum.NeuralKeyring.Revived>
+    <MilkCum.CoopUnbind.Option>Co-op neural unbind: {0} (keyholder: {1})</MilkCum.CoopUnbind.Option>
+    <MilkCum.CoopUnbind.HelperTimeout>Keyholder {0} failed to get into position; co-op neural unbinding cancelled.</MilkCum.CoopUnbind.HelperTimeout>
+    <MilkCum.CoopUnbind.Completed>Co-op neural unbinding complete: stripped {1} from {0} (key cleared from {2}, 1 clean Hololock returned).</MilkCum.CoopUnbind.Completed>
+    <MilkCum.LivingLatex.WithLineageLabel>{0} ({1})</MilkCum.LivingLatex.WithLineageLabel>
+    <MilkCum.LivingLatex.InspectLineage>Lineage: {0}</MilkCum.LivingLatex.InspectLineage>
+    <MilkCum.LivingLatex.InspectActivity>Activity: {0} ({1})</MilkCum.LivingLatex.InspectActivity>
+    <MilkCum.LivingLatex.Lineage.None>unstamped</MilkCum.LivingLatex.Lineage.None>
+    <MilkCum.LivingLatex.Lineage.HumanMilk>human milk lineage</MilkCum.LivingLatex.Lineage.HumanMilk>
+    <MilkCum.LivingLatex.Lineage.Cum>cum lineage</MilkCum.LivingLatex.Lineage.Cum>
+    <MilkCum.LivingLatex.Lineage.GirlCum>girl cum lineage</MilkCum.LivingLatex.Lineage.GirlCum>
+    <MilkCum.LivingLatex.Tier.Depleted>depleted</MilkCum.LivingLatex.Tier.Depleted>
+    <MilkCum.LivingLatex.Tier.Decaying>decaying</MilkCum.LivingLatex.Tier.Decaying>
+    <MilkCum.LivingLatex.Tier.Stable>stable</MilkCum.LivingLatex.Tier.Stable>
+    <MilkCum.LivingLatex.Tier.Brimming>brimming</MilkCum.LivingLatex.Tier.Brimming>
+    <MilkCum.LivingLatex.Hemostasis>{0}'s {1} secreted bio-gel to staunch {2}.</MilkCum.LivingLatex.Hemostasis>
+    <MilkCum.LivingLatex.HemostasisMote>Hemostasis</MilkCum.LivingLatex.HemostasisMote>
+    <MilkCum.LivingLatex.FieldRepaired>Smear-repaired {0}: used {1} living latex, restored {2} HP ({3}/{4}).</MilkCum.LivingLatex.FieldRepaired>
+    <MilkCum.LivingLatex.FieldRepairGizmo>Smear repair (-{0})</MilkCum.LivingLatex.FieldRepairGizmo>
+    <MilkCum.LivingLatex.FieldRepairGizmoDesc>Consume carried matching-producer living latex to smear-repair {0} (2x fluid cost, durability only). Full repair needs {1}; available: {2}.</MilkCum.LivingLatex.FieldRepairGizmoDesc>
+    <MilkCum.LivingLatex.FieldRepairOption>Smear-repair {0} (use {1}/{2})</MilkCum.LivingLatex.FieldRepairOption>
+    <MilkCum.LivingLatex.MixedProducerBlocked>Blocked mixed living latex crafting: ingredients must share one stamped producer and lineage. All consumed ingredients were refunded.</MilkCum.LivingLatex.MixedProducerBlocked>
+    <MilkCum.LatexAssim.TipProducer>Bonded producer: {0}</MilkCum.LatexAssim.TipProducer>
+    <MilkCum.LatexAssim.TipLineage>Fluid lineage: {0}</MilkCum.LatexAssim.TipLineage>
+    <MilkCum.LatexAssim.TipProgress>Total assimilation: {0}</MilkCum.LatexAssim.TipProgress>
+    <MilkCum.LatexAssim.TipComplete>Status: Fully assimilated living latex entity (100%)</MilkCum.LatexAssim.TipComplete>
+    <MilkCum.LatexAssim.TipLayer>Active penetration layer: Layer {0}</MilkCum.LatexAssim.TipLayer>
+    <MilkCum.LatexAssim.TipResonanceStrong>Resonance: Strong (natural suit decay paused, work bonus active)</MilkCum.LatexAssim.TipResonanceStrong>
+    <MilkCum.LatexAssim.TipResonanceMild>Resonance: Mild</MilkCum.LatexAssim.TipResonanceMild>
+    <MilkCum.LatexAssim.TipProducerDead>Warning: original producer is dead or lost. Binding cannot be reforged; cleanse unfinalized parts via surgery.</MilkCum.LatexAssim.TipProducerDead>
+    <MilkCum.LatexAssim.CoatingSuffix>Living Latex Coating</MilkCum.LatexAssim.CoatingSuffix>
+    <MilkCum.LatexAssim.PartProgress>Layer {1} assimilation progress: {0}</MilkCum.LatexAssim.PartProgress>
+    <MilkCum.LatexAssim.CoatingTooltip>Coated over an existing bionic, archotech, or implant part without overwriting its stats.</MilkCum.LatexAssim.CoatingTooltip>
+    <MilkCum.LatexAssim.CleanseComplete>Cleansing surgery complete: removed {1} unfinalized living latex part(s) from {0}.</MilkCum.LatexAssim.CleanseComplete>
+    <MilkCum.LatexAssim.RemotePump>Remote pump toggle</MilkCum.LatexAssim.RemotePump>
+    <MilkCum.LatexAssim.RemotePumpDesc>Remotely toggle all portable breast/genital pumps worn by {0} via the producer's neural brain key.</MilkCum.LatexAssim.RemotePumpDesc>
+    <MilkCum.LatexAssim.RemoteNanoForm>Remote nanosuit form</MilkCum.LatexAssim.RemoteNanoForm>
+    <MilkCum.LatexAssim.RemoteNanoFormDesc>Remotely switch {0}'s nano bodysuit body and hood forms via the producer's neural brain key.</MilkCum.LatexAssim.RemoteNanoFormDesc>
+    <MilkCum.LatexAssim.RemoteStandby>Remote standby</MilkCum.LatexAssim.RemoteStandby>
+    <MilkCum.LatexAssim.RemoteStandbyDesc>Remotely toggle {0} into low-metabolism compliant standby hibernation via the producer's neural brain key.</MilkCum.LatexAssim.RemoteStandbyDesc>
 </LanguageData>
 

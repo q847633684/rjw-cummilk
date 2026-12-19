@@ -203,9 +203,11 @@ public class CompShowProducer : ThingComp
             if (MilkQualityStackBand(milkQuality) != MilkQualityStackBand(otherComp.milkQuality))
                 return false;
         }
-        // 无盖章件按 craftedAtTick 隔离，避免新冻袋并入旧堆后逃过本 tick 销毁。料理按流体种类和产主合堆。
+        // 无盖章件按 craftedAtTick 隔离，避免新冻袋并入旧堆后逃过本 tick 销毁。料理按流体种类和产主合堆；活体乳胶按产主和基底合堆。
         bool meal = parent?.TryGetComp<CompIngredients>() != null;
-        if (!meal)
+        bool isLivingLatex = parent?.TryGetComp<Comp_LivingLatexFluid>() != null
+            || parent?.TryGetComp<Comp_LivingLatexSuit>() != null;
+        if (!meal && !isLivingLatex)
         {
             bool unstamped = producer == null && milkQuality < 0f;
             bool otherUnstamped = otherComp.producer == null && otherComp.milkQuality < 0f;
@@ -251,7 +253,9 @@ public class CompShowProducer : ThingComp
         if (producer != null)
         {
             parts.Add("MilkCum.ItemProducer".Translate(producer.LabelShort));
-            if (!FluidRecipeExtender.IsExtendedMeal(parent))
+            if (!FluidRecipeExtender.IsExtendedMeal(parent)
+                && parent?.TryGetComp<Comp_LivingLatexFluid>() == null
+                && parent?.TryGetComp<Comp_LivingLatexSuit>() == null)
             {
                 var producerComp = producer.CompMilkCumMilkable();
                 if (producerComp?.allowedConsumers == null || producerComp.allowedConsumers.Count == 0)

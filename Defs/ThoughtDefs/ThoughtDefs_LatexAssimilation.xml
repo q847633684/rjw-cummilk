@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ThoughtDef>
+		<defName>MilkCum_LatexLayerRejection_Layer1</defName>
+		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LatexLayerRejection_Layer1</workerClass>
+		<stages>
+			<li>
+				<label>skin latex discomfort</label>
+				<description>A faint, rubbery tightness tingles across my skin.</description>
+				<baseMoodEffect>-2</baseMoodEffect>
+			</li>
+			<li>
+				<label>skin latex rejection</label>
+				<description>My skin burns and itches fiercely as living latex binds into it.</description>
+				<baseMoodEffect>-6</baseMoodEffect>
+			</li>
+			<li>
+				<label>skin latex tension</label>
+				<description>My skin feels mostly elastic now, though a mild pulling sensation lingers.</description>
+				<baseMoodEffect>-2</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>MilkCum_LatexLayerRejection_Layer2</defName>
+		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LatexLayerRejection_Layer2</workerClass>
+		<stages>
+			<li>
+				<label>surface latex discomfort</label>
+				<description>My limbs and surface tissue feel strangely stiff and warm from creeping latex.</description>
+				<baseMoodEffect>-2</baseMoodEffect>
+			</li>
+			<li>
+				<label>surface latex rejection</label>
+				<description>A throbbing ache pulses through my limbs and surface organs as assimilation intensifies.</description>
+				<baseMoodEffect>-4</baseMoodEffect>
+			</li>
+			<li>
+				<label>surface latex residue ache</label>
+				<description>The latex strengthening feels solid now, leaving only minor lingering sensitivity.</description>
+				<baseMoodEffect>-1</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>MilkCum_LatexLayerRejection_Layer3</defName>
+		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LatexLayerRejection_Layer3</workerClass>
+		<stages>
+			<li>
+				<label>organ latex discomfort</label>
+				<description>A dull, unsettling heaviness sits deep inside my chest and abdomen.</description>
+				<baseMoodEffect>-2</baseMoodEffect>
+			</li>
+			<li>
+				<label>organ latex rejection</label>
+				<description>My internal organs churn painfully as living latex reshapes them.</description>
+				<baseMoodEffect>-5</baseMoodEffect>
+			</li>
+			<li>
+				<label>organ latex residue ache</label>
+				<description>My organs have adapted well, though occasional strange pulses still linger.</description>
+				<baseMoodEffect>-2</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>MilkCum_LatexLayerRejection_Layer4</defName>
+		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LatexLayerRejection_Layer4</workerClass>
+		<stages>
+			<li>
+				<label>neural latex tingling</label>
+				<description>A muted hum buzzes quietly behind my eyes as neural remodeling begins.</description>
+				<baseMoodEffect>-2</baseMoodEffect>
+			</li>
+			<li>
+				<label>neural latex migraine</label>
+				<description>Sharp pressure hammers inside my skull while living latex rewires my cortex.</description>
+				<baseMoodEffect>-7</baseMoodEffect>
+			</li>
+			<li>
+				<label>neural latex residue ache</label>
+				<description>My mind feels razor-sharp now, with only a faint lingering headache.</description>
+				<baseMoodEffect>-2</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>MilkCum_LatexResonance_Mild</defName>
+		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LatexResonance_Mild</workerClass>
+		<stages>
+			<li>
+				<label>mild producer resonance</label>
+				<description>Being near the producer of my living latex brings a comforting, warm resonance.</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>MilkCum_LatexResonance_Strong</defName>
+		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LatexResonance_Strong</workerClass>
+		<stages>
+			<li>
+				<label>strong producer resonance</label>
+				<description>Standing near my bonded producer fills my assimilated body with effortless calm and focus.</description>
+				<baseMoodEffect>6</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>

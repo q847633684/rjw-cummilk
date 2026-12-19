@@ -1,0 +1,858 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<HediffDef>
+		<defName>MilkCum_LatexAssimilationController</defName>
+		<label>living latex assimilation</label>
+		<description>Tracks strict single-producer sequential living latex assimilation across four biological layers: skin, limbs and surface organs, deep internal organs, and the brain. Missing body parts are excluded from total percentage. Replaced natural or bionic/archotech organs are coated seamlessly without overwriting their existing stats.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<initialSeverity>0.01</initialSeverity>
+		<minSeverity>0.01</minSeverity>
+		<maxSeverity>1.0</maxSeverity>
+		<defaultLabelColor>(0.88, 0.80, 0.96)</defaultLabelColor>
+		<comps>
+			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexAssimilation" />
+		</comps>
+		<renderNodeProperties>
+			<li Class="MilkCum.Milk.Visuals.PawnRenderNodeProperties_LatexGloss">
+				<debugLabel>LatexGloss</debugLabel>
+				<parentTagDef>Body</parentTagDef>
+				<baseLayer>1</baseLayer>
+				<rotDrawMode>Fresh</rotDrawMode>
+				<pawnType>Any</pawnType>
+			</li>
+		</renderNodeProperties>
+	</HediffDef>
+
+	<!-- Layer 1: Skin (Torso). No flammability penalty. -->
+	<HediffDef>
+		<defName>MilkCum_LatexPart_Skin</defName>
+		<label>latex-assimilated skin</label>
+		<description>Living latex infiltrating and cross-linking with the epidermal layer. Stage 1-2 cause discomfort; stage 3-4 grant elastic armor, reduced bleeding, temperature tolerance, and pain resistance.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<initialSeverity>0.01</initialSeverity>
+		<minSeverity>0.01</minSeverity>
+		<maxSeverity>1.0</maxSeverity>
+		<defaultLabelColor>(0.86, 0.82, 0.95)</defaultLabelColor>
+		<comps>
+			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+				<layer>1</layer>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>foreign discomfort</label>
+				<minSeverity>0.01</minSeverity>
+				<painOffset>0.04</painOffset>
+			</li>
+			<li>
+				<label>severe rejection</label>
+				<minSeverity>0.25</minSeverity>
+				<totalBleedFactor>0.90</totalBleedFactor>
+				<painOffset>0.10</painOffset>
+				<capMods>
+					<li>
+						<capacity>Moving</capacity>
+						<offset>-0.05</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>elasticizing</label>
+				<minSeverity>0.50</minSeverity>
+				<totalBleedFactor>0.65</totalBleedFactor>
+				<painOffset>0.04</painOffset>
+				<statOffsets>
+					<ArmorRating_Sharp>0.08</ArmorRating_Sharp>
+					<ArmorRating_Blunt>0.04</ArmorRating_Blunt>
+					<ArmorRating_Heat>0.05</ArmorRating_Heat>
+					<ComfyTemperatureMin>-4</ComfyTemperatureMin>
+					<ComfyTemperatureMax>4</ComfyTemperatureMax>
+					<PainShockThreshold>0.08</PainShockThreshold>
+				</statOffsets>
+			</li>
+			<li>
+				<label>fully elasticized</label>
+				<minSeverity>0.80</minSeverity>
+				<totalBleedFactor>0.40</totalBleedFactor>
+				<painOffset>0</painOffset>
+				<statOffsets>
+					<ArmorRating_Sharp>0.16</ArmorRating_Sharp>
+					<ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+					<ArmorRating_Heat>0.10</ArmorRating_Heat>
+					<ComfyTemperatureMin>-10</ComfyTemperatureMin>
+					<ComfyTemperatureMax>10</ComfyTemperatureMax>
+					<PainShockThreshold>0.15</PainShockThreshold>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- Layer 2: Arms (paired, halved per side). -->
+	<HediffDef>
+		<defName>MilkCum_LatexPart_Arm</defName>
+		<label>latex-assimilated arm</label>
+		<description>High-elasticity living latex tendons weaving through the arm (or coating an artificial limb). Paired organ values are halved per side.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<initialSeverity>0.01</initialSeverity>
+		<minSeverity>0.01</minSeverity>
+		<maxSeverity>1.0</maxSeverity>
+		<defaultLabelColor>(0.86, 0.82, 0.95)</defaultLabelColor>
+		<comps>
+			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+				<layer>2</layer>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>foreign discomfort</label>
+				<minSeverity>0.01</minSeverity>
+				<painOffset>0.01</painOffset>
+				<capMods>
+					<li>
+						<capacity>Manipulation</capacity>
+						<offset>-0.015</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>severe rejection</label>
+				<minSeverity>0.25</minSeverity>
+				<painOffset>0.015</painOffset>
+				<capMods>
+					<li>
+						<capacity>Manipulation</capacity>
+						<offset>-0.04</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>reinforced tendons</label>
+				<minSeverity>0.50</minSeverity>
+				<painOffset>0.01</painOffset>
+				<capMods>
+					<li>
+						<capacity>Manipulation</capacity>
+						<offset>-0.015</offset>
+					</li>
+				</capMods>
+				<statFactors>
+					<CarryingCapacity>1.02</CarryingCapacity>
+				</statFactors>
+				<statOffsets>
+					<ArmorRating_Sharp>0.02</ArmorRating_Sharp>
+					<ArmorRating_Blunt>0.01</ArmorRating_Blunt>
+				</statOffsets>
+			</li>
+			<li>
+				<label>fully reinforced</label>
+				<minSeverity>0.80</minSeverity>
+				<painOffset>0</painOffset>
+				<capMods>
+					<li>
+						<capacity>Manipulation</capacity>
+						<offset>0.04</offset>
+					</li>
+				</capMods>
+				<statFactors>
+					<CarryingCapacity>1.06</CarryingCapacity>
+				</statFactors>
+				<statOffsets>
+					<ArmorRating_Sharp>0.04</ArmorRating_Sharp>
+					<ArmorRating_Blunt>0.02</ArmorRating_Blunt>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- Layer 2: Legs (paired, halved per side). -->
+	<HediffDef>
+		<defName>MilkCum_LatexPart_Leg</defName>
+		<label>latex-assimilated leg</label>
+		<description>High-elasticity living latex musculature reinforcing the leg (or coating an artificial limb). Paired organ values are halved per side.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<initialSeverity>0.01</initialSeverity>
+		<minSeverity>0.01</minSeverity>
+		<maxSeverity>1.0</maxSeverity>
+		<defaultLabelColor>(0.86, 0.82, 0.95)</defaultLabelColor>
+		<comps>
+			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+				<layer>2</layer>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>foreign discomfort</label>
+				<minSeverity>0.01</minSeverity>
+				<painOffset>0.01</painOffset>
+				<capMods>
+					<li>
+						<capacity>Moving</capacity>
+						<offset>-0.015</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>severe rejection</label>
+				<minSeverity>0.25</minSeverity>
+				<painOffset>0.015</painOffset>
+				<capMods>
+					<li>
+						<capacity>Moving</capacity>
+						<offset>-0.04</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>reinforced tendons</label>
+				<minSeverity>0.50</minSeverity>
+				<painOffset>0.01</painOffset>
+				<capMods>
+					<li>
+						<capacity>Moving</capacity>
+						<offset>0.04</offset>
+					</li>
+				</capMods>
+				<statFactors>
+					<CarryingCapacity>1.02</CarryingCapacity>
+				</statFactors>
+				<statOffsets>
+					<ArmorRating_Sharp>0.02</ArmorRating_Sharp>
+					<ArmorRating_Blunt>0.01</ArmorRating_Blunt>
+				</statOffsets>
+			</li>
+			<li>
+				<label>fully reinforced</label>
+				<minSeverity>0.80</minSeverity>
+				<painOffset>0</painOffset>
+				<capMods>
+					<li>
+						<capacity>Moving</capacity>
+						<offset>0.075</offset>
+					</li>
+				</capMods>
+				<statFactors>
+					<CarryingCapacity>1.06</CarryingCapacity>
+				</statFactors>
+				<statOffsets>
+					<ArmorRating_Sharp>0.04</ArmorRating_Sharp>
+					<ArmorRating_Blunt>0.02</ArmorRating_Blunt>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- Layer 2: Breasts (Chest / Breasts). -->
+	<HediffDef>
+		<defName>MilkCum_LatexPart_Breasts</defName>
+		<label>latex-assimilated breasts</label>
+		<description>Living latex lining the mammary tissue (or coating bionic/archotech breasts). Higher stages accelerate lactation efficiency and reduce mastitis risk while leaving existing implants intact.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<initialSeverity>0.01</initialSeverity>
+		<minSeverity>0.01</minSeverity>
+		<maxSeverity>1.0</maxSeverity>
+		<defaultLabelColor>(0.95, 0.85, 0.92)</defaultLabelColor>
+		<comps>
+			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+				<layer>2</layer>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>tingling discomfort</label>
+				<minSeverity>0.01</minSeverity>
+				<painOffset>0.01</painOffset>
+			</li>
+			<li>
+				<label>swollen rejection</label>
+				<minSeverity>0.25</minSeverity>
+				<painOffset>0.02</painOffset>
+			</li>
+			<li>
+				<label>enhanced lactation</label>
+				<minSeverity>0.50</minSeverity>
+				<painOffset>0.01</painOffset>
+			</li>
+			<li>
+				<label>fully assimilated</label>
+				<minSeverity>0.80</minSeverity>
+				<painOffset>0</painOffset>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- Layer 2: Genitals / Anus (halved per part so Genitals + Anus = table total). -->
+	<HediffDef>
+		<defName>MilkCum_LatexPart_Genitals</defName>
+		<label>latex-assimilated mucosa</label>
+		<description>Living latex lining the intimate mucosal tissue (or coating bionic/archotech implants). Values are halved per part so genitals and anus combine cleanly to the full bonus.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<initialSeverity>0.01</initialSeverity>
+		<minSeverity>0.01</minSeverity>
+		<maxSeverity>1.0</maxSeverity>
+		<defaultLabelColor>(0.96, 0.82, 0.90)</defaultLabelColor>
+		<comps>
+			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+				<layer>2</layer>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>foreign sensation</label>
+				<minSeverity>0.01</minSeverity>
+				<painOffset>0.005</painOffset>
+			</li>
+			<li>
+				<label>feverish rejection</label>
+				<minSeverity>0.25</minSeverity>
+				<painOffset>0.01</painOffset>
+			</li>
+			<li>
+				<label>hyper-elastic lining</label>
+				<minSeverity>0.50</minSeverity>
+				<painOffset>0.005</painOffset>
+			</li>
+			<li>
+				<label>fully assimilated</label>
+				<minSeverity>0.80</minSeverity>
+				<painOffset>0</painOffset>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- Layer 3: Stomach. -->
+	<HediffDef>
+		<defName>MilkCum_LatexPart_Stomach</defName>
+		<label>latex-assimilated stomach</label>
+		<description>Living latex coating the gastric lining. Higher stages drastically reduce food poisoning risk and improve metabolic efficiency while slightly slowing dry solid ingestion.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<initialSeverity>0.01</initialSeverity>
+		<minSeverity>0.01</minSeverity>
+		<maxSeverity>1.0</maxSeverity>
+		<defaultLabelColor>(0.84, 0.80, 0.94)</defaultLabelColor>
+		<comps>
+			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+				<layer>3</layer>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>mild nausea</label>
+				<minSeverity>0.01</minSeverity>
+				<painOffset>0.01</painOffset>
+				<capMods>
+					<li>
+						<capacity>Eating</capacity>
+						<offset>-0.05</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>visceral rejection</label>
+				<minSeverity>0.25</minSeverity>
+				<painOffset>0.02</painOffset>
+				<vomitMtbDays>2.0</vomitMtbDays>
+				<capMods>
+					<li>
+						<capacity>Eating</capacity>
+						<offset>-0.08</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>purifying lining</label>
+				<minSeverity>0.50</minSeverity>
+				<painOffset>0.01</painOffset>
+				<foodPoisoningChanceFactor>0.35</foodPoisoningChanceFactor>
+				<capMods>
+					<li>
+						<capacity>Eating</capacity>
+						<offset>-0.05</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>fully assimilated</label>
+				<minSeverity>0.80</minSeverity>
+				<painOffset>0</painOffset>
+				<foodPoisoningChanceFactor>0.05</foodPoisoningChanceFactor>
+				<hungerRateFactor>0.90</hungerRateFactor>
+				<capMods>
+					<li>
+						<capacity>Eating</capacity>
+						<offset>-0.03</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- Layer 3: Lungs (paired, halved per side). -->
+	<HediffDef>
+		<defName>MilkCum_LatexPart_Lung</defName>
+		<label>latex-assimilated lung</label>
+		<description>Semi-permeable living latex alveoli reinforcing the lung. Paired organ values are halved per side.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<initialSeverity>0.01</initialSeverity>
+		<minSeverity>0.01</minSeverity>
+		<maxSeverity>1.0</maxSeverity>
+		<defaultLabelColor>(0.84, 0.80, 0.94)</defaultLabelColor>
+		<comps>
+			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+				<layer>3</layer>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>chest tightness</label>
+				<minSeverity>0.01</minSeverity>
+				<painOffset>0.008</painOffset>
+				<capMods>
+					<li>
+						<capacity>Breathing</capacity>
+						<offset>-0.02</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>visceral rejection</label>
+				<minSeverity>0.25</minSeverity>
+				<painOffset>0.01</painOffset>
+				<capMods>
+					<li>
+						<capacity>Breathing</capacity>
+						<offset>-0.05</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>filtered respiration</label>
+				<minSeverity>0.50</minSeverity>
+				<painOffset>0.005</painOffset>
+				<capMods>
+					<li>
+						<capacity>Breathing</capacity>
+						<offset>0.04</offset>
+					</li>
+				</capMods>
+				<statOffsets>
+					<ToxicEnvironmentResistance>0.20</ToxicEnvironmentResistance>
+					<ComfyTemperatureMin>2</ComfyTemperatureMin>
+				</statOffsets>
+			</li>
+			<li>
+				<label>fully assimilated</label>
+				<minSeverity>0.80</minSeverity>
+				<painOffset>0</painOffset>
+				<capMods>
+					<li>
+						<capacity>Breathing</capacity>
+						<offset>0.08</offset>
+					</li>
+				</capMods>
+				<statOffsets>
+					<ToxicEnvironmentResistance>0.40</ToxicEnvironmentResistance>
+					<ComfyTemperatureMin>3</ComfyTemperatureMin>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- Layer 3: Kidneys (paired, halved per side). -->
+	<HediffDef>
+		<defName>MilkCum_LatexPart_Kidney</defName>
+		<label>latex-assimilated kidney</label>
+		<description>Dialytic living latex membranes augmenting renal filtration. Paired organ values are halved per side.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<initialSeverity>0.01</initialSeverity>
+		<minSeverity>0.01</minSeverity>
+		<maxSeverity>1.0</maxSeverity>
+		<defaultLabelColor>(0.84, 0.80, 0.94)</defaultLabelColor>
+		<comps>
+			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+				<layer>3</layer>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>mild ache</label>
+				<minSeverity>0.01</minSeverity>
+				<painOffset>0.008</painOffset>
+				<capMods>
+					<li>
+						<capacity>BloodFiltration</capacity>
+						<offset>-0.02</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>visceral rejection</label>
+				<minSeverity>0.25</minSeverity>
+				<painOffset>0.01</painOffset>
+				<capMods>
+					<li>
+						<capacity>BloodFiltration</capacity>
+						<offset>-0.05</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>augmented filtration</label>
+				<minSeverity>0.50</minSeverity>
+				<painOffset>0.005</painOffset>
+				<capMods>
+					<li>
+						<capacity>BloodFiltration</capacity>
+						<offset>0.06</offset>
+					</li>
+				</capMods>
+				<statOffsets>
+					<ImmunityGainSpeed>0.06</ImmunityGainSpeed>
+					<ToxicResistance>0.15</ToxicResistance>
+				</statOffsets>
+			</li>
+			<li>
+				<label>fully assimilated</label>
+				<minSeverity>0.80</minSeverity>
+				<painOffset>0</painOffset>
+				<hungerRateFactorOffset>0.04</hungerRateFactorOffset>
+				<capMods>
+					<li>
+						<capacity>BloodFiltration</capacity>
+						<offset>0.125</offset>
+					</li>
+				</capMods>
+				<statOffsets>
+					<ImmunityGainSpeed>0.12</ImmunityGainSpeed>
+					<ToxicResistance>0.30</ToxicResistance>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- Layer 3: Liver. -->
+	<HediffDef>
+		<defName>MilkCum_LatexPart_Liver</defName>
+		<label>latex-assimilated liver</label>
+		<description>Living latex enzymatic conduits reinforcing hepatic detoxification and toxin resistance.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<initialSeverity>0.01</initialSeverity>
+		<minSeverity>0.01</minSeverity>
+		<maxSeverity>1.0</maxSeverity>
+		<defaultLabelColor>(0.84, 0.80, 0.94)</defaultLabelColor>
+		<comps>
+			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+				<layer>3</layer>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>mild fatigue</label>
+				<minSeverity>0.01</minSeverity>
+				<painOffset>0.01</painOffset>
+				<capMods>
+					<li>
+						<capacity>BloodFiltration</capacity>
+						<offset>-0.04</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>visceral rejection</label>
+				<minSeverity>0.25</minSeverity>
+				<painOffset>0.02</painOffset>
+				<restFallFactor>1.08</restFallFactor>
+				<capMods>
+					<li>
+						<capacity>BloodFiltration</capacity>
+						<offset>-0.08</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>active detox</label>
+				<minSeverity>0.50</minSeverity>
+				<painOffset>0.01</painOffset>
+				<foodPoisoningChanceFactor>0.65</foodPoisoningChanceFactor>
+				<capMods>
+					<li>
+						<capacity>BloodFiltration</capacity>
+						<offset>0.08</offset>
+					</li>
+				</capMods>
+				<statOffsets>
+					<ToxicResistance>0.18</ToxicResistance>
+				</statOffsets>
+			</li>
+			<li>
+				<label>fully assimilated</label>
+				<minSeverity>0.80</minSeverity>
+				<painOffset>0</painOffset>
+				<foodPoisoningChanceFactor>0.40</foodPoisoningChanceFactor>
+				<capMods>
+					<li>
+						<capacity>BloodFiltration</capacity>
+						<offset>0.16</offset>
+					</li>
+				</capMods>
+				<statOffsets>
+					<ToxicResistance>0.35</ToxicResistance>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- Layer 3: Heart. -->
+	<HediffDef>
+		<defName>MilkCum_LatexPart_Heart</defName>
+		<label>latex-assimilated heart</label>
+		<description>High-resilience living latex myocardium reinforcing circulation and hemorrhage tolerance.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<initialSeverity>0.01</initialSeverity>
+		<minSeverity>0.01</minSeverity>
+		<maxSeverity>1.0</maxSeverity>
+		<defaultLabelColor>(0.84, 0.80, 0.94)</defaultLabelColor>
+		<comps>
+			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+				<layer>3</layer>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>mild palpitations</label>
+				<minSeverity>0.01</minSeverity>
+				<painOffset>0.01</painOffset>
+				<capMods>
+					<li>
+						<capacity>BloodPumping</capacity>
+						<offset>-0.03</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>visceral rejection</label>
+				<minSeverity>0.25</minSeverity>
+				<painOffset>0.02</painOffset>
+				<capMods>
+					<li>
+						<capacity>BloodPumping</capacity>
+						<offset>-0.10</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>reinforced pulse</label>
+				<minSeverity>0.50</minSeverity>
+				<painOffset>0.01</painOffset>
+				<totalBleedFactor>0.85</totalBleedFactor>
+				<capMods>
+					<li>
+						<capacity>BloodPumping</capacity>
+						<offset>0.10</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>fully assimilated</label>
+				<minSeverity>0.80</minSeverity>
+				<painOffset>0</painOffset>
+				<totalBleedFactor>0.70</totalBleedFactor>
+				<capMods>
+					<li>
+						<capacity>BloodPumping</capacity>
+						<offset>0.20</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- Layer 4: Brain. Full cognitive enhancement with no intelligence penalty at stages 3-4. -->
+	<HediffDef>
+		<defName>MilkCum_LatexPart_Brain</defName>
+		<label>latex-assimilated brain</label>
+		<description>Final-layer neural symbiosis between living latex filaments and the cerebral cortex. Early remodeling causes severe headaches; completed symbiosis sharply boosts consciousness, learning, research, psychic sensitivity, social presence, and mental fortitude.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<initialSeverity>0.01</initialSeverity>
+		<minSeverity>0.01</minSeverity>
+		<maxSeverity>1.0</maxSeverity>
+		<defaultLabelColor>(0.92, 0.80, 1.00)</defaultLabelColor>
+		<comps>
+			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+				<layer>4</layer>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>neural numbness</label>
+				<minSeverity>0.01</minSeverity>
+				<painOffset>0.03</painOffset>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>-0.03</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>remodeling rejection</label>
+				<minSeverity>0.25</minSeverity>
+				<painOffset>0.10</painOffset>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>-0.10</offset>
+					</li>
+				</capMods>
+				<statOffsets>
+					<PainShockThreshold>0.05</PainShockThreshold>
+				</statOffsets>
+			</li>
+			<li>
+				<label>neural overclocking</label>
+				<minSeverity>0.50</minSeverity>
+				<painOffset>0.04</painOffset>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.06</offset>
+					</li>
+				</capMods>
+				<statOffsets>
+					<GlobalLearningFactor>0.12</GlobalLearningFactor>
+					<ResearchSpeed>0.12</ResearchSpeed>
+					<PsychicSensitivity>0.10</PsychicSensitivity>
+					<SocialImpact>0.10</SocialImpact>
+					<NegotiationAbility>0.10</NegotiationAbility>
+					<MentalBreakThreshold>-0.06</MentalBreakThreshold>
+					<PainShockThreshold>0.08</PainShockThreshold>
+				</statOffsets>
+			</li>
+			<li>
+				<label>full neural symbiosis</label>
+				<minSeverity>0.80</minSeverity>
+				<painOffset>0</painOffset>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.15</offset>
+					</li>
+				</capMods>
+				<statOffsets>
+					<GlobalLearningFactor>0.25</GlobalLearningFactor>
+					<ResearchSpeed>0.25</ResearchSpeed>
+					<PsychicSensitivity>0.20</PsychicSensitivity>
+					<SocialImpact>0.20</SocialImpact>
+					<NegotiationAbility>0.20</NegotiationAbility>
+					<MentalBreakThreshold>-0.14</MentalBreakThreshold>
+					<PainShockThreshold>0.18</PainShockThreshold>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- 100% Full Assimilation Marker -->
+	<HediffDef>
+		<defName>MilkCum_LivingLatexEntity</defName>
+		<label>living latex entity</label>
+		<description>All present target organs across all four layers have reached 100% living latex assimilation. Unlocks faster immersion tube healing (including old scars), slowed suit decay (0.35x), and remote producer neural direct control.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<defaultLabelColor>(0.95, 0.85, 1.00)</defaultLabelColor>
+		<stages>
+			<li>
+				<naturalHealingFactor>1.25</naturalHealingFactor>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- Strong Producer Resonance Work Speed Buff (>= 70% + resonant) -->
+	<HediffDef>
+		<defName>MilkCum_LatexResonanceWorkBuff</defName>
+		<label>producer resonance</label>
+		<description>Close proximity to the bonded living latex producer harmonizes neural and muscular responsiveness while halting natural decay on matching living latex garments.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<defaultLabelColor>(0.96, 0.88, 0.98)</defaultLabelColor>
+		<stages>
+			<li>
+				<statOffsets>
+					<WorkSpeedGlobal>0.08</WorkSpeedGlobal>
+					<MoveSpeed>0.15</MoveSpeed>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- Remote Direct Control Standby / Hibernation -->
+	<HediffDef>
+		<defName>MilkCum_RemoteLatexStandby</defName>
+		<label>remote latex standby</label>
+		<description>Placed into compliant low-power hibernation remotely by the bonded producer's neural key. Movement, manipulation, and speech are paused while metabolism slows sharply until resumed.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<defaultLabelColor>(0.76, 0.82, 0.98)</defaultLabelColor>
+		<stages>
+			<li>
+				<hungerRateFactor>0.15</hungerRateFactor>
+				<painFactor>0</painFactor>
+				<blocksMentalBreaks>true</blocksMentalBreaks>
+				<capMods>
+					<li>
+						<capacity>Moving</capacity>
+						<setMax>0</setMax>
+					</li>
+					<li>
+						<capacity>Manipulation</capacity>
+						<setMax>0</setMax>
+					</li>
+					<li>
+						<capacity>Talking</capacity>
+						<setMax>0</setMax>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+</Defs>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_RefuelLivingLatexTube.reportString>refilling living latex tube with TargetB.</MilkCum_RefuelLivingLatexTube.reportString>
+	<MilkCum_EnterLivingLatexTube.reportString>entering living latex tube.</MilkCum_EnterLivingLatexTube.reportString>
+	<MilkCum_CarryToLivingLatexTube.reportString>carrying TargetA to living latex tube.</MilkCum_CarryToLivingLatexTube.reportString>
+	<MilkCum_RefuelFluidFeedMachine.reportString>refilling fluid feeding machine with TargetB.</MilkCum_RefuelFluidFeedMachine.reportString>
+	<MilkCum_UseFluidFeedMachine.reportString>feeding from fluid feeding machine.</MilkCum_UseFluidFeedMachine.reportString>
+	<MilkCum_ForceFluidFeedMachine.reportString>feeding TargetA at fluid feeding machine.</MilkCum_ForceFluidFeedMachine.reportString>
+</LanguageData>

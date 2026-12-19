@@ -32,8 +32,9 @@ public class CompProperties_LockableApparel : CompProperties
 }
 
 /// <summary>
-/// 单 Def 动态锁组件：全局严格唯一密钥（1 枚实体 Holokey 或 1 人脑内 NeuralKeyring）。
+/// 单 Def 动态锁组件：全局严格唯一密钥（1 枚实体 Holokey 或经手术植入 1 人脑内 NeuralKeyring）。
 /// 加锁/解锁均就地修改状态，不销毁或重建衣物（保留品质、耐久、颜色、穿戴者、纳米形态）。
+/// 实体 Holokey 任何人都可直接解锁脱下；脑内密钥仅授予日常控制权限，解绑须走双人神经解绑手术。
 /// </summary>
 [StaticConstructorOnStartup]
 public class Comp_LockableApparel : ThingComp
@@ -41,11 +42,13 @@ public class Comp_LockableApparel : ThingComp
     bool isLocked;
     string lockName;
     string lockKey;
+    Pawn lockProducer;
 
     public CompProperties_LockableApparel LockProps => (CompProperties_LockableApparel)props;
     public bool IsLocked => isLocked;
     public string LockName => lockName;
     public string LockKey => lockKey;
+    public Pawn LockProducer => lockProducer;
 
     public static bool IsLockedApparel(Apparel apparel)
         => apparel?.TryGetComp<Comp_LockableApparel>()?.IsLocked == true;
@@ -82,6 +85,7 @@ public class Comp_LockableApparel : ThingComp
         Scribe_Values.Look(ref isLocked, "MilkCum.LockIsLocked", false);
         Scribe_Values.Look(ref lockName, "MilkCum.LockName");
         Scribe_Values.Look(ref lockKey, "MilkCum.LockKey");
+        Scribe_References.Look(ref lockProducer, "MilkCum.LockProducer", saveDestroyedThings: true);
     }
 
     public override bool AllowStackWith(Thing t)
@@ -103,10 +107,12 @@ public class Comp_LockableApparel : ThingComp
         if (!isLocked) return null;
         string engraving = "MilkCum.Lock.InspectEngraving".Translate(lockName ?? "?");
         string keyText = "MilkCum.Lock.InspectKey".Translate(lockKey ?? "?");
+        if (lockProducer != null)
+            return engraving + "\n" + keyText + "\n" + "MilkCum.ItemProducer".Translate(lockProducer.LabelShort);
         return engraving + "\n" + keyText;
     }
 
-    /// <summary>安装全息锁并生成全新 32 位大写十六进制随机密钥（使旧密钥自动失效）。</summary>
+    /// <summary>安装全息锁并生成全新 32 位大写十六进制随机密钥，始终发出 1 枚实体 Holokey（仅可通过手术入脑）。</summary>
     public bool LockWithNewKey(Pawn actor, Thing consumedHololock = null)
     {
         if (!RjwBondageHelper.Active || isLocked) return false;
@@ -114,6 +120,7 @@ public class Comp_LockableApparel : ThingComp
 
         string newKey = GenerateHexKey32();
         string newName = GenerateEngravedName(newKey);
+        Pawn producer = parent.TryGetComp<CompShowProducer>()?.producer;
 
         if (consumedHololock != null)
             ConsumeOne(consumedHololock);
@@ -121,6 +128,7 @@ public class Comp_LockableApparel : ThingComp
         isLocked = true;
         lockName = newName;
         lockKey = newKey;
+        lockProducer = producer;
         RjwBondageHelper.EndTemporaryUnlock(parent as Apparel);
 
         Comp_NanoBodysuit nano = parent.TryGetComp<Comp_NanoBodysuit>();
@@ -130,15 +138,7 @@ public class Comp_LockableApparel : ThingComp
             nano.SetSideLocked(false, true);
         }
 
-        HediffComp_NeuralKeyring keyring = actor != null ? NeuralKeyringUtility.GetKeyring(actor) : null;
-        if (keyring != null && keyring.AddKey(lockName, lockKey, parent.def.label))
-        {
-            Messages.Message("MilkCum.Lock.LockedToKeyring".Translate(parent.LabelCap, lockName, actor.LabelShort),
-                actor, MessageTypeDefOf.SilentInput, false);
-            return true;
-        }
-
-        Thing holokey = RjwBondageHelper.CreateStampedHolokey(lockName, lockKey);
+        Thing holokey = RjwBondageHelper.CreateStampedHolokey(lockName, lockKey, lockProducer);
         if (holokey != null)
         {
             if (!RjwBondageHelper.GiveThingToPawnOrDrop(holokey, actor, parent))
@@ -148,6 +148,7 @@ public class Comp_LockableApparel : ThingComp
                 isLocked = false;
                 lockName = null;
                 lockKey = null;
+                lockProducer = null;
                 if (nano != null)
                 {
                     nano.SetSideLocked(true, false);
@@ -162,15 +163,15 @@ public class Comp_LockableApparel : ThingComp
         return true;
     }
 
-    /// <summary>完全解锁：销毁实体钥匙或删除脑部条目，并退还 1 枚无配对干净 Hololock。</summary>
-    public bool UnlockAndReturnLock(Pawn actor, Thing usedPhysicalKey = null, bool dropApparel = false)
+    /// <summary>完全解锁：销毁实体钥匙或（仅 allowNeuralKey=true 时）删除脑部条目，并退还 1 枚无配对干净 Hololock。</summary>
+    public bool UnlockAndReturnLock(Pawn actor, Thing usedPhysicalKey = null, bool dropApparel = false, bool allowNeuralKey = true)
     {
         if (!RjwBondageHelper.Active || !isLocked) return false;
 
         string oldKey = lockKey;
         string oldName = lockName;
 
-        if (!RjwBondageHelper.TryConsumeMatchingKey(actor, oldKey, usedPhysicalKey))
+        if (!RjwBondageHelper.TryConsumeMatchingKey(actor, oldKey, usedPhysicalKey, allowNeuralKey))
             return false;
 
         ClearLockState();
@@ -200,6 +201,7 @@ public class Comp_LockableApparel : ThingComp
         isLocked = false;
         lockName = null;
         lockKey = null;
+        lockProducer = null;
         RjwBondageHelper.EndTemporaryUnlock(parent as Apparel);
 
         Comp_NanoBodysuit nano = parent.TryGetComp<Comp_NanoBodysuit>();
@@ -316,7 +318,7 @@ public class Comp_LockableApparel : ThingComp
         return null;
     }
 
-    static Pawn FindKeyOperator(Apparel apparel, Pawn wearer)
+    static Pawn FindPhysicalKeyOperator(Apparel apparel, Pawn wearer)
     {
         if (wearer == null || apparel == null) return null;
         if (Find.Selector?.SelectedPawns != null)
@@ -325,11 +327,11 @@ public class Comp_LockableApparel : ThingComp
             for (int i = 0; i < selected.Count; i++)
             {
                 Pawn p = selected[i];
-                if (p != null && RjwBondageHelper.HasMatchingHolokey(p, apparel))
+                if (p != null && RjwBondageHelper.HasMatchingPhysicalHolokey(p, apparel))
                     return p;
             }
         }
-        if (RjwBondageHelper.HasMatchingHolokey(wearer, apparel))
+        if (RjwBondageHelper.HasMatchingPhysicalHolokey(wearer, apparel))
             return wearer;
         return null;
     }
@@ -373,7 +375,7 @@ public class Comp_LockableApparel : ThingComp
         }
         else
         {
-            Pawn keyOp = FindKeyOperator(ap, wearer);
+            Pawn keyOp = FindPhysicalKeyOperator(ap, wearer);
             if (keyOp == null) yield break;
             yield return new Command_Action
             {
@@ -382,9 +384,9 @@ public class Comp_LockableApparel : ThingComp
                 icon = UnlockIcon,
                 action = () =>
                 {
-                    Pawn currentOp = FindKeyOperator(ap, wearer);
+                    Pawn currentOp = FindPhysicalKeyOperator(ap, wearer);
                     if (currentOp == null || !isLocked) return;
-                    UnlockAndReturnLock(currentOp, usedPhysicalKey: null, dropApparel: false);
+                    UnlockAndReturnLock(currentOp, usedPhysicalKey: null, dropApparel: false, allowNeuralKey: false);
                 }
             };
         }

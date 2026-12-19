@@ -1,15 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-	<RecipeDef ParentName="SurgeryInstallImplantBase">
-		<defName>MilkCum_InstallNeuralKeyring</defName>
-		<label>install neural keyring</label>
-		<description>Install a neural keyring chip in the brain. Any keys stored in the chip are transferred into neural memory.</description>
+	<RecipeDef ParentName="SurgeryFlesh">
+		<defName>MilkCum_ImplantHolokeyInBrain</defName>
+		<label>implant holokey in brain</label>
+		<description>Surgically bind a physical Holokey into the patient's brain neural memory. Grants everyday control over the matching locked gear (not direct unlock/removal). If the key belongs to a different producer, the patient enters permanent rejection stasis and the Holokey is preserved.</description>
 		<descriptionHyperlinks>
-			<ThingDef>MilkCum_NeuralKeyringImplant</ThingDef>
+			<ThingDef>Holokey</ThingDef>
 			<HediffDef>MilkCum_NeuralKeyring</HediffDef>
+			<HediffDef>MilkCum_NeuralKeyRejection</HediffDef>
 		</descriptionHyperlinks>
-		<workerClass>MilkCum.RJW.Recipe_InstallNeuralKeyring</workerClass>
-		<jobString>Installing neural keyring.</jobString>
+		<workerClass>MilkCum.RJW.Recipe_ImplantHolokeyInBrain</workerClass>
+		<jobString>Implanting holokey in brain.</jobString>
+		<workAmount>2000</workAmount>
+		<isViolation>false</isViolation>
+		<anesthetize>true</anesthetize>
+		<developmentalStageFilter>Child, Adult</developmentalStageFilter>
+		<recipeUsers>
+			<li>Human</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+		</recipeUsers>
+		<workSkill>Medicine</workSkill>
+		<workSkillLearnFactor>1.5</workSkillLearnFactor>
 		<skillRequirements>
 			<Medicine>6</Medicine>
 		</skillRequirements>
@@ -17,37 +28,70 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>MilkCum_NeuralKeyringImplant</li>
+						<li>Holokey</li>
 					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<categories>
+						<li>Medicine</li>
+					</categories>
 				</filter>
 				<count>1</count>
 			</li>
 		</ingredients>
 		<fixedIngredientFilter>
 			<thingDefs>
-				<li>MilkCum_NeuralKeyringImplant</li>
+				<li>Holokey</li>
 			</thingDefs>
+			<categories>
+				<li>Medicine</li>
+			</categories>
 		</fixedIngredientFilter>
 		<appliedOnFixedBodyParts>
 			<li>Brain</li>
 		</appliedOnFixedBodyParts>
-		<addsHediff>MilkCum_NeuralKeyring</addsHediff>
 	</RecipeDef>
 
-	<RecipeDef ParentName="SurgeryRemoveImplantBase">
-		<defName>MilkCum_RemoveNeuralKeyring</defName>
-		<label>remove neural keyring</label>
-		<description>Remove a neural keyring chip from the brain, preserving all stored holographic keys inside the removed implant.</description>
+	<RecipeDef ParentName="SurgeryFlesh">
+		<defName>MilkCum_ReviveNeuralRejection</defName>
+		<label>awaken from neural key rejection</label>
+		<description>Stabilize the patient's cortex and purge permanent stasis caused by non-producer holokey rejection.</description>
 		<descriptionHyperlinks>
-			<ThingDef>MilkCum_NeuralKeyringImplant</ThingDef>
-			<HediffDef>MilkCum_NeuralKeyring</HediffDef>
+			<HediffDef>MilkCum_NeuralKeyRejection</HediffDef>
 		</descriptionHyperlinks>
-		<workerClass>MilkCum.RJW.Recipe_RemoveNeuralKeyring</workerClass>
-		<jobString>Removing neural keyring.</jobString>
+		<workerClass>MilkCum.RJW.Recipe_ReviveNeuralRejection</workerClass>
+		<jobString>Awakening from neural key rejection.</jobString>
+		<workAmount>2000</workAmount>
+		<isViolation>false</isViolation>
+		<anesthetize>false</anesthetize>
+		<recipeUsers>
+			<li>Human</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+		</recipeUsers>
+		<workSkill>Medicine</workSkill>
+		<workSkillLearnFactor>1.5</workSkillLearnFactor>
 		<skillRequirements>
 			<Medicine>6</Medicine>
 		</skillRequirements>
-		<removesHediff>MilkCum_NeuralKeyring</removesHediff>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Medicine</li>
+					</categories>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>Medicine</li>
+			</categories>
+		</fixedIngredientFilter>
+		<removesHediff>MilkCum_NeuralKeyRejection</removesHediff>
 	</RecipeDef>
 
 	<RecipeDef ParentName="SurgeryFlesh">

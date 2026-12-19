@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<JobDef>
+		<defName>MilkCum_RefuelLivingLatexTube</defName>
+		<driverClass>MilkCum.Milk.Jobs.JobDriver_RefuelLivingLatexTube</driverClass>
+		<reportString>refilling living latex tube with TargetB.</reportString>
+		<suspendable>false</suspendable>
+		<allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+	</JobDef>
+
+	<JobDef>
+		<defName>MilkCum_EnterLivingLatexTube</defName>
+		<driverClass>MilkCum.Milk.Jobs.JobDriver_EnterLivingLatexTube</driverClass>
+		<reportString>entering living latex tube.</reportString>
+		<casualInterruptible>true</casualInterruptible>
+	</JobDef>
+
+	<JobDef>
+		<defName>MilkCum_CarryToLivingLatexTube</defName>
+		<driverClass>MilkCum.Milk.Jobs.JobDriver_CarryToLivingLatexTube</driverClass>
+		<reportString>carrying TargetA to living latex tube.</reportString>
+		<suspendable>false</suspendable>
+	</JobDef>
+
+	<JobDef>
+		<defName>MilkCum_RefuelFluidFeedMachine</defName>
+		<driverClass>MilkCum.Milk.Jobs.JobDriver_RefuelFluidFeedMachine</driverClass>
+		<reportString>refilling fluid feeding machine with TargetB.</reportString>
+		<suspendable>false</suspendable>
+		<allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+	</JobDef>
+
+	<JobDef>
+		<defName>MilkCum_UseFluidFeedMachine</defName>
+		<driverClass>MilkCum.Milk.Jobs.JobDriver_UseFluidFeedMachine</driverClass>
+		<reportString>feeding from fluid feeding machine.</reportString>
+		<casualInterruptible>true</casualInterruptible>
+	</JobDef>
+
+	<JobDef>
+		<defName>MilkCum_ForceFluidFeedMachine</defName>
+		<driverClass>MilkCum.Milk.Jobs.JobDriver_ForceFluidFeedMachine</driverClass>
+		<reportString>feeding TargetA at fluid feeding machine.</reportString>
+		<suspendable>false</suspendable>
+	</JobDef>
+</Defs>

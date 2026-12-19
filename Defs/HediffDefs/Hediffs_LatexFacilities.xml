@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<HediffDef>
+		<defName>MilkCum_TubeStasis</defName>
+		<label>immersion stasis</label>
+		<description>Suspended in a powered living latex immersion tube. Metabolism is greatly slowed and mood fluctuations are paused while inside.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<defaultLabelColor>(0.78, 0.88, 0.96)</defaultLabelColor>
+		<stages>
+			<li>
+				<hungerRateFactor>0.05</hungerRateFactor>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>MilkCum_SlipperyLatexResidue</defName>
+		<label>slippery latex residue</label>
+		<description>A slick coating of living latex fluid left behind after stepping out of an immersion tube. Slightly reduces movement speed for about 2.5 hours as it evaporates.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<initialSeverity>1.0</initialSeverity>
+		<maxSeverity>1.0</maxSeverity>
+		<defaultLabelColor>(0.90, 0.84, 0.94)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_SeverityPerDay">
+				<severityPerDay>-9.6</severityPerDay>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<MoveSpeed>-0.05</MoveSpeed>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>MilkCum_LivingLatexRejection</defName>
+		<label>living latex rejection</label>
+		<description>Exposure to incompatible donor living latex fluid triggered a painful cellular rejection response with mild nausea.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<initialSeverity>1.0</initialSeverity>
+		<maxSeverity>1.0</maxSeverity>
+		<defaultLabelColor>(0.95, 0.45, 0.45)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_SeverityPerDay">
+				<severityPerDay>-4.0</severityPerDay>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<painOffset>0.08</painOffset>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>-0.05</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+</Defs>

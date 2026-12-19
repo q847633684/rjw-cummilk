@@ -23,7 +23,8 @@
 		<costList>
 			<Plasteel>40</Plasteel>
 			<ComponentSpacer>2</ComponentSpacer>
-			<Steel>60</Steel>
+			<Steel>30</Steel>
+			<MilkCum_LivingLatex>60</MilkCum_LivingLatex>
 		</costList>
 		<statBases>
 			<MaxHitPoints>200</MaxHitPoints>
@@ -69,6 +70,8 @@
 			<li>MilkCum_FluidCare</li>
 		</thingCategories>
 		<comps>
+			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit" />
 			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit" />
 			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>

@@ -77,6 +77,16 @@ public static class RjwBondageHelper
         return true;
     }
 
+    public static bool TryReadPhysicalHolokeyProducer(Thing holokey, out Pawn producer)
+    {
+        producer = null;
+        if (!Active || holokey == null || holokey.Destroyed) return false;
+        CompShowProducer show = holokey.TryGetComp<CompShowProducer>();
+        if (show?.producer == null) return false;
+        producer = show.producer;
+        return true;
+    }
+
     public static bool ApparelMatchesCryptoKey(Apparel apparel, string key)
     {
         if (!Active || apparel == null || string.IsNullOrEmpty(key)) return false;
@@ -84,7 +94,7 @@ public static class RjwBondageHelper
         return stamp != null && string.Equals(stamp.key, key, System.StringComparison.Ordinal);
     }
 
-    public static Thing CreateStampedHolokey(string name, string key)
+    public static Thing CreateStampedHolokey(string name, string key, Pawn producer = null)
     {
         if (!Active || string.IsNullOrEmpty(key)) return null;
         ThingDef def = HolokeyDef;
@@ -95,6 +105,15 @@ public static class RjwBondageHelper
         {
             stamp.name = name;
             stamp.key = key;
+        }
+        if (producer != null)
+        {
+            CompShowProducer show = holokey.TryGetComp<CompShowProducer>();
+            if (show != null)
+            {
+                show.producer = producer;
+                show.producerKind = producer.kindDef;
+            }
         }
         return holokey;
     }
@@ -163,7 +182,7 @@ public static class RjwBondageHelper
         return null;
     }
 
-    public static bool TryConsumeMatchingKey(Pawn actor, string key, Thing usedPhysicalKey = null)
+    public static bool TryConsumeMatchingKey(Pawn actor, string key, Thing usedPhysicalKey = null, bool allowNeuralKey = true)
     {
         if (!Active || string.IsNullOrEmpty(key)) return false;
 
@@ -177,7 +196,7 @@ public static class RjwBondageHelper
         }
 
         if (actor == null) return false;
-        if (TryConsumeNeuralKey(actor, key))
+        if (allowNeuralKey && TryConsumeNeuralKey(actor, key))
             return true;
 
         Thing physical = FindMatchingPhysicalHolokey(actor, key);
@@ -209,6 +228,28 @@ public static class RjwBondageHelper
 
     public static bool ApparelBlocksGenitals(Apparel a)
         => ApparelBlocksPenis(a) || ApparelBlocksVagina(a);
+
+    public static bool HasMatchingPhysicalHolokey(Pawn actor, Apparel lockedGear)
+    {
+        if (!Active || actor == null || lockedGear == null) return false;
+
+        string requiredKey;
+        Comp_LockableApparel lockComp = lockedGear.TryGetComp<Comp_LockableApparel>();
+        if (lockComp != null)
+        {
+            if (!lockComp.IsLocked) return true;
+            requiredKey = lockComp.LockKey;
+        }
+        else
+        {
+            var gearStamp = lockedGear.TryGetComp<CompHoloCryptoStamped>();
+            if (gearStamp == null) return !lockedGear.has_lock();
+            requiredKey = gearStamp.key;
+        }
+
+        if (string.IsNullOrEmpty(requiredKey)) return false;
+        return FindMatchingPhysicalHolokey(actor, requiredKey, lockedGear) != null;
+    }
 
     public static bool HasMatchingHolokey(Pawn actor, Apparel lockedGear)
     {

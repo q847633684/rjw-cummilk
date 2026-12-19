@@ -8,6 +8,7 @@
 		<defName>LL_LivingLatexCatsuit</defName>
 		<label>living latex catsuit</label>
 		<description>A polished, living latex catsuit cultivated with ambrosia. It is clothing, but its adaptive structure protects like steel plate armor.</description>
+		<tickerType>Rare</tickerType>
 		<techLevel>Industrial</techLevel>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
@@ -23,7 +24,7 @@
 		<generateCommonality>0</generateCommonality>
 		<generateAllowChance>0</generateAllowChance>
 		<costList>
-			<Latex>80</Latex>
+			<MilkCum_LivingLatex>80</MilkCum_LivingLatex>
 			<Ambrosia>4</Ambrosia>
 		</costList>
 		<tradeability>Sellable</tradeability>
@@ -80,6 +81,11 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+			</li>
 		</comps>
 	</ThingDef>
 
@@ -87,6 +93,7 @@
 		<defName>LL_LivingLatexHarness</defName>
 		<label>living latex harness</label>
 		<description>A highly polished living-latex harness. It offers no armor, but completes the Living Latex doll set.</description>
+		<tickerType>Rare</tickerType>
 		<techLevel>Industrial</techLevel>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
@@ -102,7 +109,7 @@
 		<generateCommonality>0</generateCommonality>
 		<generateAllowChance>0</generateAllowChance>
 		<costList>
-			<Latex>35</Latex>
+			<MilkCum_LivingLatex>35</MilkCum_LivingLatex>
 			<Ambrosia>2</Ambrosia>
 		</costList>
 		<tradeability>Sellable</tradeability>
@@ -155,6 +162,11 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+			</li>
 		</comps>
 	</ThingDef>
 
@@ -162,6 +174,7 @@
 		<defName>LL_LivingLatexKittenMask</defName>
 		<label>living latex kitten mask</label>
 		<description>A living latex kitten mask cultivated with ambrosia. Its adaptive material protects the head like a simple steel helmet.</description>
+		<tickerType>Rare</tickerType>
 		<techLevel>Industrial</techLevel>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
@@ -177,7 +190,7 @@
 		<generateCommonality>0</generateCommonality>
 		<generateAllowChance>0</generateAllowChance>
 		<costList>
-			<Latex>25</Latex>
+			<MilkCum_LivingLatex>25</MilkCum_LivingLatex>
 			<Ambrosia>2</Ambrosia>
 		</costList>
 		<tradeability>Sellable</tradeability>
@@ -230,6 +243,12 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+				<blocksOralWhenLocked>true</blocksOralWhenLocked>
+			</li>
 		</comps>
 	</ThingDef>
 
@@ -237,6 +256,7 @@
 		<defName>LL_TransparentLivingLatexCatsuit</defName>
 		<label>transparent living latex catsuit</label>
 		<description>A clear, hyperweave-reinforced living latex catsuit. Its transparency makes early adaptation more difficult, but its protective structure surpasses the standard suit.</description>
+		<tickerType>Rare</tickerType>
 		<techLevel>Industrial</techLevel>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
@@ -253,7 +273,7 @@
 		<generateCommonality>0</generateCommonality>
 		<generateAllowChance>0</generateAllowChance>
 		<costList>
-			<Latex>80</Latex>
+			<MilkCum_LivingLatex>80</MilkCum_LivingLatex>
 			<Ambrosia>6</Ambrosia>
 			<Hyperweave>20</Hyperweave>
 		</costList>
@@ -311,6 +331,11 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+			</li>
 		</comps>
 	</ThingDef>
 
@@ -318,6 +343,7 @@
 		<defName>LL_TransparentLivingLatexHarness</defName>
 		<label>transparent living latex harness</label>
 		<description>A clear, hyperweave-reinforced living-latex harness. It offers no armor, but completes the transparent doll set.</description>
+		<tickerType>Rare</tickerType>
 		<techLevel>Industrial</techLevel>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
@@ -334,7 +360,7 @@
 		<generateCommonality>0</generateCommonality>
 		<generateAllowChance>0</generateAllowChance>
 		<costList>
-			<Latex>35</Latex>
+			<MilkCum_LivingLatex>35</MilkCum_LivingLatex>
 			<Ambrosia>3</Ambrosia>
 			<Hyperweave>10</Hyperweave>
 		</costList>
@@ -388,6 +414,11 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+			</li>
 		</comps>
 	</ThingDef>
 
@@ -395,6 +426,7 @@
 		<defName>LL_TransparentLivingLatexKittenMask</defName>
 		<label>transparent living latex kitten mask</label>
 		<description>A clear, hyperweave-reinforced kitten mask. Its adaptive shell provides protection beyond a simple steel helmet.</description>
+		<tickerType>Rare</tickerType>
 		<techLevel>Industrial</techLevel>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
@@ -411,7 +443,7 @@
 		<generateCommonality>0</generateCommonality>
 		<generateAllowChance>0</generateAllowChance>
 		<costList>
-			<Latex>25</Latex>
+			<MilkCum_LivingLatex>25</MilkCum_LivingLatex>
 			<Ambrosia>3</Ambrosia>
 			<Hyperweave>8</Hyperweave>
 		</costList>
@@ -464,6 +496,12 @@
 		<comps>
 			<li>
 				<compClass>CompColorable</compClass>
+			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+				<blocksOralWhenLocked>true</blocksOralWhenLocked>
 			</li>
 		</comps>
 	</ThingDef>

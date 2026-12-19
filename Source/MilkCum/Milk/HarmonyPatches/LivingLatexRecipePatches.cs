@@ -1,0 +1,502 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using HarmonyLib;
+using MilkCum.Core;
+using MilkCum.Milk.Comps;
+using RimWorld;
+using Verse;
+
+namespace MilkCum.Milk.HarmonyPatches;
+
+/// <summary>
+/// Shared tracking helpers for living latex synthesis and suit crafting recipes.
+/// Strictly enforces single-producer (and single-lineage for suits) ingredient selection
+/// and rejects unstamped (producer == null) tracked stacks.
+/// </summary>
+internal static class LivingLatexRecipeRule
+{
+    public readonly struct StampKey
+    {
+        public readonly Pawn Producer;
+        public readonly PawnKindDef ProducerKind;
+        public readonly LivingLatexLineage Lineage;
+
+        public StampKey(Pawn producer, PawnKindDef producerKind, LivingLatexLineage lineage)
+        {
+            Producer = producer;
+            ProducerKind = producerKind;
+            Lineage = lineage;
+        }
+    }
+
+    public static bool TryGetRule(RecipeDef recipeDef, out string trackedDefName, out LivingLatexLineage fixedLineage, out bool isSuitCrafting)
+    {
+        trackedDefName = null;
+        fixedLineage = LivingLatexLineage.None;
+        isSuitCrafting = false;
+        if (recipeDef == null) return false;
+
+        if (recipeDef == MilkCumDefOf.MilkCum_SynthesizeLivingLatex_HumanMilk)
+        {
+            trackedDefName = "MilkCum_HumanMilk";
+            fixedLineage = LivingLatexLineage.HumanMilk;
+            return true;
+        }
+        if (recipeDef == MilkCumDefOf.MilkCum_SynthesizeLivingLatex_Cum)
+        {
+            trackedDefName = "Cumpilation_Cum";
+            fixedLineage = LivingLatexLineage.Cum;
+            return true;
+        }
+        if (MilkCumDefOf.MilkCum_SynthesizeLivingLatex_GirlCum != null
+            && recipeDef == MilkCumDefOf.MilkCum_SynthesizeLivingLatex_GirlCum)
+        {
+            trackedDefName = "MilkCum_GirlCum";
+            fixedLineage = LivingLatexLineage.GirlCum;
+            return true;
+        }
+
+        if (RecipeProducesLivingLatexSuit(recipeDef))
+        {
+            trackedDefName = "MilkCum_LivingLatex";
+            isSuitCrafting = true;
+            return true;
+        }
+
+        return false;
+    }
+
+    static bool RecipeProducesLivingLatexSuit(RecipeDef recipeDef)
+    {
+        if (recipeDef?.products == null) return false;
+        for (int i = 0; i < recipeDef.products.Count; i++)
+        {
+            ThingDef td = recipeDef.products[i]?.thingDef;
+            if (td?.GetCompProperties<CompProperties_LivingLatexSuit>() != null)
+                return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// Validates that all tracked ingredients share a single non-null producer
+    /// (and, for suit crafting, a single lineage).
+    /// </summary>
+    public static bool TryResolveSingleStamp(
+        List<Thing> ingredients,
+        string trackedDefName,
+        LivingLatexLineage fixedLineage,
+        bool isSuitCrafting,
+        out StampKey stamp)
+    {
+        stamp = default;
+        if (ingredients == null || trackedDefName == null) return false;
+
+        bool foundAny = false;
+        Pawn producer = null;
+        PawnKindDef kind = null;
+        LivingLatexLineage lineage = fixedLineage;
+
+        for (int i = 0; i < ingredients.Count; i++)
+        {
+            Thing ing = ingredients[i];
+            if (ing?.def?.defName != trackedDefName) continue;
+
+            CompShowProducer show = ing.TryGetComp<CompShowProducer>();
+            Pawn ingProducer = show?.producer;
+            if (ingProducer == null)
+                return false;
+
+            LivingLatexLineage ingLineage = fixedLineage;
+            if (isSuitCrafting)
+            {
+                Comp_LivingLatexFluid fluid = ing.TryGetComp<Comp_LivingLatexFluid>();
+                if (fluid == null)
+                    return false;
+                ingLineage = fluid.lineage;
+            }
+
+            if (!foundAny)
+            {
+                foundAny = true;
+                producer = ingProducer;
+                kind = show.producerKind ?? ingProducer.kindDef;
+                lineage = ingLineage;
+            }
+            else
+            {
+                if (ingProducer != producer)
+                    return false;
+                if (isSuitCrafting && ingLineage != lineage)
+                    return false;
+            }
+        }
+
+        if (!foundAny)
+            return false;
+
+        stamp = new StampKey(producer, kind, lineage);
+        return true;
+    }
+}
+
+/// <summary>
+/// Strict single-producer workbench ingredient selection for living latex synthesis and suit crafting.
+/// Partitions tracked stacks by producer (or producer + lineage for suits), rejects unstamped stacks,
+/// and invokes vanilla selection once per isolated group until one satisfies the entire bill.
+/// </summary>
+[HarmonyPatch(typeof(WorkGiver_DoBill), "TryFindBestBillIngredientsInSet")]
+public static class LivingLatexIngredientGroupPatch
+{
+    [ThreadStatic]
+    static bool _inLivingLatexGroupSelection;
+
+    delegate bool TryFindDelegate(
+        List<Thing> availableThings,
+        Bill bill,
+        List<ThingCount> chosen,
+        IntVec3 rootCell,
+        bool alreadySorted,
+        List<IngredientCount> missingIngredients);
+
+    static readonly MethodInfo VanillaMethod = AccessTools.Method(
+        typeof(WorkGiver_DoBill),
+        "TryFindBestBillIngredientsInSet",
+        new[]
+        {
+            typeof(List<Thing>),
+            typeof(Bill),
+            typeof(List<ThingCount>),
+            typeof(IntVec3),
+            typeof(bool),
+            typeof(List<IngredientCount>)
+        });
+
+    static readonly TryFindDelegate VanillaInvoker = VanillaMethod != null
+        ? (TryFindDelegate)Delegate.CreateDelegate(typeof(TryFindDelegate), VanillaMethod)
+        : null;
+
+    readonly struct GroupKey : IEquatable<GroupKey>
+    {
+        public readonly Pawn Producer;
+        public readonly LivingLatexLineage Lineage;
+
+        public GroupKey(Pawn producer, LivingLatexLineage lineage)
+        {
+            Producer = producer;
+            Lineage = lineage;
+        }
+
+        public bool Equals(GroupKey other) => Producer == other.Producer && Lineage == other.Lineage;
+
+        public override bool Equals(object obj) => obj is GroupKey other && Equals(other);
+
+        public override int GetHashCode()
+        {
+            unchecked
+            {
+                return ((Producer?.thingIDNumber ?? 0) * 397) ^ (int)Lineage;
+            }
+        }
+    }
+
+    sealed class CandidateGroup
+    {
+        public readonly GroupKey Key;
+        public readonly List<Thing> Stacks = new();
+        public int MinDistSq = int.MaxValue;
+        public int TotalCount;
+
+        public CandidateGroup(GroupKey key)
+        {
+            Key = key;
+        }
+    }
+
+    public static bool Prefix(
+        List<Thing> availableThings,
+        Bill bill,
+        List<ThingCount> chosen,
+        IntVec3 rootCell,
+        bool alreadySorted,
+        List<IngredientCount> missingIngredients,
+        ref bool __result)
+    {
+        if (_inLivingLatexGroupSelection) return true;
+        if (bill?.recipe == null || VanillaInvoker == null) return true;
+        if (!LivingLatexRecipeRule.TryGetRule(bill.recipe, out string trackedDefName, out LivingLatexLineage fixedLineage, out bool isSuitCrafting))
+            return true;
+
+        var nonTracked = new List<Thing>();
+        var groupMap = new Dictionary<GroupKey, CandidateGroup>();
+
+        if (availableThings != null)
+        {
+            for (int i = 0; i < availableThings.Count; i++)
+            {
+                Thing t = availableThings[i];
+                if (t?.def == null) continue;
+
+                if (t.def.defName != trackedDefName)
+                {
+                    nonTracked.Add(t);
+                    continue;
+                }
+
+                Pawn producer = t.TryGetComp<CompShowProducer>()?.producer;
+                if (producer == null)
+                    continue;
+
+                LivingLatexLineage lineage = fixedLineage;
+                if (isSuitCrafting)
+                {
+                    Comp_LivingLatexFluid fluid = t.TryGetComp<Comp_LivingLatexFluid>();
+                    if (fluid == null)
+                        continue;
+                    lineage = fluid.lineage;
+                }
+
+                var key = new GroupKey(producer, lineage);
+                if (!groupMap.TryGetValue(key, out CandidateGroup group))
+                {
+                    group = new CandidateGroup(key);
+                    groupMap[key] = group;
+                }
+
+                group.Stacks.Add(t);
+                group.TotalCount += t.stackCount > 0 ? t.stackCount : 1;
+                int distSq = (t.PositionHeld - rootCell).LengthHorizontalSquared;
+                if (distSq < group.MinDistSq)
+                    group.MinDistSq = distSq;
+            }
+        }
+
+        if (groupMap.Count == 0)
+        {
+            chosen?.Clear();
+            __result = false;
+            return false;
+        }
+
+        var ordered = groupMap.Values.ToList();
+        ordered.Sort((a, b) =>
+        {
+            int cmp = a.MinDistSq.CompareTo(b.MinDistSq);
+            if (cmp != 0) return cmp;
+            cmp = b.TotalCount.CompareTo(a.TotalCount);
+            if (cmp != 0) return cmp;
+            cmp = a.Key.Producer.thingIDNumber.CompareTo(b.Key.Producer.thingIDNumber);
+            if (cmp != 0) return cmp;
+            return ((int)a.Key.Lineage).CompareTo((int)b.Key.Lineage);
+        });
+
+        var filtered = new List<Thing>(nonTracked.Count + 8);
+        for (int i = 0; i < ordered.Count; i++)
+        {
+            filtered.Clear();
+            filtered.AddRange(nonTracked);
+            filtered.AddRange(ordered[i].Stacks);
+
+            bool ok;
+            _inLivingLatexGroupSelection = true;
+            try
+            {
+                ok = VanillaInvoker(filtered, bill, chosen, rootCell, false, missingIngredients);
+            }
+            finally
+            {
+                _inLivingLatexGroupSelection = false;
+            }
+
+            if (ok)
+            {
+                __result = true;
+                return false;
+            }
+        }
+
+        chosen?.Clear();
+        __result = false;
+        return false;
+    }
+}
+
+/// <summary>
+/// Living latex synthesis &amp; crafting safety-net guard, single-producer/lineage stamping,
+/// worn suit Hediff sync, and worn 1 HP floor guard.
+/// </summary>
+[HarmonyPatch(typeof(GenRecipe), nameof(GenRecipe.MakeRecipeProducts))]
+public static class LivingLatexRecipePatches
+{
+    [HarmonyPrefix]
+    public static bool Prefix(RecipeDef recipeDef, Pawn worker, List<Thing> ingredients, ref IEnumerable<Thing> __result)
+    {
+        if (!LivingLatexRecipeRule.TryGetRule(recipeDef, out string trackedDefName, out LivingLatexLineage fixedLineage, out bool isSuitCrafting))
+            return true;
+
+        if (LivingLatexRecipeRule.TryResolveSingleStamp(ingredients, trackedDefName, fixedLineage, isSuitCrafting, out _))
+            return true;
+
+        RefundIngredients(worker, ingredients);
+        Messages.Message("MilkCum.LivingLatex.MixedProducerBlocked".Translate(), worker, MessageTypeDefOf.RejectInput, false);
+        __result = Enumerable.Empty<Thing>();
+        return false;
+    }
+
+    [HarmonyPostfix]
+    [HarmonyPriority(Priority.Last)]
+    public static void Postfix(RecipeDef recipeDef, List<Thing> ingredients, ref IEnumerable<Thing> __result)
+    {
+        if (recipeDef?.products == null || ingredients == null || __result == null) return;
+        if (!LivingLatexRecipeRule.TryGetRule(recipeDef, out string trackedDefName, out LivingLatexLineage fixedLineage, out bool isSuitCrafting))
+            return;
+
+        var products = __result as List<Thing> ?? __result.ToList();
+        if (products.Count == 0)
+        {
+            __result = products;
+            return;
+        }
+
+        if (!LivingLatexRecipeRule.TryResolveSingleStamp(ingredients, trackedDefName, fixedLineage, isSuitCrafting, out LivingLatexRecipeRule.StampKey stamp))
+        {
+            __result = products;
+            return;
+        }
+
+        if (!isSuitCrafting)
+            StampSynthesizedFluid(products, stamp);
+        else
+            StampCraftedSuits(products, stamp);
+
+        __result = products;
+    }
+
+    static void StampSynthesizedFluid(List<Thing> products, LivingLatexRecipeRule.StampKey stamp)
+    {
+        for (int i = 0; i < products.Count; i++)
+        {
+            Thing product = products[i];
+            Comp_LivingLatexFluid fluidComp = product?.TryGetComp<Comp_LivingLatexFluid>();
+            if (fluidComp == null) continue;
+
+            fluidComp.lineage = stamp.Lineage;
+            CompShowProducer show = product.TryGetComp<CompShowProducer>();
+            if (show != null)
+            {
+                show.producer = stamp.Producer;
+                show.producerKind = stamp.ProducerKind;
+                show.milkQuality = -1f;
+                show.isColostrum = false;
+                show.flavorOrigin = MilkFlavorOrigin.None;
+                show.mixedProducer = false;
+            }
+        }
+    }
+
+    static void StampCraftedSuits(List<Thing> products, LivingLatexRecipeRule.StampKey stamp)
+    {
+        for (int i = 0; i < products.Count; i++)
+        {
+            Thing product = products[i];
+            Comp_LivingLatexSuit suit = product?.TryGetComp<Comp_LivingLatexSuit>();
+            if (suit == null) continue;
+
+            suit.lineage = stamp.Lineage;
+            CompShowProducer show = product.TryGetComp<CompShowProducer>();
+            if (show != null)
+            {
+                show.producer = stamp.Producer;
+                show.producerKind = stamp.ProducerKind;
+                show.milkQuality = -1f;
+                show.isColostrum = false;
+                show.flavorOrigin = MilkFlavorOrigin.None;
+                show.mixedProducer = false;
+            }
+        }
+    }
+
+    static void RefundIngredients(Pawn worker, List<Thing> ingredients)
+    {
+        if (worker?.Map == null || ingredients == null) return;
+        IntVec3 cell = worker.Position;
+        for (int i = 0; i < ingredients.Count; i++)
+        {
+            Thing src = ingredients[i];
+            if (src?.def == null) continue;
+
+            int count = src.stackCount > 0 ? src.stackCount : 1;
+            ThingDef stuff = src.def.MadeFromStuff ? src.Stuff : null;
+            Thing copy = ThingMaker.MakeThing(src.def, stuff);
+            copy.stackCount = count;
+
+            CompShowProducer fromShow = src.TryGetComp<CompShowProducer>();
+            CompShowProducer toShow = copy.TryGetComp<CompShowProducer>();
+            if (fromShow != null && toShow != null)
+            {
+                toShow.producer = fromShow.producer;
+                toShow.producerKind = fromShow.producerKind;
+                toShow.milkQuality = fromShow.milkQuality;
+                toShow.isColostrum = fromShow.isColostrum;
+                toShow.craftedAtTick = fromShow.craftedAtTick;
+                toShow.mixedProducer = fromShow.mixedProducer;
+                if (fromShow.flavorOrigin != MilkFlavorOrigin.None)
+                    toShow.ApplyFlavorStamp(fromShow.flavorOrigin);
+            }
+
+            Comp_LivingLatexFluid fromFluid = src.TryGetComp<Comp_LivingLatexFluid>();
+            Comp_LivingLatexFluid toFluid = copy.TryGetComp<Comp_LivingLatexFluid>();
+            if (fromFluid != null && toFluid != null)
+                toFluid.lineage = fromFluid.lineage;
+
+            CompQuality fromQuality = src.TryGetComp<CompQuality>();
+            CompQuality toQuality = copy.TryGetComp<CompQuality>();
+            if (fromQuality != null && toQuality != null)
+                toQuality.SetQuality(fromQuality.Quality, ArtGenerationContext.Colony);
+
+            if (src.TryGetComp<CompColorable>() != null && copy.TryGetComp<CompColorable>() != null)
+                copy.SetColor(src.DrawColor, false);
+
+            if (!GenPlace.TryPlaceThing(copy, cell, worker.Map, ThingPlaceMode.Near))
+                copy.Destroy();
+        }
+    }
+}
+
+[HarmonyPatch(typeof(Pawn_ApparelTracker), nameof(Pawn_ApparelTracker.Notify_ApparelAdded))]
+public static class Patch_Pawn_ApparelTracker_Notify_ApparelAdded_LivingLatex
+{
+    public static void Postfix(Pawn ___pawn, Apparel apparel)
+    {
+        if (___pawn == null || apparel?.TryGetComp<Comp_LivingLatexSuit>() == null) return;
+        Comp_LivingLatexSuit.SyncPawnLivingLatexHediffs(___pawn);
+    }
+}
+
+[HarmonyPatch(typeof(Pawn_ApparelTracker), nameof(Pawn_ApparelTracker.Notify_ApparelRemoved))]
+public static class Patch_Pawn_ApparelTracker_Notify_ApparelRemoved_LivingLatex
+{
+    public static void Postfix(Pawn ___pawn, Apparel apparel)
+    {
+        if (___pawn == null || apparel?.TryGetComp<Comp_LivingLatexSuit>() == null) return;
+        Comp_LivingLatexSuit.SyncPawnLivingLatexHediffs(___pawn);
+    }
+}
+
+[HarmonyPatch(typeof(Thing), nameof(Thing.HitPoints), MethodType.Setter)]
+public static class Patch_LivingLatexSuit_HitPointsFloor
+{
+    public static void Prefix(Thing __instance, ref int value)
+    {
+        if (value >= 1) return;
+        if (Scribe.mode != LoadSaveMode.Inactive) return;
+        if (__instance?.def?.useHitPoints != true) return;
+        if (__instance is not Apparel ap) return;
+        Pawn wearer = ap.Wearer;
+        if (wearer == null || wearer.Dead || wearer.Destroyed) return;
+        if (ap.TryGetComp<Comp_LivingLatexSuit>() == null) return;
+        value = 1;
+    }
+}

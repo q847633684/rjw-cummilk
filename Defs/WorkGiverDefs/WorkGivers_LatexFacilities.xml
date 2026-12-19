@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<WorkGiverDef>
+		<defName>MilkCum_RefuelLivingLatexTube</defName>
+		<label>refill living latex tube</label>
+		<giverClass>MilkCum.Milk.WorkGivers.WorkGiver_RefuelLivingLatexTube</giverClass>
+		<workType>Hauling</workType>
+		<verb>refill</verb>
+		<gerund>refilling</gerund>
+		<priorityInType>60</priorityInType>
+		<requiredCapacities>
+			<li>Manipulation</li>
+		</requiredCapacities>
+	</WorkGiverDef>
+
+	<WorkGiverDef>
+		<defName>MilkCum_RefuelFluidFeedMachine</defName>
+		<label>refill fluid feeding machine</label>
+		<giverClass>MilkCum.Milk.WorkGivers.WorkGiver_RefuelFluidFeedMachine</giverClass>
+		<workType>Hauling</workType>
+		<verb>refill</verb>
+		<gerund>refilling</gerund>
+		<priorityInType>59</priorityInType>
+		<requiredCapacities>
+			<li>Manipulation</li>
+		</requiredCapacities>
+	</WorkGiverDef>
+
+	<WorkGiverDef>
+		<defName>MilkCum_UseFluidFeedMachine</defName>
+		<label>feed from fluid feeding machine</label>
+		<giverClass>MilkCum.Milk.WorkGivers.WorkGiver_UseFluidFeedMachine</giverClass>
+		<workType>BasicWorker</workType>
+		<verb>use</verb>
+		<gerund>feeding from</gerund>
+		<priorityInType>15</priorityInType>
+		<requiredCapacities>
+			<li>Moving</li>
+		</requiredCapacities>
+	</WorkGiverDef>
+</Defs>

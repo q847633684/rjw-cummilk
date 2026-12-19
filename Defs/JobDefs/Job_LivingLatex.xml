@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<JobDef>
+		<defName>MilkCum_FieldRepairLivingLatex</defName>
+		<driverClass>MilkCum.Milk.Jobs.JobDriver_FieldRepairLivingLatex</driverClass>
+		<reportString>applying living latex patch.</reportString>
+		<casualInterruptible>true</casualInterruptible>
+	</JobDef>
+</Defs>

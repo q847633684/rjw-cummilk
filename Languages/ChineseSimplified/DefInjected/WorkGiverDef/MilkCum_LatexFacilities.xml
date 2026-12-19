@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_RefuelLivingLatexTube.label>补充活体乳胶浸泡舱</MilkCum_RefuelLivingLatexTube.label>
+	<MilkCum_RefuelLivingLatexTube.verb>补充</MilkCum_RefuelLivingLatexTube.verb>
+	<MilkCum_RefuelLivingLatexTube.gerund>补充</MilkCum_RefuelLivingLatexTube.gerund>
+	<MilkCum_RefuelFluidFeedMachine.label>补充通用自动流体喂食机</MilkCum_RefuelFluidFeedMachine.label>
+	<MilkCum_RefuelFluidFeedMachine.verb>补充</MilkCum_RefuelFluidFeedMachine.verb>
+	<MilkCum_RefuelFluidFeedMachine.gerund>补充</MilkCum_RefuelFluidFeedMachine.gerund>
+	<MilkCum_UseFluidFeedMachine.label>使用流体喂食机进食</MilkCum_UseFluidFeedMachine.label>
+	<MilkCum_UseFluidFeedMachine.verb>使用</MilkCum_UseFluidFeedMachine.verb>
+	<MilkCum_UseFluidFeedMachine.gerund>进食</MilkCum_UseFluidFeedMachine.gerund>
+</LanguageData>

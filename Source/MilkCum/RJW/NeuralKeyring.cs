@@ -9,101 +9,30 @@ using Verse;
 
 namespace MilkCum.RJW;
 
-/// <summary>单枚加密密钥条目（与 RJW CompHoloCryptoStamped 32 位大写十六进制格式兼容）。</summary>
+/// <summary>单枚脑内加密密钥条目（与 RJW CompHoloCryptoStamped 32 位大写十六进制格式兼容）。</summary>
 public class NeuralKeyEntry : IExposable
 {
     public string name;
     public string key;
     public string itemLabel;
+    public Pawn producer;
 
     public NeuralKeyEntry() { }
 
-    public NeuralKeyEntry(string name, string key, string itemLabel)
+    public NeuralKeyEntry(string name, string key, string itemLabel, Pawn producer = null)
     {
         this.name = name;
         this.key = key;
         this.itemLabel = itemLabel;
+        this.producer = producer;
     }
-
-    public NeuralKeyEntry Clone() => new(name, key, itemLabel);
 
     public void ExposeData()
     {
         Scribe_Values.Look(ref name, "name");
         Scribe_Values.Look(ref key, "key");
         Scribe_Values.Look(ref itemLabel, "itemLabel");
-    }
-}
-
-public class CompProperties_NeuralKeyringStorage : CompProperties
-{
-    public CompProperties_NeuralKeyringStorage()
-    {
-        compClass = typeof(Comp_NeuralKeyringStorage);
-    }
-}
-
-/// <summary>植入体物品侧密钥存储：确保手术摘除（含尸体）后密钥随芯片保留。</summary>
-public class Comp_NeuralKeyringStorage : ThingComp
-{
-    List<NeuralKeyEntry> keys = new();
-
-    public IReadOnlyList<NeuralKeyEntry> Keys => keys;
-
-    public override void PostExposeData()
-    {
-        base.PostExposeData();
-        Scribe_Collections.Look(ref keys, "MilkCum.NeuralKeys", LookMode.Deep);
-        keys ??= new List<NeuralKeyEntry>();
-    }
-
-    public override bool AllowStackWith(Thing other) => false;
-
-    public void SetKeysFrom(IEnumerable<NeuralKeyEntry> source)
-    {
-        keys.Clear();
-        if (source == null) return;
-        foreach (NeuralKeyEntry entry in source)
-        {
-            if (entry == null || string.IsNullOrEmpty(entry.key)) continue;
-            if (!ContainsKey(entry.key))
-                keys.Add(entry.Clone());
-        }
-    }
-
-    public bool ContainsKey(string key)
-    {
-        if (string.IsNullOrEmpty(key)) return false;
-        for (int i = 0; i < keys.Count; i++)
-        {
-            if (string.Equals(keys[i]?.key, key, StringComparison.Ordinal))
-                return true;
-        }
-        return false;
-    }
-
-    public void ClearKeys() => keys.Clear();
-
-    public override string CompInspectStringExtra()
-    {
-        if (keys.Count == 0)
-            return "MilkCum.NeuralKeyring.InspectCount".Translate(0);
-
-        var sb = new StringBuilder();
-        sb.Append("MilkCum.NeuralKeyring.InspectCount".Translate(keys.Count));
-        int show = Math.Min(keys.Count, 4);
-        for (int i = 0; i < show; i++)
-        {
-            NeuralKeyEntry e = keys[i];
-            sb.AppendLine();
-            sb.Append("  - ").Append(e.name ?? "?").Append(" (").Append(e.itemLabel ?? "?").Append(')');
-        }
-        if (keys.Count > show)
-        {
-            sb.AppendLine();
-            sb.Append("  ...");
-        }
-        return sb.ToString();
+        Scribe_References.Look(ref producer, "producer", saveDestroyedThings: true);
     }
 }
 
@@ -115,7 +44,11 @@ public class HediffCompProperties_NeuralKeyring : HediffCompProperties
     }
 }
 
-/// <summary>脑部神经密钥环 Hediff 组件：严格唯一密钥，导入即销毁实体钥匙，导出即移除条目。</summary>
+/// <summary>
+/// 脑部神经密钥环 Hediff 组件：仅通过手术将实体 Holokey 植入脑部写入。
+/// 脑内密钥仅授予日常控制权限（开关泵、纳米衣形态、临时开锁）；不可导出、不可直接脱衣解锁。
+/// 当最后一枚密钥被移除（如双人神经解绑）时自动清除本 Hediff。
+/// </summary>
 public class HediffComp_NeuralKeyring : HediffComp
 {
     List<NeuralKeyEntry> keys = new();
@@ -140,21 +73,11 @@ public class HediffComp_NeuralKeyring : HediffComp
         return false;
     }
 
-    public bool AddKey(string name, string key, string itemLabel)
+    public bool AddKey(string name, string key, string itemLabel, Pawn producer = null)
     {
         if (string.IsNullOrEmpty(key) || HasKey(key)) return false;
-        keys.Add(new NeuralKeyEntry(name, key, itemLabel));
+        keys.Add(new NeuralKeyEntry(name, key, itemLabel, producer));
         return true;
-    }
-
-    public void AddKeysFrom(IEnumerable<NeuralKeyEntry> source)
-    {
-        if (source == null) return;
-        foreach (NeuralKeyEntry entry in source)
-        {
-            if (entry == null || string.IsNullOrEmpty(entry.key)) continue;
-            AddKey(entry.name, entry.key, entry.itemLabel);
-        }
     }
 
     public bool TryTakeKey(string key, out NeuralKeyEntry removed)
@@ -167,6 +90,7 @@ public class HediffComp_NeuralKeyring : HediffComp
             {
                 removed = keys[i];
                 keys.RemoveAt(i);
+                RemoveHediffIfEmpty();
                 return true;
             }
         }
@@ -175,7 +99,20 @@ public class HediffComp_NeuralKeyring : HediffComp
 
     public bool TryRemoveKey(string key) => TryTakeKey(key, out _);
 
-    public void ClearKeys() => keys.Clear();
+    public void ClearKeys()
+    {
+        keys.Clear();
+        RemoveHediffIfEmpty();
+    }
+
+    void RemoveHediffIfEmpty()
+    {
+        if (keys.Count > 0) return;
+        Pawn p = Pawn;
+        if (p?.health?.hediffSet == null || parent == null) return;
+        if (p.health.hediffSet.hediffs.Contains(parent))
+            p.health.RemoveHediff(parent);
+    }
 
     public override string CompTipStringExtra
     {
@@ -185,9 +122,8 @@ public class HediffComp_NeuralKeyring : HediffComp
             sb.Append("MilkCum.NeuralKeyring.InspectCount".Translate(keys.Count));
             for (int i = 0; i < keys.Count; i++)
             {
-                NeuralKeyEntry e = keys[i];
                 sb.AppendLine();
-                sb.Append("  - ").Append(e.name ?? "?").Append(" (").Append(e.itemLabel ?? "?").Append(')');
+                sb.Append("  - ").Append(FormatEntry(keys[i]));
             }
             return sb.ToString();
         }
@@ -207,11 +143,14 @@ public class HediffComp_NeuralKeyring : HediffComp
             defaultLabel = "MilkCum.NeuralKeyring.GizmoLabel".Translate(keys.Count),
             defaultDesc = "MilkCum.NeuralKeyring.GizmoDesc".Translate(),
             icon = NeuralKeyringUtility.GizmoIcon,
-            action = () => OpenExportMenu(pawn)
+            action = OpenInspectMenu
         };
+
+        foreach (Gizmo remote in LatexAssimilationSystem.BuildProducerKeyringRemoteGizmos(pawn))
+            yield return remote;
     }
 
-    void OpenExportMenu(Pawn pawn)
+    void OpenInspectMenu()
     {
         var options = new List<FloatMenuOption>();
         if (keys.Count == 0)
@@ -221,17 +160,19 @@ public class HediffComp_NeuralKeyring : HediffComp
         else
         {
             for (int i = 0; i < keys.Count; i++)
-            {
-                NeuralKeyEntry entry = keys[i];
-                string keyCopy = entry.key;
-                string label = "MilkCum.NeuralKeyring.ExportOption".Translate(entry.name ?? "?", entry.itemLabel ?? "?");
-                options.Add(new FloatMenuOption(label, () =>
-                {
-                    NeuralKeyringUtility.ExportKeyToPhysicalHolokey(pawn, keyCopy);
-                }));
-            }
+                options.Add(new FloatMenuOption(FormatEntry(keys[i]), null));
         }
         Find.WindowStack.Add(new FloatMenu(options));
+    }
+
+    static string FormatEntry(NeuralKeyEntry entry)
+    {
+        if (entry == null) return "?";
+        string name = entry.name ?? "?";
+        string item = entry.itemLabel ?? "?";
+        if (entry.producer != null)
+            return "MilkCum.NeuralKeyring.EntryWithProducer".Translate(name, item, entry.producer.LabelShort);
+        return "MilkCum.NeuralKeyring.Entry".Translate(name, item);
     }
 }
 
@@ -255,164 +196,231 @@ public static class NeuralKeyringUtility
     public static HediffComp_NeuralKeyring GetKeyring(Pawn pawn)
         => GetKeyringHediff(pawn)?.TryGetComp<HediffComp_NeuralKeyring>();
 
+    public static HediffComp_NeuralKeyring GetOrAddKeyring(Pawn pawn, BodyPartRecord brainPart = null)
+    {
+        HediffComp_NeuralKeyring existing = GetKeyring(pawn);
+        if (existing != null) return existing;
+        HediffDef def = MilkCumDefOf.MilkCum_NeuralKeyring
+            ?? DefDatabase<HediffDef>.GetNamedSilentFail("MilkCum_NeuralKeyring");
+        if (def == null || pawn?.health?.hediffSet == null) return null;
+        BodyPartRecord part = brainPart ?? pawn.health.hediffSet.GetBrain();
+        if (part == null) return null;
+        return (pawn.health.AddHediff(def, part) as HediffWithComps)?.TryGetComp<HediffComp_NeuralKeyring>();
+    }
+
     public static bool HasKeyring(Pawn pawn) => GetKeyring(pawn) != null;
 
     public static bool HasKey(Pawn pawn, string key) => GetKeyring(pawn)?.HasKey(key) == true;
 
-    public static bool ImportPhysicalHolokey(Pawn pawn, Thing holokey)
+    public static Pawn FindLiveKeyHolderOnMap(Map map, string key)
     {
-        if (!RjwBondageHelper.Active || pawn == null || holokey == null || holokey.Destroyed)
-            return false;
-
-        HediffComp_NeuralKeyring keyring = GetKeyring(pawn);
-        if (keyring == null) return false;
-
-        if (!RjwBondageHelper.TryReadPhysicalHolokey(holokey, out string name, out string key))
-            return false;
-
-        if (keyring.HasKey(key))
-        {
-            Messages.Message("MilkCum.NeuralKeyring.DuplicateKey".Translate(name ?? "?"), pawn, MessageTypeDefOf.RejectInput, false);
-            return false;
-        }
-
-        string itemLabel = FindLabelForKey(pawn, key) ?? holokey.def.label;
-        if (!keyring.AddKey(name, key, itemLabel))
-            return false;
-
-        RjwBondageHelper.RemoveAndDestroyThing(holokey);
-        Messages.Message("MilkCum.NeuralKeyring.Imported".Translate(name ?? "?"), pawn, MessageTypeDefOf.SilentInput, false);
-        return true;
-    }
-
-    public static bool ExportKeyToPhysicalHolokey(Pawn pawn, string key)
-    {
-        if (!RjwBondageHelper.Active || pawn == null || string.IsNullOrEmpty(key))
-            return false;
-
-        HediffComp_NeuralKeyring keyring = GetKeyring(pawn);
-        if (keyring == null) return false;
-
-        if (!keyring.TryTakeKey(key, out NeuralKeyEntry entry))
-            return false;
-
-        Thing holokey = RjwBondageHelper.CreateStampedHolokey(entry.name, entry.key);
-        if (holokey == null)
-        {
-            keyring.AddKey(entry.name, entry.key, entry.itemLabel);
-            return false;
-        }
-
-        if (!RjwBondageHelper.GiveThingToPawnOrDrop(holokey, pawn, pawn))
-        {
-            holokey.Destroy();
-            keyring.AddKey(entry.name, entry.key, entry.itemLabel);
-            return false;
-        }
-
-        Messages.Message("MilkCum.NeuralKeyring.Exported".Translate(entry.name ?? "?"), pawn, MessageTypeDefOf.SilentInput, false);
-        return true;
-    }
-
-    public static bool ExtractKeyringFromPawn(Pawn pawn, IntVec3 dropPos, Map map, out Thing implantItem)
-    {
-        implantItem = null;
-        HediffWithComps hediff = GetKeyringHediff(pawn);
-        HediffComp_NeuralKeyring comp = hediff?.TryGetComp<HediffComp_NeuralKeyring>();
-        if (hediff == null || comp == null) return false;
-
-        ThingDef implantDef = MilkCumDefOf.MilkCum_NeuralKeyringImplant
-            ?? DefDatabase<ThingDef>.GetNamedSilentFail("MilkCum_NeuralKeyringImplant");
-        if (implantDef == null) return false;
-
-        implantItem = ThingMaker.MakeThing(implantDef);
-        Comp_NeuralKeyringStorage storage = implantItem.TryGetComp<Comp_NeuralKeyringStorage>();
-        storage?.SetKeysFrom(comp.Keys);
-
-        comp.ClearKeys();
-        pawn.health.RemoveHediff(hediff);
-
-        if (map != null && dropPos.IsValid)
-            GenPlace.TryPlaceThing(implantItem, dropPos, map, ThingPlaceMode.Near);
-
-        Messages.Message("MilkCum.NeuralKeyring.Extracted".Translate(pawn.LabelShort, storage?.Keys.Count ?? 0),
-            implantItem, MessageTypeDefOf.SilentInput, false);
-        return true;
-    }
-
-    static string FindLabelForKey(Pawn pawn, string key)
-    {
-        Map map = pawn?.MapHeld;
         if (map?.mapPawns == null || string.IsNullOrEmpty(key)) return null;
         var pawns = map.mapPawns.AllPawnsSpawned;
         for (int i = 0; i < pawns.Count; i++)
         {
-            var worn = pawns[i]?.apparel?.WornApparel;
-            if (worn == null) continue;
-            for (int j = 0; j < worn.Count; j++)
-            {
-                Comp_LockableApparel lockComp = worn[j]?.TryGetComp<Comp_LockableApparel>();
-                if (lockComp != null && lockComp.IsLocked && string.Equals(lockComp.LockKey, key, StringComparison.Ordinal))
-                    return worn[j].def.label;
-                if (RjwBondageHelper.ApparelMatchesCryptoKey(worn[j], key))
-                    return worn[j].def.label;
-            }
+            Pawn p = pawns[i];
+            if (p == null || p.Dead || p.Destroyed) continue;
+            if (HasKey(p, key)) return p;
         }
         return null;
     }
+
+    public static bool TryFindMatchingLockableApparel(Map map, string key, out Apparel found, out Pawn lockProducer)
+    {
+        found = null;
+        lockProducer = null;
+        if (map == null || string.IsNullOrEmpty(key)) return false;
+
+        if (map.mapPawns?.AllPawnsSpawned != null)
+        {
+            var pawns = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                Pawn p = pawns[i];
+                if (CheckApparelList(p?.apparel?.WornApparel, key, out found, out lockProducer))
+                    return true;
+                if (CheckThingContainer(p?.inventory?.innerContainer, key, out found, out lockProducer))
+                    return true;
+                if (CheckSingleThing(p?.carryTracker?.CarriedThing, key, out found, out lockProducer))
+                    return true;
+            }
+        }
+
+        if (map.listerThings != null)
+        {
+            var corpses = map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse);
+            for (int i = 0; i < corpses.Count; i++)
+            {
+                Pawn inner = (corpses[i] as Corpse)?.InnerPawn;
+                if (CheckApparelList(inner?.apparel?.WornApparel, key, out found, out lockProducer))
+                    return true;
+                if (CheckThingContainer(inner?.inventory?.innerContainer, key, out found, out lockProducer))
+                    return true;
+            }
+
+            var groundApp = map.listerThings.ThingsInGroup(ThingRequestGroup.Apparel);
+            for (int i = 0; i < groundApp.Count; i++)
+            {
+                if (CheckSingleThing(groundApp[i], key, out found, out lockProducer))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    static bool CheckApparelList(List<Apparel> list, string key, out Apparel found, out Pawn producer)
+    {
+        found = null;
+        producer = null;
+        if (list == null) return false;
+        for (int i = 0; i < list.Count; i++)
+        {
+            if (CheckSingleThing(list[i], key, out found, out producer))
+                return true;
+        }
+        return false;
+    }
+
+    static bool CheckThingContainer(ThingOwner container, string key, out Apparel found, out Pawn producer)
+    {
+        found = null;
+        producer = null;
+        if (container == null) return false;
+        for (int i = 0; i < container.Count; i++)
+        {
+            if (CheckSingleThing(container[i], key, out found, out producer))
+                return true;
+        }
+        return false;
+    }
+
+    static bool CheckSingleThing(Thing thing, string key, out Apparel found, out Pawn producer)
+    {
+        found = null;
+        producer = null;
+        if (thing is not Apparel ap) return false;
+        Comp_LockableApparel lockComp = ap.TryGetComp<Comp_LockableApparel>();
+        if (lockComp == null || !lockComp.IsLocked) return false;
+        if (!string.Equals(lockComp.LockKey, key, StringComparison.Ordinal)) return false;
+        found = ap;
+        producer = lockComp.LockProducer;
+        return true;
+    }
+
+    public static void RespawnHolokey(string name, string key, Pawn producer, IntVec3 pos, Map map)
+    {
+        if (string.IsNullOrEmpty(key) || map == null || !pos.IsValid) return;
+        Thing holokey = RjwBondageHelper.CreateStampedHolokey(name, key, producer);
+        if (holokey != null)
+            GenPlace.TryPlaceThing(holokey, pos, map, ThingPlaceMode.Near);
+    }
 }
 
-/// <summary>安装神经密钥环：将芯片内已有密钥无损迁入脑部 Hediff（手术失败时保护带钥芯片不丢失）。</summary>
-public class Recipe_InstallNeuralKeyring : Recipe_InstallImplant
+/// <summary>直接手术植入实体 Holokey 至脑部：非产主触发永久排异休眠并退回实体钥匙，产主或无产主写入神经密钥环。</summary>
+public class Recipe_ImplantHolokeyInBrain : Recipe_Surgery
 {
+    public override bool AvailableOnNow(Thing thing, BodyPartRecord part = null)
+    {
+        if (!RjwBondageHelper.Active) return false;
+        if (thing is not Pawn pawn || pawn.Dead || pawn.health?.hediffSet == null) return false;
+        if (pawn.health.hediffSet.GetBrain() == null) return false;
+        HediffDef rejection = MilkCumDefOf.MilkCum_NeuralKeyRejection;
+        if (rejection != null && pawn.health.hediffSet.HasHediff(rejection)) return false;
+        return true;
+    }
+
     public override void ApplyOnPawn(Pawn pawn, BodyPartRecord part, Pawn billDoer, List<Thing> ingredients, Bill bill)
     {
-        List<NeuralKeyEntry> savedKeys = null;
+        if (!RjwBondageHelper.Active || pawn == null) return;
+
+        string keyName = null;
+        string keyValue = null;
+        Pawn producer = null;
+        string itemLabel = null;
+
         if (ingredients != null)
         {
             for (int i = 0; i < ingredients.Count; i++)
             {
-                Comp_NeuralKeyringStorage storage = ingredients[i]?.TryGetComp<Comp_NeuralKeyringStorage>();
-                if (storage == null || storage.Keys.Count == 0) continue;
-                savedKeys ??= new List<NeuralKeyEntry>();
-                for (int j = 0; j < storage.Keys.Count; j++)
-                    savedKeys.Add(storage.Keys[j].Clone());
+                Thing ing = ingredients[i];
+                if (ing?.def?.defName != "Holokey") continue;
+                if (RjwBondageHelper.TryReadPhysicalHolokey(ing, out keyName, out keyValue))
+                {
+                    RjwBondageHelper.TryReadPhysicalHolokeyProducer(ing, out producer);
+                    itemLabel = ing.def.label;
+                    break;
+                }
             }
         }
 
-        base.ApplyOnPawn(pawn, part, billDoer, ingredients, bill);
+        if (string.IsNullOrEmpty(keyValue)) return;
 
-        if (savedKeys == null || savedKeys.Count == 0) return;
+        Map map = pawn.MapHeld ?? billDoer?.MapHeld;
+        IntVec3 dropPos = pawn.MapHeld != null ? pawn.PositionHeld : (billDoer?.PositionHeld ?? IntVec3.Invalid);
 
-        HediffComp_NeuralKeyring keyring = NeuralKeyringUtility.GetKeyring(pawn);
-        if (keyring != null)
+        if (NeuralKeyringUtility.TryFindMatchingLockableApparel(map, keyValue, out Apparel matchedApp, out Pawn lockProducer))
         {
-            keyring.AddKeysFrom(savedKeys);
+            if (producer == null && lockProducer != null)
+                producer = lockProducer;
+            if (matchedApp?.def != null)
+                itemLabel = matchedApp.def.label;
+        }
+
+        if (!pawn.Dead && billDoer != null && CheckSurgeryFail(billDoer, pawn, ingredients, part, bill))
+        {
+            NeuralKeyringUtility.RespawnHolokey(keyName, keyValue, producer, dropPos, map);
+            Messages.Message("MilkCum.NeuralKeyring.ImplantFailedRefund".Translate(pawn.LabelShort, keyName ?? "?"),
+                pawn, MessageTypeDefOf.NegativeEvent, false);
             return;
         }
 
-        // 手术失败导致芯片被消耗时退回带钥芯片，避免全图唯一密钥永久软锁。
-        ThingDef implantDef = MilkCumDefOf.MilkCum_NeuralKeyringImplant
-            ?? DefDatabase<ThingDef>.GetNamedSilentFail("MilkCum_NeuralKeyringImplant");
-        if (implantDef == null) return;
-        Thing refund = ThingMaker.MakeThing(implantDef);
-        refund.TryGetComp<Comp_NeuralKeyringStorage>()?.SetKeysFrom(savedKeys);
-        IntVec3 pos = billDoer?.PositionHeld ?? pawn.PositionHeld;
-        Map map = billDoer?.MapHeld ?? pawn.MapHeld;
-        if (map != null && pos.IsValid)
-            GenPlace.TryPlaceThing(refund, pos, map, ThingPlaceMode.Near);
-        Messages.Message("MilkCum.NeuralKeyring.InstallFailedRefund".Translate(pawn.LabelShort, savedKeys.Count),
-            refund, MessageTypeDefOf.NegativeEvent, false);
+        if (NeuralKeyringUtility.HasKey(pawn, keyValue))
+        {
+            NeuralKeyringUtility.RespawnHolokey(keyName, keyValue, producer, dropPos, map);
+            Messages.Message("MilkCum.NeuralKeyring.DuplicateKey".Translate(keyName ?? "?"),
+                pawn, MessageTypeDefOf.RejectInput, false);
+            return;
+        }
+
+        BodyPartRecord brainPart = part ?? pawn.health?.hediffSet?.GetBrain();
+
+        if (producer != null && pawn != producer)
+        {
+            HediffDef rejectionDef = MilkCumDefOf.MilkCum_NeuralKeyRejection
+                ?? DefDatabase<HediffDef>.GetNamedSilentFail("MilkCum_NeuralKeyRejection");
+            if (rejectionDef != null && pawn.health?.hediffSet != null && !pawn.health.hediffSet.HasHediff(rejectionDef))
+                pawn.health.AddHediff(rejectionDef, brainPart);
+
+            NeuralKeyringUtility.RespawnHolokey(keyName, keyValue, producer, dropPos, map);
+
+            Find.LetterStack?.ReceiveLetter(
+                "MilkCum.NeuralKeyring.RejectionLetterLabel".Translate(pawn.LabelShort),
+                "MilkCum.NeuralKeyring.RejectionLetterText".Translate(pawn.LabelShort, producer.LabelShort, keyName ?? "?"),
+                LetterDefOf.NegativeEvent,
+                pawn);
+            return;
+        }
+
+        HediffComp_NeuralKeyring keyring = NeuralKeyringUtility.GetOrAddKeyring(pawn, brainPart);
+        if (keyring == null || !keyring.AddKey(keyName, keyValue, itemLabel ?? "Holokey", producer))
+        {
+            NeuralKeyringUtility.RespawnHolokey(keyName, keyValue, producer, dropPos, map);
+            return;
+        }
+
+        Messages.Message("MilkCum.NeuralKeyring.Implanted".Translate(pawn.LabelShort, keyName ?? "?"),
+            pawn, MessageTypeDefOf.SilentInput, false);
     }
 }
 
-/// <summary>摘除神经密钥环：将脑部 Hediff 中的密钥完整迁回掉落芯片（支持尸体摘除）。</summary>
-public class Recipe_RemoveNeuralKeyring : Recipe_Surgery
+/// <summary>唤醒手术：移除因非产主全息钥匙排异引起的永久休眠 Hediff。</summary>
+public class Recipe_ReviveNeuralRejection : Recipe_Surgery
 {
     public override IEnumerable<BodyPartRecord> GetPartsToApplyOn(Pawn pawn, RecipeDef recipe)
     {
         if (pawn?.health?.hediffSet == null || recipe?.removesHediff == null) yield break;
-        List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
+        var hediffs = pawn.health.hediffSet.hediffs;
         for (int i = 0; i < hediffs.Count; i++)
         {
             Hediff h = hediffs[i];
@@ -423,19 +431,27 @@ public class Recipe_RemoveNeuralKeyring : Recipe_Surgery
 
     public override bool AvailableOnNow(Thing thing, BodyPartRecord part = null)
     {
-        return thing is Pawn pawn && NeuralKeyringUtility.HasKeyring(pawn);
+        if (thing is not Pawn pawn || pawn.health?.hediffSet == null) return false;
+        HediffDef def = MilkCumDefOf.MilkCum_NeuralKeyRejection
+            ?? DefDatabase<HediffDef>.GetNamedSilentFail("MilkCum_NeuralKeyRejection");
+        return def != null && pawn.health.hediffSet.HasHediff(def);
     }
 
     public override void ApplyOnPawn(Pawn pawn, BodyPartRecord part, Pawn billDoer, List<Thing> ingredients, Bill bill)
     {
-        if (pawn == null || !NeuralKeyringUtility.HasKeyring(pawn)) return;
+        if (pawn?.health?.hediffSet == null) return;
+        HediffDef def = MilkCumDefOf.MilkCum_NeuralKeyRejection
+            ?? DefDatabase<HediffDef>.GetNamedSilentFail("MilkCum_NeuralKeyRejection");
+        if (def == null) return;
+        Hediff rejection = pawn.health.hediffSet.GetFirstHediffOfDef(def);
+        if (rejection == null) return;
 
         if (!pawn.Dead && billDoer != null && CheckSurgeryFail(billDoer, pawn, ingredients, part, bill))
             return;
 
-        IntVec3 dropPos = billDoer?.PositionHeld ?? pawn.PositionHeld;
-        Map map = billDoer?.MapHeld ?? pawn.MapHeld;
-        NeuralKeyringUtility.ExtractKeyringFromPawn(pawn, dropPos, map, out _);
+        pawn.health.RemoveHediff(rejection);
+        Messages.Message("MilkCum.NeuralKeyring.Revived".Translate(pawn.LabelShort),
+            pawn, MessageTypeDefOf.PositiveEvent, false);
     }
 }
 

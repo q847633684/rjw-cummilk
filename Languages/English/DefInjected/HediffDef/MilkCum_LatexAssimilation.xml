@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_LatexAssimilationController.label>living latex assimilation</MilkCum_LatexAssimilationController.label>
+	<MilkCum_LatexAssimilationController.description>Tracks strict single-producer sequential living latex assimilation across four biological layers: skin, limbs and surface organs, deep internal organs, and the brain. Missing body parts are excluded from total percentage. Replaced natural or bionic/archotech organs are coated seamlessly without overwriting their existing stats.</MilkCum_LatexAssimilationController.description>
+
+	<MilkCum_LatexPart_Skin.label>latex-assimilated skin</MilkCum_LatexPart_Skin.label>
+	<MilkCum_LatexPart_Skin.description>Living latex infiltrating and cross-linking with the epidermal layer. Stage 1-2 cause discomfort; stage 3-4 grant elastic armor, reduced bleeding, temperature tolerance, and pain resistance.</MilkCum_LatexPart_Skin.description>
+	<MilkCum_LatexPart_Skin.stages.0.label>foreign discomfort</MilkCum_LatexPart_Skin.stages.0.label>
+	<MilkCum_LatexPart_Skin.stages.1.label>severe rejection</MilkCum_LatexPart_Skin.stages.1.label>
+	<MilkCum_LatexPart_Skin.stages.2.label>elasticizing</MilkCum_LatexPart_Skin.stages.2.label>
+	<MilkCum_LatexPart_Skin.stages.3.label>fully elasticized</MilkCum_LatexPart_Skin.stages.3.label>
+
+	<MilkCum_LatexPart_Arm.label>latex-assimilated arm</MilkCum_LatexPart_Arm.label>
+	<MilkCum_LatexPart_Arm.description>High-elasticity living latex tendons weaving through the arm (or coating an artificial limb). Paired organ values are halved per side.</MilkCum_LatexPart_Arm.description>
+	<MilkCum_LatexPart_Arm.stages.0.label>foreign discomfort</MilkCum_LatexPart_Arm.stages.0.label>
+	<MilkCum_LatexPart_Arm.stages.1.label>severe rejection</MilkCum_LatexPart_Arm.stages.1.label>
+	<MilkCum_LatexPart_Arm.stages.2.label>reinforced tendons</MilkCum_LatexPart_Arm.stages.2.label>
+	<MilkCum_LatexPart_Arm.stages.3.label>fully reinforced</MilkCum_LatexPart_Arm.stages.3.label>
+
+	<MilkCum_LatexPart_Leg.label>latex-assimilated leg</MilkCum_LatexPart_Leg.label>
+	<MilkCum_LatexPart_Leg.description>High-elasticity living latex musculature reinforcing the leg (or coating an artificial limb). Paired organ values are halved per side.</MilkCum_LatexPart_Leg.description>
+	<MilkCum_LatexPart_Leg.stages.0.label>foreign discomfort</MilkCum_LatexPart_Leg.stages.0.label>
+	<MilkCum_LatexPart_Leg.stages.1.label>severe rejection</MilkCum_LatexPart_Leg.stages.1.label>
+	<MilkCum_LatexPart_Leg.stages.2.label>reinforced tendons</MilkCum_LatexPart_Leg.stages.2.label>
+	<MilkCum_LatexPart_Leg.stages.3.label>fully reinforced</MilkCum_LatexPart_Leg.stages.3.label>
+
+	<MilkCum_LatexPart_Breasts.label>latex-assimilated breasts</MilkCum_LatexPart_Breasts.label>
+	<MilkCum_LatexPart_Breasts.description>Living latex lining the mammary tissue (or coating bionic/archotech breasts). Higher stages accelerate lactation efficiency and reduce mastitis risk while leaving existing implants intact.</MilkCum_LatexPart_Breasts.description>
+	<MilkCum_LatexPart_Breasts.stages.0.label>tingling discomfort</MilkCum_LatexPart_Breasts.stages.0.label>
+	<MilkCum_LatexPart_Breasts.stages.1.label>swollen rejection</MilkCum_LatexPart_Breasts.stages.1.label>
+	<MilkCum_LatexPart_Breasts.stages.2.label>enhanced lactation</MilkCum_LatexPart_Breasts.stages.2.label>
+	<MilkCum_LatexPart_Breasts.stages.3.label>fully assimilated</MilkCum_LatexPart_Breasts.stages.3.label>
+
+	<MilkCum_LatexPart_Genitals.label>latex-assimilated mucosa</MilkCum_LatexPart_Genitals.label>
+	<MilkCum_LatexPart_Genitals.description>Living latex lining the intimate mucosal tissue (or coating bionic/archotech implants). Values are halved per part so genitals and anus combine cleanly to the full bonus.</MilkCum_LatexPart_Genitals.description>
+	<MilkCum_LatexPart_Genitals.stages.0.label>foreign sensation</MilkCum_LatexPart_Genitals.stages.0.label>
+	<MilkCum_LatexPart_Genitals.stages.1.label>feverish rejection</MilkCum_LatexPart_Genitals.stages.1.label>
+	<MilkCum_LatexPart_Genitals.stages.2.label>hyper-elastic lining</MilkCum_LatexPart_Genitals.stages.2.label>
+	<MilkCum_LatexPart_Genitals.stages.3.label>fully assimilated</MilkCum_LatexPart_Genitals.stages.3.label>
+
+	<MilkCum_LatexPart_Stomach.label>latex-assimilated stomach</MilkCum_LatexPart_Stomach.label>
+	<MilkCum_LatexPart_Stomach.description>Living latex coating the gastric lining. Higher stages drastically reduce food poisoning risk and improve metabolic efficiency while slightly slowing dry solid ingestion.</MilkCum_LatexPart_Stomach.description>
+	<MilkCum_LatexPart_Stomach.stages.0.label>mild nausea</MilkCum_LatexPart_Stomach.stages.0.label>
+	<MilkCum_LatexPart_Stomach.stages.1.label>visceral rejection</MilkCum_LatexPart_Stomach.stages.1.label>
+	<MilkCum_LatexPart_Stomach.stages.2.label>purifying lining</MilkCum_LatexPart_Stomach.stages.2.label>
+	<MilkCum_LatexPart_Stomach.stages.3.label>fully assimilated</MilkCum_LatexPart_Stomach.stages.3.label>
+
+	<MilkCum_LatexPart_Lung.label>latex-assimilated lung</MilkCum_LatexPart_Lung.label>
+	<MilkCum_LatexPart_Lung.description>Semi-permeable living latex alveoli reinforcing the lung. Paired organ values are halved per side.</MilkCum_LatexPart_Lung.description>
+	<MilkCum_LatexPart_Lung.stages.0.label>chest tightness</MilkCum_LatexPart_Lung.stages.0.label>
+	<MilkCum_LatexPart_Lung.stages.1.label>visceral rejection</MilkCum_LatexPart_Lung.stages.1.label>
+	<MilkCum_LatexPart_Lung.stages.2.label>filtered respiration</MilkCum_LatexPart_Lung.stages.2.label>
+	<MilkCum_LatexPart_Lung.stages.3.label>fully assimilated</MilkCum_LatexPart_Lung.stages.3.label>
+
+	<MilkCum_LatexPart_Kidney.label>latex-assimilated kidney</MilkCum_LatexPart_Kidney.label>
+	<MilkCum_LatexPart_Kidney.description>Dialytic living latex membranes augmenting renal filtration. Paired organ values are halved per side.</MilkCum_LatexPart_Kidney.description>
+	<MilkCum_LatexPart_Kidney.stages.0.label>mild ache</MilkCum_LatexPart_Kidney.stages.0.label>
+	<MilkCum_LatexPart_Kidney.stages.1.label>visceral rejection</MilkCum_LatexPart_Kidney.stages.1.label>
+	<MilkCum_LatexPart_Kidney.stages.2.label>augmented filtration</MilkCum_LatexPart_Kidney.stages.2.label>
+	<MilkCum_LatexPart_Kidney.stages.3.label>fully assimilated</MilkCum_LatexPart_Kidney.stages.3.label>
+
+	<MilkCum_LatexPart_Liver.label>latex-assimilated liver</MilkCum_LatexPart_Liver.label>
+	<MilkCum_LatexPart_Liver.description>Living latex enzymatic conduits reinforcing hepatic detoxification and toxin resistance.</MilkCum_LatexPart_Liver.description>
+	<MilkCum_LatexPart_Liver.stages.0.label>mild fatigue</MilkCum_LatexPart_Liver.stages.0.label>
+	<MilkCum_LatexPart_Liver.stages.1.label>visceral rejection</MilkCum_LatexPart_Liver.stages.1.label>
+	<MilkCum_LatexPart_Liver.stages.2.label>active detox</MilkCum_LatexPart_Liver.stages.2.label>
+	<MilkCum_LatexPart_Liver.stages.3.label>fully assimilated</MilkCum_LatexPart_Liver.stages.3.label>
+
+	<MilkCum_LatexPart_Heart.label>latex-assimilated heart</MilkCum_LatexPart_Heart.label>
+	<MilkCum_LatexPart_Heart.description>High-resilience living latex myocardium reinforcing circulation and hemorrhage tolerance.</MilkCum_LatexPart_Heart.description>
+	<MilkCum_LatexPart_Heart.stages.0.label>mild palpitations</MilkCum_LatexPart_Heart.stages.0.label>
+	<MilkCum_LatexPart_Heart.stages.1.label>visceral rejection</MilkCum_LatexPart_Heart.stages.1.label>
+	<MilkCum_LatexPart_Heart.stages.2.label>reinforced pulse</MilkCum_LatexPart_Heart.stages.2.label>
+	<MilkCum_LatexPart_Heart.stages.3.label>fully assimilated</MilkCum_LatexPart_Heart.stages.3.label>
+
+	<MilkCum_LatexPart_Brain.label>latex-assimilated brain</MilkCum_LatexPart_Brain.label>
+	<MilkCum_LatexPart_Brain.description>Final-layer neural symbiosis between living latex filaments and the cerebral cortex. Early remodeling causes severe headaches; completed symbiosis sharply boosts consciousness, learning, research, psychic sensitivity, social presence, and mental fortitude.</MilkCum_LatexPart_Brain.description>
+	<MilkCum_LatexPart_Brain.stages.0.label>neural numbness</MilkCum_LatexPart_Brain.stages.0.label>
+	<MilkCum_LatexPart_Brain.stages.1.label>remodeling rejection</MilkCum_LatexPart_Brain.stages.1.label>
+	<MilkCum_LatexPart_Brain.stages.2.label>neural overclocking</MilkCum_LatexPart_Brain.stages.2.label>
+	<MilkCum_LatexPart_Brain.stages.3.label>full neural symbiosis</MilkCum_LatexPart_Brain.stages.3.label>
+
+	<MilkCum_LivingLatexEntity.label>living latex entity</MilkCum_LivingLatexEntity.label>
+	<MilkCum_LivingLatexEntity.description>All present target organs across all four layers have reached 100% living latex assimilation. Unlocks faster immersion tube healing (including old scars), slowed suit decay (0.35x), and remote producer neural direct control.</MilkCum_LivingLatexEntity.description>
+
+	<MilkCum_LatexResonanceWorkBuff.label>producer resonance</MilkCum_LatexResonanceWorkBuff.label>
+	<MilkCum_LatexResonanceWorkBuff.description>Close proximity to the bonded living latex producer harmonizes neural and muscular responsiveness while halting natural decay on matching living latex garments.</MilkCum_LatexResonanceWorkBuff.description>
+
+	<MilkCum_RemoteLatexStandby.label>remote latex standby</MilkCum_RemoteLatexStandby.label>
+	<MilkCum_RemoteLatexStandby.description>Placed into compliant low-power hibernation remotely by the bonded producer's neural key. Movement, manipulation, and speech are paused while metabolism slows sharply until resumed.</MilkCum_RemoteLatexStandby.description>
+</LanguageData>

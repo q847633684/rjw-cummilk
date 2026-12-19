@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_LivingLatexState.label>living latex activity</MilkCum_LivingLatexState.label>
+	<MilkCum_LivingLatexState.description>Reflects the lowest durability ratio among all worn living latex garments. High activity keeps the membrane supple and supportive; depleted latex cracks, constricts, and causes pain.</MilkCum_LivingLatexState.description>
+	<MilkCum_LivingLatexState.stages.0.label>activity depleted</MilkCum_LivingLatexState.stages.0.label>
+	<MilkCum_LivingLatexState.stages.1.label>activity decaying</MilkCum_LivingLatexState.stages.1.label>
+	<MilkCum_LivingLatexState.stages.2.label>activity stable</MilkCum_LivingLatexState.stages.2.label>
+	<MilkCum_LivingLatexState.stages.3.label>activity brimming</MilkCum_LivingLatexState.stages.3.label>
+
+	<MilkCum_LivingLatexLineage_HumanMilk.label>living latex lineage (human milk)</MilkCum_LivingLatexLineage_HumanMilk.label>
+	<MilkCum_LivingLatexLineage_HumanMilk.description>Active human-milk-based living latex nourishes the wearer's skin barrier, boosting immunity and wound healing. Inactive when any worn living latex drops below 20% durability.</MilkCum_LivingLatexLineage_HumanMilk.description>
+
+	<MilkCum_LivingLatexLineage_Cum.label>living latex lineage (cum)</MilkCum_LivingLatexLineage_Cum.label>
+	<MilkCum_LivingLatexLineage_Cum.description>Active cum-based living latex cross-links into a tough, stabilizing sheath, improving armor ratings, carrying capacity, and mental steadiness. Inactive when any worn living latex drops below 20% durability.</MilkCum_LivingLatexLineage_Cum.description>
+
+	<MilkCum_LivingLatexLineage_GirlCum.label>living latex lineage (girl cum)</MilkCum_LivingLatexLineage_GirlCum.label>
+	<MilkCum_LivingLatexLineage_GirlCum.description>Active girl-cum-based living latex forms a frictionless, silky membrane, improving movement speed, manipulation, and social presence. Inactive when any worn living latex drops below 20% durability.</MilkCum_LivingLatexLineage_GirlCum.description>
+</LanguageData>

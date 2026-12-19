@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ThoughtDef>
+		<defName>MilkCum_LivingLatexRejectionThought</defName>
+		<durationDays>0.5</durationDays>
+		<stackLimit>2</stackLimit>
+		<stages>
+			<li>
+				<label>living latex rejection</label>
+				<description>The immersion tube's fluid came from the wrong donor. My suit seared against my skin and made my stomach churn.</description>
+				<baseMoodEffect>-8</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>MilkCum_FluidFeedVoluntary</defName>
+		<durationDays>0.35</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>fed by fluid dispenser</label>
+				<description>A quick, convenient feeding cycle through the machine hose.</description>
+				<baseMoodEffect>0</baseMoodEffect>
+			</li>
+			<li>
+				<label>warm milk from dispenser</label>
+				<description>That warm milk from the feeding station was surprisingly soothing.</description>
+				<baseMoodEffect>2</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>MilkCum_FluidFeedForced</defName>
+		<durationDays>0.5</durationDays>
+		<stackLimit>2</stackLimit>
+		<stages>
+			<li>
+				<label>force-fed by machine</label>
+				<description>I was restrained at a feeding machine and had fluid pumped down my throat through a hose.</description>
+				<baseMoodEffect>-6</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>

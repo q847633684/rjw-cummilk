@@ -2,5 +2,14 @@
 <LanguageData>
 	<MilkCum_NeuralKeyring.label>neural keyring</MilkCum_NeuralKeyring.label>
 	<MilkCum_NeuralKeyring.labelNoun>a neural keyring</MilkCum_NeuralKeyring.labelNoun>
-	<MilkCum_NeuralKeyring.description>An installed brain implant that stores holographic cryptographic keys directly in neural memory. Each key exists in only one place at a time: importing a physical Holokey destroys the item, and exporting writes a new physical Holokey while erasing the stored entry.</MilkCum_NeuralKeyring.description>
+	<MilkCum_NeuralKeyring.description>Holographic keys surgically implanted directly into the brain. Brain keys grant everyday control (pump toggles, nanosuit form shifts, temporary access) but cannot be exported or used to unlock/unequip gear directly. Removing the last key clears this implant automatically.</MilkCum_NeuralKeyring.description>
+	<MilkCum_NeuralKeyRejection.label>neural key rejection</MilkCum_NeuralKeyRejection.label>
+	<MilkCum_NeuralKeyRejection.labelNoun>neural key rejection stasis</MilkCum_NeuralKeyRejection.labelNoun>
+	<MilkCum_NeuralKeyRejection.description>Severe holographic rejection triggered by implanting a key stamped to a different producer. The brain has entered permanent metabolic stasis with near-zero consciousness and drastically slowed hunger. Only awakening surgery can reverse it.</MilkCum_NeuralKeyRejection.description>
+	<MilkCum_NeuralUnbindShock.label>neural unbind shock</MilkCum_NeuralUnbindShock.label>
+	<MilkCum_NeuralUnbindShock.labelNoun>neural unbind shock</MilkCum_NeuralUnbindShock.labelNoun>
+	<MilkCum_NeuralUnbindShock.description>Acute cognitive trauma suffered by the keyholder during co-op neural unbinding surgery. Recovers over roughly a day.</MilkCum_NeuralUnbindShock.description>
+	<MilkCum_LatexStripTrauma.label>hololock strip trauma</MilkCum_LatexStripTrauma.label>
+	<MilkCum_LatexStripTrauma.labelNoun>hololock strip trauma</MilkCum_LatexStripTrauma.labelNoun>
+	<MilkCum_LatexStripTrauma.description>Tissue bruising and surface irritation from stripping a hololocked garment during co-op neural unbinding surgery. Recovers over roughly a day and a half.</MilkCum_LatexStripTrauma.description>
 </LanguageData>

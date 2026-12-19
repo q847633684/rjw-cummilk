@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-	<MilkCum_InstallNeuralKeyring.label>植入神经密钥环</MilkCum_InstallNeuralKeyring.label>
-	<MilkCum_InstallNeuralKeyring.description>在脑部植入神经密钥环芯片。芯片中已有的密钥将无损迁入神经记忆。</MilkCum_InstallNeuralKeyring.description>
-	<MilkCum_InstallNeuralKeyring.jobString>正在植入神经密钥环。</MilkCum_InstallNeuralKeyring.jobString>
-	<MilkCum_RemoveNeuralKeyring.label>摘除神经密钥环</MilkCum_RemoveNeuralKeyring.label>
-	<MilkCum_RemoveNeuralKeyring.description>从脑部摘除神经密钥环芯片，并将其中所有全息密钥完整保留在芯片物品内。</MilkCum_RemoveNeuralKeyring.description>
-	<MilkCum_RemoveNeuralKeyring.jobString>正在摘除神经密钥环。</MilkCum_RemoveNeuralKeyring.jobString>
+	<MilkCum_ImplantHolokeyInBrain.label>将全息钥匙植入脑部</MilkCum_ImplantHolokeyInBrain.label>
+	<MilkCum_ImplantHolokeyInBrain.description>通过外科手术将一枚实体 Holokey 直接绑定进患者脑部神经记忆。授予对应锁具的日常控制权（不可直接脱衣解锁）。若钥匙产主并非患者本人，将触发永久排异休眠并原地保留实体钥匙。</MilkCum_ImplantHolokeyInBrain.description>
+	<MilkCum_ImplantHolokeyInBrain.jobString>正在将全息钥匙植入脑部。</MilkCum_ImplantHolokeyInBrain.jobString>
+	<MilkCum_ReviveNeuralRejection.label>唤醒神经密钥排异者</MilkCum_ReviveNeuralRejection.label>
+	<MilkCum_ReviveNeuralRejection.description>稳定大脑皮层并解除因非产主全息钥匙排异引起的永久休眠状态。</MilkCum_ReviveNeuralRejection.description>
+	<MilkCum_ReviveNeuralRejection.jobString>正在唤醒神经密钥排异者。</MilkCum_ReviveNeuralRejection.jobString>
 	<MilkCum_ForceRemoveLockedApparel.label>强拆全息锁具衣物</MilkCum_ForceRemoveLockedApparel.label>
 	<MilkCum_ForceRemoveLockedApparel.description>无钥匙强行切开一件已上锁的衣物。全息锁会被销毁且不退还，并伴随轻微灼伤风险。</MilkCum_ForceRemoveLockedApparel.description>
 	<MilkCum_ForceRemoveLockedApparel.jobString>正在强拆全息锁具衣物。</MilkCum_ForceRemoveLockedApparel.jobString>

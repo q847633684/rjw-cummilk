@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_LatexLayerRejection_Layer1.stages.0.label>表皮乳胶不适</MilkCum_LatexLayerRejection_Layer1.stages.0.label>
+	<MilkCum_LatexLayerRejection_Layer1.stages.0.description>皮肤表面传来淡淡的紧绷与发痒感。</MilkCum_LatexLayerRejection_Layer1.stages.0.description>
+	<MilkCum_LatexLayerRejection_Layer1.stages.1.label>表皮乳胶排异</MilkCum_LatexLayerRejection_Layer1.stages.1.label>
+	<MilkCum_LatexLayerRejection_Layer1.stages.1.description>活性乳胶正在强行交联皮肤，灼痒与排异感极为强烈。</MilkCum_LatexLayerRejection_Layer1.stages.1.description>
+	<MilkCum_LatexLayerRejection_Layer1.stages.2.label>表皮乳胶残留牵拉</MilkCum_LatexLayerRejection_Layer1.stages.2.label>
+	<MilkCum_LatexLayerRejection_Layer1.stages.2.description>皮肤已明显弹性化，但仍残余轻微的牵拉感。</MilkCum_LatexLayerRejection_Layer1.stages.2.description>
+
+	<MilkCum_LatexLayerRejection_Layer2.stages.0.label>肢体与体表乳胶不适</MilkCum_LatexLayerRejection_Layer2.stages.0.label>
+	<MilkCum_LatexLayerRejection_Layer2.stages.0.description>四肢与体表组织隐约僵硬发热。</MilkCum_LatexLayerRejection_Layer2.stages.0.description>
+	<MilkCum_LatexLayerRejection_Layer2.stages.1.label>肢体与体表乳胶排异</MilkCum_LatexLayerRejection_Layer2.stages.1.label>
+	<MilkCum_LatexLayerRejection_Layer2.stages.1.description>伴随同化深入，肢体与体表器官传来阵阵酸胀与排异不适。</MilkCum_LatexLayerRejection_Layer2.stages.1.description>
+	<MilkCum_LatexLayerRejection_Layer2.stages.2.label>肢体与体表残留敏感</MilkCum_LatexLayerRejection_Layer2.stages.2.label>
+	<MilkCum_LatexLayerRejection_Layer2.stages.2.description>强化已经稳固，仅留有少许敏感酸胀。</MilkCum_LatexLayerRejection_Layer2.stages.2.description>
+
+	<MilkCum_LatexLayerRejection_Layer3.stages.0.label>内脏乳胶不适</MilkCum_LatexLayerRejection_Layer3.stages.0.label>
+	<MilkCum_LatexLayerRejection_Layer3.stages.0.description>胸腹深处隐隐发闷沉重。</MilkCum_LatexLayerRejection_Layer3.stages.0.description>
+	<MilkCum_LatexLayerRejection_Layer3.stages.1.label>内脏乳胶排异</MilkCum_LatexLayerRejection_Layer3.stages.1.label>
+	<MilkCum_LatexLayerRejection_Layer3.stages.1.description>活性乳胶正在重塑深层内脏，阵阵翻涌与痛闷令人难受。</MilkCum_LatexLayerRejection_Layer3.stages.1.description>
+	<MilkCum_LatexLayerRejection_Layer3.stages.2.label>内脏残留异感</MilkCum_LatexLayerRejection_Layer3.stages.2.label>
+	<MilkCum_LatexLayerRejection_Layer3.stages.2.description>脏器已基本适应乳胶膜层，偶有轻微悸动。</MilkCum_LatexLayerRejection_Layer3.stages.2.description>
+
+	<MilkCum_LatexLayerRejection_Layer4.stages.0.label>神经乳胶微麻</MilkCum_LatexLayerRejection_Layer4.stages.0.label>
+	<MilkCum_LatexLayerRejection_Layer4.stages.0.description>神经重塑刚开始，颅内泛起细微麻木的嗡鸣。</MilkCum_LatexLayerRejection_Layer4.stages.0.description>
+	<MilkCum_LatexLayerRejection_Layer4.stages.1.label>神经乳胶剧烈偏头痛</MilkCum_LatexLayerRejection_Layer4.stages.1.label>
+	<MilkCum_LatexLayerRejection_Layer4.stages.1.description>活性乳胶正在重写皮层连接，剧烈的压迫头痛持续锤击着大脑。</MilkCum_LatexLayerRejection_Layer4.stages.1.description>
+	<MilkCum_LatexLayerRejection_Layer4.stages.2.label>神经残留头痛</MilkCum_LatexLayerRejection_Layer4.stages.2.label>
+	<MilkCum_LatexLayerRejection_Layer4.stages.2.description>思维已异常敏锐，仅残留轻微的余痛。</MilkCum_LatexLayerRejection_Layer4.stages.2.description>
+
+	<MilkCum_LatexResonance_Mild.stages.0.label>轻度产主共鸣</MilkCum_LatexResonance_Mild.stages.0.label>
+	<MilkCum_LatexResonance_Mild.stages.0.description>待在活性乳胶产主身旁令身体泛起温暖舒适的共鸣感。</MilkCum_LatexResonance_Mild.stages.0.description>
+
+	<MilkCum_LatexResonance_Strong.stages.0.label>深度产主共鸣</MilkCum_LatexResonance_Strong.stages.0.label>
+	<MilkCum_LatexResonance_Strong.stages.0.description>与绑定产主近距共处让整具同化躯体充满沉静、愉悦与高度专注。</MilkCum_LatexResonance_Strong.stages.0.description>
+</LanguageData>

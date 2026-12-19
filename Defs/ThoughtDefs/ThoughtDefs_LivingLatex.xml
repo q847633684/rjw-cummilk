@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ThoughtDef>
+		<defName>MilkCum_LivingLatexStateThought</defName>
+		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LivingLatexState</workerClass>
+		<hediff>MilkCum_LivingLatexState</hediff>
+		<stages>
+			<li>
+				<label>living latex cracking and pinching</label>
+				<description>My living latex has dried out and cracked. It bites painfully into my skin with every movement.</description>
+				<baseMoodEffect>-10</baseMoodEffect>
+			</li>
+			<li>
+				<label>living latex dry and tight</label>
+				<description>My living latex feels stiff and constricting. It needs fresh fluid soon.</description>
+				<baseMoodEffect>-4</baseMoodEffect>
+			</li>
+			<li>
+				<label>living latex supple and vibrant</label>
+				<description>My living latex is brimming with fresh activity, hugging my body warmly and effortlessly.</description>
+				<baseMoodEffect>4</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_LivingLatex.label>living latex</MilkCum_LivingLatex.label>
+	<MilkCum_LivingLatex.description>Bio-reactive liquid latex cultured from rubber latex and human body fluids. It retains a cellular lineage stamp from the fluid donor and can only stack with vials sharing both donor and lineage. Used to craft living latex garments and perform emergency field smear repairs.</MilkCum_LivingLatex.description>
+	<LL_LivingLatexCatsuit.label>living latex catsuit</LL_LivingLatexCatsuit.label>
+	<LL_LivingLatexCatsuit.description>A polished, living latex catsuit cultivated with ambrosia. It is clothing, but its adaptive structure protects like steel plate armor.</LL_LivingLatexCatsuit.description>
+	<LL_LivingLatexHarness.label>living latex harness</LL_LivingLatexHarness.label>
+	<LL_LivingLatexHarness.description>A highly polished living-latex harness. It offers no armor, but completes the Living Latex doll set.</LL_LivingLatexHarness.description>
+	<LL_LivingLatexKittenMask.label>living latex kitten mask</LL_LivingLatexKittenMask.label>
+	<LL_LivingLatexKittenMask.description>A living latex kitten mask cultivated with ambrosia. Its adaptive material protects the head like a simple steel helmet.</LL_LivingLatexKittenMask.description>
+	<LL_TransparentLivingLatexCatsuit.label>transparent living latex catsuit</LL_TransparentLivingLatexCatsuit.label>
+	<LL_TransparentLivingLatexCatsuit.description>A clear, hyperweave-reinforced living latex catsuit. Its transparency makes early adaptation more difficult, but its protective structure surpasses the standard suit.</LL_TransparentLivingLatexCatsuit.description>
+	<LL_TransparentLivingLatexHarness.label>transparent living latex harness</LL_TransparentLivingLatexHarness.label>
+	<LL_TransparentLivingLatexHarness.description>A clear, hyperweave-reinforced living-latex harness. It offers no armor, but completes the transparent doll set.</LL_TransparentLivingLatexHarness.description>
+	<LL_TransparentLivingLatexKittenMask.label>transparent living latex kitten mask</LL_TransparentLivingLatexKittenMask.label>
+	<LL_TransparentLivingLatexKittenMask.description>A clear, hyperweave-reinforced kitten mask. Its adaptive shell provides protection beyond a simple steel helmet.</LL_TransparentLivingLatexKittenMask.description>
+</LanguageData>

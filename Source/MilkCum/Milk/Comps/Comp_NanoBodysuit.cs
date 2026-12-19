@@ -161,6 +161,35 @@ public class Comp_NanoBodysuit : ThingComp
         else hoodLocked = locked;
     }
 
+    internal void SetBodyFormByKeyholder(NanoBodyForm form)
+    {
+        bool wasLocked = bodyLocked;
+        bodyLocked = false;
+        try
+        {
+            SetBodyForm(form, ai: false);
+        }
+        finally
+        {
+            bodyLocked = wasLocked;
+        }
+    }
+
+    internal void SetHoodFormByKeyholder(NanoHoodForm form)
+    {
+        bool wasLocked = hoodLocked;
+        hoodLocked = false;
+        try
+        {
+            hoodBeforeNeed = form;
+            SetHoodForm(form, ai: false);
+        }
+        finally
+        {
+            hoodLocked = wasLocked;
+        }
+    }
+
     bool CanAiSwitch(bool locked) => !locked;
 
     void MarkSwitched()

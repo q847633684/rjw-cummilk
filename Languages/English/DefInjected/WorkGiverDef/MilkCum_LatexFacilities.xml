@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_RefuelLivingLatexTube.label>refill living latex tube</MilkCum_RefuelLivingLatexTube.label>
+	<MilkCum_RefuelLivingLatexTube.verb>refill</MilkCum_RefuelLivingLatexTube.verb>
+	<MilkCum_RefuelLivingLatexTube.gerund>refilling</MilkCum_RefuelLivingLatexTube.gerund>
+	<MilkCum_RefuelFluidFeedMachine.label>refill fluid feeding machine</MilkCum_RefuelFluidFeedMachine.label>
+	<MilkCum_RefuelFluidFeedMachine.verb>refill</MilkCum_RefuelFluidFeedMachine.verb>
+	<MilkCum_RefuelFluidFeedMachine.gerund>refilling</MilkCum_RefuelFluidFeedMachine.gerund>
+	<MilkCum_UseFluidFeedMachine.label>feed from fluid feeding machine</MilkCum_UseFluidFeedMachine.label>
+	<MilkCum_UseFluidFeedMachine.verb>use</MilkCum_UseFluidFeedMachine.verb>
+	<MilkCum_UseFluidFeedMachine.gerund>feeding from</MilkCum_UseFluidFeedMachine.gerund>
+</LanguageData>
