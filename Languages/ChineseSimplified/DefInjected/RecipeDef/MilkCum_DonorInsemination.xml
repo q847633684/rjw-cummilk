@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_MakeDonorSyringe.label>灌装供体授精注射器</MilkCum_MakeDonorSyringe.label>
+	<MilkCum_MakeDonorSyringe.description>将带产主标记的精液瓶封装入无菌注射器，用于人工授精。</MilkCum_MakeDonorSyringe.description>
+	<MilkCum_MakeDonorSyringe.jobString>正在灌装供体授精注射器。</MilkCum_MakeDonorSyringe.jobString>
+
+	<MilkCum_DonorInseminationSurgery.label>供体人工授精手术</MilkCum_DonorInseminationSurgery.label>
+	<MilkCum_DonorInseminationSurgery.description>使用供体授精注射器为成年人实施人工授精。医生医术越高成功率越高，感染风险也低于自行注射。</MilkCum_DonorInseminationSurgery.description>
+	<MilkCum_DonorInseminationSurgery.jobString>正在实施供体人工授精手术。</MilkCum_DonorInseminationSurgery.jobString>
+</LanguageData>

@@ -327,7 +327,7 @@
 	<ResearchProjectDef>
 		<defName>MilkCum_Research_ActiveExosuits</defName>
 		<label>active latex heavy exosuits</label>
-		<description>Fuse active latex matrices with powered armor cores. Unlocks the active cyber heavy exosuit and helmet, and the active pet heavy exosuit.</description>
+		<description>Fuse active latex matrices with powered armor cores. Unlocks the active cyber heavy exosuit and helmet, the active pet heavy exosuit, and the carbon armor suit.</description>
 		<baseCost>1800</baseCost>
 		<techLevel>Spacer</techLevel>
 		<tab>MilkCum_ResearchTab</tab>

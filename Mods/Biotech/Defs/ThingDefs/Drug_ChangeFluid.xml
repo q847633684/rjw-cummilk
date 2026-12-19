@@ -54,6 +54,7 @@
       </recipeUsers>
       <soundWorking>Recipe_Drug</soundWorking>
       <displayPriority>1800</displayPriority>
+      <researchPrerequisite>MilkCum_Research_BasicFluidDrugs</researchPrerequisite>
     </recipeMaker>
     <costList>
       <Wastepack>100</Wastepack>
@@ -68,7 +69,7 @@
       </li>
       <li Class="CompProperties_Dissolution">
         <dissolutionAfterDays>2</dissolutionAfterDays>
-        <dissolutinFactorIndoors>0.5</dissolutinFactorIndoors>
+        <dissolutionFactorIndoors>0.5</dissolutionFactorIndoors>
         <dissolutionFactorRain>6</dissolutionFactorRain>
       </li>
       <li Class="CompProperties_DissolutionEffectPollution">
@@ -127,6 +128,7 @@
       </recipeUsers>
       <soundWorking>Recipe_Drug</soundWorking>
       <displayPriority>1800</displayPriority>
+      <researchPrerequisite>MilkCum_Research_BasicFluidDrugs</researchPrerequisite>
     </recipeMaker>
     <costList>
       <Wastepack>30</Wastepack>
@@ -141,7 +143,7 @@
       </li>
       <li Class="CompProperties_Dissolution">
         <dissolutionAfterDays>4</dissolutionAfterDays>
-        <dissolutinFactorIndoors>0.5</dissolutinFactorIndoors>
+        <dissolutionFactorIndoors>0.5</dissolutionFactorIndoors>
         <dissolutionFactorRain>4</dissolutionFactorRain>
       </li>
       <li Class="CompProperties_DissolutionEffectPollution">

@@ -56,11 +56,9 @@
     </comps>
 	<recipeMaker>
       <recipeUsers>
-		<li>CraftingSpot</li>
-                <li>HandTailoringBench</li>
-                <li>ElectricTailoringBench</li>
-                <li>TableMachining</li>
-                <li>ElectricSmithy</li>
+		<li>FueledSmithy</li>
+		<li>ElectricSmithy</li>
+		<li>TableMachining</li>
       </recipeUsers>
 	<researchPrerequisites>
       <li>MilkCum_Research_AdvancedBondage</li>
@@ -72,7 +70,7 @@
 	<rjw.bondage_gear_def ParentName="MilkCum_BondageGearBase">
     <defName>S16_NippleWristCuffs</defName>
     <label>nipple wrist cuffs</label>
-    <description>wip</description>
+    <description>Metallic wrist cuffs linked by chains to nipple clamps. Can be fitted with a hololock.</description>
 	<thingClass>rjw.restraints</thingClass>
     <graphicData>
       <texPath>Things/Apparel/Bondage/S16_NippleWristCuffs/S16_NippleWristCuffs</texPath>
@@ -121,11 +119,9 @@
 	<gives_bound_moodlet>false</gives_bound_moodlet>
 	<recipeMaker>
       <recipeUsers>
-		<li>CraftingSpot</li>
-                <li>HandTailoringBench</li>
-                <li>ElectricTailoringBench</li>
-                <li>TableMachining</li>
-                <li>ElectricSmithy</li>
+		<li>FueledSmithy</li>
+		<li>ElectricSmithy</li>
+		<li>TableMachining</li>
       </recipeUsers>
 	<researchPrerequisites>
       <li>MilkCum_Research_AdvancedBondage</li>

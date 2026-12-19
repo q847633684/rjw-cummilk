@@ -2,4 +2,5 @@
 <LanguageData>
 	<MilkCum_CoopNeuralUnbind.reportString>performing co-op neural unbinding on TargetA.</MilkCum_CoopNeuralUnbind.reportString>
 	<MilkCum_WaitCoopUnbind.reportString>assisting neural unbinding for TargetA.</MilkCum_WaitCoopUnbind.reportString>
+	<MilkCum_InstallHololock.reportString>fitting hololock on TargetA.</MilkCum_InstallHololock.reportString>
 </LanguageData>

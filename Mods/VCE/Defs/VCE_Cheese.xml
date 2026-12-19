@@ -2,7 +2,7 @@
 <Defs>
 	<ThingDef ParentName="MealBase" MayRequire="vanillaexpanded.vcooke">
 		<defName>VCE_HumanMilkCheese</defName>
-		<label>human milk cheese</label>
+		<label>aged human milk cheese</label>
 		<description>Cheese is a dairy product, derived from milk and produced in a wide range of
 			flavors, textures and forms by coagulation of the milk protein casein. Cheese is valued
 			for its portability, long life, and high content of fat, protein, calcium, and

@@ -74,12 +74,13 @@
 		<skillRequirements>
 			<Cooking>3</Cooking>
 		</skillRequirements>
+		<researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
 	</RecipeDef>
 
-	<!-- 原版灶台：简易人奶干酪（不依赖 VCE） -->
+	<!-- 原版灶台：简易鲜人奶软酪（不依赖 VCE） -->
 	<ThingDef ParentName="MealBase">
 		<defName>MilkCum_HumanMilkCheese</defName>
-		<label>human milk cheese</label>
+		<label>fresh human milk cheese</label>
 		<description>Soft cheese made from human milk. Valuable trade dairy.</description>
 		<graphicData>
 			<texPath>Things/Item/Ingestible/HumanMilkCheese</texPath>
@@ -206,6 +207,7 @@
 		<products>
 			<MilkCum_HumanMilkMash>5</MilkCum_HumanMilkMash>
 		</products>
+		<researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
 	</RecipeDef>
 
 	<!-- 巴氏：劣质/普通奶抬到至少中档质量（0.55），产量略损 -->
@@ -245,6 +247,7 @@
 		<skillRequirements>
 			<Cooking>2</Cooking>
 		</skillRequirements>
+		<researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
 	</RecipeDef>
 
 	<!-- 冷链冻存母乳袋：长保质、可远行；解冻还原盖章人奶 -->
@@ -257,10 +260,11 @@
 			<graphicClass>Graphic_StackCount</graphicClass>
 			<color>(180,220,255)</color>
 		</graphicData>
+		<stackLimit>25</stackLimit>
 		<statBases>
 			<!-- 与瓶装人奶 1:1 冻存/解冻严格守恒 -->
 			<MarketValue>22</MarketValue>
-			<Mass>0.45</Mass>
+			<Mass>0.765</Mass>
 			<Nutrition>0.85</Nutrition>
 			<FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
 		</statBases>
@@ -366,5 +370,6 @@
 		<products>
 			<MilkCum_HumanMilk>1</MilkCum_HumanMilk>
 		</products>
+		<researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
 	</RecipeDef>
 </Defs>

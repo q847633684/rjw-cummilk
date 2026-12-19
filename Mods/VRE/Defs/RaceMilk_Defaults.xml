@@ -13,9 +13,10 @@
 			<graphicClass>Graphic_StackCount</graphicClass>
 			<texPath>Things/Item/Ingestible/PhytokinSapMilk</texPath>
 		</graphicData>
+		<stackLimit>25</stackLimit>
 		<statBases>
 			<MarketValue>20</MarketValue>
-			<Mass>0.45</Mass>
+			<Mass>0.765</Mass>
 			<Nutrition>0.85</Nutrition>
 			<FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
 		</statBases>
@@ -49,9 +50,10 @@
 			<graphicClass>Graphic_StackCount</graphicClass>
 			<texPath>Things/Item/Ingestible/FungoidSporeMilk</texPath>
 		</graphicData>
+		<stackLimit>25</stackLimit>
 		<statBases>
 			<MarketValue>22</MarketValue>
-			<Mass>0.45</Mass>
+			<Mass>0.765</Mass>
 			<Nutrition>0.85</Nutrition>
 			<FoodPoisonChanceFixedHuman>0.02</FoodPoisonChanceFixedHuman>
 		</statBases>

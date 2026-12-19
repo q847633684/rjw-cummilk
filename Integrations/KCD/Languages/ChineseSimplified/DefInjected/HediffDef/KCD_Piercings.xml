@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<KCD_Piercing_Lobe.label>耳垂穿孔</KCD_Piercing_Lobe.label>
+	<KCD_Piercing_Lobe.description>穿过耳垂软组织的简单穿孔。</KCD_Piercing_Lobe.description>
+
+	<KCD_Piercing_Helix.label>耳轮穿孔</KCD_Piercing_Helix.label>
+	<KCD_Piercing_Helix.description>穿过耳朵上部外廓软骨的穿孔。</KCD_Piercing_Helix.description>
+
+	<KCD_Piercing_Conch.label>耳甲腔穿孔</KCD_Piercing_Conch.label>
+	<KCD_Piercing_Conch.description>穿过耳廓中央凹腔软骨的穿孔。</KCD_Piercing_Conch.description>
+
+	<KCD_Piercing_Tragus.label>耳屏穿孔</KCD_Piercing_Tragus.label>
+	<KCD_Piercing_Tragus.description>穿过耳道前方小软骨凸起的精致穿孔。</KCD_Piercing_Tragus.description>
+
+	<KCD_Piercing_Daith.label>耳轮脚穿孔</KCD_Piercing_Daith.label>
+	<KCD_Piercing_Daith.description>穿过耳内最深褶皱处的穿孔。</KCD_Piercing_Daith.description>
+
+	<KCD_Piercing_Rook.label>对耳轮上脚穿孔</KCD_Piercing_Rook.label>
+	<KCD_Piercing_Rook.description>穿过耳内上方软骨脊的穿孔。</KCD_Piercing_Rook.description>
+
+	<KCD_Piercing_Nostril.label>鼻翼穿孔</KCD_Piercing_Nostril.label>
+	<KCD_Piercing_Nostril.description>在两侧鼻翼各打一个精巧的小穿孔。</KCD_Piercing_Nostril.description>
+
+	<KCD_Piercing_Septum.label>鼻中隔穿孔</KCD_Piercing_Septum.label>
+	<KCD_Piercing_Septum.description>穿过鼻中隔软组织处的醒目穿孔。</KCD_Piercing_Septum.description>
+
+	<KCD_Piercing_Labret.label>下唇穿孔</KCD_Piercing_Labret.label>
+	<KCD_Piercing_Labret.description>穿过下唇正下方的穿孔。</KCD_Piercing_Labret.description>
+
+	<KCD_Piercing_Philtrum.label>人中穿孔</KCD_Piercing_Philtrum.label>
+	<KCD_Piercing_Philtrum.description>嵌入上唇正上方凹槽处的单枚饰品穿孔。</KCD_Piercing_Philtrum.description>
+
+	<KCD_Piercing_SnakeBites.label>蛇咬唇钉</KCD_Piercing_SnakeBites.label>
+	<KCD_Piercing_SnakeBites.description>下唇两侧对称的一对穿孔。</KCD_Piercing_SnakeBites.description>
+
+	<KCD_Piercing_Tongue.label>舌钉穿孔</KCD_Piercing_Tongue.label>
+	<KCD_Piercing_Tongue.description>穿过舌头的大号穿孔，会轻微影响说话。</KCD_Piercing_Tongue.description>
+
+	<KCD_Piercing_Navel.label>肚脐穿孔</KCD_Piercing_Navel.label>
+	<KCD_Piercing_Navel.description>穿过肚脐的醒目穿孔。</KCD_Piercing_Navel.description>
+
+	<KCD_Piercing_Corset.label>束腰穿绳孔</KCD_Piercing_Corset.label>
+	<KCD_Piercing_Corset.description>背部两侧对称排列的两列金属环，以丝带交叉穿系。</KCD_Piercing_Corset.description>
+
+	<KCD_Piercing_Nipple.label>乳头穿孔</KCD_Piercing_Nipple.label>
+	<KCD_Piercing_Nipple.description>一对醒目的乳头穿孔，隔着轻薄衣物也能看出轮廓。</KCD_Piercing_Nipple.description>
+
+	<KCD_Piercing_PA.label>阿尔伯特王子环</KCD_Piercing_PA.label>
+	<KCD_Piercing_PA.description>从阴茎下方穿入、经尿道口穿出的私密穿孔。</KCD_Piercing_PA.description>
+
+	<KCD_Piercing_VCH.label>阴蒂包皮穿孔</KCD_Piercing_VCH.label>
+	<KCD_Piercing_VCH.description>穿过阴蒂上方包皮的小型私密穿孔。</KCD_Piercing_VCH.description>
+
+	<KCD_Piercing_Albertina.label>阿尔伯蒂娜公主环</KCD_Piercing_Albertina.label>
+	<KCD_Piercing_Albertina.description>穿过女性尿道口的罕见私密穿孔。</KCD_Piercing_Albertina.description>
+
+	<KCD_Piercing_Frenum.label>系带穿孔</KCD_Piercing_Frenum.label>
+	<KCD_Piercing_Frenum.description>穿过阴茎下方松弛系带皮肤的私密穿孔。</KCD_Piercing_Frenum.description>
+
+	<KCD_Piercing_Guiche.label>会阴穿孔</KCD_Piercing_Guiche.label>
+	<KCD_Piercing_Guiche.description>穿过会阴处神经密集区域的私密穿孔。</KCD_Piercing_Guiche.description>
+
+	<KCD_Piercing_ClitGlans.label>阴蒂头穿孔</KCD_Piercing_ClitGlans.label>
+	<KCD_Piercing_ClitGlans.description>直接穿过阴蒂本体的极端私密穿孔。</KCD_Piercing_ClitGlans.description>
+
+	<KCD_Piercing_Prostate.label>前列腺穿孔</KCD_Piercing_Prostate.label>
+	<KCD_Piercing_Prostate.description>深入肛内穿过前列腺背侧的侵入式穿孔。</KCD_Piercing_Prostate.description>
+
+	<KCD_ModScar.label>穿孔撕裂疤痕</KCD_ModScar.label>
+	<KCD_ModScar.description>因位置不当的穿孔被强行拆除后留下的撕裂疤痕。</KCD_ModScar.description>
+</LanguageData>

@@ -103,7 +103,7 @@ public class FloatMenuOptionProvider_LockableApparel : FloatMenuOptionProvider
             {
                 if (hololock.Destroyed || lockComp.IsLocked) return;
                 if (!selPawn.CanReach(hololock, PathEndMode.ClosestTouch, Danger.Some)) return;
-                lockComp.LockWithNewKey(selPawn, hololock);
+                Comp_LockableApparel.TryOrderInstallLockJob(selPawn, ap, hololock);
             });
         }
 
@@ -120,7 +120,7 @@ public class FloatMenuOptionProvider_LockableApparel : FloatMenuOptionProvider
             yield return new FloatMenuOption("MilkCum.Lock.InstallLockOption".Translate(ap.LabelCap), () =>
             {
                 if (hololock.Destroyed || lockComp.IsLocked) return;
-                lockComp.LockWithNewKey(selPawn, hololock);
+                Comp_LockableApparel.TryOrderInstallLockJob(selPawn, ap, hololock);
             });
         }
     }
@@ -185,7 +185,7 @@ public class FloatMenuOptionProvider_LockableApparel : FloatMenuOptionProvider
                 {
                     Thing lockNow = Comp_LockableApparel.FindThingOfDefOnPawn(selPawn, RjwBondageHelper.HololockDef);
                     if (lockNow == null || capComp.IsLocked) return;
-                    capComp.LockWithNewKey(selPawn, lockNow);
+                    Comp_LockableApparel.TryOrderInstallLockJob(selPawn, capAp, lockNow);
                 });
             }
         }
@@ -258,7 +258,7 @@ public class FloatMenuOptionProvider_LockableApparel : FloatMenuOptionProvider
             {
                 Thing lockNow = Comp_LockableApparel.FindThingOfDefOnPawn(selPawn, RjwBondageHelper.HololockDef);
                 if (lockNow == null || lockComp.IsLocked) return;
-                lockComp.LockWithNewKey(selPawn, lockNow);
+                Comp_LockableApparel.TryOrderInstallLockJob(selPawn, ap, lockNow);
             });
         }
         else if (RjwBondageHelper.HasMatchingPhysicalHolokey(selPawn, ap))

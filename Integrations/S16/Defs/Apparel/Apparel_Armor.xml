@@ -59,7 +59,7 @@
     </comps>
 	<recipeMaker>
       <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
-      <researchPrerequisite>S16_Armor</researchPrerequisite>
+      <researchPrerequisite>MilkCum_Research_ActiveExosuits</researchPrerequisite>
 	  <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
       <workSkill>Crafting</workSkill>
       <effectWorking>Tailor</effectWorking>

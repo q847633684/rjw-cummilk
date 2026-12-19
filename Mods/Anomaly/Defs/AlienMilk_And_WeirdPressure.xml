@@ -8,10 +8,11 @@
 			<graphicClass>Graphic_StackCount</graphicClass>
 			<texPath>Things/Item/Ingestible/AlienMilk</texPath>
 		</graphicData>
+		<stackLimit>25</stackLimit>
 		<socialPropernessMatters>true</socialPropernessMatters>
 		<statBases>
 			<MarketValue>24</MarketValue>
-			<Mass>0.45</Mass>
+			<Mass>0.81</Mass>
 			<MaxHitPoints>60</MaxHitPoints>
 			<Flammability>0.2</Flammability>
 			<Nutrition>0.90</Nutrition>

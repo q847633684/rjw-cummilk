@@ -50,10 +50,8 @@
       </skillRequirements>
       <recipeUsers>
         <li>CraftingSpot</li>
-                <li>HandTailoringBench</li>
-                <li>ElectricTailoringBench</li>
-                <li>TableMachining</li>
-                <li>ElectricSmithy</li>
+        <li>FueledSmithy</li>
+        <li>ElectricSmithy</li>
       </recipeUsers>
 	 <researchPrerequisites>
 	 <li>MilkCum_Research_BasicPiercing</li>
@@ -117,11 +115,9 @@
     </apparel>
     <recipeMaker>
       <recipeUsers>
-		<li>CraftingSpot</li>
-                <li>HandTailoringBench</li>
-                <li>ElectricTailoringBench</li>
-                <li>TableMachining</li>
-                <li>ElectricSmithy</li>
+        <li>FueledSmithy</li>
+        <li>ElectricSmithy</li>
+        <li>TableMachining</li>
       </recipeUsers>
 	 <researchPrerequisites>
 	 <li>MilkCum_Research_AdvancedPiercing</li>
@@ -182,11 +178,9 @@
     </apparel>
     <recipeMaker>
       <recipeUsers>
-		<li>CraftingSpot</li>
-                <li>HandTailoringBench</li>
-                <li>ElectricTailoringBench</li>
-                <li>TableMachining</li>
-                <li>ElectricSmithy</li>
+        <li>FueledSmithy</li>
+        <li>ElectricSmithy</li>
+        <li>TableMachining</li>
       </recipeUsers>
 	 <researchPrerequisites>
 	 <li>MilkCum_Research_NonPiercingGear</li>
@@ -247,11 +241,9 @@
     </apparel>
     <recipeMaker>
       <recipeUsers>
-		<li>CraftingSpot</li>
-                <li>HandTailoringBench</li>
-                <li>ElectricTailoringBench</li>
-                <li>TableMachining</li>
-                <li>ElectricSmithy</li>
+        <li>FueledSmithy</li>
+        <li>ElectricSmithy</li>
+        <li>TableMachining</li>
       </recipeUsers>
 	 <researchPrerequisites>
 	 <li>MilkCum_Research_NonPiercingGear</li>

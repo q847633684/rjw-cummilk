@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MilkCum.Core;
 using MilkCum.RJW;
 using RimWorld;
 using UnityEngine;
@@ -111,6 +112,25 @@ public class Comp_LockableApparel : ThingComp
         if (lockProducer != null)
             return engraving + "\n" + keyText + "\n" + "MilkCum.ItemProducer".Translate(lockProducer.LabelShort);
         return engraving + "\n" + keyText;
+    }
+
+    /// <summary>派发 1.5 秒原地读条安装全息锁任务（未生成或无任务器时回退直锁）。</summary>
+    public static bool TryOrderInstallLockJob(Pawn actor, Apparel targetApparel, Thing hololock)
+    {
+        if (actor == null || targetApparel == null || targetApparel.Destroyed) return false;
+        if (hololock == null || hololock.Destroyed) return false;
+        Comp_LockableApparel lockComp = targetApparel.TryGetComp<Comp_LockableApparel>();
+        if (lockComp == null || lockComp.IsLocked) return false;
+
+        JobDef jobDef = MilkCumDefOf.MilkCum_InstallHololock;
+        if (jobDef != null && actor.jobs != null && actor.Spawned)
+        {
+            Thing targetA = (Thing)targetApparel.Wearer ?? targetApparel;
+            Job job = JobMaker.MakeJob(jobDef, targetA, hololock, targetApparel);
+            job.count = 1;
+            return actor.jobs.TryTakeOrderedJob(job, JobTag.Misc);
+        }
+        return lockComp.LockWithNewKey(actor, hololock);
     }
 
     /// <summary>安装全息锁并生成全新 32 位大写十六进制随机密钥，始终发出 1 枚实体 Holokey（仅可通过手术入脑）。</summary>
@@ -370,7 +390,10 @@ public class Comp_LockableApparel : ThingComp
                 {
                     Thing currentLock = FindAccessibleHololock(wearer, out Pawn currentOwner);
                     if (currentLock == null || isLocked) return;
-                    LockWithNewKey(currentOwner ?? owner ?? wearer, currentLock);
+                    Pawn actor = currentOwner ?? owner ?? wearer;
+                    if (actor != wearer && !actor.CanReach(wearer, PathEndMode.Touch, Danger.Some))
+                        return;
+                    TryOrderInstallLockJob(actor, ap, currentLock);
                 }
             };
         }

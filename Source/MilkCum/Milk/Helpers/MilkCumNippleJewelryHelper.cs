@@ -8,8 +8,6 @@ public static class MilkCumNippleJewelryHelper
 {
     public const string JewelryTag = "MilkCum_NippleJewelry";
 
-    const string S16PackageId = "Euclidean.s16.core";
-
     public static bool IsMilkCumNippleJewelry(ThingDef def) =>
         def?.IsApparel == true && def.apparel.tags != null && def.apparel.tags.Contains(JewelryTag);
 
@@ -26,7 +24,7 @@ public static class MilkCumNippleJewelryHelper
 
     public static bool IsS16ConflictingNippleApparel(ThingDef def)
     {
-        if (!ModsConfig.IsActive(S16PackageId) || def?.apparel == null) return false;
+        if (def?.apparel == null) return false;
         var tags = def.apparel.tags;
         if (tags == null) return def.defName == "S16_WiredNippleVibrators";
         if (tags.Contains("S16_NipplePiercing") || tags.Contains("S16_Stickers")) return true;
@@ -36,7 +34,7 @@ public static class MilkCumNippleJewelryHelper
     /// <summary>穿上乳井饰品时卸下同类的 S16 胸口饰品（保留在库存）。</summary>
     public static void DropS16Conflicts(Pawn pawn)
     {
-        if (pawn?.apparel == null || !ModsConfig.IsActive(S16PackageId)) return;
+        if (pawn?.apparel == null) return;
         var worn = pawn.apparel.WornApparel;
         if (worn == null || worn.Count == 0) return;
         for (int i = worn.Count - 1; i >= 0; i--)

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<S16CookLoveCookie.label>制作爱心饼干</S16CookLoveCookie.label>
+	<S16CookLoveCookie.description>用精液或妹汁烘烤可爱的爱心饼干。</S16CookLoveCookie.description>
+	<S16CookLoveCookie.jobString>正在制作爱心饼干。</S16CookLoveCookie.jobString>
+
+	<S16CookLoveCookieBulk.label>制作爱心饼干 x4</S16CookLoveCookieBulk.label>
+	<S16CookLoveCookieBulk.description>批量烘烤 4 份爱心饼干。</S16CookLoveCookieBulk.description>
+	<S16CookLoveCookieBulk.jobString>正在批量制作爱心饼干。</S16CookLoveCookieBulk.jobString>
+
+	<S16CookLoveNectar.label>熬制爱液花蜜</S16CookLoveNectar.label>
+	<S16CookLoveNectar.description>将精液或妹汁浓缩熬制成一瓶爱液花蜜。</S16CookLoveNectar.description>
+	<S16CookLoveNectar.jobString>正在熬制爱液花蜜。</S16CookLoveNectar.jobString>
+</LanguageData>

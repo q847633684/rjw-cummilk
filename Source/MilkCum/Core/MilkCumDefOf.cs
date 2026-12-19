@@ -131,6 +131,8 @@ public static class MilkCumDefOf
     public static JobDef MilkCum_CoopNeuralUnbind;
     [MayRequire("rim.job.world")]
     public static JobDef MilkCum_WaitCoopUnbind;
+    [MayRequire("rim.job.world")]
+    public static JobDef MilkCum_InstallHololock;
     public static WorkGiverDef MilkCum_MilkEntity;
     public static PawnTableDef Milk_PawnTable;
     public static PawnColumnDef Milk_MilkType;

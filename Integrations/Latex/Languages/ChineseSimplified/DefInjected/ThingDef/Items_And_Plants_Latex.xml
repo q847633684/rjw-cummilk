@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<Latex.label>生乳胶</Latex.label>
+	<Latex.description>成片的天然乳胶材料，可用于制作乳胶服装与相关设施。</Latex.description>
+	<Latex.stuffProps.stuffAdjective>乳胶</Latex.stuffProps.stuffAdjective>
+
+	<Latex_Plant_RubberTree.label>橡胶树</Latex_Plant_RubberTree.label>
+	<Latex_Plant_RubberTree.description>热带树木，其乳白色树液是天然乳胶的来源。</Latex_Plant_RubberTree.description>
+
+	<Latex_Plant_BaseRubberPlant.label>橡胶盆栽</Latex_Plant_BaseRubberPlant.label>
+	<Latex_Plant_BaseRubberPlant.description>保持在观赏尺寸的小型橡胶树，可少量产出天然乳胶。</Latex_Plant_BaseRubberPlant.description>
+</LanguageData>
