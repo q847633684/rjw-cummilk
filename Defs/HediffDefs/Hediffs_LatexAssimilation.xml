@@ -694,6 +694,9 @@
 				<painOffset>0</painOffset>
 				<foodPoisoningChanceFactor>0.05</foodPoisoningChanceFactor>
 				<hungerRateFactor>0.90</hungerRateFactor>
+				<makeImmuneTo>
+					<li>FoodPoisoning</li>
+				</makeImmuneTo>
 				<capMods>
 					<li>
 						<capacity>Eating</capacity>
@@ -708,6 +711,9 @@
 				<painOffset>0</painOffset>
 				<foodPoisoningChanceFactor>0.05</foodPoisoningChanceFactor>
 				<hungerRateFactor>0.90</hungerRateFactor>
+				<makeImmuneTo>
+					<li>FoodPoisoning</li>
+				</makeImmuneTo>
 				<capMods>
 					<li>
 						<capacity>Eating</capacity>
@@ -778,6 +784,9 @@
 				<label>fully assimilated</label>
 				<minSeverity>0.80</minSeverity>
 				<painOffset>0</painOffset>
+				<makeImmuneTo>
+					<li>Asthma</li>
+				</makeImmuneTo>
 				<capMods>
 					<li>
 						<capacity>Breathing</capacity>
@@ -794,6 +803,9 @@
 				<minSeverity>0.999</minSeverity>
 				<becomeVisible>false</becomeVisible>
 				<painOffset>0</painOffset>
+				<makeImmuneTo>
+					<li>Asthma</li>
+				</makeImmuneTo>
 				<capMods>
 					<li>
 						<capacity>Breathing</capacity>
@@ -1049,6 +1061,10 @@
 				<minSeverity>0.80</minSeverity>
 				<painOffset>0</painOffset>
 				<totalBleedFactor>0.70</totalBleedFactor>
+				<makeImmuneTo>
+					<li>HeartAttack</li>
+					<li>ArteryBlockage</li>
+				</makeImmuneTo>
 				<capMods>
 					<li>
 						<capacity>BloodPumping</capacity>
@@ -1062,6 +1078,10 @@
 				<becomeVisible>false</becomeVisible>
 				<painOffset>0</painOffset>
 				<totalBleedFactor>0.70</totalBleedFactor>
+				<makeImmuneTo>
+					<li>HeartAttack</li>
+					<li>ArteryBlockage</li>
+				</makeImmuneTo>
 				<capMods>
 					<li>
 						<capacity>BloodPumping</capacity>

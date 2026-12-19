@@ -65,9 +65,6 @@ public class Building_FluidFeedMachine : Building
         ContentFinder<Texture2D>.Get("Things/Building/FluidFeedMachine/SpermFeedMachine_Flow_7", false),
     };
 
-    static readonly Dictionary<Texture2D, Material> LayerMats = new();
-    static MaterialPropertyBlock _mpb;
-
     CompPowerTrader powerComp;
     CompBreakdownable breakdownComp;
 
@@ -186,15 +183,7 @@ public class Building_FluidFeedMachine : Building
         }
 
         storedNutrition = Mathf.Min(maxNutrition, storedNutrition + take * unitNut);
-        if (take < thing.stackCount)
-        {
-            thing.SplitOff(take).Destroy(DestroyMode.Vanish);
-        }
-        else
-        {
-            thing.holdingOwner?.Remove(thing);
-            thing.Destroy(DestroyMode.Vanish);
-        }
+        LatexCommonUtil.ConsumeThingStack(thing, take);
         return take;
     }
 
@@ -221,14 +210,15 @@ public class Building_FluidFeedMachine : Building
         float gap = food.MaxLevel - food.CurLevel;
         if (gap <= 0.0001f) return 0f;
 
-        float given = Mathf.Min(nutritionWant, Mathf.Min(storedNutrition, gap));
+        float stomachMult = LatexAssimilationSystem.GetFluidNutritionBonusMultiplier(eater);
+        float given = Mathf.Min(nutritionWant, Mathf.Min(storedNutrition, gap / stomachMult));
         if (given <= 0f) return 0f;
 
         FluidFeedEntry entry = GetEntryFor(currentFluidDef);
         float unitNut = UnitNutrition(currentFluidDef, entry);
         float units = given / Math.Max(0.0001f, unitNut);
 
-        food.CurLevel = Mathf.Min(food.MaxLevel, food.CurLevel + given);
+        food.CurLevel = Mathf.Min(food.MaxLevel, food.CurLevel + given * stomachMult);
         storedNutrition = Mathf.Max(0f, storedNutrition - given);
         lastFeedVisualTick = Find.TickManager?.TicksGame ?? 0;
 
@@ -316,22 +306,14 @@ public class Building_FluidFeedMachine : Building
             FluidFeedEntry entry = GetEntryFor(currentFluidDef);
             float unitNut = UnitNutrition(currentFluidDef, entry);
             int totalUnits = Mathf.FloorToInt(storedNutrition / Math.Max(0.0001f, unitNut) + 0.0001f);
-            int limit = Math.Max(1, currentFluidDef.stackLimit);
-            while (totalUnits > 0)
-            {
-                int count = Math.Min(totalUnits, limit);
-                totalUnits -= count;
-                Thing stack = ThingMaker.MakeThing(currentFluidDef);
-                stack.stackCount = count;
-                CompShowProducer show = stack.TryGetComp<CompShowProducer>();
-                if (show != null)
-                {
-                    show.producer = currentProducer;
-                    show.producerKind = currentProducerKind ?? currentProducer?.kindDef;
-                    show.milkQuality = -1f;
-                }
-                GenPlace.TryPlaceThing(stack, InteractionCell.IsValid ? InteractionCell : Position, Map, ThingPlaceMode.Near);
-            }
+            LatexCommonUtil.SpawnStampedStacks(
+                currentFluidDef,
+                totalUnits,
+                InteractionCell.IsValid ? InteractionCell : Position,
+                Map,
+                currentProducer,
+                currentProducerKind,
+                LivingLatexLineage.None);
         }
         ResetPool();
     }
@@ -395,19 +377,7 @@ public class Building_FluidFeedMachine : Building
     }
 
     static void DrawLayer(Texture2D tex, Vector3 pos, float y, Color color)
-    {
-        if (tex == null) return;
-        pos.y = y;
-        if (!LayerMats.TryGetValue(tex, out Material mat))
-        {
-            mat = MaterialPool.MatFrom(tex, ShaderDatabase.Transparent, Color.white);
-            LayerMats[tex] = mat;
-        }
-        _mpb ??= new MaterialPropertyBlock();
-        _mpb.SetColor(ShaderPropertyIDs.Color, color);
-        Matrix4x4 matrix = Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(MachineDrawSize.x, 1f, MachineDrawSize.y));
-        Graphics.DrawMesh(MeshPool.plane10, matrix, mat, 0, null, 0, _mpb);
-    }
+        => LatexCommonUtil.DrawLayer(tex, pos, y, MachineDrawSize, color);
 
     public override string GetInspectString()
     {
@@ -472,13 +442,12 @@ public class Building_FluidFeedMachine : Building
     public static Building_FluidFeedMachine FindBestMachineForPawn(Pawn pawn, bool forced)
     {
         Map map = pawn?.MapHeld;
-        if (map?.listerBuildings == null) return null;
+        if (map?.listerBuildings == null || MilkCumDefOf.MilkCum_FluidFeedMachine == null) return null;
         Building_FluidFeedMachine best = null;
         float bestDist = float.MaxValue;
-        List<Building> buildings = map.listerBuildings.allBuildingsColonist;
-        for (int i = 0; i < buildings.Count; i++)
+        foreach (Building b in map.listerBuildings.AllBuildingsColonistOfDef(MilkCumDefOf.MilkCum_FluidFeedMachine))
         {
-            if (buildings[i] is not Building_FluidFeedMachine machine || machine.Destroyed || !machine.Spawned) continue;
+            if (b is not Building_FluidFeedMachine machine || machine.Destroyed || !machine.Spawned) continue;
             if (!machine.HasUsableFluidFor(pawn, forced)) continue;
             if (map.reservationManager.IsReserved(machine)) continue;
             if (!pawn.CanReach(machine.InteractionCell, Verse.AI.PathEndMode.OnCell, Danger.Some)) continue;

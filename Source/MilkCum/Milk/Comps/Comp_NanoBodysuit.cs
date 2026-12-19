@@ -293,12 +293,7 @@ public class Comp_NanoBodysuit : ThingComp
     }
 
     static void SetHediff(Pawn pawn, HediffDef def, bool on)
-    {
-        if (def == null) return;
-        Hediff existing = pawn.health.hediffSet.GetFirstHediffOfDef(def);
-        if (on && existing == null) pawn.health.AddHediff(def);
-        else if (!on && existing != null) pawn.health.RemoveHediff(existing);
-    }
+        => LatexCommonUtil.SetHediff(pawn, def, on);
 
     static void Dirty(Pawn pawn)
     {

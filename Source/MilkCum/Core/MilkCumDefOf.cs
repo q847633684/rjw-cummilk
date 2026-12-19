@@ -23,7 +23,6 @@ public static class MilkCumDefOf
     public static RecipeDef MilkCum_SynthesizeLivingLatex_Cum;
     [MayRequire("rim.job.world")]
     public static RecipeDef MilkCum_SynthesizeLivingLatex_GirlCum;
-    public static ThoughtDef MilkCum_LivingLatexStateThought;
     public static JobDef MilkCum_FieldRepairLivingLatex;
     public static ThingDef MilkCum_LivingLatexTube;
     public static ThingDef MilkCum_FluidFeedMachine;
@@ -60,16 +59,6 @@ public static class MilkCumDefOf
     public static HediffDef MilkCum_LatexInfusion_HumanMilk;
     public static HediffDef MilkCum_LatexInfusion_Cum;
     public static HediffDef MilkCum_LatexInfusion_GirlCum;
-    public static ThoughtDef MilkCum_LatexLayerRejection_Layer1;
-    public static ThoughtDef MilkCum_LatexLayerRejection_Layer2;
-    public static ThoughtDef MilkCum_LatexLayerRejection_Layer3;
-    public static ThoughtDef MilkCum_LatexLayerRejection_Layer4;
-    public static ThoughtDef MilkCum_LatexLayerRejection_Layer5;
-    public static ThoughtDef MilkCum_LatexResonance_Mild;
-    public static ThoughtDef MilkCum_LatexResonance_Strong;
-    public static RecipeDef MilkCum_CleanseLatexAssimilation;
-    public static ThingDef MilkCum_LatexBedSingle;
-    public static ThingDef MilkCum_LatexBedDouble;
     public static ThingDef MilkCum_LatexRecreationPod;
     public static ThingDef MilkCum_LatexPool;
     public static ThingDef MilkCum_LatexHotTub;
@@ -87,9 +76,6 @@ public static class MilkCumDefOf
     public static HediffDef MilkCum_LatexRecPodResonance;
     public static HediffDef MilkCum_LatexGlossCoating;
     public static HediffDef MilkCum_LatexDisplayStasis;
-    public static ThoughtDef MilkCum_LatexBedPreference;
-    public static ThoughtDef MilkCum_LatexRecPodSootheThought;
-    public static ThoughtDef MilkCum_LatexRecPodResonanceThought;
     public static ThoughtDef MilkCum_FluidFeedVoluntary;
     public static ThoughtDef MilkCum_FluidFeedForced;
     [MayRequire("rim.job.world")]
@@ -147,18 +133,11 @@ public static class MilkCumDefOf
     public static RecipeDef MilkCum_PackFrozenBreastMilk;
     public static RecipeDef MilkCum_ThawFrozenBreastMilk;
     [MayRequire("rim.job.world")]
-    public static RecipeDef MilkCum_ImplantHolokeyInBrain;
-    [MayRequire("rim.job.world")]
-    public static RecipeDef MilkCum_ReviveNeuralRejection;
-    [MayRequire("rim.job.world")]
-    public static RecipeDef MilkCum_ForceRemoveLockedApparel;
-    [MayRequire("rim.job.world")]
     public static JobDef MilkCum_CoopNeuralUnbind;
     [MayRequire("rim.job.world")]
     public static JobDef MilkCum_WaitCoopUnbind;
     public static ResearchProjectDef MilkCum_Research_BasicMilking;
     public static ResearchProjectDef MilkCum_Research_MilkPipelines;
-    public static ResearchProjectDef MilkCum_Research_NanoBodysuit;
     public static WorkGiverDef MilkCum_MilkEntity;
     public static PawnTableDef Milk_PawnTable;
     public static PawnColumnDef Milk_MilkType;

@@ -250,7 +250,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         if (wearer == null || wearer.Dead || wearer.Downed || !wearer.Spawned) return;
 
         SyncWearer(wearer);
-        float capacity = SampleFluid(wearer, out SexFluidDef fluid);
+        float capacity = SampleFluid(wearer, out SexFluidDef fluid) * LatexAssimilationSystem.GetGenitalYieldMultiplier(wearer);
         RechargeReservoir(capacity);
 
         if (!autoPump)
@@ -357,7 +357,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         if (parent is Apparel ap && ap.Wearer != null)
         {
             SyncWearer(ap.Wearer);
-            float capacity = SampleFluid(ap.Wearer, out SexFluidDef f);
+            float capacity = SampleFluid(ap.Wearer, out SexFluidDef f) * LatexAssimilationSystem.GetGenitalYieldMultiplier(ap.Wearer);
             float max = Mathf.Max(0f, capacity * Mathf.Max(0.1f, BaseProps.reservoirMultiplier));
             float cur = reservoir < 0f ? max : Mathf.Min(reservoir, max);
             if (max > 0f)

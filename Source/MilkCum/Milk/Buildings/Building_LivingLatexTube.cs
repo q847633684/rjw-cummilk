@@ -23,7 +23,7 @@ public enum TubeMode : byte
 /// and clean static hooks for Phase 4 organ assimilation Hediffs.
 /// </summary>
 [StaticConstructorOnStartup]
-public class Building_LivingLatexTube : Building, IThingHolder
+public class Building_LivingLatexTube : Building_LatexOccupantPod
 {
     public const float MaxCapacity = 34.0f;
     public const float HpPerFluidUnit = 160f;
@@ -50,9 +50,6 @@ public class Building_LivingLatexTube : Building, IThingHolder
     static readonly Texture2D TexFluid75 = ContentFinder<Texture2D>.Get("Things/Building/LivingLatexTube/SpermTube_Fluid_75", false);
     static readonly Texture2D TexFluidFull = ContentFinder<Texture2D>.Get("Things/Building/LivingLatexTube/SpermTube_Fluid_Full", false);
 
-    static readonly Dictionary<Texture2D, Material> LayerMats = new();
-    static MaterialPropertyBlock _mpb;
-
     /// <summary>Assimilation 2.5 hook: (occupant, storedProducer, storedLineage, dtDays, consumeFluid).</summary>
     public static Action<Pawn, Pawn, LivingLatexLineage, float, Func<float, bool>> OnAssimilationTick;
     /// <summary>Assimilation 2.5 hook: (occupant, storedProducer, storedLineage, dtDays, consumeFluid).</summary>
@@ -63,10 +60,6 @@ public class Building_LivingLatexTube : Building, IThingHolder
     public static Func<Pawn, bool> IsFullyAssimilated;
     /// <summary>Phase 4 hook: returns occupant's current assimilation producer for strict mismatch rejection.</summary>
     public static Func<Pawn, Pawn> GetAssimilationProducer;
-
-    ThingOwner<Thing> innerContainer;
-    CompPowerTrader powerComp;
-    CompBreakdownable breakdownComp;
 
     public float storedAmount;
     public Pawn storedProducer;
@@ -82,14 +75,6 @@ public class Building_LivingLatexTube : Building, IThingHolder
     float stasisMoodSnapshot = -1f;
     int lastRejectionTick = -99999;
 
-    public Building_LivingLatexTube()
-    {
-        innerContainer = new ThingOwner<Thing>(this, oneStackOnly: false, LookMode.Deep);
-    }
-
-    public Pawn Occupant => innerContainer != null && innerContainer.Count > 0 ? innerContainer[0] as Pawn : null;
-    public bool HasOccupant => Occupant != null;
-    public bool IsPowered => (powerComp == null || powerComp.PowerOn) && (breakdownComp == null || !breakdownComp.BrokenDown);
     public float FillRatio => Mathf.Clamp01(storedAmount / MaxCapacity);
     public float SpaceRemaining => Mathf.Max(0f, MaxCapacity - storedAmount);
     public int SpaceRemainingInt
@@ -111,24 +96,9 @@ public class Building_LivingLatexTube : Building, IThingHolder
         return Math.Max(0, Mathf.FloorToInt((MaxCapacity - storedAmount + 0.001f) / perUnit));
     }
 
-    public override void SpawnSetup(Map map, bool respawningAfterLoad)
-    {
-        base.SpawnSetup(map, respawningAfterLoad);
-        powerComp = GetComp<CompPowerTrader>();
-        breakdownComp = GetComp<CompBreakdownable>();
-    }
-
-    public ThingOwner GetDirectlyHeldThings() => innerContainer;
-
-    public void GetChildHolders(List<IThingHolder> outChildren)
-    {
-        ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, GetDirectlyHeldThings());
-    }
-
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_Deep.Look(ref innerContainer, "innerContainer", this);
         Scribe_Values.Look(ref storedAmount, "storedAmount", 0f);
         Scribe_References.Look(ref storedProducer, "storedProducer", saveDestroyedThings: true);
         Scribe_Defs.Look(ref storedProducerKind, "storedProducerKind");
@@ -141,8 +111,6 @@ public class Building_LivingLatexTube : Building, IThingHolder
         Scribe_References.Look(ref lastSoakProducer, "lastSoakProducer", saveDestroyedThings: true);
         Scribe_Values.Look(ref stasisMoodSnapshot, "stasisMoodSnapshot", -1f);
         Scribe_Values.Look(ref lastRejectionTick, "lastRejectionTick", -99999);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit)
-            innerContainer ??= new ThingOwner<Thing>(this, oneStackOnly: false, LookMode.Deep);
     }
 
     public bool AcceptsFluidThing(Thing thing)
@@ -180,23 +148,8 @@ public class Building_LivingLatexTube : Building, IThingHolder
         }
 
         storedAmount = Mathf.Min(MaxCapacity, storedAmount + essenceAdded);
-        if (take < thing.stackCount)
-        {
-            thing.SplitOff(take).Destroy(DestroyMode.Vanish);
-        }
-        else
-        {
-            thing.holdingOwner?.Remove(thing);
-            thing.Destroy(DestroyMode.Vanish);
-        }
+        LatexCommonUtil.ConsumeThingStack(thing, take);
         return take;
-    }
-
-    public bool MatchesProducer(Pawn producer)
-    {
-        if (storedAmount <= 0.01f) return true;
-        if (storedProducer == null || producer == null) return true;
-        return storedProducer == producer;
     }
 
     public bool MatchesPawnSuits(Pawn pawn, out Pawn mismatchedSuitProducer)
@@ -205,21 +158,8 @@ public class Building_LivingLatexTube : Building, IThingHolder
         if (pawn == null) return false;
         if (storedAmount <= 0.01f || storedProducer == null) return true;
 
-        List<Apparel> worn = pawn.apparel?.WornApparel;
-        if (worn != null)
-        {
-            for (int i = 0; i < worn.Count; i++)
-            {
-                Apparel ap = worn[i];
-                if (ap?.TryGetComp<Comp_LivingLatexSuit>() == null) continue;
-                Pawn suitProd = ap.TryGetComp<CompShowProducer>()?.producer;
-                if (suitProd != null && suitProd != storedProducer)
-                {
-                    mismatchedSuitProducer = suitProd;
-                    return false;
-                }
-            }
-        }
+        if (LatexCommonUtil.TryFindMismatchedActiveSuitProducer(pawn, storedProducer, out mismatchedSuitProducer))
+            return false;
 
         Pawn assimProd = GetAssimilationProducer?.Invoke(pawn);
         if (assimProd != null && assimProd != storedProducer)
@@ -230,23 +170,8 @@ public class Building_LivingLatexTube : Building, IThingHolder
         return true;
     }
 
-    public bool TryAcceptPawn(Pawn pawn)
+    protected override void OnPawnAccepted(Pawn pawn)
     {
-        if (pawn == null || pawn.Destroyed || pawn.Dead) return false;
-        if (HasOccupant) return false;
-
-        if (pawn.Spawned)
-            pawn.DeSpawn(DestroyMode.WillReplace);
-        pawn.holdingOwner?.Remove(pawn);
-
-        bool added = innerContainer.TryAdd(pawn, canMergeWithExistingStacks: false);
-        if (!added)
-        {
-            if (Map != null)
-                GenSpawn.Spawn(pawn, InteractionCell.IsValid ? InteractionCell : Position, Map);
-            return false;
-        }
-
         cycleSoakDays = 0f;
         lastSoakLineage = LivingLatexLineage.None;
         lastSoakProducer = null;
@@ -256,8 +181,6 @@ public class Building_LivingLatexTube : Building, IThingHolder
             ApplyStasisHediff(pawn);
         else
             RemoveStasisHediff(pawn);
-
-        return true;
     }
 
     public void EjectContents(bool interrupted = false)
@@ -278,11 +201,7 @@ public class Building_LivingLatexTube : Building, IThingHolder
         lastSoakProducer = null;
         stasisMoodSnapshot = -1f;
 
-        if (innerContainer != null && innerContainer.Count > 0 && Map != null)
-        {
-            IntVec3 dropCell = def.hasInteractionCell && InteractionCell.Walkable(Map) ? InteractionCell : Position;
-            innerContainer.TryDropAll(dropCell, Map, ThingPlaceMode.Near);
-        }
+        DropInnerContents();
 
         if (occ != null && soakLineage is LivingLatexLineage.Cum or LivingLatexLineage.GirlCum && soakDays >= BukkakeMinSoakDays)
         {
@@ -301,7 +220,7 @@ public class Building_LivingLatexTube : Building, IThingHolder
         int units = Mathf.FloorToInt((storedAmount + 0.001f) / perUnit);
         if (units > 0 && Map != null && MilkCumDefOf.MilkCum_LivingLatex != null)
         {
-            SpawnStampedLatexStacks(units, Position, Map, storedProducer, storedProducerKind, storedLineage);
+            LatexCommonUtil.SpawnStampedStacks(MilkCumDefOf.MilkCum_LivingLatex, units, Position, Map, storedProducer, storedProducerKind, storedLineage);
         }
         ResetFluidPool();
     }
@@ -322,38 +241,6 @@ public class Building_LivingLatexTube : Building, IThingHolder
         if (storedAmount <= 0.01f)
             ResetFluidPool();
         return true;
-    }
-
-    static void SpawnStampedLatexStacks(int totalUnits, IntVec3 pos, Map map, Pawn producer, PawnKindDef kind, LivingLatexLineage lineage)
-    {
-        ThingDef def = MilkCumDefOf.MilkCum_LivingLatex;
-        if (def == null || map == null || totalUnits <= 0) return;
-
-        int remaining = totalUnits;
-        int limit = Math.Max(1, def.stackLimit);
-        while (remaining > 0)
-        {
-            int count = Math.Min(remaining, limit);
-            remaining -= count;
-            Thing stack = ThingMaker.MakeThing(def);
-            stack.stackCount = count;
-
-            CompShowProducer show = stack.TryGetComp<CompShowProducer>();
-            if (show != null)
-            {
-                show.producer = producer;
-                show.producerKind = kind ?? producer?.kindDef;
-                show.milkQuality = -1f;
-                show.isColostrum = false;
-                show.flavorOrigin = MilkFlavorOrigin.None;
-                show.mixedProducer = false;
-            }
-            Comp_LivingLatexFluid fluid = stack.TryGetComp<Comp_LivingLatexFluid>();
-            if (fluid != null)
-                fluid.lineage = lineage;
-
-            GenPlace.TryPlaceThing(stack, pos, map, ThingPlaceMode.Near);
-        }
     }
 
     protected override void Tick()
@@ -571,19 +458,13 @@ public class Building_LivingLatexTube : Building, IThingHolder
 
     void ApplyStasisHediff(Pawn pawn)
     {
-        if (pawn?.health == null || MilkCumDefOf.MilkCum_TubeStasis == null) return;
-        if (pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_TubeStasis) == null)
-            pawn.health.AddHediff(MilkCumDefOf.MilkCum_TubeStasis);
-        if (pawn.needs?.mood != null)
+        LatexCommonUtil.SetHediff(pawn, MilkCumDefOf.MilkCum_TubeStasis, true);
+        if (pawn?.needs?.mood != null)
             stasisMoodSnapshot = pawn.needs.mood.CurLevel;
     }
 
     void EnsureStasisHediff(Pawn pawn)
-    {
-        if (pawn?.health == null || MilkCumDefOf.MilkCum_TubeStasis == null) return;
-        if (pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_TubeStasis) == null)
-            pawn.health.AddHediff(MilkCumDefOf.MilkCum_TubeStasis);
-    }
+        => LatexCommonUtil.SetHediff(pawn, MilkCumDefOf.MilkCum_TubeStasis, true);
 
     void MaintainStasisMood(Pawn pawn)
     {
@@ -596,12 +477,7 @@ public class Building_LivingLatexTube : Building, IThingHolder
     }
 
     static void RemoveStasisHediff(Pawn pawn)
-    {
-        if (pawn?.health?.hediffSet == null || MilkCumDefOf.MilkCum_TubeStasis == null) return;
-        Hediff h = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_TubeStasis);
-        if (h != null)
-            pawn.health.RemoveHediff(h);
-    }
+        => LatexCommonUtil.SetHediff(pawn, MilkCumDefOf.MilkCum_TubeStasis, false);
 
     static void ApplyResidueHediff(Pawn pawn)
     {
@@ -669,7 +545,7 @@ public class Building_LivingLatexTube : Building, IThingHolder
             float perUnit = Comp_LivingLatexFluid.EssencePerUnit(savedLineage);
             int refund = Mathf.RoundToInt((savedAmount * 0.5f) / perUnit);
             if (refund > 0)
-                SpawnStampedLatexStacks(refund, pos, map, savedProducer, savedKind, savedLineage);
+                LatexCommonUtil.SpawnStampedStacks(MilkCumDefOf.MilkCum_LivingLatex, refund, pos, map, savedProducer, savedKind, savedLineage);
         }
 
         ResetFluidPool();
@@ -735,19 +611,7 @@ public class Building_LivingLatexTube : Building, IThingHolder
     }
 
     static void DrawLayer(Texture2D tex, Vector3 pos, float y, Color color)
-    {
-        if (tex == null) return;
-        pos.y = y;
-        if (!LayerMats.TryGetValue(tex, out Material mat))
-        {
-            mat = MaterialPool.MatFrom(tex, ShaderDatabase.Transparent, Color.white);
-            LayerMats[tex] = mat;
-        }
-        _mpb ??= new MaterialPropertyBlock();
-        _mpb.SetColor(ShaderPropertyIDs.Color, color);
-        Matrix4x4 matrix = Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(PodDrawSize.x, 1f, PodDrawSize.y));
-        Graphics.DrawMesh(MeshPool.plane10, matrix, mat, 0, null, 0, _mpb);
-    }
+        => LatexCommonUtil.DrawLayer(tex, pos, y, PodDrawSize, color);
 
     public override string GetInspectString()
     {
@@ -840,28 +704,14 @@ public class Building_LivingLatexTube : Building, IThingHolder
 
     void OpenPreferredProducerMenu()
     {
-        var opts = new List<FloatMenuOption>
-        {
-            new FloatMenuOption("MilkCum.LivingLatexTube.ProducerAuto".Translate(), () => targetProducer = null)
-        };
-
-        if (Map?.mapPawns != null)
-        {
-            var seen = new HashSet<Pawn>();
-            foreach (Pawn p in Map.mapPawns.FreeColonistsAndPrisonersSpawned)
-            {
-                if (p == null || !seen.Add(p)) continue;
-                Pawn captured = p;
-                bool conflicts = storedAmount > 0.01f && storedProducer != null && storedProducer != captured;
-                opts.Add(new FloatMenuOption(
-                    conflicts
-                        ? "MilkCum.LivingLatexTube.ProducerConflict".Translate(captured.LabelShort)
-                        : captured.LabelShort,
-                    conflicts ? null : () => targetProducer = captured));
-            }
-        }
-
-        Find.WindowStack.Add(new FloatMenu(opts));
+        LatexCommonUtil.OpenColonistProducerMenu(
+            Map,
+            "MilkCum.LivingLatexTube.ProducerAuto".Translate(),
+            p => targetProducer = p,
+            includePrisoners: true,
+            conflictLabel: p => storedAmount > 0.01f && storedProducer != null && storedProducer != p
+                ? "MilkCum.LivingLatexTube.ProducerConflict".Translate(p.LabelShort).ToString()
+                : null);
     }
 
     public static Building_LivingLatexTube FindBestTubeForPawn(Pawn pawn, bool requireMatchAndFluid = true)
@@ -871,10 +721,9 @@ public class Building_LivingLatexTube : Building, IThingHolder
 
         Building_LivingLatexTube best = null;
         float bestDist = float.MaxValue;
-        List<Building> buildings = map.listerBuildings.allBuildingsColonist;
-        for (int i = 0; i < buildings.Count; i++)
+        foreach (Building b in map.listerBuildings.AllBuildingsColonistOfDef(MilkCumDefOf.MilkCum_LivingLatexTube))
         {
-            if (buildings[i] is not Building_LivingLatexTube tube || tube.Destroyed || !tube.Spawned) continue;
+            if (b is not Building_LivingLatexTube tube || tube.Destroyed || !tube.Spawned) continue;
             if (!tube.IsPowered || tube.HasOccupant) continue;
             if (requireMatchAndFluid)
             {

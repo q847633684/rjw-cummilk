@@ -74,8 +74,6 @@ public static class NanoBodysuitUtility
         return null;
     }
 
-    public static Apparel GetWornSuit(Pawn pawn) => GetWornComp(pawn)?.parent as Apparel;
-
     public static bool IsWrapped(Pawn pawn)
     {
         Comp_NanoBodysuit comp = GetWornComp(pawn);
@@ -330,14 +328,6 @@ public static class NanoBodysuitUtility
             sev += list[i].Severity;
         sev /= list.Count;
         return Mathf.Clamp(Mathf.RoundToInt(sev * 6f), 0, 6);
-    }
-
-    public static bool IsNeedJob(Pawn pawn, bool mouth, bool body)
-    {
-        if (pawn == null) return false;
-        if (mouth && IsMouthNeedActive(pawn)) return true;
-        if (body && IsBodyNeedActive(pawn)) return true;
-        return false;
     }
 
     public static bool IsBodyNeedActive(Pawn pawn)

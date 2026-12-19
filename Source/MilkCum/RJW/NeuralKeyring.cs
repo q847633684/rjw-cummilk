@@ -99,12 +99,6 @@ public class HediffComp_NeuralKeyring : HediffComp
 
     public bool TryRemoveKey(string key) => TryTakeKey(key, out _);
 
-    public void ClearKeys()
-    {
-        keys.Clear();
-        RemoveHediffIfEmpty();
-    }
-
     void RemoveHediffIfEmpty()
     {
         if (keys.Count > 0) return;
@@ -207,8 +201,6 @@ public static class NeuralKeyringUtility
         if (part == null) return null;
         return (pawn.health.AddHediff(def, part) as HediffWithComps)?.TryGetComp<HediffComp_NeuralKeyring>();
     }
-
-    public static bool HasKeyring(Pawn pawn) => GetKeyring(pawn) != null;
 
     public static bool HasKey(Pawn pawn, string key) => GetKeyring(pawn)?.HasKey(key) == true;
 

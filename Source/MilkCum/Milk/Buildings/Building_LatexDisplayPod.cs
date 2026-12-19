@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Text;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Helpers;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -15,82 +16,36 @@ namespace MilkCum.Milk.Buildings;
 /// holding a brain neural key remotely deploy a 100%-assimilated occupant into combat.
 /// </summary>
 [StaticConstructorOnStartup]
-public class Building_LatexDisplayPod : Building, IThingHolder
+public class Building_LatexDisplayPod : Building_LatexOccupantPod
 {
     static readonly Texture2D TexBase = ContentFinder<Texture2D>.Get("Things/Building/LatexDisplayPod/DisplayPod_Base", false);
     static readonly Texture2D TexFront = ContentFinder<Texture2D>.Get("Things/Building/LatexDisplayPod/DisplayPod_FrontOverlay", false);
     static readonly Texture2D TexActive = ContentFinder<Texture2D>.Get("Things/Building/LatexDisplayPod/DisplayPod_ActiveOverlay", false);
     static readonly Texture2D TexResting = ContentFinder<Texture2D>.Get("Things/Building/LatexDisplayPod/DisplayPod_RestingOverlay", false);
     static readonly Texture2D TexUnpowered = ContentFinder<Texture2D>.Get("Things/Building/LatexDisplayPod/DisplayPod_UnpoweredOverlay", false);
-    static readonly Dictionary<Texture2D, Material> LayerMats = new();
 
-    ThingOwner<Thing> innerContainer;
-    CompPowerTrader powerComp;
-    CompBreakdownable breakdownComp;
     float moodSnapshot = -1f;
-
-    public Building_LatexDisplayPod()
-    {
-        innerContainer = new ThingOwner<Thing>(this, oneStackOnly: false, LookMode.Deep);
-    }
-
-    public Pawn Occupant => innerContainer != null && innerContainer.Count > 0 ? innerContainer[0] as Pawn : null;
-    public bool HasOccupant => Occupant != null;
-    public bool IsPowered => (powerComp == null || powerComp.PowerOn) && (breakdownComp == null || !breakdownComp.BrokenDown);
-
-    public override void SpawnSetup(Map map, bool respawningAfterLoad)
-    {
-        base.SpawnSetup(map, respawningAfterLoad);
-        powerComp = GetComp<CompPowerTrader>();
-        breakdownComp = GetComp<CompBreakdownable>();
-    }
-
-    public ThingOwner GetDirectlyHeldThings() => innerContainer;
-
-    public void GetChildHolders(List<IThingHolder> outChildren)
-    {
-        ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, GetDirectlyHeldThings());
-    }
 
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_Deep.Look(ref innerContainer, "innerContainer", this);
         Scribe_Values.Look(ref moodSnapshot, "moodSnapshot", -1f);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit)
-            innerContainer ??= new ThingOwner<Thing>(this, oneStackOnly: false, LookMode.Deep);
     }
 
-    public bool TryAcceptPawn(Pawn pawn)
+    protected override void OnPawnAccepted(Pawn pawn)
     {
-        if (pawn == null || pawn.Destroyed || pawn.Dead || HasOccupant) return false;
         moodSnapshot = pawn.needs?.mood?.CurLevel ?? -1f;
-        if (pawn.Spawned)
-            pawn.DeSpawn(DestroyMode.WillReplace);
-        pawn.holdingOwner?.Remove(pawn);
-        if (!innerContainer.TryAdd(pawn, canMergeWithExistingStacks: false))
-        {
-            if (Map != null)
-                GenSpawn.Spawn(pawn, InteractionCell.IsValid ? InteractionCell : Position, Map);
-            return false;
-        }
-        ApplyStasis(pawn);
+        LatexCommonUtil.SetHediff(pawn, MilkCumDefOf.MilkCum_LatexDisplayStasis, true);
         Map?.mapDrawer?.MapMeshDirty(Position, MapMeshFlagDefOf.Things);
-        return true;
     }
 
     public void EjectContents()
     {
         Pawn occ = Occupant;
         if (occ != null)
-            RemoveStasis(occ);
+            LatexCommonUtil.SetHediff(occ, MilkCumDefOf.MilkCum_LatexDisplayStasis, false);
         moodSnapshot = -1f;
-
-        if (innerContainer != null && innerContainer.Count > 0 && Map != null)
-        {
-            IntVec3 dropCell = def.hasInteractionCell && InteractionCell.Walkable(Map) ? InteractionCell : Position;
-            innerContainer.TryDropAll(dropCell, Map, ThingPlaceMode.Near);
-        }
+        DropInnerContents();
     }
 
     public override void Destroy(DestroyMode mode = DestroyMode.Vanish)
@@ -150,7 +105,7 @@ public class Building_LatexDisplayPod : Building, IThingHolder
             return;
         }
 
-        ApplyStasis(occ);
+        LatexCommonUtil.SetHediff(occ, MilkCumDefOf.MilkCum_LatexDisplayStasis, true);
 
         // Freeze mood snapshot
         if (occ.needs?.mood != null)
@@ -178,26 +133,11 @@ public class Building_LatexDisplayPod : Building, IThingHolder
         }
     }
 
-    void ApplyStasis(Pawn pawn)
-    {
-        if (pawn?.health == null || MilkCumDefOf.MilkCum_LatexDisplayStasis == null) return;
-        if (pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_LatexDisplayStasis) == null)
-            pawn.health.AddHediff(MilkCumDefOf.MilkCum_LatexDisplayStasis);
-    }
-
-    void RemoveStasis(Pawn pawn)
-    {
-        if (pawn?.health?.hediffSet == null || MilkCumDefOf.MilkCum_LatexDisplayStasis == null) return;
-        Hediff h = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_LatexDisplayStasis);
-        if (h != null)
-            pawn.health.RemoveHediff(h);
-    }
-
     protected override void DrawAt(Vector3 drawLoc, bool flip = false)
     {
         Vector2 size = def.graphicData != null ? def.graphicData.drawSize : new Vector2(1.6f, 2.2f);
         if (TexBase != null)
-            DrawLayer(TexBase, drawLoc, AltitudeLayer.Building.AltitudeFor(), size);
+            LatexCommonUtil.DrawLayer(TexBase, drawLoc, AltitudeLayer.Building.AltitudeFor(), size);
 
         Pawn occ = Occupant;
         if (occ != null)
@@ -209,25 +149,10 @@ public class Building_LatexDisplayPod : Building, IThingHolder
 
         Texture2D state = !IsPowered ? TexUnpowered : (HasOccupant ? TexActive : TexResting);
         if (state != null)
-            DrawLayer(state, drawLoc, AltitudeLayer.BuildingOnTop.AltitudeFor(), size);
+            LatexCommonUtil.DrawLayer(state, drawLoc, AltitudeLayer.BuildingOnTop.AltitudeFor(), size);
         if (TexFront != null)
-            DrawLayer(TexFront, drawLoc, AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.02f, size);
+            LatexCommonUtil.DrawLayer(TexFront, drawLoc, AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.02f, size);
     }
-
-    static void DrawLayer(Texture2D tex, Vector3 pos, float y, Vector2 size)
-    {
-        if (!LayerMats.TryGetValue(tex, out Material mat) || mat == null)
-        {
-            mat = MaterialPool.MatFrom(tex, ShaderDatabase.Transparent, Color.white);
-            LayerMats[tex] = mat;
-        }
-        pos.y = y;
-        Matrix4x4 matrix = Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(size.x, 1f, size.y));
-        Graphics.DrawMesh(MeshPool.plane10, matrix, mat, 0);
-    }
-
-    public static Building_LatexDisplayPod TryFindDisplayPodFor(Pawn target)
-        => target?.ParentHolder as Building_LatexDisplayPod;
 
     public static IEnumerable<Building_LatexDisplayPod> AllPodsOnMap(Map map)
     {

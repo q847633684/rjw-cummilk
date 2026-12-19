@@ -90,10 +90,12 @@ public static class LactationPhysiologyHelper
         m *= LactationPhysiologyMath.ParityFlowMult(milk.lactationParity);
         m *= milk.lactationMultiplexYieldMult;
         m *= ApparelFluidHelper.GetLactationStimFlowMult(pawn);
-        m = Mathf.Clamp(m, 0.05f, 1.8f);
-        // 泵开着空吸：在钳制后再乘，结果不超过 2
+        float latexBreastMult = LatexAssimilationSystem.GetBreastYieldMultiplier(pawn);
+        m *= latexBreastMult;
+        m = Mathf.Clamp(m, 0.05f, Mathf.Max(1.8f, 1.8f * latexBreastMult));
+        // 泵开着空吸：在钳制后再乘，结果不超过 2（叠加乳胶同化上限）
         if (milk.PortablePumpStimActive)
-            m = Mathf.Min(2f, m * Comp_PortableBreastPump.EmptySuckFlowMult);
+            m = Mathf.Min(Mathf.Max(2f, 2f * latexBreastMult), m * Comp_PortableBreastPump.EmptySuckFlowMult);
         return m;
     }
 

@@ -247,6 +247,12 @@ public partial class CompMilkCumMilkable : CompMilkable
     {
         if (Pawn?.health?.hediffSet == null || targetPart == null || string.IsNullOrEmpty(sideKey)) return;
         if (MilkCumDefOf.MilkCum_Mastitis == null) return;
+        float latexRiskMult = LatexAssimilationSystem.GetBreastMastitisRiskMultiplier(Pawn);
+        if (latexRiskMult < 0.999f)
+        {
+            if (!Rand.Chance(latexRiskMult)) return;
+            severityGain *= Mathf.Max(0.5f, latexRiskMult);
+        }
         Hediff existing = null;
         var hediffs = Pawn.health.hediffSet.hediffs;
         bool anyMastitis = false;

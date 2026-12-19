@@ -15,7 +15,7 @@ namespace MilkCum.Milk.Buildings;
 /// optionally simulates donor resonance via syncProducer, and gently harvests excess human milk.
 /// </summary>
 [StaticConstructorOnStartup]
-public class Building_LatexRecreationPod : Building, IThingHolder
+public class Building_LatexRecreationPod : Building_LatexOccupantPod
 {
     const float JoyPerHour = 0.40f;
     const float SexPerHour = 0.35f;
@@ -28,27 +28,15 @@ public class Building_LatexRecreationPod : Building, IThingHolder
     static readonly Texture2D TexReady = ContentFinder<Texture2D>.Get("Things/Building/LatexRecreationPod/VacuumCube_Ready", false);
     static readonly Texture2D TexActive = ContentFinder<Texture2D>.Get("Things/Building/LatexRecreationPod/VacuumCube_Active", false);
     static readonly Texture2D TexFront = ContentFinder<Texture2D>.Get("Things/Building/LatexRecreationPod/VacuumCube_FrontOverlay", false);
-    static readonly Dictionary<Texture2D, Material> LayerMats = new();
+    static readonly List<string> ScratchKeys = new();
+    static readonly Dictionary<string, float> ScratchAmounts = new();
 
     static NeedDef _sexNeedDef;
     static bool _sexNeedResolved;
 
-    ThingOwner<Thing> innerContainer;
-    CompPowerTrader powerComp;
-    CompBreakdownable breakdownComp;
-
     public Pawn syncProducer;
     public bool allowHarvestFluids = true;
     float milkBuffer;
-
-    public Building_LatexRecreationPod()
-    {
-        innerContainer = new ThingOwner<Thing>(this, oneStackOnly: false, LookMode.Deep);
-    }
-
-    public Pawn Occupant => innerContainer != null && innerContainer.Count > 0 ? innerContainer[0] as Pawn : null;
-    public bool HasOccupant => Occupant != null;
-    public bool IsPowered => (powerComp == null || powerComp.PowerOn) && (breakdownComp == null || !breakdownComp.BrokenDown);
 
     static NeedDef SexNeedDef
     {
@@ -63,54 +51,22 @@ public class Building_LatexRecreationPod : Building, IThingHolder
         }
     }
 
-    public override void SpawnSetup(Map map, bool respawningAfterLoad)
-    {
-        base.SpawnSetup(map, respawningAfterLoad);
-        powerComp = GetComp<CompPowerTrader>();
-        breakdownComp = GetComp<CompBreakdownable>();
-    }
-
-    public ThingOwner GetDirectlyHeldThings() => innerContainer;
-
-    public void GetChildHolders(List<IThingHolder> outChildren)
-    {
-        ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, GetDirectlyHeldThings());
-    }
-
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_Deep.Look(ref innerContainer, "innerContainer", this);
         Scribe_References.Look(ref syncProducer, "syncProducer", saveDestroyedThings: true);
         Scribe_Values.Look(ref allowHarvestFluids, "allowHarvestFluids", true);
         Scribe_Values.Look(ref milkBuffer, "milkBuffer", 0f);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit)
-            innerContainer ??= new ThingOwner<Thing>(this, oneStackOnly: false, LookMode.Deep);
     }
 
-    public bool TryAcceptPawn(Pawn pawn)
+    protected override void OnPawnAccepted(Pawn pawn)
     {
-        if (pawn == null || pawn.Destroyed || pawn.Dead || HasOccupant) return false;
-        if (pawn.Spawned)
-            pawn.DeSpawn(DestroyMode.WillReplace);
-        pawn.holdingOwner?.Remove(pawn);
-        if (!innerContainer.TryAdd(pawn, canMergeWithExistingStacks: false))
-        {
-            if (Map != null)
-                GenSpawn.Spawn(pawn, InteractionCell.IsValid ? InteractionCell : Position, Map);
-            return false;
-        }
         milkBuffer = 0f;
-        return true;
     }
 
     public void EjectContents()
     {
-        if (innerContainer != null && innerContainer.Count > 0 && Map != null)
-        {
-            IntVec3 dropCell = def.hasInteractionCell && InteractionCell.Walkable(Map) ? InteractionCell : Position;
-            innerContainer.TryDropAll(dropCell, Map, ThingPlaceMode.Near);
-        }
+        DropInnerContents();
         milkBuffer = 0f;
     }
 
@@ -153,14 +109,14 @@ public class Building_LatexRecreationPod : Building, IThingHolder
         }
 
         // Apply soothing buff (eases assimilation rejection pain/mood)
-        ApplyTimedHediff(occ, MilkCumDefOf.MilkCum_LatexRecPodSoothe, SootheDurationTicks);
+        LatexCommonUtil.ApplyTimedHediff(occ, MilkCumDefOf.MilkCum_LatexRecPodSoothe, SootheDurationTicks);
 
         // Simulated donor resonance when syncProducer matches (or is set)
         Pawn assimProd = LatexAssimilationSystem.GetPawnAssimilationProducer(occ);
         if (syncProducer != null && !syncProducer.Dead && !syncProducer.Destroyed
             && (assimProd == null || assimProd == syncProducer))
         {
-            ApplyTimedHediff(occ, MilkCumDefOf.MilkCum_LatexRecPodResonance, SootheDurationTicks);
+            LatexCommonUtil.ApplyTimedHediff(occ, MilkCumDefOf.MilkCum_LatexRecPodResonance, SootheDurationTicks);
         }
 
         // Gentle milk harvesting while relaxing
@@ -178,25 +134,16 @@ public class Building_LatexRecreationPod : Building, IThingHolder
         CompMilkCumMilkable milkComp = occ.CompMilkCumMilkable();
         if (milkComp == null || milkComp.TotalPoolEquivalent() < 0.25f) return;
 
-        var keys = new List<string>();
-        var amounts = new Dictionary<string, float>();
-        float drained = milkComp.DrainDualStore(MilkDrainPerHour * HoursPerPulse, keys, ignoreBreastLock: false, amounts, wantIsNutrition: false);
+        ScratchKeys.Clear();
+        ScratchAmounts.Clear();
+        float drained = milkComp.DrainDualStore(MilkDrainPerHour * HoursPerPulse, ScratchKeys, ignoreBreastLock: false, ScratchAmounts, wantIsNutrition: false);
         if (drained <= 0f) return;
 
         milkBuffer += drained;
         while (milkBuffer >= 1f)
         {
             milkBuffer -= 1f;
-            Thing bottle = ThingMaker.MakeThing(MilkCumDefOf.MilkCum_HumanMilk);
-            bottle.stackCount = 1;
-            CompShowProducer show = bottle.TryGetComp<CompShowProducer>();
-            if (show != null)
-            {
-                show.producer = occ;
-                show.producerKind = occ.kindDef;
-            }
-            IntVec3 dropCell = def.hasInteractionCell && InteractionCell.Walkable(Map) ? InteractionCell : Position;
-            GenPlace.TryPlaceThing(bottle, dropCell, Map, ThingPlaceMode.Near);
+            LatexCommonUtil.SpawnStampedStacks(MilkCumDefOf.MilkCum_HumanMilk, 1, DropCell, Map, occ, occ.kindDef, LivingLatexLineage.None);
         }
     }
 
@@ -205,7 +152,7 @@ public class Building_LatexRecreationPod : Building, IThingHolder
         Vector2 size = def.graphicData != null ? def.graphicData.drawSize : new Vector2(2f, 2f);
         Texture2D bg = !IsPowered ? TexUnpowered : (HasOccupant ? TexActive : TexReady);
         if (bg != null)
-            DrawLayer(bg, drawLoc, AltitudeLayer.Building.AltitudeFor(), size);
+            LatexCommonUtil.DrawLayer(bg, drawLoc, AltitudeLayer.Building.AltitudeFor(), size);
 
         Pawn occ = Occupant;
         if (occ != null)
@@ -216,30 +163,7 @@ public class Building_LatexRecreationPod : Building, IThingHolder
         }
 
         if (TexFront != null)
-            DrawLayer(TexFront, drawLoc, AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.02f, size);
-    }
-
-    static void DrawLayer(Texture2D tex, Vector3 pos, float y, Vector2 size)
-    {
-        if (!LayerMats.TryGetValue(tex, out Material mat) || mat == null)
-        {
-            mat = MaterialPool.MatFrom(tex, ShaderDatabase.Transparent, Color.white);
-            LayerMats[tex] = mat;
-        }
-        pos.y = y;
-        Matrix4x4 matrix = Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(size.x, 1f, size.y));
-        Graphics.DrawMesh(MeshPool.plane10, matrix, mat, 0);
-    }
-
-    static void ApplyTimedHediff(Pawn pawn, HediffDef def, int ticks)
-    {
-        if (pawn?.health == null || def == null) return;
-        Hediff existing = pawn.health.hediffSet.GetFirstHediffOfDef(def);
-        if (existing == null)
-            existing = pawn.health.AddHediff(def);
-        HediffComp_Disappears disp = (existing as HediffWithComps)?.TryGetComp<HediffComp_Disappears>();
-        if (disp != null)
-            disp.ticksToDisappear = ticks;
+            LatexCommonUtil.DrawLayer(TexFront, drawLoc, AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.02f, size);
     }
 
     public override string GetInspectString()
@@ -302,19 +226,9 @@ public class Building_LatexRecreationPod : Building, IThingHolder
 
     void OpenSyncProducerMenu()
     {
-        var opts = new List<FloatMenuOption>
-        {
-            new FloatMenuOption("MilkCum.LatexRecPod.SyncNone".Translate(), () => syncProducer = null),
-        };
-        if (Map?.mapPawns?.FreeColonists != null)
-        {
-            foreach (Pawn p in Map.mapPawns.FreeColonists)
-            {
-                if (p == null || p.Dead) continue;
-                Pawn captured = p;
-                opts.Add(new FloatMenuOption(captured.LabelShort, () => syncProducer = captured));
-            }
-        }
-        Find.WindowStack?.Add(new FloatMenu(opts));
+        LatexCommonUtil.OpenColonistProducerMenu(
+            Map,
+            "MilkCum.LatexRecPod.SyncNone".Translate(),
+            p => syncProducer = p);
     }
 }

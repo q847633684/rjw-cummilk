@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Helpers;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -50,9 +51,6 @@ public class Building_LatexPool : Building
     static readonly Texture2D TexPoolFrameEast = ContentFinder<Texture2D>.Get("Things/Building/LatexPool/Frame_east", false);
     static readonly Texture2D TexHotTubBase = ContentFinder<Texture2D>.Get("Things/Building/LatexPool/LatexHotTub", false);
     static readonly Texture2D TexHotTubLiquid = ContentFinder<Texture2D>.Get("Things/Building/LatexPool/LatexHotTub_Liquid", false);
-
-    static readonly Dictionary<Texture2D, Material> LayerMats = new();
-    static MaterialPropertyBlock _mpb;
 
     DefModExtension_LatexPool PoolExt => def.GetModExtension<DefModExtension_LatexPool>();
 
@@ -145,13 +143,7 @@ public class Building_LatexPool : Building
             storedAmount = Mathf.Min(MaxCapacity, storedAmount + take * perUnit);
         }
 
-        if (take < thing.stackCount)
-            thing.SplitOff(take).Destroy(DestroyMode.Vanish);
-        else
-        {
-            thing.holdingOwner?.Remove(thing);
-            thing.Destroy(DestroyMode.Vanish);
-        }
+        LatexCommonUtil.ConsumeThingStack(thing, take);
         return take;
     }
 
@@ -186,38 +178,16 @@ public class Building_LatexPool : Building
             ThingDef latexDef = DefDatabase<ThingDef>.GetNamedSilentFail("Latex");
             int qty = Mathf.FloorToInt(storedAmount + 0.001f);
             if (latexDef != null && qty > 0)
-                SpawnStacks(latexDef, qty, dropCell, null, null, LivingLatexLineage.None);
+                LatexCommonUtil.SpawnStampedStacks(latexDef, qty, dropCell, Map, null, null, LivingLatexLineage.None);
         }
         else if (MilkCumDefOf.MilkCum_LivingLatex != null)
         {
             float perUnit = Comp_LivingLatexFluid.EssencePerUnit(storedLineage);
             int qty = Mathf.FloorToInt((storedAmount + 0.001f) / perUnit);
             if (qty > 0)
-                SpawnStacks(MilkCumDefOf.MilkCum_LivingLatex, qty, dropCell, storedProducer, storedProducerKind, storedLineage);
+                LatexCommonUtil.SpawnStampedStacks(MilkCumDefOf.MilkCum_LivingLatex, qty, dropCell, Map, storedProducer, storedProducerKind, storedLineage);
         }
         ResetPool();
-    }
-
-    void SpawnStacks(ThingDef tdef, int total, IntVec3 cell, Pawn prod, PawnKindDef kind, LivingLatexLineage lin)
-    {
-        int rem = total;
-        while (rem > 0)
-        {
-            int take = Math.Min(rem, tdef.stackLimit);
-            rem -= take;
-            Thing t = ThingMaker.MakeThing(tdef);
-            t.stackCount = take;
-            CompShowProducer show = t.TryGetComp<CompShowProducer>();
-            if (show != null)
-            {
-                show.producer = prod;
-                show.producerKind = kind ?? prod?.kindDef;
-            }
-            Comp_LivingLatexFluid fluid = t.TryGetComp<Comp_LivingLatexFluid>();
-            if (fluid != null)
-                fluid.lineage = lin;
-            GenPlace.TryPlaceThing(t, cell, Map, ThingPlaceMode.Near);
-        }
     }
 
     public override void Destroy(DestroyMode mode = DestroyMode.Vanish)
@@ -229,21 +199,20 @@ public class Building_LatexPool : Building
 
     public IntVec3 GetSoakCellFor(Pawn pawn)
     {
-        CellRect rect = this.OccupiedRect();
-        var candidates = new List<IntVec3>();
-        foreach (IntVec3 c in rect.Cells)
+        IntVec3 bestCell = Position;
+        int bestCount = int.MaxValue;
+        foreach (IntVec3 c in this.OccupiedRect().Cells)
         {
-            if (c.InBounds(Map))
-                candidates.Add(c);
+            if (!c.InBounds(Map)) continue;
+            int count = CountOtherPawnsAt(c, pawn);
+            if (count < bestCount)
+            {
+                bestCount = count;
+                bestCell = c;
+                if (bestCount == 0) break;
+            }
         }
-        // Prefer edge-interior cells away from busy pawns.
-        candidates.Sort((a, b) =>
-        {
-            int oa = CountOtherPawnsAt(a, pawn);
-            int ob = CountOtherPawnsAt(b, pawn);
-            return oa.CompareTo(ob);
-        });
-        return candidates.Count > 0 ? candidates[0] : Position;
+        return bestCell;
     }
 
     int CountOtherPawnsAt(IntVec3 c, Pawn self)
@@ -285,7 +254,7 @@ public class Building_LatexPool : Building
 
         if (fluidMode == PoolFluidMode.OrdinaryLatex)
         {
-            ApplyTimedHediff(pawn, MilkCumDefOf.MilkCum_LatexGlossCoating, GlossFilmTicks);
+            LatexCommonUtil.ApplyTimedHediff(pawn, MilkCumDefOf.MilkCum_LatexGlossCoating, GlossFilmTicks);
             return;
         }
 
@@ -296,22 +265,7 @@ public class Building_LatexPool : Building
             return;
 
         // Repair worn matching active suits (120 HP / 1.0 essence)
-        List<Apparel> worn = pawn.apparel?.WornApparel;
-        if (worn != null)
-        {
-            for (int i = 0; i < worn.Count; i++)
-            {
-                Apparel ap = worn[i];
-                if (ap?.TryGetComp<Comp_LivingLatexSuit>() == null) continue;
-                Pawn sp = ap.TryGetComp<CompShowProducer>()?.producer;
-                if (sp != null && sp != storedProducer) continue;
-                if (ap.HitPoints >= ap.MaxHitPoints) continue;
-                int needHp = Math.Min(2, ap.MaxHitPoints - ap.HitPoints);
-                float cost = needHp / ActiveHpPerEssence;
-                if (TryConsumeFluid(cost))
-                    ap.HitPoints = Math.Min(ap.MaxHitPoints, ap.HitPoints + needHp);
-            }
-        }
+        LatexCommonUtil.RepairActiveSuitsWithFluid(pawn, storedProducer, 2, ActiveHpPerEssence, TryConsumeFluid);
 
         // Advance ONLY Layer 1 (Skin) assimilation
         LatexAssimilationSystem.HandlePoolSkinAssimilationTick(
@@ -353,31 +307,7 @@ public class Building_LatexPool : Building
     }
 
     static void DrawLayer(Texture2D tex, Vector3 pos, float y, Vector2 size, Color tint)
-    {
-        if (tex == null) return;
-        if (!LayerMats.TryGetValue(tex, out Material mat) || mat == null)
-        {
-            mat = MaterialPool.MatFrom(tex, ShaderDatabase.Transparent, Color.white);
-            LayerMats[tex] = mat;
-        }
-        _mpb ??= new MaterialPropertyBlock();
-        _mpb.Clear();
-        _mpb.SetColor(ShaderPropertyIDs.Color, tint);
-        pos.y = y;
-        Matrix4x4 matrix = Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(size.x, 1f, size.y));
-        Graphics.DrawMesh(MeshPool.plane10, matrix, mat, 0, null, 0, _mpb);
-    }
-
-    static void ApplyTimedHediff(Pawn pawn, HediffDef def, int ticks)
-    {
-        if (pawn?.health == null || def == null) return;
-        Hediff existing = pawn.health.hediffSet.GetFirstHediffOfDef(def);
-        if (existing == null)
-            existing = pawn.health.AddHediff(def);
-        HediffComp_Disappears disp = (existing as HediffWithComps)?.TryGetComp<HediffComp_Disappears>();
-        if (disp != null)
-            disp.ticksToDisappear = ticks;
-    }
+        => LatexCommonUtil.DrawLayer(tex, pos, y, size, tint);
 
     public override string GetInspectString()
     {
@@ -457,19 +387,9 @@ public class Building_LatexPool : Building
 
     void OpenTargetProducerMenu()
     {
-        var opts = new List<FloatMenuOption>
-        {
-            new FloatMenuOption("MilkCum.LatexPool.TargetAny".Translate(), () => targetProducer = null),
-        };
-        if (Map?.mapPawns?.FreeColonists != null)
-        {
-            foreach (Pawn p in Map.mapPawns.FreeColonists)
-            {
-                if (p == null || p.Dead) continue;
-                Pawn captured = p;
-                opts.Add(new FloatMenuOption(captured.LabelShort, () => targetProducer = captured));
-            }
-        }
-        Find.WindowStack?.Add(new FloatMenu(opts));
+        LatexCommonUtil.OpenColonistProducerMenu(
+            Map,
+            "MilkCum.LatexPool.TargetAny".Translate(),
+            p => targetProducer = p);
     }
 }

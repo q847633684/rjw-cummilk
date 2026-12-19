@@ -47,18 +47,23 @@ public static class PortablePumpTransparentShaderPatch
 [HarmonyPatch(typeof(ApparelGraphicRecordGetter), nameof(ApparelGraphicRecordGetter.TryGetGraphicApparel))]
 public static class Patch_ApparelGraphicRecordGetter_PortablePumpTransparent
 {
+    [HarmonyPriority(Priority.Last)]
     public static void Postfix(Apparel apparel, ref ApparelGraphicRecord rec, ref bool __result)
     {
-        if (!__result || apparel == null || !PortablePumpTransparentShaderPatch.IsPortablePump(apparel.def))
+        if (!__result || apparel == null || rec.graphic == null)
             return;
         // 不能在此返回 false 跳过原版节点，否则 PawnRenderTree 不会生成 sourceApparelNode，
         // SAR 也无法接管替换为 ApparelBodyParts 节点。SAR 目录含 Base 贴图时会自动移除原版节点。
-        if (rec.graphic != null)
+        if (PortablePumpTransparentShaderPatch.IsPortablePump(apparel.def))
         {
             rec = new ApparelGraphicRecord(
                 PortablePumpTransparentShaderPatch.ToTransparent(rec.graphic),
                 rec.sourceApparel);
+            return;
         }
+        Graphic stylized = LatexApparelVisualCache.StylizeWornGraphic(rec.graphic, apparel);
+        if (!ReferenceEquals(stylized, rec.graphic))
+            rec = new ApparelGraphicRecord(stylized, rec.sourceApparel);
     }
 }
 
@@ -80,16 +85,21 @@ public static class Patch_SizedApparel_PortablePumpTransparent
 
     public static MethodBase TargetMethod() => _target;
 
+    [HarmonyPriority(Priority.Last)]
     public static void Postfix(ref ApparelGraphicRecord __result)
     {
-        if (__result.sourceApparel == null || !PortablePumpTransparentShaderPatch.IsPortablePump(__result.sourceApparel.def))
+        if (__result.sourceApparel == null || __result.graphic == null)
             return;
-        if (__result.graphic != null)
+        if (PortablePumpTransparentShaderPatch.IsPortablePump(__result.sourceApparel.def))
         {
             __result = new ApparelGraphicRecord(
                 PortablePumpTransparentShaderPatch.ToTransparent(__result.graphic),
                 __result.sourceApparel);
+            return;
         }
+        Graphic stylized = LatexApparelVisualCache.StylizeWornGraphic(__result.graphic, __result.sourceApparel);
+        if (!ReferenceEquals(stylized, __result.graphic))
+            __result = new ApparelGraphicRecord(stylized, __result.sourceApparel);
     }
 }
 

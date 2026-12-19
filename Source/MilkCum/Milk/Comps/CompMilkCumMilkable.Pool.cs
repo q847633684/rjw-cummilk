@@ -55,7 +55,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     {
         if (baseMax < 0.01f) return 1f;
         float m = Mathf.Max(1f, (baseMax + Mathf.Max(0f, capacityAdaptation)) / baseMax);
-        return m * LactationPhysiologyMath.ParityCapacityMult(lactationParity);
+        return m * LactationPhysiologyMath.ParityCapacityMult(lactationParity) * LatexAssimilationSystem.GetBreastCapacityMultiplier(Pawn);
     }
 
     /// <summary>撑大硬顶总容量（含组织适应摊入后的各侧 × 该对 StretchCapFactor）。</summary>
