@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ThingDef Name="Latex_Plant_BaseRubberTree" ParentName="TreeBase" Abstract="True">
+		<description>A tropical tree milky latex sap is a source of natural rubber.</description>
+		<graphicData>
+			<texPath>Things/Plant/RubberTree</texPath>
+			<graphicClass>Graphic_Random</graphicClass>
+			<shadowData>
+				<volume>(0.15, 0.3, 0.15)</volume>
+				<offset>(0,0,-0.38)</offset>
+			</shadowData>
+		</graphicData>
+		<selectable>true</selectable>
+		<statBases>
+			<Beauty>2</Beauty>
+			<BeautyOutdoors>2</BeautyOutdoors>
+			<Nutrition>1.5</Nutrition>
+		</statBases>
+		<minifiedDef IsNull="True" />
+		<ingestible />
+		<plant>
+			<dieIfLeafless>false</dieIfLeafless>
+			<growDays>12</growDays>
+			<visualSizeRange>2</visualSizeRange>
+			<topWindExposure>0.15</topWindExposure>
+			<immatureGraphicPath>Things/Plant/RubberTree_Immature</immatureGraphicPath>
+			<harvestWork>310</harvestWork>
+			<harvestAfterGrowth>0.4</harvestAfterGrowth>
+			<harvestTag>Standard</harvestTag>
+			<forceIsTree>true</forceIsTree>
+			<harvestYield>4</harvestYield>
+			<harvestedThingDef>Latex</harvestedThingDef>
+			<harvestFailable>true</harvestFailable>
+		</plant>
+	</ThingDef>
+
+	<ThingDef ParentName="Latex_Plant_BaseRubberTree">
+		<defName>Latex_Plant_RubberTree</defName>
+		<label>rubber tree</label>
+		<plant>
+			<growDays>12</growDays>
+			<sowWork>250</sowWork>
+			<sowResearchPrerequisites Inherit="False">
+				<li>TreeSowing</li>
+			</sowResearchPrerequisites>
+			<sowMinSkill>4</sowMinSkill>
+			<mustBeWildToSow>false</mustBeWildToSow>
+			<sowTags>
+				<li>Ground</li>
+			</sowTags>
+			<wildClusterRadius>4</wildClusterRadius>
+			<wildClusterWeight>80</wildClusterWeight>
+			<wildBiomes>
+				<TropicalRainforest>0.16</TropicalRainforest>
+				<TropicalSwamp>0.8</TropicalSwamp>
+				<TemperateForest>0.4</TemperateForest>
+				<TemperateSwamp>0.2</TemperateSwamp>
+			</wildBiomes>
+		</plant>
+	</ThingDef>
+
+	<ThingDef ParentName="PlantBase">
+		<defName>Latex_Plant_BaseRubberPlant</defName>
+		<label>rubber plant</label>
+		<description>A tropical tree milky latex sap is a source of natural rubber. Kept at a decorative size, while still producing small amounts of latex.</description>
+		<graphicData>
+			<texPath>Things/Plant/RubberPlant</texPath>
+			<graphicClass>Graphic_Random</graphicClass>
+		</graphicData>
+		<altitudeLayer>Item</altitudeLayer>
+		<selectable>true</selectable>
+		<statBases>
+			<Beauty>8</Beauty>
+			<BeautyOutdoors>4</BeautyOutdoors>
+			<Nutrition>0.2</Nutrition>
+		</statBases>
+		<minifiedDef IsNull="True" />
+		<ingestible />
+		<plant>
+			<sowResearchPrerequisites Inherit="False">
+				<li>TreeSowing</li>
+			</sowResearchPrerequisites>
+			<dieIfLeafless>false</dieIfLeafless>
+			<harvestWork>310</harvestWork>
+			<harvestAfterGrowth>0.4</harvestAfterGrowth>
+			<harvestTag>Standard</harvestTag>
+			<forceIsTree>true</forceIsTree>
+			<harvestYield>1</harvestYield>
+			<harvestedThingDef>Latex</harvestedThingDef>
+			<harvestFailable>true</harvestFailable>
+			<growDays>6</growDays>
+			<sowMinSkill>4</sowMinSkill>
+			<sowWork>250</sowWork>
+			<lifespanDaysPerGrowDays>10</lifespanDaysPerGrowDays>
+			<sowTags>
+				<li>Ground</li>
+				<li>Hydroponic</li>
+				<li>Decorative</li>
+			</sowTags>
+			<topWindExposure>0.1</topWindExposure>
+			<visualSizeRange>0.3~1.05</visualSizeRange>
+			<wildOrder>2</wildOrder>
+			<mustBeWildToSow>false</mustBeWildToSow>
+		</plant>
+	</ThingDef>
+</Defs>

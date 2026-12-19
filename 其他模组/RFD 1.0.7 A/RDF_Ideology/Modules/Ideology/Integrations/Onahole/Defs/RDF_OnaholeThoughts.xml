@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Defs>
-  <ThoughtDef>
-    <defName>RDF_Service_OnaholeBound</defName><workerClass>ThoughtWorker_Hediff</workerClass><hediff>OnaholeBond</hediff><validWhileDespawned>true</validWhileDespawned>
-    <stages><li><label>purposeful service</label><description>I have been assigned a clear service role. Being useful like this feels exactly right.</description><baseMoodEffect>8</baseMoodEffect></li></stages>
-  </ThoughtDef>
-</Defs>

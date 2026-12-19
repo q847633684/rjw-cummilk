@@ -1,1 +1,0 @@
-Conditional targeted shower integration. Compiled DLL is created by Source\BUILD.bat. It patches only RDF shower methods and the DBH normal shower MakeNewToils path; it never patches Verse.AI.JobDriver.Cleanup globally.

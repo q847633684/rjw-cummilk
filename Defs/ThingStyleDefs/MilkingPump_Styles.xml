@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ThingStyleDef>
+		<defName>MilkCum_Style_MilkingPump_Classic</defName>
+		<graphicData>
+			<texPath>Things/Building/Production/MilkingPump_Classic</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+	</ThingStyleDef>
+
+	<ThingStyleDef>
+		<defName>MilkCum_Style_MilkingElectric_Classic</defName>
+		<graphicData>
+			<texPath>Things/Building/Production/MilkingPumpElectric_Classic</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+	</ThingStyleDef>
+</Defs>

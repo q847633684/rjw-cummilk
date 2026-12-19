@@ -1,8 +1,0 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<loadFolders>
-  <v1.6>
-    <li>Modules/Ideology/Base</li>
-    <li IfModActive="rdf.rubberdollfactory.modular.furniture">Modules/Ideology/Integrations/RDFFurniture</li>
-    <li IfModActive="rim.job.world.onahole.ext">Modules/Ideology/Integrations/Onahole</li>
-  </v1.6>
-</loadFolders>

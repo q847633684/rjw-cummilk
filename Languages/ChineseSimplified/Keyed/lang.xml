@@ -402,6 +402,9 @@
     <MilkCum.MilkingModeGentle>挤奶：温和</MilkCum.MilkingModeGentle>
     <MilkCum.MilkingModeForce>挤奶：强力</MilkCum.MilkingModeForce>
     <MilkCum.MilkingModeDesc>循环：标准 → 温和 → 强力。温和：较慢、略少产、缓解炎症、喷乳更强。强力：较快、略多产、抬炎症、喷乳较弱。</MilkCum.MilkingModeDesc>
+    <MilkCum.MilkingStyleDefault>外观：新版</MilkCum.MilkingStyleDefault>
+    <MilkCum.MilkingStyleClassic>外观：经典</MilkCum.MilkingStyleClassic>
+    <MilkCum.MilkingStyleDesc>在新版贴图与经典原版贴图之间切换。</MilkCum.MilkingStyleDesc>
     <MilkCum.PortablePumpStored>吸奶缓冲：{0}</MilkCum.PortablePumpStored>
     <MilkCum.PortablePumpStoredBySide>分侧：{0}</MilkCum.PortablePumpStoredBySide>
     <MilkCum.PortablePumpSideL>左 {0}</MilkCum.PortablePumpSideL>

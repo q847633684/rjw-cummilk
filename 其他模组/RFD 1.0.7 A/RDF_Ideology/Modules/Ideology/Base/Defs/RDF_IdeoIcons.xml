@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Defs>
-  <IdeoIconDef><defName>RDF_IdeoIcon_PawHeart</defName><iconPath>UI/Ideology/RDF/Symbol_PawHeart</iconPath><memes><li>RDF_RubberPerfection</li></memes></IdeoIconDef>
-  <IdeoIconDef><defName>RDF_IdeoIcon_CatMask</defName><iconPath>UI/Ideology/RDF/Symbol_CatMask</iconPath><memes><li>RDF_RubberPerfection</li></memes></IdeoIconDef>
-  <IdeoIconDef><defName>RDF_IdeoIcon_HeartSeal</defName><iconPath>UI/Ideology/RDF/Symbol_HeartSeal</iconPath><memes><li>RDF_RubberPerfection</li></memes></IdeoIconDef>
-  <IdeoIconDef><defName>RDF_IdeoIcon_RDFMark</defName><iconPath>UI/Ideology/RDF/Symbol_RDFMark</iconPath><memes><li>RDF_RubberPerfection</li></memes></IdeoIconDef>
-  <IdeoIconDef><defName>RDF_IdeoIcon_FactoryPaw</defName><iconPath>UI/Ideology/RDF/Symbol_FactoryPaw</iconPath><memes><li>RDF_RubberPerfection</li></memes></IdeoIconDef>
-</Defs>

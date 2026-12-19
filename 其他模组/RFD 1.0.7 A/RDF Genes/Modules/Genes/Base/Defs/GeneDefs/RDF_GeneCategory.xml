@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Defs>
-  <GeneCategoryDef>
-    <defName>RDF_Genes</defName>
-    <label>Rubber Doll Factory (RDF)</label>
-    <displayPriorityInXenotype>100</displayPriorityInXenotype>
-  </GeneCategoryDef>
-</Defs>

@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Patch>
-  <Operation Class="PatchOperationAdd">
-    <xpath>/Defs/PreceptDef[defName="RDF_Precept_Service_Honored"]/comps</xpath>
-    <value><li Class="PreceptComp_SituationalThought"><thought>RDF_Service_OnaholeBound</thought><description>bound for Onahole service</description><tooltipShowMoodRange>true</tooltipShowMoodRange></li></value>
-  </Operation>
-</Patch>

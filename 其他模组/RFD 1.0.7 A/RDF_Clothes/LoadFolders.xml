@@ -1,9 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<loadFolders>
-  <v1.6>
-    <li>Modules/Clothes/Base</li>
-    <li IfModNotActive="rimworld.ekss.rjwex">Modules/Clothes/NoRJWExtension</li>
-    <li IfModActive="rimworld.ekss.rjwex">Modules/Clothes/RJWExtension</li>
-    <li IfModActive="rdf.rubberdollfactory.modular.furniture">Modules/Clothes/Integrations/Furniture</li>
-  </v1.6>
-</loadFolders>

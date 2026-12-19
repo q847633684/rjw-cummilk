@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<StyleCategoryDef>
+		<defName>MilkCum_ClassicStyle</defName>
+		<label>classic milking pump</label>
+		<iconPath>Things/Building/Production/MilkingPump_Classic</iconPath>
+		<thingDefStyles>
+			<li>
+				<thingDef>MilkCum_MilkingPump</thingDef>
+				<styleDef>MilkCum_Style_MilkingPump_Classic</styleDef>
+			</li>
+			<li>
+				<thingDef>MilkCum_MilkingElectric</thingDef>
+				<styleDef>MilkCum_Style_MilkingElectric_Classic</styleDef>
+			</li>
+		</thingDefStyles>
+	</StyleCategoryDef>
+</Defs>

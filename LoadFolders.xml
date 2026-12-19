@@ -17,6 +17,8 @@
 		<li IfModActive="vanillaracesexpanded.phytokin,vanillaracesexpanded.fungoid,vanillaracesexpanded.pigskin,pupa.insectgirls">Mods/VRE</li>
 		<li IfModActive="vanillaexpanded.vcooke">Mods/VCE</li>
 		<!-- Integrations/：本模自带大型可插拔模块 -->
+		<!-- 内置标准 Latex 原料与橡胶树/橡胶盆栽；仅在未启用 Nekonomicon.Latex 与 rjw.shiny.expansion 时加载 -->
+		<li IfModNotActive="Nekonomicon.Latex,rjw.shiny.expansion">Integrations/Latex</li>
 		<li IfModActive="rim.job.world">Integrations/RJW</li>
 		<li IfModActive="rim.job.world">Integrations/S16</li>
 		<li IfModActive="rim.job.world">Integrations/KCD</li>

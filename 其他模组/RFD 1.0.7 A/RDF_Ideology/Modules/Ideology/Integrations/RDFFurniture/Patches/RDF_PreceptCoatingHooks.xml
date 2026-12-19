@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Patch>
-  <Operation Class="PatchOperationAdd"><xpath>/Defs/PreceptDef[defName="RDF_Precept_Latex_Exalted"]/comps</xpath><value><li Class="PreceptComp_SituationalThought"><thought>RDF_Ideology_LatexCoating</thought><description>RDF liquid-latex coating</description><tooltipShowMoodRange>true</tooltipShowMoodRange></li></value></Operation>
-  <Operation Class="PatchOperationAdd"><xpath>/Defs/PreceptDef[defName="RDF_Precept_Dollification_Desired"]/comps</xpath><value><li Class="PreceptComp_SituationalThought"><thought>RDF_Ideology_DollCoating</thought><description>RDF doll-shell coating</description><tooltipShowMoodRange>true</tooltipShowMoodRange></li></value></Operation>
-</Patch>

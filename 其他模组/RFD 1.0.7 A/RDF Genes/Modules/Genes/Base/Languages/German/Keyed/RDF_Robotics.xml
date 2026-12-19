@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <RDF_ChargeAtMechStation>An {0} aufladen</RDF_ChargeAtMechStation>
-  <RDF_ChargeAtMechStationFast>An {0} schnellladen</RDF_ChargeAtMechStationFast>
-  <RDF_CannotChargeFull>Kann nicht laden: Energie ist bereits voll.</RDF_CannotChargeFull>
-  <RDF_CannotChargeNoPower>Kann an {0} nicht laden: kein Strom.</RDF_CannotChargeNoPower>
-  <RDF_CannotChargeNoPath>Kann nicht laden: kein Weg.</RDF_CannotChargeNoPath>
-</LanguageData>

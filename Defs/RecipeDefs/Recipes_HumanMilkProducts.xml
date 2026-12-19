@@ -6,7 +6,7 @@
 		<label>human milk yogurt</label>
 		<description>Thick cultured dairy made from human milk. Keeps longer than raw milk and is a simple ranch-side product.</description>
 		<graphicData>
-			<texPath>Things/Item/Ingestible/HumanMilkYogurt/HumanMilkYogurt</texPath>
+			<texPath>Things/Item/Ingestible/HumanMilkYogurt</texPath>
 			<graphicClass>Graphic_StackCount</graphicClass>
 		</graphicData>
 		<statBases>
@@ -82,7 +82,7 @@
 		<label>human milk cheese</label>
 		<description>Soft cheese made from human milk. Valuable trade dairy.</description>
 		<graphicData>
-			<texPath>Things/Item/Ingestible/HumanMilkCheese/HumanMilkCheese</texPath>
+			<texPath>Things/Item/Ingestible/HumanMilkCheese</texPath>
 			<graphicClass>Graphic_StackCount</graphicClass>
 		</graphicData>
 		<statBases>

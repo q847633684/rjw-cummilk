@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Defs>
-  <GenStepDef>
-    <defName>RDF_NativeCreatureSpecialSpawns</defName>
-    <order>1210</order>
-    <genStep Class="RDF.Biomes.Creatures.GenStep_RDFNativeCreatureSpecialSpawns" />
-  </GenStepDef>
-</Defs>

@@ -402,6 +402,9 @@
     <MilkCum.MilkingModeGentle>Milking: Gentle</MilkCum.MilkingModeGentle>
     <MilkCum.MilkingModeForce>Milking: Force</MilkCum.MilkingModeForce>
     <MilkCum.MilkingModeDesc>Cycle Normal → Gentle → Force. Gentle: slower, less yield, soothes inflammation, stronger letdown. Force: faster, more yield, more inflammation, weaker letdown.</MilkCum.MilkingModeDesc>
+    <MilkCum.MilkingStyleDefault>Style: New</MilkCum.MilkingStyleDefault>
+    <MilkCum.MilkingStyleClassic>Style: Classic</MilkCum.MilkingStyleClassic>
+    <MilkCum.MilkingStyleDesc>Switch between the new and classic milking pump textures.</MilkCum.MilkingStyleDesc>
     <MilkCum.PortablePumpStored>Pump buffer: {0}</MilkCum.PortablePumpStored>
     <MilkCum.PortablePumpStoredBySide>By side: {0}</MilkCum.PortablePumpStoredBySide>
     <MilkCum.PortablePumpSideL>L {0}</MilkCum.PortablePumpSideL>

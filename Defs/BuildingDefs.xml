@@ -58,6 +58,9 @@
 		<costList>
             <Steel>20</Steel>
         </costList>
+        <comps>
+            <li Class="CompProperties_Styleable" />
+        </comps>
         <researchPrerequisites>
             <li>MilkCum_Research_BasicMilking</li>
         </researchPrerequisites>
@@ -86,6 +89,7 @@
                 <basePowerConsumption>20</basePowerConsumption>
             </li>
             <li Class="CompProperties_Flickable" />
+            <li Class="CompProperties_Styleable" />
             <li Class="MilkCum.Milk.Comps.CompProperties_MilkingElectricVisual" />
         </comps>
         <costList>

@@ -17,7 +17,7 @@
 		<socialPropernessMatters>true</socialPropernessMatters>
 		<statBases>
 			<MarketValue>0.1</MarketValue>
-			<Mass>0.1</Mass>
+			<Mass>0.0098</Mass>
 			<Nutrition>0.02</Nutrition>
 			<Beauty>-4</Beauty>
 			<!--Disabled due to food poisoning chance. <Cleanliness>-1</Cleanliness> -->

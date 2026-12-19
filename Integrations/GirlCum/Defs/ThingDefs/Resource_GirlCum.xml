@@ -11,14 +11,14 @@
 		<graphicData>
 			<texPath>Things/Item/MilkCum_GirlCum</texPath>
 			<drawSize>1</drawSize>
-			<graphicClass>Graphic_Single</graphicClass>
+			<graphicClass>Graphic_StackCount</graphicClass>
 		</graphicData>
 		<stackLimit>250</stackLimit>
 
 		<socialPropernessMatters>true</socialPropernessMatters>
 		<statBases>
 			<MarketValue>0.1</MarketValue>
-			<Mass>0.1</Mass>
+			<Mass>0.0098</Mass>
 			<Nutrition>0.02</Nutrition>
 			<Beauty>-4</Beauty>
 			<FoodPoisonChanceFixedHuman>0.00</FoodPoisonChanceFixedHuman>

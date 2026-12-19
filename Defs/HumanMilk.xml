@@ -6,11 +6,12 @@
             <graphicClass>Graphic_StackCount</graphicClass>
             <texPath>Things/Item/Ingestible/HumanMilk</texPath>
         </graphicData>
+        <stackLimit>25</stackLimit>
         <socialPropernessMatters>true</socialPropernessMatters>
         <statBases>
             <!-- 1 瓶 ≈ 1 侧标准乳房 ≈ 0.85 营养（顶一顿成年人饭）；市价对标原版简单/精致食物 -->
             <MarketValue>18</MarketValue>
-            <Mass>0.45</Mass>
+            <Mass>0.765</Mass>
             <MaxHitPoints>60</MaxHitPoints>
             <Flammability>0.2</Flammability>
             <Nutrition>0.85</Nutrition>

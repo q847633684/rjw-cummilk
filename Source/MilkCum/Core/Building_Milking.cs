@@ -146,6 +146,41 @@ public class Building_Milking : Building_Storage
                 };
             }
         };
+
+        string classicStyleName = ClassicStyleDefName();
+        if (classicStyleName != null && this.TryGetComp<CompStyleable>() != null)
+        {
+            ThingStyleDef classicStyle = DefDatabase<ThingStyleDef>.GetNamedSilentFail(classicStyleName);
+            if (classicStyle != null)
+            {
+                bool isClassic = this.StyleDef == classicStyle;
+                string iconPath = isClassic ? this.def.graphicData?.texPath : classicStyle.graphicData?.texPath;
+                Texture2D icon = (!string.IsNullOrEmpty(iconPath)
+                    ? ContentFinder<Texture2D>.Get(iconPath, reportFailure: false)
+                    : null) ?? TexCommand.RearmTrap;
+                yield return new Command_Action
+                {
+                    defaultLabel = (isClassic ? "MilkCum.MilkingStyleClassic" : "MilkCum.MilkingStyleDefault").Translate(),
+                    defaultDesc = "MilkCum.MilkingStyleDesc".Translate(),
+                    icon = icon,
+                    action = () =>
+                    {
+                        this.SetStyleDef(isClassic ? null : classicStyle);
+                        if (this.Spawned)
+                            this.Map.mapDrawer.MapMeshDirty(this.Position, MapMeshFlagDefOf.Things);
+                    }
+                };
+            }
+        }
+    }
+
+    string ClassicStyleDefName()
+    {
+        if (this.def == MilkCumDefOf.MilkCum_MilkingPump)
+            return "MilkCum_Style_MilkingPump_Classic";
+        if (this.def == MilkCumDefOf.MilkCum_MilkingElectric)
+            return "MilkCum_Style_MilkingElectric_Classic";
+        return null;
     }
 
     string IntensityLabelKey() => intensityMode switch

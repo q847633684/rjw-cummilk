@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Patch>
-  <!-- Use vanilla Biotech mech-gestator job logic; do not create a custom polling/job system. -->
-  <Operation Class="PatchOperationAdd">
-    <xpath>/Defs/WorkGiverDef[defName="DoBillsMechGestator"]/fixedBillGiverDefs</xpath>
-    <value><li>RDF_DollGestator</li></value>
-  </Operation>
-</Patch>

@@ -1,1 +1,0 @@
-I dont own this asset and hope I can replace it. All credit goes to Jecrell. Call of Cthulhu - Cosmic Horrors.
