@@ -1,36 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-	<!--Variable-size lockable-->	
+	<!--Variable-size lockable (single Def dynamic lock)-->
 	<rjwex.anal_plug_def ParentName="AnalPlugBase">
 		<defName>AnalPlugExpandable</defName>
-		<label>(lockable)expandable anal plug</label>
-		<description>An expandable anal plug fitted with a hololock. Made by locking an unlocked expandable anal plug.</description>
-		<techLevel>Industrial</techLevel>
-		<graphicData>
-			<texPath>Items/Plugs/ExPlug/AnalPlugExpandable</texPath>
-			<graphicClass>Graphic_Single</graphicClass>
-		</graphicData>
-		<statBases>
-			<Mass>0.8</Mass>
-		</statBases>
-    <apparel>
-      <wornGraphicPath>Items/Plugs/ExPlug/AnalPlugEx</wornGraphicPath>
-    </apparel>
-		<plug_size>0</plug_size>
-		<comps>	
-			<li Class="rjw.CompProperties_HoloCryptoStamped" />
-		</comps>
-		<stuffCategories>
-			<li>Leathery</li>
-		</stuffCategories>
-		<blocks_anus>true</blocks_anus>
-	</rjwex.anal_plug_def>
-	
-	<!--Variable-size unlocked-->	
-	<rjwex.anal_plug_def ParentName="AnalPlugBase">
-		<defName>AnalPlugExpandableUL</defName>
 		<label>expandable anal plug</label>
-		<description>An expandable anal plug.</description>
+		<description>An expandable anal plug. Can be fitted with a hololock.</description>
 		<techLevel>Industrial</techLevel>
 		<graphicData>
 			<texPath>Items/Plugs/ExPlug/AnalPlugExpandable</texPath>
@@ -39,10 +13,15 @@
 		<statBases>
 			<Mass>0.4</Mass>
 		</statBases>
-    <apparel>
-      <wornGraphicPath>Items/Plugs/ExPlug/AnalPlugEx</wornGraphicPath>
-    </apparel>
+		<apparel>
+			<wornGraphicPath>Items/Plugs/ExPlug/AnalPlugEx</wornGraphicPath>
+		</apparel>
 		<plug_size>0</plug_size>
+		<comps>
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<blocksAnusWhenLocked>true</blocksAnusWhenLocked>
+			</li>
+		</comps>
 		<stuffCategories>
 			<li>Leathery</li>
 		</stuffCategories>

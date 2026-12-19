@@ -38,7 +38,7 @@
 			<bed_healPerDay>8</bed_healPerDay>
 		</building>
 		<researchPrerequisites>
-			<li>MilkCum_Research_IntimateApparel</li>
+			<li>MilkCum_Research_LatexTailoring</li>
 		</researchPrerequisites>
 		<designationCategory>Furniture</designationCategory>
 		<comps>
@@ -56,6 +56,14 @@
 				</linkableFacilities>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="MilkCum.Milk.Buildings.DefModExtension_LatexBed">
+				<poweredHealPerRareTick>2</poweredHealPerRareTick>
+				<unpoweredHealPerRareTick>1</unpoweredHealPerRareTick>
+				<restedDurationTicks>15000</restedDurationTicks>
+				<muggyDurationTicks>10000</muggyDurationTicks>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<ThingDef ParentName="BedWithQualityBase">
@@ -93,7 +101,7 @@
 			<bed_healPerDay>8</bed_healPerDay>
 		</building>
 		<researchPrerequisites>
-			<li>MilkCum_Research_IntimateApparel</li>
+			<li>MilkCum_Research_LatexTailoring</li>
 		</researchPrerequisites>
 		<designationCategory>Furniture</designationCategory>
 		<comps>
@@ -111,6 +119,14 @@
 				</linkableFacilities>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="MilkCum.Milk.Buildings.DefModExtension_LatexBed">
+				<poweredHealPerRareTick>2</poweredHealPerRareTick>
+				<unpoweredHealPerRareTick>1</unpoweredHealPerRareTick>
+				<restedDurationTicks>15000</restedDurationTicks>
+				<muggyDurationTicks>10000</muggyDurationTicks>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<!-- ============================================================
@@ -151,7 +167,7 @@
 		</costList>
 		<designationCategory>Joy</designationCategory>
 		<researchPrerequisites>
-			<li>MilkCum_Research_IntimateApparel</li>
+			<li>MilkCum_Research_LatexFacilities</li>
 		</researchPrerequisites>
 		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
 		<minifiedDef>MinifiedThing</minifiedDef>
@@ -166,6 +182,14 @@
 			<li Class="CompProperties_Flickable" />
 			<li Class="CompProperties_Breakdownable" />
 		</comps>
+		<modExtensions>
+			<li Class="MilkCum.Milk.Buildings.DefModExtension_LatexRecreationPod">
+				<joyPerHour>0.40</joyPerHour>
+				<sexPerHour>0.35</sexPerHour>
+				<milkDrainPerHour>0.25</milkDrainPerHour>
+				<sootheDurationTicks>30000</sootheDurationTicks>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<!-- ============================================================
@@ -205,7 +229,7 @@
 		</costList>
 		<designationCategory>Joy</designationCategory>
 		<researchPrerequisites>
-			<li>MilkCum_Research_IntimateApparel</li>
+			<li>MilkCum_Research_LatexTailoring</li>
 		</researchPrerequisites>
 		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
 		<comps>
@@ -255,7 +279,7 @@
 		</costList>
 		<designationCategory>Joy</designationCategory>
 		<researchPrerequisites>
-			<li>MilkCum_Research_IntimateApparel</li>
+			<li>MilkCum_Research_LatexTailoring</li>
 		</researchPrerequisites>
 		<constructionSkillPrerequisite>5</constructionSkillPrerequisite>
 		<minifiedDef>MinifiedThing</minifiedDef>
@@ -313,7 +337,7 @@
 		</costList>
 		<designationCategory>Furniture</designationCategory>
 		<researchPrerequisites>
-			<li>MilkCum_Research_IntimateApparel</li>
+			<li>MilkCum_Research_LatexFacilities</li>
 		</researchPrerequisites>
 		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
 		<minifiedDef>MinifiedThing</minifiedDef>

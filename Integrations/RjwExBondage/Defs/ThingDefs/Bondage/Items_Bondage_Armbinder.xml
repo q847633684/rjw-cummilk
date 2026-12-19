@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
 
 <Defs>
-	<rjw.bondage_gear_def ParentName="BondageGearBase">
+	<rjw.bondage_gear_def ParentName="MilkCum_BondageGearBase">
 		<defName>Armbinder</defName>
 		<label>armbinder</label>
-		<description>An armbinder that prevents any pawn it's attached to from using their arms.</description>
+		<description>An armbinder that prevents any pawn it's attached to from using their arms. Can be fitted with a hololock.</description>
 		<thingClass>rjw.armbinder</thingClass>
 		<graphicData>
 			<texPath>Items/Armbinder/armbinder</texPath>
@@ -13,8 +13,26 @@
 		<stuffCategories>
 			<li>Leathery</li>
 		</stuffCategories>
-		<costStuffCount>80</costStuffCount>
+		<costStuffCount>50</costStuffCount>
+		<costList>
+			<Steel>10</Steel>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MilkCum_Research_BasicBondage</researchPrerequisite>
+			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+			<workSkill>Crafting</workSkill>
+			<soundWorking>Recipe_Tailor</soundWorking>
+			<unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+			<skillRequirements>
+				<Crafting>6</Crafting>
+			</skillRequirements>
+			<recipeUsers>
+				<li>HandTailoringBench</li>
+				<li>ElectricTailoringBench</li>
+			</recipeUsers>
+		</recipeMaker>
 		<statBases>
+			<WorkToMake>5000</WorkToMake>
 			<MaxHitPoints>250</MaxHitPoints>
 			<Flammability>0.5</Flammability>
 			<DeteriorationRate>1.0</DeteriorationRate>

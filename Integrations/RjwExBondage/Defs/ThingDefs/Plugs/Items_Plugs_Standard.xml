@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<!--Base-->
+	<rjwex.anal_plug_def Name="StandardAnalPlugBase" ParentName="AnalPlugBase" Abstract="True">
+		<techLevel>Neolithic</techLevel>
+		<stuffCategories>
+			<li>Metallic</li>
+			<li>Stony</li>
+			<li>Woody</li>
+		</stuffCategories>
+		<costStuffCount>2</costStuffCount>
+		<recipeMaker>
+			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+			<workSkill>Crafting</workSkill>
+			<effectWorking>Smith</effectWorking>
+			<soundWorking>Recipe_Smith</soundWorking>
+			<unfinishedThingDef>UnfinishedArmor</unfinishedThingDef>
+			<researchPrerequisite>MilkCum_Research_NonPiercingGear</researchPrerequisite>
+			<recipeUsers>
+				<li>CraftingSpot</li>
+				<li>TableStonecutter</li>
+				<li>FueledSmithy</li>
+				<li>ElectricSmithy</li>
+				<li>TableMachining</li>
+			</recipeUsers>
+		</recipeMaker>
+	</rjwex.anal_plug_def>
+
+	<!--S-size-->
+	<rjwex.anal_plug_def ParentName="StandardAnalPlugBase">
+		<defName>AnalPlugSmall</defName>
+		<label>small anal plug</label>
+		<description>A smooth polished anal plug in small size. Can be crafted from wood, stone, or metal.</description>
+		<graphicData>
+			<texPath>Items/Plugs/SPlug/AnalPlugSmall</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<statBases>
+			<Mass>0.3</Mass>
+		</statBases>
+		<apparel>
+			<wornGraphicPath>Items/Plugs/SPlug/AnalPlugS</wornGraphicPath>
+		</apparel>
+		<costStuffCount>1</costStuffCount>
+		<plug_size>1</plug_size>
+	</rjwex.anal_plug_def>
+
+	<!--M-size-->
+	<rjwex.anal_plug_def ParentName="StandardAnalPlugBase">
+		<defName>AnalPlugMedium</defName>
+		<label>medium anal plug</label>
+		<description>A smooth polished anal plug in medium size. Can be crafted from wood, stone, or metal.</description>
+		<graphicData>
+			<texPath>Items/Plugs/MPlug/AnalPlugAverage</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<statBases>
+			<Mass>0.5</Mass>
+		</statBases>
+		<apparel>
+			<wornGraphicPath>Items/Plugs/MPlug/AnalPlugM</wornGraphicPath>
+		</apparel>
+		<costStuffCount>2</costStuffCount>
+		<plug_size>2</plug_size>
+	</rjwex.anal_plug_def>
+
+	<!--L-size-->
+	<rjwex.anal_plug_def ParentName="StandardAnalPlugBase">
+		<defName>AnalPlugLarge</defName>
+		<label>large anal plug</label>
+		<description>A smooth polished anal plug in large size. Can be crafted from wood, stone, or metal.</description>
+		<graphicData>
+			<texPath>Items/Plugs/LPlug/AnalPlugLarge</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<statBases>
+			<Mass>0.8</Mass>
+		</statBases>
+		<apparel>
+			<wornGraphicPath>Items/Plugs/LPlug/AnalPlugL</wornGraphicPath>
+		</apparel>
+		<costStuffCount>3</costStuffCount>
+		<plug_size>3</plug_size>
+	</rjwex.anal_plug_def>
+</Defs>

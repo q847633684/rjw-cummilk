@@ -69,7 +69,7 @@
     </recipeMaker>
   </ThingDef>
   
-	<rjw.bondage_gear_def ParentName="BondageGearBase">
+	<rjw.bondage_gear_def ParentName="MilkCum_BondageGearBase">
     <defName>S16_NippleWristCuffs</defName>
     <label>nipple wrist cuffs</label>
     <description>wip</description>

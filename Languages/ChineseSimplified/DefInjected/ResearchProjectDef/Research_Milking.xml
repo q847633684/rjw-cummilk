@@ -17,9 +17,9 @@
 	<MilkCum_Research_IntimateApparel.label>情趣服装</MilkCum_Research_IntimateApparel.label>
 	<MilkCum_Research_IntimateApparel.description>简单与复杂的贴身服装。解锁连衣裙、上衣、短裙与内裤。</MilkCum_Research_IntimateApparel.description>
 	<MilkCum_Research_BasicBondage.label>基础拘束装备</MilkCum_Research_BasicBondage.label>
-	<MilkCum_Research_BasicBondage.description>无锁拘束。解锁臂缚、腿缚、眼罩、口球，以及无锁贞操带与贞操笼。</MilkCum_Research_BasicBondage.description>
+	<MilkCum_Research_BasicBondage.description>单 Def 动态可锁拘束基础工艺。解锁制作臂缚、腿缚、眼罩、口球、贞操带与贞操笼，默认无锁且可随时原地加锁。</MilkCum_Research_BasicBondage.description>
 	<MilkCum_Research_AdvancedBondage.label>高级与可锁拘束</MilkCum_Research_AdvancedBondage.label>
-	<MilkCum_Research_AdvancedBondage.description>可上锁拘束与串联束缚。解锁全息锁拘束、链甲、乳头腕铐与可上锁便携泵。</MilkCum_Research_AdvancedBondage.description>
+	<MilkCum_Research_AdvancedBondage.description>全息锁拘束体系与串联束缚。解锁链甲、乳头腕铐，以及可加装全息锁的拘束装备与便携泵体系。</MilkCum_Research_AdvancedBondage.description>
 	<MilkCum_Research_ElectricToys.label>电动刺激器具</MilkCum_Research_ElectricToys.label>
 	<MilkCum_Research_ElectricToys.description>电力刺激器具。解锁乳头震动器，以及阴道或肛用震动器。</MilkCum_Research_ElectricToys.description>
 	<MilkCum_Research_BasicFuckMachines.label>基础炮机</MilkCum_Research_BasicFuckMachines.label>
@@ -34,7 +34,17 @@
 	<MilkCum_Research_ElectricMilking.description>给人用的电力挤奶与高级体液收集。解锁电动挤奶泵与高级精液桶。</MilkCum_Research_ElectricMilking.description>
 	<MilkCum_Research_MilkPipelines.label>动物奶管网</MilkCum_Research_MilkPipelines.label>
 	<MilkCum_Research_MilkPipelines.description>动物挤奶站与自动输送动物奶的管网。管道建筑需要 Vanilla Expanded Framework。</MilkCum_Research_MilkPipelines.description>
-	<MilkCum_Research_NanoBodysuit.label>纳米连体衣</MilkCum_Research_NanoBodysuit.label>
-	<MilkCum_Research_NanoBodysuit.description>可在全包连体衣、袍和束带之间变形的毕业纳米衣。头套另行切换。需要穿戴泵与可锁拘束。</MilkCum_Research_NanoBodysuit.description>
+	<MilkCum_Research_LatexTailoring.label>乳胶剪裁与基础设施</MilkCum_Research_LatexTailoring.label>
+	<MilkCum_Research_LatexTailoring.description>将采集的乳胶加工为贴身乳胶服装与共享护理设施。解锁常规乳胶服装、独立紧身衣/长袍/束带/头套、活性乳胶护理床（单/双人）、液体乳胶池与乳胶泡澡桶。</MilkCum_Research_LatexTailoring.description>
+	<MilkCum_Research_ActiveLatex.label>活性乳胶工程</MilkCum_Research_ActiveLatex.label>
+	<MilkCum_Research_ActiveLatex.description>将带产主印记的体液稳定浓缩为活性乳胶原液。解锁三基底活性原液合成、路线 1A 活性乳胶升级、标准乳胶真空服与头盔、活性乳胶浸泡柱及通用自动体液喂食机。</MilkCum_Research_ActiveLatex.description>
+	<MilkCum_Research_LatexFacilities.label>乳胶感官与展示舱</MilkCum_Research_LatexFacilities.label>
+	<MilkCum_Research_LatexFacilities.description>结合活性乳胶接口与神经拘束工艺。解锁活性乳胶娱乐舱与活性乳胶展示舱。</MilkCum_Research_LatexFacilities.description>
+	<MilkCum_Research_TransparentLatex.label>光学透明活性乳胶</MilkCum_Research_TransparentLatex.label>
+	<MilkCum_Research_TransparentLatex.description>将超织物编织进活性乳胶膜层以兼顾通透与高防护。解锁路线 1B 透明活性乳胶升级，以及装甲乳胶真空服与头盔。</MilkCum_Research_TransparentLatex.description>
+	<MilkCum_Research_ActiveExosuits.label>活性乳胶重型外骨骼</MilkCum_Research_ActiveExosuits.label>
+	<MilkCum_Research_ActiveExosuits.description>将活性乳胶基质与动力装甲核心融合。解锁活性赛博重型外骨骼及头盔，以及活性宠兽重型外骨骼。</MilkCum_Research_ActiveExosuits.description>
+	<MilkCum_Research_NanoBodysuit.label>活性纳米紧身衣</MilkCum_Research_NanoBodysuit.label>
+	<MilkCum_Research_NanoBodysuit.description>由全套 6 件底衣与便携泵融合而成的终极活性纳米衣，全部身体与头套形态均支持黑亮与光学透明实时切换。需要穿戴泵、可锁拘束与光学透明活性乳胶。</MilkCum_Research_NanoBodysuit.description>
 </LanguageData>
 

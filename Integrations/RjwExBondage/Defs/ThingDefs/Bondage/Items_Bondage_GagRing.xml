@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
 
 <Defs>
-	<rjw.bondage_gear_def ParentName="BondageGearBase">
+	<rjw.bondage_gear_def ParentName="MilkCum_BondageGearBase">
 		<defName>GagRing</defName>
 		<label>ring gag</label>
-		<description>A ring gag that prevents talking and allows oral interaction.</description>
-		<thingClass>rjw.bondage_gear</thingClass>
+		<description>A ring gag that prevents talking and allows oral interaction. Can be fitted with a hololock.</description>
 		<thingCategories>
 			<li>MilkCum_PumpsPlugs</li>
 		</thingCategories>
@@ -13,13 +12,36 @@
 			<texPath>Items/GagRing/gag_ring</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
+		<stuffCategories>
+			<li>Leathery</li>
+			<li>Fabric</li>
+		</stuffCategories>
+		<costStuffCount>8</costStuffCount>
+		<costList>
+			<Steel>4</Steel>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MilkCum_Research_BasicBondage</researchPrerequisite>
+			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+			<workSkill>Crafting</workSkill>
+			<soundWorking>Recipe_Tailor</soundWorking>
+			<unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+			<skillRequirements>
+				<Crafting>3</Crafting>
+			</skillRequirements>
+			<recipeUsers>
+				<li>HandTailoringBench</li>
+				<li>ElectricTailoringBench</li>
+			</recipeUsers>
+		</recipeMaker>
 		<statBases>
+			<WorkToMake>1250</WorkToMake>
 			<MaxHitPoints>150</MaxHitPoints>
 			<Flammability>0.2</Flammability>
 			<DeteriorationRate>1.0</DeteriorationRate>
 			<Beauty>-6</Beauty>
 			<MarketValue>550</MarketValue>
-			<Mass>1</Mass>
+			<Mass>0.5</Mass>
 		</statBases>
 		<apparel>
 			<bodyPartGroups>

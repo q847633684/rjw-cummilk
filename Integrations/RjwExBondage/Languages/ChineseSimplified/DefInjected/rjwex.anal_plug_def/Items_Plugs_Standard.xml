@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AnalPlugSmall.label>小型肛塞</AnalPlugSmall.label>
+  <AnalPlugSmall.description>光滑圆润的小号肛塞，可用木材、石材或金属材质打造。</AnalPlugSmall.description>
+  <AnalPlugSmall.comps.0.useLabel>装备</AnalPlugSmall.comps.0.useLabel>
+  <AnalPlugMedium.label>中型肛塞</AnalPlugMedium.label>
+  <AnalPlugMedium.description>光滑圆润的中号肛塞，可用木材、石材或金属材质打造。</AnalPlugMedium.description>
+  <AnalPlugMedium.comps.0.useLabel>装备</AnalPlugMedium.comps.0.useLabel>
+  <AnalPlugLarge.label>大型肛塞</AnalPlugLarge.label>
+  <AnalPlugLarge.description>光滑圆润的大号肛塞，可用木材、石材或金属材质打造。</AnalPlugLarge.description>
+  <AnalPlugLarge.comps.0.useLabel>装备</AnalPlugLarge.comps.0.useLabel>
+</LanguageData>

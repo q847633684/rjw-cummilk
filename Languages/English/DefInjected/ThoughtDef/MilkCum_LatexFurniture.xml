@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-	<MilkCum_LatexBedPreference.stages.0.label>slept in active latex bed</MilkCum_LatexBedPreference.stages.0.label>
-	<MilkCum_LatexBedPreference.stages.0.description>The warm, supple latex membrane felt wonderfully soothing.</MilkCum_LatexBedPreference.stages.0.description>
-	<MilkCum_LatexBedPreference.stages.1.label>muggy latex sheets</MilkCum_LatexBedPreference.stages.1.label>
-	<MilkCum_LatexBedPreference.stages.1.description>Sleeping directly on unbreathable latex sheets felt sticky and uncomfortable.</MilkCum_LatexBedPreference.stages.1.description>
+	<MilkCum_LatexBedRestedThought.stages.0.label>slept in active latex bed</MilkCum_LatexBedRestedThought.stages.0.label>
+	<MilkCum_LatexBedRestedThought.stages.0.description>The warm, supple latex membrane felt wonderfully soothing.</MilkCum_LatexBedRestedThought.stages.0.description>
+	<MilkCum_LatexBedMuggyThought.stages.0.label>muggy latex sheets</MilkCum_LatexBedMuggyThought.stages.0.label>
+	<MilkCum_LatexBedMuggyThought.stages.0.description>Sleeping directly on unbreathable latex sheets felt sticky and uncomfortable.</MilkCum_LatexBedMuggyThought.stages.0.description>
 
 	<MilkCum_LatexRecPodSootheThought.stages.0.label>soothed in recreation pod</MilkCum_LatexRecPodSootheThought.stages.0.label>
 	<MilkCum_LatexRecPodSootheThought.stages.0.description>The sensory relaxation pod melted away my tension and bodily discomfort.</MilkCum_LatexRecPodSootheThought.stages.0.description>

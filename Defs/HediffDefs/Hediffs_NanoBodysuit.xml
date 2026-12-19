@@ -15,6 +15,9 @@
 						<offset>-0.10</offset>
 					</li>
 				</capMods>
+				<statOffsets>
+					<MoveSpeed>-2.08</MoveSpeed>
+				</statOffsets>
 			</li>
 		</stages>
 	</HediffDef>

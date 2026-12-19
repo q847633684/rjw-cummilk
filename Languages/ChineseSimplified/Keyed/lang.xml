@@ -854,5 +854,22 @@
     <MilkCum.LatexAssim.EntityRemoteInactive>脑机远程控制：未就绪（需同图产主并持有脑内密钥）</MilkCum.LatexAssim.EntityRemoteInactive>
     <MilkCum.LatexAssim.EntityLayerCounts>五层定型：L1 {0} · L2 {1} · L3 {2} · L4 {3} · L5 {4}</MilkCum.LatexAssim.EntityLayerCounts>
     <MilkCum.LatexAssim.EntityCapabilities>永久聚合机能：表皮弹性护甲与减出血 · 肢体/眼颌/脊柱/大脑强化 · 弹性防断肢/骨折（-25% 伤害） · 浸泡柱高速自愈/旧疤修复/断肢再生 · 同产主胶衣衰减 ×0.35</MilkCum.LatexAssim.EntityCapabilities>
+    <MilkCum.BodyFluidTip>乳汁浸湿 {0} · 精液 {1} · 妹汁 {2}</MilkCum.BodyFluidTip>
+    <MilkCum.NhtMilk>乳汁 {0}</MilkCum.NhtMilk>
+    <MilkCum.NhtCum>精液 {0}</MilkCum.NhtCum>
+    <MilkCum.NhtGirl>妹汁 {0}</MilkCum.NhtGirl>
+    <MilkCum.NhtFill>乳房充盈 {0}</MilkCum.NhtFill>
+    <MilkCum.NhtPump>吸奶泵开启</MilkCum.NhtPump>
+    <MilkCum.TipParity>已完成分娩次数（泌乳）：{0}</MilkCum.TipParity>
+    <MilkCum.AbsorbFill>防溢乳垫已吸收 {0} / {1}</MilkCum.AbsorbFill>
+    <MilkCum.AbsorbSwapPad>更换防溢乳垫</MilkCum.AbsorbSwapPad>
+    <MilkCum.AbsorbSwapPadDesc>更换已浸透的防溢乳垫（已满 {0}）。</MilkCum.AbsorbSwapPadDesc>
+    <MilkCum.AbsorbUnderwearFill>吸水内衬已吸收 {0}</MilkCum.AbsorbUnderwearFill>
+    <MilkCum.AbsorbSwapUnderwear>更换吸水内衬</MilkCum.AbsorbSwapUnderwear>
+    <MilkCum.AbsorbSwapUnderwearDesc>更换已浸透的吸水内衬（已满 {0}）。</MilkCum.AbsorbSwapUnderwearDesc>
+    <MilkCum.FM.TankFill>储液罐已满 {0}</MilkCum.FM.TankFill>
+    <MilkCum.DonorSemenInspect>供体：{0} · 活力 {1}</MilkCum.DonorSemenInspect>
+    <MilkCum.InseminationSuccess>{0}：人工授精成功。</MilkCum.InseminationSuccess>
+    <MilkCum.InseminationFail>{0}：人工授精未成功。</MilkCum.InseminationFail>
 </LanguageData>
 

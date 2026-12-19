@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using MilkCum.Core;
 using MilkCum.Milk.Buildings;
+using MilkCum.Milk.Helpers;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -98,6 +99,13 @@ public class Comp_LivingLatexFluid : ThingComp
 
 public class CompProperties_LivingLatexSuit : CompProperties
 {
+    public LatexVisualMode visualMode = LatexVisualMode.None;
+    public float dailyDecayRatio = 0.07f;
+    public float hemostasisMinHpRatio = 0.30f;
+    public int hemostasisHpCost = 6;
+    public int hpRestoredPerFluidUnit = 80;
+    public float autoMaintainHpRatio = 0.45f;
+
     public CompProperties_LivingLatexSuit()
     {
         compClass = typeof(Comp_LivingLatexSuit);
@@ -111,15 +119,12 @@ public class CompProperties_LivingLatexSuit : CompProperties
 /// </summary>
 public class Comp_LivingLatexSuit : ThingComp
 {
-    const float DailyDecayRatio = 0.07f;
     const float RareTicksPerDay = 240f;
     const float HemostasisBleedThreshold = 0.1f;
-    const float HemostasisMinHpRatio = 0.30f;
     const int HemostasisCooldownTicks = 2500;
-    const int HemostasisHpCost = 6;
-    const int HpRestoredPerFluidUnit = 80;
-    const float AutoMaintainHpRatio = 0.45f;
     const int AutoMaintainCooldownTicks = 2500;
+
+    public CompProperties_LivingLatexSuit SuitProps => (CompProperties_LivingLatexSuit)props;
 
     public LivingLatexLineage lineage;
     public float decayRemainder;
@@ -171,7 +176,7 @@ public class Comp_LivingLatexSuit : ThingComp
 
     void TryAutoMaintainInTube(Pawn wearer)
     {
-        if (HpRatio >= AutoMaintainHpRatio) return;
+        if (HpRatio >= SuitProps.autoMaintainHpRatio) return;
         if (wearer == null || !wearer.Spawned || !wearer.IsColonist) return;
         if (wearer.Drafted || wearer.Downed || wearer.InMentalState || !wearer.Awake()) return;
         if (wearer.CurJobDef == JobDefOf.LayDown
@@ -207,7 +212,7 @@ public class Comp_LivingLatexSuit : ThingComp
         if (decayMult <= 0f)
             return;
 
-        decayRemainder += parent.MaxHitPoints * (DailyDecayRatio / RareTicksPerDay) * decayMult;
+        decayRemainder += parent.MaxHitPoints * (SuitProps.dailyDecayRatio / RareTicksPerDay) * decayMult;
         int loss = Mathf.FloorToInt(decayRemainder);
         if (loss <= 0) return;
         decayRemainder -= loss;
@@ -218,7 +223,7 @@ public class Comp_LivingLatexSuit : ThingComp
     {
         if (wearer?.health?.hediffSet == null || Find.TickManager == null) return;
         if (wearer.health.hediffSet.BleedRateTotal <= HemostasisBleedThreshold) return;
-        if (parent.MaxHitPoints <= 0 || (float)parent.HitPoints / parent.MaxHitPoints <= HemostasisMinHpRatio) return;
+        if (parent.MaxHitPoints <= 0 || (float)parent.HitPoints / parent.MaxHitPoints <= SuitProps.hemostasisMinHpRatio) return;
 
         int now = Find.TickManager.TicksGame;
         if (lastHemostasisTick >= 0 && now - lastHemostasisTick < HemostasisCooldownTicks) return;
@@ -242,7 +247,7 @@ public class Comp_LivingLatexSuit : ThingComp
 
         float tendQuality = lineage == LivingLatexLineage.HumanMilk ? 0.65f : 0.50f;
         best.Tended(tendQuality, tendQuality, 0);
-        parent.HitPoints = Math.Max(1, parent.HitPoints - HemostasisHpCost);
+        parent.HitPoints = Math.Max(1, parent.HitPoints - SuitProps.hemostasisHpCost);
         lastHemostasisTick = now;
 
         Messages.Message(
@@ -364,8 +369,8 @@ public class Comp_LivingLatexSuit : ThingComp
         _ => null,
     };
 
-    public static int RepairCostFor(int missingHp)
-        => missingHp <= 0 ? 0 : Mathf.CeilToInt(missingHp / (float)HpRestoredPerFluidUnit);
+    public static int RepairCostFor(int missingHp, int hpPerUnit = 80)
+        => missingHp <= 0 ? 0 : Mathf.CeilToInt(missingHp / (float)Math.Max(1, hpPerUnit));
 
     public static bool ProducerMatches(Thing fluidStack, Thing suit)
     {
@@ -387,10 +392,11 @@ public class Comp_LivingLatexSuit : ThingComp
         if (missingHp <= 0) return false;
         if (!ProducerMatches(fluidStack, targetSuit)) return false;
 
-        int needed = RepairCostFor(missingHp);
+        int hpPerUnit = Math.Max(1, suitComp.SuitProps.hpRestoredPerFluidUnit);
+        int needed = RepairCostFor(missingHp, hpPerUnit);
         int used = Math.Min(needed, fluidStack.stackCount);
         if (used <= 0) return false;
-        int repaired = used >= needed ? missingHp : Math.Min(missingHp, used * HpRestoredPerFluidUnit);
+        int repaired = used >= needed ? missingHp : Math.Min(missingHp, used * hpPerUnit);
         if (repaired <= 0) return false;
 
         if (used < fluidStack.stackCount)

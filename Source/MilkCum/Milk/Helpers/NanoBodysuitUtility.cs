@@ -30,9 +30,6 @@ public static class NanoBodysuitUtility
 {
     public const int SwitchCooldownTicks = 600;
 
-    /// <summary>连体衣包裹时抵消装备移速 +2，并沿用旧紧身连体衣 -0.08。</summary>
-    public const float WrapMoveSpeedOffset = -2.08f;
-
     static readonly string[] BodyNeedJobs =
     {
         "JoinInBed",
@@ -208,9 +205,6 @@ public static class NanoBodysuitUtility
         if (thing is Pawn other)
             TryOpenBodyForAccess(other, need, out _);
     }
-
-    public static float WrapMoveSpeed(Pawn pawn)
-        => IsWrapped(pawn) ? WrapMoveSpeedOffset : 0f;
 
     static NanoBodyForm AiBodyOpenForm(JobDef need)
     {

@@ -128,7 +128,7 @@
 	<ResearchProjectDef>
 		<defName>MilkCum_Research_BasicBondage</defName>
 		<label>basic bondage</label>
-		<description>Unlocked bondage gear. Unlocks armbinders, legbinders, blindfolds, gags, and unlocked chastity belts and cages.</description>
+		<description>Single-def bondage gear ready for dynamic locking. Unlocks crafting armbinders, legbinders, blindfolds, gags, chastity belts, and chastity cages.</description>
 		<baseCost>400</baseCost>
 		<techLevel>Medieval</techLevel>
 		<tab>MilkCum_ResearchTab</tab>
@@ -142,7 +142,7 @@
 	<ResearchProjectDef>
 		<defName>MilkCum_Research_AdvancedBondage</defName>
 		<label>lockable bondage</label>
-		<description>Lockable bondage and linked restraints. Unlocks hololocked bondage gear, chain harnesses, nipple wrist cuffs, and lockable portable pumps.</description>
+		<description>Hololock restraint systems and linked restraints. Unlocks fitting hololocks onto lockable bondage gear and portable pumps, chain harnesses, and nipple wrist cuffs.</description>
 		<baseCost>800</baseCost>
 		<techLevel>Industrial</techLevel>
 		<tab>MilkCum_ResearchTab</tab>
@@ -264,15 +264,92 @@
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
+		<defName>MilkCum_Research_LatexTailoring</defName>
+		<label>latex tailoring</label>
+		<description>Process harvested latex into tailored garments and communal care furniture. Unlocks standard latex clothing, standalone catsuits/robes/harnesses/hoods, active latex nursing beds, the liquid latex pool, and the latex hot tub.</description>
+		<baseCost>600</baseCost>
+		<techLevel>Industrial</techLevel>
+		<tab>MilkCum_ResearchTab</tab>
+		<prerequisites>
+			<li>MilkCum_Research_IntimateApparel</li>
+			<li>Machining</li>
+		</prerequisites>
+		<researchViewX>3</researchViewX>
+		<researchViewY>1.75</researchViewY>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>MilkCum_Research_ActiveLatex</defName>
+		<label>active latex engineering</label>
+		<description>Stabilize donor-stamped body fluids into concentrated active latex essence. Unlocks active latex synthesis, Route 1A upgrades, standard latex vacuum suits, the active latex immersion tube, and the universal fluid feeding machine.</description>
+		<baseCost>1000</baseCost>
+		<techLevel>Industrial</techLevel>
+		<tab>MilkCum_ResearchTab</tab>
+		<prerequisites>
+			<li>MilkCum_Research_LatexTailoring</li>
+			<li>MilkCum_Research_BasicFluidDrugs</li>
+			<li>MicroelectronicsBasics</li>
+		</prerequisites>
+		<researchViewX>4</researchViewX>
+		<researchViewY>1.75</researchViewY>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>MilkCum_Research_LatexFacilities</defName>
+		<label>latex sensory and showcase pods</label>
+		<description>Combine active latex interfaces with neural restraint engineering. Unlocks the active latex recreation pod and active latex display pod.</description>
+		<baseCost>900</baseCost>
+		<techLevel>Industrial</techLevel>
+		<tab>MilkCum_ResearchTab</tab>
+		<prerequisites>
+			<li>MilkCum_Research_ActiveLatex</li>
+			<li>MilkCum_Research_AdvancedBondage</li>
+		</prerequisites>
+		<researchViewX>5</researchViewX>
+		<researchViewY>1.00</researchViewY>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>MilkCum_Research_TransparentLatex</defName>
+		<label>optical transparent active latex</label>
+		<description>Weave hyperweave into active latex membranes for superior durability and clarity. Unlocks Route 1B transparent active latex upgrades and armored latex vacuum suits and helmets.</description>
+		<baseCost>1200</baseCost>
+		<techLevel>Spacer</techLevel>
+		<tab>MilkCum_ResearchTab</tab>
+		<prerequisites>
+			<li>MilkCum_Research_ActiveLatex</li>
+			<li>Fabrication</li>
+		</prerequisites>
+		<researchViewX>5</researchViewX>
+		<researchViewY>1.75</researchViewY>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>MilkCum_Research_ActiveExosuits</defName>
+		<label>active latex heavy exosuits</label>
+		<description>Fuse active latex matrices with powered armor cores. Unlocks the active cyber heavy exosuit and helmet, and the active pet heavy exosuit.</description>
+		<baseCost>1800</baseCost>
+		<techLevel>Spacer</techLevel>
+		<tab>MilkCum_ResearchTab</tab>
+		<prerequisites>
+			<li>MilkCum_Research_TransparentLatex</li>
+			<li>PoweredArmor</li>
+		</prerequisites>
+		<researchViewX>6</researchViewX>
+		<researchViewY>1.75</researchViewY>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
 		<defName>MilkCum_Research_NanoBodysuit</defName>
-		<label>nano bodysuit</label>
-		<description>A graduate nano suit that reshapes between a sealed latex suit, robe, and harness. The hood switches separately. Requires wearable pumps and lockable bondage.</description>
-		<baseCost>1600</baseCost>
+		<label>active nano bodysuit</label>
+		<description>An apex active latex nano suit assembled from all six morph pieces and portable pumps, switching smoothly between glossy obsidian and optical transparent appearances across every body and hood form.</description>
+		<baseCost>1800</baseCost>
 		<techLevel>Spacer</techLevel>
 		<tab>MilkCum_ResearchTab</tab>
 		<prerequisites>
 			<li>MilkCum_Research_WearablePumps</li>
 			<li>MilkCum_Research_AdvancedBondage</li>
+			<li>MilkCum_Research_TransparentLatex</li>
 		</prerequisites>
 		<researchViewX>6</researchViewX>
 		<researchViewY>3.5</researchViewY>

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using MilkCum.Core;
 using MilkCum.Milk.Buildings;
+using MilkCum.Milk.Defs;
 using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
 using RimWorld;
@@ -268,9 +269,25 @@ public static partial class LatexAssimilationSystem
     public const int ResonanceDistanceCells = 8;
     const int ResonanceDistanceSq = ResonanceDistanceCells * ResonanceDistanceCells;
 
-    public const float TubeEssencePerHour = 0.85f;
-    public const float TubeEssencePerDay = TubeEssencePerHour * 24f; // 20.4f essence / day
-    const float PassiveSuitEssencePerDay = 0.35f;
+    static LatexAssimilationCostDef _costConfig;
+    static bool _costConfigLoaded;
+
+    static LatexAssimilationCostDef CostConfig
+    {
+        get
+        {
+            if (!_costConfigLoaded)
+            {
+                _costConfigLoaded = true;
+                _costConfig = DefDatabase<LatexAssimilationCostDef>.GetNamedSilentFail("MilkCum_DefaultLatexAssimilationCosts");
+            }
+            return _costConfig;
+        }
+    }
+
+    public static float TubeEssencePerHour => CostConfig?.tubeEssencePerHour ?? 0.85f;
+    public static float TubeEssencePerDay => TubeEssencePerHour * 24f;
+    static float PassiveSuitEssencePerDay => CostConfig?.passiveSuitEssencePerDay ?? 0.35f;
     const float PassiveEarlyDecayPerDay = 0.04f;
     const float ActiveSuitHpThreshold = 0.80f;
     public const float FullAssimilatedDecayMult = 0.35f;
@@ -1286,7 +1303,10 @@ public static partial class LatexAssimilationSystem
 
     static float GetBasePartEssenceCost(BodyPartRecord part, HediffDef def)
     {
-        if (part?.def == null) return 0.85f;
+        LatexAssimilationCostDef cfg = CostConfig;
+        if (part?.def == null) return cfg?.defaultPartCost ?? 0.85f;
+        if (cfg != null && cfg.TryGetPartCost(part.def.defName, out float cfgCost))
+            return cfgCost;
         BodyPartDef bd = part.def;
         string dn = bd.defName;
 
@@ -1337,13 +1357,20 @@ public static partial class LatexAssimilationSystem
         // Layer 5
         if (BrainDef != null && bd == BrainDef) return 17.00f;
 
-        return def == MilkCumDefOf.MilkCum_LatexPart_MinorBone ? 1.70f : 0.85f;
+        return def == MilkCumDefOf.MilkCum_LatexPart_MinorBone
+            ? (cfg?.defaultMinorBoneCost ?? 1.70f)
+            : (cfg?.defaultPartCost ?? 0.85f);
     }
 
     public static float GetOrganTierMultiplier(Pawn pawn, BodyPartRecord part)
     {
-        if (pawn?.health?.hediffSet == null || part == null) return 1.00f;
-        float best = 1.00f;
+        LatexAssimilationCostDef cfg = CostConfig;
+        float naturalMult = cfg?.naturalMultiplier ?? 1.00f;
+        float mechMult = cfg?.mechanicalMultiplier ?? 1.25f;
+        float bionicMult = cfg?.bionicMultiplier ?? 1.50f;
+        float archoMult = cfg?.archotechMultiplier ?? 2.00f;
+        if (pawn?.health?.hediffSet == null || part == null) return naturalMult;
+        float best = naturalMult;
         List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
         for (int i = 0; i < hediffs.Count; i++)
         {
@@ -1364,9 +1391,9 @@ public static partial class LatexAssimilationSystem
             TechLevel tl = h.def?.spawnThingOnRemoved?.techLevel ?? TechLevel.Undefined;
             float mult;
             if (ContainsIgnoreCase(dn, "Archotech") || ContainsIgnoreCase(dn, "Legendary") || tl >= TechLevel.Ultra)
-                mult = 2.00f;
+                mult = archoMult;
             else if (ContainsIgnoreCase(dn, "Bionic") || ContainsIgnoreCase(dn, "Cyber") || tl == TechLevel.Spacer)
-                mult = 1.50f;
+                mult = bionicMult;
             else if (ContainsIgnoreCase(dn, "Peg")
                 || ContainsIgnoreCase(dn, "Wooden")
                 || ContainsIgnoreCase(dn, "Prosthetic")
@@ -1375,9 +1402,9 @@ public static partial class LatexAssimilationSystem
                 || ContainsIgnoreCase(dn, "Denture")
                 || ContainsIgnoreCase(dn, "Hook")
                 || (tl != TechLevel.Undefined && tl <= TechLevel.Industrial))
-                mult = 1.25f;
+                mult = mechMult;
             else
-                mult = 1.25f;
+                mult = mechMult;
 
             if (mult > best)
                 best = mult;

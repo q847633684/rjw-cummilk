@@ -16,29 +16,42 @@ public enum TubeMode : byte
     Stasis = 1,
 }
 
+public class DefModExtension_LivingLatexTube : DefModExtension
+{
+    public float maxCapacity = 34.0f;
+    public float hpPerFluidUnit = 160f;
+    public float maxHpRepairedPerPulse = 4f;
+    public float humanMilkHealPerPulse = 0.002f;
+    public float humanMilkAssimilatedHealPerPulse = 0.004f;
+    public float humanMilkScarHealPerPulse = 0.001f;
+    public float spillFilthThreshold = 2.0f;
+}
+
 /// <summary>
 /// Dedicated living latex immersion pod holding a single (producer, lineage) bath of MilkCum_LivingLatex.
 /// Supports Maintenance (auto-eject when complete) and Stasis (suspended display with 0.05x hunger and paused mood),
-/// strict producer matching with rejection feedback, real-time segmented durability repair (16 HP / unit, 2x field efficiency),
+/// strict producer matching with rejection feedback, real-time segmented durability repair (160 HP / 1.0 essence, 2x field efficiency),
 /// and clean static hooks for Phase 4 organ assimilation Hediffs.
 /// </summary>
 [StaticConstructorOnStartup]
 public class Building_LivingLatexTube : Building_LatexOccupantPod
 {
-    public const float MaxCapacity = 34.0f;
-    public const float HpPerFluidUnit = 160f;
-    const float MaxHpRepairedPerPulse = 4f;
     const int SettlementPulseTicks = 60;
     const float DaysPerPulse = SettlementPulseTicks / 60000f;
     const float FullCycleDays = 0.15f;
     const float BukkakeMinSoakDays = FullCycleDays * 0.10f;
     const float MaintenanceTricklePerPulse = 0.001f;
     const float StasisTricklePerPulse = 0.0005f;
-    const float HumanMilkHealPerPulse = 0.002f;
-    const float HumanMilkAssimilatedHealPerPulse = 0.004f;
-    const float HumanMilkScarHealPerPulse = 0.001f;
     const int RejectionCooldownTicks = 1200;
-    const float SpillFilthThreshold = 2.0f;
+
+    DefModExtension_LivingLatexTube TubeExt => def.GetModExtension<DefModExtension_LivingLatexTube>();
+    public float MaxCapacity => TubeExt?.maxCapacity ?? 34.0f;
+    public float HpPerFluidUnit => TubeExt?.hpPerFluidUnit ?? 160f;
+    float MaxHpRepairedPerPulse => TubeExt?.maxHpRepairedPerPulse ?? 4f;
+    float HumanMilkHealPerPulse => TubeExt?.humanMilkHealPerPulse ?? 0.002f;
+    float HumanMilkAssimilatedHealPerPulse => TubeExt?.humanMilkAssimilatedHealPerPulse ?? 0.004f;
+    float HumanMilkScarHealPerPulse => TubeExt?.humanMilkScarHealPerPulse ?? 0.001f;
+    float SpillFilthThreshold => TubeExt?.spillFilthThreshold ?? 2.0f;
 
     static readonly Vector2 PodDrawSize = new(3.4f, 3.4f);
 
@@ -427,7 +440,7 @@ public class Building_LivingLatexTube : Building_LatexOccupantPod
         return anyRepaired;
     }
 
-    static void ApplyHumanMilkHealing(Pawn occ)
+    void ApplyHumanMilkHealing(Pawn occ)
     {
         List<Hediff> hediffs = occ?.health?.hediffSet?.hediffs;
         if (hediffs == null) return;

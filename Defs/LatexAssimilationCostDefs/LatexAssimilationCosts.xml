@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<MilkCum.Milk.Defs.LatexAssimilationCostDef>
+		<defName>MilkCum_DefaultLatexAssimilationCosts</defName>
+		<label>default active latex assimilation costs</label>
+		<tubeEssencePerHour>0.85</tubeEssencePerHour>
+		<passiveSuitEssencePerDay>0.35</passiveSuitEssencePerDay>
+		<defaultPartCost>0.85</defaultPartCost>
+		<defaultMinorBoneCost>1.70</defaultMinorBoneCost>
+		<naturalMultiplier>1.00</naturalMultiplier>
+		<mechanicalMultiplier>1.25</mechanicalMultiplier>
+		<bionicMultiplier>1.50</bionicMultiplier>
+		<archotechMultiplier>2.00</archotechMultiplier>
+		<partCosts>
+			<!-- Layer 1: Skin -->
+			<li><bodyPartDefName>Torso</bodyPartDefName><essenceCost>8.50</essenceCost></li>
+			<!-- Layer 2: Extremities, Senses, Breasts, Genitals, Limbs -->
+			<li><bodyPartDefName>Finger</bodyPartDefName><essenceCost>0.85</essenceCost></li>
+			<li><bodyPartDefName>Toe</bodyPartDefName><essenceCost>0.85</essenceCost></li>
+			<li><bodyPartDefName>Ear</bodyPartDefName><essenceCost>0.85</essenceCost></li>
+			<li><bodyPartDefName>Nose</bodyPartDefName><essenceCost>0.85</essenceCost></li>
+			<li><bodyPartDefName>Tongue</bodyPartDefName><essenceCost>0.85</essenceCost></li>
+			<li><bodyPartDefName>Neck</bodyPartDefName><essenceCost>0.85</essenceCost></li>
+			<li><bodyPartDefName>Hand</bodyPartDefName><essenceCost>1.70</essenceCost></li>
+			<li><bodyPartDefName>Foot</bodyPartDefName><essenceCost>1.70</essenceCost></li>
+			<li><bodyPartDefName>Eye</bodyPartDefName><essenceCost>1.70</essenceCost></li>
+			<li><bodyPartDefName>Anus</bodyPartDefName><essenceCost>1.70</essenceCost></li>
+			<li><bodyPartDefName>Jaw</bodyPartDefName><essenceCost>2.55</essenceCost></li>
+			<li><bodyPartDefName>Chest</bodyPartDefName><essenceCost>2.55</essenceCost></li>
+			<li><bodyPartDefName>Breasts</bodyPartDefName><essenceCost>2.55</essenceCost></li>
+			<li><bodyPartDefName>Genitals</bodyPartDefName><essenceCost>2.55</essenceCost></li>
+			<li><bodyPartDefName>Arm</bodyPartDefName><essenceCost>3.40</essenceCost></li>
+			<li><bodyPartDefName>Shoulder</bodyPartDefName><essenceCost>3.40</essenceCost></li>
+			<li><bodyPartDefName>Leg</bodyPartDefName><essenceCost>3.40</essenceCost></li>
+			<!-- Layer 3: Internal Viscera -->
+			<li><bodyPartDefName>Kidney</bodyPartDefName><essenceCost>1.70</essenceCost></li>
+			<li><bodyPartDefName>Lung</bodyPartDefName><essenceCost>2.55</essenceCost></li>
+			<li><bodyPartDefName>Stomach</bodyPartDefName><essenceCost>3.40</essenceCost></li>
+			<li><bodyPartDefName>Liver</bodyPartDefName><essenceCost>3.40</essenceCost></li>
+			<li><bodyPartDefName>Heart</bodyPartDefName><essenceCost>4.25</essenceCost></li>
+			<!-- Layer 4: Bones & Spine -->
+			<li><bodyPartDefName>Sternum</bodyPartDefName><essenceCost>1.70</essenceCost></li>
+			<li><bodyPartDefName>Clavicle</bodyPartDefName><essenceCost>1.70</essenceCost></li>
+			<li><bodyPartDefName>Humerus</bodyPartDefName><essenceCost>1.70</essenceCost></li>
+			<li><bodyPartDefName>Radius</bodyPartDefName><essenceCost>1.70</essenceCost></li>
+			<li><bodyPartDefName>Femur</bodyPartDefName><essenceCost>1.70</essenceCost></li>
+			<li><bodyPartDefName>Tibia</bodyPartDefName><essenceCost>1.70</essenceCost></li>
+			<li><bodyPartDefName>Skull</bodyPartDefName><essenceCost>3.40</essenceCost></li>
+			<li><bodyPartDefName>Ribcage</bodyPartDefName><essenceCost>3.40</essenceCost></li>
+			<li><bodyPartDefName>Pelvis</bodyPartDefName><essenceCost>3.40</essenceCost></li>
+			<li><bodyPartDefName>Spine</bodyPartDefName><essenceCost>5.10</essenceCost></li>
+			<!-- Layer 5: Brain / CNS -->
+			<li><bodyPartDefName>Brain</bodyPartDefName><essenceCost>17.00</essenceCost></li>
+		</partCosts>
+	</MilkCum.Milk.Defs.LatexAssimilationCostDef>
+</Defs>

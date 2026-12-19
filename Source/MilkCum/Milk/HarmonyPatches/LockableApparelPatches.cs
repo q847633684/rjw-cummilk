@@ -195,6 +195,24 @@ public static class Patch_GenitalHelper_VaginaBlocked
 }
 
 [HarmonyPatch]
+public static class Patch_GenitalHelper_AnusBlocked
+{
+    static MethodBase _target;
+    public static bool Prepare()
+    {
+        if (!RjwBondageHelper.Active) return false;
+        _target = AccessTools.Method(AccessTools.TypeByName("rjw.Genital_Helper"), "anus_blocked", new[] { typeof(Pawn) });
+        return _target != null;
+    }
+    public static MethodBase TargetMethod() => _target;
+    public static void Postfix(Pawn pawn, ref bool __result)
+    {
+        if (!__result && LockableBlockHelper.AnyLockedFlag(pawn, (_, p) => p.blocksAnusWhenLocked))
+            __result = true;
+    }
+}
+
+[HarmonyPatch]
 public static class Patch_GenitalHelper_GenitalsBlocked
 {
     static MethodBase _target;

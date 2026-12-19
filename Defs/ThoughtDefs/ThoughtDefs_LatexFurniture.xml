@@ -1,14 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<ThoughtDef>
-		<defName>MilkCum_LatexBedPreference</defName>
-		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LatexBedPreference</workerClass>
+		<defName>MilkCum_LatexBedRestedThought</defName>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>MilkCum_LatexBedRested</hediff>
 		<stages>
 			<li>
 				<label>slept in active latex bed</label>
 				<description>The warm, supple latex membrane felt wonderfully soothing.</description>
 				<baseMoodEffect>4</baseMoodEffect>
 			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>MilkCum_LatexBedMuggyThought</defName>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>MilkCum_LatexBedMuggy</hediff>
+		<stages>
 			<li>
 				<label>muggy latex sheets</label>
 				<description>Sleeping directly on unbreathable latex sheets felt sticky and uncomfortable.</description>
@@ -19,7 +28,8 @@
 
 	<ThoughtDef>
 		<defName>MilkCum_LatexRecPodSootheThought</defName>
-		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LatexRecPodSoothe</workerClass>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>MilkCum_LatexRecPodSoothe</hediff>
 		<stages>
 			<li>
 				<label>soothed in recreation pod</label>
@@ -31,7 +41,8 @@
 
 	<ThoughtDef>
 		<defName>MilkCum_LatexRecPodResonanceThought</defName>
-		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LatexRecPodResonance</workerClass>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>MilkCum_LatexRecPodResonance</hediff>
 		<stages>
 			<li>
 				<label>simulated donor resonance</label>

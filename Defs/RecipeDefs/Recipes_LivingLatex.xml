@@ -15,7 +15,7 @@
 			<li>DrugLab</li>
 			<li>BiofuelRefinery</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+		<researchPrerequisite>MilkCum_Research_ActiveLatex</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
@@ -60,7 +60,7 @@
 			<li>DrugLab</li>
 			<li>BiofuelRefinery</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+		<researchPrerequisite>MilkCum_Research_ActiveLatex</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>

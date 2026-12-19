@@ -2,22 +2,28 @@
 <Defs>
 	<ThoughtDef>
 		<defName>MilkCum_LivingLatexStateThought</defName>
-		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LivingLatexState</workerClass>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
 		<hediff>MilkCum_LivingLatexState</hediff>
 		<stages>
 			<li>
-				<label>living latex cracking and pinching</label>
-				<description>My living latex has dried out and cracked. It bites painfully into my skin with every movement.</description>
+				<label>active latex cracking and pinching</label>
+				<description>My active latex has dried out and cracked. It bites painfully into my skin with every movement.</description>
 				<baseMoodEffect>-10</baseMoodEffect>
 			</li>
 			<li>
-				<label>living latex dry and tight</label>
-				<description>My living latex feels stiff and constricting. It needs fresh fluid soon.</description>
+				<label>active latex dry and tight</label>
+				<description>My active latex feels stiff and constricting. It needs fresh fluid soon.</description>
 				<baseMoodEffect>-4</baseMoodEffect>
 			</li>
 			<li>
-				<label>living latex supple and vibrant</label>
-				<description>My living latex is brimming with fresh activity, hugging my body warmly and effortlessly.</description>
+				<label>active latex stable</label>
+				<description>My active latex feels comfortable and stable.</description>
+				<baseMoodEffect>0</baseMoodEffect>
+				<visible>false</visible>
+			</li>
+			<li>
+				<label>active latex supple and vibrant</label>
+				<description>My active latex is brimming with fresh activity, hugging my body warmly and effortlessly.</description>
 				<baseMoodEffect>4</baseMoodEffect>
 			</li>
 		</stages>

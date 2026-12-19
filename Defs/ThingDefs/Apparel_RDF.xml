@@ -37,7 +37,7 @@
 			<PawnBeauty>0.8</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -117,7 +117,7 @@
 			<PawnBeauty>0.8</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -197,7 +197,7 @@
 			<PawnBeauty>0.5</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -277,7 +277,7 @@
 			<PawnBeauty>0.5</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -357,7 +357,7 @@
 			<PawnBeauty>0.8</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -437,7 +437,7 @@
 			<PawnBeauty>0.6</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -517,7 +517,7 @@
 			<PawnBeauty>0.6</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -598,7 +598,7 @@
 			<PawnBeauty>0.9</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -679,7 +679,7 @@
 			<PawnBeauty>1.0</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -760,7 +760,7 @@
 			<PawnBeauty>0.8</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -843,7 +843,7 @@
 			<GeneralLaborSpeed>0.05</GeneralLaborSpeed>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -924,7 +924,7 @@
 			<PawnBeauty>0.5</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -1012,7 +1012,7 @@
 			<PawnBeauty>0.5</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -1100,7 +1100,7 @@
 			<PawnBeauty>0.5</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -1183,7 +1183,7 @@
 			<EquipDelay>2</EquipDelay>
 		</statBases>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
 			<useIngredientsForColor>false</useIngredientsForColor>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
@@ -1234,7 +1234,7 @@
 		<description>A glossy doll hood with a fixed blonde ponytail, an open eye cutout, and fixed tongue detail. The eye cutout is transparent so the wearer's actual eyes remain visible.</description>
 		<techLevel>Industrial</techLevel>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
 			<recipeUsers>
 				<li>ElectricTailoringBench</li>
 				<li>HandTailoringBench</li>
@@ -1332,7 +1332,7 @@
 			<PawnBeauty>1.2</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -1413,7 +1413,7 @@
 			<PawnBeauty>1.2</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -1493,7 +1493,7 @@
 			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.32</VacuumResistance>
 		</statBases>
 		<recipeMaker>
-			<researchPrerequisite>Fabrication</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_ActiveLatex</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -1563,7 +1563,7 @@
 			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.68</VacuumResistance>
 		</statBases>
 		<recipeMaker>
-			<researchPrerequisite>Fabrication</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_ActiveLatex</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -1809,7 +1809,7 @@
 			<PawnBeauty>0.8</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>

@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
 
 <Defs>
-	<rjw.bondage_gear_def ParentName="BondageGearBase">
+	<rjw.bondage_gear_def ParentName="MilkCum_BondageGearBase">
 		<defName>ChastityBeltO</defName>
 		<label>chastity belt(Open)</label>
-		<description>A chastity belt which allows anal sex.</description>
-		<thingClass>rjw.bondage_gear</thingClass>
+		<description>A chastity belt which allows anal sex. Can be fitted with a hololock.</description>
 		<graphicData>
 			<texPath>Items/ChastityBeltOpen/chastity_belt_open</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -14,7 +13,23 @@
 			<li>Metallic</li>
 		</stuffCategories>
 		<costStuffCount>60</costStuffCount>
+		<recipeMaker>
+			<researchPrerequisite>MilkCum_Research_BasicBondage</researchPrerequisite>
+			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+			<workSkill>Crafting</workSkill>
+			<effectWorking>Smith</effectWorking>
+			<soundWorking>Recipe_Smith</soundWorking>
+			<unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+			<skillRequirements>
+				<Crafting>5</Crafting>
+			</skillRequirements>
+			<recipeUsers>
+				<li>FueledSmithy</li>
+				<li>ElectricSmithy</li>
+			</recipeUsers>
+		</recipeMaker>
 		<statBases>
+			<WorkToMake>4000</WorkToMake>
 			<MaxHitPoints>300</MaxHitPoints>
 			<Flammability>0.1</Flammability>
 			<DeteriorationRate>0.5</DeteriorationRate>

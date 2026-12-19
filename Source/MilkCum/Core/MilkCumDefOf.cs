@@ -100,7 +100,6 @@ public static class MilkCumDefOf
     public static JobDef MilkCum_StealMilk;
     public static JobDef MilkCum_TakeFromBedsideStation;
     public static JobDef MilkCum_EatFromBedsideStation;
-    public static WorkGiverDef MilkCum_BreastCareWork;
     public static GeneDef MilkCum_Lactation_Enhanced;
     public static GeneDef MilkCum_Lactation_Poor;
     public static GeneDef MilkCum_Permanent_Lactation;
@@ -113,7 +112,6 @@ public static class MilkCumDefOf
     public static GeneDef MilkCum_BirthLactation_Depleted;
     public static HediffDef MilkCum_RitualLetdownBoost;
     public static HediffDef MilkCum_OxytocinLetdown;
-    public static ThingDef MilkCum_OxytocinSpray;
     [MayRequireAnomaly]
     public static ThingDef MilkCum_AlienMilk;
     [MayRequireAnomaly]
@@ -126,18 +124,13 @@ public static class MilkCumDefOf
     public static ThoughtDef MilkCum_Ideo_MilkDietRequired;
     [MayRequireIdeology]
     public static ThoughtDef MilkCum_Ideo_MilkDietForbidden;
-    public static ThingDef MilkCum_MastitisSalve;
-    public static RecipeDef MilkCum_TreatMastitis;
     public static RecipeDef MilkCum_PasteurizeHumanMilk;
     public static ThingDef MilkCum_FrozenBreastMilk;
     public static RecipeDef MilkCum_PackFrozenBreastMilk;
-    public static RecipeDef MilkCum_ThawFrozenBreastMilk;
     [MayRequire("rim.job.world")]
     public static JobDef MilkCum_CoopNeuralUnbind;
     [MayRequire("rim.job.world")]
     public static JobDef MilkCum_WaitCoopUnbind;
-    public static ResearchProjectDef MilkCum_Research_BasicMilking;
-    public static ResearchProjectDef MilkCum_Research_MilkPipelines;
     public static WorkGiverDef MilkCum_MilkEntity;
     public static PawnTableDef Milk_PawnTable;
     public static PawnColumnDef Milk_MilkType;
@@ -149,45 +142,30 @@ public static class MilkCumDefOf
     public static MainButtonDef Milk_MainButton;
     
     // 成瘾系统新增定义
-    public static ChemicalDef MilkCum_Prolactin_Chemical;
     public static HediffDef MilkCum_Prolactin_Tolerance;
-    public static HediffDef MilkCum_Prolactin_Addiction;
-    public static NeedDef Chemical_MilkCum_Prolactin_Chemical;
     public static ThoughtDef MilkCum_Prolactin_Joy;
     public static HediffDef MilkCum_Prolactin_High;
     public static HediffDef MilkCum_PlugEngorged;
     public static HediffDef MilkCum_NanoSuitWrapped;
     public static HediffDef MilkCum_NanoHoodMouth;
     public static HediffDef MilkCum_NanoHoodEars;
-    public static ThoughtDef MilkCum_Prolactin_HighThought;
     public static ThoughtDef MilkCum_HadSexWhileLactating;
     public static ThoughtDef MilkCum_ForcedMilking;
     public static ThoughtDef MilkCum_PartnerAteMyProduct;
     public static ThoughtDef MilkCum_StrangerAteMyProduct;
     public static ThoughtDef MilkCum_AteStrangersMilk;
     public static ThoughtDef MilkCum_AllowedMilking;
-    public static ThoughtDef MilkCum_AddictionState;
-    public static ThoughtDef MilkCum_MilkPoolFull;
-    public static ThoughtDef MilkCum_LongTimeNotMilked;
     public static HediffDef MilkCum_Mastitis;
-    public static ThoughtDef MilkCum_Mastitis_Thought;
     public static HediffDef MilkCum_BreastsEngorged;
     public static HediffDef MilkCum_BodyFluidFacade;
     public static ThingDef MilkCum_NursingPad;
     public static ThingDef MilkCum_AbsorbentUnderwear;
-    public static ThingDef MilkCum_NippleRing;
-    public static ThingDef MilkCum_NippleBarbell;
-    public static ThingDef MilkCum_NippleClamp;
-    public static ThingDef MilkCum_NipplePastie;
-    public static ThingDef MilkCum_NippleVibrator;
-    public static ThingDef MilkCum_LactationStimBra;
     public static ThingDef MilkCum_DonorInseminationSyringe;
     /// <summary>健康页左乳状态（非 SexPart）。</summary>
     public static HediffDef MilkCum_BreastSideLeft;
     /// <summary>健康页右乳状态（非 SexPart）。</summary>
     public static HediffDef MilkCum_BreastSideRight;
     public static ThoughtDef MilkCum_MilkOverflow;
-    public static ThoughtDef MilkCum_HighToleranceLowMilk;
     public static ThoughtDef MilkCum_TreatedAsMilkLivestock;
     public static ThoughtDef MilkCum_ExclusiveNursingBond;
     public static ThoughtDef MilkCum_PoorMilkIngested;
@@ -196,8 +174,6 @@ public static class MilkCumDefOf
     public static ThoughtDef MilkCum_FirstLactationDrug;
     /// <summary>首次分娩泌乳成就类记忆。</summary>
     public static ThoughtDef MilkCum_FirstLactationBirth;
-    /// <summary>长期药物泌乳情境心情（药物诱发且持续约 15 天以上）。</summary>
-    public static ThoughtDef MilkCum_LongTermDrugLactation;
     /// <summary>3.1：被哺乳者获得「被某人哺乳」记忆，用于社交/关系。</summary>
     public static ThoughtDef MilkCum_NursedBy;
     /// <summary>3.1：哺乳者获得「哺乳了某人」记忆，用于社交/关系。</summary>
@@ -218,14 +194,11 @@ public static class MilkCumDefOf
     public static ThoughtDef MilkCum_BreastCareRelief;
     public static ThoughtDef MilkCum_BreastCarePartner;
     public static ThoughtDef MilkCum_NursingAttachment;
-    public static ThoughtDef MilkCum_RecoveringFromLactationDistress;
     public static ThoughtDef MilkCum_MilkFlavorFamiliar;
     public static ThoughtDef MilkCum_MilkFlavorUnfamiliar;
     public static ThoughtDef MilkCum_MilkTheftThrill;
     public static ThoughtDef MilkCum_UncontrolledVentShame;
     public static ThoughtDef MilkCum_KinshipMilkAwkward;
-    public static ThoughtDef MilkCum_WetNurseBond;
-    public static ThoughtDef MilkCum_MilkSiblingBond;
     public static ThoughtDef MilkCum_PhytokinDairyRefresh;
     public static ThoughtDef MilkCum_AlienDairyEerie;
     public static ThoughtDef MilkCum_FungoidFlavorSipped;

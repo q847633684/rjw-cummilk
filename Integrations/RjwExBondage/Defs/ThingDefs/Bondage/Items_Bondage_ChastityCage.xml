@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
 
 <Defs>
-	<rjw.bondage_gear_def ParentName="BondageGearBase">
+	<rjw.bondage_gear_def ParentName="MilkCum_BondageGearBase">
 		<defName>ChastityCage</defName>
-		<label>chastity Cage</label>
-		<description>A chastity cage for penises that prevents erections.</description>
-		<thingClass>rjw.bondage_gear</thingClass>
+		<label>chastity cage</label>
+		<description>A chastity cage for penises that prevents erections. Can be fitted with a hololock.</description>
 		<graphicData>
 			<texPath>Items/ChastityCage/chastity_cage</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -14,7 +13,23 @@
 			<li>Metallic</li>
 		</stuffCategories>
 		<costStuffCount>10</costStuffCount>
+		<recipeMaker>
+			<researchPrerequisite>MilkCum_Research_BasicBondage</researchPrerequisite>
+			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+			<workSkill>Crafting</workSkill>
+			<effectWorking>Smith</effectWorking>
+			<soundWorking>Recipe_Smith</soundWorking>
+			<unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+			<skillRequirements>
+				<Crafting>5</Crafting>
+			</skillRequirements>
+			<recipeUsers>
+				<li>FueledSmithy</li>
+				<li>ElectricSmithy</li>
+			</recipeUsers>
+		</recipeMaker>
 		<statBases>
+			<WorkToMake>2500</WorkToMake>
 			<MaxHitPoints>100</MaxHitPoints>
 			<Flammability>0.1</Flammability>
 			<DeteriorationRate>0.5</DeteriorationRate>
@@ -40,11 +55,10 @@
 		</HediffTargetBodyPartDefs>
 	</rjw.bondage_gear_def>
 	
-	<rjw.bondage_gear_def ParentName="BondageGearBase">
+	<rjw.bondage_gear_def ParentName="MilkCum_BondageGearBase">
 		<defName>ChastityCageSmall</defName>
 		<label>chastity cage (small)</label>
-		<description>A small chastity cage for penises that prevents erections. Prolonged use may cause a reduction of penile muscle size.</description>
-		<thingClass>rjw.bondage_gear</thingClass>
+		<description>A small chastity cage for penises that prevents erections. Prolonged use may cause a reduction of penile muscle size. Can be fitted with a hololock.</description>
 		<graphicData>
 			<texPath>Items/ChastityCage/chastity_cage</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -53,7 +67,23 @@
 			<li>Metallic</li>
 		</stuffCategories>
 		<costStuffCount>10</costStuffCount>
+		<recipeMaker>
+			<researchPrerequisite>MilkCum_Research_BasicBondage</researchPrerequisite>
+			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+			<workSkill>Crafting</workSkill>
+			<effectWorking>Smith</effectWorking>
+			<soundWorking>Recipe_Smith</soundWorking>
+			<unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+			<skillRequirements>
+				<Crafting>5</Crafting>
+			</skillRequirements>
+			<recipeUsers>
+				<li>FueledSmithy</li>
+				<li>ElectricSmithy</li>
+			</recipeUsers>
+		</recipeMaker>
 		<statBases>
+			<WorkToMake>2500</WorkToMake>
 			<MaxHitPoints>100</MaxHitPoints>
 			<Flammability>0.1</Flammability>
 			<DeteriorationRate>0.5</DeteriorationRate>
@@ -79,11 +109,10 @@
 		</HediffTargetBodyPartDefs>
 	</rjw.bondage_gear_def>
 	
-	<rjw.bondage_gear_def ParentName="BondageGearBase">
+	<rjw.bondage_gear_def ParentName="MilkCum_BondageGearBase">
 		<defName>ChastityCageMicro</defName>
 		<label>chastity cage (micro)</label>
-		<description>A micro chastity cage for penises that prevents erections. Prolonged use may cause a reduction of penile muscle size.</description>
-		<thingClass>rjw.bondage_gear</thingClass>
+		<description>A micro chastity cage for penises that prevents erections. Prolonged use may cause a reduction of penile muscle size. Can be fitted with a hololock.</description>
 		<graphicData>
 			<texPath>Items/ChastityCage/chastity_cage</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -92,7 +121,23 @@
 			<li>Metallic</li>
 		</stuffCategories>
 		<costStuffCount>10</costStuffCount>
+		<recipeMaker>
+			<researchPrerequisite>MilkCum_Research_BasicBondage</researchPrerequisite>
+			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+			<workSkill>Crafting</workSkill>
+			<effectWorking>Smith</effectWorking>
+			<soundWorking>Recipe_Smith</soundWorking>
+			<unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+			<skillRequirements>
+				<Crafting>5</Crafting>
+			</skillRequirements>
+			<recipeUsers>
+				<li>FueledSmithy</li>
+				<li>ElectricSmithy</li>
+			</recipeUsers>
+		</recipeMaker>
 		<statBases>
+			<WorkToMake>2500</WorkToMake>
 			<MaxHitPoints>100</MaxHitPoints>
 			<Flammability>0.1</Flammability>
 			<DeteriorationRate>0.5</DeteriorationRate>

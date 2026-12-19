@@ -8,6 +8,14 @@ using Verse;
 
 namespace MilkCum.Milk.Buildings;
 
+public class DefModExtension_LatexBed : DefModExtension
+{
+    public int poweredHealPerRareTick = 2;
+    public int unpoweredHealPerRareTick = 1;
+    public int restedDurationTicks = 15000;
+    public int muggyDurationTicks = 10000;
+}
+
 /// <summary>
 /// Active latex nursing bed (Single 1x2 and Double 2x2).
 /// Pauses active suit decay during sleep (wired via LatexAssimilationSystem.ShouldPauseSuitDecay),
@@ -18,6 +26,7 @@ namespace MilkCum.Milk.Buildings;
 [StaticConstructorOnStartup]
 public class Building_LatexBed : Building_Bed
 {
+    DefModExtension_LatexBed BedExt => def.GetModExtension<DefModExtension_LatexBed>();
     static readonly Texture2D TexBed1Membrane = ContentFinder<Texture2D>.Get("Things/Building/LatexBed/Bed1_Membrane", false);
     static readonly Texture2D TexBed2Ready = ContentFinder<Texture2D>.Get("Things/Building/LatexBed/Bed2_Ready", false);
     static readonly Texture2D TexBed2Sealed = ContentFinder<Texture2D>.Get("Things/Building/LatexBed/Bed2_Sealed", false);
@@ -59,7 +68,9 @@ public class Building_LatexBed : Building_Bed
         base.TickRare();
         if (!Spawned || !AnyOccupants) return;
 
-        int healAmount = IsPowered ? 2 : 1;
+        int healAmount = IsPowered ? (BedExt?.poweredHealPerRareTick ?? 2) : (BedExt?.unpoweredHealPerRareTick ?? 1);
+        int restedTicks = BedExt?.restedDurationTicks ?? 15000;
+        int muggyTicks = BedExt?.muggyDurationTicks ?? 10000;
         int slots = SleepingSlotsCount;
         for (int i = 0; i < slots; i++)
         {
@@ -73,12 +84,12 @@ public class Building_LatexBed : Building_Bed
 
             if (hasLatexSuit || skinSev >= 0.50f)
             {
-                LatexCommonUtil.ApplyTimedHediff(sleeper, MilkCumDefOf.MilkCum_LatexBedRested, 15000);
+                LatexCommonUtil.ApplyTimedHediff(sleeper, MilkCumDefOf.MilkCum_LatexBedRested, restedTicks);
                 LatexCommonUtil.RemoveHediff(sleeper, MilkCumDefOf.MilkCum_LatexBedMuggy);
             }
             else if (skinSev < 0.25f && !hasAnyLatexApparel)
             {
-                LatexCommonUtil.ApplyTimedHediff(sleeper, MilkCumDefOf.MilkCum_LatexBedMuggy, 10000);
+                LatexCommonUtil.ApplyTimedHediff(sleeper, MilkCumDefOf.MilkCum_LatexBedMuggy, muggyTicks);
             }
         }
     }

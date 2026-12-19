@@ -40,7 +40,7 @@
 		</costList>
 		<designationCategory>Production</designationCategory>
 		<researchPrerequisites>
-			<li>MilkCum_Research_IntimateApparel</li>
+			<li>MilkCum_Research_ActiveLatex</li>
 		</researchPrerequisites>
 		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
 		<minifiedDef>MinifiedThing</minifiedDef>
@@ -55,6 +55,17 @@
 			<li Class="CompProperties_Flickable" />
 			<li Class="CompProperties_Breakdownable" />
 		</comps>
+		<modExtensions>
+			<li Class="MilkCum.Milk.Buildings.DefModExtension_LivingLatexTube">
+				<maxCapacity>34.0</maxCapacity>
+				<hpPerFluidUnit>160</hpPerFluidUnit>
+				<maxHpRepairedPerPulse>4</maxHpRepairedPerPulse>
+				<humanMilkHealPerPulse>0.002</humanMilkHealPerPulse>
+				<humanMilkAssimilatedHealPerPulse>0.004</humanMilkAssimilatedHealPerPulse>
+				<humanMilkScarHealPerPulse>0.001</humanMilkScarHealPerPulse>
+				<spillFilthThreshold>2.0</spillFilthThreshold>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<ThingDef ParentName="BuildingBase">
@@ -95,7 +106,7 @@
 		</costList>
 		<designationCategory>Production</designationCategory>
 		<researchPrerequisites>
-			<li>MilkCum_Research_IntimateApparel</li>
+			<li>MilkCum_Research_ActiveLatex</li>
 		</researchPrerequisites>
 		<constructionSkillPrerequisite>5</constructionSkillPrerequisite>
 		<minifiedDef>MinifiedThing</minifiedDef>

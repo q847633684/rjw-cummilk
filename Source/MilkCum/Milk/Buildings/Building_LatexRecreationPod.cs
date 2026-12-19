@@ -9,6 +9,14 @@ using Verse;
 
 namespace MilkCum.Milk.Buildings;
 
+public class DefModExtension_LatexRecreationPod : DefModExtension
+{
+    public float joyPerHour = 0.40f;
+    public float sexPerHour = 0.35f;
+    public float milkDrainPerHour = 0.25f;
+    public int sootheDurationTicks = 30000;
+}
+
 /// <summary>
 /// Active latex recreation pod (VacuumCube assets).
 /// Restores joy &amp; RJW sex need, applies a 12h soothing buff to ease assimilation rejection pain/mood,
@@ -17,12 +25,14 @@ namespace MilkCum.Milk.Buildings;
 [StaticConstructorOnStartup]
 public class Building_LatexRecreationPod : Building_LatexOccupantPod
 {
-    const float JoyPerHour = 0.40f;
-    const float SexPerHour = 0.35f;
-    const float MilkDrainPerHour = 0.25f;
     const int PulseTicks = 60;
     const float HoursPerPulse = PulseTicks / 2500f;
-    const int SootheDurationTicks = 30000; // 12 in-game hours
+
+    DefModExtension_LatexRecreationPod RecExt => def.GetModExtension<DefModExtension_LatexRecreationPod>();
+    float JoyPerHour => RecExt?.joyPerHour ?? 0.40f;
+    float SexPerHour => RecExt?.sexPerHour ?? 0.35f;
+    float MilkDrainPerHour => RecExt?.milkDrainPerHour ?? 0.25f;
+    int SootheDurationTicks => RecExt?.sootheDurationTicks ?? 30000;
 
     static readonly Texture2D TexUnpowered = ContentFinder<Texture2D>.Get("Things/Building/LatexRecreationPod/VacuumCube_Unpowered", false);
     static readonly Texture2D TexReady = ContentFinder<Texture2D>.Get("Things/Building/LatexRecreationPod/VacuumCube_Ready", false);

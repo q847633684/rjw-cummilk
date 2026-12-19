@@ -18,7 +18,7 @@
 			<li>ElectricTailoringBench</li>
 			<li>HandTailoringBench</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+		<researchPrerequisite>MilkCum_Research_ActiveLatex</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
@@ -72,7 +72,7 @@
 			<li>ElectricTailoringBench</li>
 			<li>HandTailoringBench</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+		<researchPrerequisite>MilkCum_Research_ActiveLatex</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
@@ -126,7 +126,7 @@
 			<li>ElectricTailoringBench</li>
 			<li>HandTailoringBench</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+		<researchPrerequisite>MilkCum_Research_ActiveLatex</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
@@ -183,7 +183,7 @@
 			<li>ElectricTailoringBench</li>
 			<li>HandTailoringBench</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+		<researchPrerequisite>MilkCum_Research_TransparentLatex</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
@@ -237,7 +237,7 @@
 			<li>ElectricTailoringBench</li>
 			<li>HandTailoringBench</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+		<researchPrerequisite>MilkCum_Research_TransparentLatex</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
@@ -291,7 +291,7 @@
 			<li>ElectricTailoringBench</li>
 			<li>HandTailoringBench</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+		<researchPrerequisite>MilkCum_Research_TransparentLatex</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
@@ -479,7 +479,7 @@
 		<recipeUsers>
 			<li>FabricationBench</li>
 		</recipeUsers>
-		<researchPrerequisite>Fabrication</researchPrerequisite>
+		<researchPrerequisite>MilkCum_Research_TransparentLatex</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
@@ -532,7 +532,7 @@
 		<recipeUsers>
 			<li>FabricationBench</li>
 		</recipeUsers>
-		<researchPrerequisite>Fabrication</researchPrerequisite>
+		<researchPrerequisite>MilkCum_Research_TransparentLatex</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
@@ -585,7 +585,7 @@
 		<recipeUsers>
 			<li>FabricationBench</li>
 		</recipeUsers>
-		<researchPrerequisite>PoweredArmor</researchPrerequisite>
+		<researchPrerequisite>MilkCum_Research_ActiveExosuits</researchPrerequisite>
 		<skillRequirements>
 			<Crafting>12</Crafting>
 		</skillRequirements>
@@ -677,7 +677,7 @@
 		<recipeUsers>
 			<li>FabricationBench</li>
 		</recipeUsers>
-		<researchPrerequisite>PoweredArmor</researchPrerequisite>
+		<researchPrerequisite>MilkCum_Research_ActiveExosuits</researchPrerequisite>
 		<skillRequirements>
 			<Crafting>12</Crafting>
 		</skillRequirements>
@@ -754,7 +754,7 @@
 		<recipeUsers>
 			<li>FabricationBench</li>
 		</recipeUsers>
-		<researchPrerequisite>Fabrication</researchPrerequisite>
+		<researchPrerequisite>MilkCum_Research_ActiveExosuits</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>

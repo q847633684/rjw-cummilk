@@ -107,30 +107,17 @@ public static class LatexApparelVisualCache
 
     public static LatexVisualMode GetVisualMode(Apparel apparel)
     {
-        ThingDef def = apparel?.def;
-        if (def == null) return LatexVisualMode.None;
+        if (apparel == null) return LatexVisualMode.None;
 
-        switch (def.defName)
+        Comp_NanoBodysuit nano = apparel.TryGetComp<Comp_NanoBodysuit>();
+        if (nano != null)
         {
-            case "LL_LivingLatexCatsuit":
-            case "LL_LivingLatexHarness":
-            case "LL_LivingLatexKittenMask":
-                return LatexVisualMode.ActiveOpaque;
-
-            case "LL_TransparentLivingLatexCatsuit":
-            case "LL_TransparentLivingLatexHarness":
-            case "LL_TransparentLivingLatexKittenMask":
-                return LatexVisualMode.ActiveTransparent;
-
-            case "MilkCum_NanoBodysuit":
-                Comp_NanoBodysuit nano = apparel.TryGetComp<Comp_NanoBodysuit>();
-                return nano != null && nano.TransparentMode
-                    ? LatexVisualMode.ActiveTransparent
-                    : LatexVisualMode.ActiveOpaque;
-
-            default:
-                return LatexVisualMode.None;
+            return nano.TransparentMode
+                ? LatexVisualMode.ActiveTransparent
+                : LatexVisualMode.ActiveOpaque;
         }
+
+        return apparel.TryGetComp<Comp_LivingLatexSuit>()?.SuitProps?.visualMode ?? LatexVisualMode.None;
     }
 
     public static Color GetLineageTint(LivingLatexLineage lineage) => lineage switch
