@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>MilkCum_NeuralKeyring</defName>
+		<label>neural keyring</label>
+		<labelNoun>a neural keyring</labelNoun>
+		<description>An installed brain implant that stores holographic cryptographic keys directly in neural memory. Each key exists in only one place at a time: importing a physical Holokey destroys the item, and exporting writes a new physical Holokey while erasing the stored entry.</description>
+		<descriptionHyperlinks>
+			<ThingDef>MilkCum_NeuralKeyringImplant</ThingDef>
+		</descriptionHyperlinks>
+		<comps>
+			<li Class="MilkCum.RJW.HediffCompProperties_NeuralKeyring" />
+		</comps>
+	</HediffDef>
+
+	<ThingDef ParentName="BodyPartBionicBase">
+		<defName>MilkCum_NeuralKeyringImplant</defName>
+		<label>neural keyring implant</label>
+		<description>A spacer brain chip designed to hold holographic cryptographic keys for hololocked gear. Keys survive surgical removal — even from a corpse — and remain strictly unique across the world.</description>
+		<descriptionHyperlinks>
+			<RecipeDef>MilkCum_InstallNeuralKeyring</RecipeDef>
+			<HediffDef>MilkCum_NeuralKeyring</HediffDef>
+		</descriptionHyperlinks>
+		<stackLimit>1</stackLimit>
+		<graphicData>
+			<texPath>Things/Item/Health/HealthItem</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>0.80</drawSize>
+			<color>(140,185,220)</color>
+		</graphicData>
+		<statBases>
+			<WorkToMake>18000</WorkToMake>
+			<MarketValue>650</MarketValue>
+			<Mass>0.3</Mass>
+		</statBases>
+		<costList>
+			<Plasteel>15</Plasteel>
+			<Gold>5</Gold>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MilkCum_Research_AdvancedBondage</researchPrerequisite>
+			<recipeUsers>
+				<li>FabricationBench</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>8</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<comps>
+			<li Class="MilkCum.RJW.CompProperties_NeuralKeyringStorage" />
+		</comps>
+	</ThingDef>
+</Defs>

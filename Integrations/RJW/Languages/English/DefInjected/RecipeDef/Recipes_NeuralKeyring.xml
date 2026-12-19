@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_InstallNeuralKeyring.label>install neural keyring</MilkCum_InstallNeuralKeyring.label>
+	<MilkCum_InstallNeuralKeyring.description>Install a neural keyring chip in the brain. Any keys stored in the chip are transferred into neural memory.</MilkCum_InstallNeuralKeyring.description>
+	<MilkCum_InstallNeuralKeyring.jobString>Installing neural keyring.</MilkCum_InstallNeuralKeyring.jobString>
+	<MilkCum_RemoveNeuralKeyring.label>remove neural keyring</MilkCum_RemoveNeuralKeyring.label>
+	<MilkCum_RemoveNeuralKeyring.description>Remove a neural keyring chip from the brain, preserving all stored holographic keys inside the removed implant.</MilkCum_RemoveNeuralKeyring.description>
+	<MilkCum_RemoveNeuralKeyring.jobString>Removing neural keyring.</MilkCum_RemoveNeuralKeyring.jobString>
+	<MilkCum_ForceRemoveLockedApparel.label>force-remove hololocked apparel</MilkCum_ForceRemoveLockedApparel.label>
+	<MilkCum_ForceRemoveLockedApparel.description>Cut away one hololocked garment without its key. Destroys the hololock with no refund and carries a risk of minor burns.</MilkCum_ForceRemoveLockedApparel.description>
+	<MilkCum_ForceRemoveLockedApparel.jobString>Force-removing hololocked apparel.</MilkCum_ForceRemoveLockedApparel.jobString>
+</LanguageData>

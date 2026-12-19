@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using MilkCum.Core;
 using MilkCum.Milk.Helpers;
 using RimWorld;
-using rjw;
 using UnityEngine;
 using Verse;
 
@@ -63,20 +62,10 @@ public class Comp_NanoBodysuit : ThingComp
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);
-        if (Props.startLocked && !respawningAfterLoad)
-        {
-            bodyLocked = true;
-            hoodLocked = true;
-        }
     }
 
     public void NotifyEquipped(Pawn pawn)
     {
-        if (Props.startLocked)
-        {
-            bodyLocked = true;
-            hoodLocked = true;
-        }
         SyncEffects(pawn);
         Dirty(pawn);
     }
@@ -115,7 +104,7 @@ public class Comp_NanoBodysuit : ThingComp
 
         yield return CycleBodyGizmo(wearer);
         yield return CycleHoodGizmo(wearer);
-        if (Suit.TryGetComp<CompHoloCryptoStamped>() != null)
+        if (Comp_LockableApparel.IsLockedApparel(Suit))
         {
             yield return LockGizmo(wearer, body: true);
             yield return LockGizmo(wearer, body: false);
@@ -177,17 +166,6 @@ public class Comp_NanoBodysuit : ThingComp
     void MarkSwitched()
     {
         lastSwitchTick = Find.TickManager?.TicksGame ?? 0;
-    }
-
-    public void CopyFormFrom(Comp_NanoBodysuit other)
-    {
-        if (other == null) return;
-        bodyForm = other.bodyForm;
-        hoodForm = other.hoodForm;
-        openBreasts = other.openBreasts;
-        openGenitals = other.openGenitals;
-        openAnus = other.openAnus;
-        hoodBeforeNeed = other.hoodBeforeNeed;
     }
 
     void TickAi(Pawn pawn)

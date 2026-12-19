@@ -115,7 +115,7 @@ public static class FuckMachineAccess
         if (!checkBondageSeal) return false;
         foreach (Apparel a in pawn.apparel.WornApparel)
         {
-            if (a?.def is not bondage_gear_def bg || !bg.blocks_vagina) continue;
+            if (!RjwBondageHelper.ApparelBlocksVagina(a)) continue;
             if (BondageSealIgnoredForAccess(a)) continue;
             return true;
         }

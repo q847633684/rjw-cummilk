@@ -790,5 +790,31 @@
     <MilkCum.NanoSuitBodyLocked>The nano suit is sealed and the body form is locked.</MilkCum.NanoSuitBodyLocked>
     <MilkCum.NanoMouthLockedAlert>Nano hood locked and hungry</MilkCum.NanoMouthLockedAlert>
     <MilkCum.NanoMouthLockedAlertDesc>A colonist is hungry while the nano hood covers the mouth and that hood is locked. Unlock the hood or feed them.</MilkCum.NanoMouthLockedAlertDesc>
+    <MilkCum.Lock.InspectEngraving>Engraving: {0}</MilkCum.Lock.InspectEngraving>
+    <MilkCum.Lock.InspectKey>Crypto key: {0}</MilkCum.Lock.InspectKey>
+    <MilkCum.Lock.InstallLockGizmo>Fit hololock</MilkCum.Lock.InstallLockGizmo>
+    <MilkCum.Lock.InstallLockGizmoDesc>Consume 1 Hololock to lock {0} in place (preserving quality, HP, color, and form) and mint a unique new key.</MilkCum.Lock.InstallLockGizmoDesc>
+    <MilkCum.Lock.InstallLockOption>Fit hololock on {0}</MilkCum.Lock.InstallLockOption>
+    <MilkCum.Lock.InstallLockTargetOption>Fit hololock on {1}'s {0}</MilkCum.Lock.InstallLockTargetOption>
+    <MilkCum.Lock.UnlockGizmo>Unlock hololock</MilkCum.Lock.UnlockGizmo>
+    <MilkCum.Lock.UnlockGizmoDesc>Use the unique key ("{1}") to unlock {0}, consuming the key and refunding 1 clean Hololock (keeping it worn).</MilkCum.Lock.UnlockGizmoDesc>
+    <MilkCum.Lock.UnlockOption>Unlock {0} (keep worn)</MilkCum.Lock.UnlockOption>
+    <MilkCum.Lock.UnlockAndRemoveOption>Unlock and remove {0}</MilkCum.Lock.UnlockAndRemoveOption>
+    <MilkCum.Lock.LockedWithKey>Locked {0} ("{1}") and spawned 1 matching Holokey.</MilkCum.Lock.LockedWithKey>
+    <MilkCum.Lock.LockedToKeyring>Locked {0} ("{1}"). The unique key was stored directly in {2}'s neural keyring.</MilkCum.Lock.LockedToKeyring>
+    <MilkCum.Lock.UnlockedRefund>Unlocked {0} ("{1}"). The key was destroyed and 1 clean Hololock was returned.</MilkCum.Lock.UnlockedRefund>
+    <MilkCum.Lock.ForceRemoved>Force-removed {1} from {0}; the hololock was destroyed without refund.</MilkCum.Lock.ForceRemoved>
+    <MilkCum.NeuralKeyring.InspectCount>Stored neural keys: {0}</MilkCum.NeuralKeyring.InspectCount>
+    <MilkCum.NeuralKeyring.GizmoLabel>Neural keys ({0})</MilkCum.NeuralKeyring.GizmoLabel>
+    <MilkCum.NeuralKeyring.GizmoDesc>Inspect and export unique holokeys stored in the brain implant. Exporting spawns 1 physical Holokey and deletes the stored entry.</MilkCum.NeuralKeyring.GizmoDesc>
+    <MilkCum.NeuralKeyring.Empty>(no stored keys)</MilkCum.NeuralKeyring.Empty>
+    <MilkCum.NeuralKeyring.ImportOption>Import key "{0}" into neural keyring (destroys item)</MilkCum.NeuralKeyring.ImportOption>
+    <MilkCum.NeuralKeyring.ExportOption>Export "{0}" ({1}) as physical Holokey</MilkCum.NeuralKeyring.ExportOption>
+    <MilkCum.NeuralKeyring.DuplicateKey>Key "{0}" is already stored in this neural keyring</MilkCum.NeuralKeyring.DuplicateKey>
+    <MilkCum.NeuralKeyring.Imported>Imported key "{0}" into the neural keyring and destroyed the physical Holokey.</MilkCum.NeuralKeyring.Imported>
+    <MilkCum.NeuralKeyring.Exported>Exported key "{0}" as a physical Holokey and removed the neural entry.</MilkCum.NeuralKeyring.Exported>
+    <MilkCum.NeuralKeyring.Extracted>Removed neural keyring chip from {0} ({1} keys preserved).</MilkCum.NeuralKeyring.Extracted>
+    <MilkCum.NeuralKeyring.InstallFailedRefund>Neural keyring surgery on {0} failed; refunded the chip with {1} unique keys intact.</MilkCum.NeuralKeyring.InstallFailedRefund>
+    <MilkCum.NeuralKeyring.ExtractCorpseOption>Extract neural keyring chip from {0}</MilkCum.NeuralKeyring.ExtractCorpseOption>
 </LanguageData>
 

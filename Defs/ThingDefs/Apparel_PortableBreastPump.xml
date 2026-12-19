@@ -65,6 +65,15 @@
 				<letdownMult>1.15</letdownMult>
 				<inflammationPulse>-0.005</inflammationPulse>
 			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+				<hasLockedPumpStats>true</hasLockedPumpStats>
+				<lockedUnitsPerHour>0.55</lockedUnitsPerHour>
+				<lockedLetdownMult>1.2</lockedLetdownMult>
+				<hasLockedInflammationPulse>true</hasLockedInflammationPulse>
+				<lockedInflammationPulse>-0.004</lockedInflammationPulse>
+			</li>
 		</comps>
 	</ThingDef>
 </Defs>

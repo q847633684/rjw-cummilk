@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_NeuralKeyring.label>neural keyring</MilkCum_NeuralKeyring.label>
+	<MilkCum_NeuralKeyring.labelNoun>a neural keyring</MilkCum_NeuralKeyring.labelNoun>
+	<MilkCum_NeuralKeyring.description>An installed brain implant that stores holographic cryptographic keys directly in neural memory. Each key exists in only one place at a time: importing a physical Holokey destroys the item, and exporting writes a new physical Holokey while erasing the stored entry.</MilkCum_NeuralKeyring.description>
+</LanguageData>

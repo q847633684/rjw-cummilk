@@ -773,5 +773,31 @@
     <MilkCum.NanoSuitBodyLocked>纳米衣处于连体衣包裹，且身体形态已上锁。</MilkCum.NanoSuitBodyLocked>
     <MilkCum.NanoMouthLockedAlert>纳米头套锁住嘴且饥饿</MilkCum.NanoMouthLockedAlert>
     <MilkCum.NanoMouthLockedAlertDesc>有殖民者饥饿，但纳米头套盖住嘴且已上锁。请解锁头套或喂食。</MilkCum.NanoMouthLockedAlertDesc>
+    <MilkCum.Lock.InspectEngraving>刻字：{0}</MilkCum.Lock.InspectEngraving>
+    <MilkCum.Lock.InspectKey>加密密钥：{0}</MilkCum.Lock.InspectKey>
+    <MilkCum.Lock.InstallLockGizmo>加装全息锁</MilkCum.Lock.InstallLockGizmo>
+    <MilkCum.Lock.InstallLockGizmoDesc>消耗 1 枚全息锁就地锁定 {0}（保留品质、耐久、颜色与形态），并生成唯一新密钥。</MilkCum.Lock.InstallLockGizmoDesc>
+    <MilkCum.Lock.InstallLockOption>加装全息锁：{0}</MilkCum.Lock.InstallLockOption>
+    <MilkCum.Lock.InstallLockTargetOption>将全息锁装在 {1} 的 {0} 上</MilkCum.Lock.InstallLockTargetOption>
+    <MilkCum.Lock.UnlockGizmo>解除全息锁</MilkCum.Lock.UnlockGizmo>
+    <MilkCum.Lock.UnlockGizmoDesc>使用唯一配对密钥（“{1}”）解锁 {0}，销毁/删除该密钥并退还 1 枚全息锁（衣物留在身上）。</MilkCum.Lock.UnlockGizmoDesc>
+    <MilkCum.Lock.UnlockOption>解锁 {0}（保留穿戴）</MilkCum.Lock.UnlockOption>
+    <MilkCum.Lock.UnlockAndRemoveOption>解锁并脱下 {0}</MilkCum.Lock.UnlockAndRemoveOption>
+    <MilkCum.Lock.LockedWithKey>已锁定 {0}（“{1}”），并生成 1 枚配对全息钥匙。</MilkCum.Lock.LockedWithKey>
+    <MilkCum.Lock.LockedToKeyring>已锁定 {0}（“{1}”），唯一密钥已直接写入 {2} 的神经密钥环。</MilkCum.Lock.LockedToKeyring>
+    <MilkCum.Lock.UnlockedRefund>已解锁 {0}（“{1}”），旧密钥已失效销毁并退还 1 枚全息锁。</MilkCum.Lock.UnlockedRefund>
+    <MilkCum.Lock.ForceRemoved>已强拆 {0} 的 {1}；全息锁已销毁（未退还）。</MilkCum.Lock.ForceRemoved>
+    <MilkCum.NeuralKeyring.InspectCount>已存储神经密钥：{0}</MilkCum.NeuralKeyring.InspectCount>
+    <MilkCum.NeuralKeyring.GizmoLabel>神经密钥 ({0})</MilkCum.NeuralKeyring.GizmoLabel>
+    <MilkCum.NeuralKeyring.GizmoDesc>查看并导出脑部芯片内保存的唯一全息密钥。导出会生成 1 枚实体 Holokey 并立即移除脑内条目。</MilkCum.NeuralKeyring.GizmoDesc>
+    <MilkCum.NeuralKeyring.Empty>（无已存储密钥）</MilkCum.NeuralKeyring.Empty>
+    <MilkCum.NeuralKeyring.ImportOption>导入密钥“{0}”到神经芯片（销毁实体钥匙）</MilkCum.NeuralKeyring.ImportOption>
+    <MilkCum.NeuralKeyring.ExportOption>导出“{0}”（{1}）为实体 Holokey</MilkCum.NeuralKeyring.ExportOption>
+    <MilkCum.NeuralKeyring.DuplicateKey>神经芯片内已存在密钥“{0}”</MilkCum.NeuralKeyring.DuplicateKey>
+    <MilkCum.NeuralKeyring.Imported>已将密钥“{0}”导入神经密钥环，原实体钥匙已销毁。</MilkCum.NeuralKeyring.Imported>
+    <MilkCum.NeuralKeyring.Exported>已将密钥“{0}”导出为实体 Holokey，脑内条目已删除。</MilkCum.NeuralKeyring.Exported>
+    <MilkCum.NeuralKeyring.Extracted>已从 {0} 摘除神经密钥环芯片（保留 {1} 枚密钥）。</MilkCum.NeuralKeyring.Extracted>
+    <MilkCum.NeuralKeyring.InstallFailedRefund>对 {0} 的神经密钥环植入失败；为防丢失唯一密钥，已退回带 {1} 枚密钥的芯片。</MilkCum.NeuralKeyring.InstallFailedRefund>
+    <MilkCum.NeuralKeyring.ExtractCorpseOption>摘除 {0} 的神经密钥环芯片</MilkCum.NeuralKeyring.ExtractCorpseOption>
 </LanguageData>
 

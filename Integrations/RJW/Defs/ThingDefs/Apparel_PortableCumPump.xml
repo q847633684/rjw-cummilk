@@ -65,6 +65,12 @@
 				<fluidPerHour>3</fluidPerHour>
 				<minFluid>1</minFluid>
 			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<blocksPenisWhenLocked>true</blocksPenisWhenLocked>
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+				<hasLockedPumpStats>true</hasLockedPumpStats>
+				<lockedFluidPerHour>4</lockedFluidPerHour>
+			</li>
 		</comps>
 	</ThingDef>
 </Defs>

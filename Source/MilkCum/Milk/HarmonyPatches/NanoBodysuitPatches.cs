@@ -3,7 +3,6 @@ using HarmonyLib;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
 using RimWorld;
-using rjw;
 using UnityEngine;
 using Verse;
 using Verse.AI;
@@ -150,35 +149,5 @@ public static class Patch_NanoBodysuitStartJob
     {
         if (__instance == null) return;
         NanoBodysuitUtility.NotifyJobStarting(_pawnField(__instance), newJob);
-    }
-}
-
-[HarmonyPatch(typeof(CompUnlockBondageGear), nameof(CompUnlockBondageGear.DoEffect))]
-public static class Patch_NanoBodysuitHolokey
-{
-    public static bool Prefix(CompUnlockBondageGear __instance, Pawn p)
-    {
-        if (p?.apparel?.WornApparel == null) return true;
-        CompHoloCryptoStamped keyStamp = __instance.parent?.TryGetComp<CompHoloCryptoStamped>();
-        if (keyStamp == null) return true;
-
-        Apparel lockedApp = null;
-        var worn = p.apparel.WornApparel;
-        for (int i = 0; i < worn.Count; i++)
-        {
-            Apparel app = worn[i];
-            CompHoloCryptoStamped stamp = app?.TryGetComp<CompHoloCryptoStamped>();
-            if (stamp == null || !stamp.matches(keyStamp)) continue;
-            lockedApp = app;
-            break;
-        }
-        Comp_NanoBodysuit nano = lockedApp?.TryGetComp<Comp_NanoBodysuit>();
-        if (nano == null) return true;
-
-        nano.SetSideLocked(true, false);
-        nano.SetSideLocked(false, false);
-        Messages.Message("MilkCum.NanoSuitUnlockedByKey".Translate(lockedApp.LabelCap), p, MessageTypeDefOf.SilentInput);
-        __instance.parent.Destroy();
-        return false;
     }
 }

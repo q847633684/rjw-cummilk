@@ -60,9 +60,7 @@ public static class NanoBodysuitUtility
     };
 
     public static bool IsNanoSuit(Thing thing)
-        => thing?.def != null
-            && (thing.def == MilkCumDefOf.MilkCum_NanoBodysuit
-                || thing.def == MilkCumDefOf.MilkCum_LockedNanoBodysuit);
+        => thing?.def != null && thing.def == MilkCumDefOf.MilkCum_NanoBodysuit;
 
     public static Comp_NanoBodysuit GetWornComp(Pawn pawn)
     {
@@ -185,7 +183,7 @@ public static class NanoBodysuitUtility
     public static bool CanOperateLock(Pawn actor, Apparel suit)
     {
         if (actor == null || suit == null) return false;
-        if (suit.TryGetComp<rjw.CompHoloCryptoStamped>() == null) return true;
+        if (!Comp_LockableApparel.IsLockedApparel(suit)) return true;
         return MilkCum.RJW.RjwBondageHelper.HasMatchingHolokey(actor, suit);
     }
 

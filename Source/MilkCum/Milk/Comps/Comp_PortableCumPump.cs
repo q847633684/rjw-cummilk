@@ -16,11 +16,6 @@ public class Comp_PortableCumPump : Comp_PortableGenitalPumpBase
     protected override string StoredScribeKey => "MilkCum.PortableCumPumpStored";
     protected override string KeyPrefix => "MilkCum.PortableCumPump";
 
-    protected override bool IsLockedPumpDef()
-        => parent?.def != null
-            && MilkCumDefOf.MilkCum_LockedPortableCumPump != null
-            && parent.def == MilkCumDefOf.MilkCum_LockedPortableCumPump;
-
     static Texture2D _gizmoIcon;
     protected override Texture2D GizmoIcon =>
         _gizmoIcon ??= ContentFinder<Texture2D>.Get("Things/Item/Apparel/PortableCumPump", reportFailure: false)

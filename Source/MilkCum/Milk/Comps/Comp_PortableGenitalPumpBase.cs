@@ -42,7 +42,10 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
     int lastWearerId = -1;
 
     public bool AutoPump => autoPump;
-    public bool IsLockedPump => IsLockedPumpDef();
+    public bool IsLockedPump => Comp_LockableApparel.IsLockedApparel(parent as Apparel);
+
+    float EffectiveFluidPerHour =>
+        parent.TryGetComp<Comp_LockableApparel>()?.GetEffectiveFluidPerHour(BaseProps.fluidPerHour) ?? BaseProps.fluidPerHour;
 
     internal void SetAutoPump(bool on)
     {
@@ -50,7 +53,6 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         autoPump = on;
     }
 
-    protected abstract bool IsLockedPumpDef();
     protected abstract string AutoScribeKey { get; }
     protected abstract string StoredScribeKey { get; }
     protected abstract string KeyPrefix { get; }
@@ -260,7 +262,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         float hours = GenTicks.TickRareInterval / (float)GenDate.TicksPerHour;
         float health = Mathf.Clamp(wearer.HealthScale, 0.25f, 1f);
         float scale = Mathf.Clamp(capacity / 25f, 0.35f, 2.5f);
-        float want = Mathf.Max(0f, BaseProps.fluidPerHour) * hours * health * scale;
+        float want = Mathf.Max(0f, EffectiveFluidPerHour) * hours * health * scale;
 
         if (fluid != null && capacity >= BaseProps.minFluid && reservoir >= BaseProps.minFluid)
         {
@@ -363,7 +365,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
 
             if (RjwBondageHelper.IsOtherGenitalChastityBlocking(ap.Wearer))
                 s += "\n" + $"{KeyPrefix}BlockedByChastity".Translate();
-            if (IsLockedPumpDef() && RjwBondageHelper.IsLockedGenitalPumpSealed(ap.Wearer))
+            if (IsLockedPump && RjwBondageHelper.IsLockedGenitalPumpSealed(ap.Wearer))
                 s += "\n" + $"{KeyPrefix}LockedOffSeal".Translate();
             else if (!autoPump)
                 s += "\n" + $"{KeyPrefix}OffConsequence".Translate();
@@ -385,14 +387,14 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
     {
         foreach (Gizmo g in base.CompGetGizmosExtra())
             yield return g;
-        if (parent is Apparel { Wearer: null } && !IsLockedPumpDef())
+        if (parent is Apparel { Wearer: null } && !IsLockedPump)
             yield return MakeToggleGizmo();
     }
 
     Command_Toggle MakeToggleGizmo()
     {
         Pawn wearer = (parent as Apparel)?.Wearer;
-        bool locked = IsLockedPumpDef();
+        bool locked = IsLockedPump;
         var g = new Command_Toggle
         {
             defaultLabel = autoPump ? $"{KeyPrefix}On".Translate() : $"{KeyPrefix}Off".Translate(),
@@ -421,7 +423,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
     bool TryAuthorizeToggle(Pawn wearer, out string failKey)
     {
         failKey = null;
-        if (!IsLockedPumpDef())
+        if (!IsLockedPump)
             return true;
         if (wearer == null)
         {

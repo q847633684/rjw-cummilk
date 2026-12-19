@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<RecipeDef ParentName="SurgeryInstallImplantBase">
+		<defName>MilkCum_InstallNeuralKeyring</defName>
+		<label>install neural keyring</label>
+		<description>Install a neural keyring chip in the brain. Any keys stored in the chip are transferred into neural memory.</description>
+		<descriptionHyperlinks>
+			<ThingDef>MilkCum_NeuralKeyringImplant</ThingDef>
+			<HediffDef>MilkCum_NeuralKeyring</HediffDef>
+		</descriptionHyperlinks>
+		<workerClass>MilkCum.RJW.Recipe_InstallNeuralKeyring</workerClass>
+		<jobString>Installing neural keyring.</jobString>
+		<skillRequirements>
+			<Medicine>6</Medicine>
+		</skillRequirements>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>MilkCum_NeuralKeyringImplant</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>MilkCum_NeuralKeyringImplant</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<appliedOnFixedBodyParts>
+			<li>Brain</li>
+		</appliedOnFixedBodyParts>
+		<addsHediff>MilkCum_NeuralKeyring</addsHediff>
+	</RecipeDef>
+
+	<RecipeDef ParentName="SurgeryRemoveImplantBase">
+		<defName>MilkCum_RemoveNeuralKeyring</defName>
+		<label>remove neural keyring</label>
+		<description>Remove a neural keyring chip from the brain, preserving all stored holographic keys inside the removed implant.</description>
+		<descriptionHyperlinks>
+			<ThingDef>MilkCum_NeuralKeyringImplant</ThingDef>
+			<HediffDef>MilkCum_NeuralKeyring</HediffDef>
+		</descriptionHyperlinks>
+		<workerClass>MilkCum.RJW.Recipe_RemoveNeuralKeyring</workerClass>
+		<jobString>Removing neural keyring.</jobString>
+		<skillRequirements>
+			<Medicine>6</Medicine>
+		</skillRequirements>
+		<removesHediff>MilkCum_NeuralKeyring</removesHediff>
+	</RecipeDef>
+
+	<RecipeDef ParentName="SurgeryFlesh">
+		<defName>MilkCum_ForceRemoveLockedApparel</defName>
+		<label>force-remove hololocked apparel</label>
+		<description>Cut away one hololocked garment without its key. Destroys the hololock with no refund and carries a risk of minor burns.</description>
+		<workerClass>MilkCum.RJW.Recipe_ForceRemoveLockedApparel</workerClass>
+		<jobString>Force-removing hololocked apparel.</jobString>
+		<workAmount>2200</workAmount>
+		<hideBodyPartNames>true</hideBodyPartNames>
+		<targetsBodyPart>false</targetsBodyPart>
+		<isViolation>false</isViolation>
+		<anesthetize>true</anesthetize>
+		<surgerySuccessChanceFactor>0.85</surgerySuccessChanceFactor>
+		<recipeUsers>
+			<li>Human</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+		</recipeUsers>
+		<workSkill>Medicine</workSkill>
+		<workSkillLearnFactor>1.5</workSkillLearnFactor>
+		<skillRequirements>
+			<Medicine>6</Medicine>
+		</skillRequirements>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Medicine</li>
+					</categories>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>Medicine</li>
+			</categories>
+		</fixedIngredientFilter>
+	</RecipeDef>
+</Defs>

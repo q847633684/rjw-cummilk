@@ -70,74 +70,8 @@
 		</thingCategories>
 		<comps>
 			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableBreastPump">
-				<unitsPerHour>0.4</unitsPerHour>
-				<minFullness>0.05</minFullness>
-				<letdownMult>1.15</letdownMult>
-				<inflammationPulse>-0.005</inflammationPulse>
-			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableCumPump" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableVaginaPump" />
-		</comps>
-	</ThingDef>
-
-	<ThingDef ParentName="ApparelMakeableBase" MayRequire="rim.job.world">
-		<defName>MilkCum_LockedNanoBodysuit</defName>
-		<label>locked nano bodysuit</label>
-		<description>A nano bodysuit fitted with a hololock. The wearer cannot remove it. Body and hood forms stay locked until someone with the matching Holokey opens that side.</description>
-		<thingClass>MilkCum.Milk.Apparel_NanoBodysuit</thingClass>
-		<tickerType>Rare</tickerType>
-		<techLevel>Spacer</techLevel>
-		<graphicData>
-			<texPath>Things/Item/Apparel/MilkCum_NanoBodysuit</texPath>
-			<graphicClass>Graphic_Single</graphicClass>
-		</graphicData>
-		<statBases>
-			<MaxHitPoints>200</MaxHitPoints>
-			<Mass>3.2</Mass>
-			<ArmorRating_Sharp>1.0</ArmorRating_Sharp>
-			<ArmorRating_Blunt>1.0</ArmorRating_Blunt>
-			<ArmorRating_Heat>1.0</ArmorRating_Heat>
-			<Insulation_Cold>500</Insulation_Cold>
-			<Insulation_Heat>500</Insulation_Heat>
-			<EquipDelay>2</EquipDelay>
-		</statBases>
-		<equippedStatOffsets>
-			<MoveSpeed>2.0</MoveSpeed>
-			<SocialImpact>0.5</SocialImpact>
-			<PainShockThreshold>0.90</PainShockThreshold>
-			<PsychicSensitivity>0.5</PsychicSensitivity>
-			<NegotiationAbility>0.5</NegotiationAbility>
-			<TradePriceImprovement>0.5</TradePriceImprovement>
-			<WorkSpeedGlobal>1.0</WorkSpeedGlobal>
-		</equippedStatOffsets>
-		<equippedStatFactors>
-			<CarryingCapacity>2.0</CarryingCapacity>
-		</equippedStatFactors>
-		<apparel>
-			<bodyPartGroups>
-				<li>Torso</li>
-				<li>Neck</li>
-				<li>Shoulders</li>
-				<li>Arms</li>
-				<li>Legs</li>
-			</bodyPartGroups>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoSuit/LatexBodySuit</wornGraphicPath>
-			<layers>
-				<li>OnSkin</li>
-			</layers>
-			<tags>
-				<li>Spacer</li>
-			</tags>
-			<developmentalStageFilter>Adult</developmentalStageFilter>
-		</apparel>
-		<thingCategories>
-			<li>MilkCum_FluidCare</li>
-		</thingCategories>
-		<comps>
-			<li Class="rjw.CompProperties_HoloCryptoStamped" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit">
-				<startLocked>true</startLocked>
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
 			<li Class="MilkCum.Milk.Comps.CompProperties_PortableBreastPump">
 				<unitsPerHour>0.4</unitsPerHour>

@@ -37,6 +37,15 @@ public class Comp_PortableBreastPump : ThingComp
     public bool AutoPump => autoPump;
     public bool IsLockedPump => IsLockedPumpDef();
 
+    float EffectiveUnitsPerHour =>
+        parent.TryGetComp<Comp_LockableApparel>()?.GetEffectiveUnitsPerHour(Props.unitsPerHour) ?? Props.unitsPerHour;
+
+    float EffectiveLetdownMult =>
+        parent.TryGetComp<Comp_LockableApparel>()?.GetEffectiveLetdownMult(Props.letdownMult) ?? Props.letdownMult;
+
+    float EffectiveInflammationPulse =>
+        parent.TryGetComp<Comp_LockableApparel>()?.GetEffectiveInflammationPulse(Props.inflammationPulse) ?? Props.inflammationPulse;
+
     internal void SetAutoPump(bool on)
     {
         if (autoPump == on) return;
@@ -151,7 +160,7 @@ public class Comp_PortableBreastPump : ThingComp
         if (TryBedsideSleepSkimWant(wearer, eq, hours, out float skimWant))
             want = skimWant;
         else
-            want = Mathf.Max(0f, Props.unitsPerHour) * hours * health * decompress;
+            want = Mathf.Max(0f, EffectiveUnitsPerHour) * hours * health * decompress;
 
         drainedKeys.Clear();
         drainedAmounts.Clear();
@@ -177,8 +186,9 @@ public class Comp_PortableBreastPump : ThingComp
         float drainRatioVsPool = eq.SessionDrainTotal() / Mathf.Max(0.01f, eq.maxFullness);
         LactationPhysiologyHelper.NotifyGatherIntensity(eq, MilkingIntensityMode.Gentle, drainRatioVsPool);
 
-        if (MilkCumSettings.enableInflammationModel && !Mathf.Approximately(Props.inflammationPulse, 0f))
-            wearer.LactatingHediffWithComps()?.TryGetComp<HediffComp_MilkCumLactating>()?.AddInflammationPulse(Props.inflammationPulse);
+        float pulse = EffectiveInflammationPulse;
+        if (MilkCumSettings.enableInflammationModel && !Mathf.Approximately(pulse, 0f))
+            wearer.LactatingHediffWithComps()?.TryGetComp<HediffComp_MilkCumLactating>()?.AddInflammationPulse(pulse);
 
         foreach (var kv in drainedAmounts)
         {
@@ -277,9 +287,10 @@ public class Comp_PortableBreastPump : ThingComp
         if (PawnUtility.BodyResourceGrowthSpeed(wearer) > 0f)
             lactComp?.NotifySuckStimulus(drained > 0f ? 0.06f : 0.03f);
 
+        float letdown = EffectiveLetdownMult;
         if (drained > 0f && drainedKeys.Count > 0)
         {
-            lact.OnGatheredLetdownByKeys(drainedKeys, Props.letdownMult);
+            lact.OnGatheredLetdownByKeys(drainedKeys, letdown);
             return;
         }
 
@@ -288,7 +299,7 @@ public class Comp_PortableBreastPump : ThingComp
         var keys = new List<string>(entries.Count);
         for (int i = 0; i < entries.Count; i++)
             keys.Add(entries[i].Key);
-        lact.OnGatheredLetdownByKeys(keys, Props.letdownMult * 0.55f);
+        lact.OnGatheredLetdownByKeys(keys, letdown * 0.55f);
     }
 
     /// <summary>关泵期间罩内暂存奶开泵后灌入按侧缓冲并尝试出瓶。</summary>
@@ -297,13 +308,7 @@ public class Comp_PortableBreastPump : ThingComp
         if (wearer == null || amount <= 1e-4f) return;
         var entries = wearer.GetBreastPoolEntries();
         if (entries == null || entries.Count == 0)
-        {
-            const string legacy = "pool";
-            storedBySide.TryGetValue(legacy, out float buf);
-            storedBySide[legacy] = buf + amount;
-            EmitWhileFull(wearer, legacy);
             return;
-        }
         float per = amount / entries.Count;
         for (int i = 0; i < entries.Count; i++)
         {
@@ -457,9 +462,7 @@ public class Comp_PortableBreastPump : ThingComp
     }
 
     bool IsLockedPumpDef()
-        => parent?.def != null
-            && MilkCumDefOf.MilkCum_LockedPortableBreastPump != null
-            && parent.def == MilkCumDefOf.MilkCum_LockedPortableBreastPump;
+        => Comp_LockableApparel.IsLockedApparel(parent as Apparel);
 
     static Texture2D _gizmoIcon;
     static Texture2D GizmoIcon =>

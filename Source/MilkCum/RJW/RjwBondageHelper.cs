@@ -55,35 +55,185 @@ public static class RjwBondageHelper
 
     public static bool Active => ModsConfig.IsActive("rim.job.world");
 
-    public static bool HasMatchingHolokey(Pawn actor, Apparel lockedGear)
-    {
-        if (!Active || actor == null || lockedGear == null) return false;
-        var gearStamp = lockedGear.TryGetComp<CompHoloCryptoStamped>();
-        if (gearStamp == null) return !lockedGear.has_lock();
+    static ThingDef _hololockDef;
+    static ThingDef _holokeyDef;
 
-        // RJW：钥匙 defName 确为 Holokey（可作为颈部饰品佩戴，排除 bondage_gear）
+    public static ThingDef HololockDef
+        => _hololockDef ??= DefDatabase<ThingDef>.GetNamedSilentFail("Hololock");
+
+    public static ThingDef HolokeyDef
+        => _holokeyDef ??= DefDatabase<ThingDef>.GetNamedSilentFail("Holokey");
+
+    public static bool TryReadPhysicalHolokey(Thing holokey, out string name, out string key)
+    {
+        name = null;
+        key = null;
+        if (!Active || holokey == null || holokey.Destroyed) return false;
+        if (holokey.def?.defName != "Holokey" || holokey.def is bondage_gear_def) return false;
+        CompHoloCryptoStamped ks = holokey.TryGetComp<CompHoloCryptoStamped>();
+        if (ks == null || string.IsNullOrEmpty(ks.key)) return false;
+        name = ks.name;
+        key = ks.key;
+        return true;
+    }
+
+    public static bool ApparelMatchesCryptoKey(Apparel apparel, string key)
+    {
+        if (!Active || apparel == null || string.IsNullOrEmpty(key)) return false;
+        CompHoloCryptoStamped stamp = apparel.TryGetComp<CompHoloCryptoStamped>();
+        return stamp != null && string.Equals(stamp.key, key, System.StringComparison.Ordinal);
+    }
+
+    public static Thing CreateStampedHolokey(string name, string key)
+    {
+        if (!Active || string.IsNullOrEmpty(key)) return null;
+        ThingDef def = HolokeyDef;
+        if (def == null) return null;
+        Thing holokey = ThingMaker.MakeThing(def);
+        CompHoloCryptoStamped stamp = holokey.TryGetComp<CompHoloCryptoStamped>();
+        if (stamp != null)
+        {
+            stamp.name = name;
+            stamp.key = key;
+        }
+        return holokey;
+    }
+
+    public static Thing CreateCleanHololock()
+    {
+        if (!Active) return null;
+        ThingDef def = HololockDef;
+        return def != null ? ThingMaker.MakeThing(def) : null;
+    }
+
+    public static bool GiveThingToPawnOrDrop(Thing thing, Pawn preferredPawn, Thing fallbackTarget)
+    {
+        if (thing == null) return false;
+        if (preferredPawn?.inventory?.innerContainer != null
+            && preferredPawn.inventory.innerContainer.TryAdd(thing, canMergeWithExistingStacks: false))
+            return true;
+
+        Map map = preferredPawn?.MapHeld ?? fallbackTarget?.MapHeld;
+        IntVec3 pos = preferredPawn?.MapHeld != null
+            ? preferredPawn.PositionHeld
+            : (fallbackTarget?.PositionHeld ?? IntVec3.Invalid);
+        if (map != null && pos.IsValid && GenPlace.TryPlaceThing(thing, pos, map, ThingPlaceMode.Near))
+            return true;
+        return false;
+    }
+
+    public static void RemoveAndDestroyThing(Thing t)
+    {
+        if (t == null || t.Destroyed) return;
+        if (t is Apparel wornApp && t.ParentHolder is Pawn_ApparelTracker apTracker)
+            apTracker.Remove(wornApp);
+        else if (t.holdingOwner != null)
+            t.holdingOwner.Remove(t);
+        t.Destroy();
+    }
+
+    public static bool TryConsumeNeuralKey(Pawn actor, string key)
+        => actor != null && !string.IsNullOrEmpty(key) && NeuralKeyringUtility.GetKeyring(actor)?.TryRemoveKey(key) == true;
+
+    public static Thing FindMatchingPhysicalHolokey(Pawn actor, string key, Apparel exclude = null)
+    {
+        if (!Active || actor == null || string.IsNullOrEmpty(key)) return null;
+
         bool Match(Thing t)
         {
-            if (t == null || t == lockedGear) return false;
-            if (t.def?.defName != "Holokey") return false;
-            if (t.def is bondage_gear_def) return false;
-            var ks = t.TryGetComp<CompHoloCryptoStamped>();
-            return ks != null && gearStamp.matches(ks);
+            if (t == null || t == exclude) return false;
+            return TryReadPhysicalHolokey(t, out _, out string k)
+                && string.Equals(k, key, System.StringComparison.Ordinal);
         }
 
         if (actor.apparel?.WornApparel != null)
         {
-            foreach (Apparel a in actor.apparel.WornApparel)
-                if (Match(a)) return true;
+            var worn = actor.apparel.WornApparel;
+            for (int i = 0; i < worn.Count; i++)
+                if (Match(worn[i])) return worn[i];
         }
         if (actor.inventory?.innerContainer != null)
         {
-            foreach (Thing t in actor.inventory.innerContainer)
-                if (Match(t)) return true;
+            var inv = actor.inventory.innerContainer;
+            for (int i = 0; i < inv.Count; i++)
+                if (Match(inv[i])) return inv[i];
         }
         if (actor.carryTracker?.CarriedThing != null && Match(actor.carryTracker.CarriedThing))
+            return actor.carryTracker.CarriedThing;
+        return null;
+    }
+
+    public static bool TryConsumeMatchingKey(Pawn actor, string key, Thing usedPhysicalKey = null)
+    {
+        if (!Active || string.IsNullOrEmpty(key)) return false;
+
+        if (usedPhysicalKey != null && !usedPhysicalKey.Destroyed)
+        {
+            if (!TryReadPhysicalHolokey(usedPhysicalKey, out _, out string pk)
+                || !string.Equals(pk, key, System.StringComparison.Ordinal))
+                return false;
+            RemoveAndDestroyThing(usedPhysicalKey);
             return true;
-        return false;
+        }
+
+        if (actor == null) return false;
+        if (TryConsumeNeuralKey(actor, key))
+            return true;
+
+        Thing physical = FindMatchingPhysicalHolokey(actor, key);
+        if (physical == null) return false;
+        RemoveAndDestroyThing(physical);
+        return true;
+    }
+
+    public static bool ApparelBlocksBreasts(Apparel a)
+    {
+        if (a == null) return false;
+        if (a.def is bondage_gear_def bg && bg.blocks_breasts) return true;
+        return a.TryGetComp<Comp_LockableApparel>() is { IsLocked: true } lc && lc.LockProps.blocksBreastsWhenLocked;
+    }
+
+    public static bool ApparelBlocksPenis(Apparel a)
+    {
+        if (a == null) return false;
+        if (a.def is bondage_gear_def bg && bg.blocks_penis) return true;
+        return a.TryGetComp<Comp_LockableApparel>() is { IsLocked: true } lc && lc.LockProps.blocksPenisWhenLocked;
+    }
+
+    public static bool ApparelBlocksVagina(Apparel a)
+    {
+        if (a == null) return false;
+        if (a.def is bondage_gear_def bg && bg.blocks_vagina) return true;
+        return a.TryGetComp<Comp_LockableApparel>() is { IsLocked: true } lc && lc.LockProps.blocksVaginaWhenLocked;
+    }
+
+    public static bool ApparelBlocksGenitals(Apparel a)
+        => ApparelBlocksPenis(a) || ApparelBlocksVagina(a);
+
+    public static bool HasMatchingHolokey(Pawn actor, Apparel lockedGear)
+    {
+        if (!Active || actor == null || lockedGear == null) return false;
+
+        string requiredKey;
+        Comp_LockableApparel lockComp = lockedGear.TryGetComp<Comp_LockableApparel>();
+        if (lockComp != null)
+        {
+            if (!lockComp.IsLocked) return true;
+            requiredKey = lockComp.LockKey;
+        }
+        else
+        {
+            var gearStamp = lockedGear.TryGetComp<CompHoloCryptoStamped>();
+            if (gearStamp == null) return !lockedGear.has_lock();
+            requiredKey = gearStamp.key;
+        }
+
+        if (string.IsNullOrEmpty(requiredKey)) return false;
+
+        if (NeuralKeyringUtility.HasKey(actor, requiredKey))
+            return true;
+
+        return FindMatchingPhysicalHolokey(actor, requiredKey, lockedGear) != null;
     }
 
     public static bool WearingArmbinder(Pawn p)
@@ -102,7 +252,7 @@ public static class RjwBondageHelper
         if (!Active || p?.apparel?.WornApparel == null) return false;
         Apparel selfPump = GetWornLockedGenitalPump(p);
         if (selfPump != null && !IsTemporarilyUnlockedAny(selfPump)
-            && selfPump.def is bondage_gear_def pbg && pbg.blocks_vagina)
+            && ApparelBlocksVagina(selfPump))
         {
             Comp_PortableGenitalPumpBase comp = selfPump.TryGetComp<Comp_PortableGenitalPumpBase>();
             if (comp != null && !comp.AutoPump) return true;
@@ -111,7 +261,7 @@ public static class RjwBondageHelper
         {
             Apparel a = p.apparel.WornApparel[i];
             if (a == selfPump) continue;
-            if (a?.def is not bondage_gear_def bg || !bg.blocks_vagina) continue;
+            if (!ApparelBlocksVagina(a)) continue;
             if (IsTemporarilyUnlockedAny(a)) continue;
             return true;
         }
@@ -139,8 +289,7 @@ public static class RjwBondageHelper
         {
             Apparel a = p.apparel.WornApparel[i];
             if (a == selfPump) continue;
-            if (a?.def is not bondage_gear_def bg) continue;
-            if (!bg.blocks_penis && !bg.blocks_vagina) continue;
+            if (!ApparelBlocksGenitals(a)) continue;
             if (IsTemporarilyUnlockedAny(a)) continue;
             return true;
         }
@@ -177,8 +326,7 @@ public static class RjwBondageHelper
         {
             Apparel a = wearer.apparel.WornApparel[i];
             if (a == null || a == pump) continue;
-            if (a.def is not bondage_gear_def bg) continue;
-            if (!bg.blocks_penis && !bg.blocks_vagina) continue;
+            if (!ApparelBlocksGenitals(a)) continue;
             if (IsTemporarilyUnlockedAny(a)) continue;
             if (IsTemporarilyUnlocked(a, actor)) continue;
             if (!HasMatchingHolokey(actor, a)) continue;
@@ -204,8 +352,7 @@ public static class RjwBondageHelper
         {
             Apparel a = wearer.apparel.WornApparel[i];
             if (a == null || a == pump) continue;
-            if (a.def is not bondage_gear_def bg) continue;
-            if (!bg.blocks_penis && !bg.blocks_vagina) continue;
+            if (!ApparelBlocksGenitals(a)) continue;
             if (IsTemporarilyUnlockedAny(a)) continue;
             if (!HasMatchingHolokey(actor, a)) return false;
         }
@@ -221,7 +368,7 @@ public static class RjwBondageHelper
         {
             Comp_PortableGenitalPumpBase comp = pump.TryGetComp<Comp_PortableGenitalPumpBase>();
             if (comp != null && !comp.AutoPump && !IsTemporarilyUnlockedAny(pump)
-                && pump.TryGetComp<CompHoloCryptoStamped>() == null && pump.has_lock())
+                && !IsLockHolokeyManaged(pump))
                 return false;
         }
         if (wearer.apparel?.WornApparel == null) return true;
@@ -229,13 +376,20 @@ public static class RjwBondageHelper
         {
             Apparel a = wearer.apparel.WornApparel[i];
             if (a == null || a == pump) continue;
-            if (a.def is not bondage_gear_def bg) continue;
-            if (!bg.blocks_penis && !bg.blocks_vagina) continue;
+            if (!ApparelBlocksGenitals(a)) continue;
             if (IsTemporarilyUnlockedAny(a)) continue;
-            if (a.TryGetComp<CompHoloCryptoStamped>() == null && a.has_lock())
+            if (!IsLockHolokeyManaged(a))
                 return false;
         }
         return true;
+    }
+
+    static bool IsLockHolokeyManaged(Apparel a)
+    {
+        if (a == null || !a.has_lock()) return true;
+        if (a.TryGetComp<Comp_LockableApparel>() is { IsLocked: true } lc)
+            return !string.IsNullOrEmpty(lc.LockKey);
+        return a.TryGetComp<CompHoloCryptoStamped>() != null;
     }
 
     public static Apparel GetWornLockedPortablePump(Pawn p)
@@ -245,7 +399,7 @@ public static class RjwBondageHelper
         {
             Apparel a = p.apparel.WornApparel[i];
             if (a?.def == null) continue;
-            if (a.def == MilkCumDefOf.MilkCum_LockedPortableBreastPump)
+            if (a.def == MilkCumDefOf.MilkCum_PortableBreastPump && Comp_LockableApparel.IsLockedApparel(a))
                 return a;
         }
         return null;
@@ -287,7 +441,7 @@ public static class RjwBondageHelper
             {
                 Apparel a = worn[i];
                 if (a == null) continue;
-                if (a.def is bondage_gear_def && a.has_lock())
+                if ((a.def is bondage_gear_def && a.has_lock()) || Comp_LockableApparel.IsLockedApparel(a))
                     locks++;
             }
         }
@@ -411,8 +565,7 @@ public static class RjwBondageHelper
     {
         if (!Active || pawn == null || apparel == null) return;
         EndTemporaryUnlock(apparel);
-        if (apparel.def is not bondage_gear_def bg) return;
-        if (!bg.blocks_penis && !bg.blocks_vagina) return;
+        if (!ApparelBlocksGenitals(apparel)) return;
 
         Hediff cumflation = null;
         try { cumflation = CumflationUtility.TryGetCumflationHediff(pawn); }

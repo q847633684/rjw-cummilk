@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
-using MilkCum.Core;
 using RimWorld;
 using Verse;
 
@@ -37,10 +36,6 @@ public static class Recipe_LockGear_CopySource
 
     static ThingDef SourceDef(RecipeDef recipeDef)
     {
-        if (recipeDef == MilkCumDefOf.MilkCum_LockNanoBodysuit) return MilkCumDefOf.MilkCum_NanoBodysuit;
-        if (recipeDef == MilkCumDefOf.MilkCum_LockPortableBreastPump) return MilkCumDefOf.MilkCum_PortableBreastPump;
-        if (recipeDef == MilkCumDefOf.MilkCum_LockPortableCumPump) return MilkCumDefOf.MilkCum_PortableCumPump;
-        if (recipeDef == MilkCumDefOf.MilkCum_LockPortableVaginaPump) return MilkCumDefOf.MilkCum_PortableVaginaPump;
         string sourceName = recipeDef.defName switch
         {
             "MilkCum_LockAnalPlugExpandable" => "AnalPlugExpandableUL",
@@ -75,9 +70,5 @@ public static class Recipe_LockGear_CopySource
 
         if (source.TryGetComp<CompColorable>() != null && product.TryGetComp<CompColorable>() != null)
             product.SetColor(source.DrawColor, false);
-
-        MilkCum.Milk.Comps.Comp_NanoBodysuit fromNano = source.TryGetComp<MilkCum.Milk.Comps.Comp_NanoBodysuit>();
-        MilkCum.Milk.Comps.Comp_NanoBodysuit toNano = product.TryGetComp<MilkCum.Milk.Comps.Comp_NanoBodysuit>();
-        toNano?.CopyFormFrom(fromNano);
     }
 }

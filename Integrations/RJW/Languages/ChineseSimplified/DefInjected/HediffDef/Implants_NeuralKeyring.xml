@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_NeuralKeyring.label>神经密钥环</MilkCum_NeuralKeyring.label>
+	<MilkCum_NeuralKeyring.labelNoun>神经密钥环</MilkCum_NeuralKeyring.labelNoun>
+	<MilkCum_NeuralKeyring.description>已植入脑部的全息密钥存储芯片。每枚密钥全局仅存一份：导入实体 Holokey 时立即销毁实体钥匙，导出时写入新 Holokey 并删除脑内条目。</MilkCum_NeuralKeyring.description>
+</LanguageData>

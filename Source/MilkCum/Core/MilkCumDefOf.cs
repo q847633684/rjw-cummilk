@@ -15,17 +15,13 @@ public static class MilkCumDefOf
     public static ThingDef MilkCum_PortableBreastPump;
     public static ThingDef MilkCum_NanoBodysuit;
     [MayRequire("rim.job.world")]
-    public static ThingDef MilkCum_LockedNanoBodysuit;
-    [MayRequire("rim.job.world")]
     public static ThingDef MilkCum_PortableCumPump;
     [MayRequire("rim.job.world")]
     public static ThingDef MilkCum_PortableVaginaPump;
     [MayRequire("rim.job.world")]
-    public static ThingDef MilkCum_LockedPortableBreastPump;
+    public static ThingDef MilkCum_NeuralKeyringImplant;
     [MayRequire("rim.job.world")]
-    public static ThingDef MilkCum_LockedPortableCumPump;
-    [MayRequire("rim.job.world")]
-    public static ThingDef MilkCum_LockedPortableVaginaPump;
+    public static HediffDef MilkCum_NeuralKeyring;
     public static ThingDef MilkCum_HumanMilkFilth;
     public static JobDef MilkCum_InjectLactatingDrug;
     public static JobDef MilkCum_ForcedBreastfeed;
@@ -69,13 +65,11 @@ public static class MilkCumDefOf
     public static RecipeDef MilkCum_PackFrozenBreastMilk;
     public static RecipeDef MilkCum_ThawFrozenBreastMilk;
     [MayRequire("rim.job.world")]
-    public static RecipeDef MilkCum_LockNanoBodysuit;
+    public static RecipeDef MilkCum_InstallNeuralKeyring;
     [MayRequire("rim.job.world")]
-    public static RecipeDef MilkCum_LockPortableBreastPump;
+    public static RecipeDef MilkCum_RemoveNeuralKeyring;
     [MayRequire("rim.job.world")]
-    public static RecipeDef MilkCum_LockPortableCumPump;
-    [MayRequire("rim.job.world")]
-    public static RecipeDef MilkCum_LockPortableVaginaPump;
+    public static RecipeDef MilkCum_ForceRemoveLockedApparel;
     public static ResearchProjectDef MilkCum_Research_BasicMilking;
     public static ResearchProjectDef MilkCum_Research_MilkPipelines;
     public static ResearchProjectDef MilkCum_Research_NanoBodysuit;
