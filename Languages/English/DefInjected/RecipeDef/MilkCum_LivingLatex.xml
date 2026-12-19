@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-	<MilkCum_SynthesizeLivingLatex_HumanMilk.label>synthesize living latex (human milk)</MilkCum_SynthesizeLivingLatex_HumanMilk.label>
-	<MilkCum_SynthesizeLivingLatex_HumanMilk.description>Culture raw latex with human milk to produce ten units of living latex stamped with the milk donor's identity and the human milk lineage.</MilkCum_SynthesizeLivingLatex_HumanMilk.description>
-	<MilkCum_SynthesizeLivingLatex_HumanMilk.jobString>Synthesizing living latex.</MilkCum_SynthesizeLivingLatex_HumanMilk.jobString>
-	<MilkCum_SynthesizeLivingLatex_Cum.label>synthesize living latex (cum)</MilkCum_SynthesizeLivingLatex_Cum.label>
-	<MilkCum_SynthesizeLivingLatex_Cum.description>Culture raw latex with cum to produce ten units of living latex stamped with the donor's identity and the cum lineage.</MilkCum_SynthesizeLivingLatex_Cum.description>
-	<MilkCum_SynthesizeLivingLatex_Cum.jobString>Synthesizing living latex.</MilkCum_SynthesizeLivingLatex_Cum.jobString>
+	<MilkCum_SynthesizeLivingLatex_HumanMilk.label>synthesize living latex essence (human milk)</MilkCum_SynthesizeLivingLatex_HumanMilk.label>
+	<MilkCum_SynthesizeLivingLatex_HumanMilk.description>Culture raw latex with human milk to produce one concentrated unit of living latex essence (0.85 essence) stamped with the donor's identity and the human milk lineage.</MilkCum_SynthesizeLivingLatex_HumanMilk.description>
+	<MilkCum_SynthesizeLivingLatex_HumanMilk.jobString>Synthesizing living latex essence.</MilkCum_SynthesizeLivingLatex_HumanMilk.jobString>
+	<MilkCum_SynthesizeLivingLatex_Cum.label>synthesize living latex essence (cum)</MilkCum_SynthesizeLivingLatex_Cum.label>
+	<MilkCum_SynthesizeLivingLatex_Cum.description>Culture raw latex with cum to produce one concentrated unit of living latex essence (0.86 essence) stamped with the donor's identity and the cum lineage.</MilkCum_SynthesizeLivingLatex_Cum.description>
+	<MilkCum_SynthesizeLivingLatex_Cum.jobString>Synthesizing living latex essence.</MilkCum_SynthesizeLivingLatex_Cum.jobString>
 </LanguageData>

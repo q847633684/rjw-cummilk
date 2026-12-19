@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_EnterLatexRecPod.reportString>entering active latex recreation pod.</MilkCum_EnterLatexRecPod.reportString>
+	<MilkCum_CarryToLatexRecPod.reportString>carrying TargetA to active latex recreation pod.</MilkCum_CarryToLatexRecPod.reportString>
+	<MilkCum_EnterLatexDisplayPod.reportString>entering active latex display pod.</MilkCum_EnterLatexDisplayPod.reportString>
+	<MilkCum_CarryToLatexDisplayPod.reportString>carrying TargetA to active latex display pod.</MilkCum_CarryToLatexDisplayPod.reportString>
+	<MilkCum_RefuelLatexPool.reportString>refueling TargetA.</MilkCum_RefuelLatexPool.reportString>
+	<MilkCum_SoakLatexPool.reportString>soaking in latex pool.</MilkCum_SoakLatexPool.reportString>
+	<MilkCum_DipMoldLatexSuit.reportString>dip-molding latex catsuit in pool.</MilkCum_DipMoldLatexSuit.reportString>
+</LanguageData>

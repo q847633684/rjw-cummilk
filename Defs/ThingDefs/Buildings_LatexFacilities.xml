@@ -3,7 +3,7 @@
 	<ThingDef ParentName="BuildingBase">
 		<defName>MilkCum_LivingLatexTube</defName>
 		<label>living latex immersion tube</label>
-		<description>A powered vertical immersion pod designed exclusively for MilkCum_LivingLatex. Stores up to 150 units of a single donor and lineage bath. Repairs matching worn living latex garments in real time at twice the efficiency of field smear repair (16 HP per unit), exposes assimilation hooks, and supports Maintenance or Stasis display modes. Power loss safely ejects the occupant.</description>
+		<description>A powered vertical immersion pod designed exclusively for MilkCum_LivingLatex. Stores up to 34.0 living latex essence (~40 concentrated vials) of a single donor and lineage per fill, auto-clearing when emptied. Repairs matching worn living latex garments at twice the efficiency of field smear repair (160 HP per 1.0 essence), drives 5-layer essence-conserving assimilation and limb/bone regrowth, grants 2.5-day lineage infusions, and supports Maintenance or Stasis display modes. Power loss safely ejects the occupant.</description>
 		<thingClass>MilkCum.Milk.Buildings.Building_LivingLatexTube</thingClass>
 		<graphicData>
 			<texPath>Things/Building/LivingLatexTube/SpermTube_Empty</texPath>

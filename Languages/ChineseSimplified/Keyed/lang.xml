@@ -764,6 +764,12 @@
     <MilkCum.NanoBodyFormDesc>在不穿、连体衣、袍、束带之间切换。</MilkCum.NanoBodyFormDesc>
     <MilkCum.NanoHoodForm>头套：{0}</MilkCum.NanoHoodForm>
     <MilkCum.NanoHoodFormDesc>在不戴、普通头套、猫头套、露嘴头套之间切换。</MilkCum.NanoHoodFormDesc>
+    <MilkCum.NanoTransparentMode>透明外观</MilkCum.NanoTransparentMode>
+    <MilkCum.NanoTransparentModeDesc>在漆黑亮面与光学半透明之间实时切换，适用于全部身体与头套形态。</MilkCum.NanoTransparentModeDesc>
+    <MilkCum.NanoAppearanceInspect>外观：{0}</MilkCum.NanoAppearanceInspect>
+    <MilkCum.NanoAppearanceOpaque>黑亮</MilkCum.NanoAppearanceOpaque>
+    <MilkCum.NanoAppearanceTransparent>光学透明</MilkCum.NanoAppearanceTransparent>
+    <MilkCum.NanoRemoteToggleTransparent>外观：切换为{0}</MilkCum.NanoRemoteToggleTransparent>
     <MilkCum.NanoBodyLock>身体锁</MilkCum.NanoBodyLock>
     <MilkCum.NanoHoodLock>头套锁</MilkCum.NanoHoodLock>
     <MilkCum.NanoLockDesc>锁定或解锁这一侧。需要配对的 Holokey。</MilkCum.NanoLockDesc>
@@ -815,10 +821,10 @@
     <MilkCum.LivingLatex.Tier.Brimming>活性充盈</MilkCum.LivingLatex.Tier.Brimming>
     <MilkCum.LivingLatex.Hemostasis>{0} 身上的 {1} 自动分泌凝胶，应急止住了 {2}。</MilkCum.LivingLatex.Hemostasis>
     <MilkCum.LivingLatex.HemostasisMote>紧急止血</MilkCum.LivingLatex.HemostasisMote>
-    <MilkCum.LivingLatex.FieldRepaired>已对 {0} 涂抹修补：消耗 {1} 份活体乳胶，恢复 {2} 耐久（{3}/{4}）。</MilkCum.LivingLatex.FieldRepaired>
+    <MilkCum.LivingLatex.FieldRepaired>已对 {0} 涂抹修补：消耗 {1} 瓶活性乳胶原液，恢复 {2} 耐久（{3}/{4}）。</MilkCum.LivingLatex.FieldRepaired>
     <MilkCum.LivingLatex.FieldRepairGizmo>应急涂抹修补（-{0}）</MilkCum.LivingLatex.FieldRepairGizmo>
-    <MilkCum.LivingLatex.FieldRepairGizmoDesc>消耗随身携带的同产主活体乳胶对 {0} 进行野外应急涂抹修补（2× 消耗，仅恢复耐久）。修满需 {1} 份，当前可用 {2} 份。</MilkCum.LivingLatex.FieldRepairGizmoDesc>
-    <MilkCum.LivingLatex.FieldRepairOption>涂抹修补 {0}（消耗 {1}/{2} 份）</MilkCum.LivingLatex.FieldRepairOption>
+    <MilkCum.LivingLatex.FieldRepairGizmoDesc>消耗随身携带的同产主活性乳胶原液对 {0} 进行野外应急涂抹修补（每瓶修复 80 耐久）。修满需 {1} 瓶，当前可用 {2} 瓶。</MilkCum.LivingLatex.FieldRepairGizmoDesc>
+    <MilkCum.LivingLatex.FieldRepairOption>涂抹修补 {0}（消耗 {1}/{2} 瓶）</MilkCum.LivingLatex.FieldRepairOption>
     <MilkCum.LivingLatex.MixedProducerBlocked>已拦截活性乳胶混料：禁止混用不同产主/基底或无产主印记的原料，已退回全部原料。</MilkCum.LivingLatex.MixedProducerBlocked>
     <MilkCum.LatexAssim.TipProducer>绑定产主：{0}</MilkCum.LatexAssim.TipProducer>
     <MilkCum.LatexAssim.TipLineage>活性基底：{0}</MilkCum.LatexAssim.TipLineage>
@@ -838,5 +844,15 @@
     <MilkCum.LatexAssim.RemoteNanoFormDesc>通过产主脑内神经密钥远程切换 {0} 的纳米紧身衣与头套形态。</MilkCum.LatexAssim.RemoteNanoFormDesc>
     <MilkCum.LatexAssim.RemoteStandby>远程待机/休眠</MilkCum.LatexAssim.RemoteStandby>
     <MilkCum.LatexAssim.RemoteStandbyDesc>通过产主脑内神经密钥远程使 {0} 进入低能耗待机休眠状态或唤醒。</MilkCum.LatexAssim.RemoteStandbyDesc>
+    <MilkCum.LatexAssim.TipLayerBreakdown>五层进度：L1 皮肤 {0} · L2 肌群/体表/末端 {1} · L3 胸腹内脏 {2} · L4 骨骼/脊柱 {3} · L5 大脑 {4}</MilkCum.LatexAssim.TipLayerBreakdown>
+    <MilkCum.LatexAssim.TipBoneExtremityCount>骨骼与末梢定型：{0} / {1}</MilkCum.LatexAssim.TipBoneExtremityCount>
+    <MilkCum.LatexAssim.TipCoatedOrgans>已覆膜仿生/植入器官：{0}</MilkCum.LatexAssim.TipCoatedOrgans>
+    <MilkCum.LatexAssim.TipRegrowth>浸泡再生中：{0}（{1}）</MilkCum.LatexAssim.TipRegrowth>
+    <MilkCum.LatexAssim.PartRegrown>{0} 的 {1} 已在活性乳胶浸泡柱中再生，正在重新同化。</MilkCum.LatexAssim.PartRegrown>
+    <MilkCum.LatexAssim.EntityTitle>完全活性乳胶体档案（已汇总隐藏 {0} 项 100% 部位）</MilkCum.LatexAssim.EntityTitle>
+    <MilkCum.LatexAssim.EntityRemoteActive>脑机远程控制：已就绪（产主持有配对神经密钥）</MilkCum.LatexAssim.EntityRemoteActive>
+    <MilkCum.LatexAssim.EntityRemoteInactive>脑机远程控制：未就绪（需同图产主并持有脑内密钥）</MilkCum.LatexAssim.EntityRemoteInactive>
+    <MilkCum.LatexAssim.EntityLayerCounts>五层定型：L1 {0} · L2 {1} · L3 {2} · L4 {3} · L5 {4}</MilkCum.LatexAssim.EntityLayerCounts>
+    <MilkCum.LatexAssim.EntityCapabilities>永久聚合机能：表皮弹性护甲与减出血 · 肢体/眼颌/脊柱/大脑强化 · 弹性防断肢/骨折（-25% 伤害） · 浸泡柱高速自愈/旧疤修复/断肢再生 · 同产主胶衣衰减 ×0.35</MilkCum.LatexAssim.EntityCapabilities>
 </LanguageData>
 

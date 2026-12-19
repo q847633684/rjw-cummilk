@@ -6,8 +6,8 @@
 	     ============================================================ -->
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>RDF_CropTop</defName>
-		<label>RDF latex crop top</label>
-		<description>A fitted glossy black RDF latex crop top with dyeable RDF accent piping.</description>
+		<label>latex crop top</label>
+		<description>A fitted glossy black latex crop top with dyeable accent piping.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
@@ -26,8 +26,16 @@
 			<MaxHitPoints>120</MaxHitPoints>
 			<WorkToMake>2100</WorkToMake>
 			<Mass>0.3</Mass>
+			<ArmorRating_Sharp>0.14</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.09</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.12</ArmorRating_Heat>
+			<Insulation_Cold>4</Insulation_Cold>
+			<Insulation_Heat>4</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
+		<equippedStatOffsets>
+			<PawnBeauty>0.8</PawnBeauty>
+		</equippedStatOffsets>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -61,6 +69,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>IndustrialBasic</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -68,12 +77,17 @@
 			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
+		<comps>
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>RDF_Leggings</defName>
-		<label>RDF latex leggings</label>
-		<description>Glossy close-fitting RDF latex leggings with dyeable piping and RDF rear branding.</description>
+		<label>latex leggings</label>
+		<description>Glossy close-fitting latex leggings with dyeable piping and rear accent branding.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
@@ -92,8 +106,16 @@
 			<MaxHitPoints>120</MaxHitPoints>
 			<WorkToMake>2600</WorkToMake>
 			<Mass>0.5</Mass>
+			<ArmorRating_Sharp>0.16</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.10</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.12</ArmorRating_Heat>
+			<Insulation_Cold>6</Insulation_Cold>
+			<Insulation_Heat>3</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
+		<equippedStatOffsets>
+			<PawnBeauty>0.8</PawnBeauty>
+		</equippedStatOffsets>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -127,6 +149,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>IndustrialBasic</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -134,12 +157,17 @@
 			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
+		<comps>
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>RDF_LatexBra</defName>
-		<label>RDF latex bra</label>
-		<description>A shaped glossy RDF latex bra with dyeable accent trim.</description>
+		<label>latex bra</label>
+		<description>A shaped glossy latex bra with dyeable accent trim.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
@@ -158,8 +186,16 @@
 			<MaxHitPoints>120</MaxHitPoints>
 			<WorkToMake>1700</WorkToMake>
 			<Mass>0.2</Mass>
+			<ArmorRating_Sharp>0.12</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.10</ArmorRating_Heat>
+			<Insulation_Cold>2</Insulation_Cold>
+			<Insulation_Heat>2</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
+		<equippedStatOffsets>
+			<PawnBeauty>0.5</PawnBeauty>
+		</equippedStatOffsets>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -193,6 +229,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>IndustrialBasic</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -200,12 +237,17 @@
 			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
+		<comps>
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>RDF_Underwear</defName>
-		<label>RDF latex underwear</label>
-		<description>Close-fitting glossy RDF latex underwear with dyeable trim.</description>
+		<label>latex underwear</label>
+		<description>Close-fitting glossy latex underwear with dyeable trim.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
@@ -224,8 +266,16 @@
 			<MaxHitPoints>120</MaxHitPoints>
 			<WorkToMake>1500</WorkToMake>
 			<Mass>0.2</Mass>
+			<ArmorRating_Sharp>0.12</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.10</ArmorRating_Heat>
+			<Insulation_Cold>2</Insulation_Cold>
+			<Insulation_Heat>2</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
+		<equippedStatOffsets>
+			<PawnBeauty>0.5</PawnBeauty>
+		</equippedStatOffsets>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -259,6 +309,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>IndustrialBasic</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -266,12 +317,17 @@
 			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
+		<comps>
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>RDF_Hotpants</defName>
-		<label>RDF latex hotpants</label>
-		<description>Short, skin-tight RDF latex hotpants with glossy black panels, a close-cut leg, dyeable accent trim and RDF rear branding.</description>
+		<label>latex hotpants</label>
+		<description>Short, skin-tight latex hotpants with glossy black panels, a close-cut leg, and dyeable accent trim.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
@@ -290,8 +346,16 @@
 			<MaxHitPoints>120</MaxHitPoints>
 			<WorkToMake>2200</WorkToMake>
 			<Mass>0.35</Mass>
+			<ArmorRating_Sharp>0.14</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.09</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.11</ArmorRating_Heat>
+			<Insulation_Cold>3</Insulation_Cold>
+			<Insulation_Heat>3</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
+		<equippedStatOffsets>
+			<PawnBeauty>0.8</PawnBeauty>
+		</equippedStatOffsets>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -325,6 +389,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>IndustrialBasic</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -332,12 +397,17 @@
 			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
+		<comps>
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>RDF_LatexPants</defName>
-		<label>RDF latex pants</label>
-		<description>Recognizable glossy RDF latex trousers with pockets, dyeable piping and RDF rear branding.</description>
+		<label>latex pants</label>
+		<description>Recognizable glossy latex trousers with pockets and dyeable piping.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
@@ -356,8 +426,16 @@
 			<MaxHitPoints>120</MaxHitPoints>
 			<WorkToMake>3000</WorkToMake>
 			<Mass>0.7</Mass>
+			<ArmorRating_Sharp>0.18</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.14</ArmorRating_Heat>
+			<Insulation_Cold>8</Insulation_Cold>
+			<Insulation_Heat>3</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
+		<equippedStatOffsets>
+			<PawnBeauty>0.6</PawnBeauty>
+		</equippedStatOffsets>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -391,6 +469,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>IndustrialBasic</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -398,12 +477,17 @@
 			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
+		<comps>
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>RDF_LatexTShirt</defName>
-		<label>RDF latex T-shirt</label>
-		<description>A glossy RDF latex crew-neck T-shirt with dyeable RDF branding.</description>
+		<label>latex T-shirt</label>
+		<description>A glossy latex crew-neck T-shirt with dyeable accent print.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
@@ -422,8 +506,16 @@
 			<MaxHitPoints>120</MaxHitPoints>
 			<WorkToMake>2600</WorkToMake>
 			<Mass>0.45</Mass>
+			<ArmorRating_Sharp>0.16</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.10</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.14</ArmorRating_Heat>
+			<Insulation_Cold>6</Insulation_Cold>
+			<Insulation_Heat>3</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
+		<equippedStatOffsets>
+			<PawnBeauty>0.6</PawnBeauty>
+		</equippedStatOffsets>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -458,6 +550,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>IndustrialBasic</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -465,12 +558,17 @@
 			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
+		<comps>
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>RDF_LatexVNeckTShirt</defName>
-		<label>RDF latex V-neck T-shirt</label>
-		<description>A skin-tight glossy RDF latex T-shirt with a deep V-neck, dyeable accent trim and RDF chest branding.</description>
+		<label>latex V-neck T-shirt</label>
+		<description>A skin-tight glossy latex T-shirt with a deep V-neck and dyeable accent trim.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
@@ -489,8 +587,16 @@
 			<MaxHitPoints>120</MaxHitPoints>
 			<WorkToMake>2600</WorkToMake>
 			<Mass>0.45</Mass>
+			<ArmorRating_Sharp>0.16</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.10</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.14</ArmorRating_Heat>
+			<Insulation_Cold>6</Insulation_Cold>
+			<Insulation_Heat>4</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
+		<equippedStatOffsets>
+			<PawnBeauty>0.9</PawnBeauty>
+		</equippedStatOffsets>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -525,6 +631,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>IndustrialBasic</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -532,12 +639,17 @@
 			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
+		<comps>
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>RDF_LatexJacket</defName>
-		<label>RDF latex jacket</label>
-		<description>A fitted glossy RDF latex jacket with dyeable piping and RDF back branding.</description>
+		<label>latex jacket</label>
+		<description>A fitted glossy latex jacket with dyeable piping.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
@@ -556,9 +668,16 @@
 			<MaxHitPoints>120</MaxHitPoints>
 			<WorkToMake>4200</WorkToMake>
 			<Mass>1.1</Mass>
+			<ArmorRating_Sharp>0.22</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.14</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.18</ArmorRating_Heat>
 			<EquipDelay>1.5</EquipDelay>
 			<Insulation_Cold>12</Insulation_Cold>
+			<Insulation_Heat>4</Insulation_Heat>
 		</statBases>
+		<equippedStatOffsets>
+			<PawnBeauty>1.0</PawnBeauty>
+		</equippedStatOffsets>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -593,6 +712,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>IndustrialBasic</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -600,12 +720,17 @@
 			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
+		<comps>
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>RDF_PaddedLatexParka</defName>
-		<label>RDF padded latex parka</label>
-		<description>A padded glossy RDF latex parka with dyeable piping and RDF back branding.</description>
+		<label>padded latex parka</label>
+		<description>A padded glossy latex parka with dyeable piping.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
@@ -624,9 +749,16 @@
 			<MaxHitPoints>120</MaxHitPoints>
 			<WorkToMake>5200</WorkToMake>
 			<Mass>1.8</Mass>
+			<ArmorRating_Sharp>0.24</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.16</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.20</ArmorRating_Heat>
 			<EquipDelay>1.5</EquipDelay>
 			<Insulation_Cold>28</Insulation_Cold>
+			<Insulation_Heat>4</Insulation_Heat>
 		</statBases>
+		<equippedStatOffsets>
+			<PawnBeauty>0.8</PawnBeauty>
+		</equippedStatOffsets>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -661,6 +793,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>IndustrialBasic</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -668,12 +801,17 @@
 			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
+		<comps>
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>RDF_BuildersJacket</defName>
-		<label>RDF builder's jacket</label>
-		<description>A durable metallic-finish RDF latex work jacket with reinforced-looking panels, dyeable accents, RDF back branding and enough insulation for cold workshop conditions.</description>
+		<label>latex builder's jacket</label>
+		<description>A durable metallic-finish latex work jacket with reinforced-looking panels, dyeable accents, and enough insulation for cold workshop conditions.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
@@ -689,12 +827,21 @@
 			<li>Apparel</li>
 		</thingCategories>
 		<statBases>
-			<MaxHitPoints>120</MaxHitPoints>
+			<MaxHitPoints>180</MaxHitPoints>
 			<WorkToMake>4300</WorkToMake>
 			<Mass>1.2</Mass>
+			<ArmorRating_Sharp>0.24</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.16</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.20</ArmorRating_Heat>
 			<EquipDelay>1.5</EquipDelay>
 			<Insulation_Cold>14</Insulation_Cold>
+			<Insulation_Heat>5</Insulation_Heat>
 		</statBases>
+		<equippedStatOffsets>
+			<PawnBeauty>0.5</PawnBeauty>
+			<ConstructionSpeed>0.10</ConstructionSpeed>
+			<GeneralLaborSpeed>0.05</GeneralLaborSpeed>
+		</equippedStatOffsets>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -729,6 +876,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>IndustrialBasic</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -736,12 +884,17 @@
 			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
+		<comps>
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="HatMakeableBase">
 		<defName>RDF_DollMaskGag</defName>
-		<label>RDF doll mask with gag</label>
-		<description>A sealed glossy RDF feline doll mask with an integrated programmable gag, rear ponytail and dyeable gag and ponytail accents. Its functional system supports Player Control, Colonist Control and Automatic operation, with optional floating Internal View visualization for active gag modes.</description>
+		<label>doll mask with gag</label>
+		<description>A sealed glossy feline doll mask with an integrated gag, rear ponytail and dyeable gag and ponytail accents. When fitted with a hololock and locked, it seals the wearer's mouth and provides a hose port for the automatic fluid feeding machine.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
@@ -760,8 +913,16 @@
 			<MaxHitPoints>120</MaxHitPoints>
 			<WorkToMake>3100</WorkToMake>
 			<Mass>0.65</Mass>
+			<ArmorRating_Sharp>0.12</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.10</ArmorRating_Heat>
+			<Insulation_Cold>3</Insulation_Cold>
+			<Insulation_Heat>2</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
+		<equippedStatOffsets>
+			<PawnBeauty>0.5</PawnBeauty>
+		</equippedStatOffsets>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -799,6 +960,7 @@
 			</renderSkipFlags>
 			<tags>
 				<li>IndustrialBasic</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -806,12 +968,21 @@
 			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
+		<comps>
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+				<blocksOralWhenLocked>true</blocksOralWhenLocked>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="HatMakeableBase">
 		<defName>RDF_BreathControlHood</defName>
-		<label>RDF breath-control hood</label>
-		<description>A sealed RDF breath-control hood with a semi-transparent face membrane. Its adjustable restriction system can regulate breathing in Standard, Automatic, Player Control or Deadly Fun mode, and the hood can be physically locked onto the wearer.</description>
+		<label>breath-control hood</label>
+		<description>A sealed latex hood with a semi-transparent face membrane and dyeable accents. When fitted with a hololock and locked onto the wearer, it seals the mouth and provides a hose port for the automatic fluid feeding machine.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
@@ -830,8 +1001,16 @@
 			<MaxHitPoints>120</MaxHitPoints>
 			<WorkToMake>3200</WorkToMake>
 			<Mass>0.55</Mass>
+			<ArmorRating_Sharp>0.12</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.10</ArmorRating_Heat>
+			<Insulation_Cold>3</Insulation_Cold>
+			<Insulation_Heat>2</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
+		<equippedStatOffsets>
+			<PawnBeauty>0.5</PawnBeauty>
+		</equippedStatOffsets>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -869,6 +1048,7 @@
 			</renderSkipFlags>
 			<tags>
 				<li>IndustrialBasic</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -876,12 +1056,21 @@
 			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
+		<comps>
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+				<blocksOralWhenLocked>true</blocksOralWhenLocked>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="HatMakeableBase">
 		<defName>RDF_LatexFaceMask</defName>
-		<label>RDF latex face mask</label>
-		<description>A glossy RDF full-face latex mask with semi-transparent dyeable eye lenses and separately dyeable RDF accents. It covers the head while preserving visibility through the lenses.</description>
+		<label>latex face mask</label>
+		<description>A glossy full-face latex mask with semi-transparent dyeable eye lenses and separately dyeable accents. It covers the head while preserving visibility through the lenses.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
@@ -900,8 +1089,16 @@
 			<MaxHitPoints>120</MaxHitPoints>
 			<WorkToMake>3000</WorkToMake>
 			<Mass>0.5</Mass>
+			<ArmorRating_Sharp>0.12</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.10</ArmorRating_Heat>
+			<Insulation_Cold>3</Insulation_Cold>
+			<Insulation_Heat>2</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
+		<equippedStatOffsets>
+			<PawnBeauty>0.5</PawnBeauty>
+		</equippedStatOffsets>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -939,6 +1136,7 @@
 			</renderSkipFlags>
 			<tags>
 				<li>IndustrialBasic</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -946,12 +1144,20 @@
 			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
+		<comps>
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>RDF_Dollsuit</defName>
-		<label>RDF dollsuit</label>
-		<description>A seamless doll suit cut close to the wearer's body. It can be made from ordinary textiles or leather; the chosen material supplies the item's color and material stats.</description>
+		<label>latex dollsuit</label>
+		<description>A seamless glossy latex doll suit cut close to the wearer's body. Supports styling-station dyeing and offers balanced light protection.</description>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/RDFDollsuit/RDFDollsuit</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -1004,6 +1210,7 @@
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -1023,8 +1230,8 @@
 
 	<ThingDef ParentName="HatMakeableBase">
 		<defName>RDF_DollMask</defName>
-		<label>RDF doll mask</label>
-		<description>A glossy RDF doll hood with a fixed blonde ponytail, an open eye cutout, and fixed tongue detail. The eye cutout is transparent so the wearer's actual eyes remain visible.</description>
+		<label>doll mask</label>
+		<description>A glossy doll hood with a fixed blonde ponytail, an open eye cutout, and fixed tongue detail. The eye cutout is transparent so the wearer's actual eyes remain visible.</description>
 		<techLevel>Industrial</techLevel>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
@@ -1053,8 +1260,16 @@
 			<WorkToMake>3000</WorkToMake>
 			<MaxHitPoints>100</MaxHitPoints>
 			<Mass>0.6</Mass>
+			<ArmorRating_Sharp>0.12</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.10</ArmorRating_Heat>
+			<Insulation_Cold>2</Insulation_Cold>
+			<Insulation_Heat>2</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
+		<equippedStatOffsets>
+			<PawnBeauty>1.0</PawnBeauty>
+		</equippedStatOffsets>
 		<apparel>
 			<countsAsClothingForNudity>false</countsAsClothingForNudity>
 			<bodyPartGroups>
@@ -1065,6 +1280,9 @@
 				<li>Overhead</li>
 			</layers>
 			<useWornGraphicMask>true</useWornGraphicMask>
+			<tags>
+				<li>MilkCum_LatexApparel</li>
+			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
 			</defaultOutfitTags>
@@ -1075,14 +1293,17 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+			</li>
 		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>RDF_TribalDress</defName>
-		<label>RDF tribal dress</label>
-		<description>A one-piece RDF latex tribal dress with a fitted glossy black body, asymmetrical tribal cut and separately dyeable stitching and trim.</description>
-		<techLevel>Neolithic</techLevel>
+		<label>tribal latex dress</label>
+		<description>A one-piece latex tribal dress with a fitted glossy black body, asymmetrical tribal cut and separately dyeable stitching and trim.</description>
+		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/RDFTribalDress/RDFTribalDress_south</texPath>
@@ -1100,9 +1321,18 @@
 			<MaxHitPoints>110</MaxHitPoints>
 			<WorkToMake>2400</WorkToMake>
 			<Mass>0.6</Mass>
+			<ArmorRating_Sharp>0.18</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.14</ArmorRating_Heat>
+			<Insulation_Cold>6</Insulation_Cold>
+			<Insulation_Heat>4</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
+		<equippedStatOffsets>
+			<PawnBeauty>1.2</PawnBeauty>
+		</equippedStatOffsets>
 		<recipeMaker>
+			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -1135,6 +1365,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>Tribal</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -1142,13 +1373,18 @@
 			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
+		<comps>
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>RDF_TribalDressB</defName>
-		<label>RDF tribal wrap dress</label>
-		<description>A strapless RDF latex wrap dress built from overlapping glossy black panels, with separately dyeable stitching and edge trim.</description>
-		<techLevel>Neolithic</techLevel>
+		<label>tribal latex wrap dress</label>
+		<description>A strapless latex wrap dress built from overlapping glossy black panels, with separately dyeable stitching and edge trim.</description>
+		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/RDFTribalDressB/RDFTribalDressB_south</texPath>
@@ -1166,9 +1402,18 @@
 			<MaxHitPoints>110</MaxHitPoints>
 			<WorkToMake>2300</WorkToMake>
 			<Mass>0.55</Mass>
+			<ArmorRating_Sharp>0.18</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.14</ArmorRating_Heat>
+			<Insulation_Cold>5</Insulation_Cold>
+			<Insulation_Heat>4</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
+		<equippedStatOffsets>
+			<PawnBeauty>1.2</PawnBeauty>
+		</equippedStatOffsets>
 		<recipeMaker>
+			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -1201,6 +1446,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>Tribal</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -1208,12 +1454,17 @@
 			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
+		<comps>
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>RDF_VacSuit</defName>
-		<label>RDF vacuum suit</label>
-		<description>A sealed RDF vacuum suit with glossy black pressure layers, fixed ivory armor panels, and pink factory accents. The suit is manufactured in a fixed RDF finish and cannot be recolored.</description>
+		<label>latex vacuum suit</label>
+		<description>A sealed latex vacuum suit with glossy black pressure layers, fixed ivory armor panels, and pink factory accents. The suit is manufactured in a fixed finish and cannot be recolored.</description>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/RDFVacsuit/RDFVacsuit</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -1239,6 +1490,7 @@
 			<Insulation_Cold>30</Insulation_Cold>
 			<Insulation_Heat>8</Insulation_Heat>
 			<EquipDelay>3</EquipDelay>
+			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.32</VacuumResistance>
 		</statBases>
 		<recipeMaker>
 			<researchPrerequisite>Fabrication</researchPrerequisite>
@@ -1268,6 +1520,7 @@
 			<tags>
 				<li>IndustrialBasic</li>
 				<li>SizedApparel_FullCover</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -1280,8 +1533,8 @@
 
 	<ThingDef ParentName="HatMakeableBase">
 		<defName>RDF_VacHelmet</defName>
-		<label>RDF vacuum helmet</label>
-		<description>A sealed RDF vacuum helmet with a black panoramic faceplate, fixed ivory shell plates, and pink status accents. Its finish is fixed and cannot be recolored.</description>
+		<label>latex vacuum helmet</label>
+		<description>A sealed vacuum helmet with a black panoramic faceplate, fixed ivory shell plates, and pink status accents. Its finish is fixed and cannot be recolored.</description>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/RDFVacHelmet/RDFVacHelmet</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -1307,6 +1560,7 @@
 			<Insulation_Cold>8</Insulation_Cold>
 			<Insulation_Heat>4</Insulation_Heat>
 			<EquipDelay>2</EquipDelay>
+			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.68</VacuumResistance>
 		</statBases>
 		<recipeMaker>
 			<researchPrerequisite>Fabrication</researchPrerequisite>
@@ -1329,6 +1583,9 @@
 			<layers>
 				<li>Overhead</li>
 			</layers>
+			<tags>
+				<li>MilkCum_LatexApparel</li>
+			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
 			</defaultOutfitTags>
@@ -1339,8 +1596,8 @@
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>RDF_ArmoredVacSuit</defName>
-		<label>RDF armored vacuum suit</label>
-		<description>A sealed RDF pressure suit reinforced with powered plasteel armor plates. It combines strong vacuum protection, heavy thermal insulation and armor slightly above recon-grade protection, at the cost of substantial weight and reduced movement speed.</description>
+		<label>armored latex vacuum suit</label>
+		<description>A sealed pressure suit reinforced with powered plasteel armor plates. It combines strong vacuum protection, heavy thermal insulation and armor slightly above recon-grade protection, at the cost of substantial weight and reduced movement speed.</description>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/RDFArmoredVacsuit/RDFArmoredVacsuit</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -1348,15 +1605,11 @@
 		<techLevel>Spacer</techLevel>
 		<generateCommonality>0.01</generateCommonality>
 		<tradeability>All</tradeability>
-		<costList>
-			<Latex>45</Latex>
-			<Plasteel>90</Plasteel>
-			<ComponentSpacer>4</ComponentSpacer>
-		</costList>
 		<thingCategories>
 			<li>Apparel</li>
 		</thingCategories>
 		<statBases>
+			<MarketValue>3200</MarketValue>
 			<MaxHitPoints>310</MaxHitPoints>
 			<WorkToMake>48000</WorkToMake>
 			<Mass>11</Mass>
@@ -1366,20 +1619,11 @@
 			<Insulation_Cold>90</Insulation_Cold>
 			<Insulation_Heat>15</Insulation_Heat>
 			<EquipDelay>12</EquipDelay>
-			<MoveSpeed>-0.15</MoveSpeed>
 			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.32</VacuumResistance>
 		</statBases>
-		<recipeMaker>
-			<researchPrerequisite>Fabrication</researchPrerequisite>
-			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
-			<workSkill>Crafting</workSkill>
-			<effectWorking>Smith</effectWorking>
-			<soundWorking>Recipe_Smith</soundWorking>
-			<recipeUsers>
-				<li>FabricationBench</li>
-			</recipeUsers>
-			<unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
-		</recipeMaker>
+		<equippedStatOffsets>
+			<MoveSpeed>-0.15</MoveSpeed>
+		</equippedStatOffsets>
 		<apparel>
 			<countsAsClothingForNudity>true</countsAsClothingForNudity>
 			<bodyPartGroups>
@@ -1398,6 +1642,7 @@
 				<li>SpacerMilitary</li>
 				<li>HideBody</li>
 				<li>SizedApparel_FullCover</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Soldier</li>
@@ -1410,8 +1655,8 @@
 
 	<ThingDef ParentName="HatMakeableBase">
 		<defName>RDF_ArmoredVacHelmet</defName>
-		<label>RDF armored vacuum helmet</label>
-		<description>A sealed RDF vacuum helmet reinforced with powered plasteel armor around the panoramic faceplate. It preserves the vacuum seal while providing slightly better protection than a recon helmet.</description>
+		<label>armored latex vacuum helmet</label>
+		<description>A sealed vacuum helmet reinforced with powered plasteel armor around the panoramic faceplate. It preserves the vacuum seal while providing slightly better protection than a recon helmet.</description>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/RDFArmoredVacHelmet/RDFArmoredVacHelmet</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -1419,15 +1664,11 @@
 		<techLevel>Spacer</techLevel>
 		<generateCommonality>0.01</generateCommonality>
 		<tradeability>All</tradeability>
-		<costList>
-			<Latex>12</Latex>
-			<Plasteel>35</Plasteel>
-			<ComponentSpacer>2</ComponentSpacer>
-		</costList>
 		<thingCategories>
 			<li>Apparel</li>
 		</thingCategories>
 		<statBases>
+			<MarketValue>1400</MarketValue>
 			<MaxHitPoints>140</MaxHitPoints>
 			<WorkToMake>15000</WorkToMake>
 			<Mass>1.5</Mass>
@@ -1439,17 +1680,6 @@
 			<EquipDelay>4</EquipDelay>
 			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.69</VacuumResistance>
 		</statBases>
-		<recipeMaker>
-			<researchPrerequisite>Fabrication</researchPrerequisite>
-			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
-			<workSkill>Crafting</workSkill>
-			<effectWorking>Smith</effectWorking>
-			<soundWorking>Recipe_Smith</soundWorking>
-			<recipeUsers>
-				<li>FabricationBench</li>
-			</recipeUsers>
-			<unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
-		</recipeMaker>
 		<apparel>
 			<countsAsClothingForNudity>false</countsAsClothingForNudity>
 			<bodyPartGroups>
@@ -1461,6 +1691,7 @@
 			</layers>
 			<tags>
 				<li>SpacerMilitary</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Soldier</li>
@@ -1472,8 +1703,9 @@
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>RDF_PetSuit</defName>
-		<label>RDF pet suit</label>
-		<description>A sealed adaptive RDF fox-pattern pet suit. At first its four-limbed control scheme is restrictive, but repeated use synchronizes the wearer with the suit's powered support system until it functions as a heavily protected exosuit. The hood is integrated into the same apparel item.</description>
+		<label>active pet heavy exosuit</label>
+		<description>A sealed spacer-tier active latex heavy exosuit in fox pattern, integrating both armor plating and hood into a single shell. Powered servos boost carrying capacity at a slight movement cost. While worn its active latex decays slowly, performs emergency hemostasis, and can be maintained in an active latex immersion tube; locking the integrated hood seals the mouth and enables the automatic fluid feeding port.</description>
+		<tickerType>Rare</tickerType>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/RDFPetSuit/RDFPetSuit</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -1481,38 +1713,26 @@
 		<techLevel>Spacer</techLevel>
 		<generateCommonality>0.005</generateCommonality>
 		<tradeability>All</tradeability>
-		<costList>
-			<Latex>300</Latex>
-			<Plasteel>180</Plasteel>
-			<Uranium>40</Uranium>
-			<ComponentSpacer>8</ComponentSpacer>
-		</costList>
 		<thingCategories>
 			<li>Apparel</li>
 		</thingCategories>
 		<statBases>
-			<MaxHitPoints>2400</MaxHitPoints>
+			<MarketValue>5800</MarketValue>
+			<MaxHitPoints>480</MaxHitPoints>
 			<WorkToMake>70000</WorkToMake>
-			<Mass>45</Mass>
-			<ArmorRating_Sharp>1.70</ArmorRating_Sharp>
-			<ArmorRating_Blunt>1.55</ArmorRating_Blunt>
-			<ArmorRating_Heat>1.15</ArmorRating_Heat>
-			<Insulation_Cold>80</Insulation_Cold>
-			<Insulation_Heat>30</Insulation_Heat>
-			<EquipDelay>14</EquipDelay>
+			<Mass>16</Mass>
+			<ArmorRating_Sharp>1.22</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.72</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.85</ArmorRating_Heat>
+			<Insulation_Cold>55</Insulation_Cold>
+			<Insulation_Heat>25</Insulation_Heat>
+			<EquipDelay>8</EquipDelay>
 			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.55</VacuumResistance>
 		</statBases>
-		<recipeMaker>
-			<researchPrerequisite>Fabrication</researchPrerequisite>
-			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
-			<workSkill>Crafting</workSkill>
-			<effectWorking>Smith</effectWorking>
-			<soundWorking>Recipe_Smith</soundWorking>
-			<recipeUsers>
-				<li>FabricationBench</li>
-			</recipeUsers>
-			<unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
-		</recipeMaker>
+		<equippedStatOffsets>
+			<MoveSpeed>-0.10</MoveSpeed>
+			<CarryingCapacity>35</CarryingCapacity>
+		</equippedStatOffsets>
 		<apparel>
 			<countsAsClothingForNudity>true</countsAsClothingForNudity>
 			<bodyPartGroups>
@@ -1537,6 +1757,7 @@
 				<li>SpacerMilitary</li>
 				<li>HideBody</li>
 				<li>SizedApparel_FullCover</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Soldier</li>
@@ -1545,12 +1766,23 @@
 			<canBeGeneratedToSatisfyWarmth>true</canBeGeneratedToSatisfyWarmth>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
+		<comps>
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+				<blocksOralWhenLocked>true</blocksOralWhenLocked>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelBase">
 		<defName>RDF_DollCollar</defName>
-		<label>RDF doll collar</label>
-		<description>A glossy black latex RDF doll collar worn as a decorative neck accessory.</description>
+		<label>doll collar</label>
+		<description>A glossy black latex doll collar worn as a decorative neck accessory.</description>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/RDFDollCollar/RDFDollCollar_south</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -1566,8 +1798,16 @@
 			<MaxHitPoints>100</MaxHitPoints>
 			<WorkToMake>1800</WorkToMake>
 			<Mass>0.14</Mass>
+			<ArmorRating_Sharp>0.08</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.05</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.06</ArmorRating_Heat>
+			<Insulation_Cold>1</Insulation_Cold>
+			<Insulation_Heat>1</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
+		<equippedStatOffsets>
+			<PawnBeauty>0.8</PawnBeauty>
+		</equippedStatOffsets>
 		<recipeMaker>
 			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -1601,6 +1841,9 @@
 			<layers>
 				<li>MilkCum_NeckAccessory</li>
 			</layers>
+			<tags>
+				<li>MilkCum_LatexApparel</li>
+			</tags>
 			<renderSkipFlags>
 				<li>None</li>
 			</renderSkipFlags>
@@ -1614,6 +1857,14 @@
 			</drawData>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
+		<comps>
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+			</li>
+		</comps>
 	</ThingDef>
 
 </Defs>

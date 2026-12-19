@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- Recreation Pod -->
+	<MilkCum.LatexRecPod.InspectOccupant>Occupied by: {0}</MilkCum.LatexRecPod.InspectOccupant>
+	<MilkCum.LatexRecPod.InspectEmpty>Idle</MilkCum.LatexRecPod.InspectEmpty>
+	<MilkCum.LatexRecPod.InspectSync>Resonance tuning: {0}</MilkCum.LatexRecPod.InspectSync>
+	<MilkCum.LatexRecPod.SyncNone>Unbound</MilkCum.LatexRecPod.SyncNone>
+	<MilkCum.LatexRecPod.EjectLabel>Eject</MilkCum.LatexRecPod.EjectLabel>
+	<MilkCum.LatexRecPod.EjectDesc>End session and safely eject the occupant.</MilkCum.LatexRecPod.EjectDesc>
+	<MilkCum.LatexRecPod.SyncLabel>Set resonance donor</MilkCum.LatexRecPod.SyncLabel>
+	<MilkCum.LatexRecPod.SyncDesc>Choose a colonist whose signature the pod simulates to soothe assimilated pawns.</MilkCum.LatexRecPod.SyncDesc>
+	<MilkCum.LatexRecPod.HarvestLabel>Auto milk harvest</MilkCum.LatexRecPod.HarvestLabel>
+	<MilkCum.LatexRecPod.HarvestDesc>Gently harvest excess human milk and bottle it while relaxing.</MilkCum.LatexRecPod.HarvestDesc>
+	<MilkCum.LatexRecPod.MenuUnpowered>Recreation pod (unpowered)</MilkCum.LatexRecPod.MenuUnpowered>
+	<MilkCum.LatexRecPod.MenuOccupied>Recreation pod (occupied)</MilkCum.LatexRecPod.MenuOccupied>
+	<MilkCum.LatexRecPod.MenuEnter>Enter active latex recreation pod</MilkCum.LatexRecPod.MenuEnter>
+	<MilkCum.LatexRecPod.MenuCarry>Carry {0} to recreation pod</MilkCum.LatexRecPod.MenuCarry>
+
+	<!-- Latex Pool & Hot Tub -->
+	<MilkCum.LatexPool.ModeOrdinary>Ordinary Latex mode</MilkCum.LatexPool.ModeOrdinary>
+	<MilkCum.LatexPool.ModeActive>Active Essence mode</MilkCum.LatexPool.ModeActive>
+	<MilkCum.LatexPool.InspectMode>Mode: {0}</MilkCum.LatexPool.InspectMode>
+	<MilkCum.LatexPool.InspectFill>Fill: {0} / {1}</MilkCum.LatexPool.InspectFill>
+	<MilkCum.LatexPool.InspectProducer>Donor: {0} ({1})</MilkCum.LatexPool.InspectProducer>
+	<MilkCum.LatexPool.ToggleModeDesc>Switch between Ordinary Latex mode and Active Essence mode (drain first).</MilkCum.LatexPool.ToggleModeDesc>
+	<MilkCum.LatexPool.DrainBeforeSwitch>Drain the pool before switching modes</MilkCum.LatexPool.DrainBeforeSwitch>
+	<MilkCum.LatexPool.TargetProducerLabel>Target donor</MilkCum.LatexPool.TargetProducerLabel>
+	<MilkCum.LatexPool.TargetProducerDesc>When empty, restrict auto-refueling to this donor's active latex essence.</MilkCum.LatexPool.TargetProducerDesc>
+	<MilkCum.LatexPool.TargetAny>Any donor</MilkCum.LatexPool.TargetAny>
+	<MilkCum.LatexPool.DrainLabel>Drain &amp; reclaim</MilkCum.LatexPool.DrainLabel>
+	<MilkCum.LatexPool.DrainDesc>Drain all stored liquid back into items preserving donor and lineage stamps.</MilkCum.LatexPool.DrainDesc>
+	<MilkCum.LatexPool.AutoRefuelLabel>Auto refuel</MilkCum.LatexPool.AutoRefuelLabel>
+	<MilkCum.LatexPool.AutoRefuelDesc>Allow colonists to automatically haul matching liquid to top up this pool.</MilkCum.LatexPool.AutoRefuelDesc>
+	<MilkCum.LatexPool.MenuEmpty>Latex pool (empty)</MilkCum.LatexPool.MenuEmpty>
+	<MilkCum.LatexPool.MenuSoak>Soak in latex pool</MilkCum.LatexPool.MenuSoak>
+	<MilkCum.LatexPool.MenuDipMold>Dip-mold latex catsuit (60 Latex)</MilkCum.LatexPool.MenuDipMold>
+	<MilkCum.LatexPool.MenuDipMoldNeedLatex>Dip-molding requires at least {0} ordinary Latex</MilkCum.LatexPool.MenuDipMoldNeedLatex>
+	<MilkCum.LatexPool.DipMoldComplete>{0} dip-molded a latex catsuit in the pool.</MilkCum.LatexPool.DipMoldComplete>
+
+	<!-- Display Pod -->
+	<MilkCum.LatexDisplayPod.InspectOccupant>Displaying: {0}</MilkCum.LatexDisplayPod.InspectOccupant>
+	<MilkCum.LatexDisplayPod.InspectBeauty>Dynamic beauty bonus: +{0}</MilkCum.LatexDisplayPod.InspectBeauty>
+	<MilkCum.LatexDisplayPod.InspectEmpty>Idle (ready for display)</MilkCum.LatexDisplayPod.InspectEmpty>
+	<MilkCum.LatexDisplayPod.EjectLabel>Eject</MilkCum.LatexDisplayPod.EjectLabel>
+	<MilkCum.LatexDisplayPod.EjectDesc>Release the occupant from stasis and eject.</MilkCum.LatexDisplayPod.EjectDesc>
+	<MilkCum.LatexDisplayPod.MenuUnpowered>Display pod (unpowered)</MilkCum.LatexDisplayPod.MenuUnpowered>
+	<MilkCum.LatexDisplayPod.MenuOccupied>Display pod (occupied)</MilkCum.LatexDisplayPod.MenuOccupied>
+	<MilkCum.LatexDisplayPod.MenuEnter>Enter active latex display pod</MilkCum.LatexDisplayPod.MenuEnter>
+	<MilkCum.LatexDisplayPod.MenuCarry>Place {0} in display pod</MilkCum.LatexDisplayPod.MenuCarry>
+	<MilkCum.LatexDisplayPod.BeautyExplain>Displaying {0}: +{1}</MilkCum.LatexDisplayPod.BeautyExplain>
+	<MilkCum.LatexDisplayPod.RemoteDeployLabel>Remote deploy: {0}</MilkCum.LatexDisplayPod.RemoteDeployLabel>
+	<MilkCum.LatexDisplayPod.RemoteDeployDesc>Use your neural brain key to remotely release fully assimilated {0} from their display pod into combat.</MilkCum.LatexDisplayPod.RemoteDeployDesc>
+</LanguageData>

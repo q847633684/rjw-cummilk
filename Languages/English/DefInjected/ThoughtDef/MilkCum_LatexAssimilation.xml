@@ -21,16 +21,28 @@
 	<MilkCum_LatexLayerRejection_Layer3.stages.2.label>organ latex residue ache</MilkCum_LatexLayerRejection_Layer3.stages.2.label>
 	<MilkCum_LatexLayerRejection_Layer3.stages.2.description>My organs have adapted well, though occasional strange pulses still linger.</MilkCum_LatexLayerRejection_Layer3.stages.2.description>
 
-	<MilkCum_LatexLayerRejection_Layer4.stages.0.label>neural latex tingling</MilkCum_LatexLayerRejection_Layer4.stages.0.label>
-	<MilkCum_LatexLayerRejection_Layer4.stages.0.description>A muted hum buzzes quietly behind my eyes as neural remodeling begins.</MilkCum_LatexLayerRejection_Layer4.stages.0.description>
-	<MilkCum_LatexLayerRejection_Layer4.stages.1.label>neural latex migraine</MilkCum_LatexLayerRejection_Layer4.stages.1.label>
-	<MilkCum_LatexLayerRejection_Layer4.stages.1.description>Sharp pressure hammers inside my skull while living latex rewires my cortex.</MilkCum_LatexLayerRejection_Layer4.stages.1.description>
-	<MilkCum_LatexLayerRejection_Layer4.stages.2.label>neural latex residue ache</MilkCum_LatexLayerRejection_Layer4.stages.2.label>
-	<MilkCum_LatexLayerRejection_Layer4.stages.2.description>My mind feels razor-sharp now, with only a faint lingering headache.</MilkCum_LatexLayerRejection_Layer4.stages.2.description>
+	<MilkCum_LatexLayerRejection_Layer4.stages.0.label>skeletal latex ache</MilkCum_LatexLayerRejection_Layer4.stages.0.label>
+	<MilkCum_LatexLayerRejection_Layer4.stages.0.description>A deep, dull stiffness echoes through my bones and spine as living latex binds along them.</MilkCum_LatexLayerRejection_Layer4.stages.0.description>
+	<MilkCum_LatexLayerRejection_Layer4.stages.1.label>skeletal latex rejection</MilkCum_LatexLayerRejection_Layer4.stages.1.label>
+	<MilkCum_LatexLayerRejection_Layer4.stages.1.description>My bones and vertebrae throb heavily while living latex reinforces my skeleton.</MilkCum_LatexLayerRejection_Layer4.stages.1.description>
+	<MilkCum_LatexLayerRejection_Layer4.stages.2.label>skeletal latex tension</MilkCum_LatexLayerRejection_Layer4.stages.2.label>
+	<MilkCum_LatexLayerRejection_Layer4.stages.2.description>My skeleton feels remarkably resilient now, leaving only faint residual tightness.</MilkCum_LatexLayerRejection_Layer4.stages.2.description>
+
+	<MilkCum_LatexLayerRejection_Layer5.stages.0.label>neural latex tingling</MilkCum_LatexLayerRejection_Layer5.stages.0.label>
+	<MilkCum_LatexLayerRejection_Layer5.stages.0.description>A muted hum buzzes quietly behind my eyes as neural remodeling begins.</MilkCum_LatexLayerRejection_Layer5.stages.0.description>
+	<MilkCum_LatexLayerRejection_Layer5.stages.1.label>neural latex migraine</MilkCum_LatexLayerRejection_Layer5.stages.1.label>
+	<MilkCum_LatexLayerRejection_Layer5.stages.1.description>Sharp pressure hammers inside my skull while living latex rewires my cortex.</MilkCum_LatexLayerRejection_Layer5.stages.1.description>
+	<MilkCum_LatexLayerRejection_Layer5.stages.2.label>neural latex residue ache</MilkCum_LatexLayerRejection_Layer5.stages.2.label>
+	<MilkCum_LatexLayerRejection_Layer5.stages.2.description>My mind feels razor-sharp now, with only a faint lingering headache.</MilkCum_LatexLayerRejection_Layer5.stages.2.description>
 
 	<MilkCum_LatexResonance_Mild.stages.0.label>mild producer resonance</MilkCum_LatexResonance_Mild.stages.0.label>
 	<MilkCum_LatexResonance_Mild.stages.0.description>Being near the producer of my living latex brings a comforting, warm resonance.</MilkCum_LatexResonance_Mild.stages.0.description>
 
 	<MilkCum_LatexResonance_Strong.stages.0.label>strong producer resonance</MilkCum_LatexResonance_Strong.stages.0.label>
 	<MilkCum_LatexResonance_Strong.stages.0.description>Standing near my bonded producer fills my assimilated body with effortless calm and focus.</MilkCum_LatexResonance_Strong.stages.0.description>
+
+	<MilkCum_LatexSkinApparelPreference.stages.0.label>wearing latex apparel</MilkCum_LatexSkinApparelPreference.stages.0.label>
+	<MilkCum_LatexSkinApparelPreference.stages.0.description>Smooth latex rests harmoniously against my assimilated skin, feeling cool, sleek, and natural.</MilkCum_LatexSkinApparelPreference.stages.0.description>
+	<MilkCum_LatexSkinApparelPreference.stages.1.label>uncomfortable ordinary clothing</MilkCum_LatexSkinApparelPreference.stages.1.label>
+	<MilkCum_LatexSkinApparelPreference.stages.1.description>Ordinary fabric chafes uncomfortably against my latex-assimilated skin. I would rather wear latex.</MilkCum_LatexSkinApparelPreference.stages.1.description>
 </LanguageData>

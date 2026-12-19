@@ -31,7 +31,7 @@ public class WorkGiver_RefuelLivingLatexTube : WorkGiver_Scanner
         Thing fluid = FindBestLatexForTube(pawn, tube);
         if (fluid == null) return null;
         Job job = JobMaker.MakeJob(MilkCumDefOf.MilkCum_RefuelLivingLatexTube, tube, fluid);
-        job.count = System.Math.Min(tube.SpaceRemainingInt, fluid.stackCount);
+        job.count = System.Math.Min(tube.SpaceRemainingFor(fluid), fluid.stackCount);
         return job;
     }
 

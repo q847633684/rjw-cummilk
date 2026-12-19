@@ -2,8 +2,8 @@
 <Defs>
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>MilkCum_NanoBodysuit</defName>
-		<label>nano bodysuit</label>
-		<description>A skintight nano suit that can retract, seal into a full latex suit, or reshape into a robe or harness. The hood is switched separately. While sealed it restricts movement and keeps the built-in pumps, breast seal, and anal plug running. A hololock can be fitted later.</description>
+		<label>active nano bodysuit</label>
+		<description>A skintight active latex nano suit that can retract, seal into a full latex suit, or reshape into a robe or harness, switching smoothly between glossy obsidian and optical transparent appearances across all six body and hood forms. The hood is switched separately. While sealed it restricts movement and keeps the built-in pumps, breast seal, and anal plug running. A hololock can be fitted later.</description>
 		<thingClass>MilkCum.Milk.Apparel_NanoBodysuit</thingClass>
 		<tickerType>Rare</tickerType>
 		<techLevel>Spacer</techLevel>
@@ -11,22 +11,8 @@
 			<texPath>Things/Item/Apparel/MilkCum_NanoBodysuit</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
-		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_NanoBodysuit</researchPrerequisite>
-			<recipeUsers>
-				<li>FabricationBench</li>
-			</recipeUsers>
-			<skillRequirements>
-				<Crafting>8</Crafting>
-			</skillRequirements>
-		</recipeMaker>
-		<costList>
-			<Plasteel>40</Plasteel>
-			<ComponentSpacer>2</ComponentSpacer>
-			<Steel>30</Steel>
-			<MilkCum_LivingLatex>60</MilkCum_LivingLatex>
-		</costList>
 		<statBases>
+			<MarketValue>4800</MarketValue>
 			<MaxHitPoints>200</MaxHitPoints>
 			<WorkToMake>24000</WorkToMake>
 			<Mass>3</Mass>
@@ -63,6 +49,7 @@
 			</layers>
 			<tags>
 				<li>Spacer</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>

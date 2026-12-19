@@ -1,38 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<MilkCum.LivingLatexTube.EjectedEarly>{0} 已提前离开 {1}（已完成进度与剩余液量均已保留）。</MilkCum.LivingLatexTube.EjectedEarly>
-	<MilkCum.LivingLatexTube.PowerLossEject>{1} 断电或故障，已安全弹出 {0}（剩余活体乳胶仍保留在舱内）。</MilkCum.LivingLatexTube.PowerLossEject>
-	<MilkCum.LivingLatexTube.Rejection>排异警告：{0} 身上的活体乳胶（产主 {1}）与舱内液体（产主 {2}）不匹配，已阻断修复与同化。</MilkCum.LivingLatexTube.Rejection>
-	<MilkCum.LivingLatexTube.InspectFluid>舱内活体乳胶：{0}/{1}（{2}）</MilkCum.LivingLatexTube.InspectFluid>
+	<MilkCum.LivingLatexTube.PowerLossEject>{1} 断电或故障，已安全弹出 {0}（剩余活性原液仍保留在舱内）。</MilkCum.LivingLatexTube.PowerLossEject>
+	<MilkCum.LivingLatexTube.Rejection>排异警告：{0} 身上的活性乳胶（产主 {1}）与舱内活性原液（产主 {2}）不匹配，已阻断修复与同化。</MilkCum.LivingLatexTube.Rejection>
+	<MilkCum.LivingLatexTube.InspectFluid>舱内活性原液：{0}/{1}（{2}）</MilkCum.LivingLatexTube.InspectFluid>
 	<MilkCum.LivingLatexTube.InspectProducer>当前液池产主：{0}</MilkCum.LivingLatexTube.InspectProducer>
 	<MilkCum.LivingLatexTube.ProducerNone>无</MilkCum.LivingLatexTube.ProducerNone>
 	<MilkCum.LivingLatexTube.InspectPreferred>锁定产主偏好：{0}</MilkCum.LivingLatexTube.InspectPreferred>
 	<MilkCum.LivingLatexTube.InspectMode>运行模式：{0}</MilkCum.LivingLatexTube.InspectMode>
 	<MilkCum.LivingLatexTube.InspectOccupant>当前乘员：{0}</MilkCum.LivingLatexTube.InspectOccupant>
 	<MilkCum.LivingLatexTube.ModeMaintenance>常规维护</MilkCum.LivingLatexTube.ModeMaintenance>
-	<MilkCum.LivingLatexTube.ModeStasis>休眠托管 / 活体陈列</MilkCum.LivingLatexTube.ModeStasis>
-	<MilkCum.LivingLatexTube.AutoRefuel>自动补充活体乳胶</MilkCum.LivingLatexTube.AutoRefuel>
-	<MilkCum.LivingLatexTube.AutoRefuelDesc>开启后搬运工会自动搬入产主与基底匹配的活体乳胶。空舱且未指定偏好时，优先匹配殖民者身上受损胶衣的产主。</MilkCum.LivingLatexTube.AutoRefuelDesc>
-	<MilkCum.LivingLatexTube.ModeDesc>在「常规维护」（修复满且同化完成后自动弹出）与「休眠托管 / 活体陈列」（低饥饿 0.05×、冻结心情波动，保持悬浮展示）之间切换。</MilkCum.LivingLatexTube.ModeDesc>
+	<MilkCum.LivingLatexTube.ModeStasis>休眠托管 / 活性陈列</MilkCum.LivingLatexTube.ModeStasis>
+	<MilkCum.LivingLatexTube.AutoRefuel>自动补充活性原液</MilkCum.LivingLatexTube.AutoRefuel>
+	<MilkCum.LivingLatexTube.AutoRefuelDesc>开启后搬运工会自动搬入产主与基底匹配的活性乳胶原液。每次加液锁定单一产主与基底，排空后自动清空解锁；空舱且未指定偏好时优先匹配殖民者受损胶衣的产主。</MilkCum.LivingLatexTube.AutoRefuelDesc>
+	<MilkCum.LivingLatexTube.ModeDesc>在「常规维护」（修复满且同化完成后自动弹出）与「休眠托管 / 活性陈列」（低饥饿 0.05×、冻结心情波动，保持悬浮展示）之间切换。</MilkCum.LivingLatexTube.ModeDesc>
 	<MilkCum.LivingLatexTube.SetProducer>产主偏好：{0}</MilkCum.LivingLatexTube.SetProducer>
 	<MilkCum.LivingLatexTube.ProducerAuto>自动（首次加液锁定）</MilkCum.LivingLatexTube.ProducerAuto>
-	<MilkCum.LivingLatexTube.SetProducerDesc>可选指定该浸泡舱仅接收某位产主的活体乳胶，或保持自动模式。</MilkCum.LivingLatexTube.SetProducerDesc>
+	<MilkCum.LivingLatexTube.SetProducerDesc>可选指定该浸泡舱仅接收某位产主的活性乳胶，或保持自动模式。</MilkCum.LivingLatexTube.SetProducerDesc>
 	<MilkCum.LivingLatexTube.WakeEject>唤醒弹出</MilkCum.LivingLatexTube.WakeEject>
 	<MilkCum.LivingLatexTube.WakeEjectDesc>立即将 {0} 从浸泡舱内安全弹出（保留已修复耐久与剩余液体）。</MilkCum.LivingLatexTube.WakeEjectDesc>
-	<MilkCum.LivingLatexTube.DrainReclaim>排空回收活性乳胶（{0}）</MilkCum.LivingLatexTube.DrainReclaim>
-	<MilkCum.LivingLatexTube.DrainReclaimDesc>排空浸泡舱并将 {0} 份保留产主与基底印记的活体乳胶退回地面。</MilkCum.LivingLatexTube.DrainReclaimDesc>
+	<MilkCum.LivingLatexTube.DrainReclaim>排空回收活性原液（{0}）</MilkCum.LivingLatexTube.DrainReclaim>
+	<MilkCum.LivingLatexTube.DrainReclaimDesc>排空浸泡舱并将 {0} 瓶保留产主与基底印记的活性乳胶原液退回地面，同时清空当前产主/基底锁定。</MilkCum.LivingLatexTube.DrainReclaimDesc>
 	<MilkCum.LivingLatexTube.ProducerConflict>{0}（与舱内现有液体产主冲突）</MilkCum.LivingLatexTube.ProducerConflict>
 	<MilkCum.LivingLatexTube.MenuUnpowered>无法进入浸泡舱（未通电或故障）</MilkCum.LivingLatexTube.MenuUnpowered>
 	<MilkCum.LivingLatexTube.MenuOccupied>无法进入浸泡舱（已被占用）</MilkCum.LivingLatexTube.MenuOccupied>
 	<MilkCum.LivingLatexTube.MenuEnterMaintenance>进入浸泡舱（常规维护）</MilkCum.LivingLatexTube.MenuEnterMaintenance>
-	<MilkCum.LivingLatexTube.MenuEnterStasis>进入浸泡舱（休眠托管 / 活体陈列）</MilkCum.LivingLatexTube.MenuEnterStasis>
-	<MilkCum.LivingLatexTube.MenuCarryPawn>将 {0} 送入活体乳胶浸泡舱</MilkCum.LivingLatexTube.MenuCarryPawn>
+	<MilkCum.LivingLatexTube.MenuEnterStasis>进入浸泡舱（休眠托管 / 活性陈列）</MilkCum.LivingLatexTube.MenuEnterStasis>
+	<MilkCum.LivingLatexTube.MenuCarryPawn>将 {0} 送入活性乳胶浸泡舱</MilkCum.LivingLatexTube.MenuCarryPawn>
 
 	<MilkCum.FluidFeedMachine.InspectNutrition>营养储量：{0}/{1}</MilkCum.FluidFeedMachine.InspectNutrition>
 	<MilkCum.FluidFeedMachine.InspectFluid>当前流体：{0}</MilkCum.FluidFeedMachine.InspectFluid>
 	<MilkCum.FluidFeedMachine.InspectProducer>产主印记：{0}</MilkCum.FluidFeedMachine.InspectProducer>
 	<MilkCum.FluidFeedMachine.AutoRefuel>自动补充流体</MilkCum.FluidFeedMachine.AutoRefuel>
-	<MilkCum.FluidFeedMachine.AutoRefuelDesc>开启后搬运工会自动补充动物奶、人乳、精液或妹汁（不含活体乳胶）。</MilkCum.FluidFeedMachine.AutoRefuelDesc>
+	<MilkCum.FluidFeedMachine.AutoRefuelDesc>开启后搬运工会自动补充动物奶、人乳、精液或妹汁（不含活性乳胶）。</MilkCum.FluidFeedMachine.AutoRefuelDesc>
 	<MilkCum.FluidFeedMachine.AllowVoluntary>允许自愿进食</MilkCum.FluidFeedMachine.AllowVoluntary>
 	<MilkCum.FluidFeedMachine.AllowVoluntaryDesc>允许殖民者通过软管口自愿进食（受产主食用名单约束）。佩戴上锁封口头套时可免解锁直接喂食。</MilkCum.FluidFeedMachine.AllowVoluntaryDesc>
 	<MilkCum.FluidFeedMachine.AllowPrisoner>允许囚犯/奴隶灌喂</MilkCum.FluidFeedMachine.AllowPrisoner>

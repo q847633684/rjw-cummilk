@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<MilkCum_LatexAssimilationController.label>活性乳胶同化</MilkCum_LatexAssimilationController.label>
-	<MilkCum_LatexAssimilationController.description>严格绑定单一产主，记录四层递进活性乳胶同化进度（皮肤 → 肢体与体表器官 → 深层内脏 → 大脑）。缺失部位不计入总百分比；更换普通或仿生/远古器官后将无缝覆膜补全而不覆盖原有属性。</MilkCum_LatexAssimilationController.description>
+	<MilkCum_LatexAssimilationController.description>严格绑定单一产主，记录五层解剖递进活性乳胶同化进度（皮肤 → 肌群与体表器官/末端 → 胸腹内脏 → 深层骨骼与脊柱 → 大脑）。缺失部位不计入总百分比；更换仿生/远古/人工器官后将无缝覆膜补全而不覆盖原有属性。</MilkCum_LatexAssimilationController.description>
 
 	<MilkCum_LatexPart_Skin.label>乳胶同化皮肤</MilkCum_LatexPart_Skin.label>
 	<MilkCum_LatexPart_Skin.description>活性乳胶渗入并交联表皮层。前两阶段引发不适，后两阶段提供弹性护甲、减出血、耐温差与抗痛觉休克。</MilkCum_LatexPart_Skin.description>
@@ -9,6 +9,7 @@
 	<MilkCum_LatexPart_Skin.stages.1.label>强烈排异</MilkCum_LatexPart_Skin.stages.1.label>
 	<MilkCum_LatexPart_Skin.stages.2.label>弹性化</MilkCum_LatexPart_Skin.stages.2.label>
 	<MilkCum_LatexPart_Skin.stages.3.label>完全弹性化</MilkCum_LatexPart_Skin.stages.3.label>
+	<MilkCum_LatexPart_Skin.stages.4.label>完全弹性化</MilkCum_LatexPart_Skin.stages.4.label>
 
 	<MilkCum_LatexPart_Arm.label>乳胶同化手臂</MilkCum_LatexPart_Arm.label>
 	<MilkCum_LatexPart_Arm.description>高弹性活性乳胶肌腱编织进手臂（或覆盖在人工肢体表面）。成对器官单侧数值减半。</MilkCum_LatexPart_Arm.description>
@@ -16,6 +17,7 @@
 	<MilkCum_LatexPart_Arm.stages.1.label>强烈排异</MilkCum_LatexPart_Arm.stages.1.label>
 	<MilkCum_LatexPart_Arm.stages.2.label>肌腱强化</MilkCum_LatexPart_Arm.stages.2.label>
 	<MilkCum_LatexPart_Arm.stages.3.label>完全强化</MilkCum_LatexPart_Arm.stages.3.label>
+	<MilkCum_LatexPart_Arm.stages.4.label>完全强化</MilkCum_LatexPart_Arm.stages.4.label>
 
 	<MilkCum_LatexPart_Leg.label>乳胶同化腿部</MilkCum_LatexPart_Leg.label>
 	<MilkCum_LatexPart_Leg.description>高弹性活性乳胶肌群强化腿部（或覆盖在人工肢体表面）。成对器官单侧数值减半。</MilkCum_LatexPart_Leg.description>
@@ -23,6 +25,31 @@
 	<MilkCum_LatexPart_Leg.stages.1.label>强烈排异</MilkCum_LatexPart_Leg.stages.1.label>
 	<MilkCum_LatexPart_Leg.stages.2.label>肌腱强化</MilkCum_LatexPart_Leg.stages.2.label>
 	<MilkCum_LatexPart_Leg.stages.3.label>完全强化</MilkCum_LatexPart_Leg.stages.3.label>
+	<MilkCum_LatexPart_Leg.stages.4.label>完全强化</MilkCum_LatexPart_Leg.stages.4.label>
+
+	<MilkCum_LatexPart_Eye.label>乳胶同化眼球</MilkCum_LatexPart_Eye.label>
+	<MilkCum_LatexPart_Eye.description>晶莹活性乳胶角膜与光学凝胶强化视力（或覆膜于仿生/远古眼球）。成对器官单侧数值减半。</MilkCum_LatexPart_Eye.description>
+	<MilkCum_LatexPart_Eye.stages.0.label>模糊不适</MilkCum_LatexPart_Eye.stages.0.label>
+	<MilkCum_LatexPart_Eye.stages.1.label>光学排异</MilkCum_LatexPart_Eye.stages.1.label>
+	<MilkCum_LatexPart_Eye.stages.2.label>折射清晰</MilkCum_LatexPart_Eye.stages.2.label>
+	<MilkCum_LatexPart_Eye.stages.3.label>完全同化</MilkCum_LatexPart_Eye.stages.3.label>
+	<MilkCum_LatexPart_Eye.stages.4.label>完全同化</MilkCum_LatexPart_Eye.stages.4.label>
+
+	<MilkCum_LatexPart_Jaw.label>乳胶同化下颌</MilkCum_LatexPart_Jaw.label>
+	<MilkCum_LatexPart_Jaw.description>柔韧高扭矩活性乳胶肌群强化下颌与发声共鸣（或覆膜于人工下颌）。定型后显著提升进食、交谈与社交影响。</MilkCum_LatexPart_Jaw.description>
+	<MilkCum_LatexPart_Jaw.stages.0.label>僵硬不适</MilkCum_LatexPart_Jaw.stages.0.label>
+	<MilkCum_LatexPart_Jaw.stages.1.label>强烈排异</MilkCum_LatexPart_Jaw.stages.1.label>
+	<MilkCum_LatexPart_Jaw.stages.2.label>弹性咬合</MilkCum_LatexPart_Jaw.stages.2.label>
+	<MilkCum_LatexPart_Jaw.stages.3.label>完全同化</MilkCum_LatexPart_Jaw.stages.3.label>
+	<MilkCum_LatexPart_Jaw.stages.4.label>完全同化</MilkCum_LatexPart_Jaw.stages.4.label>
+
+	<MilkCum_LatexPart_Extremity.label>乳胶同化末梢</MilkCum_LatexPart_Extremity.label>
+	<MilkCum_LatexPart_Extremity.description>活性乳胶细丝交联细小末梢与体表结构。自第 4 阶段起提供弹性防断肢与防骨折保护，不产生额外疼痛或属性堆叠。</MilkCum_LatexPart_Extremity.description>
+	<MilkCum_LatexPart_Extremity.stages.0.label>渗透中</MilkCum_LatexPart_Extremity.stages.0.label>
+	<MilkCum_LatexPart_Extremity.stages.1.label>交联中</MilkCum_LatexPart_Extremity.stages.1.label>
+	<MilkCum_LatexPart_Extremity.stages.2.label>弹性化</MilkCum_LatexPart_Extremity.stages.2.label>
+	<MilkCum_LatexPart_Extremity.stages.3.label>完全同化</MilkCum_LatexPart_Extremity.stages.3.label>
+	<MilkCum_LatexPart_Extremity.stages.4.label>完全同化</MilkCum_LatexPart_Extremity.stages.4.label>
 
 	<MilkCum_LatexPart_Breasts.label>乳胶同化乳腺</MilkCum_LatexPart_Breasts.label>
 	<MilkCum_LatexPart_Breasts.description>活性乳胶覆衬乳腺组织（或覆膜于仿生/远古乳房）。高阶段提升泌乳效率并降低乳腺炎风险，不覆盖原有植入物属性。</MilkCum_LatexPart_Breasts.description>
@@ -30,6 +57,7 @@
 	<MilkCum_LatexPart_Breasts.stages.1.label>胀热排异</MilkCum_LatexPart_Breasts.stages.1.label>
 	<MilkCum_LatexPart_Breasts.stages.2.label>泌乳强化</MilkCum_LatexPart_Breasts.stages.2.label>
 	<MilkCum_LatexPart_Breasts.stages.3.label>完全同化</MilkCum_LatexPart_Breasts.stages.3.label>
+	<MilkCum_LatexPart_Breasts.stages.4.label>完全同化</MilkCum_LatexPart_Breasts.stages.4.label>
 
 	<MilkCum_LatexPart_Genitals.label>乳胶同化黏膜</MilkCum_LatexPart_Genitals.label>
 	<MilkCum_LatexPart_Genitals.description>活性乳胶覆衬私密黏膜组织（或覆膜于仿生/远古器官）。生殖器与肛部合计为完整加成，单部位减半。</MilkCum_LatexPart_Genitals.description>
@@ -37,6 +65,7 @@
 	<MilkCum_LatexPart_Genitals.stages.1.label>发烫排异</MilkCum_LatexPart_Genitals.stages.1.label>
 	<MilkCum_LatexPart_Genitals.stages.2.label>高弹覆膜</MilkCum_LatexPart_Genitals.stages.2.label>
 	<MilkCum_LatexPart_Genitals.stages.3.label>完全同化</MilkCum_LatexPart_Genitals.stages.3.label>
+	<MilkCum_LatexPart_Genitals.stages.4.label>完全同化</MilkCum_LatexPart_Genitals.stages.4.label>
 
 	<MilkCum_LatexPart_Stomach.label>乳胶同化胃</MilkCum_LatexPart_Stomach.label>
 	<MilkCum_LatexPart_Stomach.description>活性乳胶覆衬胃黏膜。高阶段大幅降低食物中毒概率并改善代谢效率，略微减慢干粮吞咽。</MilkCum_LatexPart_Stomach.description>
@@ -44,6 +73,7 @@
 	<MilkCum_LatexPart_Stomach.stages.1.label>内脏排异</MilkCum_LatexPart_Stomach.stages.1.label>
 	<MilkCum_LatexPart_Stomach.stages.2.label>净化覆膜</MilkCum_LatexPart_Stomach.stages.2.label>
 	<MilkCum_LatexPart_Stomach.stages.3.label>完全同化</MilkCum_LatexPart_Stomach.stages.3.label>
+	<MilkCum_LatexPart_Stomach.stages.4.label>完全同化</MilkCum_LatexPart_Stomach.stages.4.label>
 
 	<MilkCum_LatexPart_Lung.label>乳胶同化肺</MilkCum_LatexPart_Lung.label>
 	<MilkCum_LatexPart_Lung.description>半透性活性乳胶肺泡强化呼吸与抗毒微粒能力。成对器官单侧数值减半。</MilkCum_LatexPart_Lung.description>
@@ -51,6 +81,7 @@
 	<MilkCum_LatexPart_Lung.stages.1.label>内脏排异</MilkCum_LatexPart_Lung.stages.1.label>
 	<MilkCum_LatexPart_Lung.stages.2.label>滤毒呼吸</MilkCum_LatexPart_Lung.stages.2.label>
 	<MilkCum_LatexPart_Lung.stages.3.label>完全同化</MilkCum_LatexPart_Lung.stages.3.label>
+	<MilkCum_LatexPart_Lung.stages.4.label>完全同化</MilkCum_LatexPart_Lung.stages.4.label>
 
 	<MilkCum_LatexPart_Kidney.label>乳胶同化肾</MilkCum_LatexPart_Kidney.label>
 	<MilkCum_LatexPart_Kidney.description>透析型活性乳胶膜强化肾脏过滤与毒素清除。成对器官单侧数值减半。</MilkCum_LatexPart_Kidney.description>
@@ -58,6 +89,7 @@
 	<MilkCum_LatexPart_Kidney.stages.1.label>内脏排异</MilkCum_LatexPart_Kidney.stages.1.label>
 	<MilkCum_LatexPart_Kidney.stages.2.label>强化滤血</MilkCum_LatexPart_Kidney.stages.2.label>
 	<MilkCum_LatexPart_Kidney.stages.3.label>完全同化</MilkCum_LatexPart_Kidney.stages.3.label>
+	<MilkCum_LatexPart_Kidney.stages.4.label>完全同化</MilkCum_LatexPart_Kidney.stages.4.label>
 
 	<MilkCum_LatexPart_Liver.label>乳胶同化肝</MilkCum_LatexPart_Liver.label>
 	<MilkCum_LatexPart_Liver.description>活性乳胶酶导管道强化肝脏解毒与抗毒抗中毒能力。</MilkCum_LatexPart_Liver.description>
@@ -65,6 +97,7 @@
 	<MilkCum_LatexPart_Liver.stages.1.label>内脏排异</MilkCum_LatexPart_Liver.stages.1.label>
 	<MilkCum_LatexPart_Liver.stages.2.label>活跃解毒</MilkCum_LatexPart_Liver.stages.2.label>
 	<MilkCum_LatexPart_Liver.stages.3.label>完全同化</MilkCum_LatexPart_Liver.stages.3.label>
+	<MilkCum_LatexPart_Liver.stages.4.label>完全同化</MilkCum_LatexPart_Liver.stages.4.label>
 
 	<MilkCum_LatexPart_Heart.label>乳胶同化心脏</MilkCum_LatexPart_Heart.label>
 	<MilkCum_LatexPart_Heart.description>高韧性活性乳胶心肌强化血液循环与失血耐受。</MilkCum_LatexPart_Heart.description>
@@ -72,6 +105,23 @@
 	<MilkCum_LatexPart_Heart.stages.1.label>内脏排异</MilkCum_LatexPart_Heart.stages.1.label>
 	<MilkCum_LatexPart_Heart.stages.2.label>强韧搏动</MilkCum_LatexPart_Heart.stages.2.label>
 	<MilkCum_LatexPart_Heart.stages.3.label>完全同化</MilkCum_LatexPart_Heart.stages.3.label>
+	<MilkCum_LatexPart_Heart.stages.4.label>完全同化</MilkCum_LatexPart_Heart.stages.4.label>
+
+	<MilkCum_LatexPart_Spine.label>乳胶同化脊柱</MilkCum_LatexPart_Spine.label>
+	<MilkCum_LatexPart_Spine.description>减震活性乳胶椎间盘与肌腱强化脊柱（或覆膜于仿生脊柱）。达到第 4 阶段及以上时可清除腰疾并显著提升移动、操作与负重。</MilkCum_LatexPart_Spine.description>
+	<MilkCum_LatexPart_Spine.stages.0.label>背部僵硬</MilkCum_LatexPart_Spine.stages.0.label>
+	<MilkCum_LatexPart_Spine.stages.1.label>内脏排异</MilkCum_LatexPart_Spine.stages.1.label>
+	<MilkCum_LatexPart_Spine.stages.2.label>弹性椎骨</MilkCum_LatexPart_Spine.stages.2.label>
+	<MilkCum_LatexPart_Spine.stages.3.label>完全同化</MilkCum_LatexPart_Spine.stages.3.label>
+	<MilkCum_LatexPart_Spine.stages.4.label>完全同化</MilkCum_LatexPart_Spine.stages.4.label>
+
+	<MilkCum_LatexPart_MinorBone.label>乳胶同化骨骼</MilkCum_LatexPart_MinorBone.label>
+	<MilkCum_LatexPart_MinorBone.description>致密高弹活性乳胶基质包覆骨骼。自第 4 阶段起提供防骨折伤害减免，不产生额外疼痛或属性堆叠。</MilkCum_LatexPart_MinorBone.description>
+	<MilkCum_LatexPart_MinorBone.stages.0.label>渗透中</MilkCum_LatexPart_MinorBone.stages.0.label>
+	<MilkCum_LatexPart_MinorBone.stages.1.label>交联中</MilkCum_LatexPart_MinorBone.stages.1.label>
+	<MilkCum_LatexPart_MinorBone.stages.2.label>骨质强化</MilkCum_LatexPart_MinorBone.stages.2.label>
+	<MilkCum_LatexPart_MinorBone.stages.3.label>完全同化</MilkCum_LatexPart_MinorBone.stages.3.label>
+	<MilkCum_LatexPart_MinorBone.stages.4.label>完全同化</MilkCum_LatexPart_MinorBone.stages.4.label>
 
 	<MilkCum_LatexPart_Brain.label>乳胶同化大脑</MilkCum_LatexPart_Brain.label>
 	<MilkCum_LatexPart_Brain.description>压轴层神经共生网络。初期重塑引发剧痛，完全共生后大幅增强意识、学习、研究、精神灵敏、社交谈判与精神韧性（无降智）。</MilkCum_LatexPart_Brain.description>
@@ -79,13 +129,23 @@
 	<MilkCum_LatexPart_Brain.stages.1.label>重塑排异</MilkCum_LatexPart_Brain.stages.1.label>
 	<MilkCum_LatexPart_Brain.stages.2.label>神经超频</MilkCum_LatexPart_Brain.stages.2.label>
 	<MilkCum_LatexPart_Brain.stages.3.label>完全神经共生</MilkCum_LatexPart_Brain.stages.3.label>
+	<MilkCum_LatexPart_Brain.stages.4.label>完全神经共生</MilkCum_LatexPart_Brain.stages.4.label>
 
 	<MilkCum_LivingLatexEntity.label>完全活性乳胶体</MilkCum_LivingLatexEntity.label>
-	<MilkCum_LivingLatexEntity.description>全部现存四层目标部位均已完成 100% 活性乳胶同化。解锁浸泡柱高速自愈（含旧疤痕）、同产主胶衣耐久衰减放缓（0.35×）与产主脑机远程直连。</MilkCum_LivingLatexEntity.description>
+	<MilkCum_LivingLatexEntity.description>全部现存五层目标部位均已完成 100% 活性乳胶同化。解锁浸泡柱高速自愈（含旧疤痕）、断肢与骨骼再生、同产主胶衣耐久衰减放缓（0.35×）、弹性伤损减免（-25%）与产主脑机远程直连。</MilkCum_LivingLatexEntity.description>
 
 	<MilkCum_LatexResonanceWorkBuff.label>产主共鸣</MilkCum_LatexResonanceWorkBuff.label>
-	<MilkCum_LatexResonanceWorkBuff.description>接近绑定产主令神经与肌群协同增效，同时暂停同产主活体乳胶衣的自然耐久衰减。</MilkCum_LatexResonanceWorkBuff.description>
+	<MilkCum_LatexResonanceWorkBuff.description>接近绑定产主令神经与肌群协同增效，同时暂停同产主活性乳胶衣的自然耐久衰减。</MilkCum_LatexResonanceWorkBuff.description>
 
 	<MilkCum_RemoteLatexStandby.label>远程乳胶待机</MilkCum_RemoteLatexStandby.label>
 	<MilkCum_RemoteLatexStandby.description>被持有脑内神经密钥的绑定产主远程切入低能耗待机/休眠模式。暂停移动、操作与交谈，大幅降低代谢消耗直至解除。</MilkCum_RemoteLatexStandby.description>
+
+	<MilkCum_LatexInfusion_HumanMilk.label>人乳活性原液浸润</MilkCum_LatexInfusion_HumanMilk.label>
+	<MilkCum_LatexInfusion_HumanMilk.description>浸泡人乳基底活性原液后获得 2.5 天的组织修复加速、免疫速度提升与轻度止痛效果。若改泡其他基底则会切换覆盖。</MilkCum_LatexInfusion_HumanMilk.description>
+
+	<MilkCum_LatexInfusion_Cum.label>精液活性原液浸润</MilkCum_LatexInfusion_Cum.label>
+	<MilkCum_LatexInfusion_Cum.description>浸泡精液基底活性原液后获得 2.5 天的皮下韧化防护（钝/利甲与痛觉休克阈值提升）。若改泡其他基底则会切换覆盖。</MilkCum_LatexInfusion_Cum.description>
+
+	<MilkCum_LatexInfusion_GirlCum.label>妹汁活性原液浸润</MilkCum_LatexInfusion_GirlCum.label>
+	<MilkCum_LatexInfusion_GirlCum.description>浸泡妹汁基底活性原液后获得 2.5 天的移动速度、近战闪避提升，以及浸泡柱活性原液吸收效率 1.15× 加成。若改泡其他基底则会切换覆盖。</MilkCum_LatexInfusion_GirlCum.description>
 </LanguageData>

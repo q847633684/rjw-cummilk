@@ -63,7 +63,8 @@ public class PawnRenderNode_LatexGloss : PawnRenderNode
 
     internal Color GlossColor()
     {
-        HediffComp_LatexAssimilation ctrl = (hediff as HediffWithComps)?.TryGetComp<HediffComp_LatexAssimilation>();
+        HediffComp_LatexAssimilation ctrl = (hediff as HediffWithComps)?.TryGetComp<HediffComp_LatexAssimilation>()
+            ?? LatexAssimilationSystem.GetController(hediff?.pawn);
         if (ctrl == null) return new Color(0f, 0f, 0f, 0f);
         Color tint = Comp_LivingLatexFluid.LineageColor(ctrl.lineage);
         float progress = Mathf.Clamp01(ctrl.cachedOverallProgress);
@@ -80,7 +81,8 @@ public class PawnRenderNodeWorker_LatexGloss : PawnRenderNodeWorker
         if (parms.pawn == null || parms.rotDrawMode != RotDrawMode.Fresh) return false;
         if (node is not PawnRenderNode_LatexGloss) return false;
 
-        HediffComp_LatexAssimilation ctrl = (node.hediff as HediffWithComps)?.TryGetComp<HediffComp_LatexAssimilation>();
+        HediffComp_LatexAssimilation ctrl = (node.hediff as HediffWithComps)?.TryGetComp<HediffComp_LatexAssimilation>()
+            ?? LatexAssimilationSystem.GetController(parms.pawn);
         if (ctrl == null || ctrl.cachedOverallProgress < 0.01f) return false;
 
         Graphic bodyGraphic = node.parent?.PrimaryGraphic ?? parms.pawn.Drawer?.renderer?.BodyGraphic;

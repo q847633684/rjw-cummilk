@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_LatexBedSingle.label>active latex nursing bed</MilkCum_LatexBedSingle.label>
+	<MilkCum_LatexBedSingle.description>A powered single nursing bed lined with an adaptive latex membrane. Sleeps restore minor durability on active latex garments while pausing natural decay, soothe skin-assimilated sleepers, link with bedside pump stations, and improve surgical outcomes for neural-key and latex procedures.</MilkCum_LatexBedSingle.description>
+
+	<MilkCum_LatexBedDouble.label>active latex double nursing bed</MilkCum_LatexBedDouble.label>
+	<MilkCum_LatexBedDouble.description>A powered double nursing bed lined with an adaptive latex membrane. Sleeps restore minor durability on active latex garments while pausing natural decay, soothe skin-assimilated sleepers, link with bedside pump stations, and improve surgical outcomes for neural-key and latex procedures.</MilkCum_LatexBedDouble.description>
+
+	<MilkCum_LatexRecreationPod.label>active latex recreation pod</MilkCum_LatexRecreationPod.label>
+	<MilkCum_LatexRecreationPod.description>A powered sensory relaxation pod that restores joy and eases assimilation rejection discomfort with a 12-hour soothing effect. Can optionally simulate donor resonance when configured with a colony donor and gently harvest excess human milk.</MilkCum_LatexRecreationPod.description>
+
+	<MilkCum_LatexPool.label>liquid latex pool</MilkCum_LatexPool.label>
+	<MilkCum_LatexPool.description>A spacious communal latex pool accommodating up to 4 colonists at once. Toggle between Ordinary Latex mode (social recreation, 12-hour glossy protective film, and dip-molding a latex catsuit for 60 Latex) and Active Essence mode (single donor and lineage per fill; group active suit repair and Layer 1 skin assimilation only).</MilkCum_LatexPool.description>
+
+	<MilkCum_LatexHotTub.label>latex hot tub</MilkCum_LatexHotTub.label>
+	<MilkCum_LatexHotTub.description>A compact 2x2 communal latex hot tub for up to 2 colonists. Supports Ordinary Latex mode (social recreation, 12-hour glossy film) and Active Essence mode (single donor and lineage per fill; group active suit repair and Layer 1 skin assimilation only).</MilkCum_LatexHotTub.description>
+
+	<MilkCum_LatexDisplayPod.label>active latex display pod</MilkCum_LatexDisplayPod.label>
+	<MilkCum_LatexDisplayPod.description>A powered showcase and standby pod. Occupants enter low-metabolism stasis (0.05x hunger, frozen mood, zero active suit decay) while projecting dynamic room beauty (+8 to +35) and gently suppressing nearby slaves. Fully assimilated occupants can be remotely deployed by their donor holding a brain neural key.</MilkCum_LatexDisplayPod.description>
+</LanguageData>

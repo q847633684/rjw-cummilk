@@ -2,8 +2,8 @@
 <Defs>
 	<RecipeDef>
 		<defName>MilkCum_SynthesizeLivingLatex_HumanMilk</defName>
-		<label>synthesize living latex (human milk)</label>
-		<description>Culture raw latex with human milk to produce ten units of living latex stamped with the milk donor's identity and the human milk lineage.</description>
+		<label>synthesize living latex essence (human milk)</label>
+		<description>Culture raw latex with human milk to produce one concentrated unit of living latex essence (0.85 essence) stamped with the donor's identity and the human milk lineage.</description>
 		<jobString>Synthesizing living latex.</jobString>
 		<workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
 		<workSkill>Intellectual</workSkill>
@@ -23,7 +23,7 @@
 						<li>Latex</li>
 					</thingDefs>
 				</filter>
-				<count>10</count>
+				<count>1</count>
 			</li>
 			<li>
 				<filter>
@@ -41,14 +41,14 @@
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<MilkCum_LivingLatex>10</MilkCum_LivingLatex>
+			<MilkCum_LivingLatex>1</MilkCum_LivingLatex>
 		</products>
 	</RecipeDef>
 
 	<RecipeDef>
 		<defName>MilkCum_SynthesizeLivingLatex_Cum</defName>
-		<label>synthesize living latex (cum)</label>
-		<description>Culture raw latex with cum to produce ten units of living latex stamped with the donor's identity and the cum lineage.</description>
+		<label>synthesize living latex essence (cum)</label>
+		<description>Culture raw latex with cum to produce one concentrated unit of living latex essence (0.86 essence) stamped with the donor's identity and the cum lineage.</description>
 		<jobString>Synthesizing living latex.</jobString>
 		<workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
 		<workSkill>Intellectual</workSkill>
@@ -68,7 +68,7 @@
 						<li>Latex</li>
 					</thingDefs>
 				</filter>
-				<count>10</count>
+				<count>1</count>
 			</li>
 			<li>
 				<filter>
@@ -76,7 +76,7 @@
 						<li>Cumpilation_Cum</li>
 					</thingDefs>
 				</filter>
-				<count>15</count>
+				<count>43</count>
 			</li>
 		</ingredients>
 		<fixedIngredientFilter>
@@ -86,7 +86,7 @@
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<MilkCum_LivingLatex>10</MilkCum_LivingLatex>
+			<MilkCum_LivingLatex>1</MilkCum_LivingLatex>
 		</products>
 	</RecipeDef>
 </Defs>

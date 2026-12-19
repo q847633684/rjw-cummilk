@@ -25,20 +25,20 @@ public enum TubeMode : byte
 [StaticConstructorOnStartup]
 public class Building_LivingLatexTube : Building, IThingHolder
 {
-    public const float MaxCapacity = 150f;
-    public const float HpPerFluidUnit = 16f;
+    public const float MaxCapacity = 34.0f;
+    public const float HpPerFluidUnit = 160f;
     const float MaxHpRepairedPerPulse = 4f;
     const int SettlementPulseTicks = 60;
     const float DaysPerPulse = SettlementPulseTicks / 60000f;
     const float FullCycleDays = 0.15f;
     const float BukkakeMinSoakDays = FullCycleDays * 0.10f;
-    const float MaintenanceTricklePerPulse = 0.01f;
-    const float StasisTricklePerPulse = 0.005f;
+    const float MaintenanceTricklePerPulse = 0.001f;
+    const float StasisTricklePerPulse = 0.0005f;
     const float HumanMilkHealPerPulse = 0.002f;
     const float HumanMilkAssimilatedHealPerPulse = 0.004f;
     const float HumanMilkScarHealPerPulse = 0.001f;
     const int RejectionCooldownTicks = 1200;
-    const float SpillFilthThreshold = 10f;
+    const float SpillFilthThreshold = 2.0f;
 
     static readonly Vector2 PodDrawSize = new(3.4f, 3.4f);
 
@@ -53,8 +53,12 @@ public class Building_LivingLatexTube : Building, IThingHolder
     static readonly Dictionary<Texture2D, Material> LayerMats = new();
     static MaterialPropertyBlock _mpb;
 
-    /// <summary>Phase 4 hook: (occupant, storedProducer, storedLineage, dtDays).</summary>
-    public static Action<Pawn, Pawn, LivingLatexLineage, float> OnAssimilationTick;
+    /// <summary>Assimilation 2.5 hook: (occupant, storedProducer, storedLineage, dtDays, consumeFluid).</summary>
+    public static Action<Pawn, Pawn, LivingLatexLineage, float, Func<float, bool>> OnAssimilationTick;
+    /// <summary>Assimilation 2.5 hook: (occupant, storedProducer, storedLineage, dtDays, consumeFluid).</summary>
+    public static Action<Pawn, Pawn, LivingLatexLineage, float, Func<float, bool>> OnRegrowthTick;
+    /// <summary>Assimilation 2.0 hook: returns true when occupant has an eligible missing part and tube has enough fluid to complete regrowth.</summary>
+    public static Func<Pawn, float, bool> HasPendingRegrowth;
     /// <summary>Phase 4 hook: returns true when occupant is fully assimilated (enables faster/scar healing and Maintenance completion).</summary>
     public static Func<Pawn, bool> IsFullyAssimilated;
     /// <summary>Phase 4 hook: returns occupant's current assimilation producer for strict mismatch rejection.</summary>
@@ -87,7 +91,25 @@ public class Building_LivingLatexTube : Building, IThingHolder
     public bool HasOccupant => Occupant != null;
     public bool IsPowered => (powerComp == null || powerComp.PowerOn) && (breakdownComp == null || !breakdownComp.BrokenDown);
     public float FillRatio => Mathf.Clamp01(storedAmount / MaxCapacity);
-    public int SpaceRemainingInt => Math.Max(0, Mathf.FloorToInt(MaxCapacity - storedAmount + 0.001f));
+    public float SpaceRemaining => Mathf.Max(0f, MaxCapacity - storedAmount);
+    public int SpaceRemainingInt
+    {
+        get
+        {
+            float perUnit = storedAmount > 0.01f
+                ? Comp_LivingLatexFluid.EssencePerUnit(storedLineage)
+                : 0.85f;
+            return Math.Max(0, Mathf.FloorToInt((MaxCapacity - storedAmount + 0.001f) / perUnit));
+        }
+    }
+
+    public int SpaceRemainingFor(Thing thing)
+    {
+        Comp_LivingLatexFluid fluid = thing?.TryGetComp<Comp_LivingLatexFluid>();
+        if (fluid == null) return 0;
+        float perUnit = Comp_LivingLatexFluid.EssencePerUnit(fluid.lineage);
+        return Math.Max(0, Mathf.FloorToInt((MaxCapacity - storedAmount + 0.001f) / perUnit));
+    }
 
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {
@@ -129,13 +151,13 @@ public class Building_LivingLatexTube : Building, IThingHolder
         if (MilkCumDefOf.MilkCum_LivingLatex == null || thing.def != MilkCumDefOf.MilkCum_LivingLatex) return false;
         Comp_LivingLatexFluid fluid = thing.TryGetComp<Comp_LivingLatexFluid>();
         if (fluid == null) return false;
-        if (SpaceRemainingInt <= 0) return false;
+        if (SpaceRemainingFor(thing) <= 0) return false;
 
         Pawn producer = thing.TryGetComp<CompShowProducer>()?.producer;
+        if (producer == null)
+            return false;
         if (storedAmount > 0.01f)
-        {
             return producer == storedProducer && fluid.lineage == storedLineage;
-        }
         if (targetProducer != null && producer != targetProducer)
             return false;
         return true;
@@ -146,9 +168,10 @@ public class Building_LivingLatexTube : Building, IThingHolder
         if (!AcceptsFluidThing(thing)) return 0;
         Comp_LivingLatexFluid fluid = thing.TryGetComp<Comp_LivingLatexFluid>();
         CompShowProducer show = thing.TryGetComp<CompShowProducer>();
-        int take = Math.Min(thing.stackCount, SpaceRemainingInt);
+        int take = Math.Min(thing.stackCount, SpaceRemainingFor(thing));
         if (take <= 0) return 0;
 
+        float essenceAdded = take * Comp_LivingLatexFluid.EssencePerUnit(fluid.lineage);
         if (storedAmount <= 0.01f)
         {
             storedProducer = show?.producer;
@@ -156,7 +179,7 @@ public class Building_LivingLatexTube : Building, IThingHolder
             storedLineage = fluid.lineage;
         }
 
-        storedAmount = Mathf.Min(MaxCapacity, storedAmount + take);
+        storedAmount = Mathf.Min(MaxCapacity, storedAmount + essenceAdded);
         if (take < thing.stackCount)
         {
             thing.SplitOff(take).Destroy(DestroyMode.Vanish);
@@ -274,7 +297,8 @@ public class Building_LivingLatexTube : Building, IThingHolder
 
     public void DrainAndReclaim()
     {
-        int units = Mathf.FloorToInt(storedAmount + 0.0001f);
+        float perUnit = Comp_LivingLatexFluid.EssencePerUnit(storedLineage);
+        int units = Mathf.FloorToInt((storedAmount + 0.001f) / perUnit);
         if (units > 0 && Map != null && MilkCumDefOf.MilkCum_LivingLatex != null)
         {
             SpawnStampedLatexStacks(units, Position, Map, storedProducer, storedProducerKind, storedLineage);
@@ -288,6 +312,16 @@ public class Building_LivingLatexTube : Building, IThingHolder
         storedProducer = null;
         storedProducerKind = null;
         storedLineage = LivingLatexLineage.None;
+    }
+
+    bool TryConsumeFluid(float amount)
+    {
+        if (amount <= 0f) return true;
+        if (storedAmount < amount - 0.0001f) return false;
+        storedAmount = Mathf.Max(0f, storedAmount - amount);
+        if (storedAmount <= 0.01f)
+            ResetFluidPool();
+        return true;
     }
 
     static void SpawnStampedLatexStacks(int totalUnits, IntVec3 pos, Map map, Pawn producer, PawnKindDef kind, LivingLatexLineage lineage)
@@ -375,32 +409,39 @@ public class Building_LivingLatexTube : Building, IThingHolder
         Pawn activeProducer = storedProducer;
         bool anyRepaired = RepairMatchingSuits(occ, out bool allMatchingSuitsFull);
 
-        float trickle = tubeMode == TubeMode.Stasis ? StasisTricklePerPulse : MaintenanceTricklePerPulse;
-        bool canRunAssimilation = OnAssimilationTick != null;
-        if (!anyRepaired && storedAmount > 0f && (canRunAssimilation || tubeMode == TubeMode.Stasis || !allMatchingSuitsFull))
-        {
-            storedAmount = Mathf.Max(0f, storedAmount - trickle);
-        }
-
         lastSoakLineage = activeLineage;
         lastSoakProducer = activeProducer;
         cycleSoakDays += DaysPerPulse;
 
-        OnAssimilationTick?.Invoke(occ, activeProducer, activeLineage, DaysPerPulse);
+        float beforeAssimFluid = storedAmount;
+        OnAssimilationTick?.Invoke(occ, activeProducer, activeLineage, DaysPerPulse, TryConsumeFluid);
+        OnRegrowthTick?.Invoke(occ, activeProducer, activeLineage, DaysPerPulse, TryConsumeFluid);
+        bool absorbedAny = storedAmount < beforeAssimFluid - 0.00001f;
+
+        if (!anyRepaired && !absorbedAny && storedAmount > 0f)
+        {
+            if (tubeMode == TubeMode.Stasis)
+                storedAmount = Mathf.Max(0f, storedAmount - StasisTricklePerPulse);
+            else if (storedAmount < 0.03f && !(IsFullyAssimilated?.Invoke(occ) ?? true))
+                storedAmount = 0f;
+            else if (!allMatchingSuitsFull)
+                storedAmount = Mathf.Max(0f, storedAmount - MaintenanceTricklePerPulse);
+        }
 
         if (activeLineage == LivingLatexLineage.HumanMilk)
         {
             ApplyHumanMilkHealing(occ);
         }
 
-        if (storedAmount <= 0.001f)
+        if (storedAmount <= 0.01f)
             ResetFluidPool();
 
         if (tubeMode == TubeMode.Maintenance)
         {
             bool assimilationDone = OnAssimilationTick == null || (IsFullyAssimilated?.Invoke(occ) ?? true);
-            bool noFluid = storedAmount <= 0.001f;
-            if ((allMatchingSuitsFull && assimilationDone) || noFluid)
+            bool regrowthDone = HasPendingRegrowth == null || !HasPendingRegrowth(occ, storedAmount);
+            bool noFluid = storedAmount <= 0.01f;
+            if ((allMatchingSuitsFull && assimilationDone && regrowthDone) || noFluid)
             {
                 EjectContents(interrupted: false);
             }
@@ -623,9 +664,10 @@ public class Building_LivingLatexTube : Building, IThingHolder
                 FilthMaker.TryMakeFilth(pos, map, filth, 1);
         }
 
-        if (mode == DestroyMode.Deconstruct && map != null && savedAmount >= 1f)
+        if (mode == DestroyMode.Deconstruct && map != null && savedAmount >= 0.1f)
         {
-            int refund = Mathf.RoundToInt(savedAmount * 0.5f);
+            float perUnit = Comp_LivingLatexFluid.EssencePerUnit(savedLineage);
+            int refund = Mathf.RoundToInt((savedAmount * 0.5f) / perUnit);
             if (refund > 0)
                 SpawnStampedLatexStacks(refund, pos, map, savedProducer, savedKind, savedLineage);
         }
@@ -714,8 +756,8 @@ public class Building_LivingLatexTube : Building, IThingHolder
         if (!baseStr.NullOrEmpty()) parts.Add(baseStr);
 
         parts.Add("MilkCum.LivingLatexTube.InspectFluid".Translate(
-            storedAmount.ToString("F1"),
-            MaxCapacity.ToString("F0"),
+            storedAmount.ToString("F2"),
+            MaxCapacity.ToString("F1"),
             Comp_LivingLatexFluid.LineageLabel(storedLineage)));
         parts.Add("MilkCum.LivingLatexTube.InspectProducer".Translate(
             storedProducer?.LabelShort ?? "MilkCum.LivingLatexTube.ProducerNone".Translate()));
@@ -784,7 +826,8 @@ public class Building_LivingLatexTube : Building, IThingHolder
 
         if (storedAmount >= 0.01f)
         {
-            int reclaimable = Mathf.FloorToInt(storedAmount + 0.0001f);
+            float perUnit = Comp_LivingLatexFluid.EssencePerUnit(storedLineage);
+            int reclaimable = Mathf.FloorToInt((storedAmount + 0.001f) / perUnit);
             yield return new Command_Action
             {
                 defaultLabel = "MilkCum.LivingLatexTube.DrainReclaim".Translate(reclaimable),
@@ -835,7 +878,7 @@ public class Building_LivingLatexTube : Building, IThingHolder
             if (!tube.IsPowered || tube.HasOccupant) continue;
             if (requireMatchAndFluid)
             {
-                if (tube.storedAmount < 1f) continue;
+                if (tube.storedAmount < 0.1f) continue;
                 if (!tube.MatchesPawnSuits(pawn, out _)) continue;
             }
             if (!pawn.CanReach(tube.InteractionCell, Verse.AI.PathEndMode.OnCell, Danger.Some)) continue;

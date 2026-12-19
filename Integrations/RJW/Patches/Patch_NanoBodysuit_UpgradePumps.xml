@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/RecipeDef[defName="MilkCum_UpgradeActiveNanoBodysuit"]/ingredients</xpath>
+		<value>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>MilkCum_PortableCumPump</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>MilkCum_PortableVaginaPump</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/RecipeDef[defName="MilkCum_UpgradeActiveNanoBodysuit"]/fixedIngredientFilter/thingDefs</xpath>
+		<value>
+			<li>MilkCum_PortableCumPump</li>
+			<li>MilkCum_PortableVaginaPump</li>
+		</value>
+	</Operation>
+</Patch>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<JobDef>
+		<defName>MilkCum_EnterLatexRecPod</defName>
+		<driverClass>MilkCum.Milk.Jobs.JobDriver_EnterLatexRecPod</driverClass>
+		<reportString>entering active latex recreation pod.</reportString>
+		<casualInterruptible>false</casualInterruptible>
+		<allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+	</JobDef>
+
+	<JobDef>
+		<defName>MilkCum_CarryToLatexRecPod</defName>
+		<driverClass>MilkCum.Milk.Jobs.JobDriver_CarryToLatexRecPod</driverClass>
+		<reportString>carrying TargetA to active latex recreation pod.</reportString>
+		<casualInterruptible>false</casualInterruptible>
+	</JobDef>
+
+	<JobDef>
+		<defName>MilkCum_EnterLatexDisplayPod</defName>
+		<driverClass>MilkCum.Milk.Jobs.JobDriver_EnterLatexDisplayPod</driverClass>
+		<reportString>entering active latex display pod.</reportString>
+		<casualInterruptible>false</casualInterruptible>
+	</JobDef>
+
+	<JobDef>
+		<defName>MilkCum_CarryToLatexDisplayPod</defName>
+		<driverClass>MilkCum.Milk.Jobs.JobDriver_CarryToLatexDisplayPod</driverClass>
+		<reportString>carrying TargetA to active latex display pod.</reportString>
+		<casualInterruptible>false</casualInterruptible>
+	</JobDef>
+
+	<JobDef>
+		<defName>MilkCum_RefuelLatexPool</defName>
+		<driverClass>MilkCum.Milk.Jobs.JobDriver_RefuelLatexPool</driverClass>
+		<reportString>refueling TargetA.</reportString>
+		<allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+	</JobDef>
+
+	<JobDef>
+		<defName>MilkCum_SoakLatexPool</defName>
+		<driverClass>MilkCum.Milk.Jobs.JobDriver_SoakLatexPool</driverClass>
+		<reportString>soaking in latex pool.</reportString>
+		<joyDuration>2500</joyDuration>
+		<joyMaxParticipants>4</joyMaxParticipants>
+		<joyGainRate>1.3</joyGainRate>
+		<joyKind>Social</joyKind>
+	</JobDef>
+
+	<JobDef>
+		<defName>MilkCum_DipMoldLatexSuit</defName>
+		<driverClass>MilkCum.Milk.Jobs.JobDriver_DipMoldLatexSuit</driverClass>
+		<reportString>dip-molding latex catsuit in pool.</reportString>
+		<casualInterruptible>true</casualInterruptible>
+	</JobDef>
+</Defs>

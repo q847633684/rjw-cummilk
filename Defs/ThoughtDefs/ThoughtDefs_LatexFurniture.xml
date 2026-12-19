@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ThoughtDef>
+		<defName>MilkCum_LatexBedPreference</defName>
+		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LatexBedPreference</workerClass>
+		<stages>
+			<li>
+				<label>slept in active latex bed</label>
+				<description>The warm, supple latex membrane felt wonderfully soothing.</description>
+				<baseMoodEffect>4</baseMoodEffect>
+			</li>
+			<li>
+				<label>muggy latex sheets</label>
+				<description>Sleeping directly on unbreathable latex sheets felt sticky and uncomfortable.</description>
+				<baseMoodEffect>-2</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>MilkCum_LatexRecPodSootheThought</defName>
+		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LatexRecPodSoothe</workerClass>
+		<stages>
+			<li>
+				<label>soothed in recreation pod</label>
+				<description>The sensory relaxation pod melted away my tension and bodily discomfort.</description>
+				<baseMoodEffect>6</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>MilkCum_LatexRecPodResonanceThought</defName>
+		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LatexRecPodResonance</workerClass>
+		<stages>
+			<li>
+				<label>simulated donor resonance</label>
+				<description>Even with my donor away, the pod's tuned frequency feels reassuringly close.</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>

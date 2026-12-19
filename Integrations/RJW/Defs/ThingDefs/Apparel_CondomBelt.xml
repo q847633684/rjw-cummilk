@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- Loaded only when Integrations/RJW is active because UsedCondom comes from RJW. -->
+	<ThingDef ParentName="ApparelMakeableBase">
+		<defName>MilkCum_CondomBelt</defName>
+		<label>condom belt</label>
+		<description>A belt and a set of piercings with a bunch of used condoms tied to them.</description>
+		<recipeMaker>
+			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+			<recipeUsers>
+				<li>ElectricTailoringBench</li>
+				<li>HandTailoringBench</li>
+			</recipeUsers>
+		</recipeMaker>
+		<graphicData>
+			<texPath>Things/Pawn/Humanlike/Apparel/MilkCum_CondomBelt/CondomBelt_Female_0_south</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<techLevel>Medieval</techLevel>
+		<generateCommonality>0.2</generateCommonality>
+		<generateAllowChance>0.2</generateAllowChance>
+		<costList>
+			<Steel>4</Steel>
+			<UsedCondom>12</UsedCondom>
+		</costList>
+		<tradeability>Sellable</tradeability>
+		<tradeTags>
+			<li>BasicClothing</li>
+		</tradeTags>
+		<thingCategories>
+			<li>Apparel</li>
+		</thingCategories>
+		<statBases>
+			<MaxHitPoints>200</MaxHitPoints>
+			<WorkToMake>300</WorkToMake>
+			<Mass>2</Mass>
+			<EquipDelay>1.5</EquipDelay>
+		</statBases>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+			</bodyPartGroups>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/MilkCum_CondomBelt/CondomBelt</wornGraphicPath>
+			<anyTechLevelCanUseForWarmth>true</anyTechLevelCanUseForWarmth>
+			<gender>Female</gender>
+			<layers>
+				<li>Middle</li>
+			</layers>
+			<tags>
+				<li>Medieval</li>
+				<li>IndustrialBasic</li>
+				<li>SizedApparel_ShowPrivateCrotch</li>
+			</tags>
+			<defaultOutfitTags>
+				<li>Slave</li>
+				<li>Worker</li>
+			</defaultOutfitTags>
+			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
+			<canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+			<canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+			<developmentalStageFilter>Adult</developmentalStageFilter>
+		</apparel>
+		<equippedStatOffsets>
+			<SocialImpact>-0.2</SocialImpact>
+			<PawnBeauty>1</PawnBeauty>
+			<Vulnerability>0.5</Vulnerability>
+		</equippedStatOffsets>
+	</ThingDef>
+</Defs>

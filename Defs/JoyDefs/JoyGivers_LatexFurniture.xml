@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<JoyGiverDef>
+		<defName>MilkCum_JoySoakLatexPool</defName>
+		<giverClass>MilkCum.Milk.WorkGivers.JoyGiver_SoakLatexPool</giverClass>
+		<baseChance>1.4</baseChance>
+		<joyKind>Social</joyKind>
+		<requireChair>false</requireChair>
+	</JoyGiverDef>
+
+	<JoyGiverDef>
+		<defName>MilkCum_JoyUseLatexRecPod</defName>
+		<giverClass>MilkCum.Milk.WorkGivers.JoyGiver_UseLatexRecPod</giverClass>
+		<baseChance>1.0</baseChance>
+		<joyKind>Meditative</joyKind>
+		<requireChair>false</requireChair>
+	</JoyGiverDef>
+</Defs>

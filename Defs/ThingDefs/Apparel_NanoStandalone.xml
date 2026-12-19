@@ -7,7 +7,7 @@
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>MilkCum_NanoSuit</defName>
 		<label>latex bodysuit</label>
-		<description>A glossy full-body latex suit tailored closely to the wearer. Standalone unlocked garment for styling and future latex pool integration.</description>
+		<description>A glossy full-body latex suit tailored closely to the wearer. Can be dyed at styling stations and fitted with a hololock.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
@@ -61,6 +61,7 @@
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -72,13 +73,16 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+			</li>
 		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>MilkCum_NanoRobe</defName>
 		<label>latex robe</label>
-		<description>A sleek latex robe draped over the body for easier access and mobility. Standalone unlocked garment for styling and future latex pool integration.</description>
+		<description>A sleek latex robe draped over the body for easier access and mobility. Can be dyed at styling stations and fitted with a hololock.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
@@ -132,6 +136,7 @@
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -143,13 +148,16 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+			</li>
 		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>MilkCum_NanoHarness</defName>
 		<label>latex harness</label>
-		<description>A glossy latex strap harness worn over the torso and shoulders. Standalone unlocked garment for styling and future latex pool integration.</description>
+		<description>A glossy latex strap harness worn over the torso and shoulders. Can be dyed at styling stations and fitted with a hololock.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
@@ -196,6 +204,7 @@
 			<tags>
 				<li>IndustrialBasic</li>
 				<li>SizedApparel_ShowPrivateCrotch</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -207,13 +216,16 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+			</li>
 		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="HatMakeableBase">
 		<defName>MilkCum_NanoHood</defName>
 		<label>latex hood</label>
-		<description>A smooth full-coverage glossy latex hood. Standalone unlocked garment for styling and future latex pool integration.</description>
+		<description>A smooth full-coverage glossy latex hood. When fitted with a hololock and locked, it seals the mouth and provides a hose port for the automatic fluid feeding machine.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
@@ -261,6 +273,7 @@
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -272,13 +285,17 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+				<blocksOralWhenLocked>true</blocksOralWhenLocked>
+			</li>
 		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="HatMakeableBase">
 		<defName>MilkCum_NanoHoodCat</defName>
 		<label>latex cat hood</label>
-		<description>A glossy latex hood styled with pointed cat ears. Standalone unlocked garment for styling and future latex pool integration.</description>
+		<description>A glossy latex hood styled with pointed cat ears. When fitted with a hololock and locked, it seals the mouth and provides a hose port for the automatic fluid feeding machine.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
@@ -326,6 +343,7 @@
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -337,13 +355,17 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+				<blocksOralWhenLocked>true</blocksOralWhenLocked>
+			</li>
 		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="HatMakeableBase">
 		<defName>MilkCum_NanoGloryHoleHood</defName>
 		<label>latex open-mouth hood</label>
-		<description>A glossy latex hood with an open mouth cutout. Standalone unlocked garment for styling and future latex pool integration.</description>
+		<description>A glossy latex hood with an open mouth cutout. Can be dyed at styling stations and fitted with a hololock while keeping the mouth open.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
@@ -391,6 +413,7 @@
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -402,23 +425,17 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+			</li>
 		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>MilkCum_CyberBitchSuit</defName>
-		<label>cyber bitch suit</label>
-		<description>A heavy cybernetic latex combat suit built with experimental mech technology. Standalone unlocked armor migrated without the original AI dependency script.</description>
-		<recipeMaker>
-			<researchPrerequisite>PoweredArmor</researchPrerequisite>
-			<unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
-			<recipeUsers>
-				<li>FabricationBench</li>
-			</recipeUsers>
-			<skillRequirements>
-				<Crafting>12</Crafting>
-			</skillRequirements>
-		</recipeMaker>
+		<label>active cyber heavy exosuit</label>
+		<description>A heavy spacer-tier active latex combat exosuit reinforced with plasteel, uranium, and an AI persona core. While worn its active latex decays slowly, performs emergency hemostasis, and can be maintained in an active latex immersion tube; it can also be fitted with a hololock.</description>
+		<tickerType>Rare</tickerType>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/MilkCum_CyberBitchSuit/BitchSuit_Thin_north</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -426,13 +443,6 @@
 		<techLevel>Spacer</techLevel>
 		<generateCommonality>0</generateCommonality>
 		<generateAllowChance>0</generateAllowChance>
-		<costList>
-			<Latex>400</Latex>
-			<ComponentSpacer>8</ComponentSpacer>
-			<Plasteel>200</Plasteel>
-			<Uranium>80</Uranium>
-			<AIPersonaCore>1</AIPersonaCore>
-		</costList>
 		<tradeability>Sellable</tradeability>
 		<tradeTags>
 			<li>BasicClothing</li>
@@ -443,18 +453,16 @@
 			<li>Apparel</li>
 		</thingCategories>
 		<statBases>
-			<MarketValue>20000</MarketValue>
-			<MaxHitPoints>3000</MaxHitPoints>
-			<wearPerDay>0</wearPerDay>
-			<DeteriorationRate>0</DeteriorationRate>
+			<MarketValue>8500</MarketValue>
+			<MaxHitPoints>520</MaxHitPoints>
 			<WorkToMake>80000</WorkToMake>
-			<Mass>80</Mass>
-			<ArmorRating_Sharp>1.8</ArmorRating_Sharp>
-			<ArmorRating_Blunt>1.8</ArmorRating_Blunt>
-			<ArmorRating_Heat>1.2</ArmorRating_Heat>
-			<Insulation_Cold>80</Insulation_Cold>
+			<Mass>18</Mass>
+			<ArmorRating_Sharp>1.28</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.78</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.90</ArmorRating_Heat>
+			<Insulation_Cold>60</Insulation_Cold>
 			<Insulation_Heat>30</Insulation_Heat>
-			<EquipDelay>14</EquipDelay>
+			<EquipDelay>8</EquipDelay>
 		</statBases>
 		<apparel>
 			<bodyPartGroups>
@@ -473,6 +481,7 @@
 			<tags>
 				<li>SpacerMilitary</li>
 				<li>HideBody</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Soldier</li>
@@ -481,28 +490,26 @@
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
 		<equippedStatOffsets>
-			<SocialImpact>-1</SocialImpact>
-			<PawnBeauty>2</PawnBeauty>
-			<Vulnerability>1</Vulnerability>
-			<WorkSpeedGlobal>-0.7</WorkSpeedGlobal>
-			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.8</VacuumResistance>
+			<MoveSpeed>-0.25</MoveSpeed>
+			<SocialImpact>-0.45</SocialImpact>
+			<PawnBeauty>2.0</PawnBeauty>
+			<WorkSpeedGlobal>-0.20</WorkSpeedGlobal>
+			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.35</VacuumResistance>
 		</equippedStatOffsets>
+		<comps>
+			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="HatMakeableBase">
 		<defName>MilkCum_CyberBitchSuitHelmet</defName>
-		<label>cyber bitch suit helmet</label>
-		<description>A sealed heavy helmet designed to pair with the cyber bitch suit.</description>
-		<recipeMaker>
-			<researchPrerequisite>PoweredArmor</researchPrerequisite>
-			<unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
-			<recipeUsers>
-				<li>FabricationBench</li>
-			</recipeUsers>
-			<skillRequirements>
-				<Crafting>12</Crafting>
-			</skillRequirements>
-		</recipeMaker>
+		<label>active cyber exosuit helmet</label>
+		<description>A sealed spacer-tier active latex heavy helmet designed to pair with the active cyber heavy exosuit. Maintained in an active latex immersion tube; locking it seals the mouth and provides a port for automatic fluid feeding machines.</description>
+		<tickerType>Rare</tickerType>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/MilkCum_CyberBitchSuitHelmet/BitchSuitHelmet_south</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -510,12 +517,6 @@
 		<techLevel>Spacer</techLevel>
 		<generateCommonality>0</generateCommonality>
 		<generateAllowChance>0</generateAllowChance>
-		<costList>
-			<Latex>40</Latex>
-			<ComponentSpacer>2</ComponentSpacer>
-			<Plasteel>20</Plasteel>
-			<Uranium>30</Uranium>
-		</costList>
 		<tradeability>Sellable</tradeability>
 		<tradeTags>
 			<li>BasicClothing</li>
@@ -526,18 +527,16 @@
 			<li>Apparel</li>
 		</thingCategories>
 		<statBases>
-			<MarketValue>8000</MarketValue>
-			<MaxHitPoints>3000</MaxHitPoints>
-			<wearPerDay>0</wearPerDay>
-			<DeteriorationRate>0</DeteriorationRate>
+			<MarketValue>2600</MarketValue>
+			<MaxHitPoints>280</MaxHitPoints>
 			<WorkToMake>40000</WorkToMake>
-			<Mass>20</Mass>
-			<ArmorRating_Sharp>1.8</ArmorRating_Sharp>
-			<ArmorRating_Blunt>1.8</ArmorRating_Blunt>
-			<ArmorRating_Heat>1.8</ArmorRating_Heat>
-			<Insulation_Cold>10</Insulation_Cold>
-			<Insulation_Heat>5</Insulation_Heat>
-			<EquipDelay>14</EquipDelay>
+			<Mass>3.2</Mass>
+			<ArmorRating_Sharp>1.24</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.74</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.88</ArmorRating_Heat>
+			<Insulation_Cold>12</Insulation_Cold>
+			<Insulation_Heat>8</Insulation_Heat>
+			<EquipDelay>4</EquipDelay>
 		</statBases>
 		<apparel>
 			<bodyPartGroups>
@@ -550,6 +549,7 @@
 			<tags>
 				<li>SpacerMilitary</li>
 				<li>HideBody</li>
+				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Soldier</li>
@@ -558,73 +558,15 @@
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
 		<equippedStatOffsets>
-			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.8</VacuumResistance>
+			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.65</VacuumResistance>
 		</equippedStatOffsets>
-	</ThingDef>
-
-	<ThingDef ParentName="ApparelMakeableBase">
-		<defName>MilkCum_CondomBelt</defName>
-		<label>condom belt</label>
-		<description>A belt and a set of piercings with a bunch of used condoms tied to them.</description>
-		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
-			<recipeUsers>
-				<li>ElectricTailoringBench</li>
-				<li>HandTailoringBench</li>
-			</recipeUsers>
-		</recipeMaker>
-		<graphicData>
-			<texPath>Things/Pawn/Humanlike/Apparel/MilkCum_CondomBelt/CondomBelt_Female_0_south</texPath>
-			<graphicClass>Graphic_Single</graphicClass>
-		</graphicData>
-		<techLevel>Medieval</techLevel>
-		<generateCommonality>0.2</generateCommonality>
-		<generateAllowChance>0.2</generateAllowChance>
-		<costList>
-			<Steel>4</Steel>
-			<UsedCondom>12</UsedCondom>
-		</costList>
-		<tradeability>Sellable</tradeability>
-		<tradeTags>
-			<li>BasicClothing</li>
-		</tradeTags>
-		<thingCategories>
-			<li>Apparel</li>
-		</thingCategories>
-		<statBases>
-			<MaxHitPoints>200</MaxHitPoints>
-			<WorkToMake>300</WorkToMake>
-			<Mass>2</Mass>
-			<EquipDelay>1.5</EquipDelay>
-		</statBases>
-		<apparel>
-			<bodyPartGroups>
-				<li>Torso</li>
-			</bodyPartGroups>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/MilkCum_CondomBelt/CondomBelt</wornGraphicPath>
-			<anyTechLevelCanUseForWarmth>true</anyTechLevelCanUseForWarmth>
-			<gender>Female</gender>
-			<layers>
-				<li>Middle</li>
-			</layers>
-			<tags>
-				<li>Medieval</li>
-				<li>IndustrialBasic</li>
-				<li>SizedApparel_ShowPrivateCrotch</li>
-			</tags>
-			<defaultOutfitTags>
-				<li>Slave</li>
-				<li>Worker</li>
-			</defaultOutfitTags>
-			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
-			<canBeGeneratedToSatisfyWarmth>true</canBeGeneratedToSatisfyWarmth>
-			<canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
-			<developmentalStageFilter>Adult</developmentalStageFilter>
-		</apparel>
-		<equippedStatOffsets>
-			<SocialImpact>-0.2</SocialImpact>
-			<PawnBeauty>1</PawnBeauty>
-			<Vulnerability>0.5</Vulnerability>
-		</equippedStatOffsets>
+		<comps>
+			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+				<blocksOralWhenLocked>true</blocksOralWhenLocked>
+			</li>
+		</comps>
 	</ThingDef>
 </Defs>

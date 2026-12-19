@@ -23,6 +23,7 @@ public class Comp_NanoBodysuit : ThingComp
     bool addedPlug;
     bool bodyOpenedByAi;
     bool hoodOpenedByAi;
+    bool transparentMode;
 
     CompProperties_NanoBodysuit Props => (CompProperties_NanoBodysuit)props;
 
@@ -37,6 +38,7 @@ public class Comp_NanoBodysuit : ThingComp
     public bool EarsCovered => hoodForm != NanoHoodForm.None;
     public bool AnyLocked => bodyLocked || hoodLocked;
     public bool AddedPlug => addedPlug;
+    public bool TransparentMode => transparentMode;
 
     Apparel Suit => parent as Apparel;
 
@@ -57,6 +59,7 @@ public class Comp_NanoBodysuit : ThingComp
         Scribe_Values.Look(ref addedPlug, "MilkCum.NanoAddedPlug", false);
         Scribe_Values.Look(ref bodyOpenedByAi, "MilkCum.NanoBodyAi", false);
         Scribe_Values.Look(ref hoodOpenedByAi, "MilkCum.NanoHoodAi", false);
+        Scribe_Values.Look(ref transparentMode, "MilkCum.NanoTransparentMode", false);
     }
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
@@ -91,7 +94,10 @@ public class Comp_NanoBodysuit : ThingComp
             BodyLabel(bodyForm),
             HoodLabel(hoodForm),
             bodyLocked ? "MilkCum.NanoLocked".Translate() : "MilkCum.NanoUnlocked".Translate(),
-            hoodLocked ? "MilkCum.NanoLocked".Translate() : "MilkCum.NanoUnlocked".Translate());
+            hoodLocked ? "MilkCum.NanoLocked".Translate() : "MilkCum.NanoUnlocked".Translate())
+            + "\n"
+            + "MilkCum.NanoAppearanceInspect".Translate(
+                transparentMode ? "MilkCum.NanoAppearanceTransparent".Translate() : "MilkCum.NanoAppearanceOpaque".Translate());
     }
 
     public override IEnumerable<Gizmo> CompGetWornGizmosExtra()
@@ -104,6 +110,7 @@ public class Comp_NanoBodysuit : ThingComp
 
         yield return CycleBodyGizmo(wearer);
         yield return CycleHoodGizmo(wearer);
+        yield return TransparentGizmo(wearer);
         if (Comp_LockableApparel.IsLockedApparel(Suit))
         {
             yield return LockGizmo(wearer, body: true);
@@ -159,6 +166,15 @@ public class Comp_NanoBodysuit : ThingComp
     {
         if (body) bodyLocked = locked;
         else hoodLocked = locked;
+    }
+
+    public bool SetTransparentMode(bool transparent, bool byKeyholder = false)
+    {
+        if (transparent == transparentMode) return true;
+        if (!byKeyholder && bodyLocked) return false;
+        transparentMode = transparent;
+        Dirty(Suit?.Wearer);
+        return true;
     }
 
     internal void SetBodyFormByKeyholder(NanoBodyForm form)
@@ -338,6 +354,26 @@ public class Comp_NanoBodysuit : ThingComp
                 };
                 hoodBeforeNeed = next;
                 SetHoodForm(next, ai: false);
+            }
+        };
+    }
+
+    Gizmo TransparentGizmo(Pawn wearer)
+    {
+        return new Command_Toggle
+        {
+            defaultLabel = "MilkCum.NanoTransparentMode".Translate(),
+            defaultDesc = "MilkCum.NanoTransparentModeDesc".Translate(),
+            icon = ContentFinder<Texture2D>.Get("Things/Item/Apparel/MilkCum_NanoBodysuit", reportFailure: false) ?? BaseContent.BadTex,
+            isActive = () => transparentMode,
+            toggleAction = () =>
+            {
+                if (bodyLocked)
+                {
+                    Messages.Message("MilkCum.NanoSuitUnlockFirst".Translate(), wearer, MessageTypeDefOf.RejectInput, false);
+                    return;
+                }
+                SetTransparentMode(!transparentMode);
             }
         };
     }

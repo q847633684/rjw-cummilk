@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- Recreation Pod -->
+	<MilkCum.LatexRecPod.InspectOccupant>使用中：{0}</MilkCum.LatexRecPod.InspectOccupant>
+	<MilkCum.LatexRecPod.InspectEmpty>空闲</MilkCum.LatexRecPod.InspectEmpty>
+	<MilkCum.LatexRecPod.InspectSync>共鸣频率：{0}</MilkCum.LatexRecPod.InspectSync>
+	<MilkCum.LatexRecPod.SyncNone>未绑定</MilkCum.LatexRecPod.SyncNone>
+	<MilkCum.LatexRecPod.EjectLabel>弹出</MilkCum.LatexRecPod.EjectLabel>
+	<MilkCum.LatexRecPod.EjectDesc>结束体验并安全弹出舱内小人。</MilkCum.LatexRecPod.EjectDesc>
+	<MilkCum.LatexRecPod.SyncLabel>设定共鸣产主</MilkCum.LatexRecPod.SyncLabel>
+	<MilkCum.LatexRecPod.SyncDesc>选择一名殖民者作为模拟共鸣频谱，用于安抚同化小人。</MilkCum.LatexRecPod.SyncDesc>
+	<MilkCum.LatexRecPod.HarvestLabel>自动采奶</MilkCum.LatexRecPod.HarvestLabel>
+	<MilkCum.LatexRecPod.HarvestDesc>放松期间温和抽采过量人乳并装瓶掉落。</MilkCum.LatexRecPod.HarvestDesc>
+	<MilkCum.LatexRecPod.MenuUnpowered>娱乐舱（未通电）</MilkCum.LatexRecPod.MenuUnpowered>
+	<MilkCum.LatexRecPod.MenuOccupied>娱乐舱（使用中）</MilkCum.LatexRecPod.MenuOccupied>
+	<MilkCum.LatexRecPod.MenuEnter>进入活性乳胶娱乐舱</MilkCum.LatexRecPod.MenuEnter>
+	<MilkCum.LatexRecPod.MenuCarry>将 {0} 抱入娱乐舱</MilkCum.LatexRecPod.MenuCarry>
+
+	<!-- Latex Pool & Hot Tub -->
+	<MilkCum.LatexPool.ModeOrdinary>普通乳胶模式</MilkCum.LatexPool.ModeOrdinary>
+	<MilkCum.LatexPool.ModeActive>活性原液模式</MilkCum.LatexPool.ModeActive>
+	<MilkCum.LatexPool.InspectMode>当前模式：{0}</MilkCum.LatexPool.InspectMode>
+	<MilkCum.LatexPool.InspectFill>液量：{0} / {1}</MilkCum.LatexPool.InspectFill>
+	<MilkCum.LatexPool.InspectProducer>产主：{0}（{1}）</MilkCum.LatexPool.InspectProducer>
+	<MilkCum.LatexPool.ToggleModeDesc>切换普通乳胶模式与活性原液模式（需先排空）。</MilkCum.LatexPool.ToggleModeDesc>
+	<MilkCum.LatexPool.DrainBeforeSwitch>请先排空池内液体后再切换模式</MilkCum.LatexPool.DrainBeforeSwitch>
+	<MilkCum.LatexPool.TargetProducerLabel>指定产主</MilkCum.LatexPool.TargetProducerLabel>
+	<MilkCum.LatexPool.TargetProducerDesc>空池时限制自动填装只接收指定产主的活性乳胶原液。</MilkCum.LatexPool.TargetProducerDesc>
+	<MilkCum.LatexPool.TargetAny>任意产主</MilkCum.LatexPool.TargetAny>
+	<MilkCum.LatexPool.DrainLabel>排空回收</MilkCum.LatexPool.DrainLabel>
+	<MilkCum.LatexPool.DrainDesc>排空池内全部液体并按原属性回收掉落在池边。</MilkCum.LatexPool.DrainDesc>
+	<MilkCum.LatexPool.AutoRefuelLabel>自动补液</MilkCum.LatexPool.AutoRefuelLabel>
+	<MilkCum.LatexPool.AutoRefuelDesc>允许殖民者自动搬运匹配液体补满此池。</MilkCum.LatexPool.AutoRefuelDesc>
+	<MilkCum.LatexPool.MenuEmpty>乳胶池（已空）</MilkCum.LatexPool.MenuEmpty>
+	<MilkCum.LatexPool.MenuSoak>进入乳胶池泡浴</MilkCum.LatexPool.MenuSoak>
+	<MilkCum.LatexPool.MenuDipMold>浸渍成形：乳胶紧身衣（耗 60 乳胶）</MilkCum.LatexPool.MenuDipMold>
+	<MilkCum.LatexPool.MenuDipMoldNeedLatex>浸渍成形需要至少 {0} 单位普通乳胶</MilkCum.LatexPool.MenuDipMoldNeedLatex>
+	<MilkCum.LatexPool.DipMoldComplete>{0} 在乳胶池中浸渍成形了一件乳胶紧身衣。</MilkCum.LatexPool.DipMoldComplete>
+
+	<!-- Display Pod -->
+	<MilkCum.LatexDisplayPod.InspectOccupant>展示中：{0}</MilkCum.LatexDisplayPod.InspectOccupant>
+	<MilkCum.LatexDisplayPod.InspectBeauty>动态美观加成：+{0}</MilkCum.LatexDisplayPod.InspectBeauty>
+	<MilkCum.LatexDisplayPod.InspectEmpty>空闲（可置入展示体）</MilkCum.LatexDisplayPod.InspectEmpty>
+	<MilkCum.LatexDisplayPod.EjectLabel>弹出</MilkCum.LatexDisplayPod.EjectLabel>
+	<MilkCum.LatexDisplayPod.EjectDesc>解除展示维生并弹出舱内小人。</MilkCum.LatexDisplayPod.EjectDesc>
+	<MilkCum.LatexDisplayPod.MenuUnpowered>展示舱（未通电）</MilkCum.LatexDisplayPod.MenuUnpowered>
+	<MilkCum.LatexDisplayPod.MenuOccupied>展示舱（已占用）</MilkCum.LatexDisplayPod.MenuOccupied>
+	<MilkCum.LatexDisplayPod.MenuEnter>进入活性乳胶展示舱</MilkCum.LatexDisplayPod.MenuEnter>
+	<MilkCum.LatexDisplayPod.MenuCarry>将 {0} 置入展示舱</MilkCum.LatexDisplayPod.MenuCarry>
+	<MilkCum.LatexDisplayPod.BeautyExplain>展示中（{0}）：+{1}</MilkCum.LatexDisplayPod.BeautyExplain>
+	<MilkCum.LatexDisplayPod.RemoteDeployLabel>远程唤醒出舱：{0}</MilkCum.LatexDisplayPod.RemoteDeployLabel>
+	<MilkCum.LatexDisplayPod.RemoteDeployDesc>通过脑内神经密钥远程开启展示舱，将完全同化体 {0} 紧急唤醒投入战斗。</MilkCum.LatexDisplayPod.RemoteDeployDesc>
+</LanguageData>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_UpgradeActiveCatsuit.label>升级为活性乳胶紧身衣</MilkCum_UpgradeActiveCatsuit.label>
+	<MilkCum_UpgradeActiveCatsuit.description>向普通乳胶紧身衣注入活性乳胶原液与中性胺，升级为活性乳胶紧身衣，继承原液产主与基底，且品质不低于底衣。</MilkCum_UpgradeActiveCatsuit.description>
+	<MilkCum_UpgradeActiveCatsuit.jobString>正在升级乳胶紧身衣。</MilkCum_UpgradeActiveCatsuit.jobString>
+
+	<MilkCum_UpgradeActiveHarness.label>升级为活性乳胶束带</MilkCum_UpgradeActiveHarness.label>
+	<MilkCum_UpgradeActiveHarness.description>向普通乳胶束带注入活性乳胶原液与中性胺，升级为活性乳胶束带，继承原液产主与基底，且品质不低于底衣。</MilkCum_UpgradeActiveHarness.description>
+	<MilkCum_UpgradeActiveHarness.jobString>正在升级乳胶束带。</MilkCum_UpgradeActiveHarness.jobString>
+
+	<MilkCum_UpgradeActiveKittenMask.label>升级为活性乳胶猫耳面罩</MilkCum_UpgradeActiveKittenMask.label>
+	<MilkCum_UpgradeActiveKittenMask.description>向普通乳胶猫耳头套注入活性乳胶原液与中性胺，升级为活性乳胶猫耳面罩，继承原液产主与基底，且品质不低于底衣。</MilkCum_UpgradeActiveKittenMask.description>
+	<MilkCum_UpgradeActiveKittenMask.jobString>正在升级乳胶猫耳头套。</MilkCum_UpgradeActiveKittenMask.jobString>
+
+	<MilkCum_UpgradeTransparentCatsuit.label>升级为透明活性乳胶紧身衣</MilkCum_UpgradeTransparentCatsuit.label>
+	<MilkCum_UpgradeTransparentCatsuit.description>将超织物与中性胺织入现有活性乳胶紧身衣，升级为透明活性乳胶紧身衣，完整保留产主、基底与不低于底衣的品质。</MilkCum_UpgradeTransparentCatsuit.description>
+	<MilkCum_UpgradeTransparentCatsuit.jobString>正在升级活性乳胶紧身衣。</MilkCum_UpgradeTransparentCatsuit.jobString>
+
+	<MilkCum_UpgradeTransparentHarness.label>升级为透明活性乳胶束带</MilkCum_UpgradeTransparentHarness.label>
+	<MilkCum_UpgradeTransparentHarness.description>将超织物与中性胺织入现有活性乳胶束带，升级为透明活性乳胶束带，完整保留产主、基底与不低于底衣的品质。</MilkCum_UpgradeTransparentHarness.description>
+	<MilkCum_UpgradeTransparentHarness.jobString>正在升级活性乳胶束带。</MilkCum_UpgradeTransparentHarness.jobString>
+
+	<MilkCum_UpgradeTransparentKittenMask.label>升级为透明活性乳胶猫耳面罩</MilkCum_UpgradeTransparentKittenMask.label>
+	<MilkCum_UpgradeTransparentKittenMask.description>将超织物与中性胺织入现有活性乳胶猫耳面罩，升级为透明活性乳胶猫耳面罩，完整保留产主、基底与不低于底衣的品质。</MilkCum_UpgradeTransparentKittenMask.description>
+	<MilkCum_UpgradeTransparentKittenMask.jobString>正在升级活性乳胶猫耳面罩。</MilkCum_UpgradeTransparentKittenMask.jobString>
+
+	<MilkCum_UpgradeActiveNanoBodysuit.label>组装活性纳米紧身衣</MilkCum_UpgradeActiveNanoBodysuit.label>
+	<MilkCum_UpgradeActiveNanoBodysuit.description>将透明活性乳胶三件套、乳胶长袍、全封乳胶头套、开口乳胶头套与便携泵模块、活性乳胶原液及精密部件融合为活性纳米紧身衣，并解锁全部 6 种形态的黑亮/透明双外观切换。全部透明活性底衣与活性原液必须来自同一产主，成品继承产主与不低于底衣最高品质的品质。</MilkCum_UpgradeActiveNanoBodysuit.description>
+	<MilkCum_UpgradeActiveNanoBodysuit.jobString>正在组装活性纳米紧身衣。</MilkCum_UpgradeActiveNanoBodysuit.jobString>
+
+	<MilkCum_UpgradeArmoredVacSuit.label>升级为装甲乳胶真空服</MilkCum_UpgradeArmoredVacSuit.label>
+	<MilkCum_UpgradeArmoredVacSuit.description>为乳胶真空服加装动力塑钢装甲板与先进零部件，升级为装甲乳胶真空服，品质不低于底衣。</MilkCum_UpgradeArmoredVacSuit.description>
+	<MilkCum_UpgradeArmoredVacSuit.jobString>正在升级乳胶真空服。</MilkCum_UpgradeArmoredVacSuit.jobString>
+
+	<MilkCum_UpgradeArmoredVacHelmet.label>升级为装甲乳胶真空头盔</MilkCum_UpgradeArmoredVacHelmet.label>
+	<MilkCum_UpgradeArmoredVacHelmet.description>为乳胶真空头盔加装动力塑钢装甲板与先进零部件，升级为装甲乳胶真空头盔，品质不低于底衣。</MilkCum_UpgradeArmoredVacHelmet.description>
+	<MilkCum_UpgradeArmoredVacHelmet.jobString>正在升级乳胶真空头盔。</MilkCum_UpgradeArmoredVacHelmet.jobString>
+
+	<MilkCum_UpgradeActiveCyberExosuit.label>升级为活性赛博重型外骨骼</MilkCum_UpgradeActiveCyberExosuit.label>
+	<MilkCum_UpgradeActiveCyberExosuit.description>将活性乳胶原液、AI 人格核心与重型装甲集成至装甲乳胶真空服，升级为活性赛博重型外骨骼，继承原液产主与不低于底衣的品质。</MilkCum_UpgradeActiveCyberExosuit.description>
+	<MilkCum_UpgradeActiveCyberExosuit.jobString>正在升级装甲乳胶真空服。</MilkCum_UpgradeActiveCyberExosuit.jobString>
+
+	<MilkCum_UpgradeActiveCyberHelmet.label>升级为活性赛博外骨骼头盔</MilkCum_UpgradeActiveCyberHelmet.label>
+	<MilkCum_UpgradeActiveCyberHelmet.description>将活性乳胶原液与重型装甲组件集成至装甲乳胶真空头盔，升级为活性赛博外骨骼头盔，继承原液产主与不低于底衣的品质。</MilkCum_UpgradeActiveCyberHelmet.description>
+	<MilkCum_UpgradeActiveCyberHelmet.jobString>正在升级装甲乳胶真空头盔。</MilkCum_UpgradeActiveCyberHelmet.jobString>
+
+	<MilkCum_UpgradeActivePetExosuit.label>升级为活性宠兽重型外骨骼</MilkCum_UpgradeActivePetExosuit.label>
+	<MilkCum_UpgradeActivePetExosuit.description>以活性乳胶紧身衣为核心构建狐纹重型装甲外骨骼。底衣与活性原液必须来自同一产主，成品继承产主与不低于底衣的品质。</MilkCum_UpgradeActivePetExosuit.description>
+	<MilkCum_UpgradeActivePetExosuit.jobString>正在升级活性宠兽重型外骨骼。</MilkCum_UpgradeActivePetExosuit.jobString>
+</LanguageData>

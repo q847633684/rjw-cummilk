@@ -71,6 +71,28 @@
 		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LatexLayerRejection_Layer4</workerClass>
 		<stages>
 			<li>
+				<label>skeletal latex ache</label>
+				<description>A deep, dull stiffness echoes through my bones and spine as living latex binds along them.</description>
+				<baseMoodEffect>-2</baseMoodEffect>
+			</li>
+			<li>
+				<label>skeletal latex rejection</label>
+				<description>My bones and vertebrae throb heavily while living latex reinforces my skeleton.</description>
+				<baseMoodEffect>-5</baseMoodEffect>
+			</li>
+			<li>
+				<label>skeletal latex tension</label>
+				<description>My skeleton feels remarkably resilient now, leaving only faint residual tightness.</description>
+				<baseMoodEffect>-2</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>MilkCum_LatexLayerRejection_Layer5</defName>
+		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LatexLayerRejection_Layer5</workerClass>
+		<stages>
+			<li>
 				<label>neural latex tingling</label>
 				<description>A muted hum buzzes quietly behind my eyes as neural remodeling begins.</description>
 				<baseMoodEffect>-2</baseMoodEffect>
@@ -108,6 +130,23 @@
 				<label>strong producer resonance</label>
 				<description>Standing near my bonded producer fills my assimilated body with effortless calm and focus.</description>
 				<baseMoodEffect>6</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>MilkCum_LatexSkinApparelPreference</defName>
+		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LatexSkinApparelPreference</workerClass>
+		<stages>
+			<li>
+				<label>wearing latex apparel</label>
+				<description>Smooth latex rests harmoniously against my assimilated skin, feeling cool, sleek, and natural.</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+			<li>
+				<label>uncomfortable ordinary clothing</label>
+				<description>Ordinary fabric chafes uncomfortably against my latex-assimilated skin. I would rather wear latex.</description>
+				<baseMoodEffect>-3</baseMoodEffect>
 			</li>
 		</stages>
 	</ThoughtDef>

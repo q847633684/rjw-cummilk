@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- ============================================================
+	     Active Latex Nursing Beds (Single 1x2 & Double 2x2)
+	     ============================================================ -->
+	<ThingDef ParentName="BedWithQualityBase">
+		<defName>MilkCum_LatexBedSingle</defName>
+		<label>active latex nursing bed</label>
+		<description>A powered single nursing bed lined with an adaptive latex membrane. Sleeps restore minor durability on active latex garments while pausing natural decay, soothe skin-assimilated sleepers, link with bedside pump stations, and improve surgical outcomes for neural-key and latex procedures.</description>
+		<thingClass>MilkCum.Milk.Buildings.Building_LatexBed</thingClass>
+		<tickerType>Rare</tickerType>
+		<graphicData>
+			<texPath>Things/Building/LatexBed/Bed1</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1,2)</drawSize>
+			<shaderType>CutoutComplex</shaderType>
+		</graphicData>
+		<size>(1,2)</size>
+		<statBases>
+			<MaxHitPoints>180</MaxHitPoints>
+			<Flammability>0.4</Flammability>
+			<Beauty>4</Beauty>
+			<WorkToBuild>2400</WorkToBuild>
+			<Mass>38</Mass>
+			<BedRestEffectiveness>1.12</BedRestEffectiveness>
+			<Comfort>0.85</Comfort>
+			<ImmunityGainSpeedFactor>1.10</ImmunityGainSpeedFactor>
+			<MedicalTendQualityOffset>0.10</MedicalTendQualityOffset>
+			<SurgerySuccessChanceFactor>1.15</SurgerySuccessChanceFactor>
+		</statBases>
+		<costList>
+			<Steel>65</Steel>
+			<Latex>25</Latex>
+			<ComponentIndustrial>2</ComponentIndustrial>
+		</costList>
+		<building>
+			<bed_showSleeperBody>true</bed_showSleeperBody>
+			<bed_healPerDay>8</bed_healPerDay>
+		</building>
+		<researchPrerequisites>
+			<li>MilkCum_Research_IntimateApparel</li>
+		</researchPrerequisites>
+		<designationCategory>Furniture</designationCategory>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>40</basePowerConsumption>
+			</li>
+			<li Class="CompProperties_Flickable" />
+			<li Class="CompProperties_AffectedByFacilities">
+				<linkableFacilities>
+					<li>EndTable</li>
+					<li>Dresser</li>
+					<li>VitalsMonitor</li>
+					<li>MilkCum_BedsidePumpStation</li>
+				</linkableFacilities>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<ThingDef ParentName="BedWithQualityBase">
+		<defName>MilkCum_LatexBedDouble</defName>
+		<label>active latex double nursing bed</label>
+		<description>A powered double nursing bed lined with an adaptive latex membrane. Sleeps restore minor durability on active latex garments while pausing natural decay, soothe skin-assimilated sleepers, link with bedside pump stations, and improve surgical outcomes for neural-key and latex procedures.</description>
+		<thingClass>MilkCum.Milk.Buildings.Building_LatexBed</thingClass>
+		<tickerType>Rare</tickerType>
+		<graphicData>
+			<texPath>Things/Building/LatexBed/Bed2</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(2,2)</drawSize>
+			<shaderType>CutoutComplex</shaderType>
+		</graphicData>
+		<size>(2,2)</size>
+		<statBases>
+			<MaxHitPoints>260</MaxHitPoints>
+			<Flammability>0.4</Flammability>
+			<Beauty>8</Beauty>
+			<WorkToBuild>3800</WorkToBuild>
+			<Mass>62</Mass>
+			<BedRestEffectiveness>1.14</BedRestEffectiveness>
+			<Comfort>0.90</Comfort>
+			<ImmunityGainSpeedFactor>1.10</ImmunityGainSpeedFactor>
+			<MedicalTendQualityOffset>0.10</MedicalTendQualityOffset>
+			<SurgerySuccessChanceFactor>1.15</SurgerySuccessChanceFactor>
+		</statBases>
+		<costList>
+			<Steel>105</Steel>
+			<Latex>45</Latex>
+			<ComponentIndustrial>3</ComponentIndustrial>
+		</costList>
+		<building>
+			<bed_showSleeperBody>true</bed_showSleeperBody>
+			<bed_healPerDay>8</bed_healPerDay>
+		</building>
+		<researchPrerequisites>
+			<li>MilkCum_Research_IntimateApparel</li>
+		</researchPrerequisites>
+		<designationCategory>Furniture</designationCategory>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>65</basePowerConsumption>
+			</li>
+			<li Class="CompProperties_Flickable" />
+			<li Class="CompProperties_AffectedByFacilities">
+				<linkableFacilities>
+					<li>EndTable</li>
+					<li>Dresser</li>
+					<li>VitalsMonitor</li>
+					<li>MilkCum_BedsidePumpStation</li>
+				</linkableFacilities>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<!-- ============================================================
+	     Active Latex Recreation Pod (2x2)
+	     ============================================================ -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>MilkCum_LatexRecreationPod</defName>
+		<label>active latex recreation pod</label>
+		<description>A powered sensory relaxation pod that restores joy and eases assimilation rejection discomfort with a 12-hour soothing effect. Can optionally simulate donor resonance when configured with a colony donor and gently harvest excess human milk.</description>
+		<thingClass>MilkCum.Milk.Buildings.Building_LatexRecreationPod</thingClass>
+		<graphicData>
+			<texPath>Things/Building/LatexRecreationPod/VacuumCube_Ready</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>Transparent</shaderType>
+			<drawSize>(2,2)</drawSize>
+		</graphicData>
+		<drawerType>RealtimeOnly</drawerType>
+		<tickerType>Normal</tickerType>
+		<altitudeLayer>Building</altitudeLayer>
+		<passability>Impassable</passability>
+		<fillPercent>0.75</fillPercent>
+		<castEdgeShadows>true</castEdgeShadows>
+		<rotatable>false</rotatable>
+		<size>(2,2)</size>
+		<hasInteractionCell>true</hasInteractionCell>
+		<interactionCellOffset>(0,0,-1)</interactionCellOffset>
+		<statBases>
+			<MaxHitPoints>220</MaxHitPoints>
+			<WorkToBuild>4200</WorkToBuild>
+			<Mass>70</Mass>
+			<Flammability>0.35</Flammability>
+			<Beauty>4</Beauty>
+		</statBases>
+		<costList>
+			<Steel>85</Steel>
+			<Latex>35</Latex>
+			<ComponentIndustrial>4</ComponentIndustrial>
+		</costList>
+		<designationCategory>Joy</designationCategory>
+		<researchPrerequisites>
+			<li>MilkCum_Research_IntimateApparel</li>
+		</researchPrerequisites>
+		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+		<minifiedDef>MinifiedThing</minifiedDef>
+		<thingCategories>
+			<li>BuildingsJoy</li>
+		</thingCategories>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>180</basePowerConsumption>
+			</li>
+			<li Class="CompProperties_Flickable" />
+			<li Class="CompProperties_Breakdownable" />
+		</comps>
+	</ThingDef>
+
+	<!-- ============================================================
+	     Liquid Latex Pool (9x5) & Latex Hot Tub (2x2)
+	     ============================================================ -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>MilkCum_LatexPool</defName>
+		<label>liquid latex pool</label>
+		<description>A spacious communal latex pool accommodating up to 4 colonists at once. Toggle between Ordinary Latex mode (social recreation, 12-hour glossy protective film, and dip-molding a latex catsuit for 60 Latex) and Active Essence mode (single donor and lineage per fill; group active suit repair and Layer 1 skin assimilation only).</description>
+		<thingClass>MilkCum.Milk.Buildings.Building_LatexPool</thingClass>
+		<graphicData>
+			<texPath>Things/Building/LatexPool/LatexPool_south</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>Transparent</shaderType>
+			<drawSize>(9,5)</drawSize>
+		</graphicData>
+		<drawerType>RealtimeOnly</drawerType>
+		<tickerType>Normal</tickerType>
+		<altitudeLayer>FloorEmplacement</altitudeLayer>
+		<passability>Standable</passability>
+		<pathCost>45</pathCost>
+		<rotatable>true</rotatable>
+		<size>(9,5)</size>
+		<hasInteractionCell>true</hasInteractionCell>
+		<interactionCellOffset>(0,0,-3)</interactionCellOffset>
+		<statBases>
+			<MaxHitPoints>600</MaxHitPoints>
+			<WorkToBuild>14000</WorkToBuild>
+			<Mass>320</Mass>
+			<Flammability>0.2</Flammability>
+			<Beauty>14</Beauty>
+		</statBases>
+		<costList>
+			<Steel>180</Steel>
+			<Latex>120</Latex>
+			<ComponentIndustrial>4</ComponentIndustrial>
+		</costList>
+		<designationCategory>Joy</designationCategory>
+		<researchPrerequisites>
+			<li>MilkCum_Research_IntimateApparel</li>
+		</researchPrerequisites>
+		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+		<comps>
+			<li Class="CompProperties_Flickable" />
+		</comps>
+		<modExtensions>
+			<li Class="MilkCum.Milk.Buildings.DefModExtension_LatexPool">
+				<maxOrdinaryCapacity>120</maxOrdinaryCapacity>
+				<maxActiveCapacity>68</maxActiveCapacity>
+				<maxSoakers>4</maxSoakers>
+				<isHotTub>false</isHotTub>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="BuildingBase">
+		<defName>MilkCum_LatexHotTub</defName>
+		<label>latex hot tub</label>
+		<description>A compact 2x2 communal latex hot tub for up to 2 colonists. Supports Ordinary Latex mode (social recreation, 12-hour glossy film) and Active Essence mode (single donor and lineage per fill; group active suit repair and Layer 1 skin assimilation only).</description>
+		<thingClass>MilkCum.Milk.Buildings.Building_LatexPool</thingClass>
+		<graphicData>
+			<texPath>Things/Building/LatexPool/LatexHotTub</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>Transparent</shaderType>
+			<drawSize>(2.2,2.2)</drawSize>
+		</graphicData>
+		<drawerType>RealtimeOnly</drawerType>
+		<tickerType>Normal</tickerType>
+		<altitudeLayer>Building</altitudeLayer>
+		<passability>PassThroughOnly</passability>
+		<pathCost>45</pathCost>
+		<rotatable>false</rotatable>
+		<size>(2,2)</size>
+		<hasInteractionCell>true</hasInteractionCell>
+		<interactionCellOffset>(0,0,-1)</interactionCellOffset>
+		<statBases>
+			<MaxHitPoints>260</MaxHitPoints>
+			<WorkToBuild>5200</WorkToBuild>
+			<Mass>95</Mass>
+			<Flammability>0.2</Flammability>
+			<Beauty>8</Beauty>
+		</statBases>
+		<costList>
+			<Steel>90</Steel>
+			<Latex>40</Latex>
+			<ComponentIndustrial>2</ComponentIndustrial>
+		</costList>
+		<designationCategory>Joy</designationCategory>
+		<researchPrerequisites>
+			<li>MilkCum_Research_IntimateApparel</li>
+		</researchPrerequisites>
+		<constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+		<minifiedDef>MinifiedThing</minifiedDef>
+		<thingCategories>
+			<li>BuildingsJoy</li>
+		</thingCategories>
+		<comps>
+			<li Class="CompProperties_Flickable" />
+		</comps>
+		<modExtensions>
+			<li Class="MilkCum.Milk.Buildings.DefModExtension_LatexPool">
+				<maxOrdinaryCapacity>40</maxOrdinaryCapacity>
+				<maxActiveCapacity>20</maxActiveCapacity>
+				<maxSoakers>2</maxSoakers>
+				<isHotTub>true</isHotTub>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<!-- ============================================================
+	     Active Latex Display Pod (1x1 Showcase & Standby Hangar)
+	     ============================================================ -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>MilkCum_LatexDisplayPod</defName>
+		<label>active latex display pod</label>
+		<description>A powered showcase and standby pod. Occupants enter low-metabolism stasis (0.05x hunger, frozen mood, zero active suit decay) while projecting dynamic room beauty (+8 to +35) and gently suppressing nearby slaves. Fully assimilated occupants can be remotely deployed by their donor holding a brain neural key.</description>
+		<thingClass>MilkCum.Milk.Buildings.Building_LatexDisplayPod</thingClass>
+		<graphicData>
+			<texPath>Things/Building/LatexDisplayPod/DisplayPod_Base</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>Transparent</shaderType>
+			<drawSize>(1.6,2.2)</drawSize>
+		</graphicData>
+		<drawerType>RealtimeOnly</drawerType>
+		<tickerType>Normal</tickerType>
+		<altitudeLayer>Building</altitudeLayer>
+		<passability>Impassable</passability>
+		<fillPercent>0.70</fillPercent>
+		<castEdgeShadows>true</castEdgeShadows>
+		<rotatable>false</rotatable>
+		<size>(1,1)</size>
+		<hasInteractionCell>true</hasInteractionCell>
+		<interactionCellOffset>(0,0,-1)</interactionCellOffset>
+		<statBases>
+			<MaxHitPoints>200</MaxHitPoints>
+			<WorkToBuild>3800</WorkToBuild>
+			<Mass>52</Mass>
+			<Flammability>0.3</Flammability>
+			<Beauty>6</Beauty>
+		</statBases>
+		<costList>
+			<Steel>70</Steel>
+			<Plasteel>15</Plasteel>
+			<ComponentIndustrial>3</ComponentIndustrial>
+		</costList>
+		<designationCategory>Furniture</designationCategory>
+		<researchPrerequisites>
+			<li>MilkCum_Research_IntimateApparel</li>
+		</researchPrerequisites>
+		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+		<minifiedDef>MinifiedThing</minifiedDef>
+		<thingCategories>
+			<li>BuildingsFurniture</li>
+		</thingCategories>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>85</basePowerConsumption>
+			</li>
+			<li Class="CompProperties_Flickable" />
+			<li Class="CompProperties_Breakdownable" />
+		</comps>
+	</ThingDef>
+</Defs>

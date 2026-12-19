@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<RDF_CropTop.label>乳胶露脐短衫</RDF_CropTop.label>
+	<RDF_CropTop.description>剪裁贴身的亮黑乳胶露脐短衫，配有可在造型台染色的饰边。</RDF_CropTop.description>
+
+	<RDF_Leggings.label>乳胶打底紧身裤</RDF_Leggings.label>
+	<RDF_Leggings.description>光泽贴身的乳胶打底裤，带有可染色滚边。</RDF_Leggings.description>
+
+	<RDF_LatexBra.label>乳胶文胸</RDF_LatexBra.label>
+	<RDF_LatexBra.description>贴合塑形的亮面乳胶文胸，饰有可染色包边。</RDF_LatexBra.description>
+
+	<RDF_Underwear.label>乳胶内裤</RDF_Underwear.label>
+	<RDF_Underwear.description>紧致光滑的乳胶内裤，带有可染色滚边。</RDF_Underwear.description>
+
+	<RDF_Hotpants.label>乳胶热裤</RDF_Hotpants.label>
+	<RDF_Hotpants.description>贴身剪裁的亮黑乳胶热裤，配有可染色饰边。</RDF_Hotpants.description>
+
+	<RDF_LatexPants.label>乳胶长裤</RDF_LatexPants.label>
+	<RDF_LatexPants.description>辨识度鲜明的亮面乳胶长裤，带口袋与可染色滚边。</RDF_LatexPants.description>
+
+	<RDF_LatexTShirt.label>乳胶圆领 T 恤</RDF_LatexTShirt.label>
+	<RDF_LatexTShirt.description>光泽平滑的乳胶圆领 T 恤，带有可染色印花饰边。</RDF_LatexTShirt.description>
+
+	<RDF_LatexVNeckTShirt.label>乳胶 V 领 T 恤</RDF_LatexVNeckTShirt.label>
+	<RDF_LatexVNeckTShirt.description>贴身深 V 领亮面乳胶 T 恤，配有可染色饰边。</RDF_LatexVNeckTShirt.description>
+
+	<RDF_LatexJacket.label>乳胶夹克</RDF_LatexJacket.label>
+	<RDF_LatexJacket.description>修身亮面的乳胶夹克，带有可染色滚边与基础防寒保温层。</RDF_LatexJacket.description>
+
+	<RDF_PaddedLatexParka.label>夹棉乳胶大衣</RDF_PaddedLatexParka.label>
+	<RDF_PaddedLatexParka.description>内衬加厚的亮面乳胶大衣，提供优良防寒能力并配有可染色滚边。</RDF_PaddedLatexParka.description>
+
+	<RDF_BuildersJacket.label>建造师乳胶夹克</RDF_BuildersJacket.label>
+	<RDF_BuildersJacket.description>采用金属质感亮面与强化贴片打造的耐用乳胶工装夹克，兼顾寒冷车间保暖与建造、常规劳动效率加成。</RDF_BuildersJacket.description>
+
+	<RDF_DollMaskGag.label>带塞人偶面罩</RDF_DollMaskGag.label>
+	<RDF_DollMaskGag.description>密封亮面的猫耳人偶面罩，内置口塞、后置马尾及可染色饰边。加装全息锁并上锁后会封住口部，并提供自动体液喂食机软管接口。</RDF_DollMaskGag.description>
+
+	<RDF_BreathControlHood.label>控息头套</RDF_BreathControlHood.label>
+	<RDF_BreathControlHood.description>带半透明面膜与可染色饰边的密封乳胶头套。加装全息锁并上锁后会封住口部，并提供自动体液喂食机软管接口。</RDF_BreathControlHood.description>
+
+	<RDF_LatexFaceMask.label>乳胶全面罩</RDF_LatexFaceMask.label>
+	<RDF_LatexFaceMask.description>带有半透明可染色目镜与独立可染色饰边的亮面全面罩，覆盖头部且不妨碍视野，并可加装全息锁。</RDF_LatexFaceMask.description>
+
+	<RDF_Dollsuit.label>乳胶人偶服</RDF_Dollsuit.label>
+	<RDF_Dollsuit.description>贴合身形的无缝亮面乳胶人偶连体服，支持造型台染色并提供均衡的轻型防护。</RDF_Dollsuit.description>
+
+	<RDF_DollMask.label>人偶面罩</RDF_DollMask.label>
+	<RDF_DollMask.description>固定金发马尾与吐舌细节的亮面人偶头套，眼部开口透明以保留穿戴者双眼，支持染色并可加装全息锁。</RDF_DollMask.description>
+
+	<RDF_TribalDress.label>部落乳胶连衣裙</RDF_TribalDress.label>
+	<RDF_TribalDress.description>采用不对称部落剪裁的亮黑一片式乳胶连衣裙，缝线与饰边可染色，需在研究贴身衣物后制作。</RDF_TribalDress.description>
+
+	<RDF_TribalDressB.label>部落裹身乳胶裙</RDF_TribalDressB.label>
+	<RDF_TribalDressB.description>由重叠亮黑乳胶片拼合而成的无肩带裹身裙，缝线与包边可染色，需在研究贴身衣物后制作。</RDF_TribalDressB.description>
+
+	<RDF_VacSuit.label>乳胶真空服</RDF_VacSuit.label>
+	<RDF_VacSuit.description>亮黑气密压力层搭配固定象牙白护板与粉色原厂饰条的密封真空服，不可重新染色。启用 Odyssey 时提供基础真空防护。</RDF_VacSuit.description>
+
+	<RDF_VacHelmet.label>乳胶真空头盔</RDF_VacHelmet.label>
+	<RDF_VacHelmet.description>配有全景黑色面罩、象牙白外壳与粉色状态灯饰的密封真空头盔，不可重新染色。启用 Odyssey 时提供真空防护。</RDF_VacHelmet.description>
+
+	<RDF_ArmoredVacSuit.label>装甲乳胶真空服</RDF_ArmoredVacSuit.label>
+	<RDF_ArmoredVacSuit.description>以动力玻璃钢护板强化的密封压力服，兼具强效保温、真空密封与略高于侦察甲的防护力，但较重且会小幅降低移动速度。</RDF_ArmoredVacSuit.description>
+
+	<RDF_ArmoredVacHelmet.label>装甲乳胶真空头盔</RDF_ArmoredVacHelmet.label>
+	<RDF_ArmoredVacHelmet.description>在全景面罩周围加装动力玻璃钢护板的密封真空头盔，保留真空密封并提供略优于侦察头盔的防护。</RDF_ArmoredVacHelmet.description>
+
+	<RDF_PetSuit.label>活性宠兽重型外骨骼</RDF_PetSuit.label>
+	<RDF_PetSuit.description>狐纹样式的太空科技活性乳胶重型外骨骼，将装甲与头套整合为一体。动力伺服以轻微移速代价提升负重能力；穿戴时活性乳胶会缓慢衰减并在紧急情况下自动止血，可进入活性乳胶浸泡舱维护；锁定一体头套后会封住口部并提供自动体液喂食机接口。</RDF_PetSuit.description>
+
+	<RDF_DollCollar.label>人偶项圈</RDF_DollCollar.label>
+	<RDF_DollCollar.description>光泽漆黑的乳胶装饰项圈，佩戴于颈部饰品层，支持造型台染色并可加装全息锁。</RDF_DollCollar.description>
+</LanguageData>

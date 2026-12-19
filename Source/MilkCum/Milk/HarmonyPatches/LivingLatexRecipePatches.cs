@@ -6,14 +6,15 @@ using HarmonyLib;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace MilkCum.Milk.HarmonyPatches;
 
 /// <summary>
 /// Shared tracking helpers for living latex synthesis and suit crafting recipes.
-/// Strictly enforces single-producer (and single-lineage for suits) ingredient selection
-/// and rejects unstamped (producer == null) tracked stacks.
+/// Strictly enforces single non-null producer selection (and allows mixing
+/// different fluid lineages from that same producer for suit crafting).
 /// </summary>
 internal static class LivingLatexRecipeRule
 {
@@ -60,12 +61,57 @@ internal static class LivingLatexRecipeRule
 
         if (RecipeProducesLivingLatexSuit(recipeDef))
         {
-            trackedDefName = "MilkCum_LivingLatex";
             isSuitCrafting = true;
             return true;
         }
 
         return false;
+    }
+
+    public static bool IsTrackedIngredient(Thing ing, string trackedDefName, bool isSuitCrafting)
+    {
+        if (ing?.def == null) return false;
+        return isSuitCrafting
+            ? ing.TryGetComp<Comp_LivingLatexSuit>() != null || ing.TryGetComp<Comp_LivingLatexFluid>() != null
+            : string.Equals(ing.def.defName, trackedDefName, StringComparison.Ordinal);
+    }
+
+    public static void ExtractBaseApparelMetadata(
+        List<Thing> ingredients,
+        out QualityCategory? bestQuality,
+        out Color? dyeColor,
+        out bool hadApparelIngredient)
+    {
+        bestQuality = null;
+        dyeColor = null;
+        hadApparelIngredient = false;
+        Color? fallbackColor = null;
+        if (ingredients == null) return;
+        for (int i = 0; i < ingredients.Count; i++)
+        {
+            if (ingredients[i] is not Apparel ap) continue;
+            hadApparelIngredient = true;
+
+            CompQuality q = ap.TryGetComp<CompQuality>();
+            if (q != null && (!bestQuality.HasValue || q.Quality > bestQuality.Value))
+                bestQuality = q.Quality;
+
+            CompColorable c = ap.TryGetComp<CompColorable>();
+            if (c != null && c.Active)
+            {
+                if (ap.TryGetComp<Comp_LivingLatexSuit>() != null)
+                {
+                    if (!dyeColor.HasValue)
+                        dyeColor = c.Color;
+                }
+                else if (!fallbackColor.HasValue)
+                {
+                    fallbackColor = c.Color;
+                }
+            }
+        }
+        if (!dyeColor.HasValue)
+            dyeColor = fallbackColor;
     }
 
     static bool RecipeProducesLivingLatexSuit(RecipeDef recipeDef)
@@ -81,8 +127,9 @@ internal static class LivingLatexRecipeRule
     }
 
     /// <summary>
-    /// Validates that all tracked ingredients share a single non-null producer
-    /// (and, for suit crafting, a single lineage).
+    /// Validates that all tracked ingredients share a single non-null producer.
+    /// For suit crafting, allows mixing different fluid lineages from the same producer
+    /// and selects the dominant lineage by total stack count.
     /// </summary>
     public static bool TryResolveSingleStamp(
         List<Thing> ingredients,
@@ -92,17 +139,19 @@ internal static class LivingLatexRecipeRule
         out StampKey stamp)
     {
         stamp = default;
-        if (ingredients == null || trackedDefName == null) return false;
+        if (ingredients == null || (!isSuitCrafting && trackedDefName == null)) return false;
 
         bool foundAny = false;
         Pawn producer = null;
         PawnKindDef kind = null;
         LivingLatexLineage lineage = fixedLineage;
+        Dictionary<LivingLatexLineage, int> lineageCounts = null;
+        List<LivingLatexLineage> lineageOrder = null;
 
         for (int i = 0; i < ingredients.Count; i++)
         {
             Thing ing = ingredients[i];
-            if (ing?.def?.defName != trackedDefName) continue;
+            if (!IsTrackedIngredient(ing, trackedDefName, isSuitCrafting)) continue;
 
             CompShowProducer show = ing.TryGetComp<CompShowProducer>();
             Pawn ingProducer = show?.producer;
@@ -110,12 +159,22 @@ internal static class LivingLatexRecipeRule
                 return false;
 
             LivingLatexLineage ingLineage = fixedLineage;
+            int weight = ing.stackCount > 0 ? ing.stackCount : 1;
             if (isSuitCrafting)
             {
-                Comp_LivingLatexFluid fluid = ing.TryGetComp<Comp_LivingLatexFluid>();
-                if (fluid == null)
-                    return false;
-                ingLineage = fluid.lineage;
+                Comp_LivingLatexSuit baseSuit = ing.TryGetComp<Comp_LivingLatexSuit>();
+                if (baseSuit != null)
+                {
+                    ingLineage = baseSuit.lineage;
+                    weight = 10;
+                }
+                else
+                {
+                    Comp_LivingLatexFluid fluid = ing.TryGetComp<Comp_LivingLatexFluid>();
+                    if (fluid == null)
+                        return false;
+                    ingLineage = fluid.lineage;
+                }
             }
 
             if (!foundAny)
@@ -125,17 +184,44 @@ internal static class LivingLatexRecipeRule
                 kind = show.producerKind ?? ingProducer.kindDef;
                 lineage = ingLineage;
             }
-            else
+            else if (ingProducer != producer)
             {
-                if (ingProducer != producer)
-                    return false;
-                if (isSuitCrafting && ingLineage != lineage)
-                    return false;
+                return false;
+            }
+
+            if (isSuitCrafting)
+            {
+                lineageCounts ??= new Dictionary<LivingLatexLineage, int>();
+                lineageOrder ??= new List<LivingLatexLineage>();
+                if (!lineageCounts.TryGetValue(ingLineage, out int existing))
+                {
+                    lineageOrder.Add(ingLineage);
+                    lineageCounts[ingLineage] = weight;
+                }
+                else
+                {
+                    lineageCounts[ingLineage] = existing + weight;
+                }
             }
         }
 
         if (!foundAny)
             return false;
+
+        if (isSuitCrafting && lineageCounts != null && lineageOrder != null)
+        {
+            int bestCount = -1;
+            for (int i = 0; i < lineageOrder.Count; i++)
+            {
+                LivingLatexLineage cand = lineageOrder[i];
+                int count = lineageCounts[cand];
+                if (count > bestCount)
+                {
+                    bestCount = count;
+                    lineage = cand;
+                }
+            }
+        }
 
         stamp = new StampKey(producer, kind, lineage);
         return true;
@@ -144,8 +230,9 @@ internal static class LivingLatexRecipeRule
 
 /// <summary>
 /// Strict single-producer workbench ingredient selection for living latex synthesis and suit crafting.
-/// Partitions tracked stacks by producer (or producer + lineage for suits), rejects unstamped stacks,
-/// and invokes vanilla selection once per isolated group until one satisfies the entire bill.
+/// Partitions tracked stacks strictly by producer (allowing mixed lineages from the same producer
+/// for suits), rejects unstamped stacks, and invokes vanilla selection once per isolated group
+/// until one satisfies the entire bill.
 /// </summary>
 [HarmonyPatch(typeof(WorkGiver_DoBill), "TryFindBestBillIngredientsInSet")]
 public static class LivingLatexIngredientGroupPatch
@@ -239,7 +326,7 @@ public static class LivingLatexIngredientGroupPatch
                 Thing t = availableThings[i];
                 if (t?.def == null) continue;
 
-                if (t.def.defName != trackedDefName)
+                if (!LivingLatexRecipeRule.IsTrackedIngredient(t, trackedDefName, isSuitCrafting))
                 {
                     nonTracked.Add(t);
                     continue;
@@ -249,16 +336,7 @@ public static class LivingLatexIngredientGroupPatch
                 if (producer == null)
                     continue;
 
-                LivingLatexLineage lineage = fixedLineage;
-                if (isSuitCrafting)
-                {
-                    Comp_LivingLatexFluid fluid = t.TryGetComp<Comp_LivingLatexFluid>();
-                    if (fluid == null)
-                        continue;
-                    lineage = fluid.lineage;
-                }
-
-                var key = new GroupKey(producer, lineage);
+                var key = new GroupKey(producer, isSuitCrafting ? LivingLatexLineage.None : fixedLineage);
                 if (!groupMap.TryGetValue(key, out CandidateGroup group))
                 {
                     group = new CandidateGroup(key);
@@ -350,12 +428,20 @@ public static class LivingLatexRecipePatches
     public static void Postfix(RecipeDef recipeDef, List<Thing> ingredients, ref IEnumerable<Thing> __result)
     {
         if (recipeDef?.products == null || ingredients == null || __result == null) return;
-        if (!LivingLatexRecipeRule.TryGetRule(recipeDef, out string trackedDefName, out LivingLatexLineage fixedLineage, out bool isSuitCrafting))
-            return;
 
         var products = __result as List<Thing> ?? __result.ToList();
         if (products.Count == 0)
         {
+            __result = products;
+            return;
+        }
+
+        if (!LivingLatexRecipeRule.TryGetRule(recipeDef, out string trackedDefName, out LivingLatexLineage fixedLineage, out bool isSuitCrafting))
+        {
+            // Universal quality/color inheritance for non-active apparel upgrades (e.g. Vacuum -> Armored Vacuum).
+            LivingLatexRecipeRule.ExtractBaseApparelMetadata(ingredients, out QualityCategory? upgQuality, out Color? upgColor, out bool upgHadApparel);
+            if (upgHadApparel)
+                ApplyApparelUpgradeMetadata(products, upgQuality, upgColor, resetFullHitPoints: true);
             __result = products;
             return;
         }
@@ -367,11 +453,38 @@ public static class LivingLatexRecipePatches
         }
 
         if (!isSuitCrafting)
+        {
             StampSynthesizedFluid(products, stamp);
+        }
         else
-            StampCraftedSuits(products, stamp);
+        {
+            LivingLatexRecipeRule.ExtractBaseApparelMetadata(ingredients, out QualityCategory? baseQuality, out Color? baseColor, out bool hadApparel);
+            StampCraftedSuits(products, stamp, baseQuality, baseColor, resetFullHitPoints: hadApparel);
+        }
 
         __result = products;
+    }
+
+    static void ApplyApparelUpgradeMetadata(
+        List<Thing> products,
+        QualityCategory? minQuality,
+        Color? preserveColor,
+        bool resetFullHitPoints)
+    {
+        for (int i = 0; i < products.Count; i++)
+        {
+            if (products[i] is not Apparel product) continue;
+            if (minQuality.HasValue)
+            {
+                CompQuality prodQual = product.TryGetComp<CompQuality>();
+                if (prodQual != null && minQuality.Value > prodQual.Quality)
+                    prodQual.SetQuality(minQuality.Value, ArtGenerationContext.Colony);
+            }
+            if (preserveColor.HasValue && product.TryGetComp<CompColorable>() != null)
+                product.SetColor(preserveColor.Value, false);
+            if (resetFullHitPoints && product.def?.useHitPoints == true)
+                product.HitPoints = product.MaxHitPoints;
+        }
     }
 
     static void StampSynthesizedFluid(List<Thing> products, LivingLatexRecipeRule.StampKey stamp)
@@ -396,7 +509,12 @@ public static class LivingLatexRecipePatches
         }
     }
 
-    static void StampCraftedSuits(List<Thing> products, LivingLatexRecipeRule.StampKey stamp)
+    static void StampCraftedSuits(
+        List<Thing> products,
+        LivingLatexRecipeRule.StampKey stamp,
+        QualityCategory? minQuality,
+        Color? preserveColor,
+        bool resetFullHitPoints)
     {
         for (int i = 0; i < products.Count; i++)
         {
@@ -415,6 +533,19 @@ public static class LivingLatexRecipePatches
                 show.flavorOrigin = MilkFlavorOrigin.None;
                 show.mixedProducer = false;
             }
+
+            if (minQuality.HasValue)
+            {
+                CompQuality prodQual = product.TryGetComp<CompQuality>();
+                if (prodQual != null && minQuality.Value > prodQual.Quality)
+                    prodQual.SetQuality(minQuality.Value, ArtGenerationContext.Colony);
+            }
+
+            if (preserveColor.HasValue && product.TryGetComp<CompColorable>() != null)
+                product.SetColor(preserveColor.Value, false);
+
+            if (resetFullHitPoints && product.def?.useHitPoints == true)
+                product.HitPoints = product.MaxHitPoints;
         }
     }
 
@@ -450,6 +581,11 @@ public static class LivingLatexRecipePatches
             Comp_LivingLatexFluid toFluid = copy.TryGetComp<Comp_LivingLatexFluid>();
             if (fromFluid != null && toFluid != null)
                 toFluid.lineage = fromFluid.lineage;
+
+            Comp_LivingLatexSuit fromSuit = src.TryGetComp<Comp_LivingLatexSuit>();
+            Comp_LivingLatexSuit toSuit = copy.TryGetComp<Comp_LivingLatexSuit>();
+            if (fromSuit != null && toSuit != null)
+                toSuit.lineage = fromSuit.lineage;
 
             CompQuality fromQuality = src.TryGetComp<CompQuality>();
             CompQuality toQuality = copy.TryGetComp<CompQuality>();

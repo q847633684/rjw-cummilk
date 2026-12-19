@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_UpgradeActiveCatsuit.label>upgrade to active latex catsuit</MilkCum_UpgradeActiveCatsuit.label>
+	<MilkCum_UpgradeActiveCatsuit.description>Infuse a latex catsuit with active latex essence and stabilizing neutroamine, upgrading it into an active latex catsuit stamped with the essence donor and lineage while preserving best quality.</MilkCum_UpgradeActiveCatsuit.description>
+	<MilkCum_UpgradeActiveCatsuit.jobString>Upgrading latex catsuit.</MilkCum_UpgradeActiveCatsuit.jobString>
+
+	<MilkCum_UpgradeActiveHarness.label>upgrade to active latex harness</MilkCum_UpgradeActiveHarness.label>
+	<MilkCum_UpgradeActiveHarness.description>Infuse a latex harness with active latex essence and stabilizing neutroamine, upgrading it into an active latex harness stamped with the essence donor and lineage while preserving best quality.</MilkCum_UpgradeActiveHarness.description>
+	<MilkCum_UpgradeActiveHarness.jobString>Upgrading latex harness.</MilkCum_UpgradeActiveHarness.jobString>
+
+	<MilkCum_UpgradeActiveKittenMask.label>upgrade to active latex kitten mask</MilkCum_UpgradeActiveKittenMask.label>
+	<MilkCum_UpgradeActiveKittenMask.description>Infuse a latex cat hood with active latex essence and stabilizing neutroamine, upgrading it into an active latex kitten mask stamped with the essence donor and lineage while preserving best quality.</MilkCum_UpgradeActiveKittenMask.description>
+	<MilkCum_UpgradeActiveKittenMask.jobString>Upgrading latex cat hood.</MilkCum_UpgradeActiveKittenMask.jobString>
+
+	<MilkCum_UpgradeTransparentCatsuit.label>upgrade to transparent active latex catsuit</MilkCum_UpgradeTransparentCatsuit.label>
+	<MilkCum_UpgradeTransparentCatsuit.description>Weave hyperweave and stabilizing neutroamine into an existing active latex catsuit, upgrading it into a transparent active latex catsuit while preserving donor stamp, lineage, and best quality.</MilkCum_UpgradeTransparentCatsuit.description>
+	<MilkCum_UpgradeTransparentCatsuit.jobString>Upgrading active latex catsuit.</MilkCum_UpgradeTransparentCatsuit.jobString>
+
+	<MilkCum_UpgradeTransparentHarness.label>upgrade to transparent active latex harness</MilkCum_UpgradeTransparentHarness.label>
+	<MilkCum_UpgradeTransparentHarness.description>Weave hyperweave and stabilizing neutroamine into an existing active latex harness, upgrading it into a transparent active latex harness while preserving donor stamp, lineage, and best quality.</MilkCum_UpgradeTransparentHarness.description>
+	<MilkCum_UpgradeTransparentHarness.jobString>Upgrading active latex harness.</MilkCum_UpgradeTransparentHarness.jobString>
+
+	<MilkCum_UpgradeTransparentKittenMask.label>upgrade to transparent active latex kitten mask</MilkCum_UpgradeTransparentKittenMask.label>
+	<MilkCum_UpgradeTransparentKittenMask.description>Weave hyperweave and stabilizing neutroamine into an existing active latex kitten mask, upgrading it into a transparent active latex kitten mask while preserving donor stamp, lineage, and best quality.</MilkCum_UpgradeTransparentKittenMask.description>
+	<MilkCum_UpgradeTransparentKittenMask.jobString>Upgrading active latex kitten mask.</MilkCum_UpgradeTransparentKittenMask.jobString>
+
+	<MilkCum_UpgradeActiveNanoBodysuit.label>assemble active nano bodysuit</MilkCum_UpgradeActiveNanoBodysuit.label>
+	<MilkCum_UpgradeActiveNanoBodysuit.description>Integrate a complete transparent active latex set, robe, full hood, open-mouth hood, portable pump modules, active latex essence, and spacer components into an active nano bodysuit capable of toggling glossy obsidian and optical transparent modes across all six morph forms. All transparent active garments and essence must share the same donor.</MilkCum_UpgradeActiveNanoBodysuit.description>
+	<MilkCum_UpgradeActiveNanoBodysuit.jobString>Assembling active nano bodysuit.</MilkCum_UpgradeActiveNanoBodysuit.jobString>
+
+	<MilkCum_UpgradeArmoredVacSuit.label>upgrade to armored latex vacuum suit</MilkCum_UpgradeArmoredVacSuit.label>
+	<MilkCum_UpgradeArmoredVacSuit.description>Reinforce a latex vacuum suit with powered plasteel armor plating and spacer components, preserving best quality.</MilkCum_UpgradeArmoredVacSuit.description>
+	<MilkCum_UpgradeArmoredVacSuit.jobString>Upgrading vacuum suit.</MilkCum_UpgradeArmoredVacSuit.jobString>
+
+	<MilkCum_UpgradeArmoredVacHelmet.label>upgrade to armored latex vacuum helmet</MilkCum_UpgradeArmoredVacHelmet.label>
+	<MilkCum_UpgradeArmoredVacHelmet.description>Reinforce a latex vacuum helmet with powered plasteel armor plating and spacer components, preserving best quality.</MilkCum_UpgradeArmoredVacHelmet.description>
+	<MilkCum_UpgradeArmoredVacHelmet.jobString>Upgrading vacuum helmet.</MilkCum_UpgradeArmoredVacHelmet.jobString>
+
+	<MilkCum_UpgradeActiveCyberExosuit.label>upgrade to active cyber heavy exosuit</MilkCum_UpgradeActiveCyberExosuit.label>
+	<MilkCum_UpgradeActiveCyberExosuit.description>Integrate active latex essence, an AI persona core, and heavy armor reinforcement into an armored latex vacuum suit. Inherits the essence donor stamp and preserves best quality.</MilkCum_UpgradeActiveCyberExosuit.description>
+	<MilkCum_UpgradeActiveCyberExosuit.jobString>Upgrading armored vacuum suit.</MilkCum_UpgradeActiveCyberExosuit.jobString>
+
+	<MilkCum_UpgradeActiveCyberHelmet.label>upgrade to active cyber exosuit helmet</MilkCum_UpgradeActiveCyberHelmet.label>
+	<MilkCum_UpgradeActiveCyberHelmet.description>Integrate active latex essence and heavy reinforcement into an armored latex vacuum helmet. Inherits the essence donor stamp and preserves best quality.</MilkCum_UpgradeActiveCyberHelmet.description>
+	<MilkCum_UpgradeActiveCyberHelmet.jobString>Upgrading armored vacuum helmet.</MilkCum_UpgradeActiveCyberHelmet.jobString>
+
+	<MilkCum_UpgradeActivePetExosuit.label>upgrade to active pet heavy exosuit</MilkCum_UpgradeActivePetExosuit.label>
+	<MilkCum_UpgradeActivePetExosuit.description>Build an armored fox-pattern heavy exosuit shell around an existing active latex catsuit. The base catsuit and active latex essence must share the same donor.</MilkCum_UpgradeActivePetExosuit.description>
+	<MilkCum_UpgradeActivePetExosuit.jobString>Upgrading active catsuit into heavy exosuit.</MilkCum_UpgradeActivePetExosuit.jobString>
+</LanguageData>

@@ -781,6 +781,12 @@
     <MilkCum.NanoBodyFormDesc>Cycle retracted, sealed suit, robe, and harness.</MilkCum.NanoBodyFormDesc>
     <MilkCum.NanoHoodForm>Hood: {0}</MilkCum.NanoHoodForm>
     <MilkCum.NanoHoodFormDesc>Cycle no hood, hood, cat hood, and open-mouth hood.</MilkCum.NanoHoodFormDesc>
+    <MilkCum.NanoTransparentMode>Transparent mode</MilkCum.NanoTransparentMode>
+    <MilkCum.NanoTransparentModeDesc>Switch between glossy obsidian and optical translucent appearances across all body and hood forms.</MilkCum.NanoTransparentModeDesc>
+    <MilkCum.NanoAppearanceInspect>Appearance: {0}</MilkCum.NanoAppearanceInspect>
+    <MilkCum.NanoAppearanceOpaque>obsidian</MilkCum.NanoAppearanceOpaque>
+    <MilkCum.NanoAppearanceTransparent>optical transparent</MilkCum.NanoAppearanceTransparent>
+    <MilkCum.NanoRemoteToggleTransparent>Appearance: switch to {0}</MilkCum.NanoRemoteToggleTransparent>
     <MilkCum.NanoBodyLock>Body lock</MilkCum.NanoBodyLock>
     <MilkCum.NanoHoodLock>Hood lock</MilkCum.NanoHoodLock>
     <MilkCum.NanoLockDesc>Lock or unlock this side. A matching Holokey is required.</MilkCum.NanoLockDesc>
@@ -832,10 +838,10 @@
     <MilkCum.LivingLatex.Tier.Brimming>brimming</MilkCum.LivingLatex.Tier.Brimming>
     <MilkCum.LivingLatex.Hemostasis>{0}'s {1} secreted bio-gel to staunch {2}.</MilkCum.LivingLatex.Hemostasis>
     <MilkCum.LivingLatex.HemostasisMote>Hemostasis</MilkCum.LivingLatex.HemostasisMote>
-    <MilkCum.LivingLatex.FieldRepaired>Smear-repaired {0}: used {1} living latex, restored {2} HP ({3}/{4}).</MilkCum.LivingLatex.FieldRepaired>
+    <MilkCum.LivingLatex.FieldRepaired>Smear-repaired {0}: used {1} living latex essence vial(s), restored {2} HP ({3}/{4}).</MilkCum.LivingLatex.FieldRepaired>
     <MilkCum.LivingLatex.FieldRepairGizmo>Smear repair (-{0})</MilkCum.LivingLatex.FieldRepairGizmo>
-    <MilkCum.LivingLatex.FieldRepairGizmoDesc>Consume carried matching-producer living latex to smear-repair {0} (2x fluid cost, durability only). Full repair needs {1}; available: {2}.</MilkCum.LivingLatex.FieldRepairGizmoDesc>
-    <MilkCum.LivingLatex.FieldRepairOption>Smear-repair {0} (use {1}/{2})</MilkCum.LivingLatex.FieldRepairOption>
+    <MilkCum.LivingLatex.FieldRepairGizmoDesc>Consume carried matching-producer living latex essence to smear-repair {0} (80 HP per vial). Full repair needs {1}; available: {2}.</MilkCum.LivingLatex.FieldRepairGizmoDesc>
+    <MilkCum.LivingLatex.FieldRepairOption>Smear-repair {0} (use {1}/{2} vials)</MilkCum.LivingLatex.FieldRepairOption>
     <MilkCum.LivingLatex.MixedProducerBlocked>Blocked mixed living latex crafting: ingredients must share one stamped producer and lineage. All consumed ingredients were refunded.</MilkCum.LivingLatex.MixedProducerBlocked>
     <MilkCum.LatexAssim.TipProducer>Bonded producer: {0}</MilkCum.LatexAssim.TipProducer>
     <MilkCum.LatexAssim.TipLineage>Fluid lineage: {0}</MilkCum.LatexAssim.TipLineage>
@@ -855,5 +861,15 @@
     <MilkCum.LatexAssim.RemoteNanoFormDesc>Remotely switch {0}'s nano bodysuit body and hood forms via the producer's neural brain key.</MilkCum.LatexAssim.RemoteNanoFormDesc>
     <MilkCum.LatexAssim.RemoteStandby>Remote standby</MilkCum.LatexAssim.RemoteStandby>
     <MilkCum.LatexAssim.RemoteStandbyDesc>Remotely toggle {0} into low-metabolism compliant standby hibernation via the producer's neural brain key.</MilkCum.LatexAssim.RemoteStandbyDesc>
+    <MilkCum.LatexAssim.TipLayerBreakdown>Layers: L1 Skin {0} · L2 Limbs/Organs/Extremities {1} · L3 Viscera {2} · L4 Bones/Spine {3} · L5 Brain {4}</MilkCum.LatexAssim.TipLayerBreakdown>
+    <MilkCum.LatexAssim.TipBoneExtremityCount>Bones &amp; extremities finalized: {0} / {1}</MilkCum.LatexAssim.TipBoneExtremityCount>
+    <MilkCum.LatexAssim.TipCoatedOrgans>Coated bionic/implant organs: {0}</MilkCum.LatexAssim.TipCoatedOrgans>
+    <MilkCum.LatexAssim.TipRegrowth>Tube regrowth: {0} ({1})</MilkCum.LatexAssim.TipRegrowth>
+    <MilkCum.LatexAssim.PartRegrown>{0}'s {1} has regrown inside the living latex tube and begun re-assimilating.</MilkCum.LatexAssim.PartRegrown>
+    <MilkCum.LatexAssim.EntityTitle>Living latex entity summary ({0} finalized parts consolidated)</MilkCum.LatexAssim.EntityTitle>
+    <MilkCum.LatexAssim.EntityRemoteActive>Remote neural control: Active (producer holds matching key)</MilkCum.LatexAssim.EntityRemoteActive>
+    <MilkCum.LatexAssim.EntityRemoteInactive>Remote neural control: Inactive (requires same-map producer with neural key)</MilkCum.LatexAssim.EntityRemoteInactive>
+    <MilkCum.LatexAssim.EntityLayerCounts>Finalized by layer: L1 {0} · L2 {1} · L3 {2} · L4 {3} · L5 {4}</MilkCum.LatexAssim.EntityLayerCounts>
+    <MilkCum.LatexAssim.EntityCapabilities>Permanent abilities: elastic armor &amp; bleed reduction · limb/eye/jaw/spine/brain boosts · anti-fracture/dismemberment (-25% dmg) · rapid tube healing/scars/regrowth · suit decay ×0.35</MilkCum.LatexAssim.EntityCapabilities>
 </LanguageData>
 

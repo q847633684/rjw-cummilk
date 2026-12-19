@@ -2,16 +2,16 @@
 <Defs>
 	<ThingDef ParentName="ResourceBase">
 		<defName>MilkCum_LivingLatex</defName>
-		<label>living latex</label>
-		<description>Bio-reactive liquid latex cultured from rubber latex and human body fluids. It retains a cellular lineage stamp from the fluid donor and can only stack with vials sharing both donor and lineage. Used to craft living latex garments and perform emergency field smear repairs.</description>
+		<label>living latex essence</label>
+		<description>Concentrated bio-reactive liquid latex cultured from rubber latex and human body fluids (0.85 essence per human-milk vial, 0.86 per cum/girl-cum vial). Retains the donor's identity and fluid lineage stamp, and stacks only when both match. Used for crafting living latex garments, fueling immersion tubes, and emergency smear repairs (80 HP per vial).</description>
 		<graphicData>
 			<texPath>Things/Item/Resource/MilkCum_LivingLatex</texPath>
 			<graphicClass>Graphic_StackCount</graphicClass>
 		</graphicData>
-		<stackLimit>150</stackLimit>
+		<stackLimit>30</stackLimit>
 		<statBases>
-			<MarketValue>12</MarketValue>
-			<Mass>0.08</Mass>
+			<MarketValue>28</MarketValue>
+			<Mass>0.45</Mass>
 			<MaxHitPoints>60</MaxHitPoints>
 			<Flammability>0.2</Flammability>
 		</statBases>

@@ -79,6 +79,14 @@ public class Comp_LivingLatexFluid : ThingComp
         _ => new Color32(235, 238, 245, 255),
     };
 
+    public static float EssencePerUnit(LivingLatexLineage value) => value switch
+    {
+        LivingLatexLineage.HumanMilk => 0.85f,
+        LivingLatexLineage.Cum => 0.86f,
+        LivingLatexLineage.GirlCum => 0.86f,
+        _ => 0.85f,
+    };
+
     public static string LineageLabel(LivingLatexLineage value) => value switch
     {
         LivingLatexLineage.HumanMilk => "MilkCum.LivingLatex.Lineage.HumanMilk".Translate(),
@@ -109,7 +117,7 @@ public class Comp_LivingLatexSuit : ThingComp
     const float HemostasisMinHpRatio = 0.30f;
     const int HemostasisCooldownTicks = 2500;
     const int HemostasisHpCost = 6;
-    const int HpRestoredPerFluidUnit = 8;
+    const int HpRestoredPerFluidUnit = 80;
     const float AutoMaintainHpRatio = 0.45f;
     const int AutoMaintainCooldownTicks = 2500;
 

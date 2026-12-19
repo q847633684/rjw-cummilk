@@ -160,6 +160,8 @@ public static class Patch_PawnRenderer_RealisticOverlays
             MilkCumMapVisualHelper.DrawWetStain(pawn, wetL, wetR, wetAlt);
         }
 
+        PortablePumpCupOverlayHelper.Draw(pawn, AltitudeLayer.Pawn.AltitudeFor() + 0.032f);
+
         if (MilkCumDefOf.MilkCum_BodyFluidFacade == null) return;
         var h = pawn.health?.hediffSet?.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_BodyFluidFacade);
         var comp = h?.TryGetComp<HediffComp_MilkCumBodyFluid>();

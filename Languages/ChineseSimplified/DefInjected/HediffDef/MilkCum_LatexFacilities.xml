@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<MilkCum_TubeStasis.label>浸泡休眠托管</MilkCum_TubeStasis.label>
-	<MilkCum_TubeStasis.description>正处于通电的活体乳胶浸泡舱休眠托管中，新陈代谢降至 5%，心情波动暂时冻结。</MilkCum_TubeStasis.description>
+	<MilkCum_TubeStasis.description>正处于通电的活性乳胶浸泡舱休眠托管中，新陈代谢降至 5%，心情波动暂时冻结。</MilkCum_TubeStasis.description>
 	<MilkCum_SlipperyLatexResidue.label>滑腻乳胶残留</MilkCum_SlipperyLatexResidue.label>
 	<MilkCum_SlipperyLatexResidue.description>离开浸泡舱后体表残留的滑腻活性乳胶液膜，约 2.5 小时内轻微降低移动速度。</MilkCum_SlipperyLatexResidue.description>
-	<MilkCum_LivingLatexRejection.label>活体乳胶排异</MilkCum_LivingLatexRejection.label>
-	<MilkCum_LivingLatexRejection.description>接触了与自身胶衣产主不匹配的活体乳胶，引发疼痛的细胞排异与轻微恶心。</MilkCum_LivingLatexRejection.description>
+	<MilkCum_LivingLatexRejection.label>活性乳胶排异</MilkCum_LivingLatexRejection.label>
+	<MilkCum_LivingLatexRejection.description>接触了与自身胶衣产主不匹配的活性乳胶，引发疼痛的细胞排异与轻微恶心。</MilkCum_LivingLatexRejection.description>
 </LanguageData>

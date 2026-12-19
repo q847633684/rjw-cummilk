@@ -2,8 +2,8 @@
 <Defs>
 	<RecipeDef>
 		<defName>MilkCum_SynthesizeLivingLatex_GirlCum</defName>
-		<label>synthesize living latex (girl cum)</label>
-		<description>Culture raw latex with girl cum to produce ten units of living latex stamped with the donor's identity and the girl cum lineage.</description>
+		<label>synthesize living latex essence (girl cum)</label>
+		<description>Culture raw latex with girl cum to produce one concentrated unit of living latex essence (0.86 essence) stamped with the donor's identity and the girl cum lineage.</description>
 		<jobString>Synthesizing living latex.</jobString>
 		<workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
 		<workSkill>Intellectual</workSkill>
@@ -23,7 +23,7 @@
 						<li>Latex</li>
 					</thingDefs>
 				</filter>
-				<count>10</count>
+				<count>1</count>
 			</li>
 			<li>
 				<filter>
@@ -31,7 +31,7 @@
 						<li>MilkCum_GirlCum</li>
 					</thingDefs>
 				</filter>
-				<count>15</count>
+				<count>43</count>
 			</li>
 		</ingredients>
 		<fixedIngredientFilter>
@@ -41,7 +41,7 @@
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<MilkCum_LivingLatex>10</MilkCum_LivingLatex>
+			<MilkCum_LivingLatex>1</MilkCum_LivingLatex>
 		</products>
 	</RecipeDef>
 </Defs>

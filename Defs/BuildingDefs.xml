@@ -45,6 +45,8 @@
         <defName>MilkCum_MilkingPump</defName>
         <label>milking pump</label>
         <description>A hand milking pump for humanlikes. Milk drops beside the pump and does not enter pipes.</description>
+        <drawerType>MapMeshAndRealTime</drawerType>
+        <tickerType>Normal</tickerType>
         <graphicData>
             <texPath>Things/Building/Production/MilkingPump</texPath>
             <graphicClass>Graphic_Single</graphicClass>
@@ -60,6 +62,7 @@
         </costList>
         <comps>
             <li Class="CompProperties_Styleable" />
+            <li Class="MilkCum.Milk.Comps.CompProperties_MilkingManualVisual" />
         </comps>
         <researchPrerequisites>
             <li>MilkCum_Research_BasicMilking</li>

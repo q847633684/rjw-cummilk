@@ -28,6 +28,7 @@ public static class Patch_NanoBodysuitGraphic
         string path = NanoBodysuitUtility.ResolveBodyGraphicPath(pawn, bodyType, basePath);
         Vector2 drawSize = apparel.def.graphicData?.drawSize ?? Vector2.one;
         Graphic graphic = GraphicDatabase.Get<Graphic_Multi>(path, ShaderDatabase.Cutout, drawSize, apparel.DrawColor);
+        graphic = LatexApparelVisualCache.StylizeWornGraphic(graphic, apparel);
         rec = new ApparelGraphicRecord(graphic, apparel);
         __result = graphic != null;
         return false;
@@ -58,6 +59,7 @@ public static class Patch_NanoBodysuitHoodDraw
         string path = NanoBodysuitUtility.HoodPath(comp);
         if (path.NullOrEmpty()) return;
         Graphic graphic = GraphicDatabase.Get<Graphic_Multi>(path, ShaderDatabase.Cutout, Vector2.one, Color.white);
+        graphic = LatexApparelVisualCache.StylizeWornGraphic(graphic, comp.parent as Apparel);
         graphic?.Draw(pawn.DrawPos, pawn.Rotation, pawn);
     }
 }

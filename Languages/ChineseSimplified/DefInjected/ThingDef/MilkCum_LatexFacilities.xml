@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-	<MilkCum_LivingLatexTube.label>活体乳胶浸泡舱</MilkCum_LivingLatexTube.label>
-	<MilkCum_LivingLatexTube.description>专用于注入活体乳胶的通电立式浸泡舱。最多可容纳 150 份单一产主与基底的活体乳胶。能以野外涂抹 2 倍的效率（1 份修复 16 耐久）实时维护匹配的在穿活体乳胶衣物，预留器官同化接口，并支持「常规维护」与「休眠托管 / 活体陈列」双模式。断电时自动安全弹出乘员。</MilkCum_LivingLatexTube.description>
+	<MilkCum_LivingLatexTube.label>活性乳胶浸泡舱</MilkCum_LivingLatexTube.label>
+	<MilkCum_LivingLatexTube.description>专用于注入活性乳胶原液的通电立式浸泡舱。最多可容纳 34.0 活性原液（约 40 瓶浓缩原液）；每次加液锁定单一产主与基底，排空后自动解除锁定。以野外涂抹 2 倍效率（1.0 活性原液修复 160 耐久）实时维护匹配的在穿活性乳胶衣物，驱动五层等量守恒同化与断肢/骨骼再生，赋予 2.5 天基底浸润增益，并支持「常规维护」与「休眠托管 / 活性陈列」双模式。断电时自动安全弹出乘员。</MilkCum_LivingLatexTube.description>
 	<MilkCum_FluidFeedMachine.label>通用自动流体喂食机</MilkCum_FluidFeedMachine.label>
-	<MilkCum_FluidFeedMachine.description>兼容动物奶、人乳、精液与妹汁（拒收活体乳胶）的通电自动喂食设备。以营养池精准折算并保留产主印记，通过密封软管口直接供能喂食——即便佩戴已上锁或封口的乳胶头套/面罩，也无需解锁或脱下即可完成喂食。</MilkCum_FluidFeedMachine.description>
+	<MilkCum_FluidFeedMachine.description>兼容动物奶、人乳、精液与妹汁（拒收活性乳胶）的通电自动喂食设备。以营养池精准折算并保留产主印记，通过密封软管口直接供能喂食——即便佩戴已上锁或封口的乳胶头套/面罩，也无需解锁或脱下即可完成喂食。</MilkCum_FluidFeedMachine.description>
 </LanguageData>
