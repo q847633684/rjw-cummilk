@@ -149,11 +149,24 @@ public class Comp_NanoBodysuit : ThingComp
         }
         if (!ai && hoodLocked) return false;
         if (ai && !CanAiSwitch(hoodLocked)) return false;
-        if (!ai || MouthCovered)
+        bool wasCovered = MouthCovered;
+        bool willCover = form == NanoHoodForm.Hood || form == NanoHoodForm.Cat;
+        if (!ai)
+        {
+            hoodBeforeNeed = form;
+            hoodOpenedByAi = false;
+        }
+        else if (wasCovered && !willCover)
+        {
             hoodBeforeNeed = hoodForm;
+            hoodOpenedByAi = true;
+        }
+        else if (willCover)
+        {
+            hoodOpenedByAi = false;
+        }
         hoodForm = form;
-        hoodOpenedByAi = ai && !MouthCovered;
-        if (hoodOpenedByAi)
+        if (ai && hoodOpenedByAi)
             lastMouthNeedTick = Find.TickManager?.TicksGame ?? 0;
         MarkSwitched();
         Pawn pawn = Suit?.Wearer;

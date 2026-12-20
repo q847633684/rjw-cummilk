@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_SurgeryUpgrade_TransparentCatsuit.label>在身升级：透明活性乳胶紧身衣</MilkCum_SurgeryUpgrade_TransparentCatsuit.label>
+	<MilkCum_SurgeryUpgrade_TransparentCatsuit.description>将超织物与中性胺直接织入穿着者已锁的活性乳胶紧身衣中，完整保留全息锁与脑内密钥绑定。仅限唯一脑内持钥者执刀。</MilkCum_SurgeryUpgrade_TransparentCatsuit.description>
+	<MilkCum_SurgeryUpgrade_TransparentCatsuit.jobString>正在在身升级活性乳胶紧身衣。</MilkCum_SurgeryUpgrade_TransparentCatsuit.jobString>
+
+	<MilkCum_SurgeryUpgrade_TransparentHarness.label>在身升级：透明活性乳胶束带</MilkCum_SurgeryUpgrade_TransparentHarness.label>
+	<MilkCum_SurgeryUpgrade_TransparentHarness.description>将超织物与中性胺直接织入穿着者已锁的活性乳胶束带中，完整保留全息锁与脑内密钥绑定。仅限唯一脑内持钥者执刀。</MilkCum_SurgeryUpgrade_TransparentHarness.description>
+	<MilkCum_SurgeryUpgrade_TransparentHarness.jobString>正在在身升级活性乳胶束带。</MilkCum_SurgeryUpgrade_TransparentHarness.jobString>
+
+	<MilkCum_SurgeryUpgrade_TransparentKittenMask.label>在身升级：透明活性乳胶猫耳面罩</MilkCum_SurgeryUpgrade_TransparentKittenMask.label>
+	<MilkCum_SurgeryUpgrade_TransparentKittenMask.description>将超织物与中性胺直接织入穿着者已锁的活性乳胶猫耳面罩中，完整保留全息锁与脑内密钥绑定。仅限唯一脑内持钥者执刀。</MilkCum_SurgeryUpgrade_TransparentKittenMask.description>
+	<MilkCum_SurgeryUpgrade_TransparentKittenMask.jobString>正在在身升级活性乳胶猫耳面罩。</MilkCum_SurgeryUpgrade_TransparentKittenMask.jobString>
+
+	<MilkCum_SurgeryUpgrade_ActiveNanoBodysuit.label>在身升级：活性纳米紧身衣</MilkCum_SurgeryUpgrade_ActiveNanoBodysuit.label>
+	<MilkCum_SurgeryUpgrade_ActiveNanoBodysuit.description>将同产主透明活性配件、长袍、头套、便携泵、活性原液与太空组件直接融合至穿着者已锁的透明活性紧身衣上，完整保留全息锁与脑内密钥绑定。仅限唯一脑内持钥者执刀。</MilkCum_SurgeryUpgrade_ActiveNanoBodysuit.description>
+	<MilkCum_SurgeryUpgrade_ActiveNanoBodysuit.jobString>正在在身融合活性纳米紧身衣。</MilkCum_SurgeryUpgrade_ActiveNanoBodysuit.jobString>
+
+	<MilkCum_SurgeryUpgrade_ActivePetExosuit.label>在身升级：活性宠物重型外骨骼</MilkCum_SurgeryUpgrade_ActivePetExosuit.label>
+	<MilkCum_SurgeryUpgrade_ActivePetExosuit.description>围绕穿着者已锁的活性乳胶紧身衣直接构筑狐型重型装甲外骨骼，完整保留全息锁与脑内密钥绑定。仅限唯一脑内持钥者执刀。</MilkCum_SurgeryUpgrade_ActivePetExosuit.description>
+	<MilkCum_SurgeryUpgrade_ActivePetExosuit.jobString>正在在身升级活性宠物重型外骨骼。</MilkCum_SurgeryUpgrade_ActivePetExosuit.jobString>
+</LanguageData>

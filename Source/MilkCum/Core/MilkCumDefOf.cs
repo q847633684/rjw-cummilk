@@ -72,6 +72,9 @@ public static class MilkCumDefOf
     public static JobDef MilkCum_DipMoldLatexSuit;
     public static HediffDef MilkCum_LatexBedRested;
     public static HediffDef MilkCum_LatexBedMuggy;
+    public static HediffDef MilkCum_Hediff_LatexVacuumBed;
+    public static HediffDef MilkCum_LatexStageResonance;
+    public static HediffDef MilkCum_LatexMutualAfterglow;
     public static HediffDef MilkCum_LatexRecPodSoothe;
     public static HediffDef MilkCum_LatexRecPodResonance;
     public static HediffDef MilkCum_LatexGlossCoating;

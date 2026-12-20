@@ -51,4 +51,30 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>MilkCum_LatexStageResonanceThought</defName>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>MilkCum_LatexStageResonance</hediff>
+		<stages>
+			<li>
+				<label>paired resonance surge</label>
+				<description>My bound partner's assimilation surged, sending a reassuring warmth through our link.</description>
+				<baseMoodEffect>4</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>MilkCum_LatexMutualAfterglowThought</defName>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>MilkCum_LatexMutualAfterglow</hediff>
+		<stages>
+			<li>
+				<label>mutual latex afterglow</label>
+				<description>Our synchronized active suits hummed warmly in perfect harmony.</description>
+				<baseMoodEffect>5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
 </Defs>

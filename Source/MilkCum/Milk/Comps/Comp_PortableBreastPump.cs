@@ -155,12 +155,13 @@ public class Comp_PortableBreastPump : ThingComp
         float hours = GenTicks.TickRareInterval / (float)GenDate.TicksPerHour;
         float health = Mathf.Clamp(wearer.HealthScale, 0.25f, 1f);
         float decompress = StretchDecompressMult(eq);
+        float bedVacuumMult = MilkCum.Milk.Buildings.Building_LatexBed.GetVacuumPumpRateMultiplier(wearer);
         // 深度睡眠+通电床边：一律 skim（可为 0），勿回落到全速；醒着躺床边不加速
         float want;
         if (TryBedsideSleepSkimWant(wearer, eq, hours, out float skimWant))
-            want = skimWant;
+            want = skimWant * bedVacuumMult;
         else
-            want = Mathf.Max(0f, EffectiveUnitsPerHour) * hours * health * decompress;
+            want = Mathf.Max(0f, EffectiveUnitsPerHour) * hours * health * decompress * bedVacuumMult;
 
         drainedKeys.Clear();
         drainedAmounts.Clear();
@@ -324,6 +325,12 @@ public class Comp_PortableBreastPump : ThingComp
     {
         ThingDef milkDef = wearer.MilkDef();
         if (milkDef == null) return;
+
+        float unitNutrition = milkDef.GetStatValueAbstract(StatDefOf.Nutrition);
+        if (unitNutrition > 0f && LatexDualResonanceHelper.TryDivertMutualFeeding(wearer, unitNutrition))
+            return;
+        if (unitNutrition > 0f)
+            GameComponent_LatexResonancePool.Current?.DepositFluidNutrition(wearer, unitNutrition * 0.25f);
 
         Thing thing = ThingMaker.MakeThing(milkDef);
         thing.stackCount = 1;

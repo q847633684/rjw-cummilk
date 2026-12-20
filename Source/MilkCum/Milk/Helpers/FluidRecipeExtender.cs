@@ -26,6 +26,12 @@ public static class FluidRecipeExtender
     static readonly HashSet<string> ExtendedRecipes = new();
     static readonly HashSet<ThingDef> ExtendedProducts = new();
     static bool scanned;
+    static ThingDef _cachedMilkDef;
+    static bool _milkDefResolved;
+    static ThingDef _cachedCumDef;
+    static bool _cumDefResolved;
+    static ThingDef _cachedGirlCumDef;
+    static bool _girlCumDefResolved;
 
     public static void ScanAndExtend()
     {
@@ -34,7 +40,7 @@ public static class FluidRecipeExtender
         int success = 0;
         int skipped = 0;
         int errors = 0;
-        ThingDef milk = DefDatabase<ThingDef>.GetNamedSilentFail("Milk");
+        ThingDef milk = MilkDef();
         if (milk == null)
         {
             Log.Warning("[MilkCum] Fluid recipes skipped: Milk def missing.");
@@ -424,14 +430,14 @@ public static class FluidRecipeExtender
 
     static bool IsMilkSlot(IngredientCount slot, RecipeDef recipe, ThingDef milk = null)
     {
-        milk ??= DefDatabase<ThingDef>.GetNamedSilentFail("Milk");
+        milk ??= MilkDef();
         if (slot?.filter == null || milk == null) return false;
         return slot.filter.Allows(milk);
     }
 
     static void ExtendRecipe(RecipeDef recipe)
     {
-        ThingDef milk = DefDatabase<ThingDef>.GetNamedSilentFail("Milk");
+        ThingDef milk = MilkDef();
         recipe.fixedIngredientFilter ??= new ThingFilter();
         recipe.defaultIngredientFilter ??= new ThingFilter();
         // 原料槽加上体液后不再是单一固定原料，固定过滤和默认工单都必须继续允许牛奶。
@@ -493,7 +499,7 @@ public static class FluidRecipeExtender
             if (fluid == null) continue;
             EnsureProducerComp(fluid);
         }
-        ThingDef milk = DefDatabase<ThingDef>.GetNamedSilentFail("Milk");
+        ThingDef milk = MilkDef();
         if (milk != null) EnsureProducerComp(milk);
     }
 
@@ -509,7 +515,7 @@ public static class FluidRecipeExtender
 
     static bool FillMilkSlot(IngredientCount slot, Bill bill, List<Thing> ordered, List<ThingCount> chosen, IntVec3 rootCell)
     {
-        ThingDef milk = DefDatabase<ThingDef>.GetNamedSilentFail("Milk");
+        ThingDef milk = MilkDef();
         float milkNutrition = milk?.GetStatValueAbstract(StatDefOf.Nutrition) ?? FluidRecipeMath.VanillaMilkNutrition;
         bool nutritionRecipe = bill.recipe.IngredientValueGetter is IngredientValueGetter_Nutrition;
         float requiredNutrition = FluidRecipeMath.RequiredNutrition(slot.GetBaseCount(), nutritionRecipe, milkNutrition);
@@ -544,7 +550,7 @@ public static class FluidRecipeExtender
 
     static bool FillMilkSlotNoMix(IngredientCount slot, Bill bill, List<Thing> ordered, List<ThingCount> chosen, bool nutritionRecipe, float requiredNutrition)
     {
-        ThingDef milk = DefDatabase<ThingDef>.GetNamedSilentFail("Milk");
+        ThingDef milk = MilkDef();
         if (milk != null && TryTakeSingleDef(slot, bill, ordered, chosen, milk, nutritionRecipe, requiredNutrition, MilkLocked(slot, milk))) return true;
         for (int d = 0; d < ordered.Count; d++)
         {
@@ -757,7 +763,33 @@ public static class FluidRecipeExtender
         yield return GirlCumDef();
     }
 
-    static ThingDef CumDef() =>
-        DefOfs.Cumpilation_Cum ?? DefDatabase<ThingDef>.GetNamedSilentFail("Cumpilation_Cum");
-    static ThingDef GirlCumDef() => DefDatabase<ThingDef>.GetNamedSilentFail("MilkCum_GirlCum");
+    static ThingDef MilkDef()
+    {
+        if (!_milkDefResolved)
+        {
+            _cachedMilkDef = DefDatabase<ThingDef>.GetNamedSilentFail("Milk");
+            _milkDefResolved = true;
+        }
+        return _cachedMilkDef;
+    }
+
+    static ThingDef CumDef()
+    {
+        if (!_cumDefResolved)
+        {
+            _cachedCumDef = DefOfs.Cumpilation_Cum ?? DefDatabase<ThingDef>.GetNamedSilentFail("Cumpilation_Cum");
+            _cumDefResolved = true;
+        }
+        return _cachedCumDef;
+    }
+
+    static ThingDef GirlCumDef()
+    {
+        if (!_girlCumDefResolved)
+        {
+            _cachedGirlCumDef = DefDatabase<ThingDef>.GetNamedSilentFail("MilkCum_GirlCum");
+            _girlCumDefResolved = true;
+        }
+        return _cachedGirlCumDef;
+    }
 }

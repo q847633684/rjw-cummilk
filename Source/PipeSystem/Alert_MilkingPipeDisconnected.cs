@@ -11,7 +11,33 @@ namespace MilkCum.PipeSystem;
 /// <summary>有挤奶台但未接到牛奶管网储存时提示（动物奶进管道；人奶仍落格）。</summary>
 public class Alert_MilkingPipeDisconnected : Alert
 {
+    static PipeNetDef _milkNetDef;
+    static bool _milkNetResolved;
+    static ThingDef _vanillaMilkDef;
+    static bool _vanillaMilkResolved;
+
     readonly List<Thing> culprits = new();
+    readonly List<Building_Milking> stationBuf = new();
+
+    static PipeNetDef MilkNetDef()
+    {
+        if (!_milkNetResolved)
+        {
+            _milkNetDef = DefDatabase<PipeNetDef>.GetNamedSilentFail("MilkCum_MilkNet");
+            _milkNetResolved = true;
+        }
+        return _milkNetDef;
+    }
+
+    static ThingDef VanillaMilkDef()
+    {
+        if (!_vanillaMilkResolved)
+        {
+            _vanillaMilkDef = DefDatabase<ThingDef>.GetNamedSilentFail("Milk");
+            _vanillaMilkResolved = true;
+        }
+        return _vanillaMilkDef;
+    }
 
     public Alert_MilkingPipeDisconnected()
     {
@@ -32,24 +58,24 @@ public class Alert_MilkingPipeDisconnected : Alert
     public override AlertReport GetReport()
     {
         culprits.Clear();
+        stationBuf.Clear();
         if (!BuiltInPipeSystemToggle.IsEnabled) return AlertReport.Inactive;
         Map map = Find.CurrentMap;
         if (map == null) return AlertReport.Inactive;
 
-        PipeNetDef milkNet = DefDatabase<PipeNetDef>.GetNamedSilentFail("MilkCum_MilkNet");
+        PipeNetDef milkNet = MilkNetDef();
         if (milkNet == null) return AlertReport.Inactive;
 
-        // OPT-06：先检查挤奶台数量（便宜），无台直接不活跃，避免白扫全图 Pawn。
-        bool anyMilking = false;
+        // 单次遍历收集所有己方动物挤奶站；无台直接返回，避免白扫全图 Pawn。
         foreach (Building_Milking milking in map.listerBuildings.AllBuildingsColonistOfClass<Building_Milking>())
         {
             if (milking.Spawned && milking.def == MilkCumDefOf.MilkCum_AnimalMilkingStation)
-            {
-                anyMilking = true;
-                break;
-            }
+                stationBuf.Add(milking);
         }
-        if (!anyMilking) return AlertReport.Inactive;
+        if (stationBuf.Count == 0) return AlertReport.Inactive;
+
+        ThingDef vanillaMilk = VanillaMilkDef();
+        if (vanillaMilk == null) return AlertReport.Inactive;
 
         // 仅当存在会产「动物奶管网」产物的可挤单位时才警报（排除人类/机械体；人奶本就不进 MilkCum_MilkNet）
         bool anyPipeMilkAnimal = false;
@@ -58,16 +84,15 @@ public class Alert_MilkingPipeDisconnected : Alert
             if (p.Faction != Faction.OfPlayer) continue;
             if (p.RaceProps.Humanlike || p.RaceProps.IsMechanoid) continue;
             if (!p.IsLactating() || !p.IsMilkable()) continue;
-            ThingDef milk = p.MilkDef();
-            if (milk == null || milk != DefDatabase<ThingDef>.GetNamedSilentFail("Milk")) continue;
+            if (p.MilkDef() != vanillaMilk) continue;
             anyPipeMilkAnimal = true;
             break;
         }
         if (!anyPipeMilkAnimal) return AlertReport.Inactive;
 
-        foreach (Building_Milking milking in map.listerBuildings.AllBuildingsColonistOfClass<Building_Milking>())
+        for (int i = 0; i < stationBuf.Count; i++)
         {
-            if (!milking.Spawned || milking.def != MilkCumDefOf.MilkCum_AnimalMilkingStation) continue;
+            Building_Milking milking = stationBuf[i];
             if (!milking.IsConnectedToPipeNetStorage(milkNet))
                 culprits.Add(milking);
         }

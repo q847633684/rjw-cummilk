@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<RecipeDef ParentName="SurgeryFlesh" Name="MilkCum_WornLatexUpgradeBase" Abstract="True">
+		<workerClass>MilkCum.Milk.Jobs.Recipe_UpgradeWornLockedLatex</workerClass>
+		<hideBodyPartNames>true</hideBodyPartNames>
+		<targetsBodyPart>false</targetsBodyPart>
+		<isViolation>false</isViolation>
+		<anesthetize>false</anesthetize>
+		<surgerySuccessChanceFactor>99999</surgerySuccessChanceFactor>
+		<workSkill>Medicine</workSkill>
+		<skillRequirements />
+		<recipeUsers>
+			<li>Human</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+		</recipeUsers>
+	</RecipeDef>
+
+	<RecipeDef ParentName="MilkCum_WornLatexUpgradeBase">
+		<defName>MilkCum_SurgeryUpgrade_TransparentCatsuit</defName>
+		<label>in-place upgrade: transparent active catsuit</label>
+		<description>Weave hyperweave and neutroamine directly into the wearer's locked active latex catsuit while preserving its hololock and brain-key binding. Only the unique brain keyholder may perform this procedure.</description>
+		<jobString>Upgrading worn active latex catsuit.</jobString>
+		<workAmount>4000</workAmount>
+		<ingredients>
+			<li><filter><thingDefs><li>Hyperweave</li></thingDefs></filter><count>20</count></li>
+			<li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>4</count></li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Hyperweave</li>
+				<li>Neutroamine</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<modExtensions>
+			<li Class="MilkCum.Milk.Jobs.DefModExtension_WornLatexUpgrade">
+				<sourceApparelDef>LL_LivingLatexCatsuit</sourceApparelDef>
+				<targetApparelDef>LL_TransparentLivingLatexCatsuit</targetApparelDef>
+				<requiredResearch>MilkCum_Research_TransparentLatex</requiredResearch>
+			</li>
+		</modExtensions>
+	</RecipeDef>
+
+	<RecipeDef ParentName="MilkCum_WornLatexUpgradeBase">
+		<defName>MilkCum_SurgeryUpgrade_TransparentHarness</defName>
+		<label>in-place upgrade: transparent active harness</label>
+		<description>Weave hyperweave and neutroamine directly into the wearer's locked active latex harness while preserving its hololock and brain-key binding. Only the unique brain keyholder may perform this procedure.</description>
+		<jobString>Upgrading worn active latex harness.</jobString>
+		<workAmount>2500</workAmount>
+		<ingredients>
+			<li><filter><thingDefs><li>Hyperweave</li></thingDefs></filter><count>10</count></li>
+			<li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>2</count></li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Hyperweave</li>
+				<li>Neutroamine</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<modExtensions>
+			<li Class="MilkCum.Milk.Jobs.DefModExtension_WornLatexUpgrade">
+				<sourceApparelDef>LL_LivingLatexHarness</sourceApparelDef>
+				<targetApparelDef>LL_TransparentLivingLatexHarness</targetApparelDef>
+				<requiredResearch>MilkCum_Research_TransparentLatex</requiredResearch>
+			</li>
+		</modExtensions>
+	</RecipeDef>
+
+	<RecipeDef ParentName="MilkCum_WornLatexUpgradeBase">
+		<defName>MilkCum_SurgeryUpgrade_TransparentKittenMask</defName>
+		<label>in-place upgrade: transparent active kitten mask</label>
+		<description>Weave hyperweave and neutroamine directly into the wearer's locked active latex kitten mask while preserving its hololock and brain-key binding. Only the unique brain keyholder may perform this procedure.</description>
+		<jobString>Upgrading worn active kitten mask.</jobString>
+		<workAmount>1800</workAmount>
+		<ingredients>
+			<li><filter><thingDefs><li>Hyperweave</li></thingDefs></filter><count>8</count></li>
+			<li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>2</count></li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Hyperweave</li>
+				<li>Neutroamine</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<modExtensions>
+			<li Class="MilkCum.Milk.Jobs.DefModExtension_WornLatexUpgrade">
+				<sourceApparelDef>LL_LivingLatexKittenMask</sourceApparelDef>
+				<targetApparelDef>LL_TransparentLivingLatexKittenMask</targetApparelDef>
+				<requiredResearch>MilkCum_Research_TransparentLatex</requiredResearch>
+			</li>
+		</modExtensions>
+	</RecipeDef>
+
+	<RecipeDef ParentName="MilkCum_WornLatexUpgradeBase">
+		<defName>MilkCum_SurgeryUpgrade_ActiveNanoBodysuit</defName>
+		<label>in-place upgrade: active nano bodysuit</label>
+		<description>Fuse matching transparent active latex modules, robe, hoods, portable pumps, essence, and spacer components directly onto the wearer's locked transparent active catsuit while preserving its hololock and brain-key binding. Only the unique brain keyholder may perform this procedure.</description>
+		<jobString>Upgrading worn suit into active nano bodysuit.</jobString>
+		<workAmount>16000</workAmount>
+		<ingredients>
+			<li><filter><thingDefs><li>LL_TransparentLivingLatexHarness</li></thingDefs></filter><count>1</count></li>
+			<li><filter><thingDefs><li>LL_TransparentLivingLatexKittenMask</li></thingDefs></filter><count>1</count></li>
+			<li><filter><thingDefs><li>MilkCum_NanoRobe</li></thingDefs></filter><count>1</count></li>
+			<li><filter><thingDefs><li>MilkCum_NanoHood</li></thingDefs></filter><count>1</count></li>
+			<li><filter><thingDefs><li>MilkCum_NanoGloryHoleHood</li></thingDefs></filter><count>1</count></li>
+			<li><filter><thingDefs><li>MilkCum_PortableBreastPump</li></thingDefs></filter><count>1</count></li>
+			<li><filter><thingDefs><li>MilkCum_LivingLatex</li></thingDefs></filter><count>6</count></li>
+			<li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>40</count></li>
+			<li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>30</count></li>
+			<li><filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter><count>2</count></li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>LL_TransparentLivingLatexHarness</li>
+				<li>LL_TransparentLivingLatexKittenMask</li>
+				<li>MilkCum_NanoRobe</li>
+				<li>MilkCum_NanoHood</li>
+				<li>MilkCum_NanoGloryHoleHood</li>
+				<li>MilkCum_PortableBreastPump</li>
+				<li>MilkCum_LivingLatex</li>
+				<li>Plasteel</li>
+				<li>Steel</li>
+				<li>ComponentSpacer</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<modExtensions>
+			<li Class="MilkCum.Milk.Jobs.DefModExtension_WornLatexUpgrade">
+				<sourceApparelDef>LL_TransparentLivingLatexCatsuit</sourceApparelDef>
+				<targetApparelDef>MilkCum_NanoBodysuit</targetApparelDef>
+				<requiredResearch>MilkCum_Research_NanoBodysuit</requiredResearch>
+			</li>
+		</modExtensions>
+	</RecipeDef>
+
+	<RecipeDef ParentName="MilkCum_WornLatexUpgradeBase">
+		<defName>MilkCum_SurgeryUpgrade_ActivePetExosuit</defName>
+		<label>in-place upgrade: active pet heavy exosuit</label>
+		<description>Build an armored fox-pattern heavy exosuit shell directly around the wearer's locked active latex catsuit while preserving its hololock and brain-key binding. Only the unique brain keyholder may perform this procedure.</description>
+		<jobString>Upgrading worn catsuit into heavy exosuit.</jobString>
+		<workAmount>45000</workAmount>
+		<ingredients>
+			<li><filter><thingDefs><li>MilkCum_LivingLatex</li></thingDefs></filter><count>12</count></li>
+			<li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>8</count></li>
+			<li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>120</count></li>
+			<li><filter><thingDefs><li>Uranium</li></thingDefs></filter><count>25</count></li>
+			<li><filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter><count>6</count></li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>MilkCum_LivingLatex</li>
+				<li>Neutroamine</li>
+				<li>Plasteel</li>
+				<li>Uranium</li>
+				<li>ComponentSpacer</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<modExtensions>
+			<li Class="MilkCum.Milk.Jobs.DefModExtension_WornLatexUpgrade">
+				<sourceApparelDef>LL_LivingLatexCatsuit</sourceApparelDef>
+				<targetApparelDef>RDF_PetSuit</targetApparelDef>
+				<requiredResearch>MilkCum_Research_ActiveExosuits</requiredResearch>
+			</li>
+		</modExtensions>
+	</RecipeDef>
+</Defs>

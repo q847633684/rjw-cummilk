@@ -40,6 +40,9 @@ public class HediffComp_LatexAssimilation : HediffComp
     public bool cachedHasResonanceStrong;
     public float regrowthProgress;
     public string regrowthTargetLabel;
+    public int lastMutualSexBurstTick = -99999;
+    public int cachedStageFingerprint;
+    int passiveTickAccum;
 
     public override void CompExposeData()
     {
@@ -54,18 +57,23 @@ public class HediffComp_LatexAssimilation : HediffComp
         Scribe_Values.Look(ref cachedHasResonanceStrong, "MilkCum.LatexAssim.ResonanceStrong", false);
         Scribe_Values.Look(ref regrowthProgress, "MilkCum.LatexAssim.RegrowthProgress", 0f);
         Scribe_Values.Look(ref regrowthTargetLabel, "MilkCum.LatexAssim.RegrowthTargetLabel", null);
+        Scribe_Values.Look(ref lastMutualSexBurstTick, "MilkCum.LatexAssim.LastMutualSexBurstTick", -99999);
+        Scribe_Values.Look(ref cachedStageFingerprint, "MilkCum.LatexAssim.StageFingerprint", 0);
     }
 
     public override bool CompDisallowVisible() => cachedIsFullyAssimilated;
 
-    public override void CompPostTick(ref float severityAdjustment)
+    public override void CompPostTickInterval(ref float severityAdjustment, int delta)
     {
-        base.CompPostTick(ref severityAdjustment);
+        base.CompPostTickInterval(ref severityAdjustment, delta);
         Pawn p = Pawn;
         if (p == null || p.Dead || p.Destroyed) return;
-        if (!p.IsHashIntervalTick(PassiveTickInterval)) return;
+        passiveTickAccum += delta;
+        if (passiveTickAccum < PassiveTickInterval) return;
 
-        LatexAssimilationSystem.HandlePassiveTick(p, this, PassiveDaysPerTick);
+        float dtDays = passiveTickAccum / 60000f;
+        passiveTickAccum = 0;
+        LatexAssimilationSystem.HandlePassiveTick(p, this, dtDays);
     }
 
     public override string CompTipStringExtra
@@ -517,11 +525,33 @@ public static partial class LatexAssimilationSystem
         bool hasActiveMatching = ctrl.producer != null
             && HasActiveMatchingSuit(pawn, ctrl.producer, ActiveSuitHpThreshold, out _);
 
+        LatexResonanceStatus res = LatexDualResonanceHelper.GetResonanceStatus(pawn);
+        float accelMult = 1.00f;
+        if (res.IsMutual && res.InRange)
+            accelMult = LatexDualResonanceHelper.MutualAccelMult;
+        else if (res.HasDirect && res.InRange)
+            accelMult = LatexDualResonanceHelper.DirectAccelMult;
+
+        if (MilkCumDefOf.MilkCum_LatexStageResonance != null
+            && pawn.health?.hediffSet?.HasHediff(MilkCumDefOf.MilkCum_LatexStageResonance) == true)
+            accelMult *= LatexDualResonanceHelper.StageResonanceAccelMult;
+
         if (!insideTube)
         {
-            if (hasActiveMatching)
+            if (res.IsMutual && res.SameBed)
             {
-                AdvanceActiveLayer(pawn, ctrl, PassiveSuitEssencePerDay * dtDays, consumeFluid: null);
+                float budget = LatexDualResonanceHelper.MutualBedEssencePerDay * accelMult * dtDays;
+                budget += GameComponent_LatexResonancePool.Current?.TakeHalfShare(pawn, res.Partner, 0.25f) ?? 0f;
+                AdvanceActiveLayer(pawn, ctrl, budget, consumeFluid: null);
+                if (ctrl.cachedIsFullyAssimilated)
+                    LatexCommonUtil.ApplyTimedHediff(pawn, MilkCumDefOf.MilkCum_LatexMutualAfterglow, 15000);
+            }
+            else if (hasActiveMatching)
+            {
+                float budget = PassiveSuitEssencePerDay * accelMult * dtDays;
+                if (res.IsMutual && res.InRange)
+                    budget += GameComponent_LatexResonancePool.Current?.TakeHalfShare(pawn, res.Partner, 0.10f) ?? 0f;
+                AdvanceActiveLayer(pawn, ctrl, budget, consumeFluid: null);
             }
             else
             {
@@ -532,7 +562,7 @@ public static partial class LatexAssimilationSystem
         RefreshControllerState(pawn, ctrl);
 
         // If all part hediffs were decayed away and none exist, remove the controller cleanly.
-        if (!HasAnyPartHediff(pawn) && !hasActiveMatching && !insideTube && ctrl.parent != null)
+        if (!HasAnyPartHediff(pawn) && !hasActiveMatching && !insideTube && !(res.IsMutual && res.SameBed) && ctrl.parent != null)
         {
             RemoveEntityAndResonanceBuff(pawn);
             pawn.health?.RemoveHediff(ctrl.parent);
@@ -753,6 +783,15 @@ public static partial class LatexAssimilationSystem
         SyncMarkerHediff(pawn, MilkCumDefOf.MilkCum_LatexResonanceWorkBuff, ctrl.cachedHasResonanceStrong);
         if (entityChanged)
             pawn.Drawer?.renderer?.SetAllGraphicsDirty();
+
+        int progBucket = ctrl.cachedIsFullyAssimilated ? 100
+            : ctrl.cachedOverallProgress >= 0.80f ? 80
+            : ctrl.cachedOverallProgress >= 0.50f ? 50
+            : ctrl.cachedOverallProgress >= 0.25f ? 25 : 0;
+        int fingerprint = ctrl.cachedActiveLayer * 1000 + progBucket;
+        if (ctrl.cachedStageFingerprint > 0 && fingerprint > ctrl.cachedStageFingerprint)
+            LatexDualResonanceHelper.OnPartnerStageTransition(pawn);
+        ctrl.cachedStageFingerprint = fingerprint;
     }
 
     public static bool IsResonantWithProducer(Pawn pawn, Pawn producer)

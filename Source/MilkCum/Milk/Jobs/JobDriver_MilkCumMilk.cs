@@ -224,7 +224,8 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
         lead.initAction = () =>
         {
             animalLeadTicks = 0;
-            TrySendAnimalToStation();
+            if (!TrySendAnimalToStation() && !AnimalBesideStation())
+                lead.actor.jobs.EndCurrentJob(JobCondition.Incompletable);
         };
         lead.tickAction = () =>
         {
@@ -239,9 +240,14 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
                 lead.actor.jobs.EndCurrentJob(JobCondition.Incompletable);
                 return;
             }
-            if (animalLeadTicks % 60 == 0)
-                TrySendAnimalToStation();
-            if (Target != null && !lead.actor.Position.AdjacentTo8WayOrInside(Target.Position))
+            if (animalLeadTicks % 60 == 0 && !TrySendAnimalToStation() && !AnimalBesideStation())
+            {
+                lead.actor.jobs.EndCurrentJob(JobCondition.Incompletable);
+                return;
+            }
+            if (Target != null
+                && !lead.actor.Position.AdjacentTo8WayOrInside(Target.Position)
+                && (!lead.actor.pather.Moving || lead.actor.pather.Destination.Thing != Target || animalLeadTicks % 30 == 0))
                 lead.actor.pather.StartPath(Target, PathEndMode.Touch);
         };
         lead.defaultCompleteMode = ToilCompleteMode.Never;
@@ -256,12 +262,14 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
         return MilkBuilding.OccupiedRect().ExpandedBy(1).Contains(Target.Position);
     }
 
-    void TrySendAnimalToStation()
+    bool TrySendAnimalToStation()
     {
-        if (Target?.jobs == null || MilkBuilding == null || AnimalBesideStation()) return;
-        if (!TryFindStationStandCell(out IntVec3 cell)) return;
+        if (Target?.jobs == null || MilkBuilding == null) return false;
+        if (AnimalBesideStation()) return true;
+        if (!TryFindStationStandCell(out IntVec3 cell)) return false;
         Job gotoJob = JobMaker.MakeJob(JobDefOf.Goto, cell);
         Target.jobs.StartJob(gotoJob, JobCondition.InterruptForced);
+        return true;
     }
 
     bool TryFindStationStandCell(out IntVec3 cell)

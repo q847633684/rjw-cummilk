@@ -188,7 +188,28 @@ public static class NanoBodysuitUtility
         if (IsFluidFeedMachineJob(job.def)) return;
         if (IsMouthNeedJob(job.def))
             TryOpenMouth(pawn, job.def);
-        if (!IsBodyNeedJob(job.def)) return;
+        if (IsActorBreastNeedJob(job.def))
+        {
+            TryOpenBodyForAccess(pawn, job.def, out _);
+            if (job.targetA.Thing is Pawn fedPawn && fedPawn != pawn)
+                TryOpenMouth(fedPawn, job.def);
+            return;
+        }
+        if (IsTargetBreastNeedJob(job.def))
+        {
+            Pawn breastOwner = job.targetA.Thing as Pawn;
+            if (breastOwner == null && job.def == MilkCumDefOf.MilkCum_BreastCare)
+                breastOwner = pawn;
+            if (breastOwner != null)
+                TryOpenBodyForAccess(breastOwner, job.def, out _);
+            return;
+        }
+        if (IsToiletNeedJob(job.def))
+        {
+            TryOpenBodyForAccess(pawn, job.def, out _);
+            return;
+        }
+        if (!Matches(job.def, BodyNeedJobs)) return;
         TryOpenBodyForAccess(pawn, job.def, out _);
         OpenBodyTarget(job.targetA.Thing, job.def);
         OpenBodyTarget(job.targetB.Thing, job.def);
@@ -222,14 +243,19 @@ public static class NanoBodysuitUtility
         return NanoHoodForm.Glory;
     }
 
-    static bool IsBreastNeedJob(JobDef def)
+    static bool IsActorBreastNeedJob(JobDef def)
         => def == JobDefOf.Breastfeed
-            || def == JobDefOf.Milk
-            || def == MilkCumDefOf.MilkCum_ForcedBreastfeed
+            || def == MilkCumDefOf.MilkCum_ForcedBreastfeed;
+
+    static bool IsTargetBreastNeedJob(JobDef def)
+        => def == JobDefOf.Milk
             || def == MilkCumDefOf.MilkCum_ActiveSuckle
             || def == MilkCumDefOf.MilkCum_ComfortLactatingPartner
             || def == MilkCumDefOf.MilkCum_PartnerEmptyAssist
             || def == MilkCumDefOf.MilkCum_BreastCare;
+
+    static bool IsBreastNeedJob(JobDef def)
+        => IsActorBreastNeedJob(def) || IsTargetBreastNeedJob(def);
 
     static bool IsToiletNeedJob(JobDef def)
         => Matches(def, ToiletNeedJobs);
@@ -327,7 +353,12 @@ public static class NanoBodysuitUtility
     public static bool IsBodyNeedActive(Pawn pawn)
     {
         if (pawn == null) return false;
-        if (IsBodyNeedJob(pawn.CurJobDef)) return true;
+        JobDef cur = pawn.CurJobDef;
+        if (Matches(cur, BodyNeedJobs) || IsActorBreastNeedJob(cur))
+            return true;
+        if (cur == MilkCumDefOf.MilkCum_BreastCare
+            && (pawn.CurJob?.targetA.Thing == null || pawn.CurJob.targetA.Thing == pawn))
+            return true;
         return AnyoneTargeting(pawn, body: true);
     }
 
@@ -347,7 +378,20 @@ public static class NanoBodysuitUtility
             Pawn other = spawned[i];
             Job job = other?.CurJob;
             if (job?.def == null) continue;
-            if (body ? !IsBodyNeedJob(job.def) : !IsMouthNeedJob(job.def)) continue;
+            if (body)
+            {
+                if (Matches(job.def, BodyNeedJobs))
+                {
+                    if (job.targetA.Thing == pawn || job.targetB.Thing == pawn || job.targetC.Thing == pawn)
+                        return true;
+                }
+                else if (IsTargetBreastNeedJob(job.def) && job.targetA.Thing == pawn)
+                {
+                    return true;
+                }
+                continue;
+            }
+            if (!IsMouthNeedJob(job.def)) continue;
             if (job.targetA.Thing == pawn || job.targetB.Thing == pawn || job.targetC.Thing == pawn)
                 return true;
         }

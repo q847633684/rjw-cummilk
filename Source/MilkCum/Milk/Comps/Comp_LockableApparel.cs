@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using MilkCum.Core;
+using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
 using RimWorld;
 using UnityEngine;
@@ -106,12 +107,16 @@ public class Comp_LockableApparel : ThingComp
 
     public override string CompInspectStringExtra()
     {
-        if (!isLocked) return null;
+        string resLine = (parent as Apparel)?.Wearer is Pawn wearer
+            ? LatexDualResonanceHelper.BuildInspectLine(wearer, parent as Apparel)
+            : null;
+        if (!isLocked) return resLine;
         string engraving = "MilkCum.Lock.InspectEngraving".Translate(lockName ?? "?");
         string keyText = "MilkCum.Lock.InspectKey".Translate(lockKey ?? "?");
-        if (lockProducer != null)
-            return engraving + "\n" + keyText + "\n" + "MilkCum.ItemProducer".Translate(lockProducer.LabelShort);
-        return engraving + "\n" + keyText;
+        string baseText = lockProducer != null
+            ? engraving + "\n" + keyText + "\n" + "MilkCum.ItemProducer".Translate(lockProducer.LabelShort)
+            : engraving + "\n" + keyText;
+        return resLine != null ? baseText + "\n" + resLine : baseText;
     }
 
     /// <summary>派发 1.5 秒原地读条安装全息锁任务（未生成或无任务器时回退直锁）。</summary>
@@ -207,6 +212,42 @@ public class Comp_LockableApparel : ThingComp
         Messages.Message("MilkCum.Lock.UnlockedRefund".Translate(parent.LabelCap, oldName ?? "?"),
             actor ?? parent, MessageTypeDefOf.SilentInput, false);
         return true;
+    }
+
+    /// <summary>升级继承单把全息锁（不重建/消耗唯一密钥）。</summary>
+    public void CopyLockFrom(Comp_LockableApparel source)
+    {
+        if (source == null || !source.IsLocked) return;
+        isLocked = true;
+        lockName = source.lockName;
+        lockKey = source.lockKey;
+        lockProducer = source.lockProducer;
+
+        Comp_NanoBodysuit nano = parent.TryGetComp<Comp_NanoBodysuit>();
+        if (nano != null)
+        {
+            Comp_NanoBodysuit srcNano = source.parent?.TryGetComp<Comp_NanoBodysuit>();
+            if (srcNano != null)
+            {
+                nano.SetSideLocked(true, srcNano.BodyLocked);
+                nano.SetSideLocked(false, srcNano.HoodLocked);
+            }
+            else
+            {
+                nano.SetSideLocked(true, true);
+                nano.SetSideLocked(false, true);
+            }
+        }
+    }
+
+    /// <summary>在身手术原位替换前静默清除旧件锁字段（不退锁不丢件）。</summary>
+    internal void ClearLockForReplacement()
+    {
+        isLocked = false;
+        lockName = null;
+        lockKey = null;
+        lockProducer = null;
+        RjwBondageHelper.EndTemporaryUnlock(parent as Apparel);
     }
 
     /// <summary>反软锁手术强拆：清除锁态、不退还 Hololock 并卸下衣物。</summary>

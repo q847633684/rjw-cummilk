@@ -167,11 +167,29 @@ public class Comp_LivingLatexSuit : ThingComp
         if (wearer == null || wearer.Dead || wearer.Destroyed) return;
 
         ApplyNaturalDecay(wearer);
+        TryCooperativeWarmingAndSeed(wearer);
         TryEmergencyHemostasis(wearer);
         SyncPawnLivingLatexHediffs(wearer);
         if (HpRatio >= 0.80f)
             LatexAssimilationSystem.EnsureControllerFromActiveSuit(wearer);
         TryAutoMaintainInTube(wearer);
+    }
+
+    int coopWarmTickCount;
+
+    void TryCooperativeWarmingAndSeed(Pawn wearer)
+    {
+        LatexResonanceStatus res = LatexDualResonanceHelper.GetResonanceStatus(wearer);
+        if (!res.IsMutual || !res.InRange || res.Partner == null) return;
+
+        if (res.SameBed && LatexAssimilationSystem.GetController(wearer) == null)
+            LatexAssimilationSystem.GetOrCreateController(wearer, res.Partner, lineage);
+
+        if (wearer.Drafted || res.Partner.Drafted) return;
+        coopWarmTickCount++;
+        if (coopWarmTickCount % 2 != 0) return;
+        if (parent?.def?.useHitPoints == true && parent.HitPoints < parent.MaxHitPoints)
+            parent.HitPoints = Math.Min(parent.MaxHitPoints, parent.HitPoints + 1);
     }
 
     void TryAutoMaintainInTube(Pawn wearer)

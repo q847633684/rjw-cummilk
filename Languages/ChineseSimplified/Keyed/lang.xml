@@ -882,5 +882,15 @@
     <MilkCum.ChastityCage.SizeGizmo>尺寸：{0}</MilkCum.ChastityCage.SizeGizmo>
     <MilkCum.ChastityCage.SizeGizmoDesc>在标准、小号、微号之间切换此贞操笼尺寸。上锁状态下需要配对密钥才能调节。</MilkCum.ChastityCage.SizeGizmoDesc>
     <MilkCum.ChastityCage.NeedKey>已上锁：需要配对密钥才能调节贞操笼尺寸。</MilkCum.ChastityCage.NeedKey>
+    <MilkCum.WornUpgrade.OnlyKeyholder>仅限唯一脑内持钥者（{0}）可执行此在身升级手术。</MilkCum.WornUpgrade.OnlyKeyholder>
+    <MilkCum.WornUpgrade.Completed>{0} 身上的已锁服装已原位升级为 {1}，并完整保留全息锁与密钥绑定。</MilkCum.WornUpgrade.Completed>
+    <MilkCum.DualResonance.InspectDirectActive>产主共鸣：{0}（{1} 格 · 已激活 ×1.20）</MilkCum.DualResonance.InspectDirectActive>
+    <MilkCum.DualResonance.InspectDirectOutOfRange>产主共鸣：{0}（超出 12 格 / 未同图）</MilkCum.DualResonance.InspectDirectOutOfRange>
+    <MilkCum.DualResonance.InspectMutualActive>互绑共鸣：{0}（{1} 格 · 已激活 ×1.30）</MilkCum.DualResonance.InspectMutualActive>
+    <MilkCum.DualResonance.InspectMutualBed>互绑共鸣：{0}（同床直推同化）</MilkCum.DualResonance.InspectMutualBed>
+    <MilkCum.DualResonance.InspectMutualOutOfRange>互绑共鸣：{0}（超出 12 格 / 未同图）</MilkCum.DualResonance.InspectMutualOutOfRange>
+    <MilkCum.LatexBed.VacuumToggle>真空拘束模式</MilkCum.LatexBed.VacuumToggle>
+    <MilkCum.LatexBed.VacuumToggleDesc>通电时将穿着已锁纳米紧身衣的卧床者密封于负压乳胶膜内，提升内置泵耦合效率并阻止主动离床，直到持匹配密钥释放。</MilkCum.LatexBed.VacuumToggleDesc>
+    <MilkCum.LatexBed.VacuumNeedKey>真空负压拘束中：需持有匹配密钥才能释放已锁纳米衣乘员。</MilkCum.LatexBed.VacuumNeedKey>
 </LanguageData>
 

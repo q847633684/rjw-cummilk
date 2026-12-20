@@ -16,6 +16,7 @@
 			<shaderType>CutoutComplex</shaderType>
 		</graphicData>
 		<size>(1,2)</size>
+		<drawerType>MapMeshAndRealTime</drawerType>
 		<statBases>
 			<MaxHitPoints>180</MaxHitPoints>
 			<Flammability>0.4</Flammability>
@@ -62,6 +63,9 @@
 				<unpoweredHealPerRareTick>1</unpoweredHealPerRareTick>
 				<restedDurationTicks>15000</restedDurationTicks>
 				<muggyDurationTicks>10000</muggyDurationTicks>
+				<pumpRateMultiplier>1.25</pumpRateMultiplier>
+				<dualPumpRateMultiplier>1.35</dualPumpRateMultiplier>
+				<autoCloseNanoSuitOnSleep>true</autoCloseNanoSuitOnSleep>
 			</li>
 		</modExtensions>
 	</ThingDef>
@@ -79,6 +83,7 @@
 			<shaderType>CutoutComplex</shaderType>
 		</graphicData>
 		<size>(2,2)</size>
+		<drawerType>MapMeshAndRealTime</drawerType>
 		<statBases>
 			<MaxHitPoints>260</MaxHitPoints>
 			<Flammability>0.4</Flammability>
@@ -125,6 +130,9 @@
 				<unpoweredHealPerRareTick>1</unpoweredHealPerRareTick>
 				<restedDurationTicks>15000</restedDurationTicks>
 				<muggyDurationTicks>10000</muggyDurationTicks>
+				<pumpRateMultiplier>1.25</pumpRateMultiplier>
+				<dualPumpRateMultiplier>1.35</dualPumpRateMultiplier>
+				<autoCloseNanoSuitOnSleep>true</autoCloseNanoSuitOnSleep>
 			</li>
 		</modExtensions>
 	</ThingDef>

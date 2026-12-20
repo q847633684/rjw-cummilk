@@ -17,4 +17,16 @@
 
 	<MilkCum_LatexDisplayStasis.label>展示舱低耗维生</MilkCum_LatexDisplayStasis.label>
 	<MilkCum_LatexDisplayStasis.description>在活性乳胶展示舱内维持极低代谢休眠，冻结心情并暂停活性服饰衰减。</MilkCum_LatexDisplayStasis.description>
+
+	<MilkCum_Hediff_LatexVacuumBed.label>真空乳胶床耦合</MilkCum_Hediff_LatexVacuumBed.label>
+	<MilkCum_Hediff_LatexVacuumBed.description>与活性乳胶护理床的负压乳胶膜建立耦合连接。</MilkCum_Hediff_LatexVacuumBed.description>
+	<MilkCum_Hediff_LatexVacuumBed.stages.0.label>贴合卧姿</MilkCum_Hediff_LatexVacuumBed.stages.0.label>
+	<MilkCum_Hediff_LatexVacuumBed.stages.1.label>纳米气密耦合</MilkCum_Hediff_LatexVacuumBed.stages.1.label>
+	<MilkCum_Hediff_LatexVacuumBed.stages.2.label>真空负压拘束</MilkCum_Hediff_LatexVacuumBed.stages.2.label>
+
+	<MilkCum_LatexStageResonance.label>互绑阶段共鸣</MilkCum_LatexStageResonance.label>
+	<MilkCum_LatexStageResonance.description>互绑伴侣突破了同化阶段，传导出的温热神经共鸣缓解不适并略微加速同化推进。</MilkCum_LatexStageResonance.description>
+
+	<MilkCum_LatexMutualAfterglow.label>互绑共鸣余韵</MilkCum_LatexMutualAfterglow.label>
+	<MilkCum_LatexMutualAfterglow.description>两名完全同化的互绑伴侣之间持续流转的同步温热余韵。</MilkCum_LatexMutualAfterglow.description>
 </LanguageData>

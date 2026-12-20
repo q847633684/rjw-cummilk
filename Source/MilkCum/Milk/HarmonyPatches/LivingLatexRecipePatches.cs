@@ -65,7 +65,25 @@ internal static class LivingLatexRecipeRule
             return true;
         }
 
+        if (recipeDef.workerClass == typeof(MilkCum.Milk.Jobs.Recipe_UpgradeWornLockedLatex))
+        {
+            isSuitCrafting = true;
+            return true;
+        }
+
         return false;
+    }
+
+    public static Comp_LockableApparel FindFirstLockedIngredient(List<Thing> ingredients)
+    {
+        if (ingredients == null) return null;
+        for (int i = 0; i < ingredients.Count; i++)
+        {
+            Comp_LockableApparel lockComp = ingredients[i]?.TryGetComp<Comp_LockableApparel>();
+            if (lockComp != null && lockComp.IsLocked)
+                return lockComp;
+        }
+        return null;
     }
 
     public static bool IsTrackedIngredient(Thing ing, string trackedDefName, bool isSuitCrafting)
@@ -316,6 +334,16 @@ public static class LivingLatexIngredientGroupPatch
         if (!LivingLatexRecipeRule.TryGetRule(bill.recipe, out string trackedDefName, out LivingLatexLineage fixedLineage, out bool isSuitCrafting))
             return true;
 
+        Pawn pinnedProducer = null;
+        if (bill is Bill_Medical medBill && medBill.recipe?.workerClass == typeof(MilkCum.Milk.Jobs.Recipe_UpgradeWornLockedLatex))
+        {
+            if (MilkCum.Milk.Jobs.Recipe_UpgradeWornLockedLatex.TryFindTargetApparelAndHolder(
+                    medBill.GiverPawn, medBill.recipe, out Apparel wornSource, out _, out _))
+            {
+                pinnedProducer = wornSource?.TryGetComp<CompShowProducer>()?.producer;
+            }
+        }
+
         var nonTracked = new List<Thing>();
         var groupMap = new Dictionary<GroupKey, CandidateGroup>();
 
@@ -334,6 +362,8 @@ public static class LivingLatexIngredientGroupPatch
 
                 Pawn producer = t.TryGetComp<CompShowProducer>()?.producer;
                 if (producer == null)
+                    continue;
+                if (pinnedProducer != null && producer != pinnedProducer)
                     continue;
 
                 var key = new GroupKey(producer, isSuitCrafting ? LivingLatexLineage.None : fixedLineage);
@@ -438,10 +468,10 @@ public static class LivingLatexRecipePatches
 
         if (!LivingLatexRecipeRule.TryGetRule(recipeDef, out string trackedDefName, out LivingLatexLineage fixedLineage, out bool isSuitCrafting))
         {
-            // Universal quality/color inheritance for non-active apparel upgrades (e.g. Vacuum -> Armored Vacuum).
+            // Universal quality/color/lock inheritance for non-active apparel upgrades (e.g. Vacuum -> Armored Vacuum).
             LivingLatexRecipeRule.ExtractBaseApparelMetadata(ingredients, out QualityCategory? upgQuality, out Color? upgColor, out bool upgHadApparel);
             if (upgHadApparel)
-                ApplyApparelUpgradeMetadata(products, upgQuality, upgColor, resetFullHitPoints: true);
+                ApplyApparelUpgradeMetadata(products, upgQuality, upgColor, resetFullHitPoints: true, LivingLatexRecipeRule.FindFirstLockedIngredient(ingredients));
             __result = products;
             return;
         }
@@ -459,7 +489,7 @@ public static class LivingLatexRecipePatches
         else
         {
             LivingLatexRecipeRule.ExtractBaseApparelMetadata(ingredients, out QualityCategory? baseQuality, out Color? baseColor, out bool hadApparel);
-            StampCraftedSuits(products, stamp, baseQuality, baseColor, resetFullHitPoints: hadApparel);
+            StampCraftedSuits(products, stamp, baseQuality, baseColor, resetFullHitPoints: hadApparel, LivingLatexRecipeRule.FindFirstLockedIngredient(ingredients));
         }
 
         __result = products;
@@ -469,7 +499,8 @@ public static class LivingLatexRecipePatches
         List<Thing> products,
         QualityCategory? minQuality,
         Color? preserveColor,
-        bool resetFullHitPoints)
+        bool resetFullHitPoints,
+        Comp_LockableApparel inheritedLock = null)
     {
         for (int i = 0; i < products.Count; i++)
         {
@@ -484,6 +515,12 @@ public static class LivingLatexRecipePatches
                 product.SetColor(preserveColor.Value, false);
             if (resetFullHitPoints && product.def?.useHitPoints == true)
                 product.HitPoints = product.MaxHitPoints;
+            if (inheritedLock != null)
+            {
+                Comp_LockableApparel prodLock = product.TryGetComp<Comp_LockableApparel>();
+                if (prodLock != null && !prodLock.IsLocked)
+                    prodLock.CopyLockFrom(inheritedLock);
+            }
         }
     }
 
@@ -514,7 +551,8 @@ public static class LivingLatexRecipePatches
         LivingLatexRecipeRule.StampKey stamp,
         QualityCategory? minQuality,
         Color? preserveColor,
-        bool resetFullHitPoints)
+        bool resetFullHitPoints,
+        Comp_LockableApparel inheritedLock = null)
     {
         for (int i = 0; i < products.Count; i++)
         {
@@ -546,6 +584,13 @@ public static class LivingLatexRecipePatches
 
             if (resetFullHitPoints && product.def?.useHitPoints == true)
                 product.HitPoints = product.MaxHitPoints;
+
+            if (inheritedLock != null)
+            {
+                Comp_LockableApparel prodLock = product.TryGetComp<Comp_LockableApparel>();
+                if (prodLock != null && !prodLock.IsLocked)
+                    prodLock.CopyLockFrom(inheritedLock);
+            }
         }
     }
 

@@ -57,6 +57,18 @@ public static class LatexCommonUtil
         Graphics.DrawMesh(MeshPool.plane10, matrix, mat, 0);
     }
 
+    public static void DrawLayerRotated(Texture2D tex, Vector3 pos, float y, Vector2 size, Quaternion rot, Color tint)
+    {
+        Material mat = GetTransparentMat(tex);
+        if (mat == null) return;
+        _mpb ??= new MaterialPropertyBlock();
+        _mpb.Clear();
+        _mpb.SetColor(ShaderPropertyIDs.Color, tint);
+        pos.y = y;
+        Matrix4x4 matrix = Matrix4x4.TRS(pos, rot, new Vector3(size.x, 1f, size.y));
+        Graphics.DrawMesh(MeshPool.plane10, matrix, mat, 0, null, 0, _mpb);
+    }
+
     public static void SetHediff(Pawn pawn, HediffDef def, bool active)
     {
         if (def == null || pawn?.health?.hediffSet == null) return;

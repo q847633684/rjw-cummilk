@@ -102,4 +102,79 @@
 			</li>
 		</stages>
 	</HediffDef>
+
+	<HediffDef>
+		<defName>MilkCum_Hediff_LatexVacuumBed</defName>
+		<label>latex vacuum bed coupling</label>
+		<description>Coupled to the negative-pressure membrane of an active latex nursing bed.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexVacuumBed" />
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0.01</minSeverity>
+				<label>contour fit</label>
+				<statFactors>
+					<RestFallRateFactor>0.95</RestFallRateFactor>
+				</statFactors>
+			</li>
+			<li>
+				<minSeverity>0.40</minSeverity>
+				<label>airtight nano coupling</label>
+				<statFactors>
+					<RestFallRateFactor>0.88</RestFallRateFactor>
+				</statFactors>
+			</li>
+			<li>
+				<minSeverity>0.80</minSeverity>
+				<label>vacuum restraint seal</label>
+				<capMods>
+					<li>
+						<capacity>Moving</capacity>
+						<postFactor>0.30</postFactor>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>MilkCum_LatexStageResonance</defName>
+		<label>paired assimilation resonance</label>
+		<description>A mutually bound partner crossed an assimilation threshold, sending a warming neural echo that eases tension and speeds assimilation.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>150000</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>MilkCum_LatexMutualAfterglow</defName>
+		<label>mutual latex afterglow</label>
+		<description>Lingering synchronized warmth shared by two fully assimilated, mutually bound partners.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>30000</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statFactors>
+					<RestFallRateFactor>0.90</RestFallRateFactor>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
 </Defs>

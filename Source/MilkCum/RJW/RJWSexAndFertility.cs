@@ -239,6 +239,8 @@ public static class RJWSexAndFertility
         // 床后小口吸：白名单且未锁；非完整 RJW 性行为
         TryPostSexWhitelistNibble(initiator, partner);
         TryPostSexWhitelistNibble(partner, initiator);
+        if (partner != null)
+            LatexDualResonanceHelper.OnIntimateInteraction(initiator, partner);
         if (MilkCumSettings.rjwLactatingInSexDescriptionEnabled)
         {
             TryGainLactatingSexMemory(initiator);

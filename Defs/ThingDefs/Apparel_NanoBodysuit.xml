@@ -52,6 +52,15 @@
 				<li>MilkCum_LatexApparel</li>
 			</tags>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
+			<renderNodeProperties>
+				<li Class="MilkCum.Milk.Visuals.PawnRenderNodeProperties_NanoHood">
+					<debugLabel>NanoBodysuitHood</debugLabel>
+					<parentTagDef>Head</parentTagDef>
+					<baseLayer>80</baseLayer>
+					<rotDrawMode>Fresh</rotDrawMode>
+					<pawnType>HumanlikeOnly</pawnType>
+				</li>
+			</renderNodeProperties>
 		</apparel>
 		<thingCategories>
 			<li>MilkCum_FluidCare</li>

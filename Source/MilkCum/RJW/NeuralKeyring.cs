@@ -99,6 +99,19 @@ public class HediffComp_NeuralKeyring : HediffComp
 
     public bool TryRemoveKey(string key) => TryTakeKey(key, out _);
 
+    public void UpdateKeyItemLabel(string key, string newItemLabel)
+    {
+        if (string.IsNullOrEmpty(key) || string.IsNullOrEmpty(newItemLabel)) return;
+        for (int i = 0; i < keys.Count; i++)
+        {
+            if (string.Equals(keys[i]?.key, key, StringComparison.Ordinal))
+            {
+                keys[i].itemLabel = newItemLabel;
+                return;
+            }
+        }
+    }
+
     void RemoveHediffIfEmpty()
     {
         if (keys.Count > 0) return;
@@ -174,6 +187,33 @@ public class HediffComp_NeuralKeyring : HediffComp
 public static class NeuralKeyringUtility
 {
     static Texture2D _gizmoIcon;
+    static HediffDef _keyringDef;
+    static bool _keyringDefResolved;
+    static HediffDef _rejectionDef;
+    static bool _rejectionDefResolved;
+
+    public static HediffDef KeyringDef()
+    {
+        if (!_keyringDefResolved)
+        {
+            _keyringDef = MilkCumDefOf.MilkCum_NeuralKeyring
+                ?? DefDatabase<HediffDef>.GetNamedSilentFail("MilkCum_NeuralKeyring");
+            _keyringDefResolved = true;
+        }
+        return _keyringDef;
+    }
+
+    public static HediffDef RejectionDef()
+    {
+        if (!_rejectionDefResolved)
+        {
+            _rejectionDef = MilkCumDefOf.MilkCum_NeuralKeyRejection
+                ?? DefDatabase<HediffDef>.GetNamedSilentFail("MilkCum_NeuralKeyRejection");
+            _rejectionDefResolved = true;
+        }
+        return _rejectionDef;
+    }
+
     public static Texture2D GizmoIcon =>
         _gizmoIcon ??= ContentFinder<Texture2D>.Get("Things/Pawn/Humanlike/Apparel/Bondage/holokey", reportFailure: false)
             ?? BaseContent.BadTex;
@@ -181,8 +221,7 @@ public static class NeuralKeyringUtility
     public static HediffWithComps GetKeyringHediff(Pawn pawn)
     {
         if (pawn?.health?.hediffSet == null) return null;
-        HediffDef def = MilkCumDefOf.MilkCum_NeuralKeyring
-            ?? DefDatabase<HediffDef>.GetNamedSilentFail("MilkCum_NeuralKeyring");
+        HediffDef def = KeyringDef();
         if (def == null) return null;
         return pawn.health.hediffSet.GetFirstHediffOfDef(def) as HediffWithComps;
     }
@@ -194,8 +233,7 @@ public static class NeuralKeyringUtility
     {
         HediffComp_NeuralKeyring existing = GetKeyring(pawn);
         if (existing != null) return existing;
-        HediffDef def = MilkCumDefOf.MilkCum_NeuralKeyring
-            ?? DefDatabase<HediffDef>.GetNamedSilentFail("MilkCum_NeuralKeyring");
+        HediffDef def = KeyringDef();
         if (def == null || pawn?.health?.hediffSet == null) return null;
         BodyPartRecord part = brainPart ?? pawn.health.hediffSet.GetBrain();
         if (part == null) return null;
@@ -379,8 +417,7 @@ public class Recipe_ImplantHolokeyInBrain : Recipe_Surgery
 
         if (producer != null && pawn != producer)
         {
-            HediffDef rejectionDef = MilkCumDefOf.MilkCum_NeuralKeyRejection
-                ?? DefDatabase<HediffDef>.GetNamedSilentFail("MilkCum_NeuralKeyRejection");
+            HediffDef rejectionDef = NeuralKeyringUtility.RejectionDef();
             if (rejectionDef != null && pawn.health?.hediffSet != null && !pawn.health.hediffSet.HasHediff(rejectionDef))
                 pawn.health.AddHediff(rejectionDef, brainPart);
 
@@ -424,16 +461,14 @@ public class Recipe_ReviveNeuralRejection : Recipe_Surgery
     public override bool AvailableOnNow(Thing thing, BodyPartRecord part = null)
     {
         if (thing is not Pawn pawn || pawn.health?.hediffSet == null) return false;
-        HediffDef def = MilkCumDefOf.MilkCum_NeuralKeyRejection
-            ?? DefDatabase<HediffDef>.GetNamedSilentFail("MilkCum_NeuralKeyRejection");
+        HediffDef def = NeuralKeyringUtility.RejectionDef();
         return def != null && pawn.health.hediffSet.HasHediff(def);
     }
 
     public override void ApplyOnPawn(Pawn pawn, BodyPartRecord part, Pawn billDoer, List<Thing> ingredients, Bill bill)
     {
         if (pawn?.health?.hediffSet == null) return;
-        HediffDef def = MilkCumDefOf.MilkCum_NeuralKeyRejection
-            ?? DefDatabase<HediffDef>.GetNamedSilentFail("MilkCum_NeuralKeyRejection");
+        HediffDef def = NeuralKeyringUtility.RejectionDef();
         if (def == null) return;
         Hediff rejection = pawn.health.hediffSet.GetFirstHediffOfDef(def);
         if (rejection == null) return;

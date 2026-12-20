@@ -35,35 +35,6 @@ public static class Patch_NanoBodysuitGraphic
     }
 }
 
-[HarmonyPatch]
-public static class Patch_NanoBodysuitHoodDraw
-{
-    static MethodBase _target;
-    static AccessTools.FieldRef<PawnRenderer, Pawn> _pawnField;
-
-    public static bool Prepare()
-    {
-        _target = AccessTools.Method(typeof(PawnRenderer), "RenderPawnAt");
-        if (_target == null) return false;
-        _pawnField = AccessTools.FieldRefAccess<PawnRenderer, Pawn>("pawn");
-        return true;
-    }
-
-    public static MethodBase TargetMethod() => _target;
-
-    public static void Postfix(PawnRenderer __instance)
-    {
-        Pawn pawn = _pawnField(__instance);
-        if (pawn?.Map == null || !pawn.Spawned || pawn.Dead) return;
-        Comp_NanoBodysuit comp = NanoBodysuitUtility.GetWornComp(pawn);
-        string path = NanoBodysuitUtility.HoodPath(comp);
-        if (path.NullOrEmpty()) return;
-        Graphic graphic = GraphicDatabase.Get<Graphic_Multi>(path, ShaderDatabase.Cutout, Vector2.one, Color.white);
-        graphic = LatexApparelVisualCache.StylizeWornGraphic(graphic, comp.parent as Apparel);
-        graphic?.Draw(pawn.DrawPos, pawn.Rotation, pawn);
-    }
-}
-
 [HarmonyPatch(typeof(Pawn_ApparelTracker), nameof(Pawn_ApparelTracker.IsLocked))]
 public static class Patch_NanoBodysuitIsLocked
 {
@@ -147,9 +118,11 @@ public static class Patch_NanoBodysuitStartJob
         return _pawnField != null;
     }
 
-    public static void Prefix(Pawn_JobTracker __instance, Job newJob)
+    public static void Postfix(Pawn_JobTracker __instance, Job newJob)
     {
-        if (__instance == null) return;
-        NanoBodysuitUtility.NotifyJobStarting(_pawnField(__instance), newJob);
+        if (__instance == null || newJob == null) return;
+        Pawn pawn = _pawnField(__instance);
+        if (pawn == null || pawn.CurJob != newJob) return;
+        NanoBodysuitUtility.NotifyJobStarting(pawn, newJob);
     }
 }

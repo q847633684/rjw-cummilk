@@ -882,5 +882,15 @@
     <MilkCum.ChastityCage.SizeGizmo>Size: {0}</MilkCum.ChastityCage.SizeGizmo>
     <MilkCum.ChastityCage.SizeGizmoDesc>Adjust this chastity cage between standard, small, and micro sizes. While locked, changing size requires the matching key.</MilkCum.ChastityCage.SizeGizmoDesc>
     <MilkCum.ChastityCage.NeedKey>Locked: requires the matching key to adjust cage size.</MilkCum.ChastityCage.NeedKey>
+    <MilkCum.WornUpgrade.OnlyKeyholder>Only the unique brain keyholder ({0}) can perform this in-place upgrade.</MilkCum.WornUpgrade.OnlyKeyholder>
+    <MilkCum.WornUpgrade.Completed>{0}'s locked garment was upgraded in-place into {1} with its lock intact.</MilkCum.WornUpgrade.Completed>
+    <MilkCum.DualResonance.InspectDirectActive>Donor resonance: {0} ({1} cells · active, ×1.20)</MilkCum.DualResonance.InspectDirectActive>
+    <MilkCum.DualResonance.InspectDirectOutOfRange>Donor resonance: {0} (out of 12-cell range / off-map)</MilkCum.DualResonance.InspectDirectOutOfRange>
+    <MilkCum.DualResonance.InspectMutualActive>Mutual resonance: {0} ({1} cells · active, ×1.30)</MilkCum.DualResonance.InspectMutualActive>
+    <MilkCum.DualResonance.InspectMutualBed>Mutual resonance: {0} (sharing bed · direct assimilation)</MilkCum.DualResonance.InspectMutualBed>
+    <MilkCum.DualResonance.InspectMutualOutOfRange>Mutual resonance: {0} (out of 12-cell range / off-map)</MilkCum.DualResonance.InspectMutualOutOfRange>
+    <MilkCum.LatexBed.VacuumToggle>Vacuum restraint mode</MilkCum.LatexBed.VacuumToggle>
+    <MilkCum.LatexBed.VacuumToggleDesc>When powered, seals sleepers wearing locked nano bodysuits into the latex membrane, boosting built-in pump coupling and preventing voluntary departure until released with a matching key.</MilkCum.LatexBed.VacuumToggleDesc>
+    <MilkCum.LatexBed.VacuumNeedKey>Vacuum restraint is engaged on a locked nano bodysuit: requires the matching key to release.</MilkCum.LatexBed.VacuumNeedKey>
 </LanguageData>
 
