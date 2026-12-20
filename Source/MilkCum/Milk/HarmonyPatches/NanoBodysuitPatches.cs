@@ -9,10 +9,9 @@ using Verse.AI;
 
 namespace MilkCum.Milk.HarmonyPatches;
 
-[HarmonyPatch(typeof(ApparelGraphicRecordGetter), nameof(ApparelGraphicRecordGetter.TryGetGraphicApparel))]
 public static class Patch_NanoBodysuitGraphic
 {
-    public static bool Prefix(Apparel apparel, BodyTypeDef bodyType, ref bool __result, ref ApparelGraphicRecord rec)
+    internal static bool TryHandlePrefix(Apparel apparel, BodyTypeDef bodyType, ref bool __result, ref ApparelGraphicRecord rec)
     {
         if (!NanoBodysuitUtility.IsNanoSuit(apparel)) return true;
         Comp_NanoBodysuit comp = apparel.TryGetComp<Comp_NanoBodysuit>();

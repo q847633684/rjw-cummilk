@@ -440,14 +440,3 @@ public static class GenitalStateSync
             h.Severity = target;
     }
 }
-
-/// <summary>高潮后同步四分私处状态与阴茎不应期 CD。</summary>
-[HarmonyPatch(typeof(SexUtility), nameof(SexUtility.SatisfyPersonal))]
-public static class Patch_SatisfyPersonal_SyncGenitalStates
-{
-    public static void Postfix(SexProps props)
-    {
-        if (props?.pawn == null || props.orgasms <= 0) return;
-        GenitalStateSync.OnOrgasm(props.pawn, Comp_PortableGenitalPumpBase.IsPumpOrgasmForced);
-    }
-}

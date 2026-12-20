@@ -12,7 +12,6 @@ using Verse;
 namespace MilkCum.Milk.Helpers;
 
 /// <summary>写实画面：湿衣染色、泵瓶液位、垫/内裤吸饱色、喷乳 Fleck。</summary>
-[HarmonyPatch(typeof(ApparelGraphicRecordGetter), nameof(ApparelGraphicRecordGetter.TryGetGraphicApparel))]
 public static class Patch_ApparelGraphic_RealisticVisuals
 {
     static readonly Dictionary<string, bool> WetTexExistsCache = new();
@@ -26,7 +25,7 @@ public static class Patch_ApparelGraphic_RealisticVisuals
         return exists;
     }
 
-    public static void Postfix(Apparel apparel, ref ApparelGraphicRecord rec, ref bool __result)
+    public static void ApplyPostfix(Apparel apparel, ref ApparelGraphicRecord rec, ref bool __result)
     {
         if (!__result || apparel?.Wearer == null || rec.graphic == null) return;
         Pawn wearer = apparel.Wearer;

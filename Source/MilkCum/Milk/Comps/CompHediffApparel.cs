@@ -178,25 +178,3 @@ public class CompHediffApparel : ThingComp
         Scribe_References.Look(ref lastWearer, "lastWearer", false);
     }
 }
-
-[HarmonyPatch(typeof(Pawn_ApparelTracker), nameof(Pawn_ApparelTracker.Notify_ApparelAdded))]
-static class Patch_Pawn_ApparelTracker_Notify_ApparelAdded_HediffApparel
-{
-    [HarmonyPriority(800)]
-    static void Postfix(Apparel apparel)
-    {
-        if (apparel.Wearer == null) return;
-        apparel.BroadcastCompSignal(CompHediffApparel.AddHediffsToPawnSignal);
-    }
-}
-
-[HarmonyPatch(typeof(Pawn_ApparelTracker), nameof(Pawn_ApparelTracker.Notify_ApparelRemoved))]
-static class Patch_Pawn_ApparelTracker_Notify_ApparelRemoved_HediffApparel
-{
-    [HarmonyPriority(800)]
-    static void Postfix(Apparel apparel)
-    {
-        if (apparel.Wearer != null) return;
-        apparel.BroadcastCompSignal(CompHediffApparel.RemoveHediffsFromPawnSignal);
-    }
-}

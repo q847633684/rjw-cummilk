@@ -414,6 +414,48 @@ public partial class CompMilkCumMilkable : CompMilkable
         SyncBaseFullness();
     }
 
+    void TickOverflowWalkFilth(Pawn pawn)
+    {
+        const float DripPerCellFactor = 0.14f;
+        if (pawn == null || !pawn.IsAdult() || !pawn.Spawned || pawn.Map == null) return;
+        if (!pawn.IsLactating() || pawn.pather?.Moving != true) return;
+
+        IntVec3 cell = pawn.Position;
+        if (cell == lastOverflowWalkCell) return;
+        lastOverflowWalkCell = cell;
+
+        float intensity = 0f;
+        if (OverflowAccumulator >= PoolModelConstants.OverflowFilthThreshold * 0.35f)
+        {
+            intensity = Mathf.Clamp01(OverflowAccumulator / PoolModelConstants.OverflowFilthThreshold);
+        }
+        else
+        {
+            List<BreastPoolEntry> entries = pawn.GetBreastPoolEntries();
+            if (entries == null || entries.Count == 0) return;
+            float adapt = GetAdaptationCapacityMultiplier();
+            float peakRatio = 0f;
+            for (int i = 0; i < entries.Count; i++)
+            {
+                var e = entries[i];
+                float stretch = e.Capacity * adapt * e.StretchCapFactor;
+                if (stretch <= 1e-4f) continue;
+                peakRatio = Mathf.Max(peakRatio, GetFullnessForKey(e.Key) / stretch);
+            }
+            if (peakRatio < PoolModelConstants.StretchWalkHeavyStart) return;
+            intensity = Mathf.Max(
+                Mathf.Clamp01((peakRatio - PoolModelConstants.StretchWalkHeavyStart) / (1f - PoolModelConstants.StretchWalkHeavyStart)),
+                0.35f);
+        }
+
+        float drip = PoolModelConstants.OverflowFilthThreshold * DripPerCellFactor * intensity;
+        if (OverflowAccumulator > 0.02f)
+            drip += Mathf.Min(OverflowAccumulator * 0.1f, PoolModelConstants.OverflowFilthThreshold * 0.25f);
+        if (drip <= 1e-5f) return;
+
+        DepositOverflowFilth(drip, applyWetShirt: false);
+    }
+
     /// <summary>按基础容量（maxFullness，不含撑大）刷新胃扩容缓存。</summary>
     public void RefreshLactationFoodMaxBonus()
     {
@@ -739,7 +781,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         }
         if (p.IsAdult() && p.Spawned && p.IsHashIntervalTick(15, delta))
         {
-            OverflowWalkFilthHelper.Tick(p, this);
+            TickOverflowWalkFilth(p);
             SplashCoatingWalkFilthHelper.TickGirlCum(p, this);
         }
 

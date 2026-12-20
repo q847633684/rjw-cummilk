@@ -638,26 +638,6 @@ public static class LivingLatexRecipePatches
     }
 }
 
-[HarmonyPatch(typeof(Pawn_ApparelTracker), nameof(Pawn_ApparelTracker.Notify_ApparelAdded))]
-public static class Patch_Pawn_ApparelTracker_Notify_ApparelAdded_LivingLatex
-{
-    public static void Postfix(Pawn ___pawn, Apparel apparel)
-    {
-        if (___pawn == null || apparel?.TryGetComp<Comp_LivingLatexSuit>() == null) return;
-        Comp_LivingLatexSuit.SyncPawnLivingLatexHediffs(___pawn);
-    }
-}
-
-[HarmonyPatch(typeof(Pawn_ApparelTracker), nameof(Pawn_ApparelTracker.Notify_ApparelRemoved))]
-public static class Patch_Pawn_ApparelTracker_Notify_ApparelRemoved_LivingLatex
-{
-    public static void Postfix(Pawn ___pawn, Apparel apparel)
-    {
-        if (___pawn == null || apparel?.TryGetComp<Comp_LivingLatexSuit>() == null) return;
-        Comp_LivingLatexSuit.SyncPawnLivingLatexHediffs(___pawn);
-    }
-}
-
 [HarmonyPatch(typeof(Thing), nameof(Thing.HitPoints), MethodType.Setter)]
 public static class Patch_LivingLatexSuit_HitPointsFloor
 {

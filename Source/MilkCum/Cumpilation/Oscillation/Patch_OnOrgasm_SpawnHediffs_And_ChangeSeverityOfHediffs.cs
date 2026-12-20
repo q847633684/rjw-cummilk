@@ -11,7 +11,6 @@ using Verse;
 
 namespace Cumpilation.Oscillation;
 
-[HarmonyPatch(typeof(SexUtility), nameof(SexUtility.SatisfyPersonal))] // Actual on orgasm method
 public static class Patch_OnOrgasm_SpawnHediffs_And_ChangeSeverityOfHediffs
 {
     static List<HediffDef> _spawnOnOrgasmDefs;
@@ -33,7 +32,7 @@ public static class Patch_OnOrgasm_SpawnHediffs_And_ChangeSeverityOfHediffs
         }
     }
 
-    public static void Postfix(SexProps props)
+    internal static void HandleOrgasm(SexProps props)
     {
         if (!Settings.EnableOscillationMechanics) return;
 

@@ -47,7 +47,12 @@ public class Comp_ApparelNippleVibrator : ThingComp
             }
         }
 
-        if (parent.IsHashIntervalTick(500) && lact.SuckStimulusLevel > 0.08f && pawn.Map != null)
-            NippleVibratorVisualHelper.MaybeSpawnReactionFleck(pawn);
+        if (parent.IsHashIntervalTick(500) && lact.SuckStimulusLevel > 0.08f && pawn.Map != null && Rand.Chance(0.22f))
+        {
+            Vector3 pos = pawn.DrawPos + new Vector3(Rand.Range(-0.12f, 0.12f), 0f, Rand.Range(-0.06f, 0.14f));
+            FleckMaker.ThrowAirPuffUp(pos, pawn.Map);
+            if (Rand.Chance(0.15f))
+                FleckMaker.ThrowAirPuffUp(pos + new Vector3(0.05f, 0f, 0.04f), pawn.Map);
+        }
     }
 }

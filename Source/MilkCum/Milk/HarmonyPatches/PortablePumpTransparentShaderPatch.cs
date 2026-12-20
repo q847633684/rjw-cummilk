@@ -44,11 +44,9 @@ public static class PortablePumpTransparentShaderPatch
     }
 }
 
-[HarmonyPatch(typeof(ApparelGraphicRecordGetter), nameof(ApparelGraphicRecordGetter.TryGetGraphicApparel))]
 public static class Patch_ApparelGraphicRecordGetter_PortablePumpTransparent
 {
-    [HarmonyPriority(Priority.Last)]
-    public static void Postfix(Apparel apparel, ref ApparelGraphicRecord rec, ref bool __result)
+    internal static void ApplyPostfix(Apparel apparel, ref ApparelGraphicRecord rec, ref bool __result)
     {
         if (!__result || apparel == null || rec.graphic == null)
             return;

@@ -16,7 +16,12 @@ public static class Patch_SatisfyPersonal_FillFluidGatherers
 
     public static void Postfix(SexProps props)
     {
-        if (SuppressFillFluidGatherers) return;
-        GatheringUtility.FillFluidGatherers(props);
+        if (!SuppressFillFluidGatherers)
+            GatheringUtility.FillFluidGatherers(props);
+
+        global::Cumpilation.Oscillation.Patch_OnOrgasm_SpawnHediffs_And_ChangeSeverityOfHediffs.HandleOrgasm(props);
+
+        if (props?.pawn != null && props.orgasms > 0)
+            MilkCum.Milk.Helpers.GenitalStateSync.OnOrgasm(props.pawn, MilkCum.Milk.Comps.Comp_PortableGenitalPumpBase.IsPumpOrgasmForced);
     }
 }

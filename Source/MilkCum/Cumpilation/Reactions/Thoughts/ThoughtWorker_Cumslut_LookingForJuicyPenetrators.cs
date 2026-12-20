@@ -43,7 +43,7 @@ public class ThoughtWorker_Cumslut_LookingForJuicyPenetrators : ThoughtWorker
         if (!RelationsUtility.PawnsKnowEachOther(pawn, other))
             return (ThoughtState)false;
         // If the pawn is not on Map (e.g. caravan), no mali
-        if (!MapUtility.PawnIsOnHomeMap(pawn))
+        if (pawn == null || !pawn.Spawned || pawn.Map?.IsPlayerHome != true)
             return (ThoughtState)false;
 
         List<Hediff> parts = Genital_Helper.get_AllPartsHediffList(other);

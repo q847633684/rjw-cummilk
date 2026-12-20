@@ -12,7 +12,6 @@ namespace MilkCum.RJW;
 /// 口塞按性别/头宽窄/脸型选 worn 图（移植自 rjw-ex Gag_ResolveApparelGraphics）。
 /// 无此补丁时只用通用朝向图，尖脸/宽脸可能对不齐。
 /// </summary>
-[HarmonyPatch(typeof(ApparelGraphicRecordGetter), nameof(ApparelGraphicRecordGetter.TryGetGraphicApparel))]
 public static class GagApparelGraphicPatch
 {
     static BodyPartGroupDef _teeth;
@@ -31,8 +30,7 @@ public static class GagApparelGraphicPatch
         => _teeth ??= DefDatabase<BodyPartGroupDef>.GetNamedSilentFail("Teeth");
 
     /// <summary>仅口塞（牙齿部位的 bondage_gear）走自定义路径；其余放行原版。形参勿绑未使用的 forStatue 名。</summary>
-    [HarmonyPrefix]
-    public static bool Prefix(Apparel apparel, ref bool __result, ref ApparelGraphicRecord rec)
+    public static bool TryHandlePrefix(Apparel apparel, ref bool __result, ref ApparelGraphicRecord rec)
     {
         if (Teeth == null
             || apparel is not bondage_gear

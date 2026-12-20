@@ -695,10 +695,47 @@ public partial class CompMilkCumMilkable : CompMilkable
             lactatingComp.TryTriggerMastitisFromInflammation();
         }
         HandleOverflow(overflowTotal);
-        NippleRingHelper.TryDepositAlongRingLeaks(Pawn, this, entries, adaptMult);
+        TryDepositAlongRingLeaks(Pawn, entries, adaptMult);
         TrySendFullPoolLetter();
         MilkCum.RJW.RJWBreastVisualSync.Sync(this, entries);
         BreastSideSync.Sync(this, entries);
+    }
+
+    void TryDepositAlongRingLeaks(Pawn pawn, IReadOnlyList<BreastPoolEntry> entries, float adaptMult)
+    {
+        const float FullThreshold = 0.88f;
+        if (pawn == null || entries == null || entries.Count == 0) return;
+        if (!pawn.IsAdult() || !pawn.Spawned || pawn.Map == null) return;
+        if (adaptMult <= 0f) adaptMult = GetAdaptationCapacityMultiplier();
+
+        var worn = pawn.apparel?.WornApparel;
+        if (worn == null || worn.Count == 0) return;
+
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var entry = entries[i];
+            if (entry.Capacity <= 1e-4f || string.IsNullOrEmpty(entry.Key)) continue;
+
+            float stretch = entry.Capacity * adaptMult * entry.StretchCapFactor;
+            if (stretch <= 1e-4f) continue;
+            float fill = GetFullnessForKey(entry.Key);
+            if (fill < stretch * FullThreshold) continue;
+
+            float bonus = 0f;
+            for (int w = 0; w < worn.Count; w++)
+            {
+                var ring = worn[w]?.TryGetComp<Comp_ApparelNippleRing>();
+                if (ring == null) continue;
+                if (entry.IsLeft && !ring.CoversLeft) continue;
+                if (!entry.IsLeft && !ring.CoversRight) continue;
+                bonus = Mathf.Max(bonus, ring.FullSideLeakBonus);
+            }
+
+            if (bonus <= 0f) continue;
+            float drip = PoolModelConstants.OverflowFilthThreshold * bonus;
+            if (drip <= 1e-6f) continue;
+            DepositOverflowFilth(drip, applyWetShirt: false);
+        }
     }
 
     void ClearNutritionSettleCache()

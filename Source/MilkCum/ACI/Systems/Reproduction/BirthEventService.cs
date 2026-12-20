@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using MilkCum.ACI.Core.Constants;
 using MilkCum.ACI.Core.Strings;
 using MilkCum.ACI.Core.Utilities;
@@ -187,7 +188,7 @@ public static class BirthEventService
         {
             foreach (Pawn item in allMapsCaravansAndTravellingTransporters_Alive_Colonists)
             {
-                if (PawnHelper.CanReceiveThoughts(item) && PlanetTileUtility.IsPawnOnSurfaceLayer(item))
+                if (PawnHelper.CanReceiveThoughts(item) && IsPawnOnSurfaceLayer(item))
                 {
                     _cachedColonists.Add(item);
                 }
@@ -197,6 +198,32 @@ public static class BirthEventService
         {
             LogUtility.LogException("Error updating colonist cache", ex, LogUtility.LogCategory.Caching);
             _cachedColonists.Clear();
+        }
+    }
+
+    private static readonly PropertyInfo? PlanetTileProp = typeof(Map).GetProperty("PlanetTile");
+    private static readonly PropertyInfo? LayerProp = PlanetTileProp?.PropertyType.GetProperty("Layer");
+    private static readonly PropertyInfo? LayerDefProp = LayerProp?.PropertyType.GetProperty("def");
+    private static readonly PropertyInfo? DefNameProp = LayerDefProp?.PropertyType.GetProperty("defName");
+
+    private static bool IsPawnOnSurfaceLayer(Pawn pawn)
+    {
+        if (pawn?.Map == null) return true;
+        try
+        {
+            object? planetTile = PlanetTileProp?.GetValue(pawn.Map) ?? pawn.Map.Tile;
+            if (planetTile == null) return true;
+            object obj = LayerProp?.GetValue(planetTile);
+            if (obj == null) return true;
+            object obj2 = LayerDefProp?.GetValue(obj);
+            if (obj2 == null) return true;
+            if (DefNameProp?.GetValue(obj2) is not string text) return true;
+            return string.IsNullOrEmpty(text) || text.Contains("Surface");
+        }
+        catch (Exception ex)
+        {
+            LogUtility.LogException("Checking surface layer for " + pawn.LabelShort, ex);
+            return true;
         }
     }
 
