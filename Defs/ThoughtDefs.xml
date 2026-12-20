@@ -568,6 +568,157 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
+        <defName>MilkCum_KinshipFluidAwkwardMild</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>0.75</durationDays>
+        <stackLimit>2</stackLimit>
+        <stages>
+            <li>
+                <label>mild kinship awkwardness</label>
+                <description>Drinking body milk across an awkward family boundary felt mildly uncomfortable.</description>
+                <baseMoodEffect>-2</baseMoodEffect>
+                <baseOpinionOffset>-2</baseOpinionOffset>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_KinshipFluidAwkwardStrong</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>1.5</durationDays>
+        <stackLimit>2</stackLimit>
+        <stages>
+            <li>
+                <label>crossed kinship boundary</label>
+                <description>Such intimate fluid contact across family boundaries felt deeply inappropriate.</description>
+                <baseMoodEffect>-5</baseMoodEffect>
+                <baseOpinionOffset>-6</baseOpinionOffset>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_KinshipTabooThrill</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>1</durationDays>
+        <stackLimit>2</stackLimit>
+        <stages>
+            <li>
+                <label>forbidden thrill</label>
+                <description>Crossing a family boundary gave me a secret rush of excitement.</description>
+                <baseMoodEffect>2</baseMoodEffect>
+                <baseOpinionOffset>4</baseOpinionOffset>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_KinshipBloodlineIntimacy</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>1</durationDays>
+        <stackLimit>2</stackLimit>
+        <stages>
+            <li>
+                <label>bloodline intimacy</label>
+                <description>Sharing vital fluids with favored blood kin honors our sacred lineage.</description>
+                <baseMoodEffect>4</baseMoodEffect>
+                <baseOpinionOffset>8</baseOpinionOffset>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_WetNurseNostalgia</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>1</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li>
+                <label>childhood milk memory</label>
+                <description>A familiar, comforting taste from the wet nurse who raised me.</description>
+                <baseMoodEffect>2</baseMoodEffect>
+                <baseOpinionOffset>5</baseOpinionOffset>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_FamilyTableWarmth</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>0.75</durationDays>
+        <stackLimit>2</stackLimit>
+        <stages>
+            <li>
+                <label>taste of home</label>
+                <description>Sharing milk produced within our own family feels warm and grounding.</description>
+                <baseMoodEffect>2</baseMoodEffect>
+                <baseOpinionOffset>3</baseOpinionOffset>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_StrangerAteMyFluid</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>1</durationDays>
+        <stackLimit>2</stackLimit>
+        <stages>
+            <li>
+                <label>stranger took my fluid</label>
+                <description>Someone unrelated drank my intimate body fluid without consent.</description>
+                <baseMoodEffect>-3</baseMoodEffect>
+                <baseOpinionOffset>-5</baseOpinionOffset>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_AteStrangersFluid</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>1</durationDays>
+        <stackLimit>2</stackLimit>
+        <stages>
+            <li>
+                <label>drank stranger's fluid</label>
+                <description>I consumed intimate body fluid belonging to a stranger.</description>
+                <baseMoodEffect>-3</baseMoodEffect>
+                <baseOpinionOffset>-4</baseOpinionOffset>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_AciBloodlineLatexHarmony</defName>
+        <thoughtClass>Thought_Situational</thoughtClass>
+        <workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_AciBloodlineLatexHarmony</workerClass>
+        <stages>
+            <li>
+                <label>bloodline latex harmony</label>
+                <description>Wrapped in active latex grown from my own sacred bloodline.</description>
+                <baseMoodEffect>3</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_AciBloodlineConception</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>3</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li>
+                <label>sacred bloodline continuation</label>
+                <description>Using pure blood-kin seed upholds our noble lineage.</description>
+                <baseMoodEffect>5</baseMoodEffect>
+                <baseOpinionOffset>10</baseOpinionOffset>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_AciBloodlineDiluted</defName>
+        <thoughtClass>Thought_Memory</thoughtClass>
+        <durationDays>2</durationDays>
+        <stackLimit>2</stackLimit>
+        <stages>
+            <li>
+                <label>bloodline diluted</label>
+                <description>Accepting outsider seed stains the purity our creed demands.</description>
+                <baseMoodEffect>-4</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
         <defName>MilkCum_WetNurseBond</defName>
         <thoughtClass>Thought_SituationalSocial</thoughtClass>
         <workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_WetNurseBond</workerClass>

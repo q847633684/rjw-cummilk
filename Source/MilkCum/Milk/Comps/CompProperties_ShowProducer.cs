@@ -44,23 +44,39 @@ public class CompShowProducer : ThingComp
         if (FluidRecipeExtender.IsExtendedMeal(parent)) return;
         Pawn p = producer;
         if (p == null || p.Destroyed || p == ingester) return;
-        LactationSocialHelper.NotifyMilkConsumed(ingester, p);
+
+        bool isNonMilkBodyFluid = parent?.def?.defName == "Cumpilation_Cum" || parent?.def?.defName == "MilkCum_GirlCum";
+        bool isPartner = p.IsLovePartnerOf(ingester);
+        if (isNonMilkBodyFluid)
+            MilkCum.Compat.IdeoCompat.NotifyBodyFluidIngested(ingester, p, isPartner);
+        else
+            LactationSocialHelper.NotifyMilkConsumed(ingester, p);
+
         if (!CanHaveSocialFoodThought(p) && !CanHaveSocialFoodThought(ingester)) return;
 
         // 伴侣（Lover / Fiance / Spouse）
-        if (p.IsLovePartnerOf(ingester))
+        if (isPartner)
         {
             if (CanHaveSocialFoodThought(p) && MilkCumDefOf.MilkCum_PartnerAteMyProduct != null)
                 p.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_PartnerAteMyProduct);
+            if (!isNonMilkBodyFluid)
+                LactationSocialHelper.EvaluateKinshipFluidEthics(p, ingester, LactationSocialHelper.FluidEthicsAction.BottledMilk);
             return;
         }
 
-        // 伦理尴尬（姻亲/成年直系/成年乳母）；命中则不再叠陌生人羞耻
-        if (LactationSocialHelper.TryMilkEthicsAwkward(p, ingester, isSuckle: false))
+        // 三轴亲属与文化伦理矩阵（含 ACI 血缘覆写、乳母怀念/家的味道、特质反转）；命中则不叠陌生人羞耻
+        var ethicsAction = isNonMilkBodyFluid
+            ? LactationSocialHelper.FluidEthicsAction.BodyFluid
+            : LactationSocialHelper.FluidEthicsAction.BottledMilk;
+        if (LactationSocialHelper.EvaluateKinshipFluidEthics(p, ingester, ethicsAction))
             return;
 
         // 直系血亲/子女/兄弟姐妹：不触发陌生人羞耻（名单只控能不能吃）
         if (IsCloseBloodKin(p, ingester)) return;
+
+        // 实用/放纵体液伦理下饮用非奶体液免除陌生人羞耻
+        if (isNonMilkBodyFluid && (MilkCum.Compat.IdeoCompat.IsFluidHedonistic(ingester) || MilkCum.Compat.IdeoCompat.IsFluidUtility(ingester)))
+            return;
 
         // 无关系者，或好感度 ≤0 / 敌对（有其它直接关系且好感>0 的熟人放过）
         int opinion = p.relations?.OpinionOf(ingester) ?? 0;
@@ -68,10 +84,22 @@ public class CompShowProducer : ThingComp
         bool unrelated = !HasAnyDirectRelation(p, ingester);
         if (!unrelated && opinion > 0 && !hostile) return;
 
-        if (CanHaveSocialFoodThought(p) && MilkCumDefOf.MilkCum_StrangerAteMyProduct != null)
-            p.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_StrangerAteMyProduct, ingester);
-        if (CanHaveSocialFoodThought(ingester) && MilkCumDefOf.MilkCum_AteStrangersMilk != null)
-            ingester.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_AteStrangersMilk, p);
+        if (isNonMilkBodyFluid)
+        {
+            ThoughtDef tOwner = DefDatabase<ThoughtDef>.GetNamedSilentFail("MilkCum_StrangerAteMyFluid") ?? MilkCumDefOf.MilkCum_StrangerAteMyProduct;
+            ThoughtDef tIngester = DefDatabase<ThoughtDef>.GetNamedSilentFail("MilkCum_AteStrangersFluid") ?? MilkCumDefOf.MilkCum_AteStrangersMilk;
+            if (CanHaveSocialFoodThought(p) && tOwner != null)
+                p.needs.mood.thoughts.memories.TryGainMemory(tOwner, ingester);
+            if (CanHaveSocialFoodThought(ingester) && tIngester != null)
+                ingester.needs.mood.thoughts.memories.TryGainMemory(tIngester, p);
+        }
+        else
+        {
+            if (CanHaveSocialFoodThought(p) && MilkCumDefOf.MilkCum_StrangerAteMyProduct != null)
+                p.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_StrangerAteMyProduct, ingester);
+            if (CanHaveSocialFoodThought(ingester) && MilkCumDefOf.MilkCum_AteStrangersMilk != null)
+                ingester.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_AteStrangersMilk, p);
+        }
     }
 
     static bool CanHaveSocialFoodThought(Pawn p)

@@ -189,7 +189,8 @@ public static class ChildcareHelper
                 chestDropSessionTick += interval;
                 MilkingChestDropVisualHelper.TryTickSession(pawn, chestDropSessionTick);
             }
-            if (!ChildcareUtility.SuckleFromLactatingPawn(baby, pawn, interval))
+            int effInterval = Mathf.Max(1, Mathf.RoundToInt(interval * IdeoCompat.WetNurseSpeedMultiplier(pawn)));
+            if (!ChildcareUtility.SuckleFromLactatingPawn(baby, pawn, effInterval))
                 readyForNextToil.Invoke();
         };
     }
@@ -251,7 +252,7 @@ public static class ChildcareHelper
                         baby.needs?.mood?.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_NursedBy, pawn, null);
                     if (MilkCumDefOf.MilkCum_NursedSomeone != null)
                         pawn.needs?.mood?.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_NursedSomeone, baby, null);
-                    IdeoCompat.NotifyConsensualNursing(pawn);
+                    IdeoCompat.NotifyConsensualNursing(pawn, baby);
                     TryExclusiveNursingBond(pawn, baby);
                     MilkCum.Compat.AciLactationCompat.NotifyBloodKinBreastfeed(pawn, baby);
                 }

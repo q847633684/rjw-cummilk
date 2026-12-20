@@ -151,7 +151,7 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
             if (now / 120 != gatherSpeedTick)
             {
                 gatherSpeedTick = now / 120;
-                gatherSpeedCache = actor.GetStatValue(StatDefOf.AnimalGatherSpeed);
+                gatherSpeedCache = actor.GetStatValue(StatDefOf.AnimalGatherSpeed) * MilkCum.Compat.IdeoCompat.MilkerSpeedMultiplier(actor);
             }
             gatherProgress += gatherSpeedCache + (MilkBuilding?.SpeedOffset() ?? 0f);
             if (MilkBuilding != null && (MilkBuilding.def == MilkCumDefOf.MilkCum_MilkingElectric

@@ -18,6 +18,16 @@
 	</PreceptDef>
 
 	<PreceptDef>
+		<defName>MilkCum_MilkDiet_Neutral</defName>
+		<label>human milk meals neutral</label>
+		<description>Human milk products are treated as ordinary food with no special praise or stigma.</description>
+		<issue>MilkCum_MilkDiet</issue>
+		<preceptClass>Precept</preceptClass>
+		<displayOrderInIssue>5</displayOrderInIssue>
+		<impact>Low</impact>
+	</PreceptDef>
+
+	<PreceptDef>
 		<defName>MilkCum_MilkDiet_Forbidden</defName>
 		<label>human milk meals forbidden</label>
 		<description>Consuming human milk products is taboo. Believers feel guilt after eating them.</description>
@@ -209,12 +219,135 @@
 		<patternGroupTag>MilkCum_MilkingCeremony</patternGroupTag>
 	</RitualPatternDef>
 
-	<!-- 把仪式挂到挤奶伦理 Issue，便于在 Ideo 里选到 -->
+	<!-- 体液与采集伦理：覆盖精液、妹汁、强榨泵与灌注 -->
+	<IssueDef>
+		<defName>MilkCum_FluidEthics</defName>
+		<label>body fluid ethics</label>
+		<iconPath>Things/Item/GatheredCum</iconPath>
+	</IssueDef>
+
+	<PreceptDef>
+		<defName>MilkCum_FluidEthics_Sacred</defName>
+		<label>sacred intimacy</label>
+		<description>Body fluids are intimate gifts reserved for partners. Forced pumping violates dignity; sharing with a partner is blessed.</description>
+		<issue>MilkCum_FluidEthics</issue>
+		<preceptClass>Precept</preceptClass>
+		<displayOrderInIssue>0</displayOrderInIssue>
+		<impact>Medium</impact>
+	</PreceptDef>
+
+	<PreceptDef>
+		<defName>MilkCum_FluidEthics_Utility</defName>
+		<label>utilitarian collection</label>
+		<description>Body fluids are practical biological resources. Pumping and sharing carry no social stigma.</description>
+		<issue>MilkCum_FluidEthics</issue>
+		<preceptClass>Precept</preceptClass>
+		<displayOrderInIssue>10</displayOrderInIssue>
+		<impact>Low</impact>
+	</PreceptDef>
+
+	<PreceptDef>
+		<defName>MilkCum_FluidEthics_Hedonistic</defName>
+		<label>hedonistic indulgence</label>
+		<description>Consuming body fluids, forced pumping, and infusions are celebrated pleasures that suppress shame.</description>
+		<issue>MilkCum_FluidEthics</issue>
+		<preceptClass>Precept</preceptClass>
+		<displayOrderInIssue>20</displayOrderInIssue>
+		<impact>Medium</impact>
+	</PreceptDef>
+
+	<PreceptDef>
+		<defName>MilkCum_FluidEthics_Taboo</defName>
+		<label>fluid taboo</label>
+		<description>Consuming sexual fluids or running active genital pumps is shameful and impure.</description>
+		<issue>MilkCum_FluidEthics</issue>
+		<preceptClass>Precept</preceptClass>
+		<displayOrderInIssue>30</displayOrderInIssue>
+		<impact>Medium</impact>
+	</PreceptDef>
+
+	<ThoughtDef>
+		<defName>MilkCum_Ideo_FluidSacredViolation</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>1</durationDays>
+		<stackLimit>3</stackLimit>
+		<stages>
+			<li>
+				<label>forced extraction (sacred)</label>
+				<description>Forced fluid extraction violates our belief in intimate dignity.</description>
+				<baseMoodEffect>-4</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>MilkCum_Ideo_FluidSacredBlessed</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>0.5</durationDays>
+		<stackLimit>2</stackLimit>
+		<stages>
+			<li>
+				<label>blessed fluid bond</label>
+				<description>Sharing fluids with a partner feels deeply sacred.</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>MilkCum_Ideo_FluidHedonisticThrill</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>0.5</durationDays>
+		<stackLimit>3</stackLimit>
+		<stages>
+			<li>
+				<label>hedonistic thrill</label>
+				<description>Indulging in body fluids and stimulation delights our creed.</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>MilkCum_Ideo_FluidTabooDisgust</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>1</durationDays>
+		<stackLimit>2</stackLimit>
+		<stages>
+			<li>
+				<label>impure fluid taboo</label>
+				<description>This violates our taboo against sexual fluids.</description>
+				<baseMoodEffect>-5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>MilkCum_Ideo_WetNurseSoothed</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>0.5</durationDays>
+		<stackLimit>2</stackLimit>
+		<stages>
+			<li>
+				<label>soothed by wet nurse</label>
+				<description>Being nursed by our dedicated wet nurse feels comforting and safe.</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 把仪式挂到独立仪式 Issue，避免和挤奶伦理单选槽冲突 -->
+	<IssueDef>
+		<defName>MilkCum_MilkingRituals</defName>
+		<label>milking rituals</label>
+		<iconPath>UI/Icons/Rituals/RitualFestival</iconPath>
+	</IssueDef>
+
 	<PreceptDef>
 		<defName>MilkCum_Milking_CommunalRite</defName>
 		<label>communal milking rites</label>
 		<description>The flock holds communal milking / nursing ceremonies for bonding and letdown.</description>
-		<issue>MilkCum_MilkingEthics</issue>
+		<issue>MilkCum_MilkingRituals</issue>
 		<preceptClass>Precept</preceptClass>
 		<displayOrderInIssue>5</displayOrderInIssue>
 		<impact>Low</impact>

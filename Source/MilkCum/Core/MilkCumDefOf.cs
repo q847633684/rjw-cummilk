@@ -136,6 +136,7 @@ public static class MilkCumDefOf
     public static JobDef MilkCum_WaitCoopUnbind;
     [MayRequire("rim.job.world")]
     public static JobDef MilkCum_InstallHololock;
+    public static JobDef MilkCum_KeyholderAdjustGear;
     public static WorkGiverDef MilkCum_MilkEntity;
     public static PawnTableDef Milk_PawnTable;
     public static PawnColumnDef Milk_MilkType;
@@ -166,6 +167,9 @@ public static class MilkCumDefOf
     public static ThingDef MilkCum_NursingPad;
     public static ThingDef MilkCum_AbsorbentUnderwear;
     public static ThingDef MilkCum_DonorInseminationSyringe;
+    public static ThingDef MilkCum_FrozenSemenStraw;
+    public static ThingDef MilkCum_SemenInjectionSyringe;
+    public static ThingDef MilkCum_CryoSemenBank;
     /// <summary>健康页左乳状态（非 SexPart）。</summary>
     public static HediffDef MilkCum_BreastSideLeft;
     /// <summary>健康页右乳状态（非 SexPart）。</summary>

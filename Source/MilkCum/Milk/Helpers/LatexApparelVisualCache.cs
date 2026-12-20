@@ -105,16 +105,22 @@ public static class LatexApparelVisualCache
     static readonly Dictionary<TexCacheKey, Texture2D> TextureCache = new();
     static readonly Dictionary<GraphicCacheKey, Graphic_LatexStylizedMulti> GraphicCache = new();
 
-    public static LatexVisualMode GetVisualMode(Apparel apparel)
+    public static LatexVisualMode GetVisualMode(Apparel apparel, bool isHood = false)
     {
         if (apparel == null) return LatexVisualMode.None;
 
         Comp_NanoBodysuit nano = apparel.TryGetComp<Comp_NanoBodysuit>();
         if (nano != null)
         {
-            return nano.TransparentMode
-                ? LatexVisualMode.ActiveTransparent
-                : LatexVisualMode.ActiveOpaque;
+            NanoVisualStyle style = isHood ? nano.HoodStyle : nano.BodyStyle;
+            return style switch
+            {
+                NanoVisualStyle.Base => LatexVisualMode.None,
+                NanoVisualStyle.Obsidian => LatexVisualMode.ActiveOpaque,
+                NanoVisualStyle.Transparent => LatexVisualMode.ActiveTransparent,
+                NanoVisualStyle.Invisible => LatexVisualMode.None,
+                _ => LatexVisualMode.ActiveOpaque,
+            };
         }
 
         return apparel.TryGetComp<Comp_LivingLatexSuit>()?.SuitProps?.visualMode ?? LatexVisualMode.None;
@@ -128,11 +134,11 @@ public static class LatexApparelVisualCache
         _ => new Color(1.00f, 1.00f, 1.00f, 1f),
     };
 
-    public static Graphic StylizeWornGraphic(Graphic graphic, Apparel apparel)
+    public static Graphic StylizeWornGraphic(Graphic graphic, Apparel apparel, bool isHood = false)
     {
         if (graphic == null || apparel == null) return graphic;
 
-        LatexVisualMode mode = GetVisualMode(apparel);
+        LatexVisualMode mode = GetVisualMode(apparel, isHood);
         if (mode == LatexVisualMode.None) return graphic;
 
         LivingLatexLineage lineage = apparel.TryGetComp<Comp_LivingLatexSuit>()?.lineage ?? LivingLatexLineage.None;

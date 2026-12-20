@@ -71,14 +71,79 @@ public static class IdeoCompat
         }
     }
 
-    /// <summary>允许名单内吸奶/哺乳完成：神圣祝福；泌乳喂食方若为乳母角色得 duty（非工业挤奶）。</summary>
-    public static void NotifyConsensualNursing(Pawn producer)
+    public static bool IsFluidSacred(Pawn p) => ModsConfig.IdeologyActive && HasPrecept(p, "MilkCum_FluidEthics_Sacred");
+    public static bool IsFluidUtility(Pawn p) => ModsConfig.IdeologyActive && (HasPrecept(p, "MilkCum_FluidEthics_Utility") || HasPrecept(p, "MilkCum_Milking_RanchUtility"));
+    public static bool IsFluidHedonistic(Pawn p) => ModsConfig.IdeologyActive && HasPrecept(p, "MilkCum_FluidEthics_Hedonistic");
+    public static bool IsFluidTaboo(Pawn p) => ModsConfig.IdeologyActive && HasPrecept(p, "MilkCum_FluidEthics_Taboo");
+
+    public static float MilkerSpeedMultiplier(Pawn doer)
+        => ModsConfig.IdeologyActive && HasIdeoRole(doer, "MilkCum_IdeoRole_Milker") ? 1.25f : 1f;
+
+    public static float MilkerInflammationMultiplier(Pawn doer)
+        => ModsConfig.IdeologyActive && HasIdeoRole(doer, "MilkCum_IdeoRole_Milker") ? 0.65f : 1f;
+
+    public static float WetNurseSpeedMultiplier(Pawn feeder)
+        => ModsConfig.IdeologyActive && HasIdeoRole(feeder, "MilkCum_IdeoRole_WetNurse") ? 1.25f : 1f;
+
+    /// <summary>饮用精液/妹汁的 Ideology 体液伦理反馈。</summary>
+    public static void NotifyBodyFluidIngested(Pawn ingester, Pawn producer, bool isPartner)
+    {
+        if (!ModsConfig.IdeologyActive || ingester == null) return;
+        if (IsFluidHedonistic(ingester))
+            TryMemory(ingester, "MilkCum_Ideo_FluidHedonisticThrill");
+        else if (IsFluidTaboo(ingester))
+            TryMemory(ingester, "MilkCum_Ideo_FluidTabooDisgust");
+        else if (IsFluidSacred(ingester) && isPartner)
+            TryMemory(ingester, "MilkCum_Ideo_FluidSacredBlessed");
+        if (producer != null && producer != ingester && isPartner && IsFluidSacred(producer))
+            TryMemory(producer, "MilkCum_Ideo_FluidSacredBlessed");
+    }
+
+    /// <summary>便携生殖器泵触发真实高潮的 Ideology 体液伦理反馈。</summary>
+    public static void NotifyGenitalPumpOrgasm(Pawn wearer, bool forcedActive)
+    {
+        if (!ModsConfig.IdeologyActive || wearer == null) return;
+        if (forcedActive)
+        {
+            if (IsFluidHedonistic(wearer))
+                TryMemory(wearer, "MilkCum_Ideo_FluidHedonisticThrill");
+            else if (IsFluidSacred(wearer))
+                TryMemory(wearer, "MilkCum_Ideo_FluidSacredViolation");
+            else if (IsFluidTaboo(wearer))
+                TryMemory(wearer, "MilkCum_Ideo_FluidTabooDisgust");
+        }
+        else if (IsFluidTaboo(wearer))
+        {
+            TryMemory(wearer, "MilkCum_Ideo_FluidTabooDisgust");
+        }
+    }
+
+    /// <summary>精液灌注注射的 Ideology 体液伦理反馈。</summary>
+    public static void NotifySemenInfusion(Pawn recipient, Pawn donor)
+    {
+        if (!ModsConfig.IdeologyActive || recipient == null) return;
+        bool isPartner = donor != null && LovePartnerRelationUtility.LovePartnerRelationExists(recipient, donor);
+        if (IsFluidHedonistic(recipient))
+            TryMemory(recipient, "MilkCum_Ideo_FluidHedonisticThrill");
+        else if (IsFluidTaboo(recipient))
+            TryMemory(recipient, "MilkCum_Ideo_FluidTabooDisgust");
+        else if (isPartner && IsFluidSacred(recipient))
+            TryMemory(recipient, "MilkCum_Ideo_FluidSacredBlessed");
+    }
+
+    /// <summary>允许名单内吸奶/哺乳完成：神圣祝福；乳母角色履职并安抚被哺乳者。</summary>
+    public static void NotifyConsensualNursing(Pawn producer, Pawn recipient = null)
     {
         if (!ModsConfig.IdeologyActive || producer == null) return;
         if (HasPrecept(producer, "MilkCum_Milking_Sacred"))
             TryMemory(producer, "MilkCum_Ideo_ConsensualNursingBlessed");
-        if (HasIdeoRole(producer, "MilkCum_IdeoRole_WetNurse") && MilkCumDefOf.MilkCum_Ideo_WetNurseDuty != null)
-            TryMemory(producer, MilkCumDefOf.MilkCum_Ideo_WetNurseDuty);
+        if (HasIdeoRole(producer, "MilkCum_IdeoRole_WetNurse"))
+        {
+            if (MilkCumDefOf.MilkCum_Ideo_WetNurseDuty != null)
+                TryMemory(producer, MilkCumDefOf.MilkCum_Ideo_WetNurseDuty);
+            if (recipient != null && recipient != producer)
+                TryMemory(recipient, "MilkCum_Ideo_WetNurseSoothed");
+        }
     }
 
     /// <summary>食用普通人奶制品：人奶饮膳戒律（不含异形奶）。</summary>

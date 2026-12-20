@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<JobDef>
+		<defName>MilkCum_KeyholderAdjustGear</defName>
+		<driverClass>MilkCum.Milk.Jobs.JobDriver_KeyholderAdjustGear</driverClass>
+		<reportString>adjusting TargetA's gear.</reportString>
+		<casualInterruptible>true</casualInterruptible>
+	</JobDef>
+</Defs>

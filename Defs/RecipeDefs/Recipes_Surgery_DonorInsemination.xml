@@ -43,4 +43,48 @@
 			</thingDefs>
 		</fixedIngredientFilter>
 	</RecipeDef>
+
+	<RecipeDef>
+		<defName>MilkCum_SemenInjectionSurgery</defName>
+		<label>semen infusion</label>
+		<description>Medically infuse a high-volume semen syringe into an adult. Fills the vaginal cavity, records the donor source, and attempts conception with lower infection risk.</description>
+		<workerClass>MilkCum.Milk.Jobs.Recipe_SemenInjection</workerClass>
+		<jobString>Performing semen infusion.</jobString>
+		<soundWorking>Recipe_Surgery</soundWorking>
+		<workSpeedStat>MedicalOperationSpeed</workSpeedStat>
+		<workAmount>900</workAmount>
+		<hideBodyPartNames>true</hideBodyPartNames>
+		<targetsBodyPart>false</targetsBodyPart>
+		<isViolation>false</isViolation>
+		<anesthetize>true</anesthetize>
+		<uiIconThing>MilkCum_SemenInjectionSyringe</uiIconThing>
+		<descriptionHyperlinks>
+			<ThingDef>MilkCum_SemenInjectionSyringe</ThingDef>
+		</descriptionHyperlinks>
+		<recipeUsers>
+			<li>Human</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+		</recipeUsers>
+		<workSkill>Medicine</workSkill>
+		<workSkillLearnFactor>1.5</workSkillLearnFactor>
+		<skillRequirements>
+			<Medicine>4</Medicine>
+		</skillRequirements>
+		<researchPrerequisite>MilkCum_Research_ReproductiveMedicine</researchPrerequisite>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>MilkCum_SemenInjectionSyringe</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>MilkCum_SemenInjectionSyringe</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+	</RecipeDef>
 </Defs>

@@ -134,7 +134,87 @@ public static class AciLactationCompat
             father.needs?.mood?.thoughts?.memories?.TryGainMemory(t, mother);
     }
 
-    static bool AreBloodKin(Pawn a, Pawn b)
+    static bool HasMeme(Pawn p, string memeDefName)
+    {
+        if (p?.Ideo?.memes == null) return false;
+        var memes = p.Ideo.memes;
+        for (int i = 0; i < memes.Count; i++)
+        {
+            if (memes[i]?.defName == memeDefName)
+                return true;
+        }
+        return false;
+    }
+
+    static bool HasPreceptName(Pawn p, string preceptDefName)
+    {
+        if (p?.Ideo?.PreceptsListForReading == null) return false;
+        var precepts = p.Ideo.PreceptsListForReading;
+        for (int i = 0; i < precepts.Count; i++)
+        {
+            if (precepts[i]?.def?.defName == preceptDefName)
+                return true;
+        }
+        return false;
+    }
+
+    static bool HasTraitName(Pawn p, string traitDefName)
+    {
+        TraitDef t = DefDatabase<TraitDef>.GetNamedSilentFail(traitDefName);
+        return t != null && p?.story?.traits?.HasTrait(t) == true;
+    }
+
+    public static bool HasBloodlinePurityMeme(Pawn p)
+        => HasMeme(p, "ACI_IncestuousMeme") || HasPreceptName(p, "Incestuos_IncestOnly");
+
+    public static bool HasIncestuousIdeologyOrTrait(Pawn p)
+    {
+        if (p == null) return false;
+        return HasMeme(p, "ACI_IncestuousMeme")
+            || HasTraitName(p, "ACI_Incestuous")
+            || HasPreceptName(p, "Incestuos_Free")
+            || HasPreceptName(p, "Incestuos_IncestOnly")
+            || HasPreceptName(p, "ACI_Kin_Seeking_Favored");
+    }
+
+    /// <summary>ACI 血缘立场是否认可两人的血亲亲密/体液共享。</summary>
+    public static bool IsKinshipApprovedByAci(Pawn a, Pawn b)
+    {
+        if (a == null || b == null || !AreBloodKin(a, b)) return false;
+        if (!HasIncestuousIdeologyOrTrait(a) && !HasIncestuousIdeologyOrTrait(b)) return false;
+        try
+        {
+            return MilkCum.ACI.Systems.Relationships.KinshipPreferenceValidator.IsRelationshipAllowedByKinshipPreference(a, b);
+        }
+        catch
+        {
+            return true;
+        }
+    }
+
+    /// <summary>点子 A：血缘至上文化下冻精/授精/灌注的纯度反馈。</summary>
+    public static void NotifyBloodlineInsemination(Pawn recipient, Pawn donor)
+    {
+        if (recipient == null || donor == null) return;
+        bool purityMeme = HasBloodlinePurityMeme(recipient) || HasKinSeekingFavored(recipient);
+        if (!purityMeme) return;
+        bool isKin = AreBloodKin(recipient, donor);
+        if (isKin)
+        {
+            ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail("MilkCum_AciBloodlineConception");
+            if (t != null)
+                recipient.needs?.mood?.thoughts?.memories?.TryGainMemory(t, donor);
+            NotifyKinSeekingConception(recipient, donor);
+        }
+        else if (HasBloodlinePurityMeme(recipient))
+        {
+            ThoughtDef d = DefDatabase<ThoughtDef>.GetNamedSilentFail("MilkCum_AciBloodlineDiluted");
+            if (d != null)
+                recipient.needs?.mood?.thoughts?.memories?.TryGainMemory(d);
+        }
+    }
+
+    public static bool AreBloodKin(Pawn a, Pawn b)
     {
         if (a == null || b == null || a == b) return false;
         if (a.GetMother() == b || a.GetFather() == b

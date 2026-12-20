@@ -458,6 +458,7 @@
     <MilkCum.GenitalTestes.StatusVasectomized>Status: Vasectomized (sterile)</MilkCum.GenitalTestes.StatusVasectomized>
     <MilkCum.GenitalTestes.StatusInfertile>Status: Infertile / prosthetic</MilkCum.GenitalTestes.StatusInfertile>
     <MilkCum.GenitalTestes.StatusNormal>Status: Fertile</MilkCum.GenitalTestes.StatusNormal>
+    <MilkCum.GenitalTestes.Fertility>Fertility factor: {0}</MilkCum.GenitalTestes.Fertility>
     <MilkCum.GenitalTestes.ExpectedOutput>Expected {0} per orgasm: ~{1} mL ({2} units)</MilkCum.GenitalTestes.ExpectedOutput>
     <MilkCum.GenitalTestes.PenisCount>Linked penises: {0}</MilkCum.GenitalTestes.PenisCount>
     <MilkCum.GenitalTestes.BlueBalls>Blue balls buildup: {0}</MilkCum.GenitalTestes.BlueBalls>
@@ -482,6 +483,74 @@
     <MilkCum.GenitalDevice.NormalPump>Portable pump (normal)</MilkCum.GenitalDevice.NormalPump>
     <MilkCum.GenitalDevice.PumpOff>Portable pump (off)</MilkCum.GenitalDevice.PumpOff>
     <MilkCum.GenitalDevice.Free>Open / unrestrained</MilkCum.GenitalDevice.Free>
+    <!-- Cryo cold chain, infusion, and vasectomy -->
+    <MilkCum.DonorSemenColdTier.Cryo>Preservation: Cryo bank (0%/day)</MilkCum.DonorSemenColdTier.Cryo>
+    <MilkCum.DonorSemenColdTier.Frozen>Preservation: Frozen (≤0°C, −{0}%/day)</MilkCum.DonorSemenColdTier.Frozen>
+    <MilkCum.DonorSemenColdTier.Chilled>Preservation: Chilled (0–10°C, −{0}%/day)</MilkCum.DonorSemenColdTier.Chilled>
+    <MilkCum.DonorSemenColdTier.Room>Preservation: Ambient (>10°C, −{0}%/day)</MilkCum.DonorSemenColdTier.Room>
+    <MilkCum.DonorSemenMixedBlocked>Cannot mix semen samples from different donors.</MilkCum.DonorSemenMixedBlocked>
+    <MilkCum.CryoBank.Active>Cryo status: Powered (zero decay, rot halted)</MilkCum.CryoBank.Active>
+    <MilkCum.CryoBank.Reserve>Cryo status: Residual cold ({0} days left)</MilkCum.CryoBank.Reserve>
+    <MilkCum.CryoBank.Offline>Cryo status: Offline (no cooling)</MilkCum.CryoBank.Offline>
+    <MilkCum.SemenInjectionNoVagina>{0} cannot receive a vaginal semen infusion.</MilkCum.SemenInjectionNoVagina>
+    <MilkCum.SemenInjectionSuccess>{0} received a semen infusion.</MilkCum.SemenInjectionSuccess>
+    <MilkCum.SemenInjectionSuccessPregnant>{0} received a semen infusion and conceived.</MilkCum.SemenInjectionSuccessPregnant>
+    <MilkCum.VasectomyDone>{0} underwent a vasectomy (sperm vitality is now 0%).</MilkCum.VasectomyDone>
+    <MilkCum.VasectomyReversalDone>{0} underwent a vasectomy reversal (fertility restored).</MilkCum.VasectomyReversalDone>
+    <!-- Kinship & active latex contract tags -->
+    <MilkCum.Kin.DualJoin>{0} &amp; {1}</MilkCum.Kin.DualJoin>
+    <MilkCum.Kin.HalfSameFather>paternal half-</MilkCum.Kin.HalfSameFather>
+    <MilkCum.Kin.HalfSameMother>maternal half-</MilkCum.Kin.HalfSameMother>
+    <MilkCum.Kin.FathersOlderBrothersWife>aunt (uncle's wife, elder)</MilkCum.Kin.FathersOlderBrothersWife>
+    <MilkCum.Kin.FathersYoungerBrothersWife>aunt (uncle's wife, younger)</MilkCum.Kin.FathersYoungerBrothersWife>
+    <MilkCum.Kin.FathersSistersHusband>uncle (paternal aunt's husband)</MilkCum.Kin.FathersSistersHusband>
+    <MilkCum.Kin.MothersBrothersWife>aunt (maternal uncle's wife)</MilkCum.Kin.MothersBrothersWife>
+    <MilkCum.Kin.MothersSistersHusband>uncle (maternal aunt's husband)</MilkCum.Kin.MothersSistersHusband>
+    <MilkCum.Kin.ZhoLiOlder>co-sister-in-law (elder)</MilkCum.Kin.ZhoLiOlder>
+    <MilkCum.Kin.ZhoLiYounger>co-sister-in-law (younger)</MilkCum.Kin.ZhoLiYounger>
+    <MilkCum.Kin.LianJinOlder>co-brother-in-law (elder)</MilkCum.Kin.LianJinOlder>
+    <MilkCum.Kin.LianJinYounger>co-brother-in-law (younger)</MilkCum.Kin.LianJinYounger>
+    <MilkCum.Kin.LatexProducer>active latex producer</MilkCum.Kin.LatexProducer>
+    <MilkCum.Kin.LatexKeyholder>keyholder</MilkCum.Kin.LatexKeyholder>
+    <MilkCum.Kin.LatexCaptive>locked ward</MilkCum.Kin.LatexCaptive>
+    <MilkCum.Kin.TooltipHeader>Kinship &amp; ties:</MilkCum.Kin.TooltipHeader>
+    <!-- Nano Bodysuit & Keyholder Menu -->
+    <MilkCum.NanoWardrobeGizmo>Adjust nano suit</MilkCum.NanoWardrobeGizmo>
+    <MilkCum.NanoWardrobeGizmoDesc>Open the nano suit control menu (only shown while unlocked). When locked, select the keyholder and right-click the wearer.</MilkCum.NanoWardrobeGizmoDesc>
+    <MilkCum.NanoRightClickControl>Adjust {0}'s nano suit...</MilkCum.NanoRightClickControl>
+    <MilkCum.NanoRightClickRemote>Remote control {0}...</MilkCum.NanoRightClickRemote>
+    <MilkCum.NanoRightClickPump>Adjust {0}'s {1}...</MilkCum.NanoRightClickPump>
+    <MilkCum.NanoRightClickRemotePump>Remote control {0}'s {1}...</MilkCum.NanoRightClickRemotePump>
+    <MilkCum.NanoUnreachable>unreachable</MilkCum.NanoUnreachable>
+    <MilkCum.NanoMenuBody>Body morph ({0})...</MilkCum.NanoMenuBody>
+    <MilkCum.NanoMenuHood>Hood morph ({0})...</MilkCum.NanoMenuHood>
+    <MilkCum.NanoMenuBreasts>Breasts...</MilkCum.NanoMenuBreasts>
+    <MilkCum.NanoMenuGenitals>Genitals...</MilkCum.NanoMenuGenitals>
+    <MilkCum.NanoStyleBase>base</MilkCum.NanoStyleBase>
+    <MilkCum.NanoStyleTransparent>transparent</MilkCum.NanoStyleTransparent>
+    <MilkCum.NanoStyleObsidian>obsidian</MilkCum.NanoStyleObsidian>
+    <MilkCum.NanoStyleInvisible>invisible</MilkCum.NanoStyleInvisible>
+    <MilkCum.NanoLockToggleToUnlock>{0}: locked → unlock</MilkCum.NanoLockToggleToUnlock>
+    <MilkCum.NanoLockToggleToLock>{0}: unlocked → lock</MilkCum.NanoLockToggleToLock>
+    <MilkCum.NanoBreastsLock>Breast lock</MilkCum.NanoBreastsLock>
+    <MilkCum.NanoGenitalsLock>Genital lock</MilkCum.NanoGenitalsLock>
+    <MilkCum.NanoOpeningToOpen>Opening: closed → open</MilkCum.NanoOpeningToOpen>
+    <MilkCum.NanoOpeningToClose>Opening: open → close</MilkCum.NanoOpeningToClose>
+    <MilkCum.NanoPumpBasic>basic</MilkCum.NanoPumpBasic>
+    <MilkCum.NanoPumpForced>forced</MilkCum.NanoPumpForced>
+    <MilkCum.NanoMenuBreastPump>Breast pump ({0})...</MilkCum.NanoMenuBreastPump>
+    <MilkCum.NanoMenuCumPump>Cum pump ({0})...</MilkCum.NanoMenuCumPump>
+    <MilkCum.NanoMenuVaginaPump>Vagina pump ({0})...</MilkCum.NanoMenuVaginaPump>
+    <MilkCum.NanoMenuGenitalPump>Cum/vagina pump ({0})...</MilkCum.NanoMenuGenitalPump>
+    <MilkCum.NanoPlugWearToRemove>Anal plug: worn → remove</MilkCum.NanoPlugWearToRemove>
+    <MilkCum.NanoPlugRemoveToWear>Anal plug: removed → wear</MilkCum.NanoPlugRemoveToWear>
+    <MilkCum.NanoRemoteStandbyToggle>Remote standby: {0}</MilkCum.NanoRemoteStandbyToggle>
+    <MilkCum.NanoSlitBreasts>Breasts</MilkCum.NanoSlitBreasts>
+    <MilkCum.NanoSlitGenitals>Genitals</MilkCum.NanoSlitGenitals>
+    <MilkCum.NanoSlitAnus>Anal/Plug</MilkCum.NanoSlitAnus>
+    <MilkCum.NanoOpeningsInspect>Open slits: {0}</MilkCum.NanoOpeningsInspect>
+    <MilkCum.NanoStateOn>on</MilkCum.NanoStateOn>
+    <MilkCum.NanoStateOff>off</MilkCum.NanoStateOff>
     <!-- Compact tips (lactating / food need) -->
     <MilkCum.TipFlow>Flow: {0} / day</MilkCum.TipFlow>
     <MilkCum.TipFlowFull>Flow: 0 (full)</MilkCum.TipFlowFull>
@@ -804,13 +873,13 @@
     <MilkCum.InseminationFail>{0}: insemination did not take.</MilkCum.InseminationFail>
     <MilkCum.NanoSuitInspect>Body: {0} ({2}). Hood: {1} ({3}).</MilkCum.NanoSuitInspect>
     <MilkCum.NanoBodyNone>retracted</MilkCum.NanoBodyNone>
-    <MilkCum.NanoBodySuit>sealed suit</MilkCum.NanoBodySuit>
-    <MilkCum.NanoBodyRobe>robe</MilkCum.NanoBodyRobe>
-    <MilkCum.NanoBodyHarness>harness</MilkCum.NanoBodyHarness>
-    <MilkCum.NanoHoodNone>none</MilkCum.NanoHoodNone>
-    <MilkCum.NanoHoodPlain>hood</MilkCum.NanoHoodPlain>
+    <MilkCum.NanoBodySuit>active bodysuit</MilkCum.NanoBodySuit>
+    <MilkCum.NanoBodyRobe>latex robe</MilkCum.NanoBodyRobe>
+    <MilkCum.NanoBodyHarness>active harness</MilkCum.NanoBodyHarness>
+    <MilkCum.NanoHoodNone>retracted</MilkCum.NanoHoodNone>
+    <MilkCum.NanoHoodPlain>full hood</MilkCum.NanoHoodPlain>
     <MilkCum.NanoHoodCat>cat hood</MilkCum.NanoHoodCat>
-    <MilkCum.NanoHoodGlory>open-mouth hood</MilkCum.NanoHoodGlory>
+    <MilkCum.NanoHoodGlory>open-mouth</MilkCum.NanoHoodGlory>
     <MilkCum.NanoLocked>locked</MilkCum.NanoLocked>
     <MilkCum.NanoUnlocked>unlocked</MilkCum.NanoUnlocked>
     <MilkCum.NanoBodyForm>Body: {0}</MilkCum.NanoBodyForm>

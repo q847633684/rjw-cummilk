@@ -109,7 +109,7 @@ public class Building_LatexBed : Building_Bed
         {
             Pawn sleeper = GetCurOccupant(i);
             Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(sleeper);
-            if (nano != null && (nano.BodyLocked || Comp_LockableApparel.IsLockedApparel(nano.parent as Apparel)))
+            if (nano != null && nano.IsHololocked)
                 return true;
         }
         return false;
@@ -123,15 +123,15 @@ public class Building_LatexBed : Building_Bed
         {
             Pawn sleeper = GetCurOccupant(i);
             Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(sleeper);
-            if (nano == null || !(nano.BodyLocked || Comp_LockableApparel.IsLockedApparel(nano.parent as Apparel)))
+            if (nano == null || !nano.IsHololocked)
                 continue;
             Apparel suit = nano.parent as Apparel;
-            bool ok = NanoBodysuitUtility.CanOperateLock(sleeper, suit);
+            bool ok = !Comp_LockableApparel.IsLockedApparel(suit) || MilkCum.RJW.RjwBondageHelper.HasMatchingHolokey(sleeper, suit);
             if (!ok && selected != null)
             {
                 for (int j = 0; j < selected.Count; j++)
                 {
-                    if (NanoBodysuitUtility.CanOperateLock(selected[j], suit))
+                    if (!Comp_LockableApparel.IsLockedApparel(suit) || MilkCum.RJW.RjwBondageHelper.HasMatchingHolokey(selected[j], suit))
                     {
                         ok = true;
                         break;
@@ -251,7 +251,7 @@ public class Building_LatexBed : Building_Bed
             if (nano != null)
             {
                 if (autoClose
-                    && !nano.BodyLocked
+                    && !nano.IsHololocked
                     && nano.BodyForm != NanoBodyForm.Suit
                     && !NanoBodysuitUtility.IsBodyNeedActive(sleeper)
                     && !NanoBodysuitUtility.IsMouthNeedActive(sleeper))
@@ -261,7 +261,7 @@ public class Building_LatexBed : Building_Bed
 
                 if (nano.BodyForm == NanoBodyForm.Suit)
                 {
-                    bool locked = nano.BodyLocked || Comp_LockableApparel.IsLockedApparel(nano.parent as Apparel);
+                    bool locked = nano.IsHololocked;
                     targetSev = (IsPowered && vacuumRestraintMode && locked) ? 0.90f : 0.50f;
                 }
             }

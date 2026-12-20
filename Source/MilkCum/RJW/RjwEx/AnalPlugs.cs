@@ -35,12 +35,11 @@ public static class PluggedHediffUtil
         {
             bool unlockedBuiltIn = nano != null
                 && nano.AddedPlug
-                && nano.BodyForm == MilkCum.Milk.Helpers.NanoBodyForm.Suit
-                && !nano.BodyLocked;
+                && !nano.IsHololocked;
             if (!unlockedBuiltIn)
                 return true;
         }
-        return nano != null && nano.BodyForm == MilkCum.Milk.Helpers.NanoBodyForm.Suit && nano.BodyLocked;
+        return nano != null && nano.BodyForm != MilkCum.Milk.Helpers.NanoBodyForm.None && !nano.OpenAnus && nano.IsHololocked;
     }
 }
 

@@ -4,6 +4,7 @@
         <defName>MilkCum_DonorInseminationSyringe</defName>
         <label>donor insemination syringe</label>
         <description>Loaded with semen from a known donor. Self-inject or give to an adult to attempt pregnancy.</description>
+        <tickerType>Rare</tickerType>
         <stackLimit>1</stackLimit>
         <graphicData>
             <texPath>Things/Item/Resource/MedicineHerbal</texPath>
@@ -22,7 +23,13 @@
             </outcomeDoers>
         </ingestible>
         <comps>
-            <li Class="MilkCum.Milk.Comps.CompProperties_DonorSemen"/>
+            <li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer"/>
+            <li Class="MilkCum.Milk.Comps.CompProperties_DonorSemen">
+                <decayPerDayRoom>0.12</decayPerDayRoom>
+                <decayPerDayChilled>0.03</decayPerDayChilled>
+                <decayPerDayFrozen>0.005</decayPerDayFrozen>
+                <decayPerDayCryo>0.0</decayPerDayCryo>
+            </li>
         </comps>
     </ThingDef>
 
@@ -53,6 +60,147 @@
         </ingredients>
         <products>
             <MilkCum_DonorInseminationSyringe>1</MilkCum_DonorInseminationSyringe>
+        </products>
+    </RecipeDef>
+
+    <RecipeDef>
+        <defName>MilkCum_MakeDonorSyringeFromStraw</defName>
+        <label>thaw donor syringe (frozen straw)</label>
+        <description>Thaw a frozen semen straw and load it into a sterile syringe for insemination.</description>
+        <jobString>Thawing donor syringe.</jobString>
+        <workAmount>450</workAmount>
+        <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+        <effectWorking>Cook</effectWorking>
+        <soundWorking>Recipe_CookMeal</soundWorking>
+        <allowMixingIngredients>false</allowMixingIngredients>
+        <researchPrerequisite>MilkCum_Research_ReproductiveMedicine</researchPrerequisite>
+        <recipeUsers>
+            <li>DrugLab</li>
+        </recipeUsers>
+        <ingredients>
+            <li>
+                <filter><thingDefs><li>MilkCum_FrozenSemenStraw</li></thingDefs></filter>
+                <count>1</count>
+            </li>
+            <li>
+                <filter><thingDefs><li>MedicineHerbal</li><li>MedicineIndustrial</li></thingDefs></filter>
+                <count>1</count>
+            </li>
+        </ingredients>
+        <fixedIngredientFilter>
+            <thingDefs>
+                <li>MilkCum_FrozenSemenStraw</li>
+                <li>MedicineHerbal</li>
+                <li>MedicineIndustrial</li>
+            </thingDefs>
+        </fixedIngredientFilter>
+        <products>
+            <MilkCum_DonorInseminationSyringe>1</MilkCum_DonorInseminationSyringe>
+        </products>
+    </RecipeDef>
+
+    <ThingDef ParentName="ResourceBase">
+        <defName>MilkCum_SemenInjectionSyringe</defName>
+        <label>semen infusion syringe</label>
+        <description>A high-volume infusion syringe packed with semen from a single donor. Injecting fills the vaginal cavity (Cumflation +30%), records donor lineage for recovery, and attempts natural conception.</description>
+        <tickerType>Rare</tickerType>
+        <stackLimit>10</stackLimit>
+        <graphicData>
+            <texPath>Things/Item/Resource/SemenInjectionSyringe</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <statBases>
+            <Mass>0.12</Mass>
+            <MarketValue>55</MarketValue>
+        </statBases>
+        <ingestible>
+            <preferability>NeverForNutrition</preferability>
+            <maxNumToIngestAtOnce>1</maxNumToIngestAtOnce>
+            <chairSearchRadius>0</chairSearchRadius>
+            <outcomeDoers>
+                <li Class="MilkCum.Milk.Helpers.IngestionOutcomeDoer_SemenInjection"/>
+            </outcomeDoers>
+        </ingestible>
+        <comps>
+            <li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer"/>
+            <li Class="MilkCum.Milk.Comps.CompProperties_DonorSemen">
+                <decayPerDayRoom>0.12</decayPerDayRoom>
+                <decayPerDayChilled>0.03</decayPerDayChilled>
+                <decayPerDayFrozen>0.005</decayPerDayFrozen>
+                <decayPerDayCryo>0.0</decayPerDayCryo>
+            </li>
+        </comps>
+    </ThingDef>
+
+    <RecipeDef>
+        <defName>MilkCum_MakeSemenInjectionSyringe_Fresh</defName>
+        <label>fill infusion syringe (fresh cum)</label>
+        <description>Pack 10 units of fresh semen from a single donor into a steel-tipped high-volume infusion syringe.</description>
+        <jobString>Filling infusion syringe.</jobString>
+        <workAmount>650</workAmount>
+        <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+        <workSkill>Intellectual</workSkill>
+        <effectWorking>Cook</effectWorking>
+        <soundWorking>Recipe_Drug</soundWorking>
+        <allowMixingIngredients>false</allowMixingIngredients>
+        <researchPrerequisite>MilkCum_Research_ReproductiveMedicine</researchPrerequisite>
+        <recipeUsers>
+            <li>DrugLab</li>
+        </recipeUsers>
+        <ingredients>
+            <li>
+                <filter><thingDefs><li>Cumpilation_Cum</li></thingDefs></filter>
+                <count>10</count>
+            </li>
+            <li>
+                <filter><thingDefs><li>Steel</li></thingDefs></filter>
+                <count>1</count>
+            </li>
+        </ingredients>
+        <fixedIngredientFilter>
+            <thingDefs>
+                <li>Cumpilation_Cum</li>
+                <li>Steel</li>
+            </thingDefs>
+        </fixedIngredientFilter>
+        <products>
+            <MilkCum_SemenInjectionSyringe>1</MilkCum_SemenInjectionSyringe>
+        </products>
+    </RecipeDef>
+
+    <RecipeDef>
+        <defName>MilkCum_MakeSemenInjectionSyringe_Frozen</defName>
+        <label>fill infusion syringe (frozen straws)</label>
+        <description>Thaw 3 frozen semen straws from a single donor into a steel-tipped high-volume infusion syringe.</description>
+        <jobString>Filling infusion syringe.</jobString>
+        <workAmount>650</workAmount>
+        <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+        <workSkill>Intellectual</workSkill>
+        <effectWorking>Cook</effectWorking>
+        <soundWorking>Recipe_Drug</soundWorking>
+        <allowMixingIngredients>false</allowMixingIngredients>
+        <researchPrerequisite>MilkCum_Research_ReproductiveMedicine</researchPrerequisite>
+        <recipeUsers>
+            <li>DrugLab</li>
+        </recipeUsers>
+        <ingredients>
+            <li>
+                <filter><thingDefs><li>MilkCum_FrozenSemenStraw</li></thingDefs></filter>
+                <count>3</count>
+            </li>
+            <li>
+                <filter><thingDefs><li>Steel</li></thingDefs></filter>
+                <count>1</count>
+            </li>
+        </ingredients>
+        <fixedIngredientFilter>
+            <thingDefs>
+                <li>MilkCum_FrozenSemenStraw</li>
+                <li>Steel</li>
+            </thingDefs>
+        </fixedIngredientFilter>
+        <products>
+            <MilkCum_SemenInjectionSyringe>1</MilkCum_SemenInjectionSyringe>
         </products>
     </RecipeDef>
 </Defs>

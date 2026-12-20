@@ -41,8 +41,11 @@ public static class BreastAccess
             failKey = "MilkCum.FailBreastChastityLocked";
             return false;
         }
-        if (!NanoBodysuitUtility.CanQueryBodyAccess(wearer, out failKey))
+        if (!NanoBodysuitUtility.CanQueryBreastAccess(wearer))
+        {
+            failKey = "MilkCum.NanoSuitBodyLocked";
             return false;
+        }
         if (!RjwBondageHelper.CanAccessBreasts(actor, wearer, out failKey))
             return false;
         if (!Comp_PortableBreastPump.CanActorStopPumpForAccess(wearer, actor))
@@ -71,7 +74,7 @@ public static class BreastAccess
                 failKey = "MilkCum.PortablePumpToggleDenied";
                 return false;
             }
-            if (!BondagePumpToggleAuth.CanOperate(actor, wearer, pump))
+            if (!RjwBondageHelper.HasMatchingHolokey(actor, pump))
             {
                 failKey = "MilkCum.PortablePumpNeedKeyOperator";
                 return false;

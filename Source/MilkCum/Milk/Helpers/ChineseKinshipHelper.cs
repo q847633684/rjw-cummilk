@@ -1,5 +1,8 @@
 using System.Collections.Generic;
+using System.Text;
 using MilkCum.Core;
+using MilkCum.Milk.Comps;
+using MilkCum.RJW;
 using RimWorld;
 using Verse;
 
@@ -57,8 +60,10 @@ public static class ChineseKinshipHelper
                 return TryParent(other, out label);
             if (def == PawnRelationDefOf.Child)
                 return TryChild(other, out label);
-            if (def == PawnRelationDefOf.Sibling || def == PawnRelationDefOf.HalfSibling)
-                return TrySibling(self, other, out label);
+            if (def == PawnRelationDefOf.Sibling)
+                return TrySibling(self, other, isHalf: false, out label);
+            if (def == PawnRelationDefOf.HalfSibling)
+                return TrySibling(self, other, isHalf: true, out label);
             if (def == PawnRelationDefOf.Grandparent)
                 return TryGrandparent(self, other, out label);
             if (def == PawnRelationDefOf.Grandchild)
@@ -148,18 +153,49 @@ public static class ChineseKinshipHelper
                 || def == PawnRelationDefOf.Kin)
                 return true;
         }
-        return false;
+        return TryGetVirtualInLawLabel(a, b, out _);
     }
 
-    /// <summary>按社交卡规则拼接多条关系称谓（中文用顿号）；并附加乳母/乳兄弟姐妹标签。</summary>
+    /// <summary>关系显示优先级：伴侣 → 直系血亲 → 旁系/隔代血亲 → 姻亲/继亲 → 前任/宗族/羁绊。</summary>
+    static int RelationDisplayTier(PawnRelationDef def)
+    {
+        if (def == null) return 99;
+        if (def == PawnRelationDefOf.Spouse || def == PawnRelationDefOf.Fiance || def == PawnRelationDefOf.Lover)
+            return 0;
+        if (def == PawnRelationDefOf.Parent || def == PawnRelationDefOf.Child
+            || def == PawnRelationDefOf.Sibling || def == PawnRelationDefOf.HalfSibling)
+            return 1;
+        if (def == PawnRelationDefOf.Grandparent || def == PawnRelationDefOf.Grandchild
+            || def == PawnRelationDefOf.GreatGrandparent || def == PawnRelationDefOf.GreatGrandchild
+            || def == PawnRelationDefOf.UncleOrAunt || def == PawnRelationDefOf.NephewOrNiece
+            || def == PawnRelationDefOf.GranduncleOrGrandaunt || def == _grandnephewOrGrandniece
+            || def == PawnRelationDefOf.Cousin || def == _cousinOnceRemoved || def == _secondCousin)
+            return 2;
+        if (def == _parentInLaw || def == _childInLaw || def == _siblingInLaw
+            || def == _stepparent || def == _stepchild)
+            return 3;
+        return 4;
+    }
+
+    /// <summary>按固定层级排序并拼接关系称谓（中文顿号），附加乳亲 / 虚拟姻亲 / 活性契约标签。</summary>
     public static string FormatRelationsString(Pawn self, Pawn other, List<PawnRelationDef> relations, string fallback)
     {
         string text = null;
         if (ShouldApply && self != null && other != null && relations != null && relations.Count > 0)
         {
-            for (int i = 0; i < relations.Count; i++)
+            var sorted = new List<PawnRelationDef>(relations);
+            sorted.Sort((a, b) =>
             {
-                PawnRelationDef def = relations[i];
+                int ta = RelationDisplayTier(a);
+                int tb = RelationDisplayTier(b);
+                if (ta != tb) return ta.CompareTo(tb);
+                return (b?.importance ?? 0f).CompareTo(a?.importance ?? 0f);
+            });
+
+            for (int i = 0; i < sorted.Count; i++)
+            {
+                PawnRelationDef def = sorted[i];
+                if (def == null) continue;
                 string piece;
                 if (!TryGetChineseRelationLabel(self, other, def, out piece) || string.IsNullOrEmpty(piece))
                 {
@@ -170,14 +206,195 @@ public static class ChineseKinshipHelper
 
                 if (string.IsNullOrEmpty(piece))
                     continue;
+                if (text != null && text.Contains(piece))
+                    continue;
                 text = text == null ? piece : text + "、" + piece;
             }
         }
         else
             text = fallback;
 
-        text = AppendMilkKinshipLabels(self, other, string.IsNullOrEmpty(text) ? fallback : text);
+        text = AppendExtraKinshipLabels(self, other, string.IsNullOrEmpty(text) ? fallback : text);
         return string.IsNullOrEmpty(text) ? fallback : text;
+    }
+
+    /// <summary>附加虚拟姻亲（伯母/婶婶/姑父/舅妈/姨父/妯娌/连襟）、乳亲与活性乳胶契约标签。</summary>
+    public static string AppendExtraKinshipLabels(Pawn self, Pawn other, string text)
+    {
+        if (self == null || other == null) return text;
+        string sep = ShouldApply ? "、" : ", ";
+        void AddRaw(string lab)
+        {
+            if (string.IsNullOrEmpty(lab)) return;
+            if (!string.IsNullOrEmpty(text) && text.Contains(lab)) return;
+            text = string.IsNullOrEmpty(text) ? lab : text + sep + lab;
+        }
+
+        if (TryGetVirtualInLawLabel(self, other, out string inLaw))
+            AddRaw(inLaw);
+
+        text = AppendMilkKinshipLabels(self, other, text);
+
+        // 活性乳胶契约标签（产主 / 持钥人 / 受锁者）
+        AppendLatexContractLabels(self, other, AddRaw);
+        return text;
+    }
+
+    static void AppendLatexContractLabels(Pawn self, Pawn other, System.Action<string> add)
+    {
+        if (self?.apparel?.WornApparel != null)
+        {
+            bool isProducer = false;
+            bool isKeyholder = false;
+            for (int i = 0; i < self.apparel.WornApparel.Count; i++)
+            {
+                Apparel a = self.apparel.WornApparel[i];
+                if (a?.TryGetComp<Comp_LivingLatexSuit>() != null && a.TryGetComp<CompShowProducer>()?.producer == other)
+                    isProducer = true;
+                var lockComp = a?.TryGetComp<Comp_LockableApparel>();
+                if (lockComp != null && lockComp.IsLocked && RjwBondageHelper.HasMatchingHolokey(other, a))
+                    isKeyholder = true;
+            }
+            if (isProducer) add(T("MilkCum.Kin.LatexProducer"));
+            if (isKeyholder) add(T("MilkCum.Kin.LatexKeyholder"));
+        }
+        if (other?.apparel?.WornApparel != null)
+        {
+            for (int i = 0; i < other.apparel.WornApparel.Count; i++)
+            {
+                Apparel a = other.apparel.WornApparel[i];
+                var lockComp = a?.TryGetComp<Comp_LockableApparel>();
+                if (lockComp != null && lockComp.IsLocked && RjwBondageHelper.HasMatchingHolokey(self, a))
+                {
+                    add(T("MilkCum.Kin.LatexCaptive"));
+                    break;
+                }
+            }
+        }
+    }
+
+    /// <summary>点子 C：社交卡悬停多路径宗族称谓详单（重叠血缘/姻亲/乳亲/活性契约逐行拆解）。</summary>
+    public static string BuildKinshipTooltipBreakdown(Pawn self, Pawn other)
+    {
+        if (self == null || other == null || self == other) return null;
+        EnsureExtraDefs();
+        var lines = new List<string>();
+        var rels = new List<PawnRelationDef>();
+        foreach (PawnRelationDef d in self.GetRelations(other))
+        {
+            if (d != null) rels.Add(d);
+        }
+        rels.Sort((a, b) => RelationDisplayTier(a).CompareTo(RelationDisplayTier(b)));
+        for (int i = 0; i < rels.Count; i++)
+        {
+            string lab;
+            if (!ShouldApply || !TryGetChineseRelationLabel(self, other, rels[i], out lab) || string.IsNullOrEmpty(lab))
+                lab = rels[i].GetGenderSpecificLabelCap(other);
+            if (!string.IsNullOrEmpty(lab) && !lines.Contains(lab))
+                lines.Add(lab);
+        }
+
+        if (TryGetVirtualInLawLabel(self, other, out string inLaw) && !lines.Contains(inLaw))
+            lines.Add(inLaw);
+
+        var gc = MilkCum.Milk.World.GameComponent_MilkFlavorMemory.Get();
+        if (gc != null)
+        {
+            if (gc.IsWetNurseOf(other, self))
+                AddUnique(lines, T(other.gender == Gender.Female ? "MilkCum.Kin.WetNurseFemale" : "MilkCum.Kin.WetNurseMale"));
+            if (gc.IsWetNurseOf(self, other))
+                AddUnique(lines, T(other.gender == Gender.Female ? "MilkCum.Kin.MilkDaughter" : "MilkCum.Kin.MilkSon"));
+            if (gc.AreMilkSiblings(self, other))
+            {
+                bool older = IsOlderThan(other, self);
+                AddUnique(lines, T(other.gender == Gender.Female
+                    ? (older ? "MilkCum.Kin.MilkOlderSister" : "MilkCum.Kin.MilkYoungerSister")
+                    : (older ? "MilkCum.Kin.MilkOlderBrother" : "MilkCum.Kin.MilkYoungerBrother")));
+            }
+        }
+        AppendLatexContractLabels(self, other, s => AddUnique(lines, s));
+
+        if (lines.Count <= 1) return null;
+        var sb = new StringBuilder();
+        sb.AppendLine("MilkCum.Kin.TooltipHeader".Translate());
+        for (int i = 0; i < lines.Count; i++)
+            sb.AppendLine("  • " + lines[i]);
+        return sb.ToString().TrimEnd();
+    }
+
+    static void AddUnique(List<string> list, string val)
+    {
+        if (!string.IsNullOrEmpty(val) && !list.Contains(val))
+            list.Add(val);
+    }
+
+    /// <summary>虚拟中式姻亲：伯母/婶婶/姑父/舅妈/姨父、妯娌（大嫂/弟媳）、连襟（大姨夫/小姨夫）。</summary>
+    public static bool TryGetVirtualInLawLabel(Pawn self, Pawn other, out string label)
+    {
+        label = null;
+        if (self == null || other == null || self == other) return false;
+
+        // 1. 叔伯姑姨的配偶
+        if (other.GetSpouseCount(includeDead: true) > 0)
+        {
+            foreach (Pawn sp in other.GetSpouses(includeDead: true))
+            {
+                if (sp == null || sp == self) continue;
+                if (!PawnRelationDefOf.UncleOrAunt.Worker.InRelation(self, sp)) continue;
+                Pawn father = self.GetFather();
+                Pawn mother = self.GetMother();
+                if (father != null && IsSiblingOrHalf(sp, father))
+                {
+                    if (sp.gender == Gender.Male)
+                    {
+                        bool older = IsOlderThan(sp, father);
+                        label = T(older ? "MilkCum.Kin.FathersOlderBrothersWife" : "MilkCum.Kin.FathersYoungerBrothersWife");
+                    }
+                    else
+                        label = T("MilkCum.Kin.FathersSistersHusband");
+                    if (!string.IsNullOrEmpty(label)) return true;
+                }
+                if (mother != null && IsSiblingOrHalf(sp, mother))
+                {
+                    label = T(sp.gender == Gender.Male ? "MilkCum.Kin.MothersBrothersWife" : "MilkCum.Kin.MothersSistersHusband");
+                    if (!string.IsNullOrEmpty(label)) return true;
+                }
+            }
+        }
+
+        // 2. 妯娌（夫之兄弟的妻子）& 连襟（妻之姐妹的丈夫）
+        if (self.GetSpouseCount(includeDead: true) > 0 && other.GetSpouseCount(includeDead: true) > 0)
+        {
+            foreach (Pawn mySpouse in self.GetSpouses(includeDead: true))
+            {
+                if (mySpouse == null) continue;
+                foreach (Pawn theirSpouse in other.GetSpouses(includeDead: true))
+                {
+                    if (theirSpouse == null || theirSpouse == mySpouse || theirSpouse == self) continue;
+                    if (!IsSiblingOrHalf(mySpouse, theirSpouse)) continue;
+                    bool older = IsOlderThan(theirSpouse, mySpouse);
+                    if (mySpouse.gender == Gender.Male && theirSpouse.gender == Gender.Male && other.gender == Gender.Female)
+                    {
+                        label = T(older ? "MilkCum.Kin.ZhoLiOlder" : "MilkCum.Kin.ZhoLiYounger");
+                        if (!string.IsNullOrEmpty(label)) return true;
+                    }
+                    if (mySpouse.gender == Gender.Female && theirSpouse.gender == Gender.Female && other.gender == Gender.Male)
+                    {
+                        label = T(older ? "MilkCum.Kin.LianJinOlder" : "MilkCum.Kin.LianJinYounger");
+                        if (!string.IsNullOrEmpty(label)) return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    static string JoinDual(string a, string b)
+    {
+        if (string.IsNullOrEmpty(a)) return b;
+        if (string.IsNullOrEmpty(b) || a == b) return a;
+        string fmt = T("MilkCum.Kin.DualJoin");
+        return string.IsNullOrEmpty(fmt) ? (a + "兼" + b) : string.Format(fmt, a, b);
     }
 
     /// <summary>附加乳母/乳子/乳兄弟姐妹称谓（中英键）。</summary>
@@ -252,18 +469,33 @@ public static class ChineseKinshipHelper
     static bool TryStepchild(Pawn other, out string label) =>
         TryKeyedGender(other, "MilkCum.Kin.Stepson", "MilkCum.Kin.Stepdaughter", null, out label);
 
-    static bool TrySibling(Pawn self, Pawn other, out string label)
+    static bool TrySibling(Pawn self, Pawn other, bool isHalf, out string label)
     {
         bool otherOlder = IsOlderThan(other, self);
+        string baseLab;
         if (other.gender == Gender.Male)
-            label = T(otherOlder ? "MilkCum.Kin.OlderBrother" : "MilkCum.Kin.YoungerBrother");
+            baseLab = T(otherOlder ? "MilkCum.Kin.OlderBrother" : "MilkCum.Kin.YoungerBrother");
         else if (other.gender == Gender.Female)
-            label = T(otherOlder ? "MilkCum.Kin.OlderSister" : "MilkCum.Kin.YoungerSister");
+            baseLab = T(otherOlder ? "MilkCum.Kin.OlderSister" : "MilkCum.Kin.YoungerSister");
         else
         {
             label = null;
             return false;
         }
+
+        if (isHalf && !string.IsNullOrEmpty(baseLab))
+        {
+            Pawn sf = self.GetFather(), of = other.GetFather();
+            Pawn sm = self.GetMother(), om = other.GetMother();
+            bool sameF = sf != null && sf == of;
+            bool sameM = sm != null && sm == om;
+            string prefix = null;
+            if (sameF && !sameM) prefix = T("MilkCum.Kin.HalfSameFather");
+            else if (sameM && !sameF) prefix = T("MilkCum.Kin.HalfSameMother");
+            label = string.IsNullOrEmpty(prefix) ? baseLab : prefix + baseLab;
+        }
+        else
+            label = baseLab;
         return !string.IsNullOrEmpty(label);
     }
 
@@ -275,16 +507,12 @@ public static class ChineseKinshipHelper
         // Parent 直接关系：InRelation(me, other) ⇔ other 是 me 的父母
         bool paternal = father != null && PawnRelationDefOf.Parent.Worker.InRelation(father, other);
         bool maternal = mother != null && PawnRelationDefOf.Parent.Worker.InRelation(mother, other);
-        if (paternal == maternal)
+        if (!paternal && !maternal)
             return false;
 
-        if (paternal)
-        {
-            label = T(other.gender == Gender.Female ? "MilkCum.Kin.PaternalGrandmother" : "MilkCum.Kin.PaternalGrandfather");
-            return !string.IsNullOrEmpty(label);
-        }
-
-        label = T(other.gender == Gender.Female ? "MilkCum.Kin.MaternalGrandmother" : "MilkCum.Kin.MaternalGrandfather");
+        string pLab = paternal ? T(other.gender == Gender.Female ? "MilkCum.Kin.PaternalGrandmother" : "MilkCum.Kin.PaternalGrandfather") : null;
+        string mLab = maternal ? T(other.gender == Gender.Female ? "MilkCum.Kin.MaternalGrandmother" : "MilkCum.Kin.MaternalGrandfather") : null;
+        label = JoinDual(pLab, mLab);
         return !string.IsNullOrEmpty(label);
     }
 
@@ -325,30 +553,30 @@ public static class ChineseKinshipHelper
         Pawn mother = self.GetMother();
         bool paternal = father != null && IsSiblingOrHalf(other, father);
         bool maternal = mother != null && IsSiblingOrHalf(other, mother);
-        if (paternal == maternal)
+        if (!paternal && !maternal)
             return false;
 
+        string pLab = null;
+        string mLab = null;
         if (paternal)
         {
             bool olderThanFather = IsOlderThan(other, father);
             if (other.gender == Gender.Male)
-                label = T(olderThanFather ? "MilkCum.Kin.FathersOlderBrother" : "MilkCum.Kin.FathersYoungerBrother");
+                pLab = T(olderThanFather ? "MilkCum.Kin.FathersOlderBrother" : "MilkCum.Kin.FathersYoungerBrother");
             else if (other.gender == Gender.Female)
-                label = T(olderThanFather ? "MilkCum.Kin.FathersOlderSister" : "MilkCum.Kin.FathersYoungerSister");
-            else
-                return false;
-            return !string.IsNullOrEmpty(label);
+                pLab = T(olderThanFather ? "MilkCum.Kin.FathersOlderSister" : "MilkCum.Kin.FathersYoungerSister");
         }
-
-        if (other.gender == Gender.Male)
-            label = T("MilkCum.Kin.MothersBrother");
-        else if (other.gender == Gender.Female)
+        if (maternal)
         {
-            bool olderThanMother = IsOlderThan(other, mother);
-            label = T(olderThanMother ? "MilkCum.Kin.MothersOlderSister" : "MilkCum.Kin.MothersYoungerSister");
+            if (other.gender == Gender.Male)
+                mLab = T("MilkCum.Kin.MothersBrother");
+            else if (other.gender == Gender.Female)
+            {
+                bool olderThanMother = IsOlderThan(other, mother);
+                mLab = T(olderThanMother ? "MilkCum.Kin.MothersOlderSister" : "MilkCum.Kin.MothersYoungerSister");
+            }
         }
-        else
-            return false;
+        label = JoinDual(pLab, mLab);
         return !string.IsNullOrEmpty(label);
     }
 
@@ -385,9 +613,33 @@ public static class ChineseKinshipHelper
     static bool TryCousin(Pawn self, Pawn other, out string label)
     {
         label = null;
-        if (!TryResolveCousinLine(self, other, out bool isTang))
-            return false;
-        return TryTangBiaoPeer(other, self, isTang, out label);
+        PawnRelationWorker uncleWorker = PawnRelationDefOf.UncleOrAunt.Worker;
+        Pawn cousinFather = other.GetFather();
+        Pawn cousinMother = other.GetMother();
+        Pawn selfFather = self.GetFather();
+        Pawn selfMother = self.GetMother();
+
+        bool hasTang = false;
+        bool hasBiao = false;
+        void CheckLink(Pawn link)
+        {
+            if (link == null || !uncleWorker.InRelation(self, link)) return;
+            if (selfFather != null && link.gender == Gender.Male && IsSiblingOrHalf(link, selfFather))
+                hasTang = true;
+            else if ((selfFather != null && IsSiblingOrHalf(link, selfFather))
+                || (selfMother != null && IsSiblingOrHalf(link, selfMother)))
+                hasBiao = true;
+        }
+        CheckLink(cousinFather);
+        CheckLink(cousinMother);
+
+        if (!hasTang && !hasBiao) return false;
+        string tLab = null;
+        string bLab = null;
+        if (hasTang) TryTangBiaoPeer(other, self, isTang: true, out tLab);
+        if (hasBiao) TryTangBiaoPeer(other, self, isTang: false, out bLab);
+        label = JoinDual(tLab, bLab);
+        return !string.IsNullOrEmpty(label);
     }
 
     /// <summary>父亲的兄弟之子女为堂，其余为表。</summary>
@@ -461,16 +713,12 @@ public static class ChineseKinshipHelper
         Pawn mother = self.GetMother();
         bool paternal = father != null && PawnRelationDefOf.Grandparent.Worker.InRelation(father, other);
         bool maternal = mother != null && PawnRelationDefOf.Grandparent.Worker.InRelation(mother, other);
-        if (paternal == maternal)
+        if (!paternal && !maternal)
             return false;
 
-        if (paternal)
-        {
-            label = T(other.gender == Gender.Female ? "MilkCum.Kin.PaternalGreatGrandmother" : "MilkCum.Kin.PaternalGreatGrandfather");
-            return !string.IsNullOrEmpty(label);
-        }
-
-        label = T(other.gender == Gender.Female ? "MilkCum.Kin.MaternalGreatGrandmother" : "MilkCum.Kin.MaternalGreatGrandfather");
+        string pLab = paternal ? T(other.gender == Gender.Female ? "MilkCum.Kin.PaternalGreatGrandmother" : "MilkCum.Kin.PaternalGreatGrandfather") : null;
+        string mLab = maternal ? T(other.gender == Gender.Female ? "MilkCum.Kin.MaternalGreatGrandmother" : "MilkCum.Kin.MaternalGreatGrandfather") : null;
+        label = JoinDual(pLab, mLab);
         return !string.IsNullOrEmpty(label);
     }
 
@@ -511,35 +759,38 @@ public static class ChineseKinshipHelper
     static bool TryGranduncleOrGrandaunt(Pawn self, Pawn other, out string label)
     {
         label = null;
-        Pawn gpLink = FindGrandparentSiblingLink(self, other);
-        if (gpLink == null)
-            return false;
+        Pawn father = self.GetFather();
+        Pawn mother = self.GetMother();
+        string pLab = null;
+        string mLab = null;
 
-        bool paternalGp = IsPaternalGrandparent(self, gpLink);
-        bool maternalGp = IsMaternalGrandparent(self, gpLink);
-        if (paternalGp == maternalGp)
-            return false;
-
-        if (paternalGp)
+        if (father != null)
         {
-            if (other.gender == Gender.Male)
+            foreach (Pawn gp in new[] { father.GetFather(), father.GetMother() })
             {
-                bool older = IsOlderThan(other, gpLink);
-                label = T(older ? "MilkCum.Kin.PaternalGranduncleOlder" : "MilkCum.Kin.PaternalGranduncleYounger");
+                if (gp == null || !IsSiblingOrHalf(other, gp)) continue;
+                if (other.gender == Gender.Male)
+                    pLab = T(IsOlderThan(other, gp) ? "MilkCum.Kin.PaternalGranduncleOlder" : "MilkCum.Kin.PaternalGranduncleYounger");
+                else if (other.gender == Gender.Female)
+                    pLab = T("MilkCum.Kin.PaternalGrandaunt");
+                break;
             }
-            else if (other.gender == Gender.Female)
-                label = T("MilkCum.Kin.PaternalGrandaunt");
-            else
-                return false;
-            return !string.IsNullOrEmpty(label);
+        }
+        if (mother != null)
+        {
+            foreach (Pawn gp in new[] { mother.GetFather(), mother.GetMother() })
+            {
+                if (gp == null || !IsSiblingOrHalf(other, gp)) continue;
+                if (other.gender == Gender.Male)
+                    mLab = T("MilkCum.Kin.MaternalGranduncle");
+                else if (other.gender == Gender.Female)
+                    mLab = T("MilkCum.Kin.MaternalGrandaunt");
+                break;
+            }
         }
 
-        if (other.gender == Gender.Male)
-            label = T("MilkCum.Kin.MaternalGranduncle");
-        else if (other.gender == Gender.Female)
-            label = T("MilkCum.Kin.MaternalGrandaunt");
-        else
-            return false;
+        if (string.IsNullOrEmpty(pLab) && string.IsNullOrEmpty(mLab)) return false;
+        label = JoinDual(pLab, mLab);
         return !string.IsNullOrEmpty(label);
     }
 

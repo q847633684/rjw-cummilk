@@ -28,47 +28,9 @@ public static class Patch_NanoBodysuitGraphic
         string path = NanoBodysuitUtility.ResolveBodyGraphicPath(pawn, bodyType, basePath);
         Vector2 drawSize = apparel.def.graphicData?.drawSize ?? Vector2.one;
         Graphic graphic = GraphicDatabase.Get<Graphic_Multi>(path, ShaderDatabase.Cutout, drawSize, apparel.DrawColor);
-        graphic = LatexApparelVisualCache.StylizeWornGraphic(graphic, apparel);
+        graphic = LatexApparelVisualCache.StylizeWornGraphic(graphic, apparel, isHood: false);
         rec = new ApparelGraphicRecord(graphic, apparel);
         __result = graphic != null;
-        return false;
-    }
-}
-
-[HarmonyPatch(typeof(Pawn_ApparelTracker), nameof(Pawn_ApparelTracker.IsLocked))]
-public static class Patch_NanoBodysuitIsLocked
-{
-    public static void Postfix(Apparel apparel, ref bool __result)
-    {
-        if (__result || apparel == null) return;
-        Comp_NanoBodysuit comp = apparel.TryGetComp<Comp_NanoBodysuit>();
-        if (comp != null && comp.AnyLocked)
-            __result = true;
-    }
-}
-
-[HarmonyPatch]
-public static class Patch_NanoBodysuitTryDrop
-{
-    static AccessTools.FieldRef<Pawn_ApparelTracker, Pawn> _pawnField;
-
-    public static bool Prepare()
-    {
-        _pawnField = AccessTools.FieldRefAccess<Pawn_ApparelTracker, Pawn>("pawn");
-        return _pawnField != null;
-    }
-
-    public static MethodBase TargetMethod()
-        => AccessTools.Method(typeof(Pawn_ApparelTracker), nameof(Pawn_ApparelTracker.TryDrop),
-            new[] { typeof(Apparel), typeof(Apparel).MakeByRefType(), typeof(IntVec3), typeof(bool) });
-
-    public static bool Prefix(Pawn_ApparelTracker __instance, Apparel ap, ref bool __result)
-    {
-        Comp_NanoBodysuit comp = ap?.TryGetComp<Comp_NanoBodysuit>();
-        if (comp == null || !comp.AnyLocked) return true;
-        Pawn pawn = __instance != null ? _pawnField(__instance) : null;
-        if (pawn != null && pawn.Dead) return true;
-        __result = false;
         return false;
     }
 }

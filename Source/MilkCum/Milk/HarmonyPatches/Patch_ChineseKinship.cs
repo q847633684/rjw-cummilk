@@ -43,7 +43,7 @@ public static class Patch_ChineseKinship_GetRelationsString
         if (ChineseKinshipHelper.ShouldApply && relations != null && relations.Count > 0)
             __result = ChineseKinshipHelper.FormatRelationsString(selPawnForSocialInfo, other, relations, __result);
         else
-            __result = ChineseKinshipHelper.AppendMilkKinshipLabels(selPawnForSocialInfo, other, __result);
+            __result = ChineseKinshipHelper.AppendExtraKinshipLabels(selPawnForSocialInfo, other, __result);
     }
 
     static void EnsureFields(System.Type entryType)
@@ -52,5 +52,30 @@ public static class Patch_ChineseKinship_GetRelationsString
             return;
         _otherPawnField = AccessTools.Field(entryType, "otherPawn");
         _relationsField = AccessTools.Field(entryType, "relations");
+    }
+}
+
+/// <summary>点子 C：社交卡悬停附加多路径宗族/乳亲/活性契约称谓详单。</summary>
+[HarmonyPatch]
+public static class Patch_ChineseKinship_GetPawnRowTooltip
+{
+    static FieldInfo _otherPawnField;
+
+    static MethodBase TargetMethod() =>
+        AccessTools.Method(typeof(SocialCardUtility), "GetPawnRowTooltip");
+
+    static bool Prepare() => TargetMethod() != null;
+
+    public static void Postfix(object entry, Pawn selPawnForSocialInfo, ref string __result)
+    {
+        if (entry == null || selPawnForSocialInfo == null) return;
+        if (_otherPawnField == null)
+            _otherPawnField = AccessTools.Field(entry.GetType(), "otherPawn");
+        Pawn other = _otherPawnField?.GetValue(entry) as Pawn;
+        if (other == null) return;
+
+        string breakdown = ChineseKinshipHelper.BuildKinshipTooltipBreakdown(selPawnForSocialInfo, other);
+        if (string.IsNullOrEmpty(breakdown)) return;
+        __result = string.IsNullOrEmpty(__result) ? breakdown : __result + "\n\n" + breakdown;
     }
 }

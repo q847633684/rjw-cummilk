@@ -14,7 +14,12 @@
             <li Class="PatchOperationAdd">
                 <xpath>Defs/ThingDef[defName="Cumpilation_Cum"]/comps</xpath>
                 <value>
-                    <li Class="MilkCum.Milk.Comps.CompProperties_DonorSemen"/>
+                    <li Class="MilkCum.Milk.Comps.CompProperties_DonorSemen">
+                        <decayPerDayRoom>0.15</decayPerDayRoom>
+                        <decayPerDayChilled>0.04</decayPerDayChilled>
+                        <decayPerDayFrozen>0.01</decayPerDayFrozen>
+                        <decayPerDayCryo>0.0</decayPerDayCryo>
+                    </li>
                 </value>
             </li>
         </operations>

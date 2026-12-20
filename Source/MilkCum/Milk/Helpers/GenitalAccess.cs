@@ -44,8 +44,11 @@ public static class GenitalAccess
             failKey = "MilkCum.FailGenitalChastityLocked";
             return false;
         }
-        if (!NanoBodysuitUtility.CanQueryBodyAccess(wearer, out failKey))
+        if (!NanoBodysuitUtility.CanQueryGenitalAccess(wearer))
+        {
+            failKey = "MilkCum.NanoSuitBodyLocked";
             return false;
+        }
         if (RjwBondageHelper.WearingVaginaChastity(wearer)
             && !RjwBondageHelper.CanUnlockAllGenitalSeals(actor, wearer))
         {
@@ -77,7 +80,7 @@ public static class GenitalAccess
                 failKey = "MilkCum.PortableCumPumpToggleDenied";
                 return false;
             }
-            if (!BondagePumpToggleAuth.CanOperate(actor, wearer, pump))
+            if (!RjwBondageHelper.HasMatchingHolokey(actor, pump))
             {
                 failKey = pump.TryGetComp<Comp_PortableVaginaPump>() != null
                     ? "MilkCum.PortableVaginaPumpNeedKeyOperator"

@@ -658,7 +658,7 @@ public partial class CompMilkCumMilkable : CompMilkable
             milkingSpot?.intensityMode ?? MilkingIntensityMode.Normal, drainRatio);
         LactationPhysiologyHelper.EndSessionDrain(this);
         if (milkingSpot != null && MilkCumSettings.enableInflammationModel)
-            lactHediff?.TryGetComp<HediffComp_MilkCumLactating>()?.AddInflammationPulse(milkingSpot.InflammationPulse());
+            lactHediff?.TryGetComp<HediffComp_MilkCumLactating>()?.AddInflammationPulse(milkingSpot.InflammationPulse() * IdeoCompat.MilkerInflammationMultiplier(doer));
         LactationSocialHelper.NotifyGatherAmbienceEffects(pawn, milkingSpot);
         LactationSocialHelper.TryMomTeaChatOnActivity(pawn);
         // 仅自挤走机格时算机挤 θ；他人近台带 TargetB 仍是贴身手挤

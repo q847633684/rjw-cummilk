@@ -150,7 +150,18 @@ public static class GenitalStateSync
         return testes != null && testes.vasectomized;
     }
 
-    /// <summary>实时精子活力（0..1）；结扎、无生育能力或无液假体返回 0。</summary>
+    /// <summary>综合 RimWorld Fertility 属性与 RJW reproduction 生理能力。</summary>
+    public static float GetPawnFertilityFactor(Pawn pawn)
+    {
+        if (pawn == null) return 0f;
+        float statFert = StatDefOf.Fertility != null ? pawn.GetStatValue(StatDefOf.Fertility) : 1f;
+        float rjwRepro = xxx.reproduction != null ? (pawn.health?.capacities?.GetLevel(xxx.reproduction) ?? 1f) : 1f;
+        float fert = StatDefOf.Fertility != null ? Mathf.Min(statFert, rjwRepro) : rjwRepro;
+        if (fert <= 0.001f) return 0f;
+        return Mathf.Clamp(fert, 0.05f, 1.35f);
+    }
+
+    /// <summary>实时精子活力（0..1）；结扎、无生育能力、Fertility 归零或无液假体返回 0。</summary>
     public static float ComputeSpermVitality(Pawn pawn)
     {
         if (pawn?.health?.hediffSet == null) return 0f;
@@ -164,14 +175,17 @@ public static class GenitalStateSync
         SamplePenisFluid(pawn, out float fluidAmount, out _, out int count);
         if (count <= 0 || fluidAmount <= 0.001f) return 0f;
 
+        float fertilityFactor = GetPawnFertilityFactor(pawn);
+        if (fertilityFactor <= 0.001f) return 0f;
+
         float health = pawn.health?.summaryHealth?.SummaryHealthPercent ?? 0.85f;
         float blueBalls = pawn.health.hediffSet.GetFirstHediffOfDef(DefOfs.Cumpilation_BlueBalls)?.Severity ?? 0f;
         float drained = pawn.health.hediffSet.GetFirstHediffOfDef(DefOfs.Cumpilation_Drained)?.Severity ?? 0f;
         int age = SexUtility.ScaleToHumanAge(pawn);
         float ageFactor = age > 55 ? Mathf.Clamp(1f - (age - 55) * 0.01f, 0.55f, 1f) : 1f;
 
-        float raw = (0.85f * health * ageFactor) + (0.15f * blueBalls) - (0.50f * drained);
-        return Mathf.Clamp(raw, 0.15f, 1f);
+        float raw = ((0.85f * health * ageFactor) + (0.15f * blueBalls) - (0.50f * drained)) * fertilityFactor;
+        return Mathf.Clamp(raw, 0.10f, 1f);
     }
 
     public static string BuildTestesTip(Pawn pawn, Hediff_MilkCumGenitalTestes testes)
@@ -191,6 +205,9 @@ public static class GenitalStateSync
             sb.AppendLine("MilkCum.GenitalTestes.StatusInfertile".Translate());
         else
             sb.AppendLine("MilkCum.GenitalTestes.StatusNormal".Translate());
+
+        if (!testes.vasectomized)
+            sb.AppendLine("MilkCum.GenitalTestes.Fertility".Translate(GetPawnFertilityFactor(pawn).ToStringPercent()));
 
         sb.AppendLine("MilkCum.GenitalTestes.ExpectedOutput".Translate(fluidLabel, ml.ToString("F1"), units.ToString("F2")));
         if (penisCount > 1)

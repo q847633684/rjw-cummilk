@@ -4,6 +4,7 @@
 		<defName>Cumpilation_Cum</defName>
 		<label>cum</label>
 		<description>Gathered cum.</description>
+		<tickerType>Rare</tickerType>
 		<thingCategories>
 			<li>AnimalProductRaw</li>
 		</thingCategories>

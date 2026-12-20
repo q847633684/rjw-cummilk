@@ -458,6 +458,7 @@
     <MilkCum.GenitalTestes.StatusVasectomized>状态：已结扎（无生育力）</MilkCum.GenitalTestes.StatusVasectomized>
     <MilkCum.GenitalTestes.StatusInfertile>状态：无生育力 / 假体</MilkCum.GenitalTestes.StatusInfertile>
     <MilkCum.GenitalTestes.StatusNormal>状态：可生育</MilkCum.GenitalTestes.StatusNormal>
+    <MilkCum.GenitalTestes.Fertility>生育力系数：{0}</MilkCum.GenitalTestes.Fertility>
     <MilkCum.GenitalTestes.ExpectedOutput>预期单次{0}：约 {1} mL（{2} 份）</MilkCum.GenitalTestes.ExpectedOutput>
     <MilkCum.GenitalTestes.PenisCount>关联阴茎数量：{0}</MilkCum.GenitalTestes.PenisCount>
     <MilkCum.GenitalTestes.BlueBalls>蓄精程度：{0}</MilkCum.GenitalTestes.BlueBalls>
@@ -482,6 +483,74 @@
     <MilkCum.GenitalDevice.NormalPump>便携泵（常规抽吸）</MilkCum.GenitalDevice.NormalPump>
     <MilkCum.GenitalDevice.PumpOff>便携泵（已关）</MilkCum.GenitalDevice.PumpOff>
     <MilkCum.GenitalDevice.Free>敞开 / 无约束</MilkCum.GenitalDevice.Free>
+    <!-- 冷链冻精、灌注注射与结扎复通 -->
+    <MilkCum.DonorSemenColdTier.Cryo>保存状态：液氮冷链（0%/天）</MilkCum.DonorSemenColdTier.Cryo>
+    <MilkCum.DonorSemenColdTier.Frozen>保存状态：冰库冻结（≤0°C，−{0}%/天）</MilkCum.DonorSemenColdTier.Frozen>
+    <MilkCum.DonorSemenColdTier.Chilled>保存状态：冷藏（0–10°C，−{0}%/天）</MilkCum.DonorSemenColdTier.Chilled>
+    <MilkCum.DonorSemenColdTier.Room>保存状态：常温（>10°C，−{0}%/天）</MilkCum.DonorSemenColdTier.Room>
+    <MilkCum.DonorSemenMixedBlocked>禁止混用不同供体的精液样品。</MilkCum.DonorSemenMixedBlocked>
+    <MilkCum.CryoBank.Active>冷链状态：运行中（零衰减、停腐）</MilkCum.CryoBank.Active>
+    <MilkCum.CryoBank.Reserve>冷链状态：断电余冷（剩余 {0} 天）</MilkCum.CryoBank.Reserve>
+    <MilkCum.CryoBank.Offline>冷链状态：已失效（无冷却）</MilkCum.CryoBank.Offline>
+    <MilkCum.SemenInjectionNoVagina>{0} 无法接受阴道精液灌注。</MilkCum.SemenInjectionNoVagina>
+    <MilkCum.SemenInjectionSuccess>{0} 已完成精液灌注。</MilkCum.SemenInjectionSuccess>
+    <MilkCum.SemenInjectionSuccessPregnant>{0} 已完成精液灌注并成功受孕。</MilkCum.SemenInjectionSuccessPregnant>
+    <MilkCum.VasectomyDone>{0} 已完成输精管结扎（精子活力归零）。</MilkCum.VasectomyDone>
+    <MilkCum.VasectomyReversalDone>{0} 已完成输精管复通（生育力已恢复）。</MilkCum.VasectomyReversalDone>
+    <!-- 精细中式称谓与活性契约标签 -->
+    <MilkCum.Kin.DualJoin>{0}兼{1}</MilkCum.Kin.DualJoin>
+    <MilkCum.Kin.HalfSameFather>同父异母</MilkCum.Kin.HalfSameFather>
+    <MilkCum.Kin.HalfSameMother>同母异父</MilkCum.Kin.HalfSameMother>
+    <MilkCum.Kin.FathersOlderBrothersWife>伯母</MilkCum.Kin.FathersOlderBrothersWife>
+    <MilkCum.Kin.FathersYoungerBrothersWife>婶婶</MilkCum.Kin.FathersYoungerBrothersWife>
+    <MilkCum.Kin.FathersSistersHusband>姑父</MilkCum.Kin.FathersSistersHusband>
+    <MilkCum.Kin.MothersBrothersWife>舅妈</MilkCum.Kin.MothersBrothersWife>
+    <MilkCum.Kin.MothersSistersHusband>姨父</MilkCum.Kin.MothersSistersHusband>
+    <MilkCum.Kin.ZhoLiOlder>妯娌（大嫂）</MilkCum.Kin.ZhoLiOlder>
+    <MilkCum.Kin.ZhoLiYounger>妯娌（弟媳）</MilkCum.Kin.ZhoLiYounger>
+    <MilkCum.Kin.LianJinOlder>连襟（大姨夫）</MilkCum.Kin.LianJinOlder>
+    <MilkCum.Kin.LianJinYounger>连襟（小姨夫）</MilkCum.Kin.LianJinYounger>
+    <MilkCum.Kin.LatexProducer>活性乳胶产主</MilkCum.Kin.LatexProducer>
+    <MilkCum.Kin.LatexKeyholder>锁钥持有人</MilkCum.Kin.LatexKeyholder>
+    <MilkCum.Kin.LatexCaptive>受锁对象</MilkCum.Kin.LatexCaptive>
+    <MilkCum.Kin.TooltipHeader>关系详单：</MilkCum.Kin.TooltipHeader>
+    <!-- 纳米紧身衣与持钥菜单 -->
+    <MilkCum.NanoWardrobeGizmo>调整纳米衣</MilkCum.NanoWardrobeGizmo>
+    <MilkCum.NanoWardrobeGizmoDesc>打开纳米衣控制菜单（仅未上锁时显示）。上锁后请选中持钥人右键穿戴者操作。</MilkCum.NanoWardrobeGizmoDesc>
+    <MilkCum.NanoRightClickControl>调整 {0} 的纳米衣...</MilkCum.NanoRightClickControl>
+    <MilkCum.NanoRightClickRemote>远程操控 {0}...</MilkCum.NanoRightClickRemote>
+    <MilkCum.NanoRightClickPump>调整 {0} 的 {1}...</MilkCum.NanoRightClickPump>
+    <MilkCum.NanoRightClickRemotePump>远程操控 {0} 的 {1}...</MilkCum.NanoRightClickRemotePump>
+    <MilkCum.NanoUnreachable>无法到达</MilkCum.NanoUnreachable>
+    <MilkCum.NanoMenuBody>身体拟态（当前：{0}）...</MilkCum.NanoMenuBody>
+    <MilkCum.NanoMenuHood>头套拟态（当前：{0}）...</MilkCum.NanoMenuHood>
+    <MilkCum.NanoMenuBreasts>胸部...</MilkCum.NanoMenuBreasts>
+    <MilkCum.NanoMenuGenitals>下体...</MilkCum.NanoMenuGenitals>
+    <MilkCum.NanoStyleBase>基础</MilkCum.NanoStyleBase>
+    <MilkCum.NanoStyleTransparent>透明</MilkCum.NanoStyleTransparent>
+    <MilkCum.NanoStyleObsidian>曜黑</MilkCum.NanoStyleObsidian>
+    <MilkCum.NanoStyleInvisible>隐形</MilkCum.NanoStyleInvisible>
+    <MilkCum.NanoLockToggleToUnlock>{0}：锁定 → 开锁</MilkCum.NanoLockToggleToUnlock>
+    <MilkCum.NanoLockToggleToLock>{0}：开锁 → 锁定</MilkCum.NanoLockToggleToLock>
+    <MilkCum.NanoBreastsLock>胸部锁</MilkCum.NanoBreastsLock>
+    <MilkCum.NanoGenitalsLock>下体锁</MilkCum.NanoGenitalsLock>
+    <MilkCum.NanoOpeningToOpen>开口：关 → 开</MilkCum.NanoOpeningToOpen>
+    <MilkCum.NanoOpeningToClose>开口：开 → 关</MilkCum.NanoOpeningToClose>
+    <MilkCum.NanoPumpBasic>基础</MilkCum.NanoPumpBasic>
+    <MilkCum.NanoPumpForced>强榨</MilkCum.NanoPumpForced>
+    <MilkCum.NanoMenuBreastPump>吸奶泵（当前：{0}）...</MilkCum.NanoMenuBreastPump>
+    <MilkCum.NanoMenuCumPump>吸精泵（当前：{0}）...</MilkCum.NanoMenuCumPump>
+    <MilkCum.NanoMenuVaginaPump>吸阴泵（当前：{0}）...</MilkCum.NanoMenuVaginaPump>
+    <MilkCum.NanoMenuGenitalPump>吸精/吸阴泵（当前：{0}）...</MilkCum.NanoMenuGenitalPump>
+    <MilkCum.NanoPlugWearToRemove>后庭肛塞：佩戴 → 撤去</MilkCum.NanoPlugWearToRemove>
+    <MilkCum.NanoPlugRemoveToWear>后庭肛塞：撤去 → 佩戴</MilkCum.NanoPlugRemoveToWear>
+    <MilkCum.NanoRemoteStandbyToggle>远程待机：{0}</MilkCum.NanoRemoteStandbyToggle>
+    <MilkCum.NanoSlitBreasts>胸口</MilkCum.NanoSlitBreasts>
+    <MilkCum.NanoSlitGenitals>下体</MilkCum.NanoSlitGenitals>
+    <MilkCum.NanoSlitAnus>后庭/塞</MilkCum.NanoSlitAnus>
+    <MilkCum.NanoOpeningsInspect>当前开口：{0}</MilkCum.NanoOpeningsInspect>
+    <MilkCum.NanoStateOn>开</MilkCum.NanoStateOn>
+    <MilkCum.NanoStateOff>关</MilkCum.NanoStateOff>
     <!-- 精简悬停（哺乳期 / 饱食度） -->
     <MilkCum.TipFlow>流速：{0} / 天</MilkCum.TipFlow>
     <MilkCum.TipFlowFull>流速：0（池满）</MilkCum.TipFlowFull>
@@ -786,14 +855,14 @@
     <MilkCum.BedsideStationEat>食用 {0}</MilkCum.BedsideStationEat>
     <MilkCum.BedsideStationNotAllowed>不可食用（产主名单或食物限制）</MilkCum.BedsideStationNotAllowed>
     <MilkCum.NanoSuitInspect>身体：{0}（{2}）。头套：{1}（{3}）。</MilkCum.NanoSuitInspect>
-    <MilkCum.NanoBodyNone>不穿</MilkCum.NanoBodyNone>
-    <MilkCum.NanoBodySuit>连体衣</MilkCum.NanoBodySuit>
-    <MilkCum.NanoBodyRobe>袍</MilkCum.NanoBodyRobe>
-    <MilkCum.NanoBodyHarness>束带</MilkCum.NanoBodyHarness>
-    <MilkCum.NanoHoodNone>不戴</MilkCum.NanoHoodNone>
-    <MilkCum.NanoHoodPlain>普通头套</MilkCum.NanoHoodPlain>
-    <MilkCum.NanoHoodCat>猫头套</MilkCum.NanoHoodCat>
-    <MilkCum.NanoHoodGlory>露嘴头套</MilkCum.NanoHoodGlory>
+    <MilkCum.NanoBodyNone>收回</MilkCum.NanoBodyNone>
+    <MilkCum.NanoBodySuit>活性紧身衣</MilkCum.NanoBodySuit>
+    <MilkCum.NanoBodyRobe>乳胶袍</MilkCum.NanoBodyRobe>
+    <MilkCum.NanoBodyHarness>活性束带</MilkCum.NanoBodyHarness>
+    <MilkCum.NanoHoodNone>收回</MilkCum.NanoHoodNone>
+    <MilkCum.NanoHoodPlain>全包</MilkCum.NanoHoodPlain>
+    <MilkCum.NanoHoodCat>猫耳</MilkCum.NanoHoodCat>
+    <MilkCum.NanoHoodGlory>露嘴</MilkCum.NanoHoodGlory>
     <MilkCum.NanoLocked>已锁</MilkCum.NanoLocked>
     <MilkCum.NanoUnlocked>未锁</MilkCum.NanoUnlocked>
     <MilkCum.NanoBodyForm>身体：{0}</MilkCum.NanoBodyForm>

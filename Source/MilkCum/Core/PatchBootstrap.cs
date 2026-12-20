@@ -61,6 +61,7 @@ public static class PatchBootstrap
         OnaholeCompat.ApplyPatches(harmony);
         RimworldAnimationsCompat.ApplyPatches(harmony);
         DubsBadHygieneCompat.ApplyToiletPlugPatches(harmony);
+        RjwGenesCompat.ApplyPatches(harmony);
         // 5) RJW（含需挂的类型；统一用主 Harmony id）
         RjwPatchBootstrap.Apply(harmony, asmTypes);
 

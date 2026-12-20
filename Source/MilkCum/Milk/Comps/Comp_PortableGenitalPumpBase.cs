@@ -306,6 +306,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
             if (wearer.needs?.food != null)
                 wearer.needs.food.CurLevel = Mathf.Max(0f, wearer.needs.food.CurLevel - 0.01f);
         }
+        MilkCum.Compat.IdeoCompat.NotifyGenitalPumpOrgasm(wearer, forcedActive);
     }
 
     /// <summary>泵开着且未被其它贞操挡时，每 Rare 一次；吸阴泵用来抽 Cumflation。</summary>
@@ -407,19 +408,11 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
     {
         foreach (Gizmo g in base.CompGetWornGizmosExtra())
             yield return g;
-        Apparel apparel = parent as Apparel;
-        Pawn wearer = apparel?.Wearer;
         if (MilkCum.Milk.Helpers.NanoBodysuitUtility.IsNanoSuit(parent))
-        {
-            if (IsLockedPump && apparel != null
-                && MilkCum.Milk.Helpers.NanoBodysuitUtility.NanoPumpShouldRun(apparel, breast: false)
-                && GetCompOn(apparel, wearer) == this)
-                yield return MakeForcedModeGizmo();
             yield break;
-        }
-        yield return MakeToggleGizmo();
         if (IsLockedPump)
-            yield return MakeForcedModeGizmo();
+            yield break;
+        yield return MakeToggleGizmo();
     }
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
@@ -432,84 +425,13 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
 
     Command_Toggle MakeToggleGizmo()
     {
-        Pawn wearer = (parent as Apparel)?.Wearer;
-        bool locked = IsLockedPump;
-        var g = new Command_Toggle
+        return new Command_Toggle
         {
             defaultLabel = autoPump ? $"{KeyPrefix}On".Translate() : $"{KeyPrefix}Off".Translate(),
-            defaultDesc = locked
-                ? $"{KeyPrefix}LockedToggleDesc".Translate()
-                : $"{KeyPrefix}ToggleDesc".Translate(),
+            defaultDesc = $"{KeyPrefix}ToggleDesc".Translate(),
             icon = GizmoIcon,
             isActive = () => autoPump,
-            toggleAction = () =>
-            {
-                if (!TryAuthorizeToggle(wearer, out string fail))
-                {
-                    if (!fail.NullOrEmpty())
-                        Messages.Message(fail.Translate(), wearer, MessageTypeDefOf.RejectInput, false);
-                    return;
-                }
-                autoPump = !autoPump;
-            }
+            toggleAction = () => autoPump = !autoPump
         };
-        if (wearer != null && !TryAuthorizeToggle(wearer, out string reasonKey))
-            g.Disable(reasonKey.NullOrEmpty() ? $"{KeyPrefix}ToggleDenied".Translate() : reasonKey.Translate());
-        return g;
-    }
-
-    Command_Toggle MakeForcedModeGizmo()
-    {
-        Pawn wearer = (parent as Apparel)?.Wearer;
-        var g = new Command_Toggle
-        {
-            defaultLabel = ForcedMode
-                ? "MilkCum.PortableGenitalPumpForcedOn".Translate()
-                : "MilkCum.PortableGenitalPumpForcedOff".Translate(),
-            defaultDesc = "MilkCum.PortableGenitalPumpForcedDesc".Translate(),
-            icon = GizmoIcon,
-            isActive = () => ForcedMode,
-            toggleAction = () =>
-            {
-                if (!TryAuthorizeToggle(wearer, out string fail))
-                {
-                    if (!fail.NullOrEmpty())
-                        Messages.Message(fail.Translate(), wearer, MessageTypeDefOf.RejectInput, false);
-                    return;
-                }
-                bool next = !ForcedMode;
-                ForEachGenitalPump(parent as Apparel, c => c.SetForcedMode(next));
-            }
-        };
-        if (wearer != null && !TryAuthorizeToggle(wearer, out string reasonKey))
-            g.Disable(reasonKey.NullOrEmpty() ? $"{KeyPrefix}ToggleDenied".Translate() : reasonKey.Translate());
-        return g;
-    }
-
-    /// <summary>无锁自管；带锁仅当前选中或穿戴者本人且过 <see cref="GenitalAccessKind.TogglePump"/>。</summary>
-    bool TryAuthorizeToggle(Pawn wearer, out string failKey)
-    {
-        failKey = null;
-        if (!IsLockedPump)
-            return true;
-        if (wearer == null)
-        {
-            failKey = $"{KeyPrefix}ToggleDenied";
-            return false;
-        }
-        if (Find.Selector?.SelectedPawns != null)
-        {
-            for (int i = 0; i < Find.Selector.SelectedPawns.Count; i++)
-            {
-                Pawn p = Find.Selector.SelectedPawns[i];
-                if (GenitalAccess.Can(GenitalAccessKind.TogglePump, p, wearer, out failKey))
-                    return true;
-            }
-        }
-        if (GenitalAccess.Can(GenitalAccessKind.TogglePump, wearer, wearer, out failKey))
-            return true;
-        if (failKey.NullOrEmpty())
-            failKey = $"{KeyPrefix}NeedKeyOperator";
-        return false;
     }
 }

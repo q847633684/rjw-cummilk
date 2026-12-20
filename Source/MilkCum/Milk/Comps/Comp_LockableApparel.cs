@@ -160,8 +160,9 @@ public class Comp_LockableApparel : ThingComp
         Comp_NanoBodysuit nano = parent.TryGetComp<Comp_NanoBodysuit>();
         if (nano != null)
         {
-            nano.SetSideLocked(true, true);
-            nano.SetSideLocked(false, true);
+            nano.SetHoodLocked(true);
+            nano.SetBreastsLocked(true);
+            nano.SetGenitalsLocked(true);
         }
 
         Thing holokey = RjwBondageHelper.CreateStampedHolokey(lockName, lockKey, lockProducer);
@@ -177,8 +178,9 @@ public class Comp_LockableApparel : ThingComp
                 lockProducer = null;
                 if (nano != null)
                 {
-                    nano.SetSideLocked(true, false);
-                    nano.SetSideLocked(false, false);
+                    nano.SetHoodLocked(false);
+                    nano.SetBreastsLocked(false);
+                    nano.SetGenitalsLocked(false);
                 }
                 return false;
             }
@@ -229,13 +231,15 @@ public class Comp_LockableApparel : ThingComp
             Comp_NanoBodysuit srcNano = source.parent?.TryGetComp<Comp_NanoBodysuit>();
             if (srcNano != null)
             {
-                nano.SetSideLocked(true, srcNano.BodyLocked);
-                nano.SetSideLocked(false, srcNano.HoodLocked);
+                nano.SetHoodLocked(srcNano.HoodLocked);
+                nano.SetBreastsLocked(srcNano.BreastsLocked);
+                nano.SetGenitalsLocked(srcNano.GenitalsLocked);
             }
             else
             {
-                nano.SetSideLocked(true, true);
-                nano.SetSideLocked(false, true);
+                nano.SetHoodLocked(true);
+                nano.SetBreastsLocked(true);
+                nano.SetGenitalsLocked(true);
             }
         }
     }
@@ -269,8 +273,9 @@ public class Comp_LockableApparel : ThingComp
         Comp_NanoBodysuit nano = parent.TryGetComp<Comp_NanoBodysuit>();
         if (nano != null)
         {
-            nano.SetSideLocked(true, false);
-            nano.SetSideLocked(false, false);
+            nano.SetHoodLocked(false);
+            nano.SetBreastsLocked(false);
+            nano.SetGenitalsLocked(false);
         }
     }
 

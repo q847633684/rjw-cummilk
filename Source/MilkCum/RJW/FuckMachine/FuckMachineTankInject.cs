@@ -4,6 +4,7 @@ using Cumpilation;
 using Cumpilation.Common;
 using Cumpilation.Cumflation;
 using Cumpilation.Gathering;
+using MilkCum.Compat;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.HarmonyPatches;
@@ -251,6 +252,7 @@ public static class FuckMachineTankInject
             CumflationUtility.GiveCumflationThoughts(recipient);
         if (hed.Severity > 1.01f)
             CumflationUtility.TryQueueOverflowingCumflation(recipient);
+        RjwGenesCompat.NotifyExternalInflation(recipient);
     }
 
     static bool CanApplyStuffing(Pawn recipient, SexFluidDef fluid, float fluidAmount, out float sev, out Hediff hed)
@@ -270,6 +272,7 @@ public static class FuckMachineTankInject
     {
         hed.Severity = Mathf.Min(1f, hed.Severity + Mathf.Min(1f, sev));
         FluidUtility.StoreFluidSource(hed, producer, fluid, fluidAmount);
+        RjwGenesCompat.NotifyExternalInflation(recipient);
     }
 
     public static bool HasDrainableFluid(Pawn pawn, FuckMachineOrifice orifice, float minSeverity = 0.001f)

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MilkCum.Compat;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
@@ -98,6 +99,7 @@ public static class RJWBreastVisualSync
             if (h is not ISexPartHediff isp) continue;
             HediffComp_SexPart comp = isp.GetPartComp();
             if (comp == null) continue;
+            if (ShouldSkipExternalOverride(h, comp, pawn, milk, i)) continue;
 
             ScratchSeenIds.Add(id);
             milk.visualLastAppliedDelta.TryGetValue(id, out float lastDelta);
@@ -213,6 +215,47 @@ public static class RJWBreastVisualSync
     {
         if (h != null && h.loadID >= 0) return h.loadID;
         return -1 - index;
+    }
+
+    /// <summary>该乳房当前的 ForceSize 是否由本模施加。</summary>
+    public static bool IsMilkCumOwnedForce(CompMilkCumMilkable milk, Hediff h, int index = -1)
+    {
+        if (milk?.visualForcedBreastIds == null || milk.visualForcedBreastIds.Count == 0 || h == null)
+            return false;
+        if (h.loadID >= 0)
+            return milk.visualForcedBreastIds.Contains(h.loadID);
+        if (index >= 0)
+            return milk.visualForcedBreastIds.Contains(BreastForceId(h, index));
+        return false;
+    }
+
+    /// <summary>
+    /// 检测外部覆写（第三方 ForceSize、绕开 baseSize 直接改 Severity、或 rjw_genes_no_breasts）。
+    /// 返回 true 时视觉涨乳必须跳过该乳房，且绝不调用 UnforceSize()，避免顶掉外部效果。
+    /// </summary>
+    public static bool ShouldSkipExternalOverride(Hediff h, HediffComp_SexPart comp, Pawn pawn, CompMilkCumMilkable milk, int index)
+    {
+        if (h == null || comp == null || pawn == null) return false;
+        bool owned = IsMilkCumOwnedForce(milk, h, index);
+        if (RjwGenesCompat.HasNoBreastsGene(pawn))
+        {
+            if (owned && milk != null)
+            {
+                int id = BreastForceId(h, index);
+                milk.visualForcedBreastIds?.Remove(id);
+                milk.visualLastAppliedDelta?.Remove(id);
+            }
+            return true;
+        }
+        if (!owned)
+        {
+            if (comp.HasForcedSize)
+                return true;
+            float expectedSev = Mathf.Max(0f, comp.baseSize / Mathf.Max(0.01f, pawn.BodySize));
+            if (Mathf.Abs(h.Severity - expectedSev) > 0.01f)
+                return true;
+        }
+        return false;
     }
 
     static void DirtyGraphics(Pawn pawn)

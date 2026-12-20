@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_MakeFrozenSemenStraw.label>制备冻精管</MilkCum_MakeFrozenSemenStraw.label>
+	<MilkCum_MakeFrozenSemenStraw.description>将单一供体的 3 份新鲜精液与 1 份中性胺封入低温冻精管中长期保存。</MilkCum_MakeFrozenSemenStraw.description>
+	<MilkCum_MakeFrozenSemenStraw.jobString>正在制备冻精管。</MilkCum_MakeFrozenSemenStraw.jobString>
+
+	<MilkCum_MakeDonorSyringeFromStraw.label>解冻灌装授精管（冻精管）</MilkCum_MakeDonorSyringeFromStraw.label>
+	<MilkCum_MakeDonorSyringeFromStraw.description>解冻 1 支冻精管并与医药搭配装入无菌授精注射器。</MilkCum_MakeDonorSyringeFromStraw.description>
+	<MilkCum_MakeDonorSyringeFromStraw.jobString>正在解冻灌装授精管。</MilkCum_MakeDonorSyringeFromStraw.jobString>
+
+	<MilkCum_MakeSemenInjectionSyringe_Fresh.label>灌装精液灌注注射器（新鲜精液）</MilkCum_MakeSemenInjectionSyringe_Fresh.label>
+	<MilkCum_MakeSemenInjectionSyringe_Fresh.description>将单一供体的 10 份新鲜精液与 1 钢材装填为大剂量精液灌注注射器。</MilkCum_MakeSemenInjectionSyringe_Fresh.description>
+	<MilkCum_MakeSemenInjectionSyringe_Fresh.jobString>正在灌装精液灌注注射器。</MilkCum_MakeSemenInjectionSyringe_Fresh.jobString>
+
+	<MilkCum_MakeSemenInjectionSyringe_Frozen.label>灌装精液灌注注射器（冻精管）</MilkCum_MakeSemenInjectionSyringe_Frozen.label>
+	<MilkCum_MakeSemenInjectionSyringe_Frozen.description>解冻单一供体的 3 支冻精管并与 1 钢材装填为大剂量精液灌注注射器。</MilkCum_MakeSemenInjectionSyringe_Frozen.description>
+	<MilkCum_MakeSemenInjectionSyringe_Frozen.jobString>正在灌装精液灌注注射器。</MilkCum_MakeSemenInjectionSyringe_Frozen.jobString>
+
+	<MilkCum_SemenInjectionSurgery.label>精液灌注术</MilkCum_SemenInjectionSurgery.label>
+	<MilkCum_SemenInjectionSurgery.description>由医生使用大剂量精液灌注注射器进行医疗级灌注并尝试受孕，感染风险低于自注。</MilkCum_SemenInjectionSurgery.description>
+	<MilkCum_SemenInjectionSurgery.jobString>正在进行精液灌注术。</MilkCum_SemenInjectionSurgery.jobString>
+
+	<MilkCum_Surgery_Vasectomy.label>输精管结扎术</MilkCum_Surgery_Vasectomy.label>
+	<MilkCum_Surgery_Vasectomy.description>切断并封闭输精管，使精子活力恒定为 0%（可通过复通手术恢复）。</MilkCum_Surgery_Vasectomy.description>
+	<MilkCum_Surgery_Vasectomy.jobString>正在进行输精管结扎术。</MilkCum_Surgery_Vasectomy.jobString>
+
+	<MilkCum_Surgery_VasectomyReversal.label>输精管复通术</MilkCum_Surgery_VasectomyReversal.label>
+	<MilkCum_Surgery_VasectomyReversal.description>显微外科重新连接输精管，恢复自然精子活力。</MilkCum_Surgery_VasectomyReversal.description>
+	<MilkCum_Surgery_VasectomyReversal.jobString>正在进行输精管复通术。</MilkCum_Surgery_VasectomyReversal.jobString>
+</LanguageData>

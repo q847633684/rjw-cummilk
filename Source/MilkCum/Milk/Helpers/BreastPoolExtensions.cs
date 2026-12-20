@@ -87,9 +87,14 @@ public static class BreastPoolExtensions
         => Mathf.Clamp(float.IsFinite(raw) ? raw : 1f, 0f, 3f);
 
     /// <summary>
-    /// 静息 Severity = baseSize/BodySize（不读 ForceSize 后的 parent.Severity，避免视觉涨乳反馈进容量）。
+    /// 静息 Severity：仅当该乳房正由本模 ForceSize 撑大（且无 rjw_genes_no_breasts）时读 baseSize/BodySize 防正反馈；
+    /// 其余情况实时读 hediff.Severity（自动兼容第三方 ForceSize 与直接改 Severity 的模组）。
     /// </summary>
     public static float GetRestingBreastSeverity(Hediff breastHediff)
+        => GetRestingBreastSeverity(breastHediff, -1);
+
+    /// <summary>带乳房序号重载（供未注册 loadID 的 Hediff 精确判定本模 ForceSize 归属）。</summary>
+    public static float GetRestingBreastSeverity(Hediff breastHediff, int breastIndex)
     {
         if (breastHediff == null) return 0f;
         try
@@ -100,8 +105,15 @@ public static class BreastPoolExtensions
                 Pawn p = breastHediff.pawn;
                 if (comp != null && p != null)
                 {
-                    float body = Mathf.Max(0.01f, p.BodySize);
-                    return Mathf.Max(0f, comp.baseSize / body);
+                    var milk = p.CompMilkCumMilkable();
+                    if (comp.HasForcedSize
+                        && MilkCum.RJW.RJWBreastVisualSync.IsMilkCumOwnedForce(milk, breastHediff, breastIndex)
+                        && !MilkCum.Compat.RjwGenesCompat.HasNoBreastsGene(p))
+                    {
+                        float body = Mathf.Max(0.01f, p.BodySize);
+                        return Mathf.Max(0f, comp.baseSize / body);
+                    }
+                    return Mathf.Max(0f, breastHediff.Severity);
                 }
             }
         }
@@ -109,14 +121,18 @@ public static class BreastPoolExtensions
         {
             Log.WarningOnce($"[MilkCum] GetRestingBreastSeverity failed: {e.Message}", 0x4D434607);
         }
-        return breastHediff.Severity;
+        return Mathf.Max(0f, breastHediff.Severity);
     }
 
-    /// <summary>读容量用的虚拟 Severity：静息 + 泌乳期 +0.15（不写回 Hediff；不钳到 1，允许 Enormous+）。见 RJWLactatingBreastSize。</summary>
+    /// <summary>读容量用的虚拟 Severity：静息基准 + 泌乳期 +0.15（不写回 Hediff；不钳到 1，允许 Enormous+）。见 RJWLactatingBreastSize。</summary>
     public static float GetLactatingBreastSeverityVirtual(Pawn pawn, Hediff breastHediff)
+        => GetLactatingBreastSeverityVirtual(pawn, breastHediff, -1);
+
+    /// <summary>带乳房序号重载，供池枚举实时传入序号。</summary>
+    public static float GetLactatingBreastSeverityVirtual(Pawn pawn, Hediff breastHediff, int breastIndex)
     {
         if (breastHediff == null) return 0f;
-        float sev = GetRestingBreastSeverity(breastHediff);
+        float sev = GetRestingBreastSeverity(breastHediff, breastIndex);
         if (MilkCum.RJW.RJWLactatingBreastSizeGameComponent.ShouldApplyVirtualBonus(pawn))
             sev += MilkCum.RJW.RJWLactatingBreastSizeGameComponent.LactatingSeverityBonus;
         return sev;
@@ -205,7 +221,7 @@ public static class BreastPoolExtensions
                 float fluid;
                 if (useRjwSize)
                 {
-                    float sev = GetLactatingBreastSeverityVirtual(pawn, h);
+                    float sev = GetLactatingBreastSeverityVirtual(pawn, h, i);
                     cap = Mathf.Clamp(sev * coeff, 0f, 10f);
                     fluid = GetBreastFlowFluidComponent(h);
                 }
@@ -333,8 +349,9 @@ public static class BreastPoolExtensions
         return Mathf.Clamp(baseCond, 0.5f, 1.25f);
     }
 
-    /// <summary>本 mod + RJW-Genes / ACI：基因对泌乳流速的倍率；钳制 0.5～1.5。
-    /// ACI 与 Biotech/本模泌乳基因簇同乘区互斥（有 ACI 血脉则只乘 ACI）。</summary>
+    /// <summary>本 mod / ACI：基因对泌乳流速的倍率；钳制 0.5～1.5。
+    /// ACI 与 Biotech/本模泌乳基因簇同乘区互斥（有 ACI 血脉则只乘 ACI）。
+    /// RJW-Genes 胸型尺寸与多对胸已通过真实乳房 Severity 与对数自然生效，不再重复叠乘基因倍率。</summary>
     public static float GetMilkFlowMultiplierFromGenes(this Pawn pawn)
     {
         if (pawn?.genes == null || !pawn.RaceProps.Humanlike) return 1f;
@@ -348,15 +365,6 @@ public static class BreastPoolExtensions
             mult *= 1.25f;
         if (MilkCumDefOf.MilkCum_Lactation_Poor != null && pawn.genes.HasActiveGene(MilkCumDefOf.MilkCum_Lactation_Poor))
             mult *= 0.7f;
-        var bigBreasts = DefDatabase<GeneDef>.GetNamedSilentFail("rjw_genes_big_breasts");
-        if (bigBreasts != null && pawn.genes.HasActiveGene(bigBreasts))
-            mult *= 1.12f;
-        var extraBreasts = DefDatabase<GeneDef>.GetNamedSilentFail("rjw_genes_extra_breasts");
-        if (extraBreasts != null && pawn.genes.HasActiveGene(extraBreasts))
-            mult *= 1.08f;
-        var hyper = DefDatabase<GeneDef>.GetNamedSilentFail("rjw_genes_hyper_breasts");
-        if (hyper != null && pawn.genes.HasActiveGene(hyper))
-            mult *= 1.15f;
         return Mathf.Clamp(mult, 0.5f, 1.5f);
     }
 
@@ -404,21 +412,10 @@ public static class BreastPoolExtensions
         return 1f;
     }
 
-    /// <summary>RJW-Genes 对乳房容量的倍率（与流速分离）；钳制 0.75～1.4。</summary>
+    /// <summary>乳房容量基因倍率（预留扩展点；RJW-Genes 大胸/多对胸已通过真实乳房 Severity 与对数自然生效，不再重复叠乘）。</summary>
     public static float GetBreastCapacityMultiplierFromGenes(this Pawn pawn)
     {
-        if (pawn?.genes == null || !pawn.RaceProps.Humanlike) return 1f;
-        float mult = 1f;
-        var bigBreasts = DefDatabase<GeneDef>.GetNamedSilentFail("rjw_genes_big_breasts");
-        if (bigBreasts != null && pawn.genes.HasActiveGene(bigBreasts))
-            mult *= 1.15f;
-        var extraBreasts = DefDatabase<GeneDef>.GetNamedSilentFail("rjw_genes_extra_breasts");
-        if (extraBreasts != null && pawn.genes.HasActiveGene(extraBreasts))
-            mult *= 1.10f;
-        var hyper = DefDatabase<GeneDef>.GetNamedSilentFail("rjw_genes_hyper_breasts");
-        if (hyper != null && pawn.genes.HasActiveGene(hyper))
-            mult *= 1.2f;
-        return Mathf.Clamp(mult, 0.75f, 1.4f);
+        return 1f;
     }
 
     /// <summary>左乳流速倍率：与容量一致，每个 hediff 表示一对，所有 hediff 的 fluidMultiplier 之和计入左。无乳房 hediff 时 0。</summary>

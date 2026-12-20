@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_FrozenSemenStraw.label>冻精管</MilkCum_FrozenSemenStraw.label>
+	<MilkCum_FrozenSemenStraw.description>封存单一供体浓缩精液的低温冻精管。置于 0°C 以下冰库或通电的液氮冻精罐中活力零衰减，支持已故或远行供体留后。</MilkCum_FrozenSemenStraw.description>
+
+	<MilkCum_SemenInjectionSyringe.label>精液灌注注射器</MilkCum_SemenInjectionSyringe.label>
+	<MilkCum_SemenInjectionSyringe.description>装填单一供体大剂量精液的钢头灌注注射器。使用后增加阴道精液充盈度（+30%），写入供体来源记录供后续回收，并尝试自然受孕。</MilkCum_SemenInjectionSyringe.description>
+
+	<MilkCum_CryoSemenBank.label>液氮冻精罐</MilkCum_CryoSemenBank.label>
+	<MilkCum_CryoSemenBank.description>紧凑型液氮低温专储罐（50W，可存 12 堆）。可为格内新鲜精液、冻精管与注射器提供零活力衰减与防腐保护，断电后可维持 3 天余冷。</MilkCum_CryoSemenBank.description>
+</LanguageData>

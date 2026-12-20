@@ -2,12 +2,22 @@
 <LanguageData>
   <MilkCum_MilkDiet_Required.label>推崇人奶餐食</MilkCum_MilkDiet_Required.label>
   <MilkCum_MilkDiet_Required.description>信徒应在饮食中包含人奶制品。食用人奶制品能坚定信仰。</MilkCum_MilkDiet_Required.description>
+  <MilkCum_MilkDiet_Neutral.label>人奶餐食中立</MilkCum_MilkDiet_Neutral.label>
+  <MilkCum_MilkDiet_Neutral.description>将人奶制品视为普通食物，不特别推崇也不加禁止。</MilkCum_MilkDiet_Neutral.description>
   <MilkCum_MilkDiet_Forbidden.label>禁止人奶餐食</MilkCum_MilkDiet_Forbidden.label>
   <MilkCum_MilkDiet_Forbidden.description>食用人奶制品属于禁忌。信徒误食后会感到愧疚。</MilkCum_MilkDiet_Forbidden.description>
+  <MilkCum_FluidEthics_Sacred.label>体液神圣私密</MilkCum_FluidEthics_Sacred.label>
+  <MilkCum_FluidEthics_Sacred.description>体液是专属伴侣的私密赠礼。强迫榨取亵渎尊严，伴侣间分享则蒙受祝福。</MilkCum_FluidEthics_Sacred.description>
+  <MilkCum_FluidEthics_Utility.label>体液实用采集</MilkCum_FluidEthics_Utility.label>
+  <MilkCum_FluidEthics_Utility.description>将体液视为常规生物资源，泵取与分享不带社会羞耻。</MilkCum_FluidEthics_Utility.description>
+  <MilkCum_FluidEthics_Hedonistic.label>体液放纵欢愉</MilkCum_FluidEthics_Hedonistic.label>
+  <MilkCum_FluidEthics_Hedonistic.description>饮用体液、强榨刺激与体液灌注均视为享乐，带来愉悦并消除羞耻。</MilkCum_FluidEthics_Hedonistic.description>
+  <MilkCum_FluidEthics_Taboo.label>体液厌恶禁忌</MilkCum_FluidEthics_Taboo.label>
+  <MilkCum_FluidEthics_Taboo.description>饮用性体液或穿戴运转中的生殖器泵是不洁与羞耻之举。</MilkCum_FluidEthics_Taboo.description>
   <MilkCum_IdeoRole_WetNurse.label>乳母</MilkCum_IdeoRole_WetNurse.label>
-  <MilkCum_IdeoRole_WetNurse.description>殖民地专职乳母。哺乳与照护产奶者会带来履职的满足感。</MilkCum_IdeoRole_WetNurse.description>
+  <MilkCum_IdeoRole_WetNurse.description>殖民地专职乳母。亲喂效率 +25% 并安抚被哺乳者，履职带来满足感。</MilkCum_IdeoRole_WetNurse.description>
   <MilkCum_IdeoRole_Milker.label>挤奶官</MilkCum_IdeoRole_Milker.label>
-  <MilkCum_IdeoRole_Milker.description>殖民地专职挤奶员。为高满度产奶者采奶是应尽职责。</MilkCum_IdeoRole_Milker.description>
+  <MilkCum_IdeoRole_Milker.description>殖民地专职挤奶员。采奶速度 +25%、挤奶引发的炎症脉冲 -35%。</MilkCum_IdeoRole_Milker.description>
   <MilkCum_Milking_CommunalRite.label>集体挤奶仪式</MilkCum_Milking_CommunalRite.label>
   <MilkCum_Milking_CommunalRite.description>信众举行集体挤奶/哺乳仪式，以增进羁绊并促进喷乳反射。</MilkCum_Milking_CommunalRite.description>
   <MilkCum_Milking_Sacred.label>神圣挤奶</MilkCum_Milking_Sacred.label>

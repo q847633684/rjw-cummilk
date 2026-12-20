@@ -23,6 +23,7 @@ public class Comp_PortableBreastPump : ThingComp
     CompProperties_PortableBreastPump Props => (CompProperties_PortableBreastPump)props;
 
     bool autoPump = true;
+    bool forcedMode;
     /// <summary>各池侧缓冲量（满 1 → 该侧独立出瓶）。</summary>
     Dictionary<string, float> storedBySide = new();
     /// <summary>各侧缓冲期内最差品质（&lt;0 未采样）。</summary>
@@ -36,6 +37,12 @@ public class Comp_PortableBreastPump : ThingComp
 
     public bool AutoPump => autoPump;
     public bool IsLockedPump => IsLockedPumpDef();
+    public bool ForcedMode => forcedMode && IsLockedPump;
+
+    internal void SetForcedMode(bool on)
+    {
+        forcedMode = on && IsLockedPump;
+    }
 
     float EffectiveUnitsPerHour =>
         parent.TryGetComp<Comp_LockableApparel>()?.GetEffectiveUnitsPerHour(Props.unitsPerHour) ?? Props.unitsPerHour;
@@ -122,6 +129,7 @@ public class Comp_PortableBreastPump : ThingComp
     {
         base.PostExposeData();
         Scribe_Values.Look(ref autoPump, "MilkCum.PortablePumpAuto", true);
+        Scribe_Values.Look(ref forcedMode, "MilkCum.PortablePumpForced", false);
         Scribe_Collections.Look(ref storedBySide, "MilkCum.PortablePumpStoredBySide", LookMode.Value);
         Scribe_Collections.Look(ref qualityBySide, "MilkCum.PortablePumpQualityBySide", LookMode.Value);
         Scribe_Collections.Look(ref colostrumBySide, "MilkCum.PortablePumpColostrumBySide", LookMode.Value);
@@ -156,12 +164,14 @@ public class Comp_PortableBreastPump : ThingComp
         float health = Mathf.Clamp(wearer.HealthScale, 0.25f, 1f);
         float decompress = StretchDecompressMult(eq);
         float bedVacuumMult = MilkCum.Milk.Buildings.Building_LatexBed.GetVacuumPumpRateMultiplier(wearer);
+        bool forcedActive = ForcedMode;
+        float forcedMult = forcedActive ? 1.6f : 1f;
         // 深度睡眠+通电床边：一律 skim（可为 0），勿回落到全速；醒着躺床边不加速
         float want;
         if (TryBedsideSleepSkimWant(wearer, eq, hours, out float skimWant))
-            want = skimWant * bedVacuumMult;
+            want = skimWant * bedVacuumMult * forcedMult;
         else
-            want = Mathf.Max(0f, EffectiveUnitsPerHour) * hours * health * decompress * bedVacuumMult;
+            want = Mathf.Max(0f, EffectiveUnitsPerHour) * hours * health * decompress * bedVacuumMult * forcedMult;
 
         drainedKeys.Clear();
         drainedAmounts.Clear();
@@ -174,6 +184,15 @@ public class Comp_PortableBreastPump : ThingComp
         }
 
         ApplyRunningStimulus(wearer, eq, drained);
+        if (forcedActive)
+        {
+            if (MilkCumSettings.enableInflammationModel)
+                wearer.LactatingHediffWithComps()?.TryGetComp<HediffComp_MilkCumLactating>()?.AddInflammationPulse(0.008f);
+            if (wearer.needs?.rest != null)
+                wearer.needs.rest.CurLevel = Mathf.Max(0f, wearer.needs.rest.CurLevel - 0.005f);
+            if (wearer.needs?.food != null)
+                wearer.needs.food.CurLevel = Mathf.Max(0f, wearer.needs.food.CurLevel - 0.004f);
+        }
         if (drained > 0f)
         {
             eq.MarkGatheredNow();
@@ -394,6 +413,8 @@ public class Comp_PortableBreastPump : ThingComp
     public override string CompInspectStringExtra()
     {
         string state = autoPump ? "MilkCum.PortablePumpOn".Translate() : "MilkCum.PortablePumpOff".Translate();
+        if (autoPump && ForcedMode)
+            state += " (" + "MilkCum.NanoPumpForced".Translate() + ")";
         string stored = "MilkCum.PortablePumpStored".Translate(TotalStored().ToString("F2"));
         string s = state + "\n" + stored;
         string perSide = FormatStoredBySide();
@@ -457,6 +478,7 @@ public class Comp_PortableBreastPump : ThingComp
         foreach (Gizmo g in base.CompGetWornGizmosExtra())
             yield return g;
         if (MilkCum.Milk.Helpers.NanoBodysuitUtility.IsNanoSuit(parent)) yield break;
+        if (IsLockedPumpDef()) yield break;
         yield return MakeToggleGizmo();
     }
 
@@ -479,23 +501,14 @@ public class Comp_PortableBreastPump : ThingComp
     Command_Toggle MakeToggleGizmo()
     {
         Pawn wearer = (parent as Apparel)?.Wearer;
-        bool locked = IsLockedPumpDef();
         var g = new Command_Toggle
         {
             defaultLabel = autoPump ? "MilkCum.PortablePumpOn".Translate() : "MilkCum.PortablePumpOff".Translate(),
-            defaultDesc = locked
-                ? "MilkCum.PortablePumpLockedToggleDesc".Translate()
-                : "MilkCum.PortablePumpToggleDesc".Translate(),
+            defaultDesc = "MilkCum.PortablePumpToggleDesc".Translate(),
             icon = GizmoIcon,
             isActive = () => autoPump,
             toggleAction = () =>
             {
-                if (!TryAuthorizeToggle(wearer, out string fail))
-                {
-                    if (!fail.NullOrEmpty())
-                        Messages.Message(fail.Translate(), wearer, MessageTypeDefOf.RejectInput, false);
-                    return;
-                }
                 autoPump = !autoPump;
                 if (!autoPump && wearer != null)
                 {
@@ -504,35 +517,6 @@ public class Comp_PortableBreastPump : ThingComp
                 }
             }
         };
-        if (wearer != null && !TryAuthorizeToggle(wearer, out string reasonKey))
-            g.Disable(reasonKey.NullOrEmpty() ? "MilkCum.PortablePumpToggleDenied".Translate() : reasonKey.Translate());
         return g;
-    }
-
-    /// <summary>无锁自管；带锁仅当前选中或穿戴者本人且过 <see cref="BreastAccessKind.TogglePump"/>（不扫全图）。</summary>
-    bool TryAuthorizeToggle(Pawn wearer, out string failKey)
-    {
-        failKey = null;
-        if (!IsLockedPumpDef())
-            return true;
-        if (wearer == null)
-        {
-            failKey = "MilkCum.PortablePumpToggleDenied";
-            return false;
-        }
-        if (Find.Selector?.SelectedPawns != null)
-        {
-            for (int i = 0; i < Find.Selector.SelectedPawns.Count; i++)
-            {
-                Pawn p = Find.Selector.SelectedPawns[i];
-                if (BreastAccess.Can(BreastAccessKind.TogglePump, p, wearer, out failKey))
-                    return true;
-            }
-        }
-        if (BreastAccess.Can(BreastAccessKind.TogglePump, wearer, wearer, out failKey))
-            return true;
-        if (failKey.NullOrEmpty())
-            failKey = "MilkCum.PortablePumpNeedKeyOperator";
-        return false;
     }
 }

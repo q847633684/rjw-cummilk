@@ -118,19 +118,6 @@ public class HediffComp_LatexAssimilation : HediffComp
             return sb.ToString();
         }
     }
-
-    public override IEnumerable<Gizmo> CompGetGizmos()
-    {
-        foreach (Gizmo g in base.CompGetGizmos())
-            yield return g;
-
-        Pawn target = Pawn;
-        if (target == null || target.Dead || !cachedIsFullyAssimilated) yield break;
-        if (!LatexAssimilationSystem.CanProducerRemoteControl(producer, target)) yield break;
-
-        foreach (Gizmo g in LatexAssimilationSystem.BuildRemoteControlGizmos(producer, target, includeTargetPrefix: false))
-            yield return g;
-    }
 }
 
 public class HediffCompProperties_LatexEntitySummary : HediffCompProperties
@@ -198,21 +185,6 @@ public class HediffComp_LatexEntitySummary : HediffComp
             }
             return sb.ToString();
         }
-    }
-
-    public override IEnumerable<Gizmo> CompGetGizmos()
-    {
-        foreach (Gizmo g in base.CompGetGizmos())
-            yield return g;
-
-        Pawn target = Pawn;
-        if (target == null || target.Dead) yield break;
-        HediffComp_LatexAssimilation ctrl = LatexAssimilationSystem.GetController(target);
-        if (ctrl == null || !ctrl.cachedIsFullyAssimilated) yield break;
-        if (!LatexAssimilationSystem.CanProducerRemoteControl(ctrl.producer, target)) yield break;
-
-        foreach (Gizmo g in LatexAssimilationSystem.BuildRemoteControlGizmos(ctrl.producer, target, includeTargetPrefix: false))
-            yield return g;
     }
 }
 

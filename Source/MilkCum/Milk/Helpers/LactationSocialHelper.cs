@@ -683,65 +683,157 @@ public static class LactationSocialHelper
         }
     }
 
-    /// <summary>
-    /// 哺乳伦理尴尬（双方）：姻亲/远亲；成年乳母关系；未经授权的成人吸奶/饮用。
-    /// 成人直系/同胞：勾了对应名单（吸奶/吃制品）则不尴尬。牧场戒律 / 伴侣 / 未成年直系养育豁免。
-    /// </summary>
+    /// <summary>三轴体液伦理行为强度：瓶装奶（轻） / 直接吸吮（中） / 精液妹汁（重）。</summary>
+    public enum FluidEthicsAction
+    {
+        BottledMilk,
+        DirectSuckle,
+        BodyFluid
+    }
+
+    /// <summary>兼容旧签名：isSuckle ? DirectSuckle : BottledMilk。</summary>
     public static bool TryMilkEthicsAwkward(Pawn producer, Pawn other, bool isSuckle)
+        => EvaluateKinshipFluidEthics(producer, other, isSuckle ? FluidEthicsAction.DirectSuckle : FluidEthicsAction.BottledMilk);
+
+    /// <summary>
+    /// 统一三轴（亲属层级 × 文化立场 × 行为强度）体液伦理判定：
+    /// 含 ACI 血缘覆写、乳母怀念/家的味道（点子 B）、以及受虐/享乐/冷漠特质反转（点子 D）。
+    /// </summary>
+    public static bool EvaluateKinshipFluidEthics(Pawn producer, Pawn other, FluidEthicsAction action)
     {
         if (!Enabled || producer == null || other == null || producer == other) return false;
-        if (IdeoCompat.HasPrecept(producer, "MilkCum_Milking_RanchUtility")
-            || IdeoCompat.HasPrecept(other, "MilkCum_Milking_RanchUtility"))
+        bool isMilk = action == FluidEthicsAction.BottledMilk;
+
+        // 1. 牧场 / 实用 / 放纵文化或正式伴侣：豁免尴尬
+        if (IdeoCompat.IsFluidUtility(producer) || IdeoCompat.IsFluidUtility(other)
+            || IdeoCompat.IsFluidHedonistic(producer) || IdeoCompat.IsFluidHedonistic(other))
+        {
+            if (isMilk && !IdeoCompat.HasPrecept(other, "MilkCum_Milking_Taboo") && IsFamilyMember(producer, other))
+                TryGainNamedSocial(other, "MilkCum_FamilyTableWarmth", producer);
             return false;
+        }
         if (LovePartnerRelationUtility.LovePartnerRelationExists(producer, other))
+        {
+            if (isMilk && !IdeoCompat.HasPrecept(other, "MilkCum_Milking_Taboo"))
+                TryGainNamedSocial(other, "MilkCum_FamilyTableWarmth", producer);
             return false;
+        }
+
+        // 2. ACI 血缘至上文化 / 特质覆写：认可的血亲共享反加「血脉亲昵」
+        if (AciLactationCompat.IsKinshipApprovedByAci(producer, other))
+        {
+            TryGainNamedSocial(producer, "MilkCum_KinshipBloodlineIntimacy", other);
+            TryGainNamedSocial(other, "MilkCum_KinshipBloodlineIntimacy", producer);
+            return true;
+        }
 
         bool otherAdult = other.IsAdult();
         bool producerAdult = producer.IsAdult();
-        // 未成年 ↔ 生父母：正常养育，不尴尬
-        if (IsParentChildRelation(producer, other) && (!otherAdult || !producerAdult))
+
+        // 未成年 ↔ 生父母：正常养育
+        if (action != FluidEthicsAction.BodyFluid && IsParentChildRelation(producer, other) && (!otherAdult || !producerAdult))
             return false;
 
-        bool awkward = ChineseKinshipHelper.IsInLawOrExtendedKin(producer, other);
-
-        // 成人直系/同胞：名单授权则视为知情同意，不尴尬；未授权则尴尬
-        if (!awkward && producerAdult && otherAdult
-            && (IsParentChildRelation(producer, other) || IsSiblingRelation(producer, other)))
+        // 3. 点子 B：乳母 / 乳兄弟姐妹怀念（瓶装奶温暖不尴尬；成年吸吮或体液按轻度越界）
+        var gc = MilkCum.Milk.World.GameComponent_MilkFlavorMemory.Get();
+        bool isMilkKin = gc != null
+            && ((otherAdult && gc.IsWetNurseOf(producer, other))
+                || (producerAdult && gc.IsWetNurseOf(other, producer))
+                || (otherAdult && producerAdult && gc.AreMilkSiblings(producer, other)));
+        if (isMilkKin && isMilk)
         {
-            bool authorized = isSuckle
+            TryGainNamedSocial(other, "MilkCum_WetNurseNostalgia", producer);
+            return true;
+        }
+
+        bool strong = action != FluidEthicsAction.BottledMilk;
+
+        // 4. 成年直系 / 同胞
+        if (producerAdult && otherAdult && (IsParentChildRelation(producer, other) || IsSiblingRelation(producer, other)))
+        {
+            bool authorized = action == FluidEthicsAction.DirectSuckle
                 ? MilkPermissionExtensions.IsAllowedSuckler(producer, other)
                 : producer.CompMilkCumMilkable()?.allowedConsumers?.Contains(other) == true;
-            if (!authorized) awkward = true;
-        }
-
-        // 乳母关系且「被哺方」已成年
-        if (!awkward)
-        {
-            var gc = MilkCum.Milk.World.GameComponent_MilkFlavorMemory.Get();
-            if (gc != null)
+            if (authorized)
             {
-                if (otherAdult && gc.IsWetNurseOf(producer, other)) awkward = true;
-                if (producerAdult && gc.IsWetNurseOf(other, producer)) awkward = true;
+                if (isMilk && !IdeoCompat.HasPrecept(other, "MilkCum_Milking_Taboo"))
+                    TryGainNamedSocial(other, "MilkCum_FamilyTableWarmth", producer);
+                return false;
             }
+            ApplyEthicsWithTraitInversion(producer, other, strong);
+            ApplyEthicsWithTraitInversion(other, producer, strong);
+            return true;
         }
 
-        // 未经授权的成人吸奶（饮用制品：非直系未授权走陌生人羞耻，不在此叠）
-        if (!awkward && isSuckle && otherAdult && !MilkPermissionExtensions.IsAllowedSuckler(producer, other))
-            awkward = true;
+        // 5. 姻亲 / 虚拟姻亲 / 远亲
+        if (ChineseKinshipHelper.IsInLawOrExtendedKin(producer, other))
+        {
+            ApplyEthicsWithTraitInversion(producer, other, strong);
+            ApplyEthicsWithTraitInversion(other, producer, strong);
+            return true;
+        }
 
-        if (!awkward || MilkCumDefOf.MilkCum_KinshipMilkAwkward == null) return false;
-        GainEthicsAwkward(producer, other);
-        GainEthicsAwkward(other, producer);
-        return true;
+        // 6. 成年乳亲直接吸吮/体液
+        if (isMilkKin)
+        {
+            ApplyEthicsWithTraitInversion(producer, other, strong: false);
+            ApplyEthicsWithTraitInversion(other, producer, strong: false);
+            return true;
+        }
+
+        // 7. 未授权成人吸奶
+        if (action == FluidEthicsAction.DirectSuckle && otherAdult && !MilkPermissionExtensions.IsAllowedSuckler(producer, other))
+        {
+            ApplyEthicsWithTraitInversion(producer, other, strong: true);
+            ApplyEthicsWithTraitInversion(other, producer, strong: true);
+            return true;
+        }
+
+        return false;
     }
 
-    static void GainEthicsAwkward(Pawn self, Pawn other)
+    static bool IsFamilyMember(Pawn a, Pawn b)
+        => IsParentChildRelation(a, b) || IsSiblingRelation(a, b) || ChineseKinshipHelper.IsInLawOrExtendedKin(a, b);
+
+    /// <summary>点子 D：受虐/心理变态/性欲亢进/享乐戒律把越界尴尬翻转为禁忌刺激。</summary>
+    static void ApplyEthicsWithTraitInversion(Pawn self, Pawn other, bool strong)
     {
         if (self?.needs?.mood?.thoughts?.memories == null || other == null) return;
         if (!self.RaceProps.Humanlike) return;
         if (self.health?.capacities != null && !self.health.capacities.CapableOf(PawnCapacityDefOf.Consciousness))
             return;
-        self.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_KinshipMilkAwkward, other);
+
+        if (HasTabooThrillTrait(self))
+        {
+            TryGainNamedSocial(self, "MilkCum_KinshipTabooThrill", other);
+            return;
+        }
+        string defName = strong ? "MilkCum_KinshipFluidAwkwardStrong" : "MilkCum_KinshipFluidAwkwardMild";
+        ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail(defName) ?? MilkCumDefOf.MilkCum_KinshipMilkAwkward;
+        if (t != null)
+            self.needs.mood.thoughts.memories.TryGainMemory(t, other);
+    }
+
+    static bool HasTabooThrillTrait(Pawn p)
+    {
+        if (p?.story?.traits == null) return false;
+        if (IdeoCompat.IsFluidHedonistic(p)) return true;
+        if (TraitDefOf.Psychopath != null && p.story.traits.HasTrait(TraitDefOf.Psychopath)) return true;
+        TraitDef masochist = DefDatabase<TraitDef>.GetNamedSilentFail("Masochist");
+        if (masochist != null && p.story.traits.HasTrait(masochist)) return true;
+        TraitDef nympho = DefDatabase<TraitDef>.GetNamedSilentFail("Nymphomaniac");
+        if (nympho != null && p.story.traits.HasTrait(nympho)) return true;
+        return false;
+    }
+
+    static void TryGainNamedSocial(Pawn self, string thoughtDefName, Pawn other)
+    {
+        if (self?.needs?.mood?.thoughts?.memories == null || other == null || !self.RaceProps.Humanlike) return;
+        if (self.health?.capacities != null && !self.health.capacities.CapableOf(PawnCapacityDefOf.Consciousness))
+            return;
+        ThoughtDef def = DefDatabase<ThoughtDef>.GetNamedSilentFail(thoughtDefName);
+        if (def != null)
+            self.needs.mood.thoughts.memories.TryGainMemory(def, other);
     }
 
     static bool IsParentChildRelation(Pawn a, Pawn b)

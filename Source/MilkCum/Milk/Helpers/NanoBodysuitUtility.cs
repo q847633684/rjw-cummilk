@@ -25,6 +25,21 @@ public enum NanoHoodForm : byte
     Glory = 3
 }
 
+public enum NanoVisualStyle : byte
+{
+    Base = 0,
+    Transparent = 1,
+    Obsidian = 2,
+    Invisible = 3
+}
+
+public enum NanoPumpMode : byte
+{
+    Off = 0,
+    Basic = 1,
+    Forced = 2
+}
+
 /// <summary>纳米衣形态、包裹和开口回退。见协同目录设计书。</summary>
 public static class NanoBodysuitUtility
 {
@@ -115,7 +130,15 @@ public static class NanoBodysuitUtility
     {
         if (!IsNanoSuit(apparel)) return true;
         Comp_NanoBodysuit nano = apparel.TryGetComp<Comp_NanoBodysuit>();
-        if (nano == null || nano.BodyForm != NanoBodyForm.Suit) return false;
+        if (nano == null || nano.BodyForm == NanoBodyForm.None) return false;
+        if (breast)
+        {
+            if (nano.OpenBreasts || nano.BreastPumpMode == NanoPumpMode.Off) return false;
+        }
+        else
+        {
+            if (nano.OpenGenitals || nano.GenitalPumpMode == NanoPumpMode.Off) return false;
+        }
         Pawn wearer = apparel.Wearer;
         if (wearer == null) return false;
         return breast
@@ -123,30 +146,73 @@ public static class NanoBodysuitUtility
             : !HasDedicatedGenitalPump(wearer, apparel);
     }
 
-    /// <summary>查询用。连体衣且身体上锁时拒绝接触，不改形态。</summary>
+    /// <summary>查询用。胸部开口打开或胸部未上锁时可接触。</summary>
+    public static bool CanQueryBreastAccess(Pawn wearer)
+    {
+        Comp_NanoBodysuit comp = GetWornComp(wearer);
+        if (comp == null || comp.BodyForm == NanoBodyForm.None) return true;
+        return comp.OpenBreasts || !comp.BreastsLocked;
+    }
+
+    /// <summary>查询用。下体开口打开或下体未上锁时可接触。</summary>
+    public static bool CanQueryGenitalAccess(Pawn wearer)
+    {
+        Comp_NanoBodysuit comp = GetWornComp(wearer);
+        if (comp == null || comp.BodyForm == NanoBodyForm.None) return true;
+        return comp.OpenGenitals || !comp.GenitalsLocked;
+    }
+
+    /// <summary>查询用。非收回且已上全息锁且下体/后庭均未开口时拒绝接触。</summary>
     public static bool CanQueryBodyAccess(Pawn wearer, out string failKey)
     {
         failKey = null;
         Comp_NanoBodysuit comp = GetWornComp(wearer);
-        if (comp == null || comp.BodyForm != NanoBodyForm.Suit) return true;
-        if (!comp.BodyLocked) return true;
-        failKey = "MilkCum.NanoSuitBodyLocked";
-        return false;
+        if (comp != null && comp.BodyForm != NanoBodyForm.None && comp.IsHololocked && !comp.OpenGenitals && !comp.OpenAnus)
+        {
+            failKey = "MilkCum.NanoSuitBodyLocked";
+            return false;
+        }
+        return true;
     }
 
-    /// <summary>工单开始时调用。未上锁的包裹按需要换成不穿、袍或束带。查询路径不要调用。</summary>
+    /// <summary>工单开始时调用。按子锁决定是否自动局部开口或切换形态。</summary>
     public static bool TryOpenBodyForAccess(Pawn wearer, out string failKey)
         => TryOpenBodyForAccess(wearer, null, out failKey);
 
     public static bool TryOpenBodyForAccess(Pawn wearer, JobDef need, out string failKey)
-        => TryOpenBodyForAccess(wearer, AiBodyOpenForm(need), out failKey);
+    {
+        failKey = null;
+        Comp_NanoBodysuit comp = GetWornComp(wearer);
+        if (comp == null || comp.BodyForm == NanoBodyForm.None) return true;
+        if (IsBreastNeedJob(need))
+        {
+            if (comp.OpenBreasts) return true;
+            if (comp.BreastsLocked)
+            {
+                failKey = "MilkCum.NanoSuitBodyLocked";
+                return false;
+            }
+            return comp.SetOpening(breasts: true, ai: true);
+        }
+        if (IsToiletNeedJob(need) || IsBodyNeedJob(need))
+        {
+            if (comp.OpenGenitals && comp.OpenAnus) return true;
+            if (comp.GenitalsLocked || comp.IsHololocked)
+            {
+                failKey = "MilkCum.NanoSuitBodyLocked";
+                return false;
+            }
+            return comp.SetOpening(genitals: true, anus: true, ai: true);
+        }
+        return TryOpenBodyForAccess(wearer, AiBodyOpenForm(need), out failKey);
+    }
 
     public static bool TryOpenBodyForAccess(Pawn wearer, NanoBodyForm openAs, out string failKey)
     {
         failKey = null;
         Comp_NanoBodysuit comp = GetWornComp(wearer);
-        if (comp == null || comp.BodyForm != NanoBodyForm.Suit) return true;
-        if (comp.BodyLocked)
+        if (comp == null || comp.BodyForm == NanoBodyForm.None) return true;
+        if (comp.IsHololocked)
         {
             failKey = "MilkCum.NanoSuitBodyLocked";
             return false;
@@ -173,13 +239,6 @@ public static class NanoBodysuitUtility
         if (comp == null || !comp.MouthCovered) return true;
         if (comp.HoodLocked) return false;
         return comp.SetHoodForm(AiHoodOpenForm(need), ai: true);
-    }
-
-    public static bool CanOperateLock(Pawn actor, Apparel suit)
-    {
-        if (actor == null || suit == null) return false;
-        if (!Comp_LockableApparel.IsLockedApparel(suit)) return true;
-        return MilkCum.RJW.RjwBondageHelper.HasMatchingHolokey(actor, suit);
     }
 
     public static void NotifyJobStarting(Pawn pawn, Job job)
@@ -262,7 +321,7 @@ public static class NanoBodysuitUtility
 
     public static string BodyPath(Comp_NanoBodysuit comp)
     {
-        if (comp == null) return null;
+        if (comp == null || comp.BodyStyle == NanoVisualStyle.Invisible) return null;
         switch (comp.BodyForm)
         {
             case NanoBodyForm.Suit:
@@ -295,7 +354,7 @@ public static class NanoBodysuitUtility
 
     public static string HoodPath(Comp_NanoBodysuit comp)
     {
-        if (comp == null) return null;
+        if (comp == null || comp.HoodStyle == NanoVisualStyle.Invisible) return null;
         switch (comp.HoodForm)
         {
             case NanoHoodForm.Hood:

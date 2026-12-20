@@ -45,7 +45,7 @@ public class PawnRenderNode_NanoHood : PawnRenderNode
             BaseHoodGraphicCache[path] = baseGraphic;
         }
 
-        return LatexApparelVisualCache.StylizeWornGraphic(baseGraphic, suit) ?? baseGraphic;
+        return LatexApparelVisualCache.StylizeWornGraphic(baseGraphic, suit, isHood: true) ?? baseGraphic;
     }
 }
 

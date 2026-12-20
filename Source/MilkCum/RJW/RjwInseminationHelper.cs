@@ -20,7 +20,10 @@ public static class RjwInseminationHelper
             Log.WarningOnce("[MilkCum] Donor insemination skipped: semen sample has no donor pawn.", 0x4D43494E);
             return false;
         }
-        if (!donor.IsAdult()) return false;
+        bool donorAdult = donor.ageTracker != null
+            ? (donor.ageTracker.CurLifeStage?.developmentalStage ?? DevelopmentalStage.Adult) >= DevelopmentalStage.Adult
+            : donor.IsAdult();
+        if (!donorAdult) return false;
 
         float effVitality = sample.EffectiveVitality();
         if (effVitality <= 0.001f) return false;
@@ -35,8 +38,10 @@ public static class RjwInseminationHelper
         if (!Rand.Chance(chance)) return false;
 
         TryRjwImpregnate(recipient, donor);
-        return recipient.health?.hediffSet?.HasHediff(HediffDefOf.PregnantHuman) == true
+        bool pregnant = recipient.health?.hediffSet?.HasHediff(HediffDefOf.PregnantHuman) == true
             || HasRjwPregnancy(recipient);
+        MilkCum.Compat.AciLactationCompat.NotifyBloodlineInsemination(recipient, donor);
+        return pregnant;
     }
 
     static bool HasRjwPregnancy(Pawn pawn)
