@@ -15,6 +15,16 @@ using MilkCum.Milk.Helpers;
 
 namespace Cumpilation.Leaking;
 
+public class CompProperties_DeflateBucket : CompProperties
+{
+    public float deflateMult = 1f;
+    public float deflateRate = 1f;
+    public CompProperties_DeflateBucket()
+    {
+        compClass = typeof(Comp_DeflateBucket);
+    }
+}
+
 public class Comp_DeflateBucket : ThingComp
 {
     private CompProperties_DeflateBucket Props => (CompProperties_DeflateBucket)props;

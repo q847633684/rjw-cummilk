@@ -16,6 +16,7 @@ public class CompProperties_FuckMachineVisual : CompProperties
 public class Comp_FuckMachineVisual : ThingComp
 {
     Pawn _cachedUser;
+    Comp_PortableBreastPump _cachedPumpComp;
 
     public override void PostDraw()
     {
@@ -42,8 +43,12 @@ public class Comp_FuckMachineVisual : ThingComp
         if (fm.HasTank)
             FuckMachineVisualHelper.DrawTankGauge(fm, root + new Vector3(-0.18f, 0f, 0.14f), altitude);
 
-        var pump = Comp_PortableBreastPump.GetWornBreastPump(user);
-        var pumpComp = pump?.TryGetComp<Comp_PortableBreastPump>();
+        if (user != _cachedUser)
+        {
+            _cachedUser = user;
+            _cachedPumpComp = Comp_PortableBreastPump.GetWornBreastPump(user)?.TryGetComp<Comp_PortableBreastPump>();
+        }
+        Comp_PortableBreastPump pumpComp = _cachedPumpComp;
         if (pumpComp != null)
         {
             Vector3 cup = userPos + new Vector3(-0.1f, 0f, 0.12f);
@@ -64,6 +69,7 @@ public class Comp_FuckMachineVisual : ThingComp
             user = null;
         }
         _cachedUser = user;
+        _cachedPumpComp = user != null ? Comp_PortableBreastPump.GetWornBreastPump(user)?.TryGetComp<Comp_PortableBreastPump>() : null;
     }
 
     public override string CompInspectStringExtra()

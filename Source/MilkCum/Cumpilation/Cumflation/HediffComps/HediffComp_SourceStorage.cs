@@ -8,6 +8,12 @@ using Verse;
 
 namespace Cumpilation.Cumflation;
 
+public class HediffCompProperties_SourceStorage : HediffCompProperties
+{
+    
+    public HediffCompProperties_SourceStorage() => this.compClass = typeof(HediffComp_SourceStorage);
+}
+
 public class HediffComp_SourceStorage : HediffComp
 {
     public List<FluidSource> sources = new();

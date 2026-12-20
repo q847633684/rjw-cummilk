@@ -107,6 +107,8 @@ public static class RoyalSuccessionPatches
 
         static Pawn PickBloodlineHeir(List<Pawn> candidates)
         {
+            if (candidates == null || candidates.Count == 0)
+                return null;
             return candidates
                 .Select(c => new
                 {
@@ -122,7 +124,7 @@ public static class RoyalSuccessionPatches
                 .ThenByDescending(c => c.Generation)
                 .ThenByDescending(c => c.Social)
                 .ThenByDescending(c => c.Age)
-                .First().Pawn;
+                .FirstOrDefault()?.Pawn;
         }
     }
 

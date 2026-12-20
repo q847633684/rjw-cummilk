@@ -1,6 +1,7 @@
-using System.Collections.Generic;
 using Verse;
+using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse.Noise;
 using RimWorld.QuestGen;
 using rjw;
@@ -11,6 +12,17 @@ using MilkCum.Milk.Helpers;
 
 namespace Cumpilation.Leaking;
 
+public class HediffCompProperties_LeakCum : HediffCompProperties
+{
+    public float leakRate = 1;
+    public float leakMult = 1;
+
+    public HediffCompProperties_LeakCum()
+    {
+        compClass = typeof(HediffComp_LeakCum);
+    }
+}
+
 public class HediffComp_LeakCum : HediffComp
 {
     private HediffCompProperties_LeakCum Props => (HediffCompProperties_LeakCum)props;
@@ -19,16 +31,19 @@ public class HediffComp_LeakCum : HediffComp
     private float _cachedLooseness;
     private int _loosenessTick = -1;
 
-    public override void CompPostTick(ref float severityAdjustment)
+    const int CheckInterval = 15;
+
+    public override void CompPostTickInterval(ref float severityAdjustment, int delta)
     {
-        base.CompPostTick(ref severityAdjustment);
+        base.CompPostTickInterval(ref severityAdjustment, delta);
+        if (!parent.pawn.IsHashIntervalTick(CheckInterval, delta)) return;
         parent.pawn.TryGetComp(out Comp_SealCum seal);
         bool chastity = MilkCum.RJW.RjwBondageHelper.WearingVaginaChastity(parent.pawn);
         bool sealedShut = seal != null ? seal.IsEffectivelySealed() : chastity;
         if (!sealedShut)
         {
             float num = (parent.Severity + GetAverageLooseness() + 0.05f) * Props.leakRate * Settings.LeakRate * 0.004f;
-            if (Rand.Chance(num))
+            if (Rand.Chance(Mathf.Clamp01(num * CheckInterval)))
             {
                 parent.Severity -= 0.005f;
                 MilkCum.Compat.MenstruationCompat.NotifyCumflationSeverityReduced(parent.pawn, 0.005f);
@@ -39,7 +54,7 @@ public class HediffComp_LeakCum : HediffComp
         }
         // 贞操带：仅高胀腹临界渗漏（大幅降低自然漏出）
         if (chastity && parent.Severity >= 0.95f
-            && Rand.Chance((parent.Severity - 0.9f) * Props.leakRate * Settings.LeakRate * 0.0004f))
+            && Rand.Chance(Mathf.Clamp01((parent.Severity - 0.9f) * Props.leakRate * Settings.LeakRate * 0.0004f * CheckInterval)))
         {
             parent.Severity -= 0.002f;
             MilkCum.Compat.MenstruationCompat.NotifyCumflationSeverityReduced(parent.pawn, 0.002f);

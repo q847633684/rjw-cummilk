@@ -495,6 +495,31 @@ public static class LivingLatexRecipePatches
         __result = products;
     }
 
+    static void ApplySingleApparelMetadata(
+        Thing product,
+        QualityCategory? minQuality,
+        Color? preserveColor,
+        bool resetFullHitPoints,
+        Comp_LockableApparel inheritedLock)
+    {
+        if (minQuality.HasValue)
+        {
+            CompQuality prodQual = product.TryGetComp<CompQuality>();
+            if (prodQual != null && minQuality.Value > prodQual.Quality)
+                prodQual.SetQuality(minQuality.Value, ArtGenerationContext.Colony);
+        }
+        if (preserveColor.HasValue && product.TryGetComp<CompColorable>() != null)
+            product.SetColor(preserveColor.Value, false);
+        if (resetFullHitPoints && product.def?.useHitPoints == true)
+            product.HitPoints = product.MaxHitPoints;
+        if (inheritedLock != null)
+        {
+            Comp_LockableApparel prodLock = product.TryGetComp<Comp_LockableApparel>();
+            if (prodLock != null && !prodLock.IsLocked)
+                prodLock.CopyLockFrom(inheritedLock);
+        }
+    }
+
     static void ApplyApparelUpgradeMetadata(
         List<Thing> products,
         QualityCategory? minQuality,
@@ -504,23 +529,8 @@ public static class LivingLatexRecipePatches
     {
         for (int i = 0; i < products.Count; i++)
         {
-            if (products[i] is not Apparel product) continue;
-            if (minQuality.HasValue)
-            {
-                CompQuality prodQual = product.TryGetComp<CompQuality>();
-                if (prodQual != null && minQuality.Value > prodQual.Quality)
-                    prodQual.SetQuality(minQuality.Value, ArtGenerationContext.Colony);
-            }
-            if (preserveColor.HasValue && product.TryGetComp<CompColorable>() != null)
-                product.SetColor(preserveColor.Value, false);
-            if (resetFullHitPoints && product.def?.useHitPoints == true)
-                product.HitPoints = product.MaxHitPoints;
-            if (inheritedLock != null)
-            {
-                Comp_LockableApparel prodLock = product.TryGetComp<Comp_LockableApparel>();
-                if (prodLock != null && !prodLock.IsLocked)
-                    prodLock.CopyLockFrom(inheritedLock);
-            }
+            if (products[i] is Apparel product)
+                ApplySingleApparelMetadata(product, minQuality, preserveColor, resetFullHitPoints, inheritedLock);
         }
     }
 
@@ -572,25 +582,7 @@ public static class LivingLatexRecipePatches
                 show.mixedProducer = false;
             }
 
-            if (minQuality.HasValue)
-            {
-                CompQuality prodQual = product.TryGetComp<CompQuality>();
-                if (prodQual != null && minQuality.Value > prodQual.Quality)
-                    prodQual.SetQuality(minQuality.Value, ArtGenerationContext.Colony);
-            }
-
-            if (preserveColor.HasValue && product.TryGetComp<CompColorable>() != null)
-                product.SetColor(preserveColor.Value, false);
-
-            if (resetFullHitPoints && product.def?.useHitPoints == true)
-                product.HitPoints = product.MaxHitPoints;
-
-            if (inheritedLock != null)
-            {
-                Comp_LockableApparel prodLock = product.TryGetComp<Comp_LockableApparel>();
-                if (prodLock != null && !prodLock.IsLocked)
-                    prodLock.CopyLockFrom(inheritedLock);
-            }
+            ApplySingleApparelMetadata(product, minQuality, preserveColor, resetFullHitPoints, inheritedLock);
         }
     }
 

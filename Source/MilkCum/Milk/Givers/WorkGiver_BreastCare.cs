@@ -14,6 +14,18 @@ public class WorkGiver_BreastCare : WorkGiver_Scanner
     public override PathEndMode PathEndMode => PathEndMode.ClosestTouch;
     public override ThingRequest PotentialWorkThingRequest => ThingRequest.ForGroup(ThingRequestGroup.Pawn);
 
+    public override bool ShouldSkip(Pawn pawn, bool forced = false)
+    {
+        if (!LactationSocialHelper.Enabled || MilkCumDefOf.MilkCum_BreastCare == null || pawn?.Map == null)
+            return true;
+        if (!forced
+            && pawn.WorkTypeIsDisabled(WorkTypeDefOf.Doctor)
+            && !QuirksCompat.HasLactationQuirk(pawn)
+            && !LovePartnerRelationUtility.HasAnyLovePartner(pawn))
+            return true;
+        return false;
+    }
+
     public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
     {
         if (pawn?.Map == null) yield break;

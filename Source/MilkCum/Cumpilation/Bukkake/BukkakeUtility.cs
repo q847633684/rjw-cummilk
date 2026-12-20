@@ -7,6 +7,7 @@ using rjw;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 using Verse;
 
 namespace Cumpilation.Bukkake;
@@ -52,12 +53,12 @@ public class BukkakeUtility
             }
 
             HediffCompProperties_BukkakeSpawnedByFluid spawnProps =
-                        (HediffCompProperties_BukkakeSpawnedByFluid)splashDef.comps.First(comp => comp is HediffCompProperties_BukkakeSpawnedByFluid);
+                splashDef.comps?.FirstOrDefault(comp => comp is HediffCompProperties_BukkakeSpawnedByFluid) as HediffCompProperties_BukkakeSpawnedByFluid;
             if (spawnProps == null) continue;
 
-            float totalSeverityToSpawn = sexPartComp.FluidAmount / spawnProps.fluidRequiredForSeverityOne / receiver.BodySize
-                * Settings.GlobaleBukkakeModifier;
-            if (totalSeverityToSpawn <= 0.1) continue;
+            float denom = Mathf.Max(0.001f, spawnProps.fluidRequiredForSeverityOne) * Mathf.Max(0.05f, receiver.BodySize);
+            float totalSeverityToSpawn = sexPartComp.FluidAmount / denom * Settings.GlobaleBukkakeModifier;
+            if (float.IsNaN(totalSeverityToSpawn) || float.IsInfinity(totalSeverityToSpawn) || totalSeverityToSpawn <= 0.1f) continue;
 
             // ToList：避免 Count()/foreach 重复枚举并重掷随机（复审 B1）
             var targets = PartitionSeverity(totalSeverityToSpawn)
@@ -80,6 +81,7 @@ public class BukkakeUtility
 
     public static void CumOn(Pawn receiver, HediffDef splashDef, BodyPartRecord bodyPart, float severity, Pawn giver)
     {
+        if (float.IsNaN(severity) || float.IsInfinity(severity) || severity <= 0f) return;
         Hediff splash = HediffMaker.MakeHediff(splashDef, receiver, bodyPart);
         splash.Severity = Math.Min(severity, 1.0f);
         receiver.health.AddHediff(splash);
@@ -90,7 +92,7 @@ public class BukkakeUtility
         if (splashDef.HasComp(typeof(HediffComp_SpawnOrAdjustControllerHediff)))
         {
             HediffCompProperties_SpawnOrAdjustControllerHediff controllerProps =
-                (HediffCompProperties_SpawnOrAdjustControllerHediff) splashDef.comps.First(comp => comp is HediffCompProperties_SpawnOrAdjustControllerHediff);
+                splashDef.comps?.FirstOrDefault(comp => comp is HediffCompProperties_SpawnOrAdjustControllerHediff) as HediffCompProperties_SpawnOrAdjustControllerHediff;
 
             if (controllerProps == null || controllerProps.controller == null) return;
 

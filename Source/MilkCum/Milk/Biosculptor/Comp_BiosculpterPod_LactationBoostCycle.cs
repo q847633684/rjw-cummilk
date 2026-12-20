@@ -1,9 +1,20 @@
+using RimWorld;
 using MilkCum.Core;
 using MilkCum.Milk.Helpers;
-using RimWorld;
 using Verse;
 
 namespace MilkCum.Milk.Biosculptor;
+
+public class CompProperties_BiosculpterPod_LactationBoostCycle : CompProperties_BiosculpterPod_BaseCycle
+{
+    /// <summary>完成后加到 L 的量。</summary>
+    public float lactationBias = 0.35f;
+    /// <summary>完成后加到容量适应的量（绝对池单位）。</summary>
+    public float capacityAdaptation = 0.15f;
+
+    public CompProperties_BiosculpterPod_LactationBoostCycle() =>
+        compClass = typeof(Comp_BiosculpterPod_LactationBoostCycle);
+}
 
 /// <summary>Ideology 雕塑舱「泌乳调理」：只增加少量回乳储备 U，并略增容量适应。</summary>
 public class Comp_BiosculpterPod_LactationBoostCycle : CompBiosculpterPod_Cycle

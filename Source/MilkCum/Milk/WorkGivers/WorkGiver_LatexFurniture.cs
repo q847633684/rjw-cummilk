@@ -14,6 +14,33 @@ public class WorkGiver_RefuelLatexPool : WorkGiver_Scanner
 
     public override PathEndMode PathEndMode => PathEndMode.Touch;
 
+    public override bool ShouldSkip(Pawn pawn, bool forced = false)
+    {
+        var lister = pawn?.Map?.listerThings;
+        if (lister == null) return true;
+        bool hasPool = MilkCumDefOf.MilkCum_LatexPool != null && lister.ThingsOfDef(MilkCumDefOf.MilkCum_LatexPool).Count > 0;
+        bool hasTub = MilkCumDefOf.MilkCum_LatexHotTub != null && lister.ThingsOfDef(MilkCumDefOf.MilkCum_LatexHotTub).Count > 0;
+        return !hasPool && !hasTub;
+    }
+
+    public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
+    {
+        var lister = pawn?.Map?.listerThings;
+        if (lister == null) yield break;
+        if (MilkCumDefOf.MilkCum_LatexPool != null)
+        {
+            var pools = lister.ThingsOfDef(MilkCumDefOf.MilkCum_LatexPool);
+            for (int i = 0; i < pools.Count; i++)
+                yield return pools[i];
+        }
+        if (MilkCumDefOf.MilkCum_LatexHotTub != null)
+        {
+            var tubs = lister.ThingsOfDef(MilkCumDefOf.MilkCum_LatexHotTub);
+            for (int i = 0; i < tubs.Count; i++)
+                yield return tubs[i];
+        }
+    }
+
     public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
         if (t is not Building_LatexPool pool || !pool.allowAutoRefuel) return false;

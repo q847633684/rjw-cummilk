@@ -10,8 +10,7 @@ using Verse.AI.Group;
 
 namespace Cumpilation.Bukkake.Visuals;
 
-[HarmonyPatch(typeof(SexUtility), nameof(SexUtility.TransferFluids))]
-static class Patch_TransferFluids_GangbangBukkake
+internal static class Patch_TransferFluids_GangbangBukkake
 {
     static readonly HashSet<string> HeadOrFacePartDefs = new(StringComparer.Ordinal)
     {
@@ -23,7 +22,7 @@ static class Patch_TransferFluids_GangbangBukkake
         "Chest", "Torso", "Arm"
     };
 
-    static void Postfix(SexProps props)
+    internal static void HandleTransferFluids(SexProps props)
     {
         if (!global::Cumpilation.Settings.EnableBukkake) return;
         if (props == null || props.usedCondom || props.pawn == null || props.partner == null) return;

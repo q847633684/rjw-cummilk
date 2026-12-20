@@ -1,14 +1,23 @@
-using Cumpilation.Common;
 using RimWorld;
-using rjw;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Cumpilation.Common;
+using rjw;
 using Verse;
 
 namespace Cumpilation.Fluids;
+
+public class CompProperties_BiosculpterPod_FluidIncreaseCycle : CompProperties_BiosculpterPod_BaseCycle
+{
+
+    public float increaseFactor = 1.2f;
+
+    public CompProperties_BiosculpterPod_FluidIncreaseCycle() => this.compClass = typeof(Comp_BiosculpterPod_FluidIncreaseCycle);
+
+}
 
 public class Comp_BiosculpterPod_FluidIncreaseCycle : CompBiosculpterPod_Cycle
 {

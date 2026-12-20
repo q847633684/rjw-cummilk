@@ -96,8 +96,9 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
         base.CompExposeData();
         ExposeHormoneData();
         Scribe_Collections.Look(ref letdownReflexByKey, "MilkCum.LetdownReflexByKey", LookMode.Value, LookMode.Value);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit && letdownReflexByKey != null)
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
+            letdownReflexByKey ??= new Dictionary<string, float>();
             var keys = new List<string>(letdownReflexByKey.Keys);
             for (int i = 0; i < keys.Count; i++)
             {

@@ -1,0 +1,66 @@
+using System.Linq;
+using Cumpilation.Bukkake;
+using Cumpilation.Bukkake.Visuals;
+using Cumpilation.Cumflation;
+using Cumpilation.Reactions;
+using HarmonyLib;
+using rjw;
+using Verse;
+
+namespace Cumpilation.Common;
+
+/// <summary>
+/// Unified dispatcher replacing 5 separate Harmony Postfixes on SexUtility.TransferFluids.
+/// Runs Bukkake, Gangbang Bukkake, Cumflation, Stuffing, and fluid-consumption records/thoughts in deterministic order.
+/// </summary>
+[HarmonyPatch(typeof(SexUtility), nameof(SexUtility.TransferFluids))]
+public static class Patch_TransferFluids_Unified
+{
+    public static void Postfix(SexProps props)
+    {
+        if (props == null) return;
+        bool validDirection = (!props.isReceiver && !props.isRevese) || (props.isReceiver && props.isRevese);
+
+        if (Settings.EnableBukkake && validDirection)
+            BukkakeUtility.CalculateAndApplyCum(props.pawn, props.partner, props);
+
+        Patch_TransferFluids_GangbangBukkake.HandleTransferFluids(props);
+
+        if (Settings.EnableCumflation && validDirection)
+            CumflationUtility.CumflatePawn(props.pawn, props.partner, props);
+
+        if (Settings.EnableStuffing && validDirection)
+            StuffingUtility.StuffPawn(props.pawn, props.partner, props);
+
+        UpdateRecordAndGiveThoughts(props, validDirection);
+    }
+
+    static void UpdateRecordAndGiveThoughts(SexProps props, bool validDirection)
+    {
+        if (props.pawn == null || props.partner == null || props.partner.IsAnimal() || props.partner.IsColonyMech)
+            return;
+        if (props.usedCondom || !validDirection)
+            return;
+        if (!StuffingUtility.IsSexTypeThatCanCumstuff(props))
+            return;
+
+        Pawn pawn = props.pawn;
+        Pawn partner = props.partner;
+
+        var parts = FluidUtility.GetGenitalsWithFluids(pawn)
+            .Where(p => p.Def.genitalTags.Contains(GenitalTag.CanPenetrate));
+
+        foreach (var part in parts)
+        {
+            var partComp = part.GetPartComp();
+            var recordMapping = ReactionUtility.LookupFluid(partComp.Fluid);
+            if (recordMapping == null) continue;
+            partner.records.Increment(recordMapping.numConsumedRecord);
+            partner.records.AddTo(recordMapping.amountConsumedRecord, partComp.FluidAmount);
+            ModLog.Debug($"Bumping {partner}s records for {partComp.Fluid} by {partComp.FluidAmount}. New:#{partner.records.GetValue(recordMapping.numConsumedRecord)} dinings ({partner.records.GetValue(recordMapping.amountConsumedRecord)} ml total)");
+
+            if (Settings.EnableProgressingConsumptionThoughts)
+                ReactionUtility.TryGiveThought(recordMapping, partner);
+        }
+    }
+}

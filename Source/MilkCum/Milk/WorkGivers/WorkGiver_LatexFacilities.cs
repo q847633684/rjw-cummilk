@@ -15,6 +15,16 @@ public class WorkGiver_RefuelLivingLatexTube : WorkGiver_Scanner
 
     public override PathEndMode PathEndMode => PathEndMode.InteractionCell;
 
+    public override bool ShouldSkip(Pawn pawn, bool forced = false)
+    {
+        if (MilkCumDefOf.MilkCum_LivingLatex == null || MilkCumDefOf.MilkCum_LivingLatexTube == null)
+            return true;
+        var lister = pawn?.Map?.listerThings;
+        if (lister == null) return true;
+        return lister.ThingsOfDef(MilkCumDefOf.MilkCum_LivingLatex).Count == 0
+               || lister.ThingsOfDef(MilkCumDefOf.MilkCum_LivingLatexTube).Count == 0;
+    }
+
     public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
         if (t is not Building_LivingLatexTube tube || !tube.Spawned || tube.Destroyed) return false;
@@ -111,6 +121,13 @@ public class WorkGiver_RefuelFluidFeedMachine : WorkGiver_Scanner
 
     public override PathEndMode PathEndMode => PathEndMode.InteractionCell;
 
+    public override bool ShouldSkip(Pawn pawn, bool forced = false)
+    {
+        if (MilkCumDefOf.MilkCum_FluidFeedMachine == null) return true;
+        var lister = pawn?.Map?.listerThings;
+        return lister == null || lister.ThingsOfDef(MilkCumDefOf.MilkCum_FluidFeedMachine).Count == 0;
+    }
+
     public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
         if (t is not Building_FluidFeedMachine machine || !machine.Spawned || machine.Destroyed) return false;
@@ -176,6 +193,16 @@ public class WorkGiver_UseFluidFeedMachine : WorkGiver_Scanner
         => ThingRequest.ForDef(MilkCumDefOf.MilkCum_FluidFeedMachine);
 
     public override PathEndMode PathEndMode => PathEndMode.InteractionCell;
+
+    public override bool ShouldSkip(Pawn pawn, bool forced = false)
+    {
+        if (MilkCumDefOf.MilkCum_FluidFeedMachine == null) return true;
+        if (pawn?.needs?.food == null || pawn.Drafted) return true;
+        if (pawn.needs.food.CurCategory < HungerCategory.Hungry) return true;
+        if (!Building_FluidFeedMachine.IsMouthBlockedByApparel(pawn)) return true;
+        var lister = pawn.Map?.listerThings;
+        return lister == null || lister.ThingsOfDef(MilkCumDefOf.MilkCum_FluidFeedMachine).Count == 0;
+    }
 
     public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
     {

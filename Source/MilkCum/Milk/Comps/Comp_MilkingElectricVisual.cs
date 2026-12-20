@@ -17,6 +17,7 @@ public class Comp_MilkingElectricVisual : ThingComp
 {
     const float StrokeCount = 7f;
     Pawn _cachedUser;
+    Comp_PortableBreastPump _cachedPumpComp;
     CompPowerTrader _power;
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
@@ -69,8 +70,12 @@ public class Comp_MilkingElectricVisual : ThingComp
         FuckMachineVisualHelper.DrawFillBar(cupL + new Vector3(0f, 0f, 0.05f), cupFill, altitude);
         FuckMachineVisualHelper.DrawFillBar(cupR + new Vector3(0f, 0f, 0.05f), cupFill, altitude);
 
-        var pump = Comp_PortableBreastPump.GetWornBreastPump(user);
-        var pumpComp = pump?.TryGetComp<Comp_PortableBreastPump>();
+        if (user != _cachedUser)
+        {
+            _cachedUser = user;
+            _cachedPumpComp = Comp_PortableBreastPump.GetWornBreastPump(user)?.TryGetComp<Comp_PortableBreastPump>();
+        }
+        Comp_PortableBreastPump pumpComp = _cachedPumpComp;
         if (pumpComp != null)
         {
             Vector3 hook = root + new Vector3(0.12f, 0f, -0.1f);
@@ -87,12 +92,14 @@ public class Comp_MilkingElectricVisual : ThingComp
         if (_power != null && !_power.PowerOn)
         {
             _cachedUser = null;
+            _cachedPumpComp = null;
             return;
         }
 
         _cachedUser = bench.MilkingVisualUser;
         if (_cachedUser != null && (!_cachedUser.Spawned || _cachedUser.Dead || !bench.VisualSessionMatches(_cachedUser)))
             _cachedUser = null;
+        _cachedPumpComp = _cachedUser != null ? Comp_PortableBreastPump.GetWornBreastPump(_cachedUser)?.TryGetComp<Comp_PortableBreastPump>() : null;
         if (!parent.IsHashIntervalTick(105)) return;
         Pawn user = _cachedUser;
         if (user == null || !user.IsAdult()) return;

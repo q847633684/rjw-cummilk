@@ -105,6 +105,8 @@ public class WorldComponent_MilkCumAbsorptionDelay : WorldComponent
             p.health.AddHediff(MilkCumDefOf.MilkCum_AbsorptionDelay, p.GetBreastOrChestPart());
     }
 
+    static readonly List<PendingLactatingEntry> DueScratch = new();
+
     public override void WorldComponentTick()
     {
         base.WorldComponentTick();
@@ -121,18 +123,20 @@ public class WorldComponent_MilkCumAbsorptionDelay : WorldComponent
             if (now < e.endTick) continue;
             pending.RemoveAt(i);
             // 同 tick 多剂：各剂用自己的耐受与豁免分别计算 ΔU，再相加，只生效/发心情一次。
-            var due = new List<PendingLactatingEntry> { e };
+            DueScratch.Clear();
+            DueScratch.Add(e);
             for (int j = pending.Count - 1; j >= 0; j--)
             {
                 var other = pending[j];
                 if (other.pawn != e.pawn || other.endTick > now) continue;
-                due.Add(other);
+                DueScratch.Add(other);
                 pending.RemoveAt(j);
                 // 删掉外层游标之前的项时回退 i，保证同 tick 其它到期项不被跳过
                 if (j < i) i--;
             }
             if (i > pending.Count) i = pending.Count;
-            ApplyDelayedLactating(e.pawn, due);
+            ApplyDelayedLactating(e.pawn, DueScratch);
+            DueScratch.Clear();
         }
     }
 

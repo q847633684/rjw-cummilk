@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using RimWorld;
@@ -15,6 +16,16 @@ namespace MilkCum.RJW;
 public static class GagApparelGraphicPatch
 {
     static BodyPartGroupDef _teeth;
+    static readonly Dictionary<string, bool> GagTexExistsCache = new();
+
+    static bool HasGagTex(string path)
+    {
+        if (GagTexExistsCache.TryGetValue(path, out bool exists))
+            return exists;
+        exists = ContentFinder<Texture2D>.Get($"{path}_south", reportFailure: false) != null;
+        GagTexExistsCache[path] = exists;
+        return exists;
+    }
 
     static BodyPartGroupDef Teeth
         => _teeth ??= DefDatabase<BodyPartGroupDef>.GetNamedSilentFail("Teeth");
@@ -50,7 +61,7 @@ public static class GagApparelGraphicPatch
 
         string path = $"{wornPath}_{gender}_{crown}_{face}";
         // 第三方口塞若无脸型拆分图，回退原版，避免粉红缺图。
-        if (ContentFinder<Texture2D>.Get($"{path}_south", reportFailure: false) == null)
+        if (!HasGagTex(path))
             return true;
 
         Vector2 drawSize = apparel.def.graphicData?.drawSize ?? Vector2.one;

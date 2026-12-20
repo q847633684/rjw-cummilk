@@ -268,7 +268,7 @@ internal partial class MilkCumSettings : ModSettings
         Scribe_Values.Look(ref showMiscOptions, "MilkCum.ShowMiscOptions", true);
         Scribe_Values.Look(ref forceChineseKinshipLabels, "MilkCum.ForceChineseKinshipLabels", false);
         Scribe_Values.Look(ref nutritionToEnergyFactor, "MilkCum.NutritionToEnergyFactor", 100f);
-        Scribe_Values.Look(ref lactationExtraNutritionBasis, "MilkCum.LactationExtraNutritionFactor", 150);
+        Scribe_Values.Look(ref lactationExtraNutritionBasis, "MilkCum.LactationExtraNutritionBasis", 150);
         Scribe_Values.Look(ref reabsorbNutritionEnabled, "MilkCum.ReabsorbNutritionEnabled", true);
         Scribe_Values.Look(ref reabsorbNutritionEfficiency, "MilkCum.ReabsorbNutritionEfficiency", 0.5f);
         Scribe_Values.Look(ref lactatingGainEnabled, "MilkCum.LactatingGainEnabled", true);

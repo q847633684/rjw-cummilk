@@ -15,13 +15,17 @@ public class CompProperties_BedsideStationVisual : CompProperties
 /// <summary>床边集液站通电且床上小人便携泵抽吸时：胸泵软管与性爱机同款液位条（站内储存 + 泵瓶缓冲）。</summary>
 public class Comp_BedsideStationVisual : ThingComp
 {
-    readonly List<Pawn> _hoseUsersScratch = new();
+    readonly List<(Pawn pawn, Comp_PortableBreastPump pump)> _hoseUsersScratch = new();
     CompPowerTrader _power;
+    Comp_BedsideStationStorage _storage;
+    CompFacility _facility;
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);
         _power = parent.TryGetComp<CompPowerTrader>();
+        _storage = parent.TryGetComp<Comp_BedsideStationStorage>();
+        _facility = parent.TryGetComp<CompFacility>();
         RefreshHoseUsers(pulse: false);
     }
 
@@ -35,9 +39,8 @@ public class Comp_BedsideStationVisual : ThingComp
         Vector3 root = parent.DrawPos;
         root.y = altitude;
 
-        var storage = parent.TryGetComp<Comp_BedsideStationStorage>();
-        if (storage != null)
-            MilkCumMapVisualHelper.DrawTankGauge(root + new Vector3(-0.18f, 0f, 0.14f), storage.StorageFill01, altitude);
+        if (_storage != null)
+            MilkCumMapVisualHelper.DrawTankGauge(root + new Vector3(-0.18f, 0f, 0.14f), _storage.StorageFill01, altitude);
 
         Map map = parent.Map;
         if (map == null) return;
@@ -46,11 +49,8 @@ public class Comp_BedsideStationVisual : ThingComp
 
         for (int ui = 0; ui < _hoseUsersScratch.Count; ui++)
         {
-            Pawn pawn = _hoseUsersScratch[ui];
+            var (pawn, pumpComp) = _hoseUsersScratch[ui];
             if (pawn == null || !pawn.Spawned || pawn.Dead || pawn.Map != map) continue;
-
-            var pump = Comp_PortableBreastPump.GetWornBreastPump(pawn);
-            var pumpComp = pump?.TryGetComp<Comp_PortableBreastPump>();
             if (pumpComp == null || !pumpComp.AutoPump) continue;
 
             Vector3 userPos = pawn.DrawPos;
@@ -76,8 +76,7 @@ public class Comp_BedsideStationVisual : ThingComp
 
         Map map = parent.Map;
         if (map == null) return;
-        CompFacility facility = parent.TryGetComp<CompFacility>();
-        List<Thing> linked = facility?.LinkedBuildings;
+        List<Thing> linked = _facility?.LinkedBuildings;
         if (linked == null || linked.Count == 0) return;
         for (int i = 0; i < linked.Count; i++)
         {
@@ -89,9 +88,9 @@ public class Comp_BedsideStationVisual : ThingComp
                 if (pawn == null || !pawn.Spawned || pawn.Dead || pawn.Map != map) continue;
                 if (PortablePumpBedDrainHelper.GetActiveBedsideStation(pawn) != parent) continue;
                 var pump = Comp_PortableBreastPump.GetWornBreastPump(pawn);
-                if (pump?.TryGetComp<Comp_PortableBreastPump>() is not { AutoPump: true }) continue;
+                if (pump?.TryGetComp<Comp_PortableBreastPump>() is not { AutoPump: true } pumpComp) continue;
                 if (pawn.GetRoom() != parent.GetRoom()) continue;
-                _hoseUsersScratch.Add(pawn);
+                _hoseUsersScratch.Add((pawn, pumpComp));
                 if (pulse)
                     BodyFluidVisualHelper.PulseActivityRemindExisting(pawn);
             }

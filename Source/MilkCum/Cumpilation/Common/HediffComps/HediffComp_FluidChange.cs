@@ -1,5 +1,4 @@
 using Cumpilation.Cumflation;
-using RimWorld;
 using rjw;
 using System;
 using System.Collections.Generic;
@@ -7,8 +6,16 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Verse;
+using RimWorld;
 
 namespace Cumpilation.Common;
+
+public class HediffCompProperties_FluidChange : HediffCompProperties_PartTargetting
+{
+    public SexFluidDef fluid;
+
+    public HediffCompProperties_FluidChange() => this.compClass = typeof(HediffComp_FluidChange);
+}
 
 public class HediffComp_FluidChange : HediffComp
 {
@@ -79,18 +86,4 @@ public class HediffComp_FluidChange : HediffComp
 
 
     public bool WasSuccessfullyApplied() => storedHediffs.Any();
-
-    /*
-         * DevNote: Originally I had a Dictionary, but this was giving me a big big headache with the Scribes. 
-         * Someone from the Rimworld Discord tried to help me but I kept getting errors and weird values. 
-         * So for now it is two lists, because why not actually. Two lists work quite reliably.
-        var workingKeys = new List<Hediff>();
-        var workingValues = new List<SexFluidDef>();
-
-        Scribe_Collections.Look<Hediff,SexFluidDef>(
-            ref changedParts, "changedParts", keyLookMode:LookMode.Reference, valueLookMode:LookMode.Def,
-            keysWorkingList: ref workingKeys, valuesWorkingList: ref workingValues
-            ,log
-            );
-        */
 }

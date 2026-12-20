@@ -49,7 +49,7 @@ public static class BodyFluidVisualHelper
 
         if (pawn.health?.hediffSet != null)
         {
-            var bukkake = DefDatabase<HediffDef>.GetNamedSilentFail("Cumpilation_Hediff_BukkakeController");
+            var bukkake = BukkakeCtrlDef;
             if (bukkake != null)
             {
                 var h = pawn.health.hediffSet.GetFirstHediffOfDef(bukkake);
@@ -63,9 +63,7 @@ public static class BodyFluidVisualHelper
             }
             catch { /* Cumpilation optional path */ }
 
-            var girl = DefDatabase<HediffDef>.GetNamedSilentFail("Cumpilation_Hediff_GirlCumController");
-            if (girl == null)
-                girl = DefDatabase<HediffDef>.GetNamedSilentFail("MilkCum_GirlCumWet");
+            var girl = GirlCumCtrlDef;
             if (girl != null)
             {
                 var gh = pawn.health.hediffSet.GetFirstHediffOfDef(girl);
@@ -105,6 +103,37 @@ public static class BodyFluidVisualHelper
 
         if (now > until || amp <= 0f) return 0f;
         return amp * ActivityFlicker01(pawn, now);
+    }
+
+    static HediffDef _bukkakeCtrlDef;
+    static bool _bukkakeCtrlResolved;
+    static HediffDef _girlCumCtrlDef;
+    static bool _girlCumCtrlResolved;
+
+    static HediffDef BukkakeCtrlDef
+    {
+        get
+        {
+            if (!_bukkakeCtrlResolved)
+            {
+                _bukkakeCtrlDef = DefDatabase<HediffDef>.GetNamedSilentFail("Cumpilation_Hediff_BukkakeController");
+                _bukkakeCtrlResolved = true;
+            }
+            return _bukkakeCtrlDef;
+        }
+    }
+
+    static HediffDef GirlCumCtrlDef
+    {
+        get
+        {
+            if (!_girlCumCtrlResolved)
+            {
+                _girlCumCtrlDef = DefDatabase<HediffDef>.GetNamedSilentFail("Cumpilation_Hediff_GirlcumkakeController");
+                _girlCumCtrlResolved = true;
+            }
+            return _girlCumCtrlDef;
+        }
     }
 
     /// <summary>活动脉冲下的 0～1 闪动系数（用于地图叠层 alpha）。</summary>

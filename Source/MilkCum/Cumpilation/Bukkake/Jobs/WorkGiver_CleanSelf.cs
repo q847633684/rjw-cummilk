@@ -33,29 +33,44 @@ public class WorkGiver_CleanSelf : WorkGiver_Scanner
         }
     }
 
+    public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
+    {
+        if (pawn != null)
+            yield return pawn;
+    }
+
+    public override bool ShouldSkip(Pawn pawn, bool forced = false)
+    {
+        var hediffs = pawn?.health?.hediffSet?.hediffs;
+        if (hediffs == null) return true;
+        int minAge = 3 * 2500;
+        for (int i = 0; i < hediffs.Count; i++)
+        {
+            Hediff h = hediffs[i];
+            if (!BukkakeUtility.IsSplashHediff(h)) continue;
+            if (forced || h.ageTicks > minAge)
+                return false;
+        }
+        return true;
+    }
+
     //conditions for self-cleaning job to be available
     public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
-
         if (pawn != t || !pawn.CanReserve(t, 1, -1, null, forced))
             return false;
 
-        //TODO: Re-Add RJW Hero logic here?
-
-        Hediff oldestSplash = pawn.health.hediffSet.hediffs
-            .Where(x => BukkakeUtility.IsSplashHediff(x))
-            .OrderByDescending(x => x.ageTicks)
-            .FirstOrFallback(null);
-        if (oldestSplash == null)
-            return false;
-
+        var hediffs = pawn.health?.hediffSet?.hediffs;
+        if (hediffs == null) return false;
         int minAge = 3 * 2500;//3 hours in-game must have passed
-        if (!forced)
-            if (!(oldestSplash.ageTicks > minAge))
-            {
-                return false;
-            }
-        return true;
+        for (int i = 0; i < hediffs.Count; i++)
+        {
+            Hediff h = hediffs[i];
+            if (!BukkakeUtility.IsSplashHediff(h)) continue;
+            if (forced || h.ageTicks > minAge)
+                return true;
+        }
+        return false;
     }
 
     public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)

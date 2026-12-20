@@ -8,6 +8,13 @@ using Verse;
 
 namespace Cumpilation.Common;
 
+public class HediffCompProperties_FluidAmountChange : HediffCompProperties_PartTargetting
+{
+    public float multiplier = 1.0f;
+
+    public HediffCompProperties_FluidAmountChange() => this.compClass = typeof(HediffComp_FluidAmountChange);
+}
+
 public class HediffComp_FluidAmountChange : HediffComp
 {
 

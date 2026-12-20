@@ -23,18 +23,36 @@ public class WorkGiver_CleanSelfWithSink : WorkGiver_Scanner
     public override PathEndMode PathEndMode => PathEndMode.ClosestTouch;
     public override bool ShouldSkip(Pawn pawn, bool forced = false)
     {
-        return !pawn.health.hediffSet.hediffs.Any(hed => BukkakeUtility.IsSplashHediff(hed));
+        var hediffs = pawn?.health?.hediffSet?.hediffs;
+        if (hediffs == null) return true;
+        for (int i = 0; i < hediffs.Count; i++)
+        {
+            if (BukkakeUtility.IsSplashHediff(hediffs[i]))
+                return false;
+        }
+        return true;
     }
 
     public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
-        // BUG-13：非建筑不再兜底 true；补 IsForbidden / CanReserve / CanReach 前置校验。
+        // BUG-13：非建筑不再兜底 true；先做廉价检查（IsFluidSink / 污渍匹配），再做昂贵的 CanReserveAndReach。
         if (t is not Building potentialSink) return false;
         if (t.IsForbidden(pawn)) return false;
-        if (!pawn.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.None)) return false;
         if (!GatheringUtility.IsFluidSink(potentialSink)) return false;
-        return BukkakeUtility.SplashesOnPawn(pawn)
-            .Any(hed => BukkakeUtility.IsSupportedSink(hed.def, potentialSink));
+        var hediffs = pawn.health?.hediffSet?.hediffs;
+        if (hediffs == null) return false;
+        bool supportsAny = false;
+        for (int i = 0; i < hediffs.Count; i++)
+        {
+            Hediff h = hediffs[i];
+            if (BukkakeUtility.IsSplashHediff(h) && BukkakeUtility.IsSupportedSink(h.def, potentialSink))
+            {
+                supportsAny = true;
+                break;
+            }
+        }
+        if (!supportsAny) return false;
+        return pawn.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.None);
     }
 
     public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)

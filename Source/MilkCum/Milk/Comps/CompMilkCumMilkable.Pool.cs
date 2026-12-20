@@ -463,32 +463,6 @@ public partial class CompMilkCumMilkable : CompMilkable
         DrainDualStore(poolEqWanted, wantIsNutrition: false, ignoreBreastLock: true, countAsEmptying: true);
     }
 
-    /// <summary>按各侧现有水位等比例扣减，不调用 DrainForConsume（避免递归 SyncBaseFullness）。</summary>
-    private void SubtractFromPoolProportionally(float amount)
-    {
-        if (amount <= 0f || Pawn == null) return;
-        breastFullness ??= new Dictionary<string, float>();
-        var entries = Pawn.GetBreastPoolEntries();
-        if (entries == null || entries.Count == 0) return;
-        float total = 0f;
-        foreach (var e in entries)
-            total += breastFullness.TryGetValue(e.Key, out float v) ? v : 0f;
-        if (total <= 1E-6f) return;
-        float take = Mathf.Min(amount, total);
-        float fullnessBefore = total;
-        float ratio = (total - take) / total;
-        foreach (var e in entries)
-        {
-            if (breastFullness.TryGetValue(e.Key, out float v))
-                breastFullness[e.Key] = v * ratio;
-        }
-        if (take > 1E-4f && Find.TickManager != null)
-            lastGatheredTick = Find.TickManager.TicksGame;
-        if (take > 1E-4f)
-            Pawn.LactatingHediffComp()?.NotifyCountedDrain(take, fullnessBefore, maxFullness);
-        SyncLeftRightFromBreastFullness(entries);
-    }
-
     /// <summary>从 per-breast 字典汇总到 leftFullness / rightFullness（按 GetBreastPoolEntries 的 IsLeft）。</summary>
     private void SyncLeftRightFromBreastFullness()
         => SyncLeftRightFromBreastFullness(null);

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using MilkCum.Core;
@@ -14,6 +15,17 @@ namespace MilkCum.Milk.Helpers;
 [HarmonyPatch(typeof(ApparelGraphicRecordGetter), nameof(ApparelGraphicRecordGetter.TryGetGraphicApparel))]
 public static class Patch_ApparelGraphic_RealisticVisuals
 {
+    static readonly Dictionary<string, bool> WetTexExistsCache = new();
+
+    static bool HasWetTex(string wetPath)
+    {
+        if (WetTexExistsCache.TryGetValue(wetPath, out bool exists))
+            return exists;
+        exists = ContentFinder<Texture2D>.Get(wetPath + "_south", reportFailure: false) != null;
+        WetTexExistsCache[wetPath] = exists;
+        return exists;
+    }
+
     public static void Postfix(Apparel apparel, ref ApparelGraphicRecord rec, ref bool __result)
     {
         if (!__result || apparel?.Wearer == null || rec.graphic == null) return;
@@ -40,8 +52,7 @@ public static class Patch_ApparelGraphic_RealisticVisuals
             if (absorb != null && absorb.FillRatio > 0.05f)
             {
                 string wetPath = rec.graphic.path.Replace("_Dry", "_Wet");
-                if (wetPath != rec.graphic.path
-                    && ContentFinder<Texture2D>.Get(wetPath + "_south", reportFailure: false) != null)
+                if (wetPath != rec.graphic.path && HasWetTex(wetPath))
                 {
                     float t = Mathf.Clamp01((absorb.FillRatio - 0.05f) / 0.95f);
                     float bulge = 1f + t * 0.06f;

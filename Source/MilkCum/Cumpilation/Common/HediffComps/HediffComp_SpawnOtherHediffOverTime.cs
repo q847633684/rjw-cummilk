@@ -7,6 +7,22 @@ using Verse;
 
 namespace Cumpilation.Common;
 
+public class HediffCompProperties_SpawnOtherHediffOverTime : HediffCompProperties_PawnTargetting
+{
+
+    public int tickInterval;
+    public float severityIncrease;
+    public HediffDef hediff;
+
+    public bool tryToSpawnInSameBodyPart = true;
+    public bool scaleWithHediffSeverity = false;
+    public float applicationChance = 1.0f;
+
+    public bool needsOscillationSettingOn = false;
+
+    public HediffCompProperties_SpawnOtherHediffOverTime() => this.compClass = typeof(HediffComp_SpawnOtherHediffOverTime);
+}
+
 public class HediffComp_SpawnOtherHediffOverTime : HediffComp
 {
     public HediffCompProperties_SpawnOtherHediffOverTime Props => (HediffCompProperties_SpawnOtherHediffOverTime)this.props;

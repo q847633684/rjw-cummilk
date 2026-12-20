@@ -118,13 +118,13 @@ public class Building_LatexDisplayPod : Building_LatexOccupantPod
 
         // Gently suppress nearby slaves in the same room
         Room myRoom = this.GetRoom();
-        if (myRoom != null && !myRoom.PsychologicallyOutdoors && Map?.mapPawns?.AllPawnsSpawned != null)
+        if (myRoom != null && !myRoom.PsychologicallyOutdoors && Map?.mapPawns?.SlavesOfColonySpawned != null)
         {
-            var pawns = Map.mapPawns.AllPawnsSpawned;
-            for (int i = 0; i < pawns.Count; i++)
+            var slaves = Map.mapPawns.SlavesOfColonySpawned;
+            for (int i = 0; i < slaves.Count; i++)
             {
-                Pawn other = pawns[i];
-                if (other == null || other.Dead || !other.IsSlaveOfColony) continue;
+                Pawn other = slaves[i];
+                if (other == null || other.Dead) continue;
                 if (other.GetRoom() != myRoom) continue;
                 Need_Suppression sup = other.needs?.TryGetNeed<Need_Suppression>();
                 if (sup != null)

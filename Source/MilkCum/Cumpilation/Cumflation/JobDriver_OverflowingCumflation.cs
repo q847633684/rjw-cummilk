@@ -61,13 +61,6 @@ public class JobDriver_OverflowingCumflation : JobDriver
         return cumflationHediff == null || cumflationHediff.Severity <= 1.0;
     }
 
-    private static int getGenitalBPR(Pawn pawn)
-    {
-        BodyPartRecord genital_bodypart = Genital_Helper.get_genitalsBPR(pawn);
-        var genital_id = genital_bodypart.Index; 
-        return genital_id;
-    }
-
     private void SpawnFilth()
     {
         if (pawn.Map == null) return; // BUG-10：无地图（商队等）不生成污物。

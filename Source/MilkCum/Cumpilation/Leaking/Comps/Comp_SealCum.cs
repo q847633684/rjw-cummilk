@@ -1,11 +1,19 @@
+using Verse;
 using rjw;
 using Cumpilation.Cumflation;
 using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
 using RimWorld;
-using Verse;
 
 namespace Cumpilation.Leaking;
+
+public class CompProperties_SealCum : CompProperties
+{
+    public CompProperties_SealCum()
+    {
+        compClass = typeof(Comp_SealCum);
+    }
+}
 
 public class Comp_SealCum : ThingComp
 {

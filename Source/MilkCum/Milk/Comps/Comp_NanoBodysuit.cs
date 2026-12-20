@@ -1,12 +1,20 @@
+using Verse;
 using System.Collections.Generic;
 using MilkCum.Core;
 using MilkCum.Milk.Helpers;
 using MilkCum.UI;
 using RimWorld;
 using UnityEngine;
-using Verse;
 
 namespace MilkCum.Milk.Comps;
+
+public class CompProperties_NanoBodysuit : CompProperties
+{
+    public CompProperties_NanoBodysuit()
+    {
+        compClass = typeof(Comp_NanoBodysuit);
+    }
+}
 
 public class Comp_NanoBodysuit : ThingComp
 {

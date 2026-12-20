@@ -15,6 +15,14 @@ using MilkCum.Milk.Helpers;
 
 namespace Cumpilation.Leaking;
 
+public class CompProperties_ApparelSealCum : CompProperties
+{
+    public CompProperties_ApparelSealCum()
+    {
+        compClass = typeof(Comp_ApparelSealCum);
+    }
+}
+
 public class Comp_ApparelSealCum : ThingComp
 {
     private CompProperties_ApparelSealCum Props => (CompProperties_ApparelSealCum)props;
