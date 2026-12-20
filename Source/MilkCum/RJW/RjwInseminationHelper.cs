@@ -22,7 +22,10 @@ public static class RjwInseminationHelper
         }
         if (!donor.IsAdult()) return false;
 
-        float chance = 0.32f * sample.EffectiveVitality();
+        float effVitality = sample.EffectiveVitality();
+        if (effVitality <= 0.001f) return false;
+
+        float chance = 0.32f * effVitality;
         if (medic != null)
         {
             int med = medic.skills?.GetSkill(SkillDefOf.Medicine)?.Level ?? 0;

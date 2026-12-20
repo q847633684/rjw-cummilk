@@ -48,7 +48,7 @@
 	<RecipeDef>
 		<defName>MilkCum_SynthesizeLivingLatex_Cum</defName>
 		<label>synthesize living latex essence (cum)</label>
-		<description>Culture raw latex with cum to produce one concentrated unit of living latex essence (0.86 essence) stamped with the donor's identity and the cum lineage.</description>
+		<description>Culture raw latex with 5 units of cum to produce one unit of active latex essence stamped with the donor's identity and the cum lineage.</description>
 		<jobString>Synthesizing living latex.</jobString>
 		<workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
 		<workSkill>Intellectual</workSkill>
@@ -76,7 +76,7 @@
 						<li>Cumpilation_Cum</li>
 					</thingDefs>
 				</filter>
-				<count>43</count>
+				<count>5</count>
 			</li>
 		</ingredients>
 		<fixedIngredientFilter>

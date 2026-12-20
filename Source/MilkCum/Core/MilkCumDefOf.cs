@@ -170,6 +170,11 @@ public static class MilkCumDefOf
     public static HediffDef MilkCum_BreastSideLeft;
     /// <summary>健康页右乳状态（非 SexPart）。</summary>
     public static HediffDef MilkCum_BreastSideRight;
+    /// <summary>健康页四分私处状态（非 SexPart）：睾丸 / 阴茎状态 / 外阴 / 阴道。</summary>
+    public static HediffDef MilkCum_GenitalTestes;
+    public static HediffDef MilkCum_GenitalPenisState;
+    public static HediffDef MilkCum_GenitalVulva;
+    public static HediffDef MilkCum_GenitalVagina;
     public static ThoughtDef MilkCum_MilkOverflow;
     public static ThoughtDef MilkCum_TreatedAsMilkLivestock;
     public static ThoughtDef MilkCum_ExclusiveNursingBond;

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_GenitalTestes.label>睾丸</MilkCum_GenitalTestes.label>
+	<MilkCum_GenitalTestes.description>记录实时精子活力与生育状态，并直接按 RJW 原生流体量映射显示预期单次排精量。</MilkCum_GenitalTestes.description>
+	<MilkCum_GenitalTestes.stages.0.label>无精 / 结扎</MilkCum_GenitalTestes.stages.0.label>
+	<MilkCum_GenitalTestes.stages.1.label>虚弱</MilkCum_GenitalTestes.stages.1.label>
+	<MilkCum_GenitalTestes.stages.2.label>正常</MilkCum_GenitalTestes.stages.2.label>
+	<MilkCum_GenitalTestes.stages.3.label>充沛</MilkCum_GenitalTestes.stages.3.label>
+
+	<MilkCum_GenitalPenisState.label>阴茎状态</MilkCum_GenitalPenisState.label>
+	<MilkCum_GenitalPenisState.description>记录当前就绪状态、不应期冷却以及泵具或贞操锁闭状态。</MilkCum_GenitalPenisState.description>
+	<MilkCum_GenitalPenisState.stages.0.label>就绪</MilkCum_GenitalPenisState.stages.0.label>
+	<MilkCum_GenitalPenisState.stages.1.label>充血</MilkCum_GenitalPenisState.stages.1.label>
+	<MilkCum_GenitalPenisState.stages.2.label>不应期</MilkCum_GenitalPenisState.stages.2.label>
+	<MilkCum_GenitalPenisState.stages.3.label>锁闭</MilkCum_GenitalPenisState.stages.3.label>
+
+	<MilkCum_GenitalVulva.label>外阴</MilkCum_GenitalVulva.label>
+	<MilkCum_GenitalVulva.description>联动湿润状态与外口封堵情况，并按 RJW 原生流体量映射显示预期爱液量。</MilkCum_GenitalVulva.description>
+	<MilkCum_GenitalVulva.stages.0.label>干爽</MilkCum_GenitalVulva.stages.0.label>
+	<MilkCum_GenitalVulva.stages.1.label>微润</MilkCum_GenitalVulva.stages.1.label>
+	<MilkCum_GenitalVulva.stages.2.label>湿润</MilkCum_GenitalVulva.stages.2.label>
+	<MilkCum_GenitalVulva.stages.3.label>泛滥</MilkCum_GenitalVulva.stages.3.label>
+
+	<MilkCum_GenitalVagina.label>阴道</MilkCum_GenitalVagina.label>
+	<MilkCum_GenitalVagina.description>汇总腔内体液充盈度、供体来源清单、封口状态与受孕就绪提示。</MilkCum_GenitalVagina.description>
+	<MilkCum_GenitalVagina.stages.0.label>空闲</MilkCum_GenitalVagina.stages.0.label>
+	<MilkCum_GenitalVagina.stages.1.label>微量残留</MilkCum_GenitalVagina.stages.1.label>
+	<MilkCum_GenitalVagina.stages.2.label>充盈</MilkCum_GenitalVagina.stages.2.label>
+	<MilkCum_GenitalVagina.stages.3.label>饱胀</MilkCum_GenitalVagina.stages.3.label>
+	<MilkCum_GenitalVagina.stages.4.label>已封口</MilkCum_GenitalVagina.stages.4.label>
+</LanguageData>

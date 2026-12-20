@@ -63,6 +63,17 @@ public static class CumpilationIntegration
         if (__result == null || CumProducerForNextSpawn == null) return;
         var show = __result.TryGetComp<CompShowProducer>();
         if (show != null)
+        {
             show.producer = CumProducerForNextSpawn;
+            show.producerKind = CumProducerForNextSpawn.kindDef;
+        }
+        var donor = __result.TryGetComp<Comp_DonorSemen>();
+        if (donor != null)
+        {
+            donor.donor = CumProducerForNextSpawn;
+            donor.donorKind = CumProducerForNextSpawn.kindDef;
+            donor.vitality = MilkCum.Milk.Helpers.GenitalStateSync.ComputeSpermVitality(CumProducerForNextSpawn);
+            donor.filledAtTick = Find.TickManager?.TicksGame ?? -1;
+        }
     }
 }

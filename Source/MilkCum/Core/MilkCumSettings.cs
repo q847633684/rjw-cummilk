@@ -374,7 +374,7 @@ internal partial class MilkCumSettings : ModSettings
         Scribe_Values.Look(ref Cumpilation.Settings.EnableFluidGatheringWhileCleaning, "Cumpilation.EnableFluidGatheringWhileCleaning", true);
         Scribe_Values.Look(ref Cumpilation.Settings.MaxGatheringCheckDistance, "Cumpilation.MaxGatheringCheckDistance", 15.0f);
         Scribe_Values.Look(ref Cumpilation.Settings.EnableProgressingConsumptionThoughts, "Cumpilation.EnableProgressingConsumptionThoughts", false);
-        Scribe_Values.Look(ref Cumpilation.Settings.EnableOscillationMechanics, "Cumpilation.EnableOscillationMechanics", false);
+        Scribe_Values.Look(ref Cumpilation.Settings.EnableOscillationMechanics, "Cumpilation.EnableOscillationMechanics", true);
         Scribe_Values.Look(ref Cumpilation.Settings.EnableOscillationMechanicsForAnimals, "Cumpilation.EnableOscillationMechanicsForAnimals", false);
         Scribe_Values.Look(ref Cumpilation.Settings.EnableCumpilationDebugLogging, "Cumpilation.EnableDebugLogging", false);
         Scribe_Values.Look(ref Cumpilation.Leaking.Settings.EnableFilthGeneration, "CumpilationLeak.EnableFilthGeneration", true);
@@ -558,7 +558,7 @@ internal partial class MilkCumSettings : ModSettings
     public static void ApplyPresetSimple(bool showMessage = true)
         => ApplyPlaystylePreset(PlaystylePreset.Simple, fourLayer: false, toleranceDynamic: false,
             sexBoostLetdown: false, sexAddsBoost: false, animalMastitis: false, mastitisMtbDays: 30f,
-            oscillation: false, fertilityStage: false, "MilkCum.PresetSimpleApplied", showMessage);
+            oscillation: true, fertilityStage: false, "MilkCum.PresetSimpleApplied", showMessage);
 
     /// <summary>推荐预设：写实——四层模型 + 高潮液波动（仅人）+ 性爱促泌。</summary>
     public static void ApplyPresetRealistic(bool showMessage = true)

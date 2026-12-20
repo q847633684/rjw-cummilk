@@ -17,8 +17,8 @@
 		<socialPropernessMatters>true</socialPropernessMatters>
 		<statBases>
 			<MarketValue>0.1</MarketValue>
-			<Mass>0.0098</Mass>
-			<Nutrition>0.02</Nutrition>
+			<Mass>0.004</Mass>
+			<Nutrition>0.002</Nutrition>
 			<Beauty>-4</Beauty>
 			<!--Disabled due to food poisoning chance. <Cleanliness>-1</Cleanliness> -->
 			<FoodPoisonChanceFixedHuman>0.00</FoodPoisonChanceFixedHuman>
@@ -46,6 +46,13 @@
 				<li MayRequire="Ludeon.RimWorld.Ideology">Cum</li>
 			</mergeCompatibilityTags>
 		</ingredient>
+
+		<comps>
+			<li Class="CompProperties_Rottable">
+				<daysToRotStart>3</daysToRotStart>
+				<rotDestroys>true</rotDestroys>
+			</li>
+		</comps>
 	</ThingDef>
 
 </Defs>

@@ -79,8 +79,8 @@
         <maxSeverity>1.0</maxSeverity>
         <comps>
             <li Class="Cumpilation.Common.HediffCompProperties_ChangeFluidfactorBasedOnSeverity">
-                <max>1.0</max>
-                <min>0.1</min>
+                <min>1.0</min>
+                <max>0.22</max>
                 <targetPenis>true</targetPenis>
                 <needsFluid>true</needsFluid>
                 <onlyFirst>false</onlyFirst>

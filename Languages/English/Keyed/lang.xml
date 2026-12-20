@@ -445,7 +445,43 @@
     <MilkCum.PortableVaginaPumpLockedOffSeal>Locked vagina pump off: genitals sealed (same as chastity belt) — Holokey can temp-unlock, or toggle pump on.</MilkCum.PortableVaginaPumpLockedOffSeal>
     <MilkCum.PortableVaginaPumpEmptySuck>Pumping empty: no GirlCum to drain.</MilkCum.PortableVaginaPumpEmptySuck>
     <MilkCum.PortableVaginaPumpBlockedByChastity>Blocked by another genital chastity device.</MilkCum.PortableVaginaPumpBlockedByChastity>
-    <MilkCum.PortableGenitalPumpReservoir>Reservoir: {0} / {1}</MilkCum.PortableGenitalPumpReservoir>
+    <MilkCum.PortableGenitalPumpModeNormal>Mode: Normal (1h/orgasm, pause at Drained ≥ 55%)</MilkCum.PortableGenitalPumpModeNormal>
+    <MilkCum.PortableGenitalPumpModeForced>Mode: Forced (0.5h/orgasm, ignores Drained)</MilkCum.PortableGenitalPumpModeForced>
+    <MilkCum.PortableGenitalPumpStimProgress>Stimulation: {0}</MilkCum.PortableGenitalPumpStimProgress>
+    <MilkCum.PortableGenitalPumpPausedDrained>Paused: Drained ≥ 55% (protects vitality; switch to Forced on locked pump to override).</MilkCum.PortableGenitalPumpPausedDrained>
+    <MilkCum.PortableGenitalPumpForcedOn>Forced milking: On</MilkCum.PortableGenitalPumpForcedOn>
+    <MilkCum.PortableGenitalPumpForcedOff>Forced milking: Off</MilkCum.PortableGenitalPumpForcedOff>
+    <MilkCum.PortableGenitalPumpForcedDesc>Locked pump only (matching Holokey required). Triggers orgasms every 0.5h instead of 1h and ignores the Drained ≥ 55% pause threshold, at the cost of extra rest/food drain and fatigue penalties.</MilkCum.PortableGenitalPumpForcedDesc>
+    <!-- Four-part genital states -->
+    <MilkCum.GenitalFluidUnknown>unknown</MilkCum.GenitalFluidUnknown>
+    <MilkCum.GenitalTestes.Vitality>Sperm vitality: {0}</MilkCum.GenitalTestes.Vitality>
+    <MilkCum.GenitalTestes.StatusVasectomized>Status: Vasectomized (sterile)</MilkCum.GenitalTestes.StatusVasectomized>
+    <MilkCum.GenitalTestes.StatusInfertile>Status: Infertile / prosthetic</MilkCum.GenitalTestes.StatusInfertile>
+    <MilkCum.GenitalTestes.StatusNormal>Status: Fertile</MilkCum.GenitalTestes.StatusNormal>
+    <MilkCum.GenitalTestes.ExpectedOutput>Expected {0} per orgasm: ~{1} mL ({2} units)</MilkCum.GenitalTestes.ExpectedOutput>
+    <MilkCum.GenitalTestes.PenisCount>Linked penises: {0}</MilkCum.GenitalTestes.PenisCount>
+    <MilkCum.GenitalTestes.BlueBalls>Blue balls buildup: {0}</MilkCum.GenitalTestes.BlueBalls>
+    <MilkCum.GenitalTestes.Drained>Drained fatigue: {0}</MilkCum.GenitalTestes.Drained>
+    <MilkCum.GenitalTestes.LatexMult>Latex assimilation yield: ×{0}</MilkCum.GenitalTestes.LatexMult>
+    <MilkCum.GenitalPenis.Refractory>Refractory cooldown: ~{0} game min left</MilkCum.GenitalPenis.Refractory>
+    <MilkCum.GenitalPenis.Ready>Status: Ready</MilkCum.GenitalPenis.Ready>
+    <MilkCum.GenitalPenis.Streak>Recent streak (6h): {0}</MilkCum.GenitalPenis.Streak>
+    <MilkCum.GenitalPenis.Device>Channel: {0}</MilkCum.GenitalPenis.Device>
+    <MilkCum.GenitalVulva.Wetness>Wetness: {0}</MilkCum.GenitalVulva.Wetness>
+    <MilkCum.GenitalVulva.ExpectedOutput>Expected {0} per orgasm: ~{1} mL ({2} units)</MilkCum.GenitalVulva.ExpectedOutput>
+    <MilkCum.GenitalVulva.Seal>External seal: {0}</MilkCum.GenitalVulva.Seal>
+    <MilkCum.GenitalVagina.Fill>Internal fill: {0}</MilkCum.GenitalVagina.Fill>
+    <MilkCum.GenitalVagina.Seal>Seal status: {0}</MilkCum.GenitalVagina.Seal>
+    <MilkCum.GenitalVagina.DonorsHeader>Recorded donors:</MilkCum.GenitalVagina.DonorsHeader>
+    <MilkCum.GenitalVagina.DonorLine>- {0}: {1} (~{2} mL)</MilkCum.GenitalVagina.DonorLine>
+    <MilkCum.GenitalVagina.Pregnant>Fertility: Pregnant</MilkCum.GenitalVagina.Pregnant>
+    <MilkCum.GenitalVagina.InseminationReady>Fertility: Ready for insemination</MilkCum.GenitalVagina.InseminationReady>
+    <MilkCum.GenitalDevice.Chastity>Locked by chastity device</MilkCum.GenitalDevice.Chastity>
+    <MilkCum.GenitalDevice.SealedPump>Locked pump (off / sealed)</MilkCum.GenitalDevice.SealedPump>
+    <MilkCum.GenitalDevice.ForcedPump>Locked pump (forced milking)</MilkCum.GenitalDevice.ForcedPump>
+    <MilkCum.GenitalDevice.NormalPump>Portable pump (normal)</MilkCum.GenitalDevice.NormalPump>
+    <MilkCum.GenitalDevice.PumpOff>Portable pump (off)</MilkCum.GenitalDevice.PumpOff>
+    <MilkCum.GenitalDevice.Free>Open / unrestrained</MilkCum.GenitalDevice.Free>
     <!-- Compact tips (lactating / food need) -->
     <MilkCum.TipFlow>Flow: {0} / day</MilkCum.TipFlow>
     <MilkCum.TipFlowFull>Flow: 0 (full)</MilkCum.TipFlowFull>

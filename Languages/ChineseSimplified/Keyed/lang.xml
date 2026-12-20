@@ -445,7 +445,43 @@
     <MilkCum.PortableVaginaPumpLockedOffSeal>带锁吸阴泵已关：生殖器密封（与贞操带同）——持钥可临时开锁，或开泵。</MilkCum.PortableVaginaPumpLockedOffSeal>
     <MilkCum.PortableVaginaPumpEmptySuck>空吸中：无可抽妹汁。</MilkCum.PortableVaginaPumpEmptySuck>
     <MilkCum.PortableVaginaPumpBlockedByChastity>被其它生殖器贞操锁具阻断。</MilkCum.PortableVaginaPumpBlockedByChastity>
-    <MilkCum.PortableGenitalPumpReservoir>库存：{0} / {1}</MilkCum.PortableGenitalPumpReservoir>
+    <MilkCum.PortableGenitalPumpModeNormal>模式：常规（1 时/次，透支 ≥ 55% 暂停）</MilkCum.PortableGenitalPumpModeNormal>
+    <MilkCum.PortableGenitalPumpModeForced>模式：强榨（0.5 时/次，无视透支）</MilkCum.PortableGenitalPumpModeForced>
+    <MilkCum.PortableGenitalPumpStimProgress>刺激进度：{0}</MilkCum.PortableGenitalPumpStimProgress>
+    <MilkCum.PortableGenitalPumpPausedDrained>已自动暂停：透支 ≥ 55%（保护活力；带锁泵可切换强榨模式强制继续）。</MilkCum.PortableGenitalPumpPausedDrained>
+    <MilkCum.PortableGenitalPumpForcedOn>强榨模式：开</MilkCum.PortableGenitalPumpForcedOn>
+    <MilkCum.PortableGenitalPumpForcedOff>强榨模式：关</MilkCum.PortableGenitalPumpForcedOff>
+    <MilkCum.PortableGenitalPumpForcedDesc>仅带锁泵可用（需配对钥匙权限）。将高潮刺激间隔由 1 时缩短至 0.5 时并无视透支 ≥ 55% 自动暂停，但会额外消耗体力与饥饿并导致透支惩罚。</MilkCum.PortableGenitalPumpForcedDesc>
+    <!-- 四分私处状态 -->
+    <MilkCum.GenitalFluidUnknown>未知</MilkCum.GenitalFluidUnknown>
+    <MilkCum.GenitalTestes.Vitality>精子活力：{0}</MilkCum.GenitalTestes.Vitality>
+    <MilkCum.GenitalTestes.StatusVasectomized>状态：已结扎（无生育力）</MilkCum.GenitalTestes.StatusVasectomized>
+    <MilkCum.GenitalTestes.StatusInfertile>状态：无生育力 / 假体</MilkCum.GenitalTestes.StatusInfertile>
+    <MilkCum.GenitalTestes.StatusNormal>状态：可生育</MilkCum.GenitalTestes.StatusNormal>
+    <MilkCum.GenitalTestes.ExpectedOutput>预期单次{0}：约 {1} mL（{2} 份）</MilkCum.GenitalTestes.ExpectedOutput>
+    <MilkCum.GenitalTestes.PenisCount>关联阴茎数量：{0}</MilkCum.GenitalTestes.PenisCount>
+    <MilkCum.GenitalTestes.BlueBalls>蓄精程度：{0}</MilkCum.GenitalTestes.BlueBalls>
+    <MilkCum.GenitalTestes.Drained>透支疲劳：{0}</MilkCum.GenitalTestes.Drained>
+    <MilkCum.GenitalTestes.LatexMult>乳胶同化增产：×{0}</MilkCum.GenitalTestes.LatexMult>
+    <MilkCum.GenitalPenis.Refractory>不应期冷却：剩余约 {0} 游戏分钟</MilkCum.GenitalPenis.Refractory>
+    <MilkCum.GenitalPenis.Ready>状态：就绪</MilkCum.GenitalPenis.Ready>
+    <MilkCum.GenitalPenis.Streak>近 6 时连射次数：{0}</MilkCum.GenitalPenis.Streak>
+    <MilkCum.GenitalPenis.Device>通道状态：{0}</MilkCum.GenitalPenis.Device>
+    <MilkCum.GenitalVulva.Wetness>湿润度：{0}</MilkCum.GenitalVulva.Wetness>
+    <MilkCum.GenitalVulva.ExpectedOutput>预期单次{0}：约 {1} mL（{2} 份）</MilkCum.GenitalVulva.ExpectedOutput>
+    <MilkCum.GenitalVulva.Seal>外口封堵：{0}</MilkCum.GenitalVulva.Seal>
+    <MilkCum.GenitalVagina.Fill>腔内充盈：{0}</MilkCum.GenitalVagina.Fill>
+    <MilkCum.GenitalVagina.Seal>封口状态：{0}</MilkCum.GenitalVagina.Seal>
+    <MilkCum.GenitalVagina.DonorsHeader>供体来源记录：</MilkCum.GenitalVagina.DonorsHeader>
+    <MilkCum.GenitalVagina.DonorLine>- {0}：{1}（约 {2} mL）</MilkCum.GenitalVagina.DonorLine>
+    <MilkCum.GenitalVagina.Pregnant>受孕状态：已怀孕</MilkCum.GenitalVagina.Pregnant>
+    <MilkCum.GenitalVagina.InseminationReady>受孕状态：可授精 / 灌注</MilkCum.GenitalVagina.InseminationReady>
+    <MilkCum.GenitalDevice.Chastity>贞操锁具封锁</MilkCum.GenitalDevice.Chastity>
+    <MilkCum.GenitalDevice.SealedPump>带锁泵（已关 / 密封）</MilkCum.GenitalDevice.SealedPump>
+    <MilkCum.GenitalDevice.ForcedPump>带锁泵（强榨中）</MilkCum.GenitalDevice.ForcedPump>
+    <MilkCum.GenitalDevice.NormalPump>便携泵（常规抽吸）</MilkCum.GenitalDevice.NormalPump>
+    <MilkCum.GenitalDevice.PumpOff>便携泵（已关）</MilkCum.GenitalDevice.PumpOff>
+    <MilkCum.GenitalDevice.Free>敞开 / 无约束</MilkCum.GenitalDevice.Free>
     <!-- 精简悬停（哺乳期 / 饱食度） -->
     <MilkCum.TipFlow>流速：{0} / 天</MilkCum.TipFlow>
     <MilkCum.TipFlowFull>流速：0（池满）</MilkCum.TipFlowFull>

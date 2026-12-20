@@ -18,8 +18,8 @@
 		<socialPropernessMatters>true</socialPropernessMatters>
 		<statBases>
 			<MarketValue>0.1</MarketValue>
-			<Mass>0.0098</Mass>
-			<Nutrition>0.02</Nutrition>
+			<Mass>0.004</Mass>
+			<Nutrition>0.002</Nutrition>
 			<Beauty>-4</Beauty>
 			<FoodPoisonChanceFixedHuman>0.00</FoodPoisonChanceFixedHuman>
 			<!-- 高于精液 30：常温更快坏，逼迫收纳/尽快用 -->

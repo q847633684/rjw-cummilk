@@ -21,7 +21,7 @@ public class Settings : ModSettings
     public static bool EnableFluidGatheringWhileCleaning = true;
     public static float MaxGatheringCheckDistance = 15.0f;
     public static bool EnableProgressingConsumptionThoughts = false;
-    public static bool EnableOscillationMechanics = false;
+    public static bool EnableOscillationMechanics = true;
     public static bool EnableOscillationMechanicsForAnimals = false;
     public static bool EnableCumpilationDebugLogging = false;
 

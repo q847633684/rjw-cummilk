@@ -17,7 +17,6 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
     // OPT-05：AnimalGatherSpeed 每 120 tick 刷新一次，避免 tickAction 每 tick 查属性链。
     private float gatherSpeedCache;
     private int gatherSpeedTick = -1;
-    private int animalLeadTicks;
     /// <summary>按容量量化：本次挤奶所需工作量，由 MilkAmount 与池满度计算。</summary>
     private float workTotal = 400f;
     private Sustainer milkSustainer;
@@ -29,7 +28,6 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
         base.ExposeData();
         Scribe_Values.Look(ref gatherProgress, "gatherProgress");
         Scribe_Values.Look(ref workTotal, "workTotal", 400f);
-        Scribe_Values.Look(ref animalLeadTicks, "animalLeadTicks");
     }
 
     protected override CompHasGatherableBodyResource GetComp(Pawn animal)
@@ -76,11 +74,13 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
         {
             this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
         }
+        // 保证任何中断/结束都松绳，避免动物永久被牵着。
+        this.AddFinishAction(delegate { DropTargetRopeIfHeld(); });
         bool isMilkingSelf = this.pawn == Target;
         // 仅自挤走上机格；他人始终贴身挤（台仍可提供 SpeedOffset，勿隔空 ForceWait）
         bool useMachineCell = MilkBuilding != null && isMilkingSelf;
-        if (MilkBuilding != null)
-            this.FailOnDespawnedNullOrForbidden(TargetIndex.B);
+        // TargetB 在不可牵引回退就地挤奶时会被清空为 Invalid，须用动态条件。
+        this.FailOn(() => MilkBuilding != null && (MilkBuilding.Destroyed || !MilkBuilding.Spawned || MilkBuilding.IsForbidden(pawn)));
         this.FailOn(() =>
         {
             if (MilkBuilding == null || Target == null) return false;
@@ -198,8 +198,6 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
             // 他人挤奶始终贴身；自挤上机时在台上，仍要求能 Touch 自己（原逻辑）
             wait.FailOnCannotTouch(TargetIndex.A, PathEndMode.Touch);
         }
-        if (MilkBuilding != null)
-            wait.FailOnDespawnedNullOrForbidden(TargetIndex.B);
         wait.AddEndCondition(delegate
         {
 
@@ -220,56 +218,103 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
 
     IEnumerable<Toil> MakeAnimalStationLeadToils()
     {
-        Toil lead = ToilMaker.MakeToil("BringAnimalToMilkingStation");
+        Toil attachOrFallback = ToilMaker.MakeToil("AttachRopeOrFallbackToInPlace");
+        attachOrFallback.initAction = () =>
+        {
+            if (AnimalBesideStation())
+            {
+                job.SetTarget(TargetIndex.C, LocalTargetInfo.Invalid);
+                return;
+            }
+            if (CanUseVanillaRopeToStation(out IntVec3 standCell))
+            {
+                job.SetTarget(TargetIndex.C, standCell);
+                pawn.roping.RopePawn(Target);
+            }
+            else
+            {
+                FallbackToInPlaceMilking();
+            }
+        };
+        attachOrFallback.defaultCompleteMode = ToilCompleteMode.Instant;
+        yield return attachOrFallback;
+
+        Toil lead = ToilMaker.MakeToil("LeadAnimalToMilkingStation");
         lead.initAction = () =>
         {
-            animalLeadTicks = 0;
-            if (!TrySendAnimalToStation() && !AnimalBesideStation())
-                lead.actor.jobs.EndCurrentJob(JobCondition.Incompletable);
-        };
-        lead.tickAction = () =>
-        {
-            animalLeadTicks++;
-            if (AnimalBesideStation())
+            if (AnimalBesideStation() || MilkBuilding == null || !job.targetC.IsValid
+                || pawn?.roping == null || !pawn.roping.Ropees.Contains(Target))
             {
                 lead.actor.jobs.curDriver.ReadyForNextToil();
                 return;
             }
-            if (animalLeadTicks > 2500 || Target == null || Target.Downed || Target.Dead)
-            {
-                lead.actor.jobs.EndCurrentJob(JobCondition.Incompletable);
-                return;
-            }
-            if (animalLeadTicks % 60 == 0 && !TrySendAnimalToStation() && !AnimalBesideStation())
-            {
-                lead.actor.jobs.EndCurrentJob(JobCondition.Incompletable);
-                return;
-            }
-            if (Target != null
-                && !lead.actor.Position.AdjacentTo8WayOrInside(Target.Position)
-                && (!lead.actor.pather.Moving || lead.actor.pather.Destination.Thing != Target || animalLeadTicks % 30 == 0))
-                lead.actor.pather.StartPath(Target, PathEndMode.Touch);
+            lead.actor.pather.StartPath(job.targetC.Cell, PathEndMode.OnCell);
         };
-        lead.defaultCompleteMode = ToilCompleteMode.Never;
+        lead.defaultCompleteMode = ToilCompleteMode.PatherArrival;
         lead.FailOnDespawnedNullOrForbidden(TargetIndex.A);
-        lead.FailOnDespawnedNullOrForbidden(TargetIndex.B);
+        lead.FailOn(() => MilkBuilding != null && (MilkBuilding.Destroyed || !MilkBuilding.Spawned || MilkBuilding.IsForbidden(pawn)));
         yield return lead;
+
+        int arriveWaitTicks = 0;
+        Toil waitArrive = ToilMaker.MakeToil("WaitRopedAnimalArriveAndUnrope");
+        waitArrive.initAction = () =>
+        {
+            arriveWaitTicks = 0;
+            if (MilkBuilding == null || !job.targetC.IsValid)
+                waitArrive.actor.jobs.curDriver.ReadyForNextToil();
+        };
+        waitArrive.tickAction = () =>
+        {
+            if (AnimalBesideStation())
+            {
+                DropTargetRopeIfHeld();
+                waitArrive.actor.jobs.curDriver.ReadyForNextToil();
+                return;
+            }
+            arriveWaitTicks++;
+            if (arriveWaitTicks > 400 || Target == null || Target.Downed || Target.Dead
+                || pawn?.roping == null || !pawn.roping.Ropees.Contains(Target))
+            {
+                DropTargetRopeIfHeld();
+                if (!AnimalBesideStation())
+                    FallbackToInPlaceMilking();
+                waitArrive.actor.jobs.curDriver.ReadyForNextToil();
+            }
+        };
+        waitArrive.defaultCompleteMode = ToilCompleteMode.Never;
+        yield return waitArrive;
+    }
+
+    bool CanUseVanillaRopeToStation(out IntVec3 standCell)
+    {
+        standCell = IntVec3.Invalid;
+        if (Target == null || MilkBuilding == null || Target.Downed || Target.Dead) return false;
+        if (pawn?.roping == null || Target.roping == null) return false;
+        if (!AnimalPenUtility.NeedsToBeManagedByRope(Target)) return false;
+        if (!TryFindStationStandCell(out standCell)) return false;
+        return pawn.CanReach(standCell, PathEndMode.OnCell, Danger.Deadly);
+    }
+
+    void FallbackToInPlaceMilking()
+    {
+        DropTargetRopeIfHeld();
+        if (MilkBuilding != null)
+            pawn?.Map?.reservationManager?.Release(MilkBuilding, pawn, job);
+        job.SetTarget(TargetIndex.B, LocalTargetInfo.Invalid);
+        job.SetTarget(TargetIndex.C, LocalTargetInfo.Invalid);
+    }
+
+    void DropTargetRopeIfHeld()
+    {
+        if (Target == null || pawn?.roping == null) return;
+        if (pawn.roping.Ropees.Contains(Target))
+            pawn.roping.DropRope(Target);
     }
 
     bool AnimalBesideStation()
     {
         if (Target == null || MilkBuilding == null || !Target.Spawned) return false;
         return MilkBuilding.OccupiedRect().ExpandedBy(1).Contains(Target.Position);
-    }
-
-    bool TrySendAnimalToStation()
-    {
-        if (Target?.jobs == null || MilkBuilding == null) return false;
-        if (AnimalBesideStation()) return true;
-        if (!TryFindStationStandCell(out IntVec3 cell)) return false;
-        Job gotoJob = JobMaker.MakeJob(JobDefOf.Goto, cell);
-        Target.jobs.StartJob(gotoJob, JobCondition.InterruptForced);
-        return true;
     }
 
     bool TryFindStationStandCell(out IntVec3 cell)

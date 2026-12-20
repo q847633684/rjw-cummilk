@@ -34,7 +34,6 @@
     <effectWorking>Cook</effectWorking>
     <soundWorking>Recipe_CookMeal</soundWorking>
     <allowMixingIngredients>true</allowMixingIngredients>
-    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
     <ingredients>
       <li>
         <filter>
@@ -42,7 +41,7 @@
             <li>S16Food</li>
           </categories>
         </filter>
-        <count>0.1</count>
+        <count>5</count>
       </li>
       <li>
         <filter>
@@ -50,7 +49,7 @@
             <li>PlantFoodRaw</li>
           </categories>
         </filter>
-        <count>0.25</count>
+        <count>5</count>
       </li>
     </ingredients>
     <products>
@@ -76,7 +75,6 @@
     <effectWorking>Cook</effectWorking>
     <soundWorking>Recipe_CookMeal</soundWorking>
     <allowMixingIngredients>true</allowMixingIngredients>
-    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
     <ingredients>
       <li>
         <filter>
@@ -84,7 +82,7 @@
             <li>S16Food</li>
           </categories>
         </filter>
-        <count>0.4</count>
+        <count>20</count>
       </li>
       <li>
         <filter>
@@ -92,7 +90,7 @@
             <li>PlantFoodRaw</li>
           </categories>
         </filter>
-        <count>1.0</count>
+        <count>20</count>
       </li>
     </ingredients>
     <products>
@@ -119,7 +117,6 @@
     <effectWorking>Cook</effectWorking>
     <soundWorking>Recipe_CookMeal</soundWorking>
     <allowMixingIngredients>true</allowMixingIngredients>
-    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
     <ingredients>
       <li>
         <filter>
@@ -127,7 +124,7 @@
             <li>S16Food</li>
           </categories>
         </filter>
-        <count>0.5</count>
+        <count>10</count>
       </li>
     </ingredients>
     <products>

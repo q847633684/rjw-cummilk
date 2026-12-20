@@ -755,6 +755,9 @@ public partial class CompMilkCumMilkable : CompMilkable
                 LactationPhysiologyHelper.TryPrenatalColostrumWarmup(p);
         }
 
+        if (p.RaceProps.Humanlike && p.IsAdult() && p.IsHashIntervalTick(240, delta))
+            MilkCum.Milk.Helpers.GenitalStateSync.Sync(p);
+
         // 乳腺炎 MTB 按 2000 tick 调用；须在 60-tick 早退之外，否则与 60 同 tick 才成立 → 实际 6000（审查 2.1）
         if (p.IsHashIntervalTick(2000, delta))
         {

@@ -22,21 +22,21 @@ public class Comp_PortableCumPump : Comp_PortableGenitalPumpBase
             ?? BaseContent.BadTex;
 
     /// <summary>
-    /// Oscillation 联动（仅 EnableOscillationMechanics 开启）：抽精会释放涨精（BlueBalls）压力。
-    /// 产能倍率已由 RJW 阴茎 partFluidMultiplier（BlueBalls ×1–4、Drained ×0.1–1）体现，此处不重复乘。
+    /// Oscillation 联动（仅 EnableOscillationMechanics 开启）：
+    /// 常规模式下 Cumpilation_Drained 达到阈值（默认 0.55）自动暂停，避免进入 empty/hurtful 惩罚；
+    /// 带锁强榨模式忽略该阈值。真实高潮触发时由 SatisfyPersonal 原生结算涨精清零与透支 +0.15。
     /// </summary>
-    protected override void OnPumpingTick(Pawn wearer, float hours, float health)
+    protected override bool ShouldPauseForFatigue(Pawn wearer, bool forcedActive)
     {
-        if (!Cumpilation.Settings.EnableOscillationMechanics) return;
-        if (wearer?.health?.hediffSet == null) return;
-        if (wearer.IsAnimal() && !Cumpilation.Settings.EnableOscillationMechanicsForAnimals) return;
-
-        Hediff blueBalls = wearer.health.hediffSet.GetFirstHediffOfDef(DefOfs.Cumpilation_BlueBalls);
-        if (blueBalls == null || blueBalls.Severity <= 0f) return;
-
-        // 每游戏时释放 0.15 涨精严重度（满 1.0 约 6–7 小时抽空）。
-        float relief = 0.15f * hours * health;
-        blueBalls.Severity = Mathf.Max(0f, blueBalls.Severity - relief);
+        if (forcedActive) return false;
+        if (wearer?.health?.hediffSet == null) return false;
+        if (Cumpilation.Settings.EnableOscillationMechanics
+            && (!wearer.IsAnimal() || Cumpilation.Settings.EnableOscillationMechanicsForAnimals))
+        {
+            Hediff drained = wearer.health.hediffSet.GetFirstHediffOfDef(DefOfs.Cumpilation_Drained);
+            return drained != null && drained.Severity >= BaseProps.normalMaxDrainedSeverity;
+        }
+        return MilkCum.Milk.Helpers.GenitalStateSync.IsInRefractoryCooldown(wearer);
     }
 
     protected override float SampleFluid(Pawn wearer, out SexFluidDef primaryFluid)

@@ -28,6 +28,7 @@ public class Comp_DonorSemen : ThingComp
 
     public float EffectiveVitality()
     {
+        if (vitality <= 0.001f) return 0f;
         if (filledAtTick < 0 || Find.TickManager == null) return vitality;
         float days = (Find.TickManager.TicksGame - filledAtTick) / 60000f;
         float decay = Mathf.Clamp01(days * 0.08f);
@@ -45,6 +46,6 @@ public class Comp_DonorSemen : ThingComp
         if (other == null) return false;
         var o = other.TryGetComp<Comp_DonorSemen>();
         if (o == null) return false;
-        return donor == o.donor && Mathf.Approximately(vitality, o.vitality);
+        return donor == o.donor && Mathf.Abs(vitality - o.vitality) <= 0.05f;
     }
 }

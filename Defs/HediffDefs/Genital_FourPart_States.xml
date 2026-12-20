@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 健康页四分私处状态：非 SexPart 状态 Hediff，只读 RJW 原生 FluidAmount 并补充活力/不应期/封口/供体清单。 -->
+<Defs>
+	<HediffDef>
+		<defName>MilkCum_GenitalTestes</defName>
+		<hediffClass>MilkCum.Milk.Comps.Hediff_MilkCumGenitalTestes</hediffClass>
+		<label>testes</label>
+		<description>Testicular sperm vitality and fertility status. Displays expected ejaculate mapped from RJW native fluid output.</description>
+		<defaultLabelColor>(0.95,0.85,0.90)</defaultLabelColor>
+		<isBad>false</isBad>
+		<initialSeverity>0.50</initialSeverity>
+		<maxSeverity>1.0</maxSeverity>
+		<tendable>false</tendable>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<label>sterile</label>
+			</li>
+			<li>
+				<minSeverity>0.05</minSeverity>
+				<label>depleted</label>
+			</li>
+			<li>
+				<minSeverity>0.50</minSeverity>
+				<label>normal</label>
+			</li>
+			<li>
+				<minSeverity>0.85</minSeverity>
+				<label>virile</label>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>MilkCum_GenitalPenisState</defName>
+		<hediffClass>MilkCum.Milk.Comps.Hediff_MilkCumGenitalPenisState</hediffClass>
+		<label>penis state</label>
+		<description>Current penile readiness, refractory cooldown, and pump or chastity seal status.</description>
+		<defaultLabelColor>(0.95,0.85,0.90)</defaultLabelColor>
+		<isBad>false</isBad>
+		<initialSeverity>0.05</initialSeverity>
+		<maxSeverity>1.0</maxSeverity>
+		<tendable>false</tendable>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<label>ready</label>
+			</li>
+			<li>
+				<minSeverity>0.35</minSeverity>
+				<label>aroused</label>
+			</li>
+			<li>
+				<minSeverity>0.65</minSeverity>
+				<label>refractory</label>
+			</li>
+			<li>
+				<minSeverity>0.90</minSeverity>
+				<label>sealed</label>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>MilkCum_GenitalVulva</defName>
+		<hediffClass>MilkCum.Milk.Comps.Hediff_MilkCumGenitalVulva</hediffClass>
+		<label>vulva</label>
+		<description>External wetness level and seal or pump status mapped from RJW native vaginal fluid output.</description>
+		<defaultLabelColor>(0.95,0.85,0.90)</defaultLabelColor>
+		<isBad>false</isBad>
+		<initialSeverity>0.01</initialSeverity>
+		<maxSeverity>1.0</maxSeverity>
+		<tendable>false</tendable>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<label>dry</label>
+			</li>
+			<li>
+				<minSeverity>0.30</minSeverity>
+				<label>moist</label>
+			</li>
+			<li>
+				<minSeverity>0.60</minSeverity>
+				<label>wet</label>
+			</li>
+			<li>
+				<minSeverity>0.90</minSeverity>
+				<label>dripping</label>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>MilkCum_GenitalVagina</defName>
+		<hediffClass>MilkCum.Milk.Comps.Hediff_MilkCumGenitalVagina</hediffClass>
+		<label>vagina</label>
+		<description>Internal fluid fill, donor source log, seal status, and insemination readiness.</description>
+		<defaultLabelColor>(0.95,0.85,0.90)</defaultLabelColor>
+		<isBad>false</isBad>
+		<initialSeverity>0.01</initialSeverity>
+		<maxSeverity>1.0</maxSeverity>
+		<tendable>false</tendable>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<label>empty</label>
+			</li>
+			<li>
+				<minSeverity>0.10</minSeverity>
+				<label>trace</label>
+			</li>
+			<li>
+				<minSeverity>0.35</minSeverity>
+				<label>filled</label>
+			</li>
+			<li>
+				<minSeverity>0.75</minSeverity>
+				<label>distended</label>
+			</li>
+			<li>
+				<minSeverity>0.95</minSeverity>
+				<label>sealed</label>
+			</li>
+		</stages>
+	</HediffDef>
+</Defs>

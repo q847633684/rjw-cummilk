@@ -6,8 +6,8 @@
         <fluidDef>Cum</fluidDef>
         <thingDef>Cumpilation_Cum</thingDef>
         <canProduceMoreThanOne>true</canProduceMoreThanOne>
-        <roundUp>true</roundUp>
-        <fluidRequiredForOneUnit>25</fluidRequiredForOneUnit>
+        <roundUp>false</roundUp>
+        <fluidRequiredForOneUnit>20</fluidRequiredForOneUnit>
 
         <canBeRetrievedFromFilth>true</canBeRetrievedFromFilth>
         <filthNecessaryForOneUnit>10</filthNecessaryForOneUnit>

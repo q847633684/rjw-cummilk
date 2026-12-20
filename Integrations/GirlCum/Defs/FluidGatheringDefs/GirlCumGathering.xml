@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-	<!-- GirlCum → MilkCum_GirlCum；配额对齐 Cum（25 fluid / 瓶，污物 10 层/瓶） -->
+	<!-- GirlCum → MilkCum_GirlCum；配额对齐 Cum（20 fluid / 瓶，污物 10 层/瓶） -->
 	<Cumpilation.Gathering.FluidGatheringDef>
 		<defName>MilkCum_GirlCum_Gathering</defName>
 		<fluidDef>GirlCum</fluidDef>
 		<thingDef>MilkCum_GirlCum</thingDef>
 		<canProduceMoreThanOne>true</canProduceMoreThanOne>
-		<roundUp>true</roundUp>
-		<fluidRequiredForOneUnit>25</fluidRequiredForOneUnit>
+		<roundUp>false</roundUp>
+		<fluidRequiredForOneUnit>20</fluidRequiredForOneUnit>
 
 		<canBeRetrievedFromFilth>true</canBeRetrievedFromFilth>
 		<filthNecessaryForOneUnit>10</filthNecessaryForOneUnit>
