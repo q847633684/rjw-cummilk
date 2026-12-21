@@ -22,7 +22,6 @@ public class CompProperties_PortableCumPump : CompProperties_PortableGenitalPump
 public class Comp_PortableCumPump : Comp_PortableGenitalPumpBase
 {
     protected override string AutoScribeKey => "MilkCum.PortableCumPumpAuto";
-    protected override string StoredScribeKey => "MilkCum.PortableCumPumpStored";
     protected override string KeyPrefix => "MilkCum.PortableCumPump";
 
     static Texture2D _gizmoIcon;

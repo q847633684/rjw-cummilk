@@ -324,18 +324,18 @@ public partial class Window_ProducerRestrictions
     static bool ActorHasKeyForProducer(Pawn actor, Pawn producer)
     {
         if (actor == null || producer == null) return false;
+        // 与 AccessGate 统一：只有装备确实处于上锁状态时，持匹配钥匙才算持钥人（未上锁装备不算）。
         Apparel pump = Comp_PortableBreastPump.GetWornBreastPump(producer);
-        if (pump != null && RjwBondageHelper.HasMatchingHolokey(actor, pump))
+        if (AccessGate.HoldsLockedGearKey(actor, pump))
             return true;
         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(producer);
-        if (nano?.Suit != null && RjwBondageHelper.HasMatchingHolokey(actor, nano.Suit))
+        if (AccessGate.HoldsLockedGearKey(actor, nano?.Suit))
             return true;
         if (producer.apparel?.WornApparel != null)
         {
             for (int i = 0; i < producer.apparel.WornApparel.Count; i++)
             {
-                Apparel ap = producer.apparel.WornApparel[i];
-                if (ap != null && Comp_LockableApparel.IsLockedApparel(ap) && RjwBondageHelper.HasMatchingHolokey(actor, ap))
+                if (AccessGate.HoldsLockedGearKey(actor, producer.apparel.WornApparel[i]))
                     return true;
             }
         }

@@ -28,11 +28,9 @@ public class Comp_PortableVaginaPump : Comp_PortableGenitalPumpBase
     static SexFluidDef GirlCumFluid =>
         _girlCum ??= DefDatabase<SexFluidDef>.GetNamedSilentFail("GirlCum");
 
-    float storedCumflationFluid;
     int lastCumflationWearerId = -1;
 
     protected override string AutoScribeKey => "MilkCum.PortableVaginaPumpAuto";
-    protected override string StoredScribeKey => "MilkCum.PortableVaginaPumpStored";
     protected override string KeyPrefix => "MilkCum.PortableVaginaPump";
 
     static Texture2D _gizmoIcon;
@@ -43,8 +41,6 @@ public class Comp_PortableVaginaPump : Comp_PortableGenitalPumpBase
     public override void PostExposeData()
     {
         base.PostExposeData();
-        Scribe_Values.Look(ref storedCumflationFluid, "MilkCum.PortableVaginaPumpCumStored", 0f);
-        Scribe_Defs.Look(ref storedCumflationDef, "MilkCum.PortableVaginaPumpCumStoredDef");
         Scribe_Values.Look(ref lastCumflationWearerId, "MilkCum.PortableVaginaPumpCumWearerId", -1);
     }
 
@@ -69,24 +65,11 @@ public class Comp_PortableVaginaPump : Comp_PortableGenitalPumpBase
         return sum;
     }
 
-    SexFluidDef storedCumflationDef;
-
-    protected override void RetryStoredFluids(Pawn wearer)
-    {
-        base.RetryStoredFluids(wearer);
-        if (storedCumflationFluid <= 1e-4f || wearer == null) return;
-        if (lastCumflationWearerId != -1 && wearer.thingIDNumber != lastCumflationWearerId) return;
-        TryEmitBufferedFluid(wearer, storedCumflationDef ?? DefOfs.Cum, ref storedCumflationFluid, wearer);
-    }
-
     protected override void OnPumpRareTick(Pawn wearer, float hours, float health, float pumpWant)
     {
         if (wearer?.health?.hediffSet == null || pumpWant <= 0f) return;
         if (wearer.thingIDNumber != lastCumflationWearerId)
-        {
             lastCumflationWearerId = wearer.thingIDNumber;
-            storedCumflationFluid = 0f;
-        }
 
         Hediff cumf = CumflationUtility.TryGetCumflationHediff(wearer);
         if (cumf == null || cumf.Severity <= 0f) return;
@@ -109,8 +92,7 @@ public class Comp_PortableVaginaPump : Comp_PortableGenitalPumpBase
         MenstruationCompat.NotifyCumflationSeverityReduced(wearer, severityDrain);
 
         float gained = perSeverity * severityDrain * Cumpilation.Leaking.Settings.DeflateMult * 0.2f;
-        storedCumflationDef = cumFluid;
-        AccumulateAndEmit(wearer, cumFluid, ref storedCumflationFluid, gained, wearer);
+        EmitFluidNow(wearer, cumFluid, gained, wearer);
     }
 
     static SexFluidDef ResolveCumflationFluid(Hediff cumf)

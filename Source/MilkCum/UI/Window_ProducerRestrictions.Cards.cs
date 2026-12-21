@@ -131,6 +131,32 @@ public partial class Window_ProducerRestrictions
         }
 
         float panelH = focus == FluidAccessPartFocus.Wear ? WearDetailExpandedH : DetailExpandedH;
+        float dynColH = 0f;
+        float dynBarH = 0f;
+        float dynColW = (inRect.width - 6f * 2 - 4f * 2) / 3f;
+        if (focus != FluidAccessPartFocus.Wear)
+        {
+            // 三栏按内容实际高度撑开；超过上限时栏内滚动
+            dynColH = Mathf.Max(
+                MeasureDetailColumn(dynColW, DetailHealthPerm(s), DetailHealthTemp(s), true),
+                Mathf.Max(
+                    MeasureDetailColumn(dynColW, DetailLockBlock(s), null, false),
+                    MeasureDetailColumn(dynColW, DetailDeviceBlock(s), null, false)));
+            if (dynColH > DetailColumnsMaxH)
+            {
+                // 超过上限改为栏内滚动：滚动条占宽，按更窄的宽度重新测量
+                dynColH = Mathf.Max(
+                    MeasureDetailColumn(dynColW - 16f, DetailHealthPerm(s), DetailHealthTemp(s), true),
+                    Mathf.Max(
+                        MeasureDetailColumn(dynColW - 16f, DetailLockBlock(s), null, false),
+                        MeasureDetailColumn(dynColW - 16f, DetailDeviceBlock(s), null, false)));
+                dynColH = Mathf.Clamp(dynColH, DetailColumnsMaxH, DetailColumnsMaxH + 60f);
+                detailScrollNeeded = true;
+            }
+            else detailScrollNeeded = false;
+            dynBarH = PartControlBarVisible(s) ? 26f : 0f;
+            panelH = Mathf.Max(panelH, 4f + 22f + dynColH + (dynBarH > 0f ? dynBarH + 4f : 0f) + 4f);
+        }
         Rect panel = new(inRect.x, y, inRect.width, panelH);
         Widgets.DrawMenuSection(panel);
         float innerY = panel.y + 4f;
@@ -178,53 +204,22 @@ public partial class Window_ProducerRestrictions
             return y + panelH + 4f;
         }
 
-        // 部位控制条（有锁/设备才显）
-        innerY = DrawPartControlBar(panel, innerY, pad, s);
-
+        // 三栏在上，部位控制条放在三栏下方，不挤占三栏高度
         float colGap = 4f;
         float colW = (panel.width - pad * 2 - colGap * 2) / 3f;
-        float colH = panel.yMax - innerY - 4f;
+        float colH = dynColH;
         Rect c1 = new(panel.x + pad, innerY, colW, colH);
         Rect c2 = new(c1.xMax + colGap, innerY, colW, colH);
         Rect c3 = new(c2.xMax + colGap, innerY, colW, colH);
 
-        string healthPerm = focus switch
-        {
-            FluidAccessPartFocus.Breasts => s.BreastHealthPermanent,
-            FluidAccessPartFocus.Genitals => s.GenitalHealthPermanent,
-            FluidAccessPartFocus.Bladder => s.BladderHealthPermanent,
-            FluidAccessPartFocus.Anus => s.AnusHealthPermanent,
-            _ => null
-        };
-        string healthTemp = focus switch
-        {
-            FluidAccessPartFocus.Breasts => s.BreastHealthTemp,
-            FluidAccessPartFocus.Genitals => s.GenitalHealthTemp,
-            FluidAccessPartFocus.Bladder => s.BladderHealthTemp,
-            FluidAccessPartFocus.Anus => s.AnusHealthTemp,
-            _ => null
-        };
-        string lockBlock = focus switch
-        {
-            FluidAccessPartFocus.Breasts => s.BreastLockBlock,
-            FluidAccessPartFocus.Genitals => s.GenitalLockBlock,
-            FluidAccessPartFocus.Bladder => s.BladderLockBlock,
-            FluidAccessPartFocus.Anus => s.AnusLockBlock,
-            _ => null
-        };
-        string deviceBlock = focus switch
-        {
-            FluidAccessPartFocus.Breasts => s.BreastDeviceBlock,
-            FluidAccessPartFocus.Genitals => s.GenitalDeviceBlock,
-            FluidAccessPartFocus.Bladder => s.BladderDeviceBlock,
-            FluidAccessPartFocus.Anus => s.AnusDeviceBlock,
-            _ => null
-        };
+        DrawDetailColumn(c1, "MilkCum.FluidAccessColHealth".Translate(), DetailHealthPerm(s), DetailHealthTemp(s), healthLabels: true, scrollSlot: 0);
+        DrawDetailColumn(c2, "MilkCum.FluidAccessColLock".Translate(), DetailLockBlock(s), null, healthLabels: false, scrollSlot: 1);
+        DrawDetailColumn(c3, "MilkCum.FluidAccessColDevice".Translate(), DetailDeviceBlock(s), null, healthLabels: false, scrollSlot: 2);
 
-        DrawDetailColumn(c1, "MilkCum.FluidAccessColHealth".Translate(), healthPerm, healthTemp, healthLabels: true);
-        DrawDetailColumn(c2, "MilkCum.FluidAccessColLock".Translate(), lockBlock, null, healthLabels: false);
-        DrawDetailColumn(c3, "MilkCum.FluidAccessColDevice".Translate(), deviceBlock, null, healthLabels: false);
-        return y + DetailExpandedH + 4f;
+        // 部位控制条（有锁/设备才显）：位于三栏下方
+        if (dynBarH > 0f)
+            DrawPartControlBar(panel, innerY + colH + 4f, pad, s);
+        return y + panelH + 4f;
     }
 
 
@@ -1056,32 +1051,233 @@ public partial class Window_ProducerRestrictions
         return x;
     }
 
-    static void DrawDetailColumn(Rect r, string title, string permanent, string temporary, bool healthLabels)
+    const float DetailColumnsMaxH = 300f;
+    static Vector2 detailHealthScroll;
+    static Vector2 detailLockScroll;
+    static Vector2 detailDeviceScroll;
+    static bool detailScrollNeeded;
+
+    string DetailHealthPerm(FluidAccessSnapshot s) => focus switch
     {
-        Widgets.DrawBoxSolid(r, new Color(0.08f, 0.08f, 0.1f, 0.5f));
-        Text.Font = GameFont.Tiny;
-        Widgets.Label(new Rect(r.x + 3f, r.y + 2f, r.width - 6f, 16f), title);
-        float y = r.y + 18f;
-        if (healthLabels)
+        FluidAccessPartFocus.Breasts => s.BreastHealthPermanent,
+        FluidAccessPartFocus.Genitals => s.GenitalHealthPermanent,
+        FluidAccessPartFocus.Bladder => s.BladderHealthPermanent,
+        FluidAccessPartFocus.Anus => s.AnusHealthPermanent,
+        _ => null
+    };
+
+    string DetailHealthTemp(FluidAccessSnapshot s) => focus switch
+    {
+        FluidAccessPartFocus.Breasts => s.BreastHealthTemp,
+        FluidAccessPartFocus.Genitals => s.GenitalHealthTemp,
+        FluidAccessPartFocus.Bladder => s.BladderHealthTemp,
+        FluidAccessPartFocus.Anus => s.AnusHealthTemp,
+        _ => null
+    };
+
+    string DetailLockBlock(FluidAccessSnapshot s) => focus switch
+    {
+        FluidAccessPartFocus.Breasts => s.BreastLockBlock,
+        FluidAccessPartFocus.Genitals => s.GenitalLockBlock,
+        FluidAccessPartFocus.Bladder => s.BladderLockBlock,
+        FluidAccessPartFocus.Anus => s.AnusLockBlock,
+        _ => null
+    };
+
+    string DetailDeviceBlock(FluidAccessSnapshot s) => focus switch
+    {
+        FluidAccessPartFocus.Breasts => s.BreastDeviceBlock,
+        FluidAccessPartFocus.Genitals => s.GenitalDeviceBlock,
+        FluidAccessPartFocus.Bladder => s.BladderDeviceBlock,
+        FluidAccessPartFocus.Anus => s.AnusDeviceBlock,
+        _ => null
+    };
+
+    bool PartControlBarVisible(FluidAccessSnapshot s)
+    {
+        Comp_NanoBodysuit nano = s.Nano;
+        bool visible = focus switch
         {
-            // 「▸ 常驻状态 / 临时状态」只属于健康状态栏
-            GUI.color = new Color(0.85f, 0.85f, 0.55f);
-            Widgets.Label(new Rect(r.x + 3f, y, r.width - 6f, 14f), "MilkCum.FluidAccessHealthPermanent".Translate());
-            GUI.color = Color.white;
-            y += 14f;
-        }
-        string perm = permanent.NullOrEmpty() ? "-" : permanent;
-        Widgets.Label(new Rect(r.x + 3f, y, r.width - 6f, r.height * 0.45f), perm);
+            FluidAccessPartFocus.Breasts => nano != null,
+            FluidAccessPartFocus.Genitals => nano != null,
+            FluidAccessPartFocus.Anus => nano != null,
+            FluidAccessPartFocus.Bladder => nano != null || MilkCum.Milk.Fluids.CatheterUtility.GetWornCatheterComp(producer) != null,
+            _ => false
+        };
+        if (focus == FluidAccessPartFocus.Breasts && StandaloneBreastPump(producer) != null) visible = true;
+        if (focus == FluidAccessPartFocus.Genitals && StandaloneGenitalPump(producer) != null) visible = true;
+        return visible;
+    }
+
+    struct DetailRow
+    {
+        public string Key;     // null = 整行文本
+        public string Sep;     // 原文使用的冒号（"：" 或 ":"）
+        public string Value;
+        public bool Header;    // ▸ 常驻状态 / 临时状态
+        public Color HeaderColor;
+    }
+
+    static readonly Color DetailKeyColor = new(0.65f, 0.68f, 0.72f);
+    static readonly Color DetailNeutralColor = new(0.92f, 0.92f, 0.92f);
+    static readonly Color DetailGreen = new(0.45f, 0.85f, 0.5f);
+    static readonly Color DetailOrange = new(1f, 0.62f, 0.25f);
+    static readonly Color DetailPurple = new(0.75f, 0.55f, 0.95f);
+    static readonly Color DetailGold = new(0.95f, 0.8f, 0.35f);
+
+    /// <summary>把一栏文本拆成逐行的键/值；「▸」开头为小节标题，没有冒号的行整行显示。</summary>
+    static List<DetailRow> BuildDetailRows(string permanent, string temporary, bool healthLabels)
+    {
+        var rows = new List<DetailRow>();
+        if (healthLabels)
+            rows.Add(new DetailRow { Header = true, Value = "MilkCum.FluidAccessHealthPermanent".Translate(), HeaderColor = new Color(0.85f, 0.85f, 0.55f) });
+        AddDetailLines(rows, permanent.NullOrEmpty() ? "-" : permanent);
         if (!temporary.NullOrEmpty())
         {
-            y = r.y + r.height * 0.55f;
-            GUI.color = new Color(0.85f, 0.65f, 0.45f);
-            Widgets.Label(new Rect(r.x + 3f, y, r.width - 6f, 14f), "MilkCum.FluidAccessHealthTemp".Translate());
-            GUI.color = Color.white;
-            y += 14f;
-            Widgets.Label(new Rect(r.x + 3f, y, r.width - 6f, r.yMax - y - 2f), temporary);
+            if (healthLabels)
+                rows.Add(new DetailRow { Header = true, Value = "MilkCum.FluidAccessHealthTemp".Translate(), HeaderColor = new Color(0.85f, 0.65f, 0.45f) });
+            AddDetailLines(rows, temporary);
         }
-        Text.Font = GameFont.Small;
+        return rows;
+    }
+
+    static void AddDetailLines(List<DetailRow> rows, string text)
+    {
+        if (text.NullOrEmpty()) return;
+        foreach (string rawLine in text.Split('\n'))
+        {
+            string line = rawLine.Trim('\r', ' ');
+            if (line.Length == 0) continue;
+            if (line.StartsWith("▸"))
+            {
+                rows.Add(new DetailRow { Header = true, Value = line, HeaderColor = new Color(0.85f, 0.85f, 0.55f) });
+                continue;
+            }
+            int idx = line.IndexOf('：');
+            int idxEn = line.IndexOf(": ", System.StringComparison.Ordinal);
+            if (idx < 0 || (idxEn >= 0 && idxEn < idx)) idx = idxEn;
+            if (idx > 0 && idx < line.Length - 1)
+            {
+                string key = line.Substring(0, idx).Trim();
+                string val = line.Substring(idx + 1).Trim();
+                if (key.Length > 0 && val.Length > 0)
+                {
+                    rows.Add(new DetailRow { Key = key, Value = val, Sep = line[idx] == ':' ? ":" : "：" });
+                    continue;
+                }
+            }
+            rows.Add(new DetailRow { Value = line });
+        }
+    }
+
+    static bool HasAny(string text, params string[] words)
+    {
+        if (text.NullOrEmpty()) return false;
+        for (int i = 0; i < words.Length; i++)
+            if (text.IndexOf(words[i], System.StringComparison.OrdinalIgnoreCase) >= 0) return true;
+        return false;
+    }
+
+    /// <summary>值的语义着色：紫=互联/对连，金=档位/电动挤奶泵，橙=关闭/锁定/拦截，绿=正常/打开/接入，其余浅白。</summary>
+    static Color DetailValueColor(string key, string value)
+    {
+        if (HasAny(key, "对连对象", "Linked partner") || HasAny(value, "互联", "对连", "Interconnect", "Linked"))
+            return DetailPurple;
+        if (HasAny(key, "档位", "当前作业", "Mode", "Current job") || HasAny(value, "电动挤奶泵", "electric milking"))
+            return DetailGold;
+        if (HasAny(value, "未锁住", "Unlocked"))
+            return DetailGreen;
+        if (HasAny(value, "已锁住", "锁定", "未开启", "未激活", "已拦截", "未开口", "未接入", "已取下", "关闭", "封住", "封堵", "已暂停",
+                "Locked", "Closed", "Inactive", "Blocked", "Not connected", "Paused", "Plugged"))
+            return DetailOrange;
+        if (HasAny(key, "部位锁定", "Part locked") && value.Trim() == "是")
+            return DetailOrange;
+        if (HasAny(value, "已开口", "可接触", "正常", "运行中", "已激活", "开启", "集液袋", "床边站", "通电", "已挂",
+                "Open", "Allowed", "Active", "Normal", "Sterile bag", "Bedside", "powered", "On"))
+            return DetailGreen;
+        return DetailNeutralColor;
+    }
+
+    static float DetailKeyWidth(DetailRow row, float innerW)
+    {
+        if (row.Key == null) return 0f;
+        float kw = Text.CalcSize(row.Key + row.Sep).x;
+        return Mathf.Min(kw, Mathf.Max(40f, innerW * 0.45f));
+    }
+
+    /// <summary>流式计算一栏内容总高（含标题行）。</summary>
+    static float MeasureDetailColumn(float colW, string permanent, string temporary, bool healthLabels)
+    {
+        GameFont old = Text.Font;
+        Text.Font = GameFont.Tiny;
+        float innerW = colW - 6f;
+        float h = 18f;
+        foreach (DetailRow row in BuildDetailRows(permanent, temporary, healthLabels))
+        {
+            if (row.Header || row.Key == null)
+            {
+                h += Mathf.Max(14f, Text.CalcHeight(row.Value ?? "", innerW)) + 2f;
+                continue;
+            }
+            float kw = DetailKeyWidth(row, innerW);
+            float kh = Text.CalcHeight(row.Key + row.Sep, kw);
+            float vh = Text.CalcHeight(row.Value, Mathf.Max(20f, innerW - kw - 4f));
+            h += Mathf.Max(14f, Mathf.Max(kh, vh)) + 2f;
+        }
+        Text.Font = old;
+        return h + 4f;
+    }
+
+    void DrawDetailColumn(Rect r, string title, string permanent, string temporary, bool healthLabels, int scrollSlot)
+    {
+        Widgets.DrawBoxSolid(r, new Color(0.08f, 0.08f, 0.1f, 0.5f));
+        GameFont old = Text.Font;
+        Text.Font = GameFont.Tiny;
+        GUI.color = DetailGold;
+        Widgets.Label(new Rect(r.x + 3f, r.y + 2f, r.width - 6f, 16f), title);
+        GUI.color = Color.white;
+
+        List<DetailRow> rows = BuildDetailRows(permanent, temporary, healthLabels);
+        bool scroll = detailScrollNeeded;
+        float contentH = MeasureDetailColumn(scroll ? r.width - 16f : r.width, permanent, temporary, healthLabels);
+        Rect view = new(r.x, r.y + 18f, r.width, r.height - 18f);
+        scroll = scroll && contentH - 18f > view.height + 0.5f;
+        float innerW = r.width - 6f - (scroll ? 16f : 0f);
+        if (scroll)
+        {
+            ref Vector2 pos = ref detailHealthScroll;
+            if (scrollSlot == 1) pos = ref detailLockScroll;
+            else if (scrollSlot == 2) pos = ref detailDeviceScroll;
+            Widgets.BeginScrollView(view, ref pos, new Rect(0f, 0f, r.width - 16f, contentH - 18f));
+        }
+
+        float x = scroll ? 3f : r.x + 3f;
+        float y = scroll ? 0f : r.y + 18f;
+        foreach (DetailRow row in rows)
+        {
+            if (row.Header || row.Key == null)
+            {
+                float lh = Mathf.Max(14f, Text.CalcHeight(row.Value ?? "", innerW));
+                GUI.color = row.Header ? row.HeaderColor : DetailNeutralColor;
+                Widgets.Label(new Rect(x, y, innerW, lh), row.Value ?? "");
+                GUI.color = Color.white;
+                y += lh + 2f;
+                continue;
+            }
+            float kw = DetailKeyWidth(row, innerW);
+            float kh = Text.CalcHeight(row.Key + row.Sep, kw);
+            float vw = Mathf.Max(20f, innerW - kw - 4f);
+            float vh = Text.CalcHeight(row.Value, vw);
+            float rh = Mathf.Max(14f, Mathf.Max(kh, vh));
+            GUI.color = DetailKeyColor;
+            Widgets.Label(new Rect(x, y, kw, rh), row.Key + row.Sep);
+            GUI.color = DetailValueColor(row.Key, row.Value);
+            Widgets.Label(new Rect(x + kw + 4f, y, vw, rh), row.Value);
+            GUI.color = Color.white;
+            y += rh + 2f;
+        }
+        if (scroll) Widgets.EndScrollView();
+        Text.Font = old;
     }
 
 }

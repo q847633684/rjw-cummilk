@@ -45,10 +45,6 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
 
     bool autoPump = true;
     bool forcedMode;
-    /// <summary>待送出量（方案 A：泵本身不储液）。接入集液袋/对连时即时送出；按件计的去处只留不足 1 件的零头；对连暂停/部分入袋时暂存等待重试。旧档数值照常读入。</summary>
-    float storedFluid;
-    /// <summary>暂存量对应的流体，便于没有新产出时也能重试送出。</summary>
-    SexFluidDef storedFluidDef;
     float stimProgress;
     int lastWearerId = -1;
 
@@ -75,7 +71,6 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
     }
 
     protected abstract string AutoScribeKey { get; }
-    protected abstract string StoredScribeKey { get; }
     protected abstract string KeyPrefix { get; }
     protected abstract Texture2D GizmoIcon { get; }
 
@@ -208,8 +203,6 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         base.PostExposeData();
         Scribe_Values.Look(ref autoPump, AutoScribeKey, true);
         Scribe_Values.Look(ref forcedMode, $"{KeyPrefix}ForcedMode", false);
-        Scribe_Values.Look(ref storedFluid, StoredScribeKey, 0f);
-        Scribe_Defs.Look(ref storedFluidDef, StoredScribeKey + "Def");
         Scribe_Values.Look(ref stimProgress, $"{KeyPrefix}StimProgress", 0f);
         Scribe_Values.Look(ref lastWearerId, $"{KeyPrefix}LastWearerId", -1);
     }
@@ -233,8 +226,6 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         if (!MilkCum.Milk.Helpers.NanoBodysuitUtility.NanoPumpShouldRun(apparel, breast: false)) return;
         Pawn wearer = apparel.Wearer;
         if (wearer == null || wearer.Dead || wearer.Downed || !wearer.Spawned) return;
-        RetryStoredFluids(wearer);
-
         if (!IsLockedPump && forcedMode)
             forcedMode = false;
 
@@ -337,23 +328,11 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
     /// <summary>泵开着且未被其它贞操挡时，每 Rare 一次；吸阴泵用来抽 Cumflation。</summary>
     protected virtual void OnPumpRareTick(Pawn wearer, float hours, float health, float pumpWant) { }
 
-    /// <summary>重试之前暂存的量（对连暂停、部分入袋、旧档缓冲）。</summary>
-    protected virtual void RetryStoredFluids(Pawn wearer)
+    /// <summary>本次产出立即送出（泵本身不留液）。</summary>
+    protected void EmitFluidNow(Pawn wearer, SexFluidDef fluid, float gained, Pawn cumProducerStamp = null)
     {
-        if (storedFluid <= 1e-4f) return;
-        SexFluidDef f = storedFluidDef;
-        if (f == null)
-        {
-            SampleFluid(wearer, out f);
-            f ??= DefOfs.Cum;
-        }
-        TryEmitBufferedFluid(wearer, f, ref storedFluid);
-    }
-
-    protected void AccumulateAndEmit(Pawn wearer, SexFluidDef fluid, ref float buffer, float gained, Pawn cumProducerStamp = null)
-    {
-        buffer += gained;
-        TryEmitBufferedFluid(wearer, fluid, ref buffer, cumProducerStamp);
+        float amount = gained;
+        EmitFluid(wearer, fluid, ref amount, cumProducerStamp);
     }
 
     /// <summary>接入集液袋或互绑对连时即时送出，不等满 1 件。返回 true 表示已按液体路线处理。</summary>
@@ -373,7 +352,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         return true;
     }
 
-    protected void TryEmitBufferedFluid(Pawn wearer, SexFluidDef fluid, ref float buffer, Pawn cumProducerStamp = null)
+    void EmitFluid(Pawn wearer, SexFluidDef fluid, ref float buffer, Pawn cumProducerStamp = null)
     {
         if (fluid == null || !GatheringUtility.TryGetItemStep(fluid, out float fluidPerItem, out ThingDef itemDef))
             return;
@@ -410,8 +389,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
 
     void AccumulateAndEmit(Pawn wearer, SexFluidDef fluid, float gained)
     {
-        storedFluidDef = fluid;
-        AccumulateAndEmit(wearer, fluid, ref storedFluid, gained);
+        EmitFluidNow(wearer, fluid, gained);
     }
 
     /// <summary>返回未送出的比例（0～1）；&gt;0 表示对连暂停或部分入袋，调用方折回缓冲。</summary>

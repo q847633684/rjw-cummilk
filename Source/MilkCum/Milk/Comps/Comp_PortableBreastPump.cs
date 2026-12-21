@@ -46,16 +46,8 @@ public class Comp_PortableBreastPump : ThingComp
 
     bool autoPump = true;
     bool forcedMode;
-    /// <summary>
-    /// 各池侧待送出量（方案 A：泵本身不储液）。接入集液袋/对连时随抽出即时送出；
-    /// 仅在去处按件计（床边站瓶装 / 落地）时保留不足 1 瓶的零头，或对连暂停、袋只装下一部分时暂存等待重试。
-    /// 旧档里的数值照常读入并在下次 tick 送出。
-    /// </summary>
-    Dictionary<string, float> storedBySide = new();
-    /// <summary>各侧缓冲期内最差品质（&lt;0 未采样）。</summary>
-    Dictionary<string, float> qualityBySide = new();
-    /// <summary>各侧缓冲是否含初乳窗。</summary>
-    Dictionary<string, bool> colostrumBySide = new();
+    /// <summary>各侧本次抽出是否处于初乳期，仅用于本次出瓶时的品质标记（不存档、不留液）。</summary>
+    readonly Dictionary<string, bool> colostrumBySide = new();
 
     readonly List<string> drainedKeys = new();
     readonly Dictionary<string, float> drainedAmounts = new();
@@ -160,12 +152,6 @@ public class Comp_PortableBreastPump : ThingComp
         base.PostExposeData();
         Scribe_Values.Look(ref autoPump, "MilkCum.PortablePumpAuto", true);
         Scribe_Values.Look(ref forcedMode, "MilkCum.PortablePumpForced", false);
-        Scribe_Collections.Look(ref storedBySide, "MilkCum.PortablePumpStoredBySide", LookMode.Value);
-        Scribe_Collections.Look(ref qualityBySide, "MilkCum.PortablePumpQualityBySide", LookMode.Value);
-        Scribe_Collections.Look(ref colostrumBySide, "MilkCum.PortablePumpColostrumBySide", LookMode.Value);
-        storedBySide ??= new Dictionary<string, float>();
-        qualityBySide ??= new Dictionary<string, float>();
-        colostrumBySide ??= new Dictionary<string, bool>();
     }
 
     public override void CompTickRare()
@@ -175,8 +161,6 @@ public class Comp_PortableBreastPump : ThingComp
         if (!MilkCum.Milk.Helpers.NanoBodysuitUtility.NanoPumpShouldRun(apparel, breast: true)) return;
         Pawn wearer = apparel.Wearer;
         if (wearer == null || wearer.Dead || wearer.Downed || !wearer.Spawned) return;
-        // 之前暂存的量（对连暂停、部分入袋、旧档缓冲）每次都重试送出
-        RetryStoredSides(wearer);
         if (!wearer.IsLactating()) return;
 
         if (!autoPump)
@@ -244,33 +228,23 @@ public class Comp_PortableBreastPump : ThingComp
         if (MilkCumSettings.enableInflammationModel && !Mathf.Approximately(pulse, 0f))
             wearer.LactatingHediffWithComps()?.TryGetComp<HediffComp_MilkCumLactating>()?.AddInflammationPulse(pulse);
 
+        colostrumBySide.Clear();
         foreach (var kv in drainedAmounts)
         {
             string sideKey = kv.Key;
             float take = kv.Value;
             if (string.IsNullOrEmpty(sideKey) || take <= 0f) continue;
 
-            storedBySide.TryGetValue(sideKey, out float buf);
-            buf += take;
-            storedBySide[sideKey] = buf;
-
             if (colostrumNow)
                 colostrumBySide[sideKey] = true;
 
-            EmitWhileFull(wearer, sideKey);
+            // 便携泵不存液：抽出量当场送出
+            EmitSide(wearer, sideKey, take);
         }
     }
 
-    void RetryStoredSides(Pawn wearer)
-    {
-        if (storedBySide.Count == 0) return;
-        var keys = new List<string>(storedBySide.Keys);
-        for (int i = 0; i < keys.Count; i++)
-            EmitWhileFull(wearer, keys[i]);
-    }
-
     /// <summary>接入集液袋或互绑对连（液体去处不以件计）时，把本侧待送出量即时送出，不等满 1 瓶。</summary>
-    bool TryStreamSide(Pawn wearer, string sideKey, ref float buf)
+    bool TryStreamSide(Pawn wearer, ref float buf)
     {
         PumpExternalConnection state = PumpExternalConnectionUtility.Resolve(wearer, out _, out _);
         if (state != PumpExternalConnection.SterileBag && state != PumpExternalConnection.Interconnect)
@@ -296,10 +270,12 @@ public class Comp_PortableBreastPump : ThingComp
         return true;
     }
 
-    void EmitWhileFull(Pawn wearer, string sideKey)
+    /// <summary>把本侧本次抽出量立即送出：集液袋/对连直送；否则满 1 瓶出瓶（床边站或落地）；
+    /// 不足 1 瓶的零头与未送出的部分送通电床边站或落地。泵上不保留任何缓冲。</summary>
+    void EmitSide(Pawn wearer, string sideKey, float buf)
     {
-        if (!storedBySide.TryGetValue(sideKey, out float buf)) return;
-        if (!TryStreamSide(wearer, sideKey, ref buf))
+        if (buf <= 1e-4f) return;
+        if (!TryStreamSide(wearer, ref buf))
         {
             while (buf >= 1f - 1e-4f)
             {
@@ -309,19 +285,8 @@ public class Comp_PortableBreastPump : ThingComp
                 // 未送出的整瓶改送床边站或落地，不留在泵里
             }
         }
-        // 便携泵不存液：不足 1 瓶的零头也立即送出（床边站可记零头，否则落地），泵内不保留
         if (buf > 1e-4f)
-        {
             FlushRemainderOut(wearer, sideKey, buf);
-            buf = 0f;
-        }
-        if (buf <= 1e-4f)
-        {
-            storedBySide.Remove(sideKey);
-            colostrumBySide.Remove(sideKey);
-        }
-        else
-            storedBySide[sideKey] = buf;
     }
 
     /// <summary>深度睡眠 + 通电床边站：只抽超 85% 满度；适用时返回 true（want 可为 0）。</summary>
@@ -400,7 +365,7 @@ public class Comp_PortableBreastPump : ThingComp
         lact.OnGatheredLetdownByKeys(keys, letdown * 0.55f);
     }
 
-    /// <summary>关泵期间罩内暂存奶开泵后灌入按侧缓冲并尝试出瓶。</summary>
+    /// <summary>关泵期间罩内暂存奶开泵后按侧立即送出（泵本身不留液）。</summary>
     public void IngestContainedHarnessMilk(Pawn wearer, float amount)
     {
         if (wearer == null || amount <= 1e-4f) return;
@@ -412,9 +377,7 @@ public class Comp_PortableBreastPump : ThingComp
         {
             string sideKey = entries[i].Key;
             if (string.IsNullOrEmpty(sideKey)) continue;
-            storedBySide.TryGetValue(sideKey, out float buf);
-            storedBySide[sideKey] = buf + per;
-            EmitWhileFull(wearer, sideKey);
+            EmitSide(wearer, sideKey, per);
         }
     }
 
@@ -498,22 +461,8 @@ public class Comp_PortableBreastPump : ThingComp
             LactationPhysiologyHelper.ApplyColostrumStamp(show, pawn.CompMilkCumMilkable(), force: true);
     }
 
-    float TotalStored()
-    {
-        float t = 0f;
-        foreach (var kv in storedBySide)
-            t += kv.Value;
-        return t;
-    }
-
-    /// <summary>瓶液位贴图：单侧缓冲 0~1 瓶当量的峰值。</summary>
-    public float MaxSideStoredUnits()
-    {
-        float max = 0f;
-        foreach (var kv in storedBySide)
-            max = Mathf.Max(max, kv.Value);
-        return max;
-    }
+    /// <summary>瓶液位贴图：便携泵不存液，始终为 0（保留接口供罩杯/瓶液位贴图调用）。</summary>
+    public float MaxSideStoredUnits() => 0f;
 
     public override string CompInspectStringExtra()
     {
@@ -534,44 +483,6 @@ public class Comp_PortableBreastPump : ThingComp
                 s += "\n" + "MilkCum.PortablePumpBedsideSkim".Translate();
         }
         return s;
-    }
-
-    string FormatStoredBySide()
-    {
-        if (storedBySide.Count == 0) return null;
-        var entries = (parent as Apparel)?.Wearer?.GetBreastPoolEntries();
-        float left = 0f, right = 0f, other = 0f;
-        foreach (var kv in storedBySide)
-        {
-            bool? isLeft = null;
-            if (entries != null)
-            {
-                for (int i = 0; i < entries.Count; i++)
-                {
-                    if (entries[i].Key == kv.Key)
-                    {
-                        isLeft = entries[i].IsLeft;
-                        break;
-                    }
-                }
-            }
-            if (isLeft == true) left += kv.Value;
-            else if (isLeft == false) right += kv.Value;
-            else other += kv.Value;
-        }
-        var sb = new StringBuilder();
-        if (left > 1e-4f) sb.Append("MilkCum.PortablePumpSideL".Translate(left.ToString("F2")));
-        if (right > 1e-4f)
-        {
-            if (sb.Length > 0) sb.Append(" · ");
-            sb.Append("MilkCum.PortablePumpSideR".Translate(right.ToString("F2")));
-        }
-        if (other > 1e-4f)
-        {
-            if (sb.Length > 0) sb.Append(" · ");
-            sb.Append(other.ToString("F2"));
-        }
-        return sb.Length > 0 ? sb.ToString() : null;
     }
 
     public override IEnumerable<Gizmo> CompGetWornGizmosExtra()

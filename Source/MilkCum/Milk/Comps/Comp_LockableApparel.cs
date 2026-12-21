@@ -250,6 +250,26 @@ public class Comp_LockableApparel : ThingComp
         }
     }
 
+    /// <summary>
+    /// 访问清障用的真解锁：清除锁态但保留锁名/密钥/产主，脱下的装备仍是原来那把钥匙的配对；
+    /// 不消耗钥匙、不退还 Hololock。失败回滚时用 RelockAfterAccess 原样锁回。
+    /// </summary>
+    internal void UnlockForAccess()
+    {
+        if (!isLocked) return;
+        isLocked = false;
+        RjwBondageHelper.EndTemporaryUnlock(parent as Apparel);
+        MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
+    }
+
+    /// <summary>访问清障失败回滚：把 UnlockForAccess 清掉的锁态原样锁回。</summary>
+    internal void RelockAfterAccess()
+    {
+        if (isLocked || string.IsNullOrEmpty(lockKey)) return;
+        isLocked = true;
+        MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
+    }
+
     /// <summary>在身手术原位替换前静默清除旧件锁字段（不退锁不丢件）。</summary>
     internal void ClearLockForReplacement()
     {
