@@ -1214,5 +1214,47 @@
   <MilkCum.FluidAccessHealthAnusState>Anus state: {0}</MilkCum.FluidAccessHealthAnusState>
   <MilkCum.FluidAccessHealthAnusPlugDevice>Inserted plug: built-in nano anal plug</MilkCum.FluidAccessHealthAnusPlugDevice>
   <MilkCum.FluidAccessHealthAnusInfuse>Anus infusion: {0} · {1}</MilkCum.FluidAccessHealthAnusInfuse>
+  <MilkCum.FluidAccessResStrong>Strong</MilkCum.FluidAccessResStrong>
+  <MilkCum.FluidAccessResMild>Mild</MilkCum.FluidAccessResMild>
+  <MilkCum.FluidAccessResLine>Resonance: {0}</MilkCum.FluidAccessResLine>
+  <MilkCum.FluidAccessMilkFlowLine>Milk flow: {0} / day</MilkCum.FluidAccessMilkFlowLine>
+  <MilkCum.FluidAccessMilkFlowFactors>Flow factors: {0}</MilkCum.FluidAccessMilkFlowFactors>
+  <MilkCum.FluidAccessOpenShortOn>Open</MilkCum.FluidAccessOpenShortOn>
+  <MilkCum.FluidAccessOpenShortOff>Closed</MilkCum.FluidAccessOpenShortOff>
+  <MilkCum.FluidAccessPumpOnModeShort>Pump On ({0})</MilkCum.FluidAccessPumpOnModeShort>
+  <MilkCum.FluidAccessPumpOffShort>Pump Off</MilkCum.FluidAccessPumpOffShort>
+  <MilkCum.FluidAccessValveOnShort>Valve Open</MilkCum.FluidAccessValveOnShort>
+  <MilkCum.FluidAccessValveOffShort>Valve Closed</MilkCum.FluidAccessValveOffShort>
+  <MilkCum.FluidAccessBagNoneShort>No Bag</MilkCum.FluidAccessBagNoneShort>
+  <MilkCum.FluidAccessLockControlledSuffix> (Lock-controlled)</MilkCum.FluidAccessLockControlledSuffix>
+  <MilkCum.FluidAccessPlugShortOn>Auto Plug</MilkCum.FluidAccessPlugShortOn>
+  <MilkCum.FluidAccessExpandedBar>Expanded: {0} ({1})</MilkCum.FluidAccessExpandedBar>
+  <MilkCum.FluidAccessExpandedBarNoPill>Expanded: {0}</MilkCum.FluidAccessExpandedBarNoPill>
+  <MilkCum.FluidAccessClickToCollapse>▾ Click to collapse</MilkCum.FluidAccessClickToCollapse>
+  <MilkCum.FluidAccessWearPillLocked>Master Locked · Removal Blocked</MilkCum.FluidAccessWearPillLocked>
+  <MilkCum.FluidAccessWearPillUnlocked>Unlocked · Removable</MilkCum.FluidAccessWearPillUnlocked>
+  <MilkCum.FluidAccessWearColForm>Form &amp; Visuals</MilkCum.FluidAccessWearColForm>
+  <MilkCum.FluidAccessWearColAssim>Assimilation</MilkCum.FluidAccessWearColAssim>
+  <MilkCum.FluidAccessWearColCtrl>Controls &amp; Impact</MilkCum.FluidAccessWearColCtrl>
+  <MilkCum.FluidAccessWearRowMutual>Mutual Link</MilkCum.FluidAccessWearRowMutual>
+  <MilkCum.FluidAccessWearRowRes>Resonance</MilkCum.FluidAccessWearRowRes>
+  <MilkCum.FluidAccessWearRowRemove>Suit Removal</MilkCum.FluidAccessWearRowRemove>
+  <MilkCum.FluidAccessWearStripBlocked>Blocked (Keyholder)</MilkCum.FluidAccessWearStripBlocked>
+  <MilkCum.FluidAccessWearStripFree>Removable</MilkCum.FluidAccessWearStripFree>
+  <MilkCum.FluidAccessCtrlTitleBreasts>Breast Lock &amp; Device Controls</MilkCum.FluidAccessCtrlTitleBreasts>
+  <MilkCum.FluidAccessCtrlTitleGenitals>Genital Lock &amp; Device Controls</MilkCum.FluidAccessCtrlTitleGenitals>
+  <MilkCum.FluidAccessCtrlTitleBladder>Bladder / Catheter Controls</MilkCum.FluidAccessCtrlTitleBladder>
+  <MilkCum.FluidAccessCtrlTitleAnus>Anus Lock &amp; Device Controls</MilkCum.FluidAccessCtrlTitleAnus>
+  <MilkCum.FluidAccessCtrlTitleDefault>Part Lock &amp; Device Controls</MilkCum.FluidAccessCtrlTitleDefault>
+  <MilkCum.FluidAccessLockNameBreast>Chest Lock</MilkCum.FluidAccessLockNameBreast>
+  <MilkCum.FluidAccessLockNameGenital>Groin Lock</MilkCum.FluidAccessLockNameGenital>
+  <MilkCum.FluidAccessLockNameAnus>Anal Lock</MilkCum.FluidAccessLockNameAnus>
+  <MilkCum.FluidAccessLockNameUrethra>Urethra Lock</MilkCum.FluidAccessLockNameUrethra>
+  <MilkCum.FluidAccessBreastPumpOnShort>Pump On</MilkCum.FluidAccessBreastPumpOnShort>
+  <MilkCum.FluidAccessBreastPumpOffShort>Pump Off</MilkCum.FluidAccessBreastPumpOffShort>
+  <MilkCum.FluidAccessGenitalPumpOnShort>Pump On</MilkCum.FluidAccessGenitalPumpOnShort>
+  <MilkCum.FluidAccessGenitalPumpOffShort>Pump Off</MilkCum.FluidAccessGenitalPumpOffShort>
+  <MilkCum.FluidAccessOpenAiControlledTip>Opening is controlled by the wearer's AI while unlocked.</MilkCum.FluidAccessOpenAiControlledTip>
+  <MilkCum.FluidAccessPumpBlockedByOpenTip>Currently open; close it to enable the built-in pump.</MilkCum.FluidAccessPumpBlockedByOpenTip>
 </LanguageData>
 

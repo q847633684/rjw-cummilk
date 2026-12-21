@@ -12,12 +12,70 @@ using UnityEngine;
 using Verse;
 using Verse.Sound;
 
-
 namespace MilkCum.UI;
 
-/// <summary>体液权限窗：穿戴条、四部位卡片、三栏折叠细项与底部紧凑部位控制条。</summary>
+/// <summary>
+/// 体液权限窗（1:1 对齐最终版体液权限预览.html）：
+/// 穿戴条 + 四部位染色卡片 + 折叠提示栏（含组合胶囊） + 展开详情面板（标题与组合胶囊 + 上方独立「部位锁与设备控制」横栏 + 三栏健康常驻/临时・锁与开口・设备与影响）。
+/// </summary>
 public partial class Window_ProducerRestrictions
 {
+    // === 1:1 配色表（直接对应 最终版体液权限预览.html CSS） ===
+    static readonly Color ColModalBg = new(0.071f, 0.082f, 0.094f, 0.96f);       // #121518
+    static readonly Color ColModalBorder = new(0.541f, 0.580f, 0.627f, 0.9f);    // #8a94a0
+    static readonly Color ColWearBg = new(0.133f, 0.149f, 0.176f, 0.95f);        // #22262d
+    static readonly Color ColWearBorder = new(0.314f, 0.353f, 0.408f, 0.95f);    // #505a68
+    static readonly Color ColActiveBorder = new(0.906f, 0.816f, 0.553f, 1f);     // #e7d08d
+    static readonly Color ColDetailBarBg = new(0.090f, 0.102f, 0.118f, 0.95f);   // #171a1e
+    static readonly Color ColDetailBarBorder = new(0.290f, 0.333f, 0.384f, 0.9f);// #4a5562
+    static readonly Color ColCtrlBoxBg = new(0.118f, 0.141f, 0.180f, 0.95f);     // #1e242e
+    static readonly Color ColCtrlBoxBorder = new(0.196f, 0.231f, 0.286f, 0.95f); // #323b49
+    static readonly Color ColCatBoxBg = new(0.098f, 0.114f, 0.133f, 0.95f);      // #191d22
+    static readonly Color ColCatBoxBorder = new(0.188f, 0.220f, 0.259f, 0.95f);  // #303842
+    static readonly Color ColTitleDivider = new(0.173f, 0.200f, 0.235f, 0.95f);  // #2c333c
+
+    static readonly Color ColBreastBg = new(0.169f, 0.153f, 0.118f, 0.95f);      // #2b271e
+    static readonly Color ColBreastBorder = new(0.761f, 0.620f, 0.322f, 0.95f);  // #c29e52
+    static readonly Color ColBreastTitle = new(0.922f, 0.816f, 0.549f, 1f);      // #ebd08c
+
+    static readonly Color ColGenitalBg = new(0.149f, 0.125f, 0.165f, 0.95f);     // #26202a
+    static readonly Color ColGenitalBorder = new(0.620f, 0.420f, 0.557f, 0.95f); // #9e6b8e
+    static readonly Color ColGenitalTitle = new(0.949f, 0.722f, 0.863f, 1f);     // #f2b8dc
+
+    static readonly Color ColUrinaryBg = new(0.110f, 0.149f, 0.173f, 0.95f);     // #1c262c
+    static readonly Color ColUrinaryBorder = new(0.310f, 0.533f, 0.639f, 0.95f); // #4f88a3
+    static readonly Color ColUrinaryTitle = new(0.600f, 0.855f, 0.969f, 1f);     // #99daf7
+
+    static readonly Color ColAnusBg = new(0.129f, 0.125f, 0.173f, 0.95f);        // #21202c
+    static readonly Color ColAnusBorder = new(0.467f, 0.427f, 0.639f, 0.95f);    // #776da3
+    static readonly Color ColAnusTitle = new(0.780f, 0.745f, 0.941f, 1f);        // #c7bef0
+
+    static readonly Color DetailKeyColor = new(0.584f, 0.635f, 0.686f);          // #95a2af
+    static readonly Color DetailNeutralColor = new(0.910f, 0.929f, 0.949f);      // #e8edf2
+    static readonly Color DetailGreen = new(0.612f, 0.902f, 0.624f);             // #9ce69f
+    static readonly Color DetailOrange = new(1f, 0.678f, 0.678f);                // #ffadad
+    static readonly Color DetailPurple = new(0.886f, 0.722f, 0.961f);            // #e2b8f5
+    static readonly Color DetailGold = new(1f, 0.894f, 0.541f);                  // #ffe48a
+    static readonly Color DetailBlue = new(0.655f, 0.784f, 1f);                  // #a7c8ff
+
+    static readonly Color BtnBaseBg = new(0.149f, 0.180f, 0.227f, 1f);           // #262e3a
+    static readonly Color BtnBaseBorder = new(0.239f, 0.282f, 0.345f, 1f);       // #3d4858
+    static readonly Color BtnBaseText = new(0.737f, 0.776f, 0.839f, 1f);         // #bcc6d6
+    static readonly Color BtnOnBg = new(0.212f, 0.314f, 0.439f, 1f);             // #365070
+    static readonly Color BtnOnBorder = new(0.427f, 0.627f, 0.878f, 1f);         // #6da0e0
+    static readonly Color BtnLockOnBg = new(0.290f, 0.180f, 0.180f, 1f);         // #4a2e2e
+    static readonly Color BtnLockOnBorder = new(0.710f, 0.396f, 0.396f, 1f);     // #b56565
+    static readonly Color BtnLockOnText = new(1f, 0.812f, 0.812f, 1f);           // #ffcfcf
+    static readonly Color BtnPurpleOnBg = new(0.231f, 0.176f, 0.322f, 1f);       // #3b2d52
+    static readonly Color BtnPurpleOnBorder = new(0.620f, 0.471f, 0.839f, 1f);   // #9e78d6
+    static readonly Color BtnPurpleOnText = new(0.918f, 0.859f, 1f, 1f);         // #eadbff
+
+    const float DetailColumnsMaxH = 300f;
+    static Vector2 detailHealthScroll;
+    static Vector2 detailLockScroll;
+    static Vector2 detailDeviceScroll;
+    static bool detailScrollNeeded;
+
     void ToggleFocus(FluidAccessPartFocus next)
     {
         if (focus == next && detailExpanded)
@@ -34,302 +92,438 @@ public partial class Window_ProducerRestrictions
         SoundDefOf.Click.PlayOneShotOnCamera();
     }
 
+    static void DrawColoredBox(Rect r, Color bg, Color border)
+    {
+        Widgets.DrawBoxSolid(r, bg);
+        Color old = GUI.color;
+        GUI.color = border;
+        Widgets.DrawBox(r);
+        GUI.color = old;
+    }
+
+    // === 顶部角色胶囊 ===
+    static void DrawTopRoleTags(Rect area, FluidAccessSnapshot s)
+    {
+        if (s == null || area.width < 20f) return;
+        GameFont oldF = Text.Font;
+        Text.Font = GameFont.Tiny;
+        float x = area.x;
+        void Add(string text, Color accent)
+        {
+            if (text.NullOrEmpty()) return;
+            float w = Text.CalcSize(text).x + 12f;
+            if (x + w > area.xMax) return;
+            DrawTinyPill(new Rect(x, area.y, w, 18f), text, accent);
+            x += w + 5f;
+        }
+        if (!s.ProducerLabel.NullOrEmpty())
+            Add("MilkCum.FluidAccessProducer".Translate(s.ProducerLabel), DetailGold);
+        if (!s.MutualPartnerLabel.NullOrEmpty())
+            Add("MilkCum.FluidAccessTagMutualShort".Translate(s.MutualPartnerLabel), DetailPurple);
+        if (!s.KeyholderLabel.NullOrEmpty())
+            Add("MilkCum.FluidAccessKeyholder".Translate(s.KeyholderLabel), DetailBlue);
+        Text.Font = oldF;
+    }
+
+    // === 1. 穿戴条 (.wear-strip) ===
     float DrawWearStrip(Rect inRect, float y, FluidAccessSnapshot s)
     {
         if (!s.ShowWearStrip) return y;
         Rect row = new(inRect.x, y, inRect.width, WearStripH);
         bool active = focus == FluidAccessPartFocus.Wear && detailExpanded;
-        Widgets.DrawBoxSolid(row, active ? new Color(0.35f, 0.22f, 0.45f, 0.55f) : new Color(0.15f, 0.15f, 0.18f, 0.55f));
-        Widgets.DrawBox(row);
+        DrawColoredBox(row, ColWearBg, active ? ColActiveBorder : ColWearBorder);
+
         GameFont old = Text.Font;
         Text.Font = GameFont.Tiny;
-        float rightW = 150f;
-        Rect left = new(row.x + 4f, row.y + 2f, row.width - rightW - 8f, row.height - 4f);
+        float rightW = 200f;
+        Rect left = new(row.x + 8f, row.y + 2f, row.width - rightW - 16f, row.height - 4f);
+        Text.Anchor = TextAnchor.MiddleLeft;
         Widgets.Label(left, s.WearLeft ?? "");
-        Rect right = new(row.xMax - rightW - 4f, row.y + 4f, rightW, row.height - 8f);
+
+        Rect right = new(row.xMax - rightW - 8f, row.y + 5f, rightW, row.height - 10f);
         if (s.FullyAssimilated)
         {
             DrawTinyPill(right, "MilkCum.FluidAccessFullyLatexBadge".Translate(), DetailPurple);
         }
         else if (s.AssimProgress > 0.001f)
         {
-            Widgets.FillableBar(right, s.AssimProgress);
+            Widgets.DrawBoxSolid(right, new Color(0.071f, 0.082f, 0.094f, 1f));
+            Rect fill = new(right.x + 1f, right.y + 1f, (right.width - 2f) * Mathf.Clamp01(s.AssimProgress), right.height - 2f);
+            Widgets.DrawBoxSolid(fill, new Color(0.58f, 0.42f, 0.78f, 0.9f));
+            Color oldC = GUI.color;
+            GUI.color = new Color(0.278f, 0.314f, 0.361f, 1f);
+            Widgets.DrawBox(right);
+            GUI.color = DetailPurple;
             Text.Anchor = TextAnchor.MiddleCenter;
             Widgets.Label(right, s.AssimProgress.ToStringPercent());
-            Text.Anchor = TextAnchor.UpperLeft;
+            GUI.color = oldC;
         }
+        Text.Anchor = TextAnchor.UpperLeft;
         Text.Font = old;
+
         TooltipHandler.TipRegion(row, "MilkCum.FluidAccessWearStripTip".Translate());
         if (Widgets.ButtonInvisible(row))
             ToggleFocus(FluidAccessPartFocus.Wear);
-        return y + WearStripH + 4f;
+        return y + WearStripH + 6f;
     }
 
+    // === 2. 四部位染色卡片 (.cards-row) ===
     float DrawPartCards(Rect inRect, float y, FluidAccessSnapshot s)
     {
-        var cards = new List<(FluidAccessPartFocus focus, bool show, string title, string body, string foot, string cap, string badge)>(4);
+        var cards = new List<(FluidAccessPartFocus focus, string title, string body, string foot, string pill, bool pillOk, string badge, Color bg, Color border, Color titleCol)>(4);
         if (s.ShowBreasts)
-            cards.Add((FluidAccessPartFocus.Breasts, true, s.BreastTitle, s.BreastBody, s.BreastFooter, s.BreastStatusCapsule, s.BreastAssimBadge));
+            cards.Add((FluidAccessPartFocus.Breasts, s.BreastTitle, s.BreastBody, s.BreastFooter, s.BreastPill, s.BreastPillOk, s.BreastAssimBadge, ColBreastBg, ColBreastBorder, ColBreastTitle));
         if (s.ShowGenitals)
-            cards.Add((FluidAccessPartFocus.Genitals, true, s.GenitalTitle, s.GenitalBody, s.GenitalFooter, s.GenitalStatusCapsule, s.GenitalAssimBadge));
+            cards.Add((FluidAccessPartFocus.Genitals, s.GenitalTitle, s.GenitalBody, s.GenitalFooter, s.GenitalPill, s.GenitalPillOk, s.GenitalAssimBadge, ColGenitalBg, ColGenitalBorder, ColGenitalTitle));
         if (s.ShowBladder)
-            cards.Add((FluidAccessPartFocus.Bladder, true, s.BladderTitle, s.BladderBody, s.BladderFooter, s.BladderStatusCapsule, s.BladderAssimBadge));
+            cards.Add((FluidAccessPartFocus.Bladder, s.BladderTitle, s.BladderBody, s.BladderFooter, s.BladderPill, s.BladderPillOk, s.BladderAssimBadge, ColUrinaryBg, ColUrinaryBorder, ColUrinaryTitle));
         if (s.ShowAnus)
-            cards.Add((FluidAccessPartFocus.Anus, true, s.AnusTitle, s.AnusBody, s.AnusFooter, s.AnusStatusCapsule, s.AnusAssimBadge));
+            cards.Add((FluidAccessPartFocus.Anus, s.AnusTitle, s.AnusBody, s.AnusFooter, s.AnusPill, s.AnusPillOk, s.AnusAssimBadge, ColAnusBg, ColAnusBorder, ColAnusTitle));
         if (cards.Count == 0) return y;
 
-        float gap = 4f;
+        float gap = 6f;
         float cardW = (inRect.width - gap * (cards.Count - 1)) / cards.Count;
         float x = inRect.x;
         GameFont old = Text.Font;
         TextAnchor oldA = Text.Anchor;
+
         for (int i = 0; i < cards.Count; i++)
         {
             var c = cards[i];
             Rect r = new(x, y, cardW, CardH);
             bool active = focus == c.focus && detailExpanded;
-            Widgets.DrawBoxSolid(r, active ? new Color(0.25f, 0.35f, 0.45f, 0.65f) : new Color(0.12f, 0.12f, 0.14f, 0.65f));
-            Widgets.DrawBox(r);
-
-            Text.Font = GameFont.Tiny;
-            string cardTitle = c.title ?? "";
-            string capText = (c.cap ?? "").Trim();
-            string badgeText = (c.badge ?? "").Trim();
-            float capW = capText.NullOrEmpty() ? 0f : Text.CalcSize(capText).x + 8f;
-            float badgeW = badgeText.NullOrEmpty() ? 0f : Text.CalcSize(badgeText).x + 8f;
-            float minTitleW = Mathf.Min(r.width * 0.48f, Text.CalcSize(cardTitle).x + 4f);
-            float availRight = r.width - 8f - minTitleW - 4f;
-            float bx = r.xMax - 4f;
-            if (!badgeText.NullOrEmpty() && badgeW <= availRight - (capW > 0f ? capW + 3f : 0f))
+            DrawColoredBox(r, c.bg, active ? ColActiveBorder : c.border);
+            if (active)
             {
-                bx -= badgeW;
-                DrawTinyPill(new Rect(bx, r.y + 2f, badgeW, 15f), badgeText, DetailPurple);
-                bx -= 3f;
+                Color oldB = GUI.color;
+                GUI.color = new Color(ColActiveBorder.r, ColActiveBorder.g, ColActiveBorder.b, 0.45f);
+                Widgets.DrawBox(r.ExpandedBy(1f));
+                GUI.color = oldB;
             }
-            if (!capText.NullOrEmpty() && capW <= (bx - (r.x + 4f + minTitleW + 2f)))
-            {
-                bx -= capW;
-                Color capColor = (capText.Contains("锁") || capText.Contains("Lock")) ? DetailOrange : DetailGreen;
-                DrawTinyPill(new Rect(bx, r.y + 2f, capW, 15f), capText, capColor);
-                bx -= 3f;
-            }
-            Widgets.Label(new Rect(r.x + 4f, r.y + 2f, Mathf.Max(24f, bx - (r.x + 4f)), 16f), cardTitle);
 
-            Text.Font = GameFont.Small;
-            Widgets.Label(new Rect(r.x + 4f, r.y + 20f, r.width - 8f, 34f), c.body ?? "-");
+            // 顶行：部位标题 + 同化徽章（绝不吞掉标题）
             Text.Font = GameFont.Tiny;
-            GUI.color = Color.gray;
-            Widgets.Label(new Rect(r.x + 4f, r.yMax - 18f, r.width - 8f, 16f), c.foot ?? "");
+            float bx = r.xMax - 6f;
+            if (!c.badge.NullOrEmpty())
+            {
+                float bw = Mathf.Min(r.width * 0.46f, Text.CalcSize(c.badge).x + 10f);
+                bx -= bw;
+                DrawTinyPill(new Rect(bx, r.y + 4f, bw, 15f), c.badge, DetailPurple);
+                bx -= 4f;
+            }
+            GUI.color = c.titleCol;
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Widgets.Label(new Rect(r.x + 7f, r.y + 3f, Mathf.Max(28f, bx - (r.x + 7f)), 17f), c.title ?? "");
             GUI.color = Color.white;
+
+            // 中行：真实指标
+            Text.Font = GameFont.Small;
+            Text.Anchor = TextAnchor.UpperLeft;
+            Widgets.Label(new Rect(r.x + 7f, r.y + 22f, r.width - 14f, 34f), c.body ?? "-");
+
+            // 底行：虚线分隔 + 锁/泵摘要（.c-summary）
+            Widgets.DrawBoxSolid(new Rect(r.x + 7f, r.yMax - 20f, r.width - 14f, 1f), new Color(1f, 1f, 1f, 0.14f));
+            Text.Font = GameFont.Tiny;
+            GUI.color = c.pillOk ? DetailGreen : DetailGold;
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Widgets.Label(new Rect(r.x + 7f, r.yMax - 18f, r.width - 14f, 16f), c.foot ?? "");
+            GUI.color = Color.white;
+            Text.Anchor = TextAnchor.UpperLeft;
 
             if (Widgets.ButtonInvisible(r))
                 ToggleFocus(c.focus);
             TooltipHandler.TipRegion(r, "MilkCum.FluidAccessCardTip".Translate(c.title ?? ""));
             x += cardW + gap;
         }
+
         Text.Font = old;
         Text.Anchor = oldA;
-        return y + CardH + 4f;
+        return y + CardH + 6f;
     }
 
+    // === 3. 折叠提示栏 (.detail-bar) + 展开详情面板 (.float-tip) ===
     float DrawDetailPanel(Rect inRect, float y, FluidAccessSnapshot s)
     {
         if (!detailExpanded || focus == FluidAccessPartFocus.All)
         {
             Rect hint = new(inRect.x, y, inRect.width, DetailCollapsedH);
-            GUI.color = Color.gray;
+            DrawColoredBox(hint, ColDetailBarBg, ColDetailBarBorder);
             Text.Font = GameFont.Tiny;
-            Widgets.Label(hint, "MilkCum.FluidAccessDetailCollapsed".Translate());
+            GUI.color = new Color(0.608f, 0.659f, 0.710f);
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Widgets.Label(new Rect(hint.x + 10f, hint.y, hint.width - 20f, hint.height), "MilkCum.FluidAccessDetailCollapsed".Translate());
+            Text.Anchor = TextAnchor.UpperLeft;
             GUI.color = Color.white;
             Text.Font = GameFont.Small;
-            return y + DetailCollapsedH + 4f;
+            return y + DetailCollapsedH + 6f;
         }
 
-        float panelH = focus == FluidAccessPartFocus.Wear ? WearDetailExpandedH : DetailExpandedH;
-        float dynColH = 0f;
-        float dynBarH = 0f;
-        float dynColW = (inRect.width - 6f * 2 - 4f * 2) / 3f;
-        if (focus != FluidAccessPartFocus.Wear)
+        // 折叠条：当前展开：X（组合胶囊）  ▾ 再次点击收起
+        string title = CurrentFocusTitle(s);
+        string pill = CurrentFocusPill(s);
+        bool pillOk = CurrentFocusPillOk(s);
+        Rect barRect = new(inRect.x, y, inRect.width, 22f);
+        DrawColoredBox(barRect, ColDetailBarBg, ColDetailBarBorder);
+        Text.Font = GameFont.Tiny;
+        Text.Anchor = TextAnchor.MiddleLeft;
+        string leftTxt = pill.NullOrEmpty()
+            ? "MilkCum.FluidAccessExpandedBarNoPill".Translate(title)
+            : "MilkCum.FluidAccessExpandedBar".Translate(title, pill);
+        Widgets.Label(new Rect(barRect.x + 10f, barRect.y, barRect.width - 130f, barRect.height), leftTxt);
+        GUI.color = new Color(0.608f, 0.659f, 0.710f);
+        Text.Anchor = TextAnchor.MiddleRight;
+        Widgets.Label(new Rect(barRect.xMax - 120f, barRect.y, 110f, barRect.height), "MilkCum.FluidAccessClickToCollapse".Translate());
+        GUI.color = Color.white;
+        Text.Anchor = TextAnchor.UpperLeft;
+        if (Widgets.ButtonInvisible(barRect))
+            ToggleFocus(focus);
+        y += 26f;
+
+        // 展开面板本体 (.float-tip)
+        float pad = 10f;
+        float colGap = 8f;
+        float colW = (inRect.width - pad * 2f - colGap * 2f) / 3f;
+        float headH = 22f;
+        bool isWear = focus == FluidAccessPartFocus.Wear;
+        bool showCtrl = !isWear && PartControlBarVisible(s);
+        float ctrlH = showCtrl ? 52f : 0f;
+
+        float colH;
+        if (isWear)
         {
-            // 三栏按内容实际高度撑开；超过上限时栏内滚动
-            dynColH = Mathf.Max(
-                MeasureDetailColumn(dynColW, DetailHealthPerm(s), DetailHealthTemp(s), true),
+            colH = Mathf.Max(WearDetailExpandedH - headH - pad * 2f - 8f, 180f);
+        }
+        else
+        {
+            colH = Mathf.Max(
+                MeasureDetailColumn(colW, DetailHealthPerm(s), DetailHealthTemp(s), true),
                 Mathf.Max(
-                    MeasureDetailColumn(dynColW, DetailLockBlock(s), null, false),
-                    MeasureDetailColumn(dynColW, DetailDeviceBlock(s), null, false)));
-            if (dynColH > DetailColumnsMaxH)
+                    MeasureDetailColumn(colW, DetailLockBlock(s), null, false),
+                    MeasureDetailColumn(colW, DetailDeviceBlock(s), null, false)));
+            if (colH > DetailColumnsMaxH)
             {
-                // 超过上限改为栏内滚动：滚动条占宽，按更窄的宽度重新测量
-                dynColH = Mathf.Max(
-                    MeasureDetailColumn(dynColW - 16f, DetailHealthPerm(s), DetailHealthTemp(s), true),
+                colH = Mathf.Max(
+                    MeasureDetailColumn(colW - 16f, DetailHealthPerm(s), DetailHealthTemp(s), true),
                     Mathf.Max(
-                        MeasureDetailColumn(dynColW - 16f, DetailLockBlock(s), null, false),
-                        MeasureDetailColumn(dynColW - 16f, DetailDeviceBlock(s), null, false)));
-                dynColH = Mathf.Clamp(dynColH, DetailColumnsMaxH, DetailColumnsMaxH + 60f);
+                        MeasureDetailColumn(colW - 16f, DetailLockBlock(s), null, false),
+                        MeasureDetailColumn(colW - 16f, DetailDeviceBlock(s), null, false)));
+                colH = DetailColumnsMaxH;
                 detailScrollNeeded = true;
             }
-            else detailScrollNeeded = false;
-            dynBarH = PartControlBarVisible(s) ? 26f : 0f;
-            panelH = Mathf.Max(panelH, 4f + 22f + dynColH + (dynBarH > 0f ? dynBarH + 4f : 0f) + 4f);
+            else
+            {
+                detailScrollNeeded = false;
+            }
         }
+
+        float panelH = pad * 2f + headH + 6f + (showCtrl ? ctrlH + 6f : 0f) + colH;
         Rect panel = new(inRect.x, y, inRect.width, panelH);
-        Widgets.DrawMenuSection(panel);
-        float innerY = panel.y + 4f;
-        float pad = 6f;
+        DrawColoredBox(panel, ColModalBg, ColModalBorder);
 
-        string title = focus switch
-        {
-            FluidAccessPartFocus.Wear => "MilkCum.FluidAccessWearPanelTitle".Translate(),
-            FluidAccessPartFocus.Breasts => s.BreastTitle,
-            FluidAccessPartFocus.Genitals => s.GenitalTitle,
-            FluidAccessPartFocus.Bladder => s.BladderTitle,
-            FluidAccessPartFocus.Anus => s.AnusTitle,
-            _ => ""
-        };
-        string capsule = focus switch
-        {
-            FluidAccessPartFocus.Breasts => s.BreastStatusCapsule,
-            FluidAccessPartFocus.Genitals => s.GenitalStatusCapsule,
-            FluidAccessPartFocus.Bladder => s.BladderStatusCapsule,
-            FluidAccessPartFocus.Anus => s.AnusStatusCapsule,
-            _ => ""
-        };
+        // 面板标题行 (.ft-head)：左标题 + 右组合状态胶囊 (.ft-pill)
+        float innerY = panel.y + pad;
         Text.Font = GameFont.Small;
-        string detailTitle = title.NullOrEmpty() ? "" : "MilkCum.FluidAccessDetailTitle".Translate(title);
-        Widgets.Label(new Rect(panel.x + pad, innerY, panel.width - pad * 2, 20f), detailTitle + (capsule.NullOrEmpty() ? "" : "  [" + capsule + "]"));
-        innerY += 22f;
-
-        if (focus == FluidAccessPartFocus.Wear)
+        GUI.color = DetailGold;
+        Text.Anchor = TextAnchor.MiddleLeft;
+        Widgets.Label(new Rect(panel.x + pad, innerY, panel.width * 0.55f, headH), title);
+        GUI.color = Color.white;
+        if (!pill.NullOrEmpty())
         {
-            // 敲定 UI：穿戴细项三列标题
-            float wearColGap = 4f;
-            float wearColW = (panel.width - pad * 2 - wearColGap * 2) / 3f;
-            Rect wc1 = new(panel.x + pad, innerY, wearColW, 16f);
-            Rect wc2 = new(wc1.xMax + wearColGap, innerY, wearColW, 16f);
-            Rect wc3 = new(wc2.xMax + wearColGap, innerY, wearColW, 16f);
             Text.Font = GameFont.Tiny;
-            GUI.color = new Color(0.9f, 0.82f, 0.55f);
-            Widgets.Label(wc1, "MilkCum.FluidAccessColWear".Translate());
-            Widgets.Label(wc2, "MilkCum.FluidAccessColAssim".Translate());
-            Widgets.Label(wc3, "MilkCum.FluidAccessColControl".Translate());
-            GUI.color = Color.white;
-            innerY += 16f;
-            // 左列：形态外观；中列：同化摘要；右列：头套锁/远程待机等控制
-            innerY = DrawWearControlsThreeCol(panel, innerY, pad, s, wearColW, wearColGap);
-            return y + panelH + 4f;
+            float pw = Mathf.Min(panel.width * 0.48f, Text.CalcSize(pill).x + 16f);
+            DrawTinyPill(new Rect(panel.xMax - pad - pw, innerY + 2f, pw, headH - 4f), pill, pillOk ? DetailGreen : DetailGold);
         }
+        Text.Anchor = TextAnchor.UpperLeft;
+        innerY += headH;
+        Widgets.DrawBoxSolid(new Rect(panel.x + pad, innerY, panel.width - pad * 2f, 1f), ColTitleDivider);
+        innerY += 6f;
 
-        // 三栏在上，部位控制条放在三栏下方，不挤占三栏高度
-        float colGap = 4f;
-        float colW = (panel.width - pad * 2 - colGap * 2) / 3f;
-        float colH = dynColH;
-        Rect c1 = new(panel.x + pad, innerY, colW, colH);
-        Rect c2 = new(c1.xMax + colGap, innerY, colW, colH);
-        Rect c3 = new(c2.xMax + colGap, innerY, colW, colH);
-
-        DrawDetailColumn(c1, "MilkCum.FluidAccessColHealth".Translate(), DetailHealthPerm(s), DetailHealthTemp(s), healthLabels: true, scrollSlot: 0);
-        DrawDetailColumn(c2, "MilkCum.FluidAccessColLock".Translate(), DetailLockBlock(s), null, healthLabels: false, scrollSlot: 1);
-        DrawDetailColumn(c3, "MilkCum.FluidAccessColDevice".Translate(), DetailDeviceBlock(s), null, healthLabels: false, scrollSlot: 2);
-
-        // 部位控制条（有锁/设备才显）：位于三栏下方，上方加细分隔线
-        if (dynBarH > 0f)
+        if (isWear)
         {
-            Widgets.DrawBoxSolid(new Rect(panel.x + pad, innerY + colH + 2f, panel.width - pad * 2, 1f), new Color(0.32f, 0.36f, 0.44f, 0.65f));
-            DrawPartControlBar(panel, innerY + colH + 6f, pad, s);
+            DrawWearControlsThreeCol(panel, innerY, pad, s, colW, colGap, colH);
         }
-        return y + panelH + 4f;
+        else
+        {
+            // ★ 关键 1:1 位置：部位锁与设备控制横栏在三栏上方！
+            if (showCtrl)
+            {
+                innerY = DrawPartControlBar(panel, innerY, pad, s);
+                innerY += 6f;
+            }
+
+            float colY = innerY;
+            float x1 = panel.x + pad;
+            float x2 = x1 + colW + colGap;
+            float x3 = x2 + colW + colGap;
+            DrawDetailColumn(new Rect(x1, colY, colW, colH), "MilkCum.FluidAccessColHealth".Translate(), null, DetailHealthPerm(s), DetailHealthTemp(s), true, 0);
+            DrawDetailColumn(new Rect(x2, colY, colW, colH), "MilkCum.FluidAccessColLock".Translate(), CurrentFocusLockSub(s), DetailLockBlock(s), null, false, 1);
+            DrawDetailColumn(new Rect(x3, colY, colW, colH), "MilkCum.FluidAccessColDevice".Translate(), null, DetailDeviceBlock(s), null, false, 2);
+        }
+
+        Text.Font = GameFont.Small;
+        return y + panelH + 6f;
     }
 
+    string CurrentFocusTitle(FluidAccessSnapshot s) => focus switch
+    {
+        FluidAccessPartFocus.Wear => "MilkCum.FluidAccessWearPanelTitle".Translate(),
+        FluidAccessPartFocus.Breasts => s.BreastTitle ?? "",
+        FluidAccessPartFocus.Genitals => s.GenitalTitle ?? "",
+        FluidAccessPartFocus.Bladder => s.BladderTitle ?? "",
+        FluidAccessPartFocus.Anus => s.AnusTitle ?? "",
+        _ => ""
+    };
 
-    float DrawWearControlsThreeCol(Rect panel, float y, float pad, FluidAccessSnapshot s, float colW, float colGap)
+    string CurrentFocusPill(FluidAccessSnapshot s) => focus switch
+    {
+        FluidAccessPartFocus.Wear => s.Nano != null && s.Nano.IsHololocked
+            ? "MilkCum.FluidAccessWearPillLocked".Translate()
+            : "MilkCum.FluidAccessWearPillUnlocked".Translate(),
+        FluidAccessPartFocus.Breasts => s.BreastPill,
+        FluidAccessPartFocus.Genitals => s.GenitalPill,
+        FluidAccessPartFocus.Bladder => s.BladderPill,
+        FluidAccessPartFocus.Anus => s.AnusPill,
+        _ => ""
+    };
+
+    bool CurrentFocusPillOk(FluidAccessSnapshot s) => focus switch
+    {
+        FluidAccessPartFocus.Wear => s.Nano == null || !s.Nano.IsHololocked,
+        FluidAccessPartFocus.Breasts => s.BreastPillOk,
+        FluidAccessPartFocus.Genitals => s.GenitalPillOk,
+        FluidAccessPartFocus.Bladder => s.BladderPillOk,
+        FluidAccessPartFocus.Anus => s.AnusPillOk,
+        _ => false
+    };
+
+    string CurrentFocusLockSub(FluidAccessSnapshot s) => focus switch
+    {
+        FluidAccessPartFocus.Breasts => s.BreastLockSub,
+        FluidAccessPartFocus.Genitals => s.GenitalLockSub,
+        FluidAccessPartFocus.Bladder => s.BladderLockSub,
+        FluidAccessPartFocus.Anus => s.AnusLockSub,
+        _ => null
+    };
+
+    // === 4. 穿衣三栏（外观形态与锁 / 同化进度 / 控制与影响） ===
+    float DrawWearControlsThreeCol(Rect panel, float y, float pad, FluidAccessSnapshot s, float colW, float colGap, float colH)
     {
         Comp_NanoBodysuit nano = s.Nano;
-        if (nano == null)
-            return DrawWearControls(panel, y, pad, s);
-
         float x1 = panel.x + pad;
         float x2 = x1 + colW + colGap;
         float x3 = x2 + colW + colGap;
-        float y1 = y, y2 = y, y3 = y;
+
+        // 左栏：外观形态与锁
+        Rect c1 = new(x1, y, colW, colH);
+        DrawCategoryShell(c1, "MilkCum.FluidAccessWearColForm".Translate(), null, DetailBlue);
+        float y1 = c1.y + 24f;
+        float iw = c1.width - 14f;
+        float ix1 = c1.x + 7f;
         Text.Font = GameFont.Tiny;
-
-        // 左：形态 / 外观（两列按钮压缩到左栏）
-        Widgets.Label(new Rect(x1, y1, colW, 14f), "MilkCum.FluidAccessBodyForm".Translate());
-        y1 += 14f;
-        bool bodyLocked = nano.IsHololocked;
-        y1 = DrawEnumButtons(x1, y1, colW, true, new[]
+        if (nano != null)
         {
-            (Comp_NanoBodysuit.BodyLabel(NanoBodyForm.Suit), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyForm(NanoBodyForm.Suit, false, true)))),
-            (Comp_NanoBodysuit.BodyLabel(NanoBodyForm.Robe), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyForm(NanoBodyForm.Robe, false, true)))),
-            (Comp_NanoBodysuit.BodyLabel(NanoBodyForm.Harness), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyForm(NanoBodyForm.Harness, false, true)))),
-            (Comp_NanoBodysuit.BodyLabel(NanoBodyForm.None), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyForm(NanoBodyForm.None, false, true)))),
-        }, BodyFormIndex(nano.BodyForm));
-        bool bodyStyleEnabled = nano.BodyForm != NanoBodyForm.None;
-        if (bodyStyleEnabled)
-        {
-            Widgets.Label(new Rect(x1, y1, colW, 14f), "MilkCum.FluidAccessBodyStyle".Translate());
+            Widgets.Label(new Rect(ix1, y1, iw, 14f), "MilkCum.FluidAccessBodyForm".Translate());
             y1 += 14f;
-            y1 = DrawEnumButtons(x1, y1, colW, true, new[]
+            bool bodyLocked = nano.IsHololocked;
+            y1 = DrawEnumButtons(ix1, y1, iw, true, new[]
             {
-                (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Obsidian), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyStyle(NanoVisualStyle.Obsidian, true)))),
-                (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Transparent), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyStyle(NanoVisualStyle.Transparent, true)))),
-                (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Invisible), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyStyle(NanoVisualStyle.Invisible, true)))),
-                (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Base), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyStyle(NanoVisualStyle.Base, true)))),
-            }, StyleIndex(nano.BodyStyle));
-        }
-        GUI.color = Color.white;
-        Widgets.Label(new Rect(x1, y1, colW, 14f), "MilkCum.FluidAccessHoodForm".Translate());
-        y1 += 14f;
-        bool hoodLocked = nano.HoodLocked;
-        y1 = DrawEnumButtons(x1, y1, colW, true, new[]
-        {
-            (Comp_NanoBodysuit.HoodLabel(NanoHoodForm.Hood), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodForm(NanoHoodForm.Hood, false, true)))),
-            (Comp_NanoBodysuit.HoodLabel(NanoHoodForm.Cat), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodForm(NanoHoodForm.Cat, false, true)))),
-            (Comp_NanoBodysuit.HoodLabel(NanoHoodForm.Glory), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodForm(NanoHoodForm.Glory, false, true)))),
-            (Comp_NanoBodysuit.HoodLabel(NanoHoodForm.None), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodForm(NanoHoodForm.None, false, true)))),
-        }, HoodFormIndex(nano.HoodForm));
-        bool hoodStyleEnabled = nano.HoodForm != NanoHoodForm.None;
-        if (hoodStyleEnabled)
-        {
-            Widgets.Label(new Rect(x1, y1, colW, 14f), "MilkCum.FluidAccessHoodStyle".Translate());
+                (Comp_NanoBodysuit.BodyLabel(NanoBodyForm.Suit), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyForm(NanoBodyForm.Suit, false, true)))),
+                (Comp_NanoBodysuit.BodyLabel(NanoBodyForm.Robe), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyForm(NanoBodyForm.Robe, false, true)))),
+                (Comp_NanoBodysuit.BodyLabel(NanoBodyForm.Harness), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyForm(NanoBodyForm.Harness, false, true)))),
+                (Comp_NanoBodysuit.BodyLabel(NanoBodyForm.None), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyForm(NanoBodyForm.None, false, true)))),
+            }, BodyFormIndex(nano.BodyForm));
+            if (nano.BodyForm != NanoBodyForm.None)
+            {
+                Widgets.Label(new Rect(ix1, y1, iw, 14f), "MilkCum.FluidAccessBodyStyle".Translate());
+                y1 += 14f;
+                y1 = DrawEnumButtons(ix1, y1, iw, true, new[]
+                {
+                    (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Obsidian), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyStyle(NanoVisualStyle.Obsidian, true)))),
+                    (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Transparent), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyStyle(NanoVisualStyle.Transparent, true)))),
+                    (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Invisible), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyStyle(NanoVisualStyle.Invisible, true)))),
+                    (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Base), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyStyle(NanoVisualStyle.Base, true)))),
+                }, StyleIndex(nano.BodyStyle));
+            }
+            Widgets.Label(new Rect(ix1, y1, iw, 14f), "MilkCum.FluidAccessHoodForm".Translate());
             y1 += 14f;
-            y1 = DrawEnumButtons(x1, y1, colW, true, new[]
+            bool hoodLocked = nano.HoodLocked;
+            y1 = DrawEnumButtons(ix1, y1, iw, true, new[]
             {
-                (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Obsidian), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodStyle(NanoVisualStyle.Obsidian, true)))),
-                (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Transparent), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodStyle(NanoVisualStyle.Transparent, true)))),
-                (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Invisible), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodStyle(NanoVisualStyle.Invisible, true)))),
-                (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Base), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodStyle(NanoVisualStyle.Base, true)))),
-            }, StyleIndex(nano.HoodStyle));
+                (Comp_NanoBodysuit.HoodLabel(NanoHoodForm.Hood), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodForm(NanoHoodForm.Hood, false, true)))),
+                (Comp_NanoBodysuit.HoodLabel(NanoHoodForm.Cat), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodForm(NanoHoodForm.Cat, false, true)))),
+                (Comp_NanoBodysuit.HoodLabel(NanoHoodForm.Glory), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodForm(NanoHoodForm.Glory, false, true)))),
+                (Comp_NanoBodysuit.HoodLabel(NanoHoodForm.None), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodForm(NanoHoodForm.None, false, true)))),
+            }, HoodFormIndex(nano.HoodForm));
+            if (nano.HoodForm != NanoHoodForm.None)
+            {
+                Widgets.Label(new Rect(ix1, y1, iw, 14f), "MilkCum.FluidAccessHoodStyle".Translate());
+                y1 += 14f;
+                y1 = DrawEnumButtons(ix1, y1, iw, true, new[]
+                {
+                    (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Obsidian), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodStyle(NanoVisualStyle.Obsidian, true)))),
+                    (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Transparent), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodStyle(NanoVisualStyle.Transparent, true)))),
+                    (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Invisible), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodStyle(NanoVisualStyle.Invisible, true)))),
+                    (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Base), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodStyle(NanoVisualStyle.Base, true)))),
+                }, StyleIndex(nano.HoodStyle));
+            }
         }
-        GUI.color = Color.white;
+        else
+        {
+            GUI.color = DetailKeyColor;
+            Widgets.Label(new Rect(ix1, y1, iw, 40f), s.WearLeft ?? "-");
+            GUI.color = Color.white;
+        }
 
-        // 中：同化进度摘要
+        // 中栏：同化进度
+        Rect c2 = new(x2, y, colW, colH);
+        DrawCategoryShell(c2, "MilkCum.FluidAccessWearColAssim".Translate(), s.AssimProgress.ToStringPercent(), DetailPurple);
+        float y2 = c2.y + 24f;
+        float ix2 = c2.x + 7f;
+        float iw2 = c2.width - 14f;
         string assim = s.FullyAssimilated
             ? "MilkCum.FluidAccessFullyLatexBadge".Translate()
             : "MilkCum.FluidAccessRemoteNeed".Translate(Mathf.RoundToInt(s.AssimProgress * 100f));
-        Widgets.Label(new Rect(x2, y2, colW, 36f), assim);
-        y2 += 40f;
+        GUI.color = s.FullyAssimilated ? DetailPurple : DetailNeutralColor;
+        float ah = Mathf.Max(18f, Text.CalcHeight(assim, iw2));
+        Widgets.Label(new Rect(ix2, y2, iw2, ah), assim);
+        GUI.color = Color.white;
+        y2 += ah + 4f;
         if (!s.WearAssimDetail.NullOrEmpty())
         {
-            float dh = Mathf.Min(110f, Text.CalcHeight(s.WearAssimDetail, colW) + 2f);
-            Widgets.Label(new Rect(x2, y2, colW, dh), s.WearAssimDetail);
-            y2 += dh + 4f;
-        }
-        else if (!s.WearLeft.NullOrEmpty())
-        {
-            Widgets.Label(new Rect(x2, y2, colW, 80f), s.WearLeft);
-            y2 += 84f;
+            float dh = Mathf.Min(c2.yMax - y2 - 6f, Text.CalcHeight(s.WearAssimDetail, iw2) + 2f);
+            if (dh > 10f)
+                Widgets.Label(new Rect(ix2, y2, iw2, dh), s.WearAssimDetail);
         }
 
-        // 右：头套锁 / 远程待机 / 远程状态（与原 DrawWearControls 同一套切换）
+        // 右栏：控制与影响（3 条真实只读行 + 头套锁 / 远程待机）
+        Rect c3 = new(x3, y, colW, colH);
+        DrawCategoryShell(c3, "MilkCum.FluidAccessWearColCtrl".Translate(), null, DetailBlue);
+        float y3 = c3.y + 24f;
+        float ix3 = c3.x + 7f;
+        float iw3 = c3.width - 14f;
+
+        if (!s.MutualPartnerLabel.NullOrEmpty())
+            y3 = DrawKvLine(ix3, y3, iw3, "MilkCum.FluidAccessWearRowMutual".Translate(), "⇄ " + s.MutualPartnerLabel, DetailPurple);
+        if (!s.WearResonanceLabel.NullOrEmpty())
+            y3 = DrawKvLine(ix3, y3, iw3, "MilkCum.FluidAccessWearRowRes".Translate(), s.WearResonanceLabel, DetailPurple);
+        if (nano != null)
+        {
+            string stripVal = nano.IsHololocked
+                ? "MilkCum.FluidAccessWearStripBlocked".Translate()
+                : "MilkCum.FluidAccessWearStripFree".Translate();
+            y3 = DrawKvLine(ix3, y3, iw3, "MilkCum.FluidAccessWearRowRemove".Translate(), stripVal, nano.IsHololocked ? DetailOrange : DetailGreen);
+        }
+        y3 += 4f;
+
+        if (nano != null)
         {
             bool masterOn = nano.IsHololocked;
             string hoodLockLab = "MilkCum.NanoHoodLock".Translate() + "："
                 + (nano.HoodLocked ? "MilkCum.FluidAccessCtrlLocked".Translate() : "MilkCum.FluidAccessCtrlUnlocked".Translate());
-            Rect hoodLockRect = new Rect(x3, y3, colW, 22f);
+            Rect hoodLockRect = new(ix3, y3, iw3, 22f);
             if (!masterOn)
                 DrawDisabledMasterLockButton(hoodLockRect, hoodLockLab);
-            else if (Widgets.ButtonText(hoodLockRect, hoodLockLab))
+            else if (DrawStyledButton(hoodLockRect, hoodLockLab, nano.HoodLocked ? BtnLockOnBg : BtnBaseBg, nano.HoodLocked ? BtnLockOnBorder : BtnBaseBorder, nano.HoodLocked ? BtnLockOnText : BtnBaseText))
             {
                 bool next = !nano.HoodLocked;
                 ApplyWearChange(nano.HoodLocked, () => nano.SetHoodLocked(next));
@@ -342,7 +536,8 @@ public partial class Window_ProducerRestrictions
         {
             bool standbyNow = producer.health.hediffSet.HasHediff(MilkCumDefOf.MilkCum_RemoteLatexStandby);
             string standbyState = standbyNow ? "MilkCum.NanoStateOn".Translate() : "MilkCum.NanoStateOff".Translate();
-            if (Widgets.ButtonText(new Rect(x3, y3, colW, 22f), "MilkCum.NanoRemoteStandbyToggle".Translate(standbyState)))
+            Rect standbyRect = new(ix3, y3, iw3, 22f);
+            if (DrawStyledButton(standbyRect, "MilkCum.NanoRemoteStandbyToggle".Translate(standbyState), standbyNow ? BtnPurpleOnBg : BtnBaseBg, standbyNow ? BtnPurpleOnBorder : BtnBaseBorder, standbyNow ? BtnPurpleOnText : BtnBaseText))
             {
                 LatexCommonUtil.SetHediff(producer, MilkCumDefOf.MilkCum_RemoteLatexStandby, !standbyNow);
                 InvalidateSnapshot();
@@ -353,114 +548,563 @@ public partial class Window_ProducerRestrictions
         string remote = s.FullyAssimilated
             ? "MilkCum.FluidAccessRemoteReady".Translate()
             : "MilkCum.FluidAccessRemoteNeed".Translate(Mathf.RoundToInt(s.AssimProgress * 100f));
-        Widgets.Label(new Rect(x3, y3, colW, 36f), remote);
+        GUI.color = s.FullyAssimilated ? DetailPurple : DetailKeyColor;
+        Widgets.Label(new Rect(ix3, y3, iw3, 30f), remote);
+        GUI.color = Color.white;
 
         Text.Font = GameFont.Small;
-        return Mathf.Max(y1, y2, y3) + 4f;
+        return y + colH;
     }
 
-    float DrawWearControls(Rect panel, float y, float pad, FluidAccessSnapshot s)
+    // === 5. 部位锁与设备控制独立横栏（.nano-ctrl-wrap） ===
+    float DrawPartControlBar(Rect panel, float y, float pad, FluidAccessSnapshot s)
     {
         Comp_NanoBodysuit nano = s.Nano;
-        if (nano == null)
+        AccessGatePart assimPart = focus switch
         {
-            Text.Font = GameFont.Tiny;
-            Widgets.Label(new Rect(panel.x + pad, y, panel.width - pad * 2, 40f),
-                "MilkCum.FluidAccessWearNoNano".Translate());
-            return y + 44f;
-        }
+            FluidAccessPartFocus.Breasts => AccessGatePart.Breasts,
+            FluidAccessPartFocus.Genitals => AccessGatePart.Genitals,
+            FluidAccessPartFocus.Anus => AccessGatePart.Anus,
+            FluidAccessPartFocus.Bladder => AccessGatePart.Urethra,
+            _ => AccessGatePart.None,
+        };
+        float partProg = FluidInfusionUtility.GetPartAssimilation(producer, assimPart);
+        bool partFull = partProg >= 0.999f;
 
+        // 标题行：左「XX锁与设备控制」+ 右「已同化 · 可远程 / 需同化…」徽章
+        Rect headRow = new(panel.x + pad, y, panel.width - pad * 2f, 18f);
         Text.Font = GameFont.Tiny;
-        float x = panel.x + pad;
-        float w = panel.width - pad * 2;
-        Widgets.Label(new Rect(x, y, w, 16f), "MilkCum.FluidAccessBodyForm".Translate());
-        y += 16f;
-        // 衣身形态本身始终可选（收起后也要能换回来）；衣身收起时禁用的是衣身外观。
-        // 整衣上锁时衣身形态/外观只能由持钥人改：与部位按钮同一派发（远程立即、否则走近、无授权拒绝）。
-        bool bodyLocked = nano.IsHololocked;
-        bool hoodLocked = nano.HoodLocked;
-        y = DrawEnumButtons(x, y, w, true, new[]
+        GUI.color = new Color(0.835f, 0.863f, 0.902f); // #d5dce6
+        Text.Anchor = TextAnchor.MiddleLeft;
+        string ctrlTitle = focus switch
         {
-            (Comp_NanoBodysuit.BodyLabel(NanoBodyForm.Suit), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyForm(NanoBodyForm.Suit, false, true)))),
-            (Comp_NanoBodysuit.BodyLabel(NanoBodyForm.Robe), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyForm(NanoBodyForm.Robe, false, true)))),
-            (Comp_NanoBodysuit.BodyLabel(NanoBodyForm.Harness), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyForm(NanoBodyForm.Harness, false, true)))),
-            (Comp_NanoBodysuit.BodyLabel(NanoBodyForm.None), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyForm(NanoBodyForm.None, false, true)))),
-        }, BodyFormIndex(nano.BodyForm));
-
-        bool bodyStyleEnabled = nano.BodyForm != NanoBodyForm.None;
-        if (bodyStyleEnabled)
-        {
-            Widgets.Label(new Rect(x, y, w, 16f), "MilkCum.FluidAccessBodyStyle".Translate());
-            y += 16f;
-            y = DrawEnumButtons(x, y, w, true, new[]
-            {
-                (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Obsidian), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyStyle(NanoVisualStyle.Obsidian, true)))),
-                (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Transparent), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyStyle(NanoVisualStyle.Transparent, true)))),
-                (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Invisible), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyStyle(NanoVisualStyle.Invisible, true)))),
-                (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Base), (Action)(() => ApplyWearChange(bodyLocked, () => nano.SetBodyStyle(NanoVisualStyle.Base, true)))),
-            }, StyleIndex(nano.BodyStyle));
-        }
+            FluidAccessPartFocus.Breasts => "MilkCum.FluidAccessCtrlTitleBreasts".Translate(),
+            FluidAccessPartFocus.Genitals => "MilkCum.FluidAccessCtrlTitleGenitals".Translate(),
+            FluidAccessPartFocus.Bladder => "MilkCum.FluidAccessCtrlTitleBladder".Translate(),
+            FluidAccessPartFocus.Anus => "MilkCum.FluidAccessCtrlTitleAnus".Translate(),
+            _ => "MilkCum.FluidAccessCtrlTitleDefault".Translate()
+        };
+        Widgets.Label(new Rect(headRow.x, headRow.y, headRow.width * 0.65f, headRow.height), ctrlTitle);
         GUI.color = Color.white;
 
-        Widgets.Label(new Rect(x, y, w, 16f), "MilkCum.FluidAccessHoodForm".Translate());
-        y += 16f;
-        y = DrawEnumButtons(x, y, w, true, new[]
-        {
-            (Comp_NanoBodysuit.HoodLabel(NanoHoodForm.Hood), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodForm(NanoHoodForm.Hood, false, true)))),
-            (Comp_NanoBodysuit.HoodLabel(NanoHoodForm.Cat), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodForm(NanoHoodForm.Cat, false, true)))),
-            (Comp_NanoBodysuit.HoodLabel(NanoHoodForm.Glory), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodForm(NanoHoodForm.Glory, false, true)))),
-            (Comp_NanoBodysuit.HoodLabel(NanoHoodForm.None), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodForm(NanoHoodForm.None, false, true)))),
-        }, HoodFormIndex(nano.HoodForm));
+        string remoteBadge = partFull
+            ? "MilkCum.FluidAccessRemoteReady".Translate()
+            : "MilkCum.FluidAccessRemoteNeed".Translate(Mathf.RoundToInt(partProg * 100f));
+        float rw = Mathf.Min(headRow.width * 0.42f, Text.CalcSize(remoteBadge).x + 14f);
+        DrawTinyPill(new Rect(headRow.xMax - rw, headRow.y + 1f, rw, 16f), remoteBadge, partFull ? DetailPurple : DetailBlue);
+        Text.Anchor = TextAnchor.UpperLeft;
+        y += 20f;
 
-        bool hoodStyleEnabled = nano.HoodForm != NanoHoodForm.None;
-        if (hoodStyleEnabled)
-        {
-            Widgets.Label(new Rect(x, y, w, 16f), "MilkCum.FluidAccessHoodStyle".Translate());
-            y += 16f;
-            y = DrawEnumButtons(x, y, w, true, new[]
-            {
-                (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Obsidian), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodStyle(NanoVisualStyle.Obsidian, true)))),
-                (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Transparent), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodStyle(NanoVisualStyle.Transparent, true)))),
-                (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Invisible), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodStyle(NanoVisualStyle.Invisible, true)))),
-                (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Base), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodStyle(NanoVisualStyle.Base, true)))),
-            }, StyleIndex(nano.HoodStyle));
-        }
-        GUI.color = Color.white;
+        // 控件盒子 (.nc-box)
+        Rect box = new(panel.x + pad, y, panel.width - pad * 2f, 30f);
+        DrawColoredBox(box, ColCtrlBoxBg, ColCtrlBoxBorder);
+        float x = box.x + 6f;
+        float by = box.y + 4f;
+        float bh = 22f;
 
-        // 原持钥人右键菜单里的「头套锁」：整衣上锁后可在此锁上/解开
+        if (nano != null && focus == FluidAccessPartFocus.Breasts)
         {
-            bool masterOn = nano.IsHololocked;
-            string hoodLockLab = "MilkCum.NanoHoodLock".Translate() + "："
-                + (nano.HoodLocked ? "MilkCum.FluidAccessCtrlLocked".Translate() : "MilkCum.FluidAccessCtrlUnlocked".Translate());
-            Rect hoodLockRect = new Rect(x, y, 150f, 20f);
-            if (!masterOn)
-                DrawDisabledMasterLockButton(hoodLockRect, hoodLockLab);
-            else if (Widgets.ButtonText(hoodLockRect, hoodLockLab))
+            bool partLocked = nano.BreastsLocked;
+            bool open = nano.OpenBreasts;
+            bool pumpOn = nano.BreastPumpMode != NanoPumpMode.Off;
+            bool forced = nano.BreastPumpMode == NanoPumpMode.Forced;
+
+            string lockLab = (partLocked ? "🔒 " : "🔓 ") + "MilkCum.FluidAccessLockNameBreast".Translate();
+            Rect lockRect = new(x, by, 76f, bh);
+            if (!nano.IsHololocked)
+                DrawDisabledMasterLockButton(lockRect, lockLab);
+            else if (DrawStyledButton(lockRect, lockLab, partLocked ? BtnLockOnBg : BtnBaseBg, partLocked ? BtnLockOnBorder : BtnBaseBorder, partLocked ? BtnLockOnText : BtnBaseText))
             {
-                bool next = !nano.HoodLocked;
-                ApplyWearChange(nano.HoodLocked, () => nano.SetHoodLocked(next));
+                CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
+                {
+                    nano.SetBreastsLocked(!nano.BreastsLocked);
+                    InvalidateSnapshot();
+                    NotifyStateChanged(producer);
+                }, AccessGatePart.Breasts);
             }
-            y += 24f;
-        }
+            x += 80f;
 
-        // 原持钥人右键菜单里的「远程待机」：仅当有产主可远程操控时显示
-        if (MilkCumDefOf.MilkCum_RemoteLatexStandby != null && producer.health?.hediffSet != null && AnyRemoteController(producer))
-        {
-            bool standbyNow = producer.health.hediffSet.HasHediff(MilkCumDefOf.MilkCum_RemoteLatexStandby);
-            string standbyState = standbyNow ? "MilkCum.NanoStateOn".Translate() : "MilkCum.NanoStateOff".Translate();
-            if (Widgets.ButtonText(new Rect(x, y, 150f, 20f), "MilkCum.NanoRemoteStandbyToggle".Translate(standbyState)))
+            string openLab = open ? "MilkCum.FluidAccessOpenShortOn".Translate() : "MilkCum.FluidAccessOpenShortOff".Translate();
+            Rect openRect = new(x, by, 64f, bh);
+            if (!partLocked)
             {
-                LatexCommonUtil.SetHediff(producer, MilkCumDefOf.MilkCum_RemoteLatexStandby, !standbyNow);
-                producer.Drawer?.renderer?.SetAllGraphicsDirty();
-                InvalidateSnapshot();
+                DrawStyledButton(openRect, openLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
+                TooltipHandler.TipRegion(openRect, "MilkCum.FluidAccessOpenAiControlledTip".Translate());
             }
-            y += 24f;
+            else if (DrawStyledButton(openRect, openLab, open ? BtnOnBg : BtnBaseBg, open ? BtnOnBorder : BtnBaseBorder, open ? Color.white : BtnBaseText))
+            {
+                bool nextOpen = !open;
+                CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
+                {
+                    nano.SetOpening(breasts: nextOpen, byKeyholder: true);
+                    InvalidateSnapshot();
+                    NotifyStateChanged(producer);
+                }, AccessGatePart.Breasts);
+            }
+            x += 68f;
+
+            string pumpLab = pumpOn ? "MilkCum.FluidAccessBreastPumpOnShort".Translate() : "MilkCum.FluidAccessBreastPumpOffShort".Translate();
+            Rect pumpRect = new(x, by, 64f, bh);
+            if (open)
+            {
+                DrawStyledButton(pumpRect, pumpLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
+                TooltipHandler.TipRegion(pumpRect, "MilkCum.FluidAccessPumpBlockedByOpenTip".Translate());
+            }
+            else if (DrawStyledButton(pumpRect, pumpLab, pumpOn ? BtnOnBg : BtnBaseBg, pumpOn ? BtnOnBorder : BtnBaseBorder, pumpOn ? Color.white : BtnBaseText))
+            {
+                CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
+                {
+                    nano.SetBreastPumpMode(pumpOn ? NanoPumpMode.Off : NanoPumpMode.Basic, byKeyholder: true);
+                    InvalidateSnapshot();
+                    NotifyStateChanged(producer);
+                }, AccessGatePart.Breasts);
+            }
+            x += 68f;
+
+            string modeLab = forced ? "MilkCum.FluidAccessPumpForced".Translate() : "MilkCum.FluidAccessPumpBasic".Translate();
+            Rect modeRect = new(x, by, 54f, bh);
+            bool modeEnabled = pumpOn && !open && nano.IsHololocked;
+            if (!modeEnabled)
+                DrawStyledButton(modeRect, modeLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
+            else if (DrawStyledButton(modeRect, modeLab, forced ? BtnPurpleOnBg : BtnOnBg, forced ? BtnPurpleOnBorder : BtnOnBorder, forced ? BtnPurpleOnText : Color.white))
+            {
+                CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
+                {
+                    nano.SetBreastPumpMode(forced ? NanoPumpMode.Basic : NanoPumpMode.Forced, byKeyholder: true);
+                    InvalidateSnapshot();
+                    NotifyStateChanged(producer);
+                }, AccessGatePart.Breasts);
+            }
+            x += 58f;
+
+            x = DrawBagHangButtons(box, x, by, bh, partLocked, AccessGatePart.Breasts);
+        }
+        else if (nano != null && focus == FluidAccessPartFocus.Genitals)
+        {
+            bool partLocked = nano.GenitalsLocked;
+            bool open = nano.OpenGenitals;
+            bool pumpOn = nano.GenitalPumpMode != NanoPumpMode.Off;
+            bool forced = nano.GenitalPumpMode == NanoPumpMode.Forced;
+
+            string lockLab = (partLocked ? "🔒 " : "🔓 ") + "MilkCum.FluidAccessLockNameGenital".Translate();
+            Rect lockRect = new(x, by, 84f, bh);
+            if (!nano.IsHololocked)
+                DrawDisabledMasterLockButton(lockRect, lockLab);
+            else if (DrawStyledButton(lockRect, lockLab, partLocked ? BtnLockOnBg : BtnBaseBg, partLocked ? BtnLockOnBorder : BtnBaseBorder, partLocked ? BtnLockOnText : BtnBaseText))
+            {
+                CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
+                {
+                    nano.SetGenitalsLocked(!nano.GenitalsLocked);
+                    InvalidateSnapshot();
+                    NotifyStateChanged(producer);
+                }, AccessGatePart.Genitals);
+            }
+            x += 88f;
+
+            string openLab = open ? "MilkCum.FluidAccessOpenShortOn".Translate() : "MilkCum.FluidAccessOpenShortOff".Translate();
+            Rect openRect = new(x, by, 64f, bh);
+            if (!partLocked)
+            {
+                DrawStyledButton(openRect, openLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
+                TooltipHandler.TipRegion(openRect, "MilkCum.FluidAccessOpenAiControlledTip".Translate());
+            }
+            else if (DrawStyledButton(openRect, openLab, open ? BtnOnBg : BtnBaseBg, open ? BtnOnBorder : BtnBaseBorder, open ? Color.white : BtnBaseText))
+            {
+                bool nextOpen = !open;
+                CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
+                {
+                    nano.SetOpening(genitals: nextOpen, byKeyholder: true);
+                    InvalidateSnapshot();
+                    NotifyStateChanged(producer);
+                }, AccessGatePart.Genitals);
+            }
+            x += 68f;
+
+            string pumpLab = pumpOn ? "MilkCum.FluidAccessGenitalPumpOnShort".Translate() : "MilkCum.FluidAccessGenitalPumpOffShort".Translate();
+            Rect pumpRect = new(x, by, 64f, bh);
+            if (open)
+            {
+                DrawStyledButton(pumpRect, pumpLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
+                TooltipHandler.TipRegion(pumpRect, "MilkCum.FluidAccessPumpBlockedByOpenTip".Translate());
+            }
+            else if (DrawStyledButton(pumpRect, pumpLab, pumpOn ? BtnOnBg : BtnBaseBg, pumpOn ? BtnOnBorder : BtnBaseBorder, pumpOn ? Color.white : BtnBaseText))
+            {
+                CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
+                {
+                    nano.SetGenitalPumpMode(pumpOn ? NanoPumpMode.Off : NanoPumpMode.Basic, byKeyholder: true);
+                    InvalidateSnapshot();
+                    NotifyStateChanged(producer);
+                }, AccessGatePart.Genitals);
+            }
+            x += 68f;
+
+            string modeLab = forced ? "MilkCum.FluidAccessPumpForced".Translate() : "MilkCum.FluidAccessPumpBasic".Translate();
+            Rect modeRect = new(x, by, 54f, bh);
+            bool modeEnabled = pumpOn && !open && nano.IsHololocked;
+            if (!modeEnabled)
+                DrawStyledButton(modeRect, modeLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
+            else if (DrawStyledButton(modeRect, modeLab, forced ? BtnPurpleOnBg : BtnOnBg, forced ? BtnPurpleOnBorder : BtnOnBorder, forced ? BtnPurpleOnText : Color.white))
+            {
+                CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
+                {
+                    nano.SetGenitalPumpMode(forced ? NanoPumpMode.Basic : NanoPumpMode.Forced, byKeyholder: true);
+                    InvalidateSnapshot();
+                    NotifyStateChanged(producer);
+                }, AccessGatePart.Genitals);
+            }
+            x += 58f;
+
+            x = DrawBagHangButtons(box, x, by, bh, partLocked, AccessGatePart.Genitals);
+        }
+        else if (nano != null && focus == FluidAccessPartFocus.Anus)
+        {
+            bool partLocked = nano.AnusLocked;
+            bool open = nano.OpenAnus;
+
+            string lockLab = (partLocked ? "🔒 " : "🔓 ") + "MilkCum.FluidAccessLockNameAnus".Translate();
+            Rect lockRect = new(x, by, 84f, bh);
+            if (!nano.IsHololocked)
+                DrawDisabledMasterLockButton(lockRect, lockLab);
+            else if (DrawStyledButton(lockRect, lockLab, partLocked ? BtnLockOnBg : BtnBaseBg, partLocked ? BtnLockOnBorder : BtnBaseBorder, partLocked ? BtnLockOnText : BtnBaseText))
+            {
+                CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
+                {
+                    nano.SetAnusLocked(!nano.AnusLocked);
+                    InvalidateSnapshot();
+                    NotifyStateChanged(producer);
+                }, AccessGatePart.Anus);
+            }
+            x += 88f;
+
+            string openLab = open ? "MilkCum.FluidAccessOpenShortOn".Translate() : "MilkCum.FluidAccessOpenShortOff".Translate();
+            Rect openRect = new(x, by, 64f, bh);
+            if (!partLocked)
+            {
+                DrawStyledButton(openRect, openLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
+                TooltipHandler.TipRegion(openRect, "MilkCum.FluidAccessOpenAiControlledTip".Translate());
+            }
+            else if (DrawStyledButton(openRect, openLab, open ? BtnOnBg : BtnBaseBg, open ? BtnOnBorder : BtnBaseBorder, open ? Color.white : BtnBaseText))
+            {
+                bool nextOpen = !open;
+                CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
+                {
+                    nano.SetOpening(anus: nextOpen, byKeyholder: true);
+                    InvalidateSnapshot();
+                    NotifyStateChanged(producer);
+                }, AccessGatePart.Anus);
+            }
+            x += 68f;
+
+            if (!open && NanoBodysuitUtility.PluggedDef != null && nano.BodyForm != NanoBodyForm.None)
+            {
+                string plugLab = nano.PlugWorn ? "MilkCum.NanoPlugRemoveBtn".Translate() : "MilkCum.NanoPlugWearBtn".Translate();
+                if (DrawStyledButton(new Rect(x, by, 86f, bh), plugLab, nano.PlugWorn ? BtnOnBg : BtnBaseBg, nano.PlugWorn ? BtnOnBorder : BtnBaseBorder, nano.PlugWorn ? Color.white : BtnBaseText))
+                {
+                    bool nextWorn = !nano.PlugWorn;
+                    CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
+                    {
+                        nano.SetPlugWorn(nextWorn, byKeyholder: true);
+                        InvalidateSnapshot();
+                        NotifyStateChanged(producer);
+                    }, AccessGatePart.Anus);
+                }
+                x += 90f;
+            }
+            x = DrawBagHangButtons(box, x, by, bh, partLocked, AccessGatePart.Anus);
+        }
+        else if (nano == null && focus == FluidAccessPartFocus.Breasts)
+        {
+            Apparel bp = StandaloneBreastPump(producer);
+            var bpc = bp?.TryGetComp<Comp_PortableBreastPump>();
+            if (bpc != null)
+            {
+                x = DrawStandalonePumpButtons(x, by, bh, bpc.AutoPump, bpc.ForcedMode, bpc.IsLockedPump,
+                    on => bpc.SetAutoPump(on), forced => bpc.SetForcedMode(forced), AccessGatePart.Breasts);
+                x = DrawBagHangButtons(box, x, by, bh, bpc.IsLockedPump, AccessGatePart.Breasts);
+            }
+        }
+        else if (nano == null && focus == FluidAccessPartFocus.Genitals)
+        {
+            Apparel gp = StandaloneGenitalPump(producer);
+            var gpc = gp?.TryGetComp<Comp_PortableGenitalPumpBase>();
+            if (gpc != null)
+            {
+                x = DrawStandalonePumpButtons(x, by, bh, gpc.AutoPump, gpc.ForcedMode, gpc.IsLockedPump,
+                    on => gpc.SetAutoPump(on), forced => gpc.SetForcedMode(forced), AccessGatePart.Genitals);
+                x = DrawBagHangButtons(box, x, by, bh, gpc.IsLockedPump, AccessGatePart.Genitals);
+            }
+        }
+        else if (focus == FluidAccessPartFocus.Bladder)
+        {
+            bool hasCath = CatheterUtility.TryGetActiveCatheter(producer, out bool valveOpen, out _, out _, out _);
+            bool urethraOpen = nano != null && nano.OpenUrethra;
+            bool partLocked = nano != null && nano.UrethraLocked;
+            if (nano != null)
+            {
+                string lockLab = (partLocked ? "🔒 " : "🔓 ") + "MilkCum.FluidAccessLockNameUrethra".Translate();
+                Rect lockRect = new(x, by, 84f, bh);
+                if (!nano.IsHololocked)
+                    DrawDisabledMasterLockButton(lockRect, lockLab);
+                else if (DrawStyledButton(lockRect, lockLab, partLocked ? BtnLockOnBg : BtnBaseBg, partLocked ? BtnLockOnBorder : BtnBaseBorder, partLocked ? BtnLockOnText : BtnBaseText))
+                {
+                    CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
+                    {
+                        nano.SetUrethraLocked(!nano.UrethraLocked);
+                        InvalidateSnapshot();
+                        NotifyStateChanged(producer);
+                    }, AccessGatePart.Urethra);
+                }
+                x += 88f;
+
+                string openLab = urethraOpen ? "MilkCum.FluidAccessOpenShortOn".Translate() : "MilkCum.FluidAccessOpenShortOff".Translate();
+                Rect openRect = new(x, by, 64f, bh);
+                if (!partLocked)
+                {
+                    DrawStyledButton(openRect, openLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
+                    TooltipHandler.TipRegion(openRect, "MilkCum.FluidAccessOpenAiControlledTip".Translate());
+                }
+                else if (DrawStyledButton(openRect, openLab, urethraOpen ? BtnOnBg : BtnBaseBg, urethraOpen ? BtnOnBorder : BtnBaseBorder, urethraOpen ? Color.white : BtnBaseText))
+                {
+                    bool nextOpen = !urethraOpen;
+                    CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
+                    {
+                        nano.SetOpening(byKeyholder: true, urethra: nextOpen);
+                        InvalidateSnapshot();
+                        NotifyStateChanged(producer);
+                    }, AccessGatePart.Urethra);
+                }
+                x += 68f;
+            }
+            if (hasCath && !urethraOpen)
+            {
+                bool cathLocked = CatheterControlDispatch.IsCatheterLocked(producer);
+                if (DrawStyledButton(new Rect(x, by, 72f, bh),
+                        valveOpen ? "MilkCum.CatheterValveOpenLabel".Translate() : "MilkCum.CatheterValveClosedLabel".Translate(),
+                        valveOpen ? BtnOnBg : BtnBaseBg, valveOpen ? BtnOnBorder : BtnBaseBorder, valveOpen ? Color.white : BtnBaseText))
+                {
+                    bool nextValve = !valveOpen;
+                    CatheterControlDispatch.TryApplyPartControl(producer, cathLocked, () =>
+                    {
+                        CatheterUtility.TrySetValve(producer, nextValve, byKeyholder: true);
+                        InvalidateSnapshot();
+                        NotifyStateChanged(producer);
+                    }, AccessGatePart.Urethra);
+                }
+                x += 76f;
+                x = DrawBagHangButtons(box, x, by, bh, cathLocked, AccessGatePart.Urethra);
+                if (LatexDualResonanceHelper.TryGetMutualPartner(producer, out var linkPartner, out _, out _) && linkPartner != null)
+                {
+                    bool paused = CatheterLinkUtility.IsAutoLinkPaused(producer);
+                    Rect linkRect = new(x, by, 96f, bh);
+                    string linkBtn = paused ? "MilkCum.CatheterLinkPaused".Translate() : "MilkCum.CatheterLinkToggle".Translate();
+                    if (DrawStyledButton(linkRect, linkBtn, paused ? BtnBaseBg : BtnPurpleOnBg, paused ? BtnBaseBorder : BtnPurpleOnBorder, paused ? BtnBaseText : BtnPurpleOnText))
+                    {
+                        CatheterLinkUtility.SetAutoLinkPaused(producer, !paused);
+                        InvalidateSnapshot();
+                    }
+                    TooltipHandler.TipRegion(linkRect, "MilkCum.CatheterLinkToggleTip".Translate());
+                    x += 100f;
+                }
+            }
+            else if (!urethraOpen)
+            {
+                bool bagLocked = nano != null && nano.UrethraLocked;
+                x = DrawBagHangButtons(box, x, by, bh, bagLocked, AccessGatePart.Urethra);
+            }
         }
 
         Text.Font = GameFont.Small;
-        return y;
+        return y + box.height;
     }
 
+    static bool DrawStyledButton(Rect r, string label, Color bg, Color border, Color textColor, bool enabled = true)
+    {
+        bool hovered = enabled && Mouse.IsOver(r);
+        Color drawBg = hovered ? new Color(Mathf.Min(1f, bg.r + 0.08f), Mathf.Min(1f, bg.g + 0.08f), Mathf.Min(1f, bg.b + 0.08f), bg.a) : bg;
+        Color drawBorder = hovered ? ColActiveBorder : border;
+        DrawColoredBox(r, drawBg, drawBorder);
+        Color oldC = GUI.color;
+        TextAnchor oldA = Text.Anchor;
+        GameFont oldF = Text.Font;
+        Text.Font = GameFont.Tiny;
+        Text.Anchor = TextAnchor.MiddleCenter;
+        GUI.color = textColor;
+        Widgets.Label(r, label ?? "");
+        GUI.color = oldC;
+        Text.Anchor = oldA;
+        Text.Font = oldF;
+        if (!enabled) return false;
+        return Widgets.ButtonInvisible(r);
+    }
+
+    float DrawBagHangButtons(Rect bar, float x, float by, float bh, bool locked, AccessGatePart part)
+    {
+        bool hung = HasSterileBagHung(out _);
+        string bagLab = hung ? "MilkCum.FluidAccessBagDetach".Translate() : "MilkCum.FluidAccessBagAttach".Translate();
+        if (x + 86f > bar.xMax - 4f) return x;
+        if (DrawStyledButton(new Rect(x, by, 86f, bh), bagLab, hung ? BtnPurpleOnBg : BtnBaseBg, hung ? BtnPurpleOnBorder : BtnBaseBorder, hung ? BtnPurpleOnText : BtnBaseText))
+        {
+            CatheterControlDispatch.TryApplyPartControl(producer, locked, () =>
+            {
+                if (hung)
+                {
+                    Thing bag = CatheterUtility.TryDetachBag(producer, byKeyholder: true);
+                    if (bag == null)
+                    {
+                        Comp_NanoBodysuit n = NanoBodysuitUtility.GetWornComp(producer);
+                        if (n?.AttachedSterileBag != null)
+                            bag = n.DetachSterileBag();
+                    }
+                    if (bag != null && producer.Map != null)
+                        GenPlace.TryPlaceThing(bag, producer.Position, producer.Map, ThingPlaceMode.Near);
+                }
+                else if (!TryHangSterileBagFromUi(out string fail))
+                    Messages.Message(fail ?? "MilkCum.SterileBagNeedCatheter".Translate(), producer, MessageTypeDefOf.RejectInput, false);
+                InvalidateSnapshot();
+                NotifyStateChanged(producer);
+            }, part);
+        }
+        x += 90f;
+        if (hung && x + 108f <= bar.xMax - 4f)
+        {
+            if (DrawStyledButton(new Rect(x, by, 52f, bh), "MilkCum.CatheterHangHigh".Translate(), BtnBaseBg, BtnBaseBorder, BtnBaseText))
+            {
+                CatheterControlDispatch.TryApplyPartControl(producer, locked, () =>
+                {
+                    CatheterUtility.TrySetHang(producer, BagHangPosition.HighInfuse, byKeyholder: true);
+                    InvalidateSnapshot();
+                    NotifyStateChanged(producer);
+                }, part);
+            }
+            x += 56f;
+            if (DrawStyledButton(new Rect(x, by, 52f, bh), "MilkCum.CatheterHangLow".Translate(), BtnBaseBg, BtnBaseBorder, BtnBaseText))
+            {
+                CatheterControlDispatch.TryApplyPartControl(producer, locked, () =>
+                {
+                    CatheterUtility.TrySetHang(producer, BagHangPosition.LowDrain, byKeyholder: true);
+                    InvalidateSnapshot();
+                    NotifyStateChanged(producer);
+                }, part);
+            }
+            x += 56f;
+        }
+        return x;
+    }
+
+    float DrawStandalonePumpButtons(float x, float by, float bh, bool pumpOn, bool forced, bool locked,
+        Action<bool> setOn, Action<bool> setForced, AccessGatePart part)
+    {
+        string pumpLab = pumpOn ? "MilkCum.FluidAccessBreastPumpToOff".Translate() : "MilkCum.FluidAccessBreastPumpToOn".Translate();
+        if (DrawStyledButton(new Rect(x, by, 68f, bh), pumpLab, pumpOn ? BtnOnBg : BtnBaseBg, pumpOn ? BtnOnBorder : BtnBaseBorder, pumpOn ? Color.white : BtnBaseText))
+        {
+            bool next = !pumpOn;
+            CatheterControlDispatch.TryApplyPartControl(producer, locked, () =>
+            {
+                setOn(next);
+                InvalidateSnapshot();
+                NotifyStateChanged(producer);
+            }, part);
+        }
+        x += 72f;
+        string modeLab = forced ? "MilkCum.FluidAccessPumpForced".Translate() : "MilkCum.FluidAccessPumpBasic".Translate();
+        bool modeEnabled = pumpOn && locked;
+        if (!modeEnabled)
+            DrawStyledButton(new Rect(x, by, 54f, bh), modeLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
+        else if (DrawStyledButton(new Rect(x, by, 54f, bh), modeLab, forced ? BtnPurpleOnBg : BtnOnBg, forced ? BtnPurpleOnBorder : BtnOnBorder, forced ? BtnPurpleOnText : Color.white))
+        {
+            bool nextForced = !forced;
+            CatheterControlDispatch.TryApplyPartControl(producer, locked, () =>
+            {
+                if (nextForced) setOn(true);
+                setForced(nextForced);
+                InvalidateSnapshot();
+                NotifyStateChanged(producer);
+            }, part);
+        }
+        x += 58f;
+        return x;
+    }
+
+    bool HasSterileBagHung(out Thing bag)
+    {
+        bag = null;
+        if (CatheterUtility.TryGetActiveCatheter(producer, out _, out _, out Thing cathBag, out _) && cathBag != null)
+        {
+            bag = cathBag;
+            return true;
+        }
+        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(producer);
+        if (nano?.AttachedSterileBag != null)
+        {
+            bag = nano.AttachedSterileBag;
+            return true;
+        }
+        return false;
+    }
+
+    bool TryHangSterileBagFromUi(out string fail)
+    {
+        fail = null;
+        if (CatheterUtility.TryGetActiveCatheter(producer, out _, out _, out Thing existingBag, out _) && existingBag != null)
+        {
+            fail = "MilkCum.SterileBagAlreadyAttached".Translate();
+            return false;
+        }
+        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(producer);
+        if (nano?.AttachedSterileBag != null)
+        {
+            fail = "MilkCum.SterileBagAlreadyAttached".Translate();
+            return false;
+        }
+        Thing bag = FindSterileBagForHang(producer);
+        if (bag == null)
+        {
+            fail = "MilkCum.SterileBagNoneAvailable".Translate();
+            return false;
+        }
+        return CatheterUtility.TryAttachBag(producer, bag, byKeyholder: true, out fail);
+    }
+
+    static Thing FindSterileBagForHang(Pawn pawn)
+    {
+        if (pawn == null) return null;
+        ThingDef bagDef = MilkCumDefOf.MilkCum_SterileBag;
+        if (bagDef == null) return null;
+        if (pawn.inventory?.innerContainer != null)
+        {
+            for (int i = 0; i < pawn.inventory.innerContainer.Count; i++)
+            {
+                Thing t = pawn.inventory.innerContainer[i];
+                if (t != null && t.def == bagDef) return t;
+            }
+        }
+        if (Find.Selector?.SingleSelectedThing is Pawn sel && sel.inventory?.innerContainer != null)
+        {
+            for (int i = 0; i < sel.inventory.innerContainer.Count; i++)
+            {
+                Thing t = sel.inventory.innerContainer[i];
+                if (t != null && t.def == bagDef) return t;
+            }
+        }
+        Map map = pawn.MapHeld;
+        if (map == null) return null;
+        Thing best = null;
+        float bestDist = 9999f;
+        IntVec3 pos = pawn.PositionHeld;
+        foreach (Thing t in map.listerThings.ThingsOfDef(bagDef))
+        {
+            if (t == null || t.Destroyed || !t.Spawned) continue;
+            float d = t.Position.DistanceTo(pos);
+            if (d < bestDist && d <= 12f)
+            {
+                bestDist = d;
+                best = t;
+            }
+        }
+        return best;
+    }
+
+    // === 辅助方法 ===
     static bool AnyRemoteController(Pawn target)
     {
         var cols = target?.Map?.mapPawns?.FreeColonistsSpawned;
@@ -474,11 +1118,9 @@ public partial class Window_ProducerRestrictions
         return false;
     }
 
-    /// <summary>穿戴面板改动统一走部位按钮的派发；成功后刷新快照。</summary>
-    /// <summary>总锁未开时的部位锁/头套锁按钮：显示但置灰禁用，提示需先开启活体衣总锁，不写入任何锁标记。</summary>
     static void DrawDisabledMasterLockButton(Rect r, string label)
     {
-        Widgets.ButtonText(r, label, active: false);
+        DrawStyledButton(r, label, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
         TooltipHandler.TipRegion(r, "MilkCum.PartLockNeedsMasterLock".Translate());
     }
 
@@ -492,7 +1134,6 @@ public partial class Window_ProducerRestrictions
         });
     }
 
-    // 按钮顺序与枚举值不同，按按钮排列给出 ✓ 的下标。
     static int BodyFormIndex(NanoBodyForm f) => f switch
     {
         NanoBodyForm.Suit => 0,
@@ -525,561 +1166,17 @@ public partial class Window_ProducerRestrictions
         {
             Rect r = new(x + i * (bw + gap), y, bw, 20f);
             bool on = selected == i;
-            if (!enabled)
+            if (DrawStyledButton(r, (on ? "✓ " : "") + items[i].label,
+                    on ? BtnOnBg : BtnBaseBg,
+                    on ? BtnOnBorder : BtnBaseBorder,
+                    enabled ? (on ? Color.white : BtnBaseText) : DetailKeyColor,
+                    enabled))
             {
-                GUI.color = Color.gray;
-                Widgets.DrawBoxSolid(r, new Color(0.2f, 0.2f, 0.2f, 0.4f));
-                Text.Anchor = TextAnchor.MiddleCenter;
-                Text.Font = GameFont.Tiny;
-                Widgets.Label(r, items[i].label);
-                Text.Anchor = TextAnchor.UpperLeft;
-                GUI.color = Color.white;
-            }
-            else if (Widgets.ButtonText(r, (on ? "✓ " : "") + items[i].label))
                 items[i].action();
+            }
         }
-        return y + 22f;
+        return y + 23f;
     }
-
-
-    /// <summary>任一相关部位上锁：胸部门禁、纳米衣整衣/头套/胸/下体/尿道/后庭锁、导尿管锁、带锁生殖器泵。</summary>
-
-    float DrawPartControlBar(Rect panel, float y, float pad, FluidAccessSnapshot s)
-    {
-        Comp_NanoBodysuit nano = s.Nano;
-        // 整衣上锁时始终显示部位控制条，解锁某部位后仍能再次上锁。
-        bool suitLocked = nano != null && nano.IsHololocked;
-        bool hasLockOrDevice = focus switch
-        {
-            // 穿纳米活体衣时总锁未开也显示部位锁按钮（置灰禁用）
-            FluidAccessPartFocus.Breasts => nano != null,
-            FluidAccessPartFocus.Genitals => nano != null,
-            FluidAccessPartFocus.Anus => nano != null,
-            // 独立导尿管不依赖纳米衣
-            FluidAccessPartFocus.Bladder => nano != null || MilkCum.Milk.Fluids.CatheterUtility.GetWornCatheterComp(producer) != null,
-            _ => false
-        };
-        if (focus == FluidAccessPartFocus.Breasts && StandaloneBreastPump(producer) != null)
-            hasLockOrDevice = true;
-        if (focus == FluidAccessPartFocus.Genitals && StandaloneGenitalPump(producer) != null)
-            hasLockOrDevice = true;
-        if (!hasLockOrDevice)
-            return y;
-
-        Rect bar = new(panel.x + pad, y, panel.width - pad * 2, 22f);
-        Widgets.DrawBoxSolid(bar, new Color(0.18f, 0.18f, 0.22f, 0.8f));
-        Text.Font = GameFont.Tiny;
-        float x = bar.x + 4f;
-
-        if (nano != null && focus == FluidAccessPartFocus.Breasts)
-        {
-            bool partLocked = nano.BreastsLocked;
-            string lockLab = partLocked
-                ? "MilkCum.FluidAccessBreastLockUnlock".Translate()
-                : "MilkCum.FluidAccessBreastLockLock".Translate();
-            Rect breastLockRect = new Rect(x, bar.y + 1f, 88f, 20f);
-            if (!nano.IsHololocked)
-                DrawDisabledMasterLockButton(breastLockRect, lockLab);
-            else if (Widgets.ButtonText(breastLockRect, lockLab))
-            {
-                CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
-                {
-                    nano.SetBreastsLocked(!nano.BreastsLocked);
-                    InvalidateSnapshot();
-                    NotifyStateChanged(producer);
-                }, AccessGatePart.Breasts);
-            }
-            x += 92f;
-            // 部位解锁后开口由小人自己 AI 开关，持钥控制条不显示开口
-            if (partLocked)
-            {
-                string breastOpenLab = nano.OpenBreasts ? "MilkCum.NanoOpeningToClose".Translate() : "MilkCum.NanoOpeningToOpen".Translate();
-                if (Widgets.ButtonText(new Rect(x, bar.y + 1f, 88f, 20f), breastOpenLab))
-                {
-                    bool nextOpen = !nano.OpenBreasts;
-                    CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
-                    {
-                        nano.SetOpening(breasts: nextOpen, byKeyholder: true);
-                        InvalidateSnapshot();
-                        NotifyStateChanged(producer);
-                    }, AccessGatePart.Breasts);
-                }
-                x += 92f;
-            }
-            bool open = nano.OpenBreasts;
-            bool pumpOn = nano.BreastPumpMode != NanoPumpMode.Off;
-            // 开口开时纳米泵已拆下，不显示泵与档位
-            if (!open)
-            {
-                string pumpLab = pumpOn
-                    ? "MilkCum.FluidAccessBreastPumpToOff".Translate()
-                    : "MilkCum.FluidAccessBreastPumpToOn".Translate();
-                if (Widgets.ButtonText(new Rect(x, bar.y + 1f, 72f, 20f), pumpLab))
-                {
-                    CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
-                    {
-                        nano.SetBreastPumpMode(pumpOn ? NanoPumpMode.Off : NanoPumpMode.Basic, byKeyholder: true);
-                        InvalidateSnapshot();
-                        NotifyStateChanged(producer);
-                    }, AccessGatePart.Breasts);
-                }
-                x += 76f;
-                if (pumpOn)
-                {
-                    bool forced = nano.BreastPumpMode == NanoPumpMode.Forced;
-                    if (Widgets.ButtonText(new Rect(x, bar.y + 1f, 56f, 20f),
-                            forced ? "MilkCum.FluidAccessPumpForced".Translate() : "MilkCum.FluidAccessPumpBasic".Translate(),
-                            active: nano.IsHololocked))
-                    {
-                        CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
-                        {
-                            nano.SetBreastPumpMode(forced ? NanoPumpMode.Basic : NanoPumpMode.Forced, byKeyholder: true);
-                            InvalidateSnapshot();
-                            NotifyStateChanged(producer);
-                        }, AccessGatePart.Breasts);
-                    }
-                    x += 60f;
-                }
-            }
-            x = DrawBagHangButtons(bar, x, partLocked, AccessGatePart.Breasts);
-        }
-        else if (nano != null && focus == FluidAccessPartFocus.Genitals)
-        {
-            bool partLocked = nano.GenitalsLocked;
-            string lockLab = partLocked
-                ? "MilkCum.FluidAccessGenitalLockUnlock".Translate()
-                : "MilkCum.FluidAccessGenitalLockLock".Translate();
-            Rect genitalLockRect = new Rect(x, bar.y + 1f, 96f, 20f);
-            if (!nano.IsHololocked)
-                DrawDisabledMasterLockButton(genitalLockRect, lockLab);
-            else if (Widgets.ButtonText(genitalLockRect, lockLab))
-            {
-                CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
-                {
-                    nano.SetGenitalsLocked(!nano.GenitalsLocked);
-                    InvalidateSnapshot();
-                    NotifyStateChanged(producer);
-                }, AccessGatePart.Genitals);
-            }
-            x += 100f;
-            if (partLocked)
-            {
-                string genitalOpenLab = nano.OpenGenitals ? "MilkCum.NanoOpeningToClose".Translate() : "MilkCum.NanoOpeningToOpen".Translate();
-                if (Widgets.ButtonText(new Rect(x, bar.y + 1f, 88f, 20f), genitalOpenLab))
-                {
-                    bool nextOpen = !nano.OpenGenitals;
-                    CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
-                    {
-                        nano.SetOpening(genitals: nextOpen, byKeyholder: true);
-                        InvalidateSnapshot();
-                        NotifyStateChanged(producer);
-                    }, AccessGatePart.Genitals);
-                }
-                x += 92f;
-            }
-            bool open = nano.OpenGenitals;
-            bool pumpOn = nano.GenitalPumpMode != NanoPumpMode.Off;
-            if (!open)
-            {
-                string pumpLab = pumpOn
-                    ? "MilkCum.FluidAccessGenitalPumpToOff".Translate()
-                    : "MilkCum.FluidAccessGenitalPumpToOn".Translate();
-                if (Widgets.ButtonText(new Rect(x, bar.y + 1f, 72f, 20f), pumpLab))
-                {
-                    CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
-                    {
-                        nano.SetGenitalPumpMode(pumpOn ? NanoPumpMode.Off : NanoPumpMode.Basic, byKeyholder: true);
-                        InvalidateSnapshot();
-                        NotifyStateChanged(producer);
-                    }, AccessGatePart.Genitals);
-                }
-                x += 76f;
-                if (pumpOn)
-                {
-                    bool genitalForced = nano.GenitalPumpMode == NanoPumpMode.Forced;
-                    if (Widgets.ButtonText(new Rect(x, bar.y + 1f, 56f, 20f),
-                            genitalForced ? "MilkCum.FluidAccessPumpForced".Translate() : "MilkCum.FluidAccessPumpBasic".Translate(),
-                            active: nano.IsHololocked))
-                    {
-                        CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
-                        {
-                            nano.SetGenitalPumpMode(genitalForced ? NanoPumpMode.Basic : NanoPumpMode.Forced, byKeyholder: true);
-                            InvalidateSnapshot();
-                            NotifyStateChanged(producer);
-                        }, AccessGatePart.Genitals);
-                    }
-                    x += 60f;
-                }
-            }
-            x = DrawBagHangButtons(bar, x, partLocked, AccessGatePart.Genitals);
-        }
-        else if (nano != null && focus == FluidAccessPartFocus.Anus)
-        {
-            bool partLocked = nano.AnusLocked;
-            string lockLab = partLocked
-                ? "MilkCum.FluidAccessAnusLockUnlock".Translate()
-                : "MilkCum.FluidAccessAnusLockLock".Translate();
-            Rect anusLockRect = new Rect(x, bar.y + 1f, 96f, 20f);
-            if (!nano.IsHololocked)
-                DrawDisabledMasterLockButton(anusLockRect, lockLab);
-            else if (Widgets.ButtonText(anusLockRect, lockLab))
-            {
-                CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
-                {
-                    nano.SetAnusLocked(!nano.AnusLocked);
-                    InvalidateSnapshot();
-                    NotifyStateChanged(producer);
-                }, AccessGatePart.Anus);
-            }
-            x += 100f;
-            if (partLocked)
-            {
-                string anusOpenLab = nano.OpenAnus ? "MilkCum.NanoOpeningToClose".Translate() : "MilkCum.NanoOpeningToOpen".Translate();
-                if (Widgets.ButtonText(new Rect(x, bar.y + 1f, 88f, 20f), anusOpenLab))
-                {
-                    bool nextOpen = !nano.OpenAnus;
-                    CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
-                    {
-                        nano.SetOpening(anus: nextOpen, byKeyholder: true);
-                        InvalidateSnapshot();
-                        NotifyStateChanged(producer);
-                    }, AccessGatePart.Anus);
-                }
-                x += 92f;
-            }
-            // 开口开时内置塞已收起，不显示肛塞按钮
-            if (!nano.OpenAnus && NanoBodysuitUtility.PluggedDef != null && nano.BodyForm != NanoBodyForm.None)
-            {
-                string plugLab = nano.PlugWorn
-                    ? "MilkCum.NanoPlugRemoveBtn".Translate()
-                    : "MilkCum.NanoPlugWearBtn".Translate();
-                if (Widgets.ButtonText(new Rect(x, bar.y + 1f, 96f, 20f), plugLab))
-                {
-                    bool nextWorn = !nano.PlugWorn;
-                    CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
-                    {
-                        nano.SetPlugWorn(nextWorn, byKeyholder: true);
-                        InvalidateSnapshot();
-                        NotifyStateChanged(producer);
-                    }, AccessGatePart.Anus);
-                }
-                x += 100f;
-            }
-            x = DrawBagHangButtons(bar, x, partLocked, AccessGatePart.Anus);
-        }
-
-
-        else if (nano == null && focus == FluidAccessPartFocus.Breasts)
-        {
-            // 独立便携吸奶泵：泵开关 + 基础/强力（与原右键独立泵菜单同一组设置）
-            Apparel bp = StandaloneBreastPump(producer);
-            var bpc = bp?.TryGetComp<Comp_PortableBreastPump>();
-            if (bpc != null)
-            {
-                x = DrawStandalonePumpButtons(bar, x, bpc.AutoPump, bpc.ForcedMode, bpc.IsLockedPump,
-                    on => bpc.SetAutoPump(on), forced => bpc.SetForcedMode(forced), AccessGatePart.Breasts);
-                x = DrawBagHangButtons(bar, x, bpc.IsLockedPump, AccessGatePart.Breasts);
-            }
-        }
-        else if (nano == null && focus == FluidAccessPartFocus.Genitals)
-        {
-            // 独立吸精泵 / 吸阴泵
-            Apparel gp = StandaloneGenitalPump(producer);
-            var gpc = gp?.TryGetComp<Comp_PortableGenitalPumpBase>();
-            if (gpc != null)
-            {
-                x = DrawStandalonePumpButtons(bar, x, gpc.AutoPump, gpc.ForcedMode, gpc.IsLockedPump,
-                    on => gpc.SetAutoPump(on), forced => gpc.SetForcedMode(forced), AccessGatePart.Genitals);
-                x = DrawBagHangButtons(bar, x, gpc.IsLockedPump, AccessGatePart.Genitals);
-            }
-        }
-
-        else if (focus == FluidAccessPartFocus.Bladder)
-        {
-            bool hasCath = MilkCum.Milk.Fluids.CatheterUtility.TryGetActiveCatheter(
-                producer, out bool valveOpen, out _, out _, out var hang);
-            bool urethraOpen = nano != null && nano.OpenUrethra;
-            bool partLocked = nano != null && nano.UrethraLocked;
-            if (nano != null)
-            {
-                string lockLab = partLocked
-                    ? "MilkCum.FluidAccessUrethraLockUnlock".Translate()
-                    : "MilkCum.FluidAccessUrethraLockLock".Translate();
-                Rect urethraLockRect = new Rect(x, bar.y + 1f, 96f, 20f);
-                if (!nano.IsHololocked)
-                    DrawDisabledMasterLockButton(urethraLockRect, lockLab);
-                else if (Widgets.ButtonText(urethraLockRect, lockLab))
-                {
-                    CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
-                    {
-                        nano.SetUrethraLocked(!nano.UrethraLocked);
-                        InvalidateSnapshot();
-                        NotifyStateChanged(producer);
-                    }, AccessGatePart.Urethra);
-                }
-                x += 100f;
-                if (partLocked)
-                {
-                    string urethraOpenLab = nano.OpenUrethra ? "MilkCum.NanoOpeningToClose".Translate() : "MilkCum.NanoOpeningToOpen".Translate();
-                    if (Widgets.ButtonText(new Rect(x, bar.y + 1f, 88f, 20f), urethraOpenLab))
-                    {
-                        bool nextOpen = !nano.OpenUrethra;
-                        CatheterControlDispatch.TryApplyPartControl(producer, partLocked, () =>
-                        {
-                            nano.SetOpening(byKeyholder: true, urethra: nextOpen);
-                            InvalidateSnapshot();
-                            NotifyStateChanged(producer);
-                        }, AccessGatePart.Urethra);
-                    }
-                    x += 92f;
-                }
-            }
-            // 开口开时纳米活体不进入，阀门/挂袋等内置控制不显示（不在开口时拆除导尿管）
-            if (hasCath && !urethraOpen)
-            {
-                if (Widgets.ButtonText(new Rect(x, bar.y + 1f, 70f, 20f),
-                        valveOpen ? "MilkCum.CatheterValveOpenLabel".Translate() : "MilkCum.CatheterValveClosedLabel".Translate()))
-                {
-                    bool __nextValve = !valveOpen;
-                    CatheterControlDispatch.TryApplyPartControl(producer, MilkCum.Milk.Fluids.CatheterControlDispatch.IsCatheterLocked(producer), () =>
-                    {
-                        CatheterUtility.TrySetValve(producer, __nextValve, byKeyholder: true);
-                        InvalidateSnapshot();
-                        NotifyStateChanged(producer);
-                    }, AccessGatePart.Urethra);
-                }
-                x += 74f;
-                x = DrawBagHangButtons(bar, x, MilkCum.Milk.Fluids.CatheterControlDispatch.IsCatheterLocked(producer), AccessGatePart.Urethra);
-                if (MilkCum.Milk.Helpers.LatexDualResonanceHelper.TryGetMutualPartner(producer, out var linkPartner, out _, out _)
-                    && linkPartner != null)
-                {
-                    bool paused = MilkCum.Milk.Fluids.CatheterLinkUtility.IsAutoLinkPaused(producer);
-                    string linkBtn = paused
-                        ? "MilkCum.CatheterLinkPaused".Translate()
-                        : "MilkCum.CatheterLinkToggle".Translate();
-                    if (Widgets.ButtonText(new Rect(x, bar.y + 1f, 100f, 20f), linkBtn))
-                    {
-                        MilkCum.Milk.Fluids.CatheterLinkUtility.SetAutoLinkPaused(producer, !paused);
-                        InvalidateSnapshot();
-                    }
-                    TooltipHandler.TipRegion(new Rect(x, bar.y + 1f, 100f, 20f), "MilkCum.CatheterLinkToggleTip".Translate());
-                    x += 104f;
-                }
-            }
-            else if (!urethraOpen)
-            {
-                // 无导尿管时仍可在各接口挂无菌袋（纳米衣/泵）
-                bool bagLocked = nano != null && nano.UrethraLocked;
-                x = DrawBagHangButtons(bar, x, bagLocked, AccessGatePart.Urethra);
-            }
-        }
-
-        // 右侧：本部位同化远程状态（非全身）
-        AccessGatePart assimPart = focus switch
-        {
-            FluidAccessPartFocus.Breasts => AccessGatePart.Breasts,
-            FluidAccessPartFocus.Genitals => AccessGatePart.Genitals,
-            FluidAccessPartFocus.Anus => AccessGatePart.Anus,
-            FluidAccessPartFocus.Bladder => AccessGatePart.Urethra,
-            _ => AccessGatePart.None,
-        };
-        float partProg = FluidInfusionUtility.GetPartAssimilation(producer, assimPart);
-        bool partFull = partProg >= 0.999f;
-        string remote = partFull
-            ? "MilkCum.FluidAccessRemoteReady".Translate()
-            : "MilkCum.FluidAccessRemoteNeed".Translate(Mathf.RoundToInt(partProg * 100f));
-        Text.Anchor = TextAnchor.MiddleRight;
-        Widgets.Label(new Rect(bar.x, bar.y, bar.width - 4f, bar.height), remote);
-        Text.Anchor = TextAnchor.UpperLeft;
-        Text.Font = GameFont.Small;
-        return y + 26f;
-    }
-
-
-    /// <summary>无菌袋：挂袋/取下；仅已挂袋时显示高挂/低挂。取下会真正卸袋，不再把挂法设成 None。</summary>
-    float DrawBagHangButtons(Rect bar, float x, bool locked, AccessGatePart part)
-    {
-        bool hung = HasSterileBagHung(out _);
-        string bagLab = hung
-            ? "MilkCum.FluidAccessBagDetach".Translate()
-            : "MilkCum.FluidAccessBagAttach".Translate();
-        if (Widgets.ButtonText(new Rect(x, bar.y + 1f, 100f, 20f), bagLab))
-        {
-            CatheterControlDispatch.TryApplyPartControl(producer, locked, () =>
-            {
-                if (hung)
-                {
-                    Thing bag = CatheterUtility.TryDetachBag(producer, byKeyholder: true);
-                    if (bag == null)
-                    {
-                        // 纳米衣挂袋但无导尿管路径时走纳米卸袋
-                        Comp_NanoBodysuit n = NanoBodysuitUtility.GetWornComp(producer);
-                        if (n?.AttachedSterileBag != null)
-                            bag = n.DetachSterileBag();
-                    }
-                    if (bag != null && producer.Map != null)
-                        GenPlace.TryPlaceThing(bag, producer.Position, producer.Map, ThingPlaceMode.Near);
-                }
-                else if (!TryHangSterileBagFromUi(out string fail))
-                    Messages.Message(fail ?? "MilkCum.SterileBagNeedCatheter".Translate(), producer, MessageTypeDefOf.RejectInput, false);
-                InvalidateSnapshot();
-                NotifyStateChanged(producer);
-            }, part);
-        }
-        x += 104f;
-        if (hung)
-        {
-            if (Widgets.ButtonText(new Rect(x, bar.y + 1f, 56f, 20f), "MilkCum.CatheterHangHigh".Translate()))
-            {
-                CatheterControlDispatch.TryApplyPartControl(producer, locked, () =>
-                {
-                    CatheterUtility.TrySetHang(producer, BagHangPosition.HighInfuse, byKeyholder: true);
-                    InvalidateSnapshot();
-                    NotifyStateChanged(producer);
-                }, part);
-            }
-            x += 60f;
-            if (Widgets.ButtonText(new Rect(x, bar.y + 1f, 56f, 20f), "MilkCum.CatheterHangLow".Translate()))
-            {
-                CatheterControlDispatch.TryApplyPartControl(producer, locked, () =>
-                {
-                    CatheterUtility.TrySetHang(producer, BagHangPosition.LowDrain, byKeyholder: true);
-                    InvalidateSnapshot();
-                    NotifyStateChanged(producer);
-                }, part);
-            }
-            x += 60f;
-        }
-        return x;
-    }
-
-    bool HasSterileBagHung(out Thing bag)
-    {
-        bag = null;
-        if (CatheterUtility.TryGetActiveCatheter(producer, out _, out _, out Thing cathBag, out _) && cathBag != null)
-        {
-            bag = cathBag;
-            return true;
-        }
-        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(producer);
-        if (nano?.AttachedSterileBag != null)
-        {
-            bag = nano.AttachedSterileBag;
-            return true;
-        }
-        return false;
-    }
-
-    bool TryHangSterileBagFromUi(out string fail)
-    {
-        fail = null;
-        // 已有袋则提示
-        if (CatheterUtility.TryGetActiveCatheter(producer, out _, out _, out Thing existingBag, out _) && existingBag != null)
-        {
-            fail = "MilkCum.SterileBagAlreadyAttached".Translate();
-            return false;
-        }
-        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(producer);
-        if (nano?.AttachedSterileBag != null)
-        {
-            fail = "MilkCum.SterileBagAlreadyAttached".Translate();
-            return false;
-        }
-
-        Thing bag = FindSterileBagForHang(producer);
-        if (bag == null)
-        {
-            fail = "MilkCum.SterileBagNoneAvailable".Translate();
-            return false;
-        }
-        return CatheterUtility.TryAttachBag(producer, bag, byKeyholder: true, out fail);
-    }
-
-    static Thing FindSterileBagForHang(Pawn pawn)
-    {
-        if (pawn == null) return null;
-        ThingDef bagDef = MilkCumDefOf.MilkCum_SterileBag;
-        if (bagDef == null) return null;
-        // 背包优先
-        if (pawn.inventory?.innerContainer != null)
-        {
-            for (int i = 0; i < pawn.inventory.innerContainer.Count; i++)
-            {
-                Thing t = pawn.inventory.innerContainer[i];
-                if (t != null && t.def == bagDef) return t;
-            }
-        }
-        // 选中殖民者携带
-        if (Find.Selector?.SingleSelectedThing is Pawn sel && sel.inventory?.innerContainer != null)
-        {
-            for (int i = 0; i < sel.inventory.innerContainer.Count; i++)
-            {
-                Thing t = sel.inventory.innerContainer[i];
-                if (t != null && t.def == bagDef) return t;
-            }
-        }
-        // 身边地图
-        Map map = pawn.MapHeld;
-        if (map == null) return null;
-        Thing best = null;
-        float bestDist = 9999f;
-        IntVec3 pos = pawn.PositionHeld;
-        foreach (Thing t in map.listerThings.ThingsOfDef(bagDef))
-        {
-            if (t == null || t.Destroyed || !t.Spawned) continue;
-            float d = t.Position.DistanceTo(pos);
-            if (d < bestDist && d <= 12f)
-            {
-                bestDist = d;
-                best = t;
-            }
-        }
-        return best;
-    }
-
-
-    float DrawStandalonePumpButtons(Rect bar, float x, bool pumpOn, bool forced, bool locked,
-        Action<bool> setOn, Action<bool> setForced, AccessGatePart part)
-    {
-        string pumpLab = pumpOn
-            ? "MilkCum.FluidAccessBreastPumpToOff".Translate()
-            : "MilkCum.FluidAccessBreastPumpToOn".Translate();
-        if (Widgets.ButtonText(new Rect(x, bar.y + 1f, 72f, 20f), pumpLab))
-        {
-            bool next = !pumpOn;
-            CatheterControlDispatch.TryApplyPartControl(producer, locked, () =>
-            {
-                setOn(next);
-                InvalidateSnapshot();
-                NotifyStateChanged(producer);
-            }, part);
-        }
-        x += 76f;
-        if (pumpOn)
-        {
-            if (Widgets.ButtonText(new Rect(x, bar.y + 1f, 56f, 20f),
-                    forced ? "MilkCum.FluidAccessPumpForced".Translate() : "MilkCum.FluidAccessPumpBasic".Translate(),
-                    active: locked))
-            {
-                bool nextForced = !forced;
-                CatheterControlDispatch.TryApplyPartControl(producer, locked, () =>
-                {
-                    if (nextForced) setOn(true);
-                    setForced(nextForced);
-                    InvalidateSnapshot();
-                    NotifyStateChanged(producer);
-                }, part);
-            }
-            x += 60f;
-        }
-        return x;
-    }
-
-    const float DetailColumnsMaxH = 300f;
-    static Vector2 detailHealthScroll;
-    static Vector2 detailLockScroll;
-    static Vector2 detailDeviceScroll;
-    static bool detailScrollNeeded;
 
     string DetailHealthPerm(FluidAccessSnapshot s) => focus switch
     {
@@ -1125,7 +1222,7 @@ public partial class Window_ProducerRestrictions
             FluidAccessPartFocus.Breasts => nano != null,
             FluidAccessPartFocus.Genitals => nano != null,
             FluidAccessPartFocus.Anus => nano != null,
-            FluidAccessPartFocus.Bladder => nano != null || MilkCum.Milk.Fluids.CatheterUtility.GetWornCatheterComp(producer) != null,
+            FluidAccessPartFocus.Bladder => nano != null || CatheterUtility.GetWornCatheterComp(producer) != null,
             _ => false
         };
         if (focus == FluidAccessPartFocus.Breasts && StandaloneBreastPump(producer) != null) visible = true;
@@ -1135,31 +1232,23 @@ public partial class Window_ProducerRestrictions
 
     struct DetailRow
     {
-        public string Key;     // null = 整行文本
-        public string Sep;     // 原文使用的冒号（"：" 或 ":"）
+        public string Key;
+        public string Sep;
         public string Value;
-        public bool Header;    // ▸ 常驻状态 / 临时状态
+        public bool Header;
         public Color HeaderColor;
     }
 
-    static readonly Color DetailKeyColor = new(0.65f, 0.68f, 0.72f);
-    static readonly Color DetailNeutralColor = new(0.92f, 0.92f, 0.92f);
-    static readonly Color DetailGreen = new(0.45f, 0.85f, 0.5f);
-    static readonly Color DetailOrange = new(1f, 0.62f, 0.25f);
-    static readonly Color DetailPurple = new(0.75f, 0.55f, 0.95f);
-    static readonly Color DetailGold = new(0.95f, 0.8f, 0.35f);
-
-    /// <summary>把一栏文本拆成逐行的键/值；「▸」开头为小节标题，没有冒号的行整行显示。</summary>
     static List<DetailRow> BuildDetailRows(string permanent, string temporary, bool healthLabels)
     {
         var rows = new List<DetailRow>();
         if (healthLabels)
-            rows.Add(new DetailRow { Header = true, Value = "MilkCum.FluidAccessHealthPermanent".Translate(), HeaderColor = new Color(0.85f, 0.85f, 0.55f) });
+            rows.Add(new DetailRow { Header = true, Value = "MilkCum.FluidAccessHealthPermanent".Translate(), HeaderColor = DetailGreen });
         AddDetailLines(rows, permanent.NullOrEmpty() ? "-" : permanent);
         if (!temporary.NullOrEmpty())
         {
             if (healthLabels)
-                rows.Add(new DetailRow { Header = true, Value = "MilkCum.FluidAccessHealthTemp".Translate(), HeaderColor = new Color(0.85f, 0.65f, 0.45f) });
+                rows.Add(new DetailRow { Header = true, Value = "MilkCum.FluidAccessHealthTemp".Translate(), HeaderColor = DetailPurple });
             AddDetailLines(rows, temporary);
         }
         return rows;
@@ -1174,11 +1263,11 @@ public partial class Window_ProducerRestrictions
             if (line.Length == 0) continue;
             if (line.StartsWith("▸"))
             {
-                rows.Add(new DetailRow { Header = true, Value = line, HeaderColor = new Color(0.85f, 0.85f, 0.55f) });
+                rows.Add(new DetailRow { Header = true, Value = line, HeaderColor = DetailGreen });
                 continue;
             }
             int idx = line.IndexOf('：');
-            int idxEn = line.IndexOf(": ", System.StringComparison.Ordinal);
+            int idxEn = line.IndexOf(": ", StringComparison.Ordinal);
             if (idx < 0 || (idxEn >= 0 && idxEn < idx)) idx = idxEn;
             if (idx > 0 && idx < line.Length - 1)
             {
@@ -1198,18 +1287,17 @@ public partial class Window_ProducerRestrictions
     {
         if (text.NullOrEmpty()) return false;
         for (int i = 0; i < words.Length; i++)
-            if (text.IndexOf(words[i], System.StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            if (text.IndexOf(words[i], StringComparison.OrdinalIgnoreCase) >= 0) return true;
         return false;
     }
 
-    /// <summary>值的语义着色：紫=互联/对连，金=档位/电动挤奶泵，橙=关闭/锁定/拦截，绿=正常/打开/接入，其余浅白。</summary>
     static Color DetailValueColor(string key, string value)
     {
-        if (HasAny(key, "对连对象", "Linked partner") || HasAny(value, "互联", "对连", "Interconnect", "Linked"))
+        if (HasAny(key, "对连对象", "Linked partner", "共鸣", "Resonance") || HasAny(value, "互联", "对连", "Interconnect", "Linked"))
             return DetailPurple;
-        if (HasAny(key, "档位", "当前作业", "Mode", "Current job") || HasAny(value, "电动挤奶泵", "electric milking", "涨奶", "Engorged"))
+        if (HasAny(key, "档位", "当前作业", "奶流速", "Mode", "Current job", "Milk flow") || HasAny(value, "电动挤奶泵", "electric milking", "涨奶", "Engorged", "撑大"))
             return DetailGold;
-        if (HasAny(value, "未锁住", "Unlocked"))
+        if (HasAny(value, "未锁住", "Unlocked", "可脱卸"))
             return DetailGreen;
         if (HasAny(value, "已锁住", "锁定", "未开启", "未激活", "已拦截", "未开口", "未接入", "已取下", "关闭", "封住", "封堵", "已暂停",
                 "Locked", "Closed", "Inactive", "Blocked", "Not connected", "Paused", "Plugged"))
@@ -1229,13 +1317,12 @@ public partial class Window_ProducerRestrictions
         return Mathf.Min(kw, Mathf.Max(40f, innerW * 0.45f));
     }
 
-    /// <summary>流式计算一栏内容总高（含标题行）。</summary>
     static float MeasureDetailColumn(float colW, string permanent, string temporary, bool healthLabels)
     {
         GameFont old = Text.Font;
         Text.Font = GameFont.Tiny;
-        float innerW = colW - 12f;
-        float h = 21f;
+        float innerW = colW - 14f;
+        float h = 24f;
         foreach (DetailRow row in BuildDetailRows(permanent, temporary, healthLabels))
         {
             if (row.Header || row.Key == null)
@@ -1249,16 +1336,53 @@ public partial class Window_ProducerRestrictions
             h += Mathf.Max(14f, Mathf.Max(kh, vh)) + 2f;
         }
         Text.Font = old;
-        return h + 4f;
+        return h + 6f;
+    }
+
+    static void DrawCategoryShell(Rect r, string title, string sub, Color accent)
+    {
+        DrawColoredBox(r, ColCatBoxBg, ColCatBoxBorder);
+        Widgets.DrawBoxSolid(new Rect(r.x + 1f, r.y + 1f, r.width - 2f, 19f), new Color(accent.r * 0.14f, accent.g * 0.14f, accent.b * 0.14f, 0.85f));
+        Widgets.DrawBoxSolid(new Rect(r.x + 7f, r.y + 20f, r.width - 14f, 1f), ColTitleDivider);
+        GameFont old = Text.Font;
+        Text.Font = GameFont.Tiny;
+        GUI.color = accent;
+        Text.Anchor = TextAnchor.MiddleLeft;
+        Widgets.Label(new Rect(r.x + 7f, r.y + 2f, r.width * 0.58f, 17f), title ?? "");
+        if (!sub.NullOrEmpty())
+        {
+            GUI.color = new Color(0.851f, 0.761f, 0.541f); // #d9c28a
+            Text.Anchor = TextAnchor.MiddleRight;
+            Widgets.Label(new Rect(r.x + r.width * 0.48f, r.y + 2f, r.width * 0.52f - 7f, 17f), sub);
+        }
+        Text.Anchor = TextAnchor.UpperLeft;
+        GUI.color = Color.white;
+        Text.Font = old;
+    }
+
+    static float DrawKvLine(float x, float y, float w, string key, string value, Color valueColor)
+    {
+        float kw = Mathf.Min(Text.CalcSize(key + "：").x, w * 0.46f);
+        float vw = Mathf.Max(20f, w - kw - 6f);
+        float rh = Mathf.Max(15f, Mathf.Max(Text.CalcHeight(key + "：", kw), Text.CalcHeight(value ?? "", vw)));
+        GUI.color = DetailKeyColor;
+        Text.Anchor = TextAnchor.MiddleLeft;
+        Widgets.Label(new Rect(x, y, kw, rh), key + "：");
+        GUI.color = valueColor;
+        Text.Anchor = TextAnchor.MiddleRight;
+        Widgets.Label(new Rect(x + kw + 6f, y, vw, rh), value ?? "");
+        Text.Anchor = TextAnchor.UpperLeft;
+        GUI.color = Color.white;
+        return y + rh + 2f;
     }
 
     static void DrawTinyPill(Rect r, string text, Color accent)
     {
-        Widgets.DrawBoxSolid(r, new Color(accent.r * 0.25f, accent.g * 0.25f, accent.b * 0.25f, 0.65f));
+        Widgets.DrawBoxSolid(r, new Color(accent.r * 0.18f, accent.g * 0.18f, accent.b * 0.18f, 0.85f));
         Color oldCol = GUI.color;
         GUI.color = new Color(accent.r, accent.g, accent.b, 0.72f);
         Widgets.DrawBox(r);
-        GUI.color = new Color(Mathf.Min(1f, accent.r + 0.12f), Mathf.Min(1f, accent.g + 0.12f), Mathf.Min(1f, accent.b + 0.12f), 1f);
+        GUI.color = accent;
         TextAnchor oldA = Text.Anchor;
         GameFont oldF = Text.Font;
         Text.Font = GameFont.Tiny;
@@ -1269,67 +1393,34 @@ public partial class Window_ProducerRestrictions
         GUI.color = oldCol;
     }
 
-    static void DrawTopRoleTags(Rect area, FluidAccessSnapshot s)
-    {
-        if (s == null || area.width < 20f) return;
-        GameFont oldF = Text.Font;
-        Text.Font = GameFont.Tiny;
-        float x = area.x;
-        void Add(string text, Color c)
-        {
-            if (text.NullOrEmpty()) return;
-            float w = Text.CalcSize(text).x + 12f;
-            if (x + w > area.xMax) return;
-            DrawTinyPill(new Rect(x, area.y, w, 18f), text, c);
-            x += w + 5f;
-        }
-        if (!s.ProducerLabel.NullOrEmpty())
-            Add("MilkCum.FluidAccessProducer".Translate(s.ProducerLabel), DetailGold);
-        if (!s.MutualPartnerLabel.NullOrEmpty())
-            Add("MilkCum.FluidAccessTagMutualShort".Translate(s.MutualPartnerLabel), DetailPurple);
-        if (!s.KeyholderLabel.NullOrEmpty())
-            Add("MilkCum.FluidAccessKeyholder".Translate(s.KeyholderLabel), DetailOrange);
-        Text.Font = oldF;
-    }
-
-    void DrawDetailColumn(Rect r, string title, string permanent, string temporary, bool healthLabels, int scrollSlot)
+    void DrawDetailColumn(Rect r, string title, string sub, string permanent, string temporary, bool healthLabels, int scrollSlot)
     {
         Color accent = scrollSlot switch
         {
             0 => DetailGreen,
             1 => DetailGold,
-            _ => new Color(0.56f, 0.78f, 0.96f),
+            _ => DetailBlue,
         };
-        Widgets.DrawBoxSolid(r, new Color(0.06f, 0.07f, 0.09f, 0.72f));
-        Widgets.DrawBoxSolid(new Rect(r.x, r.y, r.width, 18f), new Color(accent.r * 0.22f, accent.g * 0.22f, accent.b * 0.22f, 0.72f));
-        Widgets.DrawBoxSolid(new Rect(r.x, r.y + 18f, r.width, 1f), new Color(accent.r, accent.g, accent.b, 0.35f));
-        Color borderOld = GUI.color;
-        GUI.color = new Color(0.28f, 0.31f, 0.38f, 0.7f);
-        Widgets.DrawBox(r);
-        GUI.color = borderOld;
+        DrawCategoryShell(r, title, sub, accent);
 
         GameFont old = Text.Font;
         Text.Font = GameFont.Tiny;
-        GUI.color = accent;
-        Widgets.Label(new Rect(r.x + 6f, r.y + 2f, r.width - 12f, 16f), title);
-        GUI.color = Color.white;
-
         List<DetailRow> rows = BuildDetailRows(permanent, temporary, healthLabels);
         bool scroll = detailScrollNeeded;
         float contentH = MeasureDetailColumn(scroll ? r.width - 16f : r.width, permanent, temporary, healthLabels);
-        Rect view = new(r.x, r.y + 20f, r.width, r.height - 20f);
-        scroll = scroll && contentH - 18f > view.height + 0.5f;
-        float innerW = r.width - 12f - (scroll ? 16f : 0f);
+        Rect view = new(r.x, r.y + 22f, r.width, r.height - 22f);
+        scroll = scroll && contentH - 22f > view.height + 0.5f;
+        float innerW = r.width - 14f - (scroll ? 16f : 0f);
         if (scroll)
         {
             ref Vector2 pos = ref detailHealthScroll;
             if (scrollSlot == 1) pos = ref detailLockScroll;
             else if (scrollSlot == 2) pos = ref detailDeviceScroll;
-            Widgets.BeginScrollView(view, ref pos, new Rect(0f, 0f, r.width - 16f, contentH - 18f));
+            Widgets.BeginScrollView(view, ref pos, new Rect(0f, 0f, r.width - 16f, contentH - 22f));
         }
 
-        float x = scroll ? 6f : r.x + 6f;
-        float y = scroll ? 2f : r.y + 21f;
+        float x = scroll ? 7f : r.x + 7f;
+        float y = scroll ? 2f : r.y + 24f;
         foreach (DetailRow row in rows)
         {
             if (row.Header || row.Key == null)
@@ -1342,19 +1433,21 @@ public partial class Window_ProducerRestrictions
                 continue;
             }
             float kw = DetailKeyWidth(row, innerW);
+            float vw = Mathf.Max(20f, innerW - kw - 6f);
             float kh = Text.CalcHeight(row.Key + row.Sep, kw);
-            float vw = Mathf.Max(20f, innerW - kw - 4f);
             float vh = Text.CalcHeight(row.Value, vw);
             float rh = Mathf.Max(14f, Mathf.Max(kh, vh));
             GUI.color = DetailKeyColor;
+            Text.Anchor = TextAnchor.UpperLeft;
             Widgets.Label(new Rect(x, y, kw, rh), row.Key + row.Sep);
             GUI.color = DetailValueColor(row.Key, row.Value);
-            Widgets.Label(new Rect(x + kw + 4f, y, vw, rh), row.Value);
+            Text.Anchor = TextAnchor.UpperRight;
+            Widgets.Label(new Rect(x + kw + 6f, y, vw, rh), row.Value);
+            Text.Anchor = TextAnchor.UpperLeft;
             GUI.color = Color.white;
             y += rh + 2f;
         }
         if (scroll) Widgets.EndScrollView();
         Text.Font = old;
     }
-
 }
