@@ -105,7 +105,7 @@
     <MilkCum.RestrictUnifiedHintCum>精液制品：勾选谁可食用。默认不勾=仅自己。与奶制品共用同一名单字段。</MilkCum.RestrictUnifiedHintCum>
     <MilkCum.RestrictUnifiedHintBoth>同时有乳房与射液生殖器：产奶列 + 奶/精共用一个吃名单。空=仅自己。</MilkCum.RestrictUnifiedHintBoth>
     <MilkCum.RestrictColRelation>关系</MilkCum.RestrictColRelation>
-    <MilkCum.RestrictColRelationTip>相对该产主的亲属关系。子女/配偶等首次默认勾进「吸奶」（不勾手/机/吃）。</MilkCum.RestrictColRelationTip>
+    <MilkCum.RestrictColRelationTip>相对该产主的亲属关系。婴儿/子女首次默认勾进「吸奶」（不勾手/机/吃）。</MilkCum.RestrictColRelationTip>
     <MilkCum.RestrictRelNone>无</MilkCum.RestrictRelNone>
     <MilkCum.RestrictColSuckle>吸奶</MilkCum.RestrictColSuckle>
     <MilkCum.RestrictColHand>手挤</MilkCum.RestrictColHand>
@@ -1078,7 +1078,7 @@
   <MilkCum.FluidAccessHasVagina>阴道 / 妹汁</MilkCum.FluidAccessHasVagina>
   <MilkCum.FluidAccessHasPenis>阴茎 / 精液</MilkCum.FluidAccessHasPenis>
   <MilkCum.FluidAccessBladderDefault>正常 · 无灌注</MilkCum.FluidAccessBladderDefault>
-  <MilkCum.FluidAccessBladderFooterDefault>阀门 / 袋位</MilkCum.FluidAccessBladderFooterDefault>
+  <MilkCum.FluidAccessBladderFooterDefault>无导尿管</MilkCum.FluidAccessBladderFooterDefault>
   <MilkCum.FluidAccessBladderHealthDefault>膀胱空闲</MilkCum.FluidAccessBladderHealthDefault>
   <MilkCum.FluidAccessBladderDeviceDefault>无导尿管 / 无菌袋</MilkCum.FluidAccessBladderDeviceDefault>
   <MilkCum.FluidAccessBladderNoPerm>该部位无独立权限名单：导尿管两档阀门、换袋与高低挂均受锁具与持钥人控制。</MilkCum.FluidAccessBladderNoPerm>
@@ -1090,7 +1090,7 @@
   <MilkCum.FluidAccessAnusEngorge>塞胀进度 {0}</MilkCum.FluidAccessAnusEngorge>
   <MilkCum.FluidAccessMouthSealedNote>（嘴封时仅记意愿）</MilkCum.FluidAccessMouthSealedNote>
   <MilkCum.FluidAccessTagKey>持钥</MilkCum.FluidAccessTagKey>
-<MilkCum.NanoUrethraLock>尿道锁</MilkCum.NanoUrethraLock>
+  <MilkCum.NanoUrethraLock>尿道锁</MilkCum.NanoUrethraLock>
   <MilkCum.FluidKindMilk>乳汁</MilkCum.FluidKindMilk>
   <MilkCum.FluidKindCum>精液</MilkCum.FluidKindCum>
   <MilkCum.FluidKindGirlCum>妹汁</MilkCum.FluidKindGirlCum>
@@ -1198,5 +1198,12 @@
   <MilkCum.FluidAccessExtLinkPartner>对连对象：{0}</MilkCum.FluidAccessExtLinkPartner>
   <MilkCum.FluidAccessExtBedside>床边站状态：{0}（通电）</MilkCum.FluidAccessExtBedside>
   <MilkCum.FluidAccessExtBag>集液袋：{0}（{1}）</MilkCum.FluidAccessExtBag>
+  <MilkCum.FluidAccessImpactInfuse>泄精 / 灌注：已拦截</MilkCum.FluidAccessImpactInfuse>
+  <MilkCum.FluidAccessImpactToilet>如厕排出：已拦截</MilkCum.FluidAccessImpactToilet>
+  <MilkCum.FluidAccessImpactToiletHigh>如厕排出：已拦截（高挂中）</MilkCum.FluidAccessImpactToiletHigh>
+  <MilkCum.FluidAccessOpenIndependent>未开口（管路独立）</MilkCum.FluidAccessOpenIndependent>
+  <MilkCum.FluidAccessBuiltinCatheter>内置导尿管</MilkCum.FluidAccessBuiltinCatheter>
+  <MilkCum.FluidAccessBreastTempEngorged>涨奶 / 乳腺充盈中</MilkCum.FluidAccessBreastTempEngorged>
+  <MilkCum.FluidAccessTagMutualShort>互绑：{0}</MilkCum.FluidAccessTagMutualShort>
 </LanguageData>
 

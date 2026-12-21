@@ -49,9 +49,7 @@ public partial class Window_ProducerRestrictions
         Rect right = new(row.xMax - rightW - 4f, row.y + 4f, rightW, row.height - 8f);
         if (s.FullyAssimilated)
         {
-            GUI.color = new Color(0.75f, 0.45f, 0.95f);
-            Widgets.Label(right, "MilkCum.FluidAccessFullyLatexBadge".Translate());
-            GUI.color = Color.white;
+            DrawTinyPill(right, "MilkCum.FluidAccessFullyLatexBadge".Translate(), DetailPurple);
         }
         else if (s.AssimProgress > 0.001f)
         {
@@ -95,10 +93,23 @@ public partial class Window_ProducerRestrictions
 
             Text.Font = GameFont.Tiny;
             Widgets.Label(new Rect(r.x + 4f, r.y + 2f, r.width * 0.45f, 16f), c.title ?? "");
-            Text.Anchor = TextAnchor.UpperRight;
-            string badges = ((c.cap ?? "") + "  " + (c.badge ?? "")).Trim();
-            Widgets.Label(new Rect(r.x + r.width * 0.35f, r.y + 2f, r.width * 0.65f - 4f, 16f), badges);
-            Text.Anchor = TextAnchor.UpperLeft;
+            string capText = (c.cap ?? "").Trim();
+            string badgeText = (c.badge ?? "").Trim();
+            float bx = r.xMax - 4f;
+            if (!badgeText.NullOrEmpty())
+            {
+                float bw = Mathf.Min(r.width * 0.42f, Text.CalcSize(badgeText).x + 8f);
+                bx -= bw;
+                DrawTinyPill(new Rect(bx, r.y + 2f, bw, 15f), badgeText, DetailPurple);
+                bx -= 3f;
+            }
+            if (!capText.NullOrEmpty())
+            {
+                float cw = Mathf.Min(r.width * 0.42f, Text.CalcSize(capText).x + 8f);
+                bx -= cw;
+                Color capColor = (capText.Contains("锁") || capText.Contains("Lock")) ? DetailOrange : DetailGreen;
+                DrawTinyPill(new Rect(bx, r.y + 2f, cw, 15f), capText, capColor);
+            }
 
             Text.Font = GameFont.Small;
             Widgets.Label(new Rect(r.x + 4f, r.y + 20f, r.width - 8f, 34f), c.body ?? "-");
@@ -216,9 +227,12 @@ public partial class Window_ProducerRestrictions
         DrawDetailColumn(c2, "MilkCum.FluidAccessColLock".Translate(), DetailLockBlock(s), null, healthLabels: false, scrollSlot: 1);
         DrawDetailColumn(c3, "MilkCum.FluidAccessColDevice".Translate(), DetailDeviceBlock(s), null, healthLabels: false, scrollSlot: 2);
 
-        // 部位控制条（有锁/设备才显）：位于三栏下方
+        // 部位控制条（有锁/设备才显）：位于三栏下方，上方加细分隔线
         if (dynBarH > 0f)
-            DrawPartControlBar(panel, innerY + colH + 4f, pad, s);
+        {
+            Widgets.DrawBoxSolid(new Rect(panel.x + pad, innerY + colH + 2f, panel.width - pad * 2, 1f), new Color(0.32f, 0.36f, 0.44f, 0.65f));
+            DrawPartControlBar(panel, innerY + colH + 6f, pad, s);
+        }
         return y + panelH + 4f;
     }
 
@@ -1228,21 +1242,74 @@ public partial class Window_ProducerRestrictions
         return h + 4f;
     }
 
+    static void DrawTinyPill(Rect r, string text, Color accent)
+    {
+        Widgets.DrawBoxSolid(r, new Color(accent.r * 0.25f, accent.g * 0.25f, accent.b * 0.25f, 0.65f));
+        Color oldCol = GUI.color;
+        GUI.color = new Color(accent.r, accent.g, accent.b, 0.72f);
+        Widgets.DrawBox(r);
+        GUI.color = new Color(Mathf.Min(1f, accent.r + 0.12f), Mathf.Min(1f, accent.g + 0.12f), Mathf.Min(1f, accent.b + 0.12f), 1f);
+        TextAnchor oldA = Text.Anchor;
+        GameFont oldF = Text.Font;
+        Text.Font = GameFont.Tiny;
+        Text.Anchor = TextAnchor.MiddleCenter;
+        Widgets.Label(r, text ?? "");
+        Text.Anchor = oldA;
+        Text.Font = oldF;
+        GUI.color = oldCol;
+    }
+
+    static void DrawTopRoleTags(Rect area, FluidAccessSnapshot s)
+    {
+        if (s == null || area.width < 20f) return;
+        GameFont oldF = Text.Font;
+        Text.Font = GameFont.Tiny;
+        float x = area.x;
+        void Add(string text, Color c)
+        {
+            if (text.NullOrEmpty()) return;
+            float w = Text.CalcSize(text).x + 12f;
+            if (x + w > area.xMax) return;
+            DrawTinyPill(new Rect(x, area.y, w, 18f), text, c);
+            x += w + 5f;
+        }
+        if (!s.ProducerLabel.NullOrEmpty())
+            Add("MilkCum.FluidAccessProducer".Translate(s.ProducerLabel), DetailGold);
+        if (!s.MutualPartnerLabel.NullOrEmpty())
+            Add("MilkCum.FluidAccessTagMutualShort".Translate(s.MutualPartnerLabel), DetailPurple);
+        if (!s.KeyholderLabel.NullOrEmpty())
+            Add("MilkCum.FluidAccessKeyholder".Translate(s.KeyholderLabel), DetailOrange);
+        Text.Font = oldF;
+    }
+
     void DrawDetailColumn(Rect r, string title, string permanent, string temporary, bool healthLabels, int scrollSlot)
     {
-        Widgets.DrawBoxSolid(r, new Color(0.08f, 0.08f, 0.1f, 0.5f));
+        Color accent = scrollSlot switch
+        {
+            0 => DetailGreen,
+            1 => DetailGold,
+            _ => new Color(0.56f, 0.78f, 0.96f),
+        };
+        Widgets.DrawBoxSolid(r, new Color(0.06f, 0.07f, 0.09f, 0.72f));
+        Widgets.DrawBoxSolid(new Rect(r.x, r.y, r.width, 18f), new Color(accent.r * 0.22f, accent.g * 0.22f, accent.b * 0.22f, 0.72f));
+        Widgets.DrawBoxSolid(new Rect(r.x, r.y + 18f, r.width, 1f), new Color(accent.r, accent.g, accent.b, 0.35f));
+        Color borderOld = GUI.color;
+        GUI.color = new Color(0.28f, 0.31f, 0.38f, 0.7f);
+        Widgets.DrawBox(r);
+        GUI.color = borderOld;
+
         GameFont old = Text.Font;
         Text.Font = GameFont.Tiny;
-        GUI.color = DetailGold;
-        Widgets.Label(new Rect(r.x + 3f, r.y + 2f, r.width - 6f, 16f), title);
+        GUI.color = accent;
+        Widgets.Label(new Rect(r.x + 6f, r.y + 2f, r.width - 12f, 16f), title);
         GUI.color = Color.white;
 
         List<DetailRow> rows = BuildDetailRows(permanent, temporary, healthLabels);
         bool scroll = detailScrollNeeded;
         float contentH = MeasureDetailColumn(scroll ? r.width - 16f : r.width, permanent, temporary, healthLabels);
-        Rect view = new(r.x, r.y + 18f, r.width, r.height - 18f);
+        Rect view = new(r.x, r.y + 20f, r.width, r.height - 20f);
         scroll = scroll && contentH - 18f > view.height + 0.5f;
-        float innerW = r.width - 6f - (scroll ? 16f : 0f);
+        float innerW = r.width - 12f - (scroll ? 16f : 0f);
         if (scroll)
         {
             ref Vector2 pos = ref detailHealthScroll;
@@ -1251,8 +1318,8 @@ public partial class Window_ProducerRestrictions
             Widgets.BeginScrollView(view, ref pos, new Rect(0f, 0f, r.width - 16f, contentH - 18f));
         }
 
-        float x = scroll ? 3f : r.x + 3f;
-        float y = scroll ? 0f : r.y + 18f;
+        float x = scroll ? 6f : r.x + 6f;
+        float y = scroll ? 2f : r.y + 21f;
         foreach (DetailRow row in rows)
         {
             if (row.Header || row.Key == null)

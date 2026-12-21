@@ -150,7 +150,10 @@ public partial class Window_ProducerRestrictions : Window
 
         float y = inRect.y;
         Text.Font = GameFont.Medium;
-        Widgets.Label(new Rect(inRect.x, y, inRect.width, 32f), "MilkCum.ProducerRestrictionsTitle".Translate(producer.LabelShort));
+        string titleStr = "MilkCum.ProducerRestrictionsTitle".Translate(producer.LabelShort);
+        float titleW = Mathf.Min(inRect.width * 0.55f, Text.CalcSize(titleStr).x + 8f);
+        Widgets.Label(new Rect(inRect.x, y, titleW, 32f), titleStr);
+        DrawTopRoleTags(new Rect(inRect.x + titleW + 6f, y + 6f, inRect.width - titleW - 32f, 20f), s);
         Text.Font = GameFont.Small;
         y += 34f;
 

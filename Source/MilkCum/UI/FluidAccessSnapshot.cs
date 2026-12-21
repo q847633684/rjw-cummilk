@@ -33,6 +33,8 @@ public sealed class FluidAccessSnapshot
     public float AssimProgress; // 0..1
     public bool FullyAssimilated;
     public string MutualPartnerLabel;
+    public string ProducerLabel;
+    public string KeyholderLabel;
     public bool HasNano;
     public Comp_NanoBodysuit Nano;
 
@@ -181,9 +183,15 @@ public sealed class FluidAccessSnapshot
             if (producerApparel != null)
                 left.Add(producerApparel.LabelCap);
             if (lockProducer != null)
+            {
+                s.ProducerLabel = lockProducer.LabelShort;
                 left.Add("MilkCum.FluidAccessProducer".Translate(lockProducer.LabelShort));
+            }
             if (!keyName.NullOrEmpty())
+            {
+                s.KeyholderLabel = keyName;
                 left.Add("MilkCum.FluidAccessKeyholder".Translate(keyName));
+            }
             if (nano != null && nano.HoodLocked)
                 left.Add("MilkCum.FluidAccessHoodSeal".Translate());
             try
@@ -275,16 +283,18 @@ public sealed class FluidAccessSnapshot
                 ? "MilkCum.FluidAccessCapsuleOpen".Translate()
                 : "MilkCum.FluidAccessCapsuleUnlocked".Translate();
 
-        var foot = new List<string>(3);
-        if (locked) foot.Add("🔒 " + "MilkCum.FluidAccessLockedShort".Translate());
-        else foot.Add("MilkCum.FluidAccessUnlockedShort".Translate());
+        var foot = new List<string>(2);
         if (pumpOn) foot.Add("MilkCum.FluidAccessBreastPumpOn".Translate(pumpMode ?? ""));
+        else foot.Add(locked ? "🔒 " + "MilkCum.FluidAccessLockedShort".Translate() : "MilkCum.FluidAccessUnlockedShort".Translate());
         s.BreastFooter = string.Join(" · ", foot);
 
         s.BreastLockBlock = BuildLockBlock(pawn, nano, "breasts");
         s.BreastDeviceBlock = BuildDeviceBlock(pawn, nano, "breasts");
-        // 临时状态：有才由详情面板按行隐藏；此处拼入 tip 尾部若可
-        s.BreastHealthTemp = null;
+        // 临时状态：仅真实高充盈/涨奶时显示，不造假数值
+        string bTemp = null;
+        if (lactating && comp != null && comp.Fullness >= 0.85f)
+            bTemp = "MilkCum.FluidAccessBreastTempEngorged".Translate();
+        s.BreastHealthTemp = bTemp;
     }
 
     static void FillGenitals(Pawn pawn, Comp_NanoBodysuit nano, bool hasVagina, bool hasPenis, bool hasCum, FluidAccessSnapshot s)
@@ -429,6 +439,10 @@ public sealed class FluidAccessSnapshot
         else
             s.BladderDeviceBlock = "MilkCum.FluidAccessBladderDeviceCatheter".Translate(
                 valveOpen ? "MilkCum.CatheterValveOpenLabel".Translate() : "MilkCum.CatheterValveClosedLabel".Translate());
+        if (hasCatheter && hang == MilkCum.Milk.Fluids.BagHangPosition.HighInfuse)
+            s.BladderDeviceBlock += "\n" + "MilkCum.FluidAccessImpactToiletHigh".Translate();
+        else if (locked)
+            s.BladderDeviceBlock += "\n" + "MilkCum.FluidAccessImpactToilet".Translate();
         // 外接只读行 + 按 4 态只显示当前接入的那一项明细
         s.BladderDeviceBlock += BuildExternalRows(pawn);
 }
@@ -505,11 +519,15 @@ public sealed class FluidAccessSnapshot
         if (part == "bladder")
         {
             // 与膀胱卡同一判断：尿道锁或导尿管锁
-            func = "MilkCum.FluidAccessFuncBladder".Translate();
+            bool hasCath = MilkCum.Milk.Fluids.CatheterUtility.TryGetActiveCatheter(pawn, out _, out bool cathLocked, out _, out _);
+            func = hasCath
+                ? "MilkCum.FluidAccessBuiltinCatheter".Translate()
+                : "MilkCum.FluidAccessFuncBladder".Translate();
             opening = nano != null
-                ? (nano.OpenUrethra ? "MilkCum.FluidAccessOpenYes".Translate() : "MilkCum.FluidAccessOpenNo".Translate())
+                ? (nano.OpenUrethra
+                    ? "MilkCum.FluidAccessOpenYes".Translate()
+                    : (hasCath ? "MilkCum.FluidAccessOpenIndependent".Translate() : "MilkCum.FluidAccessOpenNo".Translate()))
                 : "-"; // 独立导尿管没有纳米衣开口，保持「-」
-            MilkCum.Milk.Fluids.CatheterUtility.TryGetActiveCatheter(pawn, out _, out bool cathLocked, out _, out _);
             bool bladderLocked = (nano != null && nano.UrethraLocked) || cathLocked;
             locked = bladderLocked ? "MilkCum.FluidAccessLockYes".Translate() : "MilkCum.FluidAccessLockNo".Translate();
         }
@@ -518,17 +536,23 @@ public sealed class FluidAccessSnapshot
             switch (part)
             {
                 case "breasts":
-                    func = "MilkCum.FluidAccessFuncBreasts".Translate();
+                    func = nano.BreastPumpMode != NanoPumpMode.Off
+                        ? "MilkCum.FluidAccessBuiltinBreastPump".Translate()
+                        : "MilkCum.FluidAccessFuncBreasts".Translate();
                     opening = nano.OpenBreasts ? "MilkCum.FluidAccessOpenYes".Translate() : "MilkCum.FluidAccessOpenNo".Translate();
                     locked = nano.BreastsLocked ? "MilkCum.FluidAccessLockYes".Translate() : "MilkCum.FluidAccessLockNo".Translate();
                     break;
                 case "genitals":
-                    func = "MilkCum.FluidAccessFuncGenitals".Translate();
+                    func = nano.GenitalPumpMode != NanoPumpMode.Off
+                        ? "MilkCum.FluidAccessBuiltinGenitalPump".Translate()
+                        : "MilkCum.FluidAccessFuncGenitals".Translate();
                     opening = nano.OpenGenitals ? "MilkCum.FluidAccessOpenYes".Translate() : "MilkCum.FluidAccessOpenNo".Translate();
                     locked = nano.GenitalsLocked ? "MilkCum.FluidAccessLockYes".Translate() : "MilkCum.FluidAccessLockNo".Translate();
                     break;
                 case "anus":
-                    func = "MilkCum.FluidAccessFuncAnus".Translate();
+                    func = nano.AddedPlug
+                        ? "MilkCum.FluidAccessBuiltinAnalPlug".Translate()
+                        : "MilkCum.FluidAccessFuncAnus".Translate();
                     opening = nano.OpenAnus ? "MilkCum.FluidAccessOpenYes".Translate() : "MilkCum.FluidAccessOpenNo".Translate();
                     locked = nano.AnusLocked ? "MilkCum.FluidAccessLockYes".Translate() : "MilkCum.FluidAccessLockNo".Translate();
                     break;
@@ -654,6 +678,13 @@ public sealed class FluidAccessSnapshot
             contactBlocked
                 ? "MilkCum.FluidAccessContactBlocked".Translate()
                 : "MilkCum.FluidAccessContactOpen".Translate()));
+        if (part == "genitals" && contactBlocked)
+            sb.Append("\n").Append("MilkCum.FluidAccessImpactInfuse".Translate());
+        if (part == "anus" && contactBlocked)
+        {
+            sb.Append("\n").Append("MilkCum.FluidAccessImpactInfuse".Translate());
+            sb.Append("\n").Append("MilkCum.FluidAccessImpactToilet".Translate());
+        }
         if (part == "breasts" || part == "genitals")
             sb.Append(BuildExternalRows(pawn));
         if (part == "breasts")

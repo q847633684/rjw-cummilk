@@ -1,0 +1,359 @@
+diff --git a/Languages/ChineseSimplified/Keyed/lang.xml b/Languages/ChineseSimplified/Keyed/lang.xml
+index cc64cadc..aa84d4d1 100644
+--- a/Languages/ChineseSimplified/Keyed/lang.xml
++++ b/Languages/ChineseSimplified/Keyed/lang.xml
+@@ -105,7 +105,7 @@
+     <MilkCum.RestrictUnifiedHintCum>精液制品：勾选谁可食用。默认不勾=仅自己。与奶制品共用同一名单字段。</MilkCum.RestrictUnifiedHintCum>
+     <MilkCum.RestrictUnifiedHintBoth>同时有乳房与射液生殖器：产奶列 + 奶/精共用一个吃名单。空=仅自己。</MilkCum.RestrictUnifiedHintBoth>
+     <MilkCum.RestrictColRelation>关系</MilkCum.RestrictColRelation>
+-    <MilkCum.RestrictColRelationTip>相对该产主的亲属关系。子女/配偶等首次默认勾进「吸奶」（不勾手/机/吃）。</MilkCum.RestrictColRelationTip>
++    <MilkCum.RestrictColRelationTip>相对该产主的亲属关系。婴儿/子女首次默认勾进「吸奶」（不勾手/机/吃）。</MilkCum.RestrictColRelationTip>
+     <MilkCum.RestrictRelNone>无</MilkCum.RestrictRelNone>
+     <MilkCum.RestrictColSuckle>吸奶</MilkCum.RestrictColSuckle>
+     <MilkCum.RestrictColHand>手挤</MilkCum.RestrictColHand>
+@@ -1078,7 +1078,7 @@
+   <MilkCum.FluidAccessHasVagina>阴道 / 妹汁</MilkCum.FluidAccessHasVagina>
+   <MilkCum.FluidAccessHasPenis>阴茎 / 精液</MilkCum.FluidAccessHasPenis>
+   <MilkCum.FluidAccessBladderDefault>正常 · 无灌注</MilkCum.FluidAccessBladderDefault>
+-  <MilkCum.FluidAccessBladderFooterDefault>阀门 / 袋位</MilkCum.FluidAccessBladderFooterDefault>
++  <MilkCum.FluidAccessBladderFooterDefault>无导尿管</MilkCum.FluidAccessBladderFooterDefault>
+   <MilkCum.FluidAccessBladderHealthDefault>膀胱空闲</MilkCum.FluidAccessBladderHealthDefault>
+   <MilkCum.FluidAccessBladderDeviceDefault>无导尿管 / 无菌袋</MilkCum.FluidAccessBladderDeviceDefault>
+   <MilkCum.FluidAccessBladderNoPerm>该部位无独立权限名单：导尿管两档阀门、换袋与高低挂均受锁具与持钥人控制。</MilkCum.FluidAccessBladderNoPerm>
+@@ -1198,5 +1198,12 @@
+   <MilkCum.FluidAccessExtLinkPartner>对连对象：{0}</MilkCum.FluidAccessExtLinkPartner>
+   <MilkCum.FluidAccessExtBedside>床边站状态：{0}（通电）</MilkCum.FluidAccessExtBedside>
+   <MilkCum.FluidAccessExtBag>集液袋：{0}（{1}）</MilkCum.FluidAccessExtBag>
++  <MilkCum.FluidAccessImpactInfuse>泄精 / 灌注：已拦截</MilkCum.FluidAccessImpactInfuse>
++  <MilkCum.FluidAccessImpactToilet>如厕排出：已拦截</MilkCum.FluidAccessImpactToilet>
++  <MilkCum.FluidAccessImpactToiletHigh>如厕排出：已拦截（高挂中）</MilkCum.FluidAccessImpactToiletHigh>
++  <MilkCum.FluidAccessOpenIndependent>未开口（管路独立）</MilkCum.FluidAccessOpenIndependent>
++  <MilkCum.FluidAccessBuiltinCatheter>内置导尿管</MilkCum.FluidAccessBuiltinCatheter>
++  <MilkCum.FluidAccessBreastTempEngorged>涨奶 / 乳腺充盈中</MilkCum.FluidAccessBreastTempEngorged>
++  <MilkCum.FluidAccessTagMutualShort>互绑：{0}</MilkCum.FluidAccessTagMutualShort>
+ </LanguageData>
+ 
+diff --git a/Languages/English/Keyed/lang.xml b/Languages/English/Keyed/lang.xml
+index 8dfe09a5..1473d88c 100644
+--- a/Languages/English/Keyed/lang.xml
++++ b/Languages/English/Keyed/lang.xml
+@@ -105,7 +105,7 @@
+     <MilkCum.RestrictUnifiedHintCum>Cum products: who may eat them. Default unchecked = self only. Same list field as milk products.</MilkCum.RestrictUnifiedHintCum>
+     <MilkCum.RestrictUnifiedHintBoth>Has breasts and orgasm-fluid genitals: milk columns plus one shared eat list for milk and cum products. Empty = self only.</MilkCum.RestrictUnifiedHintBoth>
+     <MilkCum.RestrictColRelation>Relation</MilkCum.RestrictColRelation>
+-    <MilkCum.RestrictColRelationTip>Kinship to this producer. Children/spouse are pre-checked on suckle the first time (not hand/machine/eat).</MilkCum.RestrictColRelationTip>
++    <MilkCum.RestrictColRelationTip>Kinship to this producer. Infants/children are pre-checked on suckle the first time (not hand/machine/eat).</MilkCum.RestrictColRelationTip>
+     <MilkCum.RestrictRelNone>None</MilkCum.RestrictRelNone>
+     <MilkCum.RestrictColSuckle>Suckle</MilkCum.RestrictColSuckle>
+     <MilkCum.RestrictColHand>Hand</MilkCum.RestrictColHand>
+@@ -1078,7 +1078,7 @@
+   <MilkCum.FluidAccessHasVagina>Vagina / girlcum</MilkCum.FluidAccessHasVagina>
+   <MilkCum.FluidAccessHasPenis>Penis / cum</MilkCum.FluidAccessHasPenis>
+   <MilkCum.FluidAccessBladderDefault>Normal · no infusion</MilkCum.FluidAccessBladderDefault>
+-  <MilkCum.FluidAccessBladderFooterDefault>Valve / bag hang</MilkCum.FluidAccessBladderFooterDefault>
++  <MilkCum.FluidAccessBladderFooterDefault>No catheter</MilkCum.FluidAccessBladderFooterDefault>
+   <MilkCum.FluidAccessBladderHealthDefault>Bladder idle</MilkCum.FluidAccessBladderHealthDefault>
+   <MilkCum.FluidAccessBladderDeviceDefault>No catheter / sterile bag</MilkCum.FluidAccessBladderDeviceDefault>
+   <MilkCum.FluidAccessBladderNoPerm>This part has no permission list: catheter valve, bag swap and hang position are controlled by locks and keyholders.</MilkCum.FluidAccessBladderNoPerm>
+@@ -1198,5 +1198,12 @@
+   <MilkCum.FluidAccessExtLinkPartner>Linked partner: {0}</MilkCum.FluidAccessExtLinkPartner>
+   <MilkCum.FluidAccessExtBedside>Bedside station: {0} (powered)</MilkCum.FluidAccessExtBedside>
+   <MilkCum.FluidAccessExtBag>Collection bag: {0} ({1})</MilkCum.FluidAccessExtBag>
++  <MilkCum.FluidAccessImpactInfuse>Ejaculation / infusion: blocked</MilkCum.FluidAccessImpactInfuse>
++  <MilkCum.FluidAccessImpactToilet>Toileting output: blocked</MilkCum.FluidAccessImpactToilet>
++  <MilkCum.FluidAccessImpactToiletHigh>Toileting output: blocked (high hang)</MilkCum.FluidAccessImpactToiletHigh>
++  <MilkCum.FluidAccessOpenIndependent>Closed (catheter independent)</MilkCum.FluidAccessOpenIndependent>
++  <MilkCum.FluidAccessBuiltinCatheter>Built-in catheter</MilkCum.FluidAccessBuiltinCatheter>
++  <MilkCum.FluidAccessBreastTempEngorged>Engorged / breast fullness high</MilkCum.FluidAccessBreastTempEngorged>
++  <MilkCum.FluidAccessTagMutualShort>Mutual: {0}</MilkCum.FluidAccessTagMutualShort>
+ </LanguageData>
+ 
+diff --git a/Source/MilkCum/UI/FluidAccessSnapshot.cs b/Source/MilkCum/UI/FluidAccessSnapshot.cs
+index 3ea3dce1..99afcbac 100644
+--- a/Source/MilkCum/UI/FluidAccessSnapshot.cs
++++ b/Source/MilkCum/UI/FluidAccessSnapshot.cs
+@@ -33,6 +33,8 @@ public sealed class FluidAccessSnapshot
+     public float AssimProgress; // 0..1
+     public bool FullyAssimilated;
+     public string MutualPartnerLabel;
++    public string ProducerLabel;
++    public string KeyholderLabel;
+     public bool HasNano;
+     public Comp_NanoBodysuit Nano;
+ 
+@@ -181,9 +183,15 @@ public sealed class FluidAccessSnapshot
+             if (producerApparel != null)
+                 left.Add(producerApparel.LabelCap);
+             if (lockProducer != null)
++            {
++                s.ProducerLabel = lockProducer.LabelShort;
+                 left.Add("MilkCum.FluidAccessProducer".Translate(lockProducer.LabelShort));
++            }
+             if (!keyName.NullOrEmpty())
++            {
++                s.KeyholderLabel = keyName;
+                 left.Add("MilkCum.FluidAccessKeyholder".Translate(keyName));
++            }
+             if (nano != null && nano.HoodLocked)
+                 left.Add("MilkCum.FluidAccessHoodSeal".Translate());
+             try
+@@ -275,16 +283,18 @@ public sealed class FluidAccessSnapshot
+                 ? "MilkCum.FluidAccessCapsuleOpen".Translate()
+                 : "MilkCum.FluidAccessCapsuleUnlocked".Translate();
+ 
+-        var foot = new List<string>(3);
+-        if (locked) foot.Add("🔒 " + "MilkCum.FluidAccessLockedShort".Translate());
+-        else foot.Add("MilkCum.FluidAccessUnlockedShort".Translate());
++        var foot = new List<string>(2);
+         if (pumpOn) foot.Add("MilkCum.FluidAccessBreastPumpOn".Translate(pumpMode ?? ""));
++        else foot.Add(locked ? "🔒 " + "MilkCum.FluidAccessLockedShort".Translate() : "MilkCum.FluidAccessUnlockedShort".Translate());
+         s.BreastFooter = string.Join(" · ", foot);
+ 
+         s.BreastLockBlock = BuildLockBlock(pawn, nano, "breasts");
+         s.BreastDeviceBlock = BuildDeviceBlock(pawn, nano, "breasts");
+-        // 临时状态：有才由详情面板按行隐藏；此处拼入 tip 尾部若可
+-        s.BreastHealthTemp = null;
++        // 临时状态：仅真实高充盈/涨奶时显示，不造假数值
++        string bTemp = null;
++        if (lactating && comp != null && comp.Fullness >= 0.85f)
++            bTemp = "MilkCum.FluidAccessBreastTempEngorged".Translate();
++        s.BreastHealthTemp = bTemp;
+     }
+ 
+     static void FillGenitals(Pawn pawn, Comp_NanoBodysuit nano, bool hasVagina, bool hasPenis, bool hasCum, FluidAccessSnapshot s)
+@@ -429,6 +439,10 @@ public sealed class FluidAccessSnapshot
+         else
+             s.BladderDeviceBlock = "MilkCum.FluidAccessBladderDeviceCatheter".Translate(
+                 valveOpen ? "MilkCum.CatheterValveOpenLabel".Translate() : "MilkCum.CatheterValveClosedLabel".Translate());
++        if (hasCatheter && hang == MilkCum.Milk.Fluids.BagHangPosition.HighInfuse)
++            s.BladderDeviceBlock += "\n" + "MilkCum.FluidAccessImpactToiletHigh".Translate();
++        else if (locked)
++            s.BladderDeviceBlock += "\n" + "MilkCum.FluidAccessImpactToilet".Translate();
+         // 外接只读行 + 按 4 态只显示当前接入的那一项明细
+         s.BladderDeviceBlock += BuildExternalRows(pawn);
+ }
+@@ -505,11 +519,15 @@ public sealed class FluidAccessSnapshot
+         if (part == "bladder")
+         {
+             // 与膀胱卡同一判断：尿道锁或导尿管锁
+-            func = "MilkCum.FluidAccessFuncBladder".Translate();
++            bool hasCath = MilkCum.Milk.Fluids.CatheterUtility.TryGetActiveCatheter(pawn, out _, out bool cathLocked, out _, out _);
++            func = hasCath
++                ? "MilkCum.FluidAccessBuiltinCatheter".Translate()
++                : "MilkCum.FluidAccessFuncBladder".Translate();
+             opening = nano != null
+-                ? (nano.OpenUrethra ? "MilkCum.FluidAccessOpenYes".Translate() : "MilkCum.FluidAccessOpenNo".Translate())
++                ? (nano.OpenUrethra
++                    ? "MilkCum.FluidAccessOpenYes".Translate()
++                    : (hasCath ? "MilkCum.FluidAccessOpenIndependent".Translate() : "MilkCum.FluidAccessOpenNo".Translate()))
+                 : "-"; // 独立导尿管没有纳米衣开口，保持「-」
+-            MilkCum.Milk.Fluids.CatheterUtility.TryGetActiveCatheter(pawn, out _, out bool cathLocked, out _, out _);
+             bool bladderLocked = (nano != null && nano.UrethraLocked) || cathLocked;
+             locked = bladderLocked ? "MilkCum.FluidAccessLockYes".Translate() : "MilkCum.FluidAccessLockNo".Translate();
+         }
+@@ -518,17 +536,23 @@ public sealed class FluidAccessSnapshot
+             switch (part)
+             {
+                 case "breasts":
+-                    func = "MilkCum.FluidAccessFuncBreasts".Translate();
++                    func = nano.BreastPumpMode != NanoPumpMode.Off
++                        ? "MilkCum.FluidAccessBuiltinBreastPump".Translate()
++                        : "MilkCum.FluidAccessFuncBreasts".Translate();
+                     opening = nano.OpenBreasts ? "MilkCum.FluidAccessOpenYes".Translate() : "MilkCum.FluidAccessOpenNo".Translate();
+                     locked = nano.BreastsLocked ? "MilkCum.FluidAccessLockYes".Translate() : "MilkCum.FluidAccessLockNo".Translate();
+                     break;
+                 case "genitals":
+-                    func = "MilkCum.FluidAccessFuncGenitals".Translate();
++                    func = nano.GenitalPumpMode != NanoPumpMode.Off
++                        ? "MilkCum.FluidAccessBuiltinGenitalPump".Translate()
++                        : "MilkCum.FluidAccessFuncGenitals".Translate();
+                     opening = nano.OpenGenitals ? "MilkCum.FluidAccessOpenYes".Translate() : "MilkCum.FluidAccessOpenNo".Translate();
+                     locked = nano.GenitalsLocked ? "MilkCum.FluidAccessLockYes".Translate() : "MilkCum.FluidAccessLockNo".Translate();
+                     break;
+                 case "anus":
+-                    func = "MilkCum.FluidAccessFuncAnus".Translate();
++                    func = nano.AddedPlug
++                        ? "MilkCum.FluidAccessBuiltinAnalPlug".Translate()
++                        : "MilkCum.FluidAccessFuncAnus".Translate();
+                     opening = nano.OpenAnus ? "MilkCum.FluidAccessOpenYes".Translate() : "MilkCum.FluidAccessOpenNo".Translate();
+                     locked = nano.AnusLocked ? "MilkCum.FluidAccessLockYes".Translate() : "MilkCum.FluidAccessLockNo".Translate();
+                     break;
+@@ -654,6 +678,13 @@ public sealed class FluidAccessSnapshot
+             contactBlocked
+                 ? "MilkCum.FluidAccessContactBlocked".Translate()
+                 : "MilkCum.FluidAccessContactOpen".Translate()));
++        if (part == "genitals" && contactBlocked)
++            sb.Append("\n").Append("MilkCum.FluidAccessImpactInfuse".Translate());
++        if (part == "anus" && contactBlocked)
++        {
++            sb.Append("\n").Append("MilkCum.FluidAccessImpactInfuse".Translate());
++            sb.Append("\n").Append("MilkCum.FluidAccessImpactToilet".Translate());
++        }
+         if (part == "breasts" || part == "genitals")
+             sb.Append(BuildExternalRows(pawn));
+         if (part == "breasts")
+diff --git a/Source/MilkCum/UI/Window_ProducerRestrictions.Cards.cs b/Source/MilkCum/UI/Window_ProducerRestrictions.Cards.cs
+index d8b0e480..fb374d50 100644
+--- a/Source/MilkCum/UI/Window_ProducerRestrictions.Cards.cs
++++ b/Source/MilkCum/UI/Window_ProducerRestrictions.Cards.cs
+@@ -49,9 +49,7 @@ public partial class Window_ProducerRestrictions
+         Rect right = new(row.xMax - rightW - 4f, row.y + 4f, rightW, row.height - 8f);
+         if (s.FullyAssimilated)
+         {
+-            GUI.color = new Color(0.75f, 0.45f, 0.95f);
+-            Widgets.Label(right, "MilkCum.FluidAccessFullyLatexBadge".Translate());
+-            GUI.color = Color.white;
++            DrawTinyPill(right, "MilkCum.FluidAccessFullyLatexBadge".Translate(), DetailPurple);
+         }
+         else if (s.AssimProgress > 0.001f)
+         {
+@@ -95,10 +93,23 @@ public partial class Window_ProducerRestrictions
+ 
+             Text.Font = GameFont.Tiny;
+             Widgets.Label(new Rect(r.x + 4f, r.y + 2f, r.width * 0.45f, 16f), c.title ?? "");
+-            Text.Anchor = TextAnchor.UpperRight;
+-            string badges = ((c.cap ?? "") + "  " + (c.badge ?? "")).Trim();
+-            Widgets.Label(new Rect(r.x + r.width * 0.35f, r.y + 2f, r.width * 0.65f - 4f, 16f), badges);
+-            Text.Anchor = TextAnchor.UpperLeft;
++            string capText = (c.cap ?? "").Trim();
++            string badgeText = (c.badge ?? "").Trim();
++            float bx = r.xMax - 4f;
++            if (!badgeText.NullOrEmpty())
++            {
++                float bw = Mathf.Min(r.width * 0.42f, Text.CalcSize(badgeText).x + 8f);
++                bx -= bw;
++                DrawTinyPill(new Rect(bx, r.y + 2f, bw, 15f), badgeText, DetailPurple);
++                bx -= 3f;
++            }
++            if (!capText.NullOrEmpty())
++            {
++                float cw = Mathf.Min(r.width * 0.42f, Text.CalcSize(capText).x + 8f);
++                bx -= cw;
++                Color capColor = (capText.Contains("锁") || capText.Contains("Lock")) ? DetailOrange : DetailGreen;
++                DrawTinyPill(new Rect(bx, r.y + 2f, cw, 15f), capText, capColor);
++            }
+ 
+             Text.Font = GameFont.Small;
+             Widgets.Label(new Rect(r.x + 4f, r.y + 20f, r.width - 8f, 34f), c.body ?? "-");
+@@ -216,9 +227,12 @@ public partial class Window_ProducerRestrictions
+         DrawDetailColumn(c2, "MilkCum.FluidAccessColLock".Translate(), DetailLockBlock(s), null, healthLabels: false, scrollSlot: 1);
+         DrawDetailColumn(c3, "MilkCum.FluidAccessColDevice".Translate(), DetailDeviceBlock(s), null, healthLabels: false, scrollSlot: 2);
+ 
+-        // 部位控制条（有锁/设备才显）：位于三栏下方
++        // 部位控制条（有锁/设备才显）：位于三栏下方，上方加细分隔线
+         if (dynBarH > 0f)
+-            DrawPartControlBar(panel, innerY + colH + 4f, pad, s);
++        {
++            Widgets.DrawBoxSolid(new Rect(panel.x + pad, innerY + colH + 2f, panel.width - pad * 2, 1f), new Color(0.32f, 0.36f, 0.44f, 0.65f));
++            DrawPartControlBar(panel, innerY + colH + 6f, pad, s);
++        }
+         return y + panelH + 4f;
+     }
+ 
+@@ -1228,21 +1242,74 @@ public partial class Window_ProducerRestrictions
+         return h + 4f;
+     }
+ 
++    static void DrawTinyPill(Rect r, string text, Color accent)
++    {
++        Widgets.DrawBoxSolid(r, new Color(accent.r * 0.25f, accent.g * 0.25f, accent.b * 0.25f, 0.65f));
++        Color oldCol = GUI.color;
++        GUI.color = new Color(accent.r, accent.g, accent.b, 0.72f);
++        Widgets.DrawBox(r);
++        GUI.color = new Color(Mathf.Min(1f, accent.r + 0.12f), Mathf.Min(1f, accent.g + 0.12f), Mathf.Min(1f, accent.b + 0.12f), 1f);
++        TextAnchor oldA = Text.Anchor;
++        GameFont oldF = Text.Font;
++        Text.Font = GameFont.Tiny;
++        Text.Anchor = TextAnchor.MiddleCenter;
++        Widgets.Label(r, text ?? "");
++        Text.Anchor = oldA;
++        Text.Font = oldF;
++        GUI.color = oldCol;
++    }
++
++    static void DrawTopRoleTags(Rect area, FluidAccessSnapshot s)
++    {
++        if (s == null || area.width < 20f) return;
++        GameFont oldF = Text.Font;
++        Text.Font = GameFont.Tiny;
++        float x = area.x;
++        void Add(string text, Color c)
++        {
++            if (text.NullOrEmpty()) return;
++            float w = Text.CalcSize(text).x + 12f;
++            if (x + w > area.xMax) return;
++            DrawTinyPill(new Rect(x, area.y, w, 18f), text, c);
++            x += w + 5f;
++        }
++        if (!s.ProducerLabel.NullOrEmpty())
++            Add("MilkCum.FluidAccessProducer".Translate(s.ProducerLabel), DetailGold);
++        if (!s.MutualPartnerLabel.NullOrEmpty())
++            Add("MilkCum.FluidAccessTagMutualShort".Translate(s.MutualPartnerLabel), DetailPurple);
++        if (!s.KeyholderLabel.NullOrEmpty())
++            Add("MilkCum.FluidAccessKeyholder".Translate(s.KeyholderLabel), DetailOrange);
++        Text.Font = oldF;
++    }
++
+     void DrawDetailColumn(Rect r, string title, string permanent, string temporary, bool healthLabels, int scrollSlot)
+     {
+-        Widgets.DrawBoxSolid(r, new Color(0.08f, 0.08f, 0.1f, 0.5f));
++        Color accent = scrollSlot switch
++        {
++            0 => DetailGreen,
++            1 => DetailGold,
++            _ => new Color(0.56f, 0.78f, 0.96f),
++        };
++        Widgets.DrawBoxSolid(r, new Color(0.06f, 0.07f, 0.09f, 0.72f));
++        Widgets.DrawBoxSolid(new Rect(r.x, r.y, r.width, 18f), new Color(accent.r * 0.22f, accent.g * 0.22f, accent.b * 0.22f, 0.72f));
++        Widgets.DrawBoxSolid(new Rect(r.x, r.y + 18f, r.width, 1f), new Color(accent.r, accent.g, accent.b, 0.35f));
++        Color borderOld = GUI.color;
++        GUI.color = new Color(0.28f, 0.31f, 0.38f, 0.7f);
++        Widgets.DrawBox(r);
++        GUI.color = borderOld;
++
+         GameFont old = Text.Font;
+         Text.Font = GameFont.Tiny;
+-        GUI.color = DetailGold;
+-        Widgets.Label(new Rect(r.x + 3f, r.y + 2f, r.width - 6f, 16f), title);
++        GUI.color = accent;
++        Widgets.Label(new Rect(r.x + 6f, r.y + 2f, r.width - 12f, 16f), title);
+         GUI.color = Color.white;
+ 
+         List<DetailRow> rows = BuildDetailRows(permanent, temporary, healthLabels);
+         bool scroll = detailScrollNeeded;
+         float contentH = MeasureDetailColumn(scroll ? r.width - 16f : r.width, permanent, temporary, healthLabels);
+-        Rect view = new(r.x, r.y + 18f, r.width, r.height - 18f);
++        Rect view = new(r.x, r.y + 20f, r.width, r.height - 20f);
+         scroll = scroll && contentH - 18f > view.height + 0.5f;
+-        float innerW = r.width - 6f - (scroll ? 16f : 0f);
++        float innerW = r.width - 12f - (scroll ? 16f : 0f);
+         if (scroll)
+         {
+             ref Vector2 pos = ref detailHealthScroll;
+@@ -1251,8 +1318,8 @@ public partial class Window_ProducerRestrictions
+             Widgets.BeginScrollView(view, ref pos, new Rect(0f, 0f, r.width - 16f, contentH - 18f));
+         }
+ 
+-        float x = scroll ? 3f : r.x + 3f;
+-        float y = scroll ? 0f : r.y + 18f;
++        float x = scroll ? 6f : r.x + 6f;
++        float y = scroll ? 2f : r.y + 21f;
+         foreach (DetailRow row in rows)
+         {
+             if (row.Header || row.Key == null)
+diff --git a/Source/MilkCum/UI/Window_ProducerRestrictions.cs b/Source/MilkCum/UI/Window_ProducerRestrictions.cs
+index f06f34ff..7fed71fb 100644
+--- a/Source/MilkCum/UI/Window_ProducerRestrictions.cs
++++ b/Source/MilkCum/UI/Window_ProducerRestrictions.cs
+@@ -150,7 +150,10 @@ public partial class Window_ProducerRestrictions : Window
+ 
+         float y = inRect.y;
+         Text.Font = GameFont.Medium;
+-        Widgets.Label(new Rect(inRect.x, y, inRect.width, 32f), "MilkCum.ProducerRestrictionsTitle".Translate(producer.LabelShort));
++        string titleStr = "MilkCum.ProducerRestrictionsTitle".Translate(producer.LabelShort);
++        float titleW = Mathf.Min(inRect.width * 0.55f, Text.CalcSize(titleStr).x + 8f);
++        Widgets.Label(new Rect(inRect.x, y, titleW, 32f), titleStr);
++        DrawTopRoleTags(new Rect(inRect.x + titleW + 6f, y + 6f, inRect.width - titleW - 32f, 20f), s);
+         Text.Font = GameFont.Small;
+         y += 34f;
+ 

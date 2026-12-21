@@ -105,7 +105,7 @@
     <MilkCum.RestrictUnifiedHintCum>Cum products: who may eat them. Default unchecked = self only. Same list field as milk products.</MilkCum.RestrictUnifiedHintCum>
     <MilkCum.RestrictUnifiedHintBoth>Has breasts and orgasm-fluid genitals: milk columns plus one shared eat list for milk and cum products. Empty = self only.</MilkCum.RestrictUnifiedHintBoth>
     <MilkCum.RestrictColRelation>Relation</MilkCum.RestrictColRelation>
-    <MilkCum.RestrictColRelationTip>Kinship to this producer. Children/spouse are pre-checked on suckle the first time (not hand/machine/eat).</MilkCum.RestrictColRelationTip>
+    <MilkCum.RestrictColRelationTip>Kinship to this producer. Infants/children are pre-checked on suckle the first time (not hand/machine/eat).</MilkCum.RestrictColRelationTip>
     <MilkCum.RestrictRelNone>None</MilkCum.RestrictRelNone>
     <MilkCum.RestrictColSuckle>Suckle</MilkCum.RestrictColSuckle>
     <MilkCum.RestrictColHand>Hand</MilkCum.RestrictColHand>
@@ -1078,7 +1078,7 @@
   <MilkCum.FluidAccessHasVagina>Vagina / girlcum</MilkCum.FluidAccessHasVagina>
   <MilkCum.FluidAccessHasPenis>Penis / cum</MilkCum.FluidAccessHasPenis>
   <MilkCum.FluidAccessBladderDefault>Normal · no infusion</MilkCum.FluidAccessBladderDefault>
-  <MilkCum.FluidAccessBladderFooterDefault>Valve / bag hang</MilkCum.FluidAccessBladderFooterDefault>
+  <MilkCum.FluidAccessBladderFooterDefault>No catheter</MilkCum.FluidAccessBladderFooterDefault>
   <MilkCum.FluidAccessBladderHealthDefault>Bladder idle</MilkCum.FluidAccessBladderHealthDefault>
   <MilkCum.FluidAccessBladderDeviceDefault>No catheter / sterile bag</MilkCum.FluidAccessBladderDeviceDefault>
   <MilkCum.FluidAccessBladderNoPerm>This part has no permission list: catheter valve, bag swap and hang position are controlled by locks and keyholders.</MilkCum.FluidAccessBladderNoPerm>
@@ -1198,5 +1198,12 @@
   <MilkCum.FluidAccessExtLinkPartner>Linked partner: {0}</MilkCum.FluidAccessExtLinkPartner>
   <MilkCum.FluidAccessExtBedside>Bedside station: {0} (powered)</MilkCum.FluidAccessExtBedside>
   <MilkCum.FluidAccessExtBag>Collection bag: {0} ({1})</MilkCum.FluidAccessExtBag>
+  <MilkCum.FluidAccessImpactInfuse>Ejaculation / infusion: blocked</MilkCum.FluidAccessImpactInfuse>
+  <MilkCum.FluidAccessImpactToilet>Toileting output: blocked</MilkCum.FluidAccessImpactToilet>
+  <MilkCum.FluidAccessImpactToiletHigh>Toileting output: blocked (high hang)</MilkCum.FluidAccessImpactToiletHigh>
+  <MilkCum.FluidAccessOpenIndependent>Closed (catheter independent)</MilkCum.FluidAccessOpenIndependent>
+  <MilkCum.FluidAccessBuiltinCatheter>Built-in catheter</MilkCum.FluidAccessBuiltinCatheter>
+  <MilkCum.FluidAccessBreastTempEngorged>Engorged / breast fullness high</MilkCum.FluidAccessBreastTempEngorged>
+  <MilkCum.FluidAccessTagMutualShort>Mutual: {0}</MilkCum.FluidAccessTagMutualShort>
 </LanguageData>
 
