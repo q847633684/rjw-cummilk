@@ -3,6 +3,7 @@ using MilkCum.Milk.Comps;
 using MilkCum.Milk.Fluids;
 using MilkCum.RJW;
 using RimWorld;
+using rjw;
 using Verse;
 using Verse.AI;
 
@@ -54,6 +55,8 @@ public sealed class AccessGateSession
     public bool RemovedPlug;
     public bool ResumeBreastPump;
     public bool ResumeGenitalPump;
+    public Apparel TempUnlockedCatheter;
+    public Apparel TempUnlockedStandalonePlug;
 }
 
 public static class AccessGate
@@ -102,7 +105,8 @@ public static class AccessGate
     }
 
     /// <summary>
-    /// 第1关白名单有效性：囚犯/奴隶目标绕开；有相关锁时仅持钥人通过（其他人关闭，不删名单）；无锁时看名单事实。
+    /// 第1关白名单有效性：囚犯/奴隶目标绕开；该部位持钥人通过；否则看名单事实。
+    /// 名单里已勾选的非持钥人不在此拦截，缺钥匙交给第 3 关物理清障。
     /// </summary>
     public static bool WhitelistOpenFor(Pawn actor, Pawn target, bool listed)
         => WhitelistOpenFor(actor, target, listed, AccessGatePart.None);
@@ -125,37 +129,97 @@ public static class AccessGate
     {
         if (actor == null || target == null) return false;
         if (BypassesWhitelist(target)) return true;
-        if (HasPartWhitelistLock(target, part))
-            return IsKeyholderFor(actor, target);
+        if (IsKeyholderForPart(actor, target, part))
+            return true;
         return listed;
     }
 
+    /// <summary>装备是否真的处于上锁状态。带动态锁组件的以组件为准；否则看 RJW has_lock。未上锁装备不能算持钥。</summary>
+    public static bool IsGearLocked(Apparel gear)
+    {
+        if (gear == null) return false;
+        Comp_LockableApparel lc = gear.TryGetComp<Comp_LockableApparel>();
+        if (lc != null) return lc.IsLocked;
+        try { return RjwBondageHelper.Active && gear.has_lock(); }
+        catch { return false; }
+    }
+
+    /// <summary>已上锁且 actor 持有匹配钥匙。</summary>
+    public static bool HoldsLockedGearKey(Pawn actor, Apparel gear)
+        => actor != null && IsGearLocked(gear) && RjwBondageHelper.HasMatchingHolokey(actor, gear);
+
+    /// <summary>旧接口：穿纳米活体衣时查活体衣那把钥匙；否则任一已上锁装备匹配即算。按部位判断请用 IsKeyholderForPart。</summary>
     public static bool IsKeyholderFor(Pawn actor, Pawn target)
     {
         if (actor == null || target == null) return false;
         if (LatexAssimilationSystem.CanProducerRemoteControl(actor, target)) return true;
         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(target);
-        if (nano?.Suit != null && RjwBondageHelper.HasMatchingHolokey(actor, nano.Suit))
-            return true;
-        Apparel breastPump = Comp_PortableBreastPump.GetWornBreastPump(target);
-        if (breastPump != null && RjwBondageHelper.HasMatchingHolokey(actor, breastPump))
-            return true;
-        Apparel genitalPump = Comp_PortableGenitalPumpBase.GetWornGenitalPump(target, lockedOnly: false);
-        if (genitalPump != null && RjwBondageHelper.HasMatchingHolokey(actor, genitalPump))
-            return true;
-        var cathComp = CatheterUtility.GetWornCatheterComp(target);
-        Apparel cathAp = cathComp?.parent as Apparel;
-        if (cathAp != null && RjwBondageHelper.HasMatchingHolokey(actor, cathAp))
-            return true;
+        if (nano?.Suit != null)
+            return HoldsLockedGearKey(actor, nano.Suit);
         if (target.apparel?.WornApparel == null) return false;
         for (int i = 0; i < target.apparel.WornApparel.Count; i++)
         {
-            Apparel a = target.apparel.WornApparel[i];
-            if (a == null) continue;
-            if (Comp_LockableApparel.IsLockedApparel(a) && RjwBondageHelper.HasMatchingHolokey(actor, a))
+            if (HoldsLockedGearKey(actor, target.apparel.WornApparel[i]))
                 return true;
         }
         return false;
+    }
+
+    /// <summary>
+    /// 按部位的持钥人：穿纳米活体衣时统一查活体衣那一把已上锁的钥匙；
+    /// 穿多件独立锁具时只查属于该部位的已上锁装备，避免不同人锁的独立装备互相串权。
+    /// 未指定部位时：活体衣查整衣钥匙；独立锁具需持有身上每一件已上锁装备的钥匙。
+    /// </summary>
+    public static bool IsKeyholderForPart(Pawn actor, Pawn target, AccessGatePart part)
+    {
+        if (actor == null || target == null) return false;
+        if (LatexAssimilationSystem.CanProducerRemoteControl(actor, target)) return true;
+        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(target);
+        if (nano?.Suit != null)
+            return HoldsLockedGearKey(actor, nano.Suit);
+        if (target.apparel?.WornApparel == null) return false;
+        var worn = target.apparel.WornApparel;
+        if (part == AccessGatePart.None)
+        {
+            bool any = false;
+            for (int i = 0; i < worn.Count; i++)
+            {
+                Apparel a = worn[i];
+                if (!IsGearLocked(a)) continue;
+                any = true;
+                if (!RjwBondageHelper.HasMatchingHolokey(actor, a)) return false;
+            }
+            return any;
+        }
+        for (int i = 0; i < worn.Count; i++)
+        {
+            Apparel a = worn[i];
+            if (!GearBelongsToPart(a, part)) continue;
+            if (HoldsLockedGearKey(actor, a)) return true;
+        }
+        return false;
+    }
+
+    /// <summary>独立装备属于哪个部位。</summary>
+    public static bool GearBelongsToPart(Apparel a, AccessGatePart part)
+    {
+        if (a?.def == null) return false;
+        switch (part)
+        {
+            case AccessGatePart.Breasts:
+                return a.TryGetComp<Comp_PortableBreastPump>() != null || RjwBondageHelper.ApparelBlocksBreasts(a);
+            case AccessGatePart.Genitals:
+                return a.TryGetComp<Comp_PortableGenitalPumpBase>() != null || RjwBondageHelper.ApparelBlocksGenitals(a);
+            case AccessGatePart.Anus:
+                return a.def is rjwex.anal_plug_def
+                    || a.TryGetComp<Comp_LockableApparel>() is { } la && la.LockProps.blocksAnusWhenLocked;
+            case AccessGatePart.Urethra:
+                return a.TryGetComp<Comp_Catheter>() != null;
+            case AccessGatePart.Head:
+                return a.TryGetComp<Comp_LockableApparel>() is { } lh && lh.LockProps.blocksOralWhenLocked;
+            default:
+                return false;
+        }
     }
 
     /// <summary>三关总判定。failKey 为拒绝原因键（可不显示分层）。</summary>
@@ -203,24 +267,7 @@ public static class AccessGate
                 return true;
 
             case AccessGateAction.ForcedDress:
-                // 强制穿戴：囚犯/奴隶绕开；否则目标相关白名单须全部允许（手挤+机挤，且吃制品名单若启用也要允许）
-                if (BypassesWhitelist(target)) return true;
-                if (milk == null) return true;
-                bool dressHand = milk.allowedHandMilkers?.Contains(actor) == true;
-                bool dressMach = milk.allowedMachineMilkers?.Contains(actor) == true;
-                if (!(dressHand && dressMach))
-                {
-                    failKey = "MilkCum.FailNotOnMilkList";
-                    return false;
-                }
-                // 吃制品名单：若名单已启用（非空）则也必须允许
-                if (milk.allowedConsumers != null && milk.allowedConsumers.Count > 0
-                    && !milk.allowedConsumers.Contains(actor))
-                {
-                    failKey = "MilkCum.FailNotOnMilkList";
-                    return false;
-                }
-                return true;
+                return PassesForcedDressLists(actor, target, genitalsInvolved: false, out failKey);
 
             case AccessGateAction.Suckle:
                 if (actor == target) return true;
@@ -308,6 +355,8 @@ public static class AccessGate
     public static bool PassesCapability(AccessGateAction action, Pawn actor, Pawn target, out string failKey)
     {
         failKey = null;
+        // 产主远程操控：豁免绑手检查
+        if (LatexAssimilationSystem.CanProducerRemoteControl(actor, target)) return true;
         // 吸奶不用手；同化远程也不跳过绑手检查（仅对手动类动作）
         // MilkOther 可能是机挤：绑手只拦手挤；机挤不要求手
         bool needsHands = action == AccessGateAction.HandMilk
@@ -476,7 +525,7 @@ public static class AccessGate
         if (part == AccessGatePart.None || part == AccessGatePart.Head)
         {
             Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(target);
-            if (nano != null && nano.IsHololocked && !IsKeyholderFor(actor, target)
+            if (nano != null && nano.IsHololocked && !IsKeyholderForPart(actor, target, AccessGatePart.None)
                 && !LatexAssimilationSystem.CanProducerRemoteControl(actor, target))
             {
                 failKey = "MilkCum.NanoSuitBodyLocked";
@@ -504,62 +553,96 @@ public static class AccessGate
         return PartAccessUtility.Get(target, body).Locked;
     }
 
-    /// <summary>部位钥：匹配 Holokey / 远程产主，不只整衣钥。</summary>
+    /// <summary>部位钥：只认该部位已上锁装备 / 已上锁活体衣的匹配 Holokey，或远程产主。</summary>
     public static bool CanUnlockPart(Pawn actor, Pawn target, AccessGatePart part)
     {
         if (actor == null || target == null) return false;
         if (actor == target) return !PartIsLocked(target, part);
-        if (LatexAssimilationSystem.CanProducerRemoteControl(actor, target)) return true;
-        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(target);
-        if (nano?.Suit != null && RjwBondageHelper.HasMatchingHolokey(actor, nano.Suit))
-            return true;
-        switch (part)
+        return IsKeyholderForPart(actor, target, part == AccessGatePart.Head ? AccessGatePart.Head : part);
+    }
+
+    /// <summary>
+    /// 强制穿戴意愿：囚犯/奴隶绕开白名单；否则目标相关名单须全部允许（吸奶、手挤、机挤；
+    /// 涉及下体时再加吃精名单）。
+    /// </summary>
+    public static bool PassesForcedDressLists(Pawn actor, Pawn target, bool genitalsInvolved, out string failKey)
+    {
+        failKey = null;
+        if (actor == null || target == null) return false;
+        if (BypassesWhitelist(target)) return true;
+        var milk = target.CompMilkCumMilkable();
+        if (milk == null) return true;
+        bool ok = MilkPermissionExtensions.IsAllowedSuckler(target, actor)
+            && milk.allowedHandMilkers?.Contains(actor) == true
+            && milk.allowedMachineMilkers?.Contains(actor) == true;
+        if (ok && genitalsInvolved)
+            ok = milk.allowedCumConsumers?.Contains(actor) == true;
+        if (!ok)
         {
-            case AccessGatePart.Breasts:
-            {
-                Apparel pump = Comp_PortableBreastPump.GetWornBreastPump(target);
-                if (pump != null && RjwBondageHelper.HasMatchingHolokey(actor, pump)) return true;
-                break;
-            }
-            case AccessGatePart.Genitals:
-            {
-                Apparel pump = Comp_PortableGenitalPumpBase.GetWornGenitalPump(target, lockedOnly: false);
-                if (pump != null && RjwBondageHelper.HasMatchingHolokey(actor, pump)) return true;
-                break;
-            }
-            case AccessGatePart.Urethra:
-            {
-                var cathComp = CatheterUtility.GetWornCatheterComp(target);
-                Apparel cathAp = cathComp?.parent as Apparel;
-                if (cathAp != null && RjwBondageHelper.HasMatchingHolokey(actor, cathAp))
-                    return true;
-                break;
-            }
+            failKey = "MilkCum.FailNotOnMilkList";
+            return false;
         }
-        return false;
+        return true;
+    }
+
+    /// <summary>带产主且已上全息锁的衣服：产主本人，或 CompShowProducer 记录的产主。</summary>
+    public static bool IsProducerHololockedApparel(Apparel apparel, out Pawn producer)
+    {
+        producer = null;
+        if (apparel == null || !Comp_LockableApparel.IsLockedApparel(apparel)) return false;
+        producer = apparel.TryGetComp<Comp_LockableApparel>()?.LockProducer
+            ?? apparel.TryGetComp<CompShowProducer>()?.producer;
+        return producer != null;
+    }
+
+    /// <summary>目标倒地、昏迷或正在接受手术。</summary>
+    public static bool IsDownedOrSurgery(Pawn target)
+    {
+        if (target == null) return false;
+        if (target.Downed) return true;
+        if (target.health?.capacities != null && !target.health.capacities.CapableOf(PawnCapacityDefOf.Consciousness)) return true;
+        if (target.jobs?.curDriver is JobDriver_DoBill) return true;
+        return target.health?.hediffSet?.HasHediff(HediffDefOf.Anesthetic) == true;
     }
 
     /// <summary>
     /// 由外到内清障：停泵 → 拆设备/塞 → 开口。持钥可自动开锁开口。
-    /// 不做失败回滚分层提示；失败仅返回 false。
+    /// 任一步失败都会先 Restore 回滚本次已做的停泵/临时解锁/开口，并给出具体 failKey。
     /// </summary>
     public static bool TryPrepare(AccessGateAction action, Pawn actor, Pawn target, AccessGatePart part, AccessGateSession session)
+        => TryPrepare(action, actor, target, part, session, out _);
+
+    public static bool TryPrepare(AccessGateAction action, Pawn actor, Pawn target, AccessGatePart part, AccessGateSession session, out string failKey)
     {
-        if (session == null || actor == null || target == null) return false;
+        failKey = null;
+        if (session == null || actor == null || target == null)
+        {
+            failKey = "MilkCum.FailBreastChastityLocked";
+            return false;
+        }
         session.Actor = actor;
         session.Target = target;
         session.Part = part;
         session.Unlocked.Clear();
         session.StoppedPumps.Clear();
+        session.OpenedBreasts = session.OpenedGenitals = session.OpenedAnus = session.OpenedUrethra = false;
+        session.RemovedPlug = false;
+        session.ResumeBreastPump = session.ResumeGenitalPump = false;
+        session.TempUnlockedCatheter = null;
+        session.TempUnlockedStandalonePlug = null;
 
-        if (!Can(action, actor, target, out _, part))
+        if (!Can(action, actor, target, out failKey, part))
+        {
+            Restore(session);
+            failKey ??= "MilkCum.FailBreastChastityLocked";
             return false;
+        }
 
         // 胸部路径
         if (part == AccessGatePart.Breasts || IsBreastAction(action))
         {
             if (!Comp_PortableBreastPump.TryStopPumpForAccess(target, actor, out bool wasOn))
-                return false;
+                return FailPrepare(session, ref failKey, "MilkCum.FailBreastChastityLocked");
             session.ResumeBreastPump = wasOn;
             if (wasOn)
             {
@@ -571,7 +654,7 @@ public static class AccessGate
             if (nano != null && !nano.OpenBreasts)
             {
                 if (nano.BreastsLocked && !CanUnlockPart(actor, target, AccessGatePart.Breasts))
-                    return false;
+                    return FailPrepare(session, ref failKey, "MilkCum.FailBreastChastityLocked");
                 if (nano.SetOpening(breasts: true, byKeyholder: CanUnlockPart(actor, target, AccessGatePart.Breasts) || !nano.BreastsLocked))
                     session.OpenedBreasts = true;
             }
@@ -595,13 +678,13 @@ public static class AccessGate
         if (part == AccessGatePart.Genitals)
         {
             if (!Comp_PortableGenitalPumpBase.TryStopGenitalPumpForAccess(target, actor, out bool wasOn))
-                return false;
+                return FailPrepare(session, ref failKey, "MilkCum.FailGenitalChastityLocked");
             session.ResumeGenitalPump = wasOn;
             Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(target);
             if (nano != null && !nano.OpenGenitals)
             {
                 if (nano.GenitalsLocked && !CanUnlockPart(actor, target, AccessGatePart.Genitals))
-                    return false;
+                    return FailPrepare(session, ref failKey, "MilkCum.FailGenitalChastityLocked");
                 // 忽略主锁
                 if (nano.SetOpening(genitals: true, byKeyholder: true))
                     session.OpenedGenitals = true;
@@ -620,11 +703,13 @@ public static class AccessGate
 
         if (part == AccessGatePart.Anus)
         {
+            if (!PrepareStandaloneAnalPlugs(actor, target, session, ref failKey))
+                return false;
             Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(target);
             if (nano != null)
             {
                 if (nano.AnusLocked && !CanUnlockPart(actor, target, AccessGatePart.Anus))
-                    return false;
+                    return FailPrepare(session, ref failKey, "MilkCum.AnusBlocked");
                 if (nano.PlugWorn)
                 {
                     nano.SetPlugWorn(false, byKeyholder: true);
@@ -636,6 +721,65 @@ public static class AccessGate
             return true;
         }
 
+        if (part == AccessGatePart.Urethra)
+        {
+            // 尿道层：尿道部位锁 → 开口；独立/内置导尿管上锁时须持钥，临时解锁到会话结束
+            Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(target);
+            bool keyU = CanUnlockPart(actor, target, AccessGatePart.Urethra);
+            if (nano != null)
+            {
+                if (nano.UrethraLocked && !keyU && actor != target)
+                    return FailPrepare(session, ref failKey, "MilkCum.UrethraLocked");
+                if (nano.UrethraLocked && actor == target && !nano.OpenUrethra)
+                    return FailPrepare(session, ref failKey, "MilkCum.UrethraLocked");
+                if (!nano.OpenUrethra && nano.SetOpening(urethra: true, byKeyholder: keyU || !nano.UrethraLocked))
+                    session.OpenedUrethra = true;
+            }
+            Comp_Catheter cath = CatheterUtility.GetWornCatheterComp(target);
+            if (cath?.Apparel is Apparel cathAp && IsGearLocked(cathAp))
+            {
+                bool keyC = HoldsLockedGearKey(actor, cathAp)
+                    || LatexAssimilationSystem.CanProducerRemoteControl(actor, target);
+                if (!keyC)
+                    return FailPrepare(session, ref failKey, "MilkCum.SterileBagLocked");
+                if (!RjwBondageHelper.IsTemporarilyUnlockedAny(cathAp))
+                {
+                    RjwBondageHelper.BeginTemporaryUnlock(cathAp, actor);
+                    session.TempUnlockedCatheter = cathAp;
+                    session.Unlocked.Add(cathAp);
+                }
+            }
+            return true;
+        }
+
+        return true;
+    }
+
+    static bool FailPrepare(AccessGateSession session, ref string failKey, string key)
+    {
+        Restore(session);
+        failKey = key;
+        return false;
+    }
+
+    /// <summary>后庭层：独立肛塞上锁时须持钥；持钥则临时解锁到会话结束。</summary>
+    static bool PrepareStandaloneAnalPlugs(Pawn actor, Pawn target, AccessGateSession session, ref string failKey)
+    {
+        var worn = target.apparel?.WornApparel;
+        if (worn == null) return true;
+        for (int i = 0; i < worn.Count; i++)
+        {
+            Apparel a = worn[i];
+            if (a == null || !GearBelongsToPart(a, AccessGatePart.Anus) || !IsGearLocked(a)) continue;
+            bool key = HoldsLockedGearKey(actor, a) || LatexAssimilationSystem.CanProducerRemoteControl(actor, target);
+            if (!key)
+                return FailPrepare(session, ref failKey, "MilkCum.AnusBlocked");
+            if (!RjwBondageHelper.IsTemporarilyUnlockedAny(a))
+            {
+                RjwBondageHelper.BeginTemporaryUnlock(a, actor);
+                session.Unlocked.Add(a);
+            }
+        }
         return true;
     }
 
@@ -665,5 +809,10 @@ public static class AccessGate
             RjwBondageHelper.EndTemporaryUnlock(session.Unlocked[i]);
         session.Unlocked.Clear();
         session.StoppedPumps.Clear();
+        // 回滚后清掉本次记录，重复调用 Restore 不会再关掉别人后来打开的开口
+        session.OpenedBreasts = session.OpenedGenitals = session.OpenedAnus = session.OpenedUrethra = false;
+        session.RemovedPlug = false;
+        session.ResumeBreastPump = session.ResumeGenitalPump = false;
+        session.TempUnlockedCatheter = null;
     }
 }

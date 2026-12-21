@@ -19,17 +19,22 @@ public class JobGiver_PumpAutonomy : ThinkNode_JobGiver
         if (pawn?.Map == null || pawn.Downed || pawn.Drafted) return null;
         if (!pawn.WantsSelfMachine()) return null;
 
+        // 未接入（外接 == None）时不开泵，并保持关泵，避免开→关抖动
+        bool noExternal = PumpExternalConnectionUtility.Resolve(pawn, out _, out _) == PumpExternalConnection.None;
+
         Apparel breastPump = Comp_PortableBreastPump.GetWornBreastPump(pawn);
         Comp_PortableBreastPump breastComp = breastPump?.TryGetComp<Comp_PortableBreastPump>();
         if (breastComp != null && !breastComp.IsLockedPump)
         {
             float fullness = GetBreastFullness01(pawn);
-            if (fullness >= 0.80f && !breastComp.AutoPump)
+            if (noExternal)
+            {
+                if (breastComp.AutoPump)
+                    breastComp.SetAutoPump(false);
+            }
+            else if (fullness >= 0.80f && !breastComp.AutoPump)
                 breastComp.SetAutoPump(true);
             else if (fullness <= 0.10f && breastComp.AutoPump)
-                breastComp.SetAutoPump(false);
-
-            if (PumpExternalConnectionUtility.Resolve(pawn, out _, out _) == PumpExternalConnection.None && breastComp.AutoPump)
                 breastComp.SetAutoPump(false);
         }
 
@@ -47,7 +52,13 @@ public class JobGiver_PumpAutonomy : ThinkNode_JobGiver
         if (nano != null && !nano.BreastsLocked)
         {
             float fullness = GetBreastFullness01(pawn);
-            if (fullness >= 0.80f)
+            // 与便携泵对称：未接入时不自动开内置泵，开着的关掉
+            if (noExternal)
+            {
+                if (nano.BreastPumpMode != NanoPumpMode.Off)
+                    nano.SetBreastPumpMode(NanoPumpMode.Off, byKeyholder: false);
+            }
+            else if (fullness >= 0.80f)
                 nano.SetBreastPumpMode(NanoPumpMode.Basic, byKeyholder: false);
             else if (fullness <= 0.10f)
                 nano.SetBreastPumpMode(NanoPumpMode.Off, byKeyholder: false);

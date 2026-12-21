@@ -46,7 +46,15 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
                 void Do()
                 {
                     if (clickedThing.Spawned) clickedThing.DeSpawn();
-                    if (!CatheterUtility.TryAttachBag(sel, clickedThing, byKeyholder: true, out string fail))
+                    // 先过锁权限：本人只能在未上锁时自控挂袋
+                    bool byKey = CanOperateBagLocks(sel, sel, locked);
+                    if (!byKey && locked)
+                    {
+                        GenPlace.TryPlaceThing(clickedThing, sel.Position, sel.Map, ThingPlaceMode.Near);
+                        Messages.Message("MilkCum.SterileBagLocked".Translate(), sel, MessageTypeDefOf.RejectInput, false);
+                        return;
+                    }
+                    if (!CatheterUtility.TryAttachBag(sel, clickedThing, byKeyholder: byKey, out string fail))
                     {
                         GenPlace.TryPlaceThing(clickedThing, sel.Position, sel.Map, ThingPlaceMode.Near);
                         if (!fail.NullOrEmpty()) Messages.Message(fail, MessageTypeDefOf.RejectInput, false);
@@ -75,7 +83,14 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
                     var bagComp = bagInInv.TryGetComp<Comp_SterileBag>();
                     if (bagComp != null && bagComp.FluidKind == InfusedFluidKind.LivingLatex && bagComp.SourceProducer != null && bagComp.SourceProducer != target)
                         Messages.Message("MilkCum.SterileBagLatexProducerHint".Translate(bagComp.SourceProducer.LabelShort, target.LabelShort), target, MessageTypeDefOf.CautionInput, false);
-                    if (!CatheterUtility.TryAttachBag(target, bagInInv, byKeyholder: true, out string fail))
+                    // 先过 AccessGate：上锁时须为该部位持钥人或远程产主
+                    bool byKey = CanOperateBagLocks(sel, target, hangLocked);
+                    if (!byKey && hangLocked)
+                    {
+                        Messages.Message("MilkCum.SterileBagLocked".Translate(), target, MessageTypeDefOf.RejectInput, false);
+                        return;
+                    }
+                    if (!CatheterUtility.TryAttachBag(target, bagInInv, byKeyholder: byKey, out string fail))
                         Messages.Message(fail ?? "MilkCum.SterileBagNeedCatheter".Translate(), MessageTypeDefOf.RejectInput, false);
                     else CatheterLinkUtility.NotifyManualBagAttach(target);
                 }
@@ -88,10 +103,16 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
             {
                 void Do()
                 {
-                    Thing bag = CatheterUtility.TryDetachBag(target, byKeyholder: true);
+                    bool byKey = CanOperateBagLocks(sel, target, cathLocked);
+                    if (!byKey && cathLocked)
+                    {
+                        Messages.Message("MilkCum.SterileBagLocked".Translate(), target, MessageTypeDefOf.RejectInput, false);
+                        return;
+                    }
+                    Thing bag = CatheterUtility.TryDetachBag(target, byKeyholder: byKey);
                     if (bag == null) return;
-                    if (sel.inventory != null) sel.inventory.innerContainer.TryAdd(bag, true);
-                    else if (sel.Map != null) GenPlace.TryPlaceThing(bag, sel.Position, sel.Map, ThingPlaceMode.Near);
+                    // 带液集液袋留给穿戴者：穿戴者背包，放不下则放穿戴者脚边（不进操作者背包）
+                    PlaceBagWithWearer(target, bag);
                 }
                 if (!cathLocked) Do(); else CatheterControlDispatch.TryApply(target, Do);
             });
@@ -130,7 +151,7 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
             bool genitalsLocked = nano != null && nano.GenitalsLocked && !nano.OpenGenitals;
             if (genitalsLocked)
             {
-                bool keyholder = actor != target && nano.Suit != null && (RjwBondageHelper.HasMatchingHolokey(actor, nano.Suit) || LatexAssimilationSystem.CanProducerRemoteControl(actor, target));
+                bool keyholder = actor != target && AccessGate.CanUnlockPart(actor, target, AccessGatePart.Genitals);
                 if (!keyholder) return "MilkCum.SterileBagInfuseNeedKey".Translate();
             }
             else if (FluidInfusionUtility.HasVaginalPlug(target) && !(nano != null && nano.OpenGenitals))
@@ -156,7 +177,7 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
             bool genitalsLocked = nano != null && nano.GenitalsLocked && !nano.OpenGenitals;
             if (genitalsLocked)
             {
-                bool keyholder = actor != target && nano.Suit != null && (RjwBondageHelper.HasMatchingHolokey(actor, nano.Suit) || LatexAssimilationSystem.CanProducerRemoteControl(actor, target));
+                bool keyholder = actor != target && AccessGate.CanUnlockPart(actor, target, AccessGatePart.Genitals);
                 if (!keyholder) { Messages.Message("MilkCum.SterileBagInfuseNeedKey".Translate(), MessageTypeDefOf.RejectInput, false); return; }
             }
             else if (FluidInfusionUtility.HasVaginalPlug(target) && !(nano != null && nano.OpenGenitals))
@@ -171,6 +192,31 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
         }
         bool needWalk = nano != null && nano.GenitalsLocked && !nano.OpenGenitals && chamber == FluidInfusionChamber.Womb;
         if (!needWalk) Do(); else CatheterControlDispatch.TryApply(target, Do);
+    }
+
+    /// <summary>挂袋/取袋的锁权限：未上锁时本人可自控；上锁时本人不可，他人须经 AccessGate 判定为该部位持钥人（含远程产主）。</summary>
+    static bool CanOperateBagLocks(Pawn actor, Pawn target, bool locked)
+    {
+        if (actor == null || target == null) return false;
+        if (!locked) return true;
+        if (actor == target) return false;
+        return AccessGate.CanUnlockPart(actor, target, AccessGatePart.Urethra)
+            || AccessGate.IsKeyholderForPart(actor, target, AccessGatePart.Genitals);
+    }
+
+    static void PlaceBagWithWearer(Pawn wearer, Thing bag)
+    {
+        if (wearer == null || bag == null || bag.Destroyed) return;
+        ThingOwner inv = wearer.inventory?.innerContainer;
+        if (inv != null && inv.Contains(bag)) return;
+        if (bag.holdingOwner != null && bag.holdingOwner != inv)
+            bag.holdingOwner.Remove(bag);
+        if (bag.Spawned) bag.DeSpawn();
+        if (inv != null && bag.holdingOwner == null && inv.TryAdd(bag, false)) return;
+        if (bag.holdingOwner != null) return;
+        Map map = wearer.MapHeld;
+        if (map != null)
+            GenPlace.TryPlaceThing(bag, wearer.PositionHeld, map, ThingPlaceMode.Near);
     }
 
     static Thing FindBagInInventory(Pawn pawn)

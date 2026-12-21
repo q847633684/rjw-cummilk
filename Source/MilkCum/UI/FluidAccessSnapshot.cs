@@ -387,7 +387,7 @@ public sealed class FluidAccessSnapshot
             s.BladderHealthPermanent = "MilkCum.FluidAccessBladderHealthDefault".Translate();
             s.BladderHealthTemp = null;
             s.BladderLockBlock = BuildLockBlock(pawn, nano, "bladder");
-            s.BladderDeviceBlock = "MilkCum.FluidAccessBladderDeviceDefault".Translate();
+            s.BladderDeviceBlock = "MilkCum.FluidAccessBladderDeviceDefault".Translate() + BuildExternalRows(pawn);
             return;
         }
 
@@ -426,19 +426,11 @@ public sealed class FluidAccessSnapshot
 
         if (!hasCatheter)
             s.BladderDeviceBlock = "MilkCum.FluidAccessBladderDeviceDefault".Translate();
-        else if (bag != null)
-            s.BladderDeviceBlock = "MilkCum.FluidAccessBladderDeviceBag".Translate(bag.LabelCap, MilkCum.Milk.Fluids.Comp_Catheter.HangLabel(hang));
         else
             s.BladderDeviceBlock = "MilkCum.FluidAccessBladderDeviceCatheter".Translate(
                 valveOpen ? "MilkCum.CatheterValveOpenLabel".Translate() : "MilkCum.CatheterValveClosedLabel".Translate());
-    
-        string link = MilkCum.Milk.Fluids.CatheterLinkUtility.LinkStatusLabel(pawn);
-        if (!link.NullOrEmpty())
-            s.BladderDeviceBlock = (s.BladderDeviceBlock ?? "") + "\n" + link;
-
-        var ext = MilkCum.Milk.Fluids.PumpExternalConnectionUtility.Resolve(pawn, out _, out _);
-        s.BladderDeviceBlock = (s.BladderDeviceBlock ?? "") + "\n" + "MilkCum.PumpExternalLabel".Translate(
-            MilkCum.Milk.Fluids.PumpExternalConnectionUtility.Label(ext));
+        // 外接只读行 + 按 4 态只显示当前接入的那一项明细
+        s.BladderDeviceBlock += BuildExternalRows(pawn);
 }
 
     static void FillAnus(Pawn pawn, Comp_NanoBodysuit nano, bool hasAnus, FluidAccessSnapshot s)
@@ -584,7 +576,6 @@ public sealed class FluidAccessSnapshot
         string device = null;
         string status = null;
         string mode = null;
-        bool showExt = false;
         bool contactBlocked = false;
 
         if (part == "breasts")
@@ -603,14 +594,22 @@ public sealed class FluidAccessSnapshot
                     : "MilkCum.FluidAccessDevInactive".Translate();
                 if (pumpOn)
                     mode = Comp_NanoBodysuit.PumpModeLabel(nano.BreastPumpMode);
-                showExt = true;
             }
             contactBlocked = PartAccessUtility.Get(pawn, BodyAccessPart.Breasts).PhysicallyBlocked;
         }
         else if (part == "genitals")
         {
             bool pumpOn = nano != null && nano.GenitalPumpMode != NanoPumpMode.Off && !nano.OpenGenitals;
-            if (pumpOn)
+            Apparel standaloneGenital = nano != null && pumpOn ? null : StandaloneGenitalPumpOf(pawn);
+            if (standaloneGenital != null)
+            {
+                device = standaloneGenital.LabelCap;
+                Comp_PortableGenitalPumpBase gpc = standaloneGenital.TryGetComp<Comp_PortableGenitalPumpBase>();
+                status = gpc?.AutoPump == true
+                    ? "MilkCum.FluidAccessDevActive".Translate()
+                    : "MilkCum.FluidAccessDevInactive".Translate();
+            }
+            else if (pumpOn)
             {
                 var parts = new List<string>(2);
                 if (!coverLab.NullOrEmpty()) parts.Add(coverLab);
@@ -618,7 +617,6 @@ public sealed class FluidAccessSnapshot
                 device = string.Join(" · ", parts);
                 status = "MilkCum.FluidAccessDevActive".Translate();
                 mode = Comp_NanoBodysuit.PumpModeLabel(nano.GenitalPumpMode);
-                showExt = true;
             }
             contactBlocked = PartAccessUtility.Get(pawn, BodyAccessPart.Genitals).PhysicallyBlocked;
         }
@@ -639,23 +637,92 @@ public sealed class FluidAccessSnapshot
         }
 
         if (device.NullOrEmpty())
+        {
+            // 乳房/私处即使没有泵，也与膀胱对称显示只读外接行
+            if (part == "breasts" || part == "genitals")
+                return "MilkCum.FluidAccessDeviceNone".Translate() + BuildExternalRows(pawn)
+                    + (part == "breasts" ? ElectricMilkingNote(pawn) : "");
             return "MilkCum.FluidAccessDeviceNone".Translate();
+        }
 
         sb.AppendLine("MilkCum.FluidAccessDevLabel".Translate(device));
         if (!status.NullOrEmpty())
             sb.AppendLine("MilkCum.FluidAccessDevStatus".Translate(status));
         if (!mode.NullOrEmpty())
             sb.AppendLine("MilkCum.FluidAccessDevMode".Translate(mode));
-        if (showExt)
-        {
-            PumpExternalConnection ext = PumpExternalConnectionUtility.Resolve(pawn, out _, out _);
-            sb.AppendLine("MilkCum.FluidAccessDevExt".Translate(PumpExternalConnectionUtility.Label(ext)));
-        }
         sb.Append("MilkCum.FluidAccessDevContact".Translate(
             contactBlocked
                 ? "MilkCum.FluidAccessContactBlocked".Translate()
                 : "MilkCum.FluidAccessContactOpen".Translate()));
+        if (part == "breasts" || part == "genitals")
+            sb.Append(BuildExternalRows(pawn));
+        if (part == "breasts")
+            sb.Append(ElectricMilkingNote(pawn));
         return sb.ToString();
+    }
+
+    static Apparel StandaloneGenitalPumpOf(Pawn pawn)
+    {
+        Apparel pump = Comp_PortableGenitalPumpBase.GetWornGenitalPump(pawn, lockedOnly: false);
+        if (pump == null || NanoBodysuitUtility.IsNanoSuit(pump)) return null;
+        return pump;
+    }
+
+    /// <summary>
+    /// 只读「外接：…」行，加上按 4 态显示的一项明细：
+    /// 互联-导管 → 只显对连对象；床边站 → 只显床边站状态；集液袋 → 只显集液袋；未接入 → 不显明细。
+    /// </summary>
+    static string BuildExternalRows(Pawn pawn)
+    {
+        PumpExternalConnection ext = PumpExternalConnectionUtility.Resolve(pawn, out Thing bagOrStation, out Pawn partner);
+        var sb = new StringBuilder();
+        sb.Append("\n").Append("MilkCum.FluidAccessDevExt".Translate(PumpExternalConnectionUtility.Label(ext)));
+        switch (ext)
+        {
+            case PumpExternalConnection.Interconnect:
+                if (partner != null)
+                    sb.Append("\n").Append("MilkCum.FluidAccessExtLinkPartner".Translate(partner.LabelShort));
+                break;
+            case PumpExternalConnection.BedsideStation:
+                if (bagOrStation != null)
+                    sb.Append("\n").Append("MilkCum.FluidAccessExtBedside".Translate(bagOrStation.LabelCap));
+                break;
+            case PumpExternalConnection.SterileBag:
+                if (bagOrStation != null)
+                {
+                    Comp_SterileBag bc = bagOrStation.TryGetComp<Comp_SterileBag>();
+                    string fill = bc != null ? bc.Fill01.ToStringPercent() : "";
+                    sb.Append("\n").Append("MilkCum.FluidAccessExtBag".Translate(bagOrStation.LabelCap, fill));
+                }
+                break;
+        }
+        return sb.ToString();
+    }
+
+    /// <summary>仅当本人正在通电的电动挤奶泵（MilkCum_MilkingElectric）上被挤奶时，乳房卡设备栏追加临时状态。</summary>
+    static string ElectricMilkingNote(Pawn pawn)
+    {
+        string note = "\n" + "MilkCum.FluidAccessElectricMilkingJob".Translate();
+        if (pawn?.MapHeld?.mapPawns == null) return "";
+        if (IsElectricMilkingJobOn(pawn, pawn)) return note;
+        var pawns = pawn.MapHeld.mapPawns.AllPawnsSpawned;
+        for (int i = 0; i < pawns.Count; i++)
+        {
+            Pawn p = pawns[i];
+            if (p == null || p == pawn) continue;
+            if (IsElectricMilkingJobOn(p, pawn)) return note;
+        }
+        return "";
+    }
+
+    static bool IsElectricMilkingJobOn(Pawn worker, Pawn target)
+    {
+        if (worker?.jobs?.curDriver is not MilkCum.Milk.Jobs.JobDriver_MilkCumMilk driver) return false;
+        if (driver.Target != target) return false;
+        Building_Milking b = driver.MilkBuilding;
+        if (b == null || b.def != MilkCumDefOf.MilkCum_MilkingElectric) return false;
+        CompPowerTrader power = b.TryGetComp<CompPowerTrader>();
+        return power != null && power.PowerOn;
     }
 
     static string JoinTips(string a, string b)

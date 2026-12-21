@@ -497,7 +497,7 @@
     <MilkCum.SemenInjectionSuccessPregnant>{0} received a semen infusion and conceived.</MilkCum.SemenInjectionSuccessPregnant>
     <MilkCum.VasectomyDone>{0} underwent a vasectomy (sperm vitality is now 0%).</MilkCum.VasectomyDone>
     <MilkCum.VasectomyReversalDone>{0} underwent a vasectomy reversal (fertility restored).</MilkCum.VasectomyReversalDone>
-    <!-- Kinship & active latex contract tags -->
+    <!-- Kinship &amp; active latex contract tags -->
     <MilkCum.Kin.DualJoin>{0} &amp; {1}</MilkCum.Kin.DualJoin>
     <MilkCum.Kin.HalfSameFather>paternal half-</MilkCum.Kin.HalfSameFather>
     <MilkCum.Kin.HalfSameMother>maternal half-</MilkCum.Kin.HalfSameMother>
@@ -514,7 +514,7 @@
     <MilkCum.Kin.LatexKeyholder>keyholder</MilkCum.Kin.LatexKeyholder>
     <MilkCum.Kin.LatexCaptive>locked ward</MilkCum.Kin.LatexCaptive>
     <MilkCum.Kin.TooltipHeader>Kinship &amp; ties:</MilkCum.Kin.TooltipHeader>
-    <!-- Nano Bodysuit & Keyholder Menu -->
+    <!-- Nano Bodysuit &amp; Keyholder Menu -->
     <MilkCum.NanoWardrobeGizmo>Adjust nano suit</MilkCum.NanoWardrobeGizmo>
     <MilkCum.NanoWardrobeGizmoDesc>Open the nano suit control menu (only shown while unlocked). When locked, use the fluid permissions window.</MilkCum.NanoWardrobeGizmoDesc>
     <MilkCum.NanoRightClickControl>Adjust {0}'s nano suit...</MilkCum.NanoRightClickControl>
@@ -1159,14 +1159,14 @@
   <MilkCum.FluidAccessBreastPumpToOn>Breast pump: on</MilkCum.FluidAccessBreastPumpToOn>
   <MilkCum.FluidAccessGenitalPumpOff>Genital pump off</MilkCum.FluidAccessGenitalPumpOff>
   <MilkCum.FluidAccessGenitalPumpToOn>Genital pump: on</MilkCum.FluidAccessGenitalPumpToOn>
-  <MilkCum.FluidAccessElectricMilkingJob>Current job: electric milking pump</MilkCum.FluidAccessElectricMilkingJob>
+  <MilkCum.FluidAccessElectricMilkingJob>Current job: electric milking pump (powered · milk drops beside the pump)</MilkCum.FluidAccessElectricMilkingJob>
   <MilkCum.RestrictRoleProducer>Producer</MilkCum.RestrictRoleProducer>
   <MilkCum.RestrictFilterCurrent>Current filter</MilkCum.RestrictFilterCurrent>
   <MilkCum.SterileBagNoneAvailable>No sterile bag available nearby</MilkCum.SterileBagNoneAvailable>
   <MilkCum.RestrictKeyholderClosesOthersTip>While a keyholder exists, other whitelist rows are closed (stored checks kept until the key is gone)</MilkCum.RestrictKeyholderClosesOthersTip>
-  <MilkCum.FluidAccessColWear>Wear & locks</MilkCum.FluidAccessColWear>
+  <MilkCum.FluidAccessColWear>Wear &amp; locks</MilkCum.FluidAccessColWear>
   <MilkCum.FluidAccessColAssim>Assimilation</MilkCum.FluidAccessColAssim>
-  <MilkCum.FluidAccessColControl>Control & effects</MilkCum.FluidAccessColControl>
+  <MilkCum.FluidAccessColControl>Control &amp; effects</MilkCum.FluidAccessColControl>
   <MilkCum.RestrictColConsumeMilk>Drink milk</MilkCum.RestrictColConsumeMilk>
   <MilkCum.RestrictSelfNoKeySuffix>(no key)</MilkCum.RestrictSelfNoKeySuffix>
   <MilkCum.RoleTagKeyholder>Keyholder</MilkCum.RoleTagKeyholder>
@@ -1192,5 +1192,11 @@
   <MilkCum.FluidAccessBuiltinBreastPump>Built-in breast pump</MilkCum.FluidAccessBuiltinBreastPump>
   <MilkCum.FluidAccessBuiltinGenitalPump>Built-in genital pump</MilkCum.FluidAccessBuiltinGenitalPump>
   <MilkCum.FluidAccessBuiltinAnalPlug>Built-in anal plug</MilkCum.FluidAccessBuiltinAnalPlug>
+  <MilkCum.PartLockNeedsMasterLock>Turn on the bodysuit master lock first</MilkCum.PartLockNeedsMasterLock>
+  <MilkCum.WearProducerOnly>{0} is producer-hololocked; only its producer {1} may wear or dress it</MilkCum.WearProducerOnly>
+  <MilkCum.WearBlockedLockedOldGear>{0} is locked and you have no key, so it cannot be removed to change gear</MilkCum.WearBlockedLockedOldGear>
+  <MilkCum.FluidAccessExtLinkPartner>Linked partner: {0}</MilkCum.FluidAccessExtLinkPartner>
+  <MilkCum.FluidAccessExtBedside>Bedside station: {0} (powered)</MilkCum.FluidAccessExtBedside>
+  <MilkCum.FluidAccessExtBag>Collection bag: {0} ({1})</MilkCum.FluidAccessExtBag>
 </LanguageData>
 

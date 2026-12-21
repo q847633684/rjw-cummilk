@@ -377,18 +377,34 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
     {
         if (fluid == null || !GatheringUtility.TryGetItemStep(fluid, out float fluidPerItem, out ThingDef itemDef))
             return;
-        if (fluidPerItem > 0f && TryStreamFluid(wearer, fluid, fluidPerItem, itemDef, ref buffer, cumProducerStamp))
-            return;
-        while (buffer >= fluidPerItem - 1e-4f)
+        if (!(fluidPerItem > 0f && TryStreamFluid(wearer, fluid, fluidPerItem, itemDef, ref buffer, cumProducerStamp)))
         {
-            buffer -= fluidPerItem;
-            if (buffer < 0f) buffer = 0f;
-            float back = EmitOne(wearer, itemDef, cumProducerStamp);
-            if (back > 0.0001f)
+            while (buffer >= fluidPerItem - 1e-4f)
             {
-                buffer += back * fluidPerItem;
-                break;
+                buffer -= fluidPerItem;
+                if (buffer < 0f) buffer = 0f;
+                EmitOne(wearer, itemDef, cumProducerStamp);
             }
+        }
+        // 便携泵不存液：不足 1 件的零头也立即送出（床边站可记零头，否则落地），泵内不保留
+        if (buffer > 1e-4f && fluidPerItem > 0f)
+            FlushRemainderOut(wearer, KindForItem(itemDef), buffer / fluidPerItem * PortablePumpBedDrainHelper.FluidPerBottledItem, cumProducerStamp ?? wearer);
+        buffer = 0f;
+    }
+
+    /// <summary>把不足 1 件的零头立即送出泵：通电床边站（站上记零头）优先，否则在穿戴者脚边落地成污渍。</summary>
+    static void FlushRemainderOut(Pawn wearer, InfusedFluidKind kind, float amount, Pawn source)
+    {
+        if (wearer == null || amount <= 1e-4f || kind == InfusedFluidKind.None) return;
+        Thing station = PortablePumpBedDrainHelper.GetActiveBedsideStation(wearer);
+        if (station != null && FluidProducerUtility.IsValidProducer(source))
+        {
+            float accepted = PortablePumpBedDrainHelper.TryAcceptFluid(station, kind, amount, source);
+            if (accepted >= amount - 1e-4f) return;
+        }
+        if (wearer.MapHeld != null)
+        {
+            try { FilthMaker.TryMakeFilth(wearer.PositionHeld, wearer.MapHeld, ThingDefOf.Filth_Dirt, 1); } catch { }
         }
     }
 
@@ -435,8 +451,13 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         InfusedFluidKind routeKind = KindForItem(itemDef);
         if (PumpExternalConnectionUtility.TryRouteFluid(wearer, routeKind, 0.2f, stampProducer, thing, out float unrouted))
         {
-            if (unrouted > 0.0001f && !thing.Destroyed) thing.Destroy();
-            return Mathf.Clamp01(unrouted / 0.2f);
+            if (unrouted > 0.0001f)
+            {
+                // 未送出（对连暂停/部分入袋）：泵不存液，改送床边站或落地
+                if (!thing.Destroyed) thing.Destroy();
+                FlushRemainderOut(wearer, routeKind, unrouted, stampProducer);
+            }
+            return 0f;
         }
         if (PortablePumpBedDrainHelper.TryRouteFromBed(wearer, thing))
             return 0f;
@@ -480,8 +501,6 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
             ? "MilkCum.PortableGenitalPumpModeForced".Translate()
             : "MilkCum.PortableGenitalPumpModeNormal".Translate();
         string s = state + "\n" + mode;
-        if (storedFluid > 1e-3f)
-            s += "\n" + $"{KeyPrefix}Stored".Translate(storedFluid.ToString("F1"));
         if (parent is Apparel ap && ap.Wearer != null)
         {
             SyncWearer(ap.Wearer);

@@ -589,8 +589,25 @@ public static class CatheterLinkUtility
     }
 
     
+    /// <summary>清空全部按 thingIDNumber 记录的静态对连状态。</summary>
+    public static void ClearAllLinkState()
+    {
+        ActiveLinks.Clear();
+        AutoLinkPaused.Clear();
+        LinkTicksAccum.Clear();
+        LastLinkedTick.Clear();
+        LinkSessionTicks.Clear();
+        LastAwake.Clear();
+        LastWakeNudgeTick.Clear();
+        _lastScanTick = -999;
+    }
+
     public static void ExposeLinkState()
     {
+        // 读档时先整体清空，再按存档内容重新填入
+        if (Scribe.mode == LoadSaveMode.LoadingVars)
+            ClearAllLinkState();
+
         List<int> lastKeys = LastLinkedTick.Keys.ToList();
         List<int> lastVals = lastKeys.Select(k => LastLinkedTick[k]).ToList();
         Scribe_Collections.Look(ref lastKeys, "MilkCum.CatheterLinkLastKeys", LookMode.Value);

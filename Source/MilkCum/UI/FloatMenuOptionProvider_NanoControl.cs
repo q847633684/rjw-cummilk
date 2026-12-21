@@ -128,7 +128,11 @@ public static class NanoWardrobeMenu
         AddForm(NanoHoodForm.Glory);
         AddForm(NanoHoodForm.None);
 
-        if (comp.IsHololocked)
+        if (!comp.IsHololocked)
+        {
+            AddDisabledPartLockOption(opts, FormatLockToggle("MilkCum.NanoHoodLock".Translate(), comp.HoodLocked));
+        }
+        else
         {
             string lockLabel = FormatLockToggle("MilkCum.NanoHoodLock".Translate(), comp.HoodLocked);
             opts.Add(new FloatMenuOption(lockLabel,
@@ -141,7 +145,11 @@ public static class NanoWardrobeMenu
     static void OpenUrethraMenu(Pawn actor, Pawn target, Comp_NanoBodysuit comp, bool isRemote)
     {
         var opts = new List<FloatMenuOption>();
-        if (comp.IsHololocked)
+        if (!comp.IsHololocked)
+        {
+            AddDisabledPartLockOption(opts, FormatLockToggle("MilkCum.NanoUrethraLock".Translate(), comp.UrethraLocked));
+        }
+        else
         {
             string lockLabel = FormatLockToggle("MilkCum.NanoUrethraLock".Translate(), comp.UrethraLocked);
             opts.Add(new FloatMenuOption(lockLabel,
@@ -175,7 +183,11 @@ public static class NanoWardrobeMenu
     {
         var opts = new List<FloatMenuOption>();
 
-        if (comp.IsHololocked)
+        if (!comp.IsHololocked)
+        {
+            AddDisabledPartLockOption(opts, FormatLockToggle("MilkCum.NanoBreastsLock".Translate(), comp.BreastsLocked));
+        }
+        else
         {
             string lockLabel = FormatLockToggle("MilkCum.NanoBreastsLock".Translate(), comp.BreastsLocked);
             opts.Add(new FloatMenuOption(lockLabel,
@@ -203,7 +215,11 @@ public static class NanoWardrobeMenu
     {
         var opts = new List<FloatMenuOption>();
 
-        if (comp.IsHololocked)
+        if (!comp.IsHololocked)
+        {
+            AddDisabledPartLockOption(opts, FormatLockToggle("MilkCum.NanoGenitalsLock".Translate(), comp.GenitalsLocked));
+        }
+        else
         {
             string lockLabel = FormatLockToggle("MilkCum.NanoGenitalsLock".Translate(), comp.GenitalsLocked);
             opts.Add(new FloatMenuOption(lockLabel,
@@ -296,6 +312,17 @@ public static class NanoWardrobeMenu
         }
         if (!JobDriver_KeyholderAdjustGear.QueueAction(actor, target, action))
             Messages.Message("MilkCum.NanoUnreachable".Translate(), target, MessageTypeDefOf.RejectInput, false);
+    }
+
+    /// <summary>总锁未开时部位锁选项仍显示，但置灰禁用并提示需先开启活体衣总锁。</summary>
+    static void AddDisabledPartLockOption(List<FloatMenuOption> opts, string label)
+    {
+        var opt = new FloatMenuOption(label, null)
+        {
+            Disabled = true,
+            tooltip = "MilkCum.PartLockNeedsMasterLock".Translate(),
+        };
+        opts.Add(opt);
     }
 
     static string FormatLockToggle(string lockName, bool lockedNow)

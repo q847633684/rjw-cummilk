@@ -301,18 +301,19 @@ public class Comp_PortableBreastPump : ThingComp
         if (!storedBySide.TryGetValue(sideKey, out float buf)) return;
         if (!TryStreamSide(wearer, sideKey, ref buf))
         {
-        while (buf >= 1f - 1e-4f)
-        {
-            buf -= 1f;
-            if (buf < 0f) buf = 0f;
-            float paused = TryEmitOneUnit(wearer, sideKey);
-            if (paused > 0.0001f)
+            while (buf >= 1f - 1e-4f)
             {
-                buf += paused; // 对连暂停/部分入袋：未送出部分折回缓冲，本次不再重试
-                break;
+                buf -= 1f;
+                if (buf < 0f) buf = 0f;
+                TryEmitOneUnit(wearer, sideKey);
+                // 未送出的整瓶改送床边站或落地，不留在泵里
             }
-            // BUG-09：CompTickRare 已按真实排空比调用 NotifyGatherIntensity，此处每瓶 1f 为双重计次，已移除。
         }
+        // 便携泵不存液：不足 1 瓶的零头也立即送出（床边站可记零头，否则落地），泵内不保留
+        if (buf > 1e-4f)
+        {
+            FlushRemainderOut(wearer, sideKey, buf);
+            buf = 0f;
         }
         if (buf <= 1e-4f)
         {
@@ -417,6 +418,24 @@ public class Comp_PortableBreastPump : ThingComp
         }
     }
 
+    /// <summary>把不足 1 瓶的零头立即送出泵：通电床边站（站上记零头）优先，否则在穿戴者脚边落地成污渍。</summary>
+    void FlushRemainderOut(Pawn wearer, string sideKey, float units)
+    {
+        if (wearer == null || units <= 1e-4f) return;
+        const float perItem = PortablePumpBedDrainHelper.FluidPerBottledItem;
+        Thing station = PortablePumpBedDrainHelper.GetActiveBedsideStation(wearer);
+        if (station != null)
+        {
+            float accepted = PortablePumpBedDrainHelper.TryAcceptFluid(station, InfusedFluidKind.Milk, units * perItem, wearer);
+            if (accepted >= units * perItem - 1e-4f) return;
+        }
+        if (wearer.MapHeld != null)
+        {
+            ThingDef filth = DefDatabase<ThingDef>.GetNamedSilentFail("MilkCum_HumanMilkFilth") ?? ThingDefOf.Filth_Dirt;
+            try { FilthMaker.TryMakeFilth(wearer.PositionHeld, wearer.MapHeld, filth, 1); } catch { }
+        }
+    }
+
     /// <summary>返回未送出的瓶数比例（0～1）；&gt;0 表示被暂停，调用方折回缓冲。</summary>
     float TryEmitOneUnit(Pawn wearer, string sideKey)
     {
@@ -437,9 +456,10 @@ public class Comp_PortableBreastPump : ThingComp
         {
             if (unrouted > 0.0001f)
             {
-                // 未送出：瓶子销毁避免重复，由调用方折回本侧出瓶缓冲
+                // 未送出（对连暂停/部分入袋）：泵不存液，改送床边站或落地
                 if (!thing.Destroyed) thing.Destroy();
-                return Mathf.Clamp01(unrouted / 0.2f);
+                FlushRemainderOut(wearer, sideKey, Mathf.Clamp01(unrouted / 0.2f));
+                return 0f;
             }
             return 0f;
         }
@@ -501,14 +521,6 @@ public class Comp_PortableBreastPump : ThingComp
         if (autoPump && ForcedMode)
             state += " (" + "MilkCum.NanoPumpForced".Translate() + ")";
         string s = state;
-        float pending = TotalStored();
-        if (pending > 1e-3f)
-        {
-            s += "\n" + "MilkCum.PortablePumpStored".Translate(pending.ToString("F2"));
-            string perSide = FormatStoredBySide();
-            if (!perSide.NullOrEmpty())
-                s += "\n" + "MilkCum.PortablePumpStoredBySide".Translate(perSide);
-        }
         if (parent is Apparel ap && ap.Wearer != null)
         {
             if (IsLockedPumpDef() && RjwBondageHelper.IsLockedPumpSealed(ap.Wearer))

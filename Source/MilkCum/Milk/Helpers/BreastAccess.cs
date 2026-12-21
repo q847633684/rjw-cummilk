@@ -131,7 +131,8 @@ public static class BreastAccess
         resumePump = false;
         unlockedOut?.Clear();
         if (!CanReachBreasts(actor, wearer, out _)) return false;
-        if (!NanoBodysuitUtility.TryOpenBodyForAccess(wearer, NanoBodyForm.Robe, out _)) return false;
+        // 亲喂按胸部位开口处理，忽略整衣主锁；部位锁已由 CanReachBreasts 判定
+        if (!NanoBodysuitUtility.TryOpenBreastOpeningForAccess(wearer, out _)) return false;
         if (!Comp_PortableBreastPump.TryStopPumpForAccess(wearer, actor, out resumePump)) return false;
         if (unlockedOut == null) return true;
         RjwBondageHelper.CollectSealsNeedingUnlock(actor, wearer, unlockedOut);

@@ -548,11 +548,11 @@ public class Comp_NanoBodysuit : ThingComp
                 SetOpening(
                     breasts: aiOpenedBreasts && !BreastsLocked ? false : (bool?)null,
                     genitals: aiOpenedGenitals && !GenitalsLocked ? false : (bool?)null,
-                    anus: aiOpenedAnus && !IsHololocked ? false : (bool?)null,
+                    anus: aiOpenedAnus && !AnusLocked ? false : (bool?)null,
                     ai: true);
                 if (!BreastsLocked) aiOpenedBreasts = false;
                 if (!GenitalsLocked) aiOpenedGenitals = false;
-                if (!IsHololocked) aiOpenedAnus = false;
+                if (!AnusLocked) aiOpenedAnus = false;
             }
         }
     }

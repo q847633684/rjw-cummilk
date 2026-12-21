@@ -95,7 +95,8 @@ public static class GenitalAccess
         resumePump = false;
         unlockedOut?.Clear();
         if (!CanReachGenitals(actor, wearer, out _)) return false;
-        if (!NanoBodysuitUtility.TryOpenBodyForAccess(wearer, NanoBodyForm.Harness, out _)) return false;
+        // 取精等按私处开口处理，忽略整衣主锁；部位锁已由 CanReachGenitals 判定
+        if (!NanoBodysuitUtility.TryOpenGenitalOpeningForAccess(wearer, out _)) return false;
         if (!Comp_PortableGenitalPumpBase.TryStopGenitalPumpForAccess(wearer, actor, out resumePump)) return false;
         if (unlockedOut == null) return true;
         RjwBondageHelper.CollectGenitalSealsNeedingUnlock(actor, wearer, unlockedOut);

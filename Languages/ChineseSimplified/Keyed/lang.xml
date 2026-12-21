@@ -1159,7 +1159,7 @@
   <MilkCum.FluidAccessBreastPumpToOn>乳泵：开</MilkCum.FluidAccessBreastPumpToOn>
   <MilkCum.FluidAccessGenitalPumpOff>阴泵关</MilkCum.FluidAccessGenitalPumpOff>
   <MilkCum.FluidAccessGenitalPumpToOn>阴泵：开</MilkCum.FluidAccessGenitalPumpToOn>
-  <MilkCum.FluidAccessElectricMilkingJob>当前作业：电动挤奶泵</MilkCum.FluidAccessElectricMilkingJob>
+  <MilkCum.FluidAccessElectricMilkingJob>当前作业：电动挤奶泵（通电中 · 奶落泵旁）</MilkCum.FluidAccessElectricMilkingJob>
   <MilkCum.RestrictRoleProducer>产主</MilkCum.RestrictRoleProducer>
   <MilkCum.RestrictFilterCurrent>当前筛选</MilkCum.RestrictFilterCurrent>
   <MilkCum.SterileBagNoneAvailable>附近没有可用的无菌袋</MilkCum.SterileBagNoneAvailable>
@@ -1192,5 +1192,11 @@
   <MilkCum.FluidAccessBuiltinBreastPump>内置乳泵</MilkCum.FluidAccessBuiltinBreastPump>
   <MilkCum.FluidAccessBuiltinGenitalPump>内置阴泵</MilkCum.FluidAccessBuiltinGenitalPump>
   <MilkCum.FluidAccessBuiltinAnalPlug>内置肛塞</MilkCum.FluidAccessBuiltinAnalPlug>
+  <MilkCum.PartLockNeedsMasterLock>需先开启活体衣总锁</MilkCum.PartLockNeedsMasterLock>
+  <MilkCum.WearProducerOnly>{0} 带产主全息锁，只有产主 {1} 本人能穿戴</MilkCum.WearProducerOnly>
+  <MilkCum.WearBlockedLockedOldGear>{0} 已上锁，没有钥匙，无法脱下换穿</MilkCum.WearBlockedLockedOldGear>
+  <MilkCum.FluidAccessExtLinkPartner>对连对象：{0}</MilkCum.FluidAccessExtLinkPartner>
+  <MilkCum.FluidAccessExtBedside>床边站状态：{0}（通电）</MilkCum.FluidAccessExtBedside>
+  <MilkCum.FluidAccessExtBag>集液袋：{0}（{1}）</MilkCum.FluidAccessExtBag>
 </LanguageData>
 

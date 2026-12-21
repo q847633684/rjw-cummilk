@@ -4,7 +4,11 @@ namespace MilkCum.Milk.Fluids;
 
 public class GameComponent_CatheterLink : GameComponent
 {
-    public GameComponent_CatheterLink(Game game) { }
+    // 静态字典按 thingIDNumber 记录；新建 Game（新开/读档/切档）时先清空，避免上一个存档的编号串到别的小人
+    public GameComponent_CatheterLink(Game game)
+    {
+        CatheterLinkUtility.ClearAllLinkState();
+    }
 
     public override void GameComponentTick()
     {
@@ -25,6 +29,7 @@ public class GameComponent_CatheterLink : GameComponent
     public override void StartedNewGame()
     {
         base.StartedNewGame();
+        CatheterLinkUtility.ClearAllLinkState();
         FluidProducerUtility.CleanupAfterLoad();
     }
 
