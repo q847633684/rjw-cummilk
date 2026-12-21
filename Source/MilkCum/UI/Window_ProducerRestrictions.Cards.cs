@@ -309,7 +309,13 @@ public partial class Window_ProducerRestrictions
             : "MilkCum.FluidAccessRemoteNeed".Translate(Mathf.RoundToInt(s.AssimProgress * 100f));
         Widgets.Label(new Rect(x2, y2, colW, 36f), assim);
         y2 += 40f;
-        if (!s.WearLeft.NullOrEmpty())
+        if (!s.WearAssimDetail.NullOrEmpty())
+        {
+            float dh = Mathf.Min(110f, Text.CalcHeight(s.WearAssimDetail, colW) + 2f);
+            Widgets.Label(new Rect(x2, y2, colW, dh), s.WearAssimDetail);
+            y2 += dh + 4f;
+        }
+        else if (!s.WearLeft.NullOrEmpty())
         {
             Widgets.Label(new Rect(x2, y2, colW, 80f), s.WearLeft);
             y2 += 84f;

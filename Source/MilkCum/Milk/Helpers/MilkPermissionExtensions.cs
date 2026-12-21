@@ -90,15 +90,6 @@ public static class MilkPermissionExtensions
                 if (p != null && !p.Destroyed && !list.Contains(p))
                     list.Add(p);
         }
-        foreach (DirectPawnRelation rel in producer.relations.DirectRelations)
-        {
-            if (rel.def != PawnRelationDefOf.Lover
-                && rel.def != PawnRelationDefOf.Fiance
-                && rel.def != PawnRelationDefOf.Spouse)
-                continue;
-            if (rel.otherPawn != null && !rel.otherPawn.Destroyed && !list.Contains(rel.otherPawn))
-                list.Add(rel.otherPawn);
-        }
         return list;
     }
 

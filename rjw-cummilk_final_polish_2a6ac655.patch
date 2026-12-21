@@ -1,0 +1,119 @@
+diff --git a/Source/MilkCum/Milk/Comps/CompMilkCumMilkable.Permissions.cs b/Source/MilkCum/Milk/Comps/CompMilkCumMilkable.Permissions.cs
+index 90d30a70..8f2420c2 100644
+--- a/Source/MilkCum/Milk/Comps/CompMilkCumMilkable.Permissions.cs
++++ b/Source/MilkCum/Milk/Comps/CompMilkCumMilkable.Permissions.cs
+@@ -8,7 +8,7 @@ namespace MilkCum.Milk.Comps;
+ /// <summary>权限名单与自动喂食判定（无序列化键变更）。</summary>
+ public partial class CompMilkCumMilkable
+ {
+-    /// <summary>确保名单非 null、去掉已销毁引用；吸奶名单只预填一次（子女+伴侣）。</summary>
++    /// <summary>确保名单非 null、去掉已销毁引用；吸奶名单只预填一次（仅子女/婴儿）。</summary>
+     public void EnsureAllowedLists()
+     {
+         allowedSucklers ??= new List<Pawn>();
+diff --git a/Source/MilkCum/Milk/Helpers/MilkPermissionExtensions.cs b/Source/MilkCum/Milk/Helpers/MilkPermissionExtensions.cs
+index 0ff4219f..2ad31f1e 100644
+--- a/Source/MilkCum/Milk/Helpers/MilkPermissionExtensions.cs
++++ b/Source/MilkCum/Milk/Helpers/MilkPermissionExtensions.cs
+@@ -90,15 +90,6 @@ public static class MilkPermissionExtensions
+                 if (p != null && !p.Destroyed && !list.Contains(p))
+                     list.Add(p);
+         }
+-        foreach (DirectPawnRelation rel in producer.relations.DirectRelations)
+-        {
+-            if (rel.def != PawnRelationDefOf.Lover
+-                && rel.def != PawnRelationDefOf.Fiance
+-                && rel.def != PawnRelationDefOf.Spouse)
+-                continue;
+-            if (rel.otherPawn != null && !rel.otherPawn.Destroyed && !list.Contains(rel.otherPawn))
+-                list.Add(rel.otherPawn);
+-        }
+         return list;
+     }
+ 
+diff --git a/Source/MilkCum/UI/FluidAccessSnapshot.cs b/Source/MilkCum/UI/FluidAccessSnapshot.cs
+index ed4167e3..5c5c7b2c 100644
+--- a/Source/MilkCum/UI/FluidAccessSnapshot.cs
++++ b/Source/MilkCum/UI/FluidAccessSnapshot.cs
+@@ -35,6 +35,7 @@ public sealed class FluidAccessSnapshot
+     public string MutualPartnerLabel;
+     public string ProducerLabel;
+     public string KeyholderLabel;
++    public string WearAssimDetail;
+     public bool HasNano;
+     public Comp_NanoBodysuit Nano;
+ 
+@@ -143,6 +144,20 @@ public sealed class FluidAccessSnapshot
+         {
+             s.AssimProgress = Mathf.Clamp01(assim.cachedOverallProgress);
+             s.FullyAssimilated = assim.cachedIsFullyAssimilated || s.AssimProgress >= 0.999f;
++            var wDet = new List<string>(4);
++            if (assim.cachedHasResonanceStrong)
++                wDet.Add("共鸣：强");
++            else if (assim.cachedHasResonanceMild)
++                wDet.Add("共鸣：轻");
++            if (assim.regrowthProgress > 0.001f && !assim.regrowthTargetLabel.NullOrEmpty())
++                wDet.Add($"再生：{assim.regrowthTargetLabel} {assim.regrowthProgress.ToStringPercent()}");
++            try
++            {
++                string extra = assim.CompTipStringExtra;
++                if (!extra.NullOrEmpty()) wDet.Add(extra);
++            }
++            catch { }
++            s.WearAssimDetail = wDet.Count > 0 ? string.Join("\n", wDet) : null;
+         }
+ 
+         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(pawn);
+@@ -404,10 +419,9 @@ public sealed class FluidAccessSnapshot
+                 : "MilkCum.FluidAccessPumpBasic".Translate();
+         }
+ 
+-        var foot = new List<string>(3);
+-        if (locked) foot.Add("🔒 " + "MilkCum.FluidAccessLockedShort".Translate());
+-        else foot.Add("MilkCum.FluidAccessUnlockedShort".Translate());
++        var foot = new List<string>(2);
+         if (pumpOn) foot.Add("MilkCum.FluidAccessGenitalPumpOn".Translate(pumpLabel ?? ""));
++        else foot.Add(locked ? "🔒 " + "MilkCum.FluidAccessLockedShort".Translate() : "MilkCum.FluidAccessUnlockedShort".Translate());
+         s.GenitalFooter = string.Join(" · ", foot);
+         s.GenitalLockBlock = BuildLockBlock(pawn, nano, "genitals");
+         s.GenitalDeviceBlock = BuildDeviceBlock(pawn, nano, "genitals");
+diff --git a/Source/MilkCum/UI/Window_ProducerRestrictions.Cards.cs b/Source/MilkCum/UI/Window_ProducerRestrictions.Cards.cs
+index 169538f1..22f868fe 100644
+--- a/Source/MilkCum/UI/Window_ProducerRestrictions.Cards.cs
++++ b/Source/MilkCum/UI/Window_ProducerRestrictions.Cards.cs
+@@ -309,7 +309,13 @@ public partial class Window_ProducerRestrictions
+             : "MilkCum.FluidAccessRemoteNeed".Translate(Mathf.RoundToInt(s.AssimProgress * 100f));
+         Widgets.Label(new Rect(x2, y2, colW, 36f), assim);
+         y2 += 40f;
+-        if (!s.WearLeft.NullOrEmpty())
++        if (!s.WearAssimDetail.NullOrEmpty())
++        {
++            float dh = Mathf.Min(110f, Text.CalcHeight(s.WearAssimDetail, colW) + 2f);
++            Widgets.Label(new Rect(x2, y2, colW, dh), s.WearAssimDetail);
++            y2 += dh + 4f;
++        }
++        else if (!s.WearLeft.NullOrEmpty())
+         {
+             Widgets.Label(new Rect(x2, y2, colW, 80f), s.WearLeft);
+             y2 += 84f;
+diff --git a/Source/MilkCum/UI/Window_ProducerRestrictions.cs b/Source/MilkCum/UI/Window_ProducerRestrictions.cs
+index 7fed71fb..25511793 100644
+--- a/Source/MilkCum/UI/Window_ProducerRestrictions.cs
++++ b/Source/MilkCum/UI/Window_ProducerRestrictions.cs
+@@ -366,11 +366,13 @@ public partial class Window_ProducerRestrictions : Window
+             {
+                 List<Pawn> consumeList = mode == ConsumeLabelMode.Cum ? comp.allowedCumConsumers : comp.allowedConsumers;
+                 bool cumOnly = mode == ConsumeLabelMode.Cum;
++                bool cForceOn = cumOnly ? cumForceOn : (bothOverview ? (forceLockOn || cumForceOn) : forceLockOn);
++                bool cForceClosed = cumOnly ? cumForceClosed : (bothOverview ? (forceClosed || cumForceClosed) : forceClosed);
+                 DrawCheckColumn(new Rect(boxX, row.y + 3f, 24f, 24f), consumeList, p,
+                     IsConsumerCandidate(p) || (consumeList?.Contains(p) ?? false),
+-                    lockOverride: cumOnly ? (cumForceOn || cumForceClosed) : (forceLockOn || forceClosed),
+-                    forceOn: cumOnly ? cumForceOn : forceLockOn,
+-                    forceClosed: cumOnly ? cumForceClosed : forceClosed);
++                    lockOverride: cForceOn || cForceClosed,
++                    forceOn: cForceOn,
++                    forceClosed: cForceClosed);
+             }
+             ry += RowH;
+         }

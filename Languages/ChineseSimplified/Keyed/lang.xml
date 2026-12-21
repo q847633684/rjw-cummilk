@@ -1205,5 +1205,14 @@
   <MilkCum.FluidAccessBuiltinCatheter>内置导尿管</MilkCum.FluidAccessBuiltinCatheter>
   <MilkCum.FluidAccessBreastTempEngorged>涨奶 / 乳腺充盈中</MilkCum.FluidAccessBreastTempEngorged>
   <MilkCum.FluidAccessTagMutualShort>互绑：{0}</MilkCum.FluidAccessTagMutualShort>
+  <MilkCum.FluidAccessHealthTotalMax>总奶量 / 上限：{0} / {1}</MilkCum.FluidAccessHealthTotalMax>
+  <MilkCum.FluidAccessHealthQualityParity>品质 / 胎次：{0} · 第 {1} 胎</MilkCum.FluidAccessHealthQualityParity>
+  <MilkCum.FluidAccessHealthParityOnly>胎次：第 {0} 胎</MilkCum.FluidAccessHealthParityOnly>
+  <MilkCum.FluidAccessHealthLeftRight>左右乳状态：左 {0} · 右 {1}</MilkCum.FluidAccessHealthLeftRight>
+  <MilkCum.FluidAccessHealthPumpStim>异常 / 兴奋：泵刺激兴奋中</MilkCum.FluidAccessHealthPumpStim>
+  <MilkCum.FluidAccessHealthWombInfuse>子宫灌入：{0} · {1}</MilkCum.FluidAccessHealthWombInfuse>
+  <MilkCum.FluidAccessHealthAnusState>后庭状态：{0}</MilkCum.FluidAccessHealthAnusState>
+  <MilkCum.FluidAccessHealthAnusPlugDevice>体内塞具：纳米衣内置肛塞</MilkCum.FluidAccessHealthAnusPlugDevice>
+  <MilkCum.FluidAccessHealthAnusInfuse>后庭灌入：{0} · {1}</MilkCum.FluidAccessHealthAnusInfuse>
 </LanguageData>
 

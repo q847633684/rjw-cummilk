@@ -1205,5 +1205,14 @@
   <MilkCum.FluidAccessBuiltinCatheter>Built-in catheter</MilkCum.FluidAccessBuiltinCatheter>
   <MilkCum.FluidAccessBreastTempEngorged>Engorged / breast fullness high</MilkCum.FluidAccessBreastTempEngorged>
   <MilkCum.FluidAccessTagMutualShort>Mutual: {0}</MilkCum.FluidAccessTagMutualShort>
+  <MilkCum.FluidAccessHealthTotalMax>Total milk / cap: {0} / {1}</MilkCum.FluidAccessHealthTotalMax>
+  <MilkCum.FluidAccessHealthQualityParity>Quality / parity: {0} · #{1}</MilkCum.FluidAccessHealthQualityParity>
+  <MilkCum.FluidAccessHealthParityOnly>Parity: #{0}</MilkCum.FluidAccessHealthParityOnly>
+  <MilkCum.FluidAccessHealthLeftRight>Left / right: L {0} · R {1}</MilkCum.FluidAccessHealthLeftRight>
+  <MilkCum.FluidAccessHealthPumpStim>Abnormal / stim: pump stimulation active</MilkCum.FluidAccessHealthPumpStim>
+  <MilkCum.FluidAccessHealthWombInfuse>Womb infusion: {0} · {1}</MilkCum.FluidAccessHealthWombInfuse>
+  <MilkCum.FluidAccessHealthAnusState>Anus state: {0}</MilkCum.FluidAccessHealthAnusState>
+  <MilkCum.FluidAccessHealthAnusPlugDevice>Inserted plug: built-in nano anal plug</MilkCum.FluidAccessHealthAnusPlugDevice>
+  <MilkCum.FluidAccessHealthAnusInfuse>Anus infusion: {0} · {1}</MilkCum.FluidAccessHealthAnusInfuse>
 </LanguageData>
 

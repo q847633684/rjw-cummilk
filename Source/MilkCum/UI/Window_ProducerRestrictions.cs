@@ -366,11 +366,13 @@ public partial class Window_ProducerRestrictions : Window
             {
                 List<Pawn> consumeList = mode == ConsumeLabelMode.Cum ? comp.allowedCumConsumers : comp.allowedConsumers;
                 bool cumOnly = mode == ConsumeLabelMode.Cum;
+                bool cForceOn = cumOnly ? cumForceOn : (bothOverview ? (forceLockOn || cumForceOn) : forceLockOn);
+                bool cForceClosed = cumOnly ? cumForceClosed : (bothOverview ? (forceClosed || cumForceClosed) : forceClosed);
                 DrawCheckColumn(new Rect(boxX, row.y + 3f, 24f, 24f), consumeList, p,
                     IsConsumerCandidate(p) || (consumeList?.Contains(p) ?? false),
-                    lockOverride: cumOnly ? (cumForceOn || cumForceClosed) : (forceLockOn || forceClosed),
-                    forceOn: cumOnly ? cumForceOn : forceLockOn,
-                    forceClosed: cumOnly ? cumForceClosed : forceClosed);
+                    lockOverride: cForceOn || cForceClosed,
+                    forceOn: cForceOn,
+                    forceClosed: cForceClosed);
             }
             ry += RowH;
         }
