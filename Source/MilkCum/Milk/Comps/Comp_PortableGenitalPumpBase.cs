@@ -3,6 +3,7 @@ using Cumpilation;
 using Cumpilation.Gathering;
 using MilkCum.Core;
 using MilkCum.Milk.HarmonyPatches;
+using MilkCum.Milk.Fluids;
 using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
 using RimWorld;
@@ -44,7 +45,10 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
 
     bool autoPump = true;
     bool forcedMode;
+    /// <summary>待送出量（方案 A：泵本身不储液）。接入集液袋/对连时即时送出；按件计的去处只留不足 1 件的零头；对连暂停/部分入袋时暂存等待重试。旧档数值照常读入。</summary>
     float storedFluid;
+    /// <summary>暂存量对应的流体，便于没有新产出时也能重试送出。</summary>
+    SexFluidDef storedFluidDef;
     float stimProgress;
     int lastWearerId = -1;
 
@@ -59,11 +63,15 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
     {
         if (autoPump == on) return;
         autoPump = on;
+        MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
     }
 
     internal void SetForcedMode(bool on)
     {
+        bool prev = forcedMode;
         forcedMode = on && IsLockedPump;
+        if (prev != forcedMode)
+            MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
     }
 
     protected abstract string AutoScribeKey { get; }
@@ -201,6 +209,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         Scribe_Values.Look(ref autoPump, AutoScribeKey, true);
         Scribe_Values.Look(ref forcedMode, $"{KeyPrefix}ForcedMode", false);
         Scribe_Values.Look(ref storedFluid, StoredScribeKey, 0f);
+        Scribe_Defs.Look(ref storedFluidDef, StoredScribeKey + "Def");
         Scribe_Values.Look(ref stimProgress, $"{KeyPrefix}StimProgress", 0f);
         Scribe_Values.Look(ref lastWearerId, $"{KeyPrefix}LastWearerId", -1);
     }
@@ -224,6 +233,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         if (!MilkCum.Milk.Helpers.NanoBodysuitUtility.NanoPumpShouldRun(apparel, breast: false)) return;
         Pawn wearer = apparel.Wearer;
         if (wearer == null || wearer.Dead || wearer.Downed || !wearer.Spawned) return;
+        RetryStoredFluids(wearer);
 
         if (!IsLockedPump && forcedMode)
             forcedMode = false;
@@ -262,7 +272,8 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
                 Mathf.Max(0f, BaseProps.maxFluidPerOrgasm),
                 SampleFluid(wearer, out SexFluidDef orgasmFluidDef) * LatexAssimilationSystem.GetGenitalYieldMultiplier(wearer));
 
-            TriggerPumpOrgasm(wearer, forcedActive);
+            if (!DeferOrgasmToVaginaPump(wearer))
+                TriggerPumpOrgasm(wearer, forcedActive);
 
             if (orgasmFluidDef != null && orgasmFluid > 0f)
                 AccumulateAndEmit(wearer, orgasmFluidDef, orgasmFluid);
@@ -273,6 +284,20 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
                 break;
             }
         }
+    }
+
+    /// <summary>
+    /// 扶她穿戴同时带吸阴/吸精组件的纳米衣时，两个组件都会 tick；高潮只由吸阴泵触发一次，吸精泵仍照常采集产出。
+    /// </summary>
+    bool DeferOrgasmToVaginaPump(Pawn wearer)
+    {
+        if (this is not Comp_PortableCumPump) return false;
+        Comp_PortableVaginaPump vag = parent?.TryGetComp<Comp_PortableVaginaPump>();
+        if (vag == null || !vag.AutoPump || !HasVagina(wearer)) return false;
+        if (RjwBondageHelper.IsOtherGenitalChastityBlocking(wearer)) return false;
+        if (vag.ShouldPauseForFatigue(wearer, vag.ForcedMode)) return false;
+        float cap = vag.SampleFluid(wearer, out SexFluidDef f) * LatexAssimilationSystem.GetGenitalYieldMultiplier(wearer);
+        return f != null && cap >= vag.BaseProps.minFluid;
     }
 
     [System.ThreadStatic]
@@ -312,30 +337,71 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
     /// <summary>泵开着且未被其它贞操挡时，每 Rare 一次；吸阴泵用来抽 Cumflation。</summary>
     protected virtual void OnPumpRareTick(Pawn wearer, float hours, float health, float pumpWant) { }
 
+    /// <summary>重试之前暂存的量（对连暂停、部分入袋、旧档缓冲）。</summary>
+    protected virtual void RetryStoredFluids(Pawn wearer)
+    {
+        if (storedFluid <= 1e-4f) return;
+        SexFluidDef f = storedFluidDef;
+        if (f == null)
+        {
+            SampleFluid(wearer, out f);
+            f ??= DefOfs.Cum;
+        }
+        TryEmitBufferedFluid(wearer, f, ref storedFluid);
+    }
+
     protected void AccumulateAndEmit(Pawn wearer, SexFluidDef fluid, ref float buffer, float gained, Pawn cumProducerStamp = null)
     {
         buffer += gained;
         TryEmitBufferedFluid(wearer, fluid, ref buffer, cumProducerStamp);
     }
 
+    /// <summary>接入集液袋或互绑对连时即时送出，不等满 1 件。返回 true 表示已按液体路线处理。</summary>
+    bool TryStreamFluid(Pawn wearer, SexFluidDef fluid, float fluidPerItem, ThingDef itemDef, ref float buffer, Pawn stampProducer)
+    {
+        PumpExternalConnection state = PumpExternalConnectionUtility.Resolve(wearer, out _, out _);
+        if (state != PumpExternalConnection.SterileBag && state != PumpExternalConnection.Interconnect)
+            return false;
+        if (buffer <= 1e-4f) return true;
+        const float perItem = PortablePumpBedDrainHelper.FluidPerBottledItem;
+        float amount = buffer / fluidPerItem * perItem;
+        if (amount <= 0f) return true;
+        if (!PumpExternalConnectionUtility.TryRouteFluid(wearer, KindForItem(itemDef), amount, stampProducer ?? wearer, null, out float unrouted))
+            return false;
+        buffer = Mathf.Clamp(unrouted / perItem * fluidPerItem, 0f, buffer);
+        if (buffer <= 1e-4f) buffer = 0f;
+        return true;
+    }
+
     protected void TryEmitBufferedFluid(Pawn wearer, SexFluidDef fluid, ref float buffer, Pawn cumProducerStamp = null)
     {
         if (fluid == null || !GatheringUtility.TryGetItemStep(fluid, out float fluidPerItem, out ThingDef itemDef))
+            return;
+        if (fluidPerItem > 0f && TryStreamFluid(wearer, fluid, fluidPerItem, itemDef, ref buffer, cumProducerStamp))
             return;
         while (buffer >= fluidPerItem - 1e-4f)
         {
             buffer -= fluidPerItem;
             if (buffer < 0f) buffer = 0f;
-            EmitOne(wearer, itemDef, cumProducerStamp);
+            float back = EmitOne(wearer, itemDef, cumProducerStamp);
+            if (back > 0.0001f)
+            {
+                buffer += back * fluidPerItem;
+                break;
+            }
         }
     }
 
     void AccumulateAndEmit(Pawn wearer, SexFluidDef fluid, float gained)
-        => AccumulateAndEmit(wearer, fluid, ref storedFluid, gained);
-
-    void EmitOne(Pawn wearer, ThingDef itemDef, Pawn cumProducerStamp = null)
     {
-        if (itemDef == null) return;
+        storedFluidDef = fluid;
+        AccumulateAndEmit(wearer, fluid, ref storedFluid, gained);
+    }
+
+    /// <summary>返回未送出的比例（0～1）；&gt;0 表示对连暂停或部分入袋，调用方折回缓冲。</summary>
+    float EmitOne(Pawn wearer, ThingDef itemDef, Pawn cumProducerStamp = null)
+    {
+        if (itemDef == null) return 0f;
         Pawn stampProducer = cumProducerStamp ?? wearer;
         bool setHook = cumProducerStamp != null;
         if (setHook)
@@ -365,15 +431,46 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
             donor.vitality = GenitalStateSync.ComputeSpermVitality(stampProducer);
             donor.filledAtTick = Find.TickManager?.TicksGame ?? -1;
         }
+        // 外接优先级：互联-导管 > 床边站 > 集液袋 > 未接入（浸湿/漏地）
+        InfusedFluidKind routeKind = KindForItem(itemDef);
+        if (PumpExternalConnectionUtility.TryRouteFluid(wearer, routeKind, 0.2f, stampProducer, thing, out float unrouted))
+        {
+            if (unrouted > 0.0001f && !thing.Destroyed) thing.Destroy();
+            return Mathf.Clamp01(unrouted / 0.2f);
+        }
         if (PortablePumpBedDrainHelper.TryRouteFromBed(wearer, thing))
-            return;
-        if (wearer.inventory?.innerContainer != null
-            && wearer.inventory.innerContainer.TryAdd(thing, canMergeWithExistingStacks: true))
-            return;
+            return 0f;
+        // 未接入：不进背包长期囤积；漏地/销毁（上锁无法自关泵时浸湿效果由其它系统处理）
         if (wearer.Map != null)
-            GenPlace.TryPlaceThing(thing, wearer.Position, wearer.Map, ThingPlaceMode.Near);
+        {
+            try { FilthMaker.TryMakeFilth(wearer.Position, wearer.Map, ThingDefOf.Filth_Dirt, 1); } catch { }
+            thing.Destroy();
+        }
         else
             thing.Destroy();
+        return 0f;
+    }
+
+    /// <summary>按收集 Def 把瓶装物对应回液体种类；对不上时默认精液。</summary>
+    static InfusedFluidKind KindForItem(ThingDef itemDef)
+    {
+        if (itemDef == null) return InfusedFluidKind.Cum;
+        foreach (Cumpilation.Gathering.FluidGatheringDef g in DefDatabase<Cumpilation.Gathering.FluidGatheringDef>.AllDefsListForReading)
+        {
+            if (g?.thingDef != itemDef) continue;
+            string f = g.fluidDef?.defName ?? "";
+            if (f.IndexOf("GirlCum", System.StringComparison.OrdinalIgnoreCase) >= 0) return InfusedFluidKind.GirlCum;
+            if (f.IndexOf("Milk", System.StringComparison.OrdinalIgnoreCase) >= 0) return InfusedFluidKind.Milk;
+            if (f.IndexOf("Latex", System.StringComparison.OrdinalIgnoreCase) >= 0) return InfusedFluidKind.LivingLatex;
+            if (f.IndexOf("Urine", System.StringComparison.OrdinalIgnoreCase) >= 0) return InfusedFluidKind.Urine;
+            return InfusedFluidKind.Cum;
+        }
+        string n = itemDef.defName ?? "";
+        if (n.IndexOf("GirlCum", System.StringComparison.OrdinalIgnoreCase) >= 0) return InfusedFluidKind.GirlCum;
+        if (n.IndexOf("Milk", System.StringComparison.OrdinalIgnoreCase) >= 0) return InfusedFluidKind.Milk;
+        if (n.IndexOf("Latex", System.StringComparison.OrdinalIgnoreCase) >= 0) return InfusedFluidKind.LivingLatex;
+        if (n.IndexOf("Urine", System.StringComparison.OrdinalIgnoreCase) >= 0) return InfusedFluidKind.Urine;
+        return InfusedFluidKind.Cum;
     }
 
     public override string CompInspectStringExtra()
@@ -382,8 +479,9 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         string mode = ForcedMode
             ? "MilkCum.PortableGenitalPumpModeForced".Translate()
             : "MilkCum.PortableGenitalPumpModeNormal".Translate();
-        string stored = $"{KeyPrefix}Stored".Translate(storedFluid.ToString("F1"));
-        string s = state + "\n" + mode + "\n" + stored;
+        string s = state + "\n" + mode;
+        if (storedFluid > 1e-3f)
+            s += "\n" + $"{KeyPrefix}Stored".Translate(storedFluid.ToString("F1"));
         if (parent is Apparel ap && ap.Wearer != null)
         {
             SyncWearer(ap.Wearer);

@@ -17,4 +17,9 @@
 		<label>underwear (bottom)</label>
 		<drawOrder>-45</drawOrder>
 	</ApparelLayerDef>
+	<ApparelLayerDef>
+		<defName>MilkCum_Catheter</defName>
+		<label>catheter</label>
+		<drawOrder>-40</drawOrder>
+	</ApparelLayerDef>
 </Defs>

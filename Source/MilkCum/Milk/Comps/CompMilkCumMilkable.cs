@@ -72,6 +72,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     internal List<Pawn> allowedMachineMilkers = new();
     /// <summary>谁可吃奶/精液制品。空=仅自己。见 7.4。</summary>
     internal List<Pawn> allowedConsumers = new();
+    internal List<Pawn> allowedCumConsumers = new();
     /// <summary>是否已做过吸奶名单默认预填；为 true 后空名单不再回填。</summary>
     private bool sucklersDefaultsApplied;
     private int updateTick = 0;
@@ -403,6 +404,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         Scribe_Collections.Look(ref allowedHandMilkers, "AllowedHandMilkers", LookMode.Reference);
         Scribe_Collections.Look(ref allowedMachineMilkers, "AllowedMachineMilkers", LookMode.Reference);
         Scribe_Collections.Look(ref allowedConsumers, "AllowedConsumers", LookMode.Reference);
+        Scribe_Collections.Look(ref allowedCumConsumers, "AllowedCumConsumers", LookMode.Reference);
         Scribe_Values.Look(ref sucklersDefaultsApplied, "SucklersDefaultsApplied", false);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {

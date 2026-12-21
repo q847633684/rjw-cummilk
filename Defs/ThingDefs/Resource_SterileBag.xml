@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="ResourceBase">
+    <defName>MilkCum_SterileBag</defName>
+    <label>sterile bag</label>
+    <description>A sterile collection bag for pumps and catheters. Hang low to drain or high to infuse when a catheter valve is open. Tints by fluid contents.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>Things/Item/Resource/Cloth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>0.08</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+      <MarketValue>8</MarketValue>
+    </statBases>
+    <stackLimit>1</stackLimit>
+    <tradeability>All</tradeability>
+    <thingCategories>
+      <li>MilkCum_FluidCare</li>
+    </thingCategories>
+    <comps>
+      <li Class="MilkCum.Milk.Fluids.CompProperties_SterileBag">
+        <capacity>1</capacity>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

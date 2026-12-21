@@ -16,6 +16,7 @@ public static class MilkQualityIngestPatch
     {
         if (ingester == null || __instance == null) return;
         IdeoCompat.NotifyIngestedHumanMilkProduct(ingester, __instance);
+        IdeoCompat.NotifyMilkProductProvided(ingester, __instance);
         MilkQualityHelper.ApplyIngestThoughtsFromThing(ingester, __instance);
         DubsBadHygieneCompat.RestoreThirstFromMilkIngest(ingester, __instance);
     }

@@ -92,7 +92,10 @@ public class PawnColumnWorker_MilkFullness : PawnColumnWorker_MilkTextCenter
         float totalPct = SortValue(pawn);
 
         var sb = new StringBuilder();
+        sb.AppendLine("MilkCum.MilkFullnessColumnTipProduct".Translate(MilkTableCellFormat.ProductLabel(pawn)));
         sb.AppendLine("MilkCum.MilkFullnessColumnTipBody".Translate(totalPct.ToStringPercent()));
+        sb.AppendLine("MilkCum.MilkFullnessColumnTipDays".Translate(MilkTableCellFormat.RemainingDaysText(pawn)));
+        sb.AppendLine("MilkCum.MilkFullnessColumnTipDose".Translate(MilkTableCellFormat.EquivalentDoseText(pawn)));
         if (Mathf.Abs(leftPct - rightPct) >= ImbalanceEps)
             sb.AppendLine("MilkCum.MilkFullnessColumnTipSides".Translate(
                 leftPct.ToStringPercent(), rightPct.ToStringPercent()));

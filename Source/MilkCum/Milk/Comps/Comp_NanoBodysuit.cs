@@ -25,9 +25,16 @@ public class Comp_NanoBodysuit : ThingComp
     bool hoodLocked;
     bool breastsLocked;
     bool genitalsLocked;
+    bool anusLocked;
+    bool urethraLocked;
     bool openBreasts;
     bool openGenitals;
     bool openAnus;
+    bool openUrethra;
+    bool catheterValveOpen;
+    MilkCum.Milk.Fluids.BagHangPosition catheterHangPos = MilkCum.Milk.Fluids.BagHangPosition.None;
+    Thing attachedSterileBag;
+    bool hasBuiltInCatheter = true;
     NanoPumpMode breastPumpMode = NanoPumpMode.Basic;
     NanoPumpMode genitalPumpMode = NanoPumpMode.Basic;
     NanoHoodForm hoodBeforeNeed = NanoHoodForm.None;
@@ -40,6 +47,9 @@ public class Comp_NanoBodysuit : ThingComp
     bool aiOpenedBreasts;
     bool aiOpenedGenitals;
     bool aiOpenedAnus;
+    // 肛塞是否佩戴：与后庭开口 openAnus 分开保存。旧档没有此项时按旧规则（有身体且后庭未开口 = 戴着）迁移。
+    bool plugWorn = true;
+    bool plugWornSaved;
 
     CompProperties_NanoBodysuit Props => (CompProperties_NanoBodysuit)props;
 
@@ -53,14 +63,24 @@ public class Comp_NanoBodysuit : ThingComp
     public bool HoodLocked => IsHololocked && hoodLocked;
     public bool BreastsLocked => IsHololocked && breastsLocked;
     public bool GenitalsLocked => IsHololocked && genitalsLocked;
+    public bool AnusLocked => IsHololocked && anusLocked;
+    public bool UrethraLocked => IsHololocked && urethraLocked;
     public bool OpenBreasts => openBreasts;
     public bool OpenGenitals => openGenitals;
     public bool OpenAnus => openAnus;
+    public bool OpenUrethra => openUrethra;
+    public bool CatheterValveOpen => catheterValveOpen;
+    public MilkCum.Milk.Fluids.BagHangPosition CatheterHangPos => catheterHangPos;
+    public Thing AttachedSterileBag => attachedSterileBag;
+    public bool HasBuiltInCatheter => hasBuiltInCatheter;
+    public bool IsCatheterControlLocked => UrethraLocked || GenitalsLocked;
     public NanoPumpMode BreastPumpMode => breastPumpMode;
     public NanoPumpMode GenitalPumpMode => genitalPumpMode;
     public bool MouthCovered => hoodForm == NanoHoodForm.Hood || hoodForm == NanoHoodForm.Cat;
     public bool EarsCovered => hoodForm != NanoHoodForm.None;
     public bool AddedPlug => addedPlug;
+    /// <summary>肛塞是否佩戴（独立于后庭开口）。</summary>
+    public bool PlugWorn => plugWorn;
     public bool TransparentMode => bodyStyle == NanoVisualStyle.Transparent;
 
     public override void PostExposeData()
@@ -73,9 +93,16 @@ public class Comp_NanoBodysuit : ThingComp
         Scribe_Values.Look(ref hoodLocked, "MilkCum.NanoHoodLocked", false);
         Scribe_Values.Look(ref breastsLocked, "MilkCum.NanoBreastsLocked", false);
         Scribe_Values.Look(ref genitalsLocked, "MilkCum.NanoGenitalsLocked", false);
+        Scribe_Values.Look(ref anusLocked, "MilkCum.NanoAnusLocked", false);
+        Scribe_Values.Look(ref urethraLocked, "MilkCum.NanoUrethraLocked", false);
         Scribe_Values.Look(ref openBreasts, "MilkCum.NanoOpenBreasts", false);
         Scribe_Values.Look(ref openGenitals, "MilkCum.NanoOpenGenitals", false);
         Scribe_Values.Look(ref openAnus, "MilkCum.NanoOpenAnus", false);
+        Scribe_Values.Look(ref openUrethra, "MilkCum.NanoOpenUrethra", false);
+        Scribe_Values.Look(ref catheterValveOpen, "MilkCum.NanoCatheterValveOpen", false);
+        Scribe_Values.Look(ref catheterHangPos, "MilkCum.NanoCatheterHangPos", MilkCum.Milk.Fluids.BagHangPosition.None);
+        Scribe_References.Look(ref attachedSterileBag, "MilkCum.NanoAttachedSterileBag");
+        Scribe_Values.Look(ref hasBuiltInCatheter, "MilkCum.NanoHasBuiltInCatheter", true);
         Scribe_Values.Look(ref breastPumpMode, "MilkCum.NanoBreastPumpMode", NanoPumpMode.Basic);
         Scribe_Values.Look(ref genitalPumpMode, "MilkCum.NanoGenitalPumpMode", NanoPumpMode.Basic);
         Scribe_Values.Look(ref hoodBeforeNeed, "MilkCum.NanoHoodBeforeNeed", NanoHoodForm.None);
@@ -83,6 +110,11 @@ public class Comp_NanoBodysuit : ThingComp
         Scribe_Values.Look(ref lastBodyNeedTick, "MilkCum.NanoLastBodyNeed", -99999);
         Scribe_Values.Look(ref lastMouthNeedTick, "MilkCum.NanoLastMouthNeed", -99999);
         Scribe_Values.Look(ref addedPlug, "MilkCum.NanoAddedPlug", false);
+        Scribe_Values.Look(ref plugWorn, "MilkCum.NanoPlugWorn", false);
+        if (Scribe.mode == LoadSaveMode.LoadingVars)
+            plugWornSaved = Scribe.loader?.curXmlParent?["MilkCum.NanoPlugWorn"] != null;
+        if (Scribe.mode == LoadSaveMode.PostLoadInit && !plugWornSaved)
+            plugWorn = bodyForm != NanoBodyForm.None && !openAnus;
         Scribe_Values.Look(ref bodyOpenedByAi, "MilkCum.NanoBodyAi", false);
         Scribe_Values.Look(ref hoodOpenedByAi, "MilkCum.NanoHoodAi", false);
         Scribe_Values.Look(ref aiOpenedBreasts, "MilkCum.NanoAiOpenBreasts", false);
@@ -109,6 +141,20 @@ public class Comp_NanoBodysuit : ThingComp
         if (pawn == null || pawn.Dead) return;
         TickAi(pawn);
         SyncEffects(pawn);
+        if (hasBuiltInCatheter)
+        {
+            MilkCum.Milk.Fluids.CatheterFlowUtility.TickCatheter(pawn, 250);
+            MilkCum.Milk.Fluids.CatheterLinkUtility.TickLinkedPair(pawn, 250);
+            MilkCum.Milk.Fluids.CatheterLinkUtility.TickMutualLatexBagResonance(pawn, 250);
+        }
+        else if (MilkCum.Milk.Fluids.CatheterUtility.GetWornCatheterComp(pawn) != null)
+        {
+            // 旧档可能同时穿着独立导尿管：由独立导尿管组件负责对连 tick，避免重复
+        }
+        else
+        {
+            MilkCum.Milk.Fluids.CatheterLinkUtility.TickMutualLatexBagResonance(pawn, 250);
+        }
     }
 
     public override string CompInspectStringExtra()
@@ -121,7 +167,7 @@ public class Comp_NanoBodysuit : ThingComp
             IsHololocked ? "MilkCum.NanoLocked".Translate() : "MilkCum.NanoUnlocked".Translate(),
             HoodLocked ? "MilkCum.NanoLocked".Translate() : "MilkCum.NanoUnlocked".Translate());
 
-        if (IsHololocked && (breastsLocked || genitalsLocked))
+        if (IsHololocked && (breastsLocked || genitalsLocked || anusLocked || urethraLocked))
         {
             var lockList = new List<string>(2);
             if (breastsLocked) lockList.Add("MilkCum.NanoBreastsLock".Translate());
@@ -129,12 +175,13 @@ public class Comp_NanoBodysuit : ThingComp
             s += "\n" + string.Join(" · ", lockList);
         }
 
-        if (openBreasts || openGenitals || openAnus)
+        if (openBreasts || openGenitals || openAnus || openUrethra)
         {
             var openList = new List<string>(3);
             if (openBreasts) openList.Add("MilkCum.NanoSlitBreasts".Translate());
             if (openGenitals) openList.Add("MilkCum.NanoSlitGenitals".Translate());
             if (openAnus) openList.Add("MilkCum.NanoSlitAnus".Translate());
+            if (openUrethra) openList.Add("MilkCum.NanoSlitUrethra".Translate());
             s += "\n" + "MilkCum.NanoOpeningsInspect".Translate(string.Join(", ", openList));
         }
         return s;
@@ -147,7 +194,53 @@ public class Comp_NanoBodysuit : ThingComp
             yield return g;
 
         Pawn wearer = Suit?.Wearer;
-        if (wearer == null || !wearer.IsColonistPlayerControlled || IsHololocked) yield break;
+        if (wearer == null || !wearer.IsColonistPlayerControlled) yield break;
+
+        if (hasBuiltInCatheter)
+        {
+            yield return new Command_Toggle
+            {
+                defaultLabel = catheterValveOpen
+                    ? "MilkCum.CatheterValveOpenLabel".Translate()
+                    : "MilkCum.CatheterValveClosedLabel".Translate(),
+                defaultDesc = "MilkCum.CatheterValveDesc".Translate(),
+                isActive = () => catheterValveOpen,
+                toggleAction = () =>
+                {
+                    bool next = !catheterValveOpen;
+                    var wearer = Suit?.Wearer;
+                    if (wearer == null) return;
+                    if (!IsCatheterControlLocked)
+                        SetCatheterValveOpen(next, byKeyholder: false);
+                    else
+                        MilkCum.Milk.Fluids.CatheterControlDispatch.TryApply(wearer, () => SetCatheterValveOpen(next, byKeyholder: true));
+                },
+                icon = TexCommand.ForbidOff,
+            };
+            yield return new Command_Action
+            {
+                defaultLabel = MilkCum.Milk.Fluids.Comp_Catheter.HangLabel(catheterHangPos),
+                defaultDesc = "MilkCum.CatheterHangDesc".Translate(),
+                action = () =>
+                {
+                    var next = catheterHangPos switch
+                    {
+                        MilkCum.Milk.Fluids.BagHangPosition.None => MilkCum.Milk.Fluids.BagHangPosition.LowDrain,
+                        MilkCum.Milk.Fluids.BagHangPosition.LowDrain => MilkCum.Milk.Fluids.BagHangPosition.HighInfuse,
+                        _ => MilkCum.Milk.Fluids.BagHangPosition.None,
+                    };
+                    var wearer = Suit?.Wearer;
+                    if (wearer == null) return;
+                    if (!IsCatheterControlLocked)
+                        SetCatheterHangPos(next, byKeyholder: false);
+                    else
+                        MilkCum.Milk.Fluids.CatheterControlDispatch.TryApply(wearer, () => SetCatheterHangPos(next, byKeyholder: true));
+                },
+                icon = TexCommand.Install,
+            };
+        }
+
+        if (IsHololocked) yield break;
 
         yield return new Command_Action
         {
@@ -234,7 +327,7 @@ public class Comp_NanoBodysuit : ThingComp
         return okBody || okHood;
     }
 
-    public bool SetOpening(bool? breasts = null, bool? genitals = null, bool? anus = null, bool ai = false, bool byKeyholder = false)
+    public bool SetOpening(bool? breasts = null, bool? genitals = null, bool? anus = null, bool ai = false, bool byKeyholder = false, bool? urethra = null)
     {
         bool changed = false;
 
@@ -256,9 +349,17 @@ public class Comp_NanoBodysuit : ThingComp
         }
         if (anus.HasValue && openAnus != anus.Value)
         {
-            if (!byKeyholder && IsHololocked)
+            if (!byKeyholder && AnusLocked)
             {
                 if (ai) anus = null;
+                else return false;
+            }
+        }
+        if (urethra.HasValue && openUrethra != urethra.Value)
+        {
+            if (!byKeyholder && UrethraLocked)
+            {
+                if (ai) urethra = null;
                 else return false;
             }
         }
@@ -283,6 +384,14 @@ public class Comp_NanoBodysuit : ThingComp
         {
             openAnus = anus.Value;
             aiOpenedAnus = ai && anus.Value;
+            // 打开开口时内置塞收起；关闭开口不自动戴回（戴回走肛塞按钮）
+            if (openAnus && plugWorn)
+                plugWorn = false;
+            changed = true;
+        }
+        if (urethra.HasValue && openUrethra != urethra.Value)
+        {
+            openUrethra = urethra.Value;
             changed = true;
         }
         if (ai && (aiOpenedBreasts || aiOpenedGenitals || aiOpenedAnus))
@@ -306,6 +415,7 @@ public class Comp_NanoBodysuit : ThingComp
         if (breastPumpMode == mode) return true;
         breastPumpMode = mode;
         SyncEffects(Suit?.Wearer);
+        MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(Suit?.Wearer);
         return true;
     }
 
@@ -318,12 +428,91 @@ public class Comp_NanoBodysuit : ThingComp
         if (genitalPumpMode == mode) return true;
         genitalPumpMode = mode;
         SyncEffects(Suit?.Wearer);
+        MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(Suit?.Wearer);
         return true;
     }
 
-    public void SetHoodLocked(bool locked) => hoodLocked = locked;
-    public void SetBreastsLocked(bool locked) => breastsLocked = locked;
-    public void SetGenitalsLocked(bool locked) => genitalsLocked = locked;
+    /// <summary>佩戴/撤去肛塞。只改肛塞，不动后庭开口。</summary>
+    public bool SetPlugWorn(bool worn, bool byKeyholder = false)
+    {
+        if (!byKeyholder && AnusLocked) return false;
+        if (plugWorn == worn) return true;
+        plugWorn = worn;
+        Pawn pawn = Suit?.Wearer;
+        SyncEffects(pawn);
+        Dirty(pawn);
+        return true;
+    }
+
+    public void SetHoodLocked(bool locked)
+    {
+        if (hoodLocked == locked) return;
+        hoodLocked = locked;
+        MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(Suit?.Wearer);
+    }
+    public void SetBreastsLocked(bool locked)
+    {
+        if (breastsLocked == locked) return;
+        breastsLocked = locked;
+        MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(Suit?.Wearer);
+    }
+    public void SetGenitalsLocked(bool locked)
+    {
+        if (genitalsLocked == locked) return;
+        genitalsLocked = locked;
+        MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(Suit?.Wearer);
+    }
+    public void SetAnusLocked(bool locked)
+    {
+        if (anusLocked == locked) return;
+        anusLocked = locked;
+        MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(Suit?.Wearer);
+    }
+
+    public void SetUrethraLocked(bool locked)
+    {
+        if (urethraLocked == locked) return;
+        urethraLocked = locked;
+        MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(Suit?.Wearer);
+    }
+
+    public void SetCatheterValveOpen(bool open, bool byKeyholder = false)
+    {
+        if (!byKeyholder && IsCatheterControlLocked) return;
+        if (catheterValveOpen == open) return;
+        catheterValveOpen = open;
+        MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(Suit?.Wearer);
+    }
+
+    public void SetCatheterHangPos(MilkCum.Milk.Fluids.BagHangPosition hang, bool byKeyholder = false)
+    {
+        if (!byKeyholder && IsCatheterControlLocked) return;
+        if (catheterHangPos == hang) return;
+        catheterHangPos = hang;
+        MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(Suit?.Wearer);
+    }
+
+    public bool AttachSterileBag(Thing bag)
+    {
+        if (bag == null || attachedSterileBag != null) return false;
+        if (bag.TryGetComp<MilkCum.Milk.Fluids.Comp_SterileBag>() == null) return false;
+        Pawn wearer = Suit?.Wearer;
+        if (bag.Spawned) bag.DeSpawn();
+        if (wearer?.inventory != null && bag.holdingOwner == null)
+            wearer.inventory.innerContainer.TryAdd(bag, true);
+        attachedSterileBag = bag;
+        bag.TryGetComp<MilkCum.Milk.Fluids.Comp_SterileBag>()?.ApplyDrawColor();
+        MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(wearer);
+        return true;
+    }
+
+    public Thing DetachSterileBag()
+    {
+        Thing bag = attachedSterileBag;
+        attachedSterileBag = null;
+        MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(Suit?.Wearer);
+        return bag;
+    }
 
     void MarkSwitched()
     {
@@ -376,7 +565,7 @@ public class Comp_NanoBodysuit : ThingComp
         SetHediff(pawn, MilkCumDefOf.MilkCum_NanoSuitWrapped, wrapped);
         SetHediff(pawn, MilkCumDefOf.MilkCum_NanoHoodMouth, Suit?.Wearer == pawn && MouthCovered);
         SetHediff(pawn, MilkCumDefOf.MilkCum_NanoHoodEars, Suit?.Wearer == pawn && EarsCovered);
-        SyncPlug(pawn, bodyActive && !openAnus);
+        SyncPlug(pawn, bodyActive && plugWorn);
         SyncPumps(bodyActive);
     }
 
@@ -442,6 +631,7 @@ public class Comp_NanoBodysuit : ThingComp
     static void Dirty(Pawn pawn)
     {
         pawn?.Drawer?.renderer?.SetAllGraphicsDirty();
+        MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(pawn);
     }
 
     public static string BodyLabel(NanoBodyForm form) => form switch

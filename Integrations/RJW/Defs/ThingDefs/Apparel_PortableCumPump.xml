@@ -4,7 +4,7 @@
 	<ThingDef ParentName="ApparelNoQualityBase">
 		<defName>MilkCum_PortableCumPump</defName>
 		<label>portable cum pump</label>
-		<description>A wearable cum pump that sits against bare skin (conflicts with chastity belts/cages, vagina pumps, and similar undergarments; outer pants can go over it). The wearer toggles it freely with no permission gate. While on it slowly draws penile cum into inventory bottles. Requires wearable pumps research.</description>
+		<description>A wearable cum pump that sits against bare skin (conflicts with chastity belts/cages, vagina pumps, and similar undergarments; outer pants can go over it). The wearer toggles it freely with no permission gate. While on it slowly draws penile cum and sends it to a linked partner catheter, a powered bedside collection station, or a sterile bag when connected; otherwise it spills onto the floor. Requires wearable pumps research.</description>
 		<techLevel>Industrial</techLevel>
 		<tickerType>Rare</tickerType>
 		<graphicData>

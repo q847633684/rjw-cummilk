@@ -1,41 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
+	<!-- Merged into RJW pawn tables (see Integrations/RJW/Patches/RJW_PawnTableDefs.xml). -->
 	<PawnColumnDef>
-		<defName>Milk_LifeStage</defName>
-		<label>Life stage</label>
-		<workerClass>MilkCum.UI.PawnColumnWorker_MilkLifeStage</workerClass>
-		<sortable>true</sortable>
-		<width>48</width>
-	</PawnColumnDef>
-
-	<PawnColumnDef>
-		<defName>Milk_CanBeFed</defName>
-		<label>Can be fed</label>
-		<workerClass>MilkCum.UI.PawnColumnWorker_MilkCanBeFed</workerClass>
-		<sortable>true</sortable>
-		<paintable>true</paintable>
-		<width>84</width>
-	</PawnColumnDef>
-
-	<PawnColumnDef>
-		<defName>Milk_MilkType</defName>
-		<label>Product</label>
-		<workerClass>MilkCum.UI.PawnColumnWorker_MilkType</workerClass>
-		<sortable>true</sortable>
-		<paintable>true</paintable>
-		<width>64</width>
-	</PawnColumnDef>
-	
- 	<PawnColumnDef>
-		<defName>Milk_Lactating</defName>
-		<label>Lactating</label>
-		<workerClass>MilkCum.UI.PawnColumnWorker_Lactating</workerClass>
-		<sortable>true</sortable>
-		<paintable>true</paintable>
-		<width>64</width>
-	</PawnColumnDef>
-	
- 	<PawnColumnDef>
 		<defName>Milk_Fullness</defName>
 		<label>Fullness</label>
 		<workerClass>MilkCum.UI.PawnColumnWorker_MilkFullness</workerClass>
@@ -45,33 +11,16 @@
 	</PawnColumnDef>
 
 	<PawnColumnDef>
-		<defName>Milk_RemainingDays</defName>
-		<label>Days left</label>
-		<workerClass>MilkCum.UI.PawnColumnWorker_MilkRemainingDays</workerClass>
-		<sortable>true</sortable>
-		<paintable>true</paintable>
-		<width>68</width>
-	</PawnColumnDef>
-
-	<PawnColumnDef>
-		<defName>Milk_EquivalentDose</defName>
-		<label>Eq. dose</label>
-		<workerClass>MilkCum.UI.PawnColumnWorker_MilkEquivalentDose</workerClass>
-		<sortable>true</sortable>
-		<paintable>true</paintable>
-		<width>68</width>
-	</PawnColumnDef>
-
-	<PawnColumnDef>
 		<defName>Milk_ProducerRestrictions</defName>
-		<label>Specify</label>
+		<label>Fluid access</label>
+		<headerTip>Fluid access: self hand/machine milking and who may suckle, hand-milk, machine-milk, or eat products.</headerTip>
 		<workerClass>MilkCum.UI.PawnColumnWorker_ProducerRestrictions</workerClass>
 		<sortable>false</sortable>
 		<paintable>false</paintable>
-		<width>100</width>
+		<width>110</width>
 	</PawnColumnDef>
-	
- 	<PawnColumnDef>
+
+	<PawnColumnDef>
 		<defName>Milk_Dev</defName>
 		<label>Lactating (Dev)</label>
 		<workerClass>MilkCum.UI.PawnColumnWorker_Dev</workerClass>

@@ -37,31 +37,7 @@ public static class GenitalAccess
 
     /// <summary>封精钥门 + 开着的吸精/吸阴泵能否被关掉。</summary>
     public static bool CanReachGenitals(Pawn actor, Pawn wearer, out string failKey)
-    {
-        failKey = null;
-        if (actor == null || wearer == null)
-        {
-            failKey = "MilkCum.FailGenitalChastityLocked";
-            return false;
-        }
-        if (!NanoBodysuitUtility.CanQueryGenitalAccess(wearer))
-        {
-            failKey = "MilkCum.NanoSuitBodyLocked";
-            return false;
-        }
-        if (RjwBondageHelper.WearingVaginaChastity(wearer)
-            && !RjwBondageHelper.CanUnlockAllGenitalSeals(actor, wearer))
-        {
-            failKey = "MilkCum.FailGenitalChastityLocked";
-            return false;
-        }
-        if (!Comp_PortableGenitalPumpBase.CanActorStopGenitalPumpForAccess(wearer, actor))
-        {
-            failKey = "MilkCum.FailGenitalChastityLocked";
-            return false;
-        }
-        return true;
-    }
+        => AccessGate.CanReachGenitals(actor, wearer, ignoreMasterLock: true, out failKey);
 
     public static bool Can(GenitalAccessKind kind, Pawn actor, Pawn wearer, out string failKey)
     {
@@ -90,7 +66,7 @@ public static class GenitalAccess
             return true;
         }
 
-        return CanReachGenitals(actor, wearer, out failKey);
+        return AccessGate.Can(AccessGateAction.Contact, actor, wearer, out failKey, AccessGatePart.Genitals);
     }
 
     public static bool ShouldFail(Pawn actor, Pawn wearer)
@@ -98,28 +74,18 @@ public static class GenitalAccess
 
     public static IEnumerable<Toil> Prepare(Pawn actor, Pawn wearer, JobDriver driver)
     {
-        bool resumePump = false;
+        AccessGateSession session = new AccessGateSession();
         yield return Toils_General.Do(delegate
         {
-            if (!NanoBodysuitUtility.TryOpenBodyForAccess(wearer, driver.job?.def, out string failKey))
-            {
-                if (!failKey.NullOrEmpty())
-                    Messages.Message(failKey.Translate(), actor, MessageTypeDefOf.RejectInput, false);
-                driver.EndJobWith(JobCondition.Incompletable);
-                return;
-            }
-            if (!Comp_PortableGenitalPumpBase.TryStopGenitalPumpForAccess(wearer, actor, out bool wasOn))
+            if (!AccessGate.TryPrepare(AccessGateAction.Contact, actor, wearer, AccessGatePart.Genitals, session))
             {
                 driver.EndJobWith(JobCondition.Incompletable);
                 return;
             }
-            resumePump = wasOn;
         });
-        foreach (Toil t in BondageMilkingToils.MaybeTempUnlockGenital(actor, wearer, driver))
-            yield return t;
         driver.AddFinishAction(delegate
         {
-            Comp_PortableGenitalPumpBase.TryResumeGenitalPumpAfterAccess(wearer, resumePump);
+            AccessGate.Restore(session);
         });
     }
 

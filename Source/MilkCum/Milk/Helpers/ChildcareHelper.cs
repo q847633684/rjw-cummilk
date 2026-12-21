@@ -290,6 +290,8 @@ public static class ChildcareHelper
                 LactationSocialHelper.NotifyBreastfeedAmbience(pawn);
                 LactationSocialHelper.RecordNursingBond(pawn, baby);
                 LactationSocialHelper.NotifyMilkConsumed(baby, pawn);
+                // 人奶供给戒律：哺乳也算向他人提供人奶
+                IdeoCompat.NotifyMilkProvided(baby, pawn);
                 LactationSocialHelper.TryMomTeaChatOnActivity(pawn);
                 MilkCum.Milk.World.GameComponent_MilkFlavorMemory.Get()?.RecordNonBioNurse(pawn, baby);
                 LactationSocialHelper.TryMilkEthicsAwkward(pawn, baby, isSuckle: true);

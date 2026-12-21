@@ -197,7 +197,8 @@ public static class NanoBodysuitUtility
         if (IsToiletNeedJob(need) || IsBodyNeedJob(need))
         {
             if (comp.OpenGenitals && comp.OpenAnus) return true;
-            if (comp.GenitalsLocked || comp.IsHololocked)
+            // 私处/后庭开口忽略整衣主锁；仅看部位锁
+            if (comp.GenitalsLocked || comp.AnusLocked)
             {
                 failKey = "MilkCum.NanoSuitBodyLocked";
                 return false;

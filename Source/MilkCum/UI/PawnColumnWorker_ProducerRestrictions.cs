@@ -9,7 +9,7 @@ using Verse;
 namespace MilkCum.UI;
 
 /// <summary>
-/// 指定列：左自挤手/机亮灭，右他人名单非零摘要（全零显示「空」）。点开 Window_ProducerRestrictions。
+/// 体液权限列：可选锁标 + 自挤手/机亮灭 + 他人名单摘要。点开 Window_ProducerRestrictions。
 /// </summary>
 public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
 {
@@ -26,6 +26,7 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
         public bool show;
         public bool showMilk;
         public bool hasCum;
+        public bool locked;
         public string summary;
         public bool selfHand;
         public bool selfMach;
@@ -43,7 +44,6 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
     static readonly Dictionary<int, CellCache> CellCaches = new();
     static readonly Dictionary<int, FlagsCache> FlagsCaches = new();
 
-    // OPT-01：徽章文案与宽度只译/量一次（Tiny 字号恒定）。
     static string _selfHandShort;
     static string SelfHandShort => _selfHandShort ??= "MilkCum.RestrictColSelfHandShort".Translate();
     static string _selfMachineShort;
@@ -71,6 +71,23 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
 
         Text.Font = GameFont.Tiny;
         float x = inner.x + BadgePad;
+
+        if (c.locked)
+        {
+            float lockW = 14f;
+            float lockH = Mathf.Min(16f, inner.height - 4f);
+            float ly = inner.y + (inner.height - lockH) * 0.5f;
+            Rect lockRect = new(x, ly, lockW, lockH);
+            Text.Anchor = TextAnchor.MiddleCenter;
+            GUI.color = new Color(1f, 0.85f, 0.35f);
+            Widgets.Label(lockRect, "🔒");
+            GUI.color = Color.white;
+            Text.Anchor = TextAnchor.UpperLeft;
+            x += lockW + BadgeGap;
+            if (Mouse.IsOver(lockRect) || Mouse.IsOver(rect))
+                TooltipHandler.TipRegion(rect, "MilkCum.FluidAccessLockedTip".Translate());
+        }
+
         if (c.showMilk)
         {
             float badgeH = Mathf.Min(16f, inner.height - 4f);
@@ -111,6 +128,8 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
             else
                 listTip = string.Format("MilkCum.RestrictColSummaryEatOnlyTip".Translate(), c.eat);
             string tip = "MilkCum.ProducerRestrictionsColumnTip".Translate();
+            if (c.locked)
+                tip = "MilkCum.FluidAccessLockedTip".Translate() + "\n" + tip;
             if (c.showMilk)
             {
                 string selfTip = string.Format(
@@ -152,6 +171,7 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
             show = true,
             showMilk = showMilk,
             hasCum = hasCum,
+            locked = FluidAccessUiHelper.HasAnyAccessLockOrSeal(pawn),
             summary = BuildListSummary(showMilk, suck, hand, mach, eat),
             selfHand = comp?.MilkSettings?.allowSelfHand ?? true,
             selfMach = comp?.MilkSettings?.allowSelfMachine ?? true,
@@ -164,7 +184,6 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
         return true;
     }
 
-    /// <summary>窗口关闭或名单改动后清掉该产主缓存，下帧重算摘要。</summary>
     internal static void ClearTransientCaches()
     {
         CellCaches.Clear();
@@ -202,7 +221,6 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
         Text.Anchor = TextAnchor.UpperLeft;
     }
 
-    /// <summary>只显示非零段；全零为「空」。数字占位用 string.Format，避免 Translate(int×N) 吃掉 {2}。</summary>
     internal static string BuildListSummary(bool showMilk, int suck, int hand, int mach, int eat)
     {
         if (!showMilk)
@@ -226,11 +244,9 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
         return sb.ToString();
     }
 
-    /// <summary>人形，或有产奶部位/动物预配置，或有射液生殖器 → 可开指定。</summary>
     internal static bool ShouldShowFor(Pawn pawn)
         => TryGetProducerFlags(pawn, out _, out _);
 
-    /// <summary>产奶列 / 射精列显隐；同 tick 缓存，表格与指定窗共用。</summary>
     internal static bool TryGetProducerFlags(Pawn pawn, out bool showMilk, out bool hasCum)
     {
         showMilk = false;
@@ -256,6 +272,6 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
     protected override string GetHeaderTip(PawnTable table)
         => "MilkCum.ProducerRestrictionsColumnTip".Translate();
 
-    public override int GetMinWidth(PawnTable table) => 108;
-    public override int GetOptimalWidth(PawnTable table) => 140;
+    public override int GetMinWidth(PawnTable table) => 100;
+    public override int GetOptimalWidth(PawnTable table) => 120;
 }

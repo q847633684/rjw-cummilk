@@ -4,7 +4,7 @@
 	<ThingDef ParentName="ApparelNoQualityBase">
 		<defName>MilkCum_PortableBreastPump</defName>
 		<label>portable breast pump</label>
-		<description>A wearable breast pump that sits against bare skin (conflicts with bras and breast chastity; T-shirts, collared shirts, and coats can go over it). The wearer toggles it freely with no permission gate. While on it keeps sucking — even empty — stimulating production; milk bottles into inventory when a full unit accumulates. Requires wearable pumps research.</description>
+		<description>A wearable breast pump that sits against bare skin (conflicts with bras and breast chastity; T-shirts, collared shirts, and coats can go over it). The wearer toggles it freely with no permission gate. While on it keeps sucking — even empty — stimulating production; milk goes to a linked partner catheter, a powered bedside collection station, or a sterile bag when connected; otherwise it is bottled and placed on the ground. Requires wearable pumps research.</description>
 		<techLevel>Industrial</techLevel>
 		<tickerType>Rare</tickerType>
 		<graphicData>

@@ -28,4 +28,11 @@ public class PawnColumnWorker_Dev : PawnColumnWorker
         }
     }
     public override bool VisibleCurrently => Prefs.DevMode && DebugSettings.godMode;
+
+    public override int GetMinWidth(PawnTable table)
+        => VisibleCurrently ? 120 : 0;
+
+    public override int GetOptimalWidth(PawnTable table)
+        => VisibleCurrently ? 120 : 0;
 }
+

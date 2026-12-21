@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>MilkCum_Catheter</defName>
+    <label>catheter</label>
+    <description>A simple catheter with a two-position valve. Flow direction comes from sterile bag hang height: low drains, high infuses. Can be locked.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Item/Resource/Cloth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>0.05</Mass>
+      <WorkToMake>1200</WorkToMake>
+      <EquipDelay>4</EquipDelay>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <costList>
+      <Cloth>15</Cloth>
+      <Steel>5</Steel>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>MilkCum_Research_NonPiercingGear</researchPrerequisite>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <recipeUsers>
+        <li>TableMachining</li>
+        <li>ElectricSmithy</li>
+        <li>FueledSmithy</li>
+        <li>CraftingSpot</li>
+      </recipeUsers>
+    </recipeMaker>
+    <thingCategories>
+      <li>MilkCum_PumpsPlugs</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>GenitalsBPG</li>
+      </bodyPartGroups>
+      <layers>
+        <li>MilkCum_Catheter</li>
+      </layers>
+      <tags>
+        <li>MilkCum</li>
+        <li>Industrial</li>
+      </tags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+    </apparel>
+    <comps>
+      <li Class="MilkCum.Milk.Fluids.CompProperties_Catheter" />
+      <li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel" />
+    </comps>
+  </ThingDef>
+</Defs>

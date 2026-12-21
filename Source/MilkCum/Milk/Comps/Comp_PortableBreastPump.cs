@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using MilkCum.Core;
 using MilkCum.Milk.Data;
+using MilkCum.Milk.Fluids;
 using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
 using RimWorld;
@@ -45,7 +46,11 @@ public class Comp_PortableBreastPump : ThingComp
 
     bool autoPump = true;
     bool forcedMode;
-    /// <summary>各池侧缓冲量（满 1 → 该侧独立出瓶）。</summary>
+    /// <summary>
+    /// 各池侧待送出量（方案 A：泵本身不储液）。接入集液袋/对连时随抽出即时送出；
+    /// 仅在去处按件计（床边站瓶装 / 落地）时保留不足 1 瓶的零头，或对连暂停、袋只装下一部分时暂存等待重试。
+    /// 旧档里的数值照常读入并在下次 tick 送出。
+    /// </summary>
     Dictionary<string, float> storedBySide = new();
     /// <summary>各侧缓冲期内最差品质（&lt;0 未采样）。</summary>
     Dictionary<string, float> qualityBySide = new();
@@ -62,7 +67,10 @@ public class Comp_PortableBreastPump : ThingComp
 
     internal void SetForcedMode(bool on)
     {
+        bool prev = forcedMode;
         forcedMode = on && IsLockedPump;
+        if (prev != forcedMode)
+            MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
     }
 
     float EffectiveUnitsPerHour =>
@@ -80,6 +88,7 @@ public class Comp_PortableBreastPump : ThingComp
         autoPump = on;
         if (!on && parent is Apparel apparel)
             ClearPumpStim(apparel.Wearer);
+        MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
     }
 
     /// <summary>穿戴中的便携吸奶泵（无锁或带锁）。</summary>
@@ -166,6 +175,8 @@ public class Comp_PortableBreastPump : ThingComp
         if (!MilkCum.Milk.Helpers.NanoBodysuitUtility.NanoPumpShouldRun(apparel, breast: true)) return;
         Pawn wearer = apparel.Wearer;
         if (wearer == null || wearer.Dead || wearer.Downed || !wearer.Spawned) return;
+        // 之前暂存的量（对连暂停、部分入袋、旧档缓冲）每次都重试送出
+        RetryStoredSides(wearer);
         if (!wearer.IsLactating()) return;
 
         if (!autoPump)
@@ -217,6 +228,8 @@ public class Comp_PortableBreastPump : ThingComp
         if (drained > 0f)
         {
             eq.MarkGatheredNow();
+            // 便携泵属机挤：挤奶伦理按机挤结算心情
+            MilkCum.Compat.IdeoCompat.NotifyMilkingMethodMood(wearer, machineMilking: true);
             BodyFluidVisualHelper.PulseActivity(wearer, milk: 0.1f);
             MilkingSprayVisualHelper.Burst(wearer, drained);
         }
@@ -248,15 +261,58 @@ public class Comp_PortableBreastPump : ThingComp
         }
     }
 
+    void RetryStoredSides(Pawn wearer)
+    {
+        if (storedBySide.Count == 0) return;
+        var keys = new List<string>(storedBySide.Keys);
+        for (int i = 0; i < keys.Count; i++)
+            EmitWhileFull(wearer, keys[i]);
+    }
+
+    /// <summary>接入集液袋或互绑对连（液体去处不以件计）时，把本侧待送出量即时送出，不等满 1 瓶。</summary>
+    bool TryStreamSide(Pawn wearer, string sideKey, ref float buf)
+    {
+        PumpExternalConnection state = PumpExternalConnectionUtility.Resolve(wearer, out _, out _);
+        if (state != PumpExternalConnection.SterileBag && state != PumpExternalConnection.Interconnect)
+            return false;
+        if (buf <= 1e-4f) return true;
+
+        ThingDef milkDef = wearer.MilkDef();
+        float unitNutrition = milkDef?.GetStatValueAbstract(StatDefOf.Nutrition) ?? 0f;
+        if (unitNutrition > 0f && LatexDualResonanceHelper.TryDivertMutualFeeding(wearer, unitNutrition * buf))
+        {
+            buf = 0f;
+            return true;
+        }
+        const float perItem = PortablePumpBedDrainHelper.FluidPerBottledItem;
+        float amount = buf * perItem;
+        if (!PumpExternalConnectionUtility.TryRouteFluid(wearer, InfusedFluidKind.Milk, amount, wearer, null, out float unrouted))
+            return false; // 袋里是别种液体等：按原瓶装路线处理
+        buf = Mathf.Clamp(unrouted / perItem, 0f, buf);
+        if (buf <= 1e-4f) buf = 0f;
+        float sentUnits = amount / perItem - buf;
+        if (unitNutrition > 0f && sentUnits > 1e-4f)
+            GameComponent_LatexResonancePool.Current?.DepositFluidNutrition(wearer, unitNutrition * 0.25f * sentUnits);
+        return true;
+    }
+
     void EmitWhileFull(Pawn wearer, string sideKey)
     {
         if (!storedBySide.TryGetValue(sideKey, out float buf)) return;
+        if (!TryStreamSide(wearer, sideKey, ref buf))
+        {
         while (buf >= 1f - 1e-4f)
         {
             buf -= 1f;
             if (buf < 0f) buf = 0f;
-            TryEmitOneUnit(wearer, sideKey);
+            float paused = TryEmitOneUnit(wearer, sideKey);
+            if (paused > 0.0001f)
+            {
+                buf += paused; // 对连暂停/部分入袋：未送出部分折回缓冲，本次不再重试
+                break;
+            }
             // BUG-09：CompTickRare 已按真实排空比调用 NotifyGatherIntensity，此处每瓶 1f 为双重计次，已移除。
+        }
         }
         if (buf <= 1e-4f)
         {
@@ -361,14 +417,15 @@ public class Comp_PortableBreastPump : ThingComp
         }
     }
 
-    void TryEmitOneUnit(Pawn wearer, string sideKey)
+    /// <summary>返回未送出的瓶数比例（0～1）；&gt;0 表示被暂停，调用方折回缓冲。</summary>
+    float TryEmitOneUnit(Pawn wearer, string sideKey)
     {
         ThingDef milkDef = wearer.MilkDef();
-        if (milkDef == null) return;
+        if (milkDef == null) return 0f;
 
         float unitNutrition = milkDef.GetStatValueAbstract(StatDefOf.Nutrition);
         if (unitNutrition > 0f && LatexDualResonanceHelper.TryDivertMutualFeeding(wearer, unitNutrition))
-            return;
+            return 0f;
         if (unitNutrition > 0f)
             GameComponent_LatexResonancePool.Current?.DepositFluidNutrition(wearer, unitNutrition * 0.25f);
 
@@ -376,17 +433,24 @@ public class Comp_PortableBreastPump : ThingComp
         thing.stackCount = 1;
         StampProducer(wearer, thing, sideKey);
 
+        if (PumpExternalConnectionUtility.TryRouteFluid(wearer, InfusedFluidKind.Milk, 0.2f, wearer, thing, out float unrouted))
+        {
+            if (unrouted > 0.0001f)
+            {
+                // 未送出：瓶子销毁避免重复，由调用方折回本侧出瓶缓冲
+                if (!thing.Destroyed) thing.Destroy();
+                return Mathf.Clamp01(unrouted / 0.2f);
+            }
+            return 0f;
+        }
         if (PortablePumpBedDrainHelper.TryRouteFromBed(wearer, thing))
-            return;
-
-        if (wearer.inventory?.innerContainer != null
-            && wearer.inventory.innerContainer.TryAdd(thing, canMergeWithExistingStacks: true))
-            return;
-
+            return 0f;
+        // 未接入：不进背包囤积
         if (wearer.Map != null)
             GenPlace.TryPlaceThing(thing, wearer.Position, wearer.Map, ThingPlaceMode.Near);
         else
             thing.Destroy();
+        return 0f;
     }
 
     void StampProducer(Pawn pawn, Thing thing, string sideKey)
@@ -436,11 +500,15 @@ public class Comp_PortableBreastPump : ThingComp
         string state = autoPump ? "MilkCum.PortablePumpOn".Translate() : "MilkCum.PortablePumpOff".Translate();
         if (autoPump && ForcedMode)
             state += " (" + "MilkCum.NanoPumpForced".Translate() + ")";
-        string stored = "MilkCum.PortablePumpStored".Translate(TotalStored().ToString("F2"));
-        string s = state + "\n" + stored;
-        string perSide = FormatStoredBySide();
-        if (!perSide.NullOrEmpty())
-            s += "\n" + "MilkCum.PortablePumpStoredBySide".Translate(perSide);
+        string s = state;
+        float pending = TotalStored();
+        if (pending > 1e-3f)
+        {
+            s += "\n" + "MilkCum.PortablePumpStored".Translate(pending.ToString("F2"));
+            string perSide = FormatStoredBySide();
+            if (!perSide.NullOrEmpty())
+                s += "\n" + "MilkCum.PortablePumpStoredBySide".Translate(perSide);
+        }
         if (parent is Apparel ap && ap.Wearer != null)
         {
             if (IsLockedPumpDef() && RjwBondageHelper.IsLockedPumpSealed(ap.Wearer))

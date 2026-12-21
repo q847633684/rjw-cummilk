@@ -384,4 +384,61 @@ public static partial class DubsBadHygieneCompat
 
     // ─── 模块 D：污水管网排污反射软桥 ────────────────────────────────────────
 
+
+    /// <summary>低挂引流时减轻 DBH 膀胱压力；无 DBH 时 no-op。</summary>
+    public static void TryRelieveBladder(Pawn pawn, float amount01)
+    {
+        if (pawn == null || amount01 <= 0f) return;
+        if (!IsDubsBadHygieneActive()) return;
+        try
+        {
+            Need need = null;
+            if (pawn.needs?.AllNeeds != null)
+            {
+                for (int i = 0; i < pawn.needs.AllNeeds.Count; i++)
+                {
+                    Need n = pawn.needs.AllNeeds[i];
+                    if (n?.def == null) continue;
+                    string dn = n.def.defName ?? "";
+                    if (dn == "Bladder" || dn == "DBHBladder" || dn.IndexOf("Bladder", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        need = n;
+                        break;
+                    }
+                }
+            }
+            if (need == null) return;
+            need.CurLevel = System.Math.Min(need.MaxLevel, need.CurLevel + amount01 * need.MaxLevel);
+        }
+        catch { /* DBH API drift */ }
+    }
+
+    /// <summary>高挂灌尿时增加膀胱压力。</summary>
+    public static void TryAddBladderPressure(Pawn pawn, float amount01)
+    {
+        if (pawn == null || amount01 <= 0f) return;
+        if (!IsDubsBadHygieneActive()) return;
+        try
+        {
+            Need need = null;
+            if (pawn.needs?.AllNeeds != null)
+            {
+                for (int i = 0; i < pawn.needs.AllNeeds.Count; i++)
+                {
+                    Need n = pawn.needs.AllNeeds[i];
+                    if (n?.def == null) continue;
+                    string dn = n.def.defName ?? "";
+                    if (dn == "Bladder" || dn == "DBHBladder" || dn.IndexOf("Bladder", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        need = n;
+                        break;
+                    }
+                }
+            }
+            if (need == null) return;
+            need.CurLevel = System.Math.Max(0f, need.CurLevel - amount01 * need.MaxLevel);
+        }
+        catch { /* DBH API drift */ }
+    }
+
 }

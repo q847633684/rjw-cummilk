@@ -138,20 +138,18 @@ public static class MilkCumDefOf
     public static JobDef MilkCum_InstallHololock;
     public static JobDef MilkCum_KeyholderAdjustGear;
     public static WorkGiverDef MilkCum_MilkEntity;
-    public static PawnTableDef Milk_PawnTable;
-    public static PawnColumnDef Milk_MilkType;
-    public static PawnColumnDef Milk_Lactating;
     public static PawnColumnDef Milk_Fullness;
-    public static PawnColumnDef Milk_RemainingDays;
-    public static PawnColumnDef Milk_EquivalentDose;
-    public static PawnColumnDef Milk_CanBeFed;
-    public static MainButtonDef Milk_MainButton;
-    
+    public static PawnColumnDef Milk_ProducerRestrictions;
     // 成瘾系统新增定义
     public static HediffDef MilkCum_Prolactin_Tolerance;
     public static ThoughtDef MilkCum_Prolactin_Joy;
     public static HediffDef MilkCum_Prolactin_High;
     public static HediffDef MilkCum_PlugEngorged;
+    public static HediffDef MilkCum_FluidWomb;
+    public static HediffDef MilkCum_MilkBladder;
+    public static HediffDef MilkCum_MilkStuffed;
+    public static ThingDef MilkCum_Catheter;
+    public static ThingDef MilkCum_SterileBag;
     public static HediffDef MilkCum_NanoSuitWrapped;
     public static HediffDef MilkCum_NanoHoodMouth;
     public static HediffDef MilkCum_NanoHoodEars;
@@ -212,6 +210,15 @@ public static class MilkCumDefOf
     public static ThoughtDef MilkCum_MilkFlavorUnfamiliar;
     public static ThoughtDef MilkCum_MilkTheftThrill;
     public static ThoughtDef MilkCum_UncontrolledVentShame;
+        public static ThoughtDef MilkCum_FluidFullnessDiscomfort;
+        public static ThoughtDef MilkCum_FluidUrineShame;
+        public static ThoughtDef MilkCum_EnjoysFluidFullness;
+        public static ThoughtDef MilkCum_MasochistFluidExcitement;
+        public static ThoughtDef MilkCum_FluidInfusionIrritation;
+        public static ThoughtDef MilkCum_CatheterHygieneDiscomfort;
+        public static ThoughtDef MilkCum_CatheterLinkCompanionship;
+        public static ThoughtDef MilkCum_CatheterLinkMissPartner;
+    public static HediffDef MilkCum_CatheterLinkQualityBuff;
     public static ThoughtDef MilkCum_KinshipMilkAwkward;
     public static ThoughtDef MilkCum_PhytokinDairyRefresh;
     public static ThoughtDef MilkCum_AlienDairyEerie;

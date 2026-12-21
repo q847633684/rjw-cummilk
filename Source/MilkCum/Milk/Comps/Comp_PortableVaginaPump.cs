@@ -44,6 +44,7 @@ public class Comp_PortableVaginaPump : Comp_PortableGenitalPumpBase
     {
         base.PostExposeData();
         Scribe_Values.Look(ref storedCumflationFluid, "MilkCum.PortableVaginaPumpCumStored", 0f);
+        Scribe_Defs.Look(ref storedCumflationDef, "MilkCum.PortableVaginaPumpCumStoredDef");
         Scribe_Values.Look(ref lastCumflationWearerId, "MilkCum.PortableVaginaPumpCumWearerId", -1);
     }
 
@@ -66,6 +67,16 @@ public class Comp_PortableVaginaPump : Comp_PortableGenitalPumpBase
             sum += Mathf.Max(0f, comp.FluidAmount);
         }
         return sum;
+    }
+
+    SexFluidDef storedCumflationDef;
+
+    protected override void RetryStoredFluids(Pawn wearer)
+    {
+        base.RetryStoredFluids(wearer);
+        if (storedCumflationFluid <= 1e-4f || wearer == null) return;
+        if (lastCumflationWearerId != -1 && wearer.thingIDNumber != lastCumflationWearerId) return;
+        TryEmitBufferedFluid(wearer, storedCumflationDef ?? DefOfs.Cum, ref storedCumflationFluid, wearer);
     }
 
     protected override void OnPumpRareTick(Pawn wearer, float hours, float health, float pumpWant)
@@ -98,6 +109,7 @@ public class Comp_PortableVaginaPump : Comp_PortableGenitalPumpBase
         MenstruationCompat.NotifyCumflationSeverityReduced(wearer, severityDrain);
 
         float gained = perSeverity * severityDrain * Cumpilation.Leaking.Settings.DeflateMult * 0.2f;
+        storedCumflationDef = cumFluid;
         AccumulateAndEmit(wearer, cumFluid, ref storedCumflationFluid, gained, wearer);
     }
 

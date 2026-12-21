@@ -1,0 +1,663 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using MilkCum.Compat;
+using MilkCum.Milk.Buildings;
+using MilkCum.Milk.Comps;
+using MilkCum.Milk.Helpers;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace MilkCum.Milk.Fluids;
+
+/// <summary>
+/// 方案 B：互绑专属导尿管对连。仅 IsMutual 触发；同床或同室内房间；
+/// 交换尿液/精液/乳液；优先推出自己的液体；伴侣体液可在膀胱例外吸收。
+/// </summary>
+public static class CatheterLinkUtility
+{
+    public const float ExchangeSeverityPerRare = 0.10f; // 一小时约 100%（rare=250tick，每小时10次）
+    public const int ScanIntervalTicks = 45;
+    public const float LatexBedBonus = 1.25f;
+    public const float MilestoneDays7 = 7f;
+    public const float MilestoneDays15 = 15f;
+    public const float CompatibleAbsorbBonus = 0.10f;
+
+    static readonly Dictionary<int, int> ActiveLinks = new();
+    static readonly HashSet<int> AutoLinkPaused = new();
+    static readonly Dictionary<int, int> LinkTicksAccum = new();
+    /// <summary>最近一次处于对连的游戏 tick，用于分开超过 1 天后的想念心情。</summary>
+    static readonly Dictionary<int, int> LastLinkedTick = new();
+    public const int MissPartnerAfterTicks = 60000;
+    public const int CompanionshipAfterTicks = 1250; // 半小时
+    static readonly Dictionary<int, int> LinkSessionTicks = new();
+    static int _lastScanTick = -999;
+    /// <summary>上一 tick 是否醒着，用于检测自然醒（不存档）。</summary>
+    static readonly Dictionary<int, bool> LastAwake = new();
+    static readonly Dictionary<int, int> LastWakeNudgeTick = new();
+    public const float NaturalWakeRestMin = 0.9f;
+    public const float WakePartnerRestMin = 0.75f;
+    public const float WakePartnerChance = 0.35f;
+    public const int WakeNudgeCooldownTicks = 2500;
+
+    public static bool IsAutoLinkPaused(Pawn pawn)
+        => pawn != null && AutoLinkPaused.Contains(pawn.thingIDNumber);
+
+    public static void SetAutoLinkPaused(Pawn pawn, bool paused)
+    {
+        if (pawn == null) return;
+        if (paused) AutoLinkPaused.Add(pawn.thingIDNumber);
+        else AutoLinkPaused.Remove(pawn.thingIDNumber);
+        // 手动挂袋自动暂停
+        if (paused) ClearLink(pawn);
+    }
+
+    public static bool TryGetActiveLink(Pawn pawn, out Pawn partner)
+    {
+        partner = null;
+        if (pawn == null) return false;
+        if (!ActiveLinks.TryGetValue(pawn.thingIDNumber, out int otherId)) return false;
+        partner = FindPawnById(otherId);
+        if (partner == null || partner.Dead || !partner.Spawned)
+        {
+            ClearLink(pawn);
+            partner = null;
+            return false;
+        }
+        return true;
+    }
+
+    public static string LinkStatusLabel(Pawn pawn)
+    {
+        if (IsAutoLinkPaused(pawn))
+            return "MilkCum.CatheterLinkPaused".Translate();
+        if (!TryGetActiveLink(pawn, out Pawn partner) || partner == null)
+            return null;
+        return "MilkCum.CatheterLinkActive".Translate(partner.LabelShort);
+    }
+
+    public static float GetCompatibleAbsorbMult(Pawn pawn)
+    {
+        float days = GetLinkDays(pawn);
+        if (days >= MilestoneDays7)
+            return 1f + CompatibleAbsorbBonus;
+        return 1f;
+    }
+
+    public static float GetLinkDays(Pawn pawn)
+    {
+        if (pawn == null || !LinkTicksAccum.TryGetValue(pawn.thingIDNumber, out int ticks))
+            return 0f;
+        return ticks / 60000f;
+    }
+
+    public static void NotifyManualBagAttach(Pawn pawn)
+    {
+        // 手动右键挂袋 → 自动暂停对连
+        SetAutoLinkPaused(pawn, true);
+    }
+
+    public static void TickScan()
+    {
+        if (Current.Game == null || Find.TickManager == null) return;
+        int now = Find.TickManager.TicksGame;
+        if (now - _lastScanTick < ScanIntervalTicks) return;
+        _lastScanTick = now;
+        List<Map> maps = Find.Maps;
+        if (maps == null) return;
+        for (int m = 0; m < maps.Count; m++)
+            ScanMap(maps[m]);
+    }
+
+    public static void TickLinkedPair(Pawn pawn, int rareTicks)
+    {
+        if (!TryGetActiveLink(pawn, out Pawn partner) || partner == null) return;
+        if (pawn.thingIDNumber > partner.thingIDNumber) return;
+
+        float scale = Mathf.Max(1f, rareTicks / 250f);
+        float rate = ExchangeSeverityPerRare * scale;
+        float bedMult = BothOnLatexBed(pawn, partner) ? LatexBedBonus : 1f;
+        rate *= bedMult;
+
+        TryBoostAssimilation(pawn, partner, rareTicks, bedMult);
+        ExchangeBladders(pawn, partner, rate);
+        ExchangeBladders(partner, pawn, rate);
+
+        int add = Mathf.RoundToInt(250f * scale);
+        Accrue(pawn, add);
+        Accrue(partner, add);
+        int now = Find.TickManager?.TicksGame ?? 0;
+        LastLinkedTick[pawn.thingIDNumber] = now;
+        LastLinkedTick[partner.thingIDNumber] = now;
+        LinkSessionTicks.TryGetValue(pawn.thingIDNumber, out int session);
+        session += add;
+        LinkSessionTicks[pawn.thingIDNumber] = session;
+        LinkSessionTicks[partner.thingIDNumber] = session;
+        if (session >= CompanionshipAfterTicks)
+        {
+            TryCompanionshipMood(pawn);
+            TryCompanionshipMood(partner);
+        }
+        TryAlignSleepSchedule(pawn, partner);
+        TryAlignSleepSchedule(partner, pawn);
+        TryAlignWakeSchedule(pawn, partner);
+        TryAlignWakeSchedule(partner, pawn);
+    }
+
+    /// <summary>
+    /// 共鸣醒来：对连期间一方自然醒（休息已基本满）时，仍在睡且休息较足的另一方有小概率跟着醒。
+    /// 受伤、打扰等非自然醒来（休息未满）不触发；每个被叫醒者有冷却，避免反复。
+    /// </summary>
+    static void TryAlignWakeSchedule(Pawn waker, Pawn sleeper)
+    {
+        if (waker == null || sleeper == null) return;
+        int id = waker.thingIDNumber;
+        bool awake = waker.Awake();
+        bool known = LastAwake.TryGetValue(id, out bool prevAwake);
+        LastAwake[id] = awake;
+        if (!known || prevAwake || !awake) return;
+        if (waker.Drafted || waker.Downed) return;
+        if ((waker.needs?.rest?.CurLevelPercentage ?? 0f) < NaturalWakeRestMin) return;
+        if (sleeper.Awake() || sleeper.Downed || sleeper.Dead || !sleeper.InBed()) return;
+        if (sleeper.health?.hediffSet?.HasHediff(HediffDefOf.Anesthetic) == true) return;
+        float rest = sleeper.needs?.rest?.CurLevelPercentage ?? 0f;
+        if (rest < WakePartnerRestMin) return;
+        int now = Find.TickManager?.TicksGame ?? 0;
+        if (LastWakeNudgeTick.TryGetValue(sleeper.thingIDNumber, out int last) && now - last < WakeNudgeCooldownTicks) return;
+        LastWakeNudgeTick[sleeper.thingIDNumber] = now;
+        if (Rand.Chance(WakePartnerChance))
+            RestUtility.WakeUp(sleeper);
+        else if (sleeper.needs?.rest != null)
+            sleeper.needs.rest.CurLevel = Mathf.Min(sleeper.needs.rest.MaxLevel, sleeper.needs.rest.CurLevel + 0.03f);
+    }
+
+    /// <summary>共鸣睡眠：对连期间一方睡着时，醒着的一方更容易困（休息需求略快下降）。</summary>
+    static void TryAlignSleepSchedule(Pawn pawn, Pawn partner)
+    {
+        if (pawn?.needs?.rest == null || partner == null) return;
+        if (pawn.Awake() && !partner.Awake() && pawn.needs.rest.CurLevelPercentage < 0.9f)
+            pawn.needs.rest.CurLevel = Mathf.Max(0f, pawn.needs.rest.CurLevel - 0.004f);
+    }
+
+    /// <summary>分开超过 1 天：互绑且曾对连过的双方挂轻微想念心情。由对连扫描周期调用。</summary>
+    public static void TickSeparationLonging()
+    {
+        if (LastLinkedTick.Count == 0 || Find.TickManager == null) return;
+        int now = Find.TickManager.TicksGame;
+        foreach (var kv in LastLinkedTick)
+        {
+            if (now - kv.Value < MissPartnerAfterTicks) continue;
+            Pawn p = FindPawnById(kv.Key);
+            if (p == null || p.Dead || !p.Spawned) continue;
+            if (TryGetActiveLink(p, out _)) { LinkSessionTicks.Remove(kv.Key); continue; }
+            LinkSessionTicks.Remove(kv.Key);
+            if (!LatexDualResonanceHelper.TryGetMutualPartner(p, out Pawn partner, out _, out _) || partner == null) continue;
+            var mem = p.needs?.mood?.thoughts?.memories;
+            var def = MilkCum.Core.MilkCumDefOf.MilkCum_CatheterLinkMissPartner;
+            if (mem == null || def == null) continue;
+            if (mem.GetFirstMemoryOfDef(def) == null)
+                mem.TryGainMemory(def);
+        }
+    }
+
+    static void Accrue(Pawn p, int ticks)
+    {
+        int id = p.thingIDNumber;
+        LinkTicksAccum.TryGetValue(id, out int cur);
+        LinkTicksAccum[id] = cur + ticks;
+    }
+
+    static void ExchangeBladders(Pawn from, Pawn to, float amount)
+    {
+        if (amount <= 0f) return;
+        if (!CatheterUtility.TryGetActiveCatheter(from, out bool v1, out _, out _, out _) || !v1) return;
+        if (!CatheterUtility.TryGetActiveCatheter(to, out bool v2, out _, out Thing toBag, out _) || !v2) return;
+
+        var src = FluidInfusionUtility.TryGet(from, FluidInfusionChamber.Bladder);
+        if (src == null || src.TotalAmount <= 0f)
+        {
+            // 原生尿：只推自己的；对方满则改存袋/床边，不漏地、不停泵
+            float urine = amount * 0.5f;
+            var dst = FluidInfusionUtility.TryGet(to, FluidInfusionChamber.Bladder);
+            float room = dst == null ? 1f : Mathf.Max(0f, 1f - dst.TotalAmount);
+            float send = Mathf.Min(urine, room);
+            if (send > 0.0001f)
+            {
+                DubsBadHygieneCompat.TryRelieveBladder(from, send);
+                float added = FluidInfusionUtility.AddFluid(to, FluidInfusionChamber.Bladder, InfusedFluidKind.Urine, send, from);
+                if (added > 0f)
+                    DubsBadHygieneCompat.TryAddBladderPressure(to, added * 0.5f);
+                urine -= added;
+            }
+            if (urine > 0.0001f)
+                TryStoreOverflow(to, InfusedFluidKind.Urine, urine, from, toBag);
+            return;
+        }
+
+        // 自己的液体推完后，不再推回来自对方的液体，避免来回倒
+        DrainPreferOwn(src, from, to, amount, preferOwn: true, toBag);
+    }
+
+        static float DrainPreferOwn(HediffComp_FluidInfusion src, Pawn from, Pawn to, float want, bool preferOwn, Thing toBag = null)
+    {
+        float moved = 0f;
+        for (int guard = 0; guard < 8 && moved < want - 0.0001f; guard++)
+        {
+            int idx = -1;
+            for (int i = 0; i < src.entries.Count; i++)
+            {
+                var e = src.entries[i];
+                if (e == null || e.amount <= 0f) continue;
+                bool isOwn = e.sourceProducer == from; // 无产主分项已在使用前清掉，不再当作自己的
+                if (preferOwn && !isOwn) continue;
+                if (!preferOwn && isOwn) continue;
+                if (idx < 0 || e.amount > src.entries[idx].amount) idx = i;
+            }
+            if (idx < 0) break;
+            var pick = src.entries[idx];
+            float take = Mathf.Min(pick.amount, want - moved);
+            var dst = FluidInfusionUtility.TryGet(to, FluidInfusionChamber.Bladder);
+            float room = dst == null ? 1f : Mathf.Max(0f, 1f - dst.TotalAmount);
+            float send = Mathf.Min(take, room);
+            float overflow = take - send;
+            pick.amount -= take;
+            float added = 0f;
+            if (send > 0.0001f)
+                added = FluidInfusionUtility.AddFluid(to, FluidInfusionChamber.Bladder, pick.kind, send, pick.sourceProducer);
+            float unsent = send - added + overflow;
+            if (unsent > 0.0001f)
+            {
+                float stored = TryStoreOverflow(to, pick.kind, unsent, pick.sourceProducer, toBag);
+                unsent -= stored;
+                if (unsent > 0.0001f)
+                    pick.amount += unsent; // 暂停送入：退回，不停泵、不漏地
+            }
+            moved += take - Mathf.Max(0f, unsent);
+            if (pick.amount <= 0.0001f) src.entries.RemoveAt(idx);
+            src.SyncSeverityFromEntries();
+            if (unsent > 0.0001f)
+                break; // 对方满且无处可存：暂停本侧送入
+        }
+        return moved;
+    }
+
+    /// <summary>互绑伴侣精液例外：源是对连伴侣时允许膀胱吸收。</summary>
+    public static bool IsMutualPartnerSemen(Pawn pawn, Pawn source)
+    {
+        if (pawn == null || source == null) return false;
+        if (!TryGetActiveLink(pawn, out Pawn partner) || partner == null) return false;
+        return partner == source;
+    }
+
+    static float TryStoreOverflow(Pawn to, InfusedFluidKind kind, float amount, Pawn source, Thing toBag)
+    {
+        if (amount <= 0.0001f) return 0f;
+        float stored = 0f;
+        Comp_SterileBag bag = toBag?.TryGetComp<Comp_SterileBag>();
+        if (bag != null)
+            stored += Mathf.Max(0f, bag.Add(kind, amount, source));
+        if (stored < amount - 0.0001f)
+            stored += TryStoreOverflowExternal(null, to, kind, amount - stored, source, toBag);
+        return stored;
+    }
+
+    /// <summary>
+    /// 对连时对方膀胱装不下的液体：改存到任一方挂着的无菌袋、背包里的无菌袋或任一方的床边集液站。
+    /// 返回实际存入量；无处可存返回 0（调用方暂停送入，不漏地）。
+    /// </summary>
+    public static float TryStoreOverflowExternal(Pawn wearer, Pawn partner, InfusedFluidKind kind, float amount, Pawn source, Thing skipBag = null)
+    {
+        if (amount <= 0.0001f) return 0f;
+        float stored = 0f;
+        foreach (Pawn p in new[] { partner, wearer })
+        {
+            if (p == null || stored >= amount - 0.0001f) continue;
+            if (CatheterUtility.TryGetActiveCatheter(p, out _, out _, out Thing attached, out _) && attached != null && attached != skipBag)
+                stored += AddToBag(attached, kind, amount - stored, source);
+            if (stored < amount - 0.0001f && p.inventory?.innerContainer != null)
+            {
+                foreach (Thing t in p.inventory.innerContainer)
+                {
+                    if (stored >= amount - 0.0001f) break;
+                    if (t == null || t == skipBag) continue;
+                    stored += AddToBag(t, kind, amount - stored, source);
+                }
+            }
+        }
+        foreach (Pawn p in new[] { partner, wearer })
+        {
+            if (p == null || stored >= amount - 0.0001f) continue;
+            Thing station = MilkCum.Milk.Helpers.PortablePumpBedDrainHelper.GetActiveBedsideStation(p);
+            if (station != null)
+                stored += Mathf.Max(0f, MilkCum.Milk.Helpers.PortablePumpBedDrainHelper.TryAcceptFluid(station, kind, amount - stored, source));
+        }
+        return stored;
+    }
+
+    static float AddToBag(Thing bagThing, InfusedFluidKind kind, float amount, Pawn source)
+    {
+        Comp_SterileBag bag = bagThing?.TryGetComp<Comp_SterileBag>();
+        if (bag == null || amount <= 0.0001f) return 0f;
+        return Mathf.Max(0f, bag.Add(kind, amount, source));
+    }
+
+    public static void TickPartnerAbsorption(Pawn pawn, HediffComp_FluidInfusion bladder, int delta)
+    {
+        if (bladder?.entries == null || !TryGetActiveLink(pawn, out Pawn partner) || partner == null) return;
+        float dayFrac = delta / 60000f;
+        float rate = 0.35f * dayFrac * GetCompatibleAbsorbMult(pawn);
+        if (BothOnLatexBed(pawn, partner)) rate *= LatexBedBonus;
+
+        for (int i = bladder.entries.Count - 1; i >= 0; i--)
+        {
+            var e = bladder.entries[i];
+            if (e == null || e.amount <= 0f) continue;
+            if (e.kind == InfusedFluidKind.Urine && (e.sourceProducer == null || e.sourceProducer == pawn))
+                continue;
+            if (e.sourceProducer != partner && e.kind != InfusedFluidKind.LivingLatex)
+                continue;
+
+            float abs = Mathf.Min(e.amount, rate);
+            if (abs <= 0f) continue;
+            e.amount -= abs;
+            if (pawn.needs?.food != null)
+                pawn.needs.food.CurLevel = Mathf.Min(pawn.needs.food.MaxLevel, pawn.needs.food.CurLevel + abs * 0.4f);
+            TryAddThirstSafe(pawn, abs * 0.25f);
+            if (e.kind == InfusedFluidKind.LivingLatex)
+                FluidInfusionUtility.RefreshLatexInfusionBuffs(pawn, e.sourceProducer);
+            TryNudgeAssimilation(pawn, abs * 0.15f);
+            TryQualityFluidBuff(pawn, e.kind, e.sourceProducer);
+            if (e.amount <= 0.01f) bladder.entries.RemoveAt(i);
+        }
+        bladder.SyncSeverityFromEntries();
+    }
+
+    /// <summary>高品质/特殊体液短时增益：来源有催乳素高效、完全乳胶体，或来源乳汁品质优良。</summary>
+    static void TryQualityFluidBuff(Pawn pawn, InfusedFluidKind kind, Pawn source)
+    {
+        if (pawn?.health == null || source == null) return;
+        var def = MilkCum.Core.MilkCumDefOf.MilkCum_CatheterLinkQualityBuff;
+        if (def == null) return;
+        bool special = source.health?.hediffSet?.HasHediff(MilkCum.Core.MilkCumDefOf.MilkCum_Prolactin_High) == true
+            || FluidInfusionUtility.IsFullyAssimilated(source)
+            || kind == InfusedFluidKind.LivingLatex;
+        if (!special && kind == InfusedFluidKind.Milk)
+        {
+            try
+            {
+                float q = MilkCum.Milk.Helpers.MilkQualityHelper.QualityForGather(source, null);
+                special = MilkCum.Milk.Helpers.MilkQualityHelper.IsGood(q);
+            }
+            catch { }
+        }
+        if (!special) return;
+        Hediff existing = pawn.health.hediffSet.GetFirstHediffOfDef(def);
+        if (existing == null)
+            pawn.health.AddHediff(def);
+        else
+            existing.TryGetComp<HediffComp_Disappears>()?.ResetElapsedTicks();
+    }
+
+    static void TryAddThirstSafe(Pawn pawn, float amount)
+    {
+        try
+        {
+            NeedDef thirstDef = DefDatabase<NeedDef>.GetNamedSilentFail("DBHThirst")
+                ?? DefDatabase<NeedDef>.GetNamedSilentFail("Thirst");
+            Need need = thirstDef != null ? pawn?.needs?.TryGetNeed(thirstDef) : null;
+            if (need != null)
+                need.CurLevel = Mathf.Min(need.MaxLevel, need.CurLevel + amount);
+        }
+        catch { /* DBH optional */ }
+    }
+
+    static void TryNudgeAssimilation(Pawn pawn, float essence)
+    {
+        var ctrl = LatexAssimilationSystem.GetController(pawn);
+        if (ctrl == null || essence <= 0f) return;
+        ctrl.cachedOverallProgress = Mathf.Clamp01(ctrl.cachedOverallProgress + essence * 0.01f);
+    }
+
+    static void TryBoostAssimilation(Pawn a, Pawn b, int rareTicks, float bedMult)
+    {
+        float nudge = (rareTicks / 60000f) * 0.08f * 2f * bedMult;
+        TryNudgeAssimilation(a, nudge);
+        TryNudgeAssimilation(b, nudge);
+    }
+
+    public static bool TryDepositFromPump(Pawn wearer, Pawn partner, InfusedFluidKind kind, float amount, Pawn source)
+    {
+        if (partner == null || amount <= 0f) return false;
+        float added = FluidInfusionUtility.AddFluid(partner, FluidInfusionChamber.Bladder, kind, amount, source);
+        return added > 0f;
+    }
+
+    /// <summary>互绑完全乳胶体互挂对方活性乳胶袋：共鸣 ×2 + 跨房微量饱腹。</summary>
+    public static void TickMutualLatexBagResonance(Pawn pawn, int rareTicks)
+    {
+        if (pawn == null) return;
+        if (!LatexDualResonanceHelper.TryGetMutualPartner(pawn, out Pawn partner, out _, out _)) return;
+        if (!FluidInfusionUtility.IsFullyAssimilated(pawn) || !FluidInfusionUtility.IsFullyAssimilated(partner)) return;
+        if (!CatheterUtility.TryGetActiveCatheter(pawn, out bool v1, out _, out Thing bagA, out var hangA) || !v1) return;
+        if (hangA != BagHangPosition.HighInfuse) return;
+        Comp_SterileBag bag = bagA?.TryGetComp<Comp_SterileBag>();
+        if (bag == null || bag.FluidKind != InfusedFluidKind.LivingLatex) return;
+        if (bag.SourceProducer != partner) return;
+
+        // 对称检查由对方 tick 再跑；此处只给本侧微量饱腹 + 共鸣池双倍存入标记
+        float scale = Mathf.Max(1f, rareTicks / 250f);
+        if (pawn.needs?.food != null)
+            pawn.needs.food.CurLevel = Mathf.Min(pawn.needs.food.MaxLevel, pawn.needs.food.CurLevel + 0.002f * scale);
+        GameComponent_LatexResonancePool.Current?.DepositFluidNutrition(pawn, 0.004f * scale * 2f);
+    }
+
+    static void ScanMap(Map map)
+    {
+        if (map?.mapPawns?.AllPawnsSpawned == null) return;
+        List<Pawn> candidates = new();
+        var spawned = map.mapPawns.AllPawnsSpawned;
+        for (int i = 0; i < spawned.Count; i++)
+        {
+            Pawn p = spawned[i];
+            if (p == null || p.Dead || p.RaceProps?.Humanlike != true) continue;
+            if (IsAutoLinkPaused(p)) continue;
+            if (!CatheterUtility.TryGetActiveCatheter(p, out _, out _, out _, out _)) continue;
+            if (!LatexDualResonanceHelper.TryGetMutualPartner(p, out Pawn partner, out _, out _) || partner == null)
+                continue;
+            if (p.Drafted || IsBusyCritical(p)) continue;
+            candidates.Add(p);
+        }
+
+        HashSet<int> paired = new();
+        for (int i = 0; i < candidates.Count; i++)
+        {
+            Pawn a = candidates[i];
+            if (paired.Contains(a.thingIDNumber)) continue;
+            if (!LatexDualResonanceHelper.TryGetMutualPartner(a, out Pawn b, out _, out _) || b == null) continue;
+            if (paired.Contains(b.thingIDNumber)) continue;
+            if (!candidates.Contains(b)) continue;
+            if (!CanRoomLink(a, b)) continue;
+            if (IsBusyCritical(b) || b.Drafted) continue;
+
+            PrepareForLink(a);
+            PrepareForLink(b);
+            ActiveLinks[a.thingIDNumber] = b.thingIDNumber;
+            ActiveLinks[b.thingIDNumber] = a.thingIDNumber;
+            paired.Add(a.thingIDNumber);
+            paired.Add(b.thingIDNumber);
+        }
+
+        List<int> drop = null;
+        foreach (var kv in ActiveLinks)
+        {
+            Pawn p = FindPawnById(kv.Key);
+            Pawn o = FindPawnById(kv.Value);
+            bool bad = p == null || o == null || p.Map != o.Map || !CanRoomLink(p, o)
+                || IsAutoLinkPaused(p) || IsAutoLinkPaused(o)
+                || !CatheterUtility.TryGetActiveCatheter(p, out bool v1, out _, out _, out _) || !v1
+                || !CatheterUtility.TryGetActiveCatheter(o, out bool v2, out _, out _, out _) || !v2
+                || !LatexDualResonanceHelper.TryGetMutualPartner(p, out Pawn mp, out _, out _) || mp != o;
+            if (bad)
+            {
+                drop ??= new List<int>();
+                drop.Add(kv.Key);
+            }
+        }
+        if (drop != null)
+        {
+            for (int i = 0; i < drop.Count; i++)
+            {
+                int id = drop[i];
+                if (ActiveLinks.TryGetValue(id, out int other))
+                    ActiveLinks.Remove(other);
+                ActiveLinks.Remove(id);
+            }
+        }
+    }
+
+    static bool IsBusyCritical(Pawn p)
+    {
+        if (p?.CurJob?.def == null) return false;
+        string n = p.CurJob.def.defName ?? "";
+        if (n.IndexOf("BeatFire", System.StringComparison.Ordinal) >= 0
+            || n.IndexOf("Extinguish", System.StringComparison.Ordinal) >= 0
+            || n.IndexOf("Rescue", System.StringComparison.Ordinal) >= 0
+            || n.IndexOf("TendPatient", System.StringComparison.Ordinal) >= 0
+            || n.IndexOf("Attack", System.StringComparison.Ordinal) >= 0)
+            return true;
+        if (p.Downed && p.health?.HasHediffsNeedingTend() == true) return true;
+        if (p.needs?.food != null && p.needs.food.Starving) return true;
+        return false;
+    }
+
+    static bool CanRoomLink(Pawn a, Pawn b)
+    {
+        if (a?.Map == null || b?.Map == null || a.Map != b.Map) return false;
+        // 同床：室内外都保持对连；仅不同床且有一方户外才断开
+        Building_Bed bedA = a.CurrentBed();
+        Building_Bed bedB = b.CurrentBed();
+        if (bedA != null && bedA == bedB)
+            return true;
+
+        Room ra = a.GetRoom();
+        Room rb = b.GetRoom();
+        if (ra == null || rb == null || ra != rb) return false;
+        if (ra.PsychologicallyOutdoors || rb.PsychologicallyOutdoors) return false;
+        return true;
+    }
+
+    static bool BothOnLatexBed(Pawn a, Pawn b)
+    {
+        Building_Bed bed = a.CurrentBed();
+        if (bed == null || bed != b.CurrentBed()) return false;
+        return bed is Building_LatexBed
+            || (bed.def?.defName != null && bed.def.defName.IndexOf("Latex", System.StringComparison.OrdinalIgnoreCase) >= 0);
+    }
+
+    static void PrepareForLink(Pawn pawn)
+    {
+        Thing bag = CatheterUtility.TryDetachBag(pawn, byKeyholder: true);
+        if (bag != null && !bag.Destroyed)
+        {
+            if (pawn.inventory?.innerContainer == null
+                || !pawn.inventory.innerContainer.TryAdd(bag, canMergeWithExistingStacks: false))
+            {
+                if (pawn.Map != null)
+                    GenPlace.TryPlaceThing(bag, pawn.Position, pawn.Map, ThingPlaceMode.Near);
+                else
+                    bag.Destroy();
+            }
+        }
+        CatheterUtility.TrySetValve(pawn, open: true, byKeyholder: true);
+        CatheterUtility.TrySetHang(pawn, BagHangPosition.None, byKeyholder: true);
+    }
+
+
+    static void TryCompanionshipMood(Pawn p)
+    {
+        if (p?.needs?.mood?.thoughts?.memories == null) return;
+        if (MilkCum.Core.MilkCumDefOf.MilkCum_CatheterLinkCompanionship == null) return;
+        p.needs.mood.thoughts.memories.TryGainMemory(MilkCum.Core.MilkCumDefOf.MilkCum_CatheterLinkCompanionship);
+    }
+    public static void ClearLink(Pawn pawn)
+    {
+        if (pawn == null) return;
+        if (ActiveLinks.TryGetValue(pawn.thingIDNumber, out int other))
+            ActiveLinks.Remove(other);
+        ActiveLinks.Remove(pawn.thingIDNumber);
+    }
+
+    
+    public static void ExposeLinkState()
+    {
+        List<int> lastKeys = LastLinkedTick.Keys.ToList();
+        List<int> lastVals = lastKeys.Select(k => LastLinkedTick[k]).ToList();
+        Scribe_Collections.Look(ref lastKeys, "MilkCum.CatheterLinkLastKeys", LookMode.Value);
+        Scribe_Collections.Look(ref lastVals, "MilkCum.CatheterLinkLastVals", LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.LoadingVars)
+        {
+            LastLinkedTick.Clear();
+            if (lastKeys != null && lastVals != null)
+            {
+                int n = Math.Min(lastKeys.Count, lastVals.Count);
+                for (int i = 0; i < n; i++)
+                    LastLinkedTick[lastKeys[i]] = lastVals[i];
+            }
+        }
+
+        List<int> linkKeys = ActiveLinks.Keys.ToList();
+        List<int> linkVals = linkKeys.Select(k => ActiveLinks[k]).ToList();
+        Scribe_Collections.Look(ref linkKeys, "MilkCum.CatheterLinkKeys", LookMode.Value);
+        Scribe_Collections.Look(ref linkVals, "MilkCum.CatheterLinkVals", LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.LoadingVars)
+        {
+            ActiveLinks.Clear();
+            if (linkKeys != null && linkVals != null)
+            {
+                int n = Math.Min(linkKeys.Count, linkVals.Count);
+                for (int i = 0; i < n; i++)
+                    ActiveLinks[linkKeys[i]] = linkVals[i];
+            }
+        }
+
+        List<int> paused = AutoLinkPaused.ToList();
+        Scribe_Collections.Look(ref paused, "MilkCum.CatheterLinkPaused", LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.LoadingVars)
+        {
+            AutoLinkPaused.Clear();
+            if (paused != null)
+                for (int i = 0; i < paused.Count; i++)
+                    AutoLinkPaused.Add(paused[i]);
+        }
+
+        List<int> dayKeys = LinkTicksAccum.Keys.ToList();
+        List<int> dayVals = dayKeys.Select(k => LinkTicksAccum[k]).ToList();
+        Scribe_Collections.Look(ref dayKeys, "MilkCum.CatheterLinkDayKeys", LookMode.Value);
+        Scribe_Collections.Look(ref dayVals, "MilkCum.CatheterLinkDayVals", LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.LoadingVars)
+        {
+            LinkTicksAccum.Clear();
+            if (dayKeys != null && dayVals != null)
+            {
+                int n = Math.Min(dayKeys.Count, dayVals.Count);
+                for (int i = 0; i < n; i++)
+                    LinkTicksAccum[dayKeys[i]] = dayVals[i];
+            }
+        }
+    }
+
+static Pawn FindPawnById(int id)
+    {
+        List<Map> maps = Find.Maps;
+        if (maps == null) return null;
+        for (int i = 0; i < maps.Count; i++)
+        {
+            var list = maps[i]?.mapPawns?.AllPawnsSpawned;
+            if (list == null) continue;
+            for (int j = 0; j < list.Count; j++)
+                if (list[j] != null && list[j].thingIDNumber == id) return list[j];
+        }
+        return null;
+    }
+}

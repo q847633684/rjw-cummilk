@@ -104,17 +104,26 @@ public static class PawnMilkQueryExtensions
         return consumer.CanReceiveProducerFluid(comp.producer);
     }
 
-    /// <summary>接受指定产主的精/流体（自动椅灌入等同吃制品权限）：无产主允许；自己始终允许；否则看产主 allowedConsumers，空=仅产主本人。</summary>
+    /// <summary>接受指定产主的精/流体（自动椅灌入等同吃制品权限）：无产主允许；自己始终允许；优先 allowedCumConsumers，空则回退 allowedConsumers；空=仅产主本人。</summary>
+    /// <summary>统一产液消费入口。默认按精液名单；乳汁/妹汁请走 CanReceiveProducerFluid(consumer, producer, milkOrGirlCum: true)。</summary>
     public static bool CanReceiveProducerFluid(this Pawn consumer, Pawn producer)
+        => consumer.CanReceiveProducerFluid(producer, milkOrGirlCum: false);
+
+    /// <summary>按液体分流：milkOrGirlCum 读 allowedConsumers；否则读 allowedCumConsumers（空则回退 consumers）。</summary>
+    public static bool CanReceiveProducerFluid(this Pawn consumer, Pawn producer, bool milkOrGirlCum)
     {
         if (consumer == null) return false;
         if (producer == null) return true;
         if (producer == consumer) return true;
         var producerComp = producer.CompMilkCumMilkable();
-        if (producerComp?.allowedConsumers == null || producerComp.allowedConsumers.Count == 0)
-            return false;
-        return producerComp.allowedConsumers.Contains(consumer);
+        if (producerComp == null) return false;
+        producerComp.EnsureAllowedLists();
+        // 床边直吃等消费入口统一走 AccessGate 第1关（囚犯/奴隶绕开；有锁时持钥独占）
+        return AccessGate.Can(
+            milkOrGirlCum ? AccessGateAction.ConsumeMilk : AccessGateAction.ConsumeCum,
+            consumer, producer, out _);
     }
+
 
     public static ThingDef MilkDef(this Pawn pawn) => MilkCumSettings.GetMilkProductDef(pawn);
     public static float MilkAmount(this Pawn pawn) => MilkCumSettings.GetMilkAmount(pawn);

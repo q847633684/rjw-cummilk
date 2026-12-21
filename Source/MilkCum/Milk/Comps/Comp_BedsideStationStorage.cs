@@ -38,6 +38,9 @@ public class Comp_BedsideStationStorage : ThingComp, IThingHolder
     ThingOwner<Thing> innerContainer;
     /// <summary>0～1：满=冷藏，空=常温。断电后缓慢衰减。</summary>
     float coldCharge;
+    /// <summary>站内按瓶装物折算后不足 1 件的液体余量（按液体种类），避免零头丢失。</summary>
+    Dictionary<int, float> fluidRemainder = new Dictionary<int, float>();
+    Dictionary<int, Pawn> fluidRemainderSource = new Dictionary<int, Pawn>();
 
     CompProperties_BedsideStationStorage Props => (CompProperties_BedsideStationStorage)props;
 
@@ -90,6 +93,46 @@ public class Comp_BedsideStationStorage : ThingComp, IThingHolder
                 return true;
         }
         return false;
+    }
+
+    public float GetFluidRemainder(MilkCum.Milk.Fluids.InfusedFluidKind kind)
+        => fluidRemainder != null && fluidRemainder.TryGetValue((int)kind, out float v) ? Mathf.Max(0f, v) : 0f;
+
+    public Pawn GetFluidRemainderSource(MilkCum.Milk.Fluids.InfusedFluidKind kind)
+        => fluidRemainderSource != null && fluidRemainderSource.TryGetValue((int)kind, out Pawn s) ? s : null;
+
+    public void SetFluidRemainder(MilkCum.Milk.Fluids.InfusedFluidKind kind, float value, Pawn source)
+    {
+        fluidRemainder ??= new Dictionary<int, float>();
+        fluidRemainderSource ??= new Dictionary<int, Pawn>();
+        if (value <= 0.00001f)
+        {
+            fluidRemainder.Remove((int)kind);
+            fluidRemainderSource.Remove((int)kind);
+            return;
+        }
+        fluidRemainder[(int)kind] = value;
+        if (source != null) fluidRemainderSource[(int)kind] = source;
+    }
+
+    /// <summary>清掉产主缺失/无效的液体零头。</summary>
+    public void PurgeProducerlessRemainders()
+    {
+        if (fluidRemainder == null || fluidRemainder.Count == 0) return;
+        List<int> remove = null;
+        foreach (var kv in fluidRemainder)
+        {
+            Pawn src = null;
+            fluidRemainderSource?.TryGetValue(kv.Key, out src);
+            if (kv.Value <= 0.00001f || !MilkCum.Milk.Fluids.FluidProducerUtility.IsValidProducer(src))
+                (remove ??= new List<int>()).Add(kv.Key);
+        }
+        if (remove == null) return;
+        for (int i = 0; i < remove.Count; i++)
+        {
+            fluidRemainder.Remove(remove[i]);
+            fluidRemainderSource?.Remove(remove[i]);
+        }
     }
 
     /// <summary>收入一份未生成的产出；满库或不可收时返回 false，由调用方落地。</summary>
@@ -166,6 +209,14 @@ public class Comp_BedsideStationStorage : ThingComp, IThingHolder
         base.PostExposeData();
         Scribe_Deep.Look(ref innerContainer, "emStationStorage", this);
         Scribe_Values.Look(ref coldCharge, "MilkCum.StationColdCharge", 0f);
+        Scribe_Collections.Look(ref fluidRemainder, "MilkCum.StationFluidRemainder", LookMode.Value, LookMode.Value);
+        Scribe_Collections.Look(ref fluidRemainderSource, "MilkCum.StationFluidRemainderSource", LookMode.Value, LookMode.Reference);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            fluidRemainder ??= new Dictionary<int, float>();
+            fluidRemainderSource ??= new Dictionary<int, Pawn>();
+            PurgeProducerlessRemainders();
+        }
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             innerContainer ??= new ThingOwner<Thing>(this, false, LookMode.Deep);

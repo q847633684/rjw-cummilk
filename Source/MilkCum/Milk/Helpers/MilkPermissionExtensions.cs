@@ -9,13 +9,35 @@ namespace MilkCum.Milk.Helpers;
 
 public static class MilkPermissionExtensions
 {
-    public static bool AllowSelfHand(this Pawn pawn)
+    /// <summary>纯意愿门：只读 allowSelfHand，不看锁具/嘴封。</summary>
+    public static bool WantsSelfHand(this Pawn pawn)
     {
+        MilkSettings milkSettings = pawn.CompMilkCumMilkable()?.MilkSettings;
+        return milkSettings != null && milkSettings.allowSelfHand;
+    }
+
+    /// <summary>纯意愿门：只读 allowSelfMachine，不看锁具/嘴封。</summary>
+    public static bool WantsSelfMachine(this Pawn pawn)
+    {
+        MilkSettings milkSettings = pawn.CompMilkCumMilkable()?.MilkSettings;
+        return milkSettings != null && milkSettings.allowSelfMachine;
+    }
+
+    /// <summary>总判定 = 意愿门 && 物理门（兼容旧名 AllowSelfHand）。</summary>
+    public static bool AllowSelfHand(this Pawn pawn) => pawn.CanSelfHand();
+
+    /// <summary>总判定 = 意愿门 && 物理门（兼容旧名 AllowSelfMachine）。</summary>
+    public static bool AllowSelfMachine(this Pawn pawn) => pawn.CanSelfMachine();
+
+    public static bool CanSelfHand(this Pawn pawn)
+    {
+        if (!pawn.WantsSelfHand()) return false;
         return BreastAccess.Can(BreastAccessKind.HandMilk, pawn, pawn, out _);
     }
 
-    public static bool AllowSelfMachine(this Pawn pawn)
+    public static bool CanSelfMachine(this Pawn pawn)
     {
+        if (!pawn.WantsSelfMachine()) return false;
         return BreastAccess.Can(BreastAccessKind.MachineMilk, pawn, pawn, out _);
     }
 
@@ -52,7 +74,8 @@ public static class MilkPermissionExtensions
         }
         if (pawn == baby) { return false; }
         if (!pawn.CanBreastfeedEver(baby)) { return false; }
-        if (!ignoreSucklerList && !IsAllowedSuckler(pawn, baby)) { return false; }
+        // 自动吸奶与名单同一套第1关：有锁时持钥独占，其他人关闭（ignoreSucklerList=持钥强行）
+        if (!ignoreSucklerList && !AccessGate.PassesWillingness(AccessGateAction.Suckle, baby, pawn, out _)) { return false; }
         return true;
     }
 
@@ -79,7 +102,7 @@ public static class MilkPermissionExtensions
         return list;
     }
 
-    /// <summary>他人可否嘴吸/哺乳（仅吸奶名单）。</summary>
+    /// <summary>他人可否嘴吸/哺乳（仅吸奶名单事实）。意愿三关请走 AccessGate.Can(Suckle)。</summary>
     public static bool IsAllowedSuckler(Pawn producer, Pawn doer)
     {
         var comp = producer?.CompMilkCumMilkable();
@@ -88,6 +111,7 @@ public static class MilkPermissionExtensions
         return comp.allowedSucklers.Count > 0 && comp.allowedSucklers.Contains(doer);
     }
 
+    /// <summary>手挤名单事实。意愿三关请走 AccessGate.Can(HandMilk)。</summary>
     public static bool IsAllowedHandMilker(Pawn producer, Pawn doer)
     {
         var comp = producer?.CompMilkCumMilkable();
@@ -95,6 +119,7 @@ public static class MilkPermissionExtensions
         return comp.allowedHandMilkers != null && comp.allowedHandMilkers.Contains(doer);
     }
 
+    /// <summary>机挤名单事实。意愿三关请走 AccessGate.Can(MachineMilk)。</summary>
     public static bool IsAllowedMachineMilker(Pawn producer, Pawn doer)
     {
         var comp = producer?.CompMilkCumMilkable();

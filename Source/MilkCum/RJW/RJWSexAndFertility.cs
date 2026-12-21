@@ -382,5 +382,6 @@ public static class PawnCapacityWorker_Fertility_Lactating_Patch
         if (!pawn.IsInLactatingState()) return;
         bool stageAlreadyApplied = RJWPregnancySettings.UseVanillaPregnancy && pawn.RaceProps.Humanlike;
         __result *= LactationPhysiologyHelper.GetRjwLactationFertilityMultiplier(pawn, stageAlreadyApplied);
+        __result *= MilkCum.Milk.Fluids.FluidPhysiologyUtility.GetFertilityFactor(pawn);
     }
 }

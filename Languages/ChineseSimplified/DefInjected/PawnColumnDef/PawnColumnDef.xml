@@ -1,19 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <!-- 原版 Pregnant 列无 label，注入中文标题 -->
-  <Pregnant.label>怀孕</Pregnant.label>
-  <Pregnant.headerTip>怀孕状态。怀孕时显示剩余天数。</Pregnant.headerTip>
-
-  <!-- 奶表格列：表头直接注入中文，避免 Keyed 键名或仅图标 -->
-  <Milk_LifeStage.label>生命周期</Milk_LifeStage.label>
-  <Milk_LifeStage.headerTip>成 / 幼 / 婴。悬停看该种族生命阶段原名。</Milk_LifeStage.headerTip>
-  <Milk_CanBeFed.label>被喂食</Milk_CanBeFed.label>
-  <Milk_CanBeFed.headerTip>婴儿/幼体是否允许被自动哺乳。与「指定」列（产主侧名单）不同。</Milk_CanBeFed.headerTip>
-  <Milk_MilkType.label>产物</Milk_MilkType.label>
-  <Milk_Lactating.label>泌乳</Milk_Lactating.label>
   <Milk_Fullness.label>满度</Milk_Fullness.label>
-  <Milk_ProducerRestrictions.label>指定</Milk_ProducerRestrictions.label>
-  <Milk_RemainingDays.label>剩余天数</Milk_RemainingDays.label>
-  <Milk_EquivalentDose.label>等效剂量</Milk_EquivalentDose.label>
-  <Milk_Dev.label>泌乳(开发)</Milk_Dev.label>
+  <Milk_Fullness.headerTip>相对基础+适应容量的满度；撑大期可超过 100%。悬停可看乳汁摘要与左右乳。</Milk_Fullness.headerTip>
+  <Milk_ProducerRestrictions.label>体液权限</Milk_ProducerRestrictions.label>
+  <Milk_ProducerRestrictions.headerTip>体液权限：自己手挤/机挤，以及谁可吸吮、手挤、机挤或食用制品。</Milk_ProducerRestrictions.headerTip>
+  <Milk_Dev.label>泌乳（开发）</Milk_Dev.label>
 </LanguageData>

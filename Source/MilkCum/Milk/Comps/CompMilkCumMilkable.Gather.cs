@@ -687,7 +687,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         {
             // 挤奶「允许」看手/机名单（自挤始终允许）；吃制品/吸奶不授予工业挤奶权
             bool allowed = doer == pawn || MilkPermissionExtensions.IsAllowedAnyMilker(pawn, doer);
-            IdeoCompat.NotifyMilked(pawn, doer, allowed, fullnessRatioBefore);
+            IdeoCompat.NotifyMilked(pawn, doer, allowed, fullnessRatioBefore, IdeoCompat.IsMachineMilkingSession(pawn, doer, milkingSpot));
             SexperienceCompat.LearnFromMilking(doer, QuirksCompat.HasLactationQuirk(doer) ? 55f : 40f);
             EcoSocialHelper.NotifyMilkedSuppression(pawn, doer);
             // 按侧分摊件数，各侧独立盖章（与便携泵同口径）

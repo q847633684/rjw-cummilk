@@ -98,14 +98,23 @@ public static class Patch_CompUnlockBondageGear_DoEffect_Lockable
     }
 }
 
-/// <summary>未穿戴的已锁 Comp_LockableApparel 评分 -1e5f，防止小人自动换穿。</summary>
+/// <summary>未穿戴的已锁 Comp_LockableApparel，以及导尿管 / 肛塞类装备，评分 -1e5f，防止小人自动换穿。</summary>
 [HarmonyPatch(typeof(JobGiver_OptimizeApparel), nameof(JobGiver_OptimizeApparel.ApparelScoreRaw))]
 public static class Patch_JobGiver_OptimizeApparel_LockableScore
 {
     public static void Postfix(Pawn pawn, Apparel ap, ref float __result)
     {
-        if (ap != null && ap.Wearer != pawn && Comp_LockableApparel.IsLockedApparel(ap))
+        if (ap == null || ap.Wearer == pawn) return;
+        if (Comp_LockableApparel.IsLockedApparel(ap) || IsAiAvoidedGear(ap))
             __result -= 1e5f;
+    }
+
+    /// <summary>导尿管与肛塞类装备：未穿戴时不让衣橱优化自动穿上（方案 A 第三节第 5 条）。已穿戴的不受影响。</summary>
+    static bool IsAiAvoidedGear(Apparel ap)
+    {
+        if (ap.def is rjwex.anal_plug_def) return true;
+        string dn = ap.def?.defName;
+        return dn != null && dn.IndexOf("Catheter", System.StringComparison.OrdinalIgnoreCase) >= 0;
     }
 }
 

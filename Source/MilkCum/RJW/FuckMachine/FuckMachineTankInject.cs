@@ -19,7 +19,7 @@ namespace MilkCum.RJW;
 
 /// <summary>
 /// 自动椅精液罐：泵出的盖章瓶入储位 → 坐上按孔注入（阴=Cumflation，肛=Stuffing）。
-/// 权限同吃制品：产主 allowedConsumers。见 记忆库/要点.md。
+/// 权限同吃精：优先产主 allowedCumConsumers，空则回退 allowedConsumers。
 /// </summary>
 public static class FuckMachineTankInject
 {
@@ -203,7 +203,10 @@ public static class FuckMachineTankInject
 
         SexFluidDef fluid = FluidFromBottle(bottle);
         CompShowProducer show = bottle.TryGetComp<CompShowProducer>();
-        Pawn producer = show?.producer ?? recipient;
+        // 只记瓶子原本的产主；产主缺失或无效时不拿接收者补上，也不写入来源记录。
+        Pawn producer = show?.producer;
+        if (!MilkCum.Milk.Fluids.FluidProducerUtility.IsValidProducer(producer))
+            producer = null;
 
         float fluidAmount = 1f;
         if (GatheringUtility.TryGetItemStep(fluid, out float perItem, out _))
@@ -247,7 +250,8 @@ public static class FuckMachineTankInject
     {
         Hediff hed = CumflationUtility.GetOrCreateCumflationHediff(recipient);
         hed.Severity += sev;
-        FluidUtility.StoreFluidSource(hed, producer, fluid, fluidAmount);
+        if (producer != null)
+            FluidUtility.StoreFluidSource(hed, producer, fluid, fluidAmount);
         if (hed.Severity >= 0.6f)
             CumflationUtility.GiveCumflationThoughts(recipient);
         if (hed.Severity > 1.01f)
@@ -271,7 +275,8 @@ public static class FuckMachineTankInject
     static void ApplyStuffing(Pawn recipient, Pawn producer, SexFluidDef fluid, float fluidAmount, float sev, Hediff hed)
     {
         hed.Severity = Mathf.Min(1f, hed.Severity + Mathf.Min(1f, sev));
-        FluidUtility.StoreFluidSource(hed, producer, fluid, fluidAmount);
+        if (producer != null)
+            FluidUtility.StoreFluidSource(hed, producer, fluid, fluidAmount);
         RjwGenesCompat.NotifyExternalInflation(recipient);
     }
 

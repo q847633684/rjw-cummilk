@@ -156,6 +156,7 @@ public class Comp_LockableApparel : ThingComp
         lockKey = newKey;
         lockProducer = producer;
         RjwBondageHelper.EndTemporaryUnlock(parent as Apparel);
+        MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
 
         Comp_NanoBodysuit nano = parent.TryGetComp<Comp_NanoBodysuit>();
         if (nano != null)
@@ -163,6 +164,7 @@ public class Comp_LockableApparel : ThingComp
             nano.SetHoodLocked(true);
             nano.SetBreastsLocked(true);
             nano.SetGenitalsLocked(true);
+            nano.SetAnusLocked(true);
         }
 
         Thing holokey = RjwBondageHelper.CreateStampedHolokey(lockName, lockKey, lockProducer);
@@ -176,11 +178,13 @@ public class Comp_LockableApparel : ThingComp
                 lockName = null;
                 lockKey = null;
                 lockProducer = null;
+                MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
                 if (nano != null)
                 {
                     nano.SetHoodLocked(false);
                     nano.SetBreastsLocked(false);
                     nano.SetGenitalsLocked(false);
+                    nano.SetAnusLocked(false);
                 }
                 return false;
             }
@@ -234,12 +238,14 @@ public class Comp_LockableApparel : ThingComp
                 nano.SetHoodLocked(srcNano.HoodLocked);
                 nano.SetBreastsLocked(srcNano.BreastsLocked);
                 nano.SetGenitalsLocked(srcNano.GenitalsLocked);
+                nano.SetAnusLocked(srcNano.AnusLocked);
             }
             else
             {
                 nano.SetHoodLocked(true);
                 nano.SetBreastsLocked(true);
                 nano.SetGenitalsLocked(true);
+                nano.SetAnusLocked(true);
             }
         }
     }
@@ -248,6 +254,7 @@ public class Comp_LockableApparel : ThingComp
     internal void ClearLockForReplacement()
     {
         isLocked = false;
+        MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
         lockName = null;
         lockKey = null;
         lockProducer = null;
@@ -265,6 +272,7 @@ public class Comp_LockableApparel : ThingComp
     void ClearLockState()
     {
         isLocked = false;
+        MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
         lockName = null;
         lockKey = null;
         lockProducer = null;
@@ -276,6 +284,7 @@ public class Comp_LockableApparel : ThingComp
             nano.SetHoodLocked(false);
             nano.SetBreastsLocked(false);
             nano.SetGenitalsLocked(false);
+            nano.SetAnusLocked(false);
         }
     }
 

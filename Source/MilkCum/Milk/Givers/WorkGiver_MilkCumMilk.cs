@@ -56,14 +56,19 @@ public class WorkGiver_MilkCumMilk : WorkGiver_Milk
             return false;
         }
 
-        bool hand = MilkPermissionExtensions.IsAllowedHandMilker(target, pawn);
-        bool machine = MilkPermissionExtensions.IsAllowedMachineMilker(target, pawn);
+        // 访客/盟友不作我方挤奶目标（含自动强挤）
+        if (AccessGate.IsVisitorOrAllyOperator(target))
+            return false;
+
+        bool hand = AccessGate.PassesWillingness(AccessGateAction.HandMilk, pawn, target, out _);
+        bool machine = AccessGate.PassesWillingness(AccessGateAction.MachineMilk, pawn, target, out _);
         if (!hand && !machine)
         {
-            // 持钥强行：右键强制；囚犯/奴隶可由 AI 自动。自由殖民者不自动强挤。
+            // 持钥强行：右键强制；囚犯/奴隶意愿关已由 AccessGate 绕开。自由殖民者不自动强挤。
             bool keyForce = BreastAccess.WearerHasAccessGate(target)
-                && BreastAccess.CanReachBreasts(pawn, target, out _)
-                && (forced || target.IsPrisonerOfColony || target.IsSlaveOfColony);
+                && AccessGate.CanReachBreasts(pawn, target, out _)
+                && AccessGate.IsKeyholderFor(pawn, target)
+                && forced;
             if (keyForce)
             {
                 hand = true;
@@ -77,7 +82,18 @@ public class WorkGiver_MilkCumMilk : WorkGiver_Milk
             }
         }
 
-        if (!BreastAccess.CanReachBreasts(pawn, target, out string braFail))
+        // 手挤还要过绑手能力关；机挤不要求手
+        if (hand && !AccessGate.PassesCapability(AccessGateAction.HandMilk, pawn, target, out string handFail))
+        {
+            if (!machine)
+            {
+                if (forced) JobFailReason.Is(handFail.Translate());
+                return false;
+            }
+            hand = false;
+        }
+
+        if (!AccessGate.CanReachBreasts(pawn, target, out string braFail))
         {
             if (forced)
                 JobFailReason.Is(braFail.Translate());
@@ -97,9 +113,7 @@ public class WorkGiver_MilkCumMilk : WorkGiver_Milk
             return false;
         }
 
-        if (forced && comp?.ActiveAndFull != true)
-            return false;
-
+        // 右键强制挤奶不再要求奶量已满
         return pawn.CanReserve(target, 1, -1, null, forced);
     }
 

@@ -15,10 +15,12 @@ public partial class CompMilkCumMilkable
         allowedHandMilkers ??= new List<Pawn>();
         allowedMachineMilkers ??= new List<Pawn>();
         allowedConsumers ??= new List<Pawn>();
+        allowedCumConsumers ??= new List<Pawn>();
         allowedSucklers.RemoveAll(p => p == null || p.Destroyed);
         allowedHandMilkers.RemoveAll(p => p == null || p.Destroyed);
         allowedMachineMilkers.RemoveAll(p => p == null || p.Destroyed);
         allowedConsumers.RemoveAll(p => p == null || p.Destroyed);
+        allowedCumConsumers.RemoveAll(p => p == null || p.Destroyed);
 
         if (!sucklersDefaultsApplied && allowedSucklers.Count > 0)
             sucklersDefaultsApplied = true;

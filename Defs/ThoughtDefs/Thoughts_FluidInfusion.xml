@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThoughtDef>
+    <defName>MilkCum_FluidFullnessDiscomfort</defName>
+    <durationDays>0.25</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>fluid fullness discomfort</label>
+        <description>Something foreign is pressing inside. It is hard to ignore.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MilkCum_FluidUrineShame</defName>
+    <durationDays>0.4</durationDays>
+    <stackLimit>2</stackLimit>
+    <stackedEffectMultiplier>0.75</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>urine infusion shame</label>
+        <description>The chemical burn and the shame will not leave quickly.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MilkCum_EnjoysFluidFullness</defName>
+    <durationDays>0.3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>enjoys fullness</label>
+        <description>Stretched and filled feels right.</description>
+        <baseMoodEffect>+5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MilkCum_MasochistFluidExcitement</defName>
+    <durationDays>0.3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>painful fullness thrill</label>
+        <description>The ache and sting feel exciting.</description>
+        <baseMoodEffect>+4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MilkCum_FluidInfusionIrritation</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>2</stackLimit>
+    <stages>
+      <li>
+        <label>infusion irritation</label>
+        <description>An infusion has irritated sensitive tissue.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MilkCum_CatheterHygieneDiscomfort</defName>
+    <durationDays>0.35</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>catheter hygiene discomfort</label>
+        <description>Long wear and poor hygiene make the catheter itch.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MilkCum_CatheterLinkCompanionship</defName>
+    <durationDays>0.2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>linked companionship</label>
+        <description>Sharing a closed loop with a bonded partner feels intimate and steady.</description>
+        <baseMoodEffect>+3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MilkCum_CatheterLinkMissPartner</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>misses catheter link</label>
+        <description>Being apart from a bonded link partner leaves a hollow ache.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

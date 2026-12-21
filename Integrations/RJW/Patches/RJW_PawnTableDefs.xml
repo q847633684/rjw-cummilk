@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Insert MilkCum columns before RemainingSpace on RJW's pawn tables.
+	     Colonists/Property final order: VerticalLine, Fullness, Restrictions, Dev. Animals: VerticalLine, Fullness, Dev (no per-animal permissions column). -->
+	<Operation Class="PatchOperationSequence">
+		<success>Always</success>
+		<operations>
+			<li Class="PatchOperationInsert">
+				<xpath>Defs/PawnTableDef[defName="RJW_PawnTable_Colonists"]/columns/li[text()="RemainingSpace"]</xpath>
+				<order>Prepend</order>
+				<value>
+					<li>Milk_Dev</li>
+				</value>
+			</li>
+			<li Class="PatchOperationInsert">
+				<xpath>Defs/PawnTableDef[defName="RJW_PawnTable_Colonists"]/columns/li[text()="RemainingSpace"]</xpath>
+				<order>Prepend</order>
+				<value>
+					<li>Milk_ProducerRestrictions</li>
+				</value>
+			</li>
+			<li Class="PatchOperationInsert">
+				<xpath>Defs/PawnTableDef[defName="RJW_PawnTable_Colonists"]/columns/li[text()="RemainingSpace"]</xpath>
+				<order>Prepend</order>
+				<value>
+					<li>Milk_Fullness</li>
+				</value>
+			</li>
+			<li Class="PatchOperationInsert">
+				<xpath>Defs/PawnTableDef[defName="RJW_PawnTable_Colonists"]/columns/li[text()="RemainingSpace"]</xpath>
+				<order>Prepend</order>
+				<value>
+					<li>RJW_VerticalLine</li>
+				</value>
+			</li>
+			<li Class="PatchOperationInsert">
+				<xpath>Defs/PawnTableDef[defName="RJW_PawnTable_Property"]/columns/li[text()="RemainingSpace"]</xpath>
+				<order>Prepend</order>
+				<value>
+					<li>Milk_Dev</li>
+				</value>
+			</li>
+			<li Class="PatchOperationInsert">
+				<xpath>Defs/PawnTableDef[defName="RJW_PawnTable_Property"]/columns/li[text()="RemainingSpace"]</xpath>
+				<order>Prepend</order>
+				<value>
+					<li>Milk_ProducerRestrictions</li>
+				</value>
+			</li>
+			<li Class="PatchOperationInsert">
+				<xpath>Defs/PawnTableDef[defName="RJW_PawnTable_Property"]/columns/li[text()="RemainingSpace"]</xpath>
+				<order>Prepend</order>
+				<value>
+					<li>Milk_Fullness</li>
+				</value>
+			</li>
+			<li Class="PatchOperationInsert">
+				<xpath>Defs/PawnTableDef[defName="RJW_PawnTable_Property"]/columns/li[text()="RemainingSpace"]</xpath>
+				<order>Prepend</order>
+				<value>
+					<li>RJW_VerticalLine</li>
+				</value>
+			</li>
+			<li Class="PatchOperationInsert">
+				<xpath>Defs/PawnTableDef[defName="RJW_PawnTable_Animals"]/columns/li[text()="RemainingSpace"]</xpath>
+				<order>Prepend</order>
+				<value>
+					<li>Milk_Dev</li>
+				</value>
+			</li>
+			<li Class="PatchOperationInsert">
+				<xpath>Defs/PawnTableDef[defName="RJW_PawnTable_Animals"]/columns/li[text()="RemainingSpace"]</xpath>
+				<order>Prepend</order>
+				<value>
+					<li>Milk_Fullness</li>
+				</value>
+			</li>
+			<li Class="PatchOperationInsert">
+				<xpath>Defs/PawnTableDef[defName="RJW_PawnTable_Animals"]/columns/li[text()="RemainingSpace"]</xpath>
+				<order>Prepend</order>
+				<value>
+					<li>RJW_VerticalLine</li>
+				</value>
+			</li>
+		</operations>
+	</Operation>
+</Patch>

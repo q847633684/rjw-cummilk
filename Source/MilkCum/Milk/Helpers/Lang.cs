@@ -43,15 +43,6 @@ public static class Lang
             HediffDefOf.Lactating.SetDefaultDesc(HediffDefOf.Lactating.description.RemoveTailingLines(2)); // 删除原版怀孕率相关末两行；若当前语言有 DefInjected（Lactating.description）则不会覆盖，见 Languages/.../DefInjected/HediffDef
         if (MilkCumDefOf.Milk_Fullness != null)
             MilkCumDefOf.Milk_Fullness.SetDefaultLabel(Lang.MilkFullness);
-        if (MilkCumDefOf.Milk_RemainingDays != null)
-            MilkCumDefOf.Milk_RemainingDays.SetDefaultLabel("MilkCum.PoolRemainingDays".Translate());
-        if (MilkCumDefOf.Milk_Lactating != null)
-            MilkCumDefOf.Milk_Lactating.SetDefaultLabel(Lang.Lactating);
-        if (MilkCumDefOf.Milk_MilkType != null)
-            MilkCumDefOf.Milk_MilkType.SetDefaultLabel(Lang.MilkType);
-        if (MilkCumDefOf.Milk_MainButton != null)
-            MilkCumDefOf.Milk_MainButton.SetDefaultLabel("MilkCum.ModName".Translate());
-
         if (MilkCumDefOf.MilkCum_HumanMilk != null)
         {
             MilkCumDefOf.MilkCum_HumanMilk.SetDefaultLabel(Lang.Join(Lang.Human, Lang.Milk));

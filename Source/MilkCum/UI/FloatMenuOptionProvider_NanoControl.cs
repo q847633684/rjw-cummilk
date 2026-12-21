@@ -44,12 +44,15 @@ public static class NanoWardrobeMenu
 
             if (NanoBodysuitUtility.PluggedDef != null)
             {
-                string plugLabel = comp.OpenAnus
-                    ? "MilkCum.NanoPlugRemoveToWear".Translate()
-                    : "MilkCum.NanoPlugWearToRemove".Translate();
+                string plugLabel = comp.PlugWorn
+                    ? "MilkCum.NanoPlugRemoveBtn".Translate()
+                    : "MilkCum.NanoPlugWearBtn".Translate();
                 opts.Add(new FloatMenuOption(plugLabel, () => Dispatch(actor, target, isRemote,
-                    () => comp.SetOpening(anus: !comp.OpenAnus, byKeyholder: true))));
+                    () => comp.SetPlugWorn(!comp.PlugWorn, byKeyholder: true))));
             }
+
+            if (comp.HasBuiltInCatheter)
+                opts.Add(new FloatMenuOption("MilkCum.NanoMenuUrethra".Translate(), () => OpenUrethraMenu(actor, target, comp, isRemote)));
         }
 
         if (isRemote && actor != target && MilkCumDefOf.MilkCum_RemoteLatexStandby != null)
@@ -132,6 +135,39 @@ public static class NanoWardrobeMenu
                 () => Dispatch(actor, target, isRemote, () => comp.SetHoodLocked(!comp.HoodLocked))));
         }
 
+        Find.WindowStack?.Add(new FloatMenu(opts));
+    }
+
+    static void OpenUrethraMenu(Pawn actor, Pawn target, Comp_NanoBodysuit comp, bool isRemote)
+    {
+        var opts = new List<FloatMenuOption>();
+        if (comp.IsHololocked)
+        {
+            string lockLabel = FormatLockToggle("MilkCum.NanoUrethraLock".Translate(), comp.UrethraLocked);
+            opts.Add(new FloatMenuOption(lockLabel,
+                () => Dispatch(actor, target, isRemote, () => comp.SetUrethraLocked(!comp.UrethraLocked))));
+        }
+        if (comp.HasBuiltInCatheter)
+        {
+            string valve = comp.CatheterValveOpen
+                ? "MilkCum.CatheterValveOpenLabel".Translate()
+                : "MilkCum.CatheterValveClosedLabel".Translate();
+            opts.Add(new FloatMenuOption(valve,
+                () => Dispatch(actor, target, isRemote,
+                    () => comp.SetCatheterValveOpen(!comp.CatheterValveOpen, byKeyholder: true))));
+
+            string hang = MilkCum.Milk.Fluids.Comp_Catheter.HangLabel(comp.CatheterHangPos);
+            opts.Add(new FloatMenuOption(hang, () => Dispatch(actor, target, isRemote, () =>
+            {
+                var next = comp.CatheterHangPos switch
+                {
+                    MilkCum.Milk.Fluids.BagHangPosition.None => MilkCum.Milk.Fluids.BagHangPosition.LowDrain,
+                    MilkCum.Milk.Fluids.BagHangPosition.LowDrain => MilkCum.Milk.Fluids.BagHangPosition.HighInfuse,
+                    _ => MilkCum.Milk.Fluids.BagHangPosition.None,
+                };
+                comp.SetCatheterHangPos(next, byKeyholder: true);
+            })));
+        }
         Find.WindowStack?.Add(new FloatMenu(opts));
     }
 
@@ -304,18 +340,10 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
 
     public override bool TargetThingValid(Thing thing, FloatMenuContext context)
     {
-        if (!base.TargetThingValid(thing, context)) return false;
-        if (thing is not Pawn target || target.Dead || target.apparel?.WornApparel == null) return false;
-        var worn = target.apparel.WornApparel;
-        for (int i = 0; i < worn.Count; i++)
-        {
-            Apparel ap = worn[i];
-            if (!Comp_LockableApparel.IsLockedApparel(ap)) continue;
-            if (NanoBodysuitUtility.IsNanoSuit(ap) || IsStandalonePortablePump(ap))
-                return true;
-        }
+        // 持钥人右键控制菜单已移除：全部控制都在体液权限弹窗里完成。
         return false;
     }
+
 
     public override IEnumerable<FloatMenuOption> GetOptionsFor(Thing clickedThing, FloatMenuContext context)
     {

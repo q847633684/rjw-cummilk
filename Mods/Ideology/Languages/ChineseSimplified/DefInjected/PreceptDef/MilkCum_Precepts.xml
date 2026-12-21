@@ -26,4 +26,10 @@
   <MilkCum_Milking_RanchUtility.description>乳汁是殖民地的重要资源，按时采集高满度产奶者乃份内之事。</MilkCum_Milking_RanchUtility.description>
   <MilkCum_Milking_Taboo.label>挤奶禁忌</MilkCum_Milking_Taboo.label>
   <MilkCum_Milking_Taboo.description>对人类挤奶有违体面，泌乳中的殖民者会感到羞耻愧疚。</MilkCum_Milking_Taboo.description>
+  <MilkCum_MilkProvision_Respected.label>供给人奶者受尊重</MilkCum_MilkProvision_Respected.label>
+  <MilkCum_MilkProvision_Respected.description>给他人提供人奶或人奶制品的人值得尊重。信徒会对给自己供奶或哺乳自己的人更有好感。</MilkCum_MilkProvision_Respected.description>
+  <MilkCum_MilkProvision_Neutral.label>供给人奶者中立</MilkCum_MilkProvision_Neutral.label>
+  <MilkCum_MilkProvision_Neutral.description>给他人提供人奶不带来特别的尊重或鄙视。</MilkCum_MilkProvision_Neutral.description>
+  <MilkCum_MilkProvision_Despised.label>供给人奶者受鄙视</MilkCum_MilkProvision_Despised.label>
+  <MilkCum_MilkProvision_Despised.description>给他人提供人奶或人奶制品的人令人鄙视。信徒会对给自己供奶或哺乳自己的人更反感。</MilkCum_MilkProvision_Despised.description>
 </LanguageData>

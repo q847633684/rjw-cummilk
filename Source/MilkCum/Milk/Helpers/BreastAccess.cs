@@ -30,31 +30,23 @@ public static class BreastAccess
 {
     /// <summary>穿戴带锁吸奶泵（开或关都算有门禁 UI）。</summary>
     public static bool WearerHasAccessGate(Pawn wearer)
-        => RjwBondageHelper.GetWornLockedPortablePump(wearer) != null;
+    {
+        if (wearer == null) return false;
+        if (RjwBondageHelper.GetWornLockedPortablePump(wearer) != null)
+            return true;
+        // 纳米活体衣胸锁且未开口：佩戴者侧门禁（灰勾 / 自机挤提示）
+        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(wearer);
+        if (nano != null && nano.BreastsLocked && !nano.OpenBreasts)
+            return true;
+        // 其他锁定封胸装备（贞操类 / 带锁拘束覆盖胸部）
+        if (RjwBondageHelper.IsBreastChastityLocked(wearer))
+            return true;
+        return false;
+    }
 
     /// <summary>密封门 + 开着的泵能否被 actor 关掉。指定窗灰勾与 Job 预检共用。</summary>
     public static bool CanReachBreasts(Pawn actor, Pawn wearer, out string failKey)
-    {
-        failKey = null;
-        if (actor == null || wearer == null)
-        {
-            failKey = "MilkCum.FailBreastChastityLocked";
-            return false;
-        }
-        if (!NanoBodysuitUtility.CanQueryBreastAccess(wearer))
-        {
-            failKey = "MilkCum.NanoSuitBodyLocked";
-            return false;
-        }
-        if (!RjwBondageHelper.CanAccessBreasts(actor, wearer, out failKey))
-            return false;
-        if (!Comp_PortableBreastPump.CanActorStopPumpForAccess(wearer, actor))
-        {
-            failKey = "MilkCum.FailBreastChastityLocked";
-            return false;
-        }
-        return true;
-    }
+        => AccessGate.CanReachBreasts(actor, wearer, out failKey);
 
     /// <summary>完整动作可否（含名单/自挤勾选）。RefuseMilking 等由调用方另判。</summary>
     public static bool Can(BreastAccessKind kind, Pawn actor, Pawn wearer, out string failKey)
@@ -82,90 +74,32 @@ public static class BreastAccess
             return true;
         }
 
-        if (kind == BreastAccessKind.BreastCare || kind == BreastAccessKind.HandMilk)
+        AccessGateAction action = kind switch
         {
-            if (RjwBondageHelper.WearingArmbinder(actor))
-            {
-                failKey = "MilkCum.FailArmbinderHands";
-                return false;
-            }
-        }
-
-        if (!PassesWhitelist(kind, actor, wearer, out failKey))
-            return false;
-
-        return CanReachBreasts(actor, wearer, out failKey);
+            BreastAccessKind.Suckle => AccessGateAction.Suckle,
+            BreastAccessKind.HandMilk => AccessGateAction.HandMilk,
+            BreastAccessKind.MachineMilk => AccessGateAction.MachineMilk,
+            BreastAccessKind.MilkOther => AccessGateAction.MilkOther,
+            BreastAccessKind.BreastCare => AccessGateAction.BreastCare,
+            BreastAccessKind.Contact => AccessGateAction.Contact,
+            BreastAccessKind.BreastfeedSelf => AccessGateAction.Contact,
+            _ => AccessGateAction.Contact,
+        };
+        return AccessGate.Can(action, actor, wearer, out failKey, AccessGatePart.Breasts);
     }
 
     static bool PassesWhitelist(BreastAccessKind kind, Pawn actor, Pawn wearer, out string failKey)
     {
-        failKey = null;
-        var milk = wearer.CompMilkCumMilkable();
-        var ms = milk?.MilkSettings;
-
-        switch (kind)
+        AccessGateAction action = kind switch
         {
-            case BreastAccessKind.Contact:
-            case BreastAccessKind.BreastfeedSelf:
-                return true;
-            case BreastAccessKind.Suckle:
-                if (actor == wearer) return true;
-                if (!MilkPermissionExtensions.IsAllowedSuckler(wearer, actor))
-                {
-                    failKey = "MilkCum.FailNotOnMilkList";
-                    return false;
-                }
-                return true;
-            case BreastAccessKind.HandMilk:
-                if (actor == wearer)
-                {
-                    if (ms?.allowSelfHand != true)
-                    {
-                        failKey = "MilkCum.FailNotOnMilkList";
-                        return false;
-                    }
-                    return true;
-                }
-                if (!MilkPermissionExtensions.IsAllowedHandMilker(wearer, actor))
-                {
-                    failKey = "MilkCum.FailNotOnMilkList";
-                    return false;
-                }
-                return true;
-            case BreastAccessKind.MachineMilk:
-                if (actor == wearer)
-                {
-                    if (ms?.allowSelfMachine != true)
-                    {
-                        failKey = "MilkCum.FailNotOnMilkList";
-                        return false;
-                    }
-                    return true;
-                }
-                if (!MilkPermissionExtensions.IsAllowedMachineMilker(wearer, actor))
-                {
-                    failKey = "MilkCum.FailNotOnMilkList";
-                    return false;
-                }
-                return true;
-            case BreastAccessKind.MilkOther:
-                if (actor == wearer)
-                {
-                    failKey = "MilkCum.FailNotOnMilkList";
-                    return false;
-                }
-                if (!MilkPermissionExtensions.IsAllowedHandMilker(wearer, actor)
-                    && !MilkPermissionExtensions.IsAllowedMachineMilker(wearer, actor))
-                {
-                    failKey = "MilkCum.FailNotOnMilkList";
-                    return false;
-                }
-                return true;
-            case BreastAccessKind.BreastCare:
-                return true;
-            default:
-                return true;
-        }
+            BreastAccessKind.Suckle => AccessGateAction.Suckle,
+            BreastAccessKind.HandMilk => AccessGateAction.HandMilk,
+            BreastAccessKind.MachineMilk => AccessGateAction.MachineMilk,
+            BreastAccessKind.MilkOther => AccessGateAction.MilkOther,
+            BreastAccessKind.BreastCare => AccessGateAction.BreastCare,
+            _ => AccessGateAction.Contact,
+        };
+        return AccessGate.PassesWillingness(action, actor, wearer, out failKey);
     }
 
     /// <summary>Job 进行中失败：密封或无法关泵。</summary>
@@ -175,28 +109,19 @@ public static class BreastAccess
     /// <summary>关泵 →（运行时）采样密封 → 临时开锁读条；结束 Job 重锁并恢复本次为让路而关的泵。</summary>
     public static IEnumerable<Toil> Prepare(Pawn actor, Pawn wearer, JobDriver driver)
     {
-        bool resumePump = false;
+        // 统一走 AccessGate：停泵→开口/拆障→临时开锁；结束倒序恢复
+        AccessGateSession session = new AccessGateSession();
         yield return Toils_General.Do(delegate
         {
-            if (!NanoBodysuitUtility.TryOpenBodyForAccess(wearer, driver.job?.def, out string failKey))
-            {
-                if (!failKey.NullOrEmpty())
-                    Messages.Message(failKey.Translate(), actor, MessageTypeDefOf.RejectInput, false);
-                driver.EndJobWith(JobCondition.Incompletable);
-                return;
-            }
-            if (!Comp_PortableBreastPump.TryStopPumpForAccess(wearer, actor, out bool wasOn))
+            if (!AccessGate.TryPrepare(AccessGateAction.Contact, actor, wearer, AccessGatePart.Breasts, session))
             {
                 driver.EndJobWith(JobCondition.Incompletable);
                 return;
             }
-            resumePump = wasOn;
         });
-        foreach (Toil t in BondageMilkingToils.MaybeTempUnlock(actor, wearer, driver))
-            yield return t;
         driver.AddFinishAction(delegate
         {
-            Comp_PortableBreastPump.TryResumePumpAfterAccess(wearer, resumePump);
+            AccessGate.Restore(session);
         });
     }
 

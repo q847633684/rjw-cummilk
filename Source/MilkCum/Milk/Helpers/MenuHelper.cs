@@ -106,13 +106,10 @@ public static class MenuHelper
         bool lockedEngorged = MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(pawn)
             && (pawn.CompMilkCumMilkable()?.Fullness ?? 0f)
                 >= (pawn.CompMilkCumMilkable()?.maxFullness ?? 1f) * 0.75f;
-        // 持钥短排解：锁着且偏满时，持钥者可开锁吸/挤一截（名单或强制囚奴）
-        bool forceOk = pawn.IsPrisonerOfColony || pawn.IsSlaveOfColony;
-        bool listOk = pawn.CompMilkCumMilkable()?.allowedSucklers?.Contains(actor) == true
-            || actor == pawn;
-        if (lockedEngorged && keyOverride && (listOk || forceOk)
+        // 持钥短排解：锁着且偏满时，持钥者可开锁吸一截（不再要求名单/囚奴额外条件）
+        if (lockedEngorged && keyOverride
             && !LactationSocialHelper.IsRefusingMilking(pawn)
-            && BreastAccess.CanReachBreasts(actor, pawn, out _))
+            && AccessGate.Can(AccessGateAction.Suckle, actor, pawn, out _, AccessGatePart.Breasts))
         {
             yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(
                 "MilkCum.KeyholderReliefSuckle".Translate(pawn.LabelShort),

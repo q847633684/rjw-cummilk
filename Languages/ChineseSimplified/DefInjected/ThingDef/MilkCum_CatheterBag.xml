@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <MilkCum_Catheter.label>导尿管</MilkCum_Catheter.label>
+  <MilkCum_Catheter.description>两档阀门导尿管。无菌袋低挂引流、高挂灌入。可上锁。</MilkCum_Catheter.description>
+  <MilkCum_SterileBag.label>无菌袋</MilkCum_SterileBag.label>
+  <MilkCum_SterileBag.description>泵与导尿管共用集液袋。开阀后低挂引流、高挂灌入。按液体着色。</MilkCum_SterileBag.description>
+
+</LanguageData>

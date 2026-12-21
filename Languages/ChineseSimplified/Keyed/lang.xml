@@ -40,7 +40,7 @@
     <MilkCum.LifeStageBaby>婴</MilkCum.LifeStageBaby>
     <MilkCum.LifeStageChild>幼</MilkCum.LifeStageChild>
     <MilkCum.LifeStageAdult>成</MilkCum.LifeStageAdult>
-    <MilkCum.Milk_CanBeFedTip>允许被自动喂食：幼体始终可配；成人仅在该种族哺乳总开关开启时显示勾选，且新建成人默认不勾。与「指定」列（谁可以用我的奶）不同——那是产奶者侧白名单。</MilkCum.Milk_CanBeFedTip>
+    <MilkCum.Milk_CanBeFedTip>允许他人在饥饿时自动喂给此角色乳汁。</MilkCum.Milk_CanBeFedTip>
     <MilkCum.SectionDesc_RJW>当 rim.job.world (RJW) 已启用时生效。控制泌乳与乳房尺寸、性需求、哺乳后满足、怀孕概率、性行为描述及性行为后奶池增益等联动。</MilkCum.SectionDesc_RJW>
     <MilkCum.SectionDesc_BreastPool>第一项「泌乳期增大 RJW 乳房」控制左右池容量与流速来源（勾选=用 RJW 乳房数据，不勾=有乳房则对称双池 0.5+0.5、流速×1）。下方还控制容量系数、流速倍率、剩余天数、泌乳效率与增益。多剂或更大乳房见记忆库/逻辑.md。</MilkCum.SectionDesc_BreastPool>
     <MilkCum.RjwBreastSizeSectionHint>双池数据来源（下方为勾选项，勾选=启用）：</MilkCum.RjwBreastSizeSectionHint>
@@ -55,16 +55,16 @@
     <MilkCum.LactatingGainPercent>增益偏移：{0}</MilkCum.LactatingGainPercent>
     <MilkCum.LactatingEfficiencyMultiplier>挤奶与吸奶产出倍率：{0}</MilkCum.LactatingEfficiencyMultiplier>
     <MilkCum.LactatingEfficiencyMultiplierDesc>挤奶或吸奶产出的平坦倍率，默认 1.0。不按 Lactating 严重度叠乘。产量流速由严重度决定。不影响池子灌满速度。</MilkCum.LactatingEfficiencyMultiplierDesc>
-    <MilkCum.ProducerRestrictionsColumnTip>顶栏：自己手挤/机挤。表：吸奶、手挤、机挤、吃制品（奶与精液共用吃制品）。与「被喂食」列（被喂者侧）不同。</MilkCum.ProducerRestrictionsColumnTip>
-    <MilkCum.MilkFullnessColumnTip>相对基础+适应容量的满度；撑大期可超过 100%。悬停单元格可看左右差。</MilkCum.MilkFullnessColumnTip>
+    <MilkCum.ProducerRestrictionsColumnTip>体液权限：自己手挤/机挤，以及谁可吸吮、手挤、机挤或食用制品（奶与精共用食用列）。与幼崽「可被喂食」不同。</MilkCum.ProducerRestrictionsColumnTip>
+    <MilkCum.MilkFullnessColumnTip>相对基础+适应容量的满度；撑大期可超过 100%。悬停可看乳汁类型、剩余天数、等效剂量与左右乳。</MilkCum.MilkFullnessColumnTip>
     <MilkCum.MilkFullnessColumnTipBody>总满度：{0}</MilkCum.MilkFullnessColumnTipBody>
     <MilkCum.MilkFullnessColumnTipSides>左 {0} · 右 {1}</MilkCum.MilkFullnessColumnTipSides>
     <MilkCum.MilkFullnessColumnTipMastitis>炎侧：{0}</MilkCum.MilkFullnessColumnTipMastitis>
     <MilkCum.BreastSideTipNotLactating>未在泌乳。</MilkCum.BreastSideTipNotLactating>
     <MilkCum.BreastSideTipMastitisHere>乳腺炎正在影响这一侧。</MilkCum.BreastSideTipMastitisHere>
     <MilkCum.RiskHasMastitisSide>已有乳腺炎（{0}）</MilkCum.RiskHasMastitisSide>
-    <MilkCum.ProducerRestrictionsTitle>{0} 的指定</MilkCum.ProducerRestrictionsTitle>
-    <MilkCum.WhoCanSuckleFromMe>谁可以吸我的奶</MilkCum.WhoCanSuckleFromMe>
+    <MilkCum.ProducerRestrictionsTitle>{0} — 体液权限</MilkCum.ProducerRestrictionsTitle>
+    <MilkCum.WhoCanSuckleFromMe>谁可吸吮该产主。</MilkCum.WhoCanSuckleFromMe>
     <MilkCum.WhoCanSuckleFromMeDefault>首次仅预填子女与伴侣到「吸奶」；清空后不回填。手挤/机挤/吃制品永不预填。吸奶候选随「设置·哺乳」。</MilkCum.WhoCanSuckleFromMeDefault>
     <MilkCum.PreferBreastfeedSide>亲喂优先侧</MilkCum.PreferBreastfeedSide>
     <MilkCum.PreferBreastfeedSideTip>两侧接近满时，亲喂与成人吸奶偏向该侧。不是锁侧。自动挤奶仍优先健康对。</MilkCum.PreferBreastfeedSideTip>
@@ -145,11 +145,11 @@
     <MilkCum.FailNotOnMilkList>{0} 的手/机挤名单中没有你（产奶表·指定）。</MilkCum.FailNotOnMilkList>
     <MilkCum.FailPoorMilkForBaby>劣质奶不能喂给婴儿或幼童。</MilkCum.FailPoorMilkForBaby>
     <MilkCum.FailNoMilkingMachine>没有可达的挤奶台（该目标仅允许机挤）。</MilkCum.FailNoMilkingMachine>
-    <MilkCum.WhoCanUseMyMilkProducts>谁可以吃我的奶制品</MilkCum.WhoCanUseMyMilkProducts>
+    <MilkCum.WhoCanUseMyMilkProducts>谁可食用该产主的奶制品。</MilkCum.WhoCanUseMyMilkProducts>
     <MilkCum.WhoCanUseMyMilkProductsDefault>默认不勾任何人=仅自己可食用。勾选的人形可吃奶或用奶做的食物。不自动加入动物/机械。</MilkCum.WhoCanUseMyMilkProductsDefault>
-    <MilkCum.WhoCanUseMyCumProducts>谁可以吃我的精液制品</MilkCum.WhoCanUseMyCumProducts>
+    <MilkCum.WhoCanUseMyCumProducts>谁可食用该产主的精液制品。</MilkCum.WhoCanUseMyCumProducts>
     <MilkCum.WhoCanUseMyCumProductsDefault>默认不勾=仅自己。勾选的人形可食用精液或精液制品。与奶制品共用名单；不列动物/机械。</MilkCum.WhoCanUseMyCumProductsDefault>
-    <MilkCum.WhoCanUseMyBothProducts>谁可以吃我的奶/精制品</MilkCum.WhoCanUseMyBothProducts>
+    <MilkCum.WhoCanUseMyBothProducts>谁可食用该产主的奶/精制品。</MilkCum.WhoCanUseMyBothProducts>
     <MilkCum.WhoCanUseMyBothProductsDefault>默认不勾=仅自己。奶与精液共用同一名单。不列动物/机械。</MilkCum.WhoCanUseMyBothProductsDefault>
     <MilkCum.ProducerRestrictionsHint>指定窗：自己手/机挤；他人吸奶/手挤/机挤/吃制品。在产奶表「指定」列打开。</MilkCum.ProducerRestrictionsHint>
     <MilkCum.DrugRoleHint>进入泌乳期用 Prolactin / Lucilactin；已有泌乳时提高产奶量用 Galactogogues。</MilkCum.DrugRoleHint>
@@ -405,13 +405,13 @@
     <MilkCum.MilkingStyleDefault>外观：新版</MilkCum.MilkingStyleDefault>
     <MilkCum.MilkingStyleClassic>外观：经典</MilkCum.MilkingStyleClassic>
     <MilkCum.MilkingStyleDesc>在新版贴图与经典原版贴图之间切换。</MilkCum.MilkingStyleDesc>
-    <MilkCum.PortablePumpStored>吸奶缓冲：{0}</MilkCum.PortablePumpStored>
+    <MilkCum.PortablePumpStored>待送出：{0}</MilkCum.PortablePumpStored>
     <MilkCum.PortablePumpStoredBySide>分侧：{0}</MilkCum.PortablePumpStoredBySide>
     <MilkCum.PortablePumpSideL>左 {0}</MilkCum.PortablePumpSideL>
     <MilkCum.PortablePumpSideR>右 {0}</MilkCum.PortablePumpSideR>
     <MilkCum.PortablePumpOn>吸奶器：开</MilkCum.PortablePumpOn>
     <MilkCum.PortablePumpOff>吸奶器：关</MilkCum.PortablePumpOff>
-    <MilkCum.PortablePumpToggleDesc>切换便携泵。穿戴者自行开关，无权限门。开着会持续抽吸——没奶也空吸促泌。满 1 份优先进背包。</MilkCum.PortablePumpToggleDesc>
+    <MilkCum.PortablePumpToggleDesc>切换便携泵。穿戴者自行开关，无权限门。开着会持续抽吸——没奶也空吸促泌。接入对连、床边集液站或无菌袋时送往对应去处，未接入时装瓶放在地上。</MilkCum.PortablePumpToggleDesc>
     <MilkCum.PortablePumpLockedToggleDesc>带锁泵：须持配对钥匙才能开关。开→持续抽/空吸促泌；关→胸部密封（拦一切吸/挤），涨奶风险。</MilkCum.PortablePumpLockedToggleDesc>
     <MilkCum.PortablePumpNeedKeyOperator>需要已选中（或穿戴者本人）持配对钥匙的人。</MilkCum.PortablePumpNeedKeyOperator>
     <MilkCum.PortablePumpToggleDenied>无法切换此吸奶泵。</MilkCum.PortablePumpToggleDenied>
@@ -423,10 +423,10 @@
     <MilkCum.EngorgedSideRight>右</MilkCum.EngorgedSideRight>
     <MilkCum.EngorgedSideTip>胀痛主要集中在{0}侧。</MilkCum.EngorgedSideTip>
     <MilkCum.EngorgedSideTipPair>胀痛主要集中在第 {1} 对的{0}侧。</MilkCum.EngorgedSideTipPair>
-    <MilkCum.PortableCumPumpStored>吸精缓冲：{0}</MilkCum.PortableCumPumpStored>
+    <MilkCum.PortableCumPumpStored>待送出：{0}</MilkCum.PortableCumPumpStored>
     <MilkCum.PortableCumPumpOn>吸精泵：开</MilkCum.PortableCumPumpOn>
     <MilkCum.PortableCumPumpOff>吸精泵：关</MilkCum.PortableCumPumpOff>
-    <MilkCum.PortableCumPumpToggleDesc>切换便携吸精泵。穿戴者自行开关，无权限门。开着按阴茎精液产能缓慢装瓶进背包。</MilkCum.PortableCumPumpToggleDesc>
+    <MilkCum.PortableCumPumpToggleDesc>切换便携吸精泵。穿戴者自行开关，无权限门。开着按阴茎精液产能缓慢抽取，接入对连、床边集液站或无菌袋时送往对应去处，未接入时漏到地上。</MilkCum.PortableCumPumpToggleDesc>
     <MilkCum.PortableCumPumpLockedToggleDesc>带锁吸精泵：须持配对钥匙才能开关。开→抽阴茎精液；关→与贞操带同级封精；持钥可临时开锁接触（不必开泵）。</MilkCum.PortableCumPumpLockedToggleDesc>
     <MilkCum.PortableCumPumpNeedKeyOperator>需要已选中（或穿戴者本人）持配对钥匙的人。</MilkCum.PortableCumPumpNeedKeyOperator>
     <MilkCum.PortableCumPumpToggleDenied>无法切换此吸精泵。</MilkCum.PortableCumPumpToggleDenied>
@@ -434,10 +434,10 @@
     <MilkCum.PortableCumPumpLockedOffSeal>带锁吸精泵已关：生殖器密封（与贞操带同）——持钥可临时开锁，或开泵。</MilkCum.PortableCumPumpLockedOffSeal>
     <MilkCum.PortableCumPumpEmptySuck>空吸中：无可抽精液。</MilkCum.PortableCumPumpEmptySuck>
     <MilkCum.PortableCumPumpBlockedByChastity>被其它生殖器贞操锁具阻断。</MilkCum.PortableCumPumpBlockedByChastity>
-    <MilkCum.PortableVaginaPumpStored>吸阴缓冲：{0}</MilkCum.PortableVaginaPumpStored>
+    <MilkCum.PortableVaginaPumpStored>待送出：{0}</MilkCum.PortableVaginaPumpStored>
     <MilkCum.PortableVaginaPumpOn>吸阴泵：开</MilkCum.PortableVaginaPumpOn>
     <MilkCum.PortableVaginaPumpOff>吸阴泵：关</MilkCum.PortableVaginaPumpOff>
-    <MilkCum.PortableVaginaPumpToggleDesc>切换便携吸阴泵。穿戴者自行开关，无权限门。开着缓慢抽取阴道妹汁并装瓶进背包。</MilkCum.PortableVaginaPumpToggleDesc>
+    <MilkCum.PortableVaginaPumpToggleDesc>切换便携吸阴泵。穿戴者自行开关，无权限门。开着缓慢抽取阴道妹汁，接入对连、床边集液站或无菌袋时送往对应去处，未接入时漏到地上。</MilkCum.PortableVaginaPumpToggleDesc>
     <MilkCum.PortableVaginaPumpLockedToggleDesc>带锁吸阴泵：须持配对钥匙才能开关。开→抽妹汁；关→与贞操带同级封阴；持钥可临时开锁接触（不必开泵）。</MilkCum.PortableVaginaPumpLockedToggleDesc>
     <MilkCum.PortableVaginaPumpNeedKeyOperator>需要已选中（或穿戴者本人）持配对钥匙的人。</MilkCum.PortableVaginaPumpNeedKeyOperator>
     <MilkCum.PortableVaginaPumpToggleDenied>无法切换此吸阴泵。</MilkCum.PortableVaginaPumpToggleDenied>
@@ -516,7 +516,7 @@
     <MilkCum.Kin.TooltipHeader>关系详单：</MilkCum.Kin.TooltipHeader>
     <!-- 纳米紧身衣与持钥菜单 -->
     <MilkCum.NanoWardrobeGizmo>调整纳米衣</MilkCum.NanoWardrobeGizmo>
-    <MilkCum.NanoWardrobeGizmoDesc>打开纳米衣控制菜单（仅未上锁时显示）。上锁后请选中持钥人右键穿戴者操作。</MilkCum.NanoWardrobeGizmoDesc>
+    <MilkCum.NanoWardrobeGizmoDesc>打开纳米衣控制菜单（仅未上锁时显示）。上锁后请在体液权限弹窗中操作。</MilkCum.NanoWardrobeGizmoDesc>
     <MilkCum.NanoRightClickControl>调整 {0} 的纳米衣...</MilkCum.NanoRightClickControl>
     <MilkCum.NanoRightClickRemote>远程操控 {0}...</MilkCum.NanoRightClickRemote>
     <MilkCum.NanoRightClickPump>调整 {0} 的 {1}...</MilkCum.NanoRightClickPump>
@@ -534,8 +534,8 @@
     <MilkCum.NanoLockToggleToLock>{0}：开锁 → 锁定</MilkCum.NanoLockToggleToLock>
     <MilkCum.NanoBreastsLock>胸部锁</MilkCum.NanoBreastsLock>
     <MilkCum.NanoGenitalsLock>下体锁</MilkCum.NanoGenitalsLock>
-    <MilkCum.NanoOpeningToOpen>开口：关 → 开</MilkCum.NanoOpeningToOpen>
-    <MilkCum.NanoOpeningToClose>开口：开 → 关</MilkCum.NanoOpeningToClose>
+    <MilkCum.NanoOpeningToOpen>开口：开</MilkCum.NanoOpeningToOpen>
+    <MilkCum.NanoOpeningToClose>开口：关</MilkCum.NanoOpeningToClose>
     <MilkCum.NanoPumpBasic>基础</MilkCum.NanoPumpBasic>
     <MilkCum.NanoPumpForced>强榨</MilkCum.NanoPumpForced>
     <MilkCum.NanoMenuBreastPump>吸奶泵（当前：{0}）...</MilkCum.NanoMenuBreastPump>
@@ -544,10 +544,13 @@
     <MilkCum.NanoMenuGenitalPump>吸精/吸阴泵（当前：{0}）...</MilkCum.NanoMenuGenitalPump>
     <MilkCum.NanoPlugWearToRemove>后庭肛塞：佩戴 → 撤去</MilkCum.NanoPlugWearToRemove>
     <MilkCum.NanoPlugRemoveToWear>后庭肛塞：撤去 → 佩戴</MilkCum.NanoPlugRemoveToWear>
+  <MilkCum.NanoPlugWearBtn>肛塞：佩戴</MilkCum.NanoPlugWearBtn>
+  <MilkCum.NanoPlugRemoveBtn>肛塞：撤去</MilkCum.NanoPlugRemoveBtn>
     <MilkCum.NanoRemoteStandbyToggle>远程待机：{0}</MilkCum.NanoRemoteStandbyToggle>
     <MilkCum.NanoSlitBreasts>胸口</MilkCum.NanoSlitBreasts>
     <MilkCum.NanoSlitGenitals>下体</MilkCum.NanoSlitGenitals>
     <MilkCum.NanoSlitAnus>后庭/塞</MilkCum.NanoSlitAnus>
+  <MilkCum.NanoSlitUrethra>尿道</MilkCum.NanoSlitUrethra>
     <MilkCum.NanoOpeningsInspect>当前开口：{0}</MilkCum.NanoOpeningsInspect>
     <MilkCum.NanoStateOn>开</MilkCum.NanoStateOn>
     <MilkCum.NanoStateOff>关</MilkCum.NanoStateOff>
@@ -607,10 +610,6 @@
     <MilkCum.AbsorptionDelayRemaining>剩余时间：{0}</MilkCum.AbsorptionDelayRemaining>
     <MilkCum.AbsorptionDelayMinutes>{0} 分钟</MilkCum.AbsorptionDelayMinutes>
     <MilkCum.AbsorptionDelayHours>{0} 小时</MilkCum.AbsorptionDelayHours>
-    <MilkCum.Milk_SealCumTip>是否塞住，防止精液自然泄漏。仅人形成人且有阴道时显示。</MilkCum.Milk_SealCumTip>
-    <MilkCum.Milk_SealCumChastityTip>生殖器已密封（贞操带或关闭的带锁吸精/吸阴泵）：强制封堵漏精，玩家「塞住」开关不可用。</MilkCum.Milk_SealCumChastityTip>
-    <MilkCum.Milk_AllowDeflateTip>是否允许该小人去做泄精 Job（泄到清洁设施/随地）。关则不会自动泄精。</MilkCum.Milk_AllowDeflateTip>
-    <MilkCum.Milk_AllowDeflateChastityTip>生殖器已密封（贞操带或关闭的带锁吸精/吸阴泵）：无法泄精，玩家「允许泄精」开关不可用。</MilkCum.Milk_AllowDeflateChastityTip>
     <MilkCum.SectionDesc_OptionalBridges>可选模组桥接</MilkCum.SectionDesc_OptionalBridges>
     <MilkCum.SectionDesc_OptionalBridgesDesc>软联动 Privacy Please、月经、Sexperience、Quirks、DBH 温泉。默认开；未装对应模组时自动空操作。</MilkCum.SectionDesc_OptionalBridgesDesc>
     <MilkCum.EnableMilkingPrivacyBridge>挤奶隐私（Privacy Please）</MilkCum.EnableMilkingPrivacyBridge>
@@ -997,5 +996,201 @@
     <MilkCum.LatexBed.VacuumToggle>真空拘束模式</MilkCum.LatexBed.VacuumToggle>
     <MilkCum.LatexBed.VacuumToggleDesc>通电时将穿着已锁纳米紧身衣的卧床者密封于负压乳胶膜内，提升内置泵耦合效率并阻止主动离床，直到持匹配密钥释放。</MilkCum.LatexBed.VacuumToggleDesc>
     <MilkCum.LatexBed.VacuumNeedKey>真空负压拘束中：需持有匹配密钥才能释放已锁纳米衣乘员。</MilkCum.LatexBed.VacuumNeedKey>
+  <MilkCum.FluidAccessLockedTip>🔒 胸 / 下体 / 导尿管 / 后庭 / 头套任一处于上锁或封堵。</MilkCum.FluidAccessLockedTip>
+  <MilkCum.FluidAccessGizmo>体液权限</MilkCum.FluidAccessGizmo>
+  <MilkCum.FluidAccessGizmoTip>打开该机械体或收容实体的体液权限设置。</MilkCum.FluidAccessGizmoTip>
+  <MilkCum.FluidAccessInfoProduct>产物</MilkCum.FluidAccessInfoProduct>
+  <MilkCum.FluidAccessInfoLactating>泌乳</MilkCum.FluidAccessInfoLactating>
+  <MilkCum.FluidAccessInfoFullness>满度</MilkCum.FluidAccessInfoFullness>
+  <MilkCum.FluidAccessInfoDays>剩余天数</MilkCum.FluidAccessInfoDays>
+  <MilkCum.FluidAccessInfoDose>等效剂量</MilkCum.FluidAccessInfoDose>
+  <MilkCum.FluidAccessSelfCanBeFed>可被喂食</MilkCum.FluidAccessSelfCanBeFed>
+  <MilkCum.MilkFullnessColumnTipProduct>乳汁类型：{0}</MilkCum.MilkFullnessColumnTipProduct>
+  <MilkCum.MilkFullnessColumnTipDays>剩余天数：{0}</MilkCum.MilkFullnessColumnTipDays>
+  <MilkCum.MilkFullnessColumnTipDose>等效剂量：{0}</MilkCum.MilkFullnessColumnTipDose>
+  <MilkCum.NanoAnusLock>后庭锁</MilkCum.NanoAnusLock>
+  <MilkCum.FluidAccessPartBreasts>乳房（乳汁）</MilkCum.FluidAccessPartBreasts>
+  <MilkCum.FluidAccessPartGenitals>私处</MilkCum.FluidAccessPartGenitals>
+  <MilkCum.FluidAccessPartBladder>膀胱 / 尿道</MilkCum.FluidAccessPartBladder>
+  <MilkCum.FluidAccessPartAnus>后庭</MilkCum.FluidAccessPartAnus>
+  <MilkCum.FluidAccessProducer>产主：{0}</MilkCum.FluidAccessProducer>
+  <MilkCum.FluidAccessKeyholder>持钥：{0}</MilkCum.FluidAccessKeyholder>
+  <MilkCum.FluidAccessHoodSeal>头套锁·嘴/耳封</MilkCum.FluidAccessHoodSeal>
+  <MilkCum.FluidAccessMutual>⇄ 互绑：{0}</MilkCum.FluidAccessMutual>
+  <MilkCum.FluidAccessFullyLatex>完全活性乳胶体</MilkCum.FluidAccessFullyLatex>
+  <MilkCum.FluidAccessFullyLatexBadge>完全活性乳胶体 · 100%</MilkCum.FluidAccessFullyLatexBadge>
+  <MilkCum.FluidAccessWearStripTip>点击展开穿戴与同化面板（衣身/头套形态与外观）。</MilkCum.FluidAccessWearStripTip>
+  <MilkCum.FluidAccessCardTip>点击「{0}」卡片展开细项，并切换下方权限表。</MilkCum.FluidAccessCardTip>
+  <MilkCum.FluidAccessDetailCollapsed>点击上方部位卡或穿戴条以展开细项。</MilkCum.FluidAccessDetailCollapsed>
+  <MilkCum.FluidAccessWearPanelTitle>穿戴与同化</MilkCum.FluidAccessWearPanelTitle>
+  <MilkCum.FluidAccessWearNoPermHint>穿戴面板不混出乳房权限表。再点一次当前选中的部位卡片可回总览。</MilkCum.FluidAccessWearNoPermHint>
+  <MilkCum.FluidAccessWearNoNano>未穿戴纳米活体衣，形态控制不可用。</MilkCum.FluidAccessWearNoNano>
+  <MilkCum.FluidAccessBodyForm>衣身形态</MilkCum.FluidAccessBodyForm>
+  <MilkCum.FluidAccessBodyStyle>衣身外观</MilkCum.FluidAccessBodyStyle>
+  <MilkCum.FluidAccessHoodForm>头套形态</MilkCum.FluidAccessHoodForm>
+  <MilkCum.FluidAccessHoodStyle>头套外观</MilkCum.FluidAccessHoodStyle>
+  <MilkCum.FluidAccessShowAllPerms>显示全部权限</MilkCum.FluidAccessShowAllPerms>
+  <MilkCum.FluidAccessNotLactating>未泌乳</MilkCum.FluidAccessNotLactating>
+  <MilkCum.FluidAccessCapsuleIdle>正常</MilkCum.FluidAccessCapsuleIdle>
+  <MilkCum.FluidAccessCapsuleLocked>已锁住</MilkCum.FluidAccessCapsuleLocked>
+  <MilkCum.FluidAccessCapsuleUnlocked>未锁住</MilkCum.FluidAccessCapsuleUnlocked>
+  <MilkCum.FluidAccessCapsuleOpen>已开口</MilkCum.FluidAccessCapsuleOpen>
+  <MilkCum.FluidAccessAssimDone>已同化</MilkCum.FluidAccessAssimDone>
+  <MilkCum.FluidAccessAssimDoing>同化中</MilkCum.FluidAccessAssimDoing>
+  <MilkCum.FluidAccessAssimNone>未同化</MilkCum.FluidAccessAssimNone>
+  <MilkCum.FluidAccessLockedShort>已锁住</MilkCum.FluidAccessLockedShort>
+  <MilkCum.FluidAccessUnlockedShort>未锁住</MilkCum.FluidAccessUnlockedShort>
+  <MilkCum.FluidAccessBreastPumpOn>乳泵开（{0}）</MilkCum.FluidAccessBreastPumpOn>
+  <MilkCum.FluidAccessBreastPumpToOff>乳泵：关</MilkCum.FluidAccessBreastPumpToOff>
+  <MilkCum.FluidAccessGenitalPumpOn>阴泵/吸精泵开（{0}）</MilkCum.FluidAccessGenitalPumpOn>
+  <MilkCum.FluidAccessGenitalPumpToOff>阴泵：关</MilkCum.FluidAccessGenitalPumpToOff>
+  <MilkCum.FluidAccessPumpBasic>基础</MilkCum.FluidAccessPumpBasic>
+  <MilkCum.FluidAccessPumpForced>强力</MilkCum.FluidAccessPumpForced>
+  <MilkCum.FluidAccessPumpOnBtn>泵开</MilkCum.FluidAccessPumpOnBtn>
+  <MilkCum.FluidAccessPumpOffBtn>泵关</MilkCum.FluidAccessPumpOffBtn>
+  <MilkCum.FluidAccessCtrlLocked>已锁</MilkCum.FluidAccessCtrlLocked>
+  <MilkCum.FluidAccessCtrlUnlocked>未锁</MilkCum.FluidAccessCtrlUnlocked>
+  <MilkCum.FluidAccessRemoteReady>已同化 · 可远程</MilkCum.FluidAccessRemoteReady>
+  <MilkCum.FluidAccessRemoteNeed>同化 {0}% · 需走近 1.5s</MilkCum.FluidAccessRemoteNeed>
+  <MilkCum.FluidAccessColHealth>健康状态</MilkCum.FluidAccessColHealth>
+  <MilkCum.FluidAccessColLock>锁与开口</MilkCum.FluidAccessColLock>
+  <MilkCum.FluidAccessColDevice>设备与影响</MilkCum.FluidAccessColDevice>
+  <MilkCum.FluidAccessHealthPermanent>▸ 常驻状态</MilkCum.FluidAccessHealthPermanent>
+  <MilkCum.FluidAccessHealthTemp>▸ 临时状态</MilkCum.FluidAccessHealthTemp>
+  <MilkCum.FluidAccessDeviceNone>无设备</MilkCum.FluidAccessDeviceNone>
+  <MilkCum.FluidAccessDeviceBreastPump>乳泵：{0}</MilkCum.FluidAccessDeviceBreastPump>
+  <MilkCum.FluidAccessDeviceGenitalPump>阴泵/吸精泵：{0}</MilkCum.FluidAccessDeviceGenitalPump>
+  <MilkCum.FluidAccessDeviceAnalPlug>肛塞 / 封堵</MilkCum.FluidAccessDeviceAnalPlug>
+  <MilkCum.FluidAccessLockKeyProducer>持钥人 / 产主：{0} / {1}</MilkCum.FluidAccessLockKeyProducer>
+  <MilkCum.FluidAccessLockCover>覆盖装备：{0}</MilkCum.FluidAccessLockCover>
+  <MilkCum.FluidAccessLockFunc>部位功能：{0}</MilkCum.FluidAccessLockFunc>
+  <MilkCum.FluidAccessLockOpening>部位开口：{0}</MilkCum.FluidAccessLockOpening>
+  <MilkCum.FluidAccessLockLocked>部位锁定：{0}</MilkCum.FluidAccessLockLocked>
+  <MilkCum.FluidAccessFuncBreasts>乳房</MilkCum.FluidAccessFuncBreasts>
+  <MilkCum.FluidAccessFuncGenitals>私处</MilkCum.FluidAccessFuncGenitals>
+  <MilkCum.FluidAccessFuncAnus>后庭</MilkCum.FluidAccessFuncAnus>
+  <MilkCum.FluidAccessFuncBladder>膀胱 / 尿道</MilkCum.FluidAccessFuncBladder>
+  <MilkCum.FluidAccessOpenYes>已开口</MilkCum.FluidAccessOpenYes>
+  <MilkCum.FluidAccessOpenNo>未开口</MilkCum.FluidAccessOpenNo>
+  <MilkCum.FluidAccessLockYes>已锁住</MilkCum.FluidAccessLockYes>
+  <MilkCum.FluidAccessLockNo>未锁住</MilkCum.FluidAccessLockNo>
+  <MilkCum.FluidAccessNoGenitals>无私处数据</MilkCum.FluidAccessNoGenitals>
+  <MilkCum.FluidAccessHasVagina>阴道 / 妹汁</MilkCum.FluidAccessHasVagina>
+  <MilkCum.FluidAccessHasPenis>阴茎 / 精液</MilkCum.FluidAccessHasPenis>
+  <MilkCum.FluidAccessBladderDefault>正常 · 无灌注</MilkCum.FluidAccessBladderDefault>
+  <MilkCum.FluidAccessBladderFooterDefault>阀门 / 袋位</MilkCum.FluidAccessBladderFooterDefault>
+  <MilkCum.FluidAccessBladderHealthDefault>膀胱空闲</MilkCum.FluidAccessBladderHealthDefault>
+  <MilkCum.FluidAccessBladderDeviceDefault>无导尿管 / 无菌袋</MilkCum.FluidAccessBladderDeviceDefault>
+  <MilkCum.FluidAccessBladderNoPerm>该部位无独立权限名单：导尿管两档阀门、换袋与高低挂均受锁具与持钥人控制。</MilkCum.FluidAccessBladderNoPerm>
+  <MilkCum.FluidAccessAnusNoPerm>该部位无独立权限名单：受后庭锁具与持钥人控制；操机精液灌注读取供体侧「吃精」权限。</MilkCum.FluidAccessAnusNoPerm>
+  <MilkCum.FluidAccessGenitalsNoPermFemale>该部位无独立权限名单：便携吸阴泵由穿戴者自行开关（无权限门）；带锁吸阴泵或贞操类装备须由持钥人开关。</MilkCum.FluidAccessGenitalsNoPermFemale>
+  <MilkCum.FluidAccessAnusClear>通畅</MilkCum.FluidAccessAnusClear>
+  <MilkCum.FluidAccessAnusOpen>已开口</MilkCum.FluidAccessAnusOpen>
+  <MilkCum.FluidAccessAnusPlugged>肛塞中 / 已封堵</MilkCum.FluidAccessAnusPlugged>
+  <MilkCum.FluidAccessAnusEngorge>塞胀进度 {0}</MilkCum.FluidAccessAnusEngorge>
+  <MilkCum.FluidAccessMouthSealedNote>（嘴封时仅记意愿）</MilkCum.FluidAccessMouthSealedNote>
+  <MilkCum.FluidAccessTagKey>持钥</MilkCum.FluidAccessTagKey>
+<MilkCum.NanoUrethraLock>尿道锁</MilkCum.NanoUrethraLock>
+  <MilkCum.FluidKindMilk>乳汁</MilkCum.FluidKindMilk>
+  <MilkCum.FluidKindCum>精液</MilkCum.FluidKindCum>
+  <MilkCum.FluidKindGirlCum>妹汁</MilkCum.FluidKindGirlCum>
+  <MilkCum.FluidKindUrine>尿液</MilkCum.FluidKindUrine>
+  <MilkCum.FluidKindLivingLatex>产主活性乳胶</MilkCum.FluidKindLivingLatex>
+  <MilkCum.FluidInfusionEntryTip>{0}：{1}（产主：{2}）</MilkCum.FluidInfusionEntryTip>
+  <MilkCum.FluidInfusionStageMild>轻度充盈</MilkCum.FluidInfusionStageMild>
+  <MilkCum.FluidInfusionStageFull>明显胀满</MilkCum.FluidInfusionStageFull>
+  <MilkCum.FluidInfusionStageExtreme>极限憋胀</MilkCum.FluidInfusionStageExtreme>
+  <MilkCum.FluidAccessBladderFill>充盈 {0} · {1}</MilkCum.FluidAccessBladderFill>
+  <MilkCum.FluidAccessBladderDeviceCatheter>导尿管 · {0}</MilkCum.FluidAccessBladderDeviceCatheter>
+  <MilkCum.FluidAccessBladderDeviceBag>无菌袋：已挂在身上（{0}） · {1}</MilkCum.FluidAccessBladderDeviceBag>
+  <MilkCum.CatheterValveOpenLabel>阀门开</MilkCum.CatheterValveOpenLabel>
+  <MilkCum.CatheterValveClosedLabel>阀门关</MilkCum.CatheterValveClosedLabel>
+  <MilkCum.CatheterValveDesc>开关导尿管阀门。袋位决定引流或灌入。</MilkCum.CatheterValveDesc>
+  <MilkCum.CatheterHangNone>未挂袋</MilkCum.CatheterHangNone>
+  <MilkCum.CatheterHangLow>低挂</MilkCum.CatheterHangLow>
+  <MilkCum.CatheterHangHigh>高挂</MilkCum.CatheterHangHigh>
+  <MilkCum.CatheterHangDesc>循环无菌袋挂法：无 / 低挂引流 / 高挂灌入。</MilkCum.CatheterHangDesc>
+  <MilkCum.SterileBagEmpty>空无菌袋</MilkCum.SterileBagEmpty>
+  <MilkCum.SterileBagInspect>{0} · {1}</MilkCum.SterileBagInspect>
+  <MilkCum.SterileBagProducer>产主：{0}</MilkCum.SterileBagProducer>
+  <MilkCum.SterileBagNotBag>不是无菌袋。</MilkCum.SterileBagNotBag>
+  <MilkCum.SterileBagNeedCatheter>需要有效的导尿管。</MilkCum.SterileBagNeedCatheter>
+  <MilkCum.SterileBagLocked>导尿管控制已上锁。</MilkCum.SterileBagLocked>
+  <MilkCum.SterileBagAlreadyAttached>已挂有无菌袋。</MilkCum.SterileBagAlreadyAttached>
+  <MilkCum.SterileBagHangOnSelf>把无菌袋挂到自己身上</MilkCum.SterileBagHangOnSelf>
+  <MilkCum.SterileBagHangOnOther>把无菌袋挂到 {0}</MilkCum.SterileBagHangOnOther>
+  <MilkCum.SterileBagDetach>从 {0} 拆下无菌袋</MilkCum.SterileBagDetach>
+  <MilkCum.SterileBagLatexProducerHint>来自 {0} 的活性乳胶正挂到 {1}。</MilkCum.SterileBagLatexProducerHint>
+  <MilkCum.NanoMenuUrethra>尿道 / 导尿管</MilkCum.NanoMenuUrethra>
+  <MilkCum.PumpExtInterconnect>互联-导管</MilkCum.PumpExtInterconnect>
+  <MilkCum.PumpExtBedside>床边站</MilkCum.PumpExtBedside>
+  <MilkCum.PumpExtSterileBag>集液袋</MilkCum.PumpExtSterileBag>
+  <MilkCum.PumpExtNone>未接入</MilkCum.PumpExtNone>
+  <MilkCum.PumpExternalLabel>外接：{0}</MilkCum.PumpExternalLabel>
+  <MilkCum.CatheterLinkActive>对连中 · {0}</MilkCum.CatheterLinkActive>
+  <MilkCum.CatheterLinkPaused>自动对连已暂停</MilkCum.CatheterLinkPaused>
+  <MilkCum.CatheterLinkToggle>自动对连</MilkCum.CatheterLinkToggle>
+  <MilkCum.CatheterLinkToggleTip>开启后，互绑双方同床或同室内房间时自动对连导尿管。</MilkCum.CatheterLinkToggleTip>
+  <MilkCum.UrethraLocked>尿道已上锁</MilkCum.UrethraLocked>
+  <MilkCum.AnusBlocked>后庭已封堵</MilkCum.AnusBlocked>
+    <MilkCum.NanoExclusiveGearBlocked>不能同时穿戴{0}与{1}。纳米紧身衣已内置泵与导尿管。</MilkCum.NanoExclusiveGearBlocked>
+    <MilkCum.SterileBagInfuseWomb>灌入{0}的子宫</MilkCum.SterileBagInfuseWomb>
+    <MilkCum.SterileBagInfuseAnus>灌入{0}的后庭</MilkCum.SterileBagInfuseAnus>
+    <MilkCum.SterileBagInfuseBlocked>无法灌入：目标部位已上锁或封堵。</MilkCum.SterileBagInfuseBlocked>
+    <MilkCum.SterileBagInfuseNeedKey>下体上锁时仅持钥人可灌入。</MilkCum.SterileBagInfuseNeedKey>
+    <MilkCum.SterileBagEmptyNeedFluid>无菌袋是空的。</MilkCum.SterileBagEmptyNeedFluid>
+  <MilkCum.CatheterHangDetach>取下</MilkCum.CatheterHangDetach>
+  <MilkCum.BagHangBtn>挂袋</MilkCum.BagHangBtn>
+  <MilkCum.FluidAccessBagDetach>无菌袋：取下</MilkCum.FluidAccessBagDetach>
+  <MilkCum.FluidAccessBagAttach>无菌袋：挂袋</MilkCum.FluidAccessBagAttach>
+  <MilkCum.FluidAccessBreastLockBtn>🔒 胸锁</MilkCum.FluidAccessBreastLockBtn>
+  <MilkCum.FluidAccessBreastLockUnlock>胸锁：解锁</MilkCum.FluidAccessBreastLockUnlock>
+  <MilkCum.FluidAccessBreastLockLock>胸锁：锁住</MilkCum.FluidAccessBreastLockLock>
+  <MilkCum.FluidAccessGenitalLockBtn>🔒 下体锁</MilkCum.FluidAccessGenitalLockBtn>
+  <MilkCum.FluidAccessGenitalLockUnlock>下体锁：解锁</MilkCum.FluidAccessGenitalLockUnlock>
+  <MilkCum.FluidAccessGenitalLockLock>下体锁：锁住</MilkCum.FluidAccessGenitalLockLock>
+  <MilkCum.FluidAccessAnusLockBtn>🔒 后庭锁</MilkCum.FluidAccessAnusLockBtn>
+  <MilkCum.FluidAccessAnusLockUnlock>后庭锁：解锁</MilkCum.FluidAccessAnusLockUnlock>
+  <MilkCum.FluidAccessAnusLockLock>后庭锁：锁住</MilkCum.FluidAccessAnusLockLock>
+  <MilkCum.FluidAccessUrethraLockBtn>🔒 尿道锁</MilkCum.FluidAccessUrethraLockBtn>
+  <MilkCum.FluidAccessUrethraLockUnlock>尿道锁：解锁</MilkCum.FluidAccessUrethraLockUnlock>
+  <MilkCum.FluidAccessUrethraLockLock>尿道锁：锁住</MilkCum.FluidAccessUrethraLockLock>
+  <MilkCum.FluidAccessBreastPumpOff>乳泵关</MilkCum.FluidAccessBreastPumpOff>
+  <MilkCum.FluidAccessBreastPumpToOn>乳泵：开</MilkCum.FluidAccessBreastPumpToOn>
+  <MilkCum.FluidAccessGenitalPumpOff>阴泵关</MilkCum.FluidAccessGenitalPumpOff>
+  <MilkCum.FluidAccessGenitalPumpToOn>阴泵：开</MilkCum.FluidAccessGenitalPumpToOn>
+  <MilkCum.FluidAccessElectricMilkingJob>当前作业：电动挤奶泵</MilkCum.FluidAccessElectricMilkingJob>
+  <MilkCum.RestrictRoleProducer>产主</MilkCum.RestrictRoleProducer>
+  <MilkCum.RestrictFilterCurrent>当前筛选</MilkCum.RestrictFilterCurrent>
+  <MilkCum.SterileBagNoneAvailable>附近没有可用的无菌袋</MilkCum.SterileBagNoneAvailable>
+  <MilkCum.RestrictKeyholderClosesOthersTip>有持钥人时其他人白名单暂时关闭（底层勾选保留，钥匙离开后恢复）</MilkCum.RestrictKeyholderClosesOthersTip>
+  <MilkCum.FluidAccessColWear>穿戴与锁具</MilkCum.FluidAccessColWear>
+  <MilkCum.FluidAccessColAssim>同化进度</MilkCum.FluidAccessColAssim>
+  <MilkCum.FluidAccessColControl>控制与影响</MilkCum.FluidAccessColControl>
+  <MilkCum.RestrictColConsumeMilk>吃奶</MilkCum.RestrictColConsumeMilk>
+  <MilkCum.RestrictSelfNoKeySuffix>（无钥匙）</MilkCum.RestrictSelfNoKeySuffix>
+  <MilkCum.RoleTagKeyholder>持钥</MilkCum.RoleTagKeyholder>
+  <MilkCum.RoleTagProducer>产主</MilkCum.RoleTagProducer>
+  <MilkCum.FluidAccessFilterBarPrefix>当前筛选</MilkCum.FluidAccessFilterBarPrefix>
+  <MilkCum.FluidAccessDetailTitle>{0}细项</MilkCum.FluidAccessDetailTitle>
+  <MilkCum.FluidAccessScopeBreasts>乳房相关权限</MilkCum.FluidAccessScopeBreasts>
+  <MilkCum.FluidAccessScopeGenitals>私处相关权限</MilkCum.FluidAccessScopeGenitals>
+  <MilkCum.FluidAccessScopeBladder>膀胱 / 尿道权限</MilkCum.FluidAccessScopeBladder>
+  <MilkCum.FluidAccessScopeAnus>后庭权限</MilkCum.FluidAccessScopeAnus>
+  <MilkCum.FluidAccessScopeAll>全部权限总览</MilkCum.FluidAccessScopeAll>
+  <MilkCum.FluidAccessScopeWear>穿戴与同化</MilkCum.FluidAccessScopeWear>
+  <MilkCum.FluidAccessFilterScope>当前筛选：{0}</MilkCum.FluidAccessFilterScope>
+  <MilkCum.FluidAccessDevLabel>设备：{0}</MilkCum.FluidAccessDevLabel>
+  <MilkCum.FluidAccessDevStatus>状态：{0}</MilkCum.FluidAccessDevStatus>
+  <MilkCum.FluidAccessDevMode>档位：{0}</MilkCum.FluidAccessDevMode>
+  <MilkCum.FluidAccessDevExt>外接：{0}</MilkCum.FluidAccessDevExt>
+  <MilkCum.FluidAccessDevContact>外部接触：{0}</MilkCum.FluidAccessDevContact>
+  <MilkCum.FluidAccessDevActive>已激活</MilkCum.FluidAccessDevActive>
+  <MilkCum.FluidAccessDevInactive>未激活</MilkCum.FluidAccessDevInactive>
+  <MilkCum.FluidAccessContactBlocked>已拦截</MilkCum.FluidAccessContactBlocked>
+  <MilkCum.FluidAccessContactOpen>可接触</MilkCum.FluidAccessContactOpen>
+  <MilkCum.FluidAccessBuiltinBreastPump>内置乳泵</MilkCum.FluidAccessBuiltinBreastPump>
+  <MilkCum.FluidAccessBuiltinGenitalPump>内置阴泵</MilkCum.FluidAccessBuiltinGenitalPump>
+  <MilkCum.FluidAccessBuiltinAnalPlug>内置肛塞</MilkCum.FluidAccessBuiltinAnalPlug>
 </LanguageData>
 

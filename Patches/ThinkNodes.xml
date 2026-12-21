@@ -16,6 +16,9 @@
                             <li Class="MilkCum.Milk.Givers.JobGiver_ComfortLactatingPartner"></li>
                             <li Class="MilkCum.Milk.Givers.JobGiver_BreastCare"></li>
                             <li Class="MilkCum.Milk.Givers.JobGiver_StealMilk"></li>
+				<li Class="MilkCum.Milk.Givers.JobGiver_CatheterAutonomy"></li>
+				<li Class="MilkCum.Milk.Givers.JobGiver_PumpAutonomy"></li>
+				<li Class="MilkCum.Milk.Givers.JobGiver_SemiAssimResupply"></li>
                         </subNodes>
                     </li>
                 </subNodes>

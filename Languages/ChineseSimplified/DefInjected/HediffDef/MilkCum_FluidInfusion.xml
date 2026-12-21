@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <MilkCum_FluidWomb.label>子宫灌入</MilkCum_FluidWomb.label>
+  <MilkCum_FluidWomb.description>子宫/阴道内滞留的非精液液体。精液仍走胀精原路。</MilkCum_FluidWomb.description>
+  <MilkCum_FluidWomb.stages.0.label>微量</MilkCum_FluidWomb.stages.0.label>
+  <MilkCum_FluidWomb.stages.1.label>轻度充盈</MilkCum_FluidWomb.stages.1.label>
+  <MilkCum_FluidWomb.stages.2.label>明显胀满</MilkCum_FluidWomb.stages.2.label>
+  <MilkCum_FluidWomb.stages.3.label>极限憋胀</MilkCum_FluidWomb.stages.3.label>
+
+  <MilkCum_MilkBladder.label>膀胱灌注</MilkCum_MilkBladder.label>
+  <MilkCum_MilkBladder.description>经导尿管等方式进入膀胱的液体，按产主与液种分项记录。</MilkCum_MilkBladder.description>
+  <MilkCum_MilkBladder.stages.0.label>微量</MilkCum_MilkBladder.stages.0.label>
+  <MilkCum_MilkBladder.stages.1.label>轻度充盈</MilkCum_MilkBladder.stages.1.label>
+  <MilkCum_MilkBladder.stages.2.label>明显胀满</MilkCum_MilkBladder.stages.2.label>
+  <MilkCum_MilkBladder.stages.3.label>极限憋胀</MilkCum_MilkBladder.stages.3.label>
+
+  <MilkCum_MilkStuffed.label>后庭灌入</MilkCum_MilkStuffed.label>
+  <MilkCum_MilkStuffed.description>后庭滞留的非精液液体。精液仍走 Cumstuffed 原路。</MilkCum_MilkStuffed.description>
+  <MilkCum_MilkStuffed.stages.0.label>微量</MilkCum_MilkStuffed.stages.0.label>
+  <MilkCum_MilkStuffed.stages.1.label>轻度充盈</MilkCum_MilkStuffed.stages.1.label>
+  <MilkCum_MilkStuffed.stages.2.label>明显胀满</MilkCum_MilkStuffed.stages.2.label>
+  <MilkCum_MilkStuffed.stages.3.label>极限憋胀</MilkCum_MilkStuffed.stages.3.label>
+
+  <MilkCum_CatheterLinkQualityBuff.label>伴侣优质体液</MilkCum_CatheterLinkQualityBuff.label>
+  <MilkCum_CatheterLinkQualityBuff.description>吸收了高品质乳汁、催乳素加成的体液或完全乳胶体伴侣的体液，短时间内步伐更轻快，免疫力提升略加快。</MilkCum_CatheterLinkQualityBuff.description>
+
+</LanguageData>

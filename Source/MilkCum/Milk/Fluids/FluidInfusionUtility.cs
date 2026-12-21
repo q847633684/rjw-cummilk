@@ -1,0 +1,412 @@
+using System.Collections.Generic;
+using MilkCum.Core;
+using MilkCum.Milk.Comps;
+using MilkCum.Milk.Helpers;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using rjw;
+
+namespace MilkCum.Milk.Fluids;
+
+/// <summary>三腔室灌注：找部位、加液、吸收、渗漏。</summary>
+public static class FluidInfusionUtility
+{
+    public const float MildMin = 0.15f;
+    public const float FullMin = 0.45f;
+    public const float ExtremeMin = 0.80f;
+
+    // 每 Tick 吸收份额（约 60 tick/秒游戏内；按日缩放在 TickAbsorption 内乘 delta）
+    const float AbsPerDayMilkAnus = 0.35f;
+    const float AbsPerDayGirlCumAnus = 0.15f;
+    const float AbsPerDayLatexAny = 0.40f;
+    const float AbsPerDayLatexFullyAssimilated = 0.55f;
+    const float LeakPerDayExtreme = 0.25f;
+
+    public static string KindLabel(InfusedFluidKind kind) => kind switch
+    {
+        InfusedFluidKind.Milk => "MilkCum.FluidKindMilk".Translate(),
+        InfusedFluidKind.Cum => "MilkCum.FluidKindCum".Translate(),
+        InfusedFluidKind.GirlCum => "MilkCum.FluidKindGirlCum".Translate(),
+        InfusedFluidKind.Urine => "MilkCum.FluidKindUrine".Translate(),
+        InfusedFluidKind.LivingLatex => "MilkCum.FluidKindLivingLatex".Translate(),
+        _ => kind.ToString(),
+    };
+
+    public static HediffDef HediffDefFor(FluidInfusionChamber chamber) => chamber switch
+    {
+        FluidInfusionChamber.Womb => MilkCumDefOf.MilkCum_FluidWomb,
+        FluidInfusionChamber.Bladder => MilkCumDefOf.MilkCum_MilkBladder,
+        FluidInfusionChamber.Anus => MilkCumDefOf.MilkCum_MilkStuffed,
+        _ => null,
+    };
+
+    public static BodyPartRecord FindPart(Pawn pawn, FluidInfusionChamber chamber)
+    {
+        if (pawn?.health?.hediffSet == null) return null;
+        var parts = pawn.health.hediffSet.GetNotMissingParts();
+        switch (chamber)
+        {
+            case FluidInfusionChamber.Womb:
+                foreach (var p in parts)
+                    if (p?.def?.defName == "Genitals") return p;
+                return null;
+            case FluidInfusionChamber.Bladder:
+                foreach (var p in parts)
+                    if (p?.def?.defName == "Bladder") return p;
+                foreach (var p in parts)
+                    if (p?.def?.defName == "Genitals") return p;
+                foreach (var p in parts)
+                    if (p?.def?.defName == "Pelvis") return p;
+                return null;
+            case FluidInfusionChamber.Anus:
+                foreach (var p in parts)
+                    if (p?.def?.defName != null && p.def.defName.IndexOf("Anus", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                        return p;
+                foreach (var p in parts)
+                    if (p?.def?.defName == "Torso") return p;
+                return null;
+        }
+        return null;
+    }
+
+    public static HediffComp_FluidInfusion Ensure(Pawn pawn, FluidInfusionChamber chamber)
+    {
+        HediffDef def = HediffDefFor(chamber);
+        if (pawn?.health == null || def == null) return null;
+
+        Hediff existing = pawn.health.hediffSet.GetFirstHediffOfDef(def);
+        if (existing == null)
+        {
+            BodyPartRecord part = FindPart(pawn, chamber);
+            if (part == null && chamber != FluidInfusionChamber.Bladder) return null;
+            existing = HediffMaker.MakeHediff(def, pawn, part);
+            existing.Severity = 0.001f;
+            pawn.health.AddHediff(existing, part);
+        }
+        return existing.TryGetComp<HediffComp_FluidInfusion>();
+    }
+
+    public static HediffComp_FluidInfusion TryGet(Pawn pawn, FluidInfusionChamber chamber)
+    {
+        HediffDef def = HediffDefFor(chamber);
+        if (pawn?.health?.hediffSet == null || def == null) return null;
+        return pawn.health.hediffSet.GetFirstHediffOfDef(def)?.TryGetComp<HediffComp_FluidInfusion>();
+    }
+
+    public static float AddFluid(Pawn pawn, FluidInfusionChamber chamber, InfusedFluidKind kind, float amount, Pawn source)
+    {
+        // 精液子宫/后庭：不走本系统
+        if (kind == InfusedFluidKind.Cum && chamber is FluidInfusionChamber.Womb or FluidInfusionChamber.Anus)
+            return 0f;
+        if (!FluidProducerUtility.IsValidProducer(source))
+            return 0f; // 所有液体都必须带有效产主；不补记
+
+        var comp = Ensure(pawn, chamber);
+        if (comp == null) return 0f;
+        float added = comp.AddFluid(kind, amount, source);
+        if (added > 0f && kind == InfusedFluidKind.LivingLatex)
+            RefreshLatexInfusionBuffs(pawn, source);
+        return added;
+    }
+
+    public static void RefreshLatexInfusionBuffs(Pawn pawn, Pawn producer)
+    {
+        if (pawn?.health == null || producer == null) return;
+        // 按产主血统刷新三档浸润（已有 Def）；无则跳过
+        TryRefreshOne(pawn, MilkCumDefOf.MilkCum_LatexInfusion_HumanMilk);
+        TryRefreshOne(pawn, MilkCumDefOf.MilkCum_LatexInfusion_Cum);
+        TryRefreshOne(pawn, MilkCumDefOf.MilkCum_LatexInfusion_GirlCum);
+    }
+
+    static void TryRefreshOne(Pawn pawn, HediffDef def)
+    {
+        if (def == null) return;
+        Hediff h = pawn.health.hediffSet.GetFirstHediffOfDef(def);
+        if (h == null)
+        {
+            h = HediffMaker.MakeHediff(def, pawn);
+            pawn.health.AddHediff(h);
+        }
+        h.Severity = Mathf.Max(h.Severity, 0.5f);
+    }
+
+    public static bool IsChamberSealed(Pawn pawn, FluidInfusionChamber chamber)
+    {
+        if (pawn == null) return false;
+        try
+        {
+            if (chamber == FluidInfusionChamber.Anus)
+                return Genital_Helper.anus_blocked(pawn);
+        }
+        catch { /* RJW optional */ }
+
+        if (chamber == FluidInfusionChamber.Womb)
+        {
+            // 阴道塞封堵子宫腔室渗漏（与肛塞分孔，不共享）
+            if (HasVaginalPlug(pawn)) return true;
+            try
+            {
+                // vagina_blocked optional; HasVaginalPlug above
+            }
+            catch { /* RJW optional / method may not exist */ }
+            return false;
+        }
+
+        if (chamber == FluidInfusionChamber.Bladder)
+        {
+            if (CatheterUtility.TryGetActiveCatheter(pawn, out bool valveOpen, out _, out _, out var hang))
+            {
+                if (!valveOpen) return true;
+                if (hang == BagHangPosition.HighInfuse) return true; // 高挂时引流口不排
+            }
+            else
+            {
+                var nano = NanoBodysuitUtility.GetWornComp(pawn);
+                // 无导尿管时：仅尿道锁（或下体锁）封堵尿道渗漏路径
+                if (nano != null && ((nano.UrethraLocked && !nano.OpenUrethra) || (nano.GenitalsLocked && !nano.OpenGenitals)))
+                    return true;
+            }
+        }
+        return false;
+    }
+
+    public static bool HasVaginalPlug(Pawn pawn)
+    {
+        if (pawn?.apparel?.WornApparel == null) return false;
+        for (int i = 0; i < pawn.apparel.WornApparel.Count; i++)
+        {
+            Apparel ap = pawn.apparel.WornApparel[i];
+            if (ap?.def == null) continue;
+            if (ap.def.defName == "Cumpilation_Apparel_Plug") return true;
+            // 兼容带 SealCum 组件的阴道塞
+            if (ap.AllComps != null)
+            {
+                for (int c = 0; c < ap.AllComps.Count; c++)
+                {
+                    var comp = ap.AllComps[c];
+                    if (comp == null) continue;
+                    string cn = comp.GetType().Name;
+                    if (cn.IndexOf("SealCum", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                        return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public static void TickAbsorption(Pawn pawn, HediffComp_FluidInfusion comp, int delta)
+    {
+        if (comp?.entries == null || comp.entries.Count == 0) return;
+        float dayFrac = delta / 60000f;
+        bool fully = IsFullyAssimilated(pawn);
+        float partProgress = GetChamberAssimilation(pawn, comp.Chamber);
+
+        for (int i = comp.entries.Count - 1; i >= 0; i--)
+        {
+            var e = comp.entries[i];
+            if (e == null || e.amount <= 0f) continue;
+
+            // 非互绑：血肉膀胱不吸收精液（互绑伴侣精液仍可例外吸收）
+            if (comp.Chamber == FluidInfusionChamber.Bladder
+                && e.kind == InfusedFluidKind.Cum
+                && !CatheterLinkUtility.IsMutualPartnerSemen(pawn, e.sourceProducer))
+            {
+                continue;
+            }
+            float rate = AbsorptionRatePerDay(comp.Chamber, e.kind, fully, partProgress);
+            if (rate <= 0f) continue;
+            float abs = Mathf.Min(e.amount, rate * dayFrac);
+            if (abs <= 0f) continue;
+            e.amount -= abs;
+            ApplyAbsorptionEffects(pawn, comp.Chamber, e.kind, abs, e.sourceProducer, fully);
+            if (e.amount <= 0.0001f)
+                comp.entries.RemoveAt(i);
+        }
+    }
+
+    static float AbsorptionRatePerDay(FluidInfusionChamber chamber, InfusedFluidKind kind, bool fully, float partProgress)
+    {
+        if (kind == InfusedFluidKind.LivingLatex)
+            return fully ? AbsPerDayLatexFullyAssimilated : AbsPerDayLatexAny;
+
+        if (fully)
+        {
+            // 完全乳胶化：营养性液体跨部位转饱腹
+            return kind switch
+            {
+                InfusedFluidKind.Milk => 0.45f,
+                InfusedFluidKind.Cum => 0.35f,
+                InfusedFluidKind.GirlCum => 0.30f,
+                InfusedFluidKind.Urine => 0f,
+                _ => 0f,
+            };
+        }
+
+        // 血肉：按表
+        if (chamber == FluidInfusionChamber.Anus)
+        {
+            return kind switch
+            {
+                InfusedFluidKind.Milk => AbsPerDayMilkAnus,
+                InfusedFluidKind.GirlCum => AbsPerDayGirlCumAnus,
+                InfusedFluidKind.Urine => 0f,
+                InfusedFluidKind.Cum => 0f, // 后庭精液不经此
+                _ => 0f,
+            };
+        }
+        // 膀胱/子宫血肉：乳汁/妹汁/尿不吸收（尿在膀胱只联动 DBH 压力，不减量于吸收）
+        return 0f;
+    }
+
+    static void ApplyAbsorptionEffects(Pawn pawn, FluidInfusionChamber chamber, InfusedFluidKind kind, float abs, Pawn source, bool fully)
+    {
+        if (abs <= 0f || pawn?.needs?.food == null) return;
+        bool feed = false;
+        float nutrition = 0f;
+        if (kind == InfusedFluidKind.LivingLatex)
+        {
+            feed = true;
+            nutrition = abs * 0.55f;
+        }
+        else if (fully && kind is InfusedFluidKind.Milk or InfusedFluidKind.Cum or InfusedFluidKind.GirlCum)
+        {
+            feed = true;
+            nutrition = abs * 0.40f;
+        }
+        else if (chamber == FluidInfusionChamber.Anus && kind == InfusedFluidKind.Milk)
+        {
+            feed = true;
+            nutrition = abs * 0.45f;
+        }
+        else if (chamber == FluidInfusionChamber.Anus && kind == InfusedFluidKind.GirlCum)
+        {
+            // 少量水分：尽量走 DBH；无 DBH 时微量食物
+            nutrition = abs * 0.05f;
+            feed = true;
+        }
+
+        if (feed && nutrition > 0f)
+            pawn.needs.food.CurLevel = Mathf.Min(pawn.needs.food.MaxLevel, pawn.needs.food.CurLevel + nutrition);
+
+        if (kind == InfusedFluidKind.LivingLatex && source != null)
+            RefreshLatexInfusionBuffs(pawn, source);
+    }
+
+    public static void TickLeakIfNeeded(Pawn pawn, HediffComp_FluidInfusion comp, int delta)
+    {
+        if (comp == null || comp.parent == null) return;
+        float severity = comp.parent.Severity;
+        bool sealedNow = IsChamberSealed(pawn, comp.Chamber);
+        // 未封堵/阀开：从 80% 渗漏；封堵/阀关：仅 100% 失控渗漏
+        if (sealedNow)
+        {
+            if (severity < 0.999f) return;
+        }
+        else if (severity < ExtremeMin)
+        {
+            return;
+        }
+
+        float dayFrac = delta / 60000f;
+        float leak = LeakPerDayExtreme * dayFrac;
+        if (severity >= 0.999f)
+            leak *= sealedNow ? 1.6f : 1.25f; // 失控渗漏略加重
+        if (leak <= 0f) return;
+
+        float left = leak;
+        while (left > 0.0001f && comp.TotalAmount > 0f)
+        {
+            float took = comp.TakeFluid(InfusedFluidKind.None, left, out var kind, out _);
+            if (took <= 0f) break;
+            left -= took;
+            SpawnLeakFilth(pawn, kind);
+        }
+    }
+
+    static void SpawnLeakFilth(Pawn pawn, InfusedFluidKind kind)
+    {
+        if (pawn?.Map == null) return;
+        ThingDef filth = kind switch
+        {
+            InfusedFluidKind.Milk => MilkCumDefOf.MilkCum_HumanMilkFilth ?? ThingDefOf.Filth_Dirt,
+            InfusedFluidKind.Urine => ThingDefOf.Filth_Dirt,
+            _ => ThingDefOf.Filth_Dirt,
+        };
+        try { FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, filth, 1); }
+        catch { /* ignore */ }
+    }
+
+    public static bool IsFullyAssimilated(Pawn pawn)
+    {
+        var assim = GetAssim(pawn);
+        return assim != null && (assim.cachedIsFullyAssimilated || assim.cachedOverallProgress >= 0.999f);
+    }
+
+    public static float GetChamberAssimilation(Pawn pawn, FluidInfusionChamber chamber)
+    {
+        if (pawn == null) return 0f;
+        return chamber switch
+        {
+            FluidInfusionChamber.Womb => GetLatexPartSeverity(pawn, MilkCumDefOf.MilkCum_LatexPart_Genitals),
+            FluidInfusionChamber.Bladder => GetOverallAssimilation(pawn),
+            FluidInfusionChamber.Anus => GetOverallAssimilation(pawn),
+            _ => GetOverallAssimilation(pawn),
+        };
+    }
+
+    public static float GetOverallAssimilation(Pawn pawn)
+    {
+        var assim = GetAssim(pawn);
+        if (assim == null) return 0f;
+        return Mathf.Clamp01(assim.cachedOverallProgress);
+    }
+
+    public static float GetPartAssimilation(Pawn pawn, AccessGatePart part)
+    {
+        if (pawn == null) return 0f;
+        return part switch
+        {
+            AccessGatePart.Breasts => GetLatexPartSeverity(pawn, MilkCumDefOf.MilkCum_LatexPart_Breasts),
+            AccessGatePart.Genitals => GetLatexPartSeverity(pawn, MilkCumDefOf.MilkCum_LatexPart_Genitals),
+            AccessGatePart.Anus => GetOverallAssimilation(pawn),
+            AccessGatePart.Urethra => GetOverallAssimilation(pawn),
+            _ => GetOverallAssimilation(pawn),
+        };
+    }
+
+    public static bool IsPartFullyAssimilated(Pawn pawn, AccessGatePart part)
+        => GetPartAssimilation(pawn, part) >= 0.999f;
+
+    static float GetLatexPartSeverity(Pawn pawn, HediffDef def)
+    {
+        if (pawn?.health?.hediffSet == null || def == null) return 0f;
+        float max = 0f;
+        List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
+        for (int i = 0; i < hediffs.Count; i++)
+        {
+            if (hediffs[i].def == def && hediffs[i].Severity > max)
+                max = hediffs[i].Severity;
+        }
+        return Mathf.Clamp01(max);
+    }
+
+    static HediffComp_LatexAssimilation GetAssim(Pawn pawn)
+    {
+        if (pawn?.health?.hediffSet == null) return null;
+        foreach (var h in pawn.health.hediffSet.hediffs)
+        {
+            var c = h?.TryGetComp<HediffComp_LatexAssimilation>();
+            if (c != null) return c;
+        }
+        return null;
+    }
+
+    public static string StageLabel(float severity)
+    {
+        if (severity < MildMin) return "MilkCum.FluidAccessBladderDefault".Translate();
+        if (severity < FullMin) return "MilkCum.FluidInfusionStageMild".Translate();
+        if (severity < ExtremeMin) return "MilkCum.FluidInfusionStageFull".Translate();
+        return "MilkCum.FluidInfusionStageExtreme".Translate();
+    }
+}
