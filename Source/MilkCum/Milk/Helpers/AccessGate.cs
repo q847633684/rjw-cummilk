@@ -735,10 +735,11 @@ public static class AccessGate
         if (part == AccessGatePart.Urethra)
         {
             // 尿道层：尿道部位锁真解锁 → 开口；独立导尿管有锁先真解锁，再拔出放回穿戴者
-            bool keyU = CanUnlockPart(actor, target, AccessGatePart.Urethra);
+            // 穿戴者本人永远不能自解已上锁的尿道：显式要求 actor != target（CanUnlockPart 在 actor == target 时也返回 false，这里双重保险）
+            bool keyU = actor != target && CanUnlockPart(actor, target, AccessGatePart.Urethra);
             if (nano != null && nano.UrethraLocked)
             {
-                if (!keyU)
+                if (!keyU || actor == target)
                     return FailPrepare(session, ref failKey, "MilkCum.UrethraLocked");
                 nano.SetUrethraLocked(false);
                 session.ClearedPartLocks.Add(AccessGatePart.Urethra);

@@ -89,36 +89,16 @@ public static class GenitalAccess
         });
     }
 
-    /// <summary>手术等非 Toil：关泵 + 立即临时开锁；finally 调 EndImmediateSession。</summary>
-    public static bool TryBeginImmediateSession(Pawn actor, Pawn wearer, List<Apparel> unlockedOut, out bool resumePump)
+    /// <summary>取精/私处手术等非 Toil：与普通挤奶同一套第 3 关清障（AccessGate.TryPrepare：真解锁 + 真脱除，失败自动回滚）；结束调 EndImmediateSession。</summary>
+    public static bool TryBeginImmediateSession(Pawn actor, Pawn wearer, AccessGateSession session)
     {
-        resumePump = false;
-        unlockedOut?.Clear();
-        if (!CanReachGenitals(actor, wearer, out _)) return false;
-        // 取精等按私处开口处理，忽略整衣主锁；部位锁已由 CanReachGenitals 判定
-        if (!NanoBodysuitUtility.TryOpenGenitalOpeningForAccess(wearer, out _)) return false;
-        if (!Comp_PortableGenitalPumpBase.TryStopGenitalPumpForAccess(wearer, actor, out resumePump)) return false;
-        if (unlockedOut == null) return true;
-        RjwBondageHelper.CollectGenitalSealsNeedingUnlock(actor, wearer, unlockedOut);
-        for (int i = 0; i < unlockedOut.Count; i++)
-        {
-            Apparel gear = unlockedOut[i];
-            if (gear == null || gear.Destroyed) continue;
-            RjwBondageHelper.BeginTemporaryUnlock(gear, actor);
-        }
-        if (unlockedOut.Count > 0)
-            RjwBondageHelper.TryGiveKeyholderRelief(actor, wearer);
-        return true;
+        if (session == null) return false;
+        return AccessGate.TryPrepare(AccessGateAction.Contact, actor, wearer, AccessGatePart.Genitals, session);
     }
 
-    public static void EndImmediateSession(List<Apparel> unlocked, Pawn wearer, bool resumePump)
+    /// <summary>手术结束：正常结束语义的 Restore（关回本次打开的开口；真解锁的部位锁与真脱除的装备不恢复）。</summary>
+    public static void EndImmediateSession(AccessGateSession session)
     {
-        if (unlocked != null)
-        {
-            for (int i = 0; i < unlocked.Count; i++)
-                RjwBondageHelper.EndTemporaryUnlock(unlocked[i]);
-            unlocked.Clear();
-        }
-        Comp_PortableGenitalPumpBase.TryResumeGenitalPumpAfterAccess(wearer, resumePump);
+        AccessGate.Restore(session);
     }
 }
