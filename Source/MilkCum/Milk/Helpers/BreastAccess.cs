@@ -66,7 +66,7 @@ public static class BreastAccess
                 failKey = "MilkCum.PortablePumpToggleDenied";
                 return false;
             }
-            if (!RjwBondageHelper.HasMatchingHolokey(actor, pump))
+            if (AccessGate.IsGearLocked(pump) && !AccessGate.HoldsLockedGearKey(actor, pump))
             {
                 failKey = "MilkCum.PortablePumpNeedKeyOperator";
                 return false;

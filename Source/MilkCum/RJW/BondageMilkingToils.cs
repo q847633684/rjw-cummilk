@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
@@ -25,10 +26,12 @@ public static class BondageMilkingToils
     {
         // 闭包列表：由下方 gather Toil 在执行时填充，禁止在枚举阶段 collect
         List<Apparel> seals = new(2);
+        List<Apparel> nativeTempUnlocked = new(2);
 
         yield return Toils_General.Do(delegate
         {
             seals.Clear();
+            nativeTempUnlocked.Clear();
             collect(actor, wearer, seals);
         });
 
@@ -44,7 +47,18 @@ public static class BondageMilkingToils
             {
                 Apparel gear = seals[i];
                 if (gear == null || gear.Destroyed) continue;
-                RjwBondageHelper.BeginTemporaryUnlock(gear, actor);
+                Comp_LockableApparel lc = gear.TryGetComp<Comp_LockableApparel>();
+                if (lc != null && lc.IsLocked)
+                {
+                    // 本 mod 锁具：真解锁（保留密钥配对和产主），结束时不复锁
+                    lc.UnlockForAccess();
+                }
+                else
+                {
+                    // RJW 原生无锁组件装备：兜底临时开锁
+                    RjwBondageHelper.BeginTemporaryUnlock(gear, actor);
+                    nativeTempUnlocked.Add(gear);
+                }
             }
             RjwBondageHelper.TryGiveKeyholderRelief(actor, wearer);
         });
@@ -52,8 +66,8 @@ public static class BondageMilkingToils
 
         driver.AddFinishAction(delegate
         {
-            for (int i = 0; i < seals.Count; i++)
-                RjwBondageHelper.EndTemporaryUnlock(seals[i]);
+            for (int i = 0; i < nativeTempUnlocked.Count; i++)
+                RjwBondageHelper.EndTemporaryUnlock(nativeTempUnlocked[i]);
         });
     }
 }

@@ -115,7 +115,7 @@ public class Comp_PortableBreastPump : ThingComp
         Comp_PortableBreastPump comp = pump.TryGetComp<Comp_PortableBreastPump>();
         if (comp == null || !comp.autoPump) return true;
         if (!comp.IsLockedPumpDef()) return true;
-        return actor != null && RjwBondageHelper.HasMatchingHolokey(actor, pump);
+        return !AccessGate.IsGearLocked(pump) || AccessGate.HoldsLockedGearKey(actor, pump);
     }
 
     /// <summary>临时关泵（清空吸促泌）。wasOn=关前是否开着，结束访问后应 TryResumePumpAfterAccess。</summary>

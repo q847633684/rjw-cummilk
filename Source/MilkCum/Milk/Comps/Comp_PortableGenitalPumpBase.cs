@@ -161,7 +161,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         });
         if (!anyOn) return true;
         if (!lockedOn) return true;
-        return actor != null && RjwBondageHelper.HasMatchingHolokey(actor, pump);
+        return !AccessGate.IsGearLocked(pump) || AccessGate.HoldsLockedGearKey(actor, pump);
     }
 
     /// <summary>临时关泵。wasOn=关前是否开着，结束访问后应 TryResumeGenitalPumpAfterAccess。</summary>

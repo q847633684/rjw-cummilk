@@ -14,7 +14,7 @@ namespace MilkCum.UI;
 
 /// <summary>
 /// 原版 FloatMenu 纳米衣与上锁便携泵统一控制菜单。
-/// 唯一权限源：RjwBondageHelper.HasMatchingHolokey；
+/// 唯一权限源：AccessGate.HoldsLockedGearKey；
 /// 未 100% 同化走近 1.5 秒读条，100% 同化 + 产主脑内密钥即时远程。
 /// </summary>
 public static class NanoWardrobeMenu

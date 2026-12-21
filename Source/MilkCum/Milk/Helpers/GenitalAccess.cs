@@ -56,7 +56,7 @@ public static class GenitalAccess
                 failKey = "MilkCum.PortableCumPumpToggleDenied";
                 return false;
             }
-            if (!RjwBondageHelper.HasMatchingHolokey(actor, pump))
+            if (AccessGate.IsGearLocked(pump) && !AccessGate.HoldsLockedGearKey(actor, pump))
             {
                 failKey = pump.TryGetComp<Comp_PortableVaginaPump>() != null
                     ? "MilkCum.PortableVaginaPumpNeedKeyOperator"

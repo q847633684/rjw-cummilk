@@ -98,14 +98,12 @@ public static class CatheterControlDispatch
         {
             Apparel ap = worn[i];
             if (ap == null) continue;
-            if (!Comp_LockableApparel.IsLockedApparel(ap)) continue;
-            if (RjwBondageHelper.HasMatchingHolokey(actor, ap))
+            if (AccessGate.HoldsLockedGearKey(actor, ap))
                 return true;
         }
         // 独立导尿管锁
         var cath = CatheterUtility.GetWornCatheterComp(target);
-        if (cath?.Apparel != null && Comp_LockableApparel.IsLockedApparel(cath.Apparel)
-            && RjwBondageHelper.HasMatchingHolokey(actor, cath.Apparel))
+        if (AccessGate.HoldsLockedGearKey(actor, cath?.Apparel))
             return true;
         return false;
     }
