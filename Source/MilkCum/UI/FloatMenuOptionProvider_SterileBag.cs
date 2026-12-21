@@ -81,7 +81,7 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
                 void Do()
                 {
                     var bagComp = bagInInv.TryGetComp<Comp_SterileBag>();
-                    if (bagComp != null && bagComp.FluidKind == InfusedFluidKind.LivingLatex && bagComp.SourceProducer != null && bagComp.SourceProducer != target)
+                    if (bagComp != null && !bagComp.IsEmpty && bagComp.SourceProducer != null && bagComp.SourceProducer != target)
                         Messages.Message("MilkCum.SterileBagLatexProducerHint".Translate(bagComp.SourceProducer.LabelShort, target.LabelShort), target, MessageTypeDefOf.CautionInput, false);
                     // 先过 AccessGate：上锁时须为该部位持钥人或远程产主
                     bool byKey = CanOperateBagLocks(sel, target, hangLocked);

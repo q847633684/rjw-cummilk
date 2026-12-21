@@ -134,7 +134,7 @@ public static class PortablePumpBedDrainHelper
         {
             Comp_SterileBag bag = container[i]?.TryGetComp<Comp_SterileBag>();
             if (bag == null || bag.IsFull) continue;
-            if (!bag.IsEmpty && bag.FluidKind != kind) continue;
+            if (!bag.IsEmpty && bag.SourceProducer != null && source != null && bag.SourceProducer != source) continue;
             stored += bag.Add(kind, amount - stored, source);
         }
 

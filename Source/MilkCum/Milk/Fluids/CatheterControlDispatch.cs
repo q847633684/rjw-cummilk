@@ -40,15 +40,8 @@ public static class CatheterControlDispatch
                     }
                 }
             }
-            if (sel != null)
-            {
-                if (sel == target)
-                {
-                    if (!locked) return sel;
-                }
-                else if (!locked || IsAuthorizedKeyholder(sel, target))
-                    return sel;
-            }
+            if (sel != null && !locked)
+                return sel;
         }
         catch { }
 
@@ -135,13 +128,13 @@ public static class CatheterControlDispatch
         Pawn actor = FindActorFor(target, locked, part);
         if (actor == null)
         {
-            Messages.Message((locked ? "MilkCum.SterileBagLocked" : "MilkCum.NanoUnreachable").Translate(), target, MessageTypeDefOf.RejectInput, false);
+            Messages.Message((locked ? "MilkCum.FluidAccessLockedNeedKeyholder" : "MilkCum.NanoUnreachable").Translate(), target, MessageTypeDefOf.RejectInput, false);
             return false;
         }
 
         if (locked && !IsAuthorizedKeyholder(actor, target))
         {
-            Messages.Message("MilkCum.SterileBagLocked".Translate(), target, MessageTypeDefOf.RejectInput, false);
+            Messages.Message("MilkCum.FluidAccessLockedNeedKeyholder".Translate(), target, MessageTypeDefOf.RejectInput, false);
             return false;
         }
 
@@ -161,6 +154,7 @@ public static class CatheterControlDispatch
             Messages.Message("MilkCum.NanoUnreachable".Translate(), target, MessageTypeDefOf.RejectInput, false);
             return false;
         }
+        Messages.Message("MilkCum.FluidAccessQueuedKeyholder".Translate(actor.LabelShort), target, MessageTypeDefOf.NeutralEvent, false);
         return true;
     }
 

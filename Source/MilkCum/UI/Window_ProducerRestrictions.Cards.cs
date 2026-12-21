@@ -532,18 +532,50 @@ public partial class Window_ProducerRestrictions
             }
             y3 += 26f;
         }
-        if (MilkCumDefOf.MilkCum_RemoteLatexStandby != null && producer.health?.hediffSet != null && AnyRemoteController(producer))
+        // 活体衣右栏：共用的无菌袋挂袋 / 取下 + 单按钮高挂/低挂切换
+        if (nano != null)
         {
-            bool standbyNow = producer.health.hediffSet.HasHediff(MilkCumDefOf.MilkCum_RemoteLatexStandby);
-            string standbyState = standbyNow ? "MilkCum.NanoStateOn".Translate() : "MilkCum.NanoStateOff".Translate();
-            Rect standbyRect = new(ix3, y3, iw3, 22f);
-            if (DrawStyledButton(standbyRect, "MilkCum.NanoRemoteStandbyToggle".Translate(standbyState), standbyNow ? BtnPurpleOnBg : BtnBaseBg, standbyNow ? BtnPurpleOnBorder : BtnBaseBorder, standbyNow ? BtnPurpleOnText : BtnBaseText))
+            bool bagLocked = nano.IsCatheterControlLocked;
+            bool hung = HasSterileBagHung(out _);
+            string bagLab = hung ? "MilkCum.FluidAccessBagDetach".Translate() : "MilkCum.FluidAccessBagAttach".Translate();
+            Rect bagRect = new(ix3, y3, iw3, 22f);
+            if (DrawStyledButton(bagRect, bagLab, hung ? BtnPurpleOnBg : BtnBaseBg, hung ? BtnPurpleOnBorder : BtnBaseBorder, hung ? BtnPurpleOnText : BtnBaseText))
             {
-                LatexCommonUtil.SetHediff(producer, MilkCumDefOf.MilkCum_RemoteLatexStandby, !standbyNow);
-                InvalidateSnapshot();
-                NotifyStateChanged(producer);
+                CatheterControlDispatch.TryApplyPartControl(producer, bagLocked, () =>
+                {
+                    if (hung)
+                    {
+                        Thing bag = CatheterUtility.TryDetachBag(producer, byKeyholder: true);
+                        if (bag == null && nano.AttachedSterileBag != null)
+                            bag = nano.DetachSterileBag();
+                        if (bag != null && producer.Map != null)
+                            GenPlace.TryPlaceThing(bag, producer.Position, producer.Map, ThingPlaceMode.Near);
+                    }
+                    else if (!TryHangSterileBagFromUi(out string fail))
+                        Messages.Message(fail ?? "MilkCum.SterileBagNeedCatheter".Translate(), producer, MessageTypeDefOf.RejectInput, false);
+                    InvalidateSnapshot();
+                    NotifyStateChanged(producer);
+                }, AccessGatePart.Urethra);
             }
             y3 += 26f;
+            if (hung)
+            {
+                CatheterUtility.TryGetActiveCatheter(producer, out _, out _, out _, out var curHang);
+                bool isHigh = curHang == BagHangPosition.HighInfuse;
+                string hangLab = isHigh ? "MilkCum.FluidAccessHangToggleHigh".Translate() : "MilkCum.FluidAccessHangToggleLow".Translate();
+                Rect hangRect = new(ix3, y3, iw3, 22f);
+                if (DrawStyledButton(hangRect, hangLab, isHigh ? BtnOnBg : BtnBaseBg, isHigh ? BtnOnBorder : BtnBaseBorder, isHigh ? Color.white : BtnBaseText))
+                {
+                    BagHangPosition nextHang = isHigh ? BagHangPosition.LowDrain : BagHangPosition.HighInfuse;
+                    CatheterControlDispatch.TryApplyPartControl(producer, bagLocked, () =>
+                    {
+                        CatheterUtility.TrySetHang(producer, nextHang, byKeyholder: true);
+                        InvalidateSnapshot();
+                        NotifyStateChanged(producer);
+                    }, AccessGatePart.Urethra);
+                }
+                y3 += 26f;
+            }
         }
         string remote = s.FullyAssimilated
             ? "MilkCum.FluidAccessRemoteReady".Translate()
@@ -677,7 +709,6 @@ public partial class Window_ProducerRestrictions
             }
             x += 58f;
 
-            x = DrawBagHangButtons(box, x, by, bh, partLocked, AccessGatePart.Breasts);
         }
         else if (nano != null && focus == FluidAccessPartFocus.Genitals)
         {
@@ -754,7 +785,6 @@ public partial class Window_ProducerRestrictions
             }
             x += 58f;
 
-            x = DrawBagHangButtons(box, x, by, bh, partLocked, AccessGatePart.Genitals);
         }
         else if (nano != null && focus == FluidAccessPartFocus.Anus)
         {
@@ -810,7 +840,6 @@ public partial class Window_ProducerRestrictions
                 }
                 x += 90f;
             }
-            x = DrawBagHangButtons(box, x, by, bh, partLocked, AccessGatePart.Anus);
         }
         else if (nano == null && focus == FluidAccessPartFocus.Breasts)
         {
@@ -891,7 +920,7 @@ public partial class Window_ProducerRestrictions
                     }, AccessGatePart.Urethra);
                 }
                 x += 76f;
-                x = DrawBagHangButtons(box, x, by, bh, cathLocked, AccessGatePart.Urethra);
+                if (nano == null) x = DrawBagHangButtons(box, x, by, bh, cathLocked, AccessGatePart.Urethra);
                 if (LatexDualResonanceHelper.TryGetMutualPartner(producer, out var linkPartner, out _, out _) && linkPartner != null)
                 {
                     bool paused = CatheterLinkUtility.IsAutoLinkPaused(producer);
@@ -906,11 +935,7 @@ public partial class Window_ProducerRestrictions
                     x += 100f;
                 }
             }
-            else if (!urethraOpen)
-            {
-                bool bagLocked = nano != null && nano.UrethraLocked;
-                x = DrawBagHangButtons(box, x, by, bh, bagLocked, AccessGatePart.Urethra);
-            }
+
         }
 
         Text.Font = GameFont.Small;
@@ -965,28 +990,22 @@ public partial class Window_ProducerRestrictions
             }, part);
         }
         x += 90f;
-        if (hung && x + 108f <= bar.xMax - 4f)
+        if (hung && x + 84f <= bar.xMax - 4f)
         {
-            if (DrawStyledButton(new Rect(x, by, 52f, bh), "MilkCum.CatheterHangHigh".Translate(), BtnBaseBg, BtnBaseBorder, BtnBaseText))
+            CatheterUtility.TryGetActiveCatheter(producer, out _, out _, out _, out var curHang);
+            bool isHigh = curHang == BagHangPosition.HighInfuse;
+            string hangLab = isHigh ? "MilkCum.FluidAccessHangToggleHigh".Translate() : "MilkCum.FluidAccessHangToggleLow".Translate();
+            if (DrawStyledButton(new Rect(x, by, 80f, bh), hangLab, isHigh ? BtnOnBg : BtnBaseBg, isHigh ? BtnOnBorder : BtnBaseBorder, isHigh ? Color.white : BtnBaseText))
             {
+                BagHangPosition nextHang = isHigh ? BagHangPosition.LowDrain : BagHangPosition.HighInfuse;
                 CatheterControlDispatch.TryApplyPartControl(producer, locked, () =>
                 {
-                    CatheterUtility.TrySetHang(producer, BagHangPosition.HighInfuse, byKeyholder: true);
+                    CatheterUtility.TrySetHang(producer, nextHang, byKeyholder: true);
                     InvalidateSnapshot();
                     NotifyStateChanged(producer);
                 }, part);
             }
-            x += 56f;
-            if (DrawStyledButton(new Rect(x, by, 52f, bh), "MilkCum.CatheterHangLow".Translate(), BtnBaseBg, BtnBaseBorder, BtnBaseText))
-            {
-                CatheterControlDispatch.TryApplyPartControl(producer, locked, () =>
-                {
-                    CatheterUtility.TrySetHang(producer, BagHangPosition.LowDrain, byKeyholder: true);
-                    InvalidateSnapshot();
-                    NotifyStateChanged(producer);
-                }, part);
-            }
-            x += 56f;
+            x += 84f;
         }
         return x;
     }
@@ -1105,19 +1124,6 @@ public partial class Window_ProducerRestrictions
     }
 
     // === 辅助方法 ===
-    static bool AnyRemoteController(Pawn target)
-    {
-        var cols = target?.Map?.mapPawns?.FreeColonistsSpawned;
-        if (cols == null) return false;
-        for (int i = 0; i < cols.Count; i++)
-        {
-            Pawn p = cols[i];
-            if (p == null || p == target) continue;
-            if (LatexAssimilationSystem.CanProducerRemoteControl(p, target)) return true;
-        }
-        return false;
-    }
-
     static void DrawDisabledMasterLockButton(Rect r, string label)
     {
         DrawStyledButton(r, label, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);

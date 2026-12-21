@@ -55,17 +55,6 @@ public static class NanoWardrobeMenu
                 opts.Add(new FloatMenuOption("MilkCum.NanoMenuUrethra".Translate(), () => OpenUrethraMenu(actor, target, comp, isRemote)));
         }
 
-        if (isRemote && actor != target && MilkCumDefOf.MilkCum_RemoteLatexStandby != null)
-        {
-            bool standbyNow = target.health?.hediffSet?.HasHediff(MilkCumDefOf.MilkCum_RemoteLatexStandby) == true;
-            string standbyState = standbyNow ? "MilkCum.NanoStateOn".Translate() : "MilkCum.NanoStateOff".Translate();
-            opts.Add(new FloatMenuOption("MilkCum.NanoRemoteStandbyToggle".Translate(standbyState), () =>
-            {
-                LatexCommonUtil.SetHediff(target, MilkCumDefOf.MilkCum_RemoteLatexStandby, !standbyNow);
-                target.Drawer?.renderer?.SetAllGraphicsDirty();
-            }));
-        }
-
         Find.WindowStack?.Add(new FloatMenu(opts));
     }
 

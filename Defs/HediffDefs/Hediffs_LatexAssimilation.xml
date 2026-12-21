@@ -1386,39 +1386,6 @@
 			</li>
 		</stages>
 	</HediffDef>
-
-	<!-- Remote Direct Control Standby / Hibernation -->
-	<HediffDef>
-		<defName>MilkCum_RemoteLatexStandby</defName>
-		<label>remote latex standby</label>
-		<description>Placed into compliant low-power hibernation remotely by the bonded producer's neural key. Movement, manipulation, and speech are paused while metabolism slows sharply until resumed.</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<isBad>false</isBad>
-		<everCurableByItem>false</everCurableByItem>
-		<scenarioCanAdd>false</scenarioCanAdd>
-		<defaultLabelColor>(0.76, 0.82, 0.98)</defaultLabelColor>
-		<stages>
-			<li>
-				<hungerRateFactor>0.15</hungerRateFactor>
-				<painFactor>0</painFactor>
-				<blocksMentalBreaks>true</blocksMentalBreaks>
-				<capMods>
-					<li>
-						<capacity>Moving</capacity>
-						<setMax>0</setMax>
-					</li>
-					<li>
-						<capacity>Manipulation</capacity>
-						<setMax>0</setMax>
-					</li>
-					<li>
-						<capacity>Talking</capacity>
-						<setMax>0</setMax>
-					</li>
-				</capMods>
-			</li>
-		</stages>
-	</HediffDef>
 	<!-- Consumable 2.5-Day Lineage Infusion Buffs (mutually exclusive) -->
 	<HediffDef>
 		<defName>MilkCum_LatexInfusion_HumanMilk</defName>

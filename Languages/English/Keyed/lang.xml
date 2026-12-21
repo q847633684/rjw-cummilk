@@ -546,7 +546,6 @@
     <MilkCum.NanoPlugRemoveToWear>Anal plug: removed → wear</MilkCum.NanoPlugRemoveToWear>
   <MilkCum.NanoPlugWearBtn>Anal plug: wear</MilkCum.NanoPlugWearBtn>
   <MilkCum.NanoPlugRemoveBtn>Anal plug: remove</MilkCum.NanoPlugRemoveBtn>
-    <MilkCum.NanoRemoteStandbyToggle>Remote standby: {0}</MilkCum.NanoRemoteStandbyToggle>
     <MilkCum.NanoSlitBreasts>Breasts</MilkCum.NanoSlitBreasts>
     <MilkCum.NanoSlitGenitals>Genitals</MilkCum.NanoSlitGenitals>
     <MilkCum.NanoSlitAnus>Anal/Plug</MilkCum.NanoSlitAnus>
@@ -1233,7 +1232,7 @@
   <MilkCum.FluidAccessClickToCollapse>▾ Click to collapse</MilkCum.FluidAccessClickToCollapse>
   <MilkCum.FluidAccessWearPillLocked>Master Locked · Removal Blocked</MilkCum.FluidAccessWearPillLocked>
   <MilkCum.FluidAccessWearPillUnlocked>Unlocked · Removable</MilkCum.FluidAccessWearPillUnlocked>
-  <MilkCum.FluidAccessWearColForm>Form &amp; Visuals</MilkCum.FluidAccessWearColForm>
+  <MilkCum.FluidAccessWearColForm>Appearance &amp; Form</MilkCum.FluidAccessWearColForm>
   <MilkCum.FluidAccessWearColAssim>Assimilation</MilkCum.FluidAccessWearColAssim>
   <MilkCum.FluidAccessWearColCtrl>Controls &amp; Impact</MilkCum.FluidAccessWearColCtrl>
   <MilkCum.FluidAccessWearRowMutual>Mutual Link</MilkCum.FluidAccessWearRowMutual>
@@ -1256,5 +1255,9 @@
   <MilkCum.FluidAccessGenitalPumpOffShort>Pump Off</MilkCum.FluidAccessGenitalPumpOffShort>
   <MilkCum.FluidAccessOpenAiControlledTip>Opening is controlled by the wearer's AI while unlocked.</MilkCum.FluidAccessOpenAiControlledTip>
   <MilkCum.FluidAccessPumpBlockedByOpenTip>Currently open; close it to enable the built-in pump.</MilkCum.FluidAccessPumpBlockedByOpenTip>
+  <MilkCum.FluidAccessHangToggleHigh>Hang: High</MilkCum.FluidAccessHangToggleHigh>
+  <MilkCum.FluidAccessHangToggleLow>Hang: Low</MilkCum.FluidAccessHangToggleLow>
+  <MilkCum.FluidAccessQueuedKeyholder>Dispatched {0} to adjust (1.5s)</MilkCum.FluidAccessQueuedKeyholder>
+  <MilkCum.FluidAccessLockedNeedKeyholder>Locked — requires the keyholder</MilkCum.FluidAccessLockedNeedKeyholder>
 </LanguageData>
 

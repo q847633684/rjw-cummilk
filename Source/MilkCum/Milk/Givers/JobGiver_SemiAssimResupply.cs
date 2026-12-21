@@ -46,7 +46,7 @@ public class JobGiver_SemiAssimResupply : ThinkNode_JobGiver
             foreach (Thing t in pawn.inventory.innerContainer)
             {
                 Comp_SterileBag c = t?.TryGetComp<Comp_SterileBag>();
-                if (c != null && c.FluidKind == InfusedFluidKind.LivingLatex && !c.IsEmpty)
+                if (c != null && !c.IsEmpty && c.SourceProducer != null)
                     return t;
             }
         }
@@ -62,7 +62,7 @@ public class JobGiver_SemiAssimResupply : ThinkNode_JobGiver
             {
                 Thing t = list[i];
                 Comp_SterileBag c = t?.TryGetComp<Comp_SterileBag>();
-                if (c == null || c.FluidKind != InfusedFluidKind.LivingLatex || c.IsEmpty) continue;
+                if (c == null || c.IsEmpty || c.SourceProducer == null) continue;
                 if (!pawn.CanReserveAndReach(t, PathEndMode.Touch, Danger.None)) continue;
                 float d = pawn.Position.DistanceTo(t.Position);
                 if (d < bestDist)

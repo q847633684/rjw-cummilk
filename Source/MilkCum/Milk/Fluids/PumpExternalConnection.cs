@@ -126,8 +126,7 @@ public static class PumpExternalConnectionUtility
             {
                 Comp_SterileBag bag = target?.TryGetComp<Comp_SterileBag>();
                 if (bag == null) return false;
-                // 不同种液体不混装：袋子装不下这份时不视为已处理，交给后续床边站/落地逻辑
-                if (!bag.IsEmpty && bag.FluidKind != kind) return false;
+                // 同产主允许多液种混装；不同产主由 bag.Add 拒收
                 float stored = bag.Add(kind, amount, source);
                 if (stored <= 0f) return false;
                 if (stored >= amount - 0.0001f)

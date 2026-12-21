@@ -55,7 +55,6 @@ public static class MilkCumDefOf
     public static HediffDef MilkCum_LatexPart_Brain;
     public static HediffDef MilkCum_LivingLatexEntity;
     public static HediffDef MilkCum_LatexResonanceWorkBuff;
-    public static HediffDef MilkCum_RemoteLatexStandby;
     public static HediffDef MilkCum_LatexInfusion_HumanMilk;
     public static HediffDef MilkCum_LatexInfusion_Cum;
     public static HediffDef MilkCum_LatexInfusion_GirlCum;

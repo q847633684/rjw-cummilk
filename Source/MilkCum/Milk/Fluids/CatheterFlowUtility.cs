@@ -100,15 +100,19 @@ public static class CatheterFlowUtility
 
         float room = 1f - bladder.TotalAmount;
         float want = Mathf.Min(amount, room);
-        float took = bag.Take(want, out var kind, out var src);
-        if (took <= 0f) return;
-        float added = bladder.AddFluid(kind, took, src); // 保留液体原本的产主
-        if (added < took)
-            bag.Add(kind, took - added, src); // 退回
-
-        if (kind == InfusedFluidKind.Urine)
-            DubsBadHygieneCompat.TryAddBladderPressure(pawn, added);
-        if (kind == InfusedFluidKind.LivingLatex && src != null)
-            FluidInfusionUtility.RefreshLatexInfusionBuffs(pawn, src);
+        var batch = bag.TakeProportional(want);
+        if (batch.Count == 0) return;
+        for (int i = 0; i < batch.Count; i++)
+        {
+            var (kind, took, src) = batch[i];
+            if (took <= 0f) continue;
+            float added = bladder.AddFluid(kind, took, src); // 保留液体原本的产主
+            if (added < took)
+                bag.Add(kind, took - added, src); // 退回
+            if (kind == InfusedFluidKind.Urine)
+                DubsBadHygieneCompat.TryAddBladderPressure(pawn, added);
+            if (kind == InfusedFluidKind.LivingLatex && src != null)
+                FluidInfusionUtility.RefreshLatexInfusionBuffs(pawn, src);
+        }
     }
 }

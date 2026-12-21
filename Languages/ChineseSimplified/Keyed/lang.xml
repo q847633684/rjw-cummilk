@@ -546,7 +546,6 @@
     <MilkCum.NanoPlugRemoveToWear>后庭肛塞：撤去 → 佩戴</MilkCum.NanoPlugRemoveToWear>
   <MilkCum.NanoPlugWearBtn>肛塞：佩戴</MilkCum.NanoPlugWearBtn>
   <MilkCum.NanoPlugRemoveBtn>肛塞：撤去</MilkCum.NanoPlugRemoveBtn>
-    <MilkCum.NanoRemoteStandbyToggle>远程待机：{0}</MilkCum.NanoRemoteStandbyToggle>
     <MilkCum.NanoSlitBreasts>胸口</MilkCum.NanoSlitBreasts>
     <MilkCum.NanoSlitGenitals>下体</MilkCum.NanoSlitGenitals>
     <MilkCum.NanoSlitAnus>后庭/塞</MilkCum.NanoSlitAnus>
@@ -1233,7 +1232,7 @@
   <MilkCum.FluidAccessClickToCollapse>▾ 再次点击收起</MilkCum.FluidAccessClickToCollapse>
   <MilkCum.FluidAccessWearPillLocked>总锁已开 · 不可自由脱卸</MilkCum.FluidAccessWearPillLocked>
   <MilkCum.FluidAccessWearPillUnlocked>未上总锁 · 可脱卸</MilkCum.FluidAccessWearPillUnlocked>
-  <MilkCum.FluidAccessWearColForm>外观形态与锁</MilkCum.FluidAccessWearColForm>
+  <MilkCum.FluidAccessWearColForm>外观与形态</MilkCum.FluidAccessWearColForm>
   <MilkCum.FluidAccessWearColAssim>同化进度</MilkCum.FluidAccessWearColAssim>
   <MilkCum.FluidAccessWearColCtrl>控制与影响</MilkCum.FluidAccessWearColCtrl>
   <MilkCum.FluidAccessWearRowMutual>双向绑定</MilkCum.FluidAccessWearRowMutual>
@@ -1256,5 +1255,9 @@
   <MilkCum.FluidAccessGenitalPumpOffShort>阴泵关</MilkCum.FluidAccessGenitalPumpOffShort>
   <MilkCum.FluidAccessOpenAiControlledTip>部位未上锁时由本人 AI 自动开关开口。</MilkCum.FluidAccessOpenAiControlledTip>
   <MilkCum.FluidAccessPumpBlockedByOpenTip>已开口，闭合后可开启内置泵。</MilkCum.FluidAccessPumpBlockedByOpenTip>
+  <MilkCum.FluidAccessHangToggleHigh>挂法：高挂</MilkCum.FluidAccessHangToggleHigh>
+  <MilkCum.FluidAccessHangToggleLow>挂法：低挂</MilkCum.FluidAccessHangToggleLow>
+  <MilkCum.FluidAccessQueuedKeyholder>已安排 {0} 走近操作（1.5s）</MilkCum.FluidAccessQueuedKeyholder>
+  <MilkCum.FluidAccessLockedNeedKeyholder>已上锁，需要持钥人操作</MilkCum.FluidAccessLockedNeedKeyholder>
 </LanguageData>
 

@@ -1638,7 +1638,6 @@ public static partial class LatexAssimilationSystem
     {
         SyncMarkerHediff(pawn, MilkCumDefOf.MilkCum_LivingLatexEntity, false);
         SyncMarkerHediff(pawn, MilkCumDefOf.MilkCum_LatexResonanceWorkBuff, false);
-        SyncMarkerHediff(pawn, MilkCumDefOf.MilkCum_RemoteLatexStandby, false);
     }
 
     // Active query helpers wired into lactation, mastitis, portable pumps, and fluid feeder.

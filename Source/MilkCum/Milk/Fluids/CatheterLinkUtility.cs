@@ -442,7 +442,7 @@ public static class CatheterLinkUtility
         if (!CatheterUtility.TryGetActiveCatheter(pawn, out bool v1, out _, out Thing bagA, out var hangA) || !v1) return;
         if (hangA != BagHangPosition.HighInfuse) return;
         Comp_SterileBag bag = bagA?.TryGetComp<Comp_SterileBag>();
-        if (bag == null || bag.FluidKind != InfusedFluidKind.LivingLatex) return;
+        if (bag == null || bag.IsEmpty) return;
         if (bag.SourceProducer != partner) return;
 
         // 对称检查由对方 tick 再跑；此处只给本侧微量饱腹 + 共鸣池双倍存入标记
