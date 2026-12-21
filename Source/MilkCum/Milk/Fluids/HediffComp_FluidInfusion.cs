@@ -61,8 +61,7 @@ public class HediffComp_FluidInfusion : HediffComp
         FluidProducerUtility.PurgeProducerless(this); // 使用前清掉无产主分项
         if (parent?.pawn?.health == null || !parent.pawn.health.hediffSet.hediffs.Contains(parent)) return;
         FluidInfusionUtility.TickAbsorption(parent.pawn, this, delta);
-        if (Chamber == FluidInfusionChamber.Bladder)
-            CatheterLinkUtility.TickPartnerAbsorption(parent.pawn, this, delta);
+        CatheterLinkUtility.TickPartnerAbsorption(parent.pawn, this, delta);
         FluidPhysiologyUtility.TickConsequences(parent.pawn, this, delta);
         SyncSeverityFromEntries();
         FluidInfusionUtility.TickLeakIfNeeded(parent.pawn, this, delta);

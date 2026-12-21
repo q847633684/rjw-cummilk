@@ -282,12 +282,24 @@ public static class CatheterLinkUtility
         return moved;
     }
 
-    /// <summary>互绑伴侣精液例外：源是对连伴侣时允许膀胱吸收。</summary>
+    /// <summary>互绑伴侣例外：对连中，或高挂了互绑伴侣的无菌袋时，该来源视作伴侣兼容。</summary>
     public static bool IsMutualPartnerSemen(Pawn pawn, Pawn source)
     {
         if (pawn == null || source == null) return false;
-        if (!TryGetActiveLink(pawn, out Pawn partner) || partner == null) return false;
-        return partner == source;
+        if (TryGetActiveLink(pawn, out Pawn partner) && partner == source) return true;
+        return IsHighHangingMutualPartnerBag(pawn, source);
+    }
+
+    static bool IsHighHangingMutualPartnerBag(Pawn pawn, Pawn source)
+    {
+        if (pawn == null || source == null) return false;
+        if (!LatexDualResonanceHelper.TryGetMutualPartner(pawn, out Pawn mutual, out _, out _) || mutual != source)
+            return false;
+        if (!CatheterUtility.TryGetActiveCatheter(pawn, out bool valveOpen, out _, out Thing bagThing, out var hang))
+            return false;
+        if (!valveOpen || hang != BagHangPosition.HighInfuse) return false;
+        Comp_SterileBag bag = bagThing?.TryGetComp<Comp_SterileBag>();
+        return bag != null && !bag.IsEmpty && bag.SourceProducer == mutual;
     }
 
     static float TryStoreOverflow(Pawn to, InfusedFluidKind kind, float amount, Pawn source, Thing toBag)
@@ -344,10 +356,19 @@ public static class CatheterLinkUtility
 
     public static void TickPartnerAbsorption(Pawn pawn, HediffComp_FluidInfusion bladder, int delta)
     {
-        if (bladder?.entries == null || !TryGetActiveLink(pawn, out Pawn partner) || partner == null) return;
+        if (bladder?.entries == null) return;
+        Pawn partner = null;
+        bool activeLink = TryGetActiveLink(pawn, out partner) && partner != null;
+        if (!activeLink)
+        {
+            if (!LatexDualResonanceHelper.TryGetMutualPartner(pawn, out Pawn mutual, out _, out _) || mutual == null)
+                return;
+            if (!IsHighHangingMutualPartnerBag(pawn, mutual)) return;
+            partner = mutual;
+        }
         float dayFrac = delta / 60000f;
         float rate = 0.35f * dayFrac * GetCompatibleAbsorbMult(pawn);
-        if (BothOnLatexBed(pawn, partner)) rate *= LatexBedBonus;
+        if (activeLink && BothOnLatexBed(pawn, partner)) rate *= LatexBedBonus;
 
         for (int i = bladder.entries.Count - 1; i >= 0; i--)
         {

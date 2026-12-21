@@ -207,9 +207,10 @@ public static class FluidInfusionUtility
             var e = comp.entries[i];
             if (e == null || e.amount <= 0f) continue;
 
-            // 非互绑：血肉膀胱不吸收精液（互绑伴侣精液仍可例外吸收）
-            if (comp.Chamber == FluidInfusionChamber.Bladder
-                && e.kind == InfusedFluidKind.Cum
+            // 血肉状态：非本人且非互绑伴侣的他人体液（活体乳胶除外）不吸收，仅保留占位与负面效果
+            if (!fully
+                && e.kind != InfusedFluidKind.LivingLatex
+                && e.sourceProducer != pawn
                 && !CatheterLinkUtility.IsMutualPartnerSemen(pawn, e.sourceProducer))
             {
                 continue;
