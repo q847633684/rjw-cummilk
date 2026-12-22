@@ -1280,7 +1280,7 @@
   <MilkCum.FluidAccessSrcPartner>partner</MilkCum.FluidAccessSrcPartner>
   <MilkCum.FluidAccessSrcOther>other</MilkCum.FluidAccessSrcOther>
   <MilkCum.FluidAccessFlowHigh>Flow: High-hang split → Bladder/Womb/Anus (pumps keep buffs, pause drain)</MilkCum.FluidAccessFlowHigh>
-  <MilkCum.FluidAccessFlowLow>Flow: Bladder/Womb/Anus + pump output → Sterile bag</MilkCum.FluidAccessFlowLow>
+  <MilkCum.FluidAccessFlowLow>Flow: Three-chamber drain (Bladder/Womb/Anus) + pump output → Sterile bag</MilkCum.FluidAccessFlowLow>
   <MilkCum.FluidAccessOpSelf>Actor: Self</MilkCum.FluidAccessOpSelf>
   <MilkCum.FluidAccessOpActor>Actor: {0}</MilkCum.FluidAccessOpActor>
   <MilkCum.FluidAccessOpPhysKey>Actor: {0} (Physical key)</MilkCum.FluidAccessOpPhysKey>
@@ -1306,6 +1306,7 @@
   <MilkCum.FluidAccessChamberWomb>Womb</MilkCum.FluidAccessChamberWomb>
   <MilkCum.FluidAccessChamberBladder>Bladder</MilkCum.FluidAccessChamberBladder>
   <MilkCum.FluidAccessChamberAnus>Anus</MilkCum.FluidAccessChamberAnus>
+  <MilkCum.FluidAccessChamberAnusCum>Anus (cum)</MilkCum.FluidAccessChamberAnusCum>
   <MilkCum.FluidAccessChamberSealed>Sealed</MilkCum.FluidAccessChamberSealed>
   <MilkCum.FluidAccessChamberLeak>Leaking</MilkCum.FluidAccessChamberLeak>
 </LanguageData>

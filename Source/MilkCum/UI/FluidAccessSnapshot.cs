@@ -1089,7 +1089,7 @@ public sealed class FluidAccessSnapshot
         }
         Add(FluidInfusionChamber.Womb, InfusedFluidKind.Milk, "MilkCum.FluidAccessChamberWomb");
         Add(FluidInfusionChamber.Bladder, InfusedFluidKind.Urine, "MilkCum.FluidAccessChamberBladder");
-        Add(FluidInfusionChamber.Anus, InfusedFluidKind.Cum, "MilkCum.FluidAccessChamberAnus");
+        Add(FluidInfusionChamber.Anus, InfusedFluidKind.Cum, "MilkCum.FluidAccessChamberAnusCum");
         return items.Count > 0
             ? "MilkCum.FluidAccessChambersRow".Translate(string.Join(" · ", items))
             : null;

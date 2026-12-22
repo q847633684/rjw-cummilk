@@ -1429,7 +1429,7 @@ public partial class Window_ProducerRestrictions
             return DetailOrange;
         if (HasAny(key, "部位锁定", "Part locked") && value.Trim() == "是")
             return DetailOrange;
-        if (HasAny(value, "已开口", "可接触", "正常", "运行中", "已激活", "开启", "集液袋", "床边站", "通电", "已挂",
+        if (HasAny(value, "已开口", "可接触", "正常", "运行中", "已激活", "开启", "无菌袋", "床边站", "通电", "已挂",
                 "Open", "Allowed", "Active", "Normal", "Sterile bag", "Bedside", "powered", "On"))
             return DetailGreen;
         return DetailNeutralColor;
