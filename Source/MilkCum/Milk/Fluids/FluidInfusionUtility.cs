@@ -1,7 +1,10 @@
 using System.Collections.Generic;
+using Cumpilation.Common;
+using Cumpilation.Cumflation;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
+using MilkCum.RJW;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -48,6 +51,11 @@ public static class FluidInfusionUtility
         switch (chamber)
         {
             case FluidInfusionChamber.Womb:
+                try
+                {
+                    if (!Genital_Helper.has_vagina(pawn)) return null;
+                }
+                catch { return null; }
                 foreach (var p in parts)
                     if (p?.def?.defName == "Genitals") return p;
                 return null;
@@ -96,11 +104,15 @@ public static class FluidInfusionUtility
 
     public static float AddFluid(Pawn pawn, FluidInfusionChamber chamber, InfusedFluidKind kind, float amount, Pawn source)
     {
-        // 精液子宫/后庭：不走本系统
-        if (kind == InfusedFluidKind.Cum && chamber is FluidInfusionChamber.Womb or FluidInfusionChamber.Anus)
-            return 0f;
+        if (pawn == null || kind == InfusedFluidKind.None || amount <= 0f) return 0f;
         if (!FluidProducerUtility.IsValidProducer(source))
             return 0f; // 所有液体都必须带有效产主；不补记
+
+        // 统一入口分流：精液入子宫/后庭走 Cumpilation_Cumflation / StuffingUtility，兼容受孕与自动椅泻精
+        if (kind == InfusedFluidKind.Cum && chamber == FluidInfusionChamber.Womb)
+            return RouteCumToWomb(pawn, amount, source);
+        if (kind == InfusedFluidKind.Cum && chamber == FluidInfusionChamber.Anus)
+            return RouteCumToAnus(pawn, amount, source);
 
         var comp = Ensure(pawn, chamber);
         if (comp == null) return 0f;
@@ -110,25 +122,64 @@ public static class FluidInfusionUtility
         return added;
     }
 
+    static float RouteCumToWomb(Pawn recipient, float amount, Pawn source)
+    {
+        try
+        {
+            if (!Genital_Helper.has_vagina(recipient)) return 0f;
+            if (!CumflationUtility.CanBeCumflated(recipient)) return 0f;
+            Hediff cumf = CumflationUtility.GetOrCreateCumflationHediff(recipient);
+            if (cumf == null) return 0f;
+            const float cap = 1.05f;
+            float room = Mathf.Max(0f, cap - cumf.Severity);
+            float add = Mathf.Min(room, amount);
+            if (add <= 0.0001f) return 0f;
+            cumf.Severity = Mathf.Min(cap, cumf.Severity + add);
+            SexFluidDef cumDef = DefDatabase<SexFluidDef>.GetNamedSilentFail("Cum");
+            if (cumDef != null && source != null)
+                FluidUtility.StoreFluidSource(cumf, source, cumDef, add * 25f);
+            if (cumf.Severity >= 0.6f)
+                CumflationUtility.GiveCumflationThoughts(recipient);
+            if (cumf.Severity > 1.01f)
+                CumflationUtility.TryQueueOverflowingCumflation(recipient);
+            MilkCum.Compat.RjwGenesCompat.NotifyExternalInflation(recipient);
+            return add;
+        }
+        catch { return 0f; }
+    }
+
+    static float RouteCumToAnus(Pawn recipient, float amount, Pawn source)
+    {
+        try
+        {
+            if (!StuffingUtility.CanBeStuffed(recipient)) return 0f;
+            SexFluidDef cumDef = DefDatabase<SexFluidDef>.GetNamedSilentFail("Cum");
+            if (cumDef == null) return 0f;
+            Hediff hed = StuffingUtility.GetOrCreateStuffHediff(recipient, cumDef);
+            if (hed == null) return 0f;
+            float room = Mathf.Max(0f, 1f - hed.Severity);
+            float add = Mathf.Min(room, amount);
+            if (add <= 0.0001f) return 0f;
+            hed.Severity = Mathf.Min(1f, hed.Severity + add);
+            if (source != null)
+                FluidUtility.StoreFluidSource(hed, source, cumDef, add * 25f);
+            MilkCum.Compat.RjwGenesCompat.NotifyExternalInflation(recipient);
+            return add;
+        }
+        catch { return 0f; }
+    }
+
     public static void RefreshLatexInfusionBuffs(Pawn pawn, Pawn producer)
     {
         if (pawn?.health == null || producer == null) return;
-        // 按产主血统刷新三档浸润（已有 Def）；无则跳过
-        TryRefreshOne(pawn, MilkCumDefOf.MilkCum_LatexInfusion_HumanMilk);
-        TryRefreshOne(pawn, MilkCumDefOf.MilkCum_LatexInfusion_Cum);
-        TryRefreshOne(pawn, MilkCumDefOf.MilkCum_LatexInfusion_GirlCum);
-    }
-
-    static void TryRefreshOne(Pawn pawn, HediffDef def)
-    {
-        if (def == null) return;
-        Hediff h = pawn.health.hediffSet.GetFirstHediffOfDef(def);
-        if (h == null)
-        {
-            h = HediffMaker.MakeHediff(def, pawn);
-            pawn.health.AddHediff(h);
-        }
-        h.Severity = Mathf.Max(h.Severity, 0.5f);
+        // 仅按产主实际乳胶血统刷新对应浸润增益，不再无条件刷满三档
+        var prodCtrl = LatexAssimilationSystem.GetController(producer);
+        var targetCtrl = LatexAssimilationSystem.GetController(pawn);
+        LivingLatexLineage lineage = prodCtrl != null ? prodCtrl.lineage
+            : targetCtrl != null ? targetCtrl.lineage
+            : LivingLatexLineage.None;
+        if (lineage != LivingLatexLineage.None)
+            LatexAssimilationSystem.ApplyLineageInfusion(pawn, lineage);
     }
 
     public static bool IsChamberSealed(Pawn pawn, FluidInfusionChamber chamber)

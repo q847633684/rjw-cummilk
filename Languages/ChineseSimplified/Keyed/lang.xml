@@ -1259,5 +1259,27 @@
   <MilkCum.FluidAccessHangToggleLow>挂法：低挂</MilkCum.FluidAccessHangToggleLow>
   <MilkCum.FluidAccessQueuedKeyholder>已安排 {0} 走近操作（1.5s）</MilkCum.FluidAccessQueuedKeyholder>
   <MilkCum.FluidAccessLockedNeedKeyholder>已上锁，需要持钥人操作</MilkCum.FluidAccessLockedNeedKeyholder>
+  <MilkCum.NanoOpenFluidAccess>打开 {0} 的体液权限</MilkCum.NanoOpenFluidAccess>
+  <MilkCum.FluidAccessExternalAnalPlug>外部肛塞</MilkCum.FluidAccessExternalAnalPlug>
+  <MilkCum.FluidAccessExtPowerOn>已通电</MilkCum.FluidAccessExtPowerOn>
+  <MilkCum.FluidAccessExtPowerOff>断电</MilkCum.FluidAccessExtPowerOff>
+  <MilkCum.FluidAccessMasterUnlock>总锁：解锁</MilkCum.FluidAccessMasterUnlock>
+  <MilkCum.FluidAccessMasterNeural>总锁：脑内密钥</MilkCum.FluidAccessMasterNeural>
+  <MilkCum.FluidAccessMasterLocked>总锁：无钥匙</MilkCum.FluidAccessMasterLocked>
+  <MilkCum.FluidAccessMasterNeuralTip>密钥已植入脑内，无法直接解锁（需走神经解绑手术）。</MilkCum.FluidAccessMasterNeuralTip>
+  <MilkCum.FluidAccessCathHiddenUrethraOpen>尿道已开口，导尿管控制已隐藏</MilkCum.FluidAccessCathHiddenUrethraOpen>
+  <MilkCum.FluidAccessSemiAssimResupply>需补给</MilkCum.FluidAccessSemiAssimResupply>
+  <MilkCum.FluidAccessFertilityFactor>受孕压制：{0}</MilkCum.FluidAccessFertilityFactor>
+  <MilkCum.FluidAccessLeakWarn>高满度渗漏预警</MilkCum.FluidAccessLeakWarn>
+  <MilkCum.FluidAccessMastitisWarn>⚠ 乳腺炎</MilkCum.FluidAccessMastitisWarn>
+  <MilkCum.FluidAccessInfectionRisk>感染风险：{0}/日</MilkCum.FluidAccessInfectionRisk>
+  <MilkCum.FluidAccessLockName>锁名：{0}</MilkCum.FluidAccessLockName>
+  <MilkCum.FluidAccessBreastPumpStats>抽速 {0}/时 · 排乳 ×{1}</MilkCum.FluidAccessBreastPumpStats>
+  <MilkCum.FluidAccessGenitalPumpStats>产液 {0}/时 · 高潮间隔 {1}时</MilkCum.FluidAccessGenitalPumpStats>
+  <MilkCum.FluidAccessSrcSelf>本人</MilkCum.FluidAccessSrcSelf>
+  <MilkCum.FluidAccessSrcPartner>伴侣</MilkCum.FluidAccessSrcPartner>
+  <MilkCum.FluidAccessSrcOther>他源</MilkCum.FluidAccessSrcOther>
+  <MilkCum.FluidAccessFlowHigh>流向：高挂均分 → 膀胱/子宫/后庭（泵保留增益不抽液）</MilkCum.FluidAccessFlowHigh>
+  <MilkCum.FluidAccessFlowLow>流向：膀胱/子宫/后庭 + 泵输出 → 集液袋</MilkCum.FluidAccessFlowLow>
 </LanguageData>
 

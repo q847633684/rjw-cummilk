@@ -64,7 +64,8 @@ public class HediffComp_FluidInfusion : HediffComp
         CatheterLinkUtility.TickPartnerAbsorption(parent.pawn, this, delta);
         FluidPhysiologyUtility.TickConsequences(parent.pawn, this, delta);
         SyncSeverityFromEntries();
-        FluidInfusionUtility.TickLeakIfNeeded(parent.pawn, this, delta);
+        if (TotalAmount > 0.0001f)
+            FluidInfusionUtility.TickLeakIfNeeded(parent.pawn, this, delta);
     }
 
     public void SyncSeverityFromEntries()
@@ -105,7 +106,7 @@ public class HediffComp_FluidInfusion : HediffComp
         return created;
     }
 
-    public float AddFluid(InfusedFluidKind kind, float amount, Pawn source)
+    internal float AddFluid(InfusedFluidKind kind, float amount, Pawn source)
     {
         if (kind == InfusedFluidKind.None || amount <= 0f) return 0f;
         if (!FluidProducerUtility.IsValidProducer(source)) return 0f; // 无产主液体不存入腔室

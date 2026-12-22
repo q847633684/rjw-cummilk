@@ -52,8 +52,10 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
     public bool IsLockedPump => Comp_LockableApparel.IsLockedApparel(parent as Apparel);
     public bool ForcedMode => forcedMode && IsLockedPump;
 
-    float EffectiveFluidPerHour =>
+    public float EffectiveFluidPerHour =>
         parent.TryGetComp<Comp_LockableApparel>()?.GetEffectiveFluidPerHour(BaseProps.fluidPerHour) ?? BaseProps.fluidPerHour;
+    public float EffectiveOrgasmIntervalHours =>
+        Mathf.Max(0.1f, ForcedMode ? BaseProps.forcedOrgasmIntervalHours : BaseProps.normalOrgasmIntervalHours);
 
     internal void SetAutoPump(bool on)
     {
@@ -180,6 +182,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         });
         if (!anyOn) return true;
         wasOn = true;
+        MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(wearer);
         return true;
     }
 
@@ -191,11 +194,17 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         if (pump != null && MilkCum.Milk.Helpers.NanoBodysuitUtility.IsNanoSuit(pump)
             && !MilkCum.Milk.Helpers.NanoBodysuitUtility.NanoPumpShouldRun(pump, breast: false))
             return;
+        bool resumed = false;
         ForEachGenitalPump(pump, comp =>
         {
             if (comp != null && !comp.autoPump)
+            {
                 comp.autoPump = true;
+                resumed = true;
+            }
         });
+        if (resumed)
+            MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(wearer);
     }
 
     public override void PostExposeData()
@@ -225,7 +234,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         if (parent is not Apparel apparel) return;
         if (!MilkCum.Milk.Helpers.NanoBodysuitUtility.NanoPumpShouldRun(apparel, breast: false)) return;
         Pawn wearer = apparel.Wearer;
-        if (wearer == null || wearer.Dead || wearer.Downed || !wearer.Spawned) return;
+        if (wearer == null || wearer.Dead || !wearer.Spawned) return;
         if (!IsLockedPump && forcedMode)
             forcedMode = false;
 
@@ -242,7 +251,11 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         float bedVacuumMult = MilkCum.Milk.Buildings.Building_LatexBed.GetVacuumPumpRateMultiplier(wearer);
         float want = Mathf.Max(0f, EffectiveFluidPerHour) * hours * health * bedVacuumMult;
 
-        if (want > 0f)
+        // 高挂无菌袋时泵不存液：保持刺激/高潮与增益，跳过抽液/出瓶/漏地，液体留在对应器官
+        bool highHangBlocked = CatheterUtility.TryGetActiveCatheter(wearer, out bool vOpen, out _, out Thing attachedBag, out var hangPos)
+            && vOpen && attachedBag != null && hangPos == BagHangPosition.HighInfuse;
+
+        if (!highHangBlocked && want > 0f)
             OnPumpRareTick(wearer, hours, health, want);
 
         float capacity = SampleFluid(wearer, out SexFluidDef fluid) * LatexAssimilationSystem.GetGenitalYieldMultiplier(wearer);
@@ -266,7 +279,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
             if (!DeferOrgasmToVaginaPump(wearer))
                 TriggerPumpOrgasm(wearer, forcedActive);
 
-            if (orgasmFluidDef != null && orgasmFluid > 0f)
+            if (!highHangBlocked && orgasmFluidDef != null && orgasmFluid > 0f)
                 AccumulateAndEmit(wearer, orgasmFluidDef, orgasmFluid);
 
             if (ShouldPauseForFatigue(wearer, forcedActive))

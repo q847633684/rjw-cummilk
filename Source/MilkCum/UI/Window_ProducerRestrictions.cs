@@ -30,13 +30,14 @@ public partial class Window_ProducerRestrictions : Window
     const float WearStripH = 28f;
     const float DetailCollapsedH = 22f;
     const float DetailExpandedH = 160f;
-    /// <summary>穿戴面板：4 排形态/外观按钮 + 头套锁 + 远程待机，高于普通细项面板。</summary>
+    /// <summary>穿戴面板：形态/外观 + 总锁/头套锁/无菌袋控制（动态算高）。</summary>
     const float WearDetailExpandedH = 236f;
     const float ScrollGutter = 16f;
     const int SnapshotIntervalTicks = 30;
     const int KindCheckedOnly = 4;
 
     readonly Pawn producer;
+    readonly Pawn actor;
     readonly CompMilkCumMilkable comp;
     readonly QuickSearchWidget searchWidget = new();
     readonly List<string> filterChipLabels = new();
@@ -55,9 +56,10 @@ public partial class Window_ProducerRestrictions : Window
     int snapBuiltTick = -99999;
     bool snapDirty = true;
 
-    public Window_ProducerRestrictions(Pawn pawn)
+    public Window_ProducerRestrictions(Pawn pawn, Pawn actor = null)
     {
         producer = pawn;
+        this.actor = actor;
         comp = pawn?.CompMilkCumMilkable();
         closeOnClickedOutside = true;
         draggable = true;

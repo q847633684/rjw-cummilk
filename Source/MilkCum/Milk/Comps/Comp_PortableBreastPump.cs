@@ -65,10 +65,10 @@ public class Comp_PortableBreastPump : ThingComp
             MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
     }
 
-    float EffectiveUnitsPerHour =>
+    public float EffectiveUnitsPerHour =>
         parent.TryGetComp<Comp_LockableApparel>()?.GetEffectiveUnitsPerHour(Props.unitsPerHour) ?? Props.unitsPerHour;
 
-    float EffectiveLetdownMult =>
+    public float EffectiveLetdownMult =>
         parent.TryGetComp<Comp_LockableApparel>()?.GetEffectiveLetdownMult(Props.letdownMult) ?? Props.letdownMult;
 
     float EffectiveInflammationPulse =>
@@ -131,6 +131,7 @@ public class Comp_PortableBreastPump : ThingComp
         comp.autoPump = false;
         ClearPumpStim(wearer);
         LactationPhysiologyHelper.EndSessionDrain(wearer?.CompMilkCumMilkable());
+        MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(wearer);
         return true;
     }
 
@@ -145,6 +146,7 @@ public class Comp_PortableBreastPump : ThingComp
         Comp_PortableBreastPump comp = pump?.TryGetComp<Comp_PortableBreastPump>();
         if (comp == null || comp.autoPump) return;
         comp.autoPump = true;
+        MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(wearer);
     }
 
     public override void PostExposeData()
@@ -160,7 +162,7 @@ public class Comp_PortableBreastPump : ThingComp
         if (parent is not Apparel apparel) return;
         if (!MilkCum.Milk.Helpers.NanoBodysuitUtility.NanoPumpShouldRun(apparel, breast: true)) return;
         Pawn wearer = apparel.Wearer;
-        if (wearer == null || wearer.Dead || wearer.Downed || !wearer.Spawned) return;
+        if (wearer == null || wearer.Dead || !wearer.Spawned) return;
         if (!wearer.IsLactating()) return;
 
         if (!autoPump)
@@ -189,10 +191,14 @@ public class Comp_PortableBreastPump : ThingComp
         else
             want = Mathf.Max(0f, EffectiveUnitsPerHour) * hours * health * decompress * bedVacuumMult * forcedMult;
 
+        // 高挂无菌袋时泵不存液：保持泵运行与增益，但跳过抽液/出瓶/漏地，让乳汁留在乳房内
+        bool highHangBlocked = CatheterUtility.TryGetActiveCatheter(wearer, out bool vOpen, out _, out Thing attachedBag, out var hangPos)
+            && vOpen && attachedBag != null && hangPos == BagHangPosition.HighInfuse;
+
         drainedKeys.Clear();
         drainedAmounts.Clear();
         float drained = 0f;
-        if (want > 0f && eq.TotalPoolEquivalent() >= Props.minFullness)
+        if (!highHangBlocked && want > 0f && eq.TotalPoolEquivalent() >= Props.minFullness)
         {
             drained = eq.DrainDualStore(
                 want, drainedKeys, ignoreBreastLock: false, drainedAmounts, wantIsNutrition: false,

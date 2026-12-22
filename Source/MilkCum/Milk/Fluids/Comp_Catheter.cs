@@ -111,29 +111,9 @@ public class Comp_Catheter : ThingComp
                 if (!locked)
                     SetValveOpen(next);
                 else
-                    CatheterControlDispatch.TryApply(pawn, () => SetValveOpen(next));
+                    CatheterControlDispatch.TryApply((Find.Selector?.SingleSelectedThing as Pawn), pawn, () => SetValveOpen(next));
             },
             icon = TexCommand.ForbidOff,
-        };
-
-        yield return new Command_Action
-        {
-            defaultLabel = HangLabel(hangPos),
-            defaultDesc = "MilkCum.CatheterHangDesc".Translate(),
-            action = () =>
-            {
-                var next = hangPos switch
-                {
-                    BagHangPosition.None => BagHangPosition.LowDrain,
-                    BagHangPosition.LowDrain => BagHangPosition.HighInfuse,
-                    _ => BagHangPosition.None,
-                };
-                if (!locked)
-                    SetHangPos(next);
-                else
-                    CatheterControlDispatch.TryApply(pawn, () => SetHangPos(next));
-            },
-            icon = TexCommand.Install,
         };
     }
 

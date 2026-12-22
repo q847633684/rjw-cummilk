@@ -346,10 +346,7 @@ public partial class Window_ProducerRestrictions
     {
         if (lockOverride)
         {
-            // forceOn：持钥/产主行强制勾上（可写入名单以便持久显示）。
-            // forceClosed：有锁时其他人行关闭显示，但不从名单删除，钥匙离开后原勾选仍在。
-            if (forceOn && !forceClosed && list != null && !list.Contains(p))
-                SetInList(list, p, true);
+            // 绘制阶段只读显示：绝不在 OnGUI 中静默篡改持久化白名单。
             bool on;
             if (forceClosed)
                 on = false;
@@ -446,8 +443,12 @@ public partial class Window_ProducerRestrictions
     {
         bool armBound = RjwBondageHelper.WearingArmbinder(producer);
         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(producer);
-        bool partLocked = nano != null && nano.BreastsLocked;
-        // 可选性跟胸部位锁（+缚手）；写入仍是 allowSelfHand，不改锁/泵按钮
+        Apparel bp = Comp_PortableBreastPump.GetWornBreastPump(producer);
+        bool standalonePumpLocked = bp != null && !NanoBodysuitUtility.IsNanoSuit(bp)
+            && bp.TryGetComp<Comp_PortableBreastPump>()?.IsLockedPump == true
+            && Comp_LockableApparel.IsLockedApparel(bp);
+        bool partLocked = (nano != null && nano.BreastsLocked) || standalonePumpLocked;
+        // 可选性跟胸部位锁或独立上锁乳泵（+缚手）；写入仍是 allowSelfHand，不改锁/泵按钮
         bool locked = armBound || partLocked;
         bool hand = locked ? false : ms.allowSelfHand;
         string handLab = "MilkCum.RestrictSelfHand".Translate();
@@ -466,7 +467,11 @@ public partial class Window_ProducerRestrictions
     void DrawSelfMachineCheck(Rect r, MilkSettings ms)
     {
         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(producer);
-        bool partLocked = nano != null && nano.BreastsLocked;
+        Apparel bp = Comp_PortableBreastPump.GetWornBreastPump(producer);
+        bool standalonePumpLocked = bp != null && !NanoBodysuitUtility.IsNanoSuit(bp)
+            && bp.TryGetComp<Comp_PortableBreastPump>()?.IsLockedPump == true
+            && Comp_LockableApparel.IsLockedApparel(bp);
+        bool partLocked = (nano != null && nano.BreastsLocked) || standalonePumpLocked;
         bool locked = partLocked;
         bool mach = locked ? false : ms.allowSelfMachine;
         string machLab = "MilkCum.RestrictSelfMachine".Translate();

@@ -115,7 +115,7 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
             comp?.EnsureAllowedLists();
             comp?.EnsureMilkSettings();
             InvalidateCellCache(pawn);
-            Find.WindowStack.Add(new Window_ProducerRestrictions(pawn));
+            Find.WindowStack.Add(new Window_ProducerRestrictions(pawn, (Find.Selector?.SingleSelectedThing as Pawn)));
         }
 
         if (Mouse.IsOver(rect))
@@ -164,7 +164,7 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
         int suck = CountAlive(comp?.allowedSucklers);
         int hand = CountAlive(comp?.allowedHandMilkers);
         int mach = CountAlive(comp?.allowedMachineMilkers);
-        int eat = CountAlive(comp?.allowedConsumers);
+        int eat = CountAlive(comp?.allowedConsumers) + CountAlive(comp?.allowedCumConsumers);
         c = new CellCache
         {
             tick = tick,

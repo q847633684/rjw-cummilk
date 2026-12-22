@@ -62,7 +62,7 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
                     }
                     CatheterLinkUtility.NotifyManualBagAttach(sel);
                 }
-                if (!locked) Do(); else CatheterControlDispatch.TryApply(sel, Do);
+                if (!locked) Do(); else CatheterControlDispatch.TryApply(sel, sel, Do);
             });
             yield break;
         }
@@ -94,7 +94,7 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
                         Messages.Message(fail ?? "MilkCum.SterileBagNeedCatheter".Translate(), MessageTypeDefOf.RejectInput, false);
                     else CatheterLinkUtility.NotifyManualBagAttach(target);
                 }
-                if (!hangLocked) Do(); else CatheterControlDispatch.TryApply(target, Do);
+                if (!hangLocked) Do(); else CatheterControlDispatch.TryApply(sel, target, Do);
             });
         }
         if (CatheterUtility.TryGetActiveCatheter(target, out _, out bool cathLocked, out Thing wornBag, out _) && wornBag != null)
@@ -114,7 +114,7 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
                     // 带液集液袋留给穿戴者：穿戴者背包，放不下则放穿戴者脚边（不进操作者背包）
                     PlaceBagWithWearer(target, bag);
                 }
-                if (!cathLocked) Do(); else CatheterControlDispatch.TryApply(target, Do);
+                if (!cathLocked) Do(); else CatheterControlDispatch.TryApply(sel, target, Do);
             });
         }
         if (bagInInv != null)
@@ -169,7 +169,8 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
         var nano = NanoBodysuitUtility.GetWornComp(target);
         if (chamber == FluidInfusionChamber.Anus)
         {
-            if (FluidInfusionUtility.IsChamberSealed(target, FluidInfusionChamber.Anus))
+            bool nanoBuiltInPlug = nano != null && nano.AddedPlug;
+            if (!nanoBuiltInPlug && FluidInfusionUtility.IsChamberSealed(target, FluidInfusionChamber.Anus))
             { Messages.Message("MilkCum.SterileBagInfuseBlocked".Translate(), MessageTypeDefOf.RejectInput, false); return; }
         }
         else if (chamber == FluidInfusionChamber.Womb)
@@ -185,13 +186,18 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
         }
         void Do()
         {
-            float took = bagComp.Take(0.25f, out var kind, out var src);
-            if (took <= 0.0001f) { Messages.Message("MilkCum.SterileBagEmptyNeedFluid".Translate(), MessageTypeDefOf.RejectInput, false); return; }
-            float added = FluidInfusionUtility.AddFluid(target, chamber, kind, took, src); // 来源按液体原本的产生者，不记成操作的人
-            if (added < took - 0.0001f) bagComp.Add(kind, took - added, src);
+            var batch = bagComp.TakeProportional(0.25f);
+            if (batch.Count == 0) { Messages.Message("MilkCum.SterileBagEmptyNeedFluid".Translate(), MessageTypeDefOf.RejectInput, false); return; }
+            for (int i = 0; i < batch.Count; i++)
+            {
+                var (kind, took, src) = batch[i];
+                if (took <= 0.0001f) continue;
+                float added = FluidInfusionUtility.AddFluid(target, chamber, kind, took, src); // 来源按液体原本的产生者，不记成操作的人
+                if (added < took - 0.0001f) bagComp.Add(kind, took - added, src);
+            }
         }
         bool needWalk = nano != null && nano.GenitalsLocked && !nano.OpenGenitals && chamber == FluidInfusionChamber.Womb;
-        if (!needWalk) Do(); else CatheterControlDispatch.TryApply(target, Do);
+        if (!needWalk) Do(); else CatheterControlDispatch.TryApply(actor, target, Do);
     }
 
     /// <summary>挂袋/取袋的锁权限：未上锁时本人可自控；上锁时本人不可，他人须经 AccessGate 判定为该部位持钥人（含远程产主）。</summary>

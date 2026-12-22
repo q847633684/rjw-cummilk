@@ -42,7 +42,7 @@ public class Comp_BedsideStationStorage : ThingComp, IThingHolder
     Dictionary<int, float> fluidRemainder = new Dictionary<int, float>();
     Dictionary<int, Pawn> fluidRemainderSource = new Dictionary<int, Pawn>();
 
-    CompProperties_BedsideStationStorage Props => (CompProperties_BedsideStationStorage)props;
+    public CompProperties_BedsideStationStorage Props => (CompProperties_BedsideStationStorage)props;
 
     public ThingOwner<Thing> Container => innerContainer;
     public int StackCount => innerContainer?.Count ?? 0;

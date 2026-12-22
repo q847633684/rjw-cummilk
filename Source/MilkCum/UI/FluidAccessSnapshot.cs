@@ -241,14 +241,33 @@ public sealed class FluidAccessSnapshot
             catch { /* dual helper optional */ }
             if (s.FullyAssimilated)
                 left.Add("MilkCum.FluidAccessFullyLatex".Translate());
+            // #24 半同化需补给提醒
+            if (FluidPhysiologyUtility.NeedsAssimResupply(pawn, out _))
+                left.Add("MilkCum.FluidAccessSemiAssimResupply".Translate());
+            // #28 活体衣血系与当前层数
+            var assimCtrl = LatexAssimilationSystem.GetController(pawn);
+            if (assimCtrl != null)
+            {
+                if (assimCtrl.lineage != LivingLatexLineage.None)
+                    left.Add(assimCtrl.lineage.ToString());
+                if (assimCtrl.cachedActiveLayer > 0)
+                    left.Add("L" + assimCtrl.cachedActiveLayer);
+            }
+            // #31 互绑营养共鸣池实时状态
+            if (nano?.Suit != null)
+            {
+                string resLine = LatexDualResonanceHelper.BuildInspectLine(pawn, nano.Suit);
+                if (!resLine.NullOrEmpty())
+                    left.Add(resLine);
+            }
             s.WearLeft = string.Join(" · ", left);
         }
 
-        string assimBadge = AssimBadge(s);
-        s.BreastAssimBadge = assimBadge;
-        s.GenitalAssimBadge = assimBadge;
-        s.BladderAssimBadge = assimBadge;
-        s.AnusAssimBadge = assimBadge;
+        // #29 重点：四张部位卡片改用各部位真实局部同化度，不再共用全身总进度
+        s.BreastAssimBadge = PartAssimBadge(pawn, AccessGatePart.Breasts, s.FullyAssimilated);
+        s.GenitalAssimBadge = PartAssimBadge(pawn, AccessGatePart.Genitals, s.FullyAssimilated);
+        s.BladderAssimBadge = PartAssimBadge(pawn, AccessGatePart.Urethra, s.FullyAssimilated);
+        s.AnusAssimBadge = PartAssimBadge(pawn, AccessGatePart.Anus, s.FullyAssimilated);
 
         FillBreasts(pawn, comp, nano, showMilk, s);
         FillGenitals(pawn, nano, hasVagina, hasPenis, hasCum, s);
@@ -258,10 +277,12 @@ public sealed class FluidAccessSnapshot
         return s;
     }
 
-    static string AssimBadge(FluidAccessSnapshot s)
+    static string PartAssimBadge(Pawn pawn, AccessGatePart part, bool fullyAll)
     {
-        if (s.FullyAssimilated) return "MilkCum.FluidAccessAssimDone".Translate();
-        if (s.AssimProgress > 0.001f) return "MilkCum.FluidAccessAssimDoing".Translate();
+        if (fullyAll) return "MilkCum.FluidAccessAssimDone".Translate();
+        float p = MilkCum.Milk.Fluids.FluidInfusionUtility.GetPartAssimilation(pawn, part);
+        if (p >= 0.999f) return "MilkCum.FluidAccessAssimDone".Translate();
+        if (p > 0.001f) return "MilkCum.FluidAccessAssimDoing".Translate() + " " + p.ToStringPercent();
         return "MilkCum.FluidAccessAssimNone".Translate();
     }
 
@@ -293,6 +314,8 @@ public sealed class FluidAccessSnapshot
                         comp.lastSuckleMilkQuality.ToStringPercent(), comp.lactationParity));
                 else if (comp.lactationParity > 0)
                     bPerm.Add("MilkCum.FluidAccessHealthParityOnly".Translate(comp.lactationParity));
+                if (MilkQualityHelper.MotherHasMastiticPair(pawn))
+                    bPerm.Add("MilkCum.FluidAccessMastitisWarn".Translate());
             }
             var lact = pawn.LactatingHediffComp();
             if (lact != null)
@@ -348,7 +371,9 @@ public sealed class FluidAccessSnapshot
             if (pc != null && pc.AutoPump)
             {
                 pumpOn = true;
-                pumpMode = "MilkCum.FluidAccessPumpBasic".Translate();
+                pumpMode = pc.ForcedMode
+                    ? "MilkCum.FluidAccessPumpForced".Translate()
+                    : "MilkCum.FluidAccessPumpBasic".Translate();
             }
         }
 
@@ -454,6 +479,17 @@ public sealed class FluidAccessSnapshot
             }
             catch { }
         }
+        // #21 子宫受孕压制系数
+        float fert = FluidPhysiologyUtility.GetFertilityFactor(pawn);
+        if (fert < 0.99f)
+            temp = JoinTips(temp, "MilkCum.FluidAccessFertilityFactor".Translate(fert.ToStringPercent()));
+        // #25 子宫感染风险估算
+        float wombInfRisk = FluidPhysiologyUtility.EstimateInfectionChancePerDay(pawn, womb);
+        if (wombInfRisk > 0.001f)
+            temp = JoinTips(temp, "MilkCum.FluidAccessInfectionRisk".Translate(wombInfRisk.ToStringPercent()));
+        // #27 子宫高满度渗漏预警
+        if (wombSev >= FluidInfusionUtility.ExtremeMin)
+            temp = JoinTips(temp, "MilkCum.FluidAccessLeakWarn".Translate());
         s.GenitalHealthPermanent = perm;
         s.GenitalHealthTemp = temp;
 
@@ -473,6 +509,18 @@ public sealed class FluidAccessSnapshot
             pumpLabel = nano.GenitalPumpMode == NanoPumpMode.Forced
                 ? "MilkCum.FluidAccessPumpForced".Translate()
                 : "MilkCum.FluidAccessPumpBasic".Translate();
+        }
+        else
+        {
+            Apparel gp = StandaloneGenitalPumpOf(pawn);
+            var gpc = gp?.TryGetComp<Comp_PortableGenitalPumpBase>();
+            if (gpc != null && gpc.AutoPump)
+            {
+                pumpOn = true;
+                pumpLabel = gpc.ForcedMode
+                    ? "MilkCum.FluidAccessPumpForced".Translate()
+                    : "MilkCum.FluidAccessPumpBasic".Translate();
+            }
         }
 
         var foot = new List<string>(2);
@@ -537,6 +585,13 @@ public sealed class FluidAccessSnapshot
             var tip = bladder.CompTipStringExtra;
             if (!tip.NullOrEmpty()) temp = tip;
         }
+        // #25 膀胱感染风险估算
+        float bladderInfRisk = FluidPhysiologyUtility.EstimateInfectionChancePerDay(pawn, bladder);
+        if (bladderInfRisk > 0.001f)
+            temp = JoinTips(temp, "MilkCum.FluidAccessInfectionRisk".Translate(bladderInfRisk.ToStringPercent()));
+        // #27 膀胱高满度渗漏预警
+        if (sev >= FluidInfusionUtility.ExtremeMin)
+            temp = JoinTips(temp, "MilkCum.FluidAccessLeakWarn".Translate());
         s.BladderHealthTemp = temp;
         s.BladderLockBlock = BuildLockBlock(pawn, nano, "bladder");
 
@@ -598,6 +653,12 @@ public sealed class FluidAccessSnapshot
         {
             aTemp.Add("MilkCum.FluidAccessHealthAnusInfuse".Translate(
                 anusSev.ToStringPercent(), MilkCum.Milk.Fluids.FluidInfusionUtility.StageLabel(anusSev)));
+            // #25 后庭感染风险估算 + #27 后庭高满度渗漏预警
+            float anusInfRisk = FluidPhysiologyUtility.EstimateInfectionChancePerDay(pawn, anusInf);
+            if (anusInfRisk > 0.001f)
+                aTemp.Add("MilkCum.FluidAccessInfectionRisk".Translate(anusInfRisk.ToStringPercent()));
+            if (anusSev >= FluidInfusionUtility.ExtremeMin)
+                aTemp.Add("MilkCum.FluidAccessLeakWarn".Translate());
             try
             {
                 if (!anusInf.CompTipStringExtra.NullOrEmpty())
@@ -682,6 +743,10 @@ public sealed class FluidAccessSnapshot
         sb.AppendLine("MilkCum.FluidAccessLockFunc".Translate(func));
         sb.AppendLine("MilkCum.FluidAccessLockOpening".Translate(opening));
         sb.Append("MilkCum.FluidAccessLockLocked".Translate(locked));
+        // #23 显示当前全息锁锁名
+        string lockName = nano?.Suit != null ? Comp_LockableApparel.GetName(nano.Suit) : null;
+        if (!lockName.NullOrEmpty())
+            sb.Append("\n").Append("MilkCum.FluidAccessLockName".Translate(lockName));
         return sb.ToString();
     }
 
@@ -725,20 +790,27 @@ public sealed class FluidAccessSnapshot
 
         if (part == "breasts")
         {
-            bool pumpOn = nano != null && nano.BreastPumpMode != NanoPumpMode.Off && !nano.OpenBreasts;
+            bool nanoPumpOn = nano != null && nano.BreastPumpMode != NanoPumpMode.Off && !nano.OpenBreasts;
             Apparel portable = Comp_PortableBreastPump.GetWornBreastPump(pawn);
-            if (pumpOn || portable != null)
+            var pc = !nanoPumpOn && portable != null ? portable.TryGetComp<Comp_PortableBreastPump>() : null;
+            bool portableOn = pc != null && pc.AutoPump;
+            bool pumpOn = nanoPumpOn || portableOn;
+            if (nanoPumpOn || portable != null)
             {
                 var parts = new List<string>(2);
                 if (!coverLab.NullOrEmpty()) parts.Add(coverLab);
-                if (pumpOn) parts.Add("MilkCum.FluidAccessBuiltinBreastPump".Translate());
+                if (nanoPumpOn) parts.Add("MilkCum.FluidAccessBuiltinBreastPump".Translate());
                 else if (portable != null) parts.Add(portable.LabelCap);
                 device = string.Join(" · ", parts);
                 status = pumpOn
                     ? "MilkCum.FluidAccessDevActive".Translate()
                     : "MilkCum.FluidAccessDevInactive".Translate();
-                if (pumpOn)
+                if (nanoPumpOn)
                     mode = Comp_NanoBodysuit.PumpModeLabel(nano.BreastPumpMode);
+                else if (portableOn)
+                    mode = pc.ForcedMode
+                        ? "MilkCum.FluidAccessPumpForced".Translate()
+                        : "MilkCum.FluidAccessPumpBasic".Translate();
             }
             contactBlocked = PartAccessUtility.Get(pawn, BodyAccessPart.Breasts).PhysicallyBlocked;
         }
@@ -750,9 +822,14 @@ public sealed class FluidAccessSnapshot
             {
                 device = standaloneGenital.LabelCap;
                 Comp_PortableGenitalPumpBase gpc = standaloneGenital.TryGetComp<Comp_PortableGenitalPumpBase>();
-                status = gpc?.AutoPump == true
+                bool gOn = gpc?.AutoPump == true;
+                status = gOn
                     ? "MilkCum.FluidAccessDevActive".Translate()
                     : "MilkCum.FluidAccessDevInactive".Translate();
+                if (gOn)
+                    mode = gpc.ForcedMode
+                        ? "MilkCum.FluidAccessPumpForced".Translate()
+                        : "MilkCum.FluidAccessPumpBasic".Translate();
             }
             else if (pumpOn)
             {
@@ -774,7 +851,9 @@ public sealed class FluidAccessSnapshot
             {
                 var parts = new List<string>(2);
                 if (!coverLab.NullOrEmpty()) parts.Add(coverLab);
-                parts.Add("MilkCum.FluidAccessBuiltinAnalPlug".Translate());
+                parts.Add(plugged
+                    ? "MilkCum.FluidAccessBuiltinAnalPlug".Translate()
+                    : "MilkCum.FluidAccessExternalAnalPlug".Translate());
                 device = string.Join(" · ", parts);
                 status = "MilkCum.FluidAccessDevActive".Translate();
             }
@@ -783,8 +862,8 @@ public sealed class FluidAccessSnapshot
 
         if (device.NullOrEmpty())
         {
-            // 乳房/私处即使没有泵，也与膀胱对称显示只读外接行
-            if (part == "breasts" || part == "genitals")
+            // 乳房/私处/肛门即使没有设备，也与膀胱对称显示只读外接行 (#6)
+            if (part == "breasts" || part == "genitals" || part == "anus")
                 return "MilkCum.FluidAccessDeviceNone".Translate() + BuildExternalRows(pawn)
                     + (part == "breasts" ? ElectricMilkingNote(pawn) : "");
             return "MilkCum.FluidAccessDeviceNone".Translate();
@@ -795,6 +874,21 @@ public sealed class FluidAccessSnapshot
             sb.AppendLine("MilkCum.FluidAccessDevStatus".Translate(status));
         if (!mode.NullOrEmpty())
             sb.AppendLine("MilkCum.FluidAccessDevMode".Translate(mode));
+        // #32 显示泵的真实运行参数
+        if (part == "breasts")
+        {
+            Apparel bp = Comp_PortableBreastPump.GetWornBreastPump(pawn);
+            var bpc = bp?.TryGetComp<Comp_PortableBreastPump>();
+            if (bpc != null && bpc.AutoPump)
+                sb.AppendLine("MilkCum.FluidAccessBreastPumpStats".Translate(bpc.EffectiveUnitsPerHour.ToString("F2"), bpc.EffectiveLetdownMult.ToString("F2")));
+        }
+        else if (part == "genitals")
+        {
+            Apparel gp = Comp_PortableGenitalPumpBase.GetWornGenitalPump(pawn, lockedOnly: false);
+            var gpc = gp != null ? Comp_PortableGenitalPumpBase.GetCompOn(gp, pawn) : null;
+            if (gpc != null && gpc.AutoPump)
+                sb.AppendLine("MilkCum.FluidAccessGenitalPumpStats".Translate(gpc.EffectiveFluidPerHour.ToString("F1"), gpc.EffectiveOrgasmIntervalHours.ToString("F1")));
+        }
         sb.Append("MilkCum.FluidAccessDevContact".Translate(
             contactBlocked
                 ? "MilkCum.FluidAccessContactBlocked".Translate()
@@ -833,18 +927,62 @@ public sealed class FluidAccessSnapshot
         {
             case PumpExternalConnection.Interconnect:
                 if (partner != null)
+                {
+                    float days = CatheterLinkUtility.GetLinkDays(pawn);
+                    float mult = CatheterLinkUtility.GetCompatibleAbsorbMult(pawn);
                     sb.Append("\n").Append("MilkCum.FluidAccessExtLinkPartner".Translate(partner.LabelShort));
+                    if (days > 0.01f)
+                        sb.Append($" · {days:F1}d (×{mult:F2})");
+                }
                 break;
             case PumpExternalConnection.BedsideStation:
                 if (bagOrStation != null)
-                    sb.Append("\n").Append("MilkCum.FluidAccessExtBedside".Translate(bagOrStation.LabelCap));
+                {
+                    var pwr = bagOrStation.TryGetComp<CompPowerTrader>();
+                    string pwrStr = pwr != null && pwr.PowerOn
+                        ? "MilkCum.FluidAccessExtPowerOn".Translate()
+                        : "MilkCum.FluidAccessExtPowerOff".Translate();
+                    var st = bagOrStation.TryGetComp<Comp_BedsideStationStorage>();
+                    string capStr = st != null ? $" ({st.StackCount}/{st.Props.maxStacks})" : "";
+                    sb.Append("\n").Append("MilkCum.FluidAccessExtBedside".Translate(bagOrStation.LabelCap)).Append(" · ").Append(pwrStr).Append(capStr);
+                }
                 break;
             case PumpExternalConnection.SterileBag:
                 if (bagOrStation != null)
                 {
                     Comp_SterileBag bc = bagOrStation.TryGetComp<Comp_SterileBag>();
                     string fill = bc != null ? bc.Fill01.ToStringPercent() : "";
-                    sb.Append("\n").Append("MilkCum.FluidAccessExtBag".Translate(bagOrStation.LabelCap, fill));
+                    string detail = "";
+                    if (bc != null && !bc.IsEmpty)
+                    {
+                        var mix = new List<string>(bc.EntriesForProducerPurge.Count);
+                        for (int i = 0; i < bc.EntriesForProducerPurge.Count; i++)
+                        {
+                            var e = bc.EntriesForProducerPurge[i];
+                            if (e == null || e.amount <= 0.0001f) continue;
+                            mix.Add($"{FluidInfusionUtility.KindLabel(e.kind)} {(e.amount / bc.Capacity).ToStringPercent()}");
+                        }
+                        if (mix.Count > 0) detail += " · " + string.Join("/", mix);
+                        // #1/#3 标出产主与关系短标签（本人/伴侣/他源）
+                        if (bc.SourceProducer != null)
+                        {
+                            string tag = bc.SourceProducer == pawn
+                                ? "MilkCum.FluidAccessSrcSelf".Translate()
+                                : (LatexDualResonanceHelper.TryGetMutualPartner(pawn, out Pawn mp, out _, out _) && mp == bc.SourceProducer)
+                                    ? "MilkCum.FluidAccessSrcPartner".Translate()
+                                    : "MilkCum.FluidAccessSrcOther".Translate();
+                            detail += $" · {bc.SourceProducer.LabelShort}({tag})";
+                        }
+                    }
+                    sb.Append("\n").Append("MilkCum.FluidAccessExtBag".Translate(bagOrStation.LabelCap, fill)).Append(detail);
+                    // #2 高低挂三部位流向短状态
+                    if (CatheterUtility.TryGetActiveCatheter(pawn, out bool vOpen, out _, out _, out var curHang) && vOpen && curHang != BagHangPosition.None)
+                    {
+                        string flowKey = curHang == BagHangPosition.HighInfuse
+                            ? "MilkCum.FluidAccessFlowHigh"
+                            : "MilkCum.FluidAccessFlowLow";
+                        sb.Append("\n").Append(flowKey.Translate());
+                    }
                 }
                 break;
         }
@@ -930,7 +1068,7 @@ public sealed class FluidAccessSnapshot
                 string valveShort = valveOpen ? "MilkCum.FluidAccessValveOnShort".Translate() : "MilkCum.FluidAccessValveOffShort".Translate();
                 string hangShort = cathBag == null
                     ? "MilkCum.FluidAccessBagNoneShort".Translate()
-                    : (hang == BagHangPosition.HighInfuse ? "MilkCum.CatheterHangHigh".Translate() : "MilkCum.CatheterHangLow".Translate());
+                    : Comp_Catheter.HangLabel(hang);
                 s.BladderPill = $"{valveShort} · {hangShort}" + (bLocked ? "MilkCum.FluidAccessLockControlledSuffix".Translate() : "");
                 s.BladderPillOk = valveOpen;
             }

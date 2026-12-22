@@ -224,10 +224,12 @@ public static class CatheterLinkUtility
             float send = Mathf.Min(urine, room);
             if (send > 0.0001f)
             {
-                DubsBadHygieneCompat.TryRelieveBladder(from, send);
                 float added = FluidInfusionUtility.AddFluid(to, FluidInfusionChamber.Bladder, InfusedFluidKind.Urine, send, from);
                 if (added > 0f)
+                {
+                    DubsBadHygieneCompat.TryRelieveBladder(from, added);
                     DubsBadHygieneCompat.TryAddBladderPressure(to, added * 0.5f);
+                }
                 urine -= added;
             }
             if (urine > 0.0001f)
@@ -435,9 +437,19 @@ public static class CatheterLinkUtility
 
     static void TryNudgeAssimilation(Pawn pawn, float essence)
     {
-        var ctrl = LatexAssimilationSystem.GetController(pawn);
-        if (ctrl == null || essence <= 0f) return;
-        ctrl.cachedOverallProgress = Mathf.Clamp01(ctrl.cachedOverallProgress + essence * 0.01f);
+        if (pawn?.health?.hediffSet == null || essence <= 0f) return;
+        float delta = essence * 0.01f;
+        var genitals = MilkCum.Core.MilkCumDefOf.MilkCum_LatexPart_Genitals != null
+            ? pawn.health.hediffSet.GetFirstHediffOfDef(MilkCum.Core.MilkCumDefOf.MilkCum_LatexPart_Genitals)
+            : null;
+        if (genitals != null)
+            genitals.Severity = Mathf.Clamp01(genitals.Severity + delta);
+        else
+        {
+            var ctrl = LatexAssimilationSystem.GetController(pawn);
+            if (ctrl != null)
+                ctrl.cachedOverallProgress = Mathf.Clamp01(ctrl.cachedOverallProgress + delta);
+        }
     }
 
     static void TryBoostAssimilation(Pawn a, Pawn b, int rareTicks, float bedMult)
@@ -465,6 +477,14 @@ public static class CatheterLinkUtility
         Comp_SterileBag bag = bagA?.TryGetComp<Comp_SterileBag>();
         if (bag == null || bag.IsEmpty) return;
         if (bag.SourceProducer != partner) return;
+        bool hasLatex = false;
+        var list = bag.EntriesForProducerPurge;
+        for (int i = 0; i < list.Count; i++)
+        {
+            if (list[i] != null && list[i].amount > 0.0001f && list[i].kind == InfusedFluidKind.LivingLatex)
+            { hasLatex = true; break; }
+        }
+        if (!hasLatex) return;
 
         // 对称检查由对方 tick 再跑；此处只给本侧微量饱腹 + 共鸣池双倍存入标记
         float scale = Mathf.Max(1f, rareTicks / 250f);

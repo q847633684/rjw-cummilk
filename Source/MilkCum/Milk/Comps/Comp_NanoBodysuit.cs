@@ -213,42 +213,11 @@ public class Comp_NanoBodysuit : ThingComp
                     if (!IsCatheterControlLocked)
                         SetCatheterValveOpen(next, byKeyholder: false);
                     else
-                        MilkCum.Milk.Fluids.CatheterControlDispatch.TryApply(wearer, () => SetCatheterValveOpen(next, byKeyholder: true));
+                        MilkCum.Milk.Fluids.CatheterControlDispatch.TryApply((Find.Selector?.SingleSelectedThing as Pawn), wearer, () => SetCatheterValveOpen(next, byKeyholder: true));
                 },
                 icon = TexCommand.ForbidOff,
             };
-            yield return new Command_Action
-            {
-                defaultLabel = MilkCum.Milk.Fluids.Comp_Catheter.HangLabel(catheterHangPos),
-                defaultDesc = "MilkCum.CatheterHangDesc".Translate(),
-                action = () =>
-                {
-                    var next = catheterHangPos switch
-                    {
-                        MilkCum.Milk.Fluids.BagHangPosition.None => MilkCum.Milk.Fluids.BagHangPosition.LowDrain,
-                        MilkCum.Milk.Fluids.BagHangPosition.LowDrain => MilkCum.Milk.Fluids.BagHangPosition.HighInfuse,
-                        _ => MilkCum.Milk.Fluids.BagHangPosition.None,
-                    };
-                    var wearer = Suit?.Wearer;
-                    if (wearer == null) return;
-                    if (!IsCatheterControlLocked)
-                        SetCatheterHangPos(next, byKeyholder: false);
-                    else
-                        MilkCum.Milk.Fluids.CatheterControlDispatch.TryApply(wearer, () => SetCatheterHangPos(next, byKeyholder: true));
-                },
-                icon = TexCommand.Install,
-            };
         }
-
-        if (IsHololocked) yield break;
-
-        yield return new Command_Action
-        {
-            defaultLabel = "MilkCum.NanoWardrobeGizmo".Translate(),
-            defaultDesc = "MilkCum.NanoWardrobeGizmoDesc".Translate(),
-            icon = ContentFinder<Texture2D>.Get("Things/Item/Apparel/MilkCum_NanoBodysuit", reportFailure: false) ?? BaseContent.BadTex,
-            action = () => NanoWardrobeMenu.OpenRootMenu(wearer, wearer, this, isRemote: true)
-        };
     }
 
     public bool SetBodyForm(NanoBodyForm form, bool ai, bool byKeyholder = false)

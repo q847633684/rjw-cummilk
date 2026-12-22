@@ -35,14 +35,34 @@ public static class CatheterFlowUtility
         Comp_SterileBag bag = bagThing?.TryGetComp<Comp_SterileBag>();
         if (bag != null && bag.IsFull) return; // 满袋停排
 
-        // 先排腔室灌注液，再排「原生尿」记为 Urine
+        var nano = NanoBodysuitUtility.GetWornComp(pawn);
+        bool nanoBuiltInPlug = nano != null && nano.AddedPlug;
+
+        // 低挂引流同步开放膀胱/子宫/后庭（避开外部塞子，活体衣内置肛塞放行）
+        var drainChambers = new List<(FluidInfusionChamber ch, HediffComp_FluidInfusion comp)>(3);
         var bladder = FluidInfusionUtility.TryGet(pawn, FluidInfusionChamber.Bladder);
-        float left = amount;
         if (bladder != null && bladder.TotalAmount > 0f)
+            drainChambers.Add((FluidInfusionChamber.Bladder, bladder));
+        if (!FluidInfusionUtility.HasVaginalPlug(pawn))
         {
-            while (left > 0.0001f && bladder.TotalAmount > 0f)
+            var womb = FluidInfusionUtility.TryGet(pawn, FluidInfusionChamber.Womb);
+            if (womb != null && womb.TotalAmount > 0f)
+                drainChambers.Add((FluidInfusionChamber.Womb, womb));
+        }
+        if (nanoBuiltInPlug || !FluidInfusionUtility.IsChamberSealed(pawn, FluidInfusionChamber.Anus))
+        {
+            var anus = FluidInfusionUtility.TryGet(pawn, FluidInfusionChamber.Anus);
+            if (anus != null && anus.TotalAmount > 0f)
+                drainChambers.Add((FluidInfusionChamber.Anus, anus));
+        }
+
+        float left = amount;
+        for (int c = 0; c < drainChambers.Count && left > 0.0001f; c++)
+        {
+            var (ch, chComp) = drainChambers[c];
+            while (left > 0.0001f && chComp.TotalAmount > 0f)
             {
-                float took = bladder.TakeFluid(InfusedFluidKind.None, left, out var kind, out var src);
+                float took = chComp.TakeFluid(InfusedFluidKind.None, left, out var kind, out var src);
                 if (took <= 0f) break;
                 left -= took;
                 if (bag != null)
@@ -50,14 +70,12 @@ public static class CatheterFlowUtility
                     float stored = bag.Add(kind, took, src); // 保留液体原本的产主
                     if (stored < took - 0.0001f)
                     {
-                        // 装不下：退回并停
-                        bladder.AddFluid(kind, took - stored, src);
+                        FluidInfusionUtility.AddFluid(pawn, ch, kind, took - stored, src);
                         return;
                     }
                 }
                 else
                 {
-                    // 无袋：轻微污染
                     try
                     {
                         if (pawn.Map != null)
@@ -108,8 +126,8 @@ public static class CatheterFlowUtility
             targetChambers.Add(FluidInfusionChamber.Bladder);
         }
 
-        // 内置管路不受下体锁阻挡，仅避开外部阴道塞
-        if (!FluidInfusionUtility.HasVaginalPlug(pawn))
+        // 内置管路不受下体锁阻挡，仅避开外部阴道塞；且须有阴道（防止男性往不存在子宫灌注）
+        if (!FluidInfusionUtility.HasVaginalPlug(pawn) && FluidInfusionUtility.FindPart(pawn, FluidInfusionChamber.Womb) != null)
         {
             var womb = FluidInfusionUtility.Ensure(pawn, FluidInfusionChamber.Womb);
             if (womb != null && womb.TotalAmount < 0.999f)
@@ -147,13 +165,12 @@ public static class CatheterFlowUtility
             {
                 var (kind, took, src) = batch[i];
                 if (took <= 0f) continue;
-                float added = chamber.AddFluid(kind, took, src); // 保留液体原本的产主
-                if (added < took)
-                    bag.Add(kind, took - added, src); // 退回
-                if (kindChamber == FluidInfusionChamber.Bladder && kind == InfusedFluidKind.Urine)
+                // 统一经 FluidInfusionUtility.AddFluid 分流（精液→Cumflation/Stuffing，其他→对应腔室）
+                float added = FluidInfusionUtility.AddFluid(pawn, kindChamber, kind, took, src);
+                if (added < took - 0.0001f)
+                    bag.Add(kind, took - added, src); // 精确退回未存入部分
+                if (kindChamber == FluidInfusionChamber.Bladder && kind == InfusedFluidKind.Urine && added > 0f)
                     DubsBadHygieneCompat.TryAddBladderPressure(pawn, added);
-                if (kind == InfusedFluidKind.LivingLatex && src != null)
-                    FluidInfusionUtility.RefreshLatexInfusionBuffs(pawn, src);
             }
         }
     }

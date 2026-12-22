@@ -36,11 +36,12 @@ public static class PumpExternalConnectionUtility
             return PumpExternalConnection.BedsideStation;
         }
 
-        // 导尿管挂袋或背包/穿戴无菌袋
-        if (CatheterUtility.TryGetActiveCatheter(wearer, out _, out _, out Thing bag, out _)
-            && bag?.TryGetComp<Comp_SterileBag>() != null
-            && !bag.TryGetComp<Comp_SterileBag>().IsFull)
+        // 导尿管挂袋：若已挂袋则锁定该袋（高挂时不往袋里硬塞；已满/产主不匹配也不串流到背包备用袋）
+        if (CatheterUtility.TryGetActiveCatheter(wearer, out _, out _, out Thing bag, out var hang)
+            && bag?.TryGetComp<Comp_SterileBag>() != null)
         {
+            if (hang == BagHangPosition.HighInfuse)
+                return PumpExternalConnection.None;
             bagOrStation = bag;
             return PumpExternalConnection.SterileBag;
         }
@@ -126,9 +127,19 @@ public static class PumpExternalConnectionUtility
             {
                 Comp_SterileBag bag = target?.TryGetComp<Comp_SterileBag>();
                 if (bag == null) return false;
-                // 同产主允许多液种混装；不同产主由 bag.Add 拒收
+                if (bag.IsFull || (!bag.IsEmpty && bag.SourceProducer != null && bag.SourceProducer != source))
+                {
+                    // 挂袋已满或装着其他产主液体：暂停送入，不误判漏地
+                    unrouted = amount;
+                    return true;
+                }
+                // 同产主允许多液种混装
                 float stored = bag.Add(kind, amount, source);
-                if (stored <= 0f) return false;
+                if (stored <= 0f)
+                {
+                    unrouted = amount;
+                    return true;
+                }
                 if (stored >= amount - 0.0001f)
                 {
                     if (bottledFallback != null && !bottledFallback.Destroyed) bottledFallback.Destroy();

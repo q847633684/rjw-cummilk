@@ -108,6 +108,24 @@ public static class FluidPhysiologyUtility
         TryGainMemory(pawn, MilkCumDefOf.MilkCum_FluidInfusionIrritation);
     }
 
+    /// <summary>供 UI 只读展示：当前腔室每日感染风险估算（完全乳胶化/纯活体乳胶返回 0）。</summary>
+    public static float EstimateInfectionChancePerDay(Pawn pawn, HediffComp_FluidInfusion comp)
+    {
+        if (pawn == null || comp?.entries == null || comp.entries.Count == 0) return 0f;
+        float partProgress = FluidInfusionUtility.GetChamberAssimilation(pawn, comp.Chamber);
+        if (FluidInfusionUtility.IsFullyAssimilated(pawn) || partProgress >= 0.999f) return 0f;
+        float riskMult = InfectionRiskMultiplier(partProgress);
+        if (riskMult <= 0.001f) return 0f;
+        float chance = 0f;
+        for (int i = 0; i < comp.entries.Count; i++)
+        {
+            var e = comp.entries[i];
+            if (e == null || e.amount <= 0.05f || e.kind == InfusedFluidKind.LivingLatex) continue;
+            chance += BaseInfectionChancePerDay(comp.Chamber, e.kind) * e.amount * riskMult;
+        }
+        return Mathf.Clamp(chance, 0f, 0.35f);
+    }
+
     static float BaseInfectionChancePerDay(FluidInfusionChamber chamber, InfusedFluidKind kind)
     {
         return (chamber, kind) switch
@@ -150,11 +168,7 @@ public static class FluidPhysiologyUtility
 
     static void ApplyFertilitySuppression(Pawn pawn, HediffComp_FluidInfusion comp)
     {
-        if (comp.Chamber != FluidInfusionChamber.Womb || comp.parent == null) return;
-        // 将当前生育乘数写入 hediff stage 动态字段（若存在）；否则依赖 GetFertilityFactor 查询点
-        float f = GetFertilityFactor(pawn);
-        if (comp.parent.CurStage != null)
-            comp.parent.CurStage.fertilityFactor = f;
+        // 不再修改全局共享的 HediffStage.fertilityFactor（会污染全图同阶段小人），改由 GetFertilityFactor 按个体查询
     }
 
     static void TickTraitMoods(Pawn pawn, HediffComp_FluidInfusion comp, float severity, float partProgress, bool fully, float painMoodMult = 1f)
@@ -202,29 +216,28 @@ public static class FluidPhysiologyUtility
 
         if (fully) return;
 
-        // 普通负面：尿液羞耻 / 胀满不适；半同化减弱
+        // 普通负面：尿液羞耻 / 胀满不适；半同化减弱（洁癖最多叠 2 次，不再叠 3 次）
         if (hasUrine && (comp.Chamber == FluidInfusionChamber.Womb || comp.Chamber == FluidInfusionChamber.Anus))
         {
             ThoughtDef shame = MilkCumDefOf.MilkCum_FluidUrineShame;
-            if (germaphobe && shame != null)
-                TryGainMemory(pawn, shame); // 洁癖：同记忆叠得更快（下面再加一次）
             TryGainMemory(pawn, shame);
+            if (germaphobe)
+                TryGainMemory(pawn, shame);
         }
         else if (severity >= FluidInfusionUtility.FullMin && hasForeign && painMoodMult > 0.4f)
         {
             TryGainMemory(pawn, MilkCumDefOf.MilkCum_FluidFullnessDiscomfort);
         }
-
-        if (germaphobe && hasUrine)
+        else if (germaphobe && hasUrine)
+        {
             TryGainMemory(pawn, MilkCumDefOf.MilkCum_FluidUrineShame);
+        }
     }
 
     static bool HasCleanlinessObsession(Pawn pawn)
     {
         if (pawn?.story?.traits == null) return false;
-        // 常见洁癖/纯粹主义特质名；找不到则 false
-        string[] names = { "Ascetic", "Nudist", "TooSmart" }; // TooSmart 不合适；优先显式洁癖
-        TraitDef g = DefDatabase<TraitDef>.GetNamedSilentFail("Greedy"); // placeholder skip
+        // 显式洁癖特质；找不到则 false
         TraitDef clean = DefDatabase<TraitDef>.GetNamedSilentFail("CleanlinessObsessed")
             ?? DefDatabase<TraitDef>.GetNamedSilentFail("Germaphobe")
             ?? DefDatabase<TraitDef>.GetNamedSilentFail("Fastidious");

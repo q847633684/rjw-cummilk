@@ -1259,5 +1259,27 @@
   <MilkCum.FluidAccessHangToggleLow>Hang: Low</MilkCum.FluidAccessHangToggleLow>
   <MilkCum.FluidAccessQueuedKeyholder>Dispatched {0} to adjust (1.5s)</MilkCum.FluidAccessQueuedKeyholder>
   <MilkCum.FluidAccessLockedNeedKeyholder>Locked — requires the keyholder</MilkCum.FluidAccessLockedNeedKeyholder>
+  <MilkCum.NanoOpenFluidAccess>Open {0}'s fluid access</MilkCum.NanoOpenFluidAccess>
+  <MilkCum.FluidAccessExternalAnalPlug>External anal plug</MilkCum.FluidAccessExternalAnalPlug>
+  <MilkCum.FluidAccessExtPowerOn>Powered</MilkCum.FluidAccessExtPowerOn>
+  <MilkCum.FluidAccessExtPowerOff>Unpowered</MilkCum.FluidAccessExtPowerOff>
+  <MilkCum.FluidAccessMasterUnlock>Master lock: Unlock</MilkCum.FluidAccessMasterUnlock>
+  <MilkCum.FluidAccessMasterNeural>Master lock: Neural key</MilkCum.FluidAccessMasterNeural>
+  <MilkCum.FluidAccessMasterLocked>Master lock: No key</MilkCum.FluidAccessMasterLocked>
+  <MilkCum.FluidAccessMasterNeuralTip>Key is implanted in the brain; cannot unlock directly (requires neural unbind surgery).</MilkCum.FluidAccessMasterNeuralTip>
+  <MilkCum.FluidAccessCathHiddenUrethraOpen>Urethra open; catheter controls hidden</MilkCum.FluidAccessCathHiddenUrethraOpen>
+  <MilkCum.FluidAccessSemiAssimResupply>Needs resupply</MilkCum.FluidAccessSemiAssimResupply>
+  <MilkCum.FluidAccessFertilityFactor>Fertility factor: {0}</MilkCum.FluidAccessFertilityFactor>
+  <MilkCum.FluidAccessLeakWarn>High fullness leak warning</MilkCum.FluidAccessLeakWarn>
+  <MilkCum.FluidAccessMastitisWarn>⚠ Mastitis</MilkCum.FluidAccessMastitisWarn>
+  <MilkCum.FluidAccessInfectionRisk>Infection risk: {0}/day</MilkCum.FluidAccessInfectionRisk>
+  <MilkCum.FluidAccessLockName>Lock: {0}</MilkCum.FluidAccessLockName>
+  <MilkCum.FluidAccessBreastPumpStats>Rate {0}/h · Letdown ×{1}</MilkCum.FluidAccessBreastPumpStats>
+  <MilkCum.FluidAccessGenitalPumpStats>Yield {0}/h · Orgasm {1}h</MilkCum.FluidAccessGenitalPumpStats>
+  <MilkCum.FluidAccessSrcSelf>self</MilkCum.FluidAccessSrcSelf>
+  <MilkCum.FluidAccessSrcPartner>partner</MilkCum.FluidAccessSrcPartner>
+  <MilkCum.FluidAccessSrcOther>other</MilkCum.FluidAccessSrcOther>
+  <MilkCum.FluidAccessFlowHigh>Flow: High-hang split → Bladder/Womb/Anus (pumps keep buffs, pause drain)</MilkCum.FluidAccessFlowHigh>
+  <MilkCum.FluidAccessFlowLow>Flow: Bladder/Womb/Anus + pump output → Sterile bag</MilkCum.FluidAccessFlowLow>
 </LanguageData>
 

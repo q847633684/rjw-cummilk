@@ -17,7 +17,7 @@ public class CompProperties_SterileBag : CompProperties
 }
 
 /// <summary>
-/// 统一集液袋：同种液体可按来源分项记录；不同种液体不混合（须空袋或换袋后再装下一种）。
+/// 统一集液袋：单一产主下允许多液种混装与加权混色；非空时拒收其他产主。
 /// </summary>
 public class Comp_SterileBag : ThingComp
 {
