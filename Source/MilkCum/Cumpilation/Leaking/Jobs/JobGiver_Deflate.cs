@@ -8,8 +8,9 @@ namespace Cumpilation.Leaking;
 
 public class JobGiver_Deflate : ThinkNode_JobGiver
 {
-    /// <summary>隐私检测复用，避免每个候选 new List。</summary>
+    /// <summary>隐私检测与目标收集复用，避免每次寻路 new List。</summary>
     private static readonly List<Pawn> PrivacyExcludeScratch = new();
+    private static readonly List<Thing> ThingsScratch = new();
 
     protected override Job TryGiveJob(Pawn pawn)
     {
@@ -53,13 +54,13 @@ public class JobGiver_Deflate : ThinkNode_JobGiver
     {
         thing = null;
         if (pawn?.Map == null || defs == null) return false;
-        var things = new List<Thing>();
+        ThingsScratch.Clear();
         foreach (ThingDef thingDef in defs)
-            things.AddRange(pawn.MapHeld.listerThings.ThingsOfDef(thingDef));
+            ThingsScratch.AddRange(pawn.MapHeld.listerThings.ThingsOfDef(thingDef));
         thing = GenClosest.ClosestThing_Global_Reachable(
             pawn.Position,
             pawn.Map,
-            things,
+            ThingsScratch,
             PathEndMode.OnCell,
             TraverseParms.For(pawn),
             Settings.AutoDeflateMaxDistance,

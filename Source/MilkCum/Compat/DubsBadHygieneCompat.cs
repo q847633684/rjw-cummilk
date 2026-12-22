@@ -355,8 +355,7 @@ public static partial class DubsBadHygieneCompat
         Hediff cumf = pawn.health.hediffSet.GetFirstHediffOfDef(Cumpilation.DefOfs.Cumpilation_Cumflation);
         if (cumf != null && cumf.Severity > 0.1f)
         {
-            cumf.Severity = Mathf.Max(0f, cumf.Severity - 0.25f);
-            if (cumf.Severity <= 0.001f) pawn.health.RemoveHediff(cumf);
+            Cumpilation.Cumflation.CumflationUtility.DrainCumflation(pawn, cumf, 0.25f);
         }
         Hediff stuff = StuffingUtility.GetAllSharedSeverityHediffsInPawn(pawn)
             .FirstOrDefault(h => h != null && h.Severity > 0.1f);

@@ -16,6 +16,8 @@ public class JobDriver_KeyholderAdjustGear : JobDriver
 
     static readonly Dictionary<int, Action> PendingActions = new();
 
+    internal static void ClearTransientCaches() => PendingActions.Clear();
+
     public static bool QueueAction(Pawn actor, Pawn target, Action onComplete)
     {
         if (actor == null || target == null || onComplete == null) return false;
@@ -54,6 +56,7 @@ public class JobDriver_KeyholderAdjustGear : JobDriver
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
 
         Toil wait = Toils_General.Wait(AdjustDurationTicks, TargetIndex.A);
+        wait.FailOn(() => job == null || !PendingActions.ContainsKey(job.loadID));
         wait.WithProgressBarToilDelay(TargetIndex.A);
         wait.PlaySoundAtEnd(SoundDefOf.Click);
         if (TargetA.Pawn is Pawn other && other != pawn)

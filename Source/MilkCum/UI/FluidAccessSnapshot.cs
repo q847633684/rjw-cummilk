@@ -408,7 +408,7 @@ public sealed class FluidAccessSnapshot
         {
             bTemp.Add("MilkCum.FluidAccessHealthLeftRight".Translate(
                 comp.LeftFullness.ToStringPercent(), comp.RightFullness.ToStringPercent()));
-            if (comp.Fullness >= 0.85f || comp.hardEngorgeDayAccum > 0.01f)
+            if (comp.Fullness >= Mathf.Max(0.01f, comp.maxFullness) * 0.85f || comp.hardEngorgeDayAccum > 0.01f)
                 bTemp.Add("MilkCum.FluidAccessBreastTempEngorged".Translate());
             if (comp.PortablePumpStimActive)
                 bTemp.Add("MilkCum.FluidAccessHealthPumpStim".Translate());

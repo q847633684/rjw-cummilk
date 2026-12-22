@@ -64,9 +64,7 @@ public class Recipe_ExtractCum : Recipe_Surgery
             {
                 SpawnCum(pawn, billDoer, DefOfs.Cum, cumflationHediff.Severity);
             }
-            float removedSeverity = cumflationHediff.Severity;
-            pawn.health.RemoveHediff(cumflationHediff);
-            MenstruationCompat.NotifyCumflationSeverityReduced(pawn, removedSeverity);
+            CumflationUtility.DrainCumflation(pawn, cumflationHediff, cumflationHediff.Severity);
         }
         finally
         {

@@ -4,7 +4,7 @@ namespace Cumpilation.Leaking;
 
 /// <summary>
 /// 必须是字段。Fluids 的 CumpilationSettingsOverride 直接写剩余字段。
-/// EnableAutoDeflateToggle / EnableCumSealToggle 是原版 Cumpilation 字段名，本模组没有对应玩法，仅供对方赋值。
+/// EnableAutoDeflateBucket / Clean / Dirty / Toggle 与 EnableCumSealToggle 均为原版 Cumpilation 字段名（兼容占位，禁止删除），本模组没有对应开关，仅供对方赋值。
 /// 自动泄精路径（桶→净所→随地）无开关，见 JobGiver_Deflate。
 /// </summary>
 public class Settings : ModSettings

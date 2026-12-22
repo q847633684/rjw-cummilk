@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Cumpilation.Leaking;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
@@ -16,6 +16,7 @@ public class JobGiver_StealMilk : ThinkNode_JobGiver
     const int CooldownTicks = 90000;
     /// <summary>上次成功派工 tick；用差值判断冷却，避免读档回退锁死。</summary>
     static readonly Dictionary<int, int> LastOk = new();
+    static readonly List<Pawn> ExcludesScratch = new(1);
 
     internal static void ClearTransientCaches() => LastOk.Clear();
 
@@ -33,8 +34,9 @@ public class JobGiver_StealMilk : ThinkNode_JobGiver
             return null;
         if (!IsTheftCandidate(pawn)) return null;
 
-        var excludes = new List<Pawn> { pawn };
-        if (LeakCum_PrivacyUtil.CanSeeDeflateSpot(excludes, pawn.Position, pawn.Map, out _))
+        ExcludesScratch.Clear();
+        ExcludesScratch.Add(pawn);
+        if (LeakCum_PrivacyUtil.CanSeeDeflateSpot(ExcludesScratch, pawn.Position, pawn.Map, out _))
             return null;
 
         Thing best = null;
@@ -50,7 +52,7 @@ public class JobGiver_StealMilk : ThinkNode_JobGiver
             if (show.producer == pawn) continue;
             // 伴侣/直系血亲/白名单消费者不算「陌生人偷喝」
             if (IsAuthorizedToConsume(pawn, show.producer)) continue;
-            if (LeakCum_PrivacyUtil.CanSeeDeflateSpot(excludes, t.Position, pawn.Map, out _)) continue;
+            if (LeakCum_PrivacyUtil.CanSeeDeflateSpot(ExcludesScratch, t.Position, pawn.Map, out _)) continue;
             if (t.GetRoom() == null) continue;
             if (!pawn.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.None)) continue;
             float dist = pawn.Position.DistanceTo(t.Position);

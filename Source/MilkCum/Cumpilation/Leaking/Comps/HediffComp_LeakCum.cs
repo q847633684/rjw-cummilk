@@ -1,4 +1,4 @@
-using Verse;
+﻿using Verse;
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
@@ -38,26 +38,26 @@ public class HediffComp_LeakCum : HediffComp
         base.CompPostTickInterval(ref severityAdjustment, delta);
         if (!parent.pawn.IsHashIntervalTick(CheckInterval, delta)) return;
         parent.pawn.TryGetComp(out Comp_SealCum seal);
-        bool chastity = MilkCum.RJW.RjwBondageHelper.WearingVaginaChastity(parent.pawn);
-        bool sealedShut = seal != null ? seal.IsEffectivelySealed() : chastity;
+        bool sealedShut = seal != null
+            ? seal.IsEffectivelySealed()
+            : MilkCum.RJW.RjwBondageHelper.WearingVaginaChastity(parent.pawn);
         if (!sealedShut)
         {
             float num = (parent.Severity + GetAverageLooseness() + 0.05f) * Props.leakRate * Settings.LeakRate * 0.004f;
             if (Rand.Chance(Mathf.Clamp01(num * CheckInterval)))
             {
-                parent.Severity -= 0.005f;
-                MilkCum.Compat.MenstruationCompat.NotifyCumflationSeverityReduced(parent.pawn, 0.005f);
+                CumflationUtility.DrainCumflation(parent.pawn, parent, 0.005f);
                 if (parent.pawn.MapHeld == null) return;
                 DropCumFilth(0.005f);
             }
             return;
         }
-        // 贞操带：仅高胀腹临界渗漏（大幅降低自然漏出）
-        if (chastity && parent.Severity >= 0.95f
+        // 贞操带：仅高胀腹临界渗漏（大幅降低自然漏出；懒求值避免无谓查询）
+        if (parent.Severity >= 0.95f
+            && MilkCum.RJW.RjwBondageHelper.WearingVaginaChastity(parent.pawn)
             && Rand.Chance(Mathf.Clamp01((parent.Severity - 0.9f) * Props.leakRate * Settings.LeakRate * 0.0004f * CheckInterval)))
         {
-            parent.Severity -= 0.002f;
-            MilkCum.Compat.MenstruationCompat.NotifyCumflationSeverityReduced(parent.pawn, 0.002f);
+            CumflationUtility.DrainCumflation(parent.pawn, parent, 0.002f);
             if (parent.pawn.MapHeld == null) return;
             DropCumFilth(0.002f);
         }

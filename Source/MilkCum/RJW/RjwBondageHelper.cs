@@ -614,13 +614,9 @@ public static class RjwBondageHelper
         catch { /* RJW/Cumpilation 未就绪 */ }
         if (cumflation == null || cumflation.Severity < 0.05f) return;
 
-        float drop = Mathf.Min(cumflation.Severity, 0.2f + cumflation.Severity * 0.25f);
-        // BUG-10：排空后低于 0.05 时移除膨胀 Hediff，不留 0 严重度残留。
-        float newSeverity = cumflation.Severity - drop;
-        if (newSeverity < 0.05f)
-            pawn.health?.RemoveHediff(cumflation);
-        else
-            cumflation.Severity = Mathf.Max(0f, newSeverity);
+        // BUG-10：统一排空入口，排空后低于 0.05 时移除膨胀 Hediff，并通知 MenstruationCompat。
+        float drop = CumflationUtility.DrainCumflation(
+            pawn, cumflation, 0.2f + cumflation.Severity * 0.25f, removeThreshold: 0.05f);
         if (pawn.MapHeld == null) return;
         ThingDef filth = DefDatabase<ThingDef>.GetNamedSilentFail("FilthCum")
             ?? DefDatabase<ThingDef>.GetNamedSilentFail("Filth_Cum")

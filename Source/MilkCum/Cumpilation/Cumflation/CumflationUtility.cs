@@ -184,6 +184,30 @@ public class CumflationUtility
         return 100.0f * Settings.GlobalCumflationModifier;
     }
 
+    /// <summary>
+    /// 统一排空入口：扣减严重度、低于阈值时移除 Hediff，并可选通知 MenstruationCompat。
+    /// 返回实际扣减的 severity delta。
+    /// </summary>
+    public static float DrainCumflation(
+        Pawn pawn,
+        Hediff cumf,
+        float amount,
+        float removeThreshold = 0.001f,
+        bool notifyMenstruation = true)
+    {
+        if (pawn == null || cumf == null || amount <= 0f || cumf.Severity <= 0f)
+            return 0f;
+        float drained = UnityEngine.Mathf.Min(cumf.Severity, amount);
+        float newSeverity = cumf.Severity - drained;
+        if (newSeverity <= removeThreshold)
+            pawn.health?.RemoveHediff(cumf);
+        else
+            cumf.Severity = UnityEngine.Mathf.Max(0f, newSeverity);
+        if (notifyMenstruation && drained > 0f)
+            MilkCum.Compat.MenstruationCompat.NotifyCumflationSeverityReduced(pawn, drained);
+        return drained;
+    }
+
     public static void PrintCumflatableInfo()
     {
         IEnumerable<SexFluidDef> defs = DefDatabase<SexFluidDef>.AllDefs;

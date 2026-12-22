@@ -45,7 +45,7 @@ public class JobDriver_OverflowingCumflation : JobDriver
                     // RISK-03/BUG-10：只读获取并判空，避免凭空创建或 NRE。
                     Hediff cumflationHediff = CumflationUtility.TryGetCumflationHediff(pawn);
                     if (cumflationHediff != null)
-                        cumflationHediff.Severity -= 0.075f;
+                        CumflationUtility.DrainCumflation(pawn, cumflationHediff, 0.075f);
                     spawned_filth++;
                 }
             }

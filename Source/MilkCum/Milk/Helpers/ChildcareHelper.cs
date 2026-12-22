@@ -92,7 +92,11 @@ public static class ChildcareHelper
         toil.initAction = delegate
         {
             // 原版亲喂无 Wait：即时关泵+开锁。Forced 先 Prepare 读条时此处多为空操作。
-            BreastAccess.TryBeginImmediateSession(pawn, pawn, gateSession);
+            if (!BreastAccess.TryBeginImmediateSession(pawn, pawn, gateSession))
+            {
+                pawn.jobs.EndCurrentJob(JobCondition.Incompletable);
+                return;
+            }
             if (baby.IsAdult())
             {
                 // 成年人：原地等，不抱、不躺婴儿姿势

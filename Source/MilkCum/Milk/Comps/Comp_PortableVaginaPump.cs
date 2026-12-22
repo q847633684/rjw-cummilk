@@ -86,10 +86,7 @@ public class Comp_PortableVaginaPump : Comp_PortableGenitalPumpBase
         severityDrain = Mathf.Min(severityDrain, cumf.Severity);
         if (severityDrain <= 1e-5f) return;
 
-        cumf.Severity = Mathf.Max(0f, cumf.Severity - severityDrain);
-        if (cumf.Severity <= 0.001f)
-            wearer.health.RemoveHediff(cumf);
-        MenstruationCompat.NotifyCumflationSeverityReduced(wearer, severityDrain);
+        CumflationUtility.DrainCumflation(wearer, cumf, severityDrain);
 
         float gained = perSeverity * severityDrain * Cumpilation.Leaking.Settings.DeflateMult * 0.2f;
         EmitFluidNow(wearer, cumFluid, gained, wearer);

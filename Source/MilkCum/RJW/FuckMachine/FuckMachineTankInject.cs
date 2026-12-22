@@ -384,8 +384,8 @@ public static class FuckMachineTankInject
         };
         if (orifice == FuckMachineOrifice.Both) step *= 1.3f;
 
-        float delta = Mathf.Min(step, target.Severity);
-        target.Severity = Mathf.Max(0f, target.Severity - delta);
+        float delta = CumflationUtility.DrainCumflation(
+            pawn, target, step, removeThreshold: 0.001f, notifyMenstruation: !isStuffing);
 
         SexFluidDef fluid = PickFluidFromCumflation(target, out Pawn producer);
         float required = isStuffing

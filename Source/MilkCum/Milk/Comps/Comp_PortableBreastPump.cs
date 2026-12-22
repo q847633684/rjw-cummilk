@@ -1,4 +1,4 @@
-using Verse;
+﻿using Verse;
 using System.Collections.Generic;
 using System.Text;
 using MilkCum.Core;
@@ -487,7 +487,7 @@ public class Comp_PortableBreastPump : ThingComp
             else if (!autoPump)
                 s += "\n" + "MilkCum.PortablePumpOffConsequence".Translate();
             else if (ap.Wearer.CompMilkCumMilkable() is CompMilkCumMilkable eq
-                && eq.Fullness < Props.minFullness)
+                && eq.TotalPoolEquivalent() < Props.minFullness)
                 s += "\n" + "MilkCum.PortablePumpEmptySuck".Translate();
             else if (TryBedsideSleepSkimWant(ap.Wearer, ap.Wearer.CompMilkCumMilkable(), 0f, out _))
                 s += "\n" + "MilkCum.PortablePumpBedsideSkim".Translate();
