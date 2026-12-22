@@ -102,6 +102,7 @@ public static class LatexApparelVisualCache
         }
     }
 
+    static readonly object CacheLock = new();
     static readonly Dictionary<TexCacheKey, Texture2D> TextureCache = new();
     static readonly Dictionary<GraphicCacheKey, Graphic_LatexStylizedMulti> GraphicCache = new();
 
@@ -154,11 +155,17 @@ public static class LatexApparelVisualCache
             return graphic;
 
         var key = new GraphicCacheKey(multi.path, multi.drawSize, multi.color, multi.colorTwo, mode, lineage);
-        if (GraphicCache.TryGetValue(key, out Graphic_LatexStylizedMulti cached) && cached != null)
-            return cached;
+        lock (CacheLock)
+        {
+            if (GraphicCache.TryGetValue(key, out Graphic_LatexStylizedMulti cached) && cached != null)
+                return cached;
+        }
 
         var created = new Graphic_LatexStylizedMulti(multi, mode, lineage, multi.color, multi.colorTwo);
-        GraphicCache[key] = created;
+        lock (CacheLock)
+        {
+            GraphicCache[key] = created;
+        }
         return created;
     }
 
@@ -167,8 +174,11 @@ public static class LatexApparelVisualCache
         if (src == null || mode == LatexVisualMode.None) return src;
 
         var key = new TexCacheKey(src.GetInstanceID(), mode, lineage);
-        if (TextureCache.TryGetValue(key, out Texture2D cached) && cached != null)
-            return cached;
+        lock (CacheLock)
+        {
+            if (TextureCache.TryGetValue(key, out Texture2D cached) && cached != null)
+                return cached;
+        }
 
         int w = src.width;
         int h = src.height;
@@ -234,7 +244,10 @@ public static class LatexApparelVisualCache
         };
         outTex.SetPixels32(pixels);
         outTex.Apply(updateMipmaps: true, makeNoLongerReadable: true);
-        TextureCache[key] = outTex;
+        lock (CacheLock)
+        {
+            TextureCache[key] = outTex;
+        }
         return outTex;
     }
 

@@ -156,6 +156,7 @@ public static class PortablePumpDrawSync
     private static FieldInfo _nodeRenderPartName;
     private static FieldInfo _partDrawData;
     private static FieldInfo _fNorth, _fSouth, _fEast, _fWest, _fDefaultData, _fBodyTypeScales;
+    private static readonly object SyncLock = new();
     private static readonly ConditionalWeakTable<object, List<System.WeakReference<PawnRenderNode>>> PartNodes = new();
     private static readonly Dictionary<int, List<System.WeakReference<PawnRenderNode>>> PumpNodesByPawnId = new();
     private static readonly ConditionalWeakTable<PawnRenderNode, RotOffsets> PoseBaselines = new();
@@ -210,46 +211,49 @@ public static class PortablePumpDrawSync
         if (part == null)
             return; // Base 占位节点没有对应肉体部位
 
-        List<System.WeakReference<PawnRenderNode>> list = PartNodes.GetOrCreateValue(part);
-        bool exists = false;
-        for (int i = list.Count - 1; i >= 0; i--)
-        {
-            if (!list[i].TryGetTarget(out PawnRenderNode existing))
-            {
-                list.RemoveAt(i);
-            }
-            else if (ReferenceEquals(existing, node))
-            {
-                exists = true;
-            }
-        }
-        if (!exists)
-            list.Add(new System.WeakReference<PawnRenderNode>(node));
-
         Pawn wearer = node.apparel.Wearer;
-        if (wearer != null)
+        lock (SyncLock)
         {
-            if (!PumpNodesByPawnId.TryGetValue(wearer.thingIDNumber, out List<System.WeakReference<PawnRenderNode>> byPawn))
+            List<System.WeakReference<PawnRenderNode>> list = PartNodes.GetOrCreateValue(part);
+            bool exists = false;
+            for (int i = list.Count - 1; i >= 0; i--)
             {
-                byPawn = new List<System.WeakReference<PawnRenderNode>>();
-                PumpNodesByPawnId[wearer.thingIDNumber] = byPawn;
-            }
-
-            bool pawnHasNode = false;
-            for (int i = byPawn.Count - 1; i >= 0; i--)
-            {
-                if (!byPawn[i].TryGetTarget(out PawnRenderNode existing))
+                if (!list[i].TryGetTarget(out PawnRenderNode existing))
                 {
-                    byPawn.RemoveAt(i);
+                    list.RemoveAt(i);
                 }
                 else if (ReferenceEquals(existing, node))
                 {
-                    pawnHasNode = true;
+                    exists = true;
                 }
             }
+            if (!exists)
+                list.Add(new System.WeakReference<PawnRenderNode>(node));
 
-            if (!pawnHasNode)
-                byPawn.Add(new System.WeakReference<PawnRenderNode>(node));
+            if (wearer != null)
+            {
+                if (!PumpNodesByPawnId.TryGetValue(wearer.thingIDNumber, out List<System.WeakReference<PawnRenderNode>> byPawn))
+                {
+                    byPawn = new List<System.WeakReference<PawnRenderNode>>();
+                    PumpNodesByPawnId[wearer.thingIDNumber] = byPawn;
+                }
+
+                bool pawnHasNode = false;
+                for (int i = byPawn.Count - 1; i >= 0; i--)
+                {
+                    if (!byPawn[i].TryGetTarget(out PawnRenderNode existing))
+                    {
+                        byPawn.RemoveAt(i);
+                    }
+                    else if (ReferenceEquals(existing, node))
+                    {
+                        pawnHasNode = true;
+                    }
+                }
+
+                if (!pawnHasNode)
+                    byPawn.Add(new System.WeakReference<PawnRenderNode>(node));
+            }
         }
 
         SyncNode(node, part);
@@ -257,32 +261,49 @@ public static class PortablePumpDrawSync
 
     internal static void ClearTransientCaches()
     {
-        PumpNodesByPawnId.Clear();
-        PoseBaselines.Clear();
+        lock (SyncLock)
+        {
+            PumpNodesByPawnId.Clear();
+            PoseBaselines.Clear();
+        }
     }
 
     public static void ApplyPoseAlignDelta(Pawn pawn, Vector3 worldDelta)
     {
         if (pawn == null || !Init()) return;
-        if (!PumpNodesByPawnId.TryGetValue(pawn.thingIDNumber, out List<System.WeakReference<PawnRenderNode>> list)
-            || list.Count == 0)
-            return;
+        List<PawnRenderNode> nodes = null;
+        lock (SyncLock)
+        {
+            if (!PumpNodesByPawnId.TryGetValue(pawn.thingIDNumber, out List<System.WeakReference<PawnRenderNode>> list)
+                || list.Count == 0)
+                return;
+
+            nodes = new List<PawnRenderNode>(list.Count);
+            for (int i = list.Count - 1; i >= 0; i--)
+            {
+                if (!list[i].TryGetTarget(out PawnRenderNode node))
+                {
+                    list.RemoveAt(i);
+                    continue;
+                }
+                nodes.Add(node);
+            }
+        }
 
         Vector3 add = new Vector3(worldDelta.x, 0f, worldDelta.z);
-        for (int i = list.Count - 1; i >= 0; i--)
+        for (int i = 0; i < nodes.Count; i++)
         {
-            if (!list[i].TryGetTarget(out PawnRenderNode node))
-            {
-                list.RemoveAt(i);
-                continue;
-            }
-
+            PawnRenderNode node = nodes[i];
             DrawData dst = node.Props?.drawData;
             if (dst == null) continue;
-            if (!PoseBaselines.TryGetValue(node, out RotOffsets baseline))
+            RotOffsets baseline;
+            lock (SyncLock)
             {
-                baseline = CaptureBaseline(dst);
-                PoseBaselines.Add(node, baseline);
+                if (!PoseBaselines.TryGetValue(node, out baseline))
+                {
+                    baseline = CaptureBaseline(dst);
+                    PoseBaselines.Add(node, baseline);
+                }
             }
 
             ApplyBaselineWithDelta(dst, baseline, add);
@@ -323,17 +344,25 @@ public static class PortablePumpDrawSync
     {
         if (part == null || !Init())
             return;
-        if (!PartNodes.TryGetValue(part, out List<System.WeakReference<PawnRenderNode>> list) || list.Count == 0)
-            return;
-        for (int i = list.Count - 1; i >= 0; i--)
+        List<PawnRenderNode> nodes;
+        lock (SyncLock)
         {
-            if (!list[i].TryGetTarget(out PawnRenderNode node))
+            if (!PartNodes.TryGetValue(part, out List<System.WeakReference<PawnRenderNode>> list) || list.Count == 0)
+                return;
+            nodes = new List<PawnRenderNode>(list.Count);
+            for (int i = list.Count - 1; i >= 0; i--)
             {
-                list.RemoveAt(i);
-                continue;
+                if (!list[i].TryGetTarget(out PawnRenderNode node))
+                {
+                    list.RemoveAt(i);
+                    continue;
+                }
+                nodes.Add(node);
             }
-            SyncNode(node, part);
         }
+
+        for (int i = 0; i < nodes.Count; i++)
+            SyncNode(nodes[i], part);
     }
 
     private static void SyncNode(PawnRenderNode node, object part)
@@ -357,8 +386,12 @@ public static class PortablePumpDrawSync
         CopyRot(_fWest, dst, src, srcDefaultLayer, lift);
         dst.scale = src.scale;
         _fBodyTypeScales?.SetValue(dst, null);
-        PoseBaselines.Remove(node);
-        PoseBaselines.Add(node, CaptureBaseline(dst));
+        RotOffsets baseline = CaptureBaseline(dst);
+        lock (SyncLock)
+        {
+            PoseBaselines.Remove(node);
+            PoseBaselines.Add(node, baseline);
+        }
     }
 }
 

@@ -23,6 +23,7 @@ public class PawnRenderNodeProperties_LatexGloss : PawnRenderNodeProperties
 /// </summary>
 public class PawnRenderNode_LatexGloss : PawnRenderNode
 {
+    static readonly object GlossMaterialCacheLock = new();
     static readonly Dictionary<Texture2D, Material> GlossMaterialCache = new();
 
     public PawnRenderNode_LatexGloss(Pawn pawn, PawnRenderNodeProperties props, PawnRenderTree tree)
@@ -53,10 +54,18 @@ public class PawnRenderNode_LatexGloss : PawnRenderNode
     internal static Material GetOrCreateTransparentMat(Texture2D tex)
     {
         if (tex == null) return null;
-        if (!GlossMaterialCache.TryGetValue(tex, out Material mat) || mat == null)
+        Material mat;
+        lock (GlossMaterialCacheLock)
+        {
+            GlossMaterialCache.TryGetValue(tex, out mat);
+        }
+        if (mat == null)
         {
             mat = MaterialPool.MatFrom(tex, ShaderDatabase.Transparent, Color.white);
-            GlossMaterialCache[tex] = mat;
+            lock (GlossMaterialCacheLock)
+            {
+                GlossMaterialCache[tex] = mat;
+            }
         }
         return mat;
     }

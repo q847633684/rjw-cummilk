@@ -15,14 +15,21 @@ namespace MilkCum.RJW;
 public static class GagApparelGraphicPatch
 {
     static BodyPartGroupDef _teeth;
+    static readonly object GagTexCacheLock = new();
     static readonly Dictionary<string, bool> GagTexExistsCache = new();
 
     static bool HasGagTex(string path)
     {
-        if (GagTexExistsCache.TryGetValue(path, out bool exists))
-            return exists;
-        exists = ContentFinder<Texture2D>.Get($"{path}_south", reportFailure: false) != null;
-        GagTexExistsCache[path] = exists;
+        lock (GagTexCacheLock)
+        {
+            if (GagTexExistsCache.TryGetValue(path, out bool cached))
+                return cached;
+        }
+        bool exists = ContentFinder<Texture2D>.Get($"{path}_south", reportFailure: false) != null;
+        lock (GagTexCacheLock)
+        {
+            GagTexExistsCache[path] = exists;
+        }
         return exists;
     }
 

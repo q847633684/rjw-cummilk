@@ -18,6 +18,7 @@ public static class PawnRenderPoseVisualHelper
 
     static readonly FieldInfo OldParmsField = AccessTools.Field(typeof(PawnRenderTree), "oldParms");
 
+    static readonly object ParmsLock = new();
     static int _parmsFrame = -1;
     static readonly Dictionary<int, PawnDrawParms> ParmsByPawnId = new();
 
@@ -25,13 +26,16 @@ public static class PawnRenderPoseVisualHelper
     {
         if (pawn == null) return;
         int frame = Time.frameCount;
-        if (_parmsFrame != frame)
+        lock (ParmsLock)
         {
-            ParmsByPawnId.Clear();
-            _parmsFrame = frame;
-        }
+            if (_parmsFrame != frame)
+            {
+                ParmsByPawnId.Clear();
+                _parmsFrame = frame;
+            }
 
-        ParmsByPawnId[pawn.thingIDNumber] = parms;
+            ParmsByPawnId[pawn.thingIDNumber] = parms;
+        }
     }
 
     /// <summary>地图挂液 / 湿渍是否应跟姿势对齐（仅 Rimworld Animations 开且处于动画或 Onahole 上机）。</summary>
@@ -109,8 +113,11 @@ public static class PawnRenderPoseVisualHelper
         if (tree == null) return false;
 
         int frame = Time.frameCount;
-        if (_parmsFrame == frame && ParmsByPawnId.TryGetValue(pawn.thingIDNumber, out parms) && parms.pawn == pawn)
-            return true;
+        lock (ParmsLock)
+        {
+            if (_parmsFrame == frame && ParmsByPawnId.TryGetValue(pawn.thingIDNumber, out parms) && parms.pawn == pawn)
+                return true;
+        }
 
         if (tree.Resolved && OldParmsField?.GetValue(tree) is PawnDrawParms old && old.pawn == pawn)
         {

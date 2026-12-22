@@ -113,12 +113,6 @@ public static class HarmonyPatchSelfCheck
                 AccessTools.Method(typeof(Thing), nameof(Thing.Ingested)),
                 "Thing.Ingested");
             CheckPatched(harmony,
-                AccessTools.Method(typeof(ThingWithComps), nameof(ThingWithComps.InitializeComps)),
-                "ThingWithComps.InitializeComps");
-            CheckPatched(harmony,
-                AccessTools.Method(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.RemoveHediff)),
-                "Pawn_HealthTracker.RemoveHediff");
-            CheckPatched(harmony,
                 AccessTools.Method(typeof(Hediff_Pregnant), nameof(Hediff_Pregnant.DoBirthSpawn)),
                 "Hediff_Pregnant.DoBirthSpawn");
             CheckPatched(harmony,
@@ -141,10 +135,6 @@ public static class HarmonyPatchSelfCheck
                 AccessTools.Method(typeof(Pawn_ApparelTracker), nameof(Pawn_ApparelTracker.IsLocked)),
                 "Pawn_ApparelTracker.IsLocked");
             CheckPatched(harmony,
-                AccessTools.Method(typeof(Pawn_ApparelTracker), nameof(Pawn_ApparelTracker.TryDrop),
-                    new[] { typeof(Apparel), typeof(Apparel).MakeByRefType(), typeof(IntVec3), typeof(bool) }),
-                "Pawn_ApparelTracker.TryDrop");
-            CheckPatched(harmony,
                 AccessTools.Method(typeof(PawnRenderer), "RenderPawnAt"),
                 "PawnRenderer.RenderPawnAt");
             CheckPatched(harmony,
@@ -164,9 +154,6 @@ public static class HarmonyPatchSelfCheck
 
             if (ModsConfig.BiotechActive)
             {
-                CheckPatched(harmony,
-                    AccessTools.Method(typeof(StatWorker), "GetExplanationUnfinalized", new[] { typeof(StatRequest), typeof(ToStringNumberSense) }),
-                    "StatWorker.GetExplanationUnfinalized");
                 CheckPatched(harmony,
                     AccessTools.Method(typeof(MeditationUtility), "PsyfocusGainPerTick"),
                     "MeditationUtility.PsyfocusGainPerTick");

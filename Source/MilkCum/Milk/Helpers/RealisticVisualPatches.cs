@@ -14,14 +14,21 @@ namespace MilkCum.Milk.Helpers;
 /// <summary>写实画面：湿衣染色、泵瓶液位、垫/内裤吸饱色、喷乳 Fleck。</summary>
 public static class Patch_ApparelGraphic_RealisticVisuals
 {
+    static readonly object WetTexCacheLock = new();
     static readonly Dictionary<string, bool> WetTexExistsCache = new();
 
     static bool HasWetTex(string wetPath)
     {
-        if (WetTexExistsCache.TryGetValue(wetPath, out bool exists))
-            return exists;
-        exists = ContentFinder<Texture2D>.Get(wetPath + "_south", reportFailure: false) != null;
-        WetTexExistsCache[wetPath] = exists;
+        lock (WetTexCacheLock)
+        {
+            if (WetTexExistsCache.TryGetValue(wetPath, out bool cached))
+                return cached;
+        }
+        bool exists = ContentFinder<Texture2D>.Get(wetPath + "_south", reportFailure: false) != null;
+        lock (WetTexCacheLock)
+        {
+            WetTexExistsCache[wetPath] = exists;
+        }
         return exists;
     }
 

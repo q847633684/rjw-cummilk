@@ -13,7 +13,6 @@ public class PawnRenderNodeProperties_NanoHood : PawnRenderNodeProperties
     {
         nodeClass = typeof(PawnRenderNode_NanoHood);
         workerClass = typeof(PawnRenderNodeWorker_NanoHood);
-        parentTagDef = PawnRenderNodeTagDefOf.Head;
         baseLayer = 80f;
         rotDrawMode = RotDrawMode.Fresh;
     }
@@ -21,6 +20,7 @@ public class PawnRenderNodeProperties_NanoHood : PawnRenderNodeProperties
 
 public class PawnRenderNode_NanoHood : PawnRenderNode
 {
+    static readonly object BaseHoodCacheLock = new();
     static readonly Dictionary<string, Graphic> BaseHoodGraphicCache = new();
 
     public PawnRenderNode_NanoHood(Pawn pawn, PawnRenderNodeProperties props, PawnRenderTree tree)
@@ -38,11 +38,19 @@ public class PawnRenderNode_NanoHood : PawnRenderNode
         string path = NanoBodysuitUtility.HoodPath(comp);
         if (path.NullOrEmpty()) return null;
 
-        if (!BaseHoodGraphicCache.TryGetValue(path, out Graphic baseGraphic) || baseGraphic == null)
+        Graphic baseGraphic;
+        lock (BaseHoodCacheLock)
+        {
+            BaseHoodGraphicCache.TryGetValue(path, out baseGraphic);
+        }
+        if (baseGraphic == null)
         {
             baseGraphic = GraphicDatabase.Get<Graphic_Multi>(path, ShaderDatabase.Cutout, Vector2.one, Color.white);
             if (baseGraphic == null) return null;
-            BaseHoodGraphicCache[path] = baseGraphic;
+            lock (BaseHoodCacheLock)
+            {
+                BaseHoodGraphicCache[path] = baseGraphic;
+            }
         }
 
         return LatexApparelVisualCache.StylizeWornGraphic(baseGraphic, suit, isHood: true) ?? baseGraphic;

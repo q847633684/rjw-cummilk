@@ -29,7 +29,7 @@ public static partial class DubsBadHygieneCompat
     {
         Type giver = AccessTools.TypeByName(typeName);
         if (giver == null) return;
-        MethodInfo tryGive = AccessTools.Method(giver, "TryGiveJob");
+        MethodInfo tryGive = AccessTools.DeclaredMethod(giver, "TryGiveJob", new[] { typeof(Pawn) });
         if (tryGive == null) return;
         harmony.Patch(tryGive,
             prefix: new HarmonyMethod(typeof(DubsBadHygieneCompat), nameof(ToiletTryGiveJob_Prefix)));
