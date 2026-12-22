@@ -1,0 +1,212 @@
+diff --git a/Languages/ChineseSimplified/Keyed/lang.xml b/Languages/ChineseSimplified/Keyed/lang.xml
+index 308f8961..a464d653 100644
+--- a/Languages/ChineseSimplified/Keyed/lang.xml
++++ b/Languages/ChineseSimplified/Keyed/lang.xml
+@@ -1266,7 +1266,7 @@
+   <MilkCum.FluidAccessMasterUnlock>总锁：解锁</MilkCum.FluidAccessMasterUnlock>
+   <MilkCum.FluidAccessMasterNeural>总锁：脑内密钥</MilkCum.FluidAccessMasterNeural>
+   <MilkCum.FluidAccessMasterLocked>总锁：无钥匙</MilkCum.FluidAccessMasterLocked>
+-  <MilkCum.FluidAccessMasterNeuralTip>密钥已植入脑内，无法直接解锁（需走神经解绑手术）。</MilkCum.FluidAccessMasterNeuralTip>
++  <MilkCum.FluidAccessMasterNeuralTip>密钥仅植入脑内，无法直接解开实体总锁；请执行协作神经解绑（MilkCum_CoopNeuralUnbind）。</MilkCum.FluidAccessMasterNeuralTip>
+   <MilkCum.FluidAccessCathHiddenUrethraOpen>尿道已开口，导尿管控制已隐藏</MilkCum.FluidAccessCathHiddenUrethraOpen>
+   <MilkCum.FluidAccessSemiAssimResupply>需补给</MilkCum.FluidAccessSemiAssimResupply>
+   <MilkCum.FluidAccessFertilityFactor>受孕压制：{0}</MilkCum.FluidAccessFertilityFactor>
+@@ -1281,5 +1281,19 @@
+   <MilkCum.FluidAccessSrcOther>他源</MilkCum.FluidAccessSrcOther>
+   <MilkCum.FluidAccessFlowHigh>流向：高挂均分 → 膀胱/子宫/后庭（泵保留增益不抽液）</MilkCum.FluidAccessFlowHigh>
+   <MilkCum.FluidAccessFlowLow>流向：膀胱/子宫/后庭 + 泵输出 → 集液袋</MilkCum.FluidAccessFlowLow>
++  <MilkCum.FluidAccessOpSelf>操作：本人</MilkCum.FluidAccessOpSelf>
++  <MilkCum.FluidAccessOpActor>操作：{0}</MilkCum.FluidAccessOpActor>
++  <MilkCum.FluidAccessOpPhysKey>操作：{0}（实体钥）</MilkCum.FluidAccessOpPhysKey>
++  <MilkCum.FluidAccessOpBrainKey>操作：{0}（仅脑钥）</MilkCum.FluidAccessOpBrainKey>
++  <MilkCum.FluidAccessOpKeyholder>操作：{0}（持钥）</MilkCum.FluidAccessOpKeyholder>
++  <MilkCum.FluidAccessOpRemote>操作：{0}（远程产主）</MilkCum.FluidAccessOpRemote>
++  <MilkCum.FluidAccessOpSelfNoKey>操作：本人（无钥）</MilkCum.FluidAccessOpSelfNoKey>
++  <MilkCum.FluidAccessOpNoKey>操作：{0}（无权）</MilkCum.FluidAccessOpNoKey>
++  <MilkCum.FluidAccessMasterNoKeyTip>需要持有匹配的实体全息钥才能解除总锁。</MilkCum.FluidAccessMasterNoKeyTip>
++  <MilkCum.FluidAccessNeedMasterLockTip>请先启用活体衣总锁，才能切换头套锁。</MilkCum.FluidAccessNeedMasterLockTip>
++  <MilkCum.FluidAccessPumpModeOffTip>请先开启便携泵，再切换基础/强制档位。</MilkCum.FluidAccessPumpModeOffTip>
++  <MilkCum.FluidAccessPumpModeUnlockedTip>便携泵未上锁时不可切换强制档位。</MilkCum.FluidAccessPumpModeUnlockedTip>
++  <MilkCum.FluidAccessExtBedsideConflict>余量已占（产主）：{0}</MilkCum.FluidAccessExtBedsideConflict>
++  <MilkCum.RestrictDisabledNoAuthTip>不可修改：当前操作者无权或该项受部位锁/规则限制。</MilkCum.RestrictDisabledNoAuthTip>
+ </LanguageData>
+ 
+diff --git a/Languages/English/Keyed/lang.xml b/Languages/English/Keyed/lang.xml
+index 0d0fc323..96fd5947 100644
+--- a/Languages/English/Keyed/lang.xml
++++ b/Languages/English/Keyed/lang.xml
+@@ -1266,7 +1266,7 @@
+   <MilkCum.FluidAccessMasterUnlock>Master lock: Unlock</MilkCum.FluidAccessMasterUnlock>
+   <MilkCum.FluidAccessMasterNeural>Master lock: Neural key</MilkCum.FluidAccessMasterNeural>
+   <MilkCum.FluidAccessMasterLocked>Master lock: No key</MilkCum.FluidAccessMasterLocked>
+-  <MilkCum.FluidAccessMasterNeuralTip>Key is implanted in the brain; cannot unlock directly (requires neural unbind surgery).</MilkCum.FluidAccessMasterNeuralTip>
++  <MilkCum.FluidAccessMasterNeuralTip>Key is implanted in the brain only and cannot unlock the physical master lock directly; use co-op neural unbind (MilkCum_CoopNeuralUnbind).</MilkCum.FluidAccessMasterNeuralTip>
+   <MilkCum.FluidAccessCathHiddenUrethraOpen>Urethra open; catheter controls hidden</MilkCum.FluidAccessCathHiddenUrethraOpen>
+   <MilkCum.FluidAccessSemiAssimResupply>Needs resupply</MilkCum.FluidAccessSemiAssimResupply>
+   <MilkCum.FluidAccessFertilityFactor>Fertility factor: {0}</MilkCum.FluidAccessFertilityFactor>
+@@ -1281,5 +1281,19 @@
+   <MilkCum.FluidAccessSrcOther>other</MilkCum.FluidAccessSrcOther>
+   <MilkCum.FluidAccessFlowHigh>Flow: High-hang split → Bladder/Womb/Anus (pumps keep buffs, pause drain)</MilkCum.FluidAccessFlowHigh>
+   <MilkCum.FluidAccessFlowLow>Flow: Bladder/Womb/Anus + pump output → Sterile bag</MilkCum.FluidAccessFlowLow>
++  <MilkCum.FluidAccessOpSelf>Actor: Self</MilkCum.FluidAccessOpSelf>
++  <MilkCum.FluidAccessOpActor>Actor: {0}</MilkCum.FluidAccessOpActor>
++  <MilkCum.FluidAccessOpPhysKey>Actor: {0} (Physical key)</MilkCum.FluidAccessOpPhysKey>
++  <MilkCum.FluidAccessOpBrainKey>Actor: {0} (Brain key only)</MilkCum.FluidAccessOpBrainKey>
++  <MilkCum.FluidAccessOpKeyholder>Actor: {0} (Keyholder)</MilkCum.FluidAccessOpKeyholder>
++  <MilkCum.FluidAccessOpRemote>Actor: {0} (Remote producer)</MilkCum.FluidAccessOpRemote>
++  <MilkCum.FluidAccessOpSelfNoKey>Actor: Self (No key)</MilkCum.FluidAccessOpSelfNoKey>
++  <MilkCum.FluidAccessOpNoKey>Actor: {0} (No access)</MilkCum.FluidAccessOpNoKey>
++  <MilkCum.FluidAccessMasterNoKeyTip>Requires a matching physical Holokey to unlock the master lock.</MilkCum.FluidAccessMasterNoKeyTip>
++  <MilkCum.FluidAccessNeedMasterLockTip>Enable the living suit master lock before toggling the hood lock.</MilkCum.FluidAccessNeedMasterLockTip>
++  <MilkCum.FluidAccessPumpModeOffTip>Turn on the portable pump before switching basic/forced mode.</MilkCum.FluidAccessPumpModeOffTip>
++  <MilkCum.FluidAccessPumpModeUnlockedTip>Forced mode is only available while the portable pump is locked.</MilkCum.FluidAccessPumpModeUnlockedTip>
++  <MilkCum.FluidAccessExtBedsideConflict>Remainder occupied by: {0}</MilkCum.FluidAccessExtBedsideConflict>
++  <MilkCum.RestrictDisabledNoAuthTip>Disabled: actor lacks permission, part is locked, or restricted by rule.</MilkCum.RestrictDisabledNoAuthTip>
+ </LanguageData>
+ 
+diff --git a/Source/MilkCum/UI/FluidAccessSnapshot.cs b/Source/MilkCum/UI/FluidAccessSnapshot.cs
+index a1fb749d..90ff3cc0 100644
+--- a/Source/MilkCum/UI/FluidAccessSnapshot.cs
++++ b/Source/MilkCum/UI/FluidAccessSnapshot.cs
+@@ -961,6 +961,21 @@ public sealed class FluidAccessSnapshot
+                         : "MilkCum.FluidAccessExtPowerOff".Translate();
+                     string capStr = st != null ? $" ({st.StackCount}/{st.Props.maxStacks})" : "";
+                     sb.Append("\n").Append("MilkCum.FluidAccessExtBedside".Translate(bagOrStation.LabelCap)).Append(" · ").Append(pwrStr).Append(capStr);
++                    if (st != null)
++                    {
++                        var conflicts = new List<string>(3);
++                        InfusedFluidKind[] kinds = { InfusedFluidKind.Milk, InfusedFluidKind.Cum, InfusedFluidKind.Urine };
++                        for (int ki = 0; ki < kinds.Length; ki++)
++                        {
++                            InfusedFluidKind fk = kinds[ki];
++                            if (st.GetFluidRemainder(fk) <= 0.00001f) continue;
++                            Pawn rs = st.GetFluidRemainderSource(fk);
++                            if (rs != null && rs != pawn)
++                                conflicts.Add($"{FluidInfusionUtility.KindLabel(fk)}:{rs.LabelShort}");
++                        }
++                        if (conflicts.Count > 0)
++                            sb.Append("\n").Append("MilkCum.FluidAccessExtBedsideConflict".Translate(string.Join(" / ", conflicts)));
++                    }
+                 }
+                 break;
+             case PumpExternalConnection.SterileBag:
+diff --git a/Source/MilkCum/UI/Window_ProducerRestrictions.Cards.cs b/Source/MilkCum/UI/Window_ProducerRestrictions.Cards.cs
+index a011b505..d3dfed34 100644
+--- a/Source/MilkCum/UI/Window_ProducerRestrictions.Cards.cs
++++ b/Source/MilkCum/UI/Window_ProducerRestrictions.Cards.cs
+@@ -102,7 +102,7 @@ public partial class Window_ProducerRestrictions
+     }
+ 
+     // === 顶部角色胶囊 ===
+-    static void DrawTopRoleTags(Rect area, FluidAccessSnapshot s)
++    void DrawTopRoleTags(Rect area, FluidAccessSnapshot s)
+     {
+         if (s == null || area.width < 20f) return;
+         GameFont oldF = Text.Font;
+@@ -133,6 +133,52 @@ public partial class Window_ProducerRestrictions
+             Add("MilkCum.FluidAccessTagMutualShort".Translate(s.MutualPartnerLabel), DetailPurple);
+         if (!s.KeyholderLabel.NullOrEmpty())
+             Add("MilkCum.FluidAccessKeyholder".Translate(s.KeyholderLabel), DetailBlue);
++        // UI-INFO-1：当前操作者（actor）身份胶囊
++        if (actor != null && producer != null)
++        {
++            Apparel suit = s.Nano?.Suit;
++            bool hasLock = AccessGate.HasRelevantLock(producer);
++            string opTag;
++            Color opColor;
++            if (!hasLock)
++            {
++                opTag = actor == producer
++                    ? "MilkCum.FluidAccessOpSelf".Translate()
++                    : "MilkCum.FluidAccessOpActor".Translate(actor.LabelShort);
++                opColor = DetailGreen;
++            }
++            else if (suit != null && RjwBondageHelper.HasMatchingPhysicalHolokey(actor, suit))
++            {
++                opTag = "MilkCum.FluidAccessOpPhysKey".Translate(actor.LabelShort);
++                opColor = DetailGreen;
++            }
++            else if (suit != null && AccessGate.HoldsLockedGearKey(actor, suit))
++            {
++                opTag = "MilkCum.FluidAccessOpBrainKey".Translate(actor.LabelShort);
++                opColor = DetailOrange;
++            }
++            else if (AccessGate.IsKeyholderFor(actor, producer))
++            {
++                opTag = "MilkCum.FluidAccessOpKeyholder".Translate(actor.LabelShort);
++                opColor = DetailGreen;
++            }
++            else if (CatheterControlDispatch.IsRemote(actor, producer))
++            {
++                opTag = "MilkCum.FluidAccessOpRemote".Translate(actor.LabelShort);
++                opColor = DetailBlue;
++            }
++            else if (actor == producer)
++            {
++                opTag = "MilkCum.FluidAccessOpSelfNoKey".Translate();
++                opColor = DetailKeyColor;
++            }
++            else
++            {
++                opTag = "MilkCum.FluidAccessOpNoKey".Translate(actor.LabelShort);
++                opColor = DetailRed;
++            }
++            Add(opTag, opColor);
++        }
+         Text.Font = oldF;
+     }
+ 
+@@ -536,7 +582,7 @@ public partial class Window_ProducerRestrictions
+             if (masterOn && nano.Suit != null)
+             {
+                 Pawn op = actor;
+-                bool hasPhysKey = op != null && RjwBondageHelper.HasMatchingHolokey(op, nano.Suit);
++                bool hasPhysKey = op != null && RjwBondageHelper.HasMatchingPhysicalHolokey(op, nano.Suit);
+                 bool hasNeural = op != null && AccessGate.HoldsLockedGearKey(op, nano.Suit) && !hasPhysKey;
+                 string mLab = hasPhysKey
+                     ? "MilkCum.FluidAccessMasterUnlock".Translate()
+@@ -563,6 +609,8 @@ public partial class Window_ProducerRestrictions
+                     DrawDisabledMasterLockButton(mRect, mLab);
+                     if (hasNeural)
+                         TooltipHandler.TipRegion(mRect, "MilkCum.FluidAccessMasterNeuralTip".Translate());
++                    else
++                        TooltipHandler.TipRegion(mRect, "MilkCum.FluidAccessMasterNoKeyTip".Translate());
+                 }
+                 y3 += 26f;
+             }
+@@ -570,7 +618,10 @@ public partial class Window_ProducerRestrictions
+                 + (nano.HoodLocked ? "MilkCum.FluidAccessCtrlLocked".Translate() : "MilkCum.FluidAccessCtrlUnlocked".Translate());
+             Rect hoodLockRect = new(ix3, y3, iw3, 22f);
+             if (!masterOn)
++            {
+                 DrawDisabledMasterLockButton(hoodLockRect, hoodLockLab);
++                TooltipHandler.TipRegion(hoodLockRect, "MilkCum.FluidAccessNeedMasterLockTip".Translate());
++            }
+             else if (DrawStyledButton(hoodLockRect, hoodLockLab, nano.HoodLocked ? BtnLockOnBg : BtnBaseBg, nano.HoodLocked ? BtnLockOnBorder : BtnBaseBorder, nano.HoodLocked ? BtnLockOnText : BtnBaseText))
+             {
+                 bool next = !nano.HoodLocked;
+@@ -1092,6 +1143,10 @@ public partial class Window_ProducerRestrictions
+             DrawStyledButton(modeRect, modeLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
+             if (pumpOn && locked && !canOperate)
+                 TooltipHandler.TipRegion(modeRect, needKeyTip);
++            else if (!pumpOn)
++                TooltipHandler.TipRegion(modeRect, "MilkCum.FluidAccessPumpModeOffTip".Translate());
++            else if (!locked)
++                TooltipHandler.TipRegion(modeRect, "MilkCum.FluidAccessPumpModeUnlockedTip".Translate());
+         }
+         else if (DrawStyledButton(modeRect, modeLab, forced ? BtnPurpleOnBg : BtnOnBg, forced ? BtnPurpleOnBorder : BtnOnBorder, forced ? BtnPurpleOnText : Color.white))
+         {
+diff --git a/Source/MilkCum/UI/Window_ProducerRestrictions.Table.cs b/Source/MilkCum/UI/Window_ProducerRestrictions.Table.cs
+index 13c7e7f7..1df5d18f 100644
+--- a/Source/MilkCum/UI/Window_ProducerRestrictions.Table.cs
++++ b/Source/MilkCum/UI/Window_ProducerRestrictions.Table.cs
+@@ -321,8 +321,7 @@ public partial class Window_ProducerRestrictions
+         {
+             bool off = false;
+             Widgets.Checkbox(box.position, ref off, 24f, disabled: true);
+-            if (!tip.NullOrEmpty())
+-                TooltipHandler.TipRegion(box, tip);
++            TooltipHandler.TipRegion(box, tip.NullOrEmpty() ? "MilkCum.RestrictDisabledNoAuthTip".Translate() : tip);
+         }
+     }
+ 

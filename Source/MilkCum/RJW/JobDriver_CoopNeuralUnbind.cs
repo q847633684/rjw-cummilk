@@ -61,7 +61,7 @@ public class JobDriver_CoopNeuralUnbind : JobDriver
         waitHelper.initAction = () => waited = 0;
         waitHelper.tickAction = () =>
         {
-            if (KeyHolderA == null || KeyHolderA.Dead || KeyHolderA.Destroyed || KeyHolderA.Map != pawn.Map)
+            if (KeyHolderA == null || KeyHolderA.Dead || KeyHolderA.Destroyed || KeyHolderA.Downed || KeyHolderA.Map != pawn.Map)
             {
                 EndJobWith(JobCondition.Incompletable);
                 return;
@@ -85,7 +85,7 @@ public class JobDriver_CoopNeuralUnbind : JobDriver
         float opSpeed = opSpeedStat != null ? pawn.GetStatValue(opSpeedStat) : 1f;
         int workTicks = Mathf.RoundToInt(BaseWorkTicks / Mathf.Max(0.3f, opSpeed));
         Toil work = Toils_General.Wait(workTicks);
-        work.FailOn(() => KeyHolderA == null || KeyHolderA.Map != pawn.Map || KeyHolderA.Position.DistanceTo(WearerB.Position) > MaxCoopDistance + 1.5f);
+        work.FailOn(() => KeyHolderA == null || KeyHolderA.Dead || KeyHolderA.Destroyed || KeyHolderA.Downed || KeyHolderA.Map != pawn.Map || KeyHolderA.Position.DistanceTo(WearerB.Position) > MaxCoopDistance + 1.5f);
         work.WithProgressBarToilDelay(TargetIndex.A);
         work.WithEffect(EffecterDefOf.Surgery, TargetIndex.A);
         work.socialMode = RandomSocialMode.Off;

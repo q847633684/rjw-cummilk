@@ -321,8 +321,7 @@ public partial class Window_ProducerRestrictions
         {
             bool off = false;
             Widgets.Checkbox(box.position, ref off, 24f, disabled: true);
-            if (!tip.NullOrEmpty())
-                TooltipHandler.TipRegion(box, tip);
+            TooltipHandler.TipRegion(box, tip.NullOrEmpty() ? "MilkCum.RestrictDisabledNoAuthTip".Translate() : tip);
         }
     }
 

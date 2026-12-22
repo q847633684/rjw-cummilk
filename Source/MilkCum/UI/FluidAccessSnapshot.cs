@@ -888,20 +888,30 @@ public sealed class FluidAccessSnapshot
             sb.AppendLine("MilkCum.FluidAccessDevStatus".Translate(status));
         if (!mode.NullOrEmpty())
             sb.AppendLine("MilkCum.FluidAccessDevMode".Translate(mode));
-        // #32 显示泵的真实运行参数
+        // #32 显示泵的真实运行参数 + UI-INFO-7 暂停原因细分
         if (part == "breasts")
         {
             Apparel bp = Comp_PortableBreastPump.GetWornBreastPump(pawn);
             var bpc = bp?.TryGetComp<Comp_PortableBreastPump>();
             if (bpc != null && bpc.AutoPump)
+            {
                 sb.AppendLine("MilkCum.FluidAccessBreastPumpStats".Translate(bpc.EffectiveUnitsPerHour.ToString("F2"), bpc.EffectiveLetdownMult.ToString("F2")));
+                string pause = BuildPumpPauseSummary(pawn, bpc);
+                if (!pause.NullOrEmpty())
+                    sb.AppendLine("MilkCum.FluidAccessPumpPauseReason".Translate(pause));
+            }
         }
         else if (part == "genitals")
         {
             Apparel gp = Comp_PortableGenitalPumpBase.GetWornGenitalPump(pawn, lockedOnly: false);
             var gpc = gp != null ? Comp_PortableGenitalPumpBase.GetCompOn(gp, pawn) : null;
             if (gpc != null && gpc.AutoPump)
+            {
                 sb.AppendLine("MilkCum.FluidAccessGenitalPumpStats".Translate(gpc.EffectiveFluidPerHour.ToString("F1"), gpc.EffectiveOrgasmIntervalHours.ToString("F1")));
+                string pause = BuildPumpPauseSummary(pawn, null);
+                if (!pause.NullOrEmpty())
+                    sb.AppendLine("MilkCum.FluidAccessPumpPauseReason".Translate(pause));
+            }
         }
         sb.Append("MilkCum.FluidAccessDevContact".Translate(
             contactBlocked
@@ -961,6 +971,21 @@ public sealed class FluidAccessSnapshot
                         : "MilkCum.FluidAccessExtPowerOff".Translate();
                     string capStr = st != null ? $" ({st.StackCount}/{st.Props.maxStacks})" : "";
                     sb.Append("\n").Append("MilkCum.FluidAccessExtBedside".Translate(bagOrStation.LabelCap)).Append(" · ").Append(pwrStr).Append(capStr);
+                    if (st != null)
+                    {
+                        var conflicts = new List<string>(3);
+                        InfusedFluidKind[] kinds = { InfusedFluidKind.Milk, InfusedFluidKind.Cum, InfusedFluidKind.Urine };
+                        for (int ki = 0; ki < kinds.Length; ki++)
+                        {
+                            InfusedFluidKind fk = kinds[ki];
+                            if (st.GetFluidRemainder(fk) <= 0.00001f) continue;
+                            Pawn rs = st.GetFluidRemainderSource(fk);
+                            if (rs != null && rs != pawn)
+                                conflicts.Add($"{FluidInfusionUtility.KindLabel(fk)}:{rs.LabelShort}");
+                        }
+                        if (conflicts.Count > 0)
+                            sb.Append("\n").Append("MilkCum.FluidAccessExtBedsideConflict".Translate(string.Join(" / ", conflicts)));
+                    }
                 }
                 break;
             case PumpExternalConnection.SterileBag:
@@ -1002,7 +1027,63 @@ public sealed class FluidAccessSnapshot
                 }
                 break;
         }
+        string chamberSummary = BuildChamberRoomSummary(pawn);
+        if (!chamberSummary.NullOrEmpty())
+            sb.Append("\n").Append(chamberSummary);
         return sb.ToString();
+    }
+
+    /// <summary>UI-INFO-7：汇总便携泵当前常见的暂停/受限原因。</summary>
+    static string BuildPumpPauseSummary(Pawn pawn, Comp_PortableBreastPump breastPump)
+    {
+        if (pawn == null) return null;
+        var reasons = new List<string>(4);
+        if (pawn.needs?.food != null && pawn.needs.food.CurLevelPercentage <= 0.10f)
+            reasons.Add("MilkCum.FluidAccessPauseLowFood".Translate());
+        if (pawn.needs?.rest != null && pawn.needs.rest.CurLevelPercentage <= 0.10f)
+            reasons.Add("MilkCum.FluidAccessPauseFatigue".Translate());
+        if (breastPump != null)
+        {
+            var eq = pawn.CompMilkCumMilkable();
+            if (eq != null && eq.TotalPoolEquivalent() < breastPump.Props.minFullness)
+                reasons.Add("MilkCum.FluidAccessPauseLowPool".Translate());
+        }
+        PumpExternalConnection ext = PumpExternalConnectionUtility.Resolve(pawn, out Thing target, out _);
+        if (ext == PumpExternalConnection.BedsideStation && target != null)
+        {
+            var st = target.TryGetComp<Comp_BedsideStationStorage>();
+            if (st != null)
+            {
+                if (!st.IsPowered)
+                    reasons.Add("MilkCum.FluidAccessPauseStationUnpowered".Translate());
+                else if (st.StackCount >= st.Props.maxStacks)
+                    reasons.Add("MilkCum.FluidAccessPauseStationFull".Translate());
+            }
+        }
+        return reasons.Count > 0 ? string.Join(" / ", reasons) : null;
+    }
+
+    /// <summary>UI-INFO-8：三腔室剩余空间与密封状态单行摘要。</summary>
+    static string BuildChamberRoomSummary(Pawn pawn)
+    {
+        if (pawn == null) return null;
+        var items = new List<string>(3);
+        void Add(FluidInfusionChamber ch, InfusedFluidKind kind, string labelKey)
+        {
+            if (FluidInfusionUtility.TryGet(pawn, ch) == null) return;
+            float room = FluidInfusionUtility.GetChamberRoom(pawn, ch, kind);
+            bool sealedCh = FluidInfusionUtility.IsChamberSealed(pawn, ch);
+            string state = sealedCh
+                ? "MilkCum.FluidAccessChamberSealed".Translate()
+                : "MilkCum.FluidAccessChamberLeak".Translate();
+            items.Add($"{labelKey.Translate()} {room:F1}({state})");
+        }
+        Add(FluidInfusionChamber.Womb, InfusedFluidKind.Milk, "MilkCum.FluidAccessChamberWomb");
+        Add(FluidInfusionChamber.Bladder, InfusedFluidKind.Urine, "MilkCum.FluidAccessChamberBladder");
+        Add(FluidInfusionChamber.Anus, InfusedFluidKind.Cum, "MilkCum.FluidAccessChamberAnus");
+        return items.Count > 0
+            ? "MilkCum.FluidAccessChambersRow".Translate(string.Join(" · ", items))
+            : null;
     }
 
     /// <summary>仅当本人正在通电的电动挤奶泵（MilkCum_MilkingElectric）上被挤奶时，乳房卡设备栏追加临时状态。</summary>

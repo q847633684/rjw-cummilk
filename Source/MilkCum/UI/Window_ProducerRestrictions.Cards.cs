@@ -102,7 +102,7 @@ public partial class Window_ProducerRestrictions
     }
 
     // === 顶部角色胶囊 ===
-    static void DrawTopRoleTags(Rect area, FluidAccessSnapshot s)
+    void DrawTopRoleTags(Rect area, FluidAccessSnapshot s)
     {
         if (s == null || area.width < 20f) return;
         GameFont oldF = Text.Font;
@@ -133,6 +133,52 @@ public partial class Window_ProducerRestrictions
             Add("MilkCum.FluidAccessTagMutualShort".Translate(s.MutualPartnerLabel), DetailPurple);
         if (!s.KeyholderLabel.NullOrEmpty())
             Add("MilkCum.FluidAccessKeyholder".Translate(s.KeyholderLabel), DetailBlue);
+        // UI-INFO-1：当前操作者（actor）身份胶囊
+        if (actor != null && producer != null)
+        {
+            Apparel suit = s.Nano?.Suit;
+            bool hasLock = AccessGate.HasRelevantLock(producer);
+            string opTag;
+            Color opColor;
+            if (!hasLock)
+            {
+                opTag = actor == producer
+                    ? "MilkCum.FluidAccessOpSelf".Translate()
+                    : "MilkCum.FluidAccessOpActor".Translate(actor.LabelShort);
+                opColor = DetailGreen;
+            }
+            else if (suit != null && RjwBondageHelper.HasMatchingPhysicalHolokey(actor, suit))
+            {
+                opTag = "MilkCum.FluidAccessOpPhysKey".Translate(actor.LabelShort);
+                opColor = DetailGreen;
+            }
+            else if (suit != null && AccessGate.HoldsLockedGearKey(actor, suit))
+            {
+                opTag = "MilkCum.FluidAccessOpBrainKey".Translate(actor.LabelShort);
+                opColor = DetailOrange;
+            }
+            else if (AccessGate.IsKeyholderFor(actor, producer))
+            {
+                opTag = "MilkCum.FluidAccessOpKeyholder".Translate(actor.LabelShort);
+                opColor = DetailGreen;
+            }
+            else if (CatheterControlDispatch.IsRemote(actor, producer))
+            {
+                opTag = "MilkCum.FluidAccessOpRemote".Translate(actor.LabelShort);
+                opColor = DetailBlue;
+            }
+            else if (actor == producer)
+            {
+                opTag = "MilkCum.FluidAccessOpSelfNoKey".Translate();
+                opColor = DetailKeyColor;
+            }
+            else
+            {
+                opTag = "MilkCum.FluidAccessOpNoKey".Translate(actor.LabelShort);
+                opColor = DetailRed;
+            }
+            Add(opTag, opColor);
+        }
         Text.Font = oldF;
     }
 
@@ -536,7 +582,7 @@ public partial class Window_ProducerRestrictions
             if (masterOn && nano.Suit != null)
             {
                 Pawn op = actor;
-                bool hasPhysKey = op != null && RjwBondageHelper.HasMatchingHolokey(op, nano.Suit);
+                bool hasPhysKey = op != null && RjwBondageHelper.HasMatchingPhysicalHolokey(op, nano.Suit);
                 bool hasNeural = op != null && AccessGate.HoldsLockedGearKey(op, nano.Suit) && !hasPhysKey;
                 string mLab = hasPhysKey
                     ? "MilkCum.FluidAccessMasterUnlock".Translate()
@@ -563,6 +609,8 @@ public partial class Window_ProducerRestrictions
                     DrawDisabledMasterLockButton(mRect, mLab);
                     if (hasNeural)
                         TooltipHandler.TipRegion(mRect, "MilkCum.FluidAccessMasterNeuralTip".Translate());
+                    else
+                        TooltipHandler.TipRegion(mRect, "MilkCum.FluidAccessMasterNoKeyTip".Translate());
                 }
                 y3 += 26f;
             }
@@ -570,7 +618,10 @@ public partial class Window_ProducerRestrictions
                 + (nano.HoodLocked ? "MilkCum.FluidAccessCtrlLocked".Translate() : "MilkCum.FluidAccessCtrlUnlocked".Translate());
             Rect hoodLockRect = new(ix3, y3, iw3, 22f);
             if (!masterOn)
+            {
                 DrawDisabledMasterLockButton(hoodLockRect, hoodLockLab);
+                TooltipHandler.TipRegion(hoodLockRect, "MilkCum.FluidAccessNeedMasterLockTip".Translate());
+            }
             else if (DrawStyledButton(hoodLockRect, hoodLockLab, nano.HoodLocked ? BtnLockOnBg : BtnBaseBg, nano.HoodLocked ? BtnLockOnBorder : BtnBaseBorder, nano.HoodLocked ? BtnLockOnText : BtnBaseText))
             {
                 bool next = !nano.HoodLocked;
@@ -1092,6 +1143,10 @@ public partial class Window_ProducerRestrictions
             DrawStyledButton(modeRect, modeLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
             if (pumpOn && locked && !canOperate)
                 TooltipHandler.TipRegion(modeRect, needKeyTip);
+            else if (!pumpOn)
+                TooltipHandler.TipRegion(modeRect, "MilkCum.FluidAccessPumpModeOffTip".Translate());
+            else if (!locked)
+                TooltipHandler.TipRegion(modeRect, "MilkCum.FluidAccessPumpModeUnlockedTip".Translate());
         }
         else if (DrawStyledButton(modeRect, modeLab, forced ? BtnPurpleOnBg : BtnOnBg, forced ? BtnPurpleOnBorder : BtnOnBorder, forced ? BtnPurpleOnText : Color.white))
         {
@@ -1360,11 +1415,13 @@ public partial class Window_ProducerRestrictions
 
     static Color DetailValueColor(string key, string value)
     {
+        if (HasAny(key, "余量已占", "暂停原因", "Remainder occupied", "Pause reason") || HasAny(value, "渗漏", "未密封", "Leaking", "Unsealed"))
+            return DetailRed;
         if (HasAny(key, "对连对象", "Linked partner", "共鸣", "Resonance") || HasAny(value, "互联", "对连", "Interconnect", "Linked"))
             return DetailPurple;
-        if (HasAny(key, "档位", "当前作业", "奶流速", "Mode", "Current job", "Milk flow") || HasAny(value, "电动挤奶泵", "electric milking", "涨奶", "Engorged", "撑大"))
+        if (HasAny(key, "档位", "当前作业", "奶流速", "Mode", "Current job", "Milk flow", "三腔室", "Chambers") || HasAny(value, "电动挤奶泵", "electric milking", "涨奶", "Engorged", "撑大"))
             return DetailGold;
-        if (HasAny(value, "未锁住", "Unlocked", "可脱卸"))
+        if (HasAny(value, "未锁住", "Unlocked", "可脱卸", "已密封", "Sealed"))
             return DetailGreen;
         if (HasAny(value, "已锁住", "锁定", "未开启", "未激活", "已拦截", "未开口", "未接入", "已取下", "关闭", "封住", "封堵", "已暂停",
                 "Locked", "Closed", "Inactive", "Blocked", "Not connected", "Paused", "Plugged"))

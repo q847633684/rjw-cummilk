@@ -1266,7 +1266,7 @@
   <MilkCum.FluidAccessMasterUnlock>总锁：解锁</MilkCum.FluidAccessMasterUnlock>
   <MilkCum.FluidAccessMasterNeural>总锁：脑内密钥</MilkCum.FluidAccessMasterNeural>
   <MilkCum.FluidAccessMasterLocked>总锁：无钥匙</MilkCum.FluidAccessMasterLocked>
-  <MilkCum.FluidAccessMasterNeuralTip>密钥已植入脑内，无法直接解锁（需走神经解绑手术）。</MilkCum.FluidAccessMasterNeuralTip>
+  <MilkCum.FluidAccessMasterNeuralTip>密钥仅植入脑内，无法直接解开实体总锁；请执行协作神经解绑（MilkCum_CoopNeuralUnbind）。</MilkCum.FluidAccessMasterNeuralTip>
   <MilkCum.FluidAccessCathHiddenUrethraOpen>尿道已开口，导尿管控制已隐藏</MilkCum.FluidAccessCathHiddenUrethraOpen>
   <MilkCum.FluidAccessSemiAssimResupply>需补给</MilkCum.FluidAccessSemiAssimResupply>
   <MilkCum.FluidAccessFertilityFactor>受孕压制：{0}</MilkCum.FluidAccessFertilityFactor>
@@ -1281,5 +1281,31 @@
   <MilkCum.FluidAccessSrcOther>他源</MilkCum.FluidAccessSrcOther>
   <MilkCum.FluidAccessFlowHigh>流向：高挂均分 → 膀胱/子宫/后庭（泵保留增益不抽液）</MilkCum.FluidAccessFlowHigh>
   <MilkCum.FluidAccessFlowLow>流向：膀胱/子宫/后庭 + 泵输出 → 集液袋</MilkCum.FluidAccessFlowLow>
+  <MilkCum.FluidAccessOpSelf>操作：本人</MilkCum.FluidAccessOpSelf>
+  <MilkCum.FluidAccessOpActor>操作：{0}</MilkCum.FluidAccessOpActor>
+  <MilkCum.FluidAccessOpPhysKey>操作：{0}（实体钥）</MilkCum.FluidAccessOpPhysKey>
+  <MilkCum.FluidAccessOpBrainKey>操作：{0}（仅脑钥）</MilkCum.FluidAccessOpBrainKey>
+  <MilkCum.FluidAccessOpKeyholder>操作：{0}（持钥）</MilkCum.FluidAccessOpKeyholder>
+  <MilkCum.FluidAccessOpRemote>操作：{0}（远程产主）</MilkCum.FluidAccessOpRemote>
+  <MilkCum.FluidAccessOpSelfNoKey>操作：本人（无钥）</MilkCum.FluidAccessOpSelfNoKey>
+  <MilkCum.FluidAccessOpNoKey>操作：{0}（无权）</MilkCum.FluidAccessOpNoKey>
+  <MilkCum.FluidAccessMasterNoKeyTip>需要持有匹配的实体全息钥才能解除总锁。</MilkCum.FluidAccessMasterNoKeyTip>
+  <MilkCum.FluidAccessNeedMasterLockTip>请先启用活体衣总锁，才能切换头套锁。</MilkCum.FluidAccessNeedMasterLockTip>
+  <MilkCum.FluidAccessPumpModeOffTip>请先开启便携泵，再切换基础/强制档位。</MilkCum.FluidAccessPumpModeOffTip>
+  <MilkCum.FluidAccessPumpModeUnlockedTip>便携泵未上锁时不可切换强制档位。</MilkCum.FluidAccessPumpModeUnlockedTip>
+  <MilkCum.FluidAccessExtBedsideConflict>余量已占（产主）：{0}</MilkCum.FluidAccessExtBedsideConflict>
+  <MilkCum.RestrictDisabledNoAuthTip>不可修改：当前操作者无权或该项受部位锁/规则限制。</MilkCum.RestrictDisabledNoAuthTip>
+  <MilkCum.FluidAccessPumpPauseReason>暂停原因：{0}</MilkCum.FluidAccessPumpPauseReason>
+  <MilkCum.FluidAccessPauseLowFood>饱腹度过低</MilkCum.FluidAccessPauseLowFood>
+  <MilkCum.FluidAccessPauseFatigue>疲劳过低</MilkCum.FluidAccessPauseFatigue>
+  <MilkCum.FluidAccessPauseLowPool>池量低于泵下限</MilkCum.FluidAccessPauseLowPool>
+  <MilkCum.FluidAccessPauseStationUnpowered>床边站未通电</MilkCum.FluidAccessPauseStationUnpowered>
+  <MilkCum.FluidAccessPauseStationFull>床边站已满</MilkCum.FluidAccessPauseStationFull>
+  <MilkCum.FluidAccessChambersRow>三腔室余量：{0}</MilkCum.FluidAccessChambersRow>
+  <MilkCum.FluidAccessChamberWomb>子宫</MilkCum.FluidAccessChamberWomb>
+  <MilkCum.FluidAccessChamberBladder>膀胱</MilkCum.FluidAccessChamberBladder>
+  <MilkCum.FluidAccessChamberAnus>后庭</MilkCum.FluidAccessChamberAnus>
+  <MilkCum.FluidAccessChamberSealed>已密封</MilkCum.FluidAccessChamberSealed>
+  <MilkCum.FluidAccessChamberLeak>渗漏</MilkCum.FluidAccessChamberLeak>
 </LanguageData>
 

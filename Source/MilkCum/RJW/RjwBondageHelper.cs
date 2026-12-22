@@ -229,47 +229,48 @@ public static class RjwBondageHelper
     public static bool ApparelBlocksGenitals(Apparel a)
         => ApparelBlocksPenis(a) || ApparelBlocksVagina(a);
 
-    public static bool HasMatchingPhysicalHolokey(Pawn actor, Apparel lockedGear)
+    static bool TryGetRequiredKey(Apparel lockedGear, out string requiredKey, out bool unlocked)
     {
-        if (!Active || actor == null || lockedGear == null) return false;
+        requiredKey = null;
+        unlocked = false;
+        if (!Active || lockedGear == null) return false;
 
-        string requiredKey;
         Comp_LockableApparel lockComp = lockedGear.TryGetComp<Comp_LockableApparel>();
         if (lockComp != null)
         {
-            if (!lockComp.IsLocked) return true;
+            if (!lockComp.IsLocked)
+            {
+                unlocked = true;
+                return true;
+            }
             requiredKey = lockComp.LockKey;
         }
         else
         {
             var gearStamp = lockedGear.TryGetComp<CompHoloCryptoStamped>();
-            if (gearStamp == null) return !lockedGear.has_lock();
+            if (gearStamp == null)
+            {
+                unlocked = !lockedGear.has_lock();
+                return unlocked;
+            }
             requiredKey = gearStamp.key;
         }
 
-        if (string.IsNullOrEmpty(requiredKey)) return false;
-        return FindMatchingPhysicalHolokey(actor, requiredKey, lockedGear) != null;
+        return !string.IsNullOrEmpty(requiredKey);
+    }
+
+    public static bool HasMatchingPhysicalHolokey(Pawn actor, Apparel lockedGear)
+    {
+        if (actor == null || !TryGetRequiredKey(lockedGear, out string requiredKey, out bool unlocked))
+            return false;
+        return unlocked || FindMatchingPhysicalHolokey(actor, requiredKey, lockedGear) != null;
     }
 
     public static bool HasMatchingHolokey(Pawn actor, Apparel lockedGear)
     {
-        if (!Active || actor == null || lockedGear == null) return false;
-
-        string requiredKey;
-        Comp_LockableApparel lockComp = lockedGear.TryGetComp<Comp_LockableApparel>();
-        if (lockComp != null)
-        {
-            if (!lockComp.IsLocked) return true;
-            requiredKey = lockComp.LockKey;
-        }
-        else
-        {
-            var gearStamp = lockedGear.TryGetComp<CompHoloCryptoStamped>();
-            if (gearStamp == null) return !lockedGear.has_lock();
-            requiredKey = gearStamp.key;
-        }
-
-        if (string.IsNullOrEmpty(requiredKey)) return false;
+        if (actor == null || !TryGetRequiredKey(lockedGear, out string requiredKey, out bool unlocked))
+            return false;
+        if (unlocked) return true;
 
         if (NeuralKeyringUtility.HasKey(actor, requiredKey))
             return true;

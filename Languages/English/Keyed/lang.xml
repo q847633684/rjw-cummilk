@@ -1266,7 +1266,7 @@
   <MilkCum.FluidAccessMasterUnlock>Master lock: Unlock</MilkCum.FluidAccessMasterUnlock>
   <MilkCum.FluidAccessMasterNeural>Master lock: Neural key</MilkCum.FluidAccessMasterNeural>
   <MilkCum.FluidAccessMasterLocked>Master lock: No key</MilkCum.FluidAccessMasterLocked>
-  <MilkCum.FluidAccessMasterNeuralTip>Key is implanted in the brain; cannot unlock directly (requires neural unbind surgery).</MilkCum.FluidAccessMasterNeuralTip>
+  <MilkCum.FluidAccessMasterNeuralTip>Key is implanted in the brain only and cannot unlock the physical master lock directly; use co-op neural unbind (MilkCum_CoopNeuralUnbind).</MilkCum.FluidAccessMasterNeuralTip>
   <MilkCum.FluidAccessCathHiddenUrethraOpen>Urethra open; catheter controls hidden</MilkCum.FluidAccessCathHiddenUrethraOpen>
   <MilkCum.FluidAccessSemiAssimResupply>Needs resupply</MilkCum.FluidAccessSemiAssimResupply>
   <MilkCum.FluidAccessFertilityFactor>Fertility factor: {0}</MilkCum.FluidAccessFertilityFactor>
@@ -1281,5 +1281,31 @@
   <MilkCum.FluidAccessSrcOther>other</MilkCum.FluidAccessSrcOther>
   <MilkCum.FluidAccessFlowHigh>Flow: High-hang split → Bladder/Womb/Anus (pumps keep buffs, pause drain)</MilkCum.FluidAccessFlowHigh>
   <MilkCum.FluidAccessFlowLow>Flow: Bladder/Womb/Anus + pump output → Sterile bag</MilkCum.FluidAccessFlowLow>
+  <MilkCum.FluidAccessOpSelf>Actor: Self</MilkCum.FluidAccessOpSelf>
+  <MilkCum.FluidAccessOpActor>Actor: {0}</MilkCum.FluidAccessOpActor>
+  <MilkCum.FluidAccessOpPhysKey>Actor: {0} (Physical key)</MilkCum.FluidAccessOpPhysKey>
+  <MilkCum.FluidAccessOpBrainKey>Actor: {0} (Brain key only)</MilkCum.FluidAccessOpBrainKey>
+  <MilkCum.FluidAccessOpKeyholder>Actor: {0} (Keyholder)</MilkCum.FluidAccessOpKeyholder>
+  <MilkCum.FluidAccessOpRemote>Actor: {0} (Remote producer)</MilkCum.FluidAccessOpRemote>
+  <MilkCum.FluidAccessOpSelfNoKey>Actor: Self (No key)</MilkCum.FluidAccessOpSelfNoKey>
+  <MilkCum.FluidAccessOpNoKey>Actor: {0} (No access)</MilkCum.FluidAccessOpNoKey>
+  <MilkCum.FluidAccessMasterNoKeyTip>Requires a matching physical Holokey to unlock the master lock.</MilkCum.FluidAccessMasterNoKeyTip>
+  <MilkCum.FluidAccessNeedMasterLockTip>Enable the living suit master lock before toggling the hood lock.</MilkCum.FluidAccessNeedMasterLockTip>
+  <MilkCum.FluidAccessPumpModeOffTip>Turn on the portable pump before switching basic/forced mode.</MilkCum.FluidAccessPumpModeOffTip>
+  <MilkCum.FluidAccessPumpModeUnlockedTip>Forced mode is only available while the portable pump is locked.</MilkCum.FluidAccessPumpModeUnlockedTip>
+  <MilkCum.FluidAccessExtBedsideConflict>Remainder occupied by: {0}</MilkCum.FluidAccessExtBedsideConflict>
+  <MilkCum.RestrictDisabledNoAuthTip>Disabled: actor lacks permission, part is locked, or restricted by rule.</MilkCum.RestrictDisabledNoAuthTip>
+  <MilkCum.FluidAccessPumpPauseReason>Pause reason: {0}</MilkCum.FluidAccessPumpPauseReason>
+  <MilkCum.FluidAccessPauseLowFood>Low food</MilkCum.FluidAccessPauseLowFood>
+  <MilkCum.FluidAccessPauseFatigue>Low rest</MilkCum.FluidAccessPauseFatigue>
+  <MilkCum.FluidAccessPauseLowPool>Pool below pump minimum</MilkCum.FluidAccessPauseLowPool>
+  <MilkCum.FluidAccessPauseStationUnpowered>Station unpowered</MilkCum.FluidAccessPauseStationUnpowered>
+  <MilkCum.FluidAccessPauseStationFull>Station full</MilkCum.FluidAccessPauseStationFull>
+  <MilkCum.FluidAccessChambersRow>Chamber room: {0}</MilkCum.FluidAccessChambersRow>
+  <MilkCum.FluidAccessChamberWomb>Womb</MilkCum.FluidAccessChamberWomb>
+  <MilkCum.FluidAccessChamberBladder>Bladder</MilkCum.FluidAccessChamberBladder>
+  <MilkCum.FluidAccessChamberAnus>Anus</MilkCum.FluidAccessChamberAnus>
+  <MilkCum.FluidAccessChamberSealed>Sealed</MilkCum.FluidAccessChamberSealed>
+  <MilkCum.FluidAccessChamberLeak>Leaking</MilkCum.FluidAccessChamberLeak>
 </LanguageData>
 

@@ -113,8 +113,7 @@ public static class Patch_JobGiver_OptimizeApparel_LockableScore
     static bool IsAiAvoidedGear(Apparel ap)
     {
         if (ap.def is rjwex.anal_plug_def) return true;
-        string dn = ap.def?.defName;
-        return dn != null && dn.IndexOf("Catheter", System.StringComparison.OrdinalIgnoreCase) >= 0;
+        return ap.TryGetComp<MilkCum.Milk.Fluids.Comp_Catheter>() != null;
     }
 }
 

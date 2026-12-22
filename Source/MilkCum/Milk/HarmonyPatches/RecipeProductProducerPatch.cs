@@ -92,8 +92,8 @@ public static class RecipeProductProducerPatch
             }
             var comp = t.TryGetComp<CompShowProducer>();
             if (comp == null) continue;
-            if (comp.producer != null) { source = comp; break; }
-            if (comp.producerKind != null && source == null) source = comp;
+            if (comp.producer != null && (source == null || source.producer == null)) source = comp;
+            else if (comp.producerKind != null && source == null) source = comp;
             if (ingredientFlavor == MilkFlavorOrigin.None && comp.flavorOrigin != MilkFlavorOrigin.None)
                 ingredientFlavor = comp.flavorOrigin;
         }

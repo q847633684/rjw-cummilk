@@ -23,14 +23,12 @@ public class JobDriver_TakeFromBedsideStation : JobDriver
 
     public override bool TryMakePreToilReservations(bool errorOnFailed)
     {
-        // BUG-10：补上并发预约，避免多 Pawn 同时取同一站内物品。
+        // 仅预约目标物品（站本身允许多个小人同时取不同物品）。
         Thing station = Station;
         Thing stored = Stored;
-        if (station != null && !pawn.Reserve(station, job, 1, -1, null, errorOnFailed))
+        if (station == null || stored == null)
             return false;
-        if (stored != null && !pawn.Reserve(stored, job, 1, -1, null, errorOnFailed))
-            return false;
-        return true;
+        return pawn.Reserve(stored, job, 1, -1, null, errorOnFailed);
     }
 
     protected override IEnumerable<Toil> MakeNewToils()
@@ -62,6 +60,8 @@ public class JobDriver_TakeFromBedsideStation : JobDriver
         {
             float nutrition = stored.GetStatValue(StatDefOf.Nutrition);
             count = FoodUtility.WillIngestStackCountOf(pawn, stored.def, nutrition);
+            if (count <= 0)
+                return;
         }
         else
             count = job.count > 0 ? job.count : stored.stackCount;
