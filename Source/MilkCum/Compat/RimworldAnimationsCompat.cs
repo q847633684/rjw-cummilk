@@ -1,4 +1,5 @@
 using System;
+using System.Linq.Expressions;
 using System.Reflection;
 using HarmonyLib;
 using MilkCum.Milk.Helpers;
@@ -32,35 +33,81 @@ public static class RimworldAnimationsCompat
         if (_applied || harmony == null || !Installed) return;
         _applied = true;
 
-        _compType = GenTypes.GetTypeInAnyAssembly("Rimworld_Animations.CompExtendedAnimator");
-        _keyframesWorkerType = GenTypes.GetTypeInAnyAssembly("Rimworld_Animations.AnimationWorker_KeyframesExtended");
-        if (_compType == null || _keyframesWorkerType == null)
+        try
         {
-            Log.Warning("[MilkCum] Rimworld Animations present but core types not found; body-fluid thrust hook skipped.");
-            return;
-        }
+            _compType = GenTypes.GetTypeInAnyAssembly("Rimworld_Animations.CompExtendedAnimator");
+            _keyframesWorkerType = GenTypes.GetTypeInAnyAssembly("Rimworld_Animations.AnimationWorker_KeyframesExtended");
+            if (_compType == null || _keyframesWorkerType == null)
+            {
+                Log.Warning("[MilkCum] Rimworld Animations present but core types not found; body-fluid thrust hook skipped.");
+                return;
+            }
 
-        _checkSounds = AccessTools.Method(_compType, "CheckAndPlaySounds");
-        _isAnimatingGetter = AccessTools.Property(_compType, "IsAnimating")?.GetGetMethod();
-        _currentAnimation = AccessTools.Property(_compType, "CurrentAnimation");
-        _animationTicksField = AccessTools.Field(_compType, "animationTicks");
-        _soundAtTick = AccessTools.Method(_keyframesWorkerType, "soundAtTick");
-        _visibleAtTick = AccessTools.Method(_keyframesWorkerType, "visibleAtTick");
-        if (_checkSounds == null || _isAnimatingGetter == null || _currentAnimation == null
-            || _animationTicksField == null || _soundAtTick == null || _visibleAtTick == null)
+            _checkSounds = AccessTools.Method(_compType, "CheckAndPlaySounds");
+            _isAnimatingGetter = AccessTools.Property(_compType, "IsAnimating")?.GetGetMethod();
+            _currentAnimation = AccessTools.Property(_compType, "CurrentAnimation");
+            _animationTicksField = AccessTools.Field(_compType, "animationTicks");
+            _soundAtTick = AccessTools.Method(_keyframesWorkerType, "soundAtTick");
+            _visibleAtTick = AccessTools.Method(_keyframesWorkerType, "visibleAtTick");
+            if (_checkSounds == null || _isAnimatingGetter == null || _currentAnimation == null
+                || _animationTicksField == null || _soundAtTick == null || _visibleAtTick == null)
+            {
+                Log.Warning("[MilkCum] Rimworld Animations CompExtendedAnimator API mismatch; body-fluid thrust hook skipped.");
+                return;
+            }
+
+            _isAnimatingDelegate = CompileInstanceGetter<bool>(_isAnimatingGetter);
+            _visibleAtTickDelegate = CompileKeyframeCall<bool>(_visibleAtTick);
+            _soundAtTickDelegate = CompileKeyframeCall<SoundDef>(_soundAtTick);
+            if (_isAnimatingDelegate == null || _visibleAtTickDelegate == null || _soundAtTickDelegate == null)
+            {
+                Log.Warning("[MilkCum] Rimworld Animations method signature mismatch; body-fluid thrust hook skipped.");
+                return;
+            }
+
+            harmony.Patch(_checkSounds, postfix: new HarmonyMethod(typeof(RimworldAnimationsCompat), nameof(CheckAndPlaySounds_Postfix)));
+            Log.Message("[MilkCum] Rimworld Animations thrust body-fluid remind hook active.");
+        }
+        catch (Exception ex)
         {
-            Log.Warning("[MilkCum] Rimworld Animations CompExtendedAnimator API mismatch; body-fluid thrust hook skipped.");
-            return;
+            _isAnimatingDelegate = null;
+            _visibleAtTickDelegate = null;
+            _soundAtTickDelegate = null;
+            Log.Warning($"[MilkCum] Rimworld Animations compat skipped: {ex.Message}");
         }
+    }
 
-        _isAnimatingDelegate = AccessTools.MethodDelegate<Func<object, bool>>(_isAnimatingGetter);
-        _visibleAtTickDelegate =
-            AccessTools.MethodDelegate<Func<object, int, AnimationDef, PawnRenderNode, bool>>(_visibleAtTick);
-        _soundAtTickDelegate =
-            AccessTools.MethodDelegate<Func<object, int, AnimationDef, PawnRenderNode, SoundDef>>(_soundAtTick);
+    static Func<object, TRet> CompileInstanceGetter<TRet>(MethodInfo method)
+    {
+        if (method == null || method.IsStatic || method.DeclaringType == null) return null;
+        if (method.GetParameters().Length != 0 || !typeof(TRet).IsAssignableFrom(method.ReturnType)) return null;
+        var obj = Expression.Parameter(typeof(object), "o");
+        var cast = Expression.Convert(obj, method.DeclaringType);
+        var call = Expression.Call(cast, method);
+        Expression body = method.ReturnType == typeof(TRet) ? (Expression)call : Expression.Convert(call, typeof(TRet));
+        return Expression.Lambda<Func<object, TRet>>(body, obj).Compile();
+    }
 
-        harmony.Patch(_checkSounds, postfix: new HarmonyMethod(typeof(RimworldAnimationsCompat), nameof(CheckAndPlaySounds_Postfix)));
-        Log.Message("[MilkCum] Rimworld Animations thrust body-fluid remind hook active.");
+    static Func<object, int, AnimationDef, PawnRenderNode, TRet> CompileKeyframeCall<TRet>(MethodInfo method)
+    {
+        if (method == null || method.IsStatic || method.DeclaringType == null) return null;
+        var ps = method.GetParameters();
+        if (ps.Length != 3
+            || ps[0].ParameterType != typeof(int)
+            || !ps[1].ParameterType.IsAssignableFrom(typeof(AnimationDef))
+            || !ps[2].ParameterType.IsAssignableFrom(typeof(PawnRenderNode))
+            || !typeof(TRet).IsAssignableFrom(method.ReturnType))
+            return null;
+        var obj = Expression.Parameter(typeof(object), "o");
+        var p0 = Expression.Parameter(typeof(int), "tick");
+        var p1 = Expression.Parameter(typeof(AnimationDef), "anim");
+        var p2 = Expression.Parameter(typeof(PawnRenderNode), "node");
+        var cast = Expression.Convert(obj, method.DeclaringType);
+        Expression a1 = ps[1].ParameterType == typeof(AnimationDef) ? (Expression)p1 : Expression.Convert(p1, ps[1].ParameterType);
+        Expression a2 = ps[2].ParameterType == typeof(PawnRenderNode) ? (Expression)p2 : Expression.Convert(p2, ps[2].ParameterType);
+        var call = Expression.Call(cast, method, p0, a1, a2);
+        Expression body = method.ReturnType == typeof(TRet) ? (Expression)call : Expression.Convert(call, typeof(TRet));
+        return Expression.Lambda<Func<object, int, AnimationDef, PawnRenderNode, TRet>>(body, obj, p0, p1, p2).Compile();
     }
 
     public static bool IsPawnAnimating(Pawn pawn)

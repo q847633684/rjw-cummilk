@@ -31,10 +31,8 @@
 			<NegotiationAbility>0.5</NegotiationAbility>
 			<TradePriceImprovement>0.5</TradePriceImprovement>
 			<WorkSpeedGlobal>1.0</WorkSpeedGlobal>
+			<CarryingCapacity>75</CarryingCapacity>
 		</equippedStatOffsets>
-		<equippedStatFactors>
-			<CarryingCapacity>2.0</CarryingCapacity>
-		</equippedStatFactors>
 		<apparel>
 			<bodyPartGroups>
 				<li>Torso</li>
