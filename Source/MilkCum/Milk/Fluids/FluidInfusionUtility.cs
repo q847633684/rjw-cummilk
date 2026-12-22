@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Cumpilation.Common;
 using Cumpilation.Cumflation;
@@ -102,6 +103,48 @@ public static class FluidInfusionUtility
         return pawn.health.hediffSet.GetFirstHediffOfDef(def)?.TryGetComp<HediffComp_FluidInfusion>();
     }
 
+    /// <summary>只读查询指定腔室对给定液种的剩余可容纳量（精液入子宫/后庭读 Cumpilation，其余读 HediffComp_FluidInfusion）。</summary>
+    public static float GetChamberRoom(Pawn pawn, FluidInfusionChamber chamber, InfusedFluidKind kind)
+    {
+        if (pawn?.health?.hediffSet == null || kind == InfusedFluidKind.None) return 0f;
+        if (kind == InfusedFluidKind.Cum && chamber == FluidInfusionChamber.Womb)
+        {
+            try
+            {
+                if (!Genital_Helper.has_vagina(pawn) || !CumflationUtility.CanBeCumflated(pawn))
+                    return 0f;
+                HediffDef def = Cumpilation.DefOfs.Cumpilation_Cumflation;
+                Hediff cumf = def != null ? pawn.health.hediffSet.GetFirstHediffOfDef(def) : null;
+                return Mathf.Max(0f, 1.05f - (cumf?.Severity ?? 0f));
+            }
+            catch (Exception ex)
+            {
+                Log.WarningOnce($"[MilkCum] GetChamberRoom(Womb, Cum) failed: {ex.Message}", 0x5A1C03);
+                return 0f;
+            }
+        }
+        if (kind == InfusedFluidKind.Cum && chamber == FluidInfusionChamber.Anus)
+        {
+            try
+            {
+                if (!StuffingUtility.CanBeStuffed(pawn))
+                    return 0f;
+                HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail("Cumpilation_Cumstuffed");
+                Hediff hed = def != null ? pawn.health.hediffSet.GetFirstHediffOfDef(def) : null;
+                return Mathf.Max(0f, 1f - (hed?.Severity ?? 0f));
+            }
+            catch (Exception ex)
+            {
+                Log.WarningOnce($"[MilkCum] GetChamberRoom(Anus, Cum) failed: {ex.Message}", 0x5A1C04);
+                return 0f;
+            }
+        }
+        var comp = TryGet(pawn, chamber);
+        if (comp == null)
+            return (chamber == FluidInfusionChamber.Bladder || FindPart(pawn, chamber) != null) ? 1f : 0f;
+        return Mathf.Max(0f, 1f - comp.TotalAmount);
+    }
+
     public static float AddFluid(Pawn pawn, FluidInfusionChamber chamber, InfusedFluidKind kind, float amount, Pawn source)
     {
         if (pawn == null || kind == InfusedFluidKind.None || amount <= 0f) return 0f;
@@ -145,7 +188,7 @@ public static class FluidInfusionUtility
             MilkCum.Compat.RjwGenesCompat.NotifyExternalInflation(recipient);
             return add;
         }
-        catch { return 0f; }
+        catch (Exception ex) { Log.WarningOnce($"[MilkCum] RouteCumToWomb failed: {ex.Message}", 0x5A1C01); return 0f; }
     }
 
     static float RouteCumToAnus(Pawn recipient, float amount, Pawn source)
@@ -166,7 +209,7 @@ public static class FluidInfusionUtility
             MilkCum.Compat.RjwGenesCompat.NotifyExternalInflation(recipient);
             return add;
         }
-        catch { return 0f; }
+        catch (Exception ex) { Log.WarningOnce($"[MilkCum] RouteCumToAnus failed: {ex.Message}", 0x5A1C02); return 0f; }
     }
 
     public static void RefreshLatexInfusionBuffs(Pawn pawn, Pawn producer)

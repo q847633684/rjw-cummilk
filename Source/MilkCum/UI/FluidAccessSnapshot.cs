@@ -743,8 +743,18 @@ public sealed class FluidAccessSnapshot
         sb.AppendLine("MilkCum.FluidAccessLockFunc".Translate(func));
         sb.AppendLine("MilkCum.FluidAccessLockOpening".Translate(opening));
         sb.Append("MilkCum.FluidAccessLockLocked".Translate(locked));
-        // #23 显示当前全息锁锁名
-        string lockName = nano?.Suit != null ? Comp_LockableApparel.GetName(nano.Suit) : null;
+        // #23 优先显示该部位对应独立上锁装备的锁名，无独立装备时再回退到活体衣总锁名
+        Apparel partGear = part switch
+        {
+            "breasts" => Comp_PortableBreastPump.GetWornBreastPump(pawn),
+            "genitals" => StandaloneGenitalPumpOf(pawn),
+            "bladder" => CatheterUtility.GetWornCatheterComp(pawn)?.Apparel,
+            _ => null,
+        };
+        Apparel lockNameSrc = (partGear != null && Comp_LockableApparel.IsLockedApparel(partGear))
+            ? partGear
+            : (cover ?? nano?.Suit);
+        string lockName = lockNameSrc != null ? Comp_LockableApparel.GetName(lockNameSrc) : null;
         if (!lockName.NullOrEmpty())
             sb.Append("\n").Append("MilkCum.FluidAccessLockName".Translate(lockName));
         return sb.ToString();
@@ -976,7 +986,7 @@ public sealed class FluidAccessSnapshot
                     }
                     sb.Append("\n").Append("MilkCum.FluidAccessExtBag".Translate(bagOrStation.LabelCap, fill)).Append(detail);
                     // #2 高低挂三部位流向短状态
-                    if (CatheterUtility.TryGetActiveCatheter(pawn, out bool vOpen, out _, out _, out var curHang) && vOpen && curHang != BagHangPosition.None)
+                    if (CatheterUtility.IsFlowPathActive(pawn, out var curHang))
                     {
                         string flowKey = curHang == BagHangPosition.HighInfuse
                             ? "MilkCum.FluidAccessFlowHigh"

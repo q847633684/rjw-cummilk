@@ -56,6 +56,26 @@ public static class CatheterUtility
         return null;
     }
 
+    /// <summary>导尿管流路是否真正生效（已开阀、已挂袋、已设高低挂，且内置导尿管未被尿道开口隐藏）。</summary>
+    public static bool IsFlowPathActive(Pawn pawn, out BagHangPosition hangPos)
+    {
+        hangPos = BagHangPosition.None;
+        if (!TryGetActiveCatheter(pawn, out bool vOpen, out _, out Thing bag, out hangPos))
+            return false;
+        if (!vOpen || bag == null || hangPos == BagHangPosition.None)
+            return false;
+        if (GetWornCatheterComp(pawn) == null)
+        {
+            var nano = NanoBodysuitUtility.GetWornComp(pawn);
+            if (nano != null && nano.OpenUrethra)
+            {
+                hangPos = BagHangPosition.None;
+                return false;
+            }
+        }
+        return true;
+    }
+
     /// <summary>佩戴者本人是否可拨阀/换袋/改挂法。</summary>
     public static bool WearerCanOperate(Pawn pawn)
     {

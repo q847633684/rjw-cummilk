@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Fluids;
 using MilkCum.Milk.Helpers;
-using MilkCum.RJW;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -31,22 +31,8 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
         if (actor == null || !actor.IsColonistPlayerControlled) yield break;
         if (clickedThing is not Pawn target || target == actor || target.Dead || target.apparel?.WornApparel == null) yield break;
 
-        bool hasKey = LatexAssimilationSystem.CanProducerRemoteControl(actor, target);
-        if (!hasKey)
-        {
-            var worn = target.apparel.WornApparel;
-            for (int i = 0; i < worn.Count; i++)
-            {
-                Apparel ap = worn[i];
-                if (ap == null || !Comp_LockableApparel.IsLockedApparel(ap)) continue;
-                if (RjwBondageHelper.HasMatchingHolokey(actor, ap))
-                {
-                    hasKey = true;
-                    break;
-                }
-            }
-        }
-        if (!hasKey) yield break;
+        if (!CatheterControlDispatch.IsAuthorizedKeyholder(actor, target))
+            yield break;
 
         bool isRemote = LatexAssimilationSystem.CanProducerRemoteControl(actor, target);
         bool canReach = isRemote || actor.CanReach(target, PathEndMode.Touch, Danger.Some);

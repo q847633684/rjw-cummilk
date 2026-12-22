@@ -12,10 +12,10 @@ namespace MilkCum.Milk.Fluids;
 /// </summary>
 public static class CatheterControlDispatch
 {
-    public static bool IsAuthorizedKeyholder(Pawn actor, Pawn target)
+    public static bool IsAuthorizedKeyholder(Pawn actor, Pawn target, AccessGatePart part = AccessGatePart.None)
     {
         if (actor == null || target == null || actor == target) return false;
-        return LatexAssimilationSystem.CanProducerRemoteControl(actor, target) || HasAnyMatchingHolokey(actor, target);
+        return IsRemote(actor, target, part) || HasAnyMatchingHolokey(actor, target);
     }
 
     static bool HasAnyMatchingHolokey(Pawn actor, Pawn target)
@@ -64,7 +64,7 @@ public static class CatheterControlDispatch
             return false;
         }
 
-        if (locked && !IsAuthorizedKeyholder(actor, target))
+        if (locked && !IsAuthorizedKeyholder(actor, target, part))
         {
             Messages.Message("MilkCum.FluidAccessLockedNeedKeyholder".Translate(), target, MessageTypeDefOf.RejectInput, false);
             return false;

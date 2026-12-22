@@ -70,7 +70,7 @@ public static class CatheterFlowUtility
                     float stored = bag.Add(kind, took, src); // 保留液体原本的产主
                     if (stored < took - 0.0001f)
                     {
-                        FluidInfusionUtility.AddFluid(pawn, ch, kind, took - stored, src);
+                        chComp.AddFluid(kind, took - stored, src); // 失败回滚原腔室，避免旧档残留 Cum 被重路由
                         return;
                     }
                 }
@@ -116,47 +116,60 @@ public static class CatheterFlowUtility
         var nano = NanoBodysuitUtility.GetWornComp(pawn);
         bool nanoBuiltInPlug = nano != null && nano.AddedPlug;
 
-        var targets = new List<HediffComp_FluidInfusion>(3);
         var targetChambers = new List<FluidInfusionChamber>(3);
+        var targetRooms = new List<float>(3);
 
-        var bladder = FluidInfusionUtility.Ensure(pawn, FluidInfusionChamber.Bladder);
-        if (bladder != null && bladder.TotalAmount < 0.999f)
+        float MaxRoomForBag(FluidInfusionChamber ch)
         {
-            targets.Add(bladder);
+            float max = 0f;
+            var entries = bag.EntriesForProducerPurge;
+            for (int i = 0; i < entries.Count; i++)
+            {
+                var e = entries[i];
+                if (e == null || e.amount <= 0.0001f) continue;
+                float r = FluidInfusionUtility.GetChamberRoom(pawn, ch, e.kind);
+                if (r > max) max = r;
+            }
+            return max;
+        }
+
+        float bladderRoom = MaxRoomForBag(FluidInfusionChamber.Bladder);
+        if (bladderRoom > 0.0001f)
+        {
             targetChambers.Add(FluidInfusionChamber.Bladder);
+            targetRooms.Add(bladderRoom);
         }
 
         // 内置管路不受下体锁阻挡，仅避开外部阴道塞；且须有阴道（防止男性往不存在子宫灌注）
         if (!FluidInfusionUtility.HasVaginalPlug(pawn) && FluidInfusionUtility.FindPart(pawn, FluidInfusionChamber.Womb) != null)
         {
-            var womb = FluidInfusionUtility.Ensure(pawn, FluidInfusionChamber.Womb);
-            if (womb != null && womb.TotalAmount < 0.999f)
+            float wombRoom = MaxRoomForBag(FluidInfusionChamber.Womb);
+            if (wombRoom > 0.0001f)
             {
-                targets.Add(womb);
                 targetChambers.Add(FluidInfusionChamber.Womb);
+                targetRooms.Add(wombRoom);
             }
         }
 
         // 活体衣本体内置肛塞允许内部管路灌入；外部封堵仍跳过
         if (nanoBuiltInPlug || !FluidInfusionUtility.IsChamberSealed(pawn, FluidInfusionChamber.Anus))
         {
-            var anus = FluidInfusionUtility.Ensure(pawn, FluidInfusionChamber.Anus);
-            if (anus != null && anus.TotalAmount < 0.999f)
+            float anusRoom = MaxRoomForBag(FluidInfusionChamber.Anus);
+            if (anusRoom > 0.0001f)
             {
-                targets.Add(anus);
                 targetChambers.Add(FluidInfusionChamber.Anus);
+                targetRooms.Add(anusRoom);
             }
         }
 
-        if (targets.Count == 0) return;
+        if (targetChambers.Count == 0) return;
 
-        float perChamber = amount / targets.Count;
-        for (int t = 0; t < targets.Count; t++)
+        float perChamber = amount / targetChambers.Count;
+        for (int t = 0; t < targetChambers.Count; t++)
         {
             if (bag.IsEmpty) break;
-            var chamber = targets[t];
             var kindChamber = targetChambers[t];
-            float room = 1f - chamber.TotalAmount;
+            float room = targetRooms[t];
             float want = Mathf.Min(perChamber, room);
             if (want <= 0.0001f) continue;
 

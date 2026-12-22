@@ -216,21 +216,25 @@ public static class FluidPhysiologyUtility
 
         if (fully) return;
 
-        // 普通负面：尿液羞耻 / 胀满不适；半同化减弱（洁癖最多叠 2 次，不再叠 3 次）
+        // 普通负面：尿液羞耻与胀满不适独立结算，避免洁癖在膀胱满胀时被截胡（洁癖最多叠 2 次）
+        bool urineShameHandled = false;
         if (hasUrine && (comp.Chamber == FluidInfusionChamber.Womb || comp.Chamber == FluidInfusionChamber.Anus))
         {
             ThoughtDef shame = MilkCumDefOf.MilkCum_FluidUrineShame;
             TryGainMemory(pawn, shame);
             if (germaphobe)
                 TryGainMemory(pawn, shame);
-        }
-        else if (severity >= FluidInfusionUtility.FullMin && hasForeign && painMoodMult > 0.4f)
-        {
-            TryGainMemory(pawn, MilkCumDefOf.MilkCum_FluidFullnessDiscomfort);
+            urineShameHandled = true;
         }
         else if (germaphobe && hasUrine)
         {
             TryGainMemory(pawn, MilkCumDefOf.MilkCum_FluidUrineShame);
+            urineShameHandled = true;
+        }
+
+        if (!urineShameHandled && severity >= FluidInfusionUtility.FullMin && hasForeign && painMoodMult > 0.4f)
+        {
+            TryGainMemory(pawn, MilkCumDefOf.MilkCum_FluidFullnessDiscomfort);
         }
     }
 

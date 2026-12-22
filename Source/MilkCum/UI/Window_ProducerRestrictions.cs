@@ -59,7 +59,7 @@ public partial class Window_ProducerRestrictions : Window
     public Window_ProducerRestrictions(Pawn pawn, Pawn actor = null)
     {
         producer = pawn;
-        this.actor = actor;
+        this.actor = actor ?? (Find.Selector?.SingleSelectedThing as Pawn);
         comp = pawn?.CompMilkCumMilkable();
         closeOnClickedOutside = true;
         draggable = true;

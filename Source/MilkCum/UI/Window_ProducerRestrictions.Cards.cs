@@ -534,7 +534,7 @@ public partial class Window_ProducerRestrictions
             // #18 活体衣总锁按钮：持实体钥匙可解锁；无钥匙置灰；脑内密钥提示风险
             if (masterOn && nano.Suit != null)
             {
-                Pawn op = actor ?? (Find.Selector?.SingleSelectedThing as Pawn);
+                Pawn op = actor;
                 bool hasPhysKey = op != null && RjwBondageHelper.HasMatchingHolokey(op, nano.Suit);
                 bool hasNeural = op != null && AccessGate.HoldsLockedGearKey(op, nano.Suit) && !hasPhysKey;
                 string mLab = hasPhysKey
@@ -588,7 +588,7 @@ public partial class Window_ProducerRestrictions
             Rect bagRect = new(ix3, y3, iw3, 22f);
             if (DrawStyledButton(bagRect, bagLab, hung ? BtnPurpleOnBg : BtnBaseBg, hung ? BtnPurpleOnBorder : BtnBaseBorder, hung ? BtnPurpleOnText : BtnBaseText))
             {
-                CatheterControlDispatch.TryApplyPartControl(actor ?? (Find.Selector?.SingleSelectedThing as Pawn), producer, bagLocked, () =>
+                CatheterControlDispatch.TryApplyPartControl(actor, producer, bagLocked, () =>
                 {
                     if (hung)
                     {
@@ -614,7 +614,7 @@ public partial class Window_ProducerRestrictions
                 if (DrawStyledButton(hangRect, hangLab, isHigh ? BtnOnBg : BtnBaseBg, isHigh ? BtnOnBorder : BtnBaseBorder, isHigh ? Color.white : BtnBaseText))
                 {
                     BagHangPosition nextHang = isHigh ? BagHangPosition.LowDrain : BagHangPosition.HighInfuse;
-                    CatheterControlDispatch.TryApplyPartControl(actor ?? (Find.Selector?.SingleSelectedThing as Pawn), producer, bagLocked, () =>
+                    CatheterControlDispatch.TryApplyPartControl(actor, producer, bagLocked, () =>
                     {
                         CatheterUtility.TrySetHang(producer, nextHang, byKeyholder: true);
                         InvalidateSnapshot();
@@ -694,7 +694,7 @@ public partial class Window_ProducerRestrictions
                 DrawDisabledMasterLockButton(lockRect, lockLab);
             else if (DrawStyledButton(lockRect, lockLab, partLocked ? BtnLockOnBg : BtnBaseBg, partLocked ? BtnLockOnBorder : BtnBaseBorder, partLocked ? BtnLockOnText : BtnBaseText))
             {
-                CatheterControlDispatch.TryApplyPartControl(actor ?? (Find.Selector?.SingleSelectedThing as Pawn), producer, partLocked, () =>
+                CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
                 {
                     nano.SetBreastsLocked(!nano.BreastsLocked);
                     InvalidateSnapshot();
@@ -713,7 +713,7 @@ public partial class Window_ProducerRestrictions
             else if (DrawStyledButton(openRect, openLab, open ? BtnOnBg : BtnBaseBg, open ? BtnOnBorder : BtnBaseBorder, open ? Color.white : BtnBaseText))
             {
                 bool nextOpen = !open;
-                CatheterControlDispatch.TryApplyPartControl(actor ?? (Find.Selector?.SingleSelectedThing as Pawn), producer, partLocked, () =>
+                CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
                 {
                     nano.SetOpening(breasts: nextOpen, byKeyholder: true);
                     InvalidateSnapshot();
@@ -731,7 +731,7 @@ public partial class Window_ProducerRestrictions
             }
             else if (DrawStyledButton(pumpRect, pumpLab, pumpOn ? BtnOnBg : BtnBaseBg, pumpOn ? BtnOnBorder : BtnBaseBorder, pumpOn ? Color.white : BtnBaseText))
             {
-                CatheterControlDispatch.TryApplyPartControl(actor ?? (Find.Selector?.SingleSelectedThing as Pawn), producer, partLocked, () =>
+                CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
                 {
                     nano.SetBreastPumpMode(pumpOn ? NanoPumpMode.Off : NanoPumpMode.Basic, byKeyholder: true);
                     InvalidateSnapshot();
@@ -747,7 +747,7 @@ public partial class Window_ProducerRestrictions
                 DrawStyledButton(modeRect, modeLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
             else if (DrawStyledButton(modeRect, modeLab, forced ? BtnPurpleOnBg : BtnOnBg, forced ? BtnPurpleOnBorder : BtnOnBorder, forced ? BtnPurpleOnText : Color.white))
             {
-                CatheterControlDispatch.TryApplyPartControl(actor ?? (Find.Selector?.SingleSelectedThing as Pawn), producer, partLocked, () =>
+                CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
                 {
                     nano.SetBreastPumpMode(forced ? NanoPumpMode.Basic : NanoPumpMode.Forced, byKeyholder: true);
                     InvalidateSnapshot();
@@ -770,7 +770,7 @@ public partial class Window_ProducerRestrictions
                 DrawDisabledMasterLockButton(lockRect, lockLab);
             else if (DrawStyledButton(lockRect, lockLab, partLocked ? BtnLockOnBg : BtnBaseBg, partLocked ? BtnLockOnBorder : BtnBaseBorder, partLocked ? BtnLockOnText : BtnBaseText))
             {
-                CatheterControlDispatch.TryApplyPartControl(actor ?? (Find.Selector?.SingleSelectedThing as Pawn), producer, partLocked, () =>
+                CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
                 {
                     nano.SetGenitalsLocked(!nano.GenitalsLocked);
                     InvalidateSnapshot();
@@ -789,7 +789,7 @@ public partial class Window_ProducerRestrictions
             else if (DrawStyledButton(openRect, openLab, open ? BtnOnBg : BtnBaseBg, open ? BtnOnBorder : BtnBaseBorder, open ? Color.white : BtnBaseText))
             {
                 bool nextOpen = !open;
-                CatheterControlDispatch.TryApplyPartControl(actor ?? (Find.Selector?.SingleSelectedThing as Pawn), producer, partLocked, () =>
+                CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
                 {
                     nano.SetOpening(genitals: nextOpen, byKeyholder: true);
                     InvalidateSnapshot();
@@ -807,7 +807,7 @@ public partial class Window_ProducerRestrictions
             }
             else if (DrawStyledButton(pumpRect, pumpLab, pumpOn ? BtnOnBg : BtnBaseBg, pumpOn ? BtnOnBorder : BtnBaseBorder, pumpOn ? Color.white : BtnBaseText))
             {
-                CatheterControlDispatch.TryApplyPartControl(actor ?? (Find.Selector?.SingleSelectedThing as Pawn), producer, partLocked, () =>
+                CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
                 {
                     nano.SetGenitalPumpMode(pumpOn ? NanoPumpMode.Off : NanoPumpMode.Basic, byKeyholder: true);
                     InvalidateSnapshot();
@@ -823,7 +823,7 @@ public partial class Window_ProducerRestrictions
                 DrawStyledButton(modeRect, modeLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
             else if (DrawStyledButton(modeRect, modeLab, forced ? BtnPurpleOnBg : BtnOnBg, forced ? BtnPurpleOnBorder : BtnOnBorder, forced ? BtnPurpleOnText : Color.white))
             {
-                CatheterControlDispatch.TryApplyPartControl(actor ?? (Find.Selector?.SingleSelectedThing as Pawn), producer, partLocked, () =>
+                CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
                 {
                     nano.SetGenitalPumpMode(forced ? NanoPumpMode.Basic : NanoPumpMode.Forced, byKeyholder: true);
                     InvalidateSnapshot();
@@ -844,7 +844,7 @@ public partial class Window_ProducerRestrictions
                 DrawDisabledMasterLockButton(lockRect, lockLab);
             else if (DrawStyledButton(lockRect, lockLab, partLocked ? BtnLockOnBg : BtnBaseBg, partLocked ? BtnLockOnBorder : BtnBaseBorder, partLocked ? BtnLockOnText : BtnBaseText))
             {
-                CatheterControlDispatch.TryApplyPartControl(actor ?? (Find.Selector?.SingleSelectedThing as Pawn), producer, partLocked, () =>
+                CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
                 {
                     nano.SetAnusLocked(!nano.AnusLocked);
                     InvalidateSnapshot();
@@ -863,7 +863,7 @@ public partial class Window_ProducerRestrictions
             else if (DrawStyledButton(openRect, openLab, open ? BtnOnBg : BtnBaseBg, open ? BtnOnBorder : BtnBaseBorder, open ? Color.white : BtnBaseText))
             {
                 bool nextOpen = !open;
-                CatheterControlDispatch.TryApplyPartControl(actor ?? (Find.Selector?.SingleSelectedThing as Pawn), producer, partLocked, () =>
+                CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
                 {
                     nano.SetOpening(anus: nextOpen, byKeyholder: true);
                     InvalidateSnapshot();
@@ -878,7 +878,7 @@ public partial class Window_ProducerRestrictions
                 if (DrawStyledButton(new Rect(x, by, 86f, bh), plugLab, nano.PlugWorn ? BtnOnBg : BtnBaseBg, nano.PlugWorn ? BtnOnBorder : BtnBaseBorder, nano.PlugWorn ? Color.white : BtnBaseText))
                 {
                     bool nextWorn = !nano.PlugWorn;
-                    CatheterControlDispatch.TryApplyPartControl(actor ?? (Find.Selector?.SingleSelectedThing as Pawn), producer, partLocked, () =>
+                    CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
                     {
                         nano.SetPlugWorn(nextWorn, byKeyholder: true);
                         InvalidateSnapshot();
@@ -923,7 +923,7 @@ public partial class Window_ProducerRestrictions
                     DrawDisabledMasterLockButton(lockRect, lockLab);
                 else if (DrawStyledButton(lockRect, lockLab, partLocked ? BtnLockOnBg : BtnBaseBg, partLocked ? BtnLockOnBorder : BtnBaseBorder, partLocked ? BtnLockOnText : BtnBaseText))
                 {
-                    CatheterControlDispatch.TryApplyPartControl(actor ?? (Find.Selector?.SingleSelectedThing as Pawn), producer, partLocked, () =>
+                    CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
                     {
                         nano.SetUrethraLocked(!nano.UrethraLocked);
                         InvalidateSnapshot();
@@ -942,7 +942,7 @@ public partial class Window_ProducerRestrictions
                 else if (DrawStyledButton(openRect, openLab, urethraOpen ? BtnOnBg : BtnBaseBg, urethraOpen ? BtnOnBorder : BtnBaseBorder, urethraOpen ? Color.white : BtnBaseText))
                 {
                     bool nextOpen = !urethraOpen;
-                    CatheterControlDispatch.TryApplyPartControl(actor ?? (Find.Selector?.SingleSelectedThing as Pawn), producer, partLocked, () =>
+                    CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
                     {
                         nano.SetOpening(byKeyholder: true, urethra: nextOpen);
                         InvalidateSnapshot();
@@ -965,7 +965,7 @@ public partial class Window_ProducerRestrictions
                         valveOpen ? BtnOnBg : BtnBaseBg, valveOpen ? BtnOnBorder : BtnBaseBorder, valveOpen ? Color.white : BtnBaseText))
                 {
                     bool nextValve = !valveOpen;
-                    CatheterControlDispatch.TryApplyPartControl(actor ?? (Find.Selector?.SingleSelectedThing as Pawn), producer, cathLocked, () =>
+                    CatheterControlDispatch.TryApplyPartControl(actor, producer, cathLocked, () =>
                     {
                         CatheterUtility.TrySetValve(producer, nextValve, byKeyholder: true);
                         InvalidateSnapshot();
@@ -1022,7 +1022,7 @@ public partial class Window_ProducerRestrictions
         if (x + 86f > bar.xMax - 4f) return x;
         if (DrawStyledButton(new Rect(x, by, 86f, bh), bagLab, hung ? BtnPurpleOnBg : BtnBaseBg, hung ? BtnPurpleOnBorder : BtnBaseBorder, hung ? BtnPurpleOnText : BtnBaseText))
         {
-            CatheterControlDispatch.TryApplyPartControl(actor ?? (Find.Selector?.SingleSelectedThing as Pawn), producer, locked, () =>
+            CatheterControlDispatch.TryApplyPartControl(actor, producer, locked, () =>
             {
                 if (hung)
                 {
@@ -1051,7 +1051,7 @@ public partial class Window_ProducerRestrictions
             if (DrawStyledButton(new Rect(x, by, 80f, bh), hangLab, isHigh ? BtnOnBg : BtnBaseBg, isHigh ? BtnOnBorder : BtnBaseBorder, isHigh ? Color.white : BtnBaseText))
             {
                 BagHangPosition nextHang = isHigh ? BagHangPosition.LowDrain : BagHangPosition.HighInfuse;
-                CatheterControlDispatch.TryApplyPartControl(actor ?? (Find.Selector?.SingleSelectedThing as Pawn), producer, locked, () =>
+                CatheterControlDispatch.TryApplyPartControl(actor, producer, locked, () =>
                 {
                     CatheterUtility.TrySetHang(producer, nextHang, byKeyholder: true);
                     InvalidateSnapshot();
@@ -1070,7 +1070,7 @@ public partial class Window_ProducerRestrictions
         if (DrawStyledButton(new Rect(x, by, 68f, bh), pumpLab, pumpOn ? BtnOnBg : BtnBaseBg, pumpOn ? BtnOnBorder : BtnBaseBorder, pumpOn ? Color.white : BtnBaseText))
         {
             bool next = !pumpOn;
-            CatheterControlDispatch.TryApplyPartControl(actor ?? (Find.Selector?.SingleSelectedThing as Pawn), producer, locked, () =>
+            CatheterControlDispatch.TryApplyPartControl(actor, producer, locked, () =>
             {
                 setOn(next);
                 InvalidateSnapshot();
@@ -1085,7 +1085,7 @@ public partial class Window_ProducerRestrictions
         else if (DrawStyledButton(new Rect(x, by, 54f, bh), modeLab, forced ? BtnPurpleOnBg : BtnOnBg, forced ? BtnPurpleOnBorder : BtnOnBorder, forced ? BtnPurpleOnText : Color.white))
         {
             bool nextForced = !forced;
-            CatheterControlDispatch.TryApplyPartControl(actor ?? (Find.Selector?.SingleSelectedThing as Pawn), producer, locked, () =>
+            CatheterControlDispatch.TryApplyPartControl(actor, producer, locked, () =>
             {
                 if (nextForced) setOn(true);
                 setForced(nextForced);
@@ -1128,7 +1128,7 @@ public partial class Window_ProducerRestrictions
             fail = "MilkCum.SterileBagAlreadyAttached".Translate();
             return false;
         }
-        Thing bag = FindSterileBagForHang(producer);
+        Thing bag = FindSterileBagForHang(producer, actor);
         if (bag == null)
         {
             fail = "MilkCum.SterileBagNoneAvailable".Translate();
@@ -1137,7 +1137,7 @@ public partial class Window_ProducerRestrictions
         return CatheterUtility.TryAttachBag(producer, bag, byKeyholder: true, out fail);
     }
 
-    static Thing FindSterileBagForHang(Pawn pawn)
+    static Thing FindSterileBagForHang(Pawn pawn, Pawn actor = null)
     {
         if (pawn == null) return null;
         ThingDef bagDef = MilkCumDefOf.MilkCum_SterileBag;
@@ -1150,11 +1150,11 @@ public partial class Window_ProducerRestrictions
                 if (t != null && t.def == bagDef) return t;
             }
         }
-        if (Find.Selector?.SingleSelectedThing is Pawn sel && sel.inventory?.innerContainer != null)
+        if (actor != null && actor != pawn && actor.inventory?.innerContainer != null)
         {
-            for (int i = 0; i < sel.inventory.innerContainer.Count; i++)
+            for (int i = 0; i < actor.inventory.innerContainer.Count; i++)
             {
-                Thing t = sel.inventory.innerContainer[i];
+                Thing t = actor.inventory.innerContainer[i];
                 if (t != null && t.def == bagDef) return t;
             }
         }
@@ -1185,7 +1185,7 @@ public partial class Window_ProducerRestrictions
 
     void ApplyWearChange(bool controlLocked, Action change)
     {
-        CatheterControlDispatch.TryApplyPartControl(actor ?? (Find.Selector?.SingleSelectedThing as Pawn), producer, controlLocked, () =>
+        CatheterControlDispatch.TryApplyPartControl(actor, producer, controlLocked, () =>
         {
             change();
             InvalidateSnapshot();
