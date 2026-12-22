@@ -15,6 +15,7 @@
             <MarketValue>45</MarketValue>
         </statBases>
         <ingestible>
+            <foodType>Processed</foodType>
             <preferability>NeverForNutrition</preferability>
             <maxNumToIngestAtOnce>1</maxNumToIngestAtOnce>
             <chairSearchRadius>0</chairSearchRadius>
@@ -113,6 +114,7 @@
             <MarketValue>55</MarketValue>
         </statBases>
         <ingestible>
+            <foodType>Processed</foodType>
             <preferability>NeverForNutrition</preferability>
             <maxNumToIngestAtOnce>1</maxNumToIngestAtOnce>
             <chairSearchRadius>0</chairSearchRadius>

@@ -18,7 +18,7 @@
 		<tickerType>Normal</tickerType>
 		<altitudeLayer>Building</altitudeLayer>
 		<passability>Impassable</passability>
-		<fillPercent>0.75</fillPercent>
+		<fillPercent>1</fillPercent>
 		<blockWind>false</blockWind>
 		<castEdgeShadows>true</castEdgeShadows>
 		<pathCost>70</pathCost>

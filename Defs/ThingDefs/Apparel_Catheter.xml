@@ -7,7 +7,7 @@
     <techLevel>Industrial</techLevel>
     <graphicData>
       <texPath>Things/Item/Resource/Cloth</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <statBases>
       <Mass>0.05</Mass>

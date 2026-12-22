@@ -7,6 +7,8 @@
 		<thingClass>MilkCum.Milk.Apparel_NanoBodysuit</thingClass>
 		<tickerType>Rare</tickerType>
 		<techLevel>Spacer</techLevel>
+		<smeltable>false</smeltable>
+		<recipeMaker IsNull="True" />
 		<graphicData>
 			<texPath>Things/Item/Apparel/MilkCum_NanoBodysuit</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
