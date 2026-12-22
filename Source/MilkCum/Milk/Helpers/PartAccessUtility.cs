@@ -49,20 +49,17 @@ public static class PartAccessUtility
             }
             case BodyAccessPart.Breasts:
             {
-                bool locked = (nano != null && nano.BreastsLocked)
-                    || RjwBondageHelper.IsBreastChastityLocked(pawn);
-                Apparel pump = Comp_PortableBreastPump.GetWornBreastPump(pawn);
-                if (Comp_LockableApparel.IsLockedApparel(pump))
-                    locked = true;
-                bool open = nano != null ? (nano.OpenBreasts || !nano.BreastsLocked) : !locked;
+                bool externalLocked = RjwBondageHelper.IsBreastChastityLocked(pawn)
+                    || Comp_LockableApparel.IsLockedApparel(Comp_PortableBreastPump.GetWornBreastPump(pawn));
+                bool locked = (nano != null && nano.BreastsLocked) || externalLocked;
+                bool open = !externalLocked && (nano != null ? (nano.OpenBreasts || !nano.BreastsLocked) : !locked);
                 return new PartAccessState(locked, open, locked ? "MilkCum.FailBreastChastityLocked" : null);
             }
             case BodyAccessPart.Genitals:
             {
-                bool locked = nano != null && nano.GenitalsLocked;
-                if (RjwBondageHelper.IsOtherGenitalChastityBlocking(pawn))
-                    locked = true;
-                bool open = nano != null ? (nano.OpenGenitals || !nano.GenitalsLocked) : !locked;
+                bool externalLocked = RjwBondageHelper.IsOtherGenitalChastityBlocking(pawn);
+                bool locked = (nano != null && nano.GenitalsLocked) || externalLocked;
+                bool open = !externalLocked && (nano != null ? (nano.OpenGenitals || !nano.GenitalsLocked) : !locked);
                 return new PartAccessState(locked, open, locked ? "MilkCum.FailGenitalChastityLocked" : null);
             }
             case BodyAccessPart.Urethra:

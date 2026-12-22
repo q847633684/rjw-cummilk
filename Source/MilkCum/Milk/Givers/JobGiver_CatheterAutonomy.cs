@@ -69,8 +69,8 @@ public class JobGiver_CatheterAutonomy : ThinkNode_JobGiver
                             GenPlace.TryPlaceThing(full, pawn.Position, pawn.Map, ThingPlaceMode.Near);
                     }
                 }
-                CatheterUtility.TryAttachBag(pawn, empty, byKeyholder: false, out _);
-                CatheterLinkUtility.NotifyManualBagAttach(pawn);
+                if (CatheterUtility.TryAttachBag(pawn, empty, byKeyholder: false, out _))
+                    CatheterLinkUtility.NotifyManualBagAttach(pawn);
                 return null;
             }
         }
@@ -103,19 +103,6 @@ public class JobGiver_CatheterAutonomy : ThinkNode_JobGiver
                 if (c != null && c.IsEmpty) return t;
             }
         }
-        // 附近地面空袋
-        if (pawn.Map == null) return null;
-        foreach (IntVec3 c in GenRadial.RadialCellsAround(pawn.Position, 5f, true))
-        {
-            if (!c.InBounds(pawn.Map)) continue;
-            var things = c.GetThingList(pawn.Map);
-            for (int i = 0; i < things.Count; i++)
-            {
-                Comp_SterileBag bag = things[i]?.TryGetComp<Comp_SterileBag>();
-                if (bag != null && bag.IsEmpty && pawn.CanReserveAndReach(things[i], PathEndMode.Touch, Danger.None))
-                    return things[i];
-            }
-        }
-        return null;
+        return null; // 即时换袋仅限背包空袋，避免隔空瞬移地面袋子
     }
 }

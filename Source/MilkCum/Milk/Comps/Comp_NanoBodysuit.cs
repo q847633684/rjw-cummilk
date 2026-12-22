@@ -361,6 +361,11 @@ public class Comp_NanoBodysuit : ThingComp
         if (urethra.HasValue && openUrethra != urethra.Value)
         {
             openUrethra = urethra.Value;
+            if (openUrethra)
+            {
+                catheterValveOpen = false;
+                catheterHangPos = MilkCum.Milk.Fluids.BagHangPosition.None;
+            }
             changed = true;
         }
         if (ai && (aiOpenedBreasts || aiOpenedGenitals || aiOpenedAnus))
@@ -415,24 +420,28 @@ public class Comp_NanoBodysuit : ThingComp
 
     public void SetHoodLocked(bool locked)
     {
+        if (locked && !IsHololocked) return;
         if (hoodLocked == locked) return;
         hoodLocked = locked;
         MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(Suit?.Wearer);
     }
     public void SetBreastsLocked(bool locked)
     {
+        if (locked && !IsHololocked) return;
         if (breastsLocked == locked) return;
         breastsLocked = locked;
         MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(Suit?.Wearer);
     }
     public void SetGenitalsLocked(bool locked)
     {
+        if (locked && !IsHololocked) return;
         if (genitalsLocked == locked) return;
         genitalsLocked = locked;
         MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(Suit?.Wearer);
     }
     public void SetAnusLocked(bool locked)
     {
+        if (locked && !IsHololocked) return;
         if (anusLocked == locked) return;
         anusLocked = locked;
         MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(Suit?.Wearer);
@@ -440,6 +449,7 @@ public class Comp_NanoBodysuit : ThingComp
 
     public void SetUrethraLocked(bool locked)
     {
+        if (locked && !IsHololocked) return;
         if (urethraLocked == locked) return;
         urethraLocked = locked;
         MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(Suit?.Wearer);
@@ -466,9 +476,10 @@ public class Comp_NanoBodysuit : ThingComp
         if (bag == null || attachedSterileBag != null) return false;
         if (bag.TryGetComp<MilkCum.Milk.Fluids.Comp_SterileBag>() == null) return false;
         Pawn wearer = Suit?.Wearer;
-        if (bag.Spawned) bag.DeSpawn();
-        if (wearer?.inventory != null && bag.holdingOwner == null)
-            wearer.inventory.innerContainer.TryAdd(bag, true);
+        if (wearer != null)
+            MilkCum.Milk.Fluids.CatheterUtility.MoveBagToWearerInventory(wearer, bag);
+        else if (bag.Spawned)
+            bag.DeSpawn();
         attachedSterileBag = bag;
         bag.TryGetComp<MilkCum.Milk.Fluids.Comp_SterileBag>()?.ApplyDrawColor();
         MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(wearer);

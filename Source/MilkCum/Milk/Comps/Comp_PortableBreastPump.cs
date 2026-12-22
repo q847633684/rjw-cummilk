@@ -192,8 +192,8 @@ public class Comp_PortableBreastPump : ThingComp
             want = Mathf.Max(0f, EffectiveUnitsPerHour) * hours * health * decompress * bedVacuumMult * forcedMult;
 
         // 高挂无菌袋时泵不存液：保持泵运行与增益，但跳过抽液/出瓶/漏地，让乳汁留在乳房内
-        bool highHangBlocked = CatheterUtility.TryGetActiveCatheter(wearer, out bool vOpen, out _, out Thing attachedBag, out var hangPos)
-            && vOpen && attachedBag != null && hangPos == BagHangPosition.HighInfuse;
+        bool highHangBlocked = CatheterUtility.IsFlowPathActive(wearer, out var hangPos)
+            && hangPos == BagHangPosition.HighInfuse;
 
         drainedKeys.Clear();
         drainedAmounts.Clear();

@@ -63,11 +63,12 @@ public class Comp_Catheter : ThingComp
     {
         if (bag == null || attachedBag != null) return false;
         if (bag.TryGetComp<Comp_SterileBag>() == null) return false;
-        // 从地图/背包拿起后挂到引用上；尽量放进穿戴者背包
+        // 从地图/其他持有人背包移入穿戴者背包后再挂到引用上
         Pawn wearer = Wearer;
-        if (bag.Spawned) bag.DeSpawn();
-        if (wearer?.inventory != null && bag.holdingOwner == null)
-            wearer.inventory.innerContainer.TryAdd(bag, true);
+        if (wearer != null)
+            CatheterUtility.MoveBagToWearerInventory(wearer, bag);
+        else if (bag.Spawned)
+            bag.DeSpawn();
         attachedBag = bag;
         bag.TryGetComp<Comp_SterileBag>()?.ApplyDrawColor();
         Window_ProducerRestrictions.NotifyStateChanged(wearer);

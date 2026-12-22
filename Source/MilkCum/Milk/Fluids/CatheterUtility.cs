@@ -56,6 +56,27 @@ public static class CatheterUtility
         return null;
     }
 
+    /// <summary>无独立导尿管时，活体衣内置导尿管是否因尿道开口打开而被隐藏停用。</summary>
+    public static bool IsBuiltInHiddenByOpenUrethra(Pawn pawn)
+    {
+        if (pawn == null || GetWornCatheterComp(pawn) != null) return false;
+        var nano = NanoBodysuitUtility.GetWornComp(pawn);
+        return nano != null && nano.OpenUrethra;
+    }
+
+    /// <summary>把无菌袋安全移入穿戴者背包（先离地、再从其他持有人容器中移除，避免实物与引用分离）。</summary>
+    public static bool MoveBagToWearerInventory(Pawn wearer, Thing bag)
+    {
+        if (wearer?.inventory?.innerContainer == null || bag == null || bag.Destroyed) return false;
+        ThingOwner inv = wearer.inventory.innerContainer;
+        if (inv.Contains(bag)) return true;
+        if (bag.Spawned) bag.DeSpawn();
+        else if (bag.holdingOwner != null && bag.holdingOwner != inv)
+            bag.holdingOwner.Remove(bag);
+        if (bag.holdingOwner != null) return inv.Contains(bag);
+        return inv.TryAdd(bag, false);
+    }
+
     /// <summary>导尿管流路是否真正生效（已开阀、已挂袋、已设高低挂，且内置导尿管未被尿道开口隐藏）。</summary>
     public static bool IsFlowPathActive(Pawn pawn, out BagHangPosition hangPos)
     {
@@ -64,14 +85,10 @@ public static class CatheterUtility
             return false;
         if (!vOpen || bag == null || hangPos == BagHangPosition.None)
             return false;
-        if (GetWornCatheterComp(pawn) == null)
+        if (IsBuiltInHiddenByOpenUrethra(pawn))
         {
-            var nano = NanoBodysuitUtility.GetWornComp(pawn);
-            if (nano != null && nano.OpenUrethra)
-            {
-                hangPos = BagHangPosition.None;
-                return false;
-            }
+            hangPos = BagHangPosition.None;
+            return false;
         }
         return true;
     }
@@ -159,10 +176,8 @@ public static class CatheterUtility
             attached = nano.AttachSterileBag(bag);
         else
         {
-            // 仅便携泵：挂到身上 = 放入背包并由 PumpExternalConnection 识别为挂袋
-            if (bag.Spawned) bag.DeSpawn();
-            if (pawn.inventory != null && pawn.inventory.innerContainer.TryAdd(bag, false))
-                attached = true;
+            // 仅便携泵：挂到身上 = 移入穿戴者背包并由 PumpExternalConnection 识别为挂袋
+            attached = MoveBagToWearerInventory(pawn, bag);
         }
         if (attached)
         {

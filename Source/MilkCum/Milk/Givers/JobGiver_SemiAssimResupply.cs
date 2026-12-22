@@ -38,6 +38,19 @@ public class JobGiver_SemiAssimResupply : ThinkNode_JobGiver
         return null;
     }
 
+    static bool HasLivingLatex(Comp_SterileBag bag)
+    {
+        if (bag == null || bag.IsEmpty || bag.SourceProducer == null) return false;
+        var entries = bag.EntriesForProducerPurge;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var e = entries[i];
+            if (e != null && e.amount > 0.0001f && e.kind == InfusedFluidKind.LivingLatex)
+                return true;
+        }
+        return false;
+    }
+
     static Thing FindLatexBag(Pawn pawn)
     {
         // 背包
@@ -45,8 +58,7 @@ public class JobGiver_SemiAssimResupply : ThinkNode_JobGiver
         {
             foreach (Thing t in pawn.inventory.innerContainer)
             {
-                Comp_SterileBag c = t?.TryGetComp<Comp_SterileBag>();
-                if (c != null && !c.IsEmpty && c.SourceProducer != null)
+                if (HasLivingLatex(t?.TryGetComp<Comp_SterileBag>()))
                     return t;
             }
         }
@@ -61,8 +73,7 @@ public class JobGiver_SemiAssimResupply : ThinkNode_JobGiver
             for (int i = 0; i < list.Count; i++)
             {
                 Thing t = list[i];
-                Comp_SterileBag c = t?.TryGetComp<Comp_SterileBag>();
-                if (c == null || c.IsEmpty || c.SourceProducer == null) continue;
+                if (!HasLivingLatex(t?.TryGetComp<Comp_SterileBag>())) continue;
                 if (!pawn.CanReserveAndReach(t, PathEndMode.Touch, Danger.None)) continue;
                 float d = pawn.Position.DistanceTo(t.Position);
                 if (d < bestDist)

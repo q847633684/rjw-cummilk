@@ -26,11 +26,11 @@ public class JobDriver_KeyholderAdjustGear : JobDriver
         if (def == null || actor.jobs == null)
             return false;
 
-        PendingActions[actor.thingIDNumber] = onComplete;
         Job job = JobMaker.MakeJob(def, target);
+        PendingActions[job.loadID] = onComplete;
         if (!actor.jobs.TryTakeOrderedJob(job, JobTag.Misc))
         {
-            PendingActions.Remove(actor.thingIDNumber);
+            PendingActions.Remove(job.loadID);
             return false;
         }
         return true;
@@ -48,7 +48,7 @@ public class JobDriver_KeyholderAdjustGear : JobDriver
         this.FailOnDespawnedOrNull(TargetIndex.A);
         this.FailOn(() => TargetA.Pawn == null || TargetA.Pawn.Dead);
 
-        AddFinishAction(_ => PendingActions.Remove(pawn.thingIDNumber));
+        AddFinishAction(_ => { if (job != null) PendingActions.Remove(job.loadID); });
 
         if (TargetA.Pawn != pawn)
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
@@ -69,9 +69,9 @@ public class JobDriver_KeyholderAdjustGear : JobDriver
 
         yield return Toils_General.Do(() =>
         {
-            if (PendingActions.TryGetValue(pawn.thingIDNumber, out Action action))
+            if (job != null && PendingActions.TryGetValue(job.loadID, out Action action))
             {
-                PendingActions.Remove(pawn.thingIDNumber);
+                PendingActions.Remove(job.loadID);
                 action?.Invoke();
             }
         });

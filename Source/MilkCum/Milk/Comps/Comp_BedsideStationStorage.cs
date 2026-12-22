@@ -113,6 +113,7 @@ public class Comp_BedsideStationStorage : ThingComp, IThingHolder
         }
         fluidRemainder[(int)kind] = value;
         if (source != null) fluidRemainderSource[(int)kind] = source;
+        else fluidRemainderSource.Remove((int)kind);
     }
 
     /// <summary>清掉产主缺失/无效的液体零头。</summary>

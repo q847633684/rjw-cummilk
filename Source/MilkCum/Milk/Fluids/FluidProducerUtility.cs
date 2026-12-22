@@ -204,7 +204,7 @@ public static class FluidProducerUtility
     public static void CleanupAfterLoad()
     {
         List<Map> maps = Find.Maps;
-        if (maps == null) return;
+        if (maps != null)
         for (int m = 0; m < maps.Count; m++)
         {
             Map map = maps[m];
@@ -216,6 +216,17 @@ public static class FluidProducerUtility
             {
                 var st = all[i]?.TryGetComp<Comp_BedsideStationStorage>();
                 if (st != null) PurgeProducerlessRemainders(st);
+            }
+        }
+        var caravans = Find.WorldObjects?.Caravans;
+        if (caravans != null)
+        {
+            for (int c = 0; c < caravans.Count; c++)
+            {
+                var pawns = caravans[c]?.PawnsListForReading;
+                if (pawns == null) continue;
+                for (int i = 0; i < pawns.Count; i++)
+                    PurgeProducerlessChambers(pawns[i]);
             }
         }
     }

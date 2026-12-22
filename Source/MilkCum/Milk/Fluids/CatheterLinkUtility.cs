@@ -211,8 +211,9 @@ public static class CatheterLinkUtility
     static void ExchangeBladders(Pawn from, Pawn to, float amount)
     {
         if (amount <= 0f) return;
-        if (!CatheterUtility.TryGetActiveCatheter(from, out bool v1, out _, out _, out _) || !v1) return;
-        if (!CatheterUtility.TryGetActiveCatheter(to, out bool v2, out _, out Thing toBag, out _) || !v2) return;
+        if (CatheterUtility.IsBuiltInHiddenByOpenUrethra(from) || CatheterUtility.IsBuiltInHiddenByOpenUrethra(to)) return;
+        if (!CatheterUtility.TryGetActiveCatheter(from, out bool v1, out _, out _, out var h1) || !v1 || h1 == BagHangPosition.HighInfuse) return;
+        if (!CatheterUtility.TryGetActiveCatheter(to, out bool v2, out _, out Thing toBag, out var h2) || !v2 || h2 == BagHangPosition.HighInfuse) return;
 
         var src = FluidInfusionUtility.TryGet(from, FluidInfusionChamber.Bladder);
         if (src == null || src.TotalAmount <= 0f)
@@ -233,7 +234,7 @@ public static class CatheterLinkUtility
                 urine -= added;
             }
             if (urine > 0.0001f)
-                TryStoreOverflow(to, InfusedFluidKind.Urine, urine, from, toBag);
+                TryStoreOverflow(from, to, InfusedFluidKind.Urine, urine, from, toBag);
             return;
         }
 
@@ -243,6 +244,7 @@ public static class CatheterLinkUtility
 
         static float DrainPreferOwn(HediffComp_FluidInfusion src, Pawn from, Pawn to, float want, bool preferOwn, Thing toBag = null)
     {
+        FluidProducerUtility.PurgeProducerless(src);
         float moved = 0f;
         for (int guard = 0; guard < 8 && moved < want - 0.0001f; guard++)
         {
@@ -270,7 +272,7 @@ public static class CatheterLinkUtility
             float unsent = send - added + overflow;
             if (unsent > 0.0001f)
             {
-                float stored = TryStoreOverflow(to, pick.kind, unsent, pick.sourceProducer, toBag);
+                float stored = TryStoreOverflow(from, to, pick.kind, unsent, pick.sourceProducer, toBag);
                 unsent -= stored;
                 if (unsent > 0.0001f)
                     pick.amount += unsent; // 暂停送入：退回，不停泵、不漏地
@@ -297,14 +299,15 @@ public static class CatheterLinkUtility
         if (pawn == null || source == null) return false;
         if (!LatexDualResonanceHelper.TryGetMutualPartner(pawn, out Pawn mutual, out _, out _) || mutual != source)
             return false;
-        if (!CatheterUtility.TryGetActiveCatheter(pawn, out bool valveOpen, out _, out Thing bagThing, out var hang))
+        if (!CatheterUtility.IsFlowPathActive(pawn, out var hang) || hang != BagHangPosition.HighInfuse)
             return false;
-        if (!valveOpen || hang != BagHangPosition.HighInfuse) return false;
+        if (!CatheterUtility.TryGetActiveCatheter(pawn, out _, out _, out Thing bagThing, out _))
+            return false;
         Comp_SterileBag bag = bagThing?.TryGetComp<Comp_SterileBag>();
         return bag != null && !bag.IsEmpty && bag.SourceProducer == mutual;
     }
 
-    static float TryStoreOverflow(Pawn to, InfusedFluidKind kind, float amount, Pawn source, Thing toBag)
+    static float TryStoreOverflow(Pawn from, Pawn to, InfusedFluidKind kind, float amount, Pawn source, Thing toBag)
     {
         if (amount <= 0.0001f) return 0f;
         float stored = 0f;
@@ -312,7 +315,7 @@ public static class CatheterLinkUtility
         if (bag != null)
             stored += Mathf.Max(0f, bag.Add(kind, amount, source));
         if (stored < amount - 0.0001f)
-            stored += TryStoreOverflowExternal(null, to, kind, amount - stored, source, toBag);
+            stored += TryStoreOverflowExternal(from, to, kind, amount - stored, source, toBag);
         return stored;
     }
 
@@ -391,7 +394,7 @@ public static class CatheterLinkUtility
                 FluidInfusionUtility.RefreshLatexInfusionBuffs(pawn, e.sourceProducer);
             TryNudgeAssimilation(pawn, abs * 0.15f);
             TryQualityFluidBuff(pawn, e.kind, e.sourceProducer);
-            if (e.amount <= 0.01f) bladder.entries.RemoveAt(i);
+            if (e.amount <= 0.0001f) bladder.entries.RemoveAt(i);
         }
         bladder.SyncSeverityFromEntries();
     }
@@ -472,8 +475,8 @@ public static class CatheterLinkUtility
         if (pawn == null) return;
         if (!LatexDualResonanceHelper.TryGetMutualPartner(pawn, out Pawn partner, out _, out _)) return;
         if (!FluidInfusionUtility.IsFullyAssimilated(pawn) || !FluidInfusionUtility.IsFullyAssimilated(partner)) return;
-        if (!CatheterUtility.TryGetActiveCatheter(pawn, out bool v1, out _, out Thing bagA, out var hangA) || !v1) return;
-        if (hangA != BagHangPosition.HighInfuse) return;
+        if (!CatheterUtility.IsFlowPathActive(pawn, out var hangA) || hangA != BagHangPosition.HighInfuse) return;
+        if (!CatheterUtility.TryGetActiveCatheter(pawn, out _, out _, out Thing bagA, out _)) return;
         Comp_SterileBag bag = bagA?.TryGetComp<Comp_SterileBag>();
         if (bag == null || bag.IsEmpty) return;
         if (bag.SourceProducer != partner) return;
@@ -536,6 +539,7 @@ public static class CatheterLinkUtility
             Pawn o = FindPawnById(kv.Value);
             bool bad = p == null || o == null || p.Map != o.Map || !CanRoomLink(p, o)
                 || IsAutoLinkPaused(p) || IsAutoLinkPaused(o)
+                || CatheterUtility.IsBuiltInHiddenByOpenUrethra(p) || CatheterUtility.IsBuiltInHiddenByOpenUrethra(o)
                 || !CatheterUtility.TryGetActiveCatheter(p, out bool v1, out _, out _, out _) || !v1
                 || !CatheterUtility.TryGetActiveCatheter(o, out bool v2, out _, out _, out _) || !v2
                 || !LatexDualResonanceHelper.TryGetMutualPartner(p, out Pawn mp, out _, out _) || mp != o;

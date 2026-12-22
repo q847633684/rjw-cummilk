@@ -142,7 +142,8 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
         var nano = NanoBodysuitUtility.GetWornComp(target);
         if (chamber == FluidInfusionChamber.Anus)
         {
-            if (FluidInfusionUtility.IsChamberSealed(target, FluidInfusionChamber.Anus))
+            bool nanoBuiltInPlug = nano != null && nano.AddedPlug;
+            if (!nanoBuiltInPlug && FluidInfusionUtility.IsChamberSealed(target, FluidInfusionChamber.Anus))
                 return "MilkCum.SterileBagInfuseBlocked".Translate();
             return null;
         }
@@ -197,7 +198,7 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
             }
         }
         bool needWalk = nano != null && nano.GenitalsLocked && !nano.OpenGenitals && chamber == FluidInfusionChamber.Womb;
-        if (!needWalk) Do(); else CatheterControlDispatch.TryApply(actor, target, Do);
+        if (!needWalk) Do(); else CatheterControlDispatch.TryApply(actor, target, Do, part: AccessGatePart.Genitals);
     }
 
     /// <summary>挂袋/取袋的锁权限：未上锁时本人可自控；上锁时本人不可，他人须经 AccessGate 判定为该部位持钥人（含远程产主）。</summary>

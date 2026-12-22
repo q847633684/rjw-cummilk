@@ -249,6 +249,8 @@ public static class FluidInfusionUtility
 
         if (chamber == FluidInfusionChamber.Bladder)
         {
+            if (CatheterUtility.IsBuiltInHiddenByOpenUrethra(pawn))
+                return false; // 尿道已开口，不被隐藏的内置导尿管判定为封堵
             if (CatheterUtility.TryGetActiveCatheter(pawn, out bool valveOpen, out _, out _, out var hang))
             {
                 if (!valveOpen) return true;
@@ -391,7 +393,7 @@ public static class FluidInfusionUtility
     public static void TickLeakIfNeeded(Pawn pawn, HediffComp_FluidInfusion comp, int delta)
     {
         if (comp == null || comp.parent == null) return;
-        float severity = comp.parent.Severity;
+        float severity = comp.TotalAmount;
         bool sealedNow = IsChamberSealed(pawn, comp.Chamber);
         // 未封堵/阀开：从 80% 渗漏；封堵/阀关：仅 100% 失控渗漏
         if (sealedNow)

@@ -18,9 +18,8 @@ public static class CatheterFlowUtility
     public static void TickCatheter(Pawn pawn, int rareTicks)
     {
         if (pawn == null) return;
-        if (!CatheterUtility.TryGetActiveCatheter(pawn, out bool valveOpen, out _, out Thing bagThing, out var hang))
-            return;
-        if (!valveOpen || hang == BagHangPosition.None) return;
+        if (!CatheterUtility.IsFlowPathActive(pawn, out var hang)) return;
+        if (!CatheterUtility.TryGetActiveCatheter(pawn, out _, out _, out Thing bagThing, out _)) return;
 
         float scale = Mathf.Max(1f, rareTicks / 250f);
         if (hang == BagHangPosition.LowDrain)

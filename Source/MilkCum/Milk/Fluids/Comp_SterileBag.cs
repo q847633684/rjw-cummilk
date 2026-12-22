@@ -81,13 +81,43 @@ public class Comp_SterileBag : ThingComp
         }
     }
 
+    /// <summary>校验袋内全部非空分项是否都属于同一产主（空袋返回 true）。</summary>
+    public bool MatchesProducer(Pawn source)
+    {
+        if (source == null) return false;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var e = entries[i];
+            if (e == null || e.amount <= 0.0001f) continue;
+            if (e.sourceProducer != source) return false;
+        }
+        return true;
+    }
+
     public override void PostExposeData()
     {
         base.PostExposeData();
         Scribe_Collections.Look(ref entries, "MilkCum.BagEntries", LookMode.Deep);
         entries ??= new List<BagEntry>();
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
             FluidProducerUtility.PurgeProducerless(this); // 读档后清掉无产主分项，袋子保留
+            Pawn owner = SourceProducer;
+            if (owner != null)
+            {
+                bool trimmed = false;
+                for (int i = entries.Count - 1; i >= 0; i--)
+                {
+                    var e = entries[i];
+                    if (e != null && e.amount > 0.0001f && e.sourceProducer != owner)
+                    {
+                        entries.RemoveAt(i);
+                        trimmed = true;
+                    }
+                }
+                if (trimmed) ApplyDrawColor();
+            }
+        }
     }
 
     public static Color ColorFor(InfusedFluidKind kind) => kind switch
@@ -148,8 +178,7 @@ public class Comp_SterileBag : ThingComp
         if (kind == InfusedFluidKind.None || amount <= 0f) return 0f;
         if (!FluidProducerUtility.IsValidProducer(source)) return 0f; // 不补记产主，无产主液体不存
         FluidProducerUtility.PurgeProducerless(this);
-        Pawn owner = SourceProducer;
-        if (!IsEmpty && owner != null && owner != source)
+        if (!IsEmpty && !MatchesProducer(source))
             return 0f; // 同一无菌袋只认单一产主
         float room = Capacity - Amount;
         if (room <= 0.0001f) return 0f;

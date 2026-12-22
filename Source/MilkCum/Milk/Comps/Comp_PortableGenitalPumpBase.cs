@@ -252,8 +252,8 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         float want = Mathf.Max(0f, EffectiveFluidPerHour) * hours * health * bedVacuumMult;
 
         // 高挂无菌袋时泵不存液：保持刺激/高潮与增益，跳过抽液/出瓶/漏地，液体留在对应器官
-        bool highHangBlocked = CatheterUtility.TryGetActiveCatheter(wearer, out bool vOpen, out _, out Thing attachedBag, out var hangPos)
-            && vOpen && attachedBag != null && hangPos == BagHangPosition.HighInfuse;
+        bool highHangBlocked = CatheterUtility.IsFlowPathActive(wearer, out var hangPos)
+            && hangPos == BagHangPosition.HighInfuse;
 
         if (!highHangBlocked && want > 0f)
             OnPumpRareTick(wearer, hours, health, want);

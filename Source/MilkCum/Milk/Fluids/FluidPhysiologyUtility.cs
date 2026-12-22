@@ -92,7 +92,16 @@ public static class FluidPhysiologyUtility
         BodyPartRecord part = FluidInfusionUtility.FindPart(pawn, comp.Chamber);
         if (infect != null && part != null)
         {
-            Hediff existing = pawn.health.hediffSet.GetFirstHediffOfDef(infect);
+            Hediff existing = null;
+            var hediffs = pawn.health.hediffSet.hediffs;
+            for (int hi = 0; hi < hediffs.Count; hi++)
+            {
+                if (hediffs[hi].def == infect && hediffs[hi].Part == part)
+                {
+                    existing = hediffs[hi];
+                    break;
+                }
+            }
             if (existing == null)
             {
                 Hediff h = HediffMaker.MakeHediff(infect, pawn, part);

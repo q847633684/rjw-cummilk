@@ -165,6 +165,7 @@ public class Comp_LockableApparel : ThingComp
             nano.SetBreastsLocked(true);
             nano.SetGenitalsLocked(true);
             nano.SetAnusLocked(true);
+            nano.SetUrethraLocked(true);
         }
 
         Thing holokey = RjwBondageHelper.CreateStampedHolokey(lockName, lockKey, lockProducer);
@@ -185,6 +186,7 @@ public class Comp_LockableApparel : ThingComp
                     nano.SetBreastsLocked(false);
                     nano.SetGenitalsLocked(false);
                     nano.SetAnusLocked(false);
+                    nano.SetUrethraLocked(false);
                 }
                 return false;
             }
@@ -239,6 +241,7 @@ public class Comp_LockableApparel : ThingComp
                 nano.SetBreastsLocked(srcNano.BreastsLocked);
                 nano.SetGenitalsLocked(srcNano.GenitalsLocked);
                 nano.SetAnusLocked(srcNano.AnusLocked);
+                nano.SetUrethraLocked(srcNano.UrethraLocked);
             }
             else
             {
@@ -246,6 +249,7 @@ public class Comp_LockableApparel : ThingComp
                 nano.SetBreastsLocked(true);
                 nano.SetGenitalsLocked(true);
                 nano.SetAnusLocked(true);
+                nano.SetUrethraLocked(true);
             }
         }
     }
@@ -305,6 +309,7 @@ public class Comp_LockableApparel : ThingComp
             nano.SetBreastsLocked(false);
             nano.SetGenitalsLocked(false);
             nano.SetAnusLocked(false);
+            nano.SetUrethraLocked(false);
         }
     }
 

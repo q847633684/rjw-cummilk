@@ -144,8 +144,9 @@ public static class PortablePumpBedDrainHelper
 
         float per = FluidPerBottledItem;
         float rem = storage.GetFluidRemainder(kind);
-        // 零头只可能是同种、有产主的液体；零头自己的产主优先，不能用本次液体的产主覆盖
-        Pawn remSource = storage.GetFluidRemainder(kind) > 0.00001f ? storage.GetFluidRemainderSource(kind) : source;
+        Pawn remSource = rem > 0.00001f ? storage.GetFluidRemainderSource(kind) : source;
+        if (rem > 0.00001f && remSource != null && remSource != source)
+            return stored; // 不同产主零头不混算
         float pool = rem + left;
         int want = (int)Mathf.Floor(pool / per + 0.0001f);
         int made = 0;

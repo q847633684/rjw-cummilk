@@ -165,7 +165,7 @@ public static class AccessGate
         if (actor == null || target == null) return false;
         if (LatexAssimilationSystem.CanProducerRemoteControl(actor, target)) return true;
         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(target);
-        if (nano?.Suit != null)
+        if (nano?.Suit != null && IsGearLocked(nano.Suit))
             return HoldsLockedGearKey(actor, nano.Suit);
         if (target.apparel?.WornApparel == null) return false;
         for (int i = 0; i < target.apparel.WornApparel.Count; i++)
@@ -186,7 +186,7 @@ public static class AccessGate
         if (actor == null || target == null) return false;
         if (LatexAssimilationSystem.CanProducerRemoteControl(actor, target)) return true;
         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(target);
-        if (nano?.Suit != null)
+        if (nano?.Suit != null && IsGearLocked(nano.Suit))
             return HoldsLockedGearKey(actor, nano.Suit);
         if (target.apparel?.WornApparel == null) return false;
         var worn = target.apparel.WornApparel;

@@ -1,5 +1,6 @@
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
+using UnityEngine;
 using Verse;
 
 namespace MilkCum.Milk.Fluids;
@@ -36,11 +37,12 @@ public static class PumpExternalConnectionUtility
             return PumpExternalConnection.BedsideStation;
         }
 
-        // 导尿管挂袋：若已挂袋则锁定该袋（高挂时不往袋里硬塞；已满/产主不匹配也不串流到背包备用袋）
-        if (CatheterUtility.TryGetActiveCatheter(wearer, out _, out _, out Thing bag, out var hang)
+        // 导尿管挂袋：流路未被尿道开口隐藏且已挂袋时锁定该袋（高挂时不往袋里硬塞；已满/产主不匹配也不串流到背包备用袋）
+        if (!CatheterUtility.IsBuiltInHiddenByOpenUrethra(wearer)
+            && CatheterUtility.TryGetActiveCatheter(wearer, out _, out _, out Thing bag, out _)
             && bag?.TryGetComp<Comp_SterileBag>() != null)
         {
-            if (hang == BagHangPosition.HighInfuse)
+            if (CatheterUtility.IsFlowPathActive(wearer, out var activeHang) && activeHang == BagHangPosition.HighInfuse)
                 return PumpExternalConnection.None;
             bagOrStation = bag;
             return PumpExternalConnection.SterileBag;
@@ -104,6 +106,8 @@ public static class PumpExternalConnectionUtility
         {
             case PumpExternalConnection.Interconnect:
             {
+                if (CatheterUtility.IsBuiltInHiddenByOpenUrethra(wearer) || CatheterUtility.IsBuiltInHiddenByOpenUrethra(partner))
+                    return false;
                 float added = partner == null ? 0f
                     : FluidInfusionUtility.AddFluid(partner, FluidInfusionChamber.Bladder, kind, amount, source);
                 float left = amount - added;
@@ -121,7 +125,12 @@ public static class PumpExternalConnectionUtility
             case PumpExternalConnection.BedsideStation:
                 if (bottledFallback != null && PortablePumpBedDrainHelper.TryRouteFromBed(wearer, bottledFallback))
                     return true;
-                // 无瓶时尽量入站失败则继续
+                if (bottledFallback == null && target != null)
+                {
+                    float accepted = PortablePumpBedDrainHelper.TryAcceptFluid(target, kind, amount, source);
+                    unrouted = Mathf.Max(0f, amount - accepted);
+                    return true;
+                }
                 return false;
             case PumpExternalConnection.SterileBag:
             {
