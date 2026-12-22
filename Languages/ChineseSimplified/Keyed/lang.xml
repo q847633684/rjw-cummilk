@@ -1296,6 +1296,7 @@
   <MilkCum.FluidAccessExtBedsideConflict>余量已占（产主）：{0}</MilkCum.FluidAccessExtBedsideConflict>
   <MilkCum.RestrictDisabledNoAuthTip>不可修改：当前操作者无权或该项受部位锁/规则限制。</MilkCum.RestrictDisabledNoAuthTip>
   <MilkCum.FluidAccessPumpPauseReason>暂停原因：{0}</MilkCum.FluidAccessPumpPauseReason>
+  <MilkCum.FluidAccessPumpWarnReason>消耗提醒：{0}</MilkCum.FluidAccessPumpWarnReason>
   <MilkCum.FluidAccessPauseLowFood>饱腹度过低</MilkCum.FluidAccessPauseLowFood>
   <MilkCum.FluidAccessPauseFatigue>疲劳过低</MilkCum.FluidAccessPauseFatigue>
   <MilkCum.FluidAccessPauseLowPool>池量低于泵下限</MilkCum.FluidAccessPauseLowPool>

@@ -57,6 +57,7 @@ public partial class Window_ProducerRestrictions
     static readonly Color DetailPurple = new(0.886f, 0.722f, 0.961f);            // #e2b8f5
     static readonly Color DetailGold = new(1f, 0.894f, 0.541f);                  // #ffe48a
     static readonly Color DetailBlue = new(0.655f, 0.784f, 1f);                  // #a7c8ff
+    static readonly Color DetailRed = new(1f, 0.420f, 0.420f);                   // #ff6b6b
 
     static readonly Color BtnBaseBg = new(0.149f, 0.180f, 0.227f, 1f);           // #262e3a
     static readonly Color BtnBaseBorder = new(0.239f, 0.282f, 0.345f, 1f);       // #3d4858

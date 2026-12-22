@@ -1296,6 +1296,7 @@
   <MilkCum.FluidAccessExtBedsideConflict>Remainder occupied by: {0}</MilkCum.FluidAccessExtBedsideConflict>
   <MilkCum.RestrictDisabledNoAuthTip>Disabled: actor lacks permission, part is locked, or restricted by rule.</MilkCum.RestrictDisabledNoAuthTip>
   <MilkCum.FluidAccessPumpPauseReason>Pause reason: {0}</MilkCum.FluidAccessPumpPauseReason>
+  <MilkCum.FluidAccessPumpWarnReason>Drain warning: {0}</MilkCum.FluidAccessPumpWarnReason>
   <MilkCum.FluidAccessPauseLowFood>Low food</MilkCum.FluidAccessPauseLowFood>
   <MilkCum.FluidAccessPauseFatigue>Low rest</MilkCum.FluidAccessPauseFatigue>
   <MilkCum.FluidAccessPauseLowPool>Pool below pump minimum</MilkCum.FluidAccessPauseLowPool>
