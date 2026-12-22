@@ -258,9 +258,9 @@ public static class FluidInfusionUtility
             }
             else
             {
-                var nano = NanoBodysuitUtility.GetWornComp(pawn);
-                // 无导尿管时：仅尿道锁（或下体锁）封堵尿道渗漏路径
-                if (nano != null && ((nano.UrethraLocked && !nano.OpenUrethra) || (nano.GenitalsLocked && !nano.OpenGenitals)))
+                // 无导尿管时：统一权限层判定尿道或下体是否被物理封堵（含外部锁具）
+                if (PartAccessUtility.Get(pawn, BodyAccessPart.Urethra).PhysicallyBlocked
+                    || PartAccessUtility.Get(pawn, BodyAccessPart.Genitals).PhysicallyBlocked)
                     return true;
             }
         }

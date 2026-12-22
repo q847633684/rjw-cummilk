@@ -126,12 +126,12 @@ public class Building_LatexBed : Building_Bed
             if (nano == null || !nano.IsHololocked)
                 continue;
             Apparel suit = nano.parent as Apparel;
-            bool ok = !Comp_LockableApparel.IsLockedApparel(suit) || MilkCum.RJW.RjwBondageHelper.HasMatchingHolokey(sleeper, suit);
+            bool ok = !AccessGate.IsGearLocked(suit) || AccessGate.IsKeyholderFor(sleeper, sleeper);
             if (!ok && selected != null)
             {
                 for (int j = 0; j < selected.Count; j++)
                 {
-                    if (!Comp_LockableApparel.IsLockedApparel(suit) || MilkCum.RJW.RjwBondageHelper.HasMatchingHolokey(selected[j], suit))
+                    if (!AccessGate.IsGearLocked(suit) || AccessGate.IsKeyholderFor(selected[j], sleeper))
                     {
                         ok = true;
                         break;

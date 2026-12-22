@@ -20,8 +20,9 @@ public class JobGiver_SemiAssimResupply : ThinkNode_JobGiver
         // 上锁则禁止自主补给走动（导尿管或纳米衣下体/尿道锁）
         if (CatheterUtility.TryGetActiveCatheter(pawn, out _, out bool locked, out _, out _) && locked)
             return null;
-        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(pawn);
-        if (nano != null && (nano.GenitalsLocked || nano.UrethraLocked)) return null;
+        if (PartAccessUtility.Get(pawn, BodyAccessPart.Genitals).Locked
+            || PartAccessUtility.Get(pawn, BodyAccessPart.Urethra).Locked)
+            return null;
 
         Thing bag = FindLatexBag(pawn);
         if (bag == null) return null;

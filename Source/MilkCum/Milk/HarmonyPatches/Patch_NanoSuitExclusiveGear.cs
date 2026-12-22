@@ -102,7 +102,7 @@ public static class Patch_NanoSuitExclusiveGear_Wear
             if (!AccessGate.IsGearLocked(ap)) continue;
             bool allowed = actor != null
                 && (AccessGate.HoldsLockedGearKey(actor, ap)
-                    || LatexAssimilationSystem.CanProducerRemoteControl(actor, pawn));
+                    || CatheterControlDispatch.IsRemote(actor, pawn));
             // 穿戴者自己换装：未上锁才可自行脱；上锁须钥匙
             if (!allowed)
             {
@@ -113,8 +113,7 @@ public static class Patch_NanoSuitExclusiveGear_Wear
         if (helpless && actor != null && actor != pawn && HasAnyLockedGear(pawn))
         {
             // 倒地/昏迷/手术中的穿戴者：身上有锁时仍须持钥
-            bool key = AccessGate.IsKeyholderForPart(actor, pawn, AccessGatePart.None)
-                || LatexAssimilationSystem.CanProducerRemoteControl(actor, pawn);
+            bool key = AccessGate.IsKeyholderForPart(actor, pawn, AccessGatePart.None);
             if (!key)
             {
                 Reject(pawn, actor, "MilkCum.WearBlockedLockedOldGear".Translate(pawn.LabelShort));

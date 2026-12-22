@@ -78,7 +78,7 @@ public static class Patch_LatexVacuumBed_PreventLeave
             {
                 for (int i = 0; i < Find.Selector.SelectedPawns.Count; i++)
                 {
-                    if (!Comp_LockableApparel.IsLockedApparel(suit) || MilkCum.RJW.RjwBondageHelper.HasMatchingHolokey(Find.Selector.SelectedPawns[i], suit))
+                    if (!AccessGate.IsGearLocked(suit) || AccessGate.IsKeyholderFor(Find.Selector.SelectedPawns[i], pawn))
                         return true;
                 }
             }

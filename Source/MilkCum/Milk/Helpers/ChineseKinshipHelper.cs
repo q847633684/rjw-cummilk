@@ -251,8 +251,7 @@ public static class ChineseKinshipHelper
                 Apparel a = self.apparel.WornApparel[i];
                 if (a?.TryGetComp<Comp_LivingLatexSuit>() != null && a.TryGetComp<CompShowProducer>()?.producer == other)
                     isProducer = true;
-                var lockComp = a?.TryGetComp<Comp_LockableApparel>();
-                if (lockComp != null && lockComp.IsLocked && RjwBondageHelper.HasMatchingHolokey(other, a))
+                if (AccessGate.HoldsLockedGearKey(other, a))
                     isKeyholder = true;
             }
             if (isProducer) add(T("MilkCum.Kin.LatexProducer"));
@@ -263,8 +262,7 @@ public static class ChineseKinshipHelper
             for (int i = 0; i < other.apparel.WornApparel.Count; i++)
             {
                 Apparel a = other.apparel.WornApparel[i];
-                var lockComp = a?.TryGetComp<Comp_LockableApparel>();
-                if (lockComp != null && lockComp.IsLocked && RjwBondageHelper.HasMatchingHolokey(self, a))
+                if (AccessGate.HoldsLockedGearKey(self, a))
                 {
                     add(T("MilkCum.Kin.LatexCaptive"));
                     break;
