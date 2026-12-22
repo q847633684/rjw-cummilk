@@ -18,22 +18,13 @@ public enum GenitalAccessKind
 
 /// <summary>
 /// 精/阴侧权限门面：密封/钥 → 关吸精/吸阴泵；Prepare=关泵+临时开锁。
-/// TogglePump → <see cref="BondagePumpToggleAuth"/>。对称 <see cref="BreastAccess"/>。
+/// 独立上锁便携泵开关（TogglePump）仅认实体 Holokey（HoldsLockedGearKey）。对称 <see cref="BreastAccess"/>。
 /// </summary>
 public static class GenitalAccess
 {
     public static bool WearerHasAccessGate(Pawn wearer)
-    {
-        if (wearer == null) return false;
-        if (RjwBondageHelper.GetWornLockedGenitalPump(wearer) != null) return true;
-        if (wearer.apparel?.WornApparel == null) return false;
-        for (int i = 0; i < wearer.apparel.WornApparel.Count; i++)
-        {
-            Apparel a = wearer.apparel.WornApparel[i];
-            if (RjwBondageHelper.ApparelBlocksGenitals(a)) return true;
-        }
-        return false;
-    }
+        => wearer != null && (RjwBondageHelper.GetWornLockedGenitalPump(wearer) != null
+            || PartAccessUtility.Get(wearer, BodyAccessPart.Genitals).PhysicallyBlocked);
 
     /// <summary>封精钥门 + 开着的吸精/吸阴泵能否被关掉。</summary>
     public static bool CanReachGenitals(Pawn actor, Pawn wearer, out string failKey)

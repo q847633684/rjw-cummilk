@@ -533,8 +533,12 @@ public sealed class FluidAccessSnapshot
 
     static void FillBladder(Pawn pawn, Comp_NanoBodysuit nano, FluidAccessSnapshot s)
     {
-        bool hasCatheter = MilkCum.Milk.Fluids.CatheterUtility.TryGetActiveCatheter(
-            pawn, out bool valveOpen, out bool cathLocked, out Thing bag, out var hang);
+        bool valveOpen = false, cathLocked = false;
+        Thing bag = null;
+        MilkCum.Milk.Fluids.BagHangPosition hang = MilkCum.Milk.Fluids.BagHangPosition.None;
+        bool hasCatheter = !MilkCum.Milk.Fluids.CatheterUtility.IsBuiltInHiddenByOpenUrethra(pawn)
+            && MilkCum.Milk.Fluids.CatheterUtility.TryGetActiveCatheter(
+                pawn, out valveOpen, out cathLocked, out bag, out hang);
         var bladder = MilkCum.Milk.Fluids.FluidInfusionUtility.TryGet(pawn, MilkCum.Milk.Fluids.FluidInfusionChamber.Bladder);
         float sev = bladder?.parent?.Severity ?? 0f;
 
@@ -948,11 +952,13 @@ public sealed class FluidAccessSnapshot
             case PumpExternalConnection.BedsideStation:
                 if (bagOrStation != null)
                 {
-                    var pwr = bagOrStation.TryGetComp<CompPowerTrader>();
-                    string pwrStr = pwr != null && pwr.PowerOn
+                    var st = bagOrStation.TryGetComp<Comp_BedsideStationStorage>();
+                    bool isPowered = st != null
+                        ? st.IsPowered
+                        : (bagOrStation.TryGetComp<CompPowerTrader>()?.PowerOn ?? true);
+                    string pwrStr = isPowered
                         ? "MilkCum.FluidAccessExtPowerOn".Translate()
                         : "MilkCum.FluidAccessExtPowerOff".Translate();
-                    var st = bagOrStation.TryGetComp<Comp_BedsideStationStorage>();
                     string capStr = st != null ? $" ({st.StackCount}/{st.Props.maxStacks})" : "";
                     sb.Append("\n").Append("MilkCum.FluidAccessExtBedside".Translate(bagOrStation.LabelCap)).Append(" · ").Append(pwrStr).Append(capStr);
                 }

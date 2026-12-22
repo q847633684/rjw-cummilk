@@ -302,8 +302,9 @@ public partial class Window_ProducerRestrictions
         float colH;
         if (isWear)
         {
-            // #5 活体衣三栏动态算高，避免新增总锁/无菌袋按钮溢出
-            float extraBag = s.Nano != null ? (HasSterileBagHung(out _) ? 78f : 52f) : 0f;
+            // #5 活体衣三栏动态算高，避免新增总锁/无菌袋按钮溢出（含总锁按钮 26f）
+            float extraMaster = s.Nano != null && s.Nano.IsHololocked && s.Nano.Suit != null ? 26f : 0f;
+            float extraBag = s.Nano != null ? extraMaster + (HasSterileBagHung(out _) ? 78f : 52f) : 0f;
             colH = Mathf.Max(WearDetailExpandedH - headH - pad * 2f - 8f, 180f + extraBag);
         }
         else
@@ -574,8 +575,6 @@ public partial class Window_ProducerRestrictions
             {
                 bool next = !nano.HoodLocked;
                 ApplyWearChange(nano.HoodLocked, () => nano.SetHoodLocked(next));
-                InvalidateSnapshot();
-                NotifyStateChanged(producer);
             }
             y3 += 26f;
         }
@@ -595,8 +594,8 @@ public partial class Window_ProducerRestrictions
                         Thing bag = CatheterUtility.TryDetachBag(producer, byKeyholder: true);
                         if (bag == null && nano.AttachedSterileBag != null)
                             bag = nano.DetachSterileBag();
-                        if (bag != null && producer.Map != null)
-                            GenPlace.TryPlaceThing(bag, producer.Position, producer.Map, ThingPlaceMode.Near);
+                        if (bag != null)
+                            CatheterUtility.MoveBagToWearerInventory(producer, bag, dropNearIfFull: true);
                     }
                     else if (!TryHangSterileBagFromUi(out string fail))
                         Messages.Message(fail ?? "MilkCum.SterileBagNeedCatheter".Translate(), producer, MessageTypeDefOf.RejectInput, false);
@@ -605,7 +604,7 @@ public partial class Window_ProducerRestrictions
                 }, AccessGatePart.Urethra);
             }
             y3 += 26f;
-            if (hung)
+            if (hung && !CatheterUtility.IsBuiltInHiddenByOpenUrethra(producer))
             {
                 CatheterUtility.TryGetActiveCatheter(producer, out _, out _, out _, out var curHang);
                 bool isHigh = curHang == BagHangPosition.HighInfuse;
@@ -1033,8 +1032,8 @@ public partial class Window_ProducerRestrictions
                         if (n?.AttachedSterileBag != null)
                             bag = n.DetachSterileBag();
                     }
-                    if (bag != null && producer.Map != null)
-                        GenPlace.TryPlaceThing(bag, producer.Position, producer.Map, ThingPlaceMode.Near);
+                    if (bag != null)
+                        CatheterUtility.MoveBagToWearerInventory(producer, bag, dropNearIfFull: true);
                 }
                 else if (!TryHangSterileBagFromUi(out string fail))
                     Messages.Message(fail ?? "MilkCum.SterileBagNeedCatheter".Translate(), producer, MessageTypeDefOf.RejectInput, false);
@@ -1066,32 +1065,41 @@ public partial class Window_ProducerRestrictions
     float DrawStandalonePumpButtons(float x, float by, float bh, bool pumpOn, bool forced, bool locked,
         Action<bool> setOn, Action<bool> setForced, AccessGatePart part)
     {
+        // 独立上锁便携泵仅实体匹配 Holokey 可开关/切档，远程产主不可直接控制。
+        Apparel pumpApp = part == AccessGatePart.Breasts ? StandaloneBreastPump(producer) : StandaloneGenitalPump(producer);
+        bool canOperate = !locked || (actor != null && AccessGate.HoldsLockedGearKey(actor, pumpApp));
+        string needKeyTip = "MilkCum.PortablePumpNeedKeyOperator".Translate();
+
         string pumpLab = pumpOn ? "MilkCum.FluidAccessBreastPumpToOff".Translate() : "MilkCum.FluidAccessBreastPumpToOn".Translate();
-        if (DrawStyledButton(new Rect(x, by, 68f, bh), pumpLab, pumpOn ? BtnOnBg : BtnBaseBg, pumpOn ? BtnOnBorder : BtnBaseBorder, pumpOn ? Color.white : BtnBaseText))
+        Rect pumpRect = new(x, by, 68f, bh);
+        if (!canOperate)
         {
-            bool next = !pumpOn;
-            CatheterControlDispatch.TryApplyPartControl(actor, producer, locked, () =>
-            {
-                setOn(next);
-                InvalidateSnapshot();
-                NotifyStateChanged(producer);
-            }, part);
+            DrawStyledButton(pumpRect, pumpLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
+            TooltipHandler.TipRegion(pumpRect, needKeyTip);
+        }
+        else if (DrawStyledButton(pumpRect, pumpLab, pumpOn ? BtnOnBg : BtnBaseBg, pumpOn ? BtnOnBorder : BtnBaseBorder, pumpOn ? Color.white : BtnBaseText))
+        {
+            setOn(!pumpOn);
+            InvalidateSnapshot();
+            NotifyStateChanged(producer);
         }
         x += 72f;
         string modeLab = forced ? "MilkCum.FluidAccessPumpForced".Translate() : "MilkCum.FluidAccessPumpBasic".Translate();
-        bool modeEnabled = pumpOn && locked;
+        Rect modeRect = new(x, by, 54f, bh);
+        bool modeEnabled = pumpOn && locked && canOperate;
         if (!modeEnabled)
-            DrawStyledButton(new Rect(x, by, 54f, bh), modeLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
-        else if (DrawStyledButton(new Rect(x, by, 54f, bh), modeLab, forced ? BtnPurpleOnBg : BtnOnBg, forced ? BtnPurpleOnBorder : BtnOnBorder, forced ? BtnPurpleOnText : Color.white))
+        {
+            DrawStyledButton(modeRect, modeLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
+            if (pumpOn && locked && !canOperate)
+                TooltipHandler.TipRegion(modeRect, needKeyTip);
+        }
+        else if (DrawStyledButton(modeRect, modeLab, forced ? BtnPurpleOnBg : BtnOnBg, forced ? BtnPurpleOnBorder : BtnOnBorder, forced ? BtnPurpleOnText : Color.white))
         {
             bool nextForced = !forced;
-            CatheterControlDispatch.TryApplyPartControl(actor, producer, locked, () =>
-            {
-                if (nextForced) setOn(true);
-                setForced(nextForced);
-                InvalidateSnapshot();
-                NotifyStateChanged(producer);
-            }, part);
+            if (nextForced) setOn(true);
+            setForced(nextForced);
+            InvalidateSnapshot();
+            NotifyStateChanged(producer);
         }
         x += 58f;
         return x;

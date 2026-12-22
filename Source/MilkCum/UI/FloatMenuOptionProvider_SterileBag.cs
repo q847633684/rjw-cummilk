@@ -37,7 +37,7 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
             var nanoSelf = NanoBodysuitUtility.GetWornComp(sel);
             bool hasPump = Comp_PortableBreastPump.GetWornBreastPump(sel) != null
                 || Comp_PortableGenitalPumpBase.GetWornGenitalPump(sel, lockedOnly: false) != null
-                || (nanoSelf != null && nanoSelf.BodyForm != NanoBodyForm.None);
+                || (nanoSelf != null && nanoSelf.BodyForm != NanoBodyForm.None && !CatheterUtility.IsBuiltInHiddenByOpenUrethra(sel));
             if (!hasCath && !hasPump) yield break;
             if (existing != null || (nanoSelf != null && nanoSelf.AttachedSterileBag != null)) yield break;
             if (!sel.CanReach(clickedThing, PathEndMode.ClosestTouch, Danger.Deadly)) yield break;
@@ -73,7 +73,7 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
         var nanoT = NanoBodysuitUtility.GetWornComp(target);
         bool targetHasPump = Comp_PortableBreastPump.GetWornBreastPump(target) != null
             || Comp_PortableGenitalPumpBase.GetWornGenitalPump(target, lockedOnly: false) != null
-            || (nanoT != null && nanoT.BodyForm != NanoBodyForm.None);
+            || (nanoT != null && nanoT.BodyForm != NanoBodyForm.None && !CatheterUtility.IsBuiltInHiddenByOpenUrethra(target));
         if (bagInInv != null && (targetHasCath || targetHasPump) && existingBag == null && (nanoT == null || nanoT.AttachedSterileBag == null))
         {
             yield return new FloatMenuOption("MilkCum.SterileBagHangOnOther".Translate(target.LabelShort), () =>
@@ -142,6 +142,13 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
         var nano = NanoBodysuitUtility.GetWornComp(target);
         if (chamber == FluidInfusionChamber.Anus)
         {
+            PartAccessState anusState = PartAccessUtility.Get(target, BodyAccessPart.Anus);
+            if (anusState.PhysicallyBlocked)
+            {
+                bool keyholder = actor != target && AccessGate.CanUnlockPart(actor, target, AccessGatePart.Anus);
+                if (!keyholder) return "MilkCum.SterileBagInfuseNeedKey".Translate();
+                return null;
+            }
             bool nanoBuiltInPlug = nano != null && nano.AddedPlug;
             if (!nanoBuiltInPlug && FluidInfusionUtility.IsChamberSealed(target, FluidInfusionChamber.Anus))
                 return "MilkCum.SterileBagInfuseBlocked".Translate();
@@ -149,13 +156,13 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
         }
         if (chamber == FluidInfusionChamber.Womb)
         {
-            bool genitalsLocked = nano != null && nano.GenitalsLocked && !nano.OpenGenitals;
-            if (genitalsLocked)
+            PartAccessState genState = PartAccessUtility.Get(target, BodyAccessPart.Genitals);
+            if (genState.PhysicallyBlocked)
             {
                 bool keyholder = actor != target && AccessGate.CanUnlockPart(actor, target, AccessGatePart.Genitals);
                 if (!keyholder) return "MilkCum.SterileBagInfuseNeedKey".Translate();
             }
-            else if (FluidInfusionUtility.HasVaginalPlug(target) && !(nano != null && nano.OpenGenitals))
+            else if (FluidInfusionUtility.HasVaginalPlug(target) && !genState.Open)
                 return "MilkCum.SterileBagInfuseBlocked".Translate();
         }
         return null;
@@ -168,21 +175,31 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
         if (bagComp == null || bagComp.IsEmpty)
         { Messages.Message("MilkCum.SterileBagEmptyNeedFluid".Translate(), MessageTypeDefOf.RejectInput, false); return; }
         var nano = NanoBodysuitUtility.GetWornComp(target);
+        PartAccessState chamberState = chamber == FluidInfusionChamber.Anus
+            ? PartAccessUtility.Get(target, BodyAccessPart.Anus)
+            : PartAccessUtility.Get(target, BodyAccessPart.Genitals);
         if (chamber == FluidInfusionChamber.Anus)
         {
-            bool nanoBuiltInPlug = nano != null && nano.AddedPlug;
-            if (!nanoBuiltInPlug && FluidInfusionUtility.IsChamberSealed(target, FluidInfusionChamber.Anus))
-            { Messages.Message("MilkCum.SterileBagInfuseBlocked".Translate(), MessageTypeDefOf.RejectInput, false); return; }
+            if (chamberState.PhysicallyBlocked)
+            {
+                bool keyholder = actor != target && AccessGate.CanUnlockPart(actor, target, AccessGatePart.Anus);
+                if (!keyholder) { Messages.Message("MilkCum.SterileBagInfuseNeedKey".Translate(), MessageTypeDefOf.RejectInput, false); return; }
+            }
+            else
+            {
+                bool nanoBuiltInPlug = nano != null && nano.AddedPlug;
+                if (!nanoBuiltInPlug && FluidInfusionUtility.IsChamberSealed(target, FluidInfusionChamber.Anus))
+                { Messages.Message("MilkCum.SterileBagInfuseBlocked".Translate(), MessageTypeDefOf.RejectInput, false); return; }
+            }
         }
         else if (chamber == FluidInfusionChamber.Womb)
         {
-            bool genitalsLocked = nano != null && nano.GenitalsLocked && !nano.OpenGenitals;
-            if (genitalsLocked)
+            if (chamberState.PhysicallyBlocked)
             {
                 bool keyholder = actor != target && AccessGate.CanUnlockPart(actor, target, AccessGatePart.Genitals);
                 if (!keyholder) { Messages.Message("MilkCum.SterileBagInfuseNeedKey".Translate(), MessageTypeDefOf.RejectInput, false); return; }
             }
-            else if (FluidInfusionUtility.HasVaginalPlug(target) && !(nano != null && nano.OpenGenitals))
+            else if (FluidInfusionUtility.HasVaginalPlug(target) && !chamberState.Open)
             { Messages.Message("MilkCum.SterileBagInfuseBlocked".Translate(), MessageTypeDefOf.RejectInput, false); return; }
         }
         void Do()
@@ -197,8 +214,9 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
                 if (added < took - 0.0001f) bagComp.Add(kind, took - added, src);
             }
         }
-        bool needWalk = nano != null && nano.GenitalsLocked && !nano.OpenGenitals && chamber == FluidInfusionChamber.Womb;
-        if (!needWalk) Do(); else CatheterControlDispatch.TryApply(actor, target, Do, part: AccessGatePart.Genitals);
+        bool needWalk = chamberState.PhysicallyBlocked && (chamber == FluidInfusionChamber.Womb || chamber == FluidInfusionChamber.Anus);
+        AccessGatePart dispatchPart = chamber == FluidInfusionChamber.Anus ? AccessGatePart.Anus : AccessGatePart.Genitals;
+        if (!needWalk) Do(); else CatheterControlDispatch.TryApply(actor, target, Do, part: dispatchPart);
     }
 
     /// <summary>挂袋/取袋的锁权限：未上锁时本人可自控；上锁时本人不可，他人须经 AccessGate 判定为该部位持钥人（含远程产主）。</summary>
@@ -212,19 +230,7 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
     }
 
     static void PlaceBagWithWearer(Pawn wearer, Thing bag)
-    {
-        if (wearer == null || bag == null || bag.Destroyed) return;
-        ThingOwner inv = wearer.inventory?.innerContainer;
-        if (inv != null && inv.Contains(bag)) return;
-        if (bag.holdingOwner != null && bag.holdingOwner != inv)
-            bag.holdingOwner.Remove(bag);
-        if (bag.Spawned) bag.DeSpawn();
-        if (inv != null && bag.holdingOwner == null && inv.TryAdd(bag, false)) return;
-        if (bag.holdingOwner != null) return;
-        Map map = wearer.MapHeld;
-        if (map != null)
-            GenPlace.TryPlaceThing(bag, wearer.PositionHeld, map, ThingPlaceMode.Near);
-    }
+        => CatheterUtility.MoveBagToWearerInventory(wearer, bag, dropNearIfFull: true);
 
     static Thing FindBagInInventory(Pawn pawn)
     {

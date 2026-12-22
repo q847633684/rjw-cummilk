@@ -100,7 +100,7 @@ public static class AccessGate
         if (Comp_PortableGenitalPumpBase.GetWornGenitalPump(target, lockedOnly: true) != null)
             return true;
         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(target);
-        if (nano != null && (nano.IsHololocked || nano.BreastsLocked || nano.GenitalsLocked || nano.AnusLocked || nano.UrethraLocked))
+        if (nano != null && (nano.IsHololocked || nano.HoodLocked || nano.BreastsLocked || nano.GenitalsLocked || nano.AnusLocked || nano.UrethraLocked))
             return true;
         var wornCath = CatheterUtility.GetWornCatheterComp(target);
         if (wornCath?.parent is Apparel ca && Comp_LockableApparel.IsLockedApparel(ca))

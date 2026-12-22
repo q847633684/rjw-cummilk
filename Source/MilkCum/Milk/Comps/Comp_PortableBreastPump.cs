@@ -79,7 +79,11 @@ public class Comp_PortableBreastPump : ThingComp
         if (autoPump == on) return;
         autoPump = on;
         if (!on && parent is Apparel apparel)
+        {
             ClearPumpStim(apparel.Wearer);
+            if (apparel.Wearer != null)
+                LactationPhysiologyHelper.EndSessionDrain(apparel.Wearer.CompMilkCumMilkable());
+        }
         MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
     }
 
@@ -518,22 +522,13 @@ public class Comp_PortableBreastPump : ThingComp
 
     Command_Toggle MakeToggleGizmo()
     {
-        Pawn wearer = (parent as Apparel)?.Wearer;
         var g = new Command_Toggle
         {
             defaultLabel = autoPump ? "MilkCum.PortablePumpOn".Translate() : "MilkCum.PortablePumpOff".Translate(),
             defaultDesc = "MilkCum.PortablePumpToggleDesc".Translate(),
             icon = GizmoIcon,
             isActive = () => autoPump,
-            toggleAction = () =>
-            {
-                autoPump = !autoPump;
-                if (!autoPump && wearer != null)
-                {
-                    ClearPumpStim(wearer);
-                    LactationPhysiologyHelper.EndSessionDrain(wearer.CompMilkCumMilkable());
-                }
-            }
+            toggleAction = () => SetAutoPump(!autoPump)
         };
         return g;
     }

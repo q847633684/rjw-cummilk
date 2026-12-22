@@ -24,7 +24,7 @@ public enum BreastAccessKind
 
 /// <summary>
 /// 胸部权限门面：名单 → 束臂 → 密封/钥 → 关泵能力；Prepare=关泵+临时开锁。
-/// 泵开关（TogglePump）→ BondagePumpToggleAuth（仅 Holokey）。见 记忆库/逻辑.md §12.17。
+/// 独立上锁便携泵开关（TogglePump）仅认实体 Holokey（HoldsLockedGearKey）。
 /// </summary>
 public static class BreastAccess
 {
@@ -86,20 +86,6 @@ public static class BreastAccess
             _ => AccessGateAction.Contact,
         };
         return AccessGate.Can(action, actor, wearer, out failKey, AccessGatePart.Breasts);
-    }
-
-    static bool PassesWhitelist(BreastAccessKind kind, Pawn actor, Pawn wearer, out string failKey)
-    {
-        AccessGateAction action = kind switch
-        {
-            BreastAccessKind.Suckle => AccessGateAction.Suckle,
-            BreastAccessKind.HandMilk => AccessGateAction.HandMilk,
-            BreastAccessKind.MachineMilk => AccessGateAction.MachineMilk,
-            BreastAccessKind.MilkOther => AccessGateAction.MilkOther,
-            BreastAccessKind.BreastCare => AccessGateAction.BreastCare,
-            _ => AccessGateAction.Contact,
-        };
-        return AccessGate.PassesWillingness(action, actor, wearer, out failKey);
     }
 
     /// <summary>Job 进行中失败：密封或无法关泵。</summary>

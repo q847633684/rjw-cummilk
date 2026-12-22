@@ -65,16 +65,19 @@ public static class CatheterUtility
     }
 
     /// <summary>把无菌袋安全移入穿戴者背包（先离地、再从其他持有人容器中移除，避免实物与引用分离）。</summary>
-    public static bool MoveBagToWearerInventory(Pawn wearer, Thing bag)
+    public static bool MoveBagToWearerInventory(Pawn wearer, Thing bag, bool dropNearIfFull = false)
     {
-        if (wearer?.inventory?.innerContainer == null || bag == null || bag.Destroyed) return false;
-        ThingOwner inv = wearer.inventory.innerContainer;
-        if (inv.Contains(bag)) return true;
+        if (wearer == null || bag == null || bag.Destroyed) return false;
+        ThingOwner inv = wearer.inventory?.innerContainer;
+        if (inv != null && inv.Contains(bag)) return true;
         if (bag.Spawned) bag.DeSpawn();
         else if (bag.holdingOwner != null && bag.holdingOwner != inv)
             bag.holdingOwner.Remove(bag);
-        if (bag.holdingOwner != null) return inv.Contains(bag);
-        return inv.TryAdd(bag, false);
+        if (inv != null && bag.holdingOwner == null && inv.TryAdd(bag, false)) return true;
+        if (bag.holdingOwner != null) return inv != null && inv.Contains(bag);
+        if (dropNearIfFull && wearer.MapHeld != null)
+            return GenPlace.TryPlaceThing(bag, wearer.PositionHeld, wearer.MapHeld, ThingPlaceMode.Near);
+        return false;
     }
 
     /// <summary>导尿管流路是否真正生效（已开阀、已挂袋、已设高低挂，且内置导尿管未被尿道开口隐藏）。</summary>

@@ -23,6 +23,7 @@ public class Widget_MilkTagsTable
     // OPT-01：标签列表与 Def 查找缓存，仅在源字典数量变化时重建，避免每帧 LINQ + DefDatabase 查找。
     List<MilkTag> _tagsCache;
     int _tagsCacheKey = -1;
+    int _tagsProductsHash = -1;
     readonly Dictionary<string, ThingDef> _defCache = new();
 
     public Widget_MilkTagsTable(Dictionary<string, RaceMilkType> namesToProducts, Dictionary<string, MilkTag> productsToTags)
@@ -41,9 +42,14 @@ public class Widget_MilkTagsTable
 
     public void Draw(Rect inRect)
     {
-        if (_tagsCache == null || _tagsCacheKey != namesToProducts.Count)
+        int productsHash = namesToProducts.Count;
+        foreach (RaceMilkType rmt in namesToProducts.Values)
+            if (rmt?.milkTypeDefName != null)
+                productsHash = unchecked(productsHash * 31 + rmt.milkTypeDefName.GetHashCode());
+        if (_tagsCache == null || _tagsCacheKey != namesToProducts.Count || _tagsProductsHash != productsHash)
         {
             _tagsCacheKey = namesToProducts.Count;
+            _tagsProductsHash = productsHash;
             _tagsCache = namesToProducts.Values
                 .Where(product => product != null && product.milkTypeDefName != null)
                 .Select(product => new MilkTag(product.milkTypeDefName))

@@ -107,9 +107,9 @@ public class Widget_MilkableTable
         }
         List<ThingDef> list = cachedFilteredRows;
 
-        DrawHeaderRow(new Rect(rect.x, rect.y, rect.width, UNIT_SIZE));
-        // 命中数提示
-        Rect countR = new(rect.xMax - 120f, rect.y, 110f, UNIT_SIZE);
+        DrawHeaderRow(new Rect(rect.x, rect.y, Mathf.Max(0f, rect.width - 116f), UNIT_SIZE));
+        // 命中数提示（与表头右侧留开间距，避免窄窗遮挡“产量”列头）
+        Rect countR = new(rect.xMax - 112f, rect.y, 108f, UNIT_SIZE);
         Text.Font = GameFont.Tiny;
         GUI.color = Color.gray;
         Text.Anchor = TextAnchor.MiddleRight;
@@ -157,8 +157,11 @@ public class Widget_MilkableTable
                         Widgets.DrawHighlight(row);
                     bool wasMilkable = product.isMilkable;
                     DrawDataRow(row, pawnDef, product);
-                    if (wasMilkable != product.isMilkable)
-                        InvalidateFilterCache();
+                    if (wasMilkable != product.isMilkable && raceFilter == RaceFilter.MilkableOnly)
+                    {
+                        cachedFilteredRows = null;
+                        cachedFilterKey = null;
+                    }
                     y += UNIT_SIZE;
                     i++;
                 }
@@ -290,8 +293,20 @@ public class Widget_MilkableTable
         }
     }
 
+    void EnsureAllPawnDefsInitialized()
+    {
+        if (MilkCumSettings.pawnDefs == null) return;
+        foreach (ThingDef pawnDef in MilkCumSettings.pawnDefs)
+        {
+            if (pawnDef?.defName == null) continue;
+            if (!namesToProducts.ContainsKey(pawnDef.defName))
+                namesToProducts[pawnDef.defName] = MilkCumSettings.GetDefaultMilkProduct(pawnDef);
+        }
+    }
+
     void AllowMilkAll()
     {
+        EnsureAllPawnDefsInitialized();
         foreach (string defName in namesToProducts.Keys.ToList())
         {
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
@@ -310,6 +325,7 @@ public class Widget_MilkableTable
 
     void ForbidMilkAll()
     {
+        EnsureAllPawnDefsInitialized();
         foreach (string defName in namesToProducts.Keys.ToList())
             namesToProducts[defName].isMilkable = false;
     }

@@ -107,12 +107,12 @@ public class FloatMenuOptionProvider_LatexFurniture : FloatMenuOptionProvider
 
         if (MilkCumDefOf.MilkCum_SoakLatexPool != null && pool.CurrentSoakerCount() < pool.MaxSoakers)
         {
-            if (selPawn.CanReach(pool, PathEndMode.Touch, Danger.Some))
+            IntVec3 soakCell = pool.GetSoakCellFor(selPawn);
+            if (soakCell.IsValid && selPawn.CanReach(soakCell, PathEndMode.OnCell, Danger.Some) && selPawn.CanReserve(soakCell))
             {
                 yield return new FloatMenuOption("MilkCum.LatexPool.MenuSoak".Translate(), () =>
                 {
-                    IntVec3 cell = pool.GetSoakCellFor(selPawn);
-                    selPawn.jobs?.TryTakeOrderedJob(JobMaker.MakeJob(MilkCumDefOf.MilkCum_SoakLatexPool, pool, cell), JobTag.Misc);
+                    selPawn.jobs?.TryTakeOrderedJob(JobMaker.MakeJob(MilkCumDefOf.MilkCum_SoakLatexPool, pool, soakCell), JobTag.Misc);
                 });
             }
         }
@@ -138,6 +138,7 @@ public class FloatMenuOptionProvider_LatexFurniture : FloatMenuOptionProvider
 
     static IEnumerable<FloatMenuOption> OptionsForTargetPawn(Pawn selPawn, Pawn target)
     {
+        if (selPawn.health?.capacities?.CapableOf(PawnCapacityDefOf.Manipulation) != true) yield break;
         if (selPawn.Map?.listerBuildings == null) yield break;
         if (!selPawn.CanReserveAndReach(target, PathEndMode.OnCell, Danger.Some)) yield break;
 

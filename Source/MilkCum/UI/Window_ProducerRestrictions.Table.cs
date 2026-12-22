@@ -238,32 +238,6 @@ public partial class Window_ProducerRestrictions
         }
     }
 
-    void BulkSetColumn(List<Pawn> list, bool on, Func<Pawn, bool> canToggle)
-    {
-        comp?.EnsureAllowedLists();
-        if (list == null || canToggle == null) return;
-        bool any = false;
-        foreach (Pawn p in GetRowsCached())
-        {
-            if (!canToggle(p)) continue;
-            if (on)
-            {
-                if (!list.Contains(p))
-                {
-                    list.Add(p);
-                    any = true;
-                }
-            }
-            else if (list.Remove(p))
-                any = true;
-        }
-        if (any)
-        {
-            SoundDefOf.Click.PlayOneShotOnCamera();
-            InvalidateRows();
-        }
-    }
-
     static string RelationLabel(Pawn producer, Pawn other)
     {
         if (producer?.relations == null || other == null)
@@ -284,27 +258,12 @@ public partial class Window_ProducerRestrictions
     {
         if (p == null) return null;
         if (producer != null && p == producer) return "MilkCum.RestrictRoleProducer".Translate();
-        if (producer != null && HasAnyRelevantLock(producer) && ActorHasKeyForProducer(p, producer))
+        if (producer != null && AccessGate.HasRelevantLock(producer) && AccessGate.IsKeyholderFor(p, producer))
             return "MilkCum.FluidAccessTagKey".Translate();
         if (p.IsPrisonerOfColony) return "MilkCum.RestrictRolePrisoner".Translate();
         if (p.IsSlaveOfColony) return "MilkCum.RestrictRoleSlave".Translate();
         if (p.IsColonist) return "MilkCum.RestrictRoleColonist".Translate();
         return null;
-    }
-
-
-    static bool HasAnyRelevantLock(Pawn producer)
-    {
-        if (producer == null) return false;
-        if (BreastAccess.WearerHasAccessGate(producer)) return true;
-        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(producer);
-        if (nano != null && (nano.IsHololocked || nano.HoodLocked || nano.BreastsLocked || nano.GenitalsLocked
-            || nano.UrethraLocked || nano.AnusLocked))
-            return true;
-        if (CatheterControlDispatch.IsCatheterLocked(producer)) return true;
-        Apparel genitalPump = Comp_PortableGenitalPumpBase.GetWornGenitalPump(producer, lockedOnly: true);
-        if (genitalPump != null && !NanoBodysuitUtility.IsNanoSuit(genitalPump)) return true;
-        return false;
     }
 
     static Apparel StandaloneGenitalPump(Pawn producer)
@@ -319,27 +278,6 @@ public partial class Window_ProducerRestrictions
         Apparel pump = Comp_PortableBreastPump.GetWornBreastPump(producer);
         if (pump == null || NanoBodysuitUtility.IsNanoSuit(pump)) return null;
         return pump;
-    }
-
-    static bool ActorHasKeyForProducer(Pawn actor, Pawn producer)
-    {
-        if (actor == null || producer == null) return false;
-        // 与 AccessGate 统一：只有装备确实处于上锁状态时，持匹配钥匙才算持钥人（未上锁装备不算）。
-        Apparel pump = Comp_PortableBreastPump.GetWornBreastPump(producer);
-        if (AccessGate.HoldsLockedGearKey(actor, pump))
-            return true;
-        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(producer);
-        if (AccessGate.HoldsLockedGearKey(actor, nano?.Suit))
-            return true;
-        if (producer.apparel?.WornApparel != null)
-        {
-            for (int i = 0; i < producer.apparel.WornApparel.Count; i++)
-            {
-                if (AccessGate.HoldsLockedGearKey(actor, producer.apparel.WornApparel[i]))
-                    return true;
-            }
-        }
-        return false;
     }
 
     void DrawCheckColumn(Rect box, List<Pawn> list, Pawn p, bool enabled, string tip = null, bool lockOverride = false, bool forceOn = false, bool forceClosed = false)
@@ -442,12 +380,7 @@ public partial class Window_ProducerRestrictions
     void DrawSelfHandCheck(Rect r, MilkSettings ms)
     {
         bool armBound = RjwBondageHelper.WearingArmbinder(producer);
-        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(producer);
-        Apparel bp = Comp_PortableBreastPump.GetWornBreastPump(producer);
-        bool standalonePumpLocked = bp != null && !NanoBodysuitUtility.IsNanoSuit(bp)
-            && bp.TryGetComp<Comp_PortableBreastPump>()?.IsLockedPump == true
-            && Comp_LockableApparel.IsLockedApparel(bp);
-        bool partLocked = (nano != null && nano.BreastsLocked) || standalonePumpLocked;
+        bool partLocked = PartAccessUtility.Get(producer, BodyAccessPart.Breasts).Locked;
         // 可选性跟胸部位锁或独立上锁乳泵（+缚手）；写入仍是 allowSelfHand，不改锁/泵按钮
         bool locked = armBound || partLocked;
         bool hand = locked ? false : ms.allowSelfHand;
@@ -466,12 +399,7 @@ public partial class Window_ProducerRestrictions
 
     void DrawSelfMachineCheck(Rect r, MilkSettings ms)
     {
-        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(producer);
-        Apparel bp = Comp_PortableBreastPump.GetWornBreastPump(producer);
-        bool standalonePumpLocked = bp != null && !NanoBodysuitUtility.IsNanoSuit(bp)
-            && bp.TryGetComp<Comp_PortableBreastPump>()?.IsLockedPump == true
-            && Comp_LockableApparel.IsLockedApparel(bp);
-        bool partLocked = (nano != null && nano.BreastsLocked) || standalonePumpLocked;
+        bool partLocked = PartAccessUtility.Get(producer, BodyAccessPart.Breasts).Locked;
         bool locked = partLocked;
         bool mach = locked ? false : ms.allowSelfMachine;
         string machLab = "MilkCum.RestrictSelfMachine".Translate();

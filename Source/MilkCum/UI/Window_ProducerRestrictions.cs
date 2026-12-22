@@ -212,7 +212,7 @@ public partial class Window_ProducerRestrictions : Window
             _ => "MilkCum.FluidAccessScopeAll".Translate(),
         };
         Widgets.Label(new Rect(inRect.x, y, inRect.width, 18f), "MilkCum.FluidAccessFilterScope".Translate(scopeName));
-        y += 16f;
+        y += 18f;
         Text.Font = GameFont.Small;
         float searchW = Mathf.Min(200f, inRect.width * 0.42f);
         Rect searchRect = new(inRect.xMax - searchW, y, searchW, QuickSearchWidget.WidgetHeight);
@@ -330,17 +330,18 @@ public partial class Window_ProducerRestrictions : Window
             bool genitalLock = AccessGate.HasPartWhitelistLock(producer, AccessGatePart.Genitals);
             bool hasLock = breastLock;
             bool isProducerRow = p == producer;
-            // 仅在该部位仍锁着时：持钥/产主行强制勾上锁死；其他人关闭。解锁后恢复原勾选，可再改。不删名单。
-            bool forceLockOn = hasLock && (ActorHasKeyForProducer(p, producer) || isProducerRow);
+            // 仅在该部位仍锁着时：该部位持钥/产主行强制勾上锁死；其他人关闭。解锁后恢复原勾选，可再改。不删名单。
+            bool breastKey = AccessGate.IsKeyholderForPart(p, producer, AccessGatePart.Breasts);
+            bool genitalKey = AccessGate.IsKeyholderForPart(p, producer, AccessGatePart.Genitals);
+            bool forceLockOn = hasLock && (breastKey || isProducerRow);
             bool forceClosed = hasLock && !forceLockOn;
-            bool cumForceOn = genitalLock && (ActorHasKeyForProducer(p, producer) || isProducerRow);
+            bool cumForceOn = genitalLock && (genitalKey || isProducerRow);
             bool cumForceClosed = genitalLock && !cumForceOn;
             if (milkCols || bothOverview)
             {
                 bool canReach = AccessGate.CanReachBreasts(p, producer, out _);
                 // 无钥匙时灰勾；持钥/产主行强制勾上并锁死；有锁时其他人关闭
-                bool noKey = sealPresent && !ActorHasKeyForProducer(p, producer)
-                    && !AccessGate.CanReachBreasts(p, producer, out _) && !forceLockOn && !forceClosed;
+                bool noKey = sealPresent && !breastKey && !canReach && !forceLockOn && !forceClosed;
                 string noKeyTip = noKey ? "MilkCum.RestrictOtherNoKeyTip".Translate() : null;
                 bool lockOverride = noKey || forceLockOn || forceClosed;
 
@@ -368,8 +369,8 @@ public partial class Window_ProducerRestrictions : Window
             {
                 List<Pawn> consumeList = mode == ConsumeLabelMode.Cum ? comp.allowedCumConsumers : comp.allowedConsumers;
                 bool cumOnly = mode == ConsumeLabelMode.Cum;
-                bool cForceOn = cumOnly ? cumForceOn : (bothOverview ? (forceLockOn || cumForceOn) : forceLockOn);
-                bool cForceClosed = cumOnly ? cumForceClosed : (bothOverview ? (forceClosed || cumForceClosed) : forceClosed);
+                bool cForceOn = cumOnly ? cumForceOn : (bothOverview ? ((hasLock || genitalLock) && (forceLockOn || cumForceOn)) : forceLockOn);
+                bool cForceClosed = cumOnly ? cumForceClosed : (bothOverview ? ((hasLock && genitalLock) && !cForceOn) : forceClosed);
                 DrawCheckColumn(new Rect(boxX, row.y + 3f, 24f, 24f), consumeList, p,
                     IsConsumerCandidate(p) || (consumeList?.Contains(p) ?? false),
                     lockOverride: cForceOn || cForceClosed,

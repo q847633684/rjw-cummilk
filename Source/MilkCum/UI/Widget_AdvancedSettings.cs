@@ -215,12 +215,14 @@ public class Widget_AdvancedSettings
         Rect blacklistLabel = list.GetRect(Text.LineHeight);
         Widgets.Label(blacklistLabel, "MilkCum.FluidRecipeBlacklist".Translate());
         TooltipHandler.TipRegion(blacklistLabel, "MilkCum.FluidRecipeBlacklistDesc".Translate());
+        bool prevBlacklistFocus = GUI.GetNameOfFocusedControl() == "MilkCum_FluidRecipeBlacklist";
+        GUI.SetNextControlName("MilkCum_FluidRecipeBlacklist");
         string edited = list.TextEntry(fluidRecipeBlacklistBuffer);
+        bool curBlacklistFocus = GUI.GetNameOfFocusedControl() == "MilkCum_FluidRecipeBlacklist";
         if (edited != fluidRecipeBlacklistBuffer)
-        {
             fluidRecipeBlacklistBuffer = edited;
+        if (prevBlacklistFocus && !curBlacklistFocus)
             ApplyFluidRecipeBlacklist(normalizeBuffer: false);
-        }
         list.Gap(2f);
     }
 
@@ -438,21 +440,15 @@ public class Widget_AdvancedSettings
         Widgets.Label(rFilth.LeftHalf(), "MilkCum.OverflowFilthDefName".Translate());
         string previousFilth = overflowFilthBuffer;
         overflowFilthBuffer = Widgets.TextField(rFilth.RightHalf(), overflowFilthBuffer, 64);
-        if (overflowFilthBuffer != previousFilth)
+        string trimmedFilth = overflowFilthBuffer?.Trim() ?? "";
+        bool filthValid = string.IsNullOrEmpty(trimmedFilth) || DefDatabase<ThingDef>.GetNamedSilentFail(trimmedFilth) != null;
+        if (overflowFilthBuffer != previousFilth && !string.IsNullOrEmpty(trimmedFilth) && filthValid)
+            MilkCumSettings.overflowFilthDefName = trimmedFilth;
+        if (!filthValid)
         {
-            string trimmed = overflowFilthBuffer?.Trim() ?? "";
-            if (!string.IsNullOrEmpty(trimmed))
-            {
-                // BUG-13：defName 校验，无效输入不落盘并提示。
-                if (DefDatabase<ThingDef>.GetNamedSilentFail(trimmed) != null)
-                    MilkCumSettings.overflowFilthDefName = trimmed;
-                else
-                {
-                    GUI.color = Color.red;
-                    list.Label("MilkCum.OverflowFilthInvalid".Translate());
-                    GUI.color = Color.white;
-                }
-            }
+            GUI.color = Color.red;
+            list.Label("MilkCum.OverflowFilthInvalid".Translate());
+            GUI.color = Color.white;
         }
         list.Gap(2f);
         GUI.color = Color.gray;
@@ -601,7 +597,10 @@ public class Widget_AdvancedSettings
     {
         if (overflowFilthBuffer == null) return;
         string trimmed = overflowFilthBuffer.Trim();
-        MilkCumSettings.overflowFilthDefName = string.IsNullOrEmpty(trimmed) ? "Filth_Vomit" : trimmed;
+        if (string.IsNullOrEmpty(trimmed))
+            MilkCumSettings.overflowFilthDefName = "Filth_Vomit";
+        else if (DefDatabase<ThingDef>.GetNamedSilentFail(trimmed) != null)
+            MilkCumSettings.overflowFilthDefName = trimmed;
         overflowFilthBuffer = MilkCumSettings.overflowFilthDefName;
     }
 }

@@ -1,0 +1,887 @@
+diff --git a/Source/MilkCum/Milk/Comps/Comp_PortableBreastPump.cs b/Source/MilkCum/Milk/Comps/Comp_PortableBreastPump.cs
+index 5b79bb28..d5e4a6ed 100644
+--- a/Source/MilkCum/Milk/Comps/Comp_PortableBreastPump.cs
++++ b/Source/MilkCum/Milk/Comps/Comp_PortableBreastPump.cs
+@@ -79,7 +79,11 @@ public class Comp_PortableBreastPump : ThingComp
+         if (autoPump == on) return;
+         autoPump = on;
+         if (!on && parent is Apparel apparel)
++        {
+             ClearPumpStim(apparel.Wearer);
++            if (apparel.Wearer != null)
++                LactationPhysiologyHelper.EndSessionDrain(apparel.Wearer.CompMilkCumMilkable());
++        }
+         MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
+     }
+ 
+@@ -518,22 +522,13 @@ public class Comp_PortableBreastPump : ThingComp
+ 
+     Command_Toggle MakeToggleGizmo()
+     {
+-        Pawn wearer = (parent as Apparel)?.Wearer;
+         var g = new Command_Toggle
+         {
+             defaultLabel = autoPump ? "MilkCum.PortablePumpOn".Translate() : "MilkCum.PortablePumpOff".Translate(),
+             defaultDesc = "MilkCum.PortablePumpToggleDesc".Translate(),
+             icon = GizmoIcon,
+             isActive = () => autoPump,
+-            toggleAction = () =>
+-            {
+-                autoPump = !autoPump;
+-                if (!autoPump && wearer != null)
+-                {
+-                    ClearPumpStim(wearer);
+-                    LactationPhysiologyHelper.EndSessionDrain(wearer.CompMilkCumMilkable());
+-                }
+-            }
++            toggleAction = () => SetAutoPump(!autoPump)
+         };
+         return g;
+     }
+diff --git a/Source/MilkCum/Milk/Fluids/CatheterUtility.cs b/Source/MilkCum/Milk/Fluids/CatheterUtility.cs
+index 47764e02..2297cc8d 100644
+--- a/Source/MilkCum/Milk/Fluids/CatheterUtility.cs
++++ b/Source/MilkCum/Milk/Fluids/CatheterUtility.cs
+@@ -65,16 +65,19 @@ public static class CatheterUtility
+     }
+ 
+     /// <summary>把无菌袋安全移入穿戴者背包（先离地、再从其他持有人容器中移除，避免实物与引用分离）。</summary>
+-    public static bool MoveBagToWearerInventory(Pawn wearer, Thing bag)
++    public static bool MoveBagToWearerInventory(Pawn wearer, Thing bag, bool dropNearIfFull = false)
+     {
+-        if (wearer?.inventory?.innerContainer == null || bag == null || bag.Destroyed) return false;
+-        ThingOwner inv = wearer.inventory.innerContainer;
+-        if (inv.Contains(bag)) return true;
++        if (wearer == null || bag == null || bag.Destroyed) return false;
++        ThingOwner inv = wearer.inventory?.innerContainer;
++        if (inv != null && inv.Contains(bag)) return true;
+         if (bag.Spawned) bag.DeSpawn();
+         else if (bag.holdingOwner != null && bag.holdingOwner != inv)
+             bag.holdingOwner.Remove(bag);
+-        if (bag.holdingOwner != null) return inv.Contains(bag);
+-        return inv.TryAdd(bag, false);
++        if (inv != null && bag.holdingOwner == null && inv.TryAdd(bag, false)) return true;
++        if (bag.holdingOwner != null) return inv != null && inv.Contains(bag);
++        if (dropNearIfFull && wearer.MapHeld != null)
++            return GenPlace.TryPlaceThing(bag, wearer.PositionHeld, wearer.MapHeld, ThingPlaceMode.Near);
++        return false;
+     }
+ 
+     /// <summary>导尿管流路是否真正生效（已开阀、已挂袋、已设高低挂，且内置导尿管未被尿道开口隐藏）。</summary>
+diff --git a/Source/MilkCum/Milk/Givers/JobGiver_PumpAutonomy.cs b/Source/MilkCum/Milk/Givers/JobGiver_PumpAutonomy.cs
+index 254f36ea..c101fb6f 100644
+--- a/Source/MilkCum/Milk/Givers/JobGiver_PumpAutonomy.cs
++++ b/Source/MilkCum/Milk/Givers/JobGiver_PumpAutonomy.cs
+@@ -44,12 +44,12 @@ public class JobGiver_PumpAutonomy : ThinkNode_JobGiver
+             : null;
+         if (genComp != null && !genComp.IsLockedPump)
+         {
+-            if (PumpExternalConnectionUtility.Resolve(pawn, out _, out _) == PumpExternalConnection.None && genComp.AutoPump)
++            if (noExternal && genComp.AutoPump)
+                 genComp.SetAutoPump(false);
+         }
+ 
+         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(pawn);
+-        if (nano != null && !nano.BreastsLocked)
++        if (nano != null && !PartAccessUtility.Get(pawn, BodyAccessPart.Breasts).Locked)
+         {
+             float fullness = GetBreastFullness01(pawn);
+             // 与便携泵对称：未接入时不自动开内置泵，开着的关掉
+diff --git a/Source/MilkCum/Milk/Helpers/AccessGate.cs b/Source/MilkCum/Milk/Helpers/AccessGate.cs
+index e82529f6..2659559e 100644
+--- a/Source/MilkCum/Milk/Helpers/AccessGate.cs
++++ b/Source/MilkCum/Milk/Helpers/AccessGate.cs
+@@ -100,7 +100,7 @@ public static class AccessGate
+         if (Comp_PortableGenitalPumpBase.GetWornGenitalPump(target, lockedOnly: true) != null)
+             return true;
+         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(target);
+-        if (nano != null && (nano.IsHololocked || nano.BreastsLocked || nano.GenitalsLocked || nano.AnusLocked || nano.UrethraLocked))
++        if (nano != null && (nano.IsHololocked || nano.HoodLocked || nano.BreastsLocked || nano.GenitalsLocked || nano.AnusLocked || nano.UrethraLocked))
+             return true;
+         var wornCath = CatheterUtility.GetWornCatheterComp(target);
+         if (wornCath?.parent is Apparel ca && Comp_LockableApparel.IsLockedApparel(ca))
+diff --git a/Source/MilkCum/Milk/Helpers/BreastAccess.cs b/Source/MilkCum/Milk/Helpers/BreastAccess.cs
+index 3843eac0..5da5144b 100644
+--- a/Source/MilkCum/Milk/Helpers/BreastAccess.cs
++++ b/Source/MilkCum/Milk/Helpers/BreastAccess.cs
+@@ -24,7 +24,7 @@ public enum BreastAccessKind
+ 
+ /// <summary>
+ /// 胸部权限门面：名单 → 束臂 → 密封/钥 → 关泵能力；Prepare=关泵+临时开锁。
+-/// 泵开关（TogglePump）→ BondagePumpToggleAuth（仅 Holokey）。见 记忆库/逻辑.md §12.17。
++/// 独立上锁便携泵开关（TogglePump）仅认实体 Holokey（HoldsLockedGearKey）。
+ /// </summary>
+ public static class BreastAccess
+ {
+@@ -88,20 +88,6 @@ public static class BreastAccess
+         return AccessGate.Can(action, actor, wearer, out failKey, AccessGatePart.Breasts);
+     }
+ 
+-    static bool PassesWhitelist(BreastAccessKind kind, Pawn actor, Pawn wearer, out string failKey)
+-    {
+-        AccessGateAction action = kind switch
+-        {
+-            BreastAccessKind.Suckle => AccessGateAction.Suckle,
+-            BreastAccessKind.HandMilk => AccessGateAction.HandMilk,
+-            BreastAccessKind.MachineMilk => AccessGateAction.MachineMilk,
+-            BreastAccessKind.MilkOther => AccessGateAction.MilkOther,
+-            BreastAccessKind.BreastCare => AccessGateAction.BreastCare,
+-            _ => AccessGateAction.Contact,
+-        };
+-        return AccessGate.PassesWillingness(action, actor, wearer, out failKey);
+-    }
+-
+     /// <summary>Job 进行中失败：密封或无法关泵。</summary>
+     public static bool ShouldFail(Pawn actor, Pawn wearer)
+         => !CanReachBreasts(actor, wearer, out _);
+diff --git a/Source/MilkCum/Milk/Helpers/GenitalAccess.cs b/Source/MilkCum/Milk/Helpers/GenitalAccess.cs
+index 98573bb7..48584aaf 100644
+--- a/Source/MilkCum/Milk/Helpers/GenitalAccess.cs
++++ b/Source/MilkCum/Milk/Helpers/GenitalAccess.cs
+@@ -18,22 +18,13 @@ public enum GenitalAccessKind
+ 
+ /// <summary>
+ /// 精/阴侧权限门面：密封/钥 → 关吸精/吸阴泵；Prepare=关泵+临时开锁。
+-/// TogglePump → <see cref="BondagePumpToggleAuth"/>。对称 <see cref="BreastAccess"/>。
++/// 独立上锁便携泵开关（TogglePump）仅认实体 Holokey（HoldsLockedGearKey）。对称 <see cref="BreastAccess"/>。
+ /// </summary>
+ public static class GenitalAccess
+ {
+     public static bool WearerHasAccessGate(Pawn wearer)
+-    {
+-        if (wearer == null) return false;
+-        if (RjwBondageHelper.GetWornLockedGenitalPump(wearer) != null) return true;
+-        if (wearer.apparel?.WornApparel == null) return false;
+-        for (int i = 0; i < wearer.apparel.WornApparel.Count; i++)
+-        {
+-            Apparel a = wearer.apparel.WornApparel[i];
+-            if (RjwBondageHelper.ApparelBlocksGenitals(a)) return true;
+-        }
+-        return false;
+-    }
++        => wearer != null && (RjwBondageHelper.GetWornLockedGenitalPump(wearer) != null
++            || PartAccessUtility.Get(wearer, BodyAccessPart.Genitals).PhysicallyBlocked);
+ 
+     /// <summary>封精钥门 + 开着的吸精/吸阴泵能否被关掉。</summary>
+     public static bool CanReachGenitals(Pawn actor, Pawn wearer, out string failKey)
+diff --git a/Source/MilkCum/UI/FloatMenuOptionProvider_LatexFurniture.cs b/Source/MilkCum/UI/FloatMenuOptionProvider_LatexFurniture.cs
+index eeded1e2..cd412be6 100644
+--- a/Source/MilkCum/UI/FloatMenuOptionProvider_LatexFurniture.cs
++++ b/Source/MilkCum/UI/FloatMenuOptionProvider_LatexFurniture.cs
+@@ -107,12 +107,12 @@ public class FloatMenuOptionProvider_LatexFurniture : FloatMenuOptionProvider
+ 
+         if (MilkCumDefOf.MilkCum_SoakLatexPool != null && pool.CurrentSoakerCount() < pool.MaxSoakers)
+         {
+-            if (selPawn.CanReach(pool, PathEndMode.Touch, Danger.Some))
++            IntVec3 soakCell = pool.GetSoakCellFor(selPawn);
++            if (soakCell.IsValid && selPawn.CanReach(soakCell, PathEndMode.OnCell, Danger.Some) && selPawn.CanReserve(soakCell))
+             {
+                 yield return new FloatMenuOption("MilkCum.LatexPool.MenuSoak".Translate(), () =>
+                 {
+-                    IntVec3 cell = pool.GetSoakCellFor(selPawn);
+-                    selPawn.jobs?.TryTakeOrderedJob(JobMaker.MakeJob(MilkCumDefOf.MilkCum_SoakLatexPool, pool, cell), JobTag.Misc);
++                    selPawn.jobs?.TryTakeOrderedJob(JobMaker.MakeJob(MilkCumDefOf.MilkCum_SoakLatexPool, pool, soakCell), JobTag.Misc);
+                 });
+             }
+         }
+@@ -138,6 +138,7 @@ public class FloatMenuOptionProvider_LatexFurniture : FloatMenuOptionProvider
+ 
+     static IEnumerable<FloatMenuOption> OptionsForTargetPawn(Pawn selPawn, Pawn target)
+     {
++        if (selPawn.health?.capacities?.CapableOf(PawnCapacityDefOf.Manipulation) != true) yield break;
+         if (selPawn.Map?.listerBuildings == null) yield break;
+         if (!selPawn.CanReserveAndReach(target, PathEndMode.OnCell, Danger.Some)) yield break;
+ 
+diff --git a/Source/MilkCum/UI/FloatMenuOptionProvider_SterileBag.cs b/Source/MilkCum/UI/FloatMenuOptionProvider_SterileBag.cs
+index 73398aa7..d6a41151 100644
+--- a/Source/MilkCum/UI/FloatMenuOptionProvider_SterileBag.cs
++++ b/Source/MilkCum/UI/FloatMenuOptionProvider_SterileBag.cs
+@@ -37,7 +37,7 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
+             var nanoSelf = NanoBodysuitUtility.GetWornComp(sel);
+             bool hasPump = Comp_PortableBreastPump.GetWornBreastPump(sel) != null
+                 || Comp_PortableGenitalPumpBase.GetWornGenitalPump(sel, lockedOnly: false) != null
+-                || (nanoSelf != null && nanoSelf.BodyForm != NanoBodyForm.None);
++                || (nanoSelf != null && nanoSelf.BodyForm != NanoBodyForm.None && !CatheterUtility.IsBuiltInHiddenByOpenUrethra(sel));
+             if (!hasCath && !hasPump) yield break;
+             if (existing != null || (nanoSelf != null && nanoSelf.AttachedSterileBag != null)) yield break;
+             if (!sel.CanReach(clickedThing, PathEndMode.ClosestTouch, Danger.Deadly)) yield break;
+@@ -73,7 +73,7 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
+         var nanoT = NanoBodysuitUtility.GetWornComp(target);
+         bool targetHasPump = Comp_PortableBreastPump.GetWornBreastPump(target) != null
+             || Comp_PortableGenitalPumpBase.GetWornGenitalPump(target, lockedOnly: false) != null
+-            || (nanoT != null && nanoT.BodyForm != NanoBodyForm.None);
++            || (nanoT != null && nanoT.BodyForm != NanoBodyForm.None && !CatheterUtility.IsBuiltInHiddenByOpenUrethra(target));
+         if (bagInInv != null && (targetHasCath || targetHasPump) && existingBag == null && (nanoT == null || nanoT.AttachedSterileBag == null))
+         {
+             yield return new FloatMenuOption("MilkCum.SterileBagHangOnOther".Translate(target.LabelShort), () =>
+@@ -142,6 +142,13 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
+         var nano = NanoBodysuitUtility.GetWornComp(target);
+         if (chamber == FluidInfusionChamber.Anus)
+         {
++            PartAccessState anusState = PartAccessUtility.Get(target, BodyAccessPart.Anus);
++            if (anusState.PhysicallyBlocked)
++            {
++                bool keyholder = actor != target && AccessGate.CanUnlockPart(actor, target, AccessGatePart.Anus);
++                if (!keyholder) return "MilkCum.SterileBagInfuseNeedKey".Translate();
++                return null;
++            }
+             bool nanoBuiltInPlug = nano != null && nano.AddedPlug;
+             if (!nanoBuiltInPlug && FluidInfusionUtility.IsChamberSealed(target, FluidInfusionChamber.Anus))
+                 return "MilkCum.SterileBagInfuseBlocked".Translate();
+@@ -149,13 +156,13 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
+         }
+         if (chamber == FluidInfusionChamber.Womb)
+         {
+-            bool genitalsLocked = nano != null && nano.GenitalsLocked && !nano.OpenGenitals;
+-            if (genitalsLocked)
++            PartAccessState genState = PartAccessUtility.Get(target, BodyAccessPart.Genitals);
++            if (genState.PhysicallyBlocked)
+             {
+                 bool keyholder = actor != target && AccessGate.CanUnlockPart(actor, target, AccessGatePart.Genitals);
+                 if (!keyholder) return "MilkCum.SterileBagInfuseNeedKey".Translate();
+             }
+-            else if (FluidInfusionUtility.HasVaginalPlug(target) && !(nano != null && nano.OpenGenitals))
++            else if (FluidInfusionUtility.HasVaginalPlug(target) && !genState.Open)
+                 return "MilkCum.SterileBagInfuseBlocked".Translate();
+         }
+         return null;
+@@ -168,21 +175,31 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
+         if (bagComp == null || bagComp.IsEmpty)
+         { Messages.Message("MilkCum.SterileBagEmptyNeedFluid".Translate(), MessageTypeDefOf.RejectInput, false); return; }
+         var nano = NanoBodysuitUtility.GetWornComp(target);
++        PartAccessState chamberState = chamber == FluidInfusionChamber.Anus
++            ? PartAccessUtility.Get(target, BodyAccessPart.Anus)
++            : PartAccessUtility.Get(target, BodyAccessPart.Genitals);
+         if (chamber == FluidInfusionChamber.Anus)
+         {
+-            bool nanoBuiltInPlug = nano != null && nano.AddedPlug;
+-            if (!nanoBuiltInPlug && FluidInfusionUtility.IsChamberSealed(target, FluidInfusionChamber.Anus))
+-            { Messages.Message("MilkCum.SterileBagInfuseBlocked".Translate(), MessageTypeDefOf.RejectInput, false); return; }
++            if (chamberState.PhysicallyBlocked)
++            {
++                bool keyholder = actor != target && AccessGate.CanUnlockPart(actor, target, AccessGatePart.Anus);
++                if (!keyholder) { Messages.Message("MilkCum.SterileBagInfuseNeedKey".Translate(), MessageTypeDefOf.RejectInput, false); return; }
++            }
++            else
++            {
++                bool nanoBuiltInPlug = nano != null && nano.AddedPlug;
++                if (!nanoBuiltInPlug && FluidInfusionUtility.IsChamberSealed(target, FluidInfusionChamber.Anus))
++                { Messages.Message("MilkCum.SterileBagInfuseBlocked".Translate(), MessageTypeDefOf.RejectInput, false); return; }
++            }
+         }
+         else if (chamber == FluidInfusionChamber.Womb)
+         {
+-            bool genitalsLocked = nano != null && nano.GenitalsLocked && !nano.OpenGenitals;
+-            if (genitalsLocked)
++            if (chamberState.PhysicallyBlocked)
+             {
+                 bool keyholder = actor != target && AccessGate.CanUnlockPart(actor, target, AccessGatePart.Genitals);
+                 if (!keyholder) { Messages.Message("MilkCum.SterileBagInfuseNeedKey".Translate(), MessageTypeDefOf.RejectInput, false); return; }
+             }
+-            else if (FluidInfusionUtility.HasVaginalPlug(target) && !(nano != null && nano.OpenGenitals))
++            else if (FluidInfusionUtility.HasVaginalPlug(target) && !chamberState.Open)
+             { Messages.Message("MilkCum.SterileBagInfuseBlocked".Translate(), MessageTypeDefOf.RejectInput, false); return; }
+         }
+         void Do()
+@@ -197,8 +214,9 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
+                 if (added < took - 0.0001f) bagComp.Add(kind, took - added, src);
+             }
+         }
+-        bool needWalk = nano != null && nano.GenitalsLocked && !nano.OpenGenitals && chamber == FluidInfusionChamber.Womb;
+-        if (!needWalk) Do(); else CatheterControlDispatch.TryApply(actor, target, Do, part: AccessGatePart.Genitals);
++        bool needWalk = chamberState.PhysicallyBlocked && (chamber == FluidInfusionChamber.Womb || chamber == FluidInfusionChamber.Anus);
++        AccessGatePart dispatchPart = chamber == FluidInfusionChamber.Anus ? AccessGatePart.Anus : AccessGatePart.Genitals;
++        if (!needWalk) Do(); else CatheterControlDispatch.TryApply(actor, target, Do, part: dispatchPart);
+     }
+ 
+     /// <summary>挂袋/取袋的锁权限：未上锁时本人可自控；上锁时本人不可，他人须经 AccessGate 判定为该部位持钥人（含远程产主）。</summary>
+@@ -212,19 +230,7 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
+     }
+ 
+     static void PlaceBagWithWearer(Pawn wearer, Thing bag)
+-    {
+-        if (wearer == null || bag == null || bag.Destroyed) return;
+-        ThingOwner inv = wearer.inventory?.innerContainer;
+-        if (inv != null && inv.Contains(bag)) return;
+-        if (bag.holdingOwner != null && bag.holdingOwner != inv)
+-            bag.holdingOwner.Remove(bag);
+-        if (bag.Spawned) bag.DeSpawn();
+-        if (inv != null && bag.holdingOwner == null && inv.TryAdd(bag, false)) return;
+-        if (bag.holdingOwner != null) return;
+-        Map map = wearer.MapHeld;
+-        if (map != null)
+-            GenPlace.TryPlaceThing(bag, wearer.PositionHeld, map, ThingPlaceMode.Near);
+-    }
++        => CatheterUtility.MoveBagToWearerInventory(wearer, bag, dropNearIfFull: true);
+ 
+     static Thing FindBagInInventory(Pawn pawn)
+     {
+diff --git a/Source/MilkCum/UI/FluidAccessSnapshot.cs b/Source/MilkCum/UI/FluidAccessSnapshot.cs
+index e272354d..a1fb749d 100644
+--- a/Source/MilkCum/UI/FluidAccessSnapshot.cs
++++ b/Source/MilkCum/UI/FluidAccessSnapshot.cs
+@@ -533,8 +533,12 @@ public sealed class FluidAccessSnapshot
+ 
+     static void FillBladder(Pawn pawn, Comp_NanoBodysuit nano, FluidAccessSnapshot s)
+     {
+-        bool hasCatheter = MilkCum.Milk.Fluids.CatheterUtility.TryGetActiveCatheter(
+-            pawn, out bool valveOpen, out bool cathLocked, out Thing bag, out var hang);
++        bool valveOpen = false, cathLocked = false;
++        Thing bag = null;
++        MilkCum.Milk.Fluids.BagHangPosition hang = MilkCum.Milk.Fluids.BagHangPosition.None;
++        bool hasCatheter = !MilkCum.Milk.Fluids.CatheterUtility.IsBuiltInHiddenByOpenUrethra(pawn)
++            && MilkCum.Milk.Fluids.CatheterUtility.TryGetActiveCatheter(
++                pawn, out valveOpen, out cathLocked, out bag, out hang);
+         var bladder = MilkCum.Milk.Fluids.FluidInfusionUtility.TryGet(pawn, MilkCum.Milk.Fluids.FluidInfusionChamber.Bladder);
+         float sev = bladder?.parent?.Severity ?? 0f;
+ 
+@@ -948,11 +952,13 @@ public sealed class FluidAccessSnapshot
+             case PumpExternalConnection.BedsideStation:
+                 if (bagOrStation != null)
+                 {
+-                    var pwr = bagOrStation.TryGetComp<CompPowerTrader>();
+-                    string pwrStr = pwr != null && pwr.PowerOn
++                    var st = bagOrStation.TryGetComp<Comp_BedsideStationStorage>();
++                    bool isPowered = st != null
++                        ? st.IsPowered
++                        : (bagOrStation.TryGetComp<CompPowerTrader>()?.PowerOn ?? true);
++                    string pwrStr = isPowered
+                         ? "MilkCum.FluidAccessExtPowerOn".Translate()
+                         : "MilkCum.FluidAccessExtPowerOff".Translate();
+-                    var st = bagOrStation.TryGetComp<Comp_BedsideStationStorage>();
+                     string capStr = st != null ? $" ({st.StackCount}/{st.Props.maxStacks})" : "";
+                     sb.Append("\n").Append("MilkCum.FluidAccessExtBedside".Translate(bagOrStation.LabelCap)).Append(" · ").Append(pwrStr).Append(capStr);
+                 }
+diff --git a/Source/MilkCum/UI/FluidAccessUiHelper.cs b/Source/MilkCum/UI/FluidAccessUiHelper.cs
+index 0fa060d9..39a3a994 100644
+--- a/Source/MilkCum/UI/FluidAccessUiHelper.cs
++++ b/Source/MilkCum/UI/FluidAccessUiHelper.cs
+@@ -14,42 +14,7 @@ public static class FluidAccessUiHelper
+     /// 阶段一已并入 AnusLocked；含 UrethraLocked。
+     /// </summary>
+     public static bool HasAnyAccessLockOrSeal(Pawn pawn)
+-    {
+-        if (pawn == null) return false;
+-
+-        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(pawn);
+-        if (nano != null)
+-        {
+-            if (nano.HoodLocked || nano.BreastsLocked || nano.GenitalsLocked || nano.AnusLocked || nano.UrethraLocked)
+-                return true;
+-            // 头套封嘴也算封堵入口
+-            if (nano.MouthCovered && nano.IsHololocked)
+-                return true;
+-        }
+-
+-        if (RjwBondageHelper.GetWornLockedPortablePump(pawn) != null)
+-            return true;
+-        if (RjwBondageHelper.IsLockedPumpSealed(pawn))
+-            return true;
+-
+-        // 带锁衣物（贞操带等）与导尿管类装备
+-        if (pawn.apparel?.WornApparel != null)
+-        {
+-            for (int i = 0; i < pawn.apparel.WornApparel.Count; i++)
+-            {
+-                Apparel ap = pawn.apparel.WornApparel[i];
+-                if (ap == null) continue;
+-                if (Comp_LockableApparel.IsLockedApparel(ap))
+-                    return true;
+-                string dn = ap.def?.defName ?? "";
+-                if (dn.IndexOf("Catheter", System.StringComparison.OrdinalIgnoreCase) >= 0)
+-                    return true;
+-                if (dn.IndexOf("Chastity", System.StringComparison.OrdinalIgnoreCase) >= 0)
+-                    return true;
+-            }
+-        }
+-        return false;
+-    }
++        => pawn != null && (AccessGate.HasRelevantLock(pawn) || PartAccessUtility.AnyLockedOrBlocked(pawn));
+ 
+     /// <summary>机械体或 Anomaly 收容实体需要选中底栏 Gizmo（不进 RJW 三表）。</summary>
+     public static bool NeedsSelectedFluidAccessGizmo(Pawn pawn)
+diff --git a/Source/MilkCum/UI/PawnColumnWorker_ProducerRestrictions.cs b/Source/MilkCum/UI/PawnColumnWorker_ProducerRestrictions.cs
+index 452ce413..65049afe 100644
+--- a/Source/MilkCum/UI/PawnColumnWorker_ProducerRestrictions.cs
++++ b/Source/MilkCum/UI/PawnColumnWorker_ProducerRestrictions.cs
+@@ -164,7 +164,7 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
+         int suck = CountAlive(comp?.allowedSucklers);
+         int hand = CountAlive(comp?.allowedHandMilkers);
+         int mach = CountAlive(comp?.allowedMachineMilkers);
+-        int eat = CountAlive(comp?.allowedConsumers) + CountAlive(comp?.allowedCumConsumers);
++        int eat = CountAliveUnion(comp?.allowedConsumers, comp?.allowedCumConsumers);
+         c = new CellCache
+         {
+             tick = tick,
+@@ -209,6 +209,19 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
+         return n;
+     }
+ 
++    static int CountAliveUnion(IEnumerable<Pawn> a, IEnumerable<Pawn> b)
++    {
++        if (a == null && b == null) return 0;
++        var seen = new HashSet<Pawn>();
++        if (a != null)
++            foreach (Pawn p in a)
++                if (p != null && !p.Destroyed) seen.Add(p);
++        if (b != null)
++            foreach (Pawn p in b)
++                if (p != null && !p.Destroyed) seen.Add(p);
++        return seen.Count;
++    }
++
+     static void DrawSelfBadge(Rect r, string text, bool on)
+     {
+         Widgets.DrawBoxSolid(r, on ? BadgeOnBg : BadgeOffBg);
+diff --git a/Source/MilkCum/UI/Widget_AdvancedSettings.cs b/Source/MilkCum/UI/Widget_AdvancedSettings.cs
+index e83e8749..8772ec87 100644
+--- a/Source/MilkCum/UI/Widget_AdvancedSettings.cs
++++ b/Source/MilkCum/UI/Widget_AdvancedSettings.cs
+@@ -215,12 +215,14 @@ public class Widget_AdvancedSettings
+         Rect blacklistLabel = list.GetRect(Text.LineHeight);
+         Widgets.Label(blacklistLabel, "MilkCum.FluidRecipeBlacklist".Translate());
+         TooltipHandler.TipRegion(blacklistLabel, "MilkCum.FluidRecipeBlacklistDesc".Translate());
++        bool prevBlacklistFocus = GUI.GetNameOfFocusedControl() == "MilkCum_FluidRecipeBlacklist";
++        GUI.SetNextControlName("MilkCum_FluidRecipeBlacklist");
+         string edited = list.TextEntry(fluidRecipeBlacklistBuffer);
++        bool curBlacklistFocus = GUI.GetNameOfFocusedControl() == "MilkCum_FluidRecipeBlacklist";
+         if (edited != fluidRecipeBlacklistBuffer)
+-        {
+             fluidRecipeBlacklistBuffer = edited;
++        if (prevBlacklistFocus && !curBlacklistFocus)
+             ApplyFluidRecipeBlacklist(normalizeBuffer: false);
+-        }
+         list.Gap(2f);
+     }
+ 
+@@ -438,21 +440,15 @@ public class Widget_AdvancedSettings
+         Widgets.Label(rFilth.LeftHalf(), "MilkCum.OverflowFilthDefName".Translate());
+         string previousFilth = overflowFilthBuffer;
+         overflowFilthBuffer = Widgets.TextField(rFilth.RightHalf(), overflowFilthBuffer, 64);
+-        if (overflowFilthBuffer != previousFilth)
++        string trimmedFilth = overflowFilthBuffer?.Trim() ?? "";
++        bool filthValid = string.IsNullOrEmpty(trimmedFilth) || DefDatabase<ThingDef>.GetNamedSilentFail(trimmedFilth) != null;
++        if (overflowFilthBuffer != previousFilth && !string.IsNullOrEmpty(trimmedFilth) && filthValid)
++            MilkCumSettings.overflowFilthDefName = trimmedFilth;
++        if (!filthValid)
+         {
+-            string trimmed = overflowFilthBuffer?.Trim() ?? "";
+-            if (!string.IsNullOrEmpty(trimmed))
+-            {
+-                // BUG-13：defName 校验，无效输入不落盘并提示。
+-                if (DefDatabase<ThingDef>.GetNamedSilentFail(trimmed) != null)
+-                    MilkCumSettings.overflowFilthDefName = trimmed;
+-                else
+-                {
+-                    GUI.color = Color.red;
+-                    list.Label("MilkCum.OverflowFilthInvalid".Translate());
+-                    GUI.color = Color.white;
+-                }
+-            }
++            GUI.color = Color.red;
++            list.Label("MilkCum.OverflowFilthInvalid".Translate());
++            GUI.color = Color.white;
+         }
+         list.Gap(2f);
+         GUI.color = Color.gray;
+@@ -601,7 +597,10 @@ public class Widget_AdvancedSettings
+     {
+         if (overflowFilthBuffer == null) return;
+         string trimmed = overflowFilthBuffer.Trim();
+-        MilkCumSettings.overflowFilthDefName = string.IsNullOrEmpty(trimmed) ? "Filth_Vomit" : trimmed;
++        if (string.IsNullOrEmpty(trimmed))
++            MilkCumSettings.overflowFilthDefName = "Filth_Vomit";
++        else if (DefDatabase<ThingDef>.GetNamedSilentFail(trimmed) != null)
++            MilkCumSettings.overflowFilthDefName = trimmed;
+         overflowFilthBuffer = MilkCumSettings.overflowFilthDefName;
+     }
+ }
+diff --git a/Source/MilkCum/UI/Widget_BreastfeedSettings.cs b/Source/MilkCum/UI/Widget_BreastfeedSettings.cs
+index 2ca9c20f..b600a096 100644
+--- a/Source/MilkCum/UI/Widget_BreastfeedSettings.cs
++++ b/Source/MilkCum/UI/Widget_BreastfeedSettings.cs
+@@ -35,7 +35,7 @@ public class Widget_BreastfeedSettings
+         if (animalBreastfeed != null)
+             animalBreastfeed.BabyAge = ReadCommitted(bufferAnimalBabyAge, animalBreastfeed.BabyAge, lastAnimalBabyAge, 0f, 0.2f, belowMinUsesFallback: false);
+         if (mechanoidBreastfeed != null)
+-            mechanoidBreastfeed.BabyAge = ReadCommitted(bufferMechBabyAge, mechanoidBreastfeed.BabyAge, lastMechBabyAge, 0f, 99999f, belowMinUsesFallback: false);
++            mechanoidBreastfeed.BabyAge = ReadCommitted(bufferMechBabyAge, mechanoidBreastfeed.BabyAge, lastMechBabyAge, 0f, 0f, belowMinUsesFallback: false);
+         bufferEnergy = null;
+         bufferTime = null;
+         bufferAnimalBabyAge = null;
+diff --git a/Source/MilkCum/UI/Widget_MilkTagsTable.cs b/Source/MilkCum/UI/Widget_MilkTagsTable.cs
+index 2a0a8ee8..3199f566 100644
+--- a/Source/MilkCum/UI/Widget_MilkTagsTable.cs
++++ b/Source/MilkCum/UI/Widget_MilkTagsTable.cs
+@@ -23,6 +23,7 @@ public class Widget_MilkTagsTable
+     // OPT-01：标签列表与 Def 查找缓存，仅在源字典数量变化时重建，避免每帧 LINQ + DefDatabase 查找。
+     List<MilkTag> _tagsCache;
+     int _tagsCacheKey = -1;
++    int _tagsProductsHash = -1;
+     readonly Dictionary<string, ThingDef> _defCache = new();
+ 
+     public Widget_MilkTagsTable(Dictionary<string, RaceMilkType> namesToProducts, Dictionary<string, MilkTag> productsToTags)
+@@ -41,9 +42,14 @@ public class Widget_MilkTagsTable
+ 
+     public void Draw(Rect inRect)
+     {
+-        if (_tagsCache == null || _tagsCacheKey != namesToProducts.Count)
++        int productsHash = namesToProducts.Count;
++        foreach (RaceMilkType rmt in namesToProducts.Values)
++            if (rmt?.milkTypeDefName != null)
++                productsHash = unchecked(productsHash * 31 + rmt.milkTypeDefName.GetHashCode());
++        if (_tagsCache == null || _tagsCacheKey != namesToProducts.Count || _tagsProductsHash != productsHash)
+         {
+             _tagsCacheKey = namesToProducts.Count;
++            _tagsProductsHash = productsHash;
+             _tagsCache = namesToProducts.Values
+                 .Where(product => product != null && product.milkTypeDefName != null)
+                 .Select(product => new MilkTag(product.milkTypeDefName))
+diff --git a/Source/MilkCum/UI/Widget_MilkableTable.cs b/Source/MilkCum/UI/Widget_MilkableTable.cs
+index f724e603..b2b8cd84 100644
+--- a/Source/MilkCum/UI/Widget_MilkableTable.cs
++++ b/Source/MilkCum/UI/Widget_MilkableTable.cs
+@@ -107,9 +107,9 @@ public class Widget_MilkableTable
+         }
+         List<ThingDef> list = cachedFilteredRows;
+ 
+-        DrawHeaderRow(new Rect(rect.x, rect.y, rect.width, UNIT_SIZE));
+-        // 命中数提示
+-        Rect countR = new(rect.xMax - 120f, rect.y, 110f, UNIT_SIZE);
++        DrawHeaderRow(new Rect(rect.x, rect.y, Mathf.Max(0f, rect.width - 116f), UNIT_SIZE));
++        // 命中数提示（与表头右侧留开间距，避免窄窗遮挡“产量”列头）
++        Rect countR = new(rect.xMax - 112f, rect.y, 108f, UNIT_SIZE);
+         Text.Font = GameFont.Tiny;
+         GUI.color = Color.gray;
+         Text.Anchor = TextAnchor.MiddleRight;
+@@ -157,8 +157,11 @@ public class Widget_MilkableTable
+                         Widgets.DrawHighlight(row);
+                     bool wasMilkable = product.isMilkable;
+                     DrawDataRow(row, pawnDef, product);
+-                    if (wasMilkable != product.isMilkable)
+-                        InvalidateFilterCache();
++                    if (wasMilkable != product.isMilkable && raceFilter == RaceFilter.MilkableOnly)
++                    {
++                        cachedFilteredRows = null;
++                        cachedFilterKey = null;
++                    }
+                     y += UNIT_SIZE;
+                     i++;
+                 }
+@@ -290,8 +293,20 @@ public class Widget_MilkableTable
+         }
+     }
+ 
++    void EnsureAllPawnDefsInitialized()
++    {
++        if (MilkCumSettings.pawnDefs == null) return;
++        foreach (ThingDef pawnDef in MilkCumSettings.pawnDefs)
++        {
++            if (pawnDef?.defName == null) continue;
++            if (!namesToProducts.ContainsKey(pawnDef.defName))
++                namesToProducts[pawnDef.defName] = MilkCumSettings.GetDefaultMilkProduct(pawnDef);
++        }
++    }
++
+     void AllowMilkAll()
+     {
++        EnsureAllPawnDefsInitialized();
+         foreach (string defName in namesToProducts.Keys.ToList())
+         {
+             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+@@ -310,6 +325,7 @@ public class Widget_MilkableTable
+ 
+     void ForbidMilkAll()
+     {
++        EnsureAllPawnDefsInitialized();
+         foreach (string defName in namesToProducts.Keys.ToList())
+             namesToProducts[defName].isMilkable = false;
+     }
+diff --git a/Source/MilkCum/UI/Window_ProducerRestrictions.Cards.cs b/Source/MilkCum/UI/Window_ProducerRestrictions.Cards.cs
+index 016fcde7..a011b505 100644
+--- a/Source/MilkCum/UI/Window_ProducerRestrictions.Cards.cs
++++ b/Source/MilkCum/UI/Window_ProducerRestrictions.Cards.cs
+@@ -302,8 +302,9 @@ public partial class Window_ProducerRestrictions
+         float colH;
+         if (isWear)
+         {
+-            // #5 活体衣三栏动态算高，避免新增总锁/无菌袋按钮溢出
+-            float extraBag = s.Nano != null ? (HasSterileBagHung(out _) ? 78f : 52f) : 0f;
++            // #5 活体衣三栏动态算高，避免新增总锁/无菌袋按钮溢出（含总锁按钮 26f）
++            float extraMaster = s.Nano != null && s.Nano.IsHololocked && s.Nano.Suit != null ? 26f : 0f;
++            float extraBag = s.Nano != null ? extraMaster + (HasSterileBagHung(out _) ? 78f : 52f) : 0f;
+             colH = Mathf.Max(WearDetailExpandedH - headH - pad * 2f - 8f, 180f + extraBag);
+         }
+         else
+@@ -574,8 +575,6 @@ public partial class Window_ProducerRestrictions
+             {
+                 bool next = !nano.HoodLocked;
+                 ApplyWearChange(nano.HoodLocked, () => nano.SetHoodLocked(next));
+-                InvalidateSnapshot();
+-                NotifyStateChanged(producer);
+             }
+             y3 += 26f;
+         }
+@@ -595,8 +594,8 @@ public partial class Window_ProducerRestrictions
+                         Thing bag = CatheterUtility.TryDetachBag(producer, byKeyholder: true);
+                         if (bag == null && nano.AttachedSterileBag != null)
+                             bag = nano.DetachSterileBag();
+-                        if (bag != null && producer.Map != null)
+-                            GenPlace.TryPlaceThing(bag, producer.Position, producer.Map, ThingPlaceMode.Near);
++                        if (bag != null)
++                            CatheterUtility.MoveBagToWearerInventory(producer, bag, dropNearIfFull: true);
+                     }
+                     else if (!TryHangSterileBagFromUi(out string fail))
+                         Messages.Message(fail ?? "MilkCum.SterileBagNeedCatheter".Translate(), producer, MessageTypeDefOf.RejectInput, false);
+@@ -605,7 +604,7 @@ public partial class Window_ProducerRestrictions
+                 }, AccessGatePart.Urethra);
+             }
+             y3 += 26f;
+-            if (hung)
++            if (hung && !CatheterUtility.IsBuiltInHiddenByOpenUrethra(producer))
+             {
+                 CatheterUtility.TryGetActiveCatheter(producer, out _, out _, out _, out var curHang);
+                 bool isHigh = curHang == BagHangPosition.HighInfuse;
+@@ -1033,8 +1032,8 @@ public partial class Window_ProducerRestrictions
+                         if (n?.AttachedSterileBag != null)
+                             bag = n.DetachSterileBag();
+                     }
+-                    if (bag != null && producer.Map != null)
+-                        GenPlace.TryPlaceThing(bag, producer.Position, producer.Map, ThingPlaceMode.Near);
++                    if (bag != null)
++                        CatheterUtility.MoveBagToWearerInventory(producer, bag, dropNearIfFull: true);
+                 }
+                 else if (!TryHangSterileBagFromUi(out string fail))
+                     Messages.Message(fail ?? "MilkCum.SterileBagNeedCatheter".Translate(), producer, MessageTypeDefOf.RejectInput, false);
+@@ -1066,32 +1065,41 @@ public partial class Window_ProducerRestrictions
+     float DrawStandalonePumpButtons(float x, float by, float bh, bool pumpOn, bool forced, bool locked,
+         Action<bool> setOn, Action<bool> setForced, AccessGatePart part)
+     {
++        // 独立上锁便携泵仅实体匹配 Holokey 可开关/切档，远程产主不可直接控制。
++        Apparel pumpApp = part == AccessGatePart.Breasts ? StandaloneBreastPump(producer) : StandaloneGenitalPump(producer);
++        bool canOperate = !locked || (actor != null && AccessGate.HoldsLockedGearKey(actor, pumpApp));
++        string needKeyTip = "MilkCum.PortablePumpNeedKeyOperator".Translate();
++
+         string pumpLab = pumpOn ? "MilkCum.FluidAccessBreastPumpToOff".Translate() : "MilkCum.FluidAccessBreastPumpToOn".Translate();
+-        if (DrawStyledButton(new Rect(x, by, 68f, bh), pumpLab, pumpOn ? BtnOnBg : BtnBaseBg, pumpOn ? BtnOnBorder : BtnBaseBorder, pumpOn ? Color.white : BtnBaseText))
++        Rect pumpRect = new(x, by, 68f, bh);
++        if (!canOperate)
+         {
+-            bool next = !pumpOn;
+-            CatheterControlDispatch.TryApplyPartControl(actor, producer, locked, () =>
+-            {
+-                setOn(next);
+-                InvalidateSnapshot();
+-                NotifyStateChanged(producer);
+-            }, part);
++            DrawStyledButton(pumpRect, pumpLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
++            TooltipHandler.TipRegion(pumpRect, needKeyTip);
++        }
++        else if (DrawStyledButton(pumpRect, pumpLab, pumpOn ? BtnOnBg : BtnBaseBg, pumpOn ? BtnOnBorder : BtnBaseBorder, pumpOn ? Color.white : BtnBaseText))
++        {
++            setOn(!pumpOn);
++            InvalidateSnapshot();
++            NotifyStateChanged(producer);
+         }
+         x += 72f;
+         string modeLab = forced ? "MilkCum.FluidAccessPumpForced".Translate() : "MilkCum.FluidAccessPumpBasic".Translate();
+-        bool modeEnabled = pumpOn && locked;
++        Rect modeRect = new(x, by, 54f, bh);
++        bool modeEnabled = pumpOn && locked && canOperate;
+         if (!modeEnabled)
+-            DrawStyledButton(new Rect(x, by, 54f, bh), modeLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
+-        else if (DrawStyledButton(new Rect(x, by, 54f, bh), modeLab, forced ? BtnPurpleOnBg : BtnOnBg, forced ? BtnPurpleOnBorder : BtnOnBorder, forced ? BtnPurpleOnText : Color.white))
++        {
++            DrawStyledButton(modeRect, modeLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
++            if (pumpOn && locked && !canOperate)
++                TooltipHandler.TipRegion(modeRect, needKeyTip);
++        }
++        else if (DrawStyledButton(modeRect, modeLab, forced ? BtnPurpleOnBg : BtnOnBg, forced ? BtnPurpleOnBorder : BtnOnBorder, forced ? BtnPurpleOnText : Color.white))
+         {
+             bool nextForced = !forced;
+-            CatheterControlDispatch.TryApplyPartControl(actor, producer, locked, () =>
+-            {
+-                if (nextForced) setOn(true);
+-                setForced(nextForced);
+-                InvalidateSnapshot();
+-                NotifyStateChanged(producer);
+-            }, part);
++            if (nextForced) setOn(true);
++            setForced(nextForced);
++            InvalidateSnapshot();
++            NotifyStateChanged(producer);
+         }
+         x += 58f;
+         return x;
+diff --git a/Source/MilkCum/UI/Window_ProducerRestrictions.Table.cs b/Source/MilkCum/UI/Window_ProducerRestrictions.Table.cs
+index 38f7dc8e..13c7e7f7 100644
+--- a/Source/MilkCum/UI/Window_ProducerRestrictions.Table.cs
++++ b/Source/MilkCum/UI/Window_ProducerRestrictions.Table.cs
+@@ -238,32 +238,6 @@ public partial class Window_ProducerRestrictions
+         }
+     }
+ 
+-    void BulkSetColumn(List<Pawn> list, bool on, Func<Pawn, bool> canToggle)
+-    {
+-        comp?.EnsureAllowedLists();
+-        if (list == null || canToggle == null) return;
+-        bool any = false;
+-        foreach (Pawn p in GetRowsCached())
+-        {
+-            if (!canToggle(p)) continue;
+-            if (on)
+-            {
+-                if (!list.Contains(p))
+-                {
+-                    list.Add(p);
+-                    any = true;
+-                }
+-            }
+-            else if (list.Remove(p))
+-                any = true;
+-        }
+-        if (any)
+-        {
+-            SoundDefOf.Click.PlayOneShotOnCamera();
+-            InvalidateRows();
+-        }
+-    }
+-
+     static string RelationLabel(Pawn producer, Pawn other)
+     {
+         if (producer?.relations == null || other == null)
+@@ -284,7 +258,7 @@ public partial class Window_ProducerRestrictions
+     {
+         if (p == null) return null;
+         if (producer != null && p == producer) return "MilkCum.RestrictRoleProducer".Translate();
+-        if (producer != null && HasAnyRelevantLock(producer) && ActorHasKeyForProducer(p, producer))
++        if (producer != null && AccessGate.HasRelevantLock(producer) && AccessGate.IsKeyholderFor(p, producer))
+             return "MilkCum.FluidAccessTagKey".Translate();
+         if (p.IsPrisonerOfColony) return "MilkCum.RestrictRolePrisoner".Translate();
+         if (p.IsSlaveOfColony) return "MilkCum.RestrictRoleSlave".Translate();
+@@ -292,21 +266,6 @@ public partial class Window_ProducerRestrictions
+         return null;
+     }
+ 
+-
+-    static bool HasAnyRelevantLock(Pawn producer)
+-    {
+-        if (producer == null) return false;
+-        if (BreastAccess.WearerHasAccessGate(producer)) return true;
+-        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(producer);
+-        if (nano != null && (nano.IsHololocked || nano.HoodLocked || nano.BreastsLocked || nano.GenitalsLocked
+-            || nano.UrethraLocked || nano.AnusLocked))
+-            return true;
+-        if (CatheterControlDispatch.IsCatheterLocked(producer)) return true;
+-        Apparel genitalPump = Comp_PortableGenitalPumpBase.GetWornGenitalPump(producer, lockedOnly: true);
+-        if (genitalPump != null && !NanoBodysuitUtility.IsNanoSuit(genitalPump)) return true;
+-        return false;
+-    }
+-
+     static Apparel StandaloneGenitalPump(Pawn producer)
+     {
+         Apparel pump = Comp_PortableGenitalPumpBase.GetWornGenitalPump(producer);
+@@ -321,27 +280,6 @@ public partial class Window_ProducerRestrictions
+         return pump;
+     }
+ 
+-    static bool ActorHasKeyForProducer(Pawn actor, Pawn producer)
+-    {
+-        if (actor == null || producer == null) return false;
+-        // 与 AccessGate 统一：只有装备确实处于上锁状态时，持匹配钥匙才算持钥人（未上锁装备不算）。
+-        Apparel pump = Comp_PortableBreastPump.GetWornBreastPump(producer);
+-        if (AccessGate.HoldsLockedGearKey(actor, pump))
+-            return true;
+-        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(producer);
+-        if (AccessGate.HoldsLockedGearKey(actor, nano?.Suit))
+-            return true;
+-        if (producer.apparel?.WornApparel != null)
+-        {
+-            for (int i = 0; i < producer.apparel.WornApparel.Count; i++)
+-            {
+-                if (AccessGate.HoldsLockedGearKey(actor, producer.apparel.WornApparel[i]))
+-                    return true;
+-            }
+-        }
+-        return false;
+-    }
+-
+     void DrawCheckColumn(Rect box, List<Pawn> list, Pawn p, bool enabled, string tip = null, bool lockOverride = false, bool forceOn = false, bool forceClosed = false)
+     {
+         if (lockOverride)
+@@ -442,12 +380,7 @@ public partial class Window_ProducerRestrictions
+     void DrawSelfHandCheck(Rect r, MilkSettings ms)
+     {
+         bool armBound = RjwBondageHelper.WearingArmbinder(producer);
+-        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(producer);
+-        Apparel bp = Comp_PortableBreastPump.GetWornBreastPump(producer);
+-        bool standalonePumpLocked = bp != null && !NanoBodysuitUtility.IsNanoSuit(bp)
+-            && bp.TryGetComp<Comp_PortableBreastPump>()?.IsLockedPump == true
+-            && Comp_LockableApparel.IsLockedApparel(bp);
+-        bool partLocked = (nano != null && nano.BreastsLocked) || standalonePumpLocked;
++        bool partLocked = PartAccessUtility.Get(producer, BodyAccessPart.Breasts).Locked;
+         // 可选性跟胸部位锁或独立上锁乳泵（+缚手）；写入仍是 allowSelfHand，不改锁/泵按钮
+         bool locked = armBound || partLocked;
+         bool hand = locked ? false : ms.allowSelfHand;
+@@ -466,12 +399,7 @@ public partial class Window_ProducerRestrictions
+ 
+     void DrawSelfMachineCheck(Rect r, MilkSettings ms)
+     {
+-        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(producer);
+-        Apparel bp = Comp_PortableBreastPump.GetWornBreastPump(producer);
+-        bool standalonePumpLocked = bp != null && !NanoBodysuitUtility.IsNanoSuit(bp)
+-            && bp.TryGetComp<Comp_PortableBreastPump>()?.IsLockedPump == true
+-            && Comp_LockableApparel.IsLockedApparel(bp);
+-        bool partLocked = (nano != null && nano.BreastsLocked) || standalonePumpLocked;
++        bool partLocked = PartAccessUtility.Get(producer, BodyAccessPart.Breasts).Locked;
+         bool locked = partLocked;
+         bool mach = locked ? false : ms.allowSelfMachine;
+         string machLab = "MilkCum.RestrictSelfMachine".Translate();
+diff --git a/Source/MilkCum/UI/Window_ProducerRestrictions.cs b/Source/MilkCum/UI/Window_ProducerRestrictions.cs
+index bbf5718e..07e0dfa1 100644
+--- a/Source/MilkCum/UI/Window_ProducerRestrictions.cs
++++ b/Source/MilkCum/UI/Window_ProducerRestrictions.cs
+@@ -212,7 +212,7 @@ public partial class Window_ProducerRestrictions : Window
+             _ => "MilkCum.FluidAccessScopeAll".Translate(),
+         };
+         Widgets.Label(new Rect(inRect.x, y, inRect.width, 18f), "MilkCum.FluidAccessFilterScope".Translate(scopeName));
+-        y += 16f;
++        y += 18f;
+         Text.Font = GameFont.Small;
+         float searchW = Mathf.Min(200f, inRect.width * 0.42f);
+         Rect searchRect = new(inRect.xMax - searchW, y, searchW, QuickSearchWidget.WidgetHeight);
+@@ -330,17 +330,18 @@ public partial class Window_ProducerRestrictions : Window
+             bool genitalLock = AccessGate.HasPartWhitelistLock(producer, AccessGatePart.Genitals);
+             bool hasLock = breastLock;
+             bool isProducerRow = p == producer;
+-            // 仅在该部位仍锁着时：持钥/产主行强制勾上锁死；其他人关闭。解锁后恢复原勾选，可再改。不删名单。
+-            bool forceLockOn = hasLock && (ActorHasKeyForProducer(p, producer) || isProducerRow);
++            // 仅在该部位仍锁着时：该部位持钥/产主行强制勾上锁死；其他人关闭。解锁后恢复原勾选，可再改。不删名单。
++            bool breastKey = AccessGate.IsKeyholderForPart(p, producer, AccessGatePart.Breasts);
++            bool genitalKey = AccessGate.IsKeyholderForPart(p, producer, AccessGatePart.Genitals);
++            bool forceLockOn = hasLock && (breastKey || isProducerRow);
+             bool forceClosed = hasLock && !forceLockOn;
+-            bool cumForceOn = genitalLock && (ActorHasKeyForProducer(p, producer) || isProducerRow);
++            bool cumForceOn = genitalLock && (genitalKey || isProducerRow);
+             bool cumForceClosed = genitalLock && !cumForceOn;
+             if (milkCols || bothOverview)
+             {
+                 bool canReach = AccessGate.CanReachBreasts(p, producer, out _);
+                 // 无钥匙时灰勾；持钥/产主行强制勾上并锁死；有锁时其他人关闭
+-                bool noKey = sealPresent && !ActorHasKeyForProducer(p, producer)
+-                    && !AccessGate.CanReachBreasts(p, producer, out _) && !forceLockOn && !forceClosed;
++                bool noKey = sealPresent && !breastKey && !canReach && !forceLockOn && !forceClosed;
+                 string noKeyTip = noKey ? "MilkCum.RestrictOtherNoKeyTip".Translate() : null;
+                 bool lockOverride = noKey || forceLockOn || forceClosed;
+ 
+@@ -368,8 +369,8 @@ public partial class Window_ProducerRestrictions : Window
+             {
+                 List<Pawn> consumeList = mode == ConsumeLabelMode.Cum ? comp.allowedCumConsumers : comp.allowedConsumers;
+                 bool cumOnly = mode == ConsumeLabelMode.Cum;
+-                bool cForceOn = cumOnly ? cumForceOn : (bothOverview ? (forceLockOn || cumForceOn) : forceLockOn);
+-                bool cForceClosed = cumOnly ? cumForceClosed : (bothOverview ? (forceClosed || cumForceClosed) : forceClosed);
++                bool cForceOn = cumOnly ? cumForceOn : (bothOverview ? ((hasLock || genitalLock) && (forceLockOn || cumForceOn)) : forceLockOn);
++                bool cForceClosed = cumOnly ? cumForceClosed : (bothOverview ? ((hasLock && genitalLock) && !cForceOn) : forceClosed);
+                 DrawCheckColumn(new Rect(boxX, row.y + 3f, 24f, 24f), consumeList, p,
+                     IsConsumerCandidate(p) || (consumeList?.Contains(p) ?? false),
+                     lockOverride: cForceOn || cForceClosed,

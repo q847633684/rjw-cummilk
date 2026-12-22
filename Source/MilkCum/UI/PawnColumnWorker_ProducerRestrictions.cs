@@ -164,7 +164,7 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
         int suck = CountAlive(comp?.allowedSucklers);
         int hand = CountAlive(comp?.allowedHandMilkers);
         int mach = CountAlive(comp?.allowedMachineMilkers);
-        int eat = CountAlive(comp?.allowedConsumers) + CountAlive(comp?.allowedCumConsumers);
+        int eat = CountAliveUnion(comp?.allowedConsumers, comp?.allowedCumConsumers);
         c = new CellCache
         {
             tick = tick,
@@ -207,6 +207,19 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
             if (p != null && !p.Destroyed) n++;
         }
         return n;
+    }
+
+    static int CountAliveUnion(IEnumerable<Pawn> a, IEnumerable<Pawn> b)
+    {
+        if (a == null && b == null) return 0;
+        var seen = new HashSet<Pawn>();
+        if (a != null)
+            foreach (Pawn p in a)
+                if (p != null && !p.Destroyed) seen.Add(p);
+        if (b != null)
+            foreach (Pawn p in b)
+                if (p != null && !p.Destroyed) seen.Add(p);
+        return seen.Count;
     }
 
     static void DrawSelfBadge(Rect r, string text, bool on)
