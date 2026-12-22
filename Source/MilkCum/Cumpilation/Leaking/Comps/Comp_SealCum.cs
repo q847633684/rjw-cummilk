@@ -31,7 +31,10 @@ public class Comp_SealCum : ThingComp
     }
 
     /// <summary>阴道贞操带或塞子服饰（Cumpilation_Sealed）导致的封堵；无玩家开关。</summary>
-    public bool IsEffectivelySealed()
+    public bool IsEffectivelySealed() => IsSealed();
+
+    /// <summary>兼容原版 Cumpilation 接口（供 RJW parasite 等外部模组 Postfix 挂接阻断漏液）。</summary>
+    public bool IsSealed()
     {
         if (parent is not Pawn pawn) return false;
         if (RjwBondageHelper.WearingVaginaChastity(pawn)) return true;

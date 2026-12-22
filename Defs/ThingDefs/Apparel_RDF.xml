@@ -1596,6 +1596,8 @@
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>RDF_ArmoredVacSuit</defName>
+		<smeltable>false</smeltable>
+		<recipeMaker IsNull="True" />
 		<label>armored latex vacuum suit</label>
 		<description>A sealed pressure suit reinforced with powered plasteel armor plates. It combines strong vacuum protection, heavy thermal insulation and armor slightly above recon-grade protection, at the cost of substantial weight and reduced movement speed.</description>
 		<graphicData>
@@ -1655,6 +1657,8 @@
 
 	<ThingDef ParentName="HatMakeableBase">
 		<defName>RDF_ArmoredVacHelmet</defName>
+		<smeltable>false</smeltable>
+		<recipeMaker IsNull="True" />
 		<label>armored latex vacuum helmet</label>
 		<description>A sealed vacuum helmet reinforced with powered plasteel armor around the panoramic faceplate. It preserves the vacuum seal while providing slightly better protection than a recon helmet.</description>
 		<graphicData>
@@ -1703,6 +1707,8 @@
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>RDF_PetSuit</defName>
+		<smeltable>false</smeltable>
+		<recipeMaker IsNull="True" />
 		<label>active pet heavy exosuit</label>
 		<description>A sealed spacer-tier active latex heavy exosuit in fox pattern, integrating both armor plating and hood into a single shell. Powered servos boost carrying capacity at a slight movement cost. While worn its active latex decays slowly, performs emergency hemostasis, and can be maintained in an active latex immersion tube; locking the integrated hood seals the mouth and enables the automatic fluid feeding port.</description>
 		<tickerType>Rare</tickerType>

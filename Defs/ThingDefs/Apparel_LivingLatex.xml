@@ -6,6 +6,8 @@
 	     ============================================================ -->
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>LL_LivingLatexCatsuit</defName>
+		<smeltable>false</smeltable>
+		<recipeMaker IsNull="True" />
 		<label>active latex catsuit</label>
 		<description>A polished, active latex catsuit stabilized with neutroamine. Though worn as clothing, its adaptive structure protects like steel plate armor, can be fitted with a hololock, and performs emergency hemostasis at the cost of durability.</description>
 		<tickerType>Rare</tickerType>
@@ -83,6 +85,8 @@
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>LL_LivingLatexHarness</defName>
+		<smeltable>false</smeltable>
+		<recipeMaker IsNull="True" />
 		<label>active latex harness</label>
 		<description>A highly polished active latex harness. It offers no armor, but completes the active latex doll set.</description>
 		<tickerType>Rare</tickerType>
@@ -156,6 +160,8 @@
 
 	<ThingDef ParentName="HatMakeableBase">
 		<defName>LL_LivingLatexKittenMask</defName>
+		<smeltable>false</smeltable>
+		<recipeMaker IsNull="True" />
 		<label>active latex kitten mask</label>
 		<description>An active latex kitten mask stabilized with neutroamine. Its adaptive material protects the head like a simple steel helmet. Locking it seals the mouth and provides a port for automatic fluid feeding machines.</description>
 		<tickerType>Rare</tickerType>
@@ -230,6 +236,8 @@
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>LL_TransparentLivingLatexCatsuit</defName>
+		<smeltable>false</smeltable>
+		<recipeMaker IsNull="True" />
 		<label>transparent active latex catsuit</label>
 		<description>A clear, hyperweave-reinforced active latex catsuit upgraded from a standard active latex catsuit. Its protective structure surpasses the standard suit.</description>
 		<tickerType>Rare</tickerType>
@@ -308,6 +316,8 @@
 
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>LL_TransparentLivingLatexHarness</defName>
+		<smeltable>false</smeltable>
+		<recipeMaker IsNull="True" />
 		<label>transparent active latex harness</label>
 		<description>A clear, hyperweave-reinforced active latex harness upgraded from a standard active latex harness. It offers no armor, but completes the transparent doll set.</description>
 		<tickerType>Rare</tickerType>
@@ -382,6 +392,8 @@
 
 	<ThingDef ParentName="HatMakeableBase">
 		<defName>LL_TransparentLivingLatexKittenMask</defName>
+		<smeltable>false</smeltable>
+		<recipeMaker IsNull="True" />
 		<label>transparent active latex kitten mask</label>
 		<description>A clear, hyperweave-reinforced active latex kitten mask upgraded from a standard active latex kitten mask. Its adaptive shell provides protection beyond a simple steel helmet. Locking it seals the mouth and provides a port for automatic fluid feeding machines.</description>
 		<tickerType>Rare</tickerType>

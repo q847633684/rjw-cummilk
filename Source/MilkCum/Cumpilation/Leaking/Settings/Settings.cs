@@ -17,6 +17,9 @@ public class Settings : ModSettings
     public static float LeakRate = 1.0f;
     public static float DeflateMult = 5.0f;
     public static float DeflateRate = 1.0f;
+    public static bool EnableAutoDeflateBucket = true;
+    public static bool EnableAutoDeflateClean = true;
+    public static bool EnableAutoDeflateDirty = true;
     public static bool EnableAutoDeflateToggle = false;
     public static bool EnableCumSealToggle = false;
 
