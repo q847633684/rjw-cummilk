@@ -1324,5 +1324,8 @@
   <MilkCum.FluidAccessDeviceBuiltIn>[活体衣内置]</MilkCum.FluidAccessDeviceBuiltIn>
   <MilkCum.FluidAccessDeviceStandalone>[独立设备]</MilkCum.FluidAccessDeviceStandalone>
   <MilkCum.CatheterLinkWorkSpeed>导尿管对连</MilkCum.CatheterLinkWorkSpeed>
+  <MilkCum.FluidAccessWearAndBagNone>未穿活体衣 · 未挂无菌袋</MilkCum.FluidAccessWearAndBagNone>
+  <MilkCum.FluidAccessAdjustGoing>{0} 正在前往调整</MilkCum.FluidAccessAdjustGoing>
+  <MilkCum.FluidAccessBagSwapEmpty>换空袋</MilkCum.FluidAccessBagSwapEmpty>
 </LanguageData>
 

@@ -18,6 +18,36 @@ public class JobDriver_KeyholderAdjustGear : JobDriver
 
     internal static void ClearTransientCaches() => PendingActions.Clear();
 
+    public static bool TryGetPendingAdjuster(Pawn target, out Pawn actor)
+    {
+        actor = null;
+        if (target?.Map?.mapPawns == null) return false;
+        JobDef def = MilkCumDefOf.MilkCum_KeyholderAdjustGear;
+        if (def == null) return false;
+        IReadOnlyList<Pawn> pawns = target.Map.mapPawns.AllPawnsSpawned;
+        for (int i = 0; i < pawns.Count; i++)
+        {
+            Pawn p = pawns[i];
+            if (p?.jobs == null) continue;
+            if (IsAdjustJob(p.CurJob, def, target))
+            {
+                actor = p;
+                return true;
+            }
+            if (p.jobs.jobQueue == null) continue;
+            foreach (QueuedJob queued in p.jobs.jobQueue)
+            {
+                if (!IsAdjustJob(queued?.job, def, target)) continue;
+                actor = p;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static bool IsAdjustJob(Job job, JobDef def, Pawn target)
+        => job != null && job.def == def && job.targetA.Thing == target;
+
     public static bool QueueAction(Pawn actor, Pawn target, Action onComplete)
     {
         if (actor == null || target == null || onComplete == null) return false;

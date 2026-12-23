@@ -7,6 +7,7 @@ using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
 using MilkCum.Milk.Fluids;
 using MilkCum.RJW;
+using rjw;
 using rjwex;
 using RimWorld;
 using UnityEngine;
@@ -188,6 +189,7 @@ public partial class Window_ProducerRestrictions
     float DrawWearStrip(Rect inRect, float y, FluidAccessSnapshot s)
     {
         bool hung = HasSterileBagHung(out _);
+        bool emptyMerged = !hung && s.Nano == null && !s.ShowWearStrip;
         float h = hung ? 70f : WearStripH;
         Rect row = new(inRect.x, y, inRect.width, h);
         bool active = focus == FluidAccessPartFocus.Wear && detailExpanded;
@@ -204,9 +206,11 @@ public partial class Window_ProducerRestrictions
         GameFont old = Text.Font;
         Text.Font = GameFont.Tiny;
         float bagW = hung ? 176f : 168f;
-        string wearTxt = (s.Nano == null && !s.ShowWearStrip)
-            ? "MilkCum.FluidAccessWearCollapsed".Translate()
-            : (s.WearLeft ?? "");
+        string wearTxt = emptyMerged
+            ? "MilkCum.FluidAccessWearAndBagNone".Translate()
+            : (s.Nano == null && !s.ShowWearStrip)
+                ? "MilkCum.FluidAccessWearCollapsed".Translate()
+                : (s.WearLeft ?? "");
         Text.Anchor = TextAnchor.MiddleLeft;
         Widgets.Label(new Rect(row.x + 8f, row.y + 2f, row.width - bagW - 16f, hung ? 20f : row.height - 4f), wearTxt);
 
@@ -295,14 +299,17 @@ public partial class Window_ProducerRestrictions
 
             if (c.focus != FluidAccessPartFocus.Bladder)
             {
-                Widgets.DrawBoxSolid(new Rect(r.x + 7f, r.yMax - 20f, r.width - 14f, 1f), new Color(1f, 1f, 1f, 0.14f));
+                Widgets.DrawBoxSolid(new Rect(r.x + 7f, r.yMax - 24f, r.width - 14f, 1f), new Color(1f, 1f, 1f, 0.14f));
                 Text.Font = GameFont.Tiny;
                 GUI.color = c.pillOk ? DetailGreen : DetailGold;
                 Text.Anchor = TextAnchor.MiddleLeft;
-                Widgets.Label(new Rect(r.x + 7f, r.yMax - 18f, r.width - 14f, 16f), c.foot ?? "");
+                Widgets.Label(new Rect(r.x + 7f, r.yMax - 22f, r.width - 14f, 16f), c.foot ?? "");
             }
             GUI.color = Color.white;
             Text.Anchor = TextAnchor.UpperLeft;
+
+            if (c.focus == FluidAccessPartFocus.Breasts || c.focus == FluidAccessPartFocus.Genitals || c.focus == FluidAccessPartFocus.Bladder)
+                DrawPartFillBar(r, c.focus);
 
             if (Widgets.ButtonInvisible(r))
                 ToggleFocus(c.focus);
@@ -1135,9 +1142,13 @@ public partial class Window_ProducerRestrictions
         Text.Font = GameFont.Tiny;
         if (!hung)
         {
-            Text.Anchor = TextAnchor.MiddleLeft;
-            Widgets.Label(new Rect(card.xMax - 168f, card.y, 88f, card.height), "MilkCum.FluidAccessBagNone".Translate());
-            Text.Anchor = TextAnchor.UpperLeft;
+            bool merged = s.Nano == null && !s.ShowWearStrip;
+            if (!merged)
+            {
+                Text.Anchor = TextAnchor.MiddleLeft;
+                Widgets.Label(new Rect(card.xMax - 168f, card.y, 88f, card.height), "MilkCum.FluidAccessBagNone".Translate());
+                Text.Anchor = TextAnchor.UpperLeft;
+            }
             Rect hangBtn = new(card.xMax - 78f, card.y + 3f, 70f, card.height - 6f);
             if (DrawStyledButton(hangBtn, "MilkCum.FluidAccessBagHangShort".Translate(), BtnBaseBg, BtnBaseBorder, BtnBaseText))
             {
@@ -1166,8 +1177,9 @@ public partial class Window_ProducerRestrictions
         string producerLab = bagComp?.SourceProducer != null
             ? "MilkCum.SterileBagProducer".Translate(bagComp.SourceProducer.LabelShort)
             : "MilkCum.FluidAccessBagNoProducer".Translate();
-        Widgets.Label(new Rect(card.x + 8f, card.y + 24f, card.width - 180f, 18f), cap + " · " + fluids);
-        Widgets.Label(new Rect(card.x + 8f, card.y + 42f, card.width - 180f, 18f), producerLab);
+        float textRight = canSwapPreview(bagComp) ? 260f : 180f;
+        Widgets.Label(new Rect(card.x + 8f, card.y + 24f, card.width - textRight, 18f), cap + " · " + fluids);
+        Widgets.Label(new Rect(card.x + 8f, card.y + 42f, card.width - textRight, 18f), producerLab);
         if (!HasSterileBagInputSource())
         {
             GUI.color = DetailGold;
@@ -1206,6 +1218,23 @@ public partial class Window_ProducerRestrictions
                     }, bagPart);
             }
         }
+        bool canSwap = bagComp != null && bagComp.Fill01 >= 0.80f && FindEmptySterileBag(producer, actor) != null;
+        Rect swapRect = new(card.xMax - 248f, card.y + 8f, 76f, 24f);
+        bool swapClicked = false;
+        if (canSwap)
+        {
+            swapClicked = DrawStyledButton(swapRect, "MilkCum.FluidAccessBagSwapEmpty".Translate(), BtnOnBg, BtnOnBorder, Color.white);
+            if (swapClicked)
+            {
+                if (locked && actor == producer)
+                    Messages.Message("MilkCum.SterileBagLocked".Translate(), producer, MessageTypeDefOf.RejectInput, false);
+                else
+                    CatheterControlDispatch.TryApplyPartControl(actor, producer, locked, () =>
+                    {
+                        TrySwapEmptySterileBag(s);
+                    }, bagPart);
+            }
+        }
         Rect detachRect = new(card.xMax - 84f, card.y + 8f, 76f, 24f);
         bool detachClicked = DrawStyledButton(detachRect, "MilkCum.FluidAccessBagDetachShort".Translate(), BtnPurpleOnBg, BtnPurpleOnBorder, BtnPurpleOnText);
         if (detachClicked)
@@ -1240,9 +1269,149 @@ public partial class Window_ProducerRestrictions
                 }, bagPart);
         }
 
+        DrawBagFillBar(card, bagComp);
         Text.Font = GameFont.Small;
         Rect bagInfo = new(card.x + 8f, card.y + 24f, card.width - 16f, card.height - 26f);
-        return hangClicked || detachClicked || Mouse.IsOver(hangRect) || Mouse.IsOver(detachRect) || Mouse.IsOver(bagInfo);
+        return hangClicked || detachClicked || swapClicked || Mouse.IsOver(hangRect) || Mouse.IsOver(detachRect) || (canSwap && Mouse.IsOver(swapRect)) || Mouse.IsOver(bagInfo);
+    }
+
+    void DrawPartFillBar(Rect card, FluidAccessPartFocus part)
+    {
+        float fill = 0f;
+        Color col = Comp_SterileBag.ColorFor(InfusedFluidKind.Milk);
+        if (part == FluidAccessPartFocus.Breasts)
+        {
+            var milk = producer?.CompMilkCumMilkable();
+            if (milk != null && milk.maxFullness > 0.01f)
+                fill = Mathf.Clamp01(milk.Fullness / milk.maxFullness);
+            col = Comp_SterileBag.ColorFor(InfusedFluidKind.Milk);
+        }
+        else if (part == FluidAccessPartFocus.Genitals)
+        {
+            var womb = FluidInfusionUtility.TryGet(producer, FluidInfusionChamber.Womb);
+            fill = Mathf.Clamp01(womb?.parent?.Severity ?? 0f);
+            Hediff cumf = Cumpilation.Cumflation.CumflationUtility.TryGetCumflationHediff(producer);
+            if (cumf != null) fill = Mathf.Max(fill, Mathf.Clamp01(cumf.Severity));
+            fill = Mathf.Max(fill, GenitalFluidFill01(producer));
+            col = Comp_SterileBag.ColorFor(InfusedFluidKind.Cum);
+        }
+        else if (part == FluidAccessPartFocus.Bladder)
+        {
+            var bladder = FluidInfusionUtility.TryGet(producer, FluidInfusionChamber.Bladder);
+            fill = Mathf.Clamp01(bladder?.parent?.Severity ?? 0f);
+            fill = Mathf.Max(fill, MilkCum.Compat.DubsBadHygieneCompat.GetBladderNeed01(producer));
+            col = Comp_SterileBag.ColorFor(InfusedFluidKind.Urine);
+        }
+        if (fill >= 0.80f) col = new Color(0.92f, 0.42f, 0.28f);
+        Rect bar = new(card.x + 1f, card.yMax - 4f, card.width - 2f, 3f);
+        Widgets.DrawBoxSolid(bar, new Color(0.08f, 0.09f, 0.11f, 0.9f));
+        if (fill > 0.001f)
+            Widgets.DrawBoxSolid(new Rect(bar.x, bar.y, bar.width * fill, bar.height), col);
+    }
+
+    void DrawBagFillBar(Rect card, Comp_SterileBag bag)
+    {
+        Rect bar = new(card.x + 1f, card.yMax - 4f, card.width - 2f, 3f);
+        Widgets.DrawBoxSolid(bar, new Color(0.08f, 0.09f, 0.11f, 0.9f));
+        if (bag == null || bag.IsEmpty) return;
+        float x = bar.x;
+        var entries = bag.EntriesForProducerPurge;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var e = entries[i];
+            if (e == null || e.amount <= 0.0001f) continue;
+            float w = bar.width * Mathf.Clamp01(e.amount / bag.Capacity);
+            Color col = Comp_SterileBag.ColorFor(e.kind);
+            Widgets.DrawBoxSolid(new Rect(x, bar.y, w, bar.height), col);
+            x += w;
+        }
+        if (bag.Fill01 >= 0.80f)
+            Widgets.DrawBoxSolid(new Rect(bar.x, bar.y - 1f, bar.width, 1f), new Color(0.92f, 0.42f, 0.28f));
+    }
+
+    static float GenitalFluidFill01(Pawn pawn)
+    {
+        if (pawn?.health?.hediffSet == null) return 0f;
+        float best = 0f;
+        var parts = Genital_Helper.get_AllPartsHediffList(pawn);
+        if (parts == null) return 0f;
+        for (int i = 0; i < parts.Count; i++)
+        {
+            HediffComp_SexPart comp = parts[i]?.TryGetComp<HediffComp_SexPart>();
+            if (comp == null) continue;
+            best = Mathf.Max(best, Mathf.Clamp01(comp.FluidAmount / 50f));
+        }
+        return best;
+    }
+
+    bool canSwapPreview(Comp_SterileBag bagComp)
+        => bagComp != null && bagComp.Fill01 >= 0.80f && FindEmptySterileBag(producer, actor) != null;
+
+    static Thing FindEmptySterileBag(Pawn pawn, Pawn actor)
+    {
+        Thing found = FindEmptyBagIn(pawn?.inventory?.innerContainer);
+        if (found != null) return found;
+        if (actor != null && actor != pawn)
+        {
+            found = FindEmptyBagIn(actor.inventory?.innerContainer);
+            if (found != null) return found;
+        }
+        Map map = pawn?.MapHeld;
+        if (map == null || MilkCumDefOf.MilkCum_SterileBag == null) return null;
+        foreach (Thing t in map.listerThings.ThingsOfDef(MilkCumDefOf.MilkCum_SterileBag))
+        {
+            Comp_SterileBag bag = t?.TryGetComp<Comp_SterileBag>();
+            if (t != null && t.Spawned && bag != null && bag.IsEmpty
+                && t.Position.DistanceTo(pawn.PositionHeld) <= 12f)
+                return t;
+        }
+        return null;
+    }
+
+    static Thing FindEmptyBagIn(ThingOwner container)
+    {
+        if (container == null) return null;
+        for (int i = 0; i < container.Count; i++)
+        {
+            Comp_SterileBag bag = container[i]?.TryGetComp<Comp_SterileBag>();
+            if (bag != null && bag.IsEmpty) return container[i];
+        }
+        return null;
+    }
+
+    void TrySwapEmptySterileBag(FluidAccessSnapshot s)
+    {
+        Thing empty = FindEmptySterileBag(producer, actor);
+        if (empty == null)
+        {
+            Messages.Message("MilkCum.SterileBagNoneAvailable".Translate(), producer, MessageTypeDefOf.RejectInput, false);
+            return;
+        }
+        HasSterileBagHung(out Thing hungBag);
+        Thing detached = CatheterUtility.TryDetachBag(producer, byKeyholder: true);
+        Comp_NanoBodysuit nano = s.Nano;
+        if (detached == null && nano?.AttachedSterileBag != null)
+            detached = nano.DetachSterileBag();
+        if (detached == null && hungBag != null)
+            detached = hungBag;
+        if (detached != null)
+        {
+            if (CatheterUtility.TryGetActiveCatheter(producer, out _, out _, out _, out _)
+                || (nano != null && nano.HasBuiltInCatheter))
+                CatheterUtility.MoveBagToWearerInventory(producer, detached, dropNearIfFull: true);
+            else if (producer.inventory?.innerContainer != null && producer.inventory.innerContainer.Contains(detached))
+            {
+                producer.inventory.innerContainer.Remove(detached);
+                if (producer.MapHeld != null)
+                    GenPlace.TryPlaceThing(detached, producer.PositionHeld, producer.MapHeld, ThingPlaceMode.Near);
+            }
+            else
+                CatheterUtility.MoveBagToWearerInventory(producer, detached, dropNearIfFull: true);
+        }
+        if (!CatheterUtility.TryAttachBag(producer, empty, byKeyholder: true, out string fail))
+            Messages.Message(fail ?? "MilkCum.SterileBagNeedCatheter".Translate(), producer, MessageTypeDefOf.RejectInput, false);
+        InvalidateSnapshot();
+        NotifyStateChanged(producer);
     }
 
     bool HasSterileBagInputSource()

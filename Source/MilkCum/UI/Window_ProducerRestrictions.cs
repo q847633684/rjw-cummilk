@@ -157,6 +157,13 @@ public partial class Window_ProducerRestrictions : Window
         float titleW = Mathf.Min(inRect.width * 0.55f, Text.CalcSize(titleStr).x + 8f);
         Widgets.Label(new Rect(inRect.x, y, titleW, 32f), titleStr);
         DrawTopRoleTags(new Rect(inRect.x + titleW + 6f, y + 6f, inRect.width - titleW - 32f, 20f), s);
+        if (MilkCum.Milk.Jobs.JobDriver_KeyholderAdjustGear.TryGetPendingAdjuster(producer, out Pawn adjuster) && adjuster != null)
+        {
+            Text.Font = GameFont.Tiny;
+            string going = "MilkCum.FluidAccessAdjustGoing".Translate(adjuster.LabelShort);
+            float gw = Mathf.Min(220f, Text.CalcSize(going).x + 12f);
+            DrawTinyPill(new Rect(inRect.xMax - gw - 28f, y + 6f, gw, 18f), going, DetailGold);
+        }
         Text.Font = GameFont.Small;
         y += 34f;
 

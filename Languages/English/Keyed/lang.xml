@@ -1324,5 +1324,8 @@
   <MilkCum.FluidAccessDeviceBuiltIn>[built into living suit]</MilkCum.FluidAccessDeviceBuiltIn>
   <MilkCum.FluidAccessDeviceStandalone>[standalone device]</MilkCum.FluidAccessDeviceStandalone>
   <MilkCum.CatheterLinkWorkSpeed>Catheter link</MilkCum.CatheterLinkWorkSpeed>
+  <MilkCum.FluidAccessWearAndBagNone>Living latex not worn · no sterile bag hung</MilkCum.FluidAccessWearAndBagNone>
+  <MilkCum.FluidAccessAdjustGoing>{0} is going to adjust</MilkCum.FluidAccessAdjustGoing>
+  <MilkCum.FluidAccessBagSwapEmpty>Swap empty</MilkCum.FluidAccessBagSwapEmpty>
 </LanguageData>
 
