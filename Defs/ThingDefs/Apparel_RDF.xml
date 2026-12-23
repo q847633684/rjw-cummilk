@@ -1720,7 +1720,7 @@
 		<generateCommonality>0.005</generateCommonality>
 		<tradeability>All</tradeability>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>MilkCum_ActiveLatex</li>
 		</thingCategories>
 		<statBases>
 			<MarketValue>5800</MarketValue>

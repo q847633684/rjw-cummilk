@@ -63,7 +63,7 @@
 			</renderNodeProperties>
 		</apparel>
 		<thingCategories>
-			<li>MilkCum_FluidCare</li>
+			<li>MilkCum_ActiveLatex</li>
 		</thingCategories>
 		<comps>
 			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />

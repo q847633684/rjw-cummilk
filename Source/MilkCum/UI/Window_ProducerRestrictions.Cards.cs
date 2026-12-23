@@ -196,7 +196,10 @@ public partial class Window_ProducerRestrictions
         bool assimRem = wearNanoScratch.Count == 0 && (s.FullyAssimilated || s.AssimProgress > 0.001f);
         bool hasReadOnly = Comp_PortableBreastPump.GetWornBreastPump(producer) != null
             || Comp_PortableGenitalPumpBase.GetWornGenitalPump(producer, lockedOnly: false) != null
-            || CatheterUtility.GetWornCatheterComp(producer) != null;
+            || CatheterUtility.GetWornCatheterComp(producer) != null
+            || FindWornCage() != null
+            || FindWornChastityBelt() != null
+            || FindWornExternalAnalPlug() != null;
         if (!hung && wearNanoScratch.Count == 0 && !assimRem && !hasReadOnly)
             return y;
 
@@ -263,6 +266,24 @@ public partial class Window_ProducerRestrictions
             PlacePill("MilkCum.FluidAccessWearBadgeGenitalPump".Translate(), ColReadOnlyBadge, false, null);
         if (CatheterUtility.GetWornCatheterComp(producer) != null)
             PlacePill("MilkCum.FluidAccessWearBadgeCatheter".Translate(), ColReadOnlyBadge, false, null);
+        Apparel belt = FindWornChastityBelt();
+        if (belt != null)
+        {
+            string beltLab = "MilkCum.FluidAccessWearBadgeChastity".Translate();
+            if (Comp_LockableApparel.IsLockedApparel(belt))
+                beltLab = "🔒 " + beltLab;
+            PlacePill(beltLab, ColReadOnlyBadge, false, null);
+        }
+        Apparel cage = FindWornCage();
+        if (cage != null && belt == null)
+        {
+            string cageLab = "MilkCum.FluidAccessWearBadgeCage".Translate();
+            if (Comp_LockableApparel.IsLockedApparel(cage))
+                cageLab = "🔒 " + cageLab;
+            PlacePill(cageLab, ColReadOnlyBadge, false, null);
+        }
+        if (FindWornExternalAnalPlug() != null)
+            PlacePill("MilkCum.FluidAccessWearBadgeAnalPlug".Translate(), ColReadOnlyBadge, false, null);
 
         bool bagClicked = DrawSterileBagOnWearStrip(row, s);
         Text.Anchor = TextAnchor.UpperLeft;
@@ -1725,6 +1746,30 @@ public partial class Window_ProducerRestrictions
         {
             Apparel ap = producer.apparel.WornApparel[i];
             if (ap?.TryGetComp<Comp_ChastityCageSize>() != null) return ap;
+        }
+        return null;
+    }
+
+    Apparel FindWornChastityBelt()
+    {
+        if (producer?.apparel?.WornApparel == null) return null;
+        for (int i = 0; i < producer.apparel.WornApparel.Count; i++)
+        {
+            Apparel ap = producer.apparel.WornApparel[i];
+            string n = ap?.def?.defName;
+            if (n == "ChastityBelt" || n == "ChastityBeltO") return ap;
+        }
+        return null;
+    }
+
+    Apparel FindWornExternalAnalPlug()
+    {
+        if (producer?.apparel?.WornApparel == null) return null;
+        for (int i = 0; i < producer.apparel.WornApparel.Count; i++)
+        {
+            Apparel ap = producer.apparel.WornApparel[i];
+            if (ap?.def is rjwex.anal_plug_def) return ap;
+            if (ap?.def?.defName == "Cumpilation_Apparel_Plug") return ap;
         }
         return null;
     }

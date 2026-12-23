@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Cumpilation_Apparel_Plug"]/apparel/layers</xpath>
+		<value><li>AnalInsertableBondage</li></value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Cumpilation_Apparel_Plug"]/apparel/bodyPartGroups</xpath>
+		<value><li>AnusBPG</li></value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="ChastityBelt"]/apparel/bodyPartGroups</xpath>
+		<value><li>GenitalsBPG</li><li>AnusBPG</li></value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="ChastityBeltO"]/apparel/bodyPartGroups</xpath>
+		<value><li>GenitalsBPG</li></value>
+	</Operation>
+</Patch>

@@ -44,10 +44,10 @@
         <apparel>
             <countsAsClothingForNudity>false</countsAsClothingForNudity>
             <bodyPartGroups>
-                <li>GenitalsBPG</li>
+                <li>AnusBPG</li>
             </bodyPartGroups>
             <layers>
-                <li>Belt</li>
+                <li>AnalInsertableBondage</li>
             </layers>
             <wornGraphicPath>Things/Pawn/Humanlike/Apparel/VagPlug/VagPlug</wornGraphicPath>
             <tags>

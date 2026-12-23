@@ -4,6 +4,14 @@
 
 当前仓库状态（HEAD、已落地、待办、明确不做）请以 **`STATUS.md`** 与 **`待办-代码重构与接入原版清单.md`** 为准，已完成的 12 份历史设计提案与旧待办已归档清理。
 
+## 本轮同步（2026-12-23 23:52 北京时间）
+
+- **核对**：HEAD `cb6c0a86` 已与 `origin/temp/local-20261221` 一致；`来自Gemini.md` 本地修改时间 23:42（未提交、未回写），开头仍为 #1 S16 乳贴漏检。
+- **#12 收尾**：`Cumpilation_Apparel_Plug`→`AnalInsertableBondage`+`AnusBPG`；贞操带/开放带 BPG；自绘 `MilkCum_LactationStimBra.png`；5 乳饰角标黑底泛洪透明；吸附内裤图标重绘。
+- **#17**：穿戴条灰标补贞操带/笼/肛塞（含 🔒）。
+- **#8**：`LL_*` 活性六件、`NanoBodysuit`、`CyberBitch*`、`RDF_PetSuit`→`MilkCum_ActiveLatex`；纳米 T1 六件与 RDF 仍 `LatexWear`。
+- **编译**：`dotnet build -c 1.7 -m:1` 通过，DLL 已提交。
+
 ## 本轮同步（2026-12-23 23:48 北京时间）
 
 - **分支**：`temp/local-20261221`，未开 PR。

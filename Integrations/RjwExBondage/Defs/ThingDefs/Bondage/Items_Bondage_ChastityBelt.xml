@@ -39,7 +39,8 @@
 		</statBases>
 		<apparel>
 			<bodyPartGroups>
-				<li>Legs</li>
+				<li>GenitalsBPG</li>
+				<li>AnusBPG</li>
 			</bodyPartGroups>
 			<wornGraphicPath>Items/ChastityBelt/Chastity_Belt_Female</wornGraphicPath>
       <layers>
