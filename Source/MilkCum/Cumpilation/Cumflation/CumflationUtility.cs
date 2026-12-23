@@ -199,8 +199,10 @@ public class CumflationUtility
             return 0f;
         float drained = UnityEngine.Mathf.Min(cumf.Severity, amount);
         float newSeverity = cumf.Severity - drained;
-        if (newSeverity <= removeThreshold)
+        if (newSeverity <= removeThreshold) {
+            cumf.Severity = 0f;
             pawn.health?.RemoveHediff(cumf);
+        }
         else
             cumf.Severity = UnityEngine.Mathf.Max(0f, newSeverity);
         if (notifyMenstruation && drained > 0f)

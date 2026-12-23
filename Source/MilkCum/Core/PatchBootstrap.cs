@@ -35,6 +35,7 @@ public static class PatchBootstrap
                 || ns.StartsWith("MilkCum.Milk.Helpers."),
             skip: new HashSet<Type> { typeof(CompMilkable_Patch) });
 
+        new PatchClassProcessor(harmony, typeof(MilkCum.Milk.Jobs.Patch_Bill_PawnAllowedToStartAnew_WornLatexUpgrade)).Patch();
         CompMilkable_Patch.ApplyPatches(harmony);
         JobDriver_Ingest_MilkProductCheck.ApplyOptionalPatches(harmony);
         ProlactinAddictionPatch.ApplyIfPossible(harmony);

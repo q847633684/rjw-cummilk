@@ -126,7 +126,7 @@ class JobDriver_DeflateClean : JobDriver
 
     protected bool ShouldEnd()
     {
-        return cumflationHediff == null || cumflationHediff.Severity <= 0f;
+        return cumflationHediff == null || cumflationHediff.Severity <= 0f || !(pawn.health?.hediffSet?.hediffs?.Contains(cumflationHediff) ?? false);
     }
 
     public virtual void DoDeflate()

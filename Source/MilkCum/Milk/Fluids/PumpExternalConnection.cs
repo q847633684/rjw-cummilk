@@ -58,6 +58,19 @@ public static class PumpExternalConnectionUtility
         return PumpExternalConnection.None;
     }
 
+    public static bool IsConnectedBagBlocked(Pawn wearer, Pawn source, out float room)
+    {
+        room = float.PositiveInfinity;
+        if (Resolve(wearer, out Thing target, out _) != PumpExternalConnection.SterileBag)
+            return false;
+        Comp_SterileBag bag = target?.TryGetComp<Comp_SterileBag>();
+        if (bag == null) return false;
+        room = Mathf.Max(0f, bag.Capacity - bag.Amount);
+        return !FluidProducerUtility.IsValidProducer(source)
+            || (!bag.IsEmpty && !bag.MatchesProducer(source))
+            || bag.IsFull || room <= 0.0001f;
+    }
+
     public static string Label(PumpExternalConnection state) => state switch
     {
         PumpExternalConnection.Interconnect => "MilkCum.PumpExtInterconnect".Translate(),

@@ -30,6 +30,9 @@ public static class HarmonyPatchSelfCheck
         try
         {
             CheckPatched(harmony,
+                AccessTools.Method(typeof(Bill), nameof(Bill.PawnAllowedToStartAnew)),
+                "Bill.PawnAllowedToStartAnew");
+            CheckPatched(harmony,
                 AccessTools.PropertyGetter(typeof(CompMilkable), "Active"),
                 "CompMilkable.Active");
             CheckPatched(harmony,

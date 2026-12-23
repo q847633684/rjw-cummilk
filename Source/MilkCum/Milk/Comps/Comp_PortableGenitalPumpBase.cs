@@ -239,6 +239,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
             forcedMode = false;
 
         SyncWearer(wearer);
+        if (PumpExternalConnectionUtility.IsConnectedBagBlocked(wearer, wearer, out _)) return;
 
         if (!autoPump)
             return;
@@ -375,17 +376,17 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
             {
                 buffer -= fluidPerItem;
                 if (buffer < 0f) buffer = 0f;
-                EmitOne(wearer, itemDef, cumProducerStamp);
+                EmitOne(wearer, itemDef, cumProducerStamp, fluid);
             }
         }
         // 便携泵不存液：不足 1 件的零头也立即送出（床边站可记零头，否则落地），泵内不保留
         if (buffer > 1e-4f && fluidPerItem > 0f)
-            FlushRemainderOut(wearer, KindForItem(itemDef), buffer / fluidPerItem * PortablePumpBedDrainHelper.FluidPerBottledItem, cumProducerStamp ?? wearer);
+            FlushRemainderOut(wearer, KindForItem(itemDef), buffer / fluidPerItem * PortablePumpBedDrainHelper.FluidPerBottledItem, cumProducerStamp ?? wearer, fluid);
         buffer = 0f;
     }
 
     /// <summary>把不足 1 件的零头立即送出泵：通电床边站（站上记零头）优先，否则在穿戴者脚边落地成污渍。</summary>
-    static void FlushRemainderOut(Pawn wearer, InfusedFluidKind kind, float amount, Pawn source)
+    static void FlushRemainderOut(Pawn wearer, InfusedFluidKind kind, float amount, Pawn source, SexFluidDef fluid = null)
     {
         if (wearer == null || amount <= 1e-4f || kind == InfusedFluidKind.None) return;
         Thing station = PortablePumpBedDrainHelper.GetActiveBedsideStation(wearer);
@@ -396,7 +397,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         }
         if (wearer.MapHeld != null)
         {
-            try { FilthMaker.TryMakeFilth(wearer.PositionHeld, wearer.MapHeld, ThingDefOf.Filth_Dirt, 1); } catch { }
+            try { FilthMaker.TryMakeFilth(wearer.PositionHeld, wearer.MapHeld, fluid?.filth ?? ThingDefOf.Filth_Vomit, 1); } catch { }
         }
     }
 
@@ -406,7 +407,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
     }
 
     /// <summary>返回未送出的比例（0～1）；&gt;0 表示对连暂停或部分入袋，调用方折回缓冲。</summary>
-    float EmitOne(Pawn wearer, ThingDef itemDef, Pawn cumProducerStamp = null)
+    float EmitOne(Pawn wearer, ThingDef itemDef, Pawn cumProducerStamp = null, SexFluidDef fluid = null)
     {
         if (itemDef == null) return 0f;
         Pawn stampProducer = cumProducerStamp ?? wearer;
@@ -446,7 +447,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
             {
                 // 未送出（对连暂停/部分入袋）：泵不存液，改送床边站或落地
                 if (!thing.Destroyed) thing.Destroy();
-                FlushRemainderOut(wearer, routeKind, unrouted, stampProducer);
+                FlushRemainderOut(wearer, routeKind, unrouted, stampProducer, fluid);
             }
             return 0f;
         }
@@ -455,7 +456,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         // 未接入：不进背包长期囤积；漏地/销毁（上锁无法自关泵时浸湿效果由其它系统处理）
         if (wearer.Map != null)
         {
-            try { FilthMaker.TryMakeFilth(wearer.Position, wearer.Map, ThingDefOf.Filth_Dirt, 1); } catch { }
+            try { FilthMaker.TryMakeFilth(wearer.Position, wearer.Map, fluid?.filth ?? ThingDefOf.Filth_Vomit, 1); } catch { }
             thing.Destroy();
         }
         else
