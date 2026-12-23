@@ -6,8 +6,8 @@
     <description>A simple catheter with a two-position valve. Flow direction comes from sterile bag hang height: low drains, high infuses. Can be locked.</description>
     <techLevel>Industrial</techLevel>
     <graphicData>
-      <texPath>Things/Item/Resource/Cloth</texPath>
-      <graphicClass>Graphic_StackCount</graphicClass>
+      <texPath>Things/Item/Apparel/MilkCum_Catheter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>
       <Mass>0.05</Mass>

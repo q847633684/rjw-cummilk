@@ -54,7 +54,8 @@ public class Building_Milking : Building_Storage
 
     public void PlaceMilkThing(Thing milkThing)
     {
-        if (TryPlaceMilkToPipeNet != null && TryPlaceMilkToPipeNet(this, milkThing))
+        if (!MilkCum.Compat.RjwGenesCompat.BlocksMilkPipe(milkThing)
+            && TryPlaceMilkToPipeNet != null && TryPlaceMilkToPipeNet(this, milkThing))
             return;
         GenPlace.TryPlaceThing(milkThing, this.Position, this.Map, ThingPlaceMode.Near);
     }

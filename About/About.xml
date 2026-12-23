@@ -56,9 +56,9 @@
     <li>rjw.sexperience.ideology</li>
     <li>Nekonomicon.Latex</li>
     <li>rjw.shiny.expansion</li>
+    <li>Vegapnk.rjw.genes</li>
   </loadAfter>
   <loadBefore>
-    <li>Vegapnk.rjw.genes</li>
     <!-- Fluids 会按 vegapnk.cumpilation 加载其补丁，而空壳又排在本模之后。本模若再排到 Fluids 之后会形成循环。 -->
     <li>eltoro.rjw.menstruation.fluids</li>
   </loadBefore>

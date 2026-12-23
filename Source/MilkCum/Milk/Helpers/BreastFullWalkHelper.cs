@@ -15,7 +15,7 @@ public static class BreastFullWalkHelper
         if (pawn == null || !pawn.IsAdult() || !pawn.RaceProps.Humanlike || !pawn.IsLactating()) return 0f;
         if (pawn.TryGetComp<CompMilkCumMilkable>() is not CompMilkCumMilkable milk) return 0f;
         if (!AnySideAtWalkHeavyStretch(milk, pawn, out _)) return 0f;
-        return PoolModelConstants.BreastFullWalkMoveSpeedOffset;
+        return PoolModelConstants.BreastFullWalkMoveSpeedOffset * MilkCum.Compat.RjwGenesCompat.InflationMoveFactor(pawn);
     }
 
     public static bool AnySideAtWalkHeavyStretch(CompMilkCumMilkable milk, Pawn pawn, out float peakStretchRatio)

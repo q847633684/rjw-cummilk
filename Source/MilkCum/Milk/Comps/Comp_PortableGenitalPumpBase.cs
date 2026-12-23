@@ -351,7 +351,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
             if (wearer.needs?.rest != null)
                 wearer.needs.rest.CurLevel = Mathf.Max(0f, wearer.needs.rest.CurLevel - 0.015f);
             if (wearer.needs?.food != null)
-                wearer.needs.food.CurLevel = Mathf.Max(0f, wearer.needs.food.CurLevel - 0.01f);
+                wearer.needs.food.CurLevel = Mathf.Max(0f, wearer.needs.food.CurLevel - 0.01f * MilkCum.Compat.RjwGenesCompat.HungerCostFactor(wearer));
         }
         MilkCum.Compat.IdeoCompat.NotifyGenitalPumpOrgasm(wearer, forcedActive);
     }

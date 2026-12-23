@@ -125,7 +125,12 @@ public static class PawnMilkQueryExtensions
     }
 
 
-    public static ThingDef MilkDef(this Pawn pawn) => MilkCumSettings.GetMilkProductDef(pawn);
+    public static ThingDef MilkDef(this Pawn pawn)
+    {
+        if (MilkCum.Compat.RjwGenesCompat.HasCumBreasts(pawn))
+            return DefDatabase<ThingDef>.GetNamedSilentFail("Cumpilation_Cum") ?? MilkCumSettings.GetMilkProductDef(pawn);
+        return MilkCumSettings.GetMilkProductDef(pawn);
+    }
     public static float MilkAmount(this Pawn pawn) => MilkCumSettings.GetMilkAmount(pawn);
     public static float MilkMarketValue(this Pawn pawn) => pawn.MilkDef()?.BaseMarketValue ?? 0;
     public static bool MilkTypeCanBreastfeed(this Pawn mom) => MilkCumSettings.MilkTypeCanBreastfeed(mom);

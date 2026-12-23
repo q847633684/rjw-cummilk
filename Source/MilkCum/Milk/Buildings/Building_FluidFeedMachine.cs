@@ -142,6 +142,8 @@ public class Building_FluidFeedMachine : Building, IProducerFluidTank
         if (thing == null || thing.Destroyed || thing.stackCount <= 0) return false;
         if (MilkCumDefOf.MilkCum_LivingLatex != null && thing.def == MilkCumDefOf.MilkCum_LivingLatex)
             return false;
+        if (MilkCum.Compat.RjwGenesCompat.HasMilkPenis(currentProducer) && MilkCum.Compat.RjwGenesCompat.IsSemenProduct(thing))
+            return false;
 
         FluidFeedEntry entry = GetEntryFor(thing.def);
         if (entry == null) return false;

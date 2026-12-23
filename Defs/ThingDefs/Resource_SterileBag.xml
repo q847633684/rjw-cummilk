@@ -6,8 +6,8 @@
     <description>A sterile collection bag for pumps and catheters. Hang low to drain or high to infuse when a catheter valve is open. Tints by fluid contents.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
-      <texPath>Things/Item/Resource/Cloth</texPath>
-      <graphicClass>Graphic_StackCount</graphicClass>
+      <texPath>Things/Item/Resource/MilkCum_SterileBag</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>
       <Mass>0.08</Mass>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>RJW Genes</li>
+		</mods>
+		<match Class="PatchOperationConditional">
+			<xpath>Defs/ThingDef[defName="Cumpilation_Cum"]/ingestible/outcomeDoers</xpath>
+			<match Class="PatchOperationAdd">
+				<xpath>Defs/ThingDef[defName="Cumpilation_Cum"]/ingestible/outcomeDoers</xpath>
+				<value>
+					<li Class="RJW_Genes.IngestionOutcomeDoer_LifeForceOffset" MayRequire="Vegapnk.rjw.genes">
+						<FertilinPerUnit>2</FertilinPerUnit>
+					</li>
+				</value>
+			</match>
+		</match>
+	</Operation>
+</Patch>

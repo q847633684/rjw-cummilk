@@ -6,8 +6,8 @@
         <description>Thin pads that catch leaking breast milk before it hits the floor. Swap when saturated.</description>
         <techLevel>Industrial</techLevel>
         <graphicData>
-            <texPath>Things/Item/Resource/Cloth</texPath>
-            <graphicClass>Graphic_StackCount</graphicClass>
+            <texPath>Things/Item/Apparel/MilkCum_NursingPad</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
             <Mass>0.1</Mass>
@@ -83,8 +83,8 @@
         <description>Liners that soak genital leaks before they hit the floor. Replace when saturated.</description>
         <techLevel>Industrial</techLevel>
         <graphicData>
-            <texPath>Things/Item/Resource/Cloth</texPath>
-            <graphicClass>Graphic_StackCount</graphicClass>
+            <texPath>Things/Item/Apparel/MilkCum_AbsorbentUnderwear</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
             <Mass>0.12</Mass>

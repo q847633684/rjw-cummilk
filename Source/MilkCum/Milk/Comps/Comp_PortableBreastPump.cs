@@ -231,7 +231,7 @@ public class Comp_PortableBreastPump : ThingComp
             if (wearer.needs?.rest != null)
                 wearer.needs.rest.CurLevel = Mathf.Max(0f, wearer.needs.rest.CurLevel - 0.005f);
             if (wearer.needs?.food != null)
-                wearer.needs.food.CurLevel = Mathf.Max(0f, wearer.needs.food.CurLevel - 0.004f);
+                wearer.needs.food.CurLevel = Mathf.Max(0f, wearer.needs.food.CurLevel - 0.004f * MilkCum.Compat.RjwGenesCompat.HungerCostFactor(wearer));
         }
         if (drained > 0f)
         {
