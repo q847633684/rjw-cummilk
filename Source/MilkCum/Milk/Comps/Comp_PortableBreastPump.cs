@@ -36,7 +36,6 @@ public class CompProperties_PortableBreastPump : CompProperties
 /// 便携吸奶泵（BeltsOnSkinBondage，与乳饰/泵互斥；衬衫可盖）。无锁自管；带锁仅 Holokey 开关。
 /// 开=按侧抽/空吸促泌，满 1 按侧分瓶盖章；关/带锁关见密封语义。见 记忆库/逻辑.md §12.10。
 /// </summary>
-[StaticConstructorOnStartup]
 public class Comp_PortableBreastPump : ThingComp
 {
     /// <summary>空吸时相对基础流速的促泌倍率。</summary>
@@ -519,41 +518,6 @@ public class Comp_PortableBreastPump : ThingComp
         return s;
     }
 
-    public override IEnumerable<Gizmo> CompGetWornGizmosExtra()
-    {
-        foreach (Gizmo g in base.CompGetWornGizmosExtra())
-            yield return g;
-        if (MilkCum.Milk.Helpers.NanoBodysuitUtility.IsNanoSuit(parent)) yield break;
-        if (IsLockedPumpDef()) yield break;
-        yield return MakeToggleGizmo();
-    }
-
-    public override IEnumerable<Gizmo> CompGetGizmosExtra()
-    {
-        foreach (Gizmo g in base.CompGetGizmosExtra())
-            yield return g;
-        if (parent is Apparel { Wearer: null } && !IsLockedPumpDef())
-            yield return MakeToggleGizmo();
-    }
-
     bool IsLockedPumpDef()
         => Comp_LockableApparel.IsLockedApparel(parent as Apparel);
-
-    static Texture2D _gizmoIcon;
-    static Texture2D GizmoIcon =>
-        _gizmoIcon ??= ContentFinder<Texture2D>.Get("Things/Item/Apparel/PortableBreastPump", reportFailure: false)
-            ?? BaseContent.BadTex;
-
-    Command_Toggle MakeToggleGizmo()
-    {
-        var g = new Command_Toggle
-        {
-            defaultLabel = autoPump ? "MilkCum.PortablePumpOn".Translate() : "MilkCum.PortablePumpOff".Translate(),
-            defaultDesc = "MilkCum.PortablePumpToggleDesc".Translate(),
-            icon = GizmoIcon,
-            isActive = () => autoPump,
-            toggleAction = () => SetAutoPump(!autoPump)
-        };
-        return g;
-    }
 }

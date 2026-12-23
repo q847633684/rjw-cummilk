@@ -415,7 +415,10 @@ public static class CatheterLinkUtility
                 float q = MilkCum.Milk.Helpers.MilkQualityHelper.QualityForGather(source, null);
                 special = MilkCum.Milk.Helpers.MilkQualityHelper.IsGood(q);
             }
-            catch { }
+            catch (Exception ex)
+            {
+                Log.WarningOnce($"[MilkCum] CatheterLink quality check failed: {ex.Message}", 0x4D434C51);
+            }
         }
         if (!special) return;
         Hediff existing = pawn.health.hediffSet.GetFirstHediffOfDef(def);

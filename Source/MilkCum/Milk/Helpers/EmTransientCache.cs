@@ -74,6 +74,7 @@ public static class EmTransientCache
         LactatingStateCache.PruneLactatingStateCache(now);
         RJWLustIntegration.PruneTransientCaches(now);
         DubsBadHygieneCompat.PruneTransientCaches(now);
+        MilkCum.Milk.Jobs.JobDriver_KeyholderAdjustGear.PruneOrphanedActions();
     }
 
     /// <summary>新开局 / 读档：清空全部会话静态表，防止跨档串 tick 或残留 Pawn/Map 引用。</summary>
@@ -99,6 +100,7 @@ public static class EmTransientCache
         PortablePumpDrawSync.ClearTransientCaches();
         OnaholeCompat.ClearTransientCaches();
         MilkCum.Milk.Jobs.JobDriver_KeyholderAdjustGear.ClearTransientCaches();
+        LatexApparelVisualCache.ClearTransientCaches();
     }
 
     /// <summary>按「记录 tick」清理：now - value &gt;= maxAge 则删；now &lt; value 视为回退亦删。</summary>

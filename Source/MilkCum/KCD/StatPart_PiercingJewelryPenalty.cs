@@ -42,4 +42,22 @@ namespace KCDsPiercings
             return "KCD_PiercingChainMovePenalty".Translate() + ": " + move.ToStringPercentSigned();
         }
     }
+
+    public class StatPart_PiercingVchChainMelee : StatPart
+    {
+        public override void TransformValue(StatRequest req, ref float val)
+        {
+            if (!req.HasThing || req.Thing is not Pawn pawn) return;
+            float melee = PiercingEffectRules.VchChainMeleePenaltyTotal(pawn);
+            if (melee < -0.0001f) val *= 1f + melee;
+        }
+
+        public override string ExplanationPart(StatRequest req)
+        {
+            if (!req.HasThing || req.Thing is not Pawn pawn) return null;
+            float melee = PiercingEffectRules.VchChainMeleePenaltyTotal(pawn);
+            if (melee >= -0.0001f) return null;
+            return "KCD_PiercingVchChainMeleePenalty".Translate() + ": " + melee.ToStringPercentSigned();
+        }
+    }
 }

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using RimWorld;
 using Verse;
 using Verse.AI;
 using rjw;
@@ -11,11 +12,20 @@ namespace Cumpilation.Leaking;
 class JobDriver_DeflateBucket : JobDriver_DeflateClean
 {
     private float amountDeflated = 0f;
+    private SexFluidDef lastFluid;
 
     public override void ExposeData()
     {
         base.ExposeData();
         Scribe_Values.Look(ref amountDeflated, "amountDeflated", 0f);
+        Scribe_Defs.Look(ref lastFluid, "lastFluid");
+    }
+
+    protected override IEnumerable<Toil> MakeNewToils()
+    {
+        AddFinishAction(_ => FlushRemainderFilth());
+        foreach (Toil toil in base.MakeNewToils())
+            yield return toil;
     }
 
     protected override float ResolveDeflateRate()
@@ -40,6 +50,7 @@ class JobDriver_DeflateBucket : JobDriver_DeflateClean
     private void SpawnCum(SexFluidDef fluid)
     {
         if (pawn?.Map == null) return;
+        lastFluid = fluid;
         float deflateMult = TargetA.Thing?.TryGetComp<Comp_DeflateBucket>()?.deflateMult ?? 1f;
         amountDeflated += CumflationUtility.FluidAmountRequiredToCumflatePawn(pawn, fluid) * 0.01f * deflateMult * Settings.DeflateMult;
         if (!GatheringUtility.TryGetItemStep(fluid, out float fluidPerItem, out ThingDef itemDef)) return;
@@ -57,6 +68,28 @@ class JobDriver_DeflateBucket : JobDriver_DeflateClean
             }
             GenPlace.TryPlaceThing(thing, job.GetTarget(TargetIndex.A).Cell, pawn.Map, ThingPlaceMode.Near);
             amountDeflated -= fluidPerItem;
+        }
+    }
+
+    void FlushRemainderFilth()
+    {
+        if (amountDeflated <= 1e-4f || pawn?.Map == null || !pawn.Spawned) return;
+        SexFluidDef fluid = lastFluid ?? DefOfs.Cum;
+        if (fluid?.filth == null || !GatheringUtility.TryGetFilthStep(fluid, out float fluidPerFilth) || fluidPerFilth <= 0f)
+            return;
+        IntVec3 cell = job?.GetTarget(TargetIndex.A).Cell ?? pawn.Position;
+        if (!cell.IsValid) cell = pawn.Position;
+        while (amountDeflated >= fluidPerFilth)
+        {
+            FilthMaker.TryMakeFilth(cell, pawn.Map, fluid.filth);
+            FilthProducerRegistry.Record(pawn.Map, cell, fluid.filth, pawn);
+            amountDeflated -= fluidPerFilth;
+        }
+        if (amountDeflated > 1e-4f)
+        {
+            FilthMaker.TryMakeFilth(cell, pawn.Map, fluid.filth);
+            FilthProducerRegistry.Record(pawn.Map, cell, fluid.filth, pawn);
+            amountDeflated = 0f;
         }
     }
 }

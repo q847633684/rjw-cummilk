@@ -6,6 +6,7 @@ Build/
 # 编辑器/本地备份
 *.backup
 *.csproj.backup
+*.patch
 
 # 根 Assemblies 已废弃：DLL 仅放 Versions/x.x/Assemblies
 /Assemblies/

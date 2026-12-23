@@ -4,7 +4,6 @@ using MilkCum.Core;
 using MilkCum.Milk.Helpers;
 using MilkCum.UI;
 using RimWorld;
-using UnityEngine;
 
 namespace MilkCum.Milk.Comps;
 
@@ -169,9 +168,11 @@ public class Comp_NanoBodysuit : ThingComp
 
         if (IsHololocked && (breastsLocked || genitalsLocked || anusLocked || urethraLocked))
         {
-            var lockList = new List<string>(2);
+            var lockList = new List<string>(4);
             if (breastsLocked) lockList.Add("MilkCum.NanoBreastsLock".Translate());
             if (genitalsLocked) lockList.Add("MilkCum.NanoGenitalsLock".Translate());
+            if (anusLocked) lockList.Add("MilkCum.NanoAnusLock".Translate());
+            if (urethraLocked) lockList.Add("MilkCum.NanoUrethraLock".Translate());
             s += "\n" + string.Join(" · ", lockList);
         }
 
@@ -185,39 +186,6 @@ public class Comp_NanoBodysuit : ThingComp
             s += "\n" + "MilkCum.NanoOpeningsInspect".Translate(string.Join(", ", openList));
         }
         return s;
-    }
-
-    /// <summary>未上锁时底栏保留 1 个自控按钮；已上锁一律走持钥人右键菜单。</summary>
-    public override IEnumerable<Gizmo> CompGetWornGizmosExtra()
-    {
-        foreach (Gizmo g in base.CompGetWornGizmosExtra())
-            yield return g;
-
-        Pawn wearer = Suit?.Wearer;
-        if (wearer == null || !wearer.IsColonistPlayerControlled) yield break;
-
-        if (hasBuiltInCatheter)
-        {
-            yield return new Command_Toggle
-            {
-                defaultLabel = catheterValveOpen
-                    ? "MilkCum.CatheterValveOpenLabel".Translate()
-                    : "MilkCum.CatheterValveClosedLabel".Translate(),
-                defaultDesc = "MilkCum.CatheterValveDesc".Translate(),
-                isActive = () => catheterValveOpen,
-                toggleAction = () =>
-                {
-                    bool next = !catheterValveOpen;
-                    var wearer = Suit?.Wearer;
-                    if (wearer == null) return;
-                    if (!IsCatheterControlLocked)
-                        SetCatheterValveOpen(next, byKeyholder: false);
-                    else
-                        MilkCum.Milk.Fluids.CatheterControlDispatch.TryApply((Find.Selector?.SingleSelectedThing as Pawn), wearer, () => SetCatheterValveOpen(next, byKeyholder: true));
-                },
-                icon = TexCommand.ForbidOff,
-            };
-        }
     }
 
     public bool SetBodyForm(NanoBodyForm form, bool ai, bool byKeyholder = false)

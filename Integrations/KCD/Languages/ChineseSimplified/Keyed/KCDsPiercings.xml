@@ -23,5 +23,6 @@
 
   <KCD_PiercingMoodPooled>因共有 {COUNT} 处穿孔，情绪效果削弱至 {PERCENT}。</KCD_PiercingMoodPooled>
   <KCD_PiercingChainWorkPenalty>身体链（按穿孔）</KCD_PiercingChainWorkPenalty>
-  <KCD_PiercingChainMovePenalty>身体链（按穿孔）</KCD_PiercingChainMovePenalty>
+  <KCD_PiercingChainMovePenalty>身体链（按穿孔；阴蒂包皮链拉扯更明显）</KCD_PiercingChainMovePenalty>
+  <KCD_PiercingVchChainMeleePenalty>阴蒂包皮链近战时拉扯</KCD_PiercingVchChainMeleePenalty>
 </LanguageData>

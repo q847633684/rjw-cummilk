@@ -40,6 +40,7 @@ namespace KCDsPiercings
 
         private HediffStage scaledStage;
         private int scaledStageIndex = -1;
+        private bool scaledVchPullActive;
 
         public const int TicksJewelryWearForPermanentHole = 60000 * 5;
 
@@ -234,6 +235,16 @@ namespace KCDsPiercings
         /// Rebuilt only when the underlying stage changes, which for these hediffs is twice over
         /// the whole healing arc.
         /// </summary>
+        public override void Tick()
+        {
+            base.Tick();
+            if (!PiercingEffectRules.IsVchChainWorn(this) || pawn?.health?.hediffSet == null) return;
+            bool pull = PiercingEffectRules.VchChainPullActive(this);
+            if (scaledStage != null && scaledVchPullActive == pull) return;
+            InvalidateStage();
+            pawn.health.hediffSet.DirtyPainCache();
+        }
+
         public override HediffStage CurStage
         {
             get
@@ -242,13 +253,15 @@ namespace KCDsPiercings
                 if (declared == null) return null;
 
                 int index = CurStageIndex;
-                if (scaledStage == null || scaledStageIndex != index)
+                bool pull = PiercingEffectRules.VchChainPullActive(this);
+                if (scaledStage == null || scaledStageIndex != index || scaledVchPullActive != pull)
                 {
                     HediffStage working = hasJewelry
                         ? ScaleStage(declared)
                         : PiercingEffectRules.CloneStage(declared);
                     scaledStage = PiercingEffectRules.ApplyStageRules(this, working, hasJewelry);
                     scaledStageIndex = index;
+                    scaledVchPullActive = pull;
                 }
 
                 return scaledStage;
@@ -259,6 +272,7 @@ namespace KCDsPiercings
         {
             scaledStage = null;
             scaledStageIndex = -1;
+            scaledVchPullActive = false;
         }
 
         /// <summary>

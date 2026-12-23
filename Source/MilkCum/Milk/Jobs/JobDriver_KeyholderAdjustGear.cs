@@ -28,6 +28,7 @@ public class JobDriver_KeyholderAdjustGear : JobDriver
         if (def == null || actor.jobs == null)
             return false;
 
+        PruneOrphanedActions();
         Job job = JobMaker.MakeJob(def, target);
         PendingActions[job.loadID] = onComplete;
         if (!actor.jobs.TryTakeOrderedJob(job, JobTag.Misc))
@@ -36,6 +37,41 @@ public class JobDriver_KeyholderAdjustGear : JobDriver
             return false;
         }
         return true;
+    }
+
+    internal static void PruneOrphanedActions()
+    {
+        if (PendingActions.Count == 0) return;
+        var live = new HashSet<int>();
+        if (Find.Maps != null)
+        {
+            for (int m = 0; m < Find.Maps.Count; m++)
+            {
+                Map map = Find.Maps[m];
+                if (map?.mapPawns == null) continue;
+                foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+                    CollectLiveJobIds(p, live);
+            }
+        }
+
+        var stale = new List<int>();
+        foreach (int id in PendingActions.Keys)
+        {
+            if (!live.Contains(id)) stale.Add(id);
+        }
+        for (int i = 0; i < stale.Count; i++)
+            PendingActions.Remove(stale[i]);
+    }
+
+    static void CollectLiveJobIds(Pawn pawn, HashSet<int> live)
+    {
+        if (pawn?.jobs == null) return;
+        if (pawn.CurJob != null) live.Add(pawn.CurJob.loadID);
+        if (pawn.jobs.jobQueue == null) return;
+        foreach (QueuedJob queued in pawn.jobs.jobQueue)
+        {
+            if (queued?.job != null) live.Add(queued.job.loadID);
+        }
     }
 
     public override bool TryMakePreToilReservations(bool errorOnFailed)

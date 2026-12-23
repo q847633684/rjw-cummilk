@@ -32,6 +32,7 @@
   <!-- Appended to a piercing thought's tooltip when the pawn's other piercings dampen it. -->
   <KCD_PiercingMoodPooled>Dulled to {PERCENT} as one of {COUNT} piercings.</KCD_PiercingMoodPooled>
   <KCD_PiercingChainWorkPenalty>Body chain (per hole)</KCD_PiercingChainWorkPenalty>
-  <KCD_PiercingChainMovePenalty>Body chain (per hole)</KCD_PiercingChainMovePenalty>
+  <KCD_PiercingChainMovePenalty>Body chain (per hole; hood chain pulls more)</KCD_PiercingChainMovePenalty>
+  <KCD_PiercingVchChainMeleePenalty>Hood chain snags in melee</KCD_PiercingVchChainMeleePenalty>
 
 </LanguageData>

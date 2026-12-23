@@ -151,7 +151,8 @@ public static class FluidInfusionUtility
         if (!FluidProducerUtility.IsValidProducer(source))
             return 0f; // 所有液体都必须带有效产主；不补记
 
-        // 统一入口分流：精液入子宫/后庭走 Cumpilation_Cumflation / StuffingUtility，兼容受孕与自动椅泻精
+        // 统一入口分流：精液入子宫/后庭走 Cumpilation_Cumflation / StuffingUtility，兼容自动椅泻精。
+        // 受孕只走性交与 RjwInseminationHelper.TryInseminate（注射/供体授精），此处灌注不掷受孕。
         if (kind == InfusedFluidKind.Cum && chamber == FluidInfusionChamber.Womb)
             return RouteCumToWomb(pawn, amount, source);
         if (kind == InfusedFluidKind.Cum && chamber == FluidInfusionChamber.Anus)

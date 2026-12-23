@@ -64,15 +64,6 @@ public class Comp_ChastityCageSize : ThingComp
         };
     }
 
-    public override IEnumerable<Gizmo> CompGetGizmosExtra()
-    {
-        foreach (Gizmo g in base.CompGetGizmosExtra())
-            yield return g;
-
-        if (parent.Spawned && (parent as Apparel)?.Wearer == null)
-            yield return BuildSizeGizmo(null);
-    }
-
     public override IEnumerable<Gizmo> CompGetWornGizmosExtra()
     {
         foreach (Gizmo g in base.CompGetWornGizmosExtra())

@@ -28,6 +28,11 @@ namespace KCDsPiercings
         public const float MaxChainWorkPenalty = -0.10f;
         public const float MaxChainMovePenalty = -0.12f;
         public const float MaxNippleWorkPenalty = -0.06f;
+        public const float VchChainRestPain = 0.018f;
+        public const float VchChainPullPain = 0.045f;
+        public const float VchChainSexSatisfactionBonus = 0.12f;
+        public const float VchChainMovePenalty = -0.04f;
+        public const float VchChainMeleePenalty = -0.08f;
 
         static readonly HashSet<string> EarNose = new(StringComparer.Ordinal)
         {
@@ -116,6 +121,36 @@ namespace KCDsPiercings
             return jewelry.defName is "KCD_Jewelry_Dangle" or "KCD_Jewelry_Weighted";
         }
 
+        public static bool IsVchChainWorn(Hediff_Piercing piercing)
+        {
+            if (piercing == null || !piercing.HasJewelry) return false;
+            if (BodyModExtension.IsBotched(piercing.def)) return false;
+            if (piercing.def?.defName != "KCD_Piercing_VCH") return false;
+            return PiercingJewelryHelper.IsChainJewelry(piercing.jewelryDef);
+        }
+
+        public static bool PawnWearsVchChain(Pawn pawn)
+        {
+            if (pawn?.health?.hediffSet?.hediffs == null) return false;
+            foreach (Hediff h in pawn.health.hediffSet.hediffs)
+            {
+                if (h is Hediff_Piercing p && IsVchChainWorn(p)) return true;
+            }
+            return false;
+        }
+
+        public static bool PawnIsWalkingOrFighting(Pawn pawn)
+        {
+            if (pawn == null) return false;
+            if (pawn.pather?.Moving == true) return true;
+            if (pawn.CurJobDef == JobDefOf.AttackMelee || pawn.CurJobDef == JobDefOf.AttackStatic) return true;
+            if (pawn.stances?.FullBodyBusy == true) return true;
+            return pawn.mindState?.meleeThreat != null;
+        }
+
+        public static bool VchChainPullActive(Hediff_Piercing piercing)
+            => IsVchChainWorn(piercing) && PawnIsWalkingOrFighting(piercing.pawn);
+
         public static HediffStage ApplyStageRules(Hediff_Piercing piercing, HediffStage stage, bool scaledByJewelry)
         {
             if (stage == null) return null;
@@ -127,6 +162,8 @@ namespace KCDsPiercings
             float holeMul = hasJewelry ? HoleEffectMultiplier(piercing) : 0f;
 
             ApplyPainRules(piercing, copy, botched, healed, hasJewelry, scaledByJewelry, holeMul);
+            if (!botched && VchChainPullActive(piercing))
+                copy.painOffset = Mathf.Max(copy.painOffset, VchChainPullPain);
 
             if (!hasJewelry || !healed)
             {
@@ -136,6 +173,7 @@ namespace KCDsPiercings
             }
 
             FilterStatOffsets(piercing, copy, holeMul);
+            BoostVchChainSexSatisfaction(piercing, copy);
             FilterCapMods(piercing, copy, holeMul);
             return copy;
         }
@@ -150,11 +188,32 @@ namespace KCDsPiercings
             {
                 if (!hasJewelry || piercing.jewelryDef == null)
                     stage.painOffset = 0f;
+                else if (IsVchChainWorn(piercing))
+                    stage.painOffset = VchChainPullActive(piercing) ? VchChainPullPain : VchChainRestPain;
                 else if (SiteKind(piercing.def) == PiercingSiteKind.Nipple)
                     stage.painOffset = Mathf.Max(stage.painOffset, 0.003f * holeMul);
                 else if (!JewelryHasHealedPain(piercing.jewelryDef))
                     stage.painOffset = Mathf.Min(stage.painOffset, 0.002f * holeMul);
             }
+        }
+
+        static void BoostVchChainSexSatisfaction(Hediff_Piercing piercing, HediffStage stage)
+        {
+            if (!IsVchChainWorn(piercing) || stage == null) return;
+
+            StatDef sex = DefDatabase<StatDef>.GetNamedSilentFail("SexSatisfaction");
+            if (sex == null) return;
+
+            stage.statOffsets ??= new List<StatModifier>();
+            for (int i = 0; i < stage.statOffsets.Count; i++)
+            {
+                StatModifier mod = stage.statOffsets[i];
+                if (mod?.stat != sex) continue;
+                mod.value += VchChainSexSatisfactionBonus;
+                return;
+            }
+
+            stage.statOffsets.Add(new StatModifier { stat = sex, value = VchChainSexSatisfactionBonus });
         }
 
         static void FilterStatOffsets(Hediff_Piercing piercing, HediffStage stage, float holeMul)
@@ -276,8 +335,13 @@ namespace KCDsPiercings
             float unused = 0f;
             float total = 0f;
             CollectChainHolePenalties(pawn, 0f, ChainMovePenaltyPerHole, ref unused, ref total);
-            return Mathf.Clamp(total, MaxChainMovePenalty, 0f);
+            if (PawnWearsVchChain(pawn))
+                total += VchChainMovePenalty;
+            return Mathf.Clamp(total, MaxChainMovePenalty + VchChainMovePenalty, 0f);
         }
+
+        public static float VchChainMeleePenaltyTotal(Pawn pawn)
+            => PawnWearsVchChain(pawn) ? VchChainMeleePenalty : 0f;
 
         public static float NippleJewelryWorkPenalty(Pawn pawn)
         {

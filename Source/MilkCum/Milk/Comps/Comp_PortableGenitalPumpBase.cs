@@ -74,7 +74,6 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
 
     protected abstract string AutoScribeKey { get; }
     protected abstract string KeyPrefix { get; }
-    protected abstract Texture2D GizmoIcon { get; }
 
     /// <summary>采样穿戴者目标器官可收集流体产能（只读）。</summary>
     protected abstract float SampleFluid(Pawn wearer, out SexFluidDef fluid);
@@ -553,36 +552,5 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
                 s += "\n" + $"{KeyPrefix}EmptySuck".Translate();
         }
         return s;
-    }
-
-    public override IEnumerable<Gizmo> CompGetWornGizmosExtra()
-    {
-        foreach (Gizmo g in base.CompGetWornGizmosExtra())
-            yield return g;
-        if (MilkCum.Milk.Helpers.NanoBodysuitUtility.IsNanoSuit(parent))
-            yield break;
-        if (IsLockedPump)
-            yield break;
-        yield return MakeToggleGizmo();
-    }
-
-    public override IEnumerable<Gizmo> CompGetGizmosExtra()
-    {
-        foreach (Gizmo g in base.CompGetGizmosExtra())
-            yield return g;
-        if (parent is Apparel { Wearer: null } && !IsLockedPump)
-            yield return MakeToggleGizmo();
-    }
-
-    Command_Toggle MakeToggleGizmo()
-    {
-        return new Command_Toggle
-        {
-            defaultLabel = autoPump ? $"{KeyPrefix}On".Translate() : $"{KeyPrefix}Off".Translate(),
-            defaultDesc = $"{KeyPrefix}ToggleDesc".Translate(),
-            icon = GizmoIcon,
-            isActive = () => autoPump,
-            toggleAction = () => autoPump = !autoPump
-        };
     }
 }

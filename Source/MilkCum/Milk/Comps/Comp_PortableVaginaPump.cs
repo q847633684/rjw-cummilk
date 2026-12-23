@@ -21,7 +21,6 @@ public class CompProperties_PortableVaginaPump : CompProperties_PortableGenitalP
 }
 
 /// <summary>便携吸阴泵：GirlCum 湿润库存 + 阴道 Cumflation 一并吸入装瓶。见 记忆库/逻辑.md §12.17。</summary>
-[StaticConstructorOnStartup]
 public class Comp_PortableVaginaPump : Comp_PortableGenitalPumpBase
 {
     static SexFluidDef _girlCum;
@@ -32,11 +31,6 @@ public class Comp_PortableVaginaPump : Comp_PortableGenitalPumpBase
 
     protected override string AutoScribeKey => "MilkCum.PortableVaginaPumpAuto";
     protected override string KeyPrefix => "MilkCum.PortableVaginaPump";
-
-    static Texture2D _gizmoIcon;
-    protected override Texture2D GizmoIcon =>
-        _gizmoIcon ??= ContentFinder<Texture2D>.Get("Things/Item/Apparel/PortableVaginaPump", reportFailure: false)
-            ?? BaseContent.BadTex;
 
     public override void PostExposeData()
     {

@@ -18,16 +18,10 @@ public class CompProperties_PortableCumPump : CompProperties_PortableGenitalPump
 }
 
 /// <summary>便携吸精泵：按阴茎可收集流体产能（FluidAmount 只读）装瓶。见 记忆库/逻辑.md §12.17。</summary>
-[StaticConstructorOnStartup]
 public class Comp_PortableCumPump : Comp_PortableGenitalPumpBase
 {
     protected override string AutoScribeKey => "MilkCum.PortableCumPumpAuto";
     protected override string KeyPrefix => "MilkCum.PortableCumPump";
-
-    static Texture2D _gizmoIcon;
-    protected override Texture2D GizmoIcon =>
-        _gizmoIcon ??= ContentFinder<Texture2D>.Get("Things/Item/Apparel/PortableCumPump", reportFailure: false)
-            ?? BaseContent.BadTex;
 
     /// <summary>
     /// Oscillation 联动（仅 EnableOscillationMechanics 开启）：

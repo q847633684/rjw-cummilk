@@ -1,9 +1,7 @@
-using System.Collections.Generic;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
 using MilkCum.UI;
 using RimWorld;
-using UnityEngine;
 using Verse;
 
 namespace MilkCum.Milk.Fluids;
@@ -91,31 +89,6 @@ public class Comp_Catheter : ThingComp
         CatheterFlowUtility.TickCatheter(pawn, 250);
             CatheterLinkUtility.TickLinkedPair(pawn, 250);
             CatheterLinkUtility.TickMutualLatexBagResonance(pawn, 250);
-    }
-
-    public override IEnumerable<Gizmo> CompGetWornGizmosExtra()
-    {
-        Pawn pawn = Wearer;
-        if (pawn == null) yield break;
-        bool locked = IsEffectivelyLocked(pawn);
-
-        yield return new Command_Toggle
-        {
-            defaultLabel = valveOpen
-                ? "MilkCum.CatheterValveOpenLabel".Translate()
-                : "MilkCum.CatheterValveClosedLabel".Translate(),
-            defaultDesc = "MilkCum.CatheterValveDesc".Translate(),
-            isActive = () => valveOpen,
-            toggleAction = () =>
-            {
-                bool next = !valveOpen;
-                if (!locked)
-                    SetValveOpen(next);
-                else
-                    CatheterControlDispatch.TryApply((Find.Selector?.SingleSelectedThing as Pawn), pawn, () => SetValveOpen(next));
-            },
-            icon = TexCommand.ForbidOff,
-        };
     }
 
     public static string HangLabel(BagHangPosition hang) => hang switch

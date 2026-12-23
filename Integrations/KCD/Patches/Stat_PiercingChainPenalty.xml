@@ -15,4 +15,11 @@
     </value>
   </Operation>
 
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/StatDef[defName="MeleeHitChance"]/parts</xpath>
+    <value>
+      <li Class="KCDsPiercings.StatPart_PiercingVchChainMelee" />
+    </value>
+  </Operation>
+
 </Patch>

@@ -106,6 +106,16 @@ public static class LatexApparelVisualCache
     static readonly Dictionary<TexCacheKey, Texture2D> TextureCache = new();
     static readonly Dictionary<GraphicCacheKey, Graphic_LatexStylizedMulti> GraphicCache = new();
 
+    internal static void ClearTransientCaches()
+    {
+        lock (CacheLock)
+        {
+            // 只丢引用。Graphic_ActiveLatexSingle 等会继续握着旧材质，Destroy 会粉图。
+            TextureCache.Clear();
+            GraphicCache.Clear();
+        }
+    }
+
     public static LatexVisualMode GetVisualMode(Apparel apparel, bool isHood = false)
     {
         if (apparel == null) return LatexVisualMode.None;

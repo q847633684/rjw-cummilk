@@ -4,7 +4,6 @@ using MilkCum.Core;
 using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
 using RimWorld;
-using UnityEngine;
 using Verse;
 using Verse.AI;
 
@@ -39,7 +38,6 @@ public class CompProperties_LockableApparel : CompProperties
 /// 加锁/解锁均就地修改状态，不销毁或重建衣物（保留品质、耐久、颜色、穿戴者、纳米形态）。
 /// 实体 Holokey 任何人都可直接解锁脱下；脑内密钥仅授予日常控制权限，解绑须走双人神经解绑手术。
 /// </summary>
-[StaticConstructorOnStartup]
 public class Comp_LockableApparel : ThingComp
 {
     bool isLocked;
@@ -356,53 +354,6 @@ public class Comp_LockableApparel : ThingComp
         return "LOCK-" + key.Substring(0, 6);
     }
 
-    public static Thing FindAccessibleHololock(Pawn pawn, out Pawn lockOwner)
-    {
-        lockOwner = null;
-        if (pawn == null || !RjwBondageHelper.Active) return null;
-        ThingDef lockDef = RjwBondageHelper.HololockDef;
-        if (lockDef == null) return null;
-
-        Thing held = FindThingOfDefOnPawn(pawn, lockDef);
-        if (held != null)
-        {
-            lockOwner = pawn;
-            return held;
-        }
-
-        if (Find.Selector?.SelectedPawns != null)
-        {
-            var selected = Find.Selector.SelectedPawns;
-            for (int i = 0; i < selected.Count; i++)
-            {
-                Pawn sel = selected[i];
-                if (sel == null || sel == pawn) continue;
-                Thing selHeld = FindThingOfDefOnPawn(sel, lockDef);
-                if (selHeld != null)
-                {
-                    lockOwner = sel;
-                    return selHeld;
-                }
-            }
-        }
-
-        Map map = pawn.MapHeld;
-        if (map?.listerThings != null)
-        {
-            List<Thing> onMap = map.listerThings.ThingsOfDef(lockDef);
-            for (int i = 0; i < onMap.Count; i++)
-            {
-                Thing t = onMap[i];
-                if (t == null || t.Destroyed || !t.Spawned) continue;
-                if (t.IsForbidden(pawn)) continue;
-                if (!pawn.CanReach(t, PathEndMode.ClosestTouch, Danger.Some)) continue;
-                lockOwner = pawn;
-                return t;
-            }
-        }
-        return null;
-    }
-
     public static Thing FindThingOfDefOnPawn(Pawn pawn, ThingDef def)
     {
         if (pawn == null || def == null) return null;
@@ -419,80 +370,4 @@ public class Comp_LockableApparel : ThingComp
         return null;
     }
 
-    static Pawn FindPhysicalKeyOperator(Apparel apparel, Pawn wearer)
-    {
-        if (wearer == null || apparel == null) return null;
-        if (Find.Selector?.SelectedPawns != null)
-        {
-            var selected = Find.Selector.SelectedPawns;
-            for (int i = 0; i < selected.Count; i++)
-            {
-                Pawn p = selected[i];
-                if (p != null && RjwBondageHelper.HasMatchingPhysicalHolokey(p, apparel))
-                    return p;
-            }
-        }
-        if (RjwBondageHelper.HasMatchingPhysicalHolokey(wearer, apparel))
-            return wearer;
-        return null;
-    }
-
-    static Texture2D _lockIcon;
-    static Texture2D LockIcon =>
-        _lockIcon ??= ContentFinder<Texture2D>.Get("Things/Pawn/Humanlike/Apparel/Bondage/hololock", reportFailure: false)
-            ?? BaseContent.BadTex;
-
-    static Texture2D _unlockIcon;
-    static Texture2D UnlockIcon =>
-        _unlockIcon ??= ContentFinder<Texture2D>.Get("Things/Pawn/Humanlike/Apparel/Bondage/holokey", reportFailure: false)
-            ?? BaseContent.BadTex;
-
-    public override IEnumerable<Gizmo> CompGetWornGizmosExtra()
-    {
-        foreach (Gizmo g in base.CompGetWornGizmosExtra())
-            yield return g;
-
-        if (!RjwBondageHelper.Active) yield break;
-        if (parent is not Apparel ap) yield break;
-        Pawn wearer = ap.Wearer;
-        if (wearer == null || !wearer.IsColonistPlayerControlled) yield break;
-
-        if (!isLocked)
-        {
-            Thing hololock = FindAccessibleHololock(wearer, out Pawn owner);
-            if (hololock == null) yield break;
-            yield return new Command_Action
-            {
-                defaultLabel = "MilkCum.Lock.InstallLockGizmo".Translate(),
-                defaultDesc = "MilkCum.Lock.InstallLockGizmoDesc".Translate(parent.LabelCap),
-                icon = LockIcon,
-                action = () =>
-                {
-                    Thing currentLock = FindAccessibleHololock(wearer, out Pawn currentOwner);
-                    if (currentLock == null || isLocked) return;
-                    Pawn actor = currentOwner ?? owner ?? wearer;
-                    if (actor != wearer && !actor.CanReach(wearer, PathEndMode.Touch, Danger.Some))
-                        return;
-                    TryOrderInstallLockJob(actor, ap, currentLock);
-                }
-            };
-        }
-        else
-        {
-            Pawn keyOp = FindPhysicalKeyOperator(ap, wearer);
-            if (keyOp == null) yield break;
-            yield return new Command_Action
-            {
-                defaultLabel = "MilkCum.Lock.UnlockGizmo".Translate(),
-                defaultDesc = "MilkCum.Lock.UnlockGizmoDesc".Translate(parent.LabelCap, lockName ?? "?"),
-                icon = UnlockIcon,
-                action = () =>
-                {
-                    Pawn currentOp = FindPhysicalKeyOperator(ap, wearer);
-                    if (currentOp == null || !isLocked) return;
-                    UnlockAndReturnLock(currentOp, usedPhysicalKey: null, dropApparel: false, allowNeuralKey: false);
-                }
-            };
-        }
-    }
 }
