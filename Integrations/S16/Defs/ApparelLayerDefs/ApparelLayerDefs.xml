@@ -6,21 +6,4 @@
     <drawOrder>-100</drawOrder>
   </ApparelLayerDef>
   
-  <ApparelLayerDef>
-    <defName>S16_Underwear</defName>
-    <label>underwear</label>
-    <drawOrder>-50</drawOrder>
-  </ApparelLayerDef>
- 
-  <ApparelLayerDef>
-    <defName>S16_Vibrator</defName>
-    <label>vibrator</label>
-    <drawOrder>-25</drawOrder>
-  </ApparelLayerDef>
-  
-  <ApparelLayerDef>
-    <defName>S16_Vibrator2</defName>
-    <label>vibrator</label>
-    <drawOrder>-10</drawOrder>
-  </ApparelLayerDef>
 </Defs>

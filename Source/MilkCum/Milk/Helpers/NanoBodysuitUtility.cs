@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using RimWorld;
@@ -100,6 +101,19 @@ public static class NanoBodysuitUtility
             if (IsFullBodyNanoApparel(a.def)) full = comp;
         }
         return full ?? any;
+    }
+
+    public static void CollectWornNanoApparels(Pawn pawn, List<Apparel> dest)
+    {
+        dest?.Clear();
+        var worn = pawn?.apparel?.WornApparel;
+        if (worn == null || dest == null) return;
+        for (int i = 0; i < worn.Count; i++)
+        {
+            Apparel a = worn[i];
+            if (a?.TryGetComp<Comp_NanoBodysuit>() != null)
+                dest.Add(a);
+        }
     }
 
     public static Comp_NanoBodysuit GetWornCompForPart(Pawn pawn, NanoBodysuitQueryPart part)

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- #12 胸部护理 / 乳饰 / 吸奶器 → BeltsOnSkinBondage + ChestBPG -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[
+			defName="MilkCum_NursingPad" or defName="MilkCum_LactationStimBra" or defName="MilkCum_PortableBreastPump" or
+			defName="MilkCum_NippleRing" or defName="MilkCum_NippleBarbell" or defName="MilkCum_NippleClamp" or defName="MilkCum_NipplePastie" or defName="MilkCum_NippleVibrator"
+		]/apparel/bodyPartGroups</xpath>
+		<value><li>ChestBPG</li></value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[
+			defName="MilkCum_NursingPad" or defName="MilkCum_LactationStimBra" or defName="MilkCum_PortableBreastPump" or
+			defName="MilkCum_NippleRing" or defName="MilkCum_NippleBarbell" or defName="MilkCum_NippleClamp" or defName="MilkCum_NipplePastie" or defName="MilkCum_NippleVibrator"
+		]/apparel/layers</xpath>
+		<value><li>BeltsOnSkinBondage</li></value>
+	</Operation>
+
+	<!-- 内裤线 -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="MilkCum_AbsorbentUnderwear" or defName="RDF_Underwear" or defName="LL_LivingLatexUnderwear" or defName="LL_TransparentLivingLatexUnderwear"]/apparel/bodyPartGroups</xpath>
+		<value><li>GenitalsBPG</li><li>AnusBPG</li></value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="RDF_LatexBra" or defName="LL_LivingLatexBra" or defName="LL_TransparentLivingLatexBra"]/apparel/bodyPartGroups</xpath>
+		<value><li>ChestBPG</li></value>
+	</Operation>
+
+	<!-- 束带 Middle → BeltsOnSkinBondage，部位 Torso+Shoulders -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="MilkCum_NanoHarness" or defName="LL_LivingLatexHarness" or defName="LL_TransparentLivingLatexHarness"]/apparel/layers</xpath>
+		<value><li>BeltsOnSkinBondage</li></value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="MilkCum_NanoHarness" or defName="LL_LivingLatexHarness" or defName="LL_TransparentLivingLatexHarness"]/apparel/bodyPartGroups</xpath>
+		<value><li>Torso</li><li>Shoulders</li></value>
+	</Operation>
+
+	<!-- 导尿管层：可插入（尿道），与 RJW 插入层并列占用 -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="MilkCum_Catheter"]/apparel/layers</xpath>
+		<value><li>MilkCum_UrethralInsertable</li></value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="MilkCum_Catheter"]/apparel/bodyPartGroups</xpath>
+		<value><li>GenitalsBPG</li></value>
+	</Operation>
+
+	<!-- 全身衣补尿道插入层 -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="LL_LivingLatexCatsuit" or defName="LL_TransparentLivingLatexCatsuit" or defName="MilkCum_NanoBodysuit" or defName="MilkCum_NanoSuit" or defName="MilkCum_NanoRobe" or defName="RDF_Dollsuit" or defName="MilkCum_CyberBitchSuit" or defName="RDF_PetSuit"]/apparel/layers</xpath>
+		<value><li>MilkCum_UrethralInsertable</li></value>
+	</Operation>
+
+	<!-- 泌乳刺激文胸独立图标 -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="MilkCum_LactationStimBra"]/graphicData/texPath</xpath>
+		<value><texPath>Things/Item/Apparel/MilkCum_LactationStimBra</texPath></value>
+	</Operation>
+</Patch>

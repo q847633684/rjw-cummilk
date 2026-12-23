@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<!-- ============================================================
 	     Standalone unlocked garments using the 6 Nekonomicon.Latex
@@ -18,7 +18,7 @@
 			<Latex>60</Latex>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>180</MaxHitPoints>
@@ -93,7 +93,7 @@
 			<Latex>80</Latex>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>150</MaxHitPoints>
@@ -168,7 +168,7 @@
 			<Latex>40</Latex>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>140</MaxHitPoints>
@@ -236,7 +236,7 @@
 			<Latex>10</Latex>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<uiIconScale>1.3</uiIconScale>
 		<statBases>
@@ -306,7 +306,7 @@
 			<Latex>10</Latex>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<uiIconScale>1.3</uiIconScale>
 		<statBases>
@@ -376,7 +376,7 @@
 			<Latex>10</Latex>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<uiIconScale>1.3</uiIconScale>
 		<statBases>
@@ -452,7 +452,7 @@
 			<li>Armor</li>
 		</tradeTags>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MarketValue>8500</MarketValue>
@@ -537,7 +537,7 @@
 			<li>Armor</li>
 		</tradeTags>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MarketValue>2600</MarketValue>

@@ -350,7 +350,7 @@ public partial class Window_ProducerRestrictions
             return y;
         // 私处焦点：无奶自控（吃精在表里）
         bool milkSelf = showMilk && (focus == FluidAccessPartFocus.All || focus == FluidAccessPartFocus.Breasts);
-        if (!milkSelf && focus == FluidAccessPartFocus.Genitals)
+        if (!milkSelf && IsGenitalsFocus(focus))
             return y;
 
         if (comp == null) return y;

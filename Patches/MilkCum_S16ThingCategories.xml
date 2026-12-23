@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- #8：S16 裙装/礼服/碳甲归入 MilkCum_S16Wear（保留原 S16 子类作二级时仍挂父类） -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[
+			defName="S16_ServantGirlDress" or defName="S16_ZDress" or defName="S16_MaidA" or defName="S16_DiscoTop" or
+			defName="S16_TransparentSkirt" or defName="S16_CarbonA" or defName="S16_NippleWristCuffs" or defName="S16_ChainHarnessA"
+		]/thingCategories</xpath>
+		<value><li>MilkCum_S16Wear</li></value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="MilkCum_NippleVibrator"]/thingCategories</xpath>
+		<value><li>MilkCum_Vibrators</li></value>
+	</Operation>
+</Patch>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Defs>
     <ThingDef ParentName="ApparelNoQualityBase">
         <defName>MilkCum_NursingPad</defName>
@@ -102,8 +102,8 @@
             <li>MilkCum_FluidCare</li>
         </thingCategories>
         <apparel>
-            <bodyPartGroups><li>Legs</li></bodyPartGroups>
-            <layers><li>MilkCum_Underwear_bottom</li></layers>
+            <bodyPartGroups><li>GenitalsBPG</li><li>AnusBPG</li></bodyPartGroups>
+            <layers><li>BeltsOnSkinBondage</li></layers>
             <wornGraphicPath>Things/Pawn/Humanlike/Apparel/AbsorbentBriefs/AbsorbentBriefs_Dry</wornGraphicPath>
             <tags><li>MilkCum</li></tags>
             <developmentalStageFilter>Adult</developmentalStageFilter>

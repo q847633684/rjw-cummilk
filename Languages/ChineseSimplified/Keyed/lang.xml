@@ -1014,6 +1014,18 @@
   <MilkCum.NanoAnusLock>后庭锁</MilkCum.NanoAnusLock>
   <MilkCum.FluidAccessPartBreasts>乳房（乳汁）</MilkCum.FluidAccessPartBreasts>
   <MilkCum.FluidAccessPartGenitals>私处</MilkCum.FluidAccessPartGenitals>
+  <MilkCum.FluidAccessPartGenitalsSemen>生殖器（精液）</MilkCum.FluidAccessPartGenitalsSemen>
+  <MilkCum.FluidAccessPartGenitalsVagina>生殖器（潮吹液）</MilkCum.FluidAccessPartGenitalsVagina>
+  <MilkCum.FluidAccessGenitalStateCumHigh>精液充足</MilkCum.FluidAccessGenitalStateCumHigh>
+  <MilkCum.FluidAccessGenitalStateCumFull>溢精</MilkCum.FluidAccessGenitalStateCumFull>
+  <MilkCum.FluidAccessBreastDetailStatus>状态：{0} · {1} / {2}（{3}）· 硬顶 {4} · 营养 {5}</MilkCum.FluidAccessBreastDetailStatus>
+  <MilkCum.FluidAccessBreastDetailFlow>流速：{0} / 天 · 约 {1} 天满池</MilkCum.FluidAccessBreastDetailFlow>
+  <MilkCum.FluidAccessBreastDetailNutrition>耗粮：−{0} / 天</MilkCum.FluidAccessBreastDetailNutrition>
+  <MilkCum.FluidAccessBreastDetailProduct>产物：人奶 · 质量 {0}</MilkCum.FluidAccessBreastDetailProduct>
+  <MilkCum.FluidAccessBreastDetailMods>修正：{0}</MilkCum.FluidAccessBreastDetailMods>
+  <MilkCum.FluidAccessWearBadgeBreastPump>吸乳泵</MilkCum.FluidAccessWearBadgeBreastPump>
+  <MilkCum.FluidAccessWearBadgeGenitalPump>阴泵</MilkCum.FluidAccessWearBadgeGenitalPump>
+  <MilkCum.FluidAccessWearBadgeCatheter>导尿管</MilkCum.FluidAccessWearBadgeCatheter>
   <MilkCum.FluidAccessPartBladder>膀胱 / 尿道</MilkCum.FluidAccessPartBladder>
   <MilkCum.FluidAccessPartAnus>后庭</MilkCum.FluidAccessPartAnus>
   <MilkCum.FluidAccessProducer>产主：{0}</MilkCum.FluidAccessProducer>

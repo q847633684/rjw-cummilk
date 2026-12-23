@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<!-- 仅随 Integrations/RJW 加载。MilkCum_Underwear_bottom + Genitals/Legs：贴肤，与贞操带/笼/吸精泵互斥；外裤可盖。见 记忆库/逻辑.md §12.17 -->
 	<ThingDef ParentName="ApparelNoQualityBase">
@@ -47,7 +47,7 @@
 				<li>Legs</li>
 			</bodyPartGroups>
 			<layers>
-				<li>MilkCum_Underwear_bottom</li>
+				<li>BeltsOnSkinBondage</li>
 			</layers>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/PortableVaginaPump/PortableVaginaPump</wornGraphicPath>
 			<tags>

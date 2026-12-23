@@ -6,20 +6,10 @@
 		<label>neck accessory</label>
 		<drawOrder>350</drawOrder>
 	</ApparelLayerDef>
-	<!-- S16 内衣层收编：与 Integrations/S16 内裤及泵/贞操叠层一致。 -->
+	<!-- 尿道可插入层（对齐 RJW Anal/Vaginal insertable drawOrder 区间）。 -->
 	<ApparelLayerDef>
-		<defName>MilkCum_Underwear</defName>
-		<label>underwear</label>
-		<drawOrder>-50</drawOrder>
-	</ApparelLayerDef>
-	<ApparelLayerDef>
-		<defName>MilkCum_Underwear_bottom</defName>
-		<label>underwear (bottom)</label>
-		<drawOrder>-45</drawOrder>
-	</ApparelLayerDef>
-	<ApparelLayerDef>
-		<defName>MilkCum_Catheter</defName>
-		<label>catheter</label>
-		<drawOrder>-40</drawOrder>
+		<defName>MilkCum_UrethralInsertable</defName>
+		<label>urethral insertable</label>
+		<drawOrder>3</drawOrder>
 	</ApparelLayerDef>
 </Defs>

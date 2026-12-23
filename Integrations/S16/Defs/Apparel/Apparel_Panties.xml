@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Defs>
     <ThingDef Name="S16_MicroThong" ParentName="S16_Base">
         <defName>S16_MicroThong</defName>
@@ -25,7 +25,7 @@
             <SexSatisfaction>0.2</SexSatisfaction>
         </equippedStatOffsets>
         <thingCategories>
-            <li>S16_Underwear</li>
+            <li>BeltsOnSkinBondage</li>
         </thingCategories>
         <apparel>
             <countsAsClothingForNudity>false</countsAsClothingForNudity>
@@ -34,7 +34,7 @@
             </bodyPartGroups>
             <wornGraphicPath>Things/Apparel/Panties/MicroThong/S16Panties1</wornGraphicPath>
             <layers>
-                <li>MilkCum_Underwear</li>
+                <li>BeltsOnSkinBondage</li>
             </layers>
             <tags>
                 <li>S16_Panties</li>
@@ -83,7 +83,7 @@
             <SexSatisfaction>0.1</SexSatisfaction>
         </equippedStatOffsets>
         <thingCategories>
-            <li>S16_Underwear</li>
+            <li>BeltsOnSkinBondage</li>
         </thingCategories>
         <apparel>
             <bodyPartGroups>
@@ -91,7 +91,7 @@
             </bodyPartGroups>
             <wornGraphicPath>Things/Apparel/Panties/Thong/S16Panties2</wornGraphicPath>
             <layers>
-                <li>MilkCum_Underwear</li>
+                <li>BeltsOnSkinBondage</li>
             </layers>
             <tags>
                 <li>S16_Panties</li>
@@ -140,7 +140,7 @@
             <SexSatisfaction>0.1</SexSatisfaction>
         </equippedStatOffsets>
         <thingCategories>
-            <li>S16_Underwear</li>
+            <li>BeltsOnSkinBondage</li>
         </thingCategories>
         <apparel>
             <bodyPartGroups>
@@ -148,7 +148,7 @@
             </bodyPartGroups>
             <wornGraphicPath>Things/Apparel/Panties/HighThong/S16Panties4</wornGraphicPath>
             <layers>
-                <li>MilkCum_Underwear</li>
+                <li>BeltsOnSkinBondage</li>
             </layers>
             <tags>
                 <li>S16_Panties</li>
@@ -197,7 +197,7 @@
             <SexSatisfaction>0.1</SexSatisfaction>
         </equippedStatOffsets>
         <thingCategories>
-            <li>S16_Underwear</li>
+            <li>BeltsOnSkinBondage</li>
         </thingCategories>
         <apparel>
             <countsAsClothingForNudity>false</countsAsClothingForNudity>
@@ -206,7 +206,7 @@
             </bodyPartGroups>
             <wornGraphicPath>Things/Apparel/Panties/Tape/S16Panties3</wornGraphicPath>
             <layers>
-                <li>MilkCum_Underwear</li>
+                <li>BeltsOnSkinBondage</li>
             </layers>
             <tags>
                 <li>S16_Panties</li>

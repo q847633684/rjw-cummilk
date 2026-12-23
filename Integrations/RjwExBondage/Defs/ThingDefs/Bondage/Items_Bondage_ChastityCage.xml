@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 
 <Defs>
 	<rjw.bondage_gear_def ParentName="MilkCum_BondageGearBase">
@@ -46,7 +46,7 @@
 			</bodyPartGroups>
 			<wornGraphicPath>Items/ChastityCage/Chastity_Cage_Female</wornGraphicPath>
 			<layers>
-				<li>MilkCum_Underwear_bottom</li>
+				<li>BeltsOnSkinBondage</li>
 			</layers>
 		</apparel>
 		<soul_type>rjw.bondage_gear_soul</soul_type>

@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MilkCum_NeckAccessory.label>颈部饰品</MilkCum_NeckAccessory.label>
-  <MilkCum_Underwear.label>内衣</MilkCum_Underwear.label>
-  <MilkCum_Underwear_bottom.label>内衣（下身）</MilkCum_Underwear_bottom.label>
-	<MilkCum_Catheter.label>导尿管</MilkCum_Catheter.label>
+	<MilkCum_UrethralInsertable.label>可插入（尿道）</MilkCum_UrethralInsertable.label>
 </LanguageData>

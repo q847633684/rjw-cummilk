@@ -22,6 +22,8 @@ public enum FluidAccessPartFocus : byte
     Genitals = 3,
     Bladder = 4,
     Anus = 5,
+    GenitalsSemen = 6,
+    GenitalsVagina = 7,
 }
 
 /// <summary>弹窗 30-Tick 快照：穿戴/同化与四部位展示文案。</summary>
@@ -80,6 +82,18 @@ public sealed class FluidAccessSnapshot
     public bool HasCumProducer;
     public bool HasVaginaOnly;
     public bool HasPenis;
+    public bool ShowGenitalsSemen;
+    public bool ShowGenitalsVagina;
+    public string GenitalSemenTitle;
+    public string GenitalSemenBody;
+    public string GenitalSemenFooter;
+    public string GenitalSemenHealthPermanent;
+    public string GenitalSemenHealthTemp;
+    public string GenitalVaginaTitle;
+    public string GenitalVaginaBody;
+    public string GenitalVaginaFooter;
+    public string GenitalVaginaHealthPermanent;
+    public string GenitalVaginaHealthTemp;
 
     public string BladderTitle;
     public string BladderBody;
@@ -272,6 +286,10 @@ public sealed class FluidAccessSnapshot
         s.AnusAssimBadge = PartAssimBadge(pawn, AccessGatePart.Anus, s.FullyAssimilated);
 
         FillBreasts(pawn, comp, nano, showMilk, s);
+        s.ShowGenitalsSemen = hasPenis || hasCum;
+        s.ShowGenitalsVagina = hasVagina;
+        s.GenitalSemenTitle = "MilkCum.FluidAccessPartGenitalsSemen".Translate();
+        s.GenitalVaginaTitle = "MilkCum.FluidAccessPartGenitalsVagina".Translate();
         FillGenitals(pawn, nano, hasVagina, hasPenis, hasCum, s);
         FillBladder(pawn, nano, s);
         FillAnus(pawn, nano, hasAnus, s);
@@ -321,47 +339,7 @@ public sealed class FluidAccessSnapshot
         else
         {
             s.BreastBody = BuildBreastStatusLabel(pawn, comp);
-            var bPerm = new List<string>(4);
-            if (comp != null)
-            {
-                bPerm.Add("MilkCum.FluidAccessHealthTotalMax".Translate(
-                    comp.Fullness.ToString("F2"), comp.maxFullness.ToString("F2")));
-                if (comp.lastSuckleMilkQuality >= 0f && comp.lactationParity > 0)
-                    bPerm.Add("MilkCum.FluidAccessHealthQualityParity".Translate(
-                        comp.lastSuckleMilkQuality.ToStringPercent(), comp.lactationParity));
-                else if (comp.lactationParity > 0)
-                    bPerm.Add("MilkCum.FluidAccessHealthParityOnly".Translate(comp.lactationParity));
-                if (MilkQualityHelper.MotherHasMastiticPair(pawn))
-                    bPerm.Add("MilkCum.FluidAccessMastitisWarn".Translate());
-            }
-            var lact = pawn.LactatingHediffComp();
-            if (lact != null)
-            {
-                try
-                {
-                    var fb = lact.GetFlowPerDayBreakdown();
-                    string flowVal = fb.TotalFlow >= 0f ? "+" + fb.TotalFlow.ToString("F2") : fb.TotalFlow.ToString("F2");
-                    bPerm.Add("MilkCum.FluidAccessMilkFlowLine".Translate(flowVal));
-                    var facParts = new List<string>(6);
-                    void AddFac(string key, float v)
-                    {
-                        if (Mathf.Abs(v - 1f) < 0.02f) return;
-                        string vs = Mathf.Approximately(v, Mathf.Floor(v)) ? ((int)v).ToString() : v.ToString("F2").TrimEnd('0').TrimEnd('.');
-                        facParts.Add("MilkCum.TipModItem".Translate(key.Translate(), vs));
-                    }
-                    AddFac("MilkCum.TipModConditions", fb.Conditions);
-                    AddFac("MilkCum.TipModGenes", fb.Genes);
-                    AddFac("MilkCum.TipModMenstruation", fb.Menstruation);
-                    AddFac("MilkCum.TipModGonadz", fb.Gonadz);
-                    AddFac("MilkCum.TipModEnvironment", fb.Environment);
-                    AddFac("MilkCum.TipModPressure", fb.Pressure);
-                    AddFac("MilkCum.TipModLetdown", fb.Letdown);
-                    if (facParts.Count > 0)
-                        bPerm.Add("MilkCum.FluidAccessMilkFlowFactors".Translate(string.Join(" · ", facParts)));
-                }
-                catch { }
-            }
-            s.BreastHealthPermanent = bPerm.Count > 0 ? string.Join("\n", bPerm) : null;
+            s.BreastHealthPermanent = BuildBreastHealthDetail(pawn, comp);
         }
 
         bool locked = nano != null && nano.BreastsLocked;
@@ -427,83 +405,157 @@ public sealed class FluidAccessSnapshot
         s.BreastHealthTemp = bTemp.Count > 0 ? string.Join("\n", bTemp) : null;
     }
 
-    static void FillGenitals(Pawn pawn, Comp_NanoBodysuit nano, bool hasVagina, bool hasPenis, bool hasCum, FluidAccessSnapshot s)
+    static string BuildBreastHealthDetail(Pawn pawn, CompMilkCumMilkable comp)
     {
-        nano = NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Genitals) ?? nano;
-        var bodyParts = new List<string>(4);
-        string perm = null;
-        string temp = null;
-
-        if (pawn?.health?.hediffSet != null)
+        if (comp == null || pawn == null) return null;
+        var lact = pawn.LactatingHediffComp();
+        var lines = new List<string>(8);
+        string status = BuildBreastStatusLabel(pawn, comp);
+        float pct = Mathf.Clamp01(comp.maxFullness > 0.01f ? comp.Fullness / comp.maxFullness : 0f);
+        float hardCap = comp.maxFullness * 2f;
+        float nutrition = pawn.needs?.food?.CurLevel ?? 0f;
+        lines.Add("MilkCum.FluidAccessBreastDetailStatus".Translate(
+            status, comp.Fullness.ToString("F2"), comp.maxFullness.ToString("F2"), pct.ToStringPercent(),
+            hardCap.ToString("F2"), nutrition.ToString("F2")));
+        if (lact != null)
         {
-            if (MilkCumDefOf.MilkCum_GenitalVagina != null)
-            {
-                var h = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_GenitalVagina) as Hediff_MilkCumGenitalVagina;
-                if (h != null)
-                {
-                    try { perm = JoinTips(perm, GenitalStateSync.BuildVaginaTip(pawn, h)); } catch { }
-                }
-            }
-            if (MilkCumDefOf.MilkCum_GenitalVulva != null)
-            {
-                var h = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_GenitalVulva) as Hediff_MilkCumGenitalVulva;
-                if (h != null)
-                {
-                    try { perm = JoinTips(perm, GenitalStateSync.BuildVulvaTip(pawn, h)); } catch { }
-                }
-            }
-            if (MilkCumDefOf.MilkCum_GenitalTestes != null)
-            {
-                var h = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_GenitalTestes) as Hediff_MilkCumGenitalTestes;
-                if (h != null)
-                {
-                    try { perm = JoinTips(perm, GenitalStateSync.BuildTestesTip(pawn, h)); } catch { }
-                }
-            }
-            if (MilkCumDefOf.MilkCum_GenitalPenisState != null)
-            {
-                var h = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_GenitalPenisState) as Hediff_MilkCumGenitalPenisState;
-                if (h != null)
-                {
-                    try { perm = JoinTips(perm, GenitalStateSync.BuildPenisStateTip(pawn, h)); } catch { }
-                }
-            }
-        }
-
-        if (!hasVagina && !hasPenis && !hasCum)
-            bodyParts.Add("MilkCum.FluidAccessNoGenitals".Translate());
-        else
-        {
-            if (hasVagina) bodyParts.Add("MilkCum.FluidAccessHasVagina".Translate());
-            if (hasPenis || hasCum) bodyParts.Add("MilkCum.FluidAccessHasPenis".Translate());
-        }
-        s.GenitalBody = string.Join(" · ", bodyParts);
-        var womb = MilkCum.Milk.Fluids.FluidInfusionUtility.TryGet(pawn, MilkCum.Milk.Fluids.FluidInfusionChamber.Womb);
-        float wombSev = womb?.parent?.Severity ?? 0f;
-        if (wombSev > 0.001f)
-        {
-            temp = JoinTips(temp, "MilkCum.FluidAccessHealthWombInfuse".Translate(
-                wombSev.ToStringPercent(), MilkCum.Milk.Fluids.FluidInfusionUtility.StageLabel(wombSev)));
             try
             {
-                if (!womb.CompTipStringExtra.NullOrEmpty())
-                    temp = JoinTips(temp, womb.CompTipStringExtra);
+                var fb = lact.GetFlowPerDayBreakdown();
+                string flowVal = fb.TotalFlow >= 0f ? "+" + fb.TotalFlow.ToString("F2") : fb.TotalFlow.ToString("F2");
+                float daysToFull = fb.TotalFlow > 0.001f
+                    ? (comp.maxFullness - comp.Fullness) / fb.TotalFlow
+                    : -1f;
+                string eta = daysToFull > 0f ? daysToFull.ToString("F1") : "-";
+                lines.Add("MilkCum.FluidAccessBreastDetailFlow".Translate(flowVal, eta));
+                float totalNeed = comp.GetReabsorbedNutritionPerDay() + Mathf.Max(0f, fb.TotalFlow);
+                lines.Add("MilkCum.FluidAccessBreastDetailNutrition".Translate(totalNeed.ToString("F2")));
+                string qual = comp.lastSuckleMilkQuality >= 0f
+                    ? comp.lastSuckleMilkQuality.ToStringPercent()
+                    : "-";
+                lines.Add("MilkCum.FluidAccessBreastDetailProduct".Translate(qual));
+                var facParts = new List<string>(6);
+                void AddFac(string key, float v)
+                {
+                    if (Mathf.Abs(v - 1f) < 0.02f) return;
+                    string vs = Mathf.Approximately(v, Mathf.Floor(v)) ? ((int)v).ToString() : v.ToString("F2").TrimEnd('0').TrimEnd('.');
+                    facParts.Add("MilkCum.TipModItem".Translate(key.Translate(), vs));
+                }
+                AddFac("MilkCum.TipModConditions", fb.Conditions);
+                AddFac("MilkCum.TipModGenes", fb.Genes);
+                AddFac("MilkCum.TipModEnvironment", fb.Environment);
+                if (facParts.Count > 0)
+                    lines.Add("MilkCum.FluidAccessBreastDetailMods".Translate(string.Join(" · ", facParts)));
+                if (MilkQualityHelper.MotherHasMastiticPair(pawn))
+                    lines.Add("MilkCum.FluidAccessMastitisWarn".Translate());
             }
             catch { }
         }
-        // #21 子宫受孕压制系数
-        float fert = FluidPhysiologyUtility.GetFertilityFactor(pawn);
-        if (fert < 0.99f)
-            temp = JoinTips(temp, "MilkCum.FluidAccessFertilityFactor".Translate(fert.ToStringPercent()));
-        // #25 子宫感染风险估算
-        float wombInfRisk = FluidPhysiologyUtility.EstimateInfectionChancePerDay(pawn, womb);
-        if (wombInfRisk > 0.001f)
-            temp = JoinTips(temp, "MilkCum.FluidAccessInfectionRisk".Translate(wombInfRisk.ToStringPercent()));
-        // #27 子宫高满度渗漏预警
-        if (wombSev >= FluidInfusionUtility.ExtremeMin)
-            temp = JoinTips(temp, "MilkCum.FluidAccessLeakWarn".Translate());
-        s.GenitalHealthPermanent = perm;
-        s.GenitalHealthTemp = temp;
+        return lines.Count > 0 ? string.Join("\n", lines) : null;
+    }
+
+    static string BuildGenitalSemenStatus(Pawn pawn)
+    {
+        Hediff cumf = Cumpilation.Cumflation.CumflationUtility.TryGetCumflationHediff(pawn);
+        if (cumf != null && cumf.Severity >= 0.85f)
+            return "MilkCum.FluidAccessGenitalStateCumFull".Translate();
+        if (cumf != null && cumf.Severity > 0.15f)
+            return "MilkCum.FluidAccessGenitalStateCumHigh".Translate();
+        float fill = GenitalFluidFill01Static(pawn);
+        if (fill >= 0.85f)
+            return "MilkCum.FluidAccessGenitalStateCumHigh".Translate();
+        return "MilkCum.FluidAccessCapsuleUnlocked".Translate();
+    }
+
+    static string BuildGenitalVaginaStatus(Pawn pawn)
+    {
+        var womb = FluidInfusionUtility.TryGet(pawn, FluidInfusionChamber.Womb);
+        float wombSev = womb?.parent?.Severity ?? 0f;
+        if (wombSev > 0.15f)
+            return FluidInfusionUtility.StageLabel(wombSev);
+        return "MilkCum.FluidAccessCapsuleIdle".Translate();
+    }
+
+    static float GenitalFluidFill01Static(Pawn pawn)
+    {
+        if (pawn?.health?.hediffSet == null) return 0f;
+        float best = 0f;
+        var parts = Genital_Helper.get_AllPartsHediffList(pawn);
+        if (parts == null) return 0f;
+        for (int i = 0; i < parts.Count; i++)
+        {
+            HediffComp_SexPart comp = parts[i]?.TryGetComp<HediffComp_SexPart>();
+            if (comp == null) continue;
+            best = Mathf.Max(best, Mathf.Clamp01(comp.FluidAmount / 50f));
+        }
+        return best;
+    }
+
+    static void FillGenitals(Pawn pawn, Comp_NanoBodysuit nano, bool hasVagina, bool hasPenis, bool hasCum, FluidAccessSnapshot s)
+    {
+        nano = NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Genitals) ?? nano;
+
+        if (s.ShowGenitalsSemen)
+        {
+            s.GenitalSemenBody = BuildGenitalSemenStatus(pawn);
+            string semPerm = null;
+            if (pawn?.health?.hediffSet != null)
+            {
+                if (MilkCumDefOf.MilkCum_GenitalTestes != null)
+                {
+                    var h = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_GenitalTestes) as Hediff_MilkCumGenitalTestes;
+                    if (h != null) try { semPerm = JoinTips(semPerm, GenitalStateSync.BuildTestesTip(pawn, h)); } catch { }
+                }
+                if (MilkCumDefOf.MilkCum_GenitalPenisState != null)
+                {
+                    var h = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_GenitalPenisState) as Hediff_MilkCumGenitalPenisState;
+                    if (h != null) try { semPerm = JoinTips(semPerm, GenitalStateSync.BuildPenisStateTip(pawn, h)); } catch { }
+                }
+            }
+            s.GenitalSemenHealthPermanent = semPerm;
+            s.GenitalSemenHealthTemp = null;
+        }
+
+        if (s.ShowGenitalsVagina)
+        {
+            s.GenitalVaginaBody = BuildGenitalVaginaStatus(pawn);
+            string vagPerm = null;
+            string vagTemp = null;
+            if (pawn?.health?.hediffSet != null)
+            {
+                if (MilkCumDefOf.MilkCum_GenitalVagina != null)
+                {
+                    var h = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_GenitalVagina) as Hediff_MilkCumGenitalVagina;
+                    if (h != null) try { vagPerm = JoinTips(vagPerm, GenitalStateSync.BuildVaginaTip(pawn, h)); } catch { }
+                }
+                if (MilkCumDefOf.MilkCum_GenitalVulva != null)
+                {
+                    var h = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_GenitalVulva) as Hediff_MilkCumGenitalVulva;
+                    if (h != null) try { vagPerm = JoinTips(vagPerm, GenitalStateSync.BuildVulvaTip(pawn, h)); } catch { }
+                }
+            }
+            var womb = FluidInfusionUtility.TryGet(pawn, FluidInfusionChamber.Womb);
+            float wombSev = womb?.parent?.Severity ?? 0f;
+            if (wombSev > 0.001f)
+            {
+                vagTemp = JoinTips(vagTemp, "MilkCum.FluidAccessHealthWombInfuse".Translate(
+                    wombSev.ToStringPercent(), FluidInfusionUtility.StageLabel(wombSev)));
+            }
+            float fert = FluidPhysiologyUtility.GetFertilityFactor(pawn);
+            if (fert < 0.99f)
+                vagTemp = JoinTips(vagTemp, "MilkCum.FluidAccessFertilityFactor".Translate(fert.ToStringPercent()));
+            float wombInfRisk = FluidPhysiologyUtility.EstimateInfectionChancePerDay(pawn, womb);
+            if (wombInfRisk > 0.001f)
+                vagTemp = JoinTips(vagTemp, "MilkCum.FluidAccessInfectionRisk".Translate(wombInfRisk.ToStringPercent()));
+            if (wombSev >= FluidInfusionUtility.ExtremeMin)
+                vagTemp = JoinTips(vagTemp, "MilkCum.FluidAccessLeakWarn".Translate());
+            s.GenitalVaginaHealthPermanent = vagPerm;
+            s.GenitalVaginaHealthTemp = vagTemp;
+        }
+
+        s.GenitalBody = s.ShowGenitalsSemen ? s.GenitalSemenBody : s.GenitalVaginaBody;
+        s.GenitalHealthPermanent = s.ShowGenitalsSemen ? s.GenitalSemenHealthPermanent : s.GenitalVaginaHealthPermanent;
+        s.GenitalHealthTemp = s.ShowGenitalsSemen ? s.GenitalSemenHealthTemp : s.GenitalVaginaHealthTemp;
 
         bool locked = nano != null && nano.GenitalsLocked;
         bool open = nano != null && nano.OpenGenitals;
@@ -538,7 +590,10 @@ public sealed class FluidAccessSnapshot
         var foot = new List<string>(2);
         if (pumpOn) foot.Add("MilkCum.FluidAccessGenitalPumpOn".Translate(pumpLabel ?? ""));
         else foot.Add(locked ? "🔒 " + "MilkCum.FluidAccessLockedShort".Translate() : "MilkCum.FluidAccessUnlockedShort".Translate());
-        s.GenitalFooter = string.Join(" · ", foot);
+        string footStr = string.Join(" · ", foot);
+        s.GenitalFooter = footStr;
+        if (s.ShowGenitalsSemen) s.GenitalSemenFooter = footStr;
+        if (s.ShowGenitalsVagina) s.GenitalVaginaFooter = footStr;
         s.GenitalLockBlock = BuildLockBlock(pawn, nano, "genitals");
         s.GenitalDeviceBlock = BuildDeviceBlock(pawn, nano, "genitals");
     }

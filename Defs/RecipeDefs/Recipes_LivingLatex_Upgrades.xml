@@ -819,4 +819,112 @@
 			<RDF_PetSuit>1</RDF_PetSuit>
 		</products>
 	</RecipeDef>
+
+	<RecipeDef>
+		<defName>MilkCum_UpgradeActiveBra</defName>
+		<label>upgrade to active latex bra</label>
+		<description>Infuse a latex bra with active latex essence, upgrading it into an active latex bra with built-in breast pump controls.</description>
+		<jobString>Upgrading latex bra.</jobString>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Tailor</effectWorking>
+		<soundWorking>Recipe_Tailor</soundWorking>
+		<workAmount>4500</workAmount>
+		<allowMixingIngredients>false</allowMixingIngredients>
+		<recipeUsers>
+			<li>ElectricTailoringBench</li>
+			<li>HandTailoringBench</li>
+		</recipeUsers>
+		<researchPrerequisite>MilkCum_Research_ActiveLatex</researchPrerequisite>
+		<ingredients>
+			<li><filter><thingDefs><li>RDF_LatexBra</li></thingDefs></filter><count>1</count></li>
+			<li><filter><thingDefs><li>MilkCum_LivingLatex</li></thingDefs></filter><count>10</count></li>
+			<li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>5</count></li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs><li>RDF_LatexBra</li><li>MilkCum_LivingLatex</li><li>Neutroamine</li></thingDefs>
+		</fixedIngredientFilter>
+		<products><LL_LivingLatexBra>1</LL_LivingLatexBra></products>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>MilkCum_UpgradeTransparentBra</defName>
+		<label>upgrade to transparent active latex bra</label>
+		<description>Refine an active latex bra with hyperweave into a transparent active latex bra.</description>
+		<jobString>Upgrading active latex bra.</jobString>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Tailor</effectWorking>
+		<soundWorking>Recipe_Tailor</soundWorking>
+		<workAmount>5500</workAmount>
+		<allowMixingIngredients>false</allowMixingIngredients>
+		<recipeUsers>
+			<li>ElectricTailoringBench</li>
+			<li>HandTailoringBench</li>
+		</recipeUsers>
+		<researchPrerequisite>MilkCum_Research_TransparentLatex</researchPrerequisite>
+		<ingredients>
+			<li><filter><thingDefs><li>LL_LivingLatexBra</li></thingDefs></filter><count>1</count></li>
+			<li><filter><thingDefs><li>Hyperweave</li></thingDefs></filter><count>12</count></li>
+			<li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>3</count></li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs><li>LL_LivingLatexBra</li><li>Hyperweave</li><li>Neutroamine</li></thingDefs>
+		</fixedIngredientFilter>
+		<products><LL_TransparentLivingLatexBra>1</LL_TransparentLivingLatexBra></products>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>MilkCum_UpgradeActiveUnderwear</defName>
+		<label>upgrade to active latex underwear</label>
+		<description>Infuse latex underwear with active latex essence, adding lower-body pumps, catheter, and plug controls.</description>
+		<jobString>Upgrading latex underwear.</jobString>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Tailor</effectWorking>
+		<soundWorking>Recipe_Tailor</soundWorking>
+		<workAmount>4500</workAmount>
+		<allowMixingIngredients>false</allowMixingIngredients>
+		<recipeUsers>
+			<li>ElectricTailoringBench</li>
+			<li>HandTailoringBench</li>
+		</recipeUsers>
+		<researchPrerequisite>MilkCum_Research_ActiveLatex</researchPrerequisite>
+		<ingredients>
+			<li><filter><thingDefs><li>RDF_Underwear</li></thingDefs></filter><count>1</count></li>
+			<li><filter><thingDefs><li>MilkCum_LivingLatex</li></thingDefs></filter><count>10</count></li>
+			<li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>5</count></li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs><li>RDF_Underwear</li><li>MilkCum_LivingLatex</li><li>Neutroamine</li></thingDefs>
+		</fixedIngredientFilter>
+		<products><LL_LivingLatexUnderwear>1</LL_LivingLatexUnderwear></products>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>MilkCum_UpgradeTransparentUnderwear</defName>
+		<label>upgrade to transparent active latex underwear</label>
+		<description>Refine active latex underwear with hyperweave into a transparent active latex underwear.</description>
+		<jobString>Upgrading active latex underwear.</jobString>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Tailor</effectWorking>
+		<soundWorking>Recipe_Tailor</soundWorking>
+		<workAmount>5500</workAmount>
+		<allowMixingIngredients>false</allowMixingIngredients>
+		<recipeUsers>
+			<li>ElectricTailoringBench</li>
+			<li>HandTailoringBench</li>
+		</recipeUsers>
+		<researchPrerequisite>MilkCum_Research_TransparentLatex</researchPrerequisite>
+		<ingredients>
+			<li><filter><thingDefs><li>LL_LivingLatexUnderwear</li></thingDefs></filter><count>1</count></li>
+			<li><filter><thingDefs><li>Hyperweave</li></thingDefs></filter><count>12</count></li>
+			<li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>3</count></li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs><li>LL_LivingLatexUnderwear</li><li>Hyperweave</li><li>Neutroamine</li></thingDefs>
+		</fixedIngredientFilter>
+		<products><LL_TransparentLivingLatexUnderwear>1</LL_TransparentLivingLatexUnderwear></products>
+	</RecipeDef>
 </Defs>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<!-- ============================================================
 	     Migrated from RFD 1.0.7 A (RDF_Clothes + RDF_ConversionCollar)
@@ -20,7 +20,7 @@
 			<Latex>32</Latex>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -100,7 +100,7 @@
 			<Latex>45</Latex>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -180,7 +180,7 @@
 			<Latex>24</Latex>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -224,7 +224,7 @@
 			</bodyPartGroups>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/RDFLatexBra/RDFLatexBra</wornGraphicPath>
 			<layers>
-				<li>MilkCum_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
 			</layers>
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
@@ -260,7 +260,7 @@
 			<Latex>20</Latex>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -304,7 +304,7 @@
 			</bodyPartGroups>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/RDFUnderwear/RDFUnderwear</wornGraphicPath>
 			<layers>
-				<li>MilkCum_Underwear_bottom</li>
+				<li>BeltsOnSkinBondage</li>
 			</layers>
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
@@ -340,7 +340,7 @@
 			<Latex>34</Latex>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -420,7 +420,7 @@
 			<Latex>50</Latex>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -500,7 +500,7 @@
 			<Latex>42</Latex>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -581,7 +581,7 @@
 			<Latex>42</Latex>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -662,7 +662,7 @@
 			<Latex>70</Latex>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -743,7 +743,7 @@
 			<Latex>100</Latex>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -824,7 +824,7 @@
 			<Latex>75</Latex>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>180</MaxHitPoints>
@@ -907,7 +907,7 @@
 			<Latex>36</Latex>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -995,7 +995,7 @@
 			<Latex>34</Latex>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -1083,7 +1083,7 @@
 			<Latex>32</Latex>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -1169,7 +1169,7 @@
 			<Latex>65</Latex>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -1250,7 +1250,7 @@
 		</costList>
 		<tradeability>Sellable</tradeability>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<tradeTags>
 			<li>BasicClothing</li>
@@ -1315,7 +1315,7 @@
 			<Latex>55</Latex>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>110</MaxHitPoints>
@@ -1396,7 +1396,7 @@
 			<Latex>50</Latex>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>110</MaxHitPoints>
@@ -1478,7 +1478,7 @@
 			<ComponentIndustrial>3</ComponentIndustrial>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>240</MaxHitPoints>
@@ -1548,7 +1548,7 @@
 			<ComponentIndustrial>2</ComponentIndustrial>
 		</costList>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>180</MaxHitPoints>
@@ -1608,7 +1608,7 @@
 		<generateCommonality>0.01</generateCommonality>
 		<tradeability>All</tradeability>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MarketValue>3200</MarketValue>
@@ -1669,7 +1669,7 @@
 		<generateCommonality>0.01</generateCommonality>
 		<tradeability>All</tradeability>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MarketValue>1400</MarketValue>
@@ -1720,7 +1720,7 @@
 		<generateCommonality>0.005</generateCommonality>
 		<tradeability>All</tradeability>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MarketValue>5800</MarketValue>
@@ -1838,7 +1838,7 @@
 			<displayPriority>220</displayPriority>
 		</recipeMaker>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>MilkCum_LatexWear</li>
 		</thingCategories>
 		<!--
 	      IMPLEMENTATION NOTE — "STRIP ON EQUIP":

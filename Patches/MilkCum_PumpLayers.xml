@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="MilkCum_PortableCumPump" or defName="MilkCum_PortableVaginaPump"]/apparel/bodyPartGroups</xpath>
+		<value><li>GenitalsBPG</li></value>
+	</Operation>
+</Patch>

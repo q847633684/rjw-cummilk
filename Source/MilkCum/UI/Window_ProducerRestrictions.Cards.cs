@@ -185,16 +185,33 @@ public partial class Window_ProducerRestrictions
         Text.Font = oldF;
     }
 
+    static readonly Color ColReadOnlyBadge = new(0.42f, 0.45f, 0.50f, 0.95f);
+
     // === 1. 穿戴条 (.wear-strip) ===
     float DrawWearStrip(Rect inRect, float y, FluidAccessSnapshot s)
     {
+        wearNanoScratch.Clear();
+        NanoBodysuitUtility.CollectWornNanoApparels(producer, wearNanoScratch);
         bool hung = HasSterileBagHung(out _);
-        bool hasNano = s.Nano != null;
-        bool assimRem = !hasNano && (s.FullyAssimilated || s.AssimProgress > 0.001f);
-        if (!hung && !hasNano && !assimRem)
+        bool assimRem = wearNanoScratch.Count == 0 && (s.FullyAssimilated || s.AssimProgress > 0.001f);
+        bool hasReadOnly = Comp_PortableBreastPump.GetWornBreastPump(producer) != null
+            || Comp_PortableGenitalPumpBase.GetWornGenitalPump(producer, lockedOnly: false) != null
+            || CatheterUtility.GetWornCatheterComp(producer) != null;
+        if (!hung && wearNanoScratch.Count == 0 && !assimRem && !hasReadOnly)
             return y;
 
-        float h = hung ? 70f : 32f;
+        float rowH = hung ? 70f : 30f;
+        int wrapRows = 1;
+        float estW = 6f;
+        for (int i = 0; i < wearNanoScratch.Count; i++)
+        {
+            string lab = wearNanoScratch[i].LabelCap;
+            estW += Mathf.Min(inRect.width * 0.42f, Text.CalcSize(lab).x + 14f) + 6f;
+            if (estW > inRect.width - 80f) { wrapRows++; estW = 6f; }
+        }
+        if (assimRem || hasReadOnly) wrapRows = Mathf.Max(wrapRows, 1);
+        float h = hung ? rowH : 26f * wrapRows + 8f;
+
         Rect row = new(inRect.x, y, inRect.width, h);
         bool active = focus == FluidAccessPartFocus.Wear && detailExpanded;
         bool hi = (Find.TickManager?.TicksGame ?? 0) < bagCardHighlightUntilTick;
@@ -210,35 +227,46 @@ public partial class Window_ProducerRestrictions
         GameFont old = Text.Font;
         Text.Font = GameFont.Tiny;
         float x = row.x + 6f;
-        float pillH = row.height - 8f;
         float py = row.y + 4f;
+        float pillH = 22f;
+        float lineW = row.width - 12f;
 
-        if (hasNano)
+        void PlacePill(string lab, Color col, bool click, Apparel nanoApparel)
         {
-            string lab = s.Nano.Suit?.LabelCap ?? "MilkCum.FluidAccessWearColForm".Translate();
-            float pw = Mathf.Min(row.width * 0.45f, Text.CalcSize(lab).x + 14f);
+            float pw = Mathf.Min(lineW * 0.45f, Text.CalcSize(lab).x + 14f);
+            if (x + pw > row.xMax - 6f) { x = row.x + 6f; py += pillH + 4f; }
             Rect pr = new(x, py, pw, pillH);
-            DrawTinyPill(pr, lab, DetailPurple);
-            if (Widgets.ButtonInvisible(pr))
+            DrawTinyPill(pr, lab, col);
+            if (click && Widgets.ButtonInvisible(pr))
+            {
+                wearFocusThingId = nanoApparel?.thingIDNumber ?? -1;
                 ToggleFocus(FluidAccessPartFocus.Wear);
+            }
             x += pw + 6f;
         }
-        else if (assimRem)
+
+        for (int i = 0; i < wearNanoScratch.Count; i++)
+        {
+            Apparel a = wearNanoScratch[i];
+            PlacePill(a.LabelCap, DetailPurple, true, a);
+        }
+        if (wearNanoScratch.Count == 0 && assimRem)
         {
             string lab = s.FullyAssimilated
                 ? "MilkCum.FluidAccessFullyLatexBadge".Translate()
                 : "MilkCum.FluidAccessAssimDoing".Translate() + " " + s.AssimProgress.ToStringPercent();
-            float pw = Mathf.Min(row.width * 0.38f, Text.CalcSize(lab).x + 14f);
-            DrawTinyPill(new Rect(x, py, pw, pillH), lab, DetailPurple);
-            x += pw + 6f;
+            PlacePill(lab, DetailPurple, false, null);
         }
+        if (Comp_PortableBreastPump.GetWornBreastPump(producer) != null)
+            PlacePill("MilkCum.FluidAccessWearBadgeBreastPump".Translate(), ColReadOnlyBadge, false, null);
+        if (Comp_PortableGenitalPumpBase.GetWornGenitalPump(producer, lockedOnly: false) != null)
+            PlacePill("MilkCum.FluidAccessWearBadgeGenitalPump".Translate(), ColReadOnlyBadge, false, null);
+        if (CatheterUtility.GetWornCatheterComp(producer) != null)
+            PlacePill("MilkCum.FluidAccessWearBadgeCatheter".Translate(), ColReadOnlyBadge, false, null);
 
         bool bagClicked = DrawSterileBagOnWearStrip(row, s);
         Text.Anchor = TextAnchor.UpperLeft;
         Text.Font = old;
-
-        if (!bagClicked && hasNano && Widgets.ButtonInvisible(new Rect(row.x, row.y, x - row.x, row.height)))
-            ToggleFocus(FluidAccessPartFocus.Wear);
         return y + h + 6f;
     }
 
@@ -248,8 +276,10 @@ public partial class Window_ProducerRestrictions
         var cards = new List<(FluidAccessPartFocus focus, string title, string body, string foot, string pill, bool pillOk, string badge, Color bg, Color border, Color titleCol)>(4);
         if (s.ShowBreasts)
             cards.Add((FluidAccessPartFocus.Breasts, s.BreastTitle, s.BreastBody, s.BreastFooter, s.BreastPill, s.BreastPillOk, s.BreastAssimBadge, ColBreastBg, ColBreastBorder, ColBreastTitle));
-        if (s.ShowGenitals)
-            cards.Add((FluidAccessPartFocus.Genitals, s.GenitalTitle, s.GenitalBody, s.GenitalFooter, s.GenitalPill, s.GenitalPillOk, s.GenitalAssimBadge, ColGenitalBg, ColGenitalBorder, ColGenitalTitle));
+        if (s.ShowGenitalsSemen)
+            cards.Add((FluidAccessPartFocus.GenitalsSemen, s.GenitalSemenTitle, s.GenitalSemenBody, s.GenitalSemenFooter, s.GenitalPill, s.GenitalPillOk, s.GenitalAssimBadge, ColGenitalBg, ColGenitalBorder, ColGenitalTitle));
+        if (s.ShowGenitalsVagina)
+            cards.Add((FluidAccessPartFocus.GenitalsVagina, s.GenitalVaginaTitle, s.GenitalVaginaBody, s.GenitalVaginaFooter, s.GenitalPill, s.GenitalPillOk, s.GenitalAssimBadge, ColGenitalBg, ColGenitalBorder, ColGenitalTitle));
         if (s.ShowBladder)
             cards.Add((FluidAccessPartFocus.Bladder, s.BladderTitle, s.BladderBody, s.BladderFooter, s.BladderPill, s.BladderPillOk, s.BladderAssimBadge, ColUrinaryBg, ColUrinaryBorder, ColUrinaryTitle));
         if (s.ShowAnus)
@@ -311,7 +341,7 @@ public partial class Window_ProducerRestrictions
             GUI.color = Color.white;
             Text.Anchor = TextAnchor.UpperLeft;
 
-            if (c.focus == FluidAccessPartFocus.Breasts || c.focus == FluidAccessPartFocus.Genitals || c.focus == FluidAccessPartFocus.Bladder)
+            if (c.focus is FluidAccessPartFocus.Breasts or FluidAccessPartFocus.GenitalsSemen or FluidAccessPartFocus.GenitalsVagina or FluidAccessPartFocus.Bladder)
                 DrawPartFillBar(r, c.focus);
 
             if (Widgets.ButtonInvisible(r))
@@ -439,6 +469,8 @@ public partial class Window_ProducerRestrictions
         FluidAccessPartFocus.Wear => "MilkCum.FluidAccessWearPanelTitle".Translate(),
         FluidAccessPartFocus.Breasts => s.BreastTitle ?? "",
         FluidAccessPartFocus.Genitals => s.GenitalTitle ?? "",
+        FluidAccessPartFocus.GenitalsSemen => s.GenitalSemenTitle ?? "",
+        FluidAccessPartFocus.GenitalsVagina => s.GenitalVaginaTitle ?? "",
         FluidAccessPartFocus.Bladder => s.BladderTitle ?? "",
         FluidAccessPartFocus.Anus => s.AnusTitle ?? "",
         _ => ""
@@ -450,7 +482,7 @@ public partial class Window_ProducerRestrictions
             ? "MilkCum.FluidAccessWearPillLocked".Translate()
             : "MilkCum.FluidAccessWearPillUnlocked".Translate(),
         FluidAccessPartFocus.Breasts => s.BreastPill,
-        FluidAccessPartFocus.Genitals => s.GenitalPill,
+        FluidAccessPartFocus.Genitals or FluidAccessPartFocus.GenitalsSemen or FluidAccessPartFocus.GenitalsVagina => s.GenitalPill,
         FluidAccessPartFocus.Bladder => s.BladderPill,
         FluidAccessPartFocus.Anus => s.AnusPill,
         _ => ""
@@ -460,7 +492,7 @@ public partial class Window_ProducerRestrictions
     {
         FluidAccessPartFocus.Wear => s.Nano == null || !s.Nano.IsHololocked,
         FluidAccessPartFocus.Breasts => s.BreastPillOk,
-        FluidAccessPartFocus.Genitals => s.GenitalPillOk,
+        FluidAccessPartFocus.Genitals or FluidAccessPartFocus.GenitalsSemen or FluidAccessPartFocus.GenitalsVagina => s.GenitalPillOk,
         FluidAccessPartFocus.Bladder => s.BladderPillOk,
         FluidAccessPartFocus.Anus => s.AnusPillOk,
         _ => false
@@ -469,7 +501,7 @@ public partial class Window_ProducerRestrictions
     string CurrentFocusLockSub(FluidAccessSnapshot s) => focus switch
     {
         FluidAccessPartFocus.Breasts => s.BreastLockSub,
-        FluidAccessPartFocus.Genitals => s.GenitalLockSub,
+        FluidAccessPartFocus.Genitals or FluidAccessPartFocus.GenitalsSemen or FluidAccessPartFocus.GenitalsVagina => s.GenitalLockSub,
         FluidAccessPartFocus.Bladder => s.BladderLockSub,
         FluidAccessPartFocus.Anus => s.AnusLockSub,
         _ => null
@@ -491,7 +523,7 @@ public partial class Window_ProducerRestrictions
     // === 4. 穿衣三栏（外观形态与锁 / 同化进度 / 控制与影响） ===
     float DrawWearControlsThreeCol(Rect panel, float y, float pad, FluidAccessSnapshot s, float colW, float colGap, float colH)
     {
-        Comp_NanoBodysuit nano = s.Nano;
+        Comp_NanoBodysuit nano = WearFocusNano(s) ?? s.Nano;
         float x1 = panel.x + pad;
         float x2 = x1 + colW + colGap;
         float x3 = x2 + colW + colGap;
@@ -666,7 +698,7 @@ public partial class Window_ProducerRestrictions
         AccessGatePart assimPart = focus switch
         {
             FluidAccessPartFocus.Breasts => AccessGatePart.Breasts,
-            FluidAccessPartFocus.Genitals => AccessGatePart.Genitals,
+            FluidAccessPartFocus.Genitals or FluidAccessPartFocus.GenitalsSemen or FluidAccessPartFocus.GenitalsVagina => AccessGatePart.Genitals,
             FluidAccessPartFocus.Anus => AccessGatePart.Anus,
             FluidAccessPartFocus.Bladder => AccessGatePart.Urethra,
             _ => AccessGatePart.None,
@@ -682,7 +714,7 @@ public partial class Window_ProducerRestrictions
         string ctrlTitle = focus switch
         {
             FluidAccessPartFocus.Breasts => "MilkCum.FluidAccessCtrlTitleBreasts".Translate(),
-            FluidAccessPartFocus.Genitals => "MilkCum.FluidAccessCtrlTitleGenitals".Translate(),
+            FluidAccessPartFocus.Genitals or FluidAccessPartFocus.GenitalsSemen or FluidAccessPartFocus.GenitalsVagina => "MilkCum.FluidAccessCtrlTitleGenitals".Translate(),
             FluidAccessPartFocus.Bladder => "MilkCum.FluidAccessCtrlTitleBladder".Translate(),
             FluidAccessPartFocus.Anus => "MilkCum.FluidAccessCtrlTitleAnus".Translate(),
             _ => "MilkCum.FluidAccessCtrlTitleDefault".Translate()
@@ -693,7 +725,7 @@ public partial class Window_ProducerRestrictions
         bool partLockedNow = nano != null && focus switch
         {
             FluidAccessPartFocus.Breasts => nano.BreastsLocked,
-            FluidAccessPartFocus.Genitals => nano.GenitalsLocked,
+            FluidAccessPartFocus.Genitals or FluidAccessPartFocus.GenitalsSemen or FluidAccessPartFocus.GenitalsVagina => nano.GenitalsLocked,
             FluidAccessPartFocus.Anus => nano.AnusLocked,
             FluidAccessPartFocus.Bladder => nano.UrethraLocked,
             _ => false
@@ -790,7 +822,7 @@ public partial class Window_ProducerRestrictions
             DrawAbsorbSwapButton(x, by, bh, genital: false);
 
         }
-        else if (nano != null && focus == FluidAccessPartFocus.Genitals)
+        else if (nano != null && IsGenitalsFocus(focus))
         {
             x = DrawDeviceSourceTag(x, by, bh, builtIn: true);
             bool partLocked = nano.GenitalsLocked;
@@ -926,7 +958,7 @@ public partial class Window_ProducerRestrictions
             }
             DrawAbsorbSwapButton(x, by, bh, genital: false);
         }
-        else if (nano == null && focus == FluidAccessPartFocus.Genitals)
+        else if (nano == null && IsGenitalsFocus(focus))
         {
             Apparel gp = StandaloneGenitalPump(producer);
             var gpc = gp?.TryGetComp<Comp_PortableGenitalPumpBase>();
@@ -1261,14 +1293,18 @@ public partial class Window_ProducerRestrictions
                 fill = Mathf.Clamp01(milk.Fullness / milk.maxFullness);
             col = Comp_SterileBag.ColorFor(InfusedFluidKind.Milk);
         }
-        else if (part == FluidAccessPartFocus.Genitals)
+        else if (part == FluidAccessPartFocus.GenitalsSemen)
+        {
+            Hediff cumf = Cumpilation.Cumflation.CumflationUtility.TryGetCumflationHediff(producer);
+            if (cumf != null) fill = Mathf.Clamp01(cumf.Severity);
+            fill = Mathf.Max(fill, GenitalFluidFill01(producer));
+            col = Comp_SterileBag.ColorFor(InfusedFluidKind.Cum);
+        }
+        else if (part == FluidAccessPartFocus.GenitalsVagina)
         {
             var womb = FluidInfusionUtility.TryGet(producer, FluidInfusionChamber.Womb);
             fill = Mathf.Clamp01(womb?.parent?.Severity ?? 0f);
-            Hediff cumf = Cumpilation.Cumflation.CumflationUtility.TryGetCumflationHediff(producer);
-            if (cumf != null) fill = Mathf.Max(fill, Mathf.Clamp01(cumf.Severity));
-            fill = Mathf.Max(fill, GenitalFluidFill01(producer));
-            col = Comp_SterileBag.ColorFor(InfusedFluidKind.Cum);
+            col = Comp_SterileBag.ColorFor(InfusedFluidKind.GirlCum);
         }
         else if (part == FluidAccessPartFocus.Bladder)
         {
@@ -1605,6 +1641,8 @@ public partial class Window_ProducerRestrictions
     string DetailHealthPerm(FluidAccessSnapshot s) => focus switch
     {
         FluidAccessPartFocus.Breasts => s.BreastHealthPermanent,
+        FluidAccessPartFocus.GenitalsSemen => s.GenitalSemenHealthPermanent,
+        FluidAccessPartFocus.GenitalsVagina => s.GenitalVaginaHealthPermanent,
         FluidAccessPartFocus.Genitals => s.GenitalHealthPermanent,
         FluidAccessPartFocus.Bladder => s.BladderHealthPermanent,
         FluidAccessPartFocus.Anus => s.AnusHealthPermanent,
@@ -1614,6 +1652,8 @@ public partial class Window_ProducerRestrictions
     string DetailHealthTemp(FluidAccessSnapshot s) => focus switch
     {
         FluidAccessPartFocus.Breasts => s.BreastHealthTemp,
+        FluidAccessPartFocus.GenitalsSemen => s.GenitalSemenHealthTemp,
+        FluidAccessPartFocus.GenitalsVagina => s.GenitalVaginaHealthTemp,
         FluidAccessPartFocus.Genitals => s.GenitalHealthTemp,
         FluidAccessPartFocus.Bladder => s.BladderHealthTemp,
         FluidAccessPartFocus.Anus => s.AnusHealthTemp,
@@ -1623,7 +1663,7 @@ public partial class Window_ProducerRestrictions
     string DetailLockBlock(FluidAccessSnapshot s) => focus switch
     {
         FluidAccessPartFocus.Breasts => s.BreastLockBlock,
-        FluidAccessPartFocus.Genitals => s.GenitalLockBlock,
+        FluidAccessPartFocus.Genitals or FluidAccessPartFocus.GenitalsSemen or FluidAccessPartFocus.GenitalsVagina => s.GenitalLockBlock,
         FluidAccessPartFocus.Bladder => s.BladderLockBlock,
         FluidAccessPartFocus.Anus => s.AnusLockBlock,
         _ => null
@@ -1632,7 +1672,7 @@ public partial class Window_ProducerRestrictions
     string DetailDeviceBlock(FluidAccessSnapshot s) => focus switch
     {
         FluidAccessPartFocus.Breasts => s.BreastDeviceBlock,
-        FluidAccessPartFocus.Genitals => s.GenitalDeviceBlock,
+        FluidAccessPartFocus.Genitals or FluidAccessPartFocus.GenitalsSemen or FluidAccessPartFocus.GenitalsVagina => s.GenitalDeviceBlock,
         FluidAccessPartFocus.Bladder => s.BladderDeviceBlock,
         FluidAccessPartFocus.Anus => s.AnusDeviceBlock,
         _ => null
@@ -1644,23 +1684,23 @@ public partial class Window_ProducerRestrictions
         bool visible = focus switch
         {
             FluidAccessPartFocus.Breasts => nano != null,
-            FluidAccessPartFocus.Genitals => nano != null,
+            FluidAccessPartFocus.Genitals or FluidAccessPartFocus.GenitalsSemen or FluidAccessPartFocus.GenitalsVagina => nano != null,
             FluidAccessPartFocus.Anus => nano != null,
             FluidAccessPartFocus.Bladder => nano != null || CatheterUtility.GetWornCatheterComp(producer) != null,
             _ => false
         };
         if (focus == FluidAccessPartFocus.Breasts && StandaloneBreastPump(producer) != null) visible = true;
-        if (focus == FluidAccessPartFocus.Genitals && StandaloneGenitalPump(producer) != null) visible = true;
+        if (IsGenitalsFocus(focus) && StandaloneGenitalPump(producer) != null) visible = true;
         if (focus == FluidAccessPartFocus.Breasts && FindAbsorbApparel(genital: false) != null) visible = true;
-        if (focus == FluidAccessPartFocus.Genitals && FindAbsorbApparel(genital: true) != null) visible = true;
-        if (focus == FluidAccessPartFocus.Genitals && s.HasPenis && FindWornCage() != null) visible = true;
+        if (IsGenitalsFocus(focus) && FindAbsorbApparel(genital: true) != null) visible = true;
+        if ((focus == FluidAccessPartFocus.GenitalsSemen || focus == FluidAccessPartFocus.Genitals) && s.HasPenis && FindWornCage() != null) visible = true;
         return visible;
     }
 
     bool PartControlBarNeedsSecondRow()
     {
         if (focus == FluidAccessPartFocus.Breasts && FindAbsorbApparel(genital: false) != null) return true;
-        if (focus == FluidAccessPartFocus.Genitals && (FindAbsorbApparel(genital: true) != null || FindWornCage() != null))
+        if (IsGenitalsFocus(focus) && (FindAbsorbApparel(genital: true) != null || FindWornCage() != null))
             return true;
         return false;
     }

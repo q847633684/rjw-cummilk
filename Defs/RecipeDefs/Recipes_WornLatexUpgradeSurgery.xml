@@ -161,4 +161,44 @@
 			</li>
 		</modExtensions>
 	</RecipeDef>
+
+	<RecipeDef ParentName="MilkCum_WornLatexUpgradeBase">
+		<defName>MilkCum_SurgeryUpgrade_TransparentBra</defName>
+		<label>in-place upgrade: transparent active bra</label>
+		<description>Weave hyperweave into the wearer's locked active latex bra while preserving hololock and brain-key binding.</description>
+		<jobString>Upgrading worn active latex bra.</jobString>
+		<workAmount>2200</workAmount>
+		<ingredients>
+			<li><filter><thingDefs><li>Hyperweave</li></thingDefs></filter><count>12</count></li>
+			<li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>3</count></li>
+		</ingredients>
+		<fixedIngredientFilter><thingDefs><li>Hyperweave</li><li>Neutroamine</li></thingDefs></fixedIngredientFilter>
+		<modExtensions>
+			<li Class="MilkCum.Milk.Jobs.DefModExtension_WornLatexUpgrade">
+				<sourceApparelDef>LL_LivingLatexBra</sourceApparelDef>
+				<targetApparelDef>LL_TransparentLivingLatexBra</targetApparelDef>
+				<requiredResearch>MilkCum_Research_TransparentLatex</requiredResearch>
+			</li>
+		</modExtensions>
+	</RecipeDef>
+
+	<RecipeDef ParentName="MilkCum_WornLatexUpgradeBase">
+		<defName>MilkCum_SurgeryUpgrade_TransparentUnderwear</defName>
+		<label>in-place upgrade: transparent active underwear</label>
+		<description>Weave hyperweave into the wearer's locked active latex underwear while preserving hololock and brain-key binding.</description>
+		<jobString>Upgrading worn active latex underwear.</jobString>
+		<workAmount>2200</workAmount>
+		<ingredients>
+			<li><filter><thingDefs><li>Hyperweave</li></thingDefs></filter><count>12</count></li>
+			<li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>3</count></li>
+		</ingredients>
+		<fixedIngredientFilter><thingDefs><li>Hyperweave</li><li>Neutroamine</li></thingDefs></fixedIngredientFilter>
+		<modExtensions>
+			<li Class="MilkCum.Milk.Jobs.DefModExtension_WornLatexUpgrade">
+				<sourceApparelDef>LL_LivingLatexUnderwear</sourceApparelDef>
+				<targetApparelDef>LL_TransparentLivingLatexUnderwear</targetApparelDef>
+				<requiredResearch>MilkCum_Research_TransparentLatex</requiredResearch>
+			</li>
+		</modExtensions>
+	</RecipeDef>
 </Defs>

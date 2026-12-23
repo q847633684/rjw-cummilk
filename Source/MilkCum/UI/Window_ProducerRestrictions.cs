@@ -43,6 +43,7 @@ public partial class Window_ProducerRestrictions : Window
     readonly QuickSearchWidget searchWidget = new();
     readonly List<string> filterChipLabels = new();
     readonly List<int> filterChipKinds = new();
+    readonly List<Apparel> wearNanoScratch = new();
 
     Vector2 scrollPos;
     int filterChipIndex;
@@ -52,6 +53,7 @@ public partial class Window_ProducerRestrictions : Window
     bool chipLabelsDirty = true;
 
     FluidAccessPartFocus focus = FluidAccessPartFocus.All;
+    int wearFocusThingId = -1;
     bool detailExpanded;
     FluidAccessSnapshot snap;
     int snapBuiltTick = -99999;
@@ -78,6 +80,27 @@ public partial class Window_ProducerRestrictions : Window
     }
 
     void InvalidateSnapshot() => snapDirty = true;
+
+    internal static bool IsGenitalsFocus(FluidAccessPartFocus f)
+        => f is FluidAccessPartFocus.Genitals or FluidAccessPartFocus.GenitalsSemen or FluidAccessPartFocus.GenitalsVagina;
+
+    Comp_NanoBodysuit WearFocusNano(FluidAccessSnapshot s)
+    {
+        if (wearFocusThingId >= 0)
+        {
+            var worn = producer?.apparel?.WornApparel;
+            if (worn != null)
+            {
+                for (int i = 0; i < worn.Count; i++)
+                {
+                    Apparel a = worn[i];
+                    if (a != null && a.thingIDNumber == wearFocusThingId)
+                        return a.TryGetComp<Comp_NanoBodysuit>();
+                }
+            }
+        }
+        return s?.Nano;
+    }
 
     /// <summary>
     /// 锁 / 开口 / 泵档位 / 形态等真实状态变化时调用：让打开中的该角色体液权限弹窗在下一次绘制立即重建 30 Tick 快照。
@@ -189,7 +212,7 @@ public partial class Window_ProducerRestrictions : Window
             Widgets.Label(new Rect(inRect.x, y, inRect.width, 36f), "MilkCum.FluidAccessWearNoPermHint".Translate());
             return;
         }
-        if (focus == FluidAccessPartFocus.Genitals && s.HasVaginaOnly)
+        if (IsGenitalsFocus(focus) && s.HasVaginaOnly)
         {
             Widgets.Label(new Rect(inRect.x, y, inRect.width, 48f), "MilkCum.FluidAccessGenitalsNoPermFemale".Translate());
             return;
@@ -202,10 +225,10 @@ public partial class Window_ProducerRestrictions : Window
     void DrawPermissionTable(Rect inRect, float y, FluidAccessSnapshot s, bool showMilk, bool hasCum, ConsumeLabelMode mode)
     {
         bool milkCols = showMilk && (focus == FluidAccessPartFocus.All || focus == FluidAccessPartFocus.Breasts);
-        bool cumCols = (focus == FluidAccessPartFocus.Genitals && s.HasCumProducer)
+        bool cumCols = ((focus == FluidAccessPartFocus.GenitalsSemen || focus == FluidAccessPartFocus.Genitals) && s.HasCumProducer)
             || (focus == FluidAccessPartFocus.All && hasCum && !showMilk);
         bool milkConsume = milkCols || (focus == FluidAccessPartFocus.All && showMilk);
-        bool cumConsume = (focus == FluidAccessPartFocus.Genitals && s.HasCumProducer)
+        bool cumConsume = ((focus == FluidAccessPartFocus.GenitalsSemen || focus == FluidAccessPartFocus.Genitals) && s.HasCumProducer)
             || (focus == FluidAccessPartFocus.All && hasCum && !showMilk);
         // All + both: 吃奶列用 allowedConsumers；私处卡用 allowedCumConsumers
         bool bothOverview = focus == FluidAccessPartFocus.All && showMilk && hasCum;
@@ -277,7 +300,7 @@ public partial class Window_ProducerRestrictions : Window
                     || (comp.allowedHandMilkers?.Contains(p) ?? false)
                     || (comp.allowedMachineMilkers?.Contains(p) ?? false)));
         }
-        if (focus == FluidAccessPartFocus.Genitals && s.HasCumProducer)
+        if ((focus == FluidAccessPartFocus.GenitalsSemen || focus == FluidAccessPartFocus.Genitals) && s.HasCumProducer)
         {
             DrawHeaderCheck(ref cx, head.y,
                 "MilkCum.RestrictColConsumeCum".Translate(), "MilkCum.WhoCanUseMyCumProducts".Translate(),
@@ -371,7 +394,7 @@ public partial class Window_ProducerRestrictions : Window
                 boxX += CheckColW;
             }
 
-            if (focus == FluidAccessPartFocus.Genitals && s.HasCumProducer)
+            if ((focus == FluidAccessPartFocus.GenitalsSemen || focus == FluidAccessPartFocus.Genitals) && s.HasCumProducer)
             {
                 DrawCheckColumn(new Rect(boxX, row.y + 3f, 24f, 24f), comp.allowedCumConsumers, p,
                     IsConsumerCandidate(p) || (comp.allowedCumConsumers?.Contains(p) ?? false),
