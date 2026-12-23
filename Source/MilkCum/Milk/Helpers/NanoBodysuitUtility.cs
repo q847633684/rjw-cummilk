@@ -72,7 +72,9 @@ public static class NanoBodysuitUtility
     };
 
     public static bool IsNanoSuit(Thing thing)
-        => thing?.def != null && thing.def == MilkCumDefOf.MilkCum_NanoBodysuit;
+        => thing?.def != null
+            && (thing.def == MilkCumDefOf.MilkCum_NanoBodysuit
+                || thing.TryGetComp<Comp_NanoBodysuit>() != null);
 
     public static Comp_NanoBodysuit GetWornComp(Pawn pawn)
     {

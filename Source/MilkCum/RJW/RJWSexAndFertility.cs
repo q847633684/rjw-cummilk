@@ -285,6 +285,33 @@ public static class RJWSexAndFertility
         var t = AccessTools.TypeByName("rjw.JobDriver_SexBaseInitiator");
         return t == null ? null : AccessTools.Method(t, "End");
     }
+
+    /// <summary>自慰/泵高潮用的 SexProps。必须带 Masturbation InteractionDef，否则 RJWSexperience 读 sexType 会空引用。</summary>
+    public static SexProps MakeSelfMasturbationProps(Pawn pawn)
+    {
+        var props = new SexProps(pawn, pawn)
+        {
+            orgasms = 1,
+            isCoreLovin = false,
+            isRape = false
+        };
+        props.dictionaryKey = PickMasturbationInteraction(pawn);
+        return props;
+    }
+
+    static InteractionDef PickMasturbationInteraction(Pawn pawn)
+    {
+        InteractionDef named(string defName) => DefDatabase<InteractionDef>.GetNamedSilentFail(defName);
+        try
+        {
+            if (pawn != null && (Genital_Helper.has_penis_fertile(pawn) || Genital_Helper.has_penis_infertile(pawn)))
+                return named("Masturbation_HandjobP") ?? named("Masturbation_HandjobV") ?? named("Masturbation_Breastjob");
+            if (pawn != null && Genital_Helper.has_vagina(pawn))
+                return named("Masturbation_HandjobV") ?? named("Masturbation_HandjobP") ?? named("Masturbation_Breastjob");
+        }
+        catch { }
+        return named("Masturbation_HandjobP") ?? named("Masturbation_HandjobV") ?? named("Masturbation_Breastjob");
+    }
 }
 
 /// <summary>优先挂静态 SexUtility.Aftersex(SexProps)；勿在静态目标上声明 __instance。</summary>

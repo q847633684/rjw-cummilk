@@ -425,7 +425,7 @@
   <ThingDef ParentName="KCD_JewelryBase">
     <defName>KCD_Jewelry_Plug</defName>
     <label>stretching plug</label>
-    <description>A flared plug that holds the piercing open at a gauge the body would otherwise close. Worn long enough, the opening stops trying to shut at all.</description>
+    <description>A flared plug that holds a healed piercing open at a gauge the body would otherwise close. It is piercing jewelry, not clothing: pierce first, wait until the hole heals, then install it from the piercing surgery or jewelry menu. Worn long enough, the opening stops trying to shut at all.</description>
     <graphicData>
       <texPath>Things/Item/KCD_Jewelry</texPath>
       <graphicClass>Graphic_Single</graphicClass>

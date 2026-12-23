@@ -321,13 +321,14 @@ public static class GenitalStateSync
         Comp_PortableCumPump cum = pump?.TryGetComp<Comp_PortableCumPump>();
         if (cum != null)
         {
+            bool builtIn = NanoBodysuitUtility.IsNanoSuit(pump);
             if (cum.IsLockedPump && !cum.AutoPump)
-                return "MilkCum.GenitalDevice.SealedPump".Translate();
+                return (builtIn ? "MilkCum.GenitalDevice.BuiltinSealedPump" : "MilkCum.GenitalDevice.SealedPump").Translate();
             if (cum.AutoPump && cum.ForcedMode)
-                return "MilkCum.GenitalDevice.ForcedPump".Translate();
+                return (builtIn ? "MilkCum.GenitalDevice.BuiltinForcedPump" : "MilkCum.GenitalDevice.ForcedPump").Translate();
             if (cum.AutoPump)
-                return "MilkCum.GenitalDevice.NormalPump".Translate();
-            return "MilkCum.GenitalDevice.PumpOff".Translate();
+                return (builtIn ? "MilkCum.GenitalDevice.BuiltinNormalPump" : "MilkCum.GenitalDevice.NormalPump").Translate();
+            return (builtIn ? "MilkCum.GenitalDevice.BuiltinPumpOff" : "MilkCum.GenitalDevice.PumpOff").Translate();
         }
         return "MilkCum.GenitalDevice.Free".Translate();
     }
@@ -340,13 +341,14 @@ public static class GenitalStateSync
         Comp_PortableVaginaPump vag = pump?.TryGetComp<Comp_PortableVaginaPump>();
         if (vag != null)
         {
+            bool builtIn = NanoBodysuitUtility.IsNanoSuit(pump);
             if (vag.IsLockedPump && !vag.AutoPump)
-                return "MilkCum.GenitalDevice.SealedPump".Translate();
+                return (builtIn ? "MilkCum.GenitalDevice.BuiltinSealedPump" : "MilkCum.GenitalDevice.SealedPump").Translate();
             if (vag.AutoPump && vag.ForcedMode)
-                return "MilkCum.GenitalDevice.ForcedPump".Translate();
+                return (builtIn ? "MilkCum.GenitalDevice.BuiltinForcedPump" : "MilkCum.GenitalDevice.ForcedPump").Translate();
             if (vag.AutoPump)
-                return "MilkCum.GenitalDevice.NormalPump".Translate();
-            return "MilkCum.GenitalDevice.PumpOff".Translate();
+                return (builtIn ? "MilkCum.GenitalDevice.BuiltinNormalPump" : "MilkCum.GenitalDevice.NormalPump").Translate();
+            return (builtIn ? "MilkCum.GenitalDevice.BuiltinPumpOff" : "MilkCum.GenitalDevice.PumpOff").Translate();
         }
         return "MilkCum.GenitalDevice.Free".Translate();
     }

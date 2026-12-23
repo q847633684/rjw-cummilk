@@ -205,7 +205,8 @@ public class JobDriver_UseFuckMachine : JobDriver
         bool climaxOrFullSession = sexLevel >= ahegao || ticksElapsed >= ticksDuration;
         if (!climaxOrFullSession) return;
 
-        var props = new SexProps(pawn, pawn);
+        var props = RJWSexAndFertility.MakeSelfMasturbationProps(pawn);
+        if (props.dictionaryKey == null) return;
         GatheringUtility.HandleFluidGatherer(fm, props, 1);
     }
 }

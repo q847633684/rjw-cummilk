@@ -28,7 +28,9 @@ public static class Patch_NanoSuitExclusiveGear_CanWearTogether
     }
 
     internal static bool IsNanoBodysuitDef(ThingDef def)
-        => def != null && (def == MilkCumDefOf.MilkCum_NanoBodysuit || def.defName == "MilkCum_NanoBodysuit");
+        => def != null && (def == MilkCumDefOf.MilkCum_NanoBodysuit
+            || def.defName == "MilkCum_NanoBodysuit"
+            || def.GetCompProperties<CompProperties_NanoBodysuit>() != null);
 
     internal static bool IsStandalonePumpOrCatheter(ThingDef def)
     {

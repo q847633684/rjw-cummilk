@@ -482,6 +482,10 @@
     <MilkCum.GenitalDevice.ForcedPump>带锁泵（强榨中）</MilkCum.GenitalDevice.ForcedPump>
     <MilkCum.GenitalDevice.NormalPump>便携泵（常规抽吸）</MilkCum.GenitalDevice.NormalPump>
     <MilkCum.GenitalDevice.PumpOff>便携泵（已关）</MilkCum.GenitalDevice.PumpOff>
+    <MilkCum.GenitalDevice.BuiltinNormalPump>内置阴泵（常规抽吸）</MilkCum.GenitalDevice.BuiltinNormalPump>
+    <MilkCum.GenitalDevice.BuiltinForcedPump>内置阴泵（强榨中）</MilkCum.GenitalDevice.BuiltinForcedPump>
+    <MilkCum.GenitalDevice.BuiltinSealedPump>内置阴泵（已关 / 密封）</MilkCum.GenitalDevice.BuiltinSealedPump>
+    <MilkCum.GenitalDevice.BuiltinPumpOff>内置阴泵（已关）</MilkCum.GenitalDevice.BuiltinPumpOff>
     <MilkCum.GenitalDevice.Free>敞开 / 无约束</MilkCum.GenitalDevice.Free>
     <!-- 冷链冻精、灌注注射与结扎复通 -->
     <MilkCum.DonorSemenColdTier.Cryo>保存状态：液氮冷链（0%/天）</MilkCum.DonorSemenColdTier.Cryo>

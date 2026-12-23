@@ -482,6 +482,10 @@
     <MilkCum.GenitalDevice.ForcedPump>Locked pump (forced milking)</MilkCum.GenitalDevice.ForcedPump>
     <MilkCum.GenitalDevice.NormalPump>Portable pump (normal)</MilkCum.GenitalDevice.NormalPump>
     <MilkCum.GenitalDevice.PumpOff>Portable pump (off)</MilkCum.GenitalDevice.PumpOff>
+    <MilkCum.GenitalDevice.BuiltinNormalPump>Built-in genital pump (normal)</MilkCum.GenitalDevice.BuiltinNormalPump>
+    <MilkCum.GenitalDevice.BuiltinForcedPump>Built-in genital pump (forced)</MilkCum.GenitalDevice.BuiltinForcedPump>
+    <MilkCum.GenitalDevice.BuiltinSealedPump>Built-in genital pump (off / sealed)</MilkCum.GenitalDevice.BuiltinSealedPump>
+    <MilkCum.GenitalDevice.BuiltinPumpOff>Built-in genital pump (off)</MilkCum.GenitalDevice.BuiltinPumpOff>
     <MilkCum.GenitalDevice.Free>Open / unrestrained</MilkCum.GenitalDevice.Free>
     <!-- Cryo cold chain, infusion, and vasectomy -->
     <MilkCum.DonorSemenColdTier.Cryo>Preservation: Cryo bank (0%/day)</MilkCum.DonorSemenColdTier.Cryo>

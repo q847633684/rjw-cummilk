@@ -380,8 +380,9 @@ public partial class Window_ProducerRestrictions
     {
         bool armBound = RjwBondageHelper.WearingArmbinder(producer);
         bool partLocked = PartAccessUtility.Get(producer, BodyAccessPart.Breasts).Locked;
-        // 可选性跟胸部位锁或独立上锁乳泵（+缚手）；写入仍是 allowSelfHand，不改锁/泵按钮
-        bool locked = armBound || partLocked;
+        bool selfHasPhysKey = CatheterControlDispatch.HoldsPhysicalKeyForLockedGear(producer, producer, AccessGatePart.Breasts);
+        // 可选性跟胸部位锁或独立上锁乳泵（+缚手）；本人持实体钥可自挤。写入仍是 allowSelfHand。
+        bool locked = armBound || (partLocked && !selfHasPhysKey);
         bool hand = locked ? false : ms.allowSelfHand;
         string handLab = "MilkCum.RestrictSelfHand".Translate();
         if (locked && partLocked)
@@ -399,7 +400,8 @@ public partial class Window_ProducerRestrictions
     void DrawSelfMachineCheck(Rect r, MilkSettings ms)
     {
         bool partLocked = PartAccessUtility.Get(producer, BodyAccessPart.Breasts).Locked;
-        bool locked = partLocked;
+        bool selfHasPhysKey = CatheterControlDispatch.HoldsPhysicalKeyForLockedGear(producer, producer, AccessGatePart.Breasts);
+        bool locked = partLocked && !selfHasPhysKey;
         bool mach = locked ? false : ms.allowSelfMachine;
         string machLab = "MilkCum.RestrictSelfMachine".Translate();
         if (locked)

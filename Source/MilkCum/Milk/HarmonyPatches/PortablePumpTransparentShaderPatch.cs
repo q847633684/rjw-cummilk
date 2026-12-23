@@ -119,8 +119,18 @@ public static class Patch_SizedApparel_PortablePumpHideNorth
 
     public static MethodBase TargetMethod() => _target;
 
+    [HarmonyPriority(Priority.First)]
     public static void Postfix(PawnRenderNode node, PawnDrawParms parms, ref bool __result)
     {
+        // SAR 原逻辑：drawNude 时非 bondage_gear_def 的 ApparelBodyParts 节点一律不画。
+        // 便携泵不是 bondage_gear_def，但 Base 空图会让 SAR 拆掉原版 worn 节点，结果身上什么都不画。
+        if (!__result
+            && node?.apparel != null
+            && PortablePumpTransparentShaderPatch.IsPortablePump(node.apparel.def)
+            && parms.flags.FlagSet(PawnRenderFlags.Clothes))
+        {
+            __result = true;
+        }
         if (!__result || parms.facing != Rot4.North)
             return;
         if (node?.apparel == null || !PortablePumpTransparentShaderPatch.IsPortablePump(node.apparel.def))

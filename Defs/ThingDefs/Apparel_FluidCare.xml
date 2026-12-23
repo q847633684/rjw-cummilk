@@ -3,7 +3,7 @@
     <ThingDef ParentName="ApparelNoQualityBase">
         <defName>MilkCum_NursingPad</defName>
         <label>nursing pads</label>
-        <description>Thin pads that catch leaking breast milk before it hits the floor. Swap when saturated.</description>
+        <description>Thin pads that catch leaking breast milk before it hits the floor. Swap when saturated. Worn on skin under bras and pumps.</description>
         <techLevel>Industrial</techLevel>
         <graphicData>
             <texPath>Things/Item/Apparel/MilkCum_NursingPad</texPath>
@@ -26,7 +26,7 @@
         </thingCategories>
         <apparel>
             <bodyPartGroups><li>Torso</li></bodyPartGroups>
-            <layers><li>BeltsOnSkinBondage</li></layers>
+            <layers><li>OnSkin</li></layers>
             <wornGraphicPath>Things/Pawn/Humanlike/Apparel/NursingPad/NursingPad_Dry</wornGraphicPath>
             <tags><li>MilkCum</li><li>SizedApparel_IgnorBreastSize</li></tags>
             <developmentalStageFilter>Adult</developmentalStageFilter>
@@ -80,7 +80,7 @@
     <ThingDef ParentName="ApparelNoQualityBase">
         <defName>MilkCum_AbsorbentUnderwear</defName>
         <label>absorbent briefs</label>
-        <description>Liners that soak genital leaks before they hit the floor. Replace when saturated.</description>
+        <description>Liners that soak genital leaks before they hit the floor. Replace when saturated. Uses the underwear layer so pants can go over them. Conflicts with other underwear-layer gear such as portable genital pumps.</description>
         <techLevel>Industrial</techLevel>
         <graphicData>
             <texPath>Things/Item/Apparel/MilkCum_AbsorbentUnderwear</texPath>

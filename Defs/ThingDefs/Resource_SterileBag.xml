@@ -3,7 +3,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>MilkCum_SterileBag</defName>
     <label>sterile bag</label>
-    <description>A sterile collection bag for pumps and catheters. Hang low to drain or high to infuse when a catheter valve is open. Tints by fluid contents.</description>
+    <description>A sterile collection bag for pumps and catheters. This is a carried item, not clothing: hang it from a catheter or a worn pump. Hang low to drain or high to infuse when a catheter valve is open. Tints by fluid contents.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>Things/Item/Resource/MilkCum_SterileBag</texPath>

@@ -2,6 +2,7 @@ using System;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
 using MilkCum.Milk.Jobs;
+using MilkCum.RJW;
 using RimWorld;
 using Verse;
 
@@ -14,8 +15,36 @@ public static class CatheterControlDispatch
 {
     public static bool IsAuthorizedKeyholder(Pawn actor, Pawn target, AccessGatePart part = AccessGatePart.None)
     {
-        if (actor == null || target == null || actor == target) return false;
+        if (actor == null || target == null) return false;
+        if (actor == target) return HoldsPhysicalKeyForLockedGear(actor, target, part);
         return IsRemote(actor, target, part) || HasAnyMatchingHolokey(actor, target);
+    }
+
+    /// <summary>本人持匹配实体全息钥。脑内神经钥匙不算，总锁仍需双人神经解绑。按部位或活体衣那一把锁匹配。</summary>
+    public static bool HoldsPhysicalKeyForLockedGear(Pawn actor, Pawn target, AccessGatePart part = AccessGatePart.None)
+    {
+        if (actor == null || target == null) return false;
+        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(target);
+        if (nano?.Suit != null && AccessGate.IsGearLocked(nano.Suit))
+            return RjwBondageHelper.HasMatchingPhysicalHolokey(actor, nano.Suit);
+        if (target.apparel?.WornApparel == null) return false;
+        var worn = target.apparel.WornApparel;
+        for (int i = 0; i < worn.Count; i++)
+        {
+            Apparel ap = worn[i];
+            if (ap == null || !AccessGate.IsGearLocked(ap)) continue;
+            if (part != AccessGatePart.None && !AccessGate.GearBelongsToPart(ap, part)) continue;
+            if (RjwBondageHelper.HasMatchingPhysicalHolokey(actor, ap))
+                return true;
+        }
+        if (part == AccessGatePart.None || part == AccessGatePart.Urethra)
+        {
+            var cath = CatheterUtility.GetWornCatheterComp(target);
+            if (cath?.Apparel != null && AccessGate.IsGearLocked(cath.Apparel)
+                && RjwBondageHelper.HasMatchingPhysicalHolokey(actor, cath.Apparel))
+                return true;
+        }
+        return false;
     }
 
     static bool HasAnyMatchingHolokey(Pawn actor, Pawn target)
@@ -60,7 +89,12 @@ public static class CatheterControlDispatch
         bool locked = requireKeyholderIfLocked && (controlLocked ?? IsCatheterLocked(target));
         if (actor == null)
         {
-            Messages.Message((locked ? "MilkCum.FluidAccessLockedNeedKeyholder" : "MilkCum.NanoUnreachable").Translate(), target, MessageTypeDefOf.RejectInput, false);
+            if (!locked)
+            {
+                action();
+                return true;
+            }
+            Messages.Message("MilkCum.FluidAccessLockedNeedKeyholder".Translate(), target, MessageTypeDefOf.RejectInput, false);
             return false;
         }
 
@@ -72,11 +106,10 @@ public static class CatheterControlDispatch
 
         if (actor == target)
         {
-            if (locked) return false;
             action();
             return true;
         }
-        if (IsRemote(actor, target, part))
+        if (!locked || IsRemote(actor, target, part))
         {
             action();
             return true;

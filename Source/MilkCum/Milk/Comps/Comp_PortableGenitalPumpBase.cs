@@ -328,12 +328,8 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
     static void TriggerPumpOrgasm(Pawn wearer, bool forcedActive)
     {
         if (wearer == null) return;
-        var props = new SexProps(wearer, wearer)
-        {
-            orgasms = 1,
-            isCoreLovin = false,
-            isRape = false
-        };
+        var props = RJWSexAndFertility.MakeSelfMasturbationProps(wearer);
+        if (props.dictionaryKey == null) return;
         Patch_SatisfyPersonal_FillFluidGatherers.SuppressFillFluidGatherers = true;
         IsPumpOrgasmForced = forcedActive;
         try

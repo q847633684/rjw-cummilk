@@ -772,11 +772,36 @@ public sealed class FluidAccessSnapshot
         if (lc == null) return null;
         if (!string.IsNullOrEmpty(lc.LockKey) && pawn?.MapHeld != null)
         {
-            Pawn holder = NeuralKeyringUtility.FindLiveKeyHolderOnMap(pawn.MapHeld, lc.LockKey);
+            Pawn holder = NeuralKeyringUtility.FindLiveKeyHolderOnMap(pawn.MapHeld, lc.LockKey)
+                ?? FindPhysicalKeyHolderOnMap(pawn.MapHeld, lc.LockKey);
             if (holder != null && !holder.LabelShort.NullOrEmpty())
                 return holder.LabelShort;
         }
         return null;
+    }
+
+    static Pawn FindPhysicalKeyHolderOnMap(Map map, string key)
+    {
+        if (map?.mapPawns == null || string.IsNullOrEmpty(key)) return null;
+        if (ScanPhysicalKey(map.mapPawns.FreeColonistsSpawned, key, out Pawn found)) return found;
+        if (ScanPhysicalKey(map.mapPawns.PrisonersOfColonySpawned, key, out found)) return found;
+        if (ScanPhysicalKey(map.mapPawns.SlavesOfColonySpawned, key, out found)) return found;
+        return null;
+    }
+
+    static bool ScanPhysicalKey(System.Collections.Generic.IReadOnlyList<Pawn> pawns, string key, out Pawn found)
+    {
+        found = null;
+        if (pawns == null) return false;
+        for (int i = 0; i < pawns.Count; i++)
+        {
+            Pawn p = pawns[i];
+            if (p == null || p.Dead || p.Destroyed) continue;
+            if (RjwBondageHelper.FindMatchingPhysicalHolokey(p, key) == null) continue;
+            found = p;
+            return true;
+        }
+        return false;
     }
 
     static string BuildDeviceBlock(Pawn pawn, Comp_NanoBodysuit nano, string part)
@@ -810,15 +835,17 @@ public sealed class FluidAccessSnapshot
             Apparel portable = Comp_PortableBreastPump.GetWornBreastPump(pawn);
             var pc = !nanoPumpOn && portable != null ? portable.TryGetComp<Comp_PortableBreastPump>() : null;
             bool portableOn = pc != null && pc.AutoPump;
+            Apparel vibrator = FindWornNippleVibrator(pawn);
             bool pumpOn = nanoPumpOn || portableOn;
-            if (nanoPumpOn || portable != null)
+            if (nanoPumpOn || portable != null || vibrator != null)
             {
-                var parts = new List<string>(2);
+                var parts = new List<string>(3);
                 if (!coverLab.NullOrEmpty()) parts.Add(coverLab);
                 if (nanoPumpOn) parts.Add("MilkCum.FluidAccessBuiltinBreastPump".Translate());
                 else if (portable != null) parts.Add(portable.LabelCap);
+                if (vibrator != null) parts.Add(vibrator.LabelCap);
                 device = string.Join(" · ", parts);
-                status = pumpOn
+                status = pumpOn || vibrator != null
                     ? "MilkCum.FluidAccessDevActive".Translate()
                     : "MilkCum.FluidAccessDevInactive".Translate();
                 if (nanoPumpOn)
@@ -942,6 +969,19 @@ public sealed class FluidAccessSnapshot
         Apparel pump = Comp_PortableGenitalPumpBase.GetWornGenitalPump(pawn, lockedOnly: false);
         if (pump == null || NanoBodysuitUtility.IsNanoSuit(pump)) return null;
         return pump;
+    }
+
+    static Apparel FindWornNippleVibrator(Pawn pawn)
+    {
+        var worn = pawn?.apparel?.WornApparel;
+        if (worn == null) return null;
+        for (int i = 0; i < worn.Count; i++)
+        {
+            Apparel a = worn[i];
+            if (a?.TryGetComp<Comp_ApparelNippleVibrator>() != null)
+                return a;
+        }
+        return null;
     }
 
     /// <summary>

@@ -572,7 +572,11 @@ public static class AccessGate
     public static bool CanUnlockPart(Pawn actor, Pawn target, AccessGatePart part)
     {
         if (actor == null || target == null) return false;
-        if (actor == target) return !PartIsLocked(target, part);
+        if (actor == target)
+        {
+            if (!PartIsLocked(target, part)) return true;
+            return MilkCum.Milk.Fluids.CatheterControlDispatch.HoldsPhysicalKeyForLockedGear(actor, target, part);
+        }
         return IsKeyholderForPart(actor, target, part == AccessGatePart.Head ? AccessGatePart.Head : part);
     }
 
@@ -746,11 +750,10 @@ public static class AccessGate
         if (part == AccessGatePart.Urethra)
         {
             // 尿道层：尿道部位锁真解锁 → 开口；独立导尿管有锁先真解锁，再拔出放回穿戴者
-            // 穿戴者本人永远不能自解已上锁的尿道：显式要求 actor != target（CanUnlockPart 在 actor == target 时也返回 false，这里双重保险）
-            bool keyU = actor != target && CanUnlockPart(actor, target, AccessGatePart.Urethra);
+            bool keyU = CanUnlockPart(actor, target, AccessGatePart.Urethra);
             if (nano != null && nano.UrethraLocked)
             {
-                if (!keyU || actor == target)
+                if (!keyU)
                     return FailPrepare(session, ref failKey, "MilkCum.UrethraLocked");
                 nano.SetUrethraLocked(false);
                 session.ClearedPartLocks.Add(AccessGatePart.Urethra);

@@ -1,5 +1,6 @@
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
+using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -48,11 +49,15 @@ public static class PumpExternalConnectionUtility
             return PumpExternalConnection.SterileBag;
         }
 
-        Thing invBag = FindSterileBagInInventory(wearer);
-        if (invBag != null)
+        // 背包备用袋只在实际穿着独立泵时算外接；没挂、没穿泵时不要当成已接无菌袋。
+        if (HasStandalonePumpForBag(wearer))
         {
-            bagOrStation = invBag;
-            return PumpExternalConnection.SterileBag;
+            Thing invBag = FindSterileBagInInventory(wearer);
+            if (invBag != null)
+            {
+                bagOrStation = invBag;
+                return PumpExternalConnection.SterileBag;
+            }
         }
 
         return PumpExternalConnection.None;
@@ -78,6 +83,15 @@ public static class PumpExternalConnectionUtility
         PumpExternalConnection.SterileBag => "MilkCum.PumpExtSterileBag".Translate(),
         _ => "MilkCum.PumpExtNone".Translate(),
     };
+
+    static bool HasStandalonePumpForBag(Pawn wearer)
+    {
+        if (Comp_PortableBreastPump.GetWornBreastPump(wearer) is Apparel bp
+            && !NanoBodysuitUtility.IsNanoSuit(bp))
+            return true;
+        Apparel gp = Comp_PortableGenitalPumpBase.GetWornGenitalPump(wearer, lockedOnly: false);
+        return gp != null && !NanoBodysuitUtility.IsNanoSuit(gp);
+    }
 
     public static Thing FindSterileBagInInventory(Pawn pawn)
     {

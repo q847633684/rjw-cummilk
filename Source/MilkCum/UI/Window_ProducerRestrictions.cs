@@ -21,8 +21,8 @@ public partial class Window_ProducerRestrictions : Window
 {
     const float RowH = 30f;
     const float IconH = 28f;
-    const float CheckColW = 52f;
-    const float RelColW = 80f;
+    const float CheckColW = 48f;
+    const float RelColW = 72f;
     const float HeaderH = 22f;
     const float HintH = 36f;
     const float SelfBarH = 28f;
@@ -60,7 +60,7 @@ public partial class Window_ProducerRestrictions : Window
     public Window_ProducerRestrictions(Pawn pawn, Pawn actor = null)
     {
         producer = pawn;
-        this.actor = actor ?? (Find.Selector?.SingleSelectedThing as Pawn);
+        this.actor = actor ?? (Find.Selector?.SingleSelectedThing as Pawn) ?? pawn;
         comp = pawn?.CompMilkCumMilkable();
         closeOnClickedOutside = true;
         draggable = true;
@@ -127,7 +127,7 @@ public partial class Window_ProducerRestrictions : Window
         return cachedRows;
     }
 
-    public override Vector2 InitialSize => new(Mathf.Min(860f, Verse.UI.screenWidth - 40f), Mathf.Min(760f, Verse.UI.screenHeight - 60f));
+    public override Vector2 InitialSize => new(Mathf.Min(920f, Verse.UI.screenWidth - 40f), Mathf.Min(760f, Verse.UI.screenHeight - 60f));
 
     public override void PreClose()
     {
