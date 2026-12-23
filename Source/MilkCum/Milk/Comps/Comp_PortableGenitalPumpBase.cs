@@ -207,11 +207,28 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
             MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(wearer);
     }
 
+    private List<PendingPumpFluid> pendingFluid = new List<PendingPumpFluid>();
+
+    public class PendingPumpFluid : IExposable
+    {
+        public SexFluidDef fluid;
+        public Pawn source;
+        public float amount;
+        public void ExposeData()
+        {
+            Scribe_Defs.Look(ref fluid, "fluid");
+            Scribe_References.Look(ref source, "source");
+            Scribe_Values.Look(ref amount, "amount", 0f);
+        }
+    }
+
     public override void PostExposeData()
     {
         base.PostExposeData();
         Scribe_Values.Look(ref autoPump, AutoScribeKey, true);
         Scribe_Values.Look(ref forcedMode, $"{KeyPrefix}ForcedMode", false);
+        Scribe_Collections.Look(ref pendingFluid, "MilkCum.PendingPumpFluid", LookMode.Deep);
+        pendingFluid ??= new List<PendingPumpFluid>();
         Scribe_Values.Look(ref stimProgress, $"{KeyPrefix}StimProgress", 0f);
         Scribe_Values.Look(ref lastWearerId, $"{KeyPrefix}LastWearerId", -1);
     }
@@ -239,6 +256,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
             forcedMode = false;
 
         SyncWearer(wearer);
+        if (!RetryPendingFluid(wearer)) return;
         if (PumpExternalConnectionUtility.IsConnectedBagBlocked(wearer, wearer, out _)) return;
 
         if (!autoPump)
@@ -343,10 +361,34 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
     protected virtual void OnPumpRareTick(Pawn wearer, float hours, float health, float pumpWant) { }
 
     /// <summary>本次产出立即送出（泵本身不留液）。</summary>
+    private bool RetryPendingFluid(Pawn wearer)
+    {
+        pendingFluid ??= new List<PendingPumpFluid>();
+        for (int i = pendingFluid.Count - 1; i >= 0; i--)
+        {
+            PendingPumpFluid entry = pendingFluid[i];
+            if (entry == null || entry.fluid == null || entry.amount <= 1e-4f)
+            {
+                pendingFluid.RemoveAt(i);
+                continue;
+            }
+            EmitFluid(wearer, entry.fluid, ref entry.amount, entry.source);
+            if (entry.amount <= 1e-4f)
+                pendingFluid.RemoveAt(i);
+        }
+        return pendingFluid.Count == 0;
+    }
+
     protected void EmitFluidNow(Pawn wearer, SexFluidDef fluid, float gained, Pawn cumProducerStamp = null)
     {
+        if (fluid == null || gained <= 0f) return;
         float amount = gained;
         EmitFluid(wearer, fluid, ref amount, cumProducerStamp);
+        if (amount > 1e-4f)
+        {
+            pendingFluid ??= new List<PendingPumpFluid>();
+            pendingFluid.Add(new PendingPumpFluid { fluid = fluid, source = cumProducerStamp ?? wearer, amount = amount });
+        }
     }
 
     /// <summary>接入集液袋或互绑对连时即时送出，不等满 1 件。返回 true 表示已按液体路线处理。</summary>
@@ -370,14 +412,14 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
     {
         if (fluid == null || !GatheringUtility.TryGetItemStep(fluid, out float fluidPerItem, out ThingDef itemDef))
             return;
-        if (!(fluidPerItem > 0f && TryStreamFluid(wearer, fluid, fluidPerItem, itemDef, ref buffer, cumProducerStamp)))
+        if (fluidPerItem <= 0f) return;
+        if (TryStreamFluid(wearer, fluid, fluidPerItem, itemDef, ref buffer, cumProducerStamp))
+            return;
+        while (buffer >= fluidPerItem - 1e-4f)
         {
-            while (buffer >= fluidPerItem - 1e-4f)
-            {
-                buffer -= fluidPerItem;
-                if (buffer < 0f) buffer = 0f;
-                EmitOne(wearer, itemDef, cumProducerStamp, fluid);
-            }
+            buffer -= fluidPerItem;
+            if (buffer < 0f) buffer = 0f;
+            EmitOne(wearer, itemDef, cumProducerStamp, fluid);
         }
         // 便携泵不存液：不足 1 件的零头也立即送出（床边站可记零头，否则落地），泵内不保留
         if (buffer > 1e-4f && fluidPerItem > 0f)

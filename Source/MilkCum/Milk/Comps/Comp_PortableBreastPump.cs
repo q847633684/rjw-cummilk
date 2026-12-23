@@ -153,9 +153,13 @@ public class Comp_PortableBreastPump : ThingComp
         MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(wearer);
     }
 
+    private Dictionary<string, float> pendingMilk = new Dictionary<string, float>();
+
     public override void PostExposeData()
     {
         base.PostExposeData();
+        Scribe_Collections.Look(ref pendingMilk, "MilkCum.PendingMilk", LookMode.Value, LookMode.Value);
+        pendingMilk ??= new Dictionary<string, float>();
         Scribe_Values.Look(ref autoPump, "MilkCum.PortablePumpAuto", true);
         Scribe_Values.Look(ref forcedMode, "MilkCum.PortablePumpForced", false);
     }
@@ -167,6 +171,14 @@ public class Comp_PortableBreastPump : ThingComp
         if (!MilkCum.Milk.Helpers.NanoBodysuitUtility.NanoPumpShouldRun(apparel, breast: true)) return;
         Pawn wearer = apparel.Wearer;
         if (wearer == null || wearer.Dead || !wearer.Spawned) return;
+        pendingMilk ??= new Dictionary<string, float>();
+        foreach (string side in new List<string>(pendingMilk.Keys))
+        {
+            float amount = pendingMilk[side];
+            pendingMilk.Remove(side);
+            EmitSide(wearer, side, amount);
+        }
+        if (pendingMilk.Count > 0) return;
         if (!wearer.IsLactating()) return;
 
         if (!autoPump)
@@ -288,7 +300,16 @@ public class Comp_PortableBreastPump : ThingComp
     void EmitSide(Pawn wearer, string sideKey, float buf)
     {
         if (buf <= 1e-4f) return;
-        if (!TryStreamSide(wearer, ref buf))
+        if (TryStreamSide(wearer, ref buf))
+        {
+            if (buf > 1e-4f)
+            {
+                pendingMilk ??= new Dictionary<string, float>();
+                pendingMilk.TryGetValue(sideKey, out float previous);
+                pendingMilk[sideKey] = previous + buf;
+            }
+            return;
+        }
         {
             while (buf >= 1f - 1e-4f)
             {
