@@ -500,7 +500,11 @@ public static partial class LatexAssimilationSystem
         LatexResonanceStatus res = LatexDualResonanceHelper.GetResonanceStatus(pawn);
         float accelMult = 1.00f;
         if (res.IsMutual && res.InRange)
+        {
             accelMult = LatexDualResonanceHelper.MutualAccelMult;
+            if (MilkCum.Milk.Fluids.CatheterLinkUtility.BothHangingPartnerLatexBags(pawn))
+                accelMult = LatexDualResonanceHelper.MutualBagResonanceMult;
+        }
         else if (res.HasDirect && res.InRange)
             accelMult = LatexDualResonanceHelper.DirectAccelMult;
 

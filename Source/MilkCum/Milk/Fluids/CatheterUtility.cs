@@ -141,7 +141,7 @@ public static class CatheterUtility
     }
 
     /// <summary>无菌袋可挂任意接口：导尿管 / 纳米衣内置泵与导管 / 便携泵。显示为挂在身上。</summary>
-    public static bool TryAttachBag(Pawn pawn, Thing bag, bool byKeyholder, out string failReason)
+    public static bool TryAttachBag(Pawn pawn, Thing bag, bool byKeyholder, out string failReason, bool notifyManual = true)
     {
         failReason = null;
         if (bag?.TryGetComp<Comp_SterileBag>() == null)
@@ -184,7 +184,8 @@ public static class CatheterUtility
         }
         if (attached)
         {
-            CatheterLinkUtility.NotifyManualBagAttach(pawn);
+            if (notifyManual)
+                CatheterLinkUtility.NotifyManualBagAttach(pawn);
             return true;
         }
         failReason = "MilkCum.SterileBagNeedCatheter".Translate();

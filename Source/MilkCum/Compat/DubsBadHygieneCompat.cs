@@ -186,6 +186,15 @@ public static partial class DubsBadHygieneCompat
 
     // ─── 模块 A：口渴 / 膀胱联动 ──────────────────────────────────────────────
 
+    public static float GetBladderNeed01(Pawn pawn)
+    {
+        if (pawn?.needs == null) return 0f;
+        EnsureResolved();
+        if (_cachedBladderNeedDef == null) return 0f;
+        Need bladder = pawn.needs.TryGetNeed(_cachedBladderNeedDef);
+        return bladder?.CurLevelPercentage ?? 0f;
+    }
+
     /// <summary>产奶耗水：按本次产奶量微幅扣减 DBH Thirst，单次封顶防秒渴。</summary>
     public static void ConsumeThirstForMilkProduction(Pawn pawn, float milkUnits)
     {

@@ -24,6 +24,9 @@ public static class MilkCumMapVisualHelper
     static Texture2D TankFill => _tankFill ??= ContentFinder<Texture2D>.Get($"{VisualRoot}TankGaugeFill");
 
     public static void DrawHose(Vector3 a, Vector3 b, float altitude, float wigglePhase = 0f)
+        => DrawHose(a, b, altitude, wigglePhase, 0.14f, Color.white);
+
+    public static void DrawHose(Vector3 a, Vector3 b, float altitude, float wigglePhase, float width, Color color)
     {
         if (Hose == null) return;
         a.y = altitude;
@@ -37,13 +40,12 @@ public static class MilkCumMapVisualHelper
         float seg = 0.2f;
         int n = Mathf.Max(1, Mathf.CeilToInt(len / seg));
         float step = len / n;
-        float width = 0.14f;
         for (int i = 0; i < n; i++)
         {
             float along = (i + 0.5f) / n;
             float sway = Mathf.Sin(wigglePhase + i * 1.15f) * 0.024f * (0.35f + 0.65f * Mathf.Sin(along * Mathf.PI));
             Vector3 mid = a + dir * (step * (i + 0.5f)) + perp * sway;
-            DrawBillboard(Hose, mid, new Vector2(len / n * 1.05f, width), yaw, Color.white, altitude);
+            DrawBillboard(Hose, mid, new Vector2(len / n * 1.05f, width), yaw, color, altitude);
         }
     }
 

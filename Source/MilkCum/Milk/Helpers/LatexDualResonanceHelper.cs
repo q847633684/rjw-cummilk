@@ -90,6 +90,7 @@ public static class LatexDualResonanceHelper
     const int MaxResonanceRangeSq = MaxResonanceRangeCells * MaxResonanceRangeCells;
     public const float DirectAccelMult = 1.20f;
     public const float MutualAccelMult = 1.30f;
+    public const float MutualBagResonanceMult = 2.00f;
     public const float StageResonanceAccelMult = 1.15f;
     public const float MutualBedEssencePerDay = 0.85f;
     public const float MutualSexBurstEssence = 0.85f;

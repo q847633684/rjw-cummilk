@@ -72,7 +72,7 @@ public class WorkGiver_RefuelLivingLatexTube : WorkGiver_Scanner
             if (!pawn.CanReserve(item)) continue;
             if (!pawn.CanReach(item, PathEndMode.ClosestTouch, Danger.Some)) continue;
 
-            float d = item.Position.DistanceToSquared(tube.Position);
+            float d = item.Position.DistanceToSquared(tube.Position) - MilkCum.Milk.Fluids.CatheterLinkUtility.WorkSiteBias(pawn, item.Position);
             Pawn prod = item.TryGetComp<CompShowProducer>()?.producer;
             bool isPriority = neededDamagedProducers != null && prod != null && neededDamagedProducers.Contains(prod);
             if (isPriority)
@@ -172,7 +172,7 @@ public class WorkGiver_RefuelFluidFeedMachine : WorkGiver_Scanner
                 if (!pawn.CanReserve(item)) continue;
                 if (!pawn.CanReach(item, PathEndMode.ClosestTouch, Danger.Some)) continue;
 
-                float d = item.Position.DistanceToSquared(machine.Position);
+                float d = item.Position.DistanceToSquared(machine.Position) - MilkCum.Milk.Fluids.CatheterLinkUtility.WorkSiteBias(pawn, item.Position);
                 if (d < bestDist)
                 {
                     bestDist = d;

@@ -149,8 +149,46 @@ public static class CatheterLinkUtility
         }
         TryAlignSleepSchedule(pawn, partner);
         TryAlignSleepSchedule(partner, pawn);
-        TryAlignWakeSchedule(pawn, partner);
-        TryAlignWakeSchedule(partner, pawn);
+        if (!BothOnVacuumLatexBed(pawn, partner))
+        {
+            TryAlignWakeSchedule(pawn, partner);
+            TryAlignWakeSchedule(partner, pawn);
+        }
+        else
+        {
+            KeepVacuumSleep(pawn);
+            KeepVacuumSleep(partner);
+        }
+    }
+
+    public static bool BothOnVacuumLatexBed(Pawn a, Pawn b)
+    {
+        if (a == null || b == null) return false;
+        if (a.CurrentBed() is not Building_LatexBed bed || b.CurrentBed() != bed) return false;
+        if (!bed.IsPowered || !bed.vacuumRestraintMode) return false;
+        return VacuumLocked(a) && VacuumLocked(b);
+    }
+
+    static bool VacuumLocked(Pawn pawn)
+    {
+        HediffDef def = MilkCum.Core.MilkCumDefOf.MilkCum_Hediff_LatexVacuumBed;
+        if (def == null || pawn?.health?.hediffSet == null) return false;
+        Hediff h = pawn.health.hediffSet.GetFirstHediffOfDef(def);
+        return h != null && h.Severity >= 0.80f;
+    }
+
+    static void KeepVacuumSleep(Pawn pawn)
+    {
+        if (pawn == null || pawn.Awake() || pawn.Downed) return;
+        if (pawn.needs?.rest != null && pawn.needs.rest.CurLevelPercentage >= 0.98f)
+            pawn.needs.rest.CurLevel = Mathf.Min(0.97f * pawn.needs.rest.MaxLevel, pawn.needs.rest.CurLevel);
+    }
+
+    public static float WorkSiteBias(Pawn pawn, IntVec3 cell)
+    {
+        if (pawn == null || !TryGetActiveLink(pawn, out Pawn partner) || partner == null || !partner.Spawned)
+            return 0f;
+        return -cell.DistanceToSquared(partner.Position) * 0.15f;
     }
 
     /// <summary>
@@ -491,26 +529,36 @@ public static class CatheterLinkUtility
         if (LastResonanceTick.TryGetValue(pawn.thingIDNumber, out int last) && last == nowTick) return;
         LastResonanceTick[pawn.thingIDNumber] = nowTick;
         if (!LatexDualResonanceHelper.TryGetMutualPartner(pawn, out Pawn partner, out _, out _)) return;
+        if (pawn.Map == null || partner.Map != pawn.Map) return;
         if (!FluidInfusionUtility.IsFullyAssimilated(pawn) || !FluidInfusionUtility.IsFullyAssimilated(partner)) return;
-        if (!CatheterUtility.IsFlowPathActive(pawn, out var hangA) || hangA != BagHangPosition.HighInfuse) return;
-        if (!CatheterUtility.TryGetActiveCatheter(pawn, out _, out _, out Thing bagA, out _)) return;
-        Comp_SterileBag bag = bagA?.TryGetComp<Comp_SterileBag>();
-        if (bag == null || bag.IsEmpty) return;
-        if (bag.SourceProducer != partner) return;
-        bool hasLatex = false;
-        var list = bag.EntriesForProducerPurge;
-        for (int i = 0; i < list.Count; i++)
-        {
-            if (list[i] != null && list[i].amount > 0.0001f && list[i].kind == InfusedFluidKind.LivingLatex)
-            { hasLatex = true; break; }
-        }
-        if (!hasLatex) return;
+        if (!HangingPartnerLatexBag(pawn, partner) || !HangingPartnerLatexBag(partner, pawn)) return;
 
         // 对称检查由对方 tick 再跑；此处只给本侧微量饱腹 + 共鸣池双倍存入标记
         float scale = Mathf.Max(1f, rareTicks / 250f);
         if (pawn.needs?.food != null)
             pawn.needs.food.CurLevel = Mathf.Min(pawn.needs.food.MaxLevel, pawn.needs.food.CurLevel + 0.002f * scale);
         GameComponent_LatexResonancePool.Current?.DepositFluidNutrition(pawn, 0.004f * scale * 2f);
+    }
+
+    public static bool BothHangingPartnerLatexBags(Pawn pawn)
+    {
+        if (!LatexDualResonanceHelper.TryGetMutualPartner(pawn, out Pawn partner, out _, out _)) return false;
+        return HangingPartnerLatexBag(pawn, partner) && HangingPartnerLatexBag(partner, pawn);
+    }
+
+    static bool HangingPartnerLatexBag(Pawn pawn, Pawn partner)
+    {
+        if (!CatheterUtility.IsFlowPathActive(pawn, out var hang) || hang != BagHangPosition.HighInfuse) return false;
+        if (!CatheterUtility.TryGetActiveCatheter(pawn, out _, out _, out Thing bagThing, out _)) return false;
+        Comp_SterileBag bag = bagThing?.TryGetComp<Comp_SterileBag>();
+        if (bag == null || bag.IsEmpty || bag.SourceProducer != partner) return false;
+        var list = bag.EntriesForProducerPurge;
+        for (int i = 0; i < list.Count; i++)
+        {
+            if (list[i] != null && list[i].amount > 0.0001f && list[i].kind == InfusedFluidKind.LivingLatex)
+                return true;
+        }
+        return false;
     }
 
     static void ScanMap(Map map)
