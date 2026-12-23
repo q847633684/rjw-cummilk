@@ -1,4 +1,4 @@
-using MilkCum.Core;
+﻿using MilkCum.Core;
 using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
@@ -40,7 +40,7 @@ public class CompShowProducer : ThingComp
     public bool mixedProducer;
     /// <summary>料理用过的特殊体液种类。合堆裁掉原料名单后仍靠这个字段认种类。</summary>
     public FluidMealKind fluidMealKind;
-    /// <summary>料理实际用过的体液：1 人乳，2 精液，4 妹汁。特调也靠这个区分具体用了哪几种。</summary>
+    /// <summary>料理实际用过的体液：1 人乳，2 精液，4 潮吹液。特调也靠这个区分具体用了哪几种。</summary>
     public byte fluidMealMask;
 
     public override void PostIngested(Pawn ingester)

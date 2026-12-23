@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Cumpilation.Common;
 using Cumpilation.Cumflation;
@@ -353,7 +353,7 @@ public static class FluidInfusionUtility
                 _ => 0f,
             };
         }
-        // 膀胱/子宫血肉：乳汁/妹汁/尿不吸收（尿在膀胱只联动 DBH 压力，不减量于吸收）
+        // 膀胱/子宫血肉：乳汁/潮吹液/尿不吸收（尿在膀胱只联动 DBH 压力，不减量于吸收）
         return 0f;
     }
 

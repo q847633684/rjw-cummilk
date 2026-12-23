@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Cumpilation.Gathering;
 using MilkCum.Core;
 using MilkCum.Milk.Helpers;
@@ -116,7 +116,7 @@ public class JobDriver_UseFuckMachine : JobDriver
                 if (pawn.mindState != null && pawn.mindState.canLovinTick <= now)
                     pawn.mindState.canLovinTick = now + SexUtility.GenerateMinTicksToNextLovin(pawn);
 
-                // 妹汁只收不灌：有 FluidGatheringBuilding 且有效会话时走 Gathering（须在 CumFilth 前，流体量仍在）。
+                // 潮吹液只收不灌：有 FluidGatheringBuilding 且有效会话时走 Gathering（须在 CumFilth 前，流体量仍在）。
                 TryGatherFluidsOnRideEnd(fm);
 
                 // 骑乘会话结束：有效会话（高潮或满时长，与流体收集同口径）按「非胸部接触」触发性爱后泌乳联动（设置门控）。
@@ -192,7 +192,7 @@ public class JobDriver_UseFuckMachine : JobDriver
     }
 
     /// <summary>
-    /// 骑乘结束：若建筑带 FluidGatheringBuilding（如自动椅妹汁），在高潮/有效会话后装瓶。
+    /// 骑乘结束：若建筑带 FluidGatheringBuilding（如自动椅潮吹液），在高潮/有效会话后装瓶。
     /// 不经 SatisfyPersonal；直接 HandleFluidGatherer，复用 CumpilationIntegration 产主盖章。
     /// </summary>
     void TryGatherFluidsOnRideEnd(Building_FuckMachine fm)

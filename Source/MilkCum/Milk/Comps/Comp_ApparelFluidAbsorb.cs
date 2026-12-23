@@ -1,4 +1,4 @@
-using MilkCum.Milk.Helpers;
+﻿using MilkCum.Milk.Helpers;
 using UnityEngine;
 using Verse;
 
@@ -8,7 +8,7 @@ public class CompProperties_ApparelFluidAbsorb : CompProperties
 {
     public float capacity = 0.45f;
     public bool milkOnly = true;
-    /// <summary>吸收内裤：下身精液/妹汁等（非奶）。</summary>
+    /// <summary>吸收内裤：下身精液/潮吹液等（非奶）。</summary>
     public bool genitalFluids;
 
     public CompProperties_ApparelFluidAbsorb() => compClass = typeof(Comp_ApparelFluidAbsorb);

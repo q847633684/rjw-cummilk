@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Cumpilation;
 using Cumpilation.Common;
@@ -57,7 +57,7 @@ public static class FuckMachineTankInject
         return recipient.CanReceiveProducerFluid(producer);
     }
 
-    /// <summary>可注入瓶：仅精液。妹汁可进自动椅储位，但不走灌入。</summary>
+    /// <summary>可注入瓶：仅精液。潮吹液可进自动椅储位，但不走灌入。</summary>
     public static bool IsCumBottle(Thing t)
         => t?.def != null && t.def == DefOfs.Cumpilation_Cum;
 

@@ -1,4 +1,4 @@
-<LanguageData>
+﻿<LanguageData>
     <MilkCum.ModName>乳井</MilkCum.ModName>
     <MilkCum.ColCreature>生物</MilkCum.ColCreature>
     <MilkCum.ColCanMilk>可挤奶</MilkCum.ColCanMilk>
@@ -267,20 +267,20 @@
     <MilkCum.EnableMilkQuality>乳汁质量</MilkCum.EnableMilkQuality>
     <MilkCum.EnableMilkQualityDesc>按饥饿和炎症计算奶质，并影响乳腺炎阈值、食用心情和喂养选择。</MilkCum.EnableMilkQualityDesc>
     <MilkCum.FluidRecipes>体液料理</MilkCum.FluidRecipes>
-    <MilkCum.FluidRecipesDesc>让含牛奶的料理也能用人乳、精液和妹汁，并按营养折算。</MilkCum.FluidRecipesDesc>
+    <MilkCum.FluidRecipesDesc>让含牛奶的料理也能用人乳、精液和潮吹液，并按营养折算。</MilkCum.FluidRecipesDesc>
     <MilkCum.EnableFluidRecipes>扩展牛奶食谱</MilkCum.EnableFluidRecipes>
     <MilkCum.EnableFluidRecipesDesc>开启后，接受牛奶的料理也可使用这些特殊体液。新建工单默认不勾选，除非下面的默认项打开。</MilkCum.EnableFluidRecipesDesc>
     <MilkCum.FluidRecipeDefaultHumanMilk>新建工单允许人乳</MilkCum.FluidRecipeDefaultHumanMilk>
     <MilkCum.FluidRecipeDefaultHumanMilkDesc>默认关闭，避免厨师在你勾选前耗用人乳。</MilkCum.FluidRecipeDefaultHumanMilkDesc>
     <MilkCum.FluidRecipeDefaultCum>新建工单允许精液</MilkCum.FluidRecipeDefaultCum>
     <MilkCum.FluidRecipeDefaultCumDesc>默认关闭，避免厨师在你勾选前耗用精液。</MilkCum.FluidRecipeDefaultCumDesc>
-    <MilkCum.FluidRecipeDefaultGirlCum>新建工单允许妹汁</MilkCum.FluidRecipeDefaultGirlCum>
-    <MilkCum.FluidRecipeDefaultGirlCumDesc>默认关闭，避免厨师在你勾选前耗用妹汁。</MilkCum.FluidRecipeDefaultGirlCumDesc>
+    <MilkCum.FluidRecipeDefaultGirlCum>新建工单允许潮吹液</MilkCum.FluidRecipeDefaultGirlCum>
+    <MilkCum.FluidRecipeDefaultGirlCumDesc>默认关闭，避免厨师在你勾选前耗用潮吹液。</MilkCum.FluidRecipeDefaultGirlCumDesc>
     <MilkCum.FluidRecipeBlacklist>配方黑名单</MilkCum.FluidRecipeBlacklist>
-    <MilkCum.FluidRecipeBlacklistDesc>填写 RecipeDef.defName，用逗号分隔。这些配方不使用人乳、精液和妹汁。</MilkCum.FluidRecipeBlacklistDesc>
+    <MilkCum.FluidRecipeBlacklistDesc>填写 RecipeDef.defName，用逗号分隔。这些配方不使用人乳、精液和潮吹液。</MilkCum.FluidRecipeBlacklistDesc>
     <MilkCum.FluidMealHuman>人乳{0}</MilkCum.FluidMealHuman>
     <MilkCum.FluidMealCum>精液{0}</MilkCum.FluidMealCum>
-    <MilkCum.FluidMealGirlCum>妹汁{0}</MilkCum.FluidMealGirlCum>
+    <MilkCum.FluidMealGirlCum>潮吹液{0}</MilkCum.FluidMealGirlCum>
     <MilkCum.FluidMealMixed>特调{0}</MilkCum.FluidMealMixed>
     <MilkCum.FluidMealMixedSource>混合来源</MilkCum.FluidMealMixedSource>
     <MilkCum.EnableToleranceDynamic>耐受动态</MilkCum.EnableToleranceDynamic>
@@ -437,13 +437,13 @@
     <MilkCum.PortableVaginaPumpStored>待送出：{0}</MilkCum.PortableVaginaPumpStored>
     <MilkCum.PortableVaginaPumpOn>吸阴泵：开</MilkCum.PortableVaginaPumpOn>
     <MilkCum.PortableVaginaPumpOff>吸阴泵：关</MilkCum.PortableVaginaPumpOff>
-    <MilkCum.PortableVaginaPumpToggleDesc>切换便携吸阴泵。穿戴者自行开关，无权限门。开着缓慢抽取阴道妹汁，接入对连、床边集液站或无菌袋时送往对应去处，未接入时漏到地上。</MilkCum.PortableVaginaPumpToggleDesc>
-    <MilkCum.PortableVaginaPumpLockedToggleDesc>带锁吸阴泵：须持配对钥匙才能开关。开→抽妹汁；关→与贞操带同级封阴；持钥可临时开锁接触（不必开泵）。</MilkCum.PortableVaginaPumpLockedToggleDesc>
+    <MilkCum.PortableVaginaPumpToggleDesc>切换便携吸阴泵。穿戴者自行开关，无权限门。开着缓慢抽取阴道潮吹液，接入对连、床边集液站或无菌袋时送往对应去处，未接入时漏到地上。</MilkCum.PortableVaginaPumpToggleDesc>
+    <MilkCum.PortableVaginaPumpLockedToggleDesc>带锁吸阴泵：须持配对钥匙才能开关。开→抽潮吹液；关→与贞操带同级封阴；持钥可临时开锁接触（不必开泵）。</MilkCum.PortableVaginaPumpLockedToggleDesc>
     <MilkCum.PortableVaginaPumpNeedKeyOperator>需要已选中（或穿戴者本人）持配对钥匙的人。</MilkCum.PortableVaginaPumpNeedKeyOperator>
     <MilkCum.PortableVaginaPumpToggleDenied>无法切换此吸阴泵。</MilkCum.PortableVaginaPumpToggleDenied>
-    <MilkCum.PortableVaginaPumpOffConsequence>泵已关闭：不抽——妹汁积蓄至高潮/渗漏。</MilkCum.PortableVaginaPumpOffConsequence>
+    <MilkCum.PortableVaginaPumpOffConsequence>泵已关闭：不抽——潮吹液积蓄至高潮/渗漏。</MilkCum.PortableVaginaPumpOffConsequence>
     <MilkCum.PortableVaginaPumpLockedOffSeal>带锁吸阴泵已关：生殖器密封（与贞操带同）——持钥可临时开锁，或开泵。</MilkCum.PortableVaginaPumpLockedOffSeal>
-    <MilkCum.PortableVaginaPumpEmptySuck>空吸中：无可抽妹汁。</MilkCum.PortableVaginaPumpEmptySuck>
+    <MilkCum.PortableVaginaPumpEmptySuck>空吸中：无可抽潮吹液。</MilkCum.PortableVaginaPumpEmptySuck>
     <MilkCum.PortableVaginaPumpBlockedByChastity>被其它生殖器贞操锁具阻断。</MilkCum.PortableVaginaPumpBlockedByChastity>
     <MilkCum.PortableGenitalPumpModeNormal>模式：常规（1 时/次，透支 ≥ 55% 暂停）</MilkCum.PortableGenitalPumpModeNormal>
     <MilkCum.PortableGenitalPumpModeForced>模式：强榨（0.5 时/次，无视透支）</MilkCum.PortableGenitalPumpModeForced>
@@ -921,7 +921,7 @@
     <MilkCum.LivingLatex.Lineage.None>无活性基底</MilkCum.LivingLatex.Lineage.None>
     <MilkCum.LivingLatex.Lineage.HumanMilk>人乳基底</MilkCum.LivingLatex.Lineage.HumanMilk>
     <MilkCum.LivingLatex.Lineage.Cum>精液基底</MilkCum.LivingLatex.Lineage.Cum>
-    <MilkCum.LivingLatex.Lineage.GirlCum>妹汁基底</MilkCum.LivingLatex.Lineage.GirlCum>
+    <MilkCum.LivingLatex.Lineage.GirlCum>潮吹液基底</MilkCum.LivingLatex.Lineage.GirlCum>
     <MilkCum.LivingLatex.Tier.Depleted>活性枯竭</MilkCum.LivingLatex.Tier.Depleted>
     <MilkCum.LivingLatex.Tier.Decaying>活性衰减</MilkCum.LivingLatex.Tier.Decaying>
     <MilkCum.LivingLatex.Tier.Stable>活性稳定</MilkCum.LivingLatex.Tier.Stable>
@@ -961,10 +961,10 @@
     <MilkCum.LatexAssim.EntityRemoteInactive>脑机远程控制：未就绪（需同图产主并持有脑内密钥）</MilkCum.LatexAssim.EntityRemoteInactive>
     <MilkCum.LatexAssim.EntityLayerCounts>五层定型：L1 {0} · L2 {1} · L3 {2} · L4 {3} · L5 {4}</MilkCum.LatexAssim.EntityLayerCounts>
     <MilkCum.LatexAssim.EntityCapabilities>永久聚合机能：表皮弹性护甲与减出血 · 肢体/眼颌/脊柱/大脑强化 · 弹性防断肢/骨折（-25% 伤害） · 浸泡柱高速自愈/旧疤修复/断肢再生 · 同产主胶衣衰减 ×0.35</MilkCum.LatexAssim.EntityCapabilities>
-    <MilkCum.BodyFluidTip>乳汁浸湿 {0} · 精液 {1} · 妹汁 {2}</MilkCum.BodyFluidTip>
+    <MilkCum.BodyFluidTip>乳汁浸湿 {0} · 精液 {1} · 潮吹液 {2}</MilkCum.BodyFluidTip>
     <MilkCum.NhtMilk>乳汁 {0}</MilkCum.NhtMilk>
     <MilkCum.NhtCum>精液 {0}</MilkCum.NhtCum>
-    <MilkCum.NhtGirl>妹汁 {0}</MilkCum.NhtGirl>
+    <MilkCum.NhtGirl>潮吹液 {0}</MilkCum.NhtGirl>
     <MilkCum.NhtFill>乳房充盈 {0}</MilkCum.NhtFill>
     <MilkCum.NhtPump>吸奶泵开启</MilkCum.NhtPump>
     <MilkCum.TipParity>已完成分娩次数（泌乳）：{0}</MilkCum.TipParity>
@@ -1024,7 +1024,7 @@
   <MilkCum.FluidAccessBreastDetailProduct>产物：人奶 · 质量 {0}</MilkCum.FluidAccessBreastDetailProduct>
   <MilkCum.FluidAccessBreastDetailMods>修正：{0}</MilkCum.FluidAccessBreastDetailMods>
   <MilkCum.FluidAccessWearBadgeBreastPump>吸乳泵</MilkCum.FluidAccessWearBadgeBreastPump>
-  <MilkCum.FluidAccessWearBadgeGenitalPump>阴泵</MilkCum.FluidAccessWearBadgeGenitalPump>
+  <MilkCum.FluidAccessWearBadgeGenitalPump>生殖器泵</MilkCum.FluidAccessWearBadgeGenitalPump>
   <MilkCum.FluidAccessWearBadgeCatheter>导尿管</MilkCum.FluidAccessWearBadgeCatheter>
   <MilkCum.FluidAccessWearBadgeChastity>贞操带</MilkCum.FluidAccessWearBadgeChastity>
   <MilkCum.FluidAccessWearBadgeCage>贞操笼</MilkCum.FluidAccessWearBadgeCage>
@@ -1032,7 +1032,7 @@
   <MilkCum.FluidAccessKcdBotchedWarn>⚠ 穿孔打歪/排异</MilkCum.FluidAccessKcdBotchedWarn>
   <MilkCum.FluidAccessKcdPiercingDetail>穿孔：{0}</MilkCum.FluidAccessKcdPiercingDetail>
   <MilkCum.FluidAccessKcdPiercingBotchedDetail>⚠ 打歪穿孔：{0}</MilkCum.FluidAccessKcdPiercingBotchedDetail>
-  <MilkCum.FluidAccessPartBladder>膀胱 / 尿道</MilkCum.FluidAccessPartBladder>
+  <MilkCum.FluidAccessPartBladder>下泌尿道</MilkCum.FluidAccessPartBladder>
   <MilkCum.FluidAccessPartAnus>后庭</MilkCum.FluidAccessPartAnus>
   <MilkCum.FluidAccessProducer>产主：{0}</MilkCum.FluidAccessProducer>
   <MilkCum.FluidAccessKeyholder>持钥：{0}</MilkCum.FluidAccessKeyholder>
@@ -1064,7 +1064,7 @@
   <MilkCum.FluidAccessBreastPumpOn>乳泵开（{0}）</MilkCum.FluidAccessBreastPumpOn>
   <MilkCum.FluidAccessBreastPumpToOff>乳泵：关</MilkCum.FluidAccessBreastPumpToOff>
   <MilkCum.FluidAccessGenitalPumpOn>阴泵/吸精泵开（{0}）</MilkCum.FluidAccessGenitalPumpOn>
-  <MilkCum.FluidAccessGenitalPumpToOff>阴泵：关</MilkCum.FluidAccessGenitalPumpToOff>
+  <MilkCum.FluidAccessGenitalPumpToOff>生殖泵：关</MilkCum.FluidAccessGenitalPumpToOff>
   <MilkCum.FluidAccessPumpBasic>基础</MilkCum.FluidAccessPumpBasic>
   <MilkCum.FluidAccessPumpForced>强力</MilkCum.FluidAccessPumpForced>
   <MilkCum.FluidAccessPumpOnBtn>泵开</MilkCum.FluidAccessPumpOnBtn>
@@ -1090,17 +1090,17 @@
   <MilkCum.FluidAccessFuncBreasts>乳房</MilkCum.FluidAccessFuncBreasts>
   <MilkCum.FluidAccessFuncGenitals>私处</MilkCum.FluidAccessFuncGenitals>
   <MilkCum.FluidAccessFuncAnus>后庭</MilkCum.FluidAccessFuncAnus>
-  <MilkCum.FluidAccessFuncBladder>膀胱 / 尿道</MilkCum.FluidAccessFuncBladder>
+  <MilkCum.FluidAccessFuncBladder>下泌尿道</MilkCum.FluidAccessFuncBladder>
   <MilkCum.FluidAccessOpenYes>已开口</MilkCum.FluidAccessOpenYes>
   <MilkCum.FluidAccessOpenNo>未开口</MilkCum.FluidAccessOpenNo>
   <MilkCum.FluidAccessLockYes>已锁住</MilkCum.FluidAccessLockYes>
   <MilkCum.FluidAccessLockNo>未锁住</MilkCum.FluidAccessLockNo>
   <MilkCum.FluidAccessNoGenitals>无私处数据</MilkCum.FluidAccessNoGenitals>
-  <MilkCum.FluidAccessHasVagina>阴道 / 妹汁</MilkCum.FluidAccessHasVagina>
+  <MilkCum.FluidAccessHasVagina>阴道 / 潮吹液</MilkCum.FluidAccessHasVagina>
   <MilkCum.FluidAccessHasPenis>阴茎 / 精液</MilkCum.FluidAccessHasPenis>
   <MilkCum.FluidAccessBladderDefault>正常 · 无灌注</MilkCum.FluidAccessBladderDefault>
   <MilkCum.FluidAccessBladderFooterDefault>无导尿管</MilkCum.FluidAccessBladderFooterDefault>
-  <MilkCum.FluidAccessBladderHealthDefault>膀胱空闲</MilkCum.FluidAccessBladderHealthDefault>
+  <MilkCum.FluidAccessBladderHealthDefault>膀胱无灌注</MilkCum.FluidAccessBladderHealthDefault>
   <MilkCum.FluidAccessBladderDeviceDefault>无导尿管 / 无菌袋</MilkCum.FluidAccessBladderDeviceDefault>
   <MilkCum.FluidAccessBladderNoPerm>该部位无独立权限名单：导尿管两档阀门、换袋与高低挂均受锁具与持钥人控制。</MilkCum.FluidAccessBladderNoPerm>
   <MilkCum.FluidAccessAnusNoPerm>该部位无独立权限名单：受后庭锁具与持钥人控制；操机精液灌注读取供体侧「吃精」权限。</MilkCum.FluidAccessAnusNoPerm>
@@ -1114,7 +1114,7 @@
   <MilkCum.NanoUrethraLock>尿道锁</MilkCum.NanoUrethraLock>
   <MilkCum.FluidKindMilk>乳汁</MilkCum.FluidKindMilk>
   <MilkCum.FluidKindCum>精液</MilkCum.FluidKindCum>
-  <MilkCum.FluidKindGirlCum>妹汁</MilkCum.FluidKindGirlCum>
+  <MilkCum.FluidKindGirlCum>潮吹液</MilkCum.FluidKindGirlCum>
   <MilkCum.FluidKindUrine>尿液</MilkCum.FluidKindUrine>
   <MilkCum.FluidKindLivingLatex>产主活性乳胶</MilkCum.FluidKindLivingLatex>
   <MilkCum.FluidInfusionEntryTip>{0}：{1}（产主：{2}）</MilkCum.FluidInfusionEntryTip>
@@ -1178,8 +1178,8 @@
   <MilkCum.FluidAccessUrethraLockLock>尿道锁：锁住</MilkCum.FluidAccessUrethraLockLock>
   <MilkCum.FluidAccessBreastPumpOff>乳泵关</MilkCum.FluidAccessBreastPumpOff>
   <MilkCum.FluidAccessBreastPumpToOn>乳泵：开</MilkCum.FluidAccessBreastPumpToOn>
-  <MilkCum.FluidAccessGenitalPumpOff>阴泵关</MilkCum.FluidAccessGenitalPumpOff>
-  <MilkCum.FluidAccessGenitalPumpToOn>阴泵：开</MilkCum.FluidAccessGenitalPumpToOn>
+  <MilkCum.FluidAccessGenitalPumpOff>生殖泵关</MilkCum.FluidAccessGenitalPumpOff>
+  <MilkCum.FluidAccessGenitalPumpToOn>生殖泵：开</MilkCum.FluidAccessGenitalPumpToOn>
   <MilkCum.FluidAccessElectricMilkingJob>当前作业：电动挤奶泵（通电中 · 奶落泵旁）</MilkCum.FluidAccessElectricMilkingJob>
   <MilkCum.RestrictRoleProducer>产主</MilkCum.RestrictRoleProducer>
   <MilkCum.RestrictFilterCurrent>当前筛选</MilkCum.RestrictFilterCurrent>
@@ -1196,7 +1196,7 @@
   <MilkCum.FluidAccessDetailTitle>{0}细项</MilkCum.FluidAccessDetailTitle>
   <MilkCum.FluidAccessScopeBreasts>乳房相关权限</MilkCum.FluidAccessScopeBreasts>
   <MilkCum.FluidAccessScopeGenitals>私处相关权限</MilkCum.FluidAccessScopeGenitals>
-  <MilkCum.FluidAccessScopeBladder>膀胱 / 尿道权限</MilkCum.FluidAccessScopeBladder>
+  <MilkCum.FluidAccessScopeBladder>下泌尿道权限</MilkCum.FluidAccessScopeBladder>
   <MilkCum.FluidAccessScopeAnus>后庭权限</MilkCum.FluidAccessScopeAnus>
   <MilkCum.FluidAccessScopeAll>全部权限总览</MilkCum.FluidAccessScopeAll>
   <MilkCum.FluidAccessScopeWear>穿戴与同化</MilkCum.FluidAccessScopeWear>
@@ -1211,7 +1211,7 @@
   <MilkCum.FluidAccessContactBlocked>已拦截</MilkCum.FluidAccessContactBlocked>
   <MilkCum.FluidAccessContactOpen>可接触</MilkCum.FluidAccessContactOpen>
   <MilkCum.FluidAccessBuiltinBreastPump>内置乳泵</MilkCum.FluidAccessBuiltinBreastPump>
-  <MilkCum.FluidAccessBuiltinGenitalPump>内置阴泵</MilkCum.FluidAccessBuiltinGenitalPump>
+  <MilkCum.FluidAccessBuiltinGenitalPump>内置生殖泵</MilkCum.FluidAccessBuiltinGenitalPump>
   <MilkCum.FluidAccessBuiltinAnalPlug>内置肛塞</MilkCum.FluidAccessBuiltinAnalPlug>
   <MilkCum.PartLockNeedsMasterLock>需先开启纳米衣总锁</MilkCum.PartLockNeedsMasterLock>
   <MilkCum.WearProducerOnly>{0} 带产主全息锁，只有产主 {1} 本人能穿戴</MilkCum.WearProducerOnly>
@@ -1264,7 +1264,7 @@
   <MilkCum.FluidAccessWearStripFree>可脱卸</MilkCum.FluidAccessWearStripFree>
   <MilkCum.FluidAccessCtrlTitleBreasts>乳房锁与设备控制</MilkCum.FluidAccessCtrlTitleBreasts>
   <MilkCum.FluidAccessCtrlTitleGenitals>私处锁与设备控制</MilkCum.FluidAccessCtrlTitleGenitals>
-  <MilkCum.FluidAccessCtrlTitleBladder>膀胱 / 导尿管控制</MilkCum.FluidAccessCtrlTitleBladder>
+  <MilkCum.FluidAccessCtrlTitleBladder>下泌尿道 / 导尿管控制</MilkCum.FluidAccessCtrlTitleBladder>
   <MilkCum.FluidAccessCtrlTitleAnus>后庭锁与设备控制</MilkCum.FluidAccessCtrlTitleAnus>
   <MilkCum.FluidAccessCtrlTitleDefault>当前部位锁与设备控制</MilkCum.FluidAccessCtrlTitleDefault>
   <MilkCum.FluidAccessLockNameBreast>胸锁</MilkCum.FluidAccessLockNameBreast>
@@ -1273,8 +1273,8 @@
   <MilkCum.FluidAccessLockNameUrethra>尿道锁</MilkCum.FluidAccessLockNameUrethra>
   <MilkCum.FluidAccessBreastPumpOnShort>乳泵开</MilkCum.FluidAccessBreastPumpOnShort>
   <MilkCum.FluidAccessBreastPumpOffShort>乳泵关</MilkCum.FluidAccessBreastPumpOffShort>
-  <MilkCum.FluidAccessGenitalPumpOnShort>阴泵开</MilkCum.FluidAccessGenitalPumpOnShort>
-  <MilkCum.FluidAccessGenitalPumpOffShort>阴泵关</MilkCum.FluidAccessGenitalPumpOffShort>
+  <MilkCum.FluidAccessGenitalPumpOnShort>生殖泵开</MilkCum.FluidAccessGenitalPumpOnShort>
+  <MilkCum.FluidAccessGenitalPumpOffShort>生殖泵关</MilkCum.FluidAccessGenitalPumpOffShort>
   <MilkCum.FluidAccessOpenAiControlledTip>部位未上锁时由本人 AI 自动开关开口。</MilkCum.FluidAccessOpenAiControlledTip>
   <MilkCum.FluidAccessPumpBlockedByOpenTip>已开口，闭合后可开启内置泵。</MilkCum.FluidAccessPumpBlockedByOpenTip>
   <MilkCum.FluidAccessHangToggleHigh>挂法：高挂</MilkCum.FluidAccessHangToggleHigh>

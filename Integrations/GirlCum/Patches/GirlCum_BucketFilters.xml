@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Patch>
-	<!-- 精桶/带桶家具：储位与收集器接纳妹汁瓶 / GirlCum 流体 -->
+	<!-- 精桶/带桶家具：储位与收集器接纳潮吹液瓶 / GirlCum 流体 -->
 
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[defName="Cumpilation_CumBucket"]/building/fixedStorageSettings/filter/thingDefs</xpath>

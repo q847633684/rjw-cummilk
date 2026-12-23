@@ -13,10 +13,10 @@
   <MilkCum_Prolactin_Addiction.label>催乳素成瘾</MilkCum_Prolactin_Addiction.label>
 
   <!-- 乳井健康状态（Def 正文已英文化） -->
-  <MilkCum_Mastitis.label>乳房不适</MilkCum_Mastitis.label>
+  <MilkCum_Mastitis.label>乳腺炎</MilkCum_Mastitis.label>
   <MilkCum_Mastitis.description>乳腺堵塞或轻度炎症，产奶不畅；长时间满池、环境不洁或胸部受伤可能诱发。挤奶或保持池位较低可缓解。</MilkCum_Mastitis.description>
   <MilkCum_Mastitis.stages.0.label>轻微堵塞</MilkCum_Mastitis.stages.0.label>
-  <MilkCum_Mastitis.stages.1.label>乳房不适</MilkCum_Mastitis.stages.1.label>
+  <MilkCum_Mastitis.stages.1.label>轻度乳腺炎</MilkCum_Mastitis.stages.1.label>
   <MilkCum_Mastitis.stages.2.label>乳腺炎</MilkCum_Mastitis.stages.2.label>
   <MilkCum_BreastsEngorged.label>乳房胀满</MilkCum_BreastsEngorged.label>
   <MilkCum_BreastsEngorged.description>乳房奶水过满，操作略不便；挤奶或吸奶后可缓解。（脚步发沉见撑大满度，与胀满 hediff 分开。）</MilkCum_BreastsEngorged.description>
@@ -69,8 +69,8 @@
   <Cumpilation_Hediff_SpunkkakeController.description>身上沾满虫精。</Cumpilation_Hediff_SpunkkakeController.description>
 
   <!-- Cumpilation_Hediff_GirlcumkakeController 爱液覆盖 -->
-  <Cumpilation_Hediff_GirlcumkakeController.label>爱液覆盖</Cumpilation_Hediff_GirlcumkakeController.label>
-  <Cumpilation_Hediff_GirlcumkakeController.description>身上沾满爱液。</Cumpilation_Hediff_GirlcumkakeController.description>
+  <Cumpilation_Hediff_GirlcumkakeController.label>潮吹液覆盖</Cumpilation_Hediff_GirlcumkakeController.label>
+  <Cumpilation_Hediff_GirlcumkakeController.description>身上沾满潮吹液。</Cumpilation_Hediff_GirlcumkakeController.description>
   <Cumpilation_Hediff_GirlcumkakeController.stages.1.label>湿润</Cumpilation_Hediff_GirlcumkakeController.stages.1.label>
   <Cumpilation_Hediff_GirlcumkakeController.stages.2.label>浸湿</Cumpilation_Hediff_GirlcumkakeController.stages.2.label>
   <Cumpilation_Hediff_GirlcumkakeController.stages.3.label>湿透</Cumpilation_Hediff_GirlcumkakeController.stages.3.label>
@@ -86,9 +86,9 @@
   <Cumpilation_Hediff_InsectSpunk.description>虫精溅射。</Cumpilation_Hediff_InsectSpunk.description>
 
   <!-- Cumpilation_Hediff_SquirtFluids 爱液 -->
-  <Cumpilation_Hediff_SquirtFluids.label>爱液</Cumpilation_Hediff_SquirtFluids.label>
-  <Cumpilation_Hediff_SquirtFluids.labelNoun>爱液</Cumpilation_Hediff_SquirtFluids.labelNoun>
-  <Cumpilation_Hediff_SquirtFluids.description>爱液溅射。</Cumpilation_Hediff_SquirtFluids.description>
+  <Cumpilation_Hediff_SquirtFluids.label>潮吹液</Cumpilation_Hediff_SquirtFluids.label>
+  <Cumpilation_Hediff_SquirtFluids.labelNoun>潮吹液</Cumpilation_Hediff_SquirtFluids.labelNoun>
+  <Cumpilation_Hediff_SquirtFluids.description>潮吹液溅射。</Cumpilation_Hediff_SquirtFluids.description>
 
   <!-- Cumpilation_Sealed 阴道塞住（健康页挂阴道部位，与肛门 Plugged 分开） -->
   <Cumpilation_Sealed.label>阴道塞住</Cumpilation_Sealed.label>
@@ -169,7 +169,7 @@
   <Cumpilation_SlugStuffed.stages.3.label>过度饱腹</Cumpilation_SlugStuffed.stages.3.label>
 
   <MilkCum_BodyFluidFacade.label>体表体液</MilkCum_BodyFluidFacade.label>
-  <MilkCum_BodyFluidFacade.description>乳汁、精液或爱液沾在身上。</MilkCum_BodyFluidFacade.description>
+  <MilkCum_BodyFluidFacade.description>乳汁、精液或潮吹液沾在身上。</MilkCum_BodyFluidFacade.description>
   <MilkCum_BodyFluidFacade.stages.0.label>潮湿</MilkCum_BodyFluidFacade.stages.0.label>
   <MilkCum_BodyFluidFacade.stages.1.label>湿透</MilkCum_BodyFluidFacade.stages.1.label>
   <MilkCum_BodyFluidFacade.stages.2.label>滴落</MilkCum_BodyFluidFacade.stages.2.label>

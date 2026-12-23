@@ -1,4 +1,4 @@
-using MilkCum.Milk.Helpers;
+﻿using MilkCum.Milk.Helpers;
 using rjw;
 using UnityEngine;
 using Verse;
@@ -103,7 +103,7 @@ public class Hediff_MilkCumGenitalPenisState : Hediff
     }
 }
 
-/// <summary>外阴状态（非 SexPart）：联动 Cumpilation_Wet 湿润度、RJW 妹汁输出映射与外口封堵。</summary>
+/// <summary>外阴状态（非 SexPart）：联动 Cumpilation_Wet 湿润度、RJW 潮吹液输出映射与外口封堵。</summary>
 public class Hediff_MilkCumGenitalVulva : Hediff
 {
     public override bool ShouldRemove => false;

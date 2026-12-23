@@ -1,4 +1,4 @@
-using Cumpilation;
+﻿using Cumpilation;
 using rjw;
 using UnityEngine;
 using System.Collections.Generic;
@@ -173,7 +173,7 @@ public static class PortablePumpBedDrainHelper
         return amount;
     }
 
-    /// <summary>液体种类对应的瓶装物：奶按来源的奶制品；精液/妹汁按 Cumpilation 收集 Def 的物品；尿液等没有瓶装物。</summary>
+    /// <summary>液体种类对应的瓶装物：奶按来源的奶制品；精液/潮吹液按 Cumpilation 收集 Def 的物品；尿液等没有瓶装物。</summary>
     static bool TryGetBottledItem(InfusedFluidKind kind, Pawn source, out ThingDef itemDef)
     {
         itemDef = null;

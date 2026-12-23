@@ -60,8 +60,8 @@
   <KCD_Piercing_Philtrum_Botched.stages.0.label>新鲜</KCD_Piercing_Philtrum_Botched.stages.0.label>
   <KCD_Piercing_Philtrum_Botched.stages.1.label>恶化愈合</KCD_Piercing_Philtrum_Botched.stages.1.label>
   <KCD_Piercing_Philtrum_Botched.stages.2.label>打歪</KCD_Piercing_Philtrum_Botched.stages.2.label>
-  <KCD_Piercing_SnakeBites_Botched.label>botched snake bites</KCD_Piercing_SnakeBites_Botched.label>
-  <KCD_Piercing_SnakeBites_Botched.labelNoun>botched snake bites</KCD_Piercing_SnakeBites_Botched.labelNoun>
+  <KCD_Piercing_SnakeBites_Botched.label>打歪的蛇咬穿刺</KCD_Piercing_SnakeBites_Botched.label>
+  <KCD_Piercing_SnakeBites_Botched.labelNoun>一处打歪的蛇咬穿刺</KCD_Piercing_SnakeBites_Botched.labelNoun>
   <KCD_Piercing_SnakeBites_Botched.description>穿刺打歪，愈合不良。</KCD_Piercing_SnakeBites_Botched.description>
   <KCD_Piercing_SnakeBites_Botched.stages.0.label>新鲜</KCD_Piercing_SnakeBites_Botched.stages.0.label>
   <KCD_Piercing_SnakeBites_Botched.stages.1.label>恶化愈合</KCD_Piercing_SnakeBites_Botched.stages.1.label>
@@ -82,7 +82,7 @@
   <KCD_Piercing_Corset_Botched.labelNoun>一处打歪的束腰穿刺</KCD_Piercing_Corset_Botched.labelNoun>
   <KCD_Piercing_Corset_Botched.description>穿刺打歪，愈合不良。</KCD_Piercing_Corset_Botched.description>
   <KCD_Piercing_Corset_Botched.stages.0.label>新鲜</KCD_Piercing_Corset_Botched.stages.0.label>
-  <KCD_Piercing_Corset_Botched.stages.1.label>rejecting</KCD_Piercing_Corset_Botched.stages.1.label>
+  <KCD_Piercing_Corset_Botched.stages.1.label>恶化愈合</KCD_Piercing_Corset_Botched.stages.1.label>
   <KCD_Piercing_Corset_Botched.stages.2.label>打歪</KCD_Piercing_Corset_Botched.stages.2.label>
   <KCD_Piercing_Nipple_Botched.label>打歪的乳头穿刺</KCD_Piercing_Nipple_Botched.label>
   <KCD_Piercing_Nipple_Botched.labelNoun>一处打歪的乳头穿刺</KCD_Piercing_Nipple_Botched.labelNoun>
@@ -90,8 +90,8 @@
   <KCD_Piercing_Nipple_Botched.stages.0.label>新鲜</KCD_Piercing_Nipple_Botched.stages.0.label>
   <KCD_Piercing_Nipple_Botched.stages.1.label>恶化愈合</KCD_Piercing_Nipple_Botched.stages.1.label>
   <KCD_Piercing_Nipple_Botched.stages.2.label>打歪</KCD_Piercing_Nipple_Botched.stages.2.label>
-  <KCD_Piercing_PA_Botched.label>botched prince albert</KCD_Piercing_PA_Botched.label>
-  <KCD_Piercing_PA_Botched.labelNoun>botched prince albert</KCD_Piercing_PA_Botched.labelNoun>
+  <KCD_Piercing_PA_Botched.label>打歪的王子阿尔伯特穿刺</KCD_Piercing_PA_Botched.label>
+  <KCD_Piercing_PA_Botched.labelNoun>一处打歪的王子阿尔伯特穿刺</KCD_Piercing_PA_Botched.labelNoun>
   <KCD_Piercing_PA_Botched.description>穿刺打歪，愈合不良。</KCD_Piercing_PA_Botched.description>
   <KCD_Piercing_PA_Botched.stages.0.label>新鲜</KCD_Piercing_PA_Botched.stages.0.label>
   <KCD_Piercing_PA_Botched.stages.1.label>恶化愈合</KCD_Piercing_PA_Botched.stages.1.label>
@@ -102,8 +102,8 @@
   <KCD_Piercing_VCH_Botched.stages.0.label>新鲜</KCD_Piercing_VCH_Botched.stages.0.label>
   <KCD_Piercing_VCH_Botched.stages.1.label>恶化愈合</KCD_Piercing_VCH_Botched.stages.1.label>
   <KCD_Piercing_VCH_Botched.stages.2.label>打歪</KCD_Piercing_VCH_Botched.stages.2.label>
-  <KCD_Piercing_Albertina_Botched.label>botched princess albertina</KCD_Piercing_Albertina_Botched.label>
-  <KCD_Piercing_Albertina_Botched.labelNoun>botched princess albertina</KCD_Piercing_Albertina_Botched.labelNoun>
+  <KCD_Piercing_Albertina_Botched.label>打歪的公主阿尔贝蒂娜穿刺</KCD_Piercing_Albertina_Botched.label>
+  <KCD_Piercing_Albertina_Botched.labelNoun>一处打歪的公主阿尔贝蒂娜穿刺</KCD_Piercing_Albertina_Botched.labelNoun>
   <KCD_Piercing_Albertina_Botched.description>穿刺打歪，愈合不良。</KCD_Piercing_Albertina_Botched.description>
   <KCD_Piercing_Albertina_Botched.stages.0.label>新鲜</KCD_Piercing_Albertina_Botched.stages.0.label>
   <KCD_Piercing_Albertina_Botched.stages.1.label>恶化愈合</KCD_Piercing_Albertina_Botched.stages.1.label>

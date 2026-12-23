@@ -1,4 +1,4 @@
-using Cumpilation.Gathering;
+﻿using Cumpilation.Gathering;
 using Cumpilation.Leaking;
 using Settings = Cumpilation.Settings;
 using MilkCum.Milk.Comps;
@@ -10,7 +10,7 @@ using Verse;
 
 namespace Cumpilation.Bukkake;
 
-/// <summary>体表覆液走路留渍：与精液覆层同一套（污物、吸收内裤、洗浴清挂渍层）；本文件 tick 仅挂妹汁。</summary>
+/// <summary>体表覆液走路留渍：与精液覆层同一套（污物、吸收内裤、洗浴清挂渍层）；本文件 tick 仅挂潮吹液。</summary>
 public static class SplashCoatingWalkFilthHelper
 {
     internal const string GirlCumFluidDefName = "GirlCum";

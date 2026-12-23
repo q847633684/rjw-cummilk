@@ -1,9 +1,9 @@
-using RimWorld;
+﻿using RimWorld;
 using Verse;
 
 namespace MilkCum.Milk.Helpers;
 
-/// <summary>妹汁下游：润滑 hediff 查询。Defs 在 Integrations/GirlCum，未加载时 no-op。</summary>
+/// <summary>潮吹液下游：润滑 hediff 查询。Defs 在 Integrations/GirlCum，未加载时 no-op。</summary>
 public static class GirlCumDownstreamHelper
 {
     const string LubricatedDefName = "MilkCum_Lubricated";

@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Cumpilation.Gathering;
 using MilkCum.Milk.Helpers;
@@ -41,7 +41,7 @@ public static class BukkakeSurfaceDryHelper
         SplashCoatingWalkFilthHelper.ClearGirlCumTrailOnBodyWash(pawn);
     }
 
-    /// <summary>卸掉全部 Splash hediff（精液/奶/妹汁等可见挂液），并回算控制器 Severity。</summary>
+    /// <summary>卸掉全部 Splash hediff（精液/奶/潮吹液等可见挂液），并回算控制器 Severity。</summary>
     public static void ClearAdultVisibleSplashCoatings(Pawn pawn)
     {
         if (pawn?.health?.hediffSet == null || !pawn.IsAdult()) return;

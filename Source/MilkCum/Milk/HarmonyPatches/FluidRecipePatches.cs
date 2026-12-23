@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using HarmonyLib;
 using MilkCum.Milk.Helpers;
 using RimWorld;
@@ -18,7 +18,7 @@ public static class WorkGiver_DoBill_FluidRecipe_Patch
     }
 }
 
-/// <summary>新建工单按设置决定是否默认勾选人乳、精液、妹汁。读档工单不走这个构造。</summary>
+/// <summary>新建工单按设置决定是否默认勾选人乳、精液、潮吹液。读档工单不走这个构造。</summary>
 [HarmonyPatch(typeof(Bill), MethodType.Constructor, typeof(RecipeDef), typeof(Precept_ThingStyle))]
 public static class Bill_FluidRecipeDefaults_Patch
 {

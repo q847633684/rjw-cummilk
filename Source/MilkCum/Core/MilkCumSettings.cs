@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
@@ -187,7 +187,7 @@ internal partial class MilkCumSettings : ModSettings
     public static float adaptationCapMaxRatio = 0.2f;
     // 四层模型（阶段3.3）：乳汁质量 MilkQuality = f(Hunger, I)。启用时：质量高→乳腺炎阈值提高；可选在 UI 显示。
     public static bool enableMilkQuality = false;
-    /// <summary>含牛奶的料理可用人乳、精液、妹汁。默认开。</summary>
+    /// <summary>含牛奶的料理可用人乳、精液、潮吹液。默认开。</summary>
     public static bool enableFluidRecipes = true;
     public static bool fluidRecipeDefaultHumanMilk = false;
     public static bool fluidRecipeDefaultCum = false;

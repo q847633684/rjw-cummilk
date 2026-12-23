@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using MilkCum.Compat;
 using MilkCum.Core;
@@ -683,7 +683,7 @@ public static class LactationSocialHelper
         }
     }
 
-    /// <summary>三轴体液伦理行为强度：瓶装奶（轻） / 直接吸吮（中） / 精液妹汁（重）。</summary>
+    /// <summary>三轴体液伦理行为强度：瓶装奶（轻） / 直接吸吮（中） / 精液潮吹液（重）。</summary>
     public enum FluidEthicsAction
     {
         BottledMilk,

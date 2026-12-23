@@ -60,14 +60,14 @@
 	<RDF_VacHelmet.label>乳胶真空头盔</RDF_VacHelmet.label>
 	<RDF_VacHelmet.description>配有全景黑色面罩、象牙白外壳与粉色状态灯饰的密封真空头盔，不可重新染色。启用 Odyssey 时提供真空防护。</RDF_VacHelmet.description>
 
-	<RDF_ArmoredVacSuit.label>装甲乳胶真空服</RDF_ArmoredVacSuit.label>
-	<RDF_ArmoredVacSuit.description>以动力玻璃钢护板强化的密封压力服，兼具强效保温、真空密封与略高于侦察甲的防护力，但较重且会小幅降低移动速度。</RDF_ArmoredVacSuit.description>
+	<RDF_ArmoredVacSuit.label>装甲乳胶真空服（T2）</RDF_ArmoredVacSuit.label>
+	<RDF_ArmoredVacSuit.description>以动力玻璃钢护板强化的密封压力服，兼具强效保温、真空密封与略高于侦察甲的防护力，但较重且会小幅降低移动速度。升级：可升阶至活性赛博重型外骨骼（T3）。</RDF_ArmoredVacSuit.description>
 
 	<RDF_ArmoredVacHelmet.label>装甲乳胶真空头盔</RDF_ArmoredVacHelmet.label>
 	<RDF_ArmoredVacHelmet.description>在全景面罩周围加装动力玻璃钢护板的密封真空头盔，保留真空密封并提供略优于侦察头盔的防护。</RDF_ArmoredVacHelmet.description>
 
-	<RDF_PetSuit.label>活性宠兽重型外骨骼</RDF_PetSuit.label>
-	<RDF_PetSuit.description>狐纹样式的太空科技活性乳胶重型外骨骼，将装甲与头套整合为一体。动力伺服以轻微移速代价提升负重能力；穿戴时活性乳胶会缓慢衰减并在紧急情况下自动止血，可进入活性乳胶浸泡舱维护；锁定一体头套后会封住口部并提供自动体液喂食机接口。</RDF_PetSuit.description>
+	<RDF_PetSuit.label>活性宠兽重型外骨骼（T2 分支）</RDF_PetSuit.label>
+	<RDF_PetSuit.description>狐纹样式的太空科技活性乳胶重型外骨骼，将装甲与头套整合为一体。动力伺服以轻微移速代价提升负重能力；穿戴时活性乳胶会缓慢衰减并在紧急情况下自动止血，可进入活性乳胶浸泡舱维护；锁定一体头套后会封住口部并提供自动体液喂食机接口。升级：由活性乳胶紧身衣（T2）分支升阶。</RDF_PetSuit.description>
 
 	<RDF_DollCollar.label>人偶项圈</RDF_DollCollar.label>
 	<RDF_DollCollar.description>光泽漆黑的乳胶装饰项圈，佩戴于颈部饰品层，支持造型台染色并可加装全息锁。</RDF_DollCollar.description>

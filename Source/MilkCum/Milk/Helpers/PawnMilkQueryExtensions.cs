@@ -1,4 +1,4 @@
-using MilkCum.Core;
+﻿using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
 using RimWorld;
@@ -105,7 +105,7 @@ public static class PawnMilkQueryExtensions
     }
 
     /// <summary>接受指定产主的精/流体（自动椅灌入等同吃制品权限）：无产主允许；自己始终允许；优先 allowedCumConsumers，空则回退 allowedConsumers；空=仅产主本人。</summary>
-    /// <summary>统一产液消费入口。默认按精液名单；乳汁/妹汁请走 CanReceiveProducerFluid(consumer, producer, milkOrGirlCum: true)。</summary>
+    /// <summary>统一产液消费入口。默认按精液名单；乳汁/潮吹液请走 CanReceiveProducerFluid(consumer, producer, milkOrGirlCum: true)。</summary>
     public static bool CanReceiveProducerFluid(this Pawn consumer, Pawn producer)
         => consumer.CanReceiveProducerFluid(producer, milkOrGirlCum: false);
 

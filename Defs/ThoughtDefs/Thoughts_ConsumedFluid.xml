@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 
 <Defs>
 	<ThoughtDef>
@@ -53,7 +53,7 @@
 		</modExtensions>
 	</ThoughtDef>
 
-	<!-- 本模妹汁口味驯化（对齐精液）；受 EnableProgressingConsumptionThoughts 开关控制。无成瘾。 -->
+	<!-- 本模潮吹液口味驯化（对齐精液）；受 EnableProgressingConsumptionThoughts 开关控制。无成瘾。 -->
 	<ThoughtDef>
 		<defName>Cumpilation_ConsumedGirlCum</defName>
 		<durationDays>0.5</durationDays>

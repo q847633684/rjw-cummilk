@@ -1,17 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<MilkCum_LivingLatex.label>活性乳胶原液</MilkCum_LivingLatex.label>
-	<MilkCum_LivingLatex.description>由 1 份生乳胶与 1 瓶人乳（或 5 份精液/妹汁）浓缩培养而成的活性原液。保留供体产主印记与基底类型，仅在产主与基底完全一致时可堆叠。用于制作活性乳胶衣物、注入浸泡舱及野外应急涂抹修补（每瓶修复 80 耐久）。</MilkCum_LivingLatex.description>
-	<LL_LivingLatexCatsuit.label>活性乳胶紧身衣</LL_LivingLatexCatsuit.label>
-	<LL_LivingLatexCatsuit.description>以中性胺稳定培育、光泽饱满的活性乳胶紧身衣。虽为衣物，但其自适应结构拥有堪比钢板甲的防护力；可加装全息锁，穿戴时随耐久衰减并在紧急情况下自动止血。</LL_LivingLatexCatsuit.description>
-	<LL_LivingLatexHarness.label>活性乳胶束带</LL_LivingLatexHarness.label>
-	<LL_LivingLatexHarness.description>高度抛光的活性乳胶束带。不提供护甲，但可与活性乳胶人偶套装搭配并加装全息锁。</LL_LivingLatexHarness.description>
-	<LL_LivingLatexKittenMask.label>活性乳胶猫耳面罩</LL_LivingLatexKittenMask.label>
-	<LL_LivingLatexKittenMask.description>以中性胺稳定培育的活性乳胶猫耳面罩。自适应材料可像简易钢盔一样保护头部；不计入遮蔽裸体判定，上锁后会封住口部并提供自动体液喂食机接口。</LL_LivingLatexKittenMask.description>
-	<LL_TransparentLivingLatexCatsuit.label>透明活性乳胶紧身衣</LL_TransparentLivingLatexCatsuit.label>
-	<LL_TransparentLivingLatexCatsuit.description>由活性乳胶紧身衣织入超织物升级而成的透明活性乳胶紧身衣。防护结构优于标准款式，可加装全息锁。</LL_TransparentLivingLatexCatsuit.description>
-	<LL_TransparentLivingLatexHarness.label>透明活性乳胶束带</LL_TransparentLivingLatexHarness.label>
-	<LL_TransparentLivingLatexHarness.description>由活性乳胶束带织入超织物升级而成的透明活性乳胶束带。不提供护甲，可与透明人偶套装搭配并加装全息锁。</LL_TransparentLivingLatexHarness.description>
-	<LL_TransparentLivingLatexKittenMask.label>透明活性乳胶猫耳面罩</LL_TransparentLivingLatexKittenMask.label>
-	<LL_TransparentLivingLatexKittenMask.description>由活性乳胶猫耳面罩织入超织物与中性胺升级而成的透明活性乳胶猫耳面罩。自适应外壳提供优于简易钢盔的头部防护；不计入遮蔽裸体判定，上锁后会封住口部并提供自动体液喂食机接口。</LL_TransparentLivingLatexKittenMask.description>
+	<MilkCum_LivingLatex.description>由 1 份生乳胶与 1 瓶人乳（或 5 份精液/潮吹液）浓缩培养而成的活性原液。保留供体产主印记与基底类型，仅在产主与基底完全一致时可堆叠。用于制作活性乳胶衣物、注入浸泡舱及野外应急涂抹修补（每瓶修复 80 耐久）。</MilkCum_LivingLatex.description>
+	<LL_LivingLatexCatsuit.label>活性乳胶紧身衣（T2）</LL_LivingLatexCatsuit.label>
+	<LL_LivingLatexCatsuit.description>以中性胺稳定培育、光泽饱满的活性乳胶紧身衣。虽为衣物，但其自适应结构拥有堪比钢板甲的防护力；可加装全息锁，穿戴时随耐久衰减并在紧急情况下自动止血。升级：可织入超织物升为透明活性乳胶紧身衣（T3）；紧身衣线可分支活性宠兽外骨骼；终阶与束带/面罩合成活性纳米紧身衣（T4）。</LL_LivingLatexCatsuit.description>
+	<LL_LivingLatexHarness.label>活性乳胶束带（T2）</LL_LivingLatexHarness.label>
+	<LL_LivingLatexHarness.description>高度抛光的活性乳胶束带。不提供护甲，但可与活性乳胶人偶套装搭配并加装全息锁。升级：可升阶至透明活性乳胶束带（T3）；终阶汇入活性纳米紧身衣（T4）。</LL_LivingLatexHarness.description>
+	<LL_LivingLatexKittenMask.label>活性乳胶猫耳面罩（T2）</LL_LivingLatexKittenMask.label>
+	<LL_LivingLatexKittenMask.description>以中性胺稳定培育的活性乳胶猫耳面罩。自适应材料可像简易钢盔一样保护头部；不计入遮蔽裸体判定，上锁后会封住口部并提供自动体液喂食机接口。升级：可升阶至透明活性乳胶猫耳面罩（T3）；终阶汇入活性纳米紧身衣（T4）头套形态。</LL_LivingLatexKittenMask.description>
+	<LL_TransparentLivingLatexCatsuit.label>透明活性乳胶紧身衣（T3）</LL_TransparentLivingLatexCatsuit.label>
+	<LL_TransparentLivingLatexCatsuit.description>由活性乳胶紧身衣织入超织物升级而成的透明活性乳胶紧身衣。防护结构优于标准款式，可加装全息锁。升级：终阶合成活性纳米紧身衣（T4）；较 T4 少了实时形态切换与内置泵/密封。</LL_TransparentLivingLatexCatsuit.description>
+	<LL_TransparentLivingLatexHarness.label>透明活性乳胶束带（T3）</LL_TransparentLivingLatexHarness.label>
+	<LL_TransparentLivingLatexHarness.description>由活性乳胶束带织入超织物升级而成的透明活性乳胶束带。不提供护甲，可与透明人偶套装搭配并加装全息锁。升级：终阶汇入活性纳米紧身衣（T4）。</LL_TransparentLivingLatexHarness.description>
+	<LL_TransparentLivingLatexKittenMask.label>透明活性乳胶猫耳面罩（T3）</LL_TransparentLivingLatexKittenMask.label>
+	<LL_TransparentLivingLatexKittenMask.description>由活性乳胶猫耳面罩织入超织物与中性胺升级而成的透明活性乳胶猫耳面罩。自适应外壳提供优于简易钢盔的头部防护；不计入遮蔽裸体判定，上锁后会封住口部并提供自动体液喂食机接口。升级：终阶汇入活性纳米紧身衣（T4）头套形态。</LL_TransparentLivingLatexKittenMask.description>
 </LanguageData>

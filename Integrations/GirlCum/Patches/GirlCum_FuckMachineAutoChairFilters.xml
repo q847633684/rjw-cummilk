@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Patch>
-	<!-- 自动椅（旧名 autochair_with_cumtank）：储位收妹汁；骑乘高潮 Gathering。注入仍只认精液。 -->
+	<!-- 自动椅（旧名 autochair_with_cumtank）：储位收潮吹液；骑乘高潮 Gathering。注入仍只认精液。 -->
 	<Operation Class="PatchOperationConditional">
 		<xpath>Defs/ThingDef[defName="autochair_with_cumtank"]</xpath>
 		<success>Always</success>

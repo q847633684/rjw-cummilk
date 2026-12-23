@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Cumpilation.Bukkake;
 using MilkCum.Core;
@@ -91,7 +91,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     internal float lastTickOverflowLeakRight;
     /// <summary>走路溢奶：上一格污物采样格，换格且仍溢奶时滴渍。</summary>
     internal IntVec3 lastOverflowWalkCell = IntVec3.Invalid;
-    /// <summary>妹汁覆层走路挂渍：换格留污物；洗浴/清洗身体清零。</summary>
+    /// <summary>潮吹液覆层走路挂渍：换格留污物；洗浴/清洗身体清零。</summary>
     internal IntVec3 lastGirlCumCoatWalkCell = IntVec3.Invalid;
     internal float girlCumCoatTrail01;
     /// <summary>任意途径排奶时刻（工单/泵/亲喂），专供「长时间未挤奶」心情。</summary>

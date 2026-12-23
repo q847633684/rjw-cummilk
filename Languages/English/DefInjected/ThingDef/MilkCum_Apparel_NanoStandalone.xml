@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_NanoSuit.label>latex bodysuit (T1)</MilkCum_NanoSuit.label>
+	<MilkCum_NanoSuit.description>A glossy full-body latex suit tailored closely to the wearer. Can be dyed at styling stations and fitted with a hololock. Upgrade: in-worn surgery to active latex catsuit (T2); harness/mask parts can combine into active nano bodysuit (T4 final).</MilkCum_NanoSuit.description>
+
+	<MilkCum_NanoHarness.label>latex harness (T1)</MilkCum_NanoHarness.label>
+	<MilkCum_NanoHarness.description>A polished latex harness for torso and shoulders; dyeable and hololock-ready. Upgrade: to active latex harness (T2); combines with T2/T3 body pieces into active nano bodysuit (T4).</MilkCum_NanoHarness.description>
+
+	<MilkCum_NanoHoodCat.label>latex cat-ear hood (T1)</MilkCum_NanoHoodCat.label>
+	<MilkCum_NanoHoodCat.description>A glossy latex hood with pointed cat ears; dyeable. Hololock sealing blocks the mouth and adds a fluid-feeder port. Upgrade: to active latex kitten mask (T2); feeds into nano bodysuit (T4) hood forms.</MilkCum_NanoHoodCat.description>
+
+	<MilkCum_CyberBitchSuit.label>active cyber exoframe (T3)</MilkCum_CyberBitchSuit.label>
+	<MilkCum_CyberBitchSuit.description>Spacer-grade active-latex heavy combat exoframe reinforced with plasteel, uranium, and an AI core. Living latex bleeds durability and can auto-hemostasis; maintain in immersion tubes; hololock optional. Upgrade path: armored latex vac suit (T2) branch.</MilkCum_CyberBitchSuit.description>
+</LanguageData>

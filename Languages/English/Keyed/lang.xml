@@ -1032,7 +1032,7 @@
   <MilkCum.FluidAccessKcdBotchedWarn>⚠ botched piercing</MilkCum.FluidAccessKcdBotchedWarn>
   <MilkCum.FluidAccessKcdPiercingDetail>Piercing: {0}</MilkCum.FluidAccessKcdPiercingDetail>
   <MilkCum.FluidAccessKcdPiercingBotchedDetail>⚠ botched piercing: {0}</MilkCum.FluidAccessKcdPiercingBotchedDetail>
-  <MilkCum.FluidAccessPartBladder>Bladder / urethra</MilkCum.FluidAccessPartBladder>
+  <MilkCum.FluidAccessPartBladder>Lower urinary tract</MilkCum.FluidAccessPartBladder>
   <MilkCum.FluidAccessPartAnus>Anus</MilkCum.FluidAccessPartAnus>
   <MilkCum.FluidAccessProducer>Producer: {0}</MilkCum.FluidAccessProducer>
   <MilkCum.FluidAccessKeyholder>Key: {0}</MilkCum.FluidAccessKeyholder>
@@ -1090,7 +1090,7 @@
   <MilkCum.FluidAccessFuncBreasts>Breasts</MilkCum.FluidAccessFuncBreasts>
   <MilkCum.FluidAccessFuncGenitals>Groin</MilkCum.FluidAccessFuncGenitals>
   <MilkCum.FluidAccessFuncAnus>Anus</MilkCum.FluidAccessFuncAnus>
-  <MilkCum.FluidAccessFuncBladder>Bladder / urethra</MilkCum.FluidAccessFuncBladder>
+  <MilkCum.FluidAccessFuncBladder>Lower urinary tract</MilkCum.FluidAccessFuncBladder>
   <MilkCum.FluidAccessOpenYes>Open</MilkCum.FluidAccessOpenYes>
   <MilkCum.FluidAccessOpenNo>Closed</MilkCum.FluidAccessOpenNo>
   <MilkCum.FluidAccessLockYes>Locked</MilkCum.FluidAccessLockYes>
@@ -1100,7 +1100,7 @@
   <MilkCum.FluidAccessHasPenis>Penis / cum</MilkCum.FluidAccessHasPenis>
   <MilkCum.FluidAccessBladderDefault>Normal · no infusion</MilkCum.FluidAccessBladderDefault>
   <MilkCum.FluidAccessBladderFooterDefault>No catheter</MilkCum.FluidAccessBladderFooterDefault>
-  <MilkCum.FluidAccessBladderHealthDefault>Bladder idle</MilkCum.FluidAccessBladderHealthDefault>
+  <MilkCum.FluidAccessBladderHealthDefault>No bladder infusion</MilkCum.FluidAccessBladderHealthDefault>
   <MilkCum.FluidAccessBladderDeviceDefault>No catheter / sterile bag</MilkCum.FluidAccessBladderDeviceDefault>
   <MilkCum.FluidAccessBladderNoPerm>This part has no permission list: catheter valve, bag swap and hang position are controlled by locks and keyholders.</MilkCum.FluidAccessBladderNoPerm>
   <MilkCum.FluidAccessAnusNoPerm>This part has no permission list: controlled by anus locks and keyholders; fuck-machine cum injection reads donor-side Eat cum.</MilkCum.FluidAccessAnusNoPerm>
@@ -1196,7 +1196,7 @@
   <MilkCum.FluidAccessDetailTitle>{0} details</MilkCum.FluidAccessDetailTitle>
   <MilkCum.FluidAccessScopeBreasts>Breast permissions</MilkCum.FluidAccessScopeBreasts>
   <MilkCum.FluidAccessScopeGenitals>Genital permissions</MilkCum.FluidAccessScopeGenitals>
-  <MilkCum.FluidAccessScopeBladder>Bladder / urethra</MilkCum.FluidAccessScopeBladder>
+  <MilkCum.FluidAccessScopeBladder>Lower urinary tract access</MilkCum.FluidAccessScopeBladder>
   <MilkCum.FluidAccessScopeAnus>Anus permissions</MilkCum.FluidAccessScopeAnus>
   <MilkCum.FluidAccessScopeAll>All permissions</MilkCum.FluidAccessScopeAll>
   <MilkCum.FluidAccessScopeWear>Wear and assimilation</MilkCum.FluidAccessScopeWear>
@@ -1264,7 +1264,7 @@
   <MilkCum.FluidAccessWearStripFree>Removable</MilkCum.FluidAccessWearStripFree>
   <MilkCum.FluidAccessCtrlTitleBreasts>Breast Lock &amp; Device Controls</MilkCum.FluidAccessCtrlTitleBreasts>
   <MilkCum.FluidAccessCtrlTitleGenitals>Genital Lock &amp; Device Controls</MilkCum.FluidAccessCtrlTitleGenitals>
-  <MilkCum.FluidAccessCtrlTitleBladder>Bladder / Catheter Controls</MilkCum.FluidAccessCtrlTitleBladder>
+  <MilkCum.FluidAccessCtrlTitleBladder>Lower urinary tract / catheter controls</MilkCum.FluidAccessCtrlTitleBladder>
   <MilkCum.FluidAccessCtrlTitleAnus>Anus Lock &amp; Device Controls</MilkCum.FluidAccessCtrlTitleAnus>
   <MilkCum.FluidAccessCtrlTitleDefault>Part Lock &amp; Device Controls</MilkCum.FluidAccessCtrlTitleDefault>
   <MilkCum.FluidAccessLockNameBreast>Chest Lock</MilkCum.FluidAccessLockNameBreast>

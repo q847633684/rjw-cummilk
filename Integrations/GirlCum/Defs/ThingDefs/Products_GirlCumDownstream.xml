@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Defs>
-	<!-- 润滑凝胶：妹汁 + 草药；短时润滑，无成瘾 -->
+	<!-- 润滑凝胶：潮吹液 + 草药；短时润滑，无成瘾 -->
 	<ThingDef ParentName="MakeableDrugBase">
 		<defName>MilkCum_LubricantGel</defName>
 		<label>lubricant gel</label>
@@ -55,7 +55,7 @@
 		</comps>
 	</ThingDef>
 
-	<!-- 产主气味精油：多瓶妹汁提炼；盖章继承；恋人安心/陌生人尴尬 -->
+	<!-- 产主气味精油：多瓶潮吹液提炼；盖章继承；恋人安心/陌生人尴尬 -->
 	<ThingDef ParentName="MakeableDrugBase">
 		<defName>MilkCum_GirlCumScent</defName>
 		<label>intimate scent oil</label>

@@ -1,11 +1,11 @@
-using MilkCum.Core;
+﻿using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using RimWorld;
 using Verse;
 
 namespace MilkCum.Milk.Helpers;
 
-/// <summary>S16 爱心食品：有产主章时走妹汁香氛心情；轻量下游 hediff。</summary>
+/// <summary>S16 爱心食品：有产主章时走潮吹液香氛心情；轻量下游 hediff。</summary>
 public static class S16FoodIngestHelper
 {
     const string CookieDef = "S16LoveCookie";

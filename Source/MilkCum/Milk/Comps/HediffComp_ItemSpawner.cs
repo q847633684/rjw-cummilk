@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -15,7 +15,7 @@ public class HediffCompProperties_ItemSpawner : HediffCompProperties
     public HediffCompProperties_ItemSpawner() => compClass = typeof(HediffComp_ItemSpawner);
 }
 
-/// <summary>振动器高潮周期掉落妹汁等（自 S16 Extensions 收编；默认 <c>MilkCum_GirlCum</c>）。</summary>
+/// <summary>振动器高潮周期掉落潮吹液等（自 S16 Extensions 收编；默认 <c>MilkCum_GirlCum</c>）。</summary>
 public class HediffComp_ItemSpawner : HediffComp
 {
     int spawningTicker;

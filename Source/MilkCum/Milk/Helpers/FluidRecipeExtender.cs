@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Cumpilation;
@@ -20,7 +20,7 @@ public enum FluidMealKind : byte
     Mixed = 4
 }
 
-/// <summary>把含牛奶的料理配方原地扩成可用人乳、精液、妹汁，并按营养折算消耗。</summary>
+/// <summary>把含牛奶的料理配方原地扩成可用人乳、精液、潮吹液，并按营养折算消耗。</summary>
 public static class FluidRecipeExtender
 {
     static readonly HashSet<string> ExtendedRecipes = new();
@@ -459,7 +459,7 @@ public static class FluidRecipeExtender
             recipe.fixedIngredientFilter.SetAllow(fluid, true);
         }
         recipe.fixedIngredientFilter.ResolveReferences();
-        // FoodRaw 会在 ResolveReferences 里把精液、妹汁重新勾上，默认勾选必须放在这之后。
+        // FoodRaw 会在 ResolveReferences 里把精液、潮吹液重新勾上，默认勾选必须放在这之后。
         recipe.defaultIngredientFilter.ResolveReferences();
         foreach (ThingDef fluid in SpecialFluids())
         {

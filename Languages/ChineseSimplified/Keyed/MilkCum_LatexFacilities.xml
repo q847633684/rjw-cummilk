@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<MilkCum.LivingLatexTube.EjectedEarly>{0} 已提前离开 {1}（已完成进度与剩余液量均已保留）。</MilkCum.LivingLatexTube.EjectedEarly>
 	<MilkCum.LivingLatexTube.PowerLossEject>{1} 断电或故障，已安全弹出 {0}（剩余活性原液仍保留在舱内）。</MilkCum.LivingLatexTube.PowerLossEject>
@@ -32,7 +32,7 @@
 	<MilkCum.FluidFeedMachine.InspectFluid>当前流体：{0}</MilkCum.FluidFeedMachine.InspectFluid>
 	<MilkCum.FluidFeedMachine.InspectProducer>产主印记：{0}</MilkCum.FluidFeedMachine.InspectProducer>
 	<MilkCum.FluidFeedMachine.AutoRefuel>自动补充流体</MilkCum.FluidFeedMachine.AutoRefuel>
-	<MilkCum.FluidFeedMachine.AutoRefuelDesc>开启后搬运工会自动补充动物奶、人乳、精液或妹汁（不含活性乳胶）。</MilkCum.FluidFeedMachine.AutoRefuelDesc>
+	<MilkCum.FluidFeedMachine.AutoRefuelDesc>开启后搬运工会自动补充动物奶、人乳、精液或潮吹液（不含活性乳胶）。</MilkCum.FluidFeedMachine.AutoRefuelDesc>
 	<MilkCum.FluidFeedMachine.AllowVoluntary>允许自愿进食</MilkCum.FluidFeedMachine.AllowVoluntary>
 	<MilkCum.FluidFeedMachine.AllowVoluntaryDesc>允许殖民者通过软管口自愿进食（受产主食用名单约束）。佩戴上锁封口头套时可免解锁直接喂食。</MilkCum.FluidFeedMachine.AllowVoluntaryDesc>
 	<MilkCum.FluidFeedMachine.AllowPrisoner>允许囚犯/奴隶灌喂</MilkCum.FluidFeedMachine.AllowPrisoner>

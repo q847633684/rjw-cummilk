@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-	<MilkCum_NanoSuit.label>乳胶紧身衣</MilkCum_NanoSuit.label>
-	<MilkCum_NanoSuit.description>贴合身形的亮面全身乳胶紧身衣，可在造型台染色并加装全息锁。</MilkCum_NanoSuit.description>
+	<MilkCum_NanoSuit.label>乳胶紧身衣（T1）</MilkCum_NanoSuit.label>
+	<MilkCum_NanoSuit.description>贴合身形的亮面全身乳胶紧身衣，可在造型台染色并加装全息锁。升级：可升阶至活性乳胶紧身衣（T2，穿着原地手术）；可与束带/猫耳面罩等合成为活性纳米紧身衣（T4·终阶）。</MilkCum_NanoSuit.description>
 
 	<MilkCum_NanoRobe.label>乳胶长袍</MilkCum_NanoRobe.label>
 	<MilkCum_NanoRobe.description>兼顾活动与穿脱便利的光滑乳胶长袍，可在造型台染色并加装全息锁。</MilkCum_NanoRobe.description>
 
-	<MilkCum_NanoHarness.label>乳胶束带</MilkCum_NanoHarness.label>
-	<MilkCum_NanoHarness.description>穿戴于躯干与双肩的亮面乳胶束带，可在造型台染色并加装全息锁。</MilkCum_NanoHarness.description>
+	<MilkCum_NanoHarness.label>乳胶束带（T1）</MilkCum_NanoHarness.label>
+	<MilkCum_NanoHarness.description>穿戴于躯干与双肩的亮面乳胶束带，可在造型台染色并加装全息锁。升级：可升阶至活性乳胶束带（T2）；终阶与 T2/T3 衣身合成活性纳米紧身衣（T4）。</MilkCum_NanoHarness.description>
 
 	<MilkCum_NanoHood.label>乳胶头套</MilkCum_NanoHood.label>
 	<MilkCum_NanoHood.description>光滑全包裹的亮面乳胶头套，支持染色。加装全息锁并上锁后会封住口部，并提供自动体液喂食机软管接口。</MilkCum_NanoHood.description>
 
-	<MilkCum_NanoHoodCat.label>乳胶猫耳头套</MilkCum_NanoHoodCat.label>
-	<MilkCum_NanoHoodCat.description>带有尖猫耳造型的亮面乳胶头套，支持染色。加装全息锁并上锁后会封住口部，并提供自动体液喂食机软管接口。</MilkCum_NanoHoodCat.description>
+	<MilkCum_NanoHoodCat.label>乳胶猫耳头套（T1）</MilkCum_NanoHoodCat.label>
+	<MilkCum_NanoHoodCat.description>带有尖猫耳造型的亮面乳胶头套，支持染色。加装全息锁并上锁后会封住口部，并提供自动体液喂食机软管接口。升级：可升阶至活性乳胶猫耳面罩（T2）；终阶汇入活性纳米紧身衣（T4）头套形态。</MilkCum_NanoHoodCat.description>
 
 	<MilkCum_NanoGloryHoleHood.label>乳胶开口头套</MilkCum_NanoGloryHoleHood.label>
 	<MilkCum_NanoGloryHoleHood.description>留有口部开口的亮面乳胶头套，可在造型台染色并加装全息锁，同时保持口部畅通。</MilkCum_NanoGloryHoleHood.description>
 
-	<MilkCum_CyberBitchSuit.label>活性赛博重型外骨骼</MilkCum_CyberBitchSuit.label>
-	<MilkCum_CyberBitchSuit.description>由玻璃钢、铀与人工智能核心强化的太空科技活性乳胶重型战斗外骨骼。穿戴时活性乳胶会缓慢衰减、在紧急情况下自动止血，并可在活性乳胶浸泡舱中维护；可加装全息锁。</MilkCum_CyberBitchSuit.description>
+	<MilkCum_CyberBitchSuit.label>活性赛博重型外骨骼（T3）</MilkCum_CyberBitchSuit.label>
+	<MilkCum_CyberBitchSuit.description>由玻璃钢、铀与人工智能核心强化的太空科技活性乳胶重型战斗外骨骼。穿戴时活性乳胶会缓慢衰减、在紧急情况下自动止血，并可在活性乳胶浸泡舱中维护；可加装全息锁。升级路径：装甲乳胶真空服（T2）分支的强化外骨骼终型。</MilkCum_CyberBitchSuit.description>
 
 	<MilkCum_CyberBitchSuitHelmet.label>活性赛博外骨骼头盔</MilkCum_CyberBitchSuitHelmet.label>
 	<MilkCum_CyberBitchSuitHelmet.description>与活性赛博重型外骨骼配套的密封重型头盔，可在活性乳胶浸泡舱中维护。上锁后会封住口部，并提供自动体液喂食机软管接口。</MilkCum_CyberBitchSuitHelmet.description>

@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
@@ -86,7 +86,7 @@ public static class IdeoCompat
     public static float WetNurseSpeedMultiplier(Pawn feeder)
         => ModsConfig.IdeologyActive && HasIdeoRole(feeder, "MilkCum_IdeoRole_WetNurse") ? 1.25f : 1f;
 
-    /// <summary>饮用精液/妹汁的 Ideology 体液伦理反馈。</summary>
+    /// <summary>饮用精液/潮吹液的 Ideology 体液伦理反馈。</summary>
     public static void NotifyBodyFluidIngested(Pawn ingester, Pawn producer, bool isPartner)
     {
         if (!ModsConfig.IdeologyActive || ingester == null) return;

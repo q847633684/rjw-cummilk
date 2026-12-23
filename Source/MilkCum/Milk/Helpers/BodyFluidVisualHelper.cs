@@ -1,4 +1,4 @@
-using Cumpilation;
+﻿using Cumpilation;
 using Cumpilation.Bukkake;
 using Cumpilation.Cumflation;
 using MilkCum.Core;
@@ -10,7 +10,7 @@ using Verse;
 
 namespace MilkCum.Milk.Helpers;
 
-/// <summary>三液体表湿度的统一读数：奶、精液（胀/覆）、妹汁；驱动 Hediff 与地图微粒。</summary>
+/// <summary>三液体表湿度的统一读数：奶、精液（胀/覆）、潮吹液；驱动 Hediff 与地图微粒。</summary>
 public static class BodyFluidVisualHelper
 {
     public struct Levels
@@ -180,7 +180,7 @@ public static class BodyFluidVisualHelper
         MaybeSpawnFleck(pawn, Read(pawn));
     }
 
-    /// <summary>器械使用中：身上已有奶/精液/妹汁再闪一下（不增加挂液 Severity 来源）。</summary>
+    /// <summary>器械使用中：身上已有奶/精液/潮吹液再闪一下（不增加挂液 Severity 来源）。</summary>
     public static void PulseActivityRemindExisting(Pawn pawn)
     {
         if (pawn == null || !pawn.Spawned || !pawn.IsAdult()) return;
@@ -192,7 +192,7 @@ public static class BodyFluidVisualHelper
         PulseActivity(pawn, milk, cum, girl);
     }
 
-    /// <summary>身上已有奶/精液再闪一下（不含妹汁）。</summary>
+    /// <summary>身上已有奶/精液再闪一下（不含潮吹液）。</summary>
     public static void PulseActivityRemindExistingMilkCum(Pawn pawn)
     {
         if (pawn == null || !pawn.Spawned || !pawn.IsAdult()) return;

@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<MilkCum_LivingLatex.label>living latex essence</MilkCum_LivingLatex.label>
-	<MilkCum_LivingLatex.description>Concentrated bio-reactive liquid latex cultured from 1 raw latex and either 1 human milk vial or 5 cum/girl-cum units. Retains the donor's identity and fluid lineage stamp, and stacks only when both match. Used for crafting active latex garments, fueling immersion tubes, and emergency smear repairs (80 HP per vial).</MilkCum_LivingLatex.description>
-	<LL_LivingLatexCatsuit.label>active latex catsuit</LL_LivingLatexCatsuit.label>
-	<LL_LivingLatexCatsuit.description>A polished, active latex catsuit stabilized with neutroamine. Though worn as clothing, its adaptive structure protects like steel plate armor, can be fitted with a hololock, and performs emergency hemostasis at the cost of durability.</LL_LivingLatexCatsuit.description>
-	<LL_LivingLatexHarness.label>active latex harness</LL_LivingLatexHarness.label>
-	<LL_LivingLatexHarness.description>A highly polished active latex harness. It offers no armor, but completes the active latex doll set.</LL_LivingLatexHarness.description>
-	<LL_LivingLatexKittenMask.label>active latex kitten mask</LL_LivingLatexKittenMask.label>
-	<LL_LivingLatexKittenMask.description>An active latex kitten mask stabilized with neutroamine. Its adaptive material protects the head like a simple steel helmet. Locking it seals the mouth and provides a port for automatic fluid feeding machines.</LL_LivingLatexKittenMask.description>
-	<LL_TransparentLivingLatexCatsuit.label>transparent active latex catsuit</LL_TransparentLivingLatexCatsuit.label>
-	<LL_TransparentLivingLatexCatsuit.description>A clear, hyperweave-reinforced active latex catsuit upgraded from a standard active latex catsuit. Its protective structure surpasses the standard suit.</LL_TransparentLivingLatexCatsuit.description>
-	<LL_TransparentLivingLatexHarness.label>transparent active latex harness</LL_TransparentLivingLatexHarness.label>
-	<LL_TransparentLivingLatexHarness.description>A clear, hyperweave-reinforced active latex harness upgraded from a standard active latex harness. It offers no armor, but completes the transparent doll set.</LL_TransparentLivingLatexHarness.description>
-	<LL_TransparentLivingLatexKittenMask.label>transparent active latex kitten mask</LL_TransparentLivingLatexKittenMask.label>
-	<LL_TransparentLivingLatexKittenMask.description>A clear, hyperweave-reinforced active latex kitten mask upgraded from a standard active latex kitten mask. Its adaptive shell provides protection beyond a simple steel helmet. Locking it seals the mouth and provides a port for automatic fluid feeding machines.</LL_TransparentLivingLatexKittenMask.description>
+	<MilkCum_LivingLatex.description>Concentrated bio-reactive liquid latex cultured from 1 raw latex and either 1 human milk vial or 5 cum/squirt-fluid units. Retains the donor's identity and fluid lineage stamp, and stacks only when both match. Used for crafting active latex garments, fueling immersion tubes, and emergency smear repairs (80 HP per vial).</MilkCum_LivingLatex.description>
+	<LL_LivingLatexCatsuit.label>active latex catsuit (T2)</LL_LivingLatexCatsuit.label>
+	<LL_LivingLatexCatsuit.description>A polished, active latex catsuit stabilized with neutroamine. Protects like steel plate, hololock-ready, emergency hemostasis at durability cost. Upgrade: hyperweave to transparent catsuit (T3); branch pet exoframe; combine with harness/mask into nano bodysuit (T4).</LL_LivingLatexCatsuit.description>
+	<LL_LivingLatexHarness.label>active latex harness (T2)</LL_LivingLatexHarness.label>
+	<LL_LivingLatexHarness.description>A highly polished active latex harness—no armor, completes the active doll set. Upgrade: to transparent harness (T3); merges into nano bodysuit (T4).</LL_LivingLatexHarness.description>
+	<LL_LivingLatexKittenMask.label>active latex kitten mask (T2)</LL_LivingLatexKittenMask.label>
+	<LL_LivingLatexKittenMask.description>Neutroamine-stabilized active latex kitten mask; head protection like a simple steel helmet. Locking seals the mouth and adds a feeder port. Upgrade: transparent kitten mask (T3); feeds nano bodysuit (T4) hood forms.</LL_LivingLatexKittenMask.description>
+	<LL_TransparentLivingLatexCatsuit.label>transparent active latex catsuit (T3)</LL_TransparentLivingLatexCatsuit.label>
+	<LL_TransparentLivingLatexCatsuit.description>Hyperweave-reinforced clear active latex catsuit upgraded from T2. Stronger shell than the standard suit. Upgrade: synthesize nano bodysuit (T4); lacks T4 shape morphing and built-in pumps/seals.</LL_TransparentLivingLatexCatsuit.description>
+	<LL_TransparentLivingLatexHarness.label>transparent active latex harness (T3)</LL_TransparentLivingLatexHarness.label>
+	<LL_TransparentLivingLatexHarness.description>Clear hyperweave harness upgraded from T2—no armor, completes the transparent doll set. Upgrade: merges into nano bodysuit (T4).</LL_TransparentLivingLatexHarness.description>
+	<LL_TransparentLivingLatexKittenMask.label>transparent active latex kitten mask (T3)</LL_TransparentLivingLatexKittenMask.label>
+	<LL_TransparentLivingLatexKittenMask.description>Clear hyperweave kitten mask upgraded from T2. Upgrade: feeds nano bodysuit (T4) hood forms.</LL_TransparentLivingLatexKittenMask.description>
 </LanguageData>

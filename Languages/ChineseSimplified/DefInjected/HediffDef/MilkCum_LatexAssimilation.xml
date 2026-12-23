@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<MilkCum_LatexAssimilationController.label>活性乳胶同化</MilkCum_LatexAssimilationController.label>
 	<MilkCum_LatexAssimilationController.description>严格绑定单一产主，记录五层解剖递进活性乳胶同化进度（皮肤 → 肌群与体表器官/末端 → 胸腹内脏 → 深层骨骼与脊柱 → 大脑）。缺失部位不计入总百分比；更换仿生/远古/人工器官后将无缝覆膜补全而不覆盖原有属性。</MilkCum_LatexAssimilationController.description>
@@ -143,6 +143,6 @@
 	<MilkCum_LatexInfusion_Cum.label>精液活性原液浸润</MilkCum_LatexInfusion_Cum.label>
 	<MilkCum_LatexInfusion_Cum.description>浸泡精液基底活性原液后获得 2.5 天的皮下韧化防护（钝/利甲与痛觉休克阈值提升）。若改泡其他基底则会切换覆盖。</MilkCum_LatexInfusion_Cum.description>
 
-	<MilkCum_LatexInfusion_GirlCum.label>妹汁活性原液浸润</MilkCum_LatexInfusion_GirlCum.label>
-	<MilkCum_LatexInfusion_GirlCum.description>浸泡妹汁基底活性原液后获得 2.5 天的移动速度、近战闪避提升，以及浸泡柱活性原液吸收效率 1.15× 加成。若改泡其他基底则会切换覆盖。</MilkCum_LatexInfusion_GirlCum.description>
+	<MilkCum_LatexInfusion_GirlCum.label>潮吹液活性原液浸润</MilkCum_LatexInfusion_GirlCum.label>
+	<MilkCum_LatexInfusion_GirlCum.description>浸泡潮吹液基底活性原液后获得 2.5 天的移动速度、近战闪避提升，以及浸泡柱活性原液吸收效率 1.15× 加成。若改泡其他基底则会切换覆盖。</MilkCum_LatexInfusion_GirlCum.description>
 </LanguageData>
