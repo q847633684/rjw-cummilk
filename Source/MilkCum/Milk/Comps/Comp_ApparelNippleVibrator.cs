@@ -28,24 +28,9 @@ public class Comp_ApparelNippleVibrator : ThingComp
 
         MilkCumNippleJewelryHelper.DropS16Conflicts(pawn);
 
+        VibratorPhysiologyMaintainHelper.TickNippleMaintain(pawn);
         var lact = pawn.LactatingHediffComp();
         if (lact == null) return;
-
-        lact.NotifySuckStimulus(Props.suckStimulusPerRare);
-
-        if (MilkCumSettings.enableLetdownReflex)
-        {
-            var entries = pawn.GetBreastPoolEntries();
-            if (entries != null)
-            {
-                for (int i = 0; i < entries.Count; i++)
-                {
-                    string key = entries[i].Key;
-                    if (!string.IsNullOrEmpty(key))
-                        lact.AddLetdownReflexStimulus(key, Props.letdownStimulusMult);
-                }
-            }
-        }
 
         if (parent.IsHashIntervalTick(500) && lact.SuckStimulusLevel > 0.08f && pawn.Map != null && Rand.Chance(0.22f))
         {

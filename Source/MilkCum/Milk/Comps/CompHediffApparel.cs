@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
+using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
 
@@ -170,6 +171,7 @@ public class CompHediffApparel : ThingComp
 
         if (apparel.Wearer.DestroyedOrNull()) return;
         UpdateSeverity(apparel.Wearer, HediffApparelSeverityMode.Durability);
+        VibratorPhysiologyMaintainHelper.TickFromHediffApparel(apparel.Wearer, Props.hediffDef);
     }
 
     public override void PostExposeData()
