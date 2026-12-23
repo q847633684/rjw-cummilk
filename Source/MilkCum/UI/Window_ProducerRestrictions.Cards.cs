@@ -1420,7 +1420,7 @@ public partial class Window_ProducerRestrictions
     {
         // 独立上锁便携泵仅实体匹配 Holokey 可开关/切档，远程产主不可直接控制。
         Apparel pumpApp = part == AccessGatePart.Breasts ? StandaloneBreastPump(producer) : StandaloneGenitalPump(producer);
-        bool canOperate = !locked || (actor != null && AccessGate.HoldsLockedGearKey(actor, pumpApp));
+        bool canOperate = !locked || (actor != null && RjwBondageHelper.HasMatchingPhysicalHolokey(actor, pumpApp));
         string needKeyTip = "MilkCum.PortablePumpNeedKeyOperator".Translate();
 
         string pumpLab = pumpOn ? "MilkCum.FluidAccessBreastPumpToOff".Translate() : "MilkCum.FluidAccessBreastPumpToOn".Translate();

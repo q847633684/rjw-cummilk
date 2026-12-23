@@ -317,7 +317,7 @@ public static class GenitalStateSync
     {
         if (RjwBondageHelper.IsOtherGenitalChastityBlocking(pawn))
             return "MilkCum.GenitalDevice.Chastity".Translate();
-        Apparel pump = Comp_PortableGenitalPumpBase.GetWornGenitalPump(pawn);
+        Apparel pump = FindGenitalPumpForDisplay(pawn);
         Comp_PortableCumPump cum = pump?.TryGetComp<Comp_PortableCumPump>();
         if (cum != null)
         {
@@ -337,7 +337,7 @@ public static class GenitalStateSync
     {
         if (RjwBondageHelper.IsOtherGenitalChastityBlocking(pawn))
             return "MilkCum.GenitalDevice.Chastity".Translate();
-        Apparel pump = Comp_PortableGenitalPumpBase.GetWornGenitalPump(pawn);
+        Apparel pump = FindGenitalPumpForDisplay(pawn);
         Comp_PortableVaginaPump vag = pump?.TryGetComp<Comp_PortableVaginaPump>();
         if (vag != null)
         {
@@ -351,6 +351,14 @@ public static class GenitalStateSync
             return (builtIn ? "MilkCum.GenitalDevice.BuiltinPumpOff" : "MilkCum.GenitalDevice.PumpOff").Translate();
         }
         return "MilkCum.GenitalDevice.Free".Translate();
+    }
+
+    static Apparel FindGenitalPumpForDisplay(Pawn pawn)
+    {
+        Apparel pump = Comp_PortableGenitalPumpBase.GetWornGenitalPump(pawn);
+        if (pump != null) return pump;
+        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(pawn);
+        return nano?.Suit;
     }
 
     static void CountGenitals(Pawn pawn, BodyPartRecord genitalBpr, out int penisCount, out int vaginaCount)
