@@ -4,6 +4,17 @@
 
 当前仓库状态（HEAD、已落地、待办、明确不做）请以 **`STATUS.md`** 与 **`待办-代码重构与接入原版清单.md`** 为准，已完成的 12 份历史设计提案与旧待办已归档清理。
 
+## 本轮同步（2026-12-23 23:30 北京时间）
+
+- **#4 启动性能**：新增 `StartupProfiler`（DevMode 汇总 ms）；`Lang.LoadDefTranslations` 改到 `PostLoadLong.Init`；`CompMilkCumMilkableInjector` 去掉重复 `[StaticConstructorOnStartup]`，订阅并入 `StartupThingDefScan`。未做贴图/其它 SCOS 惰性化（需实机打点确认大头后再动）。
+- **#6 肛塞无菌袋**：`GameComponent_AnalSterileBag` + `AnalSterileBagFlowUtility`；`TryAttachBag`/高低挂/后庭 foot 去向；仅肛塞时可挂袋。
+- **#8 分类**：`ThingCategories.xml` 增 `MilkCum_ActiveLatex` / `LatexWear` / `S16Wear`；补丁迁 T4 与活性紧身衣等；**未**批量迁完全部 RDF→`LatexWear`（避免误 xpath）。
+- **#11 文胸内裤活性**：新增 T2/T3 共 4 Def（`Apparel_LivingLatex_BraUnderwear.xml`）+ `GetWornCompForPart` / 分件 `ApplyPieceScopeDefaults`。**未**补配方/在身手术升级。
+- **#12 RJW 层**：`Patches/MilkCum_RjwApparelLayers.xml` 为全身活性衣补 BPG 三部位组与互斥层；删除 `Patch_NanoSuitExclusiveGear_CanWearTogether`，穿衣冲突改 `ApparelUtility.CanWearTogether`；`EcoSocialHelper`/`ThoughtWorker_LatexAssimilation` 认 `ChestBPG` 等。**未**做完 Gemini 全表（16 件胸饰、贞操、S16 层退役、图标重导等）。
+- **#14 卡面**：乳房卡改泌乳状态标签；详情去掉重复 `CompTipStringExtra`。**未**生殖器拆双卡、未完整 8 行泌乳详情梯队。
+- **#17 穿戴条**：无活性衣/袋/同化残留时隐藏顶排；活性衣紫色可点；肛塞可挂时显示 `+挂袋`。**未**只读灰标列出全部装备、未多件活性衣 focus 按 `thingIDNumber`。
+- **编译**：`dotnet build -c 1.7 -m:1` 通过。分支 `temp/local-20261221`，未开 PR。
+
 ## 本轮同步（2026-12-23 23:19 北京时间）
 
 - **Gemini 增量 P0/P1（相对 HEAD `cb96e23c`）**：`About.xml` 将 `Vegapnk.rjw.genes` 迁入 `<loadBefore>`，打断 cumpilation 循环依赖。`FindWornNippleVibrator` 识别 `S16_WiredNippleVibrators`。下泌尿道卡恢复底部分隔线与锁态 foot；无导管分支 foot 补锁前缀。穿戴三栏同化/远程文案对齐部位控制栏（仅全息锁+非本人+非远程才写「需走近 1.5s」）。`MilkCum_CyberBitchSuit`、`RDF_PetSuit` 补齐 `NanoBodysuit` 与三泵。删除详情区冗余「当前展开…/再次点击收起」折叠条。

@@ -8,7 +8,7 @@ namespace MilkCum.Milk.Helpers;
 [StaticConstructorOnStartup]
 public static class Lang
 {
-    static Lang() { LoadDefTranslations(); }
+    static Lang() { }
     public static void LoadDefTranslations()
     {
         try

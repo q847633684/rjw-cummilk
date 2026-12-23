@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- 全身活性紧身衣 / 终阶：显式挂 RJW 三部位组 + 占用泵具/插入层，交给 CanWearTogether 互斥（#12） -->
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationAdd">
+				<xpath>Defs/ThingDef[defName="LL_LivingLatexCatsuit" or defName="LL_TransparentLivingLatexCatsuit" or defName="MilkCum_NanoBodysuit" or defName="MilkCum_NanoSuit" or defName="MilkCum_NanoRobe" or defName="RDF_Dollsuit" or defName="MilkCum_CyberBitchSuit" or defName="RDF_PetSuit"]/apparel/bodyPartGroups</xpath>
+				<value>
+					<li>ChestBPG</li>
+					<li>GenitalsBPG</li>
+					<li>AnusBPG</li>
+				</value>
+			</li>
+			<li Class="PatchOperationAdd">
+				<xpath>Defs/ThingDef[defName="LL_LivingLatexCatsuit" or defName="LL_TransparentLivingLatexCatsuit" or defName="MilkCum_NanoBodysuit" or defName="MilkCum_NanoSuit" or defName="MilkCum_NanoRobe" or defName="RDF_Dollsuit" or defName="MilkCum_CyberBitchSuit" or defName="RDF_PetSuit"]/apparel/layers</xpath>
+				<value>
+					<li>BeltsOnSkinBondage</li>
+					<li>AnalInsertableBondage</li>
+					<li>VaginalInsertableBondage</li>
+				</value>
+			</li>
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/ThingDef[defName="MilkCum_NanoBodysuit"]/thingCategories/li[text()="MilkCum_FluidCare"]</xpath>
+				<value>
+					<li>MilkCum_ActiveLatex</li>
+				</value>
+			</li>
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/ThingDef[defName="LL_LivingLatexCatsuit" or defName="LL_TransparentLivingLatexCatsuit" or defName="LL_LivingLatexHarness" or defName="LL_TransparentLivingLatexHarness" or defName="MilkCum_CyberBitchSuit" or defName="MilkCum_CyberBitchSuitHelmet" or defName="RDF_PetSuit"]/thingCategories/li[text()="Apparel"]</xpath>
+				<value>
+					<li>MilkCum_ActiveLatex</li>
+				</value>
+			</li>
+		</operations>
+	</Operation>
+</Patch>

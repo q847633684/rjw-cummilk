@@ -19,6 +19,7 @@ public static class StartupThingDefScan
 
     static StartupThingDefScan()
     {
+        EventHelper.OnPostLoadLong += CompMilkCumMilkableInjector.Apply;
         EnsureScanned();
     }
 
@@ -27,6 +28,7 @@ public static class StartupThingDefScan
         if (_scanned) return;
         _scanned = true;
 
+        using var _ = StartupProfiler.Scope(nameof(StartupThingDefScan));
         ThingDef defaultMilkDef = DefDatabase<ThingDef>.GetNamedSilentFail("Milk") ?? ThingDefOf.MealSimple;
         foreach (ThingDef def in DefDatabase<ThingDef>.AllDefs)
         {

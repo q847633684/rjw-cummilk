@@ -40,6 +40,15 @@ public enum NanoPumpMode : byte
     Forced = 2
 }
 
+public enum NanoBodysuitQueryPart : byte
+{
+    Default = 0,
+    Breasts = 1,
+    Genitals = 2,
+    Bladder = 3,
+    Anus = 4,
+}
+
 /// <summary>纳米衣形态、包裹和开口回退。见协同目录设计书。</summary>
 public static class NanoBodysuitUtility
 {
@@ -80,12 +89,73 @@ public static class NanoBodysuitUtility
     {
         var worn = pawn?.apparel?.WornApparel;
         if (worn == null) return null;
+        Comp_NanoBodysuit full = null;
+        Comp_NanoBodysuit any = null;
         for (int i = 0; i < worn.Count; i++)
         {
-            Comp_NanoBodysuit comp = worn[i]?.TryGetComp<Comp_NanoBodysuit>();
-            if (comp != null) return comp;
+            Apparel a = worn[i];
+            Comp_NanoBodysuit comp = a?.TryGetComp<Comp_NanoBodysuit>();
+            if (comp == null) continue;
+            any ??= comp;
+            if (IsFullBodyNanoApparel(a.def)) full = comp;
         }
-        return null;
+        return full ?? any;
+    }
+
+    public static Comp_NanoBodysuit GetWornCompForPart(Pawn pawn, NanoBodysuitQueryPart part)
+    {
+        if (part == NanoBodysuitQueryPart.Default) return GetWornComp(pawn);
+        var worn = pawn?.apparel?.WornApparel;
+        if (worn == null) return null;
+
+        Comp_NanoBodysuit full = null;
+        Comp_NanoBodysuit upper = null;
+        Comp_NanoBodysuit lower = null;
+        for (int i = 0; i < worn.Count; i++)
+        {
+            Apparel a = worn[i];
+            Comp_NanoBodysuit comp = a?.TryGetComp<Comp_NanoBodysuit>();
+            if (comp == null) continue;
+            if (IsFullBodyNanoApparel(a.def))
+                full = comp;
+            else if (IsUpperPieceNano(a.def))
+                upper = comp;
+            else if (IsLowerPieceNano(a.def))
+                lower = comp;
+        }
+
+        if (full != null) return full;
+        return part switch
+        {
+            NanoBodysuitQueryPart.Breasts => upper,
+            NanoBodysuitQueryPart.Genitals or NanoBodysuitQueryPart.Bladder or NanoBodysuitQueryPart.Anus => lower,
+            _ => GetWornComp(pawn),
+        };
+    }
+
+    internal static bool IsFullBodyNanoApparel(ThingDef def)
+    {
+        if (def == null) return false;
+        string n = def.defName;
+        if (n == "MilkCum_NanoBodysuit" || n == "MilkCum_CyberBitchSuit" || n == "RDF_PetSuit") return true;
+        if (n.StartsWith("LL_LivingLatex") && n.Contains("Catsuit")) return true;
+        if (n.StartsWith("LL_TransparentLivingLatex") && n.Contains("Catsuit")) return true;
+        if (n == "MilkCum_NanoSuit" || n == "MilkCum_NanoRobe" || n == "RDF_Dollsuit") return true;
+        return false;
+    }
+
+    internal static bool IsUpperPieceNano(ThingDef def)
+    {
+        if (def == null) return false;
+        string n = def.defName;
+        return n.Contains("LivingLatexBra") || n == "RDF_LatexBra";
+    }
+
+    internal static bool IsLowerPieceNano(ThingDef def)
+    {
+        if (def == null) return false;
+        string n = def.defName;
+        return n.Contains("LivingLatexUnderwear") || n == "RDF_Underwear";
     }
 
     public static bool IsWrapped(Pawn pawn)

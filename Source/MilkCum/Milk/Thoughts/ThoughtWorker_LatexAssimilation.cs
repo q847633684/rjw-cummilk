@@ -120,6 +120,13 @@ public class ThoughtWorker_LatexSkinApparelPreference : ThoughtWorker
     {
         List<BodyPartGroupDef> groups = props.bodyPartGroups;
         if (groups == null) return false;
-        return groups.Contains(BodyPartGroupDefOf.Torso) || groups.Contains(BodyPartGroupDefOf.Legs);
+        if (groups.Contains(BodyPartGroupDefOf.Torso) || groups.Contains(BodyPartGroupDefOf.Legs))
+            return true;
+        BodyPartGroupDef chest = DefDatabase<BodyPartGroupDef>.GetNamedSilentFail("ChestBPG");
+        BodyPartGroupDef gen = DefDatabase<BodyPartGroupDef>.GetNamedSilentFail("GenitalsBPG");
+        BodyPartGroupDef anus = DefDatabase<BodyPartGroupDef>.GetNamedSilentFail("AnusBPG");
+        return (chest != null && groups.Contains(chest))
+            || (gen != null && groups.Contains(gen))
+            || (anus != null && groups.Contains(anus));
     }
 }

@@ -29,4 +29,22 @@
         <label>vibrators</label>
         <parent>MilkCum_Lewd</parent>
     </ThingCategoryDef>
+
+    <ThingCategoryDef>
+        <defName>MilkCum_ActiveLatex</defName>
+        <label>active latex and nano gear</label>
+        <parent>MilkCum_Lewd</parent>
+    </ThingCategoryDef>
+
+    <ThingCategoryDef>
+        <defName>MilkCum_LatexWear</defName>
+        <label>latex wear</label>
+        <parent>MilkCum_Lewd</parent>
+    </ThingCategoryDef>
+
+    <ThingCategoryDef>
+        <defName>MilkCum_S16Wear</defName>
+        <label>S16 lewd apparel</label>
+        <parent>MilkCum_Lewd</parent>
+    </ThingCategoryDef>
 </Defs>

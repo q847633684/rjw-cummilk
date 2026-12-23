@@ -288,8 +288,29 @@ public sealed class FluidAccessSnapshot
         return "MilkCum.FluidAccessAssimNone".Translate();
     }
 
+    static string BuildBreastStatusLabel(Pawn pawn, CompMilkCumMilkable comp)
+    {
+        float maxF = Mathf.Max(0.01f, comp?.maxFullness ?? 1f);
+        float totalMilk = comp != null ? comp.Fullness : 0f;
+        bool atComfortFull = totalMilk >= maxF;
+        bool flowStopped = comp?.IsPoolFullForNutrition() ?? atComfortFull;
+        float reabsorbed = comp?.GetReabsorbedNutritionPerDay() ?? 0f;
+        bool isShrinking = reabsorbed > 0f;
+        float growthSpeed = PawnUtility.BodyResourceGrowthSpeed(pawn);
+        if (growthSpeed == 0f)
+            return "LactatingStoppedBecauseHungry".Translate();
+        if (flowStopped)
+            return isShrinking
+                ? "MilkCum.LactatingStateFullShrinking".Translate()
+                : "MilkCum.LactatingStateFull".Translate();
+        if (atComfortFull)
+            return "MilkCum.LactatingStateStretching".Translate();
+        return "MilkCum.LactatingStateProducing".Translate();
+    }
+
     static void FillBreasts(Pawn pawn, CompMilkCumMilkable comp, Comp_NanoBodysuit nano, bool showMilk, FluidAccessSnapshot s)
     {
+        nano = NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Breasts) ?? nano;
         bool lactating = pawn != null && pawn.IsLactating();
         if (!lactating)
         {
@@ -299,13 +320,7 @@ public sealed class FluidAccessSnapshot
         }
         else
         {
-            s.BreastBody = string.Join(" · ", new[]
-            {
-                MilkTableCellFormat.FullnessText(pawn),
-                MilkTableCellFormat.ProductLabel(pawn),
-                MilkTableCellFormat.RemainingDaysText(pawn),
-                MilkTableCellFormat.EquivalentDoseText(pawn),
-            });
+            s.BreastBody = BuildBreastStatusLabel(pawn, comp);
             var bPerm = new List<string>(4);
             if (comp != null)
             {
@@ -343,12 +358,6 @@ public sealed class FluidAccessSnapshot
                     AddFac("MilkCum.TipModLetdown", fb.Letdown);
                     if (facParts.Count > 0)
                         bPerm.Add("MilkCum.FluidAccessMilkFlowFactors".Translate(string.Join(" · ", facParts)));
-                }
-                catch { }
-                try
-                {
-                    string extra = lact.CompTipStringExtra;
-                    if (!extra.NullOrEmpty()) bPerm.Add(extra);
                 }
                 catch { }
             }
@@ -420,6 +429,7 @@ public sealed class FluidAccessSnapshot
 
     static void FillGenitals(Pawn pawn, Comp_NanoBodysuit nano, bool hasVagina, bool hasPenis, bool hasCum, FluidAccessSnapshot s)
     {
+        nano = NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Genitals) ?? nano;
         var bodyParts = new List<string>(4);
         string perm = null;
         string temp = null;
@@ -535,6 +545,7 @@ public sealed class FluidAccessSnapshot
 
     static void FillBladder(Pawn pawn, Comp_NanoBodysuit nano, FluidAccessSnapshot s)
     {
+        nano = NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Bladder) ?? nano;
         bool valveOpen = false, cathLocked = false;
         Thing bag = null;
         MilkCum.Milk.Fluids.BagHangPosition hang = MilkCum.Milk.Fluids.BagHangPosition.None;
@@ -617,6 +628,7 @@ public sealed class FluidAccessSnapshot
 
     static void FillAnus(Pawn pawn, Comp_NanoBodysuit nano, bool hasAnus, FluidAccessSnapshot s)
     {
+        nano = NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Anus) ?? nano;
         bool blocked = false;
         try { blocked = Genital_Helper.anus_blocked(pawn); } catch { }
 
@@ -641,6 +653,12 @@ public sealed class FluidAccessSnapshot
         if (locked) foot.Add("🔒 " + "MilkCum.FluidAccessLockedShort".Translate());
         else foot.Add("MilkCum.FluidAccessUnlockedShort".Translate());
         foot.Add(state);
+        if (GameComponent_AnalSterileBag.TryGetPort(pawn, out Thing abag, out var ahang) && abag != null)
+        {
+            foot.Add(ahang == BagHangPosition.HighInfuse
+                ? "MilkCum.FluidAccessDestHighInfuse".Translate()
+                : "MilkCum.FluidAccessDestBag".Translate());
+        }
         s.AnusFooter = string.Join(" · ", foot);
 
         s.AnusHealthPermanent = "MilkCum.FluidAccessHealthAnusState".Translate(state);

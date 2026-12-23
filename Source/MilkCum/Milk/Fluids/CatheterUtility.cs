@@ -31,7 +31,7 @@ public static class CatheterUtility
             return true;
         }
 
-        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(pawn);
+        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Bladder);
         if (nano != null && nano.HasBuiltInCatheter)
         {
             valveOpen = nano.CatheterValveOpen;
@@ -60,7 +60,7 @@ public static class CatheterUtility
     public static bool IsBuiltInHiddenByOpenUrethra(Pawn pawn)
     {
         if (pawn == null || GetWornCatheterComp(pawn) != null) return false;
-        var nano = NanoBodysuitUtility.GetWornComp(pawn);
+        var nano = NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Bladder);
         return nano != null && nano.OpenUrethra;
     }
 
@@ -113,7 +113,7 @@ public static class CatheterUtility
             worn.SetValveOpen(open);
             return true;
         }
-        var nano = NanoBodysuitUtility.GetWornComp(pawn);
+        var nano = NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Bladder);
         if (nano != null && nano.HasBuiltInCatheter)
         {
             nano.SetCatheterValveOpen(open, byKeyholder);
@@ -131,12 +131,14 @@ public static class CatheterUtility
             worn.SetHangPos(hang);
             return true;
         }
-        var nano = NanoBodysuitUtility.GetWornComp(pawn);
+        var nano = NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Bladder);
         if (nano != null && nano.HasBuiltInCatheter)
         {
             nano.SetCatheterHangPos(hang, byKeyholder);
             return true;
         }
+        if (GameComponent_AnalSterileBag.HasInterface(pawn))
+            return GameComponent_AnalSterileBag.SetHang(pawn, hang);
         return false;
     }
 
@@ -150,22 +152,26 @@ public static class CatheterUtility
             return false;
         }
 
-        bool hasCath = TryGetActiveCatheter(pawn, out _, out bool locked, out Thing existing, out _);
+        bool hasUrinary = GetWornCatheterComp(pawn) != null
+            || NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Bladder)?.HasBuiltInCatheter == true;
+        TryGetActiveCatheter(pawn, out _, out bool locked, out Thing existing, out _);
         var nano = NanoBodysuitUtility.GetWornComp(pawn);
         bool hasPump = Comp_PortableBreastPump.GetWornBreastPump(pawn) != null
             || Comp_PortableGenitalPumpBase.GetWornGenitalPump(pawn, lockedOnly: false) != null
             || (nano != null && nano.BodyForm != NanoBodyForm.None);
-        if (!hasCath && !hasPump)
+        bool hasAnalPort = GameComponent_AnalSterileBag.HasInterface(pawn);
+        if (!hasUrinary && !hasPump && !hasAnalPort)
         {
             failReason = "MilkCum.SterileBagNeedCatheter".Translate();
             return false;
         }
-        if (hasCath && !byKeyholder && locked)
+        if (hasUrinary && !byKeyholder && locked)
         {
             failReason = "MilkCum.SterileBagLocked".Translate();
             return false;
         }
-        if (existing != null || (nano != null && nano.AttachedSterileBag != null))
+        if (existing != null || (nano != null && nano.AttachedSterileBag != null)
+            || (hasAnalPort && GameComponent_AnalSterileBag.TryGetPort(pawn, out Thing ab, out _) && ab != null))
         {
             failReason = "MilkCum.SterileBagAlreadyAttached".Translate();
             return false;
@@ -175,8 +181,10 @@ public static class CatheterUtility
         var worn = GetWornCatheterComp(pawn);
         if (worn != null)
             attached = worn.AttachBag(bag);
-        else if (nano != null)
+        else if (nano != null && nano.HasBuiltInCatheter)
             attached = nano.AttachSterileBag(bag);
+        else if (hasAnalPort && !hasUrinary && !hasPump)
+            attached = GameComponent_AnalSterileBag.Attach(pawn, bag);
         else
         {
             // 仅便携泵：挂到身上 = 移入穿戴者背包并由 PumpExternalConnection 识别为挂袋
@@ -199,8 +207,9 @@ public static class CatheterUtility
         if (!byKeyholder && locked) return null;
         var worn = GetWornCatheterComp(pawn);
         if (worn != null) return worn.DetachBag();
-        var nano = NanoBodysuitUtility.GetWornComp(pawn);
+        var nano = NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Bladder);
         if (nano != null && nano.HasBuiltInCatheter) return nano.DetachSterileBag();
+        if (GameComponent_AnalSterileBag.HasInterface(pawn)) return GameComponent_AnalSterileBag.Detach(pawn);
         return null;
     }
 }

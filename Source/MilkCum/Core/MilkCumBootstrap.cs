@@ -24,12 +24,16 @@ public static class MilkCumBootstrap
         EventHelper.OnSettingsChanged += FluidRecipeExtender.ApplyDefaultFilters;
         EventHelper.OnPostLoadLong += Init;
 
-        PatchBootstrap.ApplyAll(MilkCumMod.Harmony);
+        using (StartupProfiler.Scope(nameof(PatchBootstrap)))
+            PatchBootstrap.ApplyAll(MilkCumMod.Harmony);
         PackageIdAliasPatch.WarnIfRealCumpilationPresent();
     }
 
     public static void Init()
     {
+        using (StartupProfiler.Scope(nameof(Lang.LoadDefTranslations)))
+            Lang.LoadDefTranslations();
+        StartupProfiler.LogSummaryOnce();
         WarnIfMilkingDefsAlreadyOverridden();
         JobDefOf.Milk.driverClass = typeof(JobDriver_MilkCumMilk);
         DefDatabase<WorkGiverDef>.GetNamed("Milk").giverClass = typeof(WorkGiver_MilkCumMilk);

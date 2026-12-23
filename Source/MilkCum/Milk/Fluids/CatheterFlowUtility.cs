@@ -22,6 +22,15 @@ public static class CatheterFlowUtility
         int now = Find.TickManager?.TicksGame ?? 0;
         if (LastFlowTick.TryGetValue(pawn.thingIDNumber, out int last) && last == now) return;
         LastFlowTick[pawn.thingIDNumber] = now;
+        GameComponent_AnalSterileBag.ClearIfInvalid(pawn);
+        if (GameComponent_AnalSterileBag.IsFlowActive(pawn, out _)
+            && CatheterUtility.GetWornCatheterComp(pawn) == null
+            && !(NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Bladder)?.HasBuiltInCatheter == true))
+        {
+            AnalSterileBagFlowUtility.Tick(pawn, rareTicks);
+            return;
+        }
+
         if (!CatheterUtility.IsFlowPathActive(pawn, out var hang)) return;
         if (!CatheterUtility.TryGetActiveCatheter(pawn, out _, out _, out Thing bagThing, out _)) return;
 

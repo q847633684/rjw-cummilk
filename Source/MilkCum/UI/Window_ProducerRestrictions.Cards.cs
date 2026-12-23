@@ -189,8 +189,12 @@ public partial class Window_ProducerRestrictions
     float DrawWearStrip(Rect inRect, float y, FluidAccessSnapshot s)
     {
         bool hung = HasSterileBagHung(out _);
-        bool emptyMerged = !hung && s.Nano == null && !s.ShowWearStrip;
-        float h = hung ? 70f : WearStripH;
+        bool hasNano = s.Nano != null;
+        bool assimRem = !hasNano && (s.FullyAssimilated || s.AssimProgress > 0.001f);
+        if (!hung && !hasNano && !assimRem)
+            return y;
+
+        float h = hung ? 70f : 32f;
         Rect row = new(inRect.x, y, inRect.width, h);
         bool active = focus == FluidAccessPartFocus.Wear && detailExpanded;
         bool hi = (Find.TickManager?.TicksGame ?? 0) < bagCardHighlightUntilTick;
@@ -205,34 +209,35 @@ public partial class Window_ProducerRestrictions
 
         GameFont old = Text.Font;
         Text.Font = GameFont.Tiny;
-        float bagW = hung ? 176f : 168f;
-        string wearTxt = emptyMerged
-            ? "MilkCum.FluidAccessWearAndBagNone".Translate()
-            : (s.Nano == null && !s.ShowWearStrip)
-                ? "MilkCum.FluidAccessWearCollapsed".Translate()
-                : (s.WearLeft ?? "");
-        Text.Anchor = TextAnchor.MiddleLeft;
-        Widgets.Label(new Rect(row.x + 8f, row.y + 2f, row.width - bagW - 16f, hung ? 20f : row.height - 4f), wearTxt);
+        float x = row.x + 6f;
+        float pillH = row.height - 8f;
+        float py = row.y + 4f;
 
-        if (!hung && (s.FullyAssimilated || s.AssimProgress > 0.001f))
+        if (hasNano)
         {
-            Rect assim = new(row.xMax - bagW - 88f, row.y + 5f, 80f, row.height - 10f);
-            if (s.FullyAssimilated)
-                DrawTinyPill(assim, "MilkCum.FluidAccessFullyLatexBadge".Translate(), DetailPurple);
-            else
-            {
-                Widgets.DrawBoxSolid(assim, new Color(0.071f, 0.082f, 0.094f, 1f));
-                Rect fill = new(assim.x + 1f, assim.y + 1f, (assim.width - 2f) * Mathf.Clamp01(s.AssimProgress), assim.height - 2f);
-                Widgets.DrawBoxSolid(fill, new Color(0.58f, 0.42f, 0.78f, 0.9f));
-            }
+            string lab = s.Nano.Suit?.LabelCap ?? "MilkCum.FluidAccessWearColForm".Translate();
+            float pw = Mathf.Min(row.width * 0.45f, Text.CalcSize(lab).x + 14f);
+            Rect pr = new(x, py, pw, pillH);
+            DrawTinyPill(pr, lab, DetailPurple);
+            if (Widgets.ButtonInvisible(pr))
+                ToggleFocus(FluidAccessPartFocus.Wear);
+            x += pw + 6f;
+        }
+        else if (assimRem)
+        {
+            string lab = s.FullyAssimilated
+                ? "MilkCum.FluidAccessFullyLatexBadge".Translate()
+                : "MilkCum.FluidAccessAssimDoing".Translate() + " " + s.AssimProgress.ToStringPercent();
+            float pw = Mathf.Min(row.width * 0.38f, Text.CalcSize(lab).x + 14f);
+            DrawTinyPill(new Rect(x, py, pw, pillH), lab, DetailPurple);
+            x += pw + 6f;
         }
 
         bool bagClicked = DrawSterileBagOnWearStrip(row, s);
         Text.Anchor = TextAnchor.UpperLeft;
         Text.Font = old;
 
-        TooltipHandler.TipRegion(row, "MilkCum.FluidAccessWearStripTip".Translate());
-        if (!bagClicked && Widgets.ButtonInvisible(row))
+        if (!bagClicked && hasNano && Widgets.ButtonInvisible(new Rect(row.x, row.y, x - row.x, row.height)))
             ToggleFocus(FluidAccessPartFocus.Wear);
         return y + h + 6f;
     }
@@ -1124,14 +1129,14 @@ public partial class Window_ProducerRestrictions
         Text.Font = GameFont.Tiny;
         if (!hung)
         {
-            bool merged = s.Nano == null && !s.ShowWearStrip;
-            if (!merged)
-            {
-                Text.Anchor = TextAnchor.MiddleLeft;
-                Widgets.Label(new Rect(card.xMax - 168f, card.y, 88f, card.height), "MilkCum.FluidAccessBagNone".Translate());
-                Text.Anchor = TextAnchor.UpperLeft;
-            }
-            Rect hangBtn = new(Mathf.Min(card.xMax - 74f, card.xMax - 70f), card.y + 3f, 70f, card.height - 6f);
+            bool allowBagAttach = GameComponent_AnalSterileBag.HasInterface(producer)
+                || CatheterUtility.TryGetActiveCatheter(producer, out _, out _, out _, out _)
+                || Comp_PortableBreastPump.GetWornBreastPump(producer) != null
+                || Comp_PortableGenitalPumpBase.GetWornGenitalPump(producer, lockedOnly: false) != null
+                || (s.Nano != null && s.Nano.BodyForm != NanoBodyForm.None);
+            if (!allowBagAttach)
+                return false;
+            Rect hangBtn = new(card.xMax - 76f, card.y + 3f, 70f, card.height - 6f);
             if (DrawStyledButton(hangBtn, "MilkCum.FluidAccessBagHangShort".Translate(), BtnBaseBg, BtnBaseBorder, BtnBaseText))
             {
                 CatheterControlDispatch.TryApplyPartControl(actor, producer, locked, () =>

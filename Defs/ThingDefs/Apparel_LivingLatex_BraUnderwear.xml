@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ThingDef ParentName="ApparelMakeableBase">
+		<defName>LL_LivingLatexBra</defName>
+		<smeltable>false</smeltable>
+		<recipeMaker IsNull="True" />
+		<label>active latex bra</label>
+		<description>Active latex bra with a built-in breast pump and chest locks. No genital catheter, anal plug, or lower-body pumps.</description>
+		<tickerType>Rare</tickerType>
+		<techLevel>Industrial</techLevel>
+		<graphicData>
+			<texPath>Things/Pawn/Humanlike/Apparel/RDFLatexBra/RDFLatexBra_south</texPath>
+			<graphicClass>MilkCum.Milk.Helpers.Graphic_ActiveLatexSingle</graphicClass>
+		</graphicData>
+		<thingCategories>
+			<li>MilkCum_ActiveLatex</li>
+		</thingCategories>
+		<statBases>
+			<MarketValue>650</MarketValue>
+			<MaxHitPoints>160</MaxHitPoints>
+			<WorkToMake>3200</WorkToMake>
+			<Mass>0.35</Mass>
+			<EquipDelay>1.2</EquipDelay>
+		</statBases>
+		<apparel>
+			<bodyPartGroups>
+				<li>ChestBPG</li>
+			</bodyPartGroups>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/RDFLatexBra/RDFLatexBra</wornGraphicPath>
+			<layers>
+				<li>BeltsOnSkinBondage</li>
+			</layers>
+			<tags>
+				<li>MilkCum_LatexApparel</li>
+				<li>LL_LivingLatex</li>
+			</tags>
+			<developmentalStageFilter>Adult</developmentalStageFilter>
+		</apparel>
+		<comps>
+			<li Class="CompColorable" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit">
+				<visualMode>ActiveOpaque</visualMode>
+			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_PortableBreastPump">
+				<unitsPerHour>0.35</unitsPerHour>
+				<minFullness>0.05</minFullness>
+				<letdownMult>1.1</letdownMult>
+				<inflammationPulse>-0.004</inflammationPulse>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<ThingDef ParentName="ApparelMakeableBase">
+		<defName>LL_TransparentLivingLatexBra</defName>
+		<smeltable>false</smeltable>
+		<recipeMaker IsNull="True" />
+		<label>transparent active latex bra</label>
+		<description>Clear active latex bra upgraded from a standard active latex bra.</description>
+		<tickerType>Rare</tickerType>
+		<graphicData>
+			<texPath>Things/Pawn/Humanlike/Apparel/RDFLatexBra/RDFLatexBra_south</texPath>
+			<graphicClass>MilkCum.Milk.Helpers.Graphic_TransparentLatexSingle</graphicClass>
+			<shaderType>Transparent</shaderType>
+		</graphicData>
+		<thingCategories>
+			<li>MilkCum_ActiveLatex</li>
+		</thingCategories>
+		<statBases>
+			<MarketValue>900</MarketValue>
+			<MaxHitPoints>200</MaxHitPoints>
+			<WorkToMake>4200</WorkToMake>
+			<Mass>0.35</Mass>
+			<EquipDelay>1.2</EquipDelay>
+		</statBases>
+		<apparel>
+			<bodyPartGroups>
+				<li>ChestBPG</li>
+			</bodyPartGroups>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/RDFLatexBra/RDFLatexBra</wornGraphicPath>
+			<layers>
+				<li>BeltsOnSkinBondage</li>
+			</layers>
+			<tags>
+				<li>MilkCum_LatexApparel</li>
+				<li>LL_LivingLatex</li>
+			</tags>
+			<developmentalStageFilter>Adult</developmentalStageFilter>
+		</apparel>
+		<comps>
+			<li Class="CompColorable" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit">
+				<visualMode>ActiveTransparent</visualMode>
+			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_PortableBreastPump">
+				<unitsPerHour>0.35</unitsPerHour>
+				<minFullness>0.05</minFullness>
+				<letdownMult>1.1</letdownMult>
+				<inflammationPulse>-0.004</inflammationPulse>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<ThingDef ParentName="ApparelMakeableBase">
+		<defName>LL_LivingLatexUnderwear</defName>
+		<smeltable>false</smeltable>
+		<recipeMaker IsNull="True" />
+		<label>active latex underwear</label>
+		<description>Active latex underwear with genital pumps, built-in catheter and anal plug, and lower locks. No breast pump or chest openings.</description>
+		<tickerType>Rare</tickerType>
+		<graphicData>
+			<texPath>Things/Pawn/Humanlike/Apparel/RDFUnderwear/RDFUnderwear_south</texPath>
+			<graphicClass>MilkCum.Milk.Helpers.Graphic_ActiveLatexSingle</graphicClass>
+		</graphicData>
+		<thingCategories>
+			<li>MilkCum_ActiveLatex</li>
+		</thingCategories>
+		<statBases>
+			<MarketValue>720</MarketValue>
+			<MaxHitPoints>170</MaxHitPoints>
+			<WorkToMake>3600</WorkToMake>
+			<Mass>0.28</Mass>
+			<EquipDelay>1.2</EquipDelay>
+		</statBases>
+		<apparel>
+			<bodyPartGroups>
+				<li>GenitalsBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/RDFUnderwear/RDFUnderwear</wornGraphicPath>
+			<layers>
+				<li>BeltsOnSkinBondage</li>
+			</layers>
+			<tags>
+				<li>MilkCum_LatexApparel</li>
+				<li>LL_LivingLatex</li>
+			</tags>
+			<developmentalStageFilter>Adult</developmentalStageFilter>
+		</apparel>
+		<comps>
+			<li Class="CompColorable" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit">
+				<visualMode>ActiveOpaque</visualMode>
+			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_PortableCumPump" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_PortableVaginaPump" />
+		</comps>
+	</ThingDef>
+
+	<ThingDef ParentName="ApparelMakeableBase">
+		<defName>LL_TransparentLivingLatexUnderwear</defName>
+		<smeltable>false</smeltable>
+		<recipeMaker IsNull="True" />
+		<label>transparent active latex underwear</label>
+		<description>Clear active latex underwear upgraded from standard active latex underwear.</description>
+		<tickerType>Rare</tickerType>
+		<graphicData>
+			<texPath>Things/Pawn/Humanlike/Apparel/RDFUnderwear/RDFUnderwear_south</texPath>
+			<graphicClass>MilkCum.Milk.Helpers.Graphic_TransparentLatexSingle</graphicClass>
+			<shaderType>Transparent</shaderType>
+		</graphicData>
+		<thingCategories>
+			<li>MilkCum_ActiveLatex</li>
+		</thingCategories>
+		<statBases>
+			<MarketValue>980</MarketValue>
+			<MaxHitPoints>210</MaxHitPoints>
+			<WorkToMake>4600</WorkToMake>
+			<Mass>0.28</Mass>
+			<EquipDelay>1.2</EquipDelay>
+		</statBases>
+		<apparel>
+			<bodyPartGroups>
+				<li>GenitalsBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/RDFUnderwear/RDFUnderwear</wornGraphicPath>
+			<layers>
+				<li>BeltsOnSkinBondage</li>
+			</layers>
+			<tags>
+				<li>MilkCum_LatexApparel</li>
+				<li>LL_LivingLatex</li>
+			</tags>
+			<developmentalStageFilter>Adult</developmentalStageFilter>
+		</apparel>
+		<comps>
+			<li Class="CompColorable" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit">
+				<visualMode>ActiveTransparent</visualMode>
+			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+			</li>
+			<li Class="MilkCum.Milk.Comps.CompProperties_PortableCumPump" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_PortableVaginaPump" />
+		</comps>
+	</ThingDef>
+</Defs>

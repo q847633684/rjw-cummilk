@@ -118,8 +118,31 @@ public class Comp_NanoBodysuit : ThingComp
 
     public void NotifyEquipped(Pawn pawn)
     {
+        ApplyPieceScopeDefaults();
         SyncEffects(pawn);
         Dirty(pawn);
+    }
+
+    void ApplyPieceScopeDefaults()
+    {
+        ThingDef def = Suit?.def;
+        if (def == null) return;
+        if (NanoBodysuitUtility.IsUpperPieceNano(def))
+        {
+            hasBuiltInCatheter = false;
+            genitalPumpMode = NanoPumpMode.Off;
+            addedPlug = false;
+            genitalsLocked = anusLocked = urethraLocked = false;
+            openGenitals = openAnus = openUrethra = false;
+        }
+        else if (NanoBodysuitUtility.IsLowerPieceNano(def))
+        {
+            breastPumpMode = NanoPumpMode.Off;
+            breastsLocked = false;
+            openBreasts = false;
+            bodyForm = NanoBodyForm.None;
+            hoodForm = NanoHoodForm.None;
+        }
     }
 
     public void NotifyUnequipped(Pawn pawn)
@@ -147,6 +170,7 @@ public class Comp_NanoBodysuit : ThingComp
         }
         else
         {
+            MilkCum.Milk.Fluids.CatheterFlowUtility.TickCatheter(pawn, 250);
             MilkCum.Milk.Fluids.CatheterLinkUtility.TickMutualLatexBagResonance(pawn, 250);
         }
     }

@@ -11,38 +11,6 @@ using Verse.AI;
 
 namespace MilkCum.Milk.HarmonyPatches;
 
-[HarmonyPatch(typeof(ApparelUtility), nameof(ApparelUtility.CanWearTogether))]
-public static class Patch_NanoSuitExclusiveGear_CanWearTogether
-{
-    public static void Postfix(ThingDef A, ThingDef B, BodyDef body, ref bool __result)
-    {
-        if (!__result || A == null || B == null) return;
-        if (ConflictsWithNanoBuiltIns(A, B) || ConflictsWithNanoBuiltIns(B, A))
-            __result = false;
-    }
-
-    static bool ConflictsWithNanoBuiltIns(ThingDef nanoCandidate, ThingDef other)
-    {
-        if (!IsNanoBodysuitDef(nanoCandidate)) return false;
-        return IsStandalonePumpOrCatheter(other);
-    }
-
-    internal static bool IsNanoBodysuitDef(ThingDef def)
-        => def != null && (def == MilkCumDefOf.MilkCum_NanoBodysuit
-            || def.defName == "MilkCum_NanoBodysuit"
-            || def.GetCompProperties<CompProperties_NanoBodysuit>() != null);
-
-    internal static bool IsStandalonePumpOrCatheter(ThingDef def)
-    {
-        if (def == null) return false;
-        string n = def.defName;
-        return n == "MilkCum_Catheter"
-            || n == "MilkCum_PortableBreastPump"
-            || n == "MilkCum_PortableVaginaPump"
-            || n == "MilkCum_PortableCumPump";
-    }
-}
-
 /// <summary>
 /// 穿衣入口统一检查：
 /// 1. 带产主且已上全息锁的衣服只有产主本人能穿（自己穿或给别人穿都一样）；
@@ -66,8 +34,7 @@ public static class Patch_NanoSuitExclusiveGear_Wear
             return false;
         }
 
-        bool addingNano = Patch_NanoSuitExclusiveGear_CanWearTogether.IsNanoBodysuitDef(newApparel.def);
-        bool addingExclusive = Patch_NanoSuitExclusiveGear_CanWearTogether.IsStandalonePumpOrCatheter(newApparel.def);
+        bool addingNano = IsNanoBodysuitDef(newApparel.def);
 
         // 2. 给别人穿：ForcedDress 名单（囚犯/奴隶绕开名单），倒地/昏迷/手术仍须持钥
         if (forcedDress && actor != null && actor != pawn)
@@ -81,17 +48,15 @@ public static class Patch_NanoSuitExclusiveGear_Wear
         }
 
         var worn = __instance.WornApparel;
-        if (worn == null || (!addingNano && !addingExclusive)) return true;
+        if (worn == null || !addingNano) return true;
 
-        // 3a. 先收集全部冲突旧装备
+        // 3a. 先收集全部冲突旧装备（RJW 部位组 + 层互斥）
         var conflicts = new List<Apparel>();
         for (int i = 0; i < worn.Count; i++)
         {
             Apparel ap = worn[i];
-            if (ap?.def == null) continue;
-            bool hasNano = Patch_NanoSuitExclusiveGear_CanWearTogether.IsNanoBodysuitDef(ap.def);
-            bool hasExclusive = Patch_NanoSuitExclusiveGear_CanWearTogether.IsStandalonePumpOrCatheter(ap.def);
-            if ((addingNano && hasExclusive) || (addingExclusive && hasNano))
+            if (ap?.def == null || ap == newApparel) continue;
+            if (!ApparelUtility.CanWearTogether(newApparel.def, ap.def, pawn.RaceProps.body))
                 conflicts.Add(ap);
         }
         if (conflicts.Count == 0) return true;
@@ -143,6 +108,11 @@ public static class Patch_NanoSuitExclusiveGear_Wear
         string n = def?.defName;
         return n == "MilkCum_Catheter" || n == "MilkCum_PortableVaginaPump" || n == "MilkCum_PortableCumPump";
     }
+
+    internal static bool IsNanoBodysuitDef(ThingDef def)
+        => def != null && (def == MilkCumDefOf.MilkCum_NanoBodysuit
+            || def.defName == "MilkCum_NanoBodysuit"
+            || def.GetCompProperties<CompProperties_NanoBodysuit>() != null);
 
     static bool HasAnyLockedGear(Pawn pawn)
     {

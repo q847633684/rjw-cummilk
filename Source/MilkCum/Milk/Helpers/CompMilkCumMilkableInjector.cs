@@ -13,18 +13,11 @@ namespace MilkCum.Milk.Helpers;
 /// 原 Patch_ThingWithComps（全局 InitializeComps 补丁）与 PawnBodyUtilExtensions 的
 /// 运行期兜底已一并移除；谁可挤奶仍由 IsMilkable()/namesToProducts 等既有开关决定。
 /// </summary>
-[StaticConstructorOnStartup]
 public static class CompMilkCumMilkableInjector
 {
-    static CompMilkCumMilkableInjector()
-    {
-        // 首次随 StartupThingDefScan 单次全表扫描执行；并在 PostLoadLong 再补一次，覆盖其它 Mod 后续注入的情况（幂等）。
-        EventHelper.OnPostLoadLong += Apply;
-        StartupThingDefScan.EnsureScanned();
-    }
-
     public static void Apply()
     {
+        using var _ = StartupProfiler.Scope(nameof(CompMilkCumMilkableInjector));
         ThingDef defaultMilkDef = DefDatabase<ThingDef>.GetNamedSilentFail("Milk") ?? ThingDefOf.MealSimple;
         foreach (ThingDef race in DefDatabase<ThingDef>.AllDefs)
         {

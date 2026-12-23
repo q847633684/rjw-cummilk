@@ -37,7 +37,8 @@ public static class EcoSocialHelper
     static bool HasChestCovering(Pawn pawn)
     {
         if (pawn.apparel?.WornApparel == null) return false;
-        BodyPartGroupDef chest = DefDatabase<BodyPartGroupDef>.GetNamedSilentFail("Chest");
+        BodyPartGroupDef chest = DefDatabase<BodyPartGroupDef>.GetNamedSilentFail("ChestBPG")
+            ?? DefDatabase<BodyPartGroupDef>.GetNamedSilentFail("Chest");
         var worn = pawn.apparel.WornApparel;
         for (int i = 0; i < worn.Count; i++)
         {
