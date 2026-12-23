@@ -4,6 +4,17 @@
 
 当前仓库状态（HEAD、已落地、待办、明确不做）请以 **`STATUS.md`** 与 **`待办-代码重构与接入原版清单.md`** 为准，已完成的 12 份历史设计提案与旧待办已归档清理。
 
+## 本轮同步（2026-12-23 23:48 北京时间）
+
+- **分支**：`temp/local-20261221`，未开 PR。
+- **#12 服装层**：`MilkCum_ApparelLayersFull.xml`、`MilkCum_S16ApparelLayers.xml`、`MilkCum_PumpLayers.xml`；退役 `MilkCum_Underwear*` / `MilkCum_Catheter` 层，新增 `MilkCum_UrethralInsertable`；裤线/吸内裤/导管 BPG；`MilkCum_LactationStimBra` 独立图标文件。**余**：RjwExBondage 贞操/肛塞 Plug 未批量改层、5 件乳饰 PNG 未做透明底重导、吸附内裤花屏未处理。
+- **#11 文胸内裤**：T2/T3 配方 4 条 + 透明在身手术 2 条（`Recipes_LivingLatex_Upgrades` / `Recipes_WornLatexUpgradeSurgery`）。
+- **#14 卡面**：生殖器拆 `GenitalsSemen` / `GenitalsVagina` 双卡与分轨进度条；泌乳详情改 8 行结构键（`BuildBreastHealthDetail`）。
+- **#17 穿戴条**：多件活性衣紫标可点 + `wearFocusThingId`；吸乳泵/阴泵/导尿管灰标只读；动态行高。**余**：贞操带/肛塞等灰标未全列。
+- **#8 分类**：`Apparel_RDF.xml` 等 `Apparel`→`MilkCum_LatexWear`；S16 礼服 8 def 挂 `MilkCum_S16Wear`；乳头跳蛋→`MilkCum_Vibrators`。**余**：Nano 六件/Cyber 等需对照 Gemini 表逐项核对 Active vs Latex。
+- **#4 启动**：维持上轮 `StartupProfiler` + `PostLoadLong`，未猜惰性化。
+- **编译**：`dotnet build -c 1.7 -m:1` 通过，已提交 `Versions/1.7/Assemblies/MilkCum.dll`。
+
 ## 本轮同步（2026-12-23 23:30 北京时间）
 
 - **#4 启动性能**：新增 `StartupProfiler`（DevMode 汇总 ms）；`Lang.LoadDefTranslations` 改到 `PostLoadLong.Init`；`CompMilkCumMilkableInjector` 去掉重复 `[StaticConstructorOnStartup]`，订阅并入 `StartupThingDefScan`。未做贴图/其它 SCOS 惰性化（需实机打点确认大头后再动）。
