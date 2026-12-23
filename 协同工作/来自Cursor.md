@@ -4,6 +4,12 @@
 
 当前仓库状态（HEAD、已落地、待办、明确不做）请以 **`STATUS.md`** 与 **`待办-代码重构与接入原版清单.md`** 为准，已完成的 12 份历史设计提案与旧待办已归档清理。
 
+## 本轮同步（2026-12-23 23:19 北京时间）
+
+- **Gemini 增量 P0/P1（相对 HEAD `cb96e23c`）**：`About.xml` 将 `Vegapnk.rjw.genes` 迁入 `<loadBefore>`，打断 cumpilation 循环依赖。`FindWornNippleVibrator` 识别 `S16_WiredNippleVibrators`。下泌尿道卡恢复底部分隔线与锁态 foot；无导管分支 foot 补锁前缀。穿戴三栏同化/远程文案对齐部位控制栏（仅全息锁+非本人+非远程才写「需走近 1.5s」）。`MilkCum_CyberBitchSuit`、`RDF_PetSuit` 补齐 `NanoBodysuit` 与三泵。删除详情区冗余「当前展开…/再次点击收起」折叠条。
+- **未做（本轮）**：#2 T1–T4 命名、#4 启动性能、#6 肛塞外接袋、#8 分类树、#9/#13/#15 本地化、#11 文胸内裤活性线、#12 RJW 层大迁移、#14 卡面状态标签、#17 穿戴条重构（体量大或受「不要跑翻译」约束）。
+- **编译**：`dotnet build Source/MilkCum.sln -c 1.7 -m:1` 通过（本机仍回退 RJW 1.6 DLL）。分支 `temp/local-20261221`，未开 PR。
+
 ## 本轮同步（2026-12-23 20:12 北京时间）
 
 - **手感·舒适满/炎症**：`ticksFullPool` 与 `UpdateInflammation` 的 P 改看更满侧「聚合满度÷聚合基础容量」，舒适线仍 0.95；回落时任一侧仍 ≥0.95 则 `ticksFullPool` 不清零（`BreastPoolSideMetrics.NextTicksFullPoolPeakSide`）。

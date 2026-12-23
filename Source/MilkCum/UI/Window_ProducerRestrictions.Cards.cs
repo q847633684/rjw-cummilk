@@ -274,7 +274,7 @@ public partial class Window_ProducerRestrictions
             // 顶行：部位标题 + 同化徽章（绝不吞掉标题）
             Text.Font = GameFont.Tiny;
             float bx = r.xMax - 6f;
-            if (c.focus != FluidAccessPartFocus.Bladder && !c.badge.NullOrEmpty()
+            if (!c.badge.NullOrEmpty()
                 && (s.Nano != null || s.FullyAssimilated || s.AssimProgress > 0.001f))
             {
                 float bw = Mathf.Min(r.width * 0.46f, Text.CalcSize(c.badge).x + 10f);
@@ -298,14 +298,11 @@ public partial class Window_ProducerRestrictions
             else
                 Widgets.Label(new Rect(r.x + 7f, r.y + 22f, r.width - 14f, 34f), c.body ?? "-");
 
-            if (c.focus != FluidAccessPartFocus.Bladder)
-            {
-                Widgets.DrawBoxSolid(new Rect(r.x + 7f, r.yMax - 24f, r.width - 14f, 1f), new Color(1f, 1f, 1f, 0.14f));
-                Text.Font = GameFont.Tiny;
-                GUI.color = c.pillOk ? DetailGreen : DetailGold;
-                Text.Anchor = TextAnchor.MiddleLeft;
-                Widgets.Label(new Rect(r.x + 7f, r.yMax - 22f, r.width - 14f, 16f), c.foot ?? "");
-            }
+            Widgets.DrawBoxSolid(new Rect(r.x + 7f, r.yMax - 24f, r.width - 14f, 1f), new Color(1f, 1f, 1f, 0.14f));
+            Text.Font = GameFont.Tiny;
+            GUI.color = c.pillOk ? DetailGreen : DetailGold;
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Widgets.Label(new Rect(r.x + 7f, r.yMax - 22f, r.width - 14f, 16f), c.foot ?? "");
             GUI.color = Color.white;
             Text.Anchor = TextAnchor.UpperLeft;
 
@@ -340,26 +337,9 @@ public partial class Window_ProducerRestrictions
             return y + DetailCollapsedH + 6f;
         }
 
-        // 折叠条：当前展开：X（组合胶囊）  ▾ 再次点击收起
         string title = CurrentFocusTitle(s);
         string pill = CurrentFocusPill(s);
         bool pillOk = CurrentFocusPillOk(s);
-        Rect barRect = new(inRect.x, y, inRect.width, 22f);
-        DrawColoredBox(barRect, ColDetailBarBg, ColDetailBarBorder);
-        Text.Font = GameFont.Tiny;
-        Text.Anchor = TextAnchor.MiddleLeft;
-        string leftTxt = pill.NullOrEmpty()
-            ? "MilkCum.FluidAccessExpandedBarNoPill".Translate(title)
-            : "MilkCum.FluidAccessExpandedBar".Translate(title, pill);
-        Widgets.Label(new Rect(barRect.x + 10f, barRect.y, barRect.width - 130f, barRect.height), leftTxt);
-        GUI.color = new Color(0.608f, 0.659f, 0.710f);
-        Text.Anchor = TextAnchor.MiddleRight;
-        Widgets.Label(new Rect(barRect.xMax - 120f, barRect.y, 110f, barRect.height), "MilkCum.FluidAccessClickToCollapse".Translate());
-        GUI.color = Color.white;
-        Text.Anchor = TextAnchor.UpperLeft;
-        if (Widgets.ButtonInvisible(barRect))
-            ToggleFocus(focus);
-        y += 26f;
 
         // 展开面板本体 (.float-tip)
         float pad = 10f;
@@ -490,6 +470,19 @@ public partial class Window_ProducerRestrictions
         _ => null
     };
 
+    string WearAssimProgressLine(FluidAccessSnapshot s, Comp_NanoBodysuit nano, bool remoteColumn)
+    {
+        if (s.FullyAssimilated)
+            return remoteColumn
+                ? "MilkCum.FluidAccessRemoteReady".Translate()
+                : "MilkCum.FluidAccessFullyLatexBadge".Translate();
+        bool showApproach = nano != null && nano.IsHololocked && actor != null && actor != producer
+            && !CatheterControlDispatch.IsRemote(actor, producer);
+        if (showApproach)
+            return "MilkCum.FluidAccessRemoteNeed".Translate(Mathf.RoundToInt(s.AssimProgress * 100f));
+        return "MilkCum.FluidAccessAssimDoing".Translate() + " " + s.AssimProgress.ToStringPercent();
+    }
+
     // === 4. 穿衣三栏（外观形态与锁 / 同化进度 / 控制与影响） ===
     float DrawWearControlsThreeCol(Rect panel, float y, float pad, FluidAccessSnapshot s, float colW, float colGap, float colH)
     {
@@ -565,9 +558,7 @@ public partial class Window_ProducerRestrictions
         float y2 = c2.y + 24f;
         float ix2 = c2.x + 7f;
         float iw2 = c2.width - 14f;
-        string assim = s.FullyAssimilated
-            ? "MilkCum.FluidAccessFullyLatexBadge".Translate()
-            : "MilkCum.FluidAccessRemoteNeed".Translate(Mathf.RoundToInt(s.AssimProgress * 100f));
+        string assim = WearAssimProgressLine(s, nano, remoteColumn: false);
         GUI.color = s.FullyAssimilated ? DetailPurple : DetailNeutralColor;
         float ah = Mathf.Max(18f, Text.CalcHeight(assim, iw2));
         Widgets.Label(new Rect(ix2, y2, iw2, ah), assim);
@@ -654,9 +645,7 @@ public partial class Window_ProducerRestrictions
             }
             y3 += 26f;
         }
-        string remote = s.FullyAssimilated
-            ? "MilkCum.FluidAccessRemoteReady".Translate()
-            : "MilkCum.FluidAccessRemoteNeed".Translate(Mathf.RoundToInt(s.AssimProgress * 100f));
+        string remote = WearAssimProgressLine(s, nano, remoteColumn: true);
         GUI.color = s.FullyAssimilated ? DetailPurple : DetailKeyColor;
         Widgets.Label(new Rect(ix3, y3, iw3, 30f), remote);
         GUI.color = Color.white;

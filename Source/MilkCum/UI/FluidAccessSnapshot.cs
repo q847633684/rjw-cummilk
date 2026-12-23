@@ -550,7 +550,8 @@ public sealed class FluidAccessSnapshot
         if (!hasCatheter && sev < 0.001f)
         {
             s.BladderBody = "MilkCum.FluidAccessBladderDefault".Translate();
-            s.BladderFooter = "MilkCum.FluidAccessBladderFooterDefault".Translate();
+            s.BladderFooter = (locked ? "🔒 " + "MilkCum.FluidAccessLockedShort".Translate() : "MilkCum.FluidAccessUnlockedShort".Translate())
+                + " · " + "MilkCum.FluidAccessBladderFooterDefault".Translate();
             s.BladderStatusCapsule = locked
                 ? "MilkCum.FluidAccessCapsuleLocked".Translate()
                 : "MilkCum.FluidAccessCapsuleIdle".Translate();
@@ -975,10 +976,14 @@ public sealed class FluidAccessSnapshot
     {
         var worn = pawn?.apparel?.WornApparel;
         if (worn == null) return null;
+        ThingDef s16Wired = DefDatabase<ThingDef>.GetNamedSilentFail("S16_WiredNippleVibrators");
         for (int i = 0; i < worn.Count; i++)
         {
             Apparel a = worn[i];
-            if (a?.TryGetComp<Comp_ApparelNippleVibrator>() != null)
+            if (a == null) continue;
+            if (a.TryGetComp<Comp_ApparelNippleVibrator>() != null)
+                return a;
+            if (s16Wired != null && a.def == s16Wired)
                 return a;
         }
         return null;
