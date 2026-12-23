@@ -187,54 +187,50 @@ public partial class Window_ProducerRestrictions
     // === 1. 穿戴条 (.wear-strip) ===
     float DrawWearStrip(Rect inRect, float y, FluidAccessSnapshot s)
     {
-        if (s.Nano == null && !s.ShowWearStrip)
-        {
-            Rect collapsed = new(inRect.x, y, inRect.width, WearStripH);
-            DrawColoredBox(collapsed, ColWearBg, ColWearBorder);
-            Text.Font = GameFont.Tiny;
-            Text.Anchor = TextAnchor.MiddleLeft;
-            Widgets.Label(new Rect(collapsed.x + 8f, collapsed.y, collapsed.width - 16f, collapsed.height), "MilkCum.FluidAccessWearCollapsed".Translate());
-            Text.Anchor = TextAnchor.UpperLeft;
-            Text.Font = GameFont.Small;
-            return y + WearStripH + 6f;
-        }
-        if (!s.ShowWearStrip) return y;
-        Rect row = new(inRect.x, y, inRect.width, WearStripH);
+        bool hung = HasSterileBagHung(out _);
+        float h = hung ? 70f : WearStripH;
+        Rect row = new(inRect.x, y, inRect.width, h);
         bool active = focus == FluidAccessPartFocus.Wear && detailExpanded;
-        DrawColoredBox(row, ColWearBg, active ? ColActiveBorder : ColWearBorder);
+        bool hi = (Find.TickManager?.TicksGame ?? 0) < bagCardHighlightUntilTick;
+        DrawColoredBox(row, ColWearBg, hi || active ? ColActiveBorder : ColWearBorder);
+        if (hi)
+        {
+            Color oldB = GUI.color;
+            GUI.color = new Color(ColActiveBorder.r, ColActiveBorder.g, ColActiveBorder.b, 0.45f);
+            Widgets.DrawBox(row.ExpandedBy(1f));
+            GUI.color = oldB;
+        }
 
         GameFont old = Text.Font;
         Text.Font = GameFont.Tiny;
-        float rightW = 200f;
-        Rect left = new(row.x + 8f, row.y + 2f, row.width - rightW - 16f, row.height - 4f);
+        float bagW = hung ? 176f : 168f;
+        string wearTxt = (s.Nano == null && !s.ShowWearStrip)
+            ? "MilkCum.FluidAccessWearCollapsed".Translate()
+            : (s.WearLeft ?? "");
         Text.Anchor = TextAnchor.MiddleLeft;
-        Widgets.Label(left, s.WearLeft ?? "");
+        Widgets.Label(new Rect(row.x + 8f, row.y + 2f, row.width - bagW - 16f, hung ? 20f : row.height - 4f), wearTxt);
 
-        Rect right = new(row.xMax - rightW - 8f, row.y + 5f, rightW, row.height - 10f);
-        if (s.FullyAssimilated)
+        if (!hung && (s.FullyAssimilated || s.AssimProgress > 0.001f))
         {
-            DrawTinyPill(right, "MilkCum.FluidAccessFullyLatexBadge".Translate(), DetailPurple);
+            Rect assim = new(row.xMax - bagW - 88f, row.y + 5f, 80f, row.height - 10f);
+            if (s.FullyAssimilated)
+                DrawTinyPill(assim, "MilkCum.FluidAccessFullyLatexBadge".Translate(), DetailPurple);
+            else
+            {
+                Widgets.DrawBoxSolid(assim, new Color(0.071f, 0.082f, 0.094f, 1f));
+                Rect fill = new(assim.x + 1f, assim.y + 1f, (assim.width - 2f) * Mathf.Clamp01(s.AssimProgress), assim.height - 2f);
+                Widgets.DrawBoxSolid(fill, new Color(0.58f, 0.42f, 0.78f, 0.9f));
+            }
         }
-        else if (s.AssimProgress > 0.001f)
-        {
-            Widgets.DrawBoxSolid(right, new Color(0.071f, 0.082f, 0.094f, 1f));
-            Rect fill = new(right.x + 1f, right.y + 1f, (right.width - 2f) * Mathf.Clamp01(s.AssimProgress), right.height - 2f);
-            Widgets.DrawBoxSolid(fill, new Color(0.58f, 0.42f, 0.78f, 0.9f));
-            Color oldC = GUI.color;
-            GUI.color = new Color(0.278f, 0.314f, 0.361f, 1f);
-            Widgets.DrawBox(right);
-            GUI.color = DetailPurple;
-            Text.Anchor = TextAnchor.MiddleCenter;
-            Widgets.Label(right, s.AssimProgress.ToStringPercent());
-            GUI.color = oldC;
-        }
+
+        bool bagClicked = DrawSterileBagOnWearStrip(row, s);
         Text.Anchor = TextAnchor.UpperLeft;
         Text.Font = old;
 
         TooltipHandler.TipRegion(row, "MilkCum.FluidAccessWearStripTip".Translate());
-        if (Widgets.ButtonInvisible(row))
+        if (!bagClicked && Widgets.ButtonInvisible(row))
             ToggleFocus(FluidAccessPartFocus.Wear);
-        return y + WearStripH + 6f;
+        return y + h + 6f;
     }
 
     // === 2. 四部位染色卡片 (.cards-row) ===
@@ -274,7 +270,7 @@ public partial class Window_ProducerRestrictions
             // 顶行：部位标题 + 同化徽章（绝不吞掉标题）
             Text.Font = GameFont.Tiny;
             float bx = r.xMax - 6f;
-            if (!c.badge.NullOrEmpty())
+            if (c.focus != FluidAccessPartFocus.Bladder && !c.badge.NullOrEmpty())
             {
                 float bw = Mathf.Min(r.width * 0.46f, Text.CalcSize(c.badge).x + 10f);
                 bx -= bw;
@@ -289,23 +285,26 @@ public partial class Window_ProducerRestrictions
             // 中行：真实指标
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.UpperLeft;
-            Widgets.Label(new Rect(r.x + 7f, r.y + 22f, r.width - 14f, 34f), c.body ?? "-");
-
-            // 底行：虚线分隔 + 锁/泵摘要（.c-summary）
-            Widgets.DrawBoxSolid(new Rect(r.x + 7f, r.yMax - 20f, r.width - 14f, 1f), new Color(1f, 1f, 1f, 0.14f));
-            Text.Font = GameFont.Tiny;
-            GUI.color = c.pillOk ? DetailGreen : DetailGold;
-            Text.Anchor = TextAnchor.MiddleLeft;
-            Rect footRect = new(r.x + 7f, r.yMax - 18f, r.width - 14f, 16f);
-            bool destClicked = false;
             if (c.focus == FluidAccessPartFocus.Bladder)
-                destClicked = DrawBladderDestLabelInRect(footRect);
+            {
+                ResolveBladderDest(out string destLab, out _, out _);
+                Widgets.Label(new Rect(r.x + 7f, r.y + 22f, r.width - 14f, 34f), destLab);
+            }
             else
-                Widgets.Label(footRect, c.foot ?? "");
+                Widgets.Label(new Rect(r.x + 7f, r.y + 22f, r.width - 14f, 34f), c.body ?? "-");
+
+            if (c.focus != FluidAccessPartFocus.Bladder)
+            {
+                Widgets.DrawBoxSolid(new Rect(r.x + 7f, r.yMax - 20f, r.width - 14f, 1f), new Color(1f, 1f, 1f, 0.14f));
+                Text.Font = GameFont.Tiny;
+                GUI.color = c.pillOk ? DetailGreen : DetailGold;
+                Text.Anchor = TextAnchor.MiddleLeft;
+                Widgets.Label(new Rect(r.x + 7f, r.yMax - 18f, r.width - 14f, 16f), c.foot ?? "");
+            }
             GUI.color = Color.white;
             Text.Anchor = TextAnchor.UpperLeft;
 
-            if (!destClicked && Widgets.ButtonInvisible(r))
+            if (Widgets.ButtonInvisible(r))
                 ToggleFocus(c.focus);
             TooltipHandler.TipRegion(r, "MilkCum.FluidAccessCardTip".Translate(c.title ?? ""));
             x += cardW + gap;
@@ -1026,8 +1025,6 @@ public partial class Window_ProducerRestrictions
                     x += 100f;
                 }
             }
-
-            x = DrawBladderDestLabel(box, x, by, bh);
         }
 
         Text.Font = GameFont.Small;
@@ -1122,31 +1119,24 @@ public partial class Window_ProducerRestrictions
             lab = "MilkCum.FluidAccessDestHighInfuse".Translate();
             return;
         }
+        if (FluidInfusionUtility.IsChamberSealed(producer, FluidInfusionChamber.Bladder))
+        {
+            lab = "MilkCum.FluidAccessChamberSealed".Translate();
+            return;
+        }
         lab = "MilkCum.FluidAccessDestLeak".Translate();
     }
 
-    float DrawSterileBagCard(Rect inRect, float y, FluidAccessSnapshot s)
+    bool DrawSterileBagOnWearStrip(Rect card, FluidAccessSnapshot s)
     {
         bool hung = HasSterileBagHung(out Thing bag);
-        float h = hung ? 70f : WearStripH;
-        Rect card = new(inRect.x, y, inRect.width, h);
-        bool hi = (Find.TickManager?.TicksGame ?? 0) < bagCardHighlightUntilTick;
-        DrawColoredBox(card, ColWearBg, hi ? ColActiveBorder : ColWearBorder);
-        if (hi)
-        {
-            Color oldB = GUI.color;
-            GUI.color = new Color(ColActiveBorder.r, ColActiveBorder.g, ColActiveBorder.b, 0.45f);
-            Widgets.DrawBox(card.ExpandedBy(1f));
-            GUI.color = oldB;
-        }
-
         bool locked = IsSterileBagControlLocked();
         AccessGatePart bagPart = SterileBagAccessPart();
         Text.Font = GameFont.Tiny;
         if (!hung)
         {
             Text.Anchor = TextAnchor.MiddleLeft;
-            Widgets.Label(new Rect(card.x + 8f, card.y, card.width - 100f, card.height), "MilkCum.FluidAccessBagNone".Translate());
+            Widgets.Label(new Rect(card.xMax - 168f, card.y, 88f, card.height), "MilkCum.FluidAccessBagNone".Translate());
             Text.Anchor = TextAnchor.UpperLeft;
             Rect hangBtn = new(card.xMax - 78f, card.y + 3f, 70f, card.height - 6f);
             if (DrawStyledButton(hangBtn, "MilkCum.FluidAccessBagHangShort".Translate(), BtnBaseBg, BtnBaseBorder, BtnBaseText))
@@ -1161,9 +1151,9 @@ public partial class Window_ProducerRestrictions
                         InvalidateSnapshot();
                         NotifyStateChanged(producer);
                     }, bagPart);
+                return true;
             }
-            Text.Font = GameFont.Small;
-            return y + h + 6f;
+            return Mouse.IsOver(hangBtn) || Mouse.IsOver(new Rect(card.xMax - 168f, card.y, 168f, card.height));
         }
 
         Comp_SterileBag bagComp = bag?.TryGetComp<Comp_SterileBag>();
@@ -1176,26 +1166,28 @@ public partial class Window_ProducerRestrictions
         string producerLab = bagComp?.SourceProducer != null
             ? "MilkCum.SterileBagProducer".Translate(bagComp.SourceProducer.LabelShort)
             : "MilkCum.FluidAccessBagNoProducer".Translate();
-        Widgets.Label(new Rect(card.x + 8f, card.y + 4f, card.width - 180f, 18f), cap + " · " + fluids);
-        Widgets.Label(new Rect(card.x + 8f, card.y + 22f, card.width - 180f, 18f), producerLab);
+        Widgets.Label(new Rect(card.x + 8f, card.y + 24f, card.width - 180f, 18f), cap + " · " + fluids);
+        Widgets.Label(new Rect(card.x + 8f, card.y + 42f, card.width - 180f, 18f), producerLab);
         if (!HasSterileBagInputSource())
         {
             GUI.color = DetailGold;
-            Widgets.Label(new Rect(card.x + 8f, card.y + 42f, card.width - 180f, 18f), "MilkCum.FluidAccessBagNoInput".Translate());
+            Widgets.Label(new Rect(card.xMax - 168f, card.y + 36f, 160f, 18f), "MilkCum.FluidAccessBagNoInput".Translate());
             GUI.color = Color.white;
         }
 
+        bool hangClicked = false;
         bool canHang = CatheterUtility.TryGetActiveCatheter(producer, out _, out _, out _, out var curHang)
                        && !CatheterUtility.IsBuiltInHiddenByOpenUrethra(producer);
+        Rect hangRect = new(card.xMax - 168f, card.y + 8f, 78f, 24f);
         if (canHang)
         {
             string hangLab = curHang == BagHangPosition.None
                 ? "MilkCum.FluidAccessHangUnset".Translate()
                 : Comp_Catheter.HangLabel(curHang);
             bool hangOn = curHang != BagHangPosition.None;
-            Rect hangRect = new(card.xMax - 168f, card.y + 8f, 78f, 24f);
             if (DrawStyledButton(hangRect, hangLab, hangOn ? BtnOnBg : BtnBaseBg, hangOn ? BtnOnBorder : BtnBaseBorder, hangOn ? Color.white : BtnBaseText))
             {
+                hangClicked = true;
                 BagHangPosition nextHang = curHang switch
                 {
                     BagHangPosition.None => BagHangPosition.LowDrain,
@@ -1215,7 +1207,8 @@ public partial class Window_ProducerRestrictions
             }
         }
         Rect detachRect = new(card.xMax - 84f, card.y + 8f, 76f, 24f);
-        if (DrawStyledButton(detachRect, "MilkCum.FluidAccessBagDetachShort".Translate(), BtnPurpleOnBg, BtnPurpleOnBorder, BtnPurpleOnText))
+        bool detachClicked = DrawStyledButton(detachRect, "MilkCum.FluidAccessBagDetachShort".Translate(), BtnPurpleOnBg, BtnPurpleOnBorder, BtnPurpleOnText);
+        if (detachClicked)
         {
             if (locked && actor == producer)
                 Messages.Message("MilkCum.SterileBagLocked".Translate(), producer, MessageTypeDefOf.RejectInput, false);
@@ -1248,7 +1241,8 @@ public partial class Window_ProducerRestrictions
         }
 
         Text.Font = GameFont.Small;
-        return y + h + 6f;
+        Rect bagInfo = new(card.x + 8f, card.y + 24f, card.width - 16f, card.height - 26f);
+        return hangClicked || detachClicked || Mouse.IsOver(hangRect) || Mouse.IsOver(detachRect) || Mouse.IsOver(bagInfo);
     }
 
     bool HasSterileBagInputSource()

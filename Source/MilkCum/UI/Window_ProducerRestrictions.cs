@@ -161,7 +161,6 @@ public partial class Window_ProducerRestrictions : Window
         y += 34f;
 
         y = DrawWearStrip(inRect, y, s);
-        y = DrawSterileBagCard(inRect, y, s);
         y = DrawPartCards(inRect, y, s);
         y = DrawDetailPanel(inRect, y, s);
         Widgets.DrawLineHorizontal(inRect.x, y - 2f, inRect.width);
