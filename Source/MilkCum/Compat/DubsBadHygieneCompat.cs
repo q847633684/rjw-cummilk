@@ -192,7 +192,8 @@ public static partial class DubsBadHygieneCompat
         EnsureResolved();
         if (_cachedBladderNeedDef == null) return 0f;
         Need bladder = pawn.needs.TryGetNeed(_cachedBladderNeedDef);
-        return bladder?.CurLevelPercentage ?? 0f;
+        // DBH 膀胱：1 = 排空，0 = 憋满。自主导尿管按憋胀程度判断。
+        return bladder != null ? 1f - bladder.CurLevelPercentage : 0f;
     }
 
     /// <summary>产奶耗水：按本次产奶量微幅扣减 DBH Thirst，单次封顶防秒渴。</summary>

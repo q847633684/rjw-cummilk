@@ -1,9 +1,12 @@
 using System;
+using System.Collections;
 using System.Reflection;
+using Cumpilation.Cumflation;
 using HarmonyLib;
 using MilkCum.Core;
 using MilkCum.Milk.Helpers;
 using RimWorld;
+using rjw;
 using Verse;
 using Verse.AI;
 
@@ -128,8 +131,18 @@ public static class RjwGenesCompat
         CompPowerTrader power = pawn.CurrentBed()?.TryGetComp<CompPowerTrader>();
         if (power == null)
             power = pawn.Position.GetFirstThingWithComp<CompPowerTrader>(pawn.Map)?.TryGetComp<CompPowerTrader>();
-        if (power?.PowerNet == null) return;
-        power.PowerNet.CurrentStoredEnergy();
+        if (power?.PowerNet?.batteryComps == null) return;
+        float remaining = 100f;
+        for (int i = 0; i < power.PowerNet.batteryComps.Count && remaining > 0.01f; i++)
+        {
+            CompPowerBattery battery = power.PowerNet.batteryComps[i];
+            if (battery == null) continue;
+            float accept = battery.AmountCanAccept;
+            if (accept <= 0.01f) continue;
+            float add = Math.Min(remaining, accept);
+            battery.AddEnergy(add);
+            remaining -= add;
+        }
     }
 
     public static bool UnbreakableKeepsLock(Pawn pawn)
@@ -296,39 +309,55 @@ public static class RjwGenesCompat
         if (pawn == null) return false;
         try
         {
-            Type helper = AccessTools.TypeByName("rjw.Genital_Helper");
-            MethodInfo allParts = helper != null ? AccessTools.Method(helper, "get_AllPartsHediffList") : null;
-            MethodInfo isPenis = helper != null ? AccessTools.Method(helper, "is_penis") : null;
-            MethodInfo isVagina = helper != null ? AccessTools.Method(helper, "is_vagina") : null;
-            Type genUtil = AccessTools.TypeByName("RJW_Genes.GenitaliaUtility");
-            MethodInfo isBreasts = genUtil != null ? AccessTools.Method(genUtil, "IsBreasts") : null;
-            if (allParts == null) return true;
-            var parts = allParts.Invoke(null, new object[] { pawn }) as System.Collections.IEnumerable;
-            if (parts == null) return true;
-            foreach (object part in parts)
+            SexFluidDef penisFluid = AsFluidDef(penisFluidDefs);
+            SexFluidDef vaginaFluid = AsFluidDef(vaginaFluidDefs);
+            SexFluidDef breastFluid = AsFluidDef(breastFluidDefs);
+            SexFluidDef otherFluid = AsFluidDef(otherFluidDefs);
+            var parts = Genital_Helper.get_AllPartsHediffList(pawn);
+            if (parts == null) return false;
+            for (int i = 0; i < parts.Count; i++)
             {
-                if (part is not Hediff hediff) continue;
-                object sexPart = hediff;
-                MethodInfo getComp = AccessTools.Method(part.GetType(), "GetPartComp");
-                object comp = getComp?.Invoke(sexPart, null);
+                Hediff part = parts[i];
+                HediffComp_SexPart comp = part?.TryGetComp<HediffComp_SexPart>();
                 if (comp == null) continue;
-                PropertyInfo fluid = AccessTools.Property(comp.GetType(), "Fluid");
-                if (fluid == null) continue;
-                bool penis = isPenis != null && (bool)isPenis.Invoke(null, new object[] { hediff });
-                bool vagina = isVagina != null && (bool)isVagina.Invoke(null, new object[] { hediff });
-                bool breasts = isBreasts != null && (bool)isBreasts.Invoke(null, new object[] { hediff });
-                if (penisFluidDefs != null && penis) fluid.SetValue(comp, penisFluidDefs);
-                else if (vaginaFluidDefs != null && vagina) fluid.SetValue(comp, vaginaFluidDefs);
-                else if (breastFluidDefs != null && breasts) fluid.SetValue(comp, breastFluidDefs);
-                else if (otherFluidDefs != null) fluid.SetValue(comp, otherFluidDefs);
+                if (penisFluid != null && Genital_Helper.is_penis(part))
+                    comp.Fluid = penisFluid;
+                else if (vaginaFluid != null && Genital_Helper.is_vagina(part))
+                    comp.Fluid = vaginaFluid;
+                else if (breastFluid != null && IsBreastPart(part))
+                    comp.Fluid = breastFluid;
+                else if (otherFluid != null)
+                    comp.Fluid = otherFluid;
             }
             return false;
         }
         catch (Exception ex)
         {
             Log.WarningOnce("[MilkCum] ChangeFluids prefix failed: " + ex.Message, 0x524A4704);
-            return true;
+            return false;
         }
+    }
+
+    static SexFluidDef AsFluidDef(object value)
+    {
+        if (value == null) return null;
+        if (value is SexFluidDef def) return def;
+        if (value is IEnumerable list)
+        {
+            foreach (object item in list)
+            {
+                if (item is SexFluidDef nested) return nested;
+            }
+        }
+        return null;
+    }
+
+    static bool IsBreastPart(Hediff part)
+    {
+        Type genUtil = AccessTools.TypeByName("RJW_Genes.GenitaliaUtility");
+        MethodInfo isBreasts = genUtil != null ? AccessTools.Method(genUtil, "IsBreasts") : null;
+        if (isBreasts == null || part == null) return false;
+        return (bool)isBreasts.Invoke(null, new object[] { part });
     }
 
     public static bool Cumbucket_Prefix(Pawn pawn, IntVec3 cell, Map map)
@@ -337,21 +366,60 @@ public static class RjwGenesCompat
         HediffDef filled = DefDatabase<HediffDef>.GetNamedSilentFail("rjw_genes_filled_living_cumbucket");
         Hediff hediff = filled != null ? pawn.health.hediffSet.GetFirstHediffOfDef(filled) : null;
         if (hediff == null) return false;
-        ThingDef cumDef = DefDatabase<ThingDef>.GetNamedSilentFail("Cumpilation_Cum");
-        if (cumDef == null) return false;
+        HediffComp_SourceStorage storage = hediff.TryGetComp<HediffComp_SourceStorage>();
+        FluidSource entry = PickCumbucketSource(storage);
+        ThingDef spawnDef = entry?.fluid?.consumable
+            ?? DefDatabase<ThingDef>.GetNamedSilentFail("Cumpilation_Cum");
+        if (spawnDef == null) return false;
+        Pawn stamp = entry?.pawn ?? pawn;
+        bool partial = hediff.Severity <= 10f;
         int stacks = Math.Max(1, (int)(hediff.Severity * 1.5f));
+        if (partial)
+            stacks = Math.Min(stacks, 75);
         while (stacks > 0)
         {
-            int cur = Math.Min(stacks, cumDef.stackLimit > 0 ? cumDef.stackLimit : 75);
-            Thing cum = ThingMaker.MakeThing(cumDef);
+            int cur = Math.Min(stacks, spawnDef.stackLimit > 0 ? spawnDef.stackLimit : 75);
+            Thing cum = ThingMaker.MakeThing(spawnDef);
             cum.stackCount = cur;
+            StampSemen(cum, stamp);
             GenPlace.TryPlaceThing(cum, cell, map, ThingPlaceMode.Near);
-            var show = cum.TryGetComp<MilkCum.Milk.Comps.CompShowProducer>();
-            if (show != null) show.producer = pawn;
             hediff.Severity = Math.Max(0f, hediff.Severity - cur / 50f);
             stacks -= cur;
+            if (partial) break;
         }
         return false;
+    }
+
+    static void StampSemen(Thing thing, Pawn producer)
+    {
+        if (thing == null) return;
+        var show = thing.TryGetComp<MilkCum.Milk.Comps.CompShowProducer>();
+        if (show != null)
+        {
+            show.producer = producer;
+            show.producerKind = producer?.kindDef;
+        }
+        var donor = thing.TryGetComp<MilkCum.Milk.Comps.Comp_DonorSemen>();
+        if (donor != null)
+        {
+            donor.donor = producer;
+            donor.donorKind = producer?.kindDef;
+        }
+    }
+
+    static FluidSource PickCumbucketSource(HediffComp_SourceStorage storage)
+    {
+        if (storage?.sources == null || storage.sources.Count == 0) return null;
+        FluidSource best = null;
+        float bestAmount = -1f;
+        for (int i = 0; i < storage.sources.Count; i++)
+        {
+            FluidSource src = storage.sources[i];
+            if (src == null || src.amount <= bestAmount) continue;
+            best = src;
+            bestAmount = src.amount;
+        }
+        return best;
     }
 
     public static bool DrinkCumflation_Prefix(Pawn source, Pawn consumer)
@@ -360,25 +428,28 @@ public static class RjwGenesCompat
         HediffDef cumflationDef = DefDatabase<HediffDef>.GetNamedSilentFail("Cumpilation_Cumflation");
         Hediff cumflation = cumflationDef != null ? source.health?.hediffSet?.GetFirstHediffOfDef(cumflationDef) : null;
         if (cumflation == null) return false;
-        ThingDef cumDef = DefDatabase<ThingDef>.GetNamedSilentFail("Cumpilation_Cum");
+        FluidSource drinkEntry = PickCumbucketSource(cumflation.TryGetComp<HediffComp_SourceStorage>());
+        ThingDef cumDef = drinkEntry?.fluid?.consumable
+            ?? DefDatabase<ThingDef>.GetNamedSilentFail("Cumpilation_Cum");
         Thing sample = cumDef != null ? ThingMaker.MakeThing(cumDef) : null;
-        if (sample != null)
+        try
         {
-            var show = sample.TryGetComp<MilkCum.Milk.Comps.CompShowProducer>();
-            if (show != null) show.producer = source;
-            if (!consumer.CanConsumeMilkProduct(sample))
+            if (sample != null)
             {
-                sample.Destroy();
-                return false;
+                StampSemen(sample, drinkEntry?.pawn ?? source);
+                if (!consumer.CanConsumeMilkProduct(sample))
+                    return false;
             }
+            CumflationUtility.DrainCumflation(source, cumflation, 0.02f);
+            if (sample != null)
+                NotifyLifeForceFromCum(consumer, sample);
+            return false;
         }
-        Cumpilation.Cumflation.CumflationUtility.DrainCumflation(source, cumflation, 0.02f);
-        if (sample != null)
+        finally
         {
-            NotifyLifeForceFromCum(consumer, sample);
-            sample.Destroy();
+            if (sample != null && !sample.Destroyed)
+                sample.Destroy();
         }
-        return false;
     }
 
     public static void AddUdders_Postfix(object __instance)

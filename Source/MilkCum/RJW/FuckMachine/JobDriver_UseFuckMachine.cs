@@ -125,7 +125,10 @@ public class JobDriver_UseFuckMachine : JobDriver
                     float sexLevel = needSex?.CurLevel ?? 0f;
                     float ahegao = needSex?.thresh_ahegao() ?? 0.95f;
                     if (sexLevel >= ahegao || ticksElapsed >= ticksDuration)
+                    {
                         RJWSexAndFertility.ApplyForPair(pawn, null);
+                        MilkCum.Compat.RjwGenesCompat.NotifyElectricSatisfaction(pawn);
+                    }
                 }
 
                 // 自动椅精液罐不再骑乘抽 Cumflation。灌入见 ReceiveFM。
