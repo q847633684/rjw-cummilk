@@ -1,5 +1,8 @@
 # rjw-cummilk 巡检状态（STATUS）
 
+- **进度以** `01-总待办与执行顺序.md` **为准**。
+- **当前分支**: `temp/local-20261221`
+- **当前 HEAD**: `d10ed24c`（2026-12-23 16:55:09 北京时间，`更改`）
 - **基准 Commit（`origin/temp/local-20261221`）**: `b257d03d`（`推送`，2026-12-22 21:21:05 +0800）
 - **`origin/main` 基准**: `429aff8c`（`main` 分支自 2026-12-20 后无新提交；最新开发与修复集中于 `origin/temp/local-20261221`）
 - **权威总清单（唯一主清单，严禁删除）**: [rjw-cummilk 深度审阅总清单（b257d03d）](https://docs.google.com/document/d/1LCHlAFJ5qMYkX1en2ULQ20XJyz1x95D3heIGnHx49x8/edit)

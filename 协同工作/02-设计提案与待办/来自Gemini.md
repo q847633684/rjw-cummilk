@@ -1,37 +1,32 @@
-HEAD: ef98e7fe (2026-12-23 核验同步，origin/temp/local-20261221)
+HEAD: 85f6669e | 更新时间: 2026-12-23 01:05
 
-> 说明：本稿严格遵循 `00-协同.md` / `00-怎么读.md` 约定，已同步 `ef98e7fe`、`01-总待办与执行顺序.md` 与 `来自Cursor.md` 最新进度。按协同协议未直接修改 `01-总待办与执行顺序.md`，新增待办项记于下方供合入阶段 5。
-> - **已落地并核验（移出待修）**：
->   - 阶段 1：`1.1` P0-1、`1.2` P0-2、`1.3` P0-3（`967681b5`、`3a9e18db`）。
->   - 阶段 2：`2.9` 无菌袋顶部平级小卡 + 膀胱/尿道三态去向标签 + `[活体衣内置]`/`[独立设备]` 标签 + 未穿活体衣收起（`ef98e7fe`，`MilkCum.dll` 已重编 1,420,288 字节）。
->   - 阶段 3：`3.7`（单锁肛门/尿道检查栏）、`3.10`（`PendingActions` 清理）、`3.11`（接精桶余量落地成污渍）、`3.5` 子项 `FluidInfusionUtility.cs:154`（确认不掷受孕并已改注释）（`455ffbfd`）。
->   - 阶段 6/7：`6.1`（贴图缓存清理）、`6.7` 子项（导尿管品质检查失败打警告）、`6.8` 部分（`.gitignore` 加 `*.patch`）、`6.9`（删 2 个空 Assemblies 目录）、`7.2`（`SpermTube_Empty.png` 去黑弧）（`455ffbfd`）。
-> - **待推送核验**：`01-总待办与执行顺序.md` 中 `2.1`～`2.8`（含绕开 `P1-2`）已标 `[x]`，远端 `ef98e7fe` 尚未见对应提交。
+> 说明：已按新版单一真相源约定精简，本文件仅放本次对 `85f6669e` 的核验结论与增量修改单，供 Cursor 合入 `01-总待办与执行顺序.md` 与 `STATUS.md` 后清空。
 
-## 真 bug
+## 核验结论（`ef98e7fe..85f6669e`）
 
-- `Source/MilkCum/Milk/Comps/Comp_NanoBodysuit.cs:51-52,113-117` | **P1（待办 3.1 / P1-1）** | **证据**：`Scribe_Values.Look(ref plugWorn, "MilkCum.NanoPlugWorn", false)` 在 `false` 时省略 XML 节点，读档 `PostLoadInit` 误判为旧档（`!plugWornSaved`）而强行插回已拔出肛塞，且违背不做旧档兼容原则。 | **最优修复**：移除 `plugWornSaved` 及 `PostLoadInit` 旧档回退逻辑，保留 `Scribe_Values.Look(ref plugWorn, "MilkCum.NanoPlugWorn", false, forceSave: true)`。
-- `Source/MilkCum/Milk/Helpers/AccessGate.cs:675-703,907-910`（联动 `Comp_NanoBodysuit.cs:340-349`） | **P1（待办 3.2 / P1-3）** | **证据**：`TryPrepare` 调 `nano.SetOpening(..., true, byKeyholder: true)` 会顺带将 `breastPumpMode`/`genitalPumpMode` 置 `Off`，`Restore` 未保存并恢复泵模式；`AccessGate.cs:678` 的 `else if` 仅 `nano == null` 可达，属死分支。 | **最优修复**：状态快照保存并恢复 `BreastPumpMode`/`GenitalPumpMode`，清理 L678 死分支。
-- `Source/MilkCum/Milk/Fluids/CatheterLinkUtility.cs:27-38,218-239,509-532,650-724`、`CatheterFlowUtility.cs:90-107`、`Comp_NanoBodysuit.cs:144-157`、`Comp_Catheter.cs:86-94` | **P1（待办 3.3 / P1-4）** | **证据**：手动关阀后 `ScanMap` 每 45 tick 强制 `PrepareForLink` 重开阀断袋；未校验 DBH/膀胱充盈度即凭空产尿；内置导尿管与独立 `Comp_Catheter` 并存时双倍 Tick；5 个静态字典不清理销毁 Pawn ID 且 `FindPawnById` 循环内线性全图遍历。 | **最优修复**：手动关阀同步暂停自动直连；无 DBH/空膀胱不产尿；统一单入口按 tick 去重；定期清理无效 Pawn ID。
-- `Source/MilkCum/Cumpilation/Leaking/Comps/HediffComp_LeakCum.cs:106`、`JobDriver_OverflowingCumflation.cs:79`、`JobDriver_DeflateDirty.cs:95`、`JobDriver_DeflateBucket.cs:48`、`Comp_PortableVaginaPump.cs:92` | **P1（待办 3.4 / P1-5）** | **证据**：5 处均已按权重抽出 `chosenFluid`，但给 `CumProducerForNextSpawn` 赋了宿主而非实际供精者。 | **最优修复**：`chosenFluid?.pawn` 为有效产主时用之，缺失来源记录时直接传 `null`，不回退成被内射者 `pawn`（宁可无产主，绝不张冠李戴）。
-- `Source/MilkCum/Milk/Helpers/SemenInjectionHelper.cs:30-37` | **P1（待办 3.5 / P1-6 剩余）** | **证据**：注射精液将 `cumf.Severity` 最高加至 `1.05f`，但漏调 `TryQueueOverflowingCumflation(recipient)` 与 `RjwGenesCompat.NotifyExternalInflation(recipient)`。 | **最优修复**：在 `Severity` 累加后补齐 `if (cumf.Severity > 1.01f) CumflationUtility.TryQueueOverflowingCumflation(recipient);` 与 `MilkCum.Compat.RjwGenesCompat.NotifyExternalInflation(recipient);`。
-- `Source/MilkCum/Cumpilation/Cumflation/JobDriver_OverflowingCumflation.cs:25` | **P1（待办 3.5 / P1-6 剩余）** | **证据**：调试日志仍调 `GetOrCreateCumflationHediff(pawn)`（同文件 L46/60/67 已改只读），异常启动或读档膨胀已消失时会凭空创建 0 严重度 Hediff。 | **最优修复**：改为只读 `CumflationUtility.TryGetCumflationHediff(pawn)` 并判空。
-- `Source/MilkCum/RJW/FuckMachine/FuckMachineTankInject.cs:251-252` | **P1（待办 3.5 / P1-6 剩余）** | **证据**：`ApplyCumflation` 直接 `hed.Severity += sev;` 无上限封顶（对比 `FluidInfusionUtility.cs:180` 与 `SemenInjectionHelper.cs:33` 均封顶 `1.05f`）。 | **最优修复**：改为 `hed.Severity = Mathf.Min(1.05f, hed.Severity + sev);`。
-- `Source/MilkCum/Milk/Comps/Comp_BedsideStationStorage.cs:42-43,104-117` | **P2（待办 3.8）** | **证据**：`fluidRemainder`/`fluidRemainderSource` 仅按 `(int)InfusedFluidKind` 建键，双人床共用集液站时零头产主互相覆盖。 | **最优修复**：按 `(kind, producerId)` 分桶存储。
-- `Source/MilkCum/Milk/Helpers/LatexDualResonanceHelper.cs:215-246` | **P2（待办 3.9）** | **证据**：两次 `DepositFluidNutrition(..., 0.20f)` 在 `MutualSexCooldownTicks`（60000 tick）冷却判断之外无条件执行，短时间重复互动可刷满共鸣池。 | **最优修复**：由 `TriggerSexBurstForOne` 返回 `bool`，仅触发成功时存入对应营养。
+- 阶段 2（`f316d2c8`）：吸乳垫/吸液内裤、贞操笼尺码迁入弹窗、对连暂停持钥校验 → `[x]`
+- 阶段 3（`8e3e97ad` / `f0593e6d`）：`3.1`、`3.2`、`3.3`、`3.4`、`3.5`、`3.7`、`3.8`、`3.9`、`3.10`、`3.11` → `[x]`（仅剩 `3.6` 可选延后）
+- 阶段 4（`85f6669e`）：`4.1`～`4.6` → `[x]`
 
-## 风格问题
+## 交给 Cursor 的增量修改单（基于 `85f6669e`，不要生成 `.patch`）
 
-- `Source/MilkCum/KCD/ChainInstallHelper.cs:9-51,107-120`、`Integrations/KCD/Defs/RecipeDefs/Recipes_JewelryInstall.xml:95-133` | **P3（新增待办 · 建议合入阶段 5）** | **证据**：用户要求将乳链扩展支持穿到阴蒂本体（`KCD_Piercing_ClitGlans`）；当前 `ChainRouteKind` / `ChainInstallHelper` 写死仅支持 `KCD_Piercing_Nipple` 与 `KCD_Piercing_VCH`。 | **最优修复**：将 `ChainInstallHelper` 从硬编码 `switch` 改为由 `ChainRouteExtension` 的节点列表驱动，新增 `NipplesAndClitGlans`（双乳 + 阴蒂本体）路线；拉扯时 `ClitGlans` 的疼痛与性满足倍率高于 `VCH`，且仅允许已愈合非 `_Botched` 孔穿链。
-- `Defs/ApparelDefs/MilkCum_Apparel_PortablePumps.xml`、`MilkCum_Apparel_SterileBag.xml`、`MilkCum_Apparel_LivingLatex.xml` | **P2（待办 3.6）** | **证据**：主 `Defs/` 存在裸跨模组 `ApparelLayerDef` 引用（`rjw_Apparel_Breast`、`rjw_Apparel_Genitals`、`S16_Underwear` 50+ 处）。 | **最优修复**：补齐 `MayRequire="rim.job.world"`。
-- `rjw-cummilk_batch30_fixes_post_1e2cc3fe.patch` | **P3（待办 6.8 剩余）** | **证据**：`.gitignore` 已加 `*.patch`，但根目录已提交的那份补丁文件（15,263 字节）仍未删除。 | **最优修复**：`git rm rjw-cummilk_batch30_fixes_post_1e2cc3fe.patch`。
-- `Source/MilkCum/Milk/Helpers/LatexAssimilationHelper.cs:195`、`JobDriver_UseLatexFacility.cs:288` | **P3（待办 6.7 剩余）** | **证据**：核心逻辑仍存在空 `catch {}` 静默吞错（导尿管品质检查已修）。 | **最优修复**：改为带 `OneShot` 的 `Log.WarningOnce`。
-- `Source/MilkCum/Milk/Comps/Comp_BedsideStationStorage.cs:215-225` | **P3（待办 6.7 剩余）** | **证据**：相邻两段 `if (Scribe.mode == LoadSaveMode.PostLoadInit)`。 | **最优修复**：合并为一段。
-- `Defs/ThingDefs/Apparel_FluidCare.xml` | **P3（待办 7.1 美术）** | **证据**：4 件自定义物品图标（`MilkCum_Catheter`、`MilkCum_NursingPad`、`MilkCum_AbsorbentUnderwear`、`MilkCum_SterileBag`）仍借用布料图标，待补绘自有透明底 2D 图标。 | **最优修复**：补绘透明底 2D 图标并替换 `texPath`。
+1. **`Source/MilkCum/Milk/Fluids/CatheterLinkUtility.cs:732-789` & `CatheterFlowUtility.cs`（P2）**
+   - `RebuildPawnIndex()` 只索引活体小人（`if (p != null && !p.Dead)`），避免把历史死人塞进 `PawnById`。
+   - `FindPawnById(int id)` 未命中或缓存已死时直接返回 `null`，不再触发全量 `RebuildPawnIndex()`（靠每 45 tick 的 `ScanMap` 重建即可）。
+   - `PruneStaleIds()` 补上 `PruneDict(LastLinkTick)`、`PruneDict(LastResonanceTick)`；`CatheterFlowUtility` 新增清理入口一并清理 `LastFlowTick`。
 
-## 明确不做
+2. **`Source/MilkCum/Milk/HarmonyPatches/HarmonyPatchSelfCheck.cs`（P2）**
+   - 补一行 `CheckPatched` 检查 `CompRottable.TickInterval(int)`（对应 `CryoSemenBankRotPatch`），确认冻精罐腐败拦截补丁确实挂上（若 1.7 签名不符则改回 `RotRateAtTemperature`）。
 
-- 婴儿啼哭、成长缸喂养、年龄回退、尿布、穿刺改产量、繁殖台提纯、四段羞耻、派系收乳任务、商队自动装瓶、酒味留在奶里、双孔同塞（保持阴道塞与肛塞分离）、`About.xml` 补回 `rim.job.world.onahole` 到 `<loadAfter>`。
-- 不恢复旧 `Apparel/Latex` 路径与 28 件旧乳胶衣/集精腰带/体液密封衣，不删除 `MilkCum_Nano*` 形态穿戴图。
-- 不强行把 `SemenInjectionHelper` / `FuckMachineTankInject` 塞进 `FluidInfusionUtility.AddFluid`。
-- 不做翻译类审阅；不修改 `STATUS.md`、`来自Cursor.md`、`04-ChatGPT/*`、`01-总待办与执行顺序.md` 或在线 Google 文档；`99-待手动删除` 不当待办。
+3. **`Source/MilkCum/Milk/Comps/Comp_BedsideStationStorage.cs:232-238` 及 `FindProducerById`（P3）**
+   - 合并相邻两段 `if (Scribe.mode == LoadSaveMode.PostLoadInit)`。
+   - `FindProducerById` 改为只查活体小人（或复用 `Find.Maps` 活体列表）。
+
+4. **根目录误提交补丁清理（P3）**
+   - `git rm rjw-cummilk_batch30_fixes_post_1e2cc3fe.patch`
+
+## 待合入 `01-总待办` 阶段 5 的新增项
+
+- `[ ]` **`5.6` 乳链扩展支持阴蒂本体（`KCD_Piercing_ClitGlans`）**：将 `ChainInstallHelper.cs:9-51,107-120` 改为由 `ChainRouteExtension` 节点列表驱动，新增 `NipplesAndClitGlans` 路线；拉扯时 `ClitGlans` 的疼痛与性满足倍率高于 `VCH`，且仅允许已愈合非 `_Botched` 孔穿链。
+
+改完跑一次：`dotnet build Source/MilkCum/MilkCum.csproj -c 1.7`（0 警告 0 错误），并同步更新 `01-总待办与执行顺序.md` 与 `STATUS.md` 的 `HEAD`。
