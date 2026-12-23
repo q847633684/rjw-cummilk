@@ -33,8 +33,8 @@ public static class HarmonyPatchSelfCheck
                 AccessTools.Method(typeof(Bill), nameof(Bill.PawnAllowedToStartAnew)),
                 "Bill.PawnAllowedToStartAnew");
             CheckPatched(harmony,
-                AccessTools.Method(typeof(CompRottable), "RotRateAtTemperature"),
-                "CompRottable.RotRateAtTemperature");
+                AccessTools.Method(typeof(CompRottable), "TickInterval", new[] { typeof(int) }),
+                "CompRottable.TickInterval");
             CheckPatched(harmony,
                 AccessTools.PropertyGetter(typeof(CompMilkable), "Active"),
                 "CompMilkable.Active");

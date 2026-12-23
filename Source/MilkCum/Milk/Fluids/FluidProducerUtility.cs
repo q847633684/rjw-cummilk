@@ -157,7 +157,12 @@ public static class FluidProducerUtility
                 if (buildings != null)
                 {
                     for (int i = 0; i < buildings.Count; i++)
-                        if (buildings[i] is IThingHolder holder) CollectHeld(holder, now);
+                    {
+                        Thing b = buildings[i];
+                        if (b is IThingHolder holder) CollectHeld(holder, now);
+                        var station = b?.TryGetComp<Comp_BedsideStationStorage>();
+                        if (station != null) CollectHeld(station, now);
+                    }
                 }
                 List<Thing> corpses = map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse);
                 if (corpses != null)
