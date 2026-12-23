@@ -2,8 +2,7 @@ using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     /// <summary>
     /// Marks a ThingDef as piercing jewelry and says how it behaves once it's in someone.
     ///
@@ -88,4 +87,3 @@ namespace KCDsPiercings
         /// </summary>
         public bool uniquePerPawn;
     }
-}

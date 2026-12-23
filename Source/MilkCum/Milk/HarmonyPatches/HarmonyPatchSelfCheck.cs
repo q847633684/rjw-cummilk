@@ -36,6 +36,9 @@ public static class HarmonyPatchSelfCheck
                 AccessTools.Method(typeof(CompRottable), "TickInterval", new[] { typeof(int) }),
                 "CompRottable.TickInterval");
             CheckPatched(harmony,
+                AccessTools.Method(typeof(GenRecipe), nameof(GenRecipe.MakeRecipeProducts)),
+                "GenRecipe.MakeRecipeProducts");
+            CheckPatched(harmony,
                 AccessTools.PropertyGetter(typeof(CompMilkable), "Active"),
                 "CompMilkable.Active");
             CheckPatched(harmony,

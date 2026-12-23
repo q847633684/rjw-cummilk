@@ -2,8 +2,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     /// <summary>
     /// Ceilings KCD_BodyModSuppression, however much body modification a pawn is carrying.
     ///
@@ -57,4 +56,3 @@ namespace KCDsPiercings
             return "KCD_BodyModSuppressionCapped".Translate(maxOffset.ToStringPercent());
         }
     }
-}

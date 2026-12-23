@@ -190,7 +190,11 @@ public partial class Window_ProducerRestrictions : Window
         }
 
         y = DrawSelfOpsRow(inRect, y, showMilk);
+        DrawPermissionTable(inRect, y, s, showMilk, hasCum, mode);
+    }
 
+    void DrawPermissionTable(Rect inRect, float y, FluidAccessSnapshot s, bool showMilk, bool hasCum, ConsumeLabelMode mode)
+    {
         bool milkCols = showMilk && (focus == FluidAccessPartFocus.All || focus == FluidAccessPartFocus.Breasts);
         bool cumCols = (focus == FluidAccessPartFocus.Genitals && s.HasCumProducer)
             || (focus == FluidAccessPartFocus.All && hasCum && !showMilk);

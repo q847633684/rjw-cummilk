@@ -192,7 +192,6 @@ public static class Patch_WorkGiver_DoBill_SingleDonorSemen
 }
 
 /// <summary>灌装冻精管 / 授精管 / 精液灌注注射器时传递供体与加权活力快照。</summary>
-[HarmonyPatch(typeof(GenRecipe), nameof(GenRecipe.MakeRecipeProducts))]
 public static class Recipe_DonorSyringe_CopyDonor
 {
     public static bool Prefix(RecipeDef recipeDef, Pawn worker, List<Thing> ingredients, ref IEnumerable<Thing> __result)

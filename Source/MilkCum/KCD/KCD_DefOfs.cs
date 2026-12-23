@@ -1,8 +1,7 @@
 using RimWorld;
 using Verse;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     /// <summary>
     /// Defs this mod's code needs by name. Using a DefOf rather than a DefDatabase lookup means a
     /// missing or misspelled def is reported once at startup instead of throwing at the call site.
@@ -31,4 +30,3 @@ namespace KCDsPiercings
             DefOfHelper.EnsureInitializedInCtor(typeof(KCD_ThoughtDefOf));
         }
     }
-}

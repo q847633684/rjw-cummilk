@@ -4,8 +4,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     public enum PiercingSiteKind
     {
         EarNose,
@@ -393,4 +392,3 @@ namespace KCDsPiercings
             }
         }
     }
-}

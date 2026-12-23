@@ -2,8 +2,7 @@ using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     /// <summary>
     /// Shared handling for jewelry as a physical object: putting it back into the world, and
     /// answering whether a pawn is already wearing one.
@@ -93,4 +92,3 @@ namespace KCDsPiercings
             return worst;
         }
     }
-}

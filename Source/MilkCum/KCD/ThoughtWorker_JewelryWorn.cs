@@ -2,8 +2,7 @@ using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     /// <summary>
     /// How a pawn feels about wearing a KIND of jewelry, anywhere on them, escalating with how
     /// much of it they have on.
@@ -79,4 +78,3 @@ namespace KCDsPiercings
             return stage < stageCount ? stage : stageCount - 1;
         }
     }
-}

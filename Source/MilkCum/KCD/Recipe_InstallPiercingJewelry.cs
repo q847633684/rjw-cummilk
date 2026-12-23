@@ -3,8 +3,7 @@ using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     /// <summary>在已有孔上装饰品或按路线穿链；不打新孔。</summary>
     public class Recipe_InstallPiercingJewelry : Recipe_Surgery
     {
@@ -287,4 +286,3 @@ namespace KCDsPiercings
             return false;
         }
     }
-}

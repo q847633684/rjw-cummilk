@@ -4,8 +4,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     /// <summary>
     /// Taking a piercing back out, and handing the jewelry back with it.
     ///
@@ -86,4 +85,3 @@ namespace KCDsPiercings
         }
 
     }
-}

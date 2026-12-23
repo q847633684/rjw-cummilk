@@ -2,8 +2,7 @@ using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     public static class ChainInstallHelper
     {
         public static bool TryApplyRoute(Pawn pawn, ChainRouteKind route, ThingDef jewelryDef, ThingDef stuff, QualityCategory quality)
@@ -134,4 +133,3 @@ namespace KCDsPiercings
             return PiercingJewelryHelper.CanInstallOnPiercing(pawn, nipple, chain, allowFreshPermanent: true);
         }
     }
-}

@@ -475,17 +475,28 @@ public static class CatheterLinkUtility
             existing.TryGetComp<HediffComp_Disappears>()?.ResetElapsedTicks();
     }
 
+    static NeedDef cachedThirstDef;
+    static bool thirstDefResolved;
+
     static void TryAddThirstSafe(Pawn pawn, float amount)
     {
         try
         {
-            NeedDef thirstDef = DefDatabase<NeedDef>.GetNamedSilentFail("DBHThirst")
-                ?? DefDatabase<NeedDef>.GetNamedSilentFail("Thirst");
+            if (!thirstDefResolved)
+            {
+                cachedThirstDef = DefDatabase<NeedDef>.GetNamedSilentFail("DBHThirst")
+                    ?? DefDatabase<NeedDef>.GetNamedSilentFail("Thirst");
+                thirstDefResolved = true;
+            }
+            NeedDef thirstDef = cachedThirstDef;
             Need need = thirstDef != null ? pawn?.needs?.TryGetNeed(thirstDef) : null;
             if (need != null)
                 need.CurLevel = Mathf.Min(need.MaxLevel, need.CurLevel + amount);
         }
-        catch { /* DBH optional */ }
+        catch (System.Exception ex)
+        {
+            Log.WarningOnce("[MilkCum] CatheterLink thirst add failed: " + ex.Message, 0x4D434C54);
+        }
     }
 
     static void TryNudgeAssimilation(Pawn pawn, float essence)

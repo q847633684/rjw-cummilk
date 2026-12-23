@@ -3,8 +3,7 @@ using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     public class CompProperties_JewelryInstall : CompProperties
     {
         public CompProperties_JewelryInstall()
@@ -255,4 +254,3 @@ namespace KCDsPiercings
             }
         }
     }
-}

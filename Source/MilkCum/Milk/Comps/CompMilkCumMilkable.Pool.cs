@@ -687,7 +687,11 @@ public partial class CompMilkCumMilkable : CompMilkable
         // 舒适满 95%×maxFullness（含适应）；撑大硬顶另见 IsPoolFullForNutrition
         ticksFullPool = LactationPoolState.NextTicksFullPool(leftFullness + rightFullness, ComfortFullThreshold, ticksFullPool, deltaTicks);
         SyncBaseFullness();
-        // 炎症 I：Δt 用游戏小时（2500 tick）；门控用 Fullness/maxFullness（可至撑大约 1.2）
+        FinishPoolTick(entries, overflowTotal, adaptMult, lactatingComp, deltaTicks);
+    }
+
+    void FinishPoolTick(IReadOnlyList<BreastPoolEntry> entries, float overflowTotal, float adaptMult, HediffComp_MilkCumLactating lactatingComp, int deltaTicks)
+    {
         if (MilkCumSettings.enableInflammationModel)
         {
             float maxF = Mathf.Max(0.001f, maxFullness);

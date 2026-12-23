@@ -4,8 +4,7 @@ using HarmonyLib;
 using RimWorld;
 using Verse;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     /// <summary>
     /// Adds the jewelry in a pawn's clean piercings to its market value, the way vanilla adds an
     /// installed bionic's item value. Botched piercings add nothing, since their jewelry can't be
@@ -41,4 +40,3 @@ namespace KCDsPiercings
             }
         }
     }
-}

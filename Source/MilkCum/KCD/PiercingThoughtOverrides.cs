@@ -2,8 +2,7 @@ using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     /// <summary>
     /// The registry of bespoke jewelry reactions, and the one place that answers "is this thought
     /// being spoken for by a more specific one right now?".
@@ -87,4 +86,3 @@ namespace KCDsPiercings
             }
         }
     }
-}

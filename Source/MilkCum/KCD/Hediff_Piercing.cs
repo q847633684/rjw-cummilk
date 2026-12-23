@@ -4,8 +4,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     /// <summary>
     /// A piercing that remembers what was put in it.
     ///
@@ -396,4 +395,3 @@ namespace KCDsPiercings
             }
         }
     }
-}

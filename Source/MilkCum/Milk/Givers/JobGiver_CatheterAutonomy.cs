@@ -27,7 +27,11 @@ public class JobGiver_CatheterAutonomy : ThinkNode_JobGiver
         if (hang == BagHangPosition.HighInfuse && sev >= FluidInfusionUtility.ExtremeMin)
         {
             bool likes = false;
-            try { likes = Cumpilation.Common.FluidUtility.LikesCumflation(pawn); } catch { }
+            try { likes = Cumpilation.Common.FluidUtility.LikesCumflation(pawn); }
+            catch (System.Exception ex)
+            {
+                Log.WarningOnce("[MilkCum] LikesCumflation lookup failed: " + ex.Message, 0x4D434C43);
+            }
             TraitDef masochistTrait = DefDatabase<TraitDef>.GetNamedSilentFail("Masochist");
             bool masochist = masochistTrait != null && pawn.story?.traits?.HasTrait(masochistTrait) == true;
             if (!likes && !masochist)

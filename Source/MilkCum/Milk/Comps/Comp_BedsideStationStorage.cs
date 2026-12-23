@@ -233,9 +233,6 @@ public class Comp_BedsideStationStorage : ThingComp, IThingHolder
         {
             fluidRemainder ??= new Dictionary<string, float>();
             PurgeProducerlessRemainders();
-        }
-        if (Scribe.mode == LoadSaveMode.PostLoadInit)
-        {
             innerContainer ??= new ThingOwner<Thing>(this, false, LookMode.Deep);
             coldCharge = Mathf.Clamp01(coldCharge);
         }

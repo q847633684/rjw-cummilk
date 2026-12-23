@@ -60,10 +60,30 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
     protected override IEnumerable<Toil> MakeNewToils()
     {
         bool isEntity = Target != null && Target.IsEntity;
+        SetupMilkingFailConditions(isEntity);
+        bool isMilkingSelf = this.pawn == Target;
+        bool useMachineCell = MilkBuilding != null && isMilkingSelf;
+        Toil wait = new();
+        foreach (Toil approach in MakeApproachToils(isEntity, isMilkingSelf, useMachineCell, wait))
+            yield return approach;
+        if (!isMilkingSelf && MilkBuilding != null && MilkBuilding.def == MilkCumDefOf.MilkCum_AnimalMilkingStation
+            && Target != null && !Target.RaceProps.Humanlike && !Target.IsEntity)
+        {
+            foreach (Toil lead in MakeAnimalStationLeadToils())
+                yield return lead;
+            yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch, true);
+        }
+        this.FailOn(() => BreastAccess.ShouldFail(pawn, Target));
+        foreach (Toil prep in BreastAccess.Prepare(pawn, Target, this))
+            yield return prep;
+        yield return MakeMilkingWaitToil(isEntity, useMachineCell, wait);
+    }
+
+    void SetupMilkingFailConditions(bool isEntity)
+    {
         if (isEntity)
         {
             this.AddFailCondition(() => Target == null || Target.Destroyed || !Target.IsOnHoldingPlatform);
-            // 平台拆除/禁用/禁入时中断（平台不是 job target，用 FailCondition）
             this.AddFailCondition(() =>
             {
                 Thing platform = Target?.ParentHolder as Thing;
@@ -74,12 +94,7 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
         {
             this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
         }
-        // 保证任何中断/结束都松绳，避免动物永久被牵着。
         this.AddFinishAction(delegate { DropTargetRopeIfHeld(); });
-        bool isMilkingSelf = this.pawn == Target;
-        // 仅自挤走上机格；他人始终贴身挤（台仍可提供 SpeedOffset，勿隔空 ForceWait）
-        bool useMachineCell = MilkBuilding != null && isMilkingSelf;
-        // TargetB 在不可牵引回退就地挤奶时会被清空为 Invalid，须用动态条件。
         this.FailOn(() => MilkBuilding != null && (MilkBuilding.Destroyed || !MilkBuilding.Spawned || MilkBuilding.IsForbidden(pawn)));
         this.FailOn(() =>
         {
@@ -87,7 +102,10 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
             bool animalStation = MilkBuilding.def == MilkCumDefOf.MilkCum_AnimalMilkingStation;
             return Target.RaceProps.Humanlike == animalStation;
         });
-        Toil wait = new();
+    }
+
+    IEnumerable<Toil> MakeApproachToils(bool isEntity, bool isMilkingSelf, bool useMachineCell, Toil wait)
+    {
         if (useMachineCell)
         {
             yield return Toils_Goto.GotoThing(TargetIndex.B, PathEndMode.OnCell, true);
@@ -119,22 +137,15 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
         }
         else
         {
-            // 自挤手挤：TargetB 可为私密格（无 Building）
             LocalTargetInfo privacyCell = job.GetTarget(TargetIndex.B);
             if (privacyCell.IsValid && !privacyCell.HasThing)
                 yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
             wait.initAction = delegate { workTotal = GetWorkTotal(); };
         }
-        if (!isMilkingSelf && MilkBuilding != null && MilkBuilding.def == MilkCumDefOf.MilkCum_AnimalMilkingStation
-            && Target != null && !Target.RaceProps.Humanlike && !Target.IsEntity)
-        {
-            foreach (Toil lead in MakeAnimalStationLeadToils())
-                yield return lead;
-            yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch, true);
-        }
-        this.FailOn(() => BreastAccess.ShouldFail(pawn, Target));
-        foreach (Toil prep in BreastAccess.Prepare(pawn, Target, this))
-            yield return prep;
+    }
+
+    Toil MakeMilkingWaitToil(bool isEntity, bool useMachineCell, Toil wait)
+    {
         wait.WithEffect(MilkCumDefOf.MilkCum_Milk, useMachineCell ? TargetIndex.B : TargetIndex.A);
         wait.tickAction = delegate
         {
@@ -213,7 +224,7 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
         wait.defaultCompleteMode = ToilCompleteMode.Never;
         wait.WithProgressBar(useMachineCell ? TargetIndex.B : TargetIndex.A, () => this.gatherProgress / workTotal);
         wait.activeSkill = () => SkillDefOf.Animals;
-        yield return wait;
+        return wait;
     }
 
     IEnumerable<Toil> MakeAnimalStationLeadToils()

@@ -284,6 +284,13 @@ internal partial class MilkCumSettings : ModSettings
         Scribe_Values.Look(ref rjwSexAddsLactationBoost, "MilkCum.RjwSexAddsLactationBoost", false);
         Scribe_Values.Look(ref rjwSexLactationBoostDeltaS, "MilkCum.RjwSexLactationBoostDeltaS", 0.15f);
         Scribe_Values.Look(ref rjwSexBoostLetdown, "MilkCum.RjwSexBoostLetdown", false);
+        ExposeRjwAndBridgeSettings();
+        ExposeCumpilationSettings();
+        ExposePostLoadDefaults();
+    }
+
+    void ExposeRjwAndBridgeSettings()
+    {
         Scribe_Values.Look(ref enableRjwBreastVisualSync, "MilkCum.EnableRjwBreastVisualSync", true);
         Scribe_Values.Look(ref enableBreastAsymmetry, "MilkCum.EnableBreastAsymmetry", false);
         Scribe_Values.Look(ref enableSexStretchMilkRelief, "MilkCum.EnableSexStretchMilkRelief", true);
@@ -362,6 +369,10 @@ internal partial class MilkCumSettings : ModSettings
         Scribe_Values.Look(ref fertilityUsesStageFactor, "MilkCum.FertilityUsesStageFactor", false);
         Scribe_Collections.Look(ref raceDrugDeltaSMultiplierByDefName, "MilkCum.RaceDrugDeltaSMultiplierByDefName", LookMode.Value, LookMode.Value);
         raceDrugDeltaSMultiplierByDefName ??= new Dictionary<string, float>();
+    }
+
+    void ExposeCumpilationSettings()
+    {
         Scribe_Values.Look(ref Cumpilation.Settings.EnableCumflation, "Cumpilation.EnableCumflation", true);
         Scribe_Values.Look(ref Cumpilation.Settings.GlobalCumflationModifier, "Cumpilation.GlobalCumflationModifier", 1.0f);
         Scribe_Values.Look(ref Cumpilation.Settings.EnableStuffing, "Cumpilation.EnableStuffing", true);
@@ -385,6 +396,10 @@ internal partial class MilkCumSettings : ModSettings
         Scribe_Values.Look(ref Cumpilation.Leaking.Settings.LeakRate, "CumpilationLeak.LeakRate", 1.0f);
         Scribe_Values.Look(ref Cumpilation.Leaking.Settings.DeflateMult, "CumpilationLeak.DeflateMult", 5.0f);
         Scribe_Values.Look(ref Cumpilation.Leaking.Settings.DeflateRate, "CumpilationLeak.DeflateRate", 1.0f);
+    }
+
+    void ExposePostLoadDefaults()
+    {
         Scribe_Deep.Look(ref humanlikeBreastfeed, "MilkCum.HumanlikeBreastfeed");
         Scribe_Deep.Look(ref animalBreastfeed, "MilkCum.AnimalBreastfeed");
         Scribe_Deep.Look(ref mechanoidBreastfeed, "MilkCum.MechanoidBreastfeed");

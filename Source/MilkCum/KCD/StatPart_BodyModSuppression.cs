@@ -2,8 +2,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     /// <summary>
     /// Carries KCD_BodyModSuppression onto SlaveSuppressionFallRate, so that a bell or a leash ring
     /// actually keeps a slave suppressed instead of only claiming to.
@@ -55,4 +54,3 @@ namespace KCDsPiercings
             return pawn.GetStatValue(KCD_StatDefOf.KCD_BodyModSuppression);
         }
     }
-}

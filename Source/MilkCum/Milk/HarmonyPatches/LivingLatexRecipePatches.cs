@@ -435,10 +435,8 @@ public static class LivingLatexIngredientGroupPatch
 /// Living latex synthesis &amp; crafting safety-net guard, single-producer/lineage stamping,
 /// worn suit Hediff sync, and worn 1 HP floor guard.
 /// </summary>
-[HarmonyPatch(typeof(GenRecipe), nameof(GenRecipe.MakeRecipeProducts))]
 public static class LivingLatexRecipePatches
 {
-    [HarmonyPrefix]
     public static bool Prefix(RecipeDef recipeDef, Pawn worker, List<Thing> ingredients, ref IEnumerable<Thing> __result)
     {
         if (!LivingLatexRecipeRule.TryGetRule(recipeDef, out string trackedDefName, out LivingLatexLineage fixedLineage, out bool isSuitCrafting))
@@ -453,8 +451,6 @@ public static class LivingLatexRecipePatches
         return false;
     }
 
-    [HarmonyPostfix]
-    [HarmonyPriority(Priority.Last)]
     public static void Postfix(RecipeDef recipeDef, List<Thing> ingredients, ref IEnumerable<Thing> __result)
     {
         if (recipeDef?.products == null || ingredients == null || __result == null) return;

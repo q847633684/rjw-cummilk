@@ -1,8 +1,7 @@
 using RimWorld;
 using Verse;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     /// <summary>穿孔（空孔）与装饰品/挂链分轨。</summary>
     public static class PiercingJewelryHelper
     {
@@ -56,4 +55,3 @@ namespace KCDsPiercings
             return 1;
         }
     }
-}

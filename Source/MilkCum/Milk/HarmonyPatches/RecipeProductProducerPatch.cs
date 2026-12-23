@@ -13,11 +13,9 @@ namespace MilkCum.Milk.HarmonyPatches;
 /// 配方产出盖章：挂 MakeRecipeProducts Postfix，直接遍历本轮产物，避免 Notify 时未落地扫格漏盖/覆写旧件。
 /// 冻存劣质由选料（Bill.IsFixedOrAllowedIngredient）+ 本类 Prefix 退料拦截。见 记忆库/逻辑.md §12.16。
 /// </summary>
-[HarmonyPatch(typeof(GenRecipe), nameof(GenRecipe.MakeRecipeProducts))]
 public static class RecipeProductProducerPatch
 {
     /// <summary>冻存封装安全网（原 PackFrozenMilkGuardPatch 合并）：MakeRecipeProducts 阶段原料不合格则不出货并退回原料。</summary>
-    [HarmonyPrefix]
     public static bool Prefix(RecipeDef recipeDef, Pawn worker, List<Thing> ingredients, ref IEnumerable<Thing> __result)
     {
         if (recipeDef == null || MilkCumDefOf.MilkCum_PackFrozenBreastMilk == null
@@ -64,7 +62,6 @@ public static class RecipeProductProducerPatch
         }
     }
 
-    [HarmonyPostfix]
     public static void Postfix(RecipeDef recipeDef, Pawn worker, List<Thing> ingredients, ref IEnumerable<Thing> __result)
     {
         if (recipeDef?.products == null || ingredients == null || __result == null) return;

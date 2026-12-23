@@ -1,8 +1,7 @@
 using RimWorld;
 using Verse;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     /// <summary>
     /// A reaction written for one specific piece of jewelry at one specific site. Fires only when
     /// the pawn is wearing that jewelry there, and silences the thought it replaces while it does.
@@ -41,4 +40,3 @@ namespace KCDsPiercings
             return PiercingMoodPooling.AnnotateDescription(p, def, base.PostProcessDescription(p, description));
         }
     }
-}

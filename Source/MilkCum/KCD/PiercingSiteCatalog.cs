@@ -2,8 +2,7 @@ using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     [StaticConstructorOnStartup]
     public static class PiercingSiteCatalog
     {
@@ -39,4 +38,3 @@ namespace KCDsPiercings
                && !BodyModExtension.IsBotched(piercingDef)
                && piercingDef.defName != "KCD_Piercing_Corset";
     }
-}

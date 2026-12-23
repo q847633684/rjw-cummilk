@@ -2,8 +2,7 @@ using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     /// <summary>
     /// Hung on a ThoughtDef to say "this is the bespoke version of some other thought, for one
     /// specific kind of jewelry".
@@ -39,4 +38,3 @@ namespace KCDsPiercings
         /// </summary>
         public List<int> countThresholds;
     }
-}

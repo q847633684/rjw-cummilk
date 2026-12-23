@@ -3,8 +3,7 @@ using rjw;
 using System;
 using System.Collections.Generic;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     /// <summary>
     /// Hung on a piercing HediffDef. Every botched def inherits one from KCD_BotchedBodyModBase;
     /// a clean def carries one only to override implantEquivalent.
@@ -90,4 +89,3 @@ namespace KCDsPiercings
     {
         public List<ThingCategoryDef> jewelryCategories = new();
     }
-}

@@ -1,8 +1,7 @@
 using RimWorld;
 using Verse;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     /// <summary>
     /// The default worker for every thought in the mod: ThoughtWorker_Hediff, plus the manners to
     /// stand down when a bespoke reaction has been written for the jewelry actually worn.
@@ -38,4 +37,3 @@ namespace KCDsPiercings
             return PiercingMoodPooling.AnnotateDescription(p, def, base.PostProcessDescription(p, description));
         }
     }
-}

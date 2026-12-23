@@ -5,8 +5,7 @@ using RimWorld;
 using rjw;
 using Verse;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     /// <summary>
     /// The worker behind every install surgery in the mod. It does four things:
     ///
@@ -247,4 +246,3 @@ namespace KCDsPiercings
             }
         }
     }
-}

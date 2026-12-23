@@ -2,8 +2,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     public class StatPart_PiercingChainWork : StatPart
     {
         public override void TransformValue(StatRequest req, ref float val)
@@ -60,4 +59,3 @@ namespace KCDsPiercings
             return "KCD_PiercingVchChainMeleePenalty".Translate() + ": " + melee.ToStringPercentSigned();
         }
     }
-}

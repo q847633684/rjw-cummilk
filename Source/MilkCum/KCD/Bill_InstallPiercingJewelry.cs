@@ -3,8 +3,7 @@ using System.Text;
 using RimWorld;
 using Verse;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     /// <summary>饰品手术单记住具体穿孔 loadID，同部位多孔时不会装到第一个空孔。</summary>
     public class Bill_InstallPiercingJewelry : Bill_Medical
     {
@@ -65,4 +64,3 @@ namespace KCDsPiercings
             return bill;
         }
     }
-}

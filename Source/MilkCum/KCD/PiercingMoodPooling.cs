@@ -3,8 +3,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     /// <summary>
     /// Dampens piercing site and bespoke thoughts the way vanilla dampens repeats of one thought.
     /// Every site has its own ThoughtDef, so vanilla's stacking never applies to them, and without
@@ -81,4 +80,3 @@ namespace KCDsPiercings
             return count;
         }
     }
-}

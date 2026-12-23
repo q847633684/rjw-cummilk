@@ -1,8 +1,7 @@
 using Verse;
 using RimWorld;
 
-namespace KCDsPiercings
-{
+namespace KCDsPiercings;
     public class HediffCompProperties_PiercingChannel : HediffCompProperties
     {
         public float healSeverityPerDay = 0.06f;
@@ -36,4 +35,3 @@ namespace KCDsPiercings
             severityAdjustment += perDay * delta / GenDate.TicksPerDay;
         }
     }
-}
