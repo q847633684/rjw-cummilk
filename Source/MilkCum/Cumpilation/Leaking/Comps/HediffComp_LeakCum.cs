@@ -87,10 +87,12 @@ public class HediffComp_LeakCum : HediffComp
     {
         if (!Settings.EnableFilthGeneration) { return; }
         rjw.SexFluidDef fluid;
+        Pawn producer = null;
         IEnumerable<FluidSource> sources = parent.TryGetComp<HediffComp_SourceStorage>()?.sources;
         if (sources != null && sources.TryRandomElementByWeight(source => source.amount, out FluidSource chosenFluid))
         {
             fluid = chosenFluid.fluid;
+            producer = chosenFluid.pawn;
         }
         else
         {
@@ -103,7 +105,7 @@ public class HediffComp_LeakCum : HediffComp
         while (amountLeaked >= fluidPerFilth)
         {
             FilthMaker.TryMakeFilth(parent.pawn.PositionHeld, parent.pawn.MapHeld, fluid.filth);
-            FilthProducerRegistry.Record(parent.pawn.MapHeld, parent.pawn.PositionHeld, fluid.filth, parent.pawn);
+            FilthProducerRegistry.Record(parent.pawn.MapHeld, parent.pawn.PositionHeld, fluid.filth, producer);
             amountLeaked -= fluidPerFilth;
         }
     }

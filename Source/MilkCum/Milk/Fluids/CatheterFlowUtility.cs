@@ -14,10 +14,14 @@ public static class CatheterFlowUtility
     // Rare tick = 250；约每小时游戏内推一次可见量
     const float DrainPerRare = 0.04f;
     const float InfusePerRare = 0.035f;
+    static readonly Dictionary<int, int> LastFlowTick = new();
 
     public static void TickCatheter(Pawn pawn, int rareTicks)
     {
         if (pawn == null) return;
+        int now = Find.TickManager?.TicksGame ?? 0;
+        if (LastFlowTick.TryGetValue(pawn.thingIDNumber, out int last) && last == now) return;
+        LastFlowTick[pawn.thingIDNumber] = now;
         if (!CatheterUtility.IsFlowPathActive(pawn, out var hang)) return;
         if (!CatheterUtility.TryGetActiveCatheter(pawn, out _, out _, out Thing bagThing, out _)) return;
 
@@ -87,7 +91,8 @@ public static class CatheterFlowUtility
 
         if (left <= 0.0001f) return;
 
-        // 原生尿：尝试压低 DBH 膀胱需求，并记 Urine 入袋
+        // 原生尿：仅 DBH 且膀胱未空时才产尿；无 DBH 或空膀胱不凭空产尿。
+        if (!DubsBadHygieneCompat.HasDrainableUrine(pawn)) return;
         float urine = left;
         if (bag != null)
         {
@@ -103,7 +108,10 @@ public static class CatheterFlowUtility
                 if (pawn.Map != null)
                     FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, ThingDefOf.Filth_Dirt, 1);
             }
-            catch { }
+            catch (System.Exception ex)
+            {
+                Log.WarningOnce($"[MilkCum] Catheter urine filth failed: {ex.Message}", 0x43415455);
+            }
         }
     }
 

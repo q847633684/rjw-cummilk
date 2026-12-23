@@ -249,7 +249,7 @@ public static class FuckMachineTankInject
     static void ApplyCumflation(Pawn recipient, Pawn producer, SexFluidDef fluid, float fluidAmount, float sev)
     {
         Hediff hed = CumflationUtility.GetOrCreateCumflationHediff(recipient);
-        hed.Severity += sev;
+        hed.Severity = Mathf.Min(1.05f, hed.Severity + sev);
         if (producer != null)
             FluidUtility.StoreFluidSource(hed, producer, fluid, fluidAmount);
         if (hed.Severity >= 0.6f)

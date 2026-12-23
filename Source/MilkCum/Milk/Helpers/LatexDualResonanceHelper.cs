@@ -218,31 +218,34 @@ public static class LatexDualResonanceHelper
         if (!TryGetMutualPartner(a, out Pawn p, out Apparel suitA, out Apparel suitB) || p != b)
             return;
 
-        TriggerSexBurstForOne(a, b, suitA);
-        TriggerSexBurstForOne(b, a, suitB);
-        GameComponent_LatexResonancePool.Current?.DepositFluidNutrition(a, 0.20f);
-        GameComponent_LatexResonancePool.Current?.DepositFluidNutrition(b, 0.20f);
+        bool burstA = TriggerSexBurstForOne(a, b, suitA);
+        bool burstB = TriggerSexBurstForOne(b, a, suitB);
+        if (burstA)
+            GameComponent_LatexResonancePool.Current?.DepositFluidNutrition(a, 0.20f);
+        if (burstB)
+            GameComponent_LatexResonancePool.Current?.DepositFluidNutrition(b, 0.20f);
     }
 
-    static void TriggerSexBurstForOne(Pawn target, Pawn partner, Apparel suit)
+    static bool TriggerSexBurstForOne(Pawn target, Pawn partner, Apparel suit)
     {
-        if (target == null || partner == null || Find.TickManager == null) return;
+        if (target == null || partner == null || Find.TickManager == null) return false;
         LivingLatexLineage lineage = suit?.TryGetComp<Comp_LivingLatexSuit>()?.lineage ?? LivingLatexLineage.None;
         HediffComp_LatexAssimilation ctrl = LatexAssimilationSystem.GetOrCreateController(target, partner, lineage);
-        if (ctrl == null) return;
+        if (ctrl == null) return false;
 
         int now = Find.TickManager.TicksGame;
-        if (now - ctrl.lastMutualSexBurstTick < MutualSexCooldownTicks) return;
+        if (now - ctrl.lastMutualSexBurstTick < MutualSexCooldownTicks) return false;
         ctrl.lastMutualSexBurstTick = now;
 
         if (ctrl.cachedIsFullyAssimilated)
         {
             LatexCommonUtil.ApplyTimedHediff(target, MilkCumDefOf.MilkCum_LatexMutualAfterglow, AfterglowDurationTicks);
-            return;
+            return true;
         }
 
         LatexAssimilationSystem.AdvanceActiveLayer(target, ctrl, MutualSexBurstEssence, consumeFluid: null);
         LatexAssimilationSystem.RefreshControllerState(target, ctrl);
+        return true;
     }
 
     public static void OnPartnerStageTransition(Pawn transitionedPawn)

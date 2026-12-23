@@ -68,7 +68,7 @@ public class Comp_PortableVaginaPump : Comp_PortableGenitalPumpBase
         Hediff cumf = CumflationUtility.TryGetCumflationHediff(wearer);
         if (cumf == null || cumf.Severity <= 0f) return;
 
-        SexFluidDef cumFluid = ResolveCumflationFluid(cumf);
+        SexFluidDef cumFluid = ResolveCumflationFluid(cumf, out Pawn cumProducer);
         if (cumFluid == null || !GatheringUtility.TryGetItemStep(cumFluid, out _, out _))
             cumFluid = DefOfs.Cum;
         if (cumFluid == null) return;
@@ -83,14 +83,18 @@ public class Comp_PortableVaginaPump : Comp_PortableGenitalPumpBase
         CumflationUtility.DrainCumflation(wearer, cumf, severityDrain);
 
         float gained = perSeverity * severityDrain * Cumpilation.Leaking.Settings.DeflateMult * 0.2f;
-        EmitFluidNow(wearer, cumFluid, gained, wearer);
+        EmitFluidNow(wearer, cumFluid, gained, cumProducer);
     }
 
-    static SexFluidDef ResolveCumflationFluid(Hediff cumf)
+    static SexFluidDef ResolveCumflationFluid(Hediff cumf, out Pawn producer)
     {
+        producer = null;
         IEnumerable<FluidSource> sources = cumf.TryGetComp<HediffComp_SourceStorage>()?.sources;
         if (sources != null && sources.TryRandomElementByWeight(s => s.amount, out FluidSource chosen) && chosen.fluid != null)
+        {
+            producer = chosen.pawn;
             return chosen.fluid;
+        }
         return DefOfs.Cum;
     }
 }

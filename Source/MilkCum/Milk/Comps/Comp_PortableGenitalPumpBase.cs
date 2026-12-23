@@ -386,7 +386,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         if (amount > 1e-4f)
         {
             pendingFluid ??= new List<PendingPumpFluid>();
-            pendingFluid.Add(new PendingPumpFluid { fluid = fluid, source = cumProducerStamp ?? wearer, amount = amount });
+            pendingFluid.Add(new PendingPumpFluid { fluid = fluid, source = cumProducerStamp, amount = amount });
         }
     }
 
@@ -400,7 +400,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         const float perItem = PortablePumpBedDrainHelper.FluidPerBottledItem;
         float amount = buffer / fluidPerItem * perItem;
         if (amount <= 0f) return true;
-        if (!PumpExternalConnectionUtility.TryRouteFluid(wearer, KindForItem(itemDef), amount, stampProducer ?? wearer, null, out float unrouted))
+        if (!PumpExternalConnectionUtility.TryRouteFluid(wearer, KindForItem(itemDef), amount, stampProducer, null, out float unrouted))
             return false;
         buffer = Mathf.Clamp(unrouted / perItem * fluidPerItem, 0f, buffer);
         if (buffer <= 1e-4f) buffer = 0f;
@@ -422,7 +422,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         }
         // 便携泵不存液：不足 1 件的零头也立即送出（床边站可记零头，否则落地），泵内不保留
         if (buffer > 1e-4f && fluidPerItem > 0f)
-            FlushRemainderOut(wearer, KindForItem(itemDef), buffer / fluidPerItem * PortablePumpBedDrainHelper.FluidPerBottledItem, cumProducerStamp ?? wearer, fluid);
+            FlushRemainderOut(wearer, KindForItem(itemDef), buffer / fluidPerItem * PortablePumpBedDrainHelper.FluidPerBottledItem, cumProducerStamp, fluid);
         buffer = 0f;
     }
 
@@ -444,15 +444,15 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
 
     void AccumulateAndEmit(Pawn wearer, SexFluidDef fluid, float gained)
     {
-        EmitFluidNow(wearer, fluid, gained);
+        EmitFluidNow(wearer, fluid, gained, wearer);
     }
 
     /// <summary>返回未送出的比例（0～1）；&gt;0 表示对连暂停或部分入袋，调用方折回缓冲。</summary>
     float EmitOne(Pawn wearer, ThingDef itemDef, Pawn cumProducerStamp = null, SexFluidDef fluid = null)
     {
         if (itemDef == null) return 0f;
-        Pawn stampProducer = cumProducerStamp ?? wearer;
-        bool setHook = cumProducerStamp != null;
+        Pawn stampProducer = cumProducerStamp;
+        bool setHook = stampProducer != null;
         if (setHook)
             CumpilationIntegration.CumProducerForNextSpawn = stampProducer;
         Thing thing;

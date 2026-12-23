@@ -79,12 +79,12 @@ class JobDriver_DeflateDirty : JobDriver_DeflateClean
         base.DoDeflate();
         IEnumerable<FluidSource> sources = cumflationHediff?.TryGetComp<HediffComp_SourceStorage>()?.sources;
         if (sources != null && sources.TryRandomElementByWeight(source => source.amount, out FluidSource chosenFluid))
-            SpawnFilth(chosenFluid.fluid);
+            SpawnFilth(chosenFluid.fluid, chosenFluid.pawn);
         else
-            SpawnFilth(DefOfs.Cum);
+            SpawnFilth(DefOfs.Cum, null);
     }
 
-    private void SpawnFilth(SexFluidDef fluid)
+    private void SpawnFilth(SexFluidDef fluid, Pawn producer)
     {
         if (pawn?.Map == null) return;
         amountDeflated += CumflationUtility.FluidAmountRequiredToCumflatePawn(pawn, fluid) * 0.01f * Settings.LeakMult;
@@ -92,7 +92,7 @@ class JobDriver_DeflateDirty : JobDriver_DeflateClean
         while (amountDeflated >= fluidPerFilth)
         {
             FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, fluid.filth);
-            FilthProducerRegistry.Record(pawn.Map, pawn.Position, fluid.filth, pawn);
+            FilthProducerRegistry.Record(pawn.Map, pawn.Position, fluid.filth, producer);
             amountDeflated -= fluidPerFilth;
         }
     }

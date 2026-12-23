@@ -143,10 +143,8 @@ public static class PortablePumpBedDrainHelper
         if (!TryGetBottledItem(kind, source, out ThingDef itemDef)) return stored;
 
         float per = FluidPerBottledItem;
-        float rem = storage.GetFluidRemainder(kind);
-        Pawn remSource = rem > 0.00001f ? storage.GetFluidRemainderSource(kind) : source;
-        if (rem > 0.00001f && remSource != null && remSource != source)
-            return stored; // 不同产主零头不混算
+        float rem = storage.GetFluidRemainder(kind, source);
+        Pawn remSource = source;
         float pool = rem + left;
         int want = (int)Mathf.Floor(pool / per + 0.0001f);
         int made = 0;

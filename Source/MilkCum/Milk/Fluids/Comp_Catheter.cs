@@ -47,6 +47,8 @@ public class Comp_Catheter : ThingComp
     {
         if (valveOpen == open) return;
         valveOpen = open;
+        if (!open && Wearer != null)
+            CatheterLinkUtility.SetAutoLinkPaused(Wearer, true);
         Window_ProducerRestrictions.NotifyStateChanged(Wearer);
     }
 

@@ -39,8 +39,7 @@ public class Comp_BedsideStationStorage : ThingComp, IThingHolder
     /// <summary>0～1：满=冷藏，空=常温。断电后缓慢衰减。</summary>
     float coldCharge;
     /// <summary>站内按瓶装物折算后不足 1 件的液体余量（按液体种类），避免零头丢失。</summary>
-    Dictionary<int, float> fluidRemainder = new Dictionary<int, float>();
-    Dictionary<int, Pawn> fluidRemainderSource = new Dictionary<int, Pawn>();
+    Dictionary<string, float> fluidRemainder = new Dictionary<string, float>();
 
     public CompProperties_BedsideStationStorage Props => (CompProperties_BedsideStationStorage)props;
 
@@ -95,45 +94,73 @@ public class Comp_BedsideStationStorage : ThingComp, IThingHolder
         return false;
     }
 
+    static string RemainderKey(MilkCum.Milk.Fluids.InfusedFluidKind kind, Pawn source)
+        => ((int)kind) + ":" + (source?.thingIDNumber ?? 0);
+
     public float GetFluidRemainder(MilkCum.Milk.Fluids.InfusedFluidKind kind)
-        => fluidRemainder != null && fluidRemainder.TryGetValue((int)kind, out float v) ? Mathf.Max(0f, v) : 0f;
+    {
+        if (fluidRemainder == null) return 0f;
+        float sum = 0f;
+        string prefix = ((int)kind) + ":";
+        foreach (var kv in fluidRemainder)
+            if (kv.Key != null && kv.Key.StartsWith(prefix))
+                sum += Mathf.Max(0f, kv.Value);
+        return sum;
+    }
+
+    public float GetFluidRemainder(MilkCum.Milk.Fluids.InfusedFluidKind kind, Pawn source)
+        => fluidRemainder != null && fluidRemainder.TryGetValue(RemainderKey(kind, source), out float v) ? Mathf.Max(0f, v) : 0f;
 
     public Pawn GetFluidRemainderSource(MilkCum.Milk.Fluids.InfusedFluidKind kind)
-        => fluidRemainderSource != null && fluidRemainderSource.TryGetValue((int)kind, out Pawn s) ? s : null;
+    {
+        if (fluidRemainder == null) return null;
+        string prefix = ((int)kind) + ":";
+        foreach (var kv in fluidRemainder)
+        {
+            if (kv.Key == null || !kv.Key.StartsWith(prefix) || kv.Value <= 0.00001f) continue;
+            int colon = kv.Key.IndexOf(':');
+            if (colon < 0 || !int.TryParse(kv.Key.Substring(colon + 1), out int id) || id == 0) continue;
+            return FindProducerById(id);
+        }
+        return null;
+    }
 
     public void SetFluidRemainder(MilkCum.Milk.Fluids.InfusedFluidKind kind, float value, Pawn source)
     {
-        fluidRemainder ??= new Dictionary<int, float>();
-        fluidRemainderSource ??= new Dictionary<int, Pawn>();
+        fluidRemainder ??= new Dictionary<string, float>();
+        string key = RemainderKey(kind, source);
         if (value <= 0.00001f)
         {
-            fluidRemainder.Remove((int)kind);
-            fluidRemainderSource.Remove((int)kind);
+            fluidRemainder.Remove(key);
             return;
         }
-        fluidRemainder[(int)kind] = value;
-        if (source != null) fluidRemainderSource[(int)kind] = source;
-        else fluidRemainderSource.Remove((int)kind);
+        fluidRemainder[key] = value;
+    }
+
+    static Pawn FindProducerById(int id)
+    {
+        foreach (Pawn p in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
+            if (p != null && p.thingIDNumber == id) return p;
+        return null;
     }
 
     /// <summary>清掉产主缺失/无效的液体零头。</summary>
     public void PurgeProducerlessRemainders()
     {
         if (fluidRemainder == null || fluidRemainder.Count == 0) return;
-        List<int> remove = null;
+        List<string> remove = null;
         foreach (var kv in fluidRemainder)
         {
+            int colon = kv.Key?.IndexOf(':') ?? -1;
             Pawn src = null;
-            fluidRemainderSource?.TryGetValue(kv.Key, out src);
+            if (colon >= 0 && int.TryParse(kv.Key.Substring(colon + 1), out int id) && id != 0)
+                src = FindProducerById(id);
             if (kv.Value <= 0.00001f || !MilkCum.Milk.Fluids.FluidProducerUtility.IsValidProducer(src))
-                (remove ??= new List<int>()).Add(kv.Key);
+                (remove ??= new List<string>()).Add(kv.Key);
         }
         if (remove == null) return;
         for (int i = 0; i < remove.Count; i++)
-        {
             fluidRemainder.Remove(remove[i]);
-            fluidRemainderSource?.Remove(remove[i]);
-        }
     }
 
     /// <summary>收入一份未生成的产出；满库或不可收时返回 false，由调用方落地。</summary>
@@ -210,12 +237,10 @@ public class Comp_BedsideStationStorage : ThingComp, IThingHolder
         base.PostExposeData();
         Scribe_Deep.Look(ref innerContainer, "emStationStorage", this);
         Scribe_Values.Look(ref coldCharge, "MilkCum.StationColdCharge", 0f);
-        Scribe_Collections.Look(ref fluidRemainder, "MilkCum.StationFluidRemainder", LookMode.Value, LookMode.Value);
-        Scribe_Collections.Look(ref fluidRemainderSource, "MilkCum.StationFluidRemainderSource", LookMode.Value, LookMode.Reference);
+        Scribe_Collections.Look(ref fluidRemainder, "MilkCum.StationFluidRemainderByProducer", LookMode.Value, LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
-            fluidRemainder ??= new Dictionary<int, float>();
-            fluidRemainderSource ??= new Dictionary<int, Pawn>();
+            fluidRemainder ??= new Dictionary<string, float>();
             PurgeProducerlessRemainders();
         }
         if (Scribe.mode == LoadSaveMode.PostLoadInit)

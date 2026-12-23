@@ -55,6 +55,10 @@ public sealed class AccessGateSession
     public bool RemovedPlug;
     public bool ResumeBreastPump;
     public bool ResumeGenitalPump;
+    public bool SavedNanoBreastPump;
+    public bool SavedNanoGenitalPump;
+    public NanoPumpMode SavedNanoBreastPumpMode;
+    public NanoPumpMode SavedNanoGenitalPumpMode;
     public Apparel TempUnlockedCatheter;
     public Apparel TempUnlockedStandalonePlug;
     // 真解锁 + 真脱除的记录：仅在 TryPrepare 中途失败回滚时撤销；正常结束不撤销。
@@ -642,6 +646,7 @@ public static class AccessGate
         session.OpenedBreasts = session.OpenedGenitals = session.OpenedAnus = session.OpenedUrethra = false;
         session.RemovedPlug = false;
         session.ResumeBreastPump = session.ResumeGenitalPump = false;
+        session.SavedNanoBreastPump = session.SavedNanoGenitalPump = false;
         session.TempUnlockedCatheter = null;
         session.TempUnlockedStandalonePlug = null;
         session.ClearedPartLocks.Clear();
@@ -672,12 +677,13 @@ public static class AccessGate
                     nano.SetBreastsLocked(false);
                     session.ClearedPartLocks.Add(AccessGatePart.Breasts);
                 }
-                if (!nano.OpenBreasts && nano.SetOpening(breasts: true, byKeyholder: true))
-                    session.OpenedBreasts = true;
-            }
-            else if (!NanoBodysuitUtility.TryOpenBodyForAccess(target, NanoBodyForm.Robe, out _))
-            {
-                // 无纳米衣或形态切换失败时不硬失败
+                if (!nano.OpenBreasts)
+                {
+                    session.SavedNanoBreastPump = true;
+                    session.SavedNanoBreastPumpMode = nano.BreastPumpMode;
+                    if (nano.SetOpening(breasts: true, byKeyholder: true))
+                        session.OpenedBreasts = true;
+                }
             }
             if (session.RemovedGear.Count > 0)
                 RjwBondageHelper.TryGiveKeyholderRelief(actor, target);
@@ -699,8 +705,13 @@ public static class AccessGate
                     session.ClearedPartLocks.Add(AccessGatePart.Genitals);
                 }
                 // 忽略主锁
-                if (!nano.OpenGenitals && nano.SetOpening(genitals: true, byKeyholder: true))
-                    session.OpenedGenitals = true;
+                if (!nano.OpenGenitals)
+                {
+                    session.SavedNanoGenitalPump = true;
+                    session.SavedNanoGenitalPumpMode = nano.GenitalPumpMode;
+                    if (nano.SetOpening(genitals: true, byKeyholder: true))
+                        session.OpenedGenitals = true;
+                }
             }
             if (session.RemovedGear.Count > 0)
                 RjwBondageHelper.TryGiveKeyholderRelief(actor, target);
@@ -905,9 +916,17 @@ public static class AccessGate
         if (session.OpenedAnus && nano != null)
             nano.SetOpening(anus: false, byKeyholder: true);
         if (session.OpenedGenitals && nano != null)
+        {
             nano.SetOpening(genitals: false, byKeyholder: true);
+            if (session.SavedNanoGenitalPump)
+                nano.SetGenitalPumpMode(session.SavedNanoGenitalPumpMode, byKeyholder: true);
+        }
         if (session.OpenedBreasts && nano != null)
+        {
             nano.SetOpening(breasts: false, byKeyholder: true);
+            if (session.SavedNanoBreastPump)
+                nano.SetBreastPumpMode(session.SavedNanoBreastPumpMode, byKeyholder: true);
+        }
 
         if (session.RemovedPlug && nano != null)
             nano.SetPlugWorn(true, byKeyholder: true);
@@ -923,6 +942,7 @@ public static class AccessGate
         session.OpenedBreasts = session.OpenedGenitals = session.OpenedAnus = session.OpenedUrethra = false;
         session.RemovedPlug = false;
         session.ResumeBreastPump = session.ResumeGenitalPump = false;
+        session.SavedNanoBreastPump = session.SavedNanoGenitalPump = false;
         session.TempUnlockedCatheter = null;
         session.TempUnlockedStandalonePlug = null;
         // 正常结束：真解锁/真脱除保持不变，只丢弃记录

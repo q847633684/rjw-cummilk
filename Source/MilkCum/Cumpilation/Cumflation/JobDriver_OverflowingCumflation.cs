@@ -22,8 +22,8 @@ public class JobDriver_OverflowingCumflation : JobDriver
     protected override IEnumerable<Toil> MakeNewToils()
     {
         orientation = GetRandomOrientation();
-        Hediff cumflationHediff_for_debug = CumflationUtility.GetOrCreateCumflationHediff(pawn);
-        ModLog.Debug($"{this.pawn} got over-inflated and has Cumflation Severity {cumflationHediff_for_debug.Severity} - spraying cum until reaching severity 1.0");
+        Hediff cumflationHediff_for_debug = CumflationUtility.TryGetCumflationHediff(pawn);
+        ModLog.Debug($"{this.pawn} got over-inflated and has Cumflation Severity {cumflationHediff_for_debug?.Severity ?? 0f} - spraying cum until reaching severity 1.0");
         ModLog.Debug($"\tSpraying from {this.pawn}@{this.pawn.PositionHeld} towards {orientation}");
 
         int spawned_filth = 0;
@@ -76,7 +76,7 @@ public class JobDriver_OverflowingCumflation : JobDriver
         IntVec3 filthPosition = GetRandomNearbyPosition(maxDistance);
 
         FilthMaker.TryMakeFilth(filthPosition, pawn.Map, chosenFluid.fluid.filth);
-        FilthProducerRegistry.Record(pawn.Map, filthPosition, chosenFluid.fluid.filth, pawn);
+        FilthProducerRegistry.Record(pawn.Map, filthPosition, chosenFluid.fluid.filth, chosenFluid.pawn);
     }
 
     private IntVec3 GetRandomNearbyPosition(int maxDistance = 3, int retries = 6)

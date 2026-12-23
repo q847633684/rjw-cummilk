@@ -384,6 +384,17 @@ public static partial class DubsBadHygieneCompat
     // ─── 模块 D：污水管网排污反射软桥 ────────────────────────────────────────
 
 
+    /// <summary>DBH 膀胱未空才允许导尿管产原生尿。无 DBH 返回 false。</summary>
+    public static bool HasDrainableUrine(Pawn pawn)
+    {
+        if (pawn?.needs == null || !IsDubsBadHygieneActive()) return false;
+        EnsureResolved();
+        if (_cachedBladderNeedDef == null) return false;
+        Need bladder = pawn.needs.TryGetNeed(_cachedBladderNeedDef);
+        // DBH 如厕后膀胱回升，低值表示还有尿。
+        return bladder != null && bladder.CurLevelPercentage < 0.99f;
+    }
+
     /// <summary>低挂引流时减轻 DBH 膀胱压力；无 DBH 时 no-op。</summary>
     public static void TryRelieveBladder(Pawn pawn, float amount01)
     {

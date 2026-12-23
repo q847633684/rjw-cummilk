@@ -36,6 +36,8 @@ public static class CatheterLinkUtility
     /// <summary>上一 tick 是否醒着，用于检测自然醒（不存档）。</summary>
     static readonly Dictionary<int, bool> LastAwake = new();
     static readonly Dictionary<int, int> LastWakeNudgeTick = new();
+    static readonly Dictionary<int, Pawn> PawnById = new();
+    static readonly Dictionary<int, int> LastLinkTick = new();
     public const float NaturalWakeRestMin = 0.9f;
     public const float WakePartnerRestMin = 0.75f;
     public const float WakePartnerChance = 0.35f;
@@ -104,6 +106,8 @@ public static class CatheterLinkUtility
         int now = Find.TickManager.TicksGame;
         if (now - _lastScanTick < ScanIntervalTicks) return;
         _lastScanTick = now;
+        RebuildPawnIndex();
+        PruneStaleIds();
         List<Map> maps = Find.Maps;
         if (maps == null) return;
         for (int m = 0; m < maps.Count; m++)
@@ -112,6 +116,10 @@ public static class CatheterLinkUtility
 
     public static void TickLinkedPair(Pawn pawn, int rareTicks)
     {
+        if (pawn == null) return;
+        int nowTick = Find.TickManager?.TicksGame ?? 0;
+        if (LastLinkTick.TryGetValue(pawn.thingIDNumber, out int last) && last == nowTick) return;
+        LastLinkTick[pawn.thingIDNumber] = nowTick;
         if (!TryGetActiveLink(pawn, out Pawn partner) || partner == null) return;
         if (pawn.thingIDNumber > partner.thingIDNumber) return;
 
@@ -218,6 +226,7 @@ public static class CatheterLinkUtility
         var src = FluidInfusionUtility.TryGet(from, FluidInfusionChamber.Bladder);
         if (src == null || src.TotalAmount <= 0f)
         {
+            if (!DubsBadHygieneCompat.HasDrainableUrine(from)) return;
             // 原生尿：只推自己的；对方满则改存袋/床边，不漏地、不停泵
             float urine = amount * 0.5f;
             var dst = FluidInfusionUtility.TryGet(to, FluidInfusionChamber.Bladder);
@@ -473,9 +482,14 @@ public static class CatheterLinkUtility
     }
 
     /// <summary>互绑完全乳胶体互挂对方活性乳胶袋：共鸣 ×2 + 跨房微量饱腹。</summary>
+    static readonly Dictionary<int, int> LastResonanceTick = new();
+
     public static void TickMutualLatexBagResonance(Pawn pawn, int rareTicks)
     {
         if (pawn == null) return;
+        int nowTick = Find.TickManager?.TicksGame ?? 0;
+        if (LastResonanceTick.TryGetValue(pawn.thingIDNumber, out int last) && last == nowTick) return;
+        LastResonanceTick[pawn.thingIDNumber] = nowTick;
         if (!LatexDualResonanceHelper.TryGetMutualPartner(pawn, out Pawn partner, out _, out _)) return;
         if (!FluidInfusionUtility.IsFullyAssimilated(pawn) || !FluidInfusionUtility.IsFullyAssimilated(partner)) return;
         if (!CatheterUtility.IsFlowPathActive(pawn, out var hangA) || hangA != BagHangPosition.HighInfuse) return;
@@ -647,6 +661,9 @@ public static class CatheterLinkUtility
         LinkSessionTicks.Clear();
         LastAwake.Clear();
         LastWakeNudgeTick.Clear();
+        PawnById.Clear();
+        LastLinkTick.Clear();
+        LastResonanceTick.Clear();
         _lastScanTick = -999;
     }
 
@@ -712,17 +729,63 @@ public static class CatheterLinkUtility
         }
     }
 
-static Pawn FindPawnById(int id)
+    static void RebuildPawnIndex()
     {
-        List<Map> maps = Find.Maps;
-        if (maps == null) return null;
-        for (int i = 0; i < maps.Count; i++)
+        PawnById.Clear();
+        foreach (Pawn p in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
         {
-            var list = maps[i]?.mapPawns?.AllPawnsSpawned;
-            if (list == null) continue;
-            for (int j = 0; j < list.Count; j++)
-                if (list[j] != null && list[j].thingIDNumber == id) return list[j];
+            if (p != null) PawnById[p.thingIDNumber] = p;
         }
-        return null;
+    }
+
+    static void PruneStaleIds()
+    {
+        PruneDict(LinkTicksAccum);
+        PruneDict(LastLinkedTick);
+        PruneDict(LastWakeNudgeTick);
+        PruneDict(LinkSessionTicks);
+        PruneBoolDict(LastAwake);
+        if (AutoLinkPaused.Count > 0)
+        {
+            List<int> drop = null;
+            foreach (int id in AutoLinkPaused)
+                if (!PawnById.ContainsKey(id))
+                    (drop ??= new List<int>()).Add(id);
+            if (drop != null)
+                for (int i = 0; i < drop.Count; i++)
+                    AutoLinkPaused.Remove(drop[i]);
+        }
+    }
+
+    static void PruneDict(Dictionary<int, int> dict)
+    {
+        if (dict == null || dict.Count == 0) return;
+        List<int> drop = null;
+        foreach (var kv in dict)
+            if (!PawnById.ContainsKey(kv.Key))
+                (drop ??= new List<int>()).Add(kv.Key);
+        if (drop == null) return;
+        for (int i = 0; i < drop.Count; i++)
+            dict.Remove(drop[i]);
+    }
+
+    static void PruneBoolDict(Dictionary<int, bool> dict)
+    {
+        if (dict == null || dict.Count == 0) return;
+        List<int> drop = null;
+        foreach (var kv in dict)
+            if (!PawnById.ContainsKey(kv.Key))
+                (drop ??= new List<int>()).Add(kv.Key);
+        if (drop == null) return;
+        for (int i = 0; i < drop.Count; i++)
+            dict.Remove(drop[i]);
+    }
+
+    static Pawn FindPawnById(int id)
+    {
+        if (PawnById.TryGetValue(id, out Pawn cached) && cached != null && !cached.Dead)
+            return cached;
+        RebuildPawnIndex();
+        return PawnById.TryGetValue(id, out Pawn p) ? p : null;
     }
 }

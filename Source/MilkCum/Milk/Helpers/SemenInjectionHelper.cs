@@ -34,6 +34,9 @@ public static class SemenInjectionHelper
             FluidUtility.StoreFluidSource(cumf, sample.donor, Cumpilation.DefOfs.Cum, InjectionFluidAmount);
             if (cumf.Severity >= 0.6f)
                 CumflationUtility.GiveCumflationThoughts(recipient);
+            if (cumf.Severity > 1.01f)
+                CumflationUtility.TryQueueOverflowingCumflation(recipient);
+            MilkCum.Compat.RjwGenesCompat.NotifyExternalInflation(recipient);
         }
 
         if (sample.EffectiveVitality() > 0.001f)

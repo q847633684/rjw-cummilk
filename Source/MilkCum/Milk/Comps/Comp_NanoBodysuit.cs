@@ -46,9 +46,8 @@ public class Comp_NanoBodysuit : ThingComp
     bool aiOpenedBreasts;
     bool aiOpenedGenitals;
     bool aiOpenedAnus;
-    // 肛塞是否佩戴：与后庭开口 openAnus 分开保存。旧档没有此项时按旧规则（有身体且后庭未开口 = 戴着）迁移。
+    // 肛塞是否佩戴：与后庭开口 openAnus 分开保存。
     bool plugWorn = true;
-    bool plugWornSaved;
 
     CompProperties_NanoBodysuit Props => (CompProperties_NanoBodysuit)props;
 
@@ -109,11 +108,7 @@ public class Comp_NanoBodysuit : ThingComp
         Scribe_Values.Look(ref lastBodyNeedTick, "MilkCum.NanoLastBodyNeed", -99999);
         Scribe_Values.Look(ref lastMouthNeedTick, "MilkCum.NanoLastMouthNeed", -99999);
         Scribe_Values.Look(ref addedPlug, "MilkCum.NanoAddedPlug", false);
-        Scribe_Values.Look(ref plugWorn, "MilkCum.NanoPlugWorn", false);
-        if (Scribe.mode == LoadSaveMode.LoadingVars)
-            plugWornSaved = Scribe.loader?.curXmlParent?["MilkCum.NanoPlugWorn"] != null;
-        if (Scribe.mode == LoadSaveMode.PostLoadInit && !plugWornSaved)
-            plugWorn = bodyForm != NanoBodyForm.None && !openAnus;
+        Scribe_Values.Look(ref plugWorn, "MilkCum.NanoPlugWorn", false, forceSave: true);
         Scribe_Values.Look(ref bodyOpenedByAi, "MilkCum.NanoBodyAi", false);
         Scribe_Values.Look(ref hoodOpenedByAi, "MilkCum.NanoHoodAi", false);
         Scribe_Values.Look(ref aiOpenedBreasts, "MilkCum.NanoAiOpenBreasts", false);
@@ -428,6 +423,8 @@ public class Comp_NanoBodysuit : ThingComp
         if (!byKeyholder && IsCatheterControlLocked) return;
         if (catheterValveOpen == open) return;
         catheterValveOpen = open;
+        if (!open && Suit?.Wearer != null)
+            MilkCum.Milk.Fluids.CatheterLinkUtility.SetAutoLinkPaused(Suit.Wearer, true);
         MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(Suit?.Wearer);
     }
 
