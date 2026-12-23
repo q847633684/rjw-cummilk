@@ -42,13 +42,20 @@ public static class EcoSocialHelper
         var worn = pawn.apparel.WornApparel;
         for (int i = 0; i < worn.Count; i++)
         {
-            var groups = worn[i]?.def?.apparel?.bodyPartGroups;
+            Apparel ap = worn[i];
+            if (ap?.def == null) continue;
+            if (IsS16NippleSticker(ap.def.defName))
+                return true;
+            var groups = ap.def.apparel?.bodyPartGroups;
             if (groups == null) continue;
             if (groups.Contains(BodyPartGroupDefOf.Torso) || (chest != null && groups.Contains(chest)))
                 return true;
         }
         return false;
     }
+
+    static bool IsS16NippleSticker(string defName)
+        => defName is "S16_RoundStickers" or "S16_BlackStickers" or "S16_StickersC";
 
     static void TryWetClothesThought(Pawn pawn)
     {

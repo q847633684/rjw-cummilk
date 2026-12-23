@@ -65,6 +65,7 @@ public sealed class FluidAccessSnapshot
     public string BreastFooter;
     public string BreastStatusCapsule;
     public string BreastAssimBadge;
+    public string BreastCardWarn;
     public string BreastHealthPermanent;
     public string BreastHealthTemp;
     public string BreastLockBlock;
@@ -89,11 +90,13 @@ public sealed class FluidAccessSnapshot
     public string GenitalSemenFooter;
     public string GenitalSemenHealthPermanent;
     public string GenitalSemenHealthTemp;
+    public string GenitalSemenCardWarn;
     public string GenitalVaginaTitle;
     public string GenitalVaginaBody;
     public string GenitalVaginaFooter;
     public string GenitalVaginaHealthPermanent;
     public string GenitalVaginaHealthTemp;
+    public string GenitalVaginaCardWarn;
 
     public string BladderTitle;
     public string BladderBody;
@@ -391,6 +394,24 @@ public sealed class FluidAccessSnapshot
 
         s.BreastLockBlock = BuildLockBlock(pawn, nano, "breasts");
         s.BreastDeviceBlock = BuildDeviceBlock(pawn, nano, "breasts");
+        string breastWarn = KcdPiercingFluidAccessHelper.BreastCardWarning(pawn);
+        s.BreastCardWarn = breastWarn;
+        if (!breastWarn.NullOrEmpty())
+            s.BreastBody = breastWarn + "\n" + (s.BreastBody ?? "");
+        if (s.BreastHealthPermanent != null)
+        {
+            var kcdLines = new List<string> { s.BreastHealthPermanent };
+            KcdPiercingFluidAccessHelper.AppendBreastDetailLines(pawn, kcdLines);
+            if (kcdLines.Count > 1)
+                s.BreastHealthPermanent = string.Join("\n", kcdLines);
+        }
+        else
+        {
+            var kcdOnly = new List<string>(2);
+            KcdPiercingFluidAccessHelper.AppendBreastDetailLines(pawn, kcdOnly);
+            if (kcdOnly.Count > 0)
+                s.BreastHealthPermanent = string.Join("\n", kcdOnly);
+        }
         // 临时状态：左右乳实时充盈、涨奶、泵刺激兴奋（全部取自真实字段）
         var bTemp = new List<string>(3);
         if (lactating && comp != null)
@@ -512,8 +533,14 @@ public sealed class FluidAccessSnapshot
                     if (h != null) try { semPerm = JoinTips(semPerm, GenitalStateSync.BuildPenisStateTip(pawn, h)); } catch { }
                 }
             }
-            s.GenitalSemenHealthPermanent = semPerm;
+            var semLines = semPerm != null ? new List<string> { semPerm } : new List<string>(4);
+            KcdPiercingFluidAccessHelper.AppendGenitalSemenDetailLines(pawn, semLines);
+            s.GenitalSemenHealthPermanent = semLines.Count > 0 ? string.Join("\n", semLines) : null;
             s.GenitalSemenHealthTemp = null;
+            string semWarn = KcdPiercingFluidAccessHelper.GenitalSemenCardWarning(pawn);
+            s.GenitalSemenCardWarn = semWarn;
+            if (!semWarn.NullOrEmpty())
+                s.GenitalSemenBody = semWarn + "\n" + (s.GenitalSemenBody ?? "");
         }
 
         if (s.ShowGenitalsVagina)
@@ -549,8 +576,14 @@ public sealed class FluidAccessSnapshot
                 vagTemp = JoinTips(vagTemp, "MilkCum.FluidAccessInfectionRisk".Translate(wombInfRisk.ToStringPercent()));
             if (wombSev >= FluidInfusionUtility.ExtremeMin)
                 vagTemp = JoinTips(vagTemp, "MilkCum.FluidAccessLeakWarn".Translate());
-            s.GenitalVaginaHealthPermanent = vagPerm;
+            var vagLines = vagPerm != null ? new List<string> { vagPerm } : new List<string>(6);
+            KcdPiercingFluidAccessHelper.AppendGenitalVaginaDetailLines(pawn, vagLines);
+            s.GenitalVaginaHealthPermanent = vagLines.Count > 0 ? string.Join("\n", vagLines) : null;
             s.GenitalVaginaHealthTemp = vagTemp;
+            string vagWarn = KcdPiercingFluidAccessHelper.GenitalVaginaCardWarning(pawn);
+            s.GenitalVaginaCardWarn = vagWarn;
+            if (!vagWarn.NullOrEmpty())
+                s.GenitalVaginaBody = vagWarn + "\n" + (s.GenitalVaginaBody ?? "");
         }
 
         s.GenitalBody = s.ShowGenitalsSemen ? s.GenitalSemenBody : s.GenitalVaginaBody;
@@ -935,12 +968,16 @@ public sealed class FluidAccessSnapshot
         {
             bool pumpOn = nano != null && nano.GenitalPumpMode != NanoPumpMode.Off && !nano.OpenGenitals;
             Apparel standaloneGenital = nano != null && pumpOn ? null : StandaloneGenitalPumpOf(pawn);
+            Apparel genitalVibe = FindWornGenitalVibrator(pawn);
             if (standaloneGenital != null)
             {
-                device = standaloneGenital.LabelCap;
+                var parts = new List<string>(3);
+                parts.Add(standaloneGenital.LabelCap);
+                if (genitalVibe != null) parts.Add(genitalVibe.LabelCap);
+                device = string.Join(" · ", parts);
                 Comp_PortableGenitalPumpBase gpc = standaloneGenital.TryGetComp<Comp_PortableGenitalPumpBase>();
                 bool gOn = gpc?.AutoPump == true;
-                status = gOn
+                status = gOn || genitalVibe != null
                     ? "MilkCum.FluidAccessDevActive".Translate()
                     : "MilkCum.FluidAccessDevInactive".Translate();
                 if (gOn)
@@ -948,14 +985,18 @@ public sealed class FluidAccessSnapshot
                         ? "MilkCum.FluidAccessPumpForced".Translate()
                         : "MilkCum.FluidAccessPumpBasic".Translate();
             }
-            else if (pumpOn)
+            else if (pumpOn || genitalVibe != null)
             {
-                var parts = new List<string>(2);
+                var parts = new List<string>(3);
                 if (!coverLab.NullOrEmpty()) parts.Add(coverLab);
-                parts.Add("MilkCum.FluidAccessBuiltinGenitalPump".Translate());
+                if (pumpOn) parts.Add("MilkCum.FluidAccessBuiltinGenitalPump".Translate());
+                if (genitalVibe != null) parts.Add(genitalVibe.LabelCap);
                 device = string.Join(" · ", parts);
-                status = "MilkCum.FluidAccessDevActive".Translate();
-                mode = Comp_NanoBodysuit.PumpModeLabel(nano.GenitalPumpMode);
+                status = pumpOn || genitalVibe != null
+                    ? "MilkCum.FluidAccessDevActive".Translate()
+                    : "MilkCum.FluidAccessDevInactive".Translate();
+                if (pumpOn)
+                    mode = Comp_NanoBodysuit.PumpModeLabel(nano.GenitalPumpMode);
             }
             contactBlocked = PartAccessUtility.Get(pawn, BodyAccessPart.Genitals).PhysicallyBlocked;
         }
@@ -964,15 +1005,20 @@ public sealed class FluidAccessSnapshot
             bool plugged = nano != null && nano.AddedPlug;
             bool blocked = false;
             try { blocked = Genital_Helper.anus_blocked(pawn); } catch { }
-            if (plugged || blocked)
+            Apparel analVibe = FindWornAnalVibrator(pawn);
+            if (plugged || blocked || analVibe != null)
             {
-                var parts = new List<string>(2);
+                var parts = new List<string>(3);
                 if (!coverLab.NullOrEmpty()) parts.Add(coverLab);
-                parts.Add(plugged
-                    ? "MilkCum.FluidAccessBuiltinAnalPlug".Translate()
-                    : "MilkCum.FluidAccessExternalAnalPlug".Translate());
+                if (plugged)
+                    parts.Add("MilkCum.FluidAccessBuiltinAnalPlug".Translate());
+                else if (blocked)
+                    parts.Add("MilkCum.FluidAccessExternalAnalPlug".Translate());
+                if (analVibe != null) parts.Add(analVibe.LabelCap);
                 device = string.Join(" · ", parts);
-                status = "MilkCum.FluidAccessDevActive".Translate();
+                status = plugged || blocked || analVibe != null
+                    ? "MilkCum.FluidAccessDevActive".Translate()
+                    : "MilkCum.FluidAccessDevInactive".Translate();
             }
             contactBlocked = PartAccessUtility.Get(pawn, BodyAccessPart.Anus).PhysicallyBlocked;
         }
@@ -1049,15 +1095,42 @@ public sealed class FluidAccessSnapshot
     {
         var worn = pawn?.apparel?.WornApparel;
         if (worn == null) return null;
-        ThingDef s16Wired = DefDatabase<ThingDef>.GetNamedSilentFail("S16_WiredNippleVibrators");
         for (int i = 0; i < worn.Count; i++)
         {
             Apparel a = worn[i];
             if (a == null) continue;
             if (a.TryGetComp<Comp_ApparelNippleVibrator>() != null)
                 return a;
-            if (s16Wired != null && a.def == s16Wired)
-                return a;
+        }
+        return FindFirstWornByDefNames(pawn, S16NippleVibratorDefs);
+    }
+
+    static Apparel FindWornGenitalVibrator(Pawn pawn)
+        => FindFirstWornByDefNames(pawn, S16GenitalVibratorDefs);
+
+    static Apparel FindWornAnalVibrator(Pawn pawn)
+        => FindFirstWornByDefNames(pawn, S16AnalVibratorDefs);
+
+    static readonly string[] S16NippleVibratorDefs =
+        { "S16_WiredNippleVibrators" };
+
+    static readonly string[] S16GenitalVibratorDefs =
+        { "S16_Vibrator", "S16_WiredVibrator", "S16_VibratorDouble", "S16_DoubleWiredVibrator" };
+
+    static readonly string[] S16AnalVibratorDefs =
+        { "S16_WiredAnalVibrator", "S16_DoubleWiredVibrator" };
+
+    static Apparel FindFirstWornByDefNames(Pawn pawn, string[] defNames)
+    {
+        var worn = pawn?.apparel?.WornApparel;
+        if (worn == null || defNames == null || defNames.Length == 0) return null;
+        for (int i = 0; i < worn.Count; i++)
+        {
+            Apparel a = worn[i];
+            if (a?.def == null) continue;
+            string dn = a.def.defName;
+            for (int j = 0; j < defNames.Length; j++)
+                if (dn == defNames[j]) return a;
         }
         return null;
     }

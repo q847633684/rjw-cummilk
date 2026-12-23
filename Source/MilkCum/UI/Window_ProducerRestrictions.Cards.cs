@@ -199,7 +199,9 @@ public partial class Window_ProducerRestrictions
             || CatheterUtility.GetWornCatheterComp(producer) != null
             || FindWornCage() != null
             || FindWornChastityBelt() != null
-            || FindWornExternalAnalPlug() != null;
+            || FindWornExternalAnalPlug() != null
+            || FindWornApparelDef("S16_ChainHarnessA") != null
+            || FindWornApparelDef("S16_NippleWristCuffs") != null;
         if (!hung && wearNanoScratch.Count == 0 && !assimRem && !hasReadOnly)
             return y;
 
@@ -284,6 +286,12 @@ public partial class Window_ProducerRestrictions
         }
         if (FindWornExternalAnalPlug() != null)
             PlacePill("MilkCum.FluidAccessWearBadgeAnalPlug".Translate(), ColReadOnlyBadge, false, null);
+        Apparel chainHarness = FindWornApparelDef("S16_ChainHarnessA");
+        if (chainHarness != null)
+            PlacePill(chainHarness.LabelCap, ColReadOnlyBadge, false, null);
+        Apparel nipCuffs = FindWornApparelDef("S16_NippleWristCuffs");
+        if (nipCuffs != null)
+            PlacePill(nipCuffs.LabelCap, ColReadOnlyBadge, false, null);
 
         bool bagClicked = DrawSterileBagOnWearStrip(row, s);
         Text.Anchor = TextAnchor.UpperLeft;
@@ -1770,6 +1778,17 @@ public partial class Window_ProducerRestrictions
             Apparel ap = producer.apparel.WornApparel[i];
             if (ap?.def is rjwex.anal_plug_def) return ap;
             if (ap?.def?.defName == "Cumpilation_Apparel_Plug") return ap;
+        }
+        return null;
+    }
+
+    Apparel FindWornApparelDef(string defName)
+    {
+        if (producer?.apparel?.WornApparel == null || defName.NullOrEmpty()) return null;
+        for (int i = 0; i < producer.apparel.WornApparel.Count; i++)
+        {
+            Apparel ap = producer.apparel.WornApparel[i];
+            if (ap?.def?.defName == defName) return ap;
         }
         return null;
     }

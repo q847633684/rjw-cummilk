@@ -773,6 +773,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         mtbDays *= Mathf.Max(0.01f, raceMultiplier);
         mtbDays *= Mathf.Max(0.01f, Pawn.GetMastitisMtbGeneMultiplier());
         mtbDays *= Mathf.Max(0.5f, EcoSocialHelper.GetWeatherMastitisMtbMult(Pawn));
+        mtbDays *= Mathf.Max(0.5f, KcdPiercingFluidAccessHelper.GetBreastMastitisMtbMult(Pawn));
         // 停药大池期：更容易堵塞/炎
         if (InPostDrugWithdrawalWindow)
             mtbDays *= 0.65f;
