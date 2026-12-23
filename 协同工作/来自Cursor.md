@@ -4,6 +4,14 @@
 
 当前仓库状态（HEAD、已落地、待办、明确不做）请以 **`STATUS.md`** 与 **`待办-代码重构与接入原版清单.md`** 为准，已完成的 12 份历史设计提案与旧待办已归档清理。
 
+## 本轮同步（2026-12-23 20:12 北京时间）
+
+- **手感·舒适满/炎症**：`ticksFullPool` 与 `UpdateInflammation` 的 P 改看更满侧「聚合满度÷聚合基础容量」，舒适线仍 0.95；回落时任一侧仍 ≥0.95 则 `ticksFullPool` 不清零（`BreastPoolSideMetrics.NextTicksFullPoolPeakSide`）。
+- **手感·湿衣**：`OnOverflow` 按本 tick `lastTickOverflowLeakLeft/Right`（`LactationPoolState.TickGrowth` 分侧漏量）累加 `ShirtWet`；两侧都无漏量仍同步双侧重试。
+- **记忆库**：`记忆库/逻辑.md`、`要点.md` 写明吸奶 `PreferHealthySides` 优先健侧，挤奶默认同对先扣更满侧。
+- **画面**：`RJWBreastVisualSync` 在对合计 ForceSize 上叠更满侧差（`ResolvePairPeakSideFill`）；`BreastWetVisualHelper` 多对低位洇湿、填充分侧鼓包、侧卧加深贴床侧（仅 East/West 可靠朝向）、床单湿斑；乳垫 `Comp_ApparelFluidAbsorb` 左右分储；走路滴奶 `OverflowWalkDripCell` 偏更湿侧邻格。
+- **编译**：`dotnet build Source/MilkCum.sln -c 1.7 -m:1` 通过，已提交 `Versions/1.7/Assemblies/MilkCum.dll`。分支 `temp/local-20261221`，未开 PR。
+
 ## 本轮同步（2026-12-23 19:24 北京时间）
 
 - **审查补漏**：右键挂/卸无菌袋也不再被导尿管或泵锁拦截。独立带锁泵开关只认实体钥。健康栏在内置阴泵关闭时也能显示内置泵文案，不再误成「自由」。本人持实体钥自挤的执行门已在 `55bdb243` 放行。

@@ -213,6 +213,9 @@ public static class MilkCumMapVisualHelper
         return mat;
     }
 
+    public static void DrawBillboardPublic(Texture2D tex, Vector3 worldPos, Vector2 size, float yawDeg, Color color, float altitude)
+        => DrawBillboard(tex, worldPos, size, yawDeg, color, altitude);
+
     static void DrawBillboard(Texture2D tex, Vector3 worldPos, Vector2 size, float yawDeg, Color color, float altitude)
     {
         if (tex == null) return;

@@ -86,6 +86,9 @@ public partial class CompMilkCumMilkable : CompMilkable
     private float overflowCapturedBuffer = 0f;
     /// <summary>关泵/密封罩内暂存（满后丢弃不外泄，叠胀痛）。</summary>
     private float breastContainmentBuffer;
+    /// <summary>本 tick 溢奶湿衣分侧漏量（进水池累计后、垫截留前）；供 OnOverflow 分侧洇湿。</summary>
+    internal float lastTickOverflowLeakLeft;
+    internal float lastTickOverflowLeakRight;
     /// <summary>走路溢奶：上一格污物采样格，换格且仍溢奶时滴渍。</summary>
     internal IntVec3 lastOverflowWalkCell = IntVec3.Invalid;
     /// <summary>妹汁覆层走路挂渍：换格留污物；洗浴/清洗身体清零。</summary>
@@ -455,7 +458,36 @@ public partial class CompMilkCumMilkable : CompMilkable
             drip += Mathf.Min(OverflowAccumulator * 0.1f, PoolModelConstants.OverflowFilthThreshold * 0.25f);
         if (drip <= 1e-5f) return;
 
-        DepositOverflowFilth(drip, applyWetShirt: false);
+        IntVec3 dripCell = OverflowWalkDripCell(pawn);
+        DepositOverflowFilthAt(drip, applyWetShirt: false, dripCell);
+    }
+
+    IntVec3 OverflowWalkDripCell(Pawn pawn)
+    {
+        IntVec3 cell = pawn.Position;
+        Map map = pawn.Map;
+        if (map == null) return cell;
+        RealisticOverflowWetHelper.GetDisplayWet(this, out float wetL, out float wetR);
+        if (Mathf.Abs(wetL - wetR) < 0.04f) return cell;
+        IntVec3 bias = WetterSideWalkBias(pawn.Rotation, wetL > wetR);
+        IntVec3 shifted = cell + bias;
+        if (shifted.InBounds(map) && shifted.Walkable(map)) return shifted;
+        shifted = cell - bias;
+        if (shifted.InBounds(map) && shifted.Walkable(map)) return shifted;
+        return cell;
+    }
+
+    static IntVec3 WetterSideWalkBias(Rot4 rot, bool wetterOnPawnRight)
+    {
+        bool right = wetterOnPawnRight;
+        return rot.AsInt switch
+        {
+            0 => right ? IntVec3.East : IntVec3.West,
+            1 => right ? IntVec3.South : IntVec3.North,
+            2 => right ? IntVec3.West : IntVec3.East,
+            3 => right ? IntVec3.North : IntVec3.South,
+            _ => IntVec3.Zero
+        };
     }
 
     /// <summary>按基础容量（maxFullness，不含撑大）刷新胃扩容缓存。</summary>

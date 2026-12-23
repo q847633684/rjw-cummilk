@@ -18,12 +18,20 @@ public static class RealisticOverflowWetHelper
     {
         if (milk?.parent is not Pawn pawn || overflowTotal <= 0f || !pawn.IsAdult()) return;
         float add = overflowTotal * WetPerOverflow;
-        GetSideLeak01(pawn, milk, out float wLeft, out float wRight);
+        float wLeft = milk.lastTickOverflowLeakLeft;
+        float wRight = milk.lastTickOverflowLeakRight;
         if (wLeft <= 0f && wRight <= 0f)
         {
             float bump = Mathf.Clamp01(add);
             milk.ShirtWetLeft = Mathf.Clamp01(milk.ShirtWetLeft + bump);
             milk.ShirtWetRight = milk.ShirtWetLeft;
+            return;
+        }
+        float leakSum = wLeft + wRight;
+        if (leakSum > 1e-6f)
+        {
+            milk.ShirtWetLeft = Mathf.Clamp01(milk.ShirtWetLeft + add * (wLeft / leakSum));
+            milk.ShirtWetRight = Mathf.Clamp01(milk.ShirtWetRight + add * (wRight / leakSum));
             return;
         }
         float mulL = SideWetMultiplier(wLeft, wRight);

@@ -574,6 +574,8 @@ public partial class CompMilkCumMilkable : CompMilkable
         breastFullness ??= new Dictionary<string, float>();
         float overflowTotal = 0f;
         float nutritionOverflowTotal = 0f;
+        lastTickOverflowLeakLeft = 0f;
+        lastTickOverflowLeakRight = 0f;
         float flowPerTickScale = basePerDay / 60000f * deltaTicks;
         SyncLeftRightFromBreastFullness(entries);
         float beforePoolTotal = leftFullness + rightFullness;
@@ -627,7 +629,10 @@ public partial class CompMilkCumMilkable : CompMilkable
                     float conditionsRight = Pawn.GetConditionsForSide(rightE.Key);
                     float flowLeft = leftE.FlowMultiplier * flowPerTickScale * conditionsLeft * pressureLeft * GetSideWeaningFlowRatio(leftE.Key) * (MilkCumSettings.enableLetdownReflex ? lactatingComp.GetLetdownReflexFlowMultiplier(leftE.Key) : 1f);
                     float flowRight = rightE.FlowMultiplier * flowPerTickScale * conditionsRight * pressureRight * GetSideWeaningFlowRatio(rightE.Key) * (MilkCumSettings.enableLetdownReflex ? lactatingComp.GetLetdownReflexFlowMultiplier(rightE.Key) : 1f);
-                    float overflow = LactationPoolState.TickGrowth(ref curLeft, ref curRight, flowLeft, flowRight, leftCap, rightCap, stretchLeft, stretchRight);
+                    float overflow = LactationPoolState.TickGrowth(ref curLeft, ref curRight, flowLeft, flowRight, leftCap, rightCap, stretchLeft, stretchRight,
+                        out float leakL, out float leakR);
+                    lastTickOverflowLeakLeft += leakL;
+                    lastTickOverflowLeakRight += leakR;
                     breastFullness[leftE.Key] = curLeft;
                     breastFullness[rightE.Key] = curRight;
                     overflowTotal += ApplyPairOverflowTraits(overflow, leftE, rightE);
@@ -645,6 +650,11 @@ public partial class CompMilkCumMilkable : CompMilkable
                         float conditionsE = Pawn.GetConditionsForSide(e.Key);
                         float flowPerTick = e.FlowMultiplier * flowPerTickScale * conditionsE * pressure * GetSideWeaningFlowRatio(e.Key) * (MilkCumSettings.enableLetdownReflex ? lactatingComp.GetLetdownReflexFlowMultiplier(e.Key) : 1f);
                         var (newFullness, overflow) = LactationPoolState.SingleBreastTickGrowth(current, flowPerTick, baseCap, stretchCap);
+                        if (overflow > 0f)
+                        {
+                            if (e.IsLeft) lastTickOverflowLeakLeft += overflow;
+                            else lastTickOverflowLeakRight += overflow;
+                        }
                         breastFullness[e.Key] = newFullness;
                         overflowTotal += ApplySingleOverflowTraits(overflow, e);
                         nutritionOverflowTotal += SingleOverflowForNutrition(overflow, e);
@@ -685,7 +695,8 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (overflowTotal > 0f)
             DubsBadHygieneCompat.ApplyFluidHygienePenalty(Pawn, 0.02f);
         // 舒适满 95%×maxFullness（含适应）；撑大硬顶另见 IsPoolFullForNutrition
-        ticksFullPool = LactationPoolState.NextTicksFullPool(leftFullness + rightFullness, ComfortFullThreshold, ticksFullPool, deltaTicks);
+        BreastPoolSideMetrics.AggregateBaseCaps(entries, adaptMult, out float aggLeftCap, out float aggRightCap);
+        ticksFullPool = BreastPoolSideMetrics.NextTicksFullPoolPeakSide(leftFullness, rightFullness, aggLeftCap, aggRightCap, ticksFullPool, deltaTicks);
         SyncBaseFullness();
         FinishPoolTick(entries, overflowTotal, adaptMult, lactatingComp, deltaTicks);
     }
@@ -694,8 +705,9 @@ public partial class CompMilkCumMilkable : CompMilkable
     {
         if (MilkCumSettings.enableInflammationModel)
         {
-            float maxF = Mathf.Max(0.001f, maxFullness);
-            lactatingComp.UpdateInflammation(Fullness / maxF, deltaTicks / 2500f, ticksFullPool);
+            BreastPoolSideMetrics.AggregateBaseCaps(entries, adaptMult, out float capL, out float capR);
+            float pressureP = BreastPoolSideMetrics.PeakSideComfortRatio(leftFullness, rightFullness, capL, capR);
+            lactatingComp.UpdateInflammation(pressureP, deltaTicks / 2500f, ticksFullPool);
             lactatingComp.TryTriggerMastitisFromInflammation();
         }
         HandleOverflow(overflowTotal);
@@ -854,7 +866,10 @@ public partial class CompMilkCumMilkable : CompMilkable
     }
 
     /// <summary>溢奶落地污物（乳垫/吸收内裤/液压捕获）；<paramref name="applyWetShirt"/> 为 false 时不叠湿衣。</summary>
-    internal void DepositOverflowFilth(float overflowThisTick, bool applyWetShirt)
+    internal void DepositOverflowFilth(float overflowThisTick, bool applyWetShirt, IntVec3? filthAt = null)
+        => DepositOverflowFilthAt(overflowThisTick, applyWetShirt, filthAt ?? Pawn.Position);
+
+    internal void DepositOverflowFilthAt(float overflowThisTick, bool applyWetShirt, IntVec3 filthCell)
     {
         if (overflowThisTick <= 0f || Pawn == null || !Pawn.Spawned || Pawn.Map == null) { return; }
         overflowThisTick *= EcoSocialHelper.GetApparelOverflowAmountMult(Pawn);
@@ -863,7 +878,7 @@ public partial class CompMilkCumMilkable : CompMilkable
             StoreBreastContainmentOverflow(overflowThisTick);
             return;
         }
-        overflowThisTick = ApparelFluidHelper.AbsorbMilkOverflow(Pawn, overflowThisTick);
+        overflowThisTick = ApparelFluidHelper.AbsorbMilkOverflow(Pawn, overflowThisTick, lastTickOverflowLeakLeft, lastTickOverflowLeakRight);
         if (applyWetShirt && overflowThisTick > 0f)
             RealisticOverflowWetHelper.OnOverflow(this, overflowThisTick);
         // Hydraulic + 便携泵/床边站：截留一部分溢奶为低质奶（&lt;污物回收约八成，默认 0.5）
@@ -887,8 +902,8 @@ public partial class CompMilkCumMilkable : CompMilkable
             int filthSpawned = 0;
             while (overflowAccumulator >= PoolModelConstants.OverflowFilthThreshold)
             {
-                FilthMaker.TryMakeFilth(Pawn.Position, Pawn.Map, filthDef, 1);
-                Cumpilation.Gathering.FilthProducerRegistry.Record(Pawn.Map, Pawn.Position, filthDef, Pawn);
+                FilthMaker.TryMakeFilth(filthCell, Pawn.Map, filthDef, 1);
+                Cumpilation.Gathering.FilthProducerRegistry.Record(Pawn.Map, filthCell, filthDef, Pawn);
                 overflowAccumulator -= PoolModelConstants.OverflowFilthThreshold;
                 filthSpawned++;
             }

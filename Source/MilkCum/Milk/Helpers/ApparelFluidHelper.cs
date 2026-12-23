@@ -49,7 +49,7 @@ public static class ApparelFluidHelper
     }
 
     /// <summary>溢奶落地前扣减；返回仍应落地的量。</summary>
-    public static float AbsorbMilkOverflow(Pawn pawn, float amount)
+    public static float AbsorbMilkOverflow(Pawn pawn, float amount, float leakLeft = 0f, float leakRight = 0f)
     {
         if (pawn == null || amount <= 0f) return amount;
         var worn = pawn.apparel?.WornApparel;
@@ -59,7 +59,7 @@ public static class ApparelFluidHelper
         {
             var pad = worn[i]?.TryGetComp<Comp_ApparelFluidAbsorb>();
             if (pad == null || !pad.AbsorbsMilk) continue;
-            remaining = pad.TryAbsorb(remaining);
+            remaining = pad.TryAbsorbMilkByLeak(remaining, leakLeft, leakRight);
         }
         return remaining;
     }

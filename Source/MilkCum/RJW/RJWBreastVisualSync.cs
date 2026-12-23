@@ -106,7 +106,10 @@ public static class RJWBreastVisualSync
 
             float stretchCap = trait.StretchCapFactor > 0.01f ? trait.StretchCapFactor : PoolModelConstants.StretchCapFactor;
             float fill = ResolvePairFill(milk, entries, pairIndex, adaptMult);
-            float targetDelta = LactationPhysiologyMath.BreastVisualSeverityDelta(fill, stretchCap);
+            float peakSide = ResolvePairPeakSideFill(milk, entries, pairIndex, adaptMult);
+            float asymBoost = Mathf.Clamp01((peakSide - fill) * 1.8f);
+            float targetDelta = LactationPhysiologyMath.BreastVisualSeverityDelta(fill, stretchCap)
+                + LactationPhysiologyMath.BreastVisualSeverityDelta(peakSide, stretchCap) * asymBoost * 0.45f;
 
             if (targetDelta <= 1e-4f)
             {
@@ -171,6 +174,22 @@ public static class RJWBreastVisualSync
         if (baseCap < 1e-4f)
             return 0f;
         return full / baseCap;
+    }
+
+    /// <summary>该对内更满侧相对基础容量的满度（用于在一侧先顶满时叠视觉）。</summary>
+    static float ResolvePairPeakSideFill(CompMilkCumMilkable milk, IReadOnlyList<BreastPoolEntry> entries, int pairIndex, float adaptMult)
+    {
+        if (milk == null || entries == null || entries.Count == 0) return 0f;
+        float peak = 0f;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var e = entries[i];
+            if (e.PairIndex != pairIndex) continue;
+            float baseCap = e.Capacity * adaptMult;
+            if (baseCap < 1e-4f) continue;
+            peak = Mathf.Max(peak, milk.GetFullnessForKey(e.Key) / baseCap);
+        }
+        return peak;
     }
 
     /// <summary>断奶 / 关开关：还原本模 Force。</summary>

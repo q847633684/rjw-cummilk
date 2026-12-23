@@ -34,7 +34,8 @@ public class LactationPoolState
     /// <summary>无状态双池进水。结果写回 left/right，返回本步溢出量。</summary>
     public static float TickGrowth(ref float leftFullness, ref float rightFullness,
         float flowLeftPerTick, float flowRightPerTick,
-        float leftBaseCap, float rightBaseCap, float stretchCapLeft, float stretchCapRight)
+        float leftBaseCap, float rightBaseCap, float stretchCapLeft, float stretchCapRight,
+        out float leakLeft, out float leakRight)
     {
         leftFullness = Mathf.Clamp(leftFullness, 0f, stretchCapLeft);
         rightFullness = Mathf.Clamp(rightFullness, 0f, stretchCapRight);
@@ -112,8 +113,16 @@ public class LactationPoolState
         float overflowTotal = flowLeftPerTick + flowRightPerTick - addLeft - addRight;
         leftFullness += addLeft;
         rightFullness += addRight;
+        leakLeft = Mathf.Max(0f, flowLeftPerTick - addLeft);
+        leakRight = Mathf.Max(0f, flowRightPerTick - addRight);
         return Mathf.Max(0f, overflowTotal);
     }
+
+    public static float TickGrowth(ref float leftFullness, ref float rightFullness,
+        float flowLeftPerTick, float flowRightPerTick,
+        float leftBaseCap, float rightBaseCap, float stretchCapLeft, float stretchCapRight)
+        => TickGrowth(ref leftFullness, ref rightFullness, flowLeftPerTick, flowRightPerTick,
+            leftBaseCap, rightBaseCap, stretchCapLeft, stretchCapRight, out _, out _);
 
     /// <summary>
     /// 排水后回缩：超出基础容量部分乘以 shrinkFactor（0~1），shrinkFactor 越小回缩越快；可含健康度系数。

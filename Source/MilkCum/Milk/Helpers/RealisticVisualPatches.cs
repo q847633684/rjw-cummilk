@@ -57,20 +57,25 @@ public static class Patch_ApparelGraphic_RealisticVisuals
             var absorb = apparel.TryGetComp<Comp_ApparelFluidAbsorb>();
             if (absorb != null && absorb.FillRatio > 0.05f)
             {
+                float tL = Mathf.Clamp01((absorb.FillRatioLeft - 0.05f) / 0.95f);
+                float tR = Mathf.Clamp01((absorb.FillRatioRight - 0.05f) / 0.95f);
+                float t = Mathf.Max(tL, tR);
+                float bulgeAsym = 1f + Mathf.Max(tL, tR) * 0.06f + Mathf.Abs(tL - tR) * 0.08f;
                 string wetPath = rec.graphic.path.Replace("_Dry", "_Wet");
                 if (wetPath != rec.graphic.path && HasWetTex(wetPath))
                 {
-                    float t = Mathf.Clamp01((absorb.FillRatio - 0.05f) / 0.95f);
-                    float bulge = 1f + t * 0.06f;
                     var g = GraphicDatabase.Get(rec.graphic.GetType(), wetPath, rec.graphic.Shader,
-                        rec.graphic.drawSize * bulge, rec.graphic.color, rec.graphic.colorTwo);
+                        rec.graphic.drawSize * bulgeAsym, rec.graphic.color, rec.graphic.colorTwo);
+                    Color c = Color.Lerp(rec.graphic.color, new Color(0.42f, 0.4f, 0.48f), Mathf.Max(tL, tR) * 0.35f + tL * 0.15f + tR * 0.15f);
+                    g = g.GetColoredVersion(g.Shader, c, g.colorTwo);
                     rec = new ApparelGraphicRecord(g, apparel);
                 }
                 else
                 {
-                    float t = Mathf.Clamp01((absorb.FillRatio - 0.05f) / 0.95f);
                     Color c = Color.Lerp(new Color(0.96f, 0.95f, 0.94f), new Color(0.42f, 0.4f, 0.48f), t);
-                    float bulge = 1f + t * 0.1f;
+                    if (tL > tR + 0.08f) c = Color.Lerp(c, new Color(0.34f, 0.36f, 0.46f), (tL - tR) * 0.5f);
+                    else if (tR > tL + 0.08f) c = Color.Lerp(c, new Color(0.34f, 0.36f, 0.46f), (tR - tL) * 0.5f);
+                    float bulge = 1f + t * 0.1f + Mathf.Abs(tL - tR) * 0.12f;
                     var g = rec.graphic.GetColoredVersion(rec.graphic.Shader, c, rec.graphic.colorTwo);
                     if (bulge > 1.02f)
                         g = GraphicDatabase.Get(g.GetType(), g.path, g.Shader, g.drawSize * bulge, g.color, g.colorTwo);
@@ -172,9 +177,8 @@ public static class Patch_PawnRenderer_RealisticOverlays
         if (milk != null && RealisticOverflowWetHelper.MaxWet01(milk) >= 0.08f
             && TorsoOuterApparelWetHelper.HasVisibleTorsoLayer(pawn))
         {
-            RealisticOverflowWetHelper.GetDisplayWet(milk, out float wetL, out float wetR);
             float wetAlt = AltitudeLayer.Pawn.AltitudeFor() + 0.028f;
-            MilkCumMapVisualHelper.DrawWetStain(pawn, wetL, wetR, wetAlt);
+            BreastWetVisualHelper.DrawChestWetLayers(pawn, milk, wetAlt);
         }
 
         PortablePumpCupOverlayHelper.Draw(pawn, AltitudeLayer.Pawn.AltitudeFor() + 0.032f);
@@ -242,8 +246,20 @@ public static class Patch_SizedApparel_TorsoOverflowWet
         if (!RealisticOverflowWetHelper.IsTorsoOverflowApparel(apparel)) return;
         var milk = wearer.CompMilkCumMilkable();
         RealisticOverflowWetHelper.GetDisplayWet(milk, out float wetL, out float wetR);
+        BreastWetVisualHelper.ApplySleepSideWetBias(wearer, ref wetL, ref wetR);
         string partName = _renderPartName.GetValue(__instance) as string;
         float wet = RealisticOverflowWetHelper.Wet01ForSizedRenderPart(wetL, wetR, partName);
+        if (apparel.def == MilkCumDefOf.MilkCum_NursingPad)
+        {
+            var absorb = apparel.TryGetComp<Comp_ApparelFluidAbsorb>();
+            if (absorb != null)
+            {
+                if (RealisticOverflowWetHelper.IsLeftBreastRenderPart(partName))
+                    wet = Mathf.Max(wet, absorb.FillRatioLeft);
+                else if (RealisticOverflowWetHelper.IsRightBreastRenderPart(partName))
+                    wet = Mathf.Max(wet, absorb.FillRatioRight);
+            }
+        }
         if (wet < 0.08f) return;
         Color damp = RealisticOverflowWetHelper.DampenApparelColor(apparel.DrawColor, wet);
         var g = __result.graphic.GetColoredVersion(__result.graphic.Shader, damp, __result.graphic.colorTwo);
