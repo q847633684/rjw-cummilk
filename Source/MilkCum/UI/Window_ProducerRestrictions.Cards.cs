@@ -7,6 +7,7 @@ using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
 using MilkCum.Milk.Fluids;
 using MilkCum.RJW;
+using rjwex;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -360,7 +361,7 @@ public partial class Window_ProducerRestrictions
         float headH = 22f;
         bool isWear = focus == FluidAccessPartFocus.Wear;
         bool showCtrl = !isWear && PartControlBarVisible(s);
-        float ctrlH = showCtrl ? 52f : 0f;
+        float ctrlH = showCtrl ? (PartControlBarNeedsSecondRow() ? 82f : 52f) : 0f;
 
         float colH;
         if (isWear)
@@ -697,7 +698,7 @@ public partial class Window_ProducerRestrictions
         y += 20f;
 
         // 控件盒子 (.nc-box)
-        Rect box = new(panel.x + pad, y, panel.width - pad * 2f, 30f);
+        Rect box = new(panel.x + pad, y, panel.width - pad * 2f, PartControlBarNeedsSecondRow() ? 60f : 30f);
         DrawColoredBox(box, ColCtrlBoxBg, ColCtrlBoxBorder);
         float x = box.x + 6f;
         float by = box.y + 4f;
@@ -778,6 +779,7 @@ public partial class Window_ProducerRestrictions
                 }, AccessGatePart.Breasts);
             }
             x += 58f;
+            DrawAbsorbSwapButton(x, by, bh, genital: false);
 
         }
         else if (nano != null && focus == FluidAccessPartFocus.Genitals)
@@ -855,6 +857,8 @@ public partial class Window_ProducerRestrictions
                 }, AccessGatePart.Genitals);
             }
             x += 58f;
+            x = DrawAbsorbSwapButton(x, by, bh, genital: true);
+            DrawCageSizeButton(box, x, by, bh, s);
 
         }
         else if (nano != null && focus == FluidAccessPartFocus.Anus)
@@ -922,6 +926,7 @@ public partial class Window_ProducerRestrictions
                 x = DrawStandalonePumpButtons(x, by, bh, bpc.AutoPump, bpc.ForcedMode, bpc.IsLockedPump,
                     on => bpc.SetAutoPump(on), forced => bpc.SetForcedMode(forced), AccessGatePart.Breasts);
             }
+            DrawAbsorbSwapButton(x, by, bh, genital: false);
         }
         else if (nano == null && focus == FluidAccessPartFocus.Genitals)
         {
@@ -933,6 +938,8 @@ public partial class Window_ProducerRestrictions
                 x = DrawStandalonePumpButtons(x, by, bh, gpc.AutoPump, gpc.ForcedMode, gpc.IsLockedPump,
                     on => gpc.SetAutoPump(on), forced => gpc.SetForcedMode(forced), AccessGatePart.Genitals);
             }
+            x = DrawAbsorbSwapButton(x, by, bh, genital: true);
+            DrawCageSizeButton(box, x, by, bh, s);
         }
         else if (focus == FluidAccessPartFocus.Bladder)
         {
@@ -1009,8 +1016,11 @@ public partial class Window_ProducerRestrictions
                     string linkBtn = paused ? "MilkCum.CatheterLinkPaused".Translate() : "MilkCum.CatheterLinkToggle".Translate();
                     if (DrawStyledButton(linkRect, linkBtn, paused ? BtnBaseBg : BtnPurpleOnBg, paused ? BtnBaseBorder : BtnPurpleOnBorder, paused ? BtnBaseText : BtnPurpleOnText))
                     {
-                        CatheterLinkUtility.SetAutoLinkPaused(producer, !paused);
-                        InvalidateSnapshot();
+                        CatheterControlDispatch.TryApplyPartControl(actor, producer, cathLocked, () =>
+                        {
+                            CatheterLinkUtility.SetAutoLinkPaused(producer, !paused);
+                            InvalidateSnapshot();
+                        }, AccessGatePart.Urethra);
                     }
                     TooltipHandler.TipRegion(linkRect, "MilkCum.CatheterLinkToggleTip".Translate());
                     x += 100f;
@@ -1107,6 +1117,11 @@ public partial class Window_ProducerRestrictions
             clickBag = true;
             return;
         }
+        if (highInfuse)
+        {
+            lab = "MilkCum.FluidAccessDestHighInfuse".Translate();
+            return;
+        }
         lab = "MilkCum.FluidAccessDestLeak".Translate();
     }
 
@@ -1174,7 +1189,9 @@ public partial class Window_ProducerRestrictions
                        && !CatheterUtility.IsBuiltInHiddenByOpenUrethra(producer);
         if (canHang)
         {
-            string hangLab = Comp_Catheter.HangLabel(curHang);
+            string hangLab = curHang == BagHangPosition.None
+                ? "MilkCum.FluidAccessHangUnset".Translate()
+                : Comp_Catheter.HangLabel(curHang);
             bool hangOn = curHang != BagHangPosition.None;
             Rect hangRect = new(card.xMax - 168f, card.y + 8f, 78f, 24f);
             if (DrawStyledButton(hangRect, hangLab, hangOn ? BtnOnBg : BtnBaseBg, hangOn ? BtnOnBorder : BtnBaseBorder, hangOn ? Color.white : BtnBaseText))
@@ -1327,10 +1344,9 @@ public partial class Window_ProducerRestrictions
             bag = nano.AttachedSterileBag;
             return true;
         }
-        bool hasPump = Comp_PortableBreastPump.GetWornBreastPump(producer) != null
-            || Comp_PortableGenitalPumpBase.GetWornGenitalPump(producer) != null
-            || (nano != null && nano.BodyForm != NanoBodyForm.None);
-        if (hasPump && producer.inventory?.innerContainer != null)
+        bool pumpOnlyHang = !CatheterUtility.TryGetActiveCatheter(producer, out _, out _, out _, out _)
+            && (StandaloneBreastPump(producer) != null || StandaloneGenitalPump(producer) != null);
+        if (pumpOnlyHang && producer.inventory?.innerContainer != null)
         {
             for (int i = 0; i < producer.inventory.innerContainer.Count; i++)
             {
@@ -1509,7 +1525,98 @@ public partial class Window_ProducerRestrictions
         };
         if (focus == FluidAccessPartFocus.Breasts && StandaloneBreastPump(producer) != null) visible = true;
         if (focus == FluidAccessPartFocus.Genitals && StandaloneGenitalPump(producer) != null) visible = true;
+        if (focus == FluidAccessPartFocus.Breasts && FindAbsorbApparel(genital: false) != null) visible = true;
+        if (focus == FluidAccessPartFocus.Genitals && FindAbsorbApparel(genital: true) != null) visible = true;
+        if (focus == FluidAccessPartFocus.Genitals && s.HasPenis && FindWornCage() != null) visible = true;
         return visible;
+    }
+
+    bool PartControlBarNeedsSecondRow()
+    {
+        if (focus == FluidAccessPartFocus.Breasts && FindAbsorbApparel(genital: false) != null) return true;
+        if (focus == FluidAccessPartFocus.Genitals && (FindAbsorbApparel(genital: true) != null || FindWornCage() != null))
+            return true;
+        return false;
+    }
+
+    Apparel FindAbsorbApparel(bool genital)
+    {
+        if (producer?.apparel?.WornApparel == null) return null;
+        for (int i = 0; i < producer.apparel.WornApparel.Count; i++)
+        {
+            Apparel ap = producer.apparel.WornApparel[i];
+            Comp_ApparelFluidAbsorb absorb = ap?.TryGetComp<Comp_ApparelFluidAbsorb>();
+            if (absorb == null) continue;
+            if (genital ? absorb.AbsorbsGenital : absorb.AbsorbsMilk) return ap;
+        }
+        return null;
+    }
+
+    Apparel FindWornCage()
+    {
+        if (producer?.apparel?.WornApparel == null) return null;
+        for (int i = 0; i < producer.apparel.WornApparel.Count; i++)
+        {
+            Apparel ap = producer.apparel.WornApparel[i];
+            if (ap?.TryGetComp<Comp_ChastityCageSize>() != null) return ap;
+        }
+        return null;
+    }
+
+    float DrawAbsorbSwapButton(float x, float by, float bh, bool genital)
+    {
+        Apparel ap = FindAbsorbApparel(genital);
+        Comp_ApparelFluidAbsorb absorb = ap?.TryGetComp<Comp_ApparelFluidAbsorb>();
+        if (absorb == null) return x;
+        bool ready = absorb.FillRatio >= 0.75f;
+        string lab = genital ? "MilkCum.AbsorbSwapUnderwear".Translate() : "MilkCum.AbsorbSwapPad".Translate();
+        float rowY = PartControlBarNeedsSecondRow() ? by + 28f : by;
+        Rect r = new(x, rowY, 96f, bh);
+        if (!ready)
+        {
+            DrawStyledButton(r, lab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
+            TooltipHandler.TipRegion(r, (genital ? "MilkCum.AbsorbSwapUnderwearDesc" : "MilkCum.AbsorbSwapPadDesc").Translate(absorb.FillRatio.ToStringPercent()));
+        }
+        else if (DrawStyledButton(r, lab, BtnOnBg, BtnOnBorder, Color.white))
+        {
+            absorb.ClearStored();
+            RealisticOverflowWetHelper.OnPadSwap(ap.Wearer);
+            InvalidateSnapshot();
+            NotifyStateChanged(producer);
+        }
+        return x + 100f;
+    }
+
+    float DrawCageSizeButton(Rect box, float x, float by, float bh, FluidAccessSnapshot s)
+    {
+        if (!s.HasPenis) return x;
+        Apparel cage = FindWornCage();
+        Comp_ChastityCageSize sizeComp = cage?.TryGetComp<Comp_ChastityCageSize>();
+        if (sizeComp == null) return x;
+        bool locked = Comp_LockableApparel.IsLockedApparel(cage);
+        bool canKey = !locked || Comp_ChastityCageSize.AnyAccessibleKey(cage, actor);
+        string lab = "MilkCum.ChastityCage.SizeGizmo".Translate(Comp_ChastityCageSize.SizeLabel(sizeComp.Size));
+        float rowY = PartControlBarNeedsSecondRow() ? by + 28f : by;
+        Rect r = new(x, rowY, 110f, bh);
+        if (!canKey)
+        {
+            DrawStyledButton(r, lab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
+            TooltipHandler.TipRegion(r, "MilkCum.ChastityCage.NeedKey".Translate());
+        }
+        else if (DrawStyledButton(r, lab, BtnBaseBg, BtnBaseBorder, BtnBaseText))
+        {
+            ChastityCageSize next = sizeComp.Size switch
+            {
+                ChastityCageSize.Standard => ChastityCageSize.Small,
+                ChastityCageSize.Small => ChastityCageSize.Micro,
+                _ => ChastityCageSize.Standard
+            };
+            sizeComp.SetSize(next);
+            InvalidateSnapshot();
+            NotifyStateChanged(producer);
+        }
+        TooltipHandler.TipRegion(r, "MilkCum.ChastityCage.SizeGizmoDesc".Translate());
+        return x + 114f;
     }
 
     struct DetailRow

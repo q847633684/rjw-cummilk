@@ -1,6 +1,4 @@
-using System.Collections.Generic;
 using MilkCum.Milk.Helpers;
-using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -26,6 +24,8 @@ public class Comp_ApparelFluidAbsorb : ThingComp
     public float FillRatio => Props.capacity > 0f ? stored / Props.capacity : 0f;
     public float Stored => stored;
 
+    public void ClearStored() => stored = 0f;
+
     public float TryAbsorb(float amount)
     {
         if (amount <= 0f || Props.capacity <= 0f) return amount;
@@ -40,25 +40,6 @@ public class Comp_ApparelFluidAbsorb : ThingComp
     {
         base.PostExposeData();
         Scribe_Values.Look(ref stored, "MilkCum.AbsorbStored", 0f);
-    }
-
-    public override IEnumerable<Gizmo> CompGetWornGizmosExtra()
-    {
-        if (parent is not Apparel apparel || FillRatio < 0.75f) yield break;
-        bool genital = Props.genitalFluids;
-        yield return new Command_Action
-        {
-            defaultLabel = genital ? "MilkCum.AbsorbSwapUnderwear".Translate() : "MilkCum.AbsorbSwapPad".Translate(),
-            defaultDesc = genital
-                ? "MilkCum.AbsorbSwapUnderwearDesc".Translate(FillRatio.ToStringPercent())
-                : "MilkCum.AbsorbSwapPadDesc".Translate(FillRatio.ToStringPercent()),
-            icon = TexButton.Copy,
-            action = () =>
-            {
-                stored = 0f;
-                RealisticOverflowWetHelper.OnPadSwap(apparel.Wearer);
-            }
-        };
     }
 
     public override string CompInspectStringExtra()

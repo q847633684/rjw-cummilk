@@ -1316,9 +1316,11 @@
   <MilkCum.FluidAccessBagNoProducer>产主：无</MilkCum.FluidAccessBagNoProducer>
   <MilkCum.FluidAccessBagNoInput>当前无输入源</MilkCum.FluidAccessBagNoInput>
   <MilkCum.FluidAccessBagDetachShort>卸下</MilkCum.FluidAccessBagDetachShort>
+  <MilkCum.FluidAccessHangUnset>挂法：未设</MilkCum.FluidAccessHangUnset>
   <MilkCum.FluidAccessDestBag>输出 → 无菌袋</MilkCum.FluidAccessDestBag>
   <MilkCum.FluidAccessDestLink>对连中 → {0}</MilkCum.FluidAccessDestLink>
   <MilkCum.FluidAccessDestLeak>输出 → 漏地</MilkCum.FluidAccessDestLeak>
+  <MilkCum.FluidAccessDestHighInfuse>高挂 → 灌入中</MilkCum.FluidAccessDestHighInfuse>
   <MilkCum.FluidAccessDeviceBuiltIn>[活体衣内置]</MilkCum.FluidAccessDeviceBuiltIn>
   <MilkCum.FluidAccessDeviceStandalone>[独立设备]</MilkCum.FluidAccessDeviceStandalone>
 </LanguageData>

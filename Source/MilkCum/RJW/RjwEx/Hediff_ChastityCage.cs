@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using MilkCum.Milk.Comps;
 using MilkCum.RJW;
@@ -30,6 +29,8 @@ public class Comp_ChastityCageSize : ThingComp
     ChastityCageSize size = ChastityCageSize.Standard;
 
     public ChastityCageSize Size => size;
+
+    public void SetSize(ChastityCageSize next) => size = next;
 
     public override void PostExposeData()
     {
@@ -64,45 +65,11 @@ public class Comp_ChastityCageSize : ThingComp
         };
     }
 
-    public override IEnumerable<Gizmo> CompGetWornGizmosExtra()
+    public static bool AnyAccessibleKey(Apparel ap, Pawn actor = null)
     {
-        foreach (Gizmo g in base.CompGetWornGizmosExtra())
-            yield return g;
-
-        if (parent is not Apparel ap) yield break;
-        Pawn wearer = ap.Wearer;
-        if (wearer == null || !wearer.IsColonistPlayerControlled) yield break;
-
-        yield return BuildSizeGizmo(ap);
-    }
-
-    Command_Action BuildSizeGizmo(Apparel wornApparel)
-    {
-        var cmd = new Command_Action
-        {
-            defaultLabel = "MilkCum.ChastityCage.SizeGizmo".Translate(SizeLabel(size)),
-            defaultDesc = "MilkCum.ChastityCage.SizeGizmoDesc".Translate(),
-            icon = parent.def.uiIcon,
-            action = () =>
-            {
-                var options = new List<FloatMenuOption>
-                {
-                    new(SizeLabel(ChastityCageSize.Standard), () => size = ChastityCageSize.Standard),
-                    new(SizeLabel(ChastityCageSize.Small), () => size = ChastityCageSize.Small),
-                    new(SizeLabel(ChastityCageSize.Micro), () => size = ChastityCageSize.Micro)
-                };
-                Find.WindowStack.Add(new FloatMenu(options));
-            }
-        };
-
-        if (wornApparel != null && Comp_LockableApparel.IsLockedApparel(wornApparel) && !AnyAccessibleKey(wornApparel))
-            cmd.Disable("MilkCum.ChastityCage.NeedKey".Translate());
-
-        return cmd;
-    }
-
-    static bool AnyAccessibleKey(Apparel ap)
-    {
+        if (ap == null) return false;
+        if (actor != null && RjwBondageHelper.HasMatchingHolokey(actor, ap))
+            return true;
         Pawn wearer = ap.Wearer;
         if (wearer != null && RjwBondageHelper.HasMatchingHolokey(wearer, ap))
             return true;
@@ -119,7 +86,7 @@ public class Comp_ChastityCageSize : ThingComp
         return false;
     }
 
-    static string SizeLabel(ChastityCageSize s) => s switch
+    public static string SizeLabel(ChastityCageSize s) => s switch
     {
         ChastityCageSize.Small => "MilkCum.ChastityCage.SizeSmall".Translate(),
         ChastityCageSize.Micro => "MilkCum.ChastityCage.SizeMicro".Translate(),

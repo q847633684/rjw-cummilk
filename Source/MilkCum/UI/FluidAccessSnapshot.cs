@@ -79,6 +79,7 @@ public sealed class FluidAccessSnapshot
     public string GenitalDeviceBlock;
     public bool HasCumProducer;
     public bool HasVaginaOnly;
+    public bool HasPenis;
 
     public string BladderTitle;
     public string BladderBody;
@@ -134,6 +135,7 @@ public sealed class FluidAccessSnapshot
             hasAnus = !mechLike;
         }
         s.HasVaginaOnly = hasVagina && !hasPenis && !hasCum;
+        s.HasPenis = hasPenis;
 
         // 机械体 / 无器官实体：隐藏空白部位卡
         if (mechLike)

@@ -1316,9 +1316,11 @@
   <MilkCum.FluidAccessBagNoProducer>Producer: none</MilkCum.FluidAccessBagNoProducer>
   <MilkCum.FluidAccessBagNoInput>Currently no input source</MilkCum.FluidAccessBagNoInput>
   <MilkCum.FluidAccessBagDetachShort>Remove</MilkCum.FluidAccessBagDetachShort>
+  <MilkCum.FluidAccessHangUnset>Hang: unset</MilkCum.FluidAccessHangUnset>
   <MilkCum.FluidAccessDestBag>Output → sterile bag</MilkCum.FluidAccessDestBag>
   <MilkCum.FluidAccessDestLink>Linked → {0}</MilkCum.FluidAccessDestLink>
   <MilkCum.FluidAccessDestLeak>Output → leak</MilkCum.FluidAccessDestLeak>
+  <MilkCum.FluidAccessDestHighInfuse>High hang → infusing</MilkCum.FluidAccessDestHighInfuse>
   <MilkCum.FluidAccessDeviceBuiltIn>[built into living suit]</MilkCum.FluidAccessDeviceBuiltIn>
   <MilkCum.FluidAccessDeviceStandalone>[standalone device]</MilkCum.FluidAccessDeviceStandalone>
 </LanguageData>
