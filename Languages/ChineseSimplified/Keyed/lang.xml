@@ -1309,5 +1309,17 @@
   <MilkCum.FluidAccessChamberAnusCum>后庭(灌精)</MilkCum.FluidAccessChamberAnusCum>
   <MilkCum.FluidAccessChamberSealed>已密封</MilkCum.FluidAccessChamberSealed>
   <MilkCum.FluidAccessChamberLeak>渗漏</MilkCum.FluidAccessChamberLeak>
+  <MilkCum.FluidAccessWearCollapsed>未穿活体衣</MilkCum.FluidAccessWearCollapsed>
+  <MilkCum.FluidAccessBagNone>未挂无菌袋</MilkCum.FluidAccessBagNone>
+  <MilkCum.FluidAccessBagHangShort>挂载</MilkCum.FluidAccessBagHangShort>
+  <MilkCum.FluidAccessBagCapacity>{0} / {1}</MilkCum.FluidAccessBagCapacity>
+  <MilkCum.FluidAccessBagNoProducer>产主：无</MilkCum.FluidAccessBagNoProducer>
+  <MilkCum.FluidAccessBagNoInput>当前无输入源</MilkCum.FluidAccessBagNoInput>
+  <MilkCum.FluidAccessBagDetachShort>卸下</MilkCum.FluidAccessBagDetachShort>
+  <MilkCum.FluidAccessDestBag>输出 → 无菌袋</MilkCum.FluidAccessDestBag>
+  <MilkCum.FluidAccessDestLink>对连中 → {0}</MilkCum.FluidAccessDestLink>
+  <MilkCum.FluidAccessDestLeak>输出 → 漏地</MilkCum.FluidAccessDestLeak>
+  <MilkCum.FluidAccessDeviceBuiltIn>[活体衣内置]</MilkCum.FluidAccessDeviceBuiltIn>
+  <MilkCum.FluidAccessDeviceStandalone>[独立设备]</MilkCum.FluidAccessDeviceStandalone>
 </LanguageData>
 

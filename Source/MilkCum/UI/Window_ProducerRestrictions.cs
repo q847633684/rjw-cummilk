@@ -32,6 +32,7 @@ public partial class Window_ProducerRestrictions : Window
     const float DetailExpandedH = 160f;
     /// <summary>穿戴面板：形态/外观 + 总锁/头套锁/无菌袋控制（动态算高）。</summary>
     const float WearDetailExpandedH = 236f;
+    int bagCardHighlightUntilTick;
     const float ScrollGutter = 16f;
     const int SnapshotIntervalTicks = 30;
     const int KindCheckedOnly = 4;
@@ -160,6 +161,7 @@ public partial class Window_ProducerRestrictions : Window
         y += 34f;
 
         y = DrawWearStrip(inRect, y, s);
+        y = DrawSterileBagCard(inRect, y, s);
         y = DrawPartCards(inRect, y, s);
         y = DrawDetailPanel(inRect, y, s);
         Widgets.DrawLineHorizontal(inRect.x, y - 2f, inRect.width);

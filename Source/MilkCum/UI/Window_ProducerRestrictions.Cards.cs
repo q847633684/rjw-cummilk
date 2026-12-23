@@ -186,6 +186,17 @@ public partial class Window_ProducerRestrictions
     // === 1. 穿戴条 (.wear-strip) ===
     float DrawWearStrip(Rect inRect, float y, FluidAccessSnapshot s)
     {
+        if (s.Nano == null && !s.ShowWearStrip)
+        {
+            Rect collapsed = new(inRect.x, y, inRect.width, WearStripH);
+            DrawColoredBox(collapsed, ColWearBg, ColWearBorder);
+            Text.Font = GameFont.Tiny;
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Widgets.Label(new Rect(collapsed.x + 8f, collapsed.y, collapsed.width - 16f, collapsed.height), "MilkCum.FluidAccessWearCollapsed".Translate());
+            Text.Anchor = TextAnchor.UpperLeft;
+            Text.Font = GameFont.Small;
+            return y + WearStripH + 6f;
+        }
         if (!s.ShowWearStrip) return y;
         Rect row = new(inRect.x, y, inRect.width, WearStripH);
         bool active = focus == FluidAccessPartFocus.Wear && detailExpanded;
@@ -284,11 +295,16 @@ public partial class Window_ProducerRestrictions
             Text.Font = GameFont.Tiny;
             GUI.color = c.pillOk ? DetailGreen : DetailGold;
             Text.Anchor = TextAnchor.MiddleLeft;
-            Widgets.Label(new Rect(r.x + 7f, r.yMax - 18f, r.width - 14f, 16f), c.foot ?? "");
+            Rect footRect = new(r.x + 7f, r.yMax - 18f, r.width - 14f, 16f);
+            bool destClicked = false;
+            if (c.focus == FluidAccessPartFocus.Bladder)
+                destClicked = DrawBladderDestLabelInRect(footRect);
+            else
+                Widgets.Label(footRect, c.foot ?? "");
             GUI.color = Color.white;
             Text.Anchor = TextAnchor.UpperLeft;
 
-            if (Widgets.ButtonInvisible(r))
+            if (!destClicked && Widgets.ButtonInvisible(r))
                 ToggleFocus(c.focus);
             TooltipHandler.TipRegion(r, "MilkCum.FluidAccessCardTip".Translate(c.title ?? ""));
             x += cardW + gap;
@@ -351,7 +367,7 @@ public partial class Window_ProducerRestrictions
         {
             // #5 活体衣三栏动态算高，避免新增总锁/无菌袋按钮溢出（含总锁按钮 26f）
             float extraMaster = s.Nano != null && s.Nano.IsHololocked && s.Nano.Suit != null ? 26f : 0f;
-            float extraBag = s.Nano != null ? extraMaster + (HasSterileBagHung(out _) ? 78f : 52f) : 0f;
+            float extraBag = extraMaster;
             colH = Mathf.Max(WearDetailExpandedH - headH - pad * 2f - 8f, 180f + extraBag);
         }
         else
@@ -630,51 +646,6 @@ public partial class Window_ProducerRestrictions
             }
             y3 += 26f;
         }
-        // 活体衣右栏：共用的无菌袋挂袋 / 取下 + 单按钮高挂/低挂切换
-        if (nano != null)
-        {
-            bool bagLocked = nano.IsCatheterControlLocked;
-            bool hung = HasSterileBagHung(out _);
-            string bagLab = hung ? "MilkCum.FluidAccessBagDetach".Translate() : "MilkCum.FluidAccessBagAttach".Translate();
-            Rect bagRect = new(ix3, y3, iw3, 22f);
-            if (DrawStyledButton(bagRect, bagLab, hung ? BtnPurpleOnBg : BtnBaseBg, hung ? BtnPurpleOnBorder : BtnBaseBorder, hung ? BtnPurpleOnText : BtnBaseText))
-            {
-                CatheterControlDispatch.TryApplyPartControl(actor, producer, bagLocked, () =>
-                {
-                    if (hung)
-                    {
-                        Thing bag = CatheterUtility.TryDetachBag(producer, byKeyholder: true);
-                        if (bag == null && nano.AttachedSterileBag != null)
-                            bag = nano.DetachSterileBag();
-                        if (bag != null)
-                            CatheterUtility.MoveBagToWearerInventory(producer, bag, dropNearIfFull: true);
-                    }
-                    else if (!TryHangSterileBagFromUi(out string fail))
-                        Messages.Message(fail ?? "MilkCum.SterileBagNeedCatheter".Translate(), producer, MessageTypeDefOf.RejectInput, false);
-                    InvalidateSnapshot();
-                    NotifyStateChanged(producer);
-                }, AccessGatePart.Urethra);
-            }
-            y3 += 26f;
-            if (hung && !CatheterUtility.IsBuiltInHiddenByOpenUrethra(producer))
-            {
-                CatheterUtility.TryGetActiveCatheter(producer, out _, out _, out _, out var curHang);
-                bool isHigh = curHang == BagHangPosition.HighInfuse;
-                string hangLab = isHigh ? "MilkCum.FluidAccessHangToggleHigh".Translate() : "MilkCum.FluidAccessHangToggleLow".Translate();
-                Rect hangRect = new(ix3, y3, iw3, 22f);
-                if (DrawStyledButton(hangRect, hangLab, isHigh ? BtnOnBg : BtnBaseBg, isHigh ? BtnOnBorder : BtnBaseBorder, isHigh ? Color.white : BtnBaseText))
-                {
-                    BagHangPosition nextHang = isHigh ? BagHangPosition.LowDrain : BagHangPosition.HighInfuse;
-                    CatheterControlDispatch.TryApplyPartControl(actor, producer, bagLocked, () =>
-                    {
-                        CatheterUtility.TrySetHang(producer, nextHang, byKeyholder: true);
-                        InvalidateSnapshot();
-                        NotifyStateChanged(producer);
-                    }, AccessGatePart.Urethra);
-                }
-                y3 += 26f;
-            }
-        }
         string remote = s.FullyAssimilated
             ? "MilkCum.FluidAccessRemoteReady".Translate()
             : "MilkCum.FluidAccessRemoteNeed".Translate(Mathf.RoundToInt(s.AssimProgress * 100f));
@@ -734,6 +705,7 @@ public partial class Window_ProducerRestrictions
 
         if (nano != null && focus == FluidAccessPartFocus.Breasts)
         {
+            x = DrawDeviceSourceTag(x, by, bh, builtIn: true);
             bool partLocked = nano.BreastsLocked;
             bool open = nano.OpenBreasts;
             bool pumpOn = nano.BreastPumpMode != NanoPumpMode.Off;
@@ -810,6 +782,7 @@ public partial class Window_ProducerRestrictions
         }
         else if (nano != null && focus == FluidAccessPartFocus.Genitals)
         {
+            x = DrawDeviceSourceTag(x, by, bh, builtIn: true);
             bool partLocked = nano.GenitalsLocked;
             bool open = nano.OpenGenitals;
             bool pumpOn = nano.GenitalPumpMode != NanoPumpMode.Off;
@@ -945,9 +918,9 @@ public partial class Window_ProducerRestrictions
             var bpc = bp?.TryGetComp<Comp_PortableBreastPump>();
             if (bpc != null)
             {
+                x = DrawDeviceSourceTag(x, by, bh, builtIn: false);
                 x = DrawStandalonePumpButtons(x, by, bh, bpc.AutoPump, bpc.ForcedMode, bpc.IsLockedPump,
                     on => bpc.SetAutoPump(on), forced => bpc.SetForcedMode(forced), AccessGatePart.Breasts);
-                x = DrawBagHangButtons(box, x, by, bh, bpc.IsLockedPump, AccessGatePart.Breasts);
             }
         }
         else if (nano == null && focus == FluidAccessPartFocus.Genitals)
@@ -956,9 +929,9 @@ public partial class Window_ProducerRestrictions
             var gpc = gp?.TryGetComp<Comp_PortableGenitalPumpBase>();
             if (gpc != null)
             {
+                x = DrawDeviceSourceTag(x, by, bh, builtIn: false);
                 x = DrawStandalonePumpButtons(x, by, bh, gpc.AutoPump, gpc.ForcedMode, gpc.IsLockedPump,
                     on => gpc.SetAutoPump(on), forced => gpc.SetForcedMode(forced), AccessGatePart.Genitals);
-                x = DrawBagHangButtons(box, x, by, bh, gpc.IsLockedPump, AccessGatePart.Genitals);
             }
         }
         else if (focus == FluidAccessPartFocus.Bladder)
@@ -966,6 +939,8 @@ public partial class Window_ProducerRestrictions
             bool hasCath = CatheterUtility.TryGetActiveCatheter(producer, out bool valveOpen, out _, out _, out _);
             bool urethraOpen = nano != null && nano.OpenUrethra;
             bool partLocked = nano != null && nano.UrethraLocked;
+            if (hasCath)
+                x = DrawDeviceSourceTag(x, by, bh, builtIn: CatheterUtility.GetWornCatheterComp(producer) == null);
             if (nano != null)
             {
                 string lockLab = (partLocked ? "🔒 " : "🔓 ") + "MilkCum.FluidAccessLockNameUrethra".Translate();
@@ -1004,9 +979,12 @@ public partial class Window_ProducerRestrictions
             }
             if (hasCath && urethraOpen)
             {
+                string hidden = "MilkCum.FluidAccessCathHiddenUrethraOpen".Translate();
+                float hw = Mathf.Min(box.xMax - x - 6f, Text.CalcSize(hidden).x + 8f);
                 GUI.color = DetailKeyColor;
-                Widgets.Label(new Rect(x, by + 2f, Mathf.Max(100f, box.xMax - x - 6f), bh), "MilkCum.FluidAccessCathHiddenUrethraOpen".Translate());
+                Widgets.Label(new Rect(x, by + 2f, hw, bh), hidden);
                 GUI.color = Color.white;
+                x += hw + 4f;
             }
             if (hasCath && !urethraOpen)
             {
@@ -1024,7 +1002,6 @@ public partial class Window_ProducerRestrictions
                     }, AccessGatePart.Urethra);
                 }
                 x += 76f;
-                if (nano == null) x = DrawBagHangButtons(box, x, by, bh, cathLocked, AccessGatePart.Urethra);
                 if (LatexDualResonanceHelper.TryGetMutualPartner(producer, out var linkPartner, out _, out _) && linkPartner != null)
                 {
                     bool paused = CatheterLinkUtility.IsAutoLinkPaused(producer);
@@ -1040,6 +1017,7 @@ public partial class Window_ProducerRestrictions
                 }
             }
 
+            x = DrawBladderDestLabel(box, x, by, bh);
         }
 
         Text.Font = GameFont.Small;
@@ -1066,52 +1044,226 @@ public partial class Window_ProducerRestrictions
         return Widgets.ButtonInvisible(r);
     }
 
-    float DrawBagHangButtons(Rect bar, float x, float by, float bh, bool locked, AccessGatePart part)
+    float DrawDeviceSourceTag(float x, float by, float bh, bool builtIn)
     {
-        bool hung = HasSterileBagHung(out _);
-        string bagLab = hung ? "MilkCum.FluidAccessBagDetach".Translate() : "MilkCum.FluidAccessBagAttach".Translate();
-        if (x + 86f > bar.xMax - 4f) return x;
-        if (DrawStyledButton(new Rect(x, by, 86f, bh), bagLab, hung ? BtnPurpleOnBg : BtnBaseBg, hung ? BtnPurpleOnBorder : BtnBaseBorder, hung ? BtnPurpleOnText : BtnBaseText))
+        string lab = builtIn ? "MilkCum.FluidAccessDeviceBuiltIn".Translate() : "MilkCum.FluidAccessDeviceStandalone".Translate();
+        float w = Text.CalcSize(lab).x + 8f;
+        Text.Font = GameFont.Tiny;
+        GUI.color = DetailKeyColor;
+        Text.Anchor = TextAnchor.MiddleLeft;
+        Widgets.Label(new Rect(x, by, w, bh), lab);
+        GUI.color = Color.white;
+        Text.Anchor = TextAnchor.UpperLeft;
+        return x + w + 4f;
+    }
+
+    float DrawBladderDestLabel(Rect bar, float x, float by, float bh)
+    {
+        ResolveBladderDest(out string lab, out bool clickBag, out Pawn linkPartner);
+        float w = Mathf.Min(Mathf.Max(40f, bar.xMax - x - 6f), Text.CalcSize(lab).x + 10f);
+        Rect r = new(x, by, w, bh);
+        DrawBladderDestLabelInRect(r);
+        return x + w + 4f;
+    }
+
+    bool DrawBladderDestLabelInRect(Rect r)
+    {
+        ResolveBladderDest(out string lab, out bool clickBag, out Pawn linkPartner);
+        Text.Font = GameFont.Tiny;
+        GUI.color = clickBag || linkPartner != null ? DetailBlue : DetailKeyColor;
+        Text.Anchor = TextAnchor.MiddleLeft;
+        Widgets.Label(r, lab);
+        GUI.color = Color.white;
+        Text.Anchor = TextAnchor.UpperLeft;
+        if (clickBag && Widgets.ButtonInvisible(r))
         {
-            CatheterControlDispatch.TryApplyPartControl(actor, producer, locked, () =>
-            {
-                if (hung)
-                {
-                    Thing bag = CatheterUtility.TryDetachBag(producer, byKeyholder: true);
-                    if (bag == null)
-                    {
-                        Comp_NanoBodysuit n = NanoBodysuitUtility.GetWornComp(producer);
-                        if (n?.AttachedSterileBag != null)
-                            bag = n.DetachSterileBag();
-                    }
-                    if (bag != null)
-                        CatheterUtility.MoveBagToWearerInventory(producer, bag, dropNearIfFull: true);
-                }
-                else if (!TryHangSterileBagFromUi(out string fail))
-                    Messages.Message(fail ?? "MilkCum.SterileBagNeedCatheter".Translate(), producer, MessageTypeDefOf.RejectInput, false);
-                InvalidateSnapshot();
-                NotifyStateChanged(producer);
-            }, part);
+            bagCardHighlightUntilTick = (Find.TickManager?.TicksGame ?? 0) + 180;
+            SoundDefOf.Click.PlayOneShotOnCamera();
+            return true;
         }
-        x += 90f;
-        bool hasActiveCath = CatheterUtility.TryGetActiveCatheter(producer, out _, out _, out _, out var curHang);
-        if (hung && hasActiveCath && x + 84f <= bar.xMax - 4f)
+        if (linkPartner != null && Widgets.ButtonInvisible(r))
         {
-            bool isHigh = curHang == BagHangPosition.HighInfuse;
-            string hangLab = isHigh ? "MilkCum.FluidAccessHangToggleHigh".Translate() : "MilkCum.FluidAccessHangToggleLow".Translate();
-            if (DrawStyledButton(new Rect(x, by, 80f, bh), hangLab, isHigh ? BtnOnBg : BtnBaseBg, isHigh ? BtnOnBorder : BtnBaseBorder, isHigh ? Color.white : BtnBaseText))
+            Find.WindowStack.Add(new Window_ProducerRestrictions(linkPartner, actor));
+            SoundDefOf.Click.PlayOneShotOnCamera();
+            return true;
+        }
+        return false;
+    }
+
+    void ResolveBladderDest(out string lab, out bool clickBag, out Pawn linkPartner)
+    {
+        clickBag = false;
+        linkPartner = null;
+        bool highInfuse = CatheterUtility.IsFlowPathActive(producer, out var hang) && hang == BagHangPosition.HighInfuse;
+        if (!highInfuse && CatheterLinkUtility.TryGetActiveLink(producer, out linkPartner) && linkPartner != null)
+        {
+            lab = "MilkCum.FluidAccessDestLink".Translate(linkPartner.LabelShort);
+            return;
+        }
+        linkPartner = null;
+        if (CatheterUtility.IsFlowPathActive(producer, out hang) && hang == BagHangPosition.LowDrain)
+        {
+            lab = "MilkCum.FluidAccessDestBag".Translate();
+            clickBag = true;
+            return;
+        }
+        lab = "MilkCum.FluidAccessDestLeak".Translate();
+    }
+
+    float DrawSterileBagCard(Rect inRect, float y, FluidAccessSnapshot s)
+    {
+        bool hung = HasSterileBagHung(out Thing bag);
+        float h = hung ? 70f : WearStripH;
+        Rect card = new(inRect.x, y, inRect.width, h);
+        bool hi = (Find.TickManager?.TicksGame ?? 0) < bagCardHighlightUntilTick;
+        DrawColoredBox(card, ColWearBg, hi ? ColActiveBorder : ColWearBorder);
+        if (hi)
+        {
+            Color oldB = GUI.color;
+            GUI.color = new Color(ColActiveBorder.r, ColActiveBorder.g, ColActiveBorder.b, 0.45f);
+            Widgets.DrawBox(card.ExpandedBy(1f));
+            GUI.color = oldB;
+        }
+
+        bool locked = IsSterileBagControlLocked();
+        AccessGatePart bagPart = SterileBagAccessPart();
+        Text.Font = GameFont.Tiny;
+        if (!hung)
+        {
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Widgets.Label(new Rect(card.x + 8f, card.y, card.width - 100f, card.height), "MilkCum.FluidAccessBagNone".Translate());
+            Text.Anchor = TextAnchor.UpperLeft;
+            Rect hangBtn = new(card.xMax - 78f, card.y + 3f, 70f, card.height - 6f);
+            if (DrawStyledButton(hangBtn, "MilkCum.FluidAccessBagHangShort".Translate(), BtnBaseBg, BtnBaseBorder, BtnBaseText))
             {
-                BagHangPosition nextHang = isHigh ? BagHangPosition.LowDrain : BagHangPosition.HighInfuse;
+                if (locked && actor == producer)
+                    Messages.Message("MilkCum.SterileBagLocked".Translate(), producer, MessageTypeDefOf.RejectInput, false);
+                else
+                    CatheterControlDispatch.TryApplyPartControl(actor, producer, locked, () =>
+                    {
+                        if (!TryHangSterileBagFromUi(out string fail))
+                            Messages.Message(fail ?? "MilkCum.SterileBagNeedCatheter".Translate(), producer, MessageTypeDefOf.RejectInput, false);
+                        InvalidateSnapshot();
+                        NotifyStateChanged(producer);
+                    }, bagPart);
+            }
+            Text.Font = GameFont.Small;
+            return y + h + 6f;
+        }
+
+        Comp_SterileBag bagComp = bag?.TryGetComp<Comp_SterileBag>();
+        string cap = bagComp == null
+            ? "-"
+            : "MilkCum.FluidAccessBagCapacity".Translate(bagComp.Amount.ToString("0.##"), bagComp.Capacity.ToString("0.##"));
+        string fluids = bagComp == null || bagComp.IsEmpty
+            ? "MilkCum.SterileBagEmpty".Translate()
+            : bagComp.CompInspectStringExtra().Split('\n')[0];
+        string producerLab = bagComp?.SourceProducer != null
+            ? "MilkCum.SterileBagProducer".Translate(bagComp.SourceProducer.LabelShort)
+            : "MilkCum.FluidAccessBagNoProducer".Translate();
+        Widgets.Label(new Rect(card.x + 8f, card.y + 4f, card.width - 180f, 18f), cap + " · " + fluids);
+        Widgets.Label(new Rect(card.x + 8f, card.y + 22f, card.width - 180f, 18f), producerLab);
+        if (!HasSterileBagInputSource())
+        {
+            GUI.color = DetailGold;
+            Widgets.Label(new Rect(card.x + 8f, card.y + 42f, card.width - 180f, 18f), "MilkCum.FluidAccessBagNoInput".Translate());
+            GUI.color = Color.white;
+        }
+
+        bool canHang = CatheterUtility.TryGetActiveCatheter(producer, out _, out _, out _, out var curHang)
+                       && !CatheterUtility.IsBuiltInHiddenByOpenUrethra(producer);
+        if (canHang)
+        {
+            string hangLab = Comp_Catheter.HangLabel(curHang);
+            bool hangOn = curHang != BagHangPosition.None;
+            Rect hangRect = new(card.xMax - 168f, card.y + 8f, 78f, 24f);
+            if (DrawStyledButton(hangRect, hangLab, hangOn ? BtnOnBg : BtnBaseBg, hangOn ? BtnOnBorder : BtnBaseBorder, hangOn ? Color.white : BtnBaseText))
+            {
+                BagHangPosition nextHang = curHang switch
+                {
+                    BagHangPosition.None => BagHangPosition.LowDrain,
+                    BagHangPosition.LowDrain => BagHangPosition.HighInfuse,
+                    _ => BagHangPosition.LowDrain
+                };
+                if (locked && actor == producer)
+                    Messages.Message("MilkCum.SterileBagLocked".Translate(), producer, MessageTypeDefOf.RejectInput, false);
+                else
+                    CatheterControlDispatch.TryApplyPartControl(actor, producer, locked, () =>
+                    {
+                        if (!CatheterUtility.TrySetHang(producer, nextHang, byKeyholder: true))
+                            Messages.Message("MilkCum.SterileBagNeedCatheter".Translate(), producer, MessageTypeDefOf.RejectInput, false);
+                        InvalidateSnapshot();
+                        NotifyStateChanged(producer);
+                    }, bagPart);
+            }
+        }
+        Rect detachRect = new(card.xMax - 84f, card.y + 8f, 76f, 24f);
+        if (DrawStyledButton(detachRect, "MilkCum.FluidAccessBagDetachShort".Translate(), BtnPurpleOnBg, BtnPurpleOnBorder, BtnPurpleOnText))
+        {
+            if (locked && actor == producer)
+                Messages.Message("MilkCum.SterileBagLocked".Translate(), producer, MessageTypeDefOf.RejectInput, false);
+            else
                 CatheterControlDispatch.TryApplyPartControl(actor, producer, locked, () =>
                 {
-                    CatheterUtility.TrySetHang(producer, nextHang, byKeyholder: true);
+                    Thing detached = CatheterUtility.TryDetachBag(producer, byKeyholder: true);
+                    Comp_NanoBodysuit nano = s.Nano;
+                    if (detached == null && nano?.AttachedSterileBag != null)
+                        detached = nano.DetachSterileBag();
+                    if (detached == null && bag != null)
+                        detached = bag;
+                    if (detached != null)
+                    {
+                        if (CatheterUtility.TryGetActiveCatheter(producer, out _, out _, out _, out _)
+                            || (nano != null && nano.HasBuiltInCatheter))
+                            CatheterUtility.MoveBagToWearerInventory(producer, detached, dropNearIfFull: true);
+                        else if (producer.inventory?.innerContainer != null && producer.inventory.innerContainer.Contains(detached))
+                        {
+                            producer.inventory.innerContainer.Remove(detached);
+                            if (producer.MapHeld != null)
+                                GenPlace.TryPlaceThing(detached, producer.PositionHeld, producer.MapHeld, ThingPlaceMode.Near);
+                        }
+                        else
+                            CatheterUtility.MoveBagToWearerInventory(producer, detached, dropNearIfFull: true);
+                    }
                     InvalidateSnapshot();
                     NotifyStateChanged(producer);
-                }, part);
-            }
-            x += 84f;
+                }, bagPart);
         }
-        return x;
+
+        Text.Font = GameFont.Small;
+        return y + h + 6f;
+    }
+
+    bool HasSterileBagInputSource()
+    {
+        if (CatheterUtility.TryGetActiveCatheter(producer, out _, out _, out _, out _)
+            && !CatheterUtility.IsBuiltInHiddenByOpenUrethra(producer))
+            return true;
+        if (Comp_PortableBreastPump.GetWornBreastPump(producer) != null) return true;
+        if (Comp_PortableGenitalPumpBase.GetWornGenitalPump(producer) != null) return true;
+        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(producer);
+        return nano != null && nano.BodyForm != NanoBodyForm.None;
+    }
+
+    bool IsSterileBagControlLocked()
+    {
+        if (CatheterUtility.TryGetActiveCatheter(producer, out _, out bool cathLocked, out _, out _) && cathLocked)
+            return true;
+        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(producer);
+        if (nano != null && nano.IsCatheterControlLocked) return true;
+        Apparel bp = StandaloneBreastPump(producer);
+        if (bp?.TryGetComp<Comp_PortableBreastPump>()?.IsLockedPump == true) return true;
+        Apparel gp = StandaloneGenitalPump(producer);
+        return gp?.TryGetComp<Comp_PortableGenitalPumpBase>()?.IsLockedPump == true;
+    }
+
+    AccessGatePart SterileBagAccessPart()
+    {
+        if (CatheterUtility.TryGetActiveCatheter(producer, out _, out _, out _, out _))
+            return AccessGatePart.Urethra;
+        if (StandaloneBreastPump(producer) != null) return AccessGatePart.Breasts;
+        if (StandaloneGenitalPump(producer) != null) return AccessGatePart.Genitals;
+        return AccessGatePart.Urethra;
     }
 
     float DrawStandalonePumpButtons(float x, float by, float bh, bool pumpOn, bool forced, bool locked,
@@ -1175,19 +1327,26 @@ public partial class Window_ProducerRestrictions
             bag = nano.AttachedSterileBag;
             return true;
         }
+        bool hasPump = Comp_PortableBreastPump.GetWornBreastPump(producer) != null
+            || Comp_PortableGenitalPumpBase.GetWornGenitalPump(producer) != null
+            || (nano != null && nano.BodyForm != NanoBodyForm.None);
+        if (hasPump && producer.inventory?.innerContainer != null)
+        {
+            for (int i = 0; i < producer.inventory.innerContainer.Count; i++)
+            {
+                Thing t = producer.inventory.innerContainer[i];
+                if (t?.TryGetComp<Comp_SterileBag>() == null) continue;
+                bag = t;
+                return true;
+            }
+        }
         return false;
     }
 
     bool TryHangSterileBagFromUi(out string fail)
     {
         fail = null;
-        if (CatheterUtility.TryGetActiveCatheter(producer, out _, out _, out Thing existingBag, out _) && existingBag != null)
-        {
-            fail = "MilkCum.SterileBagAlreadyAttached".Translate();
-            return false;
-        }
-        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(producer);
-        if (nano?.AttachedSterileBag != null)
+        if (HasSterileBagHung(out _))
         {
             fail = "MilkCum.SterileBagAlreadyAttached".Translate();
             return false;

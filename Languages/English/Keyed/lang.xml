@@ -1309,5 +1309,17 @@
   <MilkCum.FluidAccessChamberAnusCum>Anus (cum)</MilkCum.FluidAccessChamberAnusCum>
   <MilkCum.FluidAccessChamberSealed>Sealed</MilkCum.FluidAccessChamberSealed>
   <MilkCum.FluidAccessChamberLeak>Leaking</MilkCum.FluidAccessChamberLeak>
+  <MilkCum.FluidAccessWearCollapsed>Living latex not worn</MilkCum.FluidAccessWearCollapsed>
+  <MilkCum.FluidAccessBagNone>No sterile bag hung</MilkCum.FluidAccessBagNone>
+  <MilkCum.FluidAccessBagHangShort>Hang</MilkCum.FluidAccessBagHangShort>
+  <MilkCum.FluidAccessBagCapacity>{0} / {1}</MilkCum.FluidAccessBagCapacity>
+  <MilkCum.FluidAccessBagNoProducer>Producer: none</MilkCum.FluidAccessBagNoProducer>
+  <MilkCum.FluidAccessBagNoInput>Currently no input source</MilkCum.FluidAccessBagNoInput>
+  <MilkCum.FluidAccessBagDetachShort>Remove</MilkCum.FluidAccessBagDetachShort>
+  <MilkCum.FluidAccessDestBag>Output → sterile bag</MilkCum.FluidAccessDestBag>
+  <MilkCum.FluidAccessDestLink>Linked → {0}</MilkCum.FluidAccessDestLink>
+  <MilkCum.FluidAccessDestLeak>Output → leak</MilkCum.FluidAccessDestLeak>
+  <MilkCum.FluidAccessDeviceBuiltIn>[built into living suit]</MilkCum.FluidAccessDeviceBuiltIn>
+  <MilkCum.FluidAccessDeviceStandalone>[standalone device]</MilkCum.FluidAccessDeviceStandalone>
 </LanguageData>
 
