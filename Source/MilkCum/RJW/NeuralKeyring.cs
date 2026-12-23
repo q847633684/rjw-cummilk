@@ -242,16 +242,45 @@ public static class NeuralKeyringUtility
 
     public static bool HasKey(Pawn pawn, string key) => GetKeyring(pawn)?.HasKey(key) == true;
 
-    public static Pawn FindLiveKeyHolderOnMap(Map map, string key)
+    static bool ScanPawnsForKey(System.Collections.Generic.IReadOnlyList<Pawn> pawns, string key, out Pawn found)
     {
-        if (map?.mapPawns == null || string.IsNullOrEmpty(key)) return null;
-        var pawns = map.mapPawns.AllPawnsSpawned;
+        found = null;
+        if (pawns == null) return false;
         for (int i = 0; i < pawns.Count; i++)
         {
             Pawn p = pawns[i];
             if (p == null || p.Dead || p.Destroyed) continue;
-            if (HasKey(p, key)) return p;
+            if (!HasKey(p, key)) continue;
+            found = p;
+            return true;
         }
+        return false;
+    }
+
+    static bool ScanPawnGearForLock(System.Collections.Generic.IReadOnlyList<Pawn> pawns, string key, out Apparel found, out Pawn lockProducer)
+    {
+        found = null;
+        lockProducer = null;
+        if (pawns == null) return false;
+        for (int i = 0; i < pawns.Count; i++)
+        {
+            Pawn p = pawns[i];
+            if (CheckApparelList(p?.apparel?.WornApparel, key, out found, out lockProducer))
+                return true;
+            if (CheckThingContainer(p?.inventory?.innerContainer, key, out found, out lockProducer))
+                return true;
+            if (CheckSingleThing(p?.carryTracker?.CarriedThing, key, out found, out lockProducer))
+                return true;
+        }
+        return false;
+    }
+
+    public static Pawn FindLiveKeyHolderOnMap(Map map, string key)
+    {
+        if (map?.mapPawns == null || string.IsNullOrEmpty(key)) return null;
+        if (ScanPawnsForKey(map.mapPawns.FreeColonistsSpawned, key, out Pawn found)) return found;
+        if (ScanPawnsForKey(map.mapPawns.PrisonersOfColonySpawned, key, out found)) return found;
+        if (ScanPawnsForKey(map.mapPawns.SlavesOfColonySpawned, key, out found)) return found;
         return null;
     }
 
@@ -261,19 +290,11 @@ public static class NeuralKeyringUtility
         lockProducer = null;
         if (map == null || string.IsNullOrEmpty(key)) return false;
 
-        if (map.mapPawns?.AllPawnsSpawned != null)
+        if (map.mapPawns != null)
         {
-            var pawns = map.mapPawns.AllPawnsSpawned;
-            for (int i = 0; i < pawns.Count; i++)
-            {
-                Pawn p = pawns[i];
-                if (CheckApparelList(p?.apparel?.WornApparel, key, out found, out lockProducer))
-                    return true;
-                if (CheckThingContainer(p?.inventory?.innerContainer, key, out found, out lockProducer))
-                    return true;
-                if (CheckSingleThing(p?.carryTracker?.CarriedThing, key, out found, out lockProducer))
-                    return true;
-            }
+            if (ScanPawnGearForLock(map.mapPawns.FreeColonistsSpawned, key, out found, out lockProducer)) return true;
+            if (ScanPawnGearForLock(map.mapPawns.PrisonersOfColonySpawned, key, out found, out lockProducer)) return true;
+            if (ScanPawnGearForLock(map.mapPawns.SlavesOfColonySpawned, key, out found, out lockProducer)) return true;
         }
 
         if (map.listerThings != null)

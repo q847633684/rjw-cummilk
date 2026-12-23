@@ -1,4 +1,5 @@
 using System.Text;
+using MilkCum.Milk.Helpers;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -15,7 +16,7 @@ public class Building_CryoSemenBank : Building_Storage
     float insulationReserveDays = MaxReserveDays;
     CompPowerTrader powerComp;
 
-    public bool IsPowered => powerComp == null || powerComp.PowerOn;
+    public bool IsPowered => BuildingPowerUtility.IsPowered(this);
     public bool IsCryoActive => IsPowered || insulationReserveDays > 0.001f;
     public float ReserveDaysRemaining => insulationReserveDays;
 
@@ -35,22 +36,7 @@ public class Building_CryoSemenBank : Building_Storage
     {
         base.TickRare();
         float days = GenTicks.TickRareInterval / (float)GenDate.TicksPerDay;
-        if (IsPowered)
-            insulationReserveDays = Mathf.Min(MaxReserveDays, insulationReserveDays + days * 3f);
-        else
-            insulationReserveDays = Mathf.Max(0f, insulationReserveDays - days);
-
-        if (!IsCryoActive || Map == null) return;
-
-        var things = Position.GetThingList(Map);
-        for (int i = 0; i < things.Count; i++)
-        {
-            Thing t = things[i];
-            if (t == null || t == this || t.def?.category != ThingCategory.Item) continue;
-            CompRottable rot = t.TryGetComp<CompRottable>();
-            if (rot != null && rot.RotProgress > 0f)
-                rot.RotProgress = Mathf.Max(0f, rot.RotProgress - GenTicks.TickRareInterval);
-        }
+        insulationReserveDays = ColdReserveUtility.TickDays(insulationReserveDays, IsPowered, days, MaxReserveDays);
     }
 
     public static bool IsInActiveCryoBank(Thing thing)

@@ -31,7 +31,7 @@ public class DefModExtension_LatexPool : DefModExtension
 /// and Layer 1 (Skin) assimilation only (0.55 essence/h). Deep layers 2-5 still require the single-occupant Immersion Tube.
 /// </summary>
 [StaticConstructorOnStartup]
-public class Building_LatexPool : Building
+public class Building_LatexPool : Building, IProducerFluidTank
 {
     public const float DipMoldLatexCost = 60f;
     public const float ActiveHpPerEssence = 120f;
@@ -61,6 +61,7 @@ public class Building_LatexPool : Building
     public LivingLatexLineage storedLineage;
     public Pawn targetProducer;
     public bool allowAutoRefuel = true;
+    public bool AllowAutoRefuel { get => allowAutoRefuel; set => allowAutoRefuel = value; }
 
     public float MaxCapacity => fluidMode == PoolFluidMode.ActiveEssence
         ? (PoolExt?.maxActiveCapacity ?? 68f)
@@ -75,11 +76,10 @@ public class Building_LatexPool : Building
         base.ExposeData();
         Scribe_Values.Look(ref fluidMode, "fluidMode", PoolFluidMode.OrdinaryLatex);
         Scribe_Values.Look(ref storedAmount, "storedAmount", 0f);
-        Scribe_References.Look(ref storedProducer, "storedProducer", saveDestroyedThings: true);
-        Scribe_Defs.Look(ref storedProducerKind, "storedProducerKind");
+        ProducerFluidTankUi.ExposeProducer(ref storedProducer, ref storedProducerKind, "storedProducer", "storedProducerKind");
         Scribe_Values.Look(ref storedLineage, "storedLineage", LivingLatexLineage.None);
         Scribe_References.Look(ref targetProducer, "targetProducer", saveDestroyedThings: true);
-        Scribe_Values.Look(ref allowAutoRefuel, "allowAutoRefuel", true);
+        ProducerFluidTankUi.ExposeAutoRefuel(ref allowAutoRefuel);
     }
 
     public int SpaceRemainingFor(Thing thing)
@@ -375,14 +375,7 @@ public class Building_LatexPool : Building
             };
         }
 
-        yield return new Command_Toggle
-        {
-            defaultLabel = "MilkCum.LatexPool.AutoRefuelLabel".Translate(),
-            defaultDesc = "MilkCum.LatexPool.AutoRefuelDesc".Translate(),
-            icon = ContentFinder<Texture2D>.Get("Things/Item/Resource/MilkCum_LivingLatex/MilkCum_LivingLatex_c", false) ?? BaseContent.BadTex,
-            isActive = () => allowAutoRefuel,
-            toggleAction = () => allowAutoRefuel = !allowAutoRefuel,
-        };
+        yield return ProducerFluidTankUi.AutoRefuelToggle(this, "MilkCum.LatexPool.AutoRefuelLabel", "MilkCum.LatexPool.AutoRefuelDesc", ContentFinder<Texture2D>.Get("Things/Item/Resource/MilkCum_LivingLatex/MilkCum_LivingLatex_c", false) ?? BaseContent.BadTex);
     }
 
     void OpenTargetProducerMenu()

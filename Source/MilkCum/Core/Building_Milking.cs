@@ -49,8 +49,8 @@ public class Building_Milking : Building_Storage
     /// <summary>PipeSystem 程序集注入的入管桥（委托桥模式，替代原 Harmony 补丁）：返回 true 表示已处理（含部分入管后销毁），调用方不再落地。</summary>
     public static Func<Building_Milking, Thing, bool> TryPlaceMilkToPipeNet;
 
-    public bool IsPowered => this.TryGetComp<CompPowerTrader>()?.PowerOn ?? false;
-    public bool IsPoweredOrManual => this.TryGetComp<CompPowerTrader>()?.PowerOn ?? true;
+    public bool IsPowered => this.TryGetComp<CompPowerTrader>() != null && MilkCum.Milk.Helpers.BuildingPowerUtility.IsPowered(this);
+    public bool IsPoweredOrManual => MilkCum.Milk.Helpers.BuildingPowerUtility.IsPowered(this);
 
     public void PlaceMilkThing(Thing milkThing)
     {

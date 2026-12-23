@@ -137,13 +137,33 @@ public static class FluidProducerUtility
             {
                 Map map = maps[m];
                 if (map?.listerThings == null) continue;
-                List<Thing> all = map.listerThings.AllThings;
-                for (int i = 0; i < all.Count; i++)
+                foreach (ThingDef fluidDef in DeletableFluidItemDefs())
                 {
-                    Thing t = all[i];
-                    if (t == null) continue;
-                    if (ShouldDestroyProducerlessItem(t, now)) destroyScratch.Add(t);
-                    if (t is IThingHolder holder) CollectHeld(holder, now);
+                    List<Thing> listed = map.listerThings.ThingsOfDef(fluidDef);
+                    if (listed == null) continue;
+                    for (int i = 0; i < listed.Count; i++)
+                    {
+                        Thing t = listed[i];
+                        if (t != null && ShouldDestroyProducerlessItem(t, now)) destroyScratch.Add(t);
+                    }
+                }
+                List<Pawn> holders = map.mapPawns?.AllPawns;
+                if (holders != null)
+                {
+                    for (int i = 0; i < holders.Count; i++)
+                        if (holders[i] != null) CollectHeld(holders[i], now);
+                }
+                List<Thing> buildings = map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial);
+                if (buildings != null)
+                {
+                    for (int i = 0; i < buildings.Count; i++)
+                        if (buildings[i] is IThingHolder holder) CollectHeld(holder, now);
+                }
+                List<Thing> corpses = map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse);
+                if (corpses != null)
+                {
+                    for (int i = 0; i < corpses.Count; i++)
+                        if (corpses[i] is IThingHolder corpseHolder) CollectHeld(corpseHolder, now);
                 }
             }
         }
@@ -211,11 +231,14 @@ public static class FluidProducerUtility
             if (map == null) continue;
             foreach (Pawn p in map.mapPawns.AllPawns)
                 PurgeProducerlessChambers(p);
-            List<Thing> all = map.listerThings.AllThings;
-            for (int i = 0; i < all.Count; i++)
+            List<Thing> buildings = map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial);
+            if (buildings != null)
             {
-                var st = all[i]?.TryGetComp<Comp_BedsideStationStorage>();
-                if (st != null) PurgeProducerlessRemainders(st);
+                for (int i = 0; i < buildings.Count; i++)
+                {
+                    var st = buildings[i]?.TryGetComp<Comp_BedsideStationStorage>();
+                    if (st != null) PurgeProducerlessRemainders(st);
+                }
             }
         }
         var caravans = Find.WorldObjects?.Caravans;

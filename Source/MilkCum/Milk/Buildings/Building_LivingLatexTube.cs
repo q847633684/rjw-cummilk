@@ -34,7 +34,7 @@ public class DefModExtension_LivingLatexTube : DefModExtension
 /// and clean static hooks for Phase 4 organ assimilation Hediffs.
 /// </summary>
 [StaticConstructorOnStartup]
-public class Building_LivingLatexTube : Building_LatexOccupantPod
+public class Building_LivingLatexTube : Building_LatexOccupantPod, IProducerFluidTank
 {
     const int SettlementPulseTicks = 60;
     const float DaysPerPulse = SettlementPulseTicks / 60000f;
@@ -80,6 +80,7 @@ public class Building_LivingLatexTube : Building_LatexOccupantPod
     public LivingLatexLineage storedLineage;
     public Pawn targetProducer;
     public bool allowAutoRefuel = true;
+    public bool AllowAutoRefuel { get => allowAutoRefuel; set => allowAutoRefuel = value; }
     public TubeMode tubeMode = TubeMode.Maintenance;
 
     float cycleSoakDays;
@@ -113,11 +114,10 @@ public class Building_LivingLatexTube : Building_LatexOccupantPod
     {
         base.ExposeData();
         Scribe_Values.Look(ref storedAmount, "storedAmount", 0f);
-        Scribe_References.Look(ref storedProducer, "storedProducer", saveDestroyedThings: true);
-        Scribe_Defs.Look(ref storedProducerKind, "storedProducerKind");
+        ProducerFluidTankUi.ExposeProducer(ref storedProducer, ref storedProducerKind, "storedProducer", "storedProducerKind");
         Scribe_Values.Look(ref storedLineage, "storedLineage", LivingLatexLineage.None);
         Scribe_References.Look(ref targetProducer, "targetProducer", saveDestroyedThings: true);
-        Scribe_Values.Look(ref allowAutoRefuel, "allowAutoRefuel", true);
+        ProducerFluidTankUi.ExposeAutoRefuel(ref allowAutoRefuel);
         Scribe_Values.Look(ref tubeMode, "tubeMode", TubeMode.Maintenance);
         Scribe_Values.Look(ref cycleSoakDays, "cycleSoakDays", 0f);
         Scribe_Values.Look(ref lastSoakLineage, "lastSoakLineage", LivingLatexLineage.None);
@@ -656,14 +656,7 @@ public class Building_LivingLatexTube : Building_LatexOccupantPod
         foreach (Gizmo g in base.GetGizmos())
             yield return g;
 
-        yield return new Command_Toggle
-        {
-            defaultLabel = "MilkCum.LivingLatexTube.AutoRefuel".Translate(),
-            defaultDesc = "MilkCum.LivingLatexTube.AutoRefuelDesc".Translate(),
-            icon = MilkCumDefOf.MilkCum_LivingLatex?.uiIcon ?? TexCommand.ForbidOff,
-            isActive = () => allowAutoRefuel,
-            toggleAction = () => allowAutoRefuel = !allowAutoRefuel,
-        };
+        yield return ProducerFluidTankUi.AutoRefuelToggle(this, "MilkCum.LivingLatexTube.AutoRefuel", "MilkCum.LivingLatexTube.AutoRefuelDesc", MilkCumDefOf.MilkCum_LivingLatex?.uiIcon ?? TexCommand.ForbidOff);
 
         yield return new Command_Action
         {

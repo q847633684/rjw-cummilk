@@ -40,7 +40,7 @@ public class Building_LatexBed : Building_Bed
     public bool vacuumRestraintMode;
 
     public bool IsDouble => def.size.x >= 2 || def.size.z >= 2;
-    public bool IsPowered => powerComp == null || powerComp.PowerOn;
+    public bool IsPowered => MilkCum.Milk.Helpers.BuildingPowerUtility.IsPowered(this);
 
     public override void ExposeData()
     {

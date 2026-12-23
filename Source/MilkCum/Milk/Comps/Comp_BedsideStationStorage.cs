@@ -53,8 +53,7 @@ public class Comp_BedsideStationStorage : ThingComp, IThingHolder
     {
         get
         {
-            CompPowerTrader power = parent.TryGetComp<CompPowerTrader>();
-            return power == null || power.PowerOn;
+            return MilkCum.Milk.Helpers.BuildingPowerUtility.IsPowered(parent);
         }
     }
 
@@ -179,16 +178,8 @@ public class Comp_BedsideStationStorage : ThingComp, IThingHolder
     {
         if (deltaTicks <= 0)
             return;
-        if (IsPowered)
-        {
-            float chargeTicks = Mathf.Max(1f, Props.coldChargeHours * GenDate.TicksPerHour);
-            coldCharge = Mathf.Min(1f, coldCharge + deltaTicks / chargeTicks);
-        }
-        else
-        {
-            float bufferTicks = Mathf.Max(1f, Props.coldBufferDays * GenDate.TicksPerDay);
-            coldCharge = Mathf.Max(0f, coldCharge - deltaTicks / bufferTicks);
-        }
+        coldCharge = MilkCum.Milk.Helpers.ColdReserveUtility.TickCharge01(
+            coldCharge, IsPowered, deltaTicks, Props.coldChargeHours, Props.coldBufferDays);
     }
 
     public override void CompTickRare()

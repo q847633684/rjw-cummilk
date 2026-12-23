@@ -1,11 +1,12 @@
-HEAD: 455ffbfd (2026-12-23 核验同步，origin/temp/local-20261221)
+HEAD: ef98e7fe (2026-12-23 核验同步，origin/temp/local-20261221)
 
-> 说明：本稿严格遵循 `00-协同.md` / `00-怎么读.md` 约定，已同步 `455ffbfd`、`01-总待办与执行顺序.md` 与 `来自Cursor.md` 最新进度。
+> 说明：本稿严格遵循 `00-协同.md` / `00-怎么读.md` 约定，已同步 `ef98e7fe`、`01-总待办与执行顺序.md` 与 `来自Cursor.md` 最新进度。按协同协议未直接修改 `01-总待办与执行顺序.md`，新增待办项记于下方供合入阶段 5。
 > - **已落地并核验（移出待修）**：
 >   - 阶段 1：`1.1` P0-1、`1.2` P0-2、`1.3` P0-3（`967681b5`、`3a9e18db`）。
+>   - 阶段 2：`2.9` 无菌袋顶部平级小卡 + 膀胱/尿道三态去向标签 + `[活体衣内置]`/`[独立设备]` 标签 + 未穿活体衣收起（`ef98e7fe`，`MilkCum.dll` 已重编 1,420,288 字节）。
 >   - 阶段 3：`3.7`（单锁肛门/尿道检查栏）、`3.10`（`PendingActions` 清理）、`3.11`（接精桶余量落地成污渍）、`3.5` 子项 `FluidInfusionUtility.cs:154`（确认不掷受孕并已改注释）（`455ffbfd`）。
 >   - 阶段 6/7：`6.1`（贴图缓存清理）、`6.7` 子项（导尿管品质检查失败打警告）、`6.8` 部分（`.gitignore` 加 `*.patch`）、`6.9`（删 2 个空 Assemblies 目录）、`7.2`（`SpermTube_Empty.png` 去黑弧）（`455ffbfd`）。
-> - **待推送核验**：`01-总待办与执行顺序.md` 中 `2.1`～`2.8`（含绕开 `P1-2`）已标 `[x]`，远端 `455ffbfd` 尚未见对应提交。
+> - **待推送核验**：`01-总待办与执行顺序.md` 中 `2.1`～`2.8`（含绕开 `P1-2`）已标 `[x]`，远端 `ef98e7fe` 尚未见对应提交。
 
 ## 真 bug
 
@@ -21,6 +22,7 @@ HEAD: 455ffbfd (2026-12-23 核验同步，origin/temp/local-20261221)
 
 ## 风格问题
 
+- `Source/MilkCum/KCD/ChainInstallHelper.cs:9-51,107-120`、`Integrations/KCD/Defs/RecipeDefs/Recipes_JewelryInstall.xml:95-133` | **P3（新增待办 · 建议合入阶段 5）** | **证据**：用户要求将乳链扩展支持穿到阴蒂本体（`KCD_Piercing_ClitGlans`）；当前 `ChainRouteKind` / `ChainInstallHelper` 写死仅支持 `KCD_Piercing_Nipple` 与 `KCD_Piercing_VCH`。 | **最优修复**：将 `ChainInstallHelper` 从硬编码 `switch` 改为由 `ChainRouteExtension` 的节点列表驱动，新增 `NipplesAndClitGlans`（双乳 + 阴蒂本体）路线；拉扯时 `ClitGlans` 的疼痛与性满足倍率高于 `VCH`，且仅允许已愈合非 `_Botched` 孔穿链。
 - `Defs/ApparelDefs/MilkCum_Apparel_PortablePumps.xml`、`MilkCum_Apparel_SterileBag.xml`、`MilkCum_Apparel_LivingLatex.xml` | **P2（待办 3.6）** | **证据**：主 `Defs/` 存在裸跨模组 `ApparelLayerDef` 引用（`rjw_Apparel_Breast`、`rjw_Apparel_Genitals`、`S16_Underwear` 50+ 处）。 | **最优修复**：补齐 `MayRequire="rim.job.world"`。
 - `rjw-cummilk_batch30_fixes_post_1e2cc3fe.patch` | **P3（待办 6.8 剩余）** | **证据**：`.gitignore` 已加 `*.patch`，但根目录已提交的那份补丁文件（15,263 字节）仍未删除。 | **最优修复**：`git rm rjw-cummilk_batch30_fixes_post_1e2cc3fe.patch`。
 - `Source/MilkCum/Milk/Helpers/LatexAssimilationHelper.cs:195`、`JobDriver_UseLatexFacility.cs:288` | **P3（待办 6.7 剩余）** | **证据**：核心逻辑仍存在空 `catch {}` 静默吞错（导尿管品质检查已修）。 | **最优修复**：改为带 `OneShot` 的 `Log.WarningOnce`。

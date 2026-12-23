@@ -35,7 +35,7 @@ public class DefModExtension_FluidFeedMachine : DefModExtension
 /// bypassing locked/gagged hoods without unlocking or removing them.
 /// </summary>
 [StaticConstructorOnStartup]
-public class Building_FluidFeedMachine : Building
+public class Building_FluidFeedMachine : Building, IProducerFluidTank
 {
     public const float DefaultMaxNutrition = 10f;
 
@@ -74,12 +74,13 @@ public class Building_FluidFeedMachine : Building
     public Pawn currentProducer;
     public PawnKindDef currentProducerKind;
     public bool allowAutoRefuel = true;
+    public bool AllowAutoRefuel { get => allowAutoRefuel; set => allowAutoRefuel = value; }
     public bool allowVoluntaryUse = true;
     public bool allowPrisonerFeed = true;
 
     [Unsaved] int lastFeedVisualTick = -9999;
 
-    public bool IsPowered => (powerComp == null || powerComp.PowerOn) && (breakdownComp == null || !breakdownComp.BrokenDown);
+    public bool IsPowered => BuildingPowerUtility.IsPowered(this, checkBreakdown: true);
     public bool IsFeedingActive => IsPowered && Find.TickManager != null && Find.TickManager.TicksGame - lastFeedVisualTick <= 45;
     public float FillRatio => Mathf.Clamp01(storedNutrition / Mathf.Max(0.01f, maxNutrition));
     public float NutritionRemaining => Mathf.Max(0f, maxNutrition - storedNutrition);
@@ -97,9 +98,8 @@ public class Building_FluidFeedMachine : Building
         Scribe_Values.Look(ref storedNutrition, "storedNutrition", 0f);
         Scribe_Values.Look(ref maxNutrition, "maxNutrition", DefaultMaxNutrition);
         Scribe_Defs.Look(ref currentFluidDef, "currentFluidDef");
-        Scribe_References.Look(ref currentProducer, "currentProducer", saveDestroyedThings: true);
-        Scribe_Defs.Look(ref currentProducerKind, "currentProducerKind");
-        Scribe_Values.Look(ref allowAutoRefuel, "allowAutoRefuel", true);
+        ProducerFluidTankUi.ExposeProducer(ref currentProducer, ref currentProducerKind, "currentProducer", "currentProducerKind");
+        ProducerFluidTankUi.ExposeAutoRefuel(ref allowAutoRefuel);
         Scribe_Values.Look(ref allowVoluntaryUse, "allowVoluntaryUse", true);
         Scribe_Values.Look(ref allowPrisonerFeed, "allowPrisonerFeed", true);
     }
@@ -400,14 +400,7 @@ public class Building_FluidFeedMachine : Building
         foreach (Gizmo g in base.GetGizmos())
             yield return g;
 
-        yield return new Command_Toggle
-        {
-            defaultLabel = "MilkCum.FluidFeedMachine.AutoRefuel".Translate(),
-            defaultDesc = "MilkCum.FluidFeedMachine.AutoRefuelDesc".Translate(),
-            icon = TexCommand.ForbidOff,
-            isActive = () => allowAutoRefuel,
-            toggleAction = () => allowAutoRefuel = !allowAutoRefuel,
-        };
+        yield return ProducerFluidTankUi.AutoRefuelToggle(this, "MilkCum.FluidFeedMachine.AutoRefuel", "MilkCum.FluidFeedMachine.AutoRefuelDesc", TexCommand.ForbidOff);
 
         yield return new Command_Toggle
         {

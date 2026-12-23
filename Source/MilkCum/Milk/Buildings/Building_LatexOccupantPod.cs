@@ -21,7 +21,7 @@ public abstract class Building_LatexOccupantPod : Building, IThingHolder
 
     public Pawn Occupant => innerContainer != null && innerContainer.Count > 0 ? innerContainer[0] as Pawn : null;
     public bool HasOccupant => Occupant != null;
-    public bool IsPowered => (powerComp == null || powerComp.PowerOn) && (breakdownComp == null || !breakdownComp.BrokenDown);
+    public bool IsPowered => MilkCum.Milk.Helpers.BuildingPowerUtility.IsPowered(this, checkBreakdown: true);
     protected IntVec3 DropCell => Map != null && def.hasInteractionCell && InteractionCell.Walkable(Map) ? InteractionCell : Position;
 
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
