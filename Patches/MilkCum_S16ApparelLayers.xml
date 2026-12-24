@@ -1,51 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="S16_MicroThong" or defName="S16_Thong" or defName="S16_HighThong"]/apparel/layers</xpath>
-		<value><li>BeltsOnSkinBondage</li></value>
+		<xpath>Defs/ThingDef[
+			@Name="S16_MicroThong" or defName="S16_MicroThong" or
+			@Name="S16_Thong" or defName="S16_Thong" or
+			@Name="S16_HighThong" or defName="S16_HighThong"
+		]/apparel/layers</xpath>
+		<value><layers><li>BeltsOnSkinBondage</li></layers></value>
 	</Operation>
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="S16_MicroThong" or defName="S16_Thong" or defName="S16_HighThong"]/apparel/bodyPartGroups</xpath>
-		<value><li>GenitalsBPG</li><li>AnusBPG</li></value>
+		<xpath>Defs/ThingDef[
+			@Name="S16_MicroThong" or defName="S16_MicroThong" or
+			@Name="S16_Thong" or defName="S16_Thong" or
+			@Name="S16_HighThong" or defName="S16_HighThong"
+		]/apparel/bodyPartGroups</xpath>
+		<value><bodyPartGroups><li>GenitalsBPG</li><li>AnusBPG</li></bodyPartGroups></value>
 	</Operation>
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="S16_BlackTape"]/apparel/layers</xpath>
-		<value><li>BeltsOnSkinBondage</li></value>
+		<xpath>Defs/ThingDef[@Name="S16_BlackTape" or defName="S16_BlackTape"]/apparel/layers</xpath>
+		<value><layers><li>BeltsOnSkinBondage</li></layers></value>
 	</Operation>
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="S16_BlackTape"]/apparel/bodyPartGroups</xpath>
-		<value><li>GenitalsBPG</li></value>
+		<xpath>Defs/ThingDef[@Name="S16_BlackTape" or defName="S16_BlackTape"]/apparel/bodyPartGroups</xpath>
+		<value><bodyPartGroups><li>GenitalsBPG</li></bodyPartGroups></value>
 	</Operation>
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="S16_WiredAnalVibrator"]/apparel/layers</xpath>
-		<value><li>AnalInsertableBondage</li></value>
+		<xpath>Defs/ThingDef[@Name="S16_WiredAnalVibrator" or defName="S16_WiredAnalVibrator"]/apparel/layers</xpath>
+		<value><layers><li>AnalInsertableBondage</li></layers></value>
 	</Operation>
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="S16_WiredAnalVibrator"]/apparel/bodyPartGroups</xpath>
-		<value><li>AnusBPG</li></value>
+		<xpath>Defs/ThingDef[@Name="S16_WiredAnalVibrator" or defName="S16_WiredAnalVibrator"]/apparel/bodyPartGroups</xpath>
+		<value><bodyPartGroups><li>AnusBPG</li></bodyPartGroups></value>
 	</Operation>
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="S16_Vibrator" or defName="S16_WiredVibrator"]/apparel/layers</xpath>
-		<value><li>VaginalInsertableBondage</li></value>
+		<xpath>Defs/ThingDef[defName="S16_Vibrator" or @Name="S16_WiredVibrator" or defName="S16_WiredVibrator"]/apparel/layers</xpath>
+		<value><layers><li>VaginalInsertableBondage</li></layers></value>
 	</Operation>
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="S16_Vibrator" or defName="S16_WiredVibrator"]/apparel/bodyPartGroups</xpath>
-		<value><li>GenitalsBPG</li></value>
+		<xpath>Defs/ThingDef[defName="S16_Vibrator" or @Name="S16_WiredVibrator" or defName="S16_WiredVibrator"]/apparel/bodyPartGroups</xpath>
+		<value><bodyPartGroups><li>GenitalsBPG</li></bodyPartGroups></value>
 	</Operation>
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="S16_VibratorDouble" or defName="S16_DoubleWiredVibrator"]/apparel/layers</xpath>
-		<value><li>AnalInsertableBondage</li><li>VaginalInsertableBondage</li></value>
+		<xpath>Defs/ThingDef[defName="S16_VibratorDouble" or @Name="S16_DoubleWiredVibrator" or defName="S16_DoubleWiredVibrator"]/apparel/layers</xpath>
+		<value><layers><li>AnalInsertableBondage</li><li>VaginalInsertableBondage</li></layers></value>
 	</Operation>
 	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="S16_VibratorDouble" or defName="S16_DoubleWiredVibrator"]/apparel/bodyPartGroups</xpath>
-		<value><li>AnusBPG</li><li>GenitalsBPG</li></value>
+		<xpath>Defs/ThingDef[defName="S16_VibratorDouble" or @Name="S16_DoubleWiredVibrator" or defName="S16_DoubleWiredVibrator"]/apparel/bodyPartGroups</xpath>
+		<value><bodyPartGroups><li>AnusBPG</li><li>GenitalsBPG</li></bodyPartGroups></value>
 	</Operation>
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[@Name="S16_WiredNippleVibrators" or defName="S16_WiredNippleVibrators"]/apparel/layers</xpath>
-		<value><li>BeltsOnSkinBondage</li></value>
+		<value><layers><li>BeltsOnSkinBondage</li></layers></value>
 	</Operation>
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[@Name="S16_WiredNippleVibrators" or defName="S16_WiredNippleVibrators"]/apparel/bodyPartGroups</xpath>
-		<value><li>ChestBPG</li></value>
+		<value><bodyPartGroups><li>ChestBPG</li></bodyPartGroups></value>
 	</Operation>
 </Patch>
