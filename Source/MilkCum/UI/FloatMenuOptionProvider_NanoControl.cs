@@ -38,7 +38,7 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
         bool canReach = isRemote || actor.CanReach(target, PathEndMode.Touch, Danger.Some);
         string label = "MilkCum.NanoOpenFluidAccess".Translate(target.LabelShort);
         if (!canReach)
-            yield return new FloatMenuOption(label + " (" + "MilkCum.NanoUnreachable".Translate() + ")", null);
+            yield return new FloatMenuOption("MilkCum.NanoOpenFluidAccessUnreachable".Translate(label, "MilkCum.NanoUnreachable".Translate()), null);
         else
             yield return new FloatMenuOption(label, () => Find.WindowStack.Add(new Window_ProducerRestrictions(target, actor)));
     }

@@ -259,7 +259,7 @@ public partial class Window_ProducerRestrictions
         {
             string lab = s.FullyAssimilated
                 ? "MilkCum.FluidAccessFullyLatexBadge".Translate()
-                : "MilkCum.FluidAccessAssimDoing".Translate() + " " + s.AssimProgress.ToStringPercent();
+                : "MilkCum.FluidAccessAssimDoing.WithProgress".Translate(s.AssimProgress.ToStringPercent());
             PlacePill(lab, DetailPurple, false, null);
         }
         if (Comp_PortableBreastPump.GetWornBreastPump(producer) != null)
@@ -550,7 +550,7 @@ public partial class Window_ProducerRestrictions
             && !CatheterControlDispatch.IsRemote(actor, producer);
         if (showApproach)
             return "MilkCum.FluidAccessRemoteNeed".Translate(Mathf.RoundToInt(s.AssimProgress * 100f));
-        return "MilkCum.FluidAccessAssimDoing".Translate() + " " + s.AssimProgress.ToStringPercent();
+        return "MilkCum.FluidAccessAssimDoing.WithProgress".Translate(s.AssimProgress.ToStringPercent());
     }
 
     // === 4. 穿衣三栏（外观形态与锁 / 同化进度 / 控制与影响） ===
@@ -700,8 +700,9 @@ public partial class Window_ProducerRestrictions
                 }
                 y3 += 26f;
             }
-            string hoodLockLab = "MilkCum.NanoHoodLock".Translate() + "："
-                + (nano.HoodLocked ? "MilkCum.FluidAccessCtrlLocked".Translate() : "MilkCum.FluidAccessCtrlUnlocked".Translate());
+            string hoodLockLab = "MilkCum.NanoHoodLock.State".Translate(
+                "MilkCum.NanoHoodLock".Translate(),
+                nano.HoodLocked ? "MilkCum.FluidAccessCtrlLocked".Translate() : "MilkCum.FluidAccessCtrlUnlocked".Translate());
             Rect hoodLockRect = new(ix3, y3, iw3, 22f);
             if (!masterOn)
             {
@@ -769,7 +770,7 @@ public partial class Window_ProducerRestrictions
             ? "MilkCum.FluidAccessRemoteReady".Translate()
             : showApproach
                 ? "MilkCum.FluidAccessRemoteNeed".Translate(Mathf.RoundToInt(partProg * 100f))
-                : "MilkCum.FluidAccessAssimDoing".Translate() + " " + partProg.ToStringPercent();
+                : "MilkCum.FluidAccessAssimDoing.WithProgress".Translate(partProg.ToStringPercent());
         float rw = Mathf.Min(headRow.width * 0.42f, Text.CalcSize(remoteBadge).x + 14f);
         DrawTinyPill(new Rect(headRow.xMax - rw, headRow.y + 1f, rw, 16f), remoteBadge, partFull ? DetailPurple : DetailBlue);
         Text.Anchor = TextAnchor.UpperLeft;

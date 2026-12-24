@@ -379,6 +379,7 @@
     <MilkCum.ReabsorbNutritionEfficiencyLabel>回缩吸收效率：{0}</MilkCum.ReabsorbNutritionEfficiencyLabel>
     <MilkCum.PoolLeftBreast>左乳</MilkCum.PoolLeftBreast>
     <MilkCum.PoolRightBreast>右乳</MilkCum.PoolRightBreast>
+    <MilkCum.PoolBreastSideLabel>{0}{1}</MilkCum.PoolBreastSideLabel>
     <MilkCum.PoolEfficiencyFactorsBracket>（{0}）</MilkCum.PoolEfficiencyFactorsBracket>
     <MilkCum.PoolBreastCompactMilk>奶池：{0} / {1}（{2}）· 上限 {3}</MilkCum.PoolBreastCompactMilk>
     <MilkCum.PoolBreastCompactFlow>流速：{0} / 天</MilkCum.PoolBreastCompactFlow>
@@ -1092,6 +1093,13 @@
   <MilkCum.FluidAccessCapsuleOpen>已开口</MilkCum.FluidAccessCapsuleOpen>
   <MilkCum.FluidAccessAssimDone>已同化</MilkCum.FluidAccessAssimDone>
   <MilkCum.FluidAccessAssimDoing>同化中</MilkCum.FluidAccessAssimDoing>
+  <MilkCum.FluidAccessAssimDoing.WithProgress>同化中 {0}</MilkCum.FluidAccessAssimDoing.WithProgress>
+  <MilkCum.FluidAccessBladderDeviceDefault.WithRows>{0}{1}</MilkCum.FluidAccessBladderDeviceDefault.WithRows>
+  <MilkCum.FluidAccessDeviceNone.WithRows>{0}{1}</MilkCum.FluidAccessDeviceNone.WithRows>
+  <MilkCum.FluidAccessLockedTip.WithBody>{0}\n{1}</MilkCum.FluidAccessLockedTip.WithBody>
+  <MilkCum.NanoHoodLock.State>{0}：{1}</MilkCum.NanoHoodLock.State>
+  <MilkCum.NanoOpenFluidAccessUnreachable>{0}（{1}）</MilkCum.NanoOpenFluidAccessUnreachable>
+  <MilkCum.ModName.SettingsLoadError>{0}：{1}</MilkCum.ModName.SettingsLoadError>
   <MilkCum.FluidAccessAssimNone>未同化</MilkCum.FluidAccessAssimNone>
   <MilkCum.FluidAccessLockedShort>已锁住</MilkCum.FluidAccessLockedShort>
   <MilkCum.FluidAccessUnlockedShort>未锁住</MilkCum.FluidAccessUnlockedShort>
@@ -1378,6 +1386,7 @@
   <MilkCum.FluidAccessDeviceBuiltIn>[活体衣内置]</MilkCum.FluidAccessDeviceBuiltIn>
   <MilkCum.FluidAccessDeviceStandalone>[独立设备]</MilkCum.FluidAccessDeviceStandalone>
   <MilkCum.CatheterLinkWorkSpeed>导尿管对连</MilkCum.CatheterLinkWorkSpeed>
+  <MilkCum.CatheterLinkWorkSpeed.Stat>导尿管对连：×108%</MilkCum.CatheterLinkWorkSpeed.Stat>
   <MilkCum.FluidAccessWearAndBagNone>未穿活体衣 · 未挂无菌袋</MilkCum.FluidAccessWearAndBagNone>
   <MilkCum.FluidAccessAdjustGoing>{0} 正在前往调整</MilkCum.FluidAccessAdjustGoing>
   <MilkCum.FluidAccessBagSwapEmpty>换空袋</MilkCum.FluidAccessBagSwapEmpty>

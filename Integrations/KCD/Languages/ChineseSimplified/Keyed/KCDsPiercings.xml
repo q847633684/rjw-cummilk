@@ -19,10 +19,14 @@
   <KCD_ChainInstallRefused>{PAWN} 没有可挂链的已愈穿孔（或该处已有饰品）。</KCD_ChainInstallRefused>
 
   <KCD_BodyModSuppressionExplanation>身体改造</KCD_BodyModSuppressionExplanation>
+  <KCD_BodyModSuppressionExplanation.Stat>身体改造：-{0}</KCD_BodyModSuppressionExplanation.Stat>
   <KCD_BodyModSuppressionCapped>上限 {0}</KCD_BodyModSuppressionCapped>
 
   <KCD_PiercingMoodPooled>因共有 {COUNT} 处穿孔，情绪效果削弱至 {PERCENT}。</KCD_PiercingMoodPooled>
   <KCD_PiercingChainWorkPenalty>身体链（按穿孔）</KCD_PiercingChainWorkPenalty>
+  <KCD_PiercingChainWorkPenalty.Stat>身体链（按穿孔）：{0}</KCD_PiercingChainWorkPenalty.Stat>
   <KCD_PiercingChainMovePenalty>身体链（按穿孔；阴蒂包皮链拉扯更明显）</KCD_PiercingChainMovePenalty>
+  <KCD_PiercingChainMovePenalty.Stat>身体链（按穿孔；阴蒂包皮链拉扯更明显）：{0}</KCD_PiercingChainMovePenalty.Stat>
   <KCD_PiercingVchChainMeleePenalty>阴蒂包皮链近战时拉扯</KCD_PiercingVchChainMeleePenalty>
+  <KCD_PiercingVchChainMeleePenalty.Stat>阴蒂包皮链近战时拉扯：{0}</KCD_PiercingVchChainMeleePenalty.Stat>
 </LanguageData>

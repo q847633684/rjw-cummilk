@@ -18,6 +18,6 @@ public class StatPart_CatheterLinkWorkSpeed : StatPart
     {
         if (req.Thing is not Pawn pawn) return null;
         if (!CatheterLinkUtility.TryGetActiveLink(pawn, out _)) return null;
-        return "MilkCum.CatheterLinkWorkSpeed".Translate() + ": x108%";
+        return "MilkCum.CatheterLinkWorkSpeed.Stat".Translate();
     }
 }

@@ -129,7 +129,7 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
                 listTip = string.Format("MilkCum.RestrictColSummaryEatOnlyTip".Translate(), c.eat);
             string tip = "MilkCum.ProducerRestrictionsColumnTip".Translate();
             if (c.locked)
-                tip = "MilkCum.FluidAccessLockedTip".Translate() + "\n" + tip;
+                tip = "MilkCum.FluidAccessLockedTip.WithBody".Translate("MilkCum.FluidAccessLockedTip".Translate(), tip);
             if (c.showMilk)
             {
                 string selfTip = string.Format(

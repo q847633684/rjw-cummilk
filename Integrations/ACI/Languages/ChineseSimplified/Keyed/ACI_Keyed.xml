@@ -2,6 +2,7 @@
 <LanguageData>
 	<!-- 通用与设置窗 -->
 	<ACI.BloodlineEffects>血统效果</ACI.BloodlineEffects>
+	<ACI.BloodlineEffects.Stat>{0}：{1}</ACI.BloodlineEffects.Stat>
 	<ACI.ResetToBasicSettings>重置为默认设置</ACI.ResetToBasicSettings>
 	<ACI.EnableAdvancedLogging>启用详细调试日志</ACI.EnableAdvancedLogging>
 	<ACI.EnableAdvancedLoggingDesc>输出额外的调试日志（可能刷屏，仅用于排错）。</ACI.EnableAdvancedLoggingDesc>

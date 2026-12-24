@@ -3,28 +3,36 @@
 	<cumpilation_settings_menuname>Cumpilation - Base Settings</cumpilation_settings_menuname>
 	
     <cumpilation_settings_enable_cumflation_key>Inflation</cumpilation_settings_enable_cumflation_key>
-    <cumpilation_settings_cumflation_modifier_key>Global Inflation Modifier</cumpilation_settings_cumflation_modifier_key>
+    <cumpilation_settings_enable_cumflation_checkbox>Inflation: </cumpilation_settings_enable_cumflation_checkbox>
+    <cumpilation_settings_cumflation_modifier_key>Global Inflation Modifier: {0}</cumpilation_settings_cumflation_modifier_key>
 
     <cumpilation_settings_enable_stuffing_key>Stuffing</cumpilation_settings_enable_stuffing_key>
-    <cumpilation_settings_stuffing_modifier_key>Global Stuffing Modifier</cumpilation_settings_stuffing_modifier_key>
+    <cumpilation_settings_enable_stuffing_checkbox>Stuffing: </cumpilation_settings_enable_stuffing_checkbox>
+    <cumpilation_settings_stuffing_modifier_key>Global Stuffing Modifier: {0}</cumpilation_settings_stuffing_modifier_key>
 
     <cumpilation_settings_enable_bukkake_key>Bukkake</cumpilation_settings_enable_bukkake_key>
-    <cumpilation_settings_bukkake_modifier_key>Global Covering Modifier</cumpilation_settings_bukkake_modifier_key>
+    <cumpilation_settings_enable_bukkake_checkbox>Bukkake: </cumpilation_settings_enable_bukkake_checkbox>
+    <cumpilation_settings_bukkake_modifier_key>Global Covering Modifier: {0}</cumpilation_settings_bukkake_modifier_key>
     <cumpilation_settings_bukkake_face_overlay_key>Facial bukkake overlays</cumpilation_settings_bukkake_face_overlay_key>
     <cumpilation_settings_bukkake_body_overlay_key>Body bukkake overlays</cumpilation_settings_bukkake_body_overlay_key>
-    <cumpilation_settings_bukkake_overlay_opacity_key>Overlay opacity</cumpilation_settings_bukkake_overlay_opacity_key>
+    <cumpilation_settings_bukkake_overlay_opacity_key>Overlay opacity: {0}%</cumpilation_settings_bukkake_overlay_opacity_key>
 
     <cumpilation_settings_enable_fluid_gathering_while_cleaning_key>Fluid-gathering while cleaning</cumpilation_settings_enable_fluid_gathering_while_cleaning_key>
+    <cumpilation_settings_enable_fluid_gathering_while_cleaning_checkbox>Fluid-gathering while cleaning: </cumpilation_settings_enable_fluid_gathering_while_cleaning_checkbox>
 
-    <cumpilation_settings_max_gathering_check_distance_key>Max-Gathering Check Distance</cumpilation_settings_max_gathering_check_distance_key>
+    <cumpilation_settings_max_gathering_check_distance_key>Max-Gathering Check Distance: {0}</cumpilation_settings_max_gathering_check_distance_key>
     
     <cumpilation_settings_enable_progressing_consumption_thoughts_key>Progressing Consumption Thoughts</cumpilation_settings_enable_progressing_consumption_thoughts_key>
+    <cumpilation_settings_enable_progressing_consumption_thoughts_checkbox>Progressing Consumption Thoughts: </cumpilation_settings_enable_progressing_consumption_thoughts_checkbox>
 
     <cumpilation_settings_enable_oscillation_mechanics_key>Oscillation Mechanics</cumpilation_settings_enable_oscillation_mechanics_key>
+    <cumpilation_settings_enable_oscillation_mechanics_checkbox>Oscillation Mechanics: </cumpilation_settings_enable_oscillation_mechanics_checkbox>
 
 <cumpilation_settings_enable_oscillation_mechanics_animals_key>Oscillation for Animals</cumpilation_settings_enable_oscillation_mechanics_animals_key>
+<cumpilation_settings_enable_oscillation_mechanics_animals_checkbox>Oscillation for Animals: </cumpilation_settings_enable_oscillation_mechanics_animals_checkbox>
 
     <cumpilation_settings_enable_debug_logging_key>Debug Logging</cumpilation_settings_enable_debug_logging_key>
+    <cumpilation_settings_enable_debug_logging_checkbox>Debug Logging: </cumpilation_settings_enable_debug_logging_checkbox>
 
 	<!-- Cum leaking Settings Menu-->
 	<cumpilation_cumsettings_menuname>Cumpilation - Cum Leaking</cumpilation_cumsettings_menuname>
@@ -38,15 +46,15 @@
 
 	<cumpilation_cumsettings_enable_privacy_key>Enable privacy checks</cumpilation_cumsettings_enable_privacy_key>
 	
-	<cumpilation_cumsettings_min_autodeflate_key>Minimum severity for auto deflate: </cumpilation_cumsettings_min_autodeflate_key>
+	<cumpilation_cumsettings_min_autodeflate_key>Minimum severity for auto deflate: {0}</cumpilation_cumsettings_min_autodeflate_key>
 
-	<cumpilation_cumsettings_max_deflatedistance_key>Maximum distance for auto deflate: </cumpilation_cumsettings_max_deflatedistance_key>
+	<cumpilation_cumsettings_max_deflatedistance_key>Maximum distance for auto deflate: {0}</cumpilation_cumsettings_max_deflatedistance_key>
 
-	<cumpilation_cumsettings_leak_amount_multi_key>Leak amount multiplier: </cumpilation_cumsettings_leak_amount_multi_key>
+	<cumpilation_cumsettings_leak_amount_multi_key>Leak amount multiplier: {0}</cumpilation_cumsettings_leak_amount_multi_key>
 
-	<cumpilation_cumsettings_leak_speed_multi_key>Leak speed multiplier: </cumpilation_cumsettings_leak_speed_multi_key>
+	<cumpilation_cumsettings_leak_speed_multi_key>Leak speed multiplier: {0}</cumpilation_cumsettings_leak_speed_multi_key>
 
-	<cumpilation_cumsettings_deflate_amount_multi_key>Deflate cum multiplier: </cumpilation_cumsettings_deflate_amount_multi_key>
+	<cumpilation_cumsettings_deflate_amount_multi_key>Deflate cum multiplier: {0}</cumpilation_cumsettings_deflate_amount_multi_key>
 
-	<cumpilation_cumsettings_deflate_speed_multi_key>Deflate speed multiplier: </cumpilation_cumsettings_deflate_speed_multi_key>
+	<cumpilation_cumsettings_deflate_speed_multi_key>Deflate speed multiplier: {0}</cumpilation_cumsettings_deflate_speed_multi_key>
 </LanguageData>

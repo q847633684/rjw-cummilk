@@ -20,7 +20,7 @@ namespace KCDsPiercings;
             float nipple = PiercingEffectRules.NippleJewelryWorkPenalty(pawn);
             float total = chain + nipple;
             if (total >= -0.0001f) return null;
-            return "KCD_PiercingChainWorkPenalty".Translate() + ": " + total.ToStringPercentSigned();
+            return "KCD_PiercingChainWorkPenalty.Stat".Translate(total.ToStringPercentSigned());
         }
     }
 
@@ -38,7 +38,7 @@ namespace KCDsPiercings;
             if (!req.HasThing || req.Thing is not Pawn pawn) return null;
             float move = PiercingEffectRules.ChainMovePenaltyTotal(pawn);
             if (move >= -0.0001f) return null;
-            return "KCD_PiercingChainMovePenalty".Translate() + ": " + move.ToStringPercentSigned();
+            return "KCD_PiercingChainMovePenalty.Stat".Translate(move.ToStringPercentSigned());
         }
     }
 
@@ -56,6 +56,6 @@ namespace KCDsPiercings;
             if (!req.HasThing || req.Thing is not Pawn pawn) return null;
             float melee = PiercingEffectRules.VchChainMeleePenaltyTotal(pawn);
             if (melee >= -0.0001f) return null;
-            return "KCD_PiercingVchChainMeleePenalty".Translate() + ": " + melee.ToStringPercentSigned();
+            return "KCD_PiercingVchChainMeleePenalty.Stat".Translate(melee.ToStringPercentSigned());
         }
     }

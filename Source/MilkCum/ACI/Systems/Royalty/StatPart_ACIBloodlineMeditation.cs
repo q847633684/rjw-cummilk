@@ -22,6 +22,6 @@ public class StatPart_ACIBloodlineMeditation : StatPart
         if (settings == null) return null;
         string explanation = MeditationCalculator.GetMeditationBonusExplanation(pawn, settings.enableMeditationModifiers, settings.selectedLoreTheme);
         if (string.IsNullOrEmpty(explanation)) return null;
-        return "ACI.BloodlineEffects".Translate() + ": " + explanation;
+        return "ACI.BloodlineEffects.Stat".Translate(explanation);
     }
 }

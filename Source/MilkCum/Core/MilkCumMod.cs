@@ -46,7 +46,7 @@ public class MilkCumMod : Mod
         catch (System.Exception ex)
         {
             Verse.Log.Error($"[MilkCum] Settings error: {ex}");
-            Widgets.Label(inRect, "MilkCum.ModName".Translate() + ": " + "MilkCum.SettingsLoadError".Translate());
+            Widgets.Label(inRect, "MilkCum.ModName.SettingsLoadError".Translate("MilkCum.ModName".Translate(), "MilkCum.SettingsLoadError".Translate()));
         }
     }
     public override void WriteSettings()

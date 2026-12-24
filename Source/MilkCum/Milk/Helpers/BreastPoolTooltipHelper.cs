@@ -219,10 +219,10 @@ public static class BreastPoolTooltipHelper
             var factorLinesL = HediffComp_MilkCumLactating.BuildBreastEfficiencyFactorLinesForDevMode(breakdown, multL, true, letdownL, pressureL, conditionsL);
             var factorLinesR = HediffComp_MilkCumLactating.BuildBreastEfficiencyFactorLinesForDevMode(breakdown, multR, false, letdownR, pressureR, conditionsR);
             sb.AppendLine("MilkCum.PoolBreastDevModeOnly".Translate());
-            sb.AppendLine("MilkCum.PoolLeftBreast".Translate() + "MilkCum.PoolBreastLabelSuffix".Translate());
+            sb.AppendLine("MilkCum.PoolBreastSideLabel".Translate("MilkCum.PoolLeftBreast".Translate(), "MilkCum.PoolBreastLabelSuffix".Translate()));
             foreach (string line in factorLinesL)
                 sb.Append(Tab).AppendLine(line);
-            sb.AppendLine("MilkCum.PoolRightBreast".Translate() + "MilkCum.PoolBreastLabelSuffix".Translate());
+            sb.AppendLine("MilkCum.PoolBreastSideLabel".Translate("MilkCum.PoolRightBreast".Translate(), "MilkCum.PoolBreastLabelSuffix".Translate()));
             foreach (string line in factorLinesR)
                 sb.Append(Tab).AppendLine(line);
         }

@@ -379,6 +379,7 @@
     <MilkCum.ReabsorbNutritionEfficiencyLabel>Reabsorb efficiency: {0}</MilkCum.ReabsorbNutritionEfficiencyLabel>
     <MilkCum.PoolLeftBreast>Left</MilkCum.PoolLeftBreast>
     <MilkCum.PoolRightBreast>Right</MilkCum.PoolRightBreast>
+    <MilkCum.PoolBreastSideLabel>{0}{1}</MilkCum.PoolBreastSideLabel>
     <MilkCum.PoolEfficiencyFactorsBracket>({0})</MilkCum.PoolEfficiencyFactorsBracket>
     <MilkCum.PoolBreastCompactMilk>Pool: {0} / {1} ({2}) · cap {3}</MilkCum.PoolBreastCompactMilk>
     <MilkCum.PoolBreastCompactFlow>Flow: {0} / day</MilkCum.PoolBreastCompactFlow>
@@ -1092,6 +1093,13 @@
   <MilkCum.FluidAccessCapsuleOpen>Open</MilkCum.FluidAccessCapsuleOpen>
   <MilkCum.FluidAccessAssimDone>Assimilated</MilkCum.FluidAccessAssimDone>
   <MilkCum.FluidAccessAssimDoing>Assimilating</MilkCum.FluidAccessAssimDoing>
+  <MilkCum.FluidAccessAssimDoing.WithProgress>Assimilating {0}</MilkCum.FluidAccessAssimDoing.WithProgress>
+  <MilkCum.FluidAccessBladderDeviceDefault.WithRows>{0}{1}</MilkCum.FluidAccessBladderDeviceDefault.WithRows>
+  <MilkCum.FluidAccessDeviceNone.WithRows>{0}{1}</MilkCum.FluidAccessDeviceNone.WithRows>
+  <MilkCum.FluidAccessLockedTip.WithBody>{0}\n{1}</MilkCum.FluidAccessLockedTip.WithBody>
+  <MilkCum.NanoHoodLock.State>{0}: {1}</MilkCum.NanoHoodLock.State>
+  <MilkCum.NanoOpenFluidAccessUnreachable>{0} ({1})</MilkCum.NanoOpenFluidAccessUnreachable>
+  <MilkCum.ModName.SettingsLoadError>{0}: {1}</MilkCum.ModName.SettingsLoadError>
   <MilkCum.FluidAccessAssimNone>Not assimilated</MilkCum.FluidAccessAssimNone>
   <MilkCum.FluidAccessLockedShort>Locked</MilkCum.FluidAccessLockedShort>
   <MilkCum.FluidAccessUnlockedShort>Unlocked</MilkCum.FluidAccessUnlockedShort>
@@ -1378,6 +1386,7 @@
   <MilkCum.FluidAccessDeviceBuiltIn>[built into living suit]</MilkCum.FluidAccessDeviceBuiltIn>
   <MilkCum.FluidAccessDeviceStandalone>[standalone device]</MilkCum.FluidAccessDeviceStandalone>
   <MilkCum.CatheterLinkWorkSpeed>Catheter link</MilkCum.CatheterLinkWorkSpeed>
+  <MilkCum.CatheterLinkWorkSpeed.Stat>Catheter link: x108%</MilkCum.CatheterLinkWorkSpeed.Stat>
   <MilkCum.FluidAccessWearAndBagNone>Living latex not worn · no sterile bag hung</MilkCum.FluidAccessWearAndBagNone>
   <MilkCum.FluidAccessAdjustGoing>{0} is going to adjust</MilkCum.FluidAccessAdjustGoing>
   <MilkCum.FluidAccessBagSwapEmpty>Swap empty</MilkCum.FluidAccessBagSwapEmpty>

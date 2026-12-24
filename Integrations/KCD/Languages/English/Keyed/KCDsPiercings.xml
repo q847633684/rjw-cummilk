@@ -27,12 +27,16 @@
   <!-- Labels this mod's contribution on a slave's suppression fall rate, alongside vanilla's
        own "relevant gear" line. -->
   <KCD_BodyModSuppressionExplanation>Body modifications</KCD_BodyModSuppressionExplanation>
+  <KCD_BodyModSuppressionExplanation.Stat>Body modifications: -{0}</KCD_BodyModSuppressionExplanation.Stat>
   <KCD_BodyModSuppressionCapped>Capped at {0}</KCD_BodyModSuppressionCapped>
 
   <!-- Appended to a piercing thought's tooltip when the pawn's other piercings dampen it. -->
   <KCD_PiercingMoodPooled>Dulled to {PERCENT} as one of {COUNT} piercings.</KCD_PiercingMoodPooled>
   <KCD_PiercingChainWorkPenalty>Body chain (per hole)</KCD_PiercingChainWorkPenalty>
+  <KCD_PiercingChainWorkPenalty.Stat>Body chain (per hole): {0}</KCD_PiercingChainWorkPenalty.Stat>
   <KCD_PiercingChainMovePenalty>Body chain (per hole; hood chain pulls more)</KCD_PiercingChainMovePenalty>
+  <KCD_PiercingChainMovePenalty.Stat>Body chain (per hole; hood chain pulls more): {0}</KCD_PiercingChainMovePenalty.Stat>
   <KCD_PiercingVchChainMeleePenalty>Hood chain snags in melee</KCD_PiercingVchChainMeleePenalty>
+  <KCD_PiercingVchChainMeleePenalty.Stat>Hood chain snags in melee: {0}</KCD_PiercingVchChainMeleePenalty.Stat>
 
 </LanguageData>

@@ -33,7 +33,7 @@ namespace KCDsPiercings;
                 return null;
             }
 
-            return "KCD_BodyModSuppressionExplanation".Translate() + ": -" + offset.ToStringPercent();
+            return "KCD_BodyModSuppressionExplanation.Stat".Translate(offset.ToStringPercent());
         }
 
         /// <summary>

@@ -359,7 +359,7 @@ public sealed class FluidAccessSnapshot
         if (fullyAll) return "MilkCum.FluidAccessAssimDone".Translate();
         float p = MilkCum.Milk.Fluids.FluidInfusionUtility.GetPartAssimilation(pawn, part);
         if (p >= 0.999f) return "MilkCum.FluidAccessAssimDone".Translate();
-        if (p > 0.001f) return "MilkCum.FluidAccessAssimDoing".Translate() + " " + p.ToStringPercent();
+        if (p > 0.001f) return "MilkCum.FluidAccessAssimDoing.WithProgress".Translate(p.ToStringPercent());
         return "MilkCum.FluidAccessAssimNone".Translate();
     }
 
@@ -698,7 +698,7 @@ public sealed class FluidAccessSnapshot
             s.BladderHealthPermanent = "MilkCum.FluidAccessBladderHealthDefault".Translate();
             s.BladderHealthTemp = null;
             s.BladderLockBlock = BuildLockBlock(pawn, nano, FluidAccessNanoPartKind.Bladder);
-            s.BladderDeviceBlock = "MilkCum.FluidAccessBladderDeviceDefault".Translate() + BuildExternalRows(pawn);
+            s.BladderDeviceBlock = "MilkCum.FluidAccessBladderDeviceDefault.WithRows".Translate("MilkCum.FluidAccessBladderDeviceDefault".Translate(), BuildExternalRows(pawn));
             return;
         }
 
@@ -1073,7 +1073,7 @@ public sealed class FluidAccessSnapshot
         {
             // 乳房/私处/肛门即使没有设备，也与膀胱对称显示只读外接行 (#6)
             if (part is FluidAccessNanoPartKind.Breasts or FluidAccessNanoPartKind.Genitals or FluidAccessNanoPartKind.Anus)
-                return "MilkCum.FluidAccessDeviceNone".Translate() + BuildExternalRows(pawn)
+                return "MilkCum.FluidAccessDeviceNone.WithRows".Translate("MilkCum.FluidAccessDeviceNone".Translate(), BuildExternalRows(pawn))
                     + (part == FluidAccessNanoPartKind.Breasts ? ElectricMilkingNote(pawn) : "");
             return "MilkCum.FluidAccessDeviceNone".Translate();
         }
