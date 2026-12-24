@@ -1,0 +1,84 @@
+using System.Collections.Generic;
+using HarmonyLib;
+using MilkCum.Milk.Givers;
+using MilkCum.Milk.Helpers;
+using MilkCum.RJW;
+using RimWorld;
+using Verse;
+using Verse.AI;
+
+namespace MilkCum.Milk.SiblingBond;
+
+[HarmonyPatch]
+static class Patch_SiblingBondHooks
+{
+    [HarmonyPatch(typeof(Pawn), nameof(Pawn.GetGizmos))]
+    [HarmonyPostfix]
+    static void AppendGizmos(Pawn __instance, ref IEnumerable<Gizmo> __result)
+    {
+        if (__instance == null) return;
+        var list = new List<Gizmo>(__result ?? System.Array.Empty<Gizmo>());
+        foreach (Gizmo g in SiblingBondGizmos.GetGizmos(__instance))
+            list.Add(g);
+        __result = list;
+    }
+
+    [HarmonyPatch(typeof(RJWSexAndFertility), nameof(RJWSexAndFertility.ApplyForPair))]
+    [HarmonyPrefix]
+    static bool BlockOutsiderSex(Pawn initiator, Pawn partner)
+    {
+        if (SiblingExclusivityHelper.IsOutsiderBlocked(initiator, partner, SiblingExclusivityHelper.BlockContext.SexInteraction))
+            return false;
+        if (SiblingExclusivityHelper.IsOutsiderBlocked(partner, initiator, SiblingExclusivityHelper.BlockContext.SexInteraction))
+            return false;
+        return true;
+    }
+
+    [HarmonyPatch(typeof(InteractionWorker_RomanceAttempt), "RandomSelectionWeight")]
+    [HarmonyPostfix]
+    static void BlockOutsiderRomance(Pawn initiator, Pawn recipient, ref float __result)
+    {
+        if (__result <= 0f) return;
+        if (SiblingExclusivityHelper.IsOutsiderBlocked(initiator, recipient, SiblingExclusivityHelper.BlockContext.Gift))
+            __result = 0f;
+        if (__result <= 0f) return;
+        if (SiblingExclusivityHelper.IsOutsiderBlocked(recipient, initiator, SiblingExclusivityHelper.BlockContext.Gift))
+            __result = 0f;
+    }
+
+    [HarmonyPatch(typeof(AccessGate), nameof(AccessGate.CanUnlockPart))]
+    [HarmonyPrefix]
+    static bool MutualLockUnlockGate(Pawn actor, Pawn target, ref bool __result)
+    {
+        if (actor == null || target == null || actor == target) return true;
+        if (!SiblingBondUtility.TryGetAdultSiblingPartner(target, out Pawn partner)) return true;
+        var rec = GameComponent_SiblingBond.Ensure()?.GetOrCreate(target, partner);
+        if (rec == null || (!rec.twinMutualLock && SiblingBondState.GetStage(target, partner) < SiblingBondStage.Contracted))
+            return true;
+        if (actor == partner) return true;
+        if (SiblingExclusivityHelper.IsEmergencyBypass(target, SiblingExclusivityHelper.BlockContext.Medical))
+            return true;
+        __result = false;
+        return false;
+    }
+
+    [HarmonyPatch(typeof(WorkGiver_BreastCare), nameof(WorkGiver_BreastCare.GetPriority))]
+    [HarmonyPostfix]
+    static void BreastCarePriority(Pawn pawn, TargetInfo t, ref float __result)
+    {
+        if (t.Thing is Pawn patient)
+            __result += SiblingBondUtility.GetCareBonus(pawn, patient);
+    }
+
+    [HarmonyPatch(typeof(JobDriver), "End")]
+    [HarmonyPostfix]
+    static void JobEnded(JobDriver __instance, JobCondition condition)
+    {
+        if (condition != JobCondition.Succeeded) return;
+        Pawn worker = __instance.pawn;
+        Job job = __instance.job;
+        if (worker == null || job == null) return;
+        if (job.def == JobDefOf.Rescue && job.targetA.Thing is Pawn rescued)
+            SiblingBondSocialHelper.NotifyPartnerRescued(worker, rescued);
+    }
+}

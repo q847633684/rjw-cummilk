@@ -63,4 +63,43 @@
             </li>
         </comps>
     </HediffDef>
+    <HediffDef>
+        <defName>MilkCum_TwinContractMark</defName>
+        <label>twin contract mark</label>
+        <description>Permanent mark of the adult sibling-partner contract; steadies mental breaks slightly.</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <isBad>false</isBad>
+        <stages>
+            <li>
+                <minSeverity>0</minSeverity>
+                <becomeVisible>true</becomeVisible>
+                <statOffsets><MentalBreakThreshold>0.04</MentalBreakThreshold></statOffsets>
+            </li>
+        </stages>
+    </HediffDef>
+    <HediffDef>
+        <defName>MilkCum_TwinBondEmpathy</defName>
+        <label>deep twin empathy</label>
+        <description>Shares partner stress and pain when together.</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <isBad>false</isBad>
+        <comps>
+            <li Class="MilkCum.Milk.SiblingBond.HediffCompProperties_TwinBond"/>
+        </comps>
+    </HediffDef>
+    <HediffDef>
+        <defName>MilkCum_TwinNearDeathAnguish</defName>
+        <label>near-death anguish</label>
+        <description>Contracted partner is dying or bereaved; focus narrows on them.</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <isBad>true</isBad>
+        <stages>
+            <li><minSeverity>0</minSeverity><capMods><li><capacity>Consciousness</capacity><offset>-0.03</offset></li></capMods></li>
+        </stages>
+        <comps>
+            <li Class="HediffCompProperties_Disappears">
+                <disappearsAfterTicks>120000~180000</disappearsAfterTicks>
+            </li>
+        </comps>
+    </HediffDef>
 </Defs>

@@ -526,6 +526,31 @@
     <MilkCum.Kin.SiblingPartnerSuffix>partner</MilkCum.Kin.SiblingPartnerSuffix>
     <MilkCum.SiblingBond.MilestoneYear>{0} and {1} have shared a year as sibling-partners.</MilkCum.SiblingBond.MilestoneYear>
     <MilkCum.SiblingBond.MilestoneKeySeason>{0} and {1} have held each other's holo-keys for a season.</MilkCum.SiblingBond.MilestoneKeySeason>
+    <MilkCum.SiblingBond.ContractDone>{0} and {1} sealed the twin contract.</MilkCum.SiblingBond.ContractDone>
+    <MilkCum.SiblingBond.FailDisabled>Sibling-partner feature is disabled.</MilkCum.SiblingBond.FailDisabled>
+    <MilkCum.SiblingBond.FailNoPartner>No adult sibling-partner.</MilkCum.SiblingBond.FailNoPartner>
+    <MilkCum.SiblingBond.FailStatus>Relationship status blocks the ritual.</MilkCum.SiblingBond.FailStatus>
+    <MilkCum.SiblingBond.FailStageBonded>Requires Bonded stage.</MilkCum.SiblingBond.FailStageBonded>
+    <MilkCum.SiblingBond.FailOpinion>Opinion too low.</MilkCum.SiblingBond.FailOpinion>
+    <MilkCum.SiblingBond.FailPrivateRoom>Requires a private couple bedroom.</MilkCum.SiblingBond.FailPrivateRoom>
+    <MilkCum.SiblingBond.FailAlreadyContract>Contract already sealed.</MilkCum.SiblingBond.FailAlreadyContract>
+    <MilkCum.SiblingBond.Gizmo.Contract>Twin contract ritual</MilkCum.SiblingBond.Gizmo.Contract>
+    <MilkCum.SiblingBond.Gizmo.ContractDesc>One-time ritual: permanent mark and deep empathy.</MilkCum.SiblingBond.Gizmo.ContractDesc>
+    <MilkCum.SiblingBond.Gizmo.MutualLock>Twin mutual lock</MilkCum.SiblingBond.Gizmo.MutualLock>
+    <MilkCum.SiblingBond.Gizmo.MutualLockDesc>Outsider exclusivity and keyholder locks (emergency bypass).</MilkCum.SiblingBond.Gizmo.MutualLockDesc>
+    <MilkCum.SiblingBond.Gizmo.DeepEmpathy>Deep empathy</MilkCum.SiblingBond.Gizmo.DeepEmpathy>
+    <MilkCum.SiblingBond.Gizmo.EmpathyDesc>Share stress and pain while together.</MilkCum.SiblingBond.Gizmo.EmpathyDesc>
+    <MilkCum.SiblingBond.ArchiveMerge> (×{0})</MilkCum.SiblingBond.ArchiveMerge>
+    <MilkCum.SiblingBond.Archive.Intimacy>Intimacy · day {0}</MilkCum.SiblingBond.Archive.Intimacy>
+    <MilkCum.SiblingBond.Archive.Reunion>Reunion · day {0}</MilkCum.SiblingBond.Archive.Reunion>
+    <MilkCum.SiblingBond.Archive.Rescue>Rescue · day {0}</MilkCum.SiblingBond.Archive.Rescue>
+    <MilkCum.SiblingBond.Archive.CoWork>Co-work · day {0}</MilkCum.SiblingBond.Archive.CoWork>
+    <MilkCum.SiblingBond.Archive.Year>One year · day {0}</MilkCum.SiblingBond.Archive.Year>
+    <MilkCum.SiblingBond.Archive.KeySeason>Key season · day {0}</MilkCum.SiblingBond.Archive.KeySeason>
+    <MilkCum.SiblingBond.Archive.Romance>Romance linked · day {0}</MilkCum.SiblingBond.Archive.Romance>
+    <MilkCum.SiblingBond.Archive.Contract>Twin contract · day {0}</MilkCum.SiblingBond.Archive.Contract>
+    <MilkCum.SiblingBond.Archive.MutualLock>Mutual lock · day {0}</MilkCum.SiblingBond.Archive.MutualLock>
+    <MilkCum.SiblingBond.Archive.Generic>Bond event · day {0}</MilkCum.SiblingBond.Archive.Generic>
     <MilkCum.FluidAccessKeyholderKin>{0} ({1} holds keys)</MilkCum.FluidAccessKeyholderKin>
     <!-- Nano Bodysuit &amp; Keyholder Menu -->
     <MilkCum.NanoWardrobeGizmo>Adjust nano suit</MilkCum.NanoWardrobeGizmo>

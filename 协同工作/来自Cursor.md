@@ -4,6 +4,18 @@
 
 当前仓库状态（HEAD、已落地、待办、明确不做）请以 **`STATUS.md`** 与 **`待办-代码重构与接入原版清单.md`** 为准，已完成的 12 份历史设计提案与旧待办已归档清理。
 
+## 本轮同步（2026-12-24 10:20 北京时间）
+
+- **成年同胞伴侣玩法（融合蓝图 B1–B5 落地）**：
+  - **年龄**：`GameConstants.Ages.AdultMinYears = 18f`；`PawnHelper.IsValidForRomance` 沿用该常量；`SiblingBondUtility.IsAdultHumanlike` 叠浪漫龄门槛；**未改** `Pawn.IsAdult()`。
+  - **底座**：`SiblingBondState`（阶段/状态/三维情感门控）、`GameComponent_SiblingBond`（`Ensure`、幂等事件队列、档案合并、情感衰减与危机状态）、`RelationSyncGuard` + `Patch_RelationSyncGuard`、`BondEmotionVector`。
+  - **契约与旗标**：`SiblingBondRitualUtility`（#27 双生契约、#25 互锁/深度共鸣）、`TwinBondUtility` + `HediffComp_TwinBond`；殖民者 Gizmo 可点亮 `twinContract` / `twinMutualLock` / `deepEmpathy`；新 Hediff `MilkCum_TwinContractMark`、`MilkCum_TwinBondEmpathy`、`MilkCum_TwinNearDeathAnguish`。
+  - **三层社会反应**：`ThoughtWorker_SiblingSelfAcceptance` / `SiblingPartnerMutual` / `SiblingColonyWhisper` + Def。
+  - **排他与挂钩**：`Patch_SiblingBondHooks` — 外人性爱/浪漫拦截、互锁下 `AccessGate.CanUnlockPart`、救援 `NotifyPartnerRescued`、护理 `GetCareBonus`；体液窗 `FluidAccessSnapshot` 显示羁绊档案行。
+  - **仍跳过**：#34 双胞胎婴儿；婴幼儿/未成年玩法链；#48 生育引擎与 #57–#62 出生克隆链；部分高成本项（宗族教义 UI #23、特质投影 #44 全量、分房工效 #43 专用 Hediff 等）未单独扩写。
+- **分支**：`temp/local-20261221`；**编译**：`dotnet build Source/MilkCum.sln -c 1.7 -m:1` 0 错误（RJW 1.6 fallback）。**未进游戏验收**。
+- **提交**：`7617056b`（含 `MilkCum.dll`）；**推送**：见本轮 git 回报；`来自Gemini.md` 未改。
+
 ## 本轮同步（2026-12-24 09:52 北京时间）
 
 - **成年同胞伴侣玩法（待办 md）**：

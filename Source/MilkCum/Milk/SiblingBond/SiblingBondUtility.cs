@@ -1,4 +1,5 @@
 using MilkCum.ACI.Core.Mod;
+using MilkCum.ACI.Core.Utilities;
 using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
@@ -26,7 +27,8 @@ public static class SiblingBondUtility
     }
 
     public static bool IsAdultHumanlike(Pawn p)
-        => p != null && !p.Dead && !p.Destroyed && p.RaceProps.Humanlike && p.IsAdult();
+        => p != null && !p.Dead && !p.Destroyed && p.RaceProps.Humanlike && p.IsAdult()
+            && PawnHelper.IsValidForRomance(p);
 
     public static bool IsAdultSiblingRomancePair(Pawn a, Pawn b)
     {
@@ -87,6 +89,16 @@ public static class SiblingBondUtility
         var gc = GameComponent_SiblingBond.Instance;
         if (gc == null) return SiblingBondStage.Basic;
         return gc.GetStage(a, b);
+    }
+
+    public static float GetCareBonus(Pawn caretaker, Pawn patient)
+    {
+        float b = CarePriorityBonus(caretaker, patient);
+        var gc = GameComponent_SiblingBond.Instance;
+        if (gc == null || b <= 0f) return b;
+        GameComponent_SiblingBond.PairRecord rec = gc.GetOrCreate(caretaker, patient);
+        if (rec.rescueCount >= 3) b += 0.75f;
+        return b;
     }
 
     public static bool HoldsPartnerHolokey(Pawn holder, Pawn wearer)

@@ -27,10 +27,14 @@ public static class SiblingBondDebug
             return sb.ToString();
         }
         sb.AppendLine($"Partner: {partner.LabelShort}");
-        sb.AppendLine($"Stage: {SiblingBondUtility.GetBondStage(p, partner)}");
-        var rec = GameComponent_SiblingBond.Instance?.GetOrCreate(p, partner);
+        sb.AppendLine($"Stage: {SiblingBondState.GetStage(p, partner)}  Status: {SiblingBondState.GetStatus(p, partner)}");
+        var rec = GameComponent_SiblingBond.Ensure()?.GetOrCreate(p, partner);
         if (rec != null)
-            sb.AppendLine($"BondStrength: {rec.bondStrength}  Contract: {rec.twinContract}  Empathy: {rec.deepEmpathy}");
+        {
+            var em = SiblingBondState.GetEmotion(p, partner);
+            sb.AppendLine($"Contract: {rec.twinContract}  MutualLock: {rec.twinMutualLock}  Empathy: {rec.deepEmpathy}");
+            sb.AppendLine($"Trust/Attach/Resent → {em.trust:0.#}/{em.attachment:0.#}/{em.resentment:0.#}");
+        }
         sb.AppendLine($"Private bedroom: {SiblingBondEnvironmentHelper.IsPrivateSiblingBedroom(p, partner)}");
         sb.AppendLine($"Exclusivity sample ingest: {SiblingExclusivityHelper.IsOutsiderBlocked(p, partner, SiblingExclusivityHelper.BlockContext.IngestFluid)}");
         return sb.ToString();

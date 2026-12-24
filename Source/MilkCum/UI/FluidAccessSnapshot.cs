@@ -288,6 +288,15 @@ public sealed class FluidAccessSnapshot
                 }
             }
             catch { /* dual helper optional */ }
+            if (MilkCum.Milk.SiblingBond.SiblingBondUtility.TryGetAdultSiblingPartner(pawn, out Pawn sibPartner))
+            {
+                var gc = MilkCum.Milk.SiblingBond.GameComponent_SiblingBond.Ensure();
+                if (gc != null)
+                {
+                    foreach (string line in gc.ArchiveLinesFor(pawn, sibPartner, 4))
+                        left.Add(line);
+                }
+            }
             if (s.FullyAssimilated)
                 left.Add("MilkCum.FluidAccessFullyLatex".Translate());
             // #24 半同化需补给提醒

@@ -1,7 +1,9 @@
 using System.Collections.Generic;
+using System.Linq;
 using MilkCum.Core;
 using MilkCum.Milk.Helpers;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace MilkCum.Milk.SiblingBond;
@@ -21,6 +23,9 @@ public class GameComponent_SiblingBond : GameComponent
         public int lastTogetherRoomTick = -1;
         public int mergedRoutineCount;
         public int rescueCount;
+        public SiblingBondStatus pairStatus = SiblingBondStatus.Normal;
+        public BondEmotionVector loToHi;
+        public BondEmotionVector hiToLo;
 
         public void ExposeData()
         {
@@ -34,6 +39,25 @@ public class GameComponent_SiblingBond : GameComponent
             Scribe_Values.Look(ref lastTogetherRoomTick, "lastTogetherRoomTick", -1);
             Scribe_Values.Look(ref mergedRoutineCount, "mergedRoutineCount", 0);
             Scribe_Values.Look(ref rescueCount, "rescueCount", 0);
+            Scribe_Values.Look(ref pairStatus, "pairStatus", SiblingBondStatus.Normal);
+            Scribe_Deep.Look(ref loToHi, "loToHi");
+            Scribe_Deep.Look(ref hiToLo, "hiToLo");
+        }
+    }
+
+    public class PendingBondEvent : IExposable
+    {
+        public int fireTick;
+        public int typeCode;
+        public int aId;
+        public int bId;
+
+        public void ExposeData()
+        {
+            Scribe_Values.Look(ref fireTick, "fireTick", 0);
+            Scribe_Values.Look(ref typeCode, "typeCode", 0);
+            Scribe_Values.Look(ref aId, "aId", 0);
+            Scribe_Values.Look(ref bId, "bId", 0);
         }
     }
 
@@ -58,25 +82,89 @@ public class GameComponent_SiblingBond : GameComponent
     const int ArchiveCap = 80;
     List<PairRecord> pairs = new();
     List<ArchiveEvent> archive = new();
+    List<PendingBondEvent> pending = new();
     Dictionary<long, PairRecord> pairIndex = new();
+    readonly HashSet<long> eventDedup = new();
 
     public GameComponent_SiblingBond(Game game) { }
 
     public static GameComponent_SiblingBond Instance
-        => global::Verse.Current.Game?.GetComponent<GameComponent_SiblingBond>();
+        => Current.Game?.GetComponent<GameComponent_SiblingBond>();
+
+    public static GameComponent_SiblingBond Ensure()
+    {
+        if (Current.Game == null) return null;
+        GameComponent_SiblingBond c = Current.Game.GetComponent<GameComponent_SiblingBond>();
+        if (c != null) return c;
+        c = new GameComponent_SiblingBond(Current.Game);
+        Current.Game.components.Add(c);
+        return c;
+    }
 
     public PairRecord GetOrCreate(Pawn a, Pawn b)
     {
         long key = SiblingBondUtility.GetPairKey(a, b);
         if (!pairIndex.TryGetValue(key, out PairRecord rec))
         {
-            rec = new PairRecord { pairKey = key };
+            rec = new PairRecord
+            {
+                pairKey = key,
+                loToHi = DefaultEmotion(),
+                hiToLo = DefaultEmotion(),
+            };
             if (rec.romanceStartDay < 0)
                 rec.romanceStartDay = GenDate.DaysPassed;
             pairs.Add(rec);
             pairIndex[key] = rec;
         }
         return rec;
+    }
+
+    static BondEmotionVector DefaultEmotion() => new() { trust = 42f, attachment = 42f, resentment = 0f };
+
+    public SiblingBondStatus GetStatus(Pawn a, Pawn b)
+    {
+        if (!SiblingBondUtility.IsAdultSiblingRomancePair(a, b)) return SiblingBondStatus.Suspended;
+        return GetOrCreate(a, b).pairStatus;
+    }
+
+    public BondEmotionVector GetEmotion(Pawn from, Pawn to)
+    {
+        if (from == null || to == null) return default;
+        PairRecord rec = GetOrCreate(from, to);
+        if (!TryOrient(rec.pairKey, from.thingIDNumber, to.thingIDNumber, out bool loToHiDir))
+            return default;
+        return loToHiDir ? rec.loToHi : rec.hiToLo;
+    }
+
+    public void NudgeEmotion(Pawn from, Pawn to, float trust, float attachment, float resentment)
+    {
+        if (from == null || to == null) return;
+        PairRecord rec = GetOrCreate(from, to);
+        if (!TryOrient(rec.pairKey, from.thingIDNumber, to.thingIDNumber, out bool loToHiDir))
+            return;
+        if (loToHiDir)
+            rec.loToHi.Nudge(trust, attachment, resentment);
+        else
+            rec.hiToLo.Nudge(trust, attachment, resentment);
+    }
+
+    static bool TryOrient(long pairKey, int fromId, int toId, out bool loToHiDirection)
+    {
+        int lo = (int)(pairKey >> 32);
+        int hi = (int)(pairKey & 0xFFFFFFFF);
+        if (fromId == lo && toId == hi)
+        {
+            loToHiDirection = true;
+            return true;
+        }
+        if (fromId == hi && toId == lo)
+        {
+            loToHiDirection = false;
+            return true;
+        }
+        loToHiDirection = false;
+        return false;
     }
 
     public SiblingBondStage GetStage(Pawn a, Pawn b)
@@ -90,6 +178,11 @@ public class GameComponent_SiblingBond : GameComponent
 
     bool MeetsBondedThreshold(Pawn a, Pawn b, PairRecord rec)
     {
+        if (rec.pairStatus == SiblingBondStatus.Crisis)
+        {
+            float r = Mathf.Max(rec.loToHi.resentment, rec.hiToLo.resentment);
+            if (r > 55f) return false;
+        }
         int days = GenDate.DaysPassed - rec.romanceStartDay;
         if (days >= SiblingBondUtility.BondedMinDaysTogether) return true;
         if (SiblingBondUtility.MutualHolokeys(a, b)
@@ -97,6 +190,99 @@ public class GameComponent_SiblingBond : GameComponent
             && b.relations.OpinionOf(a) >= SiblingBondUtility.GoodwillBondedThreshold)
             return true;
         return false;
+    }
+
+    public void EnqueueEvent(int typeCode, Pawn a, Pawn b, int delayTicks)
+    {
+        if (a == null || b == null) return;
+        long dedupe = ((long)typeCode << 48) ^ SiblingBondUtility.GetPairKey(a, b) ^ (uint)GenDate.DaysPassed;
+        if (!eventDedup.Add(dedupe)) return;
+        if (delayTicks <= 0)
+        {
+            RecordArchive(typeCode, a, b);
+            return;
+        }
+        pending.Add(new PendingBondEvent
+        {
+            fireTick = Find.TickManager.TicksGame + delayTicks,
+            typeCode = typeCode,
+            aId = a.thingIDNumber,
+            bId = b.thingIDNumber,
+        });
+    }
+
+    void ProcessPendingEvents()
+    {
+        if (pending.Count == 0) return;
+        int now = Find.TickManager.TicksGame;
+        for (int i = pending.Count - 1; i >= 0; i--)
+        {
+            PendingBondEvent ev = pending[i];
+            if (ev.fireTick > now) continue;
+            Pawn a = FindPawnById(ev.aId);
+            Pawn b = FindPawnById(ev.bId);
+            if (a != null && b != null)
+                RecordArchive(ev.typeCode, a, b);
+            pending.RemoveAt(i);
+        }
+    }
+
+    void TickEmotionsAndCrisis()
+    {
+        for (int i = 0; i < pairs.Count; i++)
+        {
+            PairRecord rec = pairs[i];
+            rec.loToHi.DecaySlowly();
+            rec.hiToLo.DecaySlowly();
+            float resentment = Mathf.Max(rec.loToHi.resentment, rec.hiToLo.resentment);
+            float trust = Mathf.Min(rec.loToHi.trust, rec.hiToLo.trust);
+            if (resentment >= 72f && trust < 35f)
+                rec.pairStatus = SiblingBondStatus.Crisis;
+            else if (rec.pairStatus == SiblingBondStatus.Crisis && resentment < 45f)
+                rec.pairStatus = SiblingBondStatus.Normal;
+        }
+    }
+
+    public IEnumerable<string> ArchiveLinesFor(Pawn a, Pawn b, int max = 8)
+    {
+        if (a == null || b == null) yield break;
+        int idA = a.thingIDNumber;
+        int idB = b.thingIDNumber;
+        int shown = 0;
+        for (int i = archive.Count - 1; i >= 0 && shown < max; i--)
+        {
+            ArchiveEvent ev = archive[i];
+            if (!MatchPair(ev, idA, idB)) continue;
+            string label = ArchiveLabel(ev);
+            if (ev.mergeCount > 1)
+                label += " " + "MilkCum.SiblingBond.ArchiveMerge".Translate(ev.mergeCount);
+            yield return label;
+            shown++;
+        }
+    }
+
+    static bool MatchPair(ArchiveEvent ev, int idA, int idB)
+        => (ev.aId == idA && ev.bId == idB) || (ev.aId == idB && ev.bId == idA);
+
+    static Pawn FindPawnById(int id)
+        => id <= 0 ? null : PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead.FirstOrDefault(p => p.thingIDNumber == id);
+
+    static string ArchiveLabel(ArchiveEvent ev)
+    {
+        string key = ev.typeCode switch
+        {
+            ArchiveCodes.Intimacy => "MilkCum.SiblingBond.Archive.Intimacy",
+            ArchiveCodes.Reunion => "MilkCum.SiblingBond.Archive.Reunion",
+            ArchiveCodes.Rescue => "MilkCum.SiblingBond.Archive.Rescue",
+            ArchiveCodes.CoWork => "MilkCum.SiblingBond.Archive.CoWork",
+            ArchiveCodes.MilestoneYear => "MilkCum.SiblingBond.Archive.Year",
+            ArchiveCodes.MilestoneKeySeason => "MilkCum.SiblingBond.Archive.KeySeason",
+            ArchiveCodes.RomanceLinked => "MilkCum.SiblingBond.Archive.Romance",
+            ArchiveCodes.TwinContract => "MilkCum.SiblingBond.Archive.Contract",
+            ArchiveCodes.MutualLock => "MilkCum.SiblingBond.Archive.MutualLock",
+            _ => "MilkCum.SiblingBond.Archive.Generic",
+        };
+        return key.Translate(ev.absDay);
     }
 
     public void RecordArchive(int typeCode, Pawn a, Pawn b, bool routineMerge = false)
@@ -132,9 +318,14 @@ public class GameComponent_SiblingBond : GameComponent
     {
         base.GameComponentTick();
         int tick = Find.TickManager.TicksGame;
-        if (tick % 6000 != 0) return;
-        EmTransientCache.PruneIfDue();
-        SiblingBondSocialHelper.TickLowFrequency(tick);
+        if (tick % 6000 == 0)
+        {
+            EmTransientCache.PruneIfDue();
+            SiblingBondSocialHelper.TickLowFrequency(tick);
+            TickEmotionsAndCrisis();
+        }
+        if (tick % 120 == 0)
+            ProcessPendingEvents();
     }
 
     public override void ExposeData()
@@ -142,8 +333,10 @@ public class GameComponent_SiblingBond : GameComponent
         base.ExposeData();
         Scribe_Collections.Look(ref pairs, "MilkCum.SiblingBondPairs", LookMode.Deep);
         Scribe_Collections.Look(ref archive, "MilkCum.SiblingBondArchive", LookMode.Deep);
+        Scribe_Collections.Look(ref pending, "MilkCum.SiblingBondPending", LookMode.Deep);
         pairs ??= new List<PairRecord>();
         archive ??= new List<ArchiveEvent>();
+        pending ??= new List<PendingBondEvent>();
         pairIndex = new Dictionary<long, PairRecord>();
         for (int i = 0; i < pairs.Count; i++)
         {

@@ -18,6 +18,9 @@ public static class ArchiveCodes
     public const int CoWork = 4;
     public const int MilestoneYear = 5;
     public const int MilestoneKeySeason = 6;
+    public const int RomanceLinked = 7;
+    public const int TwinContract = 8;
+    public const int MutualLock = 9;
 }
 
 /// <summary>心情、里程碑、重逢与风味增强（阶段一/二轻量玩法）。</summary>
@@ -53,8 +56,10 @@ public static class SiblingBondSocialHelper
 
     public static void OnIntimateSocial(Pawn a, Pawn b)
     {
-        if (!SiblingBondUtility.IsAdultSiblingRomancePair(a, b)) return;
-        GameComponent_SiblingBond.PairRecord rec = GameComponent_SiblingBond.Instance?.GetOrCreate(a, b);
+        if (!SiblingBondState.PassesEventGate(a, b)) return;
+        GameComponent_SiblingBond.PairRecord rec = GameComponent_SiblingBond.Ensure()?.GetOrCreate(a, b);
+        SiblingBondState.NudgeEmotion(a, b, 3f, 5f, -2f);
+        SiblingBondState.NudgeEmotion(b, a, 3f, 5f, -2f);
         int stage = GetAgeRoleStage(a, b, rec);
         GainSocial(a, MilkCumDefOf.MilkCum_SiblingIntimateAfterglow, b, stage);
         GainSocial(b, MilkCumDefOf.MilkCum_SiblingIntimateAfterglow, a, GetAgeRoleStage(b, a, rec));
@@ -161,7 +166,34 @@ public static class SiblingBondSocialHelper
         TryMatchingOutfit(a, b);
         TryEmotionShare(a, b, rec);
         TryBackToBack(a, b);
+        TryCoWorkArchive(a, b);
+        TryCalmMentalBreak(a, b);
         NotifyMutualTokenMood(a, b);
+    }
+
+    static void TryCoWorkArchive(Pawn a, Pawn b)
+    {
+        if (!SiblingBondState.PassesEventGate(a, b, SiblingBondStage.Basic)) return;
+        if (!SiblingBondEnvironmentHelper.SameRoom(a, b)) return;
+        if (a.CurJob == null || b.CurJob == null) return;
+        if (a.CurJob.def != b.CurJob.def) return;
+        GameComponent_SiblingBond.Instance?.RecordArchive(ArchiveCodes.CoWork, a, b, routineMerge: true);
+    }
+
+    static void TryCalmMentalBreak(Pawn a, Pawn b)
+    {
+        if (a.InMentalState && SiblingBondEnvironmentHelper.SameRoom(a, b))
+        {
+            float bonus = MentalBreakInterventionBonus(b, a);
+            if (bonus > 0f)
+                b.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_SiblingEmotionBuffer);
+        }
+        if (b.InMentalState && SiblingBondEnvironmentHelper.SameRoom(a, b))
+        {
+            float bonus = MentalBreakInterventionBonus(a, b);
+            if (bonus > 0f)
+                a.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_SiblingEmotionBuffer);
+        }
     }
 
     static void TryMilestones(Pawn a, Pawn b, GameComponent_SiblingBond.PairRecord rec)
@@ -261,7 +293,7 @@ public static class SiblingBondSocialHelper
         Pawn low = ma < mb ? a : b;
         Pawn high = ma < mb ? b : a;
         GainSocial(low, MilkCumDefOf.MilkCum_SiblingEmotionShare, high);
-        if (rec.deepEmpathy || SiblingBondUtility.GetBondStage(a, b) >= SiblingBondStage.Bonded)
+        if (SiblingBondState.DeepEmpathyEnabled(a, b) || SiblingBondState.GetStage(a, b) >= SiblingBondStage.Bonded)
             low.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_SiblingEmotionBuffer);
     }
 

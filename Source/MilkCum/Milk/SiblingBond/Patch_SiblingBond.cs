@@ -19,14 +19,6 @@ public static class Patch_SiblingBond
             SiblingPhysiologyHelper.OnIntimateInteraction(initiator, partner);
     }
 
-    [HarmonyPatch(typeof(WorkGiver_BreastCare), nameof(WorkGiver_BreastCare.GetPriority))]
-    [HarmonyPostfix]
-    public static void BreastCarePriority(Pawn pawn, TargetInfo t, ref float __result)
-    {
-        if (t.Thing is Pawn patient)
-            __result += SiblingBondUtility.CarePriorityBonus(pawn, patient);
-    }
-
     [HarmonyPatch(typeof(FoodUtility), nameof(FoodUtility.WillEat), new[]
     {
         typeof(Pawn), typeof(Thing), typeof(Pawn), typeof(bool), typeof(bool),

@@ -251,6 +251,13 @@ public static class MilkCumDefOf
     public static HediffDef MilkCum_SiblingAfterglowBed;
     public static HediffDef MilkCum_SiblingBattleBuddy;
     public static HediffDef MilkCum_SiblingRushRescue;
+    public static HediffDef MilkCum_TwinContractMark;
+    public static HediffDef MilkCum_TwinBondEmpathy;
+    public static HediffDef MilkCum_TwinNearDeathAnguish;
+    public static ThoughtDef MilkCum_SiblingSelfAcceptance;
+    public static ThoughtDef MilkCum_SiblingPartnerMutual;
+    public static ThoughtDef MilkCum_SiblingColonyWhisper;
+    public static ThoughtDef MilkCum_SiblingMemorialGrief;
     public static MentalStateDef MilkCum_LactationDistress;
     public static MentalStateDef MilkCum_UncontrolledVent;
     public static MentalStateDef MilkCum_RefuseMilking;

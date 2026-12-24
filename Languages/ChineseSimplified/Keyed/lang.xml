@@ -526,6 +526,31 @@
     <MilkCum.Kin.SiblingPartnerSuffix>伴侣</MilkCum.Kin.SiblingPartnerSuffix>
     <MilkCum.SiblingBond.MilestoneYear>{0} 与 {1} 的伴侣羁绊已满一年。</MilkCum.SiblingBond.MilestoneYear>
     <MilkCum.SiblingBond.MilestoneKeySeason>{0} 与 {1} 互持全息钥已满一季。</MilkCum.SiblingBond.MilestoneKeySeason>
+    <MilkCum.SiblingBond.ContractDone>{0} 与 {1} 缔结了双生契约。</MilkCum.SiblingBond.ContractDone>
+    <MilkCum.SiblingBond.FailDisabled>同胞伴侣玩法未开启。</MilkCum.SiblingBond.FailDisabled>
+    <MilkCum.SiblingBond.FailNoPartner>没有成年同胞伴侣。</MilkCum.SiblingBond.FailNoPartner>
+    <MilkCum.SiblingBond.FailStatus>当前关系状态不允许仪式。</MilkCum.SiblingBond.FailStatus>
+    <MilkCum.SiblingBond.FailStageBonded>需达到「羁绊」阶段。</MilkCum.SiblingBond.FailStageBonded>
+    <MilkCum.SiblingBond.FailOpinion>双方好感不足。</MilkCum.SiblingBond.FailOpinion>
+    <MilkCum.SiblingBond.FailPrivateRoom>需在双人私密卧室。</MilkCum.SiblingBond.FailPrivateRoom>
+    <MilkCum.SiblingBond.FailAlreadyContract>已缔结契约。</MilkCum.SiblingBond.FailAlreadyContract>
+    <MilkCum.SiblingBond.Gizmo.Contract>双生契约仪式</MilkCum.SiblingBond.Gizmo.Contract>
+    <MilkCum.SiblingBond.Gizmo.ContractDesc>一次性仪式：永久契约标记并开启深度共鸣。</MilkCum.SiblingBond.Gizmo.ContractDesc>
+    <MilkCum.SiblingBond.Gizmo.MutualLock>双生互锁</MilkCum.SiblingBond.Gizmo.MutualLock>
+    <MilkCum.SiblingBond.Gizmo.MutualLockDesc>对外排他与部位钥限制（危急可豁免）。</MilkCum.SiblingBond.Gizmo.MutualLockDesc>
+    <MilkCum.SiblingBond.Gizmo.DeepEmpathy>深度共鸣</MilkCum.SiblingBond.Gizmo.DeepEmpathy>
+    <MilkCum.SiblingBond.Gizmo.EmpathyDesc>同房时分担情绪与痛感。</MilkCum.SiblingBond.Gizmo.EmpathyDesc>
+    <MilkCum.SiblingBond.ArchiveMerge>（×{0}）</MilkCum.SiblingBond.ArchiveMerge>
+    <MilkCum.SiblingBond.Archive.Intimacy>亲密 · 第 {0} 天</MilkCum.SiblingBond.Archive.Intimacy>
+    <MilkCum.SiblingBond.Archive.Reunion>重逢 · 第 {0} 天</MilkCum.SiblingBond.Archive.Reunion>
+    <MilkCum.SiblingBond.Archive.Rescue>互救 · 第 {0} 天</MilkCum.SiblingBond.Archive.Rescue>
+    <MilkCum.SiblingBond.Archive.CoWork>共同工作 · 第 {0} 天</MilkCum.SiblingBond.Archive.CoWork>
+    <MilkCum.SiblingBond.Archive.Year>一周年 · 第 {0} 天</MilkCum.SiblingBond.Archive.Year>
+    <MilkCum.SiblingBond.Archive.KeySeason>互钥一季 · 第 {0} 天</MilkCum.SiblingBond.Archive.KeySeason>
+    <MilkCum.SiblingBond.Archive.Romance>确立伴侣 · 第 {0} 天</MilkCum.SiblingBond.Archive.Romance>
+    <MilkCum.SiblingBond.Archive.Contract>双生契约 · 第 {0} 天</MilkCum.SiblingBond.Archive.Contract>
+    <MilkCum.SiblingBond.Archive.MutualLock>互锁开启 · 第 {0} 天</MilkCum.SiblingBond.Archive.MutualLock>
+    <MilkCum.SiblingBond.Archive.Generic>羁绊事件 · 第 {0} 天</MilkCum.SiblingBond.Archive.Generic>
     <MilkCum.FluidAccessKeyholderKin>{0}（{1}保管）</MilkCum.FluidAccessKeyholderKin>
     <!-- 纳米紧身衣与持钥菜单 -->
     <MilkCum.NanoWardrobeGizmo>调整纳米衣</MilkCum.NanoWardrobeGizmo>

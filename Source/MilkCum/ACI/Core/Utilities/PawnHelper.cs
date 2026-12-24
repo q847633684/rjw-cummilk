@@ -1,3 +1,4 @@
+using MilkCum.ACI.Core.Constants;
 using RimWorld;
 using Verse;
 
@@ -92,7 +93,7 @@ public static class PawnHelper
         {
             return false;
         }
-        return pawn.ageTracker.AgeBiologicalYearsFloat >= 16f;
+        return pawn.ageTracker.AgeBiologicalYearsFloat >= GameConstants.Ages.AdultMinYears;
     }
 
     public static bool IsValidForRelationships(Pawn pawn)

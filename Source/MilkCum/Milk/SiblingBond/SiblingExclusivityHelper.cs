@@ -26,8 +26,10 @@ public static class SiblingExclusivityHelper
             return false;
         if (!SiblingBondUtility.TryGetAdultSiblingPartner(subject, out Pawn partner) || partner == actor)
             return false;
-        if (SiblingBondUtility.GetBondStage(subject, partner) < SiblingBondStage.Contracted)
-            return false;
+        var rec = GameComponent_SiblingBond.Ensure()?.GetOrCreate(subject, partner);
+        if (rec == null) return false;
+        bool contracted = SiblingBondState.GetStage(subject, partner) >= SiblingBondStage.Contracted;
+        if (!contracted && !rec.twinMutualLock) return false;
         if (SiblingBondUtility.MutualHolokeys(subject, partner) && context is BlockContext.Medical or BlockContext.Strip)
             return false;
         if (IsEmergencyBypass(subject, context))

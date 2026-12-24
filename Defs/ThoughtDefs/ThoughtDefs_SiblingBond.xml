@@ -128,4 +128,40 @@
             <li><label>no other choice</label><description>I had to accept outside help—only for survival.</description><baseMoodEffect>-2</baseMoodEffect><baseOpinionOffset>-2</baseOpinionOffset></li>
         </stages>
     </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_SiblingSelfAcceptance</defName>
+        <workerClass>MilkCum.Milk.SiblingBond.ThoughtWorker_SiblingSelfAcceptance</workerClass>
+        <stages>
+            <li><label>us, in our way</label><description>This bond fits who we are.</description><baseMoodEffect>3</baseMoodEffect></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_SiblingPartnerMutual</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <workerClass>MilkCum.Milk.SiblingBond.ThoughtWorker_SiblingPartnerMutual</workerClass>
+        <durationDays>1</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li><label>only you</label><description>My sibling-partner still feels like home.</description><baseMoodEffect>4</baseMoodEffect><baseOpinionOffset>4</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_SiblingColonyWhisper</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <workerClass>MilkCum.Milk.SiblingBond.ThoughtWorker_SiblingColonyWhisper</workerClass>
+        <durationDays>0.5</durationDays>
+        <stackLimit>2</stackLimit>
+        <stages>
+            <li><label>didn't need to see that</label><description>They should keep that behind closed doors.</description><baseMoodEffect>-2</baseMoodEffect><baseOpinionOffset>-3</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_SiblingMemorialGrief</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>15</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li><label>half of me is gone</label><description>My sibling-partner is dead.</description><baseMoodEffect>-12</baseMoodEffect></li>
+        </stages>
+    </ThoughtDef>
 </Defs>
