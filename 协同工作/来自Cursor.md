@@ -4,6 +4,13 @@
 
 当前仓库状态（HEAD、已落地、待办、明确不做）请以 **`STATUS.md`** 与 **`待办-代码重构与接入原版清单.md`** 为准，已完成的 12 份历史设计提案与旧待办已归档清理。
 
+## 本轮同步（2026-12-24 09:46 北京时间）
+
+- **核实 0.9.1 重试**：属实——失败出队会清 `_pendingBabyIds` 且无再入队。已修：失败且未过期、婴儿未死亡时 `scheduledTick = now + 600` 重入队并保留 pending；`expireTick` 固定首次窗口；成功/死亡/过期才清 pending。
+- **核实 `Dialog_GeneConfig` 高度**：按 `RowH`/图标/footer 累加，460 时末两行滑块（约 y≈396）盖住底部预览（自 y≈352）与按钮（y≈384）。已改 `400×520`。
+- **分支**：`temp/local-20261221`；**提交** `2a1f814d` 已推送（未含 `来自Gemini.md`）。
+- **编译**：`dotnet build -c 1.7 -m:1` 0 错误（RJW 1.6 fallback）。**未进游戏验收**。
+
 ## 本轮同步（2026-12-24 09:42 北京时间）
 
 - **0.9.1 出生队列**：`BirthProcessorComponent` — `ProcessSingleBirth` 返回 `bool`，仅成功写入 `_processedBabies`；`birthManager`/`settings` 为空或婴儿未就绪可重试至过期；`_pendingBabyIds` 入队去重（读档从 pending 列表重建）。
