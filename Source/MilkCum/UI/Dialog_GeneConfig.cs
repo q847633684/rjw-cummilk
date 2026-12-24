@@ -17,7 +17,7 @@ public class Dialog_GeneConfig : Window
     string metBuffer;
     string arcBuffer;
 
-    public override Vector2 InitialSize => new(400f, 460f);
+    public override Vector2 InitialSize => new(400f, 520f);
     public Dialog_GeneConfig(Action<Gene_MilkTypeData> onConfirm, Gene_MilkTypeData gene_MilkType = null)
     {
         this.onConfirm = onConfirm;

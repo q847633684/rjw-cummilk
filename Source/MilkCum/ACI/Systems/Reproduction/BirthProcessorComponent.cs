@@ -11,6 +11,8 @@ namespace MilkCum.ACI.Systems.Reproduction;
 
 public class BirthProcessorComponent : GameComponent
 {
+    private const int BirthRetryDelayTicks = 600;
+
     private ConcurrentQueue<PendingBirthProcessing> _pendingProcessing = new ConcurrentQueue<PendingBirthProcessing>();
 
     private ConcurrentDictionary<int, bool> _processedBabies = new ConcurrentDictionary<int, bool>();
@@ -53,17 +55,37 @@ public class BirthProcessorComponent : GameComponent
             }
             if (_pendingProcessing.TryDequeue(out var result3))
             {
-                try
+                if (result3 == null)
                 {
-                    if (result3 != null && !_processedBabies.ContainsKey(result3.babyId)
-                        && ProcessSingleBirth(result3))
-                        _processedBabies.TryAdd(result3.babyId, value: true);
+                    num++;
+                    continue;
                 }
-                finally
+                if (_processedBabies.ContainsKey(result3.babyId))
                 {
-                    if (result3 != null)
-                        _pendingBabyIds.TryRemove(result3.babyId, out _);
+                    _pendingBabyIds.TryRemove(result3.babyId, out _);
+                    num++;
+                    continue;
                 }
+                FindBirthPawns(result3.babyId, result3.motherId, result3.fatherId,
+                    out Pawn baby, out _, out _);
+                if (baby != null && baby.Dead)
+                {
+                    _pendingBabyIds.TryRemove(result3.babyId, out _);
+                    num++;
+                    continue;
+                }
+                if (ProcessSingleBirth(result3))
+                {
+                    _processedBabies.TryAdd(result3.babyId, value: true);
+                    _pendingBabyIds.TryRemove(result3.babyId, out _);
+                }
+                else if (!result3.IsExpired(currentTick))
+                {
+                    result3.scheduledTick = currentTick + BirthRetryDelayTicks;
+                    _pendingProcessing.Enqueue(result3);
+                }
+                else
+                    _pendingBabyIds.TryRemove(result3.babyId, out _);
                 num++;
             }
         }
