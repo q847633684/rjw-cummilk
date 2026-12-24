@@ -1,9 +1,6 @@
 using rjw;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Verse;
 
 namespace Cumpilation.Common;
@@ -15,12 +12,24 @@ public class HediffCompProperties_FluidAmountChange : HediffCompProperties_PartT
     public HediffCompProperties_FluidAmountChange() => this.compClass = typeof(HediffComp_FluidAmountChange);
 }
 
+public sealed class FluidAmountRecord : IExposable
+{
+    public Hediff part;
+    public float originalMultiplier = 1f;
+
+    public void ExposeData()
+    {
+        Scribe_References.Look(ref part, "part");
+        Scribe_Values.Look(ref originalMultiplier, "originalMultiplier", 1f);
+    }
+}
+
 public class HediffComp_FluidAmountChange : HediffComp
 {
 
     public HediffCompProperties_FluidAmountChange Props => (HediffCompProperties_FluidAmountChange)this.props;
 
-    List<Hediff> storedHediffs = new List<Hediff>();
+    internal List<FluidAmountRecord> amountRecords = new List<FluidAmountRecord>();
 
     public override void CompPostPostAdd(DamageInfo? dinfo)
     {
@@ -32,46 +41,72 @@ public class HediffComp_FluidAmountChange : HediffComp
             StoreAndChangeFluidAmount(partToChange);
         }
 
-        ModLog.Debug($"Changed {storedHediffs.Count()} fluids for {this.parent.pawn}: multiplied by {Props.multiplier}");
+        ModLog.Debug($"Changed {amountRecords.Count} fluids for {this.parent.pawn}: multiplied by {Props.multiplier}");
     }
 
 
     protected void StoreAndChangeFluidAmount(Hediff part)
     {
-        // DevNote: Due to the logic before, I assume all of these Casts are save and have values;
-        ISexPartHediff sexPart = (ISexPartHediff)part;
+        if (part is not ISexPartHediff sexPart) return;
         var comp = sexPart.GetPartComp();
-        storedHediffs.Add(part);
+        if (comp == null) return;
+        amountRecords.Add(new FluidAmountRecord { part = part, originalMultiplier = comp.partFluidMultiplier });
         comp.partFluidMultiplier *= Props.multiplier;
     }
 
     public override void CompPostPostRemoved()
     {
         base.CompPostPostRemoved();
-        ModLog.Debug($"Resetting Fluids-Multipliers for {this.parent.pawn} of {storedHediffs.Count()} SexParts");
-        for (int i = 0; i < storedHediffs.Count; i++)
+        ModLog.Debug($"Resetting Fluids-Multipliers for {this.parent.pawn} of {amountRecords.Count} SexParts");
+        Pawn pawn = parent?.pawn;
+        if (pawn?.health?.hediffSet == null) return;
+        var hediffs = pawn.health.hediffSet.hediffs;
+        for (int i = 0; i < amountRecords.Count; i++)
         {
-            Hediff part = storedHediffs[i];
-            if (part is ISexPartHediff sexPart && Props.multiplier != 0f)
+            FluidAmountRecord record = amountRecords[i];
+            if (record?.part is not ISexPartHediff sexPart) continue;
+            var partComp = sexPart.GetPartComp();
+            if (partComp == null) continue;
+
+            float value = record.originalMultiplier;
+            for (int h = 0; h < hediffs.Count; h++)
             {
-                var comp = sexPart.GetPartComp();
-                if (comp != null)
-                    comp.partFluidMultiplier *= 1f / Props.multiplier;
+                var amountComp = hediffs[h].TryGetComp<HediffComp_FluidAmountChange>();
+                if (amountComp == null || amountComp == this) continue;
+                if (!amountComp.AffectsPart(record.part)) continue;
+                value *= amountComp.Props.multiplier;
             }
+
+            partComp.partFluidMultiplier = value;
         }
+    }
+
+    internal bool AffectsPart(Hediff part)
+    {
+        for (int i = 0; i < amountRecords.Count; i++)
+        {
+            if (amountRecords[i]?.part == part) return true;
+        }
+        return false;
     }
 
     public override void CompExposeData()
     {
         base.CompExposeData();
-        Scribe_Collections.Look<Hediff>(ref storedHediffs, "storedHediffs", LookMode.Reference);
+        Scribe_Collections.Look(ref amountRecords, "amountRecords", LookMode.Deep);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
-            storedHediffs ??= new List<Hediff>();
-            storedHediffs.RemoveAll(h => h == null || h.pawn == null || h.pawn.Destroyed);
+            amountRecords ??= new List<FluidAmountRecord>();
+            for (int i = amountRecords.Count - 1; i >= 0; i--)
+            {
+                FluidAmountRecord r = amountRecords[i];
+                if (r?.part != null && r.part.pawn != null && !r.part.pawn.Destroyed)
+                    continue;
+                amountRecords.RemoveAt(i);
+            }
         }
     }
 
 
-    public bool WasSuccessfullyApplied() => storedHediffs.Any();
+    public bool WasSuccessfullyApplied() => amountRecords.Any();
 }

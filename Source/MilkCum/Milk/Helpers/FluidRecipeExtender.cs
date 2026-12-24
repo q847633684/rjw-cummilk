@@ -389,14 +389,14 @@ public static class FluidRecipeExtender
     static bool ShouldExtend(RecipeDef recipe, ThingDef milk)
     {
         if (recipe?.ingredients == null || recipe.products == null || recipe.products.Count == 0) return false;
-        if (IsHardSkipped(recipe.defName)) return false;
+        if (IsHardSkipped(recipe)) return false;
         if (!HasMilkSlot(recipe, milk)) return false;
         bool food = false;
         for (int i = 0; i < recipe.products.Count; i++)
         {
             ThingDef product = recipe.products[i]?.thingDef;
             if (product == null) continue;
-            if (product.defName == "Milk" || IsSpecialFluid(product)) return false;
+            if ((MilkDef() != null && product == MilkDef()) || IsSpecialFluid(product)) return false;
             if (IsFoodProduct(product)) food = true;
         }
         return food;
@@ -739,8 +739,15 @@ public static class FluidRecipeExtender
         return false;
     }
 
-    static bool IsHardSkipped(string defName) =>
-        defName == "MilkCum_BottleHumanMilkToVanillaMilk" || defName == "MilkCum_PasteurizeHumanMilk";
+    static bool IsHardSkipped(RecipeDef recipe) =>
+        recipe == MilkCumDefOf.MilkCum_BottleHumanMilkToVanillaMilk
+        || recipe == MilkCumDefOf.MilkCum_PasteurizeHumanMilk;
+
+    static bool IsHardSkipped(string defName)
+    {
+        if (string.IsNullOrEmpty(defName)) return false;
+        return IsHardSkipped(DefDatabase<RecipeDef>.GetNamedSilentFail(defName));
+    }
 
     static bool IsBlacklisted(string defName)
     {

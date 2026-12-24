@@ -14,7 +14,10 @@
     </PropertyGroup>
     <!-- RISK-05：缺 RJW 1.7 DLL 回退 1.6 时输出高可见提示（勿用 warning，TreatWarningsAsErrors 会打断构建）。 -->
     <Target Name="MilkCumCheckRjwFallback" BeforeTargets="CoreCompile">
-        <Message Importance="high" Text="[MilkCum] RJW 1.7 DLL not found; compiling against RJW 1.6 assembly (API drift risk). Install RJW 1.7 for accurate verification." Condition="'$(RJWPath)' != '' and $(RJWPath.Contains('1.6')) and !Exists('C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\rjw\1.7\Assemblies\RJW.dll')" />
+        <Message Importance="high" Text="[MilkCum] RJW 1.7 DLL not found; compiling against RJW 1.6 assembly (API drift risk). Install RJW 1.7 for accurate verification." Condition="'$(RequireRjw17)' != 'true' and '$(RJWPath)' != '' and $(RJWPath.Contains('1.6')) and !Exists('C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\rjw\1.7\Assemblies\RJW.dll')" />
+    </Target>
+    <Target Name="MilkCumRequireRjw17" BeforeTargets="CoreCompile" Condition="'$(RequireRjw17)' == 'true'">
+        <Error Condition="!Exists('C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\rjw\1.7\Assemblies\RJW.dll')" Text="[MilkCum] RequireRjw17=true but RJW 1.7 DLL was not found at Mods\rjw\1.7\Assemblies\RJW.dll. Install RJW for RimWorld 1.7 before release/prepush checks." />
     </Target>
     <PropertyGroup>
         <BaseIntermediateOutputPath>..\..\Build\$(MSBuildProjectName)\obj\</BaseIntermediateOutputPath>

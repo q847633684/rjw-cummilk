@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using Cumpilation.Bukkake;
 using Cumpilation.Bukkake.Visuals;
@@ -21,18 +22,39 @@ public static class Patch_TransferFluids_Unified
         if (props == null) return;
         bool validDirection = (!props.isReceiver && !props.isRevese) || (props.isReceiver && props.isRevese);
 
-        if (Settings.EnableBukkake && validDirection)
-            BukkakeUtility.CalculateAndApplyCum(props.pawn, props.partner, props);
+        RunStep("Bukkake", () =>
+        {
+            if (Settings.EnableBukkake && validDirection)
+                BukkakeUtility.CalculateAndApplyCum(props.pawn, props.partner, props);
+        });
 
-        Patch_TransferFluids_GangbangBukkake.HandleTransferFluids(props);
+        RunStep("GangbangBukkake", () => Patch_TransferFluids_GangbangBukkake.HandleTransferFluids(props));
 
-        if (Settings.EnableCumflation && validDirection)
-            CumflationUtility.CumflatePawn(props.pawn, props.partner, props);
+        RunStep("Cumflation", () =>
+        {
+            if (Settings.EnableCumflation && validDirection)
+                CumflationUtility.CumflatePawn(props.pawn, props.partner, props);
+        });
 
-        if (Settings.EnableStuffing && validDirection)
-            StuffingUtility.StuffPawn(props.pawn, props.partner, props);
+        RunStep("Stuffing", () =>
+        {
+            if (Settings.EnableStuffing && validDirection)
+                StuffingUtility.StuffPawn(props.pawn, props.partner, props);
+        });
 
-        UpdateRecordAndGiveThoughts(props, validDirection);
+        RunStep("RecordsAndThoughts", () => UpdateRecordAndGiveThoughts(props, validDirection));
+    }
+
+    static void RunStep(string module, Action step)
+    {
+        try
+        {
+            step();
+        }
+        catch (Exception ex)
+        {
+            Log.Error($"[MilkCum/Cumpilation] TransferFluids step '{module}' failed: {ex}");
+        }
     }
 
     static void UpdateRecordAndGiveThoughts(SexProps props, bool validDirection)

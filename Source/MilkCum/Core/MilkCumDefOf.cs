@@ -167,6 +167,12 @@ public static class MilkCumDefOf
     public static ThingDef MilkCum_DonorInseminationSyringe;
     public static ThingDef MilkCum_FrozenSemenStraw;
     public static ThingDef MilkCum_SemenInjectionSyringe;
+    public static RecipeDef MilkCum_MakeFrozenSemenStraw;
+    public static RecipeDef MilkCum_MakeSemenInjectionSyringe_Fresh;
+    public static RecipeDef MilkCum_MakeSemenInjectionSyringe_Frozen;
+    public static RecipeDef MilkCum_MakeDonorSyringe;
+    public static RecipeDef MilkCum_MakeDonorSyringeFromStraw;
+    public static RecipeDef MilkCum_BottleHumanMilkToVanillaMilk;
     public static ThingDef MilkCum_CryoSemenBank;
     /// <summary>健康页左乳状态（非 SexPart）。</summary>
     public static HediffDef MilkCum_BreastSideLeft;

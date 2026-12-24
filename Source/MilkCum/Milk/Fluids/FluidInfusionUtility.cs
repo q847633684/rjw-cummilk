@@ -57,23 +57,43 @@ public static class FluidInfusionUtility
                     if (!Genital_Helper.has_vagina(pawn)) return null;
                 }
                 catch { return null; }
-                foreach (var p in parts)
-                    if (p?.def?.defName == "Genitals") return p;
+                BodyPartDef genitals = RjwBodyPartLookup.Genitals;
+                if (genitals != null)
+                {
+                    foreach (var p in parts)
+                        if (p?.def == genitals) return p;
+                }
                 return null;
             case FluidInfusionChamber.Bladder:
-                foreach (var p in parts)
-                    if (p?.def?.defName == "Bladder") return p;
-                foreach (var p in parts)
-                    if (p?.def?.defName == "Genitals") return p;
-                foreach (var p in parts)
-                    if (p?.def?.defName == "Pelvis") return p;
+                BodyPartDef bladder = RjwBodyPartLookup.Bladder;
+                if (bladder != null)
+                {
+                    foreach (var p in parts)
+                        if (p?.def == bladder) return p;
+                }
+                BodyPartDef bladderGenitals = RjwBodyPartLookup.Genitals;
+                if (bladderGenitals != null)
+                {
+                    foreach (var p in parts)
+                        if (p?.def == bladderGenitals) return p;
+                }
+                BodyPartDef pelvis = RjwBodyPartLookup.Pelvis;
+                if (pelvis != null)
+                {
+                    foreach (var p in parts)
+                        if (p?.def == pelvis) return p;
+                }
                 return null;
             case FluidInfusionChamber.Anus:
                 foreach (var p in parts)
                     if (p?.def?.defName != null && p.def.defName.IndexOf("Anus", System.StringComparison.OrdinalIgnoreCase) >= 0)
                         return p;
-                foreach (var p in parts)
-                    if (p?.def?.defName == "Torso") return p;
+                BodyPartDef torso = RjwBodyPartLookup.Torso;
+                if (torso != null)
+                {
+                    foreach (var p in parts)
+                        if (p?.def == torso) return p;
+                }
                 return null;
         }
         return null;
@@ -268,14 +288,20 @@ public static class FluidInfusionUtility
         return false;
     }
 
+    static ThingDef vaginalPlugDef;
+
+    static ThingDef VaginalPlugDef =>
+        vaginalPlugDef ??= DefDatabase<ThingDef>.GetNamedSilentFail("Cumpilation_Apparel_Plug");
+
     public static bool HasVaginalPlug(Pawn pawn)
     {
         if (pawn?.apparel?.WornApparel == null) return false;
+        ThingDef plugDef = VaginalPlugDef;
         for (int i = 0; i < pawn.apparel.WornApparel.Count; i++)
         {
             Apparel ap = pawn.apparel.WornApparel[i];
             if (ap?.def == null) continue;
-            if (ap.def.defName == "Cumpilation_Apparel_Plug") return true;
+            if (plugDef != null && ap.def == plugDef) return true;
             // 兼容带 SealCum 组件的阴道塞
             if (ap.AllComps != null)
             {

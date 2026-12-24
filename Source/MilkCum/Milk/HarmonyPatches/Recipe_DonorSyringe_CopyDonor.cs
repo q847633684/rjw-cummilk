@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using HarmonyLib;
+using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using RimWorld;
 using UnityEngine;
@@ -13,34 +14,39 @@ namespace MilkCum.Milk.HarmonyPatches;
 /// <summary>供体精液/冻精管/注射器配方共享规则：单产主分组 + 活力加权传递。</summary>
 internal static class DonorSemenRecipeRule
 {
+    static ThingDef cumpilationCum;
+
+    static ThingDef CumpilationCum =>
+        cumpilationCum ??= DefDatabase<ThingDef>.GetNamedSilentFail("Cumpilation_Cum");
+
     public static bool IsSingleDonorRecipe(RecipeDef recipeDef)
     {
         if (recipeDef == null) return false;
-        return recipeDef.defName == "MilkCum_MakeFrozenSemenStraw"
-            || recipeDef.defName == "MilkCum_MakeSemenInjectionSyringe_Fresh"
-            || recipeDef.defName == "MilkCum_MakeSemenInjectionSyringe_Frozen";
+        return recipeDef == MilkCumDefOf.MilkCum_MakeFrozenSemenStraw
+            || recipeDef == MilkCumDefOf.MilkCum_MakeSemenInjectionSyringe_Fresh
+            || recipeDef == MilkCumDefOf.MilkCum_MakeSemenInjectionSyringe_Frozen;
     }
 
     public static bool IsCopyDonorRecipe(RecipeDef recipeDef)
     {
         if (recipeDef == null) return false;
-        return recipeDef.defName == "MilkCum_MakeDonorSyringe"
-            || recipeDef.defName == "MilkCum_MakeDonorSyringeFromStraw"
+        return recipeDef == MilkCumDefOf.MilkCum_MakeDonorSyringe
+            || recipeDef == MilkCumDefOf.MilkCum_MakeDonorSyringeFromStraw
             || IsSingleDonorRecipe(recipeDef);
     }
 
     public static bool IsTrackedSemenDef(ThingDef def)
     {
         if (def == null) return false;
-        return def.defName == "Cumpilation_Cum" || def.defName == "MilkCum_FrozenSemenStraw";
+        return def == CumpilationCum || def == MilkCumDefOf.MilkCum_FrozenSemenStraw;
     }
 
     public static bool IsDonorProductDef(ThingDef def)
     {
         if (def == null) return false;
-        return def.defName == "MilkCum_DonorInseminationSyringe"
-            || def.defName == "MilkCum_FrozenSemenStraw"
-            || def.defName == "MilkCum_SemenInjectionSyringe";
+        return def == MilkCumDefOf.MilkCum_DonorInseminationSyringe
+            || def == MilkCumDefOf.MilkCum_FrozenSemenStraw
+            || def == MilkCumDefOf.MilkCum_SemenInjectionSyringe;
     }
 
     public static Pawn GetDonorPawn(Thing thing)
@@ -145,7 +151,6 @@ public static class Patch_WorkGiver_DoBill_SingleDonorSemen
 
         if (donorOrder.Count <= 1) return true;
 
-        // 按距离最近的堆排序分组尝试，选中首个可完整满足配方的单供体组
         donorOrder.Sort((a, b) =>
         {
             int da = MinDistSq(byDonor[a], rootCell);

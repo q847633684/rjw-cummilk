@@ -4,6 +4,13 @@
 
 当前仓库状态（HEAD、已落地、待办、明确不做）请以 **`STATUS.md`** 与 **`待办-代码重构与接入原版清单.md`** 为准，已完成的 12 份历史设计提案与旧待办已归档清理。
 
+## 本轮同步（2026-12-24 09:13 北京时间）
+
+- **Gemini 0.9.2–0.9.4 / 16 门禁 / 18.8 优先 / 0.6.3**：`HediffComp_FluidChange` 单一 `FluidChangeRecord` 列表 + 空 `GetPartComp` 防护；`HediffComp_FluidAmountChange` 记录原始倍率、移除时按存活 hediff 重算（含 `multiplier==0`）；`Patch_TransferFluids_Unified` 逐步 `try/catch`；`RequireRjw17` + `PrePushCheck.ps1 -p:RequireRjw17=true`；`MilkCumBootstrap`/`Lang` 软查 WorkGiver·Age·GoJuice；供体配方/灌注部位/穿孔 Stat 改 DefOf 或静态缓存；双性生殖器卡分设 `GenitalSemenPill` / `GenitalVaginaPill` 与同化角标。
+- **跳过**：`0.9.1` 出生队列、`#19`、伴侣玩法 md、`18.7` KCD 可选；`18.8` 低优先全仓 `GetNamedSilentFail` 静态缓存未做（剩 KCD/FamilyUtility/Meditation 等字符串匹配项）。
+- **编译**：`dotnet build Source/MilkCum.sln -c 1.7 -m:1` 0 错误（本机无 RJW 1.7 DLL，日常构建仍链 1.6；`RequireRjw17=true` 在本机会失败）。**未进游戏验收**。
+- **分支**：`temp/local-20261221`；**提交** `f0ee13b7`。
+
 ## 本轮同步（2026-12-24 08:55 北京时间）
 
 - **Gemini 增量单（块 0 / 0.5–0.8 / 16 / 18 收口）**：补丁 26 处 `PatchOperationReplace` 外层标签 + S16 `@Name` xpath + 阴道塞 `VaginalInsertableBondage`；`Patch_NanoSuitExclusiveGear` 独立装备换穿锁检 + 肛塞无菌袋解绑；`VibratorPhysiologyMaintainHelper` 无阴茎仅 `MilkCum_Lubricated`；`Comp_VibratorPhysiology` 等 XML Comp（#18）；体液卡显隐与阴茎 `FluidAmount` 进度条 + 后庭灌注条；RJW Genes Fertilin 判重/吸管/嘴抽 0.10 与锁门；JobGiver 半同化挂袋/导尿管/泵/自挤等；ACI 浪漫天气不提前 return + Keyed 拒绝文案；#16 软引用/废弃键/Gloss 缓存/强制补液/妹汁残留；**跳过**：#19、#18.7 KCD、`0.6.3` 双性分卡文案、`0.8.2` Biotech 备注、`18.8` 硬编码热点。

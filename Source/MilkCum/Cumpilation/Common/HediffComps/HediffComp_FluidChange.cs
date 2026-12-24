@@ -1,10 +1,7 @@
 using Cumpilation.Cumflation;
 using rjw;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Verse;
 using RimWorld;
 
@@ -17,13 +14,24 @@ public class HediffCompProperties_FluidChange : HediffCompProperties_PartTargett
     public HediffCompProperties_FluidChange() => this.compClass = typeof(HediffComp_FluidChange);
 }
 
+public sealed class FluidChangeRecord : IExposable
+{
+    public Hediff part;
+    public SexFluidDef originalFluid;
+
+    public void ExposeData()
+    {
+        Scribe_References.Look(ref part, "part");
+        Scribe_Defs.Look(ref originalFluid, "fluid");
+    }
+}
+
 public class HediffComp_FluidChange : HediffComp
 {
 
     public HediffCompProperties_FluidChange Props => (HediffCompProperties_FluidChange)this.props;
 
-    List<Hediff> storedHediffs = new List<Hediff>();
-    List<SexFluidDef> storedDefs = new List<SexFluidDef>();
+    List<FluidChangeRecord> changeRecords = new List<FluidChangeRecord>();
 
     public override void CompPostPostAdd(DamageInfo? dinfo)
     {
@@ -36,30 +44,31 @@ public class HediffComp_FluidChange : HediffComp
             StoreAndChangeFluid(partToChange);
         }
 
-        ModLog.Debug($"Changed {storedHediffs.Count()} fluids for {this.parent.pawn} to {Props.fluid}");
+        ModLog.Debug($"Changed {changeRecords.Count} fluids for {this.parent.pawn} to {Props.fluid}");
     }
 
 
     protected void StoreAndChangeFluid(Hediff part)
     {
-        // DevNote: Due to the logic before, I assume all of these Casts are save and have values;
-        ISexPartHediff sexPart = (ISexPartHediff)part;
+        if (part is not ISexPartHediff sexPart) return;
         var comp = sexPart.GetPartComp();
-        storedHediffs.Add(part);
-        storedDefs.Add(comp.Fluid);
+        if (comp == null) return;
+        changeRecords.Add(new FluidChangeRecord { part = part, originalFluid = comp.Fluid });
         comp.Fluid = Props.fluid;
     }
 
     public override void CompPostPostRemoved()
     {
         base.CompPostPostRemoved();
-        ModLog.Debug($"Resetting Fluids for {this.parent.pawn} of {storedDefs.Count()} SexParts");
-        for (int i = 0; i < storedHediffs.Count; i++) { 
-            Hediff part = storedHediffs[i];
-            if (part is ISexPartHediff sexPart)
-            {
-                sexPart.GetPartComp().Fluid = storedDefs[i];
-            }
+        ModLog.Debug($"Resetting Fluids for {this.parent.pawn} of {changeRecords.Count} SexParts");
+        for (int i = 0; i < changeRecords.Count; i++)
+        {
+            FluidChangeRecord record = changeRecords[i];
+            if (record?.part is not ISexPartHediff sexPart) continue;
+            if (record.originalFluid == null) continue;
+            var comp = sexPart.GetPartComp();
+            if (comp == null) continue;
+            comp.Fluid = record.originalFluid;
         }
     }
 
@@ -67,23 +76,20 @@ public class HediffComp_FluidChange : HediffComp
     {
         base.CompExposeData();
 
-        Scribe_Collections.Look<Hediff>(ref storedHediffs, "storedHediffs", LookMode.Reference);
-        Scribe_Collections.Look<SexFluidDef>(ref storedDefs, "storedDefs", LookMode.Def);
+        Scribe_Collections.Look(ref changeRecords, "changeRecords", LookMode.Deep);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
-            storedHediffs ??= new List<Hediff>();
-            storedDefs ??= new List<SexFluidDef>();
-            for (int i = storedHediffs.Count - 1; i >= 0; i--)
+            changeRecords ??= new List<FluidChangeRecord>();
+            for (int i = changeRecords.Count - 1; i >= 0; i--)
             {
-                if (storedHediffs[i] != null && storedHediffs[i].pawn != null && !storedHediffs[i].pawn.Destroyed)
+                FluidChangeRecord r = changeRecords[i];
+                if (r?.part != null && r.part.pawn != null && !r.part.pawn.Destroyed)
                     continue;
-                storedHediffs.RemoveAt(i);
-                if (storedDefs != null && i < storedDefs.Count)
-                    storedDefs.RemoveAt(i);
+                changeRecords.RemoveAt(i);
             }
         }
     }
 
 
-    public bool WasSuccessfullyApplied() => storedHediffs.Any();
+    public bool WasSuccessfullyApplied() => changeRecords.Any();
 }

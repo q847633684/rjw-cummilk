@@ -188,15 +188,15 @@ public static class Lang
     public static string UrgentlyHungry => "HungerLevel_UrgentlyHungry".Translate();
     public static string Unassign => "BuildingUnassign".Translate();
     // Translation From Defs
-    public static string Age => DefDatabase<PawnColumnDef>.GetNamed("Age").label;
+    public static string Age => DefDatabase<PawnColumnDef>.GetNamedSilentFail("Age")?.label ?? "Age";
     public static string Breastfeed => DefDatabase<WorkGiverDef>.GetNamedSilentFail("BreastfeedBaby")?.verb?.CapitalizeFirst() ?? "Breastfeed";
     public static string Container => SameWordsIn("EmptyWasteContainer".DefLabel<WorkGiverDef>(), "ContainedGenepacksDesc".Translate());
     public static string Electric => SameWordsIn("ElectricStove".DefLabel<ThingDef>(), "ElectricSmithy".DefLabel<ThingDef>());
     public static string Lactating => HediffDefOf.Lactating.label.CapitalizeFirst();
     public static string Milk => "Milk".DefLabel<ThingDef>().CapitalizeFirst();
-    public static string Milking => DefDatabase<WorkGiverDef>.GetNamed("Milk").gerund.CapitalizeFirst();
-    public static string Inject => DefDatabase<ThingDef>.GetNamed("GoJuice").ingestible.ingestCommandString;
-    public static string Injecting => DefDatabase<ThingDef>.GetNamed("GoJuice").ingestible.ingestReportString;
+    public static string Milking => DefDatabase<WorkGiverDef>.GetNamedSilentFail("Milk")?.gerund?.CapitalizeFirst() ?? "Milking";
+    public static string Inject => ThingDefOf.GoJuice?.ingestible?.ingestCommandString ?? "Inject";
+    public static string Injecting => ThingDefOf.GoJuice?.ingestible?.ingestReportString ?? "Injecting";
     public static string Pump = SameWordsIn("PollutionPump".DefLabel<ThingDef>(), "MoisturePump".DefLabel<ThingDef>());
     public static string Spot = SameWordsIn("CaravanPackingSpot".DefLabel<ThingDef>(), "PartySpot".DefLabel<ThingDef>());
     public static string SpotDesc = SameWordsIn("CaravanPackingSpot".DefDesc<ThingDef>(), "PartySpot".DefDesc<ThingDef>());

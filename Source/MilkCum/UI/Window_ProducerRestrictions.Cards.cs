@@ -306,9 +306,9 @@ public partial class Window_ProducerRestrictions
         if (s.ShowBreasts)
             cards.Add((FluidAccessPartFocus.Breasts, s.BreastTitle, s.BreastBody, s.BreastFooter, s.BreastPill, s.BreastPillOk, s.BreastAssimBadge, ColBreastBg, ColBreastBorder, ColBreastTitle));
         if (s.ShowGenitalsSemen)
-            cards.Add((FluidAccessPartFocus.GenitalsSemen, s.GenitalSemenTitle, s.GenitalSemenBody, s.GenitalSemenFooter, s.GenitalPill, s.GenitalPillOk, s.GenitalAssimBadge, ColGenitalBg, ColGenitalBorder, ColGenitalTitle));
+            cards.Add((FluidAccessPartFocus.GenitalsSemen, s.GenitalSemenTitle, s.GenitalSemenBody, s.GenitalSemenFooter, s.GenitalSemenPill, s.GenitalSemenPillOk, s.GenitalSemenAssimBadge, ColGenitalBg, ColGenitalBorder, ColGenitalTitle));
         if (s.ShowGenitalsVagina)
-            cards.Add((FluidAccessPartFocus.GenitalsVagina, s.GenitalVaginaTitle, s.GenitalVaginaBody, s.GenitalVaginaFooter, s.GenitalPill, s.GenitalPillOk, s.GenitalAssimBadge, ColGenitalBg, ColGenitalBorder, ColGenitalTitle));
+            cards.Add((FluidAccessPartFocus.GenitalsVagina, s.GenitalVaginaTitle, s.GenitalVaginaBody, s.GenitalVaginaFooter, s.GenitalVaginaPill, s.GenitalVaginaPillOk, s.GenitalVaginaAssimBadge, ColGenitalBg, ColGenitalBorder, ColGenitalTitle));
         if (s.ShowBladder)
             cards.Add((FluidAccessPartFocus.Bladder, s.BladderTitle, s.BladderBody, s.BladderFooter, s.BladderPill, s.BladderPillOk, s.BladderAssimBadge, ColUrinaryBg, ColUrinaryBorder, ColUrinaryTitle));
         if (s.ShowAnus)
@@ -511,7 +511,9 @@ public partial class Window_ProducerRestrictions
             ? "MilkCum.FluidAccessWearPillLocked".Translate()
             : "MilkCum.FluidAccessWearPillUnlocked".Translate(),
         FluidAccessPartFocus.Breasts => s.BreastPill,
-        FluidAccessPartFocus.Genitals or FluidAccessPartFocus.GenitalsSemen or FluidAccessPartFocus.GenitalsVagina => s.GenitalPill,
+        FluidAccessPartFocus.Genitals => s.GenitalPill,
+        FluidAccessPartFocus.GenitalsSemen => s.GenitalSemenPill,
+        FluidAccessPartFocus.GenitalsVagina => s.GenitalVaginaPill,
         FluidAccessPartFocus.Bladder => s.BladderPill,
         FluidAccessPartFocus.Anus => s.AnusPill,
         _ => ""
@@ -521,7 +523,9 @@ public partial class Window_ProducerRestrictions
     {
         FluidAccessPartFocus.Wear => s.Nano == null || !s.Nano.IsHololocked,
         FluidAccessPartFocus.Breasts => s.BreastPillOk,
-        FluidAccessPartFocus.Genitals or FluidAccessPartFocus.GenitalsSemen or FluidAccessPartFocus.GenitalsVagina => s.GenitalPillOk,
+        FluidAccessPartFocus.Genitals => s.GenitalPillOk,
+        FluidAccessPartFocus.GenitalsSemen => s.GenitalSemenPillOk,
+        FluidAccessPartFocus.GenitalsVagina => s.GenitalVaginaPillOk,
         FluidAccessPartFocus.Bladder => s.BladderPillOk,
         FluidAccessPartFocus.Anus => s.AnusPillOk,
         _ => false

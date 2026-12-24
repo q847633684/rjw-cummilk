@@ -13,8 +13,8 @@ function Fail([string]$msg) {
     $script:failed = $true
 }
 
-Write-Host '== dotnet build Source\MilkCum.sln -c 1.7 ==' -ForegroundColor Cyan
-dotnet build "$root\Source\MilkCum.sln" -c 1.7 --nologo
+Write-Host '== dotnet build Source\MilkCum.sln -c 1.7 -p:RequireRjw17=true ==' -ForegroundColor Cyan
+dotnet build "$root\Source\MilkCum.sln" -c 1.7 -p:RequireRjw17=true --nologo
 if ($LASTEXITCODE -ne 0) { Fail 'dotnet build failed' }
 
 Write-Host '== dotnet test Source\MilkCum.Tests -c 1.7 ==' -ForegroundColor Cyan

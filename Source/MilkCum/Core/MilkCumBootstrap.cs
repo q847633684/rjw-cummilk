@@ -36,7 +36,9 @@ public static class MilkCumBootstrap
         StartupProfiler.LogSummaryOnce();
         WarnIfMilkingDefsAlreadyOverridden();
         JobDefOf.Milk.driverClass = typeof(JobDriver_MilkCumMilk);
-        DefDatabase<WorkGiverDef>.GetNamed("Milk").giverClass = typeof(WorkGiver_MilkCumMilk);
+        var milkWorkGiver = DefDatabase<WorkGiverDef>.GetNamedSilentFail("Milk");
+        if (milkWorkGiver != null)
+            milkWorkGiver.giverClass = typeof(WorkGiver_MilkCumMilk);
         if (MilkCumDefOf.MilkCum_MilkEntity != null)
             MilkCumDefOf.MilkCum_MilkEntity.giverClass = typeof(WorkGiver_MilkCumMilkEntity);
         HediffDefOf.Lactating.hediffClass = typeof(HediffWithComps_MilkCumLactating);

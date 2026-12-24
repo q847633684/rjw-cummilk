@@ -33,6 +33,11 @@ namespace KCDsPiercings;
         public const float VchChainMovePenalty = -0.04f;
         public const float VchChainMeleePenalty = -0.08f;
 
+        static readonly StatDef StatVulnerability = DefDatabase<StatDef>.GetNamedSilentFail("Vulnerability");
+        static readonly StatDef StatSexSatisfaction = DefDatabase<StatDef>.GetNamedSilentFail("SexSatisfaction");
+        static readonly StatDef StatSexFrequency = DefDatabase<StatDef>.GetNamedSilentFail("SexFrequency");
+        static readonly StatDef StatSexAbility = DefDatabase<StatDef>.GetNamedSilentFail("SexAbility");
+
         static readonly HashSet<string> EarNose = new(StringComparer.Ordinal)
         {
             "KCD_Piercing_Lobe", "KCD_Piercing_Helix", "KCD_Piercing_Conch", "KCD_Piercing_Tragus",
@@ -225,17 +230,15 @@ namespace KCDsPiercings;
 
             foreach (StatModifier mod in stage.statOffsets)
             {
-                if (mod.stat.defName == "Vulnerability" && !JewelryAllowsVulnerability(jewelry))
+                if (StatVulnerability != null && mod.stat == StatVulnerability && !JewelryAllowsVulnerability(jewelry))
                     continue;
 
                 bool fromJewelry = JewelryGrantsSexualStat(jewelry)
-                    && (mod.stat.defName is "SexSatisfaction" or "SexFrequency"
-                        || mod.stat.defName == "SexAbility");
+                    && (mod.stat == StatSexSatisfaction || mod.stat == StatSexFrequency || mod.stat == StatSexAbility);
                 bool fromSite = SiteAllowsHealedSex(piercing.def)
-                    && (mod.stat.defName is "SexSatisfaction" or "SexFrequency"
-                        || mod.stat.defName == "SexAbility");
+                    && (mod.stat == StatSexSatisfaction || mod.stat == StatSexFrequency || mod.stat == StatSexAbility);
 
-                if (mod.stat.defName is "SexSatisfaction" or "SexFrequency" or "SexAbility")
+                if (mod.stat == StatSexSatisfaction || mod.stat == StatSexFrequency || mod.stat == StatSexAbility)
                 {
                     if (kind is PiercingSiteKind.EarNose or PiercingSiteKind.Corset) continue;
                     if (kind == PiercingSiteKind.Oral) continue;

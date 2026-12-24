@@ -46,6 +46,12 @@ public sealed class FluidAccessSnapshot
     public string BreastLockSub;
     public string GenitalPill;
     public bool GenitalPillOk;
+    public string GenitalSemenPill;
+    public bool GenitalSemenPillOk;
+    public string GenitalVaginaPill;
+    public bool GenitalVaginaPillOk;
+    public string GenitalSemenAssimBadge;
+    public string GenitalVaginaAssimBadge;
     public string GenitalLockSub;
     public string BladderPill;
     public bool BladderPillOk;
@@ -299,6 +305,8 @@ public sealed class FluidAccessSnapshot
         // #29 重点：四张部位卡片改用各部位真实局部同化度，不再共用全身总进度
         s.BreastAssimBadge = PartAssimBadge(pawn, AccessGatePart.Breasts, s.FullyAssimilated);
         s.GenitalAssimBadge = PartAssimBadge(pawn, AccessGatePart.Genitals, s.FullyAssimilated);
+        s.GenitalSemenAssimBadge = s.GenitalAssimBadge;
+        s.GenitalVaginaAssimBadge = s.GenitalAssimBadge;
         s.BladderAssimBadge = PartAssimBadge(pawn, AccessGatePart.Urethra, s.FullyAssimilated);
         s.AnusAssimBadge = PartAssimBadge(pawn, AccessGatePart.Anus, s.FullyAssimilated);
 
@@ -311,6 +319,19 @@ public sealed class FluidAccessSnapshot
         FillBladder(pawn, nano, s);
         FillAnus(pawn, nano, hasAnus, s);
         FillCombinedPills(pawn, nano, s);
+        if (s.ShowGenitalsSemen && s.ShowGenitalsVagina)
+        {
+            string semWarn = s.GenitalSemenCardWarn;
+            if (!semWarn.NullOrEmpty())
+                s.GenitalSemenAssimBadge = string.IsNullOrEmpty(s.GenitalSemenAssimBadge)
+                    ? semWarn
+                    : s.GenitalSemenAssimBadge + " · " + semWarn;
+            string vagWarn = s.GenitalVaginaCardWarn;
+            if (!vagWarn.NullOrEmpty())
+                s.GenitalVaginaAssimBadge = string.IsNullOrEmpty(s.GenitalVaginaAssimBadge)
+                    ? vagWarn
+                    : s.GenitalVaginaAssimBadge + " · " + vagWarn;
+        }
         return s;
     }
 
@@ -1351,10 +1372,19 @@ public sealed class FluidAccessSnapshot
                 ? "MilkCum.FluidAccessPumpOnModeShort".Translate(gPumpMode ?? "")
                 : "MilkCum.FluidAccessPumpOffShort".Translate();
             s.GenitalLockSub = nano != null ? $"{(gLocked ? lockedTxt : unlockedTxt)}·{(gOpen ? openOn : openOff)}" : (gLocked ? lockedTxt : unlockedTxt);
-            s.GenitalPill = nano != null
-                ? $"{(gLocked ? lockedTxt : unlockedTxt)} · {(gOpen ? openOn : openOff)} · {pShort}"
-                : $"{(gLocked ? lockedTxt : unlockedTxt)} · {pShort}";
+            string lockOpen = nano != null
+                ? $"{(gLocked ? lockedTxt : unlockedTxt)} · {(gOpen ? openOn : openOff)}"
+                : (gLocked ? lockedTxt : unlockedTxt);
+            s.GenitalPill = nano != null ? $"{lockOpen} · {pShort}" : $"{(gLocked ? lockedTxt : unlockedTxt)} · {pShort}";
             s.GenitalPillOk = !gLocked || gOpen;
+
+            string semStatus = BuildGenitalSemenStatus(pawn);
+            s.GenitalSemenPill = $"{lockOpen} · {pShort} · {semStatus}";
+            s.GenitalSemenPillOk = s.GenitalPillOk;
+
+            string vagStatus = BuildGenitalVaginaStatus(pawn);
+            s.GenitalVaginaPill = $"{lockOpen} · {vagStatus}";
+            s.GenitalVaginaPillOk = !gLocked || gOpen;
         }
 
         // Bladder
