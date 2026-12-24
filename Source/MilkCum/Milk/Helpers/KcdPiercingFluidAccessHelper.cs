@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MilkCum.ACI.Core.Utilities;
 using RimWorld;
 using Verse;
 
@@ -9,29 +10,35 @@ public static class KcdPiercingFluidAccessHelper
 {
     const float BotchedMastitisMtbMult = 0.88f;
 
+    static HediffDef Hediff(string name) => DefUtility.GetHediffDef(name);
+
+    static readonly HediffDef NippleBotched = Hediff("KCD_Piercing_Nipple_Botched");
+    static readonly HediffDef PaBotched = Hediff("KCD_Piercing_PA_Botched");
+    static readonly HediffDef ProstateBotched = Hediff("KCD_Piercing_Prostate_Botched");
+    static readonly HediffDef VchBotched = Hediff("KCD_Piercing_VCH_Botched");
+    static readonly HediffDef AlbertinaBotched = Hediff("KCD_Piercing_Albertina_Botched");
+    static readonly HediffDef ClitGlansBotched = Hediff("KCD_Piercing_ClitGlans_Botched");
+
     public static float GetBreastMastitisMtbMult(Pawn pawn)
-        => HasBotched(pawn, "KCD_Piercing_Nipple_Botched") ? BotchedMastitisMtbMult : 1f;
+        => HasHediff(pawn, NippleBotched) ? BotchedMastitisMtbMult : 1f;
 
     public static string BreastCardWarning(Pawn pawn)
     {
-        if (HasBotched(pawn, "KCD_Piercing_Nipple_Botched"))
+        if (HasHediff(pawn, NippleBotched))
             return "MilkCum.FluidAccessKcdBotchedWarn".Translate();
         return null;
     }
 
     public static string GenitalSemenCardWarning(Pawn pawn)
     {
-        if (HasAnyBotched(pawn, "KCD_Piercing_PA_Botched", "KCD_Piercing_Prostate_Botched"))
+        if (HasHediff(pawn, PaBotched) || HasHediff(pawn, ProstateBotched))
             return "MilkCum.FluidAccessKcdBotchedWarn".Translate();
         return null;
     }
 
     public static string GenitalVaginaCardWarning(Pawn pawn)
     {
-        if (HasAnyBotched(pawn,
-                "KCD_Piercing_VCH_Botched",
-                "KCD_Piercing_Albertina_Botched",
-                "KCD_Piercing_ClitGlans_Botched"))
+        if (HasHediff(pawn, VchBotched) || HasHediff(pawn, AlbertinaBotched) || HasHediff(pawn, ClitGlansBotched))
             return "MilkCum.FluidAccessKcdBotchedWarn".Translate();
         return null;
     }
@@ -39,52 +46,40 @@ public static class KcdPiercingFluidAccessHelper
     public static void AppendBreastDetailLines(Pawn pawn, List<string> lines)
     {
         if (pawn?.health?.hediffSet == null || lines == null) return;
-        AppendIfPresent(pawn, lines, "KCD_Piercing_Nipple");
-        AppendIfPresent(pawn, lines, "KCD_Piercing_Nipple_Botched");
+        AppendIfPresent(pawn, lines, Hediff("KCD_Piercing_Nipple"), botched: false);
+        AppendIfPresent(pawn, lines, NippleBotched, botched: true);
     }
 
     public static void AppendGenitalSemenDetailLines(Pawn pawn, List<string> lines)
     {
         if (pawn?.health?.hediffSet == null || lines == null) return;
-        AppendIfPresent(pawn, lines, "KCD_Piercing_PA");
-        AppendIfPresent(pawn, lines, "KCD_Piercing_PA_Botched");
-        AppendIfPresent(pawn, lines, "KCD_Piercing_Prostate");
-        AppendIfPresent(pawn, lines, "KCD_Piercing_Prostate_Botched");
+        AppendIfPresent(pawn, lines, Hediff("KCD_Piercing_PA"), botched: false);
+        AppendIfPresent(pawn, lines, PaBotched, botched: true);
+        AppendIfPresent(pawn, lines, Hediff("KCD_Piercing_Prostate"), botched: false);
+        AppendIfPresent(pawn, lines, ProstateBotched, botched: true);
     }
 
     public static void AppendGenitalVaginaDetailLines(Pawn pawn, List<string> lines)
     {
         if (pawn?.health?.hediffSet == null || lines == null) return;
-        AppendIfPresent(pawn, lines, "KCD_Piercing_VCH");
-        AppendIfPresent(pawn, lines, "KCD_Piercing_VCH_Botched");
-        AppendIfPresent(pawn, lines, "KCD_Piercing_Albertina");
-        AppendIfPresent(pawn, lines, "KCD_Piercing_Albertina_Botched");
-        AppendIfPresent(pawn, lines, "KCD_Piercing_ClitGlans");
-        AppendIfPresent(pawn, lines, "KCD_Piercing_ClitGlans_Botched");
+        AppendIfPresent(pawn, lines, Hediff("KCD_Piercing_VCH"), botched: false);
+        AppendIfPresent(pawn, lines, VchBotched, botched: true);
+        AppendIfPresent(pawn, lines, Hediff("KCD_Piercing_Albertina"), botched: false);
+        AppendIfPresent(pawn, lines, AlbertinaBotched, botched: true);
+        AppendIfPresent(pawn, lines, Hediff("KCD_Piercing_ClitGlans"), botched: false);
+        AppendIfPresent(pawn, lines, ClitGlansBotched, botched: true);
     }
 
-    static void AppendIfPresent(Pawn pawn, List<string> lines, string defName)
+    static void AppendIfPresent(Pawn pawn, List<string> lines, HediffDef def, bool botched)
     {
-        HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail(defName);
         if (def == null || !pawn.health.hediffSet.HasHediff(def)) return;
         Hediff h = pawn.health.hediffSet.GetFirstHediffOfDef(def);
         string lab = h?.LabelCap ?? def.LabelCap;
-        bool botched = defName.EndsWith("_Botched");
         lines.Add(botched
             ? "MilkCum.FluidAccessKcdPiercingBotchedDetail".Translate(lab)
             : "MilkCum.FluidAccessKcdPiercingDetail".Translate(lab));
     }
 
-    static bool HasBotched(Pawn pawn, string defName)
-    {
-        HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail(defName);
-        return def != null && pawn?.health?.hediffSet != null && pawn.health.hediffSet.HasHediff(def);
-    }
-
-    static bool HasAnyBotched(Pawn pawn, params string[] defNames)
-    {
-        for (int i = 0; i < defNames.Length; i++)
-            if (HasBotched(pawn, defNames[i])) return true;
-        return false;
-    }
+    static bool HasHediff(Pawn pawn, HediffDef def)
+        => def != null && pawn?.health?.hediffSet != null && pawn.health.hediffSet.HasHediff(def);
 }

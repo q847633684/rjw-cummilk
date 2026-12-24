@@ -80,46 +80,32 @@ public static class MeditationCalculator
         }
         if (BloodlineUtility.HasStrongBloodGene(pawn))
         {
+            GeneDef gen3 = DefUtility.GetGeneDef("ACI_Strong_Blood_Gen3");
+            GeneDef gen2 = DefUtility.GetGeneDef("ACI_Strong_Blood_Gen2");
             List<Gene> list = pawn.genes?.GenesListForReading;
             if (list != null)
             {
                 foreach (Gene item in list)
                 {
-                    if (item != null && item.def?.defName != null)
-                    {
-                        string defName = item.def.defName;
-                        if (defName == "ACI_Strong_Blood_Gen3")
-                        {
-                            return 1.5f;
-                        }
-                        if (defName == "ACI_Strong_Blood_Gen2")
-                        {
-                            return 1.35f;
-                        }
-                    }
+                    if (item?.def == null) continue;
+                    if (gen3 != null && item.def == gen3) return 1.5f;
+                    if (gen2 != null && item.def == gen2) return 1.35f;
                 }
             }
             return 1.2f;
         }
         if (BloodlineUtility.HasInbredGene(pawn))
         {
+            GeneDef inbredGen3 = DefUtility.GetGeneDef("ACI_Inbred_Gen3");
+            GeneDef inbredGen2 = DefUtility.GetGeneDef("ACI_Inbred_Gen2");
             List<Gene> list2 = pawn.genes?.GenesListForReading;
             if (list2 != null)
             {
                 foreach (Gene item2 in list2)
                 {
-                    if (item2 != null && item2.def?.defName != null)
-                    {
-                        string defName2 = item2.def.defName;
-                        if (defName2 == "ACI_Inbred_Gen3")
-                        {
-                            return 0.65f;
-                        }
-                        if (defName2 == "ACI_Inbred_Gen2")
-                        {
-                            return 0.75f;
-                        }
-                    }
+                    if (item2?.def == null) continue;
+                    if (inbredGen3 != null && item2.def == inbredGen3) return 0.65f;
+                    if (inbredGen2 != null && item2.def == inbredGen2) return 0.75f;
                 }
             }
             return 0.85f;
@@ -351,15 +337,23 @@ public static class MeditationCalculator
         {
             if (GetEffectiveDistanceToThing(pawn, building) <= 12f)
             {
-                BuildingProperties building2 = building.def.building;
-                if ((building2 == null || building2.isInert) && !building.def.defName.Contains("Console"))
-                {
-                    return building.def.defName.Contains("Computer");
-                }
+                if (!CountsAsMeditationTechBuilding(building))
+                    return false;
                 return true;
             }
             return false;
         });
+    }
+
+    static bool CountsAsMeditationTechBuilding(Building building)
+    {
+        if (building?.def == null) return false;
+        BuildingProperties props = building.def.building;
+        if (props != null && !props.isInert) return true;
+        string name = building.def.defName;
+        if (string.IsNullOrEmpty(name)) return false;
+        if (name.Contains("Console", StringComparison.Ordinal)) return true;
+        return name.Contains("Computer", StringComparison.Ordinal);
     }
 
     private static float GetEffectiveDistanceToThing(Pawn pawn, Thing thing)

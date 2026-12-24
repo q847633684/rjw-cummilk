@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using MilkCum.ACI.Core.Utilities;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
@@ -24,6 +25,15 @@ public enum FluidAccessPartFocus : byte
     Anus = 5,
     GenitalsSemen = 6,
     GenitalsVagina = 7,
+}
+
+/// <summary>活体衣锁/设备块部位键（避免魔法字符串）。</summary>
+enum FluidAccessNanoPartKind : byte
+{
+    Breasts,
+    Genitals,
+    Anus,
+    Bladder,
 }
 
 /// <summary>弹窗 30-Tick 快照：穿戴/同化与四部位展示文案。</summary>
@@ -427,8 +437,8 @@ public sealed class FluidAccessSnapshot
         else foot.Add(locked ? "🔒 " + "MilkCum.FluidAccessLockedShort".Translate() : "MilkCum.FluidAccessUnlockedShort".Translate());
         s.BreastFooter = string.Join(" · ", foot);
 
-        s.BreastLockBlock = BuildLockBlock(pawn, nano, "breasts");
-        s.BreastDeviceBlock = BuildDeviceBlock(pawn, nano, "breasts");
+        s.BreastLockBlock = BuildLockBlock(pawn, nano, FluidAccessNanoPartKind.Breasts);
+        s.BreastDeviceBlock = BuildDeviceBlock(pawn, nano, FluidAccessNanoPartKind.Breasts);
         string breastWarn = KcdPiercingFluidAccessHelper.BreastCardWarning(pawn);
         s.BreastCardWarn = breastWarn;
         if (!breastWarn.NullOrEmpty())
@@ -649,8 +659,8 @@ public sealed class FluidAccessSnapshot
         s.GenitalFooter = footStr;
         if (s.ShowGenitalsSemen) s.GenitalSemenFooter = footStr;
         if (s.ShowGenitalsVagina) s.GenitalVaginaFooter = footStr;
-        s.GenitalLockBlock = BuildLockBlock(pawn, nano, "genitals");
-        s.GenitalDeviceBlock = BuildDeviceBlock(pawn, nano, "genitals");
+        s.GenitalLockBlock = BuildLockBlock(pawn, nano, FluidAccessNanoPartKind.Genitals);
+        s.GenitalDeviceBlock = BuildDeviceBlock(pawn, nano, FluidAccessNanoPartKind.Genitals);
     }
 
     static void FillBladder(Pawn pawn, Comp_NanoBodysuit nano, FluidAccessSnapshot s)
@@ -678,7 +688,7 @@ public sealed class FluidAccessSnapshot
                 : "MilkCum.FluidAccessCapsuleIdle".Translate();
             s.BladderHealthPermanent = "MilkCum.FluidAccessBladderHealthDefault".Translate();
             s.BladderHealthTemp = null;
-            s.BladderLockBlock = BuildLockBlock(pawn, nano, "bladder");
+            s.BladderLockBlock = BuildLockBlock(pawn, nano, FluidAccessNanoPartKind.Bladder);
             s.BladderDeviceBlock = "MilkCum.FluidAccessBladderDeviceDefault".Translate() + BuildExternalRows(pawn);
             return;
         }
@@ -721,7 +731,7 @@ public sealed class FluidAccessSnapshot
         if (sev >= FluidInfusionUtility.ExtremeMin)
             temp = JoinTips(temp, "MilkCum.FluidAccessLeakWarn".Translate());
         s.BladderHealthTemp = temp;
-        s.BladderLockBlock = BuildLockBlock(pawn, nano, "bladder");
+        s.BladderLockBlock = BuildLockBlock(pawn, nano, FluidAccessNanoPartKind.Bladder);
 
         if (!hasCatheter)
             s.BladderDeviceBlock = "MilkCum.FluidAccessBladderDeviceDefault".Translate();
@@ -802,11 +812,11 @@ public sealed class FluidAccessSnapshot
             catch { }
         }
         s.AnusHealthTemp = aTemp.Count > 0 ? string.Join("\n", aTemp) : null;
-        s.AnusLockBlock = BuildLockBlock(pawn, nano, "anus");
-        s.AnusDeviceBlock = BuildDeviceBlock(pawn, nano, "anus");
+        s.AnusLockBlock = BuildLockBlock(pawn, nano, FluidAccessNanoPartKind.Anus);
+        s.AnusDeviceBlock = BuildDeviceBlock(pawn, nano, FluidAccessNanoPartKind.Anus);
     }
 
-    static string BuildLockBlock(Pawn pawn, Comp_NanoBodysuit nano, string part)
+    static string BuildLockBlock(Pawn pawn, Comp_NanoBodysuit nano, FluidAccessNanoPartKind part)
     {
         var sb = new StringBuilder();
         Pawn producer = null;
@@ -833,7 +843,7 @@ public sealed class FluidAccessSnapshot
         sb.AppendLine("MilkCum.FluidAccessLockCover".Translate(cover?.LabelCap ?? "-"));
 
         string func = "-", opening = "-", locked = "-";
-        if (part == "bladder")
+        if (part == FluidAccessNanoPartKind.Bladder)
         {
             // 与膀胱卡同一判断：尿道锁或导尿管锁
             bool hasCath = MilkCum.Milk.Fluids.CatheterUtility.TryGetActiveCatheter(pawn, out _, out bool cathLocked, out _, out _);
@@ -852,21 +862,21 @@ public sealed class FluidAccessSnapshot
         {
             switch (part)
             {
-                case "breasts":
+                case FluidAccessNanoPartKind.Breasts:
                     func = nano.BreastPumpMode != NanoPumpMode.Off
                         ? "MilkCum.FluidAccessBuiltinBreastPump".Translate()
                         : "MilkCum.FluidAccessFuncBreasts".Translate();
                     opening = nano.OpenBreasts ? "MilkCum.FluidAccessOpenYes".Translate() : "MilkCum.FluidAccessOpenNo".Translate();
                     locked = nano.BreastsLocked ? "MilkCum.FluidAccessLockYes".Translate() : "MilkCum.FluidAccessLockNo".Translate();
                     break;
-                case "genitals":
+                case FluidAccessNanoPartKind.Genitals:
                     func = nano.GenitalPumpMode != NanoPumpMode.Off
                         ? "MilkCum.FluidAccessBuiltinGenitalPump".Translate()
                         : "MilkCum.FluidAccessFuncGenitals".Translate();
                     opening = nano.OpenGenitals ? "MilkCum.FluidAccessOpenYes".Translate() : "MilkCum.FluidAccessOpenNo".Translate();
                     locked = nano.GenitalsLocked ? "MilkCum.FluidAccessLockYes".Translate() : "MilkCum.FluidAccessLockNo".Translate();
                     break;
-                case "anus":
+                case FluidAccessNanoPartKind.Anus:
                     func = nano.AddedPlug
                         ? "MilkCum.FluidAccessBuiltinAnalPlug".Translate()
                         : "MilkCum.FluidAccessFuncAnus".Translate();
@@ -881,9 +891,9 @@ public sealed class FluidAccessSnapshot
         // #23 优先显示该部位对应独立上锁装备的锁名，无独立装备时再回退到活体衣总锁名
         Apparel partGear = part switch
         {
-            "breasts" => Comp_PortableBreastPump.GetWornBreastPump(pawn),
-            "genitals" => StandaloneGenitalPumpOf(pawn),
-            "bladder" => CatheterUtility.GetWornCatheterComp(pawn)?.Apparel,
+            FluidAccessNanoPartKind.Breasts => Comp_PortableBreastPump.GetWornBreastPump(pawn),
+            FluidAccessNanoPartKind.Genitals => StandaloneGenitalPumpOf(pawn),
+            FluidAccessNanoPartKind.Bladder => CatheterUtility.GetWornCatheterComp(pawn)?.Apparel,
             _ => null,
         };
         Apparel lockNameSrc = (partGear != null && Comp_LockableApparel.IsLockedApparel(partGear))
@@ -933,7 +943,7 @@ public sealed class FluidAccessSnapshot
         return false;
     }
 
-    static string BuildDeviceBlock(Pawn pawn, Comp_NanoBodysuit nano, string part)
+    static string BuildDeviceBlock(Pawn pawn, Comp_NanoBodysuit nano, FluidAccessNanoPartKind part)
     {
         var sb = new StringBuilder();
         string coverLab = null;
@@ -958,7 +968,7 @@ public sealed class FluidAccessSnapshot
         string mode = null;
         bool contactBlocked = false;
 
-        if (part == "breasts")
+        if (part == FluidAccessNanoPartKind.Breasts)
         {
             bool nanoPumpOn = nano != null && nano.BreastPumpMode != NanoPumpMode.Off && !nano.OpenBreasts;
             Apparel portable = Comp_PortableBreastPump.GetWornBreastPump(pawn);
@@ -986,7 +996,7 @@ public sealed class FluidAccessSnapshot
             }
             contactBlocked = PartAccessUtility.Get(pawn, BodyAccessPart.Breasts).PhysicallyBlocked;
         }
-        else if (part == "genitals")
+        else if (part == FluidAccessNanoPartKind.Genitals)
         {
             bool pumpOn = nano != null && nano.GenitalPumpMode != NanoPumpMode.Off && !nano.OpenGenitals;
             Apparel standaloneGenital = nano != null && pumpOn ? null : StandaloneGenitalPumpOf(pawn);
@@ -1022,7 +1032,7 @@ public sealed class FluidAccessSnapshot
             }
             contactBlocked = PartAccessUtility.Get(pawn, BodyAccessPart.Genitals).PhysicallyBlocked;
         }
-        else if (part == "anus")
+        else if (part == FluidAccessNanoPartKind.Anus)
         {
             bool plugged = nano != null && nano.AddedPlug;
             bool blocked = false;
@@ -1048,9 +1058,9 @@ public sealed class FluidAccessSnapshot
         if (device.NullOrEmpty())
         {
             // 乳房/私处/肛门即使没有设备，也与膀胱对称显示只读外接行 (#6)
-            if (part == "breasts" || part == "genitals" || part == "anus")
+            if (part is FluidAccessNanoPartKind.Breasts or FluidAccessNanoPartKind.Genitals or FluidAccessNanoPartKind.Anus)
                 return "MilkCum.FluidAccessDeviceNone".Translate() + BuildExternalRows(pawn)
-                    + (part == "breasts" ? ElectricMilkingNote(pawn) : "");
+                    + (part == FluidAccessNanoPartKind.Breasts ? ElectricMilkingNote(pawn) : "");
             return "MilkCum.FluidAccessDeviceNone".Translate();
         }
 
@@ -1060,7 +1070,7 @@ public sealed class FluidAccessSnapshot
         if (!mode.NullOrEmpty())
             sb.AppendLine("MilkCum.FluidAccessDevMode".Translate(mode));
         // #32 显示泵的真实运行参数 + UI-INFO-7 暂停原因细分
-        if (part == "breasts")
+        if (part == FluidAccessNanoPartKind.Breasts)
         {
             Apparel bp = Comp_PortableBreastPump.GetWornBreastPump(pawn);
             var bpc = bp?.TryGetComp<Comp_PortableBreastPump>();
@@ -1074,7 +1084,7 @@ public sealed class FluidAccessSnapshot
                     sb.AppendLine("MilkCum.FluidAccessPumpWarnReason".Translate(warn));
             }
         }
-        else if (part == "genitals")
+        else if (part == FluidAccessNanoPartKind.Genitals)
         {
             Apparel gp = Comp_PortableGenitalPumpBase.GetWornGenitalPump(pawn, lockedOnly: false);
             var gpc = gp != null ? Comp_PortableGenitalPumpBase.GetCompOn(gp, pawn) : null;
@@ -1092,16 +1102,16 @@ public sealed class FluidAccessSnapshot
             contactBlocked
                 ? "MilkCum.FluidAccessContactBlocked".Translate()
                 : "MilkCum.FluidAccessContactOpen".Translate()));
-        if (part == "genitals" && contactBlocked)
+        if (part == FluidAccessNanoPartKind.Genitals && contactBlocked)
             sb.Append("\n").Append("MilkCum.FluidAccessImpactInfuse".Translate());
-        if (part == "anus" && contactBlocked)
+        if (part == FluidAccessNanoPartKind.Anus && contactBlocked)
         {
             sb.Append("\n").Append("MilkCum.FluidAccessImpactInfuse".Translate());
             sb.Append("\n").Append("MilkCum.FluidAccessImpactToilet".Translate());
         }
-        if (part == "breasts" || part == "genitals")
+        if (part is FluidAccessNanoPartKind.Breasts or FluidAccessNanoPartKind.Genitals)
             sb.Append(BuildExternalRows(pawn));
-        if (part == "breasts")
+        if (part == FluidAccessNanoPartKind.Breasts)
             sb.Append(ElectricMilkingNote(pawn));
         return sb.ToString();
     }
@@ -1133,26 +1143,25 @@ public sealed class FluidAccessSnapshot
     static Apparel FindWornAnalVibrator(Pawn pawn)
         => FindFirstWornByDefNames(pawn, S16AnalVibratorDefs);
 
-    static readonly string[] S16NippleVibratorDefs =
-        { "S16_WiredNippleVibrators" };
+    static readonly ThingDef[] S16NippleVibratorDefs =
+        DefUtility.GetThingDefs("S16_WiredNippleVibrators");
 
-    static readonly string[] S16GenitalVibratorDefs =
-        { "S16_Vibrator", "S16_WiredVibrator", "S16_VibratorDouble", "S16_DoubleWiredVibrator" };
+    static readonly ThingDef[] S16GenitalVibratorDefs =
+        DefUtility.GetThingDefs("S16_Vibrator", "S16_WiredVibrator", "S16_VibratorDouble", "S16_DoubleWiredVibrator");
 
-    static readonly string[] S16AnalVibratorDefs =
-        { "S16_WiredAnalVibrator", "S16_DoubleWiredVibrator" };
+    static readonly ThingDef[] S16AnalVibratorDefs =
+        DefUtility.GetThingDefs("S16_WiredAnalVibrator", "S16_DoubleWiredVibrator");
 
-    static Apparel FindFirstWornByDefNames(Pawn pawn, string[] defNames)
+    static Apparel FindFirstWornByDefNames(Pawn pawn, ThingDef[] defs)
     {
         var worn = pawn?.apparel?.WornApparel;
-        if (worn == null || defNames == null || defNames.Length == 0) return null;
+        if (worn == null || defs == null || defs.Length == 0) return null;
         for (int i = 0; i < worn.Count; i++)
         {
             Apparel a = worn[i];
             if (a?.def == null) continue;
-            string dn = a.def.defName;
-            for (int j = 0; j < defNames.Length; j++)
-                if (dn == defNames[j]) return a;
+            for (int j = 0; j < defs.Length; j++)
+                if (a.def == defs[j]) return a;
         }
         return null;
     }
@@ -1433,18 +1442,9 @@ public sealed class FluidAccessSnapshot
 
     public static string CurrentJobNote(Pawn pawn)
     {
-        if (pawn?.CurJob?.def == null) return null;
-        // 电动挤奶泵作业进行中
-        string defName = pawn.CurJob.def.defName ?? string.Empty;
-        if (defName.IndexOf("Milk", System.StringComparison.OrdinalIgnoreCase) >= 0
-            && (defName.IndexOf("Electric", System.StringComparison.OrdinalIgnoreCase) >= 0
-                || defName.IndexOf("Machine", System.StringComparison.OrdinalIgnoreCase) >= 0
-                || pawn.CurJob.targetA.Thing is Building))
-        {
-            var spot = pawn.CurJob.targetA.Thing;
-            if (spot != null && (spot.def?.defName?.Contains("Milking") == true || spot.TryGetComp<MilkCum.Milk.Comps.Comp_MilkingElectricVisual>() != null))
-                return "MilkCum.FluidAccessElectricMilkingJob".Translate();
-        }
+        if (pawn == null) return null;
+        if (IsElectricMilkingJobOn(pawn, pawn))
+            return "MilkCum.FluidAccessElectricMilkingJob".Translate();
         return null;
     }
 }

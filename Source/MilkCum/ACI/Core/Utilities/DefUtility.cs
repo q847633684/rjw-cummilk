@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
@@ -11,6 +12,10 @@ public static class DefUtility
     private static readonly Dictionary<string, ThoughtDef?> _thoughtDefCache = new Dictionary<string, ThoughtDef>();
 
     private static readonly Dictionary<string, PreceptDef?> _preceptDefCache = new Dictionary<string, PreceptDef>();
+
+    private static readonly Dictionary<string, HediffDef?> _hediffDefCache = new Dictionary<string, HediffDef>();
+
+    private static readonly Dictionary<string, ThingDef?> _thingDefCache = new Dictionary<string, ThingDef>();
 
     private static T? GetDef<T>(string defName, Dictionary<string, T?> cache) where T : Def
     {
@@ -40,6 +45,29 @@ public static class DefUtility
         return GetDef(defName, _preceptDefCache);
     }
 
+    public static HediffDef? GetHediffDef(string defName)
+    {
+        return GetDef(defName, _hediffDefCache);
+    }
+
+    public static ThingDef? GetThingDef(string defName)
+    {
+        return GetDef(defName, _thingDefCache);
+    }
+
+    public static ThingDef[] GetThingDefs(params string[] defNames)
+    {
+        if (defNames == null || defNames.Length == 0)
+            return Array.Empty<ThingDef>();
+        var list = new List<ThingDef>(defNames.Length);
+        for (int i = 0; i < defNames.Length; i++)
+        {
+            ThingDef def = GetThingDef(defNames[i]);
+            if (def != null) list.Add(def);
+        }
+        return list.ToArray();
+    }
+
     public static bool AreAllCoreDefsLoaded()
     {
         if (GetGeneDef("ACI_Inbred") != null && GetThoughtDef("ACI_Inbred_Child_Born") != null)
@@ -54,5 +82,7 @@ public static class DefUtility
         _geneDefCache.Clear();
         _thoughtDefCache.Clear();
         _preceptDefCache.Clear();
+        _hediffDefCache.Clear();
+        _thingDefCache.Clear();
     }
 }

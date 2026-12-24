@@ -96,29 +96,37 @@ public static class FamilyUtility
         float num = 1f;
         foreach (PawnRelationDef item in relations)
         {
-            string defName = item.defName;
-            float num2;
-            switch (defName)
-            {
-            case "Parent":
-            case "Child":
-            case "ParentBirth":
-                num2 = 1.5f;
-                break;
-            case "Sibling":
-                num2 = 1.3f;
-                break;
-            case "HalfSibling":
-                num2 = 1.1f;
-                break;
-            default:
-                num2 = ((!defName.Contains("Grand")) ? ((!defName.Contains("Uncle") && !defName.Contains("Aunt") && !defName.Contains("Nephew") && !defName.Contains("Niece")) ? ((!defName.Contains("Cousin")) ? 1f : 0.6f) : 0.8f) : 0.9f);
-                break;
-            }
-            float val = num2;
+            float val = ClosenessForRelation(item);
             num = Math.Max(num, val);
         }
         return num;
+    }
+
+    static float ClosenessForRelation(PawnRelationDef rel)
+    {
+        if (rel == null) return 1f;
+        if (rel == RelationshipDefOf.Parent || rel == RelationshipDefOf.Child || rel == RelationshipDefOf.ParentBirth)
+            return 1.5f;
+        if (rel == RelationshipDefOf.Sibling) return 1.3f;
+        if (rel == RelationshipDefOf.HalfSibling) return 1.1f;
+        if (rel == RelationshipDefOf.Grandparent || rel == RelationshipDefOf.Grandchild
+            || rel == RelationshipDefOf.GreatGrandparent || rel == RelationshipDefOf.GreatGrandchild
+            || rel == RelationshipDefOf.GranduncleOrGrandaunt || rel == RelationshipDefOf.GrandnephewOrGrandniece)
+            return 0.9f;
+        if (rel == RelationshipDefOf.UncleOrAunt || rel == RelationshipDefOf.NephewOrNiece)
+            return 0.8f;
+        if (rel == RelationshipDefOf.Cousin || rel == RelationshipDefOf.SecondCousin)
+            return 0.6f;
+        string defName = rel.defName;
+        if (string.IsNullOrEmpty(defName)) return 1f;
+        if (defName.Contains("Grand", StringComparison.Ordinal))
+            return 0.9f;
+        if (defName.Contains("Uncle", StringComparison.Ordinal) || defName.Contains("Aunt", StringComparison.Ordinal)
+            || defName.Contains("Nephew", StringComparison.Ordinal) || defName.Contains("Niece", StringComparison.Ordinal))
+            return 0.8f;
+        if (defName.Contains("Cousin", StringComparison.Ordinal))
+            return 0.6f;
+        return 1f;
     }
 
     public static bool AreSpousesOrLovers(Pawn pawn1, Pawn pawn2)
