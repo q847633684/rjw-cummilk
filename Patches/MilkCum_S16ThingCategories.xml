@@ -10,6 +10,6 @@
 	</Operation>
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="MilkCum_NippleVibrator"]/thingCategories</xpath>
-		<value><li>MilkCum_Vibrators</li></value>
+		<value><thingCategories><li>MilkCum_Vibrators</li></thingCategories></value>
 	</Operation>
 </Patch>
