@@ -14,6 +14,7 @@ public static class BreastSideSync
 {
     const float SeverityEps = 0.02f;
 
+    static readonly List<BreastPoolEntry> SyncPoolScratch = new(8);
     [System.ThreadStatic] static List<Hediff> scratchToRemove;
     [System.ThreadStatic] static HashSet<string> scratchWantKeys;
 
@@ -43,7 +44,11 @@ public static class BreastSideSync
             return;
         }
 
-        entries ??= pawn.GetBreastPoolEntries();
+        if (entries == null)
+        {
+            pawn.GetBreastPoolEntries(SyncPoolScratch);
+            entries = SyncPoolScratch;
+        }
         if (entries == null || entries.Count == 0)
         {
             ClearAll(pawn);

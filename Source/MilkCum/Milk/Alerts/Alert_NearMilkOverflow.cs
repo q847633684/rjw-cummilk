@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Text;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
 using RimWorld;
@@ -13,6 +14,7 @@ namespace MilkCum.Milk.Alerts;
 /// <summary>泌乳池接近撑大/胀满，或乳腺炎风险偏高时提示。</summary>
 public class Alert_NearMilkOverflow : Alert
 {
+    static readonly List<BreastPoolEntry> ConsiderPoolScratch = new(8);
     readonly List<Pawn> culprits = new();
     int cachedTick = -1;
     int cachedMapId = -1;
@@ -70,7 +72,8 @@ public class Alert_NearMilkOverflow : Alert
         if (comp == null) return;
         float maxF = Mathf.Max(0.01f, comp.maxFullness);
         float ratio = comp.Fullness / maxF;
-        var entries = p.GetBreastPoolEntries();
+        p.GetBreastPoolEntries(ConsiderPoolScratch);
+        var entries = ConsiderPoolScratch;
         bool anyOverflowSide = false;
         for (int i = 0; i < entries.Count; i++)
         {

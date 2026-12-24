@@ -35,7 +35,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     public void AddCapacityAdaptation(float amount)
     {
         if (amount <= 0f) return;
-        float baseMax = Mathf.Max(0.01f, Pawn != null ? SumEntryCapacity(Pawn.GetBreastPoolEntries(), 0f) : maxFullness);
+        float baseMax = Mathf.Max(0.01f, Pawn != null ? SumEntryCapacity(OpBreastPoolEntries(), 0f) : maxFullness);
         float capMax = GetAdaptationCapacityCap(baseMax);
         capacityAdaptation = Mathf.Clamp(capacityAdaptation + amount, 0f, capMax);
         maxFullness = baseMax + capacityAdaptation;
@@ -45,7 +45,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     /// <summary>组织适应后各侧容量乘数；条目 Capacity 为基因后基础，本乘数把适应摊进进水/撑大。</summary>
     public float GetAdaptationCapacityMultiplier()
     {
-        var entries = Pawn?.GetBreastPoolEntries();
+        var entries = OpBreastPoolEntries();
         float baseMax = SumEntryCapacity(entries, 0f);
         return GetAdaptationCapacityMultiplier(baseMax);
     }
@@ -61,7 +61,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     /// <summary>撑大硬顶总容量（含组织适应摊入后的各侧 × 该对 StretchCapFactor）。</summary>
     public float GetStretchTotalCapacity()
     {
-        var entries = Pawn?.GetBreastPoolEntries();
+        var entries = OpBreastPoolEntries();
         if (entries == null || entries.Count == 0)
             return Mathf.Max(0.01f, maxFullness * PoolModelConstants.StretchCapFactor);
         float baseMax = SumEntryCapacity(entries, 0f);
@@ -103,7 +103,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     bool AreAutoStopSidesAtHardCap()
     {
         if (Pawn == null) return false;
-        var entries = Pawn.GetBreastPoolEntries();
+        var entries = OpBreastPoolEntries();
         if (entries == null || entries.Count == 0) return false;
         float adapt = GetAdaptationCapacityMultiplier(SumEntryCapacity(entries, 0f));
         bool any = false;
@@ -162,7 +162,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     {
         if (GetChargeNutrition() > DualMilkStoreMath.Epsilon) return true;
         if (Pawn == null) return false;
-        var entries = Pawn.GetBreastPoolEntries();
+        var entries = OpBreastPoolEntries();
         float cap = 0f;
         for (int i = 0; i < entries.Count; i++)
             cap += Mathf.Max(0f, entries[i].Capacity);
@@ -317,7 +317,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (!MilkCumSettings.reabsorbNutritionEnabled || Pawn == null || breastFullness == null) return 0f;
         if (lastNutritionSettleTick >= 0)
             return lastReabsorbedNutritionPerDay;
-        var entries = Pawn.GetBreastPoolEntries();
+        var entries = OpBreastPoolEntries();
         if (entries.Count == 0) return 0f;
         float baseMax = SumEntryCapacity(entries, 0f);
         float adaptMult = GetAdaptationCapacityMultiplier(baseMax);
@@ -332,7 +332,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     /// <summary>回吸收效率：胸型聚合覆盖（如 Archotech 1.0）优先，否则读设置。</summary>
     public float GetEffectiveReabsorbEfficiency()
     {
-        var entries = Pawn?.GetBreastPoolEntries();
+        var entries = OpBreastPoolEntries();
         float setting = MilkCumSettings.reabsorbNutritionEfficiency;
         float ov = MilkCum.RJW.RJWBreastTypeProfile.AggregateReabsorbEfficiencyOverride(entries, setting);
         if (ov >= 0f) return Mathf.Clamp01(ov);
@@ -470,7 +470,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     private void SyncLeftRightFromBreastFullness(IReadOnlyList<BreastPoolEntry> entries)
     {
         if (Pawn == null || breastFullness == null) return;
-        entries ??= Pawn.GetBreastPoolEntries();
+        entries ??= OpBreastPoolEntries();
         // 读档早期 RJW 胸部部件可能尚未就绪：条目空但字典有水位时，勿把 left/right 清成 0
         if (entries == null || entries.Count == 0)
         {
@@ -564,7 +564,7 @@ public partial class CompMilkCumMilkable : CompMilkable
             * GonadzCompat.GetEstrogenFlowMultiplier(Pawn)
             * MilkCumSettings.defaultFlowMultiplierForHumanlike
             * LactationPhysiologyHelper.GetEffectiveEnvironmentFlowMultiplier(Pawn, this);
-        entries ??= Pawn.GetBreastPoolEntries();
+        entries ??= OpBreastPoolEntries();
         if (adaptMult < 0f)
         {
             float baseMax = SumEntryCapacity(entries, 0f);
@@ -810,7 +810,7 @@ public partial class CompMilkCumMilkable : CompMilkable
 
     bool HasMechBreastTrait()
     {
-        var entries = Pawn?.GetBreastPoolEntries();
+        var entries = OpBreastPoolEntries();
         if (entries == null || entries.Count == 0) return false;
         for (int i = 0; i < entries.Count; i++)
         {
@@ -1031,7 +1031,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     public void EnsureMaxFullnessFromEntries()
     {
         if (Pawn == null) return;
-        var entries = Pawn.GetBreastPoolEntries();
+        var entries = OpBreastPoolEntries();
         float baseMax = entries != null && entries.Count > 0
             ? Mathf.Max(0.01f, SumEntryCapacity(entries, 0f))
             : Mathf.Max(0.01f, Pawn.GetLeftBreastCapacityFactor() + Pawn.GetRightBreastCapacityFactor());
@@ -1077,7 +1077,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         }
         breastFullness ??= new Dictionary<string, float>();
         breastFullness.Clear();
-        var entries = Pawn?.GetBreastPoolEntries();
+        var entries = OpBreastPoolEntries();
         if (entries == null || entries.Count == 0)
         {
             leftFullness = target * 0.5f;

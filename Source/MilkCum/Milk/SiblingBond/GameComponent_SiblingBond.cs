@@ -23,6 +23,10 @@ public class GameComponent_SiblingBond : GameComponent
         public int lastTogetherRoomTick = -1;
         public int mergedRoutineCount;
         public int rescueCount;
+        public bool milestoneYearNotified;
+        public bool milestoneKeyNotified;
+        public int presenceLoDay = -1;
+        public int presenceHiDay = -1;
         public SiblingBondStatus pairStatus = SiblingBondStatus.Normal;
         public BondEmotionVector loToHi;
         public BondEmotionVector hiToLo;

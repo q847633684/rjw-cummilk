@@ -17,6 +17,8 @@ namespace MilkCum.Milk.Helpers;
 /// </summary>
 public static class LactationSocialHelper
 {
+    static readonly List<BreastPoolEntry> SocialPoolScratch = new(8);
+
     public enum RoomAmbience : byte { None = 0, Cozy = 1, Industrial = 2 }
 
     const int AmbienceCacheTicks = 120;
@@ -588,7 +590,8 @@ public static class LactationSocialHelper
             }
             return result;
         }
-        var entries = milkPawn.GetBreastPoolEntries();
+        milkPawn.GetBreastPoolEntries(SocialPoolScratch);
+        var entries = SocialPoolScratch;
         if (entries == null || entries.Count == 0) return result;
         string best = null;
         float bestF = -1f;
@@ -614,7 +617,12 @@ public static class LactationSocialHelper
             return true;
         if (mastitis?.Part == null) return true;
         Pawn milkPawn = milk.parent as Pawn;
-        var entries = milkPawn?.GetBreastPoolEntries();
+        List<BreastPoolEntry> entries = null;
+        if (milkPawn != null)
+        {
+            milkPawn.GetBreastPoolEntries(SocialPoolScratch);
+            entries = SocialPoolScratch;
+        }
         if (entries == null) return true;
         for (int i = 0; i < entries.Count; i++)
         {
@@ -887,7 +895,12 @@ public static class LactationSocialHelper
 
     static void ApplySoftLetdown(Pawn p, float mult)
     {
-        var entries = p?.GetBreastPoolEntries();
+        List<BreastPoolEntry> entries = null;
+        if (p != null)
+        {
+            p.GetBreastPoolEntries(SocialPoolScratch);
+            entries = SocialPoolScratch;
+        }
         if (entries == null || entries.Count == 0) return;
         var keys = new List<string>(entries.Count);
         for (int i = 0; i < entries.Count; i++)

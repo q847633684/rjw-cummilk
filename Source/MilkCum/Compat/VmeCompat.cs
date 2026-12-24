@@ -101,7 +101,7 @@ public static class VmeCompat
                 // 物化：VME 分配 UI 可能对同一序列多次 Any/Count/枚举，避免反复 GetBreastPoolEntries。
                 __result = ListerAsync.AllColonyPawns(parent.Map)
                     .Where(p => p != null && p.IsMilkable() && p.IsLactating()
-                        && p.GetBreastPoolEntries().Count > 0)
+                        && p.HasBreastPoolEntries())
                     .ToList();
                 return false;
             }

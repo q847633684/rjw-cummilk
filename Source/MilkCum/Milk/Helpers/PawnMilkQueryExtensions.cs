@@ -53,7 +53,7 @@ public static class PawnMilkQueryExtensions
     {
         if (producer == null) return false;
         if (producer.IsLactating()) return true;
-        if ((producer.GetBreastPoolEntries()?.Count ?? 0) > 0) return true;
+        if (producer.HasBreastPoolEntries()) return true;
         return producer.RaceProps?.Animal == true
             && producer.gender == Gender.Female
             && producer.IsMilkable();

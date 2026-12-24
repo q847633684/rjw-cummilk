@@ -18,6 +18,8 @@ namespace MilkCum.RJW;
 /// <summary>哺乳后性爱额外满足 Need_Sex；泌乳期怀孕概率乘数；性互动中泌乳状态（Thought）。P2a：按 sexType 分型。</summary>
 public static class RJWSexAndFertility
 {
+    static readonly List<BreastPoolEntry> SexFertilityPoolScratch = new(8);
+
     private const float SexSatisfactionBonusAfterNursing = 0.06f;
     private const float SexStretchReliefQuirkSexNeed = 0.05f;
     private const float SexStretchReliefQuirkBreastSexNeed = 0.08f;
@@ -41,7 +43,8 @@ public static class RJWSexAndFertility
             || !MilkCumSettings.enableLetdownReflex) return;
         var comp = pawn.LactatingHediffComp();
         if (comp == null) return;
-        var entries = pawn.GetBreastPoolEntries();
+        pawn.GetBreastPoolEntries(SexFertilityPoolScratch);
+        var entries = SexFertilityPoolScratch;
         if (entries == null || entries.Count == 0) return;
         float quirkBoost = breastContact && QuirksCompat.HasLactationQuirk(pawn)
             ? BreastContactQuirkLetdownMult
@@ -119,7 +122,8 @@ public static class RJWSexAndFertility
 
     static List<string> CollectBreastContactSideKeys(Pawn pawn, CompMilkCumMilkable milk)
     {
-        var entries = pawn.GetBreastPoolEntries();
+        pawn.GetBreastPoolEntries(SexFertilityPoolScratch);
+        var entries = SexFertilityPoolScratch;
         var keys = new List<string>(2);
         if (entries == null || entries.Count == 0) return keys;
         string best = null;
@@ -144,7 +148,12 @@ public static class RJWSexAndFertility
 
     static bool HasDemonBreasts(Pawn pawn)
     {
-        var entries = pawn?.GetBreastPoolEntries();
+        List<BreastPoolEntry> entries = null;
+        if (pawn != null)
+        {
+            pawn.GetBreastPoolEntries(SexFertilityPoolScratch);
+            entries = SexFertilityPoolScratch;
+        }
         if (entries == null) return false;
         for (int i = 0; i < entries.Count; i++)
         {

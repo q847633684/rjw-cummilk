@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Text;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -12,6 +13,8 @@ namespace MilkCum.Milk.Helpers;
 /// <summary>乳腺炎/满池风险可读摘要，供健康悬停与警报使用。</summary>
 public static class MilkRiskTipHelper
 {
+    static readonly List<BreastPoolEntry> RiskTipPoolScratch = new(8);
+
     public const int LongFullTicksThreshold = 60000;
 
     public static float GetLongFullProgress(CompMilkCumMilkable comp)
@@ -156,7 +159,12 @@ public static class MilkRiskTipHelper
             bool left = key.EndsWith("_L");
             int pairNum = 0;
             var pawn = comp.parent as Pawn;
-            var entries = pawn?.GetBreastPoolEntries();
+            List<BreastPoolEntry> entries = null;
+            if (pawn != null)
+            {
+                pawn.GetBreastPoolEntries(RiskTipPoolScratch);
+                entries = RiskTipPoolScratch;
+            }
             if (entries != null)
             {
                 for (int i = 0; i < entries.Count; i++)

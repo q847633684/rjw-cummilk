@@ -38,6 +38,7 @@ public class CompProperties_PortableBreastPump : CompProperties
 /// </summary>
 public class Comp_PortableBreastPump : ThingComp
 {
+    static readonly List<BreastPoolEntry> PortablePumpPoolScratch = new(8);
     /// <summary>空吸时相对基础流速的促泌倍率。</summary>
     public const float EmptySuckFlowMult = 1.25f;
 
@@ -344,7 +345,8 @@ public class Comp_PortableBreastPump : ThingComp
     {
         Pawn p = eq?.parent as Pawn;
         if (p == null) return 1f;
-        var entries = p.GetBreastPoolEntries();
+        p.GetBreastPoolEntries(PortablePumpPoolScratch);
+        var entries = PortablePumpPoolScratch;
         if (entries == null || entries.Count == 0) return 1f;
         float maxStretch = 1f;
         float baseCap = 0f;
@@ -390,7 +392,8 @@ public class Comp_PortableBreastPump : ThingComp
             return;
         }
 
-        var entries = wearer.GetBreastPoolEntries();
+        wearer.GetBreastPoolEntries(PortablePumpPoolScratch);
+        var entries = PortablePumpPoolScratch;
         if (entries == null || entries.Count == 0) return;
         var keys = new List<string>(entries.Count);
         for (int i = 0; i < entries.Count; i++)
@@ -402,7 +405,8 @@ public class Comp_PortableBreastPump : ThingComp
     public void IngestContainedHarnessMilk(Pawn wearer, float amount)
     {
         if (wearer == null || amount <= 1e-4f) return;
-        var entries = wearer.GetBreastPoolEntries();
+        wearer.GetBreastPoolEntries(PortablePumpPoolScratch);
+        var entries = PortablePumpPoolScratch;
         if (entries == null || entries.Count == 0)
             return;
         float per = amount / entries.Count;

@@ -16,6 +16,16 @@ namespace MilkCum.Milk.Helpers;
 /// </summary>
 public static class LactationPhysiologyHelper
 {
+    static readonly List<BreastPoolEntry> PhysiologyPoolScratch = new(8);
+
+    static IReadOnlyList<BreastPoolEntry> PoolEntriesFor(Pawn p, IReadOnlyList<BreastPoolEntry> entries)
+    {
+        if (entries != null) return entries;
+        if (p == null) return null;
+        p.GetBreastPoolEntries(PhysiologyPoolScratch);
+        return PhysiologyPoolScratch;
+    }
+
     public const int ColostrumDurationTicks = 3 * 60000;
     public const float ColostrumQualityFloor = 0.85f;
     public const int ColostrumImmunityDays = 3;
@@ -303,7 +313,7 @@ public static class LactationPhysiologyHelper
                 if (!gentle)
                     milk.SetSideWeaningFactor(kv.Key, LactationPhysiologyMath.WeaningFactorAfterRecovery(milk.GetSideWeaningFactor(kv.Key), gentle));
             }
-            milk.RefreshAverageWeaning(milk.parent is Pawn p ? p.GetBreastPoolEntries() : null);
+            milk.RefreshAverageWeaning(milk.parent is Pawn p ? PoolEntriesFor(p, null) : null);
             ClearSessionDrain(milk);
         }
         else if (LactationPhysiologyMath.SessionReachedEmptying(drainedRatio, withdrawal))
@@ -324,7 +334,7 @@ public static class LactationPhysiologyHelper
     {
         ClearSessionDrain(milk);
         if (milk?.parent is Pawn p)
-            milk.SnapshotForemilkHindmilkSession(p.GetBreastPoolEntries());
+            milk.SnapshotForemilkHindmilkSession(PoolEntriesFor(p, null));
     }
 
     /// <summary>结束一段排空。需要按侧结算时，先调用 NotifyGatherIntensity。</summary>
@@ -363,7 +373,7 @@ public static class LactationPhysiologyHelper
             if (MilkCumSettings.enableLetdownReflex)
             {
                 var lact = p.LactatingHediffComp();
-                var es = entries ?? p.GetBreastPoolEntries();
+                var es = PoolEntriesFor(p, entries);
                 if (lact != null && es != null && es.Count > 0)
                 {
                     float sumR = 0f;
@@ -379,7 +389,7 @@ public static class LactationPhysiologyHelper
 
     static void UpdateWeaningAndEngorge(CompMilkCumMilkable milk, Pawn p, float days, IReadOnlyList<BreastPoolEntry> entries)
     {
-        entries ??= p.GetBreastPoolEntries();
+        entries = PoolEntriesFor(p, entries);
         if (entries == null || entries.Count == 0) return;
         float adaptMult = milk.GetAdaptationCapacityMultiplier();
         bool binding = TissueAdaptationExternalMods.WearingBreastBinding(p);
@@ -447,7 +457,7 @@ public static class LactationPhysiologyHelper
         float pFill = milk.Fullness / stretch;
         float decayPerDay = LactationPhysiologyMath.HighPressureLustDecayPerDay(pFill);
         if (decayPerDay <= 0f) return;
-        float lustMult = MilkCum.RJW.RJWBreastTypeProfile.AggregateLustCatalystMult(entries ?? p.GetBreastPoolEntries());
+        float lustMult = MilkCum.RJW.RJWBreastTypeProfile.AggregateLustCatalystMult(PoolEntriesFor(p, entries));
         RJWLustIntegration.AddSexNeed(p, -decayPerDay * days * Mathf.Max(0f, lustMult));
     }
 

@@ -4,6 +4,7 @@ using System.Linq;
 using HarmonyLib;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
 using RimWorld;
 using rjw;
@@ -13,6 +14,7 @@ namespace Cumpilation.Oscillation;
 
 public static class Patch_OnOrgasm_SpawnHediffs_And_ChangeSeverityOfHediffs
 {
+    static readonly List<BreastPoolEntry> OrgasmPoolScratch = new(8);
     static List<HediffDef> _spawnOnOrgasmDefs;
 
     static List<HediffDef> SpawnOnOrgasmDefs
@@ -103,7 +105,8 @@ public static class Patch_OnOrgasm_SpawnHediffs_And_ChangeSeverityOfHediffs
         var lactating = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating) as HediffWithComps;
         var comp = lactating?.TryGetComp<HediffComp_MilkCumLactating>();
         if (comp == null) return;
-        var entries = pawn.GetBreastPoolEntries();
+        pawn.GetBreastPoolEntries(OrgasmPoolScratch);
+        var entries = OrgasmPoolScratch;
         if (entries == null) return;
         foreach (var e in entries)
             comp.AddLetdownReflexStimulus(e.Key);

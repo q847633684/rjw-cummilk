@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
 using RimWorld;
@@ -9,6 +10,8 @@ namespace MilkCum.Milk.Helpers;
 /// <summary>溢奶湿衣：按侧洇湿，排空/换垫后风干。</summary>
 public static class RealisticOverflowWetHelper
 {
+    static readonly List<BreastPoolEntry> OverflowWetPoolScratch = new(8);
+
     const float DryPerTick = 0.00035f;
     const float WetPerOverflow = 0.08f;
     const float LightSideFloor = 0.14f;
@@ -141,7 +144,8 @@ public static class RealisticOverflowWetHelper
     {
         leakLeft = 0f;
         leakRight = 0f;
-        var entries = pawn.GetBreastPoolEntries();
+        pawn.GetBreastPoolEntries(OverflowWetPoolScratch);
+        var entries = OverflowWetPoolScratch;
         if (entries == null || entries.Count == 0) return;
         float baseMax = 0f;
         for (int i = 0; i < entries.Count; i++)

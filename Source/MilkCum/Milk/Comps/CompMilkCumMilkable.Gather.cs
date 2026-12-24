@@ -15,6 +15,7 @@ namespace MilkCum.Milk.Comps;
 
 public partial class CompMilkCumMilkable : CompMilkable
 {
+    static readonly List<BreastPoolEntry> GatherYieldPoolScratch = new(8);
 
     /// <summary>合计池当量是否达到工单可挤阈值（与 <see cref="ActiveAndFull"/> 同口径）。</summary>
     public bool IsMilkReadyToGather()
@@ -77,7 +78,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         Dictionary<string, float> chargeSideWeightSnapshot = null;
         if (chargeTake > DualMilkStoreMath.Epsilon && poolTake > DualMilkStoreMath.Epsilon)
         {
-            var weightEntries = Pawn.GetBreastPoolEntries();
+            var weightEntries = OpBreastPoolEntries();
             if (weightEntries.Count > 0)
             {
                 chargeSideWeightSnapshot = new Dictionary<string, float>(weightEntries.Count);
@@ -134,7 +135,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         bool recordSession,
         Dictionary<string, float> fullnessWeightSnapshot = null)
     {
-        var entries = Pawn?.GetBreastPoolEntries();
+        var entries = OpBreastPoolEntries();
         if (entries == null || entries.Count == 0) return;
         float weightSum = 0f;
         for (int i = 0; i < entries.Count; i++)
@@ -205,7 +206,7 @@ public partial class CompMilkCumMilkable : CompMilkable
             return 0f;
         }
         breastFullness ??= new Dictionary<string, float>();
-        var entries = Pawn.GetBreastPoolEntries();
+        var entries = OpBreastPoolEntries();
         if (entries.Count == 0)
         {
             SyncLeftRightFromBreastFullness();
@@ -294,7 +295,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(Pawn)) return 0f;
         if (amountMult <= 0f) return 0f;
         breastFullness ??= new Dictionary<string, float>();
-        var entries = Pawn.GetBreastPoolEntries();
+        var entries = OpBreastPoolEntries();
         if (entries == null || entries.Count == 0) return 0f;
         float adaptMult = GetAdaptationCapacityMultiplier(SumEntryCapacity(entries, 0f));
         float drained = 0f;
@@ -439,7 +440,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         int preferPair = MilkSettings?.preferPairIndex ?? -1;
         if (preferPair >= 0)
         {
-            var entries = Pawn.GetBreastPoolEntries();
+            var entries = OpBreastPoolEntries();
             if (entries != null)
             {
                 var keys = new List<string>(2);
@@ -499,7 +500,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         sideKey = null;
         fullness = 0f;
         sideCapacity = 0f;
-        var entries = Pawn?.GetBreastPoolEntries();
+        var entries = OpBreastPoolEntries();
         if (entries == null || entries.Count == 0) return false;
         float baseMax = SumEntryCapacity(entries, 0f);
         float adaptMult = GetAdaptationCapacityMultiplier(baseMax);
@@ -701,7 +702,8 @@ public partial class CompMilkCumMilkable : CompMilkable
         yieldFactor *= LactationSocialHelper.GatherYieldAmbienceMult(pawn, milkingSpot);
         // AnimalGatherYield 仍封顶在扣掉的池量。胸型 GatherSpeedMult 在封顶之后乘，大于 1 的加成才能生效。
         float effectiveYield = Mathf.Min(drained, drained * Mathf.Max(0f, yieldFactor));
-        effectiveYield *= MilkCum.RJW.RJWBreastTypeProfile.AggregateGatherSpeedMult(pawn.GetBreastPoolEntries());
+        pawn.GetBreastPoolEntries(GatherYieldPoolScratch);
+        effectiveYield *= MilkCum.RJW.RJWBreastTypeProfile.AggregateGatherSpeedMult(GatherYieldPoolScratch);
         effectiveYield *= MilkCumSettings.GetLactatingStackYieldMultiplier(pawn);
         // 累计取整：小乳残量与 yieldFactor 折损小数一律进 carryover，永不 RoundRandom
         float total = effectiveYield + gatherCarryover;
@@ -784,7 +786,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (MilkCumDefOf.MilkCum_Mastitis == null || Pawn == null || !Pawn.IsLactating()) return;
         if (!MilkCumSettings.allowMastitis) return;
         if (!Pawn.RaceProps.Humanlike && !MilkCumSettings.allowAnimalMastitis) return;
-        var poolEntries = Pawn.GetBreastPoolEntries();
+        var poolEntries = OpBreastPoolEntries();
         if (!MilkCum.RJW.RJWBreastTypeProfile.AggregateAnyMastitisSusceptible(poolEntries)) return;
         bool longFull = ticksFullPool >= 60000;
         float hygieneRisk = DubsBadHygieneCompat.GetHygieneRiskFactorForMastitis(Pawn);
@@ -948,7 +950,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     {
         part = null;
         sideKey = null;
-        var entries = Pawn.GetBreastPoolEntries();
+        var entries = OpBreastPoolEntries();
         if (entries == null || entries.Count == 0)
         {
             part = Pawn.GetBreastOrChestPart();

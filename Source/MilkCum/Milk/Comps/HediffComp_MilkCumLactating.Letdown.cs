@@ -19,7 +19,7 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
     public float GetLetdownReflex()
     {
         if (!MilkCumSettings.enableLetdownReflex) return 1f;
-        var entries = Pawn?.GetBreastPoolEntries();
+        var entries = PoolEntriesFor(Pawn);
         if ((entries?.Count ?? 0) == 0) return Mathf.Clamp01(MilkCumSettings.letdownReflexMin);
         float sumR = 0f;
         int n = 0;
@@ -73,7 +73,7 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
     public float GetLetdownReflexFlowMultiplier()
     {
         if (!MilkCumSettings.enableLetdownReflex) return 1f;
-        var entries = Pawn?.GetBreastPoolEntries();
+        var entries = PoolEntriesFor(Pawn);
         if ((entries?.Count ?? 0) == 0) return 1f;
         float sum = 0f;
         foreach (var e in entries)
@@ -176,7 +176,7 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
     public void ApplyLetdownStimulusToAllSides(float scale = 1f)
     {
         if (!MilkCumSettings.enableLetdownReflex || scale <= 0f) return;
-        var entries = Pawn?.GetBreastPoolEntries();
+        var entries = PoolEntriesFor(Pawn);
         if (entries == null) return;
         letdownReflexByKey ??= new Dictionary<string, float>();
         float deltaR = Mathf.Clamp(MilkCumSettings.letdownReflexStimulusDeltaR * scale, 0f, 1f);

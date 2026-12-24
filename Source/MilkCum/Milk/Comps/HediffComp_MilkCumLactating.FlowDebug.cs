@@ -52,7 +52,7 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
         float flowRightMult = Pawn.GetMilkFlowMultiplierFromRJW_Right();
         r.RjwSum = flowLeftMult + flowRightMult;
         float flow = r.Drive * r.Hunger * r.Conditions * r.Genes * r.Setting * r.Menstruation * r.Gonadz * r.Environment * r.RjwSum;
-        var entries = Pawn.GetBreastPoolEntries();
+        var entries = PoolEntriesFor(Pawn);
         // 压力、喷乳反射、状态（如乳腺炎）均按「哪对乳房的哪一侧」分别计算
         if (entries.Count > 0 && milkComp != null)
         {

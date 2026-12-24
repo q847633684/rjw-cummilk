@@ -10,6 +10,8 @@ namespace MilkCum.Milk.Helpers;
 /// <summary>任一侧撑大满度达走路溢奶档时，加法移速惩罚；挤空或降到阈下即消失（StatPart 每帧重算）。</summary>
 public static class BreastFullWalkHelper
 {
+    static readonly List<BreastPoolEntry> WalkPoolScratch = new(8);
+
     public static float MoveSpeedOffset(Pawn pawn)
     {
         if (pawn == null || !pawn.IsAdult() || !pawn.RaceProps.Humanlike || !pawn.IsLactating()) return 0f;
@@ -23,7 +25,8 @@ public static class BreastFullWalkHelper
         peakStretchRatio = 0f;
         if (milk == null || pawn == null) return false;
 
-        List<BreastPoolEntry> entries = pawn.GetBreastPoolEntries();
+        pawn.GetBreastPoolEntries(WalkPoolScratch);
+        List<BreastPoolEntry> entries = WalkPoolScratch;
         if (entries == null || entries.Count == 0 || !RJWBreastTypeProfile.AggregateAllowEngorgedHediff(entries)) return false;
 
         float adapt = milk.GetAdaptationCapacityMultiplier();

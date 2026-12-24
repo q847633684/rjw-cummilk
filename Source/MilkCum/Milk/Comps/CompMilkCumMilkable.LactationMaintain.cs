@@ -80,10 +80,10 @@ public partial class CompMilkCumMilkable
     void NotifyDrugLactationWithdrawal()
     {
         if (Find.TickManager == null) return;
-        AddCapacityAdaptation(GetAdaptationCapacityCap(SumEntryCapacity(Pawn.GetBreastPoolEntries(), maxFullness)) * 0.35f);
+        var entries = OpBreastPoolEntries();
+        AddCapacityAdaptation(GetAdaptationCapacityCap(SumEntryCapacity(entries, maxFullness)) * 0.35f);
         postDrugWithdrawalUntilTick = Find.TickManager.TicksGame + 60000; // ~1 日
         Pawn.LactatingHediffComp()?.ScaleAllLetdownReflex(0.45f);
-        var entries = Pawn.GetBreastPoolEntries();
         if (entries != null)
         {
             for (int i = 0; i < entries.Count; i++)

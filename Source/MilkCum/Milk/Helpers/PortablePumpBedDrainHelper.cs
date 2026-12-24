@@ -4,6 +4,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
 using RimWorld;
 using Verse;
 using MilkCum.Milk.Fluids;
@@ -22,6 +23,7 @@ namespace MilkCum.Milk.Helpers;
 /// </summary>
 public static class PortablePumpBedDrainHelper
 {
+    static readonly List<BreastPoolEntry> BedDrainPoolScratch = new(8);
     public const string BedsideStationDefName = "MilkCum_BedsidePumpStation";
     public const float BedsideStationFlowMult = 1.2f;
     public const float UdderBedsideExtraMult = 1.25f; // Udder 在床边再乘（相对统一 1.2）
@@ -47,7 +49,8 @@ public static class PortablePumpBedDrainHelper
     {
         if (!HasActiveBedsideStation(wearer)) return 1f;
         float m = BedsideStationFlowMult;
-        var entries = wearer.GetBreastPoolEntries();
+        wearer.GetBreastPoolEntries(BedDrainPoolScratch);
+        var entries = BedDrainPoolScratch;
         if (entries != null && MilkCum.RJW.RJWBreastTypeProfile.AggregateGatherSpeedMult(entries) >= 1.15f)
             m *= UdderBedsideExtraMult;
         return m;

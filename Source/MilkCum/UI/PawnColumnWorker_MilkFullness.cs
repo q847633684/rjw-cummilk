@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using System.Text;
+using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
 using RimWorld;
 using UnityEngine;
@@ -8,6 +10,8 @@ namespace MilkCum.UI;
 
 public class PawnColumnWorker_MilkFullness : PawnColumnWorker_MilkTextCenter
 {
+    static readonly List<BreastPoolEntry> ColumnPoolScratch = new(8);
+
     const float ImbalanceEps = 0.05f;
     static readonly Color StretchTint = new(1f, 0.72f, 0.25f, 0.28f);
     static readonly Color InflamedTint = new(1f, 0.35f, 0.35f, 0.32f);
@@ -75,7 +79,8 @@ public class PawnColumnWorker_MilkFullness : PawnColumnWorker_MilkTextCenter
         if (pawn == null || !pawn.IsLactating()) return null;
         var comp = pawn.CompMilkCumMilkable();
         if (comp == null) return null;
-        var entries = pawn.GetBreastPoolEntries();
+        pawn.GetBreastPoolEntries(ColumnPoolScratch);
+        var entries = ColumnPoolScratch;
         if (entries == null || entries.Count == 0) return null;
 
         float leftFull = 0f, leftCap = 0f, rightFull = 0f, rightCap = 0f;

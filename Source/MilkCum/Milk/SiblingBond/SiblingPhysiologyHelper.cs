@@ -30,7 +30,7 @@ public static class SiblingPhysiologyHelper
     {
         if (!MilkCumSettings.siblingPartnerNaturalLactationEnabled) return;
         if (RjwBondageHelper.IsBreastChastityLocked(pawn)) return;
-        if (pawn.GetBreastPoolEntries() is not { Count: > 0 }) return;
+        if (!pawn.HasBreastPoolEntries()) return;
         if (!Rand.Chance(MilkCumSettings.siblingPartnerNaturalLactationChance)) return;
         var lact = pawn.LactatingHediffComp();
         if (lact != null)

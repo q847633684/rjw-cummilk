@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
 using RimWorld;
@@ -13,6 +14,8 @@ using MilkCum.Compat;
 namespace MilkCum.Milk.Jobs;
 public class JobDriver_MilkCumMilk : JobDriver_Milk
 {
+    static readonly List<BreastPoolEntry> WorkTotalPoolScratch = new(8);
+
     private float gatherProgress;
     // OPT-05：AnimalGatherSpeed 每 120 tick 刷新一次，避免 tickAction 每 tick 查属性链。
     private float gatherSpeedCache;
@@ -45,8 +48,9 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
         float capMult = Mathf.Clamp(1f + MilkCumSettings.milkingCapacityFactor * (milkAmt - 1f), 0.5f, 2.5f);
         float fullMult = 0.5f + 0.5f * Mathf.Clamp01(comp.GetMilkingWorkSideFullnessRatio());
         // Udder 等 GatherSpeedMult：缩短工时（牧场机挤手感）
+        Target.GetBreastPoolEntries(WorkTotalPoolScratch);
         float speed = Mathf.Clamp(
-            MilkCum.RJW.RJWBreastTypeProfile.AggregateGatherSpeedMult(Target.GetBreastPoolEntries()),
+            MilkCum.RJW.RJWBreastTypeProfile.AggregateGatherSpeedMult(WorkTotalPoolScratch),
             0.5f, 2.5f);
         return MilkCumSettings.milkingWorkTotalBase * capMult * fullMult / speed;
     }

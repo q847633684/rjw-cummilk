@@ -165,11 +165,11 @@ public static class BreastPoolExtensions
         if (pawn == null) return;
         try
         {
-            var entries = pawn.GetBreastPoolEntries();
-            if (entries == null || entries.Count == 0) return;
-            for (int i = 0; i < entries.Count; i++)
+            GetBreastPoolEntries(pawn, CapacityFactorScratch);
+            if (CapacityFactorScratch.Count == 0) return;
+            for (int i = 0; i < CapacityFactorScratch.Count; i++)
             {
-                var e = entries[i];
+                var e = CapacityFactorScratch[i];
                 if (e.IsLeft) leftFactor += e.Capacity;
                 else rightFactor += e.Capacity;
             }
@@ -178,6 +178,21 @@ public static class BreastPoolExtensions
         {
             Log.WarningOnce($"[MilkCum] GetBreastCapacityFactors failed: {e.Message}", 0x4D434602);
         }
+    }
+
+    static readonly List<BreastPoolEntry> ExistenceQueryScratch = new(4);
+    static readonly List<BreastPoolEntry> CapacityFactorScratch = new(8);
+    static readonly List<BreastPoolEntry> FlowMultScratch = new(8);
+    static readonly List<BreastPoolEntry> PressureSideScratch = new(8);
+    static readonly List<BreastPoolEntry> AggregatePoolScratch = new(12);
+    static readonly List<BreastPoolEntry> PartPoolScratch = new(12);
+
+    /// <summary>是否存在可泌乳乳池条目（不分配新 List）。</summary>
+    public static bool HasBreastPoolEntries(this Pawn pawn)
+    {
+        if (pawn == null) return false;
+        GetBreastPoolEntries(pawn, ExistenceQueryScratch);
+        return ExistenceQueryScratch.Count > 0;
     }
 
     /// <summary>按单乳枚举池条目（虚拟左右池，不修改 Hediff）。设计前提：泌乳逻辑仅在「胸部部位有乳房」时进行；无乳房则空列表。关 RJW 尺寸时每对固定容量 0.5、流体倍率 1。见 记忆库/要点.md、记忆库/逻辑.md。</summary>
@@ -439,9 +454,11 @@ public static class BreastPoolExtensions
         if (pawn == null) return;
         try
         {
+            GetBreastPoolEntries(pawn, FlowMultScratch);
             float sumL = 0f, sumR = 0f;
-            foreach (var e in pawn.GetBreastPoolEntries())
+            for (int i = 0; i < FlowMultScratch.Count; i++)
             {
+                var e = FlowMultScratch[i];
                 if (e.IsLeft) sumL += e.FlowMultiplier;
                 else sumR += e.FlowMultiplier;
             }
@@ -513,9 +530,9 @@ public static class BreastPoolExtensions
     {
         var milkComp = pawn?.CompMilkCumMilkable();
         if (milkComp == null || string.IsNullOrEmpty(sideKey)) return 1f;
-        var entries = pawn.GetBreastPoolEntries();
-        if (entries.Count == 0) return 1f;
-        var e = entries.FirstOrDefault(x => x.Key == sideKey);
+        GetBreastPoolEntries(pawn, PressureSideScratch);
+        if (PressureSideScratch.Count == 0) return 1f;
+        var e = PressureSideScratch.FirstOrDefault(x => x.Key == sideKey);
         if (string.IsNullOrEmpty(e.Key)) return 1f;
         float stretch = e.Capacity * milkComp.GetAdaptationCapacityMultiplier() * e.StretchCapFactor;
         float fullE = milkComp.GetFullnessForKey(sideKey);
@@ -556,11 +573,11 @@ public static class BreastPoolExtensions
             if (!string.IsNullOrEmpty(poolKey)) poolKeys.Add(poolKey);
         }
         if (poolKeys.Count == 0) return new List<(string key, float fullness, float capacity, bool isLeft)>();
-        var entries = pawn.GetBreastPoolEntries();
+        GetBreastPoolEntries(pawn, PartPoolScratch);
         int pair = int.MaxValue;
-        for (int i = 0; i < entries.Count; i++)
+        for (int i = 0; i < PartPoolScratch.Count; i++)
         {
-            var e = entries[i];
+            var e = PartPoolScratch[i];
             if (e.Key == null || !poolKeys.Contains(GetPoolKeyFromSideKey(e.Key))) continue;
             if (e.PairIndex < pair) pair = e.PairIndex;
         }
@@ -576,15 +593,15 @@ public static class BreastPoolExtensions
         var list = new List<(string key, float fullness, float capacity, bool isLeft)>();
         var comp = pawn?.CompMilkCumMilkable();
         if (comp == null || match == null) return list;
-        var entries = pawn.GetBreastPoolEntries();
-        if (entries.Count == 0) return list;
+        GetBreastPoolEntries(pawn, AggregatePoolScratch);
+        if (AggregatePoolScratch.Count == 0) return list;
         float baseMax = 0f;
-        for (int i = 0; i < entries.Count; i++)
-            baseMax += entries[i].Capacity;
+        for (int i = 0; i < AggregatePoolScratch.Count; i++)
+            baseMax += AggregatePoolScratch[i].Capacity;
         float adaptMult = comp.GetAdaptationCapacityMultiplier(baseMax);
-        for (int i = 0; i < entries.Count; i++)
+        for (int i = 0; i < AggregatePoolScratch.Count; i++)
         {
-            var e = entries[i];
+            var e = AggregatePoolScratch[i];
             if (!match(e)) continue;
             list.Add((e.Key, comp.GetFullnessForKey(e.Key), e.Capacity * adaptMult, e.IsLeft));
         }

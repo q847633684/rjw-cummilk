@@ -1,5 +1,7 @@
+using System.Collections.Generic;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
 using RimWorld;
 using UnityEngine;
 using rjw;
@@ -11,6 +13,8 @@ namespace MilkCum.Milk.Helpers;
 /// <summary>S16 / 乳头震动器开启时：保守维持增产 hediff 或轻量喷乳刺激（不含纯肛震动）。</summary>
 public static class VibratorPhysiologyMaintainHelper
 {
+    static readonly List<BreastPoolEntry> NipplePoolScratch = new(8);
+
     const float MammariesFloor = 0.35f;
     const float CowpersFloor = 0.38f;
     const float LubricatedFloor = 0.22f;
@@ -56,7 +60,8 @@ public static class VibratorPhysiologyMaintainHelper
             lact.NotifySuckStimulus(NippleSuckPerRare);
             if (MilkCumSettings.enableLetdownReflex)
             {
-                var entries = pawn.GetBreastPoolEntries();
+                pawn.GetBreastPoolEntries(NipplePoolScratch);
+                var entries = NipplePoolScratch;
                 if (entries != null)
                 {
                     for (int i = 0; i < entries.Count; i++)

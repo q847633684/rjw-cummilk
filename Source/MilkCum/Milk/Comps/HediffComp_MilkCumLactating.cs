@@ -15,6 +15,14 @@ using rjw;
 
 public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
 {
+    static readonly List<BreastPoolEntry> LactatingPoolScratch = new(8);
+
+    static IReadOnlyList<BreastPoolEntry> PoolEntriesFor(Pawn pawn)
+    {
+        if (pawn == null) return null;
+        pawn.GetBreastPoolEntries(LactatingPoolScratch);
+        return LactatingPoolScratch;
+    }
 
     /// <summary>四层模型：喷乳反射 R∈[0,1]，按「哪对乳房的哪一侧」分别存储（key 与 breastFullness 一致，如 HumanBreast_L）。挤奶/吸奶某侧仅提升该侧 R。</summary>
     private Dictionary<string, float> letdownReflexByKey;
@@ -155,7 +163,7 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
         float rho = Mathf.Max(0.001f, MilkCumSettings.inflammationRho);
         float injury = CompMilkCumMilkable != null && CompMilkCumMilkable.HasTorsoOrBreastInjury(Pawn) ? 1f : 0f;
         float badHygiene = Pawn != null ? DubsBadHygieneCompat.GetHygieneRiskFactorForMastitis(Pawn) : 0f;
-        var poolEntries = Pawn?.GetBreastPoolEntries();
+        var poolEntries = PoolEntriesFor(Pawn);
         bool mastitisOk = MilkCum.RJW.RJWBreastTypeProfile.AggregateAnyMastitisSusceptible(poolEntries);
         // 满池压力：池满一段时间未挤才开闸；全免疫乳腺炎则跳过；堵塞按侧满度与该侧倍率计入（ImmuneToClog→0）
         float pressureTerm = 0f;
@@ -189,7 +197,7 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
     {
         if (!MilkCumSettings.enableInflammationModel || !MilkCumSettings.allowMastitis) return;
         if (MilkCumDefOf.MilkCum_Mastitis == null || Pawn == null || !Pawn.RaceProps.Humanlike || !Pawn.IsLactating()) return;
-        if (!MilkCum.RJW.RJWBreastTypeProfile.AggregateAnyMastitisSusceptible(Pawn.GetBreastPoolEntries())) return;
+        if (!MilkCum.RJW.RJWBreastTypeProfile.AggregateAnyMastitisSusceptible(PoolEntriesFor(Pawn))) return;
         float crit = GetEffectiveInflammationCrit();
         if (currentInflammation < crit) return;
         var milk = Pawn.CompMilkCumMilkable();
@@ -216,7 +224,7 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
             && !MilkQualityHelper.IsPoor(q))
             q = Mathf.Max(q, LactationPhysiologyHelper.ColostrumQualityFloor);
         q = Mathf.Clamp01(q);
-        var entries = Pawn.GetBreastPoolEntries();
+        var entries = PoolEntriesFor(Pawn);
         float floor = MilkCum.RJW.RJWBreastTypeProfile.AggregateMinQualityFloor(entries);
         float cap = MilkCum.RJW.RJWBreastTypeProfile.AggregateMaxQualityCap(entries);
         if (cap < floor) cap = floor;

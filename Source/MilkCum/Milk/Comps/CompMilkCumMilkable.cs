@@ -116,6 +116,20 @@ public partial class CompMilkCumMilkable : CompMilkable
     List<BreastPoolEntry> auxPoolScratch;
     /// <summary>Active 判定单独复用，避免和正在遍历的池缓冲互相覆盖。</summary>
     List<BreastPoolEntry> activePoolScratch;
+    /// <summary>挤奶/扣池/同步等操作内复用，勿把返回值长期存到字段。</summary>
+    List<BreastPoolEntry> opBreastPoolScratch;
+
+    internal List<BreastPoolEntry> OpBreastPoolEntries()
+    {
+        opBreastPoolScratch ??= new List<BreastPoolEntry>(8);
+        if (Pawn != null)
+            Pawn.GetBreastPoolEntries(opBreastPoolScratch);
+        else
+            opBreastPoolScratch.Clear();
+        return opBreastPoolScratch;
+    }
+
+    static readonly List<BreastPoolEntry> OverflowWalkPoolScratch = new(8);
     /// <summary>满池溢出累计量（仅 Debug 显示用）。</summary>
     internal float OverflowAccumulator => overflowAccumulator;
     /// <summary>连续满池 tick，供风险提示（≥60000 参与乳腺炎）。</summary>
@@ -436,7 +450,8 @@ public partial class CompMilkCumMilkable : CompMilkable
         }
         else
         {
-            List<BreastPoolEntry> entries = pawn.GetBreastPoolEntries();
+            pawn.GetBreastPoolEntries(OverflowWalkPoolScratch);
+            List<BreastPoolEntry> entries = OverflowWalkPoolScratch;
             if (entries == null || entries.Count == 0) return;
             float adapt = GetAdaptationCapacityMultiplier();
             float peakRatio = 0f;
@@ -528,7 +543,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     /// <summary>玩家指定侧温和断奶：走 Gentle 路径并开闸 undrained，炎侧恢复用。</summary>
     public bool BeginGentleSideWean(bool left)
     {
-        var entries = Pawn?.GetBreastPoolEntries();
+        var entries = OpBreastPoolEntries();
         if (entries == null || entries.Count == 0) return false;
         int hit = 0;
         for (int i = 0; i < entries.Count; i++)
@@ -550,7 +565,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     /// <summary>取消该侧温和断奶：流速系数回满，清淤积计时。</summary>
     public bool CancelGentleSideWean(bool left)
     {
-        var entries = Pawn?.GetBreastPoolEntries();
+        var entries = OpBreastPoolEntries();
         if (entries == null || entries.Count == 0) return false;
         int hit = 0;
         for (int i = 0; i < entries.Count; i++)
@@ -572,7 +587,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     /// <summary>该侧平均 weaningFactor（1=正常产奶）。</summary>
     public float GetAverageSideWeaningFactor(bool left)
     {
-        var entries = Pawn?.GetBreastPoolEntries();
+        var entries = OpBreastPoolEntries();
         if (entries == null || entries.Count == 0) return 1f;
         float sum = 0f;
         int n = 0;
@@ -650,7 +665,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         foremilkSessionEmitOrdinal ??= new Dictionary<string, int>();
         foremilkSessionStartFullness.Clear();
         foremilkSessionEmitOrdinal.Clear();
-        entries ??= Pawn?.GetBreastPoolEntries();
+        entries ??= OpBreastPoolEntries();
         if (entries == null) return;
         for (int i = 0; i < entries.Count; i++)
         {

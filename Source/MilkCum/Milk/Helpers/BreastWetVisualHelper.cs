@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -8,6 +10,8 @@ namespace MilkCum.Milk.Helpers;
 /// <summary>胸前洇湿/填充分侧叠层（不改 ShirtWet 存量）。</summary>
 public static class BreastWetVisualHelper
 {
+    static readonly List<BreastPoolEntry> WetVisualPoolScratch = new(8);
+
     const float PairZStep = 0.065f;
     const float BaseChestZ = 0.12f;
 
@@ -36,7 +40,8 @@ public static class BreastWetVisualHelper
 
     static void DrawLowerPairStains(Pawn pawn, CompMilkCumMilkable milk, float altitude)
     {
-        var entries = pawn.GetBreastPoolEntries();
+        pawn.GetBreastPoolEntries(WetVisualPoolScratch);
+        var entries = WetVisualPoolScratch;
         if (entries == null || entries.Count < 3) return;
         float adapt = milk.GetAdaptationCapacityMultiplier();
         int maxPair = 0;
@@ -68,7 +73,8 @@ public static class BreastWetVisualHelper
 
     static void DrawFillAsymmetryBulge(Pawn pawn, CompMilkCumMilkable milk, float altitude)
     {
-        var entries = pawn.GetBreastPoolEntries();
+        pawn.GetBreastPoolEntries(WetVisualPoolScratch);
+        var entries = WetVisualPoolScratch;
         if (entries == null || entries.Count < 2) return;
         float adapt = milk.GetAdaptationCapacityMultiplier();
         int pair = -1;

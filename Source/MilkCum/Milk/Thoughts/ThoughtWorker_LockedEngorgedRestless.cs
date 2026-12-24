@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
 using RimWorld;
@@ -10,6 +12,8 @@ namespace MilkCum.Milk.Thoughts;
 /// <summary>胸部锁具高压或贞操带高胀腹时轻度焦躁。</summary>
 public class ThoughtWorker_LockedEngorgedRestless : ThoughtWorker
 {
+    static readonly List<BreastPoolEntry> RestlessPoolScratch = new(8);
+
     protected override ThoughtState CurrentStateInternal(Pawn p)
     {
         if (p?.RaceProps?.Humanlike != true) return false;
@@ -17,7 +21,8 @@ public class ThoughtWorker_LockedEngorgedRestless : ThoughtWorker
         if (RjwBondageHelper.IsBreastChastityLocked(p))
         {
             var milk = p.CompMilkCumMilkable();
-            var entries = p.GetBreastPoolEntries();
+            p.GetBreastPoolEntries(RestlessPoolScratch);
+            var entries = RestlessPoolScratch;
             if (milk != null && milk.Fullness >= milk.maxFullness * 0.85f
                 && entries.Count > 0 && RJWBreastTypeProfile.AggregateAllowEngorgedHediff(entries))
                 return ThoughtState.ActiveAtStage(0);
