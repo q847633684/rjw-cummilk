@@ -80,9 +80,8 @@
    - 底层 `GenitalsLocked` / `OpenGenitals` 共用可以保留，但建议将两张卡各自的状态/异常文案区分开，避免双性角色两张卡出现一模一样的提示。
 
 
-4. **【P2 · 体验已拍板（HTML 预览确认）】`Dialog_GeneConfig.cs:17` 加宽与 `Window_Search.cs` 小修**：
-   - `Dialog_GeneConfig.cs`：从 `280×450` 扩至约 `400×460`；为复杂度 / 代谢效率 / 超凡原质补齐完整名称、数值范围提示与 Tooltip；产奶量与泌乳效率各自成组，滑块旁常显当前值，底部补一行实时等效倍率预览（保留 RimWorld 原版样式）。
-   - `Window_Search.cs`：补充搜索结果计数、无匹配时的空状态提示及长名称 Tooltip。
+4. **【P2 · 体验已拍板（HTML 预览确认）】`Dialog_GeneConfig.cs:17` 加宽与预览**：
+   - 从 `280×450` 扩至约 `400×460`；为复杂度 / 代谢效率 / 超凡原质补齐完整名称、数值范围提示与 Tooltip；产奶量与泌乳效率各自成组，滑块旁常显当前值，底部补一行实时等效倍率预览（保留 RimWorld 原版样式；`Window_Search.cs` 维持现状，不做增强）。
 
 ## 0.7. [P1/P2 · AI 自主行为深扫] 4 处 `JobGiver` 缺陷
 1. **【P1 · 严重】`JobGiver_SemiAssimResupply.cs:31-38` 走过去什么都不干**：
@@ -118,7 +117,7 @@
 7. **`LactationSocialHelper.cs:786` 未授权成人吸吮给陌生人也发亲属越界心情（P3）**：
    - 两个无血缘关系的陌生人也会拿到 `MilkCum_KinshipFluidAwkwardStrong`（简中描述写的是“与亲属或姻亲……”）；建议区分文案或独立非亲属尴尬心情。
 
-## 0.9. [P1/P2 · 存档、队列与异常隔离实锤] 4 处稳定性隐患（未发布，无需旧档迁移）
+## 0.9. [P1/P2 · 存档、队列、异常隔离与双池分摊实锤] 5 处隐患（未发布，无需旧档迁移）
 1. **【P1 · 严重】`Source/MilkCum/ACI/Systems/Reproduction/BirthProcessorComponent.cs:52-53, 74, 79-89`**：
    - `ProcessSingleBirth` 在 `birthManager == null || settings == null`（`:74`）提前 `return`，但外层 `:53` **无条件将 `babyId` 写入 `_processedBabies`**，导致该婴儿被永久跳过。
    - `ScheduleBabyProcessing`（`:79-89`）缺队列去重（仅查 `_processedBabies`），重复调用会重复入队。
@@ -133,6 +132,10 @@
 4. **【P2 · 中】`Source/MilkCum/Cumpilation/Common/Patch_TransferFluids_Unified.cs:24-35`**：
    - 5 个处理器（`Bukkake`、`GangbangBukkake`、`Cumflation`、`Stuffing`、`UpdateRecordAndGiveThoughts`）顺序执行且无异常隔离，任一环节抛异常会阻断后续全部步骤。
    - **修复**：保留确定性执行顺序，给每个独立步骤包一层 `try/catch` 并记录模块名与异常（涉及同一状态修改的需保持边界清晰）。
+
+5. **【P2 · 中】`Source/MilkCum/Milk/Comps/CompMilkCumMilkable.Gather.cs:79-99, 114-126`**：
+   - `DrainDualStore` 在 `:80` 先执行 `DrainForConsume(...)` 扣除乳池，到 `:98` 才调用 `AttributeChargeDrainToSides(...)`；后者（`:120, 125`）读取扣除后的实时 `GetFullnessForKey(...)` 当权重。若乳池刚被排空，各侧均退化为 `0.01f`，导致 `Charge` 扣量被均分到原本没奶的一侧（影响按侧分瓶与前/后奶统计）。
+   - **修复**：在 `:79` 执行 `DrainForConsume` 前记录一份扣除前各侧水位快照，`AttributeChargeDrainToSides` 按快照算权重。（备注：双池 `Pool.cs:632-635` 已调用带 `out leakL, out leakR` 的重载并传给 `:881` `AbsorbMilkOverflow`，无需再改。）
 
 ## 16. [P3 · 第 4–5 轮收尾] 软引用保护 + 残留翻译键 + `妹汁` 剩余 5 处精确行号
 - **软引用保护（全仓扫出 17 处 `GetNamed`，优先修无 `false` 的硬查）**：
