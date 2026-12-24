@@ -62,7 +62,7 @@
    - （备注：若后续做成年同胞伴侣 `#50` 排他，需同时拦截 `RJW_Genes.JobGiver_LifeForce_RandomRape`。）
 
 
-## 0.6. [P1/P2 · 第 3 轮排查实锤] UI 卡面显隐与进度条数据源 3 处问题
+## 0.6. [P1/P2 · 第 3 轮排查实锤] UI 卡面显隐、进度条数据源与弹窗小修 4 处
 1. **【P1 · 规则已定】5 张部位卡改为严格按真实器官显隐（`FluidAccessSnapshot.cs:139-164, 292-293`）**：
    - 现状：非机械体的乳房/下泌尿道/后庭默认全显示，精液卡为 `hasPenis || hasCum`。
    - **修复**（用户已确认“真的有对应部位才显示”）：
@@ -79,6 +79,10 @@
 3. **【P2 · 体验】双性角色两张生殖器卡共用同一份 `GenitalPill` / `GenitalAssimBadge`（`Cards.cs:309, 311`）**：
    - 底层 `GenitalsLocked` / `OpenGenitals` 共用可以保留，但建议将两张卡各自的状态/异常文案区分开，避免双性角色两张卡出现一模一样的提示。
 
+
+4. **【P2 · 体验已拍板（HTML 预览确认）】`Dialog_GeneConfig.cs:17` 加宽与 `Window_Search.cs` 小修**：
+   - `Dialog_GeneConfig.cs`：从 `280×450` 扩至约 `400×460`；为复杂度 / 代谢效率 / 超凡原质补齐完整名称、数值范围提示与 Tooltip；产奶量与泌乳效率各自成组，滑块旁常显当前值，底部补一行实时等效倍率预览（保留 RimWorld 原版样式）。
+   - `Window_Search.cs`：补充搜索结果计数、无匹配时的空状态提示及长名称 Tooltip。
 
 ## 0.7. [P1/P2 · AI 自主行为深扫] 4 处 `JobGiver` 缺陷
 1. **【P1 · 严重】`JobGiver_SemiAssimResupply.cs:31-38` 走过去什么都不干**：
@@ -114,8 +118,29 @@
 7. **`LactationSocialHelper.cs:786` 未授权成人吸吮给陌生人也发亲属越界心情（P3）**：
    - 两个无血缘关系的陌生人也会拿到 `MilkCum_KinshipFluidAwkwardStrong`（简中描述写的是“与亲属或姻亲……”）；建议区分文案或独立非亲属尴尬心情。
 
+## 0.9. [P1/P2 · 存档、队列与异常隔离实锤] 4 处稳定性隐患（未发布，无需旧档迁移）
+1. **【P1 · 严重】`Source/MilkCum/ACI/Systems/Reproduction/BirthProcessorComponent.cs:52-53, 74, 79-89`**：
+   - `ProcessSingleBirth` 在 `birthManager == null || settings == null`（`:74`）提前 `return`，但外层 `:53` **无条件将 `babyId` 写入 `_processedBabies`**，导致该婴儿被永久跳过。
+   - `ScheduleBabyProcessing`（`:79-89`）缺队列去重（仅查 `_processedBabies`），重复调用会重复入队。
+   - **修复**：`ProcessSingleBirth` 改为返回 `bool`（成功才加入 `_processedBabies`），失败保留重试上限/过期；新增 `pendingIds` 集合防重复入队。（备注：`:129` `FindBirthPawns` 已合并为单次遍历，无需重复改。）
+2. **【P2 · 中】`Source/MilkCum/Cumpilation/Common/HediffComps/HediffComp_FluidChange.cs:25-26, 61, 70-83`**：
+   - 使用 `storedHediffs` + `storedDefs` 双平行列表按索引关联；`:61` `sexPart.GetPartComp().Fluid = storedDefs[i]` 缺 `i < storedDefs.Count` 与 `GetPartComp() != null` 检查，列表错位会直接抛异常。
+   - **修复**：**直接改为单一 `List<FluidChangeRecord>`（`Hediff Part` + `SexFluidDef OriginalFluid`），本模未发布，无需保留旧存档双列表迁移逻辑。**
+
+3. **【P1 · 严重】`Source/MilkCum/Cumpilation/Common/HediffComps/HediffComp_FluidAmountChange.cs:45, 55-59`**：
+   - 添加时执行 `comp.partFluidMultiplier *= Props.multiplier`，移除时仅在 `Props.multiplier != 0f` 时乘以倒数恢复。若 `Props.multiplier == 0f`，移除后 `partFluidMultiplier` 会永久归零。
+   - **修复**：未发布无需旧档迁移；直接改为记录原始倍率（`List<FluidAmountRecord>` 含 `Hediff part` + `float originalMultiplier`），移除时直接恢复（若同部位存在多个倍率 Hediff，按当前存活记录重算以免互盖）。
+4. **【P2 · 中】`Source/MilkCum/Cumpilation/Common/Patch_TransferFluids_Unified.cs:24-35`**：
+   - 5 个处理器（`Bukkake`、`GangbangBukkake`、`Cumflation`、`Stuffing`、`UpdateRecordAndGiveThoughts`）顺序执行且无异常隔离，任一环节抛异常会阻断后续全部步骤。
+   - **修复**：保留确定性执行顺序，给每个独立步骤包一层 `try/catch` 并记录模块名与异常（涉及同一状态修改的需保持边界清晰）。
+
 ## 16. [P3 · 第 4–5 轮收尾] 软引用保护 + 残留翻译键 + `妹汁` 剩余 5 处精确行号
-- **软引用保护**：`Source/MilkCum/Cumpilation/Cumflation/CumflationUtility.cs:75` 将硬 `DefDatabase<JobDef>.GetNamed("Cumpilation_OverflowingCumflation")` 改为 `GetNamedSilentFail` 并补空值判断（全仓唯一一处可选/内置 Def 硬 `GetNamed`；全仓 `11,084` 张贴图路径核验 0 缺失）。
+- **软引用保护（全仓扫出 17 处 `GetNamed`，优先修无 `false` 的硬查）**：
+  - `Source/MilkCum/Cumpilation/Cumflation/CumflationUtility.cs:75`：`DefDatabase<JobDef>.GetNamed("Cumpilation_OverflowingCumflation")` 改为 `GetNamedSilentFail` 并判空。
+  - `Source/MilkCum/Milk/Helpers/PawnBodyUtilExtensions.cs:125`：`GetNamed(value.milkTypeDefName, true)` 改为 `GetNamedSilentFail` 并判空（防止存档移除奶源 mod 时报错）。
+  - `Source/MilkCum/Milk/Data/Gene_MilkTypeData.cs:54`：`DefDatabase<GeneCategoryDef>.GetNamed("Milk")` 补 `false` / `GetNamedSilentFail` 与空值保护。
+  - `Source/MilkCum/Core/MilkCumBootstrap.cs:39` 与 `Source/MilkCum/Milk/Helpers/Lang.cs:191, 197–199`：硬查 `"Milk"` / `"Age"` / `"GoJuice"` 建议统一收口 `DefOf` 或安全查询。
+  - （全仓 `11,084` 张贴图路径核验 0 缺失。）
 - **废弃 Keyed 键**：`Languages/ChineseSimplified/Keyed/lang.xml:1252-1253` 删除无用的 `MilkCum.FluidAccessExpandedBar`、`MilkCum.FluidAccessExpandedBarNoPill`（及英文对应键）。
 - **渲染缓存清理（P3）**：`Source/MilkCum/Milk/Visuals/PawnRenderNode_LatexGloss.cs:25-68` 的静态 `GlossMaterialCache` 补 `ClearCache()`，并在读档/新开局清理点调用（与 `LatexApparelVisualCache` 对齐）。
 - **右键强制补液（P3）**：`Source/MilkCum/Milk/WorkGivers/WorkGiver_LatexFurniture.cs:46` 将 `!pool.allowAutoRefuel` 改为 `!forced && !pool.allowAutoRefuel`（关自动补液时允许右键强制补一次）。
@@ -123,6 +148,8 @@
   - `About/About.xml:100, 101`（Mod 管理器简介可见）与 `:73`（注释）
   - `LoadFolders.xml:25`（注释）
   - `Mods/Ideology/Defs/Precepts_MilkDiet_Roles_Ritual.xml:222`（注释）
+
+- **构建发布门禁（P2）**：`Directory.Build.props:11-18` 当前默认 `-c 1.7` 无独立 `Release` 配置，缺 RJW 1.7 DLL 时会回退 1.6 并仅打印 `Message`。**已采纳**：新增开关属性（如 `-p:RequireRjw17=true`，并在发布检查/`PrePushCheck.ps1` 传入），在 `MilkCumCheckRjwFallback` 中缺 RJW 1.7 DLL 时直接 `<Error>` 中断构建；本地日常开发仍保留 1.6 fallback 提示。
 
 ## 18. [P2 · 后续收口] 将硬编码生理维持升级为统一轻量 XML `Comp` / 访问掩码（用户已全部采纳）
 > 说明：`ad7ec6c2` 已做了硬编码初版，以下为**统一参数化 + 消除双套维护**的收口方案（不破坏旧存档）。
@@ -145,6 +172,11 @@
 6. **贞操具访问掩码（`CompProperties_ChastityAccess` 或 `DefModExtension`）**：`ChastityBelt`、`ChastityBeltO`、`ChastityCage` 配置 `blocksPenis`、`blocksVagina`、`blocksAnus`、`allowCatheter`，主面板与 `Patch_NanoSuitExclusiveGear` 改读字段。
 7. **KCD 穿孔饰品差异化（可选）**：如要给 `Items_Jewelry.xml`（10 件）补效果，直接给 `KCD_Piercing_*` 的 **`HediffDef`** 挂轻量 `DefModExtension`，不给耗材物品挂 `Comp`。
    - （常规外衣/护甲与 `Armbinder`/`Blindfold`/`GagBall`/`GagRing`/`Legbinder` 保持原状，不强加 `Comp`。）
+8. **其余高频硬编码热点（一并收口，不急着改的放低优先级）**：
+   - **精液/配方 `defName ==`（优先）**：`Recipe_DonorSyringe_CopyDonor.cs:19–21, 27–28, 35, 41–43`（9 处）、`FluidRecipeExtender.cs:399, 409, 419, 743`（4 处）建议迁至 XML `DefModExtension`/标签。
+   - **部位/塞具 `defName ==`（优先）**：`FluidInfusionUtility.cs:61, 65, 67, 69, 76, 278`（6 处：`Genitals`/`Bladder`/`Pelvis`/`Torso`/`Cumpilation_Apparel_Plug`）及 `PiercingEffectRules.cs`（5 处）。
+   - **字符串模糊匹配（中/低）**：`KcdPiercingFluidAccessHelper.cs:72`（`EndsWith("_Botched")`）、`FluidAccessSnapshot.cs:1414`（`Contains("Milking")`）、`FamilyUtility.cs:115`（`Contains("Grand"/"Uncle"/...)` + 5 处 `case`）、`MeditationCalculator.cs:355, 357`（`Contains("Console"/"Computer")`）、`MultiGenerationDetector.cs`（3 处 `case`）、`FluidAccessSnapshot.cs`（3 处 `case`）。
+   - **集中软引用字典（低）**：`GetNamedSilentFail` 全仓 234 处（集中于 `HediffComp_LatexAssimilation.cs` 23、`RjwGenesCompat.cs` 15、`EcoSocialHelper.cs` 10、`DubsBadHygieneCompat.cs` 9、`ChineseKinshipHelper.cs` 9），后续按模块抽成静态缓存字段减少拼错风险；跨 mod `AccessTools` 字符串反射（249 处）本身属软兼容常规写法，保持静态缓存即可。
 
 ## 19. [P3 · 已拆分独立文档] 成年同胞伴侣专属玩法（62 条 · 9 阶段 + `RJW-Genes` 软兼容附录）
 - 已全部拆出为独立待办文件：`02-设计提案与待办/待办-成年同胞伴侣专属玩法.md`（与主修 bug 清单解耦，便于分阶段排期推进）。
