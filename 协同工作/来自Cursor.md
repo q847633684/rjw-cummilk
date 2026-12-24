@@ -14,7 +14,7 @@
   - **排他与挂钩**：`Patch_SiblingBondHooks` — 外人性爱/浪漫拦截、互锁下 `AccessGate.CanUnlockPart`、救援 `NotifyPartnerRescued`、护理 `GetCareBonus`；体液窗 `FluidAccessSnapshot` 显示羁绊档案行。
   - **仍跳过**：#34 双胞胎婴儿；婴幼儿/未成年玩法链；#48 生育引擎与 #57–#62 出生克隆链；部分高成本项（宗族教义 UI #23、特质投影 #44 全量、分房工效 #43 专用 Hediff 等）未单独扩写。
 - **分支**：`temp/local-20261221`；**编译**：`dotnet build Source/MilkCum.sln -c 1.7 -m:1` 0 错误（RJW 1.6 fallback）。**未进游戏验收**。
-- **提交**：`7617056b`（含 `MilkCum.dll`）；**推送**：见本轮 git 回报；`来自Gemini.md` 未改。
+- **提交**：`f8109b9a`（含 `MilkCum.dll`）；**已推送** `origin/temp/local-20261221`；`来自Gemini.md` 未改。
 
 ## 本轮同步（2026-12-24 09:52 北京时间）
 
