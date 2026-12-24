@@ -151,6 +151,22 @@ public static class SiblingBondSocialHelper
         TryCoWorkArchive(a, b);
         TryCalmMentalBreak(a, b);
         NotifyMutualTokenMood(a, b);
+        SiblingBondSeparationHelper.TickDaily(a, b, rec);
+        SiblingBondTraitEchoHelper.TickPair(a, b);
+        TryIdeologyBedroomEase(a, b);
+        TryFacilityAnnoyance(a, b);
+        TryPrivacyStripStress(a);
+        TryPrivacyStripStress(b);
+    }
+
+    static void TryPrivacyStripStress(Pawn pawn)
+    {
+        if (!Rand.Chance(0.07f)) return;
+        if (!SiblingBondUtility.TryGetAdultSiblingPartner(pawn, out Pawn partner)) return;
+        if (SiblingBondState.GetStage(pawn, partner) < SiblingBondStage.Bonded) return;
+        if (SiblingBondPrivacyHelper.CanVoluntarilyChangeClothes(pawn)) return;
+        if (pawn.apparel == null || pawn.apparel.WornApparel.Count == 0) return;
+        GainSocial(pawn, MilkCumDefOf.MilkCum_SiblingPublicAwkward, partner);
     }
 
     static void TryCoWorkArchive(Pawn a, Pawn b)
@@ -164,18 +180,49 @@ public static class SiblingBondSocialHelper
 
     static void TryCalmMentalBreak(Pawn a, Pawn b)
     {
-        if (a.InMentalState && SiblingBondEnvironmentHelper.SameRoom(a, b))
+        TryCalmOne(a, b);
+        TryCalmOne(b, a);
+    }
+
+    static void TryCalmOne(Pawn target, Pawn helper)
+    {
+        if (!target.InMentalState || target.InAggroMentalState) return;
+        if (!SiblingBondEnvironmentHelper.SameRoom(target, helper)) return;
+        float bonus = MentalBreakInterventionBonus(helper, target);
+        if (bonus <= 0f) return;
+        helper.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_SiblingEmotionBuffer);
+        if (Rand.Chance(bonus * 0.22f) && target.MentalState != null)
+            target.MentalState.RecoverFromState();
+    }
+
+    static void TryIdeologyBedroomEase(Pawn a, Pawn b)
+    {
+        float bonus = MilkCum.ACI.Systems.Ideology.SiblingBondIdeologyHelper.TwinBedroomComfortBonus(a, b);
+        if (bonus <= 0f) return;
+        TryAddHediff(a, MilkCumDefOf.MilkCum_SiblingIdeoBedroom);
+        TryAddHediff(b, MilkCumDefOf.MilkCum_SiblingIdeoBedroom);
+    }
+
+    static void TryFacilityAnnoyance(Pawn a, Pawn b)
+    {
+        if (!SiblingBondState.IsContractActive(a, b)) return;
+        if (SiblingBondEnvironmentHelper.IsPrivateSiblingBedroom(a, b)) return;
+        if (!SiblingBondEnvironmentHelper.ShareBed(a, b)) return;
+        if (!HasThirdColonistInRoom(a, b)) return;
+        GainSocial(a, MilkCumDefOf.MilkCum_SiblingSharedFacilityIrritant, b);
+        GainSocial(b, MilkCumDefOf.MilkCum_SiblingSharedFacilityIrritant, a);
+    }
+
+    static bool HasThirdColonistInRoom(Pawn a, Pawn b)
+    {
+        Room r = a.GetRoom();
+        if (r == null || r != b.GetRoom()) return false;
+        foreach (Pawn p in a.Map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
         {
-            float bonus = MentalBreakInterventionBonus(b, a);
-            if (bonus > 0f)
-                b.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_SiblingEmotionBuffer);
+            if (p == null || p == a || p == b) continue;
+            if (p.GetRoom() == r) return true;
         }
-        if (b.InMentalState && SiblingBondEnvironmentHelper.SameRoom(a, b))
-        {
-            float bonus = MentalBreakInterventionBonus(a, b);
-            if (bonus > 0f)
-                a.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_SiblingEmotionBuffer);
-        }
+        return false;
     }
 
     static void TryMilestones(Pawn a, Pawn b, GameComponent_SiblingBond.PairRecord rec)

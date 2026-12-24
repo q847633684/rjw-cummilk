@@ -552,6 +552,12 @@
     <MilkCum.SiblingBond.Archive.Contract>Twin contract · day {0}</MilkCum.SiblingBond.Archive.Contract>
     <MilkCum.SiblingBond.Archive.MutualLock>Mutual lock · day {0}</MilkCum.SiblingBond.Archive.MutualLock>
     <MilkCum.SiblingBond.Archive.Generic>Bond event · day {0}</MilkCum.SiblingBond.Archive.Generic>
+    <MilkCum.SiblingBond.CatheterPausedDuty>Catheter link paused for duty—{0} is stowed safely; rest to reconnect.</MilkCum.SiblingBond.CatheterPausedDuty>
+    <MilkCum.SiblingBond.CatheterPausedGentle>Catheter link eased apart—{0}'s line is tucked away until you meet again.</MilkCum.SiblingBond.CatheterPausedGentle>
+    <MilkCum.SiblingBond.CatheterRejoined>{0} and {1} rejoined their catheter link.</MilkCum.SiblingBond.CatheterRejoined>
+    <MilkCum.SiblingBond.RejectSexOnlyYou>I only accept intimacy with my sibling-partner.</MilkCum.SiblingBond.RejectSexOnlyYou>
+    <MilkCum.SiblingBond.PartnerLeaving>{0} refuses to let {1} leave alone—they move as one.</MilkCum.SiblingBond.PartnerLeaving>
+    <MilkCum.SiblingBond.ArtTitleSuffix>{0} (side by side)</MilkCum.SiblingBond.ArtTitleSuffix>
     <MilkCum.FluidAccessKeyholderKin>{0} ({1} holds keys)</MilkCum.FluidAccessKeyholderKin>
     <!-- Nano Bodysuit &amp; Keyholder Menu -->
     <MilkCum.NanoWardrobeGizmo>Adjust nano suit</MilkCum.NanoWardrobeGizmo>

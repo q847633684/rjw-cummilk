@@ -27,6 +27,8 @@ public class GameComponent_SiblingBond : GameComponent
         public bool milestoneKeyNotified;
         public int presenceLoDay = -1;
         public int presenceHiDay = -1;
+        public int lastSeparationCheckDay = -1;
+        public int separationStreakDays;
         public SiblingBondStatus pairStatus = SiblingBondStatus.Normal;
         public BondEmotionVector loToHi;
         public BondEmotionVector hiToLo;
@@ -47,6 +49,8 @@ public class GameComponent_SiblingBond : GameComponent
             Scribe_Values.Look(ref milestoneKeyNotified, "milestoneKeyNotified", false);
             Scribe_Values.Look(ref presenceLoDay, "presenceLoDay", -1);
             Scribe_Values.Look(ref presenceHiDay, "presenceHiDay", -1);
+            Scribe_Values.Look(ref lastSeparationCheckDay, "lastSeparationCheckDay", -1);
+            Scribe_Values.Look(ref separationStreakDays, "separationStreakDays", 0);
             Scribe_Values.Look(ref pairStatus, "pairStatus", SiblingBondStatus.Normal);
             Scribe_Deep.Look(ref loToHi, "loToHi");
             Scribe_Deep.Look(ref hiToLo, "hiToLo");

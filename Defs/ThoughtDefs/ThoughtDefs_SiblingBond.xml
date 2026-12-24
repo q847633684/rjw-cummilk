@@ -156,6 +156,51 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
+        <defName>MilkCum_SiblingMealFavor</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>0.6</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li><label>saved a portion</label><description>I made something good remembering their taste.</description><baseMoodEffect>3</baseMoodEffect><baseOpinionOffset>3</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_SiblingMealTogether</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>0.5</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li><label>at the same table</label><description>Eating beside my sibling-partner steadies me.</description><baseMoodEffect>2</baseMoodEffect><baseOpinionOffset>2</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_SiblingArtBond</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>1</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li><label>our story in pigment</label><description>They were near while I shaped this piece.</description><baseMoodEffect>3</baseMoodEffect><baseOpinionOffset>3</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_SiblingPartnerLeaving</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>5</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li><label>don't go alone</label><description>My sibling-partner left the map—we're meant to move together.</description><baseMoodEffect>-8</baseMoodEffect><baseOpinionOffset>-6</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_SiblingSharedFacilityIrritant</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>0.4</durationDays>
+        <stackLimit>2</stackLimit>
+        <stages>
+            <li><label>crowded bed</label><description>Strangers too close while we only have each other.</description><baseMoodEffect>-2</baseMoodEffect></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
         <defName>MilkCum_SiblingMemorialGrief</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>15</durationDays>

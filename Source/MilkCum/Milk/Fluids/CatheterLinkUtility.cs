@@ -600,12 +600,15 @@ public static class CatheterLinkUtility
             if (!CanRoomLink(a, b)) continue;
             if (IsBusyCritical(b) || b.Drafted) continue;
 
+            bool wasLinked = ActiveLinks.ContainsKey(a.thingIDNumber) || ActiveLinks.ContainsKey(b.thingIDNumber);
             PrepareForLink(a);
             PrepareForLink(b);
             ActiveLinks[a.thingIDNumber] = b.thingIDNumber;
             ActiveLinks[b.thingIDNumber] = a.thingIDNumber;
             paired.Add(a.thingIDNumber);
             paired.Add(b.thingIDNumber);
+            if (!wasLinked)
+                MilkCum.Milk.SiblingBond.SiblingBondCatheterHelper.NotifyLinkRestored(a, b);
         }
 
         List<int> drop = null;
@@ -630,7 +633,14 @@ public static class CatheterLinkUtility
             for (int i = 0; i < drop.Count; i++)
             {
                 int id = drop[i];
-                if (ActiveLinks.TryGetValue(id, out int other))
+                Pawn p = FindPawnById(id);
+                Pawn o = ActiveLinks.TryGetValue(id, out int other) ? FindPawnById(other) : null;
+                if (p != null && o != null)
+                {
+                    bool busy = p.Drafted || o.Drafted || IsBusyCritical(p) || IsBusyCritical(o);
+                    MilkCum.Milk.SiblingBond.SiblingBondCatheterHelper.NotifyLinkEnded(p, o, busy);
+                }
+                if (ActiveLinks.TryGetValue(id, out other))
                     ActiveLinks.Remove(other);
                 ActiveLinks.Remove(id);
             }

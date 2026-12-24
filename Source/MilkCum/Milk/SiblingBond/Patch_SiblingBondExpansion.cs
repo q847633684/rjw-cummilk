@@ -1,0 +1,97 @@
+using HarmonyLib;
+using MilkCum.ACI.Systems.Ideology;
+using MilkCum.Core;
+using MilkCum.Milk.Fluids;
+using RimWorld;
+using System.Collections.Generic;
+using Verse;
+using UnityEngine;
+using Verse.AI;
+
+namespace MilkCum.Milk.SiblingBond;
+
+[HarmonyPatch]
+static class Patch_SiblingBondExpansion
+{
+    [HarmonyPatch(typeof(GenRecipe), nameof(GenRecipe.MakeRecipeProducts))]
+    [HarmonyPostfix]
+    static void RecipeProducts(IEnumerable<Thing> __result, Pawn worker)
+    {
+        if (worker == null || __result == null) return;
+        foreach (Thing t in __result)
+        {
+            if (t?.def?.IsNutritionGivingIngestible == true)
+                SiblingBondMealHelper.OnMealProduced(worker, t);
+        }
+    }
+
+    [HarmonyPatch(typeof(Thing), nameof(Thing.Ingested))]
+    [HarmonyPostfix]
+    static void AfterIngest(Thing __instance, Pawn ingester)
+    {
+        if (ingester?.Map == null || __instance?.def?.IsNutritionGivingIngestible != true) return;
+        if (!SiblingBondUtility.TryGetAdultSiblingPartner(ingester, out Pawn partner)) return;
+        if (!partner.Spawned || partner.Map != ingester.Map) return;
+        if (partner.CurJob?.def == JobDefOf.Ingest || ingester.Position.InHorDistOf(partner.Position, 3.5f))
+            SiblingBondMealHelper.OnAteWithPartner(ingester, partner);
+    }
+
+    [HarmonyPatch(typeof(InteractionWorker_RomanceAttempt), "RandomSelectionWeight")]
+    [HarmonyPostfix]
+    static void ClosedCircleRomance(Pawn initiator, Pawn recipient, ref float __result)
+    {
+        if (__result <= 0f) return;
+        float f1 = SiblingBondIdeologyHelper.OutsiderMarriageRomanceFactor(initiator, recipient);
+        float f2 = SiblingBondIdeologyHelper.OutsiderMarriageRomanceFactor(recipient, initiator);
+        __result *= Mathf.Min(f1, f2);
+    }
+
+    [HarmonyPatch(typeof(WorkGiver_Tend), nameof(WorkGiver_Tend.HasJobOnThing))]
+    [HarmonyPostfix]
+    static void ExclusiveMedical(Pawn pawn, Thing t, ref bool __result)
+    {
+        if (!__result || pawn == null || t is not Pawn patient || pawn == patient) return;
+        if (!SiblingExclusivityHelper.IsOutsiderBlocked(patient, pawn, SiblingExclusivityHelper.BlockContext.Medical))
+            return;
+        __result = false;
+    }
+
+    [HarmonyPatch(typeof(WorkGiver_FeedPatient), nameof(WorkGiver_FeedPatient.HasJobOnThing))]
+    [HarmonyPostfix]
+    static void SickFeedBlock(Pawn pawn, Thing t, ref bool __result)
+    {
+        if (!__result || pawn == null || t is not Pawn patient || pawn == patient) return;
+        if (!patient.InBed()) return;
+        float mood = patient.needs?.mood?.CurLevelPercentage ?? 1f;
+        if (mood > 0.38f) return;
+        if (!SiblingExclusivityHelper.IsOutsiderBlocked(patient, pawn, SiblingExclusivityHelper.BlockContext.IngestFluid))
+            return;
+        __result = false;
+    }
+
+    [HarmonyPatch(typeof(Pawn), nameof(Pawn.ExitMap))]
+    [HarmonyPostfix]
+    static void PartnerExitMap(Pawn __instance, bool allowedToJoinCaravan, Rot4 rotation)
+    {
+        if (__instance == null || __instance.Dead) return;
+        if (!SiblingBondUtility.TryGetAdultSiblingPartner(__instance, out Pawn partner)) return;
+        if (partner.Map != __instance.Map || partner.Destroyed) return;
+        if (!SiblingBondState.IsContractActive(__instance, partner)) return;
+        partner.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_SiblingPartnerLeaving, __instance);
+        Messages.Message("MilkCum.SiblingBond.PartnerLeaving".Translate(partner.LabelShort, __instance.LabelShort),
+            partner, MessageTypeDefOf.NegativeEvent);
+    }
+
+    [HarmonyPatch(typeof(CompArt), nameof(CompArt.JustCreatedBy))]
+    [HarmonyPostfix]
+    static void ArtCreated(Pawn creator, CompArt __instance)
+    {
+        if (creator == null || __instance == null) return;
+        if (!SiblingBondUtility.TryGetAdultSiblingPartner(creator, out Pawn partner)) return;
+        if (!SiblingBondEnvironmentHelper.SameRoom(creator, partner)) return;
+        creator.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_SiblingArtBond, partner);
+        if (Rand.Chance(0.45f) && !__instance.Title.NullOrEmpty())
+            __instance.Title = "MilkCum.SiblingBond.ArtTitleSuffix".Translate(__instance.Title);
+    }
+
+}

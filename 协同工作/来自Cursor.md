@@ -4,6 +4,18 @@
 
 当前仓库状态（HEAD、已落地、待办、明确不做）请以 **`STATUS.md`** 与 **`待办-代码重构与接入原版清单.md`** 为准，已完成的 12 份历史设计提案与旧待办已归档清理。
 
+## 本轮同步（2026-12-24 10:49 北京时间）
+
+- **总清单 6.3 翻译占位符**：已将清单内硬拼接 `Translate()+` 改为 Keyed `{0}`（设置修饰/泄漏、KCD 穿刺、ACI 冥想、导管工效、纳米控制、产主限制列、体液权限等）；EN/ZH `Mod_Settings`、KCD/ACI Keyed 同步。**提交** `faca90cb`，已推送 `origin/temp/local-20261221`。
+- **SiblingBond 成年项扩写（#15–#17、#20、#23、#43、#44、#50–#56 首版）**：
+  - **#15** 好餐烹饪/同桌进食心绪；**#16** 轻度崩溃同房概率 `RecoverFromState`；**#17** 同房创作艺术与标题后缀。
+  - **#20** 断连/重连同胞提示 + `JobGiver_CatheterLinkWorkBias` 未连时靠近伴侣；**#23** ACI `ACI_ClosedKinCircle_Advanced` 教义与求偶权重、私密卧室舒适 Hediff。
+  - **#43** 双生契约后分房 `separationStreakDays` → `MilkCum_SiblingSeparationRestless`；**#44** 同房/对连特质回声 Hediff。
+  - **#50–#56**：性拒绝文案、体液/喂食/医疗排他、共床第三方烦躁、契约单方离图心绪（#51 复用隐私尴尬低频，未劫持换装 Job）。
+- **FamilyDaily**：全库与 `协同工作/**`（含 `04-ChatGPT/`、`记忆库/`、`STATUS.md`、`01-总待办与执行顺序.md`、各待办 md）检索 `FamilyDaily`/`亲属日常`/`纯亲属` 无独立方案，**未另起设计**。
+- **分支** `temp/local-20261221`；**编译** `dotnet build -c 1.7 -m:1` 0 错误（RJW 1.6 fallback）。本段提交含 `MilkCum.dll`，见下条 hash。
+- `来自Gemini.md` 未改。
+
 ## 本轮同步（2026-12-24 10:44 北京时间）
 
 - **SiblingBond `TryReunion` 逻辑修复**：去掉 `!aAway && !bAway`（与 `LastAway ≥ 2` 日重逢互斥）；同图 `a.Map == b.Map` 时仅按 `LastAway` 判定重逢并刷新 `presence*Day`；删除未用 `WasAway`。
@@ -23,7 +35,6 @@
   7. `PiercingSiteJewelryEffectExtension.ForHediff`：`Dictionary<HediffDef, …>` 缓存合并结果，重复调用零分配零查库。
 - **分支**：`temp/local-20261221`；**编译**：`dotnet build -c 1.7 -m:1` 0 错误（RJW 1.6 fallback）。**提交** `18f0ed6f`（含 `MilkCum.dll`），已推送 `origin/temp/local-20261221`。
 - `来自Gemini.md` 未改。
-- **仍延后**：总清单 `6.3` 翻译占位符、SiblingBond #15–#56 扩写、**FamilyDaily**（协同工作无方案）。
 
 ## 本轮同步（2026-12-24 10:29 北京时间）
 

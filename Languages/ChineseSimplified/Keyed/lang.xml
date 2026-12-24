@@ -552,6 +552,12 @@
     <MilkCum.SiblingBond.Archive.Contract>双生契约 · 第 {0} 天</MilkCum.SiblingBond.Archive.Contract>
     <MilkCum.SiblingBond.Archive.MutualLock>互锁开启 · 第 {0} 天</MilkCum.SiblingBond.Archive.MutualLock>
     <MilkCum.SiblingBond.Archive.Generic>羁绊事件 · 第 {0} 天</MilkCum.SiblingBond.Archive.Generic>
+    <MilkCum.SiblingBond.CatheterPausedDuty>对连因任务暂停——已安全收管 {0} 的管路；空闲后可再接回。</MilkCum.SiblingBond.CatheterPausedDuty>
+    <MilkCum.SiblingBond.CatheterPausedGentle>对连轻轻断开——{0} 的软管已收好，待你们再相聚。</MilkCum.SiblingBond.CatheterPausedGentle>
+    <MilkCum.SiblingBond.CatheterRejoined>{0} 与 {1} 重新接上了对连。</MilkCum.SiblingBond.CatheterRejoined>
+    <MilkCum.SiblingBond.RejectSexOnlyYou>亲密只认我的同胞伴侣。</MilkCum.SiblingBond.RejectSexOnlyYou>
+    <MilkCum.SiblingBond.PartnerLeaving>{0} 不愿让 {1} 独自离图——他们是一体的。</MilkCum.SiblingBond.PartnerLeaving>
+    <MilkCum.SiblingBond.ArtTitleSuffix>{0}（并肩）</MilkCum.SiblingBond.ArtTitleSuffix>
     <MilkCum.FluidAccessKeyholderKin>{0}（{1}保管）</MilkCum.FluidAccessKeyholderKin>
     <!-- 纳米紧身衣与持钥菜单 -->
     <MilkCum.NanoWardrobeGizmo>调整纳米衣</MilkCum.NanoWardrobeGizmo>

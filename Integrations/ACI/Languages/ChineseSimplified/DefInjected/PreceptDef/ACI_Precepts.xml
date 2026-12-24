@@ -18,4 +18,6 @@
 	<ACI_Kinship_Preference_Equal.description>更偏好与同辈血亲（手足、表亲等）结伴。</ACI_Kinship_Preference_Equal.description>
 	<ACI_Kinship_Preference_Generational.label>跨代优先</ACI_Kinship_Preference_Generational.label>
 	<ACI_Kinship_Preference_Generational.description>更偏好与跨代血亲（亲子、叔侄等）结伴。</ACI_Kinship_Preference_Generational.description>
+	<ACI_ClosedKinCircle_Advanced.label>闭环宗族</ACI_ClosedKinCircle_Advanced.label>
+	<ACI_ClosedKinCircle_Advanced.description>成年同胞伴侣是宗族内圈：双人私密卧室受尊荣，对外来婚恋社交成本大幅提高。</ACI_ClosedKinCircle_Advanced.description>
 </LanguageData>

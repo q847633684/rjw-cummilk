@@ -88,6 +88,55 @@
         </comps>
     </HediffDef>
     <HediffDef>
+        <defName>MilkCum_SiblingSeparationRestless</defName>
+        <label>separation restlessness</label>
+        <description>Twin contract active but rooms apart too long—agitation and focus loss.</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <isBad>true</isBad>
+        <stages>
+            <li>
+                <minSeverity>0</minSeverity>
+                <capMods><li><capacity>Consciousness</capacity><offset>-0.02</offset></li></capMods>
+                <statFactors><WorkSpeedGlobal>0.78</WorkSpeedGlobal></statFactors>
+            </li>
+        </stages>
+    </HediffDef>
+    <HediffDef>
+        <defName>MilkCum_SiblingTraitEcho</defName>
+        <label>twin trait echo</label>
+        <description>Partner's core traits bleed through while together.</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <isBad>false</isBad>
+        <stages>
+            <li>
+                <minSeverity>0.1</minSeverity>
+                <statOffsets><WorkSpeedGlobal>0.04</WorkSpeedGlobal><MentalBreakThreshold>0.03</MentalBreakThreshold></statOffsets>
+            </li>
+            <li>
+                <minSeverity>0.5</minSeverity>
+                <statOffsets><WorkSpeedGlobal>0.08</WorkSpeedGlobal><MentalBreakThreshold>0.05</MentalBreakThreshold></statOffsets>
+            </li>
+        </stages>
+        <comps>
+            <li Class="MilkCum.Milk.SiblingBond.HediffCompProperties_SiblingTraitEcho"/>
+        </comps>
+    </HediffDef>
+    <HediffDef>
+        <defName>MilkCum_SiblingIdeoBedroom</defName>
+        <label>closed kin sanctum</label>
+        <description>Private sibling bedroom under closed-circle doctrine.</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <isBad>false</isBad>
+        <stages>
+            <li><minSeverity>0</minSeverity><statOffsets><Comfort>0.06</Comfort></statOffsets></li>
+        </stages>
+        <comps>
+            <li Class="HediffCompProperties_Disappears">
+                <disappearsAfterTicks>4500~9000</disappearsAfterTicks>
+            </li>
+        </comps>
+    </HediffDef>
+    <HediffDef>
         <defName>MilkCum_TwinNearDeathAnguish</defName>
         <label>near-death anguish</label>
         <description>Contracted partner is dying or bereaved; focus narrows on them.</description>

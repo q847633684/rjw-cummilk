@@ -3,6 +3,7 @@ using MilkCum.Milk.Comps;
 using MilkCum.Milk.Fluids;
 using MilkCum.Milk.Helpers;
 using RimWorld;
+using MilkCum.Milk.SiblingBond;
 using Verse;
 using Verse.AI;
 
@@ -124,8 +125,16 @@ public class JobGiver_CatheterLinkWorkBias : ThinkNode_JobGiver
         if (pawn?.Map == null || pawn.Downed || pawn.Drafted) return null;
         if (pawn.CurJob != null && pawn.CurJob.def != JobDefOf.Wait && pawn.CurJob.def != JobDefOf.Wait_Wander)
             return null;
-        if (!CatheterLinkUtility.TryGetActiveLink(pawn, out Pawn partner) || partner == null || !partner.Spawned)
-            return null;
+        if (CatheterLinkUtility.TryGetActiveLink(pawn, out Pawn partner) && partner != null && partner.Spawned)
+        {
+            // linked — bias toward partner work cell
+        }
+        else if (SiblingBondCatheterHelper.WantsReconnectBias(pawn)
+            && SiblingBondUtility.TryGetAdultSiblingPartner(pawn, out partner) && partner.Spawned)
+        {
+            // idle, unlinked sibling — walk back to re-link
+        }
+        else return null;
         if (partner.Map != pawn.Map) return null;
         IntVec3 cell = partner.CurJob?.targetA.Cell ?? IntVec3.Invalid;
         if (!cell.IsValid) cell = partner.Position;

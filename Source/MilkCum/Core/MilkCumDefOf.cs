@@ -264,6 +264,14 @@ public static class MilkCumDefOf
     public static ThoughtDef MilkCum_SiblingPartnerMutual;
     public static ThoughtDef MilkCum_SiblingColonyWhisper;
     public static ThoughtDef MilkCum_SiblingMemorialGrief;
+    public static ThoughtDef MilkCum_SiblingMealFavor;
+    public static ThoughtDef MilkCum_SiblingMealTogether;
+    public static ThoughtDef MilkCum_SiblingArtBond;
+    public static ThoughtDef MilkCum_SiblingPartnerLeaving;
+    public static ThoughtDef MilkCum_SiblingSharedFacilityIrritant;
+    public static HediffDef MilkCum_SiblingSeparationRestless;
+    public static HediffDef MilkCum_SiblingTraitEcho;
+    public static HediffDef MilkCum_SiblingIdeoBedroom;
     public static MentalStateDef MilkCum_LactationDistress;
     public static MentalStateDef MilkCum_UncontrolledVent;
     public static MentalStateDef MilkCum_RefuseMilking;

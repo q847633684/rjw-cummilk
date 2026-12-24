@@ -30,7 +30,11 @@ static class Patch_SiblingBondHooks
     static bool BlockOutsiderSex(Pawn initiator, Pawn partner)
     {
         if (SiblingExclusivityHelper.IsOutsiderBlocked(initiator, partner, SiblingExclusivityHelper.BlockContext.SexInteraction))
+        {
+            if (initiator.IsColonistPlayerControlled)
+                Messages.Message("MilkCum.SiblingBond.RejectSexOnlyYou".Translate(), initiator, MessageTypeDefOf.RejectInput);
             return false;
+        }
         if (SiblingExclusivityHelper.IsOutsiderBlocked(partner, initiator, SiblingExclusivityHelper.BlockContext.SexInteraction))
             return false;
         return true;

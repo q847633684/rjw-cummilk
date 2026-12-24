@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <IssueDef MayRequire="Ludeon.RimWorld.Ideology">
+        <defName>ACI_Closed_Kin_Circle</defName>
+        <label>Closed kin circle</label>
+        <iconPath>UI/Icons/Issues/ACI_Kinship_Preference</iconPath>
+    </IssueDef>
+
+    <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
+        <defName>ACI_ClosedKinCircle_Advanced</defName>
+        <label>Closed blood circle</label>
+        <description>Adult sibling-partners are the inner sanctum: private twin bedrooms are exalted; outside romances are socially costly.</description>
+        <impact>High</impact>
+        <issue>ACI_Closed_Kin_Circle</issue>
+        <displayOrderInIssue>10</displayOrderInIssue>
+        <visible>true</visible>
+    </PreceptDef>
+</Defs>
