@@ -12,8 +12,8 @@ public static class GameConstants
         public const int VeryYoungMaxTicks = 1200;
 
         public const int BabyMaxYears = 1;
-
-        public const float AdultMinYears = 16f;
+        //恋爱年龄和基线
+        public const float AdultMinYears = 18f;
     }
 
     [Flags]
