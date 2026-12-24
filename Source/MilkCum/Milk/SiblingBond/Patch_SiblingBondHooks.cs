@@ -17,6 +17,8 @@ static class Patch_SiblingBondHooks
     static void AppendGizmos(Pawn __instance, ref IEnumerable<Gizmo> __result)
     {
         if (__instance == null) return;
+        if (!SiblingBondUtility.FeatureEnabled || !__instance.IsColonistPlayerControlled) return;
+        if (!SiblingBondUtility.TryGetAdultSiblingPartner(__instance, out _)) return;
         var list = new List<Gizmo>(__result ?? System.Array.Empty<Gizmo>());
         foreach (Gizmo g in SiblingBondGizmos.GetGizmos(__instance))
             list.Add(g);
@@ -52,8 +54,9 @@ static class Patch_SiblingBondHooks
     {
         if (actor == null || target == null || actor == target) return true;
         if (!SiblingBondUtility.TryGetAdultSiblingPartner(target, out Pawn partner)) return true;
-        var rec = GameComponent_SiblingBond.Ensure()?.GetOrCreate(target, partner);
-        if (rec == null || (!rec.twinMutualLock && SiblingBondState.GetStage(target, partner) < SiblingBondStage.Contracted))
+        var gc = GameComponent_SiblingBond.Instance;
+        if (gc == null || !gc.TryGet(target, partner, out GameComponent_SiblingBond.PairRecord rec)
+            || (!rec.twinMutualLock && SiblingBondState.GetStage(target, partner) < SiblingBondStage.Contracted))
             return true;
         if (actor == partner) return true;
         if (SiblingExclusivityHelper.IsEmergencyBypass(target, SiblingExclusivityHelper.BlockContext.Medical))

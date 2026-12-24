@@ -47,20 +47,26 @@ public static class SiblingBondState
     }
 
     public static BondEmotionVector GetEmotion(Pawn from, Pawn to)
-        => GameComponent_SiblingBond.Instance?.GetEmotion(from, to) ?? default;
+    {
+        var gc = GameComponent_SiblingBond.Instance;
+        return gc == null ? new BondEmotionVector { trust = 42f, attachment = 42f, resentment = 0f }
+            : gc.GetEmotion(from, to);
+    }
 
     public static void NudgeEmotion(Pawn from, Pawn to, float trust, float attachment, float resentment)
         => GameComponent_SiblingBond.Instance?.NudgeEmotion(from, to, trust, attachment, resentment);
 
     public static bool IsContractActive(Pawn a, Pawn b)
     {
-        var rec = GameComponent_SiblingBond.Instance?.GetOrCreate(a, b);
-        return rec != null && (rec.twinContract || rec.twinMutualLock);
+        var gc = GameComponent_SiblingBond.Instance;
+        if (gc == null || !gc.TryGet(a, b, out GameComponent_SiblingBond.PairRecord rec)) return false;
+        return rec.twinContract || rec.twinMutualLock;
     }
 
     public static bool DeepEmpathyEnabled(Pawn a, Pawn b)
     {
-        var rec = GameComponent_SiblingBond.Instance?.GetOrCreate(a, b);
-        return rec != null && (rec.deepEmpathy || rec.twinContract);
+        var gc = GameComponent_SiblingBond.Instance;
+        if (gc == null || !gc.TryGet(a, b, out GameComponent_SiblingBond.PairRecord rec)) return false;
+        return rec.deepEmpathy || rec.twinContract;
     }
 }

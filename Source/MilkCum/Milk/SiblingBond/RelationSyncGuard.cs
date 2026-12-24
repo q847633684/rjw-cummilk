@@ -50,14 +50,20 @@ public static class RelationSyncGuard
 
     public static void OnPawnDied(Pawn dead)
     {
-        if (dead == null) return;
-        foreach (Pawn p in PawnsFinder.AllMapsWorldAndTemporary_Alive)
+        if (dead?.relations?.DirectRelations == null) return;
+        var gc = GameComponent_SiblingBond.Ensure();
+        if (gc == null) return;
+        foreach (DirectPawnRelation rel in dead.relations.DirectRelations)
         {
-            if (!SiblingBondUtility.TryGetAdultSiblingPartner(p, out Pawn partner) || partner != dead) continue;
-            var gc = GameComponent_SiblingBond.Ensure();
-            if (gc == null) continue;
-            gc.GetOrCreate(p, dead).pairStatus = SiblingBondStatus.Memorial;
-            TwinBondUtility.OnPartnerDeath(p, dead);
+            if (rel?.otherPawn == null) continue;
+            Pawn survivor = rel.otherPawn;
+            if (survivor == dead || survivor.Dead) continue;
+            if (rel.def != PawnRelationDefOf.Lover && rel.def != PawnRelationDefOf.Spouse
+                && rel.def != PawnRelationDefOf.Fiance) continue;
+            if (!SiblingBondUtility.IsSiblingRelation(dead, survivor)) continue;
+            if (!SiblingBondUtility.IsAdultHumanlike(survivor)) continue;
+            gc.GetOrCreate(survivor, dead).pairStatus = SiblingBondStatus.Memorial;
+            TwinBondUtility.OnPartnerDeath(survivor, dead);
         }
     }
 }

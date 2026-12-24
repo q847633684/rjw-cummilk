@@ -54,7 +54,8 @@ public static class SiblingBondUtility
         foreach (DirectPawnRelation rel in pawn.relations.DirectRelations)
         {
             if (rel?.otherPawn == null) continue;
-            if (rel.def != PawnRelationDefOf.Spouse && rel.def != PawnRelationDefOf.Lover) continue;
+            if (rel.def != PawnRelationDefOf.Spouse && rel.def != PawnRelationDefOf.Lover
+                && rel.def != PawnRelationDefOf.Fiance) continue;
             Pawn other = rel.otherPawn;
             if (!IsAdultSiblingRomancePair(pawn, other)) continue;
             float op = pawn.relations.OpinionOf(other);
@@ -96,8 +97,8 @@ public static class SiblingBondUtility
         float b = CarePriorityBonus(caretaker, patient);
         var gc = GameComponent_SiblingBond.Instance;
         if (gc == null || b <= 0f) return b;
-        GameComponent_SiblingBond.PairRecord rec = gc.GetOrCreate(caretaker, patient);
-        if (rec.rescueCount >= 3) b += 0.75f;
+        if (gc.TryGet(caretaker, patient, out GameComponent_SiblingBond.PairRecord rec) && rec.rescueCount >= 3)
+            b += 0.75f;
         return b;
     }
 

@@ -42,6 +42,8 @@ public class GameComponent_SiblingBond : GameComponent
             Scribe_Values.Look(ref pairStatus, "pairStatus", SiblingBondStatus.Normal);
             Scribe_Deep.Look(ref loToHi, "loToHi");
             Scribe_Deep.Look(ref hiToLo, "hiToLo");
+            loToHi ??= GameComponent_SiblingBond.DefaultEmotion();
+            hiToLo ??= GameComponent_SiblingBond.DefaultEmotion();
         }
     }
 
@@ -85,6 +87,7 @@ public class GameComponent_SiblingBond : GameComponent
     List<PendingBondEvent> pending = new();
     Dictionary<long, PairRecord> pairIndex = new();
     readonly HashSet<long> eventDedup = new();
+    int lastDedupDay = -1;
 
     public GameComponent_SiblingBond(Game game) { }
 
@@ -99,6 +102,13 @@ public class GameComponent_SiblingBond : GameComponent
         c = new GameComponent_SiblingBond(Current.Game);
         Current.Game.components.Add(c);
         return c;
+    }
+
+    public bool TryGet(Pawn a, Pawn b, out PairRecord rec)
+    {
+        rec = null;
+        if (a == null || b == null) return false;
+        return pairIndex.TryGetValue(SiblingBondUtility.GetPairKey(a, b), out rec);
     }
 
     public PairRecord GetOrCreate(Pawn a, Pawn b)
@@ -125,15 +135,16 @@ public class GameComponent_SiblingBond : GameComponent
     public SiblingBondStatus GetStatus(Pawn a, Pawn b)
     {
         if (!SiblingBondUtility.IsAdultSiblingRomancePair(a, b)) return SiblingBondStatus.Suspended;
-        return GetOrCreate(a, b).pairStatus;
+        if (!TryGet(a, b, out PairRecord rec)) return SiblingBondStatus.Normal;
+        return rec.pairStatus;
     }
 
     public BondEmotionVector GetEmotion(Pawn from, Pawn to)
     {
-        if (from == null || to == null) return default;
-        PairRecord rec = GetOrCreate(from, to);
+        if (from == null || to == null) return DefaultEmotion();
+        if (!TryGet(from, to, out PairRecord rec)) return DefaultEmotion();
         if (!TryOrient(rec.pairKey, from.thingIDNumber, to.thingIDNumber, out bool loToHiDir))
-            return default;
+            return DefaultEmotion();
         return loToHiDir ? rec.loToHi : rec.hiToLo;
     }
 
@@ -170,7 +181,7 @@ public class GameComponent_SiblingBond : GameComponent
     public SiblingBondStage GetStage(Pawn a, Pawn b)
     {
         if (!SiblingBondUtility.IsAdultSiblingRomancePair(a, b)) return SiblingBondStage.None;
-        PairRecord rec = GetOrCreate(a, b);
+        if (!TryGet(a, b, out PairRecord rec)) return SiblingBondStage.Basic;
         if (rec.twinContract || rec.twinMutualLock) return SiblingBondStage.Contracted;
         if (MeetsBondedThreshold(a, b, rec)) return SiblingBondStage.Bonded;
         return SiblingBondStage.Basic;
@@ -178,6 +189,8 @@ public class GameComponent_SiblingBond : GameComponent
 
     bool MeetsBondedThreshold(Pawn a, Pawn b, PairRecord rec)
     {
+        if (rec.loToHi == null) rec.loToHi = DefaultEmotion();
+        if (rec.hiToLo == null) rec.hiToLo = DefaultEmotion();
         if (rec.pairStatus == SiblingBondStatus.Crisis)
         {
             float r = Mathf.Max(rec.loToHi.resentment, rec.hiToLo.resentment);
@@ -195,7 +208,13 @@ public class GameComponent_SiblingBond : GameComponent
     public void EnqueueEvent(int typeCode, Pawn a, Pawn b, int delayTicks)
     {
         if (a == null || b == null) return;
-        long dedupe = ((long)typeCode << 48) ^ SiblingBondUtility.GetPairKey(a, b) ^ (uint)GenDate.DaysPassed;
+        int day = GenDate.DaysPassed;
+        if (day != lastDedupDay)
+        {
+            eventDedup.Clear();
+            lastDedupDay = day;
+        }
+        long dedupe = ((long)typeCode << 48) ^ SiblingBondUtility.GetPairKey(a, b) ^ (uint)day;
         if (!eventDedup.Add(dedupe)) return;
         if (delayTicks <= 0)
         {
@@ -232,6 +251,8 @@ public class GameComponent_SiblingBond : GameComponent
         for (int i = 0; i < pairs.Count; i++)
         {
             PairRecord rec = pairs[i];
+            if (rec.loToHi == null) rec.loToHi = DefaultEmotion();
+            if (rec.hiToLo == null) rec.hiToLo = DefaultEmotion();
             rec.loToHi.DecaySlowly();
             rec.hiToLo.DecaySlowly();
             float resentment = Mathf.Max(rec.loToHi.resentment, rec.hiToLo.resentment);
@@ -341,8 +362,11 @@ public class GameComponent_SiblingBond : GameComponent
         for (int i = 0; i < pairs.Count; i++)
         {
             PairRecord r = pairs[i];
-            if (r != null && r.pairKey != 0)
+            if (r == null) continue;
+            if (r.pairKey != 0)
                 pairIndex[r.pairKey] = r;
+            r.loToHi ??= DefaultEmotion();
+            r.hiToLo ??= DefaultEmotion();
         }
     }
 }

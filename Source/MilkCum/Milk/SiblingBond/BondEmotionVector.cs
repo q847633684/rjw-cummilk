@@ -3,7 +3,7 @@ using Verse;
 
 namespace MilkCum.Milk.SiblingBond;
 
-public struct BondEmotionVector : IExposable
+public sealed class BondEmotionVector : IExposable
 {
     public float trust;
     public float attachment;
