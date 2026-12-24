@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using RimWorld;
@@ -28,7 +27,18 @@ public static class CompMilkCumMilkableInjector
 
     internal static void ApplyToDef(ThingDef race, ThingDef defaultMilkDef)
     {
-        CompProperties_Milkable existing = race.comps?.OfType<CompProperties_Milkable>().FirstOrDefault();
+        CompProperties_Milkable existing = null;
+        if (race.comps != null)
+        {
+            for (int i = 0; i < race.comps.Count; i++)
+            {
+                if (race.comps[i] is CompProperties_Milkable milkable)
+                {
+                    existing = milkable;
+                    break;
+                }
+            }
+        }
         if (existing != null)
         {
             // 保底：其它 Mod 在补丁窗口外构造的 props 也统一 compClass（与 CompProperties_Milkable_Patch 一致）。

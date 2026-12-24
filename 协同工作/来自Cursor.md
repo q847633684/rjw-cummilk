@@ -4,6 +4,14 @@
 
 当前仓库状态（HEAD、已落地、待办、明确不做）请以 **`STATUS.md`** 与 **`待办-代码重构与接入原版清单.md`** 为准，已完成的 12 份历史设计提案与旧待办已归档清理。
 
+## 本轮同步（2026-12-24 11:22 北京时间）
+
+- **性能清单差额**（`12232cdc` 已含 1/4–9）：`CompMilkCumMilkableInjector.ApplyToDef` 去掉 `OfType`+`FirstOrDefault`，改 comps `for` 早退；`BuiltInPipeSystemToggle.IsPipeSystemLoaded` 改静态构造期缓存 `PipeSystemLoaded`。
+- **Harmony 1.7** 仍保持：`EndJobWith` / `TryExecute` / Tooltip `FieldInfo` 缓存（见 `12232cdc`）。
+- **删文件**：`ModInitializer.cs`（上轮）— ACI 初始化并入 `MilkCumBootstrap.Init()`，去掉无效 retry 日志。
+- **未动**：#34/#48/#57–#62、婴儿/生育/克隆、`来自Gemini.md`、`rjw-zh`。
+- **编译** 0 错误。**提交**见 hash + `MilkCum.dll`，`origin/main`。
+
 ## 本轮同步（2026-12-24 11:20 北京时间）
 
 - **Harmony 1.7**（ilspycmd @ 本机 `Assembly-CSharp.dll`）：原 `JobDriver.End` / `IncidentWorker.PostExecute` **不存在** → 已改为 `EndJobWith` / `TryExecute`（`Patch_FamilyDaily`、`Patch_SiblingBondHooks`）；Tooltip `otherPawn` 用 static `FieldInfo` 缓存。

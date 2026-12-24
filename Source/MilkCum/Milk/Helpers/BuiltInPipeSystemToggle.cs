@@ -21,17 +21,19 @@ public static class BuiltInPipeSystemToggle
     /// <summary>各建筑在补丁合并后的原始建造栏（可能是 MilkCum_PipeNetworks 或 VCHE_PipeNetworks）。</summary>
     static readonly Dictionary<string, DesignationCategoryDef> _originalCategories = new();
 
+    /// <summary>仅当 Integrations/PipeSystem 实际加载了奶管建筑时为 true（根目录 MilkCum_PipeNetworks 分类始终存在，不能用来判断）。</summary>
+    static readonly bool PipeSystemLoaded;
+
     static BuiltInPipeSystemToggle()
     {
+        PipeSystemLoaded = DefDatabase<ThingDef>.GetNamedSilentFail("MilkCum_MilkPipe") != null;
         CacheOriginalCategories();
         ApplyVisibility();
     }
 
     public static bool IsEnabled => MilkCumSettings.enableBuiltInPipeSystem;
 
-    /// <summary>仅当 Integrations/PipeSystem 实际加载了奶管建筑时为 true（根目录 MilkCum_PipeNetworks 分类始终存在，不能用来判断）。</summary>
-    public static bool IsPipeSystemLoaded =>
-        DefDatabase<ThingDef>.GetNamedSilentFail("MilkCum_MilkPipe") != null;
+    public static bool IsPipeSystemLoaded => PipeSystemLoaded;
 
     static void CacheOriginalCategories()
     {
