@@ -8,7 +8,7 @@
 
 - **0.9.1 出生队列**：`BirthProcessorComponent` — `ProcessSingleBirth` 返回 `bool`，仅成功写入 `_processedBabies`；`birthManager`/`settings` 为空或婴儿未就绪可重试至过期；`_pendingBabyIds` 入队去重（读档从 pending 列表重建）。
 - **18.7 KCD 穿孔**：`PiercingSiteJewelryEffectExtension` + 抽象孔位 Hediff 父级；`JewelryExtension` 增 `grantsSexualStats`/`grantsVulnerability`/`healedPain`（10 件饰品 XML）；`PiercingEffectRules` 改读扩展（VCH 链牵拉）；外衣/拘束未强加 Comp。
-- **分支**：`temp/local-20261221`；**提交** `6ba659e4`（未含 `来自Gemini.md`）。
+- **分支**：`temp/local-20261221`；**提交** `f1847dc8` 已推送（未含 `来自Gemini.md`）。
 - **编译**：`dotnet build -c 1.7 -m:1` 0 错误（RJW 1.6 fallback）。**未进游戏验收**。
 
 ## 本轮同步（2026-12-24 09:31 北京时间）
