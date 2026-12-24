@@ -93,6 +93,8 @@ namespace KCDsPiercings;
     /// <summary>挂在干净穿孔 HediffDef 上，声明孔位饰品规则差异化（见 PiercingEffectRules）。</summary>
     public class PiercingSiteJewelryEffectExtension : DefModExtension
     {
+        static readonly Dictionary<HediffDef, PiercingSiteJewelryEffectExtension> HediffEffectCache = new();
+
         public PiercingSiteKind siteKind = PiercingSiteKind.Other;
 
         /// <summary>愈后佩戴饰品时，孔位自身的性相关 stat 是否参与叠加。</summary>
@@ -103,8 +105,13 @@ namespace KCDsPiercings;
 
         public static PiercingSiteJewelryEffectExtension ForHediff(HediffDef hediff)
         {
+            if (hediff == null) return null;
+            if (HediffEffectCache.TryGetValue(hediff, out PiercingSiteJewelryEffectExtension cached))
+                return cached;
             HediffDef clean = ResolveCleanPiercingDef(hediff);
-            return clean == null ? null : MergeSiteEffects(clean);
+            PiercingSiteJewelryEffectExtension merged = clean == null ? null : MergeSiteEffects(clean);
+            HediffEffectCache[hediff] = merged;
+            return merged;
         }
 
         static HediffDef ResolveCleanPiercingDef(HediffDef hediff)

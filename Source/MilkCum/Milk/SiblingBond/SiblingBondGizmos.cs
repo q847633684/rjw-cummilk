@@ -12,8 +12,10 @@ public static class SiblingBondGizmos
     {
         if (pawn == null || !pawn.IsColonistPlayerControlled) yield break;
         if (!SiblingBondUtility.TryGetAdultSiblingPartner(pawn, out Pawn partner)) yield break;
-        var rec = GameComponent_SiblingBond.Ensure()?.GetOrCreate(pawn, partner);
-        if (rec == null) yield break;
+        GameComponent_SiblingBond.PairRecord rec;
+        if (GameComponent_SiblingBond.Instance == null
+            || !GameComponent_SiblingBond.Instance.TryGet(pawn, partner, out rec))
+            yield break;
 
         if (!rec.twinContract)
         {

@@ -9,15 +9,6 @@ public class HediffComp_TwinBond : HediffComp
     public override void CompPostTick(ref float severityAdjustment)
     {
         base.CompPostTick(ref severityAdjustment);
-        if (!SiblingBondUtility.FeatureEnabled) return;
-        Pawn pawn = Pawn;
-        if (pawn == null || !pawn.Spawned) return;
-        int tick = Find.TickManager.TicksGame;
-        if ((tick + pawn.thingIDNumber) % 250 != 0) return;
-        if (!SiblingBondUtility.TryGetAdultSiblingPartner(pawn, out Pawn partner)) return;
-        if (partner.Map != pawn.Map) return;
-        TwinBondUtility.TickEmpathyPainShare(pawn, partner);
-        TwinBondUtility.TryNearDeathProtect(pawn);
     }
 }
 

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using LudeonTK;
+using MilkCum.ACI.Core.Utilities;
 using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
@@ -27,8 +28,10 @@ public static class SiblingBondDebug
             return sb.ToString();
         }
         sb.AppendLine($"Partner: {partner.LabelShort}");
+        sb.AppendLine($"Romance gate: {PawnHelper.IsValidForRomance(p)} / {PawnHelper.IsValidForRomance(partner)}");
         sb.AppendLine($"Stage: {SiblingBondState.GetStage(p, partner)}  Status: {SiblingBondState.GetStatus(p, partner)}");
-        var rec = GameComponent_SiblingBond.Ensure()?.GetOrCreate(p, partner);
+        GameComponent_SiblingBond.PairRecord rec = null;
+        GameComponent_SiblingBond.Instance?.TryGet(p, partner, out rec);
         if (rec != null)
         {
             var em = SiblingBondState.GetEmotion(p, partner);

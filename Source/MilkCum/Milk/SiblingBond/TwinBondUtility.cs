@@ -66,7 +66,15 @@ public static class TwinBondUtility
         float pb = other.health?.hediffSet?.PainTotal ?? 0f;
         if (pb <= pa + 0.05f) return;
         if (pb > pa + 0.12f)
-            SiblingBondState.NudgeEmotion(feeler, other, 1f, 3f, 0.5f);
+            SiblingBondState.NudgeEmotion(feeler, other, 1f, 3f, 0f);
+    }
+
+    public static void TickPairLowFrequency(Pawn a, Pawn b)
+    {
+        if (a == null || b == null) return;
+        TickEmpathyPainShare(a, b);
+        TryNearDeathProtect(a);
+        TryNearDeathProtect(b);
     }
 
     public static void TryNearDeathProtect(Pawn pawn)

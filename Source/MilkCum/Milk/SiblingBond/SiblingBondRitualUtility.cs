@@ -32,8 +32,8 @@ public static class SiblingBondRitualUtility
             failKey = "MilkCum.SiblingBond.FailStageBonded";
             return false;
         }
-        var rec = GameComponent_SiblingBond.Ensure()?.GetOrCreate(pawn, partner);
-        if (rec == null || rec.twinContract)
+        var gcCheck = GameComponent_SiblingBond.Instance;
+        if (gcCheck == null || !gcCheck.TryGet(pawn, partner, out GameComponent_SiblingBond.PairRecord rec) || rec.twinContract)
         {
             failKey = "MilkCum.SiblingBond.FailAlreadyContract";
             return false;
@@ -108,7 +108,8 @@ public static class SiblingBondRitualUtility
 
     static bool recAllowsToggle(Pawn a, Pawn b)
     {
-        var rec = GameComponent_SiblingBond.Ensure()?.GetOrCreate(a, b);
-        return rec != null && (rec.twinContract || SiblingBondState.GetStage(a, b) >= SiblingBondStage.Bonded);
+        var gc = GameComponent_SiblingBond.Instance;
+        return gc != null && gc.TryGet(a, b, out GameComponent_SiblingBond.PairRecord rec)
+               && (rec.twinContract || SiblingBondState.GetStage(a, b) >= SiblingBondStage.Bonded);
     }
 }

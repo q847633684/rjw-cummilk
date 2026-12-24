@@ -74,8 +74,9 @@ public static class VibratorPhysiologyMaintainHelper
             }
         }
 
-        if (pawn.IsLactating() && HasHediff(pawn, "Cumpilation_ActiveMammaries"))
-            SyncSeverityFloor(pawn, "Cumpilation_ActiveMammaries", mammaryFloor, pawn.GetBreastOrChestPart());
+        if (pawn.IsLactating() && MilkCumDefOf.Cumpilation_ActiveMammaries != null
+            && pawn.health.hediffSet.HasHediff(MilkCumDefOf.Cumpilation_ActiveMammaries))
+            SyncSeverityFloor(pawn, MilkCumDefOf.Cumpilation_ActiveMammaries, mammaryFloor, pawn.GetBreastOrChestPart());
     }
 
     static void TickGenitalMaintainLegacy(Pawn pawn) => TickGenitalFromComp(pawn, CowpersFloor, CowpersFloor, false);
@@ -94,13 +95,13 @@ public static class VibratorPhysiologyMaintainHelper
         if (hasPenis && prostateBoost > 0.001f)
         {
             float floor = Mathf.Max(CowpersFloor, prostateBoost);
-            SyncSeverityFloor(pawn, "Cumpilation_ActiveCowpersGland", floor, genPart);
+            SyncSeverityFloor(pawn, MilkCumDefOf.Cumpilation_ActiveCowpersGland, floor, genPart);
         }
 
         if (lubricationBoost > 0.001f)
         {
             float lubFloor = Mathf.Max(LubricatedFloor, lubricationBoost);
-            SyncSeverityFloor(pawn, "MilkCum_Lubricated", lubFloor, genPart);
+            SyncSeverityFloor(pawn, MilkCumDefOf.MilkCum_Lubricated, lubFloor, genPart);
         }
 
         if (plugAnus)
@@ -131,9 +132,8 @@ public static class VibratorPhysiologyMaintainHelper
         pawn.health.AddHediff(h2);
     }
 
-    static void SyncSeverityFloor(Pawn pawn, string defName, float floor, BodyPartRecord part)
+    static void SyncSeverityFloor(Pawn pawn, HediffDef def, float floor, BodyPartRecord part)
     {
-        HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail(defName);
         if (def == null || pawn?.health?.hediffSet == null) return;
         Hediff existing = pawn.health.hediffSet.GetFirstHediffOfDef(def);
         if (existing != null)
@@ -142,15 +142,9 @@ public static class VibratorPhysiologyMaintainHelper
                 existing.Severity = floor;
             return;
         }
-        if (part == null && defName != "MilkCum_Lubricated") return;
+        if (part == null && def != MilkCumDefOf.MilkCum_Lubricated) return;
         Hediff h = HediffMaker.MakeHediff(def, pawn, part);
         h.Severity = floor;
         pawn.health.AddHediff(h);
-    }
-
-    static bool HasHediff(Pawn pawn, string defName)
-    {
-        HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail(defName);
-        return def != null && pawn.health.hediffSet.HasHediff(def);
     }
 }

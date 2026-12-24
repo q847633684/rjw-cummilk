@@ -43,6 +43,10 @@ public class GameComponent_SiblingBond : GameComponent
             Scribe_Values.Look(ref lastTogetherRoomTick, "lastTogetherRoomTick", -1);
             Scribe_Values.Look(ref mergedRoutineCount, "mergedRoutineCount", 0);
             Scribe_Values.Look(ref rescueCount, "rescueCount", 0);
+            Scribe_Values.Look(ref milestoneYearNotified, "milestoneYearNotified", false);
+            Scribe_Values.Look(ref milestoneKeyNotified, "milestoneKeyNotified", false);
+            Scribe_Values.Look(ref presenceLoDay, "presenceLoDay", -1);
+            Scribe_Values.Look(ref presenceHiDay, "presenceHiDay", -1);
             Scribe_Values.Look(ref pairStatus, "pairStatus", SiblingBondStatus.Normal);
             Scribe_Deep.Look(ref loToHi, "loToHi");
             Scribe_Deep.Look(ref hiToLo, "hiToLo");
@@ -92,6 +96,8 @@ public class GameComponent_SiblingBond : GameComponent
     Dictionary<long, PairRecord> pairIndex = new();
     readonly HashSet<long> eventDedup = new();
     int lastDedupDay = -1;
+    readonly Dictionary<long, int> privacyCooldownUntil = new();
+    readonly Dictionary<int, int> jobRetryCooldownUntil = new();
 
     public GameComponent_SiblingBond(Game game) { }
 
@@ -339,6 +345,58 @@ public class GameComponent_SiblingBond : GameComponent
             archive.RemoveAt(0);
     }
 
+    public bool TryPrivacyCooldown(long pairKey, int nowTick, out int untilTick)
+        => privacyCooldownUntil.TryGetValue(pairKey, out untilTick);
+
+    public void SetPrivacyCooldown(long pairKey, int untilTick)
+        => privacyCooldownUntil[pairKey] = untilTick;
+
+    public bool TryConsumeJobRetrySlot(int pawnId, int cooldownTicks)
+    {
+        int now = Find.TickManager.TicksGame;
+        if (jobRetryCooldownUntil.TryGetValue(pawnId, out int until) && until > now)
+            return false;
+        jobRetryCooldownUntil[pawnId] = now + cooldownTicks;
+        return true;
+    }
+
+    public bool TryResolveSpawnedPair(PairRecord rec, Dictionary<int, Pawn> spawnedById, out Pawn lo, out Pawn hi)
+    {
+        lo = hi = null;
+        if (rec == null || rec.pairKey == 0 || spawnedById == null) return false;
+        int loId = (int)(rec.pairKey >> 32);
+        int hiId = (int)(rec.pairKey & 0xFFFFFFFF);
+        if (!spawnedById.TryGetValue(loId, out lo) || !spawnedById.TryGetValue(hiId, out hi)) return false;
+        if (lo.Dead || hi.Dead) return false;
+        return true;
+    }
+
+    static Dictionary<int, Pawn> BuildSpawnedPawnIndex()
+    {
+        var map = new Dictionary<int, Pawn>();
+        foreach (Pawn p in PawnsFinder.AllMaps_Spawned)
+        {
+            if (p == null || p.Dead) continue;
+            map[p.thingIDNumber] = p;
+        }
+        return map;
+    }
+
+    void TickPairsLowFrequency()
+    {
+        if (pairs.Count == 0) return;
+        Dictionary<int, Pawn> spawned = BuildSpawnedPawnIndex();
+        for (int i = 0; i < pairs.Count; i++)
+        {
+            PairRecord rec = pairs[i];
+            if (!TryResolveSpawnedPair(rec, spawned, out Pawn lo, out Pawn hi)) continue;
+            if (!SiblingBondUtility.IsAdultSiblingRomancePair(lo, hi)) continue;
+            if (lo.Map != hi.Map) continue;
+            SiblingBondSocialHelper.TickPair(this, lo, hi, rec);
+            TwinBondUtility.TickPairLowFrequency(lo, hi);
+        }
+    }
+
     public override void GameComponentTick()
     {
         base.GameComponentTick();
@@ -346,7 +404,7 @@ public class GameComponent_SiblingBond : GameComponent
         if (tick % 6000 == 0)
         {
             EmTransientCache.PruneIfDue();
-            SiblingBondSocialHelper.TickLowFrequency(tick);
+            TickPairsLowFrequency();
             TickEmotionsAndCrisis();
         }
         if (tick % 120 == 0)

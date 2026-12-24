@@ -214,6 +214,12 @@ public static class MilkCumDefOf
     public static ThoughtDef MilkCum_NursingAttachment;
     public static ThoughtDef MilkCum_MilkFlavorFamiliar;
     public static ThoughtDef MilkCum_MilkFlavorUnfamiliar;
+    public static ThoughtDef MilkCum_GirlCumScentComfort;
+    public static ThoughtDef MilkCum_GirlCumScentAwkward;
+    public static ThoughtDef MilkCum_GirlCumScentComfortMild;
+    public static HediffDef Cumpilation_ActiveMammaries;
+    public static HediffDef Cumpilation_ActiveCowpersGland;
+    public static HediffDef MilkCum_Lubricated;
     public static ThoughtDef MilkCum_MilkTheftThrill;
     public static ThoughtDef MilkCum_UncontrolledVentShame;
         public static ThoughtDef MilkCum_FluidFullnessDiscomfort;

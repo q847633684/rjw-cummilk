@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using RimWorld;
@@ -18,16 +17,15 @@ public static class SiblingExclusivityHelper
         Strip,
     }
 
-    static readonly Dictionary<int, int> JobRetryCooldownUntil = new();
-
     public static bool IsOutsiderBlocked(Pawn subject, Pawn actor, BlockContext context, Thing product = null)
     {
         if (!SiblingBondUtility.FeatureEnabled || subject == null || actor == null || subject == actor)
             return false;
         if (!SiblingBondUtility.TryGetAdultSiblingPartner(subject, out Pawn partner) || partner == actor)
             return false;
-        var rec = GameComponent_SiblingBond.Ensure()?.GetOrCreate(subject, partner);
-        if (rec == null) return false;
+        var gc = GameComponent_SiblingBond.Instance;
+        if (gc == null || !gc.TryGet(subject, partner, out GameComponent_SiblingBond.PairRecord rec))
+            return false;
         bool contracted = SiblingBondState.GetStage(subject, partner) >= SiblingBondStage.Contracted;
         if (!contracted && !rec.twinMutualLock) return false;
         if (SiblingBondUtility.MutualHolokeys(subject, partner) && context is BlockContext.Medical or BlockContext.Strip)
@@ -64,11 +62,8 @@ public static class SiblingExclusivityHelper
 
     public static bool TryConsumeJobRetrySlot(int pawnId, int cooldownTicks = 900)
     {
-        int now = Find.TickManager.TicksGame;
-        if (JobRetryCooldownUntil.TryGetValue(pawnId, out int until) && until > now)
-            return false;
-        JobRetryCooldownUntil[pawnId] = now + cooldownTicks;
-        return true;
+        var gc = GameComponent_SiblingBond.Instance;
+        return gc == null || gc.TryConsumeJobRetrySlot(pawnId, cooldownTicks);
     }
 
     public static int ProducerIdFromProduct(Thing product)

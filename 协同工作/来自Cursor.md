@@ -4,6 +4,21 @@
 
 当前仓库状态（HEAD、已落地、待办、明确不做）请以 **`STATUS.md`** 与 **`待办-代码重构与接入原版清单.md`** 为准，已完成的 12 份历史设计提案与旧待办已归档清理。
 
+## 本轮同步（2026-12-24 10:41 北京时间）
+
+- **乳池分配（OPT）**：全仓去掉热路径无参 `GetBreastPoolEntries()` 分配；`HasBreastPoolEntries` / scratch 列表 / `CompMilkCumMilkable.OpBreastPoolEntries()`；玩法与抽排顺序不变。**提交** `9d03ae76`（含 `MilkCum.dll`），已推送。
+- **SiblingBond 9.8 / 9.9（六项 + KCD 穿孔扩展缓存）**：
+  1. 低频 tick 改遍历 `GameComponent_SiblingBond.pairs`（每 6000 tick 一次 `BuildSpawnedPawnIndex` + 每对 `TickPair`/`TickPairLowFrequency`），去掉 `PawnsFinder` 全图扫描与 `tick % 773`。
+  2. `MilestoneYearNotified` 等跨档 static 字典迁入 `PairRecord`（Scribe）或 `GameComponent` 实例字段（隐私/Job 重试冷却）。
+  3. `SharePainIfWorse` 去掉 resentment +0.5；共感/濒死并入按对低频 tick；`HediffComp_TwinBond` 不再自 tick。
+  4. `SiblingBondIngestGate` 用 `CompShowProducer`，去掉 `FindProducer` 全表扫描。
+  5. 仪式/排他/Debug/Gizmo 查询改 `TryGet`；社交记忆 `TryGainMemory(mem, other)`；Debug 补 `PawnHelper.IsValidForRomance`。
+  6. `S16FoodIngestHelper` / `VibratorPhysiologyMaintainHelper` Def 改 `MilkCumDefOf`（GirlCum 气味 Thought、Cumpilation 兴奋 Hediff、`MilkCum_Lubricated`）。
+  7. `PiercingSiteJewelryEffectExtension.ForHediff`：`Dictionary<HediffDef, …>` 缓存合并结果，重复调用零分配零查库。
+- **分支**：`temp/local-20261221`；**编译**：`dotnet build -c 1.7 -m:1` 0 错误（RJW 1.6 fallback）。**待推送**见本批提交哈希。
+- `来自Gemini.md` 未改。
+- **仍延后**：总清单 `6.3` 翻译占位符、SiblingBond #15–#56 扩写、**FamilyDaily**（协同工作无方案）。
+
 ## 本轮同步（2026-12-24 10:29 北京时间）
 
 - **SiblingBond 五处修复**（基于 `e2870290` 线）：
@@ -12,7 +27,7 @@
   3. `eventDedup` 按 `GenDate.DaysPassed` 换日 `Clear()`（`lastDedupDay`）。
   4. `OnPawnDied` 改遍历死者 `DirectRelations` 找存活同胞伴侣；`TryGetAdultSiblingPartner` 补 `Fiance`。
   5. `AppendGizmos` 前置 `FeatureEnabled` + 玩家殖民者 + 有效同胞伴侣，不满足直接 return。
-- **分支**：`temp/local-20261221`（HEAD 自 `e2870290`）；**编译**：`dotnet build -c 1.7 -m:1` 0 错误。**提交/推送**：见本轮哈希。
+- **分支**：`temp/local-20261221`（基线 `e2870290`）；**编译**：`dotnet build -c 1.7 -m:1` 0 错误。**提交** `df71bb8b`（含 `MilkCum.dll`），**已推送** `origin/temp/local-20261221`。
 - `来自Gemini.md` 未改。
 
 ## 本轮同步（2026-12-24 10:20 北京时间）

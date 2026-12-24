@@ -26,10 +26,6 @@ public static class ArchiveCodes
 /// <summary>心情、里程碑、重逢与风味增强（阶段一/二轻量玩法）。</summary>
 public static class SiblingBondSocialHelper
 {
-    static readonly System.Collections.Generic.HashSet<long> MilestoneYearNotified = new();
-    static readonly System.Collections.Generic.HashSet<long> MilestoneKeyNotified = new();
-    static readonly System.Collections.Generic.Dictionary<int, int> LastMapPresenceDay = new();
-
     public static void GainSocial(Pawn pawn, ThoughtDef def, Pawn other)
     {
         if (pawn?.needs?.mood?.thoughts?.memories == null || def == null || other == null) return;
@@ -57,7 +53,8 @@ public static class SiblingBondSocialHelper
     public static void OnIntimateSocial(Pawn a, Pawn b)
     {
         if (!SiblingBondState.PassesEventGate(a, b)) return;
-        GameComponent_SiblingBond.PairRecord rec = GameComponent_SiblingBond.Ensure()?.GetOrCreate(a, b);
+        GameComponent_SiblingBond.PairRecord rec = null;
+        GameComponent_SiblingBond.Instance?.TryGet(a, b, out rec);
         SiblingBondState.NudgeEmotion(a, b, 3f, 5f, -2f);
         SiblingBondState.NudgeEmotion(b, a, 3f, 5f, -2f);
         int stage = GetAgeRoleStage(a, b, rec);
@@ -78,7 +75,7 @@ public static class SiblingBondSocialHelper
         mem.otherPawn = other;
         if (forcedStage >= 0 && forcedStage < def.stages.Count)
             mem.SetForcedStage(forcedStage);
-        pawn.needs.mood.thoughts.memories.TryGainMemory(mem);
+        pawn.needs.mood.thoughts.memories.TryGainMemory(mem, other);
     }
 
     static int GetAgeRoleStage(Pawn self, Pawn other, GameComponent_SiblingBond.PairRecord _)
@@ -135,24 +132,9 @@ public static class SiblingBondSocialHelper
         return null;
     }
 
-    public static void TickLowFrequency(int tick)
+    public static void TickPair(GameComponent_SiblingBond gc, Pawn a, Pawn b, GameComponent_SiblingBond.PairRecord rec)
     {
-        foreach (Pawn p in PawnsFinder.AllMaps_Spawned)
-        {
-            if (!SiblingBondUtility.TryGetAdultSiblingPartner(p, out Pawn partner)) continue;
-            if (partner.Map != p.Map) continue;
-            if (tick % 773 == (p.thingIDNumber & 511)) TickPair(p, partner);
-        }
-    }
-
-    static readonly System.Collections.Generic.Dictionary<long, int> PrivacyCooldown = new();
-
-    static void TickPair(Pawn a, Pawn b)
-    {
-        MaybePrivacyInteraction(a, b);
-        GameComponent_SiblingBond gc = GameComponent_SiblingBond.Instance;
-        if (gc == null) return;
-        GameComponent_SiblingBond.PairRecord rec = gc.GetOrCreate(a, b);
+        MaybePrivacyInteraction(gc, a, b);
         if (SiblingBondUtility.MutualHolokeys(a, b))
         {
             if (rec.mutualKeySinceDay < 0) rec.mutualKeySinceDay = GenDate.DaysPassed;
@@ -198,23 +180,22 @@ public static class SiblingBondSocialHelper
 
     static void TryMilestones(Pawn a, Pawn b, GameComponent_SiblingBond.PairRecord rec)
     {
-        long key = SiblingBondUtility.GetPairKey(a, b);
         int days = GenDate.DaysPassed - rec.romanceStartDay;
-        if (days >= SiblingBondUtility.BondedMinDaysTogether && !MilestoneYearNotified.Contains(key))
+        if (days >= SiblingBondUtility.BondedMinDaysTogether && !rec.milestoneYearNotified)
         {
-            MilestoneYearNotified.Add(key);
-            gcNotify(a, b, "MilkCum.SiblingBond.MilestoneYear", MilkCumDefOf.MilkCum_SiblingMilestoneYear, ArchiveCodes.MilestoneYear);
+            rec.milestoneYearNotified = true;
+            GcNotify(a, b, "MilkCum.SiblingBond.MilestoneYear", MilkCumDefOf.MilkCum_SiblingMilestoneYear, ArchiveCodes.MilestoneYear);
         }
         if (rec.mutualKeySinceDay >= 0
             && GenDate.DaysPassed - rec.mutualKeySinceDay >= SiblingBondUtility.KeyMilestoneDays
-            && !MilestoneKeyNotified.Contains(key))
+            && !rec.milestoneKeyNotified)
         {
-            MilestoneKeyNotified.Add(key);
-            gcNotify(a, b, "MilkCum.SiblingBond.MilestoneKeySeason", MilkCumDefOf.MilkCum_SiblingMilestoneKey, ArchiveCodes.MilestoneKeySeason);
+            rec.milestoneKeyNotified = true;
+            GcNotify(a, b, "MilkCum.SiblingBond.MilestoneKeySeason", MilkCumDefOf.MilkCum_SiblingMilestoneKey, ArchiveCodes.MilestoneKeySeason);
         }
     }
 
-    static void gcNotify(Pawn a, Pawn b, string msgKey, ThoughtDef thought, int archiveCode)
+    static void GcNotify(Pawn a, Pawn b, string msgKey, ThoughtDef thought, int archiveCode)
     {
         Messages.Message(msgKey.Translate(a.LabelShort, b.LabelShort), MessageTypeDefOf.PositiveEvent);
         GainSocial(a, thought, b);
@@ -225,37 +206,47 @@ public static class SiblingBondSocialHelper
     static void TryReunion(Pawn a, Pawn b, GameComponent_SiblingBond.PairRecord rec)
     {
         int day = GenDate.DaysPassed;
-        TrackPresence(a, day);
-        TrackPresence(b, day);
-        bool aAway = WasAway(a, day);
-        bool bAway = WasAway(b, day);
+        InitPresenceDay(rec);
+        bool aAway = WasAway(rec, a, day);
+        bool bAway = WasAway(rec, b, day);
         if (!aAway && !bAway && a.Map == b.Map)
         {
-            if (LastAway(a) >= SiblingBondUtility.ReunionAwayDays || LastAway(b) >= SiblingBondUtility.ReunionAwayDays)
+            if (LastAway(rec, a, day) >= SiblingBondUtility.ReunionAwayDays
+                || LastAway(rec, b, day) >= SiblingBondUtility.ReunionAwayDays)
             {
                 GainSocial(a, MilkCumDefOf.MilkCum_SiblingReunion, b);
                 GainSocial(b, MilkCumDefOf.MilkCum_SiblingReunion, a);
                 GameComponent_SiblingBond.Instance?.RecordArchive(ArchiveCodes.Reunion, a, b);
             }
-            LastMapPresenceDay[a.thingIDNumber] = day;
-            LastMapPresenceDay[b.thingIDNumber] = day;
+            SetPresenceDay(rec, a, day);
+            SetPresenceDay(rec, b, day);
         }
     }
 
-    static void TrackPresence(Pawn p, int day)
+    static void InitPresenceDay(GameComponent_SiblingBond.PairRecord rec)
     {
-        if (!LastMapPresenceDay.ContainsKey(p.thingIDNumber))
-            LastMapPresenceDay[p.thingIDNumber] = day;
+        int day = GenDate.DaysPassed;
+        if (rec.presenceLoDay < 0) rec.presenceLoDay = day;
+        if (rec.presenceHiDay < 0) rec.presenceHiDay = day;
     }
 
-    static bool WasAway(Pawn p, int day)
-        => day - PresenceDay(p, day) >= SiblingBondUtility.ReunionAwayDays;
+    static bool IsLoPawn(GameComponent_SiblingBond.PairRecord rec, Pawn p)
+        => p.thingIDNumber == (int)(rec.pairKey >> 32);
 
-    static int LastAway(Pawn p)
-        => GenDate.DaysPassed - PresenceDay(p, GenDate.DaysPassed);
+    static int PresenceDay(GameComponent_SiblingBond.PairRecord rec, Pawn p)
+        => IsLoPawn(rec, p) ? rec.presenceLoDay : rec.presenceHiDay;
 
-    static int PresenceDay(Pawn p, int fallback)
-        => LastMapPresenceDay.TryGetValue(p.thingIDNumber, out int v) ? v : fallback;
+    static void SetPresenceDay(GameComponent_SiblingBond.PairRecord rec, Pawn p, int day)
+    {
+        if (IsLoPawn(rec, p)) rec.presenceLoDay = day;
+        else rec.presenceHiDay = day;
+    }
+
+    static bool WasAway(GameComponent_SiblingBond.PairRecord rec, Pawn p, int day)
+        => day - PresenceDay(rec, p) >= SiblingBondUtility.ReunionAwayDays;
+
+    static int LastAway(GameComponent_SiblingBond.PairRecord rec, Pawn p, int day)
+        => day - PresenceDay(rec, p);
 
     static void TryCoSleep(Pawn a, Pawn b)
     {
@@ -317,7 +308,8 @@ public static class SiblingBondSocialHelper
         GainSocial(patient, MilkCumDefOf.MilkCum_SiblingCrisisCare, rescuer);
         var gc = GameComponent_SiblingBond.Instance;
         if (gc == null) return;
-        GameComponent_SiblingBond.PairRecord rec = gc.GetOrCreate(rescuer, patient);
+        if (!gc.TryGet(rescuer, patient, out GameComponent_SiblingBond.PairRecord rec))
+            rec = gc.GetOrCreate(rescuer, patient);
         rec.rescueCount++;
         gc.RecordArchive(ArchiveCodes.Rescue, rescuer, patient);
     }
@@ -329,14 +321,15 @@ public static class SiblingBondSocialHelper
         return 0.25f;
     }
 
-    static void MaybePrivacyInteraction(Pawn a, Pawn b)
+    static void MaybePrivacyInteraction(GameComponent_SiblingBond gc, Pawn a, Pawn b)
     {
+        if (gc == null) return;
         if (!SiblingBondEnvironmentHelper.SameRoom(a, b) && !SiblingBondEnvironmentHelper.ShareBed(a, b))
             return;
         long k = SiblingBondUtility.GetPairKey(a, b);
         int now = Find.TickManager.TicksGame;
-        if (PrivacyCooldown.TryGetValue(k, out int until) && until > now) return;
-        PrivacyCooldown[k] = now + 3500;
+        if (gc.TryPrivacyCooldown(k, now, out int until) && until > now) return;
+        gc.SetPrivacyCooldown(k, now + 3500);
         OnPrivacyInteraction(a, b);
     }
 

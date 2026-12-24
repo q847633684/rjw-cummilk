@@ -1,3 +1,4 @@
+using MilkCum.Milk.Comps;
 using RimWorld;
 using Verse;
 
@@ -8,22 +9,11 @@ public static class SiblingBondIngestGate
     public static void Apply(ref bool allow, Pawn eater, Thing food)
     {
         if (!allow || eater == null || food == null) return;
-        int prodId = SiblingExclusivityHelper.ProducerIdFromProduct(food);
-        if (prodId <= 0) return;
-        Pawn producer = FindProducer(prodId);
-        if (producer == null || producer == eater) return;
+        Pawn producer = food.TryGetComp<CompShowProducer>()?.producer;
+        if (producer == null || producer.Destroyed || producer == eater) return;
         if (!SiblingExclusivityHelper.IsOutsiderBlocked(eater, producer, SiblingExclusivityHelper.BlockContext.IngestFluid, food))
             return;
         allow = false;
-    }
-
-    static Pawn FindProducer(int thingId)
-    {
-        foreach (Pawn p in PawnsFinder.AllMapsWorldAndTemporary_Alive)
-        {
-            if (p.thingIDNumber == thingId) return p;
-        }
-        return null;
     }
 
     public static void NotifyIngested(Thing food, Pawn ingester)

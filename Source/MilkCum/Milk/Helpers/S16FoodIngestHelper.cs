@@ -32,9 +32,9 @@ public static class S16FoodIngestHelper
         var mem = ingester.needs?.mood?.thoughts?.memories;
         if (mem == null) return;
 
-        ThoughtDef comfort = DefDatabase<ThoughtDef>.GetNamedSilentFail("MilkCum_GirlCumScentComfort");
-        ThoughtDef awkward = DefDatabase<ThoughtDef>.GetNamedSilentFail("MilkCum_GirlCumScentAwkward");
-        ThoughtDef mild = DefDatabase<ThoughtDef>.GetNamedSilentFail("MilkCum_GirlCumScentComfortMild");
+        ThoughtDef comfort = MilkCumDefOf.MilkCum_GirlCumScentComfort;
+        ThoughtDef awkward = MilkCumDefOf.MilkCum_GirlCumScentAwkward;
+        ThoughtDef mild = MilkCumDefOf.MilkCum_GirlCumScentComfortMild;
 
         if (producer == ingester || producer.IsLovePartnerOf(ingester))
         {
