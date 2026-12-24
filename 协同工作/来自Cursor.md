@@ -4,6 +4,12 @@
 
 当前仓库状态（HEAD、已落地、待办、明确不做）请以 **`STATUS.md`** 与 **`待办-代码重构与接入原版清单.md`** 为准，已完成的 12 份历史设计提案与旧待办已归档清理。
 
+## 本轮同步（2026-12-24 10:44 北京时间）
+
+- **SiblingBond `TryReunion` 逻辑修复**：去掉 `!aAway && !bAway`（与 `LastAway ≥ 2` 日重逢互斥）；同图 `a.Map == b.Map` 时仅按 `LastAway` 判定重逢并刷新 `presence*Day`；删除未用 `WasAway`。
+- **分支**：`temp/local-20261221`；**编译**：`dotnet build -c 1.7 -m:1` 0 错误。**提交** `3234c64a`（含 `MilkCum.dll`），已推送 `origin/temp/local-20261221`。
+- `来自Gemini.md` 未改。
+
 ## 本轮同步（2026-12-24 10:41 北京时间）
 
 - **乳池分配（OPT）**：全仓去掉热路径无参 `GetBreastPoolEntries()` 分配；`HasBreastPoolEntries` / scratch 列表 / `CompMilkCumMilkable.OpBreastPoolEntries()`；玩法与抽排顺序不变。**提交** `9d03ae76`（含 `MilkCum.dll`），已推送。
@@ -15,7 +21,7 @@
   5. 仪式/排他/Debug/Gizmo 查询改 `TryGet`；社交记忆 `TryGainMemory(mem, other)`；Debug 补 `PawnHelper.IsValidForRomance`。
   6. `S16FoodIngestHelper` / `VibratorPhysiologyMaintainHelper` Def 改 `MilkCumDefOf`（GirlCum 气味 Thought、Cumpilation 兴奋 Hediff、`MilkCum_Lubricated`）。
   7. `PiercingSiteJewelryEffectExtension.ForHediff`：`Dictionary<HediffDef, …>` 缓存合并结果，重复调用零分配零查库。
-- **分支**：`temp/local-20261221`；**编译**：`dotnet build -c 1.7 -m:1` 0 错误（RJW 1.6 fallback）。**提交** `780bf6e2`（含 `MilkCum.dll`），已推送 `origin/temp/local-20261221`。
+- **分支**：`temp/local-20261221`；**编译**：`dotnet build -c 1.7 -m:1` 0 错误（RJW 1.6 fallback）。**提交** `18f0ed6f`（含 `MilkCum.dll`），已推送 `origin/temp/local-20261221`。
 - `来自Gemini.md` 未改。
 - **仍延后**：总清单 `6.3` 翻译占位符、SiblingBond #15–#56 扩写、**FamilyDaily**（协同工作无方案）。
 
