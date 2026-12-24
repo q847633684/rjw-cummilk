@@ -207,9 +207,7 @@ public static class SiblingBondSocialHelper
     {
         int day = GenDate.DaysPassed;
         InitPresenceDay(rec);
-        bool aAway = WasAway(rec, a, day);
-        bool bAway = WasAway(rec, b, day);
-        if (!aAway && !bAway && a.Map == b.Map)
+        if (a.Map == b.Map)
         {
             if (LastAway(rec, a, day) >= SiblingBondUtility.ReunionAwayDays
                 || LastAway(rec, b, day) >= SiblingBondUtility.ReunionAwayDays)
@@ -241,9 +239,6 @@ public static class SiblingBondSocialHelper
         if (IsLoPawn(rec, p)) rec.presenceLoDay = day;
         else rec.presenceHiDay = day;
     }
-
-    static bool WasAway(GameComponent_SiblingBond.PairRecord rec, Pawn p, int day)
-        => day - PresenceDay(rec, p) >= SiblingBondUtility.ReunionAwayDays;
 
     static int LastAway(GameComponent_SiblingBond.PairRecord rec, Pawn p, int day)
         => day - PresenceDay(rec, p);
