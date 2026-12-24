@@ -8,7 +8,7 @@
 
 - **RJW rjw7 / 1.6 双兼容**：rjw7 将拘束迁入 `rjw.Modules.Bondage`（`bondage_gear*`、`CompUnlockBondageGear`、`CompHoloCryptoStamped`）；`RJW_BONDAGE_IN_MODULES` 由 `MilkCum.csproj` 按 `RJWPath` 自动开关 + `RjwBondageGlobalUsings.cs`；Harmony `TypeByName` 双路径；`GenitalStateSync` 改用 `GetNamedSilentFail("RJW_Fertility")` 替代 `xxx.reproduction`。
 - **编译**：日常 `dotnet build -c 1.7 -m:1` **0 错误**（1.6 DLL）；`-p:RJWPath=<rjw7-worktree RJW.dll>` **0 错误**。未改 `Directory.Build.props` 门禁；未拷 DLL 进 `Mods\rjw`。
-- **提交**见 hash + `MilkCum.dll`（日常 1.6 产物），`origin/main`。
+- **提交** `27a56f80` + `MilkCum.dll`（日常 1.6 产物），已推送 `origin/main`。
 
 ## 本轮同步（2026-12-24 11:33 北京时间）
 
