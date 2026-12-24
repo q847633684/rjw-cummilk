@@ -10,7 +10,7 @@
 - **Harmony 1.7** 仍保持：`EndJobWith` / `TryExecute` / Tooltip `FieldInfo` 缓存（见 `12232cdc`）。
 - **删文件**：`ModInitializer.cs`（上轮）— ACI 初始化并入 `MilkCumBootstrap.Init()`，去掉无效 retry 日志。
 - **未动**：#34/#48/#57–#62、婴儿/生育/克隆、`来自Gemini.md`、`rjw-zh`。
-- **编译** 0 错误。**提交**见 hash + `MilkCum.dll`，`origin/main`。
+- **编译** 0 错误。**提交** `6196c49b` + `MilkCum.dll`，已推送 `origin/main`。
 
 ## 本轮同步（2026-12-24 11:20 北京时间）
 
