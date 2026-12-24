@@ -11,7 +11,7 @@
 - **StartupThingDefScan**：移除 `OnPostLoadLong += CompMilkCumMilkableInjector.Apply`（与 `EnsureScanned` 内 `ApplyToDef` **重复全表扫描**，已去掉后者路径）。
 - **性能小改**：`GameComponent_SiblingBond` `_spawnedScratch` 复用；`FindPawnById` / `FamilyDaily.FindPawn` 改 foreach 早退。
 - **未动**：#34/#48/#57–#62、婴儿/生育/克隆、`来自Gemini.md`、`rjw-zh`。
-- **编译** 0 错误。**提交**见 hash + `MilkCum.dll`，`origin/main`。
+- **编译** 0 错误。**提交** `12232cdc` + `MilkCum.dll`，已推送 `origin/main`。
 
 ## 本轮同步（2026-12-24 11:15 北京时间）
 
