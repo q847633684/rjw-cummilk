@@ -1,6 +1,7 @@
 using System;
 using MilkCum.Milk.Helpers;
 using MilkCum.Milk.Data;
+using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -10,11 +11,13 @@ public class Dialog_GeneConfig : Window
     private readonly Gene_MilkTypeData gene_MilkType;
     private readonly Action<Gene_MilkTypeData> onConfirm;
     private static readonly Vector2 ButtonSize = new(120f, 32f);
+    const float RowH = 28f;
+    const float IconSize = 112f;
     string cpxBuffer;
     string metBuffer;
     string arcBuffer;
 
-    public override Vector2 InitialSize => new(280f, 450f);
+    public override Vector2 InitialSize => new(400f, 460f);
     public Dialog_GeneConfig(Action<Gene_MilkTypeData> onConfirm, Gene_MilkTypeData gene_MilkType = null)
     {
         this.onConfirm = onConfirm;
@@ -39,55 +42,104 @@ public class Dialog_GeneConfig : Window
             isEnterPressed = true;
             Event.current.Use();
         }
-        Rect iconRect = new(inRect.x, inRect.y + 10f, 128f, 128f);
+
+        float y = inRect.y + 8f;
+        float x = inRect.x;
+        float w = inRect.width;
+
+        Rect iconRect = new(x, y, IconSize, IconSize);
         Widgets.DrawTextureFitted(iconRect, TextureHelper.XenoBG, 1f);
         Widgets.DrawTextureFitted(iconRect, TextureHelper.milkBG, 1f);
-        if (this.gene_MilkType.ThingDef != null)
-            Widgets.ThingIcon(iconRect.ContractedBy(iconRect.width / 4f), this.gene_MilkType.ThingDef);
+        if (gene_MilkType.ThingDef != null)
+            Widgets.ThingIcon(iconRect.ContractedBy(iconRect.width / 4f), gene_MilkType.ThingDef);
 
-        Rect iconSideRect = new(inRect.x + iconRect.width, inRect.y + 10f, inRect.width - iconRect.width, ButtonSize.y);
-        string thingButtonText = this.gene_MilkType.ThingDef?.LabelCap ?? Lang.ClickToSelect;
-        if (Widgets.ButtonText(iconSideRect, thingButtonText))
+        Rect pickRect = new(x + IconSize + 6f, y, w - IconSize - 6f, ButtonSize.y);
+        string thingButtonText = gene_MilkType.ThingDef?.LabelCap ?? Lang.ClickToSelect;
+        if (Widgets.ButtonText(pickRect, thingButtonText))
             Find.WindowStack.Add(new Window_Search(gene_MilkType.SetMilkType));
 
-        iconSideRect.y += ButtonSize.y;
-        Widgets.DrawTextureFitted(iconSideRect.LeftPartPixels(ButtonSize.y), TextureHelper.complexity, 1f);
-        Widgets.TextFieldNumeric<int>(iconSideRect.RightPartPixels(iconSideRect.width - ButtonSize.y), ref this.gene_MilkType.biostatCpx, ref cpxBuffer, -50, 50);
+        y += IconSize + 6f;
+        y = DrawBiostatRow(inRect, y, "Complexity", "ComplexityDesc", -50, 50,
+            TextureHelper.complexity, ref gene_MilkType.biostatCpx, ref cpxBuffer);
+        y = DrawBiostatRow(inRect, y, "Metabolism", "MetabolismDesc", -50, 50,
+            TextureHelper.metabolism, ref gene_MilkType.biostatMet, ref metBuffer);
+        y = DrawBiostatRow(inRect, y, "ArchitesRequired", "ArchitesRequiredDesc", 0, 100,
+            TextureHelper.archite, ref gene_MilkType.biostatArc, ref arcBuffer);
 
-        iconSideRect.y += ButtonSize.y;
-        Widgets.DrawTextureFitted(iconSideRect.LeftPartPixels(ButtonSize.y), TextureHelper.metabolism, 1f);
-        Widgets.TextFieldNumeric<int>(iconSideRect.RightPartPixels(iconSideRect.width - ButtonSize.y), ref this.gene_MilkType.biostatMet, ref metBuffer, -50, 50);
+        y += 4f;
+        y = DrawSectionHeader(inRect, y, Lang.MilkAmount);
+        y = DrawGeneSliderRow(inRect, y, "MilkCum.GeneConfigOffset".Translate(),
+            ref gene_MilkType.milkAmountOffset, new FloatRange(-5f, 5f), -1f, OffsetLabel);
+        y = DrawGeneSliderRow(inRect, y, "MilkCum.GeneConfigFactor".Translate(),
+            ref gene_MilkType.milkAmountFactor, new FloatRange(0f, 5f), 0.01f, FactorLabel);
 
-        iconSideRect.y += ButtonSize.y;
-        Widgets.DrawTextureFitted(iconSideRect.LeftPartPixels(ButtonSize.y), TextureHelper.archite, 1f);
-        Widgets.TextFieldNumeric<int>(iconSideRect.RightPartPixels(iconSideRect.width - ButtonSize.y), ref this.gene_MilkType.biostatArc, ref arcBuffer, 0, 100);
+        y += 2f;
+        y = DrawSectionHeader(inRect, y, Lang.Join(Lang.Lactating, Lang.Efficiency));
+        y = DrawGeneSliderRow(inRect, y, "MilkCum.GeneConfigOffset".Translate(),
+            ref gene_MilkType.milkEfficiencyOffset, new FloatRange(-5f, 5f), -1f, OffsetLabel);
+        y = DrawGeneSliderRow(inRect, y, "MilkCum.GeneConfigFactor".Translate(),
+            ref gene_MilkType.milkEfficiencyFactor, new FloatRange(0f, 5f), 0.01f, FactorLabel);
 
-        Rect lineRect = new(inRect.x, iconSideRect.yMax, inRect.width, ButtonSize.y);
-        Widgets.Label(lineRect, Lang.MilkAmount);
-        lineRect.y += ButtonSize.y;
-        SettingsUi.Slider(lineRect, ref this.gene_MilkType.milkAmountOffset, new FloatRange(-5f, 5f), -1f, (this.gene_MilkType.milkAmountOffset >= 0f ? "+" : "") + this.gene_MilkType.milkAmountOffset.ToStringByStyle(ToStringStyle.PercentOne));
-        lineRect.y += ButtonSize.y;
-        SettingsUi.Slider(lineRect, ref this.gene_MilkType.milkAmountFactor, new FloatRange(0f, 5f), 0.01f, "x" + this.gene_MilkType.milkAmountFactor.ToStringByStyle(ToStringStyle.PercentZero));
-        lineRect.y += ButtonSize.y;
-        Widgets.Label(lineRect, Lang.Join(Lang.Lactating, Lang.Efficiency));
-        lineRect.y += ButtonSize.y;
-        SettingsUi.Slider(lineRect, ref this.gene_MilkType.milkEfficiencyOffset, new FloatRange(-5f, 5f), -1f, (this.gene_MilkType.milkEfficiencyOffset >= 0f ? "+" : "") + this.gene_MilkType.milkEfficiencyOffset.ToStringByStyle(ToStringStyle.PercentOne));
-        lineRect.y += ButtonSize.y;
-        SettingsUi.Slider(lineRect, ref this.gene_MilkType.milkEfficiencyFactor, new FloatRange(0f, 5f), 0.01f, "x" + this.gene_MilkType.milkEfficiencyFactor.ToStringByStyle(ToStringStyle.PercentZero));
+        float footerTop = inRect.yMax - ButtonSize.y - 10f;
+        Rect previewRect = new(x, footerTop - RowH - 4f, w, RowH);
+        string amountEq = gene_MilkType.EquivalentMilkAmountMultiplier().ToStringByStyle(ToStringStyle.PercentZero);
+        string effEq = gene_MilkType.EquivalentMilkEfficiencyMultiplier().ToStringByStyle(ToStringStyle.PercentZero);
+        Widgets.Label(previewRect, "MilkCum.GeneConfigEquivPreview".Translate(amountEq, effEq));
 
-        Rect cancelRect = inRect;
-        cancelRect.width = inRect.width / 2f - 5f;
-        cancelRect.yMin = inRect.yMax - ButtonSize.y - 10f;
+        Rect cancelRect = new(x, footerTop, w / 2f - 5f, ButtonSize.y);
         if (Widgets.ButtonText(cancelRect, Lang.Cancel))
             Find.WindowStack.TryRemove(this);
 
-        Rect confirmRect = inRect;
-        confirmRect.xMin = cancelRect.xMax + 10f;
-        confirmRect.yMin = inRect.yMax - ButtonSize.y - 10f;
+        Rect confirmRect = new(cancelRect.xMax + 10f, footerTop, w / 2f - 5f, ButtonSize.y);
         if (Widgets.ButtonText(confirmRect, Lang.Confirm) || isEnterPressed)
         {
             onConfirm?.Invoke(gene_MilkType);
             Find.WindowStack.TryRemove(this);
         }
+    }
+
+    static float DrawSectionHeader(Rect inRect, float y, string title)
+    {
+        Rect r = new(inRect.x, y, inRect.width, RowH);
+        Text.Font = GameFont.Tiny;
+        GUI.color = Color.gray;
+        Widgets.Label(r, title);
+        GUI.color = Color.white;
+        Text.Font = GameFont.Small;
+        return y + RowH;
+    }
+
+    static string OffsetLabel(float v) =>
+        (v >= 0f ? "+" : "") + v.ToStringByStyle(ToStringStyle.PercentOne);
+
+    static string FactorLabel(float v) => "×" + v.ToStringByStyle(ToStringStyle.PercentZero);
+
+    float DrawBiostatRow(Rect inRect, float y, string labelKey, string tipKey, int min, int max,
+        Texture2D icon, ref int value, ref string buffer)
+    {
+        Rect row = new(inRect.x, y, inRect.width, RowH);
+        Rect labelRect = row.LeftPartPixels(200f);
+        string label = labelKey.Translate() + " " + "MilkCum.GeneConfigBiostatRange".Translate(min, max);
+        Widgets.Label(labelRect, label);
+        TooltipHandler.TipRegion(labelRect, tipKey.Translate());
+
+        Rect iconRect = new(row.x + 202f, row.y, RowH, RowH);
+        Widgets.DrawTextureFitted(iconRect, icon, 1f);
+        Rect fieldRect = new(iconRect.xMax + 4f, row.y, row.xMax - iconRect.xMax - 4f, RowH);
+        Widgets.TextFieldNumeric(fieldRect, ref value, ref buffer, min, max);
+        return y + RowH + 2f;
+    }
+
+    float DrawGeneSliderRow(Rect inRect, float y, string rowLabel, ref float value, FloatRange range, float roundTo,
+        Func<float, string> valueLabel)
+    {
+        Rect row = new(inRect.x, y, inRect.width, RowH);
+        Rect lab = row.LeftPartPixels(72f);
+        Widgets.Label(lab, rowLabel);
+        Rect val = new(row.xMax - 64f, row.y, 64f, RowH);
+        Widgets.Label(val, valueLabel(value));
+        Rect slider = new(lab.xMax + 4f, row.y + 4f, val.xMin - lab.xMax - 8f, RowH - 4f);
+        SettingsUi.Slider(slider, ref value, range, roundTo);
+        return y + RowH + 2f;
     }
 }

@@ -74,6 +74,22 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (lact != null && chargeTake > DualMilkStoreMath.Epsilon)
             charged = lact.DrainChargeNutrition(chargeTake);
 
+        Dictionary<string, float> chargeSideWeightSnapshot = null;
+        if (chargeTake > DualMilkStoreMath.Epsilon && poolTake > DualMilkStoreMath.Epsilon)
+        {
+            var weightEntries = Pawn.GetBreastPoolEntries();
+            if (weightEntries.Count > 0)
+            {
+                chargeSideWeightSnapshot = new Dictionary<string, float>(weightEntries.Count);
+                for (int i = 0; i < weightEntries.Count; i++)
+                {
+                    string key = weightEntries[i].Key;
+                    if (string.IsNullOrEmpty(key)) continue;
+                    chargeSideWeightSnapshot[key] = GetFullnessForKey(key);
+                }
+            }
+        }
+
         float poolDrained = 0f;
         if (poolTake > DualMilkStoreMath.Epsilon)
         {
@@ -95,7 +111,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         // Charge 份额摊到现有侧，供泵/挤奶按侧分瓶与会话退奶；无侧时仅靠 total 回退
         if (chargePoolEq > DualMilkStoreMath.Epsilon)
         {
-            AttributeChargeDrainToSides(chargePoolEq, drainedKeys, drainedAmounts, recordSession);
+            AttributeChargeDrainToSides(chargePoolEq, drainedKeys, drainedAmounts, recordSession, chargeSideWeightSnapshot);
         }
 
         float effectivePool = chargePoolEq + poolDrained;
@@ -111,18 +127,24 @@ public partial class CompMilkCumMilkable : CompMilkable
         return Mathf.Min(want, effectivePool);
     }
 
-    void AttributeChargeDrainToSides(float chargePoolEq, List<string> drainedKeys, Dictionary<string, float> drainedAmounts, bool recordSession)
+    void AttributeChargeDrainToSides(
+        float chargePoolEq,
+        List<string> drainedKeys,
+        Dictionary<string, float> drainedAmounts,
+        bool recordSession,
+        Dictionary<string, float> fullnessWeightSnapshot = null)
     {
         var entries = Pawn?.GetBreastPoolEntries();
         if (entries == null || entries.Count == 0) return;
         float weightSum = 0f;
         for (int i = 0; i < entries.Count; i++)
-            weightSum += Mathf.Max(0.01f, GetFullnessForKey(entries[i].Key));
+            weightSum += ChargeSideWeight(entries[i].Key, fullnessWeightSnapshot);
+        if (weightSum <= DualMilkStoreMath.Epsilon) return;
         for (int i = 0; i < entries.Count; i++)
         {
             string key = entries[i].Key;
             if (string.IsNullOrEmpty(key)) continue;
-            float w = Mathf.Max(0.01f, GetFullnessForKey(key)) / weightSum;
+            float w = ChargeSideWeight(key, fullnessWeightSnapshot) / weightSum;
             float part = chargePoolEq * w;
             if (part <= DualMilkStoreMath.Epsilon) continue;
             if (drainedKeys != null && !drainedKeys.Contains(key))
@@ -137,6 +159,15 @@ public partial class CompMilkCumMilkable : CompMilkable
             if (recordSession)
                 RecordSessionDrain(key, part);
         }
+    }
+
+    float ChargeSideWeight(string key, Dictionary<string, float> fullnessWeightSnapshot)
+    {
+        if (!string.IsNullOrEmpty(key)
+            && fullnessWeightSnapshot != null
+            && fullnessWeightSnapshot.TryGetValue(key, out float snap))
+            return Mathf.Max(0.01f, snap);
+        return Mathf.Max(0.01f, GetFullnessForKey(key));
     }
 
     /// <summary>刷新排奶时刻。fromWorkGather：工单挤奶同时记 lastWorkGatherTick。</summary>

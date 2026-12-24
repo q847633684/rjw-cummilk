@@ -5,6 +5,7 @@ using HarmonyLib;
 using MilkCum.Core;
 using MilkCum.Milk.Helpers;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace MilkCum.Milk.Data;
@@ -85,6 +86,14 @@ public class Gene_MilkTypeData : IExposable
         this.milkEfficiencyFactor = other.milkEfficiencyFactor;
         this.milkAmountFactor = other.milkAmountFactor;
     }
+    /// <summary>与设置页展示一致的等效产奶量倍率（(1+偏移)×倍率）。</summary>
+    public float EquivalentMilkAmountMultiplier() =>
+        Mathf.Max(0f, 1f + milkAmountOffset) * milkAmountFactor;
+
+    /// <summary>与设置页展示一致的等效泌乳效率倍率。</summary>
+    public float EquivalentMilkEfficiencyMultiplier() =>
+        Mathf.Max(0f, 1f + milkEfficiencyOffset) * milkEfficiencyFactor;
+
     public string StatSummary()
     {
         string str = "";

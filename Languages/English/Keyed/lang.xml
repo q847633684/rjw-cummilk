@@ -47,6 +47,10 @@
     <MilkCum.SubTab.IdentityAndMenu>Identity &amp; menu</MilkCum.SubTab.IdentityAndMenu>
     <MilkCum.SubTab.RJW>RJW</MilkCum.SubTab.RJW>
     <MilkCum.SubTab.GenesAndAdvanced>Genes &amp; advanced</MilkCum.SubTab.GenesAndAdvanced>
+    <MilkCum.GeneConfigBiostatRange>({0}…{1})</MilkCum.GeneConfigBiostatRange>
+    <MilkCum.GeneConfigOffset>Offset</MilkCum.GeneConfigOffset>
+    <MilkCum.GeneConfigFactor>Multiplier</MilkCum.GeneConfigFactor>
+    <MilkCum.GeneConfigEquivPreview>Equivalent multipliers (live): milk amount {0} · lactation efficiency {1}</MilkCum.GeneConfigEquivPreview>
     <MilkCum.SubTab.BreastPool>Breast &amp; pool</MilkCum.SubTab.BreastPool>
     <MilkCum.BreastfeedOverviewDesc>Three layers: (1) this page — race feed targets; (2) Milk table — Can be fed; (3) Specify — self hand/machine and others suckle / hand / machine / eat. Industrial milking uses hand/machine lists; suckling uses suckle list.</MilkCum.BreastfeedOverviewDesc>
     <MilkCum.LactationExtraNutritionFactor>Lactation extra hunger: {0} (0=off, 150=1:1, 300=double)</MilkCum.LactationExtraNutritionFactor>

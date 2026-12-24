@@ -47,6 +47,10 @@
     <MilkCum.SubTab.IdentityAndMenu>身份与菜单</MilkCum.SubTab.IdentityAndMenu>
     <MilkCum.SubTab.RJW>RJW</MilkCum.SubTab.RJW>
     <MilkCum.SubTab.GenesAndAdvanced>基因与高级</MilkCum.SubTab.GenesAndAdvanced>
+    <MilkCum.GeneConfigBiostatRange>（{0}～{1}）</MilkCum.GeneConfigBiostatRange>
+    <MilkCum.GeneConfigOffset>偏移</MilkCum.GeneConfigOffset>
+    <MilkCum.GeneConfigFactor>倍率</MilkCum.GeneConfigFactor>
+    <MilkCum.GeneConfigEquivPreview>等效倍率预览：产奶量 {0} · 泌乳效率 {1}</MilkCum.GeneConfigEquivPreview>
     <MilkCum.SubTab.BreastPool>乳房与池</MilkCum.SubTab.BreastPool>
     <MilkCum.BreastfeedOverviewDesc>三层：①本页按种族开「谁可喂谁」；②产奶表「被喂食」管婴儿侧；③产奶表「指定」管自己手/机挤与他人吸/手/机/吃制品。工业挤奶看手/机名单，吸奶看吸奶名单。</MilkCum.BreastfeedOverviewDesc>
     <MilkCum.LactationExtraNutritionFactor>泌乳额外饥饿：{0}（0=关闭，150=1:1，300=双倍）</MilkCum.LactationExtraNutritionFactor>

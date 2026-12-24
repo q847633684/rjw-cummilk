@@ -4,6 +4,13 @@
 
 当前仓库状态（HEAD、已落地、待办、明确不做）请以 **`STATUS.md`** 与 **`待办-代码重构与接入原版清单.md`** 为准，已完成的 12 份历史设计提案与旧待办已归档清理。
 
+## 本轮同步（2026-12-24 09:31 北京时间）
+
+- **0.6.4 `Dialog_GeneConfig`**：窗口 `400×460`；复杂度/代谢/超凡原质完整标签、范围与 Biotech 原文 Tooltip；产奶量与泌乳效率分组，滑块旁常显当前值，底部等效倍率预览（`Gene_MilkTypeData.Equivalent*`）；`Window_Search` 未动。
+- **0.9.5 `DrainDualStore`**：`DrainForConsume` 前快照各侧水位，`AttributeChargeDrainToSides` 按快照权重分摊 Charge（扣池顺序未改）。
+- **分支**：`temp/local-20261221`；本地曾含提交 `3877f435`（仅改 `来自Gemini.md`，未改写历史）；本批代码提交见下条哈希。
+- **编译**：`dotnet build -c 1.7 -m:1` 0 错误（RJW 1.6 fallback）。**未进游戏验收**。
+
 ## 本轮同步（2026-12-24 09:17 北京时间）
 
 - **18.8 中低优先收尾**：`DefUtility` 增 Hediff/Thing 静默缓存；`KcdPiercingFluidAccessHelper` 改缓存 HediffDef；`FluidAccessSnapshot` 用 `FluidAccessNanoPartKind` + S16 `ThingDef[]` + `IsElectricMilkingJobOn` 替代 Job/defName 模糊匹配；`FamilyUtility` 亲密度改 `RelationshipDefOf`（未知关系仍 defName 子串回退）；`MeditationCalculator` 血统基因改 `DefUtility.GetGeneDef` 比较、`CountsAsMeditationTechBuilding` 收口建筑名；`MultiGenerationDetector` 改 `BloodlineUtility.HasStrongBloodGene`。
