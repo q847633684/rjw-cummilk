@@ -18,7 +18,8 @@ public static class Patch_BondageGearExtensions_HasLock
     public static bool Prepare()
     {
         if (!RjwBondageHelper.Active) return false;
-        Type t = AccessTools.TypeByName("rjw.bondage_gear_extensions");
+        Type t = AccessTools.TypeByName("rjw.Modules.Bondage.bondage_gear_extensions")
+                 ?? AccessTools.TypeByName("rjw.bondage_gear_extensions");
         _target = t != null ? AccessTools.Method(t, "has_lock", new[] { typeof(Apparel) }) : null;
         return _target != null;
     }
@@ -52,7 +53,8 @@ public static class Patch_CompUnlockBondageGear_DoEffect_Lockable
     public static bool Prepare()
     {
         if (!RjwBondageHelper.Active) return false;
-        Type t = AccessTools.TypeByName("rjw.CompUnlockBondageGear");
+        Type t = AccessTools.TypeByName("rjw.Modules.Bondage.CompUnlockBondageGear")
+                 ?? AccessTools.TypeByName("rjw.CompUnlockBondageGear");
         _target = t != null ? AccessTools.Method(t, "DoEffect", new[] { typeof(Pawn) }) : null;
         return _target != null;
     }

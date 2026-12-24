@@ -155,7 +155,8 @@ public static class GenitalStateSync
     {
         if (pawn == null) return 0f;
         float statFert = StatDefOf.Fertility != null ? pawn.GetStatValue(StatDefOf.Fertility) : 1f;
-        float rjwRepro = xxx.reproduction != null ? (pawn.health?.capacities?.GetLevel(xxx.reproduction) ?? 1f) : 1f;
+        PawnCapacityDef rjwFert = DefDatabase<PawnCapacityDef>.GetNamedSilentFail("RJW_Fertility");
+        float rjwRepro = rjwFert != null ? (pawn.health?.capacities?.GetLevel(rjwFert) ?? 1f) : 1f;
         float fert = StatDefOf.Fertility != null ? Mathf.Min(statFert, rjwRepro) : rjwRepro;
         if (fert <= 0.001f) return 0f;
         return Mathf.Clamp(fert, 0.05f, 1.35f);

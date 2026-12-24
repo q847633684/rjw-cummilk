@@ -157,9 +157,12 @@ public static class HarmonyPatchSelfCheck
                 AccessTools.Method(typeof(FoodUtility), nameof(FoodUtility.WillEat),
                     new[] { typeof(Pawn), typeof(ThingDef), typeof(Pawn), typeof(bool), typeof(bool) }),
                 "FoodUtility.WillEat(ThingDef)");
-            CheckPatched(harmony,
-                AccessTools.Method(typeof(rjw.CompUnlockBondageGear), nameof(rjw.CompUnlockBondageGear.DoEffect)),
-                "CompUnlockBondageGear.DoEffect");
+            Type compUnlock = AccessTools.TypeByName("rjw.Modules.Bondage.CompUnlockBondageGear")
+                ?? AccessTools.TypeByName("rjw.CompUnlockBondageGear");
+            MethodInfo compUnlockDoEffect = compUnlock != null
+                ? AccessTools.Method(compUnlock, "DoEffect", new[] { typeof(Pawn) })
+                : null;
+            CheckPatched(harmony, compUnlockDoEffect, "CompUnlockBondageGear.DoEffect");
 
             if (ModsConfig.BiotechActive)
             {

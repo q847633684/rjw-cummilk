@@ -1,6 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <!-- RJWPath 指向 rjw7 检出或 Mods\rjw\1.7 时打开模块命名空间兼容（不改 Directory.Build.props 日常门禁） -->
+    <_RjwBondageInModules Condition="$([System.String]::Copy('$(RJWPath)').Contains('rjw-rjw7-worktree'))">true</_RjwBondageInModules>
+    <_RjwBondageInModules Condition="$([System.String]::Copy('$(RJWPath)').Contains('\1.7\Assemblies\'))">true</_RjwBondageInModules>
+    <DefineConstants Condition="'$(_RjwBondageInModules)' == 'true'">$(DefineConstants);RJW_BONDAGE_IN_MODULES</DefineConstants>
     <AssemblyName>MilkCum</AssemblyName>
     <OutDir>$(OutDirBase)/Assemblies/</OutDir>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
