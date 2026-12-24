@@ -8,7 +8,7 @@
 
 - **0.6.4 `Dialog_GeneConfig`**：窗口 `400×460`；复杂度/代谢/超凡原质完整标签、范围与 Biotech 原文 Tooltip；产奶量与泌乳效率分组，滑块旁常显当前值，底部等效倍率预览（`Gene_MilkTypeData.Equivalent*`）；`Window_Search` 未动。
 - **0.9.5 `DrainDualStore`**：`DrainForConsume` 前快照各侧水位，`AttributeChargeDrainToSides` 按快照权重分摊 Charge（扣池顺序未改）。
-- **分支**：`temp/local-20261221`；本地曾含提交 `3877f435`（仅改 `来自Gemini.md`，未改写历史）；本批代码提交见下条哈希。
+- **分支**：`temp/local-20261221`；**提交** `70001eac` 已推送（其下仍有历史 `3877f435` 含 `来自Gemini.md` 等待办归档，未改写历史、本批未再提交该文件）。
 - **编译**：`dotnet build -c 1.7 -m:1` 0 错误（RJW 1.6 fallback）。**未进游戏验收**。
 
 ## 本轮同步（2026-12-24 09:17 北京时间）
