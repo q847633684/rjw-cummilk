@@ -4,6 +4,17 @@
 
 当前仓库状态（HEAD、已落地、待办、明确不做）请以 **`STATUS.md`** 与 **`待办-代码重构与接入原版清单.md`** 为准，已完成的 12 份历史设计提案与旧待办已归档清理。
 
+## 本轮同步（2026-12-24 10:29 北京时间）
+
+- **SiblingBond 五处修复**（基于 `e2870290` 线）：
+  1. `BondEmotionVector` 改为 `public sealed class : IExposable`；读档后 `PairRecord` / `ExposeData` 为 null 的 `loToHi`/`hiToLo` 补 `DefaultEmotion()`。
+  2. `GameComponent_SiblingBond.TryGet` 只读查询；`GetStatus`/`GetEmotion`/`GetStage`、`SiblingBondState.IsContractActive`/`DeepEmpathyEnabled`、`GetCareBonus`、`MutualLockUnlockGate` 查询路径不再 `GetOrCreate`。
+  3. `eventDedup` 按 `GenDate.DaysPassed` 换日 `Clear()`（`lastDedupDay`）。
+  4. `OnPawnDied` 改遍历死者 `DirectRelations` 找存活同胞伴侣；`TryGetAdultSiblingPartner` 补 `Fiance`。
+  5. `AppendGizmos` 前置 `FeatureEnabled` + 玩家殖民者 + 有效同胞伴侣，不满足直接 return。
+- **分支**：`temp/local-20261221`（HEAD 自 `e2870290`）；**编译**：`dotnet build -c 1.7 -m:1` 0 错误。**提交/推送**：见本轮哈希。
+- `来自Gemini.md` 未改。
+
 ## 本轮同步（2026-12-24 10:20 北京时间）
 
 - **成年同胞伴侣玩法（融合蓝图 B1–B5 落地）**：
