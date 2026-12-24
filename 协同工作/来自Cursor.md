@@ -15,7 +15,7 @@
   5. 仪式/排他/Debug/Gizmo 查询改 `TryGet`；社交记忆 `TryGainMemory(mem, other)`；Debug 补 `PawnHelper.IsValidForRomance`。
   6. `S16FoodIngestHelper` / `VibratorPhysiologyMaintainHelper` Def 改 `MilkCumDefOf`（GirlCum 气味 Thought、Cumpilation 兴奋 Hediff、`MilkCum_Lubricated`）。
   7. `PiercingSiteJewelryEffectExtension.ForHediff`：`Dictionary<HediffDef, …>` 缓存合并结果，重复调用零分配零查库。
-- **分支**：`temp/local-20261221`；**编译**：`dotnet build -c 1.7 -m:1` 0 错误（RJW 1.6 fallback）。**待推送**见本批提交哈希。
+- **分支**：`temp/local-20261221`；**编译**：`dotnet build -c 1.7 -m:1` 0 错误（RJW 1.6 fallback）。**提交** `780bf6e2`（含 `MilkCum.dll`），已推送 `origin/temp/local-20261221`。
 - `来自Gemini.md` 未改。
 - **仍延后**：总清单 `6.3` 翻译占位符、SiblingBond #15–#56 扩写、**FamilyDaily**（协同工作无方案）。
 
