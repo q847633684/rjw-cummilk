@@ -12,7 +12,7 @@
 - **SiblingBond 成年续做**：`SiblingBondAdultExtrasHelper`（#24 救援冲动、#28 同工镜像、#31 夜谈、#38 降口角）；`JobGiver_ComfortLactatingPartner` 同胞床边陪护；`MilkCum_SiblingGuardJealousy` 文案键。
 - **明确未动（用户现状）**：**#34、#48、#57–#62** 及生育/婴儿/克隆/`SiblingGenesCompat`/出生流水线相关代码——未改、未回滚。
 - **仍跳过/未勾选**：实机验收 4 项；#26/#29 UI 信物、#30 应急营养 Job、#45–#47 大机制、#54 外赠拒收等留后续。
-- **编译** `dotnet build -c 1.7 -m:1` 0 错误。**提交**见下条 hash（含 `MilkCum.dll`），已推送 `origin/main`。
+- **编译** `dotnet build -c 1.7 -m:1` 0 错误。**提交** `a5437fc9`（含 `MilkCum.dll`），已推送 `origin/main`。
 - `来自Gemini.md` 未改。
 
 ## 本轮同步（2026-12-24 10:49 北京时间）
