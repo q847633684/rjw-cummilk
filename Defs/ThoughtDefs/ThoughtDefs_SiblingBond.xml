@@ -201,6 +201,24 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
+        <defName>MilkCum_SiblingNightTalk</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>0.5</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li><label>night talk</label><description>Before sleep we spoke of old days—quiet warmth.</description><baseMoodEffect>3</baseMoodEffect><baseOpinionOffset>2</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_SiblingGuardJealousy</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>1</durationDays>
+        <stackLimit>2</stackLimit>
+        <stages>
+            <li><label>hands off</label><description>Someone meddled with my sibling-partner—I won't forget.</description><baseMoodEffect>-3</baseMoodEffect><baseOpinionOffset>-8</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
         <defName>MilkCum_SiblingMemorialGrief</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>15</durationDays>

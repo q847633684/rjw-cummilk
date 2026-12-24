@@ -345,15 +345,22 @@ public static class MeditationCalculator
         });
     }
 
+    static readonly Dictionary<string, bool> MeditationTechCache = new();
+
     static bool CountsAsMeditationTechBuilding(Building building)
     {
         if (building?.def == null) return false;
-        BuildingProperties props = building.def.building;
-        if (props != null && !props.isInert) return true;
         string name = building.def.defName;
-        if (string.IsNullOrEmpty(name)) return false;
-        if (name.Contains("Console", StringComparison.Ordinal)) return true;
-        return name.Contains("Computer", StringComparison.Ordinal);
+        if (!string.IsNullOrEmpty(name) && MeditationTechCache.TryGetValue(name, out bool cached))
+            return cached;
+        BuildingProperties props = building.def.building;
+        bool result = props != null && !props.isInert;
+        if (!result && !string.IsNullOrEmpty(name))
+            result = name.Contains("Console", StringComparison.Ordinal)
+                || name.Contains("Computer", StringComparison.Ordinal);
+        if (!string.IsNullOrEmpty(name))
+            MeditationTechCache[name] = result;
+        return result;
     }
 
     private static float GetEffectiveDistanceToThing(Pawn pawn, Thing thing)

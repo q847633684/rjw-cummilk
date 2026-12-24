@@ -157,6 +157,7 @@ public static class SiblingBondSocialHelper
         TryFacilityAnnoyance(a, b);
         TryPrivacyStripStress(a);
         TryPrivacyStripStress(b);
+        SiblingBondAdultExtrasHelper.TickPair(a, b, rec);
     }
 
     static void TryPrivacyStripStress(Pawn pawn)
@@ -299,6 +300,8 @@ public static class SiblingBondSocialHelper
             TryAddHediff(a, h);
             TryAddHediff(b, h);
         }
+        else
+            SiblingBondAdultExtrasHelper.TryNightTalk(a, b);
     }
 
     static void TryMatchingOutfit(Pawn a, Pawn b)

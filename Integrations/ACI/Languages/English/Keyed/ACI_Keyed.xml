@@ -107,4 +107,8 @@
 	<ACI.LegacyNotificationText>{0} is the product of sustained kin pairing across three generations.</ACI.LegacyNotificationText>
 	<ACI.RomanceForbiddenKinship>Kinship preferences forbid this relationship.</ACI.RomanceForbiddenKinship>
 	<ACI.RomanceForbiddenColony>Colony settings forbid this family relationship.</ACI.RomanceForbiddenColony>
+	<ACI.FamilyDaily.Atmosphere.Warm>Closely attached</ACI.FamilyDaily.Atmosphere.Warm>
+	<ACI.FamilyDaily.Atmosphere.Bonded>Close family bond</ACI.FamilyDaily.Atmosphere.Bonded>
+	<ACI.FamilyDaily.Atmosphere.Friction>Recent friction</ACI.FamilyDaily.Atmosphere.Friction>
+	<ACI.FamilyDaily.Atmosphere.SharedCrisis>Faced crisis together</ACI.FamilyDaily.Atmosphere.SharedCrisis>
 </LanguageData>

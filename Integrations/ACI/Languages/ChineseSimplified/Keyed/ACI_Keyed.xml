@@ -110,4 +110,8 @@
 	<ACI.LegacyNotificationText>{0} 是历经三代血亲传承诞生的纯血后裔。</ACI.LegacyNotificationText>
 	<ACI.RomanceForbiddenKinship>血亲观念禁止发展这段关系。</ACI.RomanceForbiddenKinship>
 	<ACI.RomanceForbiddenColony>殖民地设置禁止该亲属关系。</ACI.RomanceForbiddenColony>
+	<ACI.FamilyDaily.Atmosphere.Warm>彼此牵挂</ACI.FamilyDaily.Atmosphere.Warm>
+	<ACI.FamilyDaily.Atmosphere.Bonded>感情亲近的家人</ACI.FamilyDaily.Atmosphere.Bonded>
+	<ACI.FamilyDaily.Atmosphere.Friction>最近有点闹别扭</ACI.FamilyDaily.Atmosphere.Friction>
+	<ACI.FamilyDaily.Atmosphere.SharedCrisis>共患难的家人</ACI.FamilyDaily.Atmosphere.SharedCrisis>
 </LanguageData>

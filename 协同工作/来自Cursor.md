@@ -4,6 +4,17 @@
 
 当前仓库状态（HEAD、已落地、待办、明确不做）请以 **`STATUS.md`** 与 **`待办-代码重构与接入原版清单.md`** 为准，已完成的 12 份历史设计提案与旧待办已归档清理。
 
+## 本轮同步（2026-12-24 11:10 北京时间）
+
+- **分支** `main`（自 `b71f5986` 起）。
+- **FamilyDaily**：按 `待办-FamilyDaily纯亲属日常模拟.md` 落地 Batch 1–3（`GameComponent_FamilyDaily`、事件驱动、Thoughts/Keyed、社交卡氛围行）；不读写 `SiblingBond`。
+- **18.8**：`FluidRecipeExtender` → `ThingDefOf.Kibble` + `FoodMeals` 惰性类别；`MeditationCalculator` 建筑判定 `defName` 缓存。
+- **SiblingBond 成年续做**：`SiblingBondAdultExtrasHelper`（#24 救援冲动、#28 同工镜像、#31 夜谈、#38 降口角）；`JobGiver_ComfortLactatingPartner` 同胞床边陪护；`MilkCum_SiblingGuardJealousy` 文案键。
+- **明确未动（用户现状）**：**#34、#48、#57–#62** 及生育/婴儿/克隆/`SiblingGenesCompat`/出生流水线相关代码——未改、未回滚。
+- **仍跳过/未勾选**：实机验收 4 项；#26/#29 UI 信物、#30 应急营养 Job、#45–#47 大机制、#54 外赠拒收等留后续。
+- **编译** `dotnet build -c 1.7 -m:1` 0 错误。**提交**见下条 hash（含 `MilkCum.dll`），已推送 `origin/main`。
+- `来自Gemini.md` 未改。
+
 ## 本轮同步（2026-12-24 10:49 北京时间）
 
 - **总清单 6.3 翻译占位符**：已将清单内硬拼接 `Translate()+` 改为 Keyed `{0}`（设置修饰/泄漏、KCD 穿刺、ACI 冥想、导管工效、纳米控制、产主限制列、体液权限等）；EN/ZH `Mod_Settings`、KCD/ACI Keyed 同步。**提交** `faca90cb`，已推送 `origin/temp/local-20261221`。

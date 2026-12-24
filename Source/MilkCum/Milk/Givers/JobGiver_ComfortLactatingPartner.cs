@@ -1,5 +1,6 @@
 using MilkCum.Core;
 using MilkCum.Milk.Helpers;
+using MilkCum.Milk.SiblingBond;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -14,12 +15,23 @@ public class JobGiver_ComfortLactatingPartner : ThinkNode_JobGiver
         if (!LactationSocialHelper.Enabled || MilkCumDefOf.MilkCum_ComfortLactatingPartner == null) return null;
         if (!pawn.IsIdleOrRecreating()) return null;
         Pawn partner = LovePartnerRelationUtility.ExistingMostLikedLovePartner(pawn, false);
-        if (partner == null || partner.Map != pawn.Map) return null;
-        // 正向：空闲者安抚高压泌乳伴侣；反向：泌乳者安抚低心情伴侣
-        bool forward = LactationSocialHelper.CanOfferComfort(pawn, partner);
-        bool reverse = !forward && LactationSocialHelper.CanOfferReverseComfort(pawn, partner);
-        if (!forward && !reverse) return null;
-        Pawn target = partner; // BUG-13：reverse/forward 目标均为伴侣，删除恒等三元死代码。
+        bool forward = false;
+        bool reverse = false;
+        if (partner != null && partner.Map == pawn.Map)
+        {
+            forward = LactationSocialHelper.CanOfferComfort(pawn, partner);
+            reverse = !forward && LactationSocialHelper.CanOfferReverseComfort(pawn, partner);
+        }
+        if (!forward && !reverse
+            && SiblingBondUtility.TryGetAdultSiblingPartner(pawn, out partner)
+            && partner.Map == pawn.Map
+            && partner.InBed()
+            && (partner.Downed || (partner.health?.summaryHealth?.SummaryHealthPercent ?? 1f) <= 0.72f))
+        {
+            forward = true;
+        }
+        if (partner == null || partner.Map != pawn.Map || (!forward && !reverse)) return null;
+        Pawn target = partner;
         if (!pawn.CanReach(target, PathEndMode.Touch, Danger.None)) return null;
         if (!pawn.CanReserve(target, 1, -1, null, false)) return null;
         Job job = JobMaker.MakeJob(MilkCumDefOf.MilkCum_ComfortLactatingPartner, target);

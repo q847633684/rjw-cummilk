@@ -137,6 +137,32 @@
         </comps>
     </HediffDef>
     <HediffDef>
+        <defName>MilkCum_SiblingCoWorkMirror</defName>
+        <label>mirror partner</label>
+        <description>Working beside a sibling-partner steadies pace.</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <isBad>false</isBad>
+        <stages>
+            <li><minSeverity>0</minSeverity><statFactors><WorkSpeedGlobal>1.08</WorkSpeedGlobal></statFactors></li>
+        </stages>
+        <comps>
+            <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>900~1800</disappearsAfterTicks></li>
+        </comps>
+    </HediffDef>
+    <HediffDef>
+        <defName>MilkCum_SiblingRescueDrive</defName>
+        <label>rescue drive</label>
+        <description>Partner in crisis—push to reach them.</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <isBad>false</isBad>
+        <stages>
+            <li><minSeverity>0</minSeverity><capMods><li><capacity>Moving</capacity><offset>0.15</offset></li></capMods></li>
+        </stages>
+        <comps>
+            <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1200~2400</disappearsAfterTicks></li>
+        </comps>
+    </HediffDef>
+    <HediffDef>
         <defName>MilkCum_TwinNearDeathAnguish</defName>
         <label>near-death anguish</label>
         <description>Contracted partner is dying or bereaved; focus narrows on them.</description>

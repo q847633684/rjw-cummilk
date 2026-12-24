@@ -28,6 +28,9 @@ public static class FluidRecipeExtender
     static bool scanned;
     static ThingDef _cachedMilkDef;
     static bool _milkDefResolved;
+    static ThingCategoryDef _foodMealsCategory;
+    static ThingCategoryDef FoodMealsCategory
+        => _foodMealsCategory ??= DefDatabase<ThingCategoryDef>.GetNamedSilentFail("FoodMeals");
     static ThingDef _cachedCumDef;
     static bool _cumDefResolved;
     static ThingDef _cachedGirlCumDef;
@@ -406,7 +409,7 @@ public static class FluidRecipeExtender
     {
         if (product?.ingestible == null || product.IsDrug) return false;
         if (!product.IsNutritionGivingIngestible) return false;
-        if (product.defName == "Kibble") return false;
+        if (ThingDefOf.Kibble != null && product == ThingDefOf.Kibble) return false;
         if (product.thingCategories != null)
         {
             for (int i = 0; i < product.thingCategories.Count; i++)
@@ -416,7 +419,8 @@ public static class FluidRecipeExtender
             }
         }
         return product.ingestible.preferability >= FoodPreferability.MealAwful
-            || product.thingCategories != null && product.thingCategories.Any(c => c?.defName == "FoodMeals");
+            || (FoodMealsCategory != null && product.thingCategories != null
+                && product.thingCategories.Contains(FoodMealsCategory));
     }
 
     static bool HasMilkSlot(RecipeDef recipe, ThingDef milk)

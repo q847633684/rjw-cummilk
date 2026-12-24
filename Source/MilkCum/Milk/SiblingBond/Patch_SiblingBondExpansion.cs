@@ -69,6 +69,14 @@ static class Patch_SiblingBondExpansion
         __result = false;
     }
 
+    [HarmonyPatch(typeof(InteractionWorker_Insult), "RandomSelectionWeight")]
+    [HarmonyPostfix]
+    static void InsultBetweenSiblings(Pawn initiator, Pawn recipient, ref float __result)
+    {
+        if (__result <= 0f) return;
+        __result *= SiblingBondAdultExtrasHelper.InsultChanceMultiplier(initiator, recipient);
+    }
+
     [HarmonyPatch(typeof(Pawn), nameof(Pawn.ExitMap))]
     [HarmonyPostfix]
     static void PartnerExitMap(Pawn __instance, bool allowedToJoinCaravan, Rot4 rotation)
