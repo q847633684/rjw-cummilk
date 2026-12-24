@@ -9,7 +9,7 @@
 - **Gemini 增量单（块 0 / 0.5–0.8 / 16 / 18 收口）**：补丁 26 处 `PatchOperationReplace` 外层标签 + S16 `@Name` xpath + 阴道塞 `VaginalInsertableBondage`；`Patch_NanoSuitExclusiveGear` 独立装备换穿锁检 + 肛塞无菌袋解绑；`VibratorPhysiologyMaintainHelper` 无阴茎仅 `MilkCum_Lubricated`；`Comp_VibratorPhysiology` 等 XML Comp（#18）；体液卡显隐与阴茎 `FluidAmount` 进度条 + 后庭灌注条；RJW Genes Fertilin 判重/吸管/嘴抽 0.10 与锁门；JobGiver 半同化挂袋/导尿管/泵/自挤等；ACI 浪漫天气不提前 return + Keyed 拒绝文案；#16 软引用/废弃键/Gloss 缓存/强制补液/妹汁残留；**跳过**：#19、#18.7 KCD、`0.6.3` 双性分卡文案、`0.8.2` Biotech 备注、`18.8` 硬编码热点。
 - **稿面与源码差异**：HEAD 已为 `9c437f76`（非稿面 `80351017`）；补丁外层标签在分支上已部分落地，本轮补齐其余 C# 与 #18 Comp。
 - **编译**：`dotnet build Source/MilkCum.sln -c 1.7 -m:1` 0 警告 0 错误（本机无 RJW 1.7 DLL，仍链 1.6）。**未进游戏验收**。
-- **分支**：`temp/local-20261221`；见下方提交哈希（推送后更新）。
+- **分支**：`temp/local-20261221`；**提交** `de2f74fd` 已推送 `origin/temp/local-20261221`。
 
 ## 本轮同步（2026-12-24 00:10 北京时间）
 
