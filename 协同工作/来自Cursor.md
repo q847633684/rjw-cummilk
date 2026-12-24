@@ -13,7 +13,7 @@
   - **#43** 双生契约后分房 `separationStreakDays` → `MilkCum_SiblingSeparationRestless`；**#44** 同房/对连特质回声 Hediff。
   - **#50–#56**：性拒绝文案、体液/喂食/医疗排他、共床第三方烦躁、契约单方离图心绪（#51 复用隐私尴尬低频，未劫持换装 Job）。
 - **FamilyDaily**：全库与 `协同工作/**`（含 `04-ChatGPT/`、`记忆库/`、`STATUS.md`、`01-总待办与执行顺序.md`、各待办 md）检索 `FamilyDaily`/`亲属日常`/`纯亲属` 无独立方案，**未另起设计**。
-- **分支** `temp/local-20261221`；**编译** `dotnet build -c 1.7 -m:1` 0 错误（RJW 1.6 fallback）。本段提交含 `MilkCum.dll`，见下条 hash。
+- **分支** `temp/local-20261221`；**编译** `dotnet build -c 1.7 -m:1` 0 错误（RJW 1.6 fallback）。**提交** `dbe9c0a8`（含 `MilkCum.dll`），已推送 `origin/temp/local-20261221`。
 - `来自Gemini.md` 未改。
 
 ## 本轮同步（2026-12-24 10:44 北京时间）
