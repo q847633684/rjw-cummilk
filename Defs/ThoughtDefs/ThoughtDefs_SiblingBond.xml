@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <ThoughtDef>
+        <defName>MilkCum_SiblingUnspokenBond</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>1</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li><label>unspoken bond</label><description>Just us—no words needed.</description><baseMoodEffect>3</baseMoodEffect><baseOpinionOffset>4</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_SiblingPublicAwkward</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>0.5</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li><label>eyes on us</label><description>Others are watching—slightly awkward.</description><baseMoodEffect>-2</baseMoodEffect><baseOpinionOffset>0</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_SiblingFamiliarTaste</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>0.75</durationDays>
+        <stackLimit>2</stackLimit>
+        <stages>
+            <li><label>familiar taste</label><description>Their flavor soothes me in a quiet, intimate way.</description><baseMoodEffect>2</baseMoodEffect><baseOpinionOffset>3</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_SiblingSharedVintage</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>1</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li><label>shared vintage</label><description>We shared a sealed drink meant only for each other.</description><baseMoodEffect>3</baseMoodEffect><baseOpinionOffset>4</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_SiblingEntrusted</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>1</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li><label>entrusted to one another</label><description>Keys and gear tie us together—hearts in sync.</description><baseMoodEffect>3</baseMoodEffect><baseOpinionOffset>5</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_SiblingReunion</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>0.75</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li><label>long-awaited reunion</label><description>Finally back together after time apart.</description><baseMoodEffect>4</baseMoodEffect><baseOpinionOffset>6</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_SiblingCrisisCare</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>0.5</durationDays>
+        <stackLimit>2</stackLimit>
+        <stages>
+            <li><label>crisis care</label><description>They pulled me through when it hurt most.</description><baseMoodEffect>3</baseMoodEffect><baseOpinionOffset>5</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_SiblingIntimateAfterglow</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>0.5</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li><label>afterglow (older brother)</label><description>I watch over my younger sibling-partner.</description><baseMoodEffect>3</baseMoodEffect></li>
+            <li><label>afterglow (younger brother)</label><description>My older sibling-partner's warmth lingers.</description><baseMoodEffect>3</baseMoodEffect></li>
+            <li><label>afterglow (older sister)</label><description>I look after my younger sibling-partner.</description><baseMoodEffect>3</baseMoodEffect></li>
+            <li><label>afterglow (younger sister)</label><description>My older sibling-partner's care still surrounds me.</description><baseMoodEffect>3</baseMoodEffect></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_SiblingMilestoneYear</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>2</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li><label>year together</label><description>A full year at each other's side—bond deepening.</description><baseMoodEffect>5</baseMoodEffect><baseOpinionOffset>8</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_SiblingMilestoneKey</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>1.5</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li><label>keys entwined</label><description>Seasons holding each other's holo-keys—trust carved in habit.</description><baseMoodEffect>4</baseMoodEffect><baseOpinionOffset>6</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_SiblingPairedLatex</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>0.75</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li><label>paired latex</label><description>Matching living latex—silent agreement in gloss and shape.</description><baseMoodEffect>3</baseMoodEffect><baseOpinionOffset>4</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_SiblingEmotionShare</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>0.5</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li><label>with you here</label><description>Through the link, their steadiness cushions my stress.</description><baseMoodEffect>3</baseMoodEffect><baseOpinionOffset>3</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_SiblingEmotionBuffer</defName>
+        <durationDays>0.35</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li><label>shared calm</label><description>A brief buffer against spiraling mood.</description><baseMoodEffect>2</baseMoodEffect></li>
+        </stages>
+    </ThoughtDef>
+    <ThoughtDef>
+        <defName>MilkCum_SiblingForcedNecessity</defName>
+        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <durationDays>0.35</durationDays>
+        <stackLimit>3</stackLimit>
+        <stages>
+            <li><label>no other choice</label><description>I had to accept outside help—only for survival.</description><baseMoodEffect>-2</baseMoodEffect><baseOpinionOffset>-2</baseOpinionOffset></li>
+        </stages>
+    </ThoughtDef>
+</Defs>

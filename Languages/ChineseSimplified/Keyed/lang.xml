@@ -522,6 +522,11 @@
     <MilkCum.Kin.LatexKeyholder>锁钥持有人</MilkCum.Kin.LatexKeyholder>
     <MilkCum.Kin.LatexCaptive>受锁对象</MilkCum.Kin.LatexCaptive>
     <MilkCum.Kin.TooltipHeader>关系详单：</MilkCum.Kin.TooltipHeader>
+    <MilkCum.Kin.SiblingPartnerJoin>{0} · {1}</MilkCum.Kin.SiblingPartnerJoin>
+    <MilkCum.Kin.SiblingPartnerSuffix>伴侣</MilkCum.Kin.SiblingPartnerSuffix>
+    <MilkCum.SiblingBond.MilestoneYear>{0} 与 {1} 的伴侣羁绊已满一年。</MilkCum.SiblingBond.MilestoneYear>
+    <MilkCum.SiblingBond.MilestoneKeySeason>{0} 与 {1} 互持全息钥已满一季。</MilkCum.SiblingBond.MilestoneKeySeason>
+    <MilkCum.FluidAccessKeyholderKin>{0}（{1}保管）</MilkCum.FluidAccessKeyholderKin>
     <!-- 纳米紧身衣与持钥菜单 -->
     <MilkCum.NanoWardrobeGizmo>调整纳米衣</MilkCum.NanoWardrobeGizmo>
     <MilkCum.NanoWardrobeGizmoDesc>打开纳米衣控制菜单（仅未上锁时显示）。上锁后请在体液权限弹窗中操作。</MilkCum.NanoWardrobeGizmoDesc>

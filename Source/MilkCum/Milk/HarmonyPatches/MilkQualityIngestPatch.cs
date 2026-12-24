@@ -4,6 +4,7 @@ using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
 using MilkCum.Compat;
+using MilkCum.Milk.SiblingBond;
 
 namespace MilkCum.Milk.HarmonyPatches;
 
@@ -19,6 +20,7 @@ public static class MilkQualityIngestPatch
         IdeoCompat.NotifyMilkProductProvided(ingester, __instance);
         MilkQualityHelper.ApplyIngestThoughtsFromThing(ingester, __instance);
         S16FoodIngestHelper.NotifyIngested(ingester, __instance);
+        SiblingBondIngestGate.NotifyIngested(__instance, ingester);
         DubsBadHygieneCompat.RestoreThirstFromMilkIngest(ingester, __instance);
     }
 }

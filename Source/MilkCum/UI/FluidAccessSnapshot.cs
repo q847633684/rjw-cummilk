@@ -914,7 +914,12 @@ public sealed class FluidAccessSnapshot
             Pawn holder = NeuralKeyringUtility.FindLiveKeyHolderOnMap(pawn.MapHeld, lc.LockKey)
                 ?? FindPhysicalKeyHolderOnMap(pawn.MapHeld, lc.LockKey);
             if (holder != null && !holder.LabelShort.NullOrEmpty())
+            {
+                if (ChineseKinshipHelper.TryGetSiblingPartnerKeyholderSuffix(pawn, holder, out string kin)
+                    && !kin.NullOrEmpty())
+                    return "MilkCum.FluidAccessKeyholderKin".Translate(holder.LabelShort, kin);
                 return holder.LabelShort;
+            }
         }
         return null;
     }

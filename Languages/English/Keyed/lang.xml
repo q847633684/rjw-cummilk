@@ -522,6 +522,11 @@
     <MilkCum.Kin.LatexKeyholder>keyholder</MilkCum.Kin.LatexKeyholder>
     <MilkCum.Kin.LatexCaptive>locked ward</MilkCum.Kin.LatexCaptive>
     <MilkCum.Kin.TooltipHeader>Kinship &amp; ties:</MilkCum.Kin.TooltipHeader>
+    <MilkCum.Kin.SiblingPartnerJoin>{0} · {1}</MilkCum.Kin.SiblingPartnerJoin>
+    <MilkCum.Kin.SiblingPartnerSuffix>partner</MilkCum.Kin.SiblingPartnerSuffix>
+    <MilkCum.SiblingBond.MilestoneYear>{0} and {1} have shared a year as sibling-partners.</MilkCum.SiblingBond.MilestoneYear>
+    <MilkCum.SiblingBond.MilestoneKeySeason>{0} and {1} have held each other's holo-keys for a season.</MilkCum.SiblingBond.MilestoneKeySeason>
+    <MilkCum.FluidAccessKeyholderKin>{0} ({1} holds keys)</MilkCum.FluidAccessKeyholderKin>
     <!-- Nano Bodysuit &amp; Keyholder Menu -->
     <MilkCum.NanoWardrobeGizmo>Adjust nano suit</MilkCum.NanoWardrobeGizmo>
     <MilkCum.NanoWardrobeGizmoDesc>Open the nano suit control menu (only shown while unlocked). When locked, use the fluid permissions window.</MilkCum.NanoWardrobeGizmoDesc>

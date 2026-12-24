@@ -80,6 +80,17 @@ public class GameComponent_MilkFlavorMemory : GameComponent
 
     public bool TryGet(int consumerId, out Entry e) => byConsumer.TryGetValue(consumerId, out e);
 
+    /// <summary>同胞伴侣专享：抬高产主记忆权重（#4/#40）。</summary>
+    public void FavorProducer(int consumerId, int producerId, int minStreak = 3)
+    {
+        if (consumerId <= 0 || producerId <= 0) return;
+        var e = GetOrCreate(consumerId);
+        e.producerId = producerId;
+        e.lastAbsDay = GenDate.DaysPassed;
+        if (e.streakDays < minStreak)
+            e.streakDays = minStreak;
+    }
+
     /// <summary>非生母亲喂完整一次时递增；达阈值确立乳母。</summary>
     public void RecordNonBioNurse(Pawn wetNurse, Pawn baby)
     {

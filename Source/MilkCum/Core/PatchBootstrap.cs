@@ -32,7 +32,9 @@ public static class PatchBootstrap
                 || ns == "MilkCum.Milk.Comps"
                 || ns.StartsWith("MilkCum.Milk.Comps.")
                 || ns == "MilkCum.Milk.Helpers"
-                || ns.StartsWith("MilkCum.Milk.Helpers."),
+                || ns.StartsWith("MilkCum.Milk.Helpers.")
+                || ns == "MilkCum.Milk.SiblingBond"
+                || ns.StartsWith("MilkCum.Milk.SiblingBond."),
             skip: new HashSet<Type> { typeof(CompMilkable_Patch) });
 
         new PatchClassProcessor(harmony, typeof(MilkCum.Milk.Jobs.Patch_Bill_PawnAllowedToStartAnew_WornLatexUpgrade)).Patch();

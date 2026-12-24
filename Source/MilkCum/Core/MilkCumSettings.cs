@@ -72,6 +72,11 @@ internal partial class MilkCumSettings : ModSettings
     public static float rjwSexLactationBoostDeltaS = 0.15f;
     /// <summary>性行为结束后仅抬喷乳反射 R，不改 U 或 Severity；需同时开启 enableLetdownReflex。</summary>
     public static bool rjwSexBoostLetdown = false;
+    /// <summary>成年同胞伴侣亲密后自然泌乳刺激（#32）。</summary>
+    public static bool siblingPartnerNaturalLactationEnabled = true;
+    public static float siblingPartnerNaturalLactationChance = 0.35f;
+    /// <summary>成年同胞伴侣射精/体液产出倍率（#33）。</summary>
+    public static float siblingPartnerFluidAmountMult = 1.35f;
     /// <summary>涨奶/撑大用 ForceSize 可逆同步 RJW 视觉胸围；容量仍读 baseSize。</summary>
     public static bool enableRjwBreastVisualSync = true;
     /// <summary>固有左右容量不对称（loadID 种子；总容量守恒）。写实预设开。</summary>
@@ -284,6 +289,9 @@ internal partial class MilkCumSettings : ModSettings
         Scribe_Values.Look(ref rjwSexAddsLactationBoost, "MilkCum.RjwSexAddsLactationBoost", false);
         Scribe_Values.Look(ref rjwSexLactationBoostDeltaS, "MilkCum.RjwSexLactationBoostDeltaS", 0.15f);
         Scribe_Values.Look(ref rjwSexBoostLetdown, "MilkCum.RjwSexBoostLetdown", false);
+        Scribe_Values.Look(ref siblingPartnerNaturalLactationEnabled, "MilkCum.SiblingPartnerNaturalLactation", true);
+        Scribe_Values.Look(ref siblingPartnerNaturalLactationChance, "MilkCum.SiblingPartnerLactationChance", 0.35f);
+        Scribe_Values.Look(ref siblingPartnerFluidAmountMult, "MilkCum.SiblingPartnerFluidMult", 1.35f);
         ExposeRjwAndBridgeSettings();
         ExposeCumpilationSettings();
         ExposePostLoadDefaults();

@@ -183,6 +183,9 @@ public static class ChineseKinshipHelper
         string text = null;
         if (ShouldApply && self != null && other != null && relations != null && relations.Count > 0)
         {
+            bool siblingPartnerComposite = TryComposeSiblingPartnerLabel(self, other, relations, out string composite);
+            if (siblingPartnerComposite)
+                text = composite;
             var sorted = new List<PawnRelationDef>(relations);
             sorted.Sort((a, b) =>
             {
@@ -196,6 +199,11 @@ public static class ChineseKinshipHelper
             {
                 PawnRelationDef def = sorted[i];
                 if (def == null) continue;
+                if (siblingPartnerComposite
+                    && (def == PawnRelationDefOf.Sibling || def == PawnRelationDefOf.HalfSibling
+                        || def == PawnRelationDefOf.Spouse || def == PawnRelationDefOf.Lover
+                        || def == PawnRelationDefOf.Fiance))
+                    continue;
                 string piece;
                 if (!TryGetChineseRelationLabel(self, other, def, out piece) || string.IsNullOrEmpty(piece))
                 {
@@ -466,6 +474,43 @@ public static class ChineseKinshipHelper
 
     static bool TryStepchild(Pawn other, out string label) =>
         TryKeyedGender(other, "MilkCum.Kin.Stepson", "MilkCum.Kin.Stepdaughter", null, out label);
+
+    /// <summary>成年同胞 + 恋人/配偶：「兄 · 伴侣」类复合称谓（#1）。</summary>
+    public static bool TryComposeSiblingPartnerLabel(Pawn self, Pawn other, List<PawnRelationDef> relations, out string label)
+    {
+        label = null;
+        if (!ShouldApply || self == null || other == null || relations == null) return false;
+        if (!MilkCum.Milk.SiblingBond.SiblingBondUtility.IsAdultSiblingRomancePair(self, other)) return false;
+        bool hasSib = false;
+        bool hasLove = false;
+        for (int i = 0; i < relations.Count; i++)
+        {
+            PawnRelationDef d = relations[i];
+            if (d == PawnRelationDefOf.Sibling || d == PawnRelationDefOf.HalfSibling) hasSib = true;
+            if (d == PawnRelationDefOf.Spouse || d == PawnRelationDefOf.Lover || d == PawnRelationDefOf.Fiance)
+                hasLove = true;
+        }
+        if (!hasSib || !hasLove) return false;
+        if (!TrySibling(self, other, isHalf: relations.Contains(PawnRelationDefOf.HalfSibling), out string sibLab)
+            || string.IsNullOrEmpty(sibLab))
+            return false;
+        string loveLab = T("MilkCum.Kin.SiblingPartnerSuffix");
+        if (string.IsNullOrEmpty(loveLab))
+            loveLab = T(other.gender == Gender.Male ? "MilkCum.Kin.Boyfriend" : "MilkCum.Kin.Girlfriend");
+        string join = T("MilkCum.Kin.SiblingPartnerJoin");
+        label = string.IsNullOrEmpty(join) ? (sibLab + " · " + loveLab) : string.Format(join, sibLab, loveLab);
+        return !string.IsNullOrEmpty(label);
+    }
+
+    public static bool TryGetSiblingPartnerKeyholderSuffix(Pawn wearer, Pawn holder, out string suffix)
+    {
+        suffix = null;
+        if (!ShouldApply || !MilkCum.Milk.SiblingBond.SiblingBondUtility.IsAdultSiblingRomancePair(wearer, holder))
+            return false;
+        bool half = PawnRelationDefOf.HalfSibling.Worker.InRelation(wearer, holder)
+            && !PawnRelationDefOf.Sibling.Worker.InRelation(wearer, holder);
+        return TrySibling(wearer, holder, isHalf: half, out suffix) && !string.IsNullOrEmpty(suffix);
+    }
 
     static bool TrySibling(Pawn self, Pawn other, bool isHalf, out string label)
     {
