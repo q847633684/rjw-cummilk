@@ -17,6 +17,9 @@
 			<wornGraphicPath>Items/Plugs/ExPlug/AnalPlugEx</wornGraphicPath>
 		</apparel>
 		<plug_size>0</plug_size>
+		<retentionBonus>0.12</retentionBonus>
+		<stretchTarget>0.55</stretchTarget>
+		<prostateBoost>0.30</prostateBoost>
 		<comps>
 			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
 				<blocksAnusWhenLocked>true</blocksAnusWhenLocked>

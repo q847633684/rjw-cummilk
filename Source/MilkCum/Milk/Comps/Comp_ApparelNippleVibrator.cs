@@ -28,7 +28,8 @@ public class Comp_ApparelNippleVibrator : ThingComp
 
         MilkCumNippleJewelryHelper.DropS16Conflicts(pawn);
 
-        VibratorPhysiologyMaintainHelper.TickNippleMaintain(pawn);
+        if (parent.TryGetComp<Comp_VibratorPhysiology>() == null)
+            VibratorPhysiologyMaintainHelper.TickNippleMaintain(pawn);
         var lact = pawn.LactatingHediffComp();
         if (lact == null) return;
 

@@ -1,5 +1,6 @@
 using RimWorld;
 using rjw;
+using UnityEngine;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -68,6 +69,24 @@ public class PartUtility
         }
 
         return results;
+    }
+
+    /// <summary>精液卡进度条：仅阴茎 <see cref="HediffComp_SexPart.FluidAmount"/>。</summary>
+    public static float PenisFluidFill01(Pawn pawn)
+    {
+        if (pawn?.health?.hediffSet == null) return 0f;
+        float best = 0f;
+        var parts = Genital_Helper.get_AllPartsHediffList(pawn);
+        if (parts == null) return 0f;
+        for (int i = 0; i < parts.Count; i++)
+        {
+            Hediff part = parts[i];
+            if (part == null || !Genital_Helper.is_penis(part)) continue;
+            HediffComp_SexPart comp = part.TryGetComp<HediffComp_SexPart>();
+            if (comp == null) continue;
+            best = Mathf.Max(best, Mathf.Clamp01(comp.FluidAmount / 50f));
+        }
+        return best;
     }
 
     public static bool IsBreasts(Hediff def)

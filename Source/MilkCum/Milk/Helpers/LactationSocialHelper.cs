@@ -768,6 +768,10 @@ public static class LactationSocialHelper
         // 5. 姻亲 / 虚拟姻亲 / 远亲
         if (ChineseKinshipHelper.IsInLawOrExtendedKin(producer, other))
         {
+            bool authorized = action == FluidEthicsAction.DirectSuckle
+                ? MilkPermissionExtensions.IsAllowedSuckler(producer, other)
+                : producer.CompMilkCumMilkable()?.allowedConsumers?.Contains(other) == true;
+            if (authorized) return false;
             ApplyEthicsWithTraitInversion(producer, other, strong);
             ApplyEthicsWithTraitInversion(other, producer, strong);
             return true;
@@ -782,7 +786,9 @@ public static class LactationSocialHelper
         }
 
         // 7. 未授权成人吸奶
-        if (action == FluidEthicsAction.DirectSuckle && otherAdult && !MilkPermissionExtensions.IsAllowedSuckler(producer, other))
+        if (action == FluidEthicsAction.DirectSuckle && otherAdult
+            && !MilkPermissionExtensions.IsAllowedSuckler(producer, other)
+            && IsFamilyMember(producer, other))
         {
             ApplyEthicsWithTraitInversion(producer, other, strong: true);
             ApplyEthicsWithTraitInversion(other, producer, strong: true);

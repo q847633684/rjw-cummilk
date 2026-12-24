@@ -72,7 +72,9 @@ public class CumflationUtility
     public static void TryQueueOverflowingCumflation(Pawn inflated)
     {
         ModLog.Debug($"{inflated} got over-inflated, trying to schedule Job for Cumpilation_OverflowingCumflation");
-        var overflowingJob = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("Cumpilation_OverflowingCumflation"), inflated);
+        JobDef overflowDef = DefDatabase<JobDef>.GetNamedSilentFail("Cumpilation_OverflowingCumflation");
+        if (overflowDef == null) return;
+        var overflowingJob = JobMaker.MakeJob(overflowDef, inflated);
 
         inflated.jobs.jobQueue.EnqueueFirst(overflowingJob);
 

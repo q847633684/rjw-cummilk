@@ -43,7 +43,7 @@ public class WorkGiver_RefuelLatexPool : WorkGiver_Scanner
 
     public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
-        if (t is not Building_LatexPool pool || !pool.allowAutoRefuel) return false;
+        if (t is not Building_LatexPool pool || (!forced && !pool.allowAutoRefuel)) return false;
         if (pool.storedAmount >= pool.MaxCapacity - 0.5f) return false;
         if (t.IsForbidden(pawn) || !pawn.CanReserve(t, 1, -1, null, forced)) return false;
         return FindFluidFor(pawn, pool) != null;

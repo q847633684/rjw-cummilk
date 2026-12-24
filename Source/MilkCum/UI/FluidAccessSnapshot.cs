@@ -162,6 +162,20 @@ public sealed class FluidAccessSnapshot
             s.ShowBladder = false;
             s.ShowAnus = hasAnus;
         }
+        else
+        {
+            bool hasBreasts = false;
+            try { hasBreasts = Genital_Helper.has_breasts(pawn); }
+            catch { hasBreasts = showMilk; }
+            s.ShowBreasts = hasBreasts || showMilk || pawn.IsLactating();
+            s.ShowAnus = hasAnus;
+            bool hasCatheterEarly = MilkCum.Milk.Fluids.CatheterUtility.TryGetActiveCatheter(
+                pawn, out _, out _, out _, out _);
+            var bladderEarly = MilkCum.Milk.Fluids.FluidInfusionUtility.TryGet(
+                pawn, MilkCum.Milk.Fluids.FluidInfusionChamber.Bladder);
+            bool bladderActive = (bladderEarly?.parent?.Severity ?? 0f) > 0.001f;
+            s.ShowBladder = hasCatheterEarly || bladderActive || hasPenis;
+        }
 
         // 同化
         HediffComp_LatexAssimilation assim = null;
@@ -289,7 +303,7 @@ public sealed class FluidAccessSnapshot
         s.AnusAssimBadge = PartAssimBadge(pawn, AccessGatePart.Anus, s.FullyAssimilated);
 
         FillBreasts(pawn, comp, nano, showMilk, s);
-        s.ShowGenitalsSemen = hasPenis || hasCum;
+        s.ShowGenitalsSemen = hasPenis;
         s.ShowGenitalsVagina = hasVagina;
         s.GenitalSemenTitle = "MilkCum.FluidAccessPartGenitalsSemen".Translate();
         s.GenitalVaginaTitle = "MilkCum.FluidAccessPartGenitalsVagina".Translate();
@@ -497,20 +511,7 @@ public sealed class FluidAccessSnapshot
         return "MilkCum.FluidAccessCapsuleIdle".Translate();
     }
 
-    static float GenitalFluidFill01Static(Pawn pawn)
-    {
-        if (pawn?.health?.hediffSet == null) return 0f;
-        float best = 0f;
-        var parts = Genital_Helper.get_AllPartsHediffList(pawn);
-        if (parts == null) return 0f;
-        for (int i = 0; i < parts.Count; i++)
-        {
-            HediffComp_SexPart comp = parts[i]?.TryGetComp<HediffComp_SexPart>();
-            if (comp == null) continue;
-            best = Mathf.Max(best, Mathf.Clamp01(comp.FluidAmount / 50f));
-        }
-        return best;
-    }
+    static float GenitalFluidFill01Static(Pawn pawn) => Cumpilation.Common.PartUtility.PenisFluidFill01(pawn);
 
     static void FillGenitals(Pawn pawn, Comp_NanoBodysuit nano, bool hasVagina, bool hasPenis, bool hasCum, FluidAccessSnapshot s)
     {

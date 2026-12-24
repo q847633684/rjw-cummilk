@@ -21,6 +21,7 @@ public class JobGiver_ComfortLactatingPartner : ThinkNode_JobGiver
         if (!forward && !reverse) return null;
         Pawn target = partner; // BUG-13：reverse/forward 目标均为伴侣，删除恒等三元死代码。
         if (!pawn.CanReach(target, PathEndMode.Touch, Danger.None)) return null;
+        if (!pawn.CanReserve(target, 1, -1, null, false)) return null;
         Job job = JobMaker.MakeJob(MilkCumDefOf.MilkCum_ComfortLactatingPartner, target);
         job.expiryInterval = 2000;
         return job;

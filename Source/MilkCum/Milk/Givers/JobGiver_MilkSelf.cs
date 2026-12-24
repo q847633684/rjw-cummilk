@@ -18,6 +18,7 @@ public class JobGiver_MilkSelf : ThinkNode_JobGiver
         bool hand = pawn.AllowSelfHand();
         bool machine = pawn.AllowSelfMachine();
         if (!hand && !machine) return null;
+        if (!BreastAccess.CanReachBreasts(pawn, pawn, out _)) return null;
         if (!pawn.CanReserve(pawn, 1, -1, null, false)
             || !pawn.IsLactating()
             || pawn.CompMilkCumMilkable()?.ActiveAndFull != true)

@@ -122,7 +122,9 @@ public static class PawnBodyUtilExtensions
 
     public static void Set(this CompProperties_Milkable comp, RaceMilkType value)
     {
-        comp.milkDef = DefDatabase<ThingDef>.GetNamed(value.milkTypeDefName, true);
+        comp.milkDef = value.milkTypeDefName.NullOrEmpty()
+            ? null
+            : DefDatabase<ThingDef>.GetNamedSilentFail(value.milkTypeDefName);
         comp.milkAmount = value.milkAmount;
         comp.milkIntervalDays = 1;
         comp.milkFemaleOnly = false;

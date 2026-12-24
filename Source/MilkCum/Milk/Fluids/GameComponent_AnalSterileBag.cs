@@ -119,11 +119,62 @@ public class GameComponent_AnalSterileBag : GameComponent
         return null;
     }
 
+    public override void GameComponentTick()
+    {
+        base.GameComponentTick();
+        if (Find.TickManager.TicksGame % 2500 != 0) return;
+        PruneDeadPawnPorts();
+    }
+
+    static Pawn FindPawnByThingId(int thingId)
+    {
+        List<Pawn> alive = Find.WorldPawns?.AllPawnsAlive;
+        if (alive != null)
+        {
+            for (int i = 0; i < alive.Count; i++)
+            {
+                Pawn p = alive[i];
+                if (p?.thingIDNumber == thingId) return p;
+            }
+        }
+        foreach (Map map in Find.Maps)
+        {
+            var spawned = map?.mapPawns?.AllPawnsSpawned;
+            if (spawned == null) continue;
+            for (int i = 0; i < spawned.Count; i++)
+            {
+                Pawn p = spawned[i];
+                if (p?.thingIDNumber == thingId) return p;
+            }
+        }
+        return null;
+    }
+
+    void PruneDeadPawnPorts()
+    {
+        if (ports == null || ports.Count == 0) return;
+        List<int> stale = null;
+        foreach (var kv in ports)
+        {
+            Pawn p = FindPawnByThingId(kv.Key);
+            if (p == null || p.Dead || p.Destroyed)
+            {
+                stale ??= new List<int>();
+                stale.Add(kv.Key);
+            }
+        }
+        if (stale == null) return;
+        for (int i = 0; i < stale.Count; i++)
+            ports.Remove(stale[i]);
+    }
+
     public override void ExposeData()
     {
         base.ExposeData();
         Scribe_Collections.Look(ref ports, "MilkCum.AnalSterileBagPorts", LookMode.Value, LookMode.Deep);
         ports ??= new Dictionary<int, PortState>();
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            PruneDeadPawnPorts();
     }
 
     class PortState : IExposable

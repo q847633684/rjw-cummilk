@@ -1249,8 +1249,6 @@
   <MilkCum.FluidAccessBagNoneShort>无袋</MilkCum.FluidAccessBagNoneShort>
   <MilkCum.FluidAccessLockControlledSuffix>（受锁控）</MilkCum.FluidAccessLockControlledSuffix>
   <MilkCum.FluidAccessPlugShortOn>自动塞</MilkCum.FluidAccessPlugShortOn>
-  <MilkCum.FluidAccessExpandedBar>当前展开：{0}（{1}）</MilkCum.FluidAccessExpandedBar>
-  <MilkCum.FluidAccessExpandedBarNoPill>当前展开：{0}</MilkCum.FluidAccessExpandedBarNoPill>
   <MilkCum.FluidAccessClickToCollapse>▾ 再次点击收起</MilkCum.FluidAccessClickToCollapse>
   <MilkCum.FluidAccessWearPillLocked>总锁已开 · 不可自由脱卸</MilkCum.FluidAccessWearPillLocked>
   <MilkCum.FluidAccessWearPillUnlocked>未上总锁 · 可脱卸</MilkCum.FluidAccessWearPillUnlocked>

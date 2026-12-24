@@ -51,6 +51,12 @@ public class PawnRenderNode_LatexGloss : PawnRenderNode
         return base.GetMesh(parms);
     }
 
+    public static void ClearCache()
+    {
+        lock (GlossMaterialCacheLock)
+            GlossMaterialCache.Clear();
+    }
+
     internal static Material GetOrCreateTransparentMat(Texture2D tex)
     {
         if (tex == null) return null;

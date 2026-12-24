@@ -103,8 +103,12 @@ public static class RjwGenesCompat
     public static bool BlocksMilkPipe(Thing thing) => IsSemenProduct(thing);
 
     public static void NotifyLifeForceFromCum(Pawn consumer, Thing cum)
+        => NotifyLifeForceFromCumScaled(consumer, cum, 0.02f);
+
+    public static void NotifyLifeForceFromCumScaled(Pawn consumer, Thing cum, float fraction)
     {
         if (!IsActive || consumer?.genes == null || cum == null || !IsSemenProduct(cum)) return;
+        if (fraction <= 0f) return;
         EnsureDefsResolved();
         if (!HasGene(consumer, _lifeForceGene)) return;
         try
@@ -115,7 +119,7 @@ public static class RjwGenesCompat
             PropertyInfo value = need?.GetType().GetProperty("Value");
             if (value == null) return;
             float cur = (float)value.GetValue(need);
-            value.SetValue(need, Math.Min(1f, cur + 0.02f * Math.Max(1, cum.stackCount)));
+            value.SetValue(need, Math.Min(1f, cur + fraction * Math.Max(1, cum.stackCount)));
         }
         catch (Exception ex)
         {
@@ -191,6 +195,8 @@ public static class RjwGenesCompat
             PatchRequired(harmony, "CumpilationPatcher.Patch_SexTicks_ChangePsyfocus", "DrinkCumflation", nameof(DrinkCumflation_Prefix), prefix: true);
             PatchRequired(harmony, "RJW_Genes.Gene_UdderBreasts", "AddUdders", nameof(AddUdders_Postfix), prefix: false);
             PatchRequired(harmony, "RJW_Genes.Gene_ChangeFluidAmount", "PostRemove", nameof(ChangeFluidAmount_PostRemove_Prefix), prefix: true);
+            PatchOptional(harmony, "RJW_Genes.Patch_SatisfyPersonal_LifeForceGain", "TransferFertilin", nameof(TransferFertilin_Prefix), prefix: true);
+            PatchOptional(harmony, "RJW_Genes.Patch_SatisfyPersonal_LifeForceGain", "Postfix", nameof(SatisfyPersonalLifeForceGain_Postfix_Prefix), prefix: true);
             MilkCumLog.DevMessage("[MilkCum] RJW Genes bridge active.");
         }
         catch (Exception ex)
@@ -302,6 +308,38 @@ public static class RjwGenesCompat
         var hm = new HarmonyMethod(typeof(RjwGenesCompat), patchName);
         if (prefix) harmony.Patch(method, prefix: hm);
         else harmony.Patch(method, postfix: hm);
+    }
+
+    static void PatchOptional(Harmony harmony, string typeName, string methodName, string patchName, bool prefix)
+    {
+        Type type = AccessTools.TypeByName(typeName);
+        MethodInfo method = type != null ? AccessTools.Method(type, methodName) : null;
+        if (method == null) return;
+        var hm = new HarmonyMethod(typeof(RjwGenesCompat), patchName);
+        if (prefix) harmony.Patch(method, prefix: hm);
+        else harmony.Patch(method, postfix: hm);
+    }
+
+    static bool LifeForceDrainAllowed(Pawn source, Pawn consumer)
+    {
+        if (source == null || consumer == null) return false;
+        return GenitalAccess.Can(GenitalAccessKind.ExtractCum, consumer, source, out _)
+            && GenitalAccess.CanReachGenitals(consumer, source, out _);
+    }
+
+    public static bool TransferFertilin_Prefix(Pawn pawn, Pawn partner)
+    {
+        if (!LifeForceDrainAllowed(partner, pawn) && !LifeForceDrainAllowed(pawn, partner))
+            return false;
+        return true;
+    }
+
+    public static bool SatisfyPersonalLifeForceGain_Postfix_Prefix(Pawn pawn, Pawn partner)
+    {
+        if (pawn == null || partner == null) return true;
+        if (!LifeForceDrainAllowed(partner, pawn) && !LifeForceDrainAllowed(pawn, partner))
+            return false;
+        return true;
     }
 
     public static bool ChangeFluids_Prefix(Pawn pawn, object penisFluidDefs, object vaginaFluidDefs, object breastFluidDefs, object otherFluidDefs)
@@ -440,9 +478,13 @@ public static class RjwGenesCompat
                 if (!consumer.CanConsumeMilkProduct(sample))
                     return false;
             }
-            CumflationUtility.DrainCumflation(source, cumflation, 0.02f);
+            if (!LifeForceDrainAllowed(source, consumer))
+                return false;
+            const float drainTarget = 0.10f;
+            float drained = CumflationUtility.DrainCumflation(source, cumflation, drainTarget);
+            if (drained <= 0.0001f) return false;
             if (sample != null)
-                NotifyLifeForceFromCum(consumer, sample);
+                NotifyLifeForceFromCumScaled(consumer, sample, 0.05f * (drained / drainTarget));
             return false;
         }
         finally

@@ -104,4 +104,6 @@
 	<ACI.InbredNotificationText>{0} was born with hereditary complications.</ACI.InbredNotificationText>
 	<ACI.LegacyNotificationTitle>Three-Gen Strong Blood</ACI.LegacyNotificationTitle>
 	<ACI.LegacyNotificationText>{0} is the product of sustained kin pairing across three generations.</ACI.LegacyNotificationText>
+	<ACI.RomanceForbiddenKinship>Kinship preferences forbid this relationship.</ACI.RomanceForbiddenKinship>
+	<ACI.RomanceForbiddenColony>Colony settings forbid this family relationship.</ACI.RomanceForbiddenColony>
 </LanguageData>

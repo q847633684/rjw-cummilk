@@ -4,6 +4,7 @@ using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Fluids;
 using MilkCum.Milk.Helpers;
+using rjwex;
 using MilkCum.RJW;
 using RimWorld;
 using Verse;
@@ -48,7 +49,9 @@ public static class Patch_NanoSuitExclusiveGear_Wear
         }
 
         var worn = __instance.WornApparel;
-        if (worn == null || !addingNano) return true;
+        if (worn == null) return true;
+        bool stripConflicts = addingNano || IsGenitalExclusive(newApparel.def);
+        if (!stripConflicts) return true;
 
         // 3a. 先收集全部冲突旧装备（RJW 部位组 + 层互斥）
         var conflicts = new List<Apparel>();
@@ -105,8 +108,11 @@ public static class Patch_NanoSuitExclusiveGear_Wear
 
     static bool IsGenitalExclusive(ThingDef def)
     {
-        string n = def?.defName;
-        return n == "MilkCum_Catheter" || n == "MilkCum_PortableVaginaPump" || n == "MilkCum_PortableCumPump";
+        if (def == null) return false;
+        if (ChastityFluidAccessUtility.IsChastityGear(def) || def is anal_plug_def) return true;
+        string n = def.defName;
+        return n == "MilkCum_Catheter" || n == "MilkCum_PortableVaginaPump" || n == "MilkCum_PortableCumPump"
+            || n == "Cumpilation_Apparel_Plug";
     }
 
     internal static bool IsNanoBodysuitDef(ThingDef def)
@@ -163,6 +169,12 @@ public static class Patch_NanoSuitExclusiveGear_Wear
             Thing nb = nano.DetachSterileBag();
             bag ??= nb;
             if (nb != null && nb != bag) PlaceBagWithWearer(wearer, nb);
+        }
+        if (old.def is anal_plug_def && GameComponent_AnalSterileBag.TryGetPort(wearer, out Thing analBag, out _))
+        {
+            Thing detachedAnal = GameComponent_AnalSterileBag.Detach(wearer);
+            if (detachedAnal != null)
+                PlaceBagWithWearer(wearer, detachedAnal);
         }
         if (bag != null) PlaceBagWithWearer(wearer, bag);
     }

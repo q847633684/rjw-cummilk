@@ -58,7 +58,7 @@ public class JobGiver_PumpAutonomy : ThinkNode_JobGiver
                 if (nano.BreastPumpMode != NanoPumpMode.Off)
                     nano.SetBreastPumpMode(NanoPumpMode.Off, byKeyholder: false);
             }
-            else if (fullness >= 0.80f)
+            else if (fullness >= 0.80f && nano.BreastPumpMode == NanoPumpMode.Off)
                 nano.SetBreastPumpMode(NanoPumpMode.Basic, byKeyholder: false);
             else if (fullness <= 0.10f)
                 nano.SetBreastPumpMode(NanoPumpMode.Off, byKeyholder: false);

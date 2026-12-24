@@ -98,6 +98,7 @@ public static class MilkCumDefOf
     public static JobDef MilkCum_ActiveSuckle;
     public static JobDef MilkCum_ComfortLactatingPartner;
     public static JobDef MilkCum_PartnerEmptyAssist;
+    public static JobDef MilkCum_SemiAssimAttachSterileBag;
     public static JobDef MilkCum_BreastCare;
     public static JobDef MilkCum_StealMilk;
     public static JobDef MilkCum_TakeFromBedsideStation;

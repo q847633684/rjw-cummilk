@@ -34,10 +34,7 @@ public static class RomanceCompatibilityPatches
                     return;
                 }
                 if (!IsWithinWeatherRange(pawn, otherPawn))
-                {
                     __result *= 0.1f;
-                    return;
-                }
                 bool num = FamilyUtility.AreRelatedByBlood(pawn, otherPawn);
                 float originalResult = __result;
                 if (num)
@@ -187,24 +184,27 @@ public static class RomanceCompatibilityPatches
 
     sealed class RomanceHelper
     {
-        private readonly RelationshipValidator relationshipValidator = ACIMod.RelationshipValidator;
-        private readonly PreceptHandler preceptHandler = ACIMod.PreceptHandler;
+        RelationshipValidator RelationshipValidator => ACIMod.RelationshipValidator;
+        PreceptHandler PreceptHandler => ACIMod.PreceptHandler;
 
         public float CalculateRomanceChanceFactor(Pawn initiator, Pawn target, bool allowParentChild, bool allowSiblings, bool allowGrandparent, bool allowUncle)
         {
             if (initiator == null || target == null) return 1f;
-            if (!relationshipValidator.IsRelationshipAllowed(initiator, target, allowParentChild, allowSiblings, allowGrandparent, allowUncle)) return 0f;
+            var validator = RelationshipValidator;
+            if (validator == null || !validator.IsRelationshipAllowed(initiator, target, allowParentChild, allowSiblings, allowGrandparent, allowUncle)) return 0f;
             if (!FamilyUtility.AreRelatedByBlood(initiator, target)) return 1f;
+            var preceptHandler = PreceptHandler;
             if (!PawnHelper.HasValidIdeology(initiator) || preceptHandler == null) return 0.25f;
             if (preceptHandler.PawnHasPrecept(initiator, "ACI_Kin_Seeking_Favored")) return 1f;
-            if (preceptHandler.PawnHasPrecept(initiator, "ACI_Kin_Seeking_Common")) return 1f;
+            if (preceptHandler.PawnHasPrecept(initiator, "ACI_Kin_Seeking_Common")) return 0.85f;
             if (preceptHandler.PawnHasPrecept(initiator, "ACI_Kin_Seeking_Uncommon")) return 0.5f;
-            preceptHandler.PawnHasPrecept(initiator, "ACI_Kin_Seeking_Rare");
+            if (preceptHandler.PawnHasPrecept(initiator, "ACI_Kin_Seeking_Rare")) return 0.25f;
             return 0.25f;
         }
 
         public float GetNonFamilyIdeologyModifier(Pawn initiator, Pawn target)
         {
+            var preceptHandler = PreceptHandler;
             if (!PawnHelper.HasValidIdeology(initiator) || preceptHandler == null) return 1f;
             if (preceptHandler.PawnHasPrecept(initiator, "ACI_Kin_Seeking_Favored") && !FamilyUtility.AreRelatedByBlood(initiator, target))
                 return 0.25f;
@@ -213,11 +213,12 @@ public static class RomanceCompatibilityPatches
 
         public AcceptanceReport IsRomanceEligible(Pawn initiator, Pawn target, bool allowParentChild, bool allowSiblings, bool allowGrandparent, bool allowUncle)
         {
-            if (!relationshipValidator.IsRelationshipAllowed(initiator, target, allowParentChild, allowSiblings, allowGrandparent, allowUncle))
+            var validator = RelationshipValidator;
+            if (validator == null || !validator.IsRelationshipAllowed(initiator, target, allowParentChild, allowSiblings, allowGrandparent, allowUncle))
             {
                 if (FamilyUtility.AreRelatedByBlood(initiator, target))
-                    return new AcceptanceReport("Kinship preferences forbid this relationship");
-                return new AcceptanceReport("Colony settings forbid this family relationship");
+                    return new AcceptanceReport("ACI.RomanceForbiddenKinship".Translate());
+                return new AcceptanceReport("ACI.RomanceForbiddenColony".Translate());
             }
             return AcceptanceReport.WasAccepted;
         }

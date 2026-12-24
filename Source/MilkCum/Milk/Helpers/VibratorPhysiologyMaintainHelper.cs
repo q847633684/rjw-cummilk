@@ -1,6 +1,9 @@
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using RimWorld;
+using UnityEngine;
+using rjw;
+using rjwex;
 using Verse;
 
 namespace MilkCum.Milk.Helpers;
@@ -10,6 +13,7 @@ public static class VibratorPhysiologyMaintainHelper
 {
     const float MammariesFloor = 0.35f;
     const float CowpersFloor = 0.38f;
+    const float LubricatedFloor = 0.22f;
     const float NippleSuckPerRare = 0.0035f;
     const float NippleLetdownMult = 0.08f;
 
@@ -25,12 +29,24 @@ public static class VibratorPhysiologyMaintainHelper
             case "S16VibratorIHed":
             case "S16VibratorDoubleHed":
             case "S16VibratorIIHed":
-                TickGenitalMaintain(pawn);
+            case "S16VibratorIIIHed":
+                TickGenitalMaintainLegacy(pawn);
                 break;
         }
     }
 
-    public static void TickNippleMaintain(Pawn pawn)
+    public static void TickFromComp(Pawn pawn, CompProperties_VibratorPhysiology props)
+    {
+        if (pawn == null || props == null) return;
+        if (props.mammaryBoost > 0.001f)
+            TickNippleMaintain(pawn, props.mammaryBoost);
+        float lub = props.lubricationBoost;
+        float prostate = props.prostateBoost;
+        if (lub > 0.001f || prostate > 0.001f || props.plugAnus)
+            TickGenitalFromComp(pawn, lub, prostate, props.plugAnus);
+    }
+
+    public static void TickNippleMaintain(Pawn pawn, float mammaryFloor = MammariesFloor)
     {
         if (pawn == null || !pawn.IsAdult()) return;
 
@@ -54,14 +70,60 @@ public static class VibratorPhysiologyMaintainHelper
         }
 
         if (pawn.IsLactating() && HasHediff(pawn, "Cumpilation_ActiveMammaries"))
-            SyncSeverityFloor(pawn, "Cumpilation_ActiveMammaries", MammariesFloor, pawn.GetBreastOrChestPart());
+            SyncSeverityFloor(pawn, "Cumpilation_ActiveMammaries", mammaryFloor, pawn.GetBreastOrChestPart());
     }
 
-    public static void TickGenitalMaintain(Pawn pawn)
+    static void TickGenitalMaintainLegacy(Pawn pawn) => TickGenitalFromComp(pawn, CowpersFloor, CowpersFloor, false);
+
+    static void TickGenitalFromComp(Pawn pawn, float lubricationBoost, float prostateBoost, bool plugAnus)
     {
         if (pawn == null || !pawn.IsAdult()) return;
-        BodyPartRecord part = pawn.GetGenitalsPart() ?? pawn.GetBreastOrChestPart();
-        SyncSeverityFloor(pawn, "Cumpilation_ActiveCowpersGland", CowpersFloor, part);
+        bool hasPenis = false;
+        try
+        {
+            hasPenis = Genital_Helper.has_penis_fertile(pawn) || Genital_Helper.has_penis_infertile(pawn);
+        }
+        catch { }
+
+        BodyPartRecord genPart = pawn.GetGenitalsPart();
+        if (hasPenis && prostateBoost > 0.001f)
+        {
+            float floor = Mathf.Max(CowpersFloor, prostateBoost);
+            SyncSeverityFloor(pawn, "Cumpilation_ActiveCowpersGland", floor, genPart);
+        }
+
+        if (lubricationBoost > 0.001f)
+        {
+            float lubFloor = Mathf.Max(LubricatedFloor, lubricationBoost);
+            SyncSeverityFloor(pawn, "MilkCum_Lubricated", lubFloor, genPart);
+        }
+
+        if (plugAnus)
+            TryMaintainPlugged(pawn);
+    }
+
+    static void TryMaintainPlugged(Pawn pawn)
+    {
+        HediffDef plugged = PluggedHediffUtil.Def;
+        if (plugged == null || pawn?.health?.hediffSet == null) return;
+        if (pawn.health.hediffSet.HasHediff(plugged)) return;
+        BodyPartRecord anus = null;
+        try
+        {
+            foreach (Hediff h in Genital_Helper.get_AllPartsHediffList(pawn))
+            {
+                if (Genital_Helper.is_anus(h))
+                {
+                    anus = h.Part;
+                    break;
+                }
+            }
+        }
+        catch { }
+        if (anus == null) return;
+        Hediff h2 = HediffMaker.MakeHediff(plugged, pawn, anus);
+        h2.Severity = 0.15f;
+        pawn.health.AddHediff(h2);
     }
 
     static void SyncSeverityFloor(Pawn pawn, string defName, float floor, BodyPartRecord part)
@@ -75,6 +137,7 @@ public static class VibratorPhysiologyMaintainHelper
                 existing.Severity = floor;
             return;
         }
+        if (part == null && defName != "MilkCum_Lubricated") return;
         Hediff h = HediffMaker.MakeHediff(def, pawn, part);
         h.Severity = floor;
         pawn.health.AddHediff(h);

@@ -12,6 +12,9 @@ namespace rjwex;
 public class anal_plug_def : bondage_gear_def
 {
     public int plug_size = 0; // 0 expandable; 1–3 S/M/L
+    public float retentionBonus;
+    public float stretchTarget;
+    public float prostateBoost;
 }
 
 public static class PluggedHediffUtil

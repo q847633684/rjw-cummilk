@@ -370,7 +370,7 @@ public partial class Window_ProducerRestrictions
             GUI.color = Color.white;
             Text.Anchor = TextAnchor.UpperLeft;
 
-            if (c.focus is FluidAccessPartFocus.Breasts or FluidAccessPartFocus.GenitalsSemen or FluidAccessPartFocus.GenitalsVagina or FluidAccessPartFocus.Bladder)
+            if (c.focus is FluidAccessPartFocus.Breasts or FluidAccessPartFocus.GenitalsSemen or FluidAccessPartFocus.GenitalsVagina or FluidAccessPartFocus.Bladder or FluidAccessPartFocus.Anus)
                 DrawPartFillBar(r, c.focus);
 
             if (Widgets.ButtonInvisible(r))
@@ -1324,9 +1324,13 @@ public partial class Window_ProducerRestrictions
         }
         else if (part == FluidAccessPartFocus.GenitalsSemen)
         {
-            Hediff cumf = Cumpilation.Cumflation.CumflationUtility.TryGetCumflationHediff(producer);
-            if (cumf != null) fill = Mathf.Clamp01(cumf.Severity);
-            fill = Mathf.Max(fill, GenitalFluidFill01(producer));
+            fill = GenitalFluidFill01(producer);
+            col = Comp_SterileBag.ColorFor(InfusedFluidKind.Cum);
+        }
+        else if (part == FluidAccessPartFocus.Anus)
+        {
+            var anus = FluidInfusionUtility.TryGet(producer, FluidInfusionChamber.Anus);
+            fill = Mathf.Clamp01(anus?.parent?.Severity ?? 0f);
             col = Comp_SterileBag.ColorFor(InfusedFluidKind.Cum);
         }
         else if (part == FluidAccessPartFocus.GenitalsVagina)
@@ -1369,20 +1373,7 @@ public partial class Window_ProducerRestrictions
             Widgets.DrawBoxSolid(new Rect(bar.x, bar.y - 1f, bar.width, 1f), new Color(0.92f, 0.42f, 0.28f));
     }
 
-    static float GenitalFluidFill01(Pawn pawn)
-    {
-        if (pawn?.health?.hediffSet == null) return 0f;
-        float best = 0f;
-        var parts = Genital_Helper.get_AllPartsHediffList(pawn);
-        if (parts == null) return 0f;
-        for (int i = 0; i < parts.Count; i++)
-        {
-            HediffComp_SexPart comp = parts[i]?.TryGetComp<HediffComp_SexPart>();
-            if (comp == null) continue;
-            best = Mathf.Max(best, Mathf.Clamp01(comp.FluidAmount / 50f));
-        }
-        return best;
-    }
+    static float GenitalFluidFill01(Pawn pawn) => Cumpilation.Common.PartUtility.PenisFluidFill01(pawn);
 
     bool canSwapPreview(Comp_SterileBag bagComp)
         => bagComp != null && bagComp.Fill01 >= 0.80f && FindEmptySterileBag(producer, actor) != null;

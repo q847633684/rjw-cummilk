@@ -1249,8 +1249,6 @@
   <MilkCum.FluidAccessBagNoneShort>No Bag</MilkCum.FluidAccessBagNoneShort>
   <MilkCum.FluidAccessLockControlledSuffix> (Lock-controlled)</MilkCum.FluidAccessLockControlledSuffix>
   <MilkCum.FluidAccessPlugShortOn>Auto Plug</MilkCum.FluidAccessPlugShortOn>
-  <MilkCum.FluidAccessExpandedBar>Expanded: {0} ({1})</MilkCum.FluidAccessExpandedBar>
-  <MilkCum.FluidAccessExpandedBarNoPill>Expanded: {0}</MilkCum.FluidAccessExpandedBarNoPill>
   <MilkCum.FluidAccessClickToCollapse>▾ Click to collapse</MilkCum.FluidAccessClickToCollapse>
   <MilkCum.FluidAccessWearPillLocked>Master Locked · Removal Blocked</MilkCum.FluidAccessWearPillLocked>
   <MilkCum.FluidAccessWearPillUnlocked>Unlocked · Removable</MilkCum.FluidAccessWearPillUnlocked>

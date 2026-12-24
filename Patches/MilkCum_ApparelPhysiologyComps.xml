@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- #18 震动器生理 Comp（与 CompHediffApparel 并存） -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="MilkCum_NippleVibrator"]/comps</xpath>
+		<value>
+			<li Class="MilkCum.Milk.Comps.CompProperties_VibratorPhysiology">
+				<mammaryBoost>0.35</mammaryBoost>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[@Name="S16_WiredNippleVibrators" or defName="S16_WiredNippleVibrators"]/comps</xpath>
+		<value>
+			<li Class="MilkCum.Milk.Comps.CompProperties_VibratorPhysiology">
+				<mammaryBoost>0.38</mammaryBoost>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="S16_Vibrator"]/comps</xpath>
+		<value>
+			<li Class="MilkCum.Milk.Comps.CompProperties_VibratorPhysiology">
+				<lubricationBoost>0.35</lubricationBoost>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[@Name="S16_WiredVibrator" or defName="S16_WiredVibrator"]/comps</xpath>
+		<value>
+			<li Class="MilkCum.Milk.Comps.CompProperties_VibratorPhysiology">
+				<lubricationBoost>0.32</lubricationBoost>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[@Name="S16_WiredAnalVibrator" or defName="S16_WiredAnalVibrator"]/comps</xpath>
+		<value>
+			<li Class="MilkCum.Milk.Comps.CompProperties_VibratorPhysiology">
+				<prostateBoost>0.40</prostateBoost>
+				<lubricationBoost>0.25</lubricationBoost>
+				<plugAnus>true</plugAnus>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="S16_VibratorDouble"]/comps</xpath>
+		<value>
+			<li Class="MilkCum.Milk.Comps.CompProperties_VibratorPhysiology">
+				<prostateBoost>0.36</prostateBoost>
+				<lubricationBoost>0.42</lubricationBoost>
+				<plugAnus>true</plugAnus>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[@Name="S16_DoubleWiredVibrator" or defName="S16_DoubleWiredVibrator"]/comps</xpath>
+		<value>
+			<li Class="MilkCum.Milk.Comps.CompProperties_VibratorPhysiology">
+				<prostateBoost>0.38</prostateBoost>
+				<lubricationBoost>0.40</lubricationBoost>
+				<plugAnus>true</plugAnus>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- 乳贴 / 乳环 -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="S16_RoundStickers" or defName="S16_BlackStickers" or defName="S16_StickersC"]/comps</xpath>
+		<value>
+			<li Class="MilkCum.Milk.Comps.CompProperties_NippleCoverEffects">
+				<leakReduction>0.12</leakReduction>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="S16_WoodenPins" or defName="S16_HeavyNippleRings" or defName="S16_NCA" or defName="S16_NCB"]/comps</xpath>
+		<value>
+			<li Class="MilkCum.Milk.Comps.CompProperties_NippleCoverEffects">
+				<leakReduction>0.06</leakReduction>
+				<painStim>0.08</painStim>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- 内裤 / 链 -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[
+			@Name="S16_MicroThong" or defName="S16_MicroThong" or
+			@Name="S16_Thong" or defName="S16_Thong" or
+			@Name="S16_HighThong" or defName="S16_HighThong" or
+			@Name="S16_BlackTape" or defName="S16_BlackTape" or
+			defName="S16_ChainHarnessA" or defName="S16_NippleWristCuffs"
+		]/comps</xpath>
+		<value>
+			<li Class="MilkCum.Milk.Comps.CompProperties_ApparelFluidShield">
+				<fluidLeakShield>0.08</fluidLeakShield>
+				<latexCompatible>true</latexCompatible>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- 贞操具访问掩码 -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="ChastityBelt"]</xpath>
+		<value>
+			<modExtensions>
+				<li Class="MilkCum.Milk.Comps.DefModExtension_ChastityFluidAccess">
+					<blocksPenis>true</blocksPenis>
+					<blocksVagina>true</blocksVagina>
+					<blocksAnus>true</blocksAnus>
+					<allowCatheter>false</allowCatheter>
+				</li>
+			</modExtensions>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="ChastityBeltO"]</xpath>
+		<value>
+			<modExtensions>
+				<li Class="MilkCum.Milk.Comps.DefModExtension_ChastityFluidAccess">
+					<blocksPenis>true</blocksPenis>
+					<blocksVagina>true</blocksVagina>
+					<blocksAnus>false</blocksAnus>
+					<allowCatheter>true</allowCatheter>
+				</li>
+			</modExtensions>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="ChastityCage"]</xpath>
+		<value>
+			<modExtensions>
+				<li Class="MilkCum.Milk.Comps.DefModExtension_ChastityFluidAccess">
+					<blocksPenis>true</blocksPenis>
+					<blocksVagina>false</blocksVagina>
+					<blocksAnus>false</blocksAnus>
+					<allowCatheter>false</allowCatheter>
+				</li>
+			</modExtensions>
+		</value>
+	</Operation>
+</Patch>

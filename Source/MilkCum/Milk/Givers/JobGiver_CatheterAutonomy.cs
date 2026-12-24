@@ -54,13 +54,17 @@ public class JobGiver_CatheterAutonomy : ThinkNode_JobGiver
             {
                 Thing full = CatheterUtility.TryDetachBag(pawn, byKeyholder: false);
                 StoreBag(pawn, full);
-                CatheterUtility.TryAttachBag(pawn, empty, byKeyholder: false, out _, notifyManual: false);
+                if (!CatheterUtility.TryAttachBag(pawn, empty, byKeyholder: false, out _, notifyManual: false))
+                {
+                    CatheterUtility.TrySetHang(pawn, BagHangPosition.None, byKeyholder: false);
+                    return null;
+                }
                 return null;
             }
         }
 
         bool needPee = sev >= FluidInfusionUtility.FullMin || dbh >= 0.80f;
-        if (needPee)
+        if (needPee && bag != null)
         {
             if (hang == BagHangPosition.None)
                 CatheterUtility.TrySetHang(pawn, BagHangPosition.LowDrain, byKeyholder: false);
@@ -122,7 +126,9 @@ public class JobGiver_CatheterLinkWorkBias : ThinkNode_JobGiver
             return null;
         if (!CatheterLinkUtility.TryGetActiveLink(pawn, out Pawn partner) || partner == null || !partner.Spawned)
             return null;
-        IntVec3 cell = partner.CurJob?.targetA.Cell ?? partner.Position;
+        if (partner.Map != pawn.Map) return null;
+        IntVec3 cell = partner.CurJob?.targetA.Cell ?? IntVec3.Invalid;
+        if (!cell.IsValid) cell = partner.Position;
         if (!cell.IsValid || cell == pawn.Position) return null;
         if (!pawn.CanReach(cell, PathEndMode.OnCell, Danger.Some)) return null;
         if (pawn.Position.DistanceToSquared(cell) <= 9) return null;

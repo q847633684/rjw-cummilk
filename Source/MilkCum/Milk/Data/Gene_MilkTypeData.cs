@@ -51,7 +51,7 @@ public class Gene_MilkTypeData : IExposable
         geneDef.biostatCpx = this.biostatCpx;
         geneDef.biostatMet = this.biostatMet;
         geneDef.biostatArc = this.biostatArc;
-        geneDef.displayCategory = DefDatabase<GeneCategoryDef>.GetNamed("Milk");
+        geneDef.displayCategory = DefDatabase<GeneCategoryDef>.GetNamedSilentFail("Milk");
         geneDef.modContentPack = MilkCumMod.milkCumMod;
         geneDef.exclusionTags = new List<string> { "MilkType" };
         geneDef.statFactors = new List<StatModifier>();

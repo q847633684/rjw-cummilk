@@ -32,6 +32,13 @@
         <casualInterruptible>true</casualInterruptible>
     </JobDef>
     <JobDef>
+        <defName>MilkCum_SemiAssimAttachSterileBag</defName>
+        <driverClass>MilkCum.Milk.Jobs.JobDriver_SemiAssimAttachSterileBag</driverClass>
+        <reportString>hooking up latex supply.</reportString>
+        <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+        <casualInterruptible>true</casualInterruptible>
+    </JobDef>
+    <JobDef>
         <defName>MilkCum_BreastCare</defName>
         <driverClass>MilkCum.Milk.Jobs.JobDriver_BreastCare</driverClass>
         <reportString>easing breast pressure.</reportString>

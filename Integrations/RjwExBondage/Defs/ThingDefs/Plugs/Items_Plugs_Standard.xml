@@ -43,6 +43,9 @@
 		</apparel>
 		<costStuffCount>1</costStuffCount>
 		<plug_size>1</plug_size>
+		<retentionBonus>0.08</retentionBonus>
+		<stretchTarget>0.25</stretchTarget>
+		<prostateBoost>0.20</prostateBoost>
 	</rjwex.anal_plug_def>
 
 	<!--M-size-->
@@ -62,6 +65,9 @@
 		</apparel>
 		<costStuffCount>2</costStuffCount>
 		<plug_size>2</plug_size>
+		<retentionBonus>0.14</retentionBonus>
+		<stretchTarget>0.45</stretchTarget>
+		<prostateBoost>0.28</prostateBoost>
 	</rjwex.anal_plug_def>
 
 	<!--L-size-->
@@ -81,5 +87,8 @@
 		</apparel>
 		<costStuffCount>3</costStuffCount>
 		<plug_size>3</plug_size>
+		<retentionBonus>0.20</retentionBonus>
+		<stretchTarget>0.65</stretchTarget>
+		<prostateBoost>0.34</prostateBoost>
 	</rjwex.anal_plug_def>
 </Defs>

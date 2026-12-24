@@ -1,3 +1,4 @@
+using MilkCum.Core;
 using MilkCum.Milk.Fluids;
 using MilkCum.Milk.Helpers;
 using MilkCum.Milk.Comps;
@@ -17,26 +18,34 @@ public class JobGiver_SemiAssimResupply : ThinkNode_JobGiver
         if (pawn?.Map == null || pawn.Downed || pawn.Drafted) return null;
         if (!FluidPhysiologyUtility.NeedsAssimResupply(pawn, out _)) return null;
 
-        // 上锁则禁止自主补给走动（导尿管或纳米衣下体/尿道锁）
-        if (CatheterUtility.TryGetActiveCatheter(pawn, out _, out bool locked, out _, out _) && locked)
-            return null;
-        if (PartAccessUtility.Get(pawn, BodyAccessPart.Genitals).Locked
+        if (CatheterUtility.TryGetActiveCatheter(pawn, out _, out bool locked, out _, out _))
+        {
+            if (locked) return null;
+        }
+        else if (PartAccessUtility.Get(pawn, BodyAccessPart.Genitals).Locked
             || PartAccessUtility.Get(pawn, BodyAccessPart.Urethra).Locked)
+            return null;
+
+        if (!CatheterUtility.TryGetActiveCatheter(pawn, out _, out _, out _, out _))
             return null;
 
         Thing bag = FindLatexBag(pawn);
         if (bag == null) return null;
 
-        // 已有导尿管：走过去自行高挂
-        if (CatheterUtility.TryGetActiveCatheter(pawn, out _, out _, out _, out _))
+        ThingOwner inv = pawn.inventory?.innerContainer;
+        if (inv != null && inv.Contains(bag))
         {
-            if (!pawn.CanReserveAndReach(bag, PathEndMode.Touch, Danger.None)) return null;
-            // 使用通用 goto + 到场后挂袋（无专用 JobDriver 时用 Wait_MaintainPosture 短等并由右键同逻辑）
-            Job job = JobMaker.MakeJob(JobDefOf.Goto, bag);
-            job.locomotionUrgency = LocomotionUrgency.Jog;
-            return job;
+            CatheterUtility.TryAttachBag(pawn, bag, byKeyholder: false, out _, notifyManual: false);
+            CatheterUtility.TrySetHang(pawn, BagHangPosition.HighInfuse, byKeyholder: false);
+            return null;
         }
-        return null;
+
+        if (!pawn.CanReserveAndReach(bag, PathEndMode.Touch, Danger.None)) return null;
+        if (MilkCumDefOf.MilkCum_SemiAssimAttachSterileBag == null)
+            return null;
+        Job job = JobMaker.MakeJob(MilkCumDefOf.MilkCum_SemiAssimAttachSterileBag, bag);
+        job.locomotionUrgency = LocomotionUrgency.Jog;
+        return job;
     }
 
     static bool HasLivingLatex(Comp_SterileBag bag)
@@ -54,7 +63,6 @@ public class JobGiver_SemiAssimResupply : ThinkNode_JobGiver
 
     static Thing FindLatexBag(Pawn pawn)
     {
-        // 背包
         if (pawn.inventory?.innerContainer != null)
         {
             foreach (Thing t in pawn.inventory.innerContainer)
@@ -63,7 +71,6 @@ public class JobGiver_SemiAssimResupply : ThinkNode_JobGiver
                     return t;
             }
         }
-        // 附近
         if (pawn.Map == null) return null;
         Thing best = null;
         float bestDist = 999f;
