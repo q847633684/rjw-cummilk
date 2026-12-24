@@ -23,7 +23,7 @@ public static class SiblingPhysiologyHelper
     {
         if (!SiblingBondUtility.IsAdultSiblingRomancePair(a, b)) return 1f;
         float m = Mathf.Clamp(MilkCumSettings.siblingPartnerFluidAmountMult, 1f, 2f);
-        return m;
+        return m * MilkCum.Compat.SiblingGenesCompat.GetFluidLimitBonusMult(a, b);
     }
 
     static void TryNaturalLactationStimulus(Pawn pawn)
@@ -31,7 +31,10 @@ public static class SiblingPhysiologyHelper
         if (!MilkCumSettings.siblingPartnerNaturalLactationEnabled) return;
         if (RjwBondageHelper.IsBreastChastityLocked(pawn)) return;
         if (!pawn.HasBreastPoolEntries()) return;
-        if (!Rand.Chance(MilkCumSettings.siblingPartnerNaturalLactationChance)) return;
+        float resMult = SiblingBondUtility.TryGetAdultSiblingPartner(pawn, out Pawn partner)
+            ? MilkCum.Compat.SiblingGenesCompat.SharedLactationResonanceMultiplier(pawn, partner)
+            : 1f;
+        if (!Rand.Chance(Mathf.Clamp01(MilkCumSettings.siblingPartnerNaturalLactationChance * resMult))) return;
         var lact = pawn.LactatingHediffComp();
         if (lact != null)
             lact.AddReserveDays(0.2f);

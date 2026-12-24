@@ -290,12 +290,14 @@ public sealed class FluidAccessSnapshot
             catch { /* dual helper optional */ }
             if (MilkCum.Milk.SiblingBond.SiblingBondUtility.TryGetAdultSiblingPartner(pawn, out Pawn sibPartner))
             {
-                var gc = MilkCum.Milk.SiblingBond.GameComponent_SiblingBond.Ensure();
+                var gc = MilkCum.Milk.SiblingBond.GameComponent_SiblingBond.Instance;
                 if (gc != null)
                 {
                     foreach (string line in gc.ArchiveLinesFor(pawn, sibPartner, 4))
                         left.Add(line);
                 }
+                if (MilkCum.Compat.SiblingGenesCompat.TryGetResonanceSummaryLine(pawn, sibPartner, out string geneLine))
+                    left.Add(geneLine);
             }
             if (s.FullyAssimilated)
                 left.Add("MilkCum.FluidAccessFullyLatex".Translate());

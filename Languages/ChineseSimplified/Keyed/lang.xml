@@ -1396,5 +1396,6 @@
   <MilkCum.FluidAccessWearAndBagNone>未穿活体衣 · 未挂无菌袋</MilkCum.FluidAccessWearAndBagNone>
   <MilkCum.FluidAccessAdjustGoing>{0} 正在前往调整</MilkCum.FluidAccessAdjustGoing>
   <MilkCum.FluidAccessBagSwapEmpty>换空袋</MilkCum.FluidAccessBagSwapEmpty>
+  <MilkCum.SiblingBond.GeneResonance>血脉共鸣：{0} 个同源基因（触发 +{1}%）</MilkCum.SiblingBond.GeneResonance>
 </LanguageData>
 

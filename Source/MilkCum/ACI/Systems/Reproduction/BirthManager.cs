@@ -34,6 +34,8 @@ public class BirthManager
         {
             int generation = CalculateBabyGeneration(mother, father);
             BloodlineUtility.SetBloodlineGeneration(baby, generation);
+            MilkCum.Compat.SiblingGenesCompat.TryPurifyAndPromoteGenes(baby, mother, father);
+            MilkCum.Compat.SiblingGenesCompat.TrySpawnSiblingTwin(baby, mother, father);
             if (baby.genes?.GenesListForReading.FirstOrDefault((Gene g) => g != null && BloodlineUtility.IsBloodlineGeneDef(g.def)) != null)
             {
                 BirthEventService.HandleSpecialBirth(baby, mother, father, shouldShowNotifications, shouldApplyMoodEffects);
