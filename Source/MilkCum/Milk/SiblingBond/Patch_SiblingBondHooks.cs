@@ -77,7 +77,7 @@ static class Patch_SiblingBondHooks
             __result += SiblingBondUtility.GetCareBonus(pawn, patient);
     }
 
-    [HarmonyPatch(typeof(JobDriver), "End")]
+    [HarmonyPatch(typeof(JobDriver), nameof(JobDriver.EndJobWith))]
     [HarmonyPostfix]
     static void JobEnded(JobDriver __instance, JobCondition condition)
     {

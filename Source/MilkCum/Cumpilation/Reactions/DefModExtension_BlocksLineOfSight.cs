@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using MilkCum.Core;
 using Verse;
 
 namespace Cumpilation.Reactions;
@@ -12,16 +11,10 @@ public class DefModExtension_BlocksLineOfSight : DefModExtension
 {
 }
 
-/// <summary>启动时缓存带 <see cref="DefModExtension_BlocksLineOfSight"/> 的 ThingDef。</summary>
-[StaticConstructorOnStartup]
+/// <summary>启动时缓存带 <see cref="DefModExtension_BlocksLineOfSight"/> 的 ThingDef（由 <see cref="StartupThingDefScan"/> 填充）。</summary>
 public static class SightBlockerCache
 {
     public static readonly HashSet<ThingDef> LOSBlockingDefs = new();
-
-    static SightBlockerCache()
-    {
-        StartupThingDefScan.EnsureScanned();
-    }
 
     internal static void CollectDef(ThingDef def)
     {

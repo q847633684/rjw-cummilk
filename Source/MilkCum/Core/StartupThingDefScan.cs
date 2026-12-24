@@ -8,8 +8,8 @@ using Verse;
 namespace MilkCum.Core;
 
 /// <summary>
-/// 启动期单次遍历 DefDatabase&lt;ThingDef&gt;.AllDefs，合并原 4 处独立全表扫描：
-/// CompMilkCumMilkableInjector、AddComp(SealCum)、ThingDefsDeflate(bucket/clean)、SightBlockerCache。
+/// 启动期单次遍历 DefDatabase&lt;ThingDef&gt;.AllDefs，合并原独立全表扫描：
+/// CompMilkCumMilkableInjector（经 ApplyToDef）、AddComp(SealCum)、ThingDefsDeflate(bucket/clean)、SightBlockerCache。
 /// 任意相关静态构造函数先触发时均只执行一次。
 /// </summary>
 [StaticConstructorOnStartup]
@@ -19,7 +19,6 @@ public static class StartupThingDefScan
 
     static StartupThingDefScan()
     {
-        EventHelper.OnPostLoadLong += CompMilkCumMilkableInjector.Apply;
         EnsureScanned();
     }
 

@@ -9,6 +9,11 @@ namespace MilkCum.ACI.Systems.Relationships.FamilyDaily;
 [HarmonyPatch]
 static class Patch_FamilyDaily
 {
+    static FieldInfo _cachedSocialTabOtherPawnField;
+
+    static FieldInfo CachedSocialTabOtherPawnField =>
+        _cachedSocialTabOtherPawnField ??= AccessTools.Field(
+            AccessTools.Inner(typeof(SocialCardUtility), "CachedSocialTabEntry"), "otherPawn");
     [HarmonyPatch(typeof(InteractionWorker), nameof(InteractionWorker.Interacted))]
     [HarmonyPostfix]
     static void AfterInteraction(Pawn pawn, Pawn otherPawn)
@@ -28,7 +33,7 @@ static class Patch_FamilyDaily
         }
     }
 
-    [HarmonyPatch(typeof(JobDriver), "End")]
+    [HarmonyPatch(typeof(JobDriver), nameof(JobDriver.EndJobWith))]
     [HarmonyPostfix]
     static void JobEnded(JobDriver __instance, JobCondition condition)
     {
@@ -44,11 +49,11 @@ static class Patch_FamilyDaily
         }
     }
 
-    [HarmonyPatch(typeof(IncidentWorker), "PostExecute")]
+    [HarmonyPatch(typeof(IncidentWorker), nameof(IncidentWorker.TryExecute))]
     [HarmonyPostfix]
-    static void CrisisPost(IncidentParms parms, IncidentWorker __instance)
+    static void CrisisPost(IncidentParms parms, IncidentWorker __instance, bool __result)
     {
-        if (parms?.target is not Map map) return;
+        if (!__result || parms?.target is not Map map) return;
         string t = __instance?.def?.defName ?? "";
         if (t.Contains("Raid") || t.Contains("Fire") || t.Contains("Infestation"))
             FamilyDailyEventService.OnColonyCrisisEased(map);
@@ -59,8 +64,7 @@ static class Patch_FamilyDaily
     static void TooltipAtmosphere(object entry, Pawn selPawnForSocialInfo, ref string __result)
     {
         if (selPawnForSocialInfo == null || entry == null) return;
-        FieldInfo field = AccessTools.Field(entry.GetType(), "otherPawn");
-        if (field?.GetValue(entry) is not Pawn other) return;
+        if (CachedSocialTabOtherPawnField?.GetValue(entry) is not Pawn other) return;
         string line = FamilyDailyThoughtHelper.AtmosphereLine(selPawnForSocialInfo, other);
         if (line.NullOrEmpty()) return;
         __result = string.IsNullOrEmpty(__result) ? line : __result + "\n" + line;

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using MilkCum.Core;
 using MilkCum.Milk.Helpers;
 using RimWorld;
@@ -102,6 +101,7 @@ public class GameComponent_SiblingBond : GameComponent
     int lastDedupDay = -1;
     readonly Dictionary<long, int> privacyCooldownUntil = new();
     readonly Dictionary<int, int> jobRetryCooldownUntil = new();
+    readonly Dictionary<int, Pawn> _spawnedScratch = new();
 
     public GameComponent_SiblingBond(Game game) { }
 
@@ -300,7 +300,14 @@ public class GameComponent_SiblingBond : GameComponent
         => (ev.aId == idA && ev.bId == idB) || (ev.aId == idB && ev.bId == idA);
 
     static Pawn FindPawnById(int id)
-        => id <= 0 ? null : PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead.FirstOrDefault(p => p.thingIDNumber == id);
+    {
+        if (id <= 0) return null;
+        foreach (Pawn p in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
+        {
+            if (p.thingIDNumber == id) return p;
+        }
+        return null;
+    }
 
     static string ArchiveLabel(ArchiveEvent ev)
     {
@@ -375,21 +382,21 @@ public class GameComponent_SiblingBond : GameComponent
         return true;
     }
 
-    static Dictionary<int, Pawn> BuildSpawnedPawnIndex()
+    void FillSpawnedPawnIndex()
     {
-        var map = new Dictionary<int, Pawn>();
+        _spawnedScratch.Clear();
         foreach (Pawn p in PawnsFinder.AllMaps_Spawned)
         {
             if (p == null || p.Dead) continue;
-            map[p.thingIDNumber] = p;
+            _spawnedScratch[p.thingIDNumber] = p;
         }
-        return map;
     }
 
     void TickPairsLowFrequency()
     {
         if (pairs.Count == 0) return;
-        Dictionary<int, Pawn> spawned = BuildSpawnedPawnIndex();
+        FillSpawnedPawnIndex();
+        Dictionary<int, Pawn> spawned = _spawnedScratch;
         for (int i = 0; i < pairs.Count; i++)
         {
             PairRecord rec = pairs[i];

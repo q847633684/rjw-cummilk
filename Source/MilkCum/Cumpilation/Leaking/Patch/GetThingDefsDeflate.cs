@@ -1,19 +1,12 @@
 using System.Collections.Generic;
-using MilkCum.Core;
 using Verse;
 
 namespace Cumpilation.Leaking;
 
-[StaticConstructorOnStartup]
 public static class ThingDefsDeflate
 {
     public static List<ThingDef> bucketDefs = new List<ThingDef>();
     public static List<ThingDef> cleanDefs = new List<ThingDef>();
-
-    static ThingDefsDeflate()
-    {
-        StartupThingDefScan.EnsureScanned();
-    }
 
     internal static void CollectDef(ThingDef thingDef)
     {

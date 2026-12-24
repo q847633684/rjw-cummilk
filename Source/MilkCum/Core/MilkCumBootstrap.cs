@@ -7,6 +7,8 @@ using MilkCum.Milk.HarmonyPatches;
 using MilkCum.Milk.Jobs;
 using MilkCum.Milk.Givers;
 using MilkCum.Milk.Comps;
+using MilkCum.ACI.Core.Mod;
+using MilkCum.ACI.Systems.Ideology;
 
 namespace MilkCum.Core;
 
@@ -23,6 +25,8 @@ public static class MilkCumBootstrap
         EventHelper.OnSettingsChanged += ReloadImpliedGenes;
         EventHelper.OnSettingsChanged += FluidRecipeExtender.ApplyDefaultFilters;
         EventHelper.OnPostLoadLong += Init;
+        EventHelper.OnPostNewGame += AciSessionReset.Reset;
+        EventHelper.OnPostLoadGame += AciSessionReset.Reset;
 
         using (StartupProfiler.Scope(nameof(PatchBootstrap)))
             PatchBootstrap.ApplyAll(MilkCumMod.Harmony);
@@ -34,9 +38,9 @@ public static class MilkCumBootstrap
         using (StartupProfiler.Scope(nameof(Lang.LoadDefTranslations)))
             Lang.LoadDefTranslations();
         StartupProfiler.LogSummaryOnce();
-        WarnIfMilkingDefsAlreadyOverridden();
+        WorkGiverDef milkWorkGiver = MilkWorkGiverDef;
+        WarnIfMilkingDefsAlreadyOverridden(milkWorkGiver);
         JobDefOf.Milk.driverClass = typeof(JobDriver_MilkCumMilk);
-        var milkWorkGiver = DefDatabase<WorkGiverDef>.GetNamedSilentFail("Milk");
         if (milkWorkGiver != null)
             milkWorkGiver.giverClass = typeof(WorkGiver_MilkCumMilk);
         if (MilkCumDefOf.MilkCum_MilkEntity != null)
@@ -55,6 +59,8 @@ public static class MilkCumBootstrap
         }
         RaceMilkDefaultsBootstrap.Apply();
         FluidRecipeExtender.ScanAndExtend();
+        if (ModsConfig.BiotechActive)
+            PreceptVisibilityManager.Initialize();
     }
 
     public static void ReloadImpliedGenes()
@@ -68,14 +74,18 @@ public static class MilkCumBootstrap
         }
     }
 
+    static WorkGiverDef _milkWorkGiverDef;
+
+    static WorkGiverDef MilkWorkGiverDef
+        => _milkWorkGiverDef ??= DefDatabase<WorkGiverDef>.GetNamedSilentFail("Milk");
+
     /// <summary>启动覆写前检测其它模组是否已改过挤奶/泌乳 Def，便于排查共存冲突（仍继续覆写为本模类型）。</summary>
-    private static void WarnIfMilkingDefsAlreadyOverridden()
+    private static void WarnIfMilkingDefsAlreadyOverridden(WorkGiverDef milkGiver)
     {
         Type milkDriver = JobDefOf.Milk?.driverClass;
         if (milkDriver != null && milkDriver != typeof(JobDriver_Milk) && milkDriver != typeof(JobDriver_MilkCumMilk))
             Log.Warning($"[MilkCum] JobDefOf.Milk.driverClass already set to {milkDriver.FullName}; MilkCum will overwrite it. Load order / conflicting milking mods may cause unpredictable behavior.");
 
-        WorkGiverDef milkGiver = DefDatabase<WorkGiverDef>.GetNamedSilentFail("Milk");
         Type milkGiverClass = milkGiver?.giverClass;
         if (milkGiverClass != null && milkGiverClass != typeof(WorkGiver_Milk) && milkGiverClass != typeof(WorkGiver_MilkCumMilk))
             Log.Warning($"[MilkCum] WorkGiverDef Milk.giverClass already set to {milkGiverClass.FullName}; MilkCum will overwrite it.");

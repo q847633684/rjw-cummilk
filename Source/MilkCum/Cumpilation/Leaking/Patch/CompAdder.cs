@@ -1,17 +1,10 @@
 using System.Collections.Generic;
-using MilkCum.Core;
 using Verse;
 
 namespace Cumpilation.Leaking;
 
-[StaticConstructorOnStartup]
 public static class AddComp
 {
-    static AddComp()
-    {
-        StartupThingDefScan.EnsureScanned();
-    }
-
     public static void AddLeakCumComp()
     {
         foreach (ThingDef thingDef in DefDatabase<ThingDef>.AllDefs)

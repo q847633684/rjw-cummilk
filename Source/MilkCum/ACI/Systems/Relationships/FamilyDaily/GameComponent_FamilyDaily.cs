@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using MilkCum.ACI.Core.Mod;
 using RimWorld;
 using Verse;
@@ -119,7 +118,14 @@ public class GameComponent_FamilyDaily : GameComponent
     }
 
     static Pawn FindPawn(int id)
-        => id <= 0 ? null : PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead.FirstOrDefault(p => p.thingIDNumber == id);
+    {
+        if (id <= 0) return null;
+        foreach (Pawn p in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
+        {
+            if (p.thingIDNumber == id) return p;
+        }
+        return null;
+    }
 
     public override void ExposeData()
     {

@@ -1,20 +1,12 @@
 using MilkCum.ACI.Systems.Reproduction;
-using MilkCum.Milk.Helpers;
 using Verse;
 
 namespace MilkCum.ACI.Core.Mod;
 
-/// <summary>挂 EventHelper：切档 / 开新档时清空 ACI 进程级静态缓存。</summary>
-[StaticConstructorOnStartup]
+/// <summary>切档 / 开新档时清空 ACI 进程级静态缓存（由 <see cref="MilkCum.Core.MilkCumBootstrap"/> 注册 EventHelper）。</summary>
 public static class AciSessionReset
 {
-    static AciSessionReset()
-    {
-        EventHelper.OnPostNewGame += Reset;
-        EventHelper.OnPostLoadGame += Reset;
-    }
-
-    static void Reset()
+    public static void Reset()
     {
         if (!ModsConfig.BiotechActive) return;
         // 只清进程级静态缓存。BirthProcessorComponent 是 GameComponent，读档已由 ExposeData 恢复；

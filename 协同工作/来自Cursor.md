@@ -4,6 +4,24 @@
 
 当前仓库状态（HEAD、已落地、待办、明确不做）请以 **`STATUS.md`** 与 **`待办-代码重构与接入原版清单.md`** 为准，已完成的 12 份历史设计提案与旧待办已归档清理。
 
+## 本轮同步（2026-12-24 11:20 北京时间）
+
+- **Harmony 1.7**（ilspycmd @ 本机 `Assembly-CSharp.dll`）：原 `JobDriver.End` / `IncidentWorker.PostExecute` **不存在** → 已改为 `EndJobWith` / `TryExecute`（`Patch_FamilyDaily`、`Patch_SiblingBondHooks`）；Tooltip `otherPawn` 用 static `FieldInfo` 缓存。
+- **启动收口**：去掉 `AddComp` / `ThingDefsDeflate` / `SightBlockerCache` 多余 `[StaticConstructorOnStartup]`；`AciSessionReset` 注册并入 `MilkCumBootstrap`；`PreceptVisibilityManager.Initialize()` 进 `Init()`（Biotech 判空），删除 `ModInitializer`；`Milk` WorkGiver `GetNamedSilentFail` 合并缓存。
+- **StartupThingDefScan**：移除 `OnPostLoadLong += CompMilkCumMilkableInjector.Apply`（与 `EnsureScanned` 内 `ApplyToDef` **重复全表扫描**，已去掉后者路径）。
+- **性能小改**：`GameComponent_SiblingBond` `_spawnedScratch` 复用；`FindPawnById` / `FamilyDaily.FindPawn` 改 foreach 早退。
+- **未动**：#34/#48/#57–#62、婴儿/生育/克隆、`来自Gemini.md`、`rjw-zh`。
+- **编译** 0 错误。**提交**见 hash + `MilkCum.dll`，`origin/main`。
+
+## 本轮同步（2026-12-24 11:15 北京时间）
+
+- **Harmony 1.7 目标校正**（本机 `Assembly-CSharp.dll` + ilspycmd）：
+  - `JobDriver.End` → **不存在**；改为 `JobDriver.EndJobWith(JobCondition)`（`Patch_FamilyDaily`、`Patch_SiblingBondHooks`）。
+  - `IncidentWorker.PostExecute` → **不存在**；改为 `IncidentWorker.TryExecute(IncidentParms)`，postfix 增 `bool __result`，仅成功时进危机逻辑。
+- **`Patch_FamilyDaily` Tooltip**：`CachedSocialTabEntry.otherPawn` 改为 static `FieldInfo` 缓存（不再每帧 `AccessTools.Field`）。
+- **未动**：#34/#48/#57–#62、婴儿/生育/克隆、`来自Gemini.md`、`rjw-zh`。
+- 本段改动已并入上条提交。
+
 ## 本轮同步（2026-12-24 11:10 北京时间）
 
 - **分支** `main`（自 `b71f5986` 起）。
