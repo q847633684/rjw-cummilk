@@ -4,6 +4,13 @@
 
 当前仓库状态（HEAD、已落地、待办、明确不做）请以 **`STATUS.md`** 与 **`待办-代码重构与接入原版清单.md`** 为准，已完成的 12 份历史设计提案与旧待办已归档清理。
 
+## 本轮同步（2026-12-24 09:17 北京时间）
+
+- **18.8 中低优先收尾**：`DefUtility` 增 Hediff/Thing 静默缓存；`KcdPiercingFluidAccessHelper` 改缓存 HediffDef；`FluidAccessSnapshot` 用 `FluidAccessNanoPartKind` + S16 `ThingDef[]` + `IsElectricMilkingJobOn` 替代 Job/defName 模糊匹配；`FamilyUtility` 亲密度改 `RelationshipDefOf`（未知关系仍 defName 子串回退）；`MeditationCalculator` 血统基因改 `DefUtility.GetGeneDef` 比较、`CountsAsMeditationTechBuilding` 收口建筑名；`MultiGenerationDetector` 改 `BloodlineUtility.HasStrongBloodGene`。
+- **18.8 仍剩（低优先/全仓）**：`FluidRecipeExtender` 的 `Kibble`/`FoodMeals` 类别字符串；`MeditationCalculator` 对 mod 建筑的 Console/Computer 子串；全仓其余 `GetNamedSilentFail` 未统一抽缓存；`AccessTools` 反射字符串（稿面标保持静态缓存、未扫）。
+- **编译**：`dotnet build -c 1.7 -m:1` 0 错误（RJW 1.6 fallback）。**未进游戏验收**。
+- **分支**：`temp/local-20261221`；**提交** `0a0373b4` 已推送。
+
 ## 本轮同步（2026-12-24 09:13 北京时间）
 
 - **Gemini 0.9.2–0.9.4 / 16 门禁 / 18.8 优先 / 0.6.3**：`HediffComp_FluidChange` 单一 `FluidChangeRecord` 列表 + 空 `GetPartComp` 防护；`HediffComp_FluidAmountChange` 记录原始倍率、移除时按存活 hediff 重算（含 `multiplier==0`）；`Patch_TransferFluids_Unified` 逐步 `try/catch`；`RequireRjw17` + `PrePushCheck.ps1 -p:RequireRjw17=true`；`MilkCumBootstrap`/`Lang` 软查 WorkGiver·Age·GoJuice；供体配方/灌注部位/穿孔 Stat 改 DefOf 或静态缓存；双性生殖器卡分设 `GenitalSemenPill` / `GenitalVaginaPill` 与同化角标。
