@@ -15,6 +15,9 @@ public class BirthProcessorComponent : GameComponent
 
     private ConcurrentDictionary<int, bool> _processedBabies = new ConcurrentDictionary<int, bool>();
 
+    /// <summary>已在队列中、尚未出队处理的婴儿，防止重复入队。</summary>
+    private ConcurrentDictionary<int, byte> _pendingBabyIds = new ConcurrentDictionary<int, byte>();
+
     private int _lastProcessingTick;
 
     public BirthProcessorComponent(Game game)
@@ -40,17 +43,27 @@ public class BirthProcessorComponent : GameComponent
         {
             if (result == null || result.IsExpired(currentTick))
             {
-                _pendingProcessing.TryDequeue(out var _);
+                if (_pendingProcessing.TryDequeue(out var expired) && expired != null)
+                    _pendingBabyIds.TryRemove(expired.babyId, out _);
                 continue;
             }
             if (!result.IsReady(currentTick))
             {
                 break;
             }
-            if (_pendingProcessing.TryDequeue(out var result3) && !_processedBabies.ContainsKey(result3.babyId))
+            if (_pendingProcessing.TryDequeue(out var result3))
             {
-                ProcessSingleBirth(result3);
-                _processedBabies.TryAdd(result3.babyId, value: true);
+                try
+                {
+                    if (result3 != null && !_processedBabies.ContainsKey(result3.babyId)
+                        && ProcessSingleBirth(result3))
+                        _processedBabies.TryAdd(result3.babyId, value: true);
+                }
+                finally
+                {
+                    if (result3 != null)
+                        _pendingBabyIds.TryRemove(result3.babyId, out _);
+                }
                 num++;
             }
         }
@@ -64,29 +77,25 @@ public class BirthProcessorComponent : GameComponent
         }
     }
 
-    private void ProcessSingleBirth(PendingBirthProcessing pending)
+    private bool ProcessSingleBirth(PendingBirthProcessing pending)
     {
         FindBirthPawns(pending.babyId, pending.motherId, pending.fatherId, out Pawn pawn, out Pawn mother, out Pawn father);
-        if (pawn != null && !pawn.Dead)
-        {
-            BirthManager birthManager = ACIMod.BirthManager;
-            ACIModSettings settings = ACIMod.Settings;
-            if (birthManager == null || settings == null) return; // RISK-06：判空防御。
-            birthManager.ProcessBabyGenes(pawn, mother, father, settings.enableBirthNotifications, settings.enableMoodThoughts);
-        }
+        if (pawn == null || pawn.Dead) return false;
+        BirthManager birthManager = ACIMod.BirthManager;
+        ACIModSettings settings = ACIMod.Settings;
+        if (birthManager == null || settings == null) return false; // RISK-06：判空防御。
+        birthManager.ProcessBabyGenes(pawn, mother, father, settings.enableBirthNotifications, settings.enableMoodThoughts);
+        return true;
     }
 
     public void ScheduleBabyProcessing(int babyId, int motherId = -1, int fatherId = -1)
     {
-        if (!_processedBabies.ContainsKey(babyId))
-        {
-            Pawn pawn = FindPawnById(babyId);
-            if (pawn == null || !VatDetectionUtility.ShouldSkipBloodlineProcessing(pawn))
-            {
-                int scheduledTick = Find.TickManager.TicksGame + 2500;
-                _pendingProcessing.Enqueue(new PendingBirthProcessing(babyId, motherId, fatherId, scheduledTick));
-            }
-        }
+        if (_processedBabies.ContainsKey(babyId) || _pendingBabyIds.ContainsKey(babyId)) return;
+        Pawn pawn = FindPawnById(babyId);
+        if (pawn != null && VatDetectionUtility.ShouldSkipBloodlineProcessing(pawn)) return;
+        int scheduledTick = Find.TickManager.TicksGame + 2500;
+        if (!_pendingBabyIds.TryAdd(babyId, 0)) return;
+        _pendingProcessing.Enqueue(new PendingBirthProcessing(babyId, motherId, fatherId, scheduledTick));
     }
 
     public override void ExposeData()
@@ -106,10 +115,19 @@ public class BirthProcessorComponent : GameComponent
         {
             _pendingProcessing = new ConcurrentQueue<PendingBirthProcessing>(list ?? new List<PendingBirthProcessing>());
             _processedBabies = new ConcurrentDictionary<int, bool>();
+            _pendingBabyIds = new ConcurrentDictionary<int, byte>();
             if (list2 != null)
             {
                 foreach (int id in list2.Distinct().Take(GameConstants.Cache.MaxBirthCacheSize))
                     _processedBabies.TryAdd(id, value: true);
+            }
+            if (list != null)
+            {
+                foreach (PendingBirthProcessing item in list)
+                {
+                    if (item != null)
+                        _pendingBabyIds.TryAdd(item.babyId, 0);
+                }
             }
         }
     }
@@ -150,6 +168,7 @@ public class BirthProcessorComponent : GameComponent
     {
         _pendingProcessing = new ConcurrentQueue<PendingBirthProcessing>();
         _processedBabies.Clear();
+        _pendingBabyIds.Clear();
         _lastProcessingTick = 0;
     }
 }

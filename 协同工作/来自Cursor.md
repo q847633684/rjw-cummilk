@@ -4,6 +4,13 @@
 
 当前仓库状态（HEAD、已落地、待办、明确不做）请以 **`STATUS.md`** 与 **`待办-代码重构与接入原版清单.md`** 为准，已完成的 12 份历史设计提案与旧待办已归档清理。
 
+## 本轮同步（2026-12-24 09:42 北京时间）
+
+- **0.9.1 出生队列**：`BirthProcessorComponent` — `ProcessSingleBirth` 返回 `bool`，仅成功写入 `_processedBabies`；`birthManager`/`settings` 为空或婴儿未就绪可重试至过期；`_pendingBabyIds` 入队去重（读档从 pending 列表重建）。
+- **18.7 KCD 穿孔**：`PiercingSiteJewelryEffectExtension` + 抽象孔位 Hediff 父级；`JewelryExtension` 增 `grantsSexualStats`/`grantsVulnerability`/`healedPain`（10 件饰品 XML）；`PiercingEffectRules` 改读扩展（VCH 链牵拉）；外衣/拘束未强加 Comp。
+- **分支**：`temp/local-20261221`；**提交** `6ba659e4`（未含 `来自Gemini.md`）。
+- **编译**：`dotnet build -c 1.7 -m:1` 0 错误（RJW 1.6 fallback）。**未进游戏验收**。
+
 ## 本轮同步（2026-12-24 09:31 北京时间）
 
 - **0.6.4 `Dialog_GeneConfig`**：窗口 `400×460`；复杂度/代谢/超凡原质完整标签、范围与 Biotech 原文 Tooltip；产奶量与泌乳效率分组，滑块旁常显当前值，底部等效倍率预览（`Gene_MilkTypeData.Equivalent*`）；`Window_Search` 未动。

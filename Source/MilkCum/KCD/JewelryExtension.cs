@@ -86,4 +86,13 @@ namespace KCDsPiercings;
         /// to check at bill time. See Recipe_CosmeticSurgery.ApplyOnPawn.
         /// </summary>
         public bool uniquePerPawn;
+
+        /// <summary>愈后统计是否叠加 SexSatisfaction / SexFrequency / SexAbility。</summary>
+        public bool grantsSexualStats;
+
+        /// <summary>愈后统计是否叠加 Vulnerability。</summary>
+        public bool grantsVulnerability;
+
+        /// <summary>愈后孔道仍保留饰品带来的疼痛底噪（否则仅 painFactor/painFloorFraction 推断）。</summary>
+        public bool healedPain;
     }

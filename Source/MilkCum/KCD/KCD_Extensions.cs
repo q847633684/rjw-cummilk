@@ -89,3 +89,45 @@ namespace KCDsPiercings;
     {
         public List<ThingCategoryDef> jewelryCategories = new();
     }
+
+    /// <summary>挂在干净穿孔 HediffDef 上，声明孔位饰品规则差异化（见 PiercingEffectRules）。</summary>
+    public class PiercingSiteJewelryEffectExtension : DefModExtension
+    {
+        public PiercingSiteKind siteKind = PiercingSiteKind.Other;
+
+        /// <summary>愈后佩戴饰品时，孔位自身的性相关 stat 是否参与叠加。</summary>
+        public bool allowsHealedSexStats;
+
+        /// <summary>VCH 佩戴链饰时，行走/战斗牵拉疼痛等特殊规则。</summary>
+        public bool vchChainPullEffect;
+
+        public static PiercingSiteJewelryEffectExtension ForHediff(HediffDef hediff)
+        {
+            HediffDef clean = ResolveCleanPiercingDef(hediff);
+            return clean == null ? null : MergeSiteEffects(clean);
+        }
+
+        static HediffDef ResolveCleanPiercingDef(HediffDef hediff)
+        {
+            if (hediff == null) return null;
+            if (!BodyModExtension.IsBotched(hediff)) return hediff;
+            if (hediff.defName == null || !hediff.defName.EndsWith("_Botched", StringComparison.Ordinal))
+                return hediff;
+            return DefDatabase<HediffDef>.GetNamedSilentFail(hediff.defName[..^"_Botched".Length]) ?? hediff;
+        }
+
+        static PiercingSiteJewelryEffectExtension MergeSiteEffects(HediffDef def)
+        {
+            if (def?.modExtensions == null) return null;
+            PiercingSiteJewelryEffectExtension merged = null;
+            foreach (DefModExtension ext in def.modExtensions)
+            {
+                if (ext is not PiercingSiteJewelryEffectExtension site) continue;
+                merged ??= new PiercingSiteJewelryEffectExtension();
+                if (site.siteKind != PiercingSiteKind.Other) merged.siteKind = site.siteKind;
+                if (site.allowsHealedSexStats) merged.allowsHealedSexStats = true;
+                if (site.vchChainPullEffect) merged.vchChainPullEffect = true;
+            }
+            return merged;
+        }
+    }

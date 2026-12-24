@@ -17,7 +17,7 @@
 
   <!-- ================= EARS (on Ear, bilateral) ================= -->
 
-  <HediffDef ParentName="KCD_BodyModBase">
+  <HediffDef ParentName="KCD_PiercingSiteEarNose">
     <defName>KCD_Piercing_Lobe</defName>
     <label>earlobe piercing</label>
     <labelNoun>an earlobe piercing</labelNoun>
@@ -57,7 +57,7 @@
     </stages>
   </HediffDef>
 
-  <HediffDef ParentName="KCD_BodyModBase">
+  <HediffDef ParentName="KCD_PiercingSiteEarNose">
     <defName>KCD_Piercing_Helix</defName>
     <label>helix piercing</label>
     <labelNoun>a helix piercing</labelNoun>
@@ -97,7 +97,7 @@
     </stages>
   </HediffDef>
 
-  <HediffDef ParentName="KCD_BodyModBase">
+  <HediffDef ParentName="KCD_PiercingSiteEarNose">
     <defName>KCD_Piercing_Conch</defName>
     <label>conch piercing</label>
     <labelNoun>a conch piercing</labelNoun>
@@ -137,7 +137,7 @@
     </stages>
   </HediffDef>
 
-  <HediffDef ParentName="KCD_BodyModBase">
+  <HediffDef ParentName="KCD_PiercingSiteEarNose">
     <defName>KCD_Piercing_Tragus</defName>
     <label>tragus piercing</label>
     <labelNoun>a tragus piercing</labelNoun>
@@ -177,7 +177,7 @@
     </stages>
   </HediffDef>
 
-  <HediffDef ParentName="KCD_BodyModBase">
+  <HediffDef ParentName="KCD_PiercingSiteEarNose">
     <defName>KCD_Piercing_Daith</defName>
     <label>daith piercing</label>
     <labelNoun>a daith piercing</labelNoun>
@@ -215,7 +215,7 @@
     </stages>
   </HediffDef>
 
-  <HediffDef ParentName="KCD_BodyModBase">
+  <HediffDef ParentName="KCD_PiercingSiteEarNose">
     <defName>KCD_Piercing_Rook</defName>
     <label>rook piercing</label>
     <labelNoun>a rook piercing</labelNoun>
@@ -257,7 +257,7 @@
 
   <!-- ================= NOSE ================= -->
 
-  <HediffDef ParentName="KCD_BodyModBase">
+  <HediffDef ParentName="KCD_PiercingSiteEarNose">
     <defName>KCD_Piercing_Nostril</defName>
     <label>nostril piercings</label>
     <labelNoun>a pair of nostril piercings</labelNoun>
@@ -297,7 +297,7 @@
     </stages>
   </HediffDef>
 
-  <HediffDef ParentName="KCD_BodyModBase">
+  <HediffDef ParentName="KCD_PiercingSiteEarNose">
     <defName>KCD_Piercing_Septum</defName>
     <label>septum piercing</label>
     <labelNoun>a septum piercing</labelNoun>
@@ -339,7 +339,7 @@
 
   <!-- ================= LIP (Jaw) ================= -->
 
-  <HediffDef ParentName="KCD_BodyModBase">
+  <HediffDef ParentName="KCD_PiercingSiteOral">
     <defName>KCD_Piercing_Labret</defName>
     <label>labret piercing</label>
     <labelNoun>a labret piercing</labelNoun>
@@ -385,7 +385,7 @@
     </stages>
   </HediffDef>
 
-  <HediffDef ParentName="KCD_BodyModBase">
+  <HediffDef ParentName="KCD_PiercingSiteOral">
     <defName>KCD_Piercing_Philtrum</defName>
     <label>philtrum piercing</label>
     <labelNoun>a philtrum piercing</labelNoun>
@@ -431,7 +431,7 @@
     </stages>
   </HediffDef>
 
-  <HediffDef ParentName="KCD_BodyModBase">
+  <HediffDef ParentName="KCD_PiercingSiteOral">
     <defName>KCD_Piercing_SnakeBites</defName>
     <label>snake bites</label>
     <labelNoun>a set of snake bites</labelNoun>
@@ -479,7 +479,7 @@
 
   <!-- ================= TONGUE ================= -->
 
-  <HediffDef ParentName="KCD_BodyModBase">
+  <HediffDef ParentName="KCD_PiercingSiteOral">
     <defName>KCD_Piercing_Tongue</defName>
     <label>tongue piercing</label>
     <labelNoun>a tongue piercing</labelNoun>
@@ -528,7 +528,7 @@
 
   <!-- ================= NAVEL (Torso) ================= -->
 
-  <HediffDef ParentName="KCD_BodyModBase">
+  <HediffDef ParentName="KCD_PiercingSiteNavel">
     <defName>KCD_Piercing_Navel</defName>
     <label>navel piercing</label>
     <labelNoun>a navel piercing</labelNoun>
@@ -567,7 +567,7 @@
   <!-- Corset: a ladder of surface piercings up the back, laced with ribbon.
        Bodies reject surface piercings easily, so this heals slowest in the mod (~16 days). -->
 
-  <HediffDef ParentName="KCD_BodyModBase">
+  <HediffDef ParentName="KCD_PiercingSiteCorset">
     <defName>KCD_Piercing_Corset</defName>
     <label>corset piercing</label>
     <labelNoun>a corset piercing</labelNoun>
@@ -649,7 +649,7 @@
 
   <!-- ================= NIPPLES (RJW Chest) ================= -->
 
-  <HediffDef ParentName="KCD_BodyModBase">
+  <HediffDef ParentName="KCD_PiercingSiteNipple">
     <defName>KCD_Piercing_Nipple</defName>
     <label>nipple piercings</label>
     <labelNoun>nipple piercings</labelNoun>
@@ -697,7 +697,7 @@
 
   <!-- ===== Prince Albert (requires a penis) ===== -->
 
-  <HediffDef ParentName="KCD_BodyModBase">
+  <HediffDef ParentName="KCD_PiercingSiteGenital">
     <defName>KCD_Piercing_PA</defName>
     <label>prince albert</label>
     <labelNoun>a prince albert</labelNoun>
@@ -743,13 +743,18 @@
 
   <!-- ===== Vertical Clitoral Hood (requires a vagina) ===== -->
 
-  <HediffDef ParentName="KCD_BodyModBase">
+  <HediffDef ParentName="KCD_PiercingSiteGenital">
     <defName>KCD_Piercing_VCH</defName>
     <label>hood piercing</label>
     <labelNoun>a hood piercing</labelNoun>
     <description>A small piercing through the hood of skin above the clitoris. Weeks to settle, and it sits in constant, deliberate contact once it does.</description>
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_VCH</li></tags>
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingSiteJewelryEffectExtension">
+        <vchChainPullEffect>true</vchChainPullEffect>
+      </li>
+    </modExtensions>
     <stages>
       <li><label>fresh</label><painOffset>0.10</painOffset></li>
       <li><label>healing</label><minSeverity>0.25</minSeverity><painOffset>0.03</painOffset></li>
@@ -787,7 +792,7 @@
 
   <!-- ===== Princess Albertina (requires a vagina) ===== -->
 
-  <HediffDef ParentName="KCD_BodyModBase">
+  <HediffDef ParentName="KCD_PiercingSiteGenital">
     <defName>KCD_Piercing_Albertina</defName>
     <label>princess albertina</label>
     <labelNoun>a princess albertina</labelNoun>
@@ -831,7 +836,7 @@
 
   <!-- ===== Frenum (requires a penis) ===== -->
 
-  <HediffDef ParentName="KCD_BodyModBase">
+  <HediffDef ParentName="KCD_PiercingSiteGenital">
     <defName>KCD_Piercing_Frenum</defName>
     <label>frenum piercing</label>
     <labelNoun>a frenum piercing</labelNoun>
@@ -876,7 +881,7 @@
 
   <!-- ===== Guiche (perineum: no anatomical requirement) ===== -->
 
-  <HediffDef ParentName="KCD_BodyModBase">
+  <HediffDef ParentName="KCD_PiercingSiteGenital">
     <defName>KCD_Piercing_Guiche</defName>
     <label>guiche piercing</label>
     <labelNoun>a guiche piercing</labelNoun>
@@ -918,7 +923,7 @@
 
   <!-- ===== Clitoral glans (requires a vagina) ===== -->
 
-  <HediffDef ParentName="KCD_BodyModBase">
+  <HediffDef ParentName="KCD_PiercingSiteGenital">
     <defName>KCD_Piercing_ClitGlans</defName>
     <label>clitoral glans piercing</label>
     <labelNoun>a clitoral glans piercing</labelNoun>
@@ -970,7 +975,7 @@
        Maybe a bit psychotic, but I dunno its a fucking hot idea.
        RJW does not add a prostate part, so the site and the required part diverge. -->
 
-  <HediffDef ParentName="KCD_BodyModBase">
+  <HediffDef ParentName="KCD_PiercingSiteGenital">
     <defName>KCD_Piercing_Prostate</defName>
     <label>prostate piercing</label>
     <labelNoun>a prostate piercing</labelNoun>

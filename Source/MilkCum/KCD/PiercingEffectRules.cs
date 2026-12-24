@@ -57,6 +57,8 @@ namespace KCDsPiercings;
 
         public static PiercingSiteKind SiteKind(HediffDef def)
         {
+            if (PiercingSiteJewelryEffectExtension.ForHediff(def) is { } ext)
+                return ext.siteKind;
             if (def?.defName == null) return PiercingSiteKind.Other;
             string n = def.defName;
             if (n.EndsWith("_Botched", StringComparison.Ordinal))
@@ -99,37 +101,32 @@ namespace KCDsPiercings;
 
         public static bool JewelryAllowsVulnerability(ThingDef jewelry)
         {
-            if (jewelry == null) return false;
-            return jewelry.defName is "KCD_Jewelry_Bell" or "KCD_Jewelry_Weighted" or "KCD_Jewelry_Leash"
-                or "KCD_Jewelry_Plug";
+            if (jewelry?.GetModExtension<JewelryExtension>() is not { } ext) return false;
+            return ext.grantsVulnerability;
         }
 
         public static bool JewelryGrantsSexualStat(ThingDef jewelry)
         {
-            if (jewelry == null) return false;
-            return jewelry.defName is "KCD_Jewelry_Chain" or "KCD_Jewelry_Dangle" or "KCD_Jewelry_Bell"
-                or "KCD_Jewelry_Wand" or "KCD_Jewelry_Plug";
+            if (jewelry?.GetModExtension<JewelryExtension>() is not { } ext) return false;
+            return ext.grantsSexualStats;
         }
 
         public static bool SiteAllowsHealedSex(HediffDef piercingDef)
-        {
-            PiercingSiteKind k = SiteKind(piercingDef);
-            return k is PiercingSiteKind.Nipple or PiercingSiteKind.Genital;
-        }
+            => PiercingSiteJewelryEffectExtension.ForHediff(piercingDef)?.allowsHealedSexStats ?? false;
 
         public static bool JewelryHasHealedPain(ThingDef jewelry)
         {
             if (jewelry?.GetModExtension<JewelryExtension>() is not { } ext) return false;
+            if (ext.healedPain) return true;
             if (ext.painFactor > 1.05f) return true;
-            if (ext.painFloorFraction > 0f) return true;
-            return jewelry.defName is "KCD_Jewelry_Dangle" or "KCD_Jewelry_Weighted";
+            return ext.painFloorFraction > 0f;
         }
 
         public static bool IsVchChainWorn(Hediff_Piercing piercing)
         {
             if (piercing == null || !piercing.HasJewelry) return false;
             if (BodyModExtension.IsBotched(piercing.def)) return false;
-            if (piercing.def?.defName != "KCD_Piercing_VCH") return false;
+            if (PiercingSiteJewelryEffectExtension.ForHediff(piercing.def)?.vchChainPullEffect != true) return false;
             return PiercingJewelryHelper.IsChainJewelry(piercing.jewelryDef);
         }
 

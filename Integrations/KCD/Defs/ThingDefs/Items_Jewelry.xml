@@ -208,6 +208,7 @@
     <modExtensions>
       <li Class="KCDsPiercings.JewelryExtension">
         <labelFragment>chain</labelFragment>
+        <grantsSexualStats>true</grantsSexualStats>
         <installOnlyOnExistingPiercing>true</installOnlyOnExistingPiercing>
         <chainSpansPairedSite>true</chainSpansPairedSite>
         <statFactor>1.2</statFactor>
@@ -250,6 +251,8 @@
     <modExtensions>
       <li Class="KCDsPiercings.JewelryExtension">
         <labelFragment>dangle</labelFragment>
+        <grantsSexualStats>true</grantsSexualStats>
+        <healedPain>true</healedPain>
         <statFactor>1.25</statFactor>
         <painFactor>1.2</painFactor>
         <statOffsets>
@@ -287,6 +290,8 @@
     <modExtensions>
       <li Class="KCDsPiercings.JewelryExtension">
         <labelFragment>bell</labelFragment>
+        <grantsSexualStats>true</grantsSexualStats>
+        <grantsVulnerability>true</grantsVulnerability>
         <statOffsets>
           <SocialImpact>-0.05</SocialImpact>
           <Vulnerability>0.08</Vulnerability>
@@ -324,6 +329,8 @@
     <modExtensions>
       <li Class="KCDsPiercings.JewelryExtension">
         <labelFragment>weight</labelFragment>
+        <grantsVulnerability>true</grantsVulnerability>
+        <healedPain>true</healedPain>
         <statFactor>1.15</statFactor>
         <painFactor>2.2</painFactor>
         <painFloorFraction>0.3</painFloorFraction>
@@ -364,6 +371,7 @@
     <modExtensions>
       <li Class="KCDsPiercings.JewelryExtension">
         <labelFragment>leash ring</labelFragment>
+        <grantsVulnerability>true</grantsVulnerability>
         <painFactor>1.2</painFactor>
         <implantEquivalent>1</implantEquivalent>
         <uniquePerPawn>true</uniquePerPawn>
@@ -408,6 +416,7 @@
     <modExtensions>
       <li Class="KCDsPiercings.JewelryExtension">
         <labelFragment>wand</labelFragment>
+        <grantsSexualStats>true</grantsSexualStats>
         <stretchesPiercingChannel>true</stretchesPiercingChannel>
         <statFactor>1.2</statFactor>
         <painFactor>1.3</painFactor>
@@ -452,6 +461,8 @@
     <modExtensions>
       <li Class="KCDsPiercings.JewelryExtension">
         <labelFragment>plug</labelFragment>
+        <grantsSexualStats>true</grantsSexualStats>
+        <grantsVulnerability>true</grantsVulnerability>
         <stretchesPiercingChannel>true</stretchesPiercingChannel>
         <statFactor>1.1</statFactor>
         <painFactor>1.5</painFactor>

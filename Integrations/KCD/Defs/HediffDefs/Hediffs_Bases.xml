@@ -44,4 +44,55 @@
     </modExtensions>
   </HediffDef>
 
+  <!-- Piercing site groups: PiercingSiteJewelryEffectExtension drives PiercingEffectRules. -->
+  <HediffDef Name="KCD_PiercingSiteEarNose" ParentName="KCD_BodyModBase" Abstract="True">
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingSiteJewelryEffectExtension">
+        <siteKind>EarNose</siteKind>
+      </li>
+    </modExtensions>
+  </HediffDef>
+
+  <HediffDef Name="KCD_PiercingSiteOral" ParentName="KCD_BodyModBase" Abstract="True">
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingSiteJewelryEffectExtension">
+        <siteKind>Oral</siteKind>
+      </li>
+    </modExtensions>
+  </HediffDef>
+
+  <HediffDef Name="KCD_PiercingSiteCorset" ParentName="KCD_BodyModBase" Abstract="True">
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingSiteJewelryEffectExtension">
+        <siteKind>Corset</siteKind>
+      </li>
+    </modExtensions>
+  </HediffDef>
+
+  <HediffDef Name="KCD_PiercingSiteNavel" ParentName="KCD_BodyModBase" Abstract="True">
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingSiteJewelryEffectExtension">
+        <siteKind>Navel</siteKind>
+      </li>
+    </modExtensions>
+  </HediffDef>
+
+  <HediffDef Name="KCD_PiercingSiteNipple" ParentName="KCD_BodyModBase" Abstract="True">
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingSiteJewelryEffectExtension">
+        <siteKind>Nipple</siteKind>
+        <allowsHealedSexStats>true</allowsHealedSexStats>
+      </li>
+    </modExtensions>
+  </HediffDef>
+
+  <HediffDef Name="KCD_PiercingSiteGenital" ParentName="KCD_BodyModBase" Abstract="True">
+    <modExtensions>
+      <li Class="KCDsPiercings.PiercingSiteJewelryEffectExtension">
+        <siteKind>Genital</siteKind>
+        <allowsHealedSexStats>true</allowsHealedSexStats>
+      </li>
+    </modExtensions>
+  </HediffDef>
+
 </Defs>
