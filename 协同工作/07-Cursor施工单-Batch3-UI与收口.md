@@ -1,7 +1,10 @@
+HEAD: a6a2b1ae | 更新时间: 2026-12-25 14:38
+
 # 07 · Cursor 施工单（Batch 3 · UI 弹窗、外口文案、缓存复位、旧纳米衣清理、`12.13 #1–5`、`14.2`）
 
+> **状态**：Batch 3 已完成，本文件只作施工记录。后续执行以 `01-总待办与执行顺序.md` 为准。  
 > **目标执行器**：Cursor（模型：`Grok 4.7`）  
-> **用法**：在 Cursor 中直接 `@协同工作/07-Cursor施工单-Batch3-UI与收口.md` 按 **B3-1 → B3-10** 顺序逐项执行；每完成一项勾选 `[x]` 并在结尾跑一次「统一验证命令」。  
+> **用法**：历史施工顺序为 **B3-1 → B3-10**。
 > **基线状态（已完成，切勿回退或重做）**：
 > - **Batch 1（真实部位地基 `03` + `04`）已完成**：6 个男女通用真实 `BodyPartDef`（`MilkCum_LeftBreast` / `MilkCum_RightBreast` / `MilkCum_LeftNipple` / `MilkCum_RightNipple` / `MilkCum_Bladder` / `MilkCum_Rectum`）+ 22 个 XML `AnatomyNodeDef` + `Comp_PawnAnatomy` + `GenitalStateSync`（`1 Cum = 10 mL`、`1 GirlCum = 5 mL`）+ 隐藏原生贴纸防死锁 `SuppressHide`。
 > - **Batch 2（统一权限 + XML 手术总闸 + 旧 5 文件删除）已完成**：`BodyPortResolver` / `AccessPolicy` / `AccessExecutor` / `DefModExtension_SurgeryAccess` / `Patch_SurgeryAccessGate` 已落地；最小服装 XML 清理与 `12.13 #6`（`Patches/NanoBodysuit_DLCStats.xml`）已完成；已删除 5 个旧文件。

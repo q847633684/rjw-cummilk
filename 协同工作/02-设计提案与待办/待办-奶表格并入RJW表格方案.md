@@ -1,5 +1,7 @@
 # 待办：奶表格并入 RJW 表格 + 体液权限弹窗升级 + 多液体灌入/导尿管/集液袋方案
 
+> **状态**：历史方案。剩余项以 `01-总待办与执行顺序.md` 为准。
+
 > 核验基准：GitHub `temp/local-20261221` @ **`b257d03d`**（2026-12-23 源码核验）  
 > 唯一权威缺陷总清单：[rjw-cummilk 深度审阅总清单（b257d03d）](https://docs.google.com/document/d/1LCHlAFJ5qMYkX1en2ULQ20XJyz1x95D3heIGnHx49x8/edit)（注：`P0-1 ~ P0-3`、`P1-1 ~ P1-6`、`P2` 缺陷已全部收口到总清单）
 

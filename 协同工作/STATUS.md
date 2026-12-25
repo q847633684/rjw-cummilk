@@ -1,49 +1,38 @@
-HEAD: 2acfe5da | 更新时间: 2026-12-25 13:50
+HEAD: a6a2b1ae | 更新时间: 2026-12-25 14:47
 
 # rjw-cummilk 巡检状态（STATUS）
 
-- **基准 Commit（`origin/main`）**: `2acfe5da`（两档互绑清晰化，2026-12-25）
-- **上次 STATUS 基准**: `5667dca9`（`更新文档`）
-- **巡检区间**: `5667dca9..2acfe5da`（7 个新提交）
-- **工作区**: `main` 与 `origin/main` 对齐。本轮只同步进度文档，未改代码、未编译、未跑测试、未做游戏内验证。
+- **基准 Commit（`origin/main`）**: `a6a2b1ae`（`修复`，2026-12-25）
+- **上次 STATUS 基准**: `2acfe5da`（两档互绑清晰化）
+- **巡检区间**: `2acfe5da..a6a2b1ae`（含 `12fc78c0` 同步进度、`30c75d78` 更新待办、`a6a2b1ae` 修复）
+- **工作区**: `main` 与 `origin/main` 对齐。工作区有未提交文档：方案口径、记忆库、`.cursor` 记忆库路径、`00-改代码规范.md`。未改代码、未编译、未跑测试、未做游戏内验证。
 - **目标版本**: RimWorld 1.7（`net10.0` / Waylith），不做旧存档迁移，不引入重型框架
 - **RJW 引用策略**: 日常构建与实机测试继续用本机 **RJW 1.6 程序集回退** 编译；待附属模组普遍支持 RJW 1.7 后，再单独放入 RJW 1.7 DLL 并跑一次 `-p:RequireRjw17=true` 探路。
-- **验证状态**: 静态代码对照 `01` / `03` / `04` / `05` 与施工单 `07` / `08` / `09`。`[~]` 表示代码已推到 `main`、尚未经 Gemini 核验。
+- **验证状态**: 静态对照 `01` / `03` / `04` / `05` / `06`。`[~]` 表示代码已推到 `main`、尚未经 Gemini 核验。`07` / `08` / `09` 是已完成施工记录。
+- **现行架构**: 6 个通用真实 `BodyPartDef` + XML `AnatomyNodeDef` + `BodyPortResolver` / `AccessPolicy` / `AccessExecutor`。唯一膀胱，权限走三模块。
 
-## 本轮已落地（`5667dca9..2acfe5da`）
+## 已落地摘要
 
-- `7a6835bf`：Batch 1 / Batch 2 主体。6 个通用真实 `BodyPartDef`（`MilkCum_LeftBreast` / `RightBreast` / `LeftNipple` / `RightNipple` / `Bladder` / `Rectum`）+ XML `AnatomyNodeDef` + `Comp_PawnAnatomy`；`BodyPortResolver` / `AccessPolicy` / `AccessExecutor` / `DefModExtension_SurgeryAccess`；删除旧权限 5 文件（`BreastAccess.cs`、`GenitalAccess.cs`、`PartAccessUtility.cs`、`CatheterControlDispatch.cs`、`BondageMilkingToils.cs`）。
-- `a7e3d11d`：`12.5` / `12.11` / `12.12` / `12.13 #6` / S16 服装 XML 收口。仓内已无 `MilkCum_NeckAccessory`。
-- `eedcb7e3`：文档更新。
-- `3ab88912`：Batch 3 UI 与收口、Batch 4 下游联动与 SiblingBond、Batch 5 双池路线 A + 5 大玩法。
+- `7a6835bf`：Batch 1 / Batch 2 主体。6 个通用真实 `BodyPartDef` + XML `AnatomyNodeDef` + `Comp_PawnAnatomy`；`BodyPortResolver` / `AccessPolicy` / `AccessExecutor` / `DefModExtension_SurgeryAccess`；删除旧权限 5 文件。
+- `3ab88912`：Batch 3 / 4 / 5。施工记录见 `07` / `08` / `09`。
 - `3359bbf8`：`Window_ProducerRestrictions` 模块化 UI 重做。
-- `6a98fa24`：删除无用内容。
-- `2acfe5da`：两档互绑（`LatexMutualTier`：实体互持锁钥 / 活体衣+神经钥匙环）、互锁死锁应急维生、导尿管三态流向、乳胶床多端口闭环、双人交感共鸣、指定窗伴侣互切。
+- `2acfe5da`：两档互绑、互锁死锁应急维生、导尿管三态流向、乳胶床多端口闭环、双人交感共鸣、指定窗伴侣互切。
+- `a6a2b1ae`：`ResolveWearActor` 回退本人；`IsKeyholderForPart` 同时核独立锁；列宽 `136`；便携泵 `byKeyholder`；`CompJewelryInstall` 开口/持钥；自动开泵避让已关胸部开口；喂食机转调 `BodyPortResolver.IsMouthBlocked`；`PairKey` 统一；`要点.md` 胸部叶节点口径。
 
-`01` 中已标 `[~]`、待 Gemini 核验的主项：`10.1`–`10.8`、`10.10`、`10.11`、`11.3`、`11.4`、`12.0`–`12.7`、`12.11`–`12.13`、`13.1`–`13.8`、`14.2`、`14.5`。
+`01` 中已标 `[x]`：`10.9`、`10.12`、`11.1`、`11.2`、`12.8`、`12.9`、`12.10`、`14.1`、`14.4`。  
+`01` 中已标 `[~]`、待 Gemini 核验：`10.1`–`10.8`、`10.10`、`10.11`、`11.3`、`11.4`、`12.0`–`12.7`、`12.11`–`12.13`、`13.1`–`13.8`、`14.2`、`14.5`。
 
-## 当前活跃问题（已同步本轮收尾修复）
+## 当前活跃问题
 
-### 已修复（编译 0 警告 / 0 错误，测试 78/78 通过）
-
-- `11.2` `Patch_NanoSuitExclusiveGear.ResolveWearActor`：`JobDefOf.Wear` 且 `targetA` 为本衣时已恢复 `return wearer;`（末尾未知来源仍返回 `null`）。
-- `11.1 / 14.4` `AccessGate.IsKeyholderForPart`：已修复纳米衣上锁时提前返回、忽略同部位独立锁具的漏洞；现须同时持有纳米衣锁钥与同部位全部已上锁独立装备钥匙。
-- `10.9`：`PawnColumnDefs.xml` 中 `Milk_ProducerRestrictions` 列宽 `110 → 136`；新 UI 全部滚动向量均为实例字段且 `SwitchToMutualPartner` 时归零。
-- `10.12`：`Comp_PortableBreastPump` / `Comp_PortableGenitalPumpBase` 已补 `SetAutoPump(bool, bool byKeyholder)` / `SetForcedMode(bool, bool byKeyholder)` 防御重载（保留 1 参重载兼容方法组委托）。
-- `12.8`：`CompJewelryInstall` 已接入 `BodyPortResolver.ResolvePortFromBodyPart` + `GetPortFacts` + `IsAuthorizedKeyholder` 校验开口与持钥。
-- `12.9`：`JobGiver_PumpAutonomy` 自动开内置泵已避让 `!nano.OpenBreasts`，便携泵补 `byKeyholder: false`。
-- `12.10`：`Building_FluidFeedMachine.IsMouthBlockedByApparel` 已转调 `BodyPortResolver.IsMouthBlocked`。
-- `14.1`：`LatexDualResonanceHelper` 与 `CatheterLinkUtility` 的 `PairKey` 已统一转调 `SiblingBondUtility.GetPairKey`。
-- `要点.md`：已更新「保留原 `Chest` 不拆不改，仅在其下直挂左右乳与左右乳头 4 个通用真实叶节点」。
-
-### 仍开口的低优 / 可选项
+### 仍开口
 
 - `13.9`：`HediffComp_TwinBond` 已有全同胞 / 半同胞系数与免疫相似；共同基因共鸣与可选设置开关未见。
 - `14.3`：`BloodlineTracker.GetGeneration` 仍独立于 `ACI` 内部。
+- `05`：`3.2` / `6.2` / `7.1` 仍开口或未逐条核完。
 
 ### 文档与实机验收未收口
 
-- `03` 步骤 4 实机多场景及第四节 9 项按侧细账核验。
+- `03` 步骤 4 实机多场景及第四节 9 项按侧细账核验。`要点.md` 已同步。
 - `04` 步骤 5 的人形/动物/双性实机回归。
 - `01` 文末 4 项实机验收清单。
 

@@ -13,8 +13,8 @@ description: 对 rjw-cummilk Source 目录下的 C# 进行代码审查，检查�
    - **Def 引用**：必载的本 mod `MilkCum_` Def 走 **MilkCumDefOf**；原版/其他 mod 用 DefOf 或 GetNamed。**可选集成例外**：条件加载（`Mods/` / `Integrations/`、VRE、PipeSystem、Biosculpter 等）的 `MilkCum_` Def 允许 `GetNamedSilentFail` 或 `[MayRequire]` 字段，不要把这些标成「手写 defName」违规。
    - **翻译与文案**：Keyed 用 `"KeyName".Translate()`，KeyName 在 English 与 ChineseSimplified 的 Keyed 中一致；长句走 Keyed，不写死在 C#。
    - **Harmony**：补丁意图明确（summary）；仅做挂接，不重写游戏已接管逻辑；与《游戏已接管变量与机制清单》一致。
-   - **设置与存档**：新增选项进 MilkCumSettings 并 Scribe；存档键用当前 `"MilkCum.XXX"`。本 mod 未发布，不要把「未做旧档迁移」标为问题。参数名与 `记忆库/参数.md` 一致。
-   - **与记忆库对应**：公式看 `记忆库/逻辑.md`，设置看 `记忆库/参数.md`，已接管机制看 `记忆库/已接管.md`。
+   - **设置与存档**：新增选项进 MilkCumSettings 并 Scribe；存档键用当前 `"MilkCum.XXX"`。本 mod 未发布，不要把「未做旧档迁移」标为问题。参数名与 `协同工作/记忆库/参数.md` 一致。
+   - **与记忆库对应**：公式看 `协同工作/记忆库/逻辑.md`，设置看 `协同工作/记忆库/参数.md`，已接管机制看 `协同工作/记忆库/已接管.md`。
 3. **通用质量**：可读性、重复代码、错误处理、空引用与边界值。
 4. **输出格式**：
    - **严重**：必须修（规范违反、潜在崩溃）。未发布阶段的「旧档读不了」不是严重项。
@@ -29,5 +29,5 @@ description: 对 rjw-cummilk Source 目录下的 C# 进行代码审查，检查�
 
 ## 原则
 
-- 与 rjw-cummilk-source 技能及 `记忆库/已接管.md` 保持一致。已接管的机制不要在 C# 里重算。
+- 与 rjw-cummilk-source 技能及 `协同工作/记忆库/已接管.md` 保持一致。已接管的机制不要在 C# 里重算。
 - 审查结果要可直接用于修改，避免空泛描述。

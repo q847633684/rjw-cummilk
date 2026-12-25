@@ -9,7 +9,7 @@ description: Apply rjw-cummilk (MilkCum / 乳井) C# source conventions when edi
 
 ## 0. 先找入口
 
-改代码前先打开 `记忆库/要点.md` 的「代码位置」表，按要改的行为进入对应文件。公式仍看 `记忆库/逻辑.md`。改了 `Milk/Data` 里的纯计算后，运行 `dotnet test Source/MilkCum.Tests/MilkCum.Tests.csproj -c 1.7`。
+改代码前先打开 `协同工作/记忆库/要点.md` 的「代码位置」表，按要改的行为进入对应文件。公式仍看 `协同工作/记忆库/逻辑.md`。改了 `Milk/Data` 里的纯计算后，运行 `dotnet test Source/MilkCum.Tests/MilkCum.Tests.csproj -c 1.7`。
 
 ## 1. 命名空间与目录
 
@@ -25,7 +25,7 @@ description: Apply rjw-cummilk (MilkCum / 乳井) C# source conventions when edi
   - `Source/MilkCum/ACI/...` → `MilkCum.ACI.*`（收编主 DLL；Keyed 文案键仍用 `ACI.*` 前缀）
   - `Source/PipeSystem` → `MilkCum.PipeSystem`（**独立** `MilkCum_PipeSystem.dll`）
 - 解决方案：`Source/MilkCum.sln`；配置仅 `1.7` / `net10.0`；`TreatWarningsAsErrors`。
-- **外部软兼容**只放 `Source/MilkCum/Compat/<Mod>Compat.cs`。XML 兼容放顶层 `Mods/`；本模大模块 Def 放 `Integrations/`。见 `记忆库/兼容.md`「目录边界」。
+- **外部软兼容**只放 `Source/MilkCum/Compat/<Mod>Compat.cs`。XML 兼容放顶层 `Mods/`；本模大模块 Def 放 `Integrations/`。见 `协同工作/记忆库/兼容.md`「目录边界」。
 
 ## 2. Def 引用
 
@@ -53,7 +53,7 @@ description: Apply rjw-cummilk (MilkCum / 乳井) C# source conventions when edi
 
 ## 6. 与 Docs 的对应
 
-- 已接管 → `记忆库/已接管.md`；参数 → `记忆库/参数.md`；公式 → `记忆库/逻辑.md`；兼容 → `记忆库/兼容.md`。
+- 已接管 → `协同工作/记忆库/已接管.md`；参数 → `协同工作/记忆库/参数.md`；公式 → `协同工作/记忆库/逻辑.md`；兼容 → `协同工作/记忆库/兼容.md`。
 
 ## 7. 检查清单（编辑后）
 
