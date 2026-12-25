@@ -28,11 +28,6 @@ public class ThoughtWorker_Cumslut_LookingForJuicyPenetrators : ThoughtWorker
         // Do nothing if pawn is carried
         if (pawn.CarriedBy != null)
             return (ThoughtState)false;
-        // Do nothing if Pawn is Baby or Child (#25)
-        if (!pawn.ageTracker.Adult)
-            return (ThoughtState)false;
-        if (!other.ageTracker.Adult)
-            return (ThoughtState)false;
         if (!pawn.RaceProps.Humanlike)
             return (ThoughtState)false;
         if (!other.RaceProps.Humanlike)

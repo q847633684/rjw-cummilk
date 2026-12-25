@@ -37,7 +37,7 @@ public static class BodyFluidOverlayDedup
 
     public static bool PreferExternalBodyCumOverlay(Pawn pawn)
     {
-        if (pawn == null || !pawn.IsAdult()) return false;
+        if (pawn == null) return false;
         if (DurAftermathVisualsCompat.PrefersBodyCumRenderOverlay(pawn)) return true;
         if (!ModsConfig.IsActive("eltoro.rjw.menstruation.fluids")) return false;
         return MaxBodyCumControllerSeverity(pawn) >= 0.14f;

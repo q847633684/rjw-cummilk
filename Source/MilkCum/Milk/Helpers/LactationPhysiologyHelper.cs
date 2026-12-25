@@ -277,12 +277,7 @@ public static class LactationPhysiologyHelper
     public static void TryGiveColostrumImmunity(Pawn consumer, bool fromColostrum)
     {
         if (consumer?.health?.hediffSet == null) return;
-        if (consumer.RaceProps.Humanlike)
-        {
-            if (consumer.IsAdult()) return;
-        }
-        else if (!consumer.DevelopmentalStage.Baby() && !consumer.DevelopmentalStage.Child())
-            return;
+        if (!consumer.IsBabyForNursing()) return;
         if (MilkCumDefOf.MilkCum_ColostrumImmunity == null) return;
         var h = consumer.health.GetOrAddHediff(MilkCumDefOf.MilkCum_ColostrumImmunity);
         if (h == null) return;

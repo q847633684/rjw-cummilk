@@ -249,6 +249,8 @@ public static class LactationSocialHelper
     public static bool CanOfferPartnerEmptyAssist(Pawn helper, Pawn lactating)
     {
         if (!Enabled || helper == null || lactating == null || helper == lactating) return false;
+        if (helper.RaceProps.Humanlike && !helper.IsAdult()) return false;
+        if (lactating.RaceProps.Humanlike && !lactating.IsAdult()) return false;
         if (helper.Map != lactating.Map) return false;
         if (!LovePartnerRelationUtility.LovePartnerRelationExists(helper, lactating)) return false;
         if (!lactating.IsLactating() || lactating.Downed || lactating.Drafted) return false;
@@ -322,7 +324,7 @@ public static class LactationSocialHelper
     public static void NotifyDairyWetNurseEthics(Pawn dairy, Pawn baby)
     {
         if (!Enabled || dairy == null || baby == null) return;
-        if (baby.IsAdult()) return;
+        if (!baby.IsBabyForNursing()) return;
         if (!dairy.IsPrisonerOfColony && !dairy.IsSlaveOfColony) return;
         // 只对「殖民地自由婴儿」叠伦理；囚犯子女不算
         if (!baby.IsColonist || baby.IsPrisonerOfColony || baby.IsSlaveOfColony) return;
@@ -391,7 +393,7 @@ public static class LactationSocialHelper
     public static Pawn TryFindEmergencyWetNurse(Pawn baby, Pawn bioMom)
     {
         if (!Enabled || !MilkCumSettings.allowEmergencyWetNursing) return null;
-        if (baby?.Map == null || baby.Destroyed || baby.IsAdult()) return null;
+        if (baby?.Map == null || baby.Destroyed || !baby.IsBabyForNursing()) return null;
         int now = Find.TickManager.TicksGame;
         if (EmergencyWetNurseLastTick.TryGetValue(baby.thingIDNumber, out int last)
             && now >= last && now - last < EmergencyWetNursePerBabyCooldown)

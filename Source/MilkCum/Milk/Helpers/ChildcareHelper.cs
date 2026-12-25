@@ -19,15 +19,21 @@ public static class ChildcareHelper
     public static bool CanBreastfeedNow(this Pawn mom, Pawn baby, out BreastfeedFailReason? reason, bool ignoreSucklerList = false)
     {
         if (!mom.CanBreastfeedEver(baby)) { reason = null; return false; }
+        if (mom.RaceProps.Humanlike && !mom.IsAdult()) { reason = BreastfeedFailReason.MomNotLactating; return false; }
         // 锁具权限不在此判断：哺乳/吸奶由菜单/JobGiver/`CanMomBreastfeedBabyNow` 走统一权限层。
         // 原版 JobDriver_Breastfeed 经 Breastfeed toil 内临时开锁（有钥才能扣池）。
-        if (!baby.IsAdult())
+        if (baby.IsBabyForNursing())
         {
             if (CanMomBreastfeedBabyNow(mom, baby, out reason))
             {
                 if (!mom.AllowedToBreastFeed(baby, ignoreSucklerList)) { reason = BreastfeedFailReason.BabyForbiddenToMom; return false; }
                 return true;
             }
+            return false;
+        }
+        else if (!baby.IsAdult())
+        {
+            reason = BreastfeedFailReason.BabyTooOld;
             return false;
         }
         else if (!mom.IsLactating())
@@ -97,9 +103,9 @@ public static class ChildcareHelper
                 pawn.jobs.EndCurrentJob(JobCondition.Incompletable);
                 return;
             }
-            if (baby.IsAdult())
+            if (!baby.IsBabyForNursing())
             {
-                // 成年人：原地等，不抱、不躺婴儿姿势
+                // 非婴儿：原地等，不抱、不躺婴儿姿势
                 PawnUtility.ForceWait(baby, SuckleForceWaitTicks, pawn, true);
             }
             else
@@ -175,7 +181,7 @@ public static class ChildcareHelper
                 sinceRenew = 0;
                 if (pinFeeder)
                     PawnUtility.ForceWait(pawn, SuckleForceWaitTicks, baby, true);
-                else if (baby.IsAdult())
+                else if (!baby.IsBabyForNursing())
                     PawnUtility.ForceWait(baby, SuckleForceWaitTicks, pawn, true);
             }
 
@@ -223,7 +229,7 @@ public static class ChildcareHelper
             var milkCompEarly = pawn.CompMilkCumMilkable();
             float amountFed = milkCompEarly.breastfedAmount * pawn.MilkAmount();
             // 成人吸奶碰到炎侧：疼痛+炎症；婴儿路径不记
-            if ((isActiveSuckle || baby.IsAdult())
+            if ((isActiveSuckle || !baby.IsBabyForNursing())
                 && milkCompEarly.qualityPoolDrainedKeysValid
                 && milkCompEarly.qualityPoolDrainedKeys.Count > 0)
             {
@@ -312,8 +318,8 @@ public static class ChildcareHelper
             {
                 baby.jobs.EndCurrentJob(JobCondition.Succeeded);
             }
-            // 成年人被喂时走 ForceWait；结束后须解开，避免原地罚站
-            else if (baby.IsAdult()
+            // 非婴儿被喂时走 ForceWait；结束后须解开，避免原地罚站
+            else if (!baby.IsBabyForNursing()
                 && (baby.CurJobDef == JobDefOf.Wait_MaintainPosture || baby.CurJobDef == JobDefOf.Wait))
             {
                 baby.jobs.EndCurrentJob(JobCondition.InterruptForced);

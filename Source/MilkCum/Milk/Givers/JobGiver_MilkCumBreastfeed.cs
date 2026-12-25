@@ -19,11 +19,11 @@ public class JobGiver_MilkCumBreastfeed : ThinkNode_JobGiver
         // OPT-05：手写枚举替代 LINQ 闭包（AI 寻工路径）。
         var all = pawn.Map.AllColonyPawns();
         foreach (Pawn p in all)
-            if (p != pawn && !p.IsAdult()) yield return p;
+            if (p != pawn && p.IsBabyForNursing()) yield return p;
     }
     protected virtual bool IsValidFeederBasic(Pawn pawn)
     {
-        return pawn.IsColonyPawn() && pawn.LactatingHediffComp()?.CanActivate == true;
+        return pawn.IsColonyPawn() && (!pawn.RaceProps.Humanlike || pawn.IsAdult()) && pawn.LactatingHediffComp()?.CanActivate == true;
     }
     protected virtual bool IsValidFeeder(Pawn pawn)
     {
@@ -80,7 +80,7 @@ public class JobGiver_MilkCumBreastfeed : ThinkNode_JobGiver
         {
             foreach (Pawn baby in Babies(pawn))
             {
-                if (baby.IsAdult()) continue;
+                if (!baby.IsBabyForNursing()) continue;
                 Pawn bioMom = baby.GetMother();
                 if (bioMom == pawn) continue;
                 if (LactationSocialHelper.TryFindEmergencyWetNurse(baby, bioMom) != pawn) continue;

@@ -14,7 +14,7 @@ public static class MilkingChestDropVisualHelper
 
     public static bool ShouldShow(Pawn producer)
     {
-        if (producer?.Map == null || !producer.Spawned || producer.Dead || !producer.IsAdult()) return false;
+        if (producer?.Map == null || !producer.Spawned || producer.Dead) return false;
         if (!producer.RaceProps.Humanlike || !producer.IsLactating()) return false;
         CompMilkCumMilkable comp = producer.CompMilkCumMilkable();
         return comp != null && comp.TotalNutrition() > MinNutrition;

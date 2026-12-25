@@ -26,7 +26,7 @@ public class Comp_VibratorPhysiology : ThingComp
         base.CompTickRare();
         if (parent is not Apparel apparel) return;
         Pawn pawn = apparel.Wearer;
-        if (pawn == null || !pawn.IsAdult()) return;
+        if (pawn == null) return;
         VibratorPhysiologyMaintainHelper.TickFromComp(pawn, Props);
     }
 }

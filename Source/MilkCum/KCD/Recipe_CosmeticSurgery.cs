@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using MilkCum.Milk.Helpers;
 using RimWorld;
 using rjw;
 using Verse;
@@ -71,11 +70,6 @@ namespace KCDsPiercings;
             }
 
             if (!(thing is Pawn pawn))
-            {
-                return false;
-            }
-
-            if (!pawn.IsAdult())
             {
                 return false;
             }

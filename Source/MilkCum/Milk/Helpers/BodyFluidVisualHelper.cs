@@ -37,7 +37,6 @@ public static class BodyFluidVisualHelper
     {
         var l = new Levels();
         if (pawn == null || !pawn.RaceProps.Humanlike || pawn.Dead) return l;
-        if (!pawn.IsAdult()) return l;
 
         var milk = pawn.CompMilkCumMilkable();
         if (milk != null && pawn.IsLactating())
@@ -183,7 +182,7 @@ public static class BodyFluidVisualHelper
     /// <summary>器械使用中：身上已有奶/精液/潮吹液再闪一下（不增加挂液 Severity 来源）。</summary>
     public static void PulseActivityRemindExisting(Pawn pawn)
     {
-        if (pawn == null || !pawn.Spawned || !pawn.IsAdult()) return;
+        if (pawn == null || !pawn.Spawned) return;
         var b = ReadBase(pawn);
         float milk = b.Milk01 > 0.06f ? Mathf.Clamp(b.Milk01 * 0.3f, 0.07f, 0.32f) : 0f;
         float cum = b.Cum01 > 0.06f ? Mathf.Clamp(b.Cum01 * 0.3f, 0.07f, 0.32f) : 0f;
@@ -195,7 +194,7 @@ public static class BodyFluidVisualHelper
     /// <summary>身上已有奶/精液再闪一下（不含潮吹液）。</summary>
     public static void PulseActivityRemindExistingMilkCum(Pawn pawn)
     {
-        if (pawn == null || !pawn.Spawned || !pawn.IsAdult()) return;
+        if (pawn == null || !pawn.Spawned) return;
         var b = ReadBase(pawn);
         float milk = b.Milk01 > 0.06f ? Mathf.Clamp(b.Milk01 * 0.3f, 0.07f, 0.32f) : 0f;
         float cum = b.Cum01 > 0.06f ? Mathf.Clamp(b.Cum01 * 0.3f, 0.07f, 0.32f) : 0f;
@@ -206,7 +205,6 @@ public static class BodyFluidVisualHelper
     public static void SyncFacadeHediff(Pawn pawn)
     {
         if (pawn?.health == null || MilkCumDefOf.MilkCum_BodyFluidFacade == null) return;
-        if (!pawn.IsAdult()) return;
         var levels = Read(pawn);
         float max = levels.Max01;
         if (max < 0.04f)

@@ -620,7 +620,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     void TickOverflowWalkFilth(Pawn pawn)
     {
         const float DripPerCellFactor = 0.14f;
-        if (pawn == null || !pawn.IsAdult() || !pawn.Spawned || pawn.Map == null) return;
+        if (pawn == null || !pawn.Spawned || pawn.Map == null) return;
         if (!pawn.IsLactating() || pawn.pather?.Moving != true) return;
 
         IntVec3 cell = pawn.Position;
@@ -1042,6 +1042,7 @@ public partial class CompMilkCumMilkable : CompMilkable
                 }
             }
             cachedActive = pawn.IsLactating() && pawn.IsMilkable()
+                && (!pawn.RaceProps.Humanlike || pawn.IsAdult())
                 && activePoolScratch.Count > 0 && anyCapacity;
             updateTick = Find.TickManager.TicksGame + 500;
             return cachedActive;
@@ -1081,13 +1082,13 @@ public partial class CompMilkCumMilkable : CompMilkable
         // OPT-03：塞子×胀奶两档 Hediff 维护（与泌乳无关；未塞时直接摘除，开销极小）。
         if (p.IsHashIntervalTick(250, delta))
             PlugEngorgementHelper.UpdatePlugEngorgedHediff(p);
-        if (p.IsAdult() && p.IsHashIntervalTick(90, delta))
+        if (p.IsHashIntervalTick(90, delta))
             BodyFluidVisualHelper.TickFacadeFor(p, delta);
-        if (p.IsAdult() && p.IsHashIntervalTick(120, delta))
+        if (p.IsHashIntervalTick(120, delta))
         {
             RealisticOverflowWetHelper.TickDry(this, 120);
         }
-        if (p.IsAdult() && p.Spawned && p.IsHashIntervalTick(15, delta))
+        if (p.Spawned && p.IsHashIntervalTick(15, delta))
         {
             TickOverflowWalkFilth(p);
             SplashCoatingWalkFilthHelper.TickGirlCum(p, this);
@@ -1105,7 +1106,7 @@ public partial class CompMilkCumMilkable : CompMilkable
                 LactationPhysiologyHelper.TryPrenatalColostrumWarmup(p);
         }
 
-        if (p.RaceProps.Humanlike && p.IsAdult() && p.IsHashIntervalTick(240, delta))
+        if (p.RaceProps.Humanlike && p.IsHashIntervalTick(240, delta))
             MilkCum.Milk.Helpers.GenitalStateSync.Sync(p);
 
         // 乳腺炎 MTB 按 2000 tick 调用；须在 60-tick 早退之外，否则与 60 同 tick 才成立 → 实际 6000（审查 2.1）
@@ -1119,8 +1120,10 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (!p.IsHashIntervalTick(60, delta)) return;
 
         bool active = colonyReady && Active;
+        // 催乳药、吸奶泵、Onahole 挤奶不卡成年线：未满线但已泌乳时仍要进水。挤奶工单仍走 Active。
+        bool producing = active || (colonyReady && p.RaceProps.Humanlike && p.IsLactating() && p.IsMilkable());
         // 未泌乳且没有适应余量、池里也没有奶时，跳过乳池扫描。有余量或残奶时仍做适应回落与硬顶钳制。
-        bool refreshCapacity = active || capacityAdaptation > 0f || leftFullness + rightFullness > 0f
+        bool refreshCapacity = producing || capacityAdaptation > 0f || leftFullness + rightFullness > 0f
             || (!colonyReady && p.IsLactating());
         if (!refreshCapacity)
         {
@@ -1183,7 +1186,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (p.IsHashIntervalTick(120, delta))
             UpdateHealthHediffs();
 
-        if (!active)
+        if (!producing)
         {
             // 非殖民地 Active 仍可能泌乳（商队）；仅断奶或关开关时清 Force
             if (!p.IsLactating() || !MilkCumSettings.enableRjwBreastVisualSync || !MilkCumSettings.rjwBreastSizeEnabled)

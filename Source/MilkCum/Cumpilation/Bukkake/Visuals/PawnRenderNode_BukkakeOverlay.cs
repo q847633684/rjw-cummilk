@@ -252,7 +252,7 @@ public class PawnRenderNodeWorker_BukkakeOverlay : PawnRenderNodeWorker
     public override bool CanDrawNow(PawnRenderNode node, PawnDrawParms parms)
     {
         if (!base.CanDrawNow(node, parms)) return false;
-        if (parms.pawn == null || !parms.pawn.IsAdult()) return false;
+        if (parms.pawn == null) return false;
         if (parms.rotDrawMode == RotDrawMode.Dessicated) return false;
         if (!(node is PawnRenderNode_BukkakeOverlay overlay) || node.hediff == null) return false;
         if (overlay.Props.isHead && !global::Cumpilation.Settings.EnableBukkakeFaceOverlay) return false;

@@ -26,12 +26,6 @@ public class Comp_BiosculpterPod_FluidIncreaseCycle : CompBiosculpterPod_Cycle
 
     public override void CycleCompleted(Pawn occupant)
     {
-        if (!occupant.ageTracker.Adult)
-        {
-            ModLog.Debug($"Tried a fluid-cycle for an under-aged pawn {occupant} --- doing nothing");
-            return;
-        }
-
         var parts = Genital_Helper.get_AllPartsHediffList(occupant);
         foreach (var part in parts) { 
             if (part is ISexPartHediff sexPart && sexPart.GetPartComp().Fluid != null)

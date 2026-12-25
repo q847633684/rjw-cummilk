@@ -109,6 +109,8 @@ public static class MenuHelper
                 >= (pawn.CompMilkCumMilkable()?.maxFullness ?? 1f) * 0.75f;
         // 持钥短排解：锁着且偏满时，持钥者可开锁吸一截（不再要求名单/囚奴额外条件）
         if (lockedEngorged && keyOverride
+            && (!pawn.RaceProps.Humanlike || pawn.IsAdult())
+            && (!actor.RaceProps.Humanlike || actor.IsAdult())
             && !LactationSocialHelper.IsRefusingMilking(pawn)
             && AccessGate.Can(AccessGateAction.Suckle, actor, pawn, out _, AccessGatePart.Breasts))
         {

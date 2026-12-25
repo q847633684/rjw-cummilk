@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using HarmonyLib;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.HarmonyPatches;
+using MilkCum.Milk.Helpers;
 using MilkCum.RJW;
 using RimWorld;
 using UnityEngine;

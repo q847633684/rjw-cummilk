@@ -140,7 +140,7 @@ public static class RimworldAnimationsCompat
         if (__instance == null || !Installed) return;
         if (_isAnimatingDelegate == null || !_isAnimatingDelegate(__instance)) return;
         var pawn = (__instance as ThingComp)?.parent as Pawn;
-        if (pawn == null || !pawn.Spawned || !pawn.IsAdult() || !pawn.RaceProps.Humanlike) return;
+        if (pawn == null || !pawn.Spawned || !pawn.RaceProps.Humanlike) return;
         if (!IsThrustBeat(__instance, pawn)) return;
         BodyFluidVisualHelper.PulseActivityRemindExistingMilkCum(pawn);
     }

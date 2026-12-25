@@ -13,7 +13,7 @@ public class Recipe_Vasectomy : Recipe_Surgery
 {
     public override bool AvailableOnNow(Thing thing, BodyPartRecord part = null)
     {
-        if (thing is not Pawn pawn || !pawn.RaceProps.Humanlike || !pawn.IsAdult()) return false;
+        if (thing is not Pawn pawn || !pawn.RaceProps.Humanlike) return false;
         if (GenitalStateSync.IsVasectomized(pawn)) return false;
         bool fertile = false;
         try { fertile = Genital_Helper.has_penis_fertile(pawn); }
@@ -49,7 +49,7 @@ public class Recipe_VasectomyReversal : Recipe_Surgery
 {
     public override bool AvailableOnNow(Thing thing, BodyPartRecord part = null)
     {
-        if (thing is not Pawn pawn || !pawn.RaceProps.Humanlike || !pawn.IsAdult()) return false;
+        if (thing is not Pawn pawn || !pawn.RaceProps.Humanlike) return false;
         if (!GenitalStateSync.IsVasectomized(pawn)) return false;
         return base.AvailableOnNow(thing, part);
     }

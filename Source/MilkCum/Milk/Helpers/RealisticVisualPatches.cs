@@ -38,8 +38,6 @@ public static class Patch_ApparelGraphic_RealisticVisuals
     {
         if (!__result || apparel?.Wearer == null || rec.graphic == null) return;
         Pawn wearer = apparel.Wearer;
-        if (!wearer.IsAdult()) return;
-
         if (PortablePumpTransparentShaderPatch.IsPortablePump(apparel.def))
         {
             int level = PortablePumpVisualHelper.OrganSizeTier(apparel);
@@ -241,7 +239,7 @@ public static class Patch_PawnRenderer_RealisticOverlays
     public static void Postfix(PawnRenderer __instance)
     {
         Pawn pawn = _pawnField(__instance);
-        if (pawn?.Map == null || !pawn.Spawned || !pawn.IsAdult()) return;
+        if (pawn?.Map == null || !pawn.Spawned) return;
         if (pawn.Dead || !pawn.RaceProps.Humanlike) return;
         if (!PawnRenderPoseVisualHelper.ShouldDrawChestOverlay(pawn)) return;
         PawnRenderPoseVisualHelper.SyncApparelForRenderPass(pawn);
@@ -314,7 +312,6 @@ public static class Patch_SizedApparel_TorsoOverflowWet
         Apparel apparel = __result.sourceApparel;
         if (apparel?.Wearer == null || __result.graphic == null) return;
         Pawn wearer = apparel.Wearer;
-        if (!wearer.IsAdult()) return;
         if (PortablePumpTransparentShaderPatch.IsPortablePump(apparel.def)) return;
         if (!RealisticOverflowWetHelper.IsTorsoOverflowApparel(apparel)) return;
         var milk = wearer.CompMilkCumMilkable();

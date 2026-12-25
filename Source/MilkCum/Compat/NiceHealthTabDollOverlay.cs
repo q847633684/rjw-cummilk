@@ -171,7 +171,7 @@ static class NiceHealthTabDollOverlay
 
             if (pawn == null || doll == null || partDef == null || !haveRect) return;
             if (armor || filterMode != 0) return;
-            if (!pawn.RaceProps.Humanlike || !pawn.IsAdult()) return;
+            if (!pawn.RaceProps.Humanlike) return;
             if (!IsTorsoPart(partDef)) return;
 
             var bbox = _dollBboxGetter(doll);

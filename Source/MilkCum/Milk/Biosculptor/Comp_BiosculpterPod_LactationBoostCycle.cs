@@ -29,7 +29,7 @@ public class Comp_BiosculpterPod_LactationBoostCycle : CompBiosculpterPod_Cycle
     public override void CycleCompleted(Pawn occupant)
     {
         // RISK-06：ageTracker 判空。
-        if (occupant == null || occupant.ageTracker?.Adult != true || !occupant.IsMilkable()) return;
+        if (occupant == null || !occupant.IsMilkable()) return;
         if (!occupant.IsLactating())
             occupant.health.GetOrAddHediff(HediffDefOf.Lactating, occupant.GetBreastOrChestPart());
         var comp = occupant.LactatingHediffComp();

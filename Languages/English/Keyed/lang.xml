@@ -625,7 +625,7 @@
     <MilkCum.ForceChineseKinshipLabels>Force Chinese kinship labels</MilkCum.ForceChineseKinshipLabels>
     <MilkCum.ForceChineseKinshipLabelsDesc>When on, social-card kinship uses refined Chinese terms even if the game language is not Chinese. Simplified/Traditional Chinese always enable this automatically.</MilkCum.ForceChineseKinshipLabelsDesc>
     <MilkCum.AdultMinYears>Humanlike adult age: {0}</MilkCum.AdultMinYears>
-    <MilkCum.AdultMinYearsDesc>Humanlikes at or above this biological age count as adults for milking, nursing, milk quality, surgery, piercings, pumps, sibling bonds, insemination, romance, and RJW sex. Romance success chance starts climbing from this age for two years, the same way vanilla climbs from 16 to 18. Animals and mechanoids still use their own baby-age settings. Apparel marked adult-only also uses this age.</MilkCum.AdultMinYearsDesc>
+    <MilkCum.AdultMinYearsDesc>Humanlikes at or above this biological age count as adults for milking, nursing, romance, RJW sex, and vanilla ovum extraction, IUD implantation, and embryo implantation. Romance success chance starts climbing from this age for two years, the same way vanilla climbs from 16 to 18. Animals and mechanoids still use their own baby-age settings. Prolactin drugs, breast pumps, other fertility surgery, adult surgery, machines and pods, wet apparel and fluid visuals, sibling bonds, piercings, and adult-only apparel do not use this age; apparel still follows the vanilla developmental stage.</MilkCum.AdultMinYearsDesc>
     <MilkCum.RomanceTooYoungInitiator>{PAWN_nameDef} is too young to start a romance. Required age: {1}.</MilkCum.RomanceTooYoungInitiator>
     <MilkCum.RomanceTooYoungTarget>{PAWN_nameDef} is too young for romance. Required age: {1}.</MilkCum.RomanceTooYoungTarget>
     <MilkCum.WearTooYoung>{0} is too young to wear {1}.</MilkCum.WearTooYoung>
@@ -779,6 +779,7 @@
     <MilkCum.FM.OrificeToggleDesc>For pawns with a vagina: choose vagina or anus. Males without a vagina always use anus. Plugged/chastity-blocked orifices cannot be used.</MilkCum.FM.OrificeToggleDesc>
     <MilkCum.FM.InUseBy>In use by {0} ({1})</MilkCum.FM.InUseBy>
     <MilkCum.FM.LastUsedBy>Last used by {0}</MilkCum.FM.LastUsedBy>
+    <MilkCum.FM.FailTooYoung>Too young to use this</MilkCum.FM.FailTooYoung>
     <MilkCum.FM.FailUnavailable>Unavailable</MilkCum.FM.FailUnavailable>
     <MilkCum.FM.FailAccess>Cannot use (private / not owner)</MilkCum.FM.FailAccess>
     <MilkCum.FM.FailForbidden>Forbidden</MilkCum.FM.FailForbidden>

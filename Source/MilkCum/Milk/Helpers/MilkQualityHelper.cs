@@ -112,8 +112,8 @@ public static class MilkQualityHelper
         if (milkQuality < 0f) return;
         if (IsPoor(milkQuality))
         {
-            // 劣质负心情：婴儿/幼童；成人不叠惩罚（避免人人喝一口都崩）
-            if (!ingester.IsAdult() && MilkCumDefOf.MilkCum_PoorMilkIngested != null)
+            // 劣质负心情：仅婴儿（0–2 岁 Baby/幼体）；非婴儿不叠惩罚
+            if (ingester.IsBabyForNursing() && MilkCumDefOf.MilkCum_PoorMilkIngested != null)
                 ingester.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_PoorMilkIngested);
             return;
         }
@@ -138,7 +138,7 @@ public static class MilkQualityHelper
         if (show != null && IsExcellent(show.milkQuality)
             && MilkCumDefOf.MilkCum_FrozenBreastMilk != null
             && food.def == MilkCumDefOf.MilkCum_FrozenBreastMilk
-            && !ingester.IsAdult())
+            && ingester.IsBabyForNursing())
             LactationPhysiologyHelper.TryGiveColostrumImmunity(ingester, false);
         ApplyFlavorIngestEffects(ingester, show);
         EcoSocialHelper.NotifyWarmMilkDrink(ingester, food);
@@ -195,12 +195,12 @@ public static class MilkQualityHelper
         ingester.needs.mood.thoughts.memories.TryGainMemory(mem);
     }
 
-    /// <summary>未满全局成年线的人形不可食用已盖章的劣质奶制品。</summary>
+    /// <summary>婴儿（0–2 岁 Baby）不可食用已盖章的劣质奶制品。</summary>
     public static bool IsBabyBlockedByPoorMilk(Pawn consumer, Thing food)
     {
         if (!MilkCumSettings.enableMilkQuality || consumer == null || food == null) return false;
         if (!consumer.RaceProps.Humanlike) return false;
-        if (consumer.IsAdult()) return false;
+        if (!consumer.IsBabyForNursing()) return false;
         return IsPoor(GetStampedQuality(food));
     }
 

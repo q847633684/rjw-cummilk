@@ -35,7 +35,7 @@ public static class BukkakeSurfaceDryHelper
     /// <summary>洗澡或清洗身体时清除正在风干的最上层精斑（仅成人；不减 Severity）。</summary>
     public static void TryClearDryingTopLayerOnBodyWash(Pawn pawn)
     {
-        if (pawn?.health?.hediffSet == null || !pawn.IsAdult()) return;
+        if (pawn?.health?.hediffSet == null) return;
         GetSurfaceWetComp(pawn, "Cumpilation_Hediff_BukkakeController")?.ClearDryingTopLayer();
         GetSurfaceWetComp(pawn, "Cumpilation_Hediff_GirlcumkakeController")?.ClearDryingTopLayer();
         SplashCoatingWalkFilthHelper.ClearGirlCumTrailOnBodyWash(pawn);
@@ -44,7 +44,7 @@ public static class BukkakeSurfaceDryHelper
     /// <summary>卸掉全部 Splash hediff（精液/奶/潮吹液等可见挂液），并回算控制器 Severity。</summary>
     public static void ClearAdultVisibleSplashCoatings(Pawn pawn)
     {
-        if (pawn?.health?.hediffSet == null || !pawn.IsAdult()) return;
+        if (pawn?.health?.hediffSet == null) return;
         List<Hediff> splashes = BukkakeUtility.SplashesOnPawn(pawn).ToList();
         for (int i = 0; i < splashes.Count; i++)
             pawn.health.RemoveHediff(splashes[i]);
@@ -53,7 +53,7 @@ public static class BukkakeSurfaceDryHelper
 
     public static void ClearAdultVisibleSplashCoatingsToFluidSink(Pawn pawn, Building fluidSink)
     {
-        if (pawn?.health?.hediffSet == null || !pawn.IsAdult() || fluidSink == null) return;
+        if (pawn?.health?.hediffSet == null || fluidSink == null) return;
         List<Hediff> splashes = BukkakeUtility.SplashesOnPawn(pawn).ToList();
         if (splashes.Count == 0) return;
 

@@ -625,7 +625,7 @@
     <MilkCum.ForceChineseKinshipLabels>强制启用中式家庭称谓</MilkCum.ForceChineseKinshipLabels>
     <MilkCum.ForceChineseKinshipLabelsDesc>开启后，即使游戏语言不是中文，社交卡亲属称谓也使用精细中文称呼。简体/繁体中文下会自动启用，无需勾选。</MilkCum.ForceChineseKinshipLabelsDesc>
     <MilkCum.AdultMinYears>人形成年年龄：{0}</MilkCum.AdultMinYears>
-    <MilkCum.AdultMinYearsDesc>人形生物年龄达到此值才算成人。哺乳、挤奶、奶质、手术、穿孔、吸奶泵、同胞羁绊、授精、恋爱和 RJW 性行为都读这条线。恋爱成功率从这条线开始，按原版方式爬两年。动物和机械体仍用各自的婴儿年龄。标了仅成年可穿的衣服也按这条年龄检查。</MilkCum.AdultMinYearsDesc>
+    <MilkCum.AdultMinYearsDesc>人形生物年龄达到此值才算成人。哺乳、挤奶、恋爱、RJW 性行为，以及原版取卵、节育环、胚胎植入都读这条线。恋爱成功率从这条线开始，按原版方式爬两年。动物和机械体仍用各自的婴儿年龄。催乳药、吸奶泵、其它生育手术、成人手术、机器舱、湿衣动画、同胞羁绊、穿孔和仅成年服装不读这条线；服装仍按原版发育阶段。</MilkCum.AdultMinYearsDesc>
     <MilkCum.RomanceTooYoungInitiator>{PAWN_nameDef} 还没到可以开始恋爱的年龄。需要满 {1} 岁。</MilkCum.RomanceTooYoungInitiator>
     <MilkCum.RomanceTooYoungTarget>{PAWN_nameDef} 还没到可以恋爱的年龄。需要满 {1} 岁。</MilkCum.RomanceTooYoungTarget>
     <MilkCum.WearTooYoung>{0} 还没到可以穿 {1} 的年龄。</MilkCum.WearTooYoung>
@@ -779,6 +779,7 @@
     <MilkCum.FM.OrificeToggleDesc>有阴道时可在阴道/后庭间切换；无阴道固定后庭。被塞或贞操封住的孔不可用。</MilkCum.FM.OrificeToggleDesc>
     <MilkCum.FM.InUseBy>{0} 使用中（{1}）</MilkCum.FM.InUseBy>
     <MilkCum.FM.LastUsedBy>上次使用者：{0}</MilkCum.FM.LastUsedBy>
+    <MilkCum.FM.FailTooYoung>还没到可以使用的年龄</MilkCum.FM.FailTooYoung>
     <MilkCum.FM.FailUnavailable>不可用</MilkCum.FM.FailUnavailable>
     <MilkCum.FM.FailAccess>无法使用（私人/非主人）</MilkCum.FM.FailAccess>
     <MilkCum.FM.FailForbidden>已禁止</MilkCum.FM.FailForbidden>

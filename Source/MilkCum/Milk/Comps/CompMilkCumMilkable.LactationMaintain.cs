@@ -14,6 +14,8 @@ public partial class CompMilkCumMilkable
     {
         if (parent is not Pawn pawn || !pawn.SpawnedOrAnyParentSpawned || !pawn.IsColonyPawn() || pawn.Faction == null)
             return;
+        if (pawn.RaceProps.Humanlike && !pawn.IsAdult())
+            return;
         if (pawn.genes?.HasActiveGene(MilkCumDefOf.MilkCum_Permanent_Lactation) == true)
         {
             EnsureLactatingSeverityFloor(pawn);

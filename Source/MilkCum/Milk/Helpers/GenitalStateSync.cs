@@ -61,7 +61,7 @@ public static class GenitalStateSync
     {
         if (pawn?.health?.hediffSet == null) return;
         Comp_PawnAnatomy anatomy = pawn.GetAnatomyComp();
-        if (!pawn.RaceProps.Humanlike || !pawn.IsAdult() || pawn.Dead)
+        if (!pawn.RaceProps.Humanlike || pawn.Dead)
         {
             ClearAll(pawn);
             return;
@@ -158,7 +158,7 @@ public static class GenitalStateSync
 
     public static void OnOrgasm(Pawn pawn, bool forcedPump = false)
     {
-        if (pawn?.health?.hediffSet == null || !pawn.RaceProps.Humanlike || !pawn.IsAdult()) return;
+        if (pawn?.health?.hediffSet == null || !pawn.RaceProps.Humanlike) return;
         var penisState = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_GenitalPenisState) as Hediff_MilkCumGenitalPenisState;
         penisState?.NotifyOrgasm(pawn, forcedPump);
         Sync(pawn);

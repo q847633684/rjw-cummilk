@@ -56,6 +56,8 @@ public class WorkGiver_MilkCumMilk : WorkGiver_Milk
                 return false;
             return pawn.CanReserve(target, 1, -1, null, forced);
         }
+        if (target.RaceProps.Humanlike && !target.IsAdult())
+            return false;
         bool entityHeld = target.IsEntity && target.IsOnHoldingPlatform;
         if (target == pawn
             || target.IsForbiddenHeld(pawn)

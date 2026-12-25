@@ -69,7 +69,7 @@ public class AnimalBreastfeed : Breastfeed
         Scribe_Values.Look<bool>(ref this.BreastfeedHumanlike, "BreastfeedHumanlike", false, false);
         Scribe_Values.Look<bool>(ref this.BreastfeedAnimal, "BreastfeedAnimal", true, false);
         Scribe_Values.Look<bool>(ref this.BreastfeedMechanoid, "BreastfeedMechanoid", false, false);
-        Scribe_Values.Look<float>(ref this.BabyAge, "BabyAge", 1f, false);
+        Scribe_Values.Look<float>(ref this.BabyAge, "BabyAge", 0.2f, false);
     }
 
 }

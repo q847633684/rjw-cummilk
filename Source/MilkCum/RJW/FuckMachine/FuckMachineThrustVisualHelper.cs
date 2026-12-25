@@ -12,7 +12,7 @@ public static class FuckMachineThrustVisualHelper
     /// <summary>一次抽插：同步活塞行程并闪动已有挂液。</summary>
     public static void NotifyThrustBeat(Pawn pawn, int periodTicks)
     {
-        if (pawn == null || !pawn.Spawned || !pawn.IsAdult() || !pawn.RaceProps.Humanlike) return;
+        if (pawn == null || !pawn.Spawned || !pawn.RaceProps.Humanlike) return;
         int period = Mathf.Clamp(periodTicks, 20, 180);
         EmTransientCache.SetFuckMachineThrustBeat(pawn.thingIDNumber, Find.TickManager.TicksGame, period);
         BodyFluidVisualHelper.PulseActivityRemindExisting(pawn);

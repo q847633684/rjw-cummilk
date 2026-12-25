@@ -117,7 +117,7 @@ public class PartUtility
 
         if (pawn.IsAnimal() && !allowAnimals) return false;
 
-        if (!pawn.IsAnimal() && (onlyAdults && !pawn.ageTracker.Adult))
+        if (!pawn.IsAnimal() && onlyAdults && pawn.DevelopmentalStage.Juvenile())
             return false;
 
         if (pawn.IsAnimal())  {

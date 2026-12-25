@@ -135,7 +135,6 @@ public class Comp_MilkingManualVisual : ThingComp
         return user != null
             && user.Spawned
             && !user.Dead
-            && user.IsAdult()
             && user.RaceProps.Humanlike
             && bench.VisualSessionMatches(user);
     }

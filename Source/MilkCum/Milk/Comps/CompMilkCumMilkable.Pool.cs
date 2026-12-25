@@ -708,7 +708,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     {
         const float FullThreshold = 0.88f;
         if (pawn == null || entries == null || entries.Count == 0) return;
-        if (!pawn.IsAdult() || !pawn.Spawned || pawn.Map == null) return;
+        if (!pawn.Spawned || pawn.Map == null) return;
         if (adaptMult <= 0f) adaptMult = GetAdaptationCapacityMultiplier();
 
         var worn = pawn.apparel?.WornApparel;

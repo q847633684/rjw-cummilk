@@ -68,6 +68,22 @@ public static class PawnBodyUtilExtensions
         return true;
     }
 
+    /// <summary>是否为可亲喂婴儿/幼体（独立于全局成年线 adultMinYears）。
+    /// 人形严格遵循原版 0–2 岁 DevelopmentalStage.Baby；动物/机械体沿用 Baby 阶段或 ≤ 各自 BabyAge。</summary>
+    public static bool IsBabyForNursing(this Pawn pawn)
+    {
+        if (pawn == null) return false;
+        if (pawn.RaceProps?.Humanlike == true)
+            return pawn.DevelopmentalStage == DevelopmentalStage.Baby;
+        if (pawn.ageTracker == null) return false;
+        DevelopmentalStage stage = pawn.ageTracker.CurLifeStage?.developmentalStage ?? DevelopmentalStage.Adult;
+        if (pawn.IsNormalAnimal())
+            return stage <= DevelopmentalStage.Baby || pawn.ageTracker.AgeBiologicalYearsFloat <= MilkCumSettings.animalBreastfeed.BabyAge;
+        if (pawn.RaceProps?.IsMechanoid == true)
+            return stage <= DevelopmentalStage.Baby || pawn.ageTracker.AgeBiologicalYearsFloat <= MilkCumSettings.mechanoidBreastfeed.BabyAge;
+        return stage <= DevelopmentalStage.Baby;
+    }
+
     public static HediffComp_MilkCumLactating LactatingHediffComp(this Pawn pawn) => pawn?.health?.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Lactating)?.TryGetComp<HediffComp_MilkCumLactating>();
     public static Hediff LactatingHediff(this Pawn pawn) => pawn?.health?.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Lactating);
     public static HediffWithComps_MilkCumLactating LactatingHediffWithComps(this Pawn pawn) => pawn.LactatingHediff() as HediffWithComps_MilkCumLactating;

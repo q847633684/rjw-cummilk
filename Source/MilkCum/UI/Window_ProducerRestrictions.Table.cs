@@ -420,9 +420,9 @@ public partial class Window_ProducerRestrictions
     bool CanShowCanBeFedCheckbox()
     {
         if (producer?.CompMilkCumMilkable()?.MilkSettings == null) return false;
-        if (!producer.IsAdult()) return true;
+        if (producer.IsBabyForNursing()) return true;
         if (producer.RaceProps.Humanlike)
-            return MilkCumSettings.humanlikeBreastfeed?.AllowBreastfeeding == true;
+            return producer.IsAdult() && MilkCumSettings.humanlikeBreastfeed?.AllowBreastfeeding == true;
         if (producer.RaceProps.Animal)
             return MilkCumSettings.animalBreastfeed?.AllowBreastfeeding == true;
         if (producer.RaceProps.IsMechanoid)

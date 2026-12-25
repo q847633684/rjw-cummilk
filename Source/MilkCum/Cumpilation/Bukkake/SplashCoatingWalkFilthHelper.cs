@@ -54,7 +54,7 @@ public static class SplashCoatingWalkFilthHelper
     /// <summary>洗浴 / 清洗身体：清脚底挂渍层（不减 Splash Severity，同精液 DUR 表层）。</summary>
     public static void ClearGirlCumTrailOnBodyWash(Pawn pawn)
     {
-        if (pawn == null || !pawn.IsAdult()) return;
+        if (pawn == null) return;
         var milk = pawn.CompMilkCumMilkable();
         if (milk == null) return;
         milk.girlCumCoatTrail01 = 0f;
@@ -63,7 +63,7 @@ public static class SplashCoatingWalkFilthHelper
 
     static bool CanRunWalkFilth(Pawn pawn)
     {
-        if (pawn == null || !pawn.IsAdult() || !pawn.Spawned || pawn.Map == null) return false;
+        if (pawn == null || !pawn.Spawned || pawn.Map == null) return false;
         if (!Settings.EnableBukkake) return false;
         if (!Leaking.Settings.EnableFilthGeneration) return false;
         return true;

@@ -19,7 +19,7 @@ public static class PawnMilkQueryExtensions
         MilkSettings Make()
         {
             var ms = new MilkSettings();
-            if (pawn.IsAdult()) ms.canBeFed = false;
+            if (!pawn.IsBabyForNursing()) ms.canBeFed = false;
             return ms;
         }
         if (pawn.RaceProps?.Humanlike == true)

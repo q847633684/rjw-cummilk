@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using MilkCum.Milk.Helpers;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -22,7 +21,7 @@ namespace KCDsPiercings;
                 return false;
             }
 
-            return thing is Pawn pawn && pawn.IsAdult();
+            return thing is Pawn;
         }
 
         public override void ApplyOnPawn(Pawn pawn, BodyPartRecord part, Pawn billDoer, List<Thing> ingredients, Bill bill)

@@ -1,5 +1,4 @@
 using MilkCum.ACI.Core.Mod;
-using MilkCum.ACI.Core.Utilities;
 using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
@@ -27,8 +26,7 @@ public static class SiblingBondUtility
     }
 
     public static bool IsAdultHumanlike(Pawn p)
-        => p != null && !p.Dead && !p.Destroyed && p.RaceProps.Humanlike
-            && PawnHelper.IsValidForRomance(p);
+        => p != null && !p.Dead && !p.Destroyed && p.RaceProps.Humanlike;
 
     public static bool IsAdultSiblingRomancePair(Pawn a, Pawn b)
     {

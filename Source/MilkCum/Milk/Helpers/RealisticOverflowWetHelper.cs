@@ -19,7 +19,7 @@ public static class RealisticOverflowWetHelper
 
     public static void OnOverflow(CompMilkCumMilkable milk, float overflowTotal)
     {
-        if (milk?.parent is not Pawn pawn || overflowTotal <= 0f || !pawn.IsAdult()) return;
+        if (milk?.parent is not Pawn pawn || overflowTotal <= 0f) return;
         float add = overflowTotal * WetPerOverflow;
         if (milk.lastTickOverflowLeakBySide != null && milk.lastTickOverflowLeakBySide.Count > 0)
         {
@@ -110,7 +110,7 @@ public static class RealisticOverflowWetHelper
     {
         wetLeft = milk?.ShirtWetLeft ?? 0f;
         wetRight = milk?.ShirtWetRight ?? 0f;
-        if (milk?.parent is not Pawn pawn || !pawn.IsAdult()) return;
+        if (milk?.parent is not Pawn pawn) return;
         GetPassiveLeakSides(pawn, milk, out float leakL, out float leakR);
         wetLeft = Mathf.Clamp01(Mathf.Max(wetLeft, leakL * 0.4f));
         wetRight = Mathf.Clamp01(Mathf.Max(wetRight, leakR * 0.4f));

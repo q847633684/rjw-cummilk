@@ -37,7 +37,7 @@ public static class Patch_JobDriver_Sex_Animate_BodyFluidRemind
 
     static void TryRemind(Pawn p)
     {
-        if (p == null || !p.Spawned || !p.IsAdult() || !p.RaceProps.Humanlike) return;
+        if (p == null || !p.Spawned || !p.RaceProps.Humanlike) return;
         BodyFluidVisualHelper.PulseActivityRemindExisting(p);
     }
 }

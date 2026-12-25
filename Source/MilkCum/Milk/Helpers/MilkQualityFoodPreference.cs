@@ -12,7 +12,7 @@ public static class MilkQualityFoodPreference
     {
         if (!MilkCumSettings.enableMilkQuality || eater == null || food == null) return 0f;
         if (!eater.RaceProps.Humanlike) return 0f;
-        if (!eater.DevelopmentalStage.Baby() && !eater.DevelopmentalStage.Child()) return 0f;
+        if (!eater.IsBabyForNursing()) return 0f;
         float q = MilkQualityHelper.GetStampedQuality(food);
         if (q < 0f) return 2f; // 未盖章略优于未知劣质堆
         if (MilkQualityHelper.IsPoor(q)) return 0f;

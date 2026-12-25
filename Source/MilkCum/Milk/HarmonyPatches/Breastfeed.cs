@@ -160,7 +160,7 @@ public static class ChildcareUtility_Patch
     {
         try
         {
-        if (!mom.IsLactating())
+        if (!mom.IsLactating() || (mom.RaceProps.Humanlike && !mom.IsAdult()))
         {
             reason = ChildcareUtility.BreastfeedFailReason.MomNotLactating;
             __result = false;
@@ -198,9 +198,12 @@ public static class ChildcareUtility_Patch
         if (__result || reason == ChildcareUtility.BreastfeedFailReason.BabyNull || reason == ChildcareUtility.BreastfeedFailReason.BabyDead) { return; }
         if (reason == ChildcareUtility.BreastfeedFailReason.BabyNotHumanlike)
         {
-            reason = null;
-            __result = true;
-            if (baby.IsAdult())
+            if (baby.IsBabyForNursing())
+            {
+                reason = null;
+                __result = true;
+            }
+            else
             {
                 reason = ChildcareUtility.BreastfeedFailReason.BabyTooOld;
                 __result = false;
@@ -208,7 +211,7 @@ public static class ChildcareUtility_Patch
         }
         else if (reason == ChildcareUtility.BreastfeedFailReason.BabyTooOld)
         {
-            if (!baby.IsAdult())
+            if (!baby.RaceProps.Humanlike && baby.IsBabyForNursing())
             {
                 reason = null;
                 __result = true;

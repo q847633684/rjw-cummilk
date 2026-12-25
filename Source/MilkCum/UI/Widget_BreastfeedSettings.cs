@@ -35,7 +35,7 @@ public class Widget_BreastfeedSettings
         if (animalBreastfeed != null)
             animalBreastfeed.BabyAge = ReadCommitted(bufferAnimalBabyAge, animalBreastfeed.BabyAge, lastAnimalBabyAge, 0f, 0.2f, belowMinUsesFallback: false);
         if (mechanoidBreastfeed != null)
-            mechanoidBreastfeed.BabyAge = ReadCommitted(bufferMechBabyAge, mechanoidBreastfeed.BabyAge, lastMechBabyAge, 0f, 0f, belowMinUsesFallback: false);
+            mechanoidBreastfeed.BabyAge = ReadCommitted(bufferMechBabyAge, mechanoidBreastfeed.BabyAge, lastMechBabyAge, 0f, 99999f, belowMinUsesFallback: false);
         bufferEnergy = null;
         bufferTime = null;
         bufferAnimalBabyAge = null;

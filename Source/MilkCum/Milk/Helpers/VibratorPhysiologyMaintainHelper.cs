@@ -52,7 +52,7 @@ public static class VibratorPhysiologyMaintainHelper
 
     public static void TickNippleMaintain(Pawn pawn, float mammaryFloor = MammariesFloor)
     {
-        if (pawn == null || !pawn.IsAdult()) return;
+        if (pawn == null) return;
 
         var lact = pawn.LactatingHediffComp();
         if (lact != null)
@@ -83,7 +83,7 @@ public static class VibratorPhysiologyMaintainHelper
 
     static void TickGenitalFromComp(Pawn pawn, float lubricationBoost, float prostateBoost, bool plugAnus)
     {
-        if (pawn == null || !pawn.IsAdult()) return;
+        if (pawn == null) return;
         bool hasPenis = false;
         try
         {

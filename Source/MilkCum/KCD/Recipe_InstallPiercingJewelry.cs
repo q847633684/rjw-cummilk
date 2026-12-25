@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
 
@@ -28,7 +27,7 @@ namespace KCDsPiercings;
 
         public override bool AvailableOnNow(Thing thing, BodyPartRecord part = null)
         {
-            if (!(thing is Pawn pawn) || !pawn.IsAdult()) return false;
+            if (thing is not Pawn pawn) return false;
 
             var route = recipe.GetModExtension<ChainRouteExtension>();
             if (route != null && route.route != ChainRouteKind.SinglePiercing)

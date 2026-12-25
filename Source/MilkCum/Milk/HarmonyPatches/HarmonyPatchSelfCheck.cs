@@ -45,6 +45,30 @@ public static class HarmonyPatchSelfCheck
                 AccessTools.Method(typeof(SocialCardUtility), "CanDrawTryRomance", new[] { typeof(Pawn) }),
                 "SocialCardUtility.CanDrawTryRomance");
             CheckPatched(harmony,
+                AccessTools.Method(typeof(Recipe_ExtractOvum), nameof(Recipe_ExtractOvum.AvailableReport)),
+                "Recipe_ExtractOvum.AvailableReport");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(Recipe_ImplantIUD), nameof(Recipe_ImplantIUD.AvailableOnNow)),
+                "Recipe_ImplantIUD.AvailableOnNow");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(RecipeWorker), nameof(RecipeWorker.AvailableReport)),
+                "RecipeWorker.AvailableReport");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(HumanEmbryo), "CanImplantReport"),
+                "HumanEmbryo.CanImplantReport");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(Recipe_ImplantEmbryo), nameof(Recipe_ImplantEmbryo.ApplyOnPawn)),
+                "Recipe_ImplantEmbryo.ApplyOnPawn");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(CompAbilityEffect_WordOfLove), nameof(CompAbilityEffect_WordOfLove.ValidateTarget)),
+                "CompAbilityEffect_WordOfLove.ValidateTarget");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(LovePartnerRelationUtility), nameof(LovePartnerRelationUtility.LovePartnerRelationGenerationChance)),
+                "LovePartnerRelationUtility.LovePartnerRelationGenerationChance");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(LovePartnerRelationUtility), nameof(LovePartnerRelationUtility.GetLovinMtbHours)),
+                "LovePartnerRelationUtility.GetLovinMtbHours");
+            CheckPatched(harmony,
                 AccessTools.Method(typeof(Bill), nameof(Bill.PawnAllowedToStartAnew)),
                 "Bill.PawnAllowedToStartAnew");
             CheckPatched(harmony,

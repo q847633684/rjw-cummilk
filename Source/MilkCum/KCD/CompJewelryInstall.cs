@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
 
@@ -212,7 +211,6 @@ namespace KCDsPiercings;
         {
             RecipeDef recipe = DefDatabase<RecipeDef>.GetNamedSilentFail(recipeDefName);
             if (recipe?.Worker is not Recipe_InstallPiercingJewelry) return;
-            if (!pawn.IsAdult()) return;
             if (!recipe.Worker.AvailableReport(pawn).Accepted) return;
             var route = recipe.GetModExtension<ChainRouteExtension>();
             if (route == null || !ChainInstallHelper.RouteAvailable(pawn, route.route, parent.def)) return;

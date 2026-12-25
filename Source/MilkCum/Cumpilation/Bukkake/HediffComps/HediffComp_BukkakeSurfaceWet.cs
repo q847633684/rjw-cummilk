@@ -47,7 +47,7 @@ public class HediffComp_BukkakeSurfaceWet : HediffComp
 
     public override void CompPostTickInterval(ref float severityAdjustment, int delta)
     {
-        if (parent?.pawn == null || !parent.pawn.IsAdult()) return;
+        if (parent?.pawn == null) return;
         if (!parent.pawn.IsHashIntervalTick(300, delta)) return;
         float step = 0.0048f;
         bool changed = false;

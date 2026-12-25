@@ -61,7 +61,7 @@ public static class NiceHealthTabCompat
 
     public static void DrawHealthCard_Postfix(Rect rect, Pawn pawn)
     {
-        if (!Installed || pawn == null || !pawn.RaceProps.Humanlike || !pawn.IsAdult()) return;
+        if (!Installed || pawn == null || !pawn.RaceProps.Humanlike) return;
         var levels = BodyFluidVisualHelper.Read(pawn);
         if (levels.Max01 < 0.05f
             && Comp_PortableBreastPump.GetWornBreastPump(pawn) == null

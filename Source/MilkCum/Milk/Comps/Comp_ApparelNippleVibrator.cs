@@ -24,7 +24,7 @@ public class Comp_ApparelNippleVibrator : ThingComp
         base.CompTickRare();
         if (parent is not Apparel apparel) return;
         Pawn pawn = apparel.Wearer;
-        if (pawn == null || !pawn.IsAdult() || !pawn.Spawned) return;
+        if (pawn == null || !pawn.Spawned) return;
 
         MilkCumNippleJewelryHelper.DropS16Conflicts(pawn);
 

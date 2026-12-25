@@ -225,7 +225,7 @@ public static class OnaholeCompat
         if (!Installed || __instance == null) return true;
         Hediff parent = _milkingParentGetter?.Invoke(__instance);
         Pawn pawn = parent?.pawn;
-        if (pawn == null || !pawn.IsAdult()) return true;
+        if (pawn == null) return true;
         var eq = pawn.CompMilkCumMilkable();
         if (eq == null || !pawn.IsLactating()) return true;
 

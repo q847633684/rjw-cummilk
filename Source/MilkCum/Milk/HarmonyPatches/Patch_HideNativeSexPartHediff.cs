@@ -35,7 +35,6 @@ public static class Patch_HideNativeSexPartHediff
 
         if (MilkCumSettings.hideNativeGenitalHediff
             && __instance.pawn.RaceProps?.Humanlike == true
-            && __instance.pawn.IsAdult()
             && (Genital_Helper.is_penis(__instance)
                 || Genital_Helper.is_vagina(__instance)
                 || Genital_Helper.is_anus(__instance))

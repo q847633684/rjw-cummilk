@@ -11,11 +11,12 @@ public class JobDriver_ForcedBreastfeed : JobDriver_Breastfeed
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOnDestroyedOrNull(TargetIndex.A);
+        this.FailOn(() => pawn.RaceProps.Humanlike && !pawn.IsAdult());
         // 胸部锁具 + 受喂者口部双向预检
         this.FailOn(() => MilkCum.Milk.Permissions.BodyPortResolver.IsMouthBlocked(this.Baby, out _)
             || !MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, pawn, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _));
-        bool adultTarget = this.Baby.IsAdult();
-        if (!adultTarget)
+        bool babyTarget = this.Baby.IsBabyForNursing();
+        if (babyTarget)
         {
             base.SetFinalizerJob(delegate (JobCondition condition)
             {
@@ -27,7 +28,7 @@ public class JobDriver_ForcedBreastfeed : JobDriver_Breastfeed
 
         Toil feedingToil = ChildcareHelper.Breastfeed(this.pawn, this.Baby, ReadyForNextToil);
 
-        if (!adultTarget
+        if (babyTarget
             && this.Baby.CanCasuallyInteractNow(false, true)
             && this.Baby.CurJobDef?.casualInterruptible != false)
         {

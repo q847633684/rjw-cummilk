@@ -13,17 +13,14 @@ public class Recipe_DonorInsemination : Recipe_Surgery
     public override bool AvailableOnNow(Thing thing, BodyPartRecord part = null)
     {
         if (thing is not Pawn pawn || pawn.Dead) return false;
-        if (!RjwInseminationHelper.PassesRomanceAgeGate(pawn)) return false;
         return base.AvailableOnNow(thing, part);
     }
 
     public override void ApplyOnPawn(Pawn pawn, BodyPartRecord part, Pawn billDoer, List<Thing> ingredients, Bill bill)
     {
         if (pawn == null || billDoer == null || pawn.Dead) return;
-        if (!RjwInseminationHelper.PassesRomanceAgeGate(pawn)) return;
         Comp_DonorSemen sample = FindDonorSample(ingredients);
         if (sample == null) return;
-        if (sample.donor != null && !RjwInseminationHelper.PassesRomanceAgeGate(sample.donor)) return;
 
         if (RjwInseminationHelper.TryInseminate(pawn, sample, billDoer))
             Messages.Message("MilkCum.InseminationSuccess".Translate(pawn.LabelShort), pawn, MessageTypeDefOf.PositiveEvent);

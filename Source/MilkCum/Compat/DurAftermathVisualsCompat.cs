@@ -59,7 +59,7 @@ public static class DurAftermathVisualsCompat
     /// <summary>乳井内置或多层 T3 身体覆精时，地图腹股精液叠层让位。</summary>
     public static bool PrefersBodyCumRenderOverlay(Pawn pawn)
     {
-        if (pawn == null || !pawn.IsAdult()) return false;
+        if (pawn == null) return false;
 
         var hediff = PrimaryBodyCumController(pawn);
         if (hediff == null) return false;
