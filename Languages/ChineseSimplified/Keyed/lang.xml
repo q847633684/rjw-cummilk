@@ -1292,5 +1292,24 @@
   <MilkCum.SiblingBond.EmpathyOn>深度共鸣：开</MilkCum.SiblingBond.EmpathyOn>
   <MilkCum.SiblingBond.EmpathyOff>深度共鸣：关</MilkCum.SiblingBond.EmpathyOff>
   <MilkCum.SiblingBond.ArchiveEmpty>暂无羁绊里程碑记录</MilkCum.SiblingBond.ArchiveEmpty>
+  <MilkCum.MilkShift.Any>班次：随时挤</MilkCum.MilkShift.Any>
+  <MilkCum.MilkShift.Foremilk>班次：偏前奶(≥70%)</MilkCum.MilkShift.Foremilk>
+  <MilkCum.MilkShift.Hindmilk>班次：偏后奶(≤55%)</MilkCum.MilkShift.Hindmilk>
+  <MilkCum.MilkShift.Tip>切换自动挤奶时机：随时 / 满 ≥70%（解渴前奶）/ 中低水位（高营养后奶，≥95% 防胀兜底）</MilkCum.MilkShift.Tip>
+  <MilkCum.MilkPairPrefAuto>优先乳对：自动</MilkCum.MilkPairPrefAuto>
+  <MilkCum.MilkPairPrefN>优先乳对：第 {0} 对</MilkCum.MilkPairPrefN>
+  <MilkCum.MilkPairPrefTip>多对乳房角色可指定优先扣池的乳对（亲喂/机挤分工）</MilkCum.MilkPairPrefTip>
+  <MilkCum.Tube.StopAtLayer>停层刹车：第 {0} 层</MilkCum.Tube.StopAtLayer>
+  <MilkCum.Tube.StopAtLayerDesc>开启后，当前层全部位达到 100% 即停止推进到下一层（避免一路同化到脑层）。</MilkCum.Tube.StopAtLayerDesc>
+  <MilkCum.TipColostrumRemaining>初乳剩余：{0} 小时</MilkCum.TipColostrumRemaining>
+  <MilkCum.TipToleranceAdvice>耐受 {0} · 药效 {1}（{2}）</MilkCum.TipToleranceAdvice>
+  <MilkCum.TipTolAdviceOk>可继续常规催乳素</MilkCum.TipTolAdviceOk>
+  <MilkCum.TipTolAdviceSwitch>建议轮换增产药</MilkCum.TipTolAdviceSwitch>
+  <MilkCum.TipTolAdvicePause>耐受较高，建议停药观察或用促排喷雾</MilkCum.TipTolAdvicePause>
+  <MilkCum.WithdrawalWindowNotice>{0} 进入停药退奶窗（约 1 日内易堵，建议优先胸部护理或使用促排喷雾）。</MilkCum.WithdrawalWindowNotice>
+  <MilkCum.ChestLockInspect>胸锁：持钥人 {0} · 满度 {1} · 等待开泵</MilkCum.ChestLockInspect>
+  <MilkCum.FluidAccessUnknownKeyholder>未知</MilkCum.FluidAccessUnknownKeyholder>
+  <MilkCum.AskUnlockAccepted>{1} 同意为 {0} 开启带锁吸奶泵。</MilkCum.AskUnlockAccepted>
+  <MilkCum.AskUnlockRejectedMsg>{1} 拒绝了 {0} 的开泵请求。</MilkCum.AskUnlockRejectedMsg>
 </LanguageData>
 

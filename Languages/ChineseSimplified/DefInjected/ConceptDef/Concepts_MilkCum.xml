@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_Concept_FluidAccess.label>体液权限控制台</MilkCum_Concept_FluidAccess.label>
+	<MilkCum_Concept_FluidAccess.helpText>从 RJW 人员表或选中角色的 Gizmo 打开体液权限控制台，可统一管理七端口锁具与开口、前奶/后奶挤奶班次、多对乳分工及意愿白名单。</MilkCum_Concept_FluidAccess.helpText>
+
+	<MilkCum_Concept_MutualLock.label>两档互绑与神经共鸣</MilkCum_Concept_MutualLock.label>
+	<MilkCum_Concept_MutualLock.helpText>互换实体全息钥达成一档「实体互绑」（支持同床对连）；互穿对方产的已锁活体衣并写入神经钥匙环后升级二档「神经共鸣」（支持同房对连与远程互控）。</MilkCum_Concept_MutualLock.helpText>
+
+	<MilkCum_Concept_LatexAssimilation.label>五区同化与停层刹车</MilkCum_Concept_LatexAssimilation.label>
+	<MilkCum_Concept_LatexAssimilation.helpText>活体乳胶同化按 5 层推进；每满一区都会解锁专属能力（如口区完满封口低代谢维生）。不想一路泡到脑层时，可在浸泡舱开启「本层完成即停」。</MilkCum_Concept_LatexAssimilation.helpText>
+
+	<MilkCum_Concept_BioTaiji.label>生物太极 · 阴阳谐振</MilkCum_Concept_BioTaiji.label>
+	<MilkCum_Concept_BioTaiji.helpText>精液推动太极值偏阳（+），乳汁与潮吹偏阴（-）。保持在黄金区间（-25 ~ +25）可提升工作、免疫与同化速率；极端过载会触发保护性降停。同源双生伴侣体液调和效率 ×2。</MilkCum_Concept_BioTaiji.helpText>
+</LanguageData>

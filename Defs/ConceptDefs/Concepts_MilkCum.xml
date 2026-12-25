@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ConceptDef>
+		<defName>MilkCum_Concept_FluidAccess</defName>
+		<label>Fluid access console</label>
+		<priority>40</priority>
+		<needsOpportunity>true</needsOpportunity>
+		<helpText>Open the Fluid Access console from the RJW pawn table or a selected pawn's gizmo to manage port locks, openings, milking shifts (foremilk/hindmilk), multi-pair assignments, and whitelists.</helpText>
+	</ConceptDef>
+
+	<ConceptDef>
+		<defName>MilkCum_Concept_MutualLock</defName>
+		<label>Two-tier mutual binding</label>
+		<priority>35</priority>
+		<needsOpportunity>true</needsOpportunity>
+		<helpText>Exchanging matching physical Holokeys forms Tier 1 (Physical Mutual Lock). Wearing each other's locked living latex suit with imprinted neural keyrings upgrades to Tier 2 (Neural Resonance) with room-wide catheter linking and remote control.</helpText>
+	</ConceptDef>
+
+	<ConceptDef>
+		<defName>MilkCum_Concept_LatexAssimilation</defName>
+		<label>Five-zone assimilation &amp; layer stop</label>
+		<priority>30</priority>
+		<needsOpportunity>true</needsOpportunity>
+		<helpText>Living latex assimilation advances across 5 layers. Completing a body zone unlocks unique traits (e.g. sealed-mouth low-metabolism survival). Use the tube's Stop-at-Layer toggle to pause at a chosen tier instead of advancing to brain assimilation.</helpText>
+	</ConceptDef>
+
+	<ConceptDef>
+		<defName>MilkCum_Concept_BioTaiji</defName>
+		<label>Bio-Taiji equilibrium</label>
+		<priority>32</priority>
+		<needsOpportunity>true</needsOpportunity>
+		<helpText>Absorbing semen pushes Bio-Taiji toward Yang (+), while milk and girl cum push toward Yin (-). Staying in the golden Equilibrium zone (-25 to +25) boosts work speed, immunity, and assimilation rate. Sibling origin bonds double harmonizing pull.</helpText>
+	</ConceptDef>
+</Defs>

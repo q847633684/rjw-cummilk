@@ -568,6 +568,13 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
             if (CompMilkCumMilkable != null && CompMilkCumMilkable.lactationParity > 0)
                 lines.Add("MilkCum.TipParity".Translate(CompMilkCumMilkable.lactationParity));
 
+            // 4.1 初乳剩余小时数
+            if (CompMilkCumMilkable != null && LactationPhysiologyHelper.IsInColostrumPeriod(CompMilkCumMilkable) && Find.TickManager != null)
+            {
+                float remHours = Mathf.Max(0f, (LactationPhysiologyHelper.ColostrumDurationTicks - (Find.TickManager.TicksGame - CompMilkCumMilkable.lactationBirthTick)) / 2500f);
+                lines.Add("MilkCum.TipColostrumRemaining".Translate(remHours.ToString("0.0")));
+            }
+
             if (Pawn.needs?.food != null)
             {
                 FoodEnergyHelper.GetLactationHungerBreakdown(Pawn,
@@ -635,6 +642,14 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
             float tolFactor = GetEffectiveDrugFactor();
             bool showTol = Pawn.health?.hediffSet?.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_Prolactin_Tolerance) != null
                 && tolFactor < 0.99f;
+            if (showTol)
+            {
+                float tolPct = Mathf.Clamp01(1f - tolFactor);
+                string advice = tolPct >= 0.45f
+                    ? "MilkCum.TipTolAdvicePause".Translate()
+                    : (tolPct >= 0.25f ? "MilkCum.TipTolAdviceSwitch".Translate() : "MilkCum.TipTolAdviceOk".Translate());
+                lines.Add("MilkCum.TipToleranceAdvice".Translate(tolPct.ToStringPercent(), tolFactor.ToStringPercent(), advice));
+            }
             int absorbTicks = WorldComponent_MilkCumAbsorptionDelay.GetRemainingTicksForPawn(Pawn);
             string absorbStr = absorbTicks > 0 ? (absorbTicks / 2500f).ToString("F1") : null;
             if (doses > 0f)

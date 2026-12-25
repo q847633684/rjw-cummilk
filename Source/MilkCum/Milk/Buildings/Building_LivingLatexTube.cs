@@ -684,6 +684,27 @@ public class Building_LivingLatexTube : Building_LatexOccupantPod, IProducerFlui
 
         if (HasOccupant)
         {
+            if (MilkCumDefOf.MilkCum_Concept_LatexAssimilation != null)
+                LessonAutoActivator.TeachOpportunity(MilkCumDefOf.MilkCum_Concept_LatexAssimilation, OpportunityType.GoodToKnow);
+
+            var assimCtrl = LatexAssimilationSystem.GetController(Occupant);
+            if (assimCtrl != null)
+            {
+                yield return new Command_Toggle
+                {
+                    defaultLabel = "MilkCum.Tube.StopAtLayer".Translate(assimCtrl.stopLayerCap > 0 ? assimCtrl.stopLayerCap : assimCtrl.cachedActiveLayer),
+                    defaultDesc = "MilkCum.Tube.StopAtLayerDesc".Translate(),
+                    icon = TexCommand.DesirePower,
+                    isActive = () => assimCtrl.stopAtCurrentLayer,
+                    toggleAction = () =>
+                    {
+                        assimCtrl.stopAtCurrentLayer = !assimCtrl.stopAtCurrentLayer;
+                        if (assimCtrl.stopAtCurrentLayer)
+                            assimCtrl.stopLayerCap = assimCtrl.cachedActiveLayer > 0 ? assimCtrl.cachedActiveLayer : 1;
+                    }
+                };
+            }
+
             yield return new Command_Action
             {
                 defaultLabel = "MilkCum.LivingLatexTube.WakeEject".Translate(),

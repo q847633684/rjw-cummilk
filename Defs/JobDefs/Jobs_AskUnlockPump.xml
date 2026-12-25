@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<JobDef>
+		<defName>MilkCum_AskKeyholderUnlockPump</defName>
+		<driverClass>MilkCum.Milk.Jobs.JobDriver_AskKeyholderUnlockPump</driverClass>
+		<reportString>asking TargetA to unlock breast pump.</reportString>
+		<casualInterruptible>true</casualInterruptible>
+		<allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+	</JobDef>
+</Defs>

@@ -268,6 +268,54 @@ public partial class Window_ProducerRestrictions
                 DrawStandalonePumpFlowButtons(ref flow, bp, bpc.AutoPump, bpc.ForcedMode, bpc.IsLockedPump, bpc.SetAutoPump, bpc.SetForcedMode);
         }
         DrawAbsorbSwapFlowButton(ref flow, genital: false);
+
+        // 提案 B：前奶 / 后奶挤奶班次策略 + 提案 A：多对乳优先乳对
+        if (comp?.MilkSettings != null)
+        {
+            var ms = comp.MilkSettings;
+            string shiftLab = ms.milkShiftMode switch
+            {
+                MilkShiftMode.ForemilkHigh => "MilkCum.MilkShift.Foremilk".Translate(),
+                MilkShiftMode.HindmilkLow => "MilkCum.MilkShift.Hindmilk".Translate(),
+                _ => "MilkCum.MilkShift.Any".Translate(),
+            };
+            if (flow.Button(shiftLab, ms.milkShiftMode == MilkShiftMode.Any ? UiBtnTone.Base : UiBtnTone.Purple,
+                    tooltip: "MilkCum.MilkShift.Tip".Translate()))
+            {
+                ms.milkShiftMode = ms.milkShiftMode switch
+                {
+                    MilkShiftMode.Any => MilkShiftMode.ForemilkHigh,
+                    MilkShiftMode.ForemilkHigh => MilkShiftMode.HindmilkLow,
+                    _ => MilkShiftMode.Any,
+                };
+                InvalidateSnapshot();
+                NotifyStateChanged(producer);
+            }
+
+            var entries = comp.OpBreastPoolEntries();
+            int maxPair = -1;
+            if (entries != null)
+            {
+                for (int i = 0; i < entries.Count; i++)
+                    if (entries[i].PairIndex > maxPair) maxPair = entries[i].PairIndex;
+            }
+            int pairCount = maxPair + 1;
+            if (pairCount > 1)
+            {
+                string pairLab = ms.preferPairIndex < 0
+                    ? "MilkCum.MilkPairPrefAuto".Translate()
+                    : "MilkCum.MilkPairPrefN".Translate(ms.preferPairIndex + 1);
+                if (flow.Button(pairLab, ms.preferPairIndex < 0 ? UiBtnTone.Base : UiBtnTone.Active,
+                        tooltip: "MilkCum.MilkPairPrefTip".Translate()))
+                {
+                    ms.preferPairIndex++;
+                    if (ms.preferPairIndex >= pairCount) ms.preferPairIndex = -1;
+                    ms.preferPairLoadId = -1;
+                    InvalidateSnapshot();
+                    NotifyStateChanged(producer);
+                }
+            }
+        }
     }
 
     void DrawGenitalActions(ref UiFlowLayout.FlowCursor flow, Comp_NanoBodysuit nano, FluidAccessSnapshot s, bool isPenisSide)

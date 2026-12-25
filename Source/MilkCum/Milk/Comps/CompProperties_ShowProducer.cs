@@ -59,9 +59,7 @@ public class CompShowProducer : ThingComp
             }
             else if (hindmilkRatio >= 0.65f)
             {
-                float baseNut = parent?.def?.ingestible?.CachedNutrition ?? 0f;
-                if (baseNut > 0f && ingester.needs?.food != null)
-                    ingester.needs.food.CurLevel = UnityEngine.Mathf.Min(ingester.needs.food.MaxLevel, ingester.needs.food.CurLevel + baseNut * 0.20f * hindmilkRatio);
+                // 严格守恒 ≤1:1：不再额外赠送 +20% 营养，后奶特色保留为满额营养 + 满足心情 + 奶酪品质
                 if (ingester.RaceProps.Humanlike && ingester.needs?.mood?.thoughts?.memories != null && MilkCumDefOf.MilkCum_HindmilkSatisfied != null)
                     ingester.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_HindmilkSatisfied);
             }

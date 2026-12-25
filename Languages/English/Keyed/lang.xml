@@ -1292,5 +1292,24 @@
   <MilkCum.SiblingBond.EmpathyOn>Deep empathy: On</MilkCum.SiblingBond.EmpathyOn>
   <MilkCum.SiblingBond.EmpathyOff>Deep empathy: Off</MilkCum.SiblingBond.EmpathyOff>
   <MilkCum.SiblingBond.ArchiveEmpty>No bond milestones recorded yet</MilkCum.SiblingBond.ArchiveEmpty>
+  <MilkCum.MilkShift.Any>Shift: Any</MilkCum.MilkShift.Any>
+  <MilkCum.MilkShift.Foremilk>Shift: Foremilk (≥70%)</MilkCum.MilkShift.Foremilk>
+  <MilkCum.MilkShift.Hindmilk>Shift: Hindmilk (≤55%)</MilkCum.MilkShift.Hindmilk>
+  <MilkCum.MilkShift.Tip>Toggle auto-milking timing: Any / High ≥70% (hydrating foremilk) / Mid-low (rich hindmilk, ≥95% safety cap)</MilkCum.MilkShift.Tip>
+  <MilkCum.MilkPairPrefAuto>Priority pair: Auto</MilkCum.MilkPairPrefAuto>
+  <MilkCum.MilkPairPrefN>Priority pair: #{0}</MilkCum.MilkPairPrefN>
+  <MilkCum.MilkPairPrefTip>Assign which breast pair drains first on multi-pair pawns</MilkCum.MilkPairPrefTip>
+  <MilkCum.Tube.StopAtLayer>Stop at layer {0}</MilkCum.Tube.StopAtLayer>
+  <MilkCum.Tube.StopAtLayerDesc>When active, assimilation pauses once the target layer reaches 100% instead of advancing into deeper layers.</MilkCum.Tube.StopAtLayerDesc>
+  <MilkCum.TipColostrumRemaining>Colostrum remaining: {0}h</MilkCum.TipColostrumRemaining>
+  <MilkCum.TipToleranceAdvice>Tolerance {0} · potency {1} ({2})</MilkCum.TipToleranceAdvice>
+  <MilkCum.TipTolAdviceOk>safe to continue prolactin</MilkCum.TipTolAdviceOk>
+  <MilkCum.TipTolAdviceSwitch>consider rotating galactogogues</MilkCum.TipTolAdviceSwitch>
+  <MilkCum.TipTolAdvicePause>high tolerance; pause or use oxytocin spray</MilkCum.TipTolAdvicePause>
+  <MilkCum.WithdrawalWindowNotice>{0} entered a post-drug withdrawal window (~1 day, higher clogging risk; prioritize breast care or oxytocin spray).</MilkCum.WithdrawalWindowNotice>
+  <MilkCum.ChestLockInspect>Chest lock: keyholder {0} · fullness {1} · awaiting unlock</MilkCum.ChestLockInspect>
+  <MilkCum.FluidAccessUnknownKeyholder>unknown</MilkCum.FluidAccessUnknownKeyholder>
+  <MilkCum.AskUnlockAccepted>{1} unlocked {0}'s breast pump upon request.</MilkCum.AskUnlockAccepted>
+  <MilkCum.AskUnlockRejectedMsg>{1} refused {0}'s request to unlock the breast pump.</MilkCum.AskUnlockRejectedMsg>
 </LanguageData>
 

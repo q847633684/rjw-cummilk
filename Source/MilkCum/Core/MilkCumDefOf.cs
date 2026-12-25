@@ -316,6 +316,12 @@ public static class MilkCumDefOf
     public static HediffDef MilkCum_BioTaiji_Tier;
     public static ThoughtDef MilkCum_SiblingPartnerFluidComfort;
     public static ThoughtDef MilkCum_SiblingOutsiderFluidAversion;
+    public static JobDef MilkCum_AskKeyholderUnlockPump;
+    public static ThoughtDef MilkCum_AskUnlockRejected;
+    public static ConceptDef MilkCum_Concept_FluidAccess;
+    public static ConceptDef MilkCum_Concept_MutualLock;
+    public static ConceptDef MilkCum_Concept_LatexAssimilation;
+    public static ConceptDef MilkCum_Concept_BioTaiji;
     public static MentalStateDef MilkCum_LactationDistress;
     public static MentalStateDef MilkCum_UncontrolledVent;
     public static MentalStateDef MilkCum_RefuseMilking;

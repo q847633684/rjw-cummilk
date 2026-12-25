@@ -69,7 +69,7 @@
 	<PreceptDef ParentName="PreceptRoleMultiBase">
 		<defName>MilkCum_IdeoRole_WetNurse</defName>
 		<label>wet nurse</label>
-		<description>A colony wet nurse. Nursing and caring for producers brings duty satisfaction.</description>
+		<description>A colony wet nurse. Breastfeeding efficiency is ×1.25; nursing and caring for producers brings duty satisfaction.</description>
 		<iconPath>UI/Roles/MilkCum_WetNurse</iconPath>
 		<nameMaker>NamerRoleMedicalSpecialist</nameMaker>
 		<roleTags>
@@ -82,7 +82,7 @@
 	<PreceptDef ParentName="PreceptRoleMultiBase">
 		<defName>MilkCum_IdeoRole_Milker</defName>
 		<label>milker</label>
-		<description>A dedicated milker. Collecting from high-fullness producers is proper duty.</description>
+		<description>A dedicated milker. Milking speed is ×1.25 and mastitis pressure ×0.65; collecting from high-fullness producers is proper duty.</description>
 		<iconPath>UI/Roles/MilkCum_Milker</iconPath>
 		<nameMaker>NamerRoleAnimalsSpecialist</nameMaker>
 		<roleTags>

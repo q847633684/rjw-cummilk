@@ -20,6 +20,7 @@
 				<li Class="MilkCum.Milk.Givers.JobGiver_CatheterLinkWorkBias"></li>
 				<li Class="MilkCum.Milk.Givers.JobGiver_PumpAutonomy"></li>
 				<li Class="MilkCum.Milk.Givers.JobGiver_SemiAssimResupply"></li>
+				<li Class="MilkCum.Milk.Givers.JobGiver_AskKeyholderUnlockPump"></li>
                         </subNodes>
                     </li>
                 </subNodes>

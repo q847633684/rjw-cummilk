@@ -168,7 +168,7 @@ internal partial class MilkCumSettings : ModSettings
     /// <summary>压力曲线下限 f_min：满池时生产倍率不低于此值，永不归零。推荐 0.02～0.15。</summary>
     public static float pressureFactorMin = 0.02f;
     // 四层模型（阶段1）：喷乳反射 R。启用时流速乘 R；R 每 60 tick 指数衰减，挤奶/吸奶时升高。
-    public static bool enableLetdownReflex = false;
+    public static bool enableLetdownReflex = true;
     public static bool enableBioTaijiResonance = true;
     /// <summary>喷乳反射衰减率 λ（每分钟）；R_new = R × exp(-λ×Δt)。</summary>
     public static float letdownReflexDecayLambda = 0.03f;
@@ -196,7 +196,7 @@ internal partial class MilkCumSettings : ModSettings
     /// <summary>适应容量上限：不超过基础容量的此比例（如 0.2=20%）。</summary>
     public static float adaptationCapMaxRatio = 0.2f;
     // 四层模型（阶段3.3）：乳汁质量 MilkQuality = f(Hunger, I)。启用时：质量高→乳腺炎阈值提高；可选在 UI 显示。
-    public static bool enableMilkQuality = false;
+    public static bool enableMilkQuality = true;
     /// <summary>含牛奶的料理可用人乳、精液、潮吹液。默认开。</summary>
     public static bool enableFluidRecipes = true;
     public static bool fluidRecipeDefaultHumanMilk = false;
@@ -344,7 +344,7 @@ internal partial class MilkCumSettings : ModSettings
         Scribe_Values.Look(ref pressureFactorPc, "MilkCum.PressureFactorPc", 0.85f);
         Scribe_Values.Look(ref pressureFactorB, "MilkCum.PressureFactorB", 6f);
         Scribe_Values.Look(ref pressureFactorMin, "MilkCum.PressureFactorMin", 0.02f);
-        Scribe_Values.Look(ref enableLetdownReflex, "MilkCum.EnableLetdownReflex", false);
+        Scribe_Values.Look(ref enableLetdownReflex, "MilkCum.EnableLetdownReflex", true);
         Scribe_Values.Look(ref enableBioTaijiResonance, "MilkCum.EnableBioTaijiResonance", true);
         Scribe_Values.Look(ref letdownReflexDecayLambda, "MilkCum.LetdownReflexDecayLambda", 0.03f);
         Scribe_Values.Look(ref letdownReflexStimulusDeltaR, "MilkCum.LetdownReflexStimulusDeltaR", 0.45f);
@@ -361,7 +361,7 @@ internal partial class MilkCumSettings : ModSettings
         Scribe_Values.Look(ref adaptationTheta, "MilkCum.AdaptationTheta", 0.002f);
         Scribe_Values.Look(ref adaptationOmega, "MilkCum.AdaptationOmega", 0.001f);
         Scribe_Values.Look(ref adaptationCapMaxRatio, "MilkCum.AdaptationCapMaxRatio", 0.2f);
-        Scribe_Values.Look(ref enableMilkQuality, "MilkCum.EnableMilkQuality", false);
+        Scribe_Values.Look(ref enableMilkQuality, "MilkCum.EnableMilkQuality", true);
         Scribe_Values.Look(ref enableFluidRecipes, "MilkCum.EnableFluidRecipes", true);
         Scribe_Values.Look(ref fluidRecipeDefaultHumanMilk, "MilkCum.FluidRecipeDefaultHumanMilk", false);
         Scribe_Values.Look(ref fluidRecipeDefaultCum, "MilkCum.FluidRecipeDefaultCum", false);
@@ -518,7 +518,7 @@ internal partial class MilkCumSettings : ModSettings
         pressureFactorPc = 0.85f;
         pressureFactorB = 6f;
         pressureFactorMin = 0.02f;
-        enableLetdownReflex = false;
+        enableLetdownReflex = true;
         enableBioTaijiResonance = true;
         letdownReflexDecayLambda = 0.03f;
         letdownReflexStimulusDeltaR = 0.45f;
@@ -535,7 +535,7 @@ internal partial class MilkCumSettings : ModSettings
         adaptationTheta = 0.002f;
         adaptationOmega = 0.001f;
         adaptationCapMaxRatio = 0.2f;
-        enableMilkQuality = false;
+        enableMilkQuality = true;
         milkQualityInflammationWeight = 0.5f;
         milkQualityProtectionFactor = 0.5f;
         Cumpilation_EnableCumflation = true;

@@ -18,9 +18,9 @@
 			<MaxHitPoints>200</MaxHitPoints>
 			<WorkToMake>24000</WorkToMake>
 			<Mass>3</Mass>
-			<ArmorRating_Sharp>1.0</ArmorRating_Sharp>
-			<ArmorRating_Blunt>1.0</ArmorRating_Blunt>
-			<ArmorRating_Heat>1.0</ArmorRating_Heat>
+			<ArmorRating_Sharp>0.72</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.68</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.75</ArmorRating_Heat>
 			<Insulation_Cold>500</Insulation_Cold>
 			<Insulation_Heat>500</Insulation_Heat>
 			<EquipDelay>2</EquipDelay>
@@ -28,12 +28,12 @@
 		<equippedStatOffsets>
 			<MoveSpeed>2.0</MoveSpeed>
 			<SocialImpact>0.5</SocialImpact>
-			<PainShockThreshold>0.90</PainShockThreshold>
+			<PainShockThreshold>0.35</PainShockThreshold>
 			<PsychicSensitivity>0.5</PsychicSensitivity>
 			<NegotiationAbility>0.5</NegotiationAbility>
 			<TradePriceImprovement>0.5</TradePriceImprovement>
-			<WorkSpeedGlobal>1.0</WorkSpeedGlobal>
-			<CarryingCapacity>75</CarryingCapacity>
+			<WorkSpeedGlobal>0.30</WorkSpeedGlobal>
+			<CarryingCapacity>40</CarryingCapacity>
 		</equippedStatOffsets>
 		<apparel>
 			<bodyPartGroups>

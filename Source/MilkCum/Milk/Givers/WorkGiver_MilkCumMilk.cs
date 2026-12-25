@@ -135,6 +135,16 @@ public class WorkGiver_MilkCumMilk : WorkGiver_Milk
         var cumflation = Cumpilation.Cumflation.CumflationUtility.TryGetCumflationHediff(target);
         if (cumflation != null && cumflation.Severity > 0.75f && comp.Fullness < comp.maxFullness * 0.75f)
             return false;
+
+        if (comp.maxFullness > 0.01f && comp.MilkSettings != null)
+        {
+            float ratio = comp.Fullness / comp.maxFullness;
+            if (comp.MilkSettings.milkShiftMode == MilkCum.Milk.Data.MilkShiftMode.ForemilkHigh && ratio < 0.70f)
+                return false;
+            if (comp.MilkSettings.milkShiftMode == MilkCum.Milk.Data.MilkShiftMode.HindmilkLow
+                && ratio > 0.55f && ratio < 0.95f)
+                return false;
+        }
         return true;
     }
 

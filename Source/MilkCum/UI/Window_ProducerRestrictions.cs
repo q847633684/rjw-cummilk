@@ -84,6 +84,8 @@ public partial class Window_ProducerRestrictions : Window
         doCloseX = true;
         comp?.EnsureAllowedLists();
         RebuildFilterChips();
+        if (MilkCumDefOf.MilkCum_Concept_FluidAccess != null)
+            LessonAutoActivator.TeachOpportunity(MilkCumDefOf.MilkCum_Concept_FluidAccess, OpportunityType.GoodToKnow);
         // 默认落在信息最丰富的卡片
         focus = pawn != null && pawn.IsLactating() ? FluidAccessPartFocus.Breasts : FluidAccessPartFocus.Wear;
     }

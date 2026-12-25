@@ -245,6 +245,8 @@ public static class BioTaijiResonanceSystem
                 if (p == null || p.Dead || p.RaceProps?.Humanlike != true) continue;
                 DualContractKind contract = ResolveContract(p, out Pawn partner);
                 if (contract == DualContractKind.None && !TryGetRecord(p, out _)) continue;
+                if (contract != DualContractKind.None && MilkCumDefOf.MilkCum_Concept_MutualLock != null)
+                    LessonAutoActivator.TeachOpportunity(MilkCumDefOf.MilkCum_Concept_MutualLock, OpportunityType.GoodToKnow);
 
                 BioTaijiRecord rec = GetOrCreateRecord(p);
                 if (rec == null) continue;
@@ -284,6 +286,8 @@ public static class BioTaijiResonanceSystem
 
                 // 4. 双人乳胶床闭关 + 瘢痕修复 + 同化跃迁
                 YinYangZone zone = DualCultivationMath.ClassifyZone(rec.yinYang);
+                if (zone != YinYangZone.Equilibrium && MilkCumDefOf.MilkCum_Concept_BioTaiji != null)
+                    LessonAutoActivator.TeachOpportunity(MilkCumDefOf.MilkCum_Concept_BioTaiji, OpportunityType.GoodToKnow);
                 if (contract != DualContractKind.None && partner != null && CatheterLinkUtility.BothOnLatexBed(p, partner)
                     && zone == YinYangZone.Equilibrium
                     && TryGetRecord(partner, out var bedPartnerRec)

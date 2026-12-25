@@ -563,7 +563,14 @@ public class Comp_PortableBreastPump : ThingComp
         if (parent is Apparel ap && ap.Wearer != null)
         {
             if (IsLockedPumpDef() && RjwBondageHelper.IsLockedPumpSealed(ap.Wearer))
+            {
                 s += "\n" + "MilkCum.PortablePumpLockedOffSeal".Translate();
+                string keyName = ResolveLockKeyholderShort(ap);
+                float fullPct = 0f;
+                if (ap.Wearer.CompMilkCumMilkable() is CompMilkCumMilkable mc && mc.maxFullness > 0.01f)
+                    fullPct = Mathf.Clamp01(mc.Fullness / mc.maxFullness);
+                s += "\n" + "MilkCum.ChestLockInspect".Translate(keyName, fullPct.ToStringPercent());
+            }
             else if (!autoPump)
                 s += "\n" + "MilkCum.PortablePumpOffConsequence".Translate();
             else if (ap.Wearer.CompMilkCumMilkable() is CompMilkCumMilkable eq
@@ -573,6 +580,12 @@ public class Comp_PortableBreastPump : ThingComp
                 s += "\n" + "MilkCum.PortablePumpBedsideSkim".Translate();
         }
         return s;
+    }
+
+    static string ResolveLockKeyholderShort(Apparel ap)
+    {
+        Pawn prod = ap?.TryGetComp<Comp_LockableApparel>()?.LockProducer ?? ap?.TryGetComp<CompShowProducer>()?.producer;
+        return prod != null ? prod.LabelShort : "MilkCum.FluidAccessUnknownKeyholder".Translate();
     }
 
     bool IsLockedPumpDef()

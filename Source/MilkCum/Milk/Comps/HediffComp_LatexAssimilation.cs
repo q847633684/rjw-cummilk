@@ -42,6 +42,8 @@ public class HediffComp_LatexAssimilation : HediffComp
     public string regrowthTargetLabel;
     public int lastMutualSexBurstTick = -99999;
     public int cachedStageFingerprint;
+    public bool stopAtCurrentLayer;
+    public int stopLayerCap = -1;
     /// <summary>Batch 4B：动态记录 6 个通用真实部位的独立同化 HP（免手写 20+ 份重复 HediffDef）。</summary>
     public Dictionary<string, float> dynamicPartHp = new();
     int passiveTickAccum;
@@ -61,6 +63,8 @@ public class HediffComp_LatexAssimilation : HediffComp
         Scribe_Values.Look(ref regrowthTargetLabel, "MilkCum.LatexAssim.RegrowthTargetLabel", null);
         Scribe_Values.Look(ref lastMutualSexBurstTick, "MilkCum.LatexAssim.LastMutualSexBurstTick", -99999);
         Scribe_Values.Look(ref cachedStageFingerprint, "MilkCum.LatexAssim.StageFingerprint", 0);
+        Scribe_Values.Look(ref stopAtCurrentLayer, "MilkCum.LatexAssim.StopAtCurrentLayer", false);
+        Scribe_Values.Look(ref stopLayerCap, "MilkCum.LatexAssim.StopLayerCap", -1);
         Scribe_Collections.Look(ref dynamicPartHp, "MilkCum.LatexAssim.DynamicPartHp", LookMode.Value, LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
             dynamicPartHp ??= new Dictionary<string, float>();
@@ -625,6 +629,9 @@ public static partial class LatexAssimilationSystem
         }
 
         if (activeLayer == 0) return;
+        // 提案 F：同化停层契约
+        if (ctrl.stopAtCurrentLayer && ctrl.stopLayerCap > 0 && activeLayer > ctrl.stopLayerCap)
+            return;
 
         float sumRemaining = 0f;
         for (int i = 0; i < targets.Count; i++)

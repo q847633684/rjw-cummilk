@@ -96,6 +96,7 @@ public partial class CompMilkCumMilkable
         }
         if (MilkCumSettings.enableInflammationModel)
             Pawn.LactatingHediffComp()?.AddInflammationPulse(0.08f);
+        Messages.Message("MilkCum.WithdrawalWindowNotice".Translate(Pawn.LabelShort), Pawn, MessageTypeDefOf.NeutralEvent, false);
         // 窗口内：ΔR×0.55、抽吸效率 0.85、排空门槛 0.50、MTB×0.65、炎症压力×1.35
     }
 
