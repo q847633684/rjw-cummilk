@@ -241,7 +241,7 @@ public static class OnaholeCompat
         if (poolTotal <= DualMilkStoreMath.Epsilon) return false;
 
         float request = pumped * Mathf.Max(poolTotal, eq.maxFullness * 0.01f);
-        float drained = eq.DrainForConsume(request, ignoreBreastLock: true, countAsEmptying: true);
+        float drained = eq.DrainDualStore(request, ignoreBreastLock: true, countAsEmptying: true, wantIsNutrition: false);
         if (drained <= DualMilkStoreMath.Epsilon) return false;
 
         object bed = _milkingBedGetter?.Invoke(__instance);

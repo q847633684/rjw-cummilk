@@ -578,7 +578,7 @@
     <MilkCum.NanoStyleInvisible>隐形</MilkCum.NanoStyleInvisible>
     <MilkCum.NanoLockToggleToUnlock>{0}：锁定 → 开锁</MilkCum.NanoLockToggleToUnlock>
     <MilkCum.NanoLockToggleToLock>{0}：开锁 → 锁定</MilkCum.NanoLockToggleToLock>
-    <MilkCum.NanoBreastsLock>胸部锁</MilkCum.NanoBreastsLock>
+    <MilkCum.NanoBreastsLock>胸锁</MilkCum.NanoBreastsLock>
     <MilkCum.NanoGenitalsLock>私处锁</MilkCum.NanoGenitalsLock>
     <MilkCum.NanoOpeningToOpen>开口：开</MilkCum.NanoOpeningToOpen>
     <MilkCum.NanoOpeningToClose>开口：关</MilkCum.NanoOpeningToClose>
@@ -592,10 +592,10 @@
     <MilkCum.NanoPlugRemoveToWear>后庭肛塞：撤去 → 佩戴</MilkCum.NanoPlugRemoveToWear>
   <MilkCum.NanoPlugWearBtn>肛塞：佩戴</MilkCum.NanoPlugWearBtn>
   <MilkCum.NanoPlugRemoveBtn>肛塞：撤去</MilkCum.NanoPlugRemoveBtn>
-    <MilkCum.NanoSlitBreasts>胸口</MilkCum.NanoSlitBreasts>
-    <MilkCum.NanoSlitGenitals>私处</MilkCum.NanoSlitGenitals>
-    <MilkCum.NanoSlitAnus>后庭/塞</MilkCum.NanoSlitAnus>
-  <MilkCum.NanoSlitUrethra>尿道</MilkCum.NanoSlitUrethra>
+    <MilkCum.NanoSlitBreasts>乳孔</MilkCum.NanoSlitBreasts>
+    <MilkCum.NanoSlitGenitals>下体开口</MilkCum.NanoSlitGenitals>
+    <MilkCum.NanoSlitAnus>肛门</MilkCum.NanoSlitAnus>
+  <MilkCum.NanoSlitUrethra>尿道口</MilkCum.NanoSlitUrethra>
     <MilkCum.NanoOpeningsInspect>当前开口：{0}</MilkCum.NanoOpeningsInspect>
     <MilkCum.NanoStateOn>开</MilkCum.NanoStateOn>
     <MilkCum.NanoStateOff>关</MilkCum.NanoStateOff>
@@ -611,7 +611,7 @@
     <MilkCum.TipHungerPool>耗粮（池净）：−{0}/天</MilkCum.TipHungerPool>
     <MilkCum.TipHungerReabsorb>回缩：+{0}/天</MilkCum.TipHungerReabsorb>
     <MilkCum.TipHungerTotal>耗粮合计：−{0}/天 · 满库约 {1} 营养</MilkCum.TipHungerTotal>
-    <MilkCum.TipDualStore>库存：Charge {0} · 池 {1} · 合计营养 {2}</MilkCum.TipDualStore>
+    <MilkCum.TipDualStore>乳池：{1} ｜ 深层储备：{0}（合计营养 {2}）</MilkCum.TipDualStore>
     <MilkCum.TipDualStoreMech>乳池：{0}</MilkCum.TipDualStoreMech>
     <MilkCum.TipCycle>周期：{0}</MilkCum.TipCycle>
     <MilkCum.TipCycleDose>周期：{0} · ≈{1} 剂</MilkCum.TipCycleDose>
@@ -1245,6 +1245,8 @@
   <MilkCum.FluidAccessDetailTitle>{0}细项</MilkCum.FluidAccessDetailTitle>
   <MilkCum.FluidAccessScopeBreasts>乳房相关权限</MilkCum.FluidAccessScopeBreasts>
   <MilkCum.FluidAccessScopeGenitals>私处相关权限</MilkCum.FluidAccessScopeGenitals>
+  <MilkCum.FluidAccessScopeGenitalsSemen>生殖器（精液）</MilkCum.FluidAccessScopeGenitalsSemen>
+  <MilkCum.FluidAccessScopeGenitalsVagina>生殖器（阴道）</MilkCum.FluidAccessScopeGenitalsVagina>
   <MilkCum.FluidAccessScopeBladder>下泌尿道权限</MilkCum.FluidAccessScopeBladder>
   <MilkCum.FluidAccessScopeAnus>后庭权限</MilkCum.FluidAccessScopeAnus>
   <MilkCum.FluidAccessScopeAll>全部权限总览</MilkCum.FluidAccessScopeAll>
@@ -1336,7 +1338,7 @@
   <MilkCum.FluidAccessMasterNeural>总锁：脑内密钥</MilkCum.FluidAccessMasterNeural>
   <MilkCum.FluidAccessMasterLocked>总锁：无钥匙</MilkCum.FluidAccessMasterLocked>
   <MilkCum.FluidAccessMasterNeuralTip>密钥仅植入脑内，无法直接解开实体总锁；请执行协作神经解绑（MilkCum_CoopNeuralUnbind）。</MilkCum.FluidAccessMasterNeuralTip>
-  <MilkCum.FluidAccessCathHiddenUrethraOpen>尿道已开口，导尿管控制已隐藏</MilkCum.FluidAccessCathHiddenUrethraOpen>
+  <MilkCum.FluidAccessCathHiddenUrethraOpen>尿道口已打开，导尿管控制已隐藏</MilkCum.FluidAccessCathHiddenUrethraOpen>
   <MilkCum.FluidAccessSemiAssimResupply>需补给</MilkCum.FluidAccessSemiAssimResupply>
   <MilkCum.FluidAccessFertilityFactor>受孕压制：{0}</MilkCum.FluidAccessFertilityFactor>
   <MilkCum.FluidAccessLeakWarn>高满度渗漏预警</MilkCum.FluidAccessLeakWarn>
@@ -1362,6 +1364,18 @@
   <MilkCum.FluidAccessNeedMasterLockTip>请先启用纳米衣总锁，才能切换头套锁。</MilkCum.FluidAccessNeedMasterLockTip>
   <MilkCum.FluidAccessPumpModeOffTip>请先开启便携泵，再切换基础/强制档位。</MilkCum.FluidAccessPumpModeOffTip>
   <MilkCum.FluidAccessPumpModeUnlockedTip>便携泵未上锁时不可切换强制档位。</MilkCum.FluidAccessPumpModeUnlockedTip>
+  <MilkCum.FluidAccessForcedNeedMasterLock>需先开启全身总锁才可切换强榨。</MilkCum.FluidAccessForcedNeedMasterLock>
+  <MilkCum.FluidAccessForcedNeedPumpOn>需先开启吸泵。</MilkCum.FluidAccessForcedNeedPumpOn>
+  <MilkCum.OrificeDualGenitals>阴道口/阴茎开口</MilkCum.OrificeDualGenitals>
+  <MilkCum.OrificeVagina>阴道口</MilkCum.OrificeVagina>
+  <MilkCum.OrificePenis>阴茎开口</MilkCum.OrificePenis>
+  <MilkCum.FluidAccessRegrowthProgress>再生：{0} {1}</MilkCum.FluidAccessRegrowthProgress>
+  <MilkCum.ForemilkLabel>前奶 {0}</MilkCum.ForemilkLabel>
+  <MilkCum.HindmilkLabel>后奶 {0}</MilkCum.HindmilkLabel>
+  <MilkCum.ForemilkInspect>前奶：清淡多水，饮用额外解渴</MilkCum.ForemilkInspect>
+  <MilkCum.HindmilkInspect>后奶：醇厚高脂，额外营养与满足感</MilkCum.HindmilkInspect>
+  <MilkCum.MaternalEmergencyLetdownMote>应激喷乳</MilkCum.MaternalEmergencyLetdownMote>
+  <MilkCum.PiercingHealPausedByPump>{0} 的乳头穿孔尚未愈合，关口开泵期间愈合暂停。</MilkCum.PiercingHealPausedByPump>
   <MilkCum.FluidAccessExtBedsideConflict>余量已占（产主）：{0}</MilkCum.FluidAccessExtBedsideConflict>
   <MilkCum.RestrictDisabledNoAuthTip>不可修改：当前操作者无权或该项受部位锁/规则限制。</MilkCum.RestrictDisabledNoAuthTip>
   <MilkCum.FluidAccessPumpPauseReason>暂停原因：{0}</MilkCum.FluidAccessPumpPauseReason>

@@ -219,7 +219,7 @@ public sealed class FluidAccessSnapshot
                 wDet.Add("MilkCum.FluidAccessResLine".Translate(s.WearResonanceLabel));
             }
             if (assim.regrowthProgress > 0.001f && !assim.regrowthTargetLabel.NullOrEmpty())
-                wDet.Add($"再生：{assim.regrowthTargetLabel} {assim.regrowthProgress.ToStringPercent()}");
+                wDet.Add("MilkCum.FluidAccessRegrowthProgress".Translate(assim.regrowthTargetLabel, assim.regrowthProgress.ToStringPercent()));
             try
             {
                 string extra = assim.CompTipStringExtra;

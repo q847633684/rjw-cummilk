@@ -91,21 +91,33 @@ public static class VibratorPhysiologyMaintainHelper
         }
         catch { }
 
+        float sensMult = ResolveAnatomySensitivityScale(pawn, hasPenis);
         BodyPartRecord genPart = pawn.GetGenitalsPart();
         if (hasPenis && prostateBoost > 0.001f)
         {
-            float floor = Mathf.Max(CowpersFloor, prostateBoost);
-            SyncSeverityFloor(pawn, MilkCumDefOf.Cumpilation_ActiveCowpersGland, floor, genPart);
+            float floor = Mathf.Max(CowpersFloor, prostateBoost) * sensMult;
+            SyncSeverityFloor(pawn, MilkCumDefOf.Cumpilation_ActiveCowpersGland, Mathf.Clamp01(floor), genPart);
         }
 
         if (lubricationBoost > 0.001f)
         {
-            float lubFloor = Mathf.Max(LubricatedFloor, lubricationBoost);
-            SyncSeverityFloor(pawn, MilkCumDefOf.MilkCum_Lubricated, lubFloor, genPart);
+            float lubFloor = Mathf.Max(LubricatedFloor, lubricationBoost) * sensMult;
+            SyncSeverityFloor(pawn, MilkCumDefOf.MilkCum_Lubricated, Mathf.Clamp01(lubFloor), genPart);
         }
 
         if (plugAnus)
             TryMaintainPlugged(pawn);
+    }
+
+    static float ResolveAnatomySensitivityScale(Pawn pawn, bool hasPenis)
+    {
+        var anat = pawn?.GetAnatomyComp();
+        if (anat == null || !anat.HasActiveNodes) return 1f;
+        var node = hasPenis
+            ? anat.GetNode("MilkCum_Node_Prostate")
+            : (anat.GetNode("MilkCum_Node_Clitoris") ?? anat.GetNode("MilkCum_Node_Vagina"));
+        float sens = node?.Def?.sensitivity ?? 1f;
+        return Mathf.Clamp(sens, 0.5f, 2.0f);
     }
 
     static void TryMaintainPlugged(Pawn pawn)

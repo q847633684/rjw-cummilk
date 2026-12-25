@@ -42,6 +42,8 @@ public class HediffComp_LatexAssimilation : HediffComp
     public string regrowthTargetLabel;
     public int lastMutualSexBurstTick = -99999;
     public int cachedStageFingerprint;
+    /// <summary>Batch 4B：动态记录 6 个通用真实部位的独立同化 HP（免手写 20+ 份重复 HediffDef）。</summary>
+    public Dictionary<string, float> dynamicPartHp = new();
     int passiveTickAccum;
 
     public override void CompExposeData()
@@ -59,6 +61,9 @@ public class HediffComp_LatexAssimilation : HediffComp
         Scribe_Values.Look(ref regrowthTargetLabel, "MilkCum.LatexAssim.RegrowthTargetLabel", null);
         Scribe_Values.Look(ref lastMutualSexBurstTick, "MilkCum.LatexAssim.LastMutualSexBurstTick", -99999);
         Scribe_Values.Look(ref cachedStageFingerprint, "MilkCum.LatexAssim.StageFingerprint", 0);
+        Scribe_Collections.Look(ref dynamicPartHp, "MilkCum.LatexAssim.DynamicPartHp", LookMode.Value, LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            dynamicPartHp ??= new Dictionary<string, float>();
     }
 
     public override bool CompDisallowVisible() => cachedIsFullyAssimilated;
@@ -1040,6 +1045,121 @@ public static partial class LatexAssimilationSystem
         return part != null && availableFluid >= fluidCost;
     }
 
+    /// <summary>
+    /// Batch 4B：统一同化 HP 推进口（替代绕路直接修改 cachedOverallProgress）。
+    /// 自动应用活性催化剂 +15%、兄妹互绑追赶式同步同化（13.5），并写入真实部位/AnatomyNodeDef 独立进度。
+    /// </summary>
+    public static void AddAssimilationHp(Pawn pawn, float hp, string targetPartKey = null)
+    {
+        if (pawn?.health?.hediffSet == null || hp <= 0f) return;
+        HediffComp_LatexAssimilation ctrl = GetController(pawn);
+        if (ctrl == null) return;
+
+        if (MilkCumDefOf.MilkCum_FluidCatalystBuff != null
+            && pawn.health.hediffSet.HasHediff(MilkCumDefOf.MilkCum_FluidCatalystBuff))
+            hp *= 1f + MilkCum.Milk.Data.AnatomyRoutingMath.CatalystRateBonus;
+
+        // 13.5：成年同胞互绑追赶式同步同化（落后方优先吸收增量）
+        if (MilkCum.Milk.SiblingBond.SiblingBondUtility.TryGetAdultSiblingPartner(pawn, out Pawn sibPartner)
+            && sibPartner != null && !sibPartner.Dead
+            && LatexDualResonanceHelper.TryGetMutualPartner(pawn, out Pawn mutual, out _, out _)
+            && mutual == sibPartner)
+        {
+            HediffComp_LatexAssimilation partnerCtrl = GetController(sibPartner);
+            if (partnerCtrl != null && partnerCtrl.cachedOverallProgress < ctrl.cachedOverallProgress - 0.005f)
+            {
+                ApplyAssimilationHpDirect(sibPartner, partnerCtrl, hp, targetPartKey);
+                return;
+            }
+        }
+
+        ApplyAssimilationHpDirect(pawn, ctrl, hp, targetPartKey);
+    }
+
+    static void ApplyAssimilationHpDirect(Pawn pawn, HediffComp_LatexAssimilation ctrl, float hp, string targetPartKey)
+    {
+        ctrl.dynamicPartHp ??= new Dictionary<string, float>();
+        if (!string.IsNullOrEmpty(targetPartKey))
+        {
+            float maxHp = ResolveTargetMaxHp(pawn, targetPartKey);
+            float cur = ctrl.dynamicPartHp.TryGetValue(targetPartKey, out float v) ? v : 0f;
+            ctrl.dynamicPartHp[targetPartKey] = Mathf.Clamp(cur + hp, 0f, maxHp);
+        }
+        else if (MilkCumDefOf.MilkCum_LatexPart_Genitals != null)
+        {
+            var g = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_LatexPart_Genitals);
+            if (g != null)
+                g.Severity = Mathf.Clamp01(g.Severity + hp * 0.02f);
+        }
+        RefreshControllerState(pawn, ctrl);
+    }
+
+    static float ResolveTargetMaxHp(Pawn pawn, string partKey)
+    {
+        if (pawn?.RaceProps?.body?.AllParts != null && !string.IsNullOrEmpty(partKey))
+        {
+            var parts = pawn.RaceProps.body.AllParts;
+            for (int i = 0; i < parts.Count; i++)
+            {
+                if (parts[i]?.def?.defName == partKey)
+                    return Mathf.Max(1f, parts[i].def.GetMaxHealth(pawn));
+            }
+        }
+        var nodeDef = DefDatabase<MilkCum.Milk.Defs.AnatomyNodeDef>.GetNamedSilentFail(partKey);
+        if (nodeDef != null)
+            return Mathf.Max(1f, nodeDef.maxHp);
+        return 15f;
+    }
+
+    /// <summary>13.8 #4：按统一端口查询自身真实部位/节点同化进度（严禁 Urethra/Bladder/Anus 回退全身总进度）。</summary>
+    public static float GetPortAssimilationProgress(Pawn pawn, MilkCum.Milk.Helpers.AccessGatePart part)
+    {
+        if (pawn?.health?.hediffSet == null) return 0f;
+        HediffComp_LatexAssimilation ctrl = GetController(pawn);
+        switch (part)
+        {
+            case MilkCum.Milk.Helpers.AccessGatePart.Breasts:
+                float bDyn = GetDynamicAverage(pawn, ctrl, "MilkCum_LeftBreast", "MilkCum_RightBreast");
+                return bDyn >= 0f ? bDyn : GetMaxSeverityOfDef(pawn, MilkCumDefOf.MilkCum_LatexPart_Breasts);
+            case MilkCum.Milk.Helpers.AccessGatePart.Genitals:
+                return GetMaxSeverityOfDef(pawn, MilkCumDefOf.MilkCum_LatexPart_Genitals);
+            case MilkCum.Milk.Helpers.AccessGatePart.Anus:
+                float aDyn = GetDynamicAverage(pawn, ctrl, "MilkCum_Rectum");
+                return aDyn >= 0f ? aDyn : 0f;
+            case MilkCum.Milk.Helpers.AccessGatePart.Urethra:
+                float uDyn = GetDynamicAverage(pawn, ctrl, "MilkCum_Bladder");
+                return uDyn >= 0f ? uDyn : 0f;
+            case MilkCum.Milk.Helpers.AccessGatePart.Head:
+                float hDyn = GetDynamicAverage(pawn, ctrl, "Head");
+                return hDyn >= 0f ? hDyn : 0f;
+            default:
+                return ctrl != null ? Mathf.Clamp01(ctrl.cachedOverallProgress) : 0f;
+        }
+    }
+
+    static float GetDynamicAverage(Pawn pawn, HediffComp_LatexAssimilation ctrl, params string[] keys)
+    {
+        if (ctrl?.dynamicPartHp == null || keys == null || keys.Length == 0) return -1f;
+        float sum = 0f;
+        int count = 0;
+        for (int i = 0; i < keys.Length; i++)
+        {
+            string k = keys[i];
+            if (string.IsNullOrEmpty(k) || !ctrl.dynamicPartHp.TryGetValue(k, out float hp)) continue;
+            sum += Mathf.Clamp01(hp / ResolveTargetMaxHp(pawn, k));
+            count++;
+        }
+        return count > 0 ? sum / count : -1f;
+    }
+
+    /// <summary>供不可再生节点检查（如处女膜 MilkCum_Node_Hymen：canRegrow = false）。</summary>
+    public static bool CanAnatomyNodeRegrow(string nodeDefName)
+    {
+        if (string.IsNullOrEmpty(nodeDefName)) return true;
+        var def = DefDatabase<MilkCum.Milk.Defs.AnatomyNodeDef>.GetNamedSilentFail(nodeDefName);
+        return def == null || def.canRegrow;
+    }
+
     public static void HandleTubeRegrowthTick(
         Pawn occupant,
         Pawn storedProducer,
@@ -1054,6 +1174,8 @@ public static partial class LatexAssimilationSystem
         if (ctrl == null || ctrl.producer != storedProducer) return;
 
         BodyPartRecord target = FindNextRegrowablePart(occupant, ctrl, out float neededDays, out float fluidCost);
+        if (target != null && !CanAnatomyNodeRegrow(target.def?.defName))
+            target = null;
         if (target == null)
         {
             ctrl.regrowthProgress = 0f;

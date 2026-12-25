@@ -65,6 +65,13 @@ public class Comp_PortableBreastPump : ThingComp
             MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
     }
 
+    /// <summary>14.2 统一停机回待机（关泵且退出强榨，保留独立字段）。</summary>
+    internal void ResetToStandby()
+    {
+        forcedMode = false;
+        SetAutoPump(false);
+    }
+
     public float EffectiveUnitsPerHour =>
         parent.TryGetComp<Comp_LockableApparel>()?.GetEffectiveUnitsPerHour(Props.unitsPerHour) ?? Props.unitsPerHour;
 
@@ -225,14 +232,46 @@ public class Comp_PortableBreastPump : ThingComp
         }
 
         ApplyRunningStimulus(wearer, eq, drained);
+        // 12.8 / 12.9 #3：未愈合乳头穿孔 + 关口开泵提示愈合暂停（限频避免刷屏）
+        if (KcdPiercingFluidAccessHelper.HasUnhealedBreastPiercing(wearer) && wearer.IsHashIntervalTick(15000, GenTicks.TickRareInterval))
+        {
+            Messages.Message("MilkCum.PiercingHealPausedByPump".Translate(wearer.LabelShort), wearer, MessageTypeDefOf.CautionInput, false);
+        }
         if (forcedActive)
         {
+            var lactComp = wearer.LactatingHediffWithComps()?.TryGetComp<HediffComp_MilkCumLactating>();
             if (MilkCumSettings.enableInflammationModel)
-                wearer.LactatingHediffWithComps()?.TryGetComp<HediffComp_MilkCumLactating>()?.AddInflammationPulse(0.008f);
+                lactComp?.AddInflammationPulse(0.008f);
             if (wearer.needs?.rest != null)
                 wearer.needs.rest.CurLevel = Mathf.Max(0f, wearer.needs.rest.CurLevel - 0.005f);
             if (wearer.needs?.food != null)
                 wearer.needs.food.CurLevel = Mathf.Max(0f, wearer.needs.food.CurLevel - 0.004f * MilkCum.Compat.RjwGenesCompat.HungerCostFactor(wearer));
+
+            // 双池玩法 4：低水位强榨触发「追奶 Power Pumping」（不白嫖奶量，刺激适应与储备，略抬乳腺炎风险）
+            var pumpEntries = eq.OpBreastPoolEntries();
+            if (pumpEntries != null && pumpEntries.Count > 0 && lactComp != null)
+            {
+                float adaptAvg = eq.GetAdaptationCapacityMultiplier();
+                bool anyPowerPumping = false;
+                for (int i = 0; i < pumpEntries.Count; i++)
+                {
+                    var e = pumpEntries[i];
+                    if (string.IsNullOrEmpty(e.Key) || e.Capacity <= 1e-4f) continue;
+                    float sideCap = e.Capacity * eq.GetSideAdaptationMultiplier(e.Key, e.Capacity, adaptAvg);
+                    if (eq.GetFullnessForKey(e.Key) / sideCap < 0.15f)
+                    {
+                        eq.AddSideCapacityAdaptation(e.Key, 0.002f * hours);
+                        anyPowerPumping = true;
+                    }
+                }
+                if (anyPowerPumping)
+                {
+                    lactComp.NotifySuckStimulus(0.05f * hours);
+                    lactComp.AddLactationBias(0.02f * hours);
+                    if (MilkCumSettings.enableInflammationModel)
+                        lactComp.AddInflammationPulse(0.012f * hours);
+                }
+            }
         }
         if (drained > 0f)
         {
@@ -443,15 +482,11 @@ public class Comp_PortableBreastPump : ThingComp
         if (milkDef == null) return 0f;
 
         float unitNutrition = milkDef.GetStatValueAbstract(StatDefOf.Nutrition);
-        if (unitNutrition > 0f && LatexDualResonanceHelper.TryDivertMutualFeeding(wearer, unitNutrition))
-            return 0f;
-        if (unitNutrition > 0f)
-            GameComponent_LatexResonancePool.Current?.DepositFluidNutrition(wearer, unitNutrition * 0.25f);
-
         Thing thing = ThingMaker.MakeThing(milkDef);
         thing.stackCount = 1;
         StampProducer(wearer, thing, sideKey);
 
+        bool routed = false;
         if (PumpExternalConnectionUtility.TryRouteFluid(wearer, InfusedFluidKind.Milk, 0.2f, wearer, thing, out float unrouted))
         {
             if (unrouted > 0.0001f)
@@ -459,17 +494,29 @@ public class Comp_PortableBreastPump : ThingComp
                 // 未送出（对连暂停/部分入袋）：泵不存液，改送床边站或落地
                 if (!thing.Destroyed) thing.Destroy();
                 FlushRemainderOut(wearer, sideKey, Mathf.Clamp01(unrouted / 0.2f));
-                return 0f;
+                routed = unrouted < 0.2f - 1e-4f;
             }
-            return 0f;
+            else
+                routed = true;
         }
-        if (PortablePumpBedDrainHelper.TryRouteFromBed(wearer, thing))
-            return 0f;
-        // 未接入：不进背包囤积
-        if (wearer.Map != null)
-            GenPlace.TryPlaceThing(thing, wearer.Position, wearer.Map, ThingPlaceMode.Near);
+        else if (PortablePumpBedDrainHelper.TryRouteFromBed(wearer, thing))
+        {
+            routed = true;
+        }
         else
-            thing.Destroy();
+        {
+            // 未接入：不进背包囤积
+            if (wearer.Map != null)
+            {
+                GenPlace.TryPlaceThing(thing, wearer.Position, wearer.Map, ThingPlaceMode.Near);
+                routed = true;
+            }
+            else
+                thing.Destroy();
+        }
+        // 13.4：确认实际送出/路由后才计入共振池（不重复支取饱食度）
+        if (routed && unitNutrition > 0f)
+            GameComponent_LatexResonancePool.Current?.DepositFluidNutrition(wearer, unitNutrition * 0.25f);
         return 0f;
     }
 

@@ -80,6 +80,22 @@ public static class KcdPiercingFluidAccessHelper
             : "MilkCum.FluidAccessKcdPiercingDetail".Translate(lab));
     }
 
+    static readonly HediffDef NippleDef = Hediff("KCD_Piercing_Nipple");
+
+    public static bool HasUnhealedBreastPiercing(Pawn pawn)
+    {
+        if (pawn?.health?.hediffSet?.hediffs == null) return false;
+        var list = pawn.health.hediffSet.hediffs;
+        for (int i = 0; i < list.Count; i++)
+        {
+            Hediff h = list[i];
+            if (h == null) continue;
+            if (h.def != NippleDef && h.def != NippleBotched) continue;
+            if (h.Severity < 0.99f) return true;
+        }
+        return false;
+    }
+
     static bool HasHediff(Pawn pawn, HediffDef def)
         => def != null && pawn?.health?.hediffSet != null && pawn.health.hediffSet.HasHediff(def);
 }

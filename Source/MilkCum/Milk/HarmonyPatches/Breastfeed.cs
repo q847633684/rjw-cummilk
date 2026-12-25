@@ -361,6 +361,34 @@ public static class HediffComp_Chargeable_Patch
                 };
                 drainedNutrition = comp.DrainDualStore(
                     nutritionWanted, GreedyConsumeDrainedKeys, wantIsNutrition: true, sideOptions: sideOpts);
+                // 双池玩法 5：母性应激喷乳（亲生/收养婴儿饥饿且母亲双池近空、有饱食余量、12h 冷却已过）
+                Pawn mother = __instance.Pawn;
+                if (drainedNutrition < nutritionWanted * 0.5f
+                    && mother != null
+                    && mother.needs?.food != null
+                    && mother.needs.food.CurLevel > 0.25f
+                    && mother.CurJob?.targetA.Thing is Pawn baby
+                    && baby != mother
+                    && baby.DevelopmentalStage <= DevelopmentalStage.Baby
+                    && (baby.relations?.DirectRelationExists(PawnRelationDefOf.Parent, mother) == true))
+                {
+                    int now = Find.TickManager?.TicksGame ?? 0;
+                    if (comp.lastEmergencyLetdownTick < 0 || now - comp.lastEmergencyLetdownTick >= 30000)
+                    {
+                        float needNut = Mathf.Min(nutritionWanted - drainedNutrition, 0.35f);
+                        float cost = needNut * 1.5f;
+                        if (mother.needs.food.CurLevel - cost >= 0.15f && needNut > 0.01f)
+                        {
+                            mother.needs.food.CurLevel -= cost;
+                            drainedNutrition += needNut;
+                            comp.lastEmergencyLetdownTick = now;
+                            if (mother.needs.mood?.thoughts?.memories != null && MilkCumDefOf.MilkCum_MaternalEmergencyLetdown != null)
+                                mother.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_MaternalEmergencyLetdown);
+                            if (mother.Spawned && mother.Map != null)
+                                MoteMaker.ThrowText(mother.DrawPos, mother.Map, "MilkCum.MaternalEmergencyLetdownMote".Translate(), 3.0f);
+                        }
+                    }
+                }
                 (__instance.parent as HediffWithComps_MilkCumLactating)?.OnGatheredLetdownByKeys(GreedyConsumeDrainedKeys);
                 if (drainedNutrition > 0f)
                     comp.lastSuckleMilkQuality = MilkQualityHelper.QualityForGather(__instance.Pawn, GreedyConsumeDrainedKeys);

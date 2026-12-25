@@ -27,6 +27,71 @@ public static class FluidInfusionUtility
     const float AbsPerDayLatexFullyAssimilated = 0.55f;
     const float LeakPerDayExtreme = 0.25f;
 
+    /// <summary>Batch 4A：精液/潮吹液累计吸收 mL 触发催化剂 Buff（满 10 mL → 12h/+15%，可刷新不叠层）。</summary>
+    static readonly Dictionary<int, float> CatalystMlAccum = new();
+
+    public static void ClearTransientCaches()
+    {
+        CatalystMlAccum.Clear();
+    }
+
+    public static void RecordFluidCatalystAbsorption(Pawn pawn, InfusedFluidKind kind, float absorbedMl)
+    {
+        if (pawn?.health?.hediffSet == null || absorbedMl <= 0f) return;
+        if (kind != InfusedFluidKind.Cum && kind != InfusedFluidKind.GirlCum) return;
+        int id = pawn.thingIDNumber;
+        if (id == 0) return;
+        CatalystMlAccum.TryGetValue(id, out float cur);
+        cur += absorbedMl;
+        if (cur >= MilkCum.Milk.Data.AnatomyRoutingMath.CatalystThresholdMl)
+        {
+            cur -= MilkCum.Milk.Data.AnatomyRoutingMath.CatalystThresholdMl;
+            var def = MilkCumDefOf.MilkCum_FluidCatalystBuff;
+            if (def != null)
+            {
+                Hediff existing = pawn.health.hediffSet.GetFirstHediffOfDef(def);
+                if (existing == null)
+                    pawn.health.AddHediff(def);
+                else
+                    existing.TryGetComp<HediffComp_Disappears>()?.ResetElapsedTicks();
+            }
+        }
+        CatalystMlAccum[id] = cur;
+    }
+
+    /// <summary>Batch 4A：三腔室统一 XML mL 容量上限（膀胱 1000 / 直肠 500 / 子宫 100~5000 孕期曲线）。</summary>
+    public static float GetChamberCapacityMl(Pawn pawn, FluidInfusionChamber chamber)
+    {
+        switch (chamber)
+        {
+            case FluidInfusionChamber.Bladder:
+                return MilkCum.Milk.Data.AnatomyRoutingMath.BladderMaxMl;
+            case FluidInfusionChamber.Anus:
+                return MilkCum.Milk.Data.AnatomyRoutingMath.RectumMaxMl;
+            case FluidInfusionChamber.Womb:
+                float pregProgress = GetPregnancyProgress01(pawn);
+                return MilkCum.Milk.Data.AnatomyRoutingMath.ComputeUterusCapacityMl(pregProgress);
+            default:
+                return MilkCum.Milk.Data.AnatomyRoutingMath.BladderMaxMl;
+        }
+    }
+
+    static float GetPregnancyProgress01(Pawn pawn)
+    {
+        if (pawn?.health?.hediffSet?.hediffs == null) return 0f;
+        var list = pawn.health.hediffSet.hediffs;
+        float max = 0f;
+        for (int i = 0; i < list.Count; i++)
+        {
+            Hediff h = list[i];
+            if (h is Hediff_Pregnant hp && hp.Severity > max)
+                max = hp.Severity;
+            else if (h is Hediff_BasePregnancy rjwPreg && rjwPreg.Severity > max)
+                max = rjwPreg.Severity;
+        }
+        return Mathf.Clamp01(max);
+    }
+
     public static string KindLabel(InfusedFluidKind kind) => kind switch
     {
         InfusedFluidKind.Milk => "MilkCum.FluidKindMilk".Translate(),
@@ -123,10 +188,12 @@ public static class FluidInfusionUtility
         return pawn.health.hediffSet.GetFirstHediffOfDef(def)?.TryGetComp<HediffComp_FluidInfusion>();
     }
 
-    /// <summary>只读查询指定腔室对给定液种的剩余可容纳量（精液入子宫/后庭读 Cumpilation，其余读 HediffComp_FluidInfusion）。</summary>
+    /// <summary>只读查询指定腔室对给定液种的剩余可容纳量（共享 XML mL 上限：精液/潮吹/奶/尿共用同一腔室容量）。</summary>
     public static float GetChamberRoom(Pawn pawn, FluidInfusionChamber chamber, InfusedFluidKind kind)
     {
         if (pawn?.health?.hediffSet == null || kind == InfusedFluidKind.None) return 0f;
+        var infComp = TryGet(pawn, chamber);
+        float infusionOcc = infComp?.TotalAmount ?? 0f;
         if (kind == InfusedFluidKind.Cum && chamber == FluidInfusionChamber.Womb)
         {
             try
@@ -135,7 +202,10 @@ public static class FluidInfusionUtility
                     return 0f;
                 HediffDef def = Cumpilation.DefOfs.Cumpilation_Cumflation;
                 Hediff cumf = def != null ? pawn.health.hediffSet.GetFirstHediffOfDef(def) : null;
-                return Mathf.Max(0f, 1.05f - (cumf?.Severity ?? 0f));
+                float maxCapMl = GetChamberCapacityMl(pawn, chamber);
+                float remMl = MilkCum.Milk.Data.AnatomyRoutingMath.ComputeSharedChamberRemainingMl(
+                    maxCapMl, infusionOcc * maxCapMl, (cumf?.Severity ?? 0f) / 1.05f * maxCapMl);
+                return maxCapMl > 0.01f ? (remMl / maxCapMl) * 1.05f : 0f;
             }
             catch (Exception ex)
             {
@@ -151,7 +221,10 @@ public static class FluidInfusionUtility
                     return 0f;
                 HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail("Cumpilation_Cumstuffed");
                 Hediff hed = def != null ? pawn.health.hediffSet.GetFirstHediffOfDef(def) : null;
-                return Mathf.Max(0f, 1f - (hed?.Severity ?? 0f));
+                float maxCapMl = GetChamberCapacityMl(pawn, chamber);
+                float remMl = MilkCum.Milk.Data.AnatomyRoutingMath.ComputeSharedChamberRemainingMl(
+                    maxCapMl, infusionOcc * maxCapMl, (hed?.Severity ?? 0f) * maxCapMl);
+                return maxCapMl > 0.01f ? remMl / maxCapMl : 0f;
             }
             catch (Exception ex)
             {
@@ -159,10 +232,27 @@ public static class FluidInfusionUtility
                 return 0f;
             }
         }
-        var comp = TryGet(pawn, chamber);
-        if (comp == null)
+        if (chamber == FluidInfusionChamber.Womb)
+        {
+            HediffDef cumfDef = Cumpilation.DefOfs.Cumpilation_Cumflation;
+            Hediff cumf = cumfDef != null ? pawn.health.hediffSet.GetFirstHediffOfDef(cumfDef) : null;
+            float maxCapMl = GetChamberCapacityMl(pawn, chamber);
+            float remMl = MilkCum.Milk.Data.AnatomyRoutingMath.ComputeSharedChamberRemainingMl(
+                maxCapMl, infusionOcc * maxCapMl, (cumf?.Severity ?? 0f) / 1.05f * maxCapMl);
+            return maxCapMl > 0.01f ? remMl / maxCapMl : 0f;
+        }
+        if (chamber == FluidInfusionChamber.Anus)
+        {
+            HediffDef stuffDef = DefDatabase<HediffDef>.GetNamedSilentFail("Cumpilation_Cumstuffed");
+            Hediff stuff = stuffDef != null ? pawn.health.hediffSet.GetFirstHediffOfDef(stuffDef) : null;
+            float maxCapMl = GetChamberCapacityMl(pawn, chamber);
+            float remMl = MilkCum.Milk.Data.AnatomyRoutingMath.ComputeSharedChamberRemainingMl(
+                maxCapMl, infusionOcc * maxCapMl, (stuff?.Severity ?? 0f) * maxCapMl);
+            return maxCapMl > 0.01f ? remMl / maxCapMl : 0f;
+        }
+        if (infComp == null)
             return (chamber == FluidInfusionChamber.Bladder || FindPart(pawn, chamber) != null) ? 1f : 0f;
-        return Mathf.Max(0f, 1f - comp.TotalAmount);
+        return Mathf.Max(0f, 1f - infusionOcc);
     }
 
     public static float AddFluid(Pawn pawn, FluidInfusionChamber chamber, InfusedFluidKind kind, float amount, Pawn source)
@@ -472,9 +562,9 @@ public static class FluidInfusionUtility
         if (pawn == null) return 0f;
         return chamber switch
         {
-            FluidInfusionChamber.Womb => GetLatexPartSeverity(pawn, MilkCumDefOf.MilkCum_LatexPart_Genitals),
-            FluidInfusionChamber.Bladder => GetOverallAssimilation(pawn),
-            FluidInfusionChamber.Anus => GetOverallAssimilation(pawn),
+            FluidInfusionChamber.Womb => LatexAssimilationSystem.GetPortAssimilationProgress(pawn, AccessGatePart.Genitals),
+            FluidInfusionChamber.Bladder => LatexAssimilationSystem.GetPortAssimilationProgress(pawn, AccessGatePart.Urethra),
+            FluidInfusionChamber.Anus => LatexAssimilationSystem.GetPortAssimilationProgress(pawn, AccessGatePart.Anus),
             _ => GetOverallAssimilation(pawn),
         };
     }
@@ -489,14 +579,7 @@ public static class FluidInfusionUtility
     public static float GetPartAssimilation(Pawn pawn, AccessGatePart part)
     {
         if (pawn == null) return 0f;
-        return part switch
-        {
-            AccessGatePart.Breasts => GetLatexPartSeverity(pawn, MilkCumDefOf.MilkCum_LatexPart_Breasts),
-            AccessGatePart.Genitals => GetLatexPartSeverity(pawn, MilkCumDefOf.MilkCum_LatexPart_Genitals),
-            AccessGatePart.Anus => GetOverallAssimilation(pawn),
-            AccessGatePart.Urethra => GetOverallAssimilation(pawn),
-            _ => GetOverallAssimilation(pawn),
-        };
+        return LatexAssimilationSystem.GetPortAssimilationProgress(pawn, part);
     }
 
     public static bool IsPartFullyAssimilated(Pawn pawn, AccessGatePart part)

@@ -23,11 +23,12 @@ public class FloatMenuOptionProvider_Holokey : FloatMenuOptionProvider
     public override bool TargetThingValid(Thing thing, FloatMenuContext context)
     {
         if (!base.TargetThingValid(thing, context)) { return false; }
-        if (thing?.def?.defName == "Holokey") { return true; }
-        if (thing is Pawn p && p.apparel?.WornApparel != null)
+        ThingDef keyDef = MilkCum.RJW.RjwBondageHelper.HolokeyDef;
+        if (keyDef != null && thing?.def == keyDef) { return true; }
+        if (thing is Pawn p && p.apparel?.WornApparel != null && keyDef != null)
         {
             for (int i = 0; i < p.apparel.WornApparel.Count; i++)
-                if (p.apparel.WornApparel[i]?.def?.defName == "Holokey") return true;
+                if (p.apparel.WornApparel[i]?.def == keyDef) return true;
         }
         return false;
     }
@@ -37,8 +38,11 @@ public class FloatMenuOptionProvider_Holokey : FloatMenuOptionProvider
         Pawn selPawn = context.FirstSelectedPawn;
         if (selPawn == null) yield break;
 
+        ThingDef keyDef = MilkCum.RJW.RjwBondageHelper.HolokeyDef;
+        if (keyDef == null) yield break;
+
         // 地面 Holokey：收进随身物品栏（与原补丁行为一致，征召与否均可）。
-        if (clickedThing?.def?.defName == "Holokey" && clickedThing.Spawned)
+        if (clickedThing?.def == keyDef && clickedThing.Spawned)
         {
             if (selPawn.Faction != Faction.OfPlayer || selPawn.inventory == null) yield break;
             if (!selPawn.CanReach(clickedThing, PathEndMode.ClosestTouch, Danger.Deadly)) yield break;
@@ -58,7 +62,7 @@ public class FloatMenuOptionProvider_Holokey : FloatMenuOptionProvider
             Apparel holokey = null;
             for (int i = 0; i < wearer.apparel.WornApparel.Count; i++)
             {
-                if (wearer.apparel.WornApparel[i]?.def?.defName == "Holokey")
+                if (wearer.apparel.WornApparel[i]?.def == keyDef)
                 {
                     holokey = wearer.apparel.WornApparel[i];
                     break;

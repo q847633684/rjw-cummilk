@@ -1463,4 +1463,25 @@
 			</li>
 		</stages>
 	</HediffDef>
+
+	<!-- Batch 4A：精液/潮吹液活性催化剂 Buff（累计吸收 10 mL 触发，12h=+30000 ticks，+15% 同化速率，可刷新不叠层） -->
+	<HediffDef>
+		<defName>MilkCum_FluidCatalystBuff</defName>
+		<label>vitality fluid catalyst</label>
+		<description>Absorbing at least 10 mL of semen or girl cum catalyzes living latex assimilation rate by +15% for 12 hours. Refreshable, non-stacking.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<defaultLabelColor>(0.96, 0.86, 0.98)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>30000</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li />
+		</stages>
+	</HediffDef>
 </Defs>

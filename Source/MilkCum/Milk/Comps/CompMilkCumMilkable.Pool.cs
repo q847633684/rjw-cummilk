@@ -31,15 +31,69 @@ public partial class CompMilkCumMilkable : CompMilkable
         return Mathf.Max(0f, baseMax) * ratio;
     }
 
-    /// <summary>一次性提高适应容量（钳制到设置上限）。</summary>
+    /// <summary>一次性提高适应容量（钳制到设置上限；同步按比例分摊至各活跃侧）。</summary>
     public void AddCapacityAdaptation(float amount)
     {
         if (amount <= 0f) return;
-        float baseMax = Mathf.Max(0.01f, Pawn != null ? SumEntryCapacity(OpBreastPoolEntries(), 0f) : maxFullness);
+        var entries = OpBreastPoolEntries();
+        float baseMax = Mathf.Max(0.01f, Pawn != null ? SumEntryCapacity(entries, 0f) : maxFullness);
         float capMax = GetAdaptationCapacityCap(baseMax);
-        capacityAdaptation = Mathf.Clamp(capacityAdaptation + amount, 0f, capMax);
+        capacityAdaptationBySide ??= new Dictionary<string, float>();
+        if (entries != null && entries.Count > 0)
+        {
+            float sum = 0f;
+            for (int i = 0; i < entries.Count; i++)
+            {
+                var e = entries[i];
+                if (string.IsNullOrEmpty(e.Key)) continue;
+                float share = amount * (e.Capacity / baseMax);
+                float cur = capacityAdaptationBySide.TryGetValue(e.Key, out float av) ? av : 0f;
+                float next = Mathf.Clamp(cur + share, 0f, GetAdaptationCapacityCap(e.Capacity));
+                capacityAdaptationBySide[e.Key] = next;
+                sum += next;
+            }
+            capacityAdaptation = Mathf.Clamp(sum, 0f, capMax);
+        }
+        else
+        {
+            capacityAdaptation = Mathf.Clamp(capacityAdaptation + amount, 0f, capMax);
+        }
         maxFullness = baseMax + capacityAdaptation;
         RefreshLactationFoodMaxBonus();
+    }
+
+    /// <summary>双池玩法 2：单侧独立增加组织适应容量（偏心喂养 / 追奶 Power Pumping）。</summary>
+    public void AddSideCapacityAdaptation(string sideKey, float amount)
+    {
+        if (string.IsNullOrEmpty(sideKey) || amount <= 0f) return;
+        var entries = OpBreastPoolEntries();
+        if (entries == null || entries.Count == 0) return;
+        float baseMax = Mathf.Max(0.01f, SumEntryCapacity(entries, 0f));
+        capacityAdaptationBySide ??= new Dictionary<string, float>();
+        float sum = 0f;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var e = entries[i];
+            if (string.IsNullOrEmpty(e.Key)) continue;
+            float cur = capacityAdaptationBySide.TryGetValue(e.Key, out float av) ? av : 0f;
+            if (e.Key == sideKey)
+                cur = Mathf.Clamp(cur + amount, 0f, GetAdaptationCapacityCap(e.Capacity));
+            capacityAdaptationBySide[e.Key] = cur;
+            sum += cur;
+        }
+        capacityAdaptation = Mathf.Clamp(sum, 0f, GetAdaptationCapacityCap(baseMax));
+        maxFullness = baseMax + capacityAdaptation;
+        RefreshLactationFoodMaxBonus();
+    }
+
+    /// <summary>读取指定侧当前组织适应倍率（若无独立记录则回退全胸均值）。</summary>
+    public float GetSideAdaptationMultiplier(string sideKey, float sideBaseCap, float fallbackAdaptMult)
+    {
+        if (string.IsNullOrEmpty(sideKey) || sideBaseCap < 0.01f || capacityAdaptationBySide == null
+            || !capacityAdaptationBySide.TryGetValue(sideKey, out float adapt))
+            return fallbackAdaptMult;
+        float m = Mathf.Max(1f, (sideBaseCap + Mathf.Max(0f, adapt)) / sideBaseCap);
+        return m * LactationPhysiologyMath.ParityCapacityMult(lactationParity) * LatexAssimilationSystem.GetBreastCapacityMultiplier(Pawn);
     }
 
     /// <summary>组织适应后各侧容量乘数；条目 Capacity 为基因后基础，本乘数把适应摊进进水/撑大。</summary>
@@ -307,8 +361,21 @@ public partial class CompMilkCumMilkable : CompMilkable
         float toDrain = Mathf.Min(poolNeeded, Fullness);
         if (toDrain <= 1E-6f) return 0f;
 
-        // 生理自吸收：绕过胸部锁；不计排空会话（不抬 S / 不刷挤奶心情）
-        return DrainForConsume(toDrain, ignoreBreastLock: true, countAsEmptying: false);
+        // 生理自吸收：绕过胸部锁；先抽真实乳池，不足再从上游深层储备 Charge 补齐（零饿死漏洞）
+        float drainedPool = DrainForConsume(toDrain, ignoreBreastLock: true, countAsEmptying: false);
+        float remainingPool = toDrain - drainedPool;
+        if (remainingPool > DualMilkStoreMath.Epsilon)
+        {
+            var lact = Pawn.LactatingHediffComp();
+            if (lact != null && lact.Charge > DualMilkStoreMath.Epsilon)
+            {
+                bool nonFood = IsNonFoodMilk();
+                float nutWant = nonFood ? remainingPool : remainingPool * perUnit;
+                float chargeUsed = lact.DrainChargeNutrition(nutWant);
+                drainedPool += nonFood ? chargeUsed : chargeUsed / perUnit;
+            }
+        }
+        return drainedPool;
     }
 
     /// <summary>回缩吸收：优先读池步进实测日速率（已乘 basis）；无缓存时按当前水位估算。</summary>
@@ -337,17 +404,6 @@ public partial class CompMilkCumMilkable : CompMilkable
         float ov = MilkCum.RJW.RJWBreastTypeProfile.AggregateReabsorbEfficiencyOverride(entries, setting);
         if (ov >= 0f) return Mathf.Clamp01(ov);
         return Mathf.Clamp01(setting);
-    }
-
-    /// <summary>AutoStop 对丢弃溢漏；否则乘 OverflowSensitivity。</summary>
-    float ApplyPairOverflowTraits(float overflow, BreastPoolEntry left, BreastPoolEntry right)
-    {
-        if (overflow <= 0f) return 0f;
-        if (left.AutoStopWithoutOverflow && right.AutoStopWithoutOverflow) return 0f;
-        float sens = 0.5f * (left.OverflowSensitivity + right.OverflowSensitivity);
-        if (left.AutoStopWithoutOverflow || right.AutoStopWithoutOverflow)
-            sens *= 0.5f;
-        return overflow * Mathf.Max(0f, sens);
     }
 
     float ApplySingleOverflowTraits(float overflow, BreastPoolEntry e)
@@ -382,14 +438,6 @@ public partial class CompMilkCumMilkable : CompMilkable
     }
 
     /// <summary>营养/口渴按实际溢出量结算；自动停流侧丢掉的溢出不计。灵敏度只放大污物。</summary>
-    static float PairOverflowForNutrition(float overflow, BreastPoolEntry left, BreastPoolEntry right)
-    {
-        if (overflow <= 0f) return 0f;
-        if (left.AutoStopWithoutOverflow && right.AutoStopWithoutOverflow) return 0f;
-        if (left.AutoStopWithoutOverflow || right.AutoStopWithoutOverflow) return overflow * 0.5f;
-        return overflow;
-    }
-
     static float SingleOverflowForNutrition(float overflow, BreastPoolEntry e)
     {
         if (overflow <= 0f || e.AutoStopWithoutOverflow) return 0f;
@@ -538,7 +586,49 @@ public partial class CompMilkCumMilkable : CompMilkable
             food.CurLevel = food.MaxLevel;
     }
 
-    /// <summary>水池模型：按对进水；每对仅当两侧都达基础容量后才允许撑大（见 记忆库/逻辑.md）。撑大后仍按压力曲线进水，超出撑大部分算溢出（持续微量溢出）；回缩仍执行（超出基础容量部分每 60 tick 乘 ShrinkPerStep 向基础容量收敛），回缩吸收由 SettleNutritionFromProduction 按毛产量结算，与溢出不冲突。</summary>
+    /// <summary>
+    /// 路线 A：将上游深层储备 Charge（已付费）按需缓释至未满（&lt;80% 基础容量）的下游左右乳池。
+    /// 跳过已覆写自定义非默认奶种的侧以防混奶；返回本次转入池单位总量（调用方必须从 actualProduced 中减去，严禁双倍扣粮）。
+    /// </summary>
+    float TransferChargeToBreastPools(IReadOnlyList<BreastPoolEntry> entries, float adaptMult, int deltaTicks, HediffComp_MilkCumLactating lactatingComp)
+    {
+        if (entries == null || entries.Count == 0 || lactatingComp == null || lactatingComp.Charge <= DualMilkStoreMath.Epsilon)
+            return 0f;
+        float perUnit = MilkNutrition.PerPoolUnit(Pawn);
+        bool nonFood = IsNonFoodMilk();
+        ThingDef defaultMilk = Pawn?.MilkDef();
+        float hours = deltaTicks / 2500f;
+        float transferredTotal = 0f;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            if (lactatingComp.Charge <= DualMilkStoreMath.Epsilon) break;
+            BreastPoolEntry e = entries[i];
+            if (string.IsNullOrEmpty(e.Key) || e.Capacity <= 1e-4f) continue;
+            // 保护单侧特殊奶种纯净：覆写为非默认奶种的侧不自动混入深层储备
+            ThingDef sideDef = ResolveMilkDefForSide(e.Key);
+            if (sideDef != null && defaultMilk != null && sideDef != defaultMilk)
+                continue;
+            float sideAdapt = GetSideAdaptationMultiplier(e.Key, e.Capacity, adaptMult);
+            float baseCap = e.Capacity * sideAdapt;
+            float fillThreshold = baseCap * 0.80f;
+            float cur = breastFullness.TryGetValue(e.Key, out float fv) ? fv : 0f;
+            float room = fillThreshold - cur;
+            if (room <= DualMilkStoreMath.Epsilon) continue;
+            float letdown = MilkCumSettings.enableLetdownReflex ? lactatingComp.GetLetdownReflexFlowMultiplier(e.Key) : 1f;
+            float surgeMult = letdown > 1.1f ? Mathf.Min(3f, 1f + (letdown - 1f) * 2f) : 1f;
+            float maxRelease = 0.06f * hours * surgeMult;
+            DualMilkStoreMath.ComputeChargeRelease(
+                lactatingComp.Charge, room, perUnit, nonFood, maxRelease,
+                out float chargeUsed, out float poolAdded);
+            if (poolAdded <= DualMilkStoreMath.Epsilon) continue;
+            lactatingComp.DrainChargeNutrition(chargeUsed);
+            breastFullness[e.Key] = cur + poolAdded;
+            transferredTotal += poolAdded;
+        }
+        return transferredTotal;
+    }
+
+    /// <summary>水池模型（路线 A）：上游深层储备 Charge 按需缓释 → 左右独立进水/独立撑大/独立溢漏（零跨侧倒水、零双倍扣粮）。</summary>
     /// <param name="deltaTicks">本步对应游戏 tick 数（当前地图 60；LOD 非当前地图 300）。进水/衰减/回缩/炎症均按此缩放。</param>
     /// <param name="entries">可选；池间隔更新已取过则传入，避免再扫。</param>
     /// <param name="adaptMult">与 entries 配套的适应倍率；entries 非空时有效。</param>
@@ -579,6 +669,8 @@ public partial class CompMilkCumMilkable : CompMilkable
         float flowPerTickScale = basePerDay / 60000f * deltaTicks;
         SyncLeftRightFromBreastFullness(entries);
         float beforePoolTotal = leftFullness + rightFullness;
+        // 路线 A：先从上游已付费 Charge 缓释补水至下游未满乳池，记录转入量以防 SettleNutritionFromProduction 双倍扣粮
+        float transferredFromCharge = TransferChargeToBreastPools(entries, adaptMult, deltaTicks, lactatingComp);
         // 喷乳反射 R：按侧生效；Δt 分钟 = deltaTicks/60；validKeys 复用本步 entries
         if (MilkCumSettings.enableLetdownReflex)
             lactatingComp.DecayLetdownReflex(deltaTicks / 60f, entries);
@@ -617,8 +709,8 @@ public partial class CompMilkCumMilkable : CompMilkable
                     }
                     if (!hasLeft || !hasRight || string.IsNullOrEmpty(leftE.Key) || string.IsNullOrEmpty(rightE.Key))
                         continue;
-                    float leftCap = leftE.Capacity * adaptMult;
-                    float rightCap = rightE.Capacity * adaptMult;
+                    float leftCap = leftE.Capacity * GetSideAdaptationMultiplier(leftE.Key, leftE.Capacity, adaptMult);
+                    float rightCap = rightE.Capacity * GetSideAdaptationMultiplier(rightE.Key, rightE.Capacity, adaptMult);
                     float stretchLeft = leftCap * leftE.StretchCapFactor;
                     float stretchRight = rightCap * rightE.StretchCapFactor;
                     float curLeft = breastFullness.TryGetValue(leftE.Key, out float vl) ? vl : 0f;
@@ -637,8 +729,8 @@ public partial class CompMilkCumMilkable : CompMilkable
                     if (leakR > 0f) lastTickOverflowLeakBySide[rightE.Key] = (lastTickOverflowLeakBySide.TryGetValue(rightE.Key, out float pr) ? pr : 0f) + leakR;
                     breastFullness[leftE.Key] = curLeft;
                     breastFullness[rightE.Key] = curRight;
-                    overflowTotal += ApplyPairOverflowTraits(overflow, leftE, rightE);
-                    nutritionOverflowTotal += PairOverflowForNutrition(overflow, leftE, rightE);
+                    overflowTotal += ApplySingleOverflowTraits(leakL, leftE) + ApplySingleOverflowTraits(leakR, rightE);
+                    nutritionOverflowTotal += SingleOverflowForNutrition(leakL, leftE) + SingleOverflowForNutrition(leakR, rightE);
                 }
                 else
                 {
@@ -666,9 +758,9 @@ public partial class CompMilkCumMilkable : CompMilkable
                 }
             }
         }
-        // 毛产量在回缩前取：同 tick「先进水再回缩」时，回缩量不能从产奶成本里抹掉。
+        // 毛产量在回缩前取：同 tick「先进水再回缩」时，回缩量不能从产奶成本里抹掉；减去已付费 Charge 缓释量（零双倍扣粮）。
         SyncLeftRightFromBreastFullness(entries);
-        float actualProduced = Mathf.Max(0f, (leftFullness + rightFullness) - beforePoolTotal) + nutritionOverflowTotal;
+        float actualProduced = Mathf.Max(0f, (leftFullness + rightFullness) - beforePoolTotal - transferredFromCharge) + nutritionOverflowTotal;
         // 回缩：每 60 tick 一步；LOD 合并为 retention^n
         float steps = deltaTicks / 60f;
         float retentionPerStep = GetShrinkRetentionPerStep(Pawn);

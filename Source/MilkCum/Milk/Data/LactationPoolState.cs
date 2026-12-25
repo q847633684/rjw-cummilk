@@ -31,91 +31,22 @@ public class LactationPoolState
         return overflow;
     }
 
-    /// <summary>无状态双池进水。结果写回 left/right，返回本步溢出量。</summary>
+    /// <summary>
+    /// 路线 A 左右独立双池进水：左右两池物理完全隔离，不再把一侧富余流速倒进对侧，
+    /// 也不再等待对侧满基础容量才允许本侧撑大或溢漏。
+    /// </summary>
     public static float TickGrowth(ref float leftFullness, ref float rightFullness,
         float flowLeftPerTick, float flowRightPerTick,
         float leftBaseCap, float rightBaseCap, float stretchCapLeft, float stretchCapRight,
         out float leakLeft, out float leakRight)
     {
-        leftFullness = Mathf.Clamp(leftFullness, 0f, stretchCapLeft);
-        rightFullness = Mathf.Clamp(rightFullness, 0f, stretchCapRight);
-
-        float roomLeftBase = Mathf.Max(0f, leftBaseCap - leftFullness);
-        float roomRightBase = Mathf.Max(0f, rightBaseCap - rightFullness);
-
-        float addLeft;
-        float addRight;
-
-        // 阶段一：只填到基础容量（可把一侧满后富余的流速加到另一侧）
-        if (roomLeftBase <= 0f && roomRightBase <= 0f)
-        {
-            addLeft = 0f;
-            addRight = 0f;
-        }
-        else if (roomLeftBase <= 0f)
-        {
-            addLeft = 0f;
-            addRight = Mathf.Min(flowLeftPerTick + flowRightPerTick, roomRightBase);
-        }
-        else if (roomRightBase <= 0f)
-        {
-            addLeft = Mathf.Min(flowLeftPerTick + flowRightPerTick, roomLeftBase);
-            addRight = 0f;
-        }
-        else
-        {
-            float totalFlow = flowLeftPerTick + flowRightPerTick;
-            addLeft = Mathf.Min(flowLeftPerTick, roomLeftBase);
-            addRight = Mathf.Min(flowRightPerTick, roomRightBase);
-            float remainder = totalFlow - addLeft - addRight;
-            if (remainder > 1E-6f)
-            {
-                float roomLeftRemain = roomLeftBase - addLeft;
-                float roomRightRemain = roomRightBase - addRight;
-                float roomTotal = roomLeftRemain + roomRightRemain;
-                if (roomTotal > 1E-6f)
-                {
-                    float fracLeft = roomLeftRemain / roomTotal;
-                    float addLeftRemainder = Mathf.Min(remainder * fracLeft, roomLeftRemain);
-                    float addRightRemainder = Mathf.Min(remainder - addLeftRemainder, roomRightRemain);
-                    addLeft += addLeftRemainder;
-                    addRight += addRightRemainder;
-                }
-                else if (roomLeftRemain > 1E-6f)
-                    addLeft += Mathf.Min(remainder, roomLeftRemain);
-                else if (roomRightRemain > 1E-6f)
-                    addRight += Mathf.Min(remainder, roomRightRemain);
-            }
-        }
-
-        float remainderAfterBase = flowLeftPerTick + flowRightPerTick - addLeft - addRight;
-        float newLeft = leftFullness + addLeft;
-        float newRight = rightFullness + addRight;
-
-        // 阶段二：本 tick 填完基础后两侧均达基础容量才允许撑大（用 new*，避免同 tick 跨基础时误溢）
-        const float eps = 1E-5f;
-        bool bothAtBase = newLeft >= leftBaseCap - eps && newRight >= rightBaseCap - eps;
-        if (remainderAfterBase > 1E-6f && bothAtBase)
-        {
-            float stretchRoomLeft = Mathf.Max(0f, stretchCapLeft - newLeft);
-            float stretchRoomRight = Mathf.Max(0f, stretchCapRight - newRight);
-            float stretchRoomTotal = stretchRoomLeft + stretchRoomRight;
-            if (stretchRoomTotal > 1E-6f)
-            {
-                float toAddStretch = Mathf.Min(remainderAfterBase, stretchRoomTotal);
-                float addLeftStretch = Mathf.Min(toAddStretch * (stretchRoomLeft / stretchRoomTotal), stretchRoomLeft);
-                float addRightStretch = Mathf.Min(toAddStretch - addLeftStretch, stretchRoomRight);
-                addLeft += addLeftStretch;
-                addRight += addRightStretch;
-            }
-        }
-
-        float overflowTotal = flowLeftPerTick + flowRightPerTick - addLeft - addRight;
-        leftFullness += addLeft;
-        rightFullness += addRight;
-        leakLeft = Mathf.Max(0f, flowLeftPerTick - addLeft);
-        leakRight = Mathf.Max(0f, flowRightPerTick - addRight);
-        return Mathf.Max(0f, overflowTotal);
+        var (nextLeft, overflowLeft) = SingleBreastTickGrowth(leftFullness, flowLeftPerTick, leftBaseCap, stretchCapLeft);
+        var (nextRight, overflowRight) = SingleBreastTickGrowth(rightFullness, flowRightPerTick, rightBaseCap, stretchCapRight);
+        leftFullness = nextLeft;
+        rightFullness = nextRight;
+        leakLeft = Mathf.Max(0f, overflowLeft);
+        leakRight = Mathf.Max(0f, overflowRight);
+        return leakLeft + leakRight;
     }
 
     public static float TickGrowth(ref float leftFullness, ref float rightFullness,

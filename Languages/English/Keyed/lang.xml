@@ -592,10 +592,10 @@
     <MilkCum.NanoPlugRemoveToWear>Anal plug: removed → wear</MilkCum.NanoPlugRemoveToWear>
   <MilkCum.NanoPlugWearBtn>Anal plug: wear</MilkCum.NanoPlugWearBtn>
   <MilkCum.NanoPlugRemoveBtn>Anal plug: remove</MilkCum.NanoPlugRemoveBtn>
-    <MilkCum.NanoSlitBreasts>Breasts</MilkCum.NanoSlitBreasts>
-    <MilkCum.NanoSlitGenitals>Genitals</MilkCum.NanoSlitGenitals>
-    <MilkCum.NanoSlitAnus>Anal/Plug</MilkCum.NanoSlitAnus>
-  <MilkCum.NanoSlitUrethra>Urethra</MilkCum.NanoSlitUrethra>
+    <MilkCum.NanoSlitBreasts>Nipple opening</MilkCum.NanoSlitBreasts>
+    <MilkCum.NanoSlitGenitals>Genital opening</MilkCum.NanoSlitGenitals>
+    <MilkCum.NanoSlitAnus>Anus</MilkCum.NanoSlitAnus>
+  <MilkCum.NanoSlitUrethra>Urethral opening</MilkCum.NanoSlitUrethra>
     <MilkCum.NanoOpeningsInspect>Open slits: {0}</MilkCum.NanoOpeningsInspect>
     <MilkCum.NanoStateOn>on</MilkCum.NanoStateOn>
     <MilkCum.NanoStateOff>off</MilkCum.NanoStateOff>
@@ -611,7 +611,7 @@
     <MilkCum.TipHungerPool>Hunger (pool net): −{0}/day</MilkCum.TipHungerPool>
     <MilkCum.TipHungerReabsorb>Reabsorb: +{0}/day</MilkCum.TipHungerReabsorb>
     <MilkCum.TipHungerTotal>Hunger total: −{0}/day · ≈{1} nutrition per full cycle</MilkCum.TipHungerTotal>
-    <MilkCum.TipDualStore>Stores: Charge {0} · pool {1} · total nutrition {2}</MilkCum.TipDualStore>
+    <MilkCum.TipDualStore>Breast pool: {1} | Deep reserve: {0} (total nutrition {2})</MilkCum.TipDualStore>
     <MilkCum.TipDualStoreMech>Milk pool: {0}</MilkCum.TipDualStoreMech>
     <MilkCum.TipCycle>Cycle: {0}</MilkCum.TipCycle>
     <MilkCum.TipCycleDose>Cycle: {0} · ≈{1} doses</MilkCum.TipCycleDose>
@@ -1245,6 +1245,8 @@
   <MilkCum.FluidAccessDetailTitle>{0} details</MilkCum.FluidAccessDetailTitle>
   <MilkCum.FluidAccessScopeBreasts>Breast permissions</MilkCum.FluidAccessScopeBreasts>
   <MilkCum.FluidAccessScopeGenitals>Genital permissions</MilkCum.FluidAccessScopeGenitals>
+  <MilkCum.FluidAccessScopeGenitalsSemen>Genitals (Semen)</MilkCum.FluidAccessScopeGenitalsSemen>
+  <MilkCum.FluidAccessScopeGenitalsVagina>Genitals (Vagina)</MilkCum.FluidAccessScopeGenitalsVagina>
   <MilkCum.FluidAccessScopeBladder>Lower urinary tract access</MilkCum.FluidAccessScopeBladder>
   <MilkCum.FluidAccessScopeAnus>Anus permissions</MilkCum.FluidAccessScopeAnus>
   <MilkCum.FluidAccessScopeAll>All permissions</MilkCum.FluidAccessScopeAll>
@@ -1336,7 +1338,7 @@
   <MilkCum.FluidAccessMasterNeural>Master lock: Neural key</MilkCum.FluidAccessMasterNeural>
   <MilkCum.FluidAccessMasterLocked>Master lock: No key</MilkCum.FluidAccessMasterLocked>
   <MilkCum.FluidAccessMasterNeuralTip>Key is implanted in the brain only and cannot unlock the physical master lock directly; use co-op neural unbind (MilkCum_CoopNeuralUnbind).</MilkCum.FluidAccessMasterNeuralTip>
-  <MilkCum.FluidAccessCathHiddenUrethraOpen>Urethra open; catheter controls hidden</MilkCum.FluidAccessCathHiddenUrethraOpen>
+  <MilkCum.FluidAccessCathHiddenUrethraOpen>Urethral opening open; catheter controls hidden</MilkCum.FluidAccessCathHiddenUrethraOpen>
   <MilkCum.FluidAccessSemiAssimResupply>Needs resupply</MilkCum.FluidAccessSemiAssimResupply>
   <MilkCum.FluidAccessFertilityFactor>Fertility factor: {0}</MilkCum.FluidAccessFertilityFactor>
   <MilkCum.FluidAccessLeakWarn>High fullness leak warning</MilkCum.FluidAccessLeakWarn>
@@ -1362,6 +1364,18 @@
   <MilkCum.FluidAccessNeedMasterLockTip>Enable the living suit master lock before toggling the hood lock.</MilkCum.FluidAccessNeedMasterLockTip>
   <MilkCum.FluidAccessPumpModeOffTip>Turn on the portable pump before switching basic/forced mode.</MilkCum.FluidAccessPumpModeOffTip>
   <MilkCum.FluidAccessPumpModeUnlockedTip>Forced mode is only available while the portable pump is locked.</MilkCum.FluidAccessPumpModeUnlockedTip>
+  <MilkCum.FluidAccessForcedNeedMasterLock>Master hololock must be enabled for forced mode.</MilkCum.FluidAccessForcedNeedMasterLock>
+  <MilkCum.FluidAccessForcedNeedPumpOn>Turn the pump on first.</MilkCum.FluidAccessForcedNeedPumpOn>
+  <MilkCum.OrificeDualGenitals>Vaginal/Penile opening</MilkCum.OrificeDualGenitals>
+  <MilkCum.OrificeVagina>Vaginal opening</MilkCum.OrificeVagina>
+  <MilkCum.OrificePenis>Penile opening</MilkCum.OrificePenis>
+  <MilkCum.FluidAccessRegrowthProgress>Regrowth: {0} {1}</MilkCum.FluidAccessRegrowthProgress>
+  <MilkCum.ForemilkLabel>Foremilk {0}</MilkCum.ForemilkLabel>
+  <MilkCum.HindmilkLabel>Hindmilk {0}</MilkCum.HindmilkLabel>
+  <MilkCum.ForemilkInspect>Foremilk: light and hydrating, extra thirst relief</MilkCum.ForemilkInspect>
+  <MilkCum.HindmilkInspect>Hindmilk: rich and creamy, bonus nutrition and comfort</MilkCum.HindmilkInspect>
+  <MilkCum.MaternalEmergencyLetdownMote>Emergency letdown</MilkCum.MaternalEmergencyLetdownMote>
+  <MilkCum.PiercingHealPausedByPump>{0}'s nipple piercing is still healing; pumping with the opening closed pauses healing.</MilkCum.PiercingHealPausedByPump>
   <MilkCum.FluidAccessExtBedsideConflict>Remainder occupied by: {0}</MilkCum.FluidAccessExtBedsideConflict>
   <MilkCum.RestrictDisabledNoAuthTip>Disabled: actor lacks permission, part is locked, or restricted by rule.</MilkCum.RestrictDisabledNoAuthTip>
   <MilkCum.FluidAccessPumpPauseReason>Pause reason: {0}</MilkCum.FluidAccessPumpPauseReason>

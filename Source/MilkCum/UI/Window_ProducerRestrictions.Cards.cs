@@ -79,6 +79,14 @@ public partial class Window_ProducerRestrictions
     static Vector2 detailDeviceScroll;
     static bool detailScrollNeeded;
 
+    public static void ClearTransientCaches()
+    {
+        detailHealthScroll = Vector2.zero;
+        detailLockScroll = Vector2.zero;
+        detailDeviceScroll = Vector2.zero;
+        detailScrollNeeded = false;
+    }
+
     void ToggleFocus(FluidAccessPartFocus next)
     {
         if (focus == next && detailExpanded)
@@ -205,17 +213,62 @@ public partial class Window_ProducerRestrictions
         if (!hung && wearNanoScratch.Count == 0 && !assimRem && !hasReadOnly)
             return y;
 
-        float rowH = hung ? 70f : 30f;
+        // 动态计算穿戴胶囊换行高度，防止英文长串或挂袋行被裁切
+        GameFont old = Text.Font;
+        Text.Font = GameFont.Tiny;
+        float pillH = 22f;
+        float lineW = inRect.width - 12f;
+        float rightReserve = hung ? 0f : 80f;
+        float measureX = 6f;
         int wrapRows = 1;
-        float estW = 6f;
-        for (int i = 0; i < wearNanoScratch.Count; i++)
+        void MeasurePill(string lab)
         {
-            string lab = wearNanoScratch[i].LabelCap;
-            estW += Mathf.Min(inRect.width * 0.42f, Text.CalcSize(lab).x + 14f) + 6f;
-            if (estW > inRect.width - 80f) { wrapRows++; estW = 6f; }
+            float pw = Mathf.Min(lineW * 0.45f, Text.CalcSize(lab).x + 14f);
+            if (measureX + pw > inRect.width - 6f - rightReserve && measureX > 6.5f)
+            {
+                wrapRows++;
+                measureX = 6f;
+            }
+            measureX += pw + 6f;
         }
-        if (assimRem || hasReadOnly) wrapRows = Mathf.Max(wrapRows, 1);
-        float h = hung ? rowH : 26f * wrapRows + 8f;
+        for (int i = 0; i < wearNanoScratch.Count; i++)
+            MeasurePill(wearNanoScratch[i].LabelCap);
+        if (wearNanoScratch.Count == 0 && assimRem)
+        {
+            string lab = s.FullyAssimilated
+                ? "MilkCum.FluidAccessFullyLatexBadge".Translate()
+                : "MilkCum.FluidAccessAssimDoing.WithProgress".Translate(s.AssimProgress.ToStringPercent());
+            MeasurePill(lab);
+        }
+        if (Comp_PortableBreastPump.GetWornBreastPump(producer) != null)
+            MeasurePill("MilkCum.FluidAccessWearBadgeBreastPump".Translate());
+        if (Comp_PortableGenitalPumpBase.GetWornGenitalPump(producer, lockedOnly: false) != null)
+            MeasurePill("MilkCum.FluidAccessWearBadgeGenitalPump".Translate());
+        if (CatheterUtility.GetWornCatheterComp(producer) != null)
+            MeasurePill("MilkCum.FluidAccessWearBadgeCatheter".Translate());
+        Apparel belt = FindWornChastityBelt();
+        if (belt != null)
+        {
+            string beltLab = "MilkCum.FluidAccessWearBadgeChastity".Translate();
+            if (Comp_LockableApparel.IsLockedApparel(belt)) beltLab = "🔒 " + beltLab;
+            MeasurePill(beltLab);
+        }
+        Apparel cage = FindWornCage();
+        if (cage != null && belt == null)
+        {
+            string cageLab = "MilkCum.FluidAccessWearBadgeCage".Translate();
+            if (Comp_LockableApparel.IsLockedApparel(cage)) cageLab = "🔒 " + cageLab;
+            MeasurePill(cageLab);
+        }
+        if (FindWornExternalAnalPlug() != null)
+            MeasurePill("MilkCum.FluidAccessWearBadgeAnalPlug".Translate());
+        Apparel chainHarness = FindWornApparelDef("S16_ChainHarnessA");
+        if (chainHarness != null) MeasurePill(chainHarness.LabelCap);
+        Apparel nipCuffs = FindWornApparelDef("S16_NippleWristCuffs");
+        if (nipCuffs != null) MeasurePill(nipCuffs.LabelCap);
+
+        float pillsH = wrapRows * (pillH + 4f) + 4f;
+        float h = hung ? Mathf.Max(70f, pillsH + 40f) : Mathf.Max(30f, pillsH);
 
         Rect row = new(inRect.x, y, inRect.width, h);
         bool active = focus == FluidAccessPartFocus.Wear && detailExpanded;
@@ -229,17 +282,13 @@ public partial class Window_ProducerRestrictions
             GUI.color = oldB;
         }
 
-        GameFont old = Text.Font;
-        Text.Font = GameFont.Tiny;
         float x = row.x + 6f;
         float py = row.y + 4f;
-        float pillH = 22f;
-        float lineW = row.width - 12f;
 
         void PlacePill(string lab, Color col, bool click, Apparel nanoApparel)
         {
             float pw = Mathf.Min(lineW * 0.45f, Text.CalcSize(lab).x + 14f);
-            if (x + pw > row.xMax - 6f) { x = row.x + 6f; py += pillH + 4f; }
+            if (x + pw > row.xMax - 6f - rightReserve && x > row.x + 6.5f) { x = row.x + 6f; py += pillH + 4f; }
             Rect pr = new(x, py, pw, pillH);
             DrawTinyPill(pr, lab, col);
             if (click && Widgets.ButtonInvisible(pr))
@@ -268,7 +317,6 @@ public partial class Window_ProducerRestrictions
             PlacePill("MilkCum.FluidAccessWearBadgeGenitalPump".Translate(), ColReadOnlyBadge, false, null);
         if (CatheterUtility.GetWornCatheterComp(producer) != null)
             PlacePill("MilkCum.FluidAccessWearBadgeCatheter".Translate(), ColReadOnlyBadge, false, null);
-        Apparel belt = FindWornChastityBelt();
         if (belt != null)
         {
             string beltLab = "MilkCum.FluidAccessWearBadgeChastity".Translate();
@@ -276,7 +324,6 @@ public partial class Window_ProducerRestrictions
                 beltLab = "🔒 " + beltLab;
             PlacePill(beltLab, ColReadOnlyBadge, false, null);
         }
-        Apparel cage = FindWornCage();
         if (cage != null && belt == null)
         {
             string cageLab = "MilkCum.FluidAccessWearBadgeCage".Translate();
@@ -286,10 +333,8 @@ public partial class Window_ProducerRestrictions
         }
         if (FindWornExternalAnalPlug() != null)
             PlacePill("MilkCum.FluidAccessWearBadgeAnalPlug".Translate(), ColReadOnlyBadge, false, null);
-        Apparel chainHarness = FindWornApparelDef("S16_ChainHarnessA");
         if (chainHarness != null)
             PlacePill(chainHarness.LabelCap, ColReadOnlyBadge, false, null);
-        Apparel nipCuffs = FindWornApparelDef("S16_NippleWristCuffs");
         if (nipCuffs != null)
             PlacePill(nipCuffs.LabelCap, ColReadOnlyBadge, false, null);
 
@@ -412,13 +457,14 @@ public partial class Window_ProducerRestrictions
         float headH = 22f;
         bool isWear = focus == FluidAccessPartFocus.Wear;
         bool showCtrl = !isWear && PartControlBarVisible(s);
-        float ctrlH = showCtrl ? (PartControlBarNeedsSecondRow() ? 82f : 52f) : 0f;
+        float ctrlH = showCtrl ? (PartControlBarNeedsSecondRow(s) ? 82f : 52f) : 0f;
 
         float colH;
         if (isWear)
         {
-            // #5 活体衣三栏动态算高，避免新增总锁/无菌袋按钮溢出（含总锁按钮 26f）
-            float extraMaster = s.Nano != null && s.Nano.IsHololocked && s.Nano.Suit != null ? 26f : 0f;
+            // #5 活体衣三栏动态算高，避免新增总锁/无菌袋按钮溢出（含总锁按钮 26f）；跟随当前焦点衣物 WearFocusNano
+            Comp_NanoBodysuit wearNano = WearFocusNano(s) ?? s.Nano;
+            float extraMaster = wearNano != null && wearNano.IsHololocked && wearNano.Suit != null ? 26f : 0f;
             float extraBag = extraMaster;
             colH = Mathf.Max(WearDetailExpandedH - headH - pad * 2f - 8f, 180f + extraBag);
         }
@@ -507,7 +553,7 @@ public partial class Window_ProducerRestrictions
 
     string CurrentFocusPill(FluidAccessSnapshot s) => focus switch
     {
-        FluidAccessPartFocus.Wear => s.Nano != null && s.Nano.IsHololocked
+        FluidAccessPartFocus.Wear => (WearFocusNano(s) ?? s.Nano) is { IsHololocked: true }
             ? "MilkCum.FluidAccessWearPillLocked".Translate()
             : "MilkCum.FluidAccessWearPillUnlocked".Translate(),
         FluidAccessPartFocus.Breasts => s.BreastPill,
@@ -521,7 +567,7 @@ public partial class Window_ProducerRestrictions
 
     bool CurrentFocusPillOk(FluidAccessSnapshot s) => focus switch
     {
-        FluidAccessPartFocus.Wear => s.Nano == null || !s.Nano.IsHololocked,
+        FluidAccessPartFocus.Wear => (WearFocusNano(s) ?? s.Nano) is not { IsHololocked: true },
         FluidAccessPartFocus.Breasts => s.BreastPillOk,
         FluidAccessPartFocus.Genitals => s.GenitalPillOk,
         FluidAccessPartFocus.GenitalsSemen => s.GenitalSemenPillOk,
@@ -777,7 +823,7 @@ public partial class Window_ProducerRestrictions
         y += 20f;
 
         // 控件盒子 (.nc-box)
-        Rect box = new(panel.x + pad, y, panel.width - pad * 2f, PartControlBarNeedsSecondRow() ? 60f : 30f);
+        Rect box = new(panel.x + pad, y, panel.width - pad * 2f, PartControlBarNeedsSecondRow(s) ? 60f : 30f);
         DrawColoredBox(box, ColCtrlBoxBg, ColCtrlBoxBorder);
         float x = box.x + 6f;
         float by = box.y + 4f;
@@ -820,12 +866,18 @@ public partial class Window_ProducerRestrictions
             }
             x += 68f;
 
+            bool canControl = !partLocked || MilkCum.Milk.Permissions.BodyPortResolver.IsAuthorizedKeyholder(actor, producer, MilkCum.Milk.Data.UnifiedBodyPort.Breasts);
             string pumpLab = pumpOn ? "MilkCum.FluidAccessBreastPumpOnShort".Translate() : "MilkCum.FluidAccessBreastPumpOffShort".Translate();
             Rect pumpRect = new(x, by, 64f, bh);
             if (open)
             {
                 DrawStyledButton(pumpRect, pumpLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
                 TooltipHandler.TipRegion(pumpRect, "MilkCum.FluidAccessPumpBlockedByOpenTip".Translate());
+            }
+            else if (!canControl)
+            {
+                DrawStyledButton(pumpRect, pumpLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
+                TooltipHandler.TipRegion(pumpRect, "MilkCum.FluidAccessLockedNeedKeyholder".Translate());
             }
             else if (DrawStyledButton(pumpRect, pumpLab, pumpOn ? BtnOnBg : BtnBaseBg, pumpOn ? BtnOnBorder : BtnBaseBorder, pumpOn ? Color.white : BtnBaseText))
             {
@@ -840,9 +892,15 @@ public partial class Window_ProducerRestrictions
 
             string modeLab = forced ? "MilkCum.FluidAccessPumpForced".Translate() : "MilkCum.FluidAccessPumpBasic".Translate();
             Rect modeRect = new(x, by, 54f, bh);
-            bool modeEnabled = pumpOn && !open && nano.IsHololocked;
+            bool modeEnabled = pumpOn && !open && nano.IsHololocked && canControl;
             if (!modeEnabled)
+            {
                 DrawStyledButton(modeRect, modeLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
+                if (open) TooltipHandler.TipRegion(modeRect, "MilkCum.FluidAccessPumpBlockedByOpenTip".Translate());
+                else if (!canControl) TooltipHandler.TipRegion(modeRect, "MilkCum.FluidAccessLockedNeedKeyholder".Translate());
+                else if (!nano.IsHololocked) TooltipHandler.TipRegion(modeRect, "MilkCum.FluidAccessForcedNeedMasterLock".Translate());
+                else if (!pumpOn) TooltipHandler.TipRegion(modeRect, "MilkCum.FluidAccessForcedNeedPumpOn".Translate());
+            }
             else if (DrawStyledButton(modeRect, modeLab, forced ? BtnPurpleOnBg : BtnOnBg, forced ? BtnPurpleOnBorder : BtnOnBorder, forced ? BtnPurpleOnText : Color.white))
             {
                 MilkCum.Milk.Permissions.AccessExecutor.TryDispatchPartControl(actor, producer, partLocked, () =>
@@ -853,7 +911,7 @@ public partial class Window_ProducerRestrictions
                 }, MilkCum.Milk.Data.UnifiedBodyPort.Breasts);
             }
             x += 58f;
-            DrawAbsorbSwapButton(x, by, bh, genital: false);
+            DrawAbsorbSwapButton(x, by, bh, genital: false, s);
 
         }
         else if (nano != null && IsGenitalsFocus(focus))
@@ -893,12 +951,18 @@ public partial class Window_ProducerRestrictions
             }
             x += 68f;
 
+            bool canControl = !partLocked || MilkCum.Milk.Permissions.BodyPortResolver.IsAuthorizedKeyholder(actor, producer, MilkCum.Milk.Data.UnifiedBodyPort.Genitals);
             string pumpLab = pumpOn ? "MilkCum.FluidAccessGenitalPumpOnShort".Translate() : "MilkCum.FluidAccessGenitalPumpOffShort".Translate();
             Rect pumpRect = new(x, by, 64f, bh);
             if (open)
             {
                 DrawStyledButton(pumpRect, pumpLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
                 TooltipHandler.TipRegion(pumpRect, "MilkCum.FluidAccessPumpBlockedByOpenTip".Translate());
+            }
+            else if (!canControl)
+            {
+                DrawStyledButton(pumpRect, pumpLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
+                TooltipHandler.TipRegion(pumpRect, "MilkCum.FluidAccessLockedNeedKeyholder".Translate());
             }
             else if (DrawStyledButton(pumpRect, pumpLab, pumpOn ? BtnOnBg : BtnBaseBg, pumpOn ? BtnOnBorder : BtnBaseBorder, pumpOn ? Color.white : BtnBaseText))
             {
@@ -913,9 +977,15 @@ public partial class Window_ProducerRestrictions
 
             string modeLab = forced ? "MilkCum.FluidAccessPumpForced".Translate() : "MilkCum.FluidAccessPumpBasic".Translate();
             Rect modeRect = new(x, by, 54f, bh);
-            bool modeEnabled = pumpOn && !open && nano.IsHololocked;
+            bool modeEnabled = pumpOn && !open && nano.IsHololocked && canControl;
             if (!modeEnabled)
+            {
                 DrawStyledButton(modeRect, modeLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
+                if (open) TooltipHandler.TipRegion(modeRect, "MilkCum.FluidAccessPumpBlockedByOpenTip".Translate());
+                else if (!canControl) TooltipHandler.TipRegion(modeRect, "MilkCum.FluidAccessLockedNeedKeyholder".Translate());
+                else if (!nano.IsHololocked) TooltipHandler.TipRegion(modeRect, "MilkCum.FluidAccessForcedNeedMasterLock".Translate());
+                else if (!pumpOn) TooltipHandler.TipRegion(modeRect, "MilkCum.FluidAccessForcedNeedPumpOn".Translate());
+            }
             else if (DrawStyledButton(modeRect, modeLab, forced ? BtnPurpleOnBg : BtnOnBg, forced ? BtnPurpleOnBorder : BtnOnBorder, forced ? BtnPurpleOnText : Color.white))
             {
                 MilkCum.Milk.Permissions.AccessExecutor.TryDispatchPartControl(actor, producer, partLocked, () =>
@@ -926,7 +996,7 @@ public partial class Window_ProducerRestrictions
                 }, MilkCum.Milk.Data.UnifiedBodyPort.Genitals);
             }
             x += 58f;
-            x = DrawAbsorbSwapButton(x, by, bh, genital: true);
+            x = DrawAbsorbSwapButton(x, by, bh, genital: true, s);
             DrawCageSizeButton(box, x, by, bh, s);
 
         }
@@ -1232,8 +1302,10 @@ public partial class Window_ProducerRestrictions
         Widgets.Label(new Rect(card.x + 8f, card.y + 42f, card.width - textRight, 18f), producerLab);
         if (!HasSterileBagInputSource())
         {
+            string noInText = "MilkCum.FluidAccessBagNoInput".Translate();
+            float noInW = Mathf.Min(card.width - 16f, Mathf.Max(160f, Text.CalcSize(noInText).x + 6f));
             GUI.color = DetailGold;
-            Widgets.Label(new Rect(card.xMax - 168f, card.y + 36f, 160f, 18f), "MilkCum.FluidAccessBagNoInput".Translate());
+            Widgets.Label(new Rect(card.xMax - noInW - 8f, card.y + 42f, noInW, 18f), noInText);
             GUI.color = Color.white;
         }
 
@@ -1722,10 +1794,12 @@ public partial class Window_ProducerRestrictions
         return visible;
     }
 
-    bool PartControlBarNeedsSecondRow()
+    bool PartControlBarNeedsSecondRow(FluidAccessSnapshot s)
     {
         if (focus == FluidAccessPartFocus.Breasts && FindAbsorbApparel(genital: false) != null) return true;
-        if (IsGenitalsFocus(focus) && (FindAbsorbApparel(genital: true) != null || FindWornCage() != null))
+        bool hasCage = (focus == FluidAccessPartFocus.GenitalsSemen || focus == FluidAccessPartFocus.Genitals)
+            && s != null && s.HasPenis && FindWornCage() != null;
+        if (IsGenitalsFocus(focus) && (FindAbsorbApparel(genital: true) != null || hasCage))
             return true;
         return false;
     }
@@ -1773,7 +1847,7 @@ public partial class Window_ProducerRestrictions
         {
             Apparel ap = producer.apparel.WornApparel[i];
             if (ap?.def is rjwex.anal_plug_def) return ap;
-            if (ap?.def?.defName == "Cumpilation_Apparel_Plug") return ap;
+            if (ap?.TryGetComp<Cumpilation.Leaking.Comp_SealCum>() != null) return ap;
         }
         return null;
     }
@@ -1789,14 +1863,14 @@ public partial class Window_ProducerRestrictions
         return null;
     }
 
-    float DrawAbsorbSwapButton(float x, float by, float bh, bool genital)
+    float DrawAbsorbSwapButton(float x, float by, float bh, bool genital, FluidAccessSnapshot s = null)
     {
         Apparel ap = FindAbsorbApparel(genital);
         Comp_ApparelFluidAbsorb absorb = ap?.TryGetComp<Comp_ApparelFluidAbsorb>();
         if (absorb == null) return x;
         bool ready = absorb.FillRatio >= 0.75f;
         string lab = genital ? "MilkCum.AbsorbSwapUnderwear".Translate() : "MilkCum.AbsorbSwapPad".Translate();
-        float rowY = PartControlBarNeedsSecondRow() ? by + 28f : by;
+        float rowY = PartControlBarNeedsSecondRow(s) ? by + 28f : by;
         Rect r = new(x, rowY, 96f, bh);
         if (!ready)
         {
@@ -1822,7 +1896,7 @@ public partial class Window_ProducerRestrictions
         bool locked = Comp_LockableApparel.IsLockedApparel(cage);
         bool canKey = !locked || Comp_ChastityCageSize.AnyAccessibleKey(cage, actor);
         string lab = "MilkCum.ChastityCage.SizeGizmo".Translate(Comp_ChastityCageSize.SizeLabel(sizeComp.Size));
-        float rowY = PartControlBarNeedsSecondRow() ? by + 28f : by;
+        float rowY = PartControlBarNeedsSecondRow(s) ? by + 28f : by;
         Rect r = new(x, rowY, 110f, bh);
         if (!canKey)
         {
@@ -1906,6 +1980,23 @@ public partial class Window_ProducerRestrictions
         return false;
     }
 
+    static bool HasWholeWord(string text, string word)
+    {
+        if (text.NullOrEmpty() || word.NullOrEmpty()) return false;
+        int start = 0;
+        while (start <= text.Length - word.Length)
+        {
+            int idx = text.IndexOf(word, start, StringComparison.OrdinalIgnoreCase);
+            if (idx < 0) return false;
+            bool leftOk = idx == 0 || !char.IsLetterOrDigit(text[idx - 1]);
+            int end = idx + word.Length;
+            bool rightOk = end >= text.Length || !char.IsLetterOrDigit(text[end]);
+            if (leftOk && rightOk) return true;
+            start = idx + 1;
+        }
+        return false;
+    }
+
     static Color DetailValueColor(string key, string value)
     {
         if (HasAny(key, "余量已占", "暂停原因", "Remainder occupied", "Pause reason") || HasAny(value, "渗漏", "未密封", "Leaking", "Unsealed"))
@@ -1922,7 +2013,7 @@ public partial class Window_ProducerRestrictions
         if (HasAny(key, "部位锁定", "Part locked") && value.Trim() == "是")
             return DetailOrange;
         if (HasAny(value, "已开口", "可接触", "正常", "运行中", "已激活", "开启", "无菌袋", "床边站", "通电", "已挂",
-                "Open", "Allowed", "Active", "Normal", "Sterile bag", "Bedside", "powered", "On"))
+                "Open", "Allowed", "Active", "Normal", "Sterile bag", "Bedside", "powered") || HasWholeWord(value, "On"))
             return DetailGreen;
         return DetailNeutralColor;
     }

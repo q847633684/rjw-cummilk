@@ -78,12 +78,19 @@ static class Patch_SiblingBondExpansion
     }
 
     [HarmonyPatch(typeof(Pawn), nameof(Pawn.ExitMap))]
-    [HarmonyPostfix]
-    static void PartnerExitMap(Pawn __instance, bool allowedToJoinCaravan, Rot4 rotation)
+    [HarmonyPrefix]
+    static void PartnerExitMap_Prefix(Pawn __instance, out Map __state)
     {
-        if (__instance == null || __instance.Dead) return;
+        __state = __instance?.Map;
+    }
+
+    [HarmonyPatch(typeof(Pawn), nameof(Pawn.ExitMap))]
+    [HarmonyPostfix]
+    static void PartnerExitMap(Pawn __instance, Map __state, bool allowedToJoinCaravan, Rot4 rotation)
+    {
+        if (__instance == null || __instance.Dead || __state == null) return;
         if (!SiblingBondUtility.TryGetAdultSiblingPartner(__instance, out Pawn partner)) return;
-        if (partner.Map != __instance.Map || partner.Destroyed) return;
+        if (!partner.Spawned || partner.Map != __state || partner.Destroyed) return;
         if (!SiblingBondState.IsContractActive(__instance, partner)) return;
         partner.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_SiblingPartnerLeaving, __instance);
         Messages.Message("MilkCum.SiblingBond.PartnerLeaving".Translate(partner.LabelShort, __instance.LabelShort),

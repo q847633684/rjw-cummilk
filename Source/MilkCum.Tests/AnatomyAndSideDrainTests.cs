@@ -73,4 +73,28 @@ public class AnatomyAndSideDrainTests
         Assert.Equal(5f, AnatomyRoutingMath.RjwFluidPerUnit * AnatomyRoutingMath.RjwFluidToGirlCumMlFactor, 4);
         Assert.Equal(500f, AnatomyRoutingMath.MilkBottleMl, 4);
     }
+
+    [Fact]
+    public void Batch4A_ChamberCaps_UterusCurve_HourlyRates_And_OneToOneToOne()
+    {
+        Assert.Equal(100f, AnatomyRoutingMath.ComputeUterusCapacityMl(0f), 4);
+        Assert.Equal(5000f, AnatomyRoutingMath.ComputeUterusCapacityMl(1f), 4);
+        Assert.InRange(AnatomyRoutingMath.ComputeUterusCapacityMl(0.5f), 1300f, 1350f);
+
+        Assert.Equal(40f, AnatomyRoutingMath.ComputeSharedChamberRemainingMl(100f, 40f, 20f), 4);
+        Assert.Equal(0f, AnatomyRoutingMath.ComputeSharedChamberRemainingMl(100f, 80f, 50f), 4);
+
+        AnatomyRoutingMath.ResolveHourlyRates(false, false, out float t0, out float a0);
+        Assert.Equal(100f, t0, 4);
+        Assert.Equal(80f, a0, 4);
+        AnatomyRoutingMath.ResolveHourlyRates(true, false, out float t1, out float a1);
+        Assert.Equal(300f, t1, 4);
+        Assert.Equal(280f, a1, 4);
+        AnatomyRoutingMath.ResolveHourlyRates(true, true, out float t2, out float a2);
+        Assert.Equal(400f, t2, 4);
+        Assert.Equal(480f, a2, 4);
+
+        Assert.Equal(0.85f, AnatomyRoutingMath.FluidMlToAssimilationHp(500f, 500f, 0.85f), 4);
+        Assert.Equal(0.002f, AnatomyRoutingMath.FluidMlToAssimilationHp(10f, 10f, 0.002f), 5);
+    }
 }

@@ -79,15 +79,28 @@ public static class GeneticPatches
             }
             LogUtility.DebugInfo($"Calculating Biotech gene inheritance for the children of {pawn.LabelShort} and {father.LabelShort}");
             List<GeneDef> genesListForReading = geneSet.GenesListForReading;
+            // 14.5：与 RJW 路径统一保留第三代基因（完整扫描后再移除重抽）
+            var tier3Strong = DefDatabase<GeneDef>.GetNamed("ACI_Strong_Blood_Gen3", false);
+            var tier3Inbred = DefDatabase<GeneDef>.GetNamed("ACI_Inbred_Gen3", false);
+            GeneDef keptTier3 = null;
+            for (int i = 0; i < genesListForReading.Count; i++)
+            {
+                GeneDef g = genesListForReading[i];
+                if (g != null && (g == tier3Strong || g == tier3Inbred))
+                {
+                    keptTier3 = g;
+                    break;
+                }
+            }
             genesListForReading.RemoveAll(BloodlineUtility.IsVanillaInbredGene);
             genesListForReading.RemoveAll(BloodlineUtility.IsBloodlineGeneDef);
             ACIModSettings settings = ACIMod.Settings;
-            if (settings == null)
+            if (settings == null && keptTier3 == null)
             {
                 return;
             }
-            InheritanceCalculator inheritanceCalculator = new InheritanceCalculator();
-            GeneDef bloodlineGeneToAssign = inheritanceCalculator.GetBloodlineGeneToAssign(pawn, father, settings.enableInbredGene, settings.enableStrongBloodGene, settings.inheritanceMode, ACIMod.PreceptHandler);
+            GeneDef bloodlineGeneToAssign = keptTier3
+                ?? new InheritanceCalculator().GetBloodlineGeneToAssign(pawn, father, settings.enableInbredGene, settings.enableStrongBloodGene, settings.inheritanceMode, ACIMod.PreceptHandler);
 
             if (bloodlineGeneToAssign != null)
             {

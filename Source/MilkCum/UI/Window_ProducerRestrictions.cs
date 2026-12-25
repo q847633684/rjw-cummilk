@@ -241,6 +241,8 @@ public partial class Window_ProducerRestrictions : Window
         {
             FluidAccessPartFocus.Breasts => "MilkCum.FluidAccessScopeBreasts".Translate(),
             FluidAccessPartFocus.Genitals => "MilkCum.FluidAccessScopeGenitals".Translate(),
+            FluidAccessPartFocus.GenitalsSemen => "MilkCum.FluidAccessScopeGenitalsSemen".Translate(),
+            FluidAccessPartFocus.GenitalsVagina => "MilkCum.FluidAccessScopeGenitalsVagina".Translate(),
             FluidAccessPartFocus.Bladder => "MilkCum.FluidAccessScopeBladder".Translate(),
             FluidAccessPartFocus.Anus => "MilkCum.FluidAccessScopeAnus".Translate(),
             FluidAccessPartFocus.Wear => "MilkCum.FluidAccessScopeWear".Translate(),
@@ -404,8 +406,9 @@ public partial class Window_ProducerRestrictions : Window
             {
                 List<Pawn> consumeList = mode == ConsumeLabelMode.Cum ? comp.allowedCumConsumers : comp.allowedConsumers;
                 bool cumOnly = mode == ConsumeLabelMode.Cum;
-                bool cForceOn = cumOnly ? cumForceOn : (bothOverview ? ((hasLock || genitalLock) && (forceLockOn || cumForceOn)) : forceLockOn);
-                bool cForceClosed = cumOnly ? cumForceClosed : (bothOverview ? ((hasLock && genitalLock) && !cForceOn) : forceClosed);
+                // 奶消费列表（含总览 Both）仅按胸锁判定，与实际奶白名单分离规则对齐
+                bool cForceOn = cumOnly ? cumForceOn : forceLockOn;
+                bool cForceClosed = cumOnly ? cumForceClosed : forceClosed;
                 DrawCheckColumn(new Rect(boxX, row.y + 3f, 24f, 24f), consumeList, p,
                     IsConsumerCandidate(p) || (consumeList?.Contains(p) ?? false),
                     lockOverride: cForceOn || cForceClosed,

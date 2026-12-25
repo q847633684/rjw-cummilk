@@ -30,6 +30,8 @@ public class CompShowProducer : ThingComp
     public PawnKindDef producerKind;
     /// <summary>挤出时奶质量 0~1；&lt;0 表示未启用/未记录。</summary>
     public float milkQuality = -1f;
+    /// <summary>双池玩法 1：前奶/后奶比例（-1 未记录；0 纯前奶清淡补水 .. 1 纯后奶高脂营养）。</summary>
+    public float hindmilkRatio = -1f;
     /// <summary>产后初乳窗内盖章。</summary>
     public bool isColostrum;
     /// <summary>异种风味起源。</summary>
@@ -48,6 +50,22 @@ public class CompShowProducer : ThingComp
         base.PostIngested(ingester);
         // OPT-03：原 Patch_PostIngested_PartnerAteMyProduct 全局补丁收敛为 CompShowProducer 原生重写。
         if (ingester == null) return;
+        // 双池玩法 1：前奶额外解渴（DBH +35%）；后奶额外营养（最多 +20%）与舒适心情
+        if (hindmilkRatio >= 0f && !FluidRecipeExtender.IsExtendedMeal(parent))
+        {
+            if (hindmilkRatio <= 0.20f)
+            {
+                MilkCum.Compat.DubsBadHygieneCompat.RestoreThirstForForemilk(ingester, 0.35f);
+            }
+            else if (hindmilkRatio >= 0.65f)
+            {
+                float baseNut = parent?.def?.ingestible?.CachedNutrition ?? 0f;
+                if (baseNut > 0f && ingester.needs?.food != null)
+                    ingester.needs.food.CurLevel = UnityEngine.Mathf.Min(ingester.needs.food.MaxLevel, ingester.needs.food.CurLevel + baseNut * 0.20f * hindmilkRatio);
+                if (ingester.RaceProps.Humanlike && ingester.needs?.mood?.thoughts?.memories != null && MilkCumDefOf.MilkCum_HindmilkSatisfied != null)
+                    ingester.needs.mood.thoughts.memories.TryGainMemory(MilkCumDefOf.MilkCum_HindmilkSatisfied);
+            }
+        }
         // 动物舔食不触发人类产主「陌生人喝了我的奶」社交羞耻
         if (!ingester.RaceProps.Humanlike) return;
         if (FluidRecipeExtender.IsExtendedMeal(parent)) return;
@@ -161,6 +179,7 @@ public class CompShowProducer : ThingComp
         Scribe_References.Look(ref producer, "ProducerPawn", saveDestroyedThings: true);
         Scribe_Defs.Look(ref producerKind, "ProducerKind");
         Scribe_Values.Look(ref milkQuality, "MilkCum.MilkQuality", -1f);
+        Scribe_Values.Look(ref hindmilkRatio, "MilkCum.HindmilkRatio", -1f);
         Scribe_Values.Look(ref isColostrum, "MilkCum.IsColostrum", false);
         Scribe_Values.Look(ref flavorOrigin, "MilkCum.FlavorOrigin", MilkFlavorOrigin.None);
         Scribe_Values.Look(ref craftedAtTick, "MilkCum.CraftedAtTick", -1);
@@ -177,6 +196,7 @@ public class CompShowProducer : ThingComp
         other.producer = producer;
         other.producerKind = producerKind;
         other.milkQuality = milkQuality;
+        other.hindmilkRatio = hindmilkRatio;
         other.isColostrum = isColostrum;
         other.flavorOrigin = flavorOrigin;
         other.craftedAtTick = craftedAtTick;
@@ -204,6 +224,13 @@ public class CompShowProducer : ThingComp
             label = "SomeonesRoom".Translate().Replace("{PAWN_labelShort}", producer.LabelShort).Replace("{1}", label);
         if (isColostrum)
             label = "MilkCum.ColostrumLabel".Translate(label);
+        if (hindmilkRatio >= 0f)
+        {
+            if (hindmilkRatio <= 0.20f)
+                label = "MilkCum.ForemilkLabel".Translate(label);
+            else if (hindmilkRatio >= 0.65f)
+                label = "MilkCum.HindmilkLabel".Translate(label);
+        }
         if (flavorOrigin != MilkFlavorOrigin.None)
             label = FlavorLabelKey().Translate(label);
         if (milkQuality >= 0f && MilkCumSettings.enableMilkQuality)
@@ -269,17 +296,32 @@ public class CompShowProducer : ThingComp
         base.PreAbsorbStack(otherStack, count);
         var other = otherStack?.TryGetComp<CompShowProducer>();
         if (other == null) return;
-        if (milkQuality < 0f || other.milkQuality < 0f) return;
         int total = parent.stackCount + count;
         if (total <= 0) return;
-        milkQuality = (milkQuality * parent.stackCount + other.milkQuality * count) / total;
+        if (milkQuality >= 0f && other.milkQuality >= 0f)
+            milkQuality = (milkQuality * parent.stackCount + other.milkQuality * count) / total;
+        if (hindmilkRatio >= 0f && other.hindmilkRatio >= 0f)
+            hindmilkRatio = (hindmilkRatio * parent.stackCount + other.hindmilkRatio * count) / total;
+        else if (hindmilkRatio < 0f && other.hindmilkRatio >= 0f)
+            hindmilkRatio = other.hindmilkRatio;
     }
+
+    /// <summary>供奶酪/黄油加工读取后奶高脂比例（-1 表示未记录）。</summary>
+    public static float GetHindmilkRatio(Thing milk)
+        => milk?.TryGetComp<CompShowProducer>()?.hindmilkRatio ?? -1f;
 
     public override string CompInspectStringExtra()
     {
         var parts = new System.Collections.Generic.List<string>();
         if (isColostrum)
             parts.Add("MilkCum.ColostrumInspect".Translate());
+        if (hindmilkRatio >= 0f)
+        {
+            if (hindmilkRatio <= 0.20f)
+                parts.Add("MilkCum.ForemilkInspect".Translate());
+            else if (hindmilkRatio >= 0.65f)
+                parts.Add("MilkCum.HindmilkInspect".Translate());
+        }
         if (flavorOrigin != MilkFlavorOrigin.None)
             parts.Add(FlavorInspectKey().Translate());
         if (milkQuality >= 0f && MilkCumSettings.enableMilkQuality)

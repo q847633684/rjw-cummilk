@@ -276,14 +276,33 @@ public class Comp_NanoBodysuit : ThingComp
 
         if (openBreasts || openGenitals || openAnus || openUrethra)
         {
-            var openList = new List<string>(3);
+            var openList = new List<string>(4);
             if (openBreasts) openList.Add("MilkCum.NanoSlitBreasts".Translate());
-            if (openGenitals) openList.Add("MilkCum.NanoSlitGenitals".Translate());
+            if (openGenitals) openList.Add(DynamicGenitalOrificeLabel(Suit?.Wearer));
             if (openAnus) openList.Add("MilkCum.NanoSlitAnus".Translate());
             if (openUrethra) openList.Add("MilkCum.NanoSlitUrethra".Translate());
             s += "\n" + "MilkCum.NanoOpeningsInspect".Translate(string.Join(", ", openList));
         }
         return s;
+    }
+
+    static string DynamicGenitalOrificeLabel(Pawn pawn)
+    {
+        bool hasVagina = false;
+        bool hasPenis = false;
+        if (pawn != null)
+        {
+            try
+            {
+                hasVagina = rjw.Genital_Helper.has_vagina(pawn);
+                hasPenis = rjw.Genital_Helper.has_penis_fertile(pawn) || rjw.Genital_Helper.has_penis_infertile(pawn);
+            }
+            catch { }
+        }
+        if (hasVagina && hasPenis) return "MilkCum.OrificeDualGenitals".Translate();
+        if (hasVagina) return "MilkCum.OrificeVagina".Translate();
+        if (hasPenis) return "MilkCum.OrificePenis".Translate();
+        return "MilkCum.NanoSlitGenitals".Translate();
     }
 
     public bool SetBodyForm(NanoBodyForm form, bool ai, bool byKeyholder = false)
@@ -362,7 +381,7 @@ public class Comp_NanoBodysuit : ThingComp
         return okBody || okHood;
     }
 
-    public bool SetOpening(bool? breasts = null, bool? genitals = null, bool? anus = null, bool ai = false, bool byKeyholder = false, bool? urethra = null)
+    public bool SetOpening(bool? breasts = null, bool? genitals = null, bool? anus = null, bool ai = false, bool byKeyholder = false, bool? urethra = null, Pawn actor = null)
     {
         bool changed = false;
 
@@ -399,20 +418,29 @@ public class Comp_NanoBodysuit : ThingComp
             }
         }
 
+        // 12.7 / 13.8 #3：关口前先检查外部占用设备（已验权）；有带锁外部设备且无钥匙则拦截，未锁设备自动摘除，关口后泵回待机
+        Pawn wearer = Suit?.Wearer;
+        if (breasts == false && openBreasts && !TryClearExternalOccupiersForClose(wearer, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, actor, ai))
+            return false;
+        if (genitals == false && openGenitals && !TryClearExternalOccupiersForClose(wearer, MilkCum.Milk.Data.UnifiedBodyPort.Genitals, actor, ai))
+            return false;
+        if (anus == false && openAnus && !TryClearExternalOccupiersForClose(wearer, MilkCum.Milk.Data.UnifiedBodyPort.Anus, actor, ai))
+            return false;
+        if (urethra == false && openUrethra && !TryClearExternalOccupiersForClose(wearer, MilkCum.Milk.Data.UnifiedBodyPort.Urethra, actor, ai))
+            return false;
+
         if (breasts.HasValue && openBreasts != breasts.Value)
         {
             openBreasts = breasts.Value;
             aiOpenedBreasts = ai && breasts.Value;
-            if (openBreasts)
-                breastPumpMode = NanoPumpMode.Off;
+            breastPumpMode = NanoPumpMode.Off;
             changed = true;
         }
         if (genitals.HasValue && openGenitals != genitals.Value)
         {
             openGenitals = genitals.Value;
             aiOpenedGenitals = ai && genitals.Value;
-            if (openGenitals)
-                genitalPumpMode = NanoPumpMode.Off;
+            genitalPumpMode = NanoPumpMode.Off;
             changed = true;
         }
         if (anus.HasValue && openAnus != anus.Value)
@@ -444,6 +472,51 @@ public class Comp_NanoBodysuit : ThingComp
             Dirty(pawn);
         }
         return true;
+    }
+
+    bool TryClearExternalOccupiersForClose(Pawn wearer, MilkCum.Milk.Data.UnifiedBodyPort port, Pawn actor, bool ai)
+    {
+        var worn = wearer?.apparel?.WornApparel;
+        if (worn == null || worn.Count == 0) return true;
+        List<Apparel> toDrop = null;
+        for (int i = 0; i < worn.Count; i++)
+        {
+            Apparel ap = worn[i];
+            if (ap == null || ap == Suit) continue;
+            if (!ExternalApparelOccupiesPort(ap, port)) continue;
+            bool locked = Comp_LockableApparel.IsLockedApparel(ap)
+                || (ap.def is rjw.bondage_gear_def && ap.TryGetComp<Comp_LockableApparel>() == null);
+            if (locked)
+            {
+                if (ai || actor == null || !MilkCum.RJW.RjwBondageHelper.HasMatchingPhysicalHolokey(actor, ap))
+                    return false;
+                continue;
+            }
+            toDrop ??= new List<Apparel>(2);
+            toDrop.Add(ap);
+        }
+        if (toDrop != null && wearer.Spawned && wearer.Map != null)
+        {
+            for (int i = 0; i < toDrop.Count; i++)
+                wearer.apparel.TryDrop(toDrop[i], out _, wearer.PositionHeld, forbid: false);
+        }
+        return true;
+    }
+
+    static bool ExternalApparelOccupiesPort(Apparel ap, MilkCum.Milk.Data.UnifiedBodyPort port)
+    {
+        if (ap == null || NanoBodysuitUtility.IsNanoSuit(ap)) return false;
+        return port switch
+        {
+            MilkCum.Milk.Data.UnifiedBodyPort.Breasts => ap.TryGetComp<Comp_PortableBreastPump>() != null
+                || MilkCumNippleJewelryHelper.IsMilkCumNippleJewelry(ap.def)
+                || MilkCumNippleJewelryHelper.IsS16ConflictingNippleApparel(ap.def),
+            MilkCum.Milk.Data.UnifiedBodyPort.Genitals => Comp_PortableGenitalPumpBase.GetCompOn(ap, ap.Wearer) != null
+                || ap.TryGetComp<Cumpilation.Leaking.Comp_SealCum>() != null,
+            MilkCum.Milk.Data.UnifiedBodyPort.Anus => ap.def is rjwex.anal_plug_def,
+            MilkCum.Milk.Data.UnifiedBodyPort.Urethra => ap.TryGetComp<MilkCum.Milk.Fluids.Comp_Catheter>() != null,
+            _ => false
+        };
     }
 
     public bool SetBreastPumpMode(NanoPumpMode mode, bool byKeyholder = false)

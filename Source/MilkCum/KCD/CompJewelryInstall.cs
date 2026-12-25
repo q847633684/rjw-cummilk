@@ -213,7 +213,15 @@ namespace KCDsPiercings;
             if (!recipe.Worker.AvailableReport(pawn).Accepted) return;
             var route = recipe.GetModExtension<ChainRouteExtension>();
             if (route == null || !ChainInstallHelper.RouteAvailable(pawn, route.route, parent.def)) return;
-            BodyPartRecord anchor = pawn.RaceProps.body?.AllParts?.Find(p => p.def.defName == "Chest")
+            // 优先挂接真实左右乳头叶节点，回退 Chest / corePart
+            BodyPartRecord anchor = null;
+            if (recipeDefName == "KCD_Attach_Chain_NippleLeft")
+                anchor = MilkCum.Milk.Fluids.RjwBodyPartLookup.LeftNipple != null
+                    ? pawn.RaceProps.body?.AllParts?.Find(p => p.def == MilkCum.Milk.Fluids.RjwBodyPartLookup.LeftNipple) : null;
+            else if (recipeDefName == "KCD_Attach_Chain_NippleRight")
+                anchor = MilkCum.Milk.Fluids.RjwBodyPartLookup.RightNipple != null
+                    ? pawn.RaceProps.body?.AllParts?.Find(p => p.def == MilkCum.Milk.Fluids.RjwBodyPartLookup.RightNipple) : null;
+            anchor ??= pawn.RaceProps.body?.AllParts?.Find(p => p.def.defName == "Chest")
                 ?? pawn.RaceProps.body?.corePart;
             if (anchor == null) return;
             options.Add(new FloatMenuOption(labelKey.Translate(), () => CreateBill(pawn, recipe, anchor, -1)));

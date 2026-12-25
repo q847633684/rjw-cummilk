@@ -193,6 +193,7 @@ public class Building_FuckMachine : Building_Storage
             {
                 defaultLabel = "MilkCum.FM.TankModeToggle".Translate(TankModeLabel()),
                 defaultDesc = "MilkCum.FM.TankModeToggleDesc".Translate(),
+                icon = TexCommand.RearmTrap,
                 action = () =>
                 {
                     tankMode = tankMode == FuckMachineTankMode.Inject
@@ -220,6 +221,7 @@ public class Building_FuckMachine : Building_Storage
             {
                 defaultLabel = IntensityLabel(),
                 defaultDesc = "MilkCum.FM.IntensityDesc".Translate(),
+                icon = TexCommand.Attack,
                 action = () =>
                 {
                     intensityMode = intensityMode switch
@@ -236,6 +238,7 @@ public class Building_FuckMachine : Building_Storage
         {
             defaultLabel = "MilkCum.FM.OrificeToggle".Translate(OrificeLabel(preferredOrifice)),
             defaultDesc = "MilkCum.FM.OrificeToggleDesc".Translate(),
+            icon = TexCommand.Install,
             action = () =>
             {
                 if (Props.allowDualOrifice)

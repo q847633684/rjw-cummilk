@@ -19,6 +19,9 @@ public static class LactatingAddedNutrition
         if (PawnUtility.BodyResourceGrowthSpeed(lact.Pawn) <= 0f) return 0f;
         var milk = lact.Pawn.CompMilkCumMilkable();
         if (milk != null && milk.IsDualStoreFullForNutrition()) return 0f;
+        // 路线 A：上游深层储备（Charge）自身已满时立即停收原版常驻营养费，杜绝乳池慢产时无限漏水扣粮
+        float full = lact.Props?.fullChargeAmount ?? 1f;
+        if (lact.Charge >= full - 1e-4f) return 0f;
         return Mathf.Max(0f, vanillaBase) * basis;
     }
 

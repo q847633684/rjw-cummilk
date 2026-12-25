@@ -298,6 +298,28 @@ public class Comp_PawnAnatomy : ThingComp
         if (!hasAnyTestis) return anyVas ? 0f : 1f;
         return AnatomyRoutingMath.ComputeTestisVitalityScale(anyLeftIntact, anyRightIntact, anyVas);
     }
+
+    /// <summary>综合左右卵巢完好状态返回生育力缩放（双侧均缺 0 / 单侧 0.65 / 双侧完好 1.0）。</summary>
+    public float GetOvaryFertilityScale()
+    {
+        if (nodes == null || nodes.Count == 0) return 1f;
+        bool hasAny = false;
+        bool leftOk = false;
+        bool rightOk = false;
+        for (int i = 0; i < nodes.Count; i++)
+        {
+            var n = nodes[i];
+            if (n == null) continue;
+            if (n.nodeDefName == "MilkCum_Node_LeftOvary") { hasAny = true; if (n.intact) leftOk = true; }
+            else if (n.nodeDefName == "MilkCum_Node_RightOvary") { hasAny = true; if (n.intact) rightOk = true; }
+        }
+        if (!hasAny) return 1f;
+        return AnatomyRoutingMath.ComputeTestisVitalityScale(leftOk, rightOk, false);
+    }
+
+    /// <summary>返回当前孕期子宫容量上限（mL）。</summary>
+    public float GetCurrentUterusCapacityMl()
+        => MilkCum.Milk.Fluids.FluidInfusionUtility.GetChamberCapacityMl(Pawn, MilkCum.Milk.Fluids.FluidInfusionChamber.Womb);
 }
 
 /// <summary>Comp_PawnAnatomy 瞬态缓存（按 pawn.thingIDNumber 索引；读档/新局由 EmTransientCache.ClearAll 清空）。</summary>

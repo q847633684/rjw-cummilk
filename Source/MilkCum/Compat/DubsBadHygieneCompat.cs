@@ -221,6 +221,21 @@ public static partial class DubsBadHygieneCompat
         thirst.CurLevelPercentage = Mathf.Clamp01(thirst.CurLevelPercentage + delta);
     }
 
+    /// <summary>双池玩法 1：前奶高水分额外解渴恢复（默认 +0.35 倍率对应小幅额外补水）。</summary>
+    public static void RestoreThirstForForemilk(Pawn pawn, float bonusFrac = 0.35f)
+    {
+        if (!MilkCumSettings.enableDbhThirstBladder || pawn?.needs == null || bonusFrac <= 0f) return;
+        EnsureResolved();
+        if (_cachedThirstNeedDef == null) return;
+        Need thirst = pawn.needs.TryGetNeed(_cachedThirstNeedDef);
+        if (thirst == null) return;
+        thirst.CurLevelPercentage = Mathf.Clamp01(thirst.CurLevelPercentage + 0.08f * bonusFrac);
+    }
+
+    /// <summary>Batch 4A：DBH 尿意与唯一 MilkCum_Bladder 对齐（1 尿意 = 10 mL）。</summary>
+    public static float BladderUrgeToMl(float urgeAmount)
+        => Mathf.Max(0f, urgeAmount) * MilkCum.Milk.Data.AnatomyRoutingMath.DbhUrgeToMl;
+
     /// <summary>缺水限速：Thirst &lt; 20% 时泌乳流速 ×0.75。</summary>
     public static float GetThirstFlowMultiplier(Pawn pawn)
     {

@@ -28,32 +28,27 @@ public static class RJWGeneInheritancePatches
                     baby.genes = new Pawn_GeneTracker(baby);
                 }
 
-                GeneDef preexistingGene = null;
+                GeneDef keptTier3 = null;
                 GeneDef bloodlineGeneToAssign = null;
+                var tier3BloodlineGeneDef = DefDatabase<GeneDef>.GetNamed("ACI_Strong_Blood_Gen3", false);
+                var tier3InbredGeneDef = DefDatabase<GeneDef>.GetNamed("ACI_Inbred_Gen3", false);
 
-                // Cleanup preexisting bloodline genes
+                // 14.5：清理前先完整扫描全部基因，只要存在任意 Gen3 基因即保留（修复仅看第一个 gene 的漏判）
                 foreach (var gene in baby.genes.GenesListForReading.ToList())
                 {
                     if (BloodlineUtility.IsBloodlineGeneDef(gene.def) || BloodlineUtility.IsVanillaInbredGene(gene.def))
                     {
-                        if (preexistingGene == null)
-                            preexistingGene = gene.def;
+                        if (keptTier3 == null && (gene.def == tier3BloodlineGeneDef || gene.def == tier3InbredGeneDef))
+                            keptTier3 = gene.def;
                         baby.genes.RemoveGene(gene);
                         LogUtility.DebugInfo("Removed bloodline gene " + gene + " from RJW Pregnancy for pawn " + baby.LabelShort);
                     }
                 }
 
-                var tier3BloodlineGeneDef = DefDatabase<GeneDef>.GetNamed("ACI_Strong_Blood_Gen3", false);
-                var tier3InbredGeneDef = DefDatabase<GeneDef>.GetNamed("ACI_Inbred_Gen3", false);
-
                 // Determine the bloodline gene to assign
-                if (tier3BloodlineGeneDef != null && preexistingGene == tier3BloodlineGeneDef)
+                if (keptTier3 != null)
                 {
-                    bloodlineGeneToAssign = tier3BloodlineGeneDef;
-                }
-                else if (tier3InbredGeneDef != null && preexistingGene == tier3InbredGeneDef)
-                {
-                    bloodlineGeneToAssign = tier3InbredGeneDef;
+                    bloodlineGeneToAssign = keptTier3;
                 }
                 else
                 {

@@ -549,7 +549,8 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
             ThingDef milkDef = Pawn.MilkDef();
             if (milkDef != null)
             {
-                float estiItems = CompMilkCumMilkable != null ? totalMilk : Charge;
+                // 路线 A：预计产瓶数与 IsMilkReadyToGather 同口径，读取双库合计当量
+                float estiItems = CompMilkCumMilkable != null ? CompMilkCumMilkable.TotalPoolEquivalent() : Charge;
                 string productLine = "MilkCum.TipProductShort".Translate(
                     milkDef.label,
                     estiItems.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));

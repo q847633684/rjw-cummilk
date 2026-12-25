@@ -8,7 +8,7 @@
         <hediffClass>HediffWithComps</hediffClass>
         <isBad>false</isBad>
         <stages>
-            <li><minSeverity>0</minSeverity><restFallFactorOffset>0.05</restFallFactorOffset></li>
+            <li><minSeverity>0</minSeverity><restFallFactorOffset>-0.05</restFallFactorOffset></li>
         </stages>
         <comps>
             <li Class="HediffCompProperties_Disappears">
@@ -73,7 +73,7 @@
             <li>
                 <minSeverity>0</minSeverity>
                 <becomeVisible>true</becomeVisible>
-                <statOffsets><MentalBreakThreshold>0.04</MentalBreakThreshold></statOffsets>
+                <statOffsets><MentalBreakThreshold>-0.04</MentalBreakThreshold></statOffsets>
             </li>
         </stages>
     </HediffDef>
@@ -110,11 +110,11 @@
         <stages>
             <li>
                 <minSeverity>0.1</minSeverity>
-                <statOffsets><WorkSpeedGlobal>0.04</WorkSpeedGlobal><MentalBreakThreshold>0.03</MentalBreakThreshold></statOffsets>
+                <statOffsets><WorkSpeedGlobal>0.04</WorkSpeedGlobal><MentalBreakThreshold>-0.03</MentalBreakThreshold></statOffsets>
             </li>
             <li>
                 <minSeverity>0.5</minSeverity>
-                <statOffsets><WorkSpeedGlobal>0.08</WorkSpeedGlobal><MentalBreakThreshold>0.05</MentalBreakThreshold></statOffsets>
+                <statOffsets><WorkSpeedGlobal>0.08</WorkSpeedGlobal><MentalBreakThreshold>-0.05</MentalBreakThreshold></statOffsets>
             </li>
         </stages>
         <comps>

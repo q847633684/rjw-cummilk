@@ -167,6 +167,10 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
             {
                 gatherSpeedTick = now / 120;
                 gatherSpeedCache = actor.GetStatValue(StatDefOf.AnimalGatherSpeed) * MilkCum.Compat.IdeoCompat.MilkerSpeedMultiplier(actor);
+                // 双池玩法 4：进入撑大区（Fullness > maxFullness）时高压快挤 +20% 速度
+                var milkCompSpeed = Target?.CompMilkCumMilkable();
+                if (milkCompSpeed != null && milkCompSpeed.maxFullness > 0.01f && milkCompSpeed.Fullness > milkCompSpeed.maxFullness)
+                    gatherSpeedCache *= 1.20f;
             }
             gatherProgress += gatherSpeedCache + (MilkBuilding?.SpeedOffset() ?? 0f);
             if (MilkBuilding != null && (MilkBuilding.def == MilkCumDefOf.MilkCum_MilkingElectric

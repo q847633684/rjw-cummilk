@@ -68,4 +68,41 @@ public class DualMilkStoreMathTests
         Assert.Equal(0f, c, precision: 5);
         Assert.True(p <= 0.01f + DualMilkStoreMath.Epsilon);
     }
+
+    [Fact]
+    public void ComputeChargeRelease_RespectsRoomAndCharge()
+    {
+        DualMilkStoreMath.ComputeChargeRelease(
+            chargeNutrition: 0.17f, roomPoolUnits: 0.5f, perUnit: 0.85f,
+            nonFood: false, maxReleasePoolUnits: 0.4f,
+            out float used, out float added);
+        Assert.Equal(0.2f, added, precision: 4); // 0.17 / 0.85 = 0.2
+        Assert.Equal(0.17f, used, precision: 4);
+
+        DualMilkStoreMath.ComputeChargeRelease(
+            chargeNutrition: 2f, roomPoolUnits: 0.15f, perUnit: 0.85f,
+            nonFood: false, maxReleasePoolUnits: 0.4f,
+            out float used2, out float added2);
+        Assert.Equal(0.15f, added2, precision: 4);
+        Assert.True(used2 <= 2f);
+    }
+
+    [Fact]
+    public void CapDrainByWithdrawalStock_CapsLargeWantNotSmallWant()
+    {
+        // 大 want（全抽 10）在 0.85 效率下被封顶至可用库存 2 * 0.85 = 1.7
+        Assert.Equal(1.7f, DualMilkStoreMath.CapDrainByWithdrawalStock(10f, 2f, 0.85f), precision: 4);
+        // 小 want（婴儿吸 0.3）不被误扣
+        Assert.Equal(0.3f, DualMilkStoreMath.CapDrainByWithdrawalStock(0.3f, 2f, 0.85f), precision: 4);
+    }
+
+    [Fact]
+    public void ComputeHindmilkRatio_HighFillIsForemilk_LowFillIsHindmilk()
+    {
+        float fore = DualMilkStoreMath.ComputeHindmilkRatio(0.8f, 0.6f);
+        float hind = DualMilkStoreMath.ComputeHindmilkRatio(0.3f, 0.1f);
+        Assert.InRange(fore, 0f, 0.15f);
+        Assert.InRange(hind, 0.75f, 1f);
+        Assert.True(hind > fore);
+    }
 }

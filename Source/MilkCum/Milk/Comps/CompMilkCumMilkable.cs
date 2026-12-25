@@ -241,6 +241,10 @@ public partial class CompMilkCumMilkable : CompMilkable
     private int lastFullPoolLetterTick = -1;
     /// <summary>四层模型（阶段3.2）：组织适应导致的容量增量 ≥0，maxFullness = 基础容量 + 本值。</summary>
     private float capacityAdaptation;
+    /// <summary>双池玩法 2：按侧独立组织适应增量（偏心喂养/挤奶不对称发育）。</summary>
+    private Dictionary<string, float> capacityAdaptationBySide;
+    /// <summary>双池玩法 5：母性应激喷乳上次触发 tick（12h 冷却 = 30000 ticks）。</summary>
+    internal int lastEmergencyLetdownTick = -1;
     /// <summary>药物泌乳状态缓存（负担/增益组合 stamp 见 LactationMaintain）。</summary>
     private bool cachedWasLactatingWithDrugInduced = false;
     /// <summary>增产药 ActiveMammaries 缓存；消退且仍泌乳 → 停药窗。</summary>
@@ -514,6 +518,13 @@ public partial class CompMilkCumMilkable : CompMilkable
         Scribe_Values.Look(ref ticksFullPool, "PoolTicksFull", 0);
         Scribe_Values.Look(ref lastFullPoolLetterTick, "PoolLastFullPoolLetterTick", -1);
         Scribe_Values.Look(ref capacityAdaptation, "MilkCum.CapacityAdaptation", 0f);
+        Scribe_Collections.Look(ref capacityAdaptationBySide, "MilkCum.CapacityAdaptationBySide", LookMode.Value, LookMode.Value);
+        Scribe_Values.Look(ref lastEmergencyLetdownTick, "MilkCum.LastEmergencyLetdownTick", -1);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            capacityAdaptationBySide ??= new Dictionary<string, float>();
+            // 旧档仅有标量 capacityAdaptation 时，留待首次池更新或 GetSideAdaptation 迁移
+        }
         Scribe_Values.Look(ref gatherCarryover, "MilkCum.GatherCarryover", 0f);
         Scribe_Values.Look(ref pendingAddedNutritionCredit, "MilkCum.PendingAddedNutritionCredit", 0f);
         Scribe_Values.Look(ref lactationBirthTick, "MilkCum.LactationBirthTick", -1);
@@ -1089,21 +1100,42 @@ public partial class CompMilkCumMilkable : CompMilkable
             : Mathf.Max(0.01f, p.GetLeftBreastCapacityFactor() + p.GetRightBreastCapacityFactor());
         if (MilkCumSettings.enableTissueAdaptation)
         {
-            float effectiveMax = baseMax + capacityAdaptation;
-            float P = effectiveMax > 0f ? Mathf.Clamp01(Fullness / effectiveMax) : 0f;
+            capacityAdaptationBySide ??= new Dictionary<string, float>();
+            // 旧档迁移：若字典为空而旧标量 > 0，按容量比例迁入各侧
+            if (capacityAdaptationBySide.Count == 0 && capacityAdaptation > 1e-4f && tickEntries.Count > 0)
+            {
+                for (int i = 0; i < tickEntries.Count; i++)
+                {
+                    string mk = tickEntries[i].Key;
+                    if (!string.IsNullOrEmpty(mk))
+                        capacityAdaptationBySide[mk] = capacityAdaptation * (tickEntries[i].Capacity / baseMax);
+                }
+            }
             float step = 60f / 60000f; // 每 60 tick = 0.001 游戏日
-            float theta = Mathf.Max(0f, MilkCumSettings.adaptationTheta);
-            float omega = Mathf.Max(0f, MilkCumSettings.adaptationOmega);
+            float baseTheta = Mathf.Max(0f, MilkCumSettings.adaptationTheta);
+            float baseOmega = Mathf.Max(0f, MilkCumSettings.adaptationOmega);
             TissueAdaptationExternalMods.GetThetaOmegaMultipliers(p, out float extT, out float extO);
-            theta *= extT;
-            omega *= extO;
+            baseTheta *= extT;
+            baseOmega *= extO;
             if (Find.TickManager.TicksGame < gatherAdaptBiasUntilTick)
-                theta *= gatherAdaptThetaMult;
-            // 锁罩高压：加速组织适应（见 记忆库/逻辑.md §12.17）
-            if (MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(p) && P >= 0.85f)
-                theta *= 1.4f;
-            capacityAdaptation += step * (theta * Mathf.Max(P - 0.85f, 0f) - omega * (1f - P));
-            capacityAdaptation = Mathf.Clamp(capacityAdaptation, 0f, GetAdaptationCapacityCap(baseMax));
+                baseTheta *= gatherAdaptThetaMult;
+            bool breastLocked = MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(p);
+            float sumAdapt = 0f;
+            for (int i = 0; i < tickEntries.Count; i++)
+            {
+                var e = tickEntries[i];
+                if (string.IsNullOrEmpty(e.Key)) continue;
+                float curAdapt = capacityAdaptationBySide.TryGetValue(e.Key, out float av) ? av : 0f;
+                float sideEffMax = Mathf.Max(0.01f, e.Capacity + curAdapt);
+                float sideP = Mathf.Clamp01(GetFullnessForKey(e.Key) / sideEffMax);
+                float theta = baseTheta;
+                if (breastLocked && sideP >= 0.85f) theta *= 1.4f;
+                curAdapt += step * (theta * Mathf.Max(sideP - 0.85f, 0f) - baseOmega * (1f - sideP));
+                curAdapt = Mathf.Clamp(curAdapt, 0f, GetAdaptationCapacityCap(e.Capacity));
+                capacityAdaptationBySide[e.Key] = curAdapt;
+                sumAdapt += curAdapt;
+            }
+            capacityAdaptation = Mathf.Clamp(sumAdapt, 0f, GetAdaptationCapacityCap(baseMax));
         }
         maxFullness = baseMax + capacityAdaptation;
         RefreshLactationFoodMaxBonus();

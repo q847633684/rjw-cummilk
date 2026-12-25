@@ -91,9 +91,25 @@ public static class Patch_NanoBodysuitStartJob
 
     public static void Postfix(Pawn_JobTracker __instance, Job newJob)
     {
-        if (__instance == null || newJob == null) return;
+        if (__instance == null || newJob?.def == null) return;
         Pawn pawn = _pawnField(__instance);
         if (pawn == null || pawn.CurJob != newJob) return;
-        NanoBodysuitUtility.NotifyJobStarting(pawn, newJob);
+        // 12.6：经统一外部任务开口桥接入（无喂食机豁免）
+        var ports = MilkCum.Milk.Data.UnifiedBodyPort.None;
+        if (NanoBodysuitUtility.NeedsExternalMouthBridge(newJob.def))
+            ports |= MilkCum.Milk.Data.UnifiedBodyPort.Head;
+        if (NanoBodysuitUtility.NeedsExternalToiletBridge(newJob.def))
+            ports |= MilkCum.Milk.Data.UnifiedBodyPort.Urethra | MilkCum.Milk.Data.UnifiedBodyPort.Anus;
+        if (ports != MilkCum.Milk.Data.UnifiedBodyPort.None)
+            MilkCum.Milk.Permissions.ExternalJobOpeningBridge.TryOpenForExternalJob(pawn, pawn, ports, out _);
+        if (NanoBodysuitUtility.NeedsExternalBodyBridge(newJob.def))
+        {
+            const MilkCum.Milk.Data.UnifiedBodyPort bodyPorts = MilkCum.Milk.Data.UnifiedBodyPort.Genitals | MilkCum.Milk.Data.UnifiedBodyPort.Anus;
+            MilkCum.Milk.Permissions.ExternalJobOpeningBridge.TryOpenForExternalJob(pawn, pawn, bodyPorts, out _);
+            if (newJob.targetA.Thing is Pawn tA && tA != pawn)
+                MilkCum.Milk.Permissions.ExternalJobOpeningBridge.TryOpenForExternalJob(pawn, tA, bodyPorts, out _);
+            if (newJob.targetB.Thing is Pawn tB && tB != pawn)
+                MilkCum.Milk.Permissions.ExternalJobOpeningBridge.TryOpenForExternalJob(pawn, tB, bodyPorts, out _);
+        }
     }
 }

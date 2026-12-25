@@ -9,7 +9,7 @@ public class LactationPoolStateTests
     const float Eps = 1e-4f;
 
     [Fact]
-    public void TickGrowth_SurplusFromFullSideFillsOtherBaseCap()
+    public void TickGrowth_LeftFullDoesNotPourIntoRight_AndOverflowsIndependently()
     {
         var s = new LactationPoolState();
         s.SetFrom(left: 1f, right: 0.2f, ticksFull: 0);
@@ -22,29 +22,33 @@ public class LactationPoolStateTests
             stretchCapLeft: 1.5f,
             stretchCapRight: 1.5f);
 
+        // 路线 A 左右独立：左独立撑大到 1.3，右只涨自己的 0.1 到 0.3
         Assert.Equal(0f, overflow, precision: 4);
-        Assert.Equal(1f, s.LeftFullness, precision: 4);
-        Assert.InRange(s.RightFullness, 0.59f, 0.61f); // 0.2 + 0.1 + 0.3 surplus → 0.6
+        Assert.InRange(s.LeftFullness, 1.29f, 1.31f);
+        Assert.InRange(s.RightFullness, 0.29f, 0.31f);
     }
 
     [Fact]
-    public void TickGrowth_DoesNotStretchUntilBothAtBaseCap()
+    public void TickGrowth_SideStretchesAndLeaksIndependentlyOfOtherSide()
     {
         var s = new LactationPoolState();
-        s.SetFrom(left: 1f, right: 0.5f, ticksFull: 0);
+        s.SetFrom(left: 1.4f, right: 0.1f, ticksFull: 0);
 
-        float overflow = s.TickGrowth(
+        float overflow = LactationPoolState.TickGrowth(
+            ref s.LeftFullness, ref s.RightFullness,
             flowLeftPerTick: 0.5f,
             flowRightPerTick: 0f,
             leftBaseCap: 1f,
             rightBaseCap: 1f,
-            stretchCapLeft: 2f,
-            stretchCapRight: 2f);
+            stretchCapLeft: 1.5f,
+            stretchCapRight: 1.5f,
+            out float leakL, out float leakR);
 
-        // 右未达基础：左富余只能填右基础，不能撑大左
-        Assert.Equal(0f, overflow, precision: 4);
-        Assert.Equal(1f, s.LeftFullness, precision: 4);
-        Assert.Equal(1f, s.RightFullness, precision: 4);
+        Assert.Equal(1.5f, s.LeftFullness, precision: 4);
+        Assert.Equal(0.1f, s.RightFullness, precision: 4);
+        Assert.InRange(leakL, 0.39f, 0.41f);
+        Assert.Equal(0f, leakR, precision: 5);
+        Assert.InRange(overflow, 0.39f, 0.41f);
     }
 
     [Fact]
@@ -121,10 +125,10 @@ public class LactationPoolStateTests
             stretchCapLeft: 2f,
             stretchCapRight: 1.2f);
 
-        // 左已在 stretch 顶；右先填到基础 1，两侧都达基础后才可撑右至 1.2
+        // 路线 A 左右独立：左已在 stretch 顶，多余 1.0 直接溢出；右独立先填基础 1 再撑至 1.2，溢出 0.3
         Assert.Equal(2f, s.LeftFullness, precision: 4);
         Assert.InRange(s.RightFullness, 1.19f, 1.21f);
-        Assert.True(overflow >= 0f);
+        Assert.InRange(overflow, 1.29f, 1.31f);
     }
 
     [Fact]

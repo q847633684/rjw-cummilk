@@ -226,6 +226,20 @@ public static class RjwBondageHelper
         return a.TryGetComp<Comp_LockableApparel>() is { IsLocked: true } lc && lc.LockProps.blocksVaginaWhenLocked;
     }
 
+    public static bool ApparelBlocksAnus(Apparel a)
+    {
+        if (a == null) return false;
+        if (a.def is bondage_gear_def bg && bg.blocks_anus) return true;
+        return a.TryGetComp<Comp_LockableApparel>() is { IsLocked: true } lc && lc.LockProps.blocksAnusWhenLocked;
+    }
+
+    public static bool ApparelBlocksOral(Apparel a)
+    {
+        if (a == null) return false;
+        if (a.def is bondage_gear_def bg && bg.blocks_oral) return true;
+        return a.TryGetComp<Comp_LockableApparel>() is { IsLocked: true } lc && lc.LockProps.blocksOralWhenLocked;
+    }
+
     public static bool ApparelBlocksGenitals(Apparel a)
         => ApparelBlocksPenis(a) || ApparelBlocksVagina(a);
 

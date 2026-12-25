@@ -84,13 +84,49 @@ public partial class HediffWithComps_MilkCumLactating : HediffWithComps
     {
         LactatingComp?.NotifySuckStimulus(Mathf.Clamp(fullness, 0f, 0.35f));
     }
-    /// <summary>挤奶/吸奶后按被扣量的池侧添加喷乳反射刺激（仅被操作的该侧 R 升高）。stimulusMult 供挤奶台温和/强力。</summary>
+    /// <summary>
+    /// 挤奶/吸奶后按被扣量的池侧添加喷乳反射刺激。
+    /// 双池玩法 3（物理隔离、神经连通）：本侧 +100% 刺激，同对对侧同步获得 +40% 催产素伴随反射；
+    /// 若对侧当前高水位（≥85% 适应基础容量）且未被密封阻挡，则轻微伴随渗奶（走湿衣/乳垫吸收）。
+    /// </summary>
     public void OnGatheredLetdownByKeys(IEnumerable<string> drainedKeys, float stimulusMult = 1f)
     {
         if (drainedKeys == null) return;
         var comp = LactatingComp;
+        var milk = pawn?.CompMilkCumMilkable();
+        var drainedSet = new HashSet<string>();
         foreach (string key in drainedKeys)
+        {
+            if (string.IsNullOrEmpty(key)) continue;
+            drainedSet.Add(key);
             comp?.AddLetdownReflexStimulus(key, stimulusMult);
+        }
+        if (drainedSet.Count == 0 || milk == null || comp == null) return;
+        var entries = milk.OpBreastPoolEntries();
+        if (entries == null || entries.Count < 2) return;
+        float adaptMult = milk.GetAdaptationCapacityMultiplier();
+        bool spillBlocked = MilkBreastContainmentHelper.BlocksExternalMilkSpill(pawn);
+        foreach (string key in drainedSet)
+        {
+            int pairIndex = -1;
+            for (int i = 0; i < entries.Count; i++)
+            {
+                if (entries[i].Key == key) { pairIndex = entries[i].PairIndex; break; }
+            }
+            if (pairIndex < 0) continue;
+            for (int i = 0; i < entries.Count; i++)
+            {
+                var other = entries[i];
+                if (other.PairIndex != pairIndex || other.Key == key || drainedSet.Contains(other.Key)) continue;
+                comp.AddLetdownReflexStimulus(other.Key, stimulusMult * 0.4f);
+                if (!spillBlocked && other.Capacity > 1e-4f)
+                {
+                    float sideCap = other.Capacity * milk.GetSideAdaptationMultiplier(other.Key, other.Capacity, adaptMult);
+                    if (milk.GetFullnessForKey(other.Key) >= sideCap * 0.85f)
+                        milk.DepositOverflowFilth(PoolModelConstants.OverflowFilthThreshold * 0.35f, applyWetShirt: true);
+                }
+            }
+        }
     }
     public override bool Visible => pawn.IsMilkable() || pawn.RaceProps.Humanlike;
 }

@@ -35,7 +35,7 @@ public class RitualOutcomeEffectWorker_MilkCum_MilkingCeremony : RitualOutcomeEf
             {
                 float take = Mathf.Min(0.15f * scale, milk.TotalPoolEquivalent() * 0.12f);
                 if (take > 0.02f)
-                    milk.DrainForConsume(take, countAsEmptying: false);
+                    milk.DrainDualStore(take, countAsEmptying: false, wantIsNutrition: false);
             }
         }
     }

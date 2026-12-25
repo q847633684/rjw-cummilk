@@ -58,6 +58,8 @@ public static class MilkCumDefOf
     public static HediffDef MilkCum_LatexInfusion_HumanMilk;
     public static HediffDef MilkCum_LatexInfusion_Cum;
     public static HediffDef MilkCum_LatexInfusion_GirlCum;
+    /// <summary>Batch 4A：累计吸收 10 mL 精液/潮吹液触发的 12h/+15% 活性催化剂 Buff。</summary>
+    public static HediffDef MilkCum_FluidCatalystBuff;
     public static ThingDef MilkCum_LatexRecreationPod;
     public static ThingDef MilkCum_LatexPool;
     public static ThingDef MilkCum_LatexHotTub;
@@ -258,6 +260,10 @@ public static class MilkCumDefOf
     public static ThoughtDef MilkCum_SiblingFamiliarTaste;
     public static ThoughtDef MilkCum_SiblingSharedVintage;
     public static ThoughtDef MilkCum_SiblingEntrusted;
+    /// <summary>双池玩法 1：后奶高脂满足记忆。</summary>
+    public static ThoughtDef MilkCum_HindmilkSatisfied;
+    /// <summary>双池玩法 5：母性应激喷乳记忆。</summary>
+    public static ThoughtDef MilkCum_MaternalEmergencyLetdown;
     public static ThoughtDef MilkCum_SiblingReunion;
     public static ThoughtDef MilkCum_SiblingCrisisCare;
     public static ThoughtDef MilkCum_SiblingIntimateAfterglow;

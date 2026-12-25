@@ -150,6 +150,9 @@ public static class NanoBodysuitUtility
     internal static bool IsFullBodyNanoApparel(ThingDef def)
     {
         if (def == null) return false;
+        var props = def.GetCompProperties<CompProperties_NanoBodysuit>();
+        if (props != null && props.pieceScope != MilkCum.Milk.Data.NanoPieceScope.Auto)
+            return props.pieceScope == MilkCum.Milk.Data.NanoPieceScope.FullBody;
         string n = def.defName;
         if (n == "MilkCum_NanoBodysuit" || n == "MilkCum_CyberBitchSuit" || n == "RDF_PetSuit") return true;
         if (n.StartsWith("LL_LivingLatex") && n.Contains("Catsuit")) return true;
@@ -161,6 +164,9 @@ public static class NanoBodysuitUtility
     internal static bool IsUpperPieceNano(ThingDef def)
     {
         if (def == null) return false;
+        var props = def.GetCompProperties<CompProperties_NanoBodysuit>();
+        if (props != null && props.pieceScope != MilkCum.Milk.Data.NanoPieceScope.Auto)
+            return props.pieceScope == MilkCum.Milk.Data.NanoPieceScope.Upper;
         string n = def.defName;
         return n.Contains("LivingLatexBra") || n == "RDF_LatexBra";
     }
@@ -168,6 +174,9 @@ public static class NanoBodysuitUtility
     internal static bool IsLowerPieceNano(ThingDef def)
     {
         if (def == null) return false;
+        var props = def.GetCompProperties<CompProperties_NanoBodysuit>();
+        if (props != null && props.pieceScope != MilkCum.Milk.Data.NanoPieceScope.Auto)
+            return props.pieceScope == MilkCum.Milk.Data.NanoPieceScope.Lower;
         string n = def.defName;
         return n.Contains("LivingLatexUnderwear") || n == "RDF_Underwear";
     }
@@ -351,50 +360,9 @@ public static class NanoBodysuitUtility
         return comp.SetHoodForm(AiHoodOpenForm(need), ai: true);
     }
 
-    public static void NotifyJobStarting(Pawn pawn, Job job)
-    {
-        if (pawn == null || job?.def == null) return;
-        if (IsFluidFeedMachineJob(job.def)) return;
-        if (IsMouthNeedJob(job.def))
-            TryOpenMouth(pawn, job.def);
-        if (IsActorBreastNeedJob(job.def))
-        {
-            TryOpenBodyForAccess(pawn, job.def, out _);
-            if (job.targetA.Thing is Pawn fedPawn && fedPawn != pawn)
-                TryOpenMouth(fedPawn, job.def);
-            return;
-        }
-        if (IsTargetBreastNeedJob(job.def))
-        {
-            Pawn breastOwner = job.targetA.Thing as Pawn;
-            if (breastOwner == null && job.def == MilkCumDefOf.MilkCum_BreastCare)
-                breastOwner = pawn;
-            if (breastOwner != null)
-                TryOpenBodyForAccess(breastOwner, job.def, out _);
-            return;
-        }
-        if (IsToiletNeedJob(job.def))
-        {
-            TryOpenBodyForAccess(pawn, job.def, out _);
-            return;
-        }
-        if (!Matches(job.def, BodyNeedJobs)) return;
-        TryOpenBodyForAccess(pawn, job.def, out _);
-        OpenBodyTarget(job.targetA.Thing, job.def);
-        OpenBodyTarget(job.targetB.Thing, job.def);
-        OpenBodyTarget(job.targetC.Thing, job.def);
-    }
-
-    public static bool IsFluidFeedMachineJob(JobDef def)
-        => def != null
-            && (def == MilkCumDefOf.MilkCum_UseFluidFeedMachine
-                || def == MilkCumDefOf.MilkCum_ForceFluidFeedMachine);
-
-    static void OpenBodyTarget(Thing thing, JobDef need)
-    {
-        if (thing is Pawn other)
-            TryOpenBodyForAccess(other, need, out _);
-    }
+    internal static bool NeedsExternalMouthBridge(JobDef def) => IsMouthNeedJob(def);
+    internal static bool NeedsExternalToiletBridge(JobDef def) => IsToiletNeedJob(def);
+    internal static bool NeedsExternalBodyBridge(JobDef def) => Matches(def, BodyNeedJobs);
 
     static NanoBodyForm AiBodyOpenForm(JobDef need)
     {

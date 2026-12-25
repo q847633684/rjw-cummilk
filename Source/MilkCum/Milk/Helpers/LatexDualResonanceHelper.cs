@@ -191,27 +191,10 @@ public static class LatexDualResonanceHelper
     }
 
     /// <summary>
-    /// 互绑互哺导流（严格营养守恒）：仅当捐方穿包裹态纳米衣、饱食 >55%、对方饱食 <35% 且同图近距时，
-    /// 直接按对方胃部同化吸收系数回输并跳过掉落成瓶。
+    /// 13.4 已废除直接转饱食度的「互哺导流」，所有液体一律走物理路线（导管/无菌袋灌入对方腔室 → 腔室吸收加饱食度）。
+    /// 保留方法签名以便外部调用点平滑退场。
     /// </summary>
-    public static bool TryDivertMutualFeeding(Pawn donor, float rawNutrition)
-    {
-        if (donor == null || rawNutrition <= 0f) return false;
-        if (!NanoBodysuitUtility.IsWrapped(donor)) return false;
-
-        Need_Food donorFood = donor.needs?.food;
-        if (donorFood == null || donorFood.CurLevelPercentage <= MutualFeedDonorMinFood) return false;
-
-        LatexResonanceStatus status = GetResonanceStatus(donor);
-        if (!status.IsMutual || !status.InRange || status.Partner == null) return false;
-
-        Need_Food partnerFood = status.Partner.needs?.food;
-        if (partnerFood == null || partnerFood.CurLevelPercentage >= MutualFeedNeedThreshold) return false;
-
-        float gained = rawNutrition * LatexAssimilationSystem.GetFluidNutritionBonusMultiplier(status.Partner);
-        partnerFood.CurLevel = Mathf.Min(partnerFood.MaxLevel, partnerFood.CurLevel + gained);
-        return true;
-    }
+    public static bool TryDivertMutualFeeding(Pawn donor, float rawNutrition) => false;
 
     public static void OnIntimateInteraction(Pawn a, Pawn b)
     {

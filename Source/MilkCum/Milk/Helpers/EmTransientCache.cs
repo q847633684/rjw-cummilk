@@ -103,6 +103,8 @@ public static class EmTransientCache
         LatexApparelVisualCache.ClearTransientCaches();
         MilkCum.Milk.Visuals.PawnRenderNode_LatexGloss.ClearCache();
         MilkCum.Milk.Comps.PawnAnatomyUtility.ClearTransientCaches();
+        MilkCum.Milk.Fluids.FluidInfusionUtility.ClearTransientCaches();
+        Window_ProducerRestrictions.ClearTransientCaches();
     }
 
     /// <summary>按「记录 tick」清理：now - value &gt;= maxAge 则删；now &lt; value 视为回退亦删。</summary>

@@ -124,11 +124,13 @@ public static class CatheterLinkUtility
         if (pawn.thingIDNumber > partner.thingIDNumber) return;
 
         float scale = Mathf.Max(1f, rareTicks / 250f);
-        float rate = ExchangeSeverityPerRare * scale;
-        float bedMult = BothOnLatexBed(pawn, partner) ? LatexBedBonus : 1f;
-        rate *= bedMult;
+        float hours = rareTicks / 2500f;
+        bool sameBed = BothOnLatexBed(pawn, partner);
+        MilkCum.Milk.Data.AnatomyRoutingMath.ResolveHourlyRates(true, sameBed, out float transferMlPerH, out _);
+        float capMl = FluidInfusionUtility.GetChamberCapacityMl(pawn, FluidInfusionChamber.Bladder);
+        float rate = capMl > 0.01f ? (transferMlPerH * hours) / capMl : 0f;
 
-        TryBoostAssimilation(pawn, partner, rareTicks, bedMult);
+        // 13.7：移除旧纯时间互绑/导管白嫖同化，一切同化推进改走物理液体吸收 1:1:1
         ExchangeBladders(pawn, partner, rate);
         ExchangeBladders(partner, pawn, rate);
 
@@ -418,9 +420,11 @@ public static class CatheterLinkUtility
             if (!IsHighHangingMutualPartnerBag(pawn, mutual)) return;
             partner = mutual;
         }
-        float dayFrac = delta / 60000f;
-        float rate = 0.35f * dayFrac * GetCompatibleAbsorbMult(pawn);
-        if (activeLink && BothOnLatexBed(pawn, partner)) rate *= LatexBedBonus;
+        float hours = delta / 2500f;
+        bool sameBed = activeLink && BothOnLatexBed(pawn, partner);
+        MilkCum.Milk.Data.AnatomyRoutingMath.ResolveHourlyRates(activeLink, sameBed, out _, out float absorbMlPerH);
+        float capMl = FluidInfusionUtility.GetChamberCapacityMl(pawn, FluidInfusionChamber.Bladder);
+        float rate = capMl > 0.01f ? ((absorbMlPerH * hours) / capMl) * GetCompatibleAbsorbMult(pawn) : 0f;
 
         for (int i = bladder.entries.Count - 1; i >= 0; i--)
         {
@@ -434,12 +438,16 @@ public static class CatheterLinkUtility
             float abs = Mathf.Min(e.amount, rate);
             if (abs <= 0f) continue;
             e.amount -= abs;
+            float absorbedMl = abs * capMl;
             if (pawn.needs?.food != null)
                 pawn.needs.food.CurLevel = Mathf.Min(pawn.needs.food.MaxLevel, pawn.needs.food.CurLevel + abs * 0.4f);
             TryAddThirstSafe(pawn, abs * 0.25f);
             if (e.kind == InfusedFluidKind.LivingLatex)
                 FluidInfusionUtility.RefreshLatexInfusionBuffs(pawn, e.sourceProducer);
-            TryNudgeAssimilation(pawn, abs * 0.15f);
+            // 1:1:1 同化推进 + 10 mL 精液/潮吹液活性催化剂
+            float hpGain = ComputeFluidAssimilationHp(e.kind, absorbedMl);
+            LatexAssimilationSystem.AddAssimilationHp(pawn, hpGain, MilkCum.Milk.Fluids.RjwBodyPartLookup.Bladder?.defName);
+            FluidInfusionUtility.RecordFluidCatalystAbsorption(pawn, e.kind, absorbedMl);
             TryQualityFluidBuff(pawn, e.kind, e.sourceProducer);
             if (e.amount <= 0.0001f) bladder.entries.RemoveAt(i);
         }
@@ -499,28 +507,19 @@ public static class CatheterLinkUtility
         }
     }
 
-    static void TryNudgeAssimilation(Pawn pawn, float essence)
+    static float ComputeFluidAssimilationHp(InfusedFluidKind kind, float absorbedMl)
     {
-        if (pawn?.health?.hediffSet == null || essence <= 0f) return;
-        float delta = essence * 0.01f;
-        var genitals = MilkCum.Core.MilkCumDefOf.MilkCum_LatexPart_Genitals != null
-            ? pawn.health.hediffSet.GetFirstHediffOfDef(MilkCum.Core.MilkCumDefOf.MilkCum_LatexPart_Genitals)
-            : null;
-        if (genitals != null)
-            genitals.Severity = Mathf.Clamp01(genitals.Severity + delta);
-        else
+        return kind switch
         {
-            var ctrl = LatexAssimilationSystem.GetController(pawn);
-            if (ctrl != null)
-                ctrl.cachedOverallProgress = Mathf.Clamp01(ctrl.cachedOverallProgress + delta);
-        }
-    }
-
-    static void TryBoostAssimilation(Pawn a, Pawn b, int rareTicks, float bedMult)
-    {
-        float nudge = (rareTicks / 60000f) * 0.08f * 2f * bedMult;
-        TryNudgeAssimilation(a, nudge);
-        TryNudgeAssimilation(b, nudge);
+            InfusedFluidKind.Milk => MilkCum.Milk.Data.AnatomyRoutingMath.FluidMlToAssimilationHp(
+                absorbedMl, MilkCum.Milk.Data.AnatomyRoutingMath.MilkBottleMl, 0.85f),
+            InfusedFluidKind.Cum => MilkCum.Milk.Data.AnatomyRoutingMath.FluidMlToAssimilationHp(
+                absorbedMl, MilkCum.Milk.Data.AnatomyRoutingMath.CumUnitMl, 0.002f),
+            InfusedFluidKind.GirlCum => MilkCum.Milk.Data.AnatomyRoutingMath.FluidMlToAssimilationHp(
+                absorbedMl, MilkCum.Milk.Data.AnatomyRoutingMath.GirlCumUnitMl, 0.002f),
+            InfusedFluidKind.LivingLatex => absorbedMl * 0.05f,
+            _ => 0f
+        };
     }
 
     public static bool TryDepositFromPump(Pawn wearer, Pawn partner, InfusedFluidKind kind, float amount, Pawn source)
@@ -544,10 +543,8 @@ public static class CatheterLinkUtility
         if (!FluidInfusionUtility.IsFullyAssimilated(pawn) || !FluidInfusionUtility.IsFullyAssimilated(partner)) return;
         if (!HangingPartnerLatexBag(pawn, partner) || !HangingPartnerLatexBag(partner, pawn)) return;
 
-        // 对称检查由对方 tick 再跑；此处只给本侧微量饱腹 + 共鸣池双倍存入标记
+        // 13.4：互挂乳胶袋仅沉积共振/同化加速池，不再绕过物理路线重复支取饱食度
         float scale = Mathf.Max(1f, rareTicks / 250f);
-        if (pawn.needs?.food != null)
-            pawn.needs.food.CurLevel = Mathf.Min(pawn.needs.food.MaxLevel, pawn.needs.food.CurLevel + 0.002f * scale);
         GameComponent_LatexResonancePool.Current?.DepositFluidNutrition(pawn, 0.004f * scale * 2f);
     }
 

@@ -529,9 +529,10 @@ public static class LactationSocialHelper
             float waste = Mathf.Min(0.2f, milk.Fullness);
             if (waste > 0f)
             {
-                milk.DrainForConsume(
+                milk.DrainDualStore(
                     waste,
                     countAsEmptying: false,
+                    wantIsNutrition: false,
                     sideOptions: DrainSideOptions.WithPriorityKeys(careKeys));
             }
             if (hitInflamed)

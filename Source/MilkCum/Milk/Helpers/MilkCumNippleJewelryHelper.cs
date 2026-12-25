@@ -26,9 +26,8 @@ public static class MilkCumNippleJewelryHelper
     {
         if (def?.apparel == null) return false;
         var tags = def.apparel.tags;
-        if (tags == null) return def.defName == "S16_WiredNippleVibrators";
-        if (tags.Contains("S16_NipplePiercing") || tags.Contains("S16_Stickers")) return true;
-        return def.defName == "S16_WiredNippleVibrators";
+        if (tags == null) return false;
+        return tags.Contains("S16_NipplePiercing") || tags.Contains("S16_Stickers") || tags.Contains("S16_NippleVibrator");
     }
 
     /// <summary>穿上乳井饰品时卸下同类的 S16 胸口饰品（保留在库存）。</summary>

@@ -27,7 +27,7 @@ namespace KCDsPiercings;
 
         public override void ApplyOnPawn(Pawn pawn, BodyPartRecord part, Pawn billDoer, List<Thing> ingredients, Bill bill)
         {
-            Hediff target = FindTarget(pawn);
+            Hediff target = FindTarget(pawn, part);
             var piercing = target as Hediff_Piercing;
 
             ThingDef jewelryDef = null;
@@ -59,7 +59,7 @@ namespace KCDsPiercings;
             JewelryUtility.Spawn(pawn, jewelryDef, stuff, quality, count);
         }
 
-        private Hediff FindTarget(Pawn pawn)
+        private Hediff FindTarget(Pawn pawn, BodyPartRecord part)
         {
             List<Hediff> hediffs = pawn?.health?.hediffSet?.hediffs;
             if (hediffs == null || recipe.removesHediff == null)
@@ -67,15 +67,17 @@ namespace KCDsPiercings;
                 return null;
             }
 
+            Hediff fallback = null;
             foreach (Hediff hediff in hediffs)
             {
-                if (hediff.def == recipe.removesHediff)
-                {
+                if (hediff.def != recipe.removesHediff) continue;
+                if (part != null && hediff.Part == part)
                     return hediff;
-                }
+                if (fallback == null)
+                    fallback = hediff;
             }
 
-            return null;
+            return part == null ? fallback : null;
         }
 
         private static bool StillPresent(Pawn pawn, Hediff hediff)

@@ -52,67 +52,52 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (!ignoreBreastLock && MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(Pawn))
             return 0f;
 
-        // 停药大池：同一次抽带不走那么多，余量粘在池里
-        want = LactationPhysiologyMath.ApplyWithdrawalDrainEfficiency(want, InPostDrugWithdrawalWindow);
-
         var lact = Pawn.LactatingHediffComp();
         float charge = lact?.Charge ?? 0f;
         float pool = Fullness;
         float perUnit = MilkNutrition.PerPoolUnit(Pawn);
         bool nonFood = IsNonFoodMilk();
-        float fullnessBefore = DualMilkStoreMath.TotalPoolEquivalent(charge, pool, perUnit, nonFood);
+        float availablePoolEq = DualMilkStoreMath.TotalPoolEquivalent(charge, pool, perUnit, nonFood);
+        float fullnessBefore = availablePoolEq;
 
-        // 食物奶且 want 为池当量 → 折营养；其余（营养 want / nonFood）原样进 SplitDrain
-        float wantSplit = (!wantIsNutrition && !nonFood && perUnit > DualMilkStoreMath.Epsilon)
-            ? want * perUnit
+        float wantPoolEq = (wantIsNutrition && !nonFood && perUnit > DualMilkStoreMath.Epsilon)
+            ? want / perUnit
             : want;
-
-        DualMilkStoreMath.SplitDrain(wantSplit, charge, pool, perUnit, nonFood, out float chargeTake, out float poolTake);
+        // 路线 A 停药粘滞封顶：限制单次最多可抽走当前库存比例，避免大 want 失效或婴儿小口喂被误扣
+        if (InPostDrugWithdrawalWindow)
+            wantPoolEq = DualMilkStoreMath.CapDrainByWithdrawalStock(wantPoolEq, availablePoolEq, LactationPhysiologyMath.WithdrawalDrainEfficiency);
+        if (wantPoolEq <= DualMilkStoreMath.Epsilon) return 0f;
 
         bool recordSession = countAsEmptying || recordSessionDrain;
 
-        float charged = 0f;
-        if (lact != null && chargeTake > DualMilkStoreMath.Epsilon)
-            charged = lact.DrainChargeNutrition(chargeTake);
+        // 路线 A 第一步：外部永远先从真实左右乳池抽（保持奶种归属与 SingleSideOnly 纯净）
+        var localKeys = drainedKeys ?? new List<string>(2);
+        float poolDrained = DrainForConsume(
+            wantPoolEq, localKeys, ignoreBreastLock: true, drainedAmounts,
+            countAsEmptying: false, recordSessionDrain: recordSession, sideOptions: sideOptions);
 
-        Dictionary<string, float> chargeSideWeightSnapshot = null;
-        if (chargeTake > DualMilkStoreMath.Epsilon && poolTake > DualMilkStoreMath.Epsilon)
+        // 路线 A 第二步：乳池不足时，仅向本次抽取的目标侧按需激增释放上游深层储备 Charge（零串侧）
+        float chargePoolEq = 0f;
+        float stillNeededPool = wantPoolEq - poolDrained;
+        if (stillNeededPool > DualMilkStoreMath.Epsilon && lact != null && lact.Charge > DualMilkStoreMath.Epsilon)
         {
-            var weightEntries = OpBreastPoolEntries();
-            if (weightEntries.Count > 0)
+            float nutNeed = (nonFood || perUnit <= DualMilkStoreMath.Epsilon) ? stillNeededPool : stillNeededPool * perUnit;
+            float chargeUsed = lact.DrainChargeNutrition(nutNeed);
+            chargePoolEq = (nonFood || perUnit <= DualMilkStoreMath.Epsilon) ? chargeUsed : chargeUsed / perUnit;
+            if (chargePoolEq > DualMilkStoreMath.Epsilon)
             {
-                chargeSideWeightSnapshot = new Dictionary<string, float>(weightEntries.Count);
-                for (int i = 0; i < weightEntries.Count; i++)
+                if (sideOptions.SingleSideOnly
+                    && TryPickMilkingPrimarySide(sideOptions, out string onlyKey, out _, out _)
+                    && !string.IsNullOrEmpty(onlyKey))
                 {
-                    string key = weightEntries[i].Key;
-                    if (string.IsNullOrEmpty(key)) continue;
-                    chargeSideWeightSnapshot[key] = GetFullnessForKey(key);
+                    RecordDrain(onlyKey, chargePoolEq, drainedKeys, drainedAmounts);
+                    if (recordSession) RecordSessionDrain(onlyKey, chargePoolEq);
+                }
+                else
+                {
+                    AttributeChargeDrainToTargetKeys(chargePoolEq, localKeys, drainedKeys, drainedAmounts, recordSession);
                 }
             }
-        }
-
-        float poolDrained = 0f;
-        if (poolTake > DualMilkStoreMath.Epsilon)
-        {
-            poolDrained = DrainForConsume(
-                poolTake, drainedKeys, ignoreBreastLock: true, drainedAmounts,
-                countAsEmptying: false, recordSessionDrain: recordSession, sideOptions: sideOptions);
-        }
-        else
-        {
-            SyncLeftRightFromBreastFullness();
-            SyncBaseFullness();
-            // 只扣 Charge：实扣侧为空，分摊到各侧的 key 不参与病侧压质
-            CommitQualityPoolDrainedKeys(null);
-        }
-
-        float chargePoolEq = nonFood || perUnit <= DualMilkStoreMath.Epsilon
-            ? charged
-            : charged / perUnit;
-        // Charge 份额摊到现有侧，供泵/挤奶按侧分瓶与会话退奶；无侧时仅靠 total 回退
-        if (chargePoolEq > DualMilkStoreMath.Epsilon)
-        {
-            AttributeChargeDrainToSides(chargePoolEq, drainedKeys, drainedAmounts, recordSession, chargeSideWeightSnapshot);
         }
 
         float effectivePool = chargePoolEq + poolDrained;
@@ -126,6 +111,28 @@ public partial class CompMilkCumMilkable : CompMilkable
             return Mathf.Min(want, effectivePool * perUnit);
         }
         return Mathf.Min(want, effectivePool);
+    }
+
+    void AttributeChargeDrainToTargetKeys(
+        float chargePoolEq,
+        List<string> targetKeys,
+        List<string> drainedKeys,
+        Dictionary<string, float> drainedAmounts,
+        bool recordSession)
+    {
+        if (targetKeys != null && targetKeys.Count > 0)
+        {
+            float share = chargePoolEq / targetKeys.Count;
+            for (int i = 0; i < targetKeys.Count; i++)
+            {
+                string key = targetKeys[i];
+                if (string.IsNullOrEmpty(key)) continue;
+                RecordDrain(key, share, drainedKeys, drainedAmounts);
+                if (recordSession) RecordSessionDrain(key, share);
+            }
+            return;
+        }
+        AttributeChargeDrainToSides(chargePoolEq, drainedKeys, drainedAmounts, recordSession);
     }
 
     void AttributeChargeDrainToSides(
@@ -930,11 +937,29 @@ public partial class CompMilkCumMilkable : CompMilkable
             }
             else
                 q = MilkQualityHelper.QualityForGather(Pawn, qualityKeys);
-            EmitGatheredStack(doer, milkingSpot, 1, q, sideMilkDef);
+            // 双池玩法 1：按抽取前后水位计算前奶/后奶比例并盖章
+            float hindmilkRatio = ComputeSideHindmilkStamp(sideKey);
+            EmitGatheredStack(doer, milkingSpot, 1, q, sideMilkDef, hindmilkRatio);
         }
     }
 
-    void EmitGatheredStack(Pawn doer, Building_Milking milkingSpot, int count, float milkQuality, ThingDef overrideDef = null)
+    float ComputeSideHindmilkStamp(string sideKey)
+    {
+        if (string.IsNullOrEmpty(sideKey)) return -1f;
+        var entries = OpBreastPoolEntries();
+        for (int i = 0; i < entries.Count; i++)
+        {
+            if (entries[i].Key != sideKey) continue;
+            float baseCap = Mathf.Max(0.01f, entries[i].Capacity * GetSideAdaptationMultiplier(sideKey, entries[i].Capacity, GetAdaptationCapacityMultiplier()));
+            float afterRatio = Mathf.Clamp01(GetFullnessForKey(sideKey) / baseCap);
+            float drainedAmt = GatheredDrainedAmountsScratch.TryGetValue(sideKey, out float da) ? da : 0f;
+            float beforeRatio = Mathf.Clamp01((GetFullnessForKey(sideKey) + drainedAmt) / baseCap);
+            return DualMilkStoreMath.ComputeHindmilkRatio(beforeRatio, afterRatio);
+        }
+        return -1f;
+    }
+
+    void EmitGatheredStack(Pawn doer, Building_Milking milkingSpot, int count, float milkQuality, ThingDef overrideDef = null, float hindmilkRatio = -1f)
     {
         ThingDef outDef = overrideDef ?? ResourceDef;
         if (outDef == null) return;
@@ -953,6 +978,8 @@ public partial class CompMilkCumMilkable : CompMilkable
                 }
                 if (milkQuality >= 0f)
                     show.milkQuality = milkQuality;
+                if (hindmilkRatio >= 0f)
+                    show.hindmilkRatio = hindmilkRatio;
                 LactationPhysiologyHelper.ApplyColostrumStamp(show, this);
                 var fo = CompShowProducer.FlavorFromDef(outDef);
                 if (fo != MilkFlavorOrigin.None)

@@ -42,7 +42,6 @@ public class InheritanceCalculator
                 }
         }
 
-        // TODO: If pawn is already tier 2 or 3, keep the gene?
         return PerformGeneRoll(inbredChance, strongBloodChance, inbredGeneDef, strongBloodGeneDef, inbredEnabled, strongBloodEnabled);
     }
 

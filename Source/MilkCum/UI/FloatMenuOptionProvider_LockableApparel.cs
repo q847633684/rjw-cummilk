@@ -34,7 +34,8 @@ public class FloatMenuOptionProvider_LockableApparel : FloatMenuOptionProvider
         if (!base.TargetThingValid(thing, context)) return false;
         if (thing == null) return false;
 
-        if (thing.def?.defName == "Hololock") return true;
+        ThingDef lockDef = RjwBondageHelper.HololockDef;
+        if (lockDef != null && thing.def == lockDef) return true;
         if (thing is Pawn || thing is Corpse) return true;
         if (thing is Apparel ap && ap.TryGetComp<Comp_LockableApparel>() != null) return true;
         return false;
@@ -45,7 +46,8 @@ public class FloatMenuOptionProvider_LockableApparel : FloatMenuOptionProvider
         Pawn selPawn = context.FirstSelectedPawn;
         if (selPawn == null || !RjwBondageHelper.Active) yield break;
 
-        if (clickedThing.def?.defName == "Hololock" && clickedThing.Spawned)
+        ThingDef lockDef = RjwBondageHelper.HololockDef;
+        if (lockDef != null && clickedThing.def == lockDef && clickedThing.Spawned)
         {
             foreach (FloatMenuOption o in OptionsForGroundHololock(selPawn, clickedThing))
                 yield return o;

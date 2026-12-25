@@ -72,6 +72,16 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
             MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
     }
 
+    /// <summary>14.2 统一停机回待机（关泵且退出强榨，不破坏独立字段）。</summary>
+    internal void ResetToStandby()
+    {
+        bool changed = autoPump || forcedMode;
+        autoPump = false;
+        forcedMode = false;
+        if (changed)
+            MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
+    }
+
     protected abstract string AutoScribeKey { get; }
     protected abstract string KeyPrefix { get; }
 
@@ -104,7 +114,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         return null;
     }
 
-    /// <summary>同一件衣服上若同时有吸阴/吸精组件，按器官挑选。</summary>
+    /// <summary>同一件衣服上若同时有吸阴/吸精组件，按器官挑选（兼容双性角色独立查询）。</summary>
     public static Comp_PortableGenitalPumpBase GetCompOn(Apparel apparel, Pawn pawn)
     {
         if (apparel == null) return null;
@@ -117,6 +127,39 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
             return vag;
         }
         return apparel.TryGetComp<Comp_PortableGenitalPumpBase>();
+    }
+
+    /// <summary>12.13 #2：按指定端口精准查找生殖器泵，双性角色同时有阴茎与阴道时不再被偏侧遮蔽。</summary>
+    public static Comp_PortableGenitalPumpBase GetCompOnForPort(Apparel apparel, Pawn pawn, MilkCum.Milk.Data.UnifiedBodyPort port)
+    {
+        if (apparel == null) return null;
+        if (port.HasFlag(MilkCum.Milk.Data.UnifiedBodyPort.Penis))
+        {
+            var cum = apparel.TryGetComp<Comp_PortableCumPump>();
+            if (cum != null && HasPenis(pawn)) return cum;
+        }
+        if (port.HasFlag(MilkCum.Milk.Data.UnifiedBodyPort.Vagina))
+        {
+            var vag = apparel.TryGetComp<Comp_PortableVaginaPump>();
+            if (vag != null && HasVagina(pawn)) return vag;
+        }
+        return GetCompOn(apparel, pawn);
+    }
+
+    /// <summary>12.13 #2：枚举一件衣物上与穿戴者器官匹配的全部生殖器泵组件。</summary>
+    public static void GetAllCompsOn(Apparel apparel, Pawn pawn, List<Comp_PortableGenitalPumpBase> output)
+    {
+        output?.Clear();
+        if (apparel == null || output == null) return;
+        var vag = apparel.TryGetComp<Comp_PortableVaginaPump>();
+        var cum = apparel.TryGetComp<Comp_PortableCumPump>();
+        if (vag != null && HasVagina(pawn)) output.Add(vag);
+        if (cum != null && HasPenis(pawn)) output.Add(cum);
+        if (output.Count == 0)
+        {
+            var fallback = apparel.TryGetComp<Comp_PortableGenitalPumpBase>();
+            if (fallback != null) output.Add(fallback);
+        }
     }
 
     static bool HasPenis(Pawn pawn)
