@@ -1,36 +1,33 @@
 # rjw-cummilk 巡检状态（STATUS）
 
-- **基准 Commit（`origin/temp/local-20261221`）**: `80351017`（`Docs: 来自Cursor translation + vibrator physiology sync`，2026-12-24 00:05:45 +0800）
-- **`origin/main` 基准**: `429aff8c`（`main` 分支自 2026-12-20 后无新提交；最新开发与修复集中于 `origin/temp/local-20261221`）
-- **巡检区间**: `b257d03d..80351017`（`temp/local-20261221`，33 个新提交）
+- **基准 Commit（`origin/main`）**: `5667dca9`（`更新文档`，2026-12-24 23:07:38 +0800）
+- **上次 STATUS 基准**: `80351017`（`origin/temp/local-20261221` 已合入 `main` 并删除）
+- **巡检区间**: `80351017..5667dca9`（45 个新提交）
 - **目标版本**: RimWorld 1.7（`net10.0` / Waylith），不做旧存档迁移，不引入重型框架
-- **RJW 引用策略**: 日常构建与实机测试继续用本机 **RJW 1.6 程序集回退** 编译（缺 1.7 DLL 时构建脚本的默认行为）；**待后续附属模组普遍支持 RJW 1.7 后**，再单独放入 RJW 1.7 DLL，跑一次 `-p:RequireRjw17=true` 做 API 断层探路（勿默认开启该属性、勿为此改 `Directory.Build.props` 或业务代码）。
+- **RJW 引用策略**: 日常构建与实机测试继续用本机 **RJW 1.6 程序集回退** 编译；待附属模组普遍支持 RJW 1.7 后，再单独放入 RJW 1.7 DLL 并跑一次 `-p:RequireRjw17=true` 探路。
 - **验证状态**: 静态代码推断，未经游戏内验证。沙盒无 `dotnet` SDK，未执行编译与测试；未编造 FPS/TPS/GC 数据。
-- **静态脚本核查结果（`80351017`，仅扫实际加载路径）**:
+- **静态脚本核查结果（`5667dca9`，仅扫实际加载路径）**:
   - XML 格式错误：0
   - UTF-8 / `U+FFFD` 异常：0
   - 重复 `defName`：0
-  - `MilkCumDefOf` 非 `MayRequire` 缺失：0
-  - 非测试 C# 文件数：`541`
+  - `MilkCumDefOf` 非 `MayRequire` 缺失：0（注：`MilkCum_BottleHumanMilkToVanillaMilk` 由 `Patches/MilkRecipe.xml:8` 注入，非缺失）
+  - 非测试 C# 文件数：`582`
   - `LoadFolders.xml` `IfModActive` 未列于 `About.xml` `<loadAfter>`：仅 `rim.job.world.onahole`（已知 Won't-Do，豁免）
-  - `Versions/1.7/` DLL 产物：`MilkCum.dll`（1.4M）、`MilkCum_PipeSystem.dll`（17K）、`MilkCum_Onahole.dll`（4.5K）
+  - `Versions/1.7/` DLL 产物：`MilkCum.dll`（1.5M）、`MilkCum_PipeSystem.dll`（17K）、`MilkCum_Onahole.dll`（4.5K）
 
-## 本轮已落地 / 已修复（`b257d03d..80351017`）
+## 本轮已落地 / 已修复（`80351017..5667dca9`）
 
-- **上轮 3 项 P0 与 4 项 P1 全部闭环验证**：
-  - `Source/MilkCum/Cumpilation/Cumflation/CumflationUtility.cs:202-204`：`RemoveHediff(cumf)` 前已置 `cumf.Severity = 0f;`（修复泄精死循环）。
-  - `Source/MilkCum/Core/PatchBootstrap.cs:38`：`Patch_Bill_PawnAllowedToStartAnew_WornLatexUpgrade` 已显式注册。
-  - `Source/MilkCum/Milk/Comps/Comp_PortableGenitalPumpBase.cs`：已移除 `Filth_Dirt`；`3a9e18db` 保留便携泵未送出余量并重试。
-  - `Source/MilkCum/Cumpilation/Cumflation/JobDriver_OverflowingCumflation.cs:25`：已改用 `TryGetCumflationHediff(pawn)`。
-  - `Source/MilkCum/RJW/FuckMachine/FuckMachineTankInject.cs:252,259`：已补 `Mathf.Min(1.05f, ...)` 钳制与 `RjwGenesCompat.NotifyExternalInflation`。
-  - `Source/MilkCum/Milk/Helpers/SemenInjectionHelper.cs:37-39`：已补 `> 1.01f` 溢出队列检查与 `RjwGenesCompat.NotifyExternalInflation`。
-  - `Source/MilkCum/Milk/Helpers/LatexApparelVisualCache.cs:109`：已补充 `ClearTransientCaches()`。
-- **阶段 2–8 与迁移联动落地**：
-  - `f316d2c8`–`b966d009`：阶段 2–8（体液权限窗迁入吸乳垫/吸液内裤/贞操笼、肛塞读档、纳米泵恢复、导尿管对连与软管、冻精罐腐败 Tick、4 件专属物品图标、RJW Genes 软桥、空精子管杂弧清理、空目录清理）。
-  - `4c0a421f`–`3622f108`：加载顺序、肛塞无菌袋、启动耗时打点、服装层/BPG/分类重构、乳头饰品图标与吸附内裤图标重绘。
-  - `02c7e324` / `0eb268b8` / `ad7ec6c2`：S16 震动器生理维持（`VibratorPhysiologyMaintainHelper.cs`）、S16 食品联动（`S16FoodIngestHelper.cs`）、KCD 穿孔软读（`KcdPiercingFluidAccessHelper.cs`）及中英文翻译统一。
+- **上轮 3 项 P3 风格问题全部已修复**：
+  - `Source/MilkCum/Milk/Helpers/VibratorPhysiologyMaintainHelper.cs`：已清理未缓存 `GetNamedSilentFail`。
+  - `Source/MilkCum/Milk/Helpers/S16FoodIngestHelper.cs`：已清理未缓存 `GetNamedSilentFail`。
+  - `Source/MilkCum/Milk/Helpers/KcdPiercingFluidAccessHelper.cs`：已清理未缓存 `GetNamedSilentFail`。
+- **主要功能与重构合并入 `main`**：
+  - `0e4a3332` / `de2f74fd` / `d2674339` / `0a0373b4` / `70001eac` / `f1847dc8` / `2a1f814d`：流体组件与缓存收口、`Dialog_GeneConfig` UI、双池充能快照、ACI 出生队列去重与瞬时失败重试、KCD 穿孔部位饰品扩展。
+  - `0b5c28a3`–`a5437fc9`：成年同胞伴侣（`SiblingBond`）与 `FamilyDaily` 落地（18 岁门槛、配对 Tick、情绪/死亡同步、隐私/餐饮/排他规则、同图重逢）。
+  - `9d03ae76` / `12232cdc` / `6196c49b` / `27a56f80`：消除无参 `GetBreastPoolEntries` 分配、Harmony 1.7 目标与启动扫描整合、缓存管道加载标志、RJW rjw7 双编译命名空间适配。
+  - `134aa85b` / `9160f8e6` / `5667dca9`：新增「真实的乳房」相关待办文档。
 
-## 当前活跃问题（`80351017`，静态代码推断，未经游戏内验证）
+## 当前活跃问题（`5667dca9`，静态代码推断，未经游戏内验证）
 
 ### 真 bug
 
@@ -38,17 +35,12 @@
 
 ### 风格问题
 
-- `Source/MilkCum/Milk/Helpers/VibratorPhysiologyMaintainHelper.cs:69,85` | 严重度（P3） | 证据（IL/调用链）：新增辅助类在运行期重复调用 `DefDatabase<HediffDef>.GetNamedSilentFail(defName)`，未做静态字典/字段缓存。 | 最优修复：改为静态只读缓存字段或 `Dictionary<string, HediffDef>` 惰性缓存。
-- `Source/MilkCum/Milk/Helpers/S16FoodIngestHelper.cs:35-37` | 严重度（P3） | 证据（IL/调用链）：每次食用触发均重复调用 `DefDatabase<ThoughtDef>.GetNamedSilentFail(...)` 查找 `MilkCum_GirlCumScentComfort` / `Awkward` / `ComfortMild`。 | 最优修复：改为静态惰性缓存字段或直接挂入 `MilkCumDefOf`。
-- `Source/MilkCum/Milk/Helpers/KcdPiercingFluidAccessHelper.cs:68,80` | 严重度（P3） | 证据（IL/调用链）：重复调用 `DefDatabase<HediffDef>.GetNamedSilentFail(defName)` 查询穿孔 Hediff，未做缓存。 | 最优修复：改为静态缓存映射。
+- `Source/MilkCum/Milk/SiblingBond/HediffComp_TwinBond.cs:9-12` | 严重度（P3） | 证据（IL/调用链）：`CompPostTick(ref float severityAdjustment)` 仅调用 `base.CompPostTick(ref severityAdjustment);` 无任何实际逻辑，保留空覆写会在每个携带该 Hediff 的小人上产生多余的每 tick 虚调用。 | 最优修复：移除空 `CompPostTick` 覆写（或在实现同房情绪/痛感分担时改用 RimWorld 1.7 的 `CompPostTickInterval(ref float, int delta)`）。
 
 ### 值得但非必需
 
 - `其他模组/`（提交 `ebed01f3`） | 严重度（P3） | 证据（IL/调用链）：仓库根目录 `RFD 1.0.7 A` 与 `rjw-shiny-expansion-main`（15,000+ 参考文件）未接入 `LoadFolders.xml`，不影响运行但拖慢 Git 拉取与 Diff。 | 最优修复：确认参考完毕后移出主仓或加入 `.gitignore`。
-
-### 已落地但仍待游戏内确认
-
-- 阶段 2–8 核心流程、S16 震动器生理维持、肛塞无菌袋、启动打点汇总与 `origin/main` 合并计划。
+- `origin/cursor/fix-patch-replace-value-wrappers-a361`（`6db58401`） | 严重度（P3） | 证据（IL/调用链）：存在未删除的旧功能分支（`main` 已有 `0e4a3332 Fix: patch Replace wrappers and plug/S16 xpath (#0)`）。 | 最优修复：确认已完全合入 `main` 后删除该远端临时分支。
 
 ## 明确不做（Won't-Do）
 
