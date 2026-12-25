@@ -42,7 +42,6 @@ public static class AnatomyRoutingMath
     public const float DbhUrgeToMl = 10f;
 
     public const float CatalystThresholdMl = 10f;
-    public const int CatalystDurationTicks = 30000;
     public const float CatalystRateBonus = 0.15f;
 
     public const float DefaultTransferMlPerHour = 100f;

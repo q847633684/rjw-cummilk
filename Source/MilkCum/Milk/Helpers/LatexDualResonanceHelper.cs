@@ -91,13 +91,10 @@ public static class LatexDualResonanceHelper
     const int MaxResonanceRangeSq = MaxResonanceRangeCells * MaxResonanceRangeCells;
     public const float MutualBagResonanceMult = 2.00f;
     public const float StageResonanceAccelMult = 1.15f;
-    public const float MutualBedEssencePerDay = 0.85f;
     public const float MutualSexBurstEssence = 0.85f;
     public const int MutualSexCooldownTicks = 60000;
     public const int StageResonanceDurationTicks = 150000;
     public const int AfterglowDurationTicks = 30000;
-    public const float MutualFeedNeedThreshold = 0.35f;
-    public const float MutualFeedDonorMinFood = 0.55f;
 
     public static bool AreSameMapAlive(Pawn a, Pawn b)
         => a != null && b != null && a != b

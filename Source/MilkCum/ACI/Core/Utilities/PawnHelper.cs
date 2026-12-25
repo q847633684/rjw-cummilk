@@ -1,4 +1,3 @@
-using MilkCum.ACI.Core.Constants;
 using RimWorld;
 using Verse;
 
@@ -61,19 +60,6 @@ public static class PawnHelper
         if (IsValidForThoughts(pawn))
         {
             return pawn.needs.mood.thoughts?.memories != null;
-        }
-        return false;
-    }
-
-    public static bool HasBothParents(Pawn pawn)
-    {
-        if (!IsValidForRelationships(pawn))
-        {
-            return false;
-        }
-        if (pawn.GetMother() != null)
-        {
-            return pawn.GetFather() != null;
         }
         return false;
     }

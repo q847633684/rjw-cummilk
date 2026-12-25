@@ -20,7 +20,7 @@ public static class HarmonyPatchSelfCheck
     public static void RunAll(Harmony harmony)
     {
         RunCore(harmony);
-        RunRjw();
+        RunRjw(harmony);
         RunMenstruationBridges();
     }
 
@@ -29,6 +29,21 @@ public static class HarmonyPatchSelfCheck
         if (harmony == null) return;
         try
         {
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(RelationsUtility), nameof(RelationsUtility.RomanceEligible)),
+                "RelationsUtility.RomanceEligible");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(RelationsUtility), nameof(RelationsUtility.RomanceEligiblePair)),
+                "RelationsUtility.RomanceEligiblePair");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(Pawn_RelationsTracker), nameof(Pawn_RelationsTracker.SecondaryLovinChanceFactor)),
+                "Pawn_RelationsTracker.SecondaryLovinChanceFactor");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(Pawn_RelationsTracker), nameof(Pawn_RelationsTracker.LovinAgeFactor)),
+                "Pawn_RelationsTracker.LovinAgeFactor");
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(SocialCardUtility), "CanDrawTryRomance", new[] { typeof(Pawn) }),
+                "SocialCardUtility.CanDrawTryRomance");
             CheckPatched(harmony,
                 AccessTools.Method(typeof(Bill), nameof(Bill.PawnAllowedToStartAnew)),
                 "Bill.PawnAllowedToStartAnew");
@@ -258,11 +273,14 @@ public static class HarmonyPatchSelfCheck
     }
 
     /// <summary>RJW 补丁注册后调用。</summary>
-    public static void RunRjw()
+    public static void RunRjw(Harmony harmony)
     {
         try
         {
             if (!ModsConfig.IsActive("rim.job.world")) return;
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(PawnExtensions), nameof(PawnExtensions.GetAgeCategory), new[] { typeof(Pawn) }),
+                "PawnExtensions.GetAgeCategory");
             var after = RJWSexAndFertility.FindAftersexMethod();
             var end = RJWSexAndFertility.FindSexEndFallbackMethod();
             if (after == null && end == null)

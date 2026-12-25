@@ -42,7 +42,7 @@ internal partial class MilkCumSettings : ModSettings
     /// <summary>强制启用中式精细家庭称谓（非中文语言也可开）。中文语言下即使关闭本项也会自动启用。</summary>
     public static bool forceChineseKinshipLabels = false;
     /// <summary>人形成年线：生物年龄满此值才算成人。默认跟 ACI 恋爱线 18。动物、机械体仍看各自婴儿年龄。</summary>
-    public static float adultMinYears = 18f;
+    public static float adultMinYears = 16f;
     public const float AdultMinYearsFloor = 16f;
     public const float AdultMinYearsCeil = 25f;
     public static float HumanlikeAdultMinYears => Mathf.Clamp(adultMinYears, AdultMinYearsFloor, AdultMinYearsCeil);
@@ -283,7 +283,7 @@ internal partial class MilkCumSettings : ModSettings
         Scribe_Values.Look(ref showAnimalOptions, "MilkCum.ShowAnimalOptions", true);
         Scribe_Values.Look(ref showMiscOptions, "MilkCum.ShowMiscOptions", true);
         Scribe_Values.Look(ref forceChineseKinshipLabels, "MilkCum.ForceChineseKinshipLabels", false);
-        Scribe_Values.Look(ref adultMinYears, "MilkCum.AdultMinYears", 18f);
+        Scribe_Values.Look(ref adultMinYears, "MilkCum.AdultMinYears", 16f);
         Scribe_Values.Look(ref nutritionToEnergyFactor, "MilkCum.NutritionToEnergyFactor", 100f);
         Scribe_Values.Look(ref lactationExtraNutritionBasis, "MilkCum.LactationExtraNutritionBasis", 150);
         Scribe_Values.Look(ref reabsorbNutritionEnabled, "MilkCum.ReabsorbNutritionEnabled", true);

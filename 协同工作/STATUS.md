@@ -1,11 +1,11 @@
-HEAD: cfb75e05 | 更新时间: 2026-12-26 01:32
+HEAD: c4ff92f6 | 更新时间: 2026-12-26 02:20
 
 # rjw-cummilk 巡检状态（STATUS）
 
 - **基准 Commit（`origin/main`）**: `cfb75e05`（工作区未提交：吸阴泵贴图统一 + RJW 原生乳房/孔道 mL 重构 + 死代码清理 + 原版轨道 4 项收口）
 - **上次 STATUS 基准**: `5e660114`（文档整理）
 - **巡检区间**: `5e660114..2c8cf7e4`（`15.1`–`15.11`）加上本轮未提交的 `14.3` / `15.12` / `15.13`、吸阴泵贴图统一及 Gemini 本轮 5 批重构（明细见 `02-设计提案与待办\来自Gemini.md`）
-- **工作区**: `main` 相对 `origin/main` 有未提交代码与文档。本轮已落地：RJW 原生乳房 mL + 物理涨奶、阴茎/阴道/肛门/膀胱原生参数化 + 可逆孔道 `ForceSize`、剩余 RJW/原版原生参数接入、死代码与旧档垫片彻底清理、原版轨道 4 项收口（普通动物分轨 `UseVanillaAnimalTrack`、乳池唯一主库 + `Charge` 单向只读镜像 + 单轨扣粮、`StatPart_LactationMaxNutrition`、耐受 `<showDaysToRecover>true</showDaysToRecover>`）。吸阴泵无 SAR 穿戴裆位已按 SAR 身体阴部比例落到原版躯干。`dotnet build Source\MilkCum\MilkCum.csproj -c 1.7 --no-restore` 0 警告 0 错误；`dotnet test` 100/100 通过；XML 249/249 零错；Keyed ZH=1344 / EN=1344 / DIFF=0 / DUP=0。日常仍用 RJW 1.6 程序集回退。未做游戏内验证。未提交。
+- **工作区**: `main` 相对 `origin/main` 有未提交代码与文档。本轮已落地：RJW 原生乳房 mL + 物理涨奶、阴茎/阴道/肛门/膀胱原生参数化 + 可逆孔道 `ForceSize`、剩余 RJW/原版原生参数接入、死代码与旧档垫片彻底清理、原版轨道 4 项收口（普通动物分轨 `UseVanillaAnimalTrack`、乳池唯一主库 + `Charge` 单向只读镜像 + 单轨扣粮、`StatPart_LactationMaxNutrition`、耐受 `<showDaysToRecover>true</showDaysToRecover>`）。三泵无 SAR 穿戴已按 SAR 器官蒙版落到官方原版躯干：吸奶泵胸位 `_0..6`、吸精/吸阴泵裆位 `_0..5`，北向能看见泵。吸奶泵物品图 `medA=105`。阴道塞穿戴已从肚腹改落到官方原版裆位，物品图与穿戴同一套灰底座加金钮。`dotnet build Source\MilkCum\MilkCum.csproj -c 1.7 --no-restore` 0 警告 0 错误；`dotnet test` 100/100 通过；XML 249/249 零错；Keyed ZH=1344 / EN=1344 / DIFF=0 / DUP=0。日常仍用 RJW 1.6 程序集回退。未做游戏内验证。未提交。
 - **目标版本**: RimWorld 1.7（`net10.0` / Waylith），不做旧存档迁移，不引入重型框架
 - **RJW 引用策略**: 日常构建与实机测试继续用本机 **RJW 1.6 程序集回退** 编译；待附属模组普遍支持 RJW 1.7 后，再单独放入 RJW 1.7 DLL 并跑一次 `-p:RequireRjw17=true` 探路。
 - **验证状态**: 静态对照 `01` / `03` / `04` / `05` / `06`。`[~]` 表示代码已落地、待 Gemini 核验。本轮 `14.3`、`15.12`、`15.13` 尚未提交推送。`07` / `08` / `09` 是已完成施工记录。

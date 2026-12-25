@@ -18,7 +18,6 @@ namespace MilkCum.RJW;
 /// </summary>
 public static class RjwBondageHelper
 {
-    public const int TempUnlockTicks = 100;
     const int LeakCooldownTicks = 2500;
 
     /// <summary>临时开锁：起始 tick + 开锁发起者；仅同 actor 在窗内可经 CanAccess 放行。</summary>

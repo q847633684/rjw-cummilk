@@ -9,9 +9,11 @@ from __future__ import annotations
 
 import argparse
 import sys
+import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from extract_vanilla_bodies import ensure_vanilla_bodies
@@ -91,7 +93,17 @@ def mask_centroid(mask: Image.Image):
 
 def save_png(im: Image.Image, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    im.save(path, "PNG")
+    last_err = None
+    for _ in range(6):
+        try:
+            im.save(path, "PNG")
+            last_err = None
+            break
+        except OSError as err:
+            last_err = err
+            time.sleep(0.25)
+    if last_err is not None:
+        raise last_err
     dds = path.with_suffix(".dds")
     if dds.is_file():
         dds.unlink()
@@ -357,18 +369,12 @@ def body_anchor(body: str, facing: str):
     return x0 + fx * (x1 - x0), y0 + fy * (y1 - y0)
 
 
+def mask_array(im: Image.Image) -> np.ndarray:
+    return np.array(alpha_mask(im), dtype=np.uint8) > 0
+
+
 def cup_overflow(cup: Image.Image, body: Image.Image) -> int:
-    cp = alpha_mask(cup).load()
-    bp = alpha_mask(body).load()
-    box = mask_bbox(alpha_mask(cup))
-    if box is None:
-        return 0
-    off = 0
-    for y in range(box[1], box[3]):
-        for x in range(box[0], box[2]):
-            if cp[x, y] and not bp[x, y]:
-                off += 1
-    return off
+    return int(np.logical_and(mask_array(cup), np.logical_not(mask_array(body))).sum())
 
 
 def snap_inside_body(body: Image.Image, x: float, y: float):
@@ -397,21 +403,27 @@ def snap_inside_body(body: Image.Image, x: float, y: float):
 
 def shift_rgba(im: Image.Image, dx: int, dy: int) -> Image.Image:
     canvas = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
-    canvas.paste(im, (dx, dy), im)
+    canvas.paste(im, (dx, dy))
     return canvas
 
 
 def clamp_cup(cup: Image.Image, body: Image.Image) -> Image.Image:
-    if cup_overflow(cup, body) == 0:
+    cup_m = mask_array(cup)
+    body_m = mask_array(body)
+    if not np.logical_and(cup_m, np.logical_not(body_m)).any():
         return cup
+    h, w = cup_m.shape
     for rad in range(1, 81):
         for dy in range(-rad, rad + 1):
             for dx in range(-rad, rad + 1):
                 if max(abs(dx), abs(dy)) != rad:
                     continue
-                shifted = shift_rgba(cup, dx, dy)
-                if cup_overflow(shifted, body) == 0:
-                    return shifted
+                shifted = np.zeros_like(cup_m)
+                y0, y1 = max(0, dy), min(h, h + dy)
+                x0, x1 = max(0, dx), min(w, w + dx)
+                shifted[y0:y1, x0:x1] = cup_m[y0 - dy : y1 - dy, x0 - dx : x1 - dx]
+                if not np.logical_and(shifted, np.logical_not(body_m)).any():
+                    return shift_rgba(cup, dx, dy)
     die("cannot keep worn cup inside vanilla body")
 
 
@@ -531,7 +543,7 @@ def generate_preview() -> None:
             sar_placed = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
             sc = mask_centroid(alpha_mask(sar))
             if sc is not None:
-                sar_placed.paste(sar, (int(round(cx - sc[0])), int(round(cy - sc[1]))), sar)
+                sar_placed.paste(sar, (int(round(cx - sc[0])), int(round(cy - sc[1]))))
             sheet.paste(thumb(nude, cell), (x, y))
             sheet.paste(thumb(overlay(nude, sar_placed), cell), (x + cell + 2, y))
             sheet.paste(thumb(overlay(vanilla, worn), cell), (x + 2 * (cell + 2), y))
@@ -570,7 +582,7 @@ def scale_rgba_about(im: Image.Image, scale: float, cx: float, cy: float) -> Ima
     canvas = Image.new("RGBA", im.size, (0, 0, 0, 0))
     ox = int(round(cx - (cx - box[0]) * scale))
     oy = int(round(cy - (cy - box[1]) * scale))
-    canvas.paste(scaled, (ox, oy), scaled)
+    canvas.paste(scaled, (ox, oy))
     if mask_bbox(alpha_mask(canvas)) is None:
         die("scaled worn layer vanished")
     return canvas
@@ -645,6 +657,8 @@ def breast_cup_source(body: str, size: int, facing: str):
         cup = load_rgba(path)
         if mask_bbox(alpha_mask(cup)) is not None:
             return cup
+    if facing == "north":
+        return None
     if body == "Male":
         base = SAR_BM / f"Breasts_Male_0_{facing}.png"
         if base.is_file():
@@ -670,9 +684,9 @@ def north_breast_rims(body_im: Image.Image, cy: float, size: int) -> Image.Image
     left, right = min(xs), max(xs)
     img = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
-    rw = 5 + size
-    rh = 9 + size * 2
-    fill = (FILL[0], FILL[1], FILL[2], 70)
+    rw = 10 + size
+    rh = 16 + size * 2
+    fill = (FILL[0], FILL[1], FILL[2], 150)
     for edge, sign in ((left, 1), (right, -1)):
         cx = edge + sign * (rw - 1)
         draw.ellipse((cx - rw, cy - rh, cx + rw, cy + rh), fill=fill, outline=STROKE, width=2)
@@ -710,8 +724,6 @@ def generate_breast_worn() -> int:
                     c = mask_centroid(alpha_mask(cup))
                     tx, ty = map_sar_xy_to_vanilla(body, facing, c[0], c[1])
                     worn = fit_layer_to_body(cup, vanilla, tx, ty)
-                    if facing == "north":
-                        worn = fade_rgba(worn, 0.85)
                 save_png(worn, WORN_BM / f"PortableBreastPump_{body}_{size}_{facing}.png")
                 n += 1
                 if size == 3:
@@ -742,6 +754,21 @@ def cum_layer(body: str, size: int, facing: str) -> Image.Image:
     return canvas
 
 
+def lift_inside_body(worn: Image.Image, body: Image.Image, inset: int = 10) -> Image.Image:
+    bb = mask_bbox(alpha_mask(worn))
+    vb = mask_bbox(alpha_mask(body))
+    if bb is None or vb is None:
+        return worn
+    need = bb[3] - (vb[3] - inset)
+    if need <= 0:
+        return worn
+    for dy in range(-need, -need - 24, -1):
+        shifted = shift_rgba(worn, 0, dy)
+        if cup_overflow(shifted, body) == 0:
+            return shifted
+    return worn
+
+
 def generate_cum_worn() -> int:
     n = 0
     for body in BODIES:
@@ -752,8 +779,9 @@ def generate_cum_worn() -> int:
             for size in SIZES:
                 layer = cum_layer(body, size, facing)
                 worn = fit_layer_to_body(layer, vanilla, cx, cy)
+                worn = lift_inside_body(worn, vanilla)
                 if facing == "north":
-                    worn = fade_rgba(worn, 0.55)
+                    worn = fade_rgba(worn, 0.70)
                     if cup_overflow(worn, vanilla):
                         worn = clamp_cup(worn, vanilla)
                 save_png(worn, WORN_PM / f"PortableCumPump_{body}_{size}_{facing}.png")
@@ -767,15 +795,22 @@ def generate_cum_worn() -> int:
 
 def brighten_breast_icon() -> None:
     im = load_rgba(ICON_BM)
+    alphas = sorted(p[3] for p in im.getdata() if p[3] > 0)
+    if not alphas:
+        die("breast pump icon is empty")
+    med = alphas[len(alphas) // 2]
+    if med >= 90:
+        return
     px = im.load()
     w, h = im.size
+    scale = 105 / max(1, med)
     for y in range(h):
         for x in range(w):
             r, g, b, a = px[x, y]
             if a <= 0:
                 continue
             if a < 200:
-                a = min(180, int(round(a * 105 / 37)))
+                a = min(180, int(round(a * scale)))
                 r = min(255, int(round(r * 0.45 + FILL[0] * 0.55)))
                 g = min(255, int(round(g * 0.45 + FILL[1] * 0.55)))
                 b = min(255, int(round(b * 0.45 + FILL[2] * 0.55)))
@@ -824,7 +859,8 @@ def write_official_sheet(path: Path, title: str, facing: str, sizes, worn_path, 
         for label, im in row:
             if zoom:
                 src = im if label == "裸体" else overlay(load_vanilla(body, facing), load_rgba(worn_path(body, int(label), facing)))
-                focus = src if label == "裸体" else load_rgba(worn_path(body, int(label), facing))
+                focus_size = sizes[min(1, len(sizes) - 1)] if label == "裸体" else int(label)
+                focus = load_rgba(worn_path(body, focus_size, facing))
                 box = mask_bbox(alpha_mask(focus)) or mask_bbox(alpha_mask(src))
                 if box is None:
                     crop = src
@@ -860,6 +896,14 @@ def generate_breast_previews() -> None:
         lambda body, size, facing: WORN_BM / f"PortableBreastPump_{body}_{size}_{facing}.png",
         zoom=True,
     )
+    write_official_sheet(
+        ROOT / "协同工作" / "吸奶泵胸位放大_北.png",
+        "吸奶泵胸位放大 · 北向",
+        "north",
+        [0, 3, 6],
+        lambda body, size, facing: WORN_BM / f"PortableBreastPump_{body}_{size}_{facing}.png",
+        zoom=True,
+    )
 
 
 def generate_cum_previews() -> None:
@@ -875,6 +919,14 @@ def generate_cum_previews() -> None:
         ROOT / "协同工作" / "吸精泵裆位放大_南.png",
         "吸精泵裆位放大 · 南向",
         "south",
+        [0, 3, 5],
+        lambda body, size, facing: WORN_PM / f"PortableCumPump_{body}_{size}_{facing}.png",
+        zoom=True,
+    )
+    write_official_sheet(
+        ROOT / "协同工作" / "吸精泵裆位放大_东.png",
+        "吸精泵裆位放大 · 东向",
+        "east",
         [0, 3, 5],
         lambda body, size, facing: WORN_PM / f"PortableCumPump_{body}_{size}_{facing}.png",
         zoom=True,

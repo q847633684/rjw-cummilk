@@ -24,9 +24,7 @@ public enum CatheterLinkFlowMode : byte
 
 public static class CatheterLinkUtility
 {
-    public const float ExchangeSeverityPerRare = 0.10f; // 一小时约 100%（rare=250tick，每小时10次）
     public const int ScanIntervalTicks = 45;
-    public const float LatexBedBonus = 1.25f;
 
     static readonly Dictionary<int, int> ActiveLinks = new();
     static readonly Dictionary<long, CatheterLinkFlowMode> PairFlowModes = new();

@@ -6,22 +6,13 @@ public static class Constants
 {
     public const string MILK_TYPE_PREFIX = "milkType_";
     public const float UNIT_SIZE = 32f;
-    public const float MILK_CHARGE_FACTOR = 8f / 3f; // Max 0.125 => 1, 3 Milk full charge
 }
 
 /// <summary>水池模型常量。详见 记忆库/逻辑.md。</summary>
 public static class PoolModelConstants
 {
-    /// <summary>基础值_T（B_T）：每日基础衰减 = 1/(B_T×有效药效系数)。</summary>
-    public const float BaseValueT = 3f;
-    /// <summary>分娩时 L 增量（不乘有效药效系数），单位与 L 一致（归一化容量）。</summary>
-    public const float BaseValueTBirth = 10f;
     /// <summary>有效药效系数下限：max(1−耐受, 0.05)。</summary>
     public const float EffectiveDrugFactorMin = 0.05f;
-    /// <summary>负反馈系数 k：每日衰减 = 1/(B_T×E) + k×L。τ≈1/k 游戏日。建议 [0.002, 0.05]。</summary>
-    public const float NegativeFeedbackK = 0.01f;
-    /// <summary>L 下限：L 小于此值时视为 0，泌乳结束。避免浮点长期接近 0 不结束。</summary>
-    public const float LactationEndEpsilon = 1E-5f;
 
     /// <summary>吸收延迟：基准 tick 数（≈1 游戏小时）。实际延迟 = BaseAbsorptionDelayTicks × factor，factor = Lerp(1.5, 0.5, InverseLerp(0.25, 2, Clamp(BodyResourceGrowthSpeed, 0.25, 2)))，不做除法避免爆炸。见 记忆库/逻辑.md。</summary>
     public const int BaseAbsorptionDelayTicks = 2500;
@@ -36,13 +27,6 @@ public static class PoolModelConstants
     public const float OverflowFilthThreshold = 0.10f;
     /// <summary>排水后回缩：每 60 tick 超出基础容量部分乘以 (1 - ShrinkPerStep)，约 1 游戏日回缩到基础容量。</summary>
     public const float ShrinkPerStep = 0.009f;
-    /// <summary>剂量转 L 系数 C_dose：ΔL = Δs × C_dose × E_tol(t_before)。默认 1。</summary>
-    public const float DoseToLFactor = 1f;
-    /// <summary>
-    /// 回退值：与原版 <c>Milk</c> 的 Nutrition（0.05）一致。
-    /// 实际换算请用 <see cref="MilkNutrition.PerPoolUnit(Pawn)"/>——1 池单位 = 1 份奶物品 = 该物品 CachedNutrition（人奶默认 0.85）。
-    /// </summary>
-    public const float NutritionPerPoolUnit = 0.05f;
 
     /// <summary>工单可挤的最低池量。大乳整瓶门槛另见 IsMilkReadyToGather；本值防浮点残渣。</summary>
     public const float MinGatherablePool = 0.25f;
