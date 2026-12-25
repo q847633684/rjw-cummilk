@@ -1419,5 +1419,40 @@
   <MilkCum.FailRefusingMilking>Target is currently refusing milking.</MilkCum.FailRefusingMilking>
   <MilkCum.SiblingBond.RejectUnlockOnlyYou>Only the bonded sibling partner can unlock this.</MilkCum.SiblingBond.RejectUnlockOnlyYou>
   <MilkCum.SiblingBond.RejectMedicalOnlyYou>Only the bonded sibling partner may perform this medical procedure.</MilkCum.SiblingBond.RejectMedicalOnlyYou>
+  <MilkCum.FluidAccessMasterLockNeeded>Key required to lift master lock</MilkCum.FluidAccessMasterLockNeeded>
+  <MilkCum.UiQuickOpenAll>Open all</MilkCum.UiQuickOpenAll>
+  <MilkCum.UiQuickOpenAllTip>Open all supported suit openings (locked parts require key)</MilkCum.UiQuickOpenAllTip>
+  <MilkCum.UiQuickCloseAll>Safe close</MilkCum.UiQuickCloseAll>
+  <MilkCum.UiQuickCloseAllTip>Close all openings and remove unlocked external gear</MilkCum.UiQuickCloseAllTip>
+  <MilkCum.UiSwitchOperator>Switch actor ▾</MilkCum.UiSwitchOperator>
+  <MilkCum.UiSwitchOperatorTip>Switch the acting pawn; keyholders appear first</MilkCum.UiSwitchOperatorTip>
+  <MilkCum.UiSelfTag>Self</MilkCum.UiSelfTag>
+  <MilkCum.UiTabControl>● Control &amp; Status</MilkCum.UiTabControl>
+  <MilkCum.UiTabWhitelist>☰ Willingness &amp; Lists</MilkCum.UiTabWhitelist>
+  <MilkCum.UiPartHead>Mouth / Hood</MilkCum.UiPartHead>
+  <MilkCum.UiHeadBlocked>Mouth blocked</MilkCum.UiHeadBlocked>
+  <MilkCum.UiHeadOpen>Mouth open</MilkCum.UiHeadOpen>
+  <MilkCum.UiHeadFree>Mouth clear</MilkCum.UiHeadFree>
+  <MilkCum.UiAlertMastitis>Mastitis</MilkCum.UiAlertMastitis>
+  <MilkCum.UiAlertPiercingPause>Piercing paused</MilkCum.UiAlertPiercingPause>
+  <MilkCum.UiAlertEngorged>Engorged</MilkCum.UiAlertEngorged>
+  <MilkCum.UiAlertFull>Near full</MilkCum.UiAlertFull>
+  <MilkCum.UiAlertBagFull>Bag full</MilkCum.UiAlertBagFull>
+  <MilkCum.UiAlertMouthLocked>Mouth locked!</MilkCum.UiAlertMouthLocked>
+  <MilkCum.UiPowerPumpingBadge>Power pump</MilkCum.UiPowerPumpingBadge>
+  <MilkCum.UiCatalystTip>Active after 10 mL semen/girl cum: +15% assimilation rate (12h)</MilkCum.UiCatalystTip>
+  <MilkCum.UiSiblingCatchup>⇄ Sync:{0}</MilkCum.UiSiblingCatchup>
+  <MilkCum.UiDeepReserveLabel>Deep reserve</MilkCum.UiDeepReserveLabel>
+  <MilkCum.UiPregnantCap>Pregnant cap</MilkCum.UiPregnantCap>
+  <MilkCum.UiTestisVitality>Testis vitality: {0}</MilkCum.UiTestisVitality>
+  <MilkCum.UiVaginalPlugWear>Wear vaginal plug</MilkCum.UiVaginalPlugWear>
+  <MilkCum.UiVaginalPlugRemove>Remove vaginal plug</MilkCum.UiVaginalPlugRemove>
+  <MilkCum.UiMouthOpenOn>Mouth: Open</MilkCum.UiMouthOpenOn>
+  <MilkCum.UiMouthOpenOff>Mouth: Closed</MilkCum.UiMouthOpenOff>
+  <MilkCum.UiAnatomyDrawerTitle>Anatomy nodes ({0})</MilkCum.UiAnatomyDrawerTitle>
+  <MilkCum.UiNodeIntact>Intact</MilkCum.UiNodeIntact>
+  <MilkCum.UiNodeMissing>Missing</MilkCum.UiNodeMissing>
+  <MilkCum.UiNodeVasectomized>Vasectomized</MilkCum.UiNodeVasectomized>
+  <MilkCum.UiNodeNoRegrow>No regrow</MilkCum.UiNodeNoRegrow>
 </LanguageData>
 

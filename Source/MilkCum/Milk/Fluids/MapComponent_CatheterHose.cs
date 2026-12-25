@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using MilkCum.Milk.Helpers;
 using MilkCum.Milk.SiblingBond;
 using UnityEngine;
@@ -5,33 +6,93 @@ using Verse;
 
 namespace MilkCum.Milk.Fluids;
 
-/// <summary>对连双方之间画细半透明贴地弧线软管。</summary>
+/// <summary>对连双方之间画细半透明贴地垂弧软管（零全图扫描、视口裁剪、按液种微着色、同胞伴侣呼吸流光）。</summary>
 public class MapComponent_CatheterHose : MapComponent
 {
-    static readonly Color HoseTint = new(0.72f, 0.86f, 0.92f, 0.38f);
-    static readonly Color TwinBondHoseTint = new(1f, 0.92f, 0.94f, 0.52f);
+    static readonly Color HoseTint = new(0.72f, 0.86f, 0.92f, 0.40f);
+    static readonly Color MilkHoseTint = new(0.96f, 0.94f, 0.88f, 0.46f);
+    static readonly Color CumHoseTint = new(0.95f, 0.96f, 0.99f, 0.44f);
+    static readonly Color GirlCumHoseTint = new(0.98f, 0.86f, 0.90f, 0.45f);
+    static readonly Color LatexHoseTint = new(0.84f, 0.74f, 0.94f, 0.48f);
+    static readonly Color TwinBondHoseTint = new(1f, 0.88f, 0.92f, 0.52f);
+    static readonly Color TwinBondPulseTint = new(1f, 0.97f, 0.98f, 0.64f);
+    static readonly Vector3 WaistOffset = new(0f, 0f, -0.18f);
+
+    readonly List<(Pawn a, Pawn b)> linkedPairsScratch = new(8);
 
     public MapComponent_CatheterHose(Map map) : base(map) { }
 
     public override void MapComponentUpdate()
     {
-        var pawns = map?.mapPawns?.AllPawnsSpawned;
-        if (pawns == null) return;
-        for (int i = 0; i < pawns.Count; i++)
-            DrawIfLinked(pawns[i]);
+        if (!CatheterLinkUtility.HasAnyActiveLinks) return;
+        CatheterLinkUtility.CollectLinkedPairsOnMap(map, linkedPairsScratch);
+        if (linkedPairsScratch.Count == 0) return;
+
+        CellRect viewRect = Find.CameraDriver != null
+            ? Find.CameraDriver.CurrentViewRect.ExpandedBy(2)
+            : CellRect.WholeMap(map);
+        float alt = AltitudeLayer.FloorEmplacement.AltitudeFor();
+        int ticks = Find.TickManager?.TicksGame ?? 0;
+
+        for (int i = 0; i < linkedPairsScratch.Count; i++)
+        {
+            var (a, b) = linkedPairsScratch[i];
+            if (!viewRect.Contains(a.Position) && !viewRect.Contains(b.Position)) continue;
+
+            Vector3 pa = a.DrawPos + WaistOffset;
+            Vector3 pb = b.DrawPos + WaistOffset;
+            float dist = (pb - pa).MagnitudeHorizontal();
+            float sag = Mathf.Clamp(dist * 0.16f, 0.10f, 0.55f);
+
+            bool isTwin = SiblingBondUtility.IsAdultSiblingRomancePair(a, b);
+            Color tint;
+            float width;
+            if (isTwin)
+            {
+                float pulse01 = 0.5f + 0.5f * Mathf.Sin(ticks * 0.045f + a.thingIDNumber);
+                tint = Color.Lerp(TwinBondHoseTint, TwinBondPulseTint, pulse01);
+                width = 0.055f + 0.015f * pulse01;
+            }
+            else
+            {
+                tint = ResolveFluidTint(a, b);
+                width = 0.06f;
+            }
+
+            float phase = ticks * 0.05f + a.thingIDNumber * 0.13f;
+            MilkCumMapVisualHelper.DrawArcHose(pa, pb, alt, sag, phase, width, tint);
+        }
     }
 
-    void DrawIfLinked(Pawn pawn)
+    static Color ResolveFluidTint(Pawn a, Pawn b)
     {
-        if (pawn == null || !CatheterLinkUtility.TryGetActiveLink(pawn, out Pawn partner) || partner == null)
-            return;
-        if (pawn.thingIDNumber > partner.thingIDNumber) return;
-        if (partner.Map != map) return;
-        float alt = AltitudeLayer.FloorEmplacement.AltitudeFor();
-        Color tint = SiblingBondUtility.IsAdultSiblingRomancePair(pawn, partner) ? TwinBondHoseTint : HoseTint;
-        float pulse = SiblingBondUtility.IsAdultSiblingRomancePair(pawn, partner)
-            ? 0.04f + 0.02f * Mathf.Sin(Find.TickManager.TicksGame * 0.02f)
-            : 0.06f;
-        MilkCumMapVisualHelper.DrawHose(pawn.DrawPos, partner.DrawPos, alt, pawn.thingIDNumber * 0.01f, pulse, tint);
+        InfusedFluidKind kind = DominantBladderFluid(a);
+        if (kind == InfusedFluidKind.None) kind = DominantBladderFluid(b);
+        return kind switch
+        {
+            InfusedFluidKind.Milk => MilkHoseTint,
+            InfusedFluidKind.Cum => CumHoseTint,
+            InfusedFluidKind.GirlCum => GirlCumHoseTint,
+            InfusedFluidKind.LivingLatex => LatexHoseTint,
+            _ => HoseTint
+        };
+    }
+
+    static InfusedFluidKind DominantBladderFluid(Pawn p)
+    {
+        var comp = FluidInfusionUtility.TryGet(p, FluidInfusionChamber.Bladder);
+        if (comp?.entries == null || comp.entries.Count == 0) return InfusedFluidKind.None;
+        InfusedFluidKind best = InfusedFluidKind.None;
+        float bestAmt = 0f;
+        for (int i = 0; i < comp.entries.Count; i++)
+        {
+            var e = comp.entries[i];
+            if (e != null && e.amount > bestAmt)
+            {
+                bestAmt = e.amount;
+                best = e.kind;
+            }
+        }
+        return best;
     }
 }

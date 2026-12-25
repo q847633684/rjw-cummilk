@@ -49,6 +49,40 @@ public static class MilkCumMapVisualHelper
         }
     }
 
+    /// <summary>贴地自然垂弧软管（二次贝塞尔曲线 + 逐段切线旋转，弯折处零断缝）。</summary>
+    public static void DrawArcHose(Vector3 a, Vector3 b, float altitude, float sag, float wigglePhase, float width, Color color)
+    {
+        if (Hose == null) return;
+        a.y = altitude;
+        b.y = altitude;
+        Vector3 delta = b - a;
+        float len = delta.MagnitudeHorizontal();
+        if (len < 0.02f) return;
+        Vector3 control = 0.5f * (a + b) + new Vector3(0f, 0f, -sag);
+        control.y = altitude;
+        int n = Mathf.Clamp(Mathf.CeilToInt(len / 0.22f), 4, 48);
+        Vector3 prev = a;
+        for (int i = 1; i <= n; i++)
+        {
+            float t = (float)i / n;
+            float omt = 1f - t;
+            Vector3 cur = omt * omt * a + 2f * omt * t * control + t * t * b;
+            cur.y = altitude;
+            Vector3 segDelta = cur - prev;
+            float segLen = segDelta.MagnitudeHorizontal();
+            if (segLen > 0.005f)
+            {
+                Vector3 segDir = segDelta / segLen;
+                Vector3 perp = new Vector3(-segDir.z, 0f, segDir.x);
+                float sway = Mathf.Sin(wigglePhase + i * 0.85f) * 0.014f * Mathf.Sin(t * Mathf.PI);
+                Vector3 mid = 0.5f * (prev + cur) + perp * sway;
+                float yaw = Mathf.Atan2(segDir.x, segDir.z) * Mathf.Rad2Deg;
+                DrawBillboard(Hose, mid, new Vector2(segLen * 1.12f, width), yaw, color, altitude);
+            }
+            prev = cur;
+        }
+    }
+
     public static void DrawPiston(Vector3 machine, Vector3 tip, float altitude)
     {
         if (Piston == null) return;

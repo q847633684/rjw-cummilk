@@ -4,8 +4,9 @@ using System.Linq;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
-using MilkCum.Milk.Helpers;
 using MilkCum.Milk.Fluids;
+using MilkCum.Milk.Helpers;
+using MilkCum.Milk.Permissions;
 using MilkCum.RJW;
 using RimWorld;
 using UnityEngine;
@@ -15,49 +16,62 @@ using Verse.Sound;
 namespace MilkCum.UI;
 
 /// <summary>
-/// 体液权限窗（阶段一）：穿戴条 + 四部位卡片 + 折叠细项 + 卡片联动权限表。
+/// 体液权限与部位控制台（全新模块化骨架）：
+/// 左竖向部位导航栏 + 右两页签工作区（控制与状态 / 意愿与白名单）。
+/// 所有滚动条与折叠状态均为实例字段，彻底杜绝切换小人/部位串台。
 /// </summary>
 public partial class Window_ProducerRestrictions : Window
 {
+    enum WindowMainTab : byte
+    {
+        Control = 0,
+        Whitelist = 1,
+    }
+
+    const float HeaderH = 54f;
+    const float NavRailW = 198f;
+    const float TabStripH = 26f;
     const float RowH = 30f;
     const float IconH = 28f;
     const float CheckColW = 48f;
     const float RelColW = 72f;
-    const float HeaderH = 22f;
-    const float HintH = 36f;
     const float SelfBarH = 28f;
-    const float CardH = 78f;
-    const float WearStripH = 28f;
-    const float DetailCollapsedH = 22f;
-    const float DetailExpandedH = 160f;
-    /// <summary>穿戴面板：形态/外观 + 总锁/头套锁/无菌袋控制（动态算高）。</summary>
-    const float WearDetailExpandedH = 236f;
-    int bagCardHighlightUntilTick;
     const float ScrollGutter = 16f;
     const int SnapshotIntervalTicks = 30;
     const int KindCheckedOnly = 4;
 
     readonly Pawn producer;
-    readonly Pawn actor;
+    Pawn actor;
     readonly CompMilkCumMilkable comp;
     readonly QuickSearchWidget searchWidget = new();
     readonly List<string> filterChipLabels = new();
     readonly List<int> filterChipKinds = new();
     readonly List<Apparel> wearNanoScratch = new();
 
+    // 实例级状态（不再使用 global static，避免多角色/部位互相串台）
     Vector2 scrollPos;
+    Vector2 navScroll;
+    Vector2 leftDetailScroll;
+    Vector2 rightDetailScroll;
+    Vector2 wearScroll;
+    bool anatomyDrawerExpanded;
+
     int filterChipIndex;
     List<Pawn> cachedRows;
     string cachedRowsKey;
     HashSet<Pawn> cachedCandidateSet;
     bool chipLabelsDirty = true;
 
-    FluidAccessPartFocus focus = FluidAccessPartFocus.All;
+    WindowMainTab activeTab = WindowMainTab.Control;
+    FluidAccessPartFocus focus = FluidAccessPartFocus.Wear;
     int wearFocusThingId = -1;
-    bool detailExpanded;
     FluidAccessSnapshot snap;
     int snapBuiltTick = -99999;
     bool snapDirty = true;
+
+    public override Vector2 InitialSize => new(
+        Mathf.Min(920f, Verse.UI.screenWidth - 40f),
+        Mathf.Min(680f, Verse.UI.screenHeight - 40f));
 
     public Window_ProducerRestrictions(Pawn pawn, Pawn actor = null)
     {
@@ -69,7 +83,11 @@ public partial class Window_ProducerRestrictions : Window
         doCloseX = true;
         comp?.EnsureAllowedLists();
         RebuildFilterChips();
+        // 默认落在信息最丰富的卡片
+        focus = pawn != null && pawn.IsLactating() ? FluidAccessPartFocus.Breasts : FluidAccessPartFocus.Wear;
     }
+
+    public static void ClearTransientCaches() { }
 
     void InvalidateRows()
     {
@@ -102,10 +120,6 @@ public partial class Window_ProducerRestrictions : Window
         return s?.Nano;
     }
 
-    /// <summary>
-    /// 锁 / 开口 / 泵档位 / 形态等真实状态变化时调用：让打开中的该角色体液权限弹窗在下一次绘制立即重建 30 Tick 快照。
-    /// 非远程调整在 JobDriver_KeyholderAdjustGear 完成后才真正改状态，因此也只在那时刷新。
-    /// </summary>
     internal static void NotifyStateChanged(Pawn pawn)
     {
         if (pawn == null) return;
@@ -150,92 +164,216 @@ public partial class Window_ProducerRestrictions : Window
         return cachedRows;
     }
 
-    public override Vector2 InitialSize => new(Mathf.Min(920f, Verse.UI.screenWidth - 40f), Mathf.Min(760f, Verse.UI.screenHeight - 60f));
-
-    public override void PreClose()
-    {
-        PawnColumnWorker_ProducerRestrictions.InvalidateCellCache(producer);
-        base.PreClose();
-    }
-
     public override void DoWindowContents(Rect inRect)
     {
-        if (comp == null || producer == null || producer.Destroyed)
+        if (producer == null || producer.Destroyed)
         {
             Close();
             return;
         }
-
-        if (!PawnColumnWorker_ProducerRestrictions.TryGetProducerFlags(producer, out bool showMilk, out bool hasCum))
-            showMilk = hasCum = false;
-        ConsumeLabelMode mode = showMilk && hasCum
-            ? ConsumeLabelMode.Both
-            : hasCum ? ConsumeLabelMode.Cum : ConsumeLabelMode.Milk;
-
         FluidAccessSnapshot s = Snap();
 
-        float y = inRect.y;
-        Text.Font = GameFont.Medium;
-        string titleStr = "MilkCum.ProducerRestrictionsTitle".Translate(producer.LabelShort);
-        float titleW = Mathf.Min(inRect.width * 0.55f, Text.CalcSize(titleStr).x + 8f);
-        Widgets.Label(new Rect(inRect.x, y, titleW, 32f), titleStr);
-        DrawTopRoleTags(new Rect(inRect.x + titleW + 6f, y + 6f, inRect.width - titleW - 32f, 20f), s);
-        if (MilkCum.Milk.Jobs.JobDriver_KeyholderAdjustGear.TryGetPendingAdjuster(producer, out Pawn adjuster) && adjuster != null)
-        {
-            Text.Font = GameFont.Tiny;
-            string going = "MilkCum.FluidAccessAdjustGoing".Translate(adjuster.LabelShort);
-            float gw = Mathf.Min(220f, Text.CalcSize(going).x + 12f);
-            DrawTinyPill(new Rect(inRect.xMax - gw - 28f, y + 6f, gw, 18f), going, DetailGold);
-        }
-        Text.Font = GameFont.Small;
-        y += 34f;
+        // 1. 顶部身份栏 + 快捷切换操作者 + 一键全开/安全关口
+        DrawHeaderBar(new Rect(inRect.x, inRect.y, inRect.width, HeaderH), s);
 
-        y = DrawWearStrip(inRect, y, s);
-        y = DrawPartCards(inRect, y, s);
-        y = DrawDetailPanel(inRect, y, s);
-        Widgets.DrawLineHorizontal(inRect.x, y - 2f, inRect.width);
-        y += 4f;
+        float bodyY = inRect.y + HeaderH + 6f;
+        float bodyH = inRect.height - HeaderH - 6f;
 
-        // 部位无权限名单时显示说明，不画勾选表
-        if (focus == FluidAccessPartFocus.Bladder)
-        {
-            Widgets.Label(new Rect(inRect.x, y, inRect.width, 48f), "MilkCum.FluidAccessBladderNoPerm".Translate());
-            return;
-        }
-        if (focus == FluidAccessPartFocus.Anus)
-        {
-            Widgets.Label(new Rect(inRect.x, y, inRect.width, 48f), "MilkCum.FluidAccessAnusNoPerm".Translate());
-            return;
-        }
-        if (focus == FluidAccessPartFocus.Wear)
-        {
-            Widgets.Label(new Rect(inRect.x, y, inRect.width, 36f), "MilkCum.FluidAccessWearNoPermHint".Translate());
-            return;
-        }
-        if (IsGenitalsFocus(focus) && s.HasVaginaOnly)
-        {
-            Widgets.Label(new Rect(inRect.x, y, inRect.width, 48f), "MilkCum.FluidAccessGenitalsNoPermFemale".Translate());
-            return;
-        }
+        // 2. 左侧竖向部位导航栏
+        Rect navRect = new(inRect.x, bodyY, NavRailW, bodyH);
+        DrawNavRail(navRect, s);
 
-        y = DrawSelfOpsRow(inRect, y, showMilk);
-        DrawPermissionTable(inRect, y, s, showMilk, hasCum, mode);
+        // 3. 右侧两页签工作区
+        float mainX = navRect.xMax + 8f;
+        float mainW = inRect.xMax - mainX;
+        Rect tabRect = new(mainX, bodyY, mainW, TabStripH);
+        DrawMainTabs(tabRect);
+
+        Rect contentRect = new(mainX, tabRect.yMax + 6f, mainW, bodyH - TabStripH - 6f);
+        if (activeTab == WindowMainTab.Control)
+            DrawControlWorkspace(contentRect, s);
+        else
+            DrawWhitelistWorkspace(contentRect, s);
     }
 
-    void DrawPermissionTable(Rect inRect, float y, FluidAccessSnapshot s, bool showMilk, bool hasCum, ConsumeLabelMode mode)
+    void DrawHeaderBar(Rect r, FluidAccessSnapshot s)
     {
-        bool milkCols = showMilk && (focus == FluidAccessPartFocus.All || focus == FluidAccessPartFocus.Breasts);
-        bool cumCols = ((focus == FluidAccessPartFocus.GenitalsSemen || focus == FluidAccessPartFocus.Genitals) && s.HasCumProducer)
-            || (focus == FluidAccessPartFocus.All && hasCum && !showMilk);
-        bool milkConsume = milkCols || (focus == FluidAccessPartFocus.All && showMilk);
-        bool cumConsume = ((focus == FluidAccessPartFocus.GenitalsSemen || focus == FluidAccessPartFocus.Genitals) && s.HasCumProducer)
-            || (focus == FluidAccessPartFocus.All && hasCum && !showMilk);
-        // All + both: 吃奶列用 allowedConsumers；私处卡用 allowedCumConsumers
+        UiFlowLayout.DrawBox(r, UiFlowLayout.ColPanelBg, UiFlowLayout.ColCardBorder);
+
+        // 头像
+        Rect portrait = new(r.x + 6f, r.y + 5f, 44f, 44f);
+        Widgets.ThingIcon(portrait, producer);
+
+        // 右侧按钮区：切换操作者 + 一键全开/安全关口
+        float rx = r.xMax - 8f;
+        Comp_NanoBodysuit suitNano = WearFocusNano(s) ?? s.Nano;
+        if (suitNano != null && suitNano.BodyForm != NanoBodyForm.None)
+        {
+            string closeAllLab = "MilkCum.UiQuickCloseAll".Translate();
+            string openAllLab = "MilkCum.UiQuickOpenAll".Translate();
+            GameFont oldF = Text.Font;
+            Text.Font = GameFont.Tiny;
+            float cw = Mathf.Max(66f, Text.CalcSize(closeAllLab).x + 16f);
+            float ow = Mathf.Max(66f, Text.CalcSize(openAllLab).x + 16f);
+            Text.Font = oldF;
+
+            rx -= cw;
+            if (UiFlowLayout.DrawButton(new Rect(rx, r.y + 15f, cw, 24f), closeAllLab, UiBtnTone.Base,
+                    tooltip: "MilkCum.UiQuickCloseAllTip".Translate()))
+            {
+                ExecuteQuickAllOpenings(suitNano, open: false);
+            }
+            rx -= ow + 5f;
+            if (UiFlowLayout.DrawButton(new Rect(rx, r.y + 15f, ow, 24f), openAllLab, UiBtnTone.Active,
+                    tooltip: "MilkCum.UiQuickOpenAllTip".Translate()))
+            {
+                ExecuteQuickAllOpenings(suitNano, open: true);
+            }
+            rx -= 6f;
+        }
+
+        string opBtnLab = "MilkCum.UiSwitchOperator".Translate();
+        GameFont oldFont = Text.Font;
+        Text.Font = GameFont.Tiny;
+        float sw = Mathf.Max(82f, Text.CalcSize(opBtnLab).x + 16f);
+        Text.Font = oldFont;
+        rx -= sw;
+        if (UiFlowLayout.DrawButton(new Rect(rx, r.y + 15f, sw, 24f), opBtnLab, UiBtnTone.Purple,
+                tooltip: "MilkCum.UiSwitchOperatorTip".Translate()))
+        {
+            OpenOperatorSwitcherMenu();
+        }
+        rx -= 8f;
+
+        // 左侧标题 + 徽章行
+        float leftX = portrait.xMax + 8f;
+        float leftW = Mathf.Max(120f, rx - leftX);
+        Text.Font = GameFont.Medium;
+        Text.Anchor = TextAnchor.MiddleLeft;
+        Widgets.Label(new Rect(leftX, r.y + 4f, leftW, 24f), producer.LabelCap);
+        Text.Font = GameFont.Tiny;
+        Text.Anchor = TextAnchor.UpperLeft;
+
+        var flow = UiFlowLayout.FlowCursor.Init(new Rect(leftX, r.y + 30f, leftW, 20f), itemH: 18f, gapX: 5f, gapY: 2f);
+        if (!s.ProducerLabel.NullOrEmpty())
+            flow.Pill("MilkCum.FluidAccessProducer".Translate(s.ProducerLabel), UiFlowLayout.DetailGold);
+        if (!s.KeyholderLabel.NullOrEmpty())
+            flow.Pill("MilkCum.FluidAccessKeyholder".Translate(s.KeyholderLabel), UiFlowLayout.DetailBlue);
+        if (!s.MutualPartnerLabel.NullOrEmpty())
+            flow.Pill("⇄ " + s.MutualPartnerLabel, UiFlowLayout.DetailPurple);
+        if (s.HasCatalystBuff)
+            flow.Pill("⚡ +15% " + s.CatalystRemainingHours.ToString("0.0") + "h", UiFlowLayout.DetailGold,
+                tooltip: "MilkCum.UiCatalystTip".Translate());
+        if (!s.SiblingCatchupLabel.NullOrEmpty())
+            flow.Pill(s.SiblingCatchupLabel, UiFlowLayout.DetailPurple);
+        if (actor != null)
+        {
+            string opText = actor == producer
+                ? "MilkCum.FluidAccessOpSelf".Translate()
+                : "MilkCum.FluidAccessOpActor".Translate(actor.LabelShort);
+            flow.Label(opText, UiFlowLayout.DetailKey);
+        }
+        Text.Font = GameFont.Small;
+    }
+
+    void ExecuteQuickAllOpenings(Comp_NanoBodysuit nano, bool open)
+    {
+        if (nano == null) return;
+        bool anyLocked = nano.BreastsLocked || nano.GenitalsLocked || nano.AnusLocked || nano.UrethraLocked;
+        AccessExecutor.TryDispatchPartControl(actor, producer, anyLocked, () =>
+        {
+            bool? b = nano.HasOpeningCapability(NanoOpeningFlags.Breasts) ? open : null;
+            bool? g = nano.HasOpeningCapability(NanoOpeningFlags.Genitals) ? open : null;
+            bool? a = nano.HasOpeningCapability(NanoOpeningFlags.Anus) ? open : null;
+            bool? u = nano.HasOpeningCapability(NanoOpeningFlags.Urethra) ? open : null;
+            nano.SetOpening(breasts: b, genitals: g, anus: a, urethra: u, byKeyholder: true, actor: actor);
+            if (nano.HasOpeningCapability(NanoOpeningFlags.Head))
+                nano.SetOpenMouth(open, byKeyholder: true);
+            InvalidateSnapshot();
+            NotifyStateChanged(producer);
+        }, UnifiedBodyPort.All);
+    }
+
+    void OpenOperatorSwitcherMenu()
+    {
+        var list = new List<FloatMenuOption>();
+        Map map = producer?.MapHeld ?? Find.CurrentMap;
+        var candidates = new List<Pawn>();
+        if (producer != null) candidates.Add(producer);
+        if (map?.mapPawns?.FreeColonists != null)
+        {
+            foreach (Pawn p in map.mapPawns.FreeColonists)
+            {
+                if (p != null && !p.Dead && p != producer && !candidates.Contains(p))
+                    candidates.Add(p);
+            }
+        }
+        // 把持钥人排在最前
+        candidates.Sort((a, b) =>
+        {
+            bool ka = BodyPortResolver.IsAuthorizedKeyholder(a, producer, UnifiedBodyPort.All);
+            bool kb = BodyPortResolver.IsAuthorizedKeyholder(b, producer, UnifiedBodyPort.All);
+            if (ka != kb) return ka ? -1 : 1;
+            return string.Compare(a.LabelShort, b.LabelShort, StringComparison.Ordinal);
+        });
+        for (int i = 0; i < candidates.Count; i++)
+        {
+            Pawn cand = candidates[i];
+            bool hasKey = BodyPortResolver.IsAuthorizedKeyholder(cand, producer, UnifiedBodyPort.All);
+            string lab = (hasKey ? "🔑 " : "") + cand.LabelShort + (cand == producer ? " (" + "MilkCum.UiSelfTag".Translate() + ")" : "");
+            if (cand == actor) lab = "✓ " + lab;
+            list.Add(new FloatMenuOption(lab, () =>
+            {
+                actor = cand;
+                InvalidateSnapshot();
+                SoundDefOf.Click.PlayOneShotOnCamera();
+            }));
+        }
+        if (list.Count > 0)
+            Find.WindowStack.Add(new FloatMenu(list));
+    }
+
+    void DrawMainTabs(Rect r)
+    {
+        float tabW = Mathf.Min(190f, (r.width - 6f) * 0.5f);
+        if (UiFlowLayout.DrawButton(new Rect(r.x, r.y, tabW, r.height),
+                "MilkCum.UiTabControl".Translate(),
+                activeTab == WindowMainTab.Control ? UiBtnTone.Active : UiBtnTone.Base))
+        {
+            activeTab = WindowMainTab.Control;
+            SoundDefOf.Click.PlayOneShotOnCamera();
+        }
+        if (UiFlowLayout.DrawButton(new Rect(r.x + tabW + 6f, r.y, tabW, r.height),
+                "MilkCum.UiTabWhitelist".Translate(),
+                activeTab == WindowMainTab.Whitelist ? UiBtnTone.Active : UiBtnTone.Base))
+        {
+            activeTab = WindowMainTab.Whitelist;
+            InvalidateRows();
+            SoundDefOf.Click.PlayOneShotOnCamera();
+        }
+    }
+
+    void DrawWhitelistWorkspace(Rect inRect, FluidAccessSnapshot s)
+    {
+        UiFlowLayout.DrawBox(inRect, UiFlowLayout.ColPanelBg, UiFlowLayout.ColCardBorder);
+        Rect inner = inRect.ContractedBy(8f);
+        float y = inner.y;
+
+        bool showMilk = PawnColumnWorker_ProducerRestrictions.TryGetProducerFlags(producer, out bool m, out bool hasCum) && m;
+        ConsumeLabelMode mode = focus switch
+        {
+            FluidAccessPartFocus.Breasts => ConsumeLabelMode.Milk,
+            FluidAccessPartFocus.Genitals or FluidAccessPartFocus.GenitalsSemen or FluidAccessPartFocus.GenitalsVagina => ConsumeLabelMode.Cum,
+            _ => showMilk && hasCum ? ConsumeLabelMode.Both : (hasCum ? ConsumeLabelMode.Cum : ConsumeLabelMode.Milk),
+        };
         bool bothOverview = focus == FluidAccessPartFocus.All && showMilk && hasCum;
+        bool milkCols = showMilk && (focus == FluidAccessPartFocus.All || focus == FluidAccessPartFocus.Breasts);
+        bool milkConsume = mode == ConsumeLabelMode.Milk && (focus == FluidAccessPartFocus.All || focus == FluidAccessPartFocus.Breasts);
+        bool cumConsume = mode == ConsumeLabelMode.Cum && (focus == FluidAccessPartFocus.All || IsGenitalsFocus(focus));
 
-        // 敲定 UI：自控行下多余灰字提示已去掉（item u）
-
+        y = DrawSelfOpsRow(inner, y, showMilk);
         SyncFilterChipLabels(showMilk);
+
         Text.Font = GameFont.Tiny;
         string scopeName = focus switch
         {
@@ -248,35 +386,35 @@ public partial class Window_ProducerRestrictions : Window
             FluidAccessPartFocus.Wear => "MilkCum.FluidAccessScopeWear".Translate(),
             _ => "MilkCum.FluidAccessScopeAll".Translate(),
         };
-        Widgets.Label(new Rect(inRect.x, y, inRect.width, 18f), "MilkCum.FluidAccessFilterScope".Translate(scopeName));
+        Widgets.Label(new Rect(inner.x, y, inner.width, 16f), "MilkCum.FluidAccessFilterScope".Translate(scopeName));
         y += 18f;
         Text.Font = GameFont.Small;
-        float searchW = Mathf.Min(200f, inRect.width * 0.42f);
-        Rect searchRect = new(inRect.xMax - searchW, y, searchW, QuickSearchWidget.WidgetHeight);
-        float chipW = inRect.width - searchW - 8f;
+
+        float searchW = Mathf.Min(200f, inner.width * 0.42f);
+        Rect searchRect = new(inner.xMax - searchW, y, searchW, QuickSearchWidget.WidgetHeight);
+        float chipW = inner.width - searchW - 8f;
         float chipH = SettingsUi.ChipsHeight(filterChipLabels, chipW);
-        Rect chipRect = new(inRect.x, y, chipW, chipH);
         int prevChip = filterChipIndex;
-        SettingsUi.DrawChips(chipRect, filterChipLabels, ref filterChipIndex);
+        SettingsUi.DrawChips(new Rect(inner.x, y, chipW, chipH), filterChipLabels, ref filterChipIndex);
         searchWidget.OnGUI(searchRect);
-        if (filterChipIndex != prevChip)
-            InvalidateRows();
+        if (filterChipIndex != prevChip) InvalidateRows();
         y += Mathf.Max(chipH, QuickSearchWidget.WidgetHeight) + 6f;
 
+        if (comp == null) return;
         int checkCols = 0;
         if (milkCols) checkCols += 3;
         if (milkConsume && !cumConsume) checkCols += 1;
         if (cumConsume) checkCols += 1;
-        if (bothOverview) checkCols = 4; // suckle/hand/machine/eat(milk+cum shared display uses consumers; cum list separate only on genital card)
+        if (bothOverview) checkCols = 4;
         if (checkCols <= 0) checkCols = 1;
 
         float checksW = checkCols * CheckColW;
         float rightFixed = RelColW + checksW;
-        float contentW = inRect.width - ScrollGutter;
-        Rect head = new(inRect.x, y, contentW, HeaderH);
+        float contentW = inner.width - ScrollGutter;
+        Rect head = new(inner.x, y, contentW, 22f);
         float nameW = head.width - rightFixed - IconH - 8f;
-        Widgets.Label(new Rect(head.x + IconH + 4f, head.y, nameW, HeaderH), "Name".Translate());
-        Rect relHead = new(head.xMax - rightFixed, head.y, RelColW, HeaderH);
+        Widgets.Label(new Rect(head.x + IconH + 4f, head.y, nameW, 22f), "Name".Translate());
+        Rect relHead = new(head.xMax - rightFixed, head.y, RelColW, 22f);
         Widgets.Label(relHead, "MilkCum.RestrictColRelation".Translate());
         TooltipHandler.TipRegion(relHead, "MilkCum.RestrictColRelationTip".Translate());
         float cx = head.xMax - checksW;
@@ -284,30 +422,18 @@ public partial class Window_ProducerRestrictions : Window
         Breastfeed bfHead = PolicyFor(producer, out bool overseerBfHead);
         if (milkCols || bothOverview)
         {
-            bool ReachAllows(Pawn p) => MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(p, producer, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _);
-            DrawHeaderCheck(ref cx, head.y,
-                "MilkCum.RestrictColSuckle".Translate(), "MilkCum.WhoCanSuckleFromMe".Translate(),
-                comp.allowedSucklers,
-                p => ReachAllows(p) && (IsSucklerCandidate(p, bfHead, overseerBfHead) || (comp.allowedSucklers?.Contains(p) ?? false)));
-            DrawHeaderCheck(ref cx, head.y,
-                "MilkCum.RestrictColHand".Translate(), "MilkCum.RestrictColHandTip".Translate(),
-                comp.allowedHandMilkers,
-                p => ReachAllows(p) && (IsMilkerCandidate(p)
-                    || (comp.allowedHandMilkers?.Contains(p) ?? false)
-                    || (comp.allowedMachineMilkers?.Contains(p) ?? false)));
-            DrawHeaderCheck(ref cx, head.y,
-                "MilkCum.RestrictColMachine".Translate(), "MilkCum.RestrictColMachineTip".Translate(),
-                comp.allowedMachineMilkers,
-                p => ReachAllows(p) && (IsMilkerCandidate(p)
-                    || (comp.allowedHandMilkers?.Contains(p) ?? false)
-                    || (comp.allowedMachineMilkers?.Contains(p) ?? false)));
+            bool ReachAllows(Pawn p) => AccessPolicy.CanUsePort(p, producer, UnifiedBodyPort.Breasts, out _);
+            DrawHeaderCheck(ref cx, head.y, "MilkCum.RestrictColSuckle".Translate(), "MilkCum.WhoCanSuckleFromMe".Translate(),
+                comp.allowedSucklers, p => ReachAllows(p) && (IsSucklerCandidate(p, bfHead, overseerBfHead) || (comp.allowedSucklers?.Contains(p) ?? false)));
+            DrawHeaderCheck(ref cx, head.y, "MilkCum.RestrictColHand".Translate(), "MilkCum.RestrictColHandTip".Translate(),
+                comp.allowedHandMilkers, p => ReachAllows(p) && (IsMilkerCandidate(p) || (comp.allowedHandMilkers?.Contains(p) ?? false) || (comp.allowedMachineMilkers?.Contains(p) ?? false)));
+            DrawHeaderCheck(ref cx, head.y, "MilkCum.RestrictColMachine".Translate(), "MilkCum.RestrictColMachineTip".Translate(),
+                comp.allowedMachineMilkers, p => ReachAllows(p) && (IsMilkerCandidate(p) || (comp.allowedHandMilkers?.Contains(p) ?? false) || (comp.allowedMachineMilkers?.Contains(p) ?? false)));
         }
         if ((focus == FluidAccessPartFocus.GenitalsSemen || focus == FluidAccessPartFocus.Genitals) && s.HasCumProducer)
         {
-            DrawHeaderCheck(ref cx, head.y,
-                "MilkCum.RestrictColConsumeCum".Translate(), "MilkCum.WhoCanUseMyCumProducts".Translate(),
-                comp.allowedCumConsumers,
-                p => IsConsumerCandidate(p) || (comp.allowedCumConsumers?.Contains(p) ?? false));
+            DrawHeaderCheck(ref cx, head.y, "MilkCum.RestrictColConsumeCum".Translate(), "MilkCum.WhoCanUseMyCumProducts".Translate(),
+                comp.allowedCumConsumers, p => IsConsumerCandidate(p) || (comp.allowedCumConsumers?.Contains(p) ?? false));
         }
         else if (milkConsume || bothOverview || (focus == FluidAccessPartFocus.All && !showMilk && hasCum))
         {
@@ -324,19 +450,15 @@ public partial class Window_ProducerRestrictions : Window
                 _ => "MilkCum.WhoCanUseMyMilkProducts".Translate(),
             };
             List<Pawn> consumeList = mode == ConsumeLabelMode.Cum ? comp.allowedCumConsumers : comp.allowedConsumers;
-            // 兼容：总览 Both 仍用 allowedConsumers；纯精用 cum 列表
-            if (mode == ConsumeLabelMode.Cum)
-                consumeList = comp.allowedCumConsumers;
-            DrawHeaderCheck(ref cx, head.y, consumeLabel, consumeTip, consumeList,
-                p => IsConsumerCandidate(p) || (consumeList?.Contains(p) ?? false));
+            DrawHeaderCheck(ref cx, head.y, consumeLabel, consumeTip, consumeList, p => IsConsumerCandidate(p) || (consumeList?.Contains(p) ?? false));
         }
         Text.Anchor = TextAnchor.UpperLeft;
-        y += 18f + 20f + 2f;
+        y += 40f;
 
         List<Pawn> rows = GetRowsCached();
-        float viewH = inRect.yMax - y;
-        float viewW = inRect.width - ScrollGutter;
-        Rect outRect = new(inRect.x, y, inRect.width, viewH);
+        float viewH = inner.yMax - y;
+        float viewW = inner.width - ScrollGutter;
+        Rect outRect = new(inner.x, y, inner.width, viewH);
         Rect viewRect = new(0f, 0f, viewW, Mathf.Max(viewH, rows.Count * RowH + 4f));
         Widgets.BeginScrollView(outRect, ref scrollPos, viewRect);
         float ry = 0f;
@@ -350,10 +472,8 @@ public partial class Window_ProducerRestrictions : Window
         {
             Pawn p = rows[i];
             Rect row = new(0f, ry, viewW, RowH);
-            if (i % 2 == 0)
-                Widgets.DrawHighlight(row);
-            if (Mouse.IsOver(row))
-                Widgets.DrawHighlight(row);
+            if (i % 2 == 0) Widgets.DrawHighlight(row);
+            if (Mouse.IsOver(row)) Widgets.DrawHighlight(row);
 
             Widgets.ThingIcon(new Rect(row.x, row.y + 1f, IconH, IconH), p);
             string role = RoleTag(p, producer);
@@ -362,22 +482,19 @@ public partial class Window_ProducerRestrictions : Window
             Widgets.Label(new Rect(row.xMax - rightFixed, row.y, RelColW, RowH), RelationLabel(producer, p));
 
             float boxX = row.xMax - checksW + (CheckColW - 24f) / 2f;
-            bool sealPresent = MilkCum.Milk.Permissions.BodyPortResolver.HasBreastAccessGate(producer);
+            bool sealPresent = BodyPortResolver.HasBreastAccessGate(producer);
             bool breastLock = AccessGate.HasPartWhitelistLock(producer, AccessGatePart.Breasts);
             bool genitalLock = AccessGate.HasPartWhitelistLock(producer, AccessGatePart.Genitals);
-            bool hasLock = breastLock;
             bool isProducerRow = p == producer;
-            // 仅在该部位仍锁着时：该部位持钥/产主行强制勾上锁死；其他人关闭。解锁后恢复原勾选，可再改。不删名单。
             bool breastKey = AccessGate.IsKeyholderForPart(p, producer, AccessGatePart.Breasts);
             bool genitalKey = AccessGate.IsKeyholderForPart(p, producer, AccessGatePart.Genitals);
-            bool forceLockOn = hasLock && (breastKey || isProducerRow);
-            bool forceClosed = hasLock && !forceLockOn;
+            bool forceLockOn = breastLock && (breastKey || isProducerRow);
+            bool forceClosed = breastLock && !forceLockOn;
             bool cumForceOn = genitalLock && (genitalKey || isProducerRow);
             bool cumForceClosed = genitalLock && !cumForceOn;
             if (milkCols || bothOverview)
             {
                 bool canReach = AccessGate.CanReachBreasts(p, producer, out _);
-                // 无钥匙时灰勾；持钥/产主行强制勾上并锁死；有锁时其他人关闭
                 bool noKey = sealPresent && !breastKey && !canReach && !forceLockOn && !forceClosed;
                 string noKeyTip = noKey ? "MilkCum.RestrictOtherNoKeyTip".Translate() : null;
                 bool lockOverride = noKey || forceLockOn || forceClosed;
@@ -395,7 +512,6 @@ public partial class Window_ProducerRestrictions : Window
                     noKeyTip, lockOverride: lockOverride, forceOn: forceLockOn, forceClosed: forceClosed);
                 boxX += CheckColW;
             }
-
             if ((focus == FluidAccessPartFocus.GenitalsSemen || focus == FluidAccessPartFocus.Genitals) && s.HasCumProducer)
             {
                 DrawCheckColumn(new Rect(boxX, row.y + 3f, 24f, 24f), comp.allowedCumConsumers, p,
@@ -406,14 +522,11 @@ public partial class Window_ProducerRestrictions : Window
             {
                 List<Pawn> consumeList = mode == ConsumeLabelMode.Cum ? comp.allowedCumConsumers : comp.allowedConsumers;
                 bool cumOnly = mode == ConsumeLabelMode.Cum;
-                // 奶消费列表（含总览 Both）仅按胸锁判定，与实际奶白名单分离规则对齐
                 bool cForceOn = cumOnly ? cumForceOn : forceLockOn;
                 bool cForceClosed = cumOnly ? cumForceClosed : forceClosed;
                 DrawCheckColumn(new Rect(boxX, row.y + 3f, 24f, 24f), consumeList, p,
                     IsConsumerCandidate(p) || (consumeList?.Contains(p) ?? false),
-                    lockOverride: cForceOn || cForceClosed,
-                    forceOn: cForceOn,
-                    forceClosed: cForceClosed);
+                    lockOverride: cForceOn || cForceClosed, forceOn: cForceOn, forceClosed: cForceClosed);
             }
             ry += RowH;
         }

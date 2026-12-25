@@ -25,6 +25,7 @@ public enum FluidAccessPartFocus : byte
     Anus = 5,
     GenitalsSemen = 6,
     GenitalsVagina = 7,
+    Head = 8,
 }
 
 /// <summary>活体衣锁/设备块部位键（避免魔法字符串）。</summary>
@@ -75,6 +76,56 @@ public sealed class FluidAccessSnapshot
     public bool ShowGenitals = true;
     public bool ShowBladder = true;
     public bool ShowAnus = true;
+    public bool ShowHead;
+
+    // === 新一代 UI ViewModel 字段（Batch 1–5 实时联动） ===
+    public readonly List<BreastSideVm> BreastSides = new();
+    public float DeepReservePoolEq;
+    public float DeepReserveCapPoolEq;
+    public bool IsPowerPumping;
+    public bool HasUnhealedBreastPiercing;
+
+    public readonly ChamberVm BladderChamber = new();
+    public readonly ChamberVm WombChamber = new();
+    public readonly ChamberVm RectumChamber = new();
+
+    public readonly List<AnatomyNodeVm> GenitalSemenNodes = new();
+    public readonly List<AnatomyNodeVm> GenitalVaginaNodes = new();
+    public readonly List<AnatomyNodeVm> UrinaryNodes = new();
+    public readonly List<AnatomyNodeVm> AnalNodes = new();
+    public float ActiveUrethraFlowCoeff = 1f;
+    public float TestisVitalityScale = 1f;
+    public float OvaryFertilityScale = 1f;
+
+    public bool HeadLocked;
+    public bool HeadMouthOpen;
+    public bool HeadMouthBlocked;
+    public string HeadTitle;
+    public string HeadBody;
+    public string HeadFooter;
+    public string HeadAssimBadge;
+    public string HeadHealthPermanent;
+    public string HeadLockBlock;
+    public string HeadDeviceBlock;
+
+    public bool HasCatalystBuff;
+    public float CatalystRemainingHours;
+    public string SiblingCatchupLabel;
+
+    public PartAlertLevel BreastAlertLevel;
+    public string BreastAlertTag;
+    public PartAlertLevel GenitalSemenAlertLevel;
+    public string GenitalSemenAlertTag;
+    public PartAlertLevel GenitalVaginaAlertLevel;
+    public string GenitalVaginaAlertTag;
+    public PartAlertLevel BladderAlertLevel;
+    public string BladderAlertTag;
+    public PartAlertLevel AnusAlertLevel;
+    public string AnusAlertTag;
+    public PartAlertLevel HeadAlertLevel;
+    public string HeadAlertTag;
+    public PartAlertLevel WearAlertLevel;
+    public string WearAlertTag;
 
     public string BreastTitle;
     public string BreastBody;
@@ -339,6 +390,7 @@ public sealed class FluidAccessSnapshot
         FillGenitals(pawn, nano, hasVagina, hasPenis, hasCum, s);
         FillBladder(pawn, nano, s);
         FillAnus(pawn, nano, hasAnus, s);
+        FillHeadAndLiveData(pawn, comp, nano, s);
         FillCombinedPills(pawn, nano, s);
         if (s.ShowGenitalsSemen && s.ShowGenitalsVagina)
         {
@@ -1463,4 +1515,215 @@ public sealed class FluidAccessSnapshot
             return "MilkCum.FluidAccessElectricMilkingJob".Translate();
         return null;
     }
+
+    static void FillHeadAndLiveData(Pawn pawn, CompMilkCumMilkable comp, Comp_NanoBodysuit nano, FluidAccessSnapshot s)
+    {
+        if (pawn == null) return;
+
+        // 1. Batch 5 路线 A：左右独立乳池 + 深层储备 + 追奶 + 未愈合穿孔
+        s.BreastSides.Clear();
+        if (comp != null)
+        {
+            var entries = comp.OpBreastPoolEntries();
+            float adaptAvg = comp.GetAdaptationCapacityMultiplier();
+            bool hasMastitisAny = false;
+            bool anyLowForced = false;
+            bool breastForced = (nano != null && nano.BreastPumpMode == NanoPumpMode.Forced && !nano.OpenBreasts)
+                || (Comp_PortableBreastPump.GetWornBreastPump(pawn)?.TryGetComp<Comp_PortableBreastPump>() is { AutoPump: true, ForcedMode: true });
+            if (entries != null)
+            {
+                for (int i = 0; i < entries.Count; i++)
+                {
+                    var e = entries[i];
+                    if (string.IsNullOrEmpty(e.Key)) continue;
+                    float sideCap = Mathf.Max(0.01f, e.Capacity * comp.GetSideAdaptationMultiplier(e.Key, e.Capacity, adaptAvg));
+                    float full = comp.GetFullnessForKey(e.Key);
+                    bool inf = comp.MastitisInflamedSides != null && comp.MastitisInflamedSides.Contains(e.Key);
+                    if (inf) hasMastitisAny = true;
+                    if (breastForced && full / sideCap < 0.15f) anyLowForced = true;
+                    s.BreastSides.Add(new BreastSideVm
+                    {
+                        Key = e.Key,
+                        Label = e.IsLeft ? "MilkCum.PoolLeftBreast".Translate() : "MilkCum.PoolRightBreast".Translate(),
+                        MilkLabel = comp.ResolveMilkDefForSide(e.Key)?.LabelCap ?? "",
+                        IsLeft = e.IsLeft,
+                        HasMastitis = inf,
+                        Fullness = full,
+                        BaseCap = sideCap,
+                        StretchCap = Mathf.Max(sideCap, sideCap * e.StretchCapFactor),
+                    });
+                }
+            }
+            s.IsPowerPumping = anyLowForced;
+            s.HasUnhealedBreastPiercing = KcdPiercingFluidAccessHelper.HasUnhealedBreastPiercing(pawn);
+
+            var lact = pawn.LactatingHediffComp();
+            float per = MilkNutrition.PerPoolUnit(pawn);
+            bool nonFood = comp.IsNonFoodMilk();
+            float charge = lact?.Charge ?? 0f;
+            float chargeCap = lact?.Props?.fullChargeAmount ?? 1f;
+            s.DeepReservePoolEq = (nonFood || per <= MilkCum.Milk.Data.DualMilkStoreMath.Epsilon) ? charge : charge / per;
+            s.DeepReserveCapPoolEq = (nonFood || per <= MilkCum.Milk.Data.DualMilkStoreMath.Epsilon) ? chargeCap : chargeCap / per;
+
+            if (hasMastitisAny) { s.BreastAlertLevel = PartAlertLevel.Critical; s.BreastAlertTag = "MilkCum.UiAlertMastitis".Translate(); }
+            else if (s.HasUnhealedBreastPiercing && breastForced) { s.BreastAlertLevel = PartAlertLevel.Warn; s.BreastAlertTag = "MilkCum.UiAlertPiercingPause".Translate(); }
+            else if (comp.maxFullness > 0.01f && comp.Fullness >= comp.maxFullness * 0.95f) { s.BreastAlertLevel = PartAlertLevel.Warn; s.BreastAlertTag = "MilkCum.UiAlertEngorged".Translate(); }
+        }
+
+        // 2. Batch 4A：三腔室 mL 容量与多液种分段液位
+        FillChamberVm(pawn, FluidInfusionChamber.Bladder, s.BladderChamber);
+        FillChamberVm(pawn, FluidInfusionChamber.Womb, s.WombChamber);
+        FillChamberVm(pawn, FluidInfusionChamber.Anus, s.RectumChamber);
+        if (s.BladderChamber.CapacityMl > 0.01f && s.BladderChamber.OccupiedMl / s.BladderChamber.CapacityMl >= 0.85f)
+        {
+            s.BladderAlertLevel = PartAlertLevel.Critical;
+            s.BladderAlertTag = "MilkCum.UiAlertFull".Translate();
+        }
+        else if (CatheterUtility.TryGetActiveCatheter(pawn, out _, out _, out Thing cathBag, out _)
+                 && cathBag?.TryGetComp<Comp_SterileBag>() is { IsFull: true })
+        {
+            s.BladderAlertLevel = PartAlertLevel.Warn;
+            s.BladderAlertTag = "MilkCum.UiAlertBagFull".Translate();
+        }
+
+        // 3. Batch 1：Comp_PawnAnatomy 精细解剖树
+        s.GenitalSemenNodes.Clear();
+        s.GenitalVaginaNodes.Clear();
+        s.UrinaryNodes.Clear();
+        s.AnalNodes.Clear();
+        var anat = pawn.GetAnatomyComp();
+        if (anat != null)
+        {
+            anat.SyncFromRjwParts();
+            s.ActiveUrethraFlowCoeff = anat.GetActiveUrethraFlowCoeff();
+            s.TestisVitalityScale = anat.GetTestisVitalityScale();
+            s.OvaryFertilityScale = anat.GetOvaryFertilityScale();
+            var list = anat.Nodes;
+            for (int i = 0; i < list.Count; i++)
+            {
+                var inst = list[i];
+                var def = inst?.Def;
+                if (def == null) continue;
+                var vm = new AnatomyNodeVm
+                {
+                    DefName = def.defName,
+                    Label = def.LabelCap,
+                    Intact = inst.intact,
+                    Vasectomized = inst.vasectomized,
+                    CanRegrow = def.canRegrow,
+                    Sensitivity = def.sensitivity,
+                    AssimProgress01 = def.maxHp > 0.01f ? Mathf.Clamp01(inst.assimilationHp / def.maxHp) : 0f,
+                };
+                if (def.defName.Contains("Urethra"))
+                    s.UrinaryNodes.Add(vm);
+                else if (def.defName.Contains("Sphincter"))
+                    s.AnalNodes.Add(vm);
+                else if (def.requiredSexPart == MilkCum.Milk.Defs.AnatomySexPartKind.Penis)
+                    s.GenitalSemenNodes.Add(vm);
+                else if (def.requiredSexPart == MilkCum.Milk.Defs.AnatomySexPartKind.Vagina)
+                    s.GenitalVaginaNodes.Add(vm);
+            }
+        }
+
+        // 4. Batch 4A：活性催化剂 Buff & 兄妹追赶同步标识
+        if (MilkCumDefOf.MilkCum_FluidCatalystBuff != null && pawn.health?.hediffSet != null)
+        {
+            Hediff cat = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_FluidCatalystBuff);
+            if (cat != null)
+            {
+                s.HasCatalystBuff = true;
+                var dis = cat.TryGetComp<HediffComp_Disappears>();
+                s.CatalystRemainingHours = dis != null ? dis.ticksToDisappear / 2500f : 0f;
+            }
+        }
+        if (MilkCum.Milk.SiblingBond.SiblingBondUtility.TryGetAdultSiblingPartner(pawn, out Pawn sib)
+            && sib != null && !sib.Dead
+            && LatexDualResonanceHelper.TryGetMutualPartner(pawn, out Pawn mutual, out _, out _)
+            && mutual == sib)
+        {
+            s.SiblingCatchupLabel = "MilkCum.UiSiblingCatchup".Translate(sib.LabelShort);
+        }
+
+        // 5. Head / 口部与头套端口
+        Comp_NanoBodysuit headNano = NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Default) ?? nano;
+        bool mouthBlocked = MilkCum.Milk.Permissions.BodyPortResolver.IsMouthBlocked(pawn, out _);
+        s.ShowHead = headNano != null || mouthBlocked;
+        s.HeadLocked = headNano != null && headNano.HoodLocked;
+        s.HeadMouthOpen = headNano != null && headNano.OpenMouth;
+        s.HeadMouthBlocked = mouthBlocked;
+        s.HeadTitle = "MilkCum.UiPartHead".Translate();
+        s.HeadBody = mouthBlocked
+            ? "MilkCum.UiHeadBlocked".Translate()
+            : (s.HeadMouthOpen ? "MilkCum.UiHeadOpen".Translate() : "MilkCum.UiHeadFree".Translate());
+        s.HeadFooter = headNano != null ? Comp_NanoBodysuit.HoodLabel(headNano.HoodForm) : (mouthBlocked ? "MilkCum.FluidAccessLockedShort".Translate() : "-");
+        s.HeadAssimBadge = PartAssimBadge(pawn, AccessGatePart.Head, s.FullyAssimilated);
+        s.HeadHealthPermanent = s.HeadBody;
+        s.HeadLockBlock = s.HeadLocked ? "MilkCum.FluidAccessCtrlLocked".Translate() : "MilkCum.FluidAccessCtrlUnlocked".Translate();
+        s.HeadDeviceBlock = headNano != null ? Comp_NanoBodysuit.HoodLabel(headNano.HoodForm) : "-";
+        if (mouthBlocked && pawn.needs?.food != null && pawn.needs.food.CurLevelPercentage < 0.35f)
+        {
+            s.HeadAlertLevel = PartAlertLevel.Critical;
+            s.HeadAlertTag = "MilkCum.UiAlertMouthLocked".Translate();
+        }
+        else if (s.HeadLocked && mouthBlocked)
+        {
+            s.HeadAlertLevel = PartAlertLevel.Warn;
+            s.HeadAlertTag = "MilkCum.FluidAccessLockedShort".Translate();
+        }
+    }
+
+    static void FillChamberVm(Pawn pawn, FluidInfusionChamber chamber, ChamberVm vm)
+    {
+        vm.Segments.Clear();
+        vm.CapacityMl = FluidInfusionUtility.GetChamberCapacityMl(pawn, chamber);
+        vm.IsPregnant = chamber == FluidInfusionChamber.Womb && vm.CapacityMl > MilkCum.Milk.Data.AnatomyRoutingMath.UterusNonPregnantMaxMl + 1f;
+        var comp = FluidInfusionUtility.TryGet(pawn, chamber);
+        float totalFrac = 0f;
+        if (comp?.entries != null)
+        {
+            for (int i = 0; i < comp.entries.Count; i++)
+            {
+                var e = comp.entries[i];
+                if (e == null || e.amount <= 0.0001f) continue;
+                totalFrac += e.amount;
+                vm.Segments.Add(new FluidSegmentVm
+                {
+                    Fraction = Mathf.Clamp01(e.amount),
+                    Color = FluidColor(e.kind)
+                });
+            }
+        }
+        // 子宫/直肠同步叠加 Cumpilation 占用
+        if (chamber == FluidInfusionChamber.Womb && Cumpilation.DefOfs.Cumpilation_Cumflation != null)
+        {
+            float sev = pawn.health?.hediffSet?.GetFirstHediffOfDef(Cumpilation.DefOfs.Cumpilation_Cumflation)?.Severity ?? 0f;
+            float frac = Mathf.Clamp01(sev / 1.05f);
+            if (frac > 0.001f)
+            {
+                totalFrac += frac;
+                vm.Segments.Add(new FluidSegmentVm { Fraction = frac, Color = UiFlowLayout.FluidCumColor });
+            }
+        }
+        else if (chamber == FluidInfusionChamber.Anus)
+        {
+            HediffDef stuffDef = DefDatabase<HediffDef>.GetNamedSilentFail("Cumpilation_Cumstuffed");
+            float sev = stuffDef != null ? (pawn.health?.hediffSet?.GetFirstHediffOfDef(stuffDef)?.Severity ?? 0f) : 0f;
+            if (sev > 0.001f)
+            {
+                totalFrac += sev;
+                vm.Segments.Add(new FluidSegmentVm { Fraction = Mathf.Clamp01(sev), Color = UiFlowLayout.FluidCumColor });
+            }
+        }
+        vm.OccupiedMl = Mathf.Clamp01(totalFrac) * vm.CapacityMl;
+    }
+
+    static Color FluidColor(InfusedFluidKind kind) => kind switch
+    {
+        InfusedFluidKind.Milk => UiFlowLayout.FluidMilkColor,
+        InfusedFluidKind.Cum => UiFlowLayout.FluidCumColor,
+        InfusedFluidKind.GirlCum => UiFlowLayout.FluidGirlCumColor,
+        InfusedFluidKind.Urine => UiFlowLayout.FluidUrineColor,
+        InfusedFluidKind.LivingLatex => UiFlowLayout.FluidLatexColor,
+        _ => UiFlowLayout.DetailBlue
+    };
 }

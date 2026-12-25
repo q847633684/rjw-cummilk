@@ -1419,5 +1419,40 @@
   <MilkCum.FailRefusingMilking>目标当前正在拒绝挤奶。</MilkCum.FailRefusingMilking>
   <MilkCum.SiblingBond.RejectUnlockOnlyYou>仅绑定的同胞伴侣可解除该互锁。</MilkCum.SiblingBond.RejectUnlockOnlyYou>
   <MilkCum.SiblingBond.RejectMedicalOnlyYou>仅绑定的同胞伴侣可执行该医疗操作。</MilkCum.SiblingBond.RejectMedicalOnlyYou>
+  <MilkCum.FluidAccessMasterLockNeeded>需持钥解除总锁</MilkCum.FluidAccessMasterLockNeeded>
+  <MilkCum.UiQuickOpenAll>一键全开</MilkCum.UiQuickOpenAll>
+  <MilkCum.UiQuickOpenAllTip>按当前衣服能力打开全部开口（上锁部位需持钥）</MilkCum.UiQuickOpenAllTip>
+  <MilkCum.UiQuickCloseAll>安全关口</MilkCum.UiQuickCloseAll>
+  <MilkCum.UiQuickCloseAllTip>关闭全部开口并自动摘除未锁外设（带锁外设需持钥）</MilkCum.UiQuickCloseAllTip>
+  <MilkCum.UiSwitchOperator>切换操作者 ▾</MilkCum.UiSwitchOperator>
+  <MilkCum.UiSwitchOperatorTip>快速切换当前操作者，持钥人优先置顶</MilkCum.UiSwitchOperatorTip>
+  <MilkCum.UiSelfTag>本人</MilkCum.UiSelfTag>
+  <MilkCum.UiTabControl>● 控制与状态</MilkCum.UiTabControl>
+  <MilkCum.UiTabWhitelist>☰ 意愿与白名单</MilkCum.UiTabWhitelist>
+  <MilkCum.UiPartHead>口部 / 头套</MilkCum.UiPartHead>
+  <MilkCum.UiHeadBlocked>口部受阻</MilkCum.UiHeadBlocked>
+  <MilkCum.UiHeadOpen>嘴部已开</MilkCum.UiHeadOpen>
+  <MilkCum.UiHeadFree>口部通畅</MilkCum.UiHeadFree>
+  <MilkCum.UiAlertMastitis>乳腺炎</MilkCum.UiAlertMastitis>
+  <MilkCum.UiAlertPiercingPause>穿孔停愈</MilkCum.UiAlertPiercingPause>
+  <MilkCum.UiAlertEngorged>胀奶</MilkCum.UiAlertEngorged>
+  <MilkCum.UiAlertFull>将满</MilkCum.UiAlertFull>
+  <MilkCum.UiAlertBagFull>袋满</MilkCum.UiAlertBagFull>
+  <MilkCum.UiAlertMouthLocked>口锁饥饿</MilkCum.UiAlertMouthLocked>
+  <MilkCum.UiPowerPumpingBadge>追奶中</MilkCum.UiPowerPumpingBadge>
+  <MilkCum.UiCatalystTip>吸收满 10 mL 精液或潮吹液激活：同化速率 +15%（12h）</MilkCum.UiCatalystTip>
+  <MilkCum.UiSiblingCatchup>⇄ 同步:{0}</MilkCum.UiSiblingCatchup>
+  <MilkCum.UiDeepReserveLabel>深层储备</MilkCum.UiDeepReserveLabel>
+  <MilkCum.UiPregnantCap>孕期扩容</MilkCum.UiPregnantCap>
+  <MilkCum.UiTestisVitality>精子活力：{0}</MilkCum.UiTestisVitality>
+  <MilkCum.UiVaginalPlugWear>佩戴阴道塞</MilkCum.UiVaginalPlugWear>
+  <MilkCum.UiVaginalPlugRemove>取下阴道塞</MilkCum.UiVaginalPlugRemove>
+  <MilkCum.UiMouthOpenOn>嘴口：已开</MilkCum.UiMouthOpenOn>
+  <MilkCum.UiMouthOpenOff>嘴口：未开</MilkCum.UiMouthOpenOff>
+  <MilkCum.UiAnatomyDrawerTitle>精细解剖节点 ({0})</MilkCum.UiAnatomyDrawerTitle>
+  <MilkCum.UiNodeIntact>完好</MilkCum.UiNodeIntact>
+  <MilkCum.UiNodeMissing>缺损</MilkCum.UiNodeMissing>
+  <MilkCum.UiNodeVasectomized>已结扎</MilkCum.UiNodeVasectomized>
+  <MilkCum.UiNodeNoRegrow>不可再生</MilkCum.UiNodeNoRegrow>
 </LanguageData>
 

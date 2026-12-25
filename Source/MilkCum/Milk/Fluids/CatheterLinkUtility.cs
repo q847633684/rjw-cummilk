@@ -25,6 +25,24 @@ public static class CatheterLinkUtility
     public const float CompatibleAbsorbBonus = 0.10f;
 
     static readonly Dictionary<int, int> ActiveLinks = new();
+
+    public static bool HasAnyActiveLinks => ActiveLinks.Count > 0;
+
+    /// <summary>收集当前地图上的活跃对连（按 id 升序去重，避免渲染层每帧扫描 AllPawnsSpawned）。</summary>
+    public static void CollectLinkedPairsOnMap(Map map, List<(Pawn a, Pawn b)> output)
+    {
+        output.Clear();
+        if (map == null || ActiveLinks.Count == 0) return;
+        foreach (var kv in ActiveLinks)
+        {
+            if (kv.Key >= kv.Value) continue;
+            Pawn a = FindPawnById(kv.Key);
+            Pawn b = FindPawnById(kv.Value);
+            if (a == null || b == null || a.Dead || b.Dead || !a.Spawned || !b.Spawned) continue;
+            if (a.Map != map || b.Map != map) continue;
+            output.Add((a, b));
+        }
+    }
     static readonly HashSet<int> AutoLinkPaused = new();
     static readonly Dictionary<int, int> LinkTicksAccum = new();
     /// <summary>最近一次处于对连的游戏 tick，用于分开超过 1 天后的想念心情。</summary>
